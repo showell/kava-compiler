@@ -1,0 +1,118 @@
+-- budget: steps=200000000
+-- scripts/similarity.shale: how near the transpiler's output is to the hand
+-- versions in compiler/. From the repository's root, after
+-- scripts/transpiled_trees.shale has written its generated files:
+--
+--   shale scripts/similarity.shale
+--
+-- Two views, per module and in total, generated against hand:
+--
+-- 1. An idiom fingerprint: how often each idiom the hand cleanup removed or
+--    added appears (the rows of IDIOMS). A transpiler pass moves its own
+--    row toward the hand column (docs/PLAN.md, "Passes from the hand
+--    cleanup").
+-- 2. A line diff, ignoring white space (the generated code is not
+--    indented): the hand lines that appear verbatim in the generated file.
+--    The transpile applied port/names.txt's renames already, so the lines
+--    lost are those a rename names.txt lacks, or a rewrite, changed.
+--
+-- A module with no generated file (the lexer, which the harness does not
+-- transpile) is skipped.
+
+const WHO = "scripts/similarity.shale"
+const GENERATED = "build:scratch/transpiled-trees/" .. re_replace(real("."), "[^A-Za-z0-9]+", "-") .. "/generated"
+const MODULES = {"ast", "number_text", "parser_basics", "parser", "class_desugaring", "scope_layout", "ast_lines", "resolve"}
+-- Each row: its name, then the regular expression whose matches it counts.
+const IDIOMS = {
+  {"Early_return", "Early_return|exception Return"},
+  {"let*", "let\\*"},
+  {"evaluated_N lets", "let evaluated_[0-9]+ ="},
+  {"refs", "\\bref \\(|\\bref [a-z]"},
+  {"loop_N", "\\bloop_[0-9]+\\b"},
+  {"Ok|Error", "\\b(Ok|Error)\\b"},
+  {"U64.", "\\bU64\\."},
+  {"Rlist.", "\\bRlist\\."},
+  {"Rstr.", "\\bRstr\\."},
+  {"derived _is_eq", "[a-z]_is_eq\\b"},
+  {"markers", "port-suspect"},
+  {"labels ~x", "~[a-z_]+"},
+}
+
+-- How many times [pattern] matches in [text], counting only in the lines it
+-- matches at all.
+function occurrences(text, pattern)
+  local n = 0
+  for hit in re_lines(text, pattern) do
+    local rest = hit.text
+    local m = re_find(rest, pattern)
+    while m ~= nil and #m.text > 0 do
+      n = n + 1
+      rest = sub(rest, m.at + #m.text)
+      m = re_find(rest, pattern)
+    end
+  end
+  return n
+end
+
+function column(s, width)
+  local t = tostring(s)
+  while #t < width do t = t .. " " end
+  return t
+end
+
+function main()
+  if not exists(GENERATED) then fail(WHO .. ": no " .. GENERATED .. ": run scripts/transpiled_trees.shale first") end
+  local modules = {}
+  local texts = {}
+  for m in MODULES do
+    local g = GENERATED .. "/" .. m .. ".ml"
+    if exists(g) then
+      push(modules, m)
+      texts[m] = {generated = read(g), hand = read("compiler/" .. m .. ".ml")}
+    end
+  end
+  print("Idioms, generated/hand (" .. GENERATED .. " against compiler/):")
+  local header = column("", 18)
+  for m in modules do header = header .. column(sub(m, 1, 12), 13) end
+  print(header .. "total")
+  local rows = {{"lines", ""}}
+  for idiom in IDIOMS do push(rows, idiom) end
+  for row in rows do
+    local line = column(row[1], 18)
+    local tg = 0
+    local th = 0
+    for m in modules do
+      local g = 0
+      local h = 0
+      if row[1] == "lines" then
+        g = #lines(texts[m].generated)
+        h = #lines(texts[m].hand)
+      else
+        g = occurrences(texts[m].generated, row[2])
+        h = occurrences(texts[m].hand, row[2])
+      end
+      tg = tg + g
+      th = th + h
+      line = line .. column(g .. "/" .. h, 13)
+    end
+    print(line .. tg .. "/" .. th)
+  end
+  print("")
+  print("Hand lines found verbatim in the generated file (white space ignored):")
+  local kept = 0
+  local all = 0
+  for m in modules do
+    local r = run({"git", "diff", "--no-index", "--numstat", "-w", "--diff-algorithm=histogram",
+      real(GENERATED .. "/" .. m .. ".ml"), real("compiler/" .. m .. ".ml")}, {timeout_ms = 30000, tail = 3})
+    local w = words(r.out)
+    local hand = #lines(texts[m].hand)
+    local same = hand - parse_int(w[1])
+    kept = kept + same
+    all = all + hand
+    print(column(m, 18) .. same .. " of " .. hand .. " (" .. (100 * same) // hand .. "%)")
+  end
+  print(column("total", 18) .. kept .. " of " .. all .. " (" .. (100 * kept) // all .. "%)")
+  return nil
+end
+
+main()
