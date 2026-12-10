@@ -1,0 +1,95 @@
+# The transpiler
+
+A one-time tool (docs/PLAN.md): it translates the kava compiler's Roc to
+OCaml, layer by layer, until each layer's oracles match and the layer moves
+to `compiler/`, where it is owned by hand. It is an OCaml library and an
+executable, `main.exe`; `scripts/transpile.shale` runs it.
+
+## A run, in order
+
+`scripts/transpile.shale modules=A,B,... out=<folder>` (no `modules`: the
+modules `generated/` holds):
+
+1. **The tools.** roc-types once, on `kava/roc/Kava.roc` (the app that
+   reaches the layers' modules); roc-ast once, on every module of the run,
+   into one flat file. Both must name the pinned Roc.
+2. **One `main.exe` per module** (the target), which:
+   1. reads the flat tree (`flat_tree.ml`) and the checked types
+      (`checked_types.ml`, each type parsed once by `checked_type.ml`);
+   2. reads every module of the run into Roc's shapes (`reader.ml` →
+      `syntax.ml`), refusing what it can't read;
+   3. finds what the entry points reach (`reachability.ml`, entries in
+      `port/entry_points.txt`): calls across the run's modules, and `==`
+      on a nominal type reaching its is_eq; nothing else is translated;
+   4. names the target's anonymous types (`anonymous_types.ml`);
+   5. translates each reached definition (`translate.ml`), emits the module
+      (`emit.ml`), prints the refusal report (`refusal.ml`) and the module
+      report (`module_report.ml`), and writes the `.ml` only with no
+      refusal (else exits 1).
+3. **The equality run** (`main.exe equality ...`): translates every module
+   again, collects the declared types they compare, and writes
+   `equality.ml` (`equality.ml`, the generator).
+
+`gates.shale` gate 4 runs a fresh transpile into scratch and requires
+`generated/` byte for byte.
+
+## The modules
+
+| Module | Its job |
+|---|---|
+| `span.ml`, `tool_output.ml` | positions; the tools' shared line format |
+| `flat_tree.ml` | roc-ast's flat tree, as it is |
+| `checked_type.ml`, `checked_types.ml` | roc-types' types, parsed; the join by span |
+| `syntax.ml` | Roc's shapes: the spine every later step reads |
+| `reader.ml` | flat tree → syntax; `Unread_*` and a refusal for anything else |
+| `names.ml` | Roc names → OCaml names; port/names.txt |
+| `refusal.ml` | refusal kinds (a variant), the report |
+| `reachability.ml` | entry points, the cross-module graph |
+| `anonymous_types.ml` | anonymous records and unions, named by place |
+| `loops.ml` | `while` as a tail-recursive local function: analysis and rewrite |
+| `translate.ml` | the rules: expressions, statements, patterns, types, definitions |
+| `equality.ml` | derived equality for compared types |
+| `emit.ml` | a module's text: types grouped by recursion, definitions callees first |
+| `module_report.ml` | counts, the call graph and its components |
+| `main.ml` | a run's wiring |
+
+## Where the rules live (translate.ml)
+
+- **Names**: `bound_name`, `function_name`, `field_name`, `constructor`
+  (keyed names.txt lines first: `Module.function`, `Module.Type:field`,
+  `Module.Type:Tag`, `Type:$var`, `Module.function:$var`).
+- **Records**: `record_alias` (own, imported, generic, by shape; a shape
+  two types share is settled by the function's annotation), pairs
+  (`port/pairs.txt`).
+- **`var`**: `var_modes` (shadowing, the `for` fold, `while` loops via
+  `loops.ml`, else a `ref`); collisions in `definition`.
+- **`?` and `return`**: `tail`, `tail_block`, `hoist` (the result
+  position: `let*`, a `return` as the value, an if with the rest as its
+  else, a value lifted to a Try); `Early_return` only where a trial of the
+  result position fails (a `return` in a loop it can't carry).
+- **Order of evaluation**: `in_source_order` (operands that may raise are
+  bound to lets left to right).
+- **Equality**: library types, nominal is_eq (names.txt), derived
+  (`derived_equality` → equality.ml).
+- **Markers**: `marker`; weights in `port/suspicion.txt`.
+
+## The port/ files
+
+| File | What it holds |
+|---|---|
+| `entry_points.txt` | the layers' entry points |
+| `names.txt` | every rename, reviewed by hand |
+| `pairs.txt` | record shapes that are OCaml pairs |
+| `printers.txt` | the oracle printers (their strings are output) |
+| `suspicion.txt` | each marker kind's weight |
+| `fragments.txt` | hand-written OCaml for a Roc function (none now) |
+
+## Adding a rule
+
+1. Find the refusal kind in a run's report; its "needs" says what's missing.
+2. Add the rule where its construct is translated (above), following a
+   settled decision (docs/PLAN.md); a new design choice goes to Steve.
+3. A new refusal is a new `Refusal.kind` with its text and its need.
+4. Test it in `test/test_transpiler.ml` beside a near miss.
+5. `dune test`; regenerate (`shale scripts/transpile.shale`); gates.shale.
+6. Keep this page current.

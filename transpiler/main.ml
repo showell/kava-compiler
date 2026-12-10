@@ -124,6 +124,8 @@ let run ~roc_path ~flat_path ~types_path ~port_folder ~roc_version ~out_path =
         try_names = [];
         uses_let_star = false;
         loop_count = 0;
+        annotation_types = [];
+        var_renames = [];
         equality_declared;
         equality_wanted = [];
       }

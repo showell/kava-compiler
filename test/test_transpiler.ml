@@ -65,6 +65,8 @@ let environment ?(types = []) ?(groups = []) () =
     try_names = [];
     uses_let_star = false;
     loop_count = 0;
+    annotation_types = [];
+    var_renames = [];
     equality_declared = [];
     equality_wanted = [];
   }
@@ -621,5 +623,11 @@ let () =
         node (Expression_statement (ok_of (variable "$y"))) ]
   in
   check "a loop whose state escapes into a lambda is no local function" (not (contains_text escaping "let rec loop_1"));
+  (* A shape two types share: the one the function's annotation names. *)
+  let two_places = { (imported [ ("Ast.Where", [ "column"; "line" ]); ("Lexer.TokenPlace", [ "column"; "line" ]) ]) with annotation_types = [ "Ast.Where" ] } in
+  check "the annotation settles a shared shape"
+    (Option.map (fun r -> r.Translate.roc_name) (Translate.record_alias two_places where_shape) = Some "Ast.Where");
+  check "an annotation naming neither leaves it unsettled"
+    (Translate.record_alias { two_places with annotation_types = [ "Other.Thing" ] } where_shape = None);
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

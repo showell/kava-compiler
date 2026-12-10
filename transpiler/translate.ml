@@ -43,6 +43,9 @@ type environment = {
   mutable try_names : (int * string) list;
       (** each `?` hoisted into a `let*`, by its node, with the name its value is bound to *)
   mutable uses_let_star : bool;  (** whether the module's text needs the `let*` of Try_syntax *)
+  mutable var_renames : (string * string) list;
+      (** the function's `var`s renamed by their type (names.txt `ParserBasics.State:$onward state`) *)
+  mutable annotation_types : string list;  (** the qualified type names the current function's annotation mentions *)
   mutable loop_count : int;  (** the loops made local functions so far in the function, for their names *)
   equality_declared : Equality.declared list;  (** the run's declared types, for derived equality *)
   mutable equality_wanted : string list;  (** the declared types whose derived equality this module calls *)
@@ -121,7 +124,14 @@ let record_alias environment (checked : Checked_type.t) =
      | Some found -> Some found
      | None -> (
        (* Another module's alias of this shape, when exactly one matches. *)
-       match List.filter (fun (_, alias_fields) -> alias_fields = names) environment.imported_aliases with
+       let candidates = List.filter (fun (_, alias_fields) -> alias_fields = names) environment.imported_aliases in
+       (* Two declared types of one shape: the one the function's annotation names. *)
+       let candidates =
+         match candidates with
+         | _ :: _ :: _ -> List.filter (fun (q, _) -> List.mem q environment.annotation_types) candidates
+         | _ -> candidates
+       in
+       match candidates with
        | [ (qualified, _) ] ->
          let at = String.rindex qualified '.' in
          Some
@@ -277,7 +287,9 @@ let parenthesized text = "(" ^ text ^ ")"
 let is_var name = String.length name > 0 && name.[0] = '$'
 
 let var_name environment name =
-  fst (Names.value environment.names (if is_var name then String.sub name 1 (String.length name - 1) else name))
+  match List.assoc_opt name environment.var_renames with
+  | Some renamed -> renamed
+  | None -> fst (Names.value environment.names (if is_var name then String.sub name 1 (String.length name - 1) else name))
 
 (* Names that are exactly a preposition, which are flagged, never renamed blindly. *)
 let prepositions = [ "at"; "under"; "of"; "in"; "to"; "for"; "by"; "from"; "with"; "on"; "after"; "before" ]
@@ -478,6 +490,28 @@ let rec loop_needs_return (e : expression) =
       statements
   | Lambda _ -> false
   | _ -> List.exists loop_needs_return (parts e)
+
+(* Every `var` declared in an expression, with its initial value. *)
+let rec var_initials (e : expression) =
+  let inside = List.concat_map var_initials (parts e) in
+  match e.shape with
+  | Block statements ->
+    List.concat_map
+      (fun (s : statement) ->
+        (match s.shape with Var { variable; initial } -> [ (variable, initial) ] | _ -> [])
+        @ List.concat_map var_initials (statement_parts s))
+      statements
+  | _ -> inside
+
+(* The type names an annotation mentions, qualified as written (`Ast.Where`). *)
+let rec annotation_type_names (t : type_expression) =
+  match t.shape with
+  | Type_name n -> [ n ]
+  | Type_apply { constructor; arguments } -> constructor :: List.concat_map annotation_type_names arguments
+  | Type_function { parameters; result } -> List.concat_map annotation_type_names (result :: parameters)
+  | Type_record fields -> List.concat_map (fun f -> annotation_type_names f.field_type) fields
+  | Type_tag_union tags -> List.concat_map (fun t -> List.concat_map annotation_type_names t.payload_types) tags
+  | Type_variable _ | Unread_type _ -> []
 
 (* The callees of calls in tail position: the value of a block, a branch,
    a `return` outside loops. *)
@@ -1518,7 +1552,8 @@ let record_parameter_notes environment (d : definition) ~function_name ~index (p
    so a plain read or binding of that name after its declaration would meet
    the var instead: the first such name, or none. (Its own initializer may
    read the plain name: `var $lines = lines` is `let lines = lines in`.) *)
-let rec moded_var_collision (e : expression) =
+let rec moded_var_collision ?(renamed = []) (e : expression) =
+  let moded_var_collision = moded_var_collision ~renamed in
   let inside () = List.find_map moded_var_collision (parts e) in
   match e.shape with
   | Block statements -> (
@@ -1527,7 +1562,7 @@ let rec moded_var_collision (e : expression) =
       | [] -> None
       | (s : statement) :: rest -> (
         match s.shape with
-        | Var { variable; _ } when List.assoc_opt variable modes <> Some Reference ->
+        | Var { variable; _ } when List.assoc_opt variable modes <> Some Reference && not (List.mem variable renamed) ->
           let plain = String.sub variable 1 (String.length variable - 1) in
           let later = { e with shape = Block rest } in
           let reads_plain = List.exists (fun (n : name) -> n.qualifier = None && n.base = plain) (Module_report.names_read later) in
@@ -1611,15 +1646,40 @@ let definition environment (d : definition) =
     in
     let result = type_text environment result in
     (* `var $x` and `x` would both be OCaml's `x`. *)
+    (* A `var` renamed by its type or its function (names.txt
+       `ParserBasics.State:$onward state`, `Module.function:$x name`). *)
+    environment.var_renames <-
+      List.filter_map
+        (fun (variable, (initial : expression)) ->
+          let by_type =
+            match value_type environment initial with
+            | Some (Named t) -> Some (t ^ ":" ^ variable)
+            | Some (Applied { constructor; _ }) -> Some (constructor ^ ":" ^ variable)
+            | _ -> None
+          in
+          let by_function = environment.module_name ^ "." ^ d.definition_name ^ ":" ^ variable in
+          List.find_map
+            (fun key -> if Names.is_renamed environment.names key then Some (variable, fst (Names.value environment.names key)) else None)
+            (Option.to_list by_type @ [ by_function ]))
+        (var_initials body);
+    let renamed_vars = List.map fst environment.var_renames in
     let refs = ref_vars body in
     let bound =
       List.map (fun n -> (n, false)) (List.concat_map pattern_binds parameters)
-      @ List.filter (fun (n, is_var) -> (not is_var) || List.mem ("$" ^ n) refs) (binders body)
+      @ List.filter_map
+          (fun (n, is_var) ->
+            if not is_var then Some (n, false)
+            else if List.mem ("$" ^ n) renamed_vars then
+              (* A renamed var is its new name, a plain one as far as collisions go. *)
+              Some (List.assoc ("$" ^ n) environment.var_renames, false)
+            else if List.mem ("$" ^ n) refs then Some (n, true)
+            else None)
+          (binders body)
     in
     let shadowed =
       match List.find_opt (fun (n, is_var) -> is_var && List.mem (n, false) bound) bound with
       | Some (n, _) -> Some n
-      | None -> moded_var_collision body
+      | None -> moded_var_collision ~renamed:renamed_vars body
     in
     (* The exception only where a `return` or `?` sits in a loop; elsewhere
        the result position carries them (`let*`, and `return` as a value). *)
@@ -1640,6 +1700,7 @@ let definition environment (d : definition) =
        body. Where it can't, a `return` or `?` in a loop takes the
        Early_return exception, refused only where a recursive call is truly
        in tail position, a tail call the handler would cost. *)
+    environment.annotation_types <- annotation_type_names (Option.get d.annotation);
     let carried_by_tail =
       let probe = { environment with refusals = Refusal.collector (); var_modes = []; try_names = []; loop_count = 0 } in
       ignore (tail probe body);

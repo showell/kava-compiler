@@ -119,3 +119,7 @@ ParserBasics.token current_token
 ParserBasics.where_of position_of_token
 ParserBasics.here current_position
 ParserBasics.token_after next_token
+# Parser-state vocabulary, keyed by the var's type: a state var is `state`.
+ParserBasics.State:$onward state
+ParserBasics.State:$at state
+ClassDesugaring.class_desugared:$named method_names_so_far
