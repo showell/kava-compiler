@@ -15,7 +15,7 @@
 --    below, written to <scratch>/generated;
 -- 2. a scratch dune project, <scratch>/build: lib/ as the library roc; the
 --    generated modules, Ast among them, as the library port, beside the hand
---    lexer (compiler/lexer.ml, the layer below, which they call) and the
+--    lexer (compiler/lexer.ml as of ROC_SHAPED_LEXER, the layer below, which they call) and the
 --    retired token printer (transpiler/fixtures/token_lines.ml, whose
 --    header says why); the drivers' oracle_compare.ml and
 --    compare_resolved_trees.ml, as they are;
@@ -31,6 +31,9 @@ const CHECKOUT = "run" .. re_replace(real("."), "[^A-Za-z0-9]+", "-")
 const LATEST = "build:scratch/transpiled-trees/" .. CHECKOUT .. ".latest"
 const MODULES = "Ast,NumberText,ParserBasics,Parser,ClassDesugaring,ScopeLayout,AstLines,Resolve"
 const ENTRIES = "Resolve.program\nAstLines.resolved_lines_of\n"
+-- The hand lexer as it was before it was reshaped as plain OCaml (b0e1244:
+-- token lists, not Rlists): the generated layers call it as Roc shaped it.
+const ROC_SHAPED_LEXER = "b0e1244^"
 const TOKEN_LINES = "transpiler/fixtures/token_lines.ml"
 const FLAGS = "(flags (:standard -w +a-4-9-30-40-41-42-44-45-70 -warn-error +a))"
 
@@ -57,7 +60,7 @@ function main()
   replace(build .. "/dune-project", "(lang dune 3.14)\n")
   for p in glob("lib/*") do copy(p, build .. "/roc/" .. basename(p)) end
   for p in glob(generated .. "/*.ml") do copy(p, build .. "/port/" .. basename(p)) end
-  copy("compiler/lexer.ml", build .. "/port/lexer.ml")
+  replace(build .. "/port/lexer.ml", git_show("", ROC_SHAPED_LEXER .. ":compiler/lexer.ml"))
   copy(TOKEN_LINES, build .. "/port/token_lines.ml")
   replace(build .. "/port/dune", "; Scratch: the transpiler's output (" .. WHO .. ").\n(library\n (name port)\n (wrapped false)\n (libraries roc)\n " .. FLAGS .. ")\n")
   copy("driver/oracle_compare.ml", build .. "/driver/oracle_compare.ml")

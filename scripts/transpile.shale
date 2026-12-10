@@ -39,6 +39,9 @@ const PORT = arg("port", "port")
 -- Spelled plainly (no `./`, no trailing `/`), as Shale's paths must be; the
 -- cutover guard compares resolved paths, so a mount path to generated/
 -- is caught too.
+-- compiler/'s modules written by hand, never cut over from a Roc module:
+-- not context for a run (front_end.ml composes Parser and Resolve).
+const HAND_ONLY = {"compiler/front_end.ml"}
 const OUT_ML = re_replace(re_replace(arg("out", "generated"), "^(\\./)+", ""), "/+$", "")
 
 -- The tool's first line, which must name the pinned Roc.
@@ -88,9 +91,12 @@ function main()
   for m in modules do push(paths, real(SOURCE .. "/js/roc/" .. m .. ".roc")) end
   -- The layers past their cutover (compiler/) join every run as context:
   -- their types and records are read, never written. Each file's first line
-  -- names its Roc module.
+  -- names its Roc module, but HAND_ONLY's.
   local cut_over = {}
   for p in sort(glob("compiler/*.ml")) do
+    local hand_only = false
+    for h in HAND_ONLY do if p == h then hand_only = true end end
+    if hand_only then continue end
     local c = re_find(lines(read(p))[1], "^\\(\\* Cut over from the transpiler's output for js/roc/([A-Za-z]+)\\.roc")
     if c == nil then fail(WHO .. ": " .. p .. "'s first line does not name the Roc module it was cut over from") end
     local targeted = false
