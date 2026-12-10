@@ -5,8 +5,8 @@
 --   shale gates.shale coverage=1   and the coverage report too (about 25 s)
 --
 -- Gate 1 builds (dune; warnings are errors in the dune flags), gate 2 runs
--- the support library's tests, gate 3 compares the port's tokens and
--- unresolved trees with every oracle, gate 4 runs the transpiler again and requires
+-- the support library's tests, gate 3 compares the port's tokens,
+-- unresolved trees and resolved trees with every oracle, gate 4 runs the transpiler again and requires
 -- generated/ byte for byte; any failing stops the run. The freshness line
 -- warns when the Roc parser has moved since the oracles were written, and
 -- never fails.
@@ -56,7 +56,8 @@ function freshness()
   return nil
 end
 
--- Gate 3: the tokens and the unresolved trees, each against its oracles. The
+-- Gate 3: the tokens, the unresolved trees and the resolved trees, each
+-- against its oracles. The
 -- inputs compared are as many as the manifest's `inputs` line says.
 -- One of gate 3's compares: every input's printed output matches its oracle,
 -- and the inputs compared are as many as the manifest's `inputs` line says.
@@ -83,6 +84,7 @@ end
 function compare_oracles()
   compare_oracle("tokens", "driver/compare_tokens.exe")
   compare_oracle("trees", "driver/compare_trees.exe")
+  compare_oracle("resolved trees", "driver/compare_resolved_trees.exe")
   return nil
 end
 

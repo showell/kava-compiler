@@ -797,5 +797,24 @@ let () =
   check "the census finds the same types under other names" (List.exists (fun (k, d) -> k = "same-types-other-names" && contains_text d "B.Span") kinds_found);
   check "the census finds loose fields" (List.mem ("loose-fields", "A.Token holds A.Place's fields (column, line) flat") kinds_found);
   check "a record of other types is no duplicate" (not (List.exists (fun (k, d) -> k = "duplicate-shape" && contains_text d "Span") kinds_found));
+  (* Milestone 6's rules. *)
+  check "Dict(Str, U64) is int Rdict.t" (type_of (node (Type_apply { constructor = "Dict"; arguments = [ node (Type_name "Str"); u8 ] })) = Some "int Rdict.t");
+  check "Dict keyed by another type is refused"
+    (let e = environment () in
+     ignore (Translate.type_text e (node (Type_apply { constructor = "Dict"; arguments = [ u8; u8 ] })));
+     kinds e = [ Refusal.Unknown_type "Dict" ]);
+  check "a written List(Dict(Str, U64)) reads as the checker would print it"
+    (Translate.checked_of_written ~module_name:"M" (node (Type_apply { constructor = "List"; arguments = [ node (Type_apply { constructor = "Dict"; arguments = [ node (Type_name "Str"); node (Type_name "U64") ] }) ] }))
+    = Some (Checked_type.Applied { constructor = "List"; arguments = [ Checked_type.Applied { constructor = "Dict"; arguments = [ Checked_type.Named "Str"; Checked_type.Named "U64" ] } ] }));
+  let called_lambda used_at =
+    node
+      (Block
+         [ node (Let { pattern = node (Binding "each"); bound = node (Lambda { parameters = [ node (Binding "xs") ]; body = variable "xs" }) });
+           node (Expression_statement (node (Call { callee = variable "each"; arguments = [ node ~line:50 (Variable { qualifier = None; base = "list" }) ] })));
+           node (Expression_statement (node (Call { callee = variable "each"; arguments = [ node ~line:used_at (Variable { qualifier = None; base = "other" }) ] }))) ])
+  in
+  let typed_lambda line = Translate.lambda_parameter_types (environment ~types:[ (50, "List(Str)"); (51, "List(U8)") ] ()) (called_lambda line) in
+  check "a lambda called directly takes its argument's type" (typed_lambda 50 = [ ("xs", Checked_type.Applied { constructor = "List"; arguments = [ Checked_type.Named "Str" ] }) ]);
+  check "a lambda called at two types is typed by neither" (typed_lambda 51 = []);
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

@@ -4,3 +4,5 @@
 AstLines.lines_of
 # The parser before Resolve, as the tree-unresolved oracle uses it.
 AstLines.unresolved_lines_of
+# The parser with Resolve, as the tree oracle uses it.
+AstLines.resolved_lines_of

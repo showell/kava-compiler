@@ -46,7 +46,8 @@ that fails and says how many passed before it. It compares the tokens so far:
 `driver/compare_tokens.exe` (hand-written) runs the lexer layer's OCaml in
 `compiler/` over every input under `oracles/inputs`, and the gate also
 fails unless the inputs compared are as many as `oracles/MANIFEST`'s
-`inputs` line says. The trees join it with the parser.
+`inputs` line says. The unresolved trees (`driver/compare_trees.exe`) and the resolved
+trees (`driver/compare_resolved_trees.exe`) are compared the same way.
 
 **4. Generated code is fresh.** The generated `.ml` files are committed, so
 every translation is reviewed as a diff. The gate runs the transpiler again

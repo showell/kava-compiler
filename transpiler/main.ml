@@ -51,7 +51,10 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
      shape the run already declares or named is that type (one owner per
      shape); a module's local records come after its annotations' types. *)
   let declared_so_far = ref (Equality.declared_types (List.map (fun (_, m, _, _) -> m) read)) in
-  let prepared =
+  (* First every module's declared and annotated types (their anonymous
+     unions and records), then every module's local records, so a local
+     shape finds a type some module declares before naming its own. *)
+  let annotated =
     List.map
       (fun (path, (whole : Syntax.roc_module), refusals, index) ->
         let reached, unreachable =
@@ -61,6 +64,14 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
           Anonymous_types.name_types ~declared:!declared_so_far names { whole with definitions = reached }
         in
         declared_so_far := !declared_so_far @ Equality.declared_types [ { named_module with type_declarations = named } ];
+        (path, whole, named_module, named, ambiguous, reached, unreachable, refusals, index))
+      read
+  in
+  (* The declared list again, each module's fields now naming their unions. *)
+  declared_so_far := Equality.declared_types (List.map (fun (_, _, named_module, _, _, _, _, _, _) -> named_module) annotated);
+  let prepared =
+    List.map
+      (fun (path, whole, (named_module : Syntax.roc_module), named, ambiguous, reached, unreachable, refusals, index) ->
         let own_aliases m = List.map snd (Translate.record_aliases m) in
         let local_records =
           Local_records.name_types names ~types:index ~declared:!declared_so_far
@@ -70,7 +81,7 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
         declared_so_far := !declared_so_far @ Equality.declared_types [ { named_module with type_declarations = local_records } ];
         let final = { named_module with type_declarations = named_module.type_declarations @ local_records } in
         (path, whole, final, named @ local_records, ambiguous, reached, unreachable, refusals, index))
-      read
+      annotated
   in
   (* The run's declared types, each anonymous one named: one list everywhere. *)
   let declared =

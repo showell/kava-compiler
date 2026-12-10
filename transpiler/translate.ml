@@ -512,6 +512,17 @@ let function_name environment ~module_name base =
   if Names.is_renamed environment.names key then fst (Names.value environment.names key)
   else fst (Names.value environment.names base)
 
+(* A written type as the checker would print it, for the types a list
+   alias's items have (`List(Dict(Str, U64))`). *)
+let rec checked_of_written ~module_name (t : type_expression) : Checked_type.t option =
+  match t.shape with
+  | Type_name n -> Some (Named (Equality.qualify ~module_name n))
+  | Type_apply { constructor; arguments } ->
+    let converted = List.map (checked_of_written ~module_name) arguments in
+    if List.mem None converted then None
+    else Some (Applied { constructor = Equality.qualify ~module_name constructor; arguments = List.filter_map Fun.id converted })
+  | _ -> None
+
 (* The derived equality for a checked type, `Equality.token_kind_is_eq`, noting
    that the module calls it; none when the type isn't a declared one. *)
 let derived_equality environment (t : Checked_type.t) =
@@ -641,6 +652,11 @@ let lambda_parameter_types environment (body : expression) =
           | Some item, Variable { qualifier = None; base = f } -> (
             match List.assoc_opt f bound_lambdas with Some p -> [ (p, item) ] | None -> [])
           | Some item, Lambda { parameters = [ { shape = Binding p; _ } ]; _ } -> [ (p, item) ]
+          | _ -> [])
+        (* A bound lambda called directly: its parameter takes the argument's type. *)
+        | Call { callee = { shape = Variable { qualifier = None; base = f }; _ }; arguments = [ argument ] } -> (
+          match (List.assoc_opt f bound_lambdas, value_type environment argument) with
+          | Some p, Some t -> [ (p, t) ]
           | _ -> [])
         | _ -> [])
       all
@@ -992,7 +1008,7 @@ let rec expression environment (e : expression) : string option =
       | Some (Named q) -> (
         match List.find_opt (fun (d : Equality.declared) -> d.qualified = q) environment.equality_declared with
         | Some { declaration = { definition = { shape = Type_apply { constructor = "List"; arguments = [ item ] }; _ }; _ }; module_name; _ } ->
-          let item_type = match item.shape with Type_name n -> Some (Named (if String.contains n '.' then n else module_name ^ "." ^ n)) | _ -> None in
+          let item_type = checked_of_written ~module_name item in
           Option.map (fun it -> Applied { constructor = "List"; arguments = [ it ] }) item_type
         | _ -> Some (Named q))
       | other -> other
@@ -1573,6 +1589,11 @@ let rec type_text environment (t : type_expression) : string option =
   | Type_apply { constructor = "List"; arguments = [ item ] } ->
     let* item = type_text environment item in
     Some (item ^ " Rlist.t")
+  | Type_apply { constructor = "Dict"; arguments = [ { shape = Type_name "Str"; _ }; value ] } ->
+    (* The library's Dict is keyed by Str, the parser's one kind (docs/builtins.md). *)
+    let* value = type_text environment value in
+    Some (value ^ " Rdict.t")
+  | Type_apply { constructor = "Set"; arguments = [ { shape = Type_name "Str"; _ } ] } -> Some "Rset.t"
   | Type_apply { constructor = "Try"; arguments = [ ok; error ] } ->
     let ok = type_text environment ok and error = type_text environment error in
     let* ok = ok in

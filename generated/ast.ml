@@ -150,3 +150,12 @@ end) names (properties) in
 (Rlist.concat (names) ((rest_names (rest))))
 end))
 end
+
+(* port-suspect 4 long-function: 53 lines (Roc line 310) *)
+let global_names_of (library : library) : Rstr.t Rlist.t =
+begin
+let core = (Rlist.of_list [ "console"; "Math"; "Object"; "String"; "Array"; "Number"; "NaN"; "Infinity"; "setTimeout"; "setInterval"; "clearTimeout"; "clearInterval"; "Error"; "TypeError"; "RangeError"; "ReferenceError"; "SyntaxError"; "Map"; "Set" ]) in
+(match library with
+| Core -> (core)
+| Canvas -> ((Rlist.concat (core) ((Rlist.of_list [ "background"; "fill"; "noFill"; "stroke"; "noStroke"; "line"; "rect"; "circle"; "ellipse"; "polygon"; "text"; "forward"; "back"; "turn"; "penUp"; "penDown"; "goto"; "mouseX"; "mouseY"; "keyIsDown"; "onClick"; "onCollect" ])))))
+end

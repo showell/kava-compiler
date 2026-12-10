@@ -1827,3 +1827,10 @@ end)) in
 in
 loop_1 parser statements
 end
+
+let program_of (text : Rstr.t) (library : Ast.library) : (Ast.program, Lexer.fault) result =
+begin
+let* tried_1 = (unresolved_program_of (text)) in
+let unresolved = tried_1 in
+Ok ((Resolve.program (unresolved) (library)))
+end

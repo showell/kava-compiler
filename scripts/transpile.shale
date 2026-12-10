@@ -112,6 +112,11 @@ function main()
   local census = {}
   for l in lines(r.out) do if starts_with(l, "census: ") then push(census, sub(l, 9)) end end
   replace(OUT .. "/census.txt", join(census, "\n") .. "\n")
+  -- A run that writes generated/ also writes the census where the
+  -- improvement lane reads it.
+  if real(OUT_ML) == real("generated") then
+    replace("reports/shape_census.txt", "# The shape census of the layers in generated/ (transpiler/census.ml), ranked;\n# written by scripts/transpile.shale. For the improvement lane.\n" .. join(census, "\n") .. "\n")
+  end
   if r.code ~= 0 then fail(WHO .. ": the transpiler wrote nothing for some module (above)") end
   return nil
 end

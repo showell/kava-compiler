@@ -852,5 +852,8 @@ let start = ({ out = ((header) ^ "\n"); count = 0 } : lines) in
 end)
 | Error (fault) -> ((Rstr.concat (((header) ^ "\n")) ((Token_lines.fault_line (fault))))))
 
+let resolved_lines_of (text : Rstr.t) : Rstr.t =
+(lines_of ((Parser.program_of (text) (Ast.Core))))
+
 let unresolved_lines_of (text : Rstr.t) : Rstr.t =
 (lines_of ((Parser.unresolved_program_of (text))))
