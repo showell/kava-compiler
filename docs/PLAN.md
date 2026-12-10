@@ -171,12 +171,14 @@ transpiler's refusals, the fragments it needed and the size of the
 support library are the measure, and that measure decides how the reader,
 the checks and the backends are ported.
 
-## The cutover
+## The cutover, layer by layer
 
-Once every oracle matches, the port changes mode: the OCaml becomes the
-source, improved by hand, and the transpiler's job is done. From then on
-the generated-code gate (gate 4) and the oracles' freshness check retire;
-the oracle compare stays as the parser's regression test.
+Once a layer's oracles match (the lexer's tokens; then the parser's trees;
+then the resolved trees), that layer changes mode: its OCaml becomes the
+source, owned and improved by hand, and the transpiler moves on to the next
+layer. Improving it is expected, not optional: the aim is OCaml better than
+the Roc it came from. For a layer past its cutover, gate 4 no longer
+regenerates its files; the oracle compare stays as its regression test.
 
 ## Improving the code after the cutover
 
