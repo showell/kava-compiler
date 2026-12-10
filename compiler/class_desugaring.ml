@@ -210,27 +210,26 @@ let class_desugared ~name ~(parent : Parser_basics.parent) ~(body : class_body) 
     | Written written -> written
     | Default -> (
       let plain : Ast.function_definition =
-        { function_name = ""; function_parameters = Rlist.empty; function_binding = Plain; function_names = Rlist.empty; function_statements = Rlist.empty;
+        { function_name = ""; function_parameters = { names = Rlist.empty; binding = Plain }; function_names = Rlist.empty; function_statements = Rlist.empty;
           function_capture = Captures_nothing; function_form = Ordinary; function_position = position }
       in
       match parent with
       | Base -> plain
       | Extends parent_class ->
         let forwarded = Ast.Call (named ("#construct " ^ parent_class.name), Rlist.of_list [ Ast.Single this; Spread (named "#arguments", position) ], position) in
-        { plain with function_parameters = Rlist.of_list [ "#arguments" ]; function_binding = passed_on; function_names = Rlist.of_list [ "#arguments" ];
+        { plain with function_parameters = { names = Rlist.of_list [ "#arguments" ]; binding = passed_on }; function_names = Rlist.of_list [ "#arguments" ];
           function_statements = Rlist.of_list [ Ast.Expression forwarded ] })
   in
   (* A function taking `this` first: its parameters, its pattern's items and its names. *)
   let with_this (definition : Ast.function_definition) : Ast.function_definition =
     let instance_parameter : Ast.defaulted_pattern = { pattern = bound "this"; default = No_default } in
     let binding : Ast.parameter_binding =
-      match definition.function_binding with
+      match definition.function_parameters.binding with
       | Plain -> Plain
       | Patterned { items; rest } -> Patterned { items = Rlist.concat (Rlist.of_list [ instance_parameter ]) items; rest }
     in
     { definition with
-      function_parameters = Rlist.concat (Rlist.of_list [ "this" ]) definition.function_parameters;
-      function_binding = binding;
+      function_parameters = { names = Rlist.concat (Rlist.of_list [ "this" ]) definition.function_parameters.names; binding };
       function_names = Rlist.concat (Rlist.of_list [ "this" ]) definition.function_names }
   in
   let inherited_parts, super_parts =
@@ -251,11 +250,11 @@ let class_desugared ~name ~(parent : Parser_basics.parent) ~(body : class_body) 
   let methods_table = Ast.Object_lit (Rlist.of_list (inherited_parts @ own_parts @ super_parts)) in
   let construct = { (with_this constructor) with function_name = "" } in
   let parameters, binding, forwarded =
-    match constructor.function_binding with
+    match constructor.function_parameters.binding with
     | Plain ->
-      ( constructor.function_parameters,
+      ( constructor.function_parameters.names,
         Ast.Plain,
-        List.rev (Rlist.fold_left (fun forwarded parameter -> Ast.Single (named parameter) :: forwarded) [] constructor.function_parameters) )
+        List.rev (Rlist.fold_left (fun forwarded parameter -> Ast.Single (named parameter) :: forwarded) [] constructor.function_parameters.names) )
     | Patterned _ -> (Rlist.of_list [ "#arguments" ], passed_on, [ Ast.Spread (named "#arguments", position) ])
   in
   let class_names = Rlist.concat (Rlist.of_list [ name ]) inherited.class_names in
@@ -263,8 +262,7 @@ let class_desugared ~name ~(parent : Parser_basics.parent) ~(body : class_body) 
   let own_table = named ("#methods " ^ name) in
   let maker : Ast.function_definition =
     { function_name = name;
-      function_parameters = parameters;
-      function_binding = binding;
+      function_parameters = { names = parameters; binding };
       function_names = Rlist.append parameters "this";
       function_statements =
         Rlist.of_list [ Ast.Declare (Const, Rlist.of_list [ declared "this" (Instance (class_names, own_table)) ]); Expression constructs; Return this ];

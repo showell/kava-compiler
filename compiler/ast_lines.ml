@@ -447,13 +447,13 @@ and print_expressions printer ~parent ~field expressions =
   Rlist.iter expressions (fun expression -> print_expression printer ~parent ~field expression)
 
 and print_function printer ~parent ~field
-    ({ function_name; function_parameters; function_binding; function_names; function_statements; function_capture; function_form; function_position } :
+    ({ function_name; function_parameters = { names = parameter_names; binding }; function_names; function_statements; function_capture; function_form; function_position } :
       Ast.function_definition) =
   print_node printer ~parent ~field "FunctionDefinition";
   let id = printer.last_node in
   print_text printer ~parent:id ~field:"name" function_name;
-  print_texts printer ~parent:id ~field:"parameters" function_parameters;
-  print_parameter_binding printer ~parent:id ~field:"binding" function_binding;
+  print_texts printer ~parent:id ~field:"parameters" parameter_names;
+  print_parameter_binding printer ~parent:id ~field:"binding" binding;
   print_texts printer ~parent:id ~field:"names" function_names;
   print_statements printer ~parent:id ~field:"statements" function_statements;
   print_attribute printer ~parent:id ~field:"capture" [ capture_text function_capture ];

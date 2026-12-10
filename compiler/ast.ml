@@ -35,7 +35,10 @@ type expression = Number of float * Lexer.spelling | Text of Rstr.t | Template o
 
 and element = Single of expression | Spread of expression * Lexer.source_position
 
-and function_definition = { function_name : Rstr.t; function_parameters : Rstr.t Rlist.t; function_binding : parameter_binding; function_names : Rstr.t Rlist.t; function_statements : statement Rlist.t; function_capture : capture; function_form : form; function_position : Lexer.source_position }
+and function_definition = { function_name : Rstr.t; function_parameters : parameters; function_names : Rstr.t Rlist.t; function_statements : statement Rlist.t; function_capture : capture; function_form : form; function_position : Lexer.source_position }
+
+(* A function's parameters: their names in order, and how they bind. *)
+and parameters = { names : Rstr.t Rlist.t; binding : parameter_binding }
 
 and parameter_binding = Plain | Patterned of { items : defaulted_pattern Rlist.t; rest : rest }
 

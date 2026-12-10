@@ -149,10 +149,14 @@ and fun_ (scopes : scopes) (definition : Ast.function_definition) : Ast.function
   let inner = enter scopes definition.function_names in
   {
     definition with
-    function_binding =
-      (match definition.function_binding with
-       | Plain -> Plain
-       | Patterned { items; rest } -> Ast.Patterned { items = Rlist.map items (defaulted_pattern inner); rest = pattern_rest inner rest });
+    function_parameters =
+      {
+        definition.function_parameters with
+        binding =
+          (match definition.function_parameters.binding with
+           | Plain -> Plain
+           | Patterned { items; rest } -> Ast.Patterned { items = Rlist.map items (defaulted_pattern inner); rest = pattern_rest inner rest });
+      };
     function_statements = Rlist.map definition.function_statements (statement inner);
   }
 

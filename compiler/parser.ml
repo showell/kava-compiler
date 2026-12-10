@@ -31,9 +31,6 @@ type pattern_mode = Declaring | Assigning
 
 type naming = Declared | Expressed
 
-(* A function's parameters: their names in order, and how they bind. *)
-type parameters = { names : string Rlist.t; binding : Ast.parameter_binding }
-
 (* An operator a binary level reads: its spelling and its tree. *)
 type operator_spelling = { punct : string; operator : Ast.binary_operator }
 
@@ -286,7 +283,7 @@ and function_body parser ~name ~parameters ~position ~functions_before : Ast.fun
   let body, after = block { parser with enclosing = Rlist.empty } in
   let names = or_fault (Scope_layout.scope_names parameters.names body.block_statements) in
   let definition : Ast.function_definition =
-    { function_name = name; function_parameters = parameters.names; function_binding = parameters.binding; function_names = names;
+    { function_name = name; function_parameters = parameters; function_names = names;
       function_statements = body.block_statements; function_capture = capture_since after functions_before; function_form = Ordinary;
       function_position = position }
   in
@@ -294,11 +291,11 @@ and function_body parser ~name ~parameters ~position ~functions_before : Ast.fun
 
 (* `(a, [b, c] = d, ...rest)`: the names in order, each once, and the
    binding, Plain when every parameter is a name with no default. *)
-and parameter_list parser : parameters * state =
+and parameter_list parser : Ast.parameters * state =
   let rec more state ~names ~items ~rest ~plain =
     if is_punct state ")" then
       let binding = if plain then Ast.Plain else Ast.Patterned { items = Rlist.of_list (List.rev items); rest } in
-      ({ names; binding }, next_state state)
+      (({ names; binding } : Ast.parameters), next_state state)
     else begin
       let rests = is_punct state "..." in
       let bound, after_pattern = pattern (if rests then next_state state else state) Declaring in
@@ -357,7 +354,7 @@ and arrow parser : Ast.expression * state =
     match (current_token parser).kind with
     | Name _ ->
       let name, after = or_fault (name_here parser "a parameter's name") in
-      ({ names = Rlist.of_list [ name ]; binding = Ast.Plain }, after)
+      (({ names = Rlist.of_list [ name ]; binding = Ast.Plain } : Ast.parameters), after)
     | _ -> parameter_list parser
   in
   let onward = or_fault (expect_punct after_parameters "=>") in
@@ -367,7 +364,7 @@ and arrow parser : Ast.expression * state =
   else
     let value, after = assignment onward in
     let definition : Ast.function_definition =
-      { function_name = ""; function_parameters = parameters.names; function_binding = parameters.binding; function_names = parameters.names;
+      { function_name = ""; function_parameters = parameters; function_names = parameters.names;
         function_statements = Rlist.of_list [ Ast.Return value ]; function_capture = capture_since after functions_before; function_form = Ordinary;
         function_position = site }
     in
@@ -601,7 +598,7 @@ and function_expression parser site : Ast.expression * state =
       { declarator_pattern = Leaf (To_name (name, Unresolved, site)); declarator_init = Initialized (Function definition); declarator_position = site }
     in
     let wrapper : Ast.function_definition =
-      { function_name = ""; function_parameters = Rlist.empty; function_binding = Plain; function_names = Rlist.of_list [ name ];
+      { function_name = ""; function_parameters = { names = Rlist.empty; binding = Plain }; function_names = Rlist.of_list [ name ];
         function_statements = Rlist.of_list [ Ast.Declare (Self_name, Rlist.of_list [ self ]); Ast.Return (Ast.Name (name, Unresolved, site)) ];
         function_capture = Captures; function_form = Ordinary; function_position = site }
     in
