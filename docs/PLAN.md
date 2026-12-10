@@ -199,9 +199,8 @@ packages by path (`js/roc/main.roc`, `kava/roc/main.roc`) and prints.
    `compiler/lexer.ml`. Improved by hand since: the printer (one Buffer,
    labelled arguments), ParserBasics (a token array, plain ints, options),
    ScopeLayout and NumberText (folds, digits as a string), ClassDesugaring
-   (labelled arguments, folds). Parser itself waits on how its faults travel
-   (an exception caught at the entry, or results), and every rename waits
-   on Steve; Ast keeps the Roc's shape while Resolve is generated.
+   (labelled arguments, folds). Parser itself followed ("Handoff", below);
+   Ast keeps the Roc's shape while Resolve is generated.
 6. **ScopeLayout and Resolve,** held to the resolved trees. Done: 1264 of
    1264 resolved trees. Resolve is the one generated module now; it
    consumes the cut-over Ast, whose shape (fields, Rlist sequences) stays
@@ -354,63 +353,39 @@ compiler/ (parser 81, ast 8, lexer 2) and 15 in generated/resolve.ml;
 census 2 findings (Ast's loose fields, deferred until Resolve cuts over);
 number report 51 call sites.
 
-**Decided, not yet done.**
+**Done since** (the parser-rewrite branch, merged at d4d7947, and
+parser-polish after it).
 - *Faults:* one exception, `Fault of Lexer.fault`, raised inside Parser
   where a parse fails and caught only in `Parser.unresolved_program_of`,
-  which still returns a result. Nothing outside Parser sees it; write that
-  rule in parser.ml's header (and an .mli that doesn't export it).
-- *Step 6, Parser itself,* in three slices, a commit each (statements,
-  expressions, functions and classes): the Fault exception in place of the
-  108 Early_return lines and the Try `let*` plumbing; `(value, parser)`
-  pairs in place of `Parser_basics.parsed` (ParserBasics, ScopeLayout and
-  ClassDesugaring follow); refs and `loop_N` local functions made plain;
-  lists built by folds or reversed accumulators; the `( = ) (a) (b)` prefix
-  forms written infix.
-- *Renames, all approved:* printer `lines` → `printer`, `lines_with_*` →
-  `print_*`, `~under` → `~parent`, `lines.count` → `last_node`;
-  assigning_error → assignment_refusal; jump_label_label → label_name;
-  loop_statement_bound_unbound → loop_binding; jump_allowed_refused →
-  jump_verdict; unary_no_operator_operator_prefixed → unary_prefix;
-  postfix_no_step_stepped → postfix_step; level_item → operator_spelling;
-  Ast while_test_placement → test_placement, switch_case_condition →
-  case_test, try_statement_handler → handler, try_statement_finalizer →
-  finalizer, catch_clause_parameter → catch_binding; class_body_constructor
-  → constructor_kind; position fields and parameters named `at` →
-  `position`; `before : int` (a function count) → `functions_before`;
-  keyword renames `object_` → `receiver`, `method_` → `method_name`,
-  `class_` → `class_expression`.
-- *Step 7, Ast's anonymous unions:* each rename in compiler/ast.ml needs its
-  port/names.txt line in the same commit (the key form is already there:
-  `Ast.Case.test case_test`), or the transpile run stops: main.ml
-  refuses a named cut-over type compiler/ no longer declares, in a cut-over
-  module a generated one imports (directly or through another). Gate 4 then
-  shows generated/resolve.ml agreeing (it matches on these constructors).
-  Parser's own types are free: Resolve imports no Parser, so dropping or
-  renaming them needs no names.txt line (the check was narrowed to imported
-  modules in slice 1, when it refused a parser type the rewrite dropped).
-
-**Done since.** Slice 1, statements (parser-rewrite branch): `Fault`, its
-one handler in `unresolved_program_of`, parser.mli, `(value, state)` pairs
-for the statement functions; the expression, function and class functions
-still return results and Parsed records, crossed by `bridged` until their
-slices. Slice 2, every other function of parser.ml (expressions, patterns,
-functions and classes) in the same shape; `bridged` is left only where
-ParserBasics and ClassDesugaring give Parsed records, until slice 3 makes
-them give pairs. Slice 3: they do (results of pairs, as the Fault rule
-keeps the exception inside Parser), Parsed is gone, and so is `bridged`.
-Step 7: Ast's five anonymous unions renamed (test_placement, case_test,
-handler, finalizer, catch_binding), each with its names.txt line. Step 8,
-the sweep: the last markers in compiler/ cleared (Ast.pattern_names and
-global_names_of, Lexer.scan_number without Early_return), and their
-feedback is in "Marker feedback so far" above. Held counts now: markers 0
-in compiler/ (15 in generated/resolve.ml, untouched); census 2; number
-report 40. Not done: the printer renames (`lines` -> `printer`,
-`lines_with_*` -> `print_*`, `~under` -> `~parent`, `lines.count` ->
-`last_node`) and `class_` -> `class_expression` in ast_lines.ml, which is
-outside parser.ml's slices.
-- *Step 8:* the marker sweep and its feedback (which markers were right,
-  noise or misleading, as each improvement commit has recorded), held counts
-  moved with reasons.
+  which still returns a result. parser.ml's header states the rule, and
+  parser.mli exports that function alone. The modules the parser calls
+  (ParserBasics, ScopeLayout, ClassDesugaring) return their faults as
+  results, which `or_fault` raises (62 sites at the merge).
+- *Step 6, Parser itself,* in three slices: statements; then every other
+  function of parser.ml (expressions, patterns, functions and classes);
+  then ParserBasics and ClassDesugaring giving results of `(value, state)`
+  pairs, so `Parser_basics.parsed` and the slices' `bridged` are gone. No
+  Early_return, `let*` plumbing, refs or `loop_N` is left in parser.ml;
+  lists are built with reversed accumulators or folds.
+- *Renames:* jump_label_label → label_name; loop_statement_bound_unbound →
+  loop_binding; jump_allowed_refused → jump_verdict;
+  unary_no_operator_operator_prefixed → unary_prefix; level_item →
+  operator_spelling; class_body_constructor → constructor_kind; `at` →
+  `position` and `before` → `functions_before`; `object_` → `receiver`
+  and `method_` → `method_name` in ClassDesugaring. Two lapsed because the
+  types became options: assigning_error (its `Unsupported` tag was never
+  built, so assignment_operator gives an `option`) and
+  postfix_no_step_stepped (it was `Ast.step option`).
+- *Step 7, Ast's anonymous unions:* test_placement, case_test, handler,
+  finalizer and catch_binding, each with its port/names.txt line. Such a
+  rename needs that line in the same commit, or the transpile run stops:
+  main.ml refuses a named type that compiler/ no longer declares, in a
+  cut-over module a generated one imports, directly or through another
+  (Cut_over_shapes.checked_modules). Parser's own types are free, since
+  Resolve imports no Parser.
+- *Step 8, the sweep:* no markers left in compiler/ (15 in
+  generated/resolve.ml); their feedback is in "Marker feedback so far"
+  above. Held counts: census 2; number report 40.
 
 **Traps met.**
 - OCaml evaluates function arguments and both sides of `@` right to left:
