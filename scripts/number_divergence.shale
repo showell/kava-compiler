@@ -43,35 +43,53 @@ function reach(kind)
   return "the library's own rules, held to Roc's repl outputs by test/test_roc.ml; F64.from_str reads every number token, so the token oracles exercise it; trees print numbers as bits, so F64.to_str is taken only for NumberText's texts, and whether an oracle does is not measured"
 end
 
--- The newlines of [text], and nothing else.
-function newlines_of(text)
-  local n = #split(text, "\n") - 1
+-- [text] as code alone: each comment (nested ones too) and each string's
+-- text taken out, read as OCaml's lexer reads them (a string inside a
+-- comment is a string, so a `*)` in it closes nothing; a character literal
+-- such as '"' starts no string), every newline kept, so each line keeps its
+-- number. A string becomes "".
+function code_only(text)
   local kept = {}
-  for k = 1, n do push(kept, "\n") end
-  return join(kept, "")
-end
-
--- [text] with its OCaml comments taken out (nested ones too), each comment's
--- newlines kept, so every line keeps its number.
-function without_comments(text)
-  local kept = {}
+  local n = #text
   local depth = 0
-  local at = 1
-  while true do
-    local open = find(text, "(*", at)
-    local close = find(text, "*)", at)
-    if open == nil and close == nil then break end
-    if close == nil or (open ~= nil and open < close) then
-      if depth == 0 then push(kept, sub(text, at, open - 1)) else push(kept, newlines_of(sub(text, at, open - 1))) end
+  local i = 1
+  local start = 1
+  while i <= n do
+    local c = sub(text, i, i)
+    local two = sub(text, i, i + 1)
+    if c == "\"" then
+      if depth == 0 then push(kept, sub(text, start, i - 1)) end
+      local j = i + 1
+      while j <= n and sub(text, j, j) ~= "\"" do
+        if sub(text, j, j) == "\\" then j = j + 1 end
+        if sub(text, j, j) == "\n" then push(kept, "\n") end
+        j = j + 1
+      end
+      if depth == 0 then push(kept, "\"\"") end
+      i = j + 1
+      start = i
+    elseif c == "'" and (sub(text, i + 2, i + 2) == "'" or (sub(text, i + 1, i + 1) == "\\" and find(sub(text, i + 2, i + 6), "'") ~= nil)) then
+      local close = i + 2
+      if sub(text, i + 1, i + 1) == "\\" then close = i + 1 + find(sub(text, i + 2, i + 6), "'") end
+      -- A character literal is code at depth 0 (it stays); in a comment it is skipped.
+      i = close + 1
+      if depth > 0 then start = i end
+    elseif two == "(*" then
+      if depth == 0 then push(kept, sub(text, start, i - 1)) end
       depth = depth + 1
-      at = open + 2
+      i = i + 2
+      start = i
+    elseif two == "*)" and depth > 0 then
+      depth = depth - 1
+      i = i + 2
+      start = i
     else
-      if depth > 0 then push(kept, newlines_of(sub(text, at, close - 1))) end
-      if depth > 0 then depth = depth - 1 end
-      at = close + 2
+      if depth > 0 and c == "\n" then push(kept, "\n") end
+      i = i + 1
+      if depth > 0 then start = i end
     end
   end
-  if depth == 0 then push(kept, sub(text, at)) end
+  if depth == 0 then push(kept, sub(text, start)) end
   return join(kept, "")
 end
 
@@ -84,7 +102,7 @@ function definitions()
     local module_name = upper(sub(basename(p), 1, 1)) .. sub(basename(p), 2, -4)
     local current = nil
     -- Comments name functions they don't call; they go first.
-    for l in lines(without_comments(read(p))) do
+    for l in lines(code_only(read(p))) do
       local m = re_find(l, "^(?:let|and)(?: rec)? ([a-z_][a-zA-Z_0-9']*)")
       if m ~= nil then
         current = {name = module_name .. "." .. m.groups[1], module = module_name, base = m.groups[1], body = sub(l, #m.text + 1)}
@@ -162,11 +180,11 @@ function sites()
       -- A comment names no call, and a string's text (a crash's message) none
       -- either; the markers are comments, read from the raw line.
       local raw = lines(read(p))
-      for code in lines(without_comments(read(p))) do
+      for code in lines(code_only(read(p))) do
         n = n + 1
         local whole = raw[n]
         -- A string's text (a crash's message) names no call.
-        local l = re_replace(code, "\"([^\"\\\\]|\\\\.)*\"", "\"\"")
+        local l = code
         local place = folder .. "/" .. basename(p)
         for kind in {"past 63 bits", "unsupported", "silent wrap", "F64 text"} do
           for name in by_kind[kind] do

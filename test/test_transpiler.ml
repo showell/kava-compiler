@@ -1029,5 +1029,11 @@ let () =
   check "a declined field stays a Str, with its marker"
     (let t = declaration_text (decide [ start; add (concat (variable "line") (variable "out")) ]) in
      contains_text t "string-builder-declined: M.add prepends to it" && contains_text t "out : Rstr.t");
+  (* A named type of a cut-over module must still be declared there. *)
+  let ocaml = "type plain = A\n\nand switch_case_condition =\nMatches of int | Otherwise\n\ntype 'a parsed = { value : 'a }\ntype (_, _) pair_of = P\n" in
+  check "a declared type is found" (Cut_over_shapes.declares_type ocaml "switch_case_condition");
+  check "a parameterized type is found" (Cut_over_shapes.declares_type ocaml "parsed");
+  check "a type renamed by hand is refused" (not (Cut_over_shapes.declares_type ocaml "case_test"));
+  check "a prefix of a declared name is no declaration" (not (Cut_over_shapes.declares_type ocaml "switch_case"));
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

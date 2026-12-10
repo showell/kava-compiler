@@ -111,6 +111,23 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
         (path, whole, final, named @ local_records, ambiguous, reached, unreachable, refusals, index))
       annotated
   in
+  (* A type the run names in a cut-over module must still be declared by
+     that module's hand-owned OCaml, under the name names.txt gives it. *)
+  let compiler_folder = Filename.concat (Filename.dirname port_folder) "compiler" in
+  List.iter
+    (fun (_, (whole : Syntax.roc_module), _, named, _, _, _, _, _) ->
+      if List.mem whole.module_name cut_over then begin
+        let path = Filename.concat compiler_folder (Names.snake_case whole.module_name ^ ".ml") in
+        let text = if Sys.file_exists path then In_channel.with_open_bin path In_channel.input_all else "" in
+        List.iter
+          (fun (d : Syntax.type_declaration) ->
+            let ocaml = Names.type_name names d.type_name in
+            if not (Cut_over_shapes.declares_type text ocaml) then
+              Tool_output.malformed "%s.%s (named for %s) is named %s, which %s does not declare: rename it there, or give port/names.txt its new name"
+                whole.module_name d.type_name (Option.value d.named_for ~default:"a place") ocaml path)
+          named
+      end)
+    prepared;
   (* The run's declared types, each anonymous one named: one list everywhere. *)
   let declared =
     Equality.declared_types

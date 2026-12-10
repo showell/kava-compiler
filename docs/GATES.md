@@ -98,7 +98,9 @@ every run in one line, which never fails:
 library functions of each kind, then for each kind what the oracles can
 say about it, each module's count and its sites by line. It reads the code
 as it is, so nothing in it is held. Every call counts, several on a line
-included; a crash message's text names no call.
+included. Comments and strings name no call: both are taken out as OCaml's
+lexer reads them (a string inside a comment is a string; a character
+literal such as '"' starts none), each newline kept so line numbers hold.
 
 - **past 63 bits**: a call, in `generated/` or `compiler/`, of a library
   function that raises `Crash.past_63_bits`, directly or through another

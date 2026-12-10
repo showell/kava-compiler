@@ -193,3 +193,33 @@ let roc_module t (m : roc_module) : roc_module =
   in
   let needed = List.filter (fun i -> i <> module_name && not (List.mem i m.imports)) (List.sort_uniq compare (List.map module_of !used)) in
   { rewritten with imports = m.imports @ needed }
+
+(* Whether OCaml source [text] declares a type named [name]: a line that
+   starts `type` or `and`, then any type parameters (`'a`, `('a, 'b)`),
+   then the name, then ` =` or the line's end. A type the transpiler names
+   in a cut-over module (an anonymous union or record) must be one the
+   module's hand-owned OCaml still declares, or the generated code would
+   name a type that is gone (main.ml refuses the run). *)
+let declares_type text name =
+  let after prefix line =
+    let n = String.length prefix in
+    if String.length line >= n && String.sub line 0 n = prefix then Some (String.sub line n (String.length line - n)) else None
+  in
+  let rec skip_parameters rest =
+    let rest = String.trim rest in
+    if rest = "" then rest
+    else if rest.[0] = '\'' then
+      match String.index_opt rest ' ' with Some at -> skip_parameters (String.sub rest at (String.length rest - at)) | None -> ""
+    else if rest.[0] = '(' && String.length rest > 1 && rest.[1] = '\'' then
+      match String.index_opt rest ')' with Some at -> skip_parameters (String.sub rest (at + 1) (String.length rest - at - 1)) | None -> ""
+    else rest
+  in
+  List.exists
+    (fun line ->
+      let line = String.trim line in
+      match (match after "type " line with Some rest -> Some rest | None -> after "and " line) with
+      | None -> false
+      | Some rest -> (
+        let rest = skip_parameters (match after "nonrec " (String.trim rest) with Some r -> r | None -> rest) in
+        match after name rest with Some tail -> String.trim tail = "" || (String.trim tail).[0] = '=' | None -> false))
+    (String.split_on_char '\n' text)
