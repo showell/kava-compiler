@@ -14,7 +14,7 @@ type enclosure = Looping | Switching | Loop_label of string | Block_label of str
 (* What `this` and `super` mean where the parser is: outside any class
    member, or in a class's constructor, method or static method; the class
    types are Class_desugaring's. *)
-type receiver = Outside_members | Constructing of Class_desugaring.class_code | In_method of Class_desugaring.class_code | In_static
+type receiver = Outside_class_members | Constructing of Class_desugaring.class_code | In_method of Class_desugaring.class_code | In_static
 
 (* The parser's state (parser_basics.ml says each field): the tokens, the
    bracket table, the current token's index, the function count, the

@@ -16,7 +16,7 @@ type enclosure = Looping | Switching | Loop_label of string | Block_label of str
 (* What `this` and `super` mean where the parser is: outside any class
    member, or in a class's constructor, method or static method; the class
    types are Class_desugaring's. *)
-type receiver = Outside_members | Constructing of Class_desugaring.class_code | In_method of Class_desugaring.class_code | In_static
+type receiver = Outside_class_members | Constructing of Class_desugaring.class_code | In_method of Class_desugaring.class_code | In_static
 
 (* The tokens are an array, read once per lookahead; the lexer gives a
    list, and [start] converts it once. The last token is always the lexer's End. [close_indices] is built once with
@@ -63,7 +63,7 @@ let start (tokens : Lexer.token list) ~(class_names : string list) : state =
   let tokens = Array.of_list tokens in
   let count = Array.length tokens in
   if count > 0 && tokens.(count - 1).kind = End then
-    { tokens; close_indices = bracket_close_indices tokens; token_index = 0; functions = 0; enclosing = []; class_names = String_set.of_list class_names; classes = String_map.empty; receiver = Outside_members }
+    { tokens; close_indices = bracket_close_indices tokens; token_index = 0; functions = 0; enclosing = []; class_names = String_set.of_list class_names; classes = String_map.empty; receiver = Outside_class_members }
   else invalid_arg "Parser_basics.start: the tokens must end with End"
 
 (* Whether [name] is a class's name, declared anywhere in the program. *)

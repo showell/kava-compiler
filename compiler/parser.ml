@@ -168,7 +168,7 @@ let this_expression parser : Ast.expression * state =
   | Constructing code -> (this, { after with receiver = Constructing { code with this_used = true } })
   | In_method _ -> (this, after)
   | In_static -> refuse_class parser This_in_static
-  | Outside_members -> refuse_class parser This_outside
+  | Outside_class_members -> refuse_class parser This_outside
 
 (* `super.method` in a method, [code] the method's and [parent] its class's
    parent: refused unless the parent has the method. *)
@@ -354,7 +354,7 @@ and class_body parser parent : Class_desugaring.class_body * state =
       | In_static ->
         if List.mem_assoc key statics then refuse (Two_statics key);
         more state ~constructor ~methods ~statics:((key, written) :: statics) ~supers
-      | Outside_members -> invalid_arg "Parser.class_body: a member's parse lost the receiver it was given"
+      | Outside_class_members -> invalid_arg "Parser.class_body: a member's parse lost the receiver it was given"
     end
   in
   more parser ~constructor:Class_desugaring.Default ~methods:[] ~statics:[] ~supers:[]
@@ -715,7 +715,7 @@ and function_name parser : string option * state =
    and body are parsed outside any class member, and the state after has
    [receiver], the enclosing code's, again. *)
 and function_rest parser ~receiver ~name ~position : Ast.function_definition * state =
-  let parameters, after_parameters = parameter_list { parser with receiver = Outside_members } in
+  let parameters, after_parameters = parameter_list { parser with receiver = Outside_class_members } in
   let definition, after = function_body after_parameters ~name ~parameters ~position ~functions_before:parser.functions in
   (definition, { after with receiver })
 
@@ -776,7 +776,7 @@ and property parser : Ast.property * state =
     let value, after = assignment (next_state after_key) in
     ({ key = key; value = with_name_given value key }, after)
   else if is_punct after_key "(" then
-    let parameters, after_parameters = parameter_list { after_key with receiver = Outside_members } in
+    let parameters, after_parameters = parameter_list { after_key with receiver = Outside_class_members } in
     let definition, after = function_body after_parameters ~name:(Some key) ~parameters ~position:site ~functions_before:after_key.functions in
     ({ key = key; value = Ast.Function definition }, { after with receiver = parser.receiver })
   else
@@ -801,7 +801,7 @@ and super_expression parser : Ast.expression * state =
   | In_method ({ parent = Extends parent; _ } as code) ->
     if is_punct after "." then super_method parser ~code ~parent else refuse Super_unexpected
   | In_static -> refuse Super_in_static
-  | Constructing { parent = Base; _ } | In_method { parent = Base; _ } | Outside_members -> refuse Super_unexpected
+  | Constructing { parent = Base; _ } | In_method { parent = Base; _ } | Outside_class_members -> refuse Super_unexpected
 
 (* `super(arguments)` in a constructor: the parent's constructor called
    with `this` first. *)

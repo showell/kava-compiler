@@ -12,8 +12,8 @@ module String_set = Set.Make (String)
 let redeclaration position name = Parser_basics.fault_at position ("SyntaxError: Identifier '" ^ name ^ "' has already been declared")
 
 (* A scope's layout so far: its names, newest first; every name it holds;
-   and the names `let` or `const` declared (lexical). *)
-type layout = { names : string list; held : String_set.t; lexical : String_set.t }
+   and the names `let` or `const` declared (lexical_names). *)
+type layout = { names : string list; held : String_set.t; lexical_names : String_set.t }
 
 (* [layout] with each of [names] declared by `let` or `const` at
    [position], or the first redeclaration's fault; it stops there. *)
@@ -22,7 +22,7 @@ let rec declare_lexical (layout : layout) position (names : string list) : (layo
   | [] -> Ok layout
   | name :: rest ->
     if String_set.mem name layout.held then Error (redeclaration position name)
-    else declare_lexical { names = name :: layout.names; held = String_set.add name layout.held; lexical = String_set.add name layout.lexical } position rest
+    else declare_lexical { names = name :: layout.names; held = String_set.add name layout.held; lexical_names = String_set.add name layout.lexical_names } position rest
 
 (* [layout] with each of [declarators] declared, stopping at the first fault. *)
 let rec declare_declarators (layout : layout) (declarators : Ast.declarator list) : (layout, Lexer.fault) result =
@@ -40,14 +40,14 @@ let scope_names (leading_names : string list) (statements : Ast.statement list) 
     match statements with
     | [] -> Ok (List.rev layout.names)
     | Function_declaration { definition = { name; _ } as definition; _ } :: rest ->
-      if String_set.mem name layout.lexical then Error (redeclaration definition.position name)
+      if String_set.mem name layout.lexical_names then Error (redeclaration definition.position name)
       else if String_set.mem name layout.held then declare layout rest
       else declare { layout with names = name :: layout.names; held = String_set.add name layout.held } rest
     | Declare (_, declarators) :: rest -> (
       match declare_declarators layout declarators with Ok layout -> declare layout rest | Error _ as fault -> fault)
     | _ :: rest -> declare layout rest
   in
-  declare { names = List.rev leading_names; held = String_set.of_list leading_names; lexical = String_set.empty } statements
+  declare { names = List.rev leading_names; held = String_set.of_list leading_names; lexical_names = String_set.empty } statements
 
 (* The first name [names] holds twice, if any. *)
 let repeated_name (names : string list) =
