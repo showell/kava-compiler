@@ -65,7 +65,8 @@ layer above them matched its own; then they retired, by the policy "a
 layer's oracle retires once the next layer matches its own; the final
 layer's oracle stays as the end-to-end proof" (docs/GATES.md, gate 3).
 kava's modes for them stay in roc-js-interpreter. `oracles/README.md` says
-the layout; `oracles/MANIFEST` names the roc-js-interpreter commit and the kava build that wrote them.
+the layout; `oracles/MANIFEST` names the roc-js-interpreter commit and the
+kava build that wrote them.
 
 The inputs are every `.js` file in `js/tests` and `js/tests/refused`, and
 the two blanked texts of every `.kava` program the reader accepts (kava's
@@ -570,7 +571,7 @@ against the code at 05153a0 first.
 | AR3 stale docs | will do the ones still stale |
 | AR4 coverage gaps, %g numbers | already fixed (gates-harden) |
 | AR5 quadratic fold in switch_statement | will do: List.concat_map |
-| AR6 function_definition.names, two-tag unions, `if … then true` | will do: `locals`; label alias; `||`; the two-tag unions (test, case_test, scoping) become options if time allows |
+| AR6 function_definition.names, two-tag unions, `if … then true` | done: `locals`, the label alias and `||` on cleanup; the two-tag unions (test, case_test, scoping) as options on cleanup-2 |
 | gates-harden review 8, 9, 15, 17 | not attempted (low value; only if they fall out) |
 
 ## Handoff: the cleanup branch (2026-12-10)

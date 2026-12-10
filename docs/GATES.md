@@ -3,8 +3,8 @@
 Four gates and two reports, run by one script, `gates.shale` at the
 repository's root (beside `dune-project`, as the one entry a merge runs;
 `scripts/` holds what runs on demand), in under a minute. Every gate names
-the risk it covers, what it costs and when it runs. A check that can't name its risk doesn't
-run.
+the risk it covers, what it costs and when it runs. A check that can't
+name its risk doesn't run.
 
 ## The rules the design follows
 
@@ -104,8 +104,9 @@ Then **the cut fuzz** (`driver/fuzz_cuts.exe`): each input is cut short
 at the start of every 101st token (gates.shale's `CUT_EVERY`), or of its
 middle token when it has fewer, so every input the lexer reads is cut at
 least once (about 2000 cuts, about 2 s), and each cut text must give a
-tree or a fault, printed, never an exception. A cut leaves a construct open where the parser can
-be, so it reaches fault paths and invariant crashes whole programs don't.
+tree or a fault, printed, never an exception. A cut leaves a construct
+open where the parser can be, so it reaches fault paths and invariant
+crashes whole programs don't.
 When it was written, a cut at every token (154,201 cuts, 183 s) raised
 nothing. Planted by hand: `Not_found` in place of statements_until's
 refusal failed it on the first open block. Later, `Not_found` for the
@@ -138,22 +139,24 @@ The resolved oracles are written with the `Core` library only
 (`Parser.program_of(text, Core)` in the Roc; in the port too, through
 `Ast_lines.resolved_lines_of` and `Front_end.program_of`), so
 `Ast.global_names`'s `Canvas` branch has no oracle; test/test_compiler.ml
-checks its slots instead. Covering it would need a new oracle mode in roc-js-interpreter, which this repository
-doesn't change.
+checks its slots instead. Covering it would need a new oracle mode in
+roc-js-interpreter, which this repository doesn't change.
 
 **4. Generated code is fresh.** The generated `.ml` files are committed, so
 every translation is reviewed as a diff. The gate runs the transpiler again
 on the modules `generated/` holds, into
 `build:scratch/kava-transpile/<checkout>/fresh` (a folder of the
 checkout's own, named for its path, so two lanes' gates never share one),
-and requires each file byte for byte: that catches a hand edit, which is forbidden in `generated/`, and generated
-code a transpiler change left stale. It needs the Roc tools and a
+and requires each file byte for byte: that catches a hand edit, which is
+forbidden in `generated/`, and generated code a transpiler change left
+stale. It needs the Roc tools and a
 roc-js-interpreter checkout beside this one; without one it says so and
 skips. The cutover is per layer (docs/PLAN.md): a layer whose oracles pass
 moves to `compiler/`, where it is owned and improved by hand, and gate 4
 stops regenerating it. The lexer layer (`lexer.ml`; `token_lines.ml`
-retired with the token oracle) and the parser layer (Ast, NumberText, ParserBasics, Parser, ClassDesugaring,
-ScopeLayout and the printer AstLines) are cut over, and so is Resolve, so
+retired with the token oracle) and the parser layer (Ast, NumberText,
+ParserBasics, Parser, ClassDesugaring, ScopeLayout and the printer
+AstLines) are cut over, and so is Resolve, so
 `generated/` is gone and the gate says no module is generated. It last
 regenerated a file (resolve.ml) at 598d741. The transpiler is parked
 (docs/PLAN.md, "The cutover, layer by layer"); its rules are still held
@@ -238,8 +241,9 @@ past the edge would stop the port where Roc gives a value, and gate 3
 would fail; so while gate 3 passes, no oracle input makes one raise.
 Whether an input reaches a site at all is not measured (the oracles carry
 no per-site coverage); covering it would take a counting build of the
-library, so ask before adding one. `F64.from_str` reads every number token,
-so every oracle input exercises it; `F64.to_str` is taken only for
+library, so ask before adding one. `F64.from_str` reads every number
+token, so the oracle inputs, taken together, exercise it (not each one:
+many extra inputs hold no number); `F64.to_str` is taken only for
 NumberText's texts (trees print numbers as bits).
 
 ## The coverage report, not a gate
@@ -247,8 +251,8 @@ NumberText's texts (trees print numbers as bits).
 `scripts/oracle_coverage.shale` reads the oracle files alone and prints:
 
 - each tree node kind (from the resolved `.tree` oracles), with its count,
-  and the attribute values that are tags (operators, slots, spellings and the like), each under its node kind and
-  field;
+  and the attribute values that are tags (operators, slots, spellings and
+  the like), each under its node kind and field;
 - the kinds `oracles/DECLARED` lists that never appear. `DECLARED` is read
   from the tree printer's source when the oracles are written;
 - the fault messages declared vs seen: each fault text `compiler/`
@@ -260,8 +264,8 @@ NumberText's texts (trees print numbers as bits).
   closes the program, so that refusal is never made.
 
 It takes about 7 s (15 to 23 s before the token oracles retired), so
-`gates.shale` runs it only when asked: `shale gates.shale coverage=1`. Run it after refreshing
-the oracles or adding an input.
+`gates.shale` runs it only when asked: `shale gates.shale coverage=1`.
+Run it after refreshing the oracles or adding an input.
 
 Nothing here is held, and nothing fails the run. A kind that never appears
 means the oracles are blind there, and the fix is a program that uses it.
