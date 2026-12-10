@@ -1,0 +1,98 @@
+(* Roc's Str: valid UTF-8 bytes, held as an OCaml string. Only from_utf8
+   makes one from bytes, and it checks them. *)
+
+type t = string
+
+type utf8_problem =
+  [ `InvalidStartByte
+  | `UnexpectedEndOfSequence
+  | `ExpectedContinuation
+  | `OverlongEncoding
+  | `CodepointTooLarge
+  | `EncodesSurrogateHalf ]
+
+type bad_utf8 = { problem : utf8_problem; index : int }
+
+type split = { before : t; after : t }
+
+let to_utf8 (s : t) =
+  let out = ref Rlist.empty in
+  String.iter (fun c -> out := Rlist.append !out (Char.code c)) s;
+  !out
+
+(* The first ill-formed sequence (src/builtins/str.zig, the specification
+   beside fromUtf8's tests): a lead byte's length from its bits alone;
+   running past the end; a byte that is no continuation; then the lead and
+   second byte decide overlong forms, surrogates and code points past
+   U+10FFFF. *)
+let first_problem b =
+  let n = Bytes.length b in
+  let byte i = Char.code (Bytes.get b i) in
+  let rec from i =
+    if i >= n then None
+    else
+      let lead = byte i in
+      let length =
+        if lead <= 0x7F then 1
+        else if lead >= 0xC0 && lead <= 0xDF then 2
+        else if lead >= 0xE0 && lead <= 0xEF then 3
+        else if lead >= 0xF0 && lead <= 0xF7 then 4
+        else 0
+      in
+      if length = 0 then Some { index = i; problem = `InvalidStartByte }
+      else if i + length > n then Some { index = i; problem = `UnexpectedEndOfSequence }
+      else
+        let rec continuations k = k >= i + length || (byte k land 0xC0 = 0x80 && continuations (k + 1)) in
+        if not (continuations (i + 1)) then Some { index = i; problem = `ExpectedContinuation }
+        else
+          let problem =
+            if length = 1 then None
+            else
+              let second = byte (i + 1) in
+              match lead with
+              | 0xC0 | 0xC1 -> Some `OverlongEncoding
+              | 0xE0 when second < 0xA0 -> Some `OverlongEncoding
+              | 0xED when second >= 0xA0 -> Some `EncodesSurrogateHalf
+              | 0xF0 when second < 0x90 -> Some `OverlongEncoding
+              | 0xF4 when second >= 0x90 -> Some `CodepointTooLarge
+              | 0xF5 | 0xF6 | 0xF7 -> Some `CodepointTooLarge
+              | _ -> None
+          in
+          match problem with
+          | Some p -> Some { index = i; problem = p }
+          | None -> from (i + length)
+  in
+  from 0
+
+let from_utf8 bytes =
+  let b = Bytes.create (Rlist.len bytes) in
+  let at = ref 0 in
+  Rlist.iter bytes (fun byte ->
+      Bytes.set b !at (Char.chr byte);
+      incr at);
+  match first_problem b with
+  | None -> Ok (Bytes.to_string b)
+  | Some bad -> Error (`BadUtf8 bad)
+
+let count_utf8_bytes (s : t) = String.length s
+
+(* The first place [needle] occurs in [s] at or after [from]. *)
+let rec find s needle from =
+  let n = String.length needle in
+  if from + n > String.length s then None
+  else if String.sub s from n = needle then Some from
+  else find s needle (from + 1)
+
+let split_first (s : t) (delimiter : t) =
+  match find s delimiter 0 with
+  | None -> Error `NotFound
+  | Some at ->
+    let after = at + String.length delimiter in
+    Ok { before = String.sub s 0 at; after = String.sub s after (String.length s - after) }
+
+let starts_with (s : t) (prefix : t) =
+  String.length prefix <= String.length s && String.sub s 0 (String.length prefix) = prefix
+
+let concat (a : t) (b : t) = a ^ b
+
+let is_eq (a : t) (b : t) = String.equal a b

@@ -18,8 +18,14 @@ with no body there is implemented in Zig, under `src/builtins/`.
 `` `BadNumStr ``, `` `KeyNotFound ``, `` `BadUtf8 ``), inside
 `Stdlib.result`.
 
-**Crashes.** Where Roc crashes, the library raises `Roc.Crash` with Roc's
-reason.
+**Crashes.** Where Roc crashes, the library raises `Roc.Crash.Crash`, with
+a reason. It raises the same exception where the port refuses something Roc
+accepts (`Crash.unsupported`, `Crash.past_63_bits`), so no program goes on
+with an answer Roc would not give.
+
+**Ground truth.** Where these notes give an output, the tests hold the
+library to what the pinned Roc's `roc repl` printed for it: F64.to_str,
+F64.from_str, I64.from_str, Str.from_utf8's problems and Str.split_first.
 
 ## List: `Roc.Rlist`
 
@@ -65,7 +71,7 @@ library keeps a Str as an OCaml string that is valid UTF-8, which only
 | `Str.to_utf8` | the bytes, as a `List(U8)` | Lexer.roc:78 | :2711 |
 | `Str.from_utf8` | the Str of the bytes, or `Err(BadUtf8({ problem, index }))` when they are not valid UTF-8 | Lexer.roc:235, :437 | :2746 |
 | `Str.count_utf8_bytes` | the number of bytes | Lexer.roc:592 | :2540 |
-| `Str.split_first` | the parts before and after the first occurrence of the delimiter, or `Err(NotFound)` | NumberText.roc:34, :41 | :2461 |
+| `Str.split_first` | the parts before and after the first occurrence of the delimiter, or `Err(NotFound)`; an empty delimiter splits at 0 | NumberText.roc:34, :41 | :2461 |
 | `Str.starts_with` | whether the bytes begin with the prefix's | ClassDesugaring.roc:237 | :2384 |
 | `Str.concat` | the two Strs one after the other; also what `"${a}b"` interpolation builds | Parser.roc:1960, NumberText.roc:100 | :2267 |
 | `Str.is_eq` (`==`) | the same bytes | Lexer.roc:585 | :2931 |
@@ -99,7 +105,7 @@ checked function. Each type's operators include the comparisons
 | `I64.abs` | crashes on -2^63 | NumberText.roc:100 | :13504 |
 | `I64.to_u64_wrap` | the same 64 bits read as a U64 | NumberText.roc:80, :82 | :14254 |
 | `I64.to_str` | decimal, `-` for negatives | NumberText.roc:100 | :13346 |
-| `I64.from_str` | `Err(BadNumStr)` unless the text is an I64 (Zig) | NumberText.roc:37 | :14036 |
+| `I64.from_str` | `Err(BadNumStr)` unless the text is an I64; below | NumberText.roc:37 | :14036 |
 | `I64` comparisons | | NumberText.roc:79, :88 | :13381-:13417 |
 | `F64.plus`, `F64.times`, `F64.negate` | IEEE 754 | Lexer.roc:317, NumberText.roc:22 | :18921, :18935, :18803 |
 | `F64` comparisons, `F64.is_eq` | IEEE 754: `nan == nan` is false, `-0.0 == 0.0` is true | NumberText.roc:14, :19 | :18710-:18768 |
@@ -127,6 +133,22 @@ exponent), or `inf`, `infinity` or `nan` in any case. An `_` is accepted
 between two digits. A finite token that rounds to infinity is refused
 (`1e999`). OCaml's `float_of_string` differs on every one of these edges, so
 the library scans the token itself.
+
+**`I64.from_str`** (`src/builtins/num.zig:206`, `intPrefixLen`) reads an
+optional sign, then decimal digits with `_` only between two digits, then
+an optional exponent (`1e3` is 1000). It also reads a radix token instead
+(`0b`, `0o`, `0x`). The parser reads only F64.to_str's exponents with it.
+So the port reads the plain decimal form exactly, and refuses the exponent
+and radix forms with `Crash.unsupported`.
+
+**Open decision for the backends: 64-bit integers.** The port holds U64
+and I64 in OCaml's 63-bit `int`. Any answer that would leave that range
+raises `Crash.past_63_bits` ("past 63 bits: not supported by the port
+yet") and is never wrapped. That covers a U64 sum past 2^62 - 1, any I64
+overflow, a negative I64's `to_u64_wrap`, and `from_str` of a value past 63
+bits. The parser never comes near these values. The compiler's backends will
+need full 64-bit integers (`Int64`, or a wider representation), and that
+choice is still open.
 
 ## Dict and Set: `Roc.Rdict`, `Roc.Rset`
 

@@ -194,9 +194,65 @@ let number_tests () =
       ("1.7976931348623158e308", "1.7976931348623157e308"); ("4.9e-324", "5e-324"); ("2.4e-324", "0");
       ("0.1", "0.1"); ("123.25", "123.25") ]
 
+let str_tests () =
+  check "Str.to_utf8" (items (Rstr.to_utf8 "A\xe2\x82\xac") = [ 0x41; 0xE2; 0x82; 0xAC ]);
+  check "Str.to_utf8 empty" (items (Rstr.to_utf8 "") = []);
+  (* Str.from_utf8, held to the pinned Roc's answers. *)
+  List.iter
+    (fun (bytes, expected) ->
+      let got = Rstr.from_utf8 (Rlist.of_list bytes) in
+      check
+        (Printf.sprintf "Str.from_utf8 [%s]" (String.concat "; " (List.map string_of_int bytes)))
+        (got = expected))
+    [ ([ 0xC0; 0x80 ], Error (`BadUtf8 { Rstr.index = 0; problem = `OverlongEncoding }));
+      ([ 0xE0; 0x80; 0x80 ], Error (`BadUtf8 { Rstr.index = 0; problem = `OverlongEncoding }));
+      ([ 0xED; 0xA0; 0x80 ], Error (`BadUtf8 { Rstr.index = 0; problem = `EncodesSurrogateHalf }));
+      ([ 0xF4; 0x90; 0x80; 0x80 ], Error (`BadUtf8 { Rstr.index = 0; problem = `CodepointTooLarge }));
+      ([ 0xF8 ], Error (`BadUtf8 { Rstr.index = 0; problem = `InvalidStartByte }));
+      ([ 0xE2; 0x82 ], Error (`BadUtf8 { Rstr.index = 0; problem = `UnexpectedEndOfSequence }));
+      ([ 0xE2; 0x28; 0xA1 ], Error (`BadUtf8 { Rstr.index = 0; problem = `ExpectedContinuation }));
+      ([ 0x41; 0xF5; 0x80; 0x80; 0x80 ], Error (`BadUtf8 { Rstr.index = 1; problem = `CodepointTooLarge }));
+      ([ 0x80 ], Error (`BadUtf8 { Rstr.index = 0; problem = `InvalidStartByte }));
+      ([ 0xF0; 0x80; 0x80 ], Error (`BadUtf8 { Rstr.index = 0; problem = `UnexpectedEndOfSequence }));
+      ([ 0x41; 0xE2; 0x82; 0xAC ], Ok "A\xe2\x82\xac");
+      ([ 0xED; 0x9F; 0xBF ], Ok "\xed\x9f\xbf");
+      ([ 0xF4; 0x8F; 0xBF; 0xBF ], Ok "\xf4\x8f\xbf\xbf");
+      ([], Ok "") ];
+  check "Str.count_utf8_bytes" (Rstr.count_utf8_bytes "A\xe2\x82\xac" = 4 && Rstr.count_utf8_bytes "" = 0);
+  (* Str.split_first, held to the pinned Roc's answers. *)
+  check "Str.split_first" (Rstr.split_first "a.b.c" "." = Ok { Rstr.before = "a"; after = "b.c" });
+  check "Str.split_first, empty delimiter" (Rstr.split_first "abc" "" = Ok { Rstr.before = ""; after = "abc" });
+  check "Str.split_first, the whole text" (Rstr.split_first "abc" "abc" = Ok { Rstr.before = ""; after = "" });
+  check "Str.split_first, at the end" (Rstr.split_first "1e" "e" = Ok { Rstr.before = "1"; after = "" });
+  check "Str.split_first, absent" (Rstr.split_first "123" "e" = Error `NotFound);
+  check "Str.split_first, longer delimiter" (Rstr.split_first "ab" "abc" = Error `NotFound);
+  check "Str.starts_with" (Rstr.starts_with "#construct x" "#construct ");
+  check "Str.starts_with, empty" (Rstr.starts_with "" "" && Rstr.starts_with "a" "");
+  check "Str.starts_with, longer" (not (Rstr.starts_with "#construct" "#construct "));
+  check "Str.concat" (Rstr.concat "ab" "cd" = "abcd" && Rstr.concat "" "" = "");
+  check "Str.is_eq" (Rstr.is_eq "{" "{" && not (Rstr.is_eq "{" "}"))
+
+let collection_tests () =
+  let d = Rdict.insert (Rdict.insert (Rdict.empty ()) "x" 0) "y" 1 in
+  check "Dict.get" (Rdict.get d "x" = Ok 0 && Rdict.get d "y" = Ok 1);
+  check "Dict.get, absent" (Rdict.get d "z" = Error `KeyNotFound);
+  check "Dict.get, empty" (Rdict.get (Rdict.empty ()) "x" = Error `KeyNotFound);
+  check "Dict.insert replaces" (Rdict.get (Rdict.insert d "x" 9) "x" = Ok 9);
+  check "Dict.insert leaves the old dict" (Rdict.get d "x" = Ok 0);
+  check "Dict.contains" (Rdict.contains d "y" && not (Rdict.contains d "z"));
+  let s = Rset.from_list (Rlist.of_list [ "a"; "b"; "a" ]) in
+  check "Set.from_list, contains" (Rset.contains s "a" && Rset.contains s "b" && not (Rset.contains s "c"));
+  check "Set.empty" (not (Rset.contains (Rset.empty ()) "a"));
+  let s2 = Rset.insert s "c" in
+  check "Set.insert" (Rset.contains s2 "c" && not (Rset.contains s "c"));
+  check "Set.from_list, empty" (not (Rset.contains (Rset.from_list Rlist.empty) ""));
+  check "Box" (Rbox.unbox (Rbox.box [ 1; 2 ]) = [ 1; 2 ])
+
 let () =
   rlist_tests ();
   number_tests ();
+  str_tests ();
+  collection_tests ();
   crashes "Crash.crash raises Crash" (fun () -> Crash.crash "a reason");
   check "past_63_bits names the gap"
     (match Crash.past_63_bits "U64.plus" with
