@@ -1,0 +1,90 @@
+# The gates
+
+Four gates and one report, run by one script, `gates.shale` at the
+repository's root, in under a minute. Every gate names the risk it covers,
+what it costs and when it runs. A check that can't name its risk doesn't
+run.
+
+## The rules the design follows
+
+- **A gate covers a risk we have,** not one roc-js-interpreter had, or one
+  we might have someday.
+- **Plants are one-time proofs.** When a test is written, the thing it
+  guards is broken once, by hand, to see the test fail, and the commit
+  message records that proof. The plant is never kept as a standing gate.
+- **Cheaper ways to know a test can fail come first.** A byte-for-byte
+  compare that names the first differing line is visibly able to fail, so
+  it needs no plant. Whether the oracles reach a piece of code is told by
+  the corpus itself: the coverage report below.
+- **No held counts** of lint findings.
+- **Wall time is the budget.** The whole set targets under a minute.
+  Anything slower runs only when what it guards has changed, by its own
+  script, on purpose.
+
+## The gates
+
+| Gate | The risk it covers | Cost | When |
+|---|---|---|---|
+| 1. Build | type errors, and warnings left in (all warnings are errors) | seconds | always |
+| 2. Support library tests | a builtin drifting from Roc's meaning | under a second | always |
+| 3. Oracle compare | the port disagreeing with Roc on any program | seconds, estimated | always, from the lexer lane on |
+| 4. Generated code is fresh | a hand edit to generated OCaml, or OCaml left stale after a transpiler change | seconds | always, from the lexer lane on, until the cutover |
+
+**1. Build.** `dune build`, with warnings as errors in the dune flags. No
+formatter gate: generated code gets its layout from the transpiler.
+
+**2. Support library tests.** `dune test`. Its expected values come from
+Roc's repl or Roc's source, never from the library's own output.
+
+**3. Oracle compare.** For each input under `oracles/`, the OCaml parser
+prints its tokens, its unresolved tree and its resolved tree, and each is
+compared byte for byte with the oracle beside the input. On a mismatch it
+names the file, the first differing line and, for a tree, the node's path
+from the root (`program > 3 > body > 1 > test`). It stops at the first file
+that fails and says how many passed before it. It doesn't exist yet: it
+arrives with the lexer lane, which brings the first OCaml to compare.
+
+**4. Generated code is fresh.** The generated `.ml` files are committed, so
+every translation is reviewed as a diff. The gate runs the transpiler again
+and requires byte-identical output: that catches a hand edit, which is
+forbidden before the cutover, and generated code a transpiler change left
+stale. It arrives with the lexer lane too, and retires at the cutover
+(docs/PLAN.md), when the OCaml becomes the source.
+
+## The freshness line, not a gate
+
+The oracles are written by roc-js-interpreter's `kava` binary, which needs
+a Roc build, so writing them costs minutes: `scripts/refresh_oracles.shale`
+runs only when asked. `gates.shale` checks cheaply whether it should be:
+it compares the modules the oracles depend on (the parser's eight, the two
+printers, KavaPortOracles, and KavaOwnership and Edits for the blanking) at
+the commit `oracles/MANIFEST` names with roc-js-interpreter's `master`. If
+any differ it prints one warning line, "the Roc parser moved; run
+scripts/refresh_oracles.shale", and goes on. Without a roc-js-interpreter
+checkout beside this one it says so and goes on. The check retires at the
+cutover.
+
+## The coverage report, not a gate
+
+`scripts/oracle_coverage.shale`, which `gates.shale` runs, reads the oracle
+files alone and prints:
+
+- each token kind and each tree node kind, with its count across all the
+  oracles, and the attribute values that are tags (operators, slots,
+  spellings and the like), with theirs;
+- the kinds the formats declare that never appear.
+
+Nothing here is held, and nothing fails the run. A kind that never appears
+means the oracles are blind there, and the fix is a program that uses it.
+That replaces the plants roc-js-interpreter keeps. When the transpiler
+exists, the report adds its refusals and its suspicion markers by kind.
+
+## What we leave behind
+
+- **Lint recipes and their held counts.** Their checks were written for
+  Roc; the OCaml side gets its own when a real problem shows one is needed.
+- **Standing plants.**
+- **Root and tested-file lists,** which kept dune-less builds honest. dune
+  builds and tests everything it knows about.
+- **Tiers.** One fast set needs none. A slow check, a timing for instance,
+  is its own script, run on purpose.

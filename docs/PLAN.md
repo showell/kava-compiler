@@ -1,0 +1,169 @@
+# The plan: porting kava's parser to OCaml, by machine
+
+The kava compiler is written in Roc, in the roc-js-interpreter repository.
+This repository ports it to OCaml, starting with its parser. The port is
+mechanical: a transpiler reads the parser's Roc and writes OCaml, and the
+OCaml is held byte for byte to oracles that the Roc compiler writes.
+
+The parser comes first because it has one clean entry,
+`Parser.program_of : Str, Ast.Library -> Try(Ast.Program, Lexer.Fault)`:
+text in, and a tree or a fault with a line and column out. That is easy to
+hold to an oracle.
+
+## The piece being ported
+
+The front end that turns JavaScript text into a resolved tree is eight
+modules in roc-js-interpreter's `js/roc/`:
+
+| Module | Lines | Role |
+|---|---|---|
+| Lexer.roc | 631 | text to tokens; imports nothing |
+| NumberText.roc | 116 | a number's text, which ends up in trees and fault texts |
+| ParserBasics.roc | 471 | parser state, lookahead, faults |
+| Parser.roc | 2,017 | recursive descent, one function per precedence level |
+| ClassDesugaring.roc | 543 | classes become plain functions during the parse |
+| ScopeLayout.roc | 121 | scopes |
+| Resolve.roc | 364 | fills each name's slot before the tree is returned |
+| Ast.roc | 775 | the tree's types |
+
+Two more modules print what the oracles hold, and are ported with the rest:
+`TokenLines.roc` (167 lines, the tokens) and `AstLines.roc` (2,109 lines,
+the tree). The printer is written once, in Roc, and translated: writing it
+twice by hand would let a field both versions forget pass unseen.
+
+**What it covers for KavaScript:** a `.kava` program's main parse. The
+reader (KavaReader) reads the additions first (types, contracts, claims,
+holds); then `KavaOwnership.tree_of` blanks them out of the text in place,
+so positions don't move, and hands the rest to `Parser.program_of`. It does
+this twice per program: once with each `expect` read as code, once with
+each `expect` cut.
+
+**What it doesn't cover:** KavaReader itself (its grammar imports the check
+and cost modules, so it isn't a clean cut); the smaller parses of fragments
+in KavaBindings and KavaContracts; and programs the reader refuses, which
+never reach the parser.
+
+## The oracles
+
+roc-js-interpreter's `kava` binary has four oracle modes, held there to
+their own goldens by `js/port_oracles.shale`:
+
+- `tokens`: the lexer's tokens with every field, or its fault
+  (format `kava-tokens 1`, in TokenLines.roc's header);
+- `tree-unresolved`: the parser's tree before ScopeLayout and Resolve run,
+  so a wrong slot can be traced to Resolve, not Parser (format
+  `kava-tree 1`, in AstLines.roc's header);
+- `tree`: the resolved tree, or the parser's fault;
+- `blanked`: a `.kava` file's two texts the parser reads,
+  `ExpectsAsCode` and `ExpectsCut` (format `kava-blanked 1`, in
+  KavaPortOracles.roc's header).
+
+`oracles/` holds their output for the whole corpus, and
+`scripts/refresh_oracles.shale` writes it all again when the Roc parser
+moves. `oracles/README.md` says the layout; `oracles/MANIFEST` names the
+roc-js-interpreter commit and the kava build that wrote them.
+
+The inputs are every `.js` file in `js/tests` and `js/tests/refused`, and
+the two blanked texts of every `.kava` program the reader accepts (kava's
+tests, the benchmark programs, the canvas scenes, kava's library and the
+squares race). A program the reader refuses is listed in the manifest with
+its refusal, not used as an input.
+
+## The transpiler
+
+It is written in OCaml: it is a program we keep, it reads a line format
+any language can read, and it is the repository's first real OCaml work.
+
+- **It reads `roc-ast --flat`** and writes **one `.ml` per `.roc`**. Where
+  a choice depends on a type, it asks roc-types.
+- **It refuses** any construct it has no rule for, naming the node's kind
+  and span. It never guesses. A refusal is first a question of whether the
+  Roc was awkward: often the fix is to rewrite the Roc into a plainer form
+  (in roc-js-interpreter, gated as any Roc change is), not a new rule.
+- **The generated `.ml` files are committed,** so every translation can be
+  reviewed as a diff.
+- **The generated OCaml is never edited by hand** until the cutover (below).
+  A wrong translation is fixed in the transpiler, in the support library,
+  or in the Roc.
+- **It leaves suspicion markers** where a translation is correct by its
+  rules but worth a reader's eye:
+  `(* port-suspect <score> <kind>: <why> *)`. A script lists them, highest
+  score first, or strips them.
+
+Most of the code maps directly:
+
+| Roc | OCaml |
+|---|---|
+| nominal unions (Expression, Statement, Pattern, Target) | variants |
+| structural unions (BinaryOperator, Slot, builtins' error tags such as `OutOfBounds`) | polymorphic variants |
+| generic aliases such as `Parsed(a)` | parameterized types |
+| `Box` | nothing: OCaml values are boxed already |
+| `match` with guards | `match` with `when` |
+| `Try` and `?` | `result` and a `let*` binding operator |
+| `??` | a match on the result |
+| `var $x`, `while`, `for x in list` | `ref`, `while`, an iteration |
+| record update `{ ..r, f: v }` | `{ r with f = v }`, once the record has a declared type |
+| module-level constants | top-level `let`s |
+| string interpolation | `^` |
+| `crash` | `failwith` |
+| inline `expect` | an OCaml test |
+| hand-written `is_eq` | translated as written, never replaced by `=`, whose NaN rule differs |
+
+### The five hard spots
+
+1. **Records are structural in Roc and nominal in OCaml.** Every record
+   shape needs a declared OCaml type, and a field name two types share
+   makes OCaml pick the wrong one. The transpiler declares a type for each
+   record shape roc-types reports and annotates where a field name is
+   shared. Record update needs this too.
+2. **Early `return`** (most of them in Parser.roc, some inside lambdas).
+   OCaml has none; the translation is a local exception per function or
+   lambda (`let exception Return of t`).
+3. **Roc's `List`** is a value with O(1) indexing and cheap append when
+   uniquely held. The lexer appends per token and per string byte, so a
+   copying list would be quadratic. The support library's `Rlist` is a
+   persistent vector with O(log n) get and append and true value semantics.
+4. **Method-call syntax** (`text.to_utf8()`): which module's function a
+   call names depends on the receiver's type, so roc-types answers it.
+5. **Numbers and their texts.** Roc's `F64.to_str` gives the shortest
+   digits that read back exactly, and `F64.from_str` refuses texts OCaml's
+   `float_of_string` accepts; the support library has Roc's rules for both.
+
+**Numbers are pragmatic.** Roc's U64 and I64 live in OCaml's 63-bit `int`,
+with every operator checked: an answer Roc would crash on crashes here, and
+an answer past 63 bits raises `Crash.past_63_bits` rather than going on
+with a value Roc would not give. `docs/builtins.md` has the details.
+
+## The support library
+
+`lib/` is Roc's builtins with Roc's meanings, written by hand and tested on
+its own (`test/`), one function for each builtin the parser calls.
+`docs/builtins.md` is its allow-list.
+
+## The milestones
+
+1. **The oracle modes and their goldens,** in roc-js-interpreter. Done.
+2. **This repository:** dune, the support library and its tests, the
+   oracles, their refresh script, the coverage report and `gates.shale`.
+   Done.
+3. **The lexer,** translated, with every token oracle matched. Most of the
+   transpiler gets built here, and gates 3 and 4 (docs/GATES.md) arrive
+   with it.
+4. **Ast, the tree printer and NumberText,** with the expects passing.
+5. **ParserBasics, Parser and ClassDesugaring,** held to the unresolved
+   trees and the faults.
+6. **ScopeLayout and Resolve,** held to the resolved trees.
+7. **A timing,** recorded but not raced: the whole corpus parsed by the Roc
+   dev build and by the OCaml native build.
+
+After milestone 6 we know how mechanical the port really is. The
+transpiler's refusals, the Roc rewrites it needed and the size of the
+support library are the measure, and that measure decides how the reader,
+the checks and the backends are ported.
+
+## The cutover
+
+Once every oracle matches, the port changes mode: the OCaml becomes the
+source, improved by hand, and the transpiler's job is done. From then on
+the generated-code gate (gate 4) and the oracles' freshness check retire;
+the oracle compare stays as the parser's regression test.
