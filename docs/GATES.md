@@ -155,8 +155,9 @@ it compares the files the oracles depend on (the parser's eight, the two
 printers, KavaPortOracles, KavaOwnership and Edits for the blanking,
 kava's app Kava.roc, and roc-version, the pinned Roc) and the corpus's
 folders, at the commit `oracles/MANIFEST` names, with the local
-roc-js-interpreter checkout's `master`. The gates never fetch, so that
-`master` is as last fetched, and the line names the commit it compared. If
+roc-js-interpreter checkout's local `master` branch, as it stands. The
+gates never fetch or merge, and a fetch alone moves `origin/master`, not
+`master`, so the line names the commit it compared. If
 any differ it prints one warning line, "the Roc parser or corpus moved ...
 run scripts/refresh_oracles.shale", and goes on. Without a roc-js-interpreter
 checkout beside this one it says so and goes on. It stays after every

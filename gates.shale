@@ -47,8 +47,9 @@ end
 
 -- The freshness line: whether a watched file or a corpus folder differs
 -- between the manifest's commit and the local roc-js-interpreter
--- checkout's `master`, as last fetched: the gates never fetch (no network
--- in a gate), so the line names the commit it compared.
+-- checkout's local `master` branch, as it stands: the gates never fetch
+-- or merge (no network in a gate), and a fetch alone moves origin/master,
+-- not master, so the line names the commit it compared.
 function freshness()
   local commit = nil
   local watched = {}
@@ -72,7 +73,7 @@ function freshness()
   local argv = {"git", "diff", "--quiet", commit, "master", "--"}
   for w in watched do push(argv, w) end
   local r = run(argv, {cwd = SOURCE, timeout_ms = 30000, tail = 5})
-  local which = "roc-js-interpreter's local master " .. compared .. " (as last fetched)"
+  local which = "roc-js-interpreter's local master branch at " .. compared .. " (never fetched by the gates)"
   if r.code == 0 then
     print("ok   oracles fresh: " .. which .. " has the watched files and corpus as at the oracles' " .. sub(commit, 1, 8))
   elseif r.code == 1 then
