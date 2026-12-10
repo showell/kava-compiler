@@ -261,13 +261,15 @@ let () =
           | Error _ -> (inputs + 1, faults + 1, tokens)
           | Ok lexed -> (
             match check_tokens text (Roc.Rlist.to_array lexed) with
-            | held -> (inputs + 1, faults, tokens + held)
+            | tokens_held -> (inputs + 1, faults, tokens + tokens_held)
             | exception Broken why ->
               Printf.printf "token invariants: %d inputs held; %s breaks one: %s\n" inputs path why;
               exit 1))
         (0, 0, 0) all
     in
     if inputs = 0 then (print_endline "token invariants: no inputs"; exit 1);
+    (* Every input a lexer fault would hold no token to any rule. *)
+    if tokens = 0 then (Printf.printf "token invariants: %d inputs, every one a lexer fault: no token checked\n" inputs; exit 1);
     Printf.printf "token invariants: %d inputs (%d lexer faults), %d tokens hold\n" inputs faults tokens
   | _ ->
     prerr_endline "usage: check_token_invariants.exe <folder>...";
