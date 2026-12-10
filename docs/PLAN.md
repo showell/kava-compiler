@@ -81,9 +81,10 @@ any language can read, and it is the repository's first real OCaml work.
   Roc was awkward. Awkward Roc is answered here, by a fragment or a rule
   with a marker; the Roc is never rewritten for the port, since every Roc
   change costs roc-js-interpreter's slow gates.
-- **The generated `.ml` files are committed,** so every translation can be
-  reviewed as a diff.
-- **The generated OCaml is never edited by hand** until the cutover (below).
+- **The generated `.ml` files are committed** in `generated/`, so every
+  translation can be reviewed as a diff.
+- **The generated OCaml is never edited by hand** until its layer's cutover
+  (below), when it moves to `compiler/`.
   A wrong translation is fixed in the transpiler, in the support library,
   or by a fragment (`port/fragments.txt`).
 - **It leaves suspicion markers** where a translation is correct by its
@@ -158,7 +159,9 @@ its own (`test/`), one function for each builtin the parser calls.
    Done.
 3. **The lexer,** translated, with every token oracle matched. Most of the
    transpiler gets built here, and gates 3 and 4 (docs/GATES.md) arrive
-   with it.
+   with it. Done, and cut over: `compiler/lexer.ml` and
+   `compiler/token_lines.ml`. TokenLines' `f64_bits` was the one fragment;
+   it is now plain code in `compiler/token_lines.ml`.
 4. **Ast, the tree printer and NumberText.**
 5. **ParserBasics, Parser and ClassDesugaring,** held to the unresolved
    trees and the faults.
@@ -179,6 +182,11 @@ source, owned and improved by hand, and the transpiler moves on to the next
 layer. Improving it is expected, not optional: the aim is OCaml better than
 the Roc it came from. For a layer past its cutover, gate 4 no longer
 regenerates its files; the oracle compare stays as its regression test.
+The files move with `git mv` from `generated/` to `compiler/`, so their
+history is kept, and their suspicion markers move with them, as the
+improvement's starting list. `scripts/transpile.shale` never writes a
+module past its cutover into `generated/`; it can still show what the
+transpiler writes for one, into another folder.
 
 ## Improving the code after the cutover
 

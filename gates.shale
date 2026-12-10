@@ -85,6 +85,11 @@ function fresh()
     print("skip 4 generated code is fresh: no roc-js-interpreter checkout at " .. SOURCE)
     return nil
   end
+  local committed = sort(glob("generated/*.ml"))
+  if #committed == 0 then
+    print("--   4 generated code is fresh: no module is generated now (the lexer layer is cut over to compiler/)")
+    return nil
+  end
   if is_dir("build:scratch/kava-transpile/fresh") then remove_tree("build:scratch/kava-transpile/fresh") end
   mkdir("build:scratch/kava-transpile/fresh")
   local r = run({"shale", "scripts/transpile.shale", "out=build:scratch/kava-transpile/fresh"}, {timeout_ms = 120000, tail = 40})
@@ -92,7 +97,6 @@ function fresh()
     print(r.out)
     fail(WHO .. ": 4 generated code is fresh: the transpiler failed")
   end
-  local committed = sort(glob("generated/*.ml"))
   local again = sort(glob("build:scratch/kava-transpile/fresh/*.ml"))
   if #committed ~= #again then fail(WHO .. ": 4 generated code is fresh: " .. #committed .. " files in generated/, " .. #again .. " written again") end
   for p in committed do

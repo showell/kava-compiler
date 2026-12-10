@@ -1,6 +1,6 @@
-; Hand-written drivers for the generated port (not generated): they run it
+; Hand-written drivers (not generated) for the compiler's OCaml: they run it
 ; as roc-js-interpreter's kava binary runs the Roc, for the oracles.
 (executables
  (names tokens compare_tokens)
- (libraries port roc)
+ (libraries compiler roc)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))

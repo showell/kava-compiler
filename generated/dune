@@ -1,5 +1,6 @@
-; The port's OCaml, written by the transpiler (scripts/transpile.shale), one
-; .ml per .roc. Never edited by hand before the cutover (docs/PLAN.md).
+; The OCaml of the layers not yet cut over, written by the transpiler
+; (scripts/transpile.shale), one .ml per .roc, never edited by hand. A layer
+; whose oracles pass moves to compiler/ (docs/PLAN.md). Empty now.
 (library
  (name port)
  (wrapped false)

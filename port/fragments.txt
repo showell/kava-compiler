@@ -1,3 +1,2 @@
 # Hand-written OCaml for Roc the transpiler should not translate: one
 # `Module.function = fragments/<name>.ml` a line. None yet.
-TokenLines.f64_bits = fragments/token_lines_f64_bits.ml

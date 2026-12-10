@@ -1,0 +1,9 @@
+; The compiler's OCaml past its cutover (docs/PLAN.md, "The cutover, layer
+; by layer"): written first by the transpiler, now owned and improved by hand.
+; Its oracles stay its regression test (gate 3). The lexer layer: lexer.ml
+; and token_lines.ml.
+(library
+ (name compiler)
+ (wrapped false)
+ (libraries roc)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
