@@ -1069,6 +1069,8 @@ let () =
     (total_of [ ("M", defined "f" (call "g" [ variable "x" ])); ("M", defined "g" (node (Crash (node (String_literal [ Text "no" ]))))) ] = []);
   check "a total function's caller is total"
     (total_of [ ("M", defined "f" (call "g" [ variable "x" ])); ("M", defined "g" (variable "x")) ] = [ "f"; "g" ]);
+  check "an unqualified call is a local's, even named as a total function"
+    (total_of [ ("M", defined "f" (call ~qualifier:None "g" [ variable "x" ])); ("M", defined "g" (variable "x")) ] = [ "g" ]);
   check "a call of a parameter is not total" (total_of [ ("M", defined "f" (call ~qualifier:None "x" [])) ] = []);
   check "a call of a builtin is not total" (total_of [ ("M", defined "f" (call ~qualifier:(Some "List") "len" [ variable "x" ])) ] = []);
   check "an own `?` is caught at the boundary: total"
@@ -1080,10 +1082,10 @@ let () =
   check "a pure lambda does not" (total_of [ ("M", defined "f" (node (Lambda { parameters = []; body = variable "x" }))) ] = [ "f" ]);
   let total = Totality.decide ~cut_over:[] ~definitions:[ ("M", defined "f" (variable "x")); ("M", defined "g" plus) ] in
   check "an operand `?` may raise, though its function would not"
-    (Totality.may_raise total ~module_name:"M" (node (Try_or_return (call "f" [ variable "a" ]))));
-  check "an operand calling a total function does not" (not (Totality.may_raise total ~module_name:"M" (call "f" [ variable "a" ])));
-  check "a tag of values does not raise" (not (Totality.may_raise Totality.empty ~module_name:"M" (tagged [ variable "a"; variable "b" ])));
-  check "a tag of a sum may" (Totality.may_raise Totality.empty ~module_name:"M" (tagged [ plus ]));
+    (Totality.may_raise total (node (Try_or_return (call "f" [ variable "a" ]))));
+  check "an operand calling a total function does not" (not (Totality.may_raise total (call "f" [ variable "a" ])));
+  check "a tag of values does not raise" (not (Totality.may_raise Totality.empty (tagged [ variable "a"; variable "b" ])));
+  check "a tag of a sum may" (Totality.may_raise Totality.empty (tagged [ plus ]));
   let two_calls name = node (Call { callee = node (Tag "Pair"); arguments = [ call name [ variable "a" ]; call name [ variable "b" ] ] }) in
   let text_with e = Option.value ~default:"" (Translate.expression { (environment ()) with totality = total } e) in
   check "two calls of a total function need no evaluated_N lets" (not (contains_text (text_with (two_calls "f")) "evaluated_"));

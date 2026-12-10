@@ -866,7 +866,7 @@ let rec ref_vars (e : expression) =
    source order, so the first failure is Roc's. The texts come back with
    those operands named. *)
 let in_source_order environment (operands : expression list) texts =
-  let may_fail = Totality.may_raise environment.totality ~module_name:environment.module_name in
+  let may_fail = Totality.may_raise environment.totality in
   let failing = List.length (List.filter may_fail operands) in
   if failing < 2 then ("", texts)
   else

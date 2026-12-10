@@ -32,12 +32,14 @@ type t = { total : (string * string) list  (** (module, definition) *) }
 
 let empty = { total = [] }
 
-(* The (module, definition) a name read in [module_name] calls, among
-   [defined]'s, the run's definitions. *)
-let callee ~defined ~module_name (n : name) =
+(* The (module, definition) a call's name names, among [defined]'s, the
+   run's definitions. Roc qualifies a call of its own module's function
+   (`Resolve.block`), so an unqualified name is a local (a parameter, a
+   let): never taken for a definition it might shadow. *)
+let callee ~defined (n : name) =
   let own =
     match n.qualifier with
-    | None -> Some (module_name, n.base)
+    | None -> None
     | Some q -> (
       match String.index_opt q '.' with
       | None -> Some (q, n.base)
@@ -50,15 +52,15 @@ let callee ~defined ~module_name (n : name) =
    a `return` is caught at the function's boundary and so doesn't count,
    and a lambda's body counts (it may be called within); for an operand,
    a `?` or a `return` leaves it, and a lambda is only made. *)
-let rec raises ~total ~module_name ~inside_function (e : expression) =
-  let any = List.exists (raises ~total ~module_name ~inside_function) in
+let rec raises ~total ~inside_function (e : expression) =
+  let any = List.exists (raises ~total ~inside_function) in
   match e.shape with
   | Integer _ | Fraction _ | Character _ | Variable _ | Tag _ | Unread _ -> false
-  | Lambda { body; _ } -> inside_function && raises ~total ~module_name ~inside_function body
+  | Lambda { body; _ } -> inside_function && raises ~total ~inside_function body
   | Binary { operator = Plus | Minus | Times; _ } | Negate _ | Crash _ | Method_call _ -> true
-  | Try_or_return inner | Return_expression inner -> (not inside_function) || raises ~total ~module_name ~inside_function inner
+  | Try_or_return inner | Return_expression inner -> (not inside_function) || raises ~total ~inside_function inner
   | Call { callee = { shape = Tag _; _ }; arguments } -> any arguments
-  | Call { callee = { shape = Variable n; _ }; arguments } -> (not (total module_name n)) || any arguments
+  | Call { callee = { shape = Variable n; _ }; arguments } -> (not (total n)) || any arguments
   | Call _ -> true
   | Parenthesized _ | Not _ | Field_access _ | String_literal _ | Binary _ | Record _ | Tuple _ | List_literal _ -> any (parts e)
   | If _ | Match _ -> any (parts e)
@@ -66,7 +68,7 @@ let rec raises ~total ~module_name ~inside_function (e : expression) =
     List.exists
          (fun (s : statement) ->
            match s.shape with
-           | Return value -> (not inside_function) || raises ~total ~module_name ~inside_function value
+           | Return value -> (not inside_function) || raises ~total ~inside_function value
            | _ -> any (statement_parts s))
          statements
 
@@ -76,14 +78,14 @@ let decide ~(definitions : (string * definition) list) ~cut_over =
   let defined = List.map (fun (m, d) -> (m, d.definition_name)) definitions in
   let candidates = List.filter (fun (m, _) -> not (List.mem m cut_over)) definitions in
   let rec settle total =
-    let is_total module_name n =
-      match callee ~defined ~module_name n with Some key -> List.mem key total | None -> false
+    let is_total n =
+      match callee ~defined n with Some key -> List.mem key total | None -> false
     in
     let still =
       List.filter
         (fun (m, d) ->
           List.mem (m, d.definition_name) total
-          && not (raises ~total:is_total ~module_name:m ~inside_function:true d.definition_value))
+          && not (raises ~total:is_total ~inside_function:true d.definition_value))
         candidates
     in
     let next = List.map (fun (m, d) -> (m, d.definition_name)) still in
@@ -91,8 +93,7 @@ let decide ~(definitions : (string * definition) list) ~cut_over =
   in
   settle (List.map (fun (m, d) -> (m, d.definition_name)) candidates)
 
-(* Whether evaluating [e], an operand in [module_name], may raise. *)
-let may_raise t ~module_name (e : expression) =
-  let defined = t.total in
-  let total module_name n = Option.is_some (callee ~defined ~module_name n) in
-  raises ~total ~module_name ~inside_function:false e
+(* Whether evaluating [e], an operand, may raise. *)
+let may_raise t (e : expression) =
+  let total n = Option.is_some (callee ~defined:t.total n) in
+  raises ~total ~inside_function:false e
