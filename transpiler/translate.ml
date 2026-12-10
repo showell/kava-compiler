@@ -67,7 +67,7 @@ type environment = {
   builders : String_builders.t;  (** the run's string builders (string_builders.ml): Str fields that are Rbuilders *)
   totality : Totality.t;  (** the run's functions that never raise (totality.ml), for the order of evaluation *)
   named_arguments : Named_arguments.t;  (** the record parameters that are labelled arguments (named_arguments.ml) *)
-  mutable per_definition : definition_state;  (** what one definition's translation keeps (`definition_state`) *)
+  mutable current_definition : definition_state;  (** what one definition's translation keeps (`definition_state`) *)
 }
 
 (* The weights of port/suspicion.txt: one `kind weight` a line. *)
@@ -151,7 +151,7 @@ let rec record_alias environment (checked : Checked_type.t) =
        (* Two declared types of one shape: the one the function's annotation names. *)
        let candidates =
          match candidates with
-         | _ :: _ :: _ -> List.filter (fun (q, _) -> List.mem q environment.per_definition.annotation_types) candidates
+         | _ :: _ :: _ -> List.filter (fun (q, _) -> List.mem q environment.current_definition.annotation_types) candidates
          | _ -> candidates
        in
        match candidates with
@@ -246,13 +246,13 @@ let rec value_type environment (e : expression) =
   match e.shape with
   | Parenthesized inner | Negate inner -> value_type environment inner
   | Variable { qualifier = None; base }
-    when List.mem_assoc base environment.per_definition.parameter_types
+    when List.mem_assoc base environment.current_definition.parameter_types
          && (match checked_type environment e with
              | None | Some (Type_variable _ | Constrained _ | Record { record_is_open = true; _ }) -> true
              | Some _ -> false) ->
     (* An unannotated lambda's parameter, typed from where the lambda is used,
        only where the checker leaves it open. *)
-    Some (List.assoc base environment.per_definition.parameter_types)
+    Some (List.assoc base environment.current_definition.parameter_types)
   | Field_access { record; field } when checked_type environment e = None ->
     (* The checker gives an inner read of a chain (`bound.parser` in
        `bound.parser.functions`) no type: the record's declared field says it. *)
@@ -354,7 +354,7 @@ let parenthesized text = "(" ^ text ^ ")"
 let is_var name = String.length name > 0 && name.[0] = '$'
 
 let var_name environment name =
-  match List.assoc_opt name environment.per_definition.var_renames with
+  match List.assoc_opt name environment.current_definition.var_renames with
   | Some renamed -> renamed
   | None -> fst (Names.value environment.names (if is_var name then String.sub name 1 (String.length name - 1) else name))
 
@@ -363,7 +363,7 @@ let var_name environment name =
    OCaml spells so, [candidate] primed (`evaluated_1'`), a spelling no Roc
    name can take. So a generated name never captures a Roc one. *)
 let generated_name environment candidate =
-  if List.mem candidate environment.per_definition.mentioned_names then candidate ^ "'" else candidate
+  if List.mem candidate environment.current_definition.mentioned_names then candidate ^ "'" else candidate
 
 (* Names that are exactly a preposition, which are flagged, never renamed blindly. *)
 let prepositions = [ "at"; "under"; "of"; "in"; "to"; "for"; "by"; "from"; "with"; "on"; "after"; "before" ]
@@ -1019,7 +1019,7 @@ let rec expression environment (e : expression) : string option =
   | Variable { qualifier = None; base } ->
     if is_var base then
       Some
-        ((match List.assoc_opt base environment.per_definition.var_modes with Some (Shadowing | Fold) -> "" | _ -> "!")
+        ((match List.assoc_opt base environment.current_definition.var_modes with Some (Shadowing | Fold) -> "" | _ -> "!")
         ^ var_name environment base)
     else Some (fst (Names.value environment.names base))
   | Variable { qualifier = Some q; base } when q = environment.module_name -> Some (function_name environment ~module_name:q base)
@@ -1421,13 +1421,13 @@ let rec expression environment (e : expression) : string option =
     let lets, texts = in_source_order environment items texts in
     Some (note ^ with_lets lets ("(Rlist.of_list [ " ^ String.concat "; " texts ^ " ])"))
   | Return_expression returned ->
-    if not environment.per_definition.has_return then refuse Return_without_handler
+    if not environment.current_definition.has_return then refuse Return_without_handler
     else
       let* returned = read returned in
       Some (parenthesized (Printf.sprintf "raise (Early_return %s)" (parenthesized returned)))
-  | Try_or_return _ when List.mem_assoc e.id environment.per_definition.try_names -> Some (List.assoc e.id environment.per_definition.try_names)
+  | Try_or_return _ when List.mem_assoc e.id environment.current_definition.try_names -> Some (List.assoc e.id environment.current_definition.try_names)
   | Try_or_return inner ->
-    if not environment.per_definition.has_return then refuse Return_without_handler
+    if not environment.current_definition.has_return then refuse Return_without_handler
     else
       let* inner = read inner in
       Some (Printf.sprintf "(match %s with Ok value -> value | Error error -> raise (Early_return (Error error)))" inner)
@@ -1475,10 +1475,10 @@ and block environment statements =
       Some (first_text ^ "\n" ^ rest_text))
   in
   (* Shadowing and the fold hold per block: this block's `var`s, for its own statements. *)
-  let saved = environment.per_definition.var_modes in
-  environment.per_definition.var_modes <- var_modes statements @ saved;
+  let saved = environment.current_definition.var_modes in
+  environment.current_definition.var_modes <- var_modes statements @ saved;
   let body = chain statements in
-  environment.per_definition.var_modes <- saved;
+  environment.current_definition.var_modes <- saved;
   let* body = body in
   Some ("begin\n" ^ body ^ "\nend")
 
@@ -1498,8 +1498,8 @@ and hoist environment ~within =
       (* `(match ... { ... f()? ... })?`: the operand is itself in a result
          position (its own `?`s let*s, its Err the operand's value). *)
       let* text = if needs_return inner then tail environment inner else expression environment inner in
-      let name = generated_name environment (Printf.sprintf "tried_%d" (List.length environment.per_definition.try_names + 1)) in
-      environment.per_definition.try_names <- (t.id, name) :: environment.per_definition.try_names;
+      let name = generated_name environment (Printf.sprintf "tried_%d" (List.length environment.current_definition.try_names + 1)) in
+      environment.current_definition.try_names <- (t.id, name) :: environment.current_definition.try_names;
       environment.uses_let_star <- true;
       Some (Printf.sprintf "let* %s = %s in\n" name text)
     | _ -> Some ""
@@ -1561,18 +1561,18 @@ and tail ?(wrap = false) environment (e : expression) : string option =
 
 and tail_block ?(wrap = false) environment statements =
   let tail = tail ~wrap in
-  let saved = environment.per_definition.var_modes in
-  environment.per_definition.var_modes <- var_modes ~whiles:true statements @ saved;
+  let saved = environment.current_definition.var_modes in
+  environment.current_definition.var_modes <- var_modes ~whiles:true statements @ saved;
   let rec go = function
     | [] -> Some "()"
     | [ { shape = Expression_statement last; _ } ] -> tail environment last
     | ({ shape = Return _; _ } as s) :: _ when wrap -> refuse environment s Return_without_handler
     | ({ shape = While { condition; body = { shape = Block loop_statements; _ } as loop_body }; _ } as s) :: rest
-      when Loops.carried ~threaded:(fun v -> List.assoc_opt v environment.per_definition.var_modes = Some Fold) s <> [] ->
+      when Loops.carried ~threaded:(fun v -> List.assoc_opt v environment.current_definition.var_modes = Some Fold) s <> [] ->
       (* The loop as a tail-recursive local function (loops.ml). *)
-      let carried = Loops.carried ~threaded:(fun v -> List.assoc_opt v environment.per_definition.var_modes = Some Fold) s in
-      environment.per_definition.loop_count <- environment.per_definition.loop_count + 1;
-      let name = generated_name environment (Printf.sprintf "loop_%d" environment.per_definition.loop_count) in
+      let carried = Loops.carried ~threaded:(fun v -> List.assoc_opt v environment.current_definition.var_modes = Some Fold) s in
+      environment.current_definition.loop_count <- environment.current_definition.loop_count + 1;
+      let name = generated_name environment (Printf.sprintf "loop_%d" environment.current_definition.loop_count) in
       let parameters = List.map (var_name environment) carried in
       let* lets = hoist environment ~within:[ condition ] in
       let condition = expression environment condition in
@@ -1648,14 +1648,14 @@ and tail_block ?(wrap = false) environment statements =
       Some (lets ^ text ^ "\n" ^ rest_text)
   in
   let body = go statements in
-  environment.per_definition.var_modes <- saved;
+  environment.current_definition.var_modes <- saved;
   let* body = body in
   Some ("begin\n" ^ body ^ "\nend")
 
 and tail_lifted environment e = tail ~wrap:true environment e
 
 and return_text environment (s : statement) returned =
-  if not environment.per_definition.has_return then refuse environment s Return_without_handler
+  if not environment.current_definition.has_return then refuse environment s Return_without_handler
   else
     let* returned = expression environment returned in
     Some (Printf.sprintf "raise (Early_return %s)" (parenthesized returned))
@@ -1681,25 +1681,25 @@ and statement environment (s : statement) : string option =
     let* _ = bound_name environment s (String.sub variable 1 (String.length variable - 1)) in
     let* initial = initial in
     let reference =
-      match List.assoc_opt variable environment.per_definition.var_modes with Some (Shadowing | Fold) -> "" | _ -> "ref "
+      match List.assoc_opt variable environment.current_definition.var_modes with Some (Shadowing | Fold) -> "" | _ -> "ref "
     in
     Some (Printf.sprintf "let %s = %s%s in" (var_name environment variable) reference (parenthesized initial))
   | Assign { variable; assigned } ->
     let* assigned = expression environment assigned in
-    if List.mem (List.assoc_opt variable environment.per_definition.var_modes) [ Some Shadowing; Some Fold ] then
+    if List.mem (List.assoc_opt variable environment.current_definition.var_modes) [ Some Shadowing; Some Fold ] then
       Some (Printf.sprintf "let %s = %s in" (var_name environment variable) assigned)
     else Some (Printf.sprintf "%s := %s;" (var_name environment variable) assigned)
   | For { item; items; body = { shape = Block loop_statements; _ } as loop_body }
     when List.exists
            (fun (v, mode) -> mode = Fold && List.mem v (List.concat_map statement_assignments loop_statements))
-           environment.per_definition.var_modes ->
+           environment.current_definition.var_modes ->
     (* The fold: the loop's assignments to the var shadow it, and the body
        ends with its value, the accumulator for the next item. *)
     let variable =
       fst
         (List.find
            (fun (v, mode) -> mode = Fold && List.mem v (List.concat_map statement_assignments loop_statements))
-           environment.per_definition.var_modes)
+           environment.current_definition.var_modes)
     in
     let expected =
       match value_type environment items with
@@ -2049,7 +2049,7 @@ type name_resolution = { collisions : (unit located * Refusal.kind) list; ocaml_
    (Names.reserved_values) hides that name. A `var` declared where a var of
    its Roc name is in scope is refused too (Var_shadows_var): the order
    rules (totality.ml) know a var by its name. Every collision is given,
-   none stops the walk. [environment.per_definition.var_renames] must be
+   none stops the walk. [environment.current_definition.var_renames] must be
    set first. *)
 let name_resolution environment (d : definition) : name_resolution =
   let parameters, body = parameters_and_body d in
@@ -2155,16 +2155,16 @@ let name_resolution environment (d : definition) : name_resolution =
    is refused beside the definition's other refusals, which its
    translation still collects, and the definition then gives no text. *)
 let definition environment (d : definition) =
-  environment.per_definition <- fresh_definition_state ();
+  environment.current_definition <- fresh_definition_state ();
   (* An annotated function's annotation names the types its vars' initial
      values are read by. *)
   (match (d.definition_value.shape, d.annotation) with
-   | Lambda _, Some a -> environment.per_definition.annotation_types <- annotation_type_names a
+   | Lambda _, Some a -> environment.current_definition.annotation_types <- annotation_type_names a
    | _ -> ());
-  environment.per_definition.var_renames <- definition_var_renames environment d;
+  environment.current_definition.var_renames <- definition_var_renames environment d;
   (* The one place the rule for OCaml names is asked (`name_resolution`). *)
   let resolution = name_resolution environment d in
-  environment.per_definition.mentioned_names <- resolution.ocaml_spellings;
+  environment.current_definition.mentioned_names <- resolution.ocaml_spellings;
   List.iter (fun (bound_at, kind) -> Refusal.refuse environment.refusals kind bound_at) resolution.collisions;
   let names_collide = resolution.collisions <> [] in
   let* name, rename_note =
@@ -2264,10 +2264,11 @@ let definition environment (d : definition) =
        body. Where it can't, a `return` or `?` in a loop takes the
        Early_return exception, refused only where a recursive call is truly
        in tail position, a tail call the handler would cost. *)
-    environment.per_definition.parameter_types <- [];
-    environment.per_definition.parameter_types <- lambda_parameter_types environment body;
+    environment.current_definition.parameter_types <- lambda_parameter_types environment body;
     let probe_refusals =
-      let probe = { environment with refusals = Refusal.collector (); per_definition = { environment.per_definition with var_modes = []; try_names = []; loop_count = 0 } } in
+      (* The trial runs on a copy of the definition's state, so the names
+         and loop counts it takes never reach the real run below. *)
+      let probe = { environment with refusals = Refusal.collector (); current_definition = { environment.current_definition with var_modes = []; try_names = []; loop_count = 0 } } in
       ignore (tail probe body);
       List.map (fun (r : Refusal.t) -> r.kind) (Refusal.all probe.refusals)
     in
@@ -2285,14 +2286,9 @@ let definition environment (d : definition) =
     in
     let* () = if exception_mode && tail_recursive then refuse environment d.definition_value Self_call_with_return else Some () in
     let parameters = parameters_read in
-    environment.per_definition.has_return <- exception_mode;
-    environment.per_definition.try_names <- [];
-    environment.per_definition.loop_count <- 0;
+    environment.current_definition.has_return <- exception_mode;
     let body_text = if exception_mode then expression environment body else tail environment body in
-    let returns = environment.per_definition.has_return in
-    environment.per_definition.has_return <- false;
-    environment.per_definition.try_names <- [];
-    environment.per_definition.var_modes <- [];
+    let returns = environment.current_definition.has_return in
     let* parameters = parameters in
     let* result = result in
     let* body_text = body_text in

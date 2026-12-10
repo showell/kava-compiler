@@ -68,7 +68,7 @@ let environment ?(types = []) ?(groups = []) () =
     builders = String_builders.empty;
     totality = Totality.empty;
     named_arguments = Named_arguments.empty;
-    per_definition = Translate.fresh_definition_state ();
+    current_definition = Translate.fresh_definition_state ();
   }
 
 let kinds (environment : Translate.environment) =
@@ -212,9 +212,9 @@ let () =
   check "and a value does not read the function's annotation types"
     (let environment = environment () in
      ignore (Translate.definition environment (function_definition ~result:(node (Type_name "Ast.Where")) "f" "x" (variable "x")));
-     let after_function = environment.per_definition.annotation_types in
+     let after_function = environment.current_definition.annotation_types in
      ignore (Translate.definition environment { definition_span = None; definition_name = "w"; annotation = None; definition_value = variable "a" });
-     List.mem "Ast.Where" after_function && environment.per_definition.annotation_types = []);
+     List.mem "Ast.Where" after_function && environment.current_definition.annotation_types = []);
   (* v = { var $n = x; ({ $n = y; var $n = c; $n }, $n) }: Roc gives (c, y). *)
   let value_shadowing inner_var =
     { definition_span = None; definition_name = "v"; annotation = None;
@@ -751,11 +751,11 @@ let () =
   in
   check "a loop whose state escapes into a lambda is no local function" (not (contains_text escaping "let rec loop_1"));
   (* A shape two types share: the one the function's annotation names. *)
-  let two_places = { (imported [ ("Ast.Where", [ "column"; "line" ]); ("Lexer.TokenPlace", [ "column"; "line" ]) ]) with per_definition = { (Translate.fresh_definition_state ()) with annotation_types = [ "Ast.Where" ] } } in
+  let two_places = { (imported [ ("Ast.Where", [ "column"; "line" ]); ("Lexer.TokenPlace", [ "column"; "line" ]) ]) with current_definition = { (Translate.fresh_definition_state ()) with annotation_types = [ "Ast.Where" ] } } in
   check "the annotation settles a shared shape"
     (Option.map (fun r -> r.Translate.roc_name) (Translate.record_alias two_places where_shape) = Some "Ast.Where");
   check "an annotation naming neither leaves it unsettled"
-    (Translate.record_alias { two_places with per_definition = { two_places.per_definition with annotation_types = [ "Other.Thing" ] } } where_shape = None);
+    (Translate.record_alias { two_places with current_definition = { two_places.current_definition with annotation_types = [ "Other.Thing" ] } } where_shape = None);
   let nested_lift =
     let environment = environment () in
     let d =

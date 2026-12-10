@@ -218,7 +218,7 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
       builders;
       totality;
       named_arguments;
-      per_definition = Translate.fresh_definition_state ();
+      current_definition = Translate.fresh_definition_state ();
     }
   in
   (* The functions that never raise (totality.ml), decided once for the run;
