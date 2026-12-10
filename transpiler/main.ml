@@ -168,7 +168,6 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
       record_aliases = Translate.record_aliases final;
       weights;
       loop_depth = 0;
-      has_return = false;
       recursion_groups = Module_report.components (Module_report.call_graph final);
       imported_aliases =
         List.concat_map
@@ -211,14 +210,7 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
       is_printer = List.mem final.module_name printers;
       alias_parameters = List.map (fun (d : Syntax.type_declaration) -> (d.type_name, List.length d.type_parameters)) final.type_declarations;
       pairs;
-      var_modes = [];
-      try_names = [];
       uses_let_star = false;
-      loop_count = 0;
-      mentioned_names = [];
-      annotation_types = [];
-      var_renames = [];
-      parameter_types = [];
       cut_over;
       cut_over_shapes = shapes;
       equality_declared = declared;
@@ -226,6 +218,7 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
       builders;
       totality;
       named_arguments;
+      per_definition = Translate.fresh_definition_state ();
     }
   in
   (* The functions that never raise (totality.ml), decided once for the run;

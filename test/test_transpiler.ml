@@ -53,7 +53,6 @@ let environment ?(types = []) ?(groups = []) () =
     record_aliases = [];
     weights;
     loop_depth = 0;
-    has_return = false;
     recursion_groups = groups;
     imported_aliases = [];
     pairs = [ [ "mantissa"; "exponent" ] ];
@@ -61,14 +60,7 @@ let environment ?(types = []) ?(groups = []) () =
     is_printer = false;
     declared_unions = [];
     calls_to = [];
-    var_modes = [];
-    try_names = [];
     uses_let_star = false;
-    loop_count = 0;
-    mentioned_names = [];
-    annotation_types = [];
-    var_renames = [];
-    parameter_types = [];
     cut_over = [];
     cut_over_shapes = Cut_over_shapes.empty;
     equality_declared = [];
@@ -76,6 +68,7 @@ let environment ?(types = []) ?(groups = []) () =
     builders = String_builders.empty;
     totality = Totality.empty;
     named_arguments = Named_arguments.empty;
+    per_definition = Translate.fresh_definition_state ();
   }
 
 let kinds (environment : Translate.environment) =
@@ -132,10 +125,10 @@ let () =
   (* A pattern binding a var's `$` name is refused by name, not left to OCaml. *)
   let lambda_of name = node (Lambda { parameters = [ node (Binding name) ]; body = variable "x" }) in
   check "a lambda parameter `$n` is refused" (List.mem (Refusal.Var_in_pattern "$n") (refused_by (lambda_of "$n")));
-  check "a parameter `n` is not" (not (List.exists (function Refusal.Var_in_pattern _ -> true | _ -> false) (refused_by (lambda_of "n"))));
+  check "a parameter `n` is not" (refused_by (lambda_of "n") = []);
   let branch_binding name = node (Match { scrutinee = variable "x"; branches = [ { pattern = node (Binding name); guard = None; body = variable "x" } ] }) in
   check "a branch binding `$n` is refused" (List.mem (Refusal.Var_in_pattern "$n") (refused_by (branch_binding "$n")));
-  check "one binding `n` is not" (not (List.exists (function Refusal.Var_in_pattern _ -> true | _ -> false) (refused_by (branch_binding "n"))));
+  check "one binding `n` is not" (refused_by (branch_binding "n") = []);
   (* `var $x` beside a parameter `x`, then beside `var $y`. *)
   let with_var var =
     function_definition "f" "x"
@@ -160,7 +153,68 @@ let () =
                node (Expression_statement (variable var)) ]) }
   in
   check "a value: `var $x` beside `x` is refused" (List.mem (Refusal.Var_shadows_name "x") (refused_definition (value_with_var "$x")));
-  check "a value: `var $y` beside `x` is not" (not (List.mem (Refusal.Var_shadows_name "y") (refused_definition (value_with_var "$y"))));
+  check "a value: `var $y` beside `x` is not" (refused_definition (value_with_var "$y") = []);
+  (* A var refusal is reported beside the definition's others. *)
+  check "a value with `var $x` beside `x` and a reserved `not`: both refused"
+    (let d = value_with_var "$x" in
+     let with_not =
+       match d.definition_value.shape with
+       | Block statements ->
+         { d with definition_value = { d.definition_value with shape = Block (node (Let { pattern = node (Binding "not"); bound = variable "a" }) :: statements) } }
+       | _ -> d
+     in
+     let refused = refused_definition with_not in
+     List.mem (Refusal.Var_shadows_name "x") refused && List.mem (Refusal.Reserved_name "not") refused);
+  (* A var renamed (port/names.txt) onto a name the function uses as a plain
+     one: f = |x| { count = x; var $n = x; h($n); $n = g(count); $n }. *)
+  let renamed_onto target =
+    let environment = environment () in
+    Hashtbl.replace environment.names.Names.renames "M.f:$n" target;
+    let body =
+      node
+        (Block
+           [ node (Let { pattern = node (Binding "count"); bound = variable "x" });
+             node (Var { variable = "$n"; initial = variable "x" });
+             node (Expression_statement (node (Call { callee = variable "h"; arguments = [ variable "$n" ] })));
+             node (Assign { variable = "$n"; assigned = node (Call { callee = variable "g"; arguments = [ variable "count" ] }) });
+             node (Expression_statement (variable "$n")) ])
+    in
+    ignore (Translate.definition environment (function_definition "f" "x" body));
+    kinds environment
+  in
+  check "a var renamed onto a plain name the function binds: refused"
+    (renamed_onto "count" = [ Refusal.Var_renamed_onto_name { variable = "$n"; name = "count" } ]);
+  check "renamed onto a free name: translated" (renamed_onto "total" = []);
+  (* Nothing of one definition carries to the next: f renames $n to count,
+     then the value w = { count = a; var $n = b; h($n); $n = g(count); $n }
+     in the same environment keeps its own $n. *)
+  check "a value after a function with a var rename: its var is its own"
+    (let environment = environment () in
+     Hashtbl.replace environment.names.Names.renames "M.f:$n" "count";
+     let f_body =
+       node (Block [ node (Var { variable = "$n"; initial = variable "x" }); node (Assign { variable = "$n"; assigned = node (Call { callee = variable "g"; arguments = [ variable "$n" ] }) }); node (Expression_statement (variable "$n")) ])
+     in
+     ignore (Translate.definition environment (function_definition "f" "x" f_body));
+     let w =
+       { definition_span = None; definition_name = "w"; annotation = None;
+         definition_value =
+           node
+             (Block
+                [ node (Let { pattern = node (Binding "count"); bound = variable "a" });
+                  node (Var { variable = "$n"; initial = variable "b" });
+                  node (Expression_statement (node (Call { callee = variable "h"; arguments = [ variable "$n" ] })));
+                  node (Assign { variable = "$n"; assigned = node (Call { callee = variable "g"; arguments = [ variable "count" ] }) });
+                  node (Expression_statement (variable "$n")) ]) }
+     in
+     match Translate.definition environment w with
+     | Some (_, text) -> kinds environment = [] && contains_text text "let n = (g (count))" && not (contains_text text "let count = (g")
+     | None -> false);
+  check "and a value does not read the function's annotation types"
+    (let environment = environment () in
+     ignore (Translate.definition environment (function_definition ~result:(node (Type_name "Ast.Where")) "f" "x" (variable "x")));
+     let after_function = environment.per_definition.annotation_types in
+     ignore (Translate.definition environment { definition_span = None; definition_name = "w"; annotation = None; definition_value = variable "a" });
+     List.mem "Ast.Where" after_function && environment.per_definition.annotation_types = []);
   (* v = { var $n = x; ({ $n = y; var $n = c; $n }, $n) }: Roc gives (c, y). *)
   let value_shadowing inner_var =
     { definition_span = None; definition_name = "v"; annotation = None;
@@ -697,11 +751,11 @@ let () =
   in
   check "a loop whose state escapes into a lambda is no local function" (not (contains_text escaping "let rec loop_1"));
   (* A shape two types share: the one the function's annotation names. *)
-  let two_places = { (imported [ ("Ast.Where", [ "column"; "line" ]); ("Lexer.TokenPlace", [ "column"; "line" ]) ]) with annotation_types = [ "Ast.Where" ] } in
+  let two_places = { (imported [ ("Ast.Where", [ "column"; "line" ]); ("Lexer.TokenPlace", [ "column"; "line" ]) ]) with per_definition = { (Translate.fresh_definition_state ()) with annotation_types = [ "Ast.Where" ] } } in
   check "the annotation settles a shared shape"
     (Option.map (fun r -> r.Translate.roc_name) (Translate.record_alias two_places where_shape) = Some "Ast.Where");
   check "an annotation naming neither leaves it unsettled"
-    (Translate.record_alias { two_places with annotation_types = [ "Other.Thing" ] } where_shape = None);
+    (Translate.record_alias { two_places with per_definition = { two_places.per_definition with annotation_types = [ "Other.Thing" ] } } where_shape = None);
   let nested_lift =
     let environment = environment () in
     let d =

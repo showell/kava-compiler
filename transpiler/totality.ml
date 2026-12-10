@@ -329,6 +329,8 @@ let hoistable_tries t ~typed ~within =
   | tries -> Ok tries
 
 (* The parts of a statement that a hoist ahead of it may lift `?`s from,
-   for `hoistable_tries`: none of a loop's (its body runs again on each
-   pass, and a `for`'s items are the loop's lambda's), else all its parts. *)
+   for `hoistable_tries`: none of a loop's, else all its parts. A while's
+   condition and body run again on each pass. A `for`'s items are
+   evaluated once, outside the loop's lambda (`Rlist.iter (items)`), so a
+   `?` there could be hoisted; it is kept out to stay conservative. *)
 let statement_hoist_scope (s : statement) = match s.shape with While _ | For _ -> [] | _ -> statement_parts s
