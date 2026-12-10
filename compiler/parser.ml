@@ -34,8 +34,9 @@ type naming = Declared | Expressed
 (* An operator a binary level reads: its spelling and its tree. *)
 type operator_spelling = { punct : string; operator : Ast.binary_operator }
 
-(* What a unary expression starts with: an operator, `++` or `--`, or neither. *)
-type unary_prefix = No_operator | Operator of Ast.unary_operator | Prefixed of Ast.step
+(* What a unary expression starts with, when it starts with one: an
+   operator, or `++` or `--`. *)
+type unary_prefix = Operator of Ast.unary_operator | Prefixed of Ast.step
 
 (* The assignment operator [kind] spells, if it spells one. *)
 let assignment_operator (kind : Lexer.token_kind) : Ast.assignment_operator option =
@@ -463,24 +464,24 @@ and unary parser : Ast.expression * state =
   let site = current_position parser in
   let prefix =
     match (current_token parser).kind with
-    | Punct "!" -> Operator Not
-    | Punct "-" -> Operator Negate
-    | Punct "+" -> Operator Plus
-    | Name "typeof" -> Operator Type_of
-    | Punct "++" -> Prefixed Increment
-    | Punct "--" -> Prefixed Decrement
-    | Punct "~" -> Operator Bit_not
-    | _ -> No_operator
+    | Punct "!" -> Some (Operator Not)
+    | Punct "-" -> Some (Operator Negate)
+    | Punct "+" -> Some (Operator Plus)
+    | Name "typeof" -> Some (Operator Type_of)
+    | Punct "++" -> Some (Prefixed Increment)
+    | Punct "--" -> Some (Prefixed Decrement)
+    | Punct "~" -> Some (Operator Bit_not)
+    | _ -> None
   in
   match prefix with
-  | Operator operator ->
+  | Some (Operator operator) ->
     let operand, after = unary (next_state parser) in
     (Ast.Unary (operator, operand, site), after)
-  | Prefixed step ->
+  | Some (Prefixed step) ->
     let operand, after = unary (next_state parser) in
     let target = target_here after ~tree:operand ~position:site in
     (Ast.Update (target, step, Prefix, site), after)
-  | No_operator -> postfix parser
+  | None -> postfix parser
 
 (* A postfix `++` or `--`, on the same line as its operand. *)
 and postfix parser : Ast.expression * state =

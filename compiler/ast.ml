@@ -53,7 +53,10 @@ and property_pattern = { key : Rstr.t; value : defaulted_pattern }
 
 and target = To_name of Rstr.t * slot * Lexer.source_position | To_member of expression * Rstr.t | To_index of expression * expression
 
-and statement = Expression of expression | Declare of binding * declarator list | Function_declaration of function_definition * slot | If of expression * statement * statement | While of while_loop | For of for_loop | For_of of for_of_loop | Block_statement of block | Return of expression | Throw of expression * Lexer.source_position | Try of try_statement | Switch of switch_statement | Break of int option | Continue of int option | Labelled of int * statement | Empty
+and statement = Expression of expression | Declare of binding * declarator list | Function_declaration of function_definition * slot | If of expression * statement * statement | While of while_loop | For of for_loop | For_of of for_of_loop | Block_statement of block | Return of expression | Throw of expression * Lexer.source_position | Try of try_statement | Switch of switch_statement | Break of label option | Continue of label option | Labelled of label * statement | Empty
+
+(* A label's number: its place among the labels in force where it is used. *)
+and label = int
 
 and block = { statements : statement list; scoping : scoping; captures : bool }
 
