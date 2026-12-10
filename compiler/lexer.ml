@@ -21,8 +21,6 @@ type fault = { why : Rstr.t; position : source_position }
 
 type scan = { at : int; line : int; line_start : int; depth : int; open_templates : int Rlist.t; tokens : token Rlist.t; before : break }
 
-type escape = { bytes : int Rlist.t; next : int }
-
 type piece = Head | Middle
 
 let byte_at (src : int Rlist.t) (position : int) : int =
@@ -97,162 +95,74 @@ else (begin
 16
 end))))))
 
-let utf8_of (code : int) : int Rlist.t =
-(if (U32.is_lt (code) (0x80)) then (begin
-(Rlist.of_list [ (U32.to_u8_wrap (code)) ])
-end)
-else ((if (U32.is_lt (code) (0x800)) then (begin
-(Rlist.of_list [ (U32.to_u8_wrap ((U32.plus (0xC0) ((U32.div_trunc_by (code) (64)))))); (U32.to_u8_wrap ((U32.plus (0x80) ((U32.rem_by (code) (64)))))) ])
-end)
-else (begin
-(Rlist.of_list [ (U32.to_u8_wrap ((U32.plus (0xE0) ((U32.div_trunc_by (code) (4096)))))); (U32.to_u8_wrap ((U32.plus (0x80) ((U32.rem_by ((U32.div_trunc_by (code) (64))) (64)))))); (U32.to_u8_wrap ((U32.plus (0x80) ((U32.rem_by (code) (64)))))) ])
-end))))
-
-let unicode_escape (src : int Rlist.t) (scanner : scan) (at : int) : (escape, fault) result =
-begin
-let code = ref (0) in
-let ok = ref (true) in
-Rlist.iter ((Rlist.of_list [ 2; 3; 4; 5 ])) (fun k ->
-begin
-let digit = (hex_value ((byte_at (src) ((U64.plus (at) (k)))))) in
-(if (U8.is_gt (digit) (15)) then (begin
-ok := false;
-()
-end)
-else (begin
-code := (U32.plus ((U32.times (!code) (16))) ((U8.to_u32 (digit))));
-()
-end))
-end);
-(if (not (!ok)) then (begin
-Error ((fault_at (scanner) ("unsupported: a \\u escape other than four hexadecimal digits")))
-end)
-else ((if (((U32.is_gte (!code) (0xD800))) && ((U32.is_lte (!code) (0xDFFF)))) then (begin
-Error ((fault_at (scanner) ("unsupported: a \\u escape of half a surrogate pair")))
-end)
-else (begin
-Ok (({ bytes = (utf8_of (!code)); next = (U64.plus (at) (6)) } : escape))
-end))))
-end
-
-let escape_at (src : int Rlist.t) (scanner : scan) (at : int) : (escape, fault) result =
-begin
-let byte = (byte_at (src) ((U64.plus (at) (1)))) in
-let simple = (fun single ->
-Ok (({ bytes = (Rlist.of_list [ single ]); next = (U64.plus (at) (2)) } : escape))) in
-(match byte with
-| 110 (* 'n' *) -> ((simple (10 (* '\n' *))))
-| 116 (* 't' *) -> ((simple (9 (* '\t' *))))
-| 114 (* 'r' *) -> ((simple (13 (* '\r' *))))
-| 98 (* 'b' *) -> ((simple (8)))
-| 102 (* 'f' *) -> ((simple (12)))
-| 118 (* 'v' *) -> ((simple (11)))
-| 48 (* '0' *) -> ((if (is_digit ((byte_at (src) ((U64.plus (at) (2)))))) then (begin
-Error ((fault_at (scanner) ("unsupported: an octal escape")))
-end)
-else (begin
-(simple (0))
-end)))
-| 120 (* 'x' *) -> (begin
-let high = (hex_value ((byte_at (src) ((U64.plus (at) (2)))))) in
-let low = (hex_value ((byte_at (src) ((U64.plus (at) (3)))))) in
-(if (((U8.is_gt (high) (15))) || ((U8.is_gt (low) (15)))) then (begin
-Error ((fault_at (scanner) ("a \\x escape without two hexadecimal digits")))
-end)
-else (begin
-Ok (({ bytes = (utf8_of ((U32.plus ((U32.times ((U8.to_u32 (high))) (16))) ((U8.to_u32 (low)))))); next = (U64.plus (at) (4)) } : escape))
-end))
-end)
-| 117 (* 'u' *) -> ((unicode_escape (src) (scanner) (at)))
-| 10 (* '\n' *) -> (Ok (({ bytes = Rlist.empty; next = (U64.plus (at) (2)) } : escape)))
-| _ -> ((if (U8.is_eq (byte) (0)) then (begin
-Error ((fault_at (scanner) ("a string that never ends")))
-end)
-else (begin
-(simple (byte))
-end))))
-end
+(* The escape whose backslash is at [at], its bytes added to [out]: the
+   index just past it, or its fault. A \x or \u escape adds its character's
+   UTF-8 bytes; any other byte after the backslash stands for itself, so
+   what [out] holds is always whole characters. *)
+let add_escape (out : Buffer.t) (src : int Rlist.t) (scanner : scan) (at : int) : (int, fault) result =
+  let add_byte byte = Buffer.add_char out (Char.chr byte); Ok (at + 2) in
+  let add_character code next = Buffer.add_utf_8_uchar out (Uchar.of_int code); Ok next in
+  match byte_at src (at + 1) with
+  | 110 (* 'n' *) -> add_byte 10
+  | 116 (* 't' *) -> add_byte 9
+  | 114 (* 'r' *) -> add_byte 13
+  | 98 (* 'b' *) -> add_byte 8
+  | 102 (* 'f' *) -> add_byte 12
+  | 118 (* 'v' *) -> add_byte 11
+  | 48 (* '0' *) -> if is_digit (byte_at src (at + 2)) then Error (fault_at scanner "unsupported: an octal escape") else add_byte 0
+  | 120 (* 'x' *) ->
+    let high = hex_value (byte_at src (at + 2)) and low = hex_value (byte_at src (at + 3)) in
+    if high > 15 || low > 15 then Error (fault_at scanner "a \\x escape without two hexadecimal digits")
+    else add_character ((high * 16) + low) (at + 4)
+  | 117 (* 'u' *) ->
+    let digits = List.map (fun k -> hex_value (byte_at src (at + k))) [ 2; 3; 4; 5 ] in
+    if List.exists (fun digit -> digit > 15) digits then Error (fault_at scanner "unsupported: a \\u escape other than four hexadecimal digits")
+    else
+      let code = List.fold_left (fun code digit -> (code * 16) + digit) 0 digits in
+      if code >= 0xD800 && code <= 0xDFFF then Error (fault_at scanner "unsupported: a \\u escape of half a surrogate pair")
+      else add_character code (at + 6)
+  | 10 (* '\n' *) -> Ok (at + 2)
+  | 0 -> Error (fault_at scanner "a string that never ends")
+  | byte -> add_byte byte
 
 let with_opening_token (scanner : scan) ~(kind : token_kind) ~(position : source_position) ~(opens : source_position) : scan =
   let token = { kind; position; before = scanner.before; opens } in
   { scanner with tokens = Rlist.append scanner.tokens token; before = Same_line }
 
-(* port-suspect 4 long-function: 67 lines (Roc line 449) *)
+(* A template's piece, from [scanner.at] (just past its backquote or its
+   `}`) to its closing backquote or its next `${`. [start] is where the
+   piece's token starts, and where a template that never ends is faulted. *)
 let scan_template (src : int Rlist.t) (scanner : scan) (start : scan) (piece : piece) : (scan, fault) result =
-
-(* port-suspect 1 return-exception: early returns raise the function's Early_return (Roc line 449) *)
-let exception Early_return of (scan, fault) result in
-try
-begin
-let i = ref ((scanner).at) in
-let out = ref (Rlist.empty) in
-let line = ref ((scanner : scan).line) in
-let line_start = ref ((scanner).line_start) in
-while ((not (U8.is_eq ((byte_at (src) (!i))) (96 (* '`' *)))) && ((not ((((U8.is_eq ((byte_at (src) (!i))) (36 (* '$' *)))) && ((U8.is_eq ((byte_at (src) ((U64.plus (!i) (1))))) (123 (* '{' *))))))))) do
-begin
-let byte = (byte_at (src) (!i)) in
-(if (U8.is_eq (byte) (0)) then (begin
-raise (Early_return (Error ((fault_at (start) ("a template literal that never ends")))))
-end)
-else ((if (U8.is_eq (byte) (92 (* '\\' *))) then (begin
-let escaped = (match (escape_at (src) (scanner) (!i)) with Ok value -> value | Error error -> raise (Early_return (Error error))) in
-out := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 465) *)
-(Rlist.concat (!out) ((escaped).bytes));
-i := (escaped).next;
-()
-end)
-else (begin
-(if (U8.is_eq (byte) (10 (* '\n' *))) then (begin
-line := (U64.plus (!line) (1));
-line_start := (U64.plus (!i) (1));
-()
-end));
-out := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 472) *)
-(Rlist.append (!out) (byte));
-i := (U64.plus (!i) (1));
-()
-end))))
-end
-done;
-let text = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 476) *)
-(match (Rstr.from_utf8 (!out)) with Ok value -> value | Error _ -> (Crash.crash "Lexer.scan_template: escapes write whole characters")) in
-let closes = (U8.is_eq ((byte_at (src) (!i))) (96 (* '`' *))) in
-let kind = (match piece with
-| Head -> ((if closes then (begin
-Template_whole (text)
-end)
-else (begin
-Template_head (text)
-end)))
-| Middle -> ((if closes then (begin
-Template_tail (text)
-end)
-else (begin
-Template_middle (text)
-end)))) in
-let made =
-  with_opening_token start ~kind
-    ~position:(position_at ~line:start.line ~line_start:start.line_start start.at)
-    ~opens:(position_at ~line:!line ~line_start:!line_start !i)
-in
-let opened = (if closes then (begin
-(made).open_templates
-end)
-else (begin
-(Rlist.append ((made).open_templates) ((made).depth))
-end)) in
-let after = (if closes then (begin
-(U64.plus (!i) (1))
-end)
-else (begin
-(U64.plus (!i) (2))
-end)) in
-Ok (({ (made) with at = after; line = !line; line_start = !line_start; open_templates = opened } : scan))
-end
-with Early_return value -> value
+  let out = Buffer.create 16 in
+  let rec scan i line line_start =
+    let byte = byte_at src i in
+    if byte = 96 (* '`' *) || (byte = 36 (* '$' *) && byte_at src (i + 1) = 123 (* '{' *)) then Ok (i, line, line_start)
+    else if byte = 0 then Error (fault_at start "a template literal that never ends")
+    else if byte = 92 (* '\\' *) then (match add_escape out src scanner i with Ok next -> scan next line line_start | Error fault -> Error fault)
+    else begin
+      Buffer.add_char out (Char.chr byte);
+      if byte = 10 (* '\n' *) then scan (i + 1) (line + 1) (i + 1) else scan (i + 1) line line_start
+    end
+  in
+  match scan scanner.at scanner.line scanner.line_start with
+  | Error fault -> Error fault
+  | Ok (i, line, line_start) ->
+    let text = Buffer.contents out in
+    let closes = byte_at src i = 96 (* '`' *) in
+    let kind =
+      match (piece, closes) with
+      | Head, true -> Template_whole text
+      | Head, false -> Template_head text
+      | Middle, true -> Template_tail text
+      | Middle, false -> Template_middle text
+    in
+    let made =
+      with_opening_token start ~kind
+        ~position:(position_at ~line:start.line ~line_start:start.line_start start.at)
+        ~opens:(position_at ~line ~line_start i)
+    in
+    let open_templates = if closes then made.open_templates else Rlist.append made.open_templates made.depth in
+    Ok { made with at = (if closes then i + 1 else i + 2); line; line_start; open_templates }
 
 let with_token (scanner : scan) (kind : token_kind) (from : int) : scan =
   let position = position_at ~line:scanner.line ~line_start:scanner.line_start from in
@@ -417,42 +327,17 @@ end)
 end
 
 let scan_string (src : int Rlist.t) (scanner : scan) (quote : int) : (scan, fault) result =
-
-(* port-suspect 1 return-exception: early returns raise the function's Early_return (Roc line 422) *)
-let exception Early_return of (scan, fault) result in
-try
-begin
-let i = ref ((U64.plus ((scanner).at) (1))) in
-let out = ref (Rlist.empty) in
-while not (U8.is_eq ((byte_at (src) (!i))) (quote)) do
-begin
-let byte = (byte_at (src) (!i)) in
-(if (((U8.is_eq (byte) (0))) || ((U8.is_eq (byte) (10 (* '\n' *))))) then (begin
-raise (Early_return (Error ((fault_at (scanner) ("a string that never ends")))))
-end)
-else ((if (U8.is_eq (byte) (92 (* '\\' *))) then (begin
-let escaped = (match (escape_at (src) (scanner) (!i)) with Ok value -> value | Error error -> raise (Early_return (Error error))) in
-out := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 431) *)
-(Rlist.concat (!out) ((escaped).bytes));
-i := (escaped).next;
-()
-end)
-else (begin
-out := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 434) *)
-(Rlist.append (!out) (byte));
-i := (U64.plus (!i) (1));
-()
-end))))
-end
-done;
-let text = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 438) *)
-(match (Rstr.from_utf8 (!out)) with Ok value -> value | Error _ -> (Crash.crash "Lexer.scan_string: escapes write whole characters")) in
-Ok (({ ((with_token (scanner) (Text (text)) ((scanner).at))) with at = (U64.plus (!i) (1)) } : scan))
-end
-with Early_return value -> value
+  let out = Buffer.create 16 in
+  let rec scan i =
+    let byte = byte_at src i in
+    if byte = quote then Ok i
+    else if byte = 0 || byte = 10 (* '\n' *) then Error (fault_at scanner "a string that never ends")
+    else if byte = 92 (* '\\' *) then (match add_escape out src scanner i with Ok next -> scan next | Error fault -> Error fault)
+    else (Buffer.add_char out (Char.chr byte); scan (i + 1))
+  in
+  match scan (scanner.at + 1) with
+  | Error fault -> Error fault
+  | Ok i -> Ok { (with_token scanner (Text (Buffer.contents out)) scanner.at) with at = i + 1 }
 
 let scan_one (src : int Rlist.t) (scanner : scan) : (scan, fault) result =
 begin

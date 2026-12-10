@@ -6,95 +6,53 @@ open Roc
 
 let header : Rstr.t = "kava-tokens 1"
 
-let hex_digit (digit : int) : int =
-(if (U8.is_lt (digit) (10)) then (begin
-(U8.plus (48 (* '0' *)) (digit))
-end)
-else (begin
-(U8.minus ((U8.plus (97 (* 'a' *)) (digit))) (10))
-end))
-
-let escaped_byte (byte : int) : int Rlist.t =
-begin
-(if (U8.is_eq (byte) (9 (* '\t' *))) then (begin
-(Rlist.of_list [ 92 (* '\\' *); 116 (* 't' *) ])
-end)
-else ((if (U8.is_eq (byte) (10 (* '\n' *))) then (begin
-(Rlist.of_list [ 92 (* '\\' *); 110 (* 'n' *) ])
-end)
-else ((if (U8.is_eq (byte) (92 (* '\\' *))) then (begin
-(Rlist.of_list [ 92 (* '\\' *); 92 (* '\\' *) ])
-end)
-else ((if (((U8.is_lt (byte) (0x20))) || ((U8.is_eq (byte) (0x7F)))) then (begin
-(Rlist.of_list [ 92 (* '\\' *); 120 (* 'x' *); (hex_digit ((U8.div_trunc_by (byte) (16)))); (hex_digit ((U8.rem_by (byte) (16)))) ])
-end)
-else (begin
-(Rlist.of_list [ byte ])
-end))))))))
-end
-
+(* A text as the oracle prints it: a tab, a newline and a backslash as
+   `\t`, `\n` and `\\`, any other control byte as `\xhh`, every other byte
+   as it is. *)
 let escaped_text (text : Rstr.t) : Rstr.t =
-begin
-let out = ref (Rlist.empty) in
-Rlist.iter ((Rstr.to_utf8 (text))) (fun byte ->
-begin
-out := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 129) *)
-(Rlist.concat (!out) ((escaped_byte (byte))));
-()
-end);
-
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 131) *)
-(match (Rstr.from_utf8 (!out)) with Ok value -> value | Error _ -> (Crash.crash "TokenLines.escaped_text: only ASCII bytes are replaced"))
-end
+  let out = Buffer.create (String.length text) in
+  String.iter
+    (fun c ->
+      match c with
+      | '\t' -> Buffer.add_string out "\\t"
+      | '\n' -> Buffer.add_string out "\\n"
+      | '\\' -> Buffer.add_string out "\\\\"
+      | c when Char.code c < 0x20 || Char.code c = 0x7F -> Buffer.add_string out (Printf.sprintf "\\x%02x" (Char.code c))
+      | c -> Buffer.add_char out c)
+    text;
+  Buffer.contents out
 
 let fault_line ({ why; position = { line; column } } : Lexer.fault) : Rstr.t =
-begin
-let fields = (Rlist.of_list [ "fault"; (U64.to_str (line)); (U64.to_str (column)); (escaped_text (why)) ]) in
-(((Rstr.join_with (fields) ("\t"))) ^ "\n")
-end
+  String.concat "\t" [ "fault"; string_of_int line; string_of_int column; escaped_text why ] ^ "\n"
 
-(* port-suspect 8 fragment: written by hand while the module was still generated (Roc line 106) *)
-(* TokenLines.f64_bits by hand: an F64's 64 bits as 16 lowercase hex
-   digits. The Roc reads them as a U64 (F64.to_bits), which passes the
-   port's 63-bit ints for any number from 2 up. *)
+(* An F64's 64 bits as 16 lowercase hex digits, as Roc's F64.to_bits
+   prints them. *)
 let f64_bits (value : float) : Rstr.t = Printf.sprintf "%016Lx" (Int64.bits_of_float value)
 
-let spelling_text (spelling : Lexer.spelling) : Rstr.t =
-(match spelling with
-| Integer -> ("Integer")
-| Decimal -> ("Decimal"))
+let spelling_text (spelling : Lexer.spelling) : Rstr.t = match spelling with Integer -> "Integer" | Decimal -> "Decimal"
 
-let kind_fields (kind : Lexer.token_kind) : Rstr.t Rlist.t =
-(match kind with
-| Number (value, spelling) -> ((Rlist.of_list [ "Number"; (f64_bits (value)); (spelling_text (spelling)) ]))
-| Text (text) -> ((Rlist.of_list [ "Text"; (escaped_text (text)) ]))
-| Name (text) -> ((Rlist.of_list [ "Name"; (escaped_text (text)) ]))
-| Punct (text) -> ((Rlist.of_list [ "Punct"; (escaped_text (text)) ]))
-| Template_whole (text) -> ((Rlist.of_list [ "TemplateWhole"; (escaped_text (text)) ]))
-| Template_head (text) -> ((Rlist.of_list [ "TemplateHead"; (escaped_text (text)) ]))
-| Template_middle (text) -> ((Rlist.of_list [ "TemplateMiddle"; (escaped_text (text)) ]))
-| Template_tail (text) -> ((Rlist.of_list [ "TemplateTail"; (escaped_text (text)) ]))
-| End -> ((Rlist.of_list [ "End" ])))
+let kind_fields (kind : Lexer.token_kind) : Rstr.t list =
+  match kind with
+  | Number (value, spelling) -> [ "Number"; f64_bits value; spelling_text spelling ]
+  | Text text -> [ "Text"; escaped_text text ]
+  | Name text -> [ "Name"; escaped_text text ]
+  | Punct text -> [ "Punct"; escaped_text text ]
+  | Template_whole text -> [ "TemplateWhole"; escaped_text text ]
+  | Template_head text -> [ "TemplateHead"; escaped_text text ]
+  | Template_middle text -> [ "TemplateMiddle"; escaped_text text ]
+  | Template_tail text -> [ "TemplateTail"; escaped_text text ]
+  | End -> [ "End" ]
 
+(* The oracle's text for a source: its header, then a line a token, or the
+   lexer's fault. *)
 let lines_of (text : Rstr.t) : Rstr.t =
-begin
-(match (Lexer.tokens_of (text)) with
-| Ok (tokens) -> (begin
-let out = ref (((header) ^ "\n")) in
-Rlist.iter (tokens) (fun ({ kind; position = { line; column }; before; opens } : Lexer.token) ->
-begin
-let before_text = (match before with
-| Same_line -> ("SameLine")
-| New_line -> ("NewLine")) in
-let place_fields = (Rlist.of_list [ (U64.to_str (line)); (U64.to_str (column)); before_text; (U64.to_str opens.line); (U64.to_str opens.column) ]) in
-let fields = 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 65) *)
-(Rlist.concat ((kind_fields (kind))) (place_fields)) in
-out := (Rstr.concat (!out) (("token\t" ^ ((Rstr.join_with (fields) ("\t"))) ^ "\n")));
-()
-end);
-!out
-end)
-| Error (fault) -> ((Rstr.concat (((header) ^ "\n")) ((fault_line (fault))))))
-end
+  let out = Buffer.create 4096 in
+  Buffer.add_string out (header ^ "\n");
+  (match Lexer.tokens_of text with
+   | Ok tokens ->
+     Rlist.iter tokens (fun ({ kind; position = { line; column }; before; opens } : Lexer.token) ->
+         let before_text = match before with Same_line -> "SameLine" | New_line -> "NewLine" in
+         let place_fields = [ string_of_int line; string_of_int column; before_text; string_of_int opens.line; string_of_int opens.column ] in
+         Buffer.add_string out ("token\t" ^ String.concat "\t" (kind_fields kind @ place_fields) ^ "\n"))
+   | Error fault -> Buffer.add_string out (fault_line fault));
+  Buffer.contents out
