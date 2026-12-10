@@ -17,7 +17,7 @@ let fault_of text = match Lexer.tokens_of text with Ok _ -> None | Error (fault 
 let state_of text : Parser_basics.state =
   match Lexer.tokens_of text with
   | Error _ -> failwith ("the lexer refused " ^ text)
-  | Ok tokens -> Parser_basics.start tokens ~class_names:Roc.Rlist.empty
+  | Ok tokens -> Parser_basics.start tokens ~class_names:[]
 
 let () =
   check "a Latin-1 byte in a string is a fault" (fault_of "let s = \"caf\xe9\";" = Some "a source that is not UTF-8");
@@ -35,7 +35,7 @@ let () =
   check "a bracket followed by another operator is no pattern assignment" (not (Parser_basics.is_pattern_assignment (state_of "[a] + b")));
   let at_end = Parser_basics.next_state (state_of "") in
   check "the next token at the end is the end token" (Parser_basics.is_end at_end && (match (Parser_basics.next_token at_end).kind with End -> true | _ -> false));
-  let enclosing = Roc.Rlist.of_list Parser_basics.[ Loop_label "a"; Looping; Block_label "b"; Loop_label "a" ] in
+  let enclosing = Parser_basics.[ Loop_label "a"; Looping; Block_label "b"; Loop_label "a" ] in
   check "a label's number is its innermost use" (Parser_basics.label_number enclosing "a" = 2 && Parser_basics.label_number enclosing "b" = 1);
   check "a label not in force numbers 0, as in the Roc" (Parser_basics.label_number enclosing "c" = 0);
   check "`var` is refused with its reason" (Parser_basics.unsupported_word "var" = Some "unsupported: `var` (use `let` or `const`)");
@@ -50,7 +50,7 @@ let () =
   (* ScopeLayout's redeclarations, each beside its near miss. *)
   let names_of text =
     match Parser.unresolved_program_of text with
-    | Ok program -> (match program.block_scoping with Scoped names -> String.concat "," (List.rev (Roc.Rlist.fold_left (fun l n -> n :: l) [] names)) | Unscoped -> "")
+    | Ok program -> (match program.block_scoping with Scoped names -> String.concat "," names | Unscoped -> "")
     | Error (fault : Lexer.fault) -> "fault: " ^ fault.why
   in
   check "names in declaration order" (names_of "let a = 1; function f() {} const b = 2;" = "a,f,b");
@@ -60,8 +60,8 @@ let () =
   check "a `let` after a function of its name is refused"
     (names_of "function f() {} let f = 1;" = "fault: SyntaxError: Identifier 'f' has already been declared");
   check "a destructured name declared twice is refused" (names_of "let [a, b] = c; let a = 1;" = "fault: SyntaxError: Identifier 'a' has already been declared");
-  check "the first repeated name" (Scope_layout.repeated_name (Roc.Rlist.of_list [ "a"; "b"; "b"; "a" ]) = Some "b");
-  check "no name repeated" (Scope_layout.repeated_name (Roc.Rlist.of_list [ "a"; "b" ]) = None);
+  check "the first repeated name" (Scope_layout.repeated_name [ "a"; "b"; "b"; "a" ] = Some "b");
+  check "no name repeated" (Scope_layout.repeated_name [ "a"; "b" ] = None);
   (* ClassDesugaring's refusals, each beside its accepted near miss. *)
   let parse_fault text = match Parser.unresolved_program_of text with Ok _ -> "parsed" | Error (fault : Lexer.fault) -> fault.why in
   check "two classes of one name are refused" (parse_fault "class A {} class A {}" = "unsupported: two classes named `A`");
@@ -85,9 +85,9 @@ let () =
   check "a parameter's name declared again by a function parses" (parse_fault "function f(a) { function a() {} }" = "parsed");
   check "Number#toString of 1e17" (Number_text.text_for 1e17 = "100000000000000000");
   let tokens = match Lexer.tokens_of "a" with Ok tokens -> tokens | Error _ -> Roc.Rlist.empty in
-  check "the parser starts on tokens that end with End" (Parser_basics.is_end (Parser_basics.next_state (Parser_basics.start tokens ~class_names:Roc.Rlist.empty)));
+  check "the parser starts on tokens that end with End" (Parser_basics.is_end (Parser_basics.next_state (Parser_basics.start tokens ~class_names:[])));
   check "tokens without End are refused"
-    (match Parser_basics.start (Roc.Rlist.drop_last tokens 1) ~class_names:Roc.Rlist.empty with _ -> false | exception Roc.Crash.Crash _ -> true);
+    (match Parser_basics.start (Roc.Rlist.drop_last tokens 1) ~class_names:[] with _ -> false | exception Roc.Crash.Crash _ -> true);
   (* The parser's fault boundary: a fault raised deep in the parse comes out
      of Parser.unresolved_program_of as its result, with its text and
      position, and no exception escapes. Each refusal beside its accepted

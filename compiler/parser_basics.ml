@@ -12,11 +12,11 @@ open Roc
 
 type enclosure = Looping | Switching | Loop_label of string | Block_label of string
 
-type parsed_class = { name : string; class_names : string Rlist.t; methods : string Rlist.t; statics : string Rlist.t }
+type parsed_class = { name : string; class_names : string list; methods : string list; statics : string list }
 
 type parent = Base | Extends of parsed_class
 
-type class_code = { parent : parent; this_uses : int; super_calls : int; supers : string Rlist.t }
+type class_code = { parent : parent; this_uses : int; super_calls : int; supers : string list }
 
 type receiver = No_receiver | Constructing of class_code | In_method of class_code | In_static
 
@@ -27,37 +27,37 @@ type state = {
   tokens : Lexer.token array;
   token_index : int;
   functions : int;
-  enclosing : enclosure Rlist.t;
-  class_names : string Rlist.t;
-  classes : parsed_class Rlist.t;
+  enclosing : enclosure list;
+  class_names : string list;
+  classes : parsed_class list;
   receiver : receiver;
 }
 
 (* The state at the first token. The lexer always ends its tokens with End,
    which every lookahead counts on; tokens without it are refused. *)
-let start (tokens : Lexer.token Rlist.t) ~(class_names : string Rlist.t) : state =
+let start (tokens : Lexer.token Rlist.t) ~(class_names : string list) : state =
   match Rlist.last tokens with
   | Ok { kind = End; _ } ->
-    { tokens = Rlist.to_array tokens; token_index = 0; functions = 0; enclosing = Rlist.empty; class_names; classes = Rlist.empty; receiver = No_receiver }
+    { tokens = Rlist.to_array tokens; token_index = 0; functions = 0; enclosing = []; class_names; classes = []; receiver = No_receiver }
   | _ -> Crash.crash "ParserBasics.start: the tokens must end with End"
 
 type refusal = Accessors | Generators | Computed_names | Private_names | Colon_expected
 
-let state_inside (parser : state) enclosure = { parser with enclosing = Rlist.append parser.enclosing enclosure }
+let state_inside (parser : state) enclosure = { parser with enclosing = parser.enclosing @ [ enclosure ] }
 
 (* The state after a construct ([inner], parsed inside its enclosure) with
    the enclosures of the state before it ([outer]) again. *)
 let state_outside ~(inner : state) ~(outer : state) = { inner with enclosing = outer.enclosing }
 
 (* The labels in force, outermost first. *)
-let label_names (enclosing : enclosure Rlist.t) =
+let label_names (enclosing : enclosure list) =
   List.rev
-    (Rlist.fold_left
+    (List.fold_left
        (fun names each -> match each with Loop_label name | Block_label name -> name :: names | Looping | Switching -> names)
        [] enclosing)
 
 (* A label's number: the place of its innermost use among the labels in force. *)
-let label_number (enclosing : enclosure Rlist.t) name =
+let label_number (enclosing : enclosure list) name =
   let _, found = List.fold_left (fun (at, found) each -> (at + 1, if String.equal each name then at else found)) (0, 0) (label_names enclosing) in
   found
 
@@ -125,7 +125,7 @@ let is_reserved text = List.mem text reserved_words
 let name_here (parser : state) what : (string * state, Lexer.fault) result =
   match (current_token parser).kind with
   | Name text when is_reserved text -> Error (fault_here parser ("`" ^ text ^ "` is a reserved word, not " ^ what))
-  | Name text when Rlist.contains ~eq:String.equal parser.class_names text -> Error (fault_here parser (class_redeclared text))
+  | Name text when List.mem text parser.class_names -> Error (fault_here parser (class_redeclared text))
   | Name text -> Ok (text, next_state parser)
   | other -> Error (fault_here parser ("expected " ^ what ^ ", found " ^ token_text other))
 
@@ -203,9 +203,9 @@ let is_arrow_start parser =
   | Punct "(" -> after_close_is parser (Punct "=>")
   | _ -> false
 
-let refuse_operator parser (puncts : string Rlist.t) why =
+let refuse_operator parser (puncts : string list) why =
   match (current_token parser).kind with
-  | Punct text when Rlist.contains ~eq:String.equal puncts text -> Error (fault_here parser (why ^ " (`" ^ text ^ "`)"))
+  | Punct text when List.mem text puncts -> Error (fault_here parser (why ^ " (`" ^ text ^ "`)"))
   | _ -> Ok ()
 
 let refusal_text refusal =

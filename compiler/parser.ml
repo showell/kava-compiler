@@ -105,7 +105,7 @@ let target_here parser ~tree ~position : Ast.target =
   match target with
   | To_name (text, _, _) ->
     if text = "this" then refuse "SyntaxError: Invalid left-hand side in assignment"
-    else if Rlist.contains ~eq:String.equal parser.class_names text then refuse (Class_desugaring.class_refusal (Assigns_class text))
+    else if List.mem text parser.class_names then refuse (Class_desugaring.class_refusal (Assigns_class text))
     else if String.contains text '.' then refuse (Class_desugaring.class_refusal Assigns_static)
     else target
   | To_member _ | To_index _ -> target
@@ -122,7 +122,7 @@ let jump parser jumping : Ast.statement * state =
     | Name text when found.before = Same_line && not (is_reserved text) -> (Some text, next_state onward)
     | _ -> (None, onward)
   in
-  let encloses enclosure = Rlist.contains ~eq:( = ) parser.enclosing enclosure in
+  let encloses enclosure = List.mem enclosure parser.enclosing in
   (match (jumping, label) with
    | Breaking, None when (not (encloses Looping)) && not (encloses Switching) -> refuse_here parser "SyntaxError: Illegal break statement"
    | Continuing, None when not (encloses Looping) -> refuse_here parser "SyntaxError: Illegal continue statement: no surrounding iteration statement"
@@ -158,13 +158,13 @@ let rec statement parser : Ast.statement * state =
     | Name "while" ->
       let test, closed = parenthesized (next_state parser) in
       let body, after = body_statement (state_inside closed Looping) in
-      (Ast.While { while_test = test; while_body = body; while_order = Test_first; while_labels = Rlist.empty }, state_outside ~inner:after ~outer:parser)
+      (Ast.While { while_test = test; while_body = body; while_order = Test_first; while_labels = [] }, state_outside ~inner:after ~outer:parser)
     | Name "do" ->
       let body, after_body = body_statement (state_inside (next_state parser) Looping) in
       if not (is_word after_body "while") then refuse_here after_body "expected `while` after a `do` loop's body";
       let test, closed = parenthesized (next_state (state_outside ~inner:after_body ~outer:parser)) in
       let ended = if is_punct closed ";" then next_state closed else closed in
-      (Ast.While { while_test = test; while_body = body; while_order = Test_after; while_labels = Rlist.empty }, ended)
+      (Ast.While { while_test = test; while_body = body; while_order = Test_after; while_labels = [] }, ended)
     | Name text when (next_token parser).kind = Punct ":" && not (is_reserved text) -> labelled_statement parser text
     | Name "for" -> loop_statement parser
     | Name "return" ->
@@ -190,9 +190,9 @@ let rec statement parser : Ast.statement * state =
 
 (* Statements up to the first token [closes] accepts, which is left; the
    end of the program before it is refused with [unended]. *)
-and statements_until parser ~closes ~unended : Ast.statement Rlist.t * state =
+and statements_until parser ~closes ~unended : Ast.statement list * state =
   let rec more parser listed =
-    if closes parser then (Rlist.of_list (List.rev listed), parser)
+    if closes parser then (List.rev listed, parser)
     else if is_end parser then refuse_here parser unended
     else
       let each, after = statement parser in
@@ -235,7 +235,7 @@ and class_declaration parser : Ast.statement * state =
   let body, after_body = class_body opened parent in
   let desugared = Class_desugaring.class_desugared ~name ~parent ~body ~position:site in
   let after =
-    { after_body with functions = after_body.functions + desugared_functions; classes = Rlist.append after_body.classes desugared.parsed_class }
+    { after_body with functions = after_body.functions + desugared_functions; classes = after_body.classes @ [ desugared.parsed_class ] }
   in
   (Ast.Declare (Ast.Let, desugared.declarators), after)
 
@@ -245,7 +245,7 @@ and class_body parser parent : Class_desugaring.class_body * state =
   let rec more state ~constructor ~methods ~statics ~supers =
     if is_punct state "}" then
       let body : Class_desugaring.class_body =
-        { constructor; methods = Rlist.of_list (List.rev methods); statics = Rlist.of_list (List.rev statics); supers }
+        { constructor; methods = List.rev methods; statics = List.rev statics; supers }
       in
       (body, next_state state)
     else if is_end state then or_fault (Class_desugaring.class_refused state Never_ends)
@@ -255,7 +255,7 @@ and class_body parser parent : Class_desugaring.class_body * state =
       let key_at = if is_static then next_state state else state in
       let key = or_fault (Class_desugaring.method_key key_at) in
       let refuse refusal = or_fault (Class_desugaring.class_refused key_at refusal) in
-      let code : class_code = { parent; this_uses = 0; super_calls = 0; supers = Rlist.empty } in
+      let code : class_code = { parent; this_uses = 0; super_calls = 0; supers = [] } in
       let receiver = if is_static then In_static else if key = "constructor" then Constructing code else In_method code in
       let after_key = next_state key_at in
       let parameters, after_parameters = parameter_list { after_key with receiver } in
@@ -268,19 +268,19 @@ and class_body parser parent : Class_desugaring.class_body * state =
         (match constructor with Class_desugaring.Written _ -> refuse Two_constructors | Class_desugaring.Default -> ());
         or_fault (Class_desugaring.constructor_checked ~definition:written ~made ~refused_at:key_at);
         more state ~constructor:(Class_desugaring.Written written) ~methods ~statics ~supers
-      | In_method made -> more state ~constructor ~methods:(written :: methods) ~statics ~supers:(Rlist.concat supers made.supers)
+      | In_method made -> more state ~constructor ~methods:(written :: methods) ~statics ~supers:(supers @ made.supers)
       | In_static ->
         if List.exists (fun (each : Ast.function_definition) -> each.function_name = key) statics then refuse (Two_statics key);
         more state ~constructor ~methods ~statics:(written :: statics) ~supers
       | No_receiver -> Crash.crash "Parser.class_body: a member's parse lost the receiver it was given"
     end
   in
-  more parser ~constructor:Class_desugaring.Default ~methods:[] ~statics:[] ~supers:Rlist.empty
+  more parser ~constructor:Class_desugaring.Default ~methods:[] ~statics:[] ~supers:[]
 
 (* A function's body after its parameters: its block, parsed with none of
    the enclosing code's labels or loops, and its names. *)
 and function_body parser ~name ~parameters ~position ~functions_before : Ast.function_definition * state =
-  let body, after = block { parser with enclosing = Rlist.empty } in
+  let body, after = block { parser with enclosing = [] } in
   let names = or_fault (Scope_layout.scope_names parameters.names body.block_statements) in
   let definition : Ast.function_definition =
     { function_name = name; function_parameters = parameters; function_names = names;
@@ -294,16 +294,16 @@ and function_body parser ~name ~parameters ~position ~functions_before : Ast.fun
 and parameter_list parser : Ast.parameters * state =
   let rec more state ~names ~items ~rest ~plain =
     if is_punct state ")" then
-      let binding = if plain then Ast.Plain else Ast.Patterned { items = Rlist.of_list (List.rev items); rest } in
+      let binding = if plain then Ast.Plain else Ast.Patterned { items = List.rev items; rest } in
       (({ names; binding } : Ast.parameters), next_state state)
     else begin
       let rests = is_punct state "..." in
       let bound, after_pattern = pattern (if rests then next_state state else state) Declaring in
       let add names name =
-        if Rlist.contains ~eq:String.equal names name then refuse_here state ("unsupported: two parameters named `" ^ name ^ "`")
-        else Rlist.append names name
+        if List.mem name names then refuse_here state ("unsupported: two parameters named `" ^ name ^ "`")
+        else names @ [ name ]
       in
-      let names = Rlist.fold_left add names (Ast.pattern_names bound) in
+      let names = List.fold_left add names (Ast.pattern_names bound) in
       if rests then begin
         if not (is_punct after_pattern ")") then refuse_here after_pattern "SyntaxError: Rest parameter must be last formal parameter";
         more after_pattern ~names ~items ~rest:(Ast.Rest_of bound) ~plain:false
@@ -315,7 +315,7 @@ and parameter_list parser : Ast.parameters * state =
         more (or_fault (after_part after_default ")" "the parameters")) ~names ~items:(item :: items) ~rest ~plain
     end
   in
-  more (or_fault (expect_punct parser "(")) ~names:Rlist.empty ~items:[] ~rest:Ast.No_rest ~plain:true
+  more (or_fault (expect_punct parser "(")) ~names:[] ~items:[] ~rest:Ast.No_rest ~plain:true
 
 (* `= value` after a pattern, or no default. *)
 and default_after parser bound : Ast.default * state =
@@ -354,7 +354,7 @@ and arrow parser : Ast.expression * state =
     match (current_token parser).kind with
     | Name _ ->
       let name, after = or_fault (name_here parser "a parameter's name") in
-      (({ names = Rlist.of_list [ name ]; binding = Ast.Plain } : Ast.parameters), after)
+      (({ names = [ name ]; binding = Ast.Plain } : Ast.parameters), after)
     | _ -> parameter_list parser
   in
   let onward = or_fault (expect_punct after_parameters "=>") in
@@ -365,7 +365,7 @@ and arrow parser : Ast.expression * state =
     let value, after = assignment onward in
     let definition : Ast.function_definition =
       { function_name = ""; function_parameters = parameters; function_names = parameters.names;
-        function_statements = Rlist.of_list [ Ast.Return value ]; function_capture = capture_since after functions_before; function_form = Ordinary;
+        function_statements = [ Ast.Return value ]; function_capture = capture_since after functions_before; function_form = Ordinary;
         function_position = site }
     in
     (Ast.Function definition, { after with functions = after.functions + 1 })
@@ -409,7 +409,7 @@ and bitwise_and parser = binary_level parser [ { punct = "&"; operator = Bit_and
 
 and equality parser : Ast.expression * state =
   let tree, after = binary_level parser [ { punct = "==="; operator = Strict_equal }; { punct = "!=="; operator = Strict_not_equal } ] relational in
-  or_fault (refuse_operator after (Rlist.of_list [ "=="; "!=" ]) "unsupported: loose equality, use `===` or `!==`");
+  or_fault (refuse_operator after ([ "=="; "!=" ]) "unsupported: loose equality, use `===` or `!==`");
   (tree, after)
 
 and relational parser : Ast.expression * state =
@@ -422,7 +422,7 @@ and relational parser : Ast.expression * state =
     let site = current_position after in
     let class_at = next_state after in
     match (current_token class_at).kind with
-    | Name name when Rlist.contains ~eq:String.equal class_at.class_names name ->
+    | Name name when List.mem name class_at.class_names ->
       (Ast.Instance_of (tree, Ast.Name (name, Unresolved, current_position class_at), name, site), next_state class_at)
     | _ -> or_fault (Class_desugaring.class_refused after Instanceof_other)
   end
@@ -528,9 +528,9 @@ and arguments parser = expression_list (next_state parser) ~close:")" ~what:"an 
 
 (* Items up to [close], separated by commas, each an assignment or a
    spread; [what] names a missing item in the refusal of a hole. *)
-and expression_list parser ~close ~what : Ast.element Rlist.t * state =
+and expression_list parser ~close ~what : Ast.element list * state =
   let rec more state items =
-    if is_punct state close then (Rlist.of_list (List.rev items), next_state state)
+    if is_punct state close then (List.rev items, next_state state)
     else begin
       if is_punct state "," then refuse_here state ("unsupported: holes in an array (`,,`), or a missing " ^ what);
       let spreads = is_punct state "..." in
@@ -559,7 +559,7 @@ and primary parser : Ast.expression * state =
   | Name "super" -> super_expression parser
   | Number (number, spelling) -> (Ast.Number (number, spelling), after)
   | Text text -> (Ast.Text text, after)
-  | Template_whole text -> (Ast.Template (Rlist.of_list [ text ], Rlist.empty, Rlist.empty), after)
+  | Template_whole text -> (Ast.Template ([ text ], [], []), after)
   | Template_head text -> template_rest after ~head:text ~opens:current.opens
   | Name "true" -> (Ast.Boolean true, after)
   | Name "false" -> (Ast.Boolean false, after)
@@ -568,9 +568,9 @@ and primary parser : Ast.expression * state =
   | Name "new" -> (
     if is_punct after "." then refuse_here after "unsupported: `new.target`";
     let callee, after_callee = new_callee after in
-    let given, after_given = if is_punct after_callee "(" then arguments after_callee else (Rlist.empty, after_callee) in
+    let given, after_given = if is_punct after_callee "(" then arguments after_callee else ([], after_callee) in
     match callee with
-    | Ast.Name (name, _, _) when Rlist.contains ~eq:String.equal after_callee.class_names name -> (Ast.Call (callee, given, site), after_given)
+    | Ast.Name (name, _, _) when List.mem name after_callee.class_names -> (Ast.Call (callee, given, site), after_given)
     | _ -> (Ast.New (callee, given, site), after_given))
   | Name "function" -> function_expression after site
   | Name text -> if is_reserved text then refuse_here parser ("`" ^ text ^ "` can't start an expression") else (Ast.Name (text, Unresolved, site), after)
@@ -598,11 +598,11 @@ and function_expression parser site : Ast.expression * state =
       { declarator_pattern = Leaf (To_name (name, Unresolved, site)); declarator_init = Initialized (Function definition); declarator_position = site }
     in
     let wrapper : Ast.function_definition =
-      { function_name = ""; function_parameters = { names = Rlist.empty; binding = Plain }; function_names = Rlist.of_list [ name ];
-        function_statements = Rlist.of_list [ Ast.Declare (Self_name, Rlist.of_list [ self ]); Ast.Return (Ast.Name (name, Unresolved, site)) ];
+      { function_name = ""; function_parameters = { names = []; binding = Plain }; function_names = [ name ];
+        function_statements = [ Ast.Declare (Self_name, [ self ]); Ast.Return (Ast.Name (name, Unresolved, site)) ];
         function_capture = Captures; function_form = Ordinary; function_position = site }
     in
-    (Ast.Call (Ast.Function wrapper, Rlist.empty, site), { after with functions = after.functions + 1 })
+    (Ast.Call (Ast.Function wrapper, [], site), { after with functions = after.functions + 1 })
 
 (* A function after `function`: its name (an expression's may be left
    out), its parameters and its body. The receiver of the code around it is
@@ -641,7 +641,7 @@ and new_callee parser : Ast.expression * state =
 (* An object literal after its `{`. *)
 and object_rest parser : Ast.expression * state =
   let rec more state parts =
-    if is_punct state "}" then (Ast.Object_lit (Rlist.of_list (List.rev parts)), next_state state)
+    if is_punct state "}" then (Ast.Object_lit (List.rev parts), next_state state)
     else
       let part, after =
         if is_punct state "..." then
@@ -714,7 +714,7 @@ and super_call parser (parent : parsed_class) : Ast.expression * state =
   else
     let this = Ast.Name ("this", Unresolved, site) in
     let construct = Ast.Name ("#construct " ^ parent.name, Unresolved, site) in
-    (Ast.Call (construct, Rlist.concat (Rlist.of_list [ Ast.Single this ]) given, site), { after with receiver = Constructing { made with super_calls = made.super_calls + 1 } })
+    (Ast.Call (construct, Ast.Single this :: given, site), { after with receiver = Constructing { made with super_calls = made.super_calls + 1 } })
 
 (* A template literal after its head: each `${expression}` and the text
    after it, to the tail. *)
@@ -725,7 +725,7 @@ and template_rest parser ~head ~opens : Ast.expression * state =
     match closing.kind with
     | Template_middle text -> more (next_state after) ~texts:(text :: texts) ~parts:(part :: parts) ~places:(closing.opens :: places)
     | Template_tail text ->
-      let in_order items = Rlist.of_list (List.rev items) in
+      let in_order items = List.rev items in
       (Ast.Template (in_order (text :: texts), in_order (part :: parts), in_order places), next_state after)
     | other -> refuse_here after ("expected `}` to close a template's `${`, found " ^ token_text other)
   in
@@ -749,7 +749,7 @@ and pattern parser mode : Ast.pattern * state =
 (* An array pattern after its `[`: items, holes, and a rest last. *)
 and array_pattern parser mode : Ast.pattern * state =
   let rec more state items ~rest =
-    if is_punct state "]" then (Ast.Array_pattern (Rlist.of_list (List.rev items), rest), next_state state)
+    if is_punct state "]" then (Ast.Array_pattern (List.rev items, rest), next_state state)
     else if is_punct state "," then more (next_state state) (Ast.Hole :: items) ~rest
     else if is_punct state "..." then begin
       let bound, after = pattern (next_state state) mode in
@@ -766,7 +766,7 @@ and array_pattern parser mode : Ast.pattern * state =
 (* An object pattern after its `{`: properties, and a rest last. *)
 and object_pattern parser mode : Ast.pattern * state =
   let rec more state properties ~rest =
-    if is_punct state "}" then (Ast.Object_pattern (Rlist.of_list (List.rev properties), rest), next_state state)
+    if is_punct state "}" then (Ast.Object_pattern (List.rev properties, rest), next_state state)
     else if is_punct state "..." then begin
       let bound, after = pattern (next_state state) mode in
       if not (Scope_layout.is_leaf bound) then
@@ -789,7 +789,7 @@ and object_pattern parser mode : Ast.pattern * state =
         if is_punct after_key ":" then pattern (next_state after_key) mode
         else
           match current.kind with
-          | Name text when Rlist.contains ~eq:String.equal parser.class_names text -> refuse_here state (class_redeclared text)
+          | Name text when List.mem text parser.class_names -> refuse_here state (class_redeclared text)
           | Name text when not (is_reserved text) -> (Ast.Leaf (To_name (text, Unresolved, site)), after_key)
           | _ -> or_fault (refusal_here after_key Colon_expected)
       in
@@ -805,7 +805,7 @@ and declaration parser binding : Ast.statement * state =
   (Ast.Declare (binding, declared), or_fault (end_of_statement after))
 
 (* A `let` or `const`'s declarators, up to the first that no `,` follows. *)
-and declarators parser binding : Ast.declarator Rlist.t * state =
+and declarators parser binding : Ast.declarator list * state =
   let rec more parser declared =
     let site = current_position parser in
     let bound, after_pattern = pattern parser Declaring in
@@ -818,7 +818,7 @@ and declarators parser binding : Ast.declarator Rlist.t * state =
       else ({ Ast.declarator_pattern = bound; declarator_init = Uninitialized; declarator_position = site }, after_pattern)
     in
     let declared = declarator :: declared in
-    if is_punct after "," then more (next_state after) declared else (Rlist.of_list (List.rev declared), after)
+    if is_punct after "," then more (next_state after) declared else (List.rev declared, after)
   in
   more parser []
 
@@ -833,7 +833,7 @@ and if_statement parser : Ast.statement * state =
 (* `name: statement`. A label on a loop is the loop's own; on anything else
    it wraps the statement. *)
 and labelled_statement parser name : Ast.statement * state =
-  if Rlist.contains ~eq:( = ) parser.enclosing (Loop_label name) || Rlist.contains ~eq:( = ) parser.enclosing (Block_label name) then
+  if List.mem (Loop_label name) parser.enclosing || List.mem (Block_label name) parser.enclosing then
     refuse_here parser ("SyntaxError: Label '" ^ name ^ "' has already been declared");
   let after_colon = next_state (next_state parser) in
   let enclosure = if is_loop_start after_colon then Loop_label name else Block_label name in
@@ -841,9 +841,9 @@ and labelled_statement parser name : Ast.statement * state =
   let body, after = body_statement (state_inside after_colon enclosure) in
   let labelled =
     match body with
-    | Ast.While loop -> Ast.While { loop with while_labels = Rlist.append loop.while_labels number }
-    | Ast.For loop -> Ast.For { loop with for_labels = Rlist.append loop.for_labels number }
-    | Ast.For_of loop -> Ast.For_of { loop with for_of_labels = Rlist.append loop.for_of_labels number }
+    | Ast.While loop -> Ast.While { loop with while_labels = loop.while_labels @ [ number ] }
+    | Ast.For loop -> Ast.For { loop with for_labels = loop.for_labels @ [ number ] }
+    | Ast.For_of loop -> Ast.For_of { loop with for_of_labels = loop.for_of_labels @ [ number ] }
     | other -> Ast.Labelled (number, other)
   in
   (labelled, state_outside ~inner:after ~outer:parser)
@@ -886,9 +886,9 @@ and loop_statement parser : Ast.statement * state =
     let closed = or_fault (expect_punct after_update ")") in
     let body, after_body = body_statement (state_inside closed Looping) in
     let after = state_outside ~inner:after_body ~outer:closed in
-    let names = or_fault (Scope_layout.scope_names Rlist.empty (Rlist.of_list [ init ])) in
+    let names = or_fault (Scope_layout.scope_names [] ([ init ])) in
     let loop : Ast.for_loop =
-      { for_labels = Rlist.empty; for_names = names; for_init = init; for_test = test; for_update = update; for_body = body;
+      { for_labels = []; for_names = names; for_init = init; for_test = test; for_update = update; for_body = body;
         for_capture = capture_since after functions_before }
     in
     (Ast.For loop, after)
@@ -907,7 +907,7 @@ and iteration_rest parser binding : Ast.statement * state =
   (* A function in the pattern's defaults captures too. *)
   let capture = if after_pattern.functions > parser.functions then Ast.Captures else capture_since after functions_before in
   let loop : Ast.for_of_loop =
-    { for_of_labels = Rlist.empty; for_of_binding = binding; for_of_pattern = bound; for_of_names = names; for_of_iterable = iterable;
+    { for_of_labels = []; for_of_binding = binding; for_of_pattern = bound; for_of_names = names; for_of_iterable = iterable;
       for_of_body = body; for_of_capture = capture; for_of_position = site }
   in
   (Ast.For_of loop, after)
@@ -937,10 +937,10 @@ and switch_statement parser : Ast.statement * state =
       more after ~seen_default:(seen_default || is_default) (case :: cases)
   in
   let cases, closing = more opened ~seen_default:false [] in
-  let statements = List.fold_left (fun all (case : Ast.case) -> Rlist.concat all case.case_statements) Rlist.empty cases in
+  let statements = List.fold_left (fun all (case : Ast.case) -> all @ case.case_statements) [] cases in
   let scoping = or_fault (Scope_layout.scoping_of statements) in
   let switched : Ast.switch_statement =
-    { switch_discriminant = discriminant; switch_cases = Rlist.of_list cases; switch_scoping = scoping; switch_capture = capture_since closing functions_before }
+    { switch_discriminant = discriminant; switch_cases = cases; switch_scoping = scoping; switch_capture = capture_since closing functions_before }
   in
   (Ast.Switch switched, state_outside ~inner:(next_state closing) ~outer:parser)
 
@@ -972,7 +972,7 @@ and catch_clause parser : Ast.handler * state =
     Option.iter redeclared (Scope_layout.repeated_name names);
     let body, after = block closed in
     (match body.block_scoping with
-     | Scoped declared -> Rlist.iter names (fun name -> if Rlist.contains ~eq:String.equal declared name then redeclared name)
+     | Scoped declared -> names |> List.iter (fun name -> if List.mem name declared then redeclared name)
      | Unscoped -> ());
     let clause : Ast.catch_clause =
       { catch_parameter = Ast.Bound bound; catch_names = names; catch_body = body; catch_capture = capture_since after functions_before; catch_position = site }
@@ -982,7 +982,7 @@ and catch_clause parser : Ast.handler * state =
   else
     let body, after = block onward in
     let clause : Ast.catch_clause =
-      { catch_parameter = Ast.Unbound; catch_names = Rlist.empty; catch_body = body; catch_capture = body.block_capture; catch_position = site }
+      { catch_parameter = Ast.Unbound; catch_names = []; catch_body = body; catch_capture = body.block_capture; catch_position = site }
     in
     (Ast.Caught clause, after)
 
@@ -990,7 +990,7 @@ and catch_clause parser : Ast.handler * state =
 let program parser : Ast.program =
   (* The end closes the program, so its refusal is never made. *)
   let statements, ended = statements_until parser ~closes:is_end ~unended:"a program that never ends" in
-  let names = or_fault (Scope_layout.scope_names Rlist.empty statements) in
+  let names = or_fault (Scope_layout.scope_names [] statements) in
   { block_statements = statements; block_scoping = Scoped names; block_capture = capture_since ended 0 }
 
 (* The text's tree before ScopeLayout's slots are resolved, or the first

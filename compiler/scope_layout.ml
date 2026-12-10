@@ -7,7 +7,6 @@
    refuses. A function declaration may repeat a name only before a `let` or
    `const` has declared it; a `let` or `const` may never repeat one. *)
 
-open Roc
 module String_set = Set.Make (String)
 
 let redeclaration position name = Parser_basics.fault_at position ("SyntaxError: Identifier '" ^ name ^ "' has already been declared")
@@ -16,9 +15,9 @@ let redeclaration position name = Parser_basics.fault_at position ("SyntaxError:
    parameters), or the first redeclaration's fault. The layout so far is
    the names, newest first, the names held and the names declared by `let`
    or `const` (lexical). *)
-let scope_names (leading_names : string Rlist.t) (statements : Ast.statement Rlist.t) : (string Rlist.t, Lexer.fault) result =
+let scope_names (leading_names : string list) (statements : Ast.statement list) : (string list, Lexer.fault) result =
   let declare_lexical (names, held, lexical) (declarator : Ast.declarator) =
-    Rlist.fold_left
+    List.fold_left
       (fun layout name ->
         match layout with
         | Error _ -> layout
@@ -37,19 +36,19 @@ let scope_names (leading_names : string Rlist.t) (statements : Ast.statement Rli
       else if String_set.mem name held then layout
       else Ok (name :: names, String_set.add name held, lexical)
     | Ok layout, Declare (_, declarators) ->
-      Rlist.fold_left (fun layout declarator -> Result.bind layout (fun layout -> declare_lexical layout declarator)) (Ok layout) declarators
+      List.fold_left (fun layout declarator -> Result.bind layout (fun layout -> declare_lexical layout declarator)) (Ok layout) declarators
     | Ok _, _ -> layout
   in
-  let leading = Rlist.fold_left (fun names name -> name :: names) [] leading_names in
-  let held = Rlist.fold_left (fun held name -> String_set.add name held) String_set.empty leading_names in
+  let leading = List.fold_left (fun names name -> name :: names) [] leading_names in
+  let held = List.fold_left (fun held name -> String_set.add name held) String_set.empty leading_names in
   Result.map
-    (fun (names, _, _) -> Rlist.of_list (List.rev names))
-    (Rlist.fold_left declare (Ok (leading, held, String_set.empty)) statements)
+    (fun (names, _, _) -> List.rev names)
+    (List.fold_left declare (Ok (leading, held, String_set.empty)) statements)
 
 (* The first name [names] holds twice, if any. *)
-let repeated_name (names : string Rlist.t) =
+let repeated_name (names : string list) =
   let found, _ =
-    Rlist.fold_left
+    List.fold_left
       (fun (found, seen) name ->
         match found with
         | Some _ -> (found, seen)
@@ -59,9 +58,9 @@ let repeated_name (names : string Rlist.t) =
   found
 
 (* A block's scoping: Scoped with its names when it declares any. *)
-let scoping_of (statements : Ast.statement Rlist.t) : (Ast.scoping, Lexer.fault) result =
-  let declares = Rlist.any statements (fun (listed : Ast.statement) -> match listed with Declare _ | Function_declaration _ -> true | _ -> false) in
-  if declares then Result.map (fun names -> Ast.Scoped names) (scope_names Rlist.empty statements) else Ok Ast.Unscoped
+let scoping_of (statements : Ast.statement list) : (Ast.scoping, Lexer.fault) result =
+  let declares = statements |> List.exists (fun (listed : Ast.statement) -> match listed with Declare _ | Function_declaration _ -> true | _ -> false) in
+  if declares then Result.map (fun names -> Ast.Scoped names) (scope_names [] statements) else Ok Ast.Unscoped
 
 (* An anonymous function takes the name it is bound to. *)
 let with_name_given (tree : Ast.expression) name : Ast.expression =

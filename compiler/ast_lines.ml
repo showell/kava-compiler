@@ -13,7 +13,6 @@
    `printer.last_node` is the last node's number, so a printer reads it right
    after printing a node to number that node's children. *)
 
-open Roc
 
 (* The lines printed so far, and the last node's number. *)
 type printer = { out : Buffer.t; mutable last_node : int }
@@ -76,13 +75,13 @@ let print_attribute printer ~parent ~field parts = add_line printer "a" ~parent 
 
 let print_text printer ~parent ~field text = print_attribute printer ~parent ~field [ escaped_text text ]
 
-let print_texts printer ~parent ~field texts = Rlist.iter texts (fun text -> print_text printer ~parent ~field text)
+let print_texts printer ~parent ~field texts = texts |> List.iter (fun text -> print_text printer ~parent ~field text)
 
 let print_place printer ~parent ~field ({ line; column } : Lexer.source_position) =
   print_attribute printer ~parent ~field [ string_of_int line; string_of_int column ]
 
 let print_numbers printer ~parent ~field numbers =
-  Rlist.iter numbers (fun number -> print_attribute printer ~parent ~field [ string_of_int number ])
+  numbers |> List.iter (fun number -> print_attribute printer ~parent ~field [ string_of_int number ])
 
 let print_scoping printer ~parent ~field (scoping : Ast.scoping) =
   match scoping with
@@ -152,7 +151,7 @@ let rec print_block printer ~parent ~field ({ block_statements; block_scoping; b
   print_attribute printer ~parent:id ~field:"capture" [ capture_text block_capture ]
 
 and print_statements printer ~parent ~field statements =
-  Rlist.iter statements (fun statement -> print_statement printer ~parent ~field statement)
+  statements |> List.iter (fun statement -> print_statement printer ~parent ~field statement)
 
 (* A workhorse: one case a statement kind, each the node and its children in
    the format's order. *)
@@ -165,7 +164,7 @@ and print_statement printer ~parent ~field (statement : Ast.statement) =
     print_node printer ~parent ~field "Declare";
     let id = printer.last_node in
     print_attribute printer ~parent:id ~field:"1" [ binding_text binding ];
-    Rlist.iter declarators (fun declarator -> print_declarator printer ~parent:id ~field:"2" declarator)
+    declarators |> List.iter (fun declarator -> print_declarator printer ~parent:id ~field:"2" declarator)
   | Function_declaration (definition, slot) ->
     print_node printer ~parent ~field "FunctionDeclaration";
     let id = printer.last_node in
@@ -248,7 +247,7 @@ and print_statement printer ~parent ~field (statement : Ast.statement) =
     print_node printer ~parent:printer.last_node ~field:"1" "SwitchStatement";
     let id = printer.last_node in
     print_expression printer ~parent:id ~field:"discriminant" switch_discriminant;
-    Rlist.iter switch_cases (fun ({ case_test; case_statements } : Ast.case) ->
+    switch_cases |> List.iter (fun ({ case_test; case_statements } : Ast.case) ->
         print_node printer ~parent:id ~field:"cases" "Case";
         let case_id = printer.last_node in
         (match case_test with
@@ -293,7 +292,7 @@ and print_pattern printer ~parent ~field (pattern : Ast.pattern) =
   | Array_pattern (items, rest) ->
     print_node printer ~parent ~field "ArrayPattern";
     let id = printer.last_node in
-    Rlist.iter items (fun (item : Ast.array_item) ->
+    items |> List.iter (fun (item : Ast.array_item) ->
         match item with
         | Hole -> print_node printer ~parent:id ~field:"1" "Hole"
         | Item { pattern; default } ->
@@ -305,7 +304,7 @@ and print_pattern printer ~parent ~field (pattern : Ast.pattern) =
   | Object_pattern (properties, rest) ->
     print_node printer ~parent ~field "ObjectPattern";
     let id = printer.last_node in
-    Rlist.iter properties (fun ({ property_pattern_key; property_pattern_value = { pattern; default } } : Ast.property_pattern) ->
+    properties |> List.iter (fun ({ property_pattern_key; property_pattern_value = { pattern; default } } : Ast.property_pattern) ->
         print_node printer ~parent:id ~field:"1" "PropertyPattern";
         let property_id = printer.last_node in
         print_text printer ~parent:property_id ~field:"key" property_pattern_key;
@@ -336,7 +335,7 @@ and print_expression printer ~parent ~field (expression : Ast.expression) =
     let id = printer.last_node in
     print_texts printer ~parent:id ~field:"1" pieces;
     print_expressions printer ~parent:id ~field:"2" substitutions;
-    Rlist.iter places (fun place -> print_place printer ~parent:id ~field:"3" place)
+    places |> List.iter (fun place -> print_place printer ~parent:id ~field:"3" place)
   | Boolean truth ->
     print_node printer ~parent ~field "Boolean";
     print_attribute printer ~parent:printer.last_node ~field:"1" [ (if truth then "True" else "False") ]
@@ -430,7 +429,7 @@ and print_call printer ~parent ~field ~kind ~callee ~arguments ~position =
   print_place printer ~parent:id ~field:"3" position
 
 and print_elements printer ~parent ~field elements =
-  Rlist.iter elements (fun (element : Ast.element) ->
+  elements |> List.iter (fun (element : Ast.element) ->
       match element with
       | Single expression ->
         print_node printer ~parent ~field "Single";
@@ -444,7 +443,7 @@ and print_spread printer ~parent ~field ~expression ~position =
   print_place printer ~parent:id ~field:"2" position
 
 and print_expressions printer ~parent ~field expressions =
-  Rlist.iter expressions (fun expression -> print_expression printer ~parent ~field expression)
+  expressions |> List.iter (fun expression -> print_expression printer ~parent ~field expression)
 
 and print_function printer ~parent ~field
     ({ function_name; function_parameters = { names = parameter_names; binding }; function_names; function_statements; function_capture; function_form; function_position } :
@@ -467,7 +466,7 @@ and print_parameter_binding printer ~parent ~field (binding : Ast.parameter_bind
   | Patterned { items; rest } ->
     print_node printer ~parent ~field "Patterned";
     let id = printer.last_node in
-    Rlist.iter items (fun ({ pattern; default } : Ast.defaulted_pattern) ->
+    items |> List.iter (fun ({ pattern; default } : Ast.defaulted_pattern) ->
         print_node printer ~parent:id ~field:"items" "Parameter";
         let item_id = printer.last_node in
         print_pattern printer ~parent:item_id ~field:"pattern" pattern;
@@ -496,7 +495,7 @@ and print_member printer ~parent ~field ~kind ~receiver ~name ~position =
   print_place printer ~parent:id ~field:"3" position
 
 and print_object_parts printer ~parent ~field parts =
-  Rlist.iter parts (fun (part : Ast.object_part) ->
+  parts |> List.iter (fun (part : Ast.object_part) ->
       match part with
       | Field { property_key; property_value } ->
         print_node printer ~parent ~field "Field";

@@ -18,16 +18,16 @@ type scopes = { frames : int Places.t list; builtin_names : int Places.t }
 
 (* A scope's names, each with its index; a name listed twice keeps its
    first index. *)
-let frame (names : Rstr.t Rlist.t) : int Places.t =
+let frame (names : Rstr.t list) : int Places.t =
   let places, _ =
-    Rlist.fold_left
+    List.fold_left
       (fun (places, index) name -> ((if Places.mem name places then places else Places.add name index places), index + 1))
       (Places.empty, 0) names
   in
   places
 
 (* The scopes inside a new scope of these names. *)
-let enter (scopes : scopes) (names : Rstr.t Rlist.t) : scopes = { scopes with frames = frame names :: scopes.frames }
+let enter (scopes : scopes) (names : Rstr.t list) : scopes = { scopes with frames = frame names :: scopes.frames }
 
 let slot (scopes : scopes) (name : Rstr.t) : Ast.slot =
   let rec find hops frames =
@@ -40,13 +40,13 @@ let slot (scopes : scopes) (name : Rstr.t) : Ast.slot =
 
 let rec block (scopes : scopes) (tree_block : Ast.block) : Ast.block =
   let inner = match tree_block.block_scoping with Scoped names -> enter scopes names | Unscoped -> scopes in
-  { tree_block with block_statements = Rlist.map tree_block.block_statements (statement inner) }
+  { tree_block with block_statements = List.map (statement inner) tree_block.block_statements }
 
 (* One case for each statement form: long, as a dispatcher is. *)
 and statement (scopes : scopes) (source : Ast.statement) : Ast.statement =
   match source with
   | Expression tree -> Expression (expression scopes tree)
-  | Declare (binding, declarations) -> Declare (binding, Rlist.map declarations (declarator scopes))
+  | Declare (binding, declarations) -> Declare (binding, List.map (declarator scopes) declarations)
   | Function_declaration (definition, _) -> Function_declaration (fun_ scopes definition, slot scopes definition.function_name)
   | If (test, yes, no) -> If (expression scopes test, statement scopes yes, statement scopes no)
   | While loop -> While { loop with while_test = expression scopes loop.while_test; while_body = statement scopes loop.while_body }
@@ -78,11 +78,11 @@ and statement (scopes : scopes) (source : Ast.statement) : Ast.statement =
     let case (each : Ast.case) : Ast.case =
       {
         case_test = (match each.case_test with Matches tree -> Ast.Matches (expression inner tree) | Otherwise -> Otherwise);
-        case_statements = Rlist.map each.case_statements (statement inner);
+        case_statements = List.map (statement inner) each.case_statements;
       }
     in
     (* The discriminant is read outside the cases' scope. *)
-    Switch { switch with switch_discriminant = expression scopes switch.switch_discriminant; switch_cases = Rlist.map switch.switch_cases case }
+    Switch { switch with switch_discriminant = expression scopes switch.switch_discriminant; switch_cases = List.map case switch.switch_cases }
   | Try { block = tried; handler; finalizer } ->
     let handler : Ast.handler =
       match handler with
@@ -113,12 +113,12 @@ and expression (scopes : scopes) (tree : Ast.expression) : Ast.expression =
   let each = expression scopes in
   match tree with
   | (Number _ | Text _ | Boolean _ | Null | Undefined) as unchanged -> unchanged
-  | Template (texts, parts, places) -> Template (texts, Rlist.map parts each, places)
+  | Template (texts, parts, places) -> Template (texts, List.map each parts, places)
   | Name (name, _, site) -> Name (name, slot scopes name, site)
-  | Array_lit (items, at) -> Array_lit (Rlist.map items (element scopes), at)
+  | Array_lit (items, at) -> Array_lit (List.map (element scopes) items, at)
   | Object_lit parts ->
     Object_lit
-      (Rlist.map parts (fun (part : Ast.object_part) : Ast.object_part ->
+      (parts |> List.map (fun (part : Ast.object_part) : Ast.object_part ->
            match part with
            | Field p -> Field { p with property_value = each p.property_value }
            | Object_spread (spread, site) -> Object_spread (each spread, site)))
@@ -130,13 +130,13 @@ and expression (scopes : scopes) (tree : Ast.expression) : Ast.expression =
   | Update (assigned, step, fixity, site) -> Update (target scopes assigned, step, fixity, site)
   | Member (object_, key, site) -> Member (each object_, key, site)
   | Index (object_, key, site) -> Index (each object_, each key, site)
-  | Call (callee, arguments, site) -> Call (each callee, Rlist.map arguments (element scopes), site)
+  | Call (callee, arguments, site) -> Call (each callee, List.map (element scopes) arguments, site)
   | Function definition -> Function (fun_ scopes definition)
   | Optional_member (object_, key, site) -> Optional_member (each object_, key, site)
   | Optional_index (object_, key, site) -> Optional_index (each object_, each key, site)
-  | Optional_call (callee, arguments, site) -> Optional_call (each callee, Rlist.map arguments (element scopes), site)
+  | Optional_call (callee, arguments, site) -> Optional_call (each callee, List.map (element scopes) arguments, site)
   | Chain chain -> Chain (each chain)
-  | New (callee, arguments, site) -> New (each callee, Rlist.map arguments (element scopes), site)
+  | New (callee, arguments, site) -> New (each callee, List.map (element scopes) arguments, site)
   | Instance (classes, methods) -> Instance (classes, each methods)
   | Instance_of (value, class_, name, site) -> Instance_of (each value, each class_, name, site)
   | Destructure (assigned, value, site) -> Destructure (pattern scopes assigned, each value, site)
@@ -155,9 +155,9 @@ and fun_ (scopes : scopes) (definition : Ast.function_definition) : Ast.function
         binding =
           (match definition.function_parameters.binding with
            | Plain -> Plain
-           | Patterned { items; rest } -> Ast.Patterned { items = Rlist.map items (defaulted_pattern inner); rest = pattern_rest inner rest });
+           | Patterned { items; rest } -> Ast.Patterned { items = List.map (defaulted_pattern inner) items; rest = pattern_rest inner rest });
       };
-    function_statements = Rlist.map definition.function_statements (statement inner);
+    function_statements = List.map (statement inner) definition.function_statements;
   }
 
 and pattern (scopes : scopes) (given : Ast.pattern) : Ast.pattern =
@@ -167,12 +167,12 @@ and pattern (scopes : scopes) (given : Ast.pattern) : Ast.pattern =
     let item (each : Ast.array_item) : Ast.array_item =
       match each with Hole -> Hole | Item item -> Item (defaulted_pattern scopes item)
     in
-    Array_pattern (Rlist.map items item, pattern_rest scopes rest)
+    Array_pattern (List.map item items, pattern_rest scopes rest)
   | Object_pattern (properties, rest) ->
     let property (each : Ast.property_pattern) : Ast.property_pattern =
       { each with property_pattern_value = defaulted_pattern scopes each.property_pattern_value }
     in
-    Object_pattern (Rlist.map properties property, pattern_rest scopes rest)
+    Object_pattern (List.map property properties, pattern_rest scopes rest)
 
 and defaulted_pattern (scopes : scopes) ({ pattern = bound; default } : Ast.defaulted_pattern) : Ast.defaulted_pattern =
   { pattern = pattern scopes bound; default = pattern_default scopes default }
