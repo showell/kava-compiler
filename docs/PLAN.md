@@ -217,6 +217,12 @@ The suspicion markers are where improvement starts. A marker is a question
 for a reader, not a verdict, and the answer may be to keep the code as it
 is.
 
+- **Report on the markers themselves.** Every improvement lane's report
+  says which markers were noise (fired where nothing was wrong), which
+  misled (a suggestion that was wrong or unsafe, such as making an oracle's
+  printed label into a tag), and what a marker should have said but didn't.
+  That feedback tunes the transpiler's markers for the next layer.
+
 - **A long function may be a workhorse.** A dispatcher, an interpreter's
   core or a hot loop that does real work can stay long; the reason is
   written beside it in a comment.
