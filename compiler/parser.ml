@@ -905,7 +905,7 @@ and iteration_rest parser binding : Ast.statement * state =
   let body, after_body = body_statement (state_inside closed Looping) in
   let after = state_outside ~inner:after_body ~outer:closed in
   (* A function in the pattern's defaults captures too. *)
-  let capture = if after_pattern.functions > parser.functions then true else capture_since after functions_before in
+  let capture = after_pattern.functions > parser.functions || capture_since after functions_before in
   let loop : Ast.for_of_loop =
     { labels = []; binding = binding; pattern = bound; names = names; iterable = iterable;
       body = body; captures = capture; position = site }
