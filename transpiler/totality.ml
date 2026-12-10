@@ -198,24 +198,58 @@ let decide ~(definitions : (string * definition) list) ~cut_over ~fragments ~typ
   in
   settle (List.map (fun (m, d) -> (m, d.definition_name)) candidates)
 
-(* The `var`s an expression assigns and does not declare itself. *)
-let assigned_outside (e : expression) =
-  let assigned = ref [] and declared = ref [] in
-  let rec walk (e : expression) =
+(* The `var`s an expression assigns and does not declare itself, `$` and
+   all. A block's own `var`s hide only that block's assignments. Nothing
+   under a node [skip] holds is looked at. *)
+let rec assigned_outside ?(skip = fun _ -> false) (e : expression) =
+  if skip e then []
+  else
     match e.shape with
     | Block statements ->
-      List.iter
-        (fun (s : statement) ->
-          (match s.shape with
-           | Assign { variable; _ } -> assigned := variable :: !assigned
-           | Var { variable; _ } -> declared := variable :: !declared
-           | _ -> ());
-          List.iter walk (statement_parts s))
-        statements
-    | _ -> List.iter walk (parts e)
-  in
-  walk e;
-  List.filter (fun v -> not (List.mem v !declared)) !assigned
+      let declared = List.filter_map (fun (s : statement) -> match s.shape with Var { variable; _ } -> Some variable | _ -> None) statements in
+      let assigned =
+        List.concat_map
+          (fun (s : statement) ->
+            (match s.shape with Assign { variable; _ } -> [ variable ] | _ -> [])
+            @ List.concat_map (assigned_outside ~skip) (statement_parts s))
+          statements
+      in
+      List.filter (fun v -> not (List.mem v declared)) assigned
+    | _ -> List.concat_map (assigned_outside ~skip) (parts e)
+
+(* The `var`s an expression reads, assigns or declares, `$` and all; nothing
+   under a node [skip] holds. *)
+let rec vars_mentioned ~skip (e : expression) =
+  if skip e then []
+  else
+    let read = match e.shape with Variable { qualifier = None; base } when String.starts_with ~prefix:"$" base -> [ base ] | _ -> [] in
+    let in_statements =
+      match e.shape with
+      | Block statements ->
+        List.concat_map
+          (fun (s : statement) ->
+            (match s.shape with Assign { variable; _ } | Var { variable; _ } -> [ variable ] | _ -> [])
+            @ List.concat_map (vars_mentioned ~skip) (statement_parts s))
+          statements
+      | _ -> []
+    in
+    read @ in_statements @ List.concat_map (vars_mentioned ~skip) (parts e)
+
+let rec holds id (e : expression) = e.id = id || List.exists (holds id) (parts e)
+
+(* What Roc evaluates before the node [target] (by id) in [roots], each a
+   whole subtree, left to right: the roots before the one that holds it,
+   and at each node on the way down, the parts to the left of the one that
+   holds it. A part's order is its evaluation order on every path a
+   directly evaluated `?` can take (an if's condition and a match's
+   scrutinee come first, an `&&`'s left; a record's fields in the
+   literal's order: docs/GATES.md, record field order). *)
+let evaluated_before target roots =
+  let rec left_of = function
+    | [] -> []
+    | (e : expression) :: rest -> if holds target e then down e else e :: left_of rest
+  and down (e : expression) = if e.id = target then [] else left_of (parts e) in
+  left_of roots
 
 (* Whether evaluating [e], an operand, may raise; [typed] as above. *)
 let may_raise t ~typed (e : expression) =
@@ -252,17 +286,20 @@ let tuple_items_to_bind t ~typed items = bound_operands t ~typed ~raising_at_lea
 (* Whether translate.ml may hoist [tries], the `?`s [within] evaluates
    directly (innermost first, in source order), into `let*`s ahead of
    everything else there, and keep Roc's order. Where it may not, the
-   definition takes the exception form, which evaluates each `?` in place. *)
+   definition takes the exception form, which evaluates each `?` in place.
+
+   Hoisted, each `?` runs with its operand ahead of all that Roc evaluates
+   before it, outside the operands of the `?`s hoisted with it (a later
+   `?`'s other arguments too, when it holds this one). So all that must be
+   inert: it may not raise, may not assign a `var` from outside it, and may
+   not mention a `var` that a hoisted operand assigns. What Roc evaluates
+   after a `?` stays after it. *)
 let hoist_keeps_order t ~typed ~within ~(tries : expression list) =
   let hoisted (x : expression) = List.exists (fun (tried : expression) -> tried.id = x.id) tries in
-  let beside = may_raise_beside t ~typed ~hoisted in
-  (* With two `?`s or more, a `?` nested in a later one's operand is hoisted
-     ahead of that operand's other arguments, which may be to its left. *)
-  let arguments_raise (tried : expression) =
-    match tried.shape with
-    | Try_or_return { shape = Call { arguments; _ }; _ } -> List.exists beside arguments
-    | Try_or_return { shape = Method_call { receiver; arguments; _ }; _ } -> List.exists beside (receiver :: arguments)
-    | Try_or_return inner -> beside inner
-    | _ -> false
+  let assigned_by_tries = List.concat_map (fun (tried : expression) -> List.concat_map (fun operand -> assigned_outside operand) (parts tried)) tries in
+  let inert (e : expression) =
+    (not (may_raise_beside t ~typed ~hoisted e))
+    && assigned_outside ~skip:hoisted e = []
+    && not (List.exists (fun v -> List.mem v assigned_by_tries) (vars_mentioned ~skip:hoisted e))
   in
-  tries = [] || not (List.exists beside within || (List.length tries > 1 && List.exists arguments_raise tries))
+  List.for_all (fun (tried : expression) -> List.for_all inert (evaluated_before tried.id within)) tries

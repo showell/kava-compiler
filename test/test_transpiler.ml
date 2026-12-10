@@ -1180,6 +1180,40 @@ let () =
   check "a `?` beside a raising operand to its left: each `?` in place"
     (let t = tried_beside (call "g" [ variable "a" ]) in contains_text t "Early_return" && not (contains_text t "let*"));
   check "beside a plain one: hoisted into a let*" (let t = tried_beside (variable "a") in contains_text t "let* tried_1" && not (contains_text t "Early_return"));
+  (* Hoisting and `var`s: what Roc evaluates before a `?` may not assign a
+     var from outside it, nor mention one the `?`'s operand assigns. *)
+  let definition_text body =
+    let environment = { (environment ()) with totality = mixed } in
+    match Translate.definition environment (function_definition "h" "x" body) with
+    | Some (first, second) -> first ^ second
+    | None -> "refused: " ^ String.concat ", " (List.map Refusal.kind_text (kinds environment))
+  in
+  let with_var_n value = node (Block [ node (Var { variable = "$n"; initial = variable "x" }); node (Expression_statement value) ]) in
+  let tried e = node (Try_or_return e) in
+  let in_place t = contains_text t "Early_return" && not (contains_text t "let*") in
+  let hoisted_text t = contains_text t "let* tried_1" && not (contains_text t "Early_return") in
+  check "an assignment to an outer var left of a `?`: each `?` in place"
+    (in_place (definition_text (with_var_n (node (Tuple [ assigning (variable "y"); tried (call "f" [ variable "$n" ]) ])))));
+  check "a block assigning its own var there: hoisted"
+    (hoisted_text
+       (definition_text
+          (with_var_n
+             (node
+                (Tuple
+                   [ node (Block [ node (Var { variable = "$m"; initial = variable "a" }); node (Assign { variable = "$m"; assigned = variable "b" }); node (Expression_statement (variable "$m")) ]);
+                     tried (call "f" [ variable "$n" ]) ])))));
+  check "a var read left of a `?` whose operand assigns it: each `?` in place"
+    (in_place (definition_text (with_var_n (node (Tuple [ variable "$n"; tried (assigning (variable "y")) ])))));
+  check "a plain value there: hoisted" (hoisted_text (definition_text (with_var_n (node (Tuple [ variable "a"; tried (assigning (variable "y")) ])))));
+  check "two `?`s, an assignment left of the inner one: each `?` in place"
+    (in_place (definition_text (with_var_n (tried (call "f" [ assigning (variable "y"); tried (call "f" [ variable "$n" ]) ])))));
+  check "two `?`s, a plain value there: hoisted"
+    (hoisted_text (definition_text (with_var_n (tried (call "f" [ variable "a"; tried (call "f" [ variable "$n" ]) ])))));
+  (* What Roc evaluates after a `?` stays after it: no reason not to hoist. *)
+  check "a raising call of a `?`: hoisted" (hoisted_text (definition_text (call "g" [ tried (call "f" [ variable "b" ]) ])));
+  check "a raising operand right of a `?`: hoisted" (hoisted_text (definition_text (node (Tuple [ tried (call "f" [ variable "b" ]); call "g" [ variable "a" ] ]))));
+  check "two `?`s, a raising argument left of the inner one: each `?` in place"
+    (in_place (definition_text (tried (call "f" [ call "g" [ variable "a" ]; tried (call "f" [ variable "b" ]) ]))));
   check "a tuple's two raising items, in source order" (ordered_text (node (Tuple [ call "g" [ variable "a" ]; call "g" [ variable "b" ] ])));
   (* `==` by its type's equality: a nominal type's own is_eq is a call. *)
   let equal = node (Binary { operator = Equal; left = variable "x"; right = variable "x" }) in
