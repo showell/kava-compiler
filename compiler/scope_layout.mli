@@ -10,5 +10,6 @@ val scope_names : string list -> Ast.statement list -> (string list, Lexer.fault
 (* The first name the list holds twice, if any. *)
 val repeated_name : string list -> string option
 
-(* A block's scope: its names when it declares any, else None. *)
-val block_scope : Ast.statement list -> (string list option, Lexer.fault) result
+(* The scope of statements, a block's or a switch's cases': their names
+   when they declare any, else None. *)
+val statements_scope : Ast.statement list -> (string list option, Lexer.fault) result

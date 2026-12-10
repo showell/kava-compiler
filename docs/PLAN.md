@@ -653,11 +653,14 @@ lexical_names.
 changes Lexer.token, the one hand type the transpiler's generated parser
 reads (port/cut_over_shapes.txt maps Lexer.Token onto it), so it waits
 until the transpiler lane says how its harness meets the hand Lexer.
-Scope_layout.block_scope, also called for a switch's cases (the review's
-finding 7, awkward rather than misleading). `shale
-scripts/oracle_coverage.shale` stops in declared_faults (a nil match at
-its line 196) on master's compiler/ too, so the fault-text counts were
-not re-read on this branch.
+
+**Done after the first report** (on the coordinator's ask): the
+fault-text inventory, broken unseen since b0e1244 (bisected), fixed and
+made a gate line of gate 3 (scripts/fault_texts.shale: 113 declared, 110
+in an oracle, 2 test only, 1 never), with a coverage report stop failing
+`gates.shale coverage=1`; and Scope_layout.block_scope renamed
+statements_scope (the review's finding 7: it scopes a switch's cases
+too).
 
 **Held counts:** inputs 1363, tokens 154564, number report 13 sites,
 warnings-off lists unchanged, 6 names held for the owner. Compiler checks

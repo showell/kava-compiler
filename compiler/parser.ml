@@ -282,7 +282,7 @@ and block parser : Ast.block * state =
   let functions_before = parser.functions in
   let opened = or_fault (expect_punct parser "{") in
   let statements, closing = statements_until opened ~closes:(fun state -> is_punct state "}") ~unended:"a block that never ends (expected `}`)" in
-  let scope = or_fault (Scope_layout.block_scope statements) in
+  let scope = or_fault (Scope_layout.statements_scope statements) in
   ({ statements = statements; scope; captures = capture_since closing functions_before }, next_state closing)
 
 (* The body of `if`, `while` or `for`: one statement, not a declaration. *)
@@ -1037,7 +1037,7 @@ and switch_statement parser : Ast.statement * state =
   in
   let cases, closing = more opened ~seen_default:false [] in
   let statements = List.concat_map (fun (case : Ast.case) -> case.statements) cases in
-  let scope = or_fault (Scope_layout.block_scope statements) in
+  let scope = or_fault (Scope_layout.statements_scope statements) in
   let switched : Ast.switch_statement =
     { discriminant = discriminant; cases = cases; scope; captures = capture_since closing functions_before }
   in
