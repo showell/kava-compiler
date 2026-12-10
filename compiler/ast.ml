@@ -1,5 +1,6 @@
-(* Generated from js/roc/Ast.roc by the transpiler (transpiler/, scripts/transpile.shale). Never edited by hand: fix the
-   transpiler, the support library or the Roc. *)
+(* Cut over from the transpiler's output for js/roc/Ast.roc at commit
+   18dec86; owned and improved by hand since (docs/PLAN.md, "The cutover,
+   layer by layer"). The suspicion markers are where improvement starts. *)
 
 open Roc
 

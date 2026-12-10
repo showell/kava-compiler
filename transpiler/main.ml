@@ -114,9 +114,7 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
   (* The run's declared types, each anonymous one named: one list everywhere. *)
   let declared =
     Equality.declared_types
-      (List.map (fun (_, (whole : Syntax.roc_module), (final : Syntax.roc_module), _, _, _, _, _, _) ->
-           if List.mem whole.module_name cut_over then whole else final)
-         prepared)
+      (List.map (fun (_, _, (final : Syntax.roc_module), _, _, _, _, _, _) -> final) prepared)
   in
   let finals = List.map (fun (_, _, final, _, _, _, _, _, _) -> final) prepared in
   (* The string builders (string_builders.ml): decided for the run, first

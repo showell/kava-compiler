@@ -1,8 +1,4 @@
 # The entry points of the layers being transpiled: one `Module.function` a
 # line. A layer translates only what these reach (docs/PLAN.md).
-# The tree printer, as the tree oracles use it.
-AstLines.lines_of
-# The parser before Resolve, as the tree-unresolved oracle uses it.
-AstLines.unresolved_lines_of
-# The parser with Resolve, as the tree oracle uses it.
-AstLines.resolved_lines_of
+# Resolve, as driver/program.ml calls it after the cut-over parser.
+Resolve.program

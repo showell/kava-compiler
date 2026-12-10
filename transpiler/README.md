@@ -23,7 +23,9 @@ modules `generated/` holds):
    2. reads every module into Roc's shapes (`reader.ml` → `syntax.ml`);
    3. finds what the entry points reach (`reachability.ml`, entries in
       `port/entry_points.txt`); nothing else is translated;
-   4. names the anonymous types once for the run, in the run's order
+   4. names the anonymous types once for the run, in the run's order,
+      the cut-over modules' too (so a cut-over module's anonymous union,
+      such as Ast's `Matches | Otherwise`, keeps its owner in generated code)
       (`anonymous_types.ml`, `local_records.ml`): a shape the run already
       declares or named is that type (`Equality.union_owner`), two such is
       refused; a module sees only its own types and its imports'

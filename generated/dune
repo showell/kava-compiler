@@ -1,6 +1,7 @@
 ; The OCaml of the layers not yet cut over, written by the transpiler
 ; (scripts/transpile.shale), one .ml per .roc, never edited by hand. A layer
-; whose oracles pass moves to compiler/ (docs/PLAN.md). Empty now.
+; whose oracles pass moves to compiler/ (docs/PLAN.md). Resolve alone now; driver/program.ml
+; joins it to the cut-over parser.
 (library
  (name port)
  (wrapped false)

@@ -154,8 +154,9 @@ its own (`test/`), one function for each builtin the parser calls.
 ### What a layer translates
 
 - **Reachability first.** A layer translates only what its entry points
-  reach (`port/entry_points.txt`, one `Module.function` a line: the tree
-  printer's `AstLines.lines_of`, then `Parser.program_of`). The graph is
+  reach (`port/entry_points.txt`, one `Module.function` a line: now
+  `Resolve.program`; before the parser layer's cutover, the tree printer's
+  `AstLines` entries). The graph is
   every call between the run's modules, plus `==` on a nominal type, which
   reaches its own `is_eq`. An unreachable definition is not translated,
   gives no refusal, and the module report lists it.
@@ -185,11 +186,22 @@ packages by path (`js/roc/main.roc`, `kava/roc/main.roc`) and prints.
    with it. Done, and cut over: `compiler/lexer.ml` and
    `compiler/token_lines.ml`. TokenLines' `f64_bits` was the one fragment;
    it is now plain code in `compiler/token_lines.ml`.
-4. **Ast, the tree printer and NumberText.** Done (generated/).
+4. **Ast, the tree printer and NumberText.** Done, and cut over with the
+   parser layer (below).
 5. **ParserBasics, Parser and ClassDesugaring,** held to the unresolved
-   trees and the faults. Done: 1264 of 1264 unresolved trees.
+   trees and the faults. Done: 1264 of 1264 unresolved trees. Cut over
+   (2026-12-10): Ast, NumberText, ParserBasics, Parser, ClassDesugaring,
+   ScopeLayout (the parser calls it as it parses; Resolve never does) and
+   the printer AstLines are in `compiler/`, owned by hand. Parser.program_of
+   and AstLines.resolved_lines_of call Resolve, which is still generated and
+   which `compiler/` can't call, so they live in `driver/program.ml`. The
+   Lexer equalities the parser compares moved from generated/equality.ml into
+   `compiler/lexer.ml`.
 6. **ScopeLayout and Resolve,** held to the resolved trees. Done: 1264 of
-   1264 resolved trees.
+   1264 resolved trees. Resolve is the one generated module now; it
+   consumes the cut-over Ast, whose shape (fields, Rlist sequences) stays
+   as the Roc's until Resolve is cut over too. The census's two Ast
+   findings (loose fields) wait for that.
 7. **A timing,** recorded but not raced: the whole corpus parsed by the Roc
    dev build and by the OCaml native build. Done (2026-12-10,
    `scripts/time_parse.shale`): the 1264 inputs parsed, resolved and

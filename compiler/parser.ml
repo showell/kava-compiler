@@ -1,5 +1,6 @@
-(* Generated from js/roc/Parser.roc by the transpiler (transpiler/, scripts/transpile.shale). Never edited by hand: fix the
-   transpiler, the support library or the Roc. *)
+(* Cut over from the transpiler's output for js/roc/Parser.roc at commit
+   18dec86; owned and improved by hand since (docs/PLAN.md, "The cutover,
+   layer by layer"). The suspicion markers are where improvement starts. *)
 
 open Roc
 open Try_syntax
@@ -110,7 +111,7 @@ while !more do
 begin
 let current = (Parser_basics.current_token (!state)) in
 (match (Rlist.find_first (level) ((fun matched ->
-(Equality.token_kind_is_eq ((current : Lexer.token).kind) (Lexer.Punct ((matched).punct)))))) with
+(Lexer.token_kind_is_eq ((current : Lexer.token).kind) (Lexer.Punct ((matched).punct)))))) with
 | Ok (matched) -> (begin
 let parsed = (match (next ((Parser_basics.next_state (!state)))) with Ok value -> value | Error error -> raise (Early_return (Error error))) in
 built := Ast.Binary ((matched).operator, !built, (parsed : _ Parser_basics.parsed).value, (Parser_basics.position_of_token (current)));
@@ -206,7 +207,7 @@ let name_found = (Parser_basics.current_token (onward)) in
 let ({ label = label; after = 
 (* port-suspect 1 bare-preposition-name: after is a preposition alone (Roc line 536) *)
 after; _ } : jump_label) = (match (name_found : Lexer.token).kind with
-| Lexer.Name (text) when (((Equality.break_is_eq ((name_found : Lexer.token).before) (Lexer.Same_line))) && ((not ((Parser_basics.is_reserved (text)))))) -> ((let evaluated_1 = Named (text) in
+| Lexer.Name (text) when (((Lexer.break_is_eq ((name_found : Lexer.token).before) (Lexer.Same_line))) && ((not ((Parser_basics.is_reserved (text)))))) -> ((let evaluated_1 = Named (text) in
 let evaluated_2 = (Parser_basics.next_state (onward)) in
 ({ label = evaluated_1; after = evaluated_2 } : jump_label)))
 | _ -> (({ label = Unlabelled; after = onward } : jump_label))) in
@@ -293,14 +294,14 @@ Ok (({ parser = ended; value = (Ast.While { while_test = (test : _ Parser_basics
 end)
 | Lexer.Name (text) when (((let evaluated_1 = ((Parser_basics.next_token (parser)) : Lexer.token).kind in
 let evaluated_2 = Lexer.Punct (":") in
-(Equality.token_kind_is_eq (evaluated_1) (evaluated_2)))) && ((not ((Parser_basics.is_reserved (text)))))) -> (begin
+(Lexer.token_kind_is_eq (evaluated_1) (evaluated_2)))) && ((not ((Parser_basics.is_reserved (text)))))) -> (begin
 (labelled_statement (parser) (text))
 end)
 | Lexer.Name ("for") -> ((loop_statement (parser)))
 | Lexer.Name ("return") -> (begin
 let onward = (Parser_basics.next_state (parser)) in
 let next_token = (Parser_basics.current_token (onward)) in
-(if (((Parser_basics.is_punct (onward) (";"))) || ((((Parser_basics.is_punct (onward) ("}"))) || ((((Equality.token_kind_is_eq ((next_token : Lexer.token).kind) (Lexer.End))) || ((Equality.break_is_eq ((next_token : Lexer.token).before) (Lexer.New_line)))))))) then (begin
+(if (((Parser_basics.is_punct (onward) (";"))) || ((((Parser_basics.is_punct (onward) ("}"))) || ((((Lexer.token_kind_is_eq ((next_token : Lexer.token).kind) (Lexer.End))) || ((Lexer.break_is_eq ((next_token : Lexer.token).before) (Lexer.New_line)))))))) then (begin
 let* tried_12 = (Parser_basics.end_of_statement (onward)) in
 let ended = tried_12 in
 Ok (({ parser = ended; value = Ast.Return (Ast.Undefined) } : _ Parser_basics.parsed))
@@ -317,7 +318,7 @@ end)
 | Lexer.Name ("switch") -> ((switch_statement (parser)))
 | Lexer.Name ("throw") -> (begin
 let onward = (Parser_basics.next_state (parser)) in
-(if (Equality.break_is_eq (((Parser_basics.current_token (onward)) : Lexer.token).before) (Lexer.New_line)) then (begin
+(if (Lexer.break_is_eq (((Parser_basics.current_token (onward)) : Lexer.token).before) (Lexer.New_line)) then (begin
 Error ((Parser_basics.fault_here (onward) ("SyntaxError: Illegal newline after throw")))
 end)
 else (begin
@@ -430,7 +431,7 @@ end)
 else (begin
 let named_static = (let evaluated_1 = ((Parser_basics.next_token (!state)) : Lexer.token).kind in
 let evaluated_2 = Lexer.Punct ("(") in
-(Equality.token_kind_is_eq (evaluated_1) (evaluated_2))) in
+(Lexer.token_kind_is_eq (evaluated_1) (evaluated_2))) in
 let is_static = (((Parser_basics.is_word (!state) ("static"))) && ((not (named_static)))) in
 let key_at = (if is_static then (begin
 (Parser_basics.next_state (!state))
@@ -817,13 +818,13 @@ let site = (Parser_basics.current_position (parser)) in
 let* tried_1 = (call_or_member (parser)) in
 let parsed = tried_1 in
 let current = (Parser_basics.current_token ((parsed : _ Parser_basics.parsed).parser)) in
-let step = (if (Equality.break_is_eq ((current : Lexer.token).before) (Lexer.New_line)) then (begin
+let step = (if (Lexer.break_is_eq ((current : Lexer.token).before) (Lexer.New_line)) then (begin
 No_step
 end)
-else ((if (Equality.token_kind_is_eq ((current : Lexer.token).kind) (Lexer.Punct ("++"))) then (begin
+else ((if (Lexer.token_kind_is_eq ((current : Lexer.token).kind) (Lexer.Punct ("++"))) then (begin
 Stepped (Ast.Increment)
 end)
-else ((if (Equality.token_kind_is_eq ((current : Lexer.token).kind) (Lexer.Punct ("--"))) then (begin
+else ((if (Lexer.token_kind_is_eq ((current : Lexer.token).kind) (Lexer.Punct ("--"))) then (begin
 Stepped (Ast.Decrement)
 end)
 else (begin
@@ -1173,7 +1174,7 @@ let site = (Parser_basics.position_of_token (current)) in
 let* tried_1 = (match (current : Lexer.token).kind with
 | Lexer.Name (text) -> (begin
 let next = ((Parser_basics.next_token (parser)) : Lexer.token).kind in
-(if (((((Rstr.is_eq (text) ("get"))) || ((((Rstr.is_eq (text) ("set"))) || ((Rstr.is_eq (text) ("async"))))))) && (((not (Equality.token_kind_is_eq (next) (Lexer.Punct (":")))) && (((not (Equality.token_kind_is_eq (next) (Lexer.Punct ("(")))) && (((not (Equality.token_kind_is_eq (next) (Lexer.Punct (",")))) && (not (Equality.token_kind_is_eq (next) (Lexer.Punct ("}"))))))))))) then (begin
+(if (((((Rstr.is_eq (text) ("get"))) || ((((Rstr.is_eq (text) ("set"))) || ((Rstr.is_eq (text) ("async"))))))) && (((not (Lexer.token_kind_is_eq (next) (Lexer.Punct (":")))) && (((not (Lexer.token_kind_is_eq (next) (Lexer.Punct ("(")))) && (((not (Lexer.token_kind_is_eq (next) (Lexer.Punct (",")))) && (not (Lexer.token_kind_is_eq (next) (Lexer.Punct ("}"))))))))))) then (begin
 (Parser_basics.refusal_here (parser) (Parser_basics.Accessors))
 end)
 else (begin
@@ -1188,7 +1189,7 @@ end)
 let key = tried_1 in
 (if (((Rstr.is_eq (key) ("__proto__"))) && ((let evaluated_1 = ((Parser_basics.next_token (parser)) : Lexer.token).kind in
 let evaluated_2 = Lexer.Punct (":") in
-(Equality.token_kind_is_eq (evaluated_1) (evaluated_2))))) then (begin
+(Lexer.token_kind_is_eq (evaluated_1) (evaluated_2))))) then (begin
 Error ((Parser_basics.fault_here (parser) ((Rstr.concat ("unsupported: `__proto__:` in an object literal,") (" which sets the object's prototype")))))
 end)
 else (let receiver = (parser : Parser_basics.state).receiver in
@@ -1828,9 +1829,3 @@ in
 loop_1 parser statements
 end
 
-let program_of (text : Rstr.t) (library : Ast.library) : (Ast.program, Lexer.fault) result =
-begin
-let* tried_1 = (unresolved_program_of (text)) in
-let unresolved = tried_1 in
-Ok ((Resolve.program (unresolved) (library)))
-end

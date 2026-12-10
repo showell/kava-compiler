@@ -1,6 +1,5 @@
 # The shape census of the layers in generated/ (transpiler/census.ml), ranked;
 # written by scripts/transpile.shale. For the improvement lane.
-3 findings
-2	same-types-other-names	AstLines.printed_spread and Parser.Assigned
+2 findings
 2	loose-fields	Ast.PropertyPattern holds Ast.Parameter's fields (default, pattern) flat
 2	loose-fields	Ast.FunctionDefinition holds Parser.Parameters's fields (binding, names) flat

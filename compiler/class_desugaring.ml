@@ -1,5 +1,6 @@
-(* Generated from js/roc/ClassDesugaring.roc by the transpiler (transpiler/, scripts/transpile.shale). Never edited by hand: fix the
-   transpiler, the support library or the Roc. *)
+(* Cut over from the transpiler's output for js/roc/ClassDesugaring.roc at commit
+   18dec86; owned and improved by hand since (docs/PLAN.md, "The cutover,
+   layer by layer"). The suspicion markers are where improvement starts. *)
 
 open Roc
 open Try_syntax
@@ -91,7 +92,7 @@ names :=
 ()
 end)
 | _ -> (()));
-after_class := (Equality.token_kind_is_eq ((current : Lexer.token).kind) (Lexer.Name ("class")));
+after_class := (Lexer.token_kind_is_eq ((current : Lexer.token).kind) (Lexer.Name ("class")));
 ()
 end);
 Ok (!names)
@@ -121,12 +122,12 @@ begin
 let after = (Parser_basics.next_token (parser)) in
 let refuse = (fun refusal ->
 (class_refused (parser) (refusal))) in
-let ends_a_field = (((Equality.token_kind_is_eq ((after : Lexer.token).kind) (Lexer.Punct ("=")))) || ((((Equality.token_kind_is_eq ((after : Lexer.token).kind) (Lexer.Punct (";")))) || ((Equality.token_kind_is_eq ((after : Lexer.token).kind) (Lexer.Punct ("}"))))))) in
+let ends_a_field = (((Lexer.token_kind_is_eq ((after : Lexer.token).kind) (Lexer.Punct ("=")))) || ((((Lexer.token_kind_is_eq ((after : Lexer.token).kind) (Lexer.Punct (";")))) || ((Lexer.token_kind_is_eq ((after : Lexer.token).kind) (Lexer.Punct ("}"))))))) in
 (match ((Parser_basics.current_token (parser)) : Lexer.token).kind with
-| Lexer.Name (text) when (Equality.token_kind_is_eq ((after : Lexer.token).kind) (Lexer.Punct ("("))) -> (Ok (text))
+| Lexer.Name (text) when (Lexer.token_kind_is_eq ((after : Lexer.token).kind) (Lexer.Punct ("("))) -> (Ok (text))
 | Lexer.Name (text) when (((Rstr.is_eq (text) ("get"))) || ((((Rstr.is_eq (text) ("set"))) || ((Rstr.is_eq (text) ("async")))))) -> ((refuse (Accessors)))
 | Lexer.Name (_) -> (begin
-(if ((ends_a_field) || ((Equality.break_is_eq ((after : Lexer.token).before) (Lexer.New_line)))) then (begin
+(if ((ends_a_field) || ((Lexer.break_is_eq ((after : Lexer.token).before) (Lexer.New_line)))) then (begin
 (refuse (Fields))
 end)
 else (begin

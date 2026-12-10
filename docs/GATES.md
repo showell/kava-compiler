@@ -50,7 +50,7 @@ fails unless the inputs compared are as many as `oracles/MANIFEST`'s
 trees (`driver/compare_resolved_trees.exe`) are compared the same way
 (`driver/oracle_compare.ml`, which also names an input with no oracle).
 The resolved oracles are written with the `Core` library only
-(`Parser.program_of(text, Core)`), so `Ast.global_names_of`'s `Canvas`
+(`Parser.program_of(text, Core)`; in the port, `driver/program.ml`), so `Ast.global_names_of`'s `Canvas`
 branch has no oracle: a change there would go unseen. Covering it would
 need a new oracle mode in roc-js-interpreter, which this repository
 doesn't change.
@@ -65,9 +65,11 @@ code a transpiler change left stale. It needs the Roc tools and a
 roc-js-interpreter checkout beside this one; without one it says so and
 skips. The cutover is per layer (docs/PLAN.md): a layer whose oracles pass
 moves to `compiler/`, where it is owned and improved by hand, and gate 4
-stops regenerating it. The lexer layer (`lexer.ml`, `token_lines.ml`) is cut
-over; `generated/` holds the layers above it (Ast and the printer, the
-parser, the resolver), which the gate regenerates. With none left it says so.
+stops regenerating it. The lexer layer (`lexer.ml`, `token_lines.ml`) and
+the parser layer (Ast, NumberText, ParserBasics, Parser, ClassDesugaring,
+ScopeLayout and the printer AstLines) are cut over; `generated/` holds
+Resolve alone, which the gate regenerates against the cut-over types. With
+none left it says so.
 
 ## The freshness line, not a gate
 

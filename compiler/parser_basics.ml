@@ -1,5 +1,6 @@
-(* Generated from js/roc/ParserBasics.roc by the transpiler (transpiler/, scripts/transpile.shale). Never edited by hand: fix the
-   transpiler, the support library or the Roc. *)
+(* Cut over from the transpiler's output for js/roc/ParserBasics.roc at commit
+   18dec86; owned and improved by hand since (docs/PLAN.md, "The cutover,
+   layer by layer"). The suspicion markers are where improvement starts. *)
 
 open Roc
 
@@ -93,7 +94,7 @@ let next_token (parser : state) : Lexer.token =
 (match (Rlist.get ((parser).tokens) ((U64.plus ((parser).token_index) (1)))) with Ok value -> value | Error _ -> (current_token (parser)))
 
 let is_end (parser : state) : bool =
-(Equality.token_kind_is_eq (((current_token (parser)) : Lexer.token).kind) (Lexer.End))
+(Lexer.token_kind_is_eq (((current_token (parser)) : Lexer.token).kind) (Lexer.End))
 
 let next_state (parser : state) : state =
 (if (is_end (parser)) then (begin
@@ -106,12 +107,12 @@ end))
 let is_punct (parser : state) (text : Rstr.t) : bool =
 (let evaluated_1 = ((current_token (parser)) : Lexer.token).kind in
 let evaluated_2 = Lexer.Punct (text) in
-(Equality.token_kind_is_eq (evaluated_1) (evaluated_2)))
+(Lexer.token_kind_is_eq (evaluated_1) (evaluated_2)))
 
 let is_word (parser : state) (text : Rstr.t) : bool =
 (let evaluated_1 = ((current_token (parser)) : Lexer.token).kind in
 let evaluated_2 = Lexer.Name (text) in
-(Equality.token_kind_is_eq (evaluated_1) (evaluated_2)))
+(Lexer.token_kind_is_eq (evaluated_1) (evaluated_2)))
 
 let position_of_token (current : Lexer.token) : Lexer.source_position =
 (current : Lexer.token).position
@@ -154,7 +155,7 @@ let current = (current_token (parser)) in
 (if (is_punct (parser) (";")) then (begin
 Ok ((next_state (parser)))
 end)
-else ((if (((is_punct (parser) ("}"))) || ((((Equality.token_kind_is_eq ((current : Lexer.token).kind) (Lexer.End))) || ((Equality.break_is_eq ((current : Lexer.token).before) (Lexer.New_line)))))) then (begin
+else ((if (((is_punct (parser) ("}"))) || ((((Lexer.token_kind_is_eq ((current : Lexer.token).kind) (Lexer.End))) || ((Lexer.break_is_eq ((current : Lexer.token).before) (Lexer.New_line)))))) then (begin
 Ok (parser)
 end)
 else (begin
@@ -224,7 +225,7 @@ let rec is_loop_start (parser : state) : bool =
 | (Lexer.Name ("for") | Lexer.Name ("while") | Lexer.Name ("do")) -> (true)
 | Lexer.Name (text) when (((let evaluated_1 = ((next_token (parser)) : Lexer.token).kind in
 let evaluated_2 = Lexer.Punct (":") in
-(Equality.token_kind_is_eq (evaluated_1) (evaluated_2)))) && ((not ((is_reserved (text)))))) -> (begin
+(Lexer.token_kind_is_eq (evaluated_1) (evaluated_2)))) && ((not ((is_reserved (text)))))) -> (begin
 (is_loop_start ((next_state ((next_state (parser))))))
 end)
 | _ -> (false))
@@ -256,14 +257,14 @@ let opens = (let evaluated_1 = Lexer.Punct ("(") in
 let evaluated_2 = Lexer.Punct ("[") in
 let evaluated_3 = Lexer.Punct ("{") in
 (Rlist.of_list [ evaluated_1; evaluated_2; evaluated_3 ])) in
-(if (Rlist.contains ~eq:Equality.token_kind_is_eq (opens) ((current : Lexer.token).kind)) then (begin
+(if (Rlist.contains ~eq:Lexer.token_kind_is_eq (opens) ((current : Lexer.token).kind)) then (begin
 depth := (I64.plus (!depth) (
 (* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number (Roc line 413) *)
 1));
 i := (U64.plus (!i) (1));
 ()
 end)
-else ((if (((Equality.token_kind_is_eq ((current : Lexer.token).kind) (Lexer.Punct (")")))) || ((((Equality.token_kind_is_eq ((current : Lexer.token).kind) (Lexer.Punct ("]")))) || ((Equality.token_kind_is_eq ((current : Lexer.token).kind) (Lexer.Punct ("}"))))))) then (begin
+else ((if (((Lexer.token_kind_is_eq ((current : Lexer.token).kind) (Lexer.Punct (")")))) || ((((Lexer.token_kind_is_eq ((current : Lexer.token).kind) (Lexer.Punct ("]")))) || ((Lexer.token_kind_is_eq ((current : Lexer.token).kind) (Lexer.Punct ("}"))))))) then (begin
 depth := (I64.minus (!depth) (
 (* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number (Roc line 416) *)
 1));
@@ -278,7 +279,7 @@ i := (U64.plus (!i) (1));
 ()
 end))
 end)
-else ((if (Equality.token_kind_is_eq ((current : Lexer.token).kind) (Lexer.End)) then (begin
+else ((if (Lexer.token_kind_is_eq ((current : Lexer.token).kind) (Lexer.End)) then (begin
 found := true;
 ()
 end)
@@ -294,7 +295,7 @@ end
 let is_pattern_assignment (parser : state) : bool =
 (if (((is_punct (parser) ("["))) || ((is_punct (parser) ("{")))) then (begin
 (match (Rlist.get ((parser).tokens) ((U64.plus ((matching_close (parser))) (1)))) with
-| Ok (current) -> ((Equality.token_kind_is_eq ((current : Lexer.token).kind) (Lexer.Punct ("="))))
+| Ok (current) -> ((Lexer.token_kind_is_eq ((current : Lexer.token).kind) (Lexer.Punct ("="))))
 | Error (Out_of_bounds) -> (false))
 end)
 else (begin
@@ -317,11 +318,11 @@ let is_arrow_start (parser : state) : bool =
 (match ((current_token (parser)) : Lexer.token).kind with
 | Lexer.Name (_) -> ((let evaluated_1 = ((next_token (parser)) : Lexer.token).kind in
 let evaluated_2 = Lexer.Punct ("=>") in
-(Equality.token_kind_is_eq (evaluated_1) (evaluated_2))))
+(Lexer.token_kind_is_eq (evaluated_1) (evaluated_2))))
 | Lexer.Punct ("(") -> (begin
 let close = (matching_close (parser)) in
 (match (Rlist.get ((parser).tokens) ((U64.plus (close) (1)))) with
-| Ok (current) -> ((Equality.token_kind_is_eq ((current : Lexer.token).kind) (Lexer.Punct ("=>"))))
+| Ok (current) -> ((Lexer.token_kind_is_eq ((current : Lexer.token).kind) (Lexer.Punct ("=>"))))
 | Error (Out_of_bounds) -> (false))
 end)
 | _ -> (false))

@@ -101,7 +101,7 @@ function fresh()
   end
   local committed = sort(glob("generated/*.ml"))
   if #committed == 0 then
-    print("--   4 generated code is fresh: no module is generated now (the lexer layer is cut over to compiler/)")
+    print("--   4 generated code is fresh: no module is generated now (every layer is cut over to compiler/)")
     return nil
   end
   if is_dir(FRESH) then remove_tree(FRESH) end

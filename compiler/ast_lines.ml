@@ -1,5 +1,6 @@
-(* Generated from js/roc/AstLines.roc by the transpiler (transpiler/, scripts/transpile.shale). Never edited by hand: fix the
-   transpiler, the support library or the Roc. *)
+(* Cut over from the transpiler's output for js/roc/AstLines.roc at commit
+   18dec86; owned and improved by hand since (docs/PLAN.md, "The cutover,
+   layer by layer"). The suspicion markers are where improvement starts. *)
 
 open Roc
 
@@ -851,9 +852,6 @@ let start = ({ out = (Rbuilder.of_string (((header) ^ "\n"))); count = 0 } : lin
 (Rbuilder.contents (((lines_with_block (start) (({ parent_id = 0; field = "program"; printed = program } : _ tree_child)))).out))
 end)
 | Error (fault) -> ((Rstr.concat (((header) ^ "\n")) ((Token_lines.fault_line (fault))))))
-
-let resolved_lines_of (text : Rstr.t) : Rstr.t =
-(lines_of ((Parser.program_of (text) (Ast.Core))))
 
 let unresolved_lines_of (text : Rstr.t) : Rstr.t =
 (lines_of ((Parser.unresolved_program_of (text))))
