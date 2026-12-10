@@ -1,5 +1,18 @@
 (* Classes become plain functions as they are parsed (class_desugaring.ml,
-   whose header says which); every class refusal's text lives there. *)
+   whose header says which). This module builds the desugared trees and
+   names and holds every class refusal's text; it reads no parser state. *)
+
+(* A class the parser has read: its name, its lineage (its name, then its
+   ancestors', nearest first), its instances' methods and its static
+   methods. *)
+type parsed_class = { name : string; lineage : string list; methods : string list; statics : string list }
+
+type parent = Base | Extends of parsed_class
+
+(* The code of a class's member as it is parsed: the class's parent,
+   whether `this` has been read and whether `super(...)` has been called
+   (in a constructor), and each `super.method` called (in a method). *)
+type class_code = { parent : parent; this_used : bool; super_called : bool; supers : string list }
 
 (* A class's constructor: the one written, or the default. *)
 type constructor_kind = Default | Written of Ast.function_definition
@@ -39,7 +52,7 @@ type class_refusal =
 
 (* A class desugared: the class as the parser goes on to know it, and the
    declarators that replace it. *)
-type class_desugared = { parsed_class : Parser_basics.parsed_class; declarators : Ast.declarator list }
+type class_desugared = { parsed_class : parsed_class; declarators : Ast.declarator list }
 
 (* The constructor's desugared name for a class's name. *)
 val constructor_name : string -> string
@@ -47,38 +60,24 @@ val constructor_name : string -> string
 (* Whether a name is a static method's desugared name. *)
 val is_static_name : string -> bool
 
-val class_refusal : class_refusal -> string
+(* The desugared name of a class's static method: the class's name, then
+   the method's. *)
+val static_name : string -> string -> string
 
-(* The refusal as a fault at the current token. *)
-val class_refused : Parser_basics.state -> class_refusal -> ('a, Lexer.fault) result
+(* The refusal's fault text. *)
+val class_refusal : class_refusal -> string
 
 (* Every class's name, in order, read from the tokens before the parse; a
    name declared twice is refused. *)
 val declared_class_names : Lexer.token list -> (string list, Lexer.fault) result
 
-(* A class's parent (`extends` a class declared above, or none) and the
-   state after it. *)
-val class_parent : Parser_basics.state -> (Parser_basics.parent * Parser_basics.state, Lexer.fault) result
+(* A written constructor's refusal, if it has one: it must return no value,
+   and a derived class's must call `super(...)` as a statement of its own. *)
+val constructor_refusal : definition:Ast.function_definition -> made:class_code -> class_refusal option
 
-(* A method's name, or the refusal of what stands where one should. *)
-val method_key : Parser_basics.state -> (string, Lexer.fault) result
-
-(* A written constructor's checks: it returns no value, and a derived
-   class's calls `super(...)` as a statement of its own. *)
-val constructor_checked :
-  definition:Ast.function_definition -> made:Parser_basics.class_code -> refused_at:Parser_basics.state -> (unit, Lexer.fault) result
-
-(* `super.method` in a method, and the state after it. *)
-val super_method :
-  Parser_basics.state -> code:Parser_basics.class_code -> parent:Parser_basics.parsed_class -> (Ast.expression * Parser_basics.state, Lexer.fault) result
-
-(* `this`, and the state after it; refused outside a constructor or method. *)
-val this_expression : Parser_basics.state -> (Ast.expression * Parser_basics.state, Lexer.fault) result
+(* `super.method`, in a method of a class whose parent is named
+   [parent_name], as the tree reads it: `this` at the method's super key. *)
+val super_member : parent_name:string -> method_name:string -> position:Lexer.source_position -> Ast.expression
 
 (* A class declaration as plain functions. *)
-val class_desugared :
-  name:string -> parent:Parser_basics.parent -> body:class_body -> position:Lexer.source_position -> class_desugared
-
-(* A member read: a class's static method by its desugared name, any other
-   as a member. *)
-val member_read : Parser_basics.state -> receiver:Ast.expression -> key:string -> position:Lexer.source_position -> Ast.expression
+val class_desugared : name:string -> parent:parent -> body:class_body -> position:Lexer.source_position -> class_desugared

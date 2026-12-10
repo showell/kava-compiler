@@ -10,8 +10,12 @@
    entry, [unresolved_program_of], catches it and returns the fault as its
    result. Nothing outside this module sees the exception: parser.mli does
    not export it, and no other module raises or catches it. The modules the
-   parser calls (ParserBasics, ScopeLayout, ClassDesugaring) return their
-   faults as results, which [or_fault] raises. *)
+   parser calls (ParserBasics, ScopeLayout) return their faults as results,
+   which [or_fault] raises; ClassDesugaring reads no parser state and
+   gives a class refusal as a value, which [refuse_class] raises here.
+
+   A class's tokens are read here too (its parent, its methods' names,
+   `this` and `super`); ClassDesugaring builds the desugared trees. *)
 
 open Roc
 open Try_syntax
@@ -121,6 +125,73 @@ let is_leaf (bound : Ast.pattern) : bool = match bound with Leaf _ -> true | _ -
 
 (* The function count a class declaration adds, as the Roc counts it. *)
 let desugared_functions = 2
+
+(* A class refusal (its text is Class_desugaring's) as a fault at the
+   current token. *)
+let refuse_class parser refusal = refuse_here parser (Class_desugaring.class_refusal refusal)
+
+(* A class's parent: `extends` a class declared above, or none. *)
+let class_parent parser : Class_desugaring.parent * state =
+  if is_word parser "extends" then
+    let onward = next_state parser in
+    match (current_token onward).kind with
+    | Name text -> (
+      match parsed_class_named parser text with
+      | Some parent -> (Extends parent, next_state onward)
+      | None -> refuse_class onward Extends_other)
+    | _ -> refuse_class onward Extends_other
+  else (Base, parser)
+
+(* A method's name, or the refusal of what stands where one should. *)
+let method_key parser : string =
+  let after = next_token parser in
+  let refuse refusal = refuse_class parser refusal in
+  let ends_a_field = match after.kind with Punct ("=" | ";" | "}") -> true | _ -> false in
+  match (current_token parser).kind with
+  | Name text when after.kind = Punct "(" -> text
+  | Name ("get" | "set" | "async") -> refuse Accessors
+  | Name _ ->
+    if ends_a_field || after.before = New_line then refuse Fields
+    else refuse_here (next_state parser) "expected `(` after a method's name"
+  | Punct "#" -> refuse Private
+  | Punct "[" -> refuse Computed_names
+  | Punct "*" -> refuse Generators
+  | Punct "{" -> refuse Static_blocks
+  | Text _ | Number _ -> refuse Named_by_literal
+  | other -> refuse_here parser ("expected a method's name, found " ^ token_text other)
+
+(* `this`: marked used in a constructor, read in a method, refused elsewhere. *)
+let this_expression parser : Ast.expression * state =
+  let this = Ast.Name ("this", Unresolved, current_position parser) in
+  let after = next_state parser in
+  match parser.receiver with
+  | Constructing code -> (this, { after with receiver = Constructing { code with this_used = true } })
+  | In_method _ -> (this, after)
+  | In_static -> refuse_class parser This_in_static
+  | Outside_members -> refuse_class parser This_outside
+
+(* `super.method` in a method, [code] the method's and [parent] its class's
+   parent: refused unless the parent has the method. *)
+let super_method parser ~(code : Class_desugaring.class_code) ~(parent : Class_desugaring.parsed_class) : Ast.expression * state =
+  let site = current_position parser in
+  let method_name, after = or_fault (property_name (next_state (next_state parser))) in
+  if List.mem method_name parent.methods then
+    let named = { code with supers = code.supers @ [ method_name ] } in
+    (Class_desugaring.super_member ~parent_name:parent.name ~method_name ~position:site, { after with receiver = In_method named })
+  else refuse_class parser (Super_method_unknown method_name)
+
+(* A member read: a class's static method by its desugared name, any other
+   as a member. *)
+let member_read parser ~receiver ~key ~position : Ast.expression =
+  let static_name =
+    match receiver with
+    | Ast.Name (class_name, _, _) when is_class_name parser class_name -> (
+      match parsed_class_named parser class_name with
+      | Some parsed when List.mem key parsed.statics -> Some (Class_desugaring.static_name class_name key)
+      | _ -> None)
+    | _ -> None
+  in
+  match static_name with Some name -> Ast.Name (name, Unresolved, position) | None -> Ast.Member (receiver, key, position)
 
 (* `break` or `continue`, with its label if one follows on the same line. *)
 let jump parser jumping : Ast.statement * state =
@@ -237,7 +308,7 @@ and class_declaration parser : Ast.statement * state =
     | Name text when not (is_reserved text) -> text
     | other -> refuse_here named ("expected a class's name, found " ^ token_text other)
   in
-  let parent, after_heading = or_fault (Class_desugaring.class_parent (next_state named)) in
+  let parent, after_heading = class_parent (next_state named) in
   let opened = or_fault (expect_punct after_heading "{") in
   let body, after_body = class_body opened parent in
   let desugared = Class_desugaring.class_desugared ~name ~parent ~body ~position:site in
@@ -255,14 +326,14 @@ and class_body parser parent : Class_desugaring.class_body * state =
         { constructor; methods = List.rev methods; statics = List.rev statics; supers }
       in
       (body, next_state state)
-    else if is_end state then or_fault (Class_desugaring.class_refused state Never_ends)
+    else if is_end state then refuse_class state Never_ends
     else if is_punct state ";" then more (next_state state) ~constructor ~methods ~statics ~supers
     else begin
       let is_static : bool = is_word state "static" && (next_token state).kind <> Punct "(" in
       let key_at = if is_static then next_state state else state in
-      let key = or_fault (Class_desugaring.method_key key_at) in
-      let refuse refusal = or_fault (Class_desugaring.class_refused key_at refusal) in
-      let code : class_code = { parent; this_used = false; super_called = false; supers = [] } in
+      let key = method_key key_at in
+      let refuse refusal = refuse_class key_at refusal in
+      let code : Class_desugaring.class_code = { parent; this_used = false; super_called = false; supers = [] } in
       let receiver = if is_static then In_static else if key = "constructor" then Constructing code else In_method code in
       let after_key = next_state key_at in
       let parameters, after_parameters = parameter_list { after_key with receiver } in
@@ -273,7 +344,7 @@ and class_body parser parent : Class_desugaring.class_body * state =
       match after_member.receiver with
       | Constructing made ->
         (match constructor with Class_desugaring.Written _ -> refuse Two_constructors | Class_desugaring.Default -> ());
-        or_fault (Class_desugaring.constructor_checked ~definition:written ~made ~refused_at:key_at);
+        Option.iter refuse (Class_desugaring.constructor_refusal ~definition:written ~made);
         more state ~constructor:(Class_desugaring.Written written) ~methods ~statics ~supers
       | In_method made -> more state ~constructor ~methods:((key, written) :: methods) ~statics ~supers:(supers @ made.supers)
       | In_static ->
@@ -431,7 +502,7 @@ and relational parser : Ast.expression * state =
     match (current_token class_at).kind with
     | Name name when is_class_name class_at name ->
       (Ast.Instance_of (tree, Ast.Name (name, Unresolved, current_position class_at), name, site), next_state class_at)
-    | _ -> or_fault (Class_desugaring.class_refused after Instanceof_other)
+    | _ -> refuse_class after Instanceof_other
   end
   else (tree, after)
 
@@ -505,7 +576,7 @@ and call_or_member parser : Ast.expression * state =
     match current.kind with
     | Punct "." ->
       let key, after = or_fault (property_name (next_state state)) in
-      more (Class_desugaring.member_read state ~receiver:built ~key ~position:site) after ~optional
+      more (member_read state ~receiver:built ~key ~position:site) after ~optional
     | Punct "?." -> (
       let onward = next_state state in
       match (current_token onward).kind with
@@ -562,7 +633,7 @@ and primary parser : Ast.expression * state =
   let site = current.position in
   let after = next_state parser in
   match current.kind with
-  | Name "this" -> or_fault (Class_desugaring.this_expression parser)
+  | Name "this" -> this_expression parser
   | Name "super" -> super_expression parser
   | Number (number, spelling) -> (Ast.Number (number, spelling), after)
   | Text text -> (Ast.Text text, after)
@@ -711,7 +782,7 @@ and property parser : Ast.property * state =
    derived class's method; refused anywhere else. *)
 and super_expression parser : Ast.expression * state =
   let after = next_state parser in
-  let refuse refusal = or_fault (Class_desugaring.class_refused parser refusal) in
+  let refuse refusal = refuse_class parser refusal in
   match parser.receiver with
   | Constructing { parent = Extends parent; super_called; this_used; _ } ->
     if is_punct after "." then refuse Super_method_in_constructor
@@ -720,17 +791,17 @@ and super_expression parser : Ast.expression * state =
     else if this_used then refuse This_before_super
     else super_call parser parent
   | In_method ({ parent = Extends parent; _ } as code) ->
-    if is_punct after "." then or_fault (Class_desugaring.super_method parser ~code ~parent) else refuse Super_unexpected
+    if is_punct after "." then super_method parser ~code ~parent else refuse Super_unexpected
   | In_static -> refuse Super_in_static
   | Constructing { parent = Base; _ } | In_method { parent = Base; _ } | Outside_members -> refuse Super_unexpected
 
 (* `super(arguments)` in a constructor: the parent's constructor called
    with `this` first. *)
-and super_call parser (parent : parsed_class) : Ast.expression * state =
+and super_call parser (parent : Class_desugaring.parsed_class) : Ast.expression * state =
   let site = current_position parser in
   let given, after = arguments (next_state parser) in
   let made = match after.receiver with Constructing now -> now | _ -> invalid_arg "Parser.super_call: the arguments lost the constructor's receiver" in
-  if made.this_used then or_fault (Class_desugaring.class_refused parser This_before_super)
+  if made.this_used then refuse_class parser This_before_super
   else
     let this = Ast.Name ("this", Unresolved, site) in
     let construct = Ast.Name (Class_desugaring.constructor_name parent.name, Unresolved, site) in

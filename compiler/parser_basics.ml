@@ -13,19 +13,10 @@ module String_map = Map.Make (String)
 
 type enclosure = Looping | Switching | Loop_label of string | Block_label of string
 
-(* A class the parser has read: its name, its lineage (its name, then its
-   ancestors', nearest first), its instances' methods and its static
-   methods. *)
-type parsed_class = { name : string; lineage : string list; methods : string list; statics : string list }
-
-type parent = Base | Extends of parsed_class
-
-(* The code of a class's member as it is parsed: the class's parent,
-   whether `this` has been read and whether `super(...)` has been called
-   (in a constructor), and each `super.method` called (in a method). *)
-type class_code = { parent : parent; this_used : bool; super_called : bool; supers : string list }
-
-type receiver = Outside_members | Constructing of class_code | In_method of class_code | In_static
+(* What `this` and `super` mean where the parser is: outside any class
+   member, or in a class's constructor, method or static method; the class
+   types are Class_desugaring's. *)
+type receiver = Outside_members | Constructing of Class_desugaring.class_code | In_method of Class_desugaring.class_code | In_static
 
 (* The tokens are an array, read once per lookahead; the lexer gives a
    list, and [start] converts it once. The last token is always the lexer's End. [close_indices] is built once with
@@ -40,7 +31,7 @@ type state = {
   functions : int;
   enclosing : enclosure list;
   class_names : String_set.t;
-  classes : parsed_class String_map.t;
+  classes : Class_desugaring.parsed_class String_map.t;
   receiver : receiver;
 }
 
@@ -79,7 +70,7 @@ let start (tokens : Lexer.token list) ~(class_names : string list) : state =
 let is_class_name (parser : state) name : bool = String_set.mem name parser.class_names
 
 (* The class named [name], when one is parsed already. *)
-let parsed_class_named (parser : state) name : parsed_class option = String_map.find_opt name parser.classes
+let parsed_class_named (parser : state) name : Class_desugaring.parsed_class option = String_map.find_opt name parser.classes
 
 let state_inside (parser : state) enclosure = { parser with enclosing = parser.enclosing @ [ enclosure ] }
 
