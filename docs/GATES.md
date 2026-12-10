@@ -317,7 +317,17 @@ which made it an open question, but the fields' values are lowered first.
   the fields). A release build (`--opt=speed`) evaluates them in the
   type's field order. So against a release build, `{ ..r, b: M.f(x),
   a: M.g(y) }` with f and g both failing fails at g in Roc and at f here:
-  an accepted divergence, since the oracles are the dev build's.
+  an accepted divergence, since the oracles are the dev build's. Dev and
+  speed disagreeing is itself a Roc inconsistency, worth raising upstream.
+  Its exposure, counted by hand on 2026-12-10 in the nine modules' Roc
+  (js/roc): 54 record updates; those with two or more fields that may
+  raise, written in another order than the type's (alphabetical) one, are
+  5, all in Resolve (`statement`'s While, For, ForOf and Switch, and a
+  catch clause), where each field is a Resolve call that may raise (a
+  broken invariant's crash, a checked count). Lexer's three-field updates
+  of checked sums already run in the type's order. No oracle input makes
+  any of them raise (gate 3), so the divergence shows only on a program
+  that fails in two fields of one update.
 
 The probes, 2026-12-10, under the pinned Roc 0.1.0_RC1, each an untracked
 app at roc-js-interpreter's root, built by its
@@ -338,7 +348,7 @@ fail_with = |n, which| if n < 100 { crash "field ${which} first" } else { n }
 ```
 
 It crashed with "field b first" in dev and speed; with `b: n - 1000` in
-place of b's call, with "Integer subtraction overflowed". The update probe
+place of b's call, built in dev only, with "Integer subtraction overflowed". The update probe
 is the same `fail_with` and `main!` with
 `r = { ..base_of(n), b: fail_with(n, "b"), a: fail_with(n, "a") }`
 (and `${r.c.to_str()}` printed too), and
