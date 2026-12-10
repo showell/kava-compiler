@@ -1,0 +1,56 @@
+(* Roc names to OCaml names. Roc's values are snake case already; its type
+   names are capitalized words (TokenPlace), which become snake case
+   (token_place). A Roc name that is an OCaml keyword gets a trailing
+   underscore (`end` -> `end_`). port/names.txt, reviewed by hand, renames
+   any name first: one `RocName ocaml_name` a line, `#` for a comment. *)
+
+type t = { renames : (string, string) Hashtbl.t }
+
+let keywords =
+  [ "and"; "as"; "assert"; "begin"; "class"; "constraint"; "do"; "done"; "downto"; "else"; "end";
+    "exception"; "external"; "false"; "for"; "fun"; "function"; "functor"; "if"; "in"; "include";
+    "inherit"; "initializer"; "lazy"; "let"; "match"; "method"; "module"; "mutable"; "new"; "nonrec";
+    "object"; "of"; "open"; "or"; "private"; "rec"; "sig"; "struct"; "then"; "to"; "true"; "try";
+    "type"; "val"; "virtual"; "when"; "while"; "with"; "land"; "lor"; "lxor"; "lsl"; "lsr"; "asr"; "mod" ]
+
+let read path =
+  let renames = Hashtbl.create 16 in
+  List.iter
+    (fun line ->
+      let line = String.trim line in
+      if line <> "" && line.[0] <> '#' then
+        match String.split_on_char ' ' line |> List.filter (fun w -> w <> "") with
+        | [ roc; ocaml ] -> Hashtbl.replace renames roc ocaml
+        | _ -> Tool_output.malformed "%s: not `RocName ocaml_name`: %S" path line)
+    (Tool_output.read_lines path);
+  { renames }
+
+let is_keyword name = List.mem name keywords
+
+(* TokenPlace -> token_place; Lexer.TokenPlace -> token_place. *)
+let snake_case name =
+  let base = match String.rindex_opt name '.' with Some at -> String.sub name (at + 1) (String.length name - at - 1) | None -> name in
+  let out = Buffer.create (String.length base + 4) in
+  String.iteri
+    (fun i c ->
+      if c >= 'A' && c <= 'Z' then begin
+        if i > 0 then Buffer.add_char out '_';
+        Buffer.add_char out (Char.lowercase_ascii c)
+      end
+      else Buffer.add_char out c)
+    base;
+  Buffer.contents out
+
+(* A value's OCaml name, and whether it was renamed for a keyword (which
+   earns a suspicion marker where it is declared). *)
+let value t roc_name =
+  match Hashtbl.find_opt t.renames roc_name with
+  | Some ocaml -> (ocaml, false)
+  | None -> if is_keyword roc_name then (roc_name ^ "_", true) else (roc_name, false)
+
+let type_name t roc_name =
+  match Hashtbl.find_opt t.renames roc_name with
+  | Some ocaml -> ocaml
+  | None ->
+    let snake = snake_case roc_name in
+    if is_keyword snake then snake ^ "_" else snake

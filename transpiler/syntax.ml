@@ -1,0 +1,125 @@
+(* Roc's syntax as the transpiler reads it: the typed form of roc-ast's flat
+   tree, built by reader.ml. These types are the transpiler's spine: every
+   later step reads them, never the flat tree.
+
+   Every node keeps roc-ast's number, kind and span ([located]), so a
+   refusal can say where it is and the checker's types (checked_types.ml)
+   can be joined to it by span. A construct the reader has no shape for
+   becomes [Unread_*], and the reader reports it as a refusal: the tree
+   stays whole, and nothing is guessed. *)
+
+type 'shape located = {
+  id : int;  (** roc-ast's number for the node *)
+  roc_kind : string;  (** roc-ast's kind for the node: `e-binop`, `s-while` *)
+  span : Span.t option;  (** none where roc-ast gives none (`e-match`) *)
+  shape : 'shape;
+}
+
+(* A name as Roc writes it: `Lexer.byte_at` is qualified by `Lexer`; a
+   mutable variable's `$` stays part of its base, as Roc spells it. *)
+type name = { qualifier : string option; base : string }
+
+type type_expression = type_shape located
+
+and type_shape =
+  | Type_name of string  (** `U64`, `Lexer.Scan` *)
+  | Type_apply of { constructor : string; arguments : type_expression list }  (** `List(U8)` *)
+  | Type_function of { parameters : type_expression list; result : type_expression }
+  | Type_record of record_field_type list
+  | Type_tag_union of tag_type list
+  | Unread_type of string
+
+and record_field_type = { field_name : string; field_type : type_expression }
+
+and tag_type = { tag_name : string; payload_types : type_expression list }
+
+type pattern = pattern_shape located
+
+and pattern_shape =
+  | Binding of string  (** `x` *)
+  | Wildcard  (** `_` *)
+  | Tag_pattern of { tag : string; payloads : pattern list }  (** `Ok(x)` *)
+  | Character_pattern of string  (** `'n'`, its source text, quotes and all *)
+  | Record_pattern of string list  (** `{ kind, place }`, the fields bound *)
+  | Unread_pattern of string
+
+type binary_operator =
+  | Equal
+  | Not_equal
+  | Less
+  | Less_or_equal
+  | Greater
+  | Greater_or_equal
+  | Plus
+  | Minus
+  | Times
+  | And
+  | Or
+  | Default_on_error  (** `??`: the value of an `Ok`, else the right side *)
+
+type expression = expression_shape located
+
+and expression_shape =
+  | Integer of string  (** its source text; the checker says which type *)
+  | Fraction of string
+  | Character of string  (** `'\n'`, its source text, quotes and all *)
+  | String_literal of string_part list
+  | Variable of name
+  | Tag of string  (** a tag with no payload: `End`, `True` *)
+  | Call of { callee : expression; arguments : expression list }  (** also a tag with payloads *)
+  | Method_call of { receiver : expression; method_name : string; arguments : expression list }
+  | Field_access of { record : expression; field : string }
+  | Binary of { operator : binary_operator; left : expression; right : expression }
+  | Not of expression
+  | Parenthesized of expression
+  | If of { condition : expression; then_branch : expression; else_branch : expression option }
+  | Match of { scrutinee : expression; branches : branch list }
+  | Lambda of { parameters : pattern list; body : expression }
+  | Block of statement list  (** its value is its last statement's, an expression *)
+  | Record of { base : expression option; fields : field_value list }  (** [base]: `{ ..r, f: v }` *)
+  | List_literal of expression list
+  | Try_or_return of expression  (** `e?` *)
+  | Crash of expression
+  | Unread of string
+
+and string_part = Text of string | Interpolation of expression
+
+and branch = { pattern : pattern; body : expression }
+
+and field_value = { label : string; value : expression }
+
+and statement = statement_shape located
+
+and statement_shape =
+  | Let of { pattern : pattern; bound : expression }  (** `x = e` *)
+  | Var of { variable : string; initial : expression }  (** `var $x = e` *)
+  | Assign of { variable : string; assigned : expression }  (** `$x = e` *)
+  | Return of expression
+  | While of { condition : expression; body : expression }
+  | For of { item : pattern; items : expression; body : expression }
+  | Annotation of { annotated : string; annotation : type_expression }
+  | Expression_statement of expression
+  | Unread_statement of string
+
+(* `Token : { kind : ..., line : U64 }`, inside the module's `.{ }`. *)
+type type_declaration = {
+  type_declaration_span : Span.t option;
+  type_name : string;
+  type_parameters : string list;
+  definition : type_expression;
+}
+
+(* `scan_one : ...` then `scan_one = |src, scanner| ...`. *)
+type definition = {
+  definition_span : Span.t option;
+  definition_name : string;
+  annotation : type_expression option;
+  definition_value : expression;
+}
+
+(* A type module, `Lexer :: [].{ ... }`: the declarations inside its braces. *)
+type roc_module = {
+  module_name : string;
+  type_declarations : type_declaration list;
+  definitions : definition list;
+}

@@ -1,0 +1,2 @@
+# Renames the transpiler applies before its own rules: one `RocName ocaml_name`
+# a line, reviewed by hand. None yet.

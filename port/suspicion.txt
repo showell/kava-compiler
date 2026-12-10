@@ -1,0 +1,12 @@
+# The weight of each suspicion marker's kind, for
+# `(* port-suspect <score> <kind>: <why> *)`: one `kind weight` a line.
+fragment 8
+return-exception 1
+default-on-missing 3
+checked-u64-sub 2
+record-update-chain 3
+append-in-loop 2
+long-function 4
+deep-nesting 3
+anonymous-record-type 2
+keyword-rename 1

@@ -1,0 +1,5 @@
+; The transpiler: Roc to OCaml, one .ml per .roc (docs/PLAN.md). It reads
+; roc-ast's flat tree and roc-types' types; scripts/transpile.shale runs it.
+(executable
+ (name main)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
