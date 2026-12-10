@@ -16,7 +16,10 @@ type parsed_class = { name : string; class_names : string list; methods : string
 
 type parent = Base | Extends of parsed_class
 
-type class_code = { parent : parent; this_uses : int; super_calls : int; supers : string list }
+(* The code of a class's member as it is parsed: the class's parent,
+   whether `this` has been read and whether `super(...)` has been called
+   (in a constructor), and each `super.method` called (in a method). *)
+type class_code = { parent : parent; this_used : bool; super_called : bool; supers : string list }
 
 type receiver = No_receiver | Constructing of class_code | In_method of class_code | In_static
 

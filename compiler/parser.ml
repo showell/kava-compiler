@@ -265,7 +265,7 @@ and class_body parser parent : Class_desugaring.class_body * state =
       let key_at = if is_static then next_state state else state in
       let key = or_fault (Class_desugaring.method_key key_at) in
       let refuse refusal = or_fault (Class_desugaring.class_refused key_at refusal) in
-      let code : class_code = { parent; this_uses = 0; super_calls = 0; supers = [] } in
+      let code : class_code = { parent; this_used = false; super_called = false; supers = [] } in
       let receiver = if is_static then In_static else if key = "constructor" then Constructing code else In_method code in
       let after_key = next_state key_at in
       let parameters, after_parameters = parameter_list { after_key with receiver } in
@@ -705,11 +705,11 @@ and super_expression parser : Ast.expression * state =
   let after = next_state parser in
   let refuse refusal = or_fault (Class_desugaring.class_refused parser refusal) in
   match parser.receiver with
-  | Constructing { parent = Extends parent; super_calls; this_uses; _ } ->
+  | Constructing { parent = Extends parent; super_called; this_used; _ } ->
     if is_punct after "." then refuse Super_method_in_constructor
     else if not (is_punct after "(") then refuse Super_unexpected
-    else if super_calls > 0 then refuse Super_twice
-    else if this_uses > 0 then refuse This_before_super
+    else if super_called then refuse Super_twice
+    else if this_used then refuse This_before_super
     else super_call parser parent
   | In_method ({ parent = Extends parent; _ } as code) ->
     if is_punct after "." then or_fault (Class_desugaring.super_method parser ~code ~parent) else refuse Super_unexpected
@@ -722,11 +722,11 @@ and super_call parser (parent : parsed_class) : Ast.expression * state =
   let site = current_position parser in
   let given, after = arguments (next_state parser) in
   let made = match after.receiver with Constructing now -> now | _ -> invalid_arg "Parser.super_call: the arguments lost the constructor's receiver" in
-  if made.this_uses > 0 then or_fault (Class_desugaring.class_refused parser This_before_super)
+  if made.this_used then or_fault (Class_desugaring.class_refused parser This_before_super)
   else
     let this = Ast.Name ("this", Unresolved, site) in
     let construct = Ast.Name ("#construct " ^ parent.name, Unresolved, site) in
-    (Ast.Call (construct, Ast.Single this :: given, site), { after with receiver = Constructing { made with super_calls = made.super_calls + 1 } })
+    (Ast.Call (construct, Ast.Single this :: given, site), { after with receiver = Constructing { made with super_called = true } })
 
 (* A template literal after its head: each `${expression}` and the text
    after it, to the tail. *)

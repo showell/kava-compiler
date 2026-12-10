@@ -161,7 +161,7 @@ let constructor_checked ~(definition : Ast.function_definition) ~(made : Parser_
     match made.parent with
     | Base -> Ok ()
     | Extends _ ->
-      if made.super_calls = 0 then class_refused refused_at No_super
+      if not made.super_called then class_refused refused_at No_super
       else if not (List.exists is_super_statement definition.statements) then class_refused refused_at Nested_super
       else Ok ()
 
@@ -181,12 +181,12 @@ let super_method (parser : Parser_basics.state) ~(code : Parser_basics.class_cod
         Ok (Ast.Member (receiver, super_key parent.name method_name, site), { after with Parser_basics.receiver = In_method named })
       else class_refused parser (No_such_super method_name))
 
-(* `this`: counted in a constructor, read in a method, refused elsewhere. *)
+(* `this`: marked used in a constructor, read in a method, refused elsewhere. *)
 let this_expression (parser : Parser_basics.state) : (Ast.expression * Parser_basics.state, Lexer.fault) result =
   let this = Ast.Name ("this", Unresolved, Parser_basics.current_position parser) in
   let after = Parser_basics.next_state parser in
   match parser.receiver with
-  | Constructing code -> Ok (this, { after with receiver = Constructing { code with this_uses = code.this_uses + 1 } })
+  | Constructing code -> Ok (this, { after with receiver = Constructing { code with this_used = true } })
   | In_method _ -> Ok (this, after)
   | In_static -> class_refused parser This_in_static
   | No_receiver -> class_refused parser This_outside
