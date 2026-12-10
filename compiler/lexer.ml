@@ -32,7 +32,7 @@ type piece = Head | Middle
 
 (* The source's byte at [index], or '\000' past its end: the scans stop on
    it, and tokens_of refuses a source that holds one. *)
-let char_at (src : string) (index : int) : char = if index < String.length src then src.[index] else '\000'
+let byte_at (src : string) (index : int) : char = if index < String.length src then src.[index] else '\000'
 
 (* The position of byte [at] on the line that starts at byte [line_start]:
    the one home of the column rule. *)
@@ -56,7 +56,7 @@ let rec line_end (src : string) (from : int) : int = if from < String.length src
 let past_block_comment (src : string) (scanner : scan) : (scan, fault) result =
   let rec scan i line line_start before =
     if i >= String.length src then Error (fault_at scanner "a comment that never ends")
-    else if src.[i] = '*' && char_at src (i + 1) = '/' then Ok { scanner with at = i + 2; line; line_start; before }
+    else if src.[i] = '*' && byte_at src (i + 1) = '/' then Ok { scanner with at = i + 2; line; line_start; before }
     else if src.[i] = '\n' then scan (i + 1) (line + 1) (i + 1) New_line
     else scan (i + 1) line line_start before
   in
@@ -76,20 +76,20 @@ let hex_value (c : char) : int option =
 let add_escape (out : Buffer.t) (src : string) (scanner : scan) (at : int) : (int, fault) result =
   let add_char c = Buffer.add_char out c; Ok (at + 2) in
   let add_character code next = Buffer.add_utf_8_uchar out (Uchar.of_int code); Ok next in
-  match char_at src (at + 1) with
+  match byte_at src (at + 1) with
   | 'n' -> add_char '\n'
   | 't' -> add_char '\t'
   | 'r' -> add_char '\r'
   | 'b' -> add_char '\b'
   | 'f' -> add_char '\012'
   | 'v' -> add_char '\011'
-  | '0' -> if is_digit (char_at src (at + 2)) then Error (fault_at scanner "unsupported: an octal escape") else add_char '\000'
+  | '0' -> if is_digit (byte_at src (at + 2)) then Error (fault_at scanner "unsupported: an octal escape") else add_char '\000'
   | 'x' -> (
-    match (hex_value (char_at src (at + 2)), hex_value (char_at src (at + 3))) with
+    match (hex_value (byte_at src (at + 2)), hex_value (byte_at src (at + 3))) with
     | Some high, Some low -> add_character ((high * 16) + low) (at + 4)
     | _ -> Error (fault_at scanner "a \\x escape without two hexadecimal digits"))
   | 'u' ->
-    let digits = List.filter_map (fun k -> hex_value (char_at src (at + k))) [ 2; 3; 4; 5 ] in
+    let digits = List.filter_map (fun k -> hex_value (byte_at src (at + k))) [ 2; 3; 4; 5 ] in
     if List.length digits < 4 then Error (fault_at scanner "unsupported: a \\u escape other than four hexadecimal digits")
     else
       let code = List.fold_left (fun code digit -> (code * 16) + digit) 0 digits in
@@ -109,9 +109,9 @@ let with_opening_token (scanner : scan) ~(kind : token_kind) ~(position : source
 let scan_template (src : string) (scanner : scan) (start : scan) (piece : piece) : (scan, fault) result =
   let out = Buffer.create 16 in
   let rec scan i line line_start =
-    match char_at src i with
+    match byte_at src i with
     | '`' -> Ok (i, line, line_start)
-    | '$' when char_at src (i + 1) = '{' -> Ok (i, line, line_start)
+    | '$' when byte_at src (i + 1) = '{' -> Ok (i, line, line_start)
     | '\000' -> Error (fault_at start "a template literal that never ends")
     | '\\' -> ( match add_escape out src scanner i with Ok next -> scan next line line_start | Error fault -> Error fault)
     | '\n' -> Buffer.add_char out '\n'; scan (i + 1) (line + 1) (i + 1)
@@ -121,7 +121,7 @@ let scan_template (src : string) (scanner : scan) (start : scan) (piece : piece)
   | Error fault -> Error fault
   | Ok (i, line, line_start) ->
     let text = Buffer.contents out in
-    let closes = char_at src i = '`' in
+    let closes = byte_at src i = '`' in
     let kind =
       match (piece, closes) with
       | Head, true -> Template_whole text
@@ -157,14 +157,14 @@ let scan_close_brace (src : string) (scanner : scan) : (scan, fault) result =
 let text_between (src : string) (from : int) (stop : int) : string = String.sub src from (stop - from)
 
 let scan_name (src : string) (scanner : scan) : scan =
-  let rec past_name i = if is_name_part (char_at src i) then past_name (i + 1) else i in
+  let rec past_name i = if is_name_part (byte_at src i) then past_name (i + 1) else i in
   let stop = past_name scanner.at in
   { (with_token scanner (Name (text_between src scanner.at stop)) scanner.at) with at = stop }
 
 (* A hexadecimal number after its `0x`. *)
 let scan_hex (src : string) (scanner : scan) : (scan, fault) result =
   let digits_start = scanner.at + 2 in
-  let rec read i value = match hex_value (char_at src i) with Some digit -> read (i + 1) ((value *. 16.0) +. float_of_int digit) | None -> (i, value) in
+  let rec read i value = match hex_value (byte_at src i) with Some digit -> read (i + 1) ((value *. 16.0) +. float_of_int digit) | None -> (i, value) in
   let stop, value = read digits_start 0.0 in
   if stop = digits_start then Error (fault_at scanner "a hexadecimal number with no digits")
   else Ok { (with_token scanner (Number (value, Integer)) scanner.at) with at = stop }
@@ -173,26 +173,26 @@ let scan_hex (src : string) (scanner : scan) : (scan, fault) result =
    hexadecimal by scan_hex. Octal and binary numbers, separators, BigInts
    and a name straight after a number are refused. *)
 let scan_number (src : string) (scanner : scan) : (scan, fault) result =
-  let first = char_at src scanner.at in
-  let next = char_at src (scanner.at + 1) in
-  let rec past_digits i = if is_digit (char_at src i) then past_digits (i + 1) else i in
+  let first = byte_at src scanner.at in
+  let next = byte_at src (scanner.at + 1) in
+  let rec past_digits i = if is_digit (byte_at src i) then past_digits (i + 1) else i in
   match (first, next) with
   | '0', ('x' | 'X') -> scan_hex src scanner
   | '0', ('0' .. '9' | 'b' | 'B' | 'o' | 'O') -> Error (fault_at scanner "unsupported: an octal or binary number")
   | _ -> (
     let whole_end = past_digits scanner.at in
-    let fraction_end, spelling = if char_at src whole_end = '.' then (past_digits (whole_end + 1), Decimal) else (whole_end, Integer) in
-    let number_end =
-      match char_at src fraction_end with
+    let fraction_end, spelling = if byte_at src whole_end = '.' then (past_digits (whole_end + 1), Decimal) else (whole_end, Integer) in
+    let number_rest =
+      match byte_at src fraction_end with
       | 'e' | 'E' ->
-        let digits_start = match char_at src (fraction_end + 1) with '+' | '-' -> fraction_end + 2 | _ -> fraction_end + 1 in
-        if is_digit (char_at src digits_start) then Ok (past_digits digits_start, Decimal) else Error (fault_at scanner "a number whose exponent has no digits")
+        let digits_start = match byte_at src (fraction_end + 1) with '+' | '-' -> fraction_end + 2 | _ -> fraction_end + 1 in
+        if is_digit (byte_at src digits_start) then Ok (past_digits digits_start, Decimal) else Error (fault_at scanner "a number whose exponent has no digits")
       | _ -> Ok (fraction_end, spelling)
     in
-    match number_end with
+    match number_rest with
     | Error fault -> Error fault
     | Ok (stop, spelling) -> (
-      let after = char_at src stop in
+      let after = byte_at src stop in
       if after = '_' || after = 'n' then Error (fault_at scanner "unsupported: a numeric separator or a BigInt")
       else if is_name_start after then Error (fault_at scanner "a name straight after a number")
       else
@@ -221,7 +221,7 @@ let scan_punct (src : string) (scanner : scan) : (scan, fault) result =
 let scan_string (src : string) (scanner : scan) (quote : char) : (scan, fault) result =
   let out = Buffer.create 16 in
   let rec scan i =
-    match char_at src i with
+    match byte_at src i with
     | c when c = quote -> Ok i
     | '\000' | '\n' -> Error (fault_at scanner "a string that never ends")
     | '\\' -> ( match add_escape out src scanner i with Ok next -> scan next | Error fault -> Error fault)
@@ -235,7 +235,7 @@ let scan_string (src : string) (scanner : scan) (quote : char) : (scan, fault) r
    after it: a blank or a comment skipped, or one token. *)
 let scan_one (src : string) (scanner : scan) : (scan, fault) result =
   let at = scanner.at in
-  match (char_at src at, char_at src (at + 1)) with
+  match (byte_at src at, byte_at src (at + 1)) with
   | '\n', _ -> Ok { scanner with at = at + 1; line = scanner.line + 1; line_start = at + 1; before = New_line }
   | (' ' | '\t' | '\r'), _ -> Ok { scanner with at = at + 1 }
   | '/', '/' -> Ok { scanner with at = line_end src at }
@@ -256,7 +256,7 @@ let tokens_of (text : string) : (token list, fault) result =
       Ok (List.rev ({ kind = End; position = end_position; before = New_line; opens = end_position } :: s.tokens))
     else match scan_one text s with Ok next -> scan next | Error fault -> Error fault
   in
-  (* A source of whole UTF-8 characters, with no NUL (char_at's end): so
+  (* A source of whole UTF-8 characters, with no NUL (byte_at's end): so
      every text cut from it, or built by add_escape, is whole characters. *)
   if String.contains text '\000' then Error { why = "a NUL byte in the source"; position = { line = 1; column = 1 } }
   else if not (String.is_valid_utf_8 text) then Error { why = "a source that is not UTF-8"; position = { line = 1; column = 1 } }
