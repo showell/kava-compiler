@@ -1,0 +1,192 @@
+kava-tokens 1
+token	Name	const	4	1	NewLine	4	1
+token	Name	STEP	4	7	SameLine	4	7
+token	Punct	=	4	17	SameLine	4	17
+token	Number	4030000000000000	Integer	4	19	SameLine	4	19
+token	Punct	;	4	21	SameLine	4	21
+token	Name	const	5	1	NewLine	5	1
+token	Name	TWICE	5	7	SameLine	5	7
+token	Punct	=	5	18	SameLine	5	18
+token	Name	STEP	5	20	SameLine	5	20
+token	Punct	*	5	25	SameLine	5	25
+token	Number	4000000000000000	Integer	5	27	SameLine	5	27
+token	Punct	;	5	28	SameLine	5	28
+token	Name	function	8	1	NewLine	8	1
+token	Name	gap	8	10	SameLine	8	10
+token	Punct	(	8	13	SameLine	8	13
+token	Name	a	8	14	SameLine	8	14
+token	Punct	,	8	20	SameLine	8	20
+token	Name	b	8	22	SameLine	8	22
+token	Punct	)	8	28	SameLine	8	28
+token	Punct	{	8	71	SameLine	8	71
+token	Name	return	9	3	NewLine	9	3
+token	Name	b	9	10	SameLine	9	10
+token	Punct	-	9	12	SameLine	9	12
+token	Name	a	9	14	SameLine	9	14
+token	Punct	;	9	15	SameLine	9	15
+token	Punct	}	10	1	NewLine	10	1
+token	Name	function	13	1	NewLine	13	1
+token	Name	first_clipped	13	10	SameLine	13	10
+token	Punct	(	13	23	SameLine	13	23
+token	Name	xs	13	24	SameLine	13	24
+token	Punct	)	13	33	SameLine	13	33
+token	Punct	{	13	60	SameLine	13	60
+token	Name	if	14	3	NewLine	14	3
+token	Punct	(	14	6	SameLine	14	6
+token	Name	xs	14	7	SameLine	14	7
+token	Punct	.	14	9	SameLine	14	9
+token	Name	length	14	10	SameLine	14	10
+token	Punct	===	14	17	SameLine	14	17
+token	Number	0000000000000000	Integer	14	21	SameLine	14	21
+token	Punct	)	14	22	SameLine	14	22
+token	Name	return	14	24	SameLine	14	24
+token	Number	0000000000000000	Integer	14	31	SameLine	14	31
+token	Punct	;	14	32	SameLine	14	32
+token	Name	let	15	3	NewLine	15	3
+token	Name	x0	15	7	SameLine	15	7
+token	Punct	=	15	15	SameLine	15	15
+token	Name	xs	15	17	SameLine	15	17
+token	Punct	[	15	19	SameLine	15	19
+token	Number	0000000000000000	Integer	15	20	SameLine	15	20
+token	Punct	]	15	21	SameLine	15	21
+token	Punct	;	15	22	SameLine	15	22
+token	Name	if	16	3	NewLine	16	3
+token	Punct	(	16	6	SameLine	16	6
+token	Name	x0	16	7	SameLine	16	7
+token	Punct	<	16	10	SameLine	16	10
+token	Number	0000000000000000	Integer	16	12	SameLine	16	12
+token	Punct	)	16	13	SameLine	16	13
+token	Name	x0	16	15	SameLine	16	15
+token	Punct	=	16	18	SameLine	16	18
+token	Number	0000000000000000	Integer	16	20	SameLine	16	20
+token	Punct	;	16	21	SameLine	16	21
+token	Name	return	17	3	NewLine	17	3
+token	Name	x0	17	10	SameLine	17	10
+token	Punct	;	17	12	SameLine	17	12
+token	Punct	}	18	1	NewLine	18	1
+token	Name	function	21	1	NewLine	21	1
+token	Name	positive	21	10	SameLine	21	10
+token	Punct	(	21	18	SameLine	21	18
+token	Name	n	21	19	SameLine	21	19
+token	Punct	)	21	25	SameLine	21	25
+token	Punct	{	21	61	SameLine	21	61
+token	Name	return	22	3	NewLine	22	3
+token	Name	n	22	10	SameLine	22	10
+token	Punct	;	22	11	SameLine	22	11
+token	Punct	}	23	1	NewLine	23	1
+token	Name	function	26	1	NewLine	26	1
+token	Name	steps	26	10	SameLine	26	10
+token	Punct	(	26	15	SameLine	26	15
+token	Punct	)	26	16	SameLine	26	16
+token	Punct	{	26	23	SameLine	26	23
+token	Name	return	27	3	NewLine	27	3
+token	Name	positive	27	10	SameLine	27	10
+token	Punct	(	27	18	SameLine	27	18
+token	Name	STEP	27	19	SameLine	27	19
+token	Punct	)	27	23	SameLine	27	23
+token	Punct	+	27	25	SameLine	27	25
+token	Name	positive	27	27	SameLine	27	27
+token	Punct	(	27	35	SameLine	27	35
+token	Name	TWICE	27	36	SameLine	27	36
+token	Punct	)	27	41	SameLine	27	41
+token	Punct	;	27	42	SameLine	27	42
+token	Punct	}	28	1	NewLine	28	1
+token	Name	function	30	1	NewLine	30	1
+token	Name	byte	30	10	SameLine	30	10
+token	Punct	(	30	14	SameLine	30	14
+token	Name	b	30	15	SameLine	30	15
+token	Punct	)	30	21	SameLine	30	21
+token	Punct	{	30	56	SameLine	30	56
+token	Name	return	31	3	NewLine	31	3
+token	Name	b	31	10	SameLine	31	10
+token	Punct	;	31	11	SameLine	31	11
+token	Punct	}	32	1	NewLine	32	1
+token	Name	function	36	1	NewLine	36	1
+token	Name	low_bytes	36	10	SameLine	36	10
+token	Punct	(	36	19	SameLine	36	19
+token	Name	ds	36	20	SameLine	36	20
+token	Punct	)	36	29	SameLine	36	29
+token	Punct	{	36	36	SameLine	36	36
+token	Name	let	37	3	NewLine	37	3
+token	Name	total	37	7	SameLine	37	7
+token	Punct	=	37	18	SameLine	37	18
+token	Number	0000000000000000	Integer	37	20	SameLine	37	20
+token	Punct	;	37	21	SameLine	37	21
+token	Name	for	38	3	NewLine	38	3
+token	Punct	(	38	7	SameLine	38	7
+token	Name	const	38	8	SameLine	38	8
+token	Name	d	38	14	SameLine	38	14
+token	Name	of	38	16	SameLine	38	16
+token	Name	ds	38	19	SameLine	38	19
+token	Punct	)	38	21	SameLine	38	21
+token	Name	total	38	23	SameLine	38	23
+token	Punct	+=	38	29	SameLine	38	29
+token	Name	byte	38	32	SameLine	38	32
+token	Punct	(	38	36	SameLine	38	36
+token	Name	d	38	37	SameLine	38	37
+token	Punct	&	38	39	SameLine	38	39
+token	Number	406fe00000000000	Integer	38	41	SameLine	38	41
+token	Punct	)	38	44	SameLine	38	44
+token	Punct	+	38	46	SameLine	38	46
+token	Name	byte	38	48	SameLine	38	48
+token	Punct	(	38	52	SameLine	38	52
+token	Name	divTrunc	38	53	SameLine	38	53
+token	Punct	(	38	61	SameLine	38	61
+token	Name	d	38	62	SameLine	38	62
+token	Punct	&	38	64	SameLine	38	64
+token	Number	408ff80000000000	Integer	38	66	SameLine	38	66
+token	Punct	,	38	70	SameLine	38	70
+token	Number	4010000000000000	Integer	38	72	SameLine	38	72
+token	Punct	)	38	73	SameLine	38	73
+token	Punct	)	38	74	SameLine	38	74
+token	Punct	;	38	75	SameLine	38	75
+token	Name	return	39	3	NewLine	39	3
+token	Name	total	39	10	SameLine	39	10
+token	Punct	;	39	15	SameLine	39	15
+token	Punct	}	40	1	NewLine	40	1
+token	Name	console	42	1	NewLine	42	1
+token	Punct	.	42	8	SameLine	42	8
+token	Name	log	42	9	SameLine	42	9
+token	Punct	(	42	12	SameLine	42	12
+token	Name	gap	42	13	SameLine	42	13
+token	Punct	(	42	16	SameLine	42	16
+token	Number	4008000000000000	Integer	42	17	SameLine	42	17
+token	Punct	,	42	18	SameLine	42	18
+token	Number	401c000000000000	Integer	42	20	SameLine	42	20
+token	Punct	)	42	21	SameLine	42	21
+token	Punct	,	42	22	SameLine	42	22
+token	Name	first_clipped	42	24	SameLine	42	24
+token	Punct	(	42	37	SameLine	42	37
+token	Punct	[	42	38	SameLine	42	38
+token	Punct	-	42	39	SameLine	42	39
+token	Number	4014000000000000	Integer	42	40	SameLine	42	40
+token	Punct	,	42	41	SameLine	42	41
+token	Number	4000000000000000	Integer	42	43	SameLine	42	43
+token	Punct	]	42	44	SameLine	42	44
+token	Punct	)	42	45	SameLine	42	45
+token	Punct	,	42	46	SameLine	42	46
+token	Name	first_clipped	42	48	SameLine	42	48
+token	Punct	(	42	61	SameLine	42	61
+token	Punct	[	42	62	SameLine	42	62
+token	Number	4022000000000000	Integer	42	63	SameLine	42	63
+token	Punct	]	42	64	SameLine	42	64
+token	Punct	)	42	65	SameLine	42	65
+token	Punct	,	42	66	SameLine	42	66
+token	Name	steps	42	68	SameLine	42	68
+token	Punct	(	42	73	SameLine	42	73
+token	Punct	)	42	74	SameLine	42	74
+token	Punct	,	42	75	SameLine	42	75
+token	Name	low_bytes	42	77	SameLine	42	77
+token	Punct	(	42	86	SameLine	42	86
+token	Punct	[	42	87	SameLine	42	87
+token	Number	4070000000000000	Integer	42	88	SameLine	42	88
+token	Punct	+	42	92	SameLine	42	92
+token	Number	401c000000000000	Integer	42	94	SameLine	42	94
+token	Punct	,	42	95	SameLine	42	95
+token	Punct	-	42	97	SameLine	42	97
+token	Number	3ff0000000000000	Integer	42	98	SameLine	42	98
+token	Punct	]	42	99	SameLine	42	99
+token	Punct	)	42	100	SameLine	42	100
+token	Punct	)	42	101	SameLine	42	101
+token	Punct	;	42	102	SameLine	42	102
+token	End	43	1	NewLine	43	1

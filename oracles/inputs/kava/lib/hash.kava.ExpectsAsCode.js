@@ -1,0 +1,31 @@
+// kava/lib/hash.kava: the seeded hash, a scene's source of repeatable
+// randomness: Math.imul written out, lowbias32's mixing constants and the
+// golden-ratio seed step.
+
+// Math.imul, written out: an i32 `*` traps past its range, so the 16-bit
+// halves are multiplied in numbers (each product and sum exact below 2^53)
+// and wrapped by `wrapI32`.
+function imul(a     , b     )      {
+	const au         = toNumber(a >>> 0);
+	const bu         = toNumber(b >>> 0);
+	const ahi         = Math.floor(au / 65536);
+	const alo         = au - ahi * 65536;
+	const bhi         = Math.floor(bu / 65536);
+	const blo         = bu - bhi * 65536;
+	return wrapI32((ahi * blo + alo * bhi) * 65536 + alo * blo);
+}
+
+const MIX_FIRST      = 0x7feb352d;
+const MIX_SECOND      = wrapI32(0x846ca68b);
+const SEED_GOLDEN      = wrapI32(0x9e3779b1);
+
+// A 32-bit integer hash (lowbias32), the seeded PRNG: [0, 1).
+function mix32(x     )         {
+	let h      = x;
+	h = h ^ toI32(h >>> 16);
+	h = imul(h, MIX_FIRST);
+	h = h ^ toI32(h >>> 15);
+	h = imul(h, MIX_SECOND);
+	h = h ^ toI32(h >>> 16);
+	return toNumber(h >>> 0) / 4294967296;
+}

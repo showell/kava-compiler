@@ -1,0 +1,55 @@
+kava-tokens 1
+token	Name	class	4	1	NewLine	4	1
+token	Name	A	4	7	SameLine	4	7
+token	Punct	{	4	9	SameLine	4	9
+token	Name	get	5	3	NewLine	5	3
+token	Punct	(	5	6	SameLine	5	6
+token	Punct	)	5	7	SameLine	5	7
+token	Punct	{	5	14	SameLine	5	14
+token	Name	return	6	5	NewLine	6	5
+token	Number	3ff0000000000000	Integer	6	12	SameLine	6	12
+token	Punct	;	6	13	SameLine	6	13
+token	Punct	}	7	3	NewLine	7	3
+token	Punct	}	8	1	NewLine	8	1
+token	Name	class	9	1	NewLine	9	1
+token	Name	B	9	7	SameLine	9	7
+token	Name	extends	9	9	SameLine	9	9
+token	Name	A	9	17	SameLine	9	17
+token	Punct	{	9	19	SameLine	9	19
+token	Name	get	10	3	NewLine	10	3
+token	Punct	(	10	6	SameLine	10	6
+token	Punct	)	10	7	SameLine	10	7
+token	Punct	{	10	17	SameLine	10	17
+token	Name	return	11	5	NewLine	11	5
+token	Number	4004000000000000	Decimal	11	12	SameLine	11	12
+token	Punct	;	11	15	SameLine	11	15
+token	Punct	}	12	3	NewLine	12	3
+token	Punct	}	13	1	NewLine	13	1
+token	Name	function	14	1	NewLine	14	1
+token	Name	f	14	10	SameLine	14	10
+token	Punct	(	14	11	SameLine	14	11
+token	Name	a	14	12	SameLine	14	12
+token	Punct	)	14	16	SameLine	14	16
+token	Punct	{	14	23	SameLine	14	23
+token	Name	return	15	3	NewLine	15	3
+token	Name	a	15	10	SameLine	15	10
+token	Punct	.	15	11	SameLine	15	11
+token	Name	get	15	12	SameLine	15	12
+token	Punct	(	15	15	SameLine	15	15
+token	Punct	)	15	16	SameLine	15	16
+token	Punct	;	15	17	SameLine	15	17
+token	Punct	}	16	1	NewLine	16	1
+token	Name	console	17	1	NewLine	17	1
+token	Punct	.	17	8	SameLine	17	8
+token	Name	log	17	9	SameLine	17	9
+token	Punct	(	17	12	SameLine	17	12
+token	Name	f	17	13	SameLine	17	13
+token	Punct	(	17	14	SameLine	17	14
+token	Name	new	17	15	SameLine	17	15
+token	Name	B	17	19	SameLine	17	19
+token	Punct	(	17	20	SameLine	17	20
+token	Punct	)	17	21	SameLine	17	21
+token	Punct	)	17	22	SameLine	17	22
+token	Punct	)	17	23	SameLine	17	23
+token	Punct	;	17	24	SameLine	17	24
+token	End	18	1	NewLine	18	1

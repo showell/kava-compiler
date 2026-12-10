@@ -1,0 +1,585 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	FunctionDeclaration
+n	2	1	FunctionDefinition
+a	3	name	digest_demo
+n	3	binding	Plain
+a	3	names	polys
+a	3	names	coords
+a	3	names	points
+a	3	names	colours
+a	3	names	order
+a	3	names	at
+n	3	statements	Declare
+a	5	1	Const
+n	5	2	Declarator
+n	6	pattern	Leaf
+n	7	1	ToName
+a	8	1	polys
+a	8	2	Local	0	0
+a	8	3	9	8
+n	6	init	Initialized
+n	9	1	Call
+n	10	1	Name
+a	11	1	font_demo
+a	11	2	Undeclared
+a	11	3	9	31
+a	10	3	9	40
+a	6	at	9	8
+n	3	statements	Declare
+a	12	1	Let
+n	12	2	Declarator
+n	13	pattern	Leaf
+n	14	1	ToName
+a	15	1	coords
+a	15	2	Local	0	1
+a	15	3	10	6
+n	13	init	Initialized
+n	16	1	Number
+a	17	1	0000000000000000
+a	17	2	Integer
+a	13	at	10	6
+n	3	statements	Declare
+a	18	1	Let
+n	18	2	Declarator
+n	19	pattern	Leaf
+n	20	1	ToName
+a	21	1	points
+a	21	2	Local	0	2
+a	21	3	11	6
+n	19	init	Initialized
+n	22	1	Number
+a	23	1	0000000000000000
+a	23	2	Integer
+a	19	at	11	6
+n	3	statements	Declare
+a	24	1	Let
+n	24	2	Declarator
+n	25	pattern	Leaf
+n	26	1	ToName
+a	27	1	colours
+a	27	2	Local	0	3
+a	27	3	12	6
+n	25	init	Initialized
+n	28	1	Number
+a	29	1	0000000000000000
+a	29	2	Integer
+a	25	at	12	6
+n	3	statements	Declare
+a	30	1	Let
+n	30	2	Declarator
+n	31	pattern	Leaf
+n	32	1	ToName
+a	33	1	order
+a	33	2	Local	0	4
+a	33	3	13	6
+n	31	init	Initialized
+n	34	1	Number
+a	35	1	0000000000000000
+a	35	2	Integer
+a	31	at	13	6
+n	3	statements	Declare
+a	36	1	Let
+n	36	2	Declarator
+n	37	pattern	Leaf
+n	38	1	ToName
+a	39	1	at
+a	39	2	Local	0	5
+a	39	3	14	6
+n	37	init	Initialized
+n	40	1	Number
+a	41	1	0000000000000000
+a	41	2	Integer
+a	37	at	14	6
+n	3	statements	ForOf
+n	42	1	ForOfLoop
+a	43	binding	Const
+n	43	pattern	Leaf
+n	44	1	ToName
+a	45	1	p
+a	45	2	Local	0	0
+a	45	3	15	13
+a	43	names	p
+n	43	iterable	Name
+a	46	1	polys
+a	46	2	Local	0	0
+a	46	3	15	18
+n	43	body	BlockStatement
+n	47	1	Block
+n	48	statements	ForOf
+n	49	1	ForOfLoop
+a	50	binding	Const
+n	50	pattern	Leaf
+n	51	1	ToName
+a	52	1	v
+a	52	2	Local	0	0
+a	52	3	16	14
+a	50	names	v
+n	50	iterable	Member
+n	53	1	Name
+a	54	1	p
+a	54	2	Local	0	0
+a	54	3	16	19
+a	53	2	pts
+a	53	3	16	20
+n	50	body	BlockStatement
+n	55	1	Block
+n	56	statements	Expression
+n	57	1	Assign
+n	58	1	ToName
+a	59	1	coords
+a	59	2	Local	2	1
+a	59	3	17	4
+a	58	2	Combine	Add
+n	58	3	Name
+a	60	1	v
+a	60	2	Local	0	0
+a	60	3	17	14
+a	58	4	17	4
+n	56	statements	Expression
+n	61	1	Assign
+n	62	1	ToName
+a	63	1	points
+a	63	2	Local	2	2
+a	63	3	18	4
+a	62	2	Combine	Add
+n	62	3	Number
+a	64	1	3ff0000000000000
+a	64	2	Integer
+a	62	4	18	4
+n	56	scoping	Unscoped
+a	56	capture	CapturesNothing
+a	50	capture	CapturesNothing
+a	50	at	16	14
+n	48	statements	Expression
+n	66	1	Assign
+n	67	1	ToName
+a	68	1	colours
+a	68	2	Local	1	3
+a	68	3	20	3
+a	67	2	Combine	Add
+n	67	3	Binary
+a	69	1	Add
+n	69	2	Binary
+a	70	1	Add
+n	70	2	Binary
+a	71	1	Add
+n	71	2	Binary
+a	72	1	Add
+n	72	2	Member
+n	73	1	Name
+a	74	1	p
+a	74	2	Local	0	0
+a	74	3	20	14
+a	73	2	r
+a	73	3	20	15
+n	72	3	Binary
+a	75	1	Multiply
+n	75	2	Number
+a	76	1	4008000000000000
+a	76	2	Integer
+n	75	3	Member
+n	77	1	Name
+a	78	1	p
+a	78	2	Local	0	0
+a	78	3	20	24
+a	77	2	g
+a	77	3	20	25
+a	75	4	20	22
+a	72	4	20	18
+n	71	3	Binary
+a	79	1	Multiply
+n	79	2	Number
+a	80	1	401c000000000000
+a	80	2	Integer
+n	79	3	Member
+n	81	1	Name
+a	82	1	p
+a	82	2	Local	0	0
+a	82	3	20	34
+a	81	2	b
+a	81	3	20	35
+a	79	4	20	32
+a	71	4	20	28
+n	70	3	Binary
+a	83	1	Multiply
+n	83	2	Number
+a	84	1	4026000000000000
+a	84	2	Integer
+n	83	3	Member
+n	85	1	Name
+a	86	1	p
+a	86	2	Local	0	0
+a	86	3	20	45
+a	85	2	a
+a	85	3	20	46
+a	83	4	20	43
+a	70	4	20	38
+n	69	3	Binary
+a	87	1	Multiply
+n	87	2	Number
+a	88	1	402a000000000000
+a	88	2	Integer
+n	87	3	Call
+n	89	1	Name
+a	90	1	toNumber
+a	90	2	Undeclared
+a	90	3	20	56
+n	89	2	Single
+n	91	1	Member
+n	92	1	Name
+a	93	1	p
+a	93	2	Local	0	0
+a	93	3	20	65
+a	92	2	add
+a	92	3	20	66
+a	89	3	20	64
+a	87	4	20	54
+a	69	4	20	49
+a	67	4	20	3
+n	48	statements	Expression
+n	94	1	Update
+n	95	1	ToName
+a	96	1	at
+a	96	2	Local	1	5
+a	96	3	21	3
+a	95	2	Increment
+a	95	3	Postfix
+a	95	4	21	3
+n	48	statements	Expression
+n	97	1	Assign
+n	98	1	ToName
+a	99	1	order
+a	99	2	Local	1	4
+a	99	3	22	3
+a	98	2	Combine	Add
+n	98	3	Binary
+a	100	1	Multiply
+n	100	2	Name
+a	101	1	at
+a	101	2	Local	1	5
+a	101	3	22	12
+n	100	3	Binary
+a	102	1	Add
+n	102	2	Call
+n	103	1	Name
+a	104	1	toNumber
+a	104	2	Undeclared
+a	104	3	22	18
+n	103	2	Single
+n	105	1	Member
+n	106	1	Name
+a	107	1	p
+a	107	2	Local	0	0
+a	107	3	22	27
+a	106	2	layer
+a	106	3	22	28
+a	103	3	22	26
+n	102	3	Member
+n	108	1	Name
+a	109	1	p
+a	109	2	Local	0	0
+a	109	3	22	38
+a	108	2	depth
+a	108	3	22	39
+a	102	4	22	36
+a	100	4	22	15
+a	98	4	22	3
+n	48	scoping	Unscoped
+a	48	capture	CapturesNothing
+a	43	capture	CapturesNothing
+a	43	at	15	13
+n	3	statements	Expression
+n	111	1	Call
+n	112	1	Member
+n	113	1	Name
+a	114	1	console
+a	114	2	Global	0
+a	114	3	24	2
+a	113	2	log
+a	113	3	24	9
+n	112	2	Single
+n	115	1	Binary
+a	116	1	Add
+n	116	2	Binary
+a	117	1	Add
+n	117	2	Binary
+a	118	1	Add
+n	118	2	Binary
+a	119	1	Add
+n	119	2	Binary
+a	120	1	Add
+n	120	2	Binary
+a	121	1	Add
+n	121	2	Binary
+a	122	1	Add
+n	122	2	Binary
+a	123	1	Add
+n	123	2	Binary
+a	124	1	Add
+n	124	2	Binary
+a	125	1	Add
+n	125	2	Binary
+a	126	1	Add
+n	126	2	Text
+a	127	1	polygons=
+n	126	3	Member
+n	128	1	Name
+a	129	1	polys
+a	129	2	Local	0	0
+a	129	3	24	28
+a	128	2	length
+a	128	3	24	33
+a	126	4	24	26
+n	125	3	Text
+a	130	1	 points=
+a	125	4	24	41
+n	124	3	Binary
+a	131	1	Divide
+n	131	2	Name
+a	132	1	points
+a	132	2	Local	0	2
+a	132	3	24	56
+n	131	3	Number
+a	133	1	4000000000000000
+a	133	2	Integer
+a	131	4	24	63
+a	124	4	24	54
+n	123	3	Text
+a	134	1	 coords=
+a	123	4	24	67
+n	122	3	Call
+n	135	1	Member
+n	136	1	Name
+a	137	1	Math
+a	137	2	Global	1
+a	137	3	24	82
+a	136	2	round
+a	136	3	24	86
+n	135	2	Single
+n	138	1	Binary
+a	139	1	Multiply
+n	139	2	Name
+a	140	1	coords
+a	140	2	Local	0	1
+a	140	3	24	93
+n	139	3	Number
+a	141	1	408f400000000000
+a	141	2	Integer
+a	139	4	24	100
+a	135	3	24	92
+a	122	4	24	80
+n	121	3	Text
+a	142	1	 colours=
+a	121	4	24	108
+n	120	3	Call
+n	143	1	Member
+n	144	1	Name
+a	145	1	Math
+a	145	2	Global	1
+a	145	3	24	124
+a	144	2	round
+a	144	3	24	128
+n	143	2	Single
+n	146	1	Binary
+a	147	1	Multiply
+n	147	2	Name
+a	148	1	colours
+a	148	2	Local	0	3
+a	148	3	24	135
+n	147	3	Number
+a	149	1	408f400000000000
+a	149	2	Integer
+a	147	4	24	143
+a	143	3	24	134
+a	120	4	24	122
+n	119	3	Text
+a	150	1	 order=
+a	119	4	24	151
+n	118	3	Call
+n	151	1	Member
+n	152	1	Name
+a	153	1	Math
+a	153	2	Global	1
+a	153	3	24	165
+a	152	2	round
+a	152	3	24	169
+n	151	2	Single
+n	154	1	Name
+a	155	1	order
+a	155	2	Local	0	4
+a	155	3	24	176
+a	151	3	24	175
+a	118	4	24	163
+n	117	3	Text
+a	156	1	 faults=
+a	117	4	24	183
+n	116	3	Call
+n	157	1	Name
+a	158	1	font_faults
+a	158	2	Undeclared
+a	158	3	24	198
+a	157	3	24	209
+a	116	4	24	196
+a	112	3	24	13
+n	3	statements	Expression
+n	159	1	Call
+n	160	1	Member
+n	161	1	Name
+a	162	1	console
+a	162	2	Global	0
+a	162	3	25	2
+a	161	2	log
+a	161	3	25	9
+n	160	2	Single
+n	163	1	Binary
+a	164	1	Add
+n	164	2	Binary
+a	165	1	Add
+n	165	2	Binary
+a	166	1	Add
+n	166	2	Binary
+a	167	1	Add
+n	167	2	Binary
+a	168	1	Add
+n	168	2	Text
+a	169	1	width ROC=
+n	168	3	Call
+n	170	1	Member
+n	171	1	Name
+a	172	1	Math
+a	172	2	Global	1
+a	172	3	25	29
+a	171	2	round
+a	171	3	25	33
+n	170	2	Single
+n	173	1	Binary
+a	174	1	Multiply
+n	174	2	Call
+n	175	1	Name
+a	176	1	font_width
+a	176	2	Undeclared
+a	176	3	25	40
+n	175	2	Single
+n	177	1	Text
+a	178	1	ROC
+n	175	2	Single
+n	179	1	Number
+a	180	1	4026000000000000
+a	180	2	Integer
+n	175	2	Single
+n	181	1	Number
+a	182	1	3fac28f5c28f5c29
+a	182	2	Decimal
+a	175	3	25	50
+n	174	3	Number
+a	183	1	408f400000000000
+a	183	2	Integer
+a	174	4	25	69
+a	170	3	25	39
+a	168	4	25	27
+n	167	3	Text
+a	184	1	 91:23=
+a	167	4	25	77
+n	166	3	Call
+n	185	1	Member
+n	186	1	Name
+a	187	1	Math
+a	187	2	Global	1
+a	187	3	25	91
+a	186	2	round
+a	186	3	25	95
+n	185	2	Single
+n	188	1	Binary
+a	189	1	Multiply
+n	189	2	Call
+n	190	1	Name
+a	191	1	font_width
+a	191	2	Undeclared
+a	191	3	25	102
+n	190	2	Single
+n	192	1	Text
+a	193	1	91:23
+n	190	2	Single
+n	194	1	Number
+a	195	1	4026000000000000
+a	195	2	Integer
+n	190	2	Single
+n	196	1	Number
+a	197	1	3fac28f5c28f5c29
+a	197	2	Decimal
+a	190	3	25	112
+n	189	3	Number
+a	198	1	408f400000000000
+a	198	2	Integer
+a	189	4	25	133
+a	185	3	25	101
+a	166	4	25	89
+n	165	3	Text
+a	199	1	 GOAL=
+a	165	4	25	141
+n	164	3	Call
+n	200	1	Member
+n	201	1	Name
+a	202	1	Math
+a	202	2	Global	1
+a	202	3	25	154
+a	201	2	round
+a	201	3	25	158
+n	200	2	Single
+n	203	1	Binary
+a	204	1	Multiply
+n	204	2	Call
+n	205	1	Name
+a	206	1	font_width
+a	206	2	Undeclared
+a	206	3	25	165
+n	205	2	Single
+n	207	1	Text
+a	208	1	GOALLLLLL!
+n	205	2	Single
+n	209	1	Number
+a	210	1	404e000000000000
+a	210	2	Integer
+n	205	2	Single
+n	211	1	Number
+a	212	1	3f9eb851eb851eb8
+a	212	2	Decimal
+a	205	3	25	175
+n	204	3	Number
+a	213	1	408f400000000000
+a	213	2	Integer
+a	204	4	25	200
+a	200	3	25	164
+a	164	4	25	152
+a	160	3	25	13
+a	3	capture	CapturesNothing
+a	3	form	Ordinary
+a	3	at	8	1
+a	2	2	Local	0	0
+n	1	statements	FunctionDeclaration
+n	214	1	FunctionDefinition
+a	215	name	main
+n	215	binding	Plain
+n	215	statements	Expression
+n	217	1	Call
+n	218	1	Name
+a	219	1	digest_demo
+a	219	2	Local	1	0
+a	219	3	29	2
+a	218	3	29	13
+a	215	capture	CapturesNothing
+a	215	form	Ordinary
+a	215	at	28	1
+a	214	2	Local	0	1
+n	1	statements	Expression
+n	220	1	Call
+n	221	1	Name
+a	222	1	main
+a	222	2	Local	0	1
+a	222	3	32	1
+a	221	3	32	5
+n	1	scoping	Scoped
+a	223	1	digest_demo
+a	223	1	main
+a	1	capture	Captures

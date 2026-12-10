@@ -1,0 +1,24 @@
+# The oracles
+
+What roc-js-interpreter's `kava` binary prints for the parser's corpus,
+which the OCaml port is held to byte for byte. Written by
+`scripts/refresh_oracles.shale`; never edited by hand.
+
+- `inputs/` mirrors roc-js-interpreter's folders. Each input is a file
+  whose name ends in `.js`, and beside it are its three oracles,
+  `<input>.tokens`, `<input>.tree-unresolved` and `<input>.tree`: kava's
+  mode of that name on the input's text (formats `kava-tokens 1` and
+  `kava-tree 1`, in the headers of roc-js-interpreter's
+  `js/roc/TokenLines.roc` and `js/roc/AstLines.roc`).
+- A `.js` input is the test file itself, copied.
+- A `.kava` program gives the texts its parser reads (kava's `blanked`
+  mode, format `kava-blanked 1`): `<program>.kava.ExpectsAsCode.js`, and
+  `<program>.kava.ExpectsCut.js` when that text differs. A program with
+  one text (no `expect` in it) is listed in `MANIFEST` as `one-text`.
+- `MANIFEST` names the roc-js-interpreter commit and the kava build (its
+  build-cache key) that wrote them, the modules they depend on
+  (`watched`, which gates.shale's freshness line reads), the source
+  folders, the counts, and each `.kava` program the reader refuses with
+  its refusal (not an input, since it never reaches the parser).
+- `DECLARED` lists the token kinds, node kinds and tags the printers can
+  print, read from their source, for `scripts/oracle_coverage.shale`.

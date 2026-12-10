@@ -1,0 +1,281 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	FunctionDeclaration
+n	2	1	FunctionDefinition
+a	3	name	quarters
+a	3	parameters	places
+a	3	parameters	program
+n	3	binding	Plain
+a	3	names	places
+a	3	names	program
+a	3	names	run
+n	3	statements	Declare
+a	5	1	Let
+n	5	2	Declarator
+n	6	pattern	Leaf
+n	7	1	ToName
+a	8	1	run
+a	8	2	Unresolved
+a	8	3	7	7
+n	6	init	Initialized
+n	9	1	Number
+a	10	1	0000000000000000
+a	10	2	Integer
+a	6	at	7	7
+n	3	statements	ForOf
+n	11	1	ForOfLoop
+a	12	binding	Const
+n	12	pattern	Leaf
+n	13	1	ToName
+a	14	1	place
+a	14	2	Unresolved
+a	14	3	8	14
+a	12	names	place
+n	12	iterable	Name
+a	15	1	places
+a	15	2	Unresolved
+a	15	3	8	23
+n	12	body	Expression
+n	16	1	Assign
+n	17	1	ToName
+a	18	1	run
+a	18	2	Unresolved
+a	18	3	8	31
+a	17	2	Set
+n	17	3	Binary
+a	19	1	Add
+n	19	2	Binary
+a	20	1	Multiply
+n	20	2	Name
+a	21	1	run
+a	21	2	Unresolved
+a	21	3	8	37
+n	20	3	Number
+a	22	1	4010000000000000
+a	22	2	Integer
+a	20	4	8	41
+n	19	3	Binary
+a	23	1	Remainder
+n	23	2	Call
+n	24	1	Name
+a	25	1	divTrunc
+a	25	2	Unresolved
+a	25	3	8	47
+n	24	2	Single
+n	26	1	Name
+a	27	1	program
+a	27	2	Unresolved
+a	27	3	8	56
+n	24	2	Single
+n	28	1	Name
+a	29	1	place
+a	29	2	Unresolved
+a	29	3	8	65
+a	24	3	8	55
+n	23	3	Number
+a	30	1	4010000000000000
+a	30	2	Integer
+a	23	4	8	72
+a	19	4	8	45
+a	17	4	8	31
+a	12	capture	CapturesNothing
+a	12	at	8	14
+n	3	statements	Return
+n	31	1	Name
+a	32	1	run
+a	32	2	Unresolved
+a	32	3	9	10
+a	3	capture	CapturesNothing
+a	3	form	Ordinary
+a	3	at	6	1
+a	2	2	Unresolved
+n	1	statements	FunctionDeclaration
+n	33	1	FunctionDefinition
+a	34	name	main
+n	34	binding	Plain
+a	34	names	places
+a	34	names	total
+n	34	statements	Declare
+a	36	1	Const
+n	36	2	Declarator
+n	37	pattern	Leaf
+n	38	1	ToName
+a	39	1	places
+a	39	2	Unresolved
+a	39	3	12	9
+n	37	init	Initialized
+n	40	1	ArrayLit
+n	41	1	Single
+n	42	1	Number
+a	43	1	4090000000000000
+a	43	2	Integer
+n	41	1	Single
+n	44	1	Number
+a	45	1	4070000000000000
+a	45	2	Integer
+n	41	1	Single
+n	46	1	Number
+a	47	1	4050000000000000
+a	47	2	Integer
+n	41	1	Single
+n	48	1	Number
+a	49	1	4030000000000000
+a	49	2	Integer
+n	41	1	Single
+n	50	1	Number
+a	51	1	4010000000000000
+a	51	2	Integer
+n	41	1	Single
+n	52	1	Number
+a	53	1	3ff0000000000000
+a	53	2	Integer
+a	41	2	12	25
+a	37	at	12	9
+n	34	statements	Declare
+a	54	1	Let
+n	54	2	Declarator
+n	55	pattern	Leaf
+n	56	1	ToName
+a	57	1	total
+a	57	2	Unresolved
+a	57	3	13	7
+n	55	init	Initialized
+n	58	1	Number
+a	59	1	0000000000000000
+a	59	2	Integer
+a	55	at	13	7
+n	34	statements	For
+n	60	1	ForLoop
+a	61	names	p
+n	61	init	Declare
+a	62	1	Let
+n	62	2	Declarator
+n	63	pattern	Leaf
+n	64	1	ToName
+a	65	1	p
+a	65	2	Unresolved
+a	65	3	14	12
+n	63	init	Initialized
+n	66	1	Number
+a	67	1	0000000000000000
+a	67	2	Integer
+a	63	at	14	12
+n	61	test	Tested
+n	68	1	Binary
+a	69	1	Less
+n	69	2	Name
+a	70	1	p
+a	70	2	Unresolved
+a	70	3	14	24
+n	69	3	Number
+a	71	1	40b0000000000000
+a	71	2	Integer
+a	69	4	14	26
+n	61	update	Updated
+n	72	1	Assign
+n	73	1	ToName
+a	74	1	p
+a	74	2	Unresolved
+a	74	3	14	34
+a	73	2	Set
+n	73	3	Binary
+a	75	1	Add
+n	75	2	Name
+a	76	1	p
+a	76	2	Unresolved
+a	76	3	14	38
+n	75	3	Number
+a	77	1	401c000000000000
+a	77	2	Integer
+a	75	4	14	40
+a	73	4	14	34
+n	61	body	Expression
+n	78	1	Assign
+n	79	1	ToName
+a	80	1	total
+a	80	2	Unresolved
+a	80	3	14	45
+a	79	2	Set
+n	79	3	Binary
+a	81	1	Add
+n	81	2	Name
+a	82	1	total
+a	82	2	Unresolved
+a	82	3	14	53
+n	81	3	Call
+n	83	1	Name
+a	84	1	quarters
+a	84	2	Unresolved
+a	84	3	14	61
+n	83	2	Single
+n	85	1	Name
+a	86	1	places
+a	86	2	Unresolved
+a	86	3	14	70
+n	83	2	Single
+n	87	1	Name
+a	88	1	p
+a	88	2	Unresolved
+a	88	3	14	78
+a	83	3	14	69
+a	81	4	14	59
+a	79	4	14	45
+a	61	capture	CapturesNothing
+n	34	statements	Expression
+n	89	1	Call
+n	90	1	Member
+n	91	1	Name
+a	92	1	console
+a	92	2	Unresolved
+a	92	3	15	3
+a	91	2	log
+a	91	3	15	10
+n	90	2	Single
+n	93	1	Name
+a	94	1	total
+a	94	2	Unresolved
+a	94	3	15	15
+n	90	2	Single
+n	95	1	Index
+n	96	1	Name
+a	97	1	places
+a	97	2	Unresolved
+a	97	3	15	22
+n	96	2	Number
+a	98	1	0000000000000000
+a	98	2	Integer
+a	96	3	15	28
+n	90	2	Single
+n	99	1	Index
+n	100	1	Name
+a	101	1	places
+a	101	2	Unresolved
+a	101	3	15	33
+n	100	2	Number
+a	102	1	4014000000000000
+a	102	2	Integer
+a	100	3	15	39
+n	90	2	Single
+n	103	1	Member
+n	104	1	Name
+a	105	1	places
+a	105	2	Unresolved
+a	105	3	15	44
+a	104	2	length
+a	104	3	15	50
+a	90	3	15	14
+a	34	capture	CapturesNothing
+a	34	form	Ordinary
+a	34	at	11	1
+a	33	2	Unresolved
+n	1	statements	Expression
+n	106	1	Call
+n	107	1	Name
+a	108	1	main
+a	108	2	Unresolved
+a	108	3	17	1
+a	107	3	17	5
+n	1	scoping	Scoped
+a	109	1	quarters
+a	109	1	main
+a	1	capture	Captures

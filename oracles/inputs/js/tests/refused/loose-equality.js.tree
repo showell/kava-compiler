@@ -1,0 +1,2 @@
+kava-tree 1
+fault	2	15	unsupported: loose equality, use `===` or `!==` (`==`)

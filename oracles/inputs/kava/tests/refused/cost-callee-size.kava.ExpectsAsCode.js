@@ -1,0 +1,18 @@
+// refused: cost: `total(ys)` at line 9 walks `ys.length`, its claim's `vs.length` at this call, which the claim's size `xs.length` doesn't name, so nothing bounds it by n: claim `cost linear(xs.length + ys.length)` (line 9, column 10)
+function total(vs       )                             {
+  let s      = 0;
+  for (const v of vs) s += v;
+  return s;
+}
+
+function work(xs       , ys       )                             {
+  return total(ys) + xs.length;
+}
+
+               
+                                                  
+ 
+
+              
+                                                                                          
+ 

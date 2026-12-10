@@ -1,0 +1,76 @@
+kava-tokens 1
+token	Name	function	6	1	NewLine	6	1
+token	Name	deposited	6	10	SameLine	6	10
+token	Punct	(	6	19	SameLine	6	19
+token	Name	a	6	20	SameLine	6	20
+token	Punct	,	6	30	SameLine	6	30
+token	Name	amount	6	32	SameLine	6	32
+token	Punct	)	6	43	SameLine	6	43
+token	Punct	{	6	54	SameLine	6	54
+token	Name	return	7	3	NewLine	7	3
+token	Punct	{	7	10	SameLine	7	10
+token	Punct	...	7	12	SameLine	7	12
+token	Name	a	7	15	SameLine	7	15
+token	Punct	,	7	16	SameLine	7	16
+token	Name	balance	7	18	SameLine	7	18
+token	Punct	:	7	25	SameLine	7	25
+token	Name	a	7	27	SameLine	7	27
+token	Punct	.	7	28	SameLine	7	28
+token	Name	balance	7	29	SameLine	7	29
+token	Punct	+	7	37	SameLine	7	37
+token	Name	amount	7	39	SameLine	7	39
+token	Punct	,	7	45	SameLine	7	45
+token	Name	deposits	7	47	SameLine	7	47
+token	Punct	:	7	55	SameLine	7	55
+token	Name	a	7	57	SameLine	7	57
+token	Punct	.	7	58	SameLine	7	58
+token	Name	deposits	7	59	SameLine	7	59
+token	Punct	+	7	68	SameLine	7	68
+token	Number	3ff0000000000000	Integer	7	70	SameLine	7	70
+token	Punct	}	7	72	SameLine	7	72
+token	Punct	;	7	73	SameLine	7	73
+token	Punct	}	8	1	NewLine	8	1
+token	Name	const	10	1	NewLine	10	1
+token	Name	opened	10	7	SameLine	10	7
+token	Punct	=	10	23	SameLine	10	23
+token	Punct	{	10	25	SameLine	10	25
+token	Name	id	10	27	SameLine	10	27
+token	Punct	:	10	29	SameLine	10	29
+token	Number	401c000000000000	Integer	10	31	SameLine	10	31
+token	Punct	,	10	32	SameLine	10	32
+token	Name	balance	10	34	SameLine	10	34
+token	Punct	:	10	41	SameLine	10	41
+token	Number	4059000000000000	Integer	10	43	SameLine	10	43
+token	Punct	,	10	46	SameLine	10	46
+token	Name	deposits	10	48	SameLine	10	48
+token	Punct	:	10	56	SameLine	10	56
+token	Number	0000000000000000	Integer	10	58	SameLine	10	58
+token	Punct	}	10	60	SameLine	10	60
+token	Punct	;	10	61	SameLine	10	61
+token	Name	const	11	1	NewLine	11	1
+token	Name	later	11	7	SameLine	11	7
+token	Punct	=	11	22	SameLine	11	22
+token	Name	deposited	11	24	SameLine	11	24
+token	Punct	(	11	33	SameLine	11	33
+token	Name	deposited	11	34	SameLine	11	34
+token	Punct	(	11	43	SameLine	11	43
+token	Name	opened	11	44	SameLine	11	44
+token	Punct	,	11	50	SameLine	11	50
+token	Number	4014000000000000	Integer	11	52	SameLine	11	52
+token	Punct	)	11	53	SameLine	11	53
+token	Punct	,	11	54	SameLine	11	54
+token	Number	4034000000000000	Integer	11	56	SameLine	11	56
+token	Punct	)	11	58	SameLine	11	58
+token	Punct	;	11	59	SameLine	11	59
+token	Name	console	12	1	NewLine	12	1
+token	Punct	.	12	8	SameLine	12	8
+token	Name	log	12	9	SameLine	12	9
+token	Punct	(	12	12	SameLine	12	12
+token	Name	later	12	13	SameLine	12	13
+token	Punct	,	12	18	SameLine	12	18
+token	Name	opened	12	20	SameLine	12	20
+token	Punct	.	12	26	SameLine	12	26
+token	Name	balance	12	27	SameLine	12	27
+token	Punct	)	12	34	SameLine	12	34
+token	Punct	;	12	35	SameLine	12	35
+token	End	13	1	NewLine	13	1

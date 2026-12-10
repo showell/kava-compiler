@@ -1,0 +1,6 @@
+// refused: type: `a < b` compares i64 and number, and an i64 can exceed 2^53, where a number may round it: convert one (`toNumber(a)`) (line 6, column 13)
+// A comparison meets its sides as arithmetic does: an i64 and a number
+// stay apart (kava/LANGUAGE.md, 2.2).
+const a      = 1;
+const b         = 2.5;
+console.log(a < b);

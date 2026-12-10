@@ -1,0 +1,24 @@
+kava-tokens 1
+token	Name	const	4	1	NewLine	4	1
+token	Name	s	4	7	SameLine	4	7
+token	Punct	=	4	17	SameLine	4	17
+token	Text	aXb	4	19	SameLine	4	19
+token	Punct	;	4	24	SameLine	4	24
+token	Name	console	5	1	NewLine	5	1
+token	Punct	.	5	8	SameLine	5	8
+token	Name	log	5	9	SameLine	5	9
+token	Punct	(	5	12	SameLine	5	12
+token	Name	s	5	13	SameLine	5	13
+token	Punct	.	5	14	SameLine	5	14
+token	Name	replaceAll	5	15	SameLine	5	15
+token	Punct	(	5	25	SameLine	5	25
+token	Text	X	5	26	SameLine	5	26
+token	Punct	,	5	29	SameLine	5	29
+token	Punct	(	5	31	SameLine	5	31
+token	Punct	)	5	32	SameLine	5	32
+token	Punct	=>	5	34	SameLine	5	34
+token	Text	Y	5	37	SameLine	5	37
+token	Punct	)	5	40	SameLine	5	40
+token	Punct	)	5	41	SameLine	5	41
+token	Punct	;	5	42	SameLine	5	42
+token	End	6	1	NewLine	6	1

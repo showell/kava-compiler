@@ -1,0 +1,78 @@
+kava-tokens 1
+token	Name	function	4	1	NewLine	4	1
+token	Name	put	4	10	SameLine	4	10
+token	Punct	(	4	13	SameLine	4	13
+token	Name	xs	4	14	SameLine	4	14
+token	Punct	,	4	23	SameLine	4	23
+token	Name	i	4	25	SameLine	4	25
+token	Punct	,	4	31	SameLine	4	31
+token	Name	v	4	33	SameLine	4	33
+token	Punct	)	4	39	SameLine	4	39
+token	Punct	{	4	46	SameLine	4	46
+token	Name	xs	5	3	NewLine	5	3
+token	Punct	[	5	5	SameLine	5	5
+token	Name	i	5	6	SameLine	5	6
+token	Punct	]	5	7	SameLine	5	7
+token	Punct	=	5	9	SameLine	5	9
+token	Name	v	5	11	SameLine	5	11
+token	Punct	;	5	12	SameLine	5	12
+token	Name	return	6	3	NewLine	6	3
+token	Name	xs	6	10	SameLine	6	10
+token	Punct	.	6	12	SameLine	6	12
+token	Name	length	6	13	SameLine	6	13
+token	Punct	;	6	19	SameLine	6	19
+token	Punct	}	7	1	NewLine	7	1
+token	Name	const	8	1	NewLine	8	1
+token	Name	xs	8	7	SameLine	8	7
+token	Punct	=	8	17	SameLine	8	17
+token	Punct	[	8	19	SameLine	8	19
+token	Number	4010000000000000	Integer	8	20	SameLine	8	20
+token	Punct	,	8	21	SameLine	8	21
+token	Number	4014000000000000	Integer	8	23	SameLine	8	23
+token	Punct	]	8	24	SameLine	8	24
+token	Punct	;	8	25	SameLine	8	25
+token	Name	console	9	1	NewLine	9	1
+token	Punct	.	9	8	SameLine	9	8
+token	Name	log	9	9	SameLine	9	9
+token	Punct	(	9	12	SameLine	9	12
+token	Name	put	9	13	SameLine	9	13
+token	Punct	(	9	16	SameLine	9	16
+token	Name	xs	9	17	SameLine	9	17
+token	Punct	,	9	19	SameLine	9	19
+token	Number	0000000000000000	Integer	9	21	SameLine	9	21
+token	Punct	,	9	22	SameLine	9	22
+token	Number	401c000000000000	Integer	9	24	SameLine	9	24
+token	Punct	)	9	25	SameLine	9	25
+token	Punct	,	9	26	SameLine	9	26
+token	Name	put	9	28	SameLine	9	28
+token	Punct	(	9	31	SameLine	9	31
+token	Name	xs	9	32	SameLine	9	32
+token	Punct	,	9	34	SameLine	9	34
+token	Number	4000000000000000	Integer	9	36	SameLine	9	36
+token	Punct	,	9	37	SameLine	9	37
+token	Number	4020000000000000	Integer	9	39	SameLine	9	39
+token	Punct	)	9	40	SameLine	9	40
+token	Punct	,	9	41	SameLine	9	41
+token	Name	xs	9	43	SameLine	9	43
+token	Punct	.	9	45	SameLine	9	45
+token	Name	join	9	46	SameLine	9	46
+token	Punct	(	9	50	SameLine	9	50
+token	Text	,	9	51	SameLine	9	51
+token	Punct	)	9	54	SameLine	9	54
+token	Punct	)	9	55	SameLine	9	55
+token	Punct	;	9	56	SameLine	9	56
+token	Name	console	10	1	NewLine	10	1
+token	Punct	.	10	8	SameLine	10	8
+token	Name	log	10	9	SameLine	10	9
+token	Punct	(	10	12	SameLine	10	12
+token	Name	put	10	13	SameLine	10	13
+token	Punct	(	10	16	SameLine	10	16
+token	Name	xs	10	17	SameLine	10	17
+token	Punct	,	10	19	SameLine	10	19
+token	Number	4010000000000000	Integer	10	21	SameLine	10	21
+token	Punct	,	10	22	SameLine	10	22
+token	Number	4022000000000000	Integer	10	24	SameLine	10	24
+token	Punct	)	10	25	SameLine	10	25
+token	Punct	)	10	26	SameLine	10	26
+token	Punct	;	10	27	SameLine	10	27
+token	End	11	1	NewLine	11	1

@@ -1,0 +1,15 @@
+// refused: cost: the loop at line 6 walks `xs.length`, tied to `o`, whose field `a` its body reaches at line 8, so kava can't bound its trips by the claim `xs.length`: grow a fresh array instead, and walk it after the loop (line 6, column 3)
+function f(xs       )                             {
+  const n0 = xs.length;
+  const o               = { a: xs };
+  let s      = 0;
+  for (let i      = 0; i < xs.length; i++) {
+    s += 1;
+    if (xs.length < n0 * n0) o.a.push(0);
+  }
+  return s;
+}
+           
+                                                  
+ 
+console.log(f([1, 2, 3]));

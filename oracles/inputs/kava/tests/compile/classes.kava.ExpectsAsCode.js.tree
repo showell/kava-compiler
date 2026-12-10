@@ -1,0 +1,133 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	Declare
+a	2	1	Let
+n	2	2	Declarator
+n	3	pattern	Leaf
+n	4	1	ToName
+a	5	1	#methods Box_K
+a	5	2	Local	0	0
+a	5	3	27	1
+n	3	init	Initialized
+n	6	1	ObjectLit
+n	7	1	Field
+n	8	1	Property
+a	9	key	bump
+n	9	value	Function
+n	10	1	FunctionDefinition
+a	11	name	bump
+a	11	parameters	this
+n	11	binding	Plain
+a	11	names	this
+n	11	statements	Expression
+n	13	1	Assign
+n	14	1	ToMember
+n	15	1	Name
+a	16	1	this
+a	16	2	Local	0	0
+a	16	3	29	18
+a	15	2	level
+a	14	2	Set
+n	14	3	Binary
+a	17	1	Add
+n	17	2	Member
+n	18	1	Name
+a	19	1	this
+a	19	2	Local	0	0
+a	19	3	29	31
+a	18	2	level
+a	18	3	29	35
+n	17	3	Number
+a	20	1	3ff0000000000000
+a	20	2	Integer
+a	17	4	29	42
+a	14	4	29	18
+a	11	capture	CapturesNothing
+a	11	form	Method
+a	11	at	29	3
+a	3	at	27	1
+n	2	2	Declarator
+n	21	pattern	Leaf
+n	22	1	ToName
+a	23	1	#construct Box_K
+a	23	2	Local	0	1
+a	23	3	27	1
+n	21	init	Initialized
+n	24	1	Function
+n	25	1	FunctionDefinition
+a	26	name	
+a	26	parameters	this
+n	26	binding	Plain
+a	26	names	this
+a	26	capture	CapturesNothing
+a	26	form	Ordinary
+a	26	at	27	1
+a	21	at	27	1
+n	2	2	Declarator
+n	28	pattern	Leaf
+n	29	1	ToName
+a	30	1	Box_K
+a	30	2	Local	0	2
+a	30	3	27	1
+n	28	init	Initialized
+n	31	1	Function
+n	32	1	FunctionDefinition
+a	33	name	Box_K
+n	33	binding	Plain
+a	33	names	this
+n	33	statements	Declare
+a	35	1	Const
+n	35	2	Declarator
+n	36	pattern	Leaf
+n	37	1	ToName
+a	38	1	this
+a	38	2	Local	0	0
+a	38	3	27	1
+n	36	init	Initialized
+n	39	1	Instance
+a	40	1	Box_K
+n	40	2	Name
+a	41	1	#methods Box_K
+a	41	2	Local	1	0
+a	41	3	27	1
+a	36	at	27	1
+n	33	statements	Expression
+n	42	1	Call
+n	43	1	Name
+a	44	1	#construct Box_K
+a	44	2	Local	1	1
+a	44	3	27	1
+n	43	2	Single
+n	45	1	Name
+a	46	1	this
+a	46	2	Local	0	0
+a	46	3	27	1
+a	43	3	27	1
+n	33	statements	Return
+n	47	1	Name
+a	48	1	this
+a	48	2	Local	0	0
+a	48	3	27	1
+a	33	capture	CapturesNothing
+a	33	form	MakesInstances
+a	33	at	27	1
+a	28	at	27	1
+n	1	statements	Expression
+n	49	1	Call
+n	50	1	Member
+n	51	1	Name
+a	52	1	console
+a	52	2	Global	0
+a	52	3	32	1
+a	51	2	log
+a	51	3	32	8
+n	50	2	Single
+n	53	1	Number
+a	54	1	3ff0000000000000
+a	54	2	Integer
+a	50	3	32	12
+n	1	scoping	Scoped
+a	55	1	#methods Box_K
+a	55	1	#construct Box_K
+a	55	1	Box_K
+a	1	capture	Captures

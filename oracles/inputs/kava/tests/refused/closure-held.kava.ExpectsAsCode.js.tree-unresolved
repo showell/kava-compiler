@@ -1,0 +1,139 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	FunctionDeclaration
+n	2	1	FunctionDefinition
+a	3	name	makeRandom
+a	3	parameters	seed
+n	3	binding	Plain
+a	3	names	seed
+a	3	names	state
+n	3	statements	Declare
+a	5	1	Let
+n	5	2	Declarator
+n	6	pattern	Leaf
+n	7	1	ToName
+a	8	1	state
+a	8	2	Unresolved
+a	8	3	5	7
+n	6	init	Initialized
+n	9	1	Name
+a	10	1	seed
+a	10	2	Unresolved
+a	10	3	5	15
+a	6	at	5	7
+n	3	statements	Return
+n	11	1	Function
+n	12	1	FunctionDefinition
+a	13	name	
+a	13	parameters	n
+n	13	binding	Plain
+a	13	names	n
+n	13	statements	Expression
+n	15	1	Assign
+n	16	1	ToName
+a	17	1	state
+a	17	2	Unresolved
+a	17	3	7	5
+a	16	2	Set
+n	16	3	Binary
+a	18	1	Remainder
+n	18	2	Binary
+a	19	1	Add
+n	19	2	Binary
+a	20	1	Multiply
+n	20	2	Name
+a	21	1	state
+a	21	2	Unresolved
+a	21	3	7	14
+n	20	3	Number
+a	22	1	4052c00000000000
+a	22	2	Integer
+a	20	4	7	20
+n	19	3	Number
+a	23	1	4052800000000000
+a	23	2	Integer
+a	19	4	7	25
+n	18	3	Number
+a	24	1	40f0001000000000
+a	24	2	Integer
+a	18	4	7	31
+a	16	4	7	5
+n	13	statements	Return
+n	25	1	Binary
+a	26	1	Remainder
+n	26	2	Name
+a	27	1	state
+a	27	2	Unresolved
+a	27	3	8	12
+n	26	3	Name
+a	28	1	n
+a	28	2	Unresolved
+a	28	3	8	20
+a	26	4	8	18
+a	13	capture	CapturesNothing
+a	13	form	Ordinary
+a	13	at	6	10
+a	3	capture	Captures
+a	3	form	Ordinary
+a	3	at	4	1
+a	2	2	Unresolved
+n	1	statements	Declare
+a	29	1	Const
+n	29	2	Declarator
+n	30	pattern	Leaf
+n	31	1	ToName
+a	32	1	random
+a	32	2	Unresolved
+a	32	3	12	7
+n	30	init	Initialized
+n	33	1	Call
+n	34	1	Name
+a	35	1	makeRandom
+a	35	2	Unresolved
+a	35	3	12	16
+n	34	2	Single
+n	36	1	Number
+a	37	1	409fa80000000000
+a	37	2	Integer
+a	34	3	12	26
+a	30	at	12	7
+n	1	statements	Declare
+a	38	1	Const
+n	38	2	Declarator
+n	39	pattern	Leaf
+n	40	1	ToName
+a	41	1	drawn
+a	41	2	Unresolved
+a	41	3	13	7
+n	39	init	Initialized
+n	42	1	Call
+n	43	1	Name
+a	44	1	random
+a	44	2	Unresolved
+a	44	3	13	20
+n	43	2	Single
+n	45	1	Number
+a	46	1	4024000000000000
+a	46	2	Integer
+a	43	3	13	26
+a	39	at	13	7
+n	1	statements	Expression
+n	47	1	Call
+n	48	1	Member
+n	49	1	Name
+a	50	1	console
+a	50	2	Unresolved
+a	50	3	14	1
+a	49	2	log
+a	49	3	14	8
+n	48	2	Single
+n	51	1	Name
+a	52	1	drawn
+a	52	2	Unresolved
+a	52	3	14	13
+a	48	3	14	12
+n	1	scoping	Scoped
+a	53	1	makeRandom
+a	53	1	random
+a	53	1	drawn
+a	1	capture	Captures

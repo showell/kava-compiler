@@ -1,0 +1,612 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	FunctionDeclaration
+n	2	1	FunctionDefinition
+a	3	name	seeded_cells
+a	3	parameters	size
+a	3	parameters	density
+a	3	parameters	seed
+n	3	binding	Plain
+a	3	names	size
+a	3	names	density
+a	3	names	seed
+a	3	names	cells
+a	3	names	draw
+a	3	names	cell_count
+n	3	statements	Declare
+a	5	1	Const
+n	5	2	Declarator
+n	6	pattern	Leaf
+n	7	1	ToName
+a	8	1	cells
+a	8	2	Unresolved
+a	8	3	11	9
+n	6	init	Initialized
+n	9	1	ArrayLit
+a	10	2	11	28
+a	6	at	11	9
+n	3	statements	Declare
+a	11	1	Let
+n	11	2	Declarator
+n	12	pattern	Leaf
+n	13	1	ToName
+a	14	1	draw
+a	14	2	Unresolved
+a	14	3	12	7
+n	12	init	Initialized
+n	15	1	Name
+a	16	1	seed
+a	16	2	Unresolved
+a	16	3	12	19
+a	12	at	12	7
+n	3	statements	Declare
+a	17	1	Const
+n	17	2	Declarator
+n	18	pattern	Leaf
+n	19	1	ToName
+a	20	1	cell_count
+a	20	2	Unresolved
+a	20	3	13	9
+n	18	init	Initialized
+n	21	1	Binary
+a	22	1	Multiply
+n	22	2	Name
+a	23	1	size
+a	23	2	Unresolved
+a	23	3	13	27
+n	22	3	Name
+a	24	1	size
+a	24	2	Unresolved
+a	24	3	13	34
+a	22	4	13	32
+a	18	at	13	9
+n	3	statements	For
+n	25	1	ForLoop
+a	26	names	i
+n	26	init	Declare
+a	27	1	Let
+n	27	2	Declarator
+n	28	pattern	Leaf
+n	29	1	ToName
+a	30	1	i
+a	30	2	Unresolved
+a	30	3	14	12
+n	28	init	Initialized
+n	31	1	Number
+a	32	1	0000000000000000
+a	32	2	Integer
+a	28	at	14	12
+n	26	test	Tested
+n	33	1	Binary
+a	34	1	Less
+n	34	2	Name
+a	35	1	i
+a	35	2	Unresolved
+a	35	3	14	24
+n	34	3	Name
+a	36	1	cell_count
+a	36	2	Unresolved
+a	36	3	14	28
+a	34	4	14	26
+n	26	update	Updated
+n	37	1	Update
+n	38	1	ToName
+a	39	1	i
+a	39	2	Unresolved
+a	39	3	14	40
+a	38	2	Increment
+a	38	3	Postfix
+a	38	4	14	40
+n	26	body	BlockStatement
+n	40	1	Block
+n	41	statements	Expression
+n	42	1	Assign
+n	43	1	ToName
+a	44	1	draw
+a	44	2	Unresolved
+a	44	3	15	5
+a	43	2	Set
+n	43	3	Binary
+a	45	1	Remainder
+n	45	2	Binary
+a	46	1	Multiply
+n	46	2	Name
+a	47	1	draw
+a	47	2	Unresolved
+a	47	3	15	13
+n	46	3	Number
+a	48	1	40e791e000000000
+a	48	2	Integer
+a	46	4	15	18
+n	45	3	Number
+a	49	1	41dfffffffc00000
+a	49	2	Integer
+a	45	4	15	27
+a	43	4	15	5
+n	41	statements	Expression
+n	50	1	Call
+n	51	1	Member
+n	52	1	Name
+a	53	1	cells
+a	53	2	Unresolved
+a	53	3	16	5
+a	52	2	push
+a	52	3	16	10
+n	51	2	Single
+n	54	1	Binary
+a	55	1	Less
+n	55	2	Binary
+a	56	1	Remainder
+n	56	2	Name
+a	57	1	draw
+a	57	2	Unresolved
+a	57	3	16	16
+n	56	3	Number
+a	58	1	4059000000000000
+a	58	2	Integer
+a	56	4	16	21
+n	55	3	Name
+a	59	1	density
+a	59	2	Unresolved
+a	59	3	16	29
+a	55	4	16	27
+a	51	3	16	15
+n	41	scoping	Unscoped
+a	41	capture	CapturesNothing
+a	26	capture	CapturesNothing
+n	3	statements	Return
+n	61	1	Name
+a	62	1	cells
+a	62	2	Unresolved
+a	62	3	18	10
+a	3	capture	CapturesNothing
+a	3	form	Ordinary
+a	3	at	10	1
+a	2	2	Unresolved
+n	1	statements	FunctionDeclaration
+n	63	1	FunctionDefinition
+a	64	name	race_line
+a	64	parameters	maps
+a	64	parameters	size
+a	64	parameters	density
+a	64	parameters	seed
+n	64	binding	Plain
+a	64	names	maps
+a	64	names	size
+a	64	names	density
+a	64	names	seed
+a	64	names	total
+n	64	statements	Declare
+a	66	1	Let
+n	66	2	Declarator
+n	67	pattern	Leaf
+n	68	1	ToName
+a	69	1	total
+a	69	2	Unresolved
+a	69	3	27	7
+n	67	init	Initialized
+n	70	1	Number
+a	71	1	0000000000000000
+a	71	2	Integer
+a	67	at	27	7
+n	64	statements	For
+n	72	1	ForLoop
+a	73	names	k
+n	73	init	Declare
+a	74	1	Let
+n	74	2	Declarator
+n	75	pattern	Leaf
+n	76	1	ToName
+a	77	1	k
+a	77	2	Unresolved
+a	77	3	28	12
+n	75	init	Initialized
+n	78	1	Number
+a	79	1	0000000000000000
+a	79	2	Integer
+a	75	at	28	12
+n	73	test	Tested
+n	80	1	Binary
+a	81	1	Less
+n	81	2	Name
+a	82	1	k
+a	82	2	Unresolved
+a	82	3	28	24
+n	81	3	Name
+a	83	1	maps
+a	83	2	Unresolved
+a	83	3	28	28
+a	81	4	28	26
+n	73	update	Updated
+n	84	1	Update
+n	85	1	ToName
+a	86	1	k
+a	86	2	Unresolved
+a	86	3	28	34
+a	85	2	Increment
+a	85	3	Postfix
+a	85	4	28	34
+n	73	body	Expression
+n	87	1	Assign
+n	88	1	ToName
+a	89	1	total
+a	89	2	Unresolved
+a	89	3	28	39
+a	88	2	Combine	Add
+n	88	3	Call
+n	90	1	Name
+a	91	1	count_squares
+a	91	2	Unresolved
+a	91	3	28	48
+n	90	2	Single
+n	92	1	Call
+n	93	1	Name
+a	94	1	seeded_cells
+a	94	2	Unresolved
+a	94	3	28	62
+n	93	2	Single
+n	95	1	Name
+a	96	1	size
+a	96	2	Unresolved
+a	96	3	28	75
+n	93	2	Single
+n	97	1	Name
+a	98	1	density
+a	98	2	Unresolved
+a	98	3	28	81
+n	93	2	Single
+n	99	1	Binary
+a	100	1	Add
+n	100	2	Name
+a	101	1	seed
+a	101	2	Unresolved
+a	101	3	28	90
+n	100	3	Name
+a	102	1	k
+a	102	2	Unresolved
+a	102	3	28	97
+a	100	4	28	95
+a	93	3	28	74
+n	90	2	Single
+n	103	1	Name
+a	104	1	size
+a	104	2	Unresolved
+a	104	3	28	101
+a	90	3	28	61
+a	88	4	28	39
+a	73	capture	CapturesNothing
+n	64	statements	Return
+n	105	1	Binary
+a	106	1	Add
+n	106	2	Binary
+a	107	1	Add
+n	107	2	Binary
+a	108	1	Add
+n	108	2	Binary
+a	109	1	Add
+n	109	2	Binary
+a	110	1	Add
+n	110	2	Binary
+a	111	1	Add
+n	111	2	Binary
+a	112	1	Add
+n	112	2	Binary
+a	113	1	Add
+n	113	2	Binary
+a	114	1	Add
+n	114	2	Name
+a	115	1	maps
+a	115	2	Unresolved
+a	115	3	29	10
+n	114	3	Text
+a	116	1	 maps of 
+a	114	4	29	15
+n	113	3	Name
+a	117	1	size
+a	117	2	Unresolved
+a	117	3	29	31
+a	113	4	29	29
+n	112	3	Text
+a	118	1	 by 
+a	112	4	29	36
+n	111	3	Name
+a	119	1	size
+a	119	2	Unresolved
+a	119	3	29	47
+a	111	4	29	45
+n	110	3	Text
+a	120	1	 at 
+a	110	4	29	52
+n	109	3	Name
+a	121	1	density
+a	121	2	Unresolved
+a	121	3	29	63
+a	109	4	29	61
+n	108	3	Text
+a	122	1	% trees: 
+a	108	4	29	71
+n	107	3	Name
+a	123	1	total
+a	123	2	Unresolved
+a	123	3	29	87
+a	107	4	29	85
+n	106	3	Text
+a	124	1	 squares
+a	106	4	29	93
+a	64	capture	CapturesNothing
+a	64	form	Ordinary
+a	64	at	26	1
+a	63	2	Unresolved
+n	1	statements	Declare
+a	125	1	Const
+n	125	2	Declarator
+n	126	pattern	Leaf
+n	127	1	ToName
+a	128	1	maps
+a	128	2	Unresolved
+a	128	3	44	7
+n	126	init	Initialized
+n	129	1	Binary
+a	130	1	BitOr
+n	130	2	Call
+n	131	1	Name
+a	132	1	toI32
+a	132	2	Unresolved
+a	132	3	44	19
+n	131	2	Single
+n	133	1	Call
+n	134	1	Name
+a	135	1	Number
+a	135	2	Unresolved
+a	135	3	44	25
+n	134	2	Single
+n	136	1	Index
+n	137	1	Member
+n	138	1	Name
+a	139	1	process
+a	139	2	Unresolved
+a	139	3	44	32
+a	138	2	argv
+a	138	3	44	39
+n	137	2	Number
+a	140	1	4000000000000000
+a	140	2	Integer
+a	137	3	44	44
+a	134	3	44	31
+a	131	3	44	24
+n	130	3	Number
+a	141	1	0000000000000000
+a	141	2	Integer
+a	130	4	44	50
+a	126	at	44	7
+n	1	statements	Declare
+a	142	1	Const
+n	142	2	Declarator
+n	143	pattern	Leaf
+n	144	1	ToName
+a	145	1	size
+a	145	2	Unresolved
+a	145	3	45	7
+n	143	init	Initialized
+n	146	1	Binary
+a	147	1	BitOr
+n	147	2	Call
+n	148	1	Name
+a	149	1	toI32
+a	149	2	Unresolved
+a	149	3	45	19
+n	148	2	Single
+n	150	1	Call
+n	151	1	Name
+a	152	1	Number
+a	152	2	Unresolved
+a	152	3	45	25
+n	151	2	Single
+n	153	1	Index
+n	154	1	Member
+n	155	1	Name
+a	156	1	process
+a	156	2	Unresolved
+a	156	3	45	32
+a	155	2	argv
+a	155	3	45	39
+n	154	2	Number
+a	157	1	4008000000000000
+a	157	2	Integer
+a	154	3	45	44
+a	151	3	45	31
+a	148	3	45	24
+n	147	3	Number
+a	158	1	0000000000000000
+a	158	2	Integer
+a	147	4	45	50
+a	143	at	45	7
+n	1	statements	Declare
+a	159	1	Const
+n	159	2	Declarator
+n	160	pattern	Leaf
+n	161	1	ToName
+a	162	1	density
+a	162	2	Unresolved
+a	162	3	46	7
+n	160	init	Initialized
+n	163	1	Binary
+a	164	1	BitOr
+n	164	2	Call
+n	165	1	Name
+a	166	1	toI32
+a	166	2	Unresolved
+a	166	3	46	22
+n	165	2	Single
+n	167	1	Call
+n	168	1	Name
+a	169	1	Number
+a	169	2	Unresolved
+a	169	3	46	28
+n	168	2	Single
+n	170	1	Index
+n	171	1	Member
+n	172	1	Name
+a	173	1	process
+a	173	2	Unresolved
+a	173	3	46	35
+a	172	2	argv
+a	172	3	46	42
+n	171	2	Number
+a	174	1	4010000000000000
+a	174	2	Integer
+a	171	3	46	47
+a	168	3	46	34
+a	165	3	46	27
+n	164	3	Number
+a	175	1	0000000000000000
+a	175	2	Integer
+a	164	4	46	53
+a	160	at	46	7
+n	1	statements	Declare
+a	176	1	Const
+n	176	2	Declarator
+n	177	pattern	Leaf
+n	178	1	ToName
+a	179	1	seed
+a	179	2	Unresolved
+a	179	3	47	7
+n	177	init	Initialized
+n	180	1	Binary
+a	181	1	BitOr
+n	181	2	Call
+n	182	1	Name
+a	183	1	toI32
+a	183	2	Unresolved
+a	183	3	47	19
+n	182	2	Single
+n	184	1	Call
+n	185	1	Name
+a	186	1	Number
+a	186	2	Unresolved
+a	186	3	47	25
+n	185	2	Single
+n	187	1	Index
+n	188	1	Member
+n	189	1	Name
+a	190	1	process
+a	190	2	Unresolved
+a	190	3	47	32
+a	189	2	argv
+a	189	3	47	39
+n	188	2	Number
+a	191	1	4014000000000000
+a	191	2	Integer
+a	188	3	47	44
+a	185	3	47	31
+a	182	3	47	24
+n	181	3	Number
+a	192	1	0000000000000000
+a	192	2	Integer
+a	181	4	47	50
+a	177	at	47	7
+n	1	statements	If
+n	193	1	Logical
+a	194	1	And
+n	194	2	Logical
+a	195	1	And
+n	195	2	Logical
+a	196	1	And
+n	196	2	Binary
+a	197	1	LessOrEqual
+n	197	2	Number
+a	198	1	0000000000000000
+a	198	2	Integer
+n	197	3	Name
+a	199	1	maps
+a	199	2	Unresolved
+a	199	3	48	10
+a	197	4	48	7
+n	196	3	Binary
+a	200	1	LessOrEqual
+n	200	2	Number
+a	201	1	0000000000000000
+a	201	2	Integer
+n	200	3	Name
+a	202	1	size
+a	202	2	Unresolved
+a	202	3	48	23
+a	200	4	48	20
+n	195	3	Binary
+a	203	1	LessOrEqual
+n	203	2	Number
+a	204	1	0000000000000000
+a	204	2	Integer
+n	203	3	Name
+a	205	1	density
+a	205	2	Unresolved
+a	205	3	48	36
+a	203	4	48	33
+n	194	3	Binary
+a	206	1	LessOrEqual
+n	206	2	Number
+a	207	1	0000000000000000
+a	207	2	Integer
+n	206	3	Name
+a	208	1	seed
+a	208	2	Unresolved
+a	208	3	48	52
+a	206	4	48	49
+n	193	2	Expression
+n	209	1	Call
+n	210	1	Member
+n	211	1	Name
+a	212	1	console
+a	212	2	Unresolved
+a	212	3	48	58
+a	211	2	log
+a	211	3	48	65
+n	210	2	Single
+n	213	1	Call
+n	214	1	Name
+a	215	1	race_line
+a	215	2	Unresolved
+a	215	3	48	70
+n	214	2	Single
+n	216	1	Name
+a	217	1	maps
+a	217	2	Unresolved
+a	217	3	48	80
+n	214	2	Single
+n	218	1	Name
+a	219	1	size
+a	219	2	Unresolved
+a	219	3	48	86
+n	214	2	Single
+n	220	1	Name
+a	221	1	density
+a	221	2	Unresolved
+a	221	3	48	92
+n	214	2	Single
+n	222	1	Name
+a	223	1	seed
+a	223	2	Unresolved
+a	223	3	48	101
+a	214	3	48	79
+a	210	3	48	69
+n	193	3	Expression
+n	224	1	Call
+n	225	1	Member
+n	226	1	Name
+a	227	1	console
+a	227	2	Unresolved
+a	227	3	49	6
+a	226	2	log
+a	226	3	49	13
+n	225	2	Single
+n	228	1	Text
+a	229	1	usage: race MAPS SIZE DENSITY SEED, each a number
+a	225	3	49	17
+n	1	scoping	Scoped
+a	230	1	seeded_cells
+a	230	1	race_line
+a	230	1	maps
+a	230	1	size
+a	230	1	density
+a	230	1	seed
+a	1	capture	Captures

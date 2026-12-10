@@ -1,0 +1,62 @@
+// A proved `requires` narrows its parameter where js-x86 starts the
+// function's walk (Lowering.roc's `parameter_kind`, reading kava's
+// KavaContracts' `entry_ranges`): kava proved it at every call, so the
+// remainders below are done unsigned or narrow from it alone. Each shape is
+// beside a near miss that stays signed, its remark held in the golden
+// beside it (x86/remarks.shale).
+//
+// `0 <= x`: the `% 4` is an `and`. With no `requires` it stays signed.
+function quarter(x     )                      {
+  return x % 4;
+}
+function quarterUnproved(x     )      {
+  return x % 4;
+}
+// Both bounds on both sides, with `&&`: a 32-bit `div`. With the dividend
+// bounded above alone it stays signed.
+function narrow(x     , y     )                                                       {
+  return x % y;
+}
+function narrowHalf(x     , y     )                                             {
+  return x % y;
+}
+// The near misses: an `||`, whose sides joined give the type's range; two
+// parameters compared, which bounds neither past its type; and a parameter
+// the body writes, which takes what the write gives from there on.
+function either(x     )                                {
+  return x % 4;
+}
+function below(x     , y     )                     {
+  return x % 4;
+}
+function rewritten(x     )                      {
+  x = x - 10;
+  return x % 4;
+}
+// A leaf called in a loop is inlined, and an inlined body's parameter is
+// not seeded from its `requires`: it takes the argument's range. Here the
+// argument is a call's result, which kava's `ensures` proves at least 0
+// and the walk knows only as its type's range, so the inlined `% 4` stays
+// signed, while the leaf's own code, seeded, is an `and`.
+function atLeastZero(a     )                          {
+  let b      = a;
+  while (b < 0) b = b + 4;
+  return b;
+}
+function leaf(x     )                      {
+  return x % 4;
+}
+function leaves(n     )      {
+  let total      = 0;
+  for (let i      = 0; i < n; i++) total = total + leaf(atLeastZero(i - 5));
+  return total;
+}
+
+console.log(quarter(0), quarter(7), quarter(9007199254740991));
+console.log(quarterUnproved(-7), quarterUnproved(7));
+console.log(narrow(0, 1), narrow(999, 7), narrow(998, 999));
+console.log(narrowHalf(-7, 3), narrowHalf(999, 7));
+console.log(either(-7), either(7));
+console.log(below(-7, 0), below(7, 8));
+console.log(rewritten(3), rewritten(14));
+console.log(leaves(9), leaf(6));

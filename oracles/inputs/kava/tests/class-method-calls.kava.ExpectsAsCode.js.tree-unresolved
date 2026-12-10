@@ -1,0 +1,301 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	Declare
+a	2	1	Let
+n	2	2	Declarator
+n	3	pattern	Leaf
+n	4	1	ToName
+a	5	1	#methods A
+a	5	2	Unresolved
+a	5	3	4	1
+n	3	init	Initialized
+n	6	1	ObjectLit
+n	7	1	Field
+n	8	1	Property
+a	9	key	get
+n	9	value	Function
+n	10	1	FunctionDefinition
+a	11	name	get
+a	11	parameters	this
+n	11	binding	Plain
+a	11	names	this
+n	11	statements	Return
+n	13	1	Number
+a	14	1	3ff0000000000000
+a	14	2	Integer
+a	11	capture	CapturesNothing
+a	11	form	Method
+a	11	at	5	3
+n	7	1	Field
+n	15	1	Property
+a	16	key	h
+n	16	value	Function
+n	17	1	FunctionDefinition
+a	18	name	h
+a	18	parameters	this
+n	18	binding	Plain
+a	18	names	this
+a	18	names	x
+n	18	statements	Declare
+a	20	1	Const
+n	20	2	Declarator
+n	21	pattern	Leaf
+n	22	1	ToName
+a	23	1	x
+a	23	2	Unresolved
+a	23	3	9	11
+n	21	init	Initialized
+n	24	1	Call
+n	25	1	Member
+n	26	1	Name
+a	27	1	this
+a	27	2	Unresolved
+a	27	3	9	20
+a	26	2	get
+a	26	3	9	24
+a	25	3	9	28
+a	21	at	9	11
+n	18	statements	Return
+n	28	1	Binary
+a	29	1	Multiply
+n	29	2	Name
+a	30	1	x
+a	30	2	Unresolved
+a	30	3	10	12
+n	29	3	Number
+a	31	1	4000000000000000
+a	31	2	Integer
+a	29	4	10	14
+a	18	capture	CapturesNothing
+a	18	form	Method
+a	18	at	8	3
+n	7	1	Field
+n	32	1	Property
+a	33	key	twice
+n	33	value	Function
+n	34	1	FunctionDefinition
+a	35	name	twice
+a	35	parameters	this
+n	35	binding	Plain
+a	35	names	this
+n	35	statements	Return
+n	37	1	Binary
+a	38	1	Add
+n	38	2	Call
+n	39	1	Member
+n	40	1	Name
+a	41	1	this
+a	41	2	Unresolved
+a	41	3	13	12
+a	40	2	h
+a	40	3	13	16
+a	39	3	13	18
+n	38	3	Call
+n	42	1	Member
+n	43	1	Name
+a	44	1	this
+a	44	2	Unresolved
+a	44	3	13	23
+a	43	2	h
+a	43	3	13	27
+a	42	3	13	29
+a	38	4	13	21
+a	35	capture	CapturesNothing
+a	35	form	Method
+a	35	at	12	3
+a	3	at	4	1
+n	2	2	Declarator
+n	45	pattern	Leaf
+n	46	1	ToName
+a	47	1	#construct A
+a	47	2	Unresolved
+a	47	3	4	1
+n	45	init	Initialized
+n	48	1	Function
+n	49	1	FunctionDefinition
+a	50	name	
+a	50	parameters	this
+n	50	binding	Plain
+a	50	names	this
+a	50	capture	CapturesNothing
+a	50	form	Ordinary
+a	50	at	4	1
+a	45	at	4	1
+n	2	2	Declarator
+n	52	pattern	Leaf
+n	53	1	ToName
+a	54	1	A
+a	54	2	Unresolved
+a	54	3	4	1
+n	52	init	Initialized
+n	55	1	Function
+n	56	1	FunctionDefinition
+a	57	name	A
+n	57	binding	Plain
+a	57	names	this
+n	57	statements	Declare
+a	59	1	Const
+n	59	2	Declarator
+n	60	pattern	Leaf
+n	61	1	ToName
+a	62	1	this
+a	62	2	Unresolved
+a	62	3	4	1
+n	60	init	Initialized
+n	63	1	Instance
+a	64	1	A
+n	64	2	Name
+a	65	1	#methods A
+a	65	2	Unresolved
+a	65	3	4	1
+a	60	at	4	1
+n	57	statements	Expression
+n	66	1	Call
+n	67	1	Name
+a	68	1	#construct A
+a	68	2	Unresolved
+a	68	3	4	1
+n	67	2	Single
+n	69	1	Name
+a	70	1	this
+a	70	2	Unresolved
+a	70	3	4	1
+a	67	3	4	1
+n	57	statements	Return
+n	71	1	Name
+a	72	1	this
+a	72	2	Unresolved
+a	72	3	4	1
+a	57	capture	CapturesNothing
+a	57	form	MakesInstances
+a	57	at	4	1
+a	52	at	4	1
+n	1	statements	FunctionDeclaration
+n	73	1	FunctionDefinition
+a	74	name	run
+a	74	parameters	f
+n	74	binding	Plain
+a	74	names	f
+n	74	statements	Return
+n	76	1	Call
+n	77	1	Name
+a	78	1	f
+a	78	2	Unresolved
+a	78	3	17	10
+a	77	3	17	11
+a	74	capture	CapturesNothing
+a	74	form	Ordinary
+a	74	at	16	1
+a	73	2	Unresolved
+n	1	statements	Declare
+a	79	1	Const
+n	79	2	Declarator
+n	80	pattern	Leaf
+n	81	1	ToName
+a	82	1	a
+a	82	2	Unresolved
+a	82	3	19	7
+n	80	init	Initialized
+n	83	1	Call
+n	84	1	Name
+a	85	1	A
+a	85	2	Unresolved
+a	85	3	19	15
+a	84	3	19	11
+a	80	at	19	7
+n	1	statements	Expression
+n	86	1	Call
+n	87	1	Member
+n	88	1	Name
+a	89	1	console
+a	89	2	Unresolved
+a	89	3	20	1
+a	88	2	log
+a	88	3	20	8
+n	87	2	Single
+n	90	1	Call
+n	91	1	Member
+n	92	1	Name
+a	93	1	a
+a	93	2	Unresolved
+a	93	3	20	13
+a	92	2	h
+a	92	3	20	14
+a	91	3	20	16
+n	87	2	Single
+n	94	1	Call
+n	95	1	Member
+n	96	1	Name
+a	97	1	a
+a	97	2	Unresolved
+a	97	3	20	20
+a	96	2	twice
+a	96	3	20	21
+a	95	3	20	27
+n	87	2	Single
+n	98	1	Call
+n	99	1	Name
+a	100	1	run
+a	100	2	Unresolved
+a	100	3	20	31
+n	99	2	Single
+n	101	1	Function
+n	102	1	FunctionDefinition
+a	103	name	
+n	103	binding	Plain
+n	103	statements	Return
+n	105	1	Call
+n	106	1	Member
+n	107	1	Name
+a	108	1	a
+a	108	2	Unresolved
+a	108	3	20	41
+a	107	2	h
+a	107	3	20	42
+a	106	3	20	44
+a	103	capture	CapturesNothing
+a	103	form	Ordinary
+a	103	at	20	35
+a	99	3	20	34
+n	87	2	Single
+n	109	1	Call
+n	110	1	Member
+n	111	1	ArrayLit
+n	112	1	Single
+n	113	1	Number
+a	114	1	3ff0000000000000
+a	114	2	Integer
+n	112	1	Single
+n	115	1	Number
+a	116	1	4000000000000000
+a	116	2	Integer
+a	112	2	20	49
+a	111	2	map
+a	111	3	20	55
+n	110	2	Single
+n	117	1	Function
+n	118	1	FunctionDefinition
+a	119	name	
+n	119	binding	Plain
+n	119	statements	Return
+n	121	1	Call
+n	122	1	Member
+n	123	1	Name
+a	124	1	a
+a	124	2	Unresolved
+a	124	3	20	66
+a	123	2	h
+a	123	3	20	67
+a	122	3	20	69
+a	119	capture	CapturesNothing
+a	119	form	Ordinary
+a	119	at	20	60
+a	110	3	20	59
+a	87	3	20	12
+n	1	scoping	Scoped
+a	125	1	#methods A
+a	125	1	#construct A
+a	125	1	A
+a	125	1	run
+a	125	1	a
+a	1	capture	Captures

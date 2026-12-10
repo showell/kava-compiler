@@ -1,0 +1,72 @@
+kava-tokens 1
+token	Name	function	2	1	NewLine	2	1
+token	Name	scan	2	10	SameLine	2	10
+token	Punct	(	2	14	SameLine	2	14
+token	Name	k	2	15	SameLine	2	15
+token	Punct	)	2	21	SameLine	2	21
+token	Punct	{	2	59	SameLine	2	59
+token	Name	let	3	3	NewLine	3	3
+token	Name	t	3	7	SameLine	3	7
+token	Punct	=	3	14	SameLine	3	14
+token	Number	0000000000000000	Integer	3	16	SameLine	3	16
+token	Punct	;	3	17	SameLine	3	17
+token	Name	for	4	3	NewLine	4	3
+token	Punct	(	4	7	SameLine	4	7
+token	Name	let	4	8	SameLine	4	8
+token	Name	i	4	12	SameLine	4	12
+token	Punct	=	4	19	SameLine	4	19
+token	Number	0000000000000000	Integer	4	21	SameLine	4	21
+token	Punct	;	4	22	SameLine	4	22
+token	Name	i	4	24	SameLine	4	24
+token	Punct	<	4	26	SameLine	4	26
+token	Name	k	4	28	SameLine	4	28
+token	Punct	;	4	29	SameLine	4	29
+token	Name	i	4	31	SameLine	4	31
+token	Punct	++	4	32	SameLine	4	32
+token	Punct	)	4	34	SameLine	4	34
+token	Name	t	4	36	SameLine	4	36
+token	Punct	++	4	37	SameLine	4	37
+token	Punct	;	4	39	SameLine	4	39
+token	Name	return	5	3	NewLine	5	3
+token	Name	t	5	10	SameLine	5	10
+token	Punct	;	5	11	SameLine	5	11
+token	Punct	}	6	1	NewLine	6	1
+token	Name	function	12	1	NewLine	12	1
+token	Name	rows	12	10	SameLine	12	10
+token	Punct	(	12	14	SameLine	12	14
+token	Name	k	12	15	SameLine	12	15
+token	Punct	,	12	21	SameLine	12	21
+token	Name	n	12	23	SameLine	12	23
+token	Punct	)	12	29	SameLine	12	29
+token	Punct	{	12	80	SameLine	12	80
+token	Name	let	13	3	NewLine	13	3
+token	Name	t	13	7	SameLine	13	7
+token	Punct	=	13	14	SameLine	13	14
+token	Number	0000000000000000	Integer	13	16	SameLine	13	16
+token	Punct	;	13	17	SameLine	13	17
+token	Name	for	14	3	NewLine	14	3
+token	Punct	(	14	7	SameLine	14	7
+token	Name	let	14	8	SameLine	14	8
+token	Name	j	14	12	SameLine	14	12
+token	Punct	=	14	19	SameLine	14	19
+token	Number	0000000000000000	Integer	14	21	SameLine	14	21
+token	Punct	;	14	22	SameLine	14	22
+token	Name	j	14	24	SameLine	14	24
+token	Punct	<	14	26	SameLine	14	26
+token	Name	n	14	28	SameLine	14	28
+token	Punct	;	14	29	SameLine	14	29
+token	Name	j	14	31	SameLine	14	31
+token	Punct	++	14	32	SameLine	14	32
+token	Punct	)	14	34	SameLine	14	34
+token	Name	t	14	36	SameLine	14	36
+token	Punct	+=	14	38	SameLine	14	38
+token	Name	scan	14	41	SameLine	14	41
+token	Punct	(	14	45	SameLine	14	45
+token	Name	k	14	46	SameLine	14	46
+token	Punct	)	14	47	SameLine	14	47
+token	Punct	;	14	48	SameLine	14	48
+token	Name	return	15	3	NewLine	15	3
+token	Name	t	15	10	SameLine	15	10
+token	Punct	;	15	11	SameLine	15	11
+token	Punct	}	16	1	NewLine	16	1
+token	End	21	1	NewLine	21	1

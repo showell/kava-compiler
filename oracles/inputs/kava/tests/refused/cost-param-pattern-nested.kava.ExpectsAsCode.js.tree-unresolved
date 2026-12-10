@@ -1,0 +1,129 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	FunctionDeclaration
+n	2	1	FunctionDefinition
+a	3	name	main
+a	3	parameters	words
+n	3	binding	Plain
+a	3	names	words
+a	3	names	len
+a	3	names	t
+n	3	statements	FunctionDeclaration
+n	5	1	FunctionDefinition
+a	6	name	len
+a	6	parameters	r
+n	6	binding	Patterned
+n	7	items	Parameter
+n	8	pattern	ArrayPattern
+n	9	2	RestOf
+n	10	1	Leaf
+n	11	1	ToName
+a	12	1	r
+a	12	2	Unresolved
+a	12	3	5	20
+n	8	default	NoDefault
+n	7	rest	NoRest
+a	6	names	r
+n	6	statements	Return
+n	15	1	Member
+n	16	1	Name
+a	17	1	r
+a	17	2	Unresolved
+a	17	3	6	12
+a	16	2	length
+a	16	3	6	13
+a	6	capture	CapturesNothing
+a	6	form	Ordinary
+a	6	at	5	3
+a	5	2	Unresolved
+n	3	statements	Declare
+a	18	1	Let
+n	18	2	Declarator
+n	19	pattern	Leaf
+n	20	1	ToName
+a	21	1	t
+a	21	2	Unresolved
+a	21	3	8	7
+n	19	init	Initialized
+n	22	1	Number
+a	23	1	0000000000000000
+a	23	2	Integer
+a	19	at	8	7
+n	3	statements	ForOf
+n	24	1	ForOfLoop
+a	25	binding	Const
+n	25	pattern	Leaf
+n	26	1	ToName
+a	27	1	w
+a	27	2	Unresolved
+a	27	3	9	14
+a	25	names	w
+n	25	iterable	Name
+a	28	1	words
+a	28	2	Unresolved
+a	28	3	9	19
+n	25	body	BlockStatement
+n	29	1	Block
+n	30	statements	Expression
+n	31	1	Call
+n	32	1	Name
+a	33	1	len
+a	33	2	Unresolved
+a	33	3	9	28
+n	32	2	Single
+n	34	1	Name
+a	35	1	w
+a	35	2	Unresolved
+a	35	3	9	32
+a	32	3	9	31
+n	30	statements	Expression
+n	36	1	Update
+n	37	1	ToName
+a	38	1	t
+a	38	2	Unresolved
+a	38	3	9	36
+a	37	2	Increment
+a	37	3	Postfix
+a	37	4	9	36
+n	30	scoping	Unscoped
+a	30	capture	CapturesNothing
+a	25	capture	CapturesNothing
+a	25	at	9	14
+n	3	statements	Return
+n	40	1	Name
+a	41	1	t
+a	41	2	Unresolved
+a	41	3	10	10
+a	3	capture	Captures
+a	3	form	Ordinary
+a	3	at	4	1
+a	2	2	Unresolved
+n	1	statements	Expression
+n	42	1	Call
+n	43	1	Member
+n	44	1	Name
+a	45	1	console
+a	45	2	Unresolved
+a	45	3	16	1
+a	44	2	log
+a	44	3	16	8
+n	43	2	Single
+n	46	1	Call
+n	47	1	Name
+a	48	1	main
+a	48	2	Unresolved
+a	48	3	16	13
+n	47	2	Single
+n	49	1	ArrayLit
+n	50	1	Single
+n	51	1	Text
+a	52	1	ab
+n	50	1	Single
+n	53	1	Text
+a	54	1	c
+a	50	2	16	18
+a	47	3	16	17
+a	43	3	16	12
+n	1	scoping	Scoped
+a	55	1	main
+a	1	capture	Captures

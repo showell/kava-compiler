@@ -1,0 +1,156 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	Declare
+a	2	1	Let
+n	2	2	Declarator
+n	3	pattern	Leaf
+n	4	1	ToName
+a	5	1	#methods Counter
+a	5	2	Local	0	0
+a	5	3	2	1
+n	3	init	Initialized
+n	6	1	ObjectLit
+a	3	at	2	1
+n	2	2	Declarator
+n	8	pattern	Leaf
+n	9	1	ToName
+a	10	1	#construct Counter
+a	10	2	Local	0	1
+a	10	3	2	1
+n	8	init	Initialized
+n	11	1	Function
+n	12	1	FunctionDefinition
+a	13	name	
+a	13	parameters	this
+a	13	parameters	start
+n	13	binding	Patterned
+n	14	items	Parameter
+n	15	pattern	Leaf
+n	16	1	ToName
+a	17	1	this
+a	17	2	Local	0	0
+a	17	3	2	1
+n	15	default	NoDefault
+n	14	items	Parameter
+n	19	pattern	Leaf
+n	20	1	ToName
+a	21	1	start
+a	21	2	Local	0	1
+a	21	3	3	15
+n	19	default	Defaulted
+n	22	1	Number
+a	23	1	0000000000000000
+a	23	2	Integer
+n	14	rest	NoRest
+a	13	names	this
+a	13	names	start
+n	13	statements	Expression
+n	25	1	Assign
+n	26	1	ToMember
+n	27	1	Name
+a	28	1	this
+a	28	2	Local	0	0
+a	28	3	4	5
+a	27	2	count
+a	26	2	Set
+n	26	3	Name
+a	29	1	start
+a	29	2	Local	0	1
+a	29	3	4	18
+a	26	4	4	5
+a	13	capture	CapturesNothing
+a	13	form	Ordinary
+a	13	at	3	3
+a	8	at	2	1
+n	2	2	Declarator
+n	30	pattern	Leaf
+n	31	1	ToName
+a	32	1	Counter
+a	32	2	Local	0	2
+a	32	3	2	1
+n	30	init	Initialized
+n	33	1	Function
+n	34	1	FunctionDefinition
+a	35	name	Counter
+a	35	parameters	#arguments
+n	35	binding	Patterned
+n	36	rest	RestOf
+n	37	1	Leaf
+n	38	1	ToName
+a	39	1	#arguments
+a	39	2	Local	0	0
+a	39	3	2	1
+a	35	names	#arguments
+a	35	names	this
+n	35	statements	Declare
+a	40	1	Const
+n	40	2	Declarator
+n	41	pattern	Leaf
+n	42	1	ToName
+a	43	1	this
+a	43	2	Local	0	1
+a	43	3	2	1
+n	41	init	Initialized
+n	44	1	Instance
+a	45	1	Counter
+n	45	2	Name
+a	46	1	#methods Counter
+a	46	2	Local	1	0
+a	46	3	2	1
+a	41	at	2	1
+n	35	statements	Expression
+n	47	1	Call
+n	48	1	Name
+a	49	1	#construct Counter
+a	49	2	Local	1	1
+a	49	3	2	1
+n	48	2	Single
+n	50	1	Name
+a	51	1	this
+a	51	2	Local	0	1
+a	51	3	2	1
+n	48	2	Spread
+n	52	1	Name
+a	53	1	#arguments
+a	53	2	Local	0	0
+a	53	3	2	1
+a	52	2	2	1
+a	48	3	2	1
+n	35	statements	Return
+n	54	1	Name
+a	55	1	this
+a	55	2	Local	0	1
+a	55	3	2	1
+a	35	capture	CapturesNothing
+a	35	form	MakesInstances
+a	35	at	2	1
+a	30	at	2	1
+n	1	statements	Expression
+n	56	1	Call
+n	57	1	Member
+n	58	1	Name
+a	59	1	console
+a	59	2	Global	0
+a	59	3	7	1
+a	58	2	log
+a	58	3	7	8
+n	57	2	Single
+n	60	1	Member
+n	61	1	Call
+n	62	1	Name
+a	63	1	Counter
+a	63	2	Local	0	2
+a	63	3	7	17
+n	62	2	Single
+n	64	1	Number
+a	65	1	4000000000000000
+a	65	2	Integer
+a	62	3	7	13
+a	61	2	count
+a	61	3	7	27
+a	57	3	7	12
+n	1	scoping	Scoped
+a	66	1	#methods Counter
+a	66	1	#construct Counter
+a	66	1	Counter
+a	1	capture	Captures

@@ -1,0 +1,229 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	FunctionDeclaration
+n	2	1	FunctionDefinition
+a	3	name	total
+a	3	parameters	vs
+n	3	binding	Plain
+a	3	names	vs
+a	3	names	s
+n	3	statements	Declare
+a	5	1	Let
+n	5	2	Declarator
+n	6	pattern	Leaf
+n	7	1	ToName
+a	8	1	s
+a	8	2	Local	0	1
+a	8	3	3	7
+n	6	init	Initialized
+n	9	1	Number
+a	10	1	0000000000000000
+a	10	2	Integer
+a	6	at	3	7
+n	3	statements	ForOf
+n	11	1	ForOfLoop
+a	12	binding	Const
+n	12	pattern	Leaf
+n	13	1	ToName
+a	14	1	v
+a	14	2	Local	0	0
+a	14	3	4	14
+a	12	names	v
+n	12	iterable	Name
+a	15	1	vs
+a	15	2	Local	0	0
+a	15	3	4	19
+n	12	body	Expression
+n	16	1	Assign
+n	17	1	ToName
+a	18	1	s
+a	18	2	Local	1	1
+a	18	3	4	23
+a	17	2	Combine	Add
+n	17	3	Name
+a	19	1	v
+a	19	2	Local	0	0
+a	19	3	4	28
+a	17	4	4	23
+a	12	capture	CapturesNothing
+a	12	at	4	14
+n	3	statements	Return
+n	20	1	Name
+a	21	1	s
+a	21	2	Local	0	1
+a	21	3	5	10
+a	3	capture	CapturesNothing
+a	3	form	Ordinary
+a	3	at	2	1
+a	2	2	Local	0	0
+n	1	statements	FunctionDeclaration
+n	22	1	FunctionDefinition
+a	23	name	scan
+a	23	parameters	k
+n	23	binding	Plain
+a	23	names	k
+a	23	names	t
+n	23	statements	Declare
+a	25	1	Let
+n	25	2	Declarator
+n	26	pattern	Leaf
+n	27	1	ToName
+a	28	1	t
+a	28	2	Local	0	1
+a	28	3	11	7
+n	26	init	Initialized
+n	29	1	Number
+a	30	1	0000000000000000
+a	30	2	Integer
+a	26	at	11	7
+n	23	statements	For
+n	31	1	ForLoop
+a	32	names	i
+n	32	init	Declare
+a	33	1	Let
+n	33	2	Declarator
+n	34	pattern	Leaf
+n	35	1	ToName
+a	36	1	i
+a	36	2	Local	0	0
+a	36	3	12	12
+n	34	init	Initialized
+n	37	1	Number
+a	38	1	0000000000000000
+a	38	2	Integer
+a	34	at	12	12
+n	32	test	Tested
+n	39	1	Binary
+a	40	1	Less
+n	40	2	Name
+a	41	1	i
+a	41	2	Local	0	0
+a	41	3	12	24
+n	40	3	Name
+a	42	1	k
+a	42	2	Local	1	0
+a	42	3	12	28
+a	40	4	12	26
+n	32	update	Updated
+n	43	1	Update
+n	44	1	ToName
+a	45	1	i
+a	45	2	Local	0	0
+a	45	3	12	31
+a	44	2	Increment
+a	44	3	Postfix
+a	44	4	12	31
+n	32	body	Expression
+n	46	1	Update
+n	47	1	ToName
+a	48	1	t
+a	48	2	Local	1	1
+a	48	3	12	36
+a	47	2	Increment
+a	47	3	Postfix
+a	47	4	12	36
+a	32	capture	CapturesNothing
+n	23	statements	Return
+n	49	1	Name
+a	50	1	t
+a	50	2	Local	0	1
+a	50	3	13	10
+a	23	capture	CapturesNothing
+a	23	form	Ordinary
+a	23	at	10	1
+a	22	2	Local	0	1
+n	1	statements	FunctionDeclaration
+n	51	1	FunctionDefinition
+a	52	name	work
+a	52	parameters	xs
+a	52	parameters	ys
+n	52	binding	Plain
+a	52	names	xs
+a	52	names	ys
+a	52	names	o
+a	52	names	s
+n	52	statements	Declare
+a	54	1	Const
+n	54	2	Declarator
+n	55	pattern	Leaf
+n	56	1	ToName
+a	57	1	o
+a	57	2	Local	0	2
+a	57	3	19	9
+n	55	init	Initialized
+n	58	1	ObjectLit
+n	59	1	Field
+n	60	1	Property
+a	61	key	a
+n	61	value	Name
+a	62	1	ys
+a	62	2	Local	0	1
+a	62	3	19	32
+a	55	at	19	9
+n	52	statements	Declare
+a	63	1	Let
+n	63	2	Declarator
+n	64	pattern	Leaf
+n	65	1	ToName
+a	66	1	s
+a	66	2	Local	0	3
+a	66	3	20	7
+n	64	init	Initialized
+n	67	1	Number
+a	68	1	0000000000000000
+a	68	2	Integer
+a	64	at	20	7
+n	52	statements	ForOf
+n	69	1	ForOfLoop
+a	70	binding	Const
+n	70	pattern	Leaf
+n	71	1	ToName
+a	72	1	z
+a	72	2	Local	0	0
+a	72	3	21	14
+a	70	names	z
+n	70	iterable	Member
+n	73	1	Name
+a	74	1	o
+a	74	2	Local	0	2
+a	74	3	21	19
+a	73	2	a
+a	73	3	21	20
+n	70	body	Expression
+n	75	1	Assign
+n	76	1	ToName
+a	77	1	s
+a	77	2	Local	1	3
+a	77	3	21	24
+a	76	2	Combine	Add
+n	76	3	Name
+a	78	1	z
+a	78	2	Local	0	0
+a	78	3	21	29
+a	76	4	21	24
+a	70	capture	CapturesNothing
+a	70	at	21	14
+n	52	statements	Return
+n	79	1	Binary
+a	80	1	Add
+n	80	2	Name
+a	81	1	s
+a	81	2	Local	0	3
+a	81	3	22	10
+n	80	3	Member
+n	82	1	Name
+a	83	1	xs
+a	83	2	Local	0	0
+a	83	3	22	14
+a	82	2	length
+a	82	3	22	16
+a	80	4	22	12
+a	52	capture	CapturesNothing
+a	52	form	Ordinary
+a	52	at	18	1
+a	51	2	Local	0	2
+n	1	scoping	Scoped
+a	84	1	total
+a	84	1	scan
+a	84	1	work
+a	1	capture	Captures

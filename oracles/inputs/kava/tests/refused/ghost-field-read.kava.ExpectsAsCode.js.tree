@@ -1,0 +1,174 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	Declare
+a	2	1	Let
+n	2	2	Declarator
+n	3	pattern	Leaf
+n	4	1	ToName
+a	5	1	#methods Ledger
+a	5	2	Local	0	0
+a	5	3	2	1
+n	3	init	Initialized
+n	6	1	ObjectLit
+n	7	1	Field
+n	8	1	Property
+a	9	key	post
+n	9	value	Function
+n	10	1	FunctionDefinition
+a	11	name	post
+a	11	parameters	this
+a	11	parameters	amount
+n	11	binding	Plain
+a	11	names	this
+a	11	names	amount
+n	11	statements	Expression
+n	13	1	Assign
+n	14	1	ToMember
+n	15	1	Name
+a	16	1	this
+a	16	2	Local	0	0
+a	16	3	5	18
+a	15	2	balance
+a	14	2	Combine	Add
+n	14	3	Name
+a	17	1	amount
+a	17	2	Local	0	1
+a	17	3	5	34
+a	14	4	5	18
+a	11	capture	CapturesNothing
+a	11	form	Method
+a	11	at	5	3
+a	3	at	2	1
+n	2	2	Declarator
+n	18	pattern	Leaf
+n	19	1	ToName
+a	20	1	#construct Ledger
+a	20	2	Local	0	1
+a	20	3	2	1
+n	18	init	Initialized
+n	21	1	Function
+n	22	1	FunctionDefinition
+a	23	name	
+a	23	parameters	this
+n	23	binding	Plain
+a	23	names	this
+n	23	statements	Expression
+n	25	1	Assign
+n	26	1	ToMember
+n	27	1	Name
+a	28	1	this
+a	28	2	Local	0	0
+a	28	3	4	19
+a	27	2	balance
+a	26	2	Set
+n	26	3	Number
+a	29	1	0000000000000000
+a	29	2	Integer
+a	26	4	4	19
+a	23	capture	CapturesNothing
+a	23	form	Ordinary
+a	23	at	4	3
+a	18	at	2	1
+n	2	2	Declarator
+n	30	pattern	Leaf
+n	31	1	ToName
+a	32	1	Ledger
+a	32	2	Local	0	2
+a	32	3	2	1
+n	30	init	Initialized
+n	33	1	Function
+n	34	1	FunctionDefinition
+a	35	name	Ledger
+n	35	binding	Plain
+a	35	names	this
+n	35	statements	Declare
+a	37	1	Const
+n	37	2	Declarator
+n	38	pattern	Leaf
+n	39	1	ToName
+a	40	1	this
+a	40	2	Local	0	0
+a	40	3	2	1
+n	38	init	Initialized
+n	41	1	Instance
+a	42	1	Ledger
+n	42	2	Name
+a	43	1	#methods Ledger
+a	43	2	Local	1	0
+a	43	3	2	1
+a	38	at	2	1
+n	35	statements	Expression
+n	44	1	Call
+n	45	1	Name
+a	46	1	#construct Ledger
+a	46	2	Local	1	1
+a	46	3	2	1
+n	45	2	Single
+n	47	1	Name
+a	48	1	this
+a	48	2	Local	0	0
+a	48	3	2	1
+a	45	3	2	1
+n	35	statements	Return
+n	49	1	Name
+a	50	1	this
+a	50	2	Local	0	0
+a	50	3	2	1
+a	35	capture	CapturesNothing
+a	35	form	MakesInstances
+a	35	at	2	1
+a	30	at	2	1
+n	1	statements	Declare
+a	51	1	Const
+n	51	2	Declarator
+n	52	pattern	Leaf
+n	53	1	ToName
+a	54	1	ledger
+a	54	2	Local	0	3
+a	54	3	7	7
+n	52	init	Initialized
+n	55	1	Call
+n	56	1	Name
+a	57	1	Ledger
+a	57	2	Local	0	2
+a	57	3	7	20
+a	56	3	7	16
+a	52	at	7	7
+n	1	statements	Expression
+n	58	1	Call
+n	59	1	Member
+n	60	1	Name
+a	61	1	ledger
+a	61	2	Local	0	3
+a	61	3	8	1
+a	60	2	post
+a	60	3	8	7
+n	59	2	Single
+n	62	1	Number
+a	63	1	4008000000000000
+a	63	2	Integer
+a	59	3	8	12
+n	1	statements	Expression
+n	64	1	Call
+n	65	1	Member
+n	66	1	Name
+a	67	1	console
+a	67	2	Global	0
+a	67	3	10	1
+a	66	2	log
+a	66	3	10	8
+n	65	2	Single
+n	68	1	Member
+n	69	1	Name
+a	70	1	ledger
+a	70	2	Local	0	3
+a	70	3	10	13
+a	69	2	total
+a	69	3	10	19
+a	65	3	10	12
+n	1	scoping	Scoped
+a	71	1	#methods Ledger
+a	71	1	#construct Ledger
+a	71	1	Ledger
+a	71	1	ledger
+a	1	capture	Captures

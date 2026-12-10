@@ -1,0 +1,68 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	FunctionDeclaration
+n	2	1	FunctionDefinition
+a	3	name	grow
+a	3	parameters	xs
+n	3	binding	Plain
+a	3	names	xs
+n	3	statements	Expression
+n	5	1	Call
+n	6	1	Member
+n	7	1	Name
+a	8	1	xs
+a	8	2	Local	0	0
+a	8	3	3	3
+a	7	2	push
+a	7	3	3	5
+n	6	2	Single
+n	9	1	Number
+a	10	1	3ff0000000000000
+a	10	2	Integer
+a	6	3	3	10
+n	3	statements	Return
+n	11	1	Member
+n	12	1	Name
+a	13	1	xs
+a	13	2	Local	0	0
+a	13	3	4	10
+a	12	2	length
+a	12	3	4	12
+a	3	capture	CapturesNothing
+a	3	form	Ordinary
+a	3	at	2	1
+a	2	2	Local	0	0
+n	1	statements	Declare
+a	14	1	Let
+n	14	2	Declarator
+n	15	pattern	Leaf
+n	16	1	ToName
+a	17	1	ys
+a	17	2	Local	0	1
+a	17	3	6	5
+n	15	init	Initialized
+n	18	1	ArrayLit
+a	19	2	6	10
+a	15	at	6	5
+n	1	statements	Expression
+n	20	1	Call
+n	21	1	Member
+n	22	1	Name
+a	23	1	console
+a	23	2	Global	0
+a	23	3	8	1
+a	22	2	log
+a	22	3	8	8
+n	21	2	Single
+n	24	1	Member
+n	25	1	Name
+a	26	1	ys
+a	26	2	Local	0	1
+a	26	3	8	13
+a	25	2	length
+a	25	3	8	15
+a	21	3	8	12
+n	1	scoping	Scoped
+a	27	1	grow
+a	27	1	ys
+a	1	capture	Captures

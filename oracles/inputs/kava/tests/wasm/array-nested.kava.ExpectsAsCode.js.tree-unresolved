@@ -1,0 +1,1270 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	FunctionDeclaration
+n	2	1	FunctionDefinition
+a	3	name	grid
+a	3	parameters	rows
+a	3	parameters	cols
+n	3	binding	Plain
+a	3	names	rows
+a	3	names	cols
+a	3	names	g
+n	3	statements	Declare
+a	5	1	Const
+n	5	2	Declarator
+n	6	pattern	Leaf
+n	7	1	ToName
+a	8	1	g
+a	8	2	Unresolved
+a	8	3	8	9
+n	6	init	Initialized
+n	9	1	ArrayLit
+a	10	2	8	22
+a	6	at	8	9
+n	3	statements	For
+n	11	1	ForLoop
+a	12	names	r
+n	12	init	Declare
+a	13	1	Let
+n	13	2	Declarator
+n	14	pattern	Leaf
+n	15	1	ToName
+a	16	1	r
+a	16	2	Unresolved
+a	16	3	9	12
+n	14	init	Initialized
+n	17	1	Number
+a	18	1	0000000000000000
+a	18	2	Integer
+a	14	at	9	12
+n	12	test	Tested
+n	19	1	Binary
+a	20	1	Less
+n	20	2	Name
+a	21	1	r
+a	21	2	Unresolved
+a	21	3	9	24
+n	20	3	Name
+a	22	1	rows
+a	22	2	Unresolved
+a	22	3	9	28
+a	20	4	9	26
+n	12	update	Updated
+n	23	1	Update
+n	24	1	ToName
+a	25	1	r
+a	25	2	Unresolved
+a	25	3	9	34
+a	24	2	Increment
+a	24	3	Postfix
+a	24	4	9	34
+n	12	body	BlockStatement
+n	26	1	Block
+n	27	statements	Declare
+a	28	1	Const
+n	28	2	Declarator
+n	29	pattern	Leaf
+n	30	1	ToName
+a	31	1	row
+a	31	2	Unresolved
+a	31	3	10	11
+n	29	init	Initialized
+n	32	1	ArrayLit
+a	33	2	10	24
+a	29	at	10	11
+n	27	statements	For
+n	34	1	ForLoop
+a	35	names	c
+n	35	init	Declare
+a	36	1	Let
+n	36	2	Declarator
+n	37	pattern	Leaf
+n	38	1	ToName
+a	39	1	c
+a	39	2	Unresolved
+a	39	3	11	14
+n	37	init	Initialized
+n	40	1	Number
+a	41	1	0000000000000000
+a	41	2	Integer
+a	37	at	11	14
+n	35	test	Tested
+n	42	1	Binary
+a	43	1	Less
+n	43	2	Name
+a	44	1	c
+a	44	2	Unresolved
+a	44	3	11	26
+n	43	3	Name
+a	45	1	cols
+a	45	2	Unresolved
+a	45	3	11	30
+a	43	4	11	28
+n	35	update	Updated
+n	46	1	Update
+n	47	1	ToName
+a	48	1	c
+a	48	2	Unresolved
+a	48	3	11	36
+a	47	2	Increment
+a	47	3	Postfix
+a	47	4	11	36
+n	35	body	Expression
+n	49	1	Call
+n	50	1	Member
+n	51	1	Name
+a	52	1	row
+a	52	2	Unresolved
+a	52	3	11	41
+a	51	2	push
+a	51	3	11	44
+n	50	2	Single
+n	53	1	Binary
+a	54	1	Add
+n	54	2	Binary
+a	55	1	Multiply
+n	55	2	Name
+a	56	1	r
+a	56	2	Unresolved
+a	56	3	11	50
+n	55	3	Name
+a	57	1	cols
+a	57	2	Unresolved
+a	57	3	11	54
+a	55	4	11	52
+n	54	3	Name
+a	58	1	c
+a	58	2	Unresolved
+a	58	3	11	61
+a	54	4	11	59
+a	50	3	11	49
+a	35	capture	CapturesNothing
+n	27	statements	Expression
+n	59	1	Call
+n	60	1	Member
+n	61	1	Name
+a	62	1	g
+a	62	2	Unresolved
+a	62	3	12	5
+a	61	2	push
+a	61	3	12	6
+n	60	2	Single
+n	63	1	Name
+a	64	1	row
+a	64	2	Unresolved
+a	64	3	12	12
+a	60	3	12	11
+n	27	scoping	Scoped
+a	65	1	row
+a	27	capture	CapturesNothing
+a	12	capture	CapturesNothing
+n	3	statements	Return
+n	66	1	Name
+a	67	1	g
+a	67	2	Unresolved
+a	67	3	14	10
+a	3	capture	CapturesNothing
+a	3	form	Ordinary
+a	3	at	7	1
+a	2	2	Unresolved
+n	1	statements	FunctionDeclaration
+n	68	1	FunctionDefinition
+a	69	name	row
+a	69	parameters	g
+a	69	parameters	k
+n	69	binding	Plain
+a	69	names	g
+a	69	names	k
+a	69	names	i
+n	69	statements	Declare
+a	71	1	Let
+n	71	2	Declarator
+n	72	pattern	Leaf
+n	73	1	ToName
+a	74	1	i
+a	74	2	Unresolved
+a	74	3	18	7
+n	72	init	Initialized
+n	75	1	Number
+a	76	1	0000000000000000
+a	76	2	Integer
+a	72	at	18	7
+n	69	statements	ForOf
+n	77	1	ForOfLoop
+a	78	binding	Const
+n	78	pattern	Leaf
+n	79	1	ToName
+a	80	1	r
+a	80	2	Unresolved
+a	80	3	19	14
+a	78	names	r
+n	78	iterable	Name
+a	81	1	g
+a	81	2	Unresolved
+a	81	3	19	19
+n	78	body	BlockStatement
+n	82	1	Block
+n	83	statements	If
+n	84	1	Binary
+a	85	1	StrictEqual
+n	85	2	Name
+a	86	1	i
+a	86	2	Unresolved
+a	86	3	20	9
+n	85	3	Name
+a	87	1	k
+a	87	2	Unresolved
+a	87	3	20	15
+a	85	4	20	11
+n	84	2	Return
+n	88	1	Name
+a	89	1	r
+a	89	2	Unresolved
+a	89	3	20	25
+n	84	3	Empty
+n	83	statements	Expression
+n	91	1	Update
+n	92	1	ToName
+a	93	1	i
+a	93	2	Unresolved
+a	93	3	21	5
+a	92	2	Increment
+a	92	3	Postfix
+a	92	4	21	5
+n	83	scoping	Unscoped
+a	83	capture	CapturesNothing
+a	78	capture	CapturesNothing
+a	78	at	19	14
+n	69	statements	Return
+n	95	1	ArrayLit
+a	96	2	23	10
+a	69	capture	CapturesNothing
+a	69	form	Ordinary
+a	69	at	17	1
+a	68	2	Unresolved
+n	1	statements	FunctionDeclaration
+n	97	1	FunctionDefinition
+a	98	name	words
+a	98	parameters	g
+a	98	parameters	k
+n	98	binding	Plain
+a	98	names	g
+a	98	names	k
+a	98	names	i
+n	98	statements	Declare
+a	100	1	Let
+n	100	2	Declarator
+n	101	pattern	Leaf
+n	102	1	ToName
+a	103	1	i
+a	103	2	Unresolved
+a	103	3	27	7
+n	101	init	Initialized
+n	104	1	Number
+a	105	1	0000000000000000
+a	105	2	Integer
+a	101	at	27	7
+n	98	statements	ForOf
+n	106	1	ForOfLoop
+a	107	binding	Const
+n	107	pattern	Leaf
+n	108	1	ToName
+a	109	1	r
+a	109	2	Unresolved
+a	109	3	28	14
+a	107	names	r
+n	107	iterable	Name
+a	110	1	g
+a	110	2	Unresolved
+a	110	3	28	19
+n	107	body	BlockStatement
+n	111	1	Block
+n	112	statements	If
+n	113	1	Binary
+a	114	1	StrictEqual
+n	114	2	Name
+a	115	1	i
+a	115	2	Unresolved
+a	115	3	29	9
+n	114	3	Name
+a	116	1	k
+a	116	2	Unresolved
+a	116	3	29	15
+a	114	4	29	11
+n	113	2	Return
+n	117	1	Name
+a	118	1	r
+a	118	2	Unresolved
+a	118	3	29	25
+n	113	3	Empty
+n	112	statements	Expression
+n	120	1	Update
+n	121	1	ToName
+a	122	1	i
+a	122	2	Unresolved
+a	122	3	30	5
+a	121	2	Increment
+a	121	3	Postfix
+a	121	4	30	5
+n	112	scoping	Unscoped
+a	112	capture	CapturesNothing
+a	107	capture	CapturesNothing
+a	107	at	28	14
+n	98	statements	Return
+n	124	1	ArrayLit
+a	125	2	32	10
+a	98	capture	CapturesNothing
+a	98	form	Ordinary
+a	98	at	26	1
+a	97	2	Unresolved
+n	1	statements	FunctionDeclaration
+n	126	1	FunctionDefinition
+a	127	name	tree
+a	127	parameters	ts
+a	127	parameters	k
+n	127	binding	Plain
+a	127	names	ts
+a	127	names	k
+a	127	names	i
+n	127	statements	Declare
+a	129	1	Let
+n	129	2	Declarator
+n	130	pattern	Leaf
+n	131	1	ToName
+a	132	1	i
+a	132	2	Unresolved
+a	132	3	36	7
+n	130	init	Initialized
+n	133	1	Number
+a	134	1	0000000000000000
+a	134	2	Integer
+a	130	at	36	7
+n	127	statements	ForOf
+n	135	1	ForOfLoop
+a	136	binding	Const
+n	136	pattern	Leaf
+n	137	1	ToName
+a	138	1	t
+a	138	2	Unresolved
+a	138	3	37	14
+a	136	names	t
+n	136	iterable	Name
+a	139	1	ts
+a	139	2	Unresolved
+a	139	3	37	19
+n	136	body	BlockStatement
+n	140	1	Block
+n	141	statements	If
+n	142	1	Binary
+a	143	1	StrictEqual
+n	143	2	Name
+a	144	1	i
+a	144	2	Unresolved
+a	144	3	38	9
+n	143	3	Name
+a	145	1	k
+a	145	2	Unresolved
+a	145	3	38	15
+a	143	4	38	11
+n	142	2	Return
+n	146	1	Name
+a	147	1	t
+a	147	2	Unresolved
+a	147	3	38	25
+n	142	3	Empty
+n	141	statements	Expression
+n	149	1	Update
+n	150	1	ToName
+a	151	1	i
+a	151	2	Unresolved
+a	151	3	39	5
+a	150	2	Increment
+a	150	3	Postfix
+a	150	4	39	5
+n	141	scoping	Unscoped
+a	141	capture	CapturesNothing
+a	136	capture	CapturesNothing
+a	136	at	37	14
+n	127	statements	Return
+n	153	1	ObjectLit
+n	154	1	Field
+n	155	1	Property
+a	156	key	id
+n	156	value	Number
+a	157	1	0000000000000000
+a	157	2	Integer
+n	154	1	Field
+n	158	1	Property
+a	159	key	kids
+n	159	value	ArrayLit
+a	160	2	41	25
+a	127	capture	CapturesNothing
+a	127	form	Ordinary
+a	127	at	35	1
+a	126	2	Unresolved
+n	1	statements	FunctionDeclaration
+n	161	1	FunctionDefinition
+a	162	name	kid
+a	162	parameters	ks
+a	162	parameters	k
+n	162	binding	Plain
+a	162	names	ks
+a	162	names	k
+a	162	names	i
+n	162	statements	Declare
+a	164	1	Let
+n	164	2	Declarator
+n	165	pattern	Leaf
+n	166	1	ToName
+a	167	1	i
+a	167	2	Unresolved
+a	167	3	45	7
+n	165	init	Initialized
+n	168	1	Number
+a	169	1	0000000000000000
+a	169	2	Integer
+a	165	at	45	7
+n	162	statements	ForOf
+n	170	1	ForOfLoop
+a	171	binding	Const
+n	171	pattern	Leaf
+n	172	1	ToName
+a	173	1	t
+a	173	2	Unresolved
+a	173	3	46	14
+a	171	names	t
+n	171	iterable	Name
+a	174	1	ks
+a	174	2	Unresolved
+a	174	3	46	19
+n	171	body	BlockStatement
+n	175	1	Block
+n	176	statements	If
+n	177	1	Binary
+a	178	1	StrictEqual
+n	178	2	Name
+a	179	1	i
+a	179	2	Unresolved
+a	179	3	47	9
+n	178	3	Name
+a	180	1	k
+a	180	2	Unresolved
+a	180	3	47	15
+a	178	4	47	11
+n	177	2	Return
+n	181	1	Name
+a	182	1	t
+a	182	2	Unresolved
+a	182	3	47	25
+n	177	3	Empty
+n	176	statements	Expression
+n	184	1	Update
+n	185	1	ToName
+a	186	1	i
+a	186	2	Unresolved
+a	186	3	48	5
+a	185	2	Increment
+a	185	3	Postfix
+a	185	4	48	5
+n	176	scoping	Unscoped
+a	176	capture	CapturesNothing
+a	171	capture	CapturesNothing
+a	171	at	46	14
+n	162	statements	Return
+n	188	1	ObjectLit
+n	189	1	Field
+n	190	1	Property
+a	191	key	id
+n	191	value	Number
+a	192	1	0000000000000000
+a	192	2	Integer
+a	162	capture	CapturesNothing
+a	162	form	Ordinary
+a	162	at	44	1
+a	161	2	Unresolved
+n	1	statements	Declare
+a	193	1	Const
+n	193	2	Declarator
+n	194	pattern	Leaf
+n	195	1	ToName
+a	196	1	g
+a	196	2	Unresolved
+a	196	3	53	7
+n	194	init	Initialized
+n	197	1	Call
+n	198	1	Name
+a	199	1	grid
+a	199	2	Unresolved
+a	199	3	53	20
+n	198	2	Single
+n	200	1	Number
+a	201	1	4010000000000000
+a	201	2	Integer
+n	198	2	Single
+n	202	1	Number
+a	203	1	4014000000000000
+a	203	2	Integer
+a	198	3	53	24
+a	194	at	53	7
+n	1	statements	Expression
+n	204	1	Assign
+n	205	1	ToIndex
+n	206	1	Call
+n	207	1	Name
+a	208	1	row
+a	208	2	Unresolved
+a	208	3	54	1
+n	207	2	Single
+n	209	1	Name
+a	210	1	g
+a	210	2	Unresolved
+a	210	3	54	5
+n	207	2	Single
+n	211	1	Number
+a	212	1	4000000000000000
+a	212	2	Integer
+a	207	3	54	4
+n	206	2	Number
+a	213	1	4008000000000000
+a	213	2	Integer
+a	205	2	Set
+n	205	3	Unary
+a	214	1	Negate
+n	214	2	Number
+a	215	1	3ff0000000000000
+a	215	2	Integer
+a	214	3	54	16
+a	205	4	54	1
+n	1	statements	Declare
+a	216	1	Let
+n	216	2	Declarator
+n	217	pattern	Leaf
+n	218	1	ToName
+a	219	1	s
+a	219	2	Unresolved
+a	219	3	55	5
+n	217	init	Initialized
+n	220	1	Number
+a	221	1	0000000000000000
+a	221	2	Integer
+a	217	at	55	5
+n	1	statements	ForOf
+n	222	1	ForOfLoop
+a	223	binding	Const
+n	223	pattern	Leaf
+n	224	1	ToName
+a	225	1	r
+a	225	2	Unresolved
+a	225	3	56	12
+a	223	names	r
+n	223	iterable	Name
+a	226	1	g
+a	226	2	Unresolved
+a	226	3	56	17
+n	223	body	BlockStatement
+n	227	1	Block
+n	228	statements	ForOf
+n	229	1	ForOfLoop
+a	230	binding	Const
+n	230	pattern	Leaf
+n	231	1	ToName
+a	232	1	x
+a	232	2	Unresolved
+a	232	3	57	14
+a	230	names	x
+n	230	iterable	Name
+a	233	1	r
+a	233	2	Unresolved
+a	233	3	57	19
+n	230	body	Expression
+n	234	1	Assign
+n	235	1	ToName
+a	236	1	s
+a	236	2	Unresolved
+a	236	3	57	22
+a	235	2	Set
+n	235	3	Binary
+a	237	1	Add
+n	237	2	Name
+a	238	1	s
+a	238	2	Unresolved
+a	238	3	57	26
+n	237	3	Name
+a	239	1	x
+a	239	2	Unresolved
+a	239	3	57	30
+a	237	4	57	28
+a	235	4	57	22
+a	230	capture	CapturesNothing
+a	230	at	57	14
+n	228	scoping	Unscoped
+a	228	capture	CapturesNothing
+a	223	capture	CapturesNothing
+a	223	at	56	12
+n	1	statements	Expression
+n	241	1	Call
+n	242	1	Member
+n	243	1	Name
+a	244	1	console
+a	244	2	Unresolved
+a	244	3	59	1
+a	243	2	log
+a	243	3	59	8
+n	242	2	Single
+n	245	1	Member
+n	246	1	Name
+a	247	1	g
+a	247	2	Unresolved
+a	247	3	59	13
+a	246	2	length
+a	246	3	59	14
+n	242	2	Single
+n	248	1	Member
+n	249	1	Call
+n	250	1	Name
+a	251	1	row
+a	251	2	Unresolved
+a	251	3	59	23
+n	250	2	Single
+n	252	1	Name
+a	253	1	g
+a	253	2	Unresolved
+a	253	3	59	27
+n	250	2	Single
+n	254	1	Number
+a	255	1	4008000000000000
+a	255	2	Integer
+a	250	3	59	26
+a	249	2	length
+a	249	3	59	32
+n	242	2	Single
+n	256	1	Index
+n	257	1	Call
+n	258	1	Name
+a	259	1	row
+a	259	2	Unresolved
+a	259	3	59	41
+n	258	2	Single
+n	260	1	Name
+a	261	1	g
+a	261	2	Unresolved
+a	261	3	59	45
+n	258	2	Single
+n	262	1	Number
+a	263	1	4000000000000000
+a	263	2	Integer
+a	258	3	59	44
+n	257	2	Number
+a	264	1	4008000000000000
+a	264	2	Integer
+a	257	3	59	50
+n	242	2	Single
+n	265	1	Index
+n	266	1	Call
+n	267	1	Name
+a	268	1	row
+a	268	2	Unresolved
+a	268	3	59	55
+n	267	2	Single
+n	269	1	Name
+a	270	1	g
+a	270	2	Unresolved
+a	270	3	59	59
+n	267	2	Single
+n	271	1	Number
+a	272	1	4008000000000000
+a	272	2	Integer
+a	267	3	59	58
+n	266	2	Number
+a	273	1	4010000000000000
+a	273	2	Integer
+a	266	3	59	64
+n	242	2	Single
+n	274	1	Name
+a	275	1	s
+a	275	2	Unresolved
+a	275	3	59	69
+a	242	3	59	12
+n	1	statements	Declare
+a	276	1	Const
+n	276	2	Declarator
+n	277	pattern	Leaf
+n	278	1	ToName
+a	279	1	rows
+a	279	2	Unresolved
+a	279	3	60	7
+n	277	init	Initialized
+n	280	1	ArrayLit
+n	281	1	Single
+n	282	1	ArrayLit
+n	283	1	Single
+n	284	1	Number
+a	285	1	3ff0000000000000
+a	285	2	Integer
+n	283	1	Single
+n	286	1	Number
+a	287	1	4000000000000000
+a	287	2	Integer
+a	283	2	60	24
+n	281	1	Single
+n	288	1	ArrayLit
+n	289	1	Single
+n	290	1	Number
+a	291	1	4008000000000000
+a	291	2	Integer
+a	289	2	60	32
+n	281	1	Single
+n	292	1	ArrayLit
+a	293	2	60	37
+a	281	2	60	23
+a	277	at	60	7
+n	1	statements	Expression
+n	294	1	Call
+n	295	1	Member
+n	296	1	Call
+n	297	1	Name
+a	298	1	row
+a	298	2	Unresolved
+a	298	3	61	1
+n	297	2	Single
+n	299	1	Name
+a	300	1	rows
+a	300	2	Unresolved
+a	300	3	61	5
+n	297	2	Single
+n	301	1	Number
+a	302	1	4000000000000000
+a	302	2	Integer
+a	297	3	61	4
+a	296	2	push
+a	296	3	61	13
+n	295	2	Single
+n	303	1	Number
+a	304	1	4010000000000000
+a	304	2	Integer
+a	295	3	61	18
+n	1	statements	Expression
+n	305	1	Call
+n	306	1	Member
+n	307	1	Name
+a	308	1	rows
+a	308	2	Unresolved
+a	308	3	62	1
+a	307	2	push
+a	307	3	62	5
+n	306	2	Single
+n	309	1	ArrayLit
+n	310	1	Single
+n	311	1	Number
+a	312	1	4014000000000000
+a	312	2	Integer
+n	310	1	Single
+n	313	1	Number
+a	314	1	4018000000000000
+a	314	2	Integer
+n	310	1	Single
+n	315	1	Number
+a	316	1	401c000000000000
+a	316	2	Integer
+a	310	2	62	11
+a	306	3	62	10
+n	1	statements	Expression
+n	317	1	Call
+n	318	1	Member
+n	319	1	Name
+a	320	1	console
+a	320	2	Unresolved
+a	320	3	63	1
+a	319	2	log
+a	319	3	63	8
+n	318	2	Single
+n	321	1	Member
+n	322	1	Name
+a	323	1	rows
+a	323	2	Unresolved
+a	323	3	63	13
+a	322	2	length
+a	322	3	63	17
+n	318	2	Single
+n	324	1	Index
+n	325	1	Call
+n	326	1	Name
+a	327	1	row
+a	327	2	Unresolved
+a	327	3	63	26
+n	326	2	Single
+n	328	1	Name
+a	329	1	rows
+a	329	2	Unresolved
+a	329	3	63	30
+n	326	2	Single
+n	330	1	Number
+a	331	1	4000000000000000
+a	331	2	Integer
+a	326	3	63	29
+n	325	2	Number
+a	332	1	0000000000000000
+a	332	2	Integer
+a	325	3	63	38
+n	318	2	Single
+n	333	1	Index
+n	334	1	Call
+n	335	1	Name
+a	336	1	row
+a	336	2	Unresolved
+a	336	3	63	43
+n	335	2	Single
+n	337	1	Name
+a	338	1	rows
+a	338	2	Unresolved
+a	338	3	63	47
+n	335	2	Single
+n	339	1	Number
+a	340	1	4008000000000000
+a	340	2	Integer
+a	335	3	63	46
+n	334	2	Number
+a	341	1	4000000000000000
+a	341	2	Integer
+a	334	3	63	55
+a	318	3	63	12
+n	1	statements	Declare
+a	342	1	Const
+n	342	2	Declarator
+n	343	pattern	Leaf
+n	344	1	ToName
+a	345	1	names
+a	345	2	Unresolved
+a	345	3	64	7
+n	343	init	Initialized
+n	346	1	ArrayLit
+n	347	1	Single
+n	348	1	ArrayLit
+n	349	1	Single
+n	350	1	Text
+a	351	1	a
+n	349	1	Single
+n	352	1	Text
+a	353	1	b
+a	349	2	64	28
+n	347	1	Single
+n	354	1	ArrayLit
+n	355	1	Single
+n	356	1	Text
+a	357	1	c
+a	355	2	64	40
+a	347	2	64	27
+a	343	at	64	7
+n	1	statements	Expression
+n	358	1	Call
+n	359	1	Member
+n	360	1	Call
+n	361	1	Name
+a	362	1	words
+a	362	2	Unresolved
+a	362	3	65	1
+n	361	2	Single
+n	363	1	Name
+a	364	1	names
+a	364	2	Unresolved
+a	364	3	65	7
+n	361	2	Single
+n	365	1	Number
+a	366	1	3ff0000000000000
+a	366	2	Integer
+a	361	3	65	6
+a	360	2	push
+a	360	3	65	16
+n	359	2	Single
+n	367	1	Text
+a	368	1	d
+a	359	3	65	21
+n	1	statements	Expression
+n	369	1	Call
+n	370	1	Member
+n	371	1	Name
+a	372	1	console
+a	372	2	Unresolved
+a	372	3	66	1
+a	371	2	log
+a	371	3	66	8
+n	370	2	Single
+n	373	1	Binary
+a	374	1	Add
+n	374	2	Index
+n	375	1	Call
+n	376	1	Name
+a	377	1	words
+a	377	2	Unresolved
+a	377	3	66	13
+n	376	2	Single
+n	378	1	Name
+a	379	1	names
+a	379	2	Unresolved
+a	379	3	66	19
+n	376	2	Single
+n	380	1	Number
+a	381	1	3ff0000000000000
+a	381	2	Integer
+a	376	3	66	18
+n	375	2	Number
+a	382	1	3ff0000000000000
+a	382	2	Integer
+a	375	3	66	28
+n	374	3	Index
+n	383	1	Call
+n	384	1	Name
+a	385	1	words
+a	385	2	Unresolved
+a	385	3	66	34
+n	384	2	Single
+n	386	1	Name
+a	387	1	names
+a	387	2	Unresolved
+a	387	3	66	40
+n	384	2	Single
+n	388	1	Number
+a	389	1	0000000000000000
+a	389	2	Integer
+a	384	3	66	39
+n	383	2	Number
+a	390	1	0000000000000000
+a	390	2	Integer
+a	383	3	66	49
+a	374	4	66	32
+a	370	3	66	12
+n	1	statements	Declare
+a	391	1	Const
+n	391	2	Declarator
+n	392	pattern	Leaf
+n	393	1	ToName
+a	394	1	trees
+a	394	2	Unresolved
+a	394	3	67	7
+n	392	init	Initialized
+n	395	1	ArrayLit
+a	396	2	67	51
+a	392	at	67	7
+n	1	statements	For
+n	397	1	ForLoop
+a	398	names	i
+n	398	init	Declare
+a	399	1	Let
+n	399	2	Declarator
+n	400	pattern	Leaf
+n	401	1	ToName
+a	402	1	i
+a	402	2	Unresolved
+a	402	3	68	10
+n	400	init	Initialized
+n	403	1	Number
+a	404	1	0000000000000000
+a	404	2	Integer
+a	400	at	68	10
+n	398	test	Tested
+n	405	1	Binary
+a	406	1	Less
+n	406	2	Name
+a	407	1	i
+a	407	2	Unresolved
+a	407	3	68	22
+n	406	3	Number
+a	408	1	4008000000000000
+a	408	2	Integer
+a	406	4	68	24
+n	398	update	Updated
+n	409	1	Update
+n	410	1	ToName
+a	411	1	i
+a	411	2	Unresolved
+a	411	3	68	29
+a	410	2	Increment
+a	410	3	Postfix
+a	410	4	68	29
+n	398	body	BlockStatement
+n	412	1	Block
+n	413	statements	Declare
+a	414	1	Const
+n	414	2	Declarator
+n	415	pattern	Leaf
+n	416	1	ToName
+a	417	1	kids
+a	417	2	Unresolved
+a	417	3	69	9
+n	415	init	Initialized
+n	418	1	ArrayLit
+a	419	2	69	31
+a	415	at	69	9
+n	413	statements	For
+n	420	1	ForLoop
+a	421	names	k
+n	421	init	Declare
+a	422	1	Let
+n	422	2	Declarator
+n	423	pattern	Leaf
+n	424	1	ToName
+a	425	1	k
+a	425	2	Unresolved
+a	425	3	70	12
+n	423	init	Initialized
+n	426	1	Number
+a	427	1	0000000000000000
+a	427	2	Integer
+a	423	at	70	12
+n	421	test	Tested
+n	428	1	Binary
+a	429	1	LessOrEqual
+n	429	2	Name
+a	430	1	k
+a	430	2	Unresolved
+a	430	3	70	24
+n	429	3	Name
+a	431	1	i
+a	431	2	Unresolved
+a	431	3	70	29
+a	429	4	70	26
+n	421	update	Updated
+n	432	1	Update
+n	433	1	ToName
+a	434	1	k
+a	434	2	Unresolved
+a	434	3	70	32
+a	433	2	Increment
+a	433	3	Postfix
+a	433	4	70	32
+n	421	body	Expression
+n	435	1	Call
+n	436	1	Member
+n	437	1	Name
+a	438	1	kids
+a	438	2	Unresolved
+a	438	3	70	37
+a	437	2	push
+a	437	3	70	41
+n	436	2	Single
+n	439	1	ObjectLit
+n	440	1	Field
+n	441	1	Property
+a	442	key	id
+n	442	value	Binary
+a	443	1	Add
+n	443	2	Binary
+a	444	1	Multiply
+n	444	2	Name
+a	445	1	i
+a	445	2	Unresolved
+a	445	3	70	53
+n	444	3	Number
+a	446	1	4024000000000000
+a	446	2	Integer
+a	444	4	70	55
+n	443	3	Name
+a	447	1	k
+a	447	2	Unresolved
+a	447	3	70	62
+a	443	4	70	60
+a	436	3	70	46
+a	421	capture	CapturesNothing
+n	413	statements	Expression
+n	448	1	Call
+n	449	1	Member
+n	450	1	Name
+a	451	1	trees
+a	451	2	Unresolved
+a	451	3	71	3
+a	450	2	push
+a	450	3	71	8
+n	449	2	Single
+n	452	1	ObjectLit
+n	453	1	Field
+n	454	1	Property
+a	455	key	id
+n	455	value	Name
+a	456	1	i
+a	456	2	Unresolved
+a	456	3	71	20
+n	453	1	Field
+n	457	1	Property
+a	458	key	kids
+n	458	value	Name
+a	459	1	kids
+a	459	2	Unresolved
+a	459	3	71	29
+a	449	3	71	13
+n	413	scoping	Scoped
+a	460	1	kids
+a	413	capture	CapturesNothing
+a	398	capture	CapturesNothing
+n	1	statements	Declare
+a	461	1	Let
+n	461	2	Declarator
+n	462	pattern	Leaf
+n	463	1	ToName
+a	464	1	ids
+a	464	2	Unresolved
+a	464	3	73	5
+n	462	init	Initialized
+n	465	1	Number
+a	466	1	0000000000000000
+a	466	2	Integer
+a	462	at	73	5
+n	1	statements	ForOf
+n	467	1	ForOfLoop
+a	468	binding	Const
+n	468	pattern	Leaf
+n	469	1	ToName
+a	470	1	t
+a	470	2	Unresolved
+a	470	3	74	12
+a	468	names	t
+n	468	iterable	Name
+a	471	1	trees
+a	471	2	Unresolved
+a	471	3	74	17
+n	468	body	BlockStatement
+n	472	1	Block
+n	473	statements	ForOf
+n	474	1	ForOfLoop
+a	475	binding	Const
+n	475	pattern	Leaf
+n	476	1	ToName
+a	477	1	k
+a	477	2	Unresolved
+a	477	3	75	14
+a	475	names	k
+n	475	iterable	Member
+n	478	1	Name
+a	479	1	t
+a	479	2	Unresolved
+a	479	3	75	19
+a	478	2	kids
+a	478	3	75	20
+n	475	body	Expression
+n	480	1	Assign
+n	481	1	ToName
+a	482	1	ids
+a	482	2	Unresolved
+a	482	3	75	27
+a	481	2	Set
+n	481	3	Binary
+a	483	1	Add
+n	483	2	Binary
+a	484	1	Add
+n	484	2	Name
+a	485	1	ids
+a	485	2	Unresolved
+a	485	3	75	33
+n	484	3	Member
+n	486	1	Name
+a	487	1	k
+a	487	2	Unresolved
+a	487	3	75	39
+a	486	2	id
+a	486	3	75	40
+a	484	4	75	37
+n	483	3	Member
+n	488	1	Name
+a	489	1	t
+a	489	2	Unresolved
+a	489	3	75	46
+a	488	2	id
+a	488	3	75	47
+a	483	4	75	44
+a	481	4	75	27
+a	475	capture	CapturesNothing
+a	475	at	75	14
+n	473	scoping	Unscoped
+a	473	capture	CapturesNothing
+a	468	capture	CapturesNothing
+a	468	at	74	12
+n	1	statements	Expression
+n	491	1	Call
+n	492	1	Member
+n	493	1	Name
+a	494	1	console
+a	494	2	Unresolved
+a	494	3	77	1
+a	493	2	log
+a	493	3	77	8
+n	492	2	Single
+n	495	1	Member
+n	496	1	Name
+a	497	1	trees
+a	497	2	Unresolved
+a	497	3	77	13
+a	496	2	length
+a	496	3	77	18
+n	492	2	Single
+n	498	1	Member
+n	499	1	Member
+n	500	1	Call
+n	501	1	Name
+a	502	1	tree
+a	502	2	Unresolved
+a	502	3	77	27
+n	501	2	Single
+n	503	1	Name
+a	504	1	trees
+a	504	2	Unresolved
+a	504	3	77	32
+n	501	2	Single
+n	505	1	Number
+a	506	1	4000000000000000
+a	506	2	Integer
+a	501	3	77	31
+a	500	2	kids
+a	500	3	77	41
+a	499	2	length
+a	499	3	77	46
+n	492	2	Single
+n	507	1	Member
+n	508	1	Call
+n	509	1	Name
+a	510	1	kid
+a	510	2	Unresolved
+a	510	3	77	55
+n	509	2	Single
+n	511	1	Member
+n	512	1	Call
+n	513	1	Name
+a	514	1	tree
+a	514	2	Unresolved
+a	514	3	77	59
+n	513	2	Single
+n	515	1	Name
+a	516	1	trees
+a	516	2	Unresolved
+a	516	3	77	64
+n	513	2	Single
+n	517	1	Number
+a	518	1	4000000000000000
+a	518	2	Integer
+a	513	3	77	63
+a	512	2	kids
+a	512	3	77	73
+n	509	2	Single
+n	519	1	Number
+a	520	1	4000000000000000
+a	520	2	Integer
+a	509	3	77	58
+a	508	2	id
+a	508	3	77	82
+n	492	2	Single
+n	521	1	Name
+a	522	1	ids
+a	522	2	Unresolved
+a	522	3	77	87
+a	492	3	77	12
+n	1	scoping	Scoped
+a	523	1	grid
+a	523	1	row
+a	523	1	words
+a	523	1	tree
+a	523	1	kid
+a	523	1	g
+a	523	1	s
+a	523	1	rows
+a	523	1	names
+a	523	1	trees
+a	523	1	ids
+a	1	capture	Captures

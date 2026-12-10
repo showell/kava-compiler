@@ -1,0 +1,55 @@
+kava-tokens 1
+token	Name	function	17	1	NewLine	17	1
+token	Name	score	17	10	SameLine	17	10
+token	Punct	(	17	15	SameLine	17	15
+token	Name	a	17	16	SameLine	17	16
+token	Punct	,	17	22	SameLine	17	22
+token	Name	b	17	24	SameLine	17	24
+token	Punct	)	17	30	SameLine	17	30
+token	Punct	{	17	37	SameLine	17	37
+token	Name	return	18	3	NewLine	18	3
+token	Name	a	18	10	SameLine	18	10
+token	Punct	+	20	5	NewLine	20	5
+token	Name	b	20	7	SameLine	20	7
+token	Punct	*	20	9	SameLine	20	9
+token	Number	4000000000000000	Integer	20	11	SameLine	20	11
+token	Punct	-	20	13	SameLine	20	13
+token	Name	a	20	15	SameLine	20	15
+token	Punct	;	22	5	NewLine	22	5
+token	Punct	}	23	1	NewLine	23	1
+token	Name	function	25	1	NewLine	25	1
+token	Name	label	25	10	SameLine	25	10
+token	Punct	(	25	15	SameLine	25	15
+token	Name	word	25	16	SameLine	25	16
+token	Punct	,	25	28	SameLine	25	28
+token	Name	count	25	30	SameLine	25	30
+token	Punct	)	25	40	SameLine	25	40
+token	Punct	{	25	50	SameLine	25	50
+token	Name	return	26	3	NewLine	26	3
+token	Name	word	26	10	SameLine	26	10
+token	Punct	+	28	5	NewLine	28	5
+token	Text	-	28	7	SameLine	28	7
+token	Punct	+	28	11	SameLine	28	11
+token	Name	count	28	13	SameLine	28	13
+token	Punct	;	30	5	NewLine	30	5
+token	Punct	}	31	1	NewLine	31	1
+token	Name	console	33	1	NewLine	33	1
+token	Punct	.	33	8	SameLine	33	8
+token	Name	log	33	9	SameLine	33	9
+token	Punct	(	33	12	SameLine	33	12
+token	Name	score	33	13	SameLine	33	13
+token	Punct	(	33	18	SameLine	33	18
+token	Number	4008000000000000	Integer	33	19	SameLine	33	19
+token	Punct	,	33	20	SameLine	33	20
+token	Number	4010000000000000	Integer	33	22	SameLine	33	22
+token	Punct	)	33	23	SameLine	33	23
+token	Punct	,	33	24	SameLine	33	24
+token	Name	label	33	26	SameLine	33	26
+token	Punct	(	33	31	SameLine	33	31
+token	Text	kava	33	32	SameLine	33	32
+token	Punct	,	33	38	SameLine	33	38
+token	Number	4000000000000000	Integer	33	40	SameLine	33	40
+token	Punct	)	33	41	SameLine	33	41
+token	Punct	)	33	42	SameLine	33	42
+token	Punct	;	33	43	SameLine	33	43
+token	End	34	1	NewLine	34	1

@@ -1,0 +1,69 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	Declare
+a	2	1	Const
+n	2	2	Declarator
+n	3	pattern	Leaf
+n	4	1	ToName
+a	5	1	xs
+a	5	2	Local	0	0
+a	5	3	2	7
+n	3	init	Initialized
+n	6	1	ArrayLit
+n	7	1	Single
+n	8	1	Text
+a	9	1	a
+a	7	2	2	22
+a	3	at	2	7
+n	1	statements	ForOf
+n	10	1	ForOfLoop
+a	11	binding	Const
+n	11	pattern	Leaf
+n	12	1	ToName
+a	13	1	x
+a	13	2	Local	0	0
+a	13	3	3	12
+a	11	names	x
+n	11	iterable	Name
+a	14	1	xs
+a	14	2	Local	0	0
+a	14	3	3	17
+n	11	body	BlockStatement
+n	15	1	Block
+n	16	statements	Declare
+a	17	1	Const
+n	17	2	Declarator
+n	18	pattern	Leaf
+n	19	1	ToName
+a	20	1	n
+a	20	2	Local	0	0
+a	20	3	4	9
+n	18	init	Initialized
+n	21	1	Name
+a	22	1	x
+a	22	2	Local	1	0
+a	22	3	4	21
+a	18	at	4	9
+n	16	statements	Expression
+n	23	1	Call
+n	24	1	Member
+n	25	1	Name
+a	26	1	console
+a	26	2	Global	0
+a	26	3	5	3
+a	25	2	log
+a	25	3	5	10
+n	24	2	Single
+n	27	1	Name
+a	28	1	n
+a	28	2	Local	0	0
+a	28	3	5	15
+a	24	3	5	14
+n	16	scoping	Scoped
+a	29	1	n
+a	16	capture	CapturesNothing
+a	11	capture	CapturesNothing
+a	11	at	3	12
+n	1	scoping	Scoped
+a	30	1	xs
+a	1	capture	CapturesNothing

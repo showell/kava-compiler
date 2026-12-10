@@ -1,0 +1,35 @@
+kava-tokens 1
+token	Name	function	4	1	NewLine	4	1
+token	Name	sectorOf	4	10	SameLine	4	10
+token	Punct	(	4	18	SameLine	4	18
+token	Name	job	4	19	SameLine	4	19
+token	Punct	)	4	30	SameLine	4	30
+token	Punct	{	4	40	SameLine	4	40
+token	Name	switch	5	3	NewLine	5	3
+token	Punct	(	5	10	SameLine	5	10
+token	Name	job	5	11	SameLine	5	11
+token	Punct	)	5	14	SameLine	5	14
+token	Punct	{	5	16	SameLine	5	16
+token	Name	case	6	5	NewLine	6	5
+token	Text	nurse	6	10	SameLine	6	10
+token	Punct	:	6	17	SameLine	6	17
+token	Name	break	7	7	NewLine	7	7
+token	Punct	;	7	12	SameLine	7	12
+token	Name	default	8	5	NewLine	8	5
+token	Punct	:	8	12	SameLine	8	12
+token	Name	return	9	7	NewLine	9	7
+token	Text	other	9	14	SameLine	9	14
+token	Punct	;	9	21	SameLine	9	21
+token	Punct	}	10	3	NewLine	10	3
+token	Punct	}	11	1	NewLine	11	1
+token	Name	console	13	1	NewLine	13	1
+token	Punct	.	13	8	SameLine	13	8
+token	Name	log	13	9	SameLine	13	9
+token	Punct	(	13	12	SameLine	13	12
+token	Name	sectorOf	13	13	SameLine	13	13
+token	Punct	(	13	21	SameLine	13	21
+token	Text	nurse	13	22	SameLine	13	22
+token	Punct	)	13	29	SameLine	13	29
+token	Punct	)	13	30	SameLine	13	30
+token	Punct	;	13	31	SameLine	13	31
+token	End	14	1	NewLine	14	1

@@ -1,0 +1,144 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	FunctionDeclaration
+n	2	1	FunctionDefinition
+a	3	name	kept
+a	3	parameters	x
+n	3	binding	Plain
+a	3	names	x
+n	3	statements	Return
+n	5	1	Name
+a	6	1	x
+a	6	2	Unresolved
+a	6	3	4	10
+a	3	capture	CapturesNothing
+a	3	form	Ordinary
+a	3	at	3	1
+a	2	2	Unresolved
+n	1	statements	Declare
+a	7	1	Const
+n	7	2	Declarator
+n	8	pattern	Leaf
+n	9	1	ToName
+a	10	1	under
+a	10	2	Unresolved
+a	10	3	6	7
+n	8	init	Initialized
+n	11	1	Call
+n	12	1	Name
+a	13	1	kept
+a	13	2	Unresolved
+a	13	3	6	20
+n	12	2	Single
+n	14	1	Number
+a	15	1	4196a09e64000000
+a	15	2	Integer
+a	12	3	6	24
+a	8	at	6	7
+n	1	statements	Declare
+a	16	1	Const
+n	16	2	Declarator
+n	17	pattern	Leaf
+n	18	1	ToName
+a	19	1	over
+a	19	2	Unresolved
+a	19	3	7	7
+n	17	init	Initialized
+n	20	1	Call
+n	21	1	Name
+a	22	1	kept
+a	22	2	Unresolved
+a	22	3	7	19
+n	21	2	Single
+n	23	1	Number
+a	24	1	4196a09e6c000000
+a	24	2	Integer
+a	21	3	7	23
+a	17	at	7	7
+n	1	statements	Expression
+n	25	1	Call
+n	26	1	Member
+n	27	1	Name
+a	28	1	console
+a	28	2	Unresolved
+a	28	3	8	1
+a	27	2	log
+a	27	3	8	8
+n	26	2	Single
+n	29	1	Binary
+a	30	1	Multiply
+n	30	2	Name
+a	31	1	under
+a	31	2	Unresolved
+a	31	3	8	13
+n	30	3	Name
+a	32	1	under
+a	32	2	Unresolved
+a	32	3	8	21
+a	30	4	8	19
+a	26	3	8	12
+n	1	statements	Declare
+a	33	1	Let
+n	33	2	Declarator
+n	34	pattern	Leaf
+n	35	1	ToName
+a	36	1	product
+a	36	2	Unresolved
+a	36	3	9	5
+n	34	init	Initialized
+n	37	1	Call
+n	38	1	Name
+a	39	1	kept
+a	39	2	Unresolved
+a	39	3	9	20
+n	38	2	Single
+n	40	1	Number
+a	41	1	3ff0000000000000
+a	41	2	Integer
+a	38	3	9	24
+a	34	at	9	5
+n	1	statements	Expression
+n	42	1	Assign
+n	43	1	ToName
+a	44	1	product
+a	44	2	Unresolved
+a	44	3	10	1
+a	43	2	Combine	Multiply
+n	43	3	Name
+a	45	1	over
+a	45	2	Unresolved
+a	45	3	10	12
+a	43	4	10	1
+n	1	statements	Expression
+n	46	1	Assign
+n	47	1	ToName
+a	48	1	product
+a	48	2	Unresolved
+a	48	3	11	1
+a	47	2	Combine	Multiply
+n	47	3	Name
+a	49	1	over
+a	49	2	Unresolved
+a	49	3	11	12
+a	47	4	11	1
+n	1	statements	Expression
+n	50	1	Call
+n	51	1	Member
+n	52	1	Name
+a	53	1	console
+a	53	2	Unresolved
+a	53	3	12	1
+a	52	2	log
+a	52	3	12	8
+n	51	2	Single
+n	54	1	Name
+a	55	1	product
+a	55	2	Unresolved
+a	55	3	12	13
+a	51	3	12	12
+n	1	scoping	Scoped
+a	56	1	kept
+a	56	1	under
+a	56	1	over
+a	56	1	product
+a	1	capture	Captures

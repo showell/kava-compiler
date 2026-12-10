@@ -1,0 +1,239 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	FunctionDeclaration
+n	2	1	FunctionDefinition
+a	3	name	f
+a	3	parameters	xs
+a	3	parameters	ys
+a	3	parameters	n
+n	3	binding	Plain
+a	3	names	xs
+a	3	names	ys
+a	3	names	n
+a	3	names	cells
+a	3	names	count
+a	3	names	j
+a	3	names	k
+n	3	statements	Declare
+a	5	1	Let
+n	5	2	Declarator
+n	6	pattern	Leaf
+n	7	1	ToName
+a	8	1	cells
+a	8	2	Unresolved
+a	8	3	5	7
+n	6	init	Initialized
+n	9	1	Name
+a	10	1	xs
+a	10	2	Unresolved
+a	10	3	5	26
+a	6	at	5	7
+n	3	statements	Declare
+a	11	1	Let
+n	11	2	Declarator
+n	12	pattern	Leaf
+n	13	1	ToName
+a	14	1	count
+a	14	2	Unresolved
+a	14	3	6	7
+n	12	init	Initialized
+n	15	1	Number
+a	16	1	0000000000000000
+a	16	2	Integer
+a	12	at	6	7
+n	3	statements	Declare
+a	17	1	Let
+n	17	2	Declarator
+n	18	pattern	Leaf
+n	19	1	ToName
+a	20	1	j
+a	20	2	Unresolved
+a	20	3	7	7
+n	18	init	Initialized
+n	21	1	Number
+a	22	1	0000000000000000
+a	22	2	Integer
+a	18	at	7	7
+n	3	statements	Declare
+a	23	1	Let
+n	23	2	Declarator
+n	24	pattern	Leaf
+n	25	1	ToName
+a	26	1	k
+a	26	2	Unresolved
+a	26	3	8	7
+n	24	init	Initialized
+n	27	1	Number
+a	28	1	0000000000000000
+a	28	2	Integer
+a	24	at	8	7
+n	3	statements	For
+n	29	1	ForLoop
+n	30	init	Empty
+n	30	test	Always
+n	30	update	NoUpdate
+n	30	body	BlockStatement
+n	34	1	Block
+n	35	statements	While
+n	36	1	WhileLoop
+n	37	test	Binary
+a	38	1	Less
+n	38	2	Name
+a	39	1	j
+a	39	2	Unresolved
+a	39	3	10	12
+n	38	3	Name
+a	40	1	n
+a	40	2	Unresolved
+a	40	3	10	16
+a	38	4	10	14
+n	37	body	BlockStatement
+n	41	1	Block
+n	42	statements	If
+n	43	1	Index
+n	44	1	Name
+a	45	1	cells
+a	45	2	Unresolved
+a	45	3	11	11
+n	44	2	Name
+a	46	1	j
+a	46	2	Unresolved
+a	46	3	11	17
+a	44	3	11	16
+n	43	2	Expression
+n	47	1	Assign
+n	48	1	ToName
+a	49	1	count
+a	49	2	Unresolved
+a	49	3	11	21
+a	48	2	Set
+n	48	3	Binary
+a	50	1	Add
+n	50	2	Name
+a	51	1	count
+a	51	2	Unresolved
+a	51	3	11	29
+n	50	3	Number
+a	52	1	3ff0000000000000
+a	52	2	Integer
+a	50	4	11	35
+a	48	4	11	21
+n	43	3	Empty
+n	42	statements	Expression
+n	54	1	Update
+n	55	1	ToName
+a	56	1	j
+a	56	2	Unresolved
+a	56	3	12	7
+a	55	2	Increment
+a	55	3	Postfix
+a	55	4	12	7
+n	42	scoping	Unscoped
+a	42	capture	CapturesNothing
+a	37	order	TestFirst
+n	35	statements	Expression
+n	58	1	Assign
+n	59	1	ToName
+a	60	1	cells
+a	60	2	Unresolved
+a	60	3	14	5
+a	59	2	Set
+n	59	3	Name
+a	61	1	ys
+a	61	2	Unresolved
+a	61	3	14	13
+a	59	4	14	5
+n	35	statements	Expression
+n	62	1	Assign
+n	63	1	ToName
+a	64	1	j
+a	64	2	Unresolved
+a	64	3	15	5
+a	63	2	Set
+n	63	3	Number
+a	65	1	0000000000000000
+a	65	2	Integer
+a	63	4	15	5
+n	35	statements	Expression
+n	66	1	Update
+n	67	1	ToName
+a	68	1	k
+a	68	2	Unresolved
+a	68	3	16	5
+a	67	2	Increment
+a	67	3	Postfix
+a	67	4	16	5
+n	35	statements	If
+n	69	1	Binary
+a	70	1	Greater
+n	70	2	Name
+a	71	1	k
+a	71	2	Unresolved
+a	71	3	17	9
+n	70	3	Number
+a	72	1	4000000000000000
+a	72	2	Integer
+a	70	4	17	11
+n	69	2	Break
+a	73	1	Unlabelled
+n	69	3	Empty
+n	35	scoping	Unscoped
+a	35	capture	CapturesNothing
+a	30	capture	CapturesNothing
+n	3	statements	Return
+n	76	1	Name
+a	77	1	count
+a	77	2	Unresolved
+a	77	3	19	10
+a	3	capture	CapturesNothing
+a	3	form	Ordinary
+a	3	at	4	1
+a	2	2	Unresolved
+n	1	statements	Expression
+n	78	1	Call
+n	79	1	Member
+n	80	1	Name
+a	81	1	console
+a	81	2	Unresolved
+a	81	3	21	1
+a	80	2	log
+a	80	3	21	8
+n	79	2	Single
+n	82	1	Call
+n	83	1	Name
+a	84	1	f
+a	84	2	Unresolved
+a	84	3	21	13
+n	83	2	Single
+n	85	1	ArrayLit
+n	86	1	Single
+n	87	1	Boolean
+a	88	1	True
+n	86	1	Single
+n	89	1	Boolean
+a	90	1	True
+n	86	1	Single
+n	91	1	Boolean
+a	92	1	True
+a	86	2	21	15
+n	83	2	Single
+n	93	1	ArrayLit
+n	94	1	Single
+n	95	1	Boolean
+a	96	1	False
+n	94	1	Single
+n	97	1	Boolean
+a	98	1	False
+n	94	1	Single
+n	99	1	Boolean
+a	100	1	False
+a	94	2	21	35
+n	83	2	Single
+n	101	1	Number
+a	102	1	4008000000000000
+a	102	2	Integer
+a	83	3	21	14
+a	79	3	21	12
+n	1	scoping	Scoped
+a	103	1	f
+a	1	capture	Captures

@@ -1,0 +1,12 @@
+kava-tokens 1
+token	Name	function	2	1	NewLine	2	1
+token	Name	f	2	10	SameLine	2	10
+token	Punct	(	2	11	SameLine	2	11
+token	Punct	...	2	12	SameLine	2	12
+token	Name	a	2	15	SameLine	2	15
+token	Punct	,	2	16	SameLine	2	16
+token	Name	b	2	18	SameLine	2	18
+token	Punct	)	2	19	SameLine	2	19
+token	Punct	{	2	21	SameLine	2	21
+token	Punct	}	2	22	SameLine	2	22
+token	End	3	1	NewLine	3	1

@@ -1,0 +1,55 @@
+kava-tokens 1
+token	Name	function	2	1	NewLine	2	1
+token	Name	main	2	10	SameLine	2	10
+token	Punct	(	2	14	SameLine	2	14
+token	Name	xs	2	15	SameLine	2	15
+token	Punct	)	2	24	SameLine	2	24
+token	Punct	{	2	54	SameLine	2	54
+token	Name	const	3	3	NewLine	3	3
+token	Name	box	3	9	SameLine	3	9
+token	Punct	=	3	20	SameLine	3	20
+token	Punct	[	3	22	SameLine	3	22
+token	Name	xs	3	23	SameLine	3	23
+token	Punct	.	3	25	SameLine	3	25
+token	Name	length	3	26	SameLine	3	26
+token	Punct	*	3	33	SameLine	3	33
+token	Name	xs	3	35	SameLine	3	35
+token	Punct	.	3	37	SameLine	3	37
+token	Name	length	3	38	SameLine	3	38
+token	Punct	]	3	44	SameLine	3	44
+token	Punct	;	3	45	SameLine	3	45
+token	Name	const	4	3	NewLine	4	3
+token	Name	k	4	9	SameLine	4	9
+token	Punct	=	4	11	SameLine	4	11
+token	Name	box	4	13	SameLine	4	13
+token	Punct	[	4	16	SameLine	4	16
+token	Number	0000000000000000	Integer	4	17	SameLine	4	17
+token	Punct	]	4	18	SameLine	4	18
+token	Punct	;	4	19	SameLine	4	19
+token	Name	let	5	3	NewLine	5	3
+token	Name	c	5	7	SameLine	5	7
+token	Punct	=	5	14	SameLine	5	14
+token	Number	0000000000000000	Integer	5	16	SameLine	5	16
+token	Punct	;	5	17	SameLine	5	17
+token	Name	for	6	3	NewLine	6	3
+token	Punct	(	6	7	SameLine	6	7
+token	Name	let	6	8	SameLine	6	8
+token	Name	i	6	12	SameLine	6	12
+token	Punct	=	6	19	SameLine	6	19
+token	Number	0000000000000000	Integer	6	21	SameLine	6	21
+token	Punct	;	6	22	SameLine	6	22
+token	Name	i	6	24	SameLine	6	24
+token	Punct	<	6	26	SameLine	6	26
+token	Name	k	6	28	SameLine	6	28
+token	Punct	;	6	29	SameLine	6	29
+token	Name	i	6	31	SameLine	6	31
+token	Punct	++	6	32	SameLine	6	32
+token	Punct	)	6	34	SameLine	6	34
+token	Name	c	6	36	SameLine	6	36
+token	Punct	++	6	37	SameLine	6	37
+token	Punct	;	6	39	SameLine	6	39
+token	Name	return	7	3	NewLine	7	3
+token	Name	c	7	10	SameLine	7	10
+token	Punct	;	7	11	SameLine	7	11
+token	Punct	}	8	1	NewLine	8	1
+token	End	13	1	NewLine	13	1

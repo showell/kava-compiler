@@ -1,0 +1,177 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	FunctionDeclaration
+n	2	1	FunctionDefinition
+a	3	name	f
+a	3	parameters	c
+n	3	binding	Plain
+a	3	names	c
+n	3	statements	Labelled
+a	5	1	0
+n	5	2	BlockStatement
+n	6	1	Block
+n	7	statements	Labelled
+a	8	1	1
+n	8	2	BlockStatement
+n	9	1	Block
+n	10	statements	If
+n	11	1	Name
+a	12	1	c
+a	12	2	Local	0	0
+a	12	3	8	11
+n	11	2	Break
+a	13	1	Named	1
+n	11	3	Empty
+n	10	scoping	Unscoped
+a	10	capture	CapturesNothing
+n	7	statements	For
+n	16	1	ForLoop
+a	17	names	i
+n	17	init	Declare
+a	18	1	Let
+n	18	2	Declarator
+n	19	pattern	Leaf
+n	20	1	ToName
+a	21	1	i
+a	21	2	Local	0	0
+a	21	3	10	14
+n	19	init	Initialized
+n	22	1	Number
+a	23	1	0000000000000000
+a	23	2	Integer
+a	19	at	10	14
+n	17	test	Tested
+n	24	1	Binary
+a	25	1	Less
+n	25	2	Name
+a	26	1	i
+a	26	2	Local	0	0
+a	26	3	10	26
+n	25	3	Number
+a	27	1	4008000000000000
+a	27	2	Integer
+a	25	4	10	28
+n	17	update	Updated
+n	28	1	Update
+n	29	1	ToName
+a	30	1	i
+a	30	2	Local	0	0
+a	30	3	10	33
+a	29	2	Increment
+a	29	3	Postfix
+a	29	4	10	33
+n	17	body	BlockStatement
+n	31	1	Block
+n	32	statements	If
+n	33	1	Binary
+a	34	1	Greater
+n	34	2	Name
+a	35	1	i
+a	35	2	Local	0	0
+a	35	3	11	11
+n	34	3	Number
+a	36	1	3ff0000000000000
+a	36	2	Integer
+a	34	4	11	13
+n	33	2	Break
+a	37	1	Unlabelled
+n	33	3	Empty
+n	32	scoping	Unscoped
+a	32	capture	CapturesNothing
+a	17	capture	CapturesNothing
+n	7	statements	Return
+n	40	1	Number
+a	41	1	3ff0000000000000
+a	41	2	Integer
+n	7	scoping	Unscoped
+a	7	capture	CapturesNothing
+a	3	capture	CapturesNothing
+a	3	form	Ordinary
+a	3	at	5	1
+a	2	2	Local	0	0
+n	1	statements	FunctionDeclaration
+n	43	1	FunctionDefinition
+a	44	name	g
+a	44	parameters	c
+n	44	binding	Plain
+a	44	names	c
+n	44	statements	Labelled
+a	46	1	0
+n	46	2	BlockStatement
+n	47	1	Block
+n	48	statements	If
+n	49	1	Name
+a	50	1	c
+a	50	2	Local	0	0
+a	50	3	19	9
+n	49	2	Break
+a	51	1	Named	0
+n	49	3	Empty
+n	48	statements	Return
+n	53	1	Number
+a	54	1	3ff0000000000000
+a	54	2	Integer
+n	48	scoping	Unscoped
+a	48	capture	CapturesNothing
+n	44	statements	Return
+n	56	1	Number
+a	57	1	4000000000000000
+a	57	2	Integer
+a	44	capture	CapturesNothing
+a	44	form	Ordinary
+a	44	at	17	1
+a	43	2	Local	0	1
+n	1	statements	Expression
+n	58	1	Call
+n	59	1	Member
+n	60	1	Name
+a	61	1	console
+a	61	2	Global	0
+a	61	3	25	1
+a	60	2	log
+a	60	3	25	8
+n	59	2	Single
+n	62	1	Call
+n	63	1	Name
+a	64	1	f
+a	64	2	Local	0	0
+a	64	3	25	13
+n	63	2	Single
+n	65	1	Boolean
+a	66	1	True
+a	63	3	25	14
+n	59	2	Single
+n	67	1	Call
+n	68	1	Name
+a	69	1	f
+a	69	2	Local	0	0
+a	69	3	25	22
+n	68	2	Single
+n	70	1	Boolean
+a	71	1	False
+a	68	3	25	23
+n	59	2	Single
+n	72	1	Call
+n	73	1	Name
+a	74	1	g
+a	74	2	Local	0	1
+a	74	3	25	32
+n	73	2	Single
+n	75	1	Boolean
+a	76	1	True
+a	73	3	25	33
+n	59	2	Single
+n	77	1	Call
+n	78	1	Name
+a	79	1	g
+a	79	2	Local	0	1
+a	79	3	25	41
+n	78	2	Single
+n	80	1	Boolean
+a	81	1	False
+a	78	3	25	42
+a	59	3	25	12
+n	1	scoping	Scoped
+a	82	1	f
+a	82	1	g
+a	1	capture	Captures

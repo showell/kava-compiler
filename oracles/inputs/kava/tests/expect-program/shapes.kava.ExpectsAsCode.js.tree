@@ -1,0 +1,50 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	FunctionDeclaration
+n	2	1	FunctionDefinition
+a	3	name	area
+a	3	parameters	w
+a	3	parameters	h
+n	3	binding	Plain
+a	3	names	w
+a	3	names	h
+n	3	statements	Return
+n	5	1	Binary
+a	6	1	Multiply
+n	6	2	Name
+a	7	1	w
+a	7	2	Local	0	0
+a	7	3	3	10
+n	6	3	Name
+a	8	1	h
+a	8	2	Local	0	1
+a	8	3	3	14
+a	6	4	3	12
+a	3	capture	CapturesNothing
+a	3	form	Ordinary
+a	3	at	2	1
+a	2	2	Local	0	0
+n	1	statements	Expression
+n	9	1	Binary
+a	10	1	StrictEqual
+n	10	2	Call
+n	11	1	Name
+a	12	1	area
+a	12	2	Local	0	0
+a	12	3	6	8
+n	11	2	Single
+n	13	1	Number
+a	14	1	4000000000000000
+a	14	2	Integer
+n	11	2	Single
+n	15	1	Number
+a	16	1	4008000000000000
+a	16	2	Integer
+a	11	3	6	12
+n	10	3	Number
+a	17	1	4014000000000000
+a	17	2	Integer
+a	10	4	6	19
+n	1	scoping	Scoped
+a	18	1	area
+a	1	capture	Captures

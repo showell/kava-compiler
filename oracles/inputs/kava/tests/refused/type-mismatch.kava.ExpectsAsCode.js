@@ -1,0 +1,6 @@
+// refused: type: `x` is number, and `f`'s parameter `n` is i32: a number may hold a fraction or NaN, so name the rounding: `toI32(Math.floor(x))` (line 6, column 15)
+function f(n     )      {
+  return n;
+}
+const x         = 1.5;
+console.log(f(x));

@@ -1,0 +1,225 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	FunctionDeclaration
+n	2	1	FunctionDefinition
+a	3	name	distinct
+a	3	parameters	xs
+n	3	binding	Plain
+a	3	names	xs
+a	3	names	seen
+n	3	statements	Declare
+a	5	1	Const
+n	5	2	Declarator
+n	6	pattern	Leaf
+n	7	1	ToName
+a	8	1	seen
+a	8	2	Local	0	1
+a	8	3	7	9
+n	6	init	Initialized
+n	9	1	New
+n	10	1	Name
+a	11	1	Set
+a	11	2	Global	18
+a	11	3	7	30
+n	10	2	Single
+n	12	1	ArrayLit
+n	13	1	Spread
+n	14	1	Name
+a	15	1	xs
+a	15	2	Local	0	0
+a	15	3	7	38
+a	14	2	7	35
+a	13	2	7	34
+a	10	3	7	26
+a	6	at	7	9
+n	3	statements	Expression
+n	16	1	Call
+n	17	1	Member
+n	18	1	Name
+a	19	1	seen
+a	19	2	Local	0	1
+a	19	3	8	3
+a	18	2	add
+a	18	3	8	7
+n	17	2	Single
+n	20	1	Number
+a	21	1	4059000000000000
+a	21	2	Integer
+a	17	3	8	11
+n	3	statements	Return
+n	22	1	Member
+n	23	1	Name
+a	24	1	seen
+a	24	2	Local	0	1
+a	24	3	9	10
+a	23	2	size
+a	23	3	9	14
+a	3	capture	CapturesNothing
+a	3	form	Ordinary
+a	3	at	6	1
+a	2	2	Local	0	0
+n	1	statements	Declare
+a	25	1	Const
+n	25	2	Declarator
+n	26	pattern	Leaf
+n	27	1	ToName
+a	28	1	words
+a	28	2	Local	0	1
+a	28	3	12	7
+n	26	init	Initialized
+n	29	1	ArrayLit
+n	30	1	Single
+n	31	1	Text
+a	32	1	a
+n	30	1	Single
+n	33	1	Text
+a	34	1	b
+n	30	1	Single
+n	35	1	Text
+a	36	1	a
+a	30	2	12	25
+a	26	at	12	7
+n	1	statements	Declare
+a	37	1	Const
+n	37	2	Declarator
+n	38	pattern	Leaf
+n	39	1	ToName
+a	40	1	kept
+a	40	2	Local	0	2
+a	40	3	13	7
+n	38	init	Initialized
+n	41	1	New
+n	42	1	Name
+a	43	1	Set
+a	43	2	Global	18
+a	43	3	13	31
+n	42	2	Single
+n	44	1	Name
+a	45	1	words
+a	45	2	Local	0	1
+a	45	3	13	35
+a	42	3	13	27
+a	38	at	13	7
+n	1	statements	Expression
+n	46	1	Call
+n	47	1	Member
+n	48	1	Name
+a	49	1	words
+a	49	2	Local	0	1
+a	49	3	14	1
+a	48	2	push
+a	48	3	14	6
+n	47	2	Single
+n	50	1	Text
+a	51	1	c
+a	47	3	14	11
+n	1	statements	Declare
+a	52	1	Const
+n	52	2	Declarator
+n	53	pattern	Leaf
+n	54	1	ToName
+a	55	1	small
+a	55	2	Local	0	3
+a	55	3	15	7
+n	53	init	Initialized
+n	56	1	New
+n	57	1	Name
+a	58	1	Set
+a	58	2	Global	18
+a	58	3	15	29
+n	57	2	Single
+n	59	1	ArrayLit
+n	60	1	Single
+n	61	1	Number
+a	62	1	3ff0000000000000
+a	62	2	Integer
+n	60	1	Single
+n	63	1	Number
+a	64	1	4000000000000000
+a	64	2	Integer
+n	60	1	Single
+n	65	1	Number
+a	66	1	4000000000000000
+a	66	2	Integer
+a	60	2	15	33
+a	57	3	15	25
+a	53	at	15	7
+n	1	statements	Expression
+n	67	1	Call
+n	68	1	Member
+n	69	1	Name
+a	70	1	console
+a	70	2	Global	0
+a	70	3	16	1
+a	69	2	log
+a	69	3	16	8
+n	68	2	Single
+n	71	1	Call
+n	72	1	Name
+a	73	1	distinct
+a	73	2	Local	0	0
+a	73	3	16	13
+n	72	2	Single
+n	74	1	ArrayLit
+n	75	1	Single
+n	76	1	Number
+a	77	1	3ff0000000000000
+a	77	2	Integer
+n	75	1	Single
+n	78	1	Number
+a	79	1	4000000000000000
+a	79	2	Integer
+n	75	1	Single
+n	80	1	Number
+a	81	1	4000000000000000
+a	81	2	Integer
+n	75	1	Single
+n	82	1	Number
+a	83	1	4008000000000000
+a	83	2	Integer
+a	75	2	16	22
+a	72	3	16	21
+n	68	2	Single
+n	84	1	Member
+n	85	1	Name
+a	86	1	kept
+a	86	2	Local	0	2
+a	86	3	16	37
+a	85	2	size
+a	85	3	16	41
+n	68	2	Single
+n	87	1	Call
+n	88	1	Member
+n	89	1	Name
+a	90	1	kept
+a	90	2	Local	0	2
+a	90	3	16	48
+a	89	2	has
+a	89	3	16	52
+n	88	2	Single
+n	91	1	Text
+a	92	1	c
+a	88	3	16	56
+n	68	2	Single
+n	93	1	Member
+n	94	1	Name
+a	95	1	small
+a	95	2	Local	0	3
+a	95	3	16	63
+a	94	2	size
+a	94	3	16	68
+n	68	2	Single
+n	96	1	Member
+n	97	1	Name
+a	98	1	words
+a	98	2	Local	0	1
+a	98	3	16	75
+a	97	2	length
+a	97	3	16	80
+a	68	3	16	12
+n	1	scoping	Scoped
+a	99	1	distinct
+a	99	1	words
+a	99	1	kept
+a	99	1	small
+a	1	capture	Captures

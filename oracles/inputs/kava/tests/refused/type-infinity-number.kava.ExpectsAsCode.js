@@ -1,0 +1,9 @@
+// refused: type: `Infinity` is number, and `n` is i32: a number may hold a fraction or NaN, so name the rounding: `toI32(Math.floor(Infinity))` (line 8, column 16)
+// `Infinity` and `NaN` are numbers, so a number's place takes them as
+// they are, and an integer's place names the conversion.
+function low(x        )         {
+  return x;
+}
+console.log(low(Infinity), low(NaN));
+const n      = Infinity;
+console.log(n);

@@ -1,0 +1,242 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	FunctionDeclaration
+n	2	1	FunctionDefinition
+a	3	name	main
+a	3	parameters	xs
+n	3	binding	Plain
+a	3	names	xs
+a	3	names	lo
+a	3	names	hi
+a	3	names	end
+a	3	names	squeeze
+n	3	statements	Declare
+a	5	1	Let
+n	5	2	Declarator
+n	6	pattern	Leaf
+n	7	1	ToName
+a	8	1	lo
+a	8	2	Unresolved
+a	8	3	3	7
+n	6	init	Initialized
+n	9	1	Number
+a	10	1	0000000000000000
+a	10	2	Integer
+a	6	at	3	7
+n	3	statements	Declare
+a	11	1	Let
+n	11	2	Declarator
+n	12	pattern	Leaf
+n	13	1	ToName
+a	14	1	hi
+a	14	2	Unresolved
+a	14	3	4	7
+n	12	init	Initialized
+n	15	1	Member
+n	16	1	Name
+a	17	1	xs
+a	17	2	Unresolved
+a	17	3	4	17
+a	16	2	length
+a	16	3	4	19
+a	12	at	4	7
+n	3	statements	Declare
+a	18	1	Const
+n	18	2	Declarator
+n	19	pattern	Leaf
+n	20	1	ToName
+a	21	1	end
+a	21	2	Unresolved
+a	21	3	5	9
+n	19	init	Initialized
+n	22	1	Member
+n	23	1	Name
+a	24	1	xs
+a	24	2	Unresolved
+a	24	3	5	20
+a	23	2	length
+a	23	3	5	22
+a	19	at	5	9
+n	3	statements	While
+n	25	1	WhileLoop
+n	26	test	Binary
+a	27	1	Less
+n	27	2	Name
+a	28	1	lo
+a	28	2	Unresolved
+a	28	3	6	10
+n	27	3	Name
+a	29	1	hi
+a	29	2	Unresolved
+a	29	3	6	15
+a	27	4	6	13
+n	26	body	BlockStatement
+n	30	1	Block
+n	31	statements	Declare
+a	32	1	Const
+n	32	2	Declarator
+n	33	pattern	Leaf
+n	34	1	ToName
+a	35	1	mid
+a	35	2	Unresolved
+a	35	3	7	11
+n	33	init	Initialized
+n	36	1	Call
+n	37	1	Name
+a	38	1	divTrunc
+a	38	2	Unresolved
+a	38	3	7	17
+n	37	2	Single
+n	39	1	Binary
+a	40	1	Add
+n	40	2	Name
+a	41	1	lo
+a	41	2	Unresolved
+a	41	3	7	26
+n	40	3	Name
+a	42	1	hi
+a	42	2	Unresolved
+a	42	3	7	31
+a	40	4	7	29
+n	37	2	Single
+n	43	1	Number
+a	44	1	4000000000000000
+a	44	2	Integer
+a	37	3	7	25
+a	33	at	7	11
+n	31	statements	If
+n	45	1	Call
+n	46	1	Name
+a	47	1	squeeze
+a	47	2	Unresolved
+a	47	3	8	9
+a	46	3	8	16
+n	45	2	Expression
+n	48	1	Assign
+n	49	1	ToName
+a	50	1	hi
+a	50	2	Unresolved
+a	50	3	8	20
+a	49	2	Set
+n	49	3	Binary
+a	51	1	Subtract
+n	51	2	Name
+a	52	1	mid
+a	52	2	Unresolved
+a	52	3	8	25
+n	51	3	Number
+a	53	1	3ff0000000000000
+a	53	2	Integer
+a	51	4	8	29
+a	49	4	8	20
+n	45	3	Expression
+n	54	1	Assign
+n	55	1	ToName
+a	56	1	lo
+a	56	2	Unresolved
+a	56	3	8	39
+a	55	2	Set
+n	55	3	Binary
+a	57	1	Add
+n	57	2	Name
+a	58	1	mid
+a	58	2	Unresolved
+a	58	3	8	44
+n	57	3	Number
+a	59	1	3ff0000000000000
+a	59	2	Integer
+a	57	4	8	48
+a	55	4	8	39
+n	31	scoping	Scoped
+a	60	1	mid
+a	31	capture	CapturesNothing
+a	26	order	TestFirst
+n	3	statements	FunctionDeclaration
+n	61	1	FunctionDefinition
+a	62	name	squeeze
+n	62	binding	Plain
+a	62	names	m
+n	62	statements	Declare
+a	64	1	Const
+n	64	2	Declarator
+n	65	pattern	Leaf
+n	66	1	ToName
+a	67	1	m
+a	67	2	Unresolved
+a	67	3	11	11
+n	65	init	Initialized
+n	68	1	Call
+n	69	1	Name
+a	70	1	divTrunc
+a	70	2	Unresolved
+a	70	3	11	20
+n	69	2	Single
+n	71	1	Binary
+a	72	1	Add
+n	72	2	Name
+a	73	1	lo
+a	73	2	Unresolved
+a	73	3	11	29
+n	72	3	Name
+a	74	1	hi
+a	74	2	Unresolved
+a	74	3	11	34
+a	72	4	11	32
+n	69	2	Single
+n	75	1	Number
+a	76	1	4000000000000000
+a	76	2	Integer
+a	69	3	11	28
+a	65	at	11	11
+n	62	statements	Expression
+n	77	1	Assign
+n	78	1	ToName
+a	79	1	hi
+a	79	2	Unresolved
+a	79	3	12	5
+a	78	2	Set
+n	78	3	Call
+n	80	1	Member
+n	81	1	Name
+a	82	1	Math
+a	82	2	Unresolved
+a	82	3	12	10
+a	81	2	min
+a	81	3	12	14
+n	80	2	Single
+n	83	1	Binary
+a	84	1	Add
+n	84	2	Name
+a	85	1	m
+a	85	2	Unresolved
+a	85	3	12	19
+n	84	3	Number
+a	86	1	4008000000000000
+a	86	2	Integer
+a	84	4	12	21
+n	80	2	Single
+n	87	1	Name
+a	88	1	end
+a	88	2	Unresolved
+a	88	3	12	26
+a	80	3	12	18
+a	78	4	12	5
+n	62	statements	Return
+n	89	1	Boolean
+a	90	1	False
+a	62	capture	CapturesNothing
+a	62	form	Ordinary
+a	62	at	10	3
+a	61	2	Unresolved
+n	3	statements	Return
+n	91	1	Name
+a	92	1	lo
+a	92	2	Unresolved
+a	92	3	15	10
+a	3	capture	Captures
+a	3	form	Ordinary
+a	3	at	2	1
+a	2	2	Unresolved
+n	1	scoping	Scoped
+a	93	1	main
+a	1	capture	Captures

@@ -1,0 +1,5 @@
+// refused: type: `"s"` is string, and `a` is number[], the type its declaration at line 3 gave it: write the value to a local of its own (line 4, column 1)
+const xs           = [1];
+let a = xs;
+a = "s";
+console.log(a);

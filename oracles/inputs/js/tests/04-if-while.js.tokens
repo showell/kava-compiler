@@ -1,0 +1,78 @@
+kava-tokens 1
+token	Name	let	1	1	NewLine	1	1
+token	Name	i	1	5	SameLine	1	5
+token	Punct	=	1	7	SameLine	1	7
+token	Number	0000000000000000	Integer	1	9	SameLine	1	9
+token	Punct	;	1	10	SameLine	1	10
+token	Name	let	2	1	NewLine	2	1
+token	Name	evens	2	5	SameLine	2	5
+token	Punct	=	2	11	SameLine	2	11
+token	Number	0000000000000000	Integer	2	13	SameLine	2	13
+token	Punct	;	2	14	SameLine	2	14
+token	Name	while	3	1	NewLine	3	1
+token	Punct	(	3	7	SameLine	3	7
+token	Name	i	3	8	SameLine	3	8
+token	Punct	<	3	10	SameLine	3	10
+token	Number	4034000000000000	Integer	3	12	SameLine	3	12
+token	Punct	)	3	14	SameLine	3	14
+token	Punct	{	3	16	SameLine	3	16
+token	Name	i	4	3	NewLine	4	3
+token	Punct	++	4	4	SameLine	4	4
+token	Punct	;	4	6	SameLine	4	6
+token	Name	if	5	3	NewLine	5	3
+token	Punct	(	5	6	SameLine	5	6
+token	Name	i	5	7	SameLine	5	7
+token	Punct	%	5	9	SameLine	5	9
+token	Number	4000000000000000	Integer	5	11	SameLine	5	11
+token	Punct	===	5	13	SameLine	5	13
+token	Number	0000000000000000	Integer	5	17	SameLine	5	17
+token	Punct	)	5	18	SameLine	5	18
+token	Punct	{	5	20	SameLine	5	20
+token	Name	evens	6	5	NewLine	6	5
+token	Punct	++	6	10	SameLine	6	10
+token	Punct	;	6	12	SameLine	6	12
+token	Punct	}	7	3	NewLine	7	3
+token	Name	else	7	5	SameLine	7	5
+token	Name	if	7	10	SameLine	7	10
+token	Punct	(	7	13	SameLine	7	13
+token	Name	i	7	14	SameLine	7	14
+token	Punct	%	7	16	SameLine	7	16
+token	Number	4014000000000000	Integer	7	18	SameLine	7	18
+token	Punct	===	7	20	SameLine	7	20
+token	Number	0000000000000000	Integer	7	24	SameLine	7	24
+token	Punct	)	7	25	SameLine	7	25
+token	Punct	{	7	27	SameLine	7	27
+token	Name	console	8	5	NewLine	8	5
+token	Punct	.	8	12	SameLine	8	12
+token	Name	log	8	13	SameLine	8	13
+token	Punct	(	8	16	SameLine	8	16
+token	Text	five-ish	8	17	SameLine	8	17
+token	Punct	,	8	27	SameLine	8	27
+token	Name	i	8	29	SameLine	8	29
+token	Punct	)	8	30	SameLine	8	30
+token	Punct	;	8	31	SameLine	8	31
+token	Punct	}	9	3	NewLine	9	3
+token	Name	else	9	5	SameLine	9	5
+token	Punct	{	9	10	SameLine	9	10
+token	Name	continue	10	5	NewLine	10	5
+token	Punct	;	10	13	SameLine	10	13
+token	Punct	}	11	3	NewLine	11	3
+token	Name	if	12	3	NewLine	12	3
+token	Punct	(	12	6	SameLine	12	6
+token	Name	i	12	7	SameLine	12	7
+token	Punct	>	12	9	SameLine	12	9
+token	Number	402e000000000000	Integer	12	11	SameLine	12	11
+token	Punct	)	12	13	SameLine	12	13
+token	Name	break	12	15	SameLine	12	15
+token	Punct	;	12	20	SameLine	12	20
+token	Punct	}	13	1	NewLine	13	1
+token	Name	console	14	1	NewLine	14	1
+token	Punct	.	14	8	SameLine	14	8
+token	Name	log	14	9	SameLine	14	9
+token	Punct	(	14	12	SameLine	14	12
+token	Name	i	14	13	SameLine	14	13
+token	Punct	,	14	14	SameLine	14	14
+token	Name	evens	14	16	SameLine	14	16
+token	Punct	)	14	21	SameLine	14	21
+token	Punct	;	14	22	SameLine	14	22
+token	End	15	1	NewLine	15	1

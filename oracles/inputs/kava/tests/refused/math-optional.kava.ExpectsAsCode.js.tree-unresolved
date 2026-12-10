@@ -1,0 +1,33 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	Expression
+n	2	1	Call
+n	3	1	Member
+n	4	1	Name
+a	5	1	console
+a	5	2	Unresolved
+a	5	3	3	1
+a	4	2	log
+a	4	3	3	8
+n	3	2	Single
+n	6	1	Chain
+n	7	1	Call
+n	8	1	OptionalMember
+n	9	1	Name
+a	10	1	Math
+a	10	2	Unresolved
+a	10	3	3	13
+a	9	2	pow
+a	9	3	3	17
+n	8	2	Single
+n	11	1	Number
+a	12	1	4000000000000000
+a	12	2	Integer
+n	8	2	Single
+n	13	1	Number
+a	14	1	3fe0000000000000
+a	14	2	Decimal
+a	8	3	3	22
+a	3	3	3	12
+n	1	scoping	Scoped
+a	1	capture	CapturesNothing

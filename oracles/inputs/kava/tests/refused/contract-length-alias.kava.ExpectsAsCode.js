@@ -1,0 +1,12 @@
+// refused: `positive`'s `requires n >= 1` isn't proved at this call (it passes `toI32(...)` for `n`): here `n` is known only as 0..2147483647: add an `if` before the call, a `requires` to `main`, or an `ensures` to what the value comes from (line 9, column 25)
+function positive(n     )                      {
+  return n;
+}
+function main(xs       )       {
+  const ys        = xs;
+  if (xs.length >= 1) {
+    ys.pop();
+    console.log(positive(toI32(xs.length)));
+  }
+}
+main([1]);

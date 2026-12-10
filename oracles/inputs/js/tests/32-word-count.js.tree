@@ -1,0 +1,281 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	Declare
+a	2	1	Const
+n	2	2	Declarator
+n	3	pattern	Leaf
+n	4	1	ToName
+a	5	1	text
+a	5	2	Local	0	0
+a	5	3	1	7
+n	3	init	Initialized
+n	6	1	Text
+a	7	1	the quick brown fox jumps over the lazy dog the fox
+a	3	at	1	7
+n	1	statements	Declare
+a	8	1	Const
+n	8	2	Declarator
+n	9	pattern	Leaf
+n	10	1	ToName
+a	11	1	counts
+a	11	2	Local	0	1
+a	11	3	2	7
+n	9	init	Initialized
+n	12	1	ObjectLit
+a	9	at	2	7
+n	1	statements	ForOf
+n	14	1	ForOfLoop
+a	15	binding	Const
+n	15	pattern	Leaf
+n	16	1	ToName
+a	17	1	w
+a	17	2	Local	0	0
+a	17	3	3	12
+a	15	names	w
+n	15	iterable	Call
+n	18	1	Member
+n	19	1	Name
+a	20	1	text
+a	20	2	Local	0	0
+a	20	3	3	17
+a	19	2	split
+a	19	3	3	21
+n	18	2	Single
+n	21	1	Text
+a	22	1	 
+a	18	3	3	27
+n	15	body	Expression
+n	23	1	Assign
+n	24	1	ToIndex
+n	25	1	Name
+a	26	1	counts
+a	26	2	Local	1	1
+a	26	3	3	34
+n	25	2	Name
+a	27	1	w
+a	27	2	Local	0	0
+a	27	3	3	41
+a	24	2	Set
+n	24	3	Binary
+a	28	1	Add
+n	28	2	Logical
+a	29	1	Nullish
+n	29	2	Index
+n	30	1	Name
+a	31	1	counts
+a	31	2	Local	1	1
+a	31	3	3	47
+n	30	2	Name
+a	32	1	w
+a	32	2	Local	0	0
+a	32	3	3	54
+a	30	3	3	53
+n	29	3	Number
+a	33	1	0000000000000000
+a	33	2	Integer
+n	28	3	Number
+a	34	1	3ff0000000000000
+a	34	2	Integer
+a	28	4	3	63
+a	24	4	3	34
+a	15	capture	CapturesNothing
+a	15	at	3	12
+n	1	statements	Declare
+a	35	1	Const
+n	35	2	Declarator
+n	36	pattern	Leaf
+n	37	1	ToName
+a	38	1	entries
+a	38	2	Local	0	2
+a	38	3	4	7
+n	36	init	Initialized
+n	39	1	Call
+n	40	1	Member
+n	41	1	Name
+a	42	1	Object
+a	42	2	Global	2
+a	42	3	4	17
+a	41	2	entries
+a	41	3	4	23
+n	40	2	Single
+n	43	1	Name
+a	44	1	counts
+a	44	2	Local	0	1
+a	44	3	4	32
+a	40	3	4	31
+a	36	at	4	7
+n	1	statements	Expression
+n	45	1	Call
+n	46	1	Member
+n	47	1	Name
+a	48	1	entries
+a	48	2	Local	0	2
+a	48	3	5	1
+a	47	2	sort
+a	47	3	5	8
+n	46	2	Single
+n	49	1	Function
+n	50	1	FunctionDefinition
+a	51	name	
+a	51	parameters	a
+a	51	parameters	b
+n	51	binding	Plain
+a	51	names	a
+a	51	names	b
+n	51	statements	Return
+n	53	1	Logical
+a	54	1	Or
+n	54	2	Binary
+a	55	1	Subtract
+n	55	2	Index
+n	56	1	Name
+a	57	1	b
+a	57	2	Local	0	1
+a	57	3	5	24
+n	56	2	Number
+a	58	1	3ff0000000000000
+a	58	2	Integer
+a	56	3	5	25
+n	55	3	Index
+n	59	1	Name
+a	60	1	a
+a	60	2	Local	0	0
+a	60	3	5	31
+n	59	2	Number
+a	61	1	3ff0000000000000
+a	61	2	Integer
+a	59	3	5	32
+a	55	4	5	29
+n	54	3	Conditional
+n	62	1	Binary
+a	63	1	Less
+n	63	2	Index
+n	64	1	Name
+a	65	1	a
+a	65	2	Local	0	0
+a	65	3	5	40
+n	64	2	Number
+a	66	1	0000000000000000
+a	66	2	Integer
+a	64	3	5	41
+n	63	3	Index
+n	67	1	Name
+a	68	1	b
+a	68	2	Local	0	1
+a	68	3	5	47
+n	67	2	Number
+a	69	1	0000000000000000
+a	69	2	Integer
+a	67	3	5	48
+a	63	4	5	45
+n	62	2	Unary
+a	70	1	Negate
+n	70	2	Number
+a	71	1	3ff0000000000000
+a	71	2	Integer
+a	70	3	5	54
+n	62	3	Number
+a	72	1	3ff0000000000000
+a	72	2	Integer
+a	51	capture	CapturesNothing
+a	51	form	Ordinary
+a	51	at	5	14
+a	46	3	5	13
+n	1	statements	Expression
+n	73	1	Call
+n	74	1	Member
+n	75	1	Name
+a	76	1	console
+a	76	2	Global	0
+a	76	3	6	1
+a	75	2	log
+a	75	3	6	8
+n	74	2	Single
+n	77	1	Call
+n	78	1	Member
+n	79	1	Name
+a	80	1	entries
+a	80	2	Local	0	2
+a	80	3	6	13
+a	79	2	slice
+a	79	3	6	20
+n	78	2	Single
+n	81	1	Number
+a	82	1	0000000000000000
+a	82	2	Integer
+n	78	2	Single
+n	83	1	Number
+a	84	1	4008000000000000
+a	84	2	Integer
+a	78	3	6	26
+a	74	3	6	12
+n	1	statements	Expression
+n	85	1	Call
+n	86	1	Member
+n	87	1	Name
+a	88	1	console
+a	88	2	Global	0
+a	88	3	7	1
+a	87	2	log
+a	87	3	7	8
+n	86	2	Single
+n	89	1	Call
+n	90	1	Member
+n	91	1	Call
+n	92	1	Member
+n	93	1	Name
+a	94	1	entries
+a	94	2	Local	0	2
+a	94	3	7	13
+a	93	2	map
+a	93	3	7	20
+n	92	2	Single
+n	95	1	Function
+n	96	1	FunctionDefinition
+a	97	name	
+a	97	parameters	e
+n	97	binding	Plain
+a	97	names	e
+n	97	statements	Return
+n	99	1	Binary
+a	100	1	Add
+n	100	2	Binary
+a	101	1	Add
+n	101	2	Index
+n	102	1	Name
+a	103	1	e
+a	103	2	Local	0	0
+a	103	3	7	32
+n	102	2	Number
+a	104	1	0000000000000000
+a	104	2	Integer
+a	102	3	7	33
+n	101	3	Text
+a	105	1	=
+a	101	4	7	37
+n	100	3	Index
+n	106	1	Name
+a	107	1	e
+a	107	2	Local	0	0
+a	107	3	7	45
+n	106	2	Number
+a	108	1	3ff0000000000000
+a	108	2	Integer
+a	106	3	7	46
+a	100	4	7	43
+a	97	capture	CapturesNothing
+a	97	form	Ordinary
+a	97	at	7	25
+a	92	3	7	24
+a	91	2	join
+a	91	3	7	50
+n	90	2	Single
+n	109	1	Text
+a	110	1	 
+a	90	3	7	55
+a	86	3	7	12
+n	1	scoping	Scoped
+a	111	1	text
+a	111	1	counts
+a	111	1	entries
+a	1	capture	Captures

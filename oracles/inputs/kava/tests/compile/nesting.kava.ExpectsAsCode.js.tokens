@@ -1,0 +1,65 @@
+kava-tokens 1
+token	Name	function	17	1	NewLine	17	1
+token	Name	search	17	10	SameLine	17	10
+token	Punct	(	17	16	SameLine	17	16
+token	Name	limit	17	17	SameLine	17	17
+token	Punct	)	17	27	SameLine	17	27
+token	Punct	{	17	34	SameLine	17	34
+token	Name	let	18	3	NewLine	18	3
+token	Name	found	18	7	SameLine	18	7
+token	Punct	=	18	18	SameLine	18	18
+token	Number	0000000000000000	Integer	18	20	SameLine	18	20
+token	Punct	;	18	21	SameLine	18	21
+token	Name	for	20	3	NewLine	20	3
+token	Punct	(	20	7	SameLine	20	7
+token	Name	let	20	8	SameLine	20	8
+token	Name	i_K	20	12	SameLine	20	12
+token	Punct	=	20	21	SameLine	20	21
+token	Number	0000000000000000	Integer	20	23	SameLine	20	23
+token	Punct	;	20	24	SameLine	20	24
+token	Name	i_K	20	26	SameLine	20	26
+token	Punct	<	20	30	SameLine	20	30
+token	Name	limit	20	32	SameLine	20	32
+token	Punct	;	20	37	SameLine	20	37
+token	Name	i_K	20	39	SameLine	20	39
+token	Punct	++	20	42	SameLine	20	42
+token	Punct	)	20	44	SameLine	20	44
+token	Punct	{	20	46	SameLine	20	46
+token	Name	if	21	5	NewLine	21	5
+token	Punct	(	21	8	SameLine	21	8
+token	Name	i_K	21	9	SameLine	21	9
+token	Punct	%	21	13	SameLine	21	13
+token	Number	4008000000000000	Integer	21	15	SameLine	21	15
+token	Punct	===	21	17	SameLine	21	17
+token	Number	3ff0000000000000	Integer	21	21	SameLine	21	21
+token	Punct	)	21	22	SameLine	21	22
+token	Punct	{	21	24	SameLine	21	24
+token	Name	found	22	7	NewLine	22	7
+token	Punct	=	22	13	SameLine	22	13
+token	Name	found	22	15	SameLine	22	15
+token	Punct	+	22	21	SameLine	22	21
+token	Name	i_K	22	23	SameLine	22	23
+token	Punct	;	22	26	SameLine	22	26
+token	Name	found	24	7	NewLine	24	7
+token	Punct	=	24	13	SameLine	24	13
+token	Name	found	24	15	SameLine	24	15
+token	Punct	*	24	21	SameLine	24	21
+token	Number	4000000000000000	Integer	24	23	SameLine	24	23
+token	Punct	;	24	24	SameLine	24	24
+token	Punct	}	26	5	NewLine	26	5
+token	Punct	}	27	3	NewLine	27	3
+token	Name	return	29	3	NewLine	29	3
+token	Name	found	29	10	SameLine	29	10
+token	Punct	;	29	15	SameLine	29	15
+token	Punct	}	30	1	NewLine	30	1
+token	Name	console	32	1	NewLine	32	1
+token	Punct	.	32	8	SameLine	32	8
+token	Name	log	32	9	SameLine	32	9
+token	Punct	(	32	12	SameLine	32	12
+token	Name	search	32	13	SameLine	32	13
+token	Punct	(	32	19	SameLine	32	19
+token	Number	4000000000000000	Integer	32	20	SameLine	32	20
+token	Punct	)	32	21	SameLine	32	21
+token	Punct	)	32	22	SameLine	32	22
+token	Punct	;	32	23	SameLine	32	23
+token	End	33	1	NewLine	33	1

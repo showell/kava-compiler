@@ -1,0 +1,15 @@
+kava-tokens 1
+token	Name	function	18	1	NewLine	18	1
+token	Name	f_K	18	10	SameLine	18	10
+token	Punct	(	18	13	SameLine	18	13
+token	Punct	)	18	14	SameLine	18	14
+token	Punct	{	18	16	SameLine	18	16
+token	Punct	}	18	17	SameLine	18	17
+token	Name	console	20	1	NewLine	20	1
+token	Punct	.	20	8	SameLine	20	8
+token	Name	log	20	9	SameLine	20	9
+token	Punct	(	20	12	SameLine	20	12
+token	Number	3ff0000000000000	Integer	20	13	SameLine	20	13
+token	Punct	)	20	14	SameLine	20	14
+token	Punct	;	20	15	SameLine	20	15
+token	End	21	1	NewLine	21	1

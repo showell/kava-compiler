@@ -1,0 +1,163 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	FunctionDeclaration
+n	2	1	FunctionDefinition
+a	3	name	rounded_0
+a	3	parameters	amount
+n	3	binding	Plain
+a	3	names	amount
+n	3	statements	Return
+n	5	1	Binary
+a	6	1	Multiply
+n	6	2	Call
+n	7	1	Name
+a	8	1	divTrunc
+a	8	2	Undeclared
+a	8	3	16	10
+n	7	2	Single
+n	9	1	Binary
+a	10	1	Add
+n	10	2	Name
+a	11	1	amount
+a	11	2	Local	0	0
+a	11	3	16	19
+n	10	3	Number
+a	12	1	4049000000000000
+a	12	2	Integer
+a	10	4	16	26
+n	7	2	Single
+n	13	1	Number
+a	14	1	4059000000000000
+a	14	2	Integer
+a	7	3	16	18
+n	6	3	Number
+a	15	1	4059000000000000
+a	15	2	Integer
+a	6	4	16	37
+a	3	capture	CapturesNothing
+a	3	form	Ordinary
+a	3	at	15	1
+a	2	2	Local	0	0
+n	1	statements	FunctionDeclaration
+n	16	1	FunctionDefinition
+a	17	name	fee_K
+a	17	parameters	amount
+a	17	parameters	rate
+n	17	binding	Plain
+a	17	names	amount
+a	17	names	rate
+a	17	names	scaled
+a	17	names	kept
+n	17	statements	Declare
+a	19	1	Const
+n	19	2	Declarator
+n	20	pattern	Leaf
+n	21	1	ToName
+a	22	1	scaled
+a	22	2	Local	0	2
+a	22	3	22	9
+n	20	init	Initialized
+n	23	1	Binary
+a	24	1	Multiply
+n	24	2	Name
+a	25	1	amount
+a	25	2	Local	0	0
+a	25	3	22	23
+n	24	3	Name
+a	26	1	rate
+a	26	2	Local	0	1
+a	26	3	22	32
+a	24	4	22	30
+a	20	at	22	9
+n	17	statements	Declare
+a	27	1	Const
+n	27	2	Declarator
+n	28	pattern	Leaf
+n	29	1	ToName
+a	30	1	kept
+a	30	2	Local	0	3
+a	30	3	23	9
+n	28	init	Initialized
+n	31	1	Call
+n	32	1	Name
+a	33	1	divTrunc
+a	33	2	Undeclared
+a	33	3	23	21
+n	32	2	Single
+n	34	1	Name
+a	35	1	scaled
+a	35	2	Local	0	2
+a	35	3	23	30
+n	32	2	Single
+n	36	1	Number
+a	37	1	4059000000000000
+a	37	2	Integer
+a	32	3	23	29
+a	28	at	23	9
+n	17	statements	If
+n	38	1	Binary
+a	39	1	Greater
+n	39	2	Name
+a	40	1	kept
+a	40	2	Local	0	3
+a	40	3	24	7
+n	39	3	Name
+a	41	1	amount
+a	41	2	Local	0	0
+a	41	3	24	14
+a	39	4	24	12
+n	38	2	BlockStatement
+n	42	1	Block
+n	43	statements	Return
+n	44	1	Name
+a	45	1	amount
+a	45	2	Local	0	0
+a	45	3	25	12
+n	43	scoping	Unscoped
+a	43	capture	CapturesNothing
+n	38	3	Empty
+n	17	statements	Return
+n	48	1	Call
+n	49	1	Name
+a	50	1	rounded_0
+a	50	2	Local	1	0
+a	50	3	27	10
+n	49	2	Single
+n	51	1	Name
+a	52	1	kept
+a	52	2	Local	0	3
+a	52	3	27	20
+a	49	3	27	19
+a	17	capture	CapturesNothing
+a	17	form	Ordinary
+a	17	at	21	1
+a	16	2	Local	0	1
+n	1	statements	Expression
+n	53	1	Call
+n	54	1	Member
+n	55	1	Name
+a	56	1	console
+a	56	2	Global	0
+a	56	3	31	1
+a	55	2	log
+a	55	3	31	8
+n	54	2	Single
+n	57	1	Call
+n	58	1	Name
+a	59	1	fee_N
+a	59	2	Undeclared
+a	59	3	31	13
+n	58	2	Single
+n	60	1	Number
+a	61	1	40fe848000000000
+a	61	2	Integer
+n	58	2	Single
+n	62	1	Number
+a	63	1	4008000000000000
+a	63	2	Integer
+a	58	3	31	18
+a	54	3	31	12
+n	1	scoping	Scoped
+a	64	1	rounded_0
+a	64	1	fee_K
+a	1	capture	Captures

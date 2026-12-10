@@ -1,0 +1,127 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	FunctionDeclaration
+n	2	1	FunctionDefinition
+a	3	name	f
+a	3	parameters	xs
+a	3	parameters	ys
+n	3	binding	Plain
+a	3	names	xs
+a	3	names	ys
+a	3	names	zs
+a	3	names	s
+n	3	statements	Declare
+a	5	1	Const
+n	5	2	Declarator
+n	6	pattern	Leaf
+n	7	1	ToName
+a	8	1	zs
+a	8	2	Unresolved
+a	8	3	3	9
+n	6	init	Initialized
+n	9	1	Conditional
+n	10	1	Binary
+a	11	1	Greater
+n	11	2	Member
+n	12	1	Name
+a	13	1	xs
+a	13	2	Unresolved
+a	13	3	3	14
+a	12	2	length
+a	12	3	3	16
+n	11	3	Number
+a	14	1	0000000000000000
+a	14	2	Integer
+a	11	4	3	24
+n	10	2	Name
+a	15	1	ys
+a	15	2	Unresolved
+a	15	3	3	30
+n	10	3	Name
+a	16	1	xs
+a	16	2	Unresolved
+a	16	3	3	35
+a	6	at	3	9
+n	3	statements	Declare
+a	17	1	Let
+n	17	2	Declarator
+n	18	pattern	Leaf
+n	19	1	ToName
+a	20	1	s
+a	20	2	Unresolved
+a	20	3	4	7
+n	18	init	Initialized
+n	21	1	Number
+a	22	1	0000000000000000
+a	22	2	Integer
+a	18	at	4	7
+n	3	statements	ForOf
+n	23	1	ForOfLoop
+a	24	binding	Const
+n	24	pattern	Leaf
+n	25	1	ToName
+a	26	1	z
+a	26	2	Unresolved
+a	26	3	5	14
+a	24	names	z
+n	24	iterable	Name
+a	27	1	zs
+a	27	2	Unresolved
+a	27	3	5	19
+n	24	body	Expression
+n	28	1	Assign
+n	29	1	ToName
+a	30	1	s
+a	30	2	Unresolved
+a	30	3	5	23
+a	29	2	Combine	Add
+n	29	3	Name
+a	31	1	z
+a	31	2	Unresolved
+a	31	3	5	28
+a	29	4	5	23
+a	24	capture	CapturesNothing
+a	24	at	5	14
+n	3	statements	Return
+n	32	1	Name
+a	33	1	s
+a	33	2	Unresolved
+a	33	3	6	10
+a	3	capture	CapturesNothing
+a	3	form	Ordinary
+a	3	at	2	1
+a	2	2	Unresolved
+n	1	statements	Expression
+n	34	1	Call
+n	35	1	Member
+n	36	1	Name
+a	37	1	console
+a	37	2	Unresolved
+a	37	3	11	1
+a	36	2	log
+a	36	3	11	8
+n	35	2	Single
+n	38	1	Call
+n	39	1	Name
+a	40	1	f
+a	40	2	Unresolved
+a	40	3	11	13
+n	39	2	Single
+n	41	1	ArrayLit
+n	42	1	Single
+n	43	1	Number
+a	44	1	3ff0000000000000
+a	44	2	Integer
+a	42	2	11	15
+n	39	2	Single
+n	45	1	ArrayLit
+n	46	1	Single
+n	47	1	Number
+a	48	1	4000000000000000
+a	48	2	Integer
+a	46	2	11	20
+a	39	3	11	14
+a	35	3	11	12
+n	1	scoping	Scoped
+a	49	1	f
+a	1	capture	Captures

@@ -1,0 +1,69 @@
+kava-tokens 1
+token	Name	function	3	1	NewLine	3	1
+token	Name	count	3	10	SameLine	3	10
+token	Punct	(	3	15	SameLine	3	15
+token	Name	from	3	16	SameLine	3	16
+token	Punct	,	3	25	SameLine	3	25
+token	Name	steps	3	27	SameLine	3	27
+token	Punct	)	3	37	SameLine	3	37
+token	Punct	{	3	44	SameLine	3	44
+token	Name	let	4	3	NewLine	4	3
+token	Name	n	4	7	SameLine	4	7
+token	Punct	=	4	14	SameLine	4	14
+token	Name	from	4	16	SameLine	4	16
+token	Punct	;	4	20	SameLine	4	20
+token	Name	for	5	3	NewLine	5	3
+token	Punct	(	5	7	SameLine	5	7
+token	Name	let	5	8	SameLine	5	8
+token	Name	i	5	12	SameLine	5	12
+token	Punct	=	5	19	SameLine	5	19
+token	Number	0000000000000000	Integer	5	21	SameLine	5	21
+token	Punct	;	5	22	SameLine	5	22
+token	Name	i	5	24	SameLine	5	24
+token	Punct	<	5	26	SameLine	5	26
+token	Name	steps	5	28	SameLine	5	28
+token	Punct	;	5	33	SameLine	5	33
+token	Name	i	5	35	SameLine	5	35
+token	Punct	++	5	36	SameLine	5	36
+token	Punct	)	5	38	SameLine	5	38
+token	Name	n	5	40	SameLine	5	40
+token	Punct	++	5	41	SameLine	5	41
+token	Punct	;	5	43	SameLine	5	43
+token	Name	return	6	3	NewLine	6	3
+token	Name	n	6	10	SameLine	6	10
+token	Punct	;	6	11	SameLine	6	11
+token	Punct	}	7	1	NewLine	7	1
+token	Name	const	9	1	NewLine	9	1
+token	Name	most	9	7	SameLine	9	7
+token	Punct	=	9	17	SameLine	9	17
+token	Number	41dfffffffc00000	Integer	9	19	SameLine	9	19
+token	Punct	;	9	29	SameLine	9	29
+token	Name	console	10	1	NewLine	10	1
+token	Punct	.	10	8	SameLine	10	8
+token	Name	log	10	9	SameLine	10	9
+token	Punct	(	10	12	SameLine	10	12
+token	Name	count	10	13	SameLine	10	13
+token	Punct	(	10	18	SameLine	10	18
+token	Name	most	10	19	SameLine	10	19
+token	Punct	-	10	24	SameLine	10	24
+token	Number	4008000000000000	Integer	10	26	SameLine	10	26
+token	Punct	,	10	27	SameLine	10	27
+token	Number	4008000000000000	Integer	10	29	SameLine	10	29
+token	Punct	)	10	30	SameLine	10	30
+token	Punct	)	10	31	SameLine	10	31
+token	Punct	;	10	32	SameLine	10	32
+token	Name	console	11	1	NewLine	11	1
+token	Punct	.	11	8	SameLine	11	8
+token	Name	log	11	9	SameLine	11	9
+token	Punct	(	11	12	SameLine	11	12
+token	Name	count	11	13	SameLine	11	13
+token	Punct	(	11	18	SameLine	11	18
+token	Name	most	11	19	SameLine	11	19
+token	Punct	-	11	24	SameLine	11	24
+token	Number	4008000000000000	Integer	11	26	SameLine	11	26
+token	Punct	,	11	27	SameLine	11	27
+token	Number	4010000000000000	Integer	11	29	SameLine	11	29
+token	Punct	)	11	30	SameLine	11	30
+token	Punct	)	11	31	SameLine	11	31
+token	Punct	;	11	32	SameLine	11	32
+token	End	12	1	NewLine	12	1

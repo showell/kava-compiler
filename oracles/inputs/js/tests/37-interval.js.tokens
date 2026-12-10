@@ -1,0 +1,89 @@
+kava-tokens 1
+token	Name	let	3	1	NewLine	3	1
+token	Name	ticks	3	5	SameLine	3	5
+token	Punct	=	3	11	SameLine	3	11
+token	Number	0000000000000000	Integer	3	13	SameLine	3	13
+token	Punct	;	3	14	SameLine	3	14
+token	Name	const	4	1	NewLine	4	1
+token	Name	id	4	7	SameLine	4	7
+token	Punct	=	4	10	SameLine	4	10
+token	Name	setInterval	4	12	SameLine	4	12
+token	Punct	(	4	23	SameLine	4	23
+token	Punct	(	4	24	SameLine	4	24
+token	Punct	)	4	25	SameLine	4	25
+token	Punct	=>	4	27	SameLine	4	27
+token	Punct	{	4	30	SameLine	4	30
+token	Name	ticks	5	3	NewLine	5	3
+token	Punct	++	5	8	SameLine	5	8
+token	Punct	;	5	10	SameLine	5	10
+token	Name	console	6	3	NewLine	6	3
+token	Punct	.	6	10	SameLine	6	10
+token	Name	log	6	11	SameLine	6	11
+token	Punct	(	6	14	SameLine	6	14
+token	Text	tick	6	15	SameLine	6	15
+token	Punct	,	6	21	SameLine	6	21
+token	Name	ticks	6	23	SameLine	6	23
+token	Punct	)	6	28	SameLine	6	28
+token	Punct	;	6	29	SameLine	6	29
+token	Name	if	7	3	NewLine	7	3
+token	Punct	(	7	6	SameLine	7	6
+token	Name	ticks	7	7	SameLine	7	7
+token	Punct	===	7	13	SameLine	7	13
+token	Number	4010000000000000	Integer	7	17	SameLine	7	17
+token	Punct	)	7	18	SameLine	7	18
+token	Punct	{	7	20	SameLine	7	20
+token	Name	clearInterval	8	5	NewLine	8	5
+token	Punct	(	8	18	SameLine	8	18
+token	Name	id	8	19	SameLine	8	19
+token	Punct	)	8	21	SameLine	8	21
+token	Punct	;	8	22	SameLine	8	22
+token	Name	console	9	5	NewLine	9	5
+token	Punct	.	9	12	SameLine	9	12
+token	Name	log	9	13	SameLine	9	13
+token	Punct	(	9	16	SameLine	9	16
+token	Text	cleared after	9	17	SameLine	9	17
+token	Punct	,	9	32	SameLine	9	32
+token	Name	ticks	9	34	SameLine	9	34
+token	Punct	,	9	39	SameLine	9	39
+token	Text	ticks	9	41	SameLine	9	41
+token	Punct	)	9	48	SameLine	9	48
+token	Punct	;	9	49	SameLine	9	49
+token	Punct	}	10	3	NewLine	10	3
+token	Punct	}	11	1	NewLine	11	1
+token	Punct	,	11	2	SameLine	11	2
+token	Number	4059000000000000	Integer	11	4	SameLine	11	4
+token	Punct	)	11	7	SameLine	11	7
+token	Punct	;	11	8	SameLine	11	8
+token	Name	setTimeout	12	1	NewLine	12	1
+token	Punct	(	12	11	SameLine	12	11
+token	Punct	(	12	12	SameLine	12	12
+token	Punct	)	12	13	SameLine	12	13
+token	Punct	=>	12	15	SameLine	12	15
+token	Name	console	12	18	SameLine	12	18
+token	Punct	.	12	25	SameLine	12	25
+token	Name	log	12	26	SameLine	12	26
+token	Punct	(	12	29	SameLine	12	29
+token	Text	between ticks 2 and 3	12	30	SameLine	12	30
+token	Punct	)	12	53	SameLine	12	53
+token	Punct	,	12	54	SameLine	12	54
+token	Number	406f400000000000	Integer	12	56	SameLine	12	56
+token	Punct	)	12	59	SameLine	12	59
+token	Punct	;	12	60	SameLine	12	60
+token	Name	setTimeout	13	1	NewLine	13	1
+token	Punct	(	13	11	SameLine	13	11
+token	Punct	(	13	12	SameLine	13	12
+token	Punct	)	13	13	SameLine	13	13
+token	Punct	=>	13	15	SameLine	13	15
+token	Name	console	13	18	SameLine	13	18
+token	Punct	.	13	25	SameLine	13	25
+token	Name	log	13	26	SameLine	13	26
+token	Punct	(	13	29	SameLine	13	29
+token	Text	long after the last tick:	13	30	SameLine	13	30
+token	Punct	,	13	57	SameLine	13	57
+token	Name	ticks	13	59	SameLine	13	59
+token	Punct	)	13	64	SameLine	13	64
+token	Punct	,	13	65	SameLine	13	65
+token	Number	4085e00000000000	Integer	13	67	SameLine	13	67
+token	Punct	)	13	70	SameLine	13	70
+token	Punct	;	13	71	SameLine	13	71
+token	End	14	1	NewLine	14	1

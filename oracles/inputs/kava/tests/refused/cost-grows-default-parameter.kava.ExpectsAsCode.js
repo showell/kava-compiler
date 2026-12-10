@@ -1,0 +1,17 @@
+// refused: defaults: `grow`'s parameter `w` has a default value, but a function takes exactly the parameters it declares: drop the default and pass the value at the call (line 2, column 18)
+function grow(v, w = [v]) {
+  return w;
+}
+function f(xs       )                             {
+  const n0 = xs.length;
+  let s      = 0;
+  for (let i      = 0; i < xs.length; i++) {
+    s += 1;
+    if (xs.length < n0 * n0) grow(i);
+  }
+  return s;
+}
+           
+                                                  
+ 
+console.log(f([1, 2, 3]));

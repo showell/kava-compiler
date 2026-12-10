@@ -1,0 +1,91 @@
+kava-tokens 1
+token	Name	function	5	1	NewLine	5	1
+token	Name	owned	5	10	SameLine	5	10
+token	Punct	(	5	15	SameLine	5	15
+token	Name	n	5	16	SameLine	5	16
+token	Punct	)	5	22	SameLine	5	22
+token	Punct	{	5	44	SameLine	5	44
+token	Name	let	6	7	NewLine	6	7
+token	Name	s	6	11	SameLine	6	11
+token	Punct	=	6	13	SameLine	6	13
+token	Text		6	15	SameLine	6	15
+token	Punct	;	6	17	SameLine	6	17
+token	Name	for	7	3	NewLine	7	3
+token	Punct	(	7	7	SameLine	7	7
+token	Name	let	7	8	SameLine	7	8
+token	Name	i	7	12	SameLine	7	12
+token	Punct	=	7	19	SameLine	7	19
+token	Number	0000000000000000	Integer	7	21	SameLine	7	21
+token	Punct	;	7	22	SameLine	7	22
+token	Name	i	7	24	SameLine	7	24
+token	Punct	<	7	26	SameLine	7	26
+token	Name	n	7	28	SameLine	7	28
+token	Punct	;	7	29	SameLine	7	29
+token	Name	i	7	31	SameLine	7	31
+token	Punct	++	7	32	SameLine	7	32
+token	Punct	)	7	34	SameLine	7	34
+token	Name	s	7	36	SameLine	7	36
+token	Punct	=	7	38	SameLine	7	38
+token	Name	s	7	40	SameLine	7	40
+token	Punct	+	7	42	SameLine	7	42
+token	Text	ab	7	44	SameLine	7	44
+token	Punct	;	7	48	SameLine	7	48
+token	Name	return	8	3	NewLine	8	3
+token	Name	s	8	10	SameLine	8	10
+token	Punct	.	8	11	SameLine	8	11
+token	Name	length	8	12	SameLine	8	12
+token	Punct	;	8	18	SameLine	8	18
+token	Punct	}	9	1	NewLine	9	1
+token	Name	function	15	1	NewLine	15	1
+token	Name	copied	15	10	SameLine	15	10
+token	Punct	(	15	16	SameLine	15	16
+token	Name	n	15	17	SameLine	15	17
+token	Punct	)	15	23	SameLine	15	23
+token	Punct	{	15	45	SameLine	15	45
+token	Name	let	16	3	NewLine	16	3
+token	Name	s	16	7	SameLine	16	7
+token	Punct	=	16	9	SameLine	16	9
+token	Text		16	11	SameLine	16	11
+token	Punct	;	16	13	SameLine	16	13
+token	Name	for	17	3	NewLine	17	3
+token	Punct	(	17	7	SameLine	17	7
+token	Name	let	17	8	SameLine	17	8
+token	Name	i	17	12	SameLine	17	12
+token	Punct	=	17	19	SameLine	17	19
+token	Number	0000000000000000	Integer	17	21	SameLine	17	21
+token	Punct	;	17	22	SameLine	17	22
+token	Name	i	17	24	SameLine	17	24
+token	Punct	<	17	26	SameLine	17	26
+token	Name	n	17	28	SameLine	17	28
+token	Punct	;	17	29	SameLine	17	29
+token	Name	i	17	31	SameLine	17	31
+token	Punct	++	17	32	SameLine	17	32
+token	Punct	)	17	34	SameLine	17	34
+token	Name	s	17	36	SameLine	17	36
+token	Punct	=	17	38	SameLine	17	38
+token	Name	s	17	40	SameLine	17	40
+token	Punct	+	17	42	SameLine	17	42
+token	Text	ab	17	44	SameLine	17	44
+token	Punct	;	17	48	SameLine	17	48
+token	Name	return	18	3	NewLine	18	3
+token	Name	s	18	10	SameLine	18	10
+token	Punct	.	18	11	SameLine	18	11
+token	Name	length	18	12	SameLine	18	12
+token	Punct	;	18	18	SameLine	18	18
+token	Punct	}	19	1	NewLine	19	1
+token	Name	console	25	1	NewLine	25	1
+token	Punct	.	25	8	SameLine	25	8
+token	Name	log	25	9	SameLine	25	9
+token	Punct	(	25	12	SameLine	25	12
+token	Name	owned	25	13	SameLine	25	13
+token	Punct	(	25	18	SameLine	25	18
+token	Number	4010000000000000	Integer	25	19	SameLine	25	19
+token	Punct	)	25	20	SameLine	25	20
+token	Punct	,	25	21	SameLine	25	21
+token	Name	copied	25	23	SameLine	25	23
+token	Punct	(	25	29	SameLine	25	29
+token	Number	4010000000000000	Integer	25	30	SameLine	25	30
+token	Punct	)	25	31	SameLine	25	31
+token	Punct	)	25	32	SameLine	25	32
+token	Punct	;	25	33	SameLine	25	33
+token	End	26	1	NewLine	26	1

@@ -1,0 +1,10 @@
+kava-tokens 1
+token	Name	class	2	1	NewLine	2	1
+token	Name	A	2	7	SameLine	2	7
+token	Punct	{	2	9	SameLine	2	9
+token	Name	x	3	3	NewLine	3	3
+token	Punct	=	3	5	SameLine	3	5
+token	Number	3ff0000000000000	Integer	3	7	SameLine	3	7
+token	Punct	;	3	8	SameLine	3	8
+token	Punct	}	4	1	NewLine	4	1
+token	End	5	1	NewLine	5	1

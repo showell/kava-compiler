@@ -1,0 +1,19 @@
+kava-tokens 1
+token	Name	const	4	1	NewLine	4	1
+token	Name	s	4	7	SameLine	4	7
+token	Punct	=	4	9	SameLine	4	9
+token	Text	ff	4	11	SameLine	4	11
+token	Punct	;	4	15	SameLine	4	15
+token	Name	console	5	1	NewLine	5	1
+token	Punct	.	5	8	SameLine	5	8
+token	Name	log	5	9	SameLine	5	9
+token	Punct	(	5	12	SameLine	5	12
+token	Name	s	5	13	SameLine	5	13
+token	Punct	.	5	14	SameLine	5	14
+token	Name	toString	5	15	SameLine	5	15
+token	Punct	(	5	23	SameLine	5	23
+token	Number	4030000000000000	Integer	5	24	SameLine	5	24
+token	Punct	)	5	26	SameLine	5	26
+token	Punct	)	5	27	SameLine	5	27
+token	Punct	;	5	28	SameLine	5	28
+token	End	6	1	NewLine	6	1

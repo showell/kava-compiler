@@ -1,0 +1,7 @@
+function g()      {
+  const xs        = [];
+  xs[3] = 1;
+  const v      = xs[0];
+  return v;
+}
+console.log(g());

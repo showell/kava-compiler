@@ -1,0 +1,36 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	FunctionDeclaration
+n	2	1	FunctionDefinition
+a	3	name	Point
+a	3	parameters	x
+n	3	binding	Plain
+a	3	names	x
+a	3	capture	CapturesNothing
+a	3	form	Ordinary
+a	3	at	2	1
+a	2	2	Local	0	0
+n	1	statements	Declare
+a	5	1	Const
+n	5	2	Declarator
+n	6	pattern	Leaf
+n	7	1	ToName
+a	8	1	p
+a	8	2	Local	0	1
+a	8	3	3	7
+n	6	init	Initialized
+n	9	1	New
+n	10	1	Name
+a	11	1	Point
+a	11	2	Local	0	0
+a	11	3	3	15
+n	10	2	Single
+n	12	1	Number
+a	13	1	3ff0000000000000
+a	13	2	Integer
+a	10	3	3	11
+a	6	at	3	7
+n	1	scoping	Scoped
+a	14	1	Point
+a	14	1	p
+a	1	capture	Captures

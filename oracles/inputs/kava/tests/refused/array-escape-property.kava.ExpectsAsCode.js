@@ -1,0 +1,6 @@
+// refused: type: `xs` is number[], and `o.items` is a property of a value with no known type, so untyped code could change it: type that value as the type it holds, or keep `xs` from it (line 4, column 3)
+function f(o) {
+  const xs           = [1];
+  o.items = xs;
+}
+f({});

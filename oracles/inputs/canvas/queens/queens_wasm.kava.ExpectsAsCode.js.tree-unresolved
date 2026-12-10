@@ -1,0 +1,1129 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	Declare
+a	2	1	Const
+n	2	2	Declarator
+n	3	pattern	Leaf
+n	4	1	ToName
+a	5	1	KINDS
+a	5	2	Unresolved
+a	5	3	32	7
+n	3	init	Initialized
+n	6	1	ArrayLit
+n	7	1	Single
+n	8	1	Text
+a	9	1	intro
+n	7	1	Single
+n	10	1	Text
+a	11	1	place
+n	7	1	Single
+n	12	1	Text
+a	13	1	stuck
+n	7	1	Single
+n	14	1	Text
+a	15	1	advance
+n	7	1	Single
+n	16	1	Text
+a	17	1	remove
+n	7	1	Single
+n	18	1	Text
+a	19	1	solution
+n	7	1	Single
+n	20	1	Text
+a	21	1	final
+a	7	2	32	25
+a	3	at	32	7
+n	1	statements	FunctionDeclaration
+n	22	1	FunctionDefinition
+a	23	name	code_of
+a	23	parameters	names
+a	23	parameters	name
+n	23	binding	Plain
+a	23	names	names
+a	23	names	name
+a	23	names	i
+n	23	statements	Declare
+a	25	1	Let
+n	25	2	Declarator
+n	26	pattern	Leaf
+n	27	1	ToName
+a	28	1	i
+a	28	2	Unresolved
+a	28	3	35	6
+n	26	init	Initialized
+n	29	1	Number
+a	30	1	0000000000000000
+a	30	2	Integer
+a	26	at	35	6
+n	23	statements	ForOf
+n	31	1	ForOfLoop
+a	32	binding	Const
+n	32	pattern	Leaf
+n	33	1	ToName
+a	34	1	one
+a	34	2	Unresolved
+a	34	3	36	13
+a	32	names	one
+n	32	iterable	Name
+a	35	1	names
+a	35	2	Unresolved
+a	35	3	36	20
+n	32	body	BlockStatement
+n	36	1	Block
+n	37	statements	If
+n	38	1	Binary
+a	39	1	StrictEqual
+n	39	2	Name
+a	40	1	one
+a	40	2	Unresolved
+a	40	3	37	7
+n	39	3	Name
+a	41	1	name
+a	41	2	Unresolved
+a	41	3	37	15
+a	39	4	37	11
+n	38	2	Return
+n	42	1	Name
+a	43	1	i
+a	43	2	Unresolved
+a	43	3	37	28
+n	38	3	Empty
+n	37	statements	Expression
+n	45	1	Assign
+n	46	1	ToName
+a	47	1	i
+a	47	2	Unresolved
+a	47	3	38	3
+a	46	2	Set
+n	46	3	Binary
+a	48	1	Add
+n	48	2	Name
+a	49	1	i
+a	49	2	Unresolved
+a	49	3	38	7
+n	48	3	Number
+a	50	1	3ff0000000000000
+a	50	2	Integer
+a	48	4	38	9
+a	46	4	38	3
+n	37	scoping	Unscoped
+a	37	capture	CapturesNothing
+a	32	capture	CapturesNothing
+a	32	at	36	13
+n	23	statements	Return
+n	52	1	Unary
+a	53	1	Negate
+n	53	2	Number
+a	54	1	3ff0000000000000
+a	54	2	Integer
+a	53	3	40	9
+a	23	capture	CapturesNothing
+a	23	form	Ordinary
+a	23	at	34	1
+a	22	2	Unresolved
+n	1	statements	FunctionDeclaration
+n	55	1	FunctionDefinition
+a	56	name	flag
+a	56	parameters	b
+n	56	binding	Plain
+a	56	names	b
+n	56	statements	Return
+n	58	1	Conditional
+n	59	1	Name
+a	60	1	b
+a	60	2	Unresolved
+a	60	3	44	9
+n	59	2	Number
+a	61	1	3ff0000000000000
+a	61	2	Decimal
+n	59	3	Number
+a	62	1	0000000000000000
+a	62	2	Decimal
+a	56	capture	CapturesNothing
+a	56	form	Ordinary
+a	56	at	43	1
+a	55	2	Unresolved
+n	1	statements	FunctionDeclaration
+n	63	1	FunctionDefinition
+a	64	name	counted_into
+a	64	parameters	out
+a	64	parameters	xs
+n	64	binding	Plain
+a	64	names	out
+a	64	names	xs
+n	64	statements	Expression
+n	66	1	Call
+n	67	1	Member
+n	68	1	Name
+a	69	1	out
+a	69	2	Unresolved
+a	69	3	48	2
+a	68	2	push
+a	68	3	48	5
+n	67	2	Single
+n	70	1	Call
+n	71	1	Name
+a	72	1	toNumber
+a	72	2	Unresolved
+a	72	3	48	11
+n	71	2	Single
+n	73	1	Member
+n	74	1	Name
+a	75	1	xs
+a	75	2	Unresolved
+a	75	3	48	20
+a	74	2	length
+a	74	3	48	22
+a	71	3	48	19
+a	67	3	48	10
+n	64	statements	ForOf
+n	76	1	ForOfLoop
+a	77	binding	Const
+n	77	pattern	Leaf
+n	78	1	ToName
+a	79	1	x
+a	79	2	Unresolved
+a	79	3	49	13
+a	77	names	x
+n	77	iterable	Name
+a	80	1	xs
+a	80	2	Unresolved
+a	80	3	49	18
+n	77	body	Expression
+n	81	1	Call
+n	82	1	Member
+n	83	1	Name
+a	84	1	out
+a	84	2	Unresolved
+a	84	3	49	22
+a	83	2	push
+a	83	3	49	25
+n	82	2	Single
+n	85	1	Name
+a	86	1	x
+a	86	2	Unresolved
+a	86	3	49	31
+a	82	3	49	30
+a	77	capture	CapturesNothing
+a	77	at	49	13
+a	64	capture	CapturesNothing
+a	64	form	Ordinary
+a	64	at	47	1
+a	63	2	Unresolved
+n	1	statements	FunctionDeclaration
+n	87	1	FunctionDefinition
+a	88	name	state_numbers
+a	88	parameters	t
+n	88	binding	Plain
+a	88	names	t
+a	88	names	B
+a	88	names	at
+a	88	names	e
+a	88	names	out
+n	88	statements	Declare
+a	90	1	Const
+n	90	2	Declarator
+n	91	pattern	Leaf
+n	92	1	ToName
+a	93	1	B
+a	93	2	Unresolved
+a	93	3	53	8
+n	91	init	Initialized
+n	94	1	Call
+n	95	1	Name
+a	96	1	board_at
+a	96	2	Unresolved
+a	96	3	53	19
+n	95	2	Single
+n	97	1	Name
+a	98	1	t
+a	98	2	Unresolved
+a	98	3	53	28
+a	95	3	53	27
+a	91	at	53	8
+n	88	statements	Declare
+a	99	1	Const
+n	99	2	Declarator
+n	100	pattern	Leaf
+n	101	1	ToName
+a	102	1	at
+a	102	2	Unresolved
+a	102	3	54	8
+n	100	init	Initialized
+n	103	1	Member
+n	104	1	Name
+a	105	1	B
+a	105	2	Unresolved
+a	105	3	54	17
+a	104	2	at
+a	104	3	54	18
+a	100	at	54	8
+n	88	statements	Declare
+a	106	1	Const
+n	106	2	Declarator
+n	107	pattern	Leaf
+n	108	1	ToName
+a	109	1	e
+a	109	2	Unresolved
+a	109	3	55	8
+n	107	init	Initialized
+n	110	1	Member
+n	111	1	Name
+a	112	1	at
+a	112	2	Unresolved
+a	112	3	55	19
+a	111	2	event
+a	111	3	55	21
+a	107	at	55	8
+n	88	statements	Declare
+a	113	1	Let
+n	113	2	Declarator
+n	114	pattern	Leaf
+n	115	1	ToName
+a	116	1	out
+a	116	2	Unresolved
+a	116	3	56	10
+n	114	init	Initialized
+n	117	1	ArrayLit
+a	118	2	56	26
+a	114	at	56	10
+n	88	statements	Expression
+n	119	1	Call
+n	120	1	Member
+n	121	1	Name
+a	122	1	out
+a	122	2	Unresolved
+a	122	3	57	2
+a	121	2	push
+a	121	3	57	5
+n	120	2	Single
+n	123	1	Member
+n	124	1	Name
+a	125	1	at
+a	125	2	Unresolved
+a	125	3	57	11
+a	124	2	index
+a	124	3	57	13
+a	120	3	57	10
+n	88	statements	Expression
+n	126	1	Call
+n	127	1	Member
+n	128	1	Name
+a	129	1	out
+a	129	2	Unresolved
+a	129	3	58	2
+a	128	2	push
+a	128	3	58	5
+n	127	2	Single
+n	130	1	Member
+n	131	1	Name
+a	132	1	at
+a	132	2	Unresolved
+a	132	3	58	11
+a	131	2	u
+a	131	3	58	13
+a	127	3	58	10
+n	88	statements	Expression
+n	133	1	Call
+n	134	1	Member
+n	135	1	Name
+a	136	1	out
+a	136	2	Unresolved
+a	136	3	59	2
+a	135	2	push
+a	135	3	59	5
+n	134	2	Single
+n	137	1	Member
+n	138	1	Name
+a	139	1	at
+a	139	2	Unresolved
+a	139	3	59	11
+a	138	2	local
+a	138	3	59	13
+a	134	3	59	10
+n	88	statements	Expression
+n	140	1	Call
+n	141	1	Member
+n	142	1	Name
+a	143	1	out
+a	143	2	Unresolved
+a	143	3	60	2
+a	142	2	push
+a	142	3	60	5
+n	141	2	Single
+n	144	1	Member
+n	145	1	Name
+a	146	1	at
+a	146	2	Unresolved
+a	146	3	60	11
+a	145	2	looped
+a	145	3	60	13
+a	141	3	60	10
+n	88	statements	Expression
+n	147	1	Call
+n	148	1	Member
+n	149	1	Name
+a	150	1	out
+a	150	2	Unresolved
+a	150	3	61	2
+a	149	2	push
+a	149	3	61	5
+n	148	2	Single
+n	151	1	Call
+n	152	1	Name
+a	153	1	code_of
+a	153	2	Unresolved
+a	153	3	61	11
+n	152	2	Single
+n	154	1	Name
+a	155	1	KINDS
+a	155	2	Unresolved
+a	155	3	61	19
+n	152	2	Single
+n	156	1	Member
+n	157	1	Name
+a	158	1	e
+a	158	2	Unresolved
+a	158	3	61	26
+a	157	2	kind
+a	157	3	61	27
+a	152	3	61	18
+a	148	3	61	10
+n	88	statements	Expression
+n	159	1	Call
+n	160	1	Member
+n	161	1	Name
+a	162	1	out
+a	162	2	Unresolved
+a	162	3	62	2
+a	161	2	push
+a	161	3	62	5
+n	160	2	Single
+n	163	1	Member
+n	164	1	Name
+a	165	1	e
+a	165	2	Unresolved
+a	165	3	62	11
+a	164	2	row
+a	164	3	62	12
+a	160	3	62	10
+n	88	statements	Expression
+n	166	1	Call
+n	167	1	Member
+n	168	1	Name
+a	169	1	out
+a	169	2	Unresolved
+a	169	3	63	2
+a	168	2	push
+a	168	3	63	5
+n	167	2	Single
+n	170	1	Member
+n	171	1	Name
+a	172	1	e
+a	172	2	Unresolved
+a	172	3	63	11
+a	171	2	from
+a	171	3	63	12
+a	167	3	63	10
+n	88	statements	Expression
+n	173	1	Call
+n	174	1	Member
+n	175	1	Name
+a	176	1	out
+a	176	2	Unresolved
+a	176	3	64	2
+a	175	2	push
+a	175	3	64	5
+n	174	2	Single
+n	177	1	Member
+n	178	1	Name
+a	179	1	e
+a	179	2	Unresolved
+a	179	3	64	11
+a	178	2	to
+a	178	3	64	12
+a	174	3	64	10
+n	88	statements	Expression
+n	180	1	Call
+n	181	1	Member
+n	182	1	Name
+a	183	1	out
+a	183	2	Unresolved
+a	183	3	65	2
+a	182	2	push
+a	182	3	65	5
+n	181	2	Single
+n	184	1	Member
+n	185	1	Name
+a	186	1	e
+a	186	2	Unresolved
+a	186	3	65	11
+a	185	2	start
+a	185	3	65	12
+a	181	3	65	10
+n	88	statements	Expression
+n	187	1	Call
+n	188	1	Member
+n	189	1	Name
+a	190	1	out
+a	190	2	Unresolved
+a	190	3	66	2
+a	189	2	push
+a	189	3	66	5
+n	188	2	Single
+n	191	1	Member
+n	192	1	Name
+a	193	1	e
+a	193	2	Unresolved
+a	193	3	66	11
+a	192	2	dur
+a	192	3	66	12
+a	188	3	66	10
+n	88	statements	Expression
+n	194	1	Call
+n	195	1	Member
+n	196	1	Name
+a	197	1	out
+a	197	2	Unresolved
+a	197	3	67	2
+a	196	2	push
+a	196	3	67	5
+n	195	2	Single
+n	198	1	Member
+n	199	1	Name
+a	200	1	e
+a	200	2	Unresolved
+a	200	3	67	11
+a	199	2	speed
+a	199	3	67	12
+a	195	3	67	10
+n	88	statements	Expression
+n	201	1	Call
+n	202	1	Member
+n	203	1	Name
+a	204	1	out
+a	204	2	Unresolved
+a	204	3	68	2
+a	203	2	push
+a	203	3	68	5
+n	202	2	Single
+n	205	1	Call
+n	206	1	Name
+a	207	1	flag
+a	207	2	Unresolved
+a	207	3	68	11
+n	206	2	Single
+n	208	1	Member
+n	209	1	Name
+a	210	1	e
+a	210	2	Unresolved
+a	210	3	68	16
+a	209	2	snap
+a	209	3	68	17
+a	206	3	68	15
+a	202	3	68	10
+n	88	statements	Expression
+n	211	1	Call
+n	212	1	Member
+n	213	1	Name
+a	214	1	out
+a	214	2	Unresolved
+a	214	3	69	2
+a	213	2	push
+a	213	3	69	5
+n	212	2	Single
+n	215	1	Call
+n	216	1	Name
+a	217	1	flag
+a	217	2	Unresolved
+a	217	3	69	11
+n	216	2	Single
+n	218	1	Member
+n	219	1	Name
+a	220	1	e
+a	220	2	Unresolved
+a	220	3	69	16
+a	219	2	victory
+a	219	3	69	17
+a	216	3	69	15
+a	212	3	69	10
+n	88	statements	Expression
+n	221	1	Call
+n	222	1	Member
+n	223	1	Name
+a	224	1	out
+a	224	2	Unresolved
+a	224	3	70	2
+a	223	2	push
+a	223	3	70	5
+n	222	2	Single
+n	225	1	Member
+n	226	1	Name
+a	227	1	e
+a	227	2	Unresolved
+a	227	3	70	11
+a	226	2	solutions
+a	226	3	70	12
+a	222	3	70	10
+n	88	statements	Expression
+n	228	1	Call
+n	229	1	Member
+n	230	1	Name
+a	231	1	out
+a	231	2	Unresolved
+a	231	3	71	2
+a	230	2	push
+a	230	3	71	5
+n	229	2	Single
+n	232	1	Member
+n	233	1	Name
+a	234	1	e
+a	234	2	Unresolved
+a	234	3	71	11
+a	233	2	backtracks
+a	233	3	71	12
+a	229	3	71	10
+n	88	statements	Expression
+n	235	1	Call
+n	236	1	Member
+n	237	1	Name
+a	238	1	out
+a	238	2	Unresolved
+a	238	3	72	2
+a	237	2	push
+a	237	3	72	5
+n	236	2	Single
+n	239	1	Member
+n	240	1	Name
+a	241	1	e
+a	241	2	Unresolved
+a	241	3	72	11
+a	240	2	dead_ends
+a	240	3	72	12
+a	236	3	72	10
+n	88	statements	Expression
+n	242	1	Call
+n	243	1	Member
+n	244	1	Name
+a	245	1	out
+a	245	2	Unresolved
+a	245	3	73	2
+a	244	2	push
+a	244	3	73	5
+n	243	2	Single
+n	246	1	Member
+n	247	1	Name
+a	248	1	e
+a	248	2	Unresolved
+a	248	3	73	11
+a	247	2	number
+a	247	3	73	12
+a	243	3	73	10
+n	88	statements	Expression
+n	249	1	Call
+n	250	1	Member
+n	251	1	Name
+a	252	1	out
+a	252	2	Unresolved
+a	252	3	74	2
+a	251	2	push
+a	251	3	74	5
+n	250	2	Single
+n	253	1	Member
+n	254	1	Name
+a	255	1	e
+a	255	2	Unresolved
+a	255	3	74	11
+a	254	2	family
+a	254	3	74	12
+a	250	3	74	10
+n	88	statements	Expression
+n	256	1	Call
+n	257	1	Member
+n	258	1	Name
+a	259	1	out
+a	259	2	Unresolved
+a	259	3	75	2
+a	258	2	push
+a	258	3	75	5
+n	257	2	Single
+n	260	1	Member
+n	261	1	Name
+a	262	1	e
+a	262	2	Unresolved
+a	262	3	75	11
+a	261	2	earlier
+a	261	3	75	12
+a	257	3	75	10
+n	88	statements	Expression
+n	263	1	Call
+n	264	1	Member
+n	265	1	Name
+a	266	1	out
+a	266	2	Unresolved
+a	266	3	76	2
+a	265	2	push
+a	265	3	76	5
+n	264	2	Single
+n	267	1	Member
+n	268	1	Name
+a	269	1	e
+a	269	2	Unresolved
+a	269	3	76	11
+a	268	2	turn
+a	268	3	76	12
+a	264	3	76	10
+n	88	statements	Expression
+n	270	1	Call
+n	271	1	Name
+a	272	1	counted_into
+a	272	2	Unresolved
+a	272	3	77	2
+n	271	2	Single
+n	273	1	Name
+a	274	1	out
+a	274	2	Unresolved
+a	274	3	77	21
+n	271	2	Single
+n	275	1	Member
+n	276	1	Name
+a	277	1	e
+a	277	2	Unresolved
+a	277	3	77	26
+a	276	2	before
+a	276	3	77	27
+a	271	3	77	14
+n	88	statements	Expression
+n	278	1	Call
+n	279	1	Name
+a	280	1	counted_into
+a	280	2	Unresolved
+a	280	3	78	2
+n	279	2	Single
+n	281	1	Name
+a	282	1	out
+a	282	2	Unresolved
+a	282	3	78	21
+n	279	2	Single
+n	283	1	Member
+n	284	1	Name
+a	285	1	e
+a	285	2	Unresolved
+a	285	3	78	26
+a	284	2	after
+a	284	3	78	27
+a	279	3	78	14
+n	88	statements	Expression
+n	286	1	Call
+n	287	1	Name
+a	288	1	counted_into
+a	288	2	Unresolved
+a	288	3	79	2
+n	287	2	Single
+n	289	1	Name
+a	290	1	out
+a	290	2	Unresolved
+a	290	3	79	21
+n	287	2	Single
+n	291	1	Member
+n	292	1	Name
+a	293	1	e
+a	293	2	Unresolved
+a	293	3	79	26
+a	292	2	earlier_cols
+a	292	3	79	27
+a	287	3	79	14
+n	88	statements	ForOf
+n	294	1	ForOfLoop
+a	295	binding	Const
+n	295	pattern	Leaf
+n	296	1	ToName
+a	297	1	c
+a	297	2	Unresolved
+a	297	3	80	13
+a	295	names	c
+n	295	iterable	Member
+n	298	1	Name
+a	299	1	B
+a	299	2	Unresolved
+a	299	3	80	18
+a	298	2	columns
+a	298	3	80	19
+n	295	body	Expression
+n	300	1	Call
+n	301	1	Member
+n	302	1	Name
+a	303	1	out
+a	303	2	Unresolved
+a	303	3	80	29
+a	302	2	push
+a	302	3	80	32
+n	301	2	Single
+n	304	1	Name
+a	305	1	c
+a	305	2	Unresolved
+a	305	3	80	38
+a	301	3	80	37
+a	295	capture	CapturesNothing
+a	295	at	80	13
+n	88	statements	Expression
+n	306	1	Call
+n	307	1	Member
+n	308	1	Name
+a	309	1	out
+a	309	2	Unresolved
+a	309	3	81	2
+a	308	2	push
+a	308	3	81	5
+n	307	2	Single
+n	310	1	Call
+n	311	1	Name
+a	312	1	toNumber
+a	312	2	Unresolved
+a	312	3	81	11
+n	311	2	Single
+n	313	1	Member
+n	314	1	Member
+n	315	1	Name
+a	316	1	B
+a	316	2	Unresolved
+a	316	3	81	20
+a	315	2	queens
+a	315	3	81	21
+a	314	2	length
+a	314	3	81	28
+a	311	3	81	19
+a	307	3	81	10
+n	88	statements	ForOf
+n	317	1	ForOfLoop
+a	318	binding	Const
+n	318	pattern	Leaf
+n	319	1	ToName
+a	320	1	q
+a	320	2	Unresolved
+a	320	3	82	13
+a	318	names	q
+n	318	iterable	Member
+n	321	1	Name
+a	322	1	B
+a	322	2	Unresolved
+a	322	3	82	18
+a	321	2	queens
+a	321	3	82	19
+n	318	body	BlockStatement
+n	323	1	Block
+n	324	statements	Expression
+n	325	1	Call
+n	326	1	Member
+n	327	1	Name
+a	328	1	out
+a	328	2	Unresolved
+a	328	3	83	3
+a	327	2	push
+a	327	3	83	6
+n	326	2	Single
+n	329	1	Member
+n	330	1	Name
+a	331	1	q
+a	331	2	Unresolved
+a	331	3	83	12
+a	330	2	row
+a	330	3	83	13
+a	326	3	83	11
+n	324	statements	Expression
+n	332	1	Call
+n	333	1	Member
+n	334	1	Name
+a	335	1	out
+a	335	2	Unresolved
+a	335	3	84	3
+a	334	2	push
+a	334	3	84	6
+n	333	2	Single
+n	336	1	Member
+n	337	1	Name
+a	338	1	q
+a	338	2	Unresolved
+a	338	3	84	12
+a	337	2	x
+a	337	3	84	13
+a	333	3	84	11
+n	324	statements	Expression
+n	339	1	Call
+n	340	1	Member
+n	341	1	Name
+a	342	1	out
+a	342	2	Unresolved
+a	342	3	85	3
+a	341	2	push
+a	341	3	85	6
+n	340	2	Single
+n	343	1	Member
+n	344	1	Name
+a	345	1	q
+a	345	2	Unresolved
+a	345	3	85	12
+a	344	2	lift
+a	344	3	85	13
+a	340	3	85	11
+n	324	statements	Expression
+n	346	1	Call
+n	347	1	Member
+n	348	1	Name
+a	349	1	out
+a	349	2	Unresolved
+a	349	3	86	3
+a	348	2	push
+a	348	3	86	6
+n	347	2	Single
+n	350	1	Member
+n	351	1	Name
+a	352	1	q
+a	352	2	Unresolved
+a	352	3	86	12
+a	351	2	alpha
+a	351	3	86	13
+a	347	3	86	11
+n	324	statements	Expression
+n	353	1	Call
+n	354	1	Member
+n	355	1	Name
+a	356	1	out
+a	356	2	Unresolved
+a	356	3	87	3
+a	355	2	push
+a	355	3	87	6
+n	354	2	Single
+n	357	1	Member
+n	358	1	Name
+a	359	1	q
+a	359	2	Unresolved
+a	359	3	87	12
+a	358	2	scale
+a	358	3	87	13
+a	354	3	87	11
+n	324	statements	Expression
+n	360	1	Call
+n	361	1	Member
+n	362	1	Name
+a	363	1	out
+a	363	2	Unresolved
+a	363	3	88	3
+a	362	2	push
+a	362	3	88	6
+n	361	2	Single
+n	364	1	Call
+n	365	1	Name
+a	366	1	flag
+a	366	2	Unresolved
+a	366	3	88	12
+n	365	2	Single
+n	367	1	Member
+n	368	1	Name
+a	369	1	q
+a	369	2	Unresolved
+a	369	3	88	17
+a	368	2	moving
+a	368	3	88	18
+a	365	3	88	16
+a	361	3	88	11
+n	324	scoping	Unscoped
+a	324	capture	CapturesNothing
+a	318	capture	CapturesNothing
+a	318	at	82	13
+n	88	statements	Return
+n	371	1	Name
+a	372	1	out
+a	372	2	Unresolved
+a	372	3	90	9
+a	88	capture	CapturesNothing
+a	88	form	Ordinary
+a	88	at	52	1
+a	87	2	Unresolved
+n	1	statements	FunctionDeclaration
+n	373	1	FunctionDefinition
+a	374	name	plan_numbers
+n	374	binding	Plain
+a	374	names	P
+a	374	names	out
+n	374	statements	Declare
+a	376	1	Const
+n	376	2	Declarator
+n	377	pattern	Leaf
+n	378	1	ToName
+a	379	1	P
+a	379	2	Unresolved
+a	379	3	94	8
+n	377	init	Initialized
+n	380	1	Call
+n	381	1	Name
+a	382	1	plan
+a	382	2	Unresolved
+a	382	3	94	18
+a	381	3	94	22
+a	377	at	94	8
+n	374	statements	Declare
+a	383	1	Let
+n	383	2	Declarator
+n	384	pattern	Leaf
+n	385	1	ToName
+a	386	1	out
+a	386	2	Unresolved
+a	386	3	95	10
+n	384	init	Initialized
+n	387	1	ArrayLit
+a	388	2	95	26
+a	384	at	95	10
+n	374	statements	Expression
+n	389	1	Call
+n	390	1	Member
+n	391	1	Name
+a	392	1	out
+a	392	2	Unresolved
+a	392	3	96	2
+a	391	2	push
+a	391	3	96	5
+n	390	2	Single
+n	393	1	Member
+n	394	1	Name
+a	395	1	P
+a	395	2	Unresolved
+a	395	3	96	11
+a	394	2	family_count
+a	394	3	96	12
+a	390	3	96	10
+n	374	statements	Expression
+n	396	1	Call
+n	397	1	Member
+n	398	1	Name
+a	399	1	out
+a	399	2	Unresolved
+a	399	3	97	2
+a	398	2	push
+a	398	3	97	5
+n	397	2	Single
+n	400	1	Call
+n	401	1	Name
+a	402	1	toNumber
+a	402	2	Unresolved
+a	402	3	97	11
+n	401	2	Single
+n	403	1	Member
+n	404	1	Member
+n	405	1	Name
+a	406	1	P
+a	406	2	Unresolved
+a	406	3	97	20
+a	405	2	solutions
+a	405	3	97	21
+a	404	2	length
+a	404	3	97	31
+a	401	3	97	19
+a	397	3	97	10
+n	374	statements	ForOf
+n	407	1	ForOfLoop
+a	408	binding	Const
+n	408	pattern	Leaf
+n	409	1	ToName
+a	410	1	cols
+a	410	2	Unresolved
+a	410	3	98	13
+a	408	names	cols
+n	408	iterable	Member
+n	411	1	Name
+a	412	1	P
+a	412	2	Unresolved
+a	412	3	98	21
+a	411	2	solutions
+a	411	3	98	22
+n	408	body	BlockStatement
+n	413	1	Block
+n	414	statements	ForOf
+n	415	1	ForOfLoop
+a	416	binding	Const
+n	416	pattern	Leaf
+n	417	1	ToName
+a	418	1	c
+a	418	2	Unresolved
+a	418	3	99	14
+a	416	names	c
+n	416	iterable	Name
+a	419	1	cols
+a	419	2	Unresolved
+a	419	3	99	19
+n	416	body	Expression
+n	420	1	Call
+n	421	1	Member
+n	422	1	Name
+a	423	1	out
+a	423	2	Unresolved
+a	423	3	99	25
+a	422	2	push
+a	422	3	99	28
+n	421	2	Single
+n	424	1	Name
+a	425	1	c
+a	425	2	Unresolved
+a	425	3	99	34
+a	421	3	99	33
+a	416	capture	CapturesNothing
+a	416	at	99	14
+n	414	scoping	Unscoped
+a	414	capture	CapturesNothing
+a	408	capture	CapturesNothing
+a	408	at	98	13
+n	374	statements	Return
+n	427	1	Name
+a	428	1	out
+a	428	2	Unresolved
+a	428	3	101	9
+a	374	capture	CapturesNothing
+a	374	form	Ordinary
+a	374	at	93	1
+a	373	2	Unresolved
+n	1	statements	Declare
+a	429	1	Const
+n	429	2	Declarator
+n	430	pattern	Leaf
+n	431	1	ToName
+a	432	1	warm_state
+a	432	2	Unresolved
+a	432	3	107	7
+n	430	init	Initialized
+n	433	1	Call
+n	434	1	Name
+a	435	1	state_numbers
+a	435	2	Unresolved
+a	435	3	107	30
+n	434	2	Single
+n	436	1	Number
+a	437	1	0000000000000000
+a	437	2	Integer
+a	434	3	107	43
+a	430	at	107	7
+n	1	statements	Declare
+a	438	1	Const
+n	438	2	Declarator
+n	439	pattern	Leaf
+n	440	1	ToName
+a	441	1	warm_plan
+a	441	2	Unresolved
+a	441	3	108	7
+n	439	init	Initialized
+n	442	1	Call
+n	443	1	Name
+a	444	1	plan_numbers
+a	444	2	Unresolved
+a	444	3	108	29
+a	443	3	108	41
+a	439	at	108	7
+n	1	scoping	Scoped
+a	445	1	KINDS
+a	445	1	code_of
+a	445	1	flag
+a	445	1	counted_into
+a	445	1	state_numbers
+a	445	1	plan_numbers
+a	445	1	warm_state
+a	445	1	warm_plan
+a	1	capture	Captures

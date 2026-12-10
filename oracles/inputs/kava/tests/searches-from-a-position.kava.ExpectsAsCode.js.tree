@@ -1,0 +1,277 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	Declare
+a	2	1	Const
+n	2	2	Declarator
+n	3	pattern	Leaf
+n	4	1	ToName
+a	5	1	s
+a	5	2	Local	0	0
+a	5	3	8	7
+n	3	init	Initialized
+n	6	1	Text
+a	7	1	Hello, World
+a	3	at	8	7
+n	1	statements	Expression
+n	8	1	Call
+n	9	1	Member
+n	10	1	Name
+a	11	1	console
+a	11	2	Global	0
+a	11	3	9	1
+a	10	2	log
+a	10	3	9	8
+n	9	2	Single
+n	12	1	Call
+n	13	1	Name
+a	14	1	indexOfFrom
+a	14	2	Undeclared
+a	14	3	9	13
+n	13	2	Single
+n	15	1	Name
+a	16	1	s
+a	16	2	Local	0	0
+a	16	3	9	25
+n	13	2	Single
+n	17	1	Text
+a	18	1	l
+n	13	2	Single
+n	19	1	Number
+a	20	1	4010000000000000
+a	20	2	Integer
+a	13	3	9	24
+n	9	2	Single
+n	21	1	Call
+n	22	1	Name
+a	23	1	indexOfFrom
+a	23	2	Undeclared
+a	23	3	9	37
+n	22	2	Single
+n	24	1	Name
+a	25	1	s
+a	25	2	Local	0	0
+a	25	3	9	49
+n	22	2	Single
+n	26	1	Text
+a	27	1	
+n	22	2	Single
+n	28	1	Number
+a	29	1	4058c00000000000
+a	29	2	Integer
+a	22	3	9	48
+n	9	2	Single
+n	30	1	Binary
+a	31	1	GreaterOrEqual
+n	31	2	Call
+n	32	1	Name
+a	33	1	indexOfFrom
+a	33	2	Undeclared
+a	33	3	9	61
+n	32	2	Single
+n	34	1	Name
+a	35	1	s
+a	35	2	Local	0	0
+a	35	3	9	73
+n	32	2	Single
+n	36	1	Text
+a	37	1	lo, 
+n	32	2	Single
+n	38	1	Number
+a	39	1	4014000000000000
+a	39	2	Integer
+a	32	3	9	72
+n	31	3	Number
+a	40	1	0000000000000000
+a	40	2	Integer
+a	31	4	9	87
+n	9	2	Single
+n	41	1	Call
+n	42	1	Name
+a	43	1	indexOfFrom
+a	43	2	Undeclared
+a	43	3	9	93
+n	42	2	Single
+n	44	1	Text
+a	45	1	aaa
+n	42	2	Single
+n	46	1	Text
+a	47	1	aa
+n	42	2	Single
+n	48	1	Number
+a	49	1	3ff0000000000000
+a	49	2	Integer
+a	42	3	9	104
+a	9	3	9	12
+n	1	statements	ForOf
+n	50	1	ForOfLoop
+a	51	binding	Const
+n	51	pattern	Leaf
+n	52	1	ToName
+a	53	1	p
+a	53	2	Local	0	0
+a	53	3	14	12
+a	51	names	p
+n	51	iterable	ArrayLit
+n	54	1	Single
+n	55	1	Text
+a	56	1	1
+n	54	1	Single
+n	57	1	Text
+a	58	1	-1
+n	54	1	Single
+n	59	1	Null
+n	54	1	Single
+n	61	1	Boolean
+a	62	1	True
+n	54	1	Single
+n	63	1	Boolean
+a	64	1	False
+n	54	1	Single
+n	65	1	Undefined
+n	54	1	Single
+n	67	1	Text
+a	68	1	 2 
+n	54	1	Single
+n	69	1	Text
+a	70	1	
+a	54	2	14	17
+n	51	body	BlockStatement
+n	71	1	Block
+n	72	statements	Expression
+n	73	1	Call
+n	74	1	Member
+n	75	1	Name
+a	76	1	console
+a	76	2	Global	0
+a	76	3	15	3
+a	75	2	log
+a	75	3	15	10
+n	74	2	Single
+n	77	1	Binary
+a	78	1	Add
+n	78	2	Binary
+a	79	1	Add
+n	79	2	Text
+a	80	1	[
+n	79	3	Name
+a	81	1	p
+a	81	2	Local	0	0
+a	81	3	15	21
+a	79	4	15	19
+n	78	3	Text
+a	82	1	]
+a	78	4	15	23
+n	74	2	Single
+n	83	1	Call
+n	84	1	Name
+a	85	1	indexOfFrom
+a	85	2	Undeclared
+a	85	3	15	30
+n	84	2	Single
+n	86	1	Text
+a	87	1	abab
+n	84	2	Single
+n	88	1	Text
+a	89	1	a
+n	84	2	Single
+n	90	1	Name
+a	91	1	p
+a	91	2	Local	0	0
+a	91	3	15	55
+a	84	3	15	41
+n	74	2	Single
+n	92	1	Binary
+a	93	1	GreaterOrEqual
+n	93	2	Call
+n	94	1	Name
+a	95	1	indexOfFrom
+a	95	2	Undeclared
+a	95	3	15	59
+n	94	2	Single
+n	96	1	Text
+a	97	1	abab
+n	94	2	Single
+n	98	1	Text
+a	99	1	a
+n	94	2	Single
+n	100	1	Name
+a	101	1	p
+a	101	2	Local	0	0
+a	101	3	15	84
+a	94	3	15	70
+n	93	3	Number
+a	102	1	0000000000000000
+a	102	2	Integer
+a	93	4	15	87
+a	74	3	15	14
+n	72	scoping	Unscoped
+a	72	capture	CapturesNothing
+a	51	capture	CapturesNothing
+a	51	at	14	12
+n	1	statements	Expression
+n	104	1	Call
+n	105	1	Member
+n	106	1	Name
+a	107	1	console
+a	107	2	Global	0
+a	107	3	20	1
+a	106	2	log
+a	106	3	20	8
+n	105	2	Single
+n	108	1	Call
+n	109	1	Name
+a	110	1	indexOfFrom
+a	110	2	Undeclared
+a	110	3	20	13
+n	109	2	Single
+n	111	1	Text
+a	112	1	abc
+n	109	2	Single
+n	113	1	Text
+a	114	1	a
+n	109	2	Single
+n	115	1	Text
+a	116	1	q
+a	109	3	20	24
+n	105	2	Single
+n	117	1	Binary
+a	118	1	GreaterOrEqual
+n	118	2	Call
+n	119	1	Name
+a	120	1	indexOfFrom
+a	120	2	Undeclared
+a	120	3	20	43
+n	119	2	Single
+n	121	1	Text
+a	122	1	abc
+n	119	2	Single
+n	123	1	Text
+a	124	1	a
+n	119	2	Single
+n	125	1	Text
+a	126	1	q
+a	119	3	20	54
+n	118	3	Number
+a	127	1	0000000000000000
+a	127	2	Integer
+a	118	4	20	72
+n	105	2	Single
+n	128	1	Call
+n	129	1	Name
+a	130	1	indexOfFrom
+a	130	2	Undeclared
+a	130	3	20	78
+n	129	2	Single
+n	131	1	Text
+a	132	1	abc
+n	129	2	Single
+n	133	1	Text
+a	134	1	c
+n	129	2	Single
+n	135	1	Text
+a	136	1	q
+a	129	3	20	89
+a	105	3	20	12
+n	1	scoping	Scoped
+a	137	1	s
+a	1	capture	CapturesNothing

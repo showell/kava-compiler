@@ -1,0 +1,19 @@
+kava-tokens 1
+token	Name	console	5	1	NewLine	5	1
+token	Punct	.	5	8	SameLine	5	8
+token	Name	log	5	9	SameLine	5	9
+token	Punct	(	5	12	SameLine	5	12
+token	Name	Math	5	13	SameLine	5	13
+token	Punct	.	5	17	SameLine	5	17
+token	Name	floor	5	18	SameLine	5	18
+token	Punct	(	5	23	SameLine	5	23
+token	Punct	)	5	24	SameLine	5	24
+token	Punct	,	5	25	SameLine	5	25
+token	Name	Math	5	27	SameLine	5	27
+token	Punct	.	5	31	SameLine	5	31
+token	Name	fround	5	32	SameLine	5	32
+token	Punct	(	5	38	SameLine	5	38
+token	Punct	)	5	39	SameLine	5	39
+token	Punct	)	5	40	SameLine	5	40
+token	Punct	;	5	41	SameLine	5	41
+token	End	6	1	NewLine	6	1

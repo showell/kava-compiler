@@ -1,0 +1,179 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	Declare
+a	2	1	Let
+n	2	2	Declarator
+n	3	pattern	Leaf
+n	4	1	ToName
+a	5	1	#methods Bag
+a	5	2	Unresolved
+a	5	3	3	1
+n	3	init	Initialized
+n	6	1	ObjectLit
+a	3	at	3	1
+n	2	2	Declarator
+n	8	pattern	Leaf
+n	9	1	ToName
+a	10	1	#construct Bag
+a	10	2	Unresolved
+a	10	3	3	1
+n	8	init	Initialized
+n	11	1	Function
+n	12	1	FunctionDefinition
+a	13	name	
+a	13	parameters	this
+a	13	parameters	xs
+n	13	binding	Plain
+a	13	names	this
+a	13	names	xs
+a	13	names	s
+n	13	statements	Declare
+a	15	1	Let
+n	15	2	Declarator
+n	16	pattern	Leaf
+n	17	1	ToName
+a	18	1	s
+a	18	2	Unresolved
+a	18	3	5	9
+n	16	init	Initialized
+n	19	1	Number
+a	20	1	0000000000000000
+a	20	2	Integer
+a	16	at	5	9
+n	13	statements	ForOf
+n	21	1	ForOfLoop
+a	22	binding	Const
+n	22	pattern	Leaf
+n	23	1	ToName
+a	24	1	x
+a	24	2	Unresolved
+a	24	3	6	16
+a	22	names	x
+n	22	iterable	Name
+a	25	1	xs
+a	25	2	Unresolved
+a	25	3	6	21
+n	22	body	Expression
+n	26	1	Assign
+n	27	1	ToName
+a	28	1	s
+a	28	2	Unresolved
+a	28	3	6	25
+a	27	2	Combine	Add
+n	27	3	Name
+a	29	1	x
+a	29	2	Unresolved
+a	29	3	6	30
+a	27	4	6	25
+a	22	capture	CapturesNothing
+a	22	at	6	16
+n	13	statements	Expression
+n	30	1	Assign
+n	31	1	ToMember
+n	32	1	Name
+a	33	1	this
+a	33	2	Unresolved
+a	33	3	7	5
+a	32	2	s
+a	31	2	Set
+n	31	3	Name
+a	34	1	s
+a	34	2	Unresolved
+a	34	3	7	14
+a	31	4	7	5
+a	13	capture	CapturesNothing
+a	13	form	Ordinary
+a	13	at	4	3
+a	8	at	3	1
+n	2	2	Declarator
+n	35	pattern	Leaf
+n	36	1	ToName
+a	37	1	Bag
+a	37	2	Unresolved
+a	37	3	3	1
+n	35	init	Initialized
+n	38	1	Function
+n	39	1	FunctionDefinition
+a	40	name	Bag
+a	40	parameters	xs
+n	40	binding	Plain
+a	40	names	xs
+a	40	names	this
+n	40	statements	Declare
+a	42	1	Const
+n	42	2	Declarator
+n	43	pattern	Leaf
+n	44	1	ToName
+a	45	1	this
+a	45	2	Unresolved
+a	45	3	3	1
+n	43	init	Initialized
+n	46	1	Instance
+a	47	1	Bag
+n	47	2	Name
+a	48	1	#methods Bag
+a	48	2	Unresolved
+a	48	3	3	1
+a	43	at	3	1
+n	40	statements	Expression
+n	49	1	Call
+n	50	1	Name
+a	51	1	#construct Bag
+a	51	2	Unresolved
+a	51	3	3	1
+n	50	2	Single
+n	52	1	Name
+a	53	1	this
+a	53	2	Unresolved
+a	53	3	3	1
+n	50	2	Single
+n	54	1	Name
+a	55	1	xs
+a	55	2	Unresolved
+a	55	3	3	1
+a	50	3	3	1
+n	40	statements	Return
+n	56	1	Name
+a	57	1	this
+a	57	2	Unresolved
+a	57	3	3	1
+a	40	capture	CapturesNothing
+a	40	form	MakesInstances
+a	40	at	3	1
+a	35	at	3	1
+n	1	statements	Expression
+n	58	1	Call
+n	59	1	Member
+n	60	1	Name
+a	61	1	console
+a	61	2	Unresolved
+a	61	3	11	1
+a	60	2	log
+a	60	3	11	8
+n	59	2	Single
+n	62	1	Member
+n	63	1	Call
+n	64	1	Name
+a	65	1	Bag
+a	65	2	Unresolved
+a	65	3	11	17
+n	64	2	Single
+n	66	1	ArrayLit
+n	67	1	Single
+n	68	1	Number
+a	69	1	3ff0000000000000
+a	69	2	Integer
+n	67	1	Single
+n	70	1	Number
+a	71	1	4000000000000000
+a	71	2	Integer
+a	67	2	11	21
+a	64	3	11	13
+a	63	2	s
+a	63	3	11	28
+a	59	3	11	12
+n	1	scoping	Scoped
+a	72	1	#methods Bag
+a	72	1	#construct Bag
+a	72	1	Bag
+a	1	capture	Captures

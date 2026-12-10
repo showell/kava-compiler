@@ -1,0 +1,13 @@
+// refused: cost: the loop at line 4 runs n times and `seen.indexOf` at line 6 costs linear(seen.length) each time, so the loop can be quadratic, not the declared linear(xs.length): claim `cost quadratic(xs.length)`, or take `seen.indexOf` out of the loop (line 6, column 24)
+function consonants(xs          )                             {
+  const seen           = [];
+  for (const x of xs) {
+    const vowel = "aeiou".indexOf(x) >= 0 || ["y", "w"].includes(x);
+    if (!vowel && seen.indexOf(x) < 0) seen.push(x);
+  }
+  return seen.length;
+}
+
+                    
+                                                        
+ 

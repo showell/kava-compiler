@@ -1,0 +1,127 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	Declare
+a	2	1	Let
+n	2	2	Declarator
+n	3	pattern	Leaf
+n	4	1	ToName
+a	5	1	#methods C
+a	5	2	Unresolved
+a	5	3	2	1
+n	3	init	Initialized
+n	6	1	ObjectLit
+a	3	at	2	1
+n	2	2	Declarator
+n	8	pattern	Leaf
+n	9	1	ToName
+a	10	1	#construct C
+a	10	2	Unresolved
+a	10	3	2	1
+n	8	init	Initialized
+n	11	1	Function
+n	12	1	FunctionDefinition
+a	13	name	
+a	13	parameters	this
+a	13	parameters	n
+n	13	binding	Plain
+a	13	names	this
+a	13	names	n
+n	13	statements	Expression
+n	15	1	Assign
+n	16	1	ToMember
+n	17	1	Name
+a	18	1	this
+a	18	2	Unresolved
+a	18	3	5	5
+a	17	2	n
+a	16	2	Set
+n	16	3	Name
+a	19	1	n
+a	19	2	Unresolved
+a	19	3	5	14
+a	16	4	5	5
+a	13	capture	CapturesNothing
+a	13	form	Ordinary
+a	13	at	4	3
+a	8	at	2	1
+n	2	2	Declarator
+n	20	pattern	Leaf
+n	21	1	ToName
+a	22	1	C
+a	22	2	Unresolved
+a	22	3	2	1
+n	20	init	Initialized
+n	23	1	Function
+n	24	1	FunctionDefinition
+a	25	name	C
+a	25	parameters	n
+n	25	binding	Plain
+a	25	names	n
+a	25	names	this
+n	25	statements	Declare
+a	27	1	Const
+n	27	2	Declarator
+n	28	pattern	Leaf
+n	29	1	ToName
+a	30	1	this
+a	30	2	Unresolved
+a	30	3	2	1
+n	28	init	Initialized
+n	31	1	Instance
+a	32	1	C
+n	32	2	Name
+a	33	1	#methods C
+a	33	2	Unresolved
+a	33	3	2	1
+a	28	at	2	1
+n	25	statements	Expression
+n	34	1	Call
+n	35	1	Name
+a	36	1	#construct C
+a	36	2	Unresolved
+a	36	3	2	1
+n	35	2	Single
+n	37	1	Name
+a	38	1	this
+a	38	2	Unresolved
+a	38	3	2	1
+n	35	2	Single
+n	39	1	Name
+a	40	1	n
+a	40	2	Unresolved
+a	40	3	2	1
+a	35	3	2	1
+n	25	statements	Return
+n	41	1	Name
+a	42	1	this
+a	42	2	Unresolved
+a	42	3	2	1
+a	25	capture	CapturesNothing
+a	25	form	MakesInstances
+a	25	at	2	1
+a	20	at	2	1
+n	1	statements	Expression
+n	43	1	Call
+n	44	1	Member
+n	45	1	Name
+a	46	1	console
+a	46	2	Unresolved
+a	46	3	8	1
+a	45	2	log
+a	45	3	8	8
+n	44	2	Single
+n	47	1	Call
+n	48	1	Name
+a	49	1	C
+a	49	2	Unresolved
+a	49	3	8	17
+n	48	2	Single
+n	50	1	Text
+a	51	1	x
+a	48	3	8	13
+a	44	3	8	12
+n	1	scoping	Scoped
+a	52	1	#methods C
+a	52	1	#construct C
+a	52	1	C
+a	1	capture	Captures

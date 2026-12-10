@@ -1,0 +1,181 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	FunctionDeclaration
+n	2	1	FunctionDefinition
+a	3	name	shrink
+a	3	parameters	cells
+a	3	parameters	n
+n	3	binding	Plain
+a	3	names	cells
+a	3	names	n
+a	3	names	count
+n	3	statements	Declare
+a	5	1	Let
+n	5	2	Declarator
+n	6	pattern	Leaf
+n	7	1	ToName
+a	8	1	count
+a	8	2	Unresolved
+a	8	3	4	7
+n	6	init	Initialized
+n	9	1	Number
+a	10	1	0000000000000000
+a	10	2	Integer
+a	6	at	4	7
+n	3	statements	For
+n	11	1	ForLoop
+a	12	names	i
+n	12	init	Declare
+a	13	1	Let
+n	13	2	Declarator
+n	14	pattern	Leaf
+n	15	1	ToName
+a	16	1	i
+a	16	2	Unresolved
+a	16	3	5	12
+n	14	init	Initialized
+n	17	1	Number
+a	18	1	0000000000000000
+a	18	2	Integer
+a	14	at	5	12
+n	12	test	Tested
+n	19	1	Binary
+a	20	1	Less
+n	20	2	Name
+a	21	1	i
+a	21	2	Unresolved
+a	21	3	5	24
+n	20	3	Name
+a	22	1	n
+a	22	2	Unresolved
+a	22	3	5	28
+a	20	4	5	26
+n	12	update	Updated
+n	23	1	Update
+n	24	1	ToName
+a	25	1	i
+a	25	2	Unresolved
+a	25	3	5	31
+a	24	2	Increment
+a	24	3	Postfix
+a	24	4	5	31
+n	12	body	BlockStatement
+n	26	1	Block
+n	27	statements	If
+n	28	1	Index
+n	29	1	Name
+a	30	1	cells
+a	30	2	Unresolved
+a	30	3	6	9
+n	29	2	Name
+a	31	1	i
+a	31	2	Unresolved
+a	31	3	6	15
+a	29	3	6	14
+n	28	2	Expression
+n	32	1	Update
+n	33	1	ToName
+a	34	1	count
+a	34	2	Unresolved
+a	34	3	6	19
+a	33	2	Increment
+a	33	3	Postfix
+a	33	4	6	19
+n	28	3	Empty
+n	27	statements	Expression
+n	36	1	Call
+n	37	1	Member
+n	38	1	Name
+a	39	1	cells
+a	39	2	Unresolved
+a	39	3	7	5
+a	38	2	pop
+a	38	3	7	10
+a	37	3	7	14
+n	27	scoping	Unscoped
+a	27	capture	CapturesNothing
+a	12	capture	CapturesNothing
+n	3	statements	Return
+n	41	1	Name
+a	42	1	count
+a	42	2	Unresolved
+a	42	3	9	10
+a	3	capture	CapturesNothing
+a	3	form	Ordinary
+a	3	at	3	1
+a	2	2	Unresolved
+n	1	statements	Expression
+n	43	1	Call
+n	44	1	Member
+n	45	1	Name
+a	46	1	console
+a	46	2	Unresolved
+a	46	3	11	1
+a	45	2	log
+a	45	3	11	8
+n	44	2	Single
+n	47	1	Call
+n	48	1	Name
+a	49	1	shrink
+a	49	2	Unresolved
+a	49	3	11	13
+n	48	2	Single
+n	50	1	ArrayLit
+n	51	1	Single
+n	52	1	Boolean
+a	53	1	True
+n	51	1	Single
+n	54	1	Boolean
+a	55	1	True
+n	51	1	Single
+n	56	1	Boolean
+a	57	1	True
+n	51	1	Single
+n	58	1	Boolean
+a	59	1	True
+a	51	2	11	20
+n	48	2	Single
+n	60	1	Number
+a	61	1	4000000000000000
+a	61	2	Integer
+a	48	3	11	19
+a	44	3	11	12
+n	1	statements	Expression
+n	62	1	Call
+n	63	1	Member
+n	64	1	Name
+a	65	1	console
+a	65	2	Unresolved
+a	65	3	12	1
+a	64	2	log
+a	64	3	12	8
+n	63	2	Single
+n	66	1	Call
+n	67	1	Name
+a	68	1	shrink
+a	68	2	Unresolved
+a	68	3	12	13
+n	67	2	Single
+n	69	1	ArrayLit
+n	70	1	Single
+n	71	1	Boolean
+a	72	1	True
+n	70	1	Single
+n	73	1	Boolean
+a	74	1	True
+n	70	1	Single
+n	75	1	Boolean
+a	76	1	True
+n	70	1	Single
+n	77	1	Boolean
+a	78	1	True
+a	70	2	12	20
+n	67	2	Single
+n	79	1	Number
+a	80	1	4008000000000000
+a	80	2	Integer
+a	67	3	12	19
+a	63	3	12	12
+n	1	scoping	Scoped
+a	81	1	shrink
+a	1	capture	Captures

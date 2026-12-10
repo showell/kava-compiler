@@ -1,0 +1,15 @@
+kava-tokens 1
+token	Punct	[	3	1	NewLine	3	1
+token	Number	3ff0000000000000	Integer	3	2	SameLine	3	2
+token	Punct	,	3	3	SameLine	3	3
+token	Number	4000000000000000	Integer	3	5	SameLine	3	5
+token	Punct	]	3	6	SameLine	3	6
+token	Punct	.	3	7	SameLine	3	7
+token	Name	push	3	8	SameLine	3	8
+token	Punct	(	3	12	SameLine	3	12
+token	Number	4008000000000000	Integer	3	13	SameLine	3	13
+token	Punct	,	3	14	SameLine	3	14
+token	Number	4010000000000000	Integer	3	16	SameLine	3	16
+token	Punct	)	3	17	SameLine	3	17
+token	Punct	;	3	18	SameLine	3	18
+token	End	4	1	NewLine	4	1

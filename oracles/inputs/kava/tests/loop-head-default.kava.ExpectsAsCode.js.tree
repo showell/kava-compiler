@@ -1,0 +1,234 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	FunctionDeclaration
+n	2	1	FunctionDefinition
+a	3	name	firsts
+a	3	parameters	grid
+n	3	binding	Plain
+a	3	names	grid
+a	3	names	t
+n	3	statements	Declare
+a	5	1	Let
+n	5	2	Declarator
+n	6	pattern	Leaf
+n	7	1	ToName
+a	8	1	t
+a	8	2	Local	0	1
+a	8	3	12	7
+n	6	init	Initialized
+n	9	1	Number
+a	10	1	0000000000000000
+a	10	2	Integer
+a	6	at	12	7
+n	3	statements	ForOf
+n	11	1	ForOfLoop
+a	12	binding	Const
+n	12	pattern	ArrayPattern
+n	13	1	Item
+n	14	1	Leaf
+n	15	1	ToName
+a	16	1	a
+a	16	2	Local	0	0
+a	16	3	13	15
+n	14	2	Defaulted
+n	17	1	Number
+a	18	1	0000000000000000
+a	18	2	Integer
+n	13	1	Item
+n	19	1	Leaf
+n	20	1	ToName
+a	21	1	b
+a	21	2	Local	0	1
+a	21	3	13	22
+n	19	2	Defaulted
+n	22	1	Number
+a	23	1	4024000000000000
+a	23	2	Integer
+n	13	2	NoRest
+a	12	names	a
+a	12	names	b
+n	12	iterable	Name
+a	25	1	grid
+a	25	2	Local	0	0
+a	25	3	13	33
+n	12	body	Expression
+n	26	1	Assign
+n	27	1	ToName
+a	28	1	t
+a	28	2	Local	1	1
+a	28	3	13	39
+a	27	2	Combine	Add
+n	27	3	Binary
+a	29	1	Add
+n	29	2	Name
+a	30	1	a
+a	30	2	Local	0	0
+a	30	3	13	44
+n	29	3	Name
+a	31	1	b
+a	31	2	Local	0	1
+a	31	3	13	48
+a	29	4	13	46
+a	27	4	13	39
+a	12	capture	CapturesNothing
+a	12	at	13	14
+n	3	statements	Return
+n	32	1	Name
+a	33	1	t
+a	33	2	Local	0	1
+a	33	3	14	10
+a	3	capture	CapturesNothing
+a	3	form	Ordinary
+a	3	at	11	1
+a	2	2	Local	0	0
+n	1	statements	FunctionDeclaration
+n	34	1	FunctionDefinition
+a	35	name	labels
+a	35	parameters	rows
+n	35	binding	Plain
+a	35	names	rows
+a	35	names	out
+n	35	statements	Declare
+a	37	1	Let
+n	37	2	Declarator
+n	38	pattern	Leaf
+n	39	1	ToName
+a	40	1	out
+a	40	2	Local	0	1
+a	40	3	18	7
+n	38	init	Initialized
+n	41	1	Text
+a	42	1	
+a	38	at	18	7
+n	35	statements	ForOf
+n	43	1	ForOfLoop
+a	44	binding	Const
+n	44	pattern	ArrayPattern
+n	45	1	Item
+n	46	1	Leaf
+n	47	1	ToName
+a	48	1	word
+a	48	2	Local	0	0
+a	48	3	19	15
+n	46	2	Defaulted
+n	49	1	Text
+a	50	1	-
+n	45	2	RestOf
+n	51	1	Leaf
+n	52	1	ToName
+a	53	1	more
+a	53	2	Local	0	1
+a	53	3	19	30
+a	44	names	word
+a	44	names	more
+n	44	iterable	Name
+a	54	1	rows
+a	54	2	Local	0	0
+a	54	3	19	39
+n	44	body	Expression
+n	55	1	Assign
+n	56	1	ToName
+a	57	1	out
+a	57	2	Local	1	1
+a	57	3	19	45
+a	56	2	Set
+n	56	3	Binary
+a	58	1	Add
+n	58	2	Binary
+a	59	1	Add
+n	59	2	Name
+a	60	1	out
+a	60	2	Local	1	1
+a	60	3	19	51
+n	59	3	Name
+a	61	1	word
+a	61	2	Local	0	0
+a	61	3	19	57
+a	59	4	19	55
+n	58	3	Member
+n	62	1	Name
+a	63	1	more
+a	63	2	Local	0	1
+a	63	3	19	64
+a	62	2	length
+a	62	3	19	68
+a	58	4	19	62
+a	56	4	19	45
+a	44	capture	CapturesNothing
+a	44	at	19	14
+n	35	statements	Return
+n	64	1	Name
+a	65	1	out
+a	65	2	Local	0	1
+a	65	3	20	10
+a	35	capture	CapturesNothing
+a	35	form	Ordinary
+a	35	at	17	1
+a	34	2	Local	0	1
+n	1	statements	Expression
+n	66	1	Call
+n	67	1	Member
+n	68	1	Name
+a	69	1	console
+a	69	2	Global	0
+a	69	3	23	1
+a	68	2	log
+a	68	3	23	8
+n	67	2	Single
+n	70	1	Call
+n	71	1	Name
+a	72	1	firsts
+a	72	2	Local	0	0
+a	72	3	23	13
+n	71	2	Single
+n	73	1	ArrayLit
+n	74	1	Single
+n	75	1	ArrayLit
+a	76	2	23	21
+n	74	1	Single
+n	77	1	ArrayLit
+n	78	1	Single
+n	79	1	Number
+a	80	1	3ff0000000000000
+a	80	2	Integer
+a	78	2	23	25
+n	74	1	Single
+n	81	1	ArrayLit
+n	82	1	Single
+n	83	1	Number
+a	84	1	4000000000000000
+a	84	2	Integer
+n	82	1	Single
+n	85	1	Number
+a	86	1	4008000000000000
+a	86	2	Integer
+a	82	2	23	30
+a	74	2	23	20
+a	71	3	23	19
+n	67	2	Single
+n	87	1	Call
+n	88	1	Name
+a	89	1	labels
+a	89	2	Local	0	1
+a	89	3	23	40
+n	88	2	Single
+n	90	1	ArrayLit
+n	91	1	Single
+n	92	1	ArrayLit
+n	93	1	Single
+n	94	1	Text
+a	95	1	x
+n	93	1	Single
+n	96	1	Text
+a	97	1	y
+a	93	2	23	48
+n	91	1	Single
+n	98	1	ArrayLit
+a	99	2	23	60
+a	91	2	23	47
+a	88	3	23	46
+a	67	3	23	12
+n	1	scoping	Scoped
+a	100	1	firsts
+a	100	1	labels
+a	1	capture	Captures

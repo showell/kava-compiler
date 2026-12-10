@@ -1,0 +1,20 @@
+kava-tokens 1
+token	Name	setTimeout	2	1	NewLine	2	1
+token	Punct	(	2	11	SameLine	2	11
+token	Punct	(	2	12	SameLine	2	12
+token	Name	word	2	13	SameLine	2	13
+token	Punct	)	2	17	SameLine	2	17
+token	Punct	=>	2	19	SameLine	2	19
+token	Name	console	2	22	SameLine	2	22
+token	Punct	.	2	29	SameLine	2	29
+token	Name	log	2	30	SameLine	2	30
+token	Punct	(	2	33	SameLine	2	33
+token	Name	word	2	34	SameLine	2	34
+token	Punct	)	2	38	SameLine	2	38
+token	Punct	,	2	39	SameLine	2	39
+token	Number	4024000000000000	Integer	2	41	SameLine	2	41
+token	Punct	,	2	43	SameLine	2	43
+token	Text	hello	2	45	SameLine	2	45
+token	Punct	)	2	52	SameLine	2	52
+token	Punct	;	2	53	SameLine	2	53
+token	End	3	1	NewLine	3	1

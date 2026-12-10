@@ -1,0 +1,2 @@
+kava-tree 1
+fault	2	15	unsupported: a function declared as the lone body of `if`, `while` or `for` (put it in a block)

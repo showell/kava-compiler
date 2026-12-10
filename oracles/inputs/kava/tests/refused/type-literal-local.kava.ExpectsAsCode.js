@@ -1,0 +1,5 @@
+// refused: type: `i` has no known type (it starts as an integer literal, which gives it no type), and `n` is i32: type `i` where it is declared: `let i: i32 = ...` (line 4, column 16)
+let i = 0;
+i++;
+const n      = i;
+console.log(n);

@@ -1,0 +1,381 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	FunctionDeclaration
+n	2	1	FunctionDefinition
+a	3	name	memoize
+a	3	parameters	f
+n	3	binding	Plain
+a	3	names	f
+a	3	names	cache
+n	3	statements	Declare
+a	5	1	Const
+n	5	2	Declarator
+n	6	pattern	Leaf
+n	7	1	ToName
+a	8	1	cache
+a	8	2	Unresolved
+a	8	3	2	9
+n	6	init	Initialized
+n	9	1	ObjectLit
+a	6	at	2	9
+n	3	statements	Return
+n	11	1	Function
+n	12	1	FunctionDefinition
+a	13	name	
+a	13	parameters	n
+n	13	binding	Plain
+a	13	names	n
+a	13	names	v
+n	13	statements	If
+n	15	1	Binary
+a	16	1	StrictNotEqual
+n	16	2	Index
+n	17	1	Name
+a	18	1	cache
+a	18	2	Unresolved
+a	18	3	4	9
+n	17	2	Name
+a	19	1	n
+a	19	2	Unresolved
+a	19	3	4	15
+a	17	3	4	14
+n	16	3	Undefined
+a	16	4	4	18
+n	15	2	Return
+n	21	1	Index
+n	22	1	Name
+a	23	1	cache
+a	23	2	Unresolved
+a	23	3	4	40
+n	22	2	Name
+a	24	1	n
+a	24	2	Unresolved
+a	24	3	4	46
+a	22	3	4	45
+n	15	3	Empty
+n	13	statements	Declare
+a	26	1	Const
+n	26	2	Declarator
+n	27	pattern	Leaf
+n	28	1	ToName
+a	29	1	v
+a	29	2	Unresolved
+a	29	3	5	11
+n	27	init	Initialized
+n	30	1	Call
+n	31	1	Name
+a	32	1	f
+a	32	2	Unresolved
+a	32	3	5	15
+n	31	2	Single
+n	33	1	Name
+a	34	1	n
+a	34	2	Unresolved
+a	34	3	5	17
+a	31	3	5	16
+a	27	at	5	11
+n	13	statements	Expression
+n	35	1	Assign
+n	36	1	ToIndex
+n	37	1	Name
+a	38	1	cache
+a	38	2	Unresolved
+a	38	3	6	5
+n	37	2	Name
+a	39	1	n
+a	39	2	Unresolved
+a	39	3	6	11
+a	36	2	Set
+n	36	3	Name
+a	40	1	v
+a	40	2	Unresolved
+a	40	3	6	16
+a	36	4	6	5
+n	13	statements	Return
+n	41	1	Name
+a	42	1	v
+a	42	2	Unresolved
+a	42	3	7	12
+a	13	capture	CapturesNothing
+a	13	form	Ordinary
+a	13	at	3	10
+a	3	capture	Captures
+a	3	form	Ordinary
+a	3	at	1	1
+a	2	2	Unresolved
+n	1	statements	Declare
+a	43	1	Const
+n	43	2	Declarator
+n	44	pattern	Leaf
+n	45	1	ToName
+a	46	1	slowSquare
+a	46	2	Unresolved
+a	46	3	10	7
+n	44	init	Initialized
+n	47	1	Function
+n	48	1	FunctionDefinition
+a	49	name	slowSquare
+a	49	parameters	n
+n	49	binding	Plain
+a	49	names	n
+n	49	statements	Return
+n	51	1	Binary
+a	52	1	Multiply
+n	52	2	Name
+a	53	1	n
+a	53	2	Unresolved
+a	53	3	10	27
+n	52	3	Name
+a	54	1	n
+a	54	2	Unresolved
+a	54	3	10	31
+a	52	4	10	29
+a	49	capture	CapturesNothing
+a	49	form	Ordinary
+a	49	at	10	20
+a	44	at	10	7
+n	1	statements	Declare
+a	55	1	Const
+n	55	2	Declarator
+n	56	pattern	Leaf
+n	57	1	ToName
+a	58	1	fast
+a	58	2	Unresolved
+a	58	3	11	7
+n	56	init	Initialized
+n	59	1	Call
+n	60	1	Name
+a	61	1	memoize
+a	61	2	Unresolved
+a	61	3	11	14
+n	60	2	Single
+n	62	1	Name
+a	63	1	slowSquare
+a	63	2	Unresolved
+a	63	3	11	22
+a	60	3	11	21
+a	56	at	11	7
+n	1	statements	Expression
+n	64	1	Call
+n	65	1	Member
+n	66	1	Name
+a	67	1	console
+a	67	2	Unresolved
+a	67	3	12	1
+a	66	2	log
+a	66	3	12	8
+n	65	2	Single
+n	68	1	Call
+n	69	1	Name
+a	70	1	fast
+a	70	2	Unresolved
+a	70	3	12	13
+n	69	2	Single
+n	71	1	Number
+a	72	1	4022000000000000
+a	72	2	Integer
+a	69	3	12	17
+n	65	2	Single
+n	73	1	Call
+n	74	1	Name
+a	75	1	fast
+a	75	2	Unresolved
+a	75	3	12	22
+n	74	2	Single
+n	76	1	Number
+a	77	1	4022000000000000
+a	77	2	Integer
+a	74	3	12	26
+n	65	2	Single
+n	78	1	Call
+n	79	1	Name
+a	80	1	fast
+a	80	2	Unresolved
+a	80	3	12	31
+n	79	2	Single
+n	81	1	Number
+a	82	1	4028000000000000
+a	82	2	Integer
+a	79	3	12	35
+a	65	3	12	12
+n	1	statements	Declare
+a	83	1	Const
+n	83	2	Declarator
+n	84	pattern	Leaf
+n	85	1	ToName
+a	86	1	memo
+a	86	2	Unresolved
+a	86	3	13	7
+n	84	init	Initialized
+n	87	1	ObjectLit
+a	84	at	13	7
+n	1	statements	FunctionDeclaration
+n	89	1	FunctionDefinition
+a	90	name	fib
+a	90	parameters	n
+n	90	binding	Plain
+a	90	names	n
+a	90	names	v
+n	90	statements	If
+n	92	1	Binary
+a	93	1	Less
+n	93	2	Name
+a	94	1	n
+a	94	2	Unresolved
+a	94	3	15	7
+n	93	3	Number
+a	95	1	4000000000000000
+a	95	2	Integer
+a	93	4	15	9
+n	92	2	Return
+n	96	1	Name
+a	97	1	n
+a	97	2	Unresolved
+a	97	3	15	21
+n	92	3	Empty
+n	90	statements	If
+n	99	1	Binary
+a	100	1	StrictNotEqual
+n	100	2	Index
+n	101	1	Name
+a	102	1	memo
+a	102	2	Unresolved
+a	102	3	16	7
+n	101	2	Name
+a	103	1	n
+a	103	2	Unresolved
+a	103	3	16	12
+a	101	3	16	11
+n	100	3	Undefined
+a	100	4	16	15
+n	99	2	Return
+n	105	1	Index
+n	106	1	Name
+a	107	1	memo
+a	107	2	Unresolved
+a	107	3	16	37
+n	106	2	Name
+a	108	1	n
+a	108	2	Unresolved
+a	108	3	16	42
+a	106	3	16	41
+n	99	3	Empty
+n	90	statements	Declare
+a	110	1	Const
+n	110	2	Declarator
+n	111	pattern	Leaf
+n	112	1	ToName
+a	113	1	v
+a	113	2	Unresolved
+a	113	3	17	9
+n	111	init	Initialized
+n	114	1	Binary
+a	115	1	Add
+n	115	2	Call
+n	116	1	Name
+a	117	1	fib
+a	117	2	Unresolved
+a	117	3	17	13
+n	116	2	Single
+n	118	1	Binary
+a	119	1	Subtract
+n	119	2	Name
+a	120	1	n
+a	120	2	Unresolved
+a	120	3	17	17
+n	119	3	Number
+a	121	1	3ff0000000000000
+a	121	2	Integer
+a	119	4	17	19
+a	116	3	17	16
+n	115	3	Call
+n	122	1	Name
+a	123	1	fib
+a	123	2	Unresolved
+a	123	3	17	26
+n	122	2	Single
+n	124	1	Binary
+a	125	1	Subtract
+n	125	2	Name
+a	126	1	n
+a	126	2	Unresolved
+a	126	3	17	30
+n	125	3	Number
+a	127	1	4000000000000000
+a	127	2	Integer
+a	125	4	17	32
+a	122	3	17	29
+a	115	4	17	24
+a	111	at	17	9
+n	90	statements	Expression
+n	128	1	Assign
+n	129	1	ToIndex
+n	130	1	Name
+a	131	1	memo
+a	131	2	Unresolved
+a	131	3	18	3
+n	130	2	Name
+a	132	1	n
+a	132	2	Unresolved
+a	132	3	18	8
+a	129	2	Set
+n	129	3	Name
+a	133	1	v
+a	133	2	Unresolved
+a	133	3	18	13
+a	129	4	18	3
+n	90	statements	Return
+n	134	1	Name
+a	135	1	v
+a	135	2	Unresolved
+a	135	3	19	10
+a	90	capture	CapturesNothing
+a	90	form	Ordinary
+a	90	at	14	1
+a	89	2	Unresolved
+n	1	statements	Expression
+n	136	1	Call
+n	137	1	Member
+n	138	1	Name
+a	139	1	console
+a	139	2	Unresolved
+a	139	3	21	1
+a	138	2	log
+a	138	3	21	8
+n	137	2	Single
+n	140	1	Call
+n	141	1	Name
+a	142	1	fib
+a	142	2	Unresolved
+a	142	3	21	13
+n	141	2	Single
+n	143	1	Number
+a	144	1	4056800000000000
+a	144	2	Integer
+a	141	3	21	16
+n	137	2	Single
+n	145	1	Member
+n	146	1	Call
+n	147	1	Member
+n	148	1	Name
+a	149	1	Object
+a	149	2	Unresolved
+a	149	3	21	22
+a	148	2	keys
+a	148	3	21	28
+n	147	2	Single
+n	150	1	Name
+a	151	1	memo
+a	151	2	Unresolved
+a	151	3	21	34
+a	147	3	21	33
+a	146	2	length
+a	146	3	21	39
+a	137	3	21	12
+n	1	scoping	Scoped
+a	152	1	memoize
+a	152	1	slowSquare
+a	152	1	fast
+a	152	1	memo
+a	152	1	fib
+a	1	capture	Captures

@@ -1,0 +1,184 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	FunctionDeclaration
+n	2	1	FunctionDefinition
+a	3	name	written
+a	3	parameters	text
+n	3	binding	Plain
+a	3	names	text
+n	3	statements	Return
+n	5	1	Member
+n	6	1	Name
+a	7	1	text
+a	7	2	Unresolved
+a	7	3	17	10
+a	6	2	length
+a	6	3	17	14
+a	3	capture	CapturesNothing
+a	3	form	Ordinary
+a	3	at	16	1
+a	2	2	Unresolved
+n	1	statements	FunctionDeclaration
+n	8	1	FunctionDefinition
+a	9	name	report
+a	9	parameters	flag
+n	9	binding	Plain
+a	9	names	flag
+a	9	names	total
+a	9	names	part_K
+n	9	statements	Declare
+a	11	1	Let
+n	11	2	Declarator
+n	12	pattern	Leaf
+n	13	1	ToName
+a	14	1	total
+a	14	2	Unresolved
+a	14	3	21	7
+n	12	init	Initialized
+n	15	1	Number
+a	16	1	0000000000000000
+a	16	2	Integer
+a	12	at	21	7
+n	9	statements	Declare
+a	17	1	Let
+n	17	2	Declarator
+n	18	pattern	Leaf
+n	19	1	ToName
+a	20	1	part_K
+a	20	2	Unresolved
+a	20	3	23	11
+n	18	init	Initialized
+n	21	1	Text
+a	22	1	
+a	18	at	23	11
+n	9	statements	Expression
+n	23	1	Assign
+n	24	1	ToName
+a	25	1	part_K
+a	25	2	Unresolved
+a	25	3	24	3
+a	24	2	Set
+n	24	3	Binary
+a	26	1	Add
+n	26	2	Name
+a	27	1	part_K
+a	27	2	Unresolved
+a	27	3	24	12
+n	26	3	Text
+a	28	1	ab
+a	26	4	24	19
+a	24	4	24	3
+n	9	statements	Expression
+n	29	1	Assign
+n	30	1	ToName
+a	31	1	part_K
+a	31	2	Unresolved
+a	31	3	25	3
+a	30	2	Combine	Add
+n	30	3	Text
+a	32	1	c
+a	30	4	25	3
+n	9	statements	If
+n	33	1	Name
+a	34	1	flag
+a	34	2	Unresolved
+a	34	3	26	7
+n	33	2	BlockStatement
+n	35	1	Block
+n	36	statements	Expression
+n	37	1	Assign
+n	38	1	ToName
+a	39	1	total
+a	39	2	Unresolved
+a	39	3	27	5
+a	38	2	Set
+n	38	3	Binary
+a	40	1	Add
+n	40	2	Name
+a	41	1	total
+a	41	2	Unresolved
+a	41	3	27	13
+n	40	3	Call
+n	42	1	Name
+a	43	1	written
+a	43	2	Unresolved
+a	43	3	27	21
+n	42	2	Single
+n	44	1	Name
+a	45	1	part_K
+a	45	2	Unresolved
+a	45	3	27	33
+a	42	3	27	28
+a	40	4	27	19
+a	38	4	27	5
+n	36	scoping	Unscoped
+a	36	capture	CapturesNothing
+n	33	3	BlockStatement
+n	47	1	Block
+n	48	statements	Expression
+n	49	1	Assign
+n	50	1	ToName
+a	51	1	total
+a	51	2	Unresolved
+a	51	3	29	5
+a	50	2	Set
+n	50	3	Binary
+a	52	1	Add
+n	52	2	Name
+a	53	1	total
+a	53	2	Unresolved
+a	53	3	29	13
+n	52	3	Member
+n	54	1	Name
+a	55	1	part_K
+a	55	2	Unresolved
+a	55	3	29	21
+a	54	2	length
+a	54	3	29	27
+a	52	4	29	19
+a	50	4	29	5
+n	48	scoping	Unscoped
+a	48	capture	CapturesNothing
+n	9	statements	Return
+n	57	1	Name
+a	58	1	total
+a	58	2	Unresolved
+a	58	3	32	10
+a	9	capture	CapturesNothing
+a	9	form	Ordinary
+a	9	at	20	1
+a	8	2	Unresolved
+n	1	statements	Expression
+n	59	1	Call
+n	60	1	Member
+n	61	1	Name
+a	62	1	console
+a	62	2	Unresolved
+a	62	3	35	1
+a	61	2	log
+a	61	3	35	8
+n	60	2	Single
+n	63	1	Call
+n	64	1	Name
+a	65	1	report
+a	65	2	Unresolved
+a	65	3	35	13
+n	64	2	Single
+n	66	1	Boolean
+a	67	1	True
+a	64	3	35	19
+n	60	2	Single
+n	68	1	Call
+n	69	1	Name
+a	70	1	report
+a	70	2	Unresolved
+a	70	3	35	27
+n	69	2	Single
+n	71	1	Boolean
+a	72	1	False
+a	69	3	35	33
+a	60	3	35	12
+n	1	scoping	Scoped
+a	73	1	written
+a	73	1	report
+a	1	capture	Captures

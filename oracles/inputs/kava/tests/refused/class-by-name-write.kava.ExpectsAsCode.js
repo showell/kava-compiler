@@ -1,0 +1,8 @@
+// refused: type: `o.n`: `o` has no known type, and a typed class has a member `n`, which this write could reach: type `o` as the class it holds (line 6, column 3)
+class C {
+                
+}
+function f(o) {
+  o.n = "x";
+}
+f(new C());

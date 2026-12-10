@@ -1,0 +1,147 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	Declare
+a	2	1	Const
+n	2	2	Declarator
+n	3	pattern	Leaf
+n	4	1	ToName
+a	5	1	first
+a	5	2	Local	0	0
+a	5	3	5	7
+n	3	init	Initialized
+n	6	1	ObjectLit
+n	7	1	Field
+n	8	1	Property
+a	9	key	a
+n	9	value	Number
+a	10	1	4000000000000000
+a	10	2	Integer
+n	7	1	Field
+n	11	1	Property
+a	12	key	b
+n	12	value	Number
+a	13	1	4008000000000000
+a	13	2	Integer
+a	3	at	5	7
+n	1	statements	Expression
+n	14	1	Call
+n	15	1	Member
+n	16	1	Name
+a	17	1	console
+a	17	2	Global	0
+a	17	3	6	1
+a	16	2	log
+a	16	3	6	8
+n	15	2	Single
+n	18	1	Call
+n	19	1	Name
+a	20	1	double
+a	20	2	Local	0	1
+a	20	3	6	13
+n	19	2	Single
+n	21	1	Member
+n	22	1	Name
+a	23	1	first
+a	23	2	Local	0	0
+a	23	3	6	20
+a	22	2	a
+a	22	3	6	25
+a	19	3	6	19
+a	15	3	6	12
+n	1	statements	FunctionDeclaration
+n	24	1	FunctionDefinition
+a	25	name	double
+a	25	parameters	x
+n	25	binding	Plain
+a	25	names	x
+n	25	statements	Return
+n	27	1	Binary
+a	28	1	Multiply
+n	28	2	Name
+a	29	1	x
+a	29	2	Local	0	0
+a	29	3	9	10
+n	28	3	Number
+a	30	1	4000000000000000
+a	30	2	Integer
+a	28	4	9	12
+a	25	capture	CapturesNothing
+a	25	form	Ordinary
+a	25	at	8	1
+a	24	2	Local	0	1
+n	1	statements	FunctionDeclaration
+n	31	1	FunctionDefinition
+a	32	name	sum
+a	32	parameters	p
+n	32	binding	Plain
+a	32	names	p
+n	32	statements	Return
+n	34	1	Binary
+a	35	1	Add
+n	35	2	Binary
+a	36	1	Add
+n	36	2	Member
+n	37	1	Name
+a	38	1	p
+a	38	2	Local	0	0
+a	38	3	12	10
+a	37	2	a
+a	37	3	12	11
+n	36	3	Member
+n	39	1	Name
+a	40	1	p
+a	40	2	Local	0	0
+a	40	3	12	16
+a	39	2	b
+a	39	3	12	17
+a	36	4	12	14
+n	35	3	Name
+a	41	1	extra
+a	41	2	Local	1	3
+a	41	3	12	22
+a	35	4	12	20
+a	32	capture	CapturesNothing
+a	32	form	Ordinary
+a	32	at	11	1
+a	31	2	Local	0	2
+n	1	statements	Declare
+a	42	1	Const
+n	42	2	Declarator
+n	43	pattern	Leaf
+n	44	1	ToName
+a	45	1	extra
+a	45	2	Local	0	3
+a	45	3	14	7
+n	43	init	Initialized
+n	46	1	Number
+a	47	1	3ff0000000000000
+a	47	2	Integer
+a	43	at	14	7
+n	1	statements	Expression
+n	48	1	Call
+n	49	1	Member
+n	50	1	Name
+a	51	1	console
+a	51	2	Global	0
+a	51	3	15	1
+a	50	2	log
+a	50	3	15	8
+n	49	2	Single
+n	52	1	Call
+n	53	1	Name
+a	54	1	sum
+a	54	2	Local	0	2
+a	54	3	15	13
+n	53	2	Single
+n	55	1	Name
+a	56	1	first
+a	56	2	Local	0	0
+a	56	3	15	17
+a	53	3	15	16
+a	49	3	15	12
+n	1	scoping	Scoped
+a	57	1	first
+a	57	1	double
+a	57	1	sum
+a	57	1	extra
+a	1	capture	Captures

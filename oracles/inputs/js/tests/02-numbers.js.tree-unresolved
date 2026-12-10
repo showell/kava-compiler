@@ -1,0 +1,315 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	Expression
+n	2	1	Call
+n	3	1	Member
+n	4	1	Name
+a	5	1	console
+a	5	2	Unresolved
+a	5	3	1	1
+a	4	2	log
+a	4	3	1	8
+n	3	2	Single
+n	6	1	Binary
+a	7	1	Add
+n	7	2	Number
+a	8	1	3ff0000000000000
+a	8	2	Integer
+n	7	3	Number
+a	9	1	4000000000000000
+a	9	2	Integer
+a	7	4	1	15
+n	3	2	Single
+n	10	1	Binary
+a	11	1	Divide
+n	11	2	Number
+a	12	1	401c000000000000
+a	12	2	Integer
+n	11	3	Number
+a	13	1	4000000000000000
+a	13	2	Integer
+a	11	4	1	22
+n	3	2	Single
+n	14	1	Binary
+a	15	1	Remainder
+n	15	2	Number
+a	16	1	401c000000000000
+a	16	2	Integer
+n	15	3	Number
+a	17	1	4008000000000000
+a	17	2	Integer
+a	15	4	1	29
+n	3	2	Single
+n	18	1	Binary
+a	19	1	Remainder
+n	19	2	Unary
+a	20	1	Negate
+n	20	2	Number
+a	21	1	401c000000000000
+a	21	2	Integer
+a	20	3	1	34
+n	19	3	Number
+a	22	1	4008000000000000
+a	22	2	Integer
+a	19	4	1	37
+n	3	2	Single
+n	23	1	Binary
+a	24	1	Power
+n	24	2	Number
+a	25	1	4000000000000000
+a	25	2	Integer
+n	24	3	Number
+a	26	1	4024000000000000
+a	26	2	Integer
+a	24	4	1	44
+n	3	2	Single
+n	27	1	Binary
+a	28	1	Add
+n	28	2	Number
+a	29	1	3fb999999999999a
+a	29	2	Decimal
+n	28	3	Number
+a	30	1	3fc999999999999a
+a	30	2	Decimal
+a	28	4	1	55
+a	3	3	1	12
+n	1	statements	Expression
+n	31	1	Call
+n	32	1	Member
+n	33	1	Name
+a	34	1	console
+a	34	2	Unresolved
+a	34	3	2	1
+a	33	2	log
+a	33	3	2	8
+n	32	2	Single
+n	35	1	Binary
+a	36	1	Divide
+n	36	2	Number
+a	37	1	3ff0000000000000
+a	37	2	Integer
+n	36	3	Number
+a	38	1	4008000000000000
+a	38	2	Integer
+a	36	4	2	15
+n	32	2	Single
+n	39	1	Number
+a	40	1	4059000000000000
+a	40	2	Integer
+n	32	2	Single
+n	41	1	Number
+a	42	1	444b1ae4d6e2ef50
+a	42	2	Decimal
+n	32	2	Single
+n	43	1	Number
+a	44	1	3e7ad7f29abcaf48
+a	44	2	Decimal
+n	32	2	Single
+n	45	1	Number
+a	46	1	419d6f3454800000
+a	46	2	Decimal
+n	32	2	Single
+n	47	1	Unary
+a	48	1	Negate
+n	48	2	Number
+a	49	1	0000000000000000
+a	49	2	Integer
+a	48	3	2	52
+n	32	2	Single
+n	50	1	Binary
+a	51	1	Divide
+n	51	2	Number
+a	52	1	0000000000000000
+a	52	2	Integer
+n	51	3	Number
+a	53	1	0000000000000000
+a	53	2	Integer
+a	51	4	2	58
+n	32	2	Single
+n	54	1	Binary
+a	55	1	Divide
+n	55	2	Number
+a	56	1	3ff0000000000000
+a	56	2	Integer
+n	55	3	Number
+a	57	1	0000000000000000
+a	57	2	Integer
+a	55	4	2	65
+n	32	2	Single
+n	58	1	Binary
+a	59	1	Divide
+n	59	2	Unary
+a	60	1	Negate
+n	60	2	Number
+a	61	1	3ff0000000000000
+a	61	2	Integer
+a	60	3	2	70
+n	59	3	Number
+a	62	1	0000000000000000
+a	62	2	Integer
+a	59	4	2	73
+a	32	3	2	12
+n	1	statements	Expression
+n	63	1	Call
+n	64	1	Member
+n	65	1	Name
+a	66	1	console
+a	66	2	Unresolved
+a	66	3	3	1
+a	65	2	log
+a	65	3	3	8
+n	64	2	Single
+n	67	1	Number
+a	68	1	0000000000000001
+a	68	2	Decimal
+n	64	2	Single
+n	69	1	Number
+a	70	1	7fefffffffffffff
+a	70	2	Decimal
+n	64	2	Single
+n	71	1	Binary
+a	72	1	Power
+n	72	2	Number
+a	73	1	4000000000000000
+a	73	2	Integer
+n	72	3	Number
+a	74	1	404a800000000000
+a	74	2	Integer
+a	72	4	3	47
+n	64	2	Single
+n	75	1	Binary
+a	76	1	Add
+n	76	2	Binary
+a	77	1	Power
+n	77	2	Number
+a	78	1	4000000000000000
+a	78	2	Integer
+n	77	3	Number
+a	79	1	404a800000000000
+a	79	2	Integer
+a	77	4	3	56
+n	76	3	Number
+a	80	1	3ff0000000000000
+a	80	2	Integer
+a	76	4	3	62
+n	64	2	Single
+n	81	1	Number
+a	82	1	3eb0c6f7a0b5ed8d
+a	82	2	Decimal
+a	64	3	3	12
+n	1	statements	Expression
+n	83	1	Call
+n	84	1	Member
+n	85	1	Name
+a	86	1	console
+a	86	2	Unresolved
+a	86	3	4	1
+a	85	2	log
+a	85	3	4	8
+n	84	2	Single
+n	87	1	Template
+a	88	1	
+a	88	1	 
+a	88	1	 
+a	88	1	
+n	88	2	Unary
+a	89	1	Negate
+n	89	2	Number
+a	90	1	0000000000000000
+a	90	2	Integer
+a	89	3	4	16
+n	88	2	Number
+a	91	1	444b1ae4d6e2ef50
+a	91	2	Decimal
+n	88	2	Binary
+a	92	1	Divide
+n	92	2	Number
+a	93	1	3ff0000000000000
+a	93	2	Integer
+n	92	3	Number
+a	94	1	4008000000000000
+a	94	2	Integer
+a	92	4	4	32
+a	88	3	4	14
+a	88	3	4	20
+a	88	3	4	28
+a	84	3	4	12
+n	1	statements	Expression
+n	95	1	Call
+n	96	1	Member
+n	97	1	Name
+a	98	1	console
+a	98	2	Unresolved
+a	98	3	5	1
+a	97	2	log
+a	97	3	5	8
+n	96	2	Single
+n	99	1	Binary
+a	100	1	Subtract
+n	100	2	Binary
+a	101	1	Multiply
+n	101	2	Binary
+a	102	1	Divide
+n	102	2	Number
+a	103	1	4024000000000000
+a	103	2	Integer
+n	102	3	Number
+a	104	1	4010000000000000
+a	104	2	Integer
+a	102	4	5	16
+n	101	3	Number
+a	105	1	4000000000000000
+a	105	2	Integer
+a	101	4	5	20
+n	100	3	Number
+a	106	1	4008000000000000
+a	106	2	Integer
+a	100	4	5	24
+n	96	2	Single
+n	107	1	Binary
+a	108	1	Multiply
+n	108	2	Binary
+a	109	1	Add
+n	109	2	Number
+a	110	1	3ff0000000000000
+a	110	2	Integer
+n	109	3	Number
+a	111	1	4000000000000000
+a	111	2	Integer
+a	109	4	5	32
+n	108	3	Number
+a	112	1	4008000000000000
+a	112	2	Integer
+a	108	4	5	37
+n	96	2	Single
+n	113	1	Binary
+a	114	1	Power
+n	114	2	Number
+a	115	1	4000000000000000
+a	115	2	Integer
+n	114	3	Binary
+a	116	1	Power
+n	116	2	Number
+a	117	1	4008000000000000
+a	117	2	Integer
+n	116	3	Number
+a	118	1	4000000000000000
+a	118	2	Integer
+a	116	4	5	49
+a	114	4	5	44
+n	96	2	Single
+n	119	1	Unary
+a	120	1	Negate
+n	120	2	Binary
+a	121	1	Power
+n	121	2	Number
+a	122	1	4000000000000000
+a	122	2	Integer
+n	121	3	Number
+a	123	1	4000000000000000
+a	123	2	Integer
+a	121	4	5	59
+a	120	3	5	55
+a	96	3	5	12
+n	1	scoping	Scoped
+a	1	capture	CapturesNothing

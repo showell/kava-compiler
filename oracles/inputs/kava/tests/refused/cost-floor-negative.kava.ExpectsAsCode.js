@@ -1,0 +1,12 @@
+// refused: cost: the loop at line 4 counts from `-1`, which kava can't prove is at least 0, so it can run more times than its bound: count from what kava proves is at least 0: a number at least 0, an array's or a string's length, a parameter its `requires` bounds below, the counter of a loop counting up from one of these, a `+` of these, a `%` whose left side is one, or a local given one of these once and never written again (line 4, column 3)
+function scan(n     )                     {
+  let count      = 0;
+  for (let j      = -1; j < n; j++) count++;
+  return count;
+}
+
+              
+             
+ 
+
+console.log(scan(3));

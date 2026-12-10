@@ -1,0 +1,39 @@
+kava-tokens 1
+token	Name	function	2	1	NewLine	2	1
+token	Name	append	2	10	SameLine	2	10
+token	Punct	(	2	16	SameLine	2	16
+token	Name	xs	2	23	SameLine	2	23
+token	Punct	,	2	25	SameLine	2	25
+token	Name	ys	2	27	SameLine	2	27
+token	Punct	)	2	29	SameLine	2	29
+token	Punct	{	2	31	SameLine	2	31
+token	Name	for	3	3	NewLine	3	3
+token	Punct	(	3	7	SameLine	3	7
+token	Name	const	3	8	SameLine	3	8
+token	Name	y	3	14	SameLine	3	14
+token	Name	of	3	16	SameLine	3	16
+token	Name	ys	3	19	SameLine	3	19
+token	Punct	)	3	21	SameLine	3	21
+token	Name	xs	3	23	SameLine	3	23
+token	Punct	.	3	25	SameLine	3	25
+token	Name	push	3	26	SameLine	3	26
+token	Punct	(	3	30	SameLine	3	30
+token	Name	y	3	31	SameLine	3	31
+token	Punct	)	3	32	SameLine	3	32
+token	Punct	;	3	33	SameLine	3	33
+token	Punct	}	4	1	NewLine	4	1
+token	Name	let	5	1	NewLine	5	1
+token	Name	items	5	5	SameLine	5	5
+token	Punct	=	5	11	SameLine	5	11
+token	Punct	[	5	13	SameLine	5	13
+token	Number	3ff0000000000000	Integer	5	14	SameLine	5	14
+token	Punct	]	5	15	SameLine	5	15
+token	Punct	;	5	16	SameLine	5	16
+token	Name	append	6	1	NewLine	6	1
+token	Punct	(	6	7	SameLine	6	7
+token	Name	items	6	14	SameLine	6	14
+token	Punct	,	6	19	SameLine	6	19
+token	Name	items	6	21	SameLine	6	21
+token	Punct	)	6	26	SameLine	6	26
+token	Punct	;	6	27	SameLine	6	27
+token	End	7	1	NewLine	7	1

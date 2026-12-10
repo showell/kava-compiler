@@ -1,0 +1,137 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	Declare
+a	2	1	Const
+n	2	2	Declarator
+n	3	pattern	Leaf
+n	4	1	ToName
+a	5	1	box
+a	5	2	Unresolved
+a	5	3	2	7
+n	3	init	Initialized
+n	6	1	ObjectLit
+n	7	1	Field
+n	8	1	Property
+a	9	key	push
+n	9	value	Function
+n	10	1	FunctionDefinition
+a	11	name	push
+a	11	parameters	v
+n	11	binding	Plain
+a	11	names	v
+n	11	statements	Return
+n	13	1	Number
+a	14	1	0000000000000000
+a	14	2	Integer
+a	11	capture	CapturesNothing
+a	11	form	Ordinary
+a	11	at	2	21
+a	3	at	2	7
+n	1	statements	FunctionDeclaration
+n	15	1	FunctionDefinition
+a	16	name	f
+a	16	parameters	xs
+n	16	binding	Plain
+a	16	names	xs
+a	16	names	s
+n	16	statements	Declare
+a	18	1	Let
+n	18	2	Declarator
+n	19	pattern	Leaf
+n	20	1	ToName
+a	21	1	s
+a	21	2	Unresolved
+a	21	3	4	7
+n	19	init	Initialized
+n	22	1	Number
+a	23	1	0000000000000000
+a	23	2	Integer
+a	19	at	4	7
+n	16	statements	ForOf
+n	24	1	ForOfLoop
+a	25	binding	Const
+n	25	pattern	Leaf
+n	26	1	ToName
+a	27	1	x
+a	27	2	Unresolved
+a	27	3	5	14
+a	25	names	x
+n	25	iterable	Name
+a	28	1	xs
+a	28	2	Unresolved
+a	28	3	5	19
+n	25	body	BlockStatement
+n	29	1	Block
+n	30	statements	Expression
+n	31	1	Call
+n	32	1	Member
+n	33	1	Name
+a	34	1	box
+a	34	2	Unresolved
+a	34	3	5	25
+a	33	2	push
+a	33	3	5	28
+n	32	2	Single
+n	35	1	Name
+a	36	1	x
+a	36	2	Unresolved
+a	36	3	5	34
+a	32	3	5	33
+n	30	statements	Expression
+n	37	1	Update
+n	38	1	ToName
+a	39	1	s
+a	39	2	Unresolved
+a	39	3	5	38
+a	38	2	Increment
+a	38	3	Postfix
+a	38	4	5	38
+n	30	scoping	Unscoped
+a	30	capture	CapturesNothing
+a	25	capture	CapturesNothing
+a	25	at	5	14
+n	16	statements	Return
+n	41	1	Name
+a	42	1	s
+a	42	2	Unresolved
+a	42	3	6	10
+a	16	capture	CapturesNothing
+a	16	form	Ordinary
+a	16	at	3	1
+a	15	2	Unresolved
+n	1	statements	Expression
+n	43	1	Call
+n	44	1	Member
+n	45	1	Name
+a	46	1	console
+a	46	2	Unresolved
+a	46	3	11	1
+a	45	2	log
+a	45	3	11	8
+n	44	2	Single
+n	47	1	Call
+n	48	1	Name
+a	49	1	f
+a	49	2	Unresolved
+a	49	3	11	13
+n	48	2	Single
+n	50	1	ArrayLit
+n	51	1	Single
+n	52	1	Number
+a	53	1	3ff0000000000000
+a	53	2	Integer
+n	51	1	Single
+n	54	1	Number
+a	55	1	4000000000000000
+a	55	2	Integer
+n	51	1	Single
+n	56	1	Number
+a	57	1	4008000000000000
+a	57	2	Integer
+a	51	2	11	15
+a	48	3	11	14
+a	44	3	11	12
+n	1	scoping	Scoped
+a	58	1	box
+a	58	1	f
+a	1	capture	Captures

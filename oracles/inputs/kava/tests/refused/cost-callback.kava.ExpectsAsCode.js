@@ -1,0 +1,8 @@
+// refused: cost: `ys.includes` at line 3 walks `ys.length`, which the claim's size `xs.length` doesn't name, so nothing bounds it by n: claim `cost linear(xs.length + ys.length)` (line 3, column 30)
+function common(xs       , ys       )                               {
+  return xs.filter((x) => ys.includes(x));
+}
+
+                
+                                                                                          
+ 

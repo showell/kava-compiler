@@ -1,0 +1,20 @@
+kava-tokens 1
+token	Name	const	2	1	NewLine	2	1
+token	Name	o	2	7	SameLine	2	7
+token	Punct	=	2	9	SameLine	2	9
+token	Punct	{	2	11	SameLine	2	11
+token	Punct	}	2	12	SameLine	2	12
+token	Punct	;	2	13	SameLine	2	13
+token	Name	console	3	1	NewLine	3	1
+token	Punct	.	3	8	SameLine	3	8
+token	Name	log	3	9	SameLine	3	9
+token	Punct	(	3	12	SameLine	3	12
+token	Name	o	3	13	SameLine	3	13
+token	Punct	.	3	14	SameLine	3	14
+token	Name	hasOwnProperty	3	15	SameLine	3	15
+token	Punct	(	3	29	SameLine	3	29
+token	Text	a	3	30	SameLine	3	30
+token	Punct	)	3	33	SameLine	3	33
+token	Punct	)	3	34	SameLine	3	34
+token	Punct	;	3	35	SameLine	3	35
+token	End	4	1	NewLine	4	1

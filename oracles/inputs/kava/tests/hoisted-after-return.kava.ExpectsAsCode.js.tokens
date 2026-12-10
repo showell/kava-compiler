@@ -1,0 +1,100 @@
+kava-tokens 1
+token	Name	function	6	1	NewLine	6	1
+token	Name	measured	6	10	SameLine	6	10
+token	Punct	(	6	18	SameLine	6	18
+token	Name	xs	6	19	SameLine	6	19
+token	Punct	)	6	28	SameLine	6	28
+token	Punct	{	6	35	SameLine	6	35
+token	Name	return	7	3	NewLine	7	3
+token	Name	xs	7	10	SameLine	7	10
+token	Punct	.	7	12	SameLine	7	12
+token	Name	length	7	13	SameLine	7	13
+token	Punct	+	7	20	SameLine	7	20
+token	Name	peek	7	22	SameLine	7	22
+token	Punct	(	7	26	SameLine	7	26
+token	Punct	)	7	27	SameLine	7	27
+token	Punct	;	7	28	SameLine	7	28
+token	Name	function	8	3	NewLine	8	3
+token	Name	peek	8	12	SameLine	8	12
+token	Punct	(	8	16	SameLine	8	16
+token	Punct	)	8	17	SameLine	8	17
+token	Punct	{	8	24	SameLine	8	24
+token	Name	return	9	5	NewLine	9	5
+token	Name	xs	9	12	SameLine	9	12
+token	Punct	[	9	14	SameLine	9	14
+token	Number	0000000000000000	Integer	9	15	SameLine	9	15
+token	Punct	]	9	16	SameLine	9	16
+token	Punct	;	9	17	SameLine	9	17
+token	Punct	}	10	3	NewLine	10	3
+token	Punct	}	11	1	NewLine	11	1
+token	Name	function	13	1	NewLine	13	1
+token	Name	chosen	13	10	SameLine	13	10
+token	Punct	(	13	16	SameLine	13	16
+token	Name	x	13	17	SameLine	13	17
+token	Punct	)	13	23	SameLine	13	23
+token	Punct	{	13	30	SameLine	13	30
+token	Name	if	14	3	NewLine	14	3
+token	Punct	(	14	6	SameLine	14	6
+token	Name	x	14	7	SameLine	14	7
+token	Punct	>	14	9	SameLine	14	9
+token	Number	0000000000000000	Integer	14	11	SameLine	14	11
+token	Punct	)	14	12	SameLine	14	12
+token	Name	return	14	14	SameLine	14	14
+token	Name	x	14	21	SameLine	14	21
+token	Punct	;	14	22	SameLine	14	22
+token	Name	return	15	3	NewLine	15	3
+token	Name	twice	15	10	SameLine	15	10
+token	Punct	(	15	15	SameLine	15	15
+token	Name	x	15	16	SameLine	15	16
+token	Punct	)	15	17	SameLine	15	17
+token	Punct	;	15	18	SameLine	15	18
+token	Name	function	16	3	NewLine	16	3
+token	Name	twice	16	12	SameLine	16	12
+token	Punct	(	16	17	SameLine	16	17
+token	Name	y	16	18	SameLine	16	18
+token	Punct	)	16	24	SameLine	16	24
+token	Punct	{	16	31	SameLine	16	31
+token	Name	return	17	5	NewLine	17	5
+token	Name	y	17	12	SameLine	17	12
+token	Punct	*	17	14	SameLine	17	14
+token	Number	4000000000000000	Integer	17	16	SameLine	17	16
+token	Punct	;	17	17	SameLine	17	17
+token	Punct	}	18	3	NewLine	18	3
+token	Name	function	19	3	NewLine	19	3
+token	Name	unused	19	12	SameLine	19	12
+token	Punct	(	19	18	SameLine	19	18
+token	Punct	)	19	19	SameLine	19	19
+token	Punct	{	19	26	SameLine	19	26
+token	Name	return	20	5	NewLine	20	5
+token	Number	0000000000000000	Integer	20	12	SameLine	20	12
+token	Punct	;	20	13	SameLine	20	13
+token	Punct	}	21	3	NewLine	21	3
+token	Punct	}	22	1	NewLine	22	1
+token	Name	console	24	1	NewLine	24	1
+token	Punct	.	24	8	SameLine	24	8
+token	Name	log	24	9	SameLine	24	9
+token	Punct	(	24	12	SameLine	24	12
+token	Name	measured	24	13	SameLine	24	13
+token	Punct	(	24	21	SameLine	24	21
+token	Punct	[	24	22	SameLine	24	22
+token	Number	4010000000000000	Integer	24	23	SameLine	24	23
+token	Punct	,	24	24	SameLine	24	24
+token	Number	4014000000000000	Integer	24	26	SameLine	24	26
+token	Punct	,	24	27	SameLine	24	27
+token	Number	4018000000000000	Integer	24	29	SameLine	24	29
+token	Punct	]	24	30	SameLine	24	30
+token	Punct	)	24	31	SameLine	24	31
+token	Punct	,	24	32	SameLine	24	32
+token	Name	chosen	24	34	SameLine	24	34
+token	Punct	(	24	40	SameLine	24	40
+token	Number	4008000000000000	Integer	24	41	SameLine	24	41
+token	Punct	)	24	42	SameLine	24	42
+token	Punct	,	24	43	SameLine	24	43
+token	Name	chosen	24	45	SameLine	24	45
+token	Punct	(	24	51	SameLine	24	51
+token	Punct	-	24	52	SameLine	24	52
+token	Number	4000000000000000	Integer	24	53	SameLine	24	53
+token	Punct	)	24	54	SameLine	24	54
+token	Punct	)	24	55	SameLine	24	55
+token	Punct	;	24	56	SameLine	24	56
+token	End	25	1	NewLine	25	1

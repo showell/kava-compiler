@@ -1,0 +1,531 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	FunctionDeclaration
+n	2	1	FunctionDefinition
+a	3	name	f
+a	3	parameters	a
+a	3	parameters	b
+a	3	parameters	s
+a	3	parameters	xs
+a	3	parameters	words
+a	3	parameters	r
+n	3	binding	Plain
+a	3	names	a
+a	3	names	b
+a	3	names	s
+a	3	names	xs
+a	3	names	words
+a	3	names	r
+n	3	statements	Expression
+n	5	1	Call
+n	6	1	Member
+n	7	1	Name
+a	8	1	console
+a	8	2	Global	0
+a	8	3	4	3
+a	7	2	log
+a	7	3	4	10
+n	6	2	Single
+n	9	1	Binary
+a	10	1	Add
+n	10	2	Binary
+a	11	1	Add
+n	11	2	Binary
+a	12	1	Add
+n	12	2	Binary
+a	13	1	Add
+n	13	2	Binary
+a	14	1	Add
+n	14	2	Text
+a	15	1	n=
+n	14	3	Name
+a	16	1	a
+a	16	2	Local	0	0
+a	16	3	4	22
+a	14	4	4	20
+n	13	3	Text
+a	17	1	 b=
+a	13	4	4	24
+n	12	3	Name
+a	18	1	b
+a	18	2	Local	0	1
+a	18	3	4	34
+a	12	4	4	32
+n	11	3	Text
+a	19	1	 ok=
+a	11	4	4	36
+n	10	3	Boolean
+a	20	1	True
+a	10	4	4	45
+a	6	3	4	14
+n	3	statements	Expression
+n	21	1	Call
+n	22	1	Member
+n	23	1	Name
+a	24	1	console
+a	24	2	Global	0
+a	24	3	5	3
+a	23	2	log
+a	23	3	5	10
+n	22	2	Single
+n	25	1	Template
+a	26	1	slot 
+a	26	1	 
+a	26	1	
+n	26	2	Name
+a	27	1	a
+a	27	2	Local	0	0
+a	27	3	5	23
+n	26	2	Name
+a	28	1	s
+a	28	2	Local	0	2
+a	28	3	5	28
+a	26	3	5	21
+a	26	3	5	26
+a	22	3	5	14
+n	3	statements	Expression
+n	29	1	Call
+n	30	1	Member
+n	31	1	Name
+a	32	1	console
+a	32	2	Global	0
+a	32	3	6	3
+a	31	2	log
+a	31	3	6	10
+n	30	2	Single
+n	33	1	Binary
+a	34	1	Less
+n	34	2	Name
+a	35	1	a
+a	35	2	Local	0	0
+a	35	3	6	15
+n	34	3	Number
+a	36	1	4000000000000000
+a	36	2	Integer
+a	34	4	6	17
+n	30	2	Single
+n	37	1	Binary
+a	38	1	Less
+n	38	2	Name
+a	39	1	s
+a	39	2	Local	0	2
+a	39	3	6	22
+n	38	3	Text
+a	40	1	z
+a	38	4	6	24
+a	30	3	6	14
+n	3	statements	Expression
+n	41	1	Call
+n	42	1	Member
+n	43	1	Name
+a	44	1	console
+a	44	2	Global	0
+a	44	3	7	3
+a	43	2	log
+a	43	3	7	10
+n	42	2	Single
+n	45	1	Binary
+a	46	1	Subtract
+n	46	2	Binary
+a	47	1	Add
+n	47	2	Name
+a	48	1	a
+a	48	2	Local	0	0
+a	48	3	7	15
+n	47	3	Call
+n	49	1	Name
+a	50	1	toNumber
+a	50	2	Undeclared
+a	50	3	7	19
+n	49	2	Single
+n	51	1	Name
+a	52	1	b
+a	52	2	Local	0	1
+a	52	3	7	28
+a	49	3	7	27
+a	47	4	7	17
+n	46	3	Number
+a	53	1	3ff0000000000000
+a	53	2	Integer
+a	46	4	7	31
+n	42	2	Single
+n	54	1	Unary
+a	55	1	Negate
+n	55	2	Name
+a	56	1	a
+a	56	2	Local	0	0
+a	56	3	7	37
+a	55	3	7	36
+n	42	2	Single
+n	57	1	Unary
+a	58	1	Plus
+n	58	2	Name
+a	59	1	a
+a	59	2	Local	0	0
+a	59	3	7	41
+a	58	3	7	40
+a	42	3	7	14
+n	3	statements	Expression
+n	60	1	Call
+n	61	1	Member
+n	62	1	Name
+a	63	1	console
+a	63	2	Global	0
+a	63	3	8	3
+a	62	2	log
+a	62	3	8	10
+n	61	2	Single
+n	64	1	Call
+n	65	1	Name
+a	66	1	String
+a	66	2	Global	3
+a	66	3	8	15
+n	65	2	Single
+n	67	1	Name
+a	68	1	a
+a	68	2	Local	0	0
+a	68	3	8	22
+a	65	3	8	21
+n	61	2	Single
+n	69	1	Call
+n	70	1	Name
+a	71	1	Number
+a	71	2	Global	5
+a	71	3	8	26
+n	70	2	Single
+n	72	1	Name
+a	73	1	s
+a	73	2	Local	0	2
+a	73	3	8	33
+a	70	3	8	32
+a	61	3	8	14
+n	3	statements	Expression
+n	74	1	Call
+n	75	1	Member
+n	76	1	Name
+a	77	1	console
+a	77	2	Global	0
+a	77	3	9	3
+a	76	2	log
+a	76	3	9	10
+n	75	2	Single
+n	78	1	Call
+n	79	1	Member
+n	80	1	Name
+a	81	1	Math
+a	81	2	Global	1
+a	81	3	9	15
+a	80	2	floor
+a	80	3	9	19
+n	79	2	Single
+n	82	1	Binary
+a	83	1	Add
+n	83	2	Name
+a	84	1	a
+a	84	2	Local	0	0
+a	84	3	9	26
+n	83	3	Number
+a	85	1	3fe0000000000000
+a	85	2	Decimal
+a	83	4	9	28
+a	79	3	9	25
+a	75	3	9	14
+n	3	statements	Expression
+n	86	1	Call
+n	87	1	Member
+n	88	1	Name
+a	89	1	console
+a	89	2	Global	0
+a	89	3	10	3
+a	88	2	log
+a	88	3	10	10
+n	87	2	Single
+n	90	1	Call
+n	91	1	Member
+n	92	1	Name
+a	93	1	s
+a	93	2	Local	0	2
+a	93	3	10	15
+a	92	2	includes
+a	92	3	10	16
+n	91	2	Single
+n	94	1	Text
+a	95	1	b
+a	91	3	10	25
+n	87	2	Single
+n	96	1	Call
+n	97	1	Member
+n	98	1	Name
+a	99	1	s
+a	99	2	Local	0	2
+a	99	3	10	32
+a	98	2	indexOf
+a	98	3	10	33
+n	97	2	Single
+n	100	1	Text
+a	101	1	c
+a	97	3	10	41
+a	87	3	10	14
+n	3	statements	Expression
+n	102	1	Call
+n	103	1	Member
+n	104	1	Name
+a	105	1	console
+a	105	2	Global	0
+a	105	3	11	3
+a	104	2	log
+a	104	3	11	10
+n	103	2	Single
+n	106	1	Index
+n	107	1	Name
+a	108	1	xs
+a	108	2	Local	0	3
+a	108	3	11	15
+n	107	2	Name
+a	109	1	b
+a	109	2	Local	0	1
+a	109	3	11	18
+a	107	3	11	17
+n	103	2	Single
+n	110	1	Index
+n	111	1	Name
+a	112	1	r
+a	112	2	Local	0	5
+a	112	3	11	22
+n	111	2	Text
+a	113	1	a
+a	111	3	11	23
+a	103	3	11	14
+n	3	statements	Expression
+n	114	1	Call
+n	115	1	Member
+n	116	1	Name
+a	117	1	console
+a	117	2	Global	0
+a	117	3	12	3
+a	116	2	log
+a	116	3	12	10
+n	115	2	Single
+n	118	1	Call
+n	119	1	Member
+n	120	1	Name
+a	121	1	xs
+a	121	2	Local	0	3
+a	121	3	12	15
+a	120	2	join
+a	120	3	12	17
+n	119	2	Single
+n	122	1	Text
+a	123	1	,
+a	119	3	12	22
+n	115	2	Single
+n	124	1	Call
+n	125	1	Member
+n	126	1	Call
+n	127	1	Member
+n	128	1	Call
+n	129	1	Member
+n	130	1	Name
+a	131	1	words
+a	131	2	Local	0	4
+a	131	3	12	29
+a	130	2	slice
+a	130	3	12	34
+n	129	2	Single
+n	132	1	Number
+a	133	1	0000000000000000
+a	133	2	Integer
+n	129	2	Single
+n	134	1	Member
+n	135	1	Name
+a	136	1	words
+a	136	2	Local	0	4
+a	136	3	12	44
+a	135	2	length
+a	135	3	12	49
+a	129	3	12	40
+a	128	2	sort
+a	128	3	12	57
+n	127	2	Single
+n	137	1	Function
+n	138	1	FunctionDefinition
+a	139	name	
+a	139	parameters	p
+a	139	parameters	q
+n	139	binding	Plain
+a	139	names	p
+a	139	names	q
+n	139	statements	Return
+n	141	1	Conditional
+n	142	1	Binary
+a	143	1	Less
+n	143	2	Name
+a	144	1	p
+a	144	2	Local	0	0
+a	144	3	12	74
+n	143	3	Name
+a	145	1	q
+a	145	2	Local	0	1
+a	145	3	12	78
+a	143	4	12	76
+n	142	2	Unary
+a	146	1	Negate
+n	146	2	Number
+a	147	1	3ff0000000000000
+a	147	2	Integer
+a	146	3	12	82
+n	142	3	Conditional
+n	148	1	Binary
+a	149	1	Greater
+n	149	2	Name
+a	150	1	p
+a	150	2	Local	0	0
+a	150	3	12	87
+n	149	3	Name
+a	151	1	q
+a	151	2	Local	0	1
+a	151	3	12	91
+a	149	4	12	89
+n	148	2	Number
+a	152	1	3ff0000000000000
+a	152	2	Integer
+n	148	3	Number
+a	153	1	0000000000000000
+a	153	2	Integer
+a	139	capture	CapturesNothing
+a	139	form	Ordinary
+a	139	at	12	63
+a	127	3	12	62
+a	126	2	join
+a	126	3	12	102
+n	125	2	Single
+n	154	1	Text
+a	155	1	,
+a	125	3	12	107
+a	115	3	12	14
+n	3	statements	Expression
+n	156	1	Call
+n	157	1	Member
+n	158	1	Name
+a	159	1	console
+a	159	2	Global	0
+a	159	3	13	3
+a	158	2	log
+a	158	3	13	10
+n	157	2	Single
+n	160	1	Call
+n	161	1	Member
+n	162	1	Call
+n	163	1	Member
+n	164	1	Call
+n	165	1	Member
+n	166	1	Name
+a	167	1	xs
+a	167	2	Local	0	3
+a	167	3	13	15
+a	166	2	slice
+a	166	3	13	17
+n	165	2	Single
+n	168	1	Number
+a	169	1	0000000000000000
+a	169	2	Integer
+n	165	2	Single
+n	170	1	Member
+n	171	1	Name
+a	172	1	xs
+a	172	2	Local	0	3
+a	172	3	13	27
+a	171	2	length
+a	171	3	13	29
+a	165	3	13	23
+a	164	2	sort
+a	164	3	13	37
+n	163	2	Single
+n	173	1	Function
+n	174	1	FunctionDefinition
+a	175	name	
+a	175	parameters	p
+a	175	parameters	q
+n	175	binding	Plain
+a	175	names	p
+a	175	names	q
+n	175	statements	Return
+n	177	1	Binary
+a	178	1	Subtract
+n	178	2	Name
+a	179	1	p
+a	179	2	Local	0	0
+a	179	3	13	53
+n	178	3	Name
+a	180	1	q
+a	180	2	Local	0	1
+a	180	3	13	57
+a	178	4	13	55
+a	175	capture	CapturesNothing
+a	175	form	Ordinary
+a	175	at	13	43
+a	163	3	13	42
+a	162	2	join
+a	162	3	13	59
+n	161	2	Single
+n	181	1	Text
+a	182	1	,
+a	161	3	13	64
+a	157	3	13	14
+a	3	capture	Captures
+a	3	form	Ordinary
+a	3	at	3	1
+a	2	2	Local	0	0
+n	1	statements	Expression
+n	183	1	Call
+n	184	1	Name
+a	185	1	f
+a	185	2	Local	0	0
+a	185	3	15	1
+n	184	2	Single
+n	186	1	Number
+a	187	1	3ff0000000000000
+a	187	2	Integer
+n	184	2	Single
+n	188	1	Number
+a	189	1	3ff0000000000000
+a	189	2	Integer
+n	184	2	Single
+n	190	1	Text
+a	191	1	abc
+n	184	2	Single
+n	192	1	ArrayLit
+n	193	1	Single
+n	194	1	Number
+a	195	1	4024000000000000
+a	195	2	Integer
+n	193	1	Single
+n	196	1	Number
+a	197	1	4022000000000000
+a	197	2	Integer
+n	193	1	Single
+n	198	1	Number
+a	199	1	3ff0000000000000
+a	199	2	Integer
+a	193	2	15	16
+n	184	2	Single
+n	200	1	ArrayLit
+n	201	1	Single
+n	202	1	Text
+a	203	1	b
+n	201	1	Single
+n	204	1	Text
+a	205	1	a
+a	201	2	15	28
+n	184	2	Single
+n	206	1	ObjectLit
+n	207	1	Field
+n	208	1	Property
+a	209	key	a
+n	209	value	Number
+a	210	1	4010000000000000
+a	210	2	Integer
+a	184	3	15	2
+n	1	scoping	Scoped
+a	211	1	f
+a	1	capture	Captures

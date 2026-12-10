@@ -1,0 +1,188 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	FunctionDeclaration
+n	2	1	FunctionDefinition
+a	3	name	bump
+a	3	parameters	x
+n	3	binding	Plain
+a	3	names	x
+n	3	statements	Return
+n	5	1	Binary
+a	6	1	Add
+n	6	2	Name
+a	7	1	x
+a	7	2	Unresolved
+a	7	3	6	10
+n	6	3	Number
+a	8	1	3ff0000000000000
+a	8	2	Integer
+a	6	4	6	12
+a	3	capture	CapturesNothing
+a	3	form	Ordinary
+a	3	at	5	1
+a	2	2	Unresolved
+n	1	statements	FunctionDeclaration
+n	9	1	FunctionDefinition
+a	10	name	main
+a	10	parameters	xs
+n	10	binding	Plain
+a	10	names	xs
+a	10	names	joined
+a	10	names	ws
+a	10	names	s
+n	10	statements	Declare
+a	12	1	Const
+n	12	2	Declarator
+n	13	pattern	Leaf
+n	14	1	ToName
+a	15	1	joined
+a	15	2	Unresolved
+a	15	3	10	9
+n	13	init	Initialized
+n	16	1	Call
+n	17	1	Member
+n	18	1	Name
+a	19	1	xs
+a	19	2	Unresolved
+a	19	3	10	18
+a	18	2	join
+a	18	3	10	20
+n	17	2	Single
+n	20	1	Text
+a	21	1	,
+a	17	3	10	25
+a	13	at	10	9
+n	10	statements	Declare
+a	22	1	Const
+n	22	2	Declarator
+n	23	pattern	Leaf
+n	24	1	ToName
+a	25	1	ws
+a	25	2	Unresolved
+a	25	3	11	9
+n	23	init	Initialized
+n	26	1	ArrayLit
+n	27	1	Single
+n	28	1	Number
+a	29	1	3ff0000000000000
+a	29	2	Integer
+n	27	1	Single
+n	30	1	Number
+a	31	1	4000000000000000
+a	31	2	Integer
+a	27	2	11	14
+a	23	at	11	9
+n	10	statements	Expression
+n	32	1	Call
+n	33	1	Member
+n	34	1	Name
+a	35	1	ws
+a	35	2	Unresolved
+a	35	3	12	3
+a	34	2	map
+a	34	3	12	5
+n	33	2	Single
+n	36	1	Name
+a	37	1	bump
+a	37	2	Unresolved
+a	37	3	12	10
+a	33	3	12	9
+n	10	statements	Declare
+a	38	1	Let
+n	38	2	Declarator
+n	39	pattern	Leaf
+n	40	1	ToName
+a	41	1	s
+a	41	2	Unresolved
+a	41	3	13	7
+n	39	init	Initialized
+n	42	1	Number
+a	43	1	0000000000000000
+a	43	2	Integer
+a	39	at	13	7
+n	10	statements	ForOf
+n	44	1	ForOfLoop
+a	45	binding	Const
+n	45	pattern	Leaf
+n	46	1	ToName
+a	47	1	x
+a	47	2	Unresolved
+a	47	3	14	14
+a	45	names	x
+n	45	iterable	Name
+a	48	1	xs
+a	48	2	Unresolved
+a	48	3	14	19
+n	45	body	BlockStatement
+n	49	1	Block
+n	50	statements	Expression
+n	51	1	Assign
+n	52	1	ToName
+a	53	1	s
+a	53	2	Unresolved
+a	53	3	15	5
+a	52	2	Combine	Add
+n	52	3	Name
+a	54	1	x
+a	54	2	Unresolved
+a	54	3	15	10
+a	52	4	15	5
+n	50	scoping	Unscoped
+a	50	capture	CapturesNothing
+a	45	capture	CapturesNothing
+a	45	at	14	14
+n	10	statements	Return
+n	56	1	Binary
+a	57	1	Add
+n	57	2	Name
+a	58	1	s
+a	58	2	Unresolved
+a	58	3	17	10
+n	57	3	Member
+n	59	1	Name
+a	60	1	joined
+a	60	2	Unresolved
+a	60	3	17	14
+a	59	2	length
+a	59	3	17	20
+a	57	4	17	12
+a	10	capture	CapturesNothing
+a	10	form	Ordinary
+a	10	at	9	1
+a	9	2	Unresolved
+n	1	statements	Expression
+n	61	1	Call
+n	62	1	Member
+n	63	1	Name
+a	64	1	console
+a	64	2	Unresolved
+a	64	3	24	1
+a	63	2	log
+a	63	3	24	8
+n	62	2	Single
+n	65	1	Call
+n	66	1	Name
+a	67	1	main
+a	67	2	Unresolved
+a	67	3	24	13
+n	66	2	Single
+n	68	1	ArrayLit
+n	69	1	Single
+n	70	1	Number
+a	71	1	3ff0000000000000
+a	71	2	Integer
+n	69	1	Single
+n	72	1	Number
+a	73	1	4000000000000000
+a	73	2	Integer
+n	69	1	Single
+n	74	1	Number
+a	75	1	4008000000000000
+a	75	2	Integer
+a	69	2	24	18
+a	66	3	24	17
+a	62	3	24	12
+n	1	scoping	Scoped
+a	76	1	bump
+a	76	1	main
+a	1	capture	Captures

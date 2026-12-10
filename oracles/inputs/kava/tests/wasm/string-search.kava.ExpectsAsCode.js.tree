@@ -1,0 +1,403 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	Declare
+a	2	1	Const
+n	2	2	Declarator
+n	3	pattern	Leaf
+n	4	1	ToName
+a	5	1	t
+a	5	2	Local	0	0
+a	5	3	4	7
+n	3	init	Initialized
+n	6	1	Text
+a	7	1	aé€😀z€
+a	3	at	4	7
+n	1	statements	Expression
+n	8	1	Call
+n	9	1	Member
+n	10	1	Name
+a	11	1	console
+a	11	2	Global	0
+a	11	3	5	1
+a	10	2	log
+a	10	3	5	8
+n	9	2	Single
+n	12	1	Call
+n	13	1	Member
+n	14	1	Name
+a	15	1	t
+a	15	2	Local	0	0
+a	15	3	5	13
+a	14	2	indexOf
+a	14	3	5	14
+n	13	2	Single
+n	16	1	Text
+a	17	1	a
+a	13	3	5	22
+n	9	2	Single
+n	18	1	Call
+n	19	1	Member
+n	20	1	Name
+a	21	1	t
+a	21	2	Local	0	0
+a	21	3	5	29
+a	20	2	indexOf
+a	20	3	5	30
+n	19	2	Single
+n	22	1	Text
+a	23	1	é
+a	19	3	5	38
+n	9	2	Single
+n	24	1	Call
+n	25	1	Member
+n	26	1	Name
+a	27	1	t
+a	27	2	Local	0	0
+a	27	3	5	46
+a	26	2	indexOf
+a	26	3	5	47
+n	25	2	Single
+n	28	1	Text
+a	29	1	€
+a	25	3	5	55
+n	9	2	Single
+n	30	1	Call
+n	31	1	Member
+n	32	1	Name
+a	33	1	t
+a	33	2	Local	0	0
+a	33	3	5	64
+a	32	2	indexOf
+a	32	3	5	65
+n	31	2	Single
+n	34	1	Text
+a	35	1	😀
+a	31	3	5	73
+n	9	2	Single
+n	36	1	Call
+n	37	1	Member
+n	38	1	Name
+a	39	1	t
+a	39	2	Local	0	0
+a	39	3	5	83
+a	38	2	indexOf
+a	38	3	5	84
+n	37	2	Single
+n	40	1	Text
+a	41	1	z
+a	37	3	5	92
+n	9	2	Single
+n	42	1	Call
+n	43	1	Member
+n	44	1	Name
+a	45	1	t
+a	45	2	Local	0	0
+a	45	3	5	99
+a	44	2	indexOf
+a	44	3	5	100
+n	43	2	Single
+n	46	1	Text
+a	47	1	q
+a	43	3	5	108
+a	9	3	5	12
+n	1	statements	Expression
+n	48	1	Call
+n	49	1	Member
+n	50	1	Name
+a	51	1	console
+a	51	2	Global	0
+a	51	3	6	1
+a	50	2	log
+a	50	3	6	8
+n	49	2	Single
+n	52	1	Call
+n	53	1	Name
+a	54	1	indexOfFrom
+a	54	2	Undeclared
+a	54	3	6	13
+n	53	2	Single
+n	55	1	Name
+a	56	1	t
+a	56	2	Local	0	0
+a	56	3	6	25
+n	53	2	Single
+n	57	1	Text
+a	58	1	€
+n	53	2	Single
+n	59	1	Number
+a	60	1	4008000000000000
+a	60	2	Integer
+a	53	3	6	24
+n	49	2	Single
+n	61	1	Call
+n	62	1	Name
+a	63	1	indexOfFrom
+a	63	2	Undeclared
+a	63	3	6	39
+n	62	2	Single
+n	64	1	Name
+a	65	1	t
+a	65	2	Local	0	0
+a	65	3	6	51
+n	62	2	Single
+n	66	1	Text
+a	67	1	€
+n	62	2	Single
+n	68	1	Number
+a	69	1	4010000000000000
+a	69	2	Integer
+a	62	3	6	50
+n	49	2	Single
+n	70	1	Call
+n	71	1	Name
+a	72	1	indexOfFrom
+a	72	2	Undeclared
+a	72	3	6	65
+n	71	2	Single
+n	73	1	Name
+a	74	1	t
+a	74	2	Local	0	0
+a	74	3	6	77
+n	71	2	Single
+n	75	1	Text
+a	76	1	z
+n	71	2	Single
+n	77	1	Number
+a	78	1	4010000000000000
+a	78	2	Integer
+a	71	3	6	76
+n	49	2	Single
+n	79	1	Call
+n	80	1	Member
+n	81	1	Name
+a	82	1	t
+a	82	2	Local	0	0
+a	82	3	6	89
+a	81	2	indexOf
+a	81	3	6	90
+n	80	2	Single
+n	83	1	Text
+a	84	1	
+a	80	3	6	98
+n	49	2	Single
+n	85	1	Call
+n	86	1	Name
+a	87	1	indexOfFrom
+a	87	2	Undeclared
+a	87	3	6	104
+n	86	2	Single
+n	88	1	Name
+a	89	1	t
+a	89	2	Local	0	0
+a	89	3	6	116
+n	86	2	Single
+n	90	1	Text
+a	91	1	
+n	86	2	Single
+n	92	1	Number
+a	93	1	4010000000000000
+a	93	2	Integer
+a	86	3	6	115
+n	49	2	Single
+n	94	1	Call
+n	95	1	Name
+a	96	1	indexOfFrom
+a	96	2	Undeclared
+a	96	3	6	127
+n	95	2	Single
+n	97	1	Name
+a	98	1	t
+a	98	2	Local	0	0
+a	98	3	6	139
+n	95	2	Single
+n	99	1	Text
+a	100	1	
+n	95	2	Single
+n	101	1	Number
+a	102	1	4058c00000000000
+a	102	2	Integer
+a	95	3	6	138
+a	49	3	6	12
+n	1	statements	Expression
+n	103	1	Call
+n	104	1	Member
+n	105	1	Name
+a	106	1	console
+a	106	2	Global	0
+a	106	3	7	1
+a	105	2	log
+a	105	3	7	8
+n	104	2	Single
+n	107	1	Call
+n	108	1	Member
+n	109	1	Name
+a	110	1	t
+a	110	2	Local	0	0
+a	110	3	7	13
+a	109	2	includes
+a	109	3	7	14
+n	108	2	Single
+n	111	1	Text
+a	112	1	😀z
+a	108	3	7	23
+n	104	2	Single
+n	113	1	Call
+n	114	1	Member
+n	115	1	Name
+a	116	1	t
+a	116	2	Local	0	0
+a	116	3	7	34
+a	115	2	includes
+a	115	3	7	35
+n	114	2	Single
+n	117	1	Text
+a	118	1	zz
+a	114	3	7	44
+n	104	2	Single
+n	119	1	Call
+n	120	1	Member
+n	121	1	Text
+a	122	1	
+a	121	2	includes
+a	121	3	7	54
+n	120	2	Single
+n	123	1	Text
+a	124	1	
+a	120	3	7	63
+n	104	2	Single
+n	125	1	Call
+n	126	1	Member
+n	127	1	Text
+a	128	1	
+a	127	2	indexOf
+a	127	3	7	71
+n	126	2	Single
+n	129	1	Text
+a	130	1	a
+a	126	3	7	79
+n	104	2	Single
+n	131	1	Call
+n	132	1	Name
+a	133	1	indexOfFrom
+a	133	2	Undeclared
+a	133	3	7	86
+n	132	2	Single
+n	134	1	Text
+a	135	1	abc
+n	132	2	Single
+n	136	1	Text
+a	137	1	c
+n	132	2	Single
+n	138	1	Number
+a	139	1	4000000000000000
+a	139	2	Integer
+a	132	3	7	97
+n	104	2	Single
+n	140	1	Call
+n	141	1	Name
+a	142	1	indexOfFrom
+a	142	2	Undeclared
+a	142	3	7	114
+n	141	2	Single
+n	143	1	Text
+a	144	1	abc
+n	141	2	Single
+n	145	1	Text
+a	146	1	c
+n	141	2	Single
+n	147	1	Number
+a	148	1	4008000000000000
+a	148	2	Integer
+a	141	3	7	125
+a	104	3	7	12
+n	1	statements	Expression
+n	149	1	Call
+n	150	1	Member
+n	151	1	Name
+a	152	1	console
+a	152	2	Global	0
+a	152	3	8	1
+a	151	2	log
+a	151	3	8	8
+n	150	2	Single
+n	153	1	Call
+n	154	1	Member
+n	155	1	Text
+a	156	1	a,b\nc
+a	155	2	includes
+a	155	3	8	21
+n	154	2	Single
+n	157	1	Text
+a	158	1	\n
+a	154	3	8	30
+n	150	2	Single
+n	159	1	Binary
+a	160	1	Add
+n	160	2	Call
+n	161	1	Member
+n	162	1	Text
+a	163	1	hello. world.
+a	162	2	indexOf
+a	162	3	8	53
+n	161	2	Single
+n	164	1	Text
+a	165	1	.
+a	161	3	8	61
+n	160	3	Number
+a	166	1	3ff0000000000000
+a	166	2	Integer
+a	160	4	8	67
+n	150	2	Single
+n	167	1	Binary
+a	168	1	GreaterOrEqual
+n	168	2	Call
+n	169	1	Name
+a	170	1	indexOfFrom
+a	170	2	Undeclared
+a	170	3	8	72
+n	169	2	Single
+n	171	1	Name
+a	172	1	t
+a	172	2	Local	0	0
+a	172	3	8	84
+n	169	2	Single
+n	173	1	Text
+a	174	1	€
+n	169	2	Single
+n	175	1	Number
+a	176	1	4018000000000000
+a	176	2	Integer
+a	169	3	8	83
+n	168	3	Number
+a	177	1	0000000000000000
+a	177	2	Integer
+a	168	4	8	97
+n	150	2	Single
+n	178	1	Binary
+a	179	1	GreaterOrEqual
+n	179	2	Call
+n	180	1	Name
+a	181	1	indexOfFrom
+a	181	2	Undeclared
+a	181	3	8	103
+n	180	2	Single
+n	182	1	Name
+a	183	1	t
+a	183	2	Local	0	0
+a	183	3	8	115
+n	180	2	Single
+n	184	1	Text
+a	185	1	€
+n	180	2	Single
+n	186	1	Number
+a	187	1	401c000000000000
+a	187	2	Integer
+a	180	3	8	114
+n	179	3	Number
+a	188	1	0000000000000000
+a	188	2	Integer
+a	179	4	8	128
+a	150	3	8	12
+n	1	scoping	Scoped
+a	189	1	t
+a	1	capture	CapturesNothing

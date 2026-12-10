@@ -1,0 +1,26 @@
+// refused: cost: the loop at line 5 walks `a.length`, tied to `b`, another parameter its body may grow at line 11, which a call may pass the walked array for, so kava can't bound its trips by the claim `a.length`: grow a fresh array instead, and walk it after the loop (line 5, column 3)
+function g(a       , b       )                            {
+  const n0 = a.length;
+  let s      = 0;
+  for (let i      = 0; i < a.length; i++) {
+    s += 1;
+    if (b.length < n0 * n0) grow();
+  }
+  return s;
+  function grow()       {
+    add(b);
+  }
+  function add(p       )       {
+    p.push(0);
+  }
+}
+           
+                                                      
+ 
+function f(xs       )                             {
+  return g(xs, xs);
+}
+           
+                                                  
+ 
+console.log(f([1, 2, 3]));

@@ -1,0 +1,137 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	FunctionDeclaration
+n	2	1	FunctionDefinition
+a	3	name	spin
+a	3	parameters	n
+a	3	parameters	k
+n	3	binding	Plain
+a	3	names	n
+a	3	names	k
+a	3	names	count
+n	3	statements	Declare
+a	5	1	Let
+n	5	2	Declarator
+n	6	pattern	Leaf
+n	7	1	ToName
+a	8	1	count
+a	8	2	Unresolved
+a	8	3	5	7
+n	6	init	Initialized
+n	9	1	Number
+a	10	1	0000000000000000
+a	10	2	Integer
+a	6	at	5	7
+n	3	statements	For
+n	11	1	ForLoop
+a	12	names	j
+n	12	init	Declare
+a	13	1	Let
+n	13	2	Declarator
+n	14	pattern	Leaf
+n	15	1	ToName
+a	16	1	j
+a	16	2	Unresolved
+a	16	3	6	12
+n	14	init	Initialized
+n	17	1	Name
+a	18	1	k
+a	18	2	Unresolved
+a	18	3	6	16
+a	14	at	6	12
+n	12	test	Tested
+n	19	1	Binary
+a	20	1	Less
+n	20	2	Name
+a	21	1	j
+a	21	2	Unresolved
+a	21	3	6	19
+n	20	3	Name
+a	22	1	n
+a	22	2	Unresolved
+a	22	3	6	23
+a	20	4	6	21
+n	12	update	Updated
+n	23	1	Update
+n	24	1	ToName
+a	25	1	j
+a	25	2	Unresolved
+a	25	3	6	26
+a	24	2	Increment
+a	24	3	Postfix
+a	24	4	6	26
+n	12	body	Expression
+n	26	1	Update
+n	27	1	ToName
+a	28	1	count
+a	28	2	Unresolved
+a	28	3	6	31
+a	27	2	Increment
+a	27	3	Postfix
+a	27	4	6	31
+a	12	capture	CapturesNothing
+n	3	statements	Return
+n	29	1	Name
+a	30	1	count
+a	30	2	Unresolved
+a	30	3	7	10
+a	3	capture	CapturesNothing
+a	3	form	Ordinary
+a	3	at	4	1
+a	2	2	Unresolved
+n	1	statements	Declare
+a	31	1	Const
+n	31	2	Declarator
+n	32	pattern	Leaf
+n	33	1	ToName
+a	34	1	o
+a	34	2	Unresolved
+a	34	3	10	7
+n	32	init	Initialized
+n	35	1	ObjectLit
+n	36	1	Field
+n	37	1	Property
+a	38	key	length
+n	38	value	Binary
+a	39	1	Subtract
+n	39	2	Number
+a	40	1	0000000000000000
+a	40	2	Integer
+n	39	3	Number
+a	41	1	412e848000000000
+a	41	2	Integer
+a	39	4	10	23
+a	32	at	10	7
+n	1	statements	Expression
+n	42	1	Call
+n	43	1	Member
+n	44	1	Name
+a	45	1	console
+a	45	2	Unresolved
+a	45	3	11	1
+a	44	2	log
+a	44	3	11	8
+n	43	2	Single
+n	46	1	Call
+n	47	1	Name
+a	48	1	spin
+a	48	2	Unresolved
+a	48	3	11	13
+n	47	2	Single
+n	49	1	Number
+a	50	1	4008000000000000
+a	50	2	Integer
+n	47	2	Single
+n	51	1	Member
+n	52	1	Name
+a	53	1	o
+a	53	2	Unresolved
+a	53	3	11	21
+a	52	2	length
+a	52	3	11	22
+a	47	3	11	17
+a	43	3	11	12
+n	1	scoping	Scoped
+a	54	1	spin
+a	54	1	o
+a	1	capture	Captures

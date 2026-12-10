@@ -1,0 +1,12 @@
+kava-tokens 1
+token	Name	console	2	1	NewLine	2	1
+token	Punct	.	2	8	SameLine	2	8
+token	Name	log	2	9	SameLine	2	9
+token	Punct	(	2	12	SameLine	2	12
+token	Punct	{	2	13	SameLine	2	13
+token	Punct	...	2	15	SameLine	2	15
+token	Text	héllo	2	18	SameLine	2	18
+token	Punct	}	2	27	SameLine	2	27
+token	Punct	)	2	28	SameLine	2	28
+token	Punct	;	2	29	SameLine	2	29
+token	End	3	1	NewLine	3	1

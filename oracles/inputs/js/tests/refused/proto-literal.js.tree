@@ -1,0 +1,2 @@
+kava-tree 1
+fault	4	13	unsupported: `__proto__:` in an object literal, which sets the object's prototype

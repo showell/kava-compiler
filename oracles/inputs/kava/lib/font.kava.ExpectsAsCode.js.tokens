@@ -1,0 +1,4206 @@
+kava-tokens 1
+token	Name	const	45	1	NewLine	45	1
+token	Name	FONT_CAP	45	7	SameLine	45	7
+token	Punct	=	45	24	SameLine	45	24
+token	Number	4034000000000000	Integer	45	26	SameLine	45	26
+token	Punct	;	45	28	SameLine	45	28
+token	Name	const	46	1	NewLine	46	1
+token	Name	FONT_GAP	46	7	SameLine	46	7
+token	Punct	=	46	24	SameLine	46	24
+token	Number	4008000000000000	Integer	46	26	SameLine	46	26
+token	Punct	;	46	27	SameLine	46	27
+token	Name	const	53	1	NewLine	53	1
+token	Name	FONT_CODES	53	7	SameLine	53	7
+token	Punct	=	53	25	SameLine	53	25
+token	Punct	[	53	27	SameLine	53	27
+token	Punct	]	53	28	SameLine	53	28
+token	Punct	;	53	29	SameLine	53	29
+token	Name	const	54	1	NewLine	54	1
+token	Name	FONT_AT	54	7	SameLine	54	7
+token	Punct	=	54	22	SameLine	54	22
+token	Punct	[	54	24	SameLine	54	24
+token	Punct	]	54	25	SameLine	54	25
+token	Punct	;	54	26	SameLine	54	26
+token	Name	const	55	1	NewLine	55	1
+token	Name	FONT_DATA	55	7	SameLine	55	7
+token	Punct	=	55	27	SameLine	55	27
+token	Punct	[	55	29	SameLine	55	29
+token	Punct	]	55	30	SameLine	55	30
+token	Punct	;	55	31	SameLine	55	31
+token	Name	const	56	1	NewLine	56	1
+token	Name	FONT_FAULTS	56	7	SameLine	56	7
+token	Punct	=	56	26	SameLine	56	26
+token	Punct	[	56	28	SameLine	56	28
+token	Punct	]	56	29	SameLine	56	29
+token	Punct	;	56	30	SameLine	56	30
+token	Name	function	60	1	NewLine	60	1
+token	Name	font_area2	60	10	SameLine	60	10
+token	Punct	(	60	20	SameLine	60	20
+token	Name	pts	60	21	SameLine	60	21
+token	Punct	)	60	34	SameLine	60	34
+token	Punct	{	60	44	SameLine	60	44
+token	Name	const	61	2	NewLine	61	2
+token	Name	n	61	8	SameLine	61	8
+token	Punct	=	61	15	SameLine	61	15
+token	Name	divTrunc	61	17	SameLine	61	17
+token	Punct	(	61	25	SameLine	61	25
+token	Name	pts	61	26	SameLine	61	26
+token	Punct	.	61	29	SameLine	61	29
+token	Name	length	61	30	SameLine	61	30
+token	Punct	,	61	36	SameLine	61	36
+token	Number	4000000000000000	Integer	61	38	SameLine	61	38
+token	Punct	)	61	39	SameLine	61	39
+token	Punct	;	61	40	SameLine	61	40
+token	Name	let	62	2	NewLine	62	2
+token	Name	sum	62	6	SameLine	62	6
+token	Punct	=	62	18	SameLine	62	18
+token	Number	0000000000000000	Integer	62	20	SameLine	62	20
+token	Punct	;	62	21	SameLine	62	21
+token	Name	for	63	2	NewLine	63	2
+token	Punct	(	63	6	SameLine	63	6
+token	Name	let	63	7	SameLine	63	7
+token	Name	i	63	11	SameLine	63	11
+token	Punct	=	63	18	SameLine	63	18
+token	Number	0000000000000000	Integer	63	20	SameLine	63	20
+token	Punct	;	63	21	SameLine	63	21
+token	Name	i	63	23	SameLine	63	23
+token	Punct	<	63	25	SameLine	63	25
+token	Name	n	63	27	SameLine	63	27
+token	Punct	;	63	28	SameLine	63	28
+token	Name	i	63	30	SameLine	63	30
+token	Punct	++	63	31	SameLine	63	31
+token	Punct	)	63	33	SameLine	63	33
+token	Punct	{	63	35	SameLine	63	35
+token	Name	const	64	3	NewLine	64	3
+token	Name	j	64	9	SameLine	64	9
+token	Punct	=	64	16	SameLine	64	16
+token	Name	i	64	18	SameLine	64	18
+token	Punct	+	64	20	SameLine	64	20
+token	Number	3ff0000000000000	Integer	64	22	SameLine	64	22
+token	Punct	===	64	24	SameLine	64	24
+token	Name	n	64	28	SameLine	64	28
+token	Punct	?	64	30	SameLine	64	30
+token	Number	0000000000000000	Integer	64	32	SameLine	64	32
+token	Punct	:	64	34	SameLine	64	34
+token	Name	i	64	36	SameLine	64	36
+token	Punct	+	64	38	SameLine	64	38
+token	Number	3ff0000000000000	Integer	64	40	SameLine	64	40
+token	Punct	;	64	41	SameLine	64	41
+token	Name	sum	65	3	NewLine	65	3
+token	Punct	+=	65	7	SameLine	65	7
+token	Name	pts	65	10	SameLine	65	10
+token	Punct	[	65	13	SameLine	65	13
+token	Number	4000000000000000	Integer	65	14	SameLine	65	14
+token	Punct	*	65	16	SameLine	65	16
+token	Name	i	65	18	SameLine	65	18
+token	Punct	]	65	19	SameLine	65	19
+token	Punct	*	65	21	SameLine	65	21
+token	Name	pts	65	23	SameLine	65	23
+token	Punct	[	65	26	SameLine	65	26
+token	Number	4000000000000000	Integer	65	27	SameLine	65	27
+token	Punct	*	65	29	SameLine	65	29
+token	Name	j	65	31	SameLine	65	31
+token	Punct	+	65	33	SameLine	65	33
+token	Number	3ff0000000000000	Integer	65	35	SameLine	65	35
+token	Punct	]	65	36	SameLine	65	36
+token	Punct	-	65	38	SameLine	65	38
+token	Name	pts	65	40	SameLine	65	40
+token	Punct	[	65	43	SameLine	65	43
+token	Number	4000000000000000	Integer	65	44	SameLine	65	44
+token	Punct	*	65	46	SameLine	65	46
+token	Name	j	65	48	SameLine	65	48
+token	Punct	]	65	49	SameLine	65	49
+token	Punct	*	65	51	SameLine	65	51
+token	Name	pts	65	53	SameLine	65	53
+token	Punct	[	65	56	SameLine	65	56
+token	Number	4000000000000000	Integer	65	57	SameLine	65	57
+token	Punct	*	65	59	SameLine	65	59
+token	Name	i	65	61	SameLine	65	61
+token	Punct	+	65	63	SameLine	65	63
+token	Number	3ff0000000000000	Integer	65	65	SameLine	65	65
+token	Punct	]	65	66	SameLine	65	66
+token	Punct	;	65	67	SameLine	65	67
+token	Punct	}	66	2	NewLine	66	2
+token	Name	return	67	2	NewLine	67	2
+token	Name	sum	67	9	SameLine	67	9
+token	Punct	;	67	12	SameLine	67	12
+token	Punct	}	68	1	NewLine	68	1
+token	Name	function	71	1	NewLine	71	1
+token	Name	font_points	71	10	SameLine	71	10
+token	Punct	(	71	21	SameLine	71	21
+token	Name	spec	71	22	SameLine	71	22
+token	Punct	,	71	36	SameLine	71	36
+token	Name	from	71	38	SameLine	71	38
+token	Punct	,	71	47	SameLine	71	47
+token	Name	to	71	49	SameLine	71	49
+token	Punct	)	71	56	SameLine	71	56
+token	Punct	{	71	68	SameLine	71	68
+token	Name	const	72	2	NewLine	72	2
+token	Name	out	72	8	SameLine	72	8
+token	Punct	=	72	22	SameLine	72	22
+token	Punct	[	72	24	SameLine	72	24
+token	Punct	]	72	25	SameLine	72	25
+token	Punct	;	72	26	SameLine	72	26
+token	Name	for	73	2	NewLine	73	2
+token	Punct	(	73	6	SameLine	73	6
+token	Name	let	73	7	SameLine	73	7
+token	Name	k	73	11	SameLine	73	11
+token	Punct	=	73	18	SameLine	73	18
+token	Name	from	73	20	SameLine	73	20
+token	Punct	;	73	24	SameLine	73	24
+token	Name	k	73	26	SameLine	73	26
+token	Punct	<	73	28	SameLine	73	28
+token	Name	to	73	30	SameLine	73	30
+token	Punct	;	73	32	SameLine	73	32
+token	Name	k	73	34	SameLine	73	34
+token	Punct	++	73	35	SameLine	73	35
+token	Punct	)	73	37	SameLine	73	37
+token	Name	out	73	39	SameLine	73	39
+token	Punct	.	73	42	SameLine	73	42
+token	Name	push	73	43	SameLine	73	43
+token	Punct	(	73	47	SameLine	73	47
+token	Name	spec	73	48	SameLine	73	48
+token	Punct	[	73	52	SameLine	73	52
+token	Name	k	73	53	SameLine	73	53
+token	Punct	]	73	54	SameLine	73	54
+token	Punct	)	73	55	SameLine	73	55
+token	Punct	;	73	56	SameLine	73	56
+token	Name	return	74	2	NewLine	74	2
+token	Name	out	74	9	SameLine	74	9
+token	Punct	;	74	12	SameLine	74	12
+token	Punct	}	75	1	NewLine	75	1
+token	Name	function	81	1	NewLine	81	1
+token	Name	font_bridge	81	10	SameLine	81	10
+token	Punct	(	81	21	SameLine	81	21
+token	Name	outline	81	22	SameLine	81	22
+token	Punct	,	81	39	SameLine	81	39
+token	Name	hole	81	41	SameLine	81	41
+token	Punct	)	81	55	SameLine	81	55
+token	Punct	{	81	67	SameLine	81	67
+token	Name	const	82	2	NewLine	82	2
+token	Name	n	82	8	SameLine	82	8
+token	Punct	=	82	15	SameLine	82	15
+token	Name	divTrunc	82	17	SameLine	82	17
+token	Punct	(	82	25	SameLine	82	25
+token	Name	outline	82	26	SameLine	82	26
+token	Punct	.	82	33	SameLine	82	33
+token	Name	length	82	34	SameLine	82	34
+token	Punct	,	82	40	SameLine	82	40
+token	Number	4000000000000000	Integer	82	42	SameLine	82	42
+token	Punct	)	82	43	SameLine	82	43
+token	Punct	;	82	44	SameLine	82	44
+token	Name	const	83	2	NewLine	83	2
+token	Name	m	83	8	SameLine	83	8
+token	Punct	=	83	15	SameLine	83	15
+token	Name	divTrunc	83	17	SameLine	83	17
+token	Punct	(	83	25	SameLine	83	25
+token	Name	hole	83	26	SameLine	83	26
+token	Punct	.	83	30	SameLine	83	30
+token	Name	length	83	31	SameLine	83	31
+token	Punct	,	83	37	SameLine	83	37
+token	Number	4000000000000000	Integer	83	39	SameLine	83	39
+token	Punct	)	83	40	SameLine	83	40
+token	Punct	;	83	41	SameLine	83	41
+token	Name	const	84	2	NewLine	84	2
+token	Name	flip	84	8	SameLine	84	8
+token	Punct	=	84	22	SameLine	84	22
+token	Name	font_area2	84	24	SameLine	84	24
+token	Punct	(	84	34	SameLine	84	34
+token	Name	outline	84	35	SameLine	84	35
+token	Punct	)	84	42	SameLine	84	42
+token	Punct	>	84	44	SameLine	84	44
+token	Number	0000000000000000	Integer	84	46	SameLine	84	46
+token	Punct	===	84	48	SameLine	84	48
+token	Name	font_area2	84	52	SameLine	84	52
+token	Punct	(	84	62	SameLine	84	62
+token	Name	hole	84	63	SameLine	84	63
+token	Punct	)	84	67	SameLine	84	67
+token	Punct	>	84	69	SameLine	84	69
+token	Number	0000000000000000	Integer	84	71	SameLine	84	71
+token	Punct	;	84	72	SameLine	84	72
+token	Name	let	85	2	NewLine	85	2
+token	Name	lead	85	6	SameLine	85	6
+token	Punct	=	85	16	SameLine	85	16
+token	Number	0000000000000000	Integer	85	18	SameLine	85	18
+token	Punct	;	85	19	SameLine	85	19
+token	Name	for	86	2	NewLine	86	2
+token	Punct	(	86	6	SameLine	86	6
+token	Name	let	86	7	SameLine	86	7
+token	Name	k	86	11	SameLine	86	11
+token	Punct	=	86	18	SameLine	86	18
+token	Number	3ff0000000000000	Integer	86	20	SameLine	86	20
+token	Punct	;	86	21	SameLine	86	21
+token	Name	k	86	23	SameLine	86	23
+token	Punct	<	86	25	SameLine	86	25
+token	Name	m	86	27	SameLine	86	27
+token	Punct	;	86	28	SameLine	86	28
+token	Name	k	86	30	SameLine	86	30
+token	Punct	++	86	31	SameLine	86	31
+token	Punct	)	86	33	SameLine	86	33
+token	Punct	{	86	35	SameLine	86	35
+token	Name	if	87	3	NewLine	87	3
+token	Punct	(	87	6	SameLine	87	6
+token	Name	hole	87	7	SameLine	87	7
+token	Punct	[	87	11	SameLine	87	11
+token	Number	4000000000000000	Integer	87	12	SameLine	87	12
+token	Punct	*	87	14	SameLine	87	14
+token	Name	k	87	16	SameLine	87	16
+token	Punct	]	87	17	SameLine	87	17
+token	Punct	<	87	19	SameLine	87	19
+token	Name	hole	87	21	SameLine	87	21
+token	Punct	[	87	25	SameLine	87	25
+token	Number	4000000000000000	Integer	87	26	SameLine	87	26
+token	Punct	*	87	28	SameLine	87	28
+token	Name	lead	87	30	SameLine	87	30
+token	Punct	]	87	34	SameLine	87	34
+token	Punct	)	87	35	SameLine	87	35
+token	Name	lead	87	37	SameLine	87	37
+token	Punct	=	87	42	SameLine	87	42
+token	Name	k	87	44	SameLine	87	44
+token	Punct	;	87	45	SameLine	87	45
+token	Punct	}	88	2	NewLine	88	2
+token	Name	const	89	2	NewLine	89	2
+token	Name	hx	89	8	SameLine	89	8
+token	Punct	=	89	19	SameLine	89	19
+token	Name	hole	89	21	SameLine	89	21
+token	Punct	[	89	25	SameLine	89	25
+token	Number	4000000000000000	Integer	89	26	SameLine	89	26
+token	Punct	*	89	28	SameLine	89	28
+token	Name	lead	89	30	SameLine	89	30
+token	Punct	]	89	34	SameLine	89	34
+token	Punct	;	89	35	SameLine	89	35
+token	Name	const	90	2	NewLine	90	2
+token	Name	hy	90	8	SameLine	90	8
+token	Punct	=	90	19	SameLine	90	19
+token	Name	hole	90	21	SameLine	90	21
+token	Punct	[	90	25	SameLine	90	25
+token	Number	4000000000000000	Integer	90	26	SameLine	90	26
+token	Punct	*	90	28	SameLine	90	28
+token	Name	lead	90	30	SameLine	90	30
+token	Punct	+	90	35	SameLine	90	35
+token	Number	3ff0000000000000	Integer	90	37	SameLine	90	37
+token	Punct	]	90	38	SameLine	90	38
+token	Punct	;	90	39	SameLine	90	39
+token	Name	let	91	2	NewLine	91	2
+token	Name	edge	91	6	SameLine	91	6
+token	Punct	=	91	16	SameLine	91	16
+token	Punct	-	91	18	SameLine	91	18
+token	Number	3ff0000000000000	Integer	91	19	SameLine	91	19
+token	Punct	;	91	20	SameLine	91	20
+token	Name	let	92	2	NewLine	92	2
+token	Name	cx	92	6	SameLine	92	6
+token	Punct	=	92	17	SameLine	92	17
+token	Punct	-	92	19	SameLine	92	19
+token	Name	Infinity	92	20	SameLine	92	20
+token	Punct	;	92	28	SameLine	92	28
+token	Name	for	93	2	NewLine	93	2
+token	Punct	(	93	6	SameLine	93	6
+token	Name	let	93	7	SameLine	93	7
+token	Name	i	93	11	SameLine	93	11
+token	Punct	=	93	18	SameLine	93	18
+token	Number	0000000000000000	Integer	93	20	SameLine	93	20
+token	Punct	;	93	21	SameLine	93	21
+token	Name	i	93	23	SameLine	93	23
+token	Punct	<	93	25	SameLine	93	25
+token	Name	n	93	27	SameLine	93	27
+token	Punct	;	93	28	SameLine	93	28
+token	Name	i	93	30	SameLine	93	30
+token	Punct	++	93	31	SameLine	93	31
+token	Punct	)	93	33	SameLine	93	33
+token	Punct	{	93	35	SameLine	93	35
+token	Name	const	94	3	NewLine	94	3
+token	Name	j	94	9	SameLine	94	9
+token	Punct	=	94	16	SameLine	94	16
+token	Name	i	94	18	SameLine	94	18
+token	Punct	+	94	20	SameLine	94	20
+token	Number	3ff0000000000000	Integer	94	22	SameLine	94	22
+token	Punct	===	94	24	SameLine	94	24
+token	Name	n	94	28	SameLine	94	28
+token	Punct	?	94	30	SameLine	94	30
+token	Number	0000000000000000	Integer	94	32	SameLine	94	32
+token	Punct	:	94	34	SameLine	94	34
+token	Name	i	94	36	SameLine	94	36
+token	Punct	+	94	38	SameLine	94	38
+token	Number	3ff0000000000000	Integer	94	40	SameLine	94	40
+token	Punct	;	94	41	SameLine	94	41
+token	Name	const	95	3	NewLine	95	3
+token	Name	ax	95	9	SameLine	95	9
+token	Punct	=	95	20	SameLine	95	20
+token	Name	outline	95	22	SameLine	95	22
+token	Punct	[	95	29	SameLine	95	29
+token	Number	4000000000000000	Integer	95	30	SameLine	95	30
+token	Punct	*	95	32	SameLine	95	32
+token	Name	i	95	34	SameLine	95	34
+token	Punct	]	95	35	SameLine	95	35
+token	Punct	;	95	36	SameLine	95	36
+token	Name	const	96	3	NewLine	96	3
+token	Name	ay	96	9	SameLine	96	9
+token	Punct	=	96	20	SameLine	96	20
+token	Name	outline	96	22	SameLine	96	22
+token	Punct	[	96	29	SameLine	96	29
+token	Number	4000000000000000	Integer	96	30	SameLine	96	30
+token	Punct	*	96	32	SameLine	96	32
+token	Name	i	96	34	SameLine	96	34
+token	Punct	+	96	36	SameLine	96	36
+token	Number	3ff0000000000000	Integer	96	38	SameLine	96	38
+token	Punct	]	96	39	SameLine	96	39
+token	Punct	;	96	40	SameLine	96	40
+token	Name	const	97	3	NewLine	97	3
+token	Name	bx	97	9	SameLine	97	9
+token	Punct	=	97	20	SameLine	97	20
+token	Name	outline	97	22	SameLine	97	22
+token	Punct	[	97	29	SameLine	97	29
+token	Number	4000000000000000	Integer	97	30	SameLine	97	30
+token	Punct	*	97	32	SameLine	97	32
+token	Name	j	97	34	SameLine	97	34
+token	Punct	]	97	35	SameLine	97	35
+token	Punct	;	97	36	SameLine	97	36
+token	Name	const	98	3	NewLine	98	3
+token	Name	by	98	9	SameLine	98	9
+token	Punct	=	98	20	SameLine	98	20
+token	Name	outline	98	22	SameLine	98	22
+token	Punct	[	98	29	SameLine	98	29
+token	Number	4000000000000000	Integer	98	30	SameLine	98	30
+token	Punct	*	98	32	SameLine	98	32
+token	Name	j	98	34	SameLine	98	34
+token	Punct	+	98	36	SameLine	98	36
+token	Number	3ff0000000000000	Integer	98	38	SameLine	98	38
+token	Punct	]	98	39	SameLine	98	39
+token	Punct	;	98	40	SameLine	98	40
+token	Name	const	99	3	NewLine	99	3
+token	Name	crosses	99	9	SameLine	99	9
+token	Punct	=	99	26	SameLine	99	26
+token	Punct	(	99	28	SameLine	99	28
+token	Name	ay	99	29	SameLine	99	29
+token	Punct	<=	99	32	SameLine	99	32
+token	Name	hy	99	35	SameLine	99	35
+token	Punct	&&	99	38	SameLine	99	38
+token	Name	hy	99	41	SameLine	99	41
+token	Punct	<	99	44	SameLine	99	44
+token	Name	by	99	46	SameLine	99	46
+token	Punct	)	99	48	SameLine	99	48
+token	Punct	||	99	50	SameLine	99	50
+token	Punct	(	99	53	SameLine	99	53
+token	Name	by	99	54	SameLine	99	54
+token	Punct	<=	99	57	SameLine	99	57
+token	Name	hy	99	60	SameLine	99	60
+token	Punct	&&	99	63	SameLine	99	63
+token	Name	hy	99	66	SameLine	99	66
+token	Punct	<	99	69	SameLine	99	69
+token	Name	ay	99	71	SameLine	99	71
+token	Punct	)	99	73	SameLine	99	73
+token	Punct	;	99	74	SameLine	99	74
+token	Name	if	100	3	NewLine	100	3
+token	Punct	(	100	6	SameLine	100	6
+token	Name	crosses	100	7	SameLine	100	7
+token	Punct	)	100	14	SameLine	100	14
+token	Punct	{	100	16	SameLine	100	16
+token	Name	const	101	4	NewLine	101	4
+token	Name	x	101	10	SameLine	101	10
+token	Punct	=	101	20	SameLine	101	20
+token	Name	ax	101	22	SameLine	101	22
+token	Punct	+	101	25	SameLine	101	25
+token	Punct	(	101	27	SameLine	101	27
+token	Name	hy	101	28	SameLine	101	28
+token	Punct	-	101	31	SameLine	101	31
+token	Name	ay	101	33	SameLine	101	33
+token	Punct	)	101	35	SameLine	101	35
+token	Punct	*	101	37	SameLine	101	37
+token	Punct	(	101	39	SameLine	101	39
+token	Name	bx	101	40	SameLine	101	40
+token	Punct	-	101	43	SameLine	101	43
+token	Name	ax	101	45	SameLine	101	45
+token	Punct	)	101	47	SameLine	101	47
+token	Punct	/	101	49	SameLine	101	49
+token	Punct	(	101	51	SameLine	101	51
+token	Name	by	101	52	SameLine	101	52
+token	Punct	-	101	55	SameLine	101	55
+token	Name	ay	101	57	SameLine	101	57
+token	Punct	)	101	59	SameLine	101	59
+token	Punct	;	101	60	SameLine	101	60
+token	Name	if	102	4	NewLine	102	4
+token	Punct	(	102	7	SameLine	102	7
+token	Name	x	102	8	SameLine	102	8
+token	Punct	<=	102	10	SameLine	102	10
+token	Name	hx	102	13	SameLine	102	13
+token	Punct	&&	102	16	SameLine	102	16
+token	Name	x	102	19	SameLine	102	19
+token	Punct	>	102	21	SameLine	102	21
+token	Name	cx	102	23	SameLine	102	23
+token	Punct	)	102	25	SameLine	102	25
+token	Punct	{	102	27	SameLine	102	27
+token	Name	cx	103	5	NewLine	103	5
+token	Punct	=	103	8	SameLine	103	8
+token	Name	x	103	10	SameLine	103	10
+token	Punct	;	103	11	SameLine	103	11
+token	Name	edge	104	5	NewLine	104	5
+token	Punct	=	104	10	SameLine	104	10
+token	Name	i	104	12	SameLine	104	12
+token	Punct	;	104	13	SameLine	104	13
+token	Punct	}	105	4	NewLine	105	4
+token	Punct	}	106	3	NewLine	106	3
+token	Punct	}	107	2	NewLine	107	2
+token	Name	const	108	2	NewLine	108	2
+token	Name	out	108	8	SameLine	108	8
+token	Punct	=	108	22	SameLine	108	22
+token	Punct	[	108	24	SameLine	108	24
+token	Punct	]	108	25	SameLine	108	25
+token	Punct	;	108	26	SameLine	108	26
+token	Name	if	109	2	NewLine	109	2
+token	Punct	(	109	5	SameLine	109	5
+token	Name	edge	109	6	SameLine	109	6
+token	Punct	<	109	11	SameLine	109	11
+token	Number	0000000000000000	Integer	109	13	SameLine	109	13
+token	Punct	)	109	14	SameLine	109	14
+token	Name	return	109	16	SameLine	109	16
+token	Name	out	109	23	SameLine	109	23
+token	Punct	;	109	26	SameLine	109	26
+token	Name	for	110	2	NewLine	110	2
+token	Punct	(	110	6	SameLine	110	6
+token	Name	let	110	7	SameLine	110	7
+token	Name	i	110	11	SameLine	110	11
+token	Punct	=	110	18	SameLine	110	18
+token	Number	0000000000000000	Integer	110	20	SameLine	110	20
+token	Punct	;	110	21	SameLine	110	21
+token	Name	i	110	23	SameLine	110	23
+token	Punct	<=	110	25	SameLine	110	25
+token	Name	edge	110	28	SameLine	110	28
+token	Punct	;	110	32	SameLine	110	32
+token	Name	i	110	34	SameLine	110	34
+token	Punct	++	110	35	SameLine	110	35
+token	Punct	)	110	37	SameLine	110	37
+token	Punct	{	110	39	SameLine	110	39
+token	Name	out	110	41	SameLine	110	41
+token	Punct	.	110	44	SameLine	110	44
+token	Name	push	110	45	SameLine	110	45
+token	Punct	(	110	49	SameLine	110	49
+token	Name	outline	110	50	SameLine	110	50
+token	Punct	[	110	57	SameLine	110	57
+token	Number	4000000000000000	Integer	110	58	SameLine	110	58
+token	Punct	*	110	60	SameLine	110	60
+token	Name	i	110	62	SameLine	110	62
+token	Punct	]	110	63	SameLine	110	63
+token	Punct	)	110	64	SameLine	110	64
+token	Punct	;	110	65	SameLine	110	65
+token	Name	out	110	67	SameLine	110	67
+token	Punct	.	110	70	SameLine	110	70
+token	Name	push	110	71	SameLine	110	71
+token	Punct	(	110	75	SameLine	110	75
+token	Name	outline	110	76	SameLine	110	76
+token	Punct	[	110	83	SameLine	110	83
+token	Number	4000000000000000	Integer	110	84	SameLine	110	84
+token	Punct	*	110	86	SameLine	110	86
+token	Name	i	110	88	SameLine	110	88
+token	Punct	+	110	90	SameLine	110	90
+token	Number	3ff0000000000000	Integer	110	92	SameLine	110	92
+token	Punct	]	110	93	SameLine	110	93
+token	Punct	)	110	94	SameLine	110	94
+token	Punct	;	110	95	SameLine	110	95
+token	Punct	}	110	97	SameLine	110	97
+token	Name	out	111	2	NewLine	111	2
+token	Punct	.	111	5	SameLine	111	5
+token	Name	push	111	6	SameLine	111	6
+token	Punct	(	111	10	SameLine	111	10
+token	Name	cx	111	11	SameLine	111	11
+token	Punct	)	111	13	SameLine	111	13
+token	Punct	;	111	14	SameLine	111	14
+token	Name	out	112	2	NewLine	112	2
+token	Punct	.	112	5	SameLine	112	5
+token	Name	push	112	6	SameLine	112	6
+token	Punct	(	112	10	SameLine	112	10
+token	Name	hy	112	11	SameLine	112	11
+token	Punct	)	112	13	SameLine	112	13
+token	Punct	;	112	14	SameLine	112	14
+token	Name	for	113	2	NewLine	113	2
+token	Punct	(	113	6	SameLine	113	6
+token	Name	let	113	7	SameLine	113	7
+token	Name	s	113	11	SameLine	113	11
+token	Punct	=	113	18	SameLine	113	18
+token	Number	0000000000000000	Integer	113	20	SameLine	113	20
+token	Punct	;	113	21	SameLine	113	21
+token	Name	s	113	23	SameLine	113	23
+token	Punct	<=	113	25	SameLine	113	25
+token	Name	m	113	28	SameLine	113	28
+token	Punct	;	113	29	SameLine	113	29
+token	Name	s	113	31	SameLine	113	31
+token	Punct	++	113	32	SameLine	113	32
+token	Punct	)	113	34	SameLine	113	34
+token	Punct	{	113	36	SameLine	113	36
+token	Name	const	114	3	NewLine	114	3
+token	Name	k	114	9	SameLine	114	9
+token	Punct	=	114	16	SameLine	114	16
+token	Name	flip	114	18	SameLine	114	18
+token	Punct	?	114	23	SameLine	114	23
+token	Punct	(	114	25	SameLine	114	25
+token	Name	lead	114	26	SameLine	114	26
+token	Punct	+	114	31	SameLine	114	31
+token	Name	m	114	33	SameLine	114	33
+token	Punct	-	114	35	SameLine	114	35
+token	Name	s	114	37	SameLine	114	37
+token	Punct	%	114	39	SameLine	114	39
+token	Name	m	114	41	SameLine	114	41
+token	Punct	)	114	42	SameLine	114	42
+token	Punct	%	114	44	SameLine	114	44
+token	Name	m	114	46	SameLine	114	46
+token	Punct	:	114	48	SameLine	114	48
+token	Punct	(	114	50	SameLine	114	50
+token	Name	lead	114	51	SameLine	114	51
+token	Punct	+	114	56	SameLine	114	56
+token	Name	s	114	58	SameLine	114	58
+token	Punct	)	114	59	SameLine	114	59
+token	Punct	%	114	61	SameLine	114	61
+token	Name	m	114	63	SameLine	114	63
+token	Punct	;	114	64	SameLine	114	64
+token	Name	out	115	3	NewLine	115	3
+token	Punct	.	115	6	SameLine	115	6
+token	Name	push	115	7	SameLine	115	7
+token	Punct	(	115	11	SameLine	115	11
+token	Name	hole	115	12	SameLine	115	12
+token	Punct	[	115	16	SameLine	115	16
+token	Number	4000000000000000	Integer	115	17	SameLine	115	17
+token	Punct	*	115	19	SameLine	115	19
+token	Name	k	115	21	SameLine	115	21
+token	Punct	]	115	22	SameLine	115	22
+token	Punct	)	115	23	SameLine	115	23
+token	Punct	;	115	24	SameLine	115	24
+token	Name	out	116	3	NewLine	116	3
+token	Punct	.	116	6	SameLine	116	6
+token	Name	push	116	7	SameLine	116	7
+token	Punct	(	116	11	SameLine	116	11
+token	Name	hole	116	12	SameLine	116	12
+token	Punct	[	116	16	SameLine	116	16
+token	Number	4000000000000000	Integer	116	17	SameLine	116	17
+token	Punct	*	116	19	SameLine	116	19
+token	Name	k	116	21	SameLine	116	21
+token	Punct	+	116	23	SameLine	116	23
+token	Number	3ff0000000000000	Integer	116	25	SameLine	116	25
+token	Punct	]	116	26	SameLine	116	26
+token	Punct	)	116	27	SameLine	116	27
+token	Punct	;	116	28	SameLine	116	28
+token	Punct	}	117	2	NewLine	117	2
+token	Name	out	118	2	NewLine	118	2
+token	Punct	.	118	5	SameLine	118	5
+token	Name	push	118	6	SameLine	118	6
+token	Punct	(	118	10	SameLine	118	10
+token	Name	cx	118	11	SameLine	118	11
+token	Punct	)	118	13	SameLine	118	13
+token	Punct	;	118	14	SameLine	118	14
+token	Name	out	119	2	NewLine	119	2
+token	Punct	.	119	5	SameLine	119	5
+token	Name	push	119	6	SameLine	119	6
+token	Punct	(	119	10	SameLine	119	10
+token	Name	hy	119	11	SameLine	119	11
+token	Punct	)	119	13	SameLine	119	13
+token	Punct	;	119	14	SameLine	119	14
+token	Name	for	120	2	NewLine	120	2
+token	Punct	(	120	6	SameLine	120	6
+token	Name	let	120	7	SameLine	120	7
+token	Name	i	120	11	SameLine	120	11
+token	Punct	=	120	18	SameLine	120	18
+token	Name	edge	120	20	SameLine	120	20
+token	Punct	+	120	25	SameLine	120	25
+token	Number	3ff0000000000000	Integer	120	27	SameLine	120	27
+token	Punct	;	120	28	SameLine	120	28
+token	Name	i	120	30	SameLine	120	30
+token	Punct	<	120	32	SameLine	120	32
+token	Name	n	120	34	SameLine	120	34
+token	Punct	;	120	35	SameLine	120	35
+token	Name	i	120	37	SameLine	120	37
+token	Punct	++	120	38	SameLine	120	38
+token	Punct	)	120	40	SameLine	120	40
+token	Punct	{	120	42	SameLine	120	42
+token	Name	out	120	44	SameLine	120	44
+token	Punct	.	120	47	SameLine	120	47
+token	Name	push	120	48	SameLine	120	48
+token	Punct	(	120	52	SameLine	120	52
+token	Name	outline	120	53	SameLine	120	53
+token	Punct	[	120	60	SameLine	120	60
+token	Number	4000000000000000	Integer	120	61	SameLine	120	61
+token	Punct	*	120	63	SameLine	120	63
+token	Name	i	120	65	SameLine	120	65
+token	Punct	]	120	66	SameLine	120	66
+token	Punct	)	120	67	SameLine	120	67
+token	Punct	;	120	68	SameLine	120	68
+token	Name	out	120	70	SameLine	120	70
+token	Punct	.	120	73	SameLine	120	73
+token	Name	push	120	74	SameLine	120	74
+token	Punct	(	120	78	SameLine	120	78
+token	Name	outline	120	79	SameLine	120	79
+token	Punct	[	120	86	SameLine	120	86
+token	Number	4000000000000000	Integer	120	87	SameLine	120	87
+token	Punct	*	120	89	SameLine	120	89
+token	Name	i	120	91	SameLine	120	91
+token	Punct	+	120	93	SameLine	120	93
+token	Number	3ff0000000000000	Integer	120	95	SameLine	120	95
+token	Punct	]	120	96	SameLine	120	96
+token	Punct	)	120	97	SameLine	120	97
+token	Punct	;	120	98	SameLine	120	98
+token	Punct	}	120	100	SameLine	120	100
+token	Name	return	121	2	NewLine	121	2
+token	Name	out	121	9	SameLine	121	9
+token	Punct	;	121	12	SameLine	121	12
+token	Punct	}	122	1	NewLine	122	1
+token	Name	function	124	1	NewLine	124	1
+token	Name	font_keep	124	10	SameLine	124	10
+token	Punct	(	124	19	SameLine	124	19
+token	Name	part	124	20	SameLine	124	20
+token	Punct	)	124	34	SameLine	124	34
+token	Punct	{	124	42	SameLine	124	42
+token	Name	FONT_DATA	125	2	NewLine	125	2
+token	Punct	.	125	11	SameLine	125	11
+token	Name	push	125	12	SameLine	125	12
+token	Punct	(	125	16	SameLine	125	16
+token	Name	toNumber	125	17	SameLine	125	17
+token	Punct	(	125	25	SameLine	125	25
+token	Name	divTrunc	125	26	SameLine	125	26
+token	Punct	(	125	34	SameLine	125	34
+token	Name	part	125	35	SameLine	125	35
+token	Punct	.	125	39	SameLine	125	39
+token	Name	length	125	40	SameLine	125	40
+token	Punct	,	125	46	SameLine	125	46
+token	Number	4000000000000000	Integer	125	48	SameLine	125	48
+token	Punct	)	125	49	SameLine	125	49
+token	Punct	)	125	50	SameLine	125	50
+token	Punct	)	125	51	SameLine	125	51
+token	Punct	;	125	52	SameLine	125	52
+token	Name	for	126	2	NewLine	126	2
+token	Punct	(	126	6	SameLine	126	6
+token	Name	const	126	7	SameLine	126	7
+token	Name	v	126	13	SameLine	126	13
+token	Name	of	126	15	SameLine	126	15
+token	Name	part	126	18	SameLine	126	18
+token	Punct	)	126	22	SameLine	126	22
+token	Name	FONT_DATA	126	24	SameLine	126	24
+token	Punct	.	126	33	SameLine	126	33
+token	Name	push	126	34	SameLine	126	34
+token	Punct	(	126	38	SameLine	126	38
+token	Name	v	126	39	SameLine	126	39
+token	Punct	)	126	40	SameLine	126	40
+token	Punct	;	126	41	SameLine	126	41
+token	Punct	}	127	1	NewLine	127	1
+token	Name	const	132	1	NewLine	132	1
+token	Name	FONT_OUTLINE	132	7	SameLine	132	7
+token	Punct	=	132	28	SameLine	132	28
+token	Number	4059000000000000	Integer	132	30	SameLine	132	30
+token	Punct	;	132	33	SameLine	132	33
+token	Name	const	133	1	NewLine	133	1
+token	Name	FONT_HOLE	133	7	SameLine	133	7
+token	Punct	=	133	25	SameLine	133	25
+token	Punct	-	133	27	SameLine	133	27
+token	Number	4059000000000000	Integer	133	28	SameLine	133	28
+token	Punct	;	133	31	SameLine	133	31
+token	Name	function	137	1	NewLine	137	1
+token	Name	font_glyph	137	10	SameLine	137	10
+token	Punct	(	137	20	SameLine	137	20
+token	Name	code	137	21	SameLine	137	21
+token	Punct	,	137	30	SameLine	137	30
+token	Name	spec	137	32	SameLine	137	32
+token	Punct	)	137	46	SameLine	137	46
+token	Punct	{	137	54	SameLine	137	54
+token	Name	FONT_CODES	138	2	NewLine	138	2
+token	Punct	.	138	12	SameLine	138	12
+token	Name	push	138	13	SameLine	138	13
+token	Punct	(	138	17	SameLine	138	17
+token	Name	code	138	18	SameLine	138	18
+token	Punct	)	138	22	SameLine	138	22
+token	Punct	;	138	23	SameLine	138	23
+token	Name	FONT_AT	139	2	NewLine	139	2
+token	Punct	.	139	9	SameLine	139	9
+token	Name	push	139	10	SameLine	139	10
+token	Punct	(	139	14	SameLine	139	14
+token	Name	FONT_DATA	139	15	SameLine	139	15
+token	Punct	.	139	24	SameLine	139	24
+token	Name	length	139	25	SameLine	139	25
+token	Punct	)	139	31	SameLine	139	31
+token	Punct	;	139	32	SameLine	139	32
+token	Name	FONT_DATA	140	2	NewLine	140	2
+token	Punct	.	140	11	SameLine	140	11
+token	Name	push	140	12	SameLine	140	12
+token	Punct	(	140	16	SameLine	140	16
+token	Name	spec	140	17	SameLine	140	17
+token	Punct	[	140	21	SameLine	140	21
+token	Number	0000000000000000	Integer	140	22	SameLine	140	22
+token	Punct	]	140	23	SameLine	140	23
+token	Punct	+	140	25	SameLine	140	25
+token	Name	FONT_GAP	140	27	SameLine	140	27
+token	Punct	)	140	35	SameLine	140	35
+token	Punct	;	140	36	SameLine	140	36
+token	Name	let	141	2	NewLine	141	2
+token	Name	parts	141	6	SameLine	141	6
+token	Punct	=	141	20	SameLine	141	20
+token	Number	0000000000000000	Integer	141	22	SameLine	141	22
+token	Punct	;	141	23	SameLine	141	23
+token	Name	for	142	2	NewLine	142	2
+token	Punct	(	142	6	SameLine	142	6
+token	Name	const	142	7	SameLine	142	7
+token	Name	v	142	13	SameLine	142	13
+token	Name	of	142	15	SameLine	142	15
+token	Name	spec	142	18	SameLine	142	18
+token	Punct	)	142	22	SameLine	142	22
+token	Punct	{	142	24	SameLine	142	24
+token	Name	if	143	3	NewLine	143	3
+token	Punct	(	143	6	SameLine	143	6
+token	Name	v	143	7	SameLine	143	7
+token	Punct	===	143	9	SameLine	143	9
+token	Name	FONT_OUTLINE	143	13	SameLine	143	13
+token	Punct	)	143	25	SameLine	143	25
+token	Name	parts	143	27	SameLine	143	27
+token	Punct	+=	143	33	SameLine	143	33
+token	Number	3ff0000000000000	Integer	143	36	SameLine	143	36
+token	Punct	;	143	37	SameLine	143	37
+token	Punct	}	144	2	NewLine	144	2
+token	Name	FONT_DATA	145	2	NewLine	145	2
+token	Punct	.	145	11	SameLine	145	11
+token	Name	push	145	12	SameLine	145	12
+token	Punct	(	145	16	SameLine	145	16
+token	Name	parts	145	17	SameLine	145	17
+token	Punct	)	145	22	SameLine	145	22
+token	Punct	;	145	23	SameLine	145	23
+token	Name	let	146	2	NewLine	146	2
+token	Name	part	146	6	SameLine	146	6
+token	Punct	=	146	21	SameLine	146	21
+token	Punct	[	146	23	SameLine	146	23
+token	Punct	]	146	24	SameLine	146	24
+token	Punct	;	146	25	SameLine	146	25
+token	Name	let	147	2	NewLine	147	2
+token	Name	i	147	6	SameLine	147	6
+token	Punct	=	147	13	SameLine	147	13
+token	Number	3ff0000000000000	Integer	147	15	SameLine	147	15
+token	Punct	;	147	16	SameLine	147	16
+token	Name	while	148	2	NewLine	148	2
+token	Punct	(	148	8	SameLine	148	8
+token	Name	i	148	9	SameLine	148	9
+token	Punct	<	148	11	SameLine	148	11
+token	Name	spec	148	13	SameLine	148	13
+token	Punct	.	148	17	SameLine	148	17
+token	Name	length	148	18	SameLine	148	18
+token	Punct	)	148	24	SameLine	148	24
+token	Punct	{	148	26	SameLine	148	26
+token	Name	let	149	3	NewLine	149	3
+token	Name	end	149	7	SameLine	149	7
+token	Punct	=	149	16	SameLine	149	16
+token	Name	i	149	18	SameLine	149	18
+token	Punct	+	149	20	SameLine	149	20
+token	Number	3ff0000000000000	Integer	149	22	SameLine	149	22
+token	Punct	;	149	23	SameLine	149	23
+token	Name	while	150	3	NewLine	150	3
+token	Punct	(	150	9	SameLine	150	9
+token	Name	end	150	10	SameLine	150	10
+token	Punct	<	150	14	SameLine	150	14
+token	Name	spec	150	16	SameLine	150	16
+token	Punct	.	150	20	SameLine	150	20
+token	Name	length	150	21	SameLine	150	21
+token	Punct	&&	150	28	SameLine	150	28
+token	Name	spec	150	31	SameLine	150	31
+token	Punct	[	150	35	SameLine	150	35
+token	Name	end	150	36	SameLine	150	36
+token	Punct	]	150	39	SameLine	150	39
+token	Punct	!==	150	41	SameLine	150	41
+token	Name	FONT_OUTLINE	150	45	SameLine	150	45
+token	Punct	&&	150	58	SameLine	150	58
+token	Name	spec	150	61	SameLine	150	61
+token	Punct	[	150	65	SameLine	150	65
+token	Name	end	150	66	SameLine	150	66
+token	Punct	]	150	69	SameLine	150	69
+token	Punct	!==	150	71	SameLine	150	71
+token	Name	FONT_HOLE	150	75	SameLine	150	75
+token	Punct	)	150	84	SameLine	150	84
+token	Name	end	150	86	SameLine	150	86
+token	Punct	++	150	89	SameLine	150	89
+token	Punct	;	150	91	SameLine	150	91
+token	Name	const	151	3	NewLine	151	3
+token	Name	pts	151	9	SameLine	151	9
+token	Punct	=	151	23	SameLine	151	23
+token	Name	font_points	151	25	SameLine	151	25
+token	Punct	(	151	36	SameLine	151	36
+token	Name	spec	151	37	SameLine	151	37
+token	Punct	,	151	41	SameLine	151	41
+token	Name	i	151	43	SameLine	151	43
+token	Punct	+	151	45	SameLine	151	45
+token	Number	3ff0000000000000	Integer	151	47	SameLine	151	47
+token	Punct	,	151	48	SameLine	151	48
+token	Name	end	151	50	SameLine	151	50
+token	Punct	)	151	53	SameLine	151	53
+token	Punct	;	151	54	SameLine	151	54
+token	Name	if	152	3	NewLine	152	3
+token	Punct	(	152	6	SameLine	152	6
+token	Punct	(	152	7	SameLine	152	7
+token	Name	end	152	8	SameLine	152	8
+token	Punct	-	152	12	SameLine	152	12
+token	Name	i	152	14	SameLine	152	14
+token	Punct	-	152	16	SameLine	152	16
+token	Number	3ff0000000000000	Integer	152	18	SameLine	152	18
+token	Punct	)	152	19	SameLine	152	19
+token	Punct	%	152	21	SameLine	152	21
+token	Number	4000000000000000	Integer	152	23	SameLine	152	23
+token	Punct	!==	152	25	SameLine	152	25
+token	Number	0000000000000000	Integer	152	29	SameLine	152	29
+token	Punct	||	152	31	SameLine	152	31
+token	Name	pts	152	34	SameLine	152	34
+token	Punct	.	152	37	SameLine	152	37
+token	Name	length	152	38	SameLine	152	38
+token	Punct	<	152	45	SameLine	152	45
+token	Number	4018000000000000	Integer	152	47	SameLine	152	47
+token	Punct	)	152	48	SameLine	152	48
+token	Name	FONT_FAULTS	152	50	SameLine	152	50
+token	Punct	.	152	61	SameLine	152	61
+token	Name	push	152	62	SameLine	152	62
+token	Punct	(	152	66	SameLine	152	66
+token	Name	code	152	67	SameLine	152	67
+token	Punct	)	152	71	SameLine	152	71
+token	Punct	;	152	72	SameLine	152	72
+token	Name	if	153	3	NewLine	153	3
+token	Punct	(	153	6	SameLine	153	6
+token	Name	spec	153	7	SameLine	153	7
+token	Punct	[	153	11	SameLine	153	11
+token	Name	i	153	12	SameLine	153	12
+token	Punct	]	153	13	SameLine	153	13
+token	Punct	===	153	15	SameLine	153	15
+token	Name	FONT_OUTLINE	153	19	SameLine	153	19
+token	Punct	)	153	31	SameLine	153	31
+token	Punct	{	153	33	SameLine	153	33
+token	Name	if	154	4	NewLine	154	4
+token	Punct	(	154	7	SameLine	154	7
+token	Name	part	154	8	SameLine	154	8
+token	Punct	.	154	12	SameLine	154	12
+token	Name	length	154	13	SameLine	154	13
+token	Punct	>	154	20	SameLine	154	20
+token	Number	0000000000000000	Integer	154	22	SameLine	154	22
+token	Punct	)	154	23	SameLine	154	23
+token	Name	font_keep	154	25	SameLine	154	25
+token	Punct	(	154	34	SameLine	154	34
+token	Name	part	154	35	SameLine	154	35
+token	Punct	)	154	39	SameLine	154	39
+token	Punct	;	154	40	SameLine	154	40
+token	Name	part	155	4	NewLine	155	4
+token	Punct	=	155	9	SameLine	155	9
+token	Name	pts	155	11	SameLine	155	11
+token	Punct	;	155	14	SameLine	155	14
+token	Punct	}	156	3	NewLine	156	3
+token	Name	else	156	5	SameLine	156	5
+token	Punct	{	156	10	SameLine	156	10
+token	Name	part	157	4	NewLine	157	4
+token	Punct	=	157	9	SameLine	157	9
+token	Name	font_bridge	157	11	SameLine	157	11
+token	Punct	(	157	22	SameLine	157	22
+token	Name	part	157	23	SameLine	157	23
+token	Punct	,	157	27	SameLine	157	27
+token	Name	pts	157	29	SameLine	157	29
+token	Punct	)	157	32	SameLine	157	32
+token	Punct	;	157	33	SameLine	157	33
+token	Name	if	158	4	NewLine	158	4
+token	Punct	(	158	7	SameLine	158	7
+token	Name	part	158	8	SameLine	158	8
+token	Punct	.	158	12	SameLine	158	12
+token	Name	length	158	13	SameLine	158	13
+token	Punct	===	158	20	SameLine	158	20
+token	Number	0000000000000000	Integer	158	24	SameLine	158	24
+token	Punct	)	158	25	SameLine	158	25
+token	Name	FONT_FAULTS	158	27	SameLine	158	27
+token	Punct	.	158	38	SameLine	158	38
+token	Name	push	158	39	SameLine	158	39
+token	Punct	(	158	43	SameLine	158	43
+token	Name	code	158	44	SameLine	158	44
+token	Punct	)	158	48	SameLine	158	48
+token	Punct	;	158	49	SameLine	158	49
+token	Punct	}	159	3	NewLine	159	3
+token	Name	i	160	3	NewLine	160	3
+token	Punct	=	160	5	SameLine	160	5
+token	Name	end	160	7	SameLine	160	7
+token	Punct	;	160	10	SameLine	160	10
+token	Punct	}	161	2	NewLine	161	2
+token	Name	if	162	2	NewLine	162	2
+token	Punct	(	162	5	SameLine	162	5
+token	Name	part	162	6	SameLine	162	6
+token	Punct	.	162	10	SameLine	162	10
+token	Name	length	162	11	SameLine	162	11
+token	Punct	>	162	18	SameLine	162	18
+token	Number	0000000000000000	Integer	162	20	SameLine	162	20
+token	Punct	)	162	21	SameLine	162	21
+token	Name	font_keep	162	23	SameLine	162	23
+token	Punct	(	162	32	SameLine	162	32
+token	Name	part	162	33	SameLine	162	33
+token	Punct	)	162	37	SameLine	162	37
+token	Punct	;	162	38	SameLine	162	38
+token	Punct	}	163	1	NewLine	163	1
+token	Name	function	166	1	NewLine	166	1
+token	Name	font_outlines	166	10	SameLine	166	10
+token	Punct	(	166	23	SameLine	166	23
+token	Punct	)	166	24	SameLine	166	24
+token	Punct	{	166	32	SameLine	166	32
+token	Name	const	167	2	NewLine	167	2
+token	Name	O	167	8	SameLine	167	8
+token	Punct	=	167	18	SameLine	167	18
+token	Name	FONT_OUTLINE	167	20	SameLine	167	20
+token	Punct	;	167	32	SameLine	167	32
+token	Name	const	168	2	NewLine	168	2
+token	Name	H	168	8	SameLine	168	8
+token	Punct	=	168	18	SameLine	168	18
+token	Name	FONT_HOLE	168	20	SameLine	168	20
+token	Punct	;	168	29	SameLine	168	29
+token	Name	font_glyph	170	2	NewLine	170	2
+token	Punct	(	170	12	SameLine	170	12
+token	Number	0000000000000000	Integer	170	13	SameLine	170	13
+token	Punct	,	170	14	SameLine	170	14
+token	Punct	[	170	16	SameLine	170	16
+token	Number	4024000000000000	Integer	170	17	SameLine	170	17
+token	Punct	,	170	19	SameLine	170	19
+token	Name	O	170	21	SameLine	170	21
+token	Punct	,	170	22	SameLine	170	22
+token	Number	0000000000000000	Integer	170	24	SameLine	170	24
+token	Punct	,	170	25	SameLine	170	25
+token	Number	0000000000000000	Integer	170	27	SameLine	170	27
+token	Punct	,	170	28	SameLine	170	28
+token	Number	4024000000000000	Integer	170	30	SameLine	170	30
+token	Punct	,	170	32	SameLine	170	32
+token	Number	0000000000000000	Integer	170	34	SameLine	170	34
+token	Punct	,	170	35	SameLine	170	35
+token	Number	4024000000000000	Integer	170	37	SameLine	170	37
+token	Punct	,	170	39	SameLine	170	39
+token	Number	4034000000000000	Integer	170	41	SameLine	170	41
+token	Punct	,	170	43	SameLine	170	43
+token	Number	0000000000000000	Integer	170	45	SameLine	170	45
+token	Punct	,	170	46	SameLine	170	46
+token	Number	4034000000000000	Integer	170	48	SameLine	170	48
+token	Punct	,	170	50	SameLine	170	50
+token	Name	H	170	52	SameLine	170	52
+token	Punct	,	170	53	SameLine	170	53
+token	Number	4004000000000000	Decimal	170	55	SameLine	170	55
+token	Punct	,	170	58	SameLine	170	58
+token	Number	4004000000000000	Decimal	170	60	SameLine	170	60
+token	Punct	,	170	63	SameLine	170	63
+token	Number	401e000000000000	Decimal	170	65	SameLine	170	65
+token	Punct	,	170	68	SameLine	170	68
+token	Number	4004000000000000	Decimal	170	70	SameLine	170	70
+token	Punct	,	170	73	SameLine	170	73
+token	Number	401e000000000000	Decimal	170	75	SameLine	170	75
+token	Punct	,	170	78	SameLine	170	78
+token	Number	4031800000000000	Decimal	170	80	SameLine	170	80
+token	Punct	,	170	84	SameLine	170	84
+token	Number	4004000000000000	Decimal	170	86	SameLine	170	86
+token	Punct	,	170	89	SameLine	170	89
+token	Number	4031800000000000	Decimal	170	91	SameLine	170	91
+token	Punct	]	170	95	SameLine	170	95
+token	Punct	)	170	96	SameLine	170	96
+token	Punct	;	170	97	SameLine	170	97
+token	Name	font_glyph	171	2	NewLine	171	2
+token	Punct	(	171	12	SameLine	171	12
+token	Number	4040000000000000	Integer	171	13	SameLine	171	13
+token	Punct	,	171	15	SameLine	171	15
+token	Punct	[	171	17	SameLine	171	17
+token	Number	4010000000000000	Integer	171	18	SameLine	171	18
+token	Punct	]	171	19	SameLine	171	19
+token	Punct	)	171	20	SameLine	171	20
+token	Punct	;	171	21	SameLine	171	21
+token	Name	font_glyph	172	2	NewLine	172	2
+token	Punct	(	172	12	SameLine	172	12
+token	Number	4050400000000000	Integer	172	13	SameLine	172	13
+token	Punct	,	172	15	SameLine	172	15
+token	Punct	[	172	17	SameLine	172	17
+token	Number	402c000000000000	Integer	172	18	SameLine	172	18
+token	Punct	,	172	20	SameLine	172	20
+token	Name	O	172	22	SameLine	172	22
+token	Punct	,	172	23	SameLine	172	23
+token	Number	0000000000000000	Integer	172	25	SameLine	172	25
+token	Punct	,	172	26	SameLine	172	26
+token	Number	4014000000000000	Integer	172	28	SameLine	172	28
+token	Punct	,	172	29	SameLine	172	29
+token	Number	4014000000000000	Integer	172	31	SameLine	172	31
+token	Punct	,	172	32	SameLine	172	32
+token	Number	0000000000000000	Integer	172	34	SameLine	172	34
+token	Punct	,	172	35	SameLine	172	35
+token	Number	4022000000000000	Integer	172	37	SameLine	172	37
+token	Punct	,	172	38	SameLine	172	38
+token	Number	0000000000000000	Integer	172	40	SameLine	172	40
+token	Punct	,	172	41	SameLine	172	41
+token	Number	402c000000000000	Integer	172	43	SameLine	172	43
+token	Punct	,	172	45	SameLine	172	45
+token	Number	4014000000000000	Integer	172	47	SameLine	172	47
+token	Punct	,	172	48	SameLine	172	48
+token	Number	402c000000000000	Integer	172	50	SameLine	172	50
+token	Punct	,	172	52	SameLine	172	52
+token	Number	4034000000000000	Integer	172	54	SameLine	172	54
+token	Punct	,	172	56	SameLine	172	56
+token	Number	4024000000000000	Integer	172	58	SameLine	172	58
+token	Punct	,	172	60	SameLine	172	60
+token	Number	4034000000000000	Integer	172	62	SameLine	172	62
+token	Punct	,	172	64	SameLine	172	64
+token	Number	4024000000000000	Integer	172	66	SameLine	172	66
+token	Punct	,	172	68	SameLine	172	68
+token	Number	402a000000000000	Integer	172	70	SameLine	172	70
+token	Punct	,	172	72	SameLine	172	72
+token	Number	4010000000000000	Integer	172	74	SameLine	172	74
+token	Punct	,	172	75	SameLine	172	75
+token	Number	402a000000000000	Integer	172	77	SameLine	172	77
+token	Punct	,	172	79	SameLine	172	79
+token	Number	4010000000000000	Integer	172	81	SameLine	172	81
+token	Punct	,	172	82	SameLine	172	82
+token	Number	4034000000000000	Integer	172	84	SameLine	172	84
+token	Punct	,	172	86	SameLine	172	86
+token	Number	0000000000000000	Integer	172	88	SameLine	172	88
+token	Punct	,	172	89	SameLine	172	89
+token	Number	4034000000000000	Integer	172	91	SameLine	172	91
+token	Punct	,	172	93	SameLine	172	93
+token	Name	H	173	3	NewLine	173	3
+token	Punct	,	173	4	SameLine	173	4
+token	Number	4010000000000000	Integer	173	6	SameLine	173	6
+token	Punct	,	173	7	SameLine	173	7
+token	Number	4022000000000000	Integer	173	9	SameLine	173	9
+token	Punct	,	173	10	SameLine	173	10
+token	Number	4024000000000000	Integer	173	12	SameLine	173	12
+token	Punct	,	173	14	SameLine	173	14
+token	Number	4022000000000000	Integer	173	16	SameLine	173	16
+token	Punct	,	173	17	SameLine	173	17
+token	Number	4024000000000000	Integer	173	19	SameLine	173	19
+token	Punct	,	173	21	SameLine	173	21
+token	Number	401acccccccccccd	Decimal	173	23	SameLine	173	23
+token	Punct	,	173	26	SameLine	173	26
+token	Number	401d333333333333	Decimal	173	28	SameLine	173	28
+token	Punct	,	173	31	SameLine	173	31
+token	Number	4010000000000000	Integer	173	33	SameLine	173	33
+token	Punct	,	173	34	SameLine	173	34
+token	Number	401acccccccccccd	Decimal	173	36	SameLine	173	36
+token	Punct	,	173	39	SameLine	173	39
+token	Number	4010000000000000	Integer	173	41	SameLine	173	41
+token	Punct	,	173	42	SameLine	173	42
+token	Number	4010000000000000	Integer	173	44	SameLine	173	44
+token	Punct	,	173	45	SameLine	173	45
+token	Number	401acccccccccccd	Decimal	173	47	SameLine	173	47
+token	Punct	]	173	50	SameLine	173	50
+token	Punct	)	173	51	SameLine	173	51
+token	Punct	;	173	52	SameLine	173	52
+token	Name	font_glyph	174	2	NewLine	174	2
+token	Punct	(	174	12	SameLine	174	12
+token	Number	4050800000000000	Integer	174	13	SameLine	174	13
+token	Punct	,	174	15	SameLine	174	15
+token	Punct	[	174	17	SameLine	174	17
+token	Number	402c000000000000	Integer	174	18	SameLine	174	18
+token	Punct	,	174	20	SameLine	174	20
+token	Name	O	174	22	SameLine	174	22
+token	Punct	,	174	23	SameLine	174	23
+token	Number	0000000000000000	Integer	174	25	SameLine	174	25
+token	Punct	,	174	26	SameLine	174	26
+token	Number	0000000000000000	Integer	174	28	SameLine	174	28
+token	Punct	,	174	29	SameLine	174	29
+token	Number	4024000000000000	Integer	174	31	SameLine	174	31
+token	Punct	,	174	33	SameLine	174	33
+token	Number	0000000000000000	Integer	174	35	SameLine	174	35
+token	Punct	,	174	36	SameLine	174	36
+token	Number	402a000000000000	Integer	174	38	SameLine	174	38
+token	Punct	,	174	40	SameLine	174	40
+token	Number	4008000000000000	Integer	174	42	SameLine	174	42
+token	Punct	,	174	43	SameLine	174	43
+token	Number	402a000000000000	Integer	174	45	SameLine	174	45
+token	Punct	,	174	47	SameLine	174	47
+token	Number	401e000000000000	Decimal	174	49	SameLine	174	49
+token	Punct	,	174	52	SameLine	174	52
+token	Number	4027000000000000	Decimal	174	54	SameLine	174	54
+token	Punct	,	174	58	SameLine	174	58
+token	Number	4022000000000000	Integer	174	60	SameLine	174	60
+token	Punct	,	174	61	SameLine	174	61
+token	Number	4027000000000000	Decimal	174	63	SameLine	174	63
+token	Punct	,	174	67	SameLine	174	67
+token	Number	4024000000000000	Integer	174	69	SameLine	174	69
+token	Punct	,	174	71	SameLine	174	71
+token	Number	402c000000000000	Integer	174	73	SameLine	174	73
+token	Punct	,	174	75	SameLine	174	75
+token	Number	4029000000000000	Decimal	174	77	SameLine	174	77
+token	Punct	,	174	81	SameLine	174	81
+token	Number	402c000000000000	Integer	174	83	SameLine	174	83
+token	Punct	,	174	85	SameLine	174	85
+token	Number	402e000000000000	Integer	174	87	SameLine	174	87
+token	Punct	,	174	89	SameLine	174	89
+token	Number	4022000000000000	Integer	174	91	SameLine	174	91
+token	Punct	,	174	92	SameLine	174	92
+token	Number	4034000000000000	Integer	174	94	SameLine	174	94
+token	Punct	,	174	96	SameLine	174	96
+token	Number	0000000000000000	Integer	174	98	SameLine	174	98
+token	Punct	,	174	99	SameLine	174	99
+token	Number	4034000000000000	Integer	174	101	SameLine	174	101
+token	Punct	,	174	103	SameLine	174	103
+token	Name	H	175	3	NewLine	175	3
+token	Punct	,	175	4	SameLine	175	4
+token	Number	4010000000000000	Integer	175	6	SameLine	175	6
+token	Punct	,	175	7	SameLine	175	7
+token	Number	4010000000000000	Integer	175	9	SameLine	175	9
+token	Punct	,	175	10	SameLine	175	10
+token	Number	4021000000000000	Decimal	175	12	SameLine	175	12
+token	Punct	,	175	15	SameLine	175	15
+token	Number	4010000000000000	Integer	175	17	SameLine	175	17
+token	Punct	,	175	18	SameLine	175	18
+token	Number	4022000000000000	Integer	175	20	SameLine	175	20
+token	Punct	,	175	21	SameLine	175	21
+token	Number	4012000000000000	Decimal	175	23	SameLine	175	23
+token	Punct	,	175	26	SameLine	175	26
+token	Number	4022000000000000	Integer	175	28	SameLine	175	28
+token	Punct	,	175	29	SameLine	175	29
+token	Number	401e000000000000	Decimal	175	31	SameLine	175	31
+token	Punct	,	175	34	SameLine	175	34
+token	Number	4021000000000000	Decimal	175	36	SameLine	175	36
+token	Punct	,	175	39	SameLine	175	39
+token	Number	4020000000000000	Integer	175	41	SameLine	175	41
+token	Punct	,	175	42	SameLine	175	42
+token	Number	4010000000000000	Integer	175	44	SameLine	175	44
+token	Punct	,	175	45	SameLine	175	45
+token	Number	4020000000000000	Integer	175	47	SameLine	175	47
+token	Punct	,	175	48	SameLine	175	48
+token	Name	H	176	3	NewLine	176	3
+token	Punct	,	176	4	SameLine	176	4
+token	Number	4010000000000000	Integer	176	6	SameLine	176	6
+token	Punct	,	176	7	SameLine	176	7
+token	Number	4028000000000000	Integer	176	9	SameLine	176	9
+token	Punct	,	176	11	SameLine	176	11
+token	Number	4022000000000000	Integer	176	13	SameLine	176	13
+token	Punct	,	176	14	SameLine	176	14
+token	Number	4028000000000000	Integer	176	16	SameLine	176	16
+token	Punct	,	176	18	SameLine	176	18
+token	Number	4024000000000000	Integer	176	20	SameLine	176	20
+token	Punct	,	176	22	SameLine	176	22
+token	Number	402a000000000000	Integer	176	24	SameLine	176	24
+token	Punct	,	176	26	SameLine	176	26
+token	Number	401d333333333333	Decimal	176	28	SameLine	176	28
+token	Punct	,	176	31	SameLine	176	31
+token	Number	4030000000000000	Integer	176	33	SameLine	176	33
+token	Punct	,	176	35	SameLine	176	35
+token	Number	4010000000000000	Integer	176	37	SameLine	176	37
+token	Punct	,	176	38	SameLine	176	38
+token	Number	4030000000000000	Integer	176	40	SameLine	176	40
+token	Punct	]	176	42	SameLine	176	42
+token	Punct	)	176	43	SameLine	176	43
+token	Punct	;	176	44	SameLine	176	44
+token	Name	font_glyph	177	2	NewLine	177	2
+token	Punct	(	177	12	SameLine	177	12
+token	Number	4050c00000000000	Integer	177	13	SameLine	177	13
+token	Punct	,	177	15	SameLine	177	15
+token	Punct	[	177	17	SameLine	177	17
+token	Number	402c000000000000	Integer	177	18	SameLine	177	18
+token	Punct	,	177	20	SameLine	177	20
+token	Name	O	177	22	SameLine	177	22
+token	Punct	,	177	23	SameLine	177	23
+token	Number	4014000000000000	Integer	177	25	SameLine	177	25
+token	Punct	,	177	26	SameLine	177	26
+token	Number	0000000000000000	Integer	177	28	SameLine	177	28
+token	Punct	,	177	29	SameLine	177	29
+token	Number	402c000000000000	Integer	177	31	SameLine	177	31
+token	Punct	,	177	33	SameLine	177	33
+token	Number	0000000000000000	Integer	177	35	SameLine	177	35
+token	Punct	,	177	36	SameLine	177	36
+token	Number	402c000000000000	Integer	177	38	SameLine	177	38
+token	Punct	,	177	40	SameLine	177	40
+token	Number	4010000000000000	Integer	177	42	SameLine	177	42
+token	Punct	,	177	43	SameLine	177	43
+token	Number	401acccccccccccd	Decimal	177	45	SameLine	177	45
+token	Punct	,	177	48	SameLine	177	48
+token	Number	4010000000000000	Integer	177	50	SameLine	177	50
+token	Punct	,	177	51	SameLine	177	51
+token	Number	4010000000000000	Integer	177	53	SameLine	177	53
+token	Punct	,	177	54	SameLine	177	54
+token	Number	401acccccccccccd	Decimal	177	56	SameLine	177	56
+token	Punct	,	177	59	SameLine	177	59
+token	Number	4010000000000000	Integer	177	61	SameLine	177	61
+token	Punct	,	177	62	SameLine	177	62
+token	Number	402a99999999999a	Decimal	177	64	SameLine	177	64
+token	Punct	,	177	68	SameLine	177	68
+token	Number	401acccccccccccd	Decimal	177	70	SameLine	177	70
+token	Punct	,	177	73	SameLine	177	73
+token	Number	4030000000000000	Integer	177	75	SameLine	177	75
+token	Punct	,	177	77	SameLine	177	77
+token	Number	402c000000000000	Integer	177	79	SameLine	177	79
+token	Punct	,	177	81	SameLine	177	81
+token	Number	4030000000000000	Integer	177	83	SameLine	177	83
+token	Punct	,	177	85	SameLine	177	85
+token	Number	402c000000000000	Integer	177	87	SameLine	177	87
+token	Punct	,	177	89	SameLine	177	89
+token	Number	4034000000000000	Integer	177	91	SameLine	177	91
+token	Punct	,	177	93	SameLine	177	93
+token	Number	4014000000000000	Integer	177	95	SameLine	177	95
+token	Punct	,	177	96	SameLine	177	96
+token	Number	4034000000000000	Integer	177	98	SameLine	177	98
+token	Punct	,	177	100	SameLine	177	100
+token	Number	0000000000000000	Integer	177	102	SameLine	177	102
+token	Punct	,	177	103	SameLine	177	103
+token	Number	402e000000000000	Integer	177	105	SameLine	177	105
+token	Punct	,	177	107	SameLine	177	107
+token	Number	0000000000000000	Integer	177	109	SameLine	177	109
+token	Punct	,	177	110	SameLine	177	110
+token	Number	4014000000000000	Integer	177	112	SameLine	177	112
+token	Punct	]	177	113	SameLine	177	113
+token	Punct	)	177	114	SameLine	177	114
+token	Punct	;	177	115	SameLine	177	115
+token	Name	font_glyph	178	2	NewLine	178	2
+token	Punct	(	178	12	SameLine	178	12
+token	Number	4051000000000000	Integer	178	13	SameLine	178	13
+token	Punct	,	178	15	SameLine	178	15
+token	Punct	[	178	17	SameLine	178	17
+token	Number	402c000000000000	Integer	178	18	SameLine	178	18
+token	Punct	,	178	20	SameLine	178	20
+token	Name	O	178	22	SameLine	178	22
+token	Punct	,	178	23	SameLine	178	23
+token	Number	0000000000000000	Integer	178	25	SameLine	178	25
+token	Punct	,	178	26	SameLine	178	26
+token	Number	0000000000000000	Integer	178	28	SameLine	178	28
+token	Punct	,	178	29	SameLine	178	29
+token	Number	4022000000000000	Integer	178	31	SameLine	178	31
+token	Punct	,	178	32	SameLine	178	32
+token	Number	0000000000000000	Integer	178	34	SameLine	178	34
+token	Punct	,	178	35	SameLine	178	35
+token	Number	402c000000000000	Integer	178	37	SameLine	178	37
+token	Punct	,	178	39	SameLine	178	39
+token	Number	4014000000000000	Integer	178	41	SameLine	178	41
+token	Punct	,	178	42	SameLine	178	42
+token	Number	402c000000000000	Integer	178	44	SameLine	178	44
+token	Punct	,	178	46	SameLine	178	46
+token	Number	402e000000000000	Integer	178	48	SameLine	178	48
+token	Punct	,	178	50	SameLine	178	50
+token	Number	4022000000000000	Integer	178	52	SameLine	178	52
+token	Punct	,	178	53	SameLine	178	53
+token	Number	4034000000000000	Integer	178	55	SameLine	178	55
+token	Punct	,	178	57	SameLine	178	57
+token	Number	0000000000000000	Integer	178	59	SameLine	178	59
+token	Punct	,	178	60	SameLine	178	60
+token	Number	4034000000000000	Integer	178	62	SameLine	178	62
+token	Punct	,	178	64	SameLine	178	64
+token	Name	H	179	3	NewLine	179	3
+token	Punct	,	179	4	SameLine	179	4
+token	Number	4010000000000000	Integer	179	6	SameLine	179	6
+token	Punct	,	179	7	SameLine	179	7
+token	Number	4010000000000000	Integer	179	9	SameLine	179	9
+token	Punct	,	179	10	SameLine	179	10
+token	Number	401d333333333333	Decimal	179	12	SameLine	179	12
+token	Punct	,	179	15	SameLine	179	15
+token	Number	4010000000000000	Integer	179	17	SameLine	179	17
+token	Punct	,	179	18	SameLine	179	18
+token	Number	4024000000000000	Integer	179	20	SameLine	179	20
+token	Punct	,	179	22	SameLine	179	22
+token	Number	401acccccccccccd	Decimal	179	24	SameLine	179	24
+token	Punct	,	179	27	SameLine	179	27
+token	Number	4024000000000000	Integer	179	29	SameLine	179	29
+token	Punct	,	179	31	SameLine	179	31
+token	Number	402a99999999999a	Decimal	179	33	SameLine	179	33
+token	Punct	,	179	37	SameLine	179	37
+token	Number	401d333333333333	Decimal	179	39	SameLine	179	39
+token	Punct	,	179	42	SameLine	179	42
+token	Number	4030000000000000	Integer	179	44	SameLine	179	44
+token	Punct	,	179	46	SameLine	179	46
+token	Number	4010000000000000	Integer	179	48	SameLine	179	48
+token	Punct	,	179	49	SameLine	179	49
+token	Number	4030000000000000	Integer	179	51	SameLine	179	51
+token	Punct	]	179	53	SameLine	179	53
+token	Punct	)	179	54	SameLine	179	54
+token	Punct	;	179	55	SameLine	179	55
+token	Name	font_glyph	180	2	NewLine	180	2
+token	Punct	(	180	12	SameLine	180	12
+token	Number	4051400000000000	Integer	180	13	SameLine	180	13
+token	Punct	,	180	15	SameLine	180	15
+token	Punct	[	180	17	SameLine	180	17
+token	Number	4028000000000000	Integer	180	18	SameLine	180	18
+token	Punct	,	180	20	SameLine	180	20
+token	Name	O	180	22	SameLine	180	22
+token	Punct	,	180	23	SameLine	180	23
+token	Number	0000000000000000	Integer	180	25	SameLine	180	25
+token	Punct	,	180	26	SameLine	180	26
+token	Number	0000000000000000	Integer	180	28	SameLine	180	28
+token	Punct	,	180	29	SameLine	180	29
+token	Number	4028000000000000	Integer	180	31	SameLine	180	31
+token	Punct	,	180	33	SameLine	180	33
+token	Number	0000000000000000	Integer	180	35	SameLine	180	35
+token	Punct	,	180	36	SameLine	180	36
+token	Number	4028000000000000	Integer	180	38	SameLine	180	38
+token	Punct	,	180	40	SameLine	180	40
+token	Number	4010000000000000	Integer	180	42	SameLine	180	42
+token	Punct	,	180	43	SameLine	180	43
+token	Number	4010000000000000	Integer	180	45	SameLine	180	45
+token	Punct	,	180	46	SameLine	180	46
+token	Number	4010000000000000	Integer	180	48	SameLine	180	48
+token	Punct	,	180	49	SameLine	180	49
+token	Number	4010000000000000	Integer	180	51	SameLine	180	51
+token	Punct	,	180	52	SameLine	180	52
+token	Number	4020000000000000	Integer	180	54	SameLine	180	54
+token	Punct	,	180	55	SameLine	180	55
+token	Number	4026000000000000	Integer	180	57	SameLine	180	57
+token	Punct	,	180	59	SameLine	180	59
+token	Number	4020000000000000	Integer	180	61	SameLine	180	61
+token	Punct	,	180	62	SameLine	180	62
+token	Number	4026000000000000	Integer	180	64	SameLine	180	64
+token	Punct	,	180	66	SameLine	180	66
+token	Number	4028000000000000	Integer	180	68	SameLine	180	68
+token	Punct	,	180	70	SameLine	180	70
+token	Number	4010000000000000	Integer	180	72	SameLine	180	72
+token	Punct	,	180	73	SameLine	180	73
+token	Number	4028000000000000	Integer	180	75	SameLine	180	75
+token	Punct	,	180	77	SameLine	180	77
+token	Number	4010000000000000	Integer	180	79	SameLine	180	79
+token	Punct	,	180	80	SameLine	180	80
+token	Number	4030000000000000	Integer	180	82	SameLine	180	82
+token	Punct	,	180	84	SameLine	180	84
+token	Number	4028000000000000	Integer	180	86	SameLine	180	86
+token	Punct	,	180	88	SameLine	180	88
+token	Number	4030000000000000	Integer	180	90	SameLine	180	90
+token	Punct	,	180	92	SameLine	180	92
+token	Number	4028000000000000	Integer	180	94	SameLine	180	94
+token	Punct	,	180	96	SameLine	180	96
+token	Number	4034000000000000	Integer	180	98	SameLine	180	98
+token	Punct	,	180	100	SameLine	180	100
+token	Number	0000000000000000	Integer	180	102	SameLine	180	102
+token	Punct	,	180	103	SameLine	180	103
+token	Number	4034000000000000	Integer	180	105	SameLine	180	105
+token	Punct	]	180	107	SameLine	180	107
+token	Punct	)	180	108	SameLine	180	108
+token	Punct	;	180	109	SameLine	180	109
+token	Name	font_glyph	181	2	NewLine	181	2
+token	Punct	(	181	12	SameLine	181	12
+token	Number	4051800000000000	Integer	181	13	SameLine	181	13
+token	Punct	,	181	15	SameLine	181	15
+token	Punct	[	181	17	SameLine	181	17
+token	Number	4028000000000000	Integer	181	18	SameLine	181	18
+token	Punct	,	181	20	SameLine	181	20
+token	Name	O	181	22	SameLine	181	22
+token	Punct	,	181	23	SameLine	181	23
+token	Number	0000000000000000	Integer	181	25	SameLine	181	25
+token	Punct	,	181	26	SameLine	181	26
+token	Number	0000000000000000	Integer	181	28	SameLine	181	28
+token	Punct	,	181	29	SameLine	181	29
+token	Number	4028000000000000	Integer	181	31	SameLine	181	31
+token	Punct	,	181	33	SameLine	181	33
+token	Number	0000000000000000	Integer	181	35	SameLine	181	35
+token	Punct	,	181	36	SameLine	181	36
+token	Number	4028000000000000	Integer	181	38	SameLine	181	38
+token	Punct	,	181	40	SameLine	181	40
+token	Number	4010000000000000	Integer	181	42	SameLine	181	42
+token	Punct	,	181	43	SameLine	181	43
+token	Number	4010000000000000	Integer	181	45	SameLine	181	45
+token	Punct	,	181	46	SameLine	181	46
+token	Number	4010000000000000	Integer	181	48	SameLine	181	48
+token	Punct	,	181	49	SameLine	181	49
+token	Number	4010000000000000	Integer	181	51	SameLine	181	51
+token	Punct	,	181	52	SameLine	181	52
+token	Number	4020000000000000	Integer	181	54	SameLine	181	54
+token	Punct	,	181	55	SameLine	181	55
+token	Number	4026000000000000	Integer	181	57	SameLine	181	57
+token	Punct	,	181	59	SameLine	181	59
+token	Number	4020000000000000	Integer	181	61	SameLine	181	61
+token	Punct	,	181	62	SameLine	181	62
+token	Number	4026000000000000	Integer	181	64	SameLine	181	64
+token	Punct	,	181	66	SameLine	181	66
+token	Number	4028000000000000	Integer	181	68	SameLine	181	68
+token	Punct	,	181	70	SameLine	181	70
+token	Number	4010000000000000	Integer	181	72	SameLine	181	72
+token	Punct	,	181	73	SameLine	181	73
+token	Number	4028000000000000	Integer	181	75	SameLine	181	75
+token	Punct	,	181	77	SameLine	181	77
+token	Number	4010000000000000	Integer	181	79	SameLine	181	79
+token	Punct	,	181	80	SameLine	181	80
+token	Number	4034000000000000	Integer	181	82	SameLine	181	82
+token	Punct	,	181	84	SameLine	181	84
+token	Number	0000000000000000	Integer	181	86	SameLine	181	86
+token	Punct	,	181	87	SameLine	181	87
+token	Number	4034000000000000	Integer	181	89	SameLine	181	89
+token	Punct	]	181	91	SameLine	181	91
+token	Punct	)	181	92	SameLine	181	92
+token	Punct	;	181	93	SameLine	181	93
+token	Name	font_glyph	182	2	NewLine	182	2
+token	Punct	(	182	12	SameLine	182	12
+token	Number	4051c00000000000	Integer	182	13	SameLine	182	13
+token	Punct	,	182	15	SameLine	182	15
+token	Punct	[	182	17	SameLine	182	17
+token	Number	402c000000000000	Integer	182	18	SameLine	182	18
+token	Punct	,	182	20	SameLine	182	20
+token	Name	O	182	22	SameLine	182	22
+token	Punct	,	182	23	SameLine	182	23
+token	Number	4014000000000000	Integer	182	25	SameLine	182	25
+token	Punct	,	182	26	SameLine	182	26
+token	Number	0000000000000000	Integer	182	28	SameLine	182	28
+token	Punct	,	182	29	SameLine	182	29
+token	Number	402c000000000000	Integer	182	31	SameLine	182	31
+token	Punct	,	182	33	SameLine	182	33
+token	Number	0000000000000000	Integer	182	35	SameLine	182	35
+token	Punct	,	182	36	SameLine	182	36
+token	Number	402c000000000000	Integer	182	38	SameLine	182	38
+token	Punct	,	182	40	SameLine	182	40
+token	Number	4010000000000000	Integer	182	42	SameLine	182	42
+token	Punct	,	182	43	SameLine	182	43
+token	Number	401acccccccccccd	Decimal	182	45	SameLine	182	45
+token	Punct	,	182	48	SameLine	182	48
+token	Number	4010000000000000	Integer	182	50	SameLine	182	50
+token	Punct	,	182	51	SameLine	182	51
+token	Number	4010000000000000	Integer	182	53	SameLine	182	53
+token	Punct	,	182	54	SameLine	182	54
+token	Number	401acccccccccccd	Decimal	182	56	SameLine	182	56
+token	Punct	,	182	59	SameLine	182	59
+token	Number	4010000000000000	Integer	182	61	SameLine	182	61
+token	Punct	,	182	62	SameLine	182	62
+token	Number	402a99999999999a	Decimal	182	64	SameLine	182	64
+token	Punct	,	182	68	SameLine	182	68
+token	Number	401acccccccccccd	Decimal	182	70	SameLine	182	70
+token	Punct	,	182	73	SameLine	182	73
+token	Number	4030000000000000	Integer	182	75	SameLine	182	75
+token	Punct	,	182	77	SameLine	182	77
+token	Number	4024000000000000	Integer	182	79	SameLine	182	79
+token	Punct	,	182	81	SameLine	182	81
+token	Number	4030000000000000	Integer	182	83	SameLine	182	83
+token	Punct	,	182	85	SameLine	182	85
+token	Number	4024000000000000	Integer	182	87	SameLine	182	87
+token	Punct	,	182	89	SameLine	182	89
+token	Number	402a000000000000	Integer	182	91	SameLine	182	91
+token	Punct	,	182	93	SameLine	182	93
+token	Number	401e000000000000	Decimal	182	95	SameLine	182	95
+token	Punct	,	182	98	SameLine	182	98
+token	Number	402a000000000000	Integer	182	100	SameLine	182	100
+token	Punct	,	182	102	SameLine	182	102
+token	Number	401e000000000000	Decimal	182	104	SameLine	182	104
+token	Punct	,	182	107	SameLine	182	107
+token	Number	4022000000000000	Integer	182	109	SameLine	182	109
+token	Punct	,	182	110	SameLine	182	110
+token	Number	402c000000000000	Integer	183	3	NewLine	183	3
+token	Punct	,	183	5	SameLine	183	5
+token	Number	4022000000000000	Integer	183	7	SameLine	183	7
+token	Punct	,	183	8	SameLine	183	8
+token	Number	402c000000000000	Integer	183	10	SameLine	183	10
+token	Punct	,	183	12	SameLine	183	12
+token	Number	402e000000000000	Integer	183	14	SameLine	183	14
+token	Punct	,	183	16	SameLine	183	16
+token	Number	4022000000000000	Integer	183	18	SameLine	183	18
+token	Punct	,	183	19	SameLine	183	19
+token	Number	4034000000000000	Integer	183	21	SameLine	183	21
+token	Punct	,	183	23	SameLine	183	23
+token	Number	4014000000000000	Integer	183	25	SameLine	183	25
+token	Punct	,	183	26	SameLine	183	26
+token	Number	4034000000000000	Integer	183	28	SameLine	183	28
+token	Punct	,	183	30	SameLine	183	30
+token	Number	0000000000000000	Integer	183	32	SameLine	183	32
+token	Punct	,	183	33	SameLine	183	33
+token	Number	402e000000000000	Integer	183	35	SameLine	183	35
+token	Punct	,	183	37	SameLine	183	37
+token	Number	0000000000000000	Integer	183	39	SameLine	183	39
+token	Punct	,	183	40	SameLine	183	40
+token	Number	4014000000000000	Integer	183	42	SameLine	183	42
+token	Punct	]	183	43	SameLine	183	43
+token	Punct	)	183	44	SameLine	183	44
+token	Punct	;	183	45	SameLine	183	45
+token	Name	font_glyph	184	2	NewLine	184	2
+token	Punct	(	184	12	SameLine	184	12
+token	Number	4052000000000000	Integer	184	13	SameLine	184	13
+token	Punct	,	184	15	SameLine	184	15
+token	Punct	[	184	17	SameLine	184	17
+token	Number	402c000000000000	Integer	184	18	SameLine	184	18
+token	Punct	,	184	20	SameLine	184	20
+token	Name	O	184	22	SameLine	184	22
+token	Punct	,	184	23	SameLine	184	23
+token	Number	0000000000000000	Integer	184	25	SameLine	184	25
+token	Punct	,	184	26	SameLine	184	26
+token	Number	0000000000000000	Integer	184	28	SameLine	184	28
+token	Punct	,	184	29	SameLine	184	29
+token	Number	4010000000000000	Integer	184	31	SameLine	184	31
+token	Punct	,	184	32	SameLine	184	32
+token	Number	0000000000000000	Integer	184	34	SameLine	184	34
+token	Punct	,	184	35	SameLine	184	35
+token	Number	4010000000000000	Integer	184	37	SameLine	184	37
+token	Punct	,	184	38	SameLine	184	38
+token	Number	4020000000000000	Integer	184	40	SameLine	184	40
+token	Punct	,	184	41	SameLine	184	41
+token	Number	4024000000000000	Integer	184	43	SameLine	184	43
+token	Punct	,	184	45	SameLine	184	45
+token	Number	4020000000000000	Integer	184	47	SameLine	184	47
+token	Punct	,	184	48	SameLine	184	48
+token	Number	4024000000000000	Integer	184	50	SameLine	184	50
+token	Punct	,	184	52	SameLine	184	52
+token	Number	0000000000000000	Integer	184	54	SameLine	184	54
+token	Punct	,	184	55	SameLine	184	55
+token	Number	402c000000000000	Integer	184	57	SameLine	184	57
+token	Punct	,	184	59	SameLine	184	59
+token	Number	0000000000000000	Integer	184	61	SameLine	184	61
+token	Punct	,	184	62	SameLine	184	62
+token	Number	402c000000000000	Integer	184	64	SameLine	184	64
+token	Punct	,	184	66	SameLine	184	66
+token	Number	4034000000000000	Integer	184	68	SameLine	184	68
+token	Punct	,	184	70	SameLine	184	70
+token	Number	4024000000000000	Integer	184	72	SameLine	184	72
+token	Punct	,	184	74	SameLine	184	74
+token	Number	4034000000000000	Integer	184	76	SameLine	184	76
+token	Punct	,	184	78	SameLine	184	78
+token	Number	4024000000000000	Integer	184	80	SameLine	184	80
+token	Punct	,	184	82	SameLine	184	82
+token	Number	4028000000000000	Integer	184	84	SameLine	184	84
+token	Punct	,	184	86	SameLine	184	86
+token	Number	4010000000000000	Integer	184	88	SameLine	184	88
+token	Punct	,	184	89	SameLine	184	89
+token	Number	4028000000000000	Integer	184	91	SameLine	184	91
+token	Punct	,	184	93	SameLine	184	93
+token	Number	4010000000000000	Integer	184	95	SameLine	184	95
+token	Punct	,	184	96	SameLine	184	96
+token	Number	4034000000000000	Integer	184	98	SameLine	184	98
+token	Punct	,	184	100	SameLine	184	100
+token	Number	0000000000000000	Integer	184	102	SameLine	184	102
+token	Punct	,	184	103	SameLine	184	103
+token	Number	4034000000000000	Integer	184	105	SameLine	184	105
+token	Punct	]	184	107	SameLine	184	107
+token	Punct	)	184	108	SameLine	184	108
+token	Punct	;	184	109	SameLine	184	109
+token	Name	font_glyph	185	2	NewLine	185	2
+token	Punct	(	185	12	SameLine	185	12
+token	Number	4052400000000000	Integer	185	13	SameLine	185	13
+token	Punct	,	185	15	SameLine	185	15
+token	Punct	[	185	17	SameLine	185	17
+token	Number	4010000000000000	Integer	185	18	SameLine	185	18
+token	Punct	,	185	19	SameLine	185	19
+token	Name	O	185	21	SameLine	185	21
+token	Punct	,	185	22	SameLine	185	22
+token	Number	0000000000000000	Integer	185	24	SameLine	185	24
+token	Punct	,	185	25	SameLine	185	25
+token	Number	0000000000000000	Integer	185	27	SameLine	185	27
+token	Punct	,	185	28	SameLine	185	28
+token	Number	4010000000000000	Integer	185	30	SameLine	185	30
+token	Punct	,	185	31	SameLine	185	31
+token	Number	0000000000000000	Integer	185	33	SameLine	185	33
+token	Punct	,	185	34	SameLine	185	34
+token	Number	4010000000000000	Integer	185	36	SameLine	185	36
+token	Punct	,	185	37	SameLine	185	37
+token	Number	4034000000000000	Integer	185	39	SameLine	185	39
+token	Punct	,	185	41	SameLine	185	41
+token	Number	0000000000000000	Integer	185	43	SameLine	185	43
+token	Punct	,	185	44	SameLine	185	44
+token	Number	4034000000000000	Integer	185	46	SameLine	185	46
+token	Punct	]	185	48	SameLine	185	48
+token	Punct	)	185	49	SameLine	185	49
+token	Punct	;	185	50	SameLine	185	50
+token	Name	font_glyph	186	2	NewLine	186	2
+token	Punct	(	186	12	SameLine	186	12
+token	Number	4052800000000000	Integer	186	13	SameLine	186	13
+token	Punct	,	186	15	SameLine	186	15
+token	Punct	[	186	17	SameLine	186	17
+token	Number	402a000000000000	Integer	186	18	SameLine	186	18
+token	Punct	,	186	20	SameLine	186	20
+token	Name	O	186	22	SameLine	186	22
+token	Punct	,	186	23	SameLine	186	23
+token	Number	4022000000000000	Integer	186	25	SameLine	186	25
+token	Punct	,	186	26	SameLine	186	26
+token	Number	0000000000000000	Integer	186	28	SameLine	186	28
+token	Punct	,	186	29	SameLine	186	29
+token	Number	402a000000000000	Integer	186	31	SameLine	186	31
+token	Punct	,	186	33	SameLine	186	33
+token	Number	0000000000000000	Integer	186	35	SameLine	186	35
+token	Punct	,	186	36	SameLine	186	36
+token	Number	402a000000000000	Integer	186	38	SameLine	186	38
+token	Punct	,	186	40	SameLine	186	40
+token	Number	402e000000000000	Integer	186	42	SameLine	186	42
+token	Punct	,	186	44	SameLine	186	44
+token	Number	4020000000000000	Integer	186	46	SameLine	186	46
+token	Punct	,	186	47	SameLine	186	47
+token	Number	4034000000000000	Integer	186	49	SameLine	186	49
+token	Punct	,	186	51	SameLine	186	51
+token	Number	4014000000000000	Integer	186	53	SameLine	186	53
+token	Punct	,	186	54	SameLine	186	54
+token	Number	4034000000000000	Integer	186	56	SameLine	186	56
+token	Punct	,	186	58	SameLine	186	58
+token	Number	0000000000000000	Integer	186	60	SameLine	186	60
+token	Punct	,	186	61	SameLine	186	61
+token	Number	402e000000000000	Integer	186	63	SameLine	186	63
+token	Punct	,	186	65	SameLine	186	65
+token	Number	0000000000000000	Integer	186	67	SameLine	186	67
+token	Punct	,	186	68	SameLine	186	68
+token	Number	4028000000000000	Integer	186	70	SameLine	186	70
+token	Punct	,	186	72	SameLine	186	72
+token	Number	4010000000000000	Integer	186	74	SameLine	186	74
+token	Punct	,	186	75	SameLine	186	75
+token	Number	4028000000000000	Integer	186	77	SameLine	186	77
+token	Punct	,	186	79	SameLine	186	79
+token	Number	4010000000000000	Integer	186	81	SameLine	186	81
+token	Punct	,	186	82	SameLine	186	82
+token	Number	402d000000000000	Decimal	186	84	SameLine	186	84
+token	Punct	,	186	88	SameLine	186	88
+token	Number	4016000000000000	Decimal	186	90	SameLine	186	90
+token	Punct	,	186	93	SameLine	186	93
+token	Number	4030000000000000	Integer	186	95	SameLine	186	95
+token	Punct	,	186	97	SameLine	186	97
+token	Number	401e000000000000	Decimal	186	99	SameLine	186	99
+token	Punct	,	186	102	SameLine	186	102
+token	Number	4030000000000000	Integer	186	104	SameLine	186	104
+token	Punct	,	186	106	SameLine	186	106
+token	Number	4022000000000000	Integer	186	108	SameLine	186	108
+token	Punct	,	186	109	SameLine	186	109
+token	Number	402d000000000000	Decimal	186	111	SameLine	186	111
+token	Punct	]	186	115	SameLine	186	115
+token	Punct	)	186	116	SameLine	186	116
+token	Punct	;	186	117	SameLine	186	117
+token	Name	font_glyph	187	2	NewLine	187	2
+token	Punct	(	187	12	SameLine	187	12
+token	Number	4052c00000000000	Integer	187	13	SameLine	187	13
+token	Punct	,	187	15	SameLine	187	15
+token	Punct	[	187	17	SameLine	187	17
+token	Number	402c000000000000	Integer	187	18	SameLine	187	18
+token	Punct	,	187	20	SameLine	187	20
+token	Name	O	187	22	SameLine	187	22
+token	Punct	,	187	23	SameLine	187	23
+token	Number	0000000000000000	Integer	187	25	SameLine	187	25
+token	Punct	,	187	26	SameLine	187	26
+token	Number	0000000000000000	Integer	187	28	SameLine	187	28
+token	Punct	,	187	29	SameLine	187	29
+token	Number	4010000000000000	Integer	187	31	SameLine	187	31
+token	Punct	,	187	32	SameLine	187	32
+token	Number	0000000000000000	Integer	187	34	SameLine	187	34
+token	Punct	,	187	35	SameLine	187	35
+token	Number	4010000000000000	Integer	187	37	SameLine	187	37
+token	Punct	,	187	38	SameLine	187	38
+token	Number	401e000000000000	Decimal	187	40	SameLine	187	40
+token	Punct	,	187	43	SameLine	187	43
+token	Number	4022000000000000	Integer	187	45	SameLine	187	45
+token	Punct	,	187	46	SameLine	187	46
+token	Number	0000000000000000	Integer	187	48	SameLine	187	48
+token	Punct	,	187	49	SameLine	187	49
+token	Number	402b99999999999a	Decimal	187	51	SameLine	187	51
+token	Punct	,	187	55	SameLine	187	55
+token	Number	0000000000000000	Integer	187	57	SameLine	187	57
+token	Punct	,	187	58	SameLine	187	58
+token	Number	401ccccccccccccd	Decimal	187	60	SameLine	187	60
+token	Punct	,	187	63	SameLine	187	63
+token	Number	402399999999999a	Decimal	187	65	SameLine	187	65
+token	Punct	,	187	68	SameLine	187	68
+token	Number	402c000000000000	Integer	187	70	SameLine	187	70
+token	Punct	,	187	72	SameLine	187	72
+token	Number	4034000000000000	Integer	187	74	SameLine	187	74
+token	Punct	,	187	76	SameLine	187	76
+token	Number	4022666666666666	Decimal	187	78	SameLine	187	78
+token	Punct	,	187	81	SameLine	187	81
+token	Number	4034000000000000	Integer	187	83	SameLine	187	83
+token	Punct	,	187	85	SameLine	187	85
+token	Number	4010000000000000	Integer	187	87	SameLine	187	87
+token	Punct	,	187	88	SameLine	187	88
+token	Number	402899999999999a	Decimal	187	90	SameLine	187	90
+token	Punct	,	187	94	SameLine	187	94
+token	Number	4010000000000000	Integer	187	96	SameLine	187	96
+token	Punct	,	187	97	SameLine	187	97
+token	Number	4034000000000000	Integer	187	99	SameLine	187	99
+token	Punct	,	187	101	SameLine	187	101
+token	Number	0000000000000000	Integer	187	103	SameLine	187	103
+token	Punct	,	187	104	SameLine	187	104
+token	Number	4034000000000000	Integer	187	106	SameLine	187	106
+token	Punct	]	187	108	SameLine	187	108
+token	Punct	)	187	109	SameLine	187	109
+token	Punct	;	187	110	SameLine	187	110
+token	Name	font_glyph	188	2	NewLine	188	2
+token	Punct	(	188	12	SameLine	188	12
+token	Number	4053000000000000	Integer	188	13	SameLine	188	13
+token	Punct	,	188	15	SameLine	188	15
+token	Punct	[	188	17	SameLine	188	17
+token	Number	4028000000000000	Integer	188	18	SameLine	188	18
+token	Punct	,	188	20	SameLine	188	20
+token	Name	O	188	22	SameLine	188	22
+token	Punct	,	188	23	SameLine	188	23
+token	Number	0000000000000000	Integer	188	25	SameLine	188	25
+token	Punct	,	188	26	SameLine	188	26
+token	Number	0000000000000000	Integer	188	28	SameLine	188	28
+token	Punct	,	188	29	SameLine	188	29
+token	Number	4010000000000000	Integer	188	31	SameLine	188	31
+token	Punct	,	188	32	SameLine	188	32
+token	Number	0000000000000000	Integer	188	34	SameLine	188	34
+token	Punct	,	188	35	SameLine	188	35
+token	Number	4010000000000000	Integer	188	37	SameLine	188	37
+token	Punct	,	188	38	SameLine	188	38
+token	Number	4030000000000000	Integer	188	40	SameLine	188	40
+token	Punct	,	188	42	SameLine	188	42
+token	Number	4028000000000000	Integer	188	44	SameLine	188	44
+token	Punct	,	188	46	SameLine	188	46
+token	Number	4030000000000000	Integer	188	48	SameLine	188	48
+token	Punct	,	188	50	SameLine	188	50
+token	Number	4028000000000000	Integer	188	52	SameLine	188	52
+token	Punct	,	188	54	SameLine	188	54
+token	Number	4034000000000000	Integer	188	56	SameLine	188	56
+token	Punct	,	188	58	SameLine	188	58
+token	Number	0000000000000000	Integer	188	60	SameLine	188	60
+token	Punct	,	188	61	SameLine	188	61
+token	Number	4034000000000000	Integer	188	63	SameLine	188	63
+token	Punct	]	188	65	SameLine	188	65
+token	Punct	)	188	66	SameLine	188	66
+token	Punct	;	188	67	SameLine	188	67
+token	Name	font_glyph	189	2	NewLine	189	2
+token	Punct	(	189	12	SameLine	189	12
+token	Number	4053400000000000	Integer	189	13	SameLine	189	13
+token	Punct	,	189	15	SameLine	189	15
+token	Punct	[	189	17	SameLine	189	17
+token	Number	4031000000000000	Integer	189	18	SameLine	189	18
+token	Punct	,	189	20	SameLine	189	20
+token	Name	O	189	22	SameLine	189	22
+token	Punct	,	189	23	SameLine	189	23
+token	Number	0000000000000000	Integer	189	25	SameLine	189	25
+token	Punct	,	189	26	SameLine	189	26
+token	Number	0000000000000000	Integer	189	28	SameLine	189	28
+token	Punct	,	189	29	SameLine	189	29
+token	Number	4012000000000000	Decimal	189	31	SameLine	189	31
+token	Punct	,	189	34	SameLine	189	34
+token	Number	0000000000000000	Integer	189	36	SameLine	189	36
+token	Punct	,	189	37	SameLine	189	37
+token	Number	4021000000000000	Decimal	189	39	SameLine	189	39
+token	Punct	,	189	42	SameLine	189	42
+token	Number	401c000000000000	Integer	189	44	SameLine	189	44
+token	Punct	,	189	45	SameLine	189	45
+token	Number	4029000000000000	Decimal	189	47	SameLine	189	47
+token	Punct	,	189	51	SameLine	189	51
+token	Number	0000000000000000	Integer	189	53	SameLine	189	53
+token	Punct	,	189	54	SameLine	189	54
+token	Number	4031000000000000	Integer	189	56	SameLine	189	56
+token	Punct	,	189	58	SameLine	189	58
+token	Number	0000000000000000	Integer	189	60	SameLine	189	60
+token	Punct	,	189	61	SameLine	189	61
+token	Number	4031000000000000	Integer	189	63	SameLine	189	63
+token	Punct	,	189	65	SameLine	189	65
+token	Number	4034000000000000	Integer	189	67	SameLine	189	67
+token	Punct	,	189	69	SameLine	189	69
+token	Number	402a000000000000	Integer	189	71	SameLine	189	71
+token	Punct	,	189	73	SameLine	189	73
+token	Number	4034000000000000	Integer	189	75	SameLine	189	75
+token	Punct	,	189	77	SameLine	189	77
+token	Number	402a000000000000	Integer	189	79	SameLine	189	79
+token	Punct	,	189	81	SameLine	189	81
+token	Number	4020000000000000	Integer	189	83	SameLine	189	83
+token	Punct	,	189	84	SameLine	189	84
+token	Number	4024000000000000	Integer	189	86	SameLine	189	86
+token	Punct	,	189	88	SameLine	189	88
+token	Number	402a000000000000	Integer	189	90	SameLine	189	90
+token	Punct	,	189	92	SameLine	189	92
+token	Number	401c000000000000	Integer	189	94	SameLine	189	94
+token	Punct	,	189	95	SameLine	189	95
+token	Number	402a000000000000	Integer	189	97	SameLine	189	97
+token	Punct	,	189	99	SameLine	189	99
+token	Number	4010000000000000	Integer	189	101	SameLine	189	101
+token	Punct	,	189	102	SameLine	189	102
+token	Number	4020000000000000	Integer	189	104	SameLine	189	104
+token	Punct	,	189	105	SameLine	189	105
+token	Number	4010000000000000	Integer	189	107	SameLine	189	107
+token	Punct	,	189	108	SameLine	189	108
+token	Number	4034000000000000	Integer	189	110	SameLine	189	110
+token	Punct	,	189	112	SameLine	189	112
+token	Number	0000000000000000	Integer	189	114	SameLine	189	114
+token	Punct	,	189	115	SameLine	189	115
+token	Number	4034000000000000	Integer	189	117	SameLine	189	117
+token	Punct	]	189	119	SameLine	189	119
+token	Punct	)	189	120	SameLine	189	120
+token	Punct	;	189	121	SameLine	189	121
+token	Name	font_glyph	190	2	NewLine	190	2
+token	Punct	(	190	12	SameLine	190	12
+token	Number	4053800000000000	Integer	190	13	SameLine	190	13
+token	Punct	,	190	15	SameLine	190	15
+token	Punct	[	190	17	SameLine	190	17
+token	Number	402c000000000000	Integer	190	18	SameLine	190	18
+token	Punct	,	190	20	SameLine	190	20
+token	Name	O	190	22	SameLine	190	22
+token	Punct	,	190	23	SameLine	190	23
+token	Number	0000000000000000	Integer	190	25	SameLine	190	25
+token	Punct	,	190	26	SameLine	190	26
+token	Number	0000000000000000	Integer	190	28	SameLine	190	28
+token	Punct	,	190	29	SameLine	190	29
+token	Number	4010000000000000	Integer	190	31	SameLine	190	31
+token	Punct	,	190	32	SameLine	190	32
+token	Number	0000000000000000	Integer	190	34	SameLine	190	34
+token	Punct	,	190	35	SameLine	190	35
+token	Number	4024000000000000	Integer	190	37	SameLine	190	37
+token	Punct	,	190	39	SameLine	190	39
+token	Number	4026000000000000	Integer	190	41	SameLine	190	41
+token	Punct	,	190	43	SameLine	190	43
+token	Number	4024000000000000	Integer	190	45	SameLine	190	45
+token	Punct	,	190	47	SameLine	190	47
+token	Number	0000000000000000	Integer	190	49	SameLine	190	49
+token	Punct	,	190	50	SameLine	190	50
+token	Number	402c000000000000	Integer	190	52	SameLine	190	52
+token	Punct	,	190	54	SameLine	190	54
+token	Number	0000000000000000	Integer	190	56	SameLine	190	56
+token	Punct	,	190	57	SameLine	190	57
+token	Number	402c000000000000	Integer	190	59	SameLine	190	59
+token	Punct	,	190	61	SameLine	190	61
+token	Number	4034000000000000	Integer	190	63	SameLine	190	63
+token	Punct	,	190	65	SameLine	190	65
+token	Number	4024000000000000	Integer	190	67	SameLine	190	67
+token	Punct	,	190	69	SameLine	190	69
+token	Number	4034000000000000	Integer	190	71	SameLine	190	71
+token	Punct	,	190	73	SameLine	190	73
+token	Number	4010000000000000	Integer	190	75	SameLine	190	75
+token	Punct	,	190	76	SameLine	190	76
+token	Number	4022000000000000	Integer	190	78	SameLine	190	78
+token	Punct	,	190	79	SameLine	190	79
+token	Number	4010000000000000	Integer	190	81	SameLine	190	81
+token	Punct	,	190	82	SameLine	190	82
+token	Number	4034000000000000	Integer	190	84	SameLine	190	84
+token	Punct	,	190	86	SameLine	190	86
+token	Number	0000000000000000	Integer	190	88	SameLine	190	88
+token	Punct	,	190	89	SameLine	190	89
+token	Number	4034000000000000	Integer	190	91	SameLine	190	91
+token	Punct	]	190	93	SameLine	190	93
+token	Punct	)	190	94	SameLine	190	94
+token	Punct	;	190	95	SameLine	190	95
+token	Name	font_glyph	191	2	NewLine	191	2
+token	Punct	(	191	12	SameLine	191	12
+token	Number	4053c00000000000	Integer	191	13	SameLine	191	13
+token	Punct	,	191	15	SameLine	191	15
+token	Punct	[	191	17	SameLine	191	17
+token	Number	402e000000000000	Integer	191	18	SameLine	191	18
+token	Punct	,	191	20	SameLine	191	20
+token	Name	O	191	22	SameLine	191	22
+token	Punct	,	191	23	SameLine	191	23
+token	Number	4014000000000000	Integer	191	25	SameLine	191	25
+token	Punct	,	191	26	SameLine	191	26
+token	Number	0000000000000000	Integer	191	28	SameLine	191	28
+token	Punct	,	191	29	SameLine	191	29
+token	Number	4024000000000000	Integer	191	31	SameLine	191	31
+token	Punct	,	191	33	SameLine	191	33
+token	Number	0000000000000000	Integer	191	35	SameLine	191	35
+token	Punct	,	191	36	SameLine	191	36
+token	Number	402e000000000000	Integer	191	38	SameLine	191	38
+token	Punct	,	191	40	SameLine	191	40
+token	Number	4014000000000000	Integer	191	42	SameLine	191	42
+token	Punct	,	191	43	SameLine	191	43
+token	Number	402e000000000000	Integer	191	45	SameLine	191	45
+token	Punct	,	191	47	SameLine	191	47
+token	Number	402e000000000000	Integer	191	49	SameLine	191	49
+token	Punct	,	191	51	SameLine	191	51
+token	Number	4024000000000000	Integer	191	53	SameLine	191	53
+token	Punct	,	191	55	SameLine	191	55
+token	Number	4034000000000000	Integer	191	57	SameLine	191	57
+token	Punct	,	191	59	SameLine	191	59
+token	Number	4014000000000000	Integer	191	61	SameLine	191	61
+token	Punct	,	191	62	SameLine	191	62
+token	Number	4034000000000000	Integer	191	64	SameLine	191	64
+token	Punct	,	191	66	SameLine	191	66
+token	Number	0000000000000000	Integer	191	68	SameLine	191	68
+token	Punct	,	191	69	SameLine	191	69
+token	Number	402e000000000000	Integer	191	71	SameLine	191	71
+token	Punct	,	191	73	SameLine	191	73
+token	Number	0000000000000000	Integer	191	75	SameLine	191	75
+token	Punct	,	191	76	SameLine	191	76
+token	Number	4014000000000000	Integer	191	78	SameLine	191	78
+token	Punct	,	191	79	SameLine	191	79
+token	Name	H	192	3	NewLine	192	3
+token	Punct	,	192	4	SameLine	192	4
+token	Number	401acccccccccccd	Decimal	192	6	SameLine	192	6
+token	Punct	,	192	9	SameLine	192	9
+token	Number	4010000000000000	Integer	192	11	SameLine	192	11
+token	Punct	,	192	12	SameLine	192	12
+token	Number	402099999999999a	Decimal	192	14	SameLine	192	14
+token	Punct	,	192	17	SameLine	192	17
+token	Number	4010000000000000	Integer	192	19	SameLine	192	19
+token	Punct	,	192	20	SameLine	192	20
+token	Number	4026000000000000	Integer	192	22	SameLine	192	22
+token	Punct	,	192	24	SameLine	192	24
+token	Number	401acccccccccccd	Decimal	192	26	SameLine	192	26
+token	Punct	,	192	29	SameLine	192	29
+token	Number	4026000000000000	Integer	192	31	SameLine	192	31
+token	Punct	,	192	33	SameLine	192	33
+token	Number	402a99999999999a	Decimal	192	35	SameLine	192	35
+token	Punct	,	192	39	SameLine	192	39
+token	Number	402099999999999a	Decimal	192	41	SameLine	192	41
+token	Punct	,	192	44	SameLine	192	44
+token	Number	4030000000000000	Integer	192	46	SameLine	192	46
+token	Punct	,	192	48	SameLine	192	48
+token	Number	401acccccccccccd	Decimal	192	50	SameLine	192	50
+token	Punct	,	192	53	SameLine	192	53
+token	Number	4030000000000000	Integer	192	55	SameLine	192	55
+token	Punct	,	192	57	SameLine	192	57
+token	Number	4010000000000000	Integer	192	59	SameLine	192	59
+token	Punct	,	192	60	SameLine	192	60
+token	Number	402a99999999999a	Decimal	192	62	SameLine	192	62
+token	Punct	,	192	66	SameLine	192	66
+token	Number	4010000000000000	Integer	192	68	SameLine	192	68
+token	Punct	,	192	69	SameLine	192	69
+token	Number	401acccccccccccd	Decimal	192	71	SameLine	192	71
+token	Punct	]	192	74	SameLine	192	74
+token	Punct	)	192	75	SameLine	192	75
+token	Punct	;	192	76	SameLine	192	76
+token	Name	font_glyph	193	2	NewLine	193	2
+token	Punct	(	193	12	SameLine	193	12
+token	Number	4054000000000000	Integer	193	13	SameLine	193	13
+token	Punct	,	193	15	SameLine	193	15
+token	Punct	[	193	17	SameLine	193	17
+token	Number	402c000000000000	Integer	193	18	SameLine	193	18
+token	Punct	,	193	20	SameLine	193	20
+token	Name	O	193	22	SameLine	193	22
+token	Punct	,	193	23	SameLine	193	23
+token	Number	0000000000000000	Integer	193	25	SameLine	193	25
+token	Punct	,	193	26	SameLine	193	26
+token	Number	0000000000000000	Integer	193	28	SameLine	193	28
+token	Punct	,	193	29	SameLine	193	29
+token	Number	4024000000000000	Integer	193	31	SameLine	193	31
+token	Punct	,	193	33	SameLine	193	33
+token	Number	0000000000000000	Integer	193	35	SameLine	193	35
+token	Punct	,	193	36	SameLine	193	36
+token	Number	402c000000000000	Integer	193	38	SameLine	193	38
+token	Punct	,	193	40	SameLine	193	40
+token	Number	4010000000000000	Integer	193	42	SameLine	193	42
+token	Punct	,	193	43	SameLine	193	43
+token	Number	402c000000000000	Integer	193	45	SameLine	193	45
+token	Punct	,	193	47	SameLine	193	47
+token	Number	4022000000000000	Integer	193	49	SameLine	193	49
+token	Punct	,	193	50	SameLine	193	50
+token	Number	4026000000000000	Integer	193	52	SameLine	193	52
+token	Punct	,	193	54	SameLine	193	54
+token	Number	4028000000000000	Integer	193	56	SameLine	193	56
+token	Punct	,	193	58	SameLine	193	58
+token	Number	4010000000000000	Integer	193	60	SameLine	193	60
+token	Punct	,	193	61	SameLine	193	61
+token	Number	4028000000000000	Integer	193	63	SameLine	193	63
+token	Punct	,	193	65	SameLine	193	65
+token	Number	4010000000000000	Integer	193	67	SameLine	193	67
+token	Punct	,	193	68	SameLine	193	68
+token	Number	4034000000000000	Integer	193	70	SameLine	193	70
+token	Punct	,	193	72	SameLine	193	72
+token	Number	0000000000000000	Integer	193	74	SameLine	193	74
+token	Punct	,	193	75	SameLine	193	75
+token	Number	4034000000000000	Integer	193	77	SameLine	193	77
+token	Punct	,	193	79	SameLine	193	79
+token	Name	H	194	3	NewLine	194	3
+token	Punct	,	194	4	SameLine	194	4
+token	Number	4010000000000000	Integer	194	6	SameLine	194	6
+token	Punct	,	194	7	SameLine	194	7
+token	Number	4010000000000000	Integer	194	9	SameLine	194	9
+token	Punct	,	194	10	SameLine	194	10
+token	Number	4021000000000000	Decimal	194	12	SameLine	194	12
+token	Punct	,	194	15	SameLine	194	15
+token	Number	4010000000000000	Integer	194	17	SameLine	194	17
+token	Punct	,	194	18	SameLine	194	18
+token	Number	4024000000000000	Integer	194	20	SameLine	194	20
+token	Punct	,	194	22	SameLine	194	22
+token	Number	4016000000000000	Decimal	194	24	SameLine	194	24
+token	Punct	,	194	27	SameLine	194	27
+token	Number	4024000000000000	Integer	194	29	SameLine	194	29
+token	Punct	,	194	31	SameLine	194	31
+token	Number	4020000000000000	Integer	194	33	SameLine	194	33
+token	Punct	,	194	34	SameLine	194	34
+token	Number	4010000000000000	Integer	194	36	SameLine	194	36
+token	Punct	,	194	37	SameLine	194	37
+token	Number	4020000000000000	Integer	194	39	SameLine	194	39
+token	Punct	]	194	40	SameLine	194	40
+token	Punct	)	194	41	SameLine	194	41
+token	Punct	;	194	42	SameLine	194	42
+token	Name	font_glyph	195	2	NewLine	195	2
+token	Punct	(	195	12	SameLine	195	12
+token	Number	4054400000000000	Integer	195	13	SameLine	195	13
+token	Punct	,	195	15	SameLine	195	15
+token	Punct	[	195	17	SameLine	195	17
+token	Number	402e000000000000	Integer	195	18	SameLine	195	18
+token	Punct	,	195	20	SameLine	195	20
+token	Name	O	195	22	SameLine	195	22
+token	Punct	,	195	23	SameLine	195	23
+token	Number	4014000000000000	Integer	195	25	SameLine	195	25
+token	Punct	,	195	26	SameLine	195	26
+token	Number	0000000000000000	Integer	195	28	SameLine	195	28
+token	Punct	,	195	29	SameLine	195	29
+token	Number	4024000000000000	Integer	195	31	SameLine	195	31
+token	Punct	,	195	33	SameLine	195	33
+token	Number	0000000000000000	Integer	195	35	SameLine	195	35
+token	Punct	,	195	36	SameLine	195	36
+token	Number	402e000000000000	Integer	195	38	SameLine	195	38
+token	Punct	,	195	40	SameLine	195	40
+token	Number	4014000000000000	Integer	195	42	SameLine	195	42
+token	Punct	,	195	43	SameLine	195	43
+token	Number	402e000000000000	Integer	195	45	SameLine	195	45
+token	Punct	,	195	47	SameLine	195	47
+token	Number	402a000000000000	Integer	195	49	SameLine	195	49
+token	Punct	,	195	51	SameLine	195	51
+token	Number	402a000000000000	Integer	195	53	SameLine	195	53
+token	Punct	,	195	55	SameLine	195	55
+token	Number	402e000000000000	Integer	195	57	SameLine	195	57
+token	Punct	,	195	59	SameLine	195	59
+token	Number	402f000000000000	Decimal	195	61	SameLine	195	61
+token	Punct	,	195	65	SameLine	195	65
+token	Number	4031800000000000	Decimal	195	67	SameLine	195	67
+token	Punct	,	195	71	SameLine	195	71
+token	Number	402a000000000000	Integer	195	73	SameLine	195	73
+token	Punct	,	195	75	SameLine	195	75
+token	Number	4034000000000000	Integer	195	77	SameLine	195	77
+token	Punct	,	195	79	SameLine	195	79
+token	Number	4026000000000000	Integer	195	81	SameLine	195	81
+token	Punct	,	195	83	SameLine	195	83
+token	Number	4032000000000000	Integer	195	85	SameLine	195	85
+token	Punct	,	195	87	SameLine	195	87
+token	Number	4022000000000000	Integer	195	89	SameLine	195	89
+token	Punct	,	195	90	SameLine	195	90
+token	Number	4034000000000000	Integer	195	92	SameLine	195	92
+token	Punct	,	195	94	SameLine	195	94
+token	Number	4014000000000000	Integer	195	96	SameLine	195	96
+token	Punct	,	195	97	SameLine	195	97
+token	Number	4034000000000000	Integer	195	99	SameLine	195	99
+token	Punct	,	195	101	SameLine	195	101
+token	Number	0000000000000000	Integer	195	103	SameLine	195	103
+token	Punct	,	195	104	SameLine	195	104
+token	Number	402e000000000000	Integer	195	106	SameLine	195	106
+token	Punct	,	195	108	SameLine	195	108
+token	Number	0000000000000000	Integer	195	110	SameLine	195	110
+token	Punct	,	195	111	SameLine	195	111
+token	Number	4014000000000000	Integer	195	113	SameLine	195	113
+token	Punct	,	195	114	SameLine	195	114
+token	Name	H	196	3	NewLine	196	3
+token	Punct	,	196	4	SameLine	196	4
+token	Number	401acccccccccccd	Decimal	196	6	SameLine	196	6
+token	Punct	,	196	9	SameLine	196	9
+token	Number	4010000000000000	Integer	196	11	SameLine	196	11
+token	Punct	,	196	12	SameLine	196	12
+token	Number	402099999999999a	Decimal	196	14	SameLine	196	14
+token	Punct	,	196	17	SameLine	196	17
+token	Number	4010000000000000	Integer	196	19	SameLine	196	19
+token	Punct	,	196	20	SameLine	196	20
+token	Number	4026000000000000	Integer	196	22	SameLine	196	22
+token	Punct	,	196	24	SameLine	196	24
+token	Number	401acccccccccccd	Decimal	196	26	SameLine	196	26
+token	Punct	,	196	29	SameLine	196	29
+token	Number	4026000000000000	Integer	196	31	SameLine	196	31
+token	Punct	,	196	33	SameLine	196	33
+token	Number	402a99999999999a	Decimal	196	35	SameLine	196	35
+token	Punct	,	196	39	SameLine	196	39
+token	Number	402099999999999a	Decimal	196	41	SameLine	196	41
+token	Punct	,	196	44	SameLine	196	44
+token	Number	4030000000000000	Integer	196	46	SameLine	196	46
+token	Punct	,	196	48	SameLine	196	48
+token	Number	401acccccccccccd	Decimal	196	50	SameLine	196	50
+token	Punct	,	196	53	SameLine	196	53
+token	Number	4030000000000000	Integer	196	55	SameLine	196	55
+token	Punct	,	196	57	SameLine	196	57
+token	Number	4010000000000000	Integer	196	59	SameLine	196	59
+token	Punct	,	196	60	SameLine	196	60
+token	Number	402a99999999999a	Decimal	196	62	SameLine	196	62
+token	Punct	,	196	66	SameLine	196	66
+token	Number	4010000000000000	Integer	196	68	SameLine	196	68
+token	Punct	,	196	69	SameLine	196	69
+token	Number	401acccccccccccd	Decimal	196	71	SameLine	196	71
+token	Punct	]	196	74	SameLine	196	74
+token	Punct	)	196	75	SameLine	196	75
+token	Punct	;	196	76	SameLine	196	76
+token	Name	font_glyph	197	2	NewLine	197	2
+token	Punct	(	197	12	SameLine	197	12
+token	Number	4054800000000000	Integer	197	13	SameLine	197	13
+token	Punct	,	197	15	SameLine	197	15
+token	Punct	[	197	17	SameLine	197	17
+token	Number	402c000000000000	Integer	197	18	SameLine	197	18
+token	Punct	,	197	20	SameLine	197	20
+token	Name	O	197	22	SameLine	197	22
+token	Punct	,	197	23	SameLine	197	23
+token	Number	0000000000000000	Integer	197	25	SameLine	197	25
+token	Punct	,	197	26	SameLine	197	26
+token	Number	0000000000000000	Integer	197	28	SameLine	197	28
+token	Punct	,	197	29	SameLine	197	29
+token	Number	4024000000000000	Integer	197	31	SameLine	197	31
+token	Punct	,	197	33	SameLine	197	33
+token	Number	0000000000000000	Integer	197	35	SameLine	197	35
+token	Punct	,	197	36	SameLine	197	36
+token	Number	402c000000000000	Integer	197	38	SameLine	197	38
+token	Punct	,	197	40	SameLine	197	40
+token	Number	4010000000000000	Integer	197	42	SameLine	197	42
+token	Punct	,	197	43	SameLine	197	43
+token	Number	402c000000000000	Integer	197	45	SameLine	197	45
+token	Punct	,	197	47	SameLine	197	47
+token	Number	4022000000000000	Integer	197	49	SameLine	197	49
+token	Punct	,	197	50	SameLine	197	50
+token	Number	4029000000000000	Decimal	197	52	SameLine	197	52
+token	Punct	,	197	56	SameLine	197	56
+token	Number	4025000000000000	Decimal	197	58	SameLine	197	58
+token	Punct	,	197	62	SameLine	197	62
+token	Number	402c000000000000	Integer	197	64	SameLine	197	64
+token	Punct	,	197	66	SameLine	197	66
+token	Number	4028000000000000	Integer	197	68	SameLine	197	68
+token	Punct	,	197	70	SameLine	197	70
+token	Number	402c000000000000	Integer	197	72	SameLine	197	72
+token	Punct	,	197	74	SameLine	197	74
+token	Number	4034000000000000	Integer	197	76	SameLine	197	76
+token	Punct	,	197	78	SameLine	197	78
+token	Number	4024000000000000	Integer	197	80	SameLine	197	80
+token	Punct	,	197	82	SameLine	197	82
+token	Number	4034000000000000	Integer	197	84	SameLine	197	84
+token	Punct	,	197	86	SameLine	197	86
+token	Number	4024000000000000	Integer	197	88	SameLine	197	88
+token	Punct	,	197	90	SameLine	197	90
+token	Number	402b000000000000	Decimal	197	92	SameLine	197	92
+token	Punct	,	197	96	SameLine	197	96
+token	Number	4021000000000000	Decimal	197	98	SameLine	197	98
+token	Punct	,	197	101	SameLine	197	101
+token	Number	4028000000000000	Integer	197	103	SameLine	197	103
+token	Punct	,	197	105	SameLine	197	105
+token	Number	4010000000000000	Integer	197	107	SameLine	197	107
+token	Punct	,	197	108	SameLine	197	108
+token	Number	4028000000000000	Integer	197	110	SameLine	197	110
+token	Punct	,	197	112	SameLine	197	112
+token	Number	4010000000000000	Integer	197	114	SameLine	197	114
+token	Punct	,	197	115	SameLine	197	115
+token	Number	4034000000000000	Integer	197	117	SameLine	197	117
+token	Punct	,	197	119	SameLine	197	119
+token	Number	0000000000000000	Integer	197	121	SameLine	197	121
+token	Punct	,	197	122	SameLine	197	122
+token	Number	4034000000000000	Integer	197	124	SameLine	197	124
+token	Punct	,	197	126	SameLine	197	126
+token	Name	H	198	3	NewLine	198	3
+token	Punct	,	198	4	SameLine	198	4
+token	Number	4010000000000000	Integer	198	6	SameLine	198	6
+token	Punct	,	198	7	SameLine	198	7
+token	Number	4010000000000000	Integer	198	9	SameLine	198	9
+token	Punct	,	198	10	SameLine	198	10
+token	Number	4021000000000000	Decimal	198	12	SameLine	198	12
+token	Punct	,	198	15	SameLine	198	15
+token	Number	4010000000000000	Integer	198	17	SameLine	198	17
+token	Punct	,	198	18	SameLine	198	18
+token	Number	4024000000000000	Integer	198	20	SameLine	198	20
+token	Punct	,	198	22	SameLine	198	22
+token	Number	4016000000000000	Decimal	198	24	SameLine	198	24
+token	Punct	,	198	27	SameLine	198	27
+token	Number	4024000000000000	Integer	198	29	SameLine	198	29
+token	Punct	,	198	31	SameLine	198	31
+token	Number	4020000000000000	Integer	198	33	SameLine	198	33
+token	Punct	,	198	34	SameLine	198	34
+token	Number	4010000000000000	Integer	198	36	SameLine	198	36
+token	Punct	,	198	37	SameLine	198	37
+token	Number	4020000000000000	Integer	198	39	SameLine	198	39
+token	Punct	]	198	40	SameLine	198	40
+token	Punct	)	198	41	SameLine	198	41
+token	Punct	;	198	42	SameLine	198	42
+token	Name	font_glyph	199	2	NewLine	199	2
+token	Punct	(	199	12	SameLine	199	12
+token	Number	4054c00000000000	Integer	199	13	SameLine	199	13
+token	Punct	,	199	15	SameLine	199	15
+token	Punct	[	199	17	SameLine	199	17
+token	Number	402c000000000000	Integer	199	18	SameLine	199	18
+token	Punct	,	199	20	SameLine	199	20
+token	Name	O	199	22	SameLine	199	22
+token	Punct	,	199	23	SameLine	199	23
+token	Number	4014000000000000	Integer	199	25	SameLine	199	25
+token	Punct	,	199	26	SameLine	199	26
+token	Number	0000000000000000	Integer	199	28	SameLine	199	28
+token	Punct	,	199	29	SameLine	199	29
+token	Number	402c000000000000	Integer	199	31	SameLine	199	31
+token	Punct	,	199	33	SameLine	199	33
+token	Number	0000000000000000	Integer	199	35	SameLine	199	35
+token	Punct	,	199	36	SameLine	199	36
+token	Number	402c000000000000	Integer	199	38	SameLine	199	38
+token	Punct	,	199	40	SameLine	199	40
+token	Number	4010000000000000	Integer	199	42	SameLine	199	42
+token	Punct	,	199	43	SameLine	199	43
+token	Number	4016000000000000	Decimal	199	45	SameLine	199	45
+token	Punct	,	199	48	SameLine	199	48
+token	Number	4010000000000000	Integer	199	50	SameLine	199	50
+token	Punct	,	199	51	SameLine	199	51
+token	Number	4010000000000000	Integer	199	53	SameLine	199	53
+token	Punct	,	199	54	SameLine	199	54
+token	Number	4016000000000000	Decimal	199	56	SameLine	199	56
+token	Punct	,	199	59	SameLine	199	59
+token	Number	4010000000000000	Integer	199	61	SameLine	199	61
+token	Punct	,	199	62	SameLine	199	62
+token	Number	401a000000000000	Decimal	199	64	SameLine	199	64
+token	Punct	,	199	67	SameLine	199	67
+token	Number	4016000000000000	Decimal	199	69	SameLine	199	69
+token	Punct	,	199	72	SameLine	199	72
+token	Number	4020000000000000	Integer	199	74	SameLine	199	74
+token	Punct	,	199	75	SameLine	199	75
+token	Number	4022000000000000	Integer	199	77	SameLine	199	77
+token	Punct	,	199	78	SameLine	199	78
+token	Number	4020000000000000	Integer	199	80	SameLine	199	80
+token	Punct	,	199	81	SameLine	199	81
+token	Number	402c000000000000	Integer	199	83	SameLine	199	83
+token	Punct	,	199	85	SameLine	199	85
+token	Number	402a000000000000	Integer	199	87	SameLine	199	87
+token	Punct	,	199	89	SameLine	199	89
+token	Number	402c000000000000	Integer	199	91	SameLine	199	91
+token	Punct	,	199	93	SameLine	199	93
+token	Number	402e000000000000	Integer	199	95	SameLine	199	95
+token	Punct	,	199	97	SameLine	199	97
+token	Number	4022000000000000	Integer	199	99	SameLine	199	99
+token	Punct	,	199	100	SameLine	199	100
+token	Number	4034000000000000	Integer	199	102	SameLine	199	102
+token	Punct	,	199	104	SameLine	199	104
+token	Number	0000000000000000	Integer	199	106	SameLine	199	106
+token	Punct	,	199	107	SameLine	199	107
+token	Number	4034000000000000	Integer	199	109	SameLine	199	109
+token	Punct	,	199	111	SameLine	199	111
+token	Number	0000000000000000	Integer	200	3	NewLine	200	3
+token	Punct	,	200	4	SameLine	200	4
+token	Number	4030000000000000	Integer	200	6	SameLine	200	6
+token	Punct	,	200	8	SameLine	200	8
+token	Number	4021000000000000	Decimal	200	10	SameLine	200	10
+token	Punct	,	200	13	SameLine	200	13
+token	Number	4030000000000000	Integer	200	15	SameLine	200	15
+token	Punct	,	200	17	SameLine	200	17
+token	Number	4024000000000000	Integer	200	19	SameLine	200	19
+token	Punct	,	200	21	SameLine	200	21
+token	Number	402d000000000000	Decimal	200	23	SameLine	200	23
+token	Punct	,	200	27	SameLine	200	27
+token	Number	4024000000000000	Integer	200	29	SameLine	200	29
+token	Punct	,	200	31	SameLine	200	31
+token	Number	402b000000000000	Decimal	200	33	SameLine	200	33
+token	Punct	,	200	37	SameLine	200	37
+token	Number	4021000000000000	Decimal	200	39	SameLine	200	39
+token	Punct	,	200	42	SameLine	200	42
+token	Number	4028000000000000	Integer	200	44	SameLine	200	44
+token	Punct	,	200	46	SameLine	200	46
+token	Number	4014000000000000	Integer	200	48	SameLine	200	48
+token	Punct	,	200	49	SameLine	200	49
+token	Number	4028000000000000	Integer	200	51	SameLine	200	51
+token	Punct	,	200	53	SameLine	200	53
+token	Number	0000000000000000	Integer	200	55	SameLine	200	55
+token	Punct	,	200	56	SameLine	200	56
+token	Number	401c000000000000	Integer	200	58	SameLine	200	58
+token	Punct	,	200	59	SameLine	200	59
+token	Number	0000000000000000	Integer	200	61	SameLine	200	61
+token	Punct	,	200	62	SameLine	200	62
+token	Number	4014000000000000	Integer	200	64	SameLine	200	64
+token	Punct	]	200	65	SameLine	200	65
+token	Punct	)	200	66	SameLine	200	66
+token	Punct	;	200	67	SameLine	200	67
+token	Name	font_glyph	201	2	NewLine	201	2
+token	Punct	(	201	12	SameLine	201	12
+token	Number	4055000000000000	Integer	201	13	SameLine	201	13
+token	Punct	,	201	15	SameLine	201	15
+token	Punct	[	201	17	SameLine	201	17
+token	Number	402c000000000000	Integer	201	18	SameLine	201	18
+token	Punct	,	201	20	SameLine	201	20
+token	Name	O	201	22	SameLine	201	22
+token	Punct	,	201	23	SameLine	201	23
+token	Number	0000000000000000	Integer	201	25	SameLine	201	25
+token	Punct	,	201	26	SameLine	201	26
+token	Number	0000000000000000	Integer	201	28	SameLine	201	28
+token	Punct	,	201	29	SameLine	201	29
+token	Number	402c000000000000	Integer	201	31	SameLine	201	31
+token	Punct	,	201	33	SameLine	201	33
+token	Number	0000000000000000	Integer	201	35	SameLine	201	35
+token	Punct	,	201	36	SameLine	201	36
+token	Number	402c000000000000	Integer	201	38	SameLine	201	38
+token	Punct	,	201	40	SameLine	201	40
+token	Number	4010000000000000	Integer	201	42	SameLine	201	42
+token	Punct	,	201	43	SameLine	201	43
+token	Number	4022000000000000	Integer	201	45	SameLine	201	45
+token	Punct	,	201	46	SameLine	201	46
+token	Number	4010000000000000	Integer	201	48	SameLine	201	48
+token	Punct	,	201	49	SameLine	201	49
+token	Number	4022000000000000	Integer	201	51	SameLine	201	51
+token	Punct	,	201	52	SameLine	201	52
+token	Number	4034000000000000	Integer	201	54	SameLine	201	54
+token	Punct	,	201	56	SameLine	201	56
+token	Number	4014000000000000	Integer	201	58	SameLine	201	58
+token	Punct	,	201	59	SameLine	201	59
+token	Number	4034000000000000	Integer	201	61	SameLine	201	61
+token	Punct	,	201	63	SameLine	201	63
+token	Number	4014000000000000	Integer	201	65	SameLine	201	65
+token	Punct	,	201	66	SameLine	201	66
+token	Number	4010000000000000	Integer	201	68	SameLine	201	68
+token	Punct	,	201	69	SameLine	201	69
+token	Number	0000000000000000	Integer	201	71	SameLine	201	71
+token	Punct	,	201	72	SameLine	201	72
+token	Number	4010000000000000	Integer	201	74	SameLine	201	74
+token	Punct	]	201	75	SameLine	201	75
+token	Punct	)	201	76	SameLine	201	76
+token	Punct	;	201	77	SameLine	201	77
+token	Name	font_glyph	202	2	NewLine	202	2
+token	Punct	(	202	12	SameLine	202	12
+token	Number	4055400000000000	Integer	202	13	SameLine	202	13
+token	Punct	,	202	15	SameLine	202	15
+token	Punct	[	202	17	SameLine	202	17
+token	Number	402c000000000000	Integer	202	18	SameLine	202	18
+token	Punct	,	202	20	SameLine	202	20
+token	Name	O	202	22	SameLine	202	22
+token	Punct	,	202	23	SameLine	202	23
+token	Number	0000000000000000	Integer	202	25	SameLine	202	25
+token	Punct	,	202	26	SameLine	202	26
+token	Number	0000000000000000	Integer	202	28	SameLine	202	28
+token	Punct	,	202	29	SameLine	202	29
+token	Number	4010000000000000	Integer	202	31	SameLine	202	31
+token	Punct	,	202	32	SameLine	202	32
+token	Number	0000000000000000	Integer	202	34	SameLine	202	34
+token	Punct	,	202	35	SameLine	202	35
+token	Number	4010000000000000	Integer	202	37	SameLine	202	37
+token	Punct	,	202	38	SameLine	202	38
+token	Number	402d000000000000	Decimal	202	40	SameLine	202	40
+token	Punct	,	202	44	SameLine	202	44
+token	Number	4016000000000000	Decimal	202	46	SameLine	202	46
+token	Punct	,	202	49	SameLine	202	49
+token	Number	4030000000000000	Integer	202	51	SameLine	202	51
+token	Punct	,	202	53	SameLine	202	53
+token	Number	4021000000000000	Decimal	202	55	SameLine	202	55
+token	Punct	,	202	58	SameLine	202	58
+token	Number	4030000000000000	Integer	202	60	SameLine	202	60
+token	Punct	,	202	62	SameLine	202	62
+token	Number	4024000000000000	Integer	202	64	SameLine	202	64
+token	Punct	,	202	66	SameLine	202	66
+token	Number	402d000000000000	Decimal	202	68	SameLine	202	68
+token	Punct	,	202	72	SameLine	202	72
+token	Number	4024000000000000	Integer	202	74	SameLine	202	74
+token	Punct	,	202	76	SameLine	202	76
+token	Number	0000000000000000	Integer	202	78	SameLine	202	78
+token	Punct	,	202	79	SameLine	202	79
+token	Number	402c000000000000	Integer	202	81	SameLine	202	81
+token	Punct	,	202	83	SameLine	202	83
+token	Number	0000000000000000	Integer	202	85	SameLine	202	85
+token	Punct	,	202	86	SameLine	202	86
+token	Number	402c000000000000	Integer	202	88	SameLine	202	88
+token	Punct	,	202	90	SameLine	202	90
+token	Number	402c000000000000	Integer	202	92	SameLine	202	92
+token	Punct	,	202	94	SameLine	202	94
+token	Number	4020000000000000	Integer	202	96	SameLine	202	96
+token	Punct	,	202	97	SameLine	202	97
+token	Number	4034000000000000	Integer	202	99	SameLine	202	99
+token	Punct	,	202	101	SameLine	202	101
+token	Number	4018000000000000	Integer	202	103	SameLine	202	103
+token	Punct	,	202	104	SameLine	202	104
+token	Number	4034000000000000	Integer	202	106	SameLine	202	106
+token	Punct	,	202	108	SameLine	202	108
+token	Number	0000000000000000	Integer	202	110	SameLine	202	110
+token	Punct	,	202	111	SameLine	202	111
+token	Number	402c000000000000	Integer	202	113	SameLine	202	113
+token	Punct	]	202	115	SameLine	202	115
+token	Punct	)	202	116	SameLine	202	116
+token	Punct	;	202	117	SameLine	202	117
+token	Name	font_glyph	203	2	NewLine	203	2
+token	Punct	(	203	12	SameLine	203	12
+token	Number	4055800000000000	Integer	203	13	SameLine	203	13
+token	Punct	,	203	15	SameLine	203	15
+token	Punct	[	203	17	SameLine	203	17
+token	Number	402c000000000000	Integer	203	18	SameLine	203	18
+token	Punct	,	203	20	SameLine	203	20
+token	Name	O	203	22	SameLine	203	22
+token	Punct	,	203	23	SameLine	203	23
+token	Number	0000000000000000	Integer	203	25	SameLine	203	25
+token	Punct	,	203	26	SameLine	203	26
+token	Number	0000000000000000	Integer	203	28	SameLine	203	28
+token	Punct	,	203	29	SameLine	203	29
+token	Number	4010000000000000	Integer	203	31	SameLine	203	31
+token	Punct	,	203	32	SameLine	203	32
+token	Number	0000000000000000	Integer	203	34	SameLine	203	34
+token	Punct	,	203	35	SameLine	203	35
+token	Number	401c000000000000	Integer	203	37	SameLine	203	37
+token	Punct	,	203	38	SameLine	203	38
+token	Number	402a000000000000	Integer	203	40	SameLine	203	40
+token	Punct	,	203	42	SameLine	203	42
+token	Number	4024000000000000	Integer	203	44	SameLine	203	44
+token	Punct	,	203	46	SameLine	203	46
+token	Number	0000000000000000	Integer	203	48	SameLine	203	48
+token	Punct	,	203	49	SameLine	203	49
+token	Number	402c000000000000	Integer	203	51	SameLine	203	51
+token	Punct	,	203	53	SameLine	203	53
+token	Number	0000000000000000	Integer	203	55	SameLine	203	55
+token	Punct	,	203	56	SameLine	203	56
+token	Number	4022666666666666	Decimal	203	58	SameLine	203	58
+token	Punct	,	203	61	SameLine	203	61
+token	Number	4034000000000000	Integer	203	63	SameLine	203	63
+token	Punct	,	203	65	SameLine	203	65
+token	Number	4013333333333333	Decimal	203	67	SameLine	203	67
+token	Punct	,	203	70	SameLine	203	70
+token	Number	4034000000000000	Integer	203	72	SameLine	203	72
+token	Punct	]	203	74	SameLine	203	74
+token	Punct	)	203	75	SameLine	203	75
+token	Punct	;	203	76	SameLine	203	76
+token	Name	font_glyph	204	2	NewLine	204	2
+token	Punct	(	204	12	SameLine	204	12
+token	Number	4055c00000000000	Integer	204	13	SameLine	204	13
+token	Punct	,	204	15	SameLine	204	15
+token	Punct	[	204	17	SameLine	204	17
+token	Number	4034000000000000	Integer	204	18	SameLine	204	18
+token	Punct	,	204	20	SameLine	204	20
+token	Name	O	204	22	SameLine	204	22
+token	Punct	,	204	23	SameLine	204	23
+token	Number	0000000000000000	Integer	204	25	SameLine	204	25
+token	Punct	,	204	26	SameLine	204	26
+token	Number	0000000000000000	Integer	204	28	SameLine	204	28
+token	Punct	,	204	29	SameLine	204	29
+token	Number	400e666666666666	Decimal	204	31	SameLine	204	31
+token	Punct	,	204	34	SameLine	204	34
+token	Number	0000000000000000	Integer	204	36	SameLine	204	36
+token	Punct	,	204	37	SameLine	204	37
+token	Number	4016666666666666	Decimal	204	39	SameLine	204	39
+token	Punct	,	204	42	SameLine	204	42
+token	Number	4028000000000000	Integer	204	44	SameLine	204	44
+token	Punct	,	204	46	SameLine	204	46
+token	Number	4020666666666666	Decimal	204	48	SameLine	204	48
+token	Punct	,	204	51	SameLine	204	51
+token	Number	0000000000000000	Integer	204	53	SameLine	204	53
+token	Punct	,	204	54	SameLine	204	54
+token	Number	402799999999999a	Decimal	204	56	SameLine	204	56
+token	Punct	,	204	60	SameLine	204	60
+token	Number	0000000000000000	Integer	204	62	SameLine	204	62
+token	Punct	,	204	63	SameLine	204	63
+token	Number	402ccccccccccccd	Decimal	204	65	SameLine	204	65
+token	Punct	,	204	69	SameLine	204	69
+token	Number	4028000000000000	Integer	204	71	SameLine	204	71
+token	Punct	,	204	73	SameLine	204	73
+token	Number	4030333333333333	Decimal	204	75	SameLine	204	75
+token	Punct	,	204	79	SameLine	204	79
+token	Number	0000000000000000	Integer	204	81	SameLine	204	81
+token	Punct	,	204	82	SameLine	204	82
+token	Number	4034000000000000	Integer	204	84	SameLine	204	84
+token	Punct	,	204	86	SameLine	204	86
+token	Number	0000000000000000	Integer	204	88	SameLine	204	88
+token	Punct	,	204	89	SameLine	204	89
+token	Number	403099999999999a	Decimal	204	91	SameLine	204	91
+token	Punct	,	204	95	SameLine	204	95
+token	Number	4034000000000000	Integer	204	97	SameLine	204	97
+token	Punct	,	204	99	SameLine	204	99
+token	Number	4029333333333333	Decimal	204	101	SameLine	204	101
+token	Punct	,	204	105	SameLine	204	105
+token	Number	4034000000000000	Integer	204	107	SameLine	204	107
+token	Punct	,	204	109	SameLine	204	109
+token	Number	4024000000000000	Integer	204	111	SameLine	204	111
+token	Punct	,	204	113	SameLine	204	113
+token	Number	4022000000000000	Integer	204	115	SameLine	204	115
+token	Punct	,	204	116	SameLine	204	116
+token	Number	401d99999999999a	Decimal	204	118	SameLine	204	118
+token	Punct	,	204	121	SameLine	204	121
+token	Number	4034000000000000	Integer	204	123	SameLine	204	123
+token	Punct	,	204	125	SameLine	204	125
+token	Number	400b333333333333	Decimal	204	127	SameLine	204	127
+token	Punct	,	204	130	SameLine	204	130
+token	Number	4034000000000000	Integer	204	132	SameLine	204	132
+token	Punct	]	204	134	SameLine	204	134
+token	Punct	)	204	135	SameLine	204	135
+token	Punct	;	204	136	SameLine	204	136
+token	Name	font_glyph	205	2	NewLine	205	2
+token	Punct	(	205	12	SameLine	205	12
+token	Number	4056000000000000	Integer	205	13	SameLine	205	13
+token	Punct	,	205	15	SameLine	205	15
+token	Punct	[	205	17	SameLine	205	17
+token	Number	402c000000000000	Integer	205	18	SameLine	205	18
+token	Punct	,	205	20	SameLine	205	20
+token	Name	O	205	22	SameLine	205	22
+token	Punct	,	205	23	SameLine	205	23
+token	Number	0000000000000000	Integer	205	25	SameLine	205	25
+token	Punct	,	205	26	SameLine	205	26
+token	Number	0000000000000000	Integer	205	28	SameLine	205	28
+token	Punct	,	205	29	SameLine	205	29
+token	Number	401199999999999a	Decimal	205	31	SameLine	205	31
+token	Punct	,	205	34	SameLine	205	34
+token	Number	0000000000000000	Integer	205	36	SameLine	205	36
+token	Punct	,	205	37	SameLine	205	37
+token	Number	401c000000000000	Integer	205	39	SameLine	205	39
+token	Punct	,	205	40	SameLine	205	40
+token	Number	4016666666666666	Decimal	205	42	SameLine	205	42
+token	Punct	,	205	45	SameLine	205	45
+token	Number	4023333333333333	Decimal	205	47	SameLine	205	47
+token	Punct	,	205	50	SameLine	205	50
+token	Number	0000000000000000	Integer	205	52	SameLine	205	52
+token	Punct	,	205	53	SameLine	205	53
+token	Number	402c000000000000	Integer	205	55	SameLine	205	55
+token	Punct	,	205	57	SameLine	205	57
+token	Number	0000000000000000	Integer	205	59	SameLine	205	59
+token	Punct	,	205	60	SameLine	205	60
+token	Number	402299999999999a	Decimal	205	62	SameLine	205	62
+token	Punct	,	205	65	SameLine	205	65
+token	Number	4024000000000000	Integer	205	67	SameLine	205	67
+token	Punct	,	205	69	SameLine	205	69
+token	Number	402c000000000000	Integer	205	71	SameLine	205	71
+token	Punct	,	205	73	SameLine	205	73
+token	Number	4034000000000000	Integer	205	75	SameLine	205	75
+token	Punct	,	205	77	SameLine	205	77
+token	Number	4023333333333333	Decimal	205	79	SameLine	205	79
+token	Punct	,	205	82	SameLine	205	82
+token	Number	4034000000000000	Integer	205	84	SameLine	205	84
+token	Punct	,	205	86	SameLine	205	86
+token	Number	401c000000000000	Integer	205	88	SameLine	205	88
+token	Punct	,	205	89	SameLine	205	89
+token	Number	402ccccccccccccd	Decimal	205	91	SameLine	205	91
+token	Punct	,	205	95	SameLine	205	95
+token	Number	401199999999999a	Decimal	205	97	SameLine	205	97
+token	Punct	,	205	100	SameLine	205	100
+token	Number	4034000000000000	Integer	205	102	SameLine	205	102
+token	Punct	,	205	104	SameLine	205	104
+token	Number	0000000000000000	Integer	205	106	SameLine	205	106
+token	Punct	,	205	107	SameLine	205	107
+token	Number	4034000000000000	Integer	205	109	SameLine	205	109
+token	Punct	,	205	111	SameLine	205	111
+token	Number	4012cccccccccccd	Decimal	205	113	SameLine	205	113
+token	Punct	,	205	116	SameLine	205	116
+token	Number	4024000000000000	Integer	205	118	SameLine	205	118
+token	Punct	]	205	120	SameLine	205	120
+token	Punct	)	205	121	SameLine	205	121
+token	Punct	;	205	122	SameLine	205	122
+token	Name	font_glyph	206	2	NewLine	206	2
+token	Punct	(	206	12	SameLine	206	12
+token	Number	4056400000000000	Integer	206	13	SameLine	206	13
+token	Punct	,	206	15	SameLine	206	15
+token	Punct	[	206	17	SameLine	206	17
+token	Number	402c000000000000	Integer	206	18	SameLine	206	18
+token	Punct	,	206	20	SameLine	206	20
+token	Name	O	206	22	SameLine	206	22
+token	Punct	,	206	23	SameLine	206	23
+token	Number	0000000000000000	Integer	206	25	SameLine	206	25
+token	Punct	,	206	26	SameLine	206	26
+token	Number	0000000000000000	Integer	206	28	SameLine	206	28
+token	Punct	,	206	29	SameLine	206	29
+token	Number	401199999999999a	Decimal	206	31	SameLine	206	31
+token	Punct	,	206	34	SameLine	206	34
+token	Number	0000000000000000	Integer	206	36	SameLine	206	36
+token	Punct	,	206	37	SameLine	206	37
+token	Number	401c000000000000	Integer	206	39	SameLine	206	39
+token	Punct	,	206	40	SameLine	206	40
+token	Number	4018000000000000	Integer	206	42	SameLine	206	42
+token	Punct	,	206	43	SameLine	206	43
+token	Number	4023333333333333	Decimal	206	45	SameLine	206	45
+token	Punct	,	206	48	SameLine	206	48
+token	Number	0000000000000000	Integer	206	50	SameLine	206	50
+token	Punct	,	206	51	SameLine	206	51
+token	Number	402c000000000000	Integer	206	53	SameLine	206	53
+token	Punct	,	206	55	SameLine	206	55
+token	Number	0000000000000000	Integer	206	57	SameLine	206	57
+token	Punct	,	206	58	SameLine	206	58
+token	Number	4022000000000000	Integer	206	60	SameLine	206	60
+token	Punct	,	206	61	SameLine	206	61
+token	Number	4026000000000000	Integer	206	63	SameLine	206	63
+token	Punct	,	206	65	SameLine	206	65
+token	Number	4022000000000000	Integer	206	67	SameLine	206	67
+token	Punct	,	206	68	SameLine	206	68
+token	Number	4034000000000000	Integer	206	70	SameLine	206	70
+token	Punct	,	206	72	SameLine	206	72
+token	Number	4014000000000000	Integer	206	74	SameLine	206	74
+token	Punct	,	206	75	SameLine	206	75
+token	Number	4034000000000000	Integer	206	77	SameLine	206	77
+token	Punct	,	206	79	SameLine	206	79
+token	Number	4014000000000000	Integer	206	81	SameLine	206	81
+token	Punct	,	206	82	SameLine	206	82
+token	Number	4026000000000000	Integer	206	84	SameLine	206	84
+token	Punct	]	206	86	SameLine	206	86
+token	Punct	)	206	87	SameLine	206	87
+token	Punct	;	206	88	SameLine	206	88
+token	Name	font_glyph	207	2	NewLine	207	2
+token	Punct	(	207	12	SameLine	207	12
+token	Number	4056800000000000	Integer	207	13	SameLine	207	13
+token	Punct	,	207	15	SameLine	207	15
+token	Punct	[	207	17	SameLine	207	17
+token	Number	402a000000000000	Integer	207	18	SameLine	207	18
+token	Punct	,	207	20	SameLine	207	20
+token	Name	O	207	22	SameLine	207	22
+token	Punct	,	207	23	SameLine	207	23
+token	Number	0000000000000000	Integer	207	25	SameLine	207	25
+token	Punct	,	207	26	SameLine	207	26
+token	Number	0000000000000000	Integer	207	28	SameLine	207	28
+token	Punct	,	207	29	SameLine	207	29
+token	Number	402a000000000000	Integer	207	31	SameLine	207	31
+token	Punct	,	207	33	SameLine	207	33
+token	Number	0000000000000000	Integer	207	35	SameLine	207	35
+token	Punct	,	207	36	SameLine	207	36
+token	Number	402a000000000000	Integer	207	38	SameLine	207	38
+token	Punct	,	207	40	SameLine	207	40
+token	Number	4010000000000000	Integer	207	42	SameLine	207	42
+token	Punct	,	207	43	SameLine	207	43
+token	Number	4014000000000000	Integer	207	45	SameLine	207	45
+token	Punct	,	207	46	SameLine	207	46
+token	Number	4030000000000000	Integer	207	48	SameLine	207	48
+token	Punct	,	207	50	SameLine	207	50
+token	Number	402a000000000000	Integer	207	52	SameLine	207	52
+token	Punct	,	207	54	SameLine	207	54
+token	Number	4030000000000000	Integer	207	56	SameLine	207	56
+token	Punct	,	207	58	SameLine	207	58
+token	Number	402a000000000000	Integer	207	60	SameLine	207	60
+token	Punct	,	207	62	SameLine	207	62
+token	Number	4034000000000000	Integer	207	64	SameLine	207	64
+token	Punct	,	207	66	SameLine	207	66
+token	Number	0000000000000000	Integer	207	68	SameLine	207	68
+token	Punct	,	207	69	SameLine	207	69
+token	Number	4034000000000000	Integer	207	71	SameLine	207	71
+token	Punct	,	207	73	SameLine	207	73
+token	Number	0000000000000000	Integer	207	75	SameLine	207	75
+token	Punct	,	207	76	SameLine	207	76
+token	Number	4030000000000000	Integer	207	78	SameLine	207	78
+token	Punct	,	207	80	SameLine	207	80
+token	Number	4020000000000000	Integer	207	82	SameLine	207	82
+token	Punct	,	207	83	SameLine	207	83
+token	Number	4010000000000000	Integer	207	85	SameLine	207	85
+token	Punct	,	207	86	SameLine	207	86
+token	Number	0000000000000000	Integer	207	88	SameLine	207	88
+token	Punct	,	207	89	SameLine	207	89
+token	Number	4010000000000000	Integer	207	91	SameLine	207	91
+token	Punct	]	207	92	SameLine	207	92
+token	Punct	)	207	93	SameLine	207	93
+token	Punct	;	207	94	SameLine	207	94
+token	Name	font_glyph	209	2	NewLine	209	2
+token	Punct	(	209	12	SameLine	209	12
+token	Number	4048000000000000	Integer	209	13	SameLine	209	13
+token	Punct	,	209	15	SameLine	209	15
+token	Punct	[	209	17	SameLine	209	17
+token	Number	402a000000000000	Integer	209	18	SameLine	209	18
+token	Punct	,	209	20	SameLine	209	20
+token	Name	O	209	22	SameLine	209	22
+token	Punct	,	209	23	SameLine	209	23
+token	Number	4012000000000000	Decimal	209	25	SameLine	209	25
+token	Punct	,	209	28	SameLine	209	28
+token	Number	0000000000000000	Integer	209	30	SameLine	209	30
+token	Punct	,	209	31	SameLine	209	31
+token	Number	4021000000000000	Decimal	209	33	SameLine	209	33
+token	Punct	,	209	36	SameLine	209	36
+token	Number	0000000000000000	Integer	209	38	SameLine	209	38
+token	Punct	,	209	39	SameLine	209	39
+token	Number	402a000000000000	Integer	209	41	SameLine	209	41
+token	Punct	,	209	43	SameLine	209	43
+token	Number	4012000000000000	Decimal	209	45	SameLine	209	45
+token	Punct	,	209	48	SameLine	209	48
+token	Number	402a000000000000	Integer	209	50	SameLine	209	50
+token	Punct	,	209	52	SameLine	209	52
+token	Number	402f000000000000	Decimal	209	54	SameLine	209	54
+token	Punct	,	209	58	SameLine	209	58
+token	Number	4021000000000000	Decimal	209	60	SameLine	209	60
+token	Punct	,	209	63	SameLine	209	63
+token	Number	4034000000000000	Integer	209	65	SameLine	209	65
+token	Punct	,	209	67	SameLine	209	67
+token	Number	4012000000000000	Decimal	209	69	SameLine	209	69
+token	Punct	,	209	72	SameLine	209	72
+token	Number	4034000000000000	Integer	209	74	SameLine	209	74
+token	Punct	,	209	76	SameLine	209	76
+token	Number	0000000000000000	Integer	209	78	SameLine	209	78
+token	Punct	,	209	79	SameLine	209	79
+token	Number	402f000000000000	Decimal	209	81	SameLine	209	81
+token	Punct	,	209	85	SameLine	209	85
+token	Number	0000000000000000	Integer	209	87	SameLine	209	87
+token	Punct	,	209	88	SameLine	209	88
+token	Number	4012000000000000	Decimal	209	90	SameLine	209	90
+token	Punct	,	209	93	SameLine	209	93
+token	Name	H	210	3	NewLine	210	3
+token	Punct	,	210	4	SameLine	210	4
+token	Number	4018cccccccccccd	Decimal	210	6	SameLine	210	6
+token	Punct	,	210	9	SameLine	210	9
+token	Number	4010000000000000	Integer	210	11	SameLine	210	11
+token	Punct	,	210	12	SameLine	210	12
+token	Number	401b333333333333	Decimal	210	14	SameLine	210	14
+token	Punct	,	210	17	SameLine	210	17
+token	Number	4010000000000000	Integer	210	19	SameLine	210	19
+token	Punct	,	210	20	SameLine	210	20
+token	Number	4022000000000000	Integer	210	22	SameLine	210	22
+token	Punct	,	210	23	SameLine	210	23
+token	Number	4018cccccccccccd	Decimal	210	25	SameLine	210	25
+token	Punct	,	210	28	SameLine	210	28
+token	Number	4022000000000000	Integer	210	30	SameLine	210	30
+token	Punct	,	210	31	SameLine	210	31
+token	Number	402b99999999999a	Decimal	210	33	SameLine	210	33
+token	Punct	,	210	37	SameLine	210	37
+token	Number	401b333333333333	Decimal	210	39	SameLine	210	39
+token	Punct	,	210	42	SameLine	210	42
+token	Number	4030000000000000	Integer	210	44	SameLine	210	44
+token	Punct	,	210	46	SameLine	210	46
+token	Number	4018cccccccccccd	Decimal	210	48	SameLine	210	48
+token	Punct	,	210	51	SameLine	210	51
+token	Number	4030000000000000	Integer	210	53	SameLine	210	53
+token	Punct	,	210	55	SameLine	210	55
+token	Number	4010000000000000	Integer	210	57	SameLine	210	57
+token	Punct	,	210	58	SameLine	210	58
+token	Number	402b99999999999a	Decimal	210	60	SameLine	210	60
+token	Punct	,	210	64	SameLine	210	64
+token	Number	4010000000000000	Integer	210	66	SameLine	210	66
+token	Punct	,	210	67	SameLine	210	67
+token	Number	4018cccccccccccd	Decimal	210	69	SameLine	210	69
+token	Punct	]	210	72	SameLine	210	72
+token	Punct	)	210	73	SameLine	210	73
+token	Punct	;	210	74	SameLine	210	74
+token	Name	font_glyph	211	2	NewLine	211	2
+token	Punct	(	211	12	SameLine	211	12
+token	Number	4048800000000000	Integer	211	13	SameLine	211	13
+token	Punct	,	211	15	SameLine	211	15
+token	Punct	[	211	17	SameLine	211	17
+token	Number	402a000000000000	Integer	211	18	SameLine	211	18
+token	Punct	,	211	20	SameLine	211	20
+token	Name	O	211	22	SameLine	211	22
+token	Punct	,	211	23	SameLine	211	23
+token	Number	4004000000000000	Decimal	211	25	SameLine	211	25
+token	Punct	,	211	28	SameLine	211	28
+token	Number	400c000000000000	Decimal	211	30	SameLine	211	30
+token	Punct	,	211	33	SameLine	211	33
+token	Number	401a000000000000	Decimal	211	35	SameLine	211	35
+token	Punct	,	211	38	SameLine	211	38
+token	Number	0000000000000000	Integer	211	40	SameLine	211	40
+token	Punct	,	211	41	SameLine	211	41
+token	Number	4024000000000000	Integer	211	43	SameLine	211	43
+token	Punct	,	211	45	SameLine	211	45
+token	Number	0000000000000000	Integer	211	47	SameLine	211	47
+token	Punct	,	211	48	SameLine	211	48
+token	Number	4024000000000000	Integer	211	50	SameLine	211	50
+token	Punct	,	211	52	SameLine	211	52
+token	Number	4034000000000000	Integer	211	54	SameLine	211	54
+token	Punct	,	211	56	SameLine	211	56
+token	Number	4018000000000000	Integer	211	58	SameLine	211	58
+token	Punct	,	211	59	SameLine	211	59
+token	Number	4034000000000000	Integer	211	61	SameLine	211	61
+token	Punct	,	211	63	SameLine	211	63
+token	Number	4018000000000000	Integer	211	65	SameLine	211	65
+token	Punct	,	211	66	SameLine	211	66
+token	Number	4016000000000000	Decimal	211	68	SameLine	211	68
+token	Punct	,	211	71	SameLine	211	71
+token	Number	4004000000000000	Decimal	211	73	SameLine	211	73
+token	Punct	,	211	76	SameLine	211	76
+token	Number	401e000000000000	Decimal	211	78	SameLine	211	78
+token	Punct	]	211	81	SameLine	211	81
+token	Punct	)	211	82	SameLine	211	82
+token	Punct	;	211	83	SameLine	211	83
+token	Name	font_glyph	212	2	NewLine	212	2
+token	Punct	(	212	12	SameLine	212	12
+token	Number	4049000000000000	Integer	212	13	SameLine	212	13
+token	Punct	,	212	15	SameLine	212	15
+token	Punct	[	212	17	SameLine	212	17
+token	Number	402a000000000000	Integer	212	18	SameLine	212	18
+token	Punct	,	212	20	SameLine	212	20
+token	Name	O	212	22	SameLine	212	22
+token	Punct	,	212	23	SameLine	212	23
+token	Number	0000000000000000	Integer	212	25	SameLine	212	25
+token	Punct	,	212	26	SameLine	212	26
+token	Number	0000000000000000	Integer	212	28	SameLine	212	28
+token	Punct	,	212	29	SameLine	212	29
+token	Number	4021000000000000	Decimal	212	31	SameLine	212	31
+token	Punct	,	212	34	SameLine	212	34
+token	Number	0000000000000000	Integer	212	36	SameLine	212	36
+token	Punct	,	212	37	SameLine	212	37
+token	Number	402a000000000000	Integer	212	39	SameLine	212	39
+token	Punct	,	212	41	SameLine	212	41
+token	Number	4012000000000000	Decimal	212	43	SameLine	212	43
+token	Punct	,	212	46	SameLine	212	46
+token	Number	402a000000000000	Integer	212	48	SameLine	212	48
+token	Punct	,	212	50	SameLine	212	50
+token	Number	4022000000000000	Integer	212	52	SameLine	212	52
+token	Punct	,	212	53	SameLine	212	53
+token	Number	4024000000000000	Integer	212	55	SameLine	212	55
+token	Punct	,	212	57	SameLine	212	57
+token	Number	4028000000000000	Integer	212	59	SameLine	212	59
+token	Punct	,	212	61	SameLine	212	61
+token	Number	4010000000000000	Integer	212	63	SameLine	212	63
+token	Punct	,	212	64	SameLine	212	64
+token	Number	4028000000000000	Integer	212	66	SameLine	212	66
+token	Punct	,	212	68	SameLine	212	68
+token	Number	4010000000000000	Integer	212	70	SameLine	212	70
+token	Punct	,	212	71	SameLine	212	71
+token	Number	4030000000000000	Integer	212	73	SameLine	212	73
+token	Punct	,	212	75	SameLine	212	75
+token	Number	402a000000000000	Integer	212	77	SameLine	212	77
+token	Punct	,	212	79	SameLine	212	79
+token	Number	4030000000000000	Integer	212	81	SameLine	212	81
+token	Punct	,	212	83	SameLine	212	83
+token	Number	402a000000000000	Integer	212	85	SameLine	212	85
+token	Punct	,	212	87	SameLine	212	87
+token	Number	4034000000000000	Integer	212	89	SameLine	212	89
+token	Punct	,	212	91	SameLine	212	91
+token	Number	0000000000000000	Integer	212	93	SameLine	212	93
+token	Punct	,	212	94	SameLine	212	94
+token	Number	4034000000000000	Integer	212	96	SameLine	212	96
+token	Punct	,	212	98	SameLine	212	98
+token	Number	0000000000000000	Integer	212	100	SameLine	212	100
+token	Punct	,	212	101	SameLine	212	101
+token	Number	4026000000000000	Integer	212	103	SameLine	212	103
+token	Punct	,	212	105	SameLine	212	105
+token	Number	4008000000000000	Integer	212	107	SameLine	212	107
+token	Punct	,	212	108	SameLine	212	108
+token	Number	4020000000000000	Integer	212	110	SameLine	212	110
+token	Punct	,	212	111	SameLine	212	111
+token	Number	4022000000000000	Integer	212	113	SameLine	212	113
+token	Punct	,	212	114	SameLine	212	114
+token	Number	4020000000000000	Integer	212	116	SameLine	212	116
+token	Punct	,	212	117	SameLine	212	117
+token	Number	4022000000000000	Integer	213	3	NewLine	213	3
+token	Punct	,	213	4	SameLine	213	4
+token	Number	4016000000000000	Decimal	213	6	SameLine	213	6
+token	Punct	,	213	9	SameLine	213	9
+token	Number	401e000000000000	Decimal	213	11	SameLine	213	11
+token	Punct	,	213	14	SameLine	213	14
+token	Number	4010000000000000	Integer	213	16	SameLine	213	16
+token	Punct	,	213	17	SameLine	213	17
+token	Number	0000000000000000	Integer	213	19	SameLine	213	19
+token	Punct	,	213	20	SameLine	213	20
+token	Number	4010000000000000	Integer	213	22	SameLine	213	22
+token	Punct	]	213	23	SameLine	213	23
+token	Punct	)	213	24	SameLine	213	24
+token	Punct	;	213	25	SameLine	213	25
+token	Name	font_glyph	214	2	NewLine	214	2
+token	Punct	(	214	12	SameLine	214	12
+token	Number	4049800000000000	Integer	214	13	SameLine	214	13
+token	Punct	,	214	15	SameLine	214	15
+token	Punct	[	214	17	SameLine	214	17
+token	Number	402a000000000000	Integer	214	18	SameLine	214	18
+token	Punct	,	214	20	SameLine	214	20
+token	Name	O	214	22	SameLine	214	22
+token	Punct	,	214	23	SameLine	214	23
+token	Number	0000000000000000	Integer	214	25	SameLine	214	25
+token	Punct	,	214	26	SameLine	214	26
+token	Number	0000000000000000	Integer	214	28	SameLine	214	28
+token	Punct	,	214	29	SameLine	214	29
+token	Number	4021000000000000	Decimal	214	31	SameLine	214	31
+token	Punct	,	214	34	SameLine	214	34
+token	Number	0000000000000000	Integer	214	36	SameLine	214	36
+token	Punct	,	214	37	SameLine	214	37
+token	Number	402a000000000000	Integer	214	39	SameLine	214	39
+token	Punct	,	214	41	SameLine	214	41
+token	Number	4012000000000000	Decimal	214	43	SameLine	214	43
+token	Punct	,	214	46	SameLine	214	46
+token	Number	402a000000000000	Integer	214	48	SameLine	214	48
+token	Punct	,	214	50	SameLine	214	50
+token	Number	4021000000000000	Decimal	214	52	SameLine	214	52
+token	Punct	,	214	55	SameLine	214	55
+token	Number	4027000000000000	Decimal	214	57	SameLine	214	57
+token	Punct	,	214	61	SameLine	214	61
+token	Number	4024000000000000	Integer	214	63	SameLine	214	63
+token	Punct	,	214	65	SameLine	214	65
+token	Number	402a000000000000	Integer	214	67	SameLine	214	67
+token	Punct	,	214	69	SameLine	214	69
+token	Number	4027000000000000	Decimal	214	71	SameLine	214	71
+token	Punct	,	214	75	SameLine	214	75
+token	Number	402a000000000000	Integer	214	77	SameLine	214	77
+token	Punct	,	214	79	SameLine	214	79
+token	Number	402f000000000000	Decimal	214	81	SameLine	214	81
+token	Punct	,	214	85	SameLine	214	85
+token	Number	4021000000000000	Decimal	214	87	SameLine	214	87
+token	Punct	,	214	90	SameLine	214	90
+token	Number	4034000000000000	Integer	214	92	SameLine	214	92
+token	Punct	,	214	94	SameLine	214	94
+token	Number	0000000000000000	Integer	214	96	SameLine	214	96
+token	Punct	,	214	97	SameLine	214	97
+token	Number	4034000000000000	Integer	214	99	SameLine	214	99
+token	Punct	,	214	101	SameLine	214	101
+token	Number	0000000000000000	Integer	214	103	SameLine	214	103
+token	Punct	,	214	104	SameLine	214	104
+token	Number	4030000000000000	Integer	214	106	SameLine	214	106
+token	Punct	,	214	108	SameLine	214	108
+token	Number	401e000000000000	Decimal	215	3	NewLine	215	3
+token	Punct	,	215	6	SameLine	215	6
+token	Number	4030000000000000	Integer	215	8	SameLine	215	8
+token	Punct	,	215	10	SameLine	215	10
+token	Number	4022000000000000	Integer	215	12	SameLine	215	12
+token	Punct	,	215	13	SameLine	215	13
+token	Number	402d000000000000	Decimal	215	15	SameLine	215	15
+token	Punct	,	215	19	SameLine	215	19
+token	Number	4022000000000000	Integer	215	21	SameLine	215	21
+token	Punct	,	215	22	SameLine	215	22
+token	Number	402a000000000000	Integer	215	24	SameLine	215	24
+token	Punct	,	215	26	SameLine	215	26
+token	Number	4020000000000000	Integer	215	28	SameLine	215	28
+token	Punct	,	215	29	SameLine	215	29
+token	Number	4028000000000000	Integer	215	31	SameLine	215	31
+token	Punct	,	215	33	SameLine	215	33
+token	Number	4008000000000000	Integer	215	35	SameLine	215	35
+token	Punct	,	215	36	SameLine	215	36
+token	Number	4028000000000000	Integer	215	38	SameLine	215	38
+token	Punct	,	215	40	SameLine	215	40
+token	Number	4008000000000000	Integer	215	42	SameLine	215	42
+token	Punct	,	215	43	SameLine	215	43
+token	Number	4020000000000000	Integer	215	45	SameLine	215	45
+token	Punct	,	215	46	SameLine	215	46
+token	Number	4020000000000000	Integer	215	48	SameLine	215	48
+token	Punct	,	215	49	SameLine	215	49
+token	Number	4020000000000000	Integer	215	51	SameLine	215	51
+token	Punct	,	215	52	SameLine	215	52
+token	Number	4022000000000000	Integer	215	54	SameLine	215	54
+token	Punct	,	215	55	SameLine	215	55
+token	Number	401c000000000000	Integer	215	57	SameLine	215	57
+token	Punct	,	215	58	SameLine	215	58
+token	Number	4022000000000000	Integer	215	60	SameLine	215	60
+token	Punct	,	215	61	SameLine	215	61
+token	Number	4016000000000000	Decimal	215	63	SameLine	215	63
+token	Punct	,	215	66	SameLine	215	66
+token	Number	401e000000000000	Decimal	215	68	SameLine	215	68
+token	Punct	,	215	71	SameLine	215	71
+token	Number	4010000000000000	Integer	215	73	SameLine	215	73
+token	Punct	,	215	74	SameLine	215	74
+token	Number	0000000000000000	Integer	215	76	SameLine	215	76
+token	Punct	,	215	77	SameLine	215	77
+token	Number	4010000000000000	Integer	215	79	SameLine	215	79
+token	Punct	]	215	80	SameLine	215	80
+token	Punct	)	215	81	SameLine	215	81
+token	Punct	;	215	82	SameLine	215	82
+token	Name	font_glyph	216	2	NewLine	216	2
+token	Punct	(	216	12	SameLine	216	12
+token	Number	404a000000000000	Integer	216	13	SameLine	216	13
+token	Punct	,	216	15	SameLine	216	15
+token	Punct	[	216	17	SameLine	216	17
+token	Number	402a000000000000	Integer	216	18	SameLine	216	18
+token	Punct	,	216	20	SameLine	216	20
+token	Name	O	216	22	SameLine	216	22
+token	Punct	,	216	23	SameLine	216	23
+token	Number	0000000000000000	Integer	216	25	SameLine	216	25
+token	Punct	,	216	26	SameLine	216	26
+token	Number	0000000000000000	Integer	216	28	SameLine	216	28
+token	Punct	,	216	29	SameLine	216	29
+token	Number	4010000000000000	Integer	216	31	SameLine	216	31
+token	Punct	,	216	32	SameLine	216	32
+token	Number	0000000000000000	Integer	216	34	SameLine	216	34
+token	Punct	,	216	35	SameLine	216	35
+token	Number	4010000000000000	Integer	216	37	SameLine	216	37
+token	Punct	,	216	38	SameLine	216	38
+token	Number	4028000000000000	Integer	216	40	SameLine	216	40
+token	Punct	,	216	42	SameLine	216	42
+token	Number	4020000000000000	Integer	216	44	SameLine	216	44
+token	Punct	,	216	45	SameLine	216	45
+token	Number	4028000000000000	Integer	216	47	SameLine	216	47
+token	Punct	,	216	49	SameLine	216	49
+token	Number	4020000000000000	Integer	216	51	SameLine	216	51
+token	Punct	,	216	52	SameLine	216	52
+token	Number	4018000000000000	Integer	216	54	SameLine	216	54
+token	Punct	,	216	55	SameLine	216	55
+token	Number	4028000000000000	Integer	216	57	SameLine	216	57
+token	Punct	,	216	59	SameLine	216	59
+token	Number	4018000000000000	Integer	216	61	SameLine	216	61
+token	Punct	,	216	62	SameLine	216	62
+token	Number	4028000000000000	Integer	216	64	SameLine	216	64
+token	Punct	,	216	66	SameLine	216	66
+token	Number	4028000000000000	Integer	216	68	SameLine	216	68
+token	Punct	,	216	70	SameLine	216	70
+token	Number	402a000000000000	Integer	216	72	SameLine	216	72
+token	Punct	,	216	74	SameLine	216	74
+token	Number	4028000000000000	Integer	216	76	SameLine	216	76
+token	Punct	,	216	78	SameLine	216	78
+token	Number	402a000000000000	Integer	216	80	SameLine	216	80
+token	Punct	,	216	82	SameLine	216	82
+token	Number	4030000000000000	Integer	216	84	SameLine	216	84
+token	Punct	,	216	86	SameLine	216	86
+token	Number	4028000000000000	Integer	216	88	SameLine	216	88
+token	Punct	,	216	90	SameLine	216	90
+token	Number	4030000000000000	Integer	216	92	SameLine	216	92
+token	Punct	,	216	94	SameLine	216	94
+token	Number	4028000000000000	Integer	216	96	SameLine	216	96
+token	Punct	,	216	98	SameLine	216	98
+token	Number	4034000000000000	Integer	216	100	SameLine	216	100
+token	Punct	,	216	102	SameLine	216	102
+token	Number	4020000000000000	Integer	216	104	SameLine	216	104
+token	Punct	,	216	105	SameLine	216	105
+token	Number	4034000000000000	Integer	216	107	SameLine	216	107
+token	Punct	,	216	109	SameLine	216	109
+token	Number	4020000000000000	Integer	216	111	SameLine	216	111
+token	Punct	,	216	112	SameLine	216	112
+token	Number	4030000000000000	Integer	216	114	SameLine	216	114
+token	Punct	,	216	116	SameLine	216	116
+token	Number	0000000000000000	Integer	216	118	SameLine	216	118
+token	Punct	,	216	119	SameLine	216	119
+token	Number	4030000000000000	Integer	216	121	SameLine	216	121
+token	Punct	]	216	123	SameLine	216	123
+token	Punct	)	216	124	SameLine	216	124
+token	Punct	;	216	125	SameLine	216	125
+token	Name	font_glyph	217	2	NewLine	217	2
+token	Punct	(	217	12	SameLine	217	12
+token	Number	404a800000000000	Integer	217	13	SameLine	217	13
+token	Punct	,	217	15	SameLine	217	15
+token	Punct	[	217	17	SameLine	217	17
+token	Number	402a000000000000	Integer	217	18	SameLine	217	18
+token	Punct	,	217	20	SameLine	217	20
+token	Name	O	217	22	SameLine	217	22
+token	Punct	,	217	23	SameLine	217	23
+token	Number	0000000000000000	Integer	217	25	SameLine	217	25
+token	Punct	,	217	26	SameLine	217	26
+token	Number	0000000000000000	Integer	217	28	SameLine	217	28
+token	Punct	,	217	29	SameLine	217	29
+token	Number	402a000000000000	Integer	217	31	SameLine	217	31
+token	Punct	,	217	33	SameLine	217	33
+token	Number	0000000000000000	Integer	217	35	SameLine	217	35
+token	Punct	,	217	36	SameLine	217	36
+token	Number	402a000000000000	Integer	217	38	SameLine	217	38
+token	Punct	,	217	40	SameLine	217	40
+token	Number	4010000000000000	Integer	217	42	SameLine	217	42
+token	Punct	,	217	43	SameLine	217	43
+token	Number	4010000000000000	Integer	217	45	SameLine	217	45
+token	Punct	,	217	46	SameLine	217	46
+token	Number	4010000000000000	Integer	217	48	SameLine	217	48
+token	Punct	,	217	49	SameLine	217	49
+token	Number	4010000000000000	Integer	217	51	SameLine	217	51
+token	Punct	,	217	52	SameLine	217	52
+token	Number	4020000000000000	Integer	217	54	SameLine	217	54
+token	Punct	,	217	55	SameLine	217	55
+token	Number	4021000000000000	Decimal	217	57	SameLine	217	57
+token	Punct	,	217	60	SameLine	217	60
+token	Number	4020000000000000	Integer	217	62	SameLine	217	62
+token	Punct	,	217	63	SameLine	217	63
+token	Number	402a000000000000	Integer	217	65	SameLine	217	65
+token	Punct	,	217	67	SameLine	217	67
+token	Number	4029000000000000	Decimal	217	69	SameLine	217	69
+token	Punct	,	217	73	SameLine	217	73
+token	Number	402a000000000000	Integer	217	75	SameLine	217	75
+token	Punct	,	217	77	SameLine	217	77
+token	Number	402f000000000000	Decimal	217	79	SameLine	217	79
+token	Punct	,	217	83	SameLine	217	83
+token	Number	4021000000000000	Decimal	217	85	SameLine	217	85
+token	Punct	,	217	88	SameLine	217	88
+token	Number	4034000000000000	Integer	217	90	SameLine	217	90
+token	Punct	,	217	92	SameLine	217	92
+token	Number	0000000000000000	Integer	217	94	SameLine	217	94
+token	Punct	,	217	95	SameLine	217	95
+token	Number	4034000000000000	Integer	217	97	SameLine	217	97
+token	Punct	,	217	99	SameLine	217	99
+token	Number	0000000000000000	Integer	217	101	SameLine	217	101
+token	Punct	,	217	102	SameLine	217	102
+token	Number	4030000000000000	Integer	217	104	SameLine	217	104
+token	Punct	,	217	106	SameLine	217	106
+token	Number	401e000000000000	Decimal	218	3	NewLine	218	3
+token	Punct	,	218	6	SameLine	218	6
+token	Number	4030000000000000	Integer	218	8	SameLine	218	8
+token	Punct	,	218	10	SameLine	218	10
+token	Number	4022000000000000	Integer	218	12	SameLine	218	12
+token	Punct	,	218	13	SameLine	218	13
+token	Number	402d000000000000	Decimal	218	15	SameLine	218	15
+token	Punct	,	218	19	SameLine	218	19
+token	Number	4022000000000000	Integer	218	21	SameLine	218	21
+token	Punct	,	218	22	SameLine	218	22
+token	Number	402b000000000000	Decimal	218	24	SameLine	218	24
+token	Punct	,	218	28	SameLine	218	28
+token	Number	401e000000000000	Decimal	218	30	SameLine	218	30
+token	Punct	,	218	33	SameLine	218	33
+token	Number	4028000000000000	Integer	218	35	SameLine	218	35
+token	Punct	,	218	37	SameLine	218	37
+token	Number	0000000000000000	Integer	218	39	SameLine	218	39
+token	Punct	,	218	40	SameLine	218	40
+token	Number	4028000000000000	Integer	218	42	SameLine	218	42
+token	Punct	]	218	44	SameLine	218	44
+token	Punct	)	218	45	SameLine	218	45
+token	Punct	;	218	46	SameLine	218	46
+token	Name	font_glyph	219	2	NewLine	219	2
+token	Punct	(	219	12	SameLine	219	12
+token	Number	404b000000000000	Integer	219	13	SameLine	219	13
+token	Punct	,	219	15	SameLine	219	15
+token	Punct	[	219	17	SameLine	219	17
+token	Number	402a000000000000	Integer	219	18	SameLine	219	18
+token	Punct	,	219	20	SameLine	219	20
+token	Name	O	219	22	SameLine	219	22
+token	Punct	,	219	23	SameLine	219	23
+token	Number	4012000000000000	Decimal	219	25	SameLine	219	25
+token	Punct	,	219	28	SameLine	219	28
+token	Number	0000000000000000	Integer	219	30	SameLine	219	30
+token	Punct	,	219	31	SameLine	219	31
+token	Number	402a000000000000	Integer	219	33	SameLine	219	33
+token	Punct	,	219	35	SameLine	219	35
+token	Number	0000000000000000	Integer	219	37	SameLine	219	37
+token	Punct	,	219	38	SameLine	219	38
+token	Number	402a000000000000	Integer	219	40	SameLine	219	40
+token	Punct	,	219	42	SameLine	219	42
+token	Number	4010000000000000	Integer	219	44	SameLine	219	44
+token	Punct	,	219	45	SameLine	219	45
+token	Number	4018cccccccccccd	Decimal	219	47	SameLine	219	47
+token	Punct	,	219	50	SameLine	219	50
+token	Number	4010000000000000	Integer	219	52	SameLine	219	52
+token	Punct	,	219	53	SameLine	219	53
+token	Number	4010000000000000	Integer	219	55	SameLine	219	55
+token	Punct	,	219	56	SameLine	219	56
+token	Number	4018cccccccccccd	Decimal	219	58	SameLine	219	58
+token	Punct	,	219	61	SameLine	219	61
+token	Number	4010000000000000	Integer	219	63	SameLine	219	63
+token	Punct	,	219	64	SameLine	219	64
+token	Number	4020000000000000	Integer	219	66	SameLine	219	66
+token	Punct	,	219	67	SameLine	219	67
+token	Number	4021000000000000	Decimal	219	69	SameLine	219	69
+token	Punct	,	219	72	SameLine	219	72
+token	Number	4020000000000000	Integer	219	74	SameLine	219	74
+token	Punct	,	219	75	SameLine	219	75
+token	Number	402a000000000000	Integer	219	77	SameLine	219	77
+token	Punct	,	219	79	SameLine	219	79
+token	Number	4029000000000000	Decimal	219	81	SameLine	219	81
+token	Punct	,	219	85	SameLine	219	85
+token	Number	402a000000000000	Integer	219	87	SameLine	219	87
+token	Punct	,	219	89	SameLine	219	89
+token	Number	402f000000000000	Decimal	219	91	SameLine	219	91
+token	Punct	,	219	95	SameLine	219	95
+token	Number	4021000000000000	Decimal	219	97	SameLine	219	97
+token	Punct	,	219	100	SameLine	219	100
+token	Number	4034000000000000	Integer	219	102	SameLine	219	102
+token	Punct	,	219	104	SameLine	219	104
+token	Number	4012000000000000	Decimal	219	106	SameLine	219	106
+token	Punct	,	219	109	SameLine	219	109
+token	Number	4034000000000000	Integer	219	111	SameLine	219	111
+token	Punct	,	219	113	SameLine	219	113
+token	Number	0000000000000000	Integer	219	115	SameLine	219	115
+token	Punct	,	219	116	SameLine	219	116
+token	Number	402f000000000000	Decimal	219	118	SameLine	219	118
+token	Punct	,	219	122	SameLine	219	122
+token	Number	0000000000000000	Integer	219	124	SameLine	219	124
+token	Punct	,	219	125	SameLine	219	125
+token	Number	4012000000000000	Decimal	219	127	SameLine	219	127
+token	Punct	,	219	130	SameLine	219	130
+token	Name	H	220	3	NewLine	220	3
+token	Punct	,	220	4	SameLine	220	4
+token	Number	4010000000000000	Integer	220	6	SameLine	220	6
+token	Punct	,	220	7	SameLine	220	7
+token	Number	4028000000000000	Integer	220	9	SameLine	220	9
+token	Punct	,	220	11	SameLine	220	11
+token	Number	401e000000000000	Decimal	220	13	SameLine	220	13
+token	Punct	,	220	16	SameLine	220	16
+token	Number	4028000000000000	Integer	220	18	SameLine	220	18
+token	Punct	,	220	20	SameLine	220	20
+token	Number	4022000000000000	Integer	220	22	SameLine	220	22
+token	Punct	,	220	23	SameLine	220	23
+token	Number	402b000000000000	Decimal	220	25	SameLine	220	25
+token	Punct	,	220	29	SameLine	220	29
+token	Number	4022000000000000	Integer	220	31	SameLine	220	31
+token	Punct	,	220	32	SameLine	220	32
+token	Number	402d000000000000	Decimal	220	34	SameLine	220	34
+token	Punct	,	220	38	SameLine	220	38
+token	Number	401e000000000000	Decimal	220	40	SameLine	220	40
+token	Punct	,	220	43	SameLine	220	43
+token	Number	4030000000000000	Integer	220	45	SameLine	220	45
+token	Punct	,	220	47	SameLine	220	47
+token	Number	4016000000000000	Decimal	220	49	SameLine	220	49
+token	Punct	,	220	52	SameLine	220	52
+token	Number	4030000000000000	Integer	220	54	SameLine	220	54
+token	Punct	,	220	56	SameLine	220	56
+token	Number	4010000000000000	Integer	220	58	SameLine	220	58
+token	Punct	,	220	59	SameLine	220	59
+token	Number	402d000000000000	Decimal	220	61	SameLine	220	61
+token	Punct	]	220	65	SameLine	220	65
+token	Punct	)	220	66	SameLine	220	66
+token	Punct	;	220	67	SameLine	220	67
+token	Name	font_glyph	221	2	NewLine	221	2
+token	Punct	(	221	12	SameLine	221	12
+token	Number	404b800000000000	Integer	221	13	SameLine	221	13
+token	Punct	,	221	15	SameLine	221	15
+token	Punct	[	221	17	SameLine	221	17
+token	Number	402a000000000000	Integer	221	18	SameLine	221	18
+token	Punct	,	221	20	SameLine	221	20
+token	Name	O	221	22	SameLine	221	22
+token	Punct	,	221	23	SameLine	221	23
+token	Number	0000000000000000	Integer	221	25	SameLine	221	25
+token	Punct	,	221	26	SameLine	221	26
+token	Number	0000000000000000	Integer	221	28	SameLine	221	28
+token	Punct	,	221	29	SameLine	221	29
+token	Number	402a000000000000	Integer	221	31	SameLine	221	31
+token	Punct	,	221	33	SameLine	221	33
+token	Number	0000000000000000	Integer	221	35	SameLine	221	35
+token	Punct	,	221	36	SameLine	221	36
+token	Number	402a000000000000	Integer	221	38	SameLine	221	38
+token	Punct	,	221	40	SameLine	221	40
+token	Number	4012000000000000	Decimal	221	42	SameLine	221	42
+token	Punct	,	221	45	SameLine	221	45
+token	Number	401c000000000000	Integer	221	47	SameLine	221	47
+token	Punct	,	221	48	SameLine	221	48
+token	Number	4034000000000000	Integer	221	50	SameLine	221	50
+token	Punct	,	221	52	SameLine	221	52
+token	Number	400599999999999a	Decimal	221	54	SameLine	221	54
+token	Punct	,	221	57	SameLine	221	57
+token	Number	4034000000000000	Integer	221	59	SameLine	221	59
+token	Punct	,	221	61	SameLine	221	61
+token	Number	4021333333333333	Decimal	221	63	SameLine	221	63
+token	Punct	,	221	66	SameLine	221	66
+token	Number	4010000000000000	Integer	221	68	SameLine	221	68
+token	Punct	,	221	69	SameLine	221	69
+token	Number	0000000000000000	Integer	221	71	SameLine	221	71
+token	Punct	,	221	72	SameLine	221	72
+token	Number	4010000000000000	Integer	221	74	SameLine	221	74
+token	Punct	]	221	75	SameLine	221	75
+token	Punct	)	221	76	SameLine	221	76
+token	Punct	;	221	77	SameLine	221	77
+token	Name	font_glyph	222	2	NewLine	222	2
+token	Punct	(	222	12	SameLine	222	12
+token	Number	404c000000000000	Integer	222	13	SameLine	222	13
+token	Punct	,	222	15	SameLine	222	15
+token	Punct	[	222	17	SameLine	222	17
+token	Number	402a000000000000	Integer	222	18	SameLine	222	18
+token	Punct	,	222	20	SameLine	222	20
+token	Name	O	222	22	SameLine	222	22
+token	Punct	,	222	23	SameLine	222	23
+token	Number	4010000000000000	Integer	222	25	SameLine	222	25
+token	Punct	,	222	26	SameLine	222	26
+token	Number	0000000000000000	Integer	222	28	SameLine	222	28
+token	Punct	,	222	29	SameLine	222	29
+token	Number	4022000000000000	Integer	222	31	SameLine	222	31
+token	Punct	,	222	32	SameLine	222	32
+token	Number	0000000000000000	Integer	222	34	SameLine	222	34
+token	Punct	,	222	35	SameLine	222	35
+token	Number	4029000000000000	Decimal	222	37	SameLine	222	37
+token	Punct	,	222	41	SameLine	222	41
+token	Number	400c000000000000	Decimal	222	43	SameLine	222	43
+token	Punct	,	222	46	SameLine	222	46
+token	Number	4029000000000000	Decimal	222	48	SameLine	222	48
+token	Punct	,	222	52	SameLine	222	52
+token	Number	4021000000000000	Decimal	222	54	SameLine	222	54
+token	Punct	,	222	57	SameLine	222	57
+token	Number	4026000000000000	Integer	222	59	SameLine	222	59
+token	Punct	,	222	61	SameLine	222	61
+token	Number	4024000000000000	Integer	222	63	SameLine	222	63
+token	Punct	,	222	65	SameLine	222	65
+token	Number	402a000000000000	Integer	222	67	SameLine	222	67
+token	Punct	,	222	69	SameLine	222	69
+token	Number	4028000000000000	Integer	222	71	SameLine	222	71
+token	Punct	,	222	73	SameLine	222	73
+token	Number	402a000000000000	Integer	222	75	SameLine	222	75
+token	Punct	,	222	77	SameLine	222	77
+token	Number	402f000000000000	Decimal	222	79	SameLine	222	79
+token	Punct	,	222	83	SameLine	222	83
+token	Number	4021000000000000	Decimal	222	85	SameLine	222	85
+token	Punct	,	222	88	SameLine	222	88
+token	Number	4034000000000000	Integer	222	90	SameLine	222	90
+token	Punct	,	222	92	SameLine	222	92
+token	Number	4012000000000000	Decimal	222	94	SameLine	222	94
+token	Punct	,	222	97	SameLine	222	97
+token	Number	4034000000000000	Integer	222	99	SameLine	222	99
+token	Punct	,	222	101	SameLine	222	101
+token	Number	0000000000000000	Integer	222	103	SameLine	222	103
+token	Punct	,	222	104	SameLine	222	104
+token	Number	402f000000000000	Decimal	222	106	SameLine	222	106
+token	Punct	,	222	110	SameLine	222	110
+token	Number	0000000000000000	Integer	222	112	SameLine	222	112
+token	Punct	,	222	113	SameLine	222	113
+token	Number	4028000000000000	Integer	222	115	SameLine	222	115
+token	Punct	,	222	117	SameLine	222	117
+token	Number	4000000000000000	Integer	222	119	SameLine	222	119
+token	Punct	,	222	120	SameLine	222	120
+token	Number	4024000000000000	Integer	222	122	SameLine	222	122
+token	Punct	,	222	124	SameLine	222	124
+token	Number	3fe0000000000000	Decimal	222	126	SameLine	222	126
+token	Punct	,	222	129	SameLine	222	129
+token	Number	4021000000000000	Decimal	222	131	SameLine	222	131
+token	Punct	,	222	134	SameLine	222	134
+token	Number	3fe0000000000000	Decimal	222	136	SameLine	222	136
+token	Punct	,	222	139	SameLine	222	139
+token	Number	400c000000000000	Decimal	222	141	SameLine	222	141
+token	Punct	,	222	144	SameLine	222	144
+token	Name	H	223	3	NewLine	223	3
+token	Punct	,	223	4	SameLine	223	4
+token	Number	4012000000000000	Decimal	223	6	SameLine	223	6
+token	Punct	,	223	9	SameLine	223	9
+token	Number	4010000000000000	Integer	223	11	SameLine	223	11
+token	Punct	,	223	12	SameLine	223	12
+token	Number	4021000000000000	Decimal	223	14	SameLine	223	14
+token	Punct	,	223	17	SameLine	223	17
+token	Number	4010000000000000	Integer	223	19	SameLine	223	19
+token	Punct	,	223	20	SameLine	223	20
+token	Number	4021000000000000	Decimal	223	22	SameLine	223	22
+token	Punct	,	223	25	SameLine	223	25
+token	Number	4020000000000000	Integer	223	27	SameLine	223	27
+token	Punct	,	223	28	SameLine	223	28
+token	Number	4012000000000000	Decimal	223	30	SameLine	223	30
+token	Punct	,	223	33	SameLine	223	33
+token	Number	4020000000000000	Integer	223	35	SameLine	223	35
+token	Punct	,	223	36	SameLine	223	36
+token	Name	H	224	3	NewLine	224	3
+token	Punct	,	224	4	SameLine	224	4
+token	Number	4010000000000000	Integer	224	6	SameLine	224	6
+token	Punct	,	224	7	SameLine	224	7
+token	Number	402d000000000000	Decimal	224	9	SameLine	224	9
+token	Punct	,	224	13	SameLine	224	13
+token	Number	4010000000000000	Integer	224	15	SameLine	224	15
+token	Punct	,	224	16	SameLine	224	16
+token	Number	4028000000000000	Integer	224	18	SameLine	224	18
+token	Punct	,	224	20	SameLine	224	20
+token	Number	4022000000000000	Integer	224	22	SameLine	224	22
+token	Punct	,	224	23	SameLine	224	23
+token	Number	4028000000000000	Integer	224	25	SameLine	224	25
+token	Punct	,	224	27	SameLine	224	27
+token	Number	4022000000000000	Integer	224	29	SameLine	224	29
+token	Punct	,	224	30	SameLine	224	30
+token	Number	402d000000000000	Decimal	224	32	SameLine	224	32
+token	Punct	,	224	36	SameLine	224	36
+token	Number	401e000000000000	Decimal	224	38	SameLine	224	38
+token	Punct	,	224	41	SameLine	224	41
+token	Number	4030000000000000	Integer	224	43	SameLine	224	43
+token	Punct	,	224	45	SameLine	224	45
+token	Number	4016000000000000	Decimal	224	47	SameLine	224	47
+token	Punct	,	224	50	SameLine	224	50
+token	Number	4030000000000000	Integer	224	52	SameLine	224	52
+token	Punct	]	224	54	SameLine	224	54
+token	Punct	)	224	55	SameLine	224	55
+token	Punct	;	224	56	SameLine	224	56
+token	Name	font_glyph	225	2	NewLine	225	2
+token	Punct	(	225	12	SameLine	225	12
+token	Number	404c800000000000	Integer	225	13	SameLine	225	13
+token	Punct	,	225	15	SameLine	225	15
+token	Punct	[	225	17	SameLine	225	17
+token	Number	402a000000000000	Integer	225	18	SameLine	225	18
+token	Punct	,	225	20	SameLine	225	20
+token	Name	O	225	22	SameLine	225	22
+token	Punct	,	225	23	SameLine	225	23
+token	Number	4021000000000000	Decimal	225	25	SameLine	225	25
+token	Punct	,	225	28	SameLine	225	28
+token	Number	4034000000000000	Integer	225	30	SameLine	225	30
+token	Punct	,	225	32	SameLine	225	32
+token	Number	0000000000000000	Integer	225	34	SameLine	225	34
+token	Punct	,	225	35	SameLine	225	35
+token	Number	4034000000000000	Integer	225	37	SameLine	225	37
+token	Punct	,	225	39	SameLine	225	39
+token	Number	0000000000000000	Integer	225	41	SameLine	225	41
+token	Punct	,	225	42	SameLine	225	42
+token	Number	4030000000000000	Integer	225	44	SameLine	225	44
+token	Punct	,	225	46	SameLine	225	46
+token	Number	401b333333333333	Decimal	225	48	SameLine	225	48
+token	Punct	,	225	51	SameLine	225	51
+token	Number	4030000000000000	Integer	225	53	SameLine	225	53
+token	Punct	,	225	55	SameLine	225	55
+token	Number	4022000000000000	Integer	225	57	SameLine	225	57
+token	Punct	,	225	58	SameLine	225	58
+token	Number	402b99999999999a	Decimal	225	60	SameLine	225	60
+token	Punct	,	225	64	SameLine	225	64
+token	Number	4022000000000000	Integer	225	66	SameLine	225	66
+token	Punct	,	225	67	SameLine	225	67
+token	Number	4028000000000000	Integer	225	69	SameLine	225	69
+token	Punct	,	225	71	SameLine	225	71
+token	Number	4012000000000000	Decimal	225	73	SameLine	225	73
+token	Punct	,	225	76	SameLine	225	76
+token	Number	4028000000000000	Integer	225	78	SameLine	225	78
+token	Punct	,	225	80	SameLine	225	80
+token	Number	0000000000000000	Integer	225	82	SameLine	225	82
+token	Punct	,	225	83	SameLine	225	83
+token	Number	401e000000000000	Decimal	225	85	SameLine	225	85
+token	Punct	,	225	88	SameLine	225	88
+token	Number	0000000000000000	Integer	225	90	SameLine	225	90
+token	Punct	,	225	91	SameLine	225	91
+token	Number	4012000000000000	Decimal	225	93	SameLine	225	93
+token	Punct	,	225	96	SameLine	225	96
+token	Number	4012000000000000	Decimal	225	98	SameLine	225	98
+token	Punct	,	225	101	SameLine	225	101
+token	Number	0000000000000000	Integer	225	103	SameLine	225	103
+token	Punct	,	225	104	SameLine	225	104
+token	Number	4021000000000000	Decimal	225	106	SameLine	225	106
+token	Punct	,	225	109	SameLine	225	109
+token	Number	0000000000000000	Integer	225	111	SameLine	225	111
+token	Punct	,	225	112	SameLine	225	112
+token	Number	402a000000000000	Integer	225	114	SameLine	225	114
+token	Punct	,	225	116	SameLine	225	116
+token	Number	4012000000000000	Decimal	225	118	SameLine	225	118
+token	Punct	,	225	121	SameLine	225	121
+token	Number	402a000000000000	Integer	225	123	SameLine	225	123
+token	Punct	,	225	125	SameLine	225	125
+token	Number	402f000000000000	Decimal	225	127	SameLine	225	127
+token	Punct	,	225	131	SameLine	225	131
+token	Name	H	226	3	NewLine	226	3
+token	Punct	,	226	4	SameLine	226	4
+token	Number	4022000000000000	Integer	226	6	SameLine	226	6
+token	Punct	,	226	7	SameLine	226	7
+token	Number	4020000000000000	Integer	226	9	SameLine	226	9
+token	Punct	,	226	10	SameLine	226	10
+token	Number	4016000000000000	Decimal	226	12	SameLine	226	12
+token	Punct	,	226	15	SameLine	226	15
+token	Number	4020000000000000	Integer	226	17	SameLine	226	17
+token	Punct	,	226	18	SameLine	226	18
+token	Number	4010000000000000	Integer	226	20	SameLine	226	20
+token	Punct	,	226	21	SameLine	226	21
+token	Number	401a000000000000	Decimal	226	23	SameLine	226	23
+token	Punct	,	226	26	SameLine	226	26
+token	Number	4010000000000000	Integer	226	28	SameLine	226	28
+token	Punct	,	226	29	SameLine	226	29
+token	Number	4016000000000000	Decimal	226	31	SameLine	226	31
+token	Punct	,	226	34	SameLine	226	34
+token	Number	4016000000000000	Decimal	226	36	SameLine	226	36
+token	Punct	,	226	39	SameLine	226	39
+token	Number	4010000000000000	Integer	226	41	SameLine	226	41
+token	Punct	,	226	42	SameLine	226	42
+token	Number	401e000000000000	Decimal	226	44	SameLine	226	44
+token	Punct	,	226	47	SameLine	226	47
+token	Number	4010000000000000	Integer	226	49	SameLine	226	49
+token	Punct	,	226	50	SameLine	226	50
+token	Number	4022000000000000	Integer	226	52	SameLine	226	52
+token	Punct	,	226	53	SameLine	226	53
+token	Number	4016000000000000	Decimal	226	55	SameLine	226	55
+token	Punct	]	226	58	SameLine	226	58
+token	Punct	)	226	59	SameLine	226	59
+token	Punct	;	226	60	SameLine	226	60
+token	Name	font_glyph	228	2	NewLine	228	2
+token	Punct	(	228	12	SameLine	228	12
+token	Number	404d000000000000	Integer	228	13	SameLine	228	13
+token	Punct	,	228	15	SameLine	228	15
+token	Punct	[	228	17	SameLine	228	17
+token	Number	4010000000000000	Integer	228	18	SameLine	228	18
+token	Punct	,	228	19	SameLine	228	19
+token	Name	O	228	21	SameLine	228	21
+token	Punct	,	228	22	SameLine	228	22
+token	Number	0000000000000000	Integer	228	24	SameLine	228	24
+token	Punct	,	228	25	SameLine	228	25
+token	Number	4010000000000000	Integer	228	27	SameLine	228	27
+token	Punct	,	228	28	SameLine	228	28
+token	Number	4010000000000000	Integer	228	30	SameLine	228	30
+token	Punct	,	228	31	SameLine	228	31
+token	Number	4010000000000000	Integer	228	33	SameLine	228	33
+token	Punct	,	228	34	SameLine	228	34
+token	Number	4010000000000000	Integer	228	36	SameLine	228	36
+token	Punct	,	228	37	SameLine	228	37
+token	Number	4020000000000000	Integer	228	39	SameLine	228	39
+token	Punct	,	228	40	SameLine	228	40
+token	Number	0000000000000000	Integer	228	42	SameLine	228	42
+token	Punct	,	228	43	SameLine	228	43
+token	Number	4020000000000000	Integer	228	45	SameLine	228	45
+token	Punct	,	228	46	SameLine	228	46
+token	Name	O	228	48	SameLine	228	48
+token	Punct	,	228	49	SameLine	228	49
+token	Number	0000000000000000	Integer	228	51	SameLine	228	51
+token	Punct	,	228	52	SameLine	228	52
+token	Number	4028000000000000	Integer	228	54	SameLine	228	54
+token	Punct	,	228	56	SameLine	228	56
+token	Number	4010000000000000	Integer	228	58	SameLine	228	58
+token	Punct	,	228	59	SameLine	228	59
+token	Number	4028000000000000	Integer	228	61	SameLine	228	61
+token	Punct	,	228	63	SameLine	228	63
+token	Number	4010000000000000	Integer	228	65	SameLine	228	65
+token	Punct	,	228	66	SameLine	228	66
+token	Number	4030000000000000	Integer	228	68	SameLine	228	68
+token	Punct	,	228	70	SameLine	228	70
+token	Number	0000000000000000	Integer	228	72	SameLine	228	72
+token	Punct	,	228	73	SameLine	228	73
+token	Number	4030000000000000	Integer	228	75	SameLine	228	75
+token	Punct	]	228	77	SameLine	228	77
+token	Punct	)	228	78	SameLine	228	78
+token	Punct	;	228	79	SameLine	228	79
+token	Name	font_glyph	229	2	NewLine	229	2
+token	Punct	(	229	12	SameLine	229	12
+token	Number	4043800000000000	Integer	229	13	SameLine	229	13
+token	Punct	,	229	15	SameLine	229	15
+token	Punct	[	229	17	SameLine	229	17
+token	Number	4010000000000000	Integer	229	18	SameLine	229	18
+token	Punct	,	229	19	SameLine	229	19
+token	Name	O	229	21	SameLine	229	21
+token	Punct	,	229	22	SameLine	229	22
+token	Number	0000000000000000	Integer	229	24	SameLine	229	24
+token	Punct	,	229	25	SameLine	229	25
+token	Number	0000000000000000	Integer	229	27	SameLine	229	27
+token	Punct	,	229	28	SameLine	229	28
+token	Number	4010000000000000	Integer	229	30	SameLine	229	30
+token	Punct	,	229	31	SameLine	229	31
+token	Number	0000000000000000	Integer	229	33	SameLine	229	33
+token	Punct	,	229	34	SameLine	229	34
+token	Number	4008000000000000	Integer	229	36	SameLine	229	36
+token	Punct	,	229	37	SameLine	229	37
+token	Number	401c000000000000	Integer	229	39	SameLine	229	39
+token	Punct	,	229	40	SameLine	229	40
+token	Number	3ff0000000000000	Integer	229	42	SameLine	229	42
+token	Punct	,	229	43	SameLine	229	43
+token	Number	401c000000000000	Integer	229	45	SameLine	229	45
+token	Punct	]	229	46	SameLine	229	46
+token	Punct	)	229	47	SameLine	229	47
+token	Punct	;	229	48	SameLine	229	48
+token	Name	font_glyph	230	2	NewLine	230	2
+token	Punct	(	230	12	SameLine	230	12
+token	Number	4045800000000000	Integer	230	13	SameLine	230	13
+token	Punct	,	230	15	SameLine	230	15
+token	Punct	[	230	17	SameLine	230	17
+token	Number	4028000000000000	Integer	230	18	SameLine	230	18
+token	Punct	,	230	20	SameLine	230	20
+token	Name	O	230	22	SameLine	230	22
+token	Punct	,	230	23	SameLine	230	23
+token	Number	4010000000000000	Integer	230	25	SameLine	230	25
+token	Punct	,	230	26	SameLine	230	26
+token	Number	4010000000000000	Integer	230	28	SameLine	230	28
+token	Punct	,	230	29	SameLine	230	29
+token	Number	4020000000000000	Integer	230	31	SameLine	230	31
+token	Punct	,	230	32	SameLine	230	32
+token	Number	4010000000000000	Integer	230	34	SameLine	230	34
+token	Punct	,	230	35	SameLine	230	35
+token	Number	4020000000000000	Integer	230	37	SameLine	230	37
+token	Punct	,	230	38	SameLine	230	38
+token	Number	4020000000000000	Integer	230	40	SameLine	230	40
+token	Punct	,	230	41	SameLine	230	41
+token	Number	4028000000000000	Integer	230	43	SameLine	230	43
+token	Punct	,	230	45	SameLine	230	45
+token	Number	4020000000000000	Integer	230	47	SameLine	230	47
+token	Punct	,	230	48	SameLine	230	48
+token	Number	4028000000000000	Integer	230	50	SameLine	230	50
+token	Punct	,	230	52	SameLine	230	52
+token	Number	4028000000000000	Integer	230	54	SameLine	230	54
+token	Punct	,	230	56	SameLine	230	56
+token	Number	4020000000000000	Integer	230	58	SameLine	230	58
+token	Punct	,	230	59	SameLine	230	59
+token	Number	4028000000000000	Integer	230	61	SameLine	230	61
+token	Punct	,	230	63	SameLine	230	63
+token	Number	4020000000000000	Integer	230	65	SameLine	230	65
+token	Punct	,	230	66	SameLine	230	66
+token	Number	4030000000000000	Integer	230	68	SameLine	230	68
+token	Punct	,	230	70	SameLine	230	70
+token	Number	4010000000000000	Integer	230	72	SameLine	230	72
+token	Punct	,	230	73	SameLine	230	73
+token	Number	4030000000000000	Integer	230	75	SameLine	230	75
+token	Punct	,	230	77	SameLine	230	77
+token	Number	4010000000000000	Integer	230	79	SameLine	230	79
+token	Punct	,	230	80	SameLine	230	80
+token	Number	4028000000000000	Integer	230	82	SameLine	230	82
+token	Punct	,	230	84	SameLine	230	84
+token	Number	0000000000000000	Integer	230	86	SameLine	230	86
+token	Punct	,	230	87	SameLine	230	87
+token	Number	4028000000000000	Integer	230	89	SameLine	230	89
+token	Punct	,	230	91	SameLine	230	91
+token	Number	0000000000000000	Integer	230	93	SameLine	230	93
+token	Punct	,	230	94	SameLine	230	94
+token	Number	4020000000000000	Integer	230	96	SameLine	230	96
+token	Punct	,	230	97	SameLine	230	97
+token	Number	4010000000000000	Integer	230	99	SameLine	230	99
+token	Punct	,	230	100	SameLine	230	100
+token	Number	4020000000000000	Integer	230	102	SameLine	230	102
+token	Punct	]	230	103	SameLine	230	103
+token	Punct	)	230	104	SameLine	230	104
+token	Punct	;	230	105	SameLine	230	105
+token	Name	font_glyph	231	2	NewLine	231	2
+token	Punct	(	231	12	SameLine	231	12
+token	Number	4046800000000000	Integer	231	13	SameLine	231	13
+token	Punct	,	231	15	SameLine	231	15
+token	Punct	[	231	17	SameLine	231	17
+token	Number	4020000000000000	Integer	231	18	SameLine	231	18
+token	Punct	,	231	19	SameLine	231	19
+token	Name	O	231	21	SameLine	231	21
+token	Punct	,	231	22	SameLine	231	22
+token	Number	0000000000000000	Integer	231	24	SameLine	231	24
+token	Punct	,	231	25	SameLine	231	25
+token	Number	4020000000000000	Integer	231	27	SameLine	231	27
+token	Punct	,	231	28	SameLine	231	28
+token	Number	4020000000000000	Integer	231	30	SameLine	231	30
+token	Punct	,	231	31	SameLine	231	31
+token	Number	4020000000000000	Integer	231	33	SameLine	231	33
+token	Punct	,	231	34	SameLine	231	34
+token	Number	4020000000000000	Integer	231	36	SameLine	231	36
+token	Punct	,	231	37	SameLine	231	37
+token	Number	4028000000000000	Integer	231	39	SameLine	231	39
+token	Punct	,	231	41	SameLine	231	41
+token	Number	0000000000000000	Integer	231	43	SameLine	231	43
+token	Punct	,	231	44	SameLine	231	44
+token	Number	4028000000000000	Integer	231	46	SameLine	231	46
+token	Punct	]	231	48	SameLine	231	48
+token	Punct	)	231	49	SameLine	231	49
+token	Punct	;	231	50	SameLine	231	50
+token	Name	font_glyph	232	2	NewLine	232	2
+token	Punct	(	232	12	SameLine	232	12
+token	Number	40c0098000000000	Integer	232	13	SameLine	232	13
+token	Punct	,	232	17	SameLine	232	17
+token	Punct	[	232	19	SameLine	232	19
+token	Number	4026000000000000	Integer	232	20	SameLine	232	20
+token	Punct	,	232	22	SameLine	232	22
+token	Name	O	232	24	SameLine	232	24
+token	Punct	,	232	25	SameLine	232	25
+token	Number	0000000000000000	Integer	232	27	SameLine	232	27
+token	Punct	,	232	28	SameLine	232	28
+token	Number	4020000000000000	Integer	232	30	SameLine	232	30
+token	Punct	,	232	31	SameLine	232	31
+token	Number	4026000000000000	Integer	232	33	SameLine	232	33
+token	Punct	,	232	35	SameLine	232	35
+token	Number	4020000000000000	Integer	232	37	SameLine	232	37
+token	Punct	,	232	38	SameLine	232	38
+token	Number	4026000000000000	Integer	232	40	SameLine	232	40
+token	Punct	,	232	42	SameLine	232	42
+token	Number	4028000000000000	Integer	232	44	SameLine	232	44
+token	Punct	,	232	46	SameLine	232	46
+token	Number	0000000000000000	Integer	232	48	SameLine	232	48
+token	Punct	,	232	49	SameLine	232	49
+token	Number	4028000000000000	Integer	232	51	SameLine	232	51
+token	Punct	]	232	53	SameLine	232	53
+token	Punct	)	232	54	SameLine	232	54
+token	Punct	;	232	55	SameLine	232	55
+token	Name	font_glyph	233	2	NewLine	233	2
+token	Punct	(	233	12	SameLine	233	12
+token	Number	4047000000000000	Integer	233	13	SameLine	233	13
+token	Punct	,	233	15	SameLine	233	15
+token	Punct	[	233	17	SameLine	233	17
+token	Number	4010000000000000	Integer	233	18	SameLine	233	18
+token	Punct	,	233	19	SameLine	233	19
+token	Name	O	233	21	SameLine	233	21
+token	Punct	,	233	22	SameLine	233	22
+token	Number	0000000000000000	Integer	233	24	SameLine	233	24
+token	Punct	,	233	25	SameLine	233	25
+token	Number	4030000000000000	Integer	233	27	SameLine	233	27
+token	Punct	,	233	29	SameLine	233	29
+token	Number	4010000000000000	Integer	233	31	SameLine	233	31
+token	Punct	,	233	32	SameLine	233	32
+token	Number	4030000000000000	Integer	233	34	SameLine	233	34
+token	Punct	,	233	36	SameLine	233	36
+token	Number	4010000000000000	Integer	233	38	SameLine	233	38
+token	Punct	,	233	39	SameLine	233	39
+token	Number	4034000000000000	Integer	233	41	SameLine	233	41
+token	Punct	,	233	43	SameLine	233	43
+token	Number	0000000000000000	Integer	233	45	SameLine	233	45
+token	Punct	,	233	46	SameLine	233	46
+token	Number	4034000000000000	Integer	233	48	SameLine	233	48
+token	Punct	]	233	50	SameLine	233	50
+token	Punct	)	233	51	SameLine	233	51
+token	Punct	;	233	52	SameLine	233	52
+token	Name	font_glyph	234	2	NewLine	234	2
+token	Punct	(	234	12	SameLine	234	12
+token	Number	4047800000000000	Integer	234	13	SameLine	234	13
+token	Punct	,	234	15	SameLine	234	15
+token	Punct	[	234	17	SameLine	234	17
+token	Number	4022000000000000	Integer	234	18	SameLine	234	18
+token	Punct	,	234	19	SameLine	234	19
+token	Name	O	234	21	SameLine	234	21
+token	Punct	,	234	22	SameLine	234	22
+token	Number	4014000000000000	Integer	234	24	SameLine	234	24
+token	Punct	,	234	25	SameLine	234	25
+token	Number	0000000000000000	Integer	234	27	SameLine	234	27
+token	Punct	,	234	28	SameLine	234	28
+token	Number	4022000000000000	Integer	234	30	SameLine	234	30
+token	Punct	,	234	31	SameLine	234	31
+token	Number	0000000000000000	Integer	234	33	SameLine	234	33
+token	Punct	,	234	34	SameLine	234	34
+token	Number	4010000000000000	Integer	234	36	SameLine	234	36
+token	Punct	,	234	37	SameLine	234	37
+token	Number	4034000000000000	Integer	234	39	SameLine	234	39
+token	Punct	,	234	41	SameLine	234	41
+token	Number	0000000000000000	Integer	234	43	SameLine	234	43
+token	Punct	,	234	44	SameLine	234	44
+token	Number	4034000000000000	Integer	234	46	SameLine	234	46
+token	Punct	]	234	48	SameLine	234	48
+token	Punct	)	234	49	SameLine	234	49
+token	Punct	;	234	50	SameLine	234	50
+token	Name	font_glyph	235	2	NewLine	235	2
+token	Punct	(	235	12	SameLine	235	12
+token	Number	4040800000000000	Integer	235	13	SameLine	235	13
+token	Punct	,	235	15	SameLine	235	15
+token	Punct	[	235	17	SameLine	235	17
+token	Number	4010000000000000	Integer	235	18	SameLine	235	18
+token	Punct	,	235	19	SameLine	235	19
+token	Name	O	235	21	SameLine	235	21
+token	Punct	,	235	22	SameLine	235	22
+token	Number	0000000000000000	Integer	235	24	SameLine	235	24
+token	Punct	,	235	25	SameLine	235	25
+token	Number	0000000000000000	Integer	235	27	SameLine	235	27
+token	Punct	,	235	28	SameLine	235	28
+token	Number	4010000000000000	Integer	235	30	SameLine	235	30
+token	Punct	,	235	31	SameLine	235	31
+token	Number	0000000000000000	Integer	235	33	SameLine	235	33
+token	Punct	,	235	34	SameLine	235	34
+token	Number	400c000000000000	Decimal	235	36	SameLine	235	36
+token	Punct	,	235	39	SameLine	235	39
+token	Number	402a000000000000	Integer	235	41	SameLine	235	41
+token	Punct	,	235	43	SameLine	235	43
+token	Number	3fe0000000000000	Decimal	235	45	SameLine	235	45
+token	Punct	,	235	48	SameLine	235	48
+token	Number	402a000000000000	Integer	235	50	SameLine	235	50
+token	Punct	,	235	52	SameLine	235	52
+token	Name	O	235	54	SameLine	235	54
+token	Punct	,	235	55	SameLine	235	55
+token	Number	0000000000000000	Integer	235	57	SameLine	235	57
+token	Punct	,	235	58	SameLine	235	58
+token	Number	4030000000000000	Integer	235	60	SameLine	235	60
+token	Punct	,	235	62	SameLine	235	62
+token	Number	4010000000000000	Integer	235	64	SameLine	235	64
+token	Punct	,	235	65	SameLine	235	65
+token	Number	4030000000000000	Integer	235	67	SameLine	235	67
+token	Punct	,	235	69	SameLine	235	69
+token	Number	4010000000000000	Integer	235	71	SameLine	235	71
+token	Punct	,	235	72	SameLine	235	72
+token	Number	4034000000000000	Integer	235	74	SameLine	235	74
+token	Punct	,	235	76	SameLine	235	76
+token	Number	0000000000000000	Integer	235	78	SameLine	235	78
+token	Punct	,	235	79	SameLine	235	79
+token	Number	4034000000000000	Integer	235	81	SameLine	235	81
+token	Punct	]	235	83	SameLine	235	83
+token	Punct	)	235	84	SameLine	235	84
+token	Punct	;	235	85	SameLine	235	85
+token	Name	font_glyph	236	2	NewLine	236	2
+token	Punct	(	236	12	SameLine	236	12
+token	Number	4066e00000000000	Integer	236	13	SameLine	236	13
+token	Punct	,	236	16	SameLine	236	16
+token	Punct	[	236	18	SameLine	236	18
+token	Number	4010000000000000	Integer	236	19	SameLine	236	19
+token	Punct	,	236	20	SameLine	236	20
+token	Name	O	236	22	SameLine	236	22
+token	Punct	,	236	23	SameLine	236	23
+token	Number	0000000000000000	Integer	236	25	SameLine	236	25
+token	Punct	,	236	26	SameLine	236	26
+token	Number	4020000000000000	Integer	236	28	SameLine	236	28
+token	Punct	,	236	29	SameLine	236	29
+token	Number	4010000000000000	Integer	236	31	SameLine	236	31
+token	Punct	,	236	32	SameLine	236	32
+token	Number	4020000000000000	Integer	236	34	SameLine	236	34
+token	Punct	,	236	35	SameLine	236	35
+token	Number	4010000000000000	Integer	236	37	SameLine	236	37
+token	Punct	,	236	38	SameLine	236	38
+token	Number	4028000000000000	Integer	236	40	SameLine	236	40
+token	Punct	,	236	42	SameLine	236	42
+token	Number	0000000000000000	Integer	236	44	SameLine	236	44
+token	Punct	,	236	45	SameLine	236	45
+token	Number	4028000000000000	Integer	236	47	SameLine	236	47
+token	Punct	]	236	49	SameLine	236	49
+token	Punct	)	236	50	SameLine	236	50
+token	Punct	;	236	51	SameLine	236	51
+token	Punct	}	237	1	NewLine	237	1
+token	Name	function	239	1	NewLine	239	1
+token	Name	font_ready	239	10	SameLine	239	10
+token	Punct	(	239	20	SameLine	239	20
+token	Punct	)	239	21	SameLine	239	21
+token	Punct	{	239	29	SameLine	239	29
+token	Name	if	240	2	NewLine	240	2
+token	Punct	(	240	5	SameLine	240	5
+token	Name	FONT_CODES	240	6	SameLine	240	6
+token	Punct	.	240	16	SameLine	240	16
+token	Name	length	240	17	SameLine	240	17
+token	Punct	===	240	24	SameLine	240	24
+token	Number	0000000000000000	Integer	240	28	SameLine	240	28
+token	Punct	)	240	29	SameLine	240	29
+token	Name	font_outlines	240	31	SameLine	240	31
+token	Punct	(	240	44	SameLine	240	44
+token	Punct	)	240	45	SameLine	240	45
+token	Punct	;	240	46	SameLine	240	46
+token	Punct	}	241	1	NewLine	241	1
+token	Name	function	244	1	NewLine	244	1
+token	Name	font_slot	244	10	SameLine	244	10
+token	Punct	(	244	19	SameLine	244	19
+token	Name	code	244	20	SameLine	244	20
+token	Punct	)	244	29	SameLine	244	29
+token	Punct	{	244	36	SameLine	244	36
+token	Name	font_ready	245	2	NewLine	245	2
+token	Punct	(	245	12	SameLine	245	12
+token	Punct	)	245	13	SameLine	245	13
+token	Punct	;	245	14	SameLine	245	14
+token	Name	let	246	2	NewLine	246	2
+token	Name	c	246	6	SameLine	246	6
+token	Punct	=	246	13	SameLine	246	13
+token	Name	code	246	15	SameLine	246	15
+token	Punct	;	246	19	SameLine	246	19
+token	Name	if	247	2	NewLine	247	2
+token	Punct	(	247	5	SameLine	247	5
+token	Name	c	247	6	SameLine	247	6
+token	Punct	>=	247	8	SameLine	247	8
+token	Number	4058400000000000	Integer	247	11	SameLine	247	11
+token	Punct	&&	247	14	SameLine	247	14
+token	Name	c	247	17	SameLine	247	17
+token	Punct	<=	247	19	SameLine	247	19
+token	Number	405e800000000000	Integer	247	22	SameLine	247	22
+token	Punct	)	247	25	SameLine	247	25
+token	Name	c	247	27	SameLine	247	27
+token	Punct	=	247	29	SameLine	247	29
+token	Name	c	247	31	SameLine	247	31
+token	Punct	-	247	33	SameLine	247	33
+token	Number	4040000000000000	Integer	247	35	SameLine	247	35
+token	Punct	;	247	37	SameLine	247	37
+token	Name	for	248	2	NewLine	248	2
+token	Punct	(	248	6	SameLine	248	6
+token	Name	let	248	7	SameLine	248	7
+token	Name	s	248	11	SameLine	248	11
+token	Punct	=	248	18	SameLine	248	18
+token	Number	0000000000000000	Integer	248	20	SameLine	248	20
+token	Punct	;	248	21	SameLine	248	21
+token	Name	s	248	23	SameLine	248	23
+token	Punct	<	248	25	SameLine	248	25
+token	Name	FONT_CODES	248	27	SameLine	248	27
+token	Punct	.	248	37	SameLine	248	37
+token	Name	length	248	38	SameLine	248	38
+token	Punct	;	248	44	SameLine	248	44
+token	Name	s	248	46	SameLine	248	46
+token	Punct	++	248	47	SameLine	248	47
+token	Punct	)	248	49	SameLine	248	49
+token	Punct	{	248	51	SameLine	248	51
+token	Name	if	249	3	NewLine	249	3
+token	Punct	(	249	6	SameLine	249	6
+token	Name	FONT_CODES	249	7	SameLine	249	7
+token	Punct	[	249	17	SameLine	249	17
+token	Name	s	249	18	SameLine	249	18
+token	Punct	]	249	19	SameLine	249	19
+token	Punct	===	249	21	SameLine	249	21
+token	Name	c	249	25	SameLine	249	25
+token	Punct	)	249	26	SameLine	249	26
+token	Name	return	249	28	SameLine	249	28
+token	Name	s	249	35	SameLine	249	35
+token	Punct	;	249	36	SameLine	249	36
+token	Punct	}	250	2	NewLine	250	2
+token	Name	return	251	2	NewLine	251	2
+token	Number	0000000000000000	Integer	251	9	SameLine	251	9
+token	Punct	;	251	10	SameLine	251	10
+token	Punct	}	252	1	NewLine	252	1
+token	Name	function	256	1	NewLine	256	1
+token	Name	font_faults	256	10	SameLine	256	10
+token	Punct	(	256	21	SameLine	256	21
+token	Punct	)	256	22	SameLine	256	22
+token	Punct	{	256	29	SameLine	256	29
+token	Name	font_ready	257	2	NewLine	257	2
+token	Punct	(	257	12	SameLine	257	12
+token	Punct	)	257	13	SameLine	257	13
+token	Punct	;	257	14	SameLine	257	14
+token	Name	return	258	2	NewLine	258	2
+token	Name	FONT_FAULTS	258	9	SameLine	258	9
+token	Punct	.	258	20	SameLine	258	20
+token	Name	length	258	21	SameLine	258	21
+token	Punct	;	258	27	SameLine	258	27
+token	Punct	}	259	1	NewLine	259	1
+token	Name	function	264	1	NewLine	264	1
+token	Name	font_codes_width	264	10	SameLine	264	10
+token	Punct	(	264	26	SameLine	264	26
+token	Name	codes	264	27	SameLine	264	27
+token	Punct	,	264	39	SameLine	264	39
+token	Name	size	264	41	SameLine	264	41
+token	Punct	,	264	53	SameLine	264	53
+token	Name	spacing	264	55	SameLine	264	55
+token	Punct	)	264	70	SameLine	264	70
+token	Punct	{	264	80	SameLine	264	80
+token	Name	if	265	2	NewLine	265	2
+token	Punct	(	265	5	SameLine	265	5
+token	Name	codes	265	6	SameLine	265	6
+token	Punct	.	265	11	SameLine	265	11
+token	Name	length	265	12	SameLine	265	12
+token	Punct	===	265	19	SameLine	265	19
+token	Number	0000000000000000	Integer	265	23	SameLine	265	23
+token	Punct	)	265	24	SameLine	265	24
+token	Name	return	265	26	SameLine	265	26
+token	Number	0000000000000000	Integer	265	33	SameLine	265	33
+token	Punct	;	265	34	SameLine	265	34
+token	Name	let	266	2	NewLine	266	2
+token	Name	units	266	6	SameLine	266	6
+token	Punct	=	266	20	SameLine	266	20
+token	Number	0000000000000000	Integer	266	22	SameLine	266	22
+token	Punct	;	266	23	SameLine	266	23
+token	Name	for	267	2	NewLine	267	2
+token	Punct	(	267	6	SameLine	267	6
+token	Name	const	267	7	SameLine	267	7
+token	Name	c	267	13	SameLine	267	13
+token	Name	of	267	15	SameLine	267	15
+token	Name	codes	267	18	SameLine	267	18
+token	Punct	)	267	23	SameLine	267	23
+token	Name	units	267	25	SameLine	267	25
+token	Punct	+=	267	31	SameLine	267	31
+token	Name	FONT_DATA	267	34	SameLine	267	34
+token	Punct	[	267	43	SameLine	267	43
+token	Name	FONT_AT	267	44	SameLine	267	44
+token	Punct	[	267	51	SameLine	267	51
+token	Name	font_slot	267	52	SameLine	267	52
+token	Punct	(	267	61	SameLine	267	61
+token	Name	c	267	62	SameLine	267	62
+token	Punct	)	267	63	SameLine	267	63
+token	Punct	]	267	64	SameLine	267	64
+token	Punct	]	267	65	SameLine	267	65
+token	Punct	;	267	66	SameLine	267	66
+token	Name	return	268	2	NewLine	268	2
+token	Punct	(	268	9	SameLine	268	9
+token	Name	units	268	10	SameLine	268	10
+token	Punct	-	268	16	SameLine	268	16
+token	Name	FONT_GAP	268	18	SameLine	268	18
+token	Punct	)	268	26	SameLine	268	26
+token	Punct	*	268	28	SameLine	268	28
+token	Name	size	268	30	SameLine	268	30
+token	Punct	/	268	35	SameLine	268	35
+token	Name	FONT_CAP	268	37	SameLine	268	37
+token	Punct	+	268	46	SameLine	268	46
+token	Name	spacing	268	48	SameLine	268	48
+token	Punct	*	268	56	SameLine	268	56
+token	Name	size	268	58	SameLine	268	58
+token	Punct	*	268	63	SameLine	268	63
+token	Name	toNumber	268	65	SameLine	268	65
+token	Punct	(	268	73	SameLine	268	73
+token	Name	codes	268	74	SameLine	268	74
+token	Punct	.	268	79	SameLine	268	79
+token	Name	length	268	80	SameLine	268	80
+token	Punct	-	268	87	SameLine	268	87
+token	Number	3ff0000000000000	Integer	268	89	SameLine	268	89
+token	Punct	)	268	90	SameLine	268	90
+token	Punct	;	268	91	SameLine	268	91
+token	Punct	}	269	1	NewLine	269	1
+token	Name	function	272	1	NewLine	272	1
+token	Name	font_codes_draw	272	10	SameLine	272	10
+token	Punct	(	272	25	SameLine	272	25
+token	Name	codes	272	26	SameLine	272	26
+token	Punct	,	272	38	SameLine	272	38
+token	Name	x	272	40	SameLine	272	40
+token	Punct	,	272	49	SameLine	272	49
+token	Name	y	272	51	SameLine	272	51
+token	Punct	,	272	60	SameLine	272	60
+token	Name	style	272	62	SameLine	272	62
+token	Punct	,	272	78	SameLine	272	78
+token	Name	out	272	80	SameLine	272	80
+token	Punct	)	272	98	SameLine	272	98
+token	Punct	{	272	106	SameLine	272	106
+token	Name	const	273	2	NewLine	273	2
+token	Name	k	273	8	SameLine	273	8
+token	Punct	=	273	18	SameLine	273	18
+token	Name	style	273	20	SameLine	273	20
+token	Punct	.	273	25	SameLine	273	25
+token	Name	size	273	26	SameLine	273	26
+token	Punct	/	273	31	SameLine	273	31
+token	Name	FONT_CAP	273	33	SameLine	273	33
+token	Punct	;	273	41	SameLine	273	41
+token	Name	let	274	2	NewLine	274	2
+token	Name	pen	274	6	SameLine	274	6
+token	Punct	=	274	18	SameLine	274	18
+token	Name	x	274	20	SameLine	274	20
+token	Punct	;	274	21	SameLine	274	21
+token	Name	for	275	2	NewLine	275	2
+token	Punct	(	275	6	SameLine	275	6
+token	Name	const	275	7	SameLine	275	7
+token	Name	c	275	13	SameLine	275	13
+token	Name	of	275	15	SameLine	275	15
+token	Name	codes	275	18	SameLine	275	18
+token	Punct	)	275	23	SameLine	275	23
+token	Punct	{	275	25	SameLine	275	25
+token	Name	const	276	3	NewLine	276	3
+token	Name	at	276	9	SameLine	276	9
+token	Punct	=	276	17	SameLine	276	17
+token	Name	FONT_AT	276	19	SameLine	276	19
+token	Punct	[	276	26	SameLine	276	26
+token	Name	font_slot	276	27	SameLine	276	27
+token	Punct	(	276	36	SameLine	276	36
+token	Name	c	276	37	SameLine	276	37
+token	Punct	)	276	38	SameLine	276	38
+token	Punct	]	276	39	SameLine	276	39
+token	Punct	;	276	40	SameLine	276	40
+token	Name	const	277	3	NewLine	277	3
+token	Name	parts	277	9	SameLine	277	9
+token	Punct	=	277	20	SameLine	277	20
+token	Name	toI64	277	22	SameLine	277	22
+token	Punct	(	277	27	SameLine	277	27
+token	Name	FONT_DATA	277	28	SameLine	277	28
+token	Punct	[	277	37	SameLine	277	37
+token	Name	at	277	38	SameLine	277	38
+token	Punct	+	277	41	SameLine	277	41
+token	Number	3ff0000000000000	Integer	277	43	SameLine	277	43
+token	Punct	]	277	44	SameLine	277	44
+token	Punct	)	277	45	SameLine	277	45
+token	Punct	;	277	46	SameLine	277	46
+token	Name	let	278	3	NewLine	278	3
+token	Name	p	278	7	SameLine	278	7
+token	Punct	=	278	14	SameLine	278	14
+token	Name	at	278	16	SameLine	278	16
+token	Punct	+	278	19	SameLine	278	19
+token	Number	4000000000000000	Integer	278	21	SameLine	278	21
+token	Punct	;	278	22	SameLine	278	22
+token	Name	for	279	3	NewLine	279	3
+token	Punct	(	279	7	SameLine	279	7
+token	Name	let	279	8	SameLine	279	8
+token	Name	q	279	12	SameLine	279	12
+token	Punct	=	279	19	SameLine	279	19
+token	Number	0000000000000000	Integer	279	21	SameLine	279	21
+token	Punct	;	279	22	SameLine	279	22
+token	Name	q	279	24	SameLine	279	24
+token	Punct	<	279	26	SameLine	279	26
+token	Name	parts	279	28	SameLine	279	28
+token	Punct	;	279	33	SameLine	279	33
+token	Name	q	279	35	SameLine	279	35
+token	Punct	++	279	36	SameLine	279	36
+token	Punct	)	279	38	SameLine	279	38
+token	Punct	{	279	40	SameLine	279	40
+token	Name	const	280	4	NewLine	280	4
+token	Name	n	280	10	SameLine	280	10
+token	Punct	=	280	17	SameLine	280	17
+token	Name	toI64	280	19	SameLine	280	19
+token	Punct	(	280	24	SameLine	280	24
+token	Name	FONT_DATA	280	25	SameLine	280	25
+token	Punct	[	280	34	SameLine	280	34
+token	Name	p	280	35	SameLine	280	35
+token	Punct	]	280	36	SameLine	280	36
+token	Punct	)	280	37	SameLine	280	37
+token	Punct	;	280	38	SameLine	280	38
+token	Name	const	281	4	NewLine	281	4
+token	Name	pts	281	10	SameLine	281	10
+token	Punct	=	281	24	SameLine	281	24
+token	Punct	[	281	26	SameLine	281	26
+token	Punct	]	281	27	SameLine	281	27
+token	Punct	;	281	28	SameLine	281	28
+token	Name	for	282	4	NewLine	282	4
+token	Punct	(	282	8	SameLine	282	8
+token	Name	let	282	9	SameLine	282	9
+token	Name	v	282	13	SameLine	282	13
+token	Punct	=	282	20	SameLine	282	20
+token	Number	0000000000000000	Integer	282	22	SameLine	282	22
+token	Punct	;	282	23	SameLine	282	23
+token	Name	v	282	25	SameLine	282	25
+token	Punct	<	282	27	SameLine	282	27
+token	Name	n	282	29	SameLine	282	29
+token	Punct	;	282	30	SameLine	282	30
+token	Name	v	282	32	SameLine	282	32
+token	Punct	++	282	33	SameLine	282	33
+token	Punct	)	282	35	SameLine	282	35
+token	Punct	{	282	37	SameLine	282	37
+token	Name	const	283	5	NewLine	283	5
+token	Name	gx	283	11	SameLine	283	11
+token	Punct	=	283	22	SameLine	283	22
+token	Name	FONT_DATA	283	24	SameLine	283	24
+token	Punct	[	283	33	SameLine	283	33
+token	Name	p	283	34	SameLine	283	34
+token	Punct	+	283	36	SameLine	283	36
+token	Number	3ff0000000000000	Integer	283	38	SameLine	283	38
+token	Punct	+	283	40	SameLine	283	40
+token	Number	4000000000000000	Integer	283	42	SameLine	283	42
+token	Punct	*	283	44	SameLine	283	44
+token	Name	v	283	46	SameLine	283	46
+token	Punct	]	283	47	SameLine	283	47
+token	Punct	;	283	48	SameLine	283	48
+token	Name	const	284	5	NewLine	284	5
+token	Name	gy	284	11	SameLine	284	11
+token	Punct	=	284	22	SameLine	284	22
+token	Name	FONT_DATA	284	24	SameLine	284	24
+token	Punct	[	284	33	SameLine	284	33
+token	Name	p	284	34	SameLine	284	34
+token	Punct	+	284	36	SameLine	284	36
+token	Number	4000000000000000	Integer	284	38	SameLine	284	38
+token	Punct	+	284	40	SameLine	284	40
+token	Number	4000000000000000	Integer	284	42	SameLine	284	42
+token	Punct	*	284	44	SameLine	284	44
+token	Name	v	284	46	SameLine	284	46
+token	Punct	]	284	47	SameLine	284	47
+token	Punct	;	284	48	SameLine	284	48
+token	Name	pts	285	5	NewLine	285	5
+token	Punct	.	285	8	SameLine	285	8
+token	Name	push	285	9	SameLine	285	9
+token	Punct	(	285	13	SameLine	285	13
+token	Name	pen	285	14	SameLine	285	14
+token	Punct	+	285	18	SameLine	285	18
+token	Punct	(	285	20	SameLine	285	20
+token	Name	gx	285	21	SameLine	285	21
+token	Punct	+	285	24	SameLine	285	24
+token	Name	style	285	26	SameLine	285	26
+token	Punct	.	285	31	SameLine	285	31
+token	Name	slant	285	32	SameLine	285	32
+token	Punct	*	285	38	SameLine	285	38
+token	Punct	(	285	40	SameLine	285	40
+token	Name	FONT_CAP	285	41	SameLine	285	41
+token	Punct	-	285	50	SameLine	285	50
+token	Name	gy	285	52	SameLine	285	52
+token	Punct	)	285	54	SameLine	285	54
+token	Punct	)	285	55	SameLine	285	55
+token	Punct	*	285	57	SameLine	285	57
+token	Name	k	285	59	SameLine	285	59
+token	Punct	)	285	60	SameLine	285	60
+token	Punct	;	285	61	SameLine	285	61
+token	Name	pts	286	5	NewLine	286	5
+token	Punct	.	286	8	SameLine	286	8
+token	Name	push	286	9	SameLine	286	9
+token	Punct	(	286	13	SameLine	286	13
+token	Name	y	286	14	SameLine	286	14
+token	Punct	+	286	16	SameLine	286	16
+token	Name	gy	286	18	SameLine	286	18
+token	Punct	*	286	21	SameLine	286	21
+token	Name	k	286	23	SameLine	286	23
+token	Punct	)	286	24	SameLine	286	24
+token	Punct	;	286	25	SameLine	286	25
+token	Punct	}	287	4	NewLine	287	4
+token	Name	out	288	4	NewLine	288	4
+token	Punct	.	288	7	SameLine	288	7
+token	Name	push	288	8	SameLine	288	8
+token	Punct	(	288	12	SameLine	288	12
+token	Punct	{	288	13	SameLine	288	13
+token	Name	pts	288	15	SameLine	288	15
+token	Punct	:	288	18	SameLine	288	18
+token	Name	pts	288	20	SameLine	288	20
+token	Punct	,	288	23	SameLine	288	23
+token	Name	r	288	25	SameLine	288	25
+token	Punct	:	288	26	SameLine	288	26
+token	Name	style	288	28	SameLine	288	28
+token	Punct	.	288	33	SameLine	288	33
+token	Name	r	288	34	SameLine	288	34
+token	Punct	,	288	35	SameLine	288	35
+token	Name	g	288	37	SameLine	288	37
+token	Punct	:	288	38	SameLine	288	38
+token	Name	style	288	40	SameLine	288	40
+token	Punct	.	288	45	SameLine	288	45
+token	Name	g	288	46	SameLine	288	46
+token	Punct	,	288	47	SameLine	288	47
+token	Name	b	288	49	SameLine	288	49
+token	Punct	:	288	50	SameLine	288	50
+token	Name	style	288	52	SameLine	288	52
+token	Punct	.	288	57	SameLine	288	57
+token	Name	b	288	58	SameLine	288	58
+token	Punct	,	288	59	SameLine	288	59
+token	Name	a	288	61	SameLine	288	61
+token	Punct	:	288	62	SameLine	288	62
+token	Name	style	288	64	SameLine	288	64
+token	Punct	.	288	69	SameLine	288	69
+token	Name	a	288	70	SameLine	288	70
+token	Punct	,	288	71	SameLine	288	71
+token	Name	add	288	73	SameLine	288	73
+token	Punct	:	288	76	SameLine	288	76
+token	Name	style	288	78	SameLine	288	78
+token	Punct	.	288	83	SameLine	288	83
+token	Name	add	288	84	SameLine	288	84
+token	Punct	,	288	87	SameLine	288	87
+token	Name	layer	288	89	SameLine	288	89
+token	Punct	:	288	94	SameLine	288	94
+token	Name	style	288	96	SameLine	288	96
+token	Punct	.	288	101	SameLine	288	101
+token	Name	layer	288	102	SameLine	288	102
+token	Punct	,	288	107	SameLine	288	107
+token	Name	depth	288	109	SameLine	288	109
+token	Punct	:	288	114	SameLine	288	114
+token	Name	style	288	116	SameLine	288	116
+token	Punct	.	288	121	SameLine	288	121
+token	Name	depth	288	122	SameLine	288	122
+token	Punct	}	288	128	SameLine	288	128
+token	Punct	)	288	129	SameLine	288	129
+token	Punct	;	288	130	SameLine	288	130
+token	Name	p	289	4	NewLine	289	4
+token	Punct	+=	289	6	SameLine	289	6
+token	Number	3ff0000000000000	Integer	289	9	SameLine	289	9
+token	Punct	+	289	11	SameLine	289	11
+token	Number	4000000000000000	Integer	289	13	SameLine	289	13
+token	Punct	*	289	15	SameLine	289	15
+token	Name	n	289	17	SameLine	289	17
+token	Punct	;	289	18	SameLine	289	18
+token	Punct	}	290	3	NewLine	290	3
+token	Name	pen	291	3	NewLine	291	3
+token	Punct	+=	291	7	SameLine	291	7
+token	Name	FONT_DATA	291	10	SameLine	291	10
+token	Punct	[	291	19	SameLine	291	19
+token	Name	at	291	20	SameLine	291	20
+token	Punct	]	291	22	SameLine	291	22
+token	Punct	*	291	24	SameLine	291	24
+token	Name	k	291	26	SameLine	291	26
+token	Punct	+	291	28	SameLine	291	28
+token	Name	style	291	30	SameLine	291	30
+token	Punct	.	291	35	SameLine	291	35
+token	Name	spacing	291	36	SameLine	291	36
+token	Punct	*	291	44	SameLine	291	44
+token	Name	style	291	46	SameLine	291	46
+token	Punct	.	291	51	SameLine	291	51
+token	Name	size	291	52	SameLine	291	52
+token	Punct	;	291	56	SameLine	291	56
+token	Punct	}	292	2	NewLine	292	2
+token	Punct	}	293	1	NewLine	293	1
+token	Name	function	296	1	NewLine	296	1
+token	Name	font_codes	296	10	SameLine	296	10
+token	Punct	(	296	20	SameLine	296	20
+token	Name	text	296	21	SameLine	296	21
+token	Punct	)	296	33	SameLine	296	33
+token	Punct	{	296	42	SameLine	296	42
+token	Name	const	297	2	NewLine	297	2
+token	Name	out	297	8	SameLine	297	8
+token	Punct	=	297	19	SameLine	297	19
+token	Punct	[	297	21	SameLine	297	21
+token	Punct	]	297	22	SameLine	297	22
+token	Punct	;	297	23	SameLine	297	23
+token	Name	for	298	2	NewLine	298	2
+token	Punct	(	298	6	SameLine	298	6
+token	Name	let	298	7	SameLine	298	7
+token	Name	i	298	11	SameLine	298	11
+token	Punct	=	298	18	SameLine	298	18
+token	Number	0000000000000000	Integer	298	20	SameLine	298	20
+token	Punct	;	298	21	SameLine	298	21
+token	Name	i	298	23	SameLine	298	23
+token	Punct	<	298	25	SameLine	298	25
+token	Name	text	298	27	SameLine	298	27
+token	Punct	.	298	31	SameLine	298	31
+token	Name	length	298	32	SameLine	298	32
+token	Punct	;	298	38	SameLine	298	38
+token	Name	i	298	40	SameLine	298	40
+token	Punct	++	298	41	SameLine	298	41
+token	Punct	)	298	43	SameLine	298	43
+token	Name	out	298	45	SameLine	298	45
+token	Punct	.	298	48	SameLine	298	48
+token	Name	push	298	49	SameLine	298	49
+token	Punct	(	298	53	SameLine	298	53
+token	Name	toI32	298	54	SameLine	298	54
+token	Punct	(	298	59	SameLine	298	59
+token	Name	text	298	60	SameLine	298	60
+token	Punct	.	298	64	SameLine	298	64
+token	Name	charCodeAt	298	65	SameLine	298	65
+token	Punct	(	298	75	SameLine	298	75
+token	Name	i	298	76	SameLine	298	76
+token	Punct	)	298	77	SameLine	298	77
+token	Punct	)	298	78	SameLine	298	78
+token	Punct	)	298	79	SameLine	298	79
+token	Punct	;	298	80	SameLine	298	80
+token	Name	return	299	2	NewLine	299	2
+token	Name	out	299	9	SameLine	299	9
+token	Punct	;	299	12	SameLine	299	12
+token	Punct	}	300	1	NewLine	300	1
+token	Name	function	302	1	NewLine	302	1
+token	Name	font_width	302	10	SameLine	302	10
+token	Punct	(	302	20	SameLine	302	20
+token	Name	text	302	21	SameLine	302	21
+token	Punct	,	302	33	SameLine	302	33
+token	Name	size	302	35	SameLine	302	35
+token	Punct	,	302	47	SameLine	302	47
+token	Name	spacing	302	49	SameLine	302	49
+token	Punct	)	302	64	SameLine	302	64
+token	Punct	{	302	74	SameLine	302	74
+token	Name	return	303	2	NewLine	303	2
+token	Name	font_codes_width	303	9	SameLine	303	9
+token	Punct	(	303	25	SameLine	303	25
+token	Name	font_codes	303	26	SameLine	303	26
+token	Punct	(	303	36	SameLine	303	36
+token	Name	text	303	37	SameLine	303	37
+token	Punct	)	303	41	SameLine	303	41
+token	Punct	,	303	42	SameLine	303	42
+token	Name	size	303	44	SameLine	303	44
+token	Punct	,	303	48	SameLine	303	48
+token	Name	spacing	303	50	SameLine	303	50
+token	Punct	)	303	57	SameLine	303	57
+token	Punct	;	303	58	SameLine	303	58
+token	Punct	}	304	1	NewLine	304	1
+token	Name	function	306	1	NewLine	306	1
+token	Name	font_draw	306	10	SameLine	306	10
+token	Punct	(	306	19	SameLine	306	19
+token	Name	text	306	20	SameLine	306	20
+token	Punct	,	306	32	SameLine	306	32
+token	Name	x	306	34	SameLine	306	34
+token	Punct	,	306	43	SameLine	306	43
+token	Name	y	306	45	SameLine	306	45
+token	Punct	,	306	54	SameLine	306	54
+token	Name	style	306	56	SameLine	306	56
+token	Punct	,	306	72	SameLine	306	72
+token	Name	out	306	74	SameLine	306	74
+token	Punct	)	306	92	SameLine	306	92
+token	Punct	{	306	100	SameLine	306	100
+token	Name	font_codes_draw	307	2	NewLine	307	2
+token	Punct	(	307	17	SameLine	307	17
+token	Name	font_codes	307	18	SameLine	307	18
+token	Punct	(	307	28	SameLine	307	28
+token	Name	text	307	29	SameLine	307	29
+token	Punct	)	307	33	SameLine	307	33
+token	Punct	,	307	34	SameLine	307	34
+token	Name	x	307	36	SameLine	307	36
+token	Punct	,	307	37	SameLine	307	37
+token	Name	y	307	39	SameLine	307	39
+token	Punct	,	307	40	SameLine	307	40
+token	Name	style	307	42	SameLine	307	42
+token	Punct	,	307	47	SameLine	307	47
+token	Name	out	307	49	SameLine	307	49
+token	Punct	)	307	52	SameLine	307	52
+token	Punct	;	307	53	SameLine	307	53
+token	Punct	}	308	1	NewLine	308	1
+token	End	309	1	NewLine	309	1

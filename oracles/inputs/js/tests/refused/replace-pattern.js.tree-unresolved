@@ -1,0 +1,28 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	Expression
+n	2	1	Call
+n	3	1	Member
+n	4	1	Name
+a	5	1	console
+a	5	2	Unresolved
+a	5	3	2	1
+a	4	2	log
+a	4	3	2	8
+n	3	2	Single
+n	6	1	Call
+n	7	1	Member
+n	8	1	Text
+a	9	1	abc
+a	8	2	replace
+a	8	3	2	18
+n	7	2	Single
+n	10	1	Text
+a	11	1	b
+n	7	2	Single
+n	12	1	Text
+a	13	1	$&$&
+a	7	3	2	26
+a	3	3	2	12
+n	1	scoping	Scoped
+a	1	capture	CapturesNothing

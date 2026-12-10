@@ -1,0 +1,372 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	Declare
+a	2	1	Let
+n	2	2	Declarator
+n	3	pattern	Leaf
+n	4	1	ToName
+a	5	1	a
+a	5	2	Unresolved
+a	5	3	3	5
+n	3	init	Initialized
+n	6	1	Text
+a	7	1	abc
+a	3	at	3	5
+n	1	statements	Declare
+a	8	1	Let
+n	8	2	Declarator
+n	9	pattern	Leaf
+n	10	1	ToName
+a	11	1	b
+a	11	2	Unresolved
+a	11	3	4	5
+n	9	init	Initialized
+n	12	1	Binary
+a	13	1	Add
+n	13	2	Text
+a	14	1	ab
+n	13	3	Text
+a	15	1	c
+a	13	4	4	22
+a	9	at	4	5
+n	1	statements	Expression
+n	16	1	Call
+n	17	1	Member
+n	18	1	Name
+a	19	1	console
+a	19	2	Unresolved
+a	19	3	5	1
+a	18	2	log
+a	18	3	5	8
+n	17	2	Single
+n	20	1	Conditional
+n	21	1	Binary
+a	22	1	StrictEqual
+n	22	2	Name
+a	23	1	a
+a	23	2	Unresolved
+a	23	3	5	13
+n	22	3	Name
+a	24	1	b
+a	24	2	Unresolved
+a	24	3	5	19
+a	22	4	5	15
+n	21	2	Number
+a	25	1	3ff0000000000000
+a	25	2	Integer
+n	21	3	Number
+a	26	1	0000000000000000
+a	26	2	Integer
+n	17	2	Single
+n	27	1	Conditional
+n	28	1	Binary
+a	29	1	StrictNotEqual
+n	29	2	Name
+a	30	1	a
+a	30	2	Unresolved
+a	30	3	5	30
+n	29	3	Name
+a	31	1	b
+a	31	2	Unresolved
+a	31	3	5	36
+a	29	4	5	32
+n	28	2	Number
+a	32	1	3ff0000000000000
+a	32	2	Integer
+n	28	3	Number
+a	33	1	0000000000000000
+a	33	2	Integer
+a	17	3	5	12
+n	1	statements	Expression
+n	34	1	Call
+n	35	1	Member
+n	36	1	Name
+a	37	1	console
+a	37	2	Unresolved
+a	37	3	6	1
+a	36	2	log
+a	36	3	6	8
+n	35	2	Single
+n	38	1	Conditional
+n	39	1	Binary
+a	40	1	StrictEqual
+n	40	2	Text
+a	41	1	abd
+n	40	3	Name
+a	42	1	a
+a	42	2	Unresolved
+a	42	3	6	23
+a	40	4	6	19
+n	39	2	Number
+a	43	1	3ff0000000000000
+a	43	2	Integer
+n	39	3	Number
+a	44	1	0000000000000000
+a	44	2	Integer
+n	35	2	Single
+n	45	1	Conditional
+n	46	1	Binary
+a	47	1	StrictEqual
+n	47	2	Text
+a	48	1	ab
+n	47	3	Name
+a	49	1	a
+a	49	2	Unresolved
+a	49	3	6	43
+a	47	4	6	39
+n	46	2	Number
+a	50	1	3ff0000000000000
+a	50	2	Integer
+n	46	3	Number
+a	51	1	0000000000000000
+a	51	2	Integer
+n	35	2	Single
+n	52	1	Conditional
+n	53	1	Binary
+a	54	1	StrictEqual
+n	54	2	Text
+a	55	1	
+n	54	3	Text
+a	56	1	
+a	54	4	6	57
+n	53	2	Number
+a	57	1	3ff0000000000000
+a	57	2	Integer
+n	53	3	Number
+a	58	1	0000000000000000
+a	58	2	Integer
+a	35	3	6	12
+n	1	statements	Expression
+n	59	1	Call
+n	60	1	Member
+n	61	1	Name
+a	62	1	console
+a	62	2	Unresolved
+a	62	3	7	1
+a	61	2	log
+a	61	3	7	8
+n	60	2	Single
+n	63	1	Conditional
+n	64	1	Binary
+a	65	1	StrictEqual
+n	65	2	Text
+a	66	1	1
+n	65	3	Number
+a	67	1	3ff0000000000000
+a	67	2	Integer
+a	65	4	7	17
+n	64	2	Number
+a	68	1	3ff0000000000000
+a	68	2	Integer
+n	64	3	Number
+a	69	1	0000000000000000
+a	69	2	Integer
+n	60	2	Single
+n	70	1	Conditional
+n	71	1	Binary
+a	72	1	StrictNotEqual
+n	72	2	Number
+a	73	1	3ff0000000000000
+a	73	2	Integer
+n	72	3	Text
+a	74	1	1
+a	72	4	7	34
+n	71	2	Number
+a	75	1	3ff0000000000000
+a	75	2	Integer
+n	71	3	Number
+a	76	1	0000000000000000
+a	76	2	Integer
+a	60	3	7	12
+n	1	statements	Declare
+a	77	1	Let
+n	77	2	Declarator
+n	78	pattern	Leaf
+n	79	1	ToName
+a	80	1	hits
+a	80	2	Unresolved
+a	80	3	8	5
+n	78	init	Initialized
+n	81	1	Number
+a	82	1	0000000000000000
+a	82	2	Integer
+a	78	at	8	5
+n	1	statements	Declare
+a	83	1	Let
+n	83	2	Declarator
+n	84	pattern	Leaf
+n	85	1	ToName
+a	86	1	word
+a	86	2	Unresolved
+a	86	3	9	5
+n	84	init	Initialized
+n	87	1	Text
+a	88	1	
+a	84	at	9	5
+n	1	statements	For
+n	89	1	ForLoop
+a	90	names	i
+n	90	init	Declare
+a	91	1	Let
+n	91	2	Declarator
+n	92	pattern	Leaf
+n	93	1	ToName
+a	94	1	i
+a	94	2	Unresolved
+a	94	3	10	10
+n	92	init	Initialized
+n	95	1	Number
+a	96	1	0000000000000000
+a	96	2	Integer
+a	92	at	10	10
+n	90	test	Tested
+n	97	1	Binary
+a	98	1	Less
+n	98	2	Name
+a	99	1	i
+a	99	2	Unresolved
+a	99	3	10	22
+n	98	3	Number
+a	100	1	4018000000000000
+a	100	2	Integer
+a	98	4	10	24
+n	90	update	Updated
+n	101	1	Update
+n	102	1	ToName
+a	103	1	i
+a	103	2	Unresolved
+a	103	3	10	29
+a	102	2	Increment
+a	102	3	Postfix
+a	102	4	10	29
+n	90	body	BlockStatement
+n	104	1	Block
+n	105	statements	Expression
+n	106	1	Assign
+n	107	1	ToName
+a	108	1	word
+a	108	2	Unresolved
+a	108	3	11	3
+a	107	2	Combine	Add
+n	107	3	Text
+a	109	1	z
+a	107	4	11	3
+n	105	statements	If
+n	110	1	Binary
+a	111	1	StrictEqual
+n	111	2	Name
+a	112	1	word
+a	112	2	Unresolved
+a	112	3	12	7
+n	111	3	Text
+a	113	1	zzzz
+a	111	4	12	12
+n	110	2	Expression
+n	114	1	Assign
+n	115	1	ToName
+a	116	1	hits
+a	116	2	Unresolved
+a	116	3	12	24
+a	115	2	Set
+n	115	3	Binary
+a	117	1	Add
+n	117	2	Name
+a	118	1	hits
+a	118	2	Unresolved
+a	118	3	12	31
+n	117	3	Number
+a	119	1	4024000000000000
+a	119	2	Integer
+a	117	4	12	36
+a	115	4	12	24
+n	110	3	Empty
+n	105	statements	If
+n	121	1	Binary
+a	122	1	StrictNotEqual
+n	122	2	Name
+a	123	1	word
+a	123	2	Unresolved
+a	123	3	13	7
+n	122	3	Text
+a	124	1	zz
+a	122	4	13	12
+n	121	2	Expression
+n	125	1	Update
+n	126	1	ToName
+a	127	1	hits
+a	127	2	Unresolved
+a	127	3	13	22
+a	126	2	Increment
+a	126	3	Postfix
+a	126	4	13	22
+n	121	3	Empty
+n	105	scoping	Unscoped
+a	105	capture	CapturesNothing
+a	90	capture	CapturesNothing
+n	1	statements	Expression
+n	130	1	Call
+n	131	1	Member
+n	132	1	Name
+a	133	1	console
+a	133	2	Unresolved
+a	133	3	15	1
+a	132	2	log
+a	132	3	15	8
+n	131	2	Single
+n	134	1	Name
+a	135	1	hits
+a	135	2	Unresolved
+a	135	3	15	13
+a	131	3	15	12
+n	1	statements	Switch
+n	136	1	SwitchStatement
+n	137	discriminant	Name
+a	138	1	b
+a	138	2	Unresolved
+a	138	3	16	9
+n	137	cases	Case
+n	139	test	Matches
+n	140	1	Text
+a	141	1	ab
+n	139	statements	Expression
+n	142	1	Call
+n	143	1	Member
+n	144	1	Name
+a	145	1	console
+a	145	2	Unresolved
+a	145	3	18	5
+a	144	2	log
+a	144	3	18	12
+n	143	2	Single
+n	146	1	Text
+a	147	1	no
+a	143	3	18	16
+n	139	statements	Break
+a	148	1	Unlabelled
+n	137	cases	Case
+n	149	test	Matches
+n	150	1	Text
+a	151	1	abc
+n	149	statements	Expression
+n	152	1	Call
+n	153	1	Member
+n	154	1	Name
+a	155	1	console
+a	155	2	Unresolved
+a	155	3	21	5
+a	154	2	log
+a	154	3	21	12
+n	153	2	Single
+n	156	1	Text
+a	157	1	yes
+a	153	3	21	16
+n	149	statements	Break
+a	158	1	Unlabelled
+n	137	scoping	Unscoped
+a	137	capture	CapturesNothing
+n	1	scoping	Scoped
+a	160	1	a
+a	160	1	b
+a	160	1	hits
+a	160	1	word
+a	1	capture	CapturesNothing

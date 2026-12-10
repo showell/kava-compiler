@@ -1,0 +1,2 @@
+kava-tree 1
+fault	4	3	SyntaxError: A class may only have one constructor

@@ -1,0 +1,263 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	FunctionDeclaration
+n	2	1	FunctionDefinition
+a	3	name	buffer
+a	3	parameters	w
+a	3	parameters	h
+n	3	binding	Plain
+a	3	names	w
+a	3	names	h
+n	3	statements	Return
+n	5	1	Call
+n	6	1	Name
+a	7	1	raster_black
+a	7	2	Unresolved
+a	7	3	14	9
+n	6	2	Single
+n	8	1	Name
+a	9	1	w
+a	9	2	Unresolved
+a	9	3	14	22
+n	6	2	Single
+n	10	1	Name
+a	11	1	h
+a	11	2	Unresolved
+a	11	3	14	25
+a	6	3	14	21
+a	3	capture	CapturesNothing
+a	3	form	Ordinary
+a	3	at	13	1
+a	2	2	Unresolved
+n	1	statements	FunctionDeclaration
+n	12	1	FunctionDefinition
+a	13	name	draw
+a	13	parameters	t
+a	13	parameters	px
+a	13	parameters	w
+a	13	parameters	h
+n	13	binding	Plain
+a	13	names	t
+a	13	names	px
+a	13	names	w
+a	13	names	h
+a	13	names	black
+n	13	statements	Declare
+a	15	1	Const
+n	15	2	Declarator
+n	16	pattern	Leaf
+n	17	1	ToName
+a	18	1	black
+a	18	2	Unresolved
+a	18	3	20	8
+n	16	init	Initialized
+n	19	1	Call
+n	20	1	Name
+a	21	1	pack
+a	21	2	Unresolved
+a	21	3	20	23
+n	20	2	Single
+n	22	1	Number
+a	23	1	0000000000000000
+a	23	2	Integer
+n	20	2	Single
+n	24	1	Number
+a	25	1	0000000000000000
+a	25	2	Integer
+n	20	2	Single
+n	26	1	Number
+a	27	1	0000000000000000
+a	27	2	Integer
+n	20	2	Single
+n	28	1	Number
+a	29	1	406fe00000000000
+a	29	2	Integer
+a	20	3	20	27
+a	16	at	20	8
+n	13	statements	For
+n	30	1	ForLoop
+a	31	names	i
+n	31	init	Declare
+a	32	1	Let
+n	32	2	Declarator
+n	33	pattern	Leaf
+n	34	1	ToName
+a	35	1	i
+a	35	2	Unresolved
+a	35	3	21	11
+n	33	init	Initialized
+n	36	1	Number
+a	37	1	0000000000000000
+a	37	2	Integer
+a	33	at	21	11
+n	31	test	Tested
+n	38	1	Binary
+a	39	1	Less
+n	39	2	Name
+a	40	1	i
+a	40	2	Unresolved
+a	40	3	21	23
+n	39	3	Binary
+a	41	1	Multiply
+n	41	2	Name
+a	42	1	w
+a	42	2	Unresolved
+a	42	3	21	27
+n	41	3	Name
+a	43	1	h
+a	43	2	Unresolved
+a	43	3	21	31
+a	41	4	21	29
+a	39	4	21	25
+n	31	update	Updated
+n	44	1	Update
+n	45	1	ToName
+a	46	1	i
+a	46	2	Unresolved
+a	46	3	21	34
+a	45	2	Increment
+a	45	3	Postfix
+a	45	4	21	34
+n	31	body	Expression
+n	47	1	Assign
+n	48	1	ToIndex
+n	49	1	Name
+a	50	1	px
+a	50	2	Unresolved
+a	50	3	21	39
+n	49	2	Name
+a	51	1	i
+a	51	2	Unresolved
+a	51	3	21	42
+a	48	2	Set
+n	48	3	Name
+a	52	1	black
+a	52	2	Unresolved
+a	52	3	21	47
+a	48	4	21	39
+a	31	capture	CapturesNothing
+n	13	statements	Return
+n	53	1	Call
+n	54	1	Name
+a	55	1	raster
+a	55	2	Unresolved
+a	55	3	22	9
+n	54	2	Single
+n	56	1	Call
+n	57	1	Name
+a	58	1	frame
+a	58	2	Unresolved
+a	58	3	22	16
+n	57	2	Single
+n	59	1	Name
+a	60	1	t
+a	60	2	Unresolved
+a	60	3	22	22
+n	57	2	Single
+n	61	1	Call
+n	62	1	Name
+a	63	1	toNumber
+a	63	2	Unresolved
+a	63	3	22	25
+n	62	2	Single
+n	64	1	Name
+a	65	1	w
+a	65	2	Unresolved
+a	65	3	22	34
+a	62	3	22	33
+n	57	2	Single
+n	66	1	Call
+n	67	1	Name
+a	68	1	toNumber
+a	68	2	Unresolved
+a	68	3	22	38
+n	67	2	Single
+n	69	1	Name
+a	70	1	h
+a	70	2	Unresolved
+a	70	3	22	47
+a	67	3	22	46
+a	57	3	22	21
+n	54	2	Single
+n	71	1	Name
+a	72	1	w
+a	72	2	Unresolved
+a	72	3	22	52
+n	54	2	Single
+n	73	1	Name
+a	74	1	h
+a	74	2	Unresolved
+a	74	3	22	55
+n	54	2	Single
+n	75	1	Name
+a	76	1	px
+a	76	2	Unresolved
+a	76	3	22	64
+a	54	3	22	15
+a	13	capture	CapturesNothing
+a	13	form	Ordinary
+a	13	at	19	1
+a	12	2	Unresolved
+n	1	statements	Declare
+a	77	1	Let
+n	77	2	Declarator
+n	78	pattern	Leaf
+n	79	1	ToName
+a	80	1	warm
+a	80	2	Unresolved
+a	80	3	28	9
+n	78	init	Initialized
+n	81	1	Call
+n	82	1	Name
+a	83	1	buffer
+a	83	2	Unresolved
+a	83	3	28	25
+n	82	2	Single
+n	84	1	Number
+a	85	1	3ff0000000000000
+a	85	2	Integer
+n	82	2	Single
+n	86	1	Number
+a	87	1	3ff0000000000000
+a	87	2	Integer
+a	82	3	28	31
+a	78	at	28	9
+n	1	statements	Declare
+a	88	1	Const
+n	88	2	Declarator
+n	89	pattern	Leaf
+n	90	1	ToName
+a	91	1	warmed
+a	91	2	Unresolved
+a	91	3	29	7
+n	89	init	Initialized
+n	92	1	Call
+n	93	1	Name
+a	94	1	draw
+a	94	2	Unresolved
+a	94	3	29	21
+n	93	2	Single
+n	95	1	Number
+a	96	1	0000000000000000
+a	96	2	Integer
+n	93	2	Single
+n	97	1	Name
+a	98	1	warm
+a	98	2	Unresolved
+a	98	3	29	35
+n	93	2	Single
+n	99	1	Number
+a	100	1	3ff0000000000000
+a	100	2	Integer
+n	93	2	Single
+n	101	1	Number
+a	102	1	3ff0000000000000
+a	102	2	Integer
+a	93	3	29	25
+a	89	at	29	7
+n	1	scoping	Scoped
+a	103	1	buffer
+a	103	1	draw
+a	103	1	warm
+a	103	1	warmed
+a	1	capture	Captures

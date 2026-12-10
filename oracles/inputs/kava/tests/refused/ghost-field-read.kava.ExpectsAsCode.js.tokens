@@ -1,0 +1,53 @@
+kava-tokens 1
+token	Name	class	2	1	NewLine	2	1
+token	Name	Ledger	2	7	SameLine	2	7
+token	Punct	{	2	14	SameLine	2	14
+token	Name	constructor	4	3	NewLine	4	3
+token	Punct	(	4	14	SameLine	4	14
+token	Punct	)	4	15	SameLine	4	15
+token	Punct	{	4	17	SameLine	4	17
+token	Name	this	4	19	SameLine	4	19
+token	Punct	.	4	23	SameLine	4	23
+token	Name	balance	4	24	SameLine	4	24
+token	Punct	=	4	32	SameLine	4	32
+token	Number	0000000000000000	Integer	4	34	SameLine	4	34
+token	Punct	;	4	35	SameLine	4	35
+token	Punct	}	4	37	SameLine	4	37
+token	Name	post	5	3	NewLine	5	3
+token	Punct	(	5	7	SameLine	5	7
+token	Name	amount	5	8	SameLine	5	8
+token	Punct	)	5	14	SameLine	5	14
+token	Punct	{	5	16	SameLine	5	16
+token	Name	this	5	18	SameLine	5	18
+token	Punct	.	5	22	SameLine	5	22
+token	Name	balance	5	23	SameLine	5	23
+token	Punct	+=	5	31	SameLine	5	31
+token	Name	amount	5	34	SameLine	5	34
+token	Punct	;	5	40	SameLine	5	40
+token	Punct	}	5	70	SameLine	5	70
+token	Punct	}	6	1	NewLine	6	1
+token	Name	const	7	1	NewLine	7	1
+token	Name	ledger	7	7	SameLine	7	7
+token	Punct	=	7	14	SameLine	7	14
+token	Name	new	7	16	SameLine	7	16
+token	Name	Ledger	7	20	SameLine	7	20
+token	Punct	(	7	26	SameLine	7	26
+token	Punct	)	7	27	SameLine	7	27
+token	Punct	;	7	28	SameLine	7	28
+token	Name	ledger	8	1	NewLine	8	1
+token	Punct	.	8	7	SameLine	8	7
+token	Name	post	8	8	SameLine	8	8
+token	Punct	(	8	12	SameLine	8	12
+token	Number	4008000000000000	Integer	8	13	SameLine	8	13
+token	Punct	)	8	14	SameLine	8	14
+token	Punct	;	8	15	SameLine	8	15
+token	Name	console	10	1	NewLine	10	1
+token	Punct	.	10	8	SameLine	10	8
+token	Name	log	10	9	SameLine	10	9
+token	Punct	(	10	12	SameLine	10	12
+token	Name	ledger	10	13	SameLine	10	13
+token	Punct	.	10	19	SameLine	10	19
+token	Name	total	10	20	SameLine	10	20
+token	Punct	)	10	25	SameLine	10	25
+token	Punct	;	10	26	SameLine	10	26
+token	End	11	1	NewLine	11	1

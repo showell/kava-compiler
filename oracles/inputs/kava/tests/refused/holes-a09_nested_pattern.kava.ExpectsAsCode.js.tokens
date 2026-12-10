@@ -1,0 +1,68 @@
+kava-tokens 1
+token	Name	function	2	1	NewLine	2	1
+token	Name	g	2	10	SameLine	2	10
+token	Punct	(	2	11	SameLine	2	11
+token	Punct	)	2	12	SameLine	2	12
+token	Punct	{	2	19	SameLine	2	19
+token	Name	const	3	3	NewLine	3	3
+token	Name	xs	3	9	SameLine	3	9
+token	Punct	=	3	19	SameLine	3	19
+token	Punct	[	3	21	SameLine	3	21
+token	Punct	]	3	22	SameLine	3	22
+token	Punct	;	3	23	SameLine	3	23
+token	Punct	[	4	3	NewLine	4	3
+token	Punct	[	4	4	SameLine	4	4
+token	Name	xs	4	5	SameLine	4	5
+token	Punct	[	4	7	SameLine	4	7
+token	Number	4008000000000000	Integer	4	8	SameLine	4	8
+token	Punct	]	4	9	SameLine	4	9
+token	Punct	]	4	10	SameLine	4	10
+token	Punct	]	4	11	SameLine	4	11
+token	Punct	=	4	13	SameLine	4	13
+token	Punct	[	4	15	SameLine	4	15
+token	Punct	[	4	16	SameLine	4	16
+token	Number	3ff0000000000000	Integer	4	17	SameLine	4	17
+token	Punct	]	4	18	SameLine	4	18
+token	Punct	]	4	19	SameLine	4	19
+token	Punct	;	4	20	SameLine	4	20
+token	Punct	(	5	3	NewLine	5	3
+token	Punct	{	5	4	SameLine	5	4
+token	Name	a	5	6	SameLine	5	6
+token	Punct	:	5	7	SameLine	5	7
+token	Punct	{	5	9	SameLine	5	9
+token	Name	b	5	11	SameLine	5	11
+token	Punct	:	5	12	SameLine	5	12
+token	Name	xs	5	14	SameLine	5	14
+token	Punct	[	5	16	SameLine	5	16
+token	Number	4014000000000000	Integer	5	17	SameLine	5	17
+token	Punct	]	5	18	SameLine	5	18
+token	Punct	}	5	20	SameLine	5	20
+token	Punct	}	5	22	SameLine	5	22
+token	Punct	=	5	24	SameLine	5	24
+token	Punct	{	5	26	SameLine	5	26
+token	Name	a	5	28	SameLine	5	28
+token	Punct	:	5	29	SameLine	5	29
+token	Punct	{	5	31	SameLine	5	31
+token	Name	b	5	33	SameLine	5	33
+token	Punct	:	5	34	SameLine	5	34
+token	Number	3ff0000000000000	Integer	5	36	SameLine	5	36
+token	Punct	}	5	38	SameLine	5	38
+token	Punct	}	5	40	SameLine	5	40
+token	Punct	)	5	41	SameLine	5	41
+token	Punct	;	5	42	SameLine	5	42
+token	Name	return	6	3	NewLine	6	3
+token	Name	xs	6	10	SameLine	6	10
+token	Punct	.	6	12	SameLine	6	12
+token	Name	length	6	13	SameLine	6	13
+token	Punct	;	6	19	SameLine	6	19
+token	Punct	}	7	1	NewLine	7	1
+token	Name	console	8	1	NewLine	8	1
+token	Punct	.	8	8	SameLine	8	8
+token	Name	log	8	9	SameLine	8	9
+token	Punct	(	8	12	SameLine	8	12
+token	Name	g	8	13	SameLine	8	13
+token	Punct	(	8	14	SameLine	8	14
+token	Punct	)	8	15	SameLine	8	15
+token	Punct	)	8	16	SameLine	8	16
+token	Punct	;	8	17	SameLine	8	17
+token	End	9	1	NewLine	9	1

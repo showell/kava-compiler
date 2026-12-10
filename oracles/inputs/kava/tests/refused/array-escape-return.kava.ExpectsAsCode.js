@@ -1,0 +1,6 @@
+// refused: type: `xs` is number[], and `f` has no result type, so untyped code could change it: give it the result type `number[]` (line 4, column 10)
+function f() {
+  const xs           = [1];
+  return xs;
+}
+console.log(f());

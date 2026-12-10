@@ -1,0 +1,93 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	FunctionDeclaration
+n	2	1	FunctionDefinition
+a	3	name	small
+n	3	binding	Plain
+n	3	statements	Return
+n	5	1	Number
+a	6	1	4008000000000000
+a	6	2	Integer
+a	3	capture	CapturesNothing
+a	3	form	Ordinary
+a	3	at	6	1
+a	2	2	Unresolved
+n	1	statements	FunctionDeclaration
+n	7	1	FunctionDefinition
+a	8	name	digit16
+a	8	parameters	d
+n	8	binding	Plain
+a	8	names	d
+n	8	statements	Return
+n	10	1	Name
+a	11	1	d
+a	11	2	Unresolved
+a	11	3	11	10
+a	8	capture	CapturesNothing
+a	8	form	Ordinary
+a	8	at	10	1
+a	7	2	Unresolved
+n	1	statements	FunctionDeclaration
+n	12	1	FunctionDefinition
+a	13	name	outer
+n	13	binding	Plain
+a	13	names	small
+n	13	statements	FunctionDeclaration
+n	15	1	FunctionDefinition
+a	16	name	small
+n	16	binding	Plain
+n	16	statements	Return
+n	18	1	Number
+a	19	1	4059000000000000
+a	19	2	Integer
+a	16	capture	CapturesNothing
+a	16	form	Ordinary
+a	16	at	15	3
+a	15	2	Unresolved
+n	13	statements	Return
+n	20	1	Call
+n	21	1	Name
+a	22	1	digit16
+a	22	2	Unresolved
+a	22	3	18	10
+n	21	2	Single
+n	23	1	Call
+n	24	1	Name
+a	25	1	small
+a	25	2	Unresolved
+a	25	3	18	18
+a	24	3	18	23
+a	21	3	18	17
+a	13	capture	Captures
+a	13	form	Ordinary
+a	13	at	14	1
+a	12	2	Unresolved
+n	1	statements	Expression
+n	26	1	Call
+n	27	1	Member
+n	28	1	Name
+a	29	1	console
+a	29	2	Unresolved
+a	29	3	21	1
+a	28	2	log
+a	28	3	21	8
+n	27	2	Single
+n	30	1	Call
+n	31	1	Name
+a	32	1	outer
+a	32	2	Unresolved
+a	32	3	21	13
+a	31	3	21	18
+n	27	2	Single
+n	33	1	Call
+n	34	1	Name
+a	35	1	small
+a	35	2	Unresolved
+a	35	3	21	22
+a	34	3	21	27
+a	27	3	21	12
+n	1	scoping	Scoped
+a	36	1	small
+a	36	1	digit16
+a	36	1	outer
+a	1	capture	Captures

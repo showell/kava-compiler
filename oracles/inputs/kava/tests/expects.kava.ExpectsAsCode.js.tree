@@ -1,0 +1,252 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	FunctionDeclaration
+n	2	1	FunctionDefinition
+a	3	name	square
+a	3	parameters	n
+n	3	binding	Plain
+a	3	names	n
+n	3	statements	Return
+n	5	1	Binary
+a	6	1	Multiply
+n	6	2	Name
+a	7	1	n
+a	7	2	Local	0	0
+a	7	3	5	10
+n	6	3	Name
+a	8	1	n
+a	8	2	Local	0	0
+a	8	3	5	14
+a	6	4	5	12
+a	3	capture	CapturesNothing
+a	3	form	Ordinary
+a	3	at	4	1
+a	2	2	Local	0	0
+n	1	statements	FunctionDeclaration
+n	9	1	FunctionDefinition
+a	10	name	label
+a	10	parameters	n
+n	10	binding	Plain
+a	10	names	n
+n	10	statements	Return
+n	12	1	Conditional
+n	13	1	Binary
+a	14	1	StrictEqual
+n	14	2	Binary
+a	15	1	Remainder
+n	15	2	Name
+a	16	1	n
+a	16	2	Local	0	0
+a	16	3	9	10
+n	15	3	Number
+a	17	1	4000000000000000
+a	17	2	Integer
+a	15	4	9	12
+n	14	3	Number
+a	18	1	0000000000000000
+a	18	2	Integer
+a	14	4	9	16
+n	13	2	Text
+a	19	1	even
+n	13	3	Text
+a	20	1	odd
+a	10	capture	CapturesNothing
+a	10	form	Ordinary
+a	10	at	8	1
+a	9	2	Local	0	1
+n	1	statements	Expression
+n	21	1	Binary
+a	22	1	StrictEqual
+n	22	2	Call
+n	23	1	Name
+a	24	1	square
+a	24	2	Local	0	0
+a	24	3	12	8
+n	23	2	Single
+n	25	1	Number
+a	26	1	4008000000000000
+a	26	2	Integer
+a	23	3	12	14
+n	22	3	Number
+a	27	1	4022000000000000
+a	27	2	Integer
+a	22	4	12	18
+n	1	statements	Expression
+n	28	1	Binary
+a	29	1	StrictEqual
+n	29	2	Call
+n	30	1	Name
+a	31	1	label
+a	31	2	Local	0	1
+a	31	3	13	8
+n	30	2	Single
+n	32	1	Number
+a	33	1	4008000000000000
+a	33	2	Integer
+a	30	3	13	13
+n	29	3	Text
+a	34	1	odd
+a	29	4	13	17
+n	1	statements	Expression
+n	35	1	Logical
+a	36	1	And
+n	36	2	Binary
+a	37	1	StrictEqual
+n	37	2	Binary
+a	38	1	Add
+n	38	2	Call
+n	39	1	Name
+a	40	1	square
+a	40	2	Local	0	0
+a	40	3	14	8
+n	39	2	Single
+n	41	1	Number
+a	42	1	4000000000000000
+a	42	2	Integer
+a	39	3	14	14
+n	38	3	Call
+n	43	1	Name
+a	44	1	square
+a	44	2	Local	0	0
+a	44	3	14	20
+n	43	2	Single
+n	45	1	Number
+a	46	1	3ff0000000000000
+a	46	2	Integer
+a	43	3	14	26
+a	38	4	14	18
+n	37	3	Number
+a	47	1	4014000000000000
+a	47	2	Integer
+a	37	4	14	30
+n	36	3	Unary
+a	48	1	Not
+n	48	2	Binary
+a	49	1	StrictEqual
+n	49	2	Call
+n	50	1	Name
+a	51	1	label
+a	51	2	Local	0	1
+a	51	3	14	41
+n	50	2	Single
+n	52	1	Number
+a	53	1	4010000000000000
+a	53	2	Integer
+a	50	3	14	46
+n	49	3	Text
+a	54	1	odd
+a	49	4	14	50
+a	48	3	14	39
+n	1	statements	Declare
+a	55	1	Const
+n	55	2	Declarator
+n	56	pattern	Leaf
+n	57	1	ToName
+a	58	1	total
+a	58	2	Local	0	2
+a	58	3	16	7
+n	56	init	Initialized
+n	59	1	Binary
+a	60	1	Add
+n	60	2	Call
+n	61	1	Name
+a	62	1	square
+a	62	2	Local	0	0
+a	62	3	16	20
+n	61	2	Single
+n	63	1	Number
+a	64	1	4010000000000000
+a	64	2	Integer
+a	61	3	16	26
+n	60	3	Number
+a	65	1	3ff0000000000000
+a	65	2	Integer
+a	60	4	16	30
+a	56	at	16	7
+n	1	statements	Expression
+n	66	1	Call
+n	67	1	Member
+n	68	1	Name
+a	69	1	console
+a	69	2	Global	0
+a	69	3	17	1
+a	68	2	log
+a	68	3	17	8
+n	67	2	Single
+n	70	1	Name
+a	71	1	total
+a	71	2	Local	0	2
+a	71	3	17	13
+n	67	2	Single
+n	72	1	Call
+n	73	1	Name
+a	74	1	label
+a	74	2	Local	0	1
+a	74	3	17	20
+n	73	2	Single
+n	75	1	Name
+a	76	1	total
+a	76	2	Local	0	2
+a	76	3	17	26
+a	73	3	17	25
+a	67	3	17	12
+n	1	statements	Expression
+n	77	1	Binary
+a	78	1	StrictEqual
+n	78	2	Name
+a	79	1	total
+a	79	2	Local	0	2
+a	79	3	18	8
+n	78	3	Number
+a	80	1	4031000000000000
+a	80	2	Integer
+a	78	4	18	14
+n	1	statements	Expression
+n	81	1	Binary
+a	82	1	StrictEqual
+n	82	2	Call
+n	83	1	Name
+a	84	1	square
+a	84	2	Local	0	0
+a	84	3	21	8
+n	83	2	Single
+n	85	1	Unary
+a	86	1	Negate
+n	86	2	Number
+a	87	1	4010000000000000
+a	87	2	Integer
+a	86	3	22	3
+a	83	3	21	14
+n	82	3	Binary
+a	88	1	Subtract
+n	88	2	Name
+a	89	1	total
+a	89	2	Local	0	2
+a	89	3	22	11
+n	88	3	Number
+a	90	1	3ff0000000000000
+a	90	2	Integer
+a	88	4	22	17
+a	82	4	22	7
+n	1	statements	Expression
+n	91	1	Binary
+a	92	1	StrictEqual
+n	92	2	Call
+n	93	1	Name
+a	94	1	label
+a	94	2	Local	0	1
+a	94	3	23	8
+n	93	2	Single
+n	95	1	Name
+a	96	1	total
+a	96	2	Local	0	2
+a	96	3	23	14
+a	93	3	23	13
+n	92	3	Text
+a	97	1	odd
+a	92	4	24	3
+n	1	scoping	Scoped
+a	98	1	square
+a	98	1	label
+a	98	1	total
+a	1	capture	Captures

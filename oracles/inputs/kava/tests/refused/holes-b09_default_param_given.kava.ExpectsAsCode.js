@@ -1,0 +1,13 @@
+// refused: defaults: `u`'s parameter `a` has a default value, but a function takes exactly the parameters it declares: drop the default and pass the value at the call (line 3, column 12)
+const XS        = [];
+function u(a = XS) {
+  a[3] = 1;
+}
+function w() {
+  const loose = [];
+  loose[5] = 1;
+  u(loose);
+}
+w();
+u();
+console.log(XS.length);

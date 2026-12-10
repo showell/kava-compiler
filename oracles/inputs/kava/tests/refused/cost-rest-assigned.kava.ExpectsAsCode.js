@@ -1,0 +1,17 @@
+// refused: cost: the rest `...` at line 8 stands where the cost check prices no copy: in a function the cost check reads (a claimed one, one its calls reach, or one written inside either), a rest stands only at the top of `const [a, ...r] = name` or `for (const [a, ...r] of name)`: take the rest there, or read the items by index (line 8, column 10)
+// Adversarial pass 13: a destructuring assignment `[[...r]] = words` copies
+// the first word on every trip.
+function main(words          )                                {
+  let t      = 0;
+  let r = [];
+  for (const x of words) {
+    [[...r]] = words;
+    t += 1;
+  }
+  return t;
+}
+
+              
+                                                          
+ 
+console.log(main(["ab", "c"]));

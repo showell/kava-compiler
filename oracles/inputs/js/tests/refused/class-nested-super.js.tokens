@@ -1,0 +1,28 @@
+kava-tokens 1
+token	Name	class	2	1	NewLine	2	1
+token	Name	A	2	7	SameLine	2	7
+token	Punct	{	2	9	SameLine	2	9
+token	Punct	}	2	10	SameLine	2	10
+token	Name	class	3	1	NewLine	3	1
+token	Name	B	3	7	SameLine	3	7
+token	Name	extends	3	9	SameLine	3	9
+token	Name	A	3	17	SameLine	3	17
+token	Punct	{	3	19	SameLine	3	19
+token	Name	constructor	4	3	NewLine	4	3
+token	Punct	(	4	14	SameLine	4	14
+token	Name	flag	4	15	SameLine	4	15
+token	Punct	)	4	19	SameLine	4	19
+token	Punct	{	4	21	SameLine	4	21
+token	Name	if	5	5	NewLine	5	5
+token	Punct	(	5	8	SameLine	5	8
+token	Name	flag	5	9	SameLine	5	9
+token	Punct	)	5	13	SameLine	5	13
+token	Punct	{	5	15	SameLine	5	15
+token	Name	super	6	7	NewLine	6	7
+token	Punct	(	6	12	SameLine	6	12
+token	Punct	)	6	13	SameLine	6	13
+token	Punct	;	6	14	SameLine	6	14
+token	Punct	}	7	5	NewLine	7	5
+token	Punct	}	8	3	NewLine	8	3
+token	Punct	}	9	1	NewLine	9	1
+token	End	10	1	NewLine	10	1

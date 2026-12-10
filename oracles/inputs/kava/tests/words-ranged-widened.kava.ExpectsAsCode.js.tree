@@ -1,0 +1,151 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	FunctionDeclaration
+n	2	1	FunctionDefinition
+a	3	name	main
+n	3	binding	Plain
+a	3	names	items
+a	3	names	sum
+n	3	statements	Declare
+a	5	1	Const
+n	5	2	Declarator
+n	6	pattern	Leaf
+n	7	1	ToName
+a	8	1	items
+a	8	2	Local	0	0
+a	8	3	7	9
+n	6	init	Initialized
+n	9	1	ArrayLit
+n	10	1	Single
+n	11	1	Number
+a	12	1	3ff0000000000000
+a	12	2	Integer
+n	10	1	Single
+n	13	1	Number
+a	14	1	4000000000000000
+a	14	2	Integer
+n	10	1	Single
+n	15	1	Number
+a	16	1	4008000000000000
+a	16	2	Integer
+a	10	2	7	24
+a	6	at	7	9
+n	3	statements	Expression
+n	17	1	Call
+n	18	1	Member
+n	19	1	Name
+a	20	1	items
+a	20	2	Local	0	0
+a	20	3	8	3
+a	19	2	push
+a	19	3	8	8
+n	18	2	Single
+n	21	1	Number
+a	22	1	433fffffffffffff
+a	22	2	Integer
+a	18	3	8	13
+n	3	statements	Declare
+a	23	1	Let
+n	23	2	Declarator
+n	24	pattern	Leaf
+n	25	1	ToName
+a	26	1	sum
+a	26	2	Local	0	1
+a	26	3	9	7
+n	24	init	Initialized
+n	27	1	Number
+a	28	1	0000000000000000
+a	28	2	Integer
+a	24	at	9	7
+n	3	statements	ForOf
+n	29	1	ForOfLoop
+a	30	binding	Const
+n	30	pattern	Leaf
+n	31	1	ToName
+a	32	1	x
+a	32	2	Local	0	0
+a	32	3	10	14
+a	30	names	x
+n	30	iterable	Name
+a	33	1	items
+a	33	2	Local	0	0
+a	33	3	10	19
+n	30	body	Expression
+n	34	1	Assign
+n	35	1	ToName
+a	36	1	sum
+a	36	2	Local	1	1
+a	36	3	10	26
+a	35	2	Set
+n	35	3	Binary
+a	37	1	Add
+n	37	2	Name
+a	38	1	sum
+a	38	2	Local	1	1
+a	38	3	10	32
+n	37	3	Call
+n	39	1	Name
+a	40	1	divTrunc
+a	40	2	Undeclared
+a	40	3	10	38
+n	39	2	Single
+n	41	1	Name
+a	42	1	x
+a	42	2	Local	0	0
+a	42	3	10	47
+n	39	2	Single
+n	43	1	Number
+a	44	1	4000000000000000
+a	44	2	Integer
+a	39	3	10	46
+a	37	4	10	36
+a	35	4	10	26
+a	30	capture	CapturesNothing
+a	30	at	10	14
+n	3	statements	Expression
+n	45	1	Call
+n	46	1	Member
+n	47	1	Name
+a	48	1	console
+a	48	2	Global	0
+a	48	3	11	3
+a	47	2	log
+a	47	3	11	10
+n	46	2	Single
+n	49	1	Name
+a	50	1	sum
+a	50	2	Local	0	1
+a	50	3	11	15
+n	46	2	Single
+n	51	1	Member
+n	52	1	Name
+a	53	1	items
+a	53	2	Local	0	0
+a	53	3	11	20
+a	52	2	length
+a	52	3	11	25
+n	46	2	Single
+n	54	1	Index
+n	55	1	Name
+a	56	1	items
+a	56	2	Local	0	0
+a	56	3	11	34
+n	55	2	Number
+a	57	1	4008000000000000
+a	57	2	Integer
+a	55	3	11	39
+a	46	3	11	14
+a	3	capture	CapturesNothing
+a	3	form	Ordinary
+a	3	at	6	1
+a	2	2	Local	0	0
+n	1	statements	Expression
+n	58	1	Call
+n	59	1	Name
+a	60	1	main
+a	60	2	Local	0	0
+a	60	3	13	1
+a	59	3	13	5
+n	1	scoping	Scoped
+a	61	1	main
+a	1	capture	Captures

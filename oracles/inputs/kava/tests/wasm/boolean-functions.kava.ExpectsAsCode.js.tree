@@ -1,0 +1,431 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	FunctionDeclaration
+n	2	1	FunctionDefinition
+a	3	name	is_even
+a	3	parameters	n
+n	3	binding	Plain
+a	3	names	n
+n	3	statements	Return
+n	5	1	Binary
+a	6	1	StrictEqual
+n	6	2	Binary
+a	7	1	Remainder
+n	7	2	Name
+a	8	1	n
+a	8	2	Local	0	0
+a	8	3	4	10
+n	7	3	Number
+a	9	1	4000000000000000
+a	9	2	Integer
+a	7	4	4	12
+n	6	3	Number
+a	10	1	0000000000000000
+a	10	2	Integer
+a	6	4	4	16
+a	3	capture	CapturesNothing
+a	3	form	Ordinary
+a	3	at	3	1
+a	2	2	Local	0	0
+n	1	statements	FunctionDeclaration
+n	11	1	FunctionDefinition
+a	12	name	choose
+a	12	parameters	flag
+a	12	parameters	a
+a	12	parameters	b
+n	12	binding	Plain
+a	12	names	flag
+a	12	names	a
+a	12	names	b
+n	12	statements	If
+n	14	1	Name
+a	15	1	flag
+a	15	2	Local	0	0
+a	15	3	7	7
+n	14	2	Return
+n	16	1	Name
+a	17	1	a
+a	17	2	Local	0	1
+a	17	3	7	20
+n	14	3	Empty
+n	12	statements	Return
+n	19	1	Name
+a	20	1	b
+a	20	2	Local	0	2
+a	20	3	8	10
+a	12	capture	CapturesNothing
+a	12	form	Ordinary
+a	12	at	6	1
+a	11	2	Local	0	1
+n	1	statements	FunctionDeclaration
+n	21	1	FunctionDefinition
+a	22	name	both
+a	22	parameters	x
+a	22	parameters	y
+n	22	binding	Plain
+a	22	names	x
+a	22	names	y
+n	22	statements	Return
+n	24	1	Logical
+a	25	1	And
+n	25	2	Name
+a	26	1	x
+a	26	2	Local	0	0
+a	26	3	11	10
+n	25	3	Name
+a	27	1	y
+a	27	2	Local	0	1
+a	27	3	11	15
+a	22	capture	CapturesNothing
+a	22	form	Ordinary
+a	22	at	10	1
+a	21	2	Local	0	2
+n	1	statements	FunctionDeclaration
+n	28	1	FunctionDefinition
+a	29	name	negate
+a	29	parameters	b
+n	29	binding	Plain
+a	29	names	b
+n	29	statements	Return
+n	31	1	Unary
+a	32	1	Not
+n	32	2	Name
+a	33	1	b
+a	33	2	Local	0	0
+a	33	3	14	11
+a	32	3	14	10
+a	29	capture	CapturesNothing
+a	29	form	Ordinary
+a	29	at	13	1
+a	28	2	Local	0	3
+n	1	statements	Declare
+a	34	1	Const
+n	34	2	Declarator
+n	35	pattern	Leaf
+n	36	1	ToName
+a	37	1	DEBUG
+a	37	2	Local	0	4
+a	37	3	16	7
+n	35	init	Initialized
+n	38	1	Binary
+a	39	1	Greater
+n	39	2	Number
+a	40	1	4008000000000000
+a	40	2	Integer
+n	39	3	Number
+a	41	1	4010000000000000
+a	41	2	Integer
+a	39	4	16	26
+a	35	at	16	7
+n	1	statements	FunctionDeclaration
+n	42	1	FunctionDefinition
+a	43	name	debugging
+n	43	binding	Plain
+n	43	statements	Return
+n	45	1	Name
+a	46	1	DEBUG
+a	46	2	Local	1	4
+a	46	3	18	10
+a	43	capture	CapturesNothing
+a	43	form	Ordinary
+a	43	at	17	1
+a	42	2	Local	0	5
+n	1	statements	Declare
+a	47	1	Let
+n	47	2	Declarator
+n	48	pattern	Leaf
+n	49	1	ToName
+a	50	1	evens
+a	50	2	Local	0	6
+a	50	3	20	5
+n	48	init	Initialized
+n	51	1	Number
+a	52	1	0000000000000000
+a	52	2	Integer
+a	48	at	20	5
+n	1	statements	For
+n	53	1	ForLoop
+a	54	names	i
+n	54	init	Declare
+a	55	1	Let
+n	55	2	Declarator
+n	56	pattern	Leaf
+n	57	1	ToName
+a	58	1	i
+a	58	2	Local	0	0
+a	58	3	21	10
+n	56	init	Initialized
+n	59	1	Number
+a	60	1	0000000000000000
+a	60	2	Integer
+a	56	at	21	10
+n	54	test	Tested
+n	61	1	Binary
+a	62	1	Less
+n	62	2	Name
+a	63	1	i
+a	63	2	Local	0	0
+a	63	3	21	22
+n	62	3	Number
+a	64	1	4024000000000000
+a	64	2	Integer
+a	62	4	21	24
+n	54	update	Updated
+n	65	1	Update
+n	66	1	ToName
+a	67	1	i
+a	67	2	Local	0	0
+a	67	3	21	30
+a	66	2	Increment
+a	66	3	Postfix
+a	66	4	21	30
+n	54	body	BlockStatement
+n	68	1	Block
+n	69	statements	Declare
+a	70	1	Const
+n	70	2	Declarator
+n	71	pattern	Leaf
+n	72	1	ToName
+a	73	1	even
+a	73	2	Local	0	0
+a	73	3	22	9
+n	71	init	Initialized
+n	74	1	Call
+n	75	1	Name
+a	76	1	is_even
+a	76	2	Local	2	0
+a	76	3	22	25
+n	75	2	Single
+n	77	1	Name
+a	78	1	i
+a	78	2	Local	1	0
+a	78	3	22	33
+a	75	3	22	32
+a	71	at	22	9
+n	69	statements	If
+n	79	1	Name
+a	80	1	even
+a	80	2	Local	0	0
+a	80	3	23	7
+n	79	2	Expression
+n	81	1	Update
+n	82	1	ToName
+a	83	1	evens
+a	83	2	Local	2	6
+a	83	3	23	13
+a	82	2	Increment
+a	82	3	Postfix
+a	82	4	23	13
+n	79	3	Empty
+n	69	scoping	Scoped
+a	85	1	even
+a	69	capture	CapturesNothing
+a	54	capture	CapturesNothing
+n	1	statements	Expression
+n	86	1	Call
+n	87	1	Member
+n	88	1	Name
+a	89	1	console
+a	89	2	Global	0
+a	89	3	25	1
+a	88	2	log
+a	88	3	25	8
+n	87	2	Single
+n	90	1	Name
+a	91	1	evens
+a	91	2	Local	0	6
+a	91	3	25	13
+n	87	2	Single
+n	92	1	Call
+n	93	1	Name
+a	94	1	is_even
+a	94	2	Local	0	0
+a	94	3	25	20
+n	93	2	Single
+n	95	1	Number
+a	96	1	4010000000000000
+a	96	2	Integer
+a	93	3	25	27
+n	87	2	Single
+n	97	1	Call
+n	98	1	Name
+a	99	1	is_even
+a	99	2	Local	0	0
+a	99	3	25	32
+n	98	2	Single
+n	100	1	Number
+a	101	1	401c000000000000
+a	101	2	Integer
+a	98	3	25	39
+a	87	3	25	12
+n	1	statements	Expression
+n	102	1	Call
+n	103	1	Member
+n	104	1	Name
+a	105	1	console
+a	105	2	Global	0
+a	105	3	26	1
+a	104	2	log
+a	104	3	26	8
+n	103	2	Single
+n	106	1	Call
+n	107	1	Name
+a	108	1	choose
+a	108	2	Local	0	1
+a	108	3	26	13
+n	107	2	Single
+n	109	1	Boolean
+a	110	1	True
+n	107	2	Single
+n	111	1	Number
+a	112	1	3ff0000000000000
+a	112	2	Integer
+n	107	2	Single
+n	113	1	Number
+a	114	1	4000000000000000
+a	114	2	Integer
+a	107	3	26	19
+n	103	2	Single
+n	115	1	Call
+n	116	1	Name
+a	117	1	choose
+a	117	2	Local	0	1
+a	117	3	26	33
+n	116	2	Single
+n	118	1	Boolean
+a	119	1	False
+n	116	2	Single
+n	120	1	Number
+a	121	1	3ff0000000000000
+a	121	2	Integer
+n	116	2	Single
+n	122	1	Number
+a	123	1	4000000000000000
+a	123	2	Integer
+a	116	3	26	39
+n	103	2	Single
+n	124	1	Call
+n	125	1	Name
+a	126	1	choose
+a	126	2	Local	0	1
+a	126	3	26	54
+n	125	2	Single
+n	127	1	Call
+n	128	1	Name
+a	129	1	is_even
+a	129	2	Local	0	0
+a	129	3	26	61
+n	128	2	Single
+n	130	1	Number
+a	131	1	4008000000000000
+a	131	2	Integer
+a	128	3	26	68
+n	125	2	Single
+n	132	1	Number
+a	133	1	4014000000000000
+a	133	2	Integer
+n	125	2	Single
+n	134	1	Number
+a	135	1	4018000000000000
+a	135	2	Integer
+a	125	3	26	60
+a	103	3	26	12
+n	1	statements	Expression
+n	136	1	Call
+n	137	1	Member
+n	138	1	Name
+a	139	1	console
+a	139	2	Global	0
+a	139	3	27	1
+a	138	2	log
+a	138	3	27	8
+n	137	2	Single
+n	140	1	Call
+n	141	1	Name
+a	142	1	both
+a	142	2	Local	0	2
+a	142	3	27	13
+n	141	2	Single
+n	143	1	Boolean
+a	144	1	True
+n	141	2	Single
+n	145	1	Boolean
+a	146	1	True
+a	141	3	27	17
+n	137	2	Single
+n	147	1	Call
+n	148	1	Name
+a	149	1	both
+a	149	2	Local	0	2
+a	149	3	27	31
+n	148	2	Single
+n	150	1	Boolean
+a	151	1	True
+n	148	2	Single
+n	152	1	Boolean
+a	153	1	False
+a	148	3	27	35
+n	137	2	Single
+n	154	1	Call
+n	155	1	Name
+a	156	1	negate
+a	156	2	Local	0	3
+a	156	3	27	50
+n	155	2	Single
+n	157	1	Boolean
+a	158	1	False
+a	155	3	27	56
+n	137	2	Single
+n	159	1	Call
+n	160	1	Name
+a	161	1	negate
+a	161	2	Local	0	3
+a	161	3	27	65
+n	160	2	Single
+n	162	1	Call
+n	163	1	Name
+a	164	1	negate
+a	164	2	Local	0	3
+a	164	3	27	72
+n	163	2	Single
+n	165	1	Boolean
+a	166	1	True
+a	163	3	27	78
+a	160	3	27	71
+a	137	3	27	12
+n	1	statements	Expression
+n	167	1	Call
+n	168	1	Member
+n	169	1	Name
+a	170	1	console
+a	170	2	Global	0
+a	170	3	28	1
+a	169	2	log
+a	169	3	28	8
+n	168	2	Single
+n	171	1	Call
+n	172	1	Name
+a	173	1	debugging
+a	173	2	Local	0	5
+a	173	3	28	13
+a	172	3	28	22
+n	168	2	Single
+n	174	1	Unary
+a	175	1	Not
+n	175	2	Call
+n	176	1	Name
+a	177	1	debugging
+a	177	2	Local	0	5
+a	177	3	28	27
+a	176	3	28	36
+a	175	3	28	26
+a	168	3	28	12
+n	1	scoping	Scoped
+a	178	1	is_even
+a	178	1	choose
+a	178	1	both
+a	178	1	negate
+a	178	1	DEBUG
+a	178	1	debugging
+a	178	1	evens
+a	1	capture	Captures

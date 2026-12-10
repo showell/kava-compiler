@@ -1,0 +1,204 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	FunctionDeclaration
+n	2	1	FunctionDefinition
+a	3	name	evens
+a	3	parameters	n
+n	3	binding	Plain
+a	3	names	n
+a	3	names	picked
+n	3	statements	Declare
+a	5	1	Let
+n	5	2	Declarator
+n	6	pattern	Leaf
+n	7	1	ToName
+a	8	1	picked
+a	8	2	Unresolved
+a	8	3	7	7
+n	6	init	Initialized
+n	9	1	Number
+a	10	1	0000000000000000
+a	10	2	Integer
+a	6	at	7	7
+n	3	statements	For
+n	11	1	ForLoop
+a	12	names	i
+n	12	init	Declare
+a	13	1	Let
+n	13	2	Declarator
+n	14	pattern	Leaf
+n	15	1	ToName
+a	16	1	i
+a	16	2	Unresolved
+a	16	3	8	12
+n	14	init	Initialized
+n	17	1	Number
+a	18	1	0000000000000000
+a	18	2	Integer
+a	14	at	8	12
+n	12	test	Tested
+n	19	1	Binary
+a	20	1	Less
+n	20	2	Name
+a	21	1	i
+a	21	2	Unresolved
+a	21	3	8	24
+n	20	3	Name
+a	22	1	n
+a	22	2	Unresolved
+a	22	3	8	28
+a	20	4	8	26
+n	12	update	Updated
+n	23	1	Update
+n	24	1	ToName
+a	25	1	i
+a	25	2	Unresolved
+a	25	3	8	31
+a	24	2	Increment
+a	24	3	Postfix
+a	24	4	8	31
+n	12	body	Expression
+n	26	1	Assign
+n	27	1	ToName
+a	28	1	picked
+a	28	2	Unresolved
+a	28	3	8	36
+a	27	2	Set
+n	27	3	Binary
+a	29	1	Add
+n	29	2	Name
+a	30	1	picked
+a	30	2	Unresolved
+a	30	3	8	45
+n	29	3	Conditional
+n	31	1	Binary
+a	32	1	StrictEqual
+n	32	2	Binary
+a	33	1	Remainder
+n	33	2	Name
+a	34	1	i
+a	34	2	Unresolved
+a	34	3	8	55
+n	33	3	Number
+a	35	1	4000000000000000
+a	35	2	Integer
+a	33	4	8	57
+n	32	3	Number
+a	36	1	0000000000000000
+a	36	2	Integer
+a	32	4	8	61
+n	31	2	Number
+a	37	1	3ff0000000000000
+a	37	2	Integer
+n	31	3	Number
+a	38	1	0000000000000000
+a	38	2	Integer
+a	29	4	8	52
+a	27	4	8	36
+a	12	capture	CapturesNothing
+n	3	statements	Return
+n	39	1	Name
+a	40	1	picked
+a	40	2	Unresolved
+a	40	3	9	10
+a	3	capture	CapturesNothing
+a	3	form	Ordinary
+a	3	at	6	1
+a	2	2	Unresolved
+n	1	statements	FunctionDeclaration
+n	41	1	FunctionDefinition
+a	42	name	doubled
+a	42	parameters	i
+n	42	binding	Plain
+a	42	names	i
+n	42	statements	Return
+n	44	1	Binary
+a	45	1	Add
+n	45	2	Number
+a	46	1	3ff0000000000000
+a	46	2	Integer
+n	45	3	Conditional
+n	47	1	Binary
+a	48	1	StrictEqual
+n	48	2	Binary
+a	49	1	Multiply
+n	49	2	Name
+a	50	1	i
+a	50	2	Unresolved
+a	50	3	12	15
+n	49	3	Number
+a	51	1	4000000000000000
+a	51	2	Integer
+a	49	4	12	17
+n	48	3	Number
+a	52	1	0000000000000000
+a	52	2	Integer
+a	48	4	12	21
+n	47	2	Number
+a	53	1	3ff0000000000000
+a	53	2	Integer
+n	47	3	Number
+a	54	1	0000000000000000
+a	54	2	Integer
+a	45	4	12	12
+a	42	capture	CapturesNothing
+a	42	form	Ordinary
+a	42	at	11	1
+a	41	2	Unresolved
+n	1	statements	Expression
+n	55	1	Call
+n	56	1	Member
+n	57	1	Name
+a	58	1	console
+a	58	2	Unresolved
+a	58	3	14	1
+a	57	2	log
+a	57	3	14	8
+n	56	2	Single
+n	59	1	Call
+n	60	1	Name
+a	61	1	evens
+a	61	2	Unresolved
+a	61	3	14	13
+n	60	2	Single
+n	62	1	Number
+a	63	1	4014000000000000
+a	63	2	Integer
+a	60	3	14	18
+a	56	3	14	12
+n	1	statements	Expression
+n	64	1	Call
+n	65	1	Member
+n	66	1	Name
+a	67	1	console
+a	67	2	Unresolved
+a	67	3	15	1
+a	66	2	log
+a	66	3	15	8
+n	65	2	Single
+n	68	1	Call
+n	69	1	Name
+a	70	1	doubled
+a	70	2	Unresolved
+a	70	3	15	13
+n	69	2	Single
+n	71	1	Number
+a	72	1	0000000000000000
+a	72	2	Integer
+a	69	3	15	20
+n	65	2	Single
+n	73	1	Call
+n	74	1	Name
+a	75	1	doubled
+a	75	2	Unresolved
+a	75	3	15	25
+n	74	2	Single
+n	76	1	Number
+a	77	1	4008000000000000
+a	77	2	Integer
+a	74	3	15	32
+a	65	3	15	12
+n	1	scoping	Scoped
+a	78	1	evens
+a	78	1	doubled
+a	1	capture	Captures

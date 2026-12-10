@@ -1,0 +1,122 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	Declare
+a	2	1	Const
+n	2	2	Declarator
+n	3	pattern	Leaf
+n	4	1	ToName
+a	5	1	SIZE
+a	5	2	Unresolved
+a	5	3	3	7
+n	3	init	Initialized
+n	6	1	Number
+a	7	1	4000000000000000
+a	7	2	Integer
+a	3	at	3	7
+n	1	statements	Declare
+a	8	1	Let
+n	8	2	Declarator
+n	9	pattern	Leaf
+n	10	1	ToName
+a	11	1	text
+a	11	2	Unresolved
+a	11	3	4	5
+n	9	init	Initialized
+n	12	1	Text
+a	13	1	
+a	9	at	4	5
+n	1	statements	For
+n	14	1	ForLoop
+a	15	names	i
+n	15	init	Declare
+a	16	1	Let
+n	16	2	Declarator
+n	17	pattern	Leaf
+n	18	1	ToName
+a	19	1	i
+a	19	2	Unresolved
+a	19	3	5	10
+n	17	init	Initialized
+n	20	1	Number
+a	21	1	0000000000000000
+a	21	2	Integer
+a	17	at	5	10
+n	15	test	Tested
+n	22	1	Binary
+a	23	1	Less
+n	23	2	Name
+a	24	1	i
+a	24	2	Unresolved
+a	24	3	5	22
+n	23	3	Name
+a	25	1	SIZE
+a	25	2	Unresolved
+a	25	3	5	26
+a	23	4	5	24
+n	15	update	Updated
+n	26	1	Update
+n	27	1	ToName
+a	28	1	i
+a	28	2	Unresolved
+a	28	3	5	32
+a	27	2	Increment
+a	27	3	Postfix
+a	27	4	5	32
+n	15	body	Expression
+n	29	1	Assign
+n	30	1	ToName
+a	31	1	text
+a	31	2	Unresolved
+a	31	3	5	37
+a	30	2	Combine	Add
+n	30	3	Text
+a	32	1	a. b 
+a	30	4	5	37
+a	15	capture	CapturesNothing
+n	1	statements	Expression
+n	33	1	Call
+n	34	1	Member
+n	35	1	Name
+a	36	1	console
+a	36	2	Unresolved
+a	36	3	6	1
+a	35	2	log
+a	35	3	6	8
+n	34	2	Single
+n	37	1	Call
+n	38	1	Member
+n	39	1	Name
+a	40	1	text
+a	40	2	Unresolved
+a	40	3	6	13
+a	39	2	slice
+a	39	3	6	17
+n	38	2	Single
+n	41	1	Number
+a	42	1	0000000000000000
+a	42	2	Integer
+n	38	2	Single
+n	43	1	Binary
+a	44	1	Add
+n	44	2	Call
+n	45	1	Member
+n	46	1	Name
+a	47	1	text
+a	47	2	Unresolved
+a	47	3	6	27
+a	46	2	indexOf
+a	46	3	6	31
+n	45	2	Single
+n	48	1	Text
+a	49	1	.
+a	45	3	6	39
+n	44	3	Number
+a	50	1	3ff0000000000000
+a	50	2	Integer
+a	44	4	6	45
+a	38	3	6	23
+a	34	3	6	12
+n	1	scoping	Scoped
+a	51	1	SIZE
+a	51	1	text
+a	1	capture	CapturesNothing

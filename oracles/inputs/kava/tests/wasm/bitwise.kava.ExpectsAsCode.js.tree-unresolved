@@ -1,0 +1,1111 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	FunctionDeclaration
+n	2	1	FunctionDefinition
+a	3	name	wrap
+a	3	parameters	x
+n	3	binding	Plain
+a	3	names	x
+a	3	names	whole
+a	3	names	u
+n	3	statements	If
+n	5	1	Logical
+a	6	1	Or
+n	6	2	Logical
+a	7	1	Or
+n	7	2	Binary
+a	8	1	StrictNotEqual
+n	8	2	Name
+a	9	1	x
+a	9	2	Unresolved
+a	9	3	11	7
+n	8	3	Name
+a	10	1	x
+a	10	2	Unresolved
+a	10	3	11	13
+a	8	4	11	9
+n	7	3	Binary
+a	11	1	StrictEqual
+n	11	2	Name
+a	12	1	x
+a	12	2	Unresolved
+a	12	3	11	18
+n	11	3	Name
+a	13	1	Infinity
+a	13	2	Unresolved
+a	13	3	11	24
+a	11	4	11	20
+n	6	3	Binary
+a	14	1	StrictEqual
+n	14	2	Name
+a	15	1	x
+a	15	2	Unresolved
+a	15	3	11	36
+n	14	3	Unary
+a	16	1	Negate
+n	16	2	Name
+a	17	1	Infinity
+a	17	2	Unresolved
+a	17	3	11	43
+a	16	3	11	42
+a	14	4	11	38
+n	5	2	Return
+n	18	1	Number
+a	19	1	0000000000000000
+a	19	2	Integer
+n	5	3	Empty
+n	3	statements	Declare
+a	21	1	Const
+n	21	2	Declarator
+n	22	pattern	Leaf
+n	23	1	ToName
+a	24	1	whole
+a	24	2	Unresolved
+a	24	3	12	9
+n	22	init	Initialized
+n	25	1	Call
+n	26	1	Member
+n	27	1	Name
+a	28	1	Math
+a	28	2	Unresolved
+a	28	3	12	25
+a	27	2	trunc
+a	27	3	12	29
+n	26	2	Single
+n	29	1	Name
+a	30	1	x
+a	30	2	Unresolved
+a	30	3	12	36
+a	26	3	12	35
+a	22	at	12	9
+n	3	statements	Declare
+a	31	1	Const
+n	31	2	Declarator
+n	32	pattern	Leaf
+n	33	1	ToName
+a	34	1	u
+a	34	2	Unresolved
+a	34	3	13	9
+n	32	init	Initialized
+n	35	1	Binary
+a	36	1	Subtract
+n	36	2	Name
+a	37	1	whole
+a	37	2	Unresolved
+a	37	3	13	21
+n	36	3	Binary
+a	38	1	Multiply
+n	38	2	Call
+n	39	1	Member
+n	40	1	Name
+a	41	1	Math
+a	41	2	Unresolved
+a	41	3	13	29
+a	40	2	floor
+a	40	3	13	33
+n	39	2	Single
+n	42	1	Binary
+a	43	1	Divide
+n	43	2	Name
+a	44	1	whole
+a	44	2	Unresolved
+a	44	3	13	40
+n	43	3	Number
+a	45	1	41f0000000000000
+a	45	2	Integer
+a	43	4	13	46
+a	39	3	13	39
+n	38	3	Number
+a	46	1	41f0000000000000
+a	46	2	Integer
+a	38	4	13	60
+a	36	4	13	27
+a	32	at	13	9
+n	3	statements	Return
+n	47	1	Call
+n	48	1	Name
+a	49	1	toI32
+a	49	2	Unresolved
+a	49	3	14	10
+n	48	2	Single
+n	50	1	Conditional
+n	51	1	Binary
+a	52	1	GreaterOrEqual
+n	52	2	Name
+a	53	1	u
+a	53	2	Unresolved
+a	53	3	14	16
+n	52	3	Number
+a	54	1	41e0000000000000
+a	54	2	Integer
+a	52	4	14	18
+n	51	2	Binary
+a	55	1	Subtract
+n	55	2	Name
+a	56	1	u
+a	56	2	Unresolved
+a	56	3	14	34
+n	55	3	Number
+a	57	1	41f0000000000000
+a	57	2	Integer
+a	55	4	14	36
+n	51	3	Name
+a	58	1	u
+a	58	2	Unresolved
+a	58	3	14	51
+a	48	3	14	15
+a	3	capture	CapturesNothing
+a	3	form	Ordinary
+a	3	at	10	1
+a	2	2	Unresolved
+n	1	statements	FunctionDeclaration
+n	59	1	FunctionDefinition
+a	60	name	show
+a	60	parameters	x
+a	60	parameters	y
+n	60	binding	Plain
+a	60	names	x
+a	60	names	y
+a	60	names	a
+a	60	names	b
+n	60	statements	Declare
+a	62	1	Const
+n	62	2	Declarator
+n	63	pattern	Leaf
+n	64	1	ToName
+a	65	1	a
+a	65	2	Unresolved
+a	65	3	18	9
+n	63	init	Initialized
+n	66	1	Call
+n	67	1	Name
+a	68	1	wrap
+a	68	2	Unresolved
+a	68	3	18	18
+n	67	2	Single
+n	69	1	Name
+a	70	1	x
+a	70	2	Unresolved
+a	70	3	18	23
+a	67	3	18	22
+a	63	at	18	9
+n	60	statements	Declare
+a	71	1	Const
+n	71	2	Declarator
+n	72	pattern	Leaf
+n	73	1	ToName
+a	74	1	b
+a	74	2	Unresolved
+a	74	3	19	9
+n	72	init	Initialized
+n	75	1	Call
+n	76	1	Name
+a	77	1	wrap
+a	77	2	Unresolved
+a	77	3	19	18
+n	76	2	Single
+n	78	1	Name
+a	79	1	y
+a	79	2	Unresolved
+a	79	3	19	23
+a	76	3	19	22
+a	72	at	19	9
+n	60	statements	Expression
+n	80	1	Call
+n	81	1	Member
+n	82	1	Name
+a	83	1	console
+a	83	2	Unresolved
+a	83	3	20	3
+a	82	2	log
+a	82	3	20	10
+n	81	2	Single
+n	84	1	Binary
+a	85	1	BitAnd
+n	85	2	Name
+a	86	1	a
+a	86	2	Unresolved
+a	86	3	20	15
+n	85	3	Name
+a	87	1	b
+a	87	2	Unresolved
+a	87	3	20	19
+a	85	4	20	17
+n	81	2	Single
+n	88	1	Binary
+a	89	1	BitOr
+n	89	2	Name
+a	90	1	a
+a	90	2	Unresolved
+a	90	3	20	22
+n	89	3	Name
+a	91	1	b
+a	91	2	Unresolved
+a	91	3	20	26
+a	89	4	20	24
+n	81	2	Single
+n	92	1	Binary
+a	93	1	BitExclusiveOr
+n	93	2	Name
+a	94	1	a
+a	94	2	Unresolved
+a	94	3	20	29
+n	93	3	Name
+a	95	1	b
+a	95	2	Unresolved
+a	95	3	20	33
+a	93	4	20	31
+n	81	2	Single
+n	96	1	Binary
+a	97	1	ShiftLeft
+n	97	2	Name
+a	98	1	a
+a	98	2	Unresolved
+a	98	3	20	36
+n	97	3	Name
+a	99	1	b
+a	99	2	Unresolved
+a	99	3	20	41
+a	97	4	20	38
+n	81	2	Single
+n	100	1	Binary
+a	101	1	ShiftRight
+n	101	2	Name
+a	102	1	a
+a	102	2	Unresolved
+a	102	3	20	44
+n	101	3	Name
+a	103	1	b
+a	103	2	Unresolved
+a	103	3	20	49
+a	101	4	20	46
+n	81	2	Single
+n	104	1	Binary
+a	105	1	ShiftRightUnsigned
+n	105	2	Name
+a	106	1	a
+a	106	2	Unresolved
+a	106	3	20	52
+n	105	3	Name
+a	107	1	b
+a	107	2	Unresolved
+a	107	3	20	58
+a	105	4	20	54
+n	81	2	Single
+n	108	1	Unary
+a	109	1	BitNot
+n	109	2	Name
+a	110	1	a
+a	110	2	Unresolved
+a	110	3	20	62
+a	109	3	20	61
+n	81	2	Single
+n	111	1	Unary
+a	112	1	BitNot
+n	112	2	Name
+a	113	1	b
+a	113	2	Unresolved
+a	113	3	20	66
+a	112	3	20	65
+a	81	3	20	14
+a	60	capture	CapturesNothing
+a	60	form	Ordinary
+a	60	at	17	1
+a	59	2	Unresolved
+n	1	statements	Expression
+n	114	1	Call
+n	115	1	Name
+a	116	1	show
+a	116	2	Unresolved
+a	116	3	23	1
+n	115	2	Single
+n	117	1	Number
+a	118	1	4028000000000000
+a	118	2	Integer
+n	115	2	Single
+n	119	1	Number
+a	120	1	4024000000000000
+a	120	2	Integer
+a	115	3	23	5
+n	1	statements	Expression
+n	121	1	Call
+n	122	1	Name
+a	123	1	show
+a	123	2	Unresolved
+a	123	3	24	1
+n	122	2	Single
+n	124	1	Unary
+a	125	1	Negate
+n	125	2	Number
+a	126	1	3ff0000000000000
+a	126	2	Integer
+a	125	3	24	6
+n	122	2	Single
+n	127	1	Number
+a	128	1	3ff0000000000000
+a	128	2	Integer
+a	122	3	24	5
+n	1	statements	Expression
+n	129	1	Call
+n	130	1	Name
+a	131	1	show
+a	131	2	Unresolved
+a	131	3	25	1
+n	130	2	Single
+n	132	1	Unary
+a	133	1	Negate
+n	133	2	Number
+a	134	1	4028000000000000
+a	134	2	Integer
+a	133	3	25	6
+n	130	2	Single
+n	135	1	Number
+a	136	1	4008000000000000
+a	136	2	Integer
+a	130	3	25	5
+n	1	statements	Expression
+n	137	1	Call
+n	138	1	Name
+a	139	1	show
+a	139	2	Unresolved
+a	139	3	26	1
+n	138	2	Single
+n	140	1	Number
+a	141	1	400d99999999999a
+a	141	2	Decimal
+n	138	2	Single
+n	142	1	Unary
+a	143	1	Negate
+n	143	2	Number
+a	144	1	400d99999999999a
+a	144	2	Decimal
+a	143	3	26	11
+a	138	3	26	5
+n	1	statements	Expression
+n	145	1	Call
+n	146	1	Name
+a	147	1	show
+a	147	2	Unresolved
+a	147	3	27	1
+n	146	2	Single
+n	148	1	Number
+a	149	1	41dfffffffc00000
+a	149	2	Integer
+n	146	2	Single
+n	150	1	Number
+a	151	1	3ff0000000000000
+a	151	2	Integer
+a	146	3	27	5
+n	1	statements	Expression
+n	152	1	Call
+n	153	1	Name
+a	154	1	show
+a	154	2	Unresolved
+a	154	3	28	1
+n	153	2	Single
+n	155	1	Number
+a	156	1	41e0000000000000
+a	156	2	Integer
+n	153	2	Single
+n	157	1	Number
+a	158	1	403f000000000000
+a	158	2	Integer
+a	153	3	28	5
+n	1	statements	Expression
+n	159	1	Call
+n	160	1	Name
+a	161	1	show
+a	161	2	Unresolved
+a	161	3	29	1
+n	160	2	Single
+n	162	1	Binary
+a	163	1	Add
+n	163	2	Number
+a	164	1	41f0000000000000
+a	164	2	Integer
+n	163	3	Number
+a	165	1	4014000000000000
+a	165	2	Integer
+a	163	4	29	17
+n	160	2	Single
+n	166	1	Number
+a	167	1	4040800000000000
+a	167	2	Integer
+a	160	3	29	5
+n	1	statements	Expression
+n	168	1	Call
+n	169	1	Name
+a	170	1	show
+a	170	2	Unresolved
+a	170	3	30	1
+n	169	2	Single
+n	171	1	Unary
+a	172	1	Negate
+n	172	2	Number
+a	173	1	41f0000000500000
+a	173	2	Integer
+a	172	3	30	6
+n	169	2	Single
+n	174	1	Unary
+a	175	1	Negate
+n	175	2	Number
+a	176	1	3ff0000000000000
+a	176	2	Integer
+a	175	3	30	19
+a	169	3	30	5
+n	1	statements	Expression
+n	177	1	Call
+n	178	1	Name
+a	179	1	show
+a	179	2	Unresolved
+a	179	3	31	1
+n	178	2	Single
+n	180	1	Number
+a	181	1	4340000000000000
+a	181	2	Integer
+n	178	2	Single
+n	182	1	Number
+a	183	1	4000000000000000
+a	183	2	Integer
+a	178	3	31	5
+n	1	statements	Expression
+n	184	1	Call
+n	185	1	Name
+a	186	1	show
+a	186	2	Unresolved
+a	186	3	32	1
+n	185	2	Single
+n	187	1	Number
+a	188	1	7e37e43c8800759c
+a	188	2	Decimal
+n	185	2	Single
+n	189	1	Number
+a	190	1	401c000000000000
+a	190	2	Integer
+a	185	3	32	5
+n	1	statements	Expression
+n	191	1	Call
+n	192	1	Name
+a	193	1	show
+a	193	2	Unresolved
+a	193	3	33	1
+n	192	2	Single
+n	194	1	Unary
+a	195	1	Negate
+n	195	2	Number
+a	196	1	0000000000000000
+a	196	2	Integer
+a	195	3	33	6
+n	192	2	Single
+n	197	1	Number
+a	198	1	0000000000000000
+a	198	2	Integer
+a	192	3	33	5
+n	1	statements	Expression
+n	199	1	Call
+n	200	1	Name
+a	201	1	show
+a	201	2	Unresolved
+a	201	3	34	1
+n	200	2	Single
+n	202	1	Binary
+a	203	1	Divide
+n	203	2	Number
+a	204	1	0000000000000000
+a	204	2	Integer
+n	203	3	Number
+a	205	1	0000000000000000
+a	205	2	Integer
+a	203	4	34	8
+n	200	2	Single
+n	206	1	Binary
+a	207	1	Divide
+n	207	2	Number
+a	208	1	3ff0000000000000
+a	208	2	Integer
+n	207	3	Number
+a	209	1	0000000000000000
+a	209	2	Integer
+a	207	4	34	15
+a	200	3	34	5
+n	1	statements	Expression
+n	210	1	Call
+n	211	1	Name
+a	212	1	show
+a	212	2	Unresolved
+a	212	3	35	1
+n	211	2	Single
+n	213	1	Binary
+a	214	1	Divide
+n	214	2	Unary
+a	215	1	Negate
+n	215	2	Number
+a	216	1	3ff0000000000000
+a	216	2	Integer
+a	215	3	35	6
+n	214	3	Number
+a	217	1	0000000000000000
+a	217	2	Integer
+a	214	4	35	9
+n	211	2	Single
+n	218	1	Number
+a	219	1	4040000000000000
+a	219	2	Integer
+a	211	3	35	5
+n	1	statements	Expression
+n	220	1	Call
+n	221	1	Name
+a	222	1	show
+a	222	2	Unresolved
+a	222	3	36	1
+n	221	2	Single
+n	223	1	Number
+a	224	1	43e0000000000000
+a	224	2	Integer
+n	221	2	Single
+n	225	1	Number
+a	226	1	4010000000000000
+a	226	2	Integer
+a	221	3	36	5
+n	1	statements	Expression
+n	227	1	Call
+n	228	1	Name
+a	229	1	show
+a	229	2	Unresolved
+a	229	3	37	1
+n	228	2	Single
+n	230	1	Unary
+a	231	1	Negate
+n	231	2	Number
+a	232	1	43e0000000000001
+a	232	2	Integer
+a	231	3	37	6
+n	228	2	Single
+n	233	1	Number
+a	234	1	4018000000000000
+a	234	2	Integer
+a	228	3	37	5
+n	1	statements	FunctionDeclaration
+n	235	1	FunctionDefinition
+a	236	name	hash
+a	236	parameters	n
+n	236	binding	Plain
+a	236	names	n
+a	236	names	h
+a	236	names	i
+n	236	statements	Declare
+a	238	1	Let
+n	238	2	Declarator
+n	239	pattern	Leaf
+n	240	1	ToName
+a	241	1	h
+a	241	2	Unresolved
+a	241	3	41	7
+n	239	init	Initialized
+n	242	1	Number
+a	243	1	41e02393b8a00000
+a	243	2	Integer
+a	239	at	41	7
+n	236	statements	Declare
+a	244	1	Let
+n	244	2	Declarator
+n	245	pattern	Leaf
+n	246	1	ToName
+a	247	1	i
+a	247	2	Unresolved
+a	247	3	42	7
+n	245	init	Initialized
+n	248	1	Number
+a	249	1	0000000000000000
+a	249	2	Integer
+a	245	at	42	7
+n	236	statements	While
+n	250	1	WhileLoop
+n	251	test	Binary
+a	252	1	Less
+n	252	2	Name
+a	253	1	i
+a	253	2	Unresolved
+a	253	3	43	10
+n	252	3	Name
+a	254	1	n
+a	254	2	Unresolved
+a	254	3	43	14
+a	252	4	43	12
+n	251	body	BlockStatement
+n	255	1	Block
+n	256	statements	Expression
+n	257	1	Assign
+n	258	1	ToName
+a	259	1	h
+a	259	2	Unresolved
+a	259	3	44	5
+a	258	2	Set
+n	258	3	Call
+n	260	1	Name
+a	261	1	toNumber
+a	261	2	Unresolved
+a	261	3	44	9
+n	260	2	Single
+n	262	1	Binary
+a	263	1	BitExclusiveOr
+n	263	2	Call
+n	264	1	Name
+a	265	1	wrap
+a	265	2	Unresolved
+a	265	3	44	18
+n	264	2	Single
+n	266	1	Name
+a	267	1	h
+a	267	2	Unresolved
+a	267	3	44	23
+a	264	3	44	22
+n	263	3	Binary
+a	268	1	BitAnd
+n	268	2	Name
+a	269	1	i
+a	269	2	Unresolved
+a	269	3	44	29
+n	268	3	Number
+a	270	1	406fe00000000000
+a	270	2	Integer
+a	268	4	44	31
+a	263	4	44	26
+a	260	3	44	17
+a	258	4	44	5
+n	256	statements	Expression
+n	271	1	Assign
+n	272	1	ToName
+a	273	1	h
+a	273	2	Unresolved
+a	273	3	45	5
+a	272	2	Set
+n	272	3	Call
+n	274	1	Name
+a	275	1	toNumber
+a	275	2	Unresolved
+a	275	3	45	9
+n	274	2	Single
+n	276	1	Binary
+a	277	1	ShiftRightUnsigned
+n	277	2	Call
+n	278	1	Name
+a	279	1	wrap
+a	279	2	Unresolved
+a	279	3	45	18
+n	278	2	Single
+n	280	1	Binary
+a	281	1	Multiply
+n	281	2	Name
+a	282	1	h
+a	282	2	Unresolved
+a	282	3	45	23
+n	281	3	Number
+a	283	1	4170001930000000
+a	283	2	Integer
+a	281	4	45	25
+a	278	3	45	22
+n	277	3	Number
+a	284	1	0000000000000000
+a	284	2	Integer
+a	277	4	45	37
+a	274	3	45	17
+a	272	4	45	5
+n	256	statements	Expression
+n	285	1	Assign
+n	286	1	ToName
+a	287	1	i
+a	287	2	Unresolved
+a	287	3	46	5
+a	286	2	Set
+n	286	3	Binary
+a	288	1	Add
+n	288	2	Name
+a	289	1	i
+a	289	2	Unresolved
+a	289	3	46	9
+n	288	3	Number
+a	290	1	3ff0000000000000
+a	290	2	Integer
+a	288	4	46	11
+a	286	4	46	5
+n	256	scoping	Unscoped
+a	256	capture	CapturesNothing
+a	251	order	TestFirst
+n	236	statements	Return
+n	292	1	Name
+a	293	1	h
+a	293	2	Unresolved
+a	293	3	48	10
+a	236	capture	CapturesNothing
+a	236	form	Ordinary
+a	236	at	40	1
+a	235	2	Unresolved
+n	1	statements	Expression
+n	294	1	Call
+n	295	1	Member
+n	296	1	Name
+a	297	1	console
+a	297	2	Unresolved
+a	297	3	50	1
+a	296	2	log
+a	296	3	50	8
+n	295	2	Single
+n	298	1	Call
+n	299	1	Name
+a	300	1	hash
+a	300	2	Unresolved
+a	300	3	50	13
+n	299	2	Single
+n	301	1	Number
+a	302	1	4024000000000000
+a	302	2	Integer
+a	299	3	50	17
+n	295	2	Single
+n	303	1	Call
+n	304	1	Name
+a	305	1	hash
+a	305	2	Unresolved
+a	305	3	50	23
+n	304	2	Single
+n	306	1	Number
+a	307	1	408f400000000000
+a	307	2	Integer
+a	304	3	50	27
+a	295	3	50	12
+n	1	statements	FunctionDeclaration
+n	308	1	FunctionDefinition
+a	309	name	bits
+a	309	parameters	x
+n	309	binding	Plain
+a	309	names	x
+a	309	names	count
+a	309	names	v
+n	309	statements	Declare
+a	311	1	Let
+n	311	2	Declarator
+n	312	pattern	Leaf
+n	313	1	ToName
+a	314	1	count
+a	314	2	Unresolved
+a	314	3	53	7
+n	312	init	Initialized
+n	315	1	Number
+a	316	1	0000000000000000
+a	316	2	Integer
+a	312	at	53	7
+n	309	statements	Declare
+a	317	1	Let
+n	317	2	Declarator
+n	318	pattern	Leaf
+n	319	1	ToName
+a	320	1	v
+a	320	2	Unresolved
+a	320	3	54	7
+n	318	init	Initialized
+n	321	1	Call
+n	322	1	Name
+a	323	1	wrap
+a	323	2	Unresolved
+a	323	3	54	16
+n	322	2	Single
+n	324	1	Name
+a	325	1	x
+a	325	2	Unresolved
+a	325	3	54	21
+a	322	3	54	20
+a	318	at	54	7
+n	309	statements	While
+n	326	1	WhileLoop
+n	327	test	Binary
+a	328	1	StrictNotEqual
+n	328	2	Name
+a	329	1	v
+a	329	2	Unresolved
+a	329	3	55	10
+n	328	3	Number
+a	330	1	0000000000000000
+a	330	2	Integer
+a	328	4	55	12
+n	327	body	BlockStatement
+n	331	1	Block
+n	332	statements	Expression
+n	333	1	Assign
+n	334	1	ToName
+a	335	1	count
+a	335	2	Unresolved
+a	335	3	56	5
+a	334	2	Set
+n	334	3	Binary
+a	336	1	Add
+n	336	2	Name
+a	337	1	count
+a	337	2	Unresolved
+a	337	3	56	13
+n	336	3	Binary
+a	338	1	BitAnd
+n	338	2	Name
+a	339	1	v
+a	339	2	Unresolved
+a	339	3	56	22
+n	338	3	Number
+a	340	1	3ff0000000000000
+a	340	2	Integer
+a	338	4	56	24
+a	336	4	56	19
+a	334	4	56	5
+n	332	statements	Expression
+n	341	1	Assign
+n	342	1	ToName
+a	343	1	v
+a	343	2	Unresolved
+a	343	3	57	5
+a	342	2	Set
+n	342	3	Call
+n	344	1	Name
+a	345	1	toI32
+a	345	2	Unresolved
+a	345	3	57	9
+n	344	2	Single
+n	346	1	Binary
+a	347	1	ShiftRightUnsigned
+n	347	2	Name
+a	348	1	v
+a	348	2	Unresolved
+a	348	3	57	15
+n	347	3	Number
+a	349	1	3ff0000000000000
+a	349	2	Integer
+a	347	4	57	17
+a	344	3	57	14
+a	342	4	57	5
+n	332	scoping	Unscoped
+a	332	capture	CapturesNothing
+a	327	order	TestFirst
+n	309	statements	Return
+n	351	1	Name
+a	352	1	count
+a	352	2	Unresolved
+a	352	3	59	10
+a	309	capture	CapturesNothing
+a	309	form	Ordinary
+a	309	at	52	1
+a	308	2	Unresolved
+n	1	statements	Expression
+n	353	1	Call
+n	354	1	Member
+n	355	1	Name
+a	356	1	console
+a	356	2	Unresolved
+a	356	3	61	1
+a	355	2	log
+a	355	3	61	8
+n	354	2	Single
+n	357	1	Call
+n	358	1	Name
+a	359	1	bits
+a	359	2	Unresolved
+a	359	3	61	13
+n	358	2	Single
+n	360	1	Number
+a	361	1	0000000000000000
+a	361	2	Integer
+a	358	3	61	17
+n	354	2	Single
+n	362	1	Call
+n	363	1	Name
+a	364	1	bits
+a	364	2	Unresolved
+a	364	3	61	22
+n	363	2	Single
+n	365	1	Number
+a	366	1	406fe00000000000
+a	366	2	Integer
+a	363	3	61	26
+n	354	2	Single
+n	367	1	Call
+n	368	1	Name
+a	369	1	bits
+a	369	2	Unresolved
+a	369	3	61	33
+n	368	2	Single
+n	370	1	Unary
+a	371	1	Negate
+n	371	2	Number
+a	372	1	3ff0000000000000
+a	372	2	Integer
+a	371	3	61	38
+a	368	3	61	37
+n	354	2	Single
+n	373	1	Call
+n	374	1	Name
+a	375	1	bits
+a	375	2	Unresolved
+a	375	3	61	43
+n	374	2	Single
+n	376	1	Number
+a	377	1	41e5555555400000
+a	377	2	Integer
+a	374	3	61	47
+a	354	3	61	12
+n	1	statements	Declare
+a	378	1	Let
+n	378	2	Declarator
+n	379	pattern	Leaf
+n	380	1	ToName
+a	381	1	flags
+a	381	2	Unresolved
+a	381	3	62	5
+n	379	init	Initialized
+n	382	1	Number
+a	383	1	0000000000000000
+a	383	2	Integer
+a	379	at	62	5
+n	1	statements	Expression
+n	384	1	Assign
+n	385	1	ToName
+a	386	1	flags
+a	386	2	Unresolved
+a	386	3	63	1
+a	385	2	Combine	BitOr
+n	385	3	Number
+a	387	1	4010000000000000
+a	387	2	Integer
+a	385	4	63	1
+n	1	statements	Expression
+n	388	1	Assign
+n	389	1	ToName
+a	390	1	flags
+a	390	2	Unresolved
+a	390	3	64	1
+a	389	2	Combine	BitOr
+n	389	3	Number
+a	391	1	3ff0000000000000
+a	391	2	Integer
+a	389	4	64	1
+n	1	statements	Expression
+n	392	1	Assign
+n	393	1	ToName
+a	394	1	flags
+a	394	2	Unresolved
+a	394	3	65	1
+a	393	2	Combine	BitAnd
+n	393	3	Unary
+a	395	1	BitNot
+n	395	2	Number
+a	396	1	4010000000000000
+a	396	2	Integer
+a	395	3	65	10
+a	393	4	65	1
+n	1	statements	Expression
+n	397	1	Assign
+n	398	1	ToName
+a	399	1	flags
+a	399	2	Unresolved
+a	399	3	66	1
+a	398	2	Combine	BitExclusiveOr
+n	398	3	Number
+a	400	1	4020000000000000
+a	400	2	Integer
+a	398	4	66	1
+n	1	statements	Expression
+n	401	1	Assign
+n	402	1	ToName
+a	403	1	flags
+a	403	2	Unresolved
+a	403	3	67	1
+a	402	2	Combine	ShiftLeft
+n	402	3	Number
+a	404	1	4000000000000000
+a	404	2	Integer
+a	402	4	67	1
+n	1	statements	Expression
+n	405	1	Assign
+n	406	1	ToName
+a	407	1	flags
+a	407	2	Unresolved
+a	407	3	68	1
+a	406	2	Combine	ShiftRight
+n	406	3	Number
+a	408	1	3ff0000000000000
+a	408	2	Integer
+a	406	4	68	1
+n	1	statements	Expression
+n	409	1	Call
+n	410	1	Member
+n	411	1	Name
+a	412	1	console
+a	412	2	Unresolved
+a	412	3	69	1
+a	411	2	log
+a	411	3	69	8
+n	410	2	Single
+n	413	1	Name
+a	414	1	flags
+a	414	2	Unresolved
+a	414	3	69	13
+n	410	2	Single
+n	415	1	Binary
+a	416	1	ShiftRightUnsigned
+n	416	2	Name
+a	417	1	flags
+a	417	2	Unresolved
+a	417	3	69	20
+n	416	3	Number
+a	418	1	0000000000000000
+a	418	2	Integer
+a	416	4	69	26
+n	410	2	Single
+n	419	1	Unary
+a	420	1	BitNot
+n	420	2	Unary
+a	421	1	BitNot
+n	421	2	Call
+n	422	1	Name
+a	423	1	wrap
+a	423	2	Unresolved
+a	423	3	69	35
+n	422	2	Single
+n	424	1	Unary
+a	425	1	Negate
+n	425	2	Number
+a	426	1	401799999999999a
+a	426	2	Decimal
+a	425	3	69	40
+a	422	3	69	39
+a	421	3	69	34
+a	420	3	69	33
+n	410	2	Single
+n	427	1	Binary
+a	428	1	ShiftLeft
+n	428	2	Number
+a	429	1	3ff0000000000000
+a	429	2	Integer
+n	428	3	Number
+a	430	1	403f000000000000
+a	430	2	Integer
+a	428	4	69	49
+n	410	2	Single
+n	431	1	Binary
+a	432	1	ShiftRightUnsigned
+n	432	2	Binary
+a	433	1	ShiftLeft
+n	433	2	Number
+a	434	1	3ff0000000000000
+a	434	2	Integer
+n	433	3	Number
+a	435	1	403f000000000000
+a	435	2	Integer
+a	433	4	69	59
+n	432	3	Number
+a	436	1	0000000000000000
+a	436	2	Integer
+a	432	4	69	66
+a	410	3	69	12
+n	1	scoping	Scoped
+a	437	1	wrap
+a	437	1	show
+a	437	1	hash
+a	437	1	bits
+a	437	1	flags
+a	1	capture	Captures

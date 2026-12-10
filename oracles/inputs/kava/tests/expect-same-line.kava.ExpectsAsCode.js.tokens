@@ -1,0 +1,21 @@
+kava-tokens 1
+token	Name	let	3	1	NewLine	3	1
+token	Name	x	3	5	SameLine	3	5
+token	Punct	=	3	12	SameLine	3	12
+token	Number	41dfffffffc00000	Integer	3	14	SameLine	3	14
+token	Punct	;	3	24	SameLine	3	24
+token	Name	x	4	8	NewLine	4	8
+token	Punct	>	4	10	SameLine	4	10
+token	Number	0000000000000000	Integer	4	12	SameLine	4	12
+token	Punct	;	4	13	SameLine	4	13
+token	Name	x	4	14	SameLine	4	14
+token	Punct	++	4	15	SameLine	4	15
+token	Punct	;	4	17	SameLine	4	17
+token	Name	console	5	1	NewLine	5	1
+token	Punct	.	5	8	SameLine	5	8
+token	Name	log	5	9	SameLine	5	9
+token	Punct	(	5	12	SameLine	5	12
+token	Name	x	5	13	SameLine	5	13
+token	Punct	)	5	14	SameLine	5	14
+token	Punct	;	5	15	SameLine	5	15
+token	End	6	1	NewLine	6	1

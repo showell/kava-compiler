@@ -1,0 +1,16 @@
+kava-tokens 1
+token	Name	console	2	1	NewLine	2	1
+token	Punct	.	2	8	SameLine	2	8
+token	Name	log	2	9	SameLine	2	9
+token	Punct	(	2	12	SameLine	2	12
+token	Text	abc	2	13	SameLine	2	13
+token	Punct	.	2	18	SameLine	2	18
+token	Name	replace	2	19	SameLine	2	19
+token	Punct	(	2	26	SameLine	2	26
+token	Text	b	2	27	SameLine	2	27
+token	Punct	,	2	30	SameLine	2	30
+token	Text	$&$&	2	32	SameLine	2	32
+token	Punct	)	2	38	SameLine	2	38
+token	Punct	)	2	39	SameLine	2	39
+token	Punct	;	2	40	SameLine	2	40
+token	End	3	1	NewLine	3	1

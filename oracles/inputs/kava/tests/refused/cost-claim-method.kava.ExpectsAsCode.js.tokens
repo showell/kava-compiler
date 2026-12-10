@@ -1,0 +1,50 @@
+kava-tokens 1
+token	Name	class	4	1	NewLine	4	1
+token	Name	Bag	4	7	SameLine	4	7
+token	Punct	{	4	11	SameLine	4	11
+token	Name	total	5	3	NewLine	5	3
+token	Punct	(	5	8	SameLine	5	8
+token	Name	xs	5	9	SameLine	5	9
+token	Punct	)	5	11	SameLine	5	11
+token	Punct	{	5	41	SameLine	5	41
+token	Name	let	6	5	NewLine	6	5
+token	Name	s	6	9	SameLine	6	9
+token	Punct	=	6	16	SameLine	6	16
+token	Number	0000000000000000	Integer	6	18	SameLine	6	18
+token	Punct	;	6	19	SameLine	6	19
+token	Name	for	7	5	NewLine	7	5
+token	Punct	(	7	9	SameLine	7	9
+token	Name	const	7	10	SameLine	7	10
+token	Name	x	7	16	SameLine	7	16
+token	Name	of	7	18	SameLine	7	18
+token	Name	xs	7	21	SameLine	7	21
+token	Punct	)	7	23	SameLine	7	23
+token	Name	s	7	25	SameLine	7	25
+token	Punct	+=	7	27	SameLine	7	27
+token	Name	x	7	30	SameLine	7	30
+token	Punct	;	7	31	SameLine	7	31
+token	Name	return	8	5	NewLine	8	5
+token	Name	s	8	12	SameLine	8	12
+token	Punct	;	8	13	SameLine	8	13
+token	Punct	}	9	3	NewLine	9	3
+token	Punct	}	10	1	NewLine	10	1
+token	Name	console	12	1	NewLine	12	1
+token	Punct	.	12	8	SameLine	12	8
+token	Name	log	12	9	SameLine	12	9
+token	Punct	(	12	12	SameLine	12	12
+token	Name	new	12	13	SameLine	12	13
+token	Name	Bag	12	17	SameLine	12	17
+token	Punct	(	12	20	SameLine	12	20
+token	Punct	)	12	21	SameLine	12	21
+token	Punct	.	12	22	SameLine	12	22
+token	Name	total	12	23	SameLine	12	23
+token	Punct	(	12	28	SameLine	12	28
+token	Punct	[	12	29	SameLine	12	29
+token	Number	3ff0000000000000	Integer	12	30	SameLine	12	30
+token	Punct	,	12	31	SameLine	12	31
+token	Number	4000000000000000	Integer	12	33	SameLine	12	33
+token	Punct	]	12	34	SameLine	12	34
+token	Punct	)	12	35	SameLine	12	35
+token	Punct	)	12	36	SameLine	12	36
+token	Punct	;	12	37	SameLine	12	37
+token	End	13	1	NewLine	13	1

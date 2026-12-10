@@ -1,0 +1,104 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	FunctionDeclaration
+n	2	1	FunctionDefinition
+a	3	name	main
+n	3	binding	Plain
+a	3	names	times
+n	3	statements	Declare
+a	5	1	Const
+n	5	2	Declarator
+n	6	pattern	Leaf
+n	7	1	ToName
+a	8	1	times
+a	8	2	Local	0	0
+a	8	3	8	8
+n	6	init	Initialized
+n	9	1	ArrayLit
+n	10	1	Single
+n	11	1	Number
+a	12	1	0000000000000000
+a	12	2	Integer
+n	10	1	Single
+n	13	1	Number
+a	14	1	3fe8000000000000
+a	14	2	Decimal
+n	10	1	Single
+n	15	1	Number
+a	16	1	3ff4cccccccccccd
+a	16	2	Decimal
+n	10	1	Single
+n	17	1	Number
+a	18	1	4020000000000000
+a	18	2	Integer
+n	10	1	Single
+n	19	1	Number
+a	20	1	4040a66666666666
+a	20	2	Decimal
+n	10	1	Single
+n	21	1	Number
+a	22	1	404ed9999999999a
+a	22	2	Decimal
+a	10	2	8	26
+a	6	at	8	8
+n	3	statements	ForOf
+n	23	1	ForOfLoop
+a	24	binding	Const
+n	24	pattern	Leaf
+n	25	1	ToName
+a	26	1	t
+a	26	2	Local	0	0
+a	26	3	9	13
+a	24	names	t
+n	24	iterable	Name
+a	27	1	times
+a	27	2	Local	0	0
+a	27	3	9	18
+n	24	body	Expression
+n	28	1	Call
+n	29	1	Name
+a	30	1	print_digest
+a	30	2	Undeclared
+a	30	3	9	25
+n	29	2	Single
+n	31	1	Name
+a	32	1	t
+a	32	2	Local	0	0
+a	32	3	9	38
+n	29	2	Single
+n	33	1	Call
+n	34	1	Name
+a	35	1	frame
+a	35	2	Undeclared
+a	35	3	9	41
+n	34	2	Single
+n	36	1	Name
+a	37	1	t
+a	37	2	Local	0	0
+a	37	3	9	47
+n	34	2	Single
+n	38	1	Number
+a	39	1	408e000000000000
+a	39	2	Integer
+n	34	2	Single
+n	40	1	Number
+a	41	1	4082c00000000000
+a	41	2	Integer
+a	34	3	9	46
+a	29	3	9	37
+a	24	capture	CapturesNothing
+a	24	at	9	13
+a	3	capture	CapturesNothing
+a	3	form	Ordinary
+a	3	at	7	1
+a	2	2	Local	0	0
+n	1	statements	Expression
+n	42	1	Call
+n	43	1	Name
+a	44	1	main
+a	44	2	Local	0	0
+a	44	3	12	1
+a	43	3	12	5
+n	1	scoping	Scoped
+a	45	1	main
+a	1	capture	Captures

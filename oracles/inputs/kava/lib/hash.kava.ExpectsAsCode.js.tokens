@@ -1,0 +1,187 @@
+kava-tokens 1
+token	Name	function	8	1	NewLine	8	1
+token	Name	imul	8	10	SameLine	8	10
+token	Punct	(	8	14	SameLine	8	14
+token	Name	a	8	15	SameLine	8	15
+token	Punct	,	8	21	SameLine	8	21
+token	Name	b	8	23	SameLine	8	23
+token	Punct	)	8	29	SameLine	8	29
+token	Punct	{	8	36	SameLine	8	36
+token	Name	const	9	2	NewLine	9	2
+token	Name	au	9	8	SameLine	9	8
+token	Punct	=	9	19	SameLine	9	19
+token	Name	toNumber	9	21	SameLine	9	21
+token	Punct	(	9	29	SameLine	9	29
+token	Name	a	9	30	SameLine	9	30
+token	Punct	>>>	9	32	SameLine	9	32
+token	Number	0000000000000000	Integer	9	36	SameLine	9	36
+token	Punct	)	9	37	SameLine	9	37
+token	Punct	;	9	38	SameLine	9	38
+token	Name	const	10	2	NewLine	10	2
+token	Name	bu	10	8	SameLine	10	8
+token	Punct	=	10	19	SameLine	10	19
+token	Name	toNumber	10	21	SameLine	10	21
+token	Punct	(	10	29	SameLine	10	29
+token	Name	b	10	30	SameLine	10	30
+token	Punct	>>>	10	32	SameLine	10	32
+token	Number	0000000000000000	Integer	10	36	SameLine	10	36
+token	Punct	)	10	37	SameLine	10	37
+token	Punct	;	10	38	SameLine	10	38
+token	Name	const	11	2	NewLine	11	2
+token	Name	ahi	11	8	SameLine	11	8
+token	Punct	=	11	20	SameLine	11	20
+token	Name	Math	11	22	SameLine	11	22
+token	Punct	.	11	26	SameLine	11	26
+token	Name	floor	11	27	SameLine	11	27
+token	Punct	(	11	32	SameLine	11	32
+token	Name	au	11	33	SameLine	11	33
+token	Punct	/	11	36	SameLine	11	36
+token	Number	40f0000000000000	Integer	11	38	SameLine	11	38
+token	Punct	)	11	43	SameLine	11	43
+token	Punct	;	11	44	SameLine	11	44
+token	Name	const	12	2	NewLine	12	2
+token	Name	alo	12	8	SameLine	12	8
+token	Punct	=	12	20	SameLine	12	20
+token	Name	au	12	22	SameLine	12	22
+token	Punct	-	12	25	SameLine	12	25
+token	Name	ahi	12	27	SameLine	12	27
+token	Punct	*	12	31	SameLine	12	31
+token	Number	40f0000000000000	Integer	12	33	SameLine	12	33
+token	Punct	;	12	38	SameLine	12	38
+token	Name	const	13	2	NewLine	13	2
+token	Name	bhi	13	8	SameLine	13	8
+token	Punct	=	13	20	SameLine	13	20
+token	Name	Math	13	22	SameLine	13	22
+token	Punct	.	13	26	SameLine	13	26
+token	Name	floor	13	27	SameLine	13	27
+token	Punct	(	13	32	SameLine	13	32
+token	Name	bu	13	33	SameLine	13	33
+token	Punct	/	13	36	SameLine	13	36
+token	Number	40f0000000000000	Integer	13	38	SameLine	13	38
+token	Punct	)	13	43	SameLine	13	43
+token	Punct	;	13	44	SameLine	13	44
+token	Name	const	14	2	NewLine	14	2
+token	Name	blo	14	8	SameLine	14	8
+token	Punct	=	14	20	SameLine	14	20
+token	Name	bu	14	22	SameLine	14	22
+token	Punct	-	14	25	SameLine	14	25
+token	Name	bhi	14	27	SameLine	14	27
+token	Punct	*	14	31	SameLine	14	31
+token	Number	40f0000000000000	Integer	14	33	SameLine	14	33
+token	Punct	;	14	38	SameLine	14	38
+token	Name	return	15	2	NewLine	15	2
+token	Name	wrapI32	15	9	SameLine	15	9
+token	Punct	(	15	16	SameLine	15	16
+token	Punct	(	15	17	SameLine	15	17
+token	Name	ahi	15	18	SameLine	15	18
+token	Punct	*	15	22	SameLine	15	22
+token	Name	blo	15	24	SameLine	15	24
+token	Punct	+	15	28	SameLine	15	28
+token	Name	alo	15	30	SameLine	15	30
+token	Punct	*	15	34	SameLine	15	34
+token	Name	bhi	15	36	SameLine	15	36
+token	Punct	)	15	39	SameLine	15	39
+token	Punct	*	15	41	SameLine	15	41
+token	Number	40f0000000000000	Integer	15	43	SameLine	15	43
+token	Punct	+	15	49	SameLine	15	49
+token	Name	alo	15	51	SameLine	15	51
+token	Punct	*	15	55	SameLine	15	55
+token	Name	blo	15	57	SameLine	15	57
+token	Punct	)	15	60	SameLine	15	60
+token	Punct	;	15	61	SameLine	15	61
+token	Punct	}	16	1	NewLine	16	1
+token	Name	const	18	1	NewLine	18	1
+token	Name	MIX_FIRST	18	7	SameLine	18	7
+token	Punct	=	18	22	SameLine	18	22
+token	Number	41dffacd4b400000	Integer	18	24	SameLine	18	24
+token	Punct	;	18	34	SameLine	18	34
+token	Name	const	19	1	NewLine	19	1
+token	Name	MIX_SECOND	19	7	SameLine	19	7
+token	Punct	=	19	23	SameLine	19	23
+token	Name	wrapI32	19	25	SameLine	19	25
+token	Punct	(	19	32	SameLine	19	32
+token	Number	41e08d94d1600000	Integer	19	33	SameLine	19	33
+token	Punct	)	19	43	SameLine	19	43
+token	Punct	;	19	44	SameLine	19	44
+token	Name	const	20	1	NewLine	20	1
+token	Name	SEED_GOLDEN	20	7	SameLine	20	7
+token	Punct	=	20	24	SameLine	20	24
+token	Name	wrapI32	20	26	SameLine	20	26
+token	Punct	(	20	33	SameLine	20	33
+token	Number	41e3c6ef36200000	Integer	20	34	SameLine	20	34
+token	Punct	)	20	44	SameLine	20	44
+token	Punct	;	20	45	SameLine	20	45
+token	Name	function	23	1	NewLine	23	1
+token	Name	mix32	23	10	SameLine	23	10
+token	Punct	(	23	15	SameLine	23	15
+token	Name	x	23	16	SameLine	23	16
+token	Punct	)	23	22	SameLine	23	22
+token	Punct	{	23	32	SameLine	23	32
+token	Name	let	24	2	NewLine	24	2
+token	Name	h	24	6	SameLine	24	6
+token	Punct	=	24	13	SameLine	24	13
+token	Name	x	24	15	SameLine	24	15
+token	Punct	;	24	16	SameLine	24	16
+token	Name	h	25	2	NewLine	25	2
+token	Punct	=	25	4	SameLine	25	4
+token	Name	h	25	6	SameLine	25	6
+token	Punct	^	25	8	SameLine	25	8
+token	Name	toI32	25	10	SameLine	25	10
+token	Punct	(	25	15	SameLine	25	15
+token	Name	h	25	16	SameLine	25	16
+token	Punct	>>>	25	18	SameLine	25	18
+token	Number	4030000000000000	Integer	25	22	SameLine	25	22
+token	Punct	)	25	24	SameLine	25	24
+token	Punct	;	25	25	SameLine	25	25
+token	Name	h	26	2	NewLine	26	2
+token	Punct	=	26	4	SameLine	26	4
+token	Name	imul	26	6	SameLine	26	6
+token	Punct	(	26	10	SameLine	26	10
+token	Name	h	26	11	SameLine	26	11
+token	Punct	,	26	12	SameLine	26	12
+token	Name	MIX_FIRST	26	14	SameLine	26	14
+token	Punct	)	26	23	SameLine	26	23
+token	Punct	;	26	24	SameLine	26	24
+token	Name	h	27	2	NewLine	27	2
+token	Punct	=	27	4	SameLine	27	4
+token	Name	h	27	6	SameLine	27	6
+token	Punct	^	27	8	SameLine	27	8
+token	Name	toI32	27	10	SameLine	27	10
+token	Punct	(	27	15	SameLine	27	15
+token	Name	h	27	16	SameLine	27	16
+token	Punct	>>>	27	18	SameLine	27	18
+token	Number	402e000000000000	Integer	27	22	SameLine	27	22
+token	Punct	)	27	24	SameLine	27	24
+token	Punct	;	27	25	SameLine	27	25
+token	Name	h	28	2	NewLine	28	2
+token	Punct	=	28	4	SameLine	28	4
+token	Name	imul	28	6	SameLine	28	6
+token	Punct	(	28	10	SameLine	28	10
+token	Name	h	28	11	SameLine	28	11
+token	Punct	,	28	12	SameLine	28	12
+token	Name	MIX_SECOND	28	14	SameLine	28	14
+token	Punct	)	28	24	SameLine	28	24
+token	Punct	;	28	25	SameLine	28	25
+token	Name	h	29	2	NewLine	29	2
+token	Punct	=	29	4	SameLine	29	4
+token	Name	h	29	6	SameLine	29	6
+token	Punct	^	29	8	SameLine	29	8
+token	Name	toI32	29	10	SameLine	29	10
+token	Punct	(	29	15	SameLine	29	15
+token	Name	h	29	16	SameLine	29	16
+token	Punct	>>>	29	18	SameLine	29	18
+token	Number	4030000000000000	Integer	29	22	SameLine	29	22
+token	Punct	)	29	24	SameLine	29	24
+token	Punct	;	29	25	SameLine	29	25
+token	Name	return	30	2	NewLine	30	2
+token	Name	toNumber	30	9	SameLine	30	9
+token	Punct	(	30	17	SameLine	30	17
+token	Name	h	30	18	SameLine	30	18
+token	Punct	>>>	30	20	SameLine	30	20
+token	Number	0000000000000000	Integer	30	24	SameLine	30	24
+token	Punct	)	30	25	SameLine	30	25
+token	Punct	/	30	27	SameLine	30	27
+token	Number	41f0000000000000	Integer	30	29	SameLine	30	29
+token	Punct	;	30	39	SameLine	30	39
+token	Punct	}	31	1	NewLine	31	1
+token	End	32	1	NewLine	32	1

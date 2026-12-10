@@ -1,0 +1,45 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	Declare
+a	2	1	Const
+n	2	2	Declarator
+n	3	pattern	Leaf
+n	4	1	ToName
+a	5	1	xs
+a	5	2	Unresolved
+a	5	3	2	7
+n	3	init	Initialized
+n	6	1	ArrayLit
+n	7	1	Single
+n	8	1	Number
+a	9	1	3ff0000000000000
+a	9	2	Integer
+n	7	1	Single
+n	10	1	Number
+a	11	1	4000000000000000
+a	11	2	Integer
+a	7	2	2	19
+a	3	at	2	7
+n	1	statements	Expression
+n	12	1	Call
+n	13	1	Member
+n	14	1	Name
+a	15	1	console
+a	15	2	Unresolved
+a	15	3	3	1
+a	14	2	log
+a	14	3	3	8
+n	13	2	Single
+n	16	1	Call
+n	17	1	Member
+n	18	1	Name
+a	19	1	xs
+a	19	2	Unresolved
+a	19	3	3	13
+a	18	2	join
+a	18	3	3	15
+a	17	3	3	20
+a	13	3	3	12
+n	1	scoping	Scoped
+a	20	1	xs
+a	1	capture	CapturesNothing

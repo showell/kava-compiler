@@ -1,0 +1,32 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	Declare
+a	2	1	Const
+n	2	2	Declarator
+n	3	pattern	Leaf
+n	4	1	ToName
+a	5	1	r
+a	5	2	Local	0	0
+a	5	3	2	7
+n	3	init	Initialized
+n	6	1	ObjectLit
+n	7	1	Field
+n	8	1	Property
+a	9	key	a
+n	9	value	Text
+a	10	1	x
+a	3	at	2	7
+n	1	statements	Expression
+n	11	1	Update
+n	12	1	ToMember
+n	13	1	Name
+a	14	1	r
+a	14	2	Local	0	0
+a	14	3	3	1
+a	13	2	a
+a	12	2	Increment
+a	12	3	Postfix
+a	12	4	3	1
+n	1	scoping	Scoped
+a	15	1	r
+a	1	capture	CapturesNothing

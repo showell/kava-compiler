@@ -1,0 +1,92 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	Declare
+a	2	1	Const
+n	2	2	Declarator
+n	3	pattern	Leaf
+n	4	1	ToName
+a	5	1	XS
+a	5	2	Local	0	0
+a	5	3	2	7
+n	3	init	Initialized
+n	6	1	ArrayLit
+n	7	1	Single
+n	8	1	Number
+a	9	1	3ff0000000000000
+a	9	2	Integer
+a	7	2	2	19
+a	3	at	2	7
+n	1	statements	FunctionDeclaration
+n	10	1	FunctionDefinition
+a	11	name	g
+n	11	binding	Plain
+a	11	names	b
+n	11	statements	Declare
+a	13	1	Let
+n	13	2	Declarator
+n	14	pattern	Leaf
+n	15	1	ToName
+a	16	1	b
+a	16	2	Local	0	0
+a	16	3	4	7
+n	14	init	Initialized
+n	17	1	Null
+a	14	at	4	7
+n	11	statements	Expression
+n	19	1	Assign
+n	20	1	ToName
+a	21	1	b
+a	21	2	Local	0	0
+a	21	3	5	3
+a	20	2	Logically	Or
+n	20	3	Name
+a	22	1	XS
+a	22	2	Local	1	0
+a	22	3	5	9
+a	20	4	5	3
+n	11	statements	Expression
+n	23	1	Assign
+n	24	1	ToMember
+n	25	1	Name
+a	26	1	b
+a	26	2	Local	0	0
+a	26	3	6	3
+a	25	2	length
+a	24	2	Set
+n	24	3	Number
+a	27	1	4022000000000000
+a	27	2	Integer
+a	24	4	6	3
+n	11	statements	Return
+n	28	1	Member
+n	29	1	Name
+a	30	1	XS
+a	30	2	Local	1	0
+a	30	3	7	10
+a	29	2	length
+a	29	3	7	12
+a	11	capture	CapturesNothing
+a	11	form	Ordinary
+a	11	at	3	1
+a	10	2	Local	0	1
+n	1	statements	Expression
+n	31	1	Call
+n	32	1	Member
+n	33	1	Name
+a	34	1	console
+a	34	2	Global	0
+a	34	3	9	1
+a	33	2	log
+a	33	3	9	8
+n	32	2	Single
+n	35	1	Call
+n	36	1	Name
+a	37	1	g
+a	37	2	Local	0	1
+a	37	3	9	13
+a	36	3	9	14
+a	32	3	9	12
+n	1	scoping	Scoped
+a	38	1	XS
+a	38	1	g
+a	1	capture	Captures

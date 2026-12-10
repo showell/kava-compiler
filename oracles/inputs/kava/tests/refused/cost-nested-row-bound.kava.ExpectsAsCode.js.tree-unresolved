@@ -1,0 +1,150 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	FunctionDeclaration
+n	2	1	FunctionDefinition
+a	3	name	cells
+a	3	parameters	grid
+n	3	binding	Plain
+a	3	names	grid
+a	3	names	t
+n	3	statements	Declare
+a	5	1	Let
+n	5	2	Declarator
+n	6	pattern	Leaf
+n	7	1	ToName
+a	8	1	t
+a	8	2	Unresolved
+a	8	3	3	7
+n	6	init	Initialized
+n	9	1	Number
+a	10	1	0000000000000000
+a	10	2	Integer
+a	6	at	3	7
+n	3	statements	ForOf
+n	11	1	ForOfLoop
+a	12	binding	Const
+n	12	pattern	Leaf
+n	13	1	ToName
+a	14	1	row
+a	14	2	Unresolved
+a	14	3	4	14
+a	12	names	row
+n	12	iterable	Name
+a	15	1	grid
+a	15	2	Unresolved
+a	15	3	4	21
+n	12	body	BlockStatement
+n	16	1	Block
+n	17	statements	For
+n	18	1	ForLoop
+a	19	names	j
+n	19	init	Declare
+a	20	1	Let
+n	20	2	Declarator
+n	21	pattern	Leaf
+n	22	1	ToName
+a	23	1	j
+a	23	2	Unresolved
+a	23	3	5	14
+n	21	init	Initialized
+n	24	1	Number
+a	25	1	0000000000000000
+a	25	2	Integer
+a	21	at	5	14
+n	19	test	Tested
+n	26	1	Binary
+a	27	1	Less
+n	27	2	Name
+a	28	1	j
+a	28	2	Unresolved
+a	28	3	5	26
+n	27	3	Member
+n	29	1	Name
+a	30	1	row
+a	30	2	Unresolved
+a	30	3	5	30
+a	29	2	length
+a	29	3	5	33
+a	27	4	5	28
+n	19	update	Updated
+n	31	1	Update
+n	32	1	ToName
+a	33	1	j
+a	33	2	Unresolved
+a	33	3	5	42
+a	32	2	Increment
+a	32	3	Postfix
+a	32	4	5	42
+n	19	body	Expression
+n	34	1	Assign
+n	35	1	ToName
+a	36	1	t
+a	36	2	Unresolved
+a	36	3	5	47
+a	35	2	Combine	Add
+n	35	3	Index
+n	37	1	Name
+a	38	1	row
+a	38	2	Unresolved
+a	38	3	5	52
+n	37	2	Name
+a	39	1	j
+a	39	2	Unresolved
+a	39	3	5	56
+a	37	3	5	55
+a	35	4	5	47
+a	19	capture	CapturesNothing
+n	17	scoping	Unscoped
+a	17	capture	CapturesNothing
+a	12	capture	CapturesNothing
+a	12	at	4	14
+n	3	statements	Return
+n	41	1	Name
+a	42	1	t
+a	42	2	Unresolved
+a	42	3	7	10
+a	3	capture	CapturesNothing
+a	3	form	Ordinary
+a	3	at	2	1
+a	2	2	Unresolved
+n	1	statements	Expression
+n	43	1	Call
+n	44	1	Member
+n	45	1	Name
+a	46	1	console
+a	46	2	Unresolved
+a	46	3	12	1
+a	45	2	log
+a	45	3	12	8
+n	44	2	Single
+n	47	1	Call
+n	48	1	Name
+a	49	1	cells
+a	49	2	Unresolved
+a	49	3	12	13
+n	48	2	Single
+n	50	1	ArrayLit
+n	51	1	Single
+n	52	1	ArrayLit
+n	53	1	Single
+n	54	1	Number
+a	55	1	3ff0000000000000
+a	55	2	Integer
+n	53	1	Single
+n	56	1	Number
+a	57	1	4000000000000000
+a	57	2	Integer
+a	53	2	12	20
+n	51	1	Single
+n	58	1	ArrayLit
+n	59	1	Single
+n	60	1	Number
+a	61	1	4008000000000000
+a	61	2	Integer
+a	59	2	12	28
+a	51	2	12	19
+a	48	3	12	18
+a	44	3	12	12
+n	1	scoping	Scoped
+a	62	1	cells
+a	1	capture	Captures

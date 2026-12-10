@@ -1,0 +1,113 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	FunctionDeclaration
+n	2	1	FunctionDefinition
+a	3	name	g
+n	3	binding	Plain
+a	3	names	xs
+n	3	statements	Declare
+a	5	1	Const
+n	5	2	Declarator
+n	6	pattern	Leaf
+n	7	1	ToName
+a	8	1	xs
+a	8	2	Local	0	0
+a	8	3	3	9
+n	6	init	Initialized
+n	9	1	ArrayLit
+a	10	2	3	21
+a	6	at	3	9
+n	3	statements	Expression
+n	11	1	Destructure
+n	12	1	ArrayPattern
+n	13	1	Item
+n	14	1	ArrayPattern
+n	15	1	Item
+n	16	1	Leaf
+n	17	1	ToIndex
+n	18	1	Name
+a	19	1	xs
+a	19	2	Local	0	0
+a	19	3	4	5
+n	18	2	Number
+a	20	1	4008000000000000
+a	20	2	Integer
+n	16	2	NoDefault
+n	15	2	NoRest
+n	14	2	NoDefault
+n	13	2	NoRest
+n	12	2	ArrayLit
+n	25	1	Single
+n	26	1	ArrayLit
+n	27	1	Single
+n	28	1	Number
+a	29	1	3ff0000000000000
+a	29	2	Integer
+a	27	2	4	16
+a	25	2	4	15
+a	12	3	4	3
+n	3	statements	Expression
+n	30	1	Destructure
+n	31	1	ObjectPattern
+n	32	1	PropertyPattern
+a	33	key	a
+n	33	pattern	ObjectPattern
+n	34	1	PropertyPattern
+a	35	key	b
+n	35	pattern	Leaf
+n	36	1	ToIndex
+n	37	1	Name
+a	38	1	xs
+a	38	2	Local	0	0
+a	38	3	5	14
+n	37	2	Number
+a	39	1	4014000000000000
+a	39	2	Integer
+n	35	default	NoDefault
+n	34	2	NoRest
+n	33	default	NoDefault
+n	32	2	NoRest
+n	31	2	ObjectLit
+n	44	1	Field
+n	45	1	Property
+a	46	key	a
+n	46	value	ObjectLit
+n	47	1	Field
+n	48	1	Property
+a	49	key	b
+n	49	value	Number
+a	50	1	3ff0000000000000
+a	50	2	Integer
+a	31	3	5	4
+n	3	statements	Return
+n	51	1	Member
+n	52	1	Name
+a	53	1	xs
+a	53	2	Local	0	0
+a	53	3	6	10
+a	52	2	length
+a	52	3	6	12
+a	3	capture	CapturesNothing
+a	3	form	Ordinary
+a	3	at	2	1
+a	2	2	Local	0	0
+n	1	statements	Expression
+n	54	1	Call
+n	55	1	Member
+n	56	1	Name
+a	57	1	console
+a	57	2	Global	0
+a	57	3	8	1
+a	56	2	log
+a	56	3	8	8
+n	55	2	Single
+n	58	1	Call
+n	59	1	Name
+a	60	1	g
+a	60	2	Local	0	0
+a	60	3	8	13
+a	59	3	8	14
+a	55	3	8	12
+n	1	scoping	Scoped
+a	61	1	g
+a	1	capture	Captures

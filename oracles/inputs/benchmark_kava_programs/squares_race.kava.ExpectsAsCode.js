@@ -1,0 +1,49 @@
+// The squares race in typed KavaScript: the program counts the squares in
+// MAPS seeded maps, SIZE by SIZE at DENSITY% trees, the k-th from the seed
+// SEED + k (k from 0), and prints one line, their total. Its four numbers
+// are its arguments, as race.roc's are: `race MAPS SIZE DENSITY SEED`.
+
+// A seeded map's cells, `size` by `size`, row by row: each a tree when the
+// Park-Miller generator's next draw (seed * 48271 mod 2^31 - 1), mod 100, is
+// under `density`. The array starts empty and grows. The seed is at least 0,
+// as Roc's `U64` seed is, so every draw is too.
+function seeded_cells(size     , density     , seed     )                               {
+  const cells            = [];
+  let draw      = seed;
+  const cell_count      = size * size;
+  for (let i      = 0; i < cell_count; i++) {
+    draw = (draw * 48271) % 2147483647;
+    cells.push(draw % 100 < density);
+  }
+  return cells;
+}
+
+// At 100% every draw is a tree, so a seeded 5 by 5 map is full: 30 squares.
+       count_squares(seeded_cells(5, 100, 1), 5) === 30;
+
+// The race's line: the squares in `maps` seeded maps, the k-th from the
+// seed `seed + k`.
+function race_line(maps     , size     , density     , seed     )                            {
+  let total      = 0;
+  for (let k      = 0; k < maps; k++) total += count_squares(seeded_cells(size, density, seed + k), size);
+  return maps + " maps of " + size + " by " + size + " at " + density + "% trees: " + total + " squares";
+}
+
+// Two full 5 by 5 maps hold 30 squares each.
+       race_line(2, 5, 100, 1) === "2 maps of 5 by 5 at 100% trees: 60 squares";
+
+// Each number read whole from its argument's text, as Roc's `U64.from_str`
+// reads it: a missing argument's read and `toI32` of a fraction, NaN or a
+// number past an i32 trap where kava checks (its checked build, wasm), as
+// Roc's read crashes; `| 0` is JavaScript's own ToInt32, which js-x86
+// proves an integer from in the plain JavaScript alone. A negative number
+// is no `U64`, so Roc's read crashes with its usage line; typed KavaScript
+// can't throw or exit, so it prints the same line and counts nothing, and
+// the race's check that the line names the maps fails it. Past the test each
+// number is at least 0, which `race_line`'s `requires` asks of the seed.
+const maps      = toI32(Number(process.argv[2])) | 0;
+const size      = toI32(Number(process.argv[3])) | 0;
+const density      = toI32(Number(process.argv[4])) | 0;
+const seed      = toI32(Number(process.argv[5])) | 0;
+if (0 <= maps && 0 <= size && 0 <= density && 0 <= seed) console.log(race_line(maps, size, density, seed));
+else console.log("usage: race MAPS SIZE DENSITY SEED, each a number");

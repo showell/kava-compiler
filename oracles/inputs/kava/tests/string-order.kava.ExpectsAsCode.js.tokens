@@ -1,0 +1,53 @@
+kava-tokens 1
+token	Name	const	3	1	NewLine	3	1
+token	Name	words	3	7	SameLine	3	7
+token	Punct	=	3	23	SameLine	3	23
+token	Punct	[	3	25	SameLine	3	25
+token	Text	c	3	26	SameLine	3	26
+token	Punct	,	3	29	SameLine	3	29
+token	Text	a	3	31	SameLine	3	31
+token	Punct	,	3	34	SameLine	3	34
+token	Text	b	3	36	SameLine	3	36
+token	Punct	]	3	39	SameLine	3	39
+token	Punct	;	3	40	SameLine	3	40
+token	Name	words	4	1	NewLine	4	1
+token	Punct	.	4	6	SameLine	4	6
+token	Name	sort	4	7	SameLine	4	7
+token	Punct	(	4	11	SameLine	4	11
+token	Punct	(	4	12	SameLine	4	12
+token	Name	a	4	13	SameLine	4	13
+token	Punct	,	4	14	SameLine	4	14
+token	Name	b	4	16	SameLine	4	16
+token	Punct	)	4	17	SameLine	4	17
+token	Punct	=>	4	19	SameLine	4	19
+token	Punct	(	4	22	SameLine	4	22
+token	Name	a	4	23	SameLine	4	23
+token	Punct	<	4	25	SameLine	4	25
+token	Name	b	4	27	SameLine	4	27
+token	Punct	?	4	29	SameLine	4	29
+token	Punct	-	4	31	SameLine	4	31
+token	Number	3ff0000000000000	Integer	4	32	SameLine	4	32
+token	Punct	:	4	34	SameLine	4	34
+token	Name	a	4	36	SameLine	4	36
+token	Punct	>	4	38	SameLine	4	38
+token	Name	b	4	40	SameLine	4	40
+token	Punct	?	4	42	SameLine	4	42
+token	Number	3ff0000000000000	Integer	4	44	SameLine	4	44
+token	Punct	:	4	46	SameLine	4	46
+token	Number	0000000000000000	Integer	4	48	SameLine	4	48
+token	Punct	)	4	49	SameLine	4	49
+token	Punct	)	4	50	SameLine	4	50
+token	Punct	;	4	51	SameLine	4	51
+token	Name	console	5	1	NewLine	5	1
+token	Punct	.	5	8	SameLine	5	8
+token	Name	log	5	9	SameLine	5	9
+token	Punct	(	5	12	SameLine	5	12
+token	Name	words	5	13	SameLine	5	13
+token	Punct	.	5	18	SameLine	5	18
+token	Name	join	5	19	SameLine	5	19
+token	Punct	(	5	23	SameLine	5	23
+token	Text	,	5	24	SameLine	5	24
+token	Punct	)	5	27	SameLine	5	27
+token	Punct	)	5	28	SameLine	5	28
+token	Punct	;	5	29	SameLine	5	29
+token	End	6	1	NewLine	6	1

@@ -1,0 +1,139 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	Declare
+a	2	1	Let
+n	2	2	Declarator
+n	3	pattern	Leaf
+n	4	1	ToName
+a	5	1	#methods C
+a	5	2	Local	0	0
+a	5	3	2	1
+n	3	init	Initialized
+n	6	1	ObjectLit
+n	7	1	Field
+n	8	1	Property
+a	9	key	add
+n	9	value	Function
+n	10	1	FunctionDefinition
+a	11	name	add
+a	11	parameters	this
+a	11	parameters	k
+n	11	binding	Plain
+a	11	names	this
+a	11	names	k
+n	11	statements	Expression
+n	13	1	Assign
+n	14	1	ToMember
+n	15	1	Name
+a	16	1	this
+a	16	2	Local	0	0
+a	16	3	5	5
+a	15	2	n
+a	14	2	Combine	Add
+n	14	3	Name
+a	17	1	k
+a	17	2	Local	0	1
+a	17	3	5	15
+a	14	4	5	5
+a	11	capture	CapturesNothing
+a	11	form	Method
+a	11	at	4	3
+a	3	at	2	1
+n	2	2	Declarator
+n	18	pattern	Leaf
+n	19	1	ToName
+a	20	1	#construct C
+a	20	2	Local	0	1
+a	20	3	2	1
+n	18	init	Initialized
+n	21	1	Function
+n	22	1	FunctionDefinition
+a	23	name	
+a	23	parameters	this
+n	23	binding	Plain
+a	23	names	this
+a	23	capture	CapturesNothing
+a	23	form	Ordinary
+a	23	at	2	1
+a	18	at	2	1
+n	2	2	Declarator
+n	25	pattern	Leaf
+n	26	1	ToName
+a	27	1	C
+a	27	2	Local	0	2
+a	27	3	2	1
+n	25	init	Initialized
+n	28	1	Function
+n	29	1	FunctionDefinition
+a	30	name	C
+n	30	binding	Plain
+a	30	names	this
+n	30	statements	Declare
+a	32	1	Const
+n	32	2	Declarator
+n	33	pattern	Leaf
+n	34	1	ToName
+a	35	1	this
+a	35	2	Local	0	0
+a	35	3	2	1
+n	33	init	Initialized
+n	36	1	Instance
+a	37	1	C
+n	37	2	Name
+a	38	1	#methods C
+a	38	2	Local	1	0
+a	38	3	2	1
+a	33	at	2	1
+n	30	statements	Expression
+n	39	1	Call
+n	40	1	Name
+a	41	1	#construct C
+a	41	2	Local	1	1
+a	41	3	2	1
+n	40	2	Single
+n	42	1	Name
+a	43	1	this
+a	43	2	Local	0	0
+a	43	3	2	1
+a	40	3	2	1
+n	30	statements	Return
+n	44	1	Name
+a	45	1	this
+a	45	2	Local	0	0
+a	45	3	2	1
+a	30	capture	CapturesNothing
+a	30	form	MakesInstances
+a	30	at	2	1
+a	25	at	2	1
+n	1	statements	Declare
+a	46	1	Const
+n	46	2	Declarator
+n	47	pattern	Leaf
+n	48	1	ToName
+a	49	1	c
+a	49	2	Local	0	3
+a	49	3	8	7
+n	47	init	Initialized
+n	50	1	Call
+n	51	1	Name
+a	52	1	C
+a	52	2	Local	0	2
+a	52	3	8	18
+a	51	3	8	14
+a	47	at	8	7
+n	1	statements	Expression
+n	53	1	Call
+n	54	1	Member
+n	55	1	Name
+a	56	1	c
+a	56	2	Local	0	3
+a	56	3	9	1
+a	55	2	nope
+a	55	3	9	2
+a	54	3	9	7
+n	1	scoping	Scoped
+a	57	1	#methods C
+a	57	1	#construct C
+a	57	1	C
+a	57	1	c
+a	1	capture	Captures

@@ -1,0 +1,9 @@
+// refused: defaults: this default value is no literal, and a pattern's default is a literal (a number, a string, a boolean, `null` or `undefined`) or nothing: read the item, then test it: `const v = a === undefined ? d : a` (line 6, column 16)
+// The item stays unknown, a nested pattern: a near miss of
+// loop-head-default.kava.
+function firsts(grid         )      {
+  let t      = 0;
+  for (const [[a] = [0]] of grid) t += a;
+  return t;
+}
+console.log(firsts([[1]]));

@@ -1,0 +1,11 @@
+// refused: cost: the claim's size names `G`, which is no parameter of `f`: a claim's size comes from its function's typed parameters alone: pass `G` as a typed parameter, `G: T[]` for an array of T, or `G: string`, and claim it there; give `f` its result's type too (line 3, column 14)
+const G = [1, 2, 3];
+function f()                       {
+  let s = 0;
+  for (let i = 0; i < G.length; i++) s += 1;
+  return s;
+}
+           
+            
+ 
+console.log(f());

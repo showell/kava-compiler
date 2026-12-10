@@ -1,0 +1,243 @@
+kava-tokens 1
+token	Name	function	5	1	NewLine	5	1
+token	Name	powI32	5	10	SameLine	5	10
+token	Punct	(	5	16	SameLine	5	16
+token	Name	b	5	17	SameLine	5	17
+token	Punct	,	5	23	SameLine	5	23
+token	Name	e	5	25	SameLine	5	25
+token	Punct	)	5	31	SameLine	5	31
+token	Punct	{	5	38	SameLine	5	38
+token	Name	return	6	2	NewLine	6	2
+token	Name	b	6	9	SameLine	6	9
+token	Punct	**	6	11	SameLine	6	11
+token	Name	e	6	14	SameLine	6	14
+token	Punct	;	6	15	SameLine	6	15
+token	Punct	}	7	1	NewLine	7	1
+token	Name	function	8	1	NewLine	8	1
+token	Name	powI64	8	10	SameLine	8	10
+token	Punct	(	8	16	SameLine	8	16
+token	Name	b	8	17	SameLine	8	17
+token	Punct	,	8	23	SameLine	8	23
+token	Name	e	8	25	SameLine	8	25
+token	Punct	)	8	31	SameLine	8	31
+token	Punct	{	8	38	SameLine	8	38
+token	Name	return	9	2	NewLine	9	2
+token	Name	b	9	9	SameLine	9	9
+token	Punct	**	9	11	SameLine	9	11
+token	Name	e	9	14	SameLine	9	14
+token	Punct	;	9	15	SameLine	9	15
+token	Punct	}	10	1	NewLine	10	1
+token	Name	console	13	1	NewLine	13	1
+token	Punct	.	13	8	SameLine	13	8
+token	Name	log	13	9	SameLine	13	9
+token	Punct	(	13	12	SameLine	13	12
+token	Name	powI32	13	13	SameLine	13	13
+token	Punct	(	13	19	SameLine	13	19
+token	Number	4000000000000000	Integer	13	20	SameLine	13	20
+token	Punct	,	13	21	SameLine	13	21
+token	Number	4024000000000000	Integer	13	23	SameLine	13	23
+token	Punct	)	13	25	SameLine	13	25
+token	Punct	,	13	26	SameLine	13	26
+token	Name	powI32	13	28	SameLine	13	28
+token	Punct	(	13	34	SameLine	13	34
+token	Number	4014000000000000	Integer	13	35	SameLine	13	35
+token	Punct	,	13	36	SameLine	13	36
+token	Number	0000000000000000	Integer	13	38	SameLine	13	38
+token	Punct	)	13	39	SameLine	13	39
+token	Punct	,	13	40	SameLine	13	40
+token	Name	powI32	13	42	SameLine	13	42
+token	Punct	(	13	48	SameLine	13	48
+token	Number	401c000000000000	Integer	13	49	SameLine	13	49
+token	Punct	,	13	50	SameLine	13	50
+token	Number	3ff0000000000000	Integer	13	52	SameLine	13	52
+token	Punct	)	13	53	SameLine	13	53
+token	Punct	,	13	54	SameLine	13	54
+token	Name	powI32	13	56	SameLine	13	56
+token	Punct	(	13	62	SameLine	13	62
+token	Number	0000000000000000	Integer	13	63	SameLine	13	63
+token	Punct	,	13	64	SameLine	13	64
+token	Number	0000000000000000	Integer	13	66	SameLine	13	66
+token	Punct	)	13	67	SameLine	13	67
+token	Punct	,	13	68	SameLine	13	68
+token	Name	powI32	13	70	SameLine	13	70
+token	Punct	(	13	76	SameLine	13	76
+token	Punct	-	13	77	SameLine	13	77
+token	Number	4008000000000000	Integer	13	78	SameLine	13	78
+token	Punct	,	13	79	SameLine	13	79
+token	Number	4008000000000000	Integer	13	81	SameLine	13	81
+token	Punct	)	13	82	SameLine	13	82
+token	Punct	)	13	83	SameLine	13	83
+token	Punct	;	13	84	SameLine	13	84
+token	Name	console	14	1	NewLine	14	1
+token	Punct	.	14	8	SameLine	14	8
+token	Name	log	14	9	SameLine	14	9
+token	Punct	(	14	12	SameLine	14	12
+token	Name	powI32	14	13	SameLine	14	13
+token	Punct	(	14	19	SameLine	14	19
+token	Number	4000000000000000	Integer	14	20	SameLine	14	20
+token	Punct	,	14	21	SameLine	14	21
+token	Number	403e000000000000	Integer	14	23	SameLine	14	23
+token	Punct	)	14	25	SameLine	14	25
+token	Punct	,	14	26	SameLine	14	26
+token	Name	powI32	14	28	SameLine	14	28
+token	Punct	(	14	34	SameLine	14	34
+token	Number	40e6a08000000000	Integer	14	35	SameLine	14	35
+token	Punct	,	14	40	SameLine	14	40
+token	Number	4000000000000000	Integer	14	42	SameLine	14	42
+token	Punct	)	14	43	SameLine	14	43
+token	Punct	,	14	44	SameLine	14	44
+token	Name	powI32	14	46	SameLine	14	46
+token	Punct	(	14	52	SameLine	14	52
+token	Punct	-	14	53	SameLine	14	53
+token	Number	4000000000000000	Integer	14	54	SameLine	14	54
+token	Punct	,	14	55	SameLine	14	55
+token	Number	403f000000000000	Integer	14	57	SameLine	14	57
+token	Punct	)	14	59	SameLine	14	59
+token	Punct	,	14	60	SameLine	14	60
+token	Name	powI32	14	62	SameLine	14	62
+token	Punct	(	14	68	SameLine	14	68
+token	Number	4000000000000000	Integer	14	69	SameLine	14	69
+token	Punct	,	14	70	SameLine	14	70
+token	Number	4000000000000000	Integer	14	72	SameLine	14	72
+token	Punct	)	14	73	SameLine	14	73
+token	Punct	**	14	75	SameLine	14	75
+token	Number	402e000000000000	Integer	14	78	SameLine	14	78
+token	Punct	)	14	80	SameLine	14	80
+token	Punct	;	14	81	SameLine	14	81
+token	Name	console	16	1	NewLine	16	1
+token	Punct	.	16	8	SameLine	16	8
+token	Name	log	16	9	SameLine	16	9
+token	Punct	(	16	12	SameLine	16	12
+token	Name	powI32	16	13	SameLine	16	13
+token	Punct	(	16	19	SameLine	16	19
+token	Number	3ff0000000000000	Integer	16	20	SameLine	16	20
+token	Punct	,	16	21	SameLine	16	21
+token	Punct	-	16	23	SameLine	16	23
+token	Number	4014000000000000	Integer	16	24	SameLine	16	24
+token	Punct	)	16	25	SameLine	16	25
+token	Punct	,	16	26	SameLine	16	26
+token	Name	powI32	16	28	SameLine	16	28
+token	Punct	(	16	34	SameLine	16	34
+token	Punct	-	16	35	SameLine	16	35
+token	Number	3ff0000000000000	Integer	16	36	SameLine	16	36
+token	Punct	,	16	37	SameLine	16	37
+token	Punct	-	16	39	SameLine	16	39
+token	Number	4008000000000000	Integer	16	40	SameLine	16	40
+token	Punct	)	16	41	SameLine	16	41
+token	Punct	,	16	42	SameLine	16	42
+token	Name	powI32	16	44	SameLine	16	44
+token	Punct	(	16	50	SameLine	16	50
+token	Punct	-	16	51	SameLine	16	51
+token	Number	3ff0000000000000	Integer	16	52	SameLine	16	52
+token	Punct	,	16	53	SameLine	16	53
+token	Punct	-	16	55	SameLine	16	55
+token	Number	4010000000000000	Integer	16	56	SameLine	16	56
+token	Punct	)	16	57	SameLine	16	57
+token	Punct	,	16	58	SameLine	16	58
+token	Name	powI64	16	60	SameLine	16	60
+token	Punct	(	16	66	SameLine	16	66
+token	Number	3ff0000000000000	Integer	16	67	SameLine	16	67
+token	Punct	,	16	68	SameLine	16	68
+token	Punct	-	16	70	SameLine	16	70
+token	Number	401c000000000000	Integer	16	71	SameLine	16	71
+token	Punct	)	16	72	SameLine	16	72
+token	Punct	,	16	73	SameLine	16	73
+token	Name	powI64	16	75	SameLine	16	75
+token	Punct	(	16	81	SameLine	16	81
+token	Punct	-	16	82	SameLine	16	82
+token	Number	3ff0000000000000	Integer	16	83	SameLine	16	83
+token	Punct	,	16	84	SameLine	16	84
+token	Punct	-	16	86	SameLine	16	86
+token	Number	3ff0000000000000	Integer	16	87	SameLine	16	87
+token	Punct	)	16	88	SameLine	16	88
+token	Punct	)	16	89	SameLine	16	89
+token	Punct	;	16	90	SameLine	16	90
+token	Name	console	18	1	NewLine	18	1
+token	Punct	.	18	8	SameLine	18	8
+token	Name	log	18	9	SameLine	18	9
+token	Punct	(	18	12	SameLine	18	12
+token	Name	powI64	18	13	SameLine	18	13
+token	Punct	(	18	19	SameLine	18	19
+token	Number	4000000000000000	Integer	18	20	SameLine	18	20
+token	Punct	,	18	21	SameLine	18	21
+token	Number	404a000000000000	Integer	18	23	SameLine	18	23
+token	Punct	)	18	25	SameLine	18	25
+token	Punct	,	18	26	SameLine	18	26
+token	Name	powI64	18	28	SameLine	18	28
+token	Punct	(	18	34	SameLine	18	34
+token	Number	4008000000000000	Integer	18	35	SameLine	18	35
+token	Punct	,	18	36	SameLine	18	36
+token	Number	4040800000000000	Integer	18	38	SameLine	18	38
+token	Punct	)	18	40	SameLine	18	40
+token	Punct	,	18	41	SameLine	18	41
+token	Name	powI64	18	43	SameLine	18	43
+token	Punct	(	18	49	SameLine	18	49
+token	Punct	-	18	50	SameLine	18	50
+token	Number	4000000000000000	Integer	18	51	SameLine	18	51
+token	Punct	,	18	52	SameLine	18	52
+token	Number	404a000000000000	Integer	18	54	SameLine	18	54
+token	Punct	)	18	56	SameLine	18	56
+token	Punct	,	18	57	SameLine	18	57
+token	Name	powI64	18	59	SameLine	18	59
+token	Punct	(	18	65	SameLine	18	65
+token	Number	4024000000000000	Integer	18	66	SameLine	18	66
+token	Punct	,	18	68	SameLine	18	68
+token	Number	402e000000000000	Integer	18	70	SameLine	18	70
+token	Punct	)	18	72	SameLine	18	72
+token	Punct	,	18	73	SameLine	18	73
+token	Name	powI64	18	75	SameLine	18	75
+token	Punct	(	18	81	SameLine	18	81
+token	Punct	-	18	82	SameLine	18	82
+token	Number	4008000000000000	Integer	18	83	SameLine	18	83
+token	Punct	,	18	84	SameLine	18	84
+token	Number	4040800000000000	Integer	18	86	SameLine	18	86
+token	Punct	)	18	88	SameLine	18	88
+token	Punct	)	18	89	SameLine	18	89
+token	Punct	;	18	90	SameLine	18	90
+token	Name	const	21	1	NewLine	21	1
+token	Name	two	21	7	SameLine	21	7
+token	Punct	=	21	16	SameLine	21	16
+token	Number	4000000000000000	Integer	21	18	SameLine	21	18
+token	Punct	;	21	19	SameLine	21	19
+token	Name	const	22	1	NewLine	22	1
+token	Name	three	22	7	SameLine	22	7
+token	Punct	=	22	18	SameLine	22	18
+token	Number	4008000000000000	Integer	22	20	SameLine	22	20
+token	Punct	;	22	21	SameLine	22	21
+token	Name	const	23	1	NewLine	23	1
+token	Name	literal	23	7	SameLine	23	7
+token	Punct	=	23	20	SameLine	23	20
+token	Number	4000000000000000	Integer	23	22	SameLine	23	22
+token	Punct	**	23	24	SameLine	23	24
+token	Number	4024000000000000	Integer	23	27	SameLine	23	27
+token	Punct	;	23	29	SameLine	23	29
+token	Name	console	24	1	NewLine	24	1
+token	Punct	.	24	8	SameLine	24	8
+token	Name	log	24	9	SameLine	24	9
+token	Punct	(	24	12	SameLine	24	12
+token	Name	two	24	13	SameLine	24	13
+token	Punct	**	24	17	SameLine	24	17
+token	Number	4008000000000000	Integer	24	20	SameLine	24	20
+token	Punct	,	24	21	SameLine	24	21
+token	Number	4008000000000000	Integer	24	23	SameLine	24	23
+token	Punct	**	24	25	SameLine	24	25
+token	Name	two	24	28	SameLine	24	28
+token	Punct	,	24	31	SameLine	24	31
+token	Name	three	24	33	SameLine	24	33
+token	Punct	**	24	39	SameLine	24	39
+token	Number	4000000000000000	Integer	24	42	SameLine	24	42
+token	Punct	,	24	43	SameLine	24	43
+token	Number	4000000000000000	Integer	24	45	SameLine	24	45
+token	Punct	**	24	47	SameLine	24	47
+token	Name	three	24	50	SameLine	24	50
+token	Punct	,	24	55	SameLine	24	55
+token	Name	literal	24	57	SameLine	24	57
+token	Punct	,	24	64	SameLine	24	64
+token	Number	4000000000000000	Integer	24	66	SameLine	24	66
+token	Punct	**	24	68	SameLine	24	68
+token	Number	4008000000000000	Integer	24	71	SameLine	24	71
+token	Punct	**	24	73	SameLine	24	73
+token	Name	two	24	76	SameLine	24	76
+token	Punct	)	24	79	SameLine	24	79
+token	Punct	;	24	80	SameLine	24	80
+token	End	25	1	NewLine	25	1

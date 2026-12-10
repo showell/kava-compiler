@@ -1,0 +1,208 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	Declare
+a	2	1	Const
+n	2	2	Declarator
+n	3	pattern	Leaf
+n	4	1	ToName
+a	5	1	a
+a	5	2	Local	0	0
+a	5	3	1	7
+n	3	init	Initialized
+n	6	1	Number
+a	7	1	4008000000000000
+a	7	2	Integer
+a	3	at	1	7
+n	1	statements	Declare
+a	8	1	Const
+n	8	2	Declarator
+n	9	pattern	Leaf
+n	10	1	ToName
+a	11	1	b
+a	11	2	Local	0	1
+a	11	3	2	7
+n	9	init	Initialized
+n	12	1	Number
+a	13	1	4010000000000000
+a	13	2	Integer
+a	9	at	2	7
+n	1	statements	Expression
+n	14	1	Call
+n	15	1	Member
+n	16	1	Name
+a	17	1	console
+a	17	2	Global	0
+a	17	3	3	1
+a	16	2	log
+a	16	3	3	8
+n	15	2	Single
+n	18	1	Template
+a	19	1	
+a	19	1	 + 
+a	19	1	 = 
+a	19	1	
+n	19	2	Name
+a	20	1	a
+a	20	2	Local	0	0
+a	20	3	3	16
+n	19	2	Name
+a	21	1	b
+a	21	2	Local	0	1
+a	21	3	3	23
+n	19	2	Binary
+a	22	1	Add
+n	22	2	Name
+a	23	1	a
+a	23	2	Local	0	0
+a	23	3	3	30
+n	22	3	Name
+a	24	1	b
+a	24	2	Local	0	1
+a	24	3	3	34
+a	22	4	3	32
+a	19	3	3	14
+a	19	3	3	21
+a	19	3	3	28
+a	15	3	3	12
+n	1	statements	Expression
+n	25	1	Call
+n	26	1	Member
+n	27	1	Name
+a	28	1	console
+a	28	2	Global	0
+a	28	3	4	1
+a	27	2	log
+a	27	3	4	8
+n	26	2	Single
+n	29	1	Template
+a	30	1	nested 
+a	30	1	 done
+n	30	2	Template
+a	31	1	inner 
+a	31	1	
+n	31	2	Binary
+a	32	1	Multiply
+n	32	2	Name
+a	33	1	a
+a	33	2	Local	0	0
+a	33	3	4	32
+n	32	3	Name
+a	34	1	b
+a	34	2	Local	0	1
+a	34	3	4	36
+a	32	4	4	34
+a	31	3	4	30
+a	30	3	4	21
+a	26	3	4	12
+n	1	statements	Expression
+n	35	1	Call
+n	36	1	Member
+n	37	1	Name
+a	38	1	console
+a	38	2	Global	0
+a	38	3	5	1
+a	37	2	log
+a	37	3	5	8
+n	36	2	Single
+n	39	1	Template
+a	40	1	multi\nline
+a	36	3	5	12
+n	1	statements	Expression
+n	41	1	Call
+n	42	1	Member
+n	43	1	Name
+a	44	1	console
+a	44	2	Global	0
+a	44	3	7	1
+a	43	2	log
+a	43	3	7	8
+n	42	2	Single
+n	45	1	Template
+a	46	1	braces { } and 
+a	46	1	 and `ticks`
+n	46	2	Member
+n	47	1	ObjectLit
+n	48	1	Field
+n	49	1	Property
+a	50	key	x
+n	50	value	Number
+a	51	1	3ff0000000000000
+a	51	2	Integer
+a	47	2	x
+a	47	3	7	40
+a	46	3	7	29
+a	42	3	7	12
+n	1	statements	Declare
+a	52	1	Const
+n	52	2	Declarator
+n	53	pattern	Leaf
+n	54	1	ToName
+a	55	1	items
+a	55	2	Local	0	2
+a	55	3	8	7
+n	53	init	Initialized
+n	56	1	ArrayLit
+n	57	1	Single
+n	58	1	Text
+a	59	1	x
+n	57	1	Single
+n	60	1	Text
+a	61	1	y
+a	57	2	8	15
+a	53	at	8	7
+n	1	statements	Expression
+n	62	1	Call
+n	63	1	Member
+n	64	1	Name
+a	65	1	console
+a	65	2	Global	0
+a	65	3	9	1
+a	64	2	log
+a	64	3	9	8
+n	63	2	Single
+n	66	1	Template
+a	67	1	
+a	67	1	
+n	67	2	Call
+n	68	1	Member
+n	69	1	Call
+n	70	1	Member
+n	71	1	Name
+a	72	1	items
+a	72	2	Local	0	2
+a	72	3	9	16
+a	71	2	map
+a	71	3	9	21
+n	70	2	Single
+n	73	1	Function
+n	74	1	FunctionDefinition
+a	75	name	
+a	75	parameters	i
+n	75	binding	Plain
+a	75	names	i
+n	75	statements	Return
+n	77	1	Template
+a	78	1	[
+a	78	1	]
+n	78	2	Name
+a	79	1	i
+a	79	2	Local	0	0
+a	79	3	9	37
+a	78	3	9	35
+a	75	capture	CapturesNothing
+a	75	form	Ordinary
+a	75	at	9	26
+a	70	3	9	25
+a	69	2	join
+a	69	3	9	42
+n	68	2	Single
+n	80	1	Text
+a	81	1	
+a	68	3	9	47
+a	67	3	9	14
+a	63	3	9	12
+n	1	scoping	Scoped
+a	82	1	a
+a	82	1	b
+a	82	1	items
+a	1	capture	Captures

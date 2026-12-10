@@ -1,0 +1,54 @@
+kava-tokens 1
+token	Name	function	17	1	NewLine	17	1
+token	Name	count_K	17	10	SameLine	17	10
+token	Punct	(	17	17	SameLine	17	17
+token	Name	xs	17	18	SameLine	17	18
+token	Punct	)	17	27	SameLine	17	27
+token	Punct	{	17	57	SameLine	17	57
+token	Name	let	18	3	NewLine	18	3
+token	Name	hits	18	7	SameLine	18	7
+token	Punct	=	18	17	SameLine	18	17
+token	Number	0000000000000000	Integer	18	19	SameLine	18	19
+token	Punct	;	18	20	SameLine	18	20
+token	Name	for	19	3	NewLine	19	3
+token	Punct	(	19	7	SameLine	19	7
+token	Name	const	19	8	SameLine	19	8
+token	Name	x	19	14	SameLine	19	14
+token	Name	of	19	16	SameLine	19	16
+token	Name	xs	19	19	SameLine	19	19
+token	Punct	)	19	21	SameLine	19	21
+token	Punct	{	19	23	SameLine	19	23
+token	Name	if	20	5	NewLine	20	5
+token	Punct	(	20	8	SameLine	20	8
+token	Name	x	20	9	SameLine	20	9
+token	Punct	>	20	11	SameLine	20	11
+token	Number	4008000000000000	Integer	20	13	SameLine	20	13
+token	Punct	)	20	14	SameLine	20	14
+token	Name	hits	20	16	SameLine	20	16
+token	Punct	=	20	21	SameLine	20	21
+token	Name	hits	20	23	SameLine	20	23
+token	Punct	+	20	28	SameLine	20	28
+token	Number	3ff0000000000000	Integer	20	30	SameLine	20	30
+token	Punct	;	20	31	SameLine	20	31
+token	Punct	}	21	3	NewLine	21	3
+token	Name	return	22	3	NewLine	22	3
+token	Name	hits	22	10	SameLine	22	10
+token	Punct	;	22	14	SameLine	22	14
+token	Punct	}	23	1	NewLine	23	1
+token	Name	console	32	1	NewLine	32	1
+token	Punct	.	32	8	SameLine	32	8
+token	Name	log	32	9	SameLine	32	9
+token	Punct	(	32	12	SameLine	32	12
+token	Name	count_N	32	13	SameLine	32	13
+token	Punct	(	32	20	SameLine	32	20
+token	Punct	[	32	21	SameLine	32	21
+token	Number	3ff0000000000000	Integer	32	22	SameLine	32	22
+token	Punct	,	32	23	SameLine	32	23
+token	Number	4014000000000000	Integer	32	25	SameLine	32	25
+token	Punct	,	32	26	SameLine	32	26
+token	Number	4022000000000000	Integer	32	28	SameLine	32	28
+token	Punct	]	32	29	SameLine	32	29
+token	Punct	)	32	30	SameLine	32	30
+token	Punct	)	32	31	SameLine	32	31
+token	Punct	;	32	32	SameLine	32	32
+token	End	33	1	NewLine	33	1

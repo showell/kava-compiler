@@ -1,0 +1,69 @@
+kava-tokens 1
+token	Name	function	2	1	NewLine	2	1
+token	Name	digit16	2	10	SameLine	2	10
+token	Punct	(	2	17	SameLine	2	17
+token	Name	d	2	18	SameLine	2	18
+token	Punct	)	2	24	SameLine	2	24
+token	Punct	{	2	57	SameLine	2	57
+token	Name	return	3	3	NewLine	3	3
+token	Name	d	3	10	SameLine	3	10
+token	Punct	;	3	11	SameLine	3	11
+token	Punct	}	4	1	NewLine	4	1
+token	Name	function	5	1	NewLine	5	1
+token	Name	digit_sum	5	10	SameLine	5	10
+token	Punct	(	5	19	SameLine	5	19
+token	Name	n	5	20	SameLine	5	20
+token	Punct	)	5	26	SameLine	5	26
+token	Punct	{	5	33	SameLine	5	33
+token	Name	let	6	3	NewLine	6	3
+token	Name	v	6	7	SameLine	6	7
+token	Punct	=	6	14	SameLine	6	14
+token	Name	n	6	16	SameLine	6	16
+token	Punct	;	6	17	SameLine	6	17
+token	Name	let	7	3	NewLine	7	3
+token	Name	sum	7	7	SameLine	7	7
+token	Punct	=	7	16	SameLine	7	16
+token	Number	0000000000000000	Integer	7	18	SameLine	7	18
+token	Punct	;	7	19	SameLine	7	19
+token	Name	while	8	3	NewLine	8	3
+token	Punct	(	8	9	SameLine	8	9
+token	Name	v	8	10	SameLine	8	10
+token	Punct	!==	8	12	SameLine	8	12
+token	Number	0000000000000000	Integer	8	16	SameLine	8	16
+token	Punct	)	8	17	SameLine	8	17
+token	Punct	{	8	19	SameLine	8	19
+token	Name	sum	9	5	NewLine	9	5
+token	Punct	+=	9	9	SameLine	9	9
+token	Name	digit16	9	12	SameLine	9	12
+token	Punct	(	9	19	SameLine	9	19
+token	Name	v	9	20	SameLine	9	20
+token	Punct	%	9	22	SameLine	9	22
+token	Number	4030000000000000	Integer	9	24	SameLine	9	24
+token	Punct	)	9	26	SameLine	9	26
+token	Punct	;	9	27	SameLine	9	27
+token	Name	v	10	5	NewLine	10	5
+token	Punct	=	10	7	SameLine	10	7
+token	Name	divTrunc	10	9	SameLine	10	9
+token	Punct	(	10	17	SameLine	10	17
+token	Name	v	10	18	SameLine	10	18
+token	Punct	,	10	19	SameLine	10	19
+token	Number	4030000000000000	Integer	10	21	SameLine	10	21
+token	Punct	)	10	23	SameLine	10	23
+token	Punct	;	10	24	SameLine	10	24
+token	Punct	}	11	3	NewLine	11	3
+token	Name	return	12	3	NewLine	12	3
+token	Name	sum	12	10	SameLine	12	10
+token	Punct	;	12	13	SameLine	12	13
+token	Punct	}	13	1	NewLine	13	1
+token	Name	console	14	1	NewLine	14	1
+token	Punct	.	14	8	SameLine	14	8
+token	Name	log	14	9	SameLine	14	9
+token	Punct	(	14	12	SameLine	14	12
+token	Name	digit_sum	14	13	SameLine	14	13
+token	Punct	(	14	22	SameLine	14	22
+token	Punct	-	14	23	SameLine	14	23
+token	Number	406fe00000000000	Integer	14	24	SameLine	14	24
+token	Punct	)	14	27	SameLine	14	27
+token	Punct	)	14	28	SameLine	14	28
+token	Punct	;	14	29	SameLine	14	29
+token	End	15	1	NewLine	15	1

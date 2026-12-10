@@ -1,0 +1,92 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	FunctionDeclaration
+n	2	1	FunctionDefinition
+a	3	name	firstOf
+a	3	parameters	xs
+a	3	parameters	ys
+n	3	binding	Plain
+a	3	names	xs
+a	3	names	ys
+n	3	statements	For
+n	5	1	ForLoop
+a	6	names	i
+n	6	init	Declare
+a	7	1	Let
+n	7	2	Declarator
+n	8	pattern	Leaf
+n	9	1	ToName
+a	10	1	i
+a	10	2	Unresolved
+a	10	3	3	12
+n	8	init	Initialized
+n	11	1	Number
+a	12	1	0000000000000000
+a	12	2	Integer
+a	8	at	3	12
+n	6	test	Tested
+n	13	1	Binary
+a	14	1	Less
+n	14	2	Name
+a	15	1	i
+a	15	2	Unresolved
+a	15	3	3	24
+n	14	3	Number
+a	16	1	4008000000000000
+a	16	2	Integer
+a	14	4	3	26
+n	6	update	Updated
+n	17	1	Update
+n	18	1	ToName
+a	19	1	i
+a	19	2	Unresolved
+a	19	3	3	31
+a	18	2	Increment
+a	18	3	Postfix
+a	18	4	3	31
+n	6	body	BlockStatement
+n	20	1	Block
+n	21	statements	If
+n	22	1	Call
+n	23	1	Member
+n	24	1	Name
+a	25	1	ys
+a	25	2	Unresolved
+a	25	3	4	9
+a	24	2	includes
+a	24	3	4	11
+n	23	2	Single
+n	26	1	Index
+n	27	1	Name
+a	28	1	xs
+a	28	2	Unresolved
+a	28	3	4	21
+n	27	2	Name
+a	29	1	i
+a	29	2	Unresolved
+a	29	3	4	24
+a	27	3	4	23
+a	23	3	4	20
+n	22	2	Return
+n	30	1	Name
+a	31	1	i
+a	31	2	Unresolved
+a	31	3	4	36
+n	22	3	Empty
+n	21	scoping	Unscoped
+a	21	capture	CapturesNothing
+a	6	capture	CapturesNothing
+n	3	statements	Return
+n	34	1	Unary
+a	35	1	Negate
+n	35	2	Number
+a	36	1	3ff0000000000000
+a	36	2	Integer
+a	35	3	6	10
+a	3	capture	CapturesNothing
+a	3	form	Ordinary
+a	3	at	2	1
+a	2	2	Unresolved
+n	1	scoping	Scoped
+a	37	1	firstOf
+a	1	capture	Captures

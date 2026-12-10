@@ -1,0 +1,9 @@
+// refused: type: `a` is declared with no value, so an i64[] written to it would hide a typed value from the rules: type `a` where it is declared, if every value it holds is an i64[] (`let a: i64[] = ...`), or write the value to a typed local of its own (line 5, column 10)
+const XS        = [];
+function u(c) {
+  let a;
+  if (c) a = XS;
+  a.length = 9;
+}
+u(true);
+console.log(XS.length);

@@ -1,0 +1,85 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	FunctionDeclaration
+n	2	1	FunctionDefinition
+a	3	name	run
+a	3	parameters	i
+a	3	parameters	j
+n	3	binding	Plain
+a	3	names	i
+a	3	names	j
+a	3	names	t
+n	3	statements	Declare
+a	5	1	Let
+n	5	2	Declarator
+n	6	pattern	Leaf
+n	7	1	ToName
+a	8	1	t
+a	8	2	Unresolved
+a	8	3	6	7
+n	6	init	Initialized
+n	9	1	Number
+a	10	1	0000000000000000
+a	10	2	Integer
+a	6	at	6	7
+n	3	statements	Expression
+n	11	1	Assign
+n	12	1	ToName
+a	13	1	t
+a	13	2	Unresolved
+a	13	3	7	3
+a	12	2	Combine	Add
+n	12	3	Name
+a	14	1	i
+a	14	2	Unresolved
+a	14	3	7	8
+a	12	4	7	3
+n	3	statements	Expression
+n	15	1	Assign
+n	16	1	ToName
+a	17	1	t
+a	17	2	Unresolved
+a	17	3	8	3
+a	16	2	Combine	Add
+n	16	3	Name
+a	18	1	j
+a	18	2	Unresolved
+a	18	3	8	8
+a	16	4	8	3
+n	3	statements	Return
+n	19	1	Name
+a	20	1	t
+a	20	2	Unresolved
+a	20	3	9	10
+a	3	capture	CapturesNothing
+a	3	form	Ordinary
+a	3	at	5	1
+a	2	2	Unresolved
+n	1	statements	Expression
+n	21	1	Call
+n	22	1	Member
+n	23	1	Name
+a	24	1	console
+a	24	2	Unresolved
+a	24	3	11	1
+a	23	2	log
+a	23	3	11	8
+n	22	2	Single
+n	25	1	Call
+n	26	1	Name
+a	27	1	run
+a	27	2	Unresolved
+a	27	3	11	13
+n	26	2	Single
+n	28	1	Number
+a	29	1	3ff0000000000000
+a	29	2	Integer
+n	26	2	Single
+n	30	1	Number
+a	31	1	4000000000000000
+a	31	2	Integer
+a	26	3	11	16
+a	22	3	11	12
+n	1	scoping	Scoped
+a	32	1	run
+a	1	capture	Captures

@@ -1,0 +1,21 @@
+// A search that steps `lo` by one looks like a binary search but runs n
+// times: `cost logarithmic` must not hold. The cost runner must refuse it,
+// statically and by its counts.
+function first_at_least(xs          , x        )                                  {
+  let lo      = 0;
+  let hi      = toI32(xs.length);
+  while (lo < hi) {
+    const mid      = divTrunc(lo + hi, 2);
+    if (xs[lo] < x) lo = lo + 1;
+    else hi = mid - 1;
+  }
+  return lo;
+}
+
+                        
+                
+                                         
+                       
+ 
+
+console.log(first_at_least([1, 3, 5, 7], 5));

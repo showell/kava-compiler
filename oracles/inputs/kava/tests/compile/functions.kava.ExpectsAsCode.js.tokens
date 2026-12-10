@@ -1,0 +1,76 @@
+kava-tokens 1
+token	Name	function	15	1	NewLine	15	1
+token	Name	rounded_0	15	10	SameLine	15	10
+token	Punct	(	15	19	SameLine	15	19
+token	Name	amount	15	20	SameLine	15	20
+token	Punct	)	15	31	SameLine	15	31
+token	Punct	{	15	38	SameLine	15	38
+token	Name	return	16	3	NewLine	16	3
+token	Name	divTrunc	16	10	SameLine	16	10
+token	Punct	(	16	18	SameLine	16	18
+token	Name	amount	16	19	SameLine	16	19
+token	Punct	+	16	26	SameLine	16	26
+token	Number	4049000000000000	Integer	16	28	SameLine	16	28
+token	Punct	,	16	30	SameLine	16	30
+token	Number	4059000000000000	Integer	16	32	SameLine	16	32
+token	Punct	)	16	35	SameLine	16	35
+token	Punct	*	16	37	SameLine	16	37
+token	Number	4059000000000000	Integer	16	39	SameLine	16	39
+token	Punct	;	16	42	SameLine	16	42
+token	Punct	}	17	1	NewLine	17	1
+token	Name	function	21	1	NewLine	21	1
+token	Name	fee_K	21	10	SameLine	21	10
+token	Punct	(	21	15	SameLine	21	15
+token	Name	amount	21	16	SameLine	21	16
+token	Punct	,	21	27	SameLine	21	27
+token	Name	rate	21	29	SameLine	21	29
+token	Punct	)	21	38	SameLine	21	38
+token	Punct	{	21	45	SameLine	21	45
+token	Name	const	22	3	NewLine	22	3
+token	Name	scaled	22	9	SameLine	22	9
+token	Punct	=	22	21	SameLine	22	21
+token	Name	amount	22	23	SameLine	22	23
+token	Punct	*	22	30	SameLine	22	30
+token	Name	rate	22	32	SameLine	22	32
+token	Punct	;	22	36	SameLine	22	36
+token	Name	const	23	3	NewLine	23	3
+token	Name	kept	23	9	SameLine	23	9
+token	Punct	=	23	19	SameLine	23	19
+token	Name	divTrunc	23	21	SameLine	23	21
+token	Punct	(	23	29	SameLine	23	29
+token	Name	scaled	23	30	SameLine	23	30
+token	Punct	,	23	36	SameLine	23	36
+token	Number	4059000000000000	Integer	23	38	SameLine	23	38
+token	Punct	)	23	41	SameLine	23	41
+token	Punct	;	23	42	SameLine	23	42
+token	Name	if	24	3	NewLine	24	3
+token	Punct	(	24	6	SameLine	24	6
+token	Name	kept	24	7	SameLine	24	7
+token	Punct	>	24	12	SameLine	24	12
+token	Name	amount	24	14	SameLine	24	14
+token	Punct	)	24	20	SameLine	24	20
+token	Punct	{	24	22	SameLine	24	22
+token	Name	return	25	5	NewLine	25	5
+token	Name	amount	25	12	SameLine	25	12
+token	Punct	;	25	18	SameLine	25	18
+token	Punct	}	26	3	NewLine	26	3
+token	Name	return	27	3	NewLine	27	3
+token	Name	rounded_0	27	10	SameLine	27	10
+token	Punct	(	27	19	SameLine	27	19
+token	Name	kept	27	20	SameLine	27	20
+token	Punct	)	27	24	SameLine	27	24
+token	Punct	;	27	25	SameLine	27	25
+token	Punct	}	28	1	NewLine	28	1
+token	Name	console	31	1	NewLine	31	1
+token	Punct	.	31	8	SameLine	31	8
+token	Name	log	31	9	SameLine	31	9
+token	Punct	(	31	12	SameLine	31	12
+token	Name	fee_N	31	13	SameLine	31	13
+token	Punct	(	31	18	SameLine	31	18
+token	Number	40fe848000000000	Integer	31	19	SameLine	31	19
+token	Punct	,	31	25	SameLine	31	25
+token	Number	4008000000000000	Integer	31	27	SameLine	31	27
+token	Punct	)	31	28	SameLine	31	28
+token	Punct	)	31	29	SameLine	31	29
+token	Punct	;	31	30	SameLine	31	30
+token	End	32	1	NewLine	32	1

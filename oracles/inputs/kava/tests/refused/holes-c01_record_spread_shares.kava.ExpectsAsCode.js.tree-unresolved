@@ -1,0 +1,94 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	Declare
+a	2	1	Const
+n	2	2	Declarator
+n	3	pattern	Leaf
+n	4	1	ToName
+a	5	1	R
+a	5	2	Unresolved
+a	5	3	2	7
+n	3	init	Initialized
+n	6	1	ObjectLit
+n	7	1	Field
+n	8	1	Property
+a	9	key	xs
+n	9	value	ArrayLit
+a	10	2	2	32
+a	3	at	2	7
+n	1	statements	FunctionDeclaration
+n	11	1	FunctionDefinition
+a	12	name	u
+n	12	binding	Plain
+a	12	names	o
+n	12	statements	Declare
+a	14	1	Const
+n	14	2	Declarator
+n	15	pattern	Leaf
+n	16	1	ToName
+a	17	1	o
+a	17	2	Unresolved
+a	17	3	4	9
+n	15	init	Initialized
+n	18	1	ObjectLit
+n	19	1	Spread
+n	20	1	Name
+a	21	1	R
+a	21	2	Unresolved
+a	21	3	4	18
+a	20	2	4	15
+a	15	at	4	9
+n	12	statements	Expression
+n	22	1	Assign
+n	23	1	ToIndex
+n	24	1	Member
+n	25	1	Name
+a	26	1	o
+a	26	2	Unresolved
+a	26	3	5	3
+a	25	2	xs
+a	25	3	5	4
+n	24	2	Number
+a	27	1	4008000000000000
+a	27	2	Integer
+a	23	2	Set
+n	23	3	Number
+a	28	1	3ff0000000000000
+a	28	2	Integer
+a	23	4	5	3
+a	12	capture	CapturesNothing
+a	12	form	Ordinary
+a	12	at	3	1
+a	11	2	Unresolved
+n	1	statements	Expression
+n	29	1	Call
+n	30	1	Name
+a	31	1	u
+a	31	2	Unresolved
+a	31	3	7	1
+a	30	3	7	2
+n	1	statements	Expression
+n	32	1	Call
+n	33	1	Member
+n	34	1	Name
+a	35	1	console
+a	35	2	Unresolved
+a	35	3	8	1
+a	34	2	log
+a	34	3	8	8
+n	33	2	Single
+n	36	1	Member
+n	37	1	Member
+n	38	1	Name
+a	39	1	R
+a	39	2	Unresolved
+a	39	3	8	13
+a	38	2	xs
+a	38	3	8	14
+a	37	2	length
+a	37	3	8	17
+a	33	3	8	12
+n	1	scoping	Scoped
+a	40	1	R
+a	40	1	u
+a	1	capture	Captures

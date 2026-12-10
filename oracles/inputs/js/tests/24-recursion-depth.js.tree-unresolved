@@ -1,0 +1,391 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	FunctionDeclaration
+n	2	1	FunctionDefinition
+a	3	name	sumTo
+a	3	parameters	n
+n	3	binding	Plain
+a	3	names	n
+n	3	statements	Return
+n	5	1	Conditional
+n	6	1	Binary
+a	7	1	StrictEqual
+n	7	2	Name
+a	8	1	n
+a	8	2	Unresolved
+a	8	3	2	10
+n	7	3	Number
+a	9	1	0000000000000000
+a	9	2	Integer
+a	7	4	2	12
+n	6	2	Number
+a	10	1	0000000000000000
+a	10	2	Integer
+n	6	3	Binary
+a	11	1	Add
+n	11	2	Name
+a	12	1	n
+a	12	2	Unresolved
+a	12	3	2	24
+n	11	3	Call
+n	13	1	Name
+a	14	1	sumTo
+a	14	2	Unresolved
+a	14	3	2	28
+n	13	2	Single
+n	15	1	Binary
+a	16	1	Subtract
+n	16	2	Name
+a	17	1	n
+a	17	2	Unresolved
+a	17	3	2	34
+n	16	3	Number
+a	18	1	3ff0000000000000
+a	18	2	Integer
+a	16	4	2	36
+a	13	3	2	33
+a	11	4	2	26
+a	3	capture	CapturesNothing
+a	3	form	Ordinary
+a	3	at	1	1
+a	2	2	Unresolved
+n	1	statements	Expression
+n	19	1	Call
+n	20	1	Member
+n	21	1	Name
+a	22	1	console
+a	22	2	Unresolved
+a	22	3	4	1
+a	21	2	log
+a	21	3	4	8
+n	20	2	Single
+n	23	1	Call
+n	24	1	Name
+a	25	1	sumTo
+a	25	2	Unresolved
+a	25	3	4	13
+n	24	2	Single
+n	26	1	Number
+a	27	1	4072c00000000000
+a	27	2	Integer
+a	24	3	4	18
+a	20	3	4	12
+n	1	statements	FunctionDeclaration
+n	28	1	FunctionDefinition
+a	29	name	ackermann
+a	29	parameters	m
+a	29	parameters	n
+n	29	binding	Plain
+a	29	names	m
+a	29	names	n
+n	29	statements	If
+n	31	1	Binary
+a	32	1	StrictEqual
+n	32	2	Name
+a	33	1	m
+a	33	2	Unresolved
+a	33	3	6	7
+n	32	3	Number
+a	34	1	0000000000000000
+a	34	2	Integer
+a	32	4	6	9
+n	31	2	Return
+n	35	1	Binary
+a	36	1	Add
+n	36	2	Name
+a	37	1	n
+a	37	2	Unresolved
+a	37	3	6	23
+n	36	3	Number
+a	38	1	3ff0000000000000
+a	38	2	Integer
+a	36	4	6	25
+n	31	3	Empty
+n	29	statements	If
+n	40	1	Binary
+a	41	1	StrictEqual
+n	41	2	Name
+a	42	1	n
+a	42	2	Unresolved
+a	42	3	7	7
+n	41	3	Number
+a	43	1	0000000000000000
+a	43	2	Integer
+a	41	4	7	9
+n	40	2	Return
+n	44	1	Call
+n	45	1	Name
+a	46	1	ackermann
+a	46	2	Unresolved
+a	46	3	7	23
+n	45	2	Single
+n	47	1	Binary
+a	48	1	Subtract
+n	48	2	Name
+a	49	1	m
+a	49	2	Unresolved
+a	49	3	7	33
+n	48	3	Number
+a	50	1	3ff0000000000000
+a	50	2	Integer
+a	48	4	7	35
+n	45	2	Single
+n	51	1	Number
+a	52	1	3ff0000000000000
+a	52	2	Integer
+a	45	3	7	32
+n	40	3	Empty
+n	29	statements	Return
+n	54	1	Call
+n	55	1	Name
+a	56	1	ackermann
+a	56	2	Unresolved
+a	56	3	8	10
+n	55	2	Single
+n	57	1	Binary
+a	58	1	Subtract
+n	58	2	Name
+a	59	1	m
+a	59	2	Unresolved
+a	59	3	8	20
+n	58	3	Number
+a	60	1	3ff0000000000000
+a	60	2	Integer
+a	58	4	8	22
+n	55	2	Single
+n	61	1	Call
+n	62	1	Name
+a	63	1	ackermann
+a	63	2	Unresolved
+a	63	3	8	27
+n	62	2	Single
+n	64	1	Name
+a	65	1	m
+a	65	2	Unresolved
+a	65	3	8	37
+n	62	2	Single
+n	66	1	Binary
+a	67	1	Subtract
+n	67	2	Name
+a	68	1	n
+a	68	2	Unresolved
+a	68	3	8	40
+n	67	3	Number
+a	69	1	3ff0000000000000
+a	69	2	Integer
+a	67	4	8	42
+a	62	3	8	36
+a	55	3	8	19
+a	29	capture	CapturesNothing
+a	29	form	Ordinary
+a	29	at	5	1
+a	28	2	Unresolved
+n	1	statements	Expression
+n	70	1	Call
+n	71	1	Member
+n	72	1	Name
+a	73	1	console
+a	73	2	Unresolved
+a	73	3	10	1
+a	72	2	log
+a	72	3	10	8
+n	71	2	Single
+n	74	1	Call
+n	75	1	Name
+a	76	1	ackermann
+a	76	2	Unresolved
+a	76	3	10	13
+n	75	2	Single
+n	77	1	Number
+a	78	1	4000000000000000
+a	78	2	Integer
+n	75	2	Single
+n	79	1	Number
+a	80	1	4008000000000000
+a	80	2	Integer
+a	75	3	10	22
+a	71	3	10	12
+n	1	statements	FunctionDeclaration
+n	81	1	FunctionDefinition
+a	82	name	hanoi
+a	82	parameters	n
+a	82	parameters	from
+a	82	parameters	to
+a	82	parameters	via
+a	82	parameters	moves
+n	82	binding	Plain
+a	82	names	n
+a	82	names	from
+a	82	names	to
+a	82	names	via
+a	82	names	moves
+n	82	statements	If
+n	84	1	Binary
+a	85	1	StrictEqual
+n	85	2	Name
+a	86	1	n
+a	86	2	Unresolved
+a	86	3	12	7
+n	85	3	Number
+a	87	1	0000000000000000
+a	87	2	Integer
+a	85	4	12	9
+n	84	2	Return
+n	88	1	Name
+a	89	1	moves
+a	89	2	Unresolved
+a	89	3	12	23
+n	84	3	Empty
+n	82	statements	Expression
+n	91	1	Call
+n	92	1	Name
+a	93	1	hanoi
+a	93	2	Unresolved
+a	93	3	13	3
+n	92	2	Single
+n	94	1	Binary
+a	95	1	Subtract
+n	95	2	Name
+a	96	1	n
+a	96	2	Unresolved
+a	96	3	13	9
+n	95	3	Number
+a	97	1	3ff0000000000000
+a	97	2	Integer
+a	95	4	13	11
+n	92	2	Single
+n	98	1	Name
+a	99	1	from
+a	99	2	Unresolved
+a	99	3	13	16
+n	92	2	Single
+n	100	1	Name
+a	101	1	via
+a	101	2	Unresolved
+a	101	3	13	22
+n	92	2	Single
+n	102	1	Name
+a	103	1	to
+a	103	2	Unresolved
+a	103	3	13	27
+n	92	2	Single
+n	104	1	Name
+a	105	1	moves
+a	105	2	Unresolved
+a	105	3	13	31
+a	92	3	13	8
+n	82	statements	Expression
+n	106	1	Call
+n	107	1	Member
+n	108	1	Name
+a	109	1	moves
+a	109	2	Unresolved
+a	109	3	14	3
+a	108	2	push
+a	108	3	14	8
+n	107	2	Single
+n	110	1	Binary
+a	111	1	Add
+n	111	2	Name
+a	112	1	from
+a	112	2	Unresolved
+a	112	3	14	14
+n	111	3	Name
+a	113	1	to
+a	113	2	Unresolved
+a	113	3	14	21
+a	111	4	14	19
+a	107	3	14	13
+n	82	statements	Expression
+n	114	1	Call
+n	115	1	Name
+a	116	1	hanoi
+a	116	2	Unresolved
+a	116	3	15	3
+n	115	2	Single
+n	117	1	Binary
+a	118	1	Subtract
+n	118	2	Name
+a	119	1	n
+a	119	2	Unresolved
+a	119	3	15	9
+n	118	3	Number
+a	120	1	3ff0000000000000
+a	120	2	Integer
+a	118	4	15	11
+n	115	2	Single
+n	121	1	Name
+a	122	1	via
+a	122	2	Unresolved
+a	122	3	15	16
+n	115	2	Single
+n	123	1	Name
+a	124	1	to
+a	124	2	Unresolved
+a	124	3	15	21
+n	115	2	Single
+n	125	1	Name
+a	126	1	from
+a	126	2	Unresolved
+a	126	3	15	25
+n	115	2	Single
+n	127	1	Name
+a	128	1	moves
+a	128	2	Unresolved
+a	128	3	15	31
+a	115	3	15	8
+n	82	statements	Return
+n	129	1	Name
+a	130	1	moves
+a	130	2	Unresolved
+a	130	3	16	10
+a	82	capture	CapturesNothing
+a	82	form	Ordinary
+a	82	at	11	1
+a	81	2	Unresolved
+n	1	statements	Expression
+n	131	1	Call
+n	132	1	Member
+n	133	1	Name
+a	134	1	console
+a	134	2	Unresolved
+a	134	3	18	1
+a	133	2	log
+a	133	3	18	8
+n	132	2	Single
+n	135	1	Call
+n	136	1	Member
+n	137	1	Call
+n	138	1	Name
+a	139	1	hanoi
+a	139	2	Unresolved
+a	139	3	18	13
+n	138	2	Single
+n	140	1	Number
+a	141	1	4010000000000000
+a	141	2	Integer
+n	138	2	Single
+n	142	1	Text
+a	143	1	A
+n	138	2	Single
+n	144	1	Text
+a	145	1	C
+n	138	2	Single
+n	146	1	Text
+a	147	1	B
+n	138	2	Single
+n	148	1	ArrayLit
+a	149	2	18	37
+a	138	3	18	18
+a	137	2	join
+a	137	3	18	40
+n	136	2	Single
+n	150	1	Text
+a	151	1	 
+a	136	3	18	45
+a	132	3	18	12
+n	1	scoping	Scoped
+a	152	1	sumTo
+a	152	1	ackermann
+a	152	1	hanoi
+a	1	capture	Captures

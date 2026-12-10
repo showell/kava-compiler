@@ -1,0 +1,1772 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	Declare
+a	2	1	Const
+n	2	2	Declarator
+n	3	pattern	Leaf
+n	4	1	ToName
+a	5	1	TRANSFERS
+a	5	2	Local	0	0
+a	5	3	22	7
+n	3	init	Initialized
+n	6	1	Number
+a	7	1	419a39de00000000
+a	7	2	Integer
+a	3	at	22	7
+n	1	statements	Declare
+a	8	1	Const
+n	8	2	Declarator
+n	9	pattern	Leaf
+n	10	1	ToName
+a	11	1	COUNT
+a	11	2	Local	0	1
+a	11	3	23	7
+n	9	init	Initialized
+n	12	1	Number
+a	13	1	407f400000000000
+a	13	2	Integer
+a	9	at	23	7
+n	1	statements	Declare
+a	14	1	Const
+n	14	2	Declarator
+n	15	pattern	Leaf
+n	16	1	ToName
+a	17	1	SEED
+a	17	2	Local	0	2
+a	17	3	24	7
+n	15	init	Initialized
+n	18	1	Number
+a	19	1	4173529060000000
+a	19	2	Integer
+a	15	at	24	7
+n	1	statements	Declare
+a	20	1	Const
+n	20	2	Declarator
+n	21	pattern	Leaf
+n	22	1	ToName
+a	23	1	MULTIPLIER
+a	23	2	Local	0	3
+a	23	3	25	7
+n	21	init	Initialized
+n	24	1	Number
+a	25	1	40e791e000000000
+a	25	2	Integer
+a	21	at	25	7
+n	1	statements	Declare
+a	26	1	Const
+n	26	2	Declarator
+n	27	pattern	Leaf
+n	28	1	ToName
+a	29	1	MODULUS
+a	29	2	Local	0	4
+a	29	3	26	7
+n	27	init	Initialized
+n	30	1	Number
+a	31	1	41dfffffffc00000
+a	31	2	Integer
+a	27	at	26	7
+n	1	statements	Declare
+a	32	1	Const
+n	32	2	Declarator
+n	33	pattern	Leaf
+n	34	1	ToName
+a	35	1	MAX_AMOUNT
+a	35	2	Local	0	5
+a	35	3	27	7
+n	33	init	Initialized
+n	36	1	Number
+a	37	1	40e86a0000000000
+a	37	2	Integer
+a	33	at	27	7
+n	1	statements	Declare
+a	38	1	Const
+n	38	2	Declarator
+n	39	pattern	Leaf
+n	40	1	ToName
+a	41	1	AUDIT_EVERY
+a	41	2	Local	0	6
+a	41	3	28	7
+n	39	init	Initialized
+n	42	1	Number
+a	43	1	40c3880000000000
+a	43	2	Integer
+a	39	at	28	7
+n	1	statements	Declare
+a	44	1	Const
+n	44	2	Declarator
+n	45	pattern	Leaf
+n	46	1	ToName
+a	47	1	CHECK_AT
+a	47	2	Local	0	7
+a	47	3	29	7
+n	45	init	Initialized
+n	48	1	Number
+a	49	1	40f86a0000000000
+a	49	2	Integer
+a	45	at	29	7
+n	1	statements	Declare
+a	50	1	Const
+n	50	2	Declarator
+n	51	pattern	Leaf
+n	52	1	ToName
+a	53	1	CHECKSUM_AT
+a	53	2	Local	0	8
+a	53	3	30	7
+n	51	init	Initialized
+n	54	1	Number
+a	55	1	41b7ea5a6f000000
+a	55	2	Integer
+a	51	at	30	7
+n	1	statements	Declare
+a	56	1	Const
+n	56	2	Declarator
+n	57	pattern	Leaf
+n	58	1	ToName
+a	59	1	PRIME
+a	59	2	Local	0	9
+a	59	3	31	7
+n	57	init	Initialized
+n	60	1	Number
+a	61	1	41cdcd6503800000
+a	61	2	Integer
+a	57	at	31	7
+n	1	statements	Declare
+a	62	1	Let
+n	62	2	Declarator
+n	63	pattern	Leaf
+n	64	1	ToName
+a	65	1	#methods Account
+a	65	2	Local	0	10
+a	65	3	33	1
+n	63	init	Initialized
+n	66	1	ObjectLit
+n	67	1	Field
+n	68	1	Property
+a	69	key	deposit
+n	69	value	Function
+n	70	1	FunctionDefinition
+a	71	name	deposit
+a	71	parameters	this
+a	71	parameters	amount
+n	71	binding	Plain
+a	71	names	this
+a	71	names	amount
+n	71	statements	Expression
+n	73	1	Assign
+n	74	1	ToMember
+n	75	1	Name
+a	76	1	this
+a	76	2	Local	0	0
+a	76	3	46	5
+a	75	2	balance
+a	74	2	Combine	Add
+n	74	3	Name
+a	77	1	amount
+a	77	2	Local	0	1
+a	77	3	46	21
+a	74	4	46	5
+n	71	statements	Expression
+n	78	1	Assign
+n	79	1	ToMember
+n	80	1	Name
+a	81	1	this
+a	81	2	Local	0	0
+a	81	3	47	5
+a	80	2	deposits
+a	79	2	Combine	Add
+n	79	3	Number
+a	82	1	3ff0000000000000
+a	82	2	Integer
+a	79	4	47	5
+a	71	capture	CapturesNothing
+a	71	form	Method
+a	71	at	45	3
+n	67	1	Field
+n	83	1	Property
+a	84	key	withdraw
+n	84	value	Function
+n	85	1	FunctionDefinition
+a	86	name	withdraw
+a	86	parameters	this
+a	86	parameters	amount
+n	86	binding	Plain
+a	86	names	this
+a	86	names	amount
+n	86	statements	If
+n	88	1	Binary
+a	89	1	Greater
+n	89	2	Name
+a	90	1	amount
+a	90	2	Local	0	1
+a	90	3	53	9
+n	89	3	Member
+n	91	1	Name
+a	92	1	this
+a	92	2	Local	0	0
+a	92	3	53	18
+a	91	2	balance
+a	91	3	53	22
+a	89	4	53	16
+n	88	2	BlockStatement
+n	93	1	Block
+n	94	statements	Expression
+n	95	1	Assign
+n	96	1	ToMember
+n	97	1	Name
+a	98	1	this
+a	98	2	Local	0	0
+a	98	3	54	7
+a	97	2	declined
+a	96	2	Combine	Add
+n	96	3	Number
+a	99	1	3ff0000000000000
+a	99	2	Integer
+a	96	4	54	7
+n	94	statements	Return
+n	100	1	Boolean
+a	101	1	False
+n	94	scoping	Unscoped
+a	94	capture	CapturesNothing
+n	88	3	Empty
+n	86	statements	Expression
+n	104	1	Assign
+n	105	1	ToMember
+n	106	1	Name
+a	107	1	this
+a	107	2	Local	0	0
+a	107	3	57	5
+a	106	2	balance
+a	105	2	Combine	Subtract
+n	105	3	Name
+a	108	1	amount
+a	108	2	Local	0	1
+a	108	3	57	21
+a	105	4	57	5
+n	86	statements	Expression
+n	109	1	Assign
+n	110	1	ToMember
+n	111	1	Name
+a	112	1	this
+a	112	2	Local	0	0
+a	112	3	58	5
+a	111	2	withdrawals
+a	110	2	Combine	Add
+n	110	3	Number
+a	113	1	3ff0000000000000
+a	113	2	Integer
+a	110	4	58	5
+n	86	statements	Return
+n	114	1	Boolean
+a	115	1	True
+a	86	capture	CapturesNothing
+a	86	form	Method
+a	86	at	52	3
+a	63	at	33	1
+n	62	2	Declarator
+n	116	pattern	Leaf
+n	117	1	ToName
+a	118	1	#construct Account
+a	118	2	Local	0	11
+a	118	3	33	1
+n	116	init	Initialized
+n	119	1	Function
+n	120	1	FunctionDefinition
+a	121	name	
+a	121	parameters	this
+a	121	parameters	name
+a	121	parameters	balance
+n	121	binding	Plain
+a	121	names	this
+a	121	names	name
+a	121	names	balance
+n	121	statements	Expression
+n	123	1	Assign
+n	124	1	ToMember
+n	125	1	Name
+a	126	1	this
+a	126	2	Local	0	0
+a	126	3	41	5
+a	125	2	name
+a	124	2	Set
+n	124	3	Name
+a	127	1	name
+a	127	2	Local	0	1
+a	127	3	41	17
+a	124	4	41	5
+n	121	statements	Expression
+n	128	1	Assign
+n	129	1	ToMember
+n	130	1	Name
+a	131	1	this
+a	131	2	Local	0	0
+a	131	3	42	5
+a	130	2	balance
+a	129	2	Set
+n	129	3	Name
+a	132	1	balance
+a	132	2	Local	0	2
+a	132	3	42	20
+a	129	4	42	5
+a	121	capture	CapturesNothing
+a	121	form	Ordinary
+a	121	at	40	3
+a	116	at	33	1
+n	62	2	Declarator
+n	133	pattern	Leaf
+n	134	1	ToName
+a	135	1	Account
+a	135	2	Local	0	12
+a	135	3	33	1
+n	133	init	Initialized
+n	136	1	Function
+n	137	1	FunctionDefinition
+a	138	name	Account
+a	138	parameters	name
+a	138	parameters	balance
+n	138	binding	Plain
+a	138	names	name
+a	138	names	balance
+a	138	names	this
+n	138	statements	Declare
+a	140	1	Const
+n	140	2	Declarator
+n	141	pattern	Leaf
+n	142	1	ToName
+a	143	1	this
+a	143	2	Local	0	2
+a	143	3	33	1
+n	141	init	Initialized
+n	144	1	Instance
+a	145	1	Account
+n	145	2	Name
+a	146	1	#methods Account
+a	146	2	Local	1	10
+a	146	3	33	1
+a	141	at	33	1
+n	138	statements	Expression
+n	147	1	Call
+n	148	1	Name
+a	149	1	#construct Account
+a	149	2	Local	1	11
+a	149	3	33	1
+n	148	2	Single
+n	150	1	Name
+a	151	1	this
+a	151	2	Local	0	2
+a	151	3	33	1
+n	148	2	Single
+n	152	1	Name
+a	153	1	name
+a	153	2	Local	0	0
+a	153	3	33	1
+n	148	2	Single
+n	154	1	Name
+a	155	1	balance
+a	155	2	Local	0	1
+a	155	3	33	1
+a	148	3	33	1
+n	138	statements	Return
+n	156	1	Name
+a	157	1	this
+a	157	2	Local	0	2
+a	157	3	33	1
+a	138	capture	CapturesNothing
+a	138	form	MakesInstances
+a	138	at	33	1
+a	133	at	33	1
+n	1	statements	Declare
+a	158	1	Let
+n	158	2	Declarator
+n	159	pattern	Leaf
+n	160	1	ToName
+a	161	1	#methods Random
+a	161	2	Local	0	13
+a	161	3	63	1
+n	159	init	Initialized
+n	162	1	ObjectLit
+n	163	1	Field
+n	164	1	Property
+a	165	key	next
+n	165	value	Function
+n	166	1	FunctionDefinition
+a	167	name	next
+a	167	parameters	this
+n	167	binding	Plain
+a	167	names	this
+n	167	statements	Expression
+n	169	1	Assign
+n	170	1	ToMember
+n	171	1	Name
+a	172	1	this
+a	172	2	Local	0	0
+a	172	3	71	5
+a	171	2	seed
+a	170	2	Set
+n	170	3	Binary
+a	173	1	Remainder
+n	173	2	Binary
+a	174	1	Multiply
+n	174	2	Member
+n	175	1	Name
+a	176	1	this
+a	176	2	Local	0	0
+a	176	3	71	18
+a	175	2	seed
+a	175	3	71	22
+n	174	3	Name
+a	177	1	MULTIPLIER
+a	177	2	Local	1	3
+a	177	3	71	30
+a	174	4	71	28
+n	173	3	Name
+a	178	1	MODULUS
+a	178	2	Local	1	4
+a	178	3	71	44
+a	173	4	71	42
+a	170	4	71	5
+n	167	statements	Return
+n	179	1	Member
+n	180	1	Name
+a	181	1	this
+a	181	2	Local	0	0
+a	181	3	72	12
+a	180	2	seed
+a	180	3	72	16
+a	167	capture	CapturesNothing
+a	167	form	Method
+a	167	at	70	3
+a	159	at	63	1
+n	158	2	Declarator
+n	182	pattern	Leaf
+n	183	1	ToName
+a	184	1	#construct Random
+a	184	2	Local	0	14
+a	184	3	63	1
+n	182	init	Initialized
+n	185	1	Function
+n	186	1	FunctionDefinition
+a	187	name	
+a	187	parameters	this
+a	187	parameters	seed
+n	187	binding	Plain
+a	187	names	this
+a	187	names	seed
+n	187	statements	Expression
+n	189	1	Assign
+n	190	1	ToMember
+n	191	1	Name
+a	192	1	this
+a	192	2	Local	0	0
+a	192	3	67	5
+a	191	2	seed
+a	190	2	Set
+n	190	3	Name
+a	193	1	seed
+a	193	2	Local	0	1
+a	193	3	67	17
+a	190	4	67	5
+a	187	capture	CapturesNothing
+a	187	form	Ordinary
+a	187	at	66	3
+a	182	at	63	1
+n	158	2	Declarator
+n	194	pattern	Leaf
+n	195	1	ToName
+a	196	1	Random
+a	196	2	Local	0	15
+a	196	3	63	1
+n	194	init	Initialized
+n	197	1	Function
+n	198	1	FunctionDefinition
+a	199	name	Random
+a	199	parameters	seed
+n	199	binding	Plain
+a	199	names	seed
+a	199	names	this
+n	199	statements	Declare
+a	201	1	Const
+n	201	2	Declarator
+n	202	pattern	Leaf
+n	203	1	ToName
+a	204	1	this
+a	204	2	Local	0	1
+a	204	3	63	1
+n	202	init	Initialized
+n	205	1	Instance
+a	206	1	Random
+n	206	2	Name
+a	207	1	#methods Random
+a	207	2	Local	1	13
+a	207	3	63	1
+a	202	at	63	1
+n	199	statements	Expression
+n	208	1	Call
+n	209	1	Name
+a	210	1	#construct Random
+a	210	2	Local	1	14
+a	210	3	63	1
+n	209	2	Single
+n	211	1	Name
+a	212	1	this
+a	212	2	Local	0	1
+a	212	3	63	1
+n	209	2	Single
+n	213	1	Name
+a	214	1	seed
+a	214	2	Local	0	0
+a	214	3	63	1
+a	209	3	63	1
+n	199	statements	Return
+n	215	1	Name
+a	216	1	this
+a	216	2	Local	0	1
+a	216	3	63	1
+a	199	capture	CapturesNothing
+a	199	form	MakesInstances
+a	199	at	63	1
+a	194	at	63	1
+n	1	statements	FunctionDeclaration
+n	217	1	FunctionDefinition
+a	218	name	opening
+a	218	parameters	i
+n	218	binding	Plain
+a	218	names	i
+n	218	statements	Return
+n	220	1	Binary
+a	221	1	Add
+n	221	2	Number
+a	222	1	40c3880000000000
+a	222	2	Integer
+n	221	3	Binary
+a	223	1	Remainder
+n	223	2	Binary
+a	224	1	Multiply
+n	224	2	Name
+a	225	1	i
+a	225	2	Local	0	0
+a	225	3	80	19
+n	224	3	Number
+a	226	1	40beef0000000000
+a	226	2	Integer
+a	224	4	80	21
+n	223	3	Number
+a	227	1	40f5f90000000000
+a	227	2	Integer
+a	223	4	80	29
+a	221	4	80	16
+a	218	capture	CapturesNothing
+a	218	form	Ordinary
+a	218	at	79	1
+a	217	2	Local	0	16
+n	1	statements	FunctionDeclaration
+n	228	1	FunctionDefinition
+a	229	name	audit
+a	229	parameters	accounts
+n	229	binding	Plain
+a	229	names	accounts
+a	229	names	total
+n	229	statements	Declare
+a	231	1	Let
+n	231	2	Declarator
+n	232	pattern	Leaf
+n	233	1	ToName
+a	234	1	total
+a	234	2	Local	0	1
+a	234	3	84	7
+n	232	init	Initialized
+n	235	1	Number
+a	236	1	0000000000000000
+a	236	2	Integer
+a	232	at	84	7
+n	229	statements	ForOf
+n	237	1	ForOfLoop
+a	238	binding	Const
+n	238	pattern	Leaf
+n	239	1	ToName
+a	240	1	account
+a	240	2	Local	0	0
+a	240	3	85	14
+a	238	names	account
+n	238	iterable	Name
+a	241	1	accounts
+a	241	2	Local	0	0
+a	241	3	85	25
+n	238	body	Expression
+n	242	1	Assign
+n	243	1	ToName
+a	244	1	total
+a	244	2	Local	1	1
+a	244	3	85	35
+a	243	2	Combine	Add
+n	243	3	Member
+n	245	1	Name
+a	246	1	account
+a	246	2	Local	0	0
+a	246	3	85	44
+a	245	2	balance
+a	245	3	85	51
+a	243	4	85	35
+a	238	capture	CapturesNothing
+a	238	at	85	14
+n	229	statements	Return
+n	247	1	Name
+a	248	1	total
+a	248	2	Local	0	1
+a	248	3	86	10
+a	229	capture	CapturesNothing
+a	229	form	Ordinary
+a	229	at	83	1
+a	228	2	Local	0	17
+n	1	statements	FunctionDeclaration
+n	249	1	FunctionDefinition
+a	250	name	checksum
+a	250	parameters	accounts
+n	250	binding	Plain
+a	250	names	accounts
+a	250	names	h
+n	250	statements	Declare
+a	252	1	Let
+n	252	2	Declarator
+n	253	pattern	Leaf
+n	254	1	ToName
+a	255	1	h
+a	255	2	Local	0	1
+a	255	3	90	7
+n	253	init	Initialized
+n	256	1	Number
+a	257	1	0000000000000000
+a	257	2	Integer
+a	253	at	90	7
+n	250	statements	ForOf
+n	258	1	ForOfLoop
+a	259	binding	Const
+n	259	pattern	Leaf
+n	260	1	ToName
+a	261	1	account
+a	261	2	Local	0	0
+a	261	3	91	14
+a	259	names	account
+n	259	iterable	Name
+a	262	1	accounts
+a	262	2	Local	0	0
+a	262	3	91	25
+n	259	body	BlockStatement
+n	263	1	Block
+n	264	statements	Expression
+n	265	1	Assign
+n	266	1	ToName
+a	267	1	h
+a	267	2	Local	1	1
+a	267	3	92	5
+a	266	2	Set
+n	266	3	Binary
+a	268	1	Remainder
+n	268	2	Binary
+a	269	1	Add
+n	269	2	Binary
+a	270	1	Multiply
+n	270	2	Name
+a	271	1	h
+a	271	2	Local	1	1
+a	271	3	92	10
+n	270	3	Number
+a	272	1	403f000000000000
+a	272	2	Integer
+a	270	4	92	12
+n	269	3	Member
+n	273	1	Name
+a	274	1	account
+a	274	2	Local	0	0
+a	274	3	92	19
+a	273	2	balance
+a	273	3	92	26
+a	269	4	92	17
+n	268	3	Name
+a	275	1	PRIME
+a	275	2	Local	2	9
+a	275	3	92	38
+a	268	4	92	36
+a	266	4	92	5
+n	264	statements	Expression
+n	276	1	Assign
+n	277	1	ToName
+a	278	1	h
+a	278	2	Local	1	1
+a	278	3	93	5
+a	277	2	Set
+n	277	3	Binary
+a	279	1	Remainder
+n	279	2	Binary
+a	280	1	Add
+n	280	2	Binary
+a	281	1	Multiply
+n	281	2	Name
+a	282	1	h
+a	282	2	Local	1	1
+a	282	3	93	10
+n	281	3	Number
+a	283	1	403f000000000000
+a	283	2	Integer
+a	281	4	93	12
+n	280	3	Member
+n	284	1	Name
+a	285	1	account
+a	285	2	Local	0	0
+a	285	3	93	19
+a	284	2	deposits
+a	284	3	93	26
+a	280	4	93	17
+n	279	3	Name
+a	286	1	PRIME
+a	286	2	Local	2	9
+a	286	3	93	39
+a	279	4	93	37
+a	277	4	93	5
+n	264	statements	Expression
+n	287	1	Assign
+n	288	1	ToName
+a	289	1	h
+a	289	2	Local	1	1
+a	289	3	94	5
+a	288	2	Set
+n	288	3	Binary
+a	290	1	Remainder
+n	290	2	Binary
+a	291	1	Add
+n	291	2	Binary
+a	292	1	Multiply
+n	292	2	Name
+a	293	1	h
+a	293	2	Local	1	1
+a	293	3	94	10
+n	292	3	Number
+a	294	1	403f000000000000
+a	294	2	Integer
+a	292	4	94	12
+n	291	3	Member
+n	295	1	Name
+a	296	1	account
+a	296	2	Local	0	0
+a	296	3	94	19
+a	295	2	withdrawals
+a	295	3	94	26
+a	291	4	94	17
+n	290	3	Name
+a	297	1	PRIME
+a	297	2	Local	2	9
+a	297	3	94	42
+a	290	4	94	40
+a	288	4	94	5
+n	264	statements	Expression
+n	298	1	Assign
+n	299	1	ToName
+a	300	1	h
+a	300	2	Local	1	1
+a	300	3	95	5
+a	299	2	Set
+n	299	3	Binary
+a	301	1	Remainder
+n	301	2	Binary
+a	302	1	Add
+n	302	2	Binary
+a	303	1	Multiply
+n	303	2	Name
+a	304	1	h
+a	304	2	Local	1	1
+a	304	3	95	10
+n	303	3	Number
+a	305	1	403f000000000000
+a	305	2	Integer
+a	303	4	95	12
+n	302	3	Member
+n	306	1	Name
+a	307	1	account
+a	307	2	Local	0	0
+a	307	3	95	19
+a	306	2	declined
+a	306	3	95	26
+a	302	4	95	17
+n	301	3	Name
+a	308	1	PRIME
+a	308	2	Local	2	9
+a	308	3	95	39
+a	301	4	95	37
+a	299	4	95	5
+n	264	scoping	Unscoped
+a	264	capture	CapturesNothing
+a	259	capture	CapturesNothing
+a	259	at	91	14
+n	250	statements	Return
+n	310	1	Name
+a	311	1	h
+a	311	2	Local	0	1
+a	311	3	97	10
+a	250	capture	CapturesNothing
+a	250	form	Ordinary
+a	250	at	89	1
+a	249	2	Local	0	18
+n	1	statements	FunctionDeclaration
+n	312	1	FunctionDefinition
+a	313	name	withdrawn
+a	313	parameters	bank
+a	313	parameters	payer
+a	313	parameters	amount
+n	313	binding	Plain
+a	313	names	bank
+a	313	names	payer
+a	313	names	amount
+a	313	names	k
+n	313	statements	Declare
+a	315	1	Let
+n	315	2	Declarator
+n	316	pattern	Leaf
+n	317	1	ToName
+a	318	1	k
+a	318	2	Local	0	3
+a	318	3	102	7
+n	316	init	Initialized
+n	319	1	Number
+a	320	1	0000000000000000
+a	320	2	Integer
+a	316	at	102	7
+n	313	statements	ForOf
+n	321	1	ForOfLoop
+a	322	binding	Const
+n	322	pattern	Leaf
+n	323	1	ToName
+a	324	1	account
+a	324	2	Local	0	0
+a	324	3	103	14
+a	322	names	account
+n	322	iterable	Member
+n	325	1	Name
+a	326	1	bank
+a	326	2	Local	0	0
+a	326	3	103	25
+a	325	2	accounts
+a	325	3	103	29
+n	322	body	BlockStatement
+n	327	1	Block
+n	328	statements	If
+n	329	1	Binary
+a	330	1	StrictEqual
+n	330	2	Name
+a	331	1	k
+a	331	2	Local	1	3
+a	331	3	104	9
+n	330	3	Name
+a	332	1	payer
+a	332	2	Local	1	1
+a	332	3	104	15
+a	330	4	104	11
+n	329	2	Return
+n	333	1	Call
+n	334	1	Member
+n	335	1	Name
+a	336	1	account
+a	336	2	Local	0	0
+a	336	3	104	29
+a	335	2	withdraw
+a	335	3	104	36
+n	334	2	Single
+n	337	1	Name
+a	338	1	amount
+a	338	2	Local	1	2
+a	338	3	104	46
+a	334	3	104	45
+n	329	3	Empty
+n	328	statements	Expression
+n	340	1	Update
+n	341	1	ToName
+a	342	1	k
+a	342	2	Local	1	3
+a	342	3	105	5
+a	341	2	Increment
+a	341	3	Postfix
+a	341	4	105	5
+n	328	scoping	Unscoped
+a	328	capture	CapturesNothing
+a	322	capture	CapturesNothing
+a	322	at	103	14
+n	313	statements	Return
+n	344	1	Boolean
+a	345	1	False
+a	313	capture	CapturesNothing
+a	313	form	Ordinary
+a	313	at	101	1
+a	312	2	Local	0	19
+n	1	statements	FunctionDeclaration
+n	346	1	FunctionDefinition
+a	347	name	deposited
+a	347	parameters	bank
+a	347	parameters	payee
+a	347	parameters	amount
+n	347	binding	Plain
+a	347	names	bank
+a	347	names	payee
+a	347	names	amount
+a	347	names	k
+n	347	statements	Declare
+a	349	1	Let
+n	349	2	Declarator
+n	350	pattern	Leaf
+n	351	1	ToName
+a	352	1	k
+a	352	2	Local	0	3
+a	352	3	111	7
+n	350	init	Initialized
+n	353	1	Number
+a	354	1	0000000000000000
+a	354	2	Integer
+a	350	at	111	7
+n	347	statements	ForOf
+n	355	1	ForOfLoop
+a	356	binding	Const
+n	356	pattern	Leaf
+n	357	1	ToName
+a	358	1	account
+a	358	2	Local	0	0
+a	358	3	112	14
+a	356	names	account
+n	356	iterable	Member
+n	359	1	Name
+a	360	1	bank
+a	360	2	Local	0	0
+a	360	3	112	25
+a	359	2	accounts
+a	359	3	112	29
+n	356	body	BlockStatement
+n	361	1	Block
+n	362	statements	If
+n	363	1	Binary
+a	364	1	StrictEqual
+n	364	2	Name
+a	365	1	k
+a	365	2	Local	1	3
+a	365	3	113	9
+n	364	3	Name
+a	366	1	payee
+a	366	2	Local	1	1
+a	366	3	113	15
+a	364	4	113	11
+n	363	2	BlockStatement
+n	367	1	Block
+n	368	statements	Expression
+n	369	1	Call
+n	370	1	Member
+n	371	1	Name
+a	372	1	account
+a	372	2	Local	0	0
+a	372	3	114	7
+a	371	2	deposit
+a	371	3	114	14
+n	370	2	Single
+n	373	1	Name
+a	374	1	amount
+a	374	2	Local	1	2
+a	374	3	114	23
+a	370	3	114	22
+n	368	statements	Return
+n	375	1	Boolean
+a	376	1	True
+n	368	scoping	Unscoped
+a	368	capture	CapturesNothing
+n	363	3	Empty
+n	362	statements	Expression
+n	379	1	Update
+n	380	1	ToName
+a	381	1	k
+a	381	2	Local	1	3
+a	381	3	117	5
+a	380	2	Increment
+a	380	3	Postfix
+a	380	4	117	5
+n	362	scoping	Unscoped
+a	362	capture	CapturesNothing
+a	356	capture	CapturesNothing
+a	356	at	112	14
+n	347	statements	Return
+n	383	1	Boolean
+a	384	1	False
+a	347	capture	CapturesNothing
+a	347	form	Ordinary
+a	347	at	110	1
+a	346	2	Local	0	20
+n	1	statements	FunctionDeclaration
+n	385	1	FunctionDefinition
+a	386	name	transfers
+a	386	parameters	bank
+a	386	parameters	from
+a	386	parameters	to
+n	386	binding	Plain
+a	386	names	bank
+a	386	names	from
+a	386	names	to
+a	386	names	step
+n	386	statements	Declare
+a	388	1	Let
+n	388	2	Declarator
+n	389	pattern	Leaf
+n	390	1	ToName
+a	391	1	step
+a	391	2	Local	0	3
+a	391	3	125	7
+n	389	init	Initialized
+n	392	1	Name
+a	393	1	from
+a	393	2	Local	0	1
+a	393	3	125	19
+a	389	at	125	7
+n	386	statements	While
+n	394	1	WhileLoop
+n	395	test	Binary
+a	396	1	Less
+n	396	2	Name
+a	397	1	step
+a	397	2	Local	0	3
+a	397	3	126	10
+n	396	3	Name
+a	398	1	to
+a	398	2	Local	0	2
+a	398	3	126	17
+a	396	4	126	15
+n	395	body	BlockStatement
+n	399	1	Block
+n	400	statements	Declare
+a	401	1	Const
+n	401	2	Declarator
+n	402	pattern	Leaf
+n	403	1	ToName
+a	404	1	payer
+a	404	2	Local	0	0
+a	404	3	127	11
+n	402	init	Initialized
+n	405	1	Binary
+a	406	1	Remainder
+n	406	2	Call
+n	407	1	Member
+n	408	1	Member
+n	409	1	Name
+a	410	1	bank
+a	410	2	Local	1	0
+a	410	3	127	24
+a	409	2	random
+a	409	3	127	28
+a	408	2	next
+a	408	3	127	35
+a	407	3	127	40
+n	406	3	Name
+a	411	1	COUNT
+a	411	2	Local	2	1
+a	411	3	127	45
+a	406	4	127	43
+a	402	at	127	11
+n	400	statements	Declare
+a	412	1	Const
+n	412	2	Declarator
+n	413	pattern	Leaf
+n	414	1	ToName
+a	415	1	payee
+a	415	2	Local	0	1
+a	415	3	128	11
+n	413	init	Initialized
+n	416	1	Binary
+a	417	1	Remainder
+n	417	2	Call
+n	418	1	Member
+n	419	1	Member
+n	420	1	Name
+a	421	1	bank
+a	421	2	Local	1	0
+a	421	3	128	24
+a	420	2	random
+a	420	3	128	28
+a	419	2	next
+a	419	3	128	35
+a	418	3	128	40
+n	417	3	Name
+a	422	1	COUNT
+a	422	2	Local	2	1
+a	422	3	128	45
+a	417	4	128	43
+a	413	at	128	11
+n	400	statements	Declare
+a	423	1	Const
+n	423	2	Declarator
+n	424	pattern	Leaf
+n	425	1	ToName
+a	426	1	amount
+a	426	2	Local	0	2
+a	426	3	129	11
+n	424	init	Initialized
+n	427	1	Binary
+a	428	1	Add
+n	428	2	Binary
+a	429	1	Remainder
+n	429	2	Call
+n	430	1	Member
+n	431	1	Member
+n	432	1	Name
+a	433	1	bank
+a	433	2	Local	1	0
+a	433	3	129	25
+a	432	2	random
+a	432	3	129	29
+a	431	2	next
+a	431	3	129	36
+a	430	3	129	41
+n	429	3	Name
+a	434	1	MAX_AMOUNT
+a	434	2	Local	2	5
+a	434	3	129	46
+a	429	4	129	44
+n	428	3	Number
+a	435	1	3ff0000000000000
+a	435	2	Integer
+a	428	4	129	57
+a	424	at	129	11
+n	400	statements	If
+n	436	1	Logical
+a	437	1	And
+n	437	2	Binary
+a	438	1	StrictNotEqual
+n	438	2	Name
+a	439	1	payer
+a	439	2	Local	0	0
+a	439	3	130	9
+n	438	3	Name
+a	440	1	payee
+a	440	2	Local	0	1
+a	440	3	130	19
+a	438	4	130	15
+n	437	3	Call
+n	441	1	Name
+a	442	1	withdrawn
+a	442	2	Local	2	19
+a	442	3	130	28
+n	441	2	Single
+n	443	1	Name
+a	444	1	bank
+a	444	2	Local	1	0
+a	444	3	130	44
+n	441	2	Single
+n	445	1	Name
+a	446	1	payer
+a	446	2	Local	0	0
+a	446	3	130	50
+n	441	2	Single
+n	447	1	Name
+a	448	1	amount
+a	448	2	Local	0	2
+a	448	3	130	57
+a	441	3	130	37
+n	436	2	Expression
+n	449	1	Call
+n	450	1	Name
+a	451	1	deposited
+a	451	2	Local	2	20
+a	451	3	130	66
+n	450	2	Single
+n	452	1	Name
+a	453	1	bank
+a	453	2	Local	1	0
+a	453	3	130	82
+n	450	2	Single
+n	454	1	Name
+a	455	1	payee
+a	455	2	Local	0	1
+a	455	3	130	88
+n	450	2	Single
+n	456	1	Name
+a	457	1	amount
+a	457	2	Local	0	2
+a	457	3	130	95
+a	450	3	130	75
+n	436	3	Empty
+n	400	statements	Expression
+n	459	1	Assign
+n	460	1	ToName
+a	461	1	step
+a	461	2	Local	1	3
+a	461	3	131	5
+a	460	2	Set
+n	460	3	Binary
+a	462	1	Add
+n	462	2	Name
+a	463	1	step
+a	463	2	Local	1	3
+a	463	3	131	12
+n	462	3	Number
+a	464	1	3ff0000000000000
+a	464	2	Integer
+a	462	4	131	17
+a	460	4	131	5
+n	400	statements	If
+n	465	1	Binary
+a	466	1	StrictEqual
+n	466	2	Binary
+a	467	1	Remainder
+n	467	2	Name
+a	468	1	step
+a	468	2	Local	1	3
+a	468	3	132	9
+n	467	3	Name
+a	469	1	AUDIT_EVERY
+a	469	2	Local	2	6
+a	469	3	132	16
+a	467	4	132	14
+n	466	3	Number
+a	470	1	0000000000000000
+a	470	2	Integer
+a	466	4	132	28
+n	465	2	BlockStatement
+n	471	1	Block
+n	472	statements	Expression
+n	473	1	Assign
+n	474	1	ToMember
+n	475	1	Member
+n	476	1	Name
+a	477	1	bank
+a	477	2	Local	1	0
+a	477	3	133	7
+a	476	2	ledger
+a	476	3	133	11
+a	475	2	audits
+a	474	2	Combine	Add
+n	474	3	Number
+a	478	1	3ff0000000000000
+a	478	2	Integer
+a	474	4	133	7
+n	472	statements	If
+n	479	1	Binary
+a	480	1	StrictNotEqual
+n	480	2	Call
+n	481	1	Name
+a	482	1	audit
+a	482	2	Local	2	17
+a	482	3	134	11
+n	481	2	Single
+n	483	1	Member
+n	484	1	Name
+a	485	1	bank
+a	485	2	Local	1	0
+a	485	3	134	22
+a	484	2	accounts
+a	484	3	134	26
+a	481	3	134	16
+n	480	3	Member
+n	486	1	Member
+n	487	1	Name
+a	488	1	bank
+a	488	2	Local	1	0
+a	488	3	134	41
+a	487	2	ledger
+a	487	3	134	45
+a	486	2	total
+a	486	3	134	52
+a	480	4	134	37
+n	479	2	Expression
+n	489	1	Assign
+n	490	1	ToMember
+n	491	1	Member
+n	492	1	Name
+a	493	1	bank
+a	493	2	Local	1	0
+a	493	3	134	60
+a	492	2	ledger
+a	492	3	134	64
+a	491	2	unbalanced
+a	490	2	Combine	Add
+n	490	3	Number
+a	494	1	3ff0000000000000
+a	494	2	Integer
+a	490	4	134	60
+n	479	3	Empty
+n	472	scoping	Unscoped
+a	472	capture	CapturesNothing
+n	465	3	Empty
+n	400	scoping	Scoped
+a	498	1	payer
+a	498	1	payee
+a	498	1	amount
+a	400	capture	CapturesNothing
+a	395	order	TestFirst
+n	386	statements	Return
+n	499	1	Name
+a	500	1	bank
+a	500	2	Local	0	0
+a	500	3	137	10
+a	386	capture	CapturesNothing
+a	386	form	Ordinary
+a	386	at	124	1
+a	385	2	Local	0	21
+n	1	statements	FunctionDeclaration
+n	501	1	FunctionDefinition
+a	502	name	race
+n	502	binding	Plain
+a	502	names	accounts
+a	502	names	i
+a	502	names	total
+a	502	names	bank
+a	502	names	early
+n	502	statements	Declare
+a	504	1	Let
+n	504	2	Declarator
+n	505	pattern	Leaf
+n	506	1	ToName
+a	507	1	accounts
+a	507	2	Local	0	0
+a	507	3	141	11
+n	505	init	Initialized
+n	508	1	ArrayLit
+a	509	2	141	33
+a	505	at	141	11
+n	502	statements	Declare
+a	510	1	Let
+n	510	2	Declarator
+n	511	pattern	Leaf
+n	512	1	ToName
+a	513	1	i
+a	513	2	Local	0	1
+a	513	3	142	7
+n	511	init	Initialized
+n	514	1	Number
+a	515	1	0000000000000000
+a	515	2	Integer
+a	511	at	142	7
+n	502	statements	While
+n	516	1	WhileLoop
+n	517	test	Binary
+a	518	1	Less
+n	518	2	Name
+a	519	1	i
+a	519	2	Local	0	1
+a	519	3	143	10
+n	518	3	Name
+a	520	1	COUNT
+a	520	2	Local	1	1
+a	520	3	143	14
+a	518	4	143	12
+n	517	body	BlockStatement
+n	521	1	Block
+n	522	statements	Expression
+n	523	1	Call
+n	524	1	Member
+n	525	1	Name
+a	526	1	accounts
+a	526	2	Local	0	0
+a	526	3	144	5
+a	525	2	push
+a	525	3	144	13
+n	524	2	Single
+n	527	1	Call
+n	528	1	Name
+a	529	1	Account
+a	529	2	Local	1	12
+a	529	3	144	23
+n	528	2	Single
+n	530	1	Binary
+a	531	1	Add
+n	531	2	Text
+a	532	1	acct-
+n	531	3	Name
+a	533	1	i
+a	533	2	Local	0	1
+a	533	3	144	41
+a	531	4	144	39
+n	528	2	Single
+n	534	1	Call
+n	535	1	Name
+a	536	1	opening
+a	536	2	Local	1	16
+a	536	3	144	44
+n	535	2	Single
+n	537	1	Name
+a	538	1	i
+a	538	2	Local	0	1
+a	538	3	144	52
+a	535	3	144	51
+a	528	3	144	19
+a	524	3	144	18
+n	522	statements	Expression
+n	539	1	Assign
+n	540	1	ToName
+a	541	1	i
+a	541	2	Local	0	1
+a	541	3	145	5
+a	540	2	Set
+n	540	3	Binary
+a	542	1	Add
+n	542	2	Name
+a	543	1	i
+a	543	2	Local	0	1
+a	543	3	145	9
+n	542	3	Number
+a	544	1	3ff0000000000000
+a	544	2	Integer
+a	542	4	145	11
+a	540	4	145	5
+n	522	scoping	Unscoped
+a	522	capture	CapturesNothing
+a	517	order	TestFirst
+n	502	statements	Declare
+a	546	1	Const
+n	546	2	Declarator
+n	547	pattern	Leaf
+n	548	1	ToName
+a	549	1	total
+a	549	2	Local	0	2
+a	549	3	147	9
+n	547	init	Initialized
+n	550	1	Call
+n	551	1	Name
+a	552	1	audit
+a	552	2	Local	1	17
+a	552	3	147	22
+n	551	2	Single
+n	553	1	Name
+a	554	1	accounts
+a	554	2	Local	0	0
+a	554	3	147	33
+a	551	3	147	27
+a	547	at	147	9
+n	502	statements	Declare
+a	555	1	Let
+n	555	2	Declarator
+n	556	pattern	Leaf
+n	557	1	ToName
+a	558	1	bank
+a	558	2	Local	0	3
+a	558	3	148	11
+n	556	init	Initialized
+n	559	1	ObjectLit
+n	560	1	Field
+n	561	1	Property
+a	562	key	accounts
+n	562	value	Name
+a	563	1	accounts
+a	563	2	Local	0	0
+a	563	3	148	36
+n	560	1	Field
+n	564	1	Property
+a	565	key	ledger
+n	565	value	ObjectLit
+n	566	1	Field
+n	567	1	Property
+a	568	key	total
+n	568	value	Name
+a	569	1	total
+a	569	2	Local	0	2
+a	569	3	148	63
+n	566	1	Field
+n	570	1	Property
+a	571	key	audits
+n	571	value	Number
+a	572	1	0000000000000000
+a	572	2	Integer
+n	566	1	Field
+n	573	1	Property
+a	574	key	unbalanced
+n	574	value	Number
+a	575	1	0000000000000000
+a	575	2	Integer
+n	560	1	Field
+n	576	1	Property
+a	577	key	random
+n	577	value	Call
+n	578	1	Name
+a	579	1	Random
+a	579	2	Local	1	15
+a	579	3	148	110
+n	578	2	Single
+n	580	1	Name
+a	581	1	SEED
+a	581	2	Local	1	2
+a	581	3	148	117
+a	578	3	148	106
+a	556	at	148	11
+n	502	statements	Expression
+n	582	1	Assign
+n	583	1	ToName
+a	584	1	bank
+a	584	2	Local	0	3
+a	584	3	149	3
+a	583	2	Set
+n	583	3	Call
+n	585	1	Name
+a	586	1	transfers
+a	586	2	Local	1	21
+a	586	3	149	10
+n	585	2	Single
+n	587	1	Name
+a	588	1	bank
+a	588	2	Local	0	3
+a	588	3	149	24
+n	585	2	Single
+n	589	1	Number
+a	590	1	0000000000000000
+a	590	2	Integer
+n	585	2	Single
+n	591	1	Name
+a	592	1	CHECK_AT
+a	592	2	Local	1	7
+a	592	3	149	33
+a	585	3	149	19
+a	583	4	149	3
+n	502	statements	Declare
+a	593	1	Const
+n	593	2	Declarator
+n	594	pattern	Leaf
+n	595	1	ToName
+a	596	1	early
+a	596	2	Local	0	4
+a	596	3	150	9
+n	594	init	Initialized
+n	597	1	Call
+n	598	1	Name
+a	599	1	checksum
+a	599	2	Local	1	18
+a	599	3	150	22
+n	598	2	Single
+n	600	1	Member
+n	601	1	Name
+a	602	1	bank
+a	602	2	Local	0	3
+a	602	3	150	36
+a	601	2	accounts
+a	601	3	150	40
+a	598	3	150	30
+a	594	at	150	9
+n	502	statements	Expression
+n	603	1	Assign
+n	604	1	ToName
+a	605	1	bank
+a	605	2	Local	0	3
+a	605	3	151	3
+a	604	2	Set
+n	604	3	Call
+n	606	1	Name
+a	607	1	transfers
+a	607	2	Local	1	21
+a	607	3	151	10
+n	606	2	Single
+n	608	1	Name
+a	609	1	bank
+a	609	2	Local	0	3
+a	609	3	151	24
+n	606	2	Single
+n	610	1	Name
+a	611	1	CHECK_AT
+a	611	2	Local	1	7
+a	611	3	151	30
+n	606	2	Single
+n	612	1	Name
+a	613	1	TRANSFERS
+a	613	2	Local	1	0
+a	613	3	151	40
+a	606	3	151	19
+a	604	4	151	3
+n	502	statements	Expression
+n	614	1	Call
+n	615	1	Member
+n	616	1	Name
+a	617	1	console
+a	617	2	Global	0
+a	617	3	153	3
+a	616	2	log
+a	616	3	153	10
+n	615	2	Single
+n	618	1	Conditional
+n	619	1	Binary
+a	620	1	StrictEqual
+n	620	2	Name
+a	621	1	early
+a	621	2	Local	0	4
+a	621	3	153	15
+n	620	3	Name
+a	622	1	CHECKSUM_AT
+a	622	2	Local	1	8
+a	622	3	153	25
+a	620	4	153	21
+n	619	2	Binary
+a	623	1	Add
+n	623	2	Binary
+a	624	1	Add
+n	624	2	Binary
+a	625	1	Add
+n	625	2	Binary
+a	626	1	Add
+n	626	2	Text
+a	627	1	checksum after 
+n	626	3	Name
+a	628	1	CHECK_AT
+a	628	2	Local	1	7
+a	628	3	153	59
+a	626	4	153	57
+n	625	3	Text
+a	629	1	 transfers 
+a	625	4	153	68
+n	624	3	Name
+a	630	1	early
+a	630	2	Local	0	4
+a	630	3	153	86
+a	624	4	153	84
+n	623	3	Text
+a	631	1	, as expected
+a	623	4	153	92
+n	619	3	Binary
+a	632	1	Add
+n	632	2	Binary
+a	633	1	Add
+n	633	2	Binary
+a	634	1	Add
+n	634	2	Binary
+a	635	1	Add
+n	635	2	Binary
+a	636	1	Add
+n	636	2	Text
+a	637	1	checksum after 
+n	636	3	Name
+a	638	1	CHECK_AT
+a	638	2	Local	1	7
+a	638	3	153	132
+a	636	4	153	130
+n	635	3	Text
+a	639	1	 transfers 
+a	635	4	153	141
+n	634	3	Name
+a	640	1	early
+a	640	2	Local	0	4
+a	640	3	153	159
+a	634	4	153	157
+n	633	3	Text
+a	641	1	, not 
+a	633	4	153	165
+n	632	3	Name
+a	642	1	CHECKSUM_AT
+a	642	2	Local	1	8
+a	642	3	153	178
+a	632	4	153	176
+a	615	3	153	14
+n	502	statements	Expression
+n	643	1	Call
+n	644	1	Member
+n	645	1	Name
+a	646	1	console
+a	646	2	Global	0
+a	646	3	154	3
+a	645	2	log
+a	645	3	154	10
+n	644	2	Single
+n	647	1	Binary
+a	648	1	Add
+n	648	2	Binary
+a	649	1	Add
+n	649	2	Binary
+a	650	1	Add
+n	650	2	Text
+a	651	1	audits 
+n	650	3	Member
+n	652	1	Member
+n	653	1	Name
+a	654	1	bank
+a	654	2	Local	0	3
+a	654	3	154	27
+a	653	2	ledger
+a	653	3	154	31
+a	652	2	audits
+a	652	3	154	38
+a	650	4	154	25
+n	649	3	Text
+a	655	1	, unbalanced 
+a	649	4	154	46
+n	648	3	Member
+n	656	1	Member
+n	657	1	Name
+a	658	1	bank
+a	658	2	Local	0	3
+a	658	3	154	66
+a	657	2	ledger
+a	657	3	154	70
+a	656	2	unbalanced
+a	656	3	154	77
+a	648	4	154	64
+a	644	3	154	14
+n	502	statements	Expression
+n	659	1	Call
+n	660	1	Member
+n	661	1	Name
+a	662	1	console
+a	662	2	Global	0
+a	662	3	155	3
+a	661	2	log
+a	661	3	155	10
+n	660	2	Single
+n	663	1	Binary
+a	664	1	Add
+n	664	2	Binary
+a	665	1	Add
+n	665	2	Binary
+a	666	1	Add
+n	666	2	Text
+a	667	1	made 
+n	666	3	Name
+a	668	1	TRANSFERS
+a	668	2	Local	1	0
+a	668	3	155	25
+a	666	4	155	23
+n	665	3	Text
+a	669	1	 transfers, final checksum 
+a	665	4	155	35
+n	664	3	Call
+n	670	1	Name
+a	671	1	checksum
+a	671	2	Local	1	18
+a	671	3	155	69
+n	670	2	Single
+n	672	1	Member
+n	673	1	Name
+a	674	1	bank
+a	674	2	Local	0	3
+a	674	3	155	83
+a	673	2	accounts
+a	673	3	155	87
+a	670	3	155	77
+a	664	4	155	67
+a	660	3	155	14
+a	502	capture	CapturesNothing
+a	502	form	Ordinary
+a	502	at	140	1
+a	501	2	Local	0	22
+n	1	statements	Expression
+n	675	1	Call
+n	676	1	Name
+a	677	1	race
+a	677	2	Local	0	22
+a	677	3	158	1
+a	676	3	158	5
+n	1	scoping	Scoped
+a	678	1	TRANSFERS
+a	678	1	COUNT
+a	678	1	SEED
+a	678	1	MULTIPLIER
+a	678	1	MODULUS
+a	678	1	MAX_AMOUNT
+a	678	1	AUDIT_EVERY
+a	678	1	CHECK_AT
+a	678	1	CHECKSUM_AT
+a	678	1	PRIME
+a	678	1	#methods Account
+a	678	1	#construct Account
+a	678	1	Account
+a	678	1	#methods Random
+a	678	1	#construct Random
+a	678	1	Random
+a	678	1	opening
+a	678	1	audit
+a	678	1	checksum
+a	678	1	withdrawn
+a	678	1	deposited
+a	678	1	transfers
+a	678	1	race
+a	1	capture	Captures

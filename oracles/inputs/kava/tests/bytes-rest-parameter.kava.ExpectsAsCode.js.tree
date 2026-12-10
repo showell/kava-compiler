@@ -1,0 +1,142 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	FunctionDeclaration
+n	2	1	FunctionDefinition
+a	3	name	first
+a	3	parameters	xs
+n	3	binding	Patterned
+n	4	rest	RestOf
+n	5	1	Leaf
+n	6	1	ToName
+a	7	1	xs
+a	7	2	Local	0	0
+a	7	3	8	19
+a	3	names	xs
+n	3	statements	Expression
+n	8	1	Call
+n	9	1	Member
+n	10	1	Name
+a	11	1	xs
+a	11	2	Local	0	0
+a	11	3	9	3
+a	10	2	push
+a	10	3	9	5
+n	9	2	Single
+n	12	1	Boolean
+a	13	1	False
+a	9	3	9	10
+n	3	statements	Expression
+n	14	1	Call
+n	15	1	Member
+n	16	1	Name
+a	17	1	xs
+a	17	2	Local	0	0
+a	17	3	10	3
+a	16	2	push
+a	16	3	10	5
+n	15	2	Single
+n	18	1	Boolean
+a	19	1	True
+a	15	3	10	10
+n	3	statements	Expression
+n	20	1	Call
+n	21	1	Member
+n	22	1	Name
+a	23	1	console
+a	23	2	Global	0
+a	23	3	11	3
+a	22	2	log
+a	22	3	11	10
+n	21	2	Single
+n	24	1	Name
+a	25	1	xs
+a	25	2	Local	0	0
+a	25	3	11	15
+a	21	3	11	14
+n	3	statements	Return
+n	26	1	Index
+n	27	1	Name
+a	28	1	xs
+a	28	2	Local	0	0
+a	28	3	12	10
+n	27	2	Number
+a	29	1	3ff0000000000000
+a	29	2	Integer
+a	27	3	12	12
+a	3	capture	CapturesNothing
+a	3	form	Ordinary
+a	3	at	8	1
+a	2	2	Local	0	0
+n	1	statements	FunctionDeclaration
+n	30	1	FunctionDefinition
+a	31	name	main
+n	31	binding	Plain
+a	31	names	flags
+n	31	statements	Declare
+a	33	1	Const
+n	33	2	Declarator
+n	34	pattern	Leaf
+n	35	1	ToName
+a	36	1	flags
+a	36	2	Local	0	0
+a	36	3	15	9
+n	34	init	Initialized
+n	37	1	ArrayLit
+n	38	1	Single
+n	39	1	Boolean
+a	40	1	True
+n	38	1	Single
+n	41	1	Boolean
+a	42	1	False
+a	38	2	15	28
+a	34	at	15	9
+n	31	statements	Expression
+n	43	1	Call
+n	44	1	Member
+n	45	1	Name
+a	46	1	console
+a	46	2	Global	0
+a	46	3	16	3
+a	45	2	log
+a	45	3	16	10
+n	44	2	Single
+n	47	1	Index
+n	48	1	Name
+a	49	1	flags
+a	49	2	Local	0	0
+a	49	3	16	15
+n	48	2	Number
+a	50	1	0000000000000000
+a	50	2	Integer
+a	48	3	16	20
+n	44	2	Single
+n	51	1	Member
+n	52	1	Name
+a	53	1	flags
+a	53	2	Local	0	0
+a	53	3	16	25
+a	52	2	length
+a	52	3	16	30
+n	44	2	Single
+n	54	1	Call
+n	55	1	Name
+a	56	1	first
+a	56	2	Local	1	0
+a	56	3	16	39
+a	55	3	16	44
+a	44	3	16	14
+a	31	capture	CapturesNothing
+a	31	form	Ordinary
+a	31	at	14	1
+a	30	2	Local	0	1
+n	1	statements	Expression
+n	57	1	Call
+n	58	1	Name
+a	59	1	main
+a	59	2	Local	0	1
+a	59	3	18	1
+a	58	3	18	5
+n	1	scoping	Scoped
+a	60	1	first
+a	60	1	main
+a	1	capture	Captures

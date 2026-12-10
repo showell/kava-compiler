@@ -1,0 +1,17 @@
+// refused: defaults: this default value is no literal, and a pattern's default is a literal (a number, a string, a boolean, `null` or `undefined`) or nothing: read the item, then test it: `const v = a === undefined ? d : a` (line 8, column 13)
+// Adversarial pass 14: a `const` pattern's default in a loop's body runs
+// each trip, as one in the head does; a nested default and a `catch`'s are
+// held the same way.
+function heads(words          )                                {
+  let t      = 0;
+  for (const w of words) {
+    const [[b] = [words.length]] = [w];
+    t++;
+  }
+  return t;
+}
+
+               
+                                               
+ 
+console.log(heads(["", ""]));

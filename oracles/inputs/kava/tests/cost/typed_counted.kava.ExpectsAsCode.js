@@ -1,0 +1,19 @@
+// A loop whose typed counter is bounded by a literal runs a counted number
+// of times, so it costs nothing more inside a linear pass. The type rules
+// want a typed counter to index an array, so the count reads past the type
+// (`j: i64`). The cost runner must pass it.
+function window_sums(xs          , runs          )                                {
+  let total         = 0;
+  for (const x of xs) {
+    for (let j      = 0; j < 8; j++) total += runs[j] * x;
+  }
+  return total;
+}
+
+                     
+                
+                                         
+                                        
+ 
+
+console.log(window_sums([1, 2, 3], [1, 2, 3, 4, 5, 6, 7, 8]));

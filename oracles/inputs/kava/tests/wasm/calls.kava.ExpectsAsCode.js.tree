@@ -1,0 +1,336 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	FunctionDeclaration
+n	2	1	FunctionDefinition
+a	3	name	square
+a	3	parameters	x
+n	3	binding	Plain
+a	3	names	x
+n	3	statements	Return
+n	5	1	Binary
+a	6	1	Multiply
+n	6	2	Name
+a	7	1	x
+a	7	2	Local	0	0
+a	7	3	4	10
+n	6	3	Name
+a	8	1	x
+a	8	2	Local	0	0
+a	8	3	4	14
+a	6	4	4	12
+a	3	capture	CapturesNothing
+a	3	form	Ordinary
+a	3	at	3	1
+a	2	2	Local	0	0
+n	1	statements	FunctionDeclaration
+n	9	1	FunctionDefinition
+a	10	name	hypotenuse_squared
+a	10	parameters	a
+a	10	parameters	b
+n	10	binding	Plain
+a	10	names	a
+a	10	names	b
+n	10	statements	Return
+n	12	1	Binary
+a	13	1	Add
+n	13	2	Call
+n	14	1	Name
+a	15	1	square
+a	15	2	Local	1	0
+a	15	3	7	10
+n	14	2	Single
+n	16	1	Name
+a	17	1	a
+a	17	2	Local	0	0
+a	17	3	7	17
+a	14	3	7	16
+n	13	3	Call
+n	18	1	Name
+a	19	1	square
+a	19	2	Local	1	0
+a	19	3	7	22
+n	18	2	Single
+n	20	1	Name
+a	21	1	b
+a	21	2	Local	0	1
+a	21	3	7	29
+a	18	3	7	28
+a	13	4	7	20
+a	10	capture	CapturesNothing
+a	10	form	Ordinary
+a	10	at	6	1
+a	9	2	Local	0	1
+n	1	statements	FunctionDeclaration
+n	22	1	FunctionDefinition
+a	23	name	is_even
+a	23	parameters	n
+n	23	binding	Plain
+a	23	names	n
+n	23	statements	If
+n	25	1	Binary
+a	26	1	StrictEqual
+n	26	2	Name
+a	27	1	n
+a	27	2	Local	0	0
+a	27	3	10	7
+n	26	3	Number
+a	28	1	0000000000000000
+a	28	2	Integer
+a	26	4	10	9
+n	25	2	Return
+n	29	1	Number
+a	30	1	3ff0000000000000
+a	30	2	Integer
+n	25	3	Empty
+n	23	statements	Return
+n	32	1	Call
+n	33	1	Name
+a	34	1	is_odd
+a	34	2	Local	1	3
+a	34	3	11	10
+n	33	2	Single
+n	35	1	Binary
+a	36	1	Subtract
+n	36	2	Name
+a	37	1	n
+a	37	2	Local	0	0
+a	37	3	11	17
+n	36	3	Number
+a	38	1	3ff0000000000000
+a	38	2	Integer
+a	36	4	11	19
+a	33	3	11	16
+a	23	capture	CapturesNothing
+a	23	form	Ordinary
+a	23	at	9	1
+a	22	2	Local	0	2
+n	1	statements	FunctionDeclaration
+n	39	1	FunctionDefinition
+a	40	name	is_odd
+a	40	parameters	n
+n	40	binding	Plain
+a	40	names	n
+n	40	statements	If
+n	42	1	Binary
+a	43	1	StrictEqual
+n	43	2	Name
+a	44	1	n
+a	44	2	Local	0	0
+a	44	3	14	7
+n	43	3	Number
+a	45	1	0000000000000000
+a	45	2	Integer
+a	43	4	14	9
+n	42	2	Return
+n	46	1	Number
+a	47	1	0000000000000000
+a	47	2	Integer
+n	42	3	Empty
+n	40	statements	Return
+n	49	1	Call
+n	50	1	Name
+a	51	1	is_even
+a	51	2	Local	1	2
+a	51	3	15	10
+n	50	2	Single
+n	52	1	Binary
+a	53	1	Subtract
+n	53	2	Name
+a	54	1	n
+a	54	2	Local	0	0
+a	54	3	15	18
+n	53	3	Number
+a	55	1	3ff0000000000000
+a	55	2	Integer
+a	53	4	15	20
+a	50	3	15	17
+a	40	capture	CapturesNothing
+a	40	form	Ordinary
+a	40	at	13	1
+a	39	2	Local	0	3
+n	1	statements	FunctionDeclaration
+n	56	1	FunctionDefinition
+a	57	name	mean
+a	57	parameters	a
+a	57	parameters	b
+a	57	parameters	c
+n	57	binding	Plain
+a	57	names	a
+a	57	names	b
+a	57	names	c
+n	57	statements	Return
+n	59	1	Binary
+a	60	1	Divide
+n	60	2	Binary
+a	61	1	Add
+n	61	2	Binary
+a	62	1	Add
+n	62	2	Name
+a	63	1	a
+a	63	2	Local	0	0
+a	63	3	18	11
+n	62	3	Name
+a	64	1	b
+a	64	2	Local	0	1
+a	64	3	18	15
+a	62	4	18	13
+n	61	3	Name
+a	65	1	c
+a	65	2	Local	0	2
+a	65	3	18	19
+a	61	4	18	17
+n	60	3	Number
+a	66	1	4008000000000000
+a	66	2	Integer
+a	60	4	18	22
+a	57	capture	CapturesNothing
+a	57	form	Ordinary
+a	57	at	17	1
+a	56	2	Local	0	4
+n	1	statements	Expression
+n	67	1	Call
+n	68	1	Member
+n	69	1	Name
+a	70	1	console
+a	70	2	Global	0
+a	70	3	20	1
+a	69	2	log
+a	69	3	20	8
+n	68	2	Single
+n	71	1	Call
+n	72	1	Name
+a	73	1	hypotenuse_squared
+a	73	2	Local	0	1
+a	73	3	20	13
+n	72	2	Single
+n	74	1	Number
+a	75	1	4008000000000000
+a	75	2	Integer
+n	72	2	Single
+n	76	1	Number
+a	77	1	4010000000000000
+a	77	2	Integer
+a	72	3	20	31
+a	68	3	20	12
+n	1	statements	Expression
+n	78	1	Call
+n	79	1	Member
+n	80	1	Name
+a	81	1	console
+a	81	2	Global	0
+a	81	3	21	1
+a	80	2	log
+a	80	3	21	8
+n	79	2	Single
+n	82	1	Call
+n	83	1	Name
+a	84	1	is_even
+a	84	2	Local	0	2
+a	84	3	21	13
+n	83	2	Single
+n	85	1	Number
+a	86	1	4024000000000000
+a	86	2	Integer
+a	83	3	21	20
+n	79	2	Single
+n	87	1	Call
+n	88	1	Name
+a	89	1	is_odd
+a	89	2	Local	0	3
+a	89	3	21	26
+n	88	2	Single
+n	90	1	Number
+a	91	1	401c000000000000
+a	91	2	Integer
+a	88	3	21	32
+n	79	2	Single
+n	92	1	Call
+n	93	1	Name
+a	94	1	is_even
+a	94	2	Local	0	2
+a	94	3	21	37
+n	93	2	Single
+n	95	1	Number
+a	96	1	401c000000000000
+a	96	2	Integer
+a	93	3	21	44
+a	79	3	21	12
+n	1	statements	Expression
+n	97	1	Call
+n	98	1	Member
+n	99	1	Name
+a	100	1	console
+a	100	2	Global	0
+a	100	3	22	1
+a	99	2	log
+a	99	3	22	8
+n	98	2	Single
+n	101	1	Call
+n	102	1	Name
+a	103	1	mean
+a	103	2	Local	0	4
+a	103	3	22	13
+n	102	2	Single
+n	104	1	Number
+a	105	1	3ff0000000000000
+a	105	2	Integer
+n	102	2	Single
+n	106	1	Number
+a	107	1	4000000000000000
+a	107	2	Integer
+n	102	2	Single
+n	108	1	Number
+a	109	1	4010000000000000
+a	109	2	Integer
+a	102	3	22	17
+a	98	3	22	12
+n	1	statements	Expression
+n	110	1	Call
+n	111	1	Member
+n	112	1	Name
+a	113	1	console
+a	113	2	Global	0
+a	113	3	23	1
+a	112	2	log
+a	112	3	23	8
+n	111	2	Single
+n	114	1	Call
+n	115	1	Name
+a	116	1	triple
+a	116	2	Local	0	5
+a	116	3	23	13
+n	115	2	Single
+n	117	1	Number
+a	118	1	402c000000000000
+a	118	2	Integer
+a	115	3	23	19
+a	111	3	23	12
+n	1	statements	FunctionDeclaration
+n	119	1	FunctionDefinition
+a	120	name	triple
+a	120	parameters	x
+n	120	binding	Plain
+a	120	names	x
+n	120	statements	Return
+n	122	1	Binary
+a	123	1	Multiply
+n	123	2	Number
+a	124	1	4008000000000000
+a	124	2	Integer
+n	123	3	Name
+a	125	1	x
+a	125	2	Local	0	0
+a	125	3	25	14
+a	123	4	25	12
+a	120	capture	CapturesNothing
+a	120	form	Ordinary
+a	120	at	24	1
+a	119	2	Local	0	5
+n	1	scoping	Scoped
+a	126	1	square
+a	126	1	hypotenuse_squared
+a	126	1	is_even
+a	126	1	is_odd
+a	126	1	mean
+a	126	1	triple
+a	1	capture	Captures

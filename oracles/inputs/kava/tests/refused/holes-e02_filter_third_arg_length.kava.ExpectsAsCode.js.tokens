@@ -1,0 +1,63 @@
+kava-tokens 1
+token	Name	function	2	1	NewLine	2	1
+token	Name	g	2	10	SameLine	2	10
+token	Punct	(	2	11	SameLine	2	11
+token	Punct	)	2	12	SameLine	2	12
+token	Punct	{	2	19	SameLine	2	19
+token	Name	const	3	3	NewLine	3	3
+token	Name	xs	3	9	SameLine	3	9
+token	Punct	=	3	19	SameLine	3	19
+token	Punct	[	3	21	SameLine	3	21
+token	Number	3ff0000000000000	Integer	3	22	SameLine	3	22
+token	Punct	,	3	23	SameLine	3	23
+token	Number	4000000000000000	Integer	3	25	SameLine	3	25
+token	Punct	]	3	26	SameLine	3	26
+token	Punct	;	3	27	SameLine	3	27
+token	Name	const	4	3	NewLine	4	3
+token	Name	ys	4	9	SameLine	4	9
+token	Punct	=	4	19	SameLine	4	19
+token	Name	xs	4	21	SameLine	4	21
+token	Punct	.	4	23	SameLine	4	23
+token	Name	filter	4	24	SameLine	4	24
+token	Punct	(	4	30	SameLine	4	30
+token	Punct	(	4	31	SameLine	4	31
+token	Name	v	4	32	SameLine	4	32
+token	Punct	,	4	33	SameLine	4	33
+token	Name	i	4	35	SameLine	4	35
+token	Punct	,	4	36	SameLine	4	36
+token	Name	arr	4	38	SameLine	4	38
+token	Punct	)	4	41	SameLine	4	41
+token	Punct	=>	4	43	SameLine	4	43
+token	Punct	{	4	46	SameLine	4	46
+token	Name	arr	5	5	NewLine	5	5
+token	Punct	.	5	8	SameLine	5	8
+token	Name	length	5	9	SameLine	5	9
+token	Punct	=	5	16	SameLine	5	16
+token	Number	4022000000000000	Integer	5	18	SameLine	5	18
+token	Punct	;	5	19	SameLine	5	19
+token	Name	return	6	5	NewLine	6	5
+token	Name	true	6	12	SameLine	6	12
+token	Punct	;	6	16	SameLine	6	16
+token	Punct	}	7	3	NewLine	7	3
+token	Punct	)	7	4	SameLine	7	4
+token	Punct	;	7	5	SameLine	7	5
+token	Name	return	8	3	NewLine	8	3
+token	Name	xs	8	10	SameLine	8	10
+token	Punct	.	8	12	SameLine	8	12
+token	Name	length	8	13	SameLine	8	13
+token	Punct	+	8	20	SameLine	8	20
+token	Name	ys	8	22	SameLine	8	22
+token	Punct	.	8	24	SameLine	8	24
+token	Name	length	8	25	SameLine	8	25
+token	Punct	;	8	31	SameLine	8	31
+token	Punct	}	9	1	NewLine	9	1
+token	Name	console	10	1	NewLine	10	1
+token	Punct	.	10	8	SameLine	10	8
+token	Name	log	10	9	SameLine	10	9
+token	Punct	(	10	12	SameLine	10	12
+token	Name	g	10	13	SameLine	10	13
+token	Punct	(	10	14	SameLine	10	14
+token	Punct	)	10	15	SameLine	10	15
+token	Punct	)	10	16	SameLine	10	16
+token	Punct	;	10	17	SameLine	10	17
+token	End	11	1	NewLine	11	1

@@ -1,0 +1,20 @@
+// refused: cost: the loop at line 10 runs n times and `sum` at line 10 costs linear(xs.length) each time, so the loop can be quadratic, not the declared linear(rows.length): claim `cost quadratic(rows.length)`, or take the call of `sum` out of the loop (line 10, column 32)
+function sum(xs       )                             {
+  let s      = 0;
+  for (const x of xs) s += x;
+  return s;
+}
+
+function total(rows       )                               {
+  let t      = 0;
+  for (const row of rows) t += sum(rows);
+  return t;
+}
+
+             
+                                                  
+ 
+
+               
+                                                  
+ 

@@ -1,0 +1,10 @@
+// refused: cost: the loop at line 4 runs n times, so `last` can be linear, not the declared constant: claim `cost linear(xs.length)`, or bound the loop by a literal, `for (let i = 0; i < 3; i++)` (line 4, column 3)
+function last(xs       )                    {
+  let found      = 0;
+  for (const x of xs) found = x;
+  return found;
+}
+
+              
+                                                  
+ 

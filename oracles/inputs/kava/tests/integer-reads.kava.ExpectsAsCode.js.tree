@@ -1,0 +1,1028 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	FunctionDeclaration
+n	2	1	FunctionDefinition
+a	3	name	kept
+a	3	parameters	x
+n	3	binding	Plain
+a	3	names	x
+n	3	statements	Return
+n	5	1	Name
+a	6	1	x
+a	6	2	Local	0	0
+a	6	3	8	10
+a	3	capture	CapturesNothing
+a	3	form	Ordinary
+a	3	at	7	1
+a	2	2	Local	0	0
+n	1	statements	FunctionDeclaration
+n	7	1	FunctionDefinition
+a	8	name	kept32
+a	8	parameters	x
+n	8	binding	Plain
+a	8	names	x
+n	8	statements	Return
+n	10	1	Name
+a	11	1	x
+a	11	2	Local	0	0
+a	11	3	11	10
+a	8	capture	CapturesNothing
+a	8	form	Ordinary
+a	8	at	10	1
+a	7	2	Local	0	1
+n	1	statements	Declare
+a	12	1	Const
+n	12	2	Declarator
+n	13	pattern	Leaf
+n	14	1	ToName
+a	15	1	top
+a	15	2	Local	0	2
+a	15	3	13	7
+n	13	init	Initialized
+n	16	1	Number
+a	17	1	433fffffffffffff
+a	17	2	Integer
+a	13	at	13	7
+n	1	statements	Expression
+n	18	1	Call
+n	19	1	Member
+n	20	1	Name
+a	21	1	console
+a	21	2	Global	0
+a	21	3	16	1
+a	20	2	log
+a	20	3	16	8
+n	19	2	Single
+n	22	1	Binary
+a	23	1	Subtract
+n	23	2	Call
+n	24	1	Name
+a	25	1	kept
+a	25	2	Local	0	0
+a	25	3	16	13
+n	24	2	Single
+n	26	1	Name
+a	27	1	top
+a	27	2	Local	0	2
+a	27	3	16	18
+a	24	3	16	17
+n	23	3	Call
+n	28	1	Name
+a	29	1	kept
+a	29	2	Local	0	0
+a	29	3	16	25
+n	28	2	Single
+n	30	1	Number
+a	31	1	3ff0000000000000
+a	31	2	Integer
+a	28	3	16	29
+a	23	4	16	23
+n	19	2	Single
+n	32	1	Binary
+a	33	1	Add
+n	33	2	Call
+n	34	1	Name
+a	35	1	kept
+a	35	2	Local	0	0
+a	35	3	16	34
+n	34	2	Single
+n	36	1	Unary
+a	37	1	Negate
+n	37	2	Name
+a	38	1	top
+a	38	2	Local	0	2
+a	38	3	16	40
+a	37	3	16	39
+a	34	3	16	38
+n	33	3	Call
+n	39	1	Name
+a	40	1	kept
+a	40	2	Local	0	0
+a	40	3	16	47
+n	39	2	Single
+n	41	1	Number
+a	42	1	3ff0000000000000
+a	42	2	Integer
+a	39	3	16	51
+a	33	4	16	45
+n	19	2	Single
+n	43	1	Binary
+a	44	1	Multiply
+n	44	2	Call
+n	45	1	Name
+a	46	1	kept
+a	46	2	Local	0	0
+a	46	3	16	56
+n	45	2	Single
+n	47	1	Number
+a	48	1	4196a09e64000000
+a	48	2	Integer
+a	45	3	16	60
+n	44	3	Call
+n	49	1	Name
+a	50	1	kept
+a	50	2	Local	0	0
+a	50	3	16	73
+n	49	2	Single
+n	51	1	Number
+a	52	1	4196a09e64000000
+a	52	2	Integer
+a	49	3	16	77
+a	44	4	16	71
+a	19	3	16	12
+n	1	statements	Expression
+n	53	1	Call
+n	54	1	Member
+n	55	1	Name
+a	56	1	console
+a	56	2	Global	0
+a	56	3	17	1
+a	55	2	log
+a	55	3	17	8
+n	54	2	Single
+n	57	1	Binary
+a	58	1	Multiply
+n	58	2	Call
+n	59	1	Name
+a	60	1	kept32
+a	60	2	Local	0	1
+a	60	3	17	13
+n	59	2	Single
+n	61	1	Number
+a	62	1	40e6a08000000000
+a	62	2	Integer
+a	59	3	17	19
+n	58	3	Call
+n	63	1	Name
+a	64	1	kept32
+a	64	2	Local	0	1
+a	64	3	17	29
+n	63	2	Single
+n	65	1	Number
+a	66	1	40e6a08000000000
+a	66	2	Integer
+a	63	3	17	35
+a	58	4	17	27
+n	54	2	Single
+n	67	1	Binary
+a	68	1	Remainder
+n	68	2	Call
+n	69	1	Name
+a	70	1	kept32
+a	70	2	Local	0	1
+a	70	3	17	44
+n	69	2	Single
+n	71	1	Unary
+a	72	1	Negate
+n	72	2	Number
+a	73	1	41e0000000000000
+a	73	2	Integer
+a	72	3	17	51
+a	69	3	17	50
+n	68	3	Call
+n	74	1	Name
+a	75	1	kept32
+a	75	2	Local	0	1
+a	75	3	17	66
+n	74	2	Single
+n	76	1	Unary
+a	77	1	Negate
+n	77	2	Number
+a	78	1	3ff0000000000000
+a	78	2	Integer
+a	77	3	17	73
+a	74	3	17	72
+a	68	4	17	64
+n	54	2	Single
+n	79	1	Call
+n	80	1	Name
+a	81	1	divTrunc
+a	81	2	Undeclared
+a	81	3	17	78
+n	80	2	Single
+n	82	1	Call
+n	83	1	Name
+a	84	1	kept
+a	84	2	Local	0	0
+a	84	3	17	87
+n	83	2	Single
+n	85	1	Unary
+a	86	1	Negate
+n	86	2	Number
+a	87	1	401c000000000000
+a	87	2	Integer
+a	86	3	17	92
+a	83	3	17	91
+n	80	2	Single
+n	88	1	Call
+n	89	1	Name
+a	90	1	kept
+a	90	2	Local	0	0
+a	90	3	17	97
+n	89	2	Single
+n	91	1	Number
+a	92	1	4000000000000000
+a	92	2	Integer
+a	89	3	17	101
+a	80	3	17	86
+a	54	3	17	12
+n	1	statements	Declare
+a	93	1	Const
+n	93	2	Declarator
+n	94	pattern	Leaf
+n	95	1	ToName
+a	96	1	wide
+a	96	2	Local	0	3
+a	96	3	20	7
+n	94	init	Initialized
+n	97	1	ArrayLit
+n	98	1	Single
+n	99	1	Name
+a	100	1	top
+a	100	2	Local	0	2
+a	100	3	20	22
+n	98	1	Single
+n	101	1	Unary
+a	102	1	Negate
+n	102	2	Name
+a	103	1	top
+a	103	2	Local	0	2
+a	103	3	20	28
+a	102	3	20	27
+n	98	1	Single
+n	104	1	Number
+a	105	1	0000000000000000
+a	105	2	Integer
+n	98	1	Single
+n	106	1	Number
+a	107	1	3ff0000000000000
+a	107	2	Integer
+n	98	1	Single
+n	108	1	Unary
+a	109	1	Negate
+n	109	2	Number
+a	110	1	3ff0000000000000
+a	110	2	Integer
+a	109	3	20	39
+a	98	2	20	21
+a	94	at	20	7
+n	1	statements	Expression
+n	111	1	Call
+n	112	1	Member
+n	113	1	Name
+a	114	1	console
+a	114	2	Global	0
+a	114	3	21	1
+a	113	2	log
+a	113	3	21	8
+n	112	2	Single
+n	115	1	Binary
+a	116	1	Subtract
+n	116	2	Index
+n	117	1	Name
+a	118	1	wide
+a	118	2	Local	0	3
+a	118	3	21	13
+n	117	2	Number
+a	119	1	0000000000000000
+a	119	2	Integer
+a	117	3	21	17
+n	116	3	Index
+n	120	1	Name
+a	121	1	wide
+a	121	2	Local	0	3
+a	121	3	21	23
+n	120	2	Number
+a	122	1	4008000000000000
+a	122	2	Integer
+a	120	3	21	27
+a	116	4	21	21
+n	112	2	Single
+n	123	1	Binary
+a	124	1	Add
+n	124	2	Index
+n	125	1	Name
+a	126	1	wide
+a	126	2	Local	0	3
+a	126	3	21	32
+n	125	2	Number
+a	127	1	3ff0000000000000
+a	127	2	Integer
+a	125	3	21	36
+n	124	3	Index
+n	128	1	Name
+a	129	1	wide
+a	129	2	Local	0	3
+a	129	3	21	42
+n	128	2	Number
+a	130	1	4008000000000000
+a	130	2	Integer
+a	128	3	21	46
+a	124	4	21	40
+n	112	2	Single
+n	131	1	Binary
+a	132	1	Multiply
+n	132	2	Index
+n	133	1	Name
+a	134	1	wide
+a	134	2	Local	0	3
+a	134	3	21	51
+n	133	2	Number
+a	135	1	4000000000000000
+a	135	2	Integer
+a	133	3	21	55
+n	132	3	Index
+n	136	1	Name
+a	137	1	wide
+a	137	2	Local	0	3
+a	137	3	21	61
+n	136	2	Number
+a	138	1	4010000000000000
+a	138	2	Integer
+a	136	3	21	65
+a	132	4	21	59
+n	112	2	Single
+n	139	1	Binary
+a	140	1	Remainder
+n	140	2	Index
+n	141	1	Name
+a	142	1	wide
+a	142	2	Local	0	3
+a	142	3	21	70
+n	141	2	Number
+a	143	1	0000000000000000
+a	143	2	Integer
+a	141	3	21	74
+n	140	3	Index
+n	144	1	Name
+a	145	1	wide
+a	145	2	Local	0	3
+a	145	3	21	80
+n	144	2	Number
+a	146	1	4010000000000000
+a	146	2	Integer
+a	144	3	21	84
+a	140	4	21	78
+n	112	2	Single
+n	147	1	Call
+n	148	1	Name
+a	149	1	divFloor
+a	149	2	Undeclared
+a	149	3	21	89
+n	148	2	Single
+n	150	1	Index
+n	151	1	Name
+a	152	1	wide
+a	152	2	Local	0	3
+a	152	3	21	98
+n	151	2	Number
+a	153	1	3ff0000000000000
+a	153	2	Integer
+a	151	3	21	102
+n	148	2	Single
+n	154	1	Number
+a	155	1	4000000000000000
+a	155	2	Integer
+a	148	3	21	97
+a	112	3	21	12
+n	1	statements	Declare
+a	156	1	Const
+n	156	2	Declarator
+n	157	pattern	Leaf
+n	158	1	ToName
+a	159	1	narrow
+a	159	2	Local	0	4
+a	159	3	22	7
+n	157	init	Initialized
+n	160	1	ArrayLit
+n	161	1	Single
+n	162	1	Number
+a	163	1	41dfffffffc00000
+a	163	2	Integer
+n	161	1	Single
+n	164	1	Unary
+a	165	1	Negate
+n	165	2	Number
+a	166	1	41e0000000000000
+a	166	2	Integer
+a	165	3	22	36
+n	161	1	Single
+n	167	1	Number
+a	168	1	40e6a08000000000
+a	168	2	Integer
+a	161	2	22	23
+a	157	at	22	7
+n	1	statements	Expression
+n	169	1	Call
+n	170	1	Member
+n	171	1	Name
+a	172	1	console
+a	172	2	Global	0
+a	172	3	23	1
+a	171	2	log
+a	171	3	23	8
+n	170	2	Single
+n	173	1	Binary
+a	174	1	Subtract
+n	174	2	Index
+n	175	1	Name
+a	176	1	narrow
+a	176	2	Local	0	4
+a	176	3	23	13
+n	175	2	Number
+a	177	1	0000000000000000
+a	177	2	Integer
+a	175	3	23	19
+n	174	3	Index
+n	178	1	Name
+a	179	1	narrow
+a	179	2	Local	0	4
+a	179	3	23	25
+n	178	2	Number
+a	180	1	0000000000000000
+a	180	2	Integer
+a	178	3	23	31
+a	174	4	23	23
+n	170	2	Single
+n	181	1	Binary
+a	182	1	Multiply
+n	182	2	Index
+n	183	1	Name
+a	184	1	narrow
+a	184	2	Local	0	4
+a	184	3	23	36
+n	183	2	Number
+a	185	1	4000000000000000
+a	185	2	Integer
+a	183	3	23	42
+n	182	3	Index
+n	186	1	Name
+a	187	1	narrow
+a	187	2	Local	0	4
+a	187	3	23	48
+n	186	2	Number
+a	188	1	4000000000000000
+a	188	2	Integer
+a	186	3	23	54
+a	182	4	23	46
+n	170	2	Single
+n	189	1	Call
+n	190	1	Name
+a	191	1	divTrunc
+a	191	2	Undeclared
+a	191	3	23	59
+n	190	2	Single
+n	192	1	Index
+n	193	1	Name
+a	194	1	narrow
+a	194	2	Local	0	4
+a	194	3	23	68
+n	193	2	Number
+a	195	1	3ff0000000000000
+a	195	2	Integer
+a	193	3	23	74
+n	190	2	Single
+n	196	1	Number
+a	197	1	3ff0000000000000
+a	197	2	Integer
+a	190	3	23	67
+n	170	2	Single
+n	198	1	Binary
+a	199	1	Remainder
+n	199	2	Index
+n	200	1	Name
+a	201	1	narrow
+a	201	2	Local	0	4
+a	201	3	23	83
+n	200	2	Number
+a	202	1	3ff0000000000000
+a	202	2	Integer
+a	200	3	23	89
+n	199	3	Number
+a	203	1	401c000000000000
+a	203	2	Integer
+a	199	4	23	93
+a	170	3	23	12
+n	1	statements	Declare
+a	204	1	Let
+n	204	2	Declarator
+n	205	pattern	Leaf
+n	206	1	ToName
+a	207	1	total
+a	207	2	Local	0	5
+a	207	3	26	5
+n	205	init	Initialized
+n	208	1	Number
+a	209	1	0000000000000000
+a	209	2	Integer
+a	205	at	26	5
+n	1	statements	ForOf
+n	210	1	ForOfLoop
+a	211	binding	Const
+n	211	pattern	Leaf
+n	212	1	ToName
+a	213	1	item
+a	213	2	Local	0	0
+a	213	3	27	12
+a	211	names	item
+n	211	iterable	Name
+a	214	1	wide
+a	214	2	Local	0	3
+a	214	3	27	20
+n	211	body	BlockStatement
+n	215	1	Block
+n	216	statements	Expression
+n	217	1	Assign
+n	218	1	ToName
+a	219	1	total
+a	219	2	Local	1	5
+a	219	3	28	3
+a	218	2	Set
+n	218	3	Binary
+a	220	1	Add
+n	220	2	Name
+a	221	1	total
+a	221	2	Local	1	5
+a	221	3	28	11
+n	220	3	Binary
+a	222	1	Remainder
+n	222	2	Name
+a	223	1	item
+a	223	2	Local	0	0
+a	223	3	28	19
+n	222	3	Number
+a	224	1	4008000000000000
+a	224	2	Integer
+a	222	4	28	24
+a	220	4	28	17
+a	218	4	28	3
+n	216	scoping	Unscoped
+a	216	capture	CapturesNothing
+a	211	capture	CapturesNothing
+a	211	at	27	12
+n	1	statements	Declare
+a	226	1	Let
+n	226	2	Declarator
+n	227	pattern	Leaf
+n	228	1	ToName
+a	229	1	small
+a	229	2	Local	0	6
+a	229	3	30	5
+n	227	init	Initialized
+n	230	1	Number
+a	231	1	0000000000000000
+a	231	2	Integer
+a	227	at	30	5
+n	1	statements	ForOf
+n	232	1	ForOfLoop
+a	233	binding	Const
+n	233	pattern	Leaf
+n	234	1	ToName
+a	235	1	item
+a	235	2	Local	0	0
+a	235	3	31	12
+a	233	names	item
+n	233	iterable	Name
+a	236	1	narrow
+a	236	2	Local	0	4
+a	236	3	31	20
+n	233	body	BlockStatement
+n	237	1	Block
+n	238	statements	Expression
+n	239	1	Assign
+n	240	1	ToName
+a	241	1	small
+a	241	2	Local	1	6
+a	241	3	32	3
+a	240	2	Set
+n	240	3	Binary
+a	242	1	Add
+n	242	2	Name
+a	243	1	small
+a	243	2	Local	1	6
+a	243	3	32	11
+n	242	3	Call
+n	244	1	Name
+a	245	1	divFloor
+a	245	2	Undeclared
+a	245	3	32	19
+n	244	2	Single
+n	246	1	Name
+a	247	1	item
+a	247	2	Local	0	0
+a	247	3	32	28
+n	244	2	Single
+n	248	1	Number
+a	249	1	40f0000000000000
+a	249	2	Integer
+a	244	3	32	27
+a	242	4	32	17
+a	240	4	32	3
+n	238	scoping	Unscoped
+a	238	capture	CapturesNothing
+a	233	capture	CapturesNothing
+a	233	at	31	12
+n	1	statements	Expression
+n	251	1	Call
+n	252	1	Member
+n	253	1	Name
+a	254	1	console
+a	254	2	Global	0
+a	254	3	34	1
+a	253	2	log
+a	253	3	34	8
+n	252	2	Single
+n	255	1	Name
+a	256	1	total
+a	256	2	Local	0	5
+a	256	3	34	13
+n	252	2	Single
+n	257	1	Name
+a	258	1	small
+a	258	2	Local	0	6
+a	258	3	34	20
+a	252	3	34	12
+n	1	statements	FunctionDeclaration
+n	259	1	FunctionDefinition
+a	260	name	counted
+n	260	binding	Plain
+a	260	names	count
+a	260	names	bump
+n	260	statements	Declare
+a	262	1	Let
+n	262	2	Declarator
+n	263	pattern	Leaf
+n	264	1	ToName
+a	265	1	count
+a	265	2	Local	0	0
+a	265	3	38	7
+n	263	init	Initialized
+n	266	1	Call
+n	267	1	Name
+a	268	1	kept
+a	268	2	Local	1	0
+a	268	3	38	20
+n	267	2	Single
+n	269	1	Binary
+a	270	1	Subtract
+n	270	2	Name
+a	271	1	top
+a	271	2	Local	1	2
+a	271	3	38	25
+n	270	3	Number
+a	272	1	4000000000000000
+a	272	2	Integer
+a	270	4	38	29
+a	267	3	38	24
+a	263	at	38	7
+n	260	statements	Declare
+a	273	1	Const
+n	273	2	Declarator
+n	274	pattern	Leaf
+n	275	1	ToName
+a	276	1	bump
+a	276	2	Local	0	1
+a	276	3	39	9
+n	274	init	Initialized
+n	277	1	Function
+n	278	1	FunctionDefinition
+a	279	name	bump
+n	279	binding	Plain
+n	279	statements	Expression
+n	281	1	Assign
+n	282	1	ToName
+a	283	1	count
+a	283	2	Local	1	0
+a	283	3	40	5
+a	282	2	Set
+n	282	3	Binary
+a	284	1	Add
+n	284	2	Name
+a	285	1	count
+a	285	2	Local	1	0
+a	285	3	40	13
+n	284	3	Number
+a	286	1	3ff0000000000000
+a	286	2	Integer
+a	284	4	40	19
+a	282	4	40	5
+a	279	capture	CapturesNothing
+a	279	form	Ordinary
+a	279	at	39	16
+a	274	at	39	9
+n	260	statements	Expression
+n	287	1	Call
+n	288	1	Name
+a	289	1	bump
+a	289	2	Local	0	1
+a	289	3	42	3
+a	288	3	42	7
+n	260	statements	Return
+n	290	1	Binary
+a	291	1	Add
+n	291	2	Binary
+a	292	1	Multiply
+n	292	2	Name
+a	293	1	count
+a	293	2	Local	0	0
+a	293	3	43	10
+n	292	3	Number
+a	294	1	3ff0000000000000
+a	294	2	Integer
+a	292	4	43	16
+n	291	3	Number
+a	295	1	0000000000000000
+a	295	2	Integer
+a	291	4	43	20
+a	260	capture	Captures
+a	260	form	Ordinary
+a	260	at	37	1
+a	259	2	Local	0	7
+n	1	statements	Expression
+n	296	1	Call
+n	297	1	Member
+n	298	1	Name
+a	299	1	console
+a	299	2	Global	0
+a	299	3	45	1
+a	298	2	log
+a	298	3	45	8
+n	297	2	Single
+n	300	1	Call
+n	301	1	Name
+a	302	1	counted
+a	302	2	Local	0	7
+a	302	3	45	13
+a	301	3	45	20
+a	297	3	45	12
+n	1	statements	Declare
+a	303	1	Const
+n	303	2	Declarator
+n	304	pattern	Leaf
+n	305	1	ToName
+a	306	1	sizes
+a	306	2	Local	0	8
+a	306	3	48	7
+n	304	init	Initialized
+n	307	1	New
+n	308	1	Name
+a	309	1	Map
+a	309	2	Global	17
+a	309	3	48	37
+a	308	3	48	33
+a	304	at	48	7
+n	1	statements	Expression
+n	310	1	Call
+n	311	1	Member
+n	312	1	Name
+a	313	1	sizes
+a	313	2	Local	0	8
+a	313	3	49	1
+a	312	2	set
+a	312	3	49	6
+n	311	2	Single
+n	314	1	Text
+a	315	1	big
+n	311	2	Single
+n	316	1	Name
+a	317	1	top
+a	317	2	Local	0	2
+a	317	3	49	18
+a	311	3	49	10
+n	1	statements	Expression
+n	318	1	Call
+n	319	1	Member
+n	320	1	Name
+a	321	1	sizes
+a	321	2	Local	0	8
+a	321	3	50	1
+a	320	2	set
+a	320	3	50	6
+n	319	2	Single
+n	322	1	Text
+a	323	1	small
+n	319	2	Single
+n	324	1	Unary
+a	325	1	Negate
+n	325	2	Number
+a	326	1	4008000000000000
+a	326	2	Integer
+a	325	3	50	20
+a	319	3	50	10
+n	1	statements	Expression
+n	327	1	Call
+n	328	1	Member
+n	329	1	Name
+a	330	1	console
+a	330	2	Global	0
+a	330	3	51	1
+a	329	2	log
+a	329	3	51	8
+n	328	2	Single
+n	331	1	Binary
+a	332	1	Subtract
+n	332	2	Call
+n	333	1	Member
+n	334	1	Name
+a	335	1	sizes
+a	335	2	Local	0	8
+a	335	3	51	13
+a	334	2	get
+a	334	3	51	18
+n	333	2	Single
+n	336	1	Text
+a	337	1	big
+a	333	3	51	22
+n	332	3	Number
+a	338	1	3ff0000000000000
+a	338	2	Integer
+a	332	4	51	30
+n	328	2	Single
+n	339	1	Binary
+a	340	1	Remainder
+n	340	2	Call
+n	341	1	Member
+n	342	1	Name
+a	343	1	sizes
+a	343	2	Local	0	8
+a	343	3	51	35
+a	342	2	get
+a	342	3	51	40
+n	341	2	Single
+n	344	1	Text
+a	345	1	small
+a	341	3	51	44
+n	340	3	Number
+a	346	1	4000000000000000
+a	346	2	Integer
+a	340	4	51	54
+n	328	2	Single
+n	347	1	Call
+n	348	1	Name
+a	349	1	divFloor
+a	349	2	Undeclared
+a	349	3	51	59
+n	348	2	Single
+n	350	1	Call
+n	351	1	Member
+n	352	1	Name
+a	353	1	sizes
+a	353	2	Local	0	8
+a	353	3	51	68
+a	352	2	get
+a	352	3	51	73
+n	351	2	Single
+n	354	1	Text
+a	355	1	small
+a	351	3	51	77
+n	348	2	Single
+n	356	1	Number
+a	357	1	4000000000000000
+a	357	2	Integer
+a	348	3	51	67
+a	328	3	51	12
+n	1	statements	Declare
+a	358	1	Const
+n	358	2	Declarator
+n	359	pattern	Leaf
+n	360	1	ToName
+a	361	1	copied
+a	361	2	Local	0	9
+a	361	3	54	7
+n	359	init	Initialized
+n	362	1	ArrayLit
+n	363	1	Single
+n	364	1	Index
+n	365	1	Name
+a	366	1	wide
+a	366	2	Local	0	3
+a	366	3	54	24
+n	365	2	Number
+a	367	1	0000000000000000
+a	367	2	Integer
+a	365	3	54	28
+n	363	1	Single
+n	368	1	Index
+n	369	1	Name
+a	370	1	wide
+a	370	2	Local	0	3
+a	370	3	54	33
+n	369	2	Number
+a	371	1	3ff0000000000000
+a	371	2	Integer
+a	369	3	54	37
+n	363	1	Single
+n	372	1	Binary
+a	373	1	Multiply
+n	373	2	Call
+n	374	1	Name
+a	375	1	kept
+a	375	2	Local	0	0
+a	375	3	54	42
+n	374	2	Single
+n	376	1	Number
+a	377	1	0000000000000000
+a	377	2	Integer
+a	374	3	54	46
+n	373	3	Call
+n	378	1	Name
+a	379	1	kept
+a	379	2	Local	0	0
+a	379	3	54	52
+n	378	2	Single
+n	380	1	Unary
+a	381	1	Negate
+n	381	2	Number
+a	382	1	3ff0000000000000
+a	382	2	Integer
+a	381	3	54	57
+a	378	3	54	56
+a	373	4	54	50
+a	363	2	54	23
+a	359	at	54	7
+n	1	statements	Declare
+a	383	1	Const
+n	383	2	Declarator
+n	384	pattern	Leaf
+n	385	1	ToName
+a	386	1	loose
+a	386	2	Local	0	10
+a	386	3	55	7
+n	384	init	Initialized
+n	387	1	ArrayLit
+n	388	1	Single
+n	389	1	Index
+n	390	1	Name
+a	391	1	wide
+a	391	2	Local	0	3
+a	391	3	55	16
+n	390	2	Number
+a	392	1	0000000000000000
+a	392	2	Integer
+a	390	3	55	20
+n	388	1	Single
+n	393	1	Index
+n	394	1	Name
+a	395	1	narrow
+a	395	2	Local	0	4
+a	395	3	55	25
+n	394	2	Number
+a	396	1	3ff0000000000000
+a	396	2	Integer
+a	394	3	55	31
+n	388	1	Single
+n	397	1	Call
+n	398	1	Name
+a	399	1	kept
+a	399	2	Local	0	0
+a	399	3	55	36
+n	398	2	Single
+n	400	1	Number
+a	401	1	0000000000000000
+a	401	2	Integer
+a	398	3	55	40
+a	388	2	55	15
+a	384	at	55	7
+n	1	statements	Expression
+n	402	1	Call
+n	403	1	Member
+n	404	1	Name
+a	405	1	console
+a	405	2	Global	0
+a	405	3	56	1
+a	404	2	log
+a	404	3	56	8
+n	403	2	Single
+n	406	1	Name
+a	407	1	copied
+a	407	2	Local	0	9
+a	407	3	56	13
+n	403	2	Single
+n	408	1	Name
+a	409	1	loose
+a	409	2	Local	0	10
+a	409	3	56	21
+n	403	2	Single
+n	410	1	Index
+n	411	1	Name
+a	412	1	copied
+a	412	2	Local	0	9
+a	412	3	56	28
+n	411	2	Number
+a	413	1	4000000000000000
+a	413	2	Integer
+a	411	3	56	34
+a	403	3	56	12
+n	1	scoping	Scoped
+a	414	1	kept
+a	414	1	kept32
+a	414	1	top
+a	414	1	wide
+a	414	1	narrow
+a	414	1	total
+a	414	1	small
+a	414	1	counted
+a	414	1	sizes
+a	414	1	copied
+a	414	1	loose
+a	1	capture	Captures

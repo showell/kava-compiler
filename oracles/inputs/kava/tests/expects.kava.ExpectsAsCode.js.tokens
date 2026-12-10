@@ -1,0 +1,111 @@
+kava-tokens 1
+token	Name	function	4	1	NewLine	4	1
+token	Name	square	4	10	SameLine	4	10
+token	Punct	(	4	16	SameLine	4	16
+token	Name	n	4	17	SameLine	4	17
+token	Punct	)	4	23	SameLine	4	23
+token	Punct	{	4	30	SameLine	4	30
+token	Name	return	5	3	NewLine	5	3
+token	Name	n	5	10	SameLine	5	10
+token	Punct	*	5	12	SameLine	5	12
+token	Name	n	5	14	SameLine	5	14
+token	Punct	;	5	15	SameLine	5	15
+token	Punct	}	6	1	NewLine	6	1
+token	Name	function	8	1	NewLine	8	1
+token	Name	label	8	10	SameLine	8	10
+token	Punct	(	8	15	SameLine	8	15
+token	Name	n	8	16	SameLine	8	16
+token	Punct	)	8	22	SameLine	8	22
+token	Punct	{	8	32	SameLine	8	32
+token	Name	return	9	3	NewLine	9	3
+token	Name	n	9	10	SameLine	9	10
+token	Punct	%	9	12	SameLine	9	12
+token	Number	4000000000000000	Integer	9	14	SameLine	9	14
+token	Punct	===	9	16	SameLine	9	16
+token	Number	0000000000000000	Integer	9	20	SameLine	9	20
+token	Punct	?	9	22	SameLine	9	22
+token	Text	even	9	24	SameLine	9	24
+token	Punct	:	9	31	SameLine	9	31
+token	Text	odd	9	33	SameLine	9	33
+token	Punct	;	9	38	SameLine	9	38
+token	Punct	}	10	1	NewLine	10	1
+token	Name	square	12	8	NewLine	12	8
+token	Punct	(	12	14	SameLine	12	14
+token	Number	4008000000000000	Integer	12	15	SameLine	12	15
+token	Punct	)	12	16	SameLine	12	16
+token	Punct	===	12	18	SameLine	12	18
+token	Number	4022000000000000	Integer	12	22	SameLine	12	22
+token	Punct	;	12	23	SameLine	12	23
+token	Name	label	13	8	NewLine	13	8
+token	Punct	(	13	13	SameLine	13	13
+token	Number	4008000000000000	Integer	13	14	SameLine	13	14
+token	Punct	)	13	15	SameLine	13	15
+token	Punct	===	13	17	SameLine	13	17
+token	Text	odd	13	21	SameLine	13	21
+token	Punct	;	13	26	SameLine	13	26
+token	Name	square	14	8	NewLine	14	8
+token	Punct	(	14	14	SameLine	14	14
+token	Number	4000000000000000	Integer	14	15	SameLine	14	15
+token	Punct	)	14	16	SameLine	14	16
+token	Punct	+	14	18	SameLine	14	18
+token	Name	square	14	20	SameLine	14	20
+token	Punct	(	14	26	SameLine	14	26
+token	Number	3ff0000000000000	Integer	14	27	SameLine	14	27
+token	Punct	)	14	28	SameLine	14	28
+token	Punct	===	14	30	SameLine	14	30
+token	Number	4014000000000000	Integer	14	34	SameLine	14	34
+token	Punct	&&	14	36	SameLine	14	36
+token	Punct	!	14	39	SameLine	14	39
+token	Punct	(	14	40	SameLine	14	40
+token	Name	label	14	41	SameLine	14	41
+token	Punct	(	14	46	SameLine	14	46
+token	Number	4010000000000000	Integer	14	47	SameLine	14	47
+token	Punct	)	14	48	SameLine	14	48
+token	Punct	===	14	50	SameLine	14	50
+token	Text	odd	14	54	SameLine	14	54
+token	Punct	)	14	59	SameLine	14	59
+token	Punct	;	14	60	SameLine	14	60
+token	Name	const	16	1	NewLine	16	1
+token	Name	total	16	7	SameLine	16	7
+token	Punct	=	16	18	SameLine	16	18
+token	Name	square	16	20	SameLine	16	20
+token	Punct	(	16	26	SameLine	16	26
+token	Number	4010000000000000	Integer	16	27	SameLine	16	27
+token	Punct	)	16	28	SameLine	16	28
+token	Punct	+	16	30	SameLine	16	30
+token	Number	3ff0000000000000	Integer	16	32	SameLine	16	32
+token	Punct	;	16	33	SameLine	16	33
+token	Name	console	17	1	NewLine	17	1
+token	Punct	.	17	8	SameLine	17	8
+token	Name	log	17	9	SameLine	17	9
+token	Punct	(	17	12	SameLine	17	12
+token	Name	total	17	13	SameLine	17	13
+token	Punct	,	17	18	SameLine	17	18
+token	Name	label	17	20	SameLine	17	20
+token	Punct	(	17	25	SameLine	17	25
+token	Name	total	17	26	SameLine	17	26
+token	Punct	)	17	31	SameLine	17	31
+token	Punct	)	17	32	SameLine	17	32
+token	Punct	;	17	33	SameLine	17	33
+token	Name	total	18	8	NewLine	18	8
+token	Punct	===	18	14	SameLine	18	14
+token	Number	4031000000000000	Integer	18	18	SameLine	18	18
+token	Punct	;	18	20	SameLine	18	20
+token	Name	square	21	8	NewLine	21	8
+token	Punct	(	21	14	SameLine	21	14
+token	Punct	-	22	3	NewLine	22	3
+token	Number	4010000000000000	Integer	22	4	SameLine	22	4
+token	Punct	)	22	5	SameLine	22	5
+token	Punct	===	22	7	SameLine	22	7
+token	Name	total	22	11	SameLine	22	11
+token	Punct	-	22	17	SameLine	22	17
+token	Number	3ff0000000000000	Integer	22	19	SameLine	22	19
+token	Punct	;	22	20	SameLine	22	20
+token	Name	label	23	8	NewLine	23	8
+token	Punct	(	23	13	SameLine	23	13
+token	Name	total	23	14	SameLine	23	14
+token	Punct	)	23	19	SameLine	23	19
+token	Punct	===	24	3	NewLine	24	3
+token	Text	odd	24	7	SameLine	24	7
+token	Punct	;	24	12	SameLine	24	12
+token	End	25	1	NewLine	25	1

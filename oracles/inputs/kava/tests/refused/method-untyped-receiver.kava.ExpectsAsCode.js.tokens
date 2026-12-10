@@ -1,0 +1,29 @@
+kava-tokens 1
+token	Name	const	5	1	NewLine	5	1
+token	Name	arr	5	7	SameLine	5	7
+token	Punct	=	5	11	SameLine	5	11
+token	Name	JSON	5	13	SameLine	5	13
+token	Punct	.	5	17	SameLine	5	17
+token	Name	parse	5	18	SameLine	5	18
+token	Punct	(	5	23	SameLine	5	23
+token	Text	[1, 2, 3]	5	24	SameLine	5	24
+token	Punct	)	5	35	SameLine	5	35
+token	Punct	;	5	36	SameLine	5	36
+token	Name	const	6	1	NewLine	6	1
+token	Name	n	6	7	SameLine	6	7
+token	Punct	=	6	14	SameLine	6	14
+token	Name	arr	6	16	SameLine	6	16
+token	Punct	.	6	19	SameLine	6	19
+token	Name	indexOf	6	20	SameLine	6	20
+token	Punct	(	6	27	SameLine	6	27
+token	Number	4000000000000000	Integer	6	28	SameLine	6	28
+token	Punct	)	6	29	SameLine	6	29
+token	Punct	;	6	30	SameLine	6	30
+token	Name	console	7	1	NewLine	7	1
+token	Punct	.	7	8	SameLine	7	8
+token	Name	log	7	9	SameLine	7	9
+token	Punct	(	7	12	SameLine	7	12
+token	Name	n	7	13	SameLine	7	13
+token	Punct	)	7	14	SameLine	7	14
+token	Punct	;	7	15	SameLine	7	15
+token	End	8	1	NewLine	8	1

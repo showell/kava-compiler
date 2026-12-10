@@ -1,0 +1,102 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	Declare
+a	2	1	Const
+n	2	2	Declarator
+n	3	pattern	Leaf
+n	4	1	ToName
+a	5	1	seen
+a	5	2	Unresolved
+a	5	3	5	7
+n	3	init	Initialized
+n	6	1	New
+n	7	1	Name
+a	8	1	Map
+a	8	2	Unresolved
+a	8	3	5	39
+a	7	3	5	35
+a	3	at	5	7
+n	1	statements	ForOf
+n	9	1	ForOfLoop
+a	10	binding	Const
+n	10	pattern	ArrayPattern
+n	11	1	Item
+n	12	1	Leaf
+n	13	1	ToName
+a	14	1	from
+a	14	2	Unresolved
+a	14	3	6	13
+n	12	2	NoDefault
+n	11	1	Item
+n	16	1	Leaf
+n	17	1	ToName
+a	18	1	to
+a	18	2	Unresolved
+a	18	3	6	19
+n	16	2	NoDefault
+n	11	2	NoRest
+a	10	names	from
+a	10	names	to
+n	10	iterable	ArrayLit
+n	21	1	Single
+n	22	1	ArrayLit
+n	23	1	Single
+n	24	1	Text
+a	25	1	a
+n	23	1	Single
+n	26	1	Text
+a	27	1	b
+a	23	2	6	27
+n	21	1	Single
+n	28	1	ArrayLit
+n	29	1	Single
+n	30	1	Text
+a	31	1	b
+n	29	1	Single
+n	32	1	Text
+a	33	1	a
+a	29	2	6	39
+a	21	2	6	26
+n	10	body	Expression
+n	34	1	Call
+n	35	1	Member
+n	36	1	Name
+a	37	1	seen
+a	37	2	Unresolved
+a	37	3	6	52
+a	36	2	set
+a	36	3	6	56
+n	35	2	Single
+n	38	1	Name
+a	39	1	from
+a	39	2	Unresolved
+a	39	3	6	61
+n	35	2	Single
+n	40	1	Name
+a	41	1	to
+a	41	2	Unresolved
+a	41	3	6	67
+a	35	3	6	60
+a	10	capture	CapturesNothing
+a	10	at	6	12
+n	1	statements	Expression
+n	42	1	Call
+n	43	1	Member
+n	44	1	Name
+a	45	1	console
+a	45	2	Unresolved
+a	45	3	7	1
+a	44	2	log
+a	44	3	7	8
+n	43	2	Single
+n	46	1	Member
+n	47	1	Name
+a	48	1	seen
+a	48	2	Unresolved
+a	48	3	7	13
+a	47	2	size
+a	47	3	7	17
+a	43	3	7	12
+n	1	scoping	Scoped
+a	49	1	seen
+a	1	capture	CapturesNothing

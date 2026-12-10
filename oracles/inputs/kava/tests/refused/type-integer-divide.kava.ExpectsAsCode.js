@@ -1,0 +1,5 @@
+// refused: type: `n / 2` is number, and `half`'s result is i32: a number may hold a fraction or NaN, so name the rounding: `toI32(Math.floor(n / 2))`, or `divTrunc(a, b)` for a division rounded toward zero (line 3, column 10)
+function half(n     )      {
+  return n / 2;
+}
+console.log(half(7));

@@ -1,0 +1,539 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	FunctionDeclaration
+n	2	1	FunctionDefinition
+a	3	name	emit_sky
+a	3	parameters	cam
+a	3	parameters	out
+n	3	binding	Plain
+a	3	names	cam
+a	3	names	out
+a	3	names	ahead
+a	3	names	far
+a	3	names	horizon
+a	3	names	top
+a	3	names	count
+n	3	statements	Declare
+a	5	1	Const
+n	5	2	Declarator
+n	6	pattern	Leaf
+n	7	1	ToName
+a	8	1	ahead
+a	8	2	Local	0	2
+a	8	3	10	8
+n	6	init	Initialized
+n	9	1	Call
+n	10	1	Name
+a	11	1	vec3_normalize
+a	11	2	Undeclared
+a	11	3	10	20
+n	10	2	Single
+n	12	1	Call
+n	13	1	Name
+a	14	1	vec3
+a	14	2	Undeclared
+a	14	3	10	35
+n	13	2	Single
+n	15	1	Member
+n	16	1	Member
+n	17	1	Name
+a	18	1	cam
+a	18	2	Local	0	0
+a	18	3	10	40
+a	17	2	forward
+a	17	3	10	43
+a	16	2	x
+a	16	3	10	51
+n	13	2	Single
+n	19	1	Number
+a	20	1	0000000000000000
+a	20	2	Integer
+n	13	2	Single
+n	21	1	Member
+n	22	1	Member
+n	23	1	Name
+a	24	1	cam
+a	24	2	Local	0	0
+a	24	3	10	58
+a	23	2	forward
+a	23	3	10	61
+a	22	2	z
+a	22	3	10	69
+a	13	3	10	39
+a	10	3	10	34
+a	6	at	10	8
+n	3	statements	Declare
+a	25	1	Const
+n	25	2	Declarator
+n	26	pattern	Leaf
+n	27	1	ToName
+a	28	1	far
+a	28	2	Local	0	3
+a	28	3	11	8
+n	26	init	Initialized
+n	29	1	Call
+n	30	1	Name
+a	31	1	camera_view
+a	31	2	Undeclared
+a	31	3	11	18
+n	30	2	Single
+n	32	1	Name
+a	33	1	cam
+a	33	2	Local	0	0
+a	33	3	11	30
+n	30	2	Single
+n	34	1	Call
+n	35	1	Name
+a	36	1	vec3_add
+a	36	2	Undeclared
+a	36	3	11	35
+n	35	2	Single
+n	37	1	Member
+n	38	1	Name
+a	39	1	cam
+a	39	2	Local	0	0
+a	39	3	11	44
+a	38	2	eye
+a	38	3	11	47
+n	35	2	Single
+n	40	1	Call
+n	41	1	Name
+a	42	1	vec3_scale
+a	42	2	Undeclared
+a	42	3	11	53
+n	41	2	Single
+n	43	1	Name
+a	44	1	ahead
+a	44	2	Local	0	2
+a	44	3	11	64
+n	41	2	Single
+n	45	1	Number
+a	46	1	408f400000000000
+a	46	2	Integer
+a	41	3	11	63
+a	35	3	11	43
+a	30	3	11	29
+a	26	at	11	8
+n	3	statements	Declare
+a	47	1	Const
+n	47	2	Declarator
+n	48	pattern	Leaf
+n	49	1	ToName
+a	50	1	horizon
+a	50	2	Local	0	4
+a	50	3	12	8
+n	48	init	Initialized
+n	51	1	Binary
+a	52	1	Subtract
+n	52	2	Binary
+a	53	1	Divide
+n	53	2	Member
+n	54	1	Name
+a	55	1	cam
+a	55	2	Local	0	0
+a	55	3	12	26
+a	54	2	height
+a	54	3	12	29
+n	53	3	Number
+a	56	1	4000000000000000
+a	56	2	Integer
+a	53	4	12	37
+n	52	3	Binary
+a	57	1	Divide
+n	57	2	Binary
+a	58	1	Multiply
+n	58	2	Member
+n	59	1	Name
+a	60	1	far
+a	60	2	Local	0	3
+a	60	3	12	43
+a	59	2	y
+a	59	3	12	46
+n	58	3	Member
+n	61	1	Name
+a	62	1	cam
+a	62	2	Local	0	0
+a	62	3	12	51
+a	61	2	focal
+a	61	3	12	54
+a	58	4	12	49
+n	57	3	Member
+n	63	1	Name
+a	64	1	far
+a	64	2	Local	0	3
+a	64	3	12	63
+a	63	2	z
+a	63	3	12	66
+a	57	4	12	61
+a	52	4	12	41
+a	48	at	12	8
+n	3	statements	Declare
+a	65	1	Const
+n	65	2	Declarator
+n	66	pattern	Leaf
+n	67	1	ToName
+a	68	1	top
+a	68	2	Local	0	5
+a	68	3	13	8
+n	66	init	Initialized
+n	69	1	Call
+n	70	1	Member
+n	71	1	Name
+a	72	1	Math
+a	72	2	Global	1
+a	72	3	13	22
+a	71	2	min
+a	71	3	13	26
+n	70	2	Single
+n	73	1	Unary
+a	74	1	Negate
+n	74	2	Number
+a	75	1	3ff0000000000000
+a	75	2	Integer
+a	74	3	13	31
+n	70	2	Single
+n	76	1	Binary
+a	77	1	Subtract
+n	77	2	Name
+a	78	1	horizon
+a	78	2	Local	0	4
+a	78	3	13	35
+n	77	3	Number
+a	79	1	4085e00000000000
+a	79	2	Integer
+a	77	4	13	43
+a	70	3	13	30
+a	66	at	13	8
+n	3	statements	Declare
+a	80	1	Const
+n	80	2	Declarator
+n	81	pattern	Leaf
+n	82	1	ToName
+a	83	1	count
+a	83	2	Local	0	6
+a	83	3	14	8
+n	81	init	Initialized
+n	84	1	Number
+a	85	1	4038000000000000
+a	85	2	Integer
+a	81	at	14	8
+n	3	statements	For
+n	86	1	ForLoop
+a	87	names	i
+n	87	init	Declare
+a	88	1	Let
+n	88	2	Declarator
+n	89	pattern	Leaf
+n	90	1	ToName
+a	91	1	i
+a	91	2	Local	0	0
+a	91	3	15	11
+n	89	init	Initialized
+n	92	1	Number
+a	93	1	0000000000000000
+a	93	2	Integer
+a	89	at	15	11
+n	87	test	Tested
+n	94	1	Binary
+a	95	1	Less
+n	95	2	Name
+a	96	1	i
+a	96	2	Local	0	0
+a	96	3	15	26
+n	95	3	Name
+a	97	1	count
+a	97	2	Local	1	6
+a	97	3	15	30
+a	95	4	15	28
+n	87	update	Updated
+n	98	1	Update
+n	99	1	ToName
+a	100	1	i
+a	100	2	Local	0	0
+a	100	3	15	37
+a	99	2	Increment
+a	99	3	Postfix
+a	99	4	15	37
+n	87	body	BlockStatement
+n	101	1	Block
+n	102	statements	Declare
+a	103	1	Const
+n	103	2	Declarator
+n	104	pattern	Leaf
+n	105	1	ToName
+a	106	1	y0
+a	106	2	Local	0	0
+a	106	3	16	9
+n	104	init	Initialized
+n	107	1	Binary
+a	108	1	Add
+n	108	2	Name
+a	109	1	top
+a	109	2	Local	2	5
+a	109	3	16	22
+n	108	3	Binary
+a	110	1	Divide
+n	110	2	Binary
+a	111	1	Multiply
+n	111	2	Binary
+a	112	1	Subtract
+n	112	2	Binary
+a	113	1	Add
+n	113	2	Name
+a	114	1	horizon
+a	114	2	Local	2	4
+a	114	3	16	29
+n	113	3	Number
+a	115	1	4020000000000000
+a	115	2	Integer
+a	113	4	16	37
+n	112	3	Name
+a	116	1	top
+a	116	2	Local	2	5
+a	116	3	16	43
+a	112	4	16	41
+n	111	3	Name
+a	117	1	i
+a	117	2	Local	1	0
+a	117	3	16	50
+a	111	4	16	48
+n	110	3	Name
+a	118	1	count
+a	118	2	Local	2	6
+a	118	3	16	54
+a	110	4	16	52
+a	108	4	16	26
+a	104	at	16	9
+n	102	statements	Declare
+a	119	1	Const
+n	119	2	Declarator
+n	120	pattern	Leaf
+n	121	1	ToName
+a	122	1	y1
+a	122	2	Local	0	1
+a	122	3	17	9
+n	120	init	Initialized
+n	123	1	Binary
+a	124	1	Add
+n	124	2	Name
+a	125	1	top
+a	125	2	Local	2	5
+a	125	3	17	22
+n	124	3	Binary
+a	126	1	Divide
+n	126	2	Binary
+a	127	1	Multiply
+n	127	2	Binary
+a	128	1	Subtract
+n	128	2	Binary
+a	129	1	Add
+n	129	2	Name
+a	130	1	horizon
+a	130	2	Local	2	4
+a	130	3	17	29
+n	129	3	Number
+a	131	1	4020000000000000
+a	131	2	Integer
+a	129	4	17	37
+n	128	3	Name
+a	132	1	top
+a	132	2	Local	2	5
+a	132	3	17	43
+a	128	4	17	41
+n	127	3	Binary
+a	133	1	Add
+n	133	2	Name
+a	134	1	i
+a	134	2	Local	1	0
+a	134	3	17	51
+n	133	3	Number
+a	135	1	3ff0000000000000
+a	135	2	Integer
+a	133	4	17	53
+a	127	4	17	48
+n	126	3	Name
+a	136	1	count
+a	136	2	Local	2	6
+a	136	3	17	60
+a	126	4	17	58
+a	124	4	17	26
+a	120	at	17	9
+n	102	statements	Declare
+a	137	1	Const
+n	137	2	Declarator
+n	138	pattern	Leaf
+n	139	1	ToName
+a	140	1	c
+a	140	2	Local	0	2
+a	140	3	18	9
+n	138	init	Initialized
+n	141	1	Call
+n	142	1	Name
+a	143	1	sky_colour_at
+a	143	2	Undeclared
+a	143	3	18	18
+n	142	2	Single
+n	144	1	Binary
+a	145	1	Divide
+n	145	2	Binary
+a	146	1	Add
+n	146	2	Name
+a	147	1	i
+a	147	2	Local	1	0
+a	147	3	18	33
+n	146	3	Number
+a	148	1	3fe0000000000000
+a	148	2	Decimal
+a	146	4	18	35
+n	145	3	Name
+a	149	1	count
+a	149	2	Local	2	6
+a	149	3	18	44
+a	145	4	18	42
+a	142	3	18	31
+a	138	at	18	9
+n	102	statements	Expression
+n	150	1	Call
+n	151	1	Member
+n	152	1	Name
+a	153	1	out
+a	153	2	Local	2	1
+a	153	3	19	3
+a	152	2	push
+a	152	3	19	6
+n	151	2	Single
+n	154	1	ObjectLit
+n	155	1	Field
+n	156	1	Property
+a	157	key	pts
+n	157	value	ArrayLit
+n	158	1	Single
+n	159	1	Number
+a	160	1	0000000000000000
+a	160	2	Integer
+n	158	1	Single
+n	161	1	Name
+a	162	1	y0
+a	162	2	Local	0	0
+a	162	3	19	23
+n	158	1	Single
+n	163	1	Member
+n	164	1	Name
+a	165	1	cam
+a	165	2	Local	2	0
+a	165	3	19	27
+a	164	2	width
+a	164	3	19	30
+n	158	1	Single
+n	166	1	Name
+a	167	1	y0
+a	167	2	Local	0	0
+a	167	3	19	38
+n	158	1	Single
+n	168	1	Member
+n	169	1	Name
+a	170	1	cam
+a	170	2	Local	2	0
+a	170	3	19	42
+a	169	2	width
+a	169	3	19	45
+n	158	1	Single
+n	171	1	Binary
+a	172	1	Add
+n	172	2	Name
+a	173	1	y1
+a	173	2	Local	0	1
+a	173	3	19	53
+n	172	3	Number
+a	174	1	3ff0000000000000
+a	174	2	Integer
+a	172	4	19	56
+n	158	1	Single
+n	175	1	Number
+a	176	1	0000000000000000
+a	176	2	Integer
+n	158	1	Single
+n	177	1	Binary
+a	178	1	Add
+n	178	2	Name
+a	179	1	y1
+a	179	2	Local	0	1
+a	179	3	19	64
+n	178	3	Number
+a	180	1	3ff0000000000000
+a	180	2	Integer
+a	178	4	19	67
+a	158	2	19	19
+n	155	1	Field
+n	181	1	Property
+a	182	key	r
+n	182	value	Member
+n	183	1	Name
+a	184	1	c
+a	184	2	Local	0	2
+a	184	3	19	76
+a	183	2	r
+a	183	3	19	77
+n	155	1	Field
+n	185	1	Property
+a	186	key	g
+n	186	value	Member
+n	187	1	Name
+a	188	1	c
+a	188	2	Local	0	2
+a	188	3	19	84
+a	187	2	g
+a	187	3	19	85
+n	155	1	Field
+n	189	1	Property
+a	190	key	b
+n	190	value	Member
+n	191	1	Name
+a	192	1	c
+a	192	2	Local	0	2
+a	192	3	19	92
+a	191	2	b
+a	191	3	19	93
+n	155	1	Field
+n	193	1	Property
+a	194	key	a
+n	194	value	Number
+a	195	1	3ff0000000000000
+a	195	2	Integer
+n	155	1	Field
+n	196	1	Property
+a	197	key	add
+n	197	value	Number
+a	198	1	0000000000000000
+a	198	2	Integer
+n	155	1	Field
+n	199	1	Property
+a	200	key	layer
+n	200	value	Name
+a	201	1	LAYER_SKY
+a	201	2	Undeclared
+a	201	3	19	118
+n	155	1	Field
+n	202	1	Property
+a	203	key	depth
+n	203	value	Unary
+a	204	1	Negate
+n	204	2	Name
+a	205	1	i
+a	205	2	Local	1	0
+a	205	3	19	137
+a	204	3	19	136
+a	151	3	19	11
+n	102	scoping	Scoped
+a	206	1	y0
+a	206	1	y1
+a	206	1	c
+a	102	capture	CapturesNothing
+a	87	capture	CapturesNothing
+a	3	capture	CapturesNothing
+a	3	form	Ordinary
+a	3	at	9	1
+a	2	2	Local	0	0
+n	1	scoping	Scoped
+a	207	1	emit_sky
+a	1	capture	Captures

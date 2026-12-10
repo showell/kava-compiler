@@ -1,0 +1,146 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	FunctionDeclaration
+n	2	1	FunctionDefinition
+a	3	name	main
+a	3	parameters	xs
+a	3	parameters	k
+a	3	parameters	rs
+n	3	binding	Plain
+a	3	names	xs
+a	3	names	k
+a	3	names	rs
+a	3	names	c
+n	3	statements	Expression
+n	5	1	Assign
+n	6	1	ToMember
+n	7	1	Name
+a	8	1	rs
+a	8	2	Unresolved
+a	8	3	3	3
+a	7	2	length
+a	6	2	Set
+n	6	3	Name
+a	9	1	k
+a	9	2	Unresolved
+a	9	3	3	15
+a	6	4	3	3
+n	3	statements	Declare
+a	10	1	Let
+n	10	2	Declarator
+n	11	pattern	Leaf
+n	12	1	ToName
+a	13	1	c
+a	13	2	Unresolved
+a	13	3	4	7
+n	11	init	Initialized
+n	14	1	Number
+a	15	1	0000000000000000
+a	15	2	Integer
+a	11	at	4	7
+n	3	statements	For
+n	16	1	ForLoop
+a	17	names	i
+n	17	init	Declare
+a	18	1	Let
+n	18	2	Declarator
+n	19	pattern	Leaf
+n	20	1	ToName
+a	21	1	i
+a	21	2	Unresolved
+a	21	3	5	12
+n	19	init	Initialized
+n	22	1	Number
+a	23	1	0000000000000000
+a	23	2	Integer
+a	19	at	5	12
+n	17	test	Tested
+n	24	1	Binary
+a	25	1	Less
+n	25	2	Name
+a	26	1	i
+a	26	2	Unresolved
+a	26	3	5	24
+n	25	3	Member
+n	27	1	Name
+a	28	1	xs
+a	28	2	Unresolved
+a	28	3	5	28
+a	27	2	length
+a	27	3	5	30
+a	25	4	5	26
+n	17	update	Updated
+n	29	1	Update
+n	30	1	ToName
+a	31	1	i
+a	31	2	Unresolved
+a	31	3	5	39
+a	30	2	Increment
+a	30	3	Postfix
+a	30	4	5	39
+n	17	body	Expression
+n	32	1	Update
+n	33	1	ToName
+a	34	1	c
+a	34	2	Unresolved
+a	34	3	5	44
+a	33	2	Increment
+a	33	3	Postfix
+a	33	4	5	44
+a	17	capture	CapturesNothing
+n	3	statements	Return
+n	35	1	Name
+a	36	1	c
+a	36	2	Unresolved
+a	36	3	6	10
+a	3	capture	CapturesNothing
+a	3	form	Ordinary
+a	3	at	2	1
+a	2	2	Unresolved
+n	1	statements	Expression
+n	37	1	Call
+n	38	1	Member
+n	39	1	Name
+a	40	1	console
+a	40	2	Unresolved
+a	40	3	12	1
+a	39	2	log
+a	39	3	12	8
+n	38	2	Single
+n	41	1	Call
+n	42	1	Name
+a	43	1	main
+a	43	2	Unresolved
+a	43	3	12	13
+n	42	2	Single
+n	44	1	ArrayLit
+n	45	1	Single
+n	46	1	Number
+a	47	1	3ff0000000000000
+a	47	2	Integer
+n	45	1	Single
+n	48	1	Number
+a	49	1	4000000000000000
+a	49	2	Integer
+n	45	1	Single
+n	50	1	Number
+a	51	1	4008000000000000
+a	51	2	Integer
+a	45	2	12	18
+n	42	2	Single
+n	52	1	Number
+a	53	1	4000000000000000
+a	53	2	Integer
+n	42	2	Single
+n	54	1	ObjectLit
+n	55	1	Field
+n	56	1	Property
+a	57	key	length
+n	57	value	Number
+a	58	1	0000000000000000
+a	58	2	Integer
+a	42	3	12	17
+a	38	3	12	12
+n	1	scoping	Scoped
+a	59	1	main
+a	1	capture	Captures

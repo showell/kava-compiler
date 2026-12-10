@@ -1,0 +1,45 @@
+kava-tokens 1
+token	Name	class	28	1	NewLine	28	1
+token	Name	Gauge	28	7	SameLine	28	7
+token	Punct	{	28	13	SameLine	28	13
+token	Name	moved_K	31	3	NewLine	31	3
+token	Punct	(	31	10	SameLine	31	10
+token	Name	a	31	11	SameLine	31	11
+token	Punct	,	31	17	SameLine	31	17
+token	Name	b	31	19	SameLine	31	19
+token	Punct	,	31	25	SameLine	31	25
+token	Name	c	31	27	SameLine	31	27
+token	Punct	,	31	33	SameLine	31	33
+token	Name	d	31	35	SameLine	31	35
+token	Punct	,	31	41	SameLine	31	41
+token	Name	e	31	43	SameLine	31	43
+token	Punct	,	31	49	SameLine	31	49
+token	Name	f	31	51	SameLine	31	51
+token	Punct	)	31	57	SameLine	31	57
+token	Punct	{	31	65	SameLine	31	65
+token	Punct	}	31	66	SameLine	31	66
+token	Name	kept_K	32	3	NewLine	32	3
+token	Punct	(	32	9	SameLine	32	9
+token	Name	a	32	10	SameLine	32	10
+token	Punct	,	32	16	SameLine	32	16
+token	Name	b	32	18	SameLine	32	18
+token	Punct	,	32	24	SameLine	32	24
+token	Name	c	32	26	SameLine	32	26
+token	Punct	,	32	32	SameLine	32	32
+token	Name	d	32	34	SameLine	32	34
+token	Punct	,	32	40	SameLine	32	40
+token	Name	e	32	42	SameLine	32	42
+token	Punct	,	32	48	SameLine	32	48
+token	Name	f	32	50	SameLine	32	50
+token	Punct	)	32	56	SameLine	32	56
+token	Punct	{	32	64	SameLine	32	64
+token	Punct	}	32	65	SameLine	32	65
+token	Punct	}	34	1	NewLine	34	1
+token	Name	console	35	1	NewLine	35	1
+token	Punct	.	35	8	SameLine	35	8
+token	Name	log	35	9	SameLine	35	9
+token	Punct	(	35	12	SameLine	35	12
+token	Number	3ff0000000000000	Integer	35	13	SameLine	35	13
+token	Punct	)	35	14	SameLine	35	14
+token	Punct	;	35	15	SameLine	35	15
+token	End	36	1	NewLine	36	1

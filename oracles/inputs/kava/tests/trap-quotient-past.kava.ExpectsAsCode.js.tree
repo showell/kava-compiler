@@ -1,0 +1,135 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	FunctionDeclaration
+n	2	1	FunctionDefinition
+a	3	name	quotient
+a	3	parameters	a
+a	3	parameters	b
+n	3	binding	Plain
+a	3	names	a
+a	3	names	b
+n	3	statements	Return
+n	5	1	Call
+n	6	1	Name
+a	7	1	divTrunc
+a	7	2	Undeclared
+a	7	3	4	10
+n	6	2	Single
+n	8	1	Name
+a	9	1	a
+a	9	2	Local	0	0
+a	9	3	4	19
+n	6	2	Single
+n	10	1	Name
+a	11	1	b
+a	11	2	Local	0	1
+a	11	3	4	22
+a	6	3	4	18
+a	3	capture	CapturesNothing
+a	3	form	Ordinary
+a	3	at	3	1
+a	2	2	Local	0	0
+n	1	statements	FunctionDeclaration
+n	12	1	FunctionDefinition
+a	13	name	longQuotient
+a	13	parameters	a
+a	13	parameters	b
+n	13	binding	Plain
+a	13	names	a
+a	13	names	b
+n	13	statements	Return
+n	15	1	Call
+n	16	1	Name
+a	17	1	divTrunc
+a	17	2	Undeclared
+a	17	3	7	10
+n	16	2	Single
+n	18	1	Name
+a	19	1	a
+a	19	2	Local	0	0
+a	19	3	7	19
+n	16	2	Single
+n	20	1	Name
+a	21	1	b
+a	21	2	Local	0	1
+a	21	3	7	22
+a	16	3	7	18
+a	13	capture	CapturesNothing
+a	13	form	Ordinary
+a	13	at	6	1
+a	12	2	Local	0	1
+n	1	statements	Declare
+a	22	1	Const
+n	22	2	Declarator
+n	23	pattern	Leaf
+n	24	1	ToName
+a	25	1	least
+a	25	2	Local	0	2
+a	25	3	10	7
+n	23	init	Initialized
+n	26	1	Unary
+a	27	1	Negate
+n	27	2	Number
+a	28	1	41e0000000000000
+a	28	2	Integer
+a	27	3	10	20
+a	23	at	10	7
+n	1	statements	Expression
+n	29	1	Call
+n	30	1	Member
+n	31	1	Name
+a	32	1	console
+a	32	2	Global	0
+a	32	3	11	1
+a	31	2	log
+a	31	3	11	8
+n	30	2	Single
+n	33	1	Call
+n	34	1	Name
+a	35	1	longQuotient
+a	35	2	Local	0	1
+a	35	3	11	13
+n	34	2	Single
+n	36	1	Number
+a	37	1	433fffffffffffff
+a	37	2	Integer
+n	34	2	Single
+n	38	1	Number
+a	39	1	4000000000000000
+a	39	2	Integer
+a	34	3	11	25
+a	30	3	11	12
+n	1	statements	Expression
+n	40	1	Call
+n	41	1	Member
+n	42	1	Name
+a	43	1	console
+a	43	2	Global	0
+a	43	3	12	1
+a	42	2	log
+a	42	3	12	8
+n	41	2	Single
+n	44	1	Call
+n	45	1	Name
+a	46	1	quotient
+a	46	2	Local	0	0
+a	46	3	12	13
+n	45	2	Single
+n	47	1	Name
+a	48	1	least
+a	48	2	Local	0	2
+a	48	3	12	22
+n	45	2	Single
+n	49	1	Unary
+a	50	1	Negate
+n	50	2	Number
+a	51	1	3ff0000000000000
+a	51	2	Integer
+a	50	3	12	29
+a	45	3	12	21
+a	41	3	12	12
+n	1	scoping	Scoped
+a	52	1	quotient
+a	52	1	longQuotient
+a	52	1	least
+a	1	capture	Captures

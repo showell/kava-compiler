@@ -1,0 +1,34 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	FunctionDeclaration
+n	2	1	FunctionDefinition
+a	3	name	g
+n	3	binding	Plain
+n	3	statements	Return
+n	5	1	Number
+a	6	1	4000000000000000
+a	6	2	Decimal
+a	3	capture	CapturesNothing
+a	3	form	Ordinary
+a	3	at	3	1
+a	2	2	Local	0	0
+n	1	statements	Expression
+n	7	1	Call
+n	8	1	Member
+n	9	1	Name
+a	10	1	console
+a	10	2	Global	0
+a	10	3	6	1
+a	9	2	log
+a	9	3	6	8
+n	8	2	Single
+n	11	1	Call
+n	12	1	Name
+a	13	1	g
+a	13	2	Local	0	0
+a	13	3	6	13
+a	12	3	6	14
+a	8	3	6	12
+n	1	scoping	Scoped
+a	14	1	g
+a	1	capture	Captures

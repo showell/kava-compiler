@@ -1,0 +1,114 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	FunctionDeclaration
+n	2	1	FunctionDefinition
+a	3	name	square
+a	3	parameters	n
+n	3	binding	Plain
+a	3	names	n
+n	3	statements	Return
+n	5	1	Binary
+a	6	1	Multiply
+n	6	2	Name
+a	7	1	n
+a	7	2	Local	0	0
+a	7	3	5	10
+n	6	3	Name
+a	8	1	n
+a	8	2	Local	0	0
+a	8	3	5	14
+a	6	4	5	12
+a	3	capture	CapturesNothing
+a	3	form	Ordinary
+a	3	at	4	1
+a	2	2	Local	0	0
+n	1	statements	FunctionDeclaration
+n	9	1	FunctionDefinition
+a	10	name	label
+a	10	parameters	n
+n	10	binding	Plain
+a	10	names	n
+n	10	statements	Return
+n	12	1	Conditional
+n	13	1	Binary
+a	14	1	StrictEqual
+n	14	2	Binary
+a	15	1	Remainder
+n	15	2	Name
+a	16	1	n
+a	16	2	Local	0	0
+a	16	3	9	10
+n	15	3	Number
+a	17	1	4000000000000000
+a	17	2	Integer
+a	15	4	9	12
+n	14	3	Number
+a	18	1	0000000000000000
+a	18	2	Integer
+a	14	4	9	16
+n	13	2	Text
+a	19	1	even
+n	13	3	Text
+a	20	1	odd
+a	10	capture	CapturesNothing
+a	10	form	Ordinary
+a	10	at	8	1
+a	9	2	Local	0	1
+n	1	statements	Declare
+a	21	1	Const
+n	21	2	Declarator
+n	22	pattern	Leaf
+n	23	1	ToName
+a	24	1	total
+a	24	2	Local	0	2
+a	24	3	16	7
+n	22	init	Initialized
+n	25	1	Binary
+a	26	1	Add
+n	26	2	Call
+n	27	1	Name
+a	28	1	square
+a	28	2	Local	0	0
+a	28	3	16	20
+n	27	2	Single
+n	29	1	Number
+a	30	1	4010000000000000
+a	30	2	Integer
+a	27	3	16	26
+n	26	3	Number
+a	31	1	3ff0000000000000
+a	31	2	Integer
+a	26	4	16	30
+a	22	at	16	7
+n	1	statements	Expression
+n	32	1	Call
+n	33	1	Member
+n	34	1	Name
+a	35	1	console
+a	35	2	Global	0
+a	35	3	17	1
+a	34	2	log
+a	34	3	17	8
+n	33	2	Single
+n	36	1	Name
+a	37	1	total
+a	37	2	Local	0	2
+a	37	3	17	13
+n	33	2	Single
+n	38	1	Call
+n	39	1	Name
+a	40	1	label
+a	40	2	Local	0	1
+a	40	3	17	20
+n	39	2	Single
+n	41	1	Name
+a	42	1	total
+a	42	2	Local	0	2
+a	42	3	17	26
+a	39	3	17	25
+a	33	3	17	12
+n	1	scoping	Scoped
+a	43	1	square
+a	43	1	label
+a	43	1	total
+a	1	capture	Captures

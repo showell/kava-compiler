@@ -1,0 +1,118 @@
+kava-tokens 1
+token	Name	function	13	1	NewLine	13	1
+token	Name	buffer	13	10	SameLine	13	10
+token	Punct	(	13	16	SameLine	13	16
+token	Name	w	13	17	SameLine	13	17
+token	Punct	,	13	23	SameLine	13	23
+token	Name	h	13	25	SameLine	13	25
+token	Punct	)	13	31	SameLine	13	31
+token	Punct	{	13	46	SameLine	13	46
+token	Name	return	14	2	NewLine	14	2
+token	Name	raster_black	14	9	SameLine	14	9
+token	Punct	(	14	21	SameLine	14	21
+token	Name	w	14	22	SameLine	14	22
+token	Punct	,	14	23	SameLine	14	23
+token	Name	h	14	25	SameLine	14	25
+token	Punct	)	14	26	SameLine	14	26
+token	Punct	;	14	27	SameLine	14	27
+token	Punct	}	15	1	NewLine	15	1
+token	Name	function	19	1	NewLine	19	1
+token	Name	draw	19	10	SameLine	19	10
+token	Punct	(	19	14	SameLine	19	14
+token	Name	t	19	15	SameLine	19	15
+token	Punct	,	19	24	SameLine	19	24
+token	Name	px	19	32	SameLine	19	32
+token	Punct	,	19	43	SameLine	19	43
+token	Name	w	19	45	SameLine	19	45
+token	Punct	,	19	51	SameLine	19	51
+token	Name	h	19	53	SameLine	19	53
+token	Punct	)	19	59	SameLine	19	59
+token	Punct	{	19	66	SameLine	19	66
+token	Name	const	20	2	NewLine	20	2
+token	Name	black	20	8	SameLine	20	8
+token	Punct	=	20	21	SameLine	20	21
+token	Name	pack	20	23	SameLine	20	23
+token	Punct	(	20	27	SameLine	20	27
+token	Number	0000000000000000	Integer	20	28	SameLine	20	28
+token	Punct	,	20	29	SameLine	20	29
+token	Number	0000000000000000	Integer	20	31	SameLine	20	31
+token	Punct	,	20	32	SameLine	20	32
+token	Number	0000000000000000	Integer	20	34	SameLine	20	34
+token	Punct	,	20	35	SameLine	20	35
+token	Number	406fe00000000000	Integer	20	37	SameLine	20	37
+token	Punct	)	20	40	SameLine	20	40
+token	Punct	;	20	41	SameLine	20	41
+token	Name	for	21	2	NewLine	21	2
+token	Punct	(	21	6	SameLine	21	6
+token	Name	let	21	7	SameLine	21	7
+token	Name	i	21	11	SameLine	21	11
+token	Punct	=	21	18	SameLine	21	18
+token	Number	0000000000000000	Integer	21	20	SameLine	21	20
+token	Punct	;	21	21	SameLine	21	21
+token	Name	i	21	23	SameLine	21	23
+token	Punct	<	21	25	SameLine	21	25
+token	Name	w	21	27	SameLine	21	27
+token	Punct	*	21	29	SameLine	21	29
+token	Name	h	21	31	SameLine	21	31
+token	Punct	;	21	32	SameLine	21	32
+token	Name	i	21	34	SameLine	21	34
+token	Punct	++	21	35	SameLine	21	35
+token	Punct	)	21	37	SameLine	21	37
+token	Name	px	21	39	SameLine	21	39
+token	Punct	[	21	41	SameLine	21	41
+token	Name	i	21	42	SameLine	21	42
+token	Punct	]	21	43	SameLine	21	43
+token	Punct	=	21	45	SameLine	21	45
+token	Name	black	21	47	SameLine	21	47
+token	Punct	;	21	52	SameLine	21	52
+token	Name	return	22	2	NewLine	22	2
+token	Name	raster	22	9	SameLine	22	9
+token	Punct	(	22	15	SameLine	22	15
+token	Name	frame	22	16	SameLine	22	16
+token	Punct	(	22	21	SameLine	22	21
+token	Name	t	22	22	SameLine	22	22
+token	Punct	,	22	23	SameLine	22	23
+token	Name	toNumber	22	25	SameLine	22	25
+token	Punct	(	22	33	SameLine	22	33
+token	Name	w	22	34	SameLine	22	34
+token	Punct	)	22	35	SameLine	22	35
+token	Punct	,	22	36	SameLine	22	36
+token	Name	toNumber	22	38	SameLine	22	38
+token	Punct	(	22	46	SameLine	22	46
+token	Name	h	22	47	SameLine	22	47
+token	Punct	)	22	48	SameLine	22	48
+token	Punct	)	22	49	SameLine	22	49
+token	Punct	,	22	50	SameLine	22	50
+token	Name	w	22	52	SameLine	22	52
+token	Punct	,	22	53	SameLine	22	53
+token	Name	h	22	55	SameLine	22	55
+token	Punct	,	22	56	SameLine	22	56
+token	Name	px	22	64	SameLine	22	64
+token	Punct	)	22	66	SameLine	22	66
+token	Punct	;	22	67	SameLine	22	67
+token	Punct	}	23	1	NewLine	23	1
+token	Name	let	28	5	NewLine	28	5
+token	Name	warm	28	9	SameLine	28	9
+token	Punct	=	28	23	SameLine	28	23
+token	Name	buffer	28	25	SameLine	28	25
+token	Punct	(	28	31	SameLine	28	31
+token	Number	3ff0000000000000	Integer	28	32	SameLine	28	32
+token	Punct	,	28	33	SameLine	28	33
+token	Number	3ff0000000000000	Integer	28	35	SameLine	28	35
+token	Punct	)	28	36	SameLine	28	36
+token	Punct	;	28	37	SameLine	28	37
+token	Name	const	29	1	NewLine	29	1
+token	Name	warmed	29	7	SameLine	29	7
+token	Punct	=	29	19	SameLine	29	19
+token	Name	draw	29	21	SameLine	29	21
+token	Punct	(	29	25	SameLine	29	25
+token	Number	0000000000000000	Integer	29	26	SameLine	29	26
+token	Punct	,	29	27	SameLine	29	27
+token	Name	warm	29	35	SameLine	29	35
+token	Punct	,	29	39	SameLine	29	39
+token	Number	3ff0000000000000	Integer	29	41	SameLine	29	41
+token	Punct	,	29	42	SameLine	29	42
+token	Number	3ff0000000000000	Integer	29	44	SameLine	29	44
+token	Punct	)	29	45	SameLine	29	45
+token	Punct	;	29	46	SameLine	29	46
+token	End	30	1	NewLine	30	1

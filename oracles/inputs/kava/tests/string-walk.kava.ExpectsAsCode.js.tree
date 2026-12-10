@@ -1,0 +1,147 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	FunctionDeclaration
+n	2	1	FunctionDefinition
+a	3	name	vowels
+a	3	parameters	s
+n	3	binding	Plain
+a	3	names	s
+a	3	names	count
+n	3	statements	Declare
+a	5	1	Let
+n	5	2	Declarator
+n	6	pattern	Leaf
+n	7	1	ToName
+a	8	1	count
+a	8	2	Local	0	1
+a	8	3	4	7
+n	6	init	Initialized
+n	9	1	Number
+a	10	1	0000000000000000
+a	10	2	Integer
+a	6	at	4	7
+n	3	statements	ForOf
+n	11	1	ForOfLoop
+a	12	binding	Const
+n	12	pattern	Leaf
+n	13	1	ToName
+a	14	1	c
+a	14	2	Local	0	0
+a	14	3	5	14
+a	12	names	c
+n	12	iterable	Name
+a	15	1	s
+a	15	2	Local	0	0
+a	15	3	5	19
+n	12	body	BlockStatement
+n	16	1	Block
+n	17	statements	If
+n	18	1	Call
+n	19	1	Name
+a	20	1	isVowel
+a	20	2	Local	2	1
+a	20	3	6	9
+n	19	2	Single
+n	21	1	Name
+a	22	1	c
+a	22	2	Local	0	0
+a	22	3	6	17
+a	19	3	6	16
+n	18	2	Expression
+n	23	1	Update
+n	24	1	ToName
+a	25	1	count
+a	25	2	Local	1	1
+a	25	3	6	21
+a	24	2	Increment
+a	24	3	Postfix
+a	24	4	6	21
+n	18	3	Empty
+n	17	scoping	Unscoped
+a	17	capture	CapturesNothing
+a	12	capture	CapturesNothing
+a	12	at	5	14
+n	3	statements	ForOf
+n	28	1	ForOfLoop
+a	29	binding	Const
+n	29	pattern	Leaf
+n	30	1	ToName
+a	31	1	c
+a	31	2	Local	0	0
+a	31	3	8	14
+a	29	names	c
+n	29	iterable	Text
+a	32	1	xyz
+n	29	body	Expression
+n	33	1	Assign
+n	34	1	ToName
+a	35	1	count
+a	35	2	Local	1	1
+a	35	3	8	26
+a	34	2	Combine	Add
+n	34	3	Member
+n	36	1	Name
+a	37	1	c
+a	37	2	Local	0	0
+a	37	3	8	35
+a	36	2	length
+a	36	3	8	36
+a	34	4	8	26
+a	29	capture	CapturesNothing
+a	29	at	8	14
+n	3	statements	Return
+n	38	1	Name
+a	39	1	count
+a	39	2	Local	0	1
+a	39	3	9	10
+a	3	capture	CapturesNothing
+a	3	form	Ordinary
+a	3	at	3	1
+a	2	2	Local	0	0
+n	1	statements	FunctionDeclaration
+n	40	1	FunctionDefinition
+a	41	name	isVowel
+a	41	parameters	c
+n	41	binding	Plain
+a	41	names	c
+n	41	statements	Return
+n	43	1	Call
+n	44	1	Member
+n	45	1	Text
+a	46	1	aeiou
+a	45	2	includes
+a	45	3	13	17
+n	44	2	Single
+n	47	1	Name
+a	48	1	c
+a	48	2	Local	0	0
+a	48	3	13	27
+a	44	3	13	26
+a	41	capture	CapturesNothing
+a	41	form	Ordinary
+a	41	at	12	1
+a	40	2	Local	0	1
+n	1	statements	Expression
+n	49	1	Call
+n	50	1	Member
+n	51	1	Name
+a	52	1	console
+a	52	2	Global	0
+a	52	3	16	1
+a	51	2	log
+a	51	3	16	8
+n	50	2	Single
+n	53	1	Call
+n	54	1	Name
+a	55	1	vowels
+a	55	2	Local	0	0
+a	55	3	16	13
+n	54	2	Single
+n	56	1	Text
+a	57	1	javascript
+a	54	3	16	19
+a	50	3	16	12
+n	1	scoping	Scoped
+a	58	1	vowels
+a	58	1	isVowel
+a	1	capture	Captures

@@ -1,0 +1,2 @@
+kava-tree 1
+fault	5	17	unsupported: `extends` of anything but a class declared above

@@ -1,0 +1,129 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	Declare
+a	2	1	Let
+n	2	2	Declarator
+n	3	pattern	Leaf
+n	4	1	ToName
+a	5	1	#methods Account
+a	5	2	Unresolved
+a	5	3	2	1
+n	3	init	Initialized
+n	6	1	ObjectLit
+n	7	1	Field
+n	8	1	Property
+a	9	key	take
+n	9	value	Function
+n	10	1	FunctionDefinition
+a	11	name	take
+a	11	parameters	this
+a	11	parameters	n
+n	11	binding	Plain
+a	11	names	this
+a	11	names	n
+n	11	statements	Return
+n	13	1	Name
+a	14	1	n
+a	14	2	Unresolved
+a	14	3	4	12
+a	11	capture	CapturesNothing
+a	11	form	Method
+a	11	at	3	3
+a	3	at	2	1
+n	2	2	Declarator
+n	15	pattern	Leaf
+n	16	1	ToName
+a	17	1	#construct Account
+a	17	2	Unresolved
+a	17	3	2	1
+n	15	init	Initialized
+n	18	1	Function
+n	19	1	FunctionDefinition
+a	20	name	
+a	20	parameters	this
+n	20	binding	Plain
+a	20	names	this
+a	20	capture	CapturesNothing
+a	20	form	Ordinary
+a	20	at	2	1
+a	15	at	2	1
+n	2	2	Declarator
+n	22	pattern	Leaf
+n	23	1	ToName
+a	24	1	Account
+a	24	2	Unresolved
+a	24	3	2	1
+n	22	init	Initialized
+n	25	1	Function
+n	26	1	FunctionDefinition
+a	27	name	Account
+n	27	binding	Plain
+a	27	names	this
+n	27	statements	Declare
+a	29	1	Const
+n	29	2	Declarator
+n	30	pattern	Leaf
+n	31	1	ToName
+a	32	1	this
+a	32	2	Unresolved
+a	32	3	2	1
+n	30	init	Initialized
+n	33	1	Instance
+a	34	1	Account
+n	34	2	Name
+a	35	1	#methods Account
+a	35	2	Unresolved
+a	35	3	2	1
+a	30	at	2	1
+n	27	statements	Expression
+n	36	1	Call
+n	37	1	Name
+a	38	1	#construct Account
+a	38	2	Unresolved
+a	38	3	2	1
+n	37	2	Single
+n	39	1	Name
+a	40	1	this
+a	40	2	Unresolved
+a	40	3	2	1
+a	37	3	2	1
+n	27	statements	Return
+n	41	1	Name
+a	42	1	this
+a	42	2	Unresolved
+a	42	3	2	1
+a	27	capture	CapturesNothing
+a	27	form	MakesInstances
+a	27	at	2	1
+a	22	at	2	1
+n	1	statements	Expression
+n	43	1	Call
+n	44	1	Member
+n	45	1	Name
+a	46	1	console
+a	46	2	Unresolved
+a	46	3	7	1
+a	45	2	log
+a	45	3	7	8
+n	44	2	Single
+n	47	1	Call
+n	48	1	Member
+n	49	1	Call
+n	50	1	Name
+a	51	1	Account
+a	51	2	Unresolved
+a	51	3	7	17
+a	50	3	7	13
+a	49	2	take
+a	49	3	7	26
+n	48	2	Single
+n	52	1	Number
+a	53	1	3ff0000000000000
+a	53	2	Integer
+a	48	3	7	31
+a	44	3	7	12
+n	1	scoping	Scoped
+a	54	1	#methods Account
+a	54	1	#construct Account
+a	54	1	Account
+a	1	capture	Captures

@@ -1,0 +1,1449 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	FunctionDeclaration
+n	2	1	FunctionDefinition
+a	3	name	attempt
+a	3	parameters	f
+n	3	binding	Plain
+a	3	names	f
+n	3	statements	Try
+n	5	1	TryStatement
+n	6	block	Block
+n	7	statements	Return
+n	8	1	Template
+a	9	1	ok 
+a	9	1	
+n	9	2	Call
+n	10	1	Name
+a	11	1	f
+a	11	2	Local	0	0
+a	11	3	5	18
+a	10	3	5	19
+a	9	3	5	16
+n	7	scoping	Unscoped
+a	7	capture	CapturesNothing
+n	6	handler	Caught
+n	13	1	CatchClause
+n	14	parameter	Bound
+n	15	1	Leaf
+n	16	1	ToName
+a	17	1	e
+a	17	2	Local	0	0
+a	17	3	6	12
+a	14	names	e
+n	14	body	Block
+n	18	statements	Return
+n	19	1	Template
+a	20	1	caught 
+a	20	1	 
+a	20	1	
+n	20	2	Unary
+a	21	1	TypeOf
+n	21	2	Name
+a	22	1	e
+a	22	2	Local	0	0
+a	22	3	7	29
+a	21	3	7	22
+n	20	2	Call
+n	23	1	Name
+a	24	1	String
+a	24	2	Global	3
+a	24	3	7	34
+n	23	2	Single
+n	25	1	Name
+a	26	1	e
+a	26	2	Local	0	0
+a	26	3	7	41
+a	23	3	7	40
+a	20	3	7	20
+a	20	3	7	32
+n	18	scoping	Unscoped
+a	18	capture	CapturesNothing
+a	14	capture	CapturesNothing
+a	14	at	6	5
+n	6	finalizer	NoFinally
+a	3	capture	CapturesNothing
+a	3	form	Ordinary
+a	3	at	3	1
+a	2	2	Local	0	0
+n	1	statements	Expression
+n	29	1	Call
+n	30	1	Member
+n	31	1	Name
+a	32	1	console
+a	32	2	Global	0
+a	32	3	10	1
+a	31	2	log
+a	31	3	10	8
+n	30	2	Single
+n	33	1	Call
+n	34	1	Name
+a	35	1	attempt
+a	35	2	Local	0	0
+a	35	3	10	13
+n	34	2	Single
+n	36	1	Function
+n	37	1	FunctionDefinition
+a	38	name	
+n	38	binding	Plain
+n	38	statements	Return
+n	40	1	Number
+a	41	1	3ff0000000000000
+a	41	2	Integer
+a	38	capture	CapturesNothing
+a	38	form	Ordinary
+a	38	at	10	21
+a	34	3	10	20
+a	30	3	10	12
+n	1	statements	Expression
+n	42	1	Call
+n	43	1	Member
+n	44	1	Name
+a	45	1	console
+a	45	2	Global	0
+a	45	3	11	1
+a	44	2	log
+a	44	3	11	8
+n	43	2	Single
+n	46	1	Call
+n	47	1	Name
+a	48	1	attempt
+a	48	2	Local	0	0
+a	48	3	11	13
+n	47	2	Single
+n	49	1	Function
+n	50	1	FunctionDefinition
+a	51	name	
+n	51	binding	Plain
+n	51	statements	Throw
+n	53	1	Number
+a	54	1	4045000000000000
+a	54	2	Integer
+a	53	2	12	3
+a	51	capture	CapturesNothing
+a	51	form	Ordinary
+a	51	at	11	21
+a	47	3	11	20
+a	43	3	11	12
+n	1	statements	Expression
+n	55	1	Call
+n	56	1	Member
+n	57	1	Name
+a	58	1	console
+a	58	2	Global	0
+a	58	3	14	1
+a	57	2	log
+a	57	3	14	8
+n	56	2	Single
+n	59	1	Call
+n	60	1	Name
+a	61	1	attempt
+a	61	2	Local	0	0
+a	61	3	14	13
+n	60	2	Single
+n	62	1	Function
+n	63	1	FunctionDefinition
+a	64	name	
+n	64	binding	Plain
+n	64	statements	Throw
+n	66	1	Text
+a	67	1	words
+a	66	2	15	3
+a	64	capture	CapturesNothing
+a	64	form	Ordinary
+a	64	at	14	21
+a	60	3	14	20
+a	56	3	14	12
+n	1	statements	Expression
+n	68	1	Call
+n	69	1	Member
+n	70	1	Name
+a	71	1	console
+a	71	2	Global	0
+a	71	3	17	1
+a	70	2	log
+a	70	3	17	8
+n	69	2	Single
+n	72	1	Call
+n	73	1	Name
+a	74	1	attempt
+a	74	2	Local	0	0
+a	74	3	17	13
+n	73	2	Single
+n	75	1	Function
+n	76	1	FunctionDefinition
+a	77	name	
+n	77	binding	Plain
+n	77	statements	Throw
+n	79	1	Null
+a	79	2	18	3
+a	77	capture	CapturesNothing
+a	77	form	Ordinary
+a	77	at	17	21
+a	73	3	17	20
+a	69	3	17	12
+n	1	statements	Expression
+n	81	1	Call
+n	82	1	Member
+n	83	1	Name
+a	84	1	console
+a	84	2	Global	0
+a	84	3	20	1
+a	83	2	log
+a	83	3	20	8
+n	82	2	Single
+n	85	1	Call
+n	86	1	Name
+a	87	1	attempt
+a	87	2	Local	0	0
+a	87	3	20	13
+n	86	2	Single
+n	88	1	Function
+n	89	1	FunctionDefinition
+a	90	name	
+n	90	binding	Plain
+n	90	statements	Throw
+n	92	1	New
+n	93	1	Name
+a	94	1	Error
+a	94	2	Global	12
+a	94	3	21	13
+n	93	2	Single
+n	95	1	Text
+a	96	1	plain
+a	93	3	21	9
+a	92	2	21	3
+a	90	capture	CapturesNothing
+a	90	form	Ordinary
+a	90	at	20	21
+a	86	3	20	20
+a	82	3	20	12
+n	1	statements	Expression
+n	97	1	Call
+n	98	1	Member
+n	99	1	Name
+a	100	1	console
+a	100	2	Global	0
+a	100	3	23	1
+a	99	2	log
+a	99	3	23	8
+n	98	2	Single
+n	101	1	Call
+n	102	1	Name
+a	103	1	attempt
+a	103	2	Local	0	0
+a	103	3	23	13
+n	102	2	Single
+n	104	1	Function
+n	105	1	FunctionDefinition
+a	106	name	
+n	106	binding	Plain
+n	106	statements	Throw
+n	108	1	New
+n	109	1	Name
+a	110	1	RangeError
+a	110	2	Global	14
+a	110	3	24	13
+n	109	2	Single
+n	111	1	Text
+a	112	1	out of range
+a	109	3	24	9
+a	108	2	24	3
+a	106	capture	CapturesNothing
+a	106	form	Ordinary
+a	106	at	23	21
+a	102	3	23	20
+a	98	3	23	12
+n	1	statements	Try
+n	113	1	TryStatement
+n	114	block	Block
+n	115	statements	Throw
+n	116	1	ObjectLit
+n	117	1	Field
+n	118	1	Property
+a	119	key	code
+n	119	value	Number
+a	120	1	401c000000000000
+a	120	2	Integer
+n	117	1	Field
+n	121	1	Property
+a	122	key	why
+n	122	value	Text
+a	123	1	an object
+a	116	2	28	3
+n	115	scoping	Unscoped
+a	115	capture	CapturesNothing
+n	114	handler	Caught
+n	125	1	CatchClause
+n	126	parameter	Bound
+n	127	1	ObjectPattern
+n	128	1	PropertyPattern
+a	129	key	code
+n	129	pattern	Leaf
+n	130	1	ToName
+a	131	1	code
+a	131	2	Local	0	0
+a	131	3	29	12
+n	129	default	NoDefault
+n	128	1	PropertyPattern
+a	133	key	why
+n	133	pattern	Leaf
+n	134	1	ToName
+a	135	1	why
+a	135	2	Local	0	1
+a	135	3	29	18
+n	133	default	NoDefault
+n	128	2	NoRest
+a	126	names	code
+a	126	names	why
+n	126	body	Block
+n	138	statements	Expression
+n	139	1	Call
+n	140	1	Member
+n	141	1	Name
+a	142	1	console
+a	142	2	Global	0
+a	142	3	30	3
+a	141	2	log
+a	141	3	30	10
+n	140	2	Single
+n	143	1	Name
+a	144	1	code
+a	144	2	Local	0	0
+a	144	3	30	15
+n	140	2	Single
+n	145	1	Name
+a	146	1	why
+a	146	2	Local	0	1
+a	146	3	30	21
+a	140	3	30	14
+n	138	scoping	Unscoped
+a	138	capture	CapturesNothing
+a	126	capture	CapturesNothing
+a	126	at	29	3
+n	114	finalizer	NoFinally
+n	1	statements	Try
+n	149	1	TryStatement
+n	150	block	Block
+n	151	statements	Throw
+n	152	1	ArrayLit
+n	153	1	Single
+n	154	1	Number
+a	155	1	3ff0000000000000
+a	155	2	Integer
+n	153	1	Single
+n	156	1	Number
+a	157	1	4000000000000000
+a	157	2	Integer
+n	153	1	Single
+n	158	1	Number
+a	159	1	4008000000000000
+a	159	2	Integer
+a	153	2	34	9
+a	152	2	34	3
+n	151	scoping	Unscoped
+a	151	capture	CapturesNothing
+n	150	handler	Caught
+n	161	1	CatchClause
+n	162	parameter	Bound
+n	163	1	Leaf
+n	164	1	ToName
+a	165	1	e
+a	165	2	Local	0	0
+a	165	3	35	10
+a	162	names	e
+n	162	body	Block
+n	166	statements	Expression
+n	167	1	Call
+n	168	1	Member
+n	169	1	Name
+a	170	1	console
+a	170	2	Global	0
+a	170	3	36	3
+a	169	2	log
+a	169	3	36	10
+n	168	2	Single
+n	171	1	Name
+a	172	1	e
+a	172	2	Local	0	0
+a	172	3	36	15
+n	168	2	Single
+n	173	1	Member
+n	174	1	Name
+a	175	1	e
+a	175	2	Local	0	0
+a	175	3	36	18
+a	174	2	length
+a	174	3	36	19
+a	168	3	36	14
+n	166	scoping	Unscoped
+a	166	capture	CapturesNothing
+a	162	capture	CapturesNothing
+a	162	at	35	3
+n	150	finalizer	NoFinally
+n	1	statements	Try
+n	178	1	TryStatement
+n	179	block	Block
+n	180	statements	Throw
+n	181	1	Number
+a	182	1	3ff0000000000000
+a	182	2	Integer
+a	181	2	40	3
+n	180	scoping	Unscoped
+a	180	capture	CapturesNothing
+n	179	handler	Caught
+n	184	1	CatchClause
+n	185	parameter	Unbound
+n	185	body	Block
+n	187	statements	Expression
+n	188	1	Call
+n	189	1	Member
+n	190	1	Name
+a	191	1	console
+a	191	2	Global	0
+a	191	3	42	3
+a	190	2	log
+a	190	3	42	10
+n	189	2	Single
+n	192	1	Text
+a	193	1	caught without a binding
+a	189	3	42	14
+n	187	scoping	Unscoped
+a	187	capture	CapturesNothing
+a	185	capture	CapturesNothing
+a	185	at	41	3
+n	179	finalizer	NoFinally
+n	1	statements	Declare
+a	196	1	Const
+n	196	2	Declarator
+n	197	pattern	Leaf
+n	198	1	ToName
+a	199	1	order
+a	199	2	Local	0	1
+a	199	3	45	7
+n	197	init	Initialized
+n	200	1	ArrayLit
+a	201	2	45	15
+a	197	at	45	7
+n	1	statements	FunctionDeclaration
+n	202	1	FunctionDefinition
+a	203	name	withFinally
+a	203	parameters	kind
+n	203	binding	Plain
+a	203	names	kind
+n	203	statements	Try
+n	205	1	TryStatement
+n	206	block	Block
+n	207	statements	Expression
+n	208	1	Call
+n	209	1	Member
+n	210	1	Name
+a	211	1	order
+a	211	2	Local	1	1
+a	211	3	48	5
+a	210	2	push
+a	210	3	48	10
+n	209	2	Single
+n	212	1	Template
+a	213	1	try 
+a	213	1	
+n	213	2	Name
+a	214	1	kind
+a	214	2	Local	0	0
+a	214	3	48	23
+a	213	3	48	21
+a	209	3	48	15
+n	207	statements	If
+n	215	1	Binary
+a	216	1	StrictEqual
+n	216	2	Name
+a	217	1	kind
+a	217	2	Local	0	0
+a	217	3	49	9
+n	216	3	Text
+a	218	1	throw
+a	216	4	49	14
+n	215	2	Throw
+n	219	1	New
+n	220	1	Name
+a	221	1	TypeError
+a	221	2	Global	13
+a	221	3	49	37
+n	220	2	Single
+n	222	1	Text
+a	223	1	thrown
+a	220	3	49	33
+a	219	2	49	27
+n	215	3	Empty
+n	207	statements	If
+n	225	1	Binary
+a	226	1	StrictEqual
+n	226	2	Name
+a	227	1	kind
+a	227	2	Local	0	0
+a	227	3	50	9
+n	226	3	Text
+a	228	1	return
+a	226	4	50	14
+n	225	2	Return
+n	229	1	Text
+a	230	1	returned
+n	225	3	Empty
+n	207	statements	Return
+n	232	1	Text
+a	233	1	fell through
+n	207	scoping	Unscoped
+a	207	capture	CapturesNothing
+n	206	handler	Caught
+n	235	1	CatchClause
+n	236	parameter	Bound
+n	237	1	Leaf
+n	238	1	ToName
+a	239	1	e
+a	239	2	Local	0	0
+a	239	3	52	12
+a	236	names	e
+n	236	body	Block
+n	240	statements	Expression
+n	241	1	Call
+n	242	1	Member
+n	243	1	Name
+a	244	1	order
+a	244	2	Local	2	1
+a	244	3	53	5
+a	243	2	push
+a	243	3	53	10
+n	242	2	Single
+n	245	1	Template
+a	246	1	catch 
+a	246	1	
+n	246	2	Member
+n	247	1	Name
+a	248	1	e
+a	248	2	Local	0	0
+a	248	3	53	25
+a	247	2	message
+a	247	3	53	26
+a	246	3	53	23
+a	242	3	53	15
+n	240	statements	Return
+n	249	1	Text
+a	250	1	from catch
+n	240	scoping	Unscoped
+a	240	capture	CapturesNothing
+a	236	capture	CapturesNothing
+a	236	at	52	5
+n	206	finalizer	Finally
+n	252	1	Block
+n	253	statements	Expression
+n	254	1	Call
+n	255	1	Member
+n	256	1	Name
+a	257	1	order
+a	257	2	Local	1	1
+a	257	3	56	5
+a	256	2	push
+a	256	3	56	10
+n	255	2	Single
+n	258	1	Template
+a	259	1	finally 
+a	259	1	
+n	259	2	Name
+a	260	1	kind
+a	260	2	Local	0	0
+a	260	3	56	27
+a	259	3	56	25
+a	255	3	56	15
+n	253	scoping	Unscoped
+a	253	capture	CapturesNothing
+a	203	capture	CapturesNothing
+a	203	form	Ordinary
+a	203	at	46	1
+a	202	2	Local	0	2
+n	1	statements	Expression
+n	262	1	Call
+n	263	1	Member
+n	264	1	Name
+a	265	1	console
+a	265	2	Global	0
+a	265	3	59	1
+a	264	2	log
+a	264	3	59	8
+n	263	2	Single
+n	266	1	Call
+n	267	1	Name
+a	268	1	withFinally
+a	268	2	Local	0	2
+a	268	3	59	13
+n	267	2	Single
+n	269	1	Text
+a	270	1	return
+a	267	3	59	24
+n	263	2	Single
+n	271	1	Call
+n	272	1	Name
+a	273	1	withFinally
+a	273	2	Local	0	2
+a	273	3	59	36
+n	272	2	Single
+n	274	1	Text
+a	275	1	throw
+a	272	3	59	47
+n	263	2	Single
+n	276	1	Call
+n	277	1	Name
+a	278	1	withFinally
+a	278	2	Local	0	2
+a	278	3	59	58
+n	277	2	Single
+n	279	1	Text
+a	280	1	plain
+a	277	3	59	69
+a	263	3	59	12
+n	1	statements	Expression
+n	281	1	Call
+n	282	1	Member
+n	283	1	Name
+a	284	1	console
+a	284	2	Global	0
+a	284	3	60	1
+a	283	2	log
+a	283	3	60	8
+n	282	2	Single
+n	285	1	Name
+a	286	1	order
+a	286	2	Local	0	1
+a	286	3	60	13
+a	282	3	60	12
+n	1	statements	FunctionDeclaration
+n	287	1	FunctionDefinition
+a	288	name	finallyWins
+n	288	binding	Plain
+n	288	statements	Try
+n	290	1	TryStatement
+n	291	block	Block
+n	292	statements	Return
+n	293	1	Text
+a	294	1	try
+n	292	scoping	Unscoped
+a	292	capture	CapturesNothing
+n	291	handler	Uncaught
+n	291	finalizer	Finally
+n	297	1	Block
+n	298	statements	Return
+n	299	1	Text
+a	300	1	finally
+n	298	scoping	Unscoped
+a	298	capture	CapturesNothing
+a	288	capture	CapturesNothing
+a	288	form	Ordinary
+a	288	at	62	1
+a	287	2	Local	0	3
+n	1	statements	Expression
+n	302	1	Call
+n	303	1	Member
+n	304	1	Name
+a	305	1	console
+a	305	2	Global	0
+a	305	3	69	1
+a	304	2	log
+a	304	3	69	8
+n	303	2	Single
+n	306	1	Call
+n	307	1	Name
+a	308	1	finallyWins
+a	308	2	Local	0	3
+a	308	3	69	13
+a	307	3	69	24
+a	303	3	69	12
+n	1	statements	FunctionDeclaration
+n	309	1	FunctionDefinition
+a	310	name	finallySwallows
+n	310	binding	Plain
+n	310	statements	For
+n	312	1	ForLoop
+a	313	names	i
+n	313	init	Declare
+a	314	1	Let
+n	314	2	Declarator
+n	315	pattern	Leaf
+n	316	1	ToName
+a	317	1	i
+a	317	2	Local	0	0
+a	317	3	72	12
+n	315	init	Initialized
+n	318	1	Number
+a	319	1	0000000000000000
+a	319	2	Integer
+a	315	at	72	12
+n	313	test	Tested
+n	320	1	Binary
+a	321	1	Less
+n	321	2	Name
+a	322	1	i
+a	322	2	Local	0	0
+a	322	3	72	19
+n	321	3	Number
+a	323	1	4008000000000000
+a	323	2	Integer
+a	321	4	72	21
+n	313	update	Updated
+n	324	1	Update
+n	325	1	ToName
+a	326	1	i
+a	326	2	Local	0	0
+a	326	3	72	26
+a	325	2	Increment
+a	325	3	Postfix
+a	325	4	72	26
+n	313	body	BlockStatement
+n	327	1	Block
+n	328	statements	Try
+n	329	1	TryStatement
+n	330	block	Block
+n	331	statements	Throw
+n	332	1	New
+n	333	1	Name
+a	334	1	Error
+a	334	2	Global	12
+a	334	3	74	17
+n	333	2	Single
+n	335	1	Template
+a	336	1	pass 
+a	336	1	
+n	336	2	Name
+a	337	1	i
+a	337	2	Local	0	0
+a	337	3	74	31
+a	336	3	74	29
+a	333	3	74	13
+a	332	2	74	7
+n	331	scoping	Unscoped
+a	331	capture	CapturesNothing
+n	330	handler	Uncaught
+n	330	finalizer	Finally
+n	340	1	Block
+n	341	statements	If
+n	342	1	Binary
+a	343	1	Less
+n	343	2	Name
+a	344	1	i
+a	344	2	Local	0	0
+a	344	3	76	11
+n	343	3	Number
+a	345	1	4000000000000000
+a	345	2	Integer
+a	343	4	76	13
+n	342	2	Continue
+a	346	1	Unlabelled
+n	342	3	Empty
+n	341	statements	Break
+a	348	1	Unlabelled
+n	341	scoping	Unscoped
+a	341	capture	CapturesNothing
+n	328	scoping	Unscoped
+a	328	capture	CapturesNothing
+a	313	capture	CapturesNothing
+n	310	statements	Return
+n	351	1	Text
+a	352	1	swallowed
+a	310	capture	CapturesNothing
+a	310	form	Ordinary
+a	310	at	71	1
+a	309	2	Local	0	4
+n	1	statements	Expression
+n	353	1	Call
+n	354	1	Member
+n	355	1	Name
+a	356	1	console
+a	356	2	Global	0
+a	356	3	82	1
+a	355	2	log
+a	355	3	82	8
+n	354	2	Single
+n	357	1	Call
+n	358	1	Name
+a	359	1	finallySwallows
+a	359	2	Local	0	4
+a	359	3	82	13
+a	358	3	82	28
+a	354	3	82	12
+n	1	statements	FunctionDeclaration
+n	360	1	FunctionDefinition
+a	361	name	rethrows
+n	361	binding	Plain
+n	361	statements	Try
+n	363	1	TryStatement
+n	364	block	Block
+n	365	statements	Try
+n	366	1	TryStatement
+n	367	block	Block
+n	368	statements	Throw
+n	369	1	New
+n	370	1	Name
+a	371	1	Error
+a	371	2	Global	12
+a	371	3	87	17
+n	370	2	Single
+n	372	1	Text
+a	373	1	inner
+a	370	3	87	13
+a	369	2	87	7
+n	368	scoping	Unscoped
+a	368	capture	CapturesNothing
+n	367	handler	Caught
+n	375	1	CatchClause
+n	376	parameter	Bound
+n	377	1	Leaf
+n	378	1	ToName
+a	379	1	e
+a	379	2	Local	0	0
+a	379	3	88	14
+a	376	names	e
+n	376	body	Block
+n	380	statements	Throw
+n	381	1	New
+n	382	1	Name
+a	383	1	Error
+a	383	2	Global	12
+a	383	3	89	17
+n	382	2	Single
+n	384	1	Template
+a	385	1	
+a	385	1	, again
+n	385	2	Member
+n	386	1	Name
+a	387	1	e
+a	387	2	Local	0	0
+a	387	3	89	26
+a	386	2	message
+a	386	3	89	27
+a	385	3	89	24
+a	382	3	89	13
+a	381	2	89	7
+n	380	scoping	Unscoped
+a	380	capture	CapturesNothing
+a	376	capture	CapturesNothing
+a	376	at	88	7
+n	367	finalizer	Finally
+n	389	1	Block
+n	390	statements	Expression
+n	391	1	Call
+n	392	1	Member
+n	393	1	Name
+a	394	1	console
+a	394	2	Global	0
+a	394	3	91	7
+a	393	2	log
+a	393	3	91	14
+n	392	2	Single
+n	395	1	Text
+a	396	1	inner finally
+a	392	3	91	18
+n	390	scoping	Unscoped
+a	390	capture	CapturesNothing
+n	365	scoping	Unscoped
+a	365	capture	CapturesNothing
+n	364	handler	Caught
+n	399	1	CatchClause
+n	400	parameter	Bound
+n	401	1	Leaf
+n	402	1	ToName
+a	403	1	e
+a	403	2	Local	0	0
+a	403	3	93	12
+a	400	names	e
+n	400	body	Block
+n	404	statements	Return
+n	405	1	Member
+n	406	1	Name
+a	407	1	e
+a	407	2	Local	0	0
+a	407	3	94	12
+a	406	2	message
+a	406	3	94	13
+n	404	scoping	Unscoped
+a	404	capture	CapturesNothing
+a	400	capture	CapturesNothing
+a	400	at	93	5
+n	364	finalizer	NoFinally
+a	361	capture	CapturesNothing
+a	361	form	Ordinary
+a	361	at	84	1
+a	360	2	Local	0	5
+n	1	statements	Expression
+n	410	1	Call
+n	411	1	Member
+n	412	1	Name
+a	413	1	console
+a	413	2	Global	0
+a	413	3	97	1
+a	412	2	log
+a	412	3	97	8
+n	411	2	Single
+n	414	1	Call
+n	415	1	Name
+a	416	1	rethrows
+a	416	2	Local	0	5
+a	416	3	97	13
+a	415	3	97	21
+a	411	3	97	12
+n	1	statements	FunctionDeclaration
+n	417	1	FunctionDefinition
+a	418	name	deep
+a	418	parameters	n
+n	418	binding	Plain
+a	418	names	n
+n	418	statements	If
+n	420	1	Binary
+a	421	1	StrictEqual
+n	421	2	Name
+a	422	1	n
+a	422	2	Local	0	0
+a	422	3	100	7
+n	421	3	Number
+a	423	1	0000000000000000
+a	423	2	Integer
+a	421	4	100	9
+n	420	2	Throw
+n	424	1	New
+n	425	1	Name
+a	426	1	Error
+a	426	2	Global	12
+a	426	3	100	26
+n	425	2	Single
+n	427	1	Text
+a	428	1	at the bottom
+a	425	3	100	22
+a	424	2	100	16
+n	420	3	Empty
+n	418	statements	Return
+n	430	1	Binary
+a	431	1	Add
+n	431	2	Call
+n	432	1	Name
+a	433	1	deep
+a	433	2	Local	1	6
+a	433	3	101	10
+n	432	2	Single
+n	434	1	Binary
+a	435	1	Subtract
+n	435	2	Name
+a	436	1	n
+a	436	2	Local	0	0
+a	436	3	101	15
+n	435	3	Number
+a	437	1	3ff0000000000000
+a	437	2	Integer
+a	435	4	101	17
+a	432	3	101	14
+n	431	3	Number
+a	438	1	3ff0000000000000
+a	438	2	Integer
+a	431	4	101	22
+a	418	capture	CapturesNothing
+a	418	form	Ordinary
+a	418	at	99	1
+a	417	2	Local	0	6
+n	1	statements	Try
+n	439	1	TryStatement
+n	440	block	Block
+n	441	statements	Expression
+n	442	1	Call
+n	443	1	Name
+a	444	1	deep
+a	444	2	Local	0	6
+a	444	3	104	3
+n	443	2	Single
+n	445	1	Number
+a	446	1	4049000000000000
+a	446	2	Integer
+a	443	3	104	7
+n	441	scoping	Unscoped
+a	441	capture	CapturesNothing
+n	440	handler	Caught
+n	448	1	CatchClause
+n	449	parameter	Bound
+n	450	1	Leaf
+n	451	1	ToName
+a	452	1	e
+a	452	2	Local	0	0
+a	452	3	105	10
+a	449	names	e
+n	449	body	Block
+n	453	statements	Expression
+n	454	1	Call
+n	455	1	Member
+n	456	1	Name
+a	457	1	console
+a	457	2	Global	0
+a	457	3	106	3
+a	456	2	log
+a	456	3	106	10
+n	455	2	Single
+n	458	1	Member
+n	459	1	Name
+a	460	1	e
+a	460	2	Local	0	0
+a	460	3	106	15
+a	459	2	name
+a	459	3	106	16
+n	455	2	Single
+n	461	1	Member
+n	462	1	Name
+a	463	1	e
+a	463	2	Local	0	0
+a	463	3	106	23
+a	462	2	message
+a	462	3	106	24
+a	455	3	106	14
+n	453	scoping	Unscoped
+a	453	capture	CapturesNothing
+a	449	capture	CapturesNothing
+a	449	at	105	3
+n	440	finalizer	NoFinally
+n	1	statements	Declare
+a	466	1	Const
+n	466	2	Declarator
+n	467	pattern	Leaf
+n	468	1	ToName
+a	469	1	total
+a	469	2	Local	0	7
+a	469	3	109	7
+n	467	init	Initialized
+n	470	1	Call
+n	471	1	Member
+n	472	1	ArrayLit
+n	473	1	Single
+n	474	1	Number
+a	475	1	3ff0000000000000
+a	475	2	Integer
+n	473	1	Single
+n	476	1	Number
+a	477	1	4000000000000000
+a	477	2	Integer
+n	473	1	Single
+n	478	1	Number
+a	479	1	4008000000000000
+a	479	2	Integer
+a	473	2	109	15
+a	472	2	reduce
+a	472	3	109	24
+n	471	2	Single
+n	480	1	Function
+n	481	1	FunctionDefinition
+a	482	name	
+a	482	parameters	sum
+a	482	parameters	n
+n	482	binding	Plain
+a	482	names	sum
+a	482	names	n
+n	482	statements	Try
+n	484	1	TryStatement
+n	485	block	Block
+n	486	statements	If
+n	487	1	Binary
+a	488	1	StrictEqual
+n	488	2	Name
+a	489	1	n
+a	489	2	Local	0	1
+a	489	3	111	9
+n	488	3	Number
+a	490	1	4000000000000000
+a	490	2	Integer
+a	488	4	111	11
+n	487	2	Throw
+n	491	1	Name
+a	492	1	n
+a	492	2	Local	0	1
+a	492	3	111	24
+a	491	2	111	18
+n	487	3	Empty
+n	486	statements	Return
+n	494	1	Binary
+a	495	1	Add
+n	495	2	Name
+a	496	1	sum
+a	496	2	Local	0	0
+a	496	3	112	12
+n	495	3	Name
+a	497	1	n
+a	497	2	Local	0	1
+a	497	3	112	18
+a	495	4	112	16
+n	486	scoping	Unscoped
+a	486	capture	CapturesNothing
+n	485	handler	Caught
+n	499	1	CatchClause
+n	500	parameter	Bound
+n	501	1	Leaf
+n	502	1	ToName
+a	503	1	two
+a	503	2	Local	0	0
+a	503	3	113	12
+a	500	names	two
+n	500	body	Block
+n	504	statements	Return
+n	505	1	Binary
+a	506	1	Add
+n	506	2	Name
+a	507	1	sum
+a	507	2	Local	1	0
+a	507	3	114	12
+n	506	3	Binary
+a	508	1	Multiply
+n	508	2	Name
+a	509	1	two
+a	509	2	Local	0	0
+a	509	3	114	18
+n	508	3	Number
+a	510	1	4059000000000000
+a	510	2	Integer
+a	508	4	114	22
+a	506	4	114	16
+n	504	scoping	Unscoped
+a	504	capture	CapturesNothing
+a	500	capture	CapturesNothing
+a	500	at	113	5
+n	485	finalizer	NoFinally
+a	482	capture	CapturesNothing
+a	482	form	Ordinary
+a	482	at	109	32
+n	471	2	Single
+n	513	1	Number
+a	514	1	0000000000000000
+a	514	2	Integer
+a	471	3	109	31
+a	467	at	109	7
+n	1	statements	Expression
+n	515	1	Call
+n	516	1	Member
+n	517	1	Name
+a	518	1	console
+a	518	2	Global	0
+a	518	3	117	1
+a	517	2	log
+a	517	3	117	8
+n	516	2	Single
+n	519	1	Name
+a	520	1	total
+a	520	2	Local	0	7
+a	520	3	117	13
+a	516	3	117	12
+n	1	statements	Try
+n	521	1	TryStatement
+n	522	block	Block
+n	523	statements	Expression
+n	524	1	Call
+n	525	1	Member
+n	526	1	ArrayLit
+n	527	1	Single
+n	528	1	Number
+a	529	1	3ff0000000000000
+a	529	2	Integer
+n	527	1	Single
+n	530	1	Number
+a	531	1	4000000000000000
+a	531	2	Integer
+n	527	1	Single
+n	532	1	Number
+a	533	1	4008000000000000
+a	533	2	Integer
+a	527	2	120	3
+a	526	2	forEach
+a	526	3	120	12
+n	525	2	Single
+n	534	1	Function
+n	535	1	FunctionDefinition
+a	536	name	
+a	536	parameters	n
+n	536	binding	Plain
+a	536	names	n
+n	536	statements	If
+n	538	1	Binary
+a	539	1	StrictEqual
+n	539	2	Name
+a	540	1	n
+a	540	2	Local	0	0
+a	540	3	121	9
+n	539	3	Number
+a	541	1	4000000000000000
+a	541	2	Integer
+a	539	4	121	11
+n	538	2	Throw
+n	542	1	New
+n	543	1	Name
+a	544	1	Error
+a	544	2	Global	12
+a	544	3	121	28
+n	543	2	Single
+n	545	1	Template
+a	546	1	stopped at 
+a	546	1	
+n	546	2	Name
+a	547	1	n
+a	547	2	Local	0	0
+a	547	3	121	48
+a	546	3	121	46
+a	543	3	121	24
+a	542	2	121	18
+n	538	3	Empty
+n	536	statements	Expression
+n	549	1	Call
+n	550	1	Member
+n	551	1	Name
+a	552	1	console
+a	552	2	Global	0
+a	552	3	122	5
+a	551	2	log
+a	551	3	122	12
+n	550	2	Single
+n	553	1	Text
+a	554	1	visited
+n	550	2	Single
+n	555	1	Name
+a	556	1	n
+a	556	2	Local	0	0
+a	556	3	122	28
+a	550	3	122	16
+a	536	capture	CapturesNothing
+a	536	form	Ordinary
+a	536	at	120	21
+a	525	3	120	20
+n	523	scoping	Unscoped
+a	523	capture	Captures
+n	522	handler	Caught
+n	558	1	CatchClause
+n	559	parameter	Bound
+n	560	1	Leaf
+n	561	1	ToName
+a	562	1	e
+a	562	2	Local	0	0
+a	562	3	124	10
+a	559	names	e
+n	559	body	Block
+n	563	statements	Expression
+n	564	1	Call
+n	565	1	Member
+n	566	1	Name
+a	567	1	console
+a	567	2	Global	0
+a	567	3	125	3
+a	566	2	log
+a	566	3	125	10
+n	565	2	Single
+n	568	1	Member
+n	569	1	Name
+a	570	1	e
+a	570	2	Local	0	0
+a	570	3	125	15
+a	569	2	message
+a	569	3	125	16
+a	565	3	125	14
+n	563	scoping	Unscoped
+a	563	capture	CapturesNothing
+a	559	capture	CapturesNothing
+a	559	at	124	3
+n	522	finalizer	NoFinally
+n	1	statements	Declare
+a	573	1	Const
+n	573	2	Declarator
+n	574	pattern	Leaf
+n	575	1	ToName
+a	576	1	e
+a	576	2	Local	0	8
+a	576	3	128	7
+n	574	init	Initialized
+n	577	1	New
+n	578	1	Name
+a	579	1	Error
+a	579	2	Global	12
+a	579	3	128	15
+n	578	2	Single
+n	580	1	Text
+a	581	1	described
+a	578	3	128	11
+a	574	at	128	7
+n	1	statements	Expression
+n	582	1	Call
+n	583	1	Member
+n	584	1	Name
+a	585	1	console
+a	585	2	Global	0
+a	585	3	129	1
+a	584	2	log
+a	584	3	129	8
+n	583	2	Single
+n	586	1	Call
+n	587	1	Name
+a	588	1	String
+a	588	2	Global	3
+a	588	3	129	13
+n	587	2	Single
+n	589	1	Name
+a	590	1	e
+a	590	2	Local	0	8
+a	590	3	129	20
+a	587	3	129	19
+n	583	2	Single
+n	591	1	Template
+a	592	1	
+a	592	1	
+n	592	2	Name
+a	593	1	e
+a	593	2	Local	0	8
+a	593	3	129	27
+a	592	3	129	25
+n	583	2	Single
+n	594	1	Binary
+a	595	1	Add
+n	595	2	Name
+a	596	1	e
+a	596	2	Local	0	8
+a	596	3	129	32
+n	595	3	Text
+a	597	1	!
+a	595	4	129	34
+n	583	2	Single
+n	598	1	Member
+n	599	1	Name
+a	600	1	e
+a	600	2	Local	0	8
+a	600	3	129	41
+a	599	2	name
+a	599	3	129	42
+n	583	2	Single
+n	601	1	Member
+n	602	1	Name
+a	603	1	e
+a	603	2	Local	0	8
+a	603	3	129	49
+a	602	2	message
+a	602	3	129	50
+n	583	2	Single
+n	604	1	Unary
+a	605	1	TypeOf
+n	605	2	Name
+a	606	1	e
+a	606	2	Local	0	8
+a	606	3	129	67
+a	605	3	129	60
+a	583	3	129	12
+n	1	statements	Expression
+n	607	1	Call
+n	608	1	Member
+n	609	1	Name
+a	610	1	console
+a	610	2	Global	0
+a	610	3	130	1
+a	609	2	log
+a	609	3	130	8
+n	608	2	Single
+n	611	1	Call
+n	612	1	Name
+a	613	1	String
+a	613	2	Global	3
+a	613	3	130	13
+n	612	2	Single
+n	614	1	New
+n	615	1	Name
+a	616	1	TypeError
+a	616	2	Global	13
+a	616	3	130	24
+a	615	3	130	20
+a	612	3	130	19
+n	608	2	Single
+n	617	1	Call
+n	618	1	Name
+a	619	1	String
+a	619	2	Global	3
+a	619	3	130	38
+n	618	2	Single
+n	620	1	New
+n	621	1	Name
+a	622	1	SyntaxError
+a	622	2	Global	16
+a	622	3	130	49
+n	621	2	Single
+n	623	1	Text
+a	624	1	s
+a	621	3	130	45
+a	618	3	130	44
+n	608	2	Single
+n	625	1	Member
+n	626	1	New
+n	627	1	Name
+a	628	1	ReferenceError
+a	628	2	Global	15
+a	628	3	130	72
+n	627	2	Single
+n	629	1	Text
+a	630	1	r
+a	627	3	130	68
+a	626	2	name
+a	626	3	130	91
+a	608	3	130	12
+n	1	statements	Expression
+n	631	1	Call
+n	632	1	Member
+n	633	1	Name
+a	634	1	console
+a	634	2	Global	0
+a	634	3	131	1
+a	633	2	log
+a	633	3	131	8
+n	632	2	Single
+n	635	1	Member
+n	636	1	New
+n	637	1	Name
+a	638	1	Error
+a	638	2	Global	12
+a	638	3	131	17
+n	637	2	Single
+n	639	1	Number
+a	640	1	4014000000000000
+a	640	2	Integer
+a	637	3	131	13
+a	636	2	message
+a	636	3	131	25
+n	632	2	Single
+n	641	1	Binary
+a	642	1	StrictEqual
+n	642	2	Member
+n	643	1	New
+n	644	1	Name
+a	645	1	Error
+a	645	2	Global	12
+a	645	3	131	39
+n	644	2	Single
+n	646	1	Undefined
+a	644	3	131	35
+a	643	2	message
+a	643	3	131	55
+n	642	3	Text
+a	648	1	
+a	642	4	131	64
+n	632	2	Single
+n	649	1	Binary
+a	650	1	StrictEqual
+n	650	2	Name
+a	651	1	e
+a	651	2	Local	0	8
+a	651	3	131	72
+n	650	3	Name
+a	652	1	e
+a	652	2	Local	0	8
+a	652	3	131	78
+a	650	4	131	74
+a	632	3	131	12
+n	1	scoping	Scoped
+a	653	1	attempt
+a	653	1	order
+a	653	1	withFinally
+a	653	1	finallyWins
+a	653	1	finallySwallows
+a	653	1	rethrows
+a	653	1	deep
+a	653	1	total
+a	653	1	e
+a	1	capture	Captures

@@ -1,0 +1,2 @@
+kava-tree 1
+fault	5	3	SyntaxError: More than one default clause in switch statement

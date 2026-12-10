@@ -1,0 +1,44 @@
+// A chain of counting functions, each claiming O(n) with its size generator
+// beside it and calling the one before it (kava/compile_scaling.shale writes
+// the `//@ repeat` block n times).
+//
+// **IT STRESSES** the static cost check's call graph (KavaCostCheck.roc):
+// each claimed function's summary and its judgment look up which functions
+// its calls reach (`function_reaches`, the fixpoint over the call graph), and
+// in a chain each function reaches every one before it. A reach held as a
+// list and searched at each step, or the whole fixpoint made again for each
+// claimed function, is far past quadratic in the functions.
+//
+//@ n 4
+//@ bound 2.15
+function chain_0(xs       )                             {
+  let hits      = 0;
+  for (const x of xs) {
+    if (x > 3) hits = hits + 1;
+  }
+  return hits;
+}
+
+                 
+                
+                                             
+              
+ 
+
+//@ repeat
+function chain_K(xs       )                             {
+  let hits      = 0;
+  for (const x of xs) {
+    if (x > 3) hits = hits + 1;
+  }
+  return hits + chain_J(xs);
+}
+
+                 
+                
+                                             
+              
+ 
+
+//@ end
+console.log(chain_N([1, 5, 9]));
