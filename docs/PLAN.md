@@ -439,6 +439,45 @@ regenerate the parser layer and Resolve into scratch:
   source order. 24 record-as-named-arguments markers answered; labels 31
   to 735 (hand 756); lines 4060 to 4030.
 
+## Handoff: the transpiler passes, after pass 2
+
+**Done** (branch transpiler-lessons): the harness (scripts/transpiled_trees.shale),
+scripts/similarity.shale, pass 1 (totality, with the builtins' allow-list and
+the cold review's fixes) and pass 2 (named arguments). Every pass: one module,
+one entry, decided once in main.ml, consulted by translate.ml; unit tests
+beside near misses are the proof for evaluation order and faults, the
+harness (1264 of 1264) that nothing else broke, similarity.shale's rows the
+measure.
+
+**Next, approved by the owner:**
+- *Pass 3, options.ml.* First the tags no code of the run builds (a scan of
+  tag builds against tag patterns over the reached code; their match arms
+  go). Then a module-local or anonymous union of two tags, one with a single
+  payload and one bare, becomes `payload option`, and a Try whose error is
+  one bare tag becomes an option (Checked_type.is_optional_result already
+  does this for local Results: build on it). Not Ast's own named unions
+  (the reshape made them options by hand already), not a printed type.
+- *Pass 4, faults.ml.* A module whose reached functions return Try with
+  one error type, and whose every Err only propagates (`?`, or a match arm
+  that returns it unchanged), raises `Fault of E` where the Err is made and
+  catches it at its entry points and wherever another module calls in.
+  A caller that recovers from an Err keeps the result form for that
+  callee. The tests: a `?` chain beside a recovering caller.
+- *`=` for derived equality* (owner's decision 2): emit `=` where equality.ml
+  would derive `<type>_is_eq`, except for a type with a hand-written is_eq,
+  or one that holds a function or an Rbuilder. Fits in equality.ml's one
+  entry.
+- *The rename report* (owner's decision 3): bare-preposition-name and
+  keyword-rename leave the code as markers and go to one report, each item
+  with ONE recommended name from its role and type (a Lexer.source_position
+  is `position`, a Parser_basics.state the parse `state`, an Ast.expression
+  receiver `receiver`). The naming doctrine: names must not lie (role and
+  type; a bool-sounding name is a bool; one name, one meaning; explicit
+  units; honest verbs; no prepositions, negatives or keyword_ underscores).
+  The stale names.txt key `jump_after_label_label` is fixed there.
+- *Native ints* (decision 4), additions on counts and indices only, would
+  also let Resolve's `frame` become total and clear most of its 64 lets.
+
 ## Handoff: the parser layer, step 6 onward (2026-12-10)
 
 **Done.** The parser layer is cut over (milestone 5 above). By hand so far:
