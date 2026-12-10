@@ -937,7 +937,7 @@ and switch_statement parser : Ast.statement * state =
       more after ~seen_default:(seen_default || is_default) (case :: cases)
   in
   let cases, closing = more opened ~seen_default:false [] in
-  let statements = List.fold_left (fun all (case : Ast.case) -> all @ case.statements) [] cases in
+  let statements = List.concat_map (fun (case : Ast.case) -> case.statements) cases in
   let scoping = or_fault (Scope_layout.scoping_of statements) in
   let switched : Ast.switch_statement =
     { discriminant = discriminant; cases = cases; scoping = scoping; captures = capture_since closing functions_before }
