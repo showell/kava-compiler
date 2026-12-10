@@ -18,7 +18,10 @@ which the OCaml port is held to byte for byte. Written by
   one text (no `expect` in it) is listed in `MANIFEST` as `one-text`.
 - `extra/` holds this repository's own inputs, written by hand for paths
   the corpus never takes: one small `.js` per fault path of Lexer.roc
-  (`lexer-*`; all the corpus's faults come from the parser), and one per
+  (`lexer-*`; all the corpus's faults come from the parser), a few lexer
+  rules no corpus input holds (a `\r\n` line break, a tab's column, an
+  accepted `\0` escape beside the refused `\01`, a string the text's end
+  cuts off beside one a newline does), and one per
   parser or class refusal the corpus never raises (`parser-*`, `class-*`),
   each beside its accepted near miss (`<name>-near-miss.js`). The refresh
   copies each to `inputs/extra/` and writes its oracle beside it, as for

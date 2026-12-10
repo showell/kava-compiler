@@ -272,8 +272,9 @@ let () =
   let token_text ({ kind; position; before; opens } : Lexer.token) =
     let kind_text =
       match kind with
-      | Number (value, Integer) -> Printf.sprintf "Number %g Integer" value
-      | Number (value, Decimal) -> Printf.sprintf "Number %g Decimal" value
+      (* %.17g reads back exactly, so no two numbers print alike. *)
+      | Number (value, Integer) -> Printf.sprintf "Number %.17g Integer" value
+      | Number (value, Decimal) -> Printf.sprintf "Number %.17g Decimal" value
       | Text text -> "Text " ^ String.escaped text
       | Name text -> "Name " ^ text
       | Punct text -> "Punct " ^ text
@@ -298,6 +299,7 @@ let () =
   in
   check_tokens "an integer" "x 7" "Name x at 1:1 newline, Number 7 Integer at 1:3, End at 1:4 newline";
   check_tokens "a decimal" "x 7.5" "Name x at 1:1 newline, Number 7.5 Decimal at 1:3, End at 1:6 newline";
+  check_tokens "a decimal past six digits" "x 0.1234567" "Name x at 1:1 newline, Number 0.1234567 Decimal at 1:3, End at 1:12 newline";
   check_tokens "an exponent is a decimal's spelling" "x 1e3" "Name x at 1:1 newline, Number 1000 Decimal at 1:3, End at 1:6 newline";
   check_tokens "a hexadecimal number is an integer's" "x 0x1F" "Name x at 1:1 newline, Number 31 Integer at 1:3, End at 1:7 newline";
   check_tokens "a name" "x" "Name x at 1:1 newline, End at 1:2 newline";

@@ -1,0 +1,17 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	Declare
+a	2	1	Let
+n	2	2	Declarator
+n	3	pattern	Leaf
+n	4	1	ToName
+a	5	1	x
+a	5	2	Local	0	0
+a	5	3	1	5
+n	3	init	Initialized
+n	6	1	Text
+a	7	1	\x00x
+a	3	at	1	5
+n	1	scoping	Scoped
+a	8	1	x
+a	1	capture	CapturesNothing
