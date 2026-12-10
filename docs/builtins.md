@@ -218,7 +218,7 @@ leave the library's types for OCaml's, each named with its user.
 
 | Function | What it gives | Used by |
 |---|---|---|
-| `Rlist.to_array` | the items as an array, in order | `Parser_basics.start` (the parser's tokens) |
+| `Rlist.to_array` | the items as an array, in order | test/test_roc.ml only (since the lexer returns an OCaml list, `Parser_basics.start` uses `Array.of_list`) |
 
 ## Box: `Roc.Rbox`
 
