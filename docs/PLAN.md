@@ -185,12 +185,31 @@ packages by path (`js/roc/main.roc`, `kava/roc/main.roc`) and prints.
    with it. Done, and cut over: `compiler/lexer.ml` and
    `compiler/token_lines.ml`. TokenLines' `f64_bits` was the one fragment;
    it is now plain code in `compiler/token_lines.ml`.
-4. **Ast, the tree printer and NumberText.**
+4. **Ast, the tree printer and NumberText.** Done (generated/).
 5. **ParserBasics, Parser and ClassDesugaring,** held to the unresolved
-   trees and the faults.
-6. **ScopeLayout and Resolve,** held to the resolved trees.
+   trees and the faults. Done: 1264 of 1264 unresolved trees.
+6. **ScopeLayout and Resolve,** held to the resolved trees. Done: 1264 of
+   1264 resolved trees.
 7. **A timing,** recorded but not raced: the whole corpus parsed by the Roc
-   dev build and by the OCaml native build.
+   dev build and by the OCaml native build. Done (2026-12-10,
+   `scripts/time_parse.shale`): the 1264 inputs parsed, resolved and
+   printed (kava's `tree` mode; the port's `driver/tree.exe`), one process
+   per input, wall time summed, three runs on a box whose load rose from
+   0.4 to 1.2 during them (another lane was working):
+
+   | Run | Roc dev build | OCaml native |
+   |---|---|---|
+   | 1 | 10.6 s | 19.0 s |
+   | 2 | 14.6 s | 23.3 s |
+   | 3 | 22.3 s | 27.6 s |
+
+   The OCaml in one process, all 1264 inputs with the compare: 6.5 s. The
+   port is the slower one per process, and one input dominates it:
+   `queens.kava`'s text, 2.7 s alone. The likely cause is the printer's
+   strings: Roc appends to a uniquely held Str in place, and the
+   translation's `^` copies the whole string each time, so printing a big
+   tree is quadratic. That is the improvement lane's first target, not a
+   translation error (the trees match).
 
 After milestone 6 we know how mechanical the port really is. The
 transpiler's refusals, the fragments it needed and the size of the
