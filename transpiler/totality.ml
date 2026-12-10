@@ -34,7 +34,7 @@
    `$n = M.next(n)`) is order-sensitive even when nothing in it raises:
    OCaml would run it after the operands to its right, which may read the
    var or assign it too. Then every operand gets its let, in source order
-   (`operands_to_bind`).
+   (`operand_binding_flags`).
 
    An accepted divergence: a total function may still not return, by
    looping forever or by overflowing the stack (`spin = |x| M.spin(x)`). In
@@ -43,9 +43,10 @@
    module's gain, so a program that hangs or overflows the stack may fail
    differently (docs/GATES.md, "Accepted divergences"). `decide` is the one
    entry that decides; translate.ml asks one question per construct and
-   emits the answer: `operands_to_bind` (a call's, a tuple's, a list's
-   operands), `tuple_items_to_bind` (a tuple `==`) and `hoist_keeps_order`
-   (the `?`s it would lift into `let*`s). Every order rule is here. *)
+   emits the answer: `operand_binding_flags` (a call's, a tuple's, a list's
+   operands), `tuple_item_binding_flags` (a tuple `==`) and `hoistable_tries`
+   (which `?`s it lifts into `let*`s, and whether it may). Every order rule
+   is here, `direct_tries` (which `?`s Roc evaluates eagerly) included. *)
 
 open Syntax
 
@@ -199,26 +200,28 @@ let decide ~(definitions : (string * definition) list) ~cut_over ~fragments ~typ
   settle (List.map (fun (m, d) -> (m, d.definition_name)) candidates)
 
 (* The `var`s an expression assigns and does not declare itself, `$` and
-   all. A block's own `var`s hide only that block's assignments. Nothing
-   under a node [skip] holds is looked at. *)
+   all. A block's `var` hides only the assignments after it in that block.
+   Nothing is looked at under a node for which [skip] is true. *)
 let rec assigned_outside ?(skip = fun _ -> false) (e : expression) =
   if skip e then []
   else
     match e.shape with
     | Block statements ->
-      let declared = List.filter_map (fun (s : statement) -> match s.shape with Var { variable; _ } -> Some variable | _ -> None) statements in
-      let assigned =
-        List.concat_map
-          (fun (s : statement) ->
-            (match s.shape with Assign { variable; _ } -> [ variable ] | _ -> [])
-            @ List.concat_map (assigned_outside ~skip) (statement_parts s))
-          statements
+      let rec each declared = function
+        | [] -> []
+        | (s : statement) :: rest ->
+          let inside = List.concat_map (assigned_outside ~skip) (statement_parts s) in
+          let inside = List.filter (fun v -> not (List.mem v declared)) inside in
+          (match s.shape with
+           | Assign { variable; _ } when not (List.mem variable declared) -> variable :: inside @ each declared rest
+           | Var { variable; _ } -> inside @ each (variable :: declared) rest
+           | _ -> inside @ each declared rest)
       in
-      List.filter (fun v -> not (List.mem v declared)) assigned
+      each [] statements
     | _ -> List.concat_map (assigned_outside ~skip) (parts e)
 
 (* The `var`s an expression reads, assigns or declares, `$` and all; nothing
-   under a node [skip] holds. *)
+   under a node for which [skip] is true. *)
 let rec vars_mentioned ~skip (e : expression) =
   if skip e then []
   else
@@ -235,19 +238,32 @@ let rec vars_mentioned ~skip (e : expression) =
     in
     read @ in_statements @ List.concat_map (vars_mentioned ~skip) (parts e)
 
-let rec holds id (e : expression) = e.id = id || List.exists (holds id) (parts e)
+(* Whether the node numbered [id] is [e] or inside it. *)
+let rec contains_id id (e : expression) = e.id = id || List.exists (contains_id id) (parts e)
+
+(* The `?`s an expression evaluates directly, innermost first in source
+   order: not those inside a block, a branch, a lambda or a lazy operand,
+   which a `let*` before the expression would evaluate too early. *)
+let rec direct_tries (e : expression) : expression list =
+  match e.shape with
+  | Try_or_return inner -> direct_tries inner @ [ e ]
+  | Block _ | Lambda _ -> []
+  | If { condition; _ } -> direct_tries condition
+  | Match { scrutinee; _ } -> direct_tries scrutinee
+  | Binary { operator = And | Or | Default_on_error; left; _ } -> direct_tries left
+  | _ -> List.concat_map direct_tries (parts e)
 
 (* What Roc evaluates before the node [target] (by id) in [roots], each a
-   whole subtree, left to right: the roots before the one that holds it,
+   whole subtree, left to right: the roots before the one that contains it,
    and at each node on the way down, the parts to the left of the one that
-   holds it. A part's order is its evaluation order on every path a
-   directly evaluated `?` can take (an if's condition and a match's
-   scrutinee come first, an `&&`'s left; a record's fields in the
+   contains it. Sound for a target `direct_tries` gives, as a part's order
+   is its evaluation order on every path down to one (an if's condition and
+   a match's scrutinee come first, an `&&`'s left; a record's fields in the
    literal's order, as Roc's are: docs/GATES.md). *)
 let evaluated_before target roots =
   let rec left_of = function
     | [] -> []
-    | (e : expression) :: rest -> if holds target e then down e else e :: left_of rest
+    | (e : expression) :: rest -> if contains_id target e then down e else e :: left_of rest
   and down (e : expression) = if e.id = target then [] else left_of (parts e) in
   left_of roots
 
@@ -256,37 +272,35 @@ let may_raise t ~typed (e : expression) =
   let total n = Option.is_some (callee ~defined:t.total n) in
   raises ~total ~typed ~inside_function:false e
 
-(* The operands to bind: every one, when some operand assigns a `var` from
-   outside it (any other may read it); else those that may raise, when at
-   least [raising_at_least] may; else none. *)
-let bound_operands t ~typed ~raising_at_least (operands : expression list) =
+(* For each operand, whether to bind it: every one, when some operand
+   assigns a `var` from outside it (any other may read it); else those that
+   may raise, when at least [raising_at_least] may; else none. *)
+let binding_flags t ~typed ~raising_at_least (operands : expression list) =
   if List.exists (fun e -> assigned_outside e <> []) operands then List.map (fun _ -> true) operands
   else
     let raising = List.map (may_raise t ~typed) operands in
     if List.length (List.filter Fun.id raising) < raising_at_least then List.map (fun _ -> false) operands else raising
 
-(* Which of a construct's operands, in source order, translate.ml binds to
-   lets first, to keep Roc's order: as `bound_operands`, where two or more
-   raise (one alone has nothing to be reordered against). *)
-let operands_to_bind t ~typed operands = bound_operands t ~typed ~raising_at_least:2 operands
+(* For each of a construct's operands, in source order, whether translate.ml
+   binds it to a let first, to keep Roc's order: as `binding_flags`, where
+   two or more raise (one alone has nothing to be reordered against). *)
+let operand_binding_flags t ~typed operands = binding_flags t ~typed ~raising_at_least:2 operands
 
-(* Which items of a tuple `==`, left tuple's then right's, translate.ml
-   binds first: every one that may raise, even one alone, as the pairs'
-   `&&` would skip the items after the first unequal pair; every item where
-   one assigns an outer var. *)
-let tuple_items_to_bind t ~typed items = bound_operands t ~typed ~raising_at_least:1 items
+(* For each item of a tuple `==`, left tuple's then right's, whether
+   translate.ml binds it first: every one that may raise, even one alone,
+   as the pairs' `&&` would skip the items after the first unequal pair;
+   every item where one assigns an outer var. *)
+let tuple_item_binding_flags t ~typed items = binding_flags t ~typed ~raising_at_least:1 items
 
-(* Whether translate.ml may hoist [tries], the `?`s [within] evaluates
-   directly (innermost first, in source order), into `let*`s ahead of
-   everything else there, and keep Roc's order. Where it may not, the
-   definition takes the exception form, which evaluates each `?` in place.
+(* Whether [tries], the `?`s [within] evaluates directly, may be hoisted
+   into `let*`s ahead of everything else there, keeping Roc's order.
 
    Hoisted, each `?` runs with its operand ahead of all that Roc evaluates
    before it, outside the operands of the `?`s hoisted with it (a later
-   `?`'s other arguments too, when it holds this one). So all that must be
-   inert: it may not raise, may not assign a `var` from outside it, and may
-   not mention a `var` that a hoisted operand assigns. What Roc evaluates
-   after a `?` stays after it. *)
+   `?`'s other arguments too, when it contains this one). So all that must
+   be inert: it may not raise, may not assign a `var` from outside it, and
+   may not mention a `var` that a hoisted operand assigns. What Roc
+   evaluates after a `?` stays after it. *)
 let hoist_keeps_order t ~typed ~within ~(tries : expression list) =
   let hoisted (x : expression) = List.exists (fun (tried : expression) -> tried.id = x.id) tries in
   let assigned_by_tries = List.concat_map (fun (tried : expression) -> List.concat_map (fun operand -> assigned_outside operand) (parts tried)) tries in
@@ -298,3 +312,18 @@ let hoist_keeps_order t ~typed ~within ~(tries : expression list) =
     && not (List.exists (fun v -> List.mem v assigned_by_tries) (vars_mentioned ~skip:hoisted e))
   in
   List.for_all (fun (tried : expression) -> List.for_all inert (evaluated_before tried.id within)) tries
+
+(* The one question translate.ml's hoist asks of [within], the expressions
+   one construct evaluates (a statement's parts, an if's condition): the
+   `?`s it evaluates directly, innermost first in source order, to hoist
+   into `let*`s (Ok, [] for none); or, where hoisting them would break
+   Roc's order, the first of them (Error), and the definition takes the
+   exception form, which evaluates each `?` in place. *)
+let hoistable_tries t ~typed ~within =
+  match List.concat_map direct_tries within with
+  | first :: _ as tries when not (hoist_keeps_order t ~typed ~within ~tries) -> Error first
+  | tries -> Ok tries
+
+(* What a statement evaluates directly, for `hoistable_tries`: its parts,
+   but nothing of a loop's, which runs again on each pass. *)
+let statement_within (s : statement) = match s.shape with While _ | For _ -> [] | _ -> statement_parts s

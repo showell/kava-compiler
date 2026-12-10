@@ -39,10 +39,11 @@ type kind =
   | Interpolation_of_type of Checked_type.t option
   | Var_capture
   | Return_without_handler
-  | Try_beside_raising
+  | Hoist_breaks_order
   | Unannotated_function
   | Reserved_name of string
   | Var_shadows_name of string
+  | Var_shadows_var of string  (** the var's name, `$` and all *)
   | Empty_block
   | No_item_equality of Checked_type.t option
   | Self_call_with_return
@@ -95,9 +96,11 @@ let kind_text = function
   | Interpolation_of_type (Some t) -> "an interpolated value of type " ^ Checked_type.to_string t
   | Var_capture -> "a lambda that reads a `var` variable"
   | Return_without_handler -> "a `return` or `?` outside a function's own body (in a lambda or a value)"
-  | Try_beside_raising -> "a `?` hoisted into a `let*` ahead of something to its left that may raise or touches a var"
+  | Hoist_breaks_order ->
+    "a `?` hoisted into a `let*` ahead of something to its left that may raise, assigns an outer var, or mentions a var the hoisted operands assign"
   | Reserved_name name -> "a Roc name generated code relies on: " ^ name
   | Var_shadows_name name -> "`var $" ^ name ^ "` and `" ^ name ^ "` in one function"
+  | Var_shadows_var variable -> "`var " ^ variable ^ "` declared where a `var " ^ variable ^ "` is already in scope"
   | Empty_block -> "an empty block"
   | No_item_equality None -> "`contains` or `starts_with` on an untyped list"
   | No_item_equality (Some t) -> "`contains` or `starts_with` on " ^ Checked_type.to_string t
@@ -141,9 +144,10 @@ let needed = function
   | Interpolation_of_type _ -> "interpolation is of Strs only: a `to_str` in the Roc"
   | Var_capture -> "none: refused by design; rewrite the Roc so the lambda takes the value"
   | Return_without_handler -> "a Return exception for the lambda or value"
-  | Try_beside_raising -> "the exception form, each `?` in place (the definition takes it by itself)"
+  | Hoist_breaks_order -> "the exception form, each `?` in place (the definition takes it by itself)"
   | Reserved_name _ -> "a rename in port/names.txt"
   | Var_shadows_name _ -> "a rename in port/names.txt, or one name changed in the Roc"
+  | Var_shadows_var _ -> "none by design: one of the two renamed in the Roc (Roc warns of the shadowing)"
   | Empty_block -> "a block with a value"
   | No_item_equality _ -> "the item type's equality in the support library"
   | Ambiguous_shape _ -> "a names.txt line, or one of the declarations merged"

@@ -1116,16 +1116,16 @@ let () =
     (not (Totality.may_raise none_total ~typed:Totality.untyped (node (Lambda { parameters = []; body = crash_node }))));
   let assigning value = node (Block [ node (Assign { variable = "$n"; assigned = value }); node (Expression_statement (variable "$n")) ]) in
   check "two operands assigning an outer var are both bound"
-    (Totality.operands_to_bind none_total ~typed:Totality.untyped [ assigning (variable "a"); assigning (variable "b") ] = [ true; true ]);
+    (Totality.operand_binding_flags none_total ~typed:Totality.untyped [ assigning (variable "a"); assigning (variable "b") ] = [ true; true ]);
   check "a read beside an assignment: both bound"
-    (Totality.operands_to_bind none_total ~typed:Totality.untyped [ variable "$n"; assigning (variable "a") ] = [ true; true ]);
+    (Totality.operand_binding_flags none_total ~typed:Totality.untyped [ variable "$n"; assigning (variable "a") ] = [ true; true ]);
   check "a block assigning its own var: nothing bound"
-    (Totality.operands_to_bind none_total ~typed:Totality.untyped
+    (Totality.operand_binding_flags none_total ~typed:Totality.untyped
        [ variable "a"; node (Block [ node (Var { variable = "$m"; initial = variable "a" }); node (Assign { variable = "$m"; assigned = variable "b" }); node (Expression_statement (variable "$m")) ]) ]
      = [ false; false ]);
   let mixed = Totality.decide ~typed:(fun _ -> Totality.untyped) ~fragments:[] ~cut_over:[] ~definitions:[ ("M", defined "f" (variable "x")); ("M", defined "g" plus) ] in
   check "Pair(g(a), f(b), g(c)) binds the first and the third"
-    (Totality.operands_to_bind mixed ~typed:Totality.untyped [ call "g" [ variable "a" ]; call "f" [ variable "b" ]; call "g" [ variable "c" ] ] = [ true; false; true ]);
+    (Totality.operand_binding_flags mixed ~typed:Totality.untyped [ call "g" [ variable "a" ]; call "f" [ variable "b" ]; call "g" [ variable "c" ] ] = [ true; false; true ]);
   let ordered_text e =
     let t = Option.value ~default:"" (Translate.expression { (environment ()) with totality = mixed } e) in
     let at needle = let n = String.length needle in let rec go i = if i + n > String.length t then -1 else if String.sub t i n = needle then i else go (i + 1) in go 0 in
@@ -1242,11 +1242,46 @@ let () =
     (let t = parenthesized_compare (call "g" [ variable "y" ]) in contains_text t "let tuple_item_2 = " && contains_text t "U8.is_eq (tuple_item_2)");
   check "a parenthesized plain one: compared in place"
     (let t = parenthesized_compare (variable "y") in t <> "refused" && not (contains_text t "tuple_item_"));
-  (* A block's own var hides only that block's assignments. *)
-  check "a var declared in one block, assigned outside it in another: bound"
-    (Totality.operands_to_bind none_total ~typed:Totality.untyped
-       [ node (Block [ node (Var { variable = "$n"; initial = variable "a" }); node (Expression_statement (variable "$n")) ]); assigning (variable "b") ]
-     = [ true; true ]);
+  (* A block's own var hides only the assignments after it in that block. *)
+  let declaring = node (Block [ node (Var { variable = "$n"; initial = variable "a" }); node (Expression_statement (variable "$n")) ]) in
+  let one_operand = node (Tuple [ declaring; assigning (variable "b") ]) in
+  check "one operand: a block declaring $n, then one assigning an outer $n: it assigns $n"
+    (Totality.assigned_outside one_operand = [ "$n" ]);
+  check "so beside a plain operand, both are bound"
+    (Totality.operand_binding_flags none_total ~typed:Totality.untyped [ variable "a"; one_operand ] = [ true; true ]);
+  check "{ $n = y; var $n = c; $n } assigns the outer $n"
+    (Totality.assigned_outside
+       (node (Block [ node (Assign { variable = "$n"; assigned = variable "y" }); node (Var { variable = "$n"; initial = variable "c" }); node (Expression_statement (variable "$n")) ]))
+     = [ "$n" ]);
+  check "{ var $n = c; $n = y; $n } does not"
+    (Totality.assigned_outside
+       (node (Block [ node (Var { variable = "$n"; initial = variable "c" }); node (Assign { variable = "$n"; assigned = variable "y" }); node (Expression_statement (variable "$n")) ]))
+     = []);
+  (* A var that shadows a var in scope is refused: Roc only warns. *)
+  let var_shadowing =
+    with_var_n
+      (node
+         (Tuple
+            [ node (Block [ node (Assign { variable = "$n"; assigned = variable "y" }); node (Var { variable = "$n"; initial = variable "c" }); node (Expression_statement (variable "$n")) ]);
+              tried (call "f" [ variable "$n" ]) ]))
+  in
+  check "var $n = x; ({ $n = y; var $n = c; $n }, M.f($n)?): refused, the var shadows a var"
+    (List.mem (Refusal.Var_shadows_var "$n") (refused_definition (function_definition "h" "x" var_shadowing)));
+  let sibling_vars =
+    node
+      (Tuple
+         [ node (Block [ node (Var { variable = "$m"; initial = variable "a" }); node (Expression_statement (variable "$m")) ]);
+           node (Block [ node (Var { variable = "$m"; initial = variable "b" }); node (Expression_statement (variable "$m")) ]) ])
+  in
+  check "two sibling blocks, each with its own $m: no shadowing"
+    (not (List.mem (Refusal.Var_shadows_var "$m") (refused_definition (function_definition "h" "x" sibling_vars))));
+  (* A hoisted `?` runs before an assignment Roc makes after it. *)
+  check "(M.f($n)?, M.f({ $n = y; $n })?): both hoisted, the first reading $n before the assignment"
+    (let t = definition_text (with_var_n (node (Tuple [ tried (call "f" [ variable "$n" ]); tried (call "f" [ assigning (variable "y") ]) ]))) in
+     let at needle = let n = String.length needle in let rec go i = if i + n > String.length t then -1 else if String.sub t i n = needle then i else go (i + 1) in go 0 in
+     hoisted_text t
+     && (at "let* tried_1 = (M.f (!n))" >= 0 || at "let* tried_1 = (f (!n))" >= 0)
+     && at "let* tried_1" < at "let* tried_2" && at "let* tried_2" < at "n := y");
   (* What Roc evaluates after a `?` stays after it: no reason not to hoist. *)
   check "a raising call of a `?`: hoisted" (hoisted_text (definition_text (call "g" [ tried (call "f" [ variable "b" ]) ])));
   check "a raising operand right of a `?`: hoisted" (hoisted_text (definition_text (node (Tuple [ tried (call "f" [ variable "b" ]); call "g" [ variable "a" ] ]))));

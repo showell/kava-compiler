@@ -495,6 +495,30 @@ and statement_binders (s : statement) =
   | For { item; _ } -> List.map (fun n -> (n, false)) (pattern_binds item) @ inside
   | _ -> inside
 
+(* The first `var` declared where a `var` of its name is already in scope
+   (declared earlier in its block or in an enclosing one), `$` and all.
+   Roc only warns of it; the order rules and the `var` modes read a var's
+   name as one variable, so the transpiler refuses it. *)
+let var_shadowing_var (e : expression) =
+  let rec walk scope (e : expression) =
+    match e.shape with
+    | Block statements ->
+      let rec each scope = function
+        | [] -> None
+        | (s : statement) :: rest -> (
+          match List.find_map (walk scope) (statement_parts s) with
+          | Some variable -> Some variable
+          | None -> (
+            match s.shape with
+            | Var { variable; _ } when List.mem variable scope -> Some variable
+            | Var { variable; _ } -> each (variable :: scope) rest
+            | _ -> each scope rest))
+      in
+      each scope statements
+    | _ -> List.find_map (walk scope) (parts e)
+  in
+  walk [] e
+
 (* Every value name an expression mentions or binds, as Roc spells it: a
    var's `$` kept, a qualified name both whole (`Parser.block`, a names.txt
    key) and as its base. *)
@@ -932,12 +956,12 @@ let totality_typed environment =
   { Totality.method_builtin = method_builtin environment; equality }
 
 (* Roc evaluates operands left to right, and OCaml's arguments right to
-   left: the operands Totality.operands_to_bind names (two or more that
+   left: the operands Totality.operand_binding_flags names (two or more that
    may raise, or all where one assigns an outer var) are bound first, in
    source order, so the first failure and every effect are Roc's. The texts
    come back with those operands named. *)
 let in_source_order environment (operands : expression list) texts =
-  let to_bind = Totality.operands_to_bind environment.totality ~typed:(totality_typed environment) operands in
+  let to_bind = Totality.operand_binding_flags environment.totality ~typed:(totality_typed environment) operands in
   if not (List.mem true to_bind) then ("", texts)
   else
     let bound =
@@ -1203,7 +1227,7 @@ let rec expression environment (e : expression) : string option =
        var) is bound first, in source order, and compared by its name: a
        variable with the item's span, so its type is the item's. *)
     let items = lefts @ rights in
-    let bound = Totality.tuple_items_to_bind environment.totality ~typed:(totality_typed environment) items in
+    let bound = Totality.tuple_item_binding_flags environment.totality ~typed:(totality_typed environment) items in
     let item_name i = generated_name environment (Printf.sprintf "tuple_item_%d" (i + 1)) in
     let named =
       (* The name takes the span of the item inside any parentheses, which
@@ -1484,31 +1508,16 @@ and block environment statements =
   let* body = body in
   Some ("begin\n" ^ body ^ "\nend")
 
-(* The `?`s an expression evaluates directly, innermost first in source
-   order: not those inside a block, a branch, a lambda or a lazy operand,
-   which a `let*` before the expression would evaluate too early. *)
-and direct_tries (e : expression) : expression list =
-  match e.shape with
-  | Try_or_return inner -> direct_tries inner @ [ e ]
-  | Block _ | Lambda _ -> []
-  | If { condition; _ } -> direct_tries condition
-  | Match { scrutinee; _ } -> direct_tries scrutinee
-  | Binary { operator = And | Or | Default_on_error; left; _ } -> direct_tries left
-  | _ -> List.concat_map direct_tries (parts e)
-
-and statement_direct_tries (s : statement) =
-  match s.shape with While _ | For _ -> [] | _ -> List.concat_map direct_tries (statement_parts s)
-
-(* `let* tried_n = <the ?'s operand> in` for each, in order; each `?` then
-   reads its name. The lets run before everything else [within] evaluates;
-   where that would change Roc's order (Totality.hoist_keeps_order), it is
-   refused, as Try_beside_raising, and the definition takes the exception
-   form, which evaluates each `?` in place. *)
-and hoist environment ~within tries =
-  match tries with
-  | first :: _ when not (Totality.hoist_keeps_order environment.totality ~typed:(totality_typed environment) ~within ~tries) ->
-    refuse environment first Try_beside_raising
-  | _ ->
+(* `let* tried_n = <the ?'s operand> in` for each `?` [within] evaluates
+   directly, in order; each `?` then reads its name. Which `?`s, and whether
+   hoisting them keeps Roc's order, is totality.ml's
+   (Totality.hoistable_tries); where it doesn't, it is refused, as
+   Hoist_breaks_order, and the definition takes the exception form, which
+   evaluates each `?` in place. *)
+and hoist environment ~within =
+  match Totality.hoistable_tries environment.totality ~typed:(totality_typed environment) ~within with
+  | Error first -> refuse environment first Hoist_breaks_order
+  | Ok tries ->
   let bind (t : expression) =
     match t.shape with
     | Try_or_return inner ->
@@ -1548,7 +1557,7 @@ and tail ?(wrap = false) environment (e : expression) : string option =
   | Return_expression _ when wrap -> refuse environment e Return_without_handler
   | Return_expression returned -> tail environment returned
   | If { condition; then_branch; else_branch = Some else_branch } ->
-    let* lets = hoist environment ~within:[ condition ] (direct_tries condition) in
+    let* lets = hoist environment ~within:[ condition ] in
     let condition = expression environment condition in
     let then_text = tail environment then_branch and else_text = tail environment else_branch in
     let* condition = condition in
@@ -1557,7 +1566,7 @@ and tail ?(wrap = false) environment (e : expression) : string option =
     Some (lets ^ Printf.sprintf "(if %s then %s\nelse %s)" condition (parenthesized then_text) (parenthesized else_text))
   | Match { scrutinee; branches } ->
     let builtin = builtin_called environment scrutinee in
-    let* lets = hoist environment ~within:[ scrutinee ] (direct_tries scrutinee) in
+    let* lets = hoist environment ~within:[ scrutinee ] in
     let scrutinee = expression environment scrutinee in
     let branch (b : branch) =
       let p = pattern ?builtin environment b.pattern and guard = Option.map (expression environment) b.guard and body = tail environment b.body in
@@ -1571,7 +1580,7 @@ and tail ?(wrap = false) environment (e : expression) : string option =
     let* branches = branches in
     Some (lets ^ Printf.sprintf "(match %s with\n%s)" scrutinee (String.concat "\n" branches))
   | _ ->
-    let* lets = hoist environment ~within:[ e ] (direct_tries e) in
+    let* lets = hoist environment ~within:[ e ] in
     let* text = expression environment e in
     (* Lifted (a value whose `?`s are inside its branches): each value is an Ok. *)
     Some (lets ^ if wrap then "Ok " ^ parenthesized text else text)
@@ -1591,7 +1600,7 @@ and tail_block ?(wrap = false) environment statements =
       environment.loop_count <- environment.loop_count + 1;
       let name = generated_name environment (Printf.sprintf "loop_%d" environment.loop_count) in
       let parameters = List.map (var_name environment) carried in
-      let* lets = hoist environment ~within:[ condition ] (direct_tries condition) in
+      let* lets = hoist environment ~within:[ condition ] in
       let condition = expression environment condition in
       let again =
         { loop_body with
@@ -1609,7 +1618,7 @@ and tail_block ?(wrap = false) environment statements =
       Some (Loops.text ~name ~parameters ~lets ~condition ~body ~continuation)
     | { shape = Return returned; _ } :: _ -> tail environment returned
     | ({ shape = Let { pattern = { shape = Binding name; _ } as bound_to; bound }; _ } : statement) :: rest
-      when direct_tries bound = [] && needs_return bound ->
+      when Totality.direct_tries bound = [] && needs_return bound ->
       (* A value whose `?`s sit inside its branches or blocks: lifted to a
          Try (each of its values an Ok), bound with let*, so a `?` inside
          ends the function as Roc's does. *)
@@ -1623,7 +1632,7 @@ and tail_block ?(wrap = false) environment statements =
     | { shape = Expression_statement { shape = If { condition; then_branch; else_branch = None }; _ }; _ } :: rest
       when always_returns then_branch ->
       (* `if c { ... return x }` then the rest: the rest is the else. *)
-      let* lets = hoist environment ~within:[ condition ] (direct_tries condition) in
+      let* lets = hoist environment ~within:[ condition ] in
       let condition = expression environment condition in
       let then_text = tail environment then_branch and rest_text = go rest in
       let* condition = condition in
@@ -1635,7 +1644,7 @@ and tail_block ?(wrap = false) environment statements =
            && List.length (List.filter (fun (b : branch) -> not (always_returns b.body)) branches) <= 1 ->
       (* A match whose branches return but one: that one goes on with the rest. *)
       let builtin = builtin_called environment scrutinee in
-      let* lets = hoist environment ~within:[ scrutinee ] (direct_tries scrutinee) in
+      let* lets = hoist environment ~within:[ scrutinee ] in
       let scrutinee = expression environment scrutinee in
       let branch (b : branch) =
         let p = pattern ?builtin environment b.pattern and guard = Option.map (expression environment) b.guard in
@@ -1657,7 +1666,7 @@ and tail_block ?(wrap = false) environment statements =
       let* branches = branches in
       Some (lets ^ Printf.sprintf "(match %s with\n%s)" scrutinee (String.concat "\n" branches))
     | (s : statement) :: rest ->
-      let* lets = hoist environment ~within:(statement_parts s) (statement_direct_tries s) in
+      let* lets = hoist environment ~within:(Totality.statement_within s) in
       let text = statement environment s in
       let rest_text = go rest in
       let* text = text in
@@ -2187,6 +2196,11 @@ let definition environment (d : definition) =
       | Some n -> refuse environment d.definition_value (Var_shadows_name n)
       | None -> Some ()
     in
+    let* () =
+      match var_shadowing_var body with
+      | Some variable -> refuse environment d.definition_value (Var_shadows_var variable)
+      | None -> Some ()
+    in
     (* The result position carries `?`, `return` and `while` loops (as local
        functions) with no exception; a trial says whether it carries this
        body. Where it can't, a `return` or `?` in a loop takes the
@@ -2201,9 +2215,9 @@ let definition environment (d : definition) =
       List.map (fun (r : Refusal.t) -> r.kind) (Refusal.all probe.refusals)
     in
     let carried_by_tail = probe_refusals = [] in
-    (* A `?` the result position would hoist past an operand that may raise
-       (hoist's Try_beside_raising) takes the exception form too, loop or not. *)
-    let reorders = probe_refusals <> [] && List.for_all (fun k -> k = Refusal.Try_beside_raising) probe_refusals in
+    (* A `?` the result position can't hoist and keep Roc's order
+       (hoist's Hoist_breaks_order) takes the exception form too, loop or not. *)
+    let reorders = probe_refusals <> [] && List.for_all (fun k -> k = Refusal.Hoist_breaks_order) probe_refusals in
     let exception_mode = (in_a_loop && not carried_by_tail) || reorders in
     let tail_recursive =
       List.exists
