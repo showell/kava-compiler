@@ -107,18 +107,19 @@ let class_refused parser refusal : ('a, Lexer.fault) result = Error (Parser_basi
    name after `class`), so a use before the declaration is known; a name
    declared twice is refused. *)
 let declared_class_names (tokens : Lexer.token list) : (string list, Lexer.fault) result =
-  let step found (current : Lexer.token) =
-    match found with
-    | Error _ -> found
-    | Ok (names, seen, after_class) ->
+  (* [names] newest first; [after_class] whether the token before was `class`. *)
+  let rec more names seen ~after_class (tokens : Lexer.token list) =
+    match tokens with
+    | [] -> Ok (List.rev names)
+    | current :: rest -> (
       let after_class_now = match current.kind with Name "class" -> true | _ -> false in
-      (match current.kind with
-       | Name text when after_class ->
-         if String_set.mem text seen then Error ({ why = class_refusal (Two_classes_named text); position = current.position } : Lexer.fault)
-         else Ok (text :: names, String_set.add text seen, after_class_now)
-       | _ -> Ok (names, seen, after_class_now))
+      match current.kind with
+      | Name text when after_class ->
+        if String_set.mem text seen then Error ({ why = class_refusal (Two_classes_named text); position = current.position } : Lexer.fault)
+        else more (text :: names) (String_set.add text seen) ~after_class:after_class_now rest
+      | _ -> more names seen ~after_class:after_class_now rest)
   in
-  Result.map (fun (names, _, _) -> List.rev names) (List.fold_left step (Ok ([], String_set.empty, false)) tokens)
+  more [] String_set.empty ~after_class:false tokens
 
 (* A class's parent: `extends` a class declared above, or none. *)
 let class_parent (parser : Parser_basics.state) : (Parser_basics.parent * Parser_basics.state, Lexer.fault) result =

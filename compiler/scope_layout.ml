@@ -11,39 +11,44 @@ module String_set = Set.Make (String)
 
 let redeclaration position name = Parser_basics.fault_at position ("SyntaxError: Identifier '" ^ name ^ "' has already been declared")
 
+(* A scope's layout so far: its names, newest first; every name it holds;
+   and the names `let` or `const` declared (lexical). *)
+type layout = { names : string list; held : String_set.t; lexical : String_set.t }
+
+(* [layout] with each of [names] declared by `let` or `const` at
+   [position], or the first redeclaration's fault; it stops there. *)
+let rec declare_lexical (layout : layout) position (names : string list) : (layout, Lexer.fault) result =
+  match names with
+  | [] -> Ok layout
+  | name :: rest ->
+    if String_set.mem name layout.held then Error (redeclaration position name)
+    else declare_lexical { names = name :: layout.names; held = String_set.add name layout.held; lexical = String_set.add name layout.lexical } position rest
+
+(* [layout] with each of [declarators] declared, stopping at the first fault. *)
+let rec declare_declarators (layout : layout) (declarators : Ast.declarator list) : (layout, Lexer.fault) result =
+  match declarators with
+  | [] -> Ok layout
+  | (declarator : Ast.declarator) :: rest -> (
+    match declare_lexical layout declarator.position (Ast.pattern_names declarator.pattern) with
+    | Ok layout -> declare_declarators layout rest
+    | Error _ as fault -> fault)
+
 (* The names [statements] declare, after [leading_names] (a function's
-   parameters), or the first redeclaration's fault. The layout so far is
-   the names, newest first, the names held and the names declared by `let`
-   or `const` (lexical). *)
+   parameters), or the first redeclaration's fault: the walk stops there. *)
 let scope_names (leading_names : string list) (statements : Ast.statement list) : (string list, Lexer.fault) result =
-  let declare_lexical (names, held, lexical) (declarator : Ast.declarator) =
-    List.fold_left
-      (fun layout name ->
-        match layout with
-        | Error _ -> layout
-        | Ok (names, held, lexical) ->
-          if String_set.mem name held then Error (redeclaration declarator.position name)
-          else Ok (name :: names, String_set.add name held, String_set.add name lexical))
-      (Ok (names, held, lexical))
-      (Ast.pattern_names declarator.pattern)
-  in
-  let declare layout (statement : Ast.statement) =
-    match (layout, statement) with
-    | Error _, _ -> layout
-    | Ok (names, held, lexical), Function_declaration (definition, _) ->
+  let rec declare (layout : layout) (statements : Ast.statement list) =
+    match statements with
+    | [] -> Ok (List.rev layout.names)
+    | Function_declaration (definition, _) :: rest ->
       let name = Ast.declared_name definition in
-      if String_set.mem name lexical then Error (redeclaration definition.position name)
-      else if String_set.mem name held then layout
-      else Ok (name :: names, String_set.add name held, lexical)
-    | Ok layout, Declare (_, declarators) ->
-      List.fold_left (fun layout declarator -> Result.bind layout (fun layout -> declare_lexical layout declarator)) (Ok layout) declarators
-    | Ok _, _ -> layout
+      if String_set.mem name layout.lexical then Error (redeclaration definition.position name)
+      else if String_set.mem name layout.held then declare layout rest
+      else declare { layout with names = name :: layout.names; held = String_set.add name layout.held } rest
+    | Declare (_, declarators) :: rest -> (
+      match declare_declarators layout declarators with Ok layout -> declare layout rest | Error _ as fault -> fault)
+    | _ :: rest -> declare layout rest
   in
-  let leading = List.fold_left (fun names name -> name :: names) [] leading_names in
-  let held = List.fold_left (fun held name -> String_set.add name held) String_set.empty leading_names in
-  Result.map
-    (fun (names, _, _) -> List.rev names)
-    (List.fold_left declare (Ok (leading, held, String_set.empty)) statements)
+  declare { names = List.rev leading_names; held = String_set.of_list leading_names; lexical = String_set.empty } statements
 
 (* The first name [names] holds twice, if any. *)
 let repeated_name (names : string list) =
