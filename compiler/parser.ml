@@ -29,8 +29,6 @@ type jump = Breaking | Continuing
 
 type pattern_mode = Declaring | Assigning
 
-type naming = Declared | Expressed
-
 (* An operator a binary level reads: its spelling and its tree. *)
 type operator_spelling = { punct : string; operator : Ast.binary_operator }
 
@@ -162,9 +160,7 @@ let rec statement parser : Ast.statement * state =
     | Punct ";" -> (Ast.Empty, next_state parser)
     | Name "let" -> declaration parser Ast.Let
     | Name "const" -> declaration parser Ast.Const
-    | Name "function" ->
-      let definition, after = function_rest (next_state parser) (current.position) Declared in
-      (Ast.Function_declaration (definition, Ast.Unresolved), after)
+    | Name "function" -> function_declaration parser
     | Name "if" -> if_statement parser
     | Name "while" ->
       let test, closed = parenthesized (next_state parser) in
@@ -597,12 +593,33 @@ and primary parser : Ast.expression * state =
   | Punct "@" -> refuse_here parser "unsupported: decorators"
   | other -> refuse_here parser ("expected an expression, found " ^ token_text other)
 
+(* `function name(parameters) { body }` as a statement: its name is required. *)
+and function_declaration parser : Ast.statement * state =
+  let site = current_position parser in
+  let onward = next_state parser in
+  if is_punct onward "*" then or_fault (refusal_here onward Generators);
+  let name, after_name =
+    match (current_token onward).kind with
+    | Name _ -> or_fault (name_here onward "a function's name")
+    | _ -> refuse_here onward "a function declaration without a name"
+  in
+  let definition, after = function_rest onward ~after_name ~name:(Some name) ~position:site in
+  (Ast.Function_declaration { name; definition; slot = Unresolved }, after)
+
 (* A function expression, [parser] at the token after `function`. A named
    one is wrapped in a call that declares its name, so its body can call
    itself by it. *)
 and function_expression parser site : Ast.expression * state =
-  let definition, after = function_rest parser site Expressed in
-  match definition.name with
+  if is_punct parser "*" then or_fault (refusal_here parser Generators);
+  let name, after_name =
+    match (current_token parser).kind with
+    | Name _ ->
+      let name, after = or_fault (name_here parser "a function's name") in
+      (Some name, after)
+    | _ -> (None, parser)
+  in
+  let definition, after = function_rest parser ~after_name ~name ~position:site in
+  match name with
   | None -> (Ast.Function definition, after)
   | Some name ->
     let self : Ast.declarator =
@@ -615,23 +632,13 @@ and function_expression parser site : Ast.expression * state =
     in
     (Ast.Call (Ast.Function wrapper, [], site), { after with functions = after.functions + 1 })
 
-(* A function after `function`: its name (an expression's may be left
-   out), its parameters and its body. The receiver of the code around it is
-   restored after. *)
-and function_rest parser position naming : Ast.function_definition * state =
-  if is_punct parser "*" then or_fault (refusal_here parser Generators)
-  else begin
-    let name, after_name =
-      match (current_token parser).kind with
-      | Name _ ->
-        let name, after = or_fault (name_here parser "a function's name") in
-        (Some name, after)
-      | _ -> ( match naming with Declared -> refuse_here parser "a function declaration without a name" | Expressed -> (None, parser))
-    in
-    let parameters, after_parameters = parameter_list { after_name with receiver = Outside_class } in
-    let definition, after = function_body after_parameters ~name ~parameters ~position ~functions_before:after_name.functions in
-    (definition, { after with receiver = parser.receiver })
-  end
+(* A function's parameters and body, from [after_name], the state past
+   its name (or at its `(` when it has none); [parser] is the state after
+   `function`, whose receiver is restored after. *)
+and function_rest parser ~after_name ~name ~position : Ast.function_definition * state =
+  let parameters, after_parameters = parameter_list { after_name with receiver = Outside_class } in
+  let definition, after = function_body after_parameters ~name ~parameters ~position ~functions_before:after_name.functions in
+  (definition, { after with receiver = parser.receiver })
 
 (* The callee of `new`: a primary and its members and indexes, no calls. *)
 and new_callee parser : Ast.expression * state =

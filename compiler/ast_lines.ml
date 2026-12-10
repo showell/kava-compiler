@@ -168,7 +168,7 @@ and print_statement printer ~parent ~field (statement : Ast.statement) =
     let id = print_node printer ~parent ~field "Declare" in
     print_attribute printer ~parent:id ~field:"1" [ binding_text binding ];
     declarators |> List.iter (fun declarator -> print_declarator printer ~parent:id ~field:"2" declarator)
-  | Function_declaration (definition, slot) ->
+  | Function_declaration { definition; slot; _ } ->
     let id = print_node printer ~parent ~field "FunctionDeclaration" in
     print_function printer ~parent:id ~field:"1" definition;
     print_attribute printer ~parent:id ~field:"2" (slot_parts slot)

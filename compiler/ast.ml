@@ -53,7 +53,11 @@ and property_pattern = { key : Rstr.t; value : defaulted_pattern }
 
 and target = To_name of Rstr.t * slot * Lexer.source_position | To_member of expression * Rstr.t | To_index of expression * expression
 
-and statement = Expression of expression | Declare of binding * declarator list | Function_declaration of function_definition * slot | If of expression * statement * statement | While of while_loop | For of for_loop | For_of of for_of_loop | Block_statement of block | Return of expression | Throw of expression * Lexer.source_position | Try of try_statement | Switch of switch_statement | Break of label option | Continue of label option | Labelled of label * statement | Empty
+and statement = Expression of expression | Declare of binding * declarator list | Function_declaration of function_declaration | If of expression * statement * statement | While of while_loop | For of for_loop | For_of of for_of_loop | Block_statement of block | Return of expression | Throw of expression * Lexer.source_position | Try of try_statement | Switch of switch_statement | Break of label option | Continue of label option | Labelled of label * statement | Empty
+
+(* A function declaration: its name (its definition's too, which is never
+   None here), its function, and the slot the name is bound in. *)
+and function_declaration = { name : Rstr.t; definition : function_definition; slot : slot }
 
 (* A label's number: its place among the labels in force where it is used. *)
 and label = int
@@ -105,10 +109,6 @@ let pattern_names (pattern : pattern) : Rstr.t list =
       add_rest (List.fold_left (fun names (property : property_pattern) -> add names property.value.pattern) names properties) rest
   and add_rest names rest = match rest with Some inner -> add names inner | None -> names in
   (List.rev (add [] pattern))
-
-(* A function declaration's name: the parser declares none without one. *)
-let declared_name (definition : function_definition) : Rstr.t =
-  match definition.name with Some name -> name | None -> invalid_arg "Ast.declared_name: a declared function without a name, which the parser never makes"
 
 (* The names a program may use without declaring them: the core's, and in
    a canvas program the canvas's after them. *)

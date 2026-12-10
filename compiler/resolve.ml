@@ -47,7 +47,8 @@ and statement (scopes : scopes) (source : Ast.statement) : Ast.statement =
   match source with
   | Expression tree -> Expression (expression scopes tree)
   | Declare (binding, declarations) -> Declare (binding, List.map (declarator scopes) declarations)
-  | Function_declaration (definition, _) -> Function_declaration (function_definition scopes definition, slot scopes (Ast.declared_name definition))
+  | Function_declaration declared ->
+    Function_declaration { declared with definition = function_definition scopes declared.definition; slot = slot scopes declared.name }
   | If (test, yes, no) -> If (expression scopes test, statement scopes yes, statement scopes no)
   | While loop -> While { loop with test = expression scopes loop.test; body = statement scopes loop.body }
   | For loop ->
