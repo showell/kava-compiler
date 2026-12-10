@@ -195,5 +195,35 @@ let () =
   check_outcome "plus" "\"a\" + o;" "parsed";
   check_outcome "the lexer's fault, before the parse" "let s = \"open;" "1:9 a string that never ends";
   check_outcome "a class named twice, before the parse" "class A {} class A {}" "1:18 unsupported: two classes named `A`";
+  (* Resolve's slots, read from the printed tree: the last read or write of
+     a name. The oracles are written with the core library alone, so the
+     canvas's names have no oracle (docs/GATES.md). *)
+  let slot_of library text name =
+    match Parser.program_of text library with
+    | Error (fault : Lexer.fault) -> "fault: " ^ fault.why
+    | Ok program ->
+      let printed = Array.of_list (String.split_on_char '\n' (Ast_lines.lines_of (Ok program))) in
+      let found = ref "none" in
+      Array.iteri
+        (fun i line ->
+          match String.split_on_char '\t' line with
+          | [ "a"; id; "1"; text ] when text = name && i + 1 < Array.length printed -> (
+            match String.split_on_char '\t' printed.(i + 1) with
+            | "a" :: next :: "2" :: slot when next = id -> found := String.concat " " slot
+            | _ -> ())
+          | _ -> ())
+        printed;
+      !found
+  in
+  check "a canvas name in a canvas program is global, after the core's" (slot_of Ast.Canvas "fill;" "fill" = "Global 20");
+  check "a canvas name in a core program is undeclared" (slot_of Ast.Core "fill;" "fill" = "Undeclared");
+  check "a core name is global" (slot_of Ast.Core "console;" "console" = "Global 0");
+  check "a name one function out is one hop away" (slot_of Ast.Core "let a = 1; function f(p) { return a; }" "a" = "Local 1 0");
+  check "a parameter of its name shadows it" (slot_of Ast.Core "let a = 1; function f(a) { return a; }" "a" = "Local 0 0");
+  check "a local shadows a global" (slot_of Ast.Core "let console = 1; console;" "console" = "Local 0 0");
+  check "a block without names is no scope" (slot_of Ast.Core "let a = 1; { a; }" "a" = "Local 0 0");
+  check "a block with names is a scope" (slot_of Ast.Core "let a = 1; { let b = 2; a; }" "a" = "Local 1 0");
+  check "a for-of's iterable is read outside the loop's scope" (slot_of Ast.Core "let a = 1; for (const b of a) {}" "a" = "Local 0 0");
+  check "a for-of's body is read inside it" (slot_of Ast.Core "let a = 1; for (const b of c) { a; }" "a" = "Local 1 0");
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1
