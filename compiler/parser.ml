@@ -106,7 +106,7 @@ let target_here parser ~tree ~position : Ast.target =
   match target with
   | To_name (text, _, _) ->
     if text = "this" then refuse "SyntaxError: Invalid left-hand side in assignment"
-    else if List.mem text parser.class_names then refuse (Class_desugaring.class_refusal (Assigns_class text))
+    else if is_class_name parser text then refuse (Class_desugaring.class_refusal (Assigns_class text))
     else if Class_desugaring.is_static_name text then refuse (Class_desugaring.class_refusal Assigns_static)
     else target
   | To_member _ | To_index _ -> target
@@ -246,7 +246,7 @@ and class_declaration parser : Ast.statement * state =
   let body, after_body = class_body opened parent in
   let desugared = Class_desugaring.class_desugared ~name ~parent ~body ~position:site in
   let after =
-    { after_body with functions = after_body.functions + desugared_functions; classes = after_body.classes @ [ desugared.parsed_class ] }
+    { after_body with functions = after_body.functions + desugared_functions; classes = String_map.add name desugared.parsed_class after_body.classes }
   in
   (Ast.Declare (Ast.Let, desugared.declarators), after)
 
@@ -433,7 +433,7 @@ and relational parser : Ast.expression * state =
     let site = current_position after in
     let class_at = next_state after in
     match (current_token class_at).kind with
-    | Name name when List.mem name class_at.class_names ->
+    | Name name when is_class_name class_at name ->
       (Ast.Instance_of (tree, Ast.Name (name, Unresolved, current_position class_at), name, site), next_state class_at)
     | _ -> or_fault (Class_desugaring.class_refused after Instanceof_other)
   end
@@ -581,7 +581,7 @@ and primary parser : Ast.expression * state =
     let callee, after_callee = new_callee after in
     let given, after_given = if is_punct after_callee "(" then arguments after_callee else ([], after_callee) in
     match callee with
-    | Ast.Name (name, _, _) when List.mem name after_callee.class_names -> (Ast.Call (callee, given, site), after_given)
+    | Ast.Name (name, _, _) when is_class_name after_callee name -> (Ast.Call (callee, given, site), after_given)
     | _ -> (Ast.New (callee, given, site), after_given))
   | Name "function" -> function_expression after site
   | Name text -> if is_reserved text then refuse_here parser ("`" ^ text ^ "` can't start an expression") else (Ast.Name (text, Unresolved, site), after)
@@ -802,7 +802,7 @@ and object_pattern parser mode : Ast.pattern * state =
         if is_punct after_key ":" then pattern (next_state after_key) mode
         else
           match current.kind with
-          | Name text when List.mem text parser.class_names -> refuse_here state (class_redeclared text)
+          | Name text when is_class_name parser text -> refuse_here state (class_redeclared text)
           | Name text when not (is_reserved text) -> (Ast.Leaf (To_name (text, Unresolved, site)), after_key)
           | _ -> or_fault (refusal_here after_key Colon_expected)
       in

@@ -8,6 +8,9 @@
    count are plain ints (docs/GATES.md, the number divergence report): they
    count tokens of a text in memory, so they never come near 2^62. *)
 
+module String_set = Set.Make (String)
+module String_map = Map.Make (String)
+
 type enclosure = Looping | Switching | Loop_label of string | Block_label of string
 
 (* A class the parser has read: its name, its lineage (its name, then its
@@ -28,15 +31,16 @@ type receiver = Outside_class | Constructing of class_code | In_method of class_
    list, and [start] converts it once. The last token is always the lexer's End. [close_indices] is built once with
    them: at each opening bracket's index, the index of the bracket that
    closes it (any of `)`, `]` or `}`, as the Roc counts them), or of End
-   when none does. *)
+   when none does. [class_names] holds every class the program declares
+   (read before the parse); [classes], each class parsed so far, by name. *)
 type state = {
   tokens : Lexer.token array;
   close_indices : int array;
   token_index : int;
   functions : int;
   enclosing : enclosure list;
-  class_names : string list;
-  classes : parsed_class list;
+  class_names : String_set.t;
+  classes : parsed_class String_map.t;
   receiver : receiver;
 }
 
@@ -68,10 +72,16 @@ let start (tokens : Lexer.token list) ~(class_names : string list) : state =
   let tokens = Array.of_list tokens in
   let count = Array.length tokens in
   if count > 0 && tokens.(count - 1).kind = End then
-    { tokens; close_indices = bracket_close_indices tokens; token_index = 0; functions = 0; enclosing = []; class_names; classes = []; receiver = Outside_class }
+    { tokens; close_indices = bracket_close_indices tokens; token_index = 0; functions = 0; enclosing = []; class_names = String_set.of_list class_names; classes = String_map.empty; receiver = Outside_class }
   else invalid_arg "Parser_basics.start: the tokens must end with End"
 
 type refusal = Accessors | Generators | Computed_names | Private_names | Colon_expected
+
+(* Whether [name] is a class's name, declared anywhere in the program. *)
+let is_class_name (parser : state) name : bool = String_set.mem name parser.class_names
+
+(* The class named [name], when one is parsed already. *)
+let parsed_class_named (parser : state) name : parsed_class option = String_map.find_opt name parser.classes
 
 let state_inside (parser : state) enclosure = { parser with enclosing = parser.enclosing @ [ enclosure ] }
 
@@ -153,7 +163,7 @@ let is_reserved text : bool = List.mem text reserved_words
 let name_here (parser : state) what : (string * state, Lexer.fault) result =
   match (current_token parser).kind with
   | Name text when is_reserved text -> Error (fault_here parser ("`" ^ text ^ "` is a reserved word, not " ^ what))
-  | Name text when List.mem text parser.class_names -> Error (fault_here parser (class_redeclared text))
+  | Name text when is_class_name parser text -> Error (fault_here parser (class_redeclared text))
   | Name text -> Ok (text, next_state parser)
   | other -> Error (fault_here parser ("expected " ^ what ^ ", found " ^ token_text other))
 

@@ -127,7 +127,7 @@ let class_parent (parser : Parser_basics.state) : (Parser_basics.parent * Parser
     let onward = Parser_basics.next_state parser in
     match (Parser_basics.current_token onward).kind with
     | Name text -> (
-      match List.find_opt (fun (parsed : Parser_basics.parsed_class) -> parsed.name = text) parser.classes with
+      match Parser_basics.parsed_class_named parser text with
       | Some parent -> Ok (Extends parent, Parser_basics.next_state onward)
       | None -> class_refused onward Extends_other)
     | _ -> class_refused onward Extends_other
@@ -314,8 +314,8 @@ let class_desugared ~name ~(parent : Parser_basics.parent) ~(body : class_body) 
 let member_read (parser : Parser_basics.state) ~receiver ~key ~position : Ast.expression =
   let static_name =
     match receiver with
-    | Ast.Name (class_name, _, _) when List.mem class_name parser.class_names -> (
-      match List.find_opt (fun (parsed : Parser_basics.parsed_class) -> parsed.name = class_name) parser.classes with
+    | Ast.Name (class_name, _, _) when Parser_basics.is_class_name parser class_name -> (
+      match Parser_basics.parsed_class_named parser class_name with
       | Some parsed when List.mem key parsed.statics -> Some (static_name class_name key)
       | _ -> None)
     | _ -> None
