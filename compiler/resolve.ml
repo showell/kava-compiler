@@ -14,7 +14,7 @@ module Places = Map.Make (String)
 
 (* The scopes around a node: the frames, innermost first, and outside them
    all the library's names. *)
-type scopes = { frames : int Places.t list; builtin_names : int Places.t }
+type scopes = { frames : int Places.t list; globals : int Places.t }
 
 (* A scope's names, each with its index; a name listed twice keeps its
    first index. *)
@@ -34,20 +34,20 @@ let slot (scopes : scopes) (name : Rstr.t) : Ast.slot =
     match frames with
     | places :: outer -> (
       match Places.find_opt name places with Some index -> Ast.Local { hops; index } | None -> find (hops + 1) outer)
-    | [] -> ( match Places.find_opt name scopes.builtin_names with Some index -> Ast.Global index | None -> Ast.Undeclared)
+    | [] -> ( match Places.find_opt name scopes.globals with Some index -> Ast.Global index | None -> Ast.Undeclared)
   in
   find 0 scopes.frames
 
-let rec block (scopes : scopes) (tree_block : Ast.block) : Ast.block =
-  let inner = match tree_block.scoping with Scoped names -> enter scopes names | Unscoped -> scopes in
-  { tree_block with statements = List.map (statement inner) tree_block.statements }
+let rec block (scopes : scopes) (block : Ast.block) : Ast.block =
+  let inner = match block.scoping with Scoped names -> enter scopes names | Unscoped -> scopes in
+  { block with statements = List.map (statement inner) block.statements }
 
 (* One case for each statement form: long, as a dispatcher is. *)
 and statement (scopes : scopes) (source : Ast.statement) : Ast.statement =
   match source with
   | Expression tree -> Expression (expression scopes tree)
   | Declare (binding, declarations) -> Declare (binding, List.map (declarator scopes) declarations)
-  | Function_declaration (definition, _) -> Function_declaration (fun_ scopes definition, slot scopes definition.name)
+  | Function_declaration (definition, _) -> Function_declaration (function_definition scopes definition, slot scopes definition.name)
   | If (test, yes, no) -> If (expression scopes test, statement scopes yes, statement scopes no)
   | While loop -> While { loop with test = expression scopes loop.test; body = statement scopes loop.body }
   | For loop ->
@@ -70,7 +70,7 @@ and statement (scopes : scopes) (source : Ast.statement) : Ast.statement =
         iterable = expression scopes loop.iterable;
         body = statement inner loop.body;
       }
-  | Block_statement tree_block -> Block_statement (block scopes tree_block)
+  | Block_statement inner -> Block_statement (block scopes inner)
   | Return tree -> Return (expression scopes tree)
   | Throw (tree, site) -> Throw (expression scopes tree, site)
   | Switch switch ->
@@ -115,7 +115,7 @@ and expression (scopes : scopes) (tree : Ast.expression) : Ast.expression =
   | (Number _ | Text _ | Boolean _ | Null | Undefined) as unchanged -> unchanged
   | Template (texts, parts, places) -> Template (texts, List.map each parts, places)
   | Name (name, _, site) -> Name (name, slot scopes name, site)
-  | Array_lit (items, at) -> Array_lit (List.map (element scopes) items, at)
+  | Array_lit (items, position) -> Array_lit (List.map (element scopes) items, position)
   | Object_lit parts ->
     Object_lit
       (parts |> List.map (fun (part : Ast.object_part) : Ast.object_part ->
@@ -128,24 +128,24 @@ and expression (scopes : scopes) (tree : Ast.expression) : Ast.expression =
   | Conditional (test, yes, no) -> Conditional (each test, each yes, each no)
   | Assign (assigned, operator, value, site) -> Assign (target scopes assigned, operator, each value, site)
   | Update (assigned, step, fixity, site) -> Update (target scopes assigned, step, fixity, site)
-  | Member (object_, key, site) -> Member (each object_, key, site)
-  | Index (object_, key, site) -> Index (each object_, each key, site)
+  | Member (receiver, key, site) -> Member (each receiver, key, site)
+  | Index (receiver, key, site) -> Index (each receiver, each key, site)
   | Call (callee, arguments, site) -> Call (each callee, List.map (element scopes) arguments, site)
-  | Function definition -> Function (fun_ scopes definition)
-  | Optional_member (object_, key, site) -> Optional_member (each object_, key, site)
-  | Optional_index (object_, key, site) -> Optional_index (each object_, each key, site)
+  | Function definition -> Function (function_definition scopes definition)
+  | Optional_member (receiver, key, site) -> Optional_member (each receiver, key, site)
+  | Optional_index (receiver, key, site) -> Optional_index (each receiver, each key, site)
   | Optional_call (callee, arguments, site) -> Optional_call (each callee, List.map (element scopes) arguments, site)
   | Chain chain -> Chain (each chain)
   | New (callee, arguments, site) -> New (each callee, List.map (element scopes) arguments, site)
   | Instance (classes, methods) -> Instance (classes, each methods)
-  | Instance_of (value, class_, name, site) -> Instance_of (each value, each class_, name, site)
+  | Instance_of (value, class_expression, name, site) -> Instance_of (each value, each class_expression, name, site)
   | Destructure (assigned, value, site) -> Destructure (pattern scopes assigned, each value, site)
 
 and element (scopes : scopes) (given : Ast.element) : Ast.element =
   match given with Single tree -> Single (expression scopes tree) | Spread (tree, site) -> Spread (expression scopes tree, site)
 
 (* A function's parameters and body are read inside its own scope. *)
-and fun_ (scopes : scopes) (definition : Ast.function_definition) : Ast.function_definition =
+and function_definition (scopes : scopes) (definition : Ast.function_definition) : Ast.function_definition =
   let inner = enter scopes definition.names in
   {
     definition with
@@ -155,7 +155,7 @@ and fun_ (scopes : scopes) (definition : Ast.function_definition) : Ast.function
         binding =
           (match definition.parameters.binding with
            | Plain -> Plain
-           | Patterned { items; rest } -> Ast.Patterned { items = List.map (defaulted_pattern inner) items; rest = pattern_rest inner rest });
+           | Patterned { items; rest } -> Ast.Patterned { items = List.map (defaulted_pattern inner) items; rest = Option.map (pattern inner) rest });
       };
     statements = List.map (statement inner) definition.statements;
   }
@@ -167,25 +167,21 @@ and pattern (scopes : scopes) (given : Ast.pattern) : Ast.pattern =
     let item (each : Ast.array_item) : Ast.array_item =
       match each with Hole -> Hole | Item item -> Item (defaulted_pattern scopes item)
     in
-    Array_pattern (List.map item items, pattern_rest scopes rest)
+    Array_pattern (List.map item items, Option.map (pattern scopes) rest)
   | Object_pattern (properties, rest) ->
     let property (each : Ast.property_pattern) : Ast.property_pattern =
       { each with value = defaulted_pattern scopes each.value }
     in
-    Object_pattern (List.map property properties, pattern_rest scopes rest)
+    Object_pattern (List.map property properties, Option.map (pattern scopes) rest)
 
 and defaulted_pattern (scopes : scopes) ({ pattern = bound; default } : Ast.defaulted_pattern) : Ast.defaulted_pattern =
-  { pattern = pattern scopes bound; default = pattern_default scopes default }
-
-and pattern_default (scopes : scopes) (given : Ast.expression option) : Ast.expression option = Option.map (expression scopes) given
-
-and pattern_rest (scopes : scopes) (given : Ast.pattern option) : Ast.pattern option = Option.map (pattern scopes) given
+  { pattern = pattern scopes bound; default = Option.map (expression scopes) default }
 
 and target (scopes : scopes) (assigned : Ast.target) : Ast.target =
   match assigned with
   | To_name (name, _, site) -> To_name (name, slot scopes name, site)
-  | To_member (object_, key) -> To_member (expression scopes object_, key)
-  | To_index (object_, key) -> To_index (expression scopes object_, expression scopes key)
+  | To_member (receiver, key) -> To_member (expression scopes receiver, key)
+  | To_index (receiver, key) -> To_index (expression scopes receiver, expression scopes key)
 
 let program (tree : Ast.program) (library : Ast.library) : Ast.program =
-  block { frames = []; builtin_names = frame (Ast.global_names_of library) } tree
+  block { frames = []; globals = frame (Ast.global_names_of library) } tree
