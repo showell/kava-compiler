@@ -1256,6 +1256,8 @@ let () =
   check "not for a pair's fields" (converted ~pairs:[ [ "b"; "a" ] ] [ f_ab; ("M", caller (literal [ "a"; "b" ])) ] = []);
   check "not when never called" (converted [ f_ab ] = []);
   let nested = ("M", { (taking "f" [ "a" ] (variable "a")) with definition_value = node (Lambda { parameters = [ node (Record_pattern [ ("a", node (Tuple_pattern [])) ]) ]; body = variable "a" }) }) in
+  check "not an empty record (`|{}|`, called with `{}`)" (converted [ ("M", taking "f" [] (variable "x")); ("M", caller (literal [])) ] = []);
+  check "a one-field record is" (converted [ ("M", taking "f" [ "a" ] (variable "a")); ("M", caller (literal [ "a" ])) ] = [ (("M", "f"), 0) ]);
   check "not when a field's pattern is more than a name" (converted [ nested; ("M", caller (literal [ "a" ])) ] = []);
   let labelled_env = { (environment ()) with named_arguments = { Named_arguments.converted = [ (("M", "f"), 0) ] } } in
   check "the call passes labels"

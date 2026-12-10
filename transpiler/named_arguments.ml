@@ -8,7 +8,8 @@
    function take labelled arguments (`~start ~operand`), and that is what
    this decides: a parameter becomes labelled arguments when
 
-   - its pattern is a record pattern whose every field binds a name or `_`,
+   - its pattern is a record pattern of one field or more, each binding a
+     name or `_`,
      and its field names are no pair (port/pairs.txt has its own rule);
    - its function is in a module the run translates (not a cut-over one)
      and is no entry point, which code outside the run calls;
@@ -30,11 +31,13 @@ type t = { converted : ((string * string) * int) list  (** (module, function) an
 
 let empty = { converted = [] }
 
-(* A record pattern's field names, when it is plain: every field binds a
-   name or `_`. *)
+(* A record pattern's field names, when it is plain: at least one field (no
+   labels would make the function a value, run when its module loads: Roc's
+   `|{}|`, as roc-ast reads it, is a record pattern of no fields), and
+   every field binds a name or `_`. *)
 let plain_fields (p : pattern) =
   match p.shape with
-  | Record_pattern fields when List.for_all (fun (_, (b : pattern)) -> match b.shape with Binding _ | Wildcard -> true | _ -> false) fields ->
+  | Record_pattern fields when fields <> [] && List.for_all (fun (_, (b : pattern)) -> match b.shape with Binding _ | Wildcard -> true | _ -> false) fields ->
     Some (List.sort compare (List.map fst fields))
   | _ -> None
 
