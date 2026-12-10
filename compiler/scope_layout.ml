@@ -1,6 +1,6 @@
 (* Cut over from the transpiler's output for js/roc/ScopeLayout.roc at commit
    18dec86; owned and improved by hand since (docs/PLAN.md, "The cutover,
-   layer by layer"). The suspicion markers are where improvement starts. *)
+   layer by layer"). *)
 
 (* Scope layout, as the parser builds it: the names a block (or a function,
    or a `for`) declares, in order, and the redeclarations JavaScript

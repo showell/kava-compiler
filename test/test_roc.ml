@@ -325,6 +325,8 @@ let () =
         (match F64.from_str spelled with Ok _ | Error F64.Bad_num_str -> true | exception Crash.Crash _ -> false))
     [ "0"; "7"; "123"; "123."; "1.5"; "0.5"; "0.000001"; "1e5"; "1E5"; "1e+5"; "1e-5"; "1.e5"; "1.5E-300"; "1e999"; "4e-400";
       "123456789012345678901234567890"; "9007199254740993"; "0.1e1" ];
+  check "Rlist.to_array, in order" (Rlist.to_array (Rlist.of_list (ints 40)) = Array.of_list (ints 40));
+  check "Rlist.to_array, empty" (Rlist.to_array Rlist.empty = [||]);
   (* Rbuilder: not a Roc builtin, but it must keep a Str's value meaning. *)
   let start = Rbuilder.of_string "kava-tree 1\n" in
   let one = Rbuilder.append start "n\t0\n" in

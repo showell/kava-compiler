@@ -179,3 +179,16 @@ let fold_left f init t =
   let acc = ref init in
   iter t (fun item -> acc := f !acc item);
   !acc
+
+(* Not a Roc builtin: the items as an OCaml array, in order, for hand-owned
+   code that reads them by index (docs/builtins.md, "Conversions for
+   hand-owned code"). *)
+let to_array t =
+  if t.count = 0 then [||]
+  else
+    let items = Array.make t.count (unsafe_get t 0) in
+    let at = ref 0 in
+    iter t (fun item ->
+        items.(!at) <- item;
+        incr at);
+    items

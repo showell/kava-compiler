@@ -380,29 +380,3 @@ let tokens_of (text : Rstr.t) : (token Rlist.t, fault) result =
   else if not (String.is_valid_utf_8 text) then Error { why = "a source that is not UTF-8"; position = { line = 1; column = 1 } }
   else scan { at = 0; line = 1; line_start = 0; depth = 0; open_templates = Rlist.empty; tokens = Rlist.empty; before = New_line }
 
-(* Roc's derived equality for the token kinds, which the parser compares;
-   moved here from generated/equality.ml when the parser layer was cut over. *)
-let rec token_kind_is_eq (a : token_kind) (b : token_kind) =
-match (a, b) with
-| Number (x1, x2), Number (y1, y2) -> F64.is_eq x1 y1 && spelling_is_eq x2 y2
-| Text (x1), Text (y1) -> Rstr.is_eq x1 y1
-| Name (x1), Name (y1) -> Rstr.is_eq x1 y1
-| Punct (x1), Punct (y1) -> Rstr.is_eq x1 y1
-| Template_whole (x1), Template_whole (y1) -> Rstr.is_eq x1 y1
-| Template_head (x1), Template_head (y1) -> Rstr.is_eq x1 y1
-| Template_middle (x1), Template_middle (y1) -> Rstr.is_eq x1 y1
-| Template_tail (x1), Template_tail (y1) -> Rstr.is_eq x1 y1
-| End, End -> true
-| _ -> false
-
-and break_is_eq (a : break) (b : break) =
-match (a, b) with
-| Same_line, Same_line -> true
-| New_line, New_line -> true
-| _ -> false
-
-and spelling_is_eq (a : spelling) (b : spelling) =
-match (a, b) with
-| Integer, Integer -> true
-| Decimal, Decimal -> true
-| _ -> false

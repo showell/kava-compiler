@@ -207,6 +207,15 @@ append to a uniquely held Str), and an append to an older one copies that
 version's bytes first. So a builder used linearly costs O(its text) in all,
 and any other use costs a copy, never a wrong answer.
 
+## Conversions for hand-owned code
+
+Not Roc builtins either: what code past its cutover (compiler/) needs to
+leave the library's types for OCaml's, each named with its user.
+
+| Function | What it gives | Used by |
+|---|---|---|
+| `Rlist.to_array` | the items as an array, in order | `Parser_basics.start` (the parser's tokens) |
+
 ## Box: `Roc.Rbox`
 
 | Builtin | Roc meaning | Use | Roc |

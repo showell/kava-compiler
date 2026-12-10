@@ -17,9 +17,7 @@ let fault_of text = match Lexer.tokens_of text with Ok _ -> None | Error (fault 
 let state_of text : Parser_basics.state =
   match Lexer.tokens_of text with
   | Error _ -> failwith ("the lexer refused " ^ text)
-  | Ok tokens ->
-    { tokens = Array.of_list (List.rev (Roc.Rlist.fold_left (fun listed token -> token :: listed) [] tokens)); token_index = 0;
-      functions = 0; enclosing = Roc.Rlist.empty; class_names = Roc.Rlist.empty; classes = Roc.Rlist.empty; receiver = No_receiver }
+  | Ok tokens -> Parser_basics.start tokens ~class_names:Roc.Rlist.empty
 
 let () =
   check "a Latin-1 byte in a string is a fault" (fault_of "let s = \"caf\xe9\";" = Some "a source that is not UTF-8");
@@ -77,5 +75,18 @@ let () =
   check "super.m of a method the parent lacks is refused"
     (parse_fault "class A { m() {} } class B extends A { n() { return super.n(); } }" = "unsupported: `super.n`, which no parent class has");
   check "extends of a class not declared above is refused" (parse_fault "class B extends A {}" = "unsupported: `extends` of anything but a class declared above");
+  (* The review's gaps. *)
+  check "a fault's position: the second `A` of `class A {} class A {}`"
+    (match Parser.unresolved_program_of "class A {} class A {}" with
+     | Error fault -> fault.position = { line = 1; column = 18 }
+     | Ok _ -> false);
+  check "a parameter's name declared again by `let` is refused"
+    (parse_fault "function f(a) { let a = 1; }" = "SyntaxError: Identifier 'a' has already been declared");
+  check "a parameter's name declared again by a function parses" (parse_fault "function f(a) { function a() {} }" = "parsed");
+  check "Number#toString of 1e17" (Number_text.text_for 1e17 = "100000000000000000");
+  let tokens = match Lexer.tokens_of "a" with Ok tokens -> tokens | Error _ -> Roc.Rlist.empty in
+  check "the parser starts on tokens that end with End" (Parser_basics.is_end (Parser_basics.next_state (Parser_basics.start tokens ~class_names:Roc.Rlist.empty)));
+  check "tokens without End are refused"
+    (match Parser_basics.start (Roc.Rlist.drop_last tokens 1) ~class_names:Roc.Rlist.empty with _ -> false | exception Roc.Crash.Crash _ -> true);
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

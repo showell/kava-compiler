@@ -104,13 +104,6 @@ type library = Core | Canvas
 
 type program = block
 
-let binding_is_eq (a : binding) (b : binding) =
-match (a, b) with
-| Let, Let -> true
-| Const, Const -> true
-| Self_name, Self_name -> true
-| _ -> false
-
 let rec pattern_names (pattern : pattern) : Rstr.t Rlist.t =
 begin
 let rest_names = (fun rest ->

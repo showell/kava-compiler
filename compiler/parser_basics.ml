@@ -1,6 +1,6 @@
 (* Cut over from the transpiler's output for js/roc/ParserBasics.roc at commit
    18dec86; owned and improved by hand since (docs/PLAN.md, "The cutover,
-   layer by layer"). The suspicion markers are where improvement starts. *)
+   layer by layer"). *)
 
 (* The parser's state and its small steps: the current token, lookahead,
    the shared fault texts, and the scans that look ahead to a matching
@@ -33,21 +33,25 @@ type state = {
   receiver : receiver;
 }
 
+(* The state at the first token. The lexer always ends its tokens with End,
+   which every lookahead counts on; tokens without it are refused. *)
+let start (tokens : Lexer.token Rlist.t) ~(class_names : string Rlist.t) : state =
+  match Rlist.last tokens with
+  | Ok { kind = End; _ } ->
+    { tokens = Rlist.to_array tokens; token_index = 0; functions = 0; enclosing = Rlist.empty; class_names; classes = Rlist.empty; receiver = No_receiver }
+  | _ -> Crash.crash "ParserBasics.start: the tokens must end with End"
+
 type 'a parsed = { parser : state; value : 'a }
 
 type parsed_expression = (Ast.expression parsed, Lexer.fault) result
 
 type refusal = Accessors | Generators | Computed_names | Private_names | Colon_expected
 
-let enclosure_is_eq (a : enclosure) (b : enclosure) =
-  match (a, b) with
-  | Looping, Looping | Switching, Switching -> true
-  | Loop_label x, Loop_label y | Block_label x, Block_label y -> String.equal x y
-  | _ -> false
-
 let state_inside (parser : state) enclosure = { parser with enclosing = Rlist.append parser.enclosing enclosure }
 
-let state_outside (after : state) (before : state) = { after with enclosing = before.enclosing }
+(* The state after a construct ([inner], parsed inside its enclosure) with
+   the enclosures of the state before it ([outer]) again. *)
+let state_outside ~(inner : state) ~(outer : state) = { inner with enclosing = outer.enclosing }
 
 (* The labels in force, outermost first. *)
 let label_names (enclosing : enclosure Rlist.t) =
@@ -73,13 +77,13 @@ let current_token (parser : state) =
 let next_token (parser : state) =
   match token_at parser (parser.token_index + 1) with Some token -> token | None -> current_token parser
 
-let is_end parser = match (current_token parser).kind with End -> true | _ -> false
+let is_end parser = (current_token parser).kind = End
 
 let next_state parser = if is_end parser then parser else { parser with token_index = parser.token_index + 1 }
 
-let is_punct parser text = Lexer.token_kind_is_eq (current_token parser).kind (Punct text)
+let is_punct parser text = (current_token parser).kind = Punct text
 
-let is_word parser text = Lexer.token_kind_is_eq (current_token parser).kind (Name text)
+let is_word parser text = (current_token parser).kind = Name text
 
 let position_of_token (current : Lexer.token) = current.position
 
@@ -108,7 +112,7 @@ let expect_punct parser text =
 let end_of_statement parser =
   let current = current_token parser in
   if is_punct parser ";" then Ok (next_state parser)
-  else if is_punct parser "}" || (match current.kind with End -> true | _ -> false) || current.before = New_line then Ok parser
+  else if is_punct parser "}" || current.kind = End || current.before = New_line then Ok parser
   else Error (fault_here parser ("expected `;` or a line break, found " ^ token_text current.kind))
 
 let class_redeclared name = "unsupported: `" ^ name ^ "` declared again, a class's name"
@@ -157,7 +161,7 @@ let capture_since (parser : state) before : Ast.capture = if parser.functions > 
 let rec is_loop_start parser =
   match (current_token parser).kind with
   | Name ("for" | "while" | "do") -> true
-  | Name text when Lexer.token_kind_is_eq (next_token parser).kind (Punct ":") && not (is_reserved text) ->
+  | Name text when (next_token parser).kind = Punct ":" && not (is_reserved text) ->
     is_loop_start (next_state (next_state parser))
   | _ -> false
 
@@ -184,7 +188,7 @@ let matching_close (parser : state) =
 
 (* Whether the token after the current bracket's match is [kind]. *)
 let after_close_is parser (kind : Lexer.token_kind) =
-  match token_at parser (matching_close parser + 1) with Some current -> Lexer.token_kind_is_eq current.kind kind | None -> false
+  match token_at parser (matching_close parser + 1) with Some current -> current.kind = kind | None -> false
 
 let is_pattern_assignment parser = (is_punct parser "[" || is_punct parser "{") && after_close_is parser (Punct "=")
 
@@ -197,7 +201,7 @@ let after_binding (parser : state) =
 
 let is_arrow_start parser =
   match (current_token parser).kind with
-  | Name _ -> Lexer.token_kind_is_eq (next_token parser).kind (Punct "=>")
+  | Name _ -> (next_token parser).kind = Punct "=>"
   | Punct "(" -> after_close_is parser (Punct "=>")
   | _ -> false
 

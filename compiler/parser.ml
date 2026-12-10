@@ -111,7 +111,7 @@ while !more do
 begin
 let current = (Parser_basics.current_token (!state)) in
 (match (Rlist.find_first (level) ((fun matched ->
-(Lexer.token_kind_is_eq ((current : Lexer.token).kind) (Lexer.Punct ((matched).punct)))))) with
+(( = ) ((current : Lexer.token).kind) (Lexer.Punct ((matched).punct)))))) with
 | Ok (matched) -> (begin
 let parsed = (match (next ((Parser_basics.next_state (!state)))) with Ok value -> value | Error error -> raise (Early_return (Error error))) in
 built := Ast.Binary ((matched).operator, !built, (parsed : _ Parser_basics.parsed).value, (Parser_basics.position_of_token (current)));
@@ -207,16 +207,16 @@ let name_found = (Parser_basics.current_token (onward)) in
 let ({ label = label; after = 
 (* port-suspect 1 bare-preposition-name: after is a preposition alone (Roc line 536) *)
 after; _ } : jump_label) = (match (name_found : Lexer.token).kind with
-| Lexer.Name (text) when (((Lexer.break_is_eq ((name_found : Lexer.token).before) (Lexer.Same_line))) && ((not ((Parser_basics.is_reserved (text)))))) -> ((let evaluated_1 = Named (text) in
+| Lexer.Name (text) when (((( = ) ((name_found : Lexer.token).before) (Lexer.Same_line))) && ((not ((Parser_basics.is_reserved (text)))))) -> ((let evaluated_1 = Named (text) in
 let evaluated_2 = (Parser_basics.next_state (onward)) in
 ({ label = evaluated_1; after = evaluated_2 } : jump_label)))
 | _ -> (({ label = Unlabelled; after = onward } : jump_label))) in
 let enclosing = (parser : Parser_basics.state).enclosing in
 let refusal = (match (jumping, label) with
-| (Breaking, Unlabelled) when (((not ((Rlist.contains ~eq:Parser_basics.enclosure_is_eq (enclosing) (Parser_basics.Looping))))) && ((not ((Rlist.contains ~eq:Parser_basics.enclosure_is_eq (enclosing) (Parser_basics.Switching)))))) -> (Refused ("SyntaxError: Illegal break statement"))
-| (Continuing, Unlabelled) when (not ((Rlist.contains ~eq:Parser_basics.enclosure_is_eq (enclosing) (Parser_basics.Looping)))) -> (Refused ("SyntaxError: Illegal continue statement: no surrounding iteration statement"))
-| (Continuing, Named (name)) when (Rlist.contains ~eq:Parser_basics.enclosure_is_eq (enclosing) (Parser_basics.Block_label (name))) -> (Refused (("SyntaxError: Illegal continue statement: '" ^ (name) ^ "' does not denote an iteration statement")))
-| (_, Named (name)) when (((not ((Rlist.contains ~eq:Parser_basics.enclosure_is_eq (enclosing) (Parser_basics.Loop_label (name)))))) && ((not ((Rlist.contains ~eq:Parser_basics.enclosure_is_eq (enclosing) (Parser_basics.Block_label (name))))))) -> (Refused (("SyntaxError: Undefined label '" ^ (name) ^ "'")))
+| (Breaking, Unlabelled) when (((not ((Rlist.contains ~eq:( = ) (enclosing) (Parser_basics.Looping))))) && ((not ((Rlist.contains ~eq:( = ) (enclosing) (Parser_basics.Switching)))))) -> (Refused ("SyntaxError: Illegal break statement"))
+| (Continuing, Unlabelled) when (not ((Rlist.contains ~eq:( = ) (enclosing) (Parser_basics.Looping)))) -> (Refused ("SyntaxError: Illegal continue statement: no surrounding iteration statement"))
+| (Continuing, Named (name)) when (Rlist.contains ~eq:( = ) (enclosing) (Parser_basics.Block_label (name))) -> (Refused (("SyntaxError: Illegal continue statement: '" ^ (name) ^ "' does not denote an iteration statement")))
+| (_, Named (name)) when (((not ((Rlist.contains ~eq:( = ) (enclosing) (Parser_basics.Loop_label (name)))))) && ((not ((Rlist.contains ~eq:( = ) (enclosing) (Parser_basics.Block_label (name))))))) -> (Refused (("SyntaxError: Undefined label '" ^ (name) ^ "'")))
 | _ -> (Allowed)) in
 (match refusal with
 | Refused (why) -> (Error ((Parser_basics.fault_here (parser) (why))))
@@ -268,7 +268,7 @@ let* tried_6 = (Parser_basics.expect_punct ((test : _ Parser_basics.parsed).pars
 let closed = tried_6 in
 let* tried_7 = (body_statement ((Parser_basics.state_inside (closed) (Parser_basics.Looping)))) in
 let body = tried_7 in
-Ok ((let evaluated_1 = (Parser_basics.state_outside ((body : _ Parser_basics.parsed).parser) (parser)) in
+Ok ((let evaluated_1 = (Parser_basics.state_outside ~inner:((body : _ Parser_basics.parsed).parser) ~outer:(parser)) in
 let evaluated_2 = (Ast.While { while_test = (test : _ Parser_basics.parsed).value; while_body = (body : _ Parser_basics.parsed).value; while_order = Ast.Test_first; while_labels = Rlist.empty }) in
 ({ parser = evaluated_1; value = evaluated_2 } : _ Parser_basics.parsed)))
 end)
@@ -278,7 +278,7 @@ let body = tried_8 in
 (if (not ((Parser_basics.is_word ((body : _ Parser_basics.parsed).parser) ("while")))) then (begin
 Error ((Parser_basics.fault_here ((body : _ Parser_basics.parsed).parser) ("expected `while` after a `do` loop's body")))
 end)
-else (let* tried_9 = (Parser_basics.expect_punct ((Parser_basics.next_state ((Parser_basics.state_outside ((body : _ Parser_basics.parsed).parser) (parser))))) ("(")) in
+else (let* tried_9 = (Parser_basics.expect_punct ((Parser_basics.next_state ((Parser_basics.state_outside ~inner:((body : _ Parser_basics.parsed).parser) ~outer:(parser))))) ("(")) in
 let onward = tried_9 in
 let* tried_10 = (expression (onward)) in
 let test = tried_10 in
@@ -294,14 +294,14 @@ Ok (({ parser = ended; value = (Ast.While { while_test = (test : _ Parser_basics
 end)
 | Lexer.Name (text) when (((let evaluated_1 = ((Parser_basics.next_token (parser)) : Lexer.token).kind in
 let evaluated_2 = Lexer.Punct (":") in
-(Lexer.token_kind_is_eq (evaluated_1) (evaluated_2)))) && ((not ((Parser_basics.is_reserved (text)))))) -> (begin
+(( = ) (evaluated_1) (evaluated_2)))) && ((not ((Parser_basics.is_reserved (text)))))) -> (begin
 (labelled_statement (parser) (text))
 end)
 | Lexer.Name ("for") -> ((loop_statement (parser)))
 | Lexer.Name ("return") -> (begin
 let onward = (Parser_basics.next_state (parser)) in
 let next_token = (Parser_basics.current_token (onward)) in
-(if (((Parser_basics.is_punct (onward) (";"))) || ((((Parser_basics.is_punct (onward) ("}"))) || ((((Lexer.token_kind_is_eq ((next_token : Lexer.token).kind) (Lexer.End))) || ((Lexer.break_is_eq ((next_token : Lexer.token).before) (Lexer.New_line)))))))) then (begin
+(if (((Parser_basics.is_punct (onward) (";"))) || ((((Parser_basics.is_punct (onward) ("}"))) || ((((( = ) ((next_token : Lexer.token).kind) (Lexer.End))) || ((( = ) ((next_token : Lexer.token).before) (Lexer.New_line)))))))) then (begin
 let* tried_12 = (Parser_basics.end_of_statement (onward)) in
 let ended = tried_12 in
 Ok (({ parser = ended; value = Ast.Return (Ast.Undefined) } : _ Parser_basics.parsed))
@@ -318,7 +318,7 @@ end)
 | Lexer.Name ("switch") -> ((switch_statement (parser)))
 | Lexer.Name ("throw") -> (begin
 let onward = (Parser_basics.next_state (parser)) in
-(if (Lexer.break_is_eq (((Parser_basics.current_token (onward)) : Lexer.token).before) (Lexer.New_line)) then (begin
+(if (( = ) (((Parser_basics.current_token (onward)) : Lexer.token).before) (Lexer.New_line)) then (begin
 Error ((Parser_basics.fault_here (onward) ("SyntaxError: Illegal newline after throw")))
 end)
 else (begin
@@ -431,7 +431,7 @@ end)
 else (begin
 let named_static = (let evaluated_1 = ((Parser_basics.next_token (!state)) : Lexer.token).kind in
 let evaluated_2 = Lexer.Punct ("(") in
-(Lexer.token_kind_is_eq (evaluated_1) (evaluated_2))) in
+(( = ) (evaluated_1) (evaluated_2))) in
 let is_static = (((Parser_basics.is_word (!state) ("static"))) && ((not (named_static)))) in
 let key_at = (if is_static then (begin
 (Parser_basics.next_state (!state))
@@ -464,7 +464,7 @@ state := ({ ((definition : _ Parser_basics.parsed).parser) with receiver = (pars
 (match !constructor with
 | Class_desugaring.Written (_) -> ((raise (Early_return ((refuse (Class_desugaring.Two_constructors))))))
 | Class_desugaring.Default -> (()));
-(match (Class_desugaring.constructor_checked ~definition:written ~made ~at:key_at) with Ok value -> value | Error error -> raise (Early_return (Error error)));
+(match (Class_desugaring.constructor_checked ~definition:written ~made ~refused_at:key_at) with Ok value -> value | Error error -> raise (Early_return (Error error)));
 constructor := Class_desugaring.Written (written);
 ()
 end)
@@ -818,13 +818,13 @@ let site = (Parser_basics.current_position (parser)) in
 let* tried_1 = (call_or_member (parser)) in
 let parsed = tried_1 in
 let current = (Parser_basics.current_token ((parsed : _ Parser_basics.parsed).parser)) in
-let step = (if (Lexer.break_is_eq ((current : Lexer.token).before) (Lexer.New_line)) then (begin
+let step = (if (( = ) ((current : Lexer.token).before) (Lexer.New_line)) then (begin
 No_step
 end)
-else ((if (Lexer.token_kind_is_eq ((current : Lexer.token).kind) (Lexer.Punct ("++"))) then (begin
+else ((if (( = ) ((current : Lexer.token).kind) (Lexer.Punct ("++"))) then (begin
 Stepped (Ast.Increment)
 end)
-else ((if (Lexer.token_kind_is_eq ((current : Lexer.token).kind) (Lexer.Punct ("--"))) then (begin
+else ((if (( = ) ((current : Lexer.token).kind) (Lexer.Punct ("--"))) then (begin
 Stepped (Ast.Decrement)
 end)
 else (begin
@@ -1174,7 +1174,7 @@ let site = (Parser_basics.position_of_token (current)) in
 let* tried_1 = (match (current : Lexer.token).kind with
 | Lexer.Name (text) -> (begin
 let next = ((Parser_basics.next_token (parser)) : Lexer.token).kind in
-(if (((((Rstr.is_eq (text) ("get"))) || ((((Rstr.is_eq (text) ("set"))) || ((Rstr.is_eq (text) ("async"))))))) && (((not (Lexer.token_kind_is_eq (next) (Lexer.Punct (":")))) && (((not (Lexer.token_kind_is_eq (next) (Lexer.Punct ("(")))) && (((not (Lexer.token_kind_is_eq (next) (Lexer.Punct (",")))) && (not (Lexer.token_kind_is_eq (next) (Lexer.Punct ("}"))))))))))) then (begin
+(if (((((Rstr.is_eq (text) ("get"))) || ((((Rstr.is_eq (text) ("set"))) || ((Rstr.is_eq (text) ("async"))))))) && (((not (( = ) (next) (Lexer.Punct (":")))) && (((not (( = ) (next) (Lexer.Punct ("(")))) && (((not (( = ) (next) (Lexer.Punct (",")))) && (not (( = ) (next) (Lexer.Punct ("}"))))))))))) then (begin
 (Parser_basics.refusal_here (parser) (Parser_basics.Accessors))
 end)
 else (begin
@@ -1189,7 +1189,7 @@ end)
 let key = tried_1 in
 (if (((Rstr.is_eq (key) ("__proto__"))) && ((let evaluated_1 = ((Parser_basics.next_token (parser)) : Lexer.token).kind in
 let evaluated_2 = Lexer.Punct (":") in
-(Lexer.token_kind_is_eq (evaluated_1) (evaluated_2))))) then (begin
+(( = ) (evaluated_1) (evaluated_2))))) then (begin
 Error ((Parser_basics.fault_here (parser) ((Rstr.concat ("unsupported: `__proto__:` in an object literal,") (" which sets the object's prototype")))))
 end)
 else (let receiver = (parser : Parser_basics.state).receiver in
@@ -1492,7 +1492,7 @@ end)
 else ((if (not ((Scope_layout.is_leaf ((bound : _ Parser_basics.parsed).value)))) then (begin
 raise (Early_return (Error ((Parser_basics.fault_here ((bound : _ Parser_basics.parsed).parser) ("SyntaxError: Missing initializer in destructuring declaration")))))
 end)
-else ((if (Ast.binding_is_eq (binding) (Ast.Const)) then (begin
+else ((if (( = ) (binding) (Ast.Const)) then (begin
 raise (Early_return (Error ((Parser_basics.fault_here ((bound : _ Parser_basics.parsed).parser) ("a `const` without a value")))))
 end)
 else (begin
@@ -1538,7 +1538,7 @@ end
 
 and labelled_statement (parser : Parser_basics.state) (name : Rstr.t) : (Ast.statement Parser_basics.parsed, Lexer.fault) result =
 begin
-(if (((Rlist.contains ~eq:Parser_basics.enclosure_is_eq ((parser : Parser_basics.state).enclosing) (Parser_basics.Loop_label (name)))) || ((Rlist.contains ~eq:Parser_basics.enclosure_is_eq ((parser : Parser_basics.state).enclosing) (Parser_basics.Block_label (name))))) then (begin
+(if (((Rlist.contains ~eq:( = ) ((parser : Parser_basics.state).enclosing) (Parser_basics.Loop_label (name)))) || ((Rlist.contains ~eq:( = ) ((parser : Parser_basics.state).enclosing) (Parser_basics.Block_label (name))))) then (begin
 Error ((Parser_basics.fault_here (parser) (("SyntaxError: Label '" ^ (name) ^ "' has already been declared"))))
 end)
 else (let after_colon = (Parser_basics.next_state ((Parser_basics.next_state (parser)))) in
@@ -1556,7 +1556,7 @@ let labelled = (match (body : _ Parser_basics.parsed).value with
 | Ast.For (loop) -> (Ast.For (({ (loop) with for_labels = (Rlist.append ((loop : Ast.for_loop).for_labels) (number)) } : Ast.for_loop)))
 | Ast.For_of (loop) -> (Ast.For_of (({ (loop) with for_of_labels = (Rlist.append ((loop : Ast.for_of_loop).for_of_labels) (number)) } : Ast.for_of_loop)))
 | other -> (Ast.Labelled (number, other))) in
-Ok (({ parser = (Parser_basics.state_outside ((body : _ Parser_basics.parsed).parser) (parser)); value = labelled } : _ Parser_basics.parsed))))
+Ok (({ parser = (Parser_basics.state_outside ~inner:((body : _ Parser_basics.parsed).parser) ~outer:(parser)); value = labelled } : _ Parser_basics.parsed))))
 end
 
 (* port-suspect 4 long-function: 69 lines (Roc line 231) *)
@@ -1624,7 +1624,7 @@ let* tried_9 = (Parser_basics.expect_punct ((update : _ Parser_basics.parsed).pa
 let closed = tried_9 in
 let* tried_10 = (body_statement ((Parser_basics.state_inside (closed) (Parser_basics.Looping)))) in
 let looped = tried_10 in
-let body = ({ (looped) with parser = (Parser_basics.state_outside ((looped : _ Parser_basics.parsed).parser) (closed)) } : _ Parser_basics.parsed) in
+let body = ({ (looped) with parser = (Parser_basics.state_outside ~inner:((looped : _ Parser_basics.parsed).parser) ~outer:(closed)) } : _ Parser_basics.parsed) in
 let* tried_11 = (Scope_layout.scope_names (Rlist.empty) ((Rlist.of_list [ (init : _ Parser_basics.parsed).value ]))) in
 let loop = (let evaluated_2 = tried_11 in
 let evaluated_7 = (Parser_basics.capture_since ((body : _ Parser_basics.parsed).parser) (before)) in
@@ -1651,7 +1651,7 @@ let onward = tried_3 in
 let before = (onward : Parser_basics.state).functions in
 let* tried_4 = (body_statement ((Parser_basics.state_inside (onward) (Parser_basics.Looping)))) in
 let looped = tried_4 in
-let body = ({ (looped) with parser = (Parser_basics.state_outside ((looped : _ Parser_basics.parsed).parser) (onward)) } : _ Parser_basics.parsed) in
+let body = ({ (looped) with parser = (Parser_basics.state_outside ~inner:((looped : _ Parser_basics.parsed).parser) ~outer:(onward)) } : _ Parser_basics.parsed) in
 let loop = ({ for_of_labels = Rlist.empty; for_of_binding = binding; for_of_pattern = (bound : _ Parser_basics.parsed).value; for_of_names = names; for_of_iterable = (parsed_expression : _ Parser_basics.parsed).value; for_of_body = (body : _ Parser_basics.parsed).value; for_of_capture = (if (U64.is_gt (((bound : _ Parser_basics.parsed).parser : Parser_basics.state).functions) ((parser : Parser_basics.state).functions)) then (begin
 Ast.Captures
 end)
@@ -1727,7 +1727,7 @@ state := !p;
 ()
 end
 done;
-Ok ((let evaluated_1 = (Parser_basics.state_outside ((Parser_basics.next_state (!state))) (parser)) in
+Ok ((let evaluated_1 = (Parser_basics.state_outside ~inner:((Parser_basics.next_state (!state))) ~outer:(parser)) in
 let evaluated_2 = (let evaluated_3 = (match (Scope_layout.scoping_of (!statements)) with Ok value -> value | Error error -> raise (Early_return (Error error))) in
 let evaluated_4 = (Parser_basics.capture_since (!state) (before)) in
 (Ast.Switch { switch_discriminant = (discriminant : _ Parser_basics.parsed).value; switch_cases = !cases; switch_scoping = evaluated_3; switch_capture = evaluated_4 })) in
@@ -1806,7 +1806,7 @@ begin
 let* tried_1 = (Lexer.tokens_of (text)) in
 let tokens = tried_1 in
 let* tried_2 = (Class_desugaring.class_names_in (tokens)) in
-let parser = (({ tokens = Array.of_list (List.rev (Rlist.fold_left (fun listed token -> token :: listed) [] tokens)); token_index = 0; functions = 0; enclosing = Rlist.empty; class_names = tried_2; classes = Rlist.empty; receiver = Parser_basics.No_receiver } : Parser_basics.state)) in
+let parser = Parser_basics.start tokens ~class_names:tried_2 in
 let statements = (Rlist.empty) in
 let rec loop_1 parser statements =
 (if (not ((Parser_basics.is_end (parser)))) then (begin

@@ -1,6 +1,6 @@
 (* Cut over from the transpiler's output for js/roc/ClassDesugaring.roc at commit
    18dec86; owned and improved by hand since (docs/PLAN.md, "The cutover,
-   layer by layer"). The suspicion markers are where improvement starts. *)
+   layer by layer"). *)
 
 (* Classes become plain functions as they are parsed, so nothing after the
    parser meets a class. A class `C` becomes three `let` declarators: `#methods
@@ -18,38 +18,65 @@ type class_body_constructor = Default | Written of Ast.function_definition
 
 type class_body = { constructor : class_body_constructor; methods : Ast.function_definition Rlist.t; statics : Ast.function_definition Rlist.t; supers : string Rlist.t }
 
-type class_refusal = Two_classes_named of string | Extends_other | Never_ends | Two_constructors | Two_statics of string | Accessors | Fields | Private | Computed_names | Generators | Static_blocks | Named_by_literal | Returns_value | No_super | Nested_super | Super_method_in_constructor | Super_twice | This_before_super | No_such_super of string | Super_in_static | Super_unexpected | This_in_static | This_outside | Assigns_class of string | Assigns_static | Instanceof_other
+(* Every class refusal: its tag, and below, its text. *)
+type class_refusal =
+  | Two_classes_named of string
+  | Extends_other
+  | Never_ends
+  | Two_constructors
+  | Two_statics of string
+  | Accessors
+  | Fields
+  | Private
+  | Computed_names
+  | Generators
+  | Static_blocks
+  | Named_by_literal
+  | Returns_value
+  | No_super
+  | Nested_super
+  | Super_method_in_constructor
+  | Super_twice
+  | This_before_super
+  | No_such_super of string
+  | Super_in_static
+  | Super_unexpected
+  | This_in_static
+  | This_outside
+  | Assigns_class of string
+  | Assigns_static
+  | Instanceof_other
 
 type class_desugared = { parsed_class : Parser_basics.parsed_class; declarators : Ast.declarator Rlist.t }
 
-let class_refusal (refusal : class_refusal) : string =
-(match refusal with
-| Two_classes_named (name) -> (("unsupported: two classes named `" ^ (name) ^ "`"))
-| Extends_other -> ("unsupported: `extends` of anything but a class declared above")
-| Never_ends -> ("a class that never ends (expected `}`)")
-| Two_constructors -> ("SyntaxError: A class may only have one constructor")
-| Two_statics (name) -> (("unsupported: two static methods named `" ^ (name) ^ "`"))
-| Accessors -> ((Parser_basics.refusal_text (Parser_basics.Accessors)))
-| Fields -> ("unsupported: class fields (set them on `this` in the constructor)")
-| Private -> ("unsupported: private fields and methods (`#`)")
-| Computed_names -> ("unsupported: computed method names")
-| Generators -> ((Parser_basics.refusal_text (Parser_basics.Generators)))
-| Static_blocks -> ("unsupported: static blocks")
-| Named_by_literal -> ("unsupported: a method named by anything but a name")
-| Returns_value -> ("unsupported: a constructor that returns a value")
-| No_super -> ("unsupported: a derived class's constructor without `super(...)`")
-| Nested_super -> ("unsupported: `super(...)` inside a block or an expression")
-| Super_method_in_constructor -> ("unsupported: `super.method` in a constructor")
-| Super_twice -> ("unsupported: `super(...)` called twice")
-| This_before_super -> ("unsupported: `this` before `super(...)`")
-| No_such_super (method_) -> (("unsupported: `super." ^ (method_) ^ "`, which no parent class has"))
-| Super_in_static -> ("unsupported: `super` in a static method")
-| Super_unexpected -> ("SyntaxError: 'super' keyword unexpected here")
-| This_in_static -> ("unsupported: `this` in a static method")
-| This_outside -> ("unsupported: `this` outside a class's constructor and methods")
-| Assigns_class (name) -> (("unsupported: assigning to `" ^ (name) ^ "`, a class's name"))
-| Assigns_static -> ("unsupported: assigning to a class's static method or to `super`'s")
-| Instanceof_other -> ("unsupported: `instanceof` of anything but a class's name"))
+let class_refusal refusal =
+  match refusal with
+  | Two_classes_named name -> "unsupported: two classes named `" ^ name ^ "`"
+  | Extends_other -> "unsupported: `extends` of anything but a class declared above"
+  | Never_ends -> "a class that never ends (expected `}`)"
+  | Two_constructors -> "SyntaxError: A class may only have one constructor"
+  | Two_statics name -> "unsupported: two static methods named `" ^ name ^ "`"
+  | Accessors -> Parser_basics.refusal_text Accessors
+  | Fields -> "unsupported: class fields (set them on `this` in the constructor)"
+  | Private -> "unsupported: private fields and methods (`#`)"
+  | Computed_names -> "unsupported: computed method names"
+  | Generators -> Parser_basics.refusal_text Generators
+  | Static_blocks -> "unsupported: static blocks"
+  | Named_by_literal -> "unsupported: a method named by anything but a name"
+  | Returns_value -> "unsupported: a constructor that returns a value"
+  | No_super -> "unsupported: a derived class's constructor without `super(...)`"
+  | Nested_super -> "unsupported: `super(...)` inside a block or an expression"
+  | Super_method_in_constructor -> "unsupported: `super.method` in a constructor"
+  | Super_twice -> "unsupported: `super(...)` called twice"
+  | This_before_super -> "unsupported: `this` before `super(...)`"
+  | No_such_super method_name -> "unsupported: `super." ^ method_name ^ "`, which no parent class has"
+  | Super_in_static -> "unsupported: `super` in a static method"
+  | Super_unexpected -> "SyntaxError: 'super' keyword unexpected here"
+  | This_in_static -> "unsupported: `this` in a static method"
+  | This_outside -> "unsupported: `this` outside a class's constructor and methods"
+  | Assigns_class name -> "unsupported: assigning to `" ^ name ^ "`, a class's name"
+  | Assigns_static -> "unsupported: assigning to a class's static method or to `super`'s"
+  | Instanceof_other -> "unsupported: `instanceof` of anything but a class's name"
 
 let class_refused parser refusal : ('a, Lexer.fault) result = Error (Parser_basics.fault_here parser (class_refusal refusal))
 
@@ -88,7 +115,7 @@ let method_key parser : (string, Lexer.fault) result =
   let refuse refusal = class_refused parser refusal in
   let ends_a_field = match after.kind with Punct ("=" | ";" | "}") -> true | _ -> false in
   match (Parser_basics.current_token parser).kind with
-  | Name text when Lexer.token_kind_is_eq after.kind (Punct "(") -> Ok text
+  | Name text when after.kind = Punct "(" -> Ok text
   | Name ("get" | "set" | "async") -> refuse Accessors
   | Name _ ->
     if ends_a_field || after.before = New_line then refuse Fields
@@ -125,14 +152,14 @@ and statement_returns_a_value (listed : Ast.statement) =
 
 (* A written constructor's checks: it returns no value, and a derived
    class's calls `super(...)` as a statement of its own. *)
-let constructor_checked ~(definition : Ast.function_definition) ~(made : Parser_basics.class_code) ~at : (unit, Lexer.fault) result =
-  if returns_a_value definition.function_statements then class_refused at Returns_value
+let constructor_checked ~(definition : Ast.function_definition) ~(made : Parser_basics.class_code) ~refused_at : (unit, Lexer.fault) result =
+  if returns_a_value definition.function_statements then class_refused refused_at Returns_value
   else
     match made.parent with
     | Base -> Ok ()
     | Extends _ ->
-      if made.super_calls = 0 then class_refused at No_super
-      else if not (Rlist.any definition.function_statements is_super_statement) then class_refused at Nested_super
+      if made.super_calls = 0 then class_refused refused_at No_super
+      else if not (Rlist.any definition.function_statements is_super_statement) then class_refused refused_at Nested_super
       else Ok ()
 
 (* The key a parent's method is copied under in the child's methods table,
