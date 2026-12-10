@@ -1,0 +1,115 @@
+(* A type as the checker writes it in roc-types' output (`List(U8), U64 ->
+   U8`), parsed once, at the join, so nothing later reads a type as text.
+
+   A dedicated type rather than Syntax.type_expression: the checker's types
+   have no spans, carry type variables (`_b`, `b`) and open rows (`..`),
+   and print a record's fields sorted, often with aliases expanded
+   (`Lexer.Break` as `[NewLine, SameLine]`); the syntax's annotations have
+   none of that. *)
+
+type t =
+  | Named of string  (** `U64`, `Str`, `Lexer.Scan` *)
+  | Applied of { constructor : string; arguments : t list }  (** `List(U8)` *)
+  | Function of { parameters : t list; result : t }
+  | Record of { fields : (string * t) list; record_is_open : bool }
+  | Tag_union of { tags : (string * t list) list; union_is_open : bool }
+  | Type_variable of string  (** `b`, `_b` *)
+
+exception Unparsed of string
+
+let parse text =
+  let n = String.length text in
+  let at = ref 0 in
+  let stop why = raise (Unparsed (Printf.sprintf "%s at byte %d of %S" why !at text)) in
+  let peek () = if !at < n then Some text.[!at] else None in
+  let skip_spaces () = while !at < n && text.[!at] = ' ' do incr at done in
+  let looking_at word = !at + String.length word <= n && String.sub text !at (String.length word) = word in
+  let expect word = skip_spaces (); if looking_at word then at := !at + String.length word else stop ("expected " ^ word) in
+  let is_name_byte c = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c = '_' || c = '.' in
+  let name () =
+    skip_spaces ();
+    let start = !at in
+    while !at < n && is_name_byte text.[!at] do incr at done;
+    if !at = start then stop "expected a name";
+    String.sub text start (!at - start)
+  in
+  (* Items up to [close], separated by commas; [open_row] says whether a
+     `..` (with or without a variable) ended them. *)
+  let items close item =
+    let rec more acc =
+      skip_spaces ();
+      if looking_at close then (at := !at + String.length close; (List.rev acc, false))
+      else if looking_at ".." then begin
+        at := !at + 2;
+        while !at < n && is_name_byte text.[!at] do incr at done;
+        expect close;
+        (List.rev acc, true)
+      end
+      else
+        let x = item () in
+        skip_spaces ();
+        if looking_at "," then (incr at; more (x :: acc)) else begin
+          expect close;
+          (List.rev (x :: acc), false)
+        end
+    in
+    more []
+  in
+  let rec single () =
+    skip_spaces ();
+    match peek () with
+    | Some '{' ->
+      incr at;
+      let fields, record_is_open = items "}" (fun () -> let label = name () in expect ":"; let t = whole () in (label, t)) in
+      Record { fields; record_is_open }
+    | Some '[' ->
+      incr at;
+      let tags, union_is_open =
+        items "]" (fun () ->
+            let tag = name () in
+            if looking_at "(" then (incr at; (tag, fst (items ")" whole))) else (tag, []))
+      in
+      Tag_union { tags; union_is_open }
+    | Some '(' ->
+      incr at;
+      let t = whole () in
+      expect ")";
+      t
+    | _ ->
+      let word = name () in
+      if looking_at "(" then (incr at; Applied { constructor = word; arguments = fst (items ")" whole) })
+      else if word.[0] >= 'A' && word.[0] <= 'Z' then Named word
+      else Type_variable word
+  (* A function's parameters are a comma list before `->`; elsewhere a
+     comma ends the type. *)
+  and whole () =
+    let first = single () in
+    skip_spaces ();
+    if looking_at "->" then (at := !at + 2; Function { parameters = [ first ]; result = whole () }) else first
+  in
+  let top () =
+    let rec parameters acc =
+      let t = single () in
+      skip_spaces ();
+      if looking_at "," then (incr at; parameters (t :: acc))
+      else if looking_at "->" then (at := !at + 2; Function { parameters = List.rev (t :: acc); result = whole () })
+      else if acc = [] then t
+      else stop "a comma list with no ->"
+    in
+    parameters []
+  in
+  let t = top () in
+  skip_spaces ();
+  if !at <> n then stop "text after the type";
+  t
+
+let rec to_string = function
+  | Named name -> name
+  | Applied { constructor; arguments } -> constructor ^ "(" ^ String.concat ", " (List.map to_string arguments) ^ ")"
+  | Function { parameters; result } -> String.concat ", " (List.map to_string parameters) ^ " -> " ^ to_string result
+  | Record { fields; record_is_open } ->
+    "{ " ^ String.concat ", " (List.map (fun (l, t) -> l ^ ": " ^ to_string t) fields) ^ (if record_is_open then ", .." else "") ^ " }"
+  | Tag_union { tags; union_is_open } ->
+    let tag (name, payloads) = if payloads = [] then name else name ^ "(" ^ String.concat ", " (List.map to_string payloads) ^ ")" in
+    "[" ^ String.concat ", " (List.map tag tags) ^ (if union_is_open then ", .." else "") ^ "]"
+  | Type_variable name -> name

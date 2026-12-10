@@ -8,7 +8,7 @@ type record = {
   category : category;
   tag : string;  (** the checker's kind: `e_call`, `e_num`, `assign` *)
   span : Span.t option;
-  checked_type : string;  (** as the checker writes it: `List(U8), U64 -> U8` *)
+  type_text : string;  (** as the checker writes it: `List(U8), U64 -> U8`; parsed at the join *)
 }
 
 type module_types = { path : string; records : record list }
@@ -28,7 +28,7 @@ let record_of path fields =
       category;
       tag;
       span = Tool_output.span_fields ~line ~column ~end_line ~end_column;
-      checked_type = Tool_output.unescape checked_type;
+      type_text = Tool_output.unescape checked_type;
     }
   | _ -> Tool_output.malformed "%s: not a type line: %s" path (String.concat "\t" fields)
 
@@ -66,9 +66,12 @@ let records_for t path =
       others;
     first.records
 
-(* The types joined to spans: [expression_type] answers the outermost
-   expression's type at exactly that span. *)
-type index = (Span.t, record list) Hashtbl.t
+(* The join: each span's types, parsed once here, outermost first.
+   [expression_type] answers the outermost expression's type at exactly
+   that span. A type that doesn't parse stops the run. *)
+type typed = { typed_category : category; checked : Checked_type.t }
+
+type index = (Span.t, typed list) Hashtbl.t
 
 let index records : index =
   let table = Hashtbl.create 4096 in
@@ -77,13 +80,16 @@ let index records : index =
       match record.span with
       | None -> ()
       | Some span ->
+        let checked =
+          try Checked_type.parse record.type_text
+          with Checked_type.Unparsed why -> Tool_output.malformed "a checked type that doesn't parse: %s" why
+        in
         let before = Option.value (Hashtbl.find_opt table span) ~default:[] in
-        Hashtbl.replace table span (before @ [ record ]))
+        Hashtbl.replace table span (before @ [ { typed_category = record.category; checked } ]))
     records;
   table
 
 let expression_type (index : index) span =
   match Hashtbl.find_opt index span with
   | None -> None
-  | Some records ->
-    List.find_map (fun r -> if r.category = Expression then Some r.checked_type else None) records
+  | Some typed -> List.find_map (fun t -> if t.typed_category = Expression then Some t.checked else None) typed

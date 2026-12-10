@@ -1,7 +1,8 @@
 (* Roc names to OCaml names. Roc's values are snake case already; its type
    names are capitalized words (TokenPlace), which become snake case
    (token_place). A Roc name that is an OCaml keyword gets a trailing
-   underscore (`end` -> `end_`). port/names.txt, reviewed by hand, renames
+   underscore (`end` -> `end_`). A tag becomes a constructor in OCaml's
+   style (TemplateWhole -> Template_whole). port/names.txt, reviewed by hand, renames
    any name first: one `RocName ocaml_name` a line, `#` for a comment. *)
 
 type t = { renames : (string, string) Hashtbl.t }
@@ -54,3 +55,12 @@ let type_name t roc_name =
   | None ->
     let snake = snake_case roc_name in
     if is_keyword snake then snake ^ "_" else snake
+(* A Roc tag to an OCaml constructor: split at each capital after the
+   first, lowercase the rest, join with `_` (TemplateWhole ->
+   Template_whole). A names.txt line overrides. *)
+let constructor t roc_tag =
+  match Hashtbl.find_opt t.renames roc_tag with
+  | Some ocaml -> ocaml
+  | None ->
+    let snake = snake_case roc_tag in
+    String.capitalize_ascii snake

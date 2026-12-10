@@ -1,10 +1,117 @@
 (* A refusal: a construct the transpiler has no rule for yet. Every refusal
    of a run is collected, then printed together, grouped by [kind]. *)
 
+(* Where the reader met a node it has no shape for. *)
+type unread_place = In_type | In_pattern | In_expression | In_statement | In_module
+
+type kind =
+  | Unread of unread_place
+  | Untyped_literal
+  | Literal_of_type of Checked_type.t
+  | Character_escape
+  | String_escape
+  | String_interpolation
+  | Builtin_value of string  (** the Roc module it is qualified by: `Str` *)
+  | Computed_call
+  | Method_call
+  | Method_on_type of Checked_type.t
+  | Unknown_method of { library : string; method_name : string }
+  | Field_read
+  | Operator_on_type of Checked_type.t option
+  | Match
+  | Inner_lambda
+  | Record_literal
+  | Record_update
+  | Anonymous_record of Checked_type.t
+  | Try_suffix
+  | Destructuring_let
+  | Var_declaration
+  | Var_read
+  | Var_assignment
+  | Return_statement
+  | While_loop
+  | For_loop
+  | Local_annotation
+  | Unknown_type of string  (** the Roc type's name *)
+  | Type_with_parameters
+  | Function_type_in_type
+  | Pattern_parameter
+
+let place_text = function
+  | In_type -> "a type"
+  | In_pattern -> "a pattern"
+  | In_expression -> "an expression"
+  | In_statement -> "a statement"
+  | In_module -> "a module item"
+
+let kind_text = function
+  | Unread place -> "unread: " ^ place_text place
+  | Untyped_literal -> "a literal with no checked type"
+  | Literal_of_type t -> "a number literal of type " ^ Checked_type.to_string t
+  | Character_escape -> "a character literal with an escape"
+  | String_escape -> "a string with a \\u escape"
+  | String_interpolation -> "string interpolation"
+  | Builtin_value qualifier -> "a builtin or another module's value, " ^ qualifier ^ ".*"
+  | Computed_call -> "a call of a computed function"
+  | Method_call -> "a method call"
+  | Method_on_type t -> "a method call on " ^ Checked_type.to_string t
+  | Unknown_method { library; method_name } -> "a method the support library lacks: " ^ library ^ "." ^ method_name
+  | Field_read -> "a record field read"
+  | Operator_on_type None -> "an operator on an untyped operand"
+  | Operator_on_type (Some t) -> "an operator on " ^ Checked_type.to_string t
+  | Match -> "a match"
+  | Inner_lambda -> "a lambda inside a function"
+  | Record_literal -> "a record"
+  | Record_update -> "a record update"
+  | Anonymous_record t -> "a record shape no alias declares: " ^ Checked_type.to_string t
+  | Try_suffix -> "`?`"
+  | Destructuring_let -> "a destructuring `=`"
+  | Var_declaration -> "`var`"
+  | Var_read -> "a read of a `var` variable"
+  | Var_assignment -> "an assignment to a `var`"
+  | Return_statement -> "`return`"
+  | While_loop -> "`while`"
+  | For_loop -> "`for`"
+  | Local_annotation -> "a local annotation"
+  | Unknown_type name -> "the type " ^ name
+  | Type_with_parameters -> "a type with parameters"
+  | Function_type_in_type -> "a function type inside a type"
+  | Pattern_parameter -> "a parameter that is a pattern"
+
+let needed = function
+  | Unread _ -> "a reading in transpiler/reader.ml for this node kind or arrangement"
+  | Untyped_literal -> "the checker's type at this span"
+  | Literal_of_type _ -> "a rule for this number type"
+  | Character_escape -> "its escape's decoding"
+  | String_escape -> "the \\u escape's decoding"
+  | String_interpolation -> "`^` over the parts, each interpolated value a Str"
+  | Builtin_value _ -> "the support library's name for it (docs/builtins.md)"
+  | Computed_call -> "a rule for calling an expression"
+  | Method_call -> "dispatch by the receiver's type: List -> Rlist, Str -> Rstr, a nominal type -> its module (decided)"
+  | Method_on_type _ -> "a support library module for the receiver's type"
+  | Unknown_method _ -> "the builtin in the support library and docs/builtins.md"
+  | Field_read -> "the record's declared OCaml type, so a field two record types share is read from the right one"
+  | Operator_on_type _ -> "the operand type's equality, order or checked arithmetic in the support library"
+  | Match -> "pattern rules (tags, characters, wildcards) by the scrutinee's type"
+  | Inner_lambda -> "the closure rule: refuse one capturing a `var` variable (decided), else `fun`"
+  | Record_literal -> "a declared OCaml type for the record's shape (an alias's, or one named for its place)"
+  | Record_update -> "`{ r with ... }` once the record has a declared type"
+  | Anonymous_record _ -> "a type named for the record's place and role, with a marker (decided)"
+  | Try_suffix -> "the function's `Return` exception and its error type, each callee's error mapped in (decided)"
+  | Destructuring_let -> "pattern rules for a binding"
+  | Var_declaration | Var_read | Var_assignment -> "the `var` rule: `ref`, `!x`, `x := ...` (decided)"
+  | Return_statement -> "the function's `Return` exception, its body wrapped in a handler (decided)"
+  | While_loop -> "`while ... do ... done`, with the `var` rule"
+  | For_loop -> "an iteration over the list (Rlist.iter), with the `var` rule"
+  | Local_annotation -> "a rule for annotations inside a block"
+  | Unknown_type _ -> "a rule for this type"
+  | Type_with_parameters -> "a parameterized OCaml type"
+  | Function_type_in_type -> "a rule for function-typed fields"
+  | Pattern_parameter -> "pattern rules for parameters"
+
 type t = {
-  kind : string;  (** what has no rule, in words: "a `while` loop" *)
-  needed : string;  (** what would let it translate *)
-  roc_kind : string;  (** roc-ast's kind for the node *)
+  kind : kind;
+  roc_kind : string;  (** roc-ast's kind for the node, printed only *)
   node_id : int;
   span : Span.t option;
 }
@@ -13,12 +120,17 @@ type collector = { mutable refusals_reversed : t list }
 
 let collector () = { refusals_reversed = [] }
 
-let refuse collector ~kind ~needed (node : _ Syntax.located) =
+let refuse collector kind (node : _ Syntax.located) =
   collector.refusals_reversed <-
-    { kind; needed; roc_kind = node.roc_kind; node_id = node.id; span = node.span }
-    :: collector.refusals_reversed
+    { kind; roc_kind = node.roc_kind; node_id = node.id; span = node.span } :: collector.refusals_reversed
 
 let all collector = List.rev collector.refusals_reversed
+
+(* The counts alone, most frequent first. *)
+let grouped refusals =
+  let kinds = List.sort_uniq compare (List.map (fun r -> r.kind) refusals) in
+  let counted = List.map (fun kind -> (kind, List.filter (fun r -> r.kind = kind) refusals)) kinds in
+  List.stable_sort (fun (_, a) (_, b) -> compare (List.length b) (List.length a)) counted
 
 (* The report: each kind with its count and what it needs, most frequent
    first, then each refusal's place and the Roc line it starts on. *)
@@ -26,23 +138,16 @@ let print_report ~file_name ~source_lines refusals =
   let line_text n =
     if n >= 1 && n <= Array.length source_lines then String.trim source_lines.(n - 1) else ""
   in
-  let kinds = List.sort_uniq compare (List.map (fun r -> (r.kind, r.needed)) refusals) in
-  let counted =
-    List.map (fun (kind, needed) -> (kind, needed, List.filter (fun r -> r.kind = kind) refusals)) kinds
-  in
-  let by_count =
-    List.stable_sort (fun (_, _, a) (_, _, b) -> compare (List.length b) (List.length a)) counted
-  in
-  Printf.printf "refusals in %s: %d in %d kinds\n" file_name (List.length refusals) (List.length by_count);
+  let groups = grouped refusals in
+  Printf.printf "refusals in %s: %d in %d kinds\n" file_name (List.length refusals) (List.length groups);
   List.iter
-    (fun (kind, needed, instances) ->
-      Printf.printf "\n%4d  %s\n      needs: %s\n" (List.length instances) kind needed;
+    (fun (kind, instances) ->
+      Printf.printf "\n%4d  %s\n      needs: %s\n" (List.length instances) (kind_text kind) (needed kind);
       List.iter
         (fun r ->
           match r.span with
           | Some span ->
-            Printf.printf "      %s:%s %s: %s\n" file_name (Span.to_string span) r.roc_kind
-              (line_text span.start.line)
+            Printf.printf "      %s:%s %s: %s\n" file_name (Span.to_string span) r.roc_kind (line_text span.start.line)
           | None -> Printf.printf "      %s: node %d (no span) %s\n" file_name r.node_id r.roc_kind)
         instances)
-    by_count
+    groups

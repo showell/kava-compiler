@@ -111,6 +111,13 @@ Most of the code maps directly:
 | inline `expect` | an OCaml test |
 | hand-written `is_eq` | translated as written, never replaced by `=`, whose NaN rule differs |
 
+**Names.** Values and type names are snake case (TokenPlace ->
+`token_place`); a Roc name that is an OCaml keyword gets a trailing
+underscore. Constructors take OCaml's style too: a tag is split at each
+capital after the first, the rest lowercased, joined with `_`
+(TemplateWhole -> `Template_whole`). `port/names.txt` overrides any of
+these, one `RocName ocaml_name` a line.
+
 ### The five hard spots
 
 1. **Records are structural in Roc and nominal in OCaml.** Every record

@@ -5,16 +5,14 @@
 
 open Syntax
 
-let needed_shape = "a reading in transpiler/reader.ml for this node kind or arrangement"
-
 type context = { refusals : Refusal.collector }
 
 let located (node : Flat_tree.node) shape = { id = node.id; roc_kind = node.kind; span = node.span; shape }
 
 (* The unread node, refused. *)
-let unread context (node : Flat_tree.node) what make =
+let unread context (node : Flat_tree.node) place make =
   let result = located node (make node.kind) in
-  Refusal.refuse context.refusals ~kind:("unread: " ^ what) ~needed:needed_shape result;
+  Refusal.refuse context.refusals (Refusal.Unread place) result;
   result
 
 let attribute (node : Flat_tree.node) name = Flat_tree.attribute node name
@@ -32,7 +30,7 @@ let name_of raw =
   | _ -> { qualifier = None; base = raw }
 
 let rec type_expression context (node : Flat_tree.node) : type_expression =
-  let unread_type () = unread context node ("a type, " ^ node.kind) (fun k -> Unread_type k) in
+  let unread_type () = unread context node Refusal.In_type (fun k -> Unread_type k) in
   match (node.kind, node.children, attribute node "name") with
   | "ty", [], Some name -> located node (Type_name name)
   | "ty-apply", { kind = "ty"; children = []; attributes = [ ("name", constructor) ]; _ } :: arguments, _ ->
@@ -70,7 +68,7 @@ let rec type_expression context (node : Flat_tree.node) : type_expression =
   | _ -> unread_type ()
 
 let rec pattern context (node : Flat_tree.node) : pattern =
-  let unread_pattern () = unread context node ("a pattern, " ^ node.kind) (fun k -> Unread_pattern k) in
+  let unread_pattern () = unread context node Refusal.In_pattern (fun k -> Unread_pattern k) in
   match (node.kind, node.children, attribute node "raw") with
   | "p-ident", [], Some raw -> located node (Binding raw)
   | "p-underscore", [], None -> located node Wildcard
@@ -79,7 +77,8 @@ let rec pattern context (node : Flat_tree.node) : pattern =
   | "p-record", fields, None ->
     let field (f : Flat_tree.node) =
       match (f.kind, f.children, attribute f "name", attribute f "rest") with
-      | "field", [], Some name, Some "false" -> Some name
+      | "field", [], Some name, Some "false" -> Some (name, located f (Binding name))
+      | "field", [ bound ], Some name, Some "false" -> Some (name, pattern context bound)
       | _ -> None
     in
     let read = List.map field fields in
@@ -102,7 +101,7 @@ let binary_operator = function
   | _ -> None
 
 let rec expression context (node : Flat_tree.node) : expression =
-  let unread_expression () = unread context node ("an expression, " ^ node.kind) (fun k -> Unread k) in
+  let unread_expression () = unread context node Refusal.In_expression (fun k -> Unread k) in
   let raw = attribute node "raw" in
   let read = expression context in
   match (node.kind, node.children) with
@@ -201,13 +200,13 @@ and statement context (node : Flat_tree.node) : statement =
       (Annotation { annotated = Option.get (attribute node "name"); annotation = type_expression context annotation })
   | kind, _ when String.length kind > 2 && String.sub kind 0 2 = "e-" || kind = "unary" ->
     located node (Expression_statement (read node))
-  | _ -> unread context node ("a statement, " ^ node.kind) (fun k -> Unread_statement k)
+  | _ -> unread context node Refusal.In_statement (fun k -> Unread_statement k)
 
 (* A type module: `Name :: [].{ declarations }`, the file's one statement. *)
 let roc_module refusals (file : Flat_tree.file) =
   let context = { refusals } in
   let refuse_module node =
-    ignore (unread context node ("a module item, " ^ node.Flat_tree.kind) (fun k -> Unread_statement k))
+    ignore (unread context node Refusal.In_module (fun k -> Unread_statement k))
   in
   match file.root.children with
   | [ { kind = "type-mod"; _ }; { kind = "statements"; children = [ declaration ]; _ } ] -> (

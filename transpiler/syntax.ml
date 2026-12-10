@@ -40,7 +40,8 @@ and pattern_shape =
   | Wildcard  (** `_` *)
   | Tag_pattern of { tag : string; payloads : pattern list }  (** `Ok(x)` *)
   | Character_pattern of string  (** `'n'`, its source text, quotes and all *)
-  | Record_pattern of string list  (** `{ kind, place }`, the fields bound *)
+  | Record_pattern of (string * pattern) list
+      (** `{ kind, place: p }`: each field and the pattern it binds (`kind` binds `kind`) *)
   | Unread_pattern of string
 
 type binary_operator =
