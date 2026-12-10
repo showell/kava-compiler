@@ -68,6 +68,7 @@ let environment ?(types = []) ?(groups = []) () =
     annotation_types = [];
     var_renames = [];
     parameter_types = [];
+    cut_over = [];
     equality_declared = [];
     equality_wanted = [];
   }
@@ -564,7 +565,7 @@ let () =
        && contains_text text "| _ -> false")
    | _ -> check "the derived equality is written" false);
   let compared = environment ~types:[ (6, "[NewLine, SameLine]") ] () in
-  let compared = { compared with equality_declared = declared } in
+  let compared = { compared with equality_declared = declared; cut_over = [ "Lex" ] } in
   let text =
     Translate.expression compared
       (node (Binary { operator = Equal; left = node ~line:6 (Variable { qualifier = None; base = "a" }); right = variable "b" }))
@@ -648,5 +649,9 @@ let () =
     kinds environment
   in
   check "a nested lifted value's `?`" (nested_lift = []);
+  (* A derived equality lives in its type's declaring module. *)
+  check "a cut-over module's derived equality is equality.ml's" (Equality.reference ~cut_over:[ "Lex" ] ~from:"M" "Lex.Break" = "Equality.break_is_eq");
+  check "a generated module's is that module's" (Equality.reference ~cut_over:[] ~from:"M" "Lex.Break" = "Lex.break_is_eq");
+  check "in its own module it needs no qualifier" (Equality.reference ~cut_over:[] ~from:"Lex" "Lex.Break" = "break_is_eq");
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

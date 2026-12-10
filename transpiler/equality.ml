@@ -1,6 +1,7 @@
 (* Equality on demand (docs/PLAN.md): `==` on a type with no hand-written
-   is_eq is a generated `<type>_is_eq`, written into one generated module
-   for the layer, generated/equality.ml: records field by field, unions by
+   is_eq is a generated `<type>_is_eq`, written into the module that
+   declares the type (generated/equality.ml holds those of the modules past
+   their cutover, which take no new code): records field by field, unions by
    an exhaustive match, lists through `Rlist.equal ~eq:`, Bool through its
    own. Only the types the layer compares are generated, with the declared
    types their parts need. *)
@@ -49,10 +50,20 @@ let function_name qualified =
 
 let ocaml_module roc_module = String.capitalize_ascii (Names.snake_case roc_module)
 
+(* Where a derived equality lives: its declaring module's text, or
+   equality.ml for a module past its cutover; [from] is the module whose
+   code refers to it. *)
+let reference ~cut_over ~from qualified =
+  let roc_module = String.sub qualified 0 (String.index qualified '.') in
+  if List.mem roc_module cut_over then (if from = "equality" then "" else "Equality.") ^ function_name qualified
+  else if roc_module = from then function_name qualified
+  else ocaml_module roc_module ^ "." ^ function_name qualified
+
 (* The equality generated code uses for a type written in [module_name]'s
    declarations: the library's, a hand-written is_eq named in names.txt, or
-   a derived one, which then joins [wanted]. *)
-let rec equality_of names ~module_name ~wanted declared (t : type_expression) =
+   a derived one, which then joins [wanted]. [from] is where the code goes. *)
+let rec equality_of ?(cut_over = []) ?(from = "") names ~module_name ~wanted declared (t : type_expression) =
+  let equality_of = equality_of ~cut_over ~from in
   let qualify n = if String.contains n '.' then n else module_name ^ "." ^ n in
   match t.shape with
   | Type_name ("U8" | "U32" | "U64" | "I64" | "F64" as number) -> Some (number ^ ".is_eq")
@@ -66,7 +77,7 @@ let rec equality_of names ~module_name ~wanted declared (t : type_expression) =
       Some (ocaml_module roc_module ^ "." ^ fst (Names.value names hand_written))
     else if List.exists (fun d -> d.qualified = q) declared then begin
       if not (List.mem q !wanted) then wanted := !wanted @ [ q ];
-      Some (function_name q)
+      Some (if from = "" then function_name q else reference ~cut_over ~from q)
     end
     else None
   | Type_apply { constructor = "List"; arguments = [ item ] } ->
@@ -79,17 +90,19 @@ let ( let* ) = Option.bind
 let all xs = if List.mem None xs then None else Some (List.filter_map Fun.id xs)
 
 (* One derived function's text, or none when a part has no equality. *)
-let function_text names ~wanted declared d =
+let function_text ?(cut_over = []) ?(from = "") names ~wanted declared d =
   let module_name = d.module_name in
-  let path = ocaml_module module_name ^ "." ^ Names.type_name names d.declaration.type_name in
-  let eq t = equality_of names ~module_name ~wanted declared t in
+  (* In its own module a type and its constructors need no qualifier. *)
+  let qualifier = if from = module_name then "" else ocaml_module module_name ^ "." in
+  let path = qualifier ^ Names.type_name names d.declaration.type_name in
+  let eq t = equality_of ~cut_over ~from names ~module_name ~wanted declared t in
   let field_name field =
     let key = d.qualified ^ ":" ^ field in
     if Names.is_renamed names key then fst (Names.value names key) else fst (Names.value names field)
   in
   let constructor tag =
     let key = d.qualified ^ ":" ^ tag in
-    ocaml_module module_name ^ "." ^ if Names.is_renamed names key then fst (Names.value names key) else Names.constructor names tag
+    qualifier ^ if Names.is_renamed names key then fst (Names.value names key) else Names.constructor names tag
   in
   let body =
     match d.declaration.definition.shape with
@@ -158,3 +171,50 @@ let module_text names declared roots =
          ^ String.concat "" (List.map (fun t -> "\n\nand " ^ t) rest)
          ^ "\n"))
   | _, failed -> Error (List.rev failed)
+(* Every declared type whose derived equality the layer needs: [roots] and
+   what their parts need. *)
+let closure names declared roots =
+  let wanted = ref roots in
+  let finished = Hashtbl.create 16 in
+  let rec loop () =
+    match List.find_opt (fun q -> not (Hashtbl.mem finished q)) !wanted with
+    | None -> ()
+    | Some q ->
+      Hashtbl.replace finished q ();
+      (match List.find_opt (fun d -> d.qualified = q) declared with
+       | Some d -> ignore (function_text names ~wanted declared d)
+       | None -> ());
+      loop ()
+  in
+  loop ();
+  !wanted
+
+(* The derived equalities [from] holds (the needed types it declares, or
+   for `equality` those of the modules past their cutover), as one
+   `let rec ... and ...`, or none. *)
+let functions_text ~cut_over ~from names declared needed =
+  let here q =
+    let roc_module = String.sub q 0 (String.index q '.') in
+    if from = "equality" then List.mem roc_module cut_over else roc_module = from
+  in
+  let own = List.filter here needed in
+  let texts =
+    List.filter_map
+      (fun q ->
+        Option.bind (List.find_opt (fun d -> d.qualified = q) declared) (fun d ->
+            function_text ~cut_over ~from names ~wanted:(ref needed) declared d))
+      own
+  in
+  (* `let rec` only when some body calls a function of the group. *)
+  let names_here = List.map function_name own in
+  let calls_one text name =
+    let body = match String.index_opt text '=' with Some at -> String.sub text at (String.length text - at) | None -> text in
+    let n = String.length name in
+    let rec from i = i + n <= String.length body && (String.sub body i n = name || from (i + 1)) in
+    from 0
+  in
+  let recursive = List.exists (fun t -> List.exists (calls_one t) names_here) texts in
+  match texts with
+  | [] -> None
+  | first :: rest ->
+    Some ((if recursive then "let rec " else "let ") ^ first ^ String.concat "" (List.map (fun t -> "\n\nand " ^ t) rest))

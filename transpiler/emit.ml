@@ -53,7 +53,7 @@ let type_groups (m : roc_module) texts =
          "type " ^ String.concat "\n\nand " (List.map (fun name -> List.assoc name text_of) component) ^ "\n\n")
        (Module_report.components graph))
 
-let module_text (environment : Translate.environment) ~roc_name ~fragments (m : roc_module) =
+let module_text ?derived (environment : Translate.environment) ~roc_name ~fragments (m : roc_module) =
   let types = List.map (Translate.type_declaration environment) m.type_declarations in
   let definition (d : definition) =
     match List.assoc_opt (m.module_name ^ "." ^ d.definition_name) fragments with
@@ -88,6 +88,7 @@ let module_text (environment : Translate.environment) ~roc_name ~fragments (m : 
     Some
       ("(* Generated from " ^ roc_name
      ^ " by the transpiler (transpiler/, scripts/transpile.shale). Never edited by hand: fix the\n   transpiler, the support library or the Roc. *)\n\nopen Roc\n" ^ (if environment.uses_let_star then "open Try_syntax\n" else "") ^ "\n" ^ type_group
+      ^ (match derived with Some text -> text ^ "\n\n" | None -> "")
       ^ String.concat "\n\n" (List.map group (Module_report.components graph))
       ^ "\n")
   | _ -> None

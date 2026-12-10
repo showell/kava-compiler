@@ -45,6 +45,29 @@ let name_types names ~types ~declared ~known_shapes ~pairs (m : roc_module) =
       List.iter
         (fun (e : expression) ->
           match e.shape with
+          | Tag tag when tag <> "True" && tag <> "False" -> (
+            (* A local union of bare tags no declared type has (`Err(NotStatic)`):
+               a named variant, `<function>_<its tags>`. *)
+            match Option.bind e.span (Checked_types.expression_type types) with
+            | Some (Checked_type.Tag_union { tags; _ } as t)
+              when tags <> [] && List.for_all (fun (_, payloads) -> payloads = []) tags && Equality.resolve declared t = None ->
+              let tag_names = List.sort compare (List.map fst tags) in
+              if not (Hashtbl.mem shapes tag_names) then begin
+                let mechanical = snake_join (d.definition_name :: List.map Names.snake_case tag_names) in
+                let key = m.module_name ^ "." ^ mechanical in
+                let name = if Names.is_renamed names key then fst (Names.value names key) else mechanical in
+                Hashtbl.replace shapes tag_names name;
+                added :=
+                  {
+                    type_declaration_span = e.span;
+                    named_for = Some (Printf.sprintf "the union %s builds" d.definition_name);
+                    type_name = name;
+                    type_parameters = [];
+                    definition = { e with shape = Type_tag_union (List.map (fun t -> { tag_name = t; payload_types = [] }) tag_names) };
+                  }
+                  :: !added
+              end
+            | _ -> ())
           | Record { base = None; fields = _ :: _ } when not (Hashtbl.mem payloads e.id) -> (
             match Option.bind e.span (Checked_types.expression_type types) with
             | Some (Checked_type.Record { fields; record_is_open = false } as checked) ->

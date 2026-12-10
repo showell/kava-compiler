@@ -49,6 +49,7 @@ type environment = {
       (** the function's `var`s renamed by their type (names.txt `ParserBasics.State:$onward state`) *)
   mutable annotation_types : string list;  (** the qualified type names the current function's annotation mentions *)
   mutable loop_count : int;  (** the loops made local functions so far in the function, for their names *)
+  cut_over : string list;  (** the Roc modules past their cutover (compiler/): context, never written *)
   equality_declared : Equality.declared list;  (** the run's declared types, for derived equality *)
   mutable equality_wanted : string list;  (** the declared types whose derived equality this module calls *)
 }
@@ -140,8 +141,16 @@ let rec record_alias environment (checked : Checked_type.t) =
        match candidates with
        | [ (qualified, _) ] ->
          let at = String.rindex qualified '.' in
+         (* A generic alias's arguments are left to OCaml (`_ Parser_basics.parsed`). *)
+         let wildcards =
+           match List.find_opt (fun (d : Equality.declared) -> d.qualified = qualified) environment.equality_declared with
+           | Some { declaration = { type_parameters = [ _ ]; _ }; _ } -> "_ "
+           | Some { declaration = { type_parameters = (_ :: _ :: _ as many); _ }; _ } ->
+             "(" ^ String.concat ", " (List.map (fun _ -> "_") many) ^ ") "
+           | _ -> ""
+         in
          Some
-           { ocaml_type = ocaml_module (String.sub qualified 0 at) ^ "." ^ Names.type_name environment.names (String.sub qualified (at + 1) (String.length qualified - at - 1));
+           { ocaml_type = wildcards ^ ocaml_module (String.sub qualified 0 at) ^ "." ^ Names.type_name environment.names (String.sub qualified (at + 1) (String.length qualified - at - 1));
              own = false; roc_name = qualified }
        | _ -> None))
   | Constrained { constrained; _ } -> record_alias environment constrained
@@ -346,7 +355,16 @@ let constructor ?roc_type environment (node : _ located) tag =
      `Ast.ObjectPart:Spread object_spread`. *)
   let keyed = Option.map (fun t -> t ^ ":" ^ tag) roc_type in
   match keyed with
-  | Some key when Names.is_renamed environment.names key -> Some (fst (Names.value environment.names key))
+  | Some key when Names.is_renamed environment.names key ->
+    let qualifier =
+      match roc_type with
+      | Some t -> (
+        match String.index_opt t '.' with
+        | Some at when String.sub t 0 at <> environment.module_name -> ocaml_module (String.sub t 0 at) ^ "."
+        | _ -> "")
+      | None -> ""
+    in
+    Some (qualifier ^ fst (Names.value environment.names key))
   | _ ->
   match tag with
   | "Err" -> Some "Error"
@@ -361,7 +379,16 @@ let constructor ?roc_type environment (node : _ located) tag =
         match String.index_opt t '.' with
         | Some at when String.sub t 0 at <> environment.module_name -> ocaml_module (String.sub t 0 at) ^ "."
         | _ -> "")
-      | None -> ""
+      | None -> (
+        (* Untyped here: the module whose declared unions have the tag, when
+           that is one module and not this one. *)
+        let modules =
+          List.sort_uniq compare
+            (List.filter_map
+               (fun (q, tags) -> if List.mem tag tags then Some (String.sub q 0 (String.index q '.')) else None)
+               environment.declared_unions)
+        in
+        match modules with [ m ] when m <> environment.module_name -> ocaml_module m ^ "." | _ -> "")
     in
     Some (qualifier ^ Names.constructor environment.names tag)
 
@@ -374,7 +401,30 @@ let union_of environment = function
     let names = List.sort compare (List.map fst tags) in
     match List.filter (fun (_, declared) -> declared = names) environment.declared_unions with
     | [ (qualified, _) ] -> Some qualified
-    | _ -> None)
+    | _ -> (
+      (* A narrowed union (a lambda's `[Name(c, ...)]`): the one declared
+         union that has each tag with the same number of payloads. *)
+      let fits (d : Equality.declared) =
+        match d.declaration.definition.shape with
+        | Type_tag_union declared_tags ->
+          List.for_all
+            (fun (tag, payloads) ->
+              List.exists
+                (fun (t : tag_type) ->
+                  t.tag_name = tag
+                  && List.length t.payload_types = List.length payloads
+                  (* builtin payloads must agree: Named(Str) is not Named(U64) *)
+                  && List.for_all2
+                       (fun (declared_payload : type_expression) (checked : Checked_type.t) ->
+                         match (declared_payload.shape, checked) with
+                         | Type_name a, Named b when not (String.contains a '.') && not (String.contains b '.') -> a = b
+                         | _ -> true)
+                       t.payload_types payloads)
+                declared_tags)
+            tags
+        | _ -> false
+      in
+      match List.filter fits environment.equality_declared with [ d ] -> Some d.qualified | _ -> None))
   | _ -> None
 
 let expression_union environment (node : _ located) =
@@ -428,6 +478,13 @@ let builtin_called environment (e : expression) =
     match value_type environment receiver with
     | Some (Applied { constructor; _ }) when library_module constructor <> None -> Some (constructor ^ "." ^ method_name)
     | Some (Named name) when library_module name <> None -> Some (name ^ "." ^ method_name)
+    | Some (Named q)
+      when List.exists
+             (fun (d : Equality.declared) ->
+               d.qualified = q && match d.declaration.definition.shape with Type_apply { constructor = "List"; _ } -> true | _ -> false)
+             environment.equality_declared ->
+      (* A list alias's method is the list's. *)
+      Some ("List." ^ method_name)
     | _ -> None)
   | _ -> None
 
@@ -486,7 +543,7 @@ let derived_equality environment (t : Checked_type.t) =
   | Some qualified ->
     if not (List.mem qualified environment.equality_wanted) then
       environment.equality_wanted <- environment.equality_wanted @ [ qualified ];
-    Some ("Equality." ^ Equality.function_name qualified)
+    Some (Equality.reference ~cut_over:environment.cut_over ~from:environment.module_name qualified)
 
 (* A marker when Roc's `{}` is used as data: an argument or a list item. *)
 let unit_as_data environment node (items : expression list) =
@@ -902,6 +959,9 @@ let rec expression environment (e : expression) : string option =
     in
     match Option.bind receiver_type receiver_module with
     | None -> refuse (match receiver_type with Some t -> Method_on_type t | None -> Method_call)
+    | Some "Rbox" when (method_name = "box" || method_name = "unbox") && arguments = [] ->
+      (* Box is nothing in OCaml (docs/PLAN.md). *)
+      read receiver
     | Some library -> (
       let note =
         if environment.loop_depth > 0 && library = "Rlist" && (method_name = "append" || method_name = "concat") then

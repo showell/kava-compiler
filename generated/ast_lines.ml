@@ -250,8 +250,8 @@ let id = (lines).count in
 let lines = (lines_with_expression (lines) (({ parent_id = id; field = "test"; printed = test } : _ tree_child))) in
 let lines = (lines_with_statement (lines) (({ parent_id = id; field = "body"; printed = body } : _ tree_child))) in
 let order_text = (match order with
-| Test_first -> ("TestFirst")
-| Test_after -> ("TestAfter")) in
+| Ast.Test_first -> ("TestFirst")
+| Ast.Test_after -> ("TestAfter")) in
 let lines = (lines_with_attribute (lines) (({ parent_id = id; field = "order"; printed = (Rlist.of_list [ order_text ]) } : _ tree_child))) in
 (lines_with_numbers (lines) (({ parent_id = id; field = "labels"; printed = labels } : _ tree_child)))
 end)
@@ -314,17 +314,17 @@ let lines = (lines_with_node (lines) (({ parent_id = (lines).count; field = "1";
 let id = (lines).count in
 let lines = (lines_with_block (lines) (({ parent_id = id; field = "block"; printed = block } : _ tree_child))) in
 let lines = (match handler with
-| Caught (clause) -> (begin
+| Ast.Caught (clause) -> (begin
 let opened = (lines_with_node (lines) (({ parent_id = id; field = "handler"; printed = "Caught" } : _ tree_child))) in
 (lines_with_catch_clause (opened) (({ parent_id = (opened).count; field = "1"; printed = clause } : _ tree_child)))
 end)
-| Uncaught -> ((lines_with_node (lines) (({ parent_id = id; field = "handler"; printed = "Uncaught" } : _ tree_child))))) in
+| Ast.Uncaught -> ((lines_with_node (lines) (({ parent_id = id; field = "handler"; printed = "Uncaught" } : _ tree_child))))) in
 (match finalizer with
-| Finally (finally_block) -> (begin
+| Ast.Finally (finally_block) -> (begin
 let opened = (lines_with_node (lines) (({ parent_id = id; field = "finalizer"; printed = "Finally" } : _ tree_child))) in
 (lines_with_block (opened) (({ parent_id = (opened).count; field = "1"; printed = finally_block } : _ tree_child)))
 end)
-| No_finally -> ((lines_with_node (lines) (({ parent_id = id; field = "finalizer"; printed = "NoFinally" } : _ tree_child)))))
+| Ast.No_finally -> ((lines_with_node (lines) (({ parent_id = id; field = "finalizer"; printed = "NoFinally" } : _ tree_child)))))
 end)
 | Ast.Switch { switch_discriminant = discriminant; switch_cases = cases; switch_scoping = scoping; switch_capture = capture; _ } -> (begin
 let lines = ((lines_with_node (lines) (({ parent_id = under; field = field; printed = "Switch" } : _ tree_child)))) in
@@ -336,11 +336,11 @@ begin
 let lines = (lines_with_node (lines) (({ parent_id = id; field = "cases"; printed = "Case" } : _ tree_child))) in
 let case_id = (lines).count in
 let lines = (match test with
-| Matches (expression) -> (begin
+| Ast.Matches (expression) -> (begin
 let opened = (lines_with_node (lines) (({ parent_id = case_id; field = "test"; printed = "Matches" } : _ tree_child))) in
 (lines_with_expression (opened) (({ parent_id = (opened).count; field = "1"; printed = expression } : _ tree_child)))
 end)
-| Otherwise -> ((lines_with_node (lines) (({ parent_id = case_id; field = "test"; printed = "Otherwise" } : _ tree_child))))) in
+| Ast.Otherwise -> ((lines_with_node (lines) (({ parent_id = case_id; field = "test"; printed = "Otherwise" } : _ tree_child))))) in
 let lines = (lines_with_statements (lines) (({ parent_id = case_id; field = "statements"; printed = statements } : _ tree_child))) in
 lines
 end) lines (cases) in
@@ -375,11 +375,11 @@ begin
 let lines = ((lines_with_node (lines) (({ parent_id = under; field = field; printed = "CatchClause" } : _ tree_child)))) in
 let id = (lines).count in
 let lines = (match parameter with
-| Bound (bound) -> (begin
+| Ast.Bound (bound) -> (begin
 let opened = (lines_with_node (lines) (({ parent_id = id; field = "parameter"; printed = "Bound" } : _ tree_child))) in
 (lines_with_pattern (opened) (({ parent_id = (opened).count; field = "1"; printed = bound } : _ tree_child)))
 end)
-| Unbound -> ((lines_with_node (lines) (({ parent_id = id; field = "parameter"; printed = "Unbound" } : _ tree_child))))) in
+| Ast.Unbound -> ((lines_with_node (lines) (({ parent_id = id; field = "parameter"; printed = "Unbound" } : _ tree_child))))) in
 let lines = (lines_with_texts (lines) (({ parent_id = id; field = "names"; printed = names } : _ tree_child))) in
 let lines = (lines_with_block (lines) (({ parent_id = id; field = "body"; printed = body } : _ tree_child))) in
 let lines = (lines_with_attribute (lines) (({ parent_id = id; field = "capture"; printed = (Rlist.of_list [ (capture_text (capture)) ]) } : _ tree_child))) in
@@ -788,7 +788,7 @@ let id = (field).count in
 let field = (lines_with_text (field) (({ parent_id = id; field = "key"; printed = key } : _ tree_child))) in
 (lines_with_expression (field) (({ parent_id = id; field = "value"; printed = value } : _ tree_child)))
 end)
-| Object_spread (expression, 
+| Ast.Object_spread (expression, 
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 374) *)
 at) -> ((lines_with_spread (lines) (({ parent_id = under; field = field; printed = ({ expression = expression; position = at } : printed_spread) } : _ tree_child))))) in
 lines
