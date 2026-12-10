@@ -74,6 +74,7 @@ let environment ?(types = []) ?(groups = []) () =
     equality_wanted = [];
     builders = String_builders.empty;
     totality = Totality.empty;
+    named_arguments = Named_arguments.empty;
   }
 
 let kinds (environment : Translate.environment) =
@@ -1181,5 +1182,35 @@ let () =
   let text_with e = Option.value ~default:"" (Translate.expression { (environment ()) with totality = total } e) in
   check "two calls of a total function need no evaluated_N lets" (not (contains_text (text_with (two_calls "f")) "evaluated_"));
   check "two calls of a raising one keep them" (contains_text (text_with (two_calls "g")) "let evaluated_1 = ");
+  (* Named arguments (named_arguments.ml), each case beside its near miss. *)
+  let record_parameter fields = node (Record_pattern (List.map (fun f -> (f, node (Binding f))) fields)) in
+  let taking name fields body =
+    { definition_span = None; definition_name = name; annotation = Some (node (Type_function { parameters = [ u8 ]; result = u8 }));
+      definition_value = node (Lambda { parameters = [ record_parameter fields ]; body }) }
+  in
+  let literal fields = node (Record { base = None; fields = List.map (fun f -> { label = f; value = variable "v" }) fields }) in
+  let caller argument = { (value_definition "caller" (call "f" [ argument ])) with definition_value = node (Lambda { parameters = []; body = call "f" [ argument ] }) } in
+  let converted ?(entries = []) ?(cut_over = []) ?(pairs = []) definitions =
+    (Named_arguments.decide ~definitions ~entries ~cut_over ~pairs).converted
+  in
+  let f_ab = ("M", taking "f" [ "a"; "b" ] (variable "a")) in
+  check "a record parameter every caller fills with a literal is labelled" (converted [ f_ab; ("M", caller (literal [ "b"; "a" ])) ] = [ (("M", "f"), 0) ]);
+  check "not when a caller passes a record value" (converted [ f_ab; ("M", caller (variable "r")) ] = []);
+  check "not when a caller's literal lacks a field" (converted [ f_ab; ("M", caller (literal [ "a" ])) ] = []);
+  check "not when the function is read as a value"
+    (converted [ f_ab; ("M", caller (literal [ "a"; "b" ])); ("M", value_definition "g" (qualified "f")) ] = []);
+  check "not for an entry point" (converted ~entries:[ ("M", "f") ] [ f_ab; ("M", caller (literal [ "a"; "b" ])) ] = []);
+  check "not in a cut-over module" (converted ~cut_over:[ "M" ] [ f_ab; ("M", caller (literal [ "a"; "b" ])) ] = []);
+  check "not for a pair's fields" (converted ~pairs:[ [ "b"; "a" ] ] [ f_ab; ("M", caller (literal [ "a"; "b" ])) ] = []);
+  check "not when never called" (converted [ f_ab ] = []);
+  let nested = ("M", { (taking "f" [ "a" ] (variable "a")) with definition_value = node (Lambda { parameters = [ node (Record_pattern [ ("a", node (Tuple_pattern [])) ]) ]; body = variable "a" }) }) in
+  check "not when a field's pattern is more than a name" (converted [ nested; ("M", caller (literal [ "a" ])) ] = []);
+  let labelled_env = { (environment ()) with named_arguments = { Named_arguments.converted = [ (("M", "f"), 0) ] } } in
+  check "the call passes labels"
+    (contains_text (Option.value ~default:"" (Translate.expression labelled_env (call "f" [ literal [ "a"; "b" ] ]))) "~a:(v) ~b:(v)");
+  check "the definition takes them"
+    (match Translate.definition labelled_env (taking "f" [ "a"; "b" ] (variable "a")) with Some (first, second) -> contains_text (first ^ second) "~a:(a) ~b:(b)" | None -> false);
+  check "a function not converted keeps its record"
+    (not (contains_text (Option.value ~default:"" (Translate.expression (environment ()) (call "f" [ literal [ "a"; "b" ] ]))) "~a:"));
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

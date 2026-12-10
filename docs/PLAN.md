@@ -432,6 +432,13 @@ regenerate the parser layer and Resolve into scratch:
   and `slot` crashes on a broken invariant, and nearly every function
   reaches one of them.
 
+- `transpiler/named_arguments.ml`, `Named_arguments.decide`: a record
+  parameter that every caller fills with a literal of exactly its fields,
+  in a function only ever called (no entry point, no cut-over module),
+  becomes labelled arguments; its callers pass `~label:value`, operands in
+  source order. 24 record-as-named-arguments markers answered; labels 31
+  to 735 (hand 756); lines 4060 to 4030.
+
 ## Handoff: the parser layer, step 6 onward (2026-12-10)
 
 **Done.** The parser layer is cut over (milestone 5 above). By hand so far:

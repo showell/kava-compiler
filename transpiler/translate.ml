@@ -55,6 +55,7 @@ type environment = {
   mutable equality_wanted : string list;  (** the declared types whose derived equality this module calls *)
   builders : String_builders.t;  (** the run's string builders (string_builders.ml): Str fields that are Rbuilders *)
   totality : Totality.t;  (** the run's functions that never raise (totality.ml), for the order of evaluation *)
+  named_arguments : Named_arguments.t;  (** the record parameters that are labelled arguments (named_arguments.ml) *)
 }
 
 (* The weights of port/suspicion.txt: one `kind weight` a line. *)
@@ -1020,6 +1021,33 @@ let rec expression environment (e : expression) : string option =
   | Call { callee = { shape = Variable { qualifier = Some "Box"; base = "box" | "unbox" }; _ }; arguments = [ boxed ] } ->
     (* Box is nothing in OCaml (docs/PLAN.md), so boxing is the value itself. *)
     read boxed
+  | Call { callee = { shape = Variable name; _ } as callee; arguments }
+    when match Named_arguments.at_call environment.named_arguments name with
+         | Some index -> (match List.nth_opt arguments index with Some { shape = Record { base = None; _ }; _ } -> true | _ -> false)
+         | None -> false ->
+    (* A record of named arguments (named_arguments.ml): its fields are
+       labelled arguments, every operand in source order. *)
+    let index = Option.get (Named_arguments.at_call environment.named_arguments name) in
+    let record = List.nth arguments index in
+    let fields = match record.shape with Record { fields; _ } -> fields | _ -> [] in
+    let roc_type = match Option.bind (checked_type environment record) (record_alias environment) with Some r -> r.roc_name | None -> "" in
+    let before = List.filteri (fun i _ -> i < index) arguments and after = List.filteri (fun i _ -> i > index) arguments in
+    let operands = before @ List.map (fun (f : field_value) -> f.value) fields @ after in
+    let callee = read callee in
+    let texts = all (List.map read operands) in
+    let* callee = callee in
+    let* texts = texts in
+    let lets, texts = in_source_order environment operands texts in
+    let n_before = List.length before and n_fields = List.length fields in
+    let words =
+      List.mapi
+        (fun i text ->
+          if i >= n_before && i < n_before + n_fields then
+            "~" ^ field_name environment ~roc_type (List.nth fields (i - n_before)).label ^ ":" ^ parenthesized text
+          else parenthesized text)
+        texts
+    in
+    Some (with_lets lets (parenthesized (String.concat " " (callee :: words))))
   | Call { callee = { shape = Variable name; _ } as callee; arguments } ->
     let note = unit_as_data environment e arguments ^
       if environment.loop_depth > 0 && name.qualifier = Some "List" && name.base = "concat" then
@@ -1980,7 +2008,32 @@ let definition environment (d : definition) =
       let* parameter_type = parameter_type in
       Some (Printf.sprintf "(%s : %s)" p parameter_type)
     in
-    let parameters_read = all (List.map2 parameter parameters parameter_types) in
+    (* A record parameter that is labelled arguments (named_arguments.ml). *)
+    let labelled_at =
+      Named_arguments.parameter environment.named_arguments ~module_name:environment.module_name ~function_name:d.definition_name
+    in
+    let labelled (p : pattern) =
+      match p.shape with
+      | Record_pattern fields ->
+        let roc_type =
+          match Option.bind (Option.bind p.span (Checked_types.pattern_type environment.types)) (record_alias environment) with
+          | Some r -> r.roc_name
+          | None -> ""
+        in
+        let* labelled =
+          all
+            (List.map
+               (fun (label, bound) ->
+                 let* bound = pattern environment bound in
+                 Some ("~" ^ field_name environment ~roc_type label ^ ":" ^ parenthesized bound))
+               fields)
+        in
+        Some (String.concat " " labelled)
+      | _ -> None
+    in
+    let parameters_read =
+      all (List.mapi (fun index (p, t) -> if labelled_at = Some index then labelled p else parameter p t) (List.combine parameters parameter_types))
+    in
     (* A parameter's name in a suggested signature: its own, or for a
        destructured one its type's (`lines` for a Lines). *)
     let parameter_names =
@@ -1996,7 +2049,7 @@ let definition environment (d : definition) =
     let triage =
       String.concat ""
         (List.mapi
-           (fun index (p, t) -> record_parameter_notes environment d ~function_name:name ~index p t ~parameter_names)
+           (fun index (p, t) -> if labelled_at = Some index then "" else record_parameter_notes environment d ~function_name:name ~index p t ~parameter_names)
            (List.combine parameters parameter_types))
     in
     let result = type_text environment result in

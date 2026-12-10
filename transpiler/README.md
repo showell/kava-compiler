@@ -58,6 +58,7 @@ every layer so far is cut over and the transpiler is parked (docs/PLAN.md,
 | `reachability.ml` | entry points, the cross-module graph |
 | `anonymous_types.ml` | anonymous records and unions, named by place |
 | `loops.ml` | `while` as a tail-recursive local function: analysis and rewrite |
+| `named_arguments.ml` | the record parameters that are labelled arguments, decided once for the run |
 | `totality.ml` | which functions never raise, decided once for the run; whether an operand may raise |
 | `string_builders.ml` | the string-builder rule: which Str fields are `Rbuilder`s, decided once for the run |
 | `translate.ml` | the rules: expressions, statements, patterns, types, definitions |
