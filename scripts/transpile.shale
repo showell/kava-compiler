@@ -26,7 +26,9 @@ const SOURCE = "repos:roc-js-interpreter"
 const APP = "kava/roc/Kava.roc"
 const ROC_AST = "tools:roc-ast/bin/roc-ast"
 const ROC_TYPES_DIR = "tools:roc-types-"
-const OUT = "build:scratch/kava-transpile/" .. re_replace(real("."), "[^A-Za-z0-9]+", "-")
+-- Where the tools' outputs go (run.flat, app.types): one folder a checkout,
+-- or the caller's own (scripts/transpiled_trees.shale gives a fresh one a run).
+const OUT = arg("scratch", "build:scratch/kava-transpile/" .. re_replace(real("."), "[^A-Za-z0-9]+", "-"))
 const CENSUS_HEADER = "# The shape census of this run's layers (transpiler/census.ml), ranked;\n# written by scripts/transpile.shale. For the improvement lane.\n"
 const MODULES = arg("modules", "")
 -- The port/ tables the run reads: the repository's, or a scratch copy with

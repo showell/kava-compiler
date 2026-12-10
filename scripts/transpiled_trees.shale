@@ -16,20 +16,22 @@
 -- 2. a scratch dune project, <scratch>/build: lib/ as the library roc; the
 --    generated modules, Ast among them, as the library port, beside the hand
 --    lexer (compiler/lexer.ml, the layer below, which they call) and the
---    retired token printer from git history (TOKEN_LINES: the generated
---    printer calls its escaped_text, and the transpiler refuses
---    TokenLines.fault_line against the hand lexer's fault); the drivers'
---    oracle_compare.ml and compare_resolved_trees.ml, as they are;
+--    retired token printer (transpiler/fixtures/token_lines.ml, whose
+--    header says why); the drivers' oracle_compare.ml and
+--    compare_resolved_trees.ml, as they are;
 -- 3. the compare against oracles/inputs' resolved trees.
 --
--- It stops if a step fails, and prints each step's time. The generated
--- files stay in <scratch>/generated for scripts/similarity.shale.
+-- <scratch> is a fresh folder each run, so two runs never share one; its
+-- path is written to LATEST, where scripts/similarity.shale finds the
+-- generated files. It stops if a step fails or no tree matches, and
+-- prints each step's time.
 
 const WHO = "scripts/transpiled_trees.shale"
-const SCRATCH = "build:scratch/transpiled-trees/" .. re_replace(real("."), "[^A-Za-z0-9]+", "-")
+const CHECKOUT = "run" .. re_replace(real("."), "[^A-Za-z0-9]+", "-")
+const LATEST = "build:scratch/transpiled-trees/" .. CHECKOUT .. ".latest"
 const MODULES = "Ast,NumberText,ParserBasics,Parser,ClassDesugaring,ScopeLayout,AstLines,Resolve"
 const ENTRIES = "Resolve.program\nAstLines.resolved_lines_of\n"
-const TOKEN_LINES = "b236a76^:compiler/token_lines.ml"
+const TOKEN_LINES = "transpiler/fixtures/token_lines.ml"
 const FLAGS = "(flags (:standard -w +a-4-9-30-40-41-42-44-45-70 -warn-error +a))"
 
 function step(what, r)
@@ -39,14 +41,15 @@ function step(what, r)
 end
 
 function main()
-  if exists(SCRATCH) then remove_tree(SCRATCH) end
+  mkdir("build:scratch/transpiled-trees")
+  local SCRATCH = fresh_dir("build:scratch/transpiled-trees", CHECKOUT)
   local port = SCRATCH .. "/port"
   local generated = SCRATCH .. "/generated"
   local build = SCRATCH .. "/build"
   mkdir(port)
   for p in glob("port/*") do copy(p, port .. "/" .. basename(p)) end
   append(port .. "/entry_points.txt", ENTRIES)
-  step("transpile", run({"shale", "scripts/transpile.shale", "modules=" .. MODULES, "out=" .. generated, "port=" .. port},
+  step("transpile", run({"shale", "scripts/transpile.shale", "modules=" .. MODULES, "out=" .. generated, "port=" .. port, "scratch=" .. SCRATCH .. "/tools"},
     {timeout_ms = 300000, tail = 60}))
   mkdir(build .. "/roc")
   mkdir(build .. "/port")
@@ -55,9 +58,7 @@ function main()
   for p in glob("lib/*") do copy(p, build .. "/roc/" .. basename(p)) end
   for p in glob(generated .. "/*.ml") do copy(p, build .. "/port/" .. basename(p)) end
   copy("compiler/lexer.ml", build .. "/port/lexer.ml")
-  local token_lines = run({"git", "show", TOKEN_LINES}, {timeout_ms = 10000, whole = 200000})
-  if token_lines.code ~= 0 then fail(WHO .. ": git show " .. TOKEN_LINES .. ": " .. token_lines.out) end
-  replace(build .. "/port/token_lines.ml", token_lines.out)
+  copy(TOKEN_LINES, build .. "/port/token_lines.ml")
   replace(build .. "/port/dune", "; Scratch: the transpiler's output (" .. WHO .. ").\n(library\n (name port)\n (wrapped false)\n (libraries roc)\n " .. FLAGS .. ")\n")
   copy("driver/oracle_compare.ml", build .. "/driver/oracle_compare.ml")
   copy("driver/compare_resolved_trees.ml", build .. "/driver/compare_resolved_trees.ml")
@@ -65,7 +66,18 @@ function main()
   step("build", run({"dune", "build", "--root", real(build), "./driver/compare_resolved_trees.exe"}, {timeout_ms = 300000, tail = 40, nice = 19}))
   local compared = step("compare", run({"dune", "exec", "--root", real(build), "--no-build", "./driver/compare_resolved_trees.exe", "--",
     real("oracles/inputs")}, {timeout_ms = 300000, tail = 10}))
-  for l in lines(compared.out) do if starts_with(l, "resolved trees:") then print("transpiled " .. l) end end
+  local matched = nil
+  for l in lines(compared.out) do
+    if starts_with(l, "resolved trees:") then
+      print("transpiled " .. l)
+      matched = re_find(l, "of ([0-9]+) match")
+    end
+  end
+  if matched == nil or matched.group == "0" then fail(WHO .. ": no resolved-tree oracle was compared") end
+  -- The run before this one is pruned once this one has matched.
+  local before = trim(read_or(LATEST, ""))
+  replace(LATEST, generated .. "\n")
+  if before ~= "" and before ~= generated and exists(before) then remove_tree(re_replace(before, "/generated$", "")) end
   print("generated: " .. generated)
   return nil
 end
