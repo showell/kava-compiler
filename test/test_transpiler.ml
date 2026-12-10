@@ -1160,6 +1160,16 @@ let () =
      contains_text t "~len:(evaluated_2) ~start:(evaluated_3)"
      && (contains_text t "let evaluated_2 = (M.g (b)) in\nlet evaluated_3 = (M.g (a))" || contains_text t "let evaluated_2 = (g (b)) in\nlet evaluated_3 = (g (a))"));
   check "plain ones stay inline" (contains_text (sublist_text (variable "a") (variable "b")) "(Rlist.sublist (xs) ~start:(a) ~len:(b))");
+  let tuple_equal second =
+    let at line (x : expression) = node ~line x.shape in
+    Option.value ~default:""
+      (Translate.expression { (environment ~types:[ (11, "U8"); (12, "U8"); (13, "U8"); (14, "U8") ] ()) with totality = mixed }
+         (node (Binary { operator = Equal; left = node (Tuple [ at 11 (variable "x"); at 12 second ]); right = node (Tuple [ at 13 (variable "z"); at 14 (variable "w") ]) })))
+  in
+  check "a tuple ==: a raising item is evaluated before any compare"
+    (let t = tuple_equal (call "g" [ variable "y" ]) in
+     contains_text t "let tuple_item_2 = " && contains_text t "(tuple_item_2)" && not (contains_text t "tuple_item_1"));
+  check "plain items are compared in place" (let t = tuple_equal (variable "y") in t <> "" && not (contains_text t "tuple_item_"));
   check "a tuple's two raising items, in source order" (ordered_text (node (Tuple [ call "g" [ variable "a" ]; call "g" [ variable "b" ] ])));
   (* `==` by its type's equality: a nominal type's own is_eq is a call. *)
   let equal = node (Binary { operator = Equal; left = variable "x"; right = variable "x" }) in

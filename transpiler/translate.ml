@@ -1162,11 +1162,30 @@ let rec expression environment (e : expression) : string option =
     Some (parenthesized (parenthesized left ^ (if operator = And then " && " else " || ") ^ parenthesized right))
   | Binary { operator = (Equal | Not_equal) as operator; left = { shape = Tuple lefts; _ }; right = { shape = Tuple rights; _ } }
     when List.length lefts = List.length rights ->
-    (* Tuples are equal when each pair of items is, by the items' types. *)
+    (* Tuples are equal when each pair of items is, by the items' types.
+       Roc evaluates every item, left tuple first, before it compares; the
+       pairs' `&&` would skip the items after the first unequal pair. So
+       each item that may raise (or every item, where one assigns an outer
+       var) is bound first, in source order, and compared by its name: a
+       variable with the item's span, so its type is the item's. *)
+    let items = lefts @ rights in
+    let typed = totality_typed environment in
+    let bind =
+      if List.exists (fun item -> Totality.assigned_outside item <> []) items then List.map (fun _ -> true) items
+      else List.map (Totality.may_raise environment.totality ~typed) items
+    in
+    let named =
+      List.mapi (fun i (item : expression) -> if List.nth bind i then { item with shape = Variable { qualifier = None; base = Printf.sprintf "tuple_item_%d" (i + 1) } } else item) items
+    in
+    let* lets =
+      all (List.concat (List.mapi (fun i (b, item) -> if b then [ Option.map (Printf.sprintf "let tuple_item_%d = %s in\n" (i + 1)) (read item) ] else []) (List.combine bind items)))
+    in
+    let count = List.length lefts in
+    let lefts = List.filteri (fun i _ -> i < count) named and rights = List.filteri (fun i _ -> i >= count) named in
     let pair l r = read { e with span = None; shape = Binary { operator = Equal; left = l; right = r } } in
     let* pairs = all (List.map2 pair lefts rights) in
     let all_equal = parenthesized (String.concat " && " pairs) in
-    Some (if operator = Not_equal then parenthesized ("not " ^ all_equal) else all_equal)
+    Some (with_lets (String.concat "" lets) (if operator = Not_equal then parenthesized ("not " ^ all_equal) else all_equal))
   | Binary { operator = Default_on_error; left; right } ->
     let left = read left and right = read right in
     let* left = left in
