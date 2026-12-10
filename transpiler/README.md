@@ -58,6 +58,7 @@ every layer so far is cut over and the transpiler is parked (docs/PLAN.md,
 | `reachability.ml` | entry points, the cross-module graph |
 | `anonymous_types.ml` | anonymous records and unions, named by place |
 | `loops.ml` | `while` as a tail-recursive local function: analysis and rewrite |
+| `totality.ml` | which functions never raise, decided once for the run; whether an operand may raise |
 | `string_builders.ml` | the string-builder rule: which Str fields are `Rbuilder`s, decided once for the run |
 | `translate.ml` | the rules: expressions, statements, patterns, types, definitions |
 | `equality.ml` | derived equality for compared types |
@@ -81,7 +82,8 @@ every layer so far is cut over and the transpiler is parked (docs/PLAN.md,
   else, a value lifted to a Try); `Early_return` only where a trial of the
   result position fails (a `return` in a loop it can't carry).
 - **Order of evaluation**: `in_source_order` (operands that may raise are
-  bound to lets left to right).
+  bound to lets left to right); whether one may is `Totality.may_raise`,
+  from the run's total functions (`Totality.decide`, called from main.ml).
 - **Equality**: library types, nominal is_eq (names.txt), derived
   (`derived_equality` → equality.ml).
 - **Markers**: `marker`; weights in `port/suspicion.txt`.

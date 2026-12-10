@@ -150,6 +150,14 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
       ~cut_over ~shapes ~pairs ~compared
   in
   let builders = builders_for [] in
+  (* The functions that never raise (totality.ml), decided once for the run. *)
+  let totality =
+    Totality.decide ~cut_over
+      ~definitions:
+        (List.concat_map
+           (fun (_, (whole : Syntax.roc_module), _, _, _, reached, _, _, _) -> List.map (fun d -> (whole.module_name, d)) reached)
+           prepared)
+  in
   let environment_for ?(builders = builders) (final : Syntax.roc_module) refusals index =
     {
       Translate.refusals;
@@ -214,6 +222,7 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
       equality_declared = declared;
       equality_wanted = [];
       builders;
+      totality;
     }
   in
   let translate ?builders ?derived (path, _, final, _, _, _, _, _, index) refusals =

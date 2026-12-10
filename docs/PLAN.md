@@ -422,6 +422,11 @@ regenerate the parser layer and Resolve into scratch:
 - `transpiler/totality.ml`, `Totality.decide`: which functions can never
   raise, so `may_fail` no longer counts a call to one, and fewer operands
   are bound to `evaluated_N` lets to keep Roc's order of evaluation.
+  evaluated_N lets 179 to 109 (parser 58 to 12, class_desugaring 32 to
+  19, parser_basics 13 to 2); 1264 of 1264. Resolve's 64 stay: its calls
+  are builtin method calls (`.map`, `.append`), never counted total yet.
+  The oracles can't prove this pass sound (a plant that made `+` never
+  raise still matched 1264): its unit tests do.
 
 ## Handoff: the parser layer, step 6 onward (2026-12-10)
 

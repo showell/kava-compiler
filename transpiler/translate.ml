@@ -54,6 +54,7 @@ type environment = {
   equality_declared : Equality.declared list;  (** the run's declared types, for derived equality *)
   mutable equality_wanted : string list;  (** the declared types whose derived equality this module calls *)
   builders : String_builders.t;  (** the run's string builders (string_builders.ml): Str fields that are Rbuilders *)
+  totality : Totality.t;  (** the run's functions that never raise (totality.ml), for the order of evaluation *)
 }
 
 (* The weights of port/suspicion.txt: one `kind weight` a line. *)
@@ -422,29 +423,6 @@ let expression_union environment (node : _ located) =
 
 let pattern_union environment (node : _ located) =
   union_of environment (Option.bind node.span (Checked_types.pattern_type environment.types))
-
-(* An expression's own parts: the expressions directly inside it. *)
-let parts (e : expression) =
-  match e.shape with
-  | Integer _ | Fraction _ | Character _ | Variable _ | Tag _ | Unread _ | Block _ -> []
-  | String_literal pieces -> List.filter_map (function Text _ -> None | Interpolation e -> Some e) pieces
-  | Call { callee; arguments } -> callee :: arguments
-  | Method_call { receiver; arguments; _ } -> receiver :: arguments
-  | Field_access { record; _ } -> [ record ]
-  | Binary { left; right; _ } -> [ left; right ]
-  | Not e | Negate e | Parenthesized e | Try_or_return e | Return_expression e | Crash e -> [ e ]
-  | If { condition; then_branch; else_branch } -> condition :: then_branch :: Option.to_list else_branch
-  | Match { scrutinee; branches } -> scrutinee :: List.concat_map (fun (b : branch) -> Option.to_list b.guard @ [ b.body ]) branches
-  | Lambda { body; _ } -> [ body ]
-  | Record { base; fields } -> Option.to_list base @ List.map (fun f -> f.value) fields
-  | List_literal items | Tuple items -> items
-
-let statement_parts (s : statement) =
-  match s.shape with
-  | Let { bound = e; _ } | Var { initial = e; _ } | Assign { assigned = e; _ } | Return e | Expression_statement e -> [ e ]
-  | While { condition; body } -> [ condition; body ]
-  | For { items; body; _ } -> [ items; body ]
-  | Annotation _ | Unread_statement _ -> []
 
 (* Whether a function body needs the Return exception: a `return` or a `?`
    anywhere in it outside an inner lambda. *)
@@ -883,21 +861,12 @@ let rec ref_vars (e : expression) =
     @ List.concat_map ref_vars (List.concat_map statement_parts statements)
   | _ -> inside
 
-(* Whether evaluating an expression may raise: a call, a checked operator,
-   `?`, a crash, or a part that may. A literal or a name never does. *)
-let rec may_fail (e : expression) =
-  match e.shape with
-  | Integer _ | Fraction _ | Character _ | Variable _ | Tag _ | Unread _ | Lambda _ -> false
-  | Binary { operator = Plus | Minus | Times; _ } -> true
-  | Parenthesized _ | Not _ | Field_access _ | String_literal _ | Binary _ | Record _ | Tuple _ | List_literal _ ->
-    List.exists may_fail (parts e)
-  | _ -> true
-
 (* Roc evaluates operands left to right, and OCaml's arguments right to
    left: when two or more may raise, each that may is bound first, in
    source order, so the first failure is Roc's. The texts come back with
    those operands named. *)
-let in_source_order (operands : expression list) texts =
+let in_source_order environment (operands : expression list) texts =
+  let may_fail = Totality.may_raise environment.totality ~module_name:environment.module_name in
   let failing = List.length (List.filter may_fail operands) in
   if failing < 2 then ("", texts)
   else
@@ -992,7 +961,7 @@ let rec expression environment (e : expression) : string option =
     let values = all (List.map (fun f -> read f.value) fields) in
     let* constructor = constructor ?roc_type:(expression_union environment e) environment e tag in
     let* values = values in
-    let lets, values = in_source_order (List.map (fun f -> f.value) fields) values in
+    let lets, values = in_source_order environment (List.map (fun f -> f.value) fields) values in
     let fields = List.map2 (fun f v -> field_name environment ~roc_type f.label ^ " = " ^ v) fields values in
     Some (with_lets lets (Printf.sprintf "(%s { %s })" constructor (String.concat "; " fields)))
   | Call { callee = { shape = Tag ("Ok" | "Err" as tag); _ }; arguments }
@@ -1007,7 +976,7 @@ let rec expression environment (e : expression) : string option =
     let texts = all (List.map read arguments) in
     let* constructor = constructor ?roc_type:(expression_union environment e) environment e tag in
     let* texts = texts in
-    let lets, texts = in_source_order arguments texts in
+    let lets, texts = in_source_order environment arguments texts in
     Some (with_lets lets (constructor ^ " (" ^ String.concat ", " texts ^ ")"))
   | Call { callee = { shape = Variable { qualifier = Some "Box"; base = "box" | "unbox" }; _ }; arguments = [ boxed ] } ->
     (* Box is nothing in OCaml (docs/PLAN.md), so boxing is the value itself. *)
@@ -1022,7 +991,7 @@ let rec expression environment (e : expression) : string option =
     let texts = all (List.map read arguments) in
     let* callee = callee in
     let* texts = texts in
-    let lets, texts = in_source_order arguments texts in
+    let lets, texts = in_source_order environment arguments texts in
     Some (note ^ with_lets lets (parenthesized (String.concat " " (callee :: List.map parenthesized texts))))
   | Call _ -> refuse Computed_call
   | Method_call { receiver; method_name; arguments } -> (
@@ -1050,7 +1019,7 @@ let rec expression environment (e : expression) : string option =
       in
       let note = note ^ unit_as_data environment e arguments in
       let call ?(operands = []) extra texts =
-        let lets, texts = if operands = [] then ("", texts) else in_source_order operands texts in
+        let lets, texts = if operands = [] then ("", texts) else in_source_order environment operands texts in
         Some
           (note
           ^ with_lets lets
@@ -1165,7 +1134,7 @@ let rec expression environment (e : expression) : string option =
     | None, Some is_eq -> (
       let* left_text = left_text in
       let* right_text = right_text in
-      let lets, texts = in_source_order [ left; right ] [ left_text; right_text ] in
+      let lets, texts = in_source_order environment [ left; right ] [ left_text; right_text ] in
       let call = Printf.sprintf "%s %s %s" is_eq (parenthesized (List.nth texts 0)) (parenthesized (List.nth texts 1)) in
       Some (with_lets lets (if operator = Not_equal then "not (" ^ call ^ ")" else parenthesized call)))
     | None, None -> (
@@ -1173,7 +1142,7 @@ let rec expression environment (e : expression) : string option =
       | (Equal | Not_equal), Some is_eq ->
         let* left_text = left_text in
         let* right_text = right_text in
-        let lets, texts = in_source_order [ left; right ] [ left_text; right_text ] in
+        let lets, texts = in_source_order environment [ left; right ] [ left_text; right_text ] in
         let call = Printf.sprintf "%s %s %s" is_eq (parenthesized (List.nth texts 0)) (parenthesized (List.nth texts 1)) in
         Some (with_lets lets (if operator = Not_equal then "not (" ^ call ^ ")" else parenthesized call))
       | _ -> refuse_after_parts (Operator_on_type operand_type))
@@ -1184,7 +1153,7 @@ let rec expression environment (e : expression) : string option =
         if library = "U64" && operator = Minus then marker environment "checked-u64-sub" e "crashes below 0, as Roc does"
         else ""
       in
-      let lets, texts = in_source_order [ left; right ] [ left_text; right_text ] in
+      let lets, texts = in_source_order environment [ left; right ] [ left_text; right_text ] in
       let call =
         Printf.sprintf "%s.%s %s %s" library function_name (parenthesized (List.nth texts 0)) (parenthesized (List.nth texts 1))
       in
@@ -1244,7 +1213,7 @@ let rec expression environment (e : expression) : string option =
     let order = Option.get (pair_order environment (List.map (fun f -> f.label) fields)) in
     let values = List.map (fun f -> f.value) fields in
     let* texts = all (List.map read values) in
-    let lets, texts = in_source_order values texts in
+    let lets, texts = in_source_order environment values texts in
     let by_label = List.combine (List.map (fun f -> f.label) fields) texts in
     Some (with_lets lets (parenthesized (String.concat ", " (List.map (fun label -> List.assoc label by_label) order))))
   | Record { base; fields } -> (
@@ -1283,7 +1252,7 @@ let rec expression environment (e : expression) : string option =
         let base_read = Option.map read base in
         let fields_read = List.map read_field fields in
         let* texts = all (Option.to_list base_read @ fields_read) in
-        let lets, texts = in_source_order operands texts in
+        let lets, texts = in_source_order environment operands texts in
         let base_text, value_texts = if base = None then (None, texts) else (Some (List.hd texts), List.tl texts) in
         (* A cut-over record's grouped fields are one field, written where the
            first of them is (port/cut_over_shapes.txt). *)
@@ -1317,13 +1286,13 @@ let rec expression environment (e : expression) : string option =
         Some (with_lets lets (Printf.sprintf "({ %s%s } : %s)" with_base (String.concat "; " fields) ocaml_type)))))
   | Tuple items ->
     let* texts = all (List.map read items) in
-    let lets, texts = in_source_order items texts in
+    let lets, texts = in_source_order environment items texts in
     Some (with_lets lets (parenthesized (String.concat ", " texts)))
   | List_literal [] -> Some "Rlist.empty"
   | List_literal items ->
     let note = unit_as_data environment e items in
     let* texts = all (List.map read items) in
-    let lets, texts = in_source_order items texts in
+    let lets, texts = in_source_order environment items texts in
     Some (note ^ with_lets lets ("(Rlist.of_list [ " ^ String.concat "; " texts ^ " ])"))
   | Return_expression returned ->
     if not environment.has_return then refuse Return_without_handler

@@ -73,6 +73,7 @@ let environment ?(types = []) ?(groups = []) () =
     equality_declared = [];
     equality_wanted = [];
     builders = String_builders.empty;
+    totality = Totality.empty;
   }
 
 let kinds (environment : Translate.environment) =
@@ -1052,5 +1053,40 @@ let () =
   check "one it imports through another is checked" (List.mem "Lexer" checked);
   check "a cut-over module no target imports is not" (not (List.mem "Parser" checked));
   check "nor one only it imports" (not (List.mem "ParserBasics" checked));
+  (* Totality (totality.ml): which functions never raise, each case beside
+     its near miss. *)
+  let call ?(qualifier = Some "M") name arguments = node (Call { callee = node (Variable { qualifier; base = name }); arguments }) in
+  let tagged arguments = node (Call { callee = node (Tag "Leaf"); arguments }) in
+  let plus = node (Binary { operator = Plus; left = variable "x"; right = variable "x" }) in
+  let defined name body = function_definition name "x" body in
+  let total_of ?(cut_over = []) definitions =
+    (Totality.decide ~cut_over ~definitions).total |> List.map snd |> List.sort compare
+  in
+  check "a function that builds a tag is total" (total_of [ ("M", defined "f" (tagged [ variable "x" ])) ] = [ "f" ]);
+  check "one with a checked `+` is not" (total_of [ ("M", defined "f" (tagged [ plus ])) ] = []);
+  check "a function calling only itself is total" (total_of [ ("M", defined "f" (call "f" [ variable "x" ])) ] = [ "f" ]);
+  check "two that call each other, one crashing, are neither"
+    (total_of [ ("M", defined "f" (call "g" [ variable "x" ])); ("M", defined "g" (node (Crash (node (String_literal [ Text "no" ]))))) ] = []);
+  check "a total function's caller is total"
+    (total_of [ ("M", defined "f" (call "g" [ variable "x" ])); ("M", defined "g" (variable "x")) ] = [ "f"; "g" ]);
+  check "a call of a parameter is not total" (total_of [ ("M", defined "f" (call ~qualifier:None "x" [])) ] = []);
+  check "a call of a builtin is not total" (total_of [ ("M", defined "f" (call ~qualifier:(Some "List") "len" [ variable "x" ])) ] = []);
+  check "an own `?` is caught at the boundary: total"
+    (total_of [ ("M", defined "f" (node (Try_or_return (call "g" [ variable "x" ])))); ("M", defined "g" (variable "x")) ] = [ "f"; "g" ]);
+  check "a cut-over module's function is never total"
+    (total_of ~cut_over:[ "Lexer" ] [ ("M", defined "f" (call ~qualifier:(Some "Lexer") "g" [ variable "x" ])); ("Lexer", defined "g" (variable "x")) ] = []);
+  check "a lambda's crash counts against its function"
+    (total_of [ ("M", defined "f" (node (Lambda { parameters = []; body = node (Crash (node (String_literal [ Text "no" ]))) }))) ] = []);
+  check "a pure lambda does not" (total_of [ ("M", defined "f" (node (Lambda { parameters = []; body = variable "x" }))) ] = [ "f" ]);
+  let total = Totality.decide ~cut_over:[] ~definitions:[ ("M", defined "f" (variable "x")); ("M", defined "g" plus) ] in
+  check "an operand `?` may raise, though its function would not"
+    (Totality.may_raise total ~module_name:"M" (node (Try_or_return (call "f" [ variable "a" ]))));
+  check "an operand calling a total function does not" (not (Totality.may_raise total ~module_name:"M" (call "f" [ variable "a" ])));
+  check "a tag of values does not raise" (not (Totality.may_raise Totality.empty ~module_name:"M" (tagged [ variable "a"; variable "b" ])));
+  check "a tag of a sum may" (Totality.may_raise Totality.empty ~module_name:"M" (tagged [ plus ]));
+  let two_calls name = node (Call { callee = node (Tag "Pair"); arguments = [ call name [ variable "a" ]; call name [ variable "b" ] ] }) in
+  let text_with e = Option.value ~default:"" (Translate.expression { (environment ()) with totality = total } e) in
+  check "two calls of a total function need no evaluated_N lets" (not (contains_text (text_with (two_calls "f")) "evaluated_"));
+  check "two calls of a raising one keep them" (contains_text (text_with (two_calls "g")) "let evaluated_1 = ");
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

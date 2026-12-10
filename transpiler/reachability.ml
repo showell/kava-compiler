@@ -24,8 +24,8 @@ let read_entry_points path =
 let rec subexpressions (e : expression) =
   let inner =
     match e.shape with
-    | Block statements -> List.concat_map Translate.statement_parts statements
-    | _ -> Translate.parts e
+    | Block statements -> List.concat_map statement_parts statements
+    | _ -> parts e
   in
   e :: List.concat_map subexpressions inner
 

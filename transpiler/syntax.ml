@@ -135,3 +135,26 @@ type roc_module = {
   expects : int;  (** top-level `expect`s: tests, not part of the module's code; not translated yet *)
   imports : string list;  (** the modules it imports (`import Lexer`), the only ones whose types it may name *)
 }
+
+(* An expression's own parts: the expressions directly inside it. *)
+let parts (e : expression) =
+  match e.shape with
+  | Integer _ | Fraction _ | Character _ | Variable _ | Tag _ | Unread _ | Block _ -> []
+  | String_literal pieces -> List.filter_map (function Text _ -> None | Interpolation e -> Some e) pieces
+  | Call { callee; arguments } -> callee :: arguments
+  | Method_call { receiver; arguments; _ } -> receiver :: arguments
+  | Field_access { record; _ } -> [ record ]
+  | Binary { left; right; _ } -> [ left; right ]
+  | Not e | Negate e | Parenthesized e | Try_or_return e | Return_expression e | Crash e -> [ e ]
+  | If { condition; then_branch; else_branch } -> condition :: then_branch :: Option.to_list else_branch
+  | Match { scrutinee; branches } -> scrutinee :: List.concat_map (fun (b : branch) -> Option.to_list b.guard @ [ b.body ]) branches
+  | Lambda { body; _ } -> [ body ]
+  | Record { base; fields } -> Option.to_list base @ List.map (fun f -> f.value) fields
+  | List_literal items | Tuple items -> items
+
+let statement_parts (s : statement) =
+  match s.shape with
+  | Let { bound = e; _ } | Var { initial = e; _ } | Assign { assigned = e; _ } | Return e | Expression_statement e -> [ e ]
+  | While { condition; body } -> [ condition; body ]
+  | For { items; body; _ } -> [ items; body ]
+  | Annotation _ | Unread_statement _ -> []
