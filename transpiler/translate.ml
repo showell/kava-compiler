@@ -36,6 +36,7 @@ type environment = {
       (** the run's declared unions, `Ast.Element`, each with its tags sorted *)
   calls_to : (string * expression list list) list;
       (** each of the module's functions with the argument lists of its calls in the run's reachable code *)
+  is_printer : bool;  (** port/printers.txt lists the module: its strings are printed into the oracles *)
   alias_parameters : (string * int) list;  (** each generic alias the module declares, with its parameter count *)
   mutable var_modes : (string * var_mode) list;
       (** the function's `var`s that need no `ref`, by their Roc name (`$lines`) *)
@@ -380,6 +381,13 @@ let nominal_function environment qualified_type method_name =
     let roc_module = String.sub qualified_type 0 (String.index qualified_type '.') in
     Some (if roc_module = environment.module_name then ocaml else ocaml_module roc_module ^ "." ^ ocaml)
 
+(* A module's function by name: names.txt's `ParserBasics.advance next_state`,
+   keyed by the module so no local of that name is renamed, else the name. *)
+let function_name environment ~module_name base =
+  let key = module_name ^ "." ^ base in
+  if Names.is_renamed environment.names key then fst (Names.value environment.names key)
+  else fst (Names.value environment.names base)
+
 (* A marker when Roc's `{}` is used as data: an argument or a list item. *)
 let unit_as_data environment node (items : expression list) =
   if List.exists (fun (i : expression) -> match i.shape with Record { base = None; fields = [] } -> true | _ -> false) items
@@ -625,14 +633,14 @@ let rec expression environment (e : expression) : string option =
         ((match List.assoc_opt base environment.var_modes with Some (Shadowing | Fold) -> "" | _ -> "!")
         ^ var_name environment base)
     else Some (fst (Names.value environment.names base))
-  | Variable { qualifier = Some q; base } when q = environment.module_name -> Some (fst (Names.value environment.names base))
+  | Variable { qualifier = Some q; base } when q = environment.module_name -> Some (function_name environment ~module_name:q base)
   | Variable { qualifier = Some q; base } when String.contains q '.' -> (
     (* A nominal type's function, `Ast.Expression.is_eq`: its name is in names.txt. *)
     match nominal_function environment q base with Some text -> Some text | None -> refuse Nominal_function)
   | Variable { qualifier = Some q; base } -> (
     match library_module q with
     | Some library -> Some (library ^ "." ^ base)
-    | None -> Some (ocaml_module q ^ "." ^ fst (Names.value environment.names base)))
+    | None -> Some (ocaml_module q ^ "." ^ function_name environment ~module_name:q base))
   | Tag "True" -> Some "true"
   | Tag "False" -> Some "false"
   | Tag tag -> constructor ?roc_type:(expression_union environment e) environment e tag
@@ -1198,10 +1206,14 @@ let record_parameter_notes environment (d : definition) ~function_name ~index (p
       Printf.sprintf "%d callers%s; reads %s%s; suggested: %s" (List.length calls)
         (if all_literal then ", every one a literal" else if calls = [] then "" else ", not all literals")
         (if unread = [] then "every field" else "all but " ^ String.concat ", " unread)
-        (if tag_candidates = [] then "" else "; tag candidates: " ^ String.concat "; " tag_candidates)
+        (if tag_candidates = [] then ""
+         else
+           "; tag candidates: " ^ String.concat "; " tag_candidates
+           ^ if environment.is_printer then " (printed in the oracle: keep the strings)" else "")
         signature
     in
-    marker environment "record-as-named-arguments" p analysis ^ unread_note)
+    (* Named arguments in disguise only where some caller builds the record. *)
+    (if literals = [] then "" else marker environment "record-as-named-arguments" p analysis) ^ unread_note)
   | _ -> ""
 
 (* A shadowing or fold var is OCaml's plain name for the rest of its block,
@@ -1252,7 +1264,10 @@ let definition environment (d : definition) =
       match nominal_function environment (environment.module_name ^ "." ^ type_name) base with
       | Some name -> Some (name, "")
       | None -> refuse environment d.definition_value Nominal_function)
-    | None -> bound_name environment d.definition_value d.definition_name
+    | None ->
+      let key = environment.module_name ^ "." ^ d.definition_name in
+      if Names.is_renamed environment.names key then Some (fst (Names.value environment.names key), "")
+      else bound_name environment d.definition_value d.definition_name
   in
   let lines = match d.definition_span with Some s -> s.stop.line - s.start.line + 1 | None -> 0 in
   let is_function = match d.definition_value.shape with Lambda _ -> true | _ -> false in

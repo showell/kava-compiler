@@ -58,6 +58,7 @@ let environment ?(types = []) ?(groups = []) () =
     imported_aliases = [];
     pairs = [ [ "mantissa"; "exponent" ] ];
     alias_parameters = [];
+    is_printer = false;
     declared_unions = [];
     calls_to = [];
     var_modes = [];
@@ -425,6 +426,10 @@ let () =
     && contains_text full "suggested: show ~line ~column");
   check "a string field filled by literals is a tag candidate" (contains_text full "tag candidates: line only \"1\"");
   check "reading every field gives no unread-field marker" (not (contains_text full "unread-field"));
+  check "no caller building a literal gives no analysis"
+    (not (contains_text (match Translate.definition { place_environment with calls_to = [ ("show", [ [ variable "p" ] ]) ] } (destructured [ "line"; "column" ]) with Some (n, _) -> n | None -> "") "record-as-named-arguments"));
+  check "a printer's tag candidates say to keep the strings"
+    (contains_text (match Translate.definition { place_environment with is_printer = true } (destructured [ "line"; "column" ]) with Some (n, _) -> n | None -> "") "printed in the oracle: keep the strings");
   check "a parameter bound whole gets no analysis"
     (not (contains_text (notes_of { (destructured []) with definition_value = node (Lambda { parameters = [ node (Binding "place") ]; body = variable "place" }) }) "record-as-named-arguments"));
   check "a field never bound gives an unread-field marker" (contains_text (notes_of (destructured [ "line" ])) "unread-field: show never reads column");
