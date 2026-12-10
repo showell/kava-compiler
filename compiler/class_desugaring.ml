@@ -50,6 +50,27 @@ type class_refusal =
   | Assigns_static
   | Instanceof_other
 
+(* The desugared names, each built here and nowhere else. A `#` or a `.`
+   never appears in a name the parser reads, so none meets a program's own. *)
+
+(* The constructor of class [class_name], taking `this` first. *)
+let construct_name class_name = "#construct " ^ class_name
+
+(* Whether [name] is a constructor's ([construct_name]'s). *)
+let is_construct_name name = String.starts_with ~prefix:"#construct " name
+
+(* The methods table of class [class_name]. *)
+let methods_name class_name = "#methods " ^ class_name
+
+(* The parent class of class [class_name], bound for `instanceof`. *)
+let extends_name class_name = "#extends " ^ class_name
+
+(* The static method [key] of class [class_name]. *)
+let static_name class_name key = class_name ^ "." ^ key
+
+(* Whether [name] is a static method's ([static_name]'s). *)
+let is_static_name name = String.contains name '.'
+
 type class_desugared = { parsed_class : Parser_basics.parsed_class; declarators : Ast.declarator list }
 
 let class_refusal refusal =
@@ -132,7 +153,7 @@ let method_key parser : (string, Lexer.fault) result =
 
 (* A statement that is the constructor's `super(...)` call. *)
 let is_super_statement (listed : Ast.statement) =
-  match listed with Expression (Call (Name (called, _, _), _, _)) -> String.starts_with ~prefix:"#construct " called | _ -> false
+  match listed with Expression (Call (Name (called, _, _), _, _)) -> is_construct_name called | _ -> false
 
 let rec returns_a_value (statements : Ast.statement list) = List.exists statement_returns_a_value statements
 
@@ -218,7 +239,7 @@ let class_desugared ~name ~(parent : Parser_basics.parent) ~(body : class_body) 
       match parent with
       | Base -> plain
       | Extends parent_class ->
-        let forwarded = Ast.Call (named ("#construct " ^ parent_class.name), [ Ast.Single this; Spread (named "#arguments", position) ], position) in
+        let forwarded = Ast.Call (named (construct_name parent_class.name), [ Ast.Single this; Spread (named "#arguments", position) ], position) in
         { plain with parameters = { names = [ "#arguments" ]; binding = passed_on }; names = [ "#arguments" ];
           statements = [ Ast.Expression forwarded ] })
   in
@@ -237,7 +258,7 @@ let class_desugared ~name ~(parent : Parser_basics.parent) ~(body : class_body) 
   let inherited_parts, super_parts =
     match parent with
     | Extends parent_class ->
-      let parents = named ("#methods " ^ parent_class.name) in
+      let parents = named (methods_name parent_class.name) in
       ( [ Ast.Object_spread (parents, position) ],
         List.map (fun method_name -> Ast.Field { key = super_key parent_class.name method_name; value = Member (parents, method_name, position) }) supers )
     | Base -> ([], [])
@@ -260,8 +281,8 @@ let class_desugared ~name ~(parent : Parser_basics.parent) ~(body : class_body) 
     | Patterned _ -> ([ "#arguments" ], passed_on, [ Ast.Spread (named "#arguments", position) ])
   in
   let class_names = name :: inherited.class_names in
-  let constructs = Ast.Call (named ("#construct " ^ name), (Ast.Single this :: forwarded), position) in
-  let own_table = named ("#methods " ^ name) in
+  let constructs = Ast.Call (named (construct_name name), (Ast.Single this :: forwarded), position) in
+  let own_table = named (methods_name name) in
   let maker : Ast.function_definition =
     { name = Some name;
       parameters = { names = parameters; binding };
@@ -273,10 +294,10 @@ let class_desugared ~name ~(parent : Parser_basics.parent) ~(body : class_body) 
       position = position }
   in
   let static_names = List.map fst body.statics in
-  let statics = body.statics |> List.map (fun (method_name, method_definition) -> declared (name ^ "." ^ method_name) (Function method_definition)) in
+  let statics = body.statics |> List.map (fun (method_name, method_definition) -> declared (static_name name method_name) (Function method_definition)) in
   let kept_statics = List.filter (fun each -> not (List.mem each static_names)) inherited.statics in
-  let inherited_statics = kept_statics |> List.map (fun each -> declared (name ^ "." ^ each) (named (inherited.name ^ "." ^ each))) in
-  let extends = match parent with Extends parent_class -> [ declared ("#extends " ^ name) (named parent_class.name) ] | Base -> [] in
+  let inherited_statics = kept_statics |> List.map (fun each -> declared (static_name name each) (named (static_name inherited.name each))) in
+  let extends = match parent with Extends parent_class -> [ declared (extends_name name) (named parent_class.name) ] | Base -> [] in
   (* The methods an instance has: the parent's, then each new own one. *)
   let methods =
     List.fold_left
@@ -284,7 +305,7 @@ let class_desugared ~name ~(parent : Parser_basics.parent) ~(body : class_body) 
       inherited.methods
       (List.map fst body.methods)
   in
-  let functions = [ declared ("#methods " ^ name) methods_table; declared ("#construct " ^ name) (Function construct); declared name (Function maker) ] in
+  let functions = [ declared (methods_name name) methods_table; declared (construct_name name) (Function construct); declared name (Function maker) ] in
   { parsed_class = { name; class_names; methods; statics = static_names @ kept_statics };
     declarators = extends @ functions @ statics @ inherited_statics }
 
@@ -295,7 +316,7 @@ let member_of (parser : Parser_basics.state) ~receiver ~key ~position : Ast.expr
     match receiver with
     | Ast.Name (class_name, _, _) when List.mem class_name parser.class_names -> (
       match List.find_opt (fun (parsed : Parser_basics.parsed_class) -> parsed.name = class_name) parser.classes with
-      | Some parsed when List.mem key parsed.statics -> Some (class_name ^ "." ^ key)
+      | Some parsed when List.mem key parsed.statics -> Some (static_name class_name key)
       | _ -> None)
     | _ -> None
   in

@@ -106,7 +106,7 @@ let target_here parser ~tree ~position : Ast.target =
   | To_name (text, _, _) ->
     if text = "this" then refuse "SyntaxError: Invalid left-hand side in assignment"
     else if List.mem text parser.class_names then refuse (Class_desugaring.class_refusal (Assigns_class text))
-    else if String.contains text '.' then refuse (Class_desugaring.class_refusal Assigns_static)
+    else if Class_desugaring.is_static_name text then refuse (Class_desugaring.class_refusal Assigns_static)
     else target
   | To_member _ | To_index _ -> target
 
@@ -725,7 +725,7 @@ and super_call parser (parent : parsed_class) : Ast.expression * state =
   if made.this_used then or_fault (Class_desugaring.class_refused parser This_before_super)
   else
     let this = Ast.Name ("this", Unresolved, site) in
-    let construct = Ast.Name ("#construct " ^ parent.name, Unresolved, site) in
+    let construct = Ast.Name (Class_desugaring.construct_name parent.name, Unresolved, site) in
     (Ast.Call (construct, Ast.Single this :: given, site), { after with receiver = Constructing { made with super_called = true } })
 
 (* A template literal after its head: each `${expression}` and the text
