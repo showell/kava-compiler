@@ -42,5 +42,27 @@ let () =
   check "a label not in force numbers 0, as in the Roc" (Parser_basics.label_number enclosing "c" = 0);
   check "`var` is refused with its reason" (Parser_basics.unsupported_word "var" = Some "unsupported: `var` (use `let` or `const`)");
   check "`let` is no unsupported word" (Parser_basics.unsupported_word "let" = None);
+  (* NumberText against JavaScript's Number#toString. *)
+  List.iter
+    (fun (number, text) -> check (Printf.sprintf "Number#toString of %h is %s" number text) (Number_text.text_for number = text))
+    [ (0., "0"); (-0., "0"); (Float.nan, "NaN"); (Float.infinity, "Infinity"); (Float.neg_infinity, "-Infinity");
+      (100., "100"); (1.5, "1.5"); (-1.5, "-1.5"); (0.1, "0.1"); (123.456, "123.456"); (0.000001, "0.000001");
+      (1e-7, "1e-7"); (1.23e-18, "1.23e-18"); (1e21, "1e+21"); (123456789012345680000., "123456789012345680000");
+      (1.5e300, "1.5e+300"); (5e-324, "5e-324"); (1.7976931348623157e308, "1.7976931348623157e+308") ];
+  (* ScopeLayout's redeclarations, each beside its near miss. *)
+  let names_of text =
+    match Parser.unresolved_program_of text with
+    | Ok program -> (match program.block_scoping with Scoped names -> String.concat "," (List.rev (Roc.Rlist.fold_left (fun l n -> n :: l) [] names)) | Unscoped -> "")
+    | Error (fault : Lexer.fault) -> "fault: " ^ fault.why
+  in
+  check "names in declaration order" (names_of "let a = 1; function f() {} const b = 2;" = "a,f,b");
+  check "a function declared twice is one name" (names_of "function f() {} function f() {}" = "f");
+  check "a function after a `let` of its name is refused"
+    (names_of "let f = 1; function f() {}" = "fault: SyntaxError: Identifier 'f' has already been declared");
+  check "a `let` after a function of its name is refused"
+    (names_of "function f() {} let f = 1;" = "fault: SyntaxError: Identifier 'f' has already been declared");
+  check "a destructured name declared twice is refused" (names_of "let [a, b] = c; let a = 1;" = "fault: SyntaxError: Identifier 'a' has already been declared");
+  check "the first repeated name" (Scope_layout.repeated_name (Roc.Rlist.of_list [ "a"; "b"; "b"; "a" ]) = Some "b");
+  check "no name repeated" (Scope_layout.repeated_name (Roc.Rlist.of_list [ "a"; "b" ]) = None);
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

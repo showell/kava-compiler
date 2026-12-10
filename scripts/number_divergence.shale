@@ -43,7 +43,16 @@ function reach(kind)
   return "the library's own rules, held to Roc's repl outputs by test/test_roc.ml; F64.from_str reads every number token, so the token oracles exercise it; trees print numbers as bits, so F64.to_str is taken only for NumberText's texts, and whether an oracle does is not measured"
 end
 
--- [text] with its OCaml comments taken out (nested ones too).
+-- The newlines of [text], and nothing else.
+function newlines_of(text)
+  local n = #split(text, "\n") - 1
+  local kept = {}
+  for k = 1, n do push(kept, "\n") end
+  return join(kept, "")
+end
+
+-- [text] with its OCaml comments taken out (nested ones too), each comment's
+-- newlines kept, so every line keeps its number.
 function without_comments(text)
   local kept = {}
   local depth = 0
@@ -53,10 +62,11 @@ function without_comments(text)
     local close = find(text, "*)", at)
     if open == nil and close == nil then break end
     if close == nil or (open ~= nil and open < close) then
-      if depth == 0 then push(kept, sub(text, at, open - 1)) end
+      if depth == 0 then push(kept, sub(text, at, open - 1)) else push(kept, newlines_of(sub(text, at, open - 1))) end
       depth = depth + 1
       at = open + 2
     else
+      if depth > 0 then push(kept, newlines_of(sub(text, at, close - 1))) end
       if depth > 0 then depth = depth - 1 end
       at = close + 2
     end
@@ -149,10 +159,14 @@ function sites()
   for folder in FOLDERS do
     for p in sort(glob(folder .. "/*.ml")) do
       local n = 0
-      for whole in lines(read(p)) do
+      -- A comment names no call, and a string's text (a crash's message) none
+      -- either; the markers are comments, read from the raw line.
+      local raw = lines(read(p))
+      for code in lines(without_comments(read(p))) do
         n = n + 1
+        local whole = raw[n]
         -- A string's text (a crash's message) names no call.
-        local l = re_replace(whole, "\"([^\"\\\\]|\\\\.)*\"", "\"\"")
+        local l = re_replace(code, "\"([^\"\\\\]|\\\\.)*\"", "\"\"")
         local place = folder .. "/" .. basename(p)
         for kind in {"past 63 bits", "unsupported", "silent wrap", "F64 text"} do
           for name in by_kind[kind] do

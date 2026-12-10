@@ -1640,8 +1640,8 @@ let* tried_1 = (pattern (parser) (Declaring)) in
 let bound = tried_1 in
 let names = (Ast.pattern_names ((bound : _ Parser_basics.parsed).value)) in
 (match (Scope_layout.repeated_name (names)) with
-| Ok (name) -> (Error ((Scope_layout.redeclaration (site) (name))))
-| Error (Scope_layout.None_repeated) -> (();
+| Some (name) -> (Error ((Scope_layout.redeclaration (site) (name))))
+| None -> (();
 let* tried_2 = (assignment ((Parser_basics.next_state ((bound : _ Parser_basics.parsed).parser)))) in
 let parsed_expression = tried_2 in
 let* tried_3 = (Parser_basics.expect_punct ((parsed_expression : _ Parser_basics.parsed).parser) (")")) in
@@ -1776,8 +1776,8 @@ let bound = (match (pattern ((Parser_basics.next_state (onward))) (Declaring)) w
 let closed = (match (Parser_basics.expect_punct ((bound : _ Parser_basics.parsed).parser) (")")) with Ok value -> value | Error error -> raise (Early_return (Error error))) in
 let names = (Ast.pattern_names ((bound : _ Parser_basics.parsed).value)) in
 (match (Scope_layout.repeated_name (names)) with
-| Ok (name) -> ((raise (Early_return (Error ((Scope_layout.redeclaration (site) (name)))))))
-| Error (Scope_layout.None_repeated) -> (()));
+| Some (name) -> ((raise (Early_return (Error ((Scope_layout.redeclaration (site) (name)))))))
+| None -> (()));
 let body = (match (block (closed)) with Ok value -> value | Error error -> raise (Early_return (Error error))) in
 (match ((body : _ Parser_basics.parsed).value : Ast.block).block_scoping with
 | Ast.Scoped (declared) -> (begin
