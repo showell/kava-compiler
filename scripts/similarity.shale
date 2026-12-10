@@ -147,6 +147,10 @@ function main()
   for m in modules do
     local r = run({"git", "diff", "--no-index", "--numstat", "-w", "--diff-algorithm=histogram",
       real(GENERATED .. "/" .. m .. ".ml"), real("compiler/" .. m .. ".ml")}, {timeout_ms = 30000, tail = 3})
+    -- git diff --no-index exits 0 for identical files and 1 for different
+    -- ones; anything else is a failure, never a count.
+    if r.code ~= 0 and r.code ~= 1 then print(r.out) fail(WHO .. ": git diff failed on " .. m .. " (exit " .. r.code .. ")") end
+    if r.code == 1 and trim(r.out) == "" then fail(WHO .. ": git diff said " .. m .. " differs but printed no counts") end
     local w = words(r.out)
     local hand = #lines(texts[m].hand)
     -- Identical files: numstat prints nothing, and every line is kept.
