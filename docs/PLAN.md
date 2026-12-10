@@ -536,3 +536,37 @@ roc-version and the corpus. docs/GATES.md has each check and its plant.
 gates.shale about 4 s (gate 3 about 3 s, the cut fuzz 2 s of it); 1363
 inputs, 2726 oracle files; fault texts 111 declared, 108 in an oracle, 2
 test only (unreachable through kava), 1 never; compiler checks 191.
+
+## Cleanup lane (the cleanup branch): the reviews' items, triaged
+
+The front end (lexer, parser, class desugaring, Resolve, printer) cleaned
+for cold readers, outputs byte-identical. Sources: the code-quality review
+at 7607984 (CQ), the ast-reshape review at 0cbd27c (AR). Each checked
+against the code at 05153a0 first.
+
+| item | verdict |
+|---|---|
+| CQ1 lexer shaped like generated code | will do: chars, one match, let rec loops |
+| CQ2 Class_desugaring half parser; class types in Parser_basics | will do: the token-reading half moves to Parser, the class types to Class_desugaring |
+| CQ3 desugared names built in 5 places | will do: one constructor and one predicate each, in Class_desugaring |
+| CQ4 print_node returns no id | will do |
+| CQ5 no .mli for six modules; ast_lines.mli's unused `header` | will do |
+| CQ6 token.opens only means something on template pieces | will do: in the template kinds' payload |
+| CQ7 this_uses / super_calls counters used as flags | will do: bools |
+| CQ8 `class_names` means two things | will do: the class-and-ancestors list is `lineage` |
+| CQ9 Scope_layout holds Parser-only helpers | will do: moved to Parser |
+| CQ10 class_desugaring.ml's header claims every class refusal | will do with CQ2 |
+| CQ11 Result folds walk on after an error; the layout triple | will do: a record and a stop at the first fault |
+| CQ12 Roc wrappers (Rstr.t, Rlist in the lexer, linear class lookups) | will do; Number_text's checked I64 won't: GATES.md chose it and the number report counts it (the owner's call) |
+| CQ13 lookahead rescans brackets, O(n·depth) | will do: a bracket-match table built once |
+| CQ14 names with prepositions and negatives | will do, but exported entry points (tokens_of, unresolved_program_of, program_of, lines_of, resolved_lines_of) are held for the owner |
+| CQ15 Crash.crash for internal invariants | will do: invalid_arg with the function's name |
+| CQ16 Parser.program_of calls Resolve | will do: a Front_end module composes them |
+| CQ17 "" for no name | will do: a function's name is a string option |
+| AR1 census compare and transpile's census | already fixed (gates-harden) |
+| AR2 ast_lines.mli exports lines_of, which raises on an unresolved tree | won't fully: the fix is a resolved-tree type; the .mli says so, and the report names the type |
+| AR3 stale docs | will do the ones still stale |
+| AR4 coverage gaps, %g numbers | already fixed (gates-harden) |
+| AR5 quadratic fold in switch_statement | will do: List.concat_map |
+| AR6 function_definition.names, two-tag unions, `if … then true` | will do: `locals`; label alias; `||`; the two-tag unions (test, case_test, scoping) become options if time allows |
+| gates-harden review 8, 9, 15, 17 | not attempted (low value; only if they fall out) |
