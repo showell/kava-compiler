@@ -10,11 +10,11 @@
    root).
 
    Every printer writes into one Buffer and counts the nodes as it goes:
-   `printer.last_node` is the last node's number, so a printer reads it right
-   after printing a node to number that node's children. *)
+   print_node gives the node's number, which its children name as their
+   parent; print_leaf prints a node that has none. *)
 
-
-(* The lines printed so far, and the last node's number. *)
+(* The lines printed so far, and the last node's number (print_node's
+   alone to read and move). *)
 type printer = { out : Buffer.t; mutable last_node : int }
 
 let header = "kava-tree 1"
@@ -65,10 +65,14 @@ let add_line printer tag ~parent ~field parts =
     parts;
   Buffer.add_char out '\n'
 
-(* A node's line: the next node, of kind [kind]. *)
+(* A node's line, of kind [kind]: the next node, whose number it gives. *)
 let print_node printer ~parent ~field kind =
   add_line printer "n" ~parent ~field [ kind ];
-  printer.last_node <- printer.last_node + 1
+  printer.last_node <- printer.last_node + 1;
+  printer.last_node
+
+(* A node with no children: its line alone. *)
+let print_leaf printer ~parent ~field kind = ignore (print_node printer ~parent ~field kind : int)
 
 (* An attribute's line: of node [parent], its value's parts. *)
 let print_attribute printer ~parent ~field parts = add_line printer "a" ~parent ~field parts
@@ -86,9 +90,9 @@ let print_numbers printer ~parent ~field numbers =
 let print_scoping printer ~parent ~field (scoping : Ast.scoping) =
   match scoping with
   | Scoped names ->
-    print_node printer ~parent ~field "Scoped";
-    print_texts printer ~parent:printer.last_node ~field:"1" names
-  | Unscoped -> print_node printer ~parent ~field "Unscoped"
+    let id = print_node printer ~parent ~field "Scoped" in
+    print_texts printer ~parent:id ~field:"1" names
+  | Unscoped -> print_leaf printer ~parent ~field "Unscoped"
 
 (* Whether a scope's names are captured by a function inside it, as the
    format spells it. *)
@@ -103,8 +107,7 @@ let slot_parts (slot : Ast.slot) =
 
 (* A name, read (`Name`) or written (`ToName`): its text, slot and place. *)
 let print_name printer ~parent ~field ~kind ~name ~slot ~position =
-  print_node printer ~parent ~field kind;
-  let id = printer.last_node in
+  let id = print_node printer ~parent ~field kind in
   print_text printer ~parent:id ~field:"1" name;
   print_attribute printer ~parent:id ~field:"2" (slot_parts slot);
   print_place printer ~parent:id ~field:"3" position
@@ -146,8 +149,7 @@ let binding_text (binding : Ast.binding) = match binding with Let -> "Let" | Con
 let label_parts (label : int option) = match label with None -> [ "Unlabelled" ] | Some number -> [ "Named"; string_of_int number ]
 
 let rec print_block printer ~parent ~field ({ statements = block_statements; scoping = block_scoping; captures = block_captures } : Ast.block) =
-  print_node printer ~parent ~field "Block";
-  let id = printer.last_node in
+  let id = print_node printer ~parent ~field "Block" in
   print_statements printer ~parent:id ~field:"statements" block_statements;
   print_scoping printer ~parent:id ~field:"scoping" block_scoping;
   print_attribute printer ~parent:id ~field:"capture" [ capture_text block_captures ]
@@ -160,56 +162,50 @@ and print_statements printer ~parent ~field statements =
 and print_statement printer ~parent ~field (statement : Ast.statement) =
   match statement with
   | Expression expression ->
-    print_node printer ~parent ~field "Expression";
-    print_expression printer ~parent:printer.last_node ~field:"1" expression
+    let id = print_node printer ~parent ~field "Expression" in
+    print_expression printer ~parent:id ~field:"1" expression
   | Declare (binding, declarators) ->
-    print_node printer ~parent ~field "Declare";
-    let id = printer.last_node in
+    let id = print_node printer ~parent ~field "Declare" in
     print_attribute printer ~parent:id ~field:"1" [ binding_text binding ];
     declarators |> List.iter (fun declarator -> print_declarator printer ~parent:id ~field:"2" declarator)
   | Function_declaration (definition, slot) ->
-    print_node printer ~parent ~field "FunctionDeclaration";
-    let id = printer.last_node in
+    let id = print_node printer ~parent ~field "FunctionDeclaration" in
     print_function printer ~parent:id ~field:"1" definition;
     print_attribute printer ~parent:id ~field:"2" (slot_parts slot)
   | If (test, consequent, alternate) ->
-    print_node printer ~parent ~field "If";
-    let id = printer.last_node in
+    let id = print_node printer ~parent ~field "If" in
     print_expression printer ~parent:id ~field:"1" test;
     print_statement printer ~parent:id ~field:"2" consequent;
     print_statement printer ~parent:id ~field:"3" alternate
   | While { test = while_test; body = while_body; order = while_order; labels = while_labels } ->
-    print_node printer ~parent ~field "While";
-    print_node printer ~parent:printer.last_node ~field:"1" "WhileLoop";
-    let id = printer.last_node in
+    let id = print_node printer ~parent ~field "While" in
+    let id = print_node printer ~parent:id ~field:"1" "WhileLoop" in
     print_expression printer ~parent:id ~field:"test" while_test;
     print_statement printer ~parent:id ~field:"body" while_body;
     let order_text = match while_order with Test_first -> "TestFirst" | Test_after -> "TestAfter" in
     print_attribute printer ~parent:id ~field:"order" [ order_text ];
     print_numbers printer ~parent:id ~field:"labels" while_labels
   | For { labels = for_labels; names = for_names; init = for_init; test = for_test; update = for_update; body = for_body; captures = for_captures } ->
-    print_node printer ~parent ~field "For";
-    print_node printer ~parent:printer.last_node ~field:"1" "ForLoop";
-    let id = printer.last_node in
+    let id = print_node printer ~parent ~field "For" in
+    let id = print_node printer ~parent:id ~field:"1" "ForLoop" in
     print_numbers printer ~parent:id ~field:"labels" for_labels;
     print_texts printer ~parent:id ~field:"names" for_names;
     print_statement printer ~parent:id ~field:"init" for_init;
     (match for_test with
      | Tested expression ->
-       print_node printer ~parent:id ~field:"test" "Tested";
-       print_expression printer ~parent:printer.last_node ~field:"1" expression
-     | Always -> print_node printer ~parent:id ~field:"test" "Always");
+       let id = print_node printer ~parent:id ~field:"test" "Tested" in
+       print_expression printer ~parent:id ~field:"1" expression
+     | Always -> print_leaf printer ~parent:id ~field:"test" "Always");
     (match for_update with
      | Some expression ->
-       print_node printer ~parent:id ~field:"update" "Updated";
-       print_expression printer ~parent:printer.last_node ~field:"1" expression
-     | None -> print_node printer ~parent:id ~field:"update" "NoUpdate");
+       let id = print_node printer ~parent:id ~field:"update" "Updated" in
+       print_expression printer ~parent:id ~field:"1" expression
+     | None -> print_leaf printer ~parent:id ~field:"update" "NoUpdate");
     print_statement printer ~parent:id ~field:"body" for_body;
     print_attribute printer ~parent:id ~field:"capture" [ capture_text for_captures ]
   | For_of { labels = for_of_labels; binding = for_of_binding; pattern = for_of_pattern; names = for_of_names; iterable = for_of_iterable; body = for_of_body; captures = for_of_captures; position = for_of_position } ->
-    print_node printer ~parent ~field "ForOf";
-    print_node printer ~parent:printer.last_node ~field:"1" "ForOfLoop";
-    let id = printer.last_node in
+    let id = print_node printer ~parent ~field "ForOf" in
+    let id = print_node printer ~parent:id ~field:"1" "ForOfLoop" in
     print_numbers printer ~parent:id ~field:"labels" for_of_labels;
     print_attribute printer ~parent:id ~field:"binding" [ binding_text for_of_binding ];
     print_pattern printer ~parent:id ~field:"pattern" for_of_pattern;
@@ -219,68 +215,62 @@ and print_statement printer ~parent ~field (statement : Ast.statement) =
     print_attribute printer ~parent:id ~field:"capture" [ capture_text for_of_captures ];
     print_place printer ~parent:id ~field:"at" for_of_position
   | Block_statement inner ->
-    print_node printer ~parent ~field "BlockStatement";
-    print_block printer ~parent:printer.last_node ~field:"1" inner
+    let id = print_node printer ~parent ~field "BlockStatement" in
+    print_block printer ~parent:id ~field:"1" inner
   | Return expression ->
-    print_node printer ~parent ~field "Return";
-    print_expression printer ~parent:printer.last_node ~field:"1" expression
+    let id = print_node printer ~parent ~field "Return" in
+    print_expression printer ~parent:id ~field:"1" expression
   | Throw (expression, position) ->
-    print_node printer ~parent ~field "Throw";
-    let id = printer.last_node in
+    let id = print_node printer ~parent ~field "Throw" in
     print_expression printer ~parent:id ~field:"1" expression;
     print_place printer ~parent:id ~field:"2" position
   | Try { block; handler; finalizer } ->
-    print_node printer ~parent ~field "Try";
-    print_node printer ~parent:printer.last_node ~field:"1" "TryStatement";
-    let id = printer.last_node in
+    let id = print_node printer ~parent ~field "Try" in
+    let id = print_node printer ~parent:id ~field:"1" "TryStatement" in
     print_block printer ~parent:id ~field:"block" block;
     (match handler with
      | Some clause ->
-       print_node printer ~parent:id ~field:"handler" "Caught";
-       print_catch_clause printer ~parent:printer.last_node ~field:"1" clause
-     | None -> print_node printer ~parent:id ~field:"handler" "Uncaught");
+       let id = print_node printer ~parent:id ~field:"handler" "Caught" in
+       print_catch_clause printer ~parent:id ~field:"1" clause
+     | None -> print_leaf printer ~parent:id ~field:"handler" "Uncaught");
     (match finalizer with
      | Some finally_block ->
-       print_node printer ~parent:id ~field:"finalizer" "Finally";
-       print_block printer ~parent:printer.last_node ~field:"1" finally_block
-     | None -> print_node printer ~parent:id ~field:"finalizer" "NoFinally")
+       let id = print_node printer ~parent:id ~field:"finalizer" "Finally" in
+       print_block printer ~parent:id ~field:"1" finally_block
+     | None -> print_leaf printer ~parent:id ~field:"finalizer" "NoFinally")
   | Switch { discriminant = switch_discriminant; cases = switch_cases; scoping = switch_scoping; captures = switch_captures } ->
-    print_node printer ~parent ~field "Switch";
-    print_node printer ~parent:printer.last_node ~field:"1" "SwitchStatement";
-    let id = printer.last_node in
+    let id = print_node printer ~parent ~field "Switch" in
+    let id = print_node printer ~parent:id ~field:"1" "SwitchStatement" in
     print_expression printer ~parent:id ~field:"discriminant" switch_discriminant;
     switch_cases |> List.iter (fun ({ test = case_test; statements = case_statements } : Ast.case) ->
-        print_node printer ~parent:id ~field:"cases" "Case";
-        let case_id = printer.last_node in
+        let case_id = print_node printer ~parent:id ~field:"cases" "Case" in
         (match case_test with
          | Matches expression ->
-           print_node printer ~parent:case_id ~field:"test" "Matches";
-           print_expression printer ~parent:printer.last_node ~field:"1" expression
-         | Otherwise -> print_node printer ~parent:case_id ~field:"test" "Otherwise");
+           let id = print_node printer ~parent:case_id ~field:"test" "Matches" in
+           print_expression printer ~parent:id ~field:"1" expression
+         | Otherwise -> print_leaf printer ~parent:case_id ~field:"test" "Otherwise");
         print_statements printer ~parent:case_id ~field:"statements" case_statements);
     print_scoping printer ~parent:id ~field:"scoping" switch_scoping;
     print_attribute printer ~parent:id ~field:"capture" [ capture_text switch_captures ]
   | Break label ->
-    print_node printer ~parent ~field "Break";
-    print_attribute printer ~parent:printer.last_node ~field:"1" (label_parts label)
+    let id = print_node printer ~parent ~field "Break" in
+    print_attribute printer ~parent:id ~field:"1" (label_parts label)
   | Continue label ->
-    print_node printer ~parent ~field "Continue";
-    print_attribute printer ~parent:printer.last_node ~field:"1" (label_parts label)
+    let id = print_node printer ~parent ~field "Continue" in
+    print_attribute printer ~parent:id ~field:"1" (label_parts label)
   | Labelled (number, inner) ->
-    print_node printer ~parent ~field "Labelled";
-    let id = printer.last_node in
+    let id = print_node printer ~parent ~field "Labelled" in
     print_attribute printer ~parent:id ~field:"1" [ string_of_int number ];
     print_statement printer ~parent:id ~field:"2" inner
-  | Empty -> print_node printer ~parent ~field "Empty"
+  | Empty -> print_leaf printer ~parent ~field "Empty"
 
 and print_catch_clause printer ~parent ~field ({ parameter = catch_parameter; names = catch_names; body = catch_body; captures = catch_captures; position = catch_position } : Ast.catch_clause) =
-  print_node printer ~parent ~field "CatchClause";
-  let id = printer.last_node in
+  let id = print_node printer ~parent ~field "CatchClause" in
   (match catch_parameter with
    | Some bound ->
-     print_node printer ~parent:id ~field:"parameter" "Bound";
-     print_pattern printer ~parent:printer.last_node ~field:"1" bound
-   | None -> print_node printer ~parent:id ~field:"parameter" "Unbound");
+     let id = print_node printer ~parent:id ~field:"parameter" "Bound" in
+     print_pattern printer ~parent:id ~field:"1" bound
+   | None -> print_leaf printer ~parent:id ~field:"parameter" "Unbound");
   print_texts printer ~parent:id ~field:"names" catch_names;
   print_block printer ~parent:id ~field:"body" catch_body;
   print_attribute printer ~parent:id ~field:"capture" [ capture_text catch_captures ];
@@ -289,26 +279,22 @@ and print_catch_clause printer ~parent ~field ({ parameter = catch_parameter; na
 and print_pattern printer ~parent ~field (pattern : Ast.pattern) =
   match pattern with
   | Leaf target ->
-    print_node printer ~parent ~field "Leaf";
-    print_target printer ~parent:printer.last_node ~field:"1" target
+    let id = print_node printer ~parent ~field "Leaf" in
+    print_target printer ~parent:id ~field:"1" target
   | Array_pattern (items, rest) ->
-    print_node printer ~parent ~field "ArrayPattern";
-    let id = printer.last_node in
+    let id = print_node printer ~parent ~field "ArrayPattern" in
     items |> List.iter (fun (item : Ast.array_item) ->
         match item with
-        | Hole -> print_node printer ~parent:id ~field:"1" "Hole"
+        | Hole -> print_leaf printer ~parent:id ~field:"1" "Hole"
         | Item { pattern; default } ->
-          print_node printer ~parent:id ~field:"1" "Item";
-          let item_id = printer.last_node in
+          let item_id = print_node printer ~parent:id ~field:"1" "Item" in
           print_pattern printer ~parent:item_id ~field:"1" pattern;
           print_default printer ~parent:item_id ~field:"2" default);
     print_rest printer ~parent:id ~field:"2" rest
   | Object_pattern (properties, rest) ->
-    print_node printer ~parent ~field "ObjectPattern";
-    let id = printer.last_node in
+    let id = print_node printer ~parent ~field "ObjectPattern" in
     properties |> List.iter (fun ({ key = property_pattern_key; value = { pattern; default } } : Ast.property_pattern) ->
-        print_node printer ~parent:id ~field:"1" "PropertyPattern";
-        let property_id = printer.last_node in
+        let property_id = print_node printer ~parent:id ~field:"1" "PropertyPattern" in
         print_text printer ~parent:property_id ~field:"key" property_pattern_key;
         print_pattern printer ~parent:property_id ~field:"pattern" pattern;
         print_default printer ~parent:property_id ~field:"default" default);
@@ -317,76 +303,67 @@ and print_pattern printer ~parent ~field (pattern : Ast.pattern) =
 and print_default printer ~parent ~field (default : Ast.expression option) =
   match default with
   | Some expression ->
-    print_node printer ~parent ~field "Defaulted";
-    print_expression printer ~parent:printer.last_node ~field:"1" expression
-  | None -> print_node printer ~parent ~field "NoDefault"
+    let id = print_node printer ~parent ~field "Defaulted" in
+    print_expression printer ~parent:id ~field:"1" expression
+  | None -> print_leaf printer ~parent ~field "NoDefault"
 
 (* A workhorse: one case an expression kind, as print_statement. *)
 and print_expression printer ~parent ~field (expression : Ast.expression) =
   match expression with
   | Number (number, spelling) ->
-    print_node printer ~parent ~field "Number";
-    let id = printer.last_node in
+    let id = print_node printer ~parent ~field "Number" in
     print_attribute printer ~parent:id ~field:"1" [ f64_bits number ];
     print_attribute printer ~parent:id ~field:"2" [ spelling_text spelling ]
   | Text text ->
-    print_node printer ~parent ~field "Text";
-    print_text printer ~parent:printer.last_node ~field:"1" text
+    let id = print_node printer ~parent ~field "Text" in
+    print_text printer ~parent:id ~field:"1" text
   | Template (pieces, substitutions, places) ->
-    print_node printer ~parent ~field "Template";
-    let id = printer.last_node in
+    let id = print_node printer ~parent ~field "Template" in
     print_texts printer ~parent:id ~field:"1" pieces;
     print_expressions printer ~parent:id ~field:"2" substitutions;
     places |> List.iter (fun place -> print_place printer ~parent:id ~field:"3" place)
   | Boolean truth ->
-    print_node printer ~parent ~field "Boolean";
-    print_attribute printer ~parent:printer.last_node ~field:"1" [ (if truth then "True" else "False") ]
-  | Null -> print_node printer ~parent ~field "Null"
-  | Undefined -> print_node printer ~parent ~field "Undefined"
+    let id = print_node printer ~parent ~field "Boolean" in
+    print_attribute printer ~parent:id ~field:"1" [ (if truth then "True" else "False") ]
+  | Null -> print_leaf printer ~parent ~field "Null"
+  | Undefined -> print_leaf printer ~parent ~field "Undefined"
   | Name (name, slot, position) -> print_name printer ~parent ~field ~kind:"Name" ~name ~slot ~position
   | Array_lit (items, position) ->
-    print_node printer ~parent ~field "ArrayLit";
-    let id = printer.last_node in
+    let id = print_node printer ~parent ~field "ArrayLit" in
     print_elements printer ~parent:id ~field:"1" items;
     print_place printer ~parent:id ~field:"2" position
   | Object_lit parts ->
-    print_node printer ~parent ~field "ObjectLit";
-    print_object_parts printer ~parent:printer.last_node ~field:"1" parts
+    let id = print_node printer ~parent ~field "ObjectLit" in
+    print_object_parts printer ~parent:id ~field:"1" parts
   | Unary (operator, operand, position) ->
-    print_node printer ~parent ~field "Unary";
-    let id = printer.last_node in
+    let id = print_node printer ~parent ~field "Unary" in
     print_attribute printer ~parent:id ~field:"1" [ unary_text operator ];
     print_expression printer ~parent:id ~field:"2" operand;
     print_place printer ~parent:id ~field:"3" position
   | Binary (operator, left, right, position) ->
-    print_node printer ~parent ~field "Binary";
-    let id = printer.last_node in
+    let id = print_node printer ~parent ~field "Binary" in
     print_attribute printer ~parent:id ~field:"1" [ binary_text operator ];
     print_expression printer ~parent:id ~field:"2" left;
     print_expression printer ~parent:id ~field:"3" right;
     print_place printer ~parent:id ~field:"4" position
   | Logical (operator, left, right) ->
-    print_node printer ~parent ~field "Logical";
-    let id = printer.last_node in
+    let id = print_node printer ~parent ~field "Logical" in
     print_attribute printer ~parent:id ~field:"1" [ logical_text operator ];
     print_expression printer ~parent:id ~field:"2" left;
     print_expression printer ~parent:id ~field:"3" right
   | Conditional (test, consequent, alternate) ->
-    print_node printer ~parent ~field "Conditional";
-    let id = printer.last_node in
+    let id = print_node printer ~parent ~field "Conditional" in
     print_expression printer ~parent:id ~field:"1" test;
     print_expression printer ~parent:id ~field:"2" consequent;
     print_expression printer ~parent:id ~field:"3" alternate
   | Assign (written, operator, assigned, position) ->
-    print_node printer ~parent ~field "Assign";
-    let id = printer.last_node in
+    let id = print_node printer ~parent ~field "Assign" in
     print_target printer ~parent:id ~field:"1" written;
     print_attribute printer ~parent:id ~field:"2" (assignment_parts operator);
     print_expression printer ~parent:id ~field:"3" assigned;
     print_place printer ~parent:id ~field:"4" position
   | Update (written, step, fixity, position) ->
-    print_node printer ~parent ~field "Update";
-    let id = printer.last_node in
+    let id = print_node printer ~parent ~field "Update" in
     print_target printer ~parent:id ~field:"1" written;
     print_attribute printer ~parent:id ~field:"2" [ (match step with Increment -> "Increment" | Decrement -> "Decrement") ];
     print_attribute printer ~parent:id ~field:"3" [ (match fixity with Prefix -> "Prefix" | Postfix -> "Postfix") ];
@@ -398,34 +375,30 @@ and print_expression printer ~parent ~field (expression : Ast.expression) =
   | Optional_index (receiver, index, position) -> print_index printer ~parent ~field ~kind:"OptionalIndex" ~receiver ~index ~position
   | Optional_call (callee, arguments, position) -> print_call printer ~parent ~field ~kind:"OptionalCall" ~callee ~arguments ~position
   | Chain inner ->
-    print_node printer ~parent ~field "Chain";
-    print_expression printer ~parent:printer.last_node ~field:"1" inner
+    let id = print_node printer ~parent ~field "Chain" in
+    print_expression printer ~parent:id ~field:"1" inner
   | Function definition ->
-    print_node printer ~parent ~field "Function";
-    print_function printer ~parent:printer.last_node ~field:"1" definition
+    let id = print_node printer ~parent ~field "Function" in
+    print_function printer ~parent:id ~field:"1" definition
   | Destructure (written, assigned, position) ->
-    print_node printer ~parent ~field "Destructure";
-    let id = printer.last_node in
+    let id = print_node printer ~parent ~field "Destructure" in
     print_pattern printer ~parent:id ~field:"1" written;
     print_expression printer ~parent:id ~field:"2" assigned;
     print_place printer ~parent:id ~field:"3" position
   | New (callee, arguments, position) -> print_call printer ~parent ~field ~kind:"New" ~callee ~arguments ~position
   | Instance (classes, methods) ->
-    print_node printer ~parent ~field "Instance";
-    let id = printer.last_node in
+    let id = print_node printer ~parent ~field "Instance" in
     print_texts printer ~parent:id ~field:"1" classes;
     print_expression printer ~parent:id ~field:"2" methods
   | Instance_of (tested, class_expression, name, position) ->
-    print_node printer ~parent ~field "InstanceOf";
-    let id = printer.last_node in
+    let id = print_node printer ~parent ~field "InstanceOf" in
     print_expression printer ~parent:id ~field:"1" tested;
     print_expression printer ~parent:id ~field:"2" class_expression;
     print_text printer ~parent:id ~field:"3" name;
     print_place printer ~parent:id ~field:"4" position
 
 and print_call printer ~parent ~field ~kind ~callee ~arguments ~position =
-  print_node printer ~parent ~field kind;
-  let id = printer.last_node in
+  let id = print_node printer ~parent ~field kind in
   print_expression printer ~parent:id ~field:"1" callee;
   print_elements printer ~parent:id ~field:"2" arguments;
   print_place printer ~parent:id ~field:"3" position
@@ -434,13 +407,12 @@ and print_elements printer ~parent ~field elements =
   elements |> List.iter (fun (element : Ast.element) ->
       match element with
       | Single expression ->
-        print_node printer ~parent ~field "Single";
-        print_expression printer ~parent:printer.last_node ~field:"1" expression
+        let id = print_node printer ~parent ~field "Single" in
+        print_expression printer ~parent:id ~field:"1" expression
       | Spread (expression, position) -> print_spread printer ~parent ~field ~expression ~position)
 
 and print_spread printer ~parent ~field ~expression ~position =
-  print_node printer ~parent ~field "Spread";
-  let id = printer.last_node in
+  let id = print_node printer ~parent ~field "Spread" in
   print_expression printer ~parent:id ~field:"1" expression;
   print_place printer ~parent:id ~field:"2" position
 
@@ -450,8 +422,7 @@ and print_expressions printer ~parent ~field expressions =
 and print_function printer ~parent ~field
     ({ name = function_name; parameters = { names = parameter_names; binding }; names = function_names; statements = function_statements; captures = function_captures; form = function_form; position = function_position } :
       Ast.function_definition) =
-  print_node printer ~parent ~field "FunctionDefinition";
-  let id = printer.last_node in
+  let id = print_node printer ~parent ~field "FunctionDefinition" in
   print_text printer ~parent:id ~field:"name" (Option.value function_name ~default:"");
   print_texts printer ~parent:id ~field:"parameters" parameter_names;
   print_parameter_binding printer ~parent:id ~field:"binding" binding;
@@ -464,13 +435,11 @@ and print_function printer ~parent ~field
 
 and print_parameter_binding printer ~parent ~field (binding : Ast.parameter_binding) =
   match binding with
-  | Plain -> print_node printer ~parent ~field "Plain"
+  | Plain -> print_leaf printer ~parent ~field "Plain"
   | Patterned { items; rest } ->
-    print_node printer ~parent ~field "Patterned";
-    let id = printer.last_node in
+    let id = print_node printer ~parent ~field "Patterned" in
     items |> List.iter (fun ({ pattern; default } : Ast.defaulted_pattern) ->
-        print_node printer ~parent:id ~field:"items" "Parameter";
-        let item_id = printer.last_node in
+        let item_id = print_node printer ~parent:id ~field:"items" "Parameter" in
         print_pattern printer ~parent:item_id ~field:"pattern" pattern;
         print_default printer ~parent:item_id ~field:"default" default);
     print_rest printer ~parent:id ~field:"rest" rest
@@ -478,20 +447,18 @@ and print_parameter_binding printer ~parent ~field (binding : Ast.parameter_bind
 and print_rest printer ~parent ~field (rest : Ast.pattern option) =
   match rest with
   | Some inner ->
-    print_node printer ~parent ~field "RestOf";
-    print_pattern printer ~parent:printer.last_node ~field:"1" inner
-  | None -> print_node printer ~parent ~field "NoRest"
+    let id = print_node printer ~parent ~field "RestOf" in
+    print_pattern printer ~parent:id ~field:"1" inner
+  | None -> print_leaf printer ~parent ~field "NoRest"
 
 and print_index printer ~parent ~field ~kind ~receiver ~index ~position =
-  print_node printer ~parent ~field kind;
-  let id = printer.last_node in
+  let id = print_node printer ~parent ~field kind in
   print_expression printer ~parent:id ~field:"1" receiver;
   print_expression printer ~parent:id ~field:"2" index;
   print_place printer ~parent:id ~field:"3" position
 
 and print_member printer ~parent ~field ~kind ~receiver ~name ~position =
-  print_node printer ~parent ~field kind;
-  let id = printer.last_node in
+  let id = print_node printer ~parent ~field kind in
   print_expression printer ~parent:id ~field:"1" receiver;
   print_text printer ~parent:id ~field:"2" name;
   print_place printer ~parent:id ~field:"3" position
@@ -500,9 +467,8 @@ and print_object_parts printer ~parent ~field parts =
   parts |> List.iter (fun (part : Ast.object_part) ->
       match part with
       | Field { key = property_key; value = property_value } ->
-        print_node printer ~parent ~field "Field";
-        print_node printer ~parent:printer.last_node ~field:"1" "Property";
-        let id = printer.last_node in
+        let id = print_node printer ~parent ~field "Field" in
+        let id = print_node printer ~parent:id ~field:"1" "Property" in
         print_text printer ~parent:id ~field:"key" property_key;
         print_expression printer ~parent:id ~field:"value" property_value
       | Object_spread (expression, position) -> print_spread printer ~parent ~field ~expression ~position)
@@ -511,25 +477,22 @@ and print_target printer ~parent ~field (target : Ast.target) =
   match target with
   | To_name (name, slot, position) -> print_name printer ~parent ~field ~kind:"ToName" ~name ~slot ~position
   | To_member (receiver, name) ->
-    print_node printer ~parent ~field "ToMember";
-    let id = printer.last_node in
+    let id = print_node printer ~parent ~field "ToMember" in
     print_expression printer ~parent:id ~field:"1" receiver;
     print_text printer ~parent:id ~field:"2" name
   | To_index (receiver, index) ->
-    print_node printer ~parent ~field "ToIndex";
-    let id = printer.last_node in
+    let id = print_node printer ~parent ~field "ToIndex" in
     print_expression printer ~parent:id ~field:"1" receiver;
     print_expression printer ~parent:id ~field:"2" index
 
 and print_declarator printer ~parent ~field ({ pattern = declarator_pattern; init = declarator_init; position = declarator_position } : Ast.declarator) =
-  print_node printer ~parent ~field "Declarator";
-  let id = printer.last_node in
+  let id = print_node printer ~parent ~field "Declarator" in
   print_pattern printer ~parent:id ~field:"pattern" declarator_pattern;
   (match declarator_init with
    | Some expression ->
-     print_node printer ~parent:id ~field:"init" "Initialized";
-     print_expression printer ~parent:printer.last_node ~field:"1" expression
-   | None -> print_node printer ~parent:id ~field:"init" "Uninitialized");
+     let id = print_node printer ~parent:id ~field:"init" "Initialized" in
+     print_expression printer ~parent:id ~field:"1" expression
+   | None -> print_leaf printer ~parent:id ~field:"init" "Uninitialized");
   print_place printer ~parent:id ~field:"at" declarator_position
 
 (* The program's tree, or the parser's fault, after the format's header. *)
