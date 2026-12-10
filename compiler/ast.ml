@@ -1,6 +1,6 @@
 (* Cut over from the transpiler's output for js/roc/Ast.roc at commit
    18dec86; owned and improved by hand since (docs/PLAN.md, "The cutover,
-   layer by layer"). The suspicion markers are where improvement starts. *)
+   layer by layer"). *)
 
 open Roc
 

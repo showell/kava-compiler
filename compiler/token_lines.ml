@@ -1,6 +1,6 @@
 (* Cut over from the transpiler's output for js/roc/TokenLines.roc at commit
    a1e3cf0; owned and improved by hand since (docs/PLAN.md, "The cutover,
-   layer by layer"). The suspicion markers are where improvement starts. *)
+   layer by layer"). *)
 
 open Roc
 

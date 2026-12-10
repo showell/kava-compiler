@@ -10,7 +10,7 @@
 open Roc
 module String_set = Set.Make (String)
 
-let redeclaration at name = Parser_basics.fault_at at ("SyntaxError: Identifier '" ^ name ^ "' has already been declared")
+let redeclaration position name = Parser_basics.fault_at position ("SyntaxError: Identifier '" ^ name ^ "' has already been declared")
 
 (* The names [statements] declare, after [leading_names] (a function's
    parameters), or the first redeclaration's fault. The layout so far is
