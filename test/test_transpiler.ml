@@ -1175,9 +1175,39 @@ let () =
          && not (List.mem type_name [ "U8"; "U32"; "U64"; "I64"; "F64" ]))
        Totality.total_builtins);
   check "every entry gives its reason" (List.for_all (fun (b : Totality.builtin) -> b.reason <> "") Totality.total_builtins);
-  check "docs/builtins.md lists every entry"
-    (let doc = In_channel.with_open_bin "../docs/builtins.md" In_channel.input_all in
-     List.for_all (fun (b : Totality.builtin) -> contains_text doc ("| `" ^ b.builtin ^ "` |")) Totality.total_builtins);
+  (* docs/builtins.md's allow-list table, and only it: each row's builtin
+     and Calls column, both ways against total_builtins. *)
+  let allow_list_rows doc =
+    let rec section = function
+      | [] -> []
+      | l :: rest -> if String.starts_with ~prefix:"## Builtins that never raise" l then rest else section rest
+    in
+    let rec rows = function
+      | [] -> []
+      | l :: rest when String.starts_with ~prefix:"## " l -> ignore rest; []
+      | l :: rest -> (
+        match List.map String.trim (String.split_on_char '|' l) with
+        | [ ""; name; calls; _; "" ] when String.length name > 2 && name.[0] = '`' ->
+          (String.sub name 1 (String.length name - 2), calls) :: rows rest
+        | _ -> rows rest)
+    in
+    List.sort compare (rows (section (String.split_on_char '\n' doc)))
+  in
+  let code_rows =
+    List.sort compare (List.map (fun (b : Totality.builtin) -> (b.builtin, String.concat ", " (List.map string_of_int b.calls))) Totality.total_builtins)
+  in
+  let doc = In_channel.with_open_bin "../docs/builtins.md" In_channel.input_all in
+  check "docs/builtins.md's allow-list table is total_builtins, Calls and all" (allow_list_rows doc = code_rows);
+  check "a row the code lacks breaks it"
+    (allow_list_rows (doc ^ "| `List.get` | | a result |\n") <> code_rows);
+  check "a row elsewhere in the doc does not count"
+    (allow_list_rows ("## List\n| `List.get` | | x |\n" ^ doc) = code_rows);
+  check "a Calls column that differs breaks it"
+    (let needle = "| `List.map` | 1 |" in
+     let n = String.length needle in
+     let rec at i = if String.sub doc i n = needle then i else at (i + 1) in
+     let i = at 0 in
+     allow_list_rows (String.sub doc 0 i ^ "| `List.map` | |" ^ String.sub doc (i + n) (String.length doc - i - n)) <> code_rows);
   let two_calls name = node (Call { callee = node (Tag "Pair"); arguments = [ call name [ variable "a" ]; call name [ variable "b" ] ] }) in
   let text_with e = Option.value ~default:"" (Translate.expression { (environment ()) with totality = total } e) in
   check "two calls of a total function need no evaluated_N lets" (not (contains_text (text_with (two_calls "f")) "evaluated_"));
