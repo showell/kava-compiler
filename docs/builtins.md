@@ -179,6 +179,10 @@ Strs (ScopeLayout.roc:27, ClassDesugaring.roc:490). It never iterates over
 either, so their order is unobservable here, and the library keys them by
 `string` alone.
 
+No `compiler/` module uses `Rdict` now: the hand-owned Resolve keeps its
+scopes in a `Map.Make (String)` of its own. `Rdict` stays in the library
+for the next transpile, which may want it.
+
 | Builtin | Roc meaning | Use | Roc |
 |---|---|---|---|
 | `Dict.empty` | no entries | Resolve.roc:26 | :6257 |
