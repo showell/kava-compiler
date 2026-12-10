@@ -48,7 +48,7 @@ end);
 (match (Rstr.from_utf8 (!out)) with Ok value -> value | Error _ -> (Crash.crash "TokenLines.escaped_text: only ASCII bytes are replaced"))
 end
 
-let fault_line (({ why = why; line = line; column = column; _ } : Lexer.fault) : Lexer.fault) : Rstr.t =
+let fault_line ({ why; position = { line; column } } : Lexer.fault) : Rstr.t =
 begin
 let fields = (Rlist.of_list [ "fault"; (U64.to_str (line)); (U64.to_str (column)); (escaped_text (why)) ]) in
 (((Rstr.join_with (fields) ("\t"))) ^ "\n")
@@ -82,12 +82,12 @@ begin
 (match (Lexer.tokens_of (text)) with
 | Ok (tokens) -> (begin
 let out = ref (((header) ^ "\n")) in
-Rlist.iter (tokens) (fun ({ kind = kind; line = line; column = column; before = before; opens = opens; _ } : Lexer.token) ->
+Rlist.iter (tokens) (fun ({ kind; position = { line; column }; before; opens } : Lexer.token) ->
 begin
 let before_text = (match before with
 | Same_line -> ("SameLine")
 | New_line -> ("NewLine")) in
-let place_fields = (Rlist.of_list [ (U64.to_str (line)); (U64.to_str (column)); before_text; (U64.to_str ((opens : Lexer.token_place).line)); (U64.to_str ((opens : Lexer.token_place).column)) ]) in
+let place_fields = (Rlist.of_list [ (U64.to_str (line)); (U64.to_str (column)); before_text; (U64.to_str opens.line); (U64.to_str opens.column) ]) in
 let fields = 
 (* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 65) *)
 (Rlist.concat ((kind_fields (kind))) (place_fields)) in

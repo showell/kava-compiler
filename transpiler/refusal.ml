@@ -47,6 +47,8 @@ type kind =
   | Self_call_with_return
   | Nominal_function
   | Ambiguous_shape of string list  (** the declared types an anonymous shape could be *)
+  | Grouped_field of string  (** the cut-over record whose OCaml holds the field inside another *)
+  | Twin_of_cut_over of string  (** the cut-over type a declared record has the fields of *)
 
 let place_text = function
   | In_type -> "a type"
@@ -101,6 +103,8 @@ let kind_text = function
   | Ambiguous_shape candidates -> "an anonymous union two declared types could be: " ^ String.concat ", " candidates
   | Self_call_with_return -> "a recursive call (itself or a mutual partner) from a function with a `return` or `?`"
   | Unannotated_function -> "a function with no annotation"
+  | Grouped_field holder -> "a pattern or record update on fields " ^ holder ^ " holds inside one field"
+  | Twin_of_cut_over cut_over -> "a record with the fields of the cut-over " ^ cut_over
 
 let needed = function
   | Unread _ -> "a reading in transpiler/reader.ml for this node kind or arrangement"
@@ -143,6 +147,8 @@ let needed = function
   | Nominal_function -> "a line in port/names.txt naming it (`Ast.Expression.is_eq expression_is_eq`)"
   | Self_call_with_return -> "none by design: the Return handler would cost Roc's tail call and can overflow the stack; a loop in the Roc"
   | Unannotated_function -> "an annotation in the Roc, which gives the OCaml its types"
+  | Grouped_field _ -> "a rule in translate.ml for the grouped field here (port/cut_over_shapes.txt)"
+  | Twin_of_cut_over _ -> "a `Type is Type` line in port/cut_over_shapes.txt, or a record of other fields"
 
 type t = {
   kind : kind;

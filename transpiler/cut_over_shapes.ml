@@ -1,0 +1,157 @@
+(* Where a cut-over layer's OCaml shapes differ from its Roc's
+   (port/cut_over_shapes.txt), so the generated code meets the OCaml. The
+   transpiler reads a cut-over module's Roc for context; once the module is
+   owned by hand its types may be better than the Roc's, and this table says
+   how. Two kinds of line:
+
+   - `Ast.Where is Lexer.TokenPlace`: a type the run declares is a cut-over
+     module's type. [roc_module] drops the declaration and renames every
+     written use, [checked] every checked one, before any later step reads
+     them: from then on there is one type.
+   - `Lexer.Token:line,column position Lexer.TokenPlace`: a cut-over record
+     holds these Roc fields inside one field, of that record type.
+     translate.ml reads and builds the record through that field. *)
+
+open Syntax
+
+type identity = { roc_type : string; cut_over_type : string }
+
+(* Roc's [holder] has [grouped_fields] flat; its OCaml holds them in
+   [field], a [field_type]. *)
+type group = { holder : string; grouped_fields : string list; field : string; field_type : string }
+
+type t = { identities : identity list; groups : group list }
+
+let none = { identities = []; groups = [] }
+
+let read path =
+  List.fold_left
+    (fun t line ->
+      let line = String.trim line in
+      if line = "" || line.[0] = '#' then t
+      else
+        match List.filter (fun w -> w <> "") (String.split_on_char ' ' line) with
+        | [ roc_type; "is"; cut_over_type ] -> { t with identities = t.identities @ [ { roc_type; cut_over_type } ] }
+        | [ holder_fields; field; field_type ] -> (
+          match String.split_on_char ':' holder_fields with
+          | [ holder; fields ] -> { t with groups = t.groups @ [ { holder; grouped_fields = String.split_on_char ',' fields; field; field_type } ] }
+          | _ -> Tool_output.malformed "%s: not `Module.Type:field,field field Module.Type`: %S" path line)
+        | _ -> Tool_output.malformed "%s: not `Type is Type` or `Type:fields field Type`: %S" path line)
+    none (Tool_output.read_lines path)
+
+let renamed t name = match List.find_opt (fun i -> i.roc_type = name) t.identities with Some i -> i.cut_over_type | None -> name
+
+(* The group of [holder] that holds [field], if any. *)
+let group_holding t ~holder field = List.find_opt (fun g -> g.holder = holder && List.mem field g.grouped_fields) t.groups
+
+let groups_of t ~holder = List.filter (fun g -> g.holder = holder) t.groups
+
+(* Whether a record type is a group's field type (a position). *)
+let is_group_type t name = List.exists (fun g -> g.field_type = name) t.groups
+
+let rec checked t (c : Checked_type.t) : Checked_type.t =
+  let checked = checked t in
+  match c with
+  | Named n -> Named (renamed t n)
+  | Applied { constructor; arguments } -> Applied { constructor = renamed t constructor; arguments = List.map checked arguments }
+  | Function { parameters; result } -> Function { parameters = List.map checked parameters; result = checked result }
+  | Record { fields; record_is_open } -> Record { fields = List.map (fun (l, f) -> (l, checked f)) fields; record_is_open }
+  | Tag_union { tags; union_is_open } -> Tag_union { tags = List.map (fun (n, ps) -> (n, List.map checked ps)) tags; union_is_open }
+  | Type_variable _ as v -> v
+  | Tuple items -> Tuple (List.map checked items)
+  | Constrained { constrained; constraints } ->
+    Constrained
+      { constrained = checked constrained;
+        constraints = List.map (fun (c : Checked_type.constraint_) -> { c with method_type = checked c.method_type }) constraints }
+
+(* The written types of one module, each name qualified as the module writes
+   it, renamed when the table renames it. *)
+let rec written t ~module_name (e : type_expression) : type_expression =
+  let written = written t ~module_name in
+  let name n =
+    let q = Equality.qualify ~module_name n in
+    if renamed t q <> q then renamed t q else n
+  in
+  let shape =
+    match e.shape with
+    | Type_name n -> Type_name (name n)
+    | Type_apply { constructor; arguments } -> Type_apply { constructor = name constructor; arguments = List.map written arguments }
+    | Type_function { parameters; result } -> Type_function { parameters = List.map written parameters; result = written result }
+    | Type_record fields -> Type_record (List.map (fun (f : record_field_type) -> { f with field_type = written f.field_type }) fields)
+    | Type_tag_union tags -> Type_tag_union (List.map (fun g -> { g with payload_types = List.map written g.payload_types }) tags)
+    | (Type_variable _ | Unread_type _) as s -> s
+  in
+  { e with shape }
+
+(* An expression with every annotation statement inside it rewritten. *)
+let rec expression t ~module_name (e : expression) : expression =
+  let ex = expression t ~module_name in
+  let shape =
+    match e.shape with
+    | (Integer _ | Fraction _ | Character _ | Variable _ | Tag _ | Unread _) as s -> s
+    | String_literal parts -> String_literal (List.map (function Text _ as p -> p | Interpolation i -> Interpolation (ex i)) parts)
+    | Call { callee; arguments } -> Call { callee = ex callee; arguments = List.map ex arguments }
+    | Method_call c -> Method_call { c with receiver = ex c.receiver; arguments = List.map ex c.arguments }
+    | Field_access f -> Field_access { f with record = ex f.record }
+    | Binary b -> Binary { b with left = ex b.left; right = ex b.right }
+    | Not x -> Not (ex x)
+    | Negate x -> Negate (ex x)
+    | Tuple items -> Tuple (List.map ex items)
+    | Parenthesized x -> Parenthesized (ex x)
+    | If { condition; then_branch; else_branch } -> If { condition = ex condition; then_branch = ex then_branch; else_branch = Option.map ex else_branch }
+    | Match { scrutinee; branches } ->
+      Match { scrutinee = ex scrutinee; branches = List.map (fun b -> { b with guard = Option.map ex b.guard; body = ex b.body }) branches }
+    | Lambda l -> Lambda { l with body = ex l.body }
+    | Block statements -> Block (List.map (statement t ~module_name) statements)
+    | Record { base; fields } -> Record { base = Option.map ex base; fields = List.map (fun f -> { f with value = ex f.value }) fields }
+    | List_literal items -> List_literal (List.map ex items)
+    | Try_or_return x -> Try_or_return (ex x)
+    | Return_expression x -> Return_expression (ex x)
+    | Crash x -> Crash (ex x)
+  in
+  { e with shape }
+
+and statement t ~module_name (s : statement) : statement =
+  let ex = expression t ~module_name in
+  let shape =
+    match s.shape with
+    | Let l -> Let { l with bound = ex l.bound }
+    | Var v -> Var { v with initial = ex v.initial }
+    | Assign a -> Assign { a with assigned = ex a.assigned }
+    | Return x -> Return (ex x)
+    | While { condition; body } -> While { condition = ex condition; body = ex body }
+    | For f -> For { f with items = ex f.items; body = ex f.body }
+    | Annotation a -> Annotation { a with annotation = written t ~module_name a.annotation }
+    | Expression_statement x -> Expression_statement (ex x)
+    | Unread_statement _ as u -> u
+  in
+  { s with shape }
+
+let module_of qualified = String.sub qualified 0 (String.index qualified '.')
+
+(* A module as the cut-over OCaml has it: a type the table renames is not
+   declared, every use of it is the cut-over type's, and a module that used
+   it imports the cut-over type's module. *)
+let roc_module t (m : roc_module) : roc_module =
+  let module_name = m.module_name in
+  let own_renamed (d : type_declaration) = renamed t (module_name ^ "." ^ d.type_name) <> module_name ^ "." ^ d.type_name in
+  let rewritten =
+    {
+      m with
+      type_declarations =
+        List.filter_map
+          (fun (d : type_declaration) -> if own_renamed d then None else Some { d with definition = written t ~module_name d.definition })
+          m.type_declarations;
+      definitions =
+        List.map
+          (fun (d : definition) ->
+            { d with annotation = Option.map (written t ~module_name) d.annotation; definition_value = expression t ~module_name d.definition_value })
+          m.definitions;
+    }
+  in
+  let needed =
+    List.filter_map
+      (fun i -> if module_of i.cut_over_type <> module_name && not (List.mem (module_of i.cut_over_type) m.imports) then Some (module_of i.cut_over_type) else None)
+      (if rewritten = m then [] else t.identities)
+  in
+  { rewritten with imports = m.imports @ List.sort_uniq compare needed }

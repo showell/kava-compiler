@@ -68,12 +68,13 @@ let records_for t path =
 
 (* The join: each span's types, parsed once here, outermost first.
    [expression_type] answers the outermost expression's type at exactly
-   that span. A type that doesn't parse stops the run. *)
+   that span. A type that doesn't parse stops the run. [converted] is applied
+   to each type once parsed (main.ml's: the cut-over shapes' renames). *)
 type typed = { typed_category : category; checked : Checked_type.t }
 
 type index = (Span.t, typed list) Hashtbl.t
 
-let index records : index =
+let index ?(converted = Fun.id) records : index =
   let table = Hashtbl.create 4096 in
   List.iter
     (fun record ->
@@ -81,7 +82,7 @@ let index records : index =
       | None -> ()
       | Some span ->
         let checked =
-          try Checked_type.parse record.type_text
+          try converted (Checked_type.parse record.type_text)
           with Checked_type.Unparsed why -> Tool_output.malformed "a checked type that doesn't parse: %s" why
         in
         let before = Option.value (Hashtbl.find_opt table span) ~default:[] in

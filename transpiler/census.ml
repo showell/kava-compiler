@@ -8,7 +8,11 @@
      for one under other field names;
    - loose fields: a record holding every field of another, laid flat;
    - repack-only functions: a function whose value is a record built only
-     from one parameter's fields. *)
+     from one parameter's fields.
+
+   A finding port/cut_over_shapes.txt already answers is left out: loose
+   fields a cut-over record holds in one field, and a repack of them, which
+   the translation reads as that field. *)
 
 open Syntax
 
@@ -27,7 +31,13 @@ let union_tags (d : Equality.declared) =
 
 let pairs list = List.concat (List.mapi (fun i a -> List.filteri (fun j _ -> j > i) list |> List.map (fun b -> (a, b))) list)
 
-let findings (declared : Equality.declared list) (reached : (string * definition) list) =
+(* Whether the table groups exactly [fields] in [holder]. *)
+let grouped (shapes : Cut_over_shapes.t) ~holder fields =
+  List.exists
+    (fun (g : Cut_over_shapes.group) -> g.holder = holder && List.sort compare g.grouped_fields = List.sort compare fields)
+    shapes.groups
+
+let findings ?(shapes = Cut_over_shapes.none) (declared : Equality.declared list) (reached : (string * definition) list) =
   let records = List.filter_map (fun d -> Option.map (fun f -> (d, List.sort compare f)) (record_fields d)) declared in
   let unions = List.filter_map (fun d -> Option.map (fun t -> (d, t)) (union_tags d)) declared in
   let duplicates =
@@ -56,7 +66,8 @@ let findings (declared : Equality.declared list) (reached : (string * definition
       (fun (a, fa) ->
         List.filter_map
           (fun (b, fb) ->
-            if a != b && List.length fb >= 2 && List.length fa > List.length fb && List.for_all (fun f -> List.mem f fa) fb then
+            if a != b && List.length fb >= 2 && List.length fa > List.length fb && List.for_all (fun f -> List.mem f fa) fb
+               && not (grouped shapes ~holder:a.Equality.qualified (List.map fst fb)) then
               Some { rank = 2; kind = "loose-fields"; detail = Printf.sprintf "%s holds %s's fields (%s) flat" a.Equality.qualified b.Equality.qualified (String.concat ", " (List.map fst fb)) }
             else None)
           records)
@@ -69,7 +80,12 @@ let findings (declared : Equality.declared list) (reached : (string * definition
         | Lambda { parameters = [ { shape = Binding p; _ } ]; body = { shape = Record { base = None; fields = _ :: _ as fields }; _ } }
           when List.for_all
                  (fun f -> match f.value.shape with Field_access { record = { shape = Variable { qualifier = None; base }; _ }; _ } -> base = p | _ -> false)
-                 fields ->
+                 fields
+               && not
+                    (match d.annotation with
+                     | Some { shape = Type_function { parameters = [ { shape = Type_name t; _ } ]; _ }; _ } ->
+                       grouped shapes ~holder:(Equality.qualify ~module_name t) (List.map (fun f -> f.label) fields)
+                     | _ -> false) ->
           Some { rank = 1; kind = "repack-only"; detail = Printf.sprintf "%s.%s builds a record from %s's fields alone" module_name d.definition_name p }
         | _ -> None)
       reached

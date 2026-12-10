@@ -16,7 +16,7 @@ type parameters = { names : Rstr.t Rlist.t; binding : Ast.parameter_binding }
 
 type signature = { name : Rstr.t; parameters : parameters; 
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 1024) *)
-at : Ast.source_position; 
+at : Lexer.source_position; 
 (* port-suspect 1 bare-preposition-name: before is a preposition alone (Roc line 1025) *)
 before : int }
 
@@ -28,7 +28,7 @@ type assigning = (Ast.assignment_operator, assigning_error) result
 
 type assigned = { tree : Ast.expression; 
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 1297) *)
-at : Ast.source_position }
+at : Lexer.source_position }
 
 type level_item = 
 (* port-suspect 2 anonymous-record-type: named for the record each item of Level is (Roc line 1399) *)
@@ -48,7 +48,7 @@ at : Parser_basics.state; operand : Ast.expression }
 
 type template_rest_argument = 
 (* port-suspect 2 anonymous-record-type: named for the record template_rest takes as argument (Roc line 1883) *)
-{ head : Rstr.t; opens : Ast.source_position }
+{ head : Rstr.t; opens : Lexer.source_position }
 
 type loop_statement_bound_unbound = 
 (* port-suspect 2 anonymous-union-type: named for the union loop_statement builds (Roc line 235) *)
@@ -154,7 +154,7 @@ in
 loop_1 state
 end
 
-let target_of (tree : Ast.expression) (site : Ast.source_position) : (Ast.target, Lexer.fault) result =
+let target_of (tree : Ast.expression) (site : Lexer.source_position) : (Ast.target, Lexer.fault) result =
 (match tree with
 | Ast.Name (text, slot, 
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 1285) *)
@@ -1058,7 +1058,7 @@ end
 
 and function_expression (
 (* port-suspect 1 bare-preposition-name: after is a preposition alone (Roc line 1075) *)
-after : Parser_basics.state) (site : Ast.source_position) : Parser_basics.parsed_expression =
+after : Parser_basics.state) (site : Lexer.source_position) : Parser_basics.parsed_expression =
 begin
 let* tried_1 = (function_rest (after) (site) (Expressed)) in
 let definition = tried_1 in
@@ -1077,7 +1077,7 @@ let evaluated_2 = Ast.Call (Ast.Function (wrapper), Rlist.empty, site) in
 ({ parser = evaluated_1; value = evaluated_2 } : _ Parser_basics.parsed)))))
 end
 
-and function_rest (parser : Parser_basics.state) (site : Ast.source_position) (naming : naming) : parsed_function =
+and function_rest (parser : Parser_basics.state) (site : Lexer.source_position) (naming : naming) : parsed_function =
 begin
 (if (Parser_basics.is_punct (parser) ("*")) then (begin
 (Parser_basics.refusal_here (parser) (Parser_basics.Generators))

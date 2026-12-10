@@ -1,12 +1,6 @@
 # The shape census of the layers in generated/ (transpiler/census.ml), ranked;
 # written by scripts/transpile.shale. For the improvement lane.
-9 findings
-3	duplicate-shape	Ast.Where and Lexer.TokenPlace: the same record
+3 findings
 2	same-types-other-names	AstLines.printed_spread and Parser.Assigned
 2	loose-fields	Ast.PropertyPattern holds Ast.Parameter's fields (default, pattern) flat
 2	loose-fields	Ast.FunctionDefinition holds Parser.Parameters's fields (binding, names) flat
-2	loose-fields	Lexer.Token holds Ast.Where's fields (column, line) flat
-2	loose-fields	Lexer.Token holds Lexer.TokenPlace's fields (column, line) flat
-2	loose-fields	Lexer.Fault holds Ast.Where's fields (column, line) flat
-2	loose-fields	Lexer.Fault holds Lexer.TokenPlace's fields (column, line) flat
-1	repack-only	ParserBasics.where_of builds a record from current's fields alone

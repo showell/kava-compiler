@@ -10,7 +10,7 @@ None_repeated
 
 let redeclaration (
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 61) *)
-at : Ast.source_position) (name : Rstr.t) : Lexer.fault =
+at : Lexer.source_position) (name : Rstr.t) : Lexer.fault =
 (Parser_basics.fault_at (at) (("SyntaxError: Identifier '" ^ (name) ^ "' has already been declared")))
 
 (* port-suspect 3 deep-nesting: blocks 6 deep (Roc line 25) *)

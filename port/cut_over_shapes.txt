@@ -1,0 +1,10 @@
+# Where a cut-over layer's OCaml shapes differ from its Roc's, so generated code
+# meets the OCaml (transpiler/cut_over_shapes.ml). Two kinds of line:
+#   `Module.Type is Module.Type`: a type the run declares is a cut-over type
+#     (its declaration dropped, every use the cut-over type's);
+#   `Module.Type:field,field field Module.Type`: a cut-over record holds these
+#     Roc fields inside one field, of that record type.
+# The lexer owns the one source position (compiler/lexer.ml's source_position).
+Ast.Where is Lexer.TokenPlace
+Lexer.Token:line,column position Lexer.TokenPlace
+Lexer.Fault:line,column position Lexer.TokenPlace

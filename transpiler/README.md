@@ -18,6 +18,8 @@ modules `generated/` holds):
    context, never written) and the targets. It:
    1. reads the flat tree (`flat_tree.ml`) and the checked types
       (`checked_types.ml`, each type parsed once by `checked_type.ml`);
+      a type port/cut_over_shapes.txt names as a cut-over type is that
+      type from here on, written and checked (`cut_over_shapes.ml`);
    2. reads every module into Roc's shapes (`reader.ml` → `syntax.ml`);
    3. finds what the entry points reach (`reachability.ml`, entries in
       `port/entry_points.txt`); nothing else is translated;
@@ -47,6 +49,7 @@ modules `generated/` holds):
 | `syntax.ml` | Roc's shapes: the spine every later step reads |
 | `reader.ml` | flat tree → syntax; `Unread_*` and a refusal for anything else |
 | `names.ml` | Roc names → OCaml names; port/names.txt |
+| `cut_over_shapes.ml` | where a cut-over layer's OCaml shapes differ from its Roc's; port/cut_over_shapes.txt |
 | `refusal.ml` | refusal kinds (a variant), the report |
 | `reachability.ml` | entry points, the cross-module graph |
 | `anonymous_types.ml` | anonymous records and unions, named by place |
@@ -64,7 +67,8 @@ modules `generated/` holds):
   `Module.Type:Tag`, `Type:$var`, `Module.function:$var`).
 - **Records**: `record_alias` (own, imported, generic, by shape; a shape
   two types share is settled by the function's annotation), pairs
-  (`port/pairs.txt`).
+  (`port/pairs.txt`), a cut-over record's grouped fields (the `Field_access`
+  and `Record` cases, `same_position`).
 - **`var`**: `var_modes` (shadowing, the `for` fold, `while` loops via
   `loops.ml`, else a `ref`); collisions in `definition`.
 - **`?` and `return`**: `tail`, `tail_block`, `hoist` (the result
@@ -84,6 +88,7 @@ modules `generated/` holds):
 | `entry_points.txt` | the layers' entry points |
 | `names.txt` | every rename, reviewed by hand |
 | `pairs.txt` | record shapes that are OCaml pairs |
+| `cut_over_shapes.txt` | a declared type that is a cut-over one (`Ast.Where is Lexer.TokenPlace`); Roc fields a cut-over record holds in one (`Lexer.Token:line,column position Lexer.TokenPlace`) |
 | `printers.txt` | the oracle printers (their strings are output) |
 | `suspicion.txt` | each marker kind's weight |
 | `fragments.txt` | hand-written OCaml for a Roc function (none now) |

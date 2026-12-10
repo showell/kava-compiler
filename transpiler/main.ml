@@ -27,16 +27,22 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
   let weights = Translate.read_weights (Filename.concat port_folder "suspicion.txt") in
   let fragments = Emit.read_fragments ~port_folder in
   let pairs = Translate.read_pairs (Filename.concat port_folder "pairs.txt") in
+  let shapes = Cut_over_shapes.read (Filename.concat port_folder "cut_over_shapes.txt") in
   let printers =
     List.filter (fun l -> l <> "" && l.[0] <> '#') (List.map String.trim (Tool_output.read_lines (Filename.concat port_folder "printers.txt")))
   in
-  (* Every module of the run, read once; each keeps its reader's refusals. *)
+  (* Every module of the run, read once; each keeps its reader's refusals.
+     Its types, written and checked, are the cut-over layers' from here on. *)
   let read =
     List.filter_map
       (fun (f : Flat_tree.file) ->
         let refusals = Refusal.collector () in
         Option.map
-          (fun m -> (f.path, m, refusals, Checked_types.index (Checked_types.records_for types f.path)))
+          (fun m ->
+            ( f.path,
+              Cut_over_shapes.roc_module shapes m,
+              refusals,
+              Checked_types.index ~converted:(Cut_over_shapes.checked shapes) (Checked_types.records_for types f.path) ))
           (Reader.roc_module refusals f))
       tree.files
   in
@@ -155,6 +161,7 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
       var_renames = [];
       parameter_types = [];
       cut_over;
+      cut_over_shapes = shapes;
       equality_declared = declared;
       equality_wanted = [];
     }
@@ -227,7 +234,7 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
   in
   (* The shape census over the layer's declared types and reached functions. *)
   Census.print
-    (Census.findings declared
+    (Census.findings ~shapes declared
        (List.concat_map
           (fun (_, (whole : Syntax.roc_module), _, _, _, reached, _, _, _) -> List.map (fun d -> (whole.module_name, d)) reached)
           prepared));

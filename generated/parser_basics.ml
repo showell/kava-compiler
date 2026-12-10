@@ -113,20 +113,20 @@ let is_word (parser : state) (text : Rstr.t) : bool =
 let evaluated_2 = Lexer.Name (text) in
 (Equality.token_kind_is_eq (evaluated_1) (evaluated_2)))
 
-let position_of_token (current : Lexer.token) : Ast.source_position =
-({ line = (current : Lexer.token).line; column = (current : Lexer.token).column } : Ast.source_position)
+let position_of_token (current : Lexer.token) : Lexer.source_position =
+(current : Lexer.token).position
 
-let current_position (parser : state) : Ast.source_position =
+let current_position (parser : state) : Lexer.source_position =
 (position_of_token ((current_token (parser))))
 
 let fault_here (parser : state) (why : Rstr.t) : Lexer.fault =
 begin
 let current = (current_token (parser)) in
-({ why = why; line = (current : Lexer.token).line; column = (current : Lexer.token).column } : Lexer.fault)
+({ why = why; position = (current : Lexer.token).position } : Lexer.fault)
 end
 
-let fault_at (site : Ast.source_position) (why : Rstr.t) : Lexer.fault =
-({ why = why; line = (site : Ast.source_position).line; column = (site : Ast.source_position).column } : Lexer.fault)
+let fault_at (site : Lexer.source_position) (why : Rstr.t) : Lexer.fault =
+({ why = why; position = site } : Lexer.fault)
 
 let token_text (kind : Lexer.token_kind) : Rstr.t =
 (match kind with

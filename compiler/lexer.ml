@@ -10,13 +10,14 @@ type token_kind = Number of float * spelling | Text of Rstr.t | Name of Rstr.t |
 
 type break = Same_line | New_line
 
-type token_place = { line : int; column : int }
+(* Where something starts in the source: its line and its column, each
+   counted from 1. The one position type: tokens, faults and the tree's
+   nodes (Ast's Where is this type) all carry it. *)
+type source_position = { line : int; column : int }
 
-type token = { kind : token_kind; line : int; column : int; before : break; opens : token_place }
+type token = { kind : token_kind; position : source_position; before : break; opens : source_position }
 
-type opening = { kind : token_kind; place : token_place; opens : token_place }
-
-type fault = { why : Rstr.t; line : int; column : int }
+type fault = { why : Rstr.t; position : source_position }
 
 type scan = { at : int; line : int; line_start : int; depth : int; open_templates : int Rlist.t; tokens : token Rlist.t; before : break }
 
@@ -29,10 +30,14 @@ let byte_at (src : int Rlist.t) (position : int) : int =
 (* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 111) *)
 (match (Rlist.get (src) (position)) with Ok value -> value | Error _ -> 0)
 
+(* The position of byte [at] on the line that starts at byte [line_start]:
+   the one home of the column rule. [at] is never before [line_start], so
+   the checked subtraction never crashes. *)
+let position_at ~(line : int) ~(line_start : int) (at : int) : source_position =
+  { line; column = U64.plus (U64.minus at line_start) 1 }
+
 let fault_at (scanner : scan) (why : Rstr.t) : fault =
-({ why = why; line = (scanner : scan).line; column = (U64.plus (
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 117) *)
-(U64.minus ((scanner).at) ((scanner).line_start))) (1)) } : fault)
+  { why; position = position_at ~line:scanner.line ~line_start:scanner.line_start scanner.at }
 
 let is_digit (byte : int) : bool =
 (((U8.is_gte (byte) (48 (* '0' *)))) && ((U8.is_lte (byte) (57 (* '9' *)))))
@@ -168,11 +173,9 @@ else (begin
 end))))
 end
 
-let with_opening_token (scanner : scan) (({ kind = kind; place = place; opens = opens; _ } : opening) : opening) : scan =
-begin
-let token = ({ kind = kind; line = (place : token_place).line; column = (place : token_place).column; before = (scanner : scan).before; opens = opens } : token) in
-({ (scanner) with tokens = (Rlist.append ((scanner).tokens) (token)); before = Same_line } : scan)
-end
+let with_opening_token (scanner : scan) ~(kind : token_kind) ~(position : source_position) ~(opens : source_position) : scan =
+  let token = { kind; position; before = scanner.before; opens } in
+  { scanner with tokens = Rlist.append scanner.tokens token; before = Same_line }
 
 (* port-suspect 4 long-function: 67 lines (Roc line 449) *)
 let scan_template (src : int Rlist.t) (scanner : scan) (start : scan) (piece : piece) : (scan, fault) result =
@@ -230,11 +233,11 @@ end)
 else (begin
 Template_middle (text)
 end)))) in
-let made = (with_opening_token (start) (({ kind = kind; place = ({ line = (start : scan).line; column = (U64.plus (
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 494) *)
-(U64.minus ((start).at) ((start).line_start))) (1)) } : token_place); opens = ({ line = !line; column = (U64.plus (
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 495) *)
-(U64.minus (!i) (!line_start))) (1)) } : token_place) } : opening))) in
+let made =
+  with_opening_token start ~kind
+    ~position:(position_at ~line:start.line ~line_start:start.line_start start.at)
+    ~opens:(position_at ~line:!line ~line_start:!line_start !i)
+in
 let opened = (if closes then (begin
 (made).open_templates
 end)
@@ -252,12 +255,8 @@ end
 with Early_return value -> value
 
 let with_token (scanner : scan) (kind : token_kind) (from : int) : scan =
-begin
-let place = ({ line = (scanner : scan).line; column = (U64.plus (
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 214) *)
-(U64.minus (from) ((scanner).line_start))) (1)) } : token_place) in
-(with_opening_token (scanner) (({ kind = kind; place = place; opens = place } : opening)))
-end
+  let position = position_at ~line:scanner.line ~line_start:scanner.line_start from in
+  with_opening_token scanner ~kind ~position ~opens:position
 
 let scan_close_brace (src : int Rlist.t) (scanner : scan) : (scan, fault) result =
 begin
@@ -502,7 +501,7 @@ try
 begin
 let src = (Rstr.to_utf8 (text)) in
 (if (Rlist.contains ~eq:U8.is_eq (src) (0)) then (begin
-raise (Early_return (Error (({ why = "a NUL byte in the source"; line = 1; column = 1 } : fault))))
+raise (Early_return (Error { why = "a NUL byte in the source"; position = { line = 1; column = 1 } }))
 end));
 let s = ref (({ at = 0; line = 1; line_start = 0; depth = 0; open_templates = Rlist.empty; tokens = Rlist.empty; before = New_line } : scan)) in
 while (U64.is_lt ((!s).at) ((Rlist.len (src)))) do
@@ -511,12 +510,8 @@ s := (match (scan_one (src) (!s)) with Ok value -> value | Error error -> raise 
 ()
 end
 done;
-let end_place = ({ line = (!s : scan).line; column = (U64.plus (
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 99) *)
-(U64.minus ((!s).at) ((!s).line_start))) (1)) } : token_place) in
-
-(* port-suspect 1 keyword-rename: end is an OCaml keyword (Roc line 100) *)
-let end_ = ({ kind = End; line = (end_place : token_place).line; column = (end_place : token_place).column; before = New_line; opens = end_place } : token) in
-Ok ((Rlist.append ((!s).tokens) (end_)))
+let end_position = position_at ~line:!s.line ~line_start:!s.line_start !s.at in
+let last = { kind = End; position = end_position; before = New_line; opens = end_position } in
+Ok (Rlist.append !s.tokens last)
 end
 with Early_return value -> value

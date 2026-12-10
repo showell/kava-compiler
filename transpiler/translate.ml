@@ -50,6 +50,7 @@ type environment = {
   mutable annotation_types : string list;  (** the qualified type names the current function's annotation mentions *)
   mutable loop_count : int;  (** the loops made local functions so far in the function, for their names *)
   cut_over : string list;  (** the Roc modules past their cutover (compiler/): context, never written *)
+  cut_over_shapes : Cut_over_shapes.t;  (** port/cut_over_shapes.txt: the cut-over records that hold fields in one *)
   equality_declared : Equality.declared list;  (** the run's declared types, for derived equality *)
   mutable equality_wanted : string list;  (** the declared types whose derived equality this module calls *)
 }
@@ -564,11 +565,7 @@ let repacked environment ~(value : expression) ~expected text =
             | _ -> None)
         environment.equality_declared
     in
-    let module_of q = String.sub q 0 (String.index q '.') in
     match (fields_of given, fields_of wanted, record_alias environment (Named wanted)) with
-    (* A cut-over module's record and its same-shaped twin are one OCaml type
-       (type_declaration's equation): nothing to repack. *)
-    | Some a, Some b, _ when a = b && (List.mem (module_of given) environment.cut_over || List.mem (module_of wanted) environment.cut_over) -> text
     | Some a, Some b, Some { ocaml_type; roc_name; _ } when a = b ->
       let given_alias = record_alias environment (Named given) in
       let given_roc = match given_alias with Some r -> r.roc_name | None -> given in
@@ -1098,7 +1095,10 @@ let rec expression environment (e : expression) : string option =
           if field_is_shared environment field || not own then Printf.sprintf "(%s : %s)" text ocaml_type
           else parenthesized text
         in
-        Some (receiver ^ "." ^ field_name environment ~roc_type:roc_name field)))
+        (* A cut-over record may hold the field inside another (port/cut_over_shapes.txt). *)
+        match Cut_over_shapes.group_holding environment.cut_over_shapes ~holder:roc_name field with
+        | Some g -> Some (receiver ^ "." ^ g.field ^ "." ^ field_name environment ~roc_type:g.field_type field)
+        | None -> Some (receiver ^ "." ^ field_name environment ~roc_type:roc_name field)))
   | Binary { operator = (And | Or) as operator; left; right } ->
     let left = read left and right = read right in
     let* left = left in
@@ -1238,24 +1238,50 @@ let rec expression environment (e : expression) : string option =
     | Some checked -> (
       match record_alias environment checked with
       | None -> refuse (Anonymous_record checked)
-      | Some { ocaml_type; roc_name; _ } ->
+      | Some { ocaml_type; roc_name; _ } -> (
+        let shapes = environment.cut_over_shapes in
+        let groups = Cut_over_shapes.groups_of shapes ~holder:roc_name in
+        let group_of f = List.find_opt (fun (g : Cut_over_shapes.group) -> List.mem f.label g.grouped_fields) groups in
+        match base with
+        | None when Cut_over_shapes.is_group_type shapes roc_name && same_position environment ~position_type:roc_name fields <> None ->
+          (* A position built from one value's line and column is that value's position. *)
+          same_position environment ~position_type:roc_name fields
+        | Some _ when List.exists (fun f -> group_of f <> None) fields -> refuse (Grouped_field roc_name)
+        | _ ->
         let operands = Option.to_list base @ List.map (fun f -> f.value) fields in
         let* texts = all (List.map read operands) in
         let lets, texts = in_source_order operands texts in
         let base_text, value_texts = if base = None then (None, texts) else (Some (List.hd texts), List.tl texts) in
-        let fields =
-          List.map2
-            (fun f v ->
-              let v =
-                match declared_field_type environment f.label checked with
-                | Some expected -> repacked environment ~value:f.value ~expected v
-                | None -> v
+        (* A cut-over record's grouped fields are one field, written where the
+           first of them is (port/cut_over_shapes.txt). *)
+        let valued = List.combine fields value_texts in
+        let field_text (f, v) =
+          match group_of f with
+          | None ->
+            let v =
+              match declared_field_type environment f.label checked with
+              | Some expected -> repacked environment ~value:f.value ~expected v
+              | None -> v
+            in
+            Some (field_name environment ~roc_type:roc_name f.label ^ " = " ^ v)
+          | Some g ->
+            let held = List.filter (fun ((h : field_value), _) -> List.mem h.label g.grouped_fields) valued in
+            if f.label <> (fst (List.hd held)).label then None
+            else
+              let position =
+                match same_position environment ~position_type:g.field_type (List.map fst held) with
+                | Some text -> text
+                | None ->
+                  let position_type = match record_alias environment (Named g.field_type) with Some r -> r.ocaml_type | None -> g.field_type in
+                  Printf.sprintf "({ %s } : %s)"
+                    (String.concat "; " (List.map (fun ((h : field_value), v) -> field_name environment ~roc_type:g.field_type h.label ^ " = " ^ v) held))
+                    position_type
               in
-              field_name environment ~roc_type:roc_name f.label ^ " = " ^ v)
-            fields value_texts
+              Some (g.field ^ " = " ^ position)
         in
+        let fields = List.filter_map field_text valued in
         let with_base = match base_text with None -> "" | Some b -> parenthesized b ^ " with " in
-        Some (with_lets lets (Printf.sprintf "({ %s%s } : %s)" with_base (String.concat "; " fields) ocaml_type))))
+        Some (with_lets lets (Printf.sprintf "({ %s%s } : %s)" with_base (String.concat "; " fields) ocaml_type)))))
   | Tuple items ->
     let* texts = all (List.map read items) in
     let lets, texts = in_source_order items texts in
@@ -1281,6 +1307,31 @@ let rec expression environment (e : expression) : string option =
     let* message = read message in
     Some (parenthesized ("Crash.crash " ^ message))
   | Unread _ -> None
+
+(* A position (a group's field type, port/cut_over_shapes.txt) whose fields
+   are each the same field of one variable: that variable, when it is a
+   position, or the field its cut-over record holds them in. None for any
+   other record. *)
+and same_position environment ~position_type (fields : field_value list) =
+  let source (f : field_value) =
+    match f.value.shape with
+    | Field_access { record = { shape = Variable { qualifier = None; base }; _ } as record; field } when field = f.label -> Some (base, record)
+    | _ -> None
+  in
+  let labels = List.sort compare (List.map (fun (f : field_value) -> f.label) fields) in
+  match List.map source fields with
+  | Some (base, record) :: rest when List.for_all (function Some (b, _) -> b = base | None -> false) rest -> (
+    match Option.bind (value_type environment record) (record_alias environment) with
+    | Some r when r.roc_name = position_type -> expression environment record
+    | Some r -> (
+      let holds (g : Cut_over_shapes.group) = g.field_type = position_type && List.sort compare g.grouped_fields = labels in
+      match List.find_opt holds (Cut_over_shapes.groups_of environment.cut_over_shapes ~holder:r.roc_name) with
+      | Some g ->
+        let* text = expression environment record in
+        Some (Printf.sprintf "(%s : %s).%s" text r.ocaml_type g.field)
+      | None -> None)
+    | None -> None)
+  | _ -> None
 
 (* A block: its statements in order, its value the last one's, or `()`
    (Roc's `{}`) when the last is no expression. *)
@@ -1682,23 +1733,12 @@ let type_declaration environment (d : type_declaration) =
   let* body =
     match d.definition.shape with
     | Type_record [] -> Some "unit"
-    | Type_record fields when twin <> None ->
-      (* Roc's aliases are structural, so a record a cut-over module declares
-         with the same fields is the same type: OCaml says so with a type
-         equation (`type source_position = Lexer.token_place = { ... }`). *)
-      let q = Option.get twin in
-      let at = String.index q '.' in
-      let path = ocaml_module (String.sub q 0 at) ^ "." ^ Names.type_name environment.names (String.sub q (at + 1) (String.length q - at - 1)) in
-      let roc_type = environment.module_name ^ "." ^ d.type_name in
-      let* fields =
-        all
-          (List.map
-             (fun f -> Option.map (fun ty -> field_name environment ~roc_type f.field_name ^ " : " ^ ty) (type_text environment f.field_type))
-             fields)
-      in
-      Some
-        (marker environment "duplicate-shape" d.definition (Printf.sprintf "the same shape as %s" q)
-        ^ path ^ " = { " ^ String.concat "; " fields ^ " }")
+    | Type_record _ when twin <> None ->
+      (* Roc's aliases are structural, so a record with a cut-over type's
+         fields is that type: port/cut_over_shapes.txt says so, and the
+         declaration is gone before translation. One left is refused, never
+         declared twice. *)
+      refuse_here environment d.definition (Twin_of_cut_over (Option.get twin))
     | Type_record fields ->
       (* A declared record's fields, through names.txt's `Module.Type:field` lines. *)
       let roc_type = environment.module_name ^ "." ^ d.type_name in

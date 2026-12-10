@@ -9,23 +9,23 @@ type 'a tree_child = { parent_id : int; field : Rstr.t; printed : 'a }
 
 type printed_spread = 
 (* port-suspect 2 anonymous-record-type: named for the record add_spread takes as printed (Roc line 318) *)
-{ expression : Ast.expression; position : Ast.source_position }
+{ expression : Ast.expression; position : Lexer.source_position }
 
 type printed_name = 
 (* port-suspect 2 anonymous-record-type: named for the record add_name takes as printed (Roc line 775) *)
-{ kind : Rstr.t; name : Rstr.t; slot : Ast.slot; position : Ast.source_position }
+{ kind : Rstr.t; name : Rstr.t; slot : Ast.slot; position : Lexer.source_position }
 
 type printed_member = 
 (* port-suspect 2 anonymous-record-type: named for the record add_member takes as printed (Roc line 1308) *)
-{ kind : Rstr.t; object_ : Ast.expression; name : Rstr.t; position : Ast.source_position }
+{ kind : Rstr.t; object_ : Ast.expression; name : Rstr.t; position : Lexer.source_position }
 
 type printed_index = 
 (* port-suspect 2 anonymous-record-type: named for the record add_index takes as printed (Roc line 1354) *)
-{ kind : Rstr.t; object_ : Ast.expression; index : Ast.expression; position : Ast.source_position }
+{ kind : Rstr.t; object_ : Ast.expression; index : Ast.expression; position : Lexer.source_position }
 
 type printed_call = 
 (* port-suspect 2 anonymous-record-type: named for the record add_call takes as printed (Roc line 1400) *)
-{ kind : Rstr.t; callee : Ast.expression; arguments : Ast.element Rlist.t; position : Ast.source_position }
+{ kind : Rstr.t; callee : Ast.expression; arguments : Ast.element Rlist.t; position : Lexer.source_position }
 
 let header : Rstr.t = "kava-tree 1"
 
@@ -83,7 +83,7 @@ end)
 (* port-suspect 2 record-as-named-arguments: 18 callers, every one a literal; reads every field; tag candidates: field only "2", "3", "4", "at" (printed in the oracle: keep the strings); suggested: lines_with_place lines ~under ~field ~line ~column (Roc line 129) *)
 let lines_with_place (lines : lines) (({ parent_id = 
 (* port-suspect 1 bare-preposition-name: under is a preposition alone (Roc line 129) *)
-under; field = field; printed = ({ line = line; column = column; _ } : Ast.source_position); _ } : Ast.source_position tree_child) : Ast.source_position tree_child) : lines =
+under; field = field; printed = ({ line = line; column = column; _ } : Lexer.source_position); _ } : Lexer.source_position tree_child) : Lexer.source_position tree_child) : lines =
 (lines_with_attribute (lines) (({ parent_id = under; field = field; printed = (let evaluated_1 = (U64.to_str (line)) in
 let evaluated_2 = (U64.to_str (column)) in
 (Rlist.of_list [ evaluated_1; evaluated_2 ])) } : _ tree_child)))

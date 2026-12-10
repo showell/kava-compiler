@@ -20,13 +20,13 @@ type super_method = { code : Parser_basics.class_code; parent : Parser_basics.pa
 
 type class_declaration = { name : Rstr.t; parent : Parser_basics.parent; body : class_body; 
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 328) *)
-at : Ast.source_position }
+at : Lexer.source_position }
 
 type class_desugared = { parsed_class : Parser_basics.parsed_class; declarators : Ast.declarator Rlist.t }
 
 type member_read = { object_ : Ast.expression; key : Rstr.t; 
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 521) *)
-at : Ast.source_position }
+at : Lexer.source_position }
 
 type parts_from_parent_class = 
 (* port-suspect 2 anonymous-record-type: named for the record class_desugared builds (Roc line 414) *)
@@ -83,7 +83,7 @@ begin
 (match (current : Lexer.token).kind with
 | Lexer.Name (text) when !after_class -> (begin
 (if (Rlist.contains ~eq:Rstr.is_eq (!names) (text)) then (begin
-raise (Early_return (Error (({ why = (class_refusal (Two_classes_named (text))); line = (current : Lexer.token).line; column = (current : Lexer.token).column } : Lexer.fault))))
+raise (Early_return (Error (({ why = (class_refusal (Two_classes_named (text))); position = (current : Lexer.token).position } : Lexer.fault))))
 end));
 names := 
 (* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 150) *)

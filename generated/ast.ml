@@ -3,10 +3,6 @@
 
 open Roc
 
-type source_position = 
-(* port-suspect 2 duplicate-shape: the same shape as Lexer.TokenPlace (Roc line 22) *)
-Lexer.token_place = { line : int; column : int }
-
 type binary_operator = Add | Subtract | Multiply | Divide | Remainder | Power | Strict_equal | Strict_not_equal | Less | Less_or_equal | Greater | Greater_or_equal | Bit_and | Bit_or | Bit_exclusive_or | Shift_left | Shift_right | Shift_right_unsigned
 
 type logical_operator = And | Or | Nullish
@@ -35,11 +31,11 @@ type step = Increment | Decrement
 
 type unary_operator = Not | Negate | Plus | Type_of | Bit_not
 
-type expression = Number of float * Lexer.spelling | Text of Rstr.t | Template of Rstr.t Rlist.t * expression Rlist.t * source_position Rlist.t | Boolean of bool | Null | Undefined | Name of Rstr.t * slot * source_position | Array_lit of element Rlist.t * source_position | Object_lit of object_part Rlist.t | Unary of unary_operator * expression * source_position | Binary of binary_operator * expression * expression * source_position | Logical of logical_operator * expression * expression | Conditional of expression * expression * expression | Assign of target * assignment_operator * expression * source_position | Update of target * step * fixity * source_position | Member of expression * Rstr.t * source_position | Index of expression * expression * source_position | Call of expression * element Rlist.t * source_position | Optional_member of expression * Rstr.t * source_position | Optional_index of expression * expression * source_position | Optional_call of expression * element Rlist.t * source_position | Chain of expression | Function of function_definition | Destructure of pattern * expression * source_position | New of expression * element Rlist.t * source_position | Instance of Rstr.t Rlist.t * expression | Instance_of of expression * expression * Rstr.t * source_position
+type expression = Number of float * Lexer.spelling | Text of Rstr.t | Template of Rstr.t Rlist.t * expression Rlist.t * Lexer.source_position Rlist.t | Boolean of bool | Null | Undefined | Name of Rstr.t * slot * Lexer.source_position | Array_lit of element Rlist.t * Lexer.source_position | Object_lit of object_part Rlist.t | Unary of unary_operator * expression * Lexer.source_position | Binary of binary_operator * expression * expression * Lexer.source_position | Logical of logical_operator * expression * expression | Conditional of expression * expression * expression | Assign of target * assignment_operator * expression * Lexer.source_position | Update of target * step * fixity * Lexer.source_position | Member of expression * Rstr.t * Lexer.source_position | Index of expression * expression * Lexer.source_position | Call of expression * element Rlist.t * Lexer.source_position | Optional_member of expression * Rstr.t * Lexer.source_position | Optional_index of expression * expression * Lexer.source_position | Optional_call of expression * element Rlist.t * Lexer.source_position | Chain of expression | Function of function_definition | Destructure of pattern * expression * Lexer.source_position | New of expression * element Rlist.t * Lexer.source_position | Instance of Rstr.t Rlist.t * expression | Instance_of of expression * expression * Rstr.t * Lexer.source_position
 
-and element = Single of expression | Spread of expression * source_position
+and element = Single of expression | Spread of expression * Lexer.source_position
 
-and function_definition = { function_name : Rstr.t; function_parameters : Rstr.t Rlist.t; function_binding : parameter_binding; function_names : Rstr.t Rlist.t; function_statements : statement Rlist.t; function_capture : capture; function_form : form; function_position : source_position }
+and function_definition = { function_name : Rstr.t; function_parameters : Rstr.t Rlist.t; function_binding : parameter_binding; function_names : Rstr.t Rlist.t; function_statements : statement Rlist.t; function_capture : capture; function_form : form; function_position : Lexer.source_position }
 
 and parameter_binding = Plain | Patterned of { items : parameter Rlist.t; rest : rest }
 
@@ -55,13 +51,13 @@ and property_pattern = { property_pattern_key : Rstr.t; property_pattern_pattern
 
 and rest = Rest_of of pattern | No_rest
 
-and target = To_name of Rstr.t * slot * source_position | To_member of expression * Rstr.t | To_index of expression * expression
+and target = To_name of Rstr.t * slot * Lexer.source_position | To_member of expression * Rstr.t | To_index of expression * expression
 
-and statement = Expression of expression | Declare of binding * declarator Rlist.t | Function_declaration of function_definition * slot | If of expression * statement * statement | While of while_loop | For of for_loop | For_of of for_of_loop | Block_statement of block | Return of expression | Throw of expression * source_position | Try of try_statement | Switch of switch_statement | Break of label | Continue of label | Labelled of int * statement | Empty
+and statement = Expression of expression | Declare of binding * declarator Rlist.t | Function_declaration of function_definition * slot | If of expression * statement * statement | While of while_loop | For of for_loop | For_of of for_of_loop | Block_statement of block | Return of expression | Throw of expression * Lexer.source_position | Try of try_statement | Switch of switch_statement | Break of label | Continue of label | Labelled of int * statement | Empty
 
 and block = { block_statements : statement Rlist.t; block_scoping : scoping; block_capture : capture }
 
-and declarator = { declarator_pattern : pattern; declarator_init : init; declarator_position : source_position }
+and declarator = { declarator_pattern : pattern; declarator_init : init; declarator_position : Lexer.source_position }
 
 and init = Initialized of expression | Uninitialized
 
@@ -71,7 +67,7 @@ and test = Tested of expression | Always
 
 and updater = Updated of expression | No_update
 
-and for_of_loop = { for_of_labels : int Rlist.t; for_of_binding : binding; for_of_pattern : pattern; for_of_names : Rstr.t Rlist.t; for_of_iterable : expression; for_of_body : statement; for_of_capture : capture; for_of_position : source_position }
+and for_of_loop = { for_of_labels : int Rlist.t; for_of_binding : binding; for_of_pattern : pattern; for_of_names : Rstr.t Rlist.t; for_of_iterable : expression; for_of_body : statement; for_of_capture : capture; for_of_position : Lexer.source_position }
 
 and switch_statement = { switch_discriminant : expression; switch_cases : case Rlist.t; switch_scoping : scoping; switch_capture : capture }
 
@@ -91,7 +87,7 @@ and try_statement_handler =
 (* port-suspect 2 anonymous-union-type: named for the union in TryStatement's field handler (Roc line 673) *)
 Caught of catch_clause | Uncaught
 
-and catch_clause = { catch_parameter : catch_clause_parameter; catch_names : Rstr.t Rlist.t; catch_body : block; catch_capture : capture; catch_position : source_position }
+and catch_clause = { catch_parameter : catch_clause_parameter; catch_names : Rstr.t Rlist.t; catch_body : block; catch_capture : capture; catch_position : Lexer.source_position }
 
 and catch_clause_parameter = 
 (* port-suspect 2 anonymous-union-type: named for the union in CatchClause's field parameter (Roc line 680) *)
@@ -99,7 +95,7 @@ Bound of pattern | Unbound
 
 and while_loop = { while_test : expression; while_body : statement; while_order : while_test_placement; while_labels : int Rlist.t }
 
-and object_part = Field of property | Object_spread of expression * source_position
+and object_part = Field of property | Object_spread of expression * Lexer.source_position
 
 and property = { property_key : Rstr.t; property_value : expression }
 

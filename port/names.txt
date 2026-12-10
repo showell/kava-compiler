@@ -99,14 +99,14 @@ AstLines.add_catch_clause lines_with_catch_clause
 # A tag two unions of one group share, renamed in one of them (`Module.Type:Tag`).
 Ast.ObjectPart:Spread Object_spread
 # Prepositions only within a name, never a name alone: a source position
-# (an Ast.Where) is a `position`, keyed by each record type that holds one;
+# (an Ast.Where, which is Lexer.TokenPlace: port/cut_over_shapes.txt) is a `position`, keyed by each record type that holds one;
 # the parser's index into its tokens is a `token_index`.
 AstLines.printed_spread:at position
 AstLines.printed_name:at position
 AstLines.printed_member:at position
 AstLines.printed_index:at position
 AstLines.printed_call:at position
-Where source_position
+TokenPlace source_position
 ParserBasics.State:at token_index
 # AstLines' At: its parent node's id, and the type a tree child's line is.
 AstLines.At:under parent_id

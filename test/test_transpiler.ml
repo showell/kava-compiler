@@ -69,6 +69,7 @@ let environment ?(types = []) ?(groups = []) () =
     var_renames = [];
     parameter_types = [];
     cut_over = [];
+    cut_over_shapes = Cut_over_shapes.none;
     equality_declared = [];
     equality_wanted = [];
   }
@@ -716,12 +717,13 @@ let () =
   check "a narrowed union is the one declared union with its tags" (Equality.narrowing_of narrowing_declared [ ("Unresolved", []) ] = Some "A.Slot");
   check "a narrowing two unions allow is none"
     (Equality.narrowing_of (Equality.declared_types [ module_with "A" [ union_decl "S" [ "U"; "V" ]; union_decl "T" [ "U"; "W" ] ] ]) [ ("U", []) ] = None);
-  (* The type equation for a cut-over module's same-shaped record; no repack then. *)
+  (* A cut-over module's same-shaped record is refused (port/cut_over_shapes.txt names it instead). *)
   let where_record = { type_declaration_span = None; named_for = None; type_name = "Where"; type_parameters = [];
                        definition = node (Type_record [ { field_name = "line"; field_type = u8 }; { field_name = "column"; field_type = u8 } ]) } in
   let equation_environment = { (environment ()) with cut_over = [ "Lex" ]; imported_aliases = [ ("Lex.Place", [ "column"; "line" ]) ] } in
-  check "a record a cut-over module declares too is a type equation"
-    (contains_text (Option.value (Translate.type_declaration equation_environment where_record) ~default:"") "Lex.place = { line : int; column : int }");
+  check "a record a cut-over module declares too is refused"
+    (Translate.type_declaration equation_environment where_record = None
+     && kinds equation_environment = [ Refusal.Twin_of_cut_over "Lex.Place" ]);
   check "a record no cut-over module has is a plain record"
     (Translate.type_declaration (environment ()) where_record = Some "where = { line : int; column : int }");
   let place_record = { where_record with type_name = "Place" } in
@@ -733,10 +735,26 @@ let () =
       equality_declared = Equality.declared_types [ module_with "Lex" [ place_record ]; module_with "M" [ where_record ] ] }
   in
   let place_value = node ~line:20 (Variable { qualifier = None; base = "p" }) in
-  check "a same-shaped record of a cut-over module is not repacked (one type)"
-    (Translate.repacked (repack_environment [ "Lex" ]) ~value:place_value ~expected:(Checked_type.Named "M.Where") "p" = "p");
   check "a same-shaped record of a generated module is repacked"
     (contains_text (Translate.repacked (repack_environment []) ~value:place_value ~expected:(Checked_type.Named "M.Where") "p") "let repacked");
+  (* port/cut_over_shapes.txt's groups: cut-over records holding line and column in one `position`. *)
+  let group holder = { Cut_over_shapes.holder; grouped_fields = [ "line"; "column" ]; field = "position"; field_type = "L.Place" } in
+  let grouped_environment =
+    { (environment ~types:[ (50, "L.Token"); (51, "L.Place"); (52, "L.Token"); (53, "L.Token"); (54, "L.Fault") ] ()) with
+      cut_over_shapes = { Cut_over_shapes.identities = []; groups = [ group "L.Token"; group "L.Fault" ] } }
+  in
+  let read_of line base field = node (Field_access { record = node ~line (Variable { qualifier = None; base }); field }) in
+  check "a grouped field is read through its group"
+    (Translate.expression grouped_environment (read_of 50 "t" "line") = Some "(t : L.token).position.line");
+  let place_of a b = node ~line:51 (Record { base = None; fields = [ { label = "line"; value = a }; { label = "column"; value = b } ] }) in
+  check "a position made of one token's line and column is the token's position"
+    (Translate.expression grouped_environment (place_of (read_of 52 "t" "line") (read_of 52 "t" "column")) = Some "(t : L.token).position");
+  check "a position made of two values' fields is a record"
+    (Translate.expression grouped_environment (place_of (read_of 52 "t" "line") (read_of 53 "u" "column"))
+     = Some "({ line = (t : L.token).position.line; column = (u : L.token).position.column } : L.place)");
+  let fault = node ~line:54 (Record { base = None; fields = [ { label = "why"; value = variable "w" }; { label = "line"; value = read_of 52 "t" "line" }; { label = "column"; value = read_of 52 "t" "column" } ] }) in
+  check "a grouped record's fields are built as its group"
+    (Translate.expression grouped_environment fault = Some "({ why = w; position = (t : L.token).position } : L.fault)");
   (* Last round's untested rules. *)
   check "`{}` as a type is unit" (type_of (node (Type_record [])) = Some "unit");
   check "a record type with fields is a record" (type_of (node (Type_record [ { field_name = "a"; field_type = u8 } ])) = Some "{ a : int }");
