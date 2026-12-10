@@ -570,3 +570,27 @@ against the code at 05153a0 first.
 | AR5 quadratic fold in switch_statement | will do: List.concat_map |
 | AR6 function_definition.names, two-tag unions, `if … then true` | will do: `locals`; label alias; `||`; the two-tag unions (test, case_test, scoping) become options if time allows |
 | gates-harden review 8, 9, 15, 17 | not attempted (low value; only if they fall out) |
+
+## Handoff: the cleanup branch (2026-12-11)
+
+**Done** (one commit each, gates green and trees byte-identical after
+every one): invariants raise invalid_arg (CQ15); switch's statements in
+linear time (AR5); Scope_layout's parser helpers moved to Parser (CQ9); a
+function's name is an option, class bodies keep each method's name
+(CQ17); class_code's counters are bools (CQ7); Class_desugaring is the
+one home of the desugared names (CQ3); a bracket-match table built once
+(CQ13); Front_end composes parse and Resolve (CQ16); print_node gives the
+node's number (CQ4); the lexer as plain OCaml, tokens as a list (CQ1,
+part of CQ12); renames (CQ8, CQ14, AR6's `locals`); the unary prefix as an
+option and a `label` alias; scripts/name_lint.shale, run in gate 2.
+
+**Not done:** CQ2/CQ10 (Class_desugaring's token-reading half to Parser),
+CQ5 (.mli files), CQ6 (token.opens into the template payload), CQ11
+(Result folds that walk on; the layout triple), the rest of CQ12 (linear
+class lookups), AR2 (a resolved-tree type), AR3's stale docs, AR6's
+two-tag unions (test, case_test, scoping as options).
+
+**Held counts:** the number report moved 42 -> 13 sites (past 63 bits
+32 -> 7, other raise 6 -> 2): the lexer's U64.plus and Rlist calls became
+native ints and lists. Inputs 1363, tokens 154564, warnings-off lists
+unchanged. The name lint: 821 bindings, 6 names held for the owner.

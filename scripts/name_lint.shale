@@ -79,7 +79,7 @@ function main()
     for f in all do print(f) end
     fail(WHO .. ": " .. #all .. " names break the naming rules (rename each, or allow it in ALLOWED with its reason)")
   end
-  print("ok   name lint: " .. defs .. " bindings in " .. files .. " files of " .. join(FOLDERS, " and ") .. "/; " .. #keys(allow) .. " held for the owner (" .. join(sort(keys(allow)), ", ") .. ")")
+  print("ok   name lint: " .. defs .. " bindings in " .. files .. " files of " .. join(FOLDERS, "/ and ") .. "/; " .. #keys(allow) .. " held for the owner (" .. join(sort(keys(allow)), ", ") .. ")")
   return nil
 end
 
