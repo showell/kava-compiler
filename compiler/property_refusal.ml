@@ -1,7 +1,15 @@
-(* The refusals an object literal's property and a class's method share,
-   and their texts: one home, so Parser_basics (object literals) and
-   Class_desugaring (classes) both read it and neither imports the other
-   for it. *)
+(* Refusals that several parse sites share, and their texts, in one home
+   that Parser_basics and Class_desugaring both read without importing
+   each other:
+   - Accessors: an object literal's property and a class's method;
+   - Generators: those two, and a `function*`;
+   - Computed_names: a computed key in an object literal or pattern (a
+     class's computed method name has its own text, Class_desugaring's);
+   - Private_names: `#` starting an expression or after `.` (a class's
+     `#` member has its own text);
+   - Colon_expected: an object literal's or pattern's property.
+   The module's name says less than this (not every site is a property);
+   it is held for the owner. *)
 
 type t = Accessors | Generators | Computed_names | Private_names | Colon_expected
 
