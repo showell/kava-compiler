@@ -21,6 +21,14 @@ const WHO = "gates.shale"
 const SOURCE = "repos:roc-js-interpreter"
 const MANIFEST = "oracles/MANIFEST"
 const COVERAGE = arg("coverage", false)
+-- Gate 3's cut fuzz cuts each input at every CUT_EVERY-th token: about 3 s
+-- (970 cuts). Every 37th takes about 6 s; every token (154,201 cuts), the
+-- sweep run once when the fuzz was written, 183 s, and none raised.
+const CUT_EVERY = 101
+-- Gate 3's bound on the resolved-tree compare: about 10 times its time when
+-- the bound was set (0.55 s, dune exec included), so a change that makes
+-- the parse or the printer quadratic again fails here, not in a timing.
+const COMPARE_BOUND_MS = 6000
 -- Gate 4's scratch folder, one a checkout (named for its path, as
 -- scripts/transpile.shale names its own), so two lanes running their gates
 -- at once never write over each other's fresh run.
@@ -121,7 +129,10 @@ function compare_oracle(what, driver)
   if m.groups[1] ~= m.groups[2] then
     fail(WHO .. ": 3 oracle compare, " .. what .. ": only " .. m.groups[1] .. " of " .. m.groups[2] .. " match")
   end
-  print("ok   3 oracle compare, " .. what .. ": " .. m.groups[1] .. " of " .. expected .. " match (" .. r.ms .. " ms)")
+  if r.ms > COMPARE_BOUND_MS then
+    fail(WHO .. ": 3 oracle compare, " .. what .. ": took " .. r.ms .. " ms, past the bound of " .. COMPARE_BOUND_MS .. " ms (gates.shale's COMPARE_BOUND_MS)")
+  end
+  print("ok   3 oracle compare, " .. what .. ": " .. m.groups[1] .. " of " .. expected .. " match (" .. r.ms .. " ms, bound " .. COMPARE_BOUND_MS .. ")")
   return nil
 end
 
@@ -139,6 +150,13 @@ function compare_oracles()
     fail(WHO .. ": 3 token invariants failed")
   end
   print("ok   3 " .. m.text .. " (" .. r.ms .. " ms)")
+  local f = run({"dune", "exec", "--root", ".", "--no-build", "driver/fuzz_cuts.exe", "--", tostring(CUT_EVERY), "oracles/inputs"}, {timeout_ms = 120000, tail = 10})
+  local fm = re_find(f.out, "cut fuzz: [^\n]*")
+  if f.code ~= 0 or fm == nil then
+    print(f.out)
+    fail(WHO .. ": 3 cut fuzz failed")
+  end
+  print("ok   3 " .. fm.text .. " (" .. f.ms .. " ms)")
   return nil
 end
 

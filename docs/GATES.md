@@ -81,6 +81,19 @@ included, whose tokens no tree shows. Planted by hand when it was written:
 a template piece's column one past its `}`, and New_line on every `)`;
 each failed it, naming the token and the rule.
 
+Then **the cut fuzz** (`driver/fuzz_cuts.exe`): each input is cut short
+at the start of every 101st token (gates.shale's `CUT_EVERY`, about 970
+cuts, under 2 s), and each cut text must give a tree or a fault, printed,
+never an exception. A cut leaves a construct open where the parser can
+be, so it reaches fault paths and invariant crashes whole programs don't.
+When it was written, a cut at every token (154,201 cuts, 183 s) raised
+nothing. Planted by hand: `Not_found` in place of statements_until's
+refusal failed it on the first open block.
+
+And **a time bound**: the resolved-tree compare must finish within 6 s
+(`COMPARE_BOUND_MS`, about 10 times its 0.55 s when set), so a change that
+makes the parse or the printer quadratic again fails the gate.
+
 **The policy: a layer's oracle retires once the next layer matches its
 own; the final layer's oracle stays as the end-to-end proof.** An
 intermediate oracle is scaffolding: it lets a layer be held while the
