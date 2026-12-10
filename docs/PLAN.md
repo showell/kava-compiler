@@ -81,8 +81,9 @@ any language can read, and it is the repository's first real OCaml work.
   Roc was awkward. Awkward Roc is answered here, by a fragment or a rule
   with a marker; the Roc is never rewritten for the port, since every Roc
   change costs roc-js-interpreter's slow gates.
-- **The generated `.ml` files are committed** in `generated/`, so every
-  translation can be reviewed as a diff.
+- **While a layer is being transpiled, its generated `.ml` files are
+  committed** in `generated/`, so every translation can be reviewed as a
+  diff. (None is now: every layer so far is cut over.)
 - **The generated OCaml is never edited by hand** until its layer's cutover
   (below), when it moves to `compiler/`.
   A wrong translation is fixed in the transpiler, in the support library,
