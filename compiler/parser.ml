@@ -37,15 +37,6 @@ type parameters = { names : string Rlist.t; binding : Ast.parameter_binding }
 (* An operator a binary level reads: its spelling and its tree. *)
 type operator_spelling = { punct : string; operator : Ast.binary_operator }
 
-(* A `for` loop's head: `let` or `const`, or neither. *)
-type loop_binding = Bound of Ast.binding | Unbound
-
-(* A `break` or `continue`'s label, as written. *)
-type label_name = Named of string | Unlabelled
-
-(* Whether a `break` or `continue` may jump where it stands. *)
-type jump_verdict = Allowed | Refused of string
-
 (* What a unary expression starts with: an operator, `++` or `--`, or neither. *)
 type unary_prefix = No_operator | Operator of Ast.unary_operator | Prefixed of Ast.step
 
@@ -88,7 +79,7 @@ let binary_level parser (operators : operator_spelling list) operand : Ast.expre
    (negated or in parentheses or not) that is whole but spelled with a
    decimal point or an exponent is refused, so a whole power is always
    spelled as an integer. *)
-let operand_spelled ~start ~operand =
+let check_power_operand ~start ~operand =
   let is_literal = match (operand : Ast.expression) with Number _ | Unary (Negate, Number _, _) -> true | _ -> false in
   let rec past_signs state = if is_punct state "(" || is_punct state "-" then past_signs (next_state state) else state in
   let state = past_signs start in
@@ -131,26 +122,22 @@ let jump parser jumping : Ast.statement * state =
   let found = current_token onward in
   let label, after =
     match found.kind with
-    | Name text when found.before = Same_line && not (is_reserved text) -> (Named text, next_state onward)
-    | _ -> (Unlabelled, onward)
+    | Name text when found.before = Same_line && not (is_reserved text) -> (Some text, next_state onward)
+    | _ -> (None, onward)
   in
   let encloses enclosure = Rlist.contains ~eq:( = ) parser.enclosing enclosure in
-  let verdict =
-    match (jumping, label) with
-    | Breaking, Unlabelled when (not (encloses Looping)) && not (encloses Switching) -> Refused "SyntaxError: Illegal break statement"
-    | Continuing, Unlabelled when not (encloses Looping) -> Refused "SyntaxError: Illegal continue statement: no surrounding iteration statement"
-    | Continuing, Named name when encloses (Block_label name) ->
-      Refused ("SyntaxError: Illegal continue statement: '" ^ name ^ "' does not denote an iteration statement")
-    | _, Named name when (not (encloses (Loop_label name))) && not (encloses (Block_label name)) -> Refused ("SyntaxError: Undefined label '" ^ name ^ "'")
-    | _ -> Allowed
-  in
-  match verdict with
-  | Refused why -> refuse_here parser why
-  | Allowed ->
-    let ended = or_fault (end_of_statement after) in
-    let numbered = match label with Unlabelled -> Ast.Unlabelled | Named name -> Ast.Named (label_number parser.enclosing name) in
-    let jumped = match jumping with Breaking -> Ast.Break numbered | Continuing -> Ast.Continue numbered in
-    (jumped, ended)
+  (match (jumping, label) with
+   | Breaking, None when (not (encloses Looping)) && not (encloses Switching) -> refuse_here parser "SyntaxError: Illegal break statement"
+   | Continuing, None when not (encloses Looping) -> refuse_here parser "SyntaxError: Illegal continue statement: no surrounding iteration statement"
+   | Continuing, Some name when encloses (Block_label name) ->
+     refuse_here parser ("SyntaxError: Illegal continue statement: '" ^ name ^ "' does not denote an iteration statement")
+   | _, Some name when (not (encloses (Loop_label name))) && not (encloses (Block_label name)) ->
+     refuse_here parser ("SyntaxError: Undefined label '" ^ name ^ "'")
+   | _ -> ());
+  let ended = or_fault (end_of_statement after) in
+  let numbered = match label with None -> Ast.Unlabelled | Some name -> Ast.Named (label_number parser.enclosing name) in
+  let jumped = match jumping with Breaking -> Ast.Break numbered | Continuing -> Ast.Continue numbered in
+  (jumped, ended)
 
 (* One statement, chosen by its first token. A dispatcher, long because the
    statement forms are many; each form with more than a few steps has its
@@ -288,7 +275,7 @@ and class_body parser parent : Class_desugaring.class_body * state =
       | In_static ->
         if List.exists (fun (each : Ast.function_definition) -> each.function_name = key) statics then refuse (Two_statics key);
         more state ~constructor ~methods ~statics:(written :: statics) ~supers
-      | No_receiver -> Crash.crash "Parser.class_body: a member has its class's receiver"
+      | No_receiver -> Crash.crash "Parser.class_body: a member's parse lost the receiver it was given"
     end
   in
   more parser ~constructor:Class_desugaring.Default ~methods:[] ~statics:[] ~supers:Rlist.empty
@@ -459,8 +446,8 @@ and exponent parser : Ast.expression * state =
     let site = current_position after_base in
     let raised = next_state after_base in
     let power, after = exponent raised in
-    operand_spelled ~start:parser ~operand:base;
-    operand_spelled ~start:raised ~operand:power;
+    check_power_operand ~start:parser ~operand:base;
+    check_power_operand ~start:raised ~operand:power;
     (Ast.Binary (Power, base, power, site), after)
   end
   else (base, after_base)
@@ -868,19 +855,20 @@ and labelled_statement parser name : Ast.statement * state =
 and loop_statement parser : Ast.statement * state =
   let functions_before = parser.functions in
   let onward = or_fault (expect_punct (next_state parser) "(") in
-  let binding = if is_word onward "let" then Bound Ast.Let else if is_word onward "const" then Bound Ast.Const else Unbound in
+  (* The head's `let` or `const`, if it has one. *)
+  let binding = if is_word onward "let" then Some Ast.Let else if is_word onward "const" then Some Ast.Const else None in
   let past_binding = after_binding (next_state onward) in
   match binding with
-  | Bound binding when is_word past_binding "of" -> iteration_rest (next_state onward) binding
-  | Bound _ when is_word past_binding "in" -> refuse_here onward "unsupported: `for ... in` (use `for ... of` over Object.keys)"
+  | Some binding when is_word past_binding "of" -> iteration_rest (next_state onward) binding
+  | Some _ when is_word past_binding "in" -> refuse_here onward "unsupported: `for ... in` (use `for ... of` over Object.keys)"
   | _ ->
     let init, after_init =
       match binding with
-      | Bound binding ->
+      | Some binding ->
         let declared, after = declarators (next_state onward) binding in
         (Ast.Declare (binding, declared), after)
-      | Unbound when is_punct onward ";" -> (Ast.Empty, onward)
-      | Unbound ->
+      | None when is_punct onward ";" -> (Ast.Empty, onward)
+      | None ->
         let value, after = expression onward in
         (Ast.Expression value, after)
     in
@@ -1003,13 +991,8 @@ and catch_clause parser : Ast.handler * state =
 
 (* The program: statements to the end, scoped as a block's. *)
 let program parser : Ast.program =
-  let rec more parser listed =
-    if is_end parser then (Rlist.of_list (List.rev listed), parser)
-    else
-      let each, after = statement parser in
-      more after (each :: listed)
-  in
-  let statements, ended = more parser [] in
+  (* The end closes the program, so its refusal is never made. *)
+  let statements, ended = statements_until parser ~closes:is_end ~unended:"a program that never ends" in
   let names = or_fault (Scope_layout.scope_names Rlist.empty statements) in
   { block_statements = statements; block_scoping = Scoped names; block_capture = capture_since ended 0 }
 
