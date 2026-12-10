@@ -397,6 +397,32 @@ is.
   own. An optimization's core is one algorithm in one module, never rules
   spread across sites.
 
+## Passes from the hand cleanup
+
+The hand cleanup of every layer is the transpiler's feedback: what it did
+again and again, a pass may do for the next layer, so its output comes out
+nearer hand quality. Each pass is one algorithmic piece, one module and one
+entry, decided once per run, with translate.ml only consulting the
+decision (as `String_builders.decide`).
+
+**Proving a pass on real code.** Nothing is generated now, so two scripts
+regenerate the parser layer and Resolve into scratch:
+
+- `scripts/transpiled_trees.shale` transpiles them (Ast included: the
+  generated Ast, not the hand one), builds them as a scratch dune library
+  beside the hand lexer, and holds them to the 1264 resolved-tree oracles.
+  A pass must leave that at 1264 of 1264.
+- `scripts/similarity.shale` compares that output with compiler/'s hand
+  versions: an idiom fingerprint per module (Early_return, `let*`,
+  evaluated_N lets, refs, U64, Rlist, derived equalities, markers, ...),
+  generated against hand, and a line diff after port/names.txt's renames.
+  A pass moves its own row toward the hand column.
+
+**The passes built:**
+- `transpiler/totality.ml`, `Totality.decide`: which functions can never
+  raise, so `may_fail` no longer counts a call to one, and fewer operands
+  are bound to `evaluated_N` lets to keep Roc's order of evaluation.
+
 ## Handoff: the parser layer, step 6 onward (2026-12-10)
 
 **Done.** The parser layer is cut over (milestone 5 above). By hand so far:

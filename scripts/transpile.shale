@@ -5,6 +5,7 @@
 --   shale scripts/transpile.shale                      the modules in generated/
 --   shale scripts/transpile.shale modules=Parser        named modules, each in turn
 --   shale scripts/transpile.shale modules=Lexer out=build:scratch/kava-transpile/x
+--   ... port=build:scratch/x/port                    another copy of port/ (its entry points)
 --
 -- With no `modules`, it runs on the modules generated/ holds (each file's
 -- first line names its Roc module); with none there, it says so. A module
@@ -28,6 +29,9 @@ const ROC_TYPES_DIR = "tools:roc-types-"
 const OUT = "build:scratch/kava-transpile/" .. re_replace(real("."), "[^A-Za-z0-9]+", "-")
 const CENSUS_HEADER = "# The shape census of this run's layers (transpiler/census.ml), ranked;\n# written by scripts/transpile.shale. For the improvement lane.\n"
 const MODULES = arg("modules", "")
+-- The port/ tables the run reads: the repository's, or a scratch copy with
+-- other entry points (scripts/transpiled_trees.shale passes its own).
+const PORT = arg("port", "port")
 -- Where the generated .ml files go: generated/, or another folder (gates.shale
 -- writes them to its own scratch folder's fresh/ to compare).
 -- Spelled plainly (no `./`, no trailing `/`), as Shale's paths must be; the
@@ -109,7 +113,7 @@ function main()
   -- One run of the transpiler over the whole layer: it writes each target
   -- module with no refusal, and equality.ml when the cut-over modules need one.
   local r = run({"dune", "exec", "--root", ".", "--no-build", "transpiler/main.exe", "--", real(OUT .. "/run.flat"),
-    real(OUT .. "/app.types"), real("port"), pin, real(OUT_ML), join(cut_over, ","), join(modules, ",")}, {timeout_ms = 120000, tail = 100000})
+    real(OUT .. "/app.types"), real(PORT), pin, real(OUT_ML), join(cut_over, ","), join(modules, ",")}, {timeout_ms = 120000, tail = 100000})
   print(r.out)
   if r.code ~= 0 then fail(WHO .. ": the transpiler wrote nothing for some module (above)") end
   -- The shape census, one ranked list per run, beside the .ml files it

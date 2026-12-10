@@ -1,0 +1,73 @@
+-- budget: arena_bytes=1073741824 steps=400000000
+-- scripts/transpiled_trees.shale: how many resolved-tree oracles the
+-- transpiler's own parser layer and Resolve match, today. From the
+-- repository's root:
+--
+--   shale scripts/transpiled_trees.shale
+--
+-- The proof for a transpiler pass on real code (docs/PLAN.md, "Passes from
+-- the hand cleanup"). Every layer is cut over, so nothing in the repository
+-- is generated; this regenerates the parser layer and Resolve into scratch
+-- and holds them to the oracles, the way gate 3 holds compiler/:
+--
+-- 1. a copy of port/ with this run's entry points (port/entry_points.txt
+--    itself is never edited), and scripts/transpile.shale on the modules
+--    below, written to <scratch>/generated;
+-- 2. a scratch dune project, <scratch>/build: lib/ as the library roc; the
+--    generated modules, Ast among them, as the library port, beside the hand
+--    lexer (compiler/lexer.ml, the layer below, which they call) and the
+--    retired token printer from git history (TOKEN_LINES: the generated
+--    printer calls its escaped_text, and the transpiler refuses
+--    TokenLines.fault_line against the hand lexer's fault); the drivers'
+--    oracle_compare.ml and compare_resolved_trees.ml, as they are;
+-- 3. the compare against oracles/inputs' resolved trees.
+--
+-- It stops if a step fails, and prints each step's time. The generated
+-- files stay in <scratch>/generated for scripts/similarity.shale.
+
+const WHO = "scripts/transpiled_trees.shale"
+const SCRATCH = "build:scratch/transpiled-trees/" .. re_replace(real("."), "[^A-Za-z0-9]+", "-")
+const MODULES = "Ast,NumberText,ParserBasics,Parser,ClassDesugaring,ScopeLayout,AstLines,Resolve"
+const ENTRIES = "Resolve.program\nAstLines.resolved_lines_of\n"
+const TOKEN_LINES = "b236a76^:compiler/token_lines.ml"
+const FLAGS = "(flags (:standard -w +a-4-9-30-40-41-42-44-45-70 -warn-error +a))"
+
+function step(what, r)
+  print(what .. ": " .. r.ms .. " ms")
+  if r.code ~= 0 then print(r.out) fail(WHO .. ": " .. what .. " failed") end
+  return r
+end
+
+function main()
+  if exists(SCRATCH) then remove_tree(SCRATCH) end
+  local port = SCRATCH .. "/port"
+  local generated = SCRATCH .. "/generated"
+  local build = SCRATCH .. "/build"
+  mkdir(port)
+  for p in glob("port/*") do copy(p, port .. "/" .. basename(p)) end
+  append(port .. "/entry_points.txt", ENTRIES)
+  step("transpile", run({"shale", "scripts/transpile.shale", "modules=" .. MODULES, "out=" .. generated, "port=" .. port},
+    {timeout_ms = 300000, tail = 60}))
+  mkdir(build .. "/roc")
+  mkdir(build .. "/port")
+  mkdir(build .. "/driver")
+  replace(build .. "/dune-project", "(lang dune 3.14)\n")
+  for p in glob("lib/*") do copy(p, build .. "/roc/" .. basename(p)) end
+  for p in glob(generated .. "/*.ml") do copy(p, build .. "/port/" .. basename(p)) end
+  copy("compiler/lexer.ml", build .. "/port/lexer.ml")
+  local token_lines = run({"git", "show", TOKEN_LINES}, {timeout_ms = 10000, whole = 200000})
+  if token_lines.code ~= 0 then fail(WHO .. ": git show " .. TOKEN_LINES .. ": " .. token_lines.out) end
+  replace(build .. "/port/token_lines.ml", token_lines.out)
+  replace(build .. "/port/dune", "; Scratch: the transpiler's output (" .. WHO .. ").\n(library\n (name port)\n (wrapped false)\n (libraries roc)\n " .. FLAGS .. ")\n")
+  copy("driver/oracle_compare.ml", build .. "/driver/oracle_compare.ml")
+  copy("driver/compare_resolved_trees.ml", build .. "/driver/compare_resolved_trees.ml")
+  replace(build .. "/driver/dune", "(executable\n (name compare_resolved_trees)\n (libraries port roc)\n " .. FLAGS .. ")\n")
+  step("build", run({"dune", "build", "--root", real(build), "./driver/compare_resolved_trees.exe"}, {timeout_ms = 300000, tail = 40, nice = 19}))
+  local compared = step("compare", run({"dune", "exec", "--root", real(build), "--no-build", "./driver/compare_resolved_trees.exe", "--",
+    real("oracles/inputs")}, {timeout_ms = 300000, tail = 10}))
+  for l in lines(compared.out) do if starts_with(l, "resolved trees:") then print("transpiled " .. l) end end
+  print("generated: " .. generated)
+  return nil
+end
+
+main()
