@@ -12,7 +12,7 @@
    not export it, and no other module raises or catches it. The modules the
    parser calls (ParserBasics, ScopeLayout) return their faults as results,
    which [or_fault] raises; ClassDesugaring reads no parser state and
-   gives a class refusal as a value, which [refuse_class] raises here.
+   gives a class refusal as a value, which [class_refusal_here] raises here.
 
    A class's tokens are read here too (its parent, its methods' names,
    `this` and `super`); ClassDesugaring builds the desugared trees. *)
@@ -128,7 +128,7 @@ let desugared_functions = 2
 
 (* A class refusal (its text is Class_desugaring's) as a fault at the
    current token. *)
-let refuse_class parser refusal = refuse_here parser (Class_desugaring.class_refusal refusal)
+let class_refusal_here parser refusal = refuse_here parser (Class_desugaring.class_refusal refusal)
 
 (* A class's parent: `extends` a class declared above, or none. *)
 let class_parent parser : Class_desugaring.parent * state =
@@ -138,14 +138,14 @@ let class_parent parser : Class_desugaring.parent * state =
     | Name text -> (
       match parsed_class_named parser text with
       | Some parent -> (Extends parent, next_state onward)
-      | None -> refuse_class onward Extends_other)
-    | _ -> refuse_class onward Extends_other
+      | None -> class_refusal_here onward Extends_other)
+    | _ -> class_refusal_here onward Extends_other
   else (Base, parser)
 
 (* A method's name, or the refusal of what stands where one should. *)
 let method_key parser : string =
   let after = next_token parser in
-  let refuse refusal = refuse_class parser refusal in
+  let refuse refusal = class_refusal_here parser refusal in
   let ends_a_field = match after.kind with Punct ("=" | ";" | "}") -> true | _ -> false in
   match (current_token parser).kind with
   | Name text when after.kind = Punct "(" -> text
@@ -167,8 +167,8 @@ let this_expression parser : Ast.expression * state =
   match parser.receiver with
   | Constructing code -> (this, { after with receiver = Constructing { code with this_used = true } })
   | In_method _ -> (this, after)
-  | In_static -> refuse_class parser This_in_static
-  | Outside_class_members -> refuse_class parser This_outside
+  | In_static -> class_refusal_here parser This_in_static
+  | Outside_class_members -> class_refusal_here parser This_outside
 
 (* `super.method` in a method, [code] the method's and [parent] its class's
    parent: refused unless the parent has the method. *)
@@ -178,7 +178,7 @@ let super_method parser ~(code : Class_desugaring.class_code) ~(parent : Class_d
   if List.mem method_name parent.methods then
     let named = { code with supers = code.supers @ [ method_name ] } in
     (Class_desugaring.super_member ~parent_name:parent.name ~method_name ~position:site, { after with receiver = In_method named })
-  else refuse_class parser (Super_method_unknown method_name)
+  else class_refusal_here parser (Super_method_unknown method_name)
 
 (* A member read: a class's static method by its desugared name, any other
    as a member. *)
@@ -330,13 +330,13 @@ and class_body parser parent : Class_desugaring.class_body * state =
         { constructor; methods = List.rev methods; statics = List.rev statics; supers }
       in
       (body, next_state state)
-    else if is_end state then refuse_class state Never_ends
+    else if is_end state then class_refusal_here state Never_ends
     else if is_punct state ";" then more (next_state state) ~constructor ~methods ~statics ~supers
     else begin
       let is_static : bool = is_word state "static" && (next_token state).kind <> Punct "(" in
       let key_at = if is_static then next_state state else state in
       let key = method_key key_at in
-      let refuse refusal = refuse_class key_at refusal in
+      let refuse refusal = class_refusal_here key_at refusal in
       let code : Class_desugaring.class_code = { parent; this_used = false; super_called = false; supers = [] } in
       let receiver = if is_static then In_static else if key = "constructor" then Constructing code else In_method code in
       let after_key = next_state key_at in
@@ -506,7 +506,7 @@ and relational parser : Ast.expression * state =
     match (current_token class_at).kind with
     | Name name when is_class_name class_at name ->
       (Ast.Instance_of (tree, Ast.Name (name, Unresolved, current_position class_at), name, site), next_state class_at)
-    | _ -> refuse_class after Instanceof_other
+    | _ -> class_refusal_here after Instanceof_other
   end
   else (tree, after)
 
@@ -790,7 +790,7 @@ and property parser : Ast.property * state =
    derived class's method; refused anywhere else. *)
 and super_expression parser : Ast.expression * state =
   let after = next_state parser in
-  let refuse refusal = refuse_class parser refusal in
+  let refuse refusal = class_refusal_here parser refusal in
   match parser.receiver with
   | Constructing { parent = Extends parent; super_called; this_used; _ } ->
     if is_punct after "." then refuse Super_method_in_constructor
@@ -809,7 +809,7 @@ and super_call parser (parent : Class_desugaring.parsed_class) : Ast.expression 
   let site = current_position parser in
   let given, after = arguments (next_state parser) in
   let made = match after.receiver with Constructing now -> now | _ -> invalid_arg "Parser.super_call: the arguments lost the constructor's receiver" in
-  if made.this_used then refuse_class parser This_before_super
+  if made.this_used then class_refusal_here parser This_before_super
   else
     let this = Ast.Name ("this", Unresolved, site) in
     let construct = Ast.Name (Class_desugaring.constructor_name parent.name, Unresolved, site) in
