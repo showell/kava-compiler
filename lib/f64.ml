@@ -139,9 +139,11 @@ let token_length s =
 
 (* Roc's F64.from_str (num.zig, parseFloatSlice): the whole text must be one
    float token, and a finite one that rounds to infinity is refused. *)
-let from_str s =
+type from_str_error = BadNumStr
+
+let from_str s : (float, from_str_error) result =
   let n = String.length s in
-  if n = 0 || token_length s <> n then Error `BadNumStr
+  if n = 0 || token_length s <> n then Error BadNumStr
   else
     let start = if s.[0] = '-' || s.[0] = '+' then 1 else 0 in
     let negative = s.[0] = '-' in
@@ -152,4 +154,4 @@ let from_str s =
       let plain = String.concat "" (String.split_on_char '_' s) in
       match float_of_string_opt plain with
       | None -> Crash.unsupported ("F64.from_str of " ^ s)
-      | Some value -> if Float.is_finite value then Ok value else Error `BadNumStr
+      | Some value -> if Float.is_finite value then Ok value else Error BadNumStr

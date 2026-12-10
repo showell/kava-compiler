@@ -38,9 +38,9 @@ let rlist_tests () =
       check (Printf.sprintf "items %d" n) (items t = ints n);
       check (Printf.sprintf "every get %d" n)
         (List.for_all (fun i -> Rlist.get t i = Ok i) (ints n));
-      check (Printf.sprintf "get at the end %d" n) (Rlist.get t n = Error `OutOfBounds))
+      check (Printf.sprintf "get at the end %d" n) (Rlist.get t n = Error Rlist.OutOfBounds))
     [ 0; 1; 31; 32; 33; 64; 1055; 1056; 1057; 1088; 32800; 32801; 33000 ];
-  check "get -1" (Rlist.get (Rlist.of_list [ 1 ]) (-1) = Error `OutOfBounds);
+  check "get -1" (Rlist.get (Rlist.of_list [ 1 ]) (-1) = Error Rlist.OutOfBounds);
   (* Value semantics: appending to a list leaves it as it was. *)
   let base = Rlist.of_list (ints 1056) in
   let longer = Rlist.append base 99 in
@@ -56,12 +56,12 @@ let rlist_tests () =
   check "equal, both empty" (Rlist.equal ~eq Rlist.empty (Rlist.of_list []));
   check "is_empty" (Rlist.is_empty Rlist.empty && not (Rlist.is_empty base));
   check "first" (Rlist.first base = Ok 0);
-  check "first, empty" (Rlist.first Rlist.empty = Error `ListWasEmpty);
+  check "first, empty" (Rlist.first Rlist.empty = Error (Rlist.ListWasEmpty : Rlist.first_error));
   check "last" (Rlist.last longer = Ok 99);
-  check "last, empty" (Rlist.last Rlist.empty = Error `ListWasEmpty);
+  check "last, empty" (Rlist.last Rlist.empty = Error (Rlist.ListWasEmpty : Rlist.last_error));
   let small = Rlist.of_list [ 1; 2; 3; 4; 5 ] in
   check "find_first" (Rlist.find_first small (fun x -> x mod 2 = 0) = Ok 2);
-  check "find_first, none" (Rlist.find_first small (fun x -> x > 5) = Error `NotFound);
+  check "find_first, none" (Rlist.find_first small (fun x -> x > 5) = Error Rlist.NotFound);
   check "any" (Rlist.any small (fun x -> x = 5));
   check "any, none" (not (Rlist.any small (fun x -> x = 6)));
   check "any, empty" (not (Rlist.any Rlist.empty (fun _ -> true)));
@@ -152,10 +152,10 @@ let number_tests () =
   List.iter
     (fun (text, expected) -> check ("I64.from_str " ^ text) (I64.from_str text = expected))
     [ ("21", Ok 21); ("-5", Ok (-5)); ("+5", Ok 5); ("-0", Ok 0); ("1_0", Ok 10); ("007", Ok 7);
-      (" 5", Error `BadNumStr); ("5 ", Error `BadNumStr); ("", Error `BadNumStr); ("-", Error `BadNumStr);
-      ("+-5", Error `BadNumStr); ("--5", Error `BadNumStr); ("1__0", Error `BadNumStr);
-      ("_1", Error `BadNumStr); ("1_", Error `BadNumStr);
-      ("9223372036854775808", Error `BadNumStr); ("-9223372036854775809", Error `BadNumStr);
+      (" 5", Error I64.BadNumStr); ("5 ", Error I64.BadNumStr); ("", Error I64.BadNumStr); ("-", Error I64.BadNumStr);
+      ("+-5", Error I64.BadNumStr); ("--5", Error I64.BadNumStr); ("1__0", Error I64.BadNumStr);
+      ("_1", Error I64.BadNumStr); ("1_", Error I64.BadNumStr);
+      ("9223372036854775808", Error I64.BadNumStr); ("-9223372036854775809", Error I64.BadNumStr);
       ("4611686018427387903", Ok max_int); ("-4611686018427387904", Ok min_int) ];
   crashes "I64.from_str past 63 bits" (fun () -> I64.from_str "9223372036854775807");
   crashes "I64.from_str past 63 bits, negative" (fun () -> I64.from_str "-9223372036854775808");
@@ -164,7 +164,7 @@ let number_tests () =
   crashes "I64.from_str 1_0e+2 (unsupported)" (fun () -> I64.from_str "1_0e+2");
   crashes "I64.from_str -0b101 (unsupported)" (fun () -> I64.from_str "-0b101");
   List.iter
-    (fun text -> check ("I64.from_str " ^ text ^ " is BadNumStr") (I64.from_str text = Error `BadNumStr))
+    (fun text -> check ("I64.from_str " ^ text ^ " is BadNumStr") (I64.from_str text = Error I64.BadNumStr))
     [ "hello"; "0x"; "0xg"; "1e"; "1e+"; "e5"; "1e5x"; "0b2"; "1E"; "0x1_" ];
   (* F64 *)
   check "F64 arithmetic" (F64.plus 0.5 0.25 = 0.75 && F64.times 16.0 3.0 = 48.0 && F64.negate 2.5 = -2.5);
@@ -200,7 +200,7 @@ let number_tests () =
       let ok =
         match (F64.from_str text, expected) with
         | Ok x, Some y -> same_float x y
-        | Error `BadNumStr, None -> true
+        | Error F64.BadNumStr, None -> true
         | _ -> false
       in
       check (Printf.sprintf "F64.from_str %S" text) ok)
@@ -255,16 +255,16 @@ let str_tests () =
       check
         (Printf.sprintf "Str.from_utf8 [%s]" (String.concat "; " (List.map string_of_int bytes)))
         (got = expected))
-    [ ([ 0xC0; 0x80 ], Error (`BadUtf8 { Rstr.index = 0; problem = `OverlongEncoding }));
-      ([ 0xE0; 0x80; 0x80 ], Error (`BadUtf8 { Rstr.index = 0; problem = `OverlongEncoding }));
-      ([ 0xED; 0xA0; 0x80 ], Error (`BadUtf8 { Rstr.index = 0; problem = `EncodesSurrogateHalf }));
-      ([ 0xF4; 0x90; 0x80; 0x80 ], Error (`BadUtf8 { Rstr.index = 0; problem = `CodepointTooLarge }));
-      ([ 0xF8 ], Error (`BadUtf8 { Rstr.index = 0; problem = `InvalidStartByte }));
-      ([ 0xE2; 0x82 ], Error (`BadUtf8 { Rstr.index = 0; problem = `UnexpectedEndOfSequence }));
-      ([ 0xE2; 0x28; 0xA1 ], Error (`BadUtf8 { Rstr.index = 0; problem = `ExpectedContinuation }));
-      ([ 0x41; 0xF5; 0x80; 0x80; 0x80 ], Error (`BadUtf8 { Rstr.index = 1; problem = `CodepointTooLarge }));
-      ([ 0x80 ], Error (`BadUtf8 { Rstr.index = 0; problem = `InvalidStartByte }));
-      ([ 0xF0; 0x80; 0x80 ], Error (`BadUtf8 { Rstr.index = 0; problem = `UnexpectedEndOfSequence }));
+    [ ([ 0xC0; 0x80 ], Error (Rstr.BadUtf8 { Rstr.index = 0; problem = Rstr.OverlongEncoding }));
+      ([ 0xE0; 0x80; 0x80 ], Error (Rstr.BadUtf8 { Rstr.index = 0; problem = Rstr.OverlongEncoding }));
+      ([ 0xED; 0xA0; 0x80 ], Error (Rstr.BadUtf8 { Rstr.index = 0; problem = Rstr.EncodesSurrogateHalf }));
+      ([ 0xF4; 0x90; 0x80; 0x80 ], Error (Rstr.BadUtf8 { Rstr.index = 0; problem = Rstr.CodepointTooLarge }));
+      ([ 0xF8 ], Error (Rstr.BadUtf8 { Rstr.index = 0; problem = Rstr.InvalidStartByte }));
+      ([ 0xE2; 0x82 ], Error (Rstr.BadUtf8 { Rstr.index = 0; problem = Rstr.UnexpectedEndOfSequence }));
+      ([ 0xE2; 0x28; 0xA1 ], Error (Rstr.BadUtf8 { Rstr.index = 0; problem = Rstr.ExpectedContinuation }));
+      ([ 0x41; 0xF5; 0x80; 0x80; 0x80 ], Error (Rstr.BadUtf8 { Rstr.index = 1; problem = Rstr.CodepointTooLarge }));
+      ([ 0x80 ], Error (Rstr.BadUtf8 { Rstr.index = 0; problem = Rstr.InvalidStartByte }));
+      ([ 0xF0; 0x80; 0x80 ], Error (Rstr.BadUtf8 { Rstr.index = 0; problem = Rstr.UnexpectedEndOfSequence }));
       ([ 0x41; 0xE2; 0x82; 0xAC ], Ok "A\xe2\x82\xac");
       ([ 0xED; 0x9F; 0xBF ], Ok "\xed\x9f\xbf");
       ([ 0xF4; 0x8F; 0xBF; 0xBF ], Ok "\xf4\x8f\xbf\xbf");
@@ -275,8 +275,8 @@ let str_tests () =
   check "Str.split_first, empty delimiter" (Rstr.split_first "abc" "" = Ok { Rstr.before = ""; after = "abc" });
   check "Str.split_first, the whole text" (Rstr.split_first "abc" "abc" = Ok { Rstr.before = ""; after = "" });
   check "Str.split_first, at the end" (Rstr.split_first "1e" "e" = Ok { Rstr.before = "1"; after = "" });
-  check "Str.split_first, absent" (Rstr.split_first "123" "e" = Error `NotFound);
-  check "Str.split_first, longer delimiter" (Rstr.split_first "ab" "abc" = Error `NotFound);
+  check "Str.split_first, absent" (Rstr.split_first "123" "e" = Error Rstr.NotFound);
+  check "Str.split_first, longer delimiter" (Rstr.split_first "ab" "abc" = Error Rstr.NotFound);
   check "Str.starts_with" (Rstr.starts_with "#construct x" "#construct ");
   check "Str.starts_with, empty" (Rstr.starts_with "" "" && Rstr.starts_with "a" "");
   check "Str.starts_with, longer" (not (Rstr.starts_with "#construct" "#construct "));
@@ -286,8 +286,8 @@ let str_tests () =
 let collection_tests () =
   let d = Rdict.insert (Rdict.insert Rdict.empty "x" 0) "y" 1 in
   check "Dict.get" (Rdict.get d "x" = Ok 0 && Rdict.get d "y" = Ok 1);
-  check "Dict.get, absent" (Rdict.get d "z" = Error `KeyNotFound);
-  check "Dict.get, empty" (Rdict.get Rdict.empty "x" = Error `KeyNotFound);
+  check "Dict.get, absent" (Rdict.get d "z" = Error Rdict.KeyNotFound);
+  check "Dict.get, empty" (Rdict.get Rdict.empty "x" = Error Rdict.KeyNotFound);
   check "Dict.insert replaces" (Rdict.get (Rdict.insert d "x" 9) "x" = Ok 9);
   check "Dict.insert leaves the old dict" (Rdict.get d "x" = Ok 0);
   check "Dict.contains" (Rdict.contains d "y" && not (Rdict.contains d "z"));

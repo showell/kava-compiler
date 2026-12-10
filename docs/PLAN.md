@@ -95,7 +95,9 @@ Most of the code maps directly:
 | Roc | OCaml |
 |---|---|
 | nominal unions (Expression, Statement, Pattern, Target) | variants |
-| structural unions (BinaryOperator, Slot, builtins' error tags such as `OutOfBounds`) | polymorphic variants |
+| structural unions used through an alias (BinaryOperator, Slot) | ordinary variants |
+| builtins' error tags such as `OutOfBounds` | one ordinary variant per builtin (docs/builtins.md) |
+| error tags merged across `?` | a named ordinary variant for the merged set, each callee's error mapped into it |
 | generic aliases such as `Parsed(a)` | parameterized types |
 | `Box` | nothing: OCaml values are boxed already |
 | `match` with guards | `match` with `when` |

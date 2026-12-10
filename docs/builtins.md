@@ -13,10 +13,17 @@ the pinned Roc, 0.1.0_RC1 (commit `15177e91`), in
 `src/build/roc/Builtin.roc` unless another file is named. A declaration
 with no body there is implemented in Zig, under `src/builtins/`.
 
-**Error tags.** A builtin's error tag is a polymorphic variant in OCaml
-(`` `OutOfBounds ``, `` `ListWasEmpty ``, `` `NotFound ``,
-`` `BadNumStr ``, `` `KeyNotFound ``, `` `BadUtf8 ``), inside
-`Stdlib.result`.
+**Error tags.** Each builtin that can fail has its own error type in
+OCaml, an ordinary variant named for the builtin, whose constructor keeps
+Roc's spelling, inside `Stdlib.result`: `Rlist.get_error = OutOfBounds`,
+`Rlist.first_error` and `Rlist.last_error` (both `ListWasEmpty`),
+`Rlist.find_first_error = NotFound`, `Rstr.split_first_error = NotFound`,
+`Rstr.from_utf8_error = BadUtf8 of bad_utf8` (its `problem` an ordinary
+variant, `Rstr.utf8_problem`), `Rdict.get_error = KeyNotFound`, and
+`I64.from_str_error` and `F64.from_str_error` (both `BadNumStr`). The
+library has no polymorphic variants. Where Roc merges error tags across
+`?`, the transpiled code declares a named variant for the merged set and
+maps each builtin's error into it.
 
 **Crashes.** Where Roc crashes, the library raises `Roc.Crash.Crash`, with
 a reason. It raises the same exception where the port refuses something Roc

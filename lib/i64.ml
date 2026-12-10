@@ -39,7 +39,9 @@ let above digits limit =
    reads the plain decimal form exactly, refuses a whole exponent or radix
    token (Crash.unsupported) rather than answer differently from Roc, and
    gives Err(BadNumStr) for any other text, as Roc does. *)
-let from_str s =
+type from_str_error = BadNumStr
+
+let from_str s : (int, from_str_error) result =
   let n = String.length s in
   let start = if n > 0 && (s.[0] = '-' || s.[0] = '+') then 1 else 0 in
   let negative = start = 1 && s.[0] = '-' in
@@ -85,13 +87,13 @@ let from_str s =
       else if s.[i] = '_' && i > start && is_digit s.[i - 1] && i + 1 < n && is_digit s.[i + 1] then scan (i + 1)
       else false
     in
-    if not (scan start) then Error `BadNumStr
+    if not (scan start) then Error BadNumStr
     else
       let all = Buffer.contents digits in
       let rec first_nonzero i = if i < String.length all - 1 && all.[i] = '0' then first_nonzero (i + 1) else i in
       let from = first_nonzero 0 in
       let magnitude = String.sub all from (String.length all - from) in
-      if above magnitude (if negative then "9223372036854775808" else "9223372036854775807") then Error `BadNumStr
+      if above magnitude (if negative then "9223372036854775808" else "9223372036854775807") then Error BadNumStr
       else if above magnitude (if negative then "4611686018427387904" else "4611686018427387903") then
         Crash.past_63_bits ("I64.from_str of " ^ s)
       else if negative && magnitude = "4611686018427387904" then Ok min_int

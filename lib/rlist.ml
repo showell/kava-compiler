@@ -105,15 +105,23 @@ let equal ~eq a b =
 
 (* The builtins, receiver first, as Roc's method calls give them. *)
 
-let get t i = if i < 0 || i >= t.count then Error `OutOfBounds else Ok (unsafe_get t i)
+(* Each failing builtin's error, one ordinary variant per builtin, spelled
+   as Roc spells its tag. [first] and [last] share Roc's tag ListWasEmpty,
+   so their results are annotated to say which type they give. *)
+type get_error = OutOfBounds
+type first_error = ListWasEmpty
+type last_error = ListWasEmpty
+type find_first_error = NotFound
 
-let first t = if t.count = 0 then Error `ListWasEmpty else Ok (unsafe_get t 0)
+let get t i : (_, get_error) result = if i < 0 || i >= t.count then Error OutOfBounds else Ok (unsafe_get t i)
 
-let last t = if t.count = 0 then Error `ListWasEmpty else Ok (unsafe_get t (t.count - 1))
+let first t : (_, first_error) result = if t.count = 0 then Error ListWasEmpty else Ok (unsafe_get t 0)
 
-let find_first t predicate =
+let last t : (_, last_error) result = if t.count = 0 then Error ListWasEmpty else Ok (unsafe_get t (t.count - 1))
+
+let find_first t predicate : (_, find_first_error) result =
   let rec from i =
-    if i >= t.count then Error `NotFound
+    if i >= t.count then Error NotFound
     else
       let item = unsafe_get t i in
       if predicate item then Ok item else from (i + 1)
