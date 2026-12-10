@@ -14,19 +14,31 @@ let keywords =
     "object"; "of"; "open"; "or"; "private"; "rec"; "sig"; "struct"; "then"; "to"; "true"; "try";
     "type"; "val"; "virtual"; "when"; "while"; "with"; "effect"; "land"; "lor"; "lxor"; "lsl"; "lsr"; "asr"; "mod" ]
 
+let is_keyword name = List.mem name keywords
+
+(* Whether OCaml can bind or declare [name] as written: a letter or `_`,
+   then letters, digits, `_` and `'`, and no keyword (`_` alone binds
+   nothing). The emitted text spells a names.txt target as it is. *)
+let is_ocaml_identifier name =
+  let first_ok = function 'a' .. 'z' | 'A' .. 'Z' | '_' -> true | _ -> false in
+  let rest_ok = function 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9' | '_' | '\'' -> true | _ -> false in
+  name <> "" && name <> "_" && first_ok name.[0]
+  && String.for_all rest_ok name
+  && not (is_keyword name)
+
 let read path =
   let renames = Hashtbl.create 16 in
-  List.iter
-    (fun line ->
+  List.iteri
+    (fun index line ->
       let line = String.trim line in
       if line <> "" && line.[0] <> '#' then
         match String.split_on_char ' ' line |> List.filter (fun w -> w <> "") with
-        | [ roc; ocaml ] -> Hashtbl.replace renames roc ocaml
-        | _ -> Tool_output.malformed "%s: not `RocName ocaml_name`: %S" path line)
+        | [ roc; ocaml ] when is_ocaml_identifier ocaml -> Hashtbl.replace renames roc ocaml
+        | [ _; ocaml ] ->
+          Tool_output.malformed "%s:%d: %S renames to %S, which OCaml can't bind (a keyword, or not an identifier)" path (index + 1) line ocaml
+        | _ -> Tool_output.malformed "%s:%d: not `RocName ocaml_name`: %S" path (index + 1) line)
     (Tool_output.read_lines path);
   { renames }
-
-let is_keyword name = List.mem name keywords
 
 (* Names generated code relies on: a Roc value or tag spelled so would
    shadow it, so it is refused unless names.txt renames it. *)

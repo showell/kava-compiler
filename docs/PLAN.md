@@ -176,9 +176,17 @@ before any text is emitted:
   Name_collision, at the hiding binding, naming both Roc bindings and the
   shared OCaml name. A binding spelled as a name generated code calls
   (`ref`, `not`, `raise`) by a rename is refused the same way.
-- **Why reads, not mere scope.** `var $lines = lines` (`let lines = lines
-  in`) is the accepted idiom: the parameter is hidden but never read again.
-  Refusing every pair in scope together would refuse it.
+- **Why reads, not mere scope** (the owner's call, 2026-12-11). A
+  collision matters only where a read resolves to a different binding in
+  OCaml than in Roc, so comparing the two resolutions read by read is the
+  precise rule: it refuses every miscompile of this class and nothing
+  else. Example: `var $lines = lines` is `let lines = lines in`. The
+  parameter `lines` and the var share a spelling, but the parameter is
+  never read again, so nothing differs; refusing every pair in scope
+  together would refuse this accepted idiom.
+- **Targets OCaml can bind.** A port/names.txt target is emitted as
+  written, so `Names.read` refuses one that is a keyword or no identifier
+  (`Names.is_ocaml_identifier`), naming the file's line.
 - **The layout it knows.** Where the translation moves code into a binder's
   scope, the walk does too: in a result position, a match whose branches
   return but one continues the block inside that one branch, so its

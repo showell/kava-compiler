@@ -916,6 +916,17 @@ let () =
   check "a table line naming an unqualified type is refused"
     (match Cut_over_shapes.read table_file with _ -> false | exception Tool_output.Malformed _ -> true);
   Sys.remove table_file;
+  (* A names.txt target OCaml can't bind is refused when the file is read. *)
+  let names_file text =
+    let file = Filename.temp_file "names" ".txt" in
+    Out_channel.with_open_bin file (fun c -> Out_channel.output_string c text);
+    let refused = match Names.read file with _ -> false | exception Tool_output.Malformed _ -> true in
+    Sys.remove file;
+    refused
+  in
+  check "a names.txt target that is a keyword is refused" (names_file "# a comment\nM.f:$a type\n");
+  check "one that is not an identifier is refused" (names_file "M.f:$a state-2\n");
+  check "a plain target, a primed one and a constructor are read" (not (names_file "M.f:$a type_\nM.g:$b state'\nList.find_first.NotFound No_match\n"));
   (* Last round's untested rules. *)
   check "`{}` as a type is unit" (type_of (node (Type_record [])) = Some "unit");
   check "a record type with fields is a record" (type_of (node (Type_record [ { field_name = "a"; field_type = u8 } ])) = Some "{ a : int }");
