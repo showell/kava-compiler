@@ -1137,8 +1137,8 @@ let rec expression environment (e : expression) : string option =
         match (start, len) with
         | Some _, Some _ when List.length fields = 2 ->
           (* The receiver, then the fields in the literal's own order (`len`
-             may come first), as any call's operands. That Roc evaluates
-             them so is open (docs/GATES.md, record field order). *)
+             may come first), as any call's operands. Roc evaluates them
+             so (docs/GATES.md, a probe under the pinned Roc). *)
           let operands = receiver :: List.map (fun f -> f.value) fields in
           let* texts = all (List.map read operands) in
           let lets, texts = in_source_order environment operands texts in

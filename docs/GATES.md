@@ -302,22 +302,20 @@ Where generated code may behave differently from the Roc, by choice:
   or recurses past the stack still counts. In `Pair(M.spin(x),
   M.fail(x))`, Roc hangs and the translation fails first. Counting every
   recursive function as raising would undo most of totality's gain.
-- **A record literal's fields are evaluated in source order, which Roc may
-  not do.** Not settled. The pinned compiler's monotype lowering builds a
-  closed record literal by walking the record type's fields
-  (src/postcheck/monotype/lower.zig, lowerRecordExpr: `for (0..target_field_count)`
-  over the monotype's fields), not the literal's, unless a child was
-  lowered earlier (its `pre_lowered` children, whose order that code does
-  not show). If the type's field order is not the source order, Roc may
-  evaluate the fields in another order, and the translation's
-  `evaluated_N` lets (source order) would pick a different first failure
-  when two field values both fail. Every record site in translate.ml
-  assumes source order, and so do two that answer the question already:
-  sublist's `{ start, len }`, bound in the literal's order (translate.ml,
-  the `sublist` case), and the hoist's walk of what Roc evaluates before
-  a `?` (totality.ml, `evaluated_before`). If Roc takes the type's order,
-  those change with the rest. Settling it needs a small Roc program with two
-  failing fields run under the pinned compiler; until then it stands here.
+Settled, and no divergence: **Roc evaluates a record literal's fields in
+source order**, as every record site in translate.ml assumes (sublist's
+`{ start, len }`, bound in the literal's order, and the hoist's walk of
+what Roc evaluates before a `?`, totality.ml's `evaluated_before`). The
+pinned compiler's monotype lowering walks the record type's fields
+(src/postcheck/monotype/lower.zig, lowerRecordExpr), which made it an open
+question, but the fields' values are lowered first. A probe settled it on
+2026-12-11, under the pinned Roc 0.1.0_RC1: an app whose literal
+`{ b: fail_with(n, "b"), a: fail_with(n, "a") }` names b first (the type's
+order is a, b) crashed with "field b first", in both `--opt=dev` and
+`--opt=speed`; `{ b: n - 1000, a: fail_with(n, "a") }` crashed with
+"Integer subtraction overflowed". The probe was an untracked app in
+roc-js-interpreter, built by its tools/roc_build.shale, then deleted; to
+run it again after a pin moves, do the same.
 
 ## The coverage report, not a gate
 

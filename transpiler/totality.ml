@@ -243,7 +243,7 @@ let rec holds id (e : expression) = e.id = id || List.exists (holds id) (parts e
    holds it. A part's order is its evaluation order on every path a
    directly evaluated `?` can take (an if's condition and a match's
    scrutinee come first, an `&&`'s left; a record's fields in the
-   literal's order: docs/GATES.md, record field order). *)
+   literal's order, as Roc's are: docs/GATES.md). *)
 let evaluated_before target roots =
   let rec left_of = function
     | [] -> []
