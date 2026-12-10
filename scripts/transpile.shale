@@ -77,39 +77,38 @@ function main()
   -- follow calls between them from the entry points.
   local paths = {}
   for m in modules do push(paths, real(SOURCE .. "/js/roc/" .. m .. ".roc")) end
-  -- The layers past their cutover (compiler/) join every run as context: their
-  -- types and records are read, never written.
+  -- The layers past their cutover (compiler/) join every run as context:
+  -- their types and records are read, never written. Each file's first line
+  -- names its Roc module.
+  local cut_over = {}
   for p in sort(glob("compiler/*.ml")) do
-    local c = re_find(read(p), "js/roc/([A-Za-z]+)\\.roc")
-    if c ~= nil then
-      local roc = real(SOURCE .. "/js/roc/" .. c.group .. ".roc")
-      local seen = false
-      for q in paths do if q == roc then seen = true end end
-      if not seen then push(paths, roc) end
+    local c = re_find(lines(read(p))[1], "^\\(\\* Cut over from the transpiler's output for js/roc/([A-Za-z]+)\\.roc")
+    if c == nil then fail(WHO .. ": " .. p .. "'s first line does not name the Roc module it was cut over from") end
+    local targeted = false
+    for m in modules do if m == c.group then targeted = true end end
+    -- A cut-over module named as a target (to see what the transpiler writes
+    -- for it, into another out) is a target, not context.
+    if not targeted then
+      push(cut_over, c.group)
+      push(paths, real(SOURCE .. "/js/roc/" .. c.group .. ".roc"))
     end
   end
   local flat = run({real(ROC_AST), "--flat"}, {stdin = join(paths, "\n") .. "\n", timeout_ms = 60000, whole = 200000000})
   if flat.code ~= 0 then print(sub(flat.out, 1, 4000)) fail(WHO .. ": roc-ast refused a module") end
   check_header("roc-ast", flat.out, "roc-ast flat 1", pin)
   replace(OUT .. "/run.flat", flat.out)
-  local stopped = {}
   for m in modules do
-    local roc = real(SOURCE .. "/js/roc/" .. m .. ".roc")
     local snake = lower(re_replace(m, "([a-z0-9])([A-Z])", "\\1_\\2"))
     if real(OUT_ML) == real("generated") and exists("compiler/" .. snake .. ".ml") then
       fail(WHO .. ": " .. m .. " is past its cutover (compiler/" .. snake .. ".ml); name another out to see what the transpiler writes for it")
     end
-    local r = run({"dune", "exec", "--root", ".", "--no-build", "transpiler/main.exe", "--", roc, real(OUT .. "/run.flat"),
-      real(OUT .. "/app.types"), real("port"), pin, real(OUT_ML) .. "/" .. snake .. ".ml"}, {timeout_ms = 120000, tail = 100000})
-    print(r.out)
-    if r.code ~= 0 then push(stopped, m) end
   end
-  -- The derived equalities every module of the run calls, in one file.
-  local eq = run({"dune", "exec", "--root", ".", "--no-build", "transpiler/main.exe", "--", "equality", real(OUT .. "/run.flat"),
-    real(OUT .. "/app.types"), real("port"), pin, real(OUT_ML) .. "/equality.ml"}, {timeout_ms = 120000, tail = 20})
-  for l in lines(eq.out) do if starts_with(l, "equality:") then print(l) end end
-  if eq.code ~= 0 then fail(WHO .. ": the equality run failed") end
-  if #stopped > 0 then fail(WHO .. ": the transpiler wrote nothing for " .. join(stopped, ", ")) end
+  -- One run of the transpiler over the whole layer: it writes each target
+  -- module with no refusal, and equality.ml when the cut-over modules need one.
+  local r = run({"dune", "exec", "--root", ".", "--no-build", "transpiler/main.exe", "--", real(OUT .. "/run.flat"),
+    real(OUT .. "/app.types"), real("port"), pin, real(OUT_ML), join(cut_over, ","), join(modules, ",")}, {timeout_ms = 120000, tail = 100000})
+  print(r.out)
+  if r.code ~= 0 then fail(WHO .. ": the transpiler wrote nothing for some module (above)") end
   return nil
 end
 

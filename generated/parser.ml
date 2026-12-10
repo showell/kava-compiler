@@ -998,9 +998,7 @@ let after = (Parser_basics.next_state (parser)) in
 | Lexer.Number (number, spelling) -> (Ok (({ parser = after; value = Ast.Number (number, spelling) } : _ Parser_basics.parsed)))
 | Lexer.Text (text) -> (Ok (({ parser = after; value = Ast.Text (text) } : _ Parser_basics.parsed)))
 | Lexer.Template_whole (text) -> (Ok (({ parser = after; value = Ast.Template ((Rlist.of_list [ text ]), Rlist.empty, Rlist.empty) } : _ Parser_basics.parsed)))
-| Lexer.Template_head (text) -> ((template_rest (after) (({ head = text; opens = 
-(* port-suspect 2 duplicate-shape: Lexer.TokenPlace repacked as Ast.Where, the same shape (Roc line 1790) *)
-(let repacked : Lexer.token_place = (current : Lexer.token).opens in ({ column = repacked.column; line = repacked.line } : Ast.source_position)) } : template_rest_argument))))
+| Lexer.Template_head (text) -> ((template_rest (after) (({ head = text; opens = (current : Lexer.token).opens } : template_rest_argument))))
 | Lexer.Name ("true") -> (Ok (({ parser = after; value = Ast.Boolean (true) } : _ Parser_basics.parsed)))
 | Lexer.Name ("false") -> (Ok (({ parser = after; value = Ast.Boolean (false) } : _ Parser_basics.parsed)))
 | Lexer.Name ("null") -> (Ok (({ parser = after; value = Ast.Null } : _ Parser_basics.parsed)))

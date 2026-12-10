@@ -399,14 +399,14 @@ let () =
             definition = node (Type_record [ { field_name = "test"; field_type = union } ]); type_parameters = [] } ] }
   in
   let plain_names = { Names.renames = Hashtbl.create 1 } in
-  let _, added = Anonymous_types.name_types plain_names case_module in
+  let _, added, _ = Anonymous_types.name_types plain_names case_module in
   check "a union in a record field is named record_field" (List.map (fun d -> d.type_name) added = [ "case_test" ]);
   let renamed = Hashtbl.create 1 in
   Hashtbl.replace renamed "M.Case.test" "switch_case_condition";
-  let _, added = Anonymous_types.name_types { Names.renames = renamed } case_module in
+  let _, added, _ = Anonymous_types.name_types { Names.renames = renamed } case_module in
   check "names.txt names it better" (List.map (fun d -> d.type_name) added = [ "switch_case_condition" ]);
   let aliased = { case_module with type_declarations = [ { (List.hd case_module.type_declarations) with definition = node (Type_record [ { field_name = "test"; field_type = u8 } ]) } ] } in
-  check "a field with a named type names nothing" (snd (Anonymous_types.name_types plain_names aliased) = []);
+  check "a field with a named type names nothing" ((fun (_, added, _) -> added) (Anonymous_types.name_types plain_names aliased) = []);
   (* Field and tag renames keyed by their type. *)
   let keyed = Hashtbl.create 2 in
   Hashtbl.replace keyed "M.ForLoop:body" "for_body";
@@ -422,7 +422,16 @@ let () =
   check "a tag keyed by its union is renamed" (declare_union "ObjectPart" = Some "object_part = Object_spread");
   check "the same tag of another union is not" (declare_union "Element" = Some "element = Spread");
   (* A union the checker printed as its shape: the one declared union with those tags. *)
-  let unions declared = { (environment ()) with declared_unions = declared } in
+  let unions declared =
+    let union_module (qualified, tags) =
+      let at = String.index qualified '.' in
+      { module_name = String.sub qualified 0 at; definitions = []; expects = 0;
+        type_declarations =
+          [ { type_declaration_span = None; named_for = None; type_name = String.sub qualified (at + 1) (String.length qualified - at - 1); type_parameters = [];
+              definition = node (Type_tag_union (List.map (fun t -> { tag_name = t; payload_types = [] }) tags)) } ] }
+    in
+    { (environment ()) with declared_unions = declared; equality_declared = Equality.declared_types (List.map union_module declared) }
+  in
   let shape = Some (Checked_type.Tag_union { tags = [ ("Hole", []); ("Single", []) ]; union_is_open = false }) in
   check "a union shape one declared union has is that union"
     (Translate.union_of (unions [ ("Ast.Element", [ "Hole"; "Single" ]) ]) shape = Some "Ast.Element");
@@ -523,7 +532,7 @@ let () =
         [ { type_declaration_span = None; named_for = None; type_name = "Level"; type_parameters = [];
             definition = node (Type_apply { constructor = "List"; arguments = [ node (Type_record [ { field_name = "punct"; field_type = u8 } ]) ] }) } ] }
   in
-  check "a list alias of anonymous records names its item" (List.map (fun d -> d.type_name) (snd (Anonymous_types.name_types plain_names level_module)) = [ "level_item" ]);
+  check "a list alias of anonymous records names its item" (List.map (fun d -> d.type_name) ((fun (_, added, _) -> added) (Anonymous_types.name_types plain_names level_module)) = [ "level_item" ]);
   (* `?` in the result position is `let*`; `if c { return x }` makes the rest the else. *)
   let try_fn body = function_definition ~result:(node (Type_apply { constructor = "Try"; arguments = [ u8; u8 ] })) "g" "x" body in
   let let_star = text_of_definition (try_fn (node (Block [ node (Let { pattern = node (Binding "y"); bound = node (Try_or_return (variable "x")) }); node (Expression_statement (ok_of (variable "y"))) ]))) in
@@ -558,8 +567,8 @@ let () =
     (Equality.resolve declared (Checked_type.Tag_union { tags = [ ("NewLine", []); ("SameLine", []) ]; union_is_open = false }) = Some "Lex.Break");
   check "an unknown shape resolves to nothing"
     (Equality.resolve declared (Checked_type.Tag_union { tags = [ ("Other", []) ]; union_is_open = false }) = None);
-  (match Equality.module_text plain_names declared [ "Lex.Break" ] with
-   | Ok (Some text) ->
+  (match Equality.functions_text ~cut_over:[ "Lex" ] ~from:Equality.Equality_module plain_names declared [ "Lex.Break" ] with
+   | Some text ->
      check "the derived equality matches each tag with itself"
        (contains_text text "break_is_eq (a : Lex.break) (b : Lex.break)" && contains_text text "| Lex.Same_line, Lex.Same_line -> true"
        && contains_text text "| _ -> false")
@@ -650,9 +659,9 @@ let () =
   in
   check "a nested lifted value's `?`" (nested_lift = []);
   (* A derived equality lives in its type's declaring module. *)
-  check "a cut-over module's derived equality is equality.ml's" (Equality.reference ~cut_over:[ "Lex" ] ~from:"M" "Lex.Break" = "Equality.break_is_eq");
-  check "a generated module's is that module's" (Equality.reference ~cut_over:[] ~from:"M" "Lex.Break" = "Lex.break_is_eq");
-  check "in its own module it needs no qualifier" (Equality.reference ~cut_over:[] ~from:"Lex" "Lex.Break" = "break_is_eq");
+  check "a cut-over module's derived equality is equality.ml's" (Equality.reference ~cut_over:[ "Lex" ] ~from:(Equality.Module "M") "Lex.Break" = "Equality.break_is_eq");
+  check "a generated module's is that module's" (Equality.reference ~cut_over:[] ~from:(Equality.Module "M") "Lex.Break" = "Lex.break_is_eq");
+  check "in its own module it needs no qualifier" (Equality.reference ~cut_over:[] ~from:(Equality.Module "Lex") "Lex.Break" = "break_is_eq");
   (* A union shape resolves only to a declared union whose payloads agree. *)
   let label_module =
     { module_name = "A"; definitions = []; expects = 0;
@@ -674,5 +683,59 @@ let () =
     (text_of ~types:[ (11, "[Err([Refused(Str)]), Ok(Str)]") ] ok_call = "Ok (s)");
   check "Ok x of a Result with two error tags stays Ok"
     (text_of ~types:[ (11, "[Err([A, B]), Ok(Str)]") ] ok_call = "Ok (s)");
+  (* The review's findings. *)
+  let union_decl ?(payload = []) name tags =
+    { type_declaration_span = None; named_for = None; type_name = name; type_parameters = [];
+      definition = node (Type_tag_union (List.map (fun t -> { tag_name = t; payload_types = payload }) tags)) }
+  in
+  let module_with name decls = { module_name = name; definitions = []; expects = 0; type_declarations = decls } in
+  let two_owners = Equality.declared_types [ module_with "A" [ union_decl "Mode" [ "On"; "Off" ] ]; module_with "B" [ union_decl "Mode" [ "On"; "Off" ] ] ] in
+  let tags_of_names ts = List.map (fun t -> { tag_name = t; payload_types = [] }) ts in
+  check "two declared unions of one shape: no owner, ambiguous"
+    (Equality.union_owner two_owners ~module_name:"C" (tags_of_names [ "On"; "Off" ]) = Equality.Ambiguous [ "A.Mode"; "B.Mode" ]);
+  check "one declared union of the shape owns it"
+    (Equality.union_owner (Equality.declared_types [ module_with "A" [ union_decl "Mode" [ "On"; "Off" ] ] ]) ~module_name:"C" (tags_of_names [ "Off"; "On" ]) = Equality.Owned_by "A.Mode");
+  let named_union = node (Type_tag_union (tags_of_names [ "On"; "Off" ])) in
+  let annotated = { module_name = "C"; type_declarations = []; expects = 0;
+                    definitions = [ { definition_span = None; definition_name = "f"; annotation = Some (node (Type_function { parameters = [ u8 ]; result = named_union })); definition_value = variable "x" } ] } in
+  let _, _, ambiguous = Anonymous_types.name_types ~declared:two_owners plain_names annotated in
+  check "an annotation's union two modules declare is refused as ambiguous" (List.length ambiguous = 1);
+  (* `let rec` from the calls, not from names: kind_is_eq is inside token_kind_is_eq. *)
+  let suffix_names = Equality.declared_types [ module_with "L" [ union_decl "Kind" [ "A"; "B" ]; union_decl "TokenKind" [ "C"; "D" ] ] ] in
+  (match Equality.functions_text ~cut_over:[] ~from:(Equality.Module "L") plain_names suffix_names [ "L.Kind"; "L.TokenKind" ] with
+   | Some text -> check "two equalities that call neither are `let`, not `let rec`" (String.length text > 4 && String.sub text 0 4 = "let " && not (contains_text text "let rec"))
+   | None -> check "the equalities are written" false);
+  let recursive_names =
+    Equality.declared_types [ module_with "L" [ union_decl ~payload:[ node (Type_name "Tree") ] "Tree" [ "Leaf"; "Node" ] ] ]
+  in
+  (match Equality.functions_text ~cut_over:[] ~from:(Equality.Module "L") plain_names recursive_names [ "L.Tree" ] with
+   | Some text -> check "an equality that calls itself is `let rec`" (contains_text text "let rec tree_is_eq")
+   | None -> check "the recursive equality is written" false);
+  (* Narrowing: the one union that has the tags. *)
+  let narrowing_declared = Equality.declared_types [ module_with "A" [ union_decl "Slot" [ "Global"; "Unresolved" ]; union_decl "Other" [ "X" ] ] ] in
+  check "a narrowed union is the one declared union with its tags" (Equality.narrowing_of narrowing_declared [ ("Unresolved", []) ] = Some "A.Slot");
+  check "a narrowing two unions allow is none"
+    (Equality.narrowing_of (Equality.declared_types [ module_with "A" [ union_decl "S" [ "U"; "V" ]; union_decl "T" [ "U"; "W" ] ] ]) [ ("U", []) ] = None);
+  (* The type equation for a cut-over module's same-shaped record; no repack then. *)
+  let where_record = { type_declaration_span = None; named_for = None; type_name = "Where"; type_parameters = [];
+                       definition = node (Type_record [ { field_name = "line"; field_type = u8 }; { field_name = "column"; field_type = u8 } ]) } in
+  let equation_environment = { (environment ()) with cut_over = [ "Lex" ]; imported_aliases = [ ("Lex.Place", [ "column"; "line" ]) ] } in
+  check "a record a cut-over module declares too is a type equation"
+    (contains_text (Option.value (Translate.type_declaration equation_environment where_record) ~default:"") "Lex.place = { line : int; column : int }");
+  check "a record no cut-over module has is a plain record"
+    (Translate.type_declaration (environment ()) where_record = Some "where = { line : int; column : int }");
+  let place_record = { where_record with type_name = "Place" } in
+  let repack_environment cut_over =
+    { (environment ~types:[ (20, "Lex.Place") ] ()) with
+      cut_over;
+      record_aliases = [ ("Where", [ "column"; "line" ]) ];
+      imported_aliases = [ ("Lex.Place", [ "column"; "line" ]) ];
+      equality_declared = Equality.declared_types [ module_with "Lex" [ place_record ]; module_with "M" [ where_record ] ] }
+  in
+  let place_value = node ~line:20 (Variable { qualifier = None; base = "p" }) in
+  check "a same-shaped record of a cut-over module is not repacked (one type)"
+    (Translate.repacked (repack_environment [ "Lex" ]) ~value:place_value ~expected:(Checked_type.Named "M.Where") "p" = "p");
+  check "a same-shaped record of a generated module is repacked"
+    (contains_text (Translate.repacked (repack_environment []) ~value:place_value ~expected:(Checked_type.Named "M.Where") "p") "let repacked");
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

@@ -46,6 +46,7 @@ type kind =
   | No_item_equality of Checked_type.t option
   | Self_call_with_return
   | Nominal_function
+  | Ambiguous_shape of string list  (** the declared types an anonymous shape could be *)
 
 let place_text = function
   | In_type -> "a type"
@@ -97,6 +98,7 @@ let kind_text = function
   | No_item_equality None -> "`contains` or `starts_with` on an untyped list"
   | No_item_equality (Some t) -> "`contains` or `starts_with` on " ^ Checked_type.to_string t
   | Nominal_function -> "a function inside a nominal type's `.{ }`"
+  | Ambiguous_shape candidates -> "an anonymous union two declared types could be: " ^ String.concat ", " candidates
   | Self_call_with_return -> "a recursive call (itself or a mutual partner) from a function with a `return` or `?`"
   | Unannotated_function -> "a function with no annotation"
 
@@ -137,6 +139,7 @@ let needed = function
   | Var_shadows_name _ -> "a rename in port/names.txt, or one name changed in the Roc"
   | Empty_block -> "a block with a value"
   | No_item_equality _ -> "the item type's equality in the support library"
+  | Ambiguous_shape _ -> "a names.txt line, or one of the declarations merged"
   | Nominal_function -> "a line in port/names.txt naming it (`Ast.Expression.is_eq expression_is_eq`)"
   | Self_call_with_return -> "none by design: the Return handler would cost Roc's tail call and can overflow the stack; a loop in the Roc"
   | Unannotated_function -> "an annotation in the Roc, which gives the OCaml its types"

@@ -395,31 +395,13 @@ let constructor ?roc_type environment (node : _ located) tag =
 (* The nominal union a tag belongs to, by the checker's type at its node. *)
 let union_of environment = function
   | Some (Named name) when String.contains name '.' -> Some name
-  | Some (Tag_union { tags; union_is_open = false }) -> (
-    (* A union the checker printed as its shape: the run's one declared
-       union with exactly these tags. *)
-    let names = List.sort compare (List.map fst tags) in
-    match List.filter (fun (_, declared) -> declared = names) environment.declared_unions with
-    | [ (qualified, _) ] -> Some qualified
-    | _ -> (
-      (* A narrowed union (a lambda's `[Name(c, ...)]`): the one declared
-         union that has each tag with the same number of payloads. *)
-      let fits (d : Equality.declared) =
-        match d.declaration.definition.shape with
-        | Type_tag_union declared_tags ->
-          List.for_all
-            (fun (tag, payloads) ->
-              List.exists
-                (fun (t : tag_type) ->
-                  t.tag_name = tag
-                  && List.length t.payload_types = List.length payloads
-                  (* builtin payloads must agree: Named(Str) is not Named(U64) *)
-                  && List.for_all2 (Equality.payload_agrees ~declared:environment.equality_declared ~module_name:d.module_name) t.payload_types payloads)
-                declared_tags)
-            tags
-        | _ -> false
-      in
-      match List.filter fits environment.equality_declared with [ d ] -> Some d.qualified | _ -> None))
+  | Some (Tag_union { tags; union_is_open = false } as shape) -> (
+    (* A union the checker printed as its shape: the run's one declared union
+       of these tags and payloads, or the one it narrows (a lambda's
+       `[Name(c, ...)]`). *)
+    match Equality.resolve environment.equality_declared shape with
+    | Some qualified -> Some qualified
+    | None -> Equality.narrowing_of environment.equality_declared tags)
   | _ -> None
 
 let expression_union environment (node : _ located) =
@@ -538,7 +520,7 @@ let derived_equality environment (t : Checked_type.t) =
   | Some qualified ->
     if not (List.mem qualified environment.equality_wanted) then
       environment.equality_wanted <- environment.equality_wanted @ [ qualified ];
-    Some (Equality.reference ~cut_over:environment.cut_over ~from:environment.module_name qualified)
+    Some (Equality.reference ~cut_over:environment.cut_over ~from:(Equality.Module environment.module_name) qualified)
 
 (* A record of one declared type where Roc's structural types let another
    of the same shape stand (Lexer.TokenPlace where Ast.Where is due): the
@@ -571,7 +553,11 @@ let repacked environment ~(value : expression) ~expected text =
             | _ -> None)
         environment.equality_declared
     in
+    let module_of q = String.sub q 0 (String.index q '.') in
     match (fields_of given, fields_of wanted, record_alias environment (Named wanted)) with
+    (* A cut-over module's record and its same-shaped twin are one OCaml type
+       (type_declaration's equation): nothing to repack. *)
+    | Some a, Some b, _ when a = b && (List.mem (module_of given) environment.cut_over || List.mem (module_of wanted) environment.cut_over) -> text
     | Some a, Some b, Some { ocaml_type; roc_name; _ } when a = b ->
       let given_alias = record_alias environment (Named given) in
       let given_roc = match given_alias with Some r -> r.roc_name | None -> given in
@@ -1227,7 +1213,7 @@ let rec expression environment (e : expression) : string option =
           List.map2
             (fun f v ->
               let v =
-                match Option.bind (Some checked) (declared_field_type environment f.label) with
+                match declared_field_type environment f.label checked with
                 | Some expected -> repacked environment ~value:f.value ~expected v
                 | None -> v
               in
@@ -1643,25 +1629,25 @@ let rec type_text environment (t : type_expression) : string option =
 
 (* A type declaration's `name = body`, for one `type ... and ...` group. *)
 let type_declaration environment (d : type_declaration) =
+  (* The cut-over module's record of the same fields, if any (its twin). *)
+  let twin =
+    match d.definition.shape with
+    | Type_record fields ->
+      let names = List.sort compare (List.map (fun f -> f.field_name) fields) in
+      List.find_map
+        (fun (q, alias_fields) ->
+          if alias_fields = names && List.mem (String.sub q 0 (String.index q '.')) environment.cut_over then Some q else None)
+        environment.imported_aliases
+    | _ -> None
+  in
   let* body =
     match d.definition.shape with
     | Type_record [] -> Some "unit"
-    | Type_record fields
-      when List.exists
-             (fun (q, alias_fields) ->
-               alias_fields = List.sort compare (List.map (fun f -> f.field_name) fields)
-               && List.mem (String.sub q 0 (String.index q '.')) environment.cut_over)
-             environment.imported_aliases ->
+    | Type_record fields when twin <> None ->
       (* Roc's aliases are structural, so a record a cut-over module declares
          with the same fields is the same type: OCaml says so with a type
          equation (`type source_position = Lexer.token_place = { ... }`). *)
-      let q, _ =
-        List.find
-          (fun (q, alias_fields) ->
-            alias_fields = List.sort compare (List.map (fun f -> f.field_name) fields)
-            && List.mem (String.sub q 0 (String.index q '.')) environment.cut_over)
-          environment.imported_aliases
-      in
+      let q = Option.get twin in
       let at = String.index q '.' in
       let path = ocaml_module (String.sub q 0 at) ^ "." ^ Names.type_name environment.names (String.sub q (at + 1) (String.length q - at - 1)) in
       let roc_type = environment.module_name ^ "." ^ d.type_name in

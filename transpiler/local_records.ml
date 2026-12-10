@@ -9,7 +9,7 @@ open Syntax
 
 let snake_join parts = String.concat "_" (List.filter (fun p -> p <> "") parts)
 
-let builtin = [ "U8"; "U32"; "U64"; "I64"; "F64"; "Str"; "Bool" ]
+let builtin = Equality.builtin_types
 
 (* A checked type as a type expression a declaration can hold: names,
    applications, and unions or records the run declares. *)
@@ -71,22 +71,7 @@ let name_types names ~types ~declared ~known_shapes ~pairs (m : roc_module) =
                    (* the bare tag of an option's Err is no type: the option has None *)
                    && not (Hashtbl.mem optional_errors e.id)
                    (* not a narrowing of a declared union (`[Unresolved]` of a Slot) *)
-                   && not
-                        (List.exists
-                           (fun (dd : Equality.declared) ->
-                             match dd.declaration.definition.shape with
-                             | Type_tag_union declared_tags ->
-                               List.for_all
-                                 (fun (tag, payloads) ->
-                                   List.exists
-                                     (fun (x : tag_type) ->
-                                       x.tag_name = tag
-                                       && List.length x.payload_types = List.length payloads
-                                       && List.for_all2 (Equality.payload_agrees ~declared ~module_name:dd.module_name) x.payload_types payloads)
-                                     declared_tags)
-                                 tags
-                             | _ -> false)
-                           declared)
+                   && Equality.narrowing_of declared tags = None
                    && List.for_all (fun (_, payloads) -> List.for_all (fun p -> expression_of ~declared ~like:e p <> None) payloads) tags ->
               let tag_names = List.sort compare (List.map fst tags) in
               let tag_key = "|" :: tag_names in

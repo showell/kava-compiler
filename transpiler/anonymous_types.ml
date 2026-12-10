@@ -24,7 +24,8 @@ let synthetic ~name ~named_for ~(like : _ located) definition =
 (* Field names of a record shape, sorted: the shape's identity. *)
 let shape_of fields = List.sort compare (List.map (fun f -> f.field_name) fields)
 
-let name_types ?(known = []) names (m : roc_module) =
+let name_types ?(declared = []) names (m : roc_module) =
+  let ambiguous = ref [] in
   let added = ref [] in
   let shapes = Hashtbl.create 16 in
   let reference (like : _ located) name = { like with shape = Type_name (m.module_name ^ "." ^ name) } in
@@ -89,22 +90,19 @@ let name_types ?(known = []) names (m : roc_module) =
     | Type_apply { constructor = "Try"; arguments = [ ok; error ] } ->
       (* A Try's error union is `<place>_error` (a named ordinary variant). *)
       { t with shape = Type_apply { constructor = "Try"; arguments = [ name_records function_name role ok; name_records function_name "error" error ] } }
-    | Type_tag_union tags
-      when List.exists
-             (fun ((_ : string), known_tags) -> known_tags = List.sort compare (List.map (fun (t : tag_type) -> t.tag_name) tags))
-             known ->
-      (* A union another module already declares (or names): that type, the same shape. *)
-      let q, _ =
-        List.find
-          (fun ((_ : string), known_tags) -> known_tags = List.sort compare (List.map (fun (t : tag_type) -> t.tag_name) tags))
-          known
-      in
-      { t with shape = Type_name q }
-    | Type_tag_union _ ->
+    | Type_tag_union tags -> (
+      (* One owner per shape: a union the run already declares or named (its
+         tags and payload types) is that type; two such is refused. *)
+      match Equality.union_owner declared ~module_name:m.module_name tags with
+      | Equality.Owned_by q -> { t with shape = Type_name q }
+      | Equality.Ambiguous candidates ->
+        ambiguous := (t, candidates) :: !ambiguous;
+        t
+      | Equality.Unowned ->
       let mechanical = snake_join [ function_name; role ] in
       let name = chosen names ~key:(m.module_name ^ "." ^ function_name ^ "." ^ role) ~mechanical in
       added := synthetic ~name ~like:t ~named_for:(Printf.sprintf "the union %s takes as %s" function_name role) t :: !added;
-      reference t name
+      reference t name)
     | Type_apply { constructor; arguments } ->
       let role = Option.value (generic_role constructor) ~default:role in
       { t with shape = Type_apply { constructor; arguments = List.map (name_records function_name role) arguments } }
@@ -127,4 +125,4 @@ let name_types ?(known = []) names (m : roc_module) =
         | _ -> d)
       type_declarations
   in
-  ({ m with type_declarations = type_declarations @ List.rev !added; definitions }, List.rev !added)
+  ({ m with type_declarations = type_declarations @ List.rev !added; definitions }, List.rev !added, List.rev !ambiguous)

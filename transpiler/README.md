@@ -13,22 +13,24 @@ modules `generated/` holds):
 1. **The tools.** roc-types once, on `kava/roc/Kava.roc` (the app that
    reaches the layers' modules); roc-ast once, on every module of the run,
    into one flat file. Both must name the pinned Roc.
-2. **One `main.exe` per module** (the target), which:
+2. **One `main.exe` run for the whole layer**, given the run's flat file,
+   the types, the cut-over modules (compiler/'s, from their first lines:
+   context, never written) and the targets. It:
    1. reads the flat tree (`flat_tree.ml`) and the checked types
       (`checked_types.ml`, each type parsed once by `checked_type.ml`);
-   2. reads every module of the run into Roc's shapes (`reader.ml` →
-      `syntax.ml`), refusing what it can't read;
+   2. reads every module into Roc's shapes (`reader.ml` → `syntax.ml`);
    3. finds what the entry points reach (`reachability.ml`, entries in
-      `port/entry_points.txt`): calls across the run's modules, and `==`
-      on a nominal type reaching its is_eq; nothing else is translated;
-   4. names the target's anonymous types (`anonymous_types.ml`);
-   5. translates each reached definition (`translate.ml`), emits the module
-      (`emit.ml`), prints the refusal report (`refusal.ml`) and the module
-      report (`module_report.ml`), and writes the `.ml` only with no
-      refusal (else exits 1).
-3. **The equality run** (`main.exe equality ...`): translates every module
-   again, collects the declared types they compare, and writes
-   `equality.ml` (`equality.ml`, the generator).
+      `port/entry_points.txt`); nothing else is translated;
+   4. names the anonymous types once for the run, in the run's order
+      (`anonymous_types.ml`, `local_records.ml`): a shape the run already
+      declares or named is that type (`Equality.union_owner`), two such is
+      refused;
+   5. collects, once, the derived equalities the targets need
+      (`equality.ml`): each lives in the module that declares its type,
+      equality.ml holding only the cut-over modules';
+   6. translates each target (`translate.ml`), emits it (`emit.ml`),
+      prints its refusal and module reports, and writes it only with no
+      refusal (the run exits 1 if any target is refused).
 
 `gates.shale` gate 4 runs a fresh transpile into scratch and requires
 `generated/` byte for byte.

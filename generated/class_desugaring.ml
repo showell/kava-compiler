@@ -166,8 +166,8 @@ and statement_returns_a_value (listed : Ast.statement) : bool =
 | Ast.Block_statement (inner) -> ((returns_a_value ((inner : Ast.block).block_statements)))
 | Ast.Try (tried) -> (begin
 let caught = (match (tried : Ast.try_statement).handler with
-| Caught (clause) -> ((returns_a_value (((clause : Ast.catch_clause).catch_body : Ast.block).block_statements)))
-| Uncaught -> (false)) in
+| Ast.Caught (clause) -> ((returns_a_value (((clause : Ast.catch_clause).catch_body : Ast.block).block_statements)))
+| Ast.Uncaught -> (false)) in
 let finally = (match (tried : Ast.try_statement).finalizer with
 | Ast.Finally (final_block) -> ((returns_a_value ((final_block : Ast.block).block_statements)))
 | Ast.No_finally -> (false)) in
