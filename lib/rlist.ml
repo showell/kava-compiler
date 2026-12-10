@@ -111,7 +111,7 @@ let equal ~eq a b =
 type get_error = Out_of_bounds
 type first_error = List_was_empty
 type last_error = List_was_empty
-type find_first_error = Not_found
+type find_first_error = No_match
 
 let get t i : (_, get_error) result = if i < 0 || i >= t.count then Error Out_of_bounds else Ok (unsafe_get t i)
 
@@ -121,7 +121,7 @@ let last t : (_, last_error) result = if t.count = 0 then Error List_was_empty e
 
 let find_first t predicate : (_, find_first_error) result =
   let rec from i =
-    if i >= t.count then Error Not_found
+    if i >= t.count then Error No_match
     else
       let item = unsafe_get t i in
       if predicate item then Ok item else from (i + 1)

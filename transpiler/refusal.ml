@@ -38,8 +38,13 @@ type kind =
   | Pattern_parameter
   | Interpolation_of_type of Checked_type.t option
   | Var_capture
-  | Return_in_lambda
+  | Return_without_handler
   | Unannotated_function
+  | Reserved_name of string
+  | Var_shadows_name of string
+  | Empty_block
+  | No_item_equality of Checked_type.t option
+  | Self_call_with_return
 
 let place_text = function
   | In_type -> "a type"
@@ -84,7 +89,13 @@ let kind_text = function
   | Interpolation_of_type None -> "an interpolated value with no checked type"
   | Interpolation_of_type (Some t) -> "an interpolated value of type " ^ Checked_type.to_string t
   | Var_capture -> "a lambda that reads a `var` variable"
-  | Return_in_lambda -> "a `return` or `?` inside a lambda"
+  | Return_without_handler -> "a `return` or `?` outside a function's own body (in a lambda or a value)"
+  | Reserved_name name -> "a Roc name generated code relies on: " ^ name
+  | Var_shadows_name name -> "`var $" ^ name ^ "` and `" ^ name ^ "` in one function"
+  | Empty_block -> "an empty block"
+  | No_item_equality None -> "`contains` or `starts_with` on an untyped list"
+  | No_item_equality (Some t) -> "`contains` or `starts_with` on " ^ Checked_type.to_string t
+  | Self_call_with_return -> "a function that calls itself and has a `return` or `?`"
   | Unannotated_function -> "a function with no annotation"
 
 let needed = function
@@ -119,7 +130,12 @@ let needed = function
   | Pattern_parameter -> "pattern rules for parameters"
   | Interpolation_of_type _ -> "interpolation is of Strs only: a `to_str` in the Roc"
   | Var_capture -> "none: refused by design; rewrite the Roc so the lambda takes the value"
-  | Return_in_lambda -> "a Return exception for the lambda"
+  | Return_without_handler -> "a Return exception for the lambda or value"
+  | Reserved_name _ -> "a rename in port/names.txt"
+  | Var_shadows_name _ -> "a rename in port/names.txt, or one name changed in the Roc"
+  | Empty_block -> "a block with a value"
+  | No_item_equality _ -> "the item type's equality in the support library"
+  | Self_call_with_return -> "none by design: the Return handler would cost Roc's tail call and can overflow the stack; a loop in the Roc"
   | Unannotated_function -> "an annotation in the Roc, which gives the OCaml its types"
 
 type t = {

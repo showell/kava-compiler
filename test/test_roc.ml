@@ -61,7 +61,7 @@ let rlist_tests () =
   check "last, empty" (Rlist.last Rlist.empty = Error (Rlist.List_was_empty : Rlist.last_error));
   let small = Rlist.of_list [ 1; 2; 3; 4; 5 ] in
   check "find_first" (Rlist.find_first small (fun x -> x mod 2 = 0) = Ok 2);
-  check "find_first, none" (Rlist.find_first small (fun x -> x > 5) = Error Rlist.Not_found);
+  check "find_first, none" (Rlist.find_first small (fun x -> x > 5) = Error Rlist.No_match);
   check "any" (Rlist.any small (fun x -> x = 5));
   check "any, none" (not (Rlist.any small (fun x -> x = 6)));
   check "any, empty" (not (Rlist.any Rlist.empty (fun _ -> true)));
@@ -110,6 +110,10 @@ let number_tests () =
   check "U8 comparisons" (U8.is_lt 1 2 && U8.is_lte 2 2 && U8.is_gt 3 2 && U8.is_gte 2 2 && U8.is_eq 7 7);
   check "U8.to_u32" (U8.to_u32 255 = 255);
   check "U8.to_f64" (U8.to_f64 15 = 15.0);
+  check "U8.div_trunc_by" (U8.div_trunc_by 255 16 = 15 && U8.div_trunc_by 7 1 = 7);
+  crashes "U8.div_trunc_by 0" (fun () -> U8.div_trunc_by 7 0);
+  check "U8.rem_by" (U8.rem_by 255 16 = 15 && U8.rem_by 16 16 = 0);
+  crashes "U8.rem_by 0" (fun () -> U8.rem_by 7 0);
   (* U32 *)
   check "U32.plus at the top" (U32.plus 0xFFFF_FFFE 1 = 0xFFFF_FFFF);
   crashes "U32.plus past the top" (fun () -> U32.plus 0xFFFF_FFFF 1);
@@ -132,6 +136,7 @@ let number_tests () =
   check "U64.min" (U64.min 5 3 = 3 && U64.min 3 5 = 3);
   check "U64.minus_saturated" (U64.minus_saturated 5 3 = 2 && U64.minus_saturated 0 1 = 0);
   check "U64.to_i64_wrap" (U64.to_i64_wrap 42 = 42);
+  check "U64.to_str" (U64.to_str 0 = "0" && U64.to_str 631 = "631" && U64.to_str max_int = "4611686018427387903");
   check "U64 comparisons" (U64.is_lt 1 2 && U64.is_gte 2 2 && U64.is_eq 0 0);
   (* I64 *)
   check "I64.plus" (I64.plus (-5) 3 = -2);
@@ -275,8 +280,12 @@ let str_tests () =
   check "Str.split_first, empty delimiter" (Rstr.split_first "abc" "" = Ok { Rstr.before = ""; after = "abc" });
   check "Str.split_first, the whole text" (Rstr.split_first "abc" "abc" = Ok { Rstr.before = ""; after = "" });
   check "Str.split_first, at the end" (Rstr.split_first "1e" "e" = Ok { Rstr.before = "1"; after = "" });
-  check "Str.split_first, absent" (Rstr.split_first "123" "e" = Error Rstr.Not_found);
-  check "Str.split_first, longer delimiter" (Rstr.split_first "ab" "abc" = Error Rstr.Not_found);
+  check "Str.join_with" (Rstr.join_with (Rlist.of_list [ "a"; "b"; "c" ]) "\t" = "a\tb\tc");
+  check "Str.join_with, empties kept" (Rstr.join_with (Rlist.of_list [ ""; "a"; "" ]) "," = ",a,");
+  check "Str.join_with, one part" (Rstr.join_with (Rlist.of_list [ "a" ]) "," = "a");
+  check "Str.join_with, none" (Rstr.join_with Rlist.empty "," = "");
+  check "Str.split_first, absent" (Rstr.split_first "123" "e" = Error Rstr.No_delimiter);
+  check "Str.split_first, longer delimiter" (Rstr.split_first "ab" "abc" = Error Rstr.No_delimiter);
   check "Str.starts_with" (Rstr.starts_with "#construct x" "#construct ");
   check "Str.starts_with, empty" (Rstr.starts_with "" "" && Rstr.starts_with "a" "");
   check "Str.starts_with, longer" (not (Rstr.starts_with "#construct" "#construct "));

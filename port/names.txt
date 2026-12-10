@@ -1,2 +1,5 @@
 # Renames the transpiler applies before its own rules: one `RocName ocaml_name`
-# a line, reviewed by hand. None yet.
+# a line, reviewed by hand. A builtin's error tag is keyed by the builtin
+# (`List.find_first.NotFound`), since Roc gives two builtins the one tag.
+List.find_first.NotFound No_match
+Str.split_first.NotFound No_delimiter

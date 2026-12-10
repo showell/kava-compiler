@@ -15,7 +15,7 @@ type bad_utf8 = { problem : utf8_problem; index : int }
 
 (* The failing builtins' errors, one ordinary variant per builtin. *)
 type from_utf8_error = Bad_utf8 of bad_utf8
-type split_first_error = Not_found
+type split_first_error = No_delimiter
 
 type split = { before : t; after : t }
 
@@ -89,7 +89,7 @@ let rec find s needle from =
 
 let split_first (s : t) (delimiter : t) : (split, split_first_error) result =
   match find s delimiter 0 with
-  | None -> Error Not_found
+  | None -> Error No_delimiter
   | Some at ->
     let after = at + String.length delimiter in
     Ok { before = String.sub s 0 at; after = String.sub s after (String.length s - after) }

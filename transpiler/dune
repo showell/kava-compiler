@@ -1,5 +1,14 @@
 ; The transpiler: Roc to OCaml, one .ml per .roc (docs/PLAN.md). It reads
 ; roc-ast's flat tree and roc-types' types; scripts/transpile.shale runs it.
+; A library, so test/test_transpiler.ml can test its rules.
+(library
+ (name transpiler)
+ (wrapped false)
+ (modules :standard \ main)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
+
 (executable
  (name main)
+ (modules main)
+ (libraries transpiler)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))

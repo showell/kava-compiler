@@ -12,7 +12,7 @@ let keywords =
     "exception"; "external"; "false"; "for"; "fun"; "function"; "functor"; "if"; "in"; "include";
     "inherit"; "initializer"; "lazy"; "let"; "match"; "method"; "module"; "mutable"; "new"; "nonrec";
     "object"; "of"; "open"; "or"; "private"; "rec"; "sig"; "struct"; "then"; "to"; "true"; "try";
-    "type"; "val"; "virtual"; "when"; "while"; "with"; "land"; "lor"; "lxor"; "lsl"; "lsr"; "asr"; "mod" ]
+    "type"; "val"; "virtual"; "when"; "while"; "with"; "effect"; "land"; "lor"; "lxor"; "lsl"; "lsr"; "asr"; "mod" ]
 
 let read path =
   let renames = Hashtbl.create 16 in
@@ -27,6 +27,18 @@ let read path =
   { renames }
 
 let is_keyword name = List.mem name keywords
+
+(* Names generated code relies on: a Roc value or tag spelled so would
+   shadow it, so it is refused unless names.txt renames it. *)
+let reserved_values = [ "not"; "ref"; "raise" ]
+
+let reserved_constructors = [ "Ok"; "Error"; "Return" ]
+
+let is_renamed t roc_name = Hashtbl.mem t.renames roc_name
+
+(* A builtin's error tag, keyed in names.txt by the builtin: the line
+   `List.find_first.NotFound No_match` names find_first's NotFound. *)
+let builtin_error t ~builtin roc_tag = Hashtbl.find_opt t.renames (builtin ^ "." ^ roc_tag)
 
 (* TokenPlace -> token_place; Lexer.TokenPlace -> token_place. *)
 let snake_case name =

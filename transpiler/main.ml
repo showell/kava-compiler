@@ -55,7 +55,9 @@ let run ~roc_path ~flat_path ~types_path ~port_folder ~roc_version ~out_path =
     | Some text when refused = [] ->
       Out_channel.with_open_bin out_path (fun channel -> Out_channel.output_string channel text);
       Printf.printf "wrote %s\n" out_path
-    | _ -> Printf.printf "wrote nothing: %d refusals\n" (List.length refused)
+    | _ ->
+      Printf.printf "wrote nothing: %d refusals\n" (List.length refused);
+      exit 1
 
 let () =
   match Sys.argv with

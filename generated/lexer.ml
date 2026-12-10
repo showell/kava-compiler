@@ -395,7 +395,6 @@ end))))
 end
 with Return value -> value
 
-(* port-suspect 4 long-function: 60 lines (Roc line 518) *)
 let punctuators : Rstr.t Rlist.t = (Rlist.of_list [ ">>>="; "==="; "!=="; "**="; "..."; "<<="; ">>="; ">>>"; "&&="; "||="; "??="; "=>"; "=="; "!="; "<="; ">="; "&&"; "||"; "??"; "?."; "++"; "--"; "+="; "-="; "*="; "/="; "%="; "**"; "<<"; ">>"; "&="; "|="; "^="; "{"; "("; ")"; "["; "]"; ";"; ","; "<"; ">"; "+"; "-"; "*"; "/"; "%"; "!"; "="; "."; ":"; "?"; "&"; "|"; "^"; "~"; "@"; "#" ])
 
 let scan_punct (src : int Rlist.t) (scanner : scan) : (scan, fault) result =
@@ -414,7 +413,7 @@ else (begin
 end)) in
 Ok (({ (made) with at = (U64.plus (from) ((Rstr.count_utf8_bytes (punctuator)))); depth = opened } : scan))
 end)
-| Error (Not_found) -> (Error ((fault_at (scanner) (("a character the language has no use for: " ^ ((text_between (src) ((scanner).at) ((U64.plus ((scanner).at) (1)))))))))))
+| Error (No_match) -> (Error ((fault_at (scanner) (("a character the language has no use for: " ^ ((text_between (src) ((scanner).at) ((U64.plus ((scanner).at) (1)))))))))))
 end
 
 let scan_string (src : int Rlist.t) (scanner : scan) (quote : int) : (scan, fault) result =

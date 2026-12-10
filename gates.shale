@@ -56,6 +56,28 @@ function freshness()
   return nil
 end
 
+-- Gate 3 for the tokens: every input's tokens match its oracle, and the
+-- inputs compared are as many as the manifest's `inputs` line says.
+function compare_tokens()
+  local expected = nil
+  for l in lines(read(MANIFEST)) do
+    local parts = split(l, "\t")
+    if parts[1] == "inputs" then expected = parse_int(parts[2]) end
+  end
+  if expected == nil then fail(WHO .. ": " .. MANIFEST .. " has no inputs line") end
+  local r = run({"dune", "exec", "--root", ".", "--no-build", "driver/compare_tokens.exe", "--", "oracles/inputs"}, {timeout_ms = 120000, tail = 10})
+  local m = re_find(r.out, "tokens: (\\d+) of (\\d+) match")
+  if r.code ~= 0 or m == nil then
+    print(r.out)
+    fail(WHO .. ": 3 oracle compare, tokens failed")
+  end
+  if parse_int(m.groups[2]) ~= expected then
+    fail(WHO .. ": 3 oracle compare, tokens: " .. m.groups[2] .. " inputs compared, but " .. MANIFEST .. " says " .. expected)
+  end
+  print("ok   3 oracle compare, tokens: " .. m.groups[1] .. " of " .. expected .. " match (" .. r.ms .. " ms)")
+  return nil
+end
+
 -- Gate 4: the transpiler run again into _transpile/fresh must give
 -- generated/ byte for byte, file for file.
 function fresh()
@@ -85,7 +107,7 @@ end
 function main()
   gate("1 build", {"dune", "build"})
   gate("2 support library tests", {"dune", "test", "--force"})
-  gate("3 oracle compare, tokens", {"dune", "exec", "--root", ".", "--no-build", "driver/compare_tokens.exe", "--", "oracles/inputs"})
+  compare_tokens()
   fresh()
   freshness()
   if COVERAGE then
