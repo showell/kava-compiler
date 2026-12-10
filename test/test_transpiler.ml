@@ -139,7 +139,7 @@ let () =
               node (Expression_statement (node (If { condition = node (Tag "True"); then_branch = node (Block [ node (Assign { variable = var; assigned = variable "x" }) ]); else_branch = None })));
               node (Expression_statement (variable var)) ]))
   in
-  check "`var $x` beside `x` is refused" (refused_definition (with_var "$x") = [ Refusal.Var_shadows_name "x" ]);
+  check "`var $x` beside `x` is refused" (refused_definition (with_var "$x") = [ Refusal.Name_collision { hidden = "x"; hidden_by = "$x"; ocaml_name = "x" } ]);
   check "`var $y` beside `x` is accepted" (refused_definition (with_var "$y") = []);
   (* The same checks for a value definition, which is no lambda. *)
   let value_with_var var =
@@ -152,7 +152,7 @@ let () =
                node (Expression_statement (node (If { condition = node (Tag "True"); then_branch = node (Block [ node (Assign { variable = var; assigned = variable "x" }) ]); else_branch = None })));
                node (Expression_statement (variable var)) ]) }
   in
-  check "a value: `var $x` beside `x` is refused" (List.mem (Refusal.Var_shadows_name "x") (refused_definition (value_with_var "$x")));
+  check "a value: `var $x` beside `x` is refused" (List.mem (Refusal.Name_collision { hidden = "x"; hidden_by = "$x"; ocaml_name = "x" }) (refused_definition (value_with_var "$x")));
   check "a value: `var $y` beside `x` is not" (refused_definition (value_with_var "$y") = []);
   (* A var refusal is reported beside the definition's others. *)
   check "a value with `var $x` beside `x` and a reserved `not`: both refused"
@@ -164,7 +164,7 @@ let () =
        | _ -> d
      in
      let refused = refused_definition with_not in
-     List.mem (Refusal.Var_shadows_name "x") refused && List.mem (Refusal.Reserved_name "not") refused);
+     List.mem (Refusal.Name_collision { hidden = "x"; hidden_by = "$x"; ocaml_name = "x" }) refused && List.mem (Refusal.Reserved_name "not") refused);
   (* A var renamed (port/names.txt) onto a name the function uses as a plain
      one: f = |x| { count = x; var $n = x; h($n); $n = g(count); $n }. *)
   let renamed_onto target =
@@ -183,7 +183,7 @@ let () =
     kinds environment
   in
   check "a var renamed onto a plain name the function binds: refused"
-    (renamed_onto "count" = [ Refusal.Var_renamed_onto_name { variable = "$n"; name = "count" } ]);
+    (renamed_onto "count" = [ Refusal.Name_collision { hidden = "count"; hidden_by = "$n"; ocaml_name = "count" } ]);
   check "renamed onto a free name: translated" (renamed_onto "total" = []);
   (* Nothing of one definition carries to the next: f renames $n to count,
      then the value w = { count = a; var $n = b; h($n); $n = g(count); $n }
@@ -595,7 +595,7 @@ let () =
     refused_definition
       (function_definition "f" "y" (node (Block [ declare "$y" (variable "y"); assign "$y" (variable "y"); read_out "$y" ])))
   in
-  check "a plain read after a shadowing var is refused" (later_read = [ Refusal.Var_shadows_name "y" ]);
+  check "a plain read after a shadowing var is refused" (later_read = [ Refusal.Name_collision { hidden = "y"; hidden_by = "$y"; ocaml_name = "y" } ]);
   check "a plain read in the var's own initializer is accepted"
     (refused_definition (function_definition "f" "y" (node (Block [ declare "$y" (variable "y"); read_out "$y" ]))) = []);
   (* Operands that may fail are evaluated in source order. *)
@@ -727,13 +727,13 @@ let () =
     loop_fn
       [ declare "$y" (variable "x");
         while_loop (variable "c")
-          [ node (Expression_statement (node (If { condition = variable "d"; then_branch = node (Block [ node (Return (ok_of (variable "y"))) ]); else_branch = None })));
+          [ node (Expression_statement (node (If { condition = variable "d"; then_branch = node (Block [ node (Return (ok_of (variable "$y"))) ]); else_branch = None })));
             assign "$y" (variable "z") ];
         node (Expression_statement (ok_of (variable "$y"))) ]
   in
   check "a loop with an early return is a local function, no ref, no exception"
     (contains_text early "let rec loop_1 y =" && contains_text early "loop_1 y" && not (contains_text early "ref") && not (contains_text early "Early_return"));
-  let two = loop_fn [ declare "$y" (variable "x"); declare "$z" (variable "x"); while_loop (variable "c") [ assign "$y" (variable "z"); assign "$z" (variable "y") ]; node (Expression_statement (ok_of (variable "$z"))) ] in
+  let two = loop_fn [ declare "$y" (variable "x"); declare "$z" (variable "x"); while_loop (variable "c") [ assign "$y" (variable "$z"); assign "$z" (variable "$y") ]; node (Expression_statement (ok_of (variable "$z"))) ] in
   check "two carried vars are both parameters" (contains_text two "let rec loop_1 y z =");
   check "a var read after the loop is read in the continuation" (contains_text two "else (Ok (z))");
   let read_inside_named name = loop_fn [ declare "$y" (variable "x"); let_of name (variable "x"); while_loop (variable "c") [ assign "$y" (variable name) ]; node (Expression_statement (ok_of (variable "$y"))) ] in

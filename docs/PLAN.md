@@ -153,6 +153,52 @@ with every operator checked: an answer Roc would crash on crashes here, and
 an answer past 63 bits raises `Crash.past_63_bits` rather than going on
 with a value Roc would not give. `docs/builtins.md` has the details.
 
+### One rule for OCaml names
+
+Two Roc bindings can get one OCaml spelling: port/names.txt renames vars
+(`ParserBasics.State:$onward` and `$at` both go to `state`) and bare names,
+a var drops its `$`, a keyword takes a `_`, and the module's own `M.limit`
+is written `limit`. Six reviews found such collisions one shape at a time,
+each a silent miscompile. So one rule decides them all, in one function,
+`Translate.name_resolution`, which `Translate.definition` calls once,
+before any text is emitted:
+
+- **The rule.** Every read of a name, and every assignment to a var, must
+  reach in OCaml the binding it reaches in Roc. The function walks the
+  definition with Roc's scopes, each binding with its OCaml spelling:
+  parameters, pattern binders (lambdas, branches, `for` items, lets), vars
+  (renamed or not; ref, shadowing or fold alike, each bound from its
+  declaration to the end of its block). Each read is resolved twice: by
+  its Roc name, and by the OCaml name the translation spells it with
+  (`var_name`, `Names.value`, `function_name` for the module's own `M.x`,
+  `nominal_function` for its own `M.Type.f`). Where they differ, the
+  binding OCaml reaches hides the one Roc reads: refused, once a pair, as
+  Name_collision, at the hiding binding, naming both Roc bindings and the
+  shared OCaml name. A binding spelled as a name generated code calls
+  (`ref`, `not`, `raise`) by a rename is refused the same way.
+- **Why reads, not mere scope.** `var $lines = lines` (`let lines = lines
+  in`) is the accepted idiom: the parameter is hidden but never read again.
+  Refusing every pair in scope together would refuse it.
+- **The layout it knows.** Where the translation moves code into a binder's
+  scope, the walk does too: in a result position, a match whose branches
+  return but one continues the block inside that one branch, so its
+  binders scope over the rest of the block (the walk assumes so in every
+  block, which can only refuse more). A hoisted `?` and an
+  evaluated-in-order operand never cross a binder (Totality.direct_tries).
+- **Generated names.** `evaluated_N`, `tuple_item_N`, `tried_N` and
+  `loop_N` take a prime when the function's table of OCaml spellings
+  (every binding and read it saw) has them, and no Roc name is spelled with
+  a prime, so they meet no Roc binding.
+- **Also in the walk:** a `var` declared where a var of its Roc name is in
+  scope (Var_shadows_var: the order rules know a var by its name). A
+  pattern binding a `$` name stays `bound_name`'s refusal (Var_in_pattern).
+- **What it replaced** (2026-12-11): `var_collision` and its three checks
+  (a ref var against every plain binder; `moded_var_collision`, a moded
+  var against later unqualified reads and binders; `var_shadowing_var`),
+  which compared Roc spellings with OCaml ones, missed qualified reads and
+  var-against-var collisions, and reported one per definition.
+  Var_shadows_name and Var_renamed_onto_name folded into Name_collision.
+
 ## The support library
 
 `lib/` is Roc's builtins with Roc's meanings, written by hand and tested on

@@ -32,7 +32,7 @@ type definition_state = {
   mutable annotation_types : string list;  (** the qualified type names the current function's annotation mentions *)
   mutable loop_count : int;  (** the loops made local functions so far in the function, for their names *)
   mutable mentioned_names : string list;
-      (** the OCaml spelling of every value name the definition being translated mentions or binds, which a generated name never takes (`generated_name`) *)
+      (** the OCaml spelling of every value name the definition being translated reads or binds (`name_resolution`), which a generated name never takes (`generated_name`) *)
 }
 
 let fresh_definition_state () =
@@ -359,9 +359,9 @@ let var_name environment name =
   | None -> fst (Names.value environment.names (if is_var name then String.sub name 1 (String.length name - 1) else name))
 
 (* The name generated code binds (`evaluated_1`, `tuple_item_1`, `tried_1`,
-   `loop_1`): [candidate], or where the definition mentions a Roc name
-   spelled so, [candidate] primed (`evaluated_1'`), a spelling no Roc name
-   can take. So a generated name never captures a Roc one. *)
+   `loop_1`): [candidate], or where the definition reads or binds a name
+   OCaml spells so, [candidate] primed (`evaluated_1'`), a spelling no Roc
+   name can take. So a generated name never captures a Roc one. *)
 let generated_name environment candidate =
   if List.mem candidate environment.per_definition.mentioned_names then candidate ^ "'" else candidate
 
@@ -506,31 +506,6 @@ and statement_binders (s : statement) =
   | Var { variable; _ } -> (String.sub variable 1 (String.length variable - 1), true) :: inside
   | For { item; _ } -> List.map (fun n -> (n, false)) (pattern_binds item) @ inside
   | _ -> inside
-
-(* The first `var` declared where a `var` of its name is already in scope
-   (declared earlier in its block or in an enclosing one): its statement,
-   and its name, `$` and all.
-   Roc only warns of it; the order rules and the `var` modes read a var's
-   name as one variable, so the transpiler refuses it. *)
-let var_shadowing_var (e : expression) =
-  let rec walk scope (e : expression) =
-    match e.shape with
-    | Block statements ->
-      let rec each scope = function
-        | [] -> None
-        | (s : statement) :: rest -> (
-          match List.find_map (walk scope) (statement_parts s) with
-          | Some found -> Some found
-          | None -> (
-            match s.shape with
-            | Var { variable; _ } when List.mem variable scope -> Some (s, variable)
-            | Var { variable; _ } -> each (variable :: scope) rest
-            | _ -> each scope rest))
-      in
-      each scope statements
-    | _ -> List.find_map (walk scope) (parts e)
-  in
-  walk [] e
 
 (* Every value name an expression mentions or binds, as Roc spells it: a
    var's `$` kept, a qualified name both whole (`Parser.block`, a names.txt
@@ -917,20 +892,6 @@ let var_modes ?(whiles = false) (statements : statement list) =
     in
     List.map (fun v -> (v, Option.value (mode v) ~default:Reference)) declared
   end
-
-(* The `var`s that stay a `ref`: declared in some block of the body where
-   neither shadowing nor the fold applies. *)
-let rec ref_vars (e : expression) =
-  let inside = List.concat_map ref_vars (parts e) in
-  match e.shape with
-  | Block statements ->
-    let modes = var_modes statements in
-    List.filter_map
-      (fun (s : statement) ->
-        match s.shape with Var { variable; _ } when List.assoc_opt variable modes = Some Reference -> Some variable | _ -> None)
-      statements
-    @ List.concat_map ref_vars (List.concat_map statement_parts statements)
-  | _ -> inside
 
 (* A method call's receiver type, by which it dispatches: a list alias
    (`Parser.Level`) dispatches as its list. *)
@@ -2029,36 +1990,6 @@ let record_parameter_notes environment (d : definition) ~function_name ~index (p
     (if literals = [] then "" else marker environment "record-as-named-arguments" p analysis) ^ unread_note)
   | _ -> ""
 
-(* A shadowing or fold var is OCaml's plain name for the rest of its block,
-   so a plain read or binding of that name after its declaration would meet
-   the var instead: the first such var with its OCaml name (its own without
-   the `$`, or its rename in [renamed]), or none. (Its own initializer may
-   read the plain name: `var $lines = lines` is `let lines = lines in`.) *)
-let rec moded_var_collision ?(renamed = []) (e : expression) : (string * string) option =
-  let moded_var_collision = moded_var_collision ~renamed in
-  let inside () = List.find_map moded_var_collision (parts e) in
-  match e.shape with
-  | Block statements -> (
-    let modes = var_modes statements in
-    let rec after = function
-      | [] -> None
-      | (s : statement) :: rest -> (
-        match s.shape with
-        | Var { variable; _ } when List.assoc_opt variable modes <> Some Reference ->
-          let plain =
-            match List.assoc_opt variable renamed with Some name -> name | None -> String.sub variable 1 (String.length variable - 1)
-          in
-          let later = { e with shape = Block rest } in
-          let reads_plain = List.exists (fun (n : name) -> n.qualifier = None && n.base = plain) (Module_report.names_read later) in
-          let binds_plain = List.mem (plain, false) (binders later) in
-          if reads_plain || binds_plain then Some (variable, plain) else after rest
-        | _ -> after rest)
-    in
-    match after statements with
-    | Some n -> Some n
-    | None -> List.find_map moded_var_collision (List.concat_map statement_parts statements))
-  | _ -> inside ()
-
 (* The deepest nesting of blocks inside an expression. *)
 let rec nesting (e : expression) =
   let deepest = List.fold_left (fun acc part -> max acc (nesting part)) 0 in
@@ -2077,7 +2008,7 @@ let parameters_and_body (d : definition) =
    new name: names.txt keys it by the var's initial type
    (`ParserBasics.State:$onward state`) or by the function
    (`Module.function:$x name`). *)
-let var_renames_of environment (d : definition) =
+let definition_var_renames environment (d : definition) =
   let _, body = parameters_and_body d in
   List.filter_map
     (fun (variable, (initial : expression)) ->
@@ -2093,86 +2024,147 @@ let var_renames_of environment (d : definition) =
         (Option.to_list by_type @ [ by_function ]))
     (var_initials body)
 
-(* The first `var` statement in [e] declaring [variable]. *)
-let rec var_declaration variable (e : expression) : statement option =
-  match e.shape with
-  | Block statements ->
-    List.find_map
-      (fun (s : statement) ->
-        match s.shape with
-        | Var { variable = v; _ } when v = variable -> Some s
-        | _ -> List.find_map (var_declaration variable) (statement_parts s))
-      statements
-  | _ -> List.find_map (var_declaration variable) (parts e)
+(* One Roc binding as `name_resolution` walks it: its Roc name (a var's
+   `$` kept), its OCaml spelling, and the node that binds it. *)
+type scoped_binding = { roc_spelling : string; ocaml_spelling : string; bound_at : unit located }
 
-(* The var collisions a definition, function or value, is refused for,
-   each refused where its `var` is declared; whether there was one. A var's
-   OCaml name is its own without the `$`, or its rename
-   (environment.per_definition.var_renames, set first): a plain name spelled
-   so, bound or (for a shadowing or fold var) read, would meet the var
-   (Var_shadows_name, or Var_renamed_onto_name for a rename); and a `var`
-   shadowing a `var` in scope is refused too (Var_shadows_var). Every
-   definition passes here, so no form skips the checks; the order rules
-   (totality.ml) and the var modes rest on them. *)
-let var_collision environment (d : definition) =
+(* What `name_resolution` gives: the collisions to refuse, each with the
+   node of the binding that hides another, and every OCaml spelling the
+   definition binds or reads (`generated_name` avoids them). *)
+type name_resolution = { collisions : (unit located * Refusal.kind) list; ocaml_spellings : string list }
+
+(* THE rule for OCaml names (docs/PLAN.md, "One rule for OCaml names"):
+   every read of a name, and every assignment to a var, reaches in OCaml
+   the binding it reaches in Roc. The walk keeps Roc's scopes, each binding
+   with its OCaml spelling: parameters, pattern binders, lets, vars
+   (renamed or not; ref, shadowing or fold alike, each bound from its
+   declaration to its block's end). Each read is resolved twice, by its Roc
+   name and by the OCaml name the translation spells it with (`var_name`,
+   `Names.value`, `function_name` for the module's own `M.x`,
+   `nominal_function` for its own `M.Type.f`); where the two differ, the
+   binding OCaml reaches hides the one Roc reads (Name_collision, once a
+   pair). A binding a rename spells as a name generated code calls
+   (Names.reserved_values) hides that name. A `var` declared where a var of
+   its Roc name is in scope is refused too (Var_shadows_var): the order
+   rules (totality.ml) know a var by its name. Every collision is given,
+   none stops the walk. [environment.per_definition.var_renames] must be
+   set first. *)
+let name_resolution environment (d : definition) : name_resolution =
   let parameters, body = parameters_and_body d in
-  let renames = environment.per_definition.var_renames in
-  let refs = ref_vars body in
-  (* Each name the function binds, with the var it is the OCaml name of, if any. *)
-  let bound =
-    List.map (fun n -> (n, None)) (List.concat_map pattern_binds parameters)
-    @ List.filter_map
-        (fun (n, is_var) ->
-          if not is_var then Some (n, None)
-          else
-            match List.assoc_opt ("$" ^ n) renames with
-            | Some renamed -> Some (renamed, Some ("$" ^ n))
-            | None -> if List.mem ("$" ^ n) refs then Some (n, Some ("$" ^ n)) else None)
-        (binders body)
+  let collisions = ref [] and spellings = ref [] in
+  let at (node : _ located) : unit located = { id = node.id; roc_kind = node.roc_kind; span = node.span; shape = () } in
+  let collide (bound_at : unit located) kind =
+    if not (List.exists (fun ((other : unit located), k) -> other.id = bound_at.id && k = kind) !collisions) then
+      collisions := (bound_at, kind) :: !collisions
   in
-  let refuse_at variable kind =
-    match var_declaration variable body with Some s -> refuse environment s kind | None -> refuse environment d.definition_value kind
+  let spelled ocaml_name =
+    spellings := ocaml_name :: !spellings;
+    ocaml_name
   in
-  let collision kind_of variable name =
-    ignore (refuse_at variable (kind_of variable name));
-    true
+  let spelling roc_spelling = spelled (if is_var roc_spelling then var_name environment roc_spelling else fst (Names.value environment.names roc_spelling)) in
+  let bind scope (node : _ located) roc_spelling =
+    let ocaml_name = spelling roc_spelling and bound_at = at node in
+    let own = if is_var roc_spelling then String.sub roc_spelling 1 (String.length roc_spelling - 1) else roc_spelling in
+    (* A name spelled so in the Roc is bound_name's refusal (Reserved_name). *)
+    if List.mem ocaml_name Names.reserved_values && ocaml_name <> own then
+      collide bound_at (Name_collision { hidden = "Stdlib." ^ ocaml_name; hidden_by = roc_spelling; ocaml_name });
+    { roc_spelling; ocaml_spelling = ocaml_name; bound_at } :: scope
   in
-  let by_name variable name =
-    if List.mem_assoc variable renames then Var_renamed_onto_name { variable; name } else Var_shadows_name name
+  (* A pattern binding a var's `$` name is bound_name's refusal (Var_in_pattern). *)
+  let bind_pattern scope (p : pattern) =
+    List.fold_left (fun scope n -> if is_var n then scope else bind scope p n) scope (pattern_binds p)
   in
-  match List.find_opt (fun (n, var) -> var <> None && List.mem (n, None) bound) bound with
-  | Some (n, Some variable) -> collision by_name variable n
-  | _ -> (
-    match moded_var_collision ~renamed:renames body with
-    | Some (variable, name) -> collision by_name variable name
-    | None -> (
-      match var_shadowing_var body with
-      | Some ((s : statement), variable) ->
-        ignore (refuse environment s (Var_shadows_var variable));
-        true
-      | None -> false))
+  (* A read of [hidden], spelled [ocaml_name], that Roc resolves to
+     [roc_target] (none: a module-level name). *)
+  let resolve scope ~hidden ~ocaml_name roc_target =
+    match List.find_opt (fun b -> b.ocaml_spelling = ocaml_name) scope with
+    | Some reached when (match roc_target with Some target -> target != reached | None -> true) ->
+      collide reached.bound_at (Name_collision { hidden; hidden_by = reached.roc_spelling; ocaml_name })
+    | _ -> ()
+  in
+  let read scope roc_spelling =
+    resolve scope ~hidden:roc_spelling ~ocaml_name:(spelling roc_spelling) (List.find_opt (fun b -> b.roc_spelling = roc_spelling) scope)
+  in
+  (* The one branch a match statement goes on in: where every other
+     returns, the result position puts the rest of the block inside it
+     (`tail_block`), so its binders scope over the rest. *)
+  let continuing (branches : branch list) =
+    if List.exists (fun (b : branch) -> always_returns b.body) branches then
+      match List.filter (fun (b : branch) -> not (always_returns b.body)) branches with [ b ] -> Some b | _ -> None
+    else None
+  in
+  let rec walk scope (e : expression) =
+    match e.shape with
+    | Variable { qualifier = None; base } -> read scope base
+    | Variable { qualifier = Some q; base } -> (
+      (* The module's own names, which the translation may spell unqualified. *)
+      let text =
+        if q = environment.module_name then Some (function_name environment ~module_name:q base)
+        else if String.contains q '.' then nominal_function environment q base
+        else None
+      in
+      match text with
+      | Some ocaml_name when not (String.contains ocaml_name '.') -> resolve scope ~hidden:(q ^ "." ^ base) ~ocaml_name:(spelled ocaml_name) None
+      | _ -> ())
+    | Lambda { parameters; body } -> walk (List.fold_left bind_pattern scope parameters) body
+    | Match { scrutinee; branches } ->
+      walk scope scrutinee;
+      List.iter
+        (fun (b : branch) ->
+          let inner = bind_pattern scope b.pattern in
+          Option.iter (walk inner) b.guard;
+          walk inner b.body)
+        branches
+    | Block statements -> walk_statements scope statements
+    | _ -> List.iter (walk scope) (parts e)
+  and walk_statements scope = function
+    | [] -> ()
+    | (s : statement) :: rest -> (
+      match s.shape with
+      | Let { pattern; bound } ->
+        walk scope bound;
+        walk_statements (bind_pattern scope pattern) rest
+      | Var { variable; initial } ->
+        walk scope initial;
+        if List.exists (fun b -> b.roc_spelling = variable) scope then collide (at s) (Var_shadows_var variable);
+        walk_statements (bind scope s variable) rest
+      | Assign { variable; assigned } ->
+        walk scope assigned;
+        read scope variable;
+        walk_statements scope rest
+      | For { item; items; body } ->
+        walk scope items;
+        walk (bind_pattern scope item) body;
+        walk_statements scope rest
+      | Expression_statement ({ shape = Match { branches; _ }; _ } as matched) ->
+        walk scope matched;
+        walk_statements (match continuing branches with Some b -> bind_pattern scope b.pattern | None -> scope) rest
+      | _ ->
+        List.iter (walk scope) (statement_parts s);
+        walk_statements scope rest)
+  in
+  walk (List.fold_left bind_pattern [] parameters) body;
+  { collisions = List.rev !collisions; ocaml_spellings = !spellings }
 
 (* A definition's text after its `let` or `and`: its name, its parameters
    with their annotated types, its result type, its body. Every
    definition starts from a fresh `definition_state`, so nothing carries
-   from the one before; a var collision is refused beside the definition's
-   other refusals, which its translation still collects. *)
+   from the one before; a collision of OCaml names (`name_resolution`)
+   is refused beside the definition's other refusals, which its
+   translation still collects, and the definition then gives no text. *)
 let definition environment (d : definition) =
   environment.per_definition <- fresh_definition_state ();
-  environment.per_definition.mentioned_names <-
-    List.concat_map
-      (fun roc ->
-        let bare = if is_var roc then String.sub roc 1 (String.length roc - 1) else roc in
-        [ bare; fst (Names.value environment.names bare) ])
-      (value_names d.definition_value);
   (* An annotated function's annotation names the types its vars' initial
      values are read by. *)
   (match (d.definition_value.shape, d.annotation) with
    | Lambda _, Some a -> environment.per_definition.annotation_types <- annotation_type_names a
    | _ -> ());
-  environment.per_definition.var_renames <- var_renames_of environment d;
-  environment.per_definition.mentioned_names <- List.map snd environment.per_definition.var_renames @ environment.per_definition.mentioned_names;
-  let var_refused = var_collision environment d in
+  environment.per_definition.var_renames <- definition_var_renames environment d;
+  (* The one place the rule for OCaml names is asked (`name_resolution`). *)
+  let resolution = name_resolution environment d in
+  environment.per_definition.mentioned_names <- resolution.ocaml_spellings;
+  List.iter (fun (bound_at, kind) -> Refusal.refuse environment.refusals kind bound_at) resolution.collisions;
+  let names_collide = resolution.collisions <> [] in
   let* name, rename_note =
     match String.rindex_opt d.definition_name '.' with
     | Some at -> (
@@ -2323,4 +2315,4 @@ let definition environment (d : definition) =
     let* typed = typed in
     Some (notes, Printf.sprintf "%s%s = %s" name typed value)
   in
-  if var_refused then None else translated
+  if names_collide then None else translated

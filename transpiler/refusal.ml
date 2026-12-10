@@ -42,10 +42,10 @@ type kind =
   | Hoist_breaks_order
   | Unannotated_function
   | Reserved_name of string
-  | Var_shadows_name of string
   | Var_shadows_var of string  (** the var's name, `$` and all *)
   | Var_in_pattern of string  (** the name, `$` and all *)
-  | Var_renamed_onto_name of { variable : string; name : string }  (** the var, `$` and all, and its names.txt rename *)
+  | Name_collision of { hidden : string; hidden_by : string; ocaml_name : string }
+      (** a read of [hidden] (a Roc name, `$` kept; the module's own `M.x`; generated code's `Stdlib.ref`) that OCaml resolves to [hidden_by], another Roc binding spelled [ocaml_name] (translate.ml, `name_resolution`) *)
   | Empty_block
   | No_item_equality of Checked_type.t option
   | Self_call_with_return
@@ -101,9 +101,8 @@ let kind_text = function
   | Hoist_breaks_order ->
     "a `?` hoisted into a `let*` ahead of something to its left that may raise, assigns an outer var, or mentions a var the hoisted operands assign"
   | Reserved_name name -> "a Roc name generated code relies on: " ^ name
-  | Var_shadows_name name -> "`var $" ^ name ^ "` and `" ^ name ^ "` in one function"
-  | Var_renamed_onto_name { variable; name } ->
-    "`var " ^ variable ^ "` renamed to `" ^ name ^ "` (port/names.txt), a name the function also uses as a plain one"
+  | Name_collision { hidden; hidden_by; ocaml_name } ->
+    "`" ^ hidden_by ^ "` and `" ^ hidden ^ "` are both OCaml's `" ^ ocaml_name ^ "`, and `" ^ hidden ^ "` is read where `" ^ hidden_by ^ "` hides it"
   | Var_in_pattern name -> "a pattern binding the var name `" ^ name ^ "` (a lambda's parameter, a branch's, a for's or a destructuring reassignment)"
   | Var_shadows_var variable -> "`var " ^ variable ^ "` declared where a `var " ^ variable ^ "` is already in scope"
   | Empty_block -> "an empty block"
@@ -151,8 +150,7 @@ let needed = function
   | Return_without_handler -> "a Return exception for the lambda or value"
   | Hoist_breaks_order -> "the exception form, each `?` in place (the definition takes it by itself)"
   | Reserved_name _ -> "a rename in port/names.txt"
-  | Var_shadows_name _ -> "a rename in port/names.txt, or one name changed in the Roc"
-  | Var_renamed_onto_name _ -> "another name for the var in port/names.txt, or the plain name changed in the Roc"
+  | Name_collision _ -> "another OCaml name for one of the two: a line in port/names.txt (or a different one), or one name changed in the Roc"
   | Var_in_pattern _ -> "a plain name in the pattern, assigned to the var after"
   | Var_shadows_var _ -> "none by design: one of the two renamed in the Roc (Roc warns of the shadowing)"
   | Empty_block -> "a block with a value"

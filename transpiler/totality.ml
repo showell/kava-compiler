@@ -49,7 +49,7 @@
    is here, `direct_tries` (which `?`s Roc evaluates eagerly) included.
    They know a var by its name, which is sound only because translate.ml
    refuses a `var` that shadows a `var` in scope, for every definition
-   (`var_checks`, Var_shadows_var). *)
+   (translate.ml's `name_resolution`, Var_shadows_var). *)
 
 open Syntax
 

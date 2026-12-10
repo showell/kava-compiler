@@ -77,7 +77,10 @@ every layer so far is cut over and the transpiler is parked (docs/PLAN.md,
   (`port/pairs.txt`), a cut-over record's grouped fields (the `Field_access`
   and `Record` cases, `position_text`).
 - **`var`**: `var_modes` (shadowing, the `for` fold, `while` loops via
-  `loops.ml`, else a `ref`); collisions in `definition`.
+  `loops.ml`, else a `ref`).
+- **OCaml names**: one rule, `name_resolution`, asked once by
+  `definition`: every read reaches in OCaml the binding it reaches in Roc,
+  else Name_collision (docs/PLAN.md, "One rule for OCaml names").
 - **`?` and `return`**: `tail`, `tail_block`, `hoist` (the result
   position: `let*`, a `return` as the value, an if with the rest as its
   else, a value lifted to a Try); `Early_return` only where a trial of the
