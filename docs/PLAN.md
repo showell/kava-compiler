@@ -629,3 +629,41 @@ locals included, so reshapes move it (is_class_name and
 parsed_class_named added; declared_name gone; the function declaration's
 own parse function; bindings folded into Option.map). The lint now asks
 for 20M steps: it spent 4.7M of the 5M default.
+
+## Handoff: the cleanup-3 branch (2026-12-10)
+
+**Done** (one commit each, gates green and resolved trees byte-identical
+after every one): the docs' overlong lines, F64.from_str's coverage line
+and the AR6 row (the cleanup-2 review's findings 8 to 10);
+Property_refusal, the one home of the refusal texts object literals and
+classes share; CQ2/CQ10, Class_desugaring builds and reads no parser
+state (class_parent, method_key, this_expression, super_method and
+member_read are Parser's, raising Fault; the class types are
+Class_desugaring's; constructor_refusal gives an option); a function
+declaration's name stored once (`'name function_shape`: a declaration's
+is `string`, an expression's `string option`); Parser.function_name, the
+one home of the `function*` and name checks, and function_rest's
+positional state as its cursor; a class name parsed twice is an
+invalid_arg invariant, not a silent replace; parser_basics.mli (CQ5's
+rest; ast.mli declined: it would repeat the types and hide nothing);
+renames Outside_members -> Outside_class_members and layout.lexical ->
+lexical_names.
+
+**Not done:** CQ6 (token.opens into the template kinds' payload). It
+changes Lexer.token, the one hand type the transpiler's generated parser
+reads (port/cut_over_shapes.txt maps Lexer.Token onto it), so it waits
+until the transpiler lane says how its harness meets the hand Lexer.
+Scope_layout.block_scope, also called for a switch's cases (the review's
+finding 7, awkward rather than misleading). `shale
+scripts/oracle_coverage.shale` stops in declared_faults (a nil match at
+its line 196) on master's compiler/ too, so the fault-text counts were
+not re-read on this branch.
+
+**Held counts:** inputs 1363, tokens 154564, number report 13 sites,
+warnings-off lists unchanged, 6 names held for the owner. Compiler checks
+195 -> 203 (function_name's). The name lint 824 -> 830: it counts every
+line-start `let` and `and`, type lines included (property_refusal.ml's
+refusal_text; Parser's refuse_class, class_parent, method_key,
+this_expression, super_method, member_read and function_name in, with
+their locals; class_refused and the old copies out; Ast's
+`and declared_function`; super_member).
