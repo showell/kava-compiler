@@ -6,7 +6,8 @@
 --
 -- Gate 1 builds (dune; warnings are errors in the dune flags), gate 2 runs
 -- the support library's tests, gate 3 compares the port's resolved trees
--- with every oracle (the token and unresolved-tree oracles retired), gate 4 runs the transpiler again and requires
+-- with every oracle (the token and unresolved-tree oracles retired) and
+-- checks every input's tokens against its source, gate 4 runs the transpiler again and requires
 -- generated/ byte for byte (none is generated now: it says so); any failing stops the run. The freshness line
 -- warns when the Roc parser has moved since the oracles were written, and
 -- never fails. The numbers line counts the sites where the port's numbers
@@ -83,11 +84,19 @@ function compare_oracle(what, driver)
   return nil
 end
 
--- Gate 3: the resolved trees against their oracles, the end-to-end proof.
--- The token and unresolved-tree oracles retired once the layer after each
+-- Gate 3: the resolved trees against their oracles, the end-to-end proof;
+-- then every input's tokens against its source, which needs no oracle. The
+-- token and unresolved-tree oracles retired once the layer after each
 -- matched its own (docs/GATES.md).
 function compare_oracles()
   compare_oracle("resolved trees", "driver/compare_resolved_trees.exe")
+  local r = run({"dune", "exec", "--root", ".", "--no-build", "driver/check_token_invariants.exe", "--", "oracles/inputs", "oracles/extra"}, {timeout_ms = 120000, tail = 10})
+  local m = re_find(r.out, "token invariants: [^\n]*")
+  if r.code ~= 0 or m == nil then
+    print(r.out)
+    fail(WHO .. ": 3 token invariants failed")
+  end
+  print("ok   3 " .. m.text .. " (" .. r.ms .. " ms)")
   return nil
 end
 

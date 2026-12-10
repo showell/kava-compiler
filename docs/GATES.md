@@ -48,6 +48,21 @@ the first file that fails and says how many passed before it, and the gate
 also fails unless the inputs compared are as many as `oracles/MANIFEST`'s
 `inputs` line says.
 
+Then **the token invariants**, which need no oracle
+(`driver/check_token_invariants.exe`, its header states each rule): every
+input under `oracles/inputs` and `oracles/extra` is lexed, and each token
+must agree with its source. Its line and column name one byte of the text;
+the source there is the token (a name's or a punctuator's spelling, a
+number's longest text and its value bit for bit, a string's or a template
+piece's text with the escapes decoded, a template piece's `opens` at the
+first unescaped backquote or `${`); the gap before it holds only blanks and
+comments; it is New_line exactly when it is the first or a newline lies in
+that gap; and End is the one last token, at the text's end. That holds for
+every input what the token oracle held, the inputs whose parse faults
+included, whose tokens no tree shows. Planted by hand when it was written:
+a template piece's column one past its `}`, and New_line on every `)`;
+each failed it, naming the token and the rule.
+
 **The policy: a layer's oracle retires once the next layer matches its
 own; the final layer's oracle stays as the end-to-end proof.** An
 intermediate oracle is scaffolding: it lets a layer be held while the
@@ -57,10 +72,10 @@ for no reason, so it goes, and that shape is free to change. Under it, the
 token oracle (`.tokens`, the lexer's every token) and the unresolved-tree
 oracle (`.tree-unresolved`, the parser's tree before Resolve) retired; the
 resolved trees are the end-to-end proof for now. What each held that the
-resolved trees don't is a test in test/test_compiler.ml now: the tokens'
-fields no tree shows (a token's kind and spelling, the line break before
-it, a template piece's opening place, columns in bytes), each beside its
-near miss. The unresolved trees held nothing more than which of Parser
+resolved trees don't is held by the token invariants above, for every
+input, and by test/test_compiler.ml's token checks, which spell out each
+field (a token's kind and spelling, the line break before it, a template
+piece's opening place, columns in bytes) beside its near miss. The unresolved trees held nothing more than which of Parser
 and Resolve a wrong slot came from. Faults lost nothing: a resolved tree
 prints the lexer's or the parser's fault with its position, and the
 lexer-fault inputs in `oracles/extra` keep their `.tree` oracles.
