@@ -566,5 +566,17 @@ let () =
   in
   check "`==` on a declared union calls its derived equality"
     (text = Some "(Equality.break_is_eq (a) (b))" && compared.equality_wanted = [ "Lex.Break" ]);
+  (* An inner read of a chain, untyped by the checker, takes its declared field's type. *)
+  let parsed_module =
+    { module_name = "P"; definitions = []; expects = 0;
+      type_declarations =
+        [ { type_declaration_span = None; named_for = None; type_name = "Parsed"; type_parameters = [ "a" ];
+            definition = node (Type_record [ { field_name = "parser"; field_type = node (Type_name "P.State") }; { field_name = "value"; field_type = node (Type_variable "a") } ]) } ] }
+  in
+  let chain_environment = { (environment ()) with equality_declared = Equality.declared_types [ parsed_module ] } in
+  let parsed_of x = Checked_type.Applied { constructor = "P.Parsed"; arguments = [ Checked_type.Named x ] } in
+  check "a declared field's type is the chain's inner type" (Translate.declared_field_type chain_environment "parser" (parsed_of "Str") = Some (Checked_type.Named "P.State"));
+  check "a type variable's field takes the argument" (Translate.declared_field_type chain_environment "value" (parsed_of "Str") = Some (Checked_type.Named "Str"));
+  check "an undeclared field has no type" (Translate.declared_field_type chain_environment "nothing" (parsed_of "Str") = None);
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

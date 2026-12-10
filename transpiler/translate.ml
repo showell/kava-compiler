@@ -172,7 +172,37 @@ let checked_type environment (node : _ located) =
 let rec value_type environment (e : expression) =
   match e.shape with
   | Parenthesized inner | Negate inner -> value_type environment inner
+  | Field_access { record; field } when checked_type environment e = None ->
+    (* The checker gives an inner read of a chain (`bound.parser` in
+       `bound.parser.functions`) no type: the record's declared field says it. *)
+    Option.bind (value_type environment record) (declared_field_type environment field)
   | _ -> checked_type environment e
+
+(* A field's type, from the declaration of the record type it is read from:
+   `ParserBasics.Parsed(Ast.Pattern)`'s `parser` is `ParserBasics.State`. *)
+and declared_field_type environment field (record : Checked_type.t) =
+  let qualified, arguments =
+    match record with
+    | Named n -> (Some n, [])
+    | Applied { constructor; arguments } -> (Some constructor, arguments)
+    | _ -> (Equality.resolve environment.equality_declared record, [])
+  in
+  Option.bind qualified (fun q ->
+      match List.find_opt (fun (d : Equality.declared) -> d.qualified = q) environment.equality_declared with
+      | Some { declaration = { definition = { shape = Type_record fields; _ }; type_parameters; _ }; module_name; _ } ->
+        let substitution = List.combine type_parameters (List.filteri (fun i _ -> i < List.length type_parameters) arguments) in
+        let rec convert (t : type_expression) : Checked_type.t option =
+          match t.shape with
+          | Type_variable v -> List.assoc_opt v substitution
+          | Type_name n -> Some (Named (if String.contains n '.' || not (String.length n > 0 && n.[0] >= 'A' && n.[0] <= 'Z') || List.mem n [ "U8"; "U32"; "U64"; "I64"; "F64"; "Str"; "Bool"; "Dec" ] then n else module_name ^ "." ^ n))
+          | Type_apply { constructor; arguments } -> (
+            let converted = List.map convert arguments in
+            if List.mem None converted then None else Some (Applied { constructor; arguments = List.filter_map Fun.id converted }))
+          | _ -> None
+        in
+        if List.length substitution <> List.length type_parameters then None
+        else Option.bind (List.find_opt (fun f -> f.field_name = field) fields) (fun f -> convert f.field_type)
+      | _ -> None)
 
 (* The support library module for a builtin Roc module. *)
 let library_module = function
