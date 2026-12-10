@@ -16,7 +16,7 @@ let rec names_read (e : expression) =
   | Method_call { receiver; arguments; _ } -> all (receiver :: arguments)
   | Field_access { record; _ } -> names_read record
   | Binary { left; right; _ } -> all [ left; right ]
-  | Not e | Parenthesized e | Try_or_return e | Crash e -> names_read e
+  | Not e | Negate e | Parenthesized e | Try_or_return e | Crash e -> names_read e
   | If { condition; then_branch; else_branch } -> all (condition :: then_branch :: Option.to_list else_branch)
   | Match { scrutinee; branches } -> all (scrutinee :: List.map (fun b -> b.body) branches)
   | Lambda { body; _ } -> names_read body

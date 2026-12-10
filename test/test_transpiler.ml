@@ -215,5 +215,41 @@ let () =
       (node (Type_record [ { field_name = "end"; field_type = u8 }; { field_name = "at"; field_type = u8 } ]))
   in
   check "a record field `end` is declared end_" (record_text = Some "{ end_ : int; at : int }");
+  (* Milestone 4's rules, each beside a near miss. *)
+  let type_of t = Translate.type_text (environment ()) t in
+  check "Box(U8) is int" (type_of (node (Type_apply { constructor = "Box"; arguments = [ u8 ] })) = Some "int");
+  check "Boxes(U8) is refused"
+    (let environment = environment () in
+     ignore (Translate.type_text environment (node (Type_apply { constructor = "Boxes"; arguments = [ u8 ] })));
+     kinds environment = [ Refusal.Unknown_type "Boxes" ]);
+  check "a type variable is 'a" (type_of (node (Type_variable "a")) = Some "'a");
+  check "M.At(U8) is int at" (type_of (node (Type_apply { constructor = "M.At"; arguments = [ u8 ] })) = Some "int at");
+  check "Other.Pair(U8, U8) is (int, int) Other.pair"
+    (type_of (node (Type_apply { constructor = "Other.Pair"; arguments = [ u8; u8 ] })) = Some "(int, int) Other.pair");
+  let generic parameters =
+    Translate.type_declaration (environment ())
+      { type_declaration_span = None; type_name = "At"; type_parameters = parameters;
+        definition = node (Type_record [ { field_name = "printed"; field_type = node (Type_variable "a") } ]) }
+  in
+  check "At(a) is 'a at" (generic [ "a" ] = Some "'a at = { printed : 'a }");
+  check "At(a, b) is ('a, 'b) at" (generic [ "a"; "b" ] = Some "('a, 'b) at = { printed : 'a }");
+  let negate type_text = text_of ~types:[ (9, type_text) ] (node (Negate (node ~line:9 (Variable { qualifier = None; base = "n" })))) in
+  check "-n on an I64 is I64.negate" (negate "I64" = "(I64.negate (n))");
+  check "-n on a U64 is refused"
+    (let environment = environment ~types:[ (9, "U64") ] () in
+     ignore (Translate.expression environment (node (Negate (node ~line:9 (Variable { qualifier = None; base = "n" })))));
+     kinds environment = [ Refusal.Operator_on_type (Some (Checked_type.Named "U64")) ]);
+  let inline_pattern =
+    node (Tag_pattern { tag = "Local"; payloads = [ node (Record_pattern [ ("hops", node (Binding "hops")) ]) ] })
+  in
+  check "Local({ hops }) is an inline record pattern"
+    (Translate.pattern (environment ()) inline_pattern = Some "Local { hops = hops; _ }");
+  check "Ok({ hops }) is not an inline record (it needs the record's type)"
+    (let environment = environment () in
+     ignore (Translate.pattern environment (node (Tag_pattern { tag = "Ok"; payloads = [ node (Record_pattern [ ("hops", node (Binding "hops")) ]) ] })));
+     kinds environment = [ Refusal.Pattern_parameter ]);
+  check "Local({ hops: h }) builds an inline record"
+    (text_of (node (Call { callee = node (Tag "Local"); arguments = [ node (Record { base = None; fields = [ { label = "hops"; value = variable "h" } ] }) ] }))
+    = "(Local { hops = h })");
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

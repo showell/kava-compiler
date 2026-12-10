@@ -77,6 +77,13 @@ let record_alias environment (checked : Checked_type.t) =
   | Record { fields; record_is_open = false } ->
     let names = List.sort compare (List.map fst fields) in
     List.find_map (fun (alias, alias_fields) -> if alias_fields = names then own alias else None) environment.record_aliases
+  | Applied { constructor; _ } -> (
+    (* A generic record alias, `AstLines.At(Str)`: the alias names the fields. *)
+    match String.rindex_opt constructor '.' with
+    | Some at when String.sub constructor 0 at = environment.module_name ->
+      let base = String.sub constructor (at + 1) (String.length constructor - at - 1) in
+      if List.mem_assoc base environment.record_aliases then own base else None
+    | _ -> None)
   | _ -> None
 
 (* Whether more than one declared record has the field, so a read of it
@@ -102,7 +109,9 @@ let checked_type environment (node : _ located) =
 (* An expression's type, looking through parentheses, which the checker
    gives no node of their own. *)
 let rec value_type environment (e : expression) =
-  match e.shape with Parenthesized inner -> value_type environment inner | _ -> checked_type environment e
+  match e.shape with
+  | Parenthesized inner | Negate inner -> value_type environment inner
+  | _ -> checked_type environment e
 
 (* The support library module for a builtin Roc module. *)
 let library_module = function
@@ -206,7 +215,7 @@ let parts (e : expression) =
   | Method_call { receiver; arguments; _ } -> receiver :: arguments
   | Field_access { record; _ } -> [ record ]
   | Binary { left; right; _ } -> [ left; right ]
-  | Not e | Parenthesized e | Try_or_return e | Crash e -> [ e ]
+  | Not e | Negate e | Parenthesized e | Try_or_return e | Crash e -> [ e ]
   | If { condition; then_branch; else_branch } -> condition :: then_branch :: Option.to_list else_branch
   | Match { scrutinee; branches } -> scrutinee :: List.map (fun (b : branch) -> b.body) branches
   | Lambda { body; _ } -> [ body ]
@@ -282,6 +291,17 @@ let rec pattern ?expected ?builtin environment (p : pattern) : string option =
   | Wildcard -> Some "_"
   | Tag_pattern { tag = "True"; payloads = [] } -> Some "true"
   | Tag_pattern { tag = "False"; payloads = [] } -> Some "false"
+  | Tag_pattern { tag; payloads = [ { shape = Record_pattern fields; _ } ] } when tag <> "Ok" && tag <> "Err" ->
+    (* A tag whose one payload is a record is OCaml's inline record:
+       `Local({ hops, index })` is `Local { hops = hops; index = index; _ }`. *)
+    let field (label, bound) =
+      let* bound = pattern environment bound in
+      Some (fst (Names.value environment.names label) ^ " = " ^ bound)
+    in
+    let fields = all (List.map field fields) in
+    let* constructor = constructor environment p tag in
+    let* fields = fields in
+    Some (Printf.sprintf "%s { %s; _ }" constructor (String.concat "; " fields))
   | Tag_pattern { tag; payloads } -> (
     (* Inside `Err(...)` of a builtin's result, the builtin's own error name. *)
     let builtin_error = Option.bind builtin (fun builtin -> Names.builtin_error environment.names ~builtin tag) in
@@ -372,6 +392,18 @@ let rec expression environment (e : expression) : string option =
   | Tag "True" -> Some "true"
   | Tag "False" -> Some "false"
   | Tag tag -> constructor environment e tag
+  | Call { callee = { shape = Tag tag; _ }; arguments = [ { shape = Record { base = None; fields }; _ } ] }
+    when tag <> "Ok" && tag <> "Err" ->
+    (* A tag whose one payload is a record is OCaml's inline record. *)
+    let fields =
+      all
+        (List.map
+           (fun f -> Option.map (fun v -> fst (Names.value environment.names f.label) ^ " = " ^ v) (read f.value))
+           fields)
+    in
+    let* constructor = constructor environment e tag in
+    let* fields = fields in
+    Some (Printf.sprintf "(%s { %s })" constructor (String.concat "; " fields))
   | Call { callee = { shape = Tag tag; _ }; arguments } ->
     let arguments = all (List.map read arguments) in
     let* constructor = constructor environment e tag in
@@ -491,6 +523,15 @@ let rec expression environment (e : expression) : string option =
     let* inner = read inner in
     Some (parenthesized ("not " ^ parenthesized inner))
   | Parenthesized inner -> read inner
+  | Negate inner -> (
+    (* Unary `-` by the operand's type, through the library's checked negate. *)
+    let operand_type = value_type environment inner in
+    let text = read inner in
+    match operand_type with
+    | Some (Named ("I64" | "F64" as library)) ->
+      let* text = text in
+      Some (parenthesized (library ^ ".negate " ^ parenthesized text))
+    | other -> refuse_after_parts (Operator_on_type other))
   | If { condition; then_branch; else_branch } -> (
     let condition = read condition and then_branch = read then_branch in
     let else_branch = Option.map read else_branch in
@@ -652,6 +693,10 @@ let rec type_text environment (t : type_expression) : string option =
       let local = Names.type_name environment.names base in
       Some (if qualifier = environment.module_name then local else ocaml_module qualifier ^ "." ^ local)
     | None -> refuse (Unknown_type name))
+  | Type_variable name -> Some ("'" ^ name)
+  | Type_apply { constructor = "Box"; arguments = [ boxed ] } ->
+    (* Box is nothing in OCaml, whose values are boxed already (docs/PLAN.md). *)
+    type_text environment boxed
   | Type_apply { constructor = "List"; arguments = [ item ] } ->
     let* item = type_text environment item in
     Some (item ^ " Rlist.t")
@@ -660,6 +705,17 @@ let rec type_text environment (t : type_expression) : string option =
     let* ok = ok in
     let* error = error in
     Some (Printf.sprintf "(%s, %s) result" ok error)
+  | Type_apply { constructor; arguments } when String.contains constructor '.' -> (
+    (* A generic alias, ours or another module's: `At(Str)` is `Rstr.t at`. *)
+    let at = String.rindex constructor '.' in
+    let qualifier = String.sub constructor 0 at
+    and base = String.sub constructor (at + 1) (String.length constructor - at - 1) in
+    let local = Names.type_name environment.names base in
+    let path = if qualifier = environment.module_name then local else ocaml_module qualifier ^ "." ^ local in
+    let* arguments = all (List.map (type_text environment) arguments) in
+    match arguments with
+    | [ one ] -> Some (one ^ " " ^ path)
+    | many -> Some ("(" ^ String.concat ", " many ^ ") " ^ path))
   | Type_apply { constructor; _ } -> refuse (Unknown_type constructor)
   | Type_function _ -> refuse Function_type_in_type
   | Type_record fields ->
@@ -696,11 +752,12 @@ let rec type_text environment (t : type_expression) : string option =
 
 (* A type declaration's `name = body`, for one `type ... and ...` group. *)
 let type_declaration environment (d : type_declaration) =
-  match d.type_parameters with
-  | [] ->
-    let* body = type_text environment d.definition in
-    Some (Printf.sprintf "%s = %s" (Names.type_name environment.names d.type_name) body)
-  | _ -> refuse environment d.definition Type_with_parameters
+  let* body = type_text environment d.definition in
+  let name = Names.type_name environment.names d.type_name in
+  match List.map (fun p -> "'" ^ p) d.type_parameters with
+  | [] -> Some (Printf.sprintf "%s = %s" name body)
+  | [ one ] -> Some (Printf.sprintf "%s %s = %s" one name body)
+  | many -> Some (Printf.sprintf "(%s) %s = %s" (String.concat ", " many) name body)
 
 (* The deepest nesting of blocks inside an expression. *)
 let rec nesting (e : expression) =

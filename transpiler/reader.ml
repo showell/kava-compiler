@@ -33,6 +33,7 @@ let rec type_expression context (node : Flat_tree.node) : type_expression =
   let unread_type () = unread context node Refusal.In_type (fun k -> Unread_type k) in
   match (node.kind, node.children, attribute node "name") with
   | "ty", [], Some name -> located node (Type_name name)
+  | "ty-var", [], None when attribute node "raw" <> None -> located node (Type_variable (Option.get (attribute node "raw")))
   | "ty-apply", { kind = "ty"; children = []; attributes = [ ("name", constructor) ]; _ } :: arguments, _ ->
     located node (Type_apply { constructor; arguments = List.map (type_expression context) arguments })
   | "ty-fn", (_ :: _ as all), _ ->
@@ -140,6 +141,7 @@ let rec expression context (node : Flat_tree.node) : expression =
     | Some operator -> located node (Binary { operator; left = read left; right = read right })
     | None -> unread_expression ())
   | "unary", [ operand ] when attribute node "value" = Some "!" -> located node (Not (read operand))
+  | "unary", [ operand ] when attribute node "value" = Some "-" -> located node (Negate (read operand))
   | "e-tuple", [ inner ] -> located node (Parenthesized (read inner))
   | "e-if-then-else", [ condition; then_branch; else_branch ] ->
     located node
@@ -247,7 +249,13 @@ let roc_module refusals (file : Flat_tree.file) =
               {
                 type_declaration_span = item.span;
                 type_name = Option.get (attribute header "name");
-                type_parameters = List.map (fun (p : Flat_tree.node) -> Option.value (attribute p "name") ~default:p.kind) parameters;
+                type_parameters =
+                  List.map
+                    (fun (p : Flat_tree.node) ->
+                      match (attribute p "raw", attribute p "name") with
+                      | Some name, _ | None, Some name -> name
+                      | None, None -> p.kind)
+                    parameters;
                 definition = type_expression context body;
               }
               :: !type_declarations

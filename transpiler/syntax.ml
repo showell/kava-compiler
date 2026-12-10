@@ -27,6 +27,7 @@ and type_shape =
   | Type_function of { parameters : type_expression list; result : type_expression }
   | Type_record of record_field_type list
   | Type_tag_union of tag_type list
+  | Type_variable of string  (** `a` in `At(a)` *)
   | Unread_type of string
 
 and record_field_type = { field_name : string; field_type : type_expression }
@@ -72,6 +73,7 @@ and expression_shape =
   | Field_access of { record : expression; field : string }
   | Binary of { operator : binary_operator; left : expression; right : expression }
   | Not of expression
+  | Negate of expression  (** unary `-` *)
   | Parenthesized of expression
   | If of { condition : expression; then_branch : expression; else_branch : expression option }
   | Match of { scrutinee : expression; branches : branch list }
