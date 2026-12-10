@@ -93,3 +93,7 @@ let expression_type (index : index) span =
   match Hashtbl.find_opt index span with
   | None -> None
   | Some typed -> List.find_map (fun t -> if t.typed_category = Expression then Some t.checked else None) typed
+let pattern_type (index : index) span =
+  match Hashtbl.find_opt index span with
+  | None -> None
+  | Some typed -> List.find_map (fun t -> if t.typed_category = Pattern then Some t.checked else None) typed

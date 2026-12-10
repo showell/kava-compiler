@@ -30,7 +30,13 @@ let run ~roc_path ~flat_path ~types_path ~names_path ~roc_version =
   match Reader.roc_module refusals file with
   | None -> Refusal.print_report ~file_name ~source_lines (Refusal.all refusals)
   | Some roc_module ->
-    let environment = { Translate.refusals; types = index; names; module_name = roc_module.module_name } in
+    let environment = {
+        Translate.refusals;
+        types = index;
+        names;
+        module_name = roc_module.module_name;
+        record_aliases = Translate.record_aliases roc_module;
+      } in
     let translated_types = List.filter_map (Translate.type_declaration environment) roc_module.type_declarations in
     let translated_definitions = List.filter_map (Translate.definition environment) roc_module.definitions in
     Refusal.print_report ~file_name ~source_lines (Refusal.all refusals);

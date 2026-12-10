@@ -13,7 +13,36 @@ type environment = {
   types : Checked_types.index;
   names : Names.t;
   module_name : string;
+  record_aliases : (string * string list) list;
+      (** each record alias the module declares, by its Roc name, with its field names sorted *)
 }
+
+(* The record aliases a module declares, for [environment]. *)
+let record_aliases (m : roc_module) =
+  List.filter_map
+    (fun (d : type_declaration) ->
+      match d.definition.shape with
+      | Type_record fields -> Some (d.type_name, List.sort compare (List.map (fun f -> f.field_name) fields))
+      | _ -> None)
+    m.type_declarations
+
+(* The declared record alias a checked type is: by its name, or by its
+   shape's field names when the checker printed the shape. *)
+let record_alias environment (checked : Checked_type.t) =
+  let prefix = environment.module_name ^ "." in
+  match checked with
+  | Named name when String.length name > String.length prefix && String.sub name 0 (String.length prefix) = prefix ->
+    let base = String.sub name (String.length prefix) (String.length name - String.length prefix) in
+    if List.mem_assoc base environment.record_aliases then Some base else None
+  | Record { fields; record_is_open = false } ->
+    let names = List.sort compare (List.map fst fields) in
+    List.find_map (fun (alias, alias_fields) -> if alias_fields = names then Some alias else None) environment.record_aliases
+  | _ -> None
+
+(* Whether more than one declared record has the field, so a read of it
+   must say which record type it reads. *)
+let field_is_shared environment field =
+  List.length (List.filter (fun (_, fields) -> List.mem field fields) environment.record_aliases) > 1
 
 let refuse environment node kind =
   Refusal.refuse environment.refusals kind node;
@@ -135,7 +164,20 @@ let rec expression environment (e : expression) : string option =
     Some (String.concat " " (callee :: List.map parenthesized arguments))
   | Call _ -> refuse Computed_call
   | Method_call _ -> refuse Method_call
-  | Field_access _ -> refuse Field_read
+  | Field_access { record; field } -> (
+    match checked_type environment record with
+    | None -> refuse Field_read
+    | Some checked -> (
+      match record_alias environment checked with
+      | None -> refuse (Anonymous_record checked)
+      | Some alias ->
+        let* text = read record in
+        let receiver =
+          if field_is_shared environment field then
+            Printf.sprintf "(%s : %s)" text (Names.type_name environment.names alias)
+          else parenthesized text
+        in
+        Some (receiver ^ "." ^ fst (Names.value environment.names field))))
   | Binary { operator = (And | Or) as operator; left; right } ->
     let left = read left and right = read right in
     let* left = left in
@@ -187,8 +229,26 @@ let rec expression environment (e : expression) : string option =
   | Match _ -> refuse Match
   | Lambda _ -> refuse Inner_lambda
   | Block statements -> block environment statements
-  | Record { base = None; _ } -> refuse Record_literal
-  | Record { base = Some _; _ } -> refuse Record_update
+  | Record { base; fields } -> (
+    match checked_type environment e with
+    | None -> refuse (if base = None then Record_literal else Record_update)
+    | Some checked -> (
+      match record_alias environment checked with
+      | None -> refuse (Anonymous_record checked)
+      | Some alias ->
+        let base = Option.map read base in
+        let fields =
+          all
+            (List.map
+               (fun f -> Option.map (fun v -> fst (Names.value environment.names f.label) ^ " = " ^ v) (read f.value))
+               fields)
+        in
+        let* fields = fields in
+        let* base = match base with None -> Some None | Some b -> Option.map Option.some b in
+        let with_base = match base with None -> "" | Some b -> parenthesized b ^ " with " in
+        Some
+          (Printf.sprintf "({ %s%s } : %s)" with_base (String.concat "; " fields)
+             (Names.type_name environment.names alias))))
   | List_literal [] -> Some "Rlist.empty"
   | List_literal items ->
     let* items = all (List.map read items) in
@@ -305,6 +365,18 @@ let definition environment (d : definition) =
     let parameter (p : pattern) =
       match p.shape with
       | Binding n -> Some (fst (Names.value environment.names n))
+      | Record_pattern fields -> (
+        let checked = Option.bind p.span (Checked_types.pattern_type environment.types) in
+        match Option.bind checked (record_alias environment) with
+        | None -> refuse environment p Pattern_parameter
+        | Some alias ->
+          let field (label, (bound : pattern)) =
+            match bound.shape with
+            | Binding n -> Some (fst (Names.value environment.names label) ^ " = " ^ fst (Names.value environment.names n))
+            | _ -> refuse environment bound Pattern_parameter
+          in
+          let* fields = all (List.map field fields) in
+          Some (Printf.sprintf "({ %s } : %s)" (String.concat "; " fields) (Names.type_name environment.names alias)))
       | _ -> refuse environment p Pattern_parameter
     in
     let parameters = all (List.map parameter parameters) in
