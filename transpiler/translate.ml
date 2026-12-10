@@ -2046,6 +2046,8 @@ let name_resolution environment (d : definition) : name_resolution =
     (* A name spelled so in the Roc is bound_name's refusal (Reserved_name). *)
     if List.mem ocaml_name Names.reserved_values && ocaml_name <> own then
       collide bound_at (Name_collision { hidden = "Stdlib." ^ ocaml_name; hidden_by = roc_spelling; ocaml_name });
+    if String.ends_with ~suffix:Names.derived_equality_suffix ocaml_name then
+      collide bound_at (Name_collision { hidden = "a derived equality, " ^ ocaml_name; hidden_by = roc_spelling; ocaml_name });
     { roc_spelling; ocaml_spelling = ocaml_name; bound_at; in_roc_scope } :: scope
   in
   (* A pattern binding a var's `$` name is bound_name's refusal (Var_in_pattern). *)

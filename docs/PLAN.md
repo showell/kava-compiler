@@ -184,6 +184,15 @@ before any text is emitted:
   parameter `lines` and the var share a spelling, but the parameter is
   never read again, so nothing differs; refusing every pair in scope
   together would refuse this accepted idiom.
+- **Names the emitted text calls.** Names.reserved_values is exactly the
+  Stdlib values the templates call unqualified (`not`, `ref`, `raise`):
+  a test scans the string literals of translate.ml, loops.ml and
+  equality.ml and fails on a call missing from the list or a listed name
+  none calls. A derived equality of the module's own type is called
+  unqualified too (`token_kind_is_eq`), so a binding spelled `*_is_eq` is
+  refused. Everything else the text calls is qualified (`Rlist.`,
+  `Crash.`) or a generated binder whose scope holds generated text only
+  (`value`, `error`, `repacked`).
 - **Targets OCaml can bind.** A port/names.txt target is emitted as
   written, so `Names.read` refuses one that is a keyword or no identifier
   (`Names.is_ocaml_identifier`), naming the file's line.

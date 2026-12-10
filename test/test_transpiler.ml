@@ -927,6 +927,69 @@ let () =
   check "a names.txt target that is a keyword is refused" (names_file "# a comment\nM.f:$a type\n");
   check "one that is not an identifier is refused" (names_file "M.f:$a state-2\n");
   check "a plain target, a primed one and a constructor are read" (not (names_file "M.f:$a type_\nM.g:$b state'\nList.find_first.NotFound No_match\n"));
+  (* The unqualified names the emitter's templates call. Every string
+     literal of translate.ml, loops.ml and equality.ml is read, and each
+     lowercase name in it in a call's place (before ` (` or ` %`, or at a
+     literal's end before a space: `"not "`) is listed. A name is either an
+     OCaml keyword, one of Names.reserved_values (which name_resolution
+     keeps every binding off), or prose in a marker or report text. A new
+     name fails here until it is put in one of the three. *)
+  let literals path =
+    let text = In_channel.with_open_bin path In_channel.input_all in
+    let n = String.length text in
+    let found = ref [] in
+    let rec scan i =
+      if i >= n then ()
+      else if text.[i] = '\'' && i + 2 < n && text.[i + 1] = '"' && text.[i + 2] = '\'' then scan (i + 3)
+      else if text.[i] = '"' then (
+        let buffer = Buffer.create 16 in
+        let rec inside j =
+          if j >= n then j
+          else if text.[j] = '\\' && j + 1 < n then (Buffer.add_char buffer ' '; inside (j + 2))
+          else if text.[j] = '"' then j + 1
+          else (Buffer.add_char buffer text.[j]; inside (j + 1))
+        in
+        let next = inside (i + 1) in
+        found := Buffer.contents buffer :: !found;
+        scan next)
+      else scan (i + 1)
+    in
+    scan 0;
+    !found
+  in
+  let called_names literal =
+    let n = String.length literal in
+    let is_name_char c = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c = '_' || c = '\'' in
+    let rec words i acc =
+      if i >= n then acc
+      else if literal.[i] >= 'a' && literal.[i] <= 'z' || literal.[i] = '_' then (
+        let j = ref i in
+        while !j < n && is_name_char literal.[!j] do incr j done;
+        let before = if i = 0 then ' ' else literal.[i - 1] in
+        (* `%slet`: the conversion's letter is no part of the name. *)
+        let word = if before = '%' then String.sub literal (i + 1) (!j - i - 1) else String.sub literal i (!j - i) in
+        let in_call_place =
+          (!j + 1 < n && literal.[!j] = ' ' && (literal.[!j + 1] = '(' || literal.[!j + 1] = '%'))
+          || (!j + 1 = n && literal.[!j] = ' ')
+        in
+        let qualified = before = '.' || before = '~' || before = '\'' || is_name_char before in
+        words !j (if in_call_place && not qualified && word <> "" && word <> "_" then word :: acc else acc))
+      else words (i + 1) acc
+    in
+    words 0 []
+  in
+  let emitted_calls =
+    List.sort_uniq compare
+      (List.concat_map (fun file -> List.concat_map called_names (literals ("../transpiler/" ^ file))) [ "translate.ml"; "loops.ml"; "equality.ml" ])
+  in
+  (* Words of marker and report texts: `(Roc line %d)`, `port-suspect %d`,
+     `blocks %d deep`, `all but `, `%s only %s`, `reads %s`. *)
+  let prose = [ "blocks"; "but"; "line"; "only"; "reads"; "suspect" ] in
+  let unlisted = List.filter (fun w -> not (Names.is_keyword w || List.mem w Names.reserved_values || List.mem w prose)) emitted_calls in
+  if unlisted <> [] then Printf.printf "unlisted emitted names: %s\n" (String.concat " " unlisted);
+  check "every unqualified name the emitter calls is a keyword, reserved or prose" (unlisted = []);
+  check "and every reserved name is one it calls" (List.for_all (fun r -> List.mem r emitted_calls) Names.reserved_values);
+
   (* Last round's untested rules. *)
   check "`{}` as a type is unit" (type_of (node (Type_record [])) = Some "unit");
   check "a record type with fields is a record" (type_of (node (Type_record [ { field_name = "a"; field_type = u8 } ])) = Some "{ a : int }");
@@ -1659,5 +1722,10 @@ let () =
        (Translate.definition environment
           (function_definition "f" "x" (node (Block [ var "$a" (variable "x"); hiding; set "$b" (named_call "g" [ variable "$b" ]); value (named_call "h" [ variable "$a"; variable "$b" ]) ]))));
      List.map (fun (r : Refusal.t) -> r.node_id) (Refusal.all environment.refusals) = [ hiding.id ]);
+  (* A derived equality of the module's own type is called unqualified
+     (`token_kind_is_eq`): a binding spelled `*_is_eq` would hide it. *)
+  let binds name = resolved [] (node (Block [ bind name (variable "x"); value (variable name) ])) in
+  check "a binding spelled token_is_eq: refused" (refused_alone (collision "a derived equality, token_is_eq" "token_is_eq" "token_is_eq") (binds "token_is_eq"));
+  check "token_equal: translated" (translated_with "let token_equal = x in" (binds "token_equal"));
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

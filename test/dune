@@ -1,5 +1,5 @@
 (tests
  (names test_roc test_transpiler test_compiler)
- (deps %{project_root}/docs/builtins.md)
+ (deps %{project_root}/docs/builtins.md %{project_root}/transpiler/translate.ml %{project_root}/transpiler/loops.ml %{project_root}/transpiler/equality.ml)
  (libraries roc transpiler compiler)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
