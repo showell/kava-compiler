@@ -29,10 +29,20 @@ type expression = Number of float * Lexer.spelling | Text of Rstr.t | Template o
 
 and element = Single of expression | Spread of expression * Lexer.source_position
 
-(* A function: its name (None when it is anonymous), its parameters, its
-   locals (every name its scope declares, its parameters first), its body, whether a function inside it captures its scope, its
-   form and where it starts. *)
-and function_definition = { name : Rstr.t option; parameters : parameters; locals : Rstr.t list; statements : statement list; captures : bool; form : form; position : Lexer.source_position }
+(* A function: its name, of type ['name]; its parameters; its locals
+   (every name its scope declares, its parameters first); its body;
+   whether a function inside it captures its scope; its form; and where it
+   starts. A declaration's name is required and an expression's is not, so
+   each has its own ['name] (function_definition, declared_function) and the
+   name is stored once. *)
+and 'name function_shape = { name : 'name; parameters : parameters; locals : Rstr.t list; statements : statement list; captures : bool; form : form; position : Lexer.source_position }
+
+(* A function expression's, a method's or a class's function: its name is
+   None when it is anonymous. *)
+and function_definition = Rstr.t option function_shape
+
+(* A function declaration's function: its name is required. *)
+and declared_function = Rstr.t function_shape
 
 (* A function's parameters: their names in order, and how they bind. *)
 and parameters = { names : Rstr.t list; binding : parameter_binding }
@@ -53,9 +63,9 @@ and target = To_name of Rstr.t * slot * Lexer.source_position | To_member of exp
 
 and statement = Expression of expression | Declare of binding * declarator list | Function_declaration of function_declaration | If of expression * statement * statement | While of while_loop | For of for_loop | For_of of for_of_loop | Block_statement of block | Return of expression | Throw of expression * Lexer.source_position | Try of try_statement | Switch of switch_statement | Break of label option | Continue of label option | Labelled of label * statement | Empty
 
-(* A function declaration: its name (its definition's too, which is never
-   None here), its function, and the slot the name is bound in. *)
-and function_declaration = { name : Rstr.t; definition : function_definition; slot : slot }
+(* A function declaration: its function (which holds its name) and the
+   slot the name is bound in. *)
+and function_declaration = { definition : declared_function; slot : slot }
 
 (* A label's number: its place among the labels in force where it is used. *)
 and label = int

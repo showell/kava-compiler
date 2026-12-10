@@ -675,7 +675,7 @@ and function_declaration parser : Ast.statement * state =
     | _ -> refuse_here onward "a function declaration without a name"
   in
   let definition, after = function_rest onward ~after_name ~name:(Some name) ~position:site in
-  (Ast.Function_declaration { name; definition; slot = Unresolved }, after)
+  (Ast.Function_declaration { definition = { definition with name }; slot = Unresolved }, after)
 
 (* A function expression, [parser] at the token after `function`. A named
    one is wrapped in a call that declares its name, so its body can call

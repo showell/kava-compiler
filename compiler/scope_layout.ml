@@ -39,7 +39,7 @@ let scope_names (leading_names : string list) (statements : Ast.statement list) 
   let rec declare (layout : layout) (statements : Ast.statement list) =
     match statements with
     | [] -> Ok (List.rev layout.names)
-    | Function_declaration { name; definition; _ } :: rest ->
+    | Function_declaration { definition = { name; _ } as definition; _ } :: rest ->
       if String_set.mem name layout.lexical then Error (redeclaration definition.position name)
       else if String_set.mem name layout.held then declare layout rest
       else declare { layout with names = name :: layout.names; held = String_set.add name layout.held } rest

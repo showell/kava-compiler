@@ -52,7 +52,7 @@ and statement (scopes : scopes) (source : Ast.statement) : Ast.statement =
   | Expression tree -> Expression (expression scopes tree)
   | Declare (binding, declarations) -> Declare (binding, List.map (declarator scopes) declarations)
   | Function_declaration declared ->
-    Function_declaration { declared with definition = function_definition scopes declared.definition; slot = slot scopes declared.name }
+    Function_declaration { definition = function_definition scopes declared.definition; slot = slot scopes declared.definition.name }
   | If (test, yes, no) -> If (expression scopes test, statement scopes yes, statement scopes no)
   | While loop -> While { loop with test = expression scopes loop.test; body = statement scopes loop.body }
   | For loop ->
@@ -150,7 +150,8 @@ and element (scopes : scopes) (given : Ast.element) : Ast.element =
   match given with Single tree -> Single (expression scopes tree) | Spread (tree, site) -> Spread (expression scopes tree, site)
 
 (* A function's parameters and body are read inside its own scope. *)
-and function_definition (scopes : scopes) (definition : Ast.function_definition) : Ast.function_definition =
+and function_definition : 'name. scopes -> 'name Ast.function_shape -> 'name Ast.function_shape =
+ fun scopes definition ->
   let inner = enter scopes definition.locals in
   {
     definition with
