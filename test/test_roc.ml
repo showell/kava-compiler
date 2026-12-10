@@ -315,6 +315,22 @@ let () =
   number_tests ();
   str_tests ();
   collection_tests ();
+  (* Rbuilder: not a Roc builtin, but it must keep a Str's value meaning. *)
+  let start = Rbuilder.of_string "kava-tree 1\n" in
+  let one = Rbuilder.append start "n\t0\n" in
+  let two = Rbuilder.append one "a\t1\n" in
+  check "Rbuilder, appended in turn" (Rbuilder.contents two = "kava-tree 1\nn\t0\na\t1\n");
+  check "Rbuilder, an old version reads as it did" (Rbuilder.contents one = "kava-tree 1\nn\t0\n" && Rbuilder.contents start = "kava-tree 1\n");
+  let branch = Rbuilder.append one "x" in
+  check "Rbuilder, a branch from an old version" (Rbuilder.contents branch = "kava-tree 1\nn\t0\nx");
+  check "Rbuilder, the newer version is untouched by the branch" (Rbuilder.contents two = "kava-tree 1\nn\t0\na\t1\n");
+  let after_branch = Rbuilder.append two "y" in
+  check "Rbuilder, appending to the newer version after a branch" (Rbuilder.contents after_branch = "kava-tree 1\nn\t0\na\t1\ny");
+  let empty_append = Rbuilder.append start "" in
+  check "Rbuilder, an empty append" (Rbuilder.contents (Rbuilder.append empty_append "z") = "kava-tree 1\nz" && Rbuilder.contents one = "kava-tree 1\nn\t0\n");
+  let many = ref (Rbuilder.of_string "") in
+  for _ = 1 to 100_000 do many := Rbuilder.append !many "ab" done;
+  check "Rbuilder, 100000 appends" (String.length (Rbuilder.contents !many) = 200_000);
   crashes "Crash.crash raises Crash" (fun () -> Crash.crash "a reason");
   check "past_63_bits names the gap"
     (match Crash.past_63_bits "U64.plus" with

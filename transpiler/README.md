@@ -54,6 +54,7 @@ modules `generated/` holds):
 | `reachability.ml` | entry points, the cross-module graph |
 | `anonymous_types.ml` | anonymous records and unions, named by place |
 | `loops.ml` | `while` as a tail-recursive local function: analysis and rewrite |
+| `string_builders.ml` | the string-builder rule: which Str fields are `Rbuilder`s, decided once for the run |
 | `translate.ml` | the rules: expressions, statements, patterns, types, definitions |
 | `equality.ml` | derived equality for compared types |
 | `emit.ml` | a module's text: types grouped by recursion, definitions callees first |
@@ -80,6 +81,28 @@ modules `generated/` holds):
 - **Equality**: library types, nominal is_eq (names.txt), derived
   (`derived_equality` → equality.ml).
 - **Markers**: `marker`; weights in `port/suspicion.txt`.
+- **String builders**: decided in `string_builders.ml` (`String_builders.find`,
+  once for the run, in main.ml; a type the run compares is dropped by
+  `without_compared`); translate.ml only consults the decision, in the
+  `Record` and `Field_access` cases and `type_declaration`.
+
+## String builders
+
+Roc appends in place to a Str it holds uniquely; OCaml's `^` copies, so a
+Str grown a line at a time is quadratic. One rule answers it: a Str record
+field whose every write is a seed or an append to its own value
+(`Str.concat(own, s)`, `own.concat(s)`, `"${own}..."`), and whose every
+other read is in a definition that never appends to it, becomes an
+`Rbuilder.t` (docs/builtins.md). A field something appends or prepends to
+that misses the shape stays a Str, with a `string-builder-declined` marker
+saying why: a prepend, a read mid-build, its value used another way, a
+field name another record shares, a compared type, a pair or a cut-over
+shape. Today one field is a builder, AstLines' `Lines.out`.
+
+Fields only, for now: a Str `var` grown in a loop is the same shape, but no
+module translated so far has one. Add the `var` form when a real customer
+appears (the reader's layer may bring one), beside its tests in
+test/test_transpiler.ml.
 
 ## The port/ files
 

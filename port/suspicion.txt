@@ -17,3 +17,4 @@ record-as-named-arguments 2
 unread-field 2
 dec-as-int 2
 duplicate-shape 2
+string-builder-declined 3

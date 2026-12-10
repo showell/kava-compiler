@@ -190,6 +190,23 @@ either, so their order is unobservable here, and the library keys them by
 | `Set.contains` | whether the item is in | ScopeLayout.roc:33 | :6915 |
 | `Set.from_list` | the list's items | ScopeLayout.roc:27 | :6962 |
 
+## Support types the transpiler adds
+
+Not Roc builtins: types the transpiler writes in place of a Roc type, where
+a rule of its own makes the code faster without changing what it means.
+This is an allow-list too: each is named here with the rule that uses it.
+
+| Type | What it stands for | The rule that writes it |
+|---|---|---|
+| `Rbuilder.t` (`of_string`, `append`, `contents`) | a Str only ever appended to and read at the end; AstLines' `Lines.out` | transpiler/string_builders.ml |
+
+**`Rbuilder`** is a value, as a Str is: `append` gives a new builder and
+the old one still reads as it did. Every version shares one Buffer and is a
+length of it; an append to the newest version adds in place (Roc's in-place
+append to a uniquely held Str), and an append to an older one copies that
+version's bytes first. So a builder used linearly costs O(its text) in all,
+and any other use costs a copy, never a wrong answer.
+
 ## Box: `Roc.Rbox`
 
 | Builtin | Roc meaning | Use | Roc |

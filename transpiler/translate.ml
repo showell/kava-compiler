@@ -53,6 +53,7 @@ type environment = {
   cut_over_shapes : Cut_over_shapes.t;  (** port/cut_over_shapes.txt: the cut-over records that hold fields in one *)
   equality_declared : Equality.declared list;  (** the run's declared types, for derived equality *)
   mutable equality_wanted : string list;  (** the declared types whose derived equality this module calls *)
+  builders : String_builders.t;  (** the run's string builders (string_builders.ml): Str fields that are Rbuilders *)
 }
 
 (* The weights of port/suspicion.txt: one `kind weight` a line. *)
@@ -1106,7 +1107,13 @@ let rec expression environment (e : expression) : string option =
         (* A cut-over record may hold the field inside another (port/cut_over_shapes.txt). *)
         match Cut_over_shapes.group_holding environment.cut_over_shapes ~holder:roc_name field with
         | Some g -> Some (receiver ^ "." ^ g.field ^ "." ^ field_name environment ~roc_type:g.field_type field)
-        | None -> Some (receiver ^ "." ^ field_name environment ~roc_type:roc_name field)))
+        | None ->
+          let text = receiver ^ "." ^ field_name environment ~roc_type:roc_name field in
+          (* A string builder's final read is its text; an append's base stays the builder. *)
+          match String_builders.role environment.builders ~roc_type:roc_name ~field with
+          | String_builders.Builder when not (String_builders.is_base environment.builders ~module_name:environment.module_name e) ->
+            Some (parenthesized ("Rbuilder.contents " ^ parenthesized text))
+          | _ -> Some text))
   | Binary { operator = (And | Or) as operator; left; right } ->
     let left = read left and right = read right in
     let* left = left in
@@ -1257,7 +1264,25 @@ let rec expression environment (e : expression) : string option =
         | None, Some _ when List.exists (fun f -> group_of f <> None) fields -> refuse (Grouped_field roc_name)
         | _ ->
         let operands = Option.to_list base @ List.map (fun f -> f.value) fields in
-        let* texts = all (List.map read operands) in
+        (* A string builder's field (string_builders.ml): an append or a seed. *)
+        let is_builder (f : field_value) =
+          String_builders.role environment.builders ~roc_type:roc_name ~field:f.label = String_builders.Builder
+        in
+        let builder_text (v : expression) =
+          match String_builders.append_of environment.builders ~module_name:environment.module_name v with
+          | Some (b, s) ->
+            let b = read b and s = read s in
+            let* b = b in
+            let* s = s in
+            Some (Printf.sprintf "(Rbuilder.append %s %s)" (parenthesized b) (parenthesized s))
+          | None ->
+            let* v = read v in
+            Some (parenthesized ("Rbuilder.of_string " ^ parenthesized v))
+        in
+        let read_field (f : field_value) = if is_builder f then builder_text f.value else read f.value in
+        let base_read = Option.map read base in
+        let fields_read = List.map read_field fields in
+        let* texts = all (Option.to_list base_read @ fields_read) in
         let lets, texts = in_source_order operands texts in
         let base_text, value_texts = if base = None then (None, texts) else (Some (List.hd texts), List.tl texts) in
         (* A cut-over record's grouped fields are one field, written where the
@@ -1268,8 +1293,8 @@ let rec expression environment (e : expression) : string option =
           | None ->
             let v =
               match declared_field_type environment f.label checked with
-              | Some expected -> repacked environment ~value:f.value ~expected v
-              | None -> v
+              | Some expected when not (is_builder f) -> repacked environment ~value:f.value ~expected v
+              | _ -> v
             in
             Some (field_name environment ~roc_type:roc_name f.label ^ " = " ^ v)
           | Some g ->
@@ -1754,7 +1779,15 @@ let type_declaration environment (d : type_declaration) =
           (List.map
              (fun f ->
                let name = field_name environment ~roc_type f.field_name in
-               Option.map (fun ty -> preposition_note environment f.field_type name ^ name ^ " : " ^ ty) (type_text environment f.field_type))
+               (* A string builder's field (string_builders.ml), or the reason it is not one. *)
+               let builder, note =
+                 match String_builders.role environment.builders ~roc_type ~field:f.field_name with
+                 | String_builders.Builder -> (true, "")
+                 | String_builders.Declined why -> (false, marker environment "string-builder-declined" f.field_type why)
+                 | String_builders.Plain -> (false, "")
+               in
+               let field_type = if builder then Some "Rbuilder.t" else type_text environment f.field_type in
+               Option.map (fun ty -> preposition_note environment f.field_type name ^ note ^ name ^ " : " ^ ty) field_type)
              fields)
       in
       Some ("{ " ^ String.concat "; " fields ^ " }")

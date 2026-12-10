@@ -3,7 +3,7 @@
 
 open Roc
 
-type lines = { out : Rstr.t; count : int }
+type lines = { out : Rbuilder.t; count : int }
 
 type 'a tree_child = { parent_id : int; field : Rstr.t; printed : 'a }
 
@@ -35,7 +35,7 @@ let lines_with_attribute (({ out = out; count = count; _ } : lines) : lines) (({
 under; field = field; printed = parts; _ } : Rstr.t Rlist.t tree_child) : Rstr.t Rlist.t tree_child) : lines =
 begin
 let line = (Rstr.join_with ((Rlist.concat ((Rlist.of_list [ "a"; (U64.to_str (under)); field ])) (parts))) ("\t")) in
-({ out = (Rstr.concat (out) (((line) ^ "\n"))); count = count } : lines)
+({ out = (Rbuilder.append (out) (((line) ^ "\n"))); count = count } : lines)
 end
 
 (* port-suspect 2 record-as-named-arguments: 84 callers, every one a literal; reads every field; suggested: lines_with_node lines ~under ~field ~printed (Roc line 101) *)
@@ -44,7 +44,7 @@ let lines_with_node (({ out = out; count = count; _ } : lines) : lines) (({ pare
 under; field = field; printed = kind; _ } : Rstr.t tree_child) : Rstr.t tree_child) : lines =
 begin
 let line = (Rstr.join_with ((Rlist.of_list [ "n"; (U64.to_str (under)); field; kind ])) ("\t")) in
-(let evaluated_1 = (Rstr.concat (out) (((line) ^ "\n"))) in
+(let evaluated_1 = (Rbuilder.append (out) (((line) ^ "\n"))) in
 let evaluated_2 = (U64.plus (count) (1)) in
 ({ out = evaluated_1; count = evaluated_2 } : lines))
 end
@@ -847,8 +847,8 @@ end
 let lines_of (parsed : (Ast.program, Lexer.fault) result) : Rstr.t =
 (match parsed with
 | Ok (program) -> (begin
-let start = ({ out = ((header) ^ "\n"); count = 0 } : lines) in
-((lines_with_block (start) (({ parent_id = 0; field = "program"; printed = program } : _ tree_child)))).out
+let start = ({ out = (Rbuilder.of_string (((header) ^ "\n"))); count = 0 } : lines) in
+(Rbuilder.contents (((lines_with_block (start) (({ parent_id = 0; field = "program"; printed = program } : _ tree_child)))).out))
 end)
 | Error (fault) -> ((Rstr.concat (((header) ^ "\n")) ((Token_lines.fault_line (fault))))))
 

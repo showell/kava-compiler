@@ -26,7 +26,7 @@ let node ?(line = 0) shape =
 
 let weights =
   [ ("keyword-rename", 1); ("long-function", 4); ("deep-nesting", 3); ("return-exception", 1);
-    ("default-on-missing", 3); ("checked-u64-sub", 2); ("append-in-loop", 2); ("fragment", 8); ("unit-as-data", 2); ("bare-preposition-name", 1); ("record-as-named-arguments", 2); ("unread-field", 2); ("dec-as-int", 2); ("duplicate-shape", 2) ]
+    ("default-on-missing", 3); ("checked-u64-sub", 2); ("append-in-loop", 2); ("fragment", 8); ("unit-as-data", 2); ("bare-preposition-name", 1); ("record-as-named-arguments", 2); ("unread-field", 2); ("dec-as-int", 2); ("duplicate-shape", 2); ("string-builder-declined", 3) ]
 
 (* An environment for module M; [types] are `(line, checked type)` pairs. *)
 let environment ?(types = []) ?(groups = []) () =
@@ -72,6 +72,7 @@ let environment ?(types = []) ?(groups = []) () =
     cut_over_shapes = Cut_over_shapes.empty;
     equality_declared = [];
     equality_wanted = [];
+    builders = String_builders.empty;
   }
 
 let kinds (environment : Translate.environment) =
@@ -919,5 +920,58 @@ let () =
   in
   check "a module that imports the owner reuses its union" (owners [ "Later" ] = []);
   check "a module that doesn't import it names its own" (List.length (owners []) = 1);
+  (* String builders (string_builders.ml): the accepted shape beside each near miss. *)
+  let str_type = node (Type_name "Str") in
+  let lines_type = ("M.Lines", [ { field_name = "out"; field_type = str_type }; { field_name = "count"; field_type = u8 } ]) in
+  let concat a b = node (Call { callee = node (Variable { qualifier = Some "Str"; base = "concat" }); arguments = [ a; b ] }) in
+  let defined name parameters body = ("M", { definition_span = None; definition_name = name; annotation = None; definition_value = node (Lambda { parameters; body }) }) in
+  let destructured = node (Record_pattern [ ("out", node (Binding "out")); ("count", node (Binding "count")) ]) in
+  let lines_of out count = node (Record { base = None; fields = [ { label = "out"; value = out }; { label = "count"; value = count } ] }) in
+  (* `add = |{ out, count }, line| { out: <out>, count: <count> }` *)
+  let add ?(count = variable "count") out = defined "add" [ destructured; node (Binding "line") ] (lines_of out count) in
+  let appended = add (concat (variable "out") (variable "line")) in
+  let start = defined "start" [] (lines_of (node (String_literal [ Text "kava-tree 1\\n" ])) (node (Integer "0"))) in
+  let finish = defined "finish" [ node (Binding "lines") ] (node (Field_access { record = variable "lines"; field = "out" })) in
+  let role ?(records = [ lines_type ]) ?(compared = []) definitions =
+    let found = String_builders.find ~records ~definitions ~excluded:(fun _ -> None) in
+    String_builders.role (String_builders.without_compared found compared) ~roc_type:"M.Lines" ~field:"out"
+  in
+  let declined = function String_builders.Declined _ -> true | _ -> false in
+  check "an accumulator only appended to and read at the end is a builder" (role [ start; appended; finish ] = String_builders.Builder);
+  check "an interpolation that starts with it is an append"
+    (role [ start; add (node (String_literal [ Interpolation (variable "out"); Interpolation (variable "line"); Text "\\n" ])); finish ] = String_builders.Builder);
+  check "a Str field nothing appends to is no candidate" (role [ start; finish ] = String_builders.Plain);
+  check "prepended to: declined" (declined (role [ start; add (concat (variable "line") (variable "out")); finish ]));
+  check "an interpolation with it after other text: declined"
+    (declined (role [ start; add (node (String_literal [ Interpolation (variable "line"); Interpolation (variable "out") ])); finish ]));
+  let mid_read =
+    defined "add_and_read" [ node (Binding "lines"); node (Binding "line") ]
+      (lines_of
+         (concat (node (Field_access { record = variable "lines"; field = "out" })) (variable "line"))
+         (node (Call { callee = node (Variable { qualifier = Some "Str"; base = "count_utf8_bytes" }); arguments = [ node (Field_access { record = variable "lines"; field = "out" }) ] })))
+  in
+  check "read mid-build (in a definition that appends): declined" (declined (role [ start; mid_read; finish ]));
+  check "the same append through a field read, read only elsewhere: a builder"
+    (role
+       [ start;
+         defined "add_field" [ node (Binding "lines"); node (Binding "line") ]
+           (lines_of (concat (node (Field_access { record = variable "lines"; field = "out" })) (variable "line")) (node (Integer "0")));
+         finish ]
+    = String_builders.Builder);
+  check "its bound value escapes (passed on): declined"
+    (declined (role [ start; add ~count:(node (Call { callee = variable "f"; arguments = [ variable "out" ] })) (concat (variable "out") (variable "line")); finish ]));
+  check "a type the run compares: declined" (declined (role ~compared:[ "M.Lines" ] [ start; appended; finish ]));
+  check "a field name another record shares: declined"
+    (declined (role ~records:[ lines_type; ("M.Other", [ { field_name = "out"; field_type = str_type } ]) ] [ start; appended; finish ]));
+  let declaration_text builders =
+    let environment = { (environment ()) with builders } in
+    let d = { type_declaration_span = None; named_for = None; type_name = "Lines"; type_parameters = []; definition = node (Type_record (snd lines_type)) } in
+    Option.value ~default:"" (Translate.type_declaration environment d)
+  in
+  let found = String_builders.find ~records:[ lines_type ] ~definitions:[ start; appended; finish ] ~excluded:(fun _ -> None) in
+  check "a builder's field is declared an Rbuilder" (contains_text (declaration_text found) "out : Rbuilder.t");
+  let refused = String_builders.find ~records:[ lines_type ] ~definitions:[ start; add (concat (variable "line") (variable "out")) ] ~excluded:(fun _ -> None) in
+  check "a declined field stays a Str, with its marker"
+    (let t = declaration_text refused in contains_text t "string-builder-declined: M.add prepends to it" && contains_text t "out : Rstr.t");
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1
