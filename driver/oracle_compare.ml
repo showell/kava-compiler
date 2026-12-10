@@ -65,7 +65,13 @@ let main ~what ~suffix ~print =
           Printf.printf "%s: %d of %d match; %s has no oracle %s\n" what matched total path oracle;
           exit 1
         end;
-        let got = try print (read path) with Roc.Crash.Crash why -> "crash: " ^ why ^ "\n" in
+        (* A crash or a failed invariant prints as a line, so the compare
+           names the input it came from. *)
+        let got =
+          try print (read path) with
+          | Roc.Crash.Crash why -> "crash: " ^ why ^ "\n"
+          | Invalid_argument why -> "invalid_arg: " ^ why ^ "\n"
+        in
         match first_difference (read oracle) got with
         | None -> compare_each (matched + 1) rest
         | Some (line, expected, actual) ->
