@@ -566,7 +566,7 @@ against the code at 05153a0 first.
 | CQ16 Parser.program_of calls Resolve | will do: a Front_end module composes them |
 | CQ17 "" for no name | will do: a function's name is a string option |
 | AR1 census compare and transpile's census | already fixed (gates-harden) |
-| AR2 ast_lines.mli exports lines_of, which raises on an unresolved tree | won't fully: the fix is a resolved-tree type; the .mli says so, and the report names the type |
+| AR2 ast_lines.mli exports lines_of, which raises on an unresolved tree | done on cleanup-2: Resolve.resolved_program, private, is all lines_of takes |
 | AR3 stale docs | will do the ones still stale |
 | AR4 coverage gaps, %g numbers | already fixed (gates-harden) |
 | AR5 quadratic fold in switch_statement | will do: List.concat_map |
@@ -597,3 +597,34 @@ two-tag unions (test, case_test, scoping as options).
 native ints and lists. Inputs 1363, tokens 154564, warnings-off lists
 unchanged. The name lint: 821 bindings, 6 names held for the owner.
 Compiler checks 191 -> 195.
+
+## Handoff: the cleanup-2 branch (2026-12-10)
+
+**Done** (one commit each, gates green and resolved trees byte-identical
+after every one): docs and comments (the cleanup review's findings 8 and
+11, AR3's stale lines) and `_by` in the name lint, which renamed
+close_followed_by to close_precedes; Result walks that stop at the first
+fault, the layout a record (CQ11); class lookups by set and map (the rest
+of CQ12); a function declaration's name as its own field, so
+Ast.declared_name and its invalid_arg are gone; Resolve.resolved_program,
+private, the only tree the printer takes (AR2); a for loop's test, a
+case's test and a scope as options (AR6); .mli files for Lexer,
+Number_text, Scope_layout and Class_desugaring (CQ5, part); renames
+Outside_class -> Outside_members and construct_name -> constructor_name.
+
+**Not done:** CQ2/CQ10 (Class_desugaring's token-reading half to Parser:
+class_parent, method_key, super_method, this_expression, member_read and
+class_refused read the parser's state; moving the class types out of
+Parser_basics as well would make a cycle through Parser_basics'
+refusal_text, which Class_desugaring's Accessors and Generators texts
+call); CQ6 (token.opens into the template kinds' payload); parser_basics.mli
+and ast.mli (CQ5's rest: Parser opens Parser_basics and uses nearly all of
+it, and Ast is types an .mli would only repeat).
+
+**Held counts:** inputs 1363, tokens 154564, number report 13 sites,
+warnings-off lists unchanged, 6 names held for the owner. The name lint's
+count moved 821 -> 824: it counts every line-start `let` and `and`,
+locals included, so reshapes move it (is_class_name and
+parsed_class_named added; declared_name gone; the function declaration's
+own parse function; bindings folded into Option.map). The lint now asks
+for 20M steps: it spent 4.7M of the 5M default.
