@@ -296,21 +296,21 @@ and print_pattern printer ~parent ~field (pattern : Ast.pattern) =
     Rlist.iter items (fun (item : Ast.array_item) ->
         match item with
         | Hole -> print_node printer ~parent:id ~field:"1" "Hole"
-        | Item (inner, default) ->
+        | Item { pattern; default } ->
           print_node printer ~parent:id ~field:"1" "Item";
           let item_id = printer.last_node in
-          print_pattern printer ~parent:item_id ~field:"1" inner;
+          print_pattern printer ~parent:item_id ~field:"1" pattern;
           print_default printer ~parent:item_id ~field:"2" default);
     print_rest printer ~parent:id ~field:"2" rest
   | Object_pattern (properties, rest) ->
     print_node printer ~parent ~field "ObjectPattern";
     let id = printer.last_node in
-    Rlist.iter properties (fun ({ property_pattern_key; property_pattern_pattern; property_pattern_default } : Ast.property_pattern) ->
+    Rlist.iter properties (fun ({ property_pattern_key; property_pattern_value = { pattern; default } } : Ast.property_pattern) ->
         print_node printer ~parent:id ~field:"1" "PropertyPattern";
         let property_id = printer.last_node in
         print_text printer ~parent:property_id ~field:"key" property_pattern_key;
-        print_pattern printer ~parent:property_id ~field:"pattern" property_pattern_pattern;
-        print_default printer ~parent:property_id ~field:"default" property_pattern_default);
+        print_pattern printer ~parent:property_id ~field:"pattern" pattern;
+        print_default printer ~parent:property_id ~field:"default" default);
     print_rest printer ~parent:id ~field:"2" rest
 
 and print_default printer ~parent ~field (default : Ast.default) =
@@ -467,11 +467,11 @@ and print_parameter_binding printer ~parent ~field (binding : Ast.parameter_bind
   | Patterned { items; rest } ->
     print_node printer ~parent ~field "Patterned";
     let id = printer.last_node in
-    Rlist.iter items (fun ({ parameter_pattern; parameter_default } : Ast.parameter) ->
+    Rlist.iter items (fun ({ pattern; default } : Ast.defaulted_pattern) ->
         print_node printer ~parent:id ~field:"items" "Parameter";
         let item_id = printer.last_node in
-        print_pattern printer ~parent:item_id ~field:"pattern" parameter_pattern;
-        print_default printer ~parent:item_id ~field:"default" parameter_default);
+        print_pattern printer ~parent:item_id ~field:"pattern" pattern;
+        print_default printer ~parent:item_id ~field:"default" default);
     print_rest printer ~parent:id ~field:"rest" rest
 
 and print_rest printer ~parent ~field (rest : Ast.rest) =

@@ -314,7 +314,7 @@ and parameter_list parser : parameters * state =
       else
         let default, after_default = default_after after_pattern bound in
         let plain = plain && match (bound, default) with Leaf _, No_default -> true | _ -> false in
-        let item : Ast.parameter = { parameter_pattern = bound; parameter_default = default } in
+        let item : Ast.defaulted_pattern = { pattern = bound; default } in
         more (or_fault (after_part after_default ")" "the parameters")) ~names ~items:(item :: items) ~rest ~plain
     end
   in
@@ -762,7 +762,7 @@ and array_pattern parser mode : Ast.pattern * state =
     else
       let bound, after_pattern = pattern state mode in
       let default, after_default = default_after after_pattern bound in
-      more (or_fault (after_part after_default "]" "an array pattern")) (Ast.Item (bound, default) :: items) ~rest
+      more (or_fault (after_part after_default "]" "an array pattern")) (Ast.Item { pattern = bound; default } :: items) ~rest
   in
   more parser [] ~rest:Ast.No_rest
 
@@ -797,7 +797,7 @@ and object_pattern parser mode : Ast.pattern * state =
           | _ -> or_fault (refusal_here after_key Colon_expected)
       in
       let default, after_default = default_after after_pattern bound in
-      let property : Ast.property_pattern = { property_pattern_key = key; property_pattern_pattern = bound; property_pattern_default = default } in
+      let property : Ast.property_pattern = { property_pattern_key = key; property_pattern_value = { pattern = bound; default } } in
       more (or_fault (after_part after_default "}" "an object pattern")) (property :: properties) ~rest
     end
   in

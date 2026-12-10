@@ -37,17 +37,19 @@ and element = Single of expression | Spread of expression * Lexer.source_positio
 
 and function_definition = { function_name : Rstr.t; function_parameters : Rstr.t Rlist.t; function_binding : parameter_binding; function_names : Rstr.t Rlist.t; function_statements : statement Rlist.t; function_capture : capture; function_form : form; function_position : Lexer.source_position }
 
-and parameter_binding = Plain | Patterned of { items : parameter Rlist.t; rest : rest }
+and parameter_binding = Plain | Patterned of { items : defaulted_pattern Rlist.t; rest : rest }
 
-and parameter = { parameter_pattern : pattern; parameter_default : default }
+(* A pattern and its default (`pattern = default`), as a parameter, an
+   array pattern's item or an object pattern's property binds it. *)
+and defaulted_pattern = { pattern : pattern; default : default }
 
 and default = Defaulted of expression | No_default
 
 and pattern = Leaf of target | Array_pattern of array_item Rlist.t * rest | Object_pattern of property_pattern Rlist.t * rest
 
-and array_item = Hole | Item of pattern * default
+and array_item = Hole | Item of defaulted_pattern
 
-and property_pattern = { property_pattern_key : Rstr.t; property_pattern_pattern : pattern; property_pattern_default : default }
+and property_pattern = { property_pattern_key : Rstr.t; property_pattern_value : defaulted_pattern }
 
 and rest = Rest_of of pattern | No_rest
 
@@ -106,9 +108,9 @@ let pattern_names (pattern : pattern) : Rstr.t Rlist.t =
     | Leaf (To_name (name, _, _)) -> name :: names
     | Leaf (To_member _ | To_index _) -> names
     | Array_pattern (items, rest) ->
-      add_rest (Rlist.fold_left (fun names item -> match item with Item (inner, _) -> add names inner | Hole -> names) names items) rest
+      add_rest (Rlist.fold_left (fun names item -> match item with Item { pattern = inner; _ } -> add names inner | Hole -> names) names items) rest
     | Object_pattern (properties, rest) ->
-      add_rest (Rlist.fold_left (fun names (property : property_pattern) -> add names property.property_pattern_pattern) names properties) rest
+      add_rest (Rlist.fold_left (fun names (property : property_pattern) -> add names property.property_pattern_value.pattern) names properties) rest
   and add_rest names rest = match rest with Rest_of inner -> add names inner | No_rest -> names in
   Rlist.of_list (List.rev (add [] pattern))
 

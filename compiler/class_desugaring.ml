@@ -222,7 +222,7 @@ let class_desugared ~name ~(parent : Parser_basics.parent) ~(body : class_body) 
   in
   (* A function taking `this` first: its parameters, its pattern's items and its names. *)
   let with_this (definition : Ast.function_definition) : Ast.function_definition =
-    let instance_parameter : Ast.parameter = { parameter_pattern = bound "this"; parameter_default = No_default } in
+    let instance_parameter : Ast.defaulted_pattern = { pattern = bound "this"; default = No_default } in
     let binding : Ast.parameter_binding =
       match definition.function_binding with
       | Plain -> Plain

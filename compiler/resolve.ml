@@ -147,15 +147,12 @@ and element (scopes : scopes) (given : Ast.element) : Ast.element =
 (* A function's parameters and body are read inside its own scope. *)
 and fun_ (scopes : scopes) (definition : Ast.function_definition) : Ast.function_definition =
   let inner = enter scopes definition.function_names in
-  let parameter (given : Ast.parameter) : Ast.parameter =
-    { parameter_pattern = pattern inner given.parameter_pattern; parameter_default = pattern_default inner given.parameter_default }
-  in
   {
     definition with
     function_binding =
       (match definition.function_binding with
        | Plain -> Plain
-       | Patterned { items; rest } -> Ast.Patterned { items = Rlist.map items parameter; rest = pattern_rest inner rest });
+       | Patterned { items; rest } -> Ast.Patterned { items = Rlist.map items (defaulted_pattern inner); rest = pattern_rest inner rest });
     function_statements = Rlist.map definition.function_statements (statement inner);
   }
 
@@ -164,18 +161,17 @@ and pattern (scopes : scopes) (given : Ast.pattern) : Ast.pattern =
   | Leaf assigned -> Leaf (target scopes assigned)
   | Array_pattern (items, rest) ->
     let item (each : Ast.array_item) : Ast.array_item =
-      match each with Hole -> Hole | Item (inner, default) -> Item (pattern scopes inner, pattern_default scopes default)
+      match each with Hole -> Hole | Item item -> Item (defaulted_pattern scopes item)
     in
     Array_pattern (Rlist.map items item, pattern_rest scopes rest)
   | Object_pattern (properties, rest) ->
     let property (each : Ast.property_pattern) : Ast.property_pattern =
-      {
-        each with
-        property_pattern_pattern = pattern scopes each.property_pattern_pattern;
-        property_pattern_default = pattern_default scopes each.property_pattern_default;
-      }
+      { each with property_pattern_value = defaulted_pattern scopes each.property_pattern_value }
     in
     Object_pattern (Rlist.map properties property, pattern_rest scopes rest)
+
+and defaulted_pattern (scopes : scopes) ({ pattern = bound; default } : Ast.defaulted_pattern) : Ast.defaulted_pattern =
+  { pattern = pattern scopes bound; default = pattern_default scopes default }
 
 and pattern_default (scopes : scopes) (given : Ast.default) : Ast.default =
   match given with Defaulted tree -> Defaulted (expression scopes tree) | No_default -> No_default
