@@ -1,0 +1,154 @@
+# The builtins the parser calls
+
+This is the allow-list for the support library: the Roc builtins that the
+parser's eight modules call (Lexer, NumberText, ParserBasics, Parser,
+ClassDesugaring, ScopeLayout, Resolve, Ast), each with its meaning in Roc
+and its home in the OCaml library. The library implements exactly these. A
+builtin not listed here is absent from the library, so transpiled code that
+calls it fails to compile.
+
+**Sources.** "Use" names a call site in the kava compiler's Roc
+(`js/roc/<Module>.roc:<line>`). "Roc" names the builtin's declaration in
+the pinned Roc, 0.1.0_RC1 (commit `15177e91`), in
+`src/build/roc/Builtin.roc` unless another file is named. A declaration
+with no body there is implemented in Zig, under `src/builtins/`.
+
+**Error tags.** A builtin's error tag is a polymorphic variant in OCaml
+(`` `OutOfBounds ``, `` `ListWasEmpty ``, `` `NotFound ``,
+`` `BadNumStr ``, `` `KeyNotFound ``, `` `BadUtf8 ``), inside
+`Stdlib.result`.
+
+**Crashes.** Where Roc crashes, the library raises `Roc.Crash` with Roc's
+reason.
+
+## List: `Roc.Rlist`
+
+A Roc `List` is a value: changing it gives a new list and leaves the old one
+as it was. The lexer appends once per token and once per byte of a string
+(Lexer.roc:229, :433, :471), so a copy on each append would be quadratic.
+`Rlist` is a persistent vector: get, set and append in O(log n).
+
+| Builtin | Roc meaning | Use | Roc |
+|---|---|---|---|
+| `List.len` | the number of items, a U64 | Lexer.roc:95 | :3897 |
+| `List.is_empty` | `len == 0` | NumberText.roc:95 | :3911 |
+| `List.get` | the item at an index, `Err(OutOfBounds)` at or past the end | Lexer.roc:110, ParserBasics.roc:92 | :4415 |
+| `List.first` | the first item, `Err(ListWasEmpty)` when empty | Resolve.roc:68 | :4401 |
+| `List.last` | the last item, `Err(ListWasEmpty)` when empty | Lexer.roc:608 | :5330 |
+| `List.find_first` | the first item the predicate accepts, `Err(NotFound)` when none | Lexer.roc:581 | :5482 |
+| `List.any` | whether the predicate accepts any item, first to last, stopping at the first | Parser.roc:192 | :5281 |
+| `List.contains` | whether an item equals the value (`List.any` with `==`) | Lexer.roc:79, Parser.roc:499 | :5300 |
+| `List.starts_with` | whether the first `len(prefix)` items equal the prefix; an empty prefix always | Lexer.roc:581 | :5260 |
+| `List.sublist` | the items from `start`, at most `len` of them; clamped at the end, so a start past the end gives `[]` (Zig) | Lexer.roc:236, :580 | :5381 |
+| `List.drop_first` | `sublist({ start: n, len: len(list) })`; `[]` when `n` passes the end | NumberText.roc:47 | :5458 |
+| `List.drop_last` | the first `len - n` items; `[]` when `n >= len` | Lexer.roc:613 | :5471 |
+| `List.drop_if` | the items the predicate refuses, in order | ClassDesugaring.roc:481 | :4796 |
+| `List.repeat` | `n` copies of an item | NumberText.roc:80 | :5672 |
+| `List.concat` | the first list's items, then the second's | Ast.roc:200, Lexer.roc:430 | :4007 |
+| `List.append` | the list with one item added at the end | Lexer.roc:229, :433 | :4270 |
+| `List.map` | a new list of the function applied to each item, in order | Resolve.roc:78 | :4599 |
+| `List.is_eq` (`==`) | the same length and equal items at each index | (`==` on lists in records and tags) | :4229 |
+
+The language needs three more things from `Rlist` that are not calls: a list
+literal (`[a, b]`), iteration in order (`for x in list`, Ast.roc:197,
+Lexer.roc:383), and equality (`==`, above). Their homes are `Rlist.of_list`,
+`Rlist.iter` and `Rlist.equal`.
+
+## Str: `Roc.Rstr`
+
+A Roc `Str` is UTF-8 bytes, always valid; an OCaml `string` is bytes. The
+library keeps a Str as an OCaml string that is valid UTF-8, which only
+`from_utf8` has to check.
+
+| Builtin | Roc meaning | Use | Roc |
+|---|---|---|---|
+| `Str.to_utf8` | the bytes, as a `List(U8)` | Lexer.roc:78 | :2711 |
+| `Str.from_utf8` | the Str of the bytes, or `Err(BadUtf8({ problem, index }))` when they are not valid UTF-8 | Lexer.roc:235, :437 | :2746 |
+| `Str.count_utf8_bytes` | the number of bytes | Lexer.roc:592 | :2540 |
+| `Str.split_first` | the parts before and after the first occurrence of the delimiter, or `Err(NotFound)` | NumberText.roc:34, :41 | :2461 |
+| `Str.starts_with` | whether the bytes begin with the prefix's | ClassDesugaring.roc:237 | :2384 |
+| `Str.concat` | the two Strs one after the other; also what `"${a}b"` interpolation builds | Parser.roc:1960, NumberText.roc:100 | :2267 |
+| `Str.is_eq` (`==`) | the same bytes | Lexer.roc:585 | :2931 |
+
+## Numbers: `Roc.U8`, `Roc.U32`, `Roc.U64`, `Roc.I64`, `Roc.F64`
+
+Roc's integer `plus`, `minus` and `times` crash when the answer does not fit
+the type (the `_wrap` and `_saturated` forms are the ones that don't);
+`div_*_by` and `rem_by` crash on a zero divisor (`src/builtins/num.zig`).
+OCaml's `int` has 63 bits and wraps silently, so every operator here is a
+checked function. Each type's operators include the comparisons
+(`is_eq`, `is_lt`, `is_lte`, `is_gt`, `is_gte`: `==`, `<`, `<=`, `>`, `>=`).
+
+| Builtin | Roc meaning | Use | Roc |
+|---|---|---|---|
+| `U8.plus`, `U8.minus` | `+`, `-`; crash outside 0..255 (`byte - '0'`) | Lexer.roc:331, :333 | :7377, :7429 |
+| `U8` comparisons | | Lexer.roc:316, :332 | :7271-:7308 |
+| `U8.to_u32` | widening | Lexer.roc:366, :388 | :7917 |
+| `U8.to_f64` | exact | Lexer.roc:317 | :7934 |
+| `U32.plus`, `U32.times` | `+`, `*`; crash outside 0..2^32-1 | Lexer.roc:366, :388, :411 | :10778, :10859 |
+| `U32.div_trunc_by`, `U32.rem_by` | quotient and remainder; crash on 0 | Lexer.roc:411, :415 | :10962, :10968 |
+| `U32.to_u8_wrap` | the low 8 bits | Lexer.roc:409 | :11367 |
+| `U32` comparisons | | Lexer.roc:398, :408 | :10673-:10709 |
+| `U64.plus`, `U64.minus` | `+`, `-`; crash outside 0..2^64-1 (`tokens.len() - 1` on an empty list crashes) | Lexer.roc:98, ParserBasics.roc:341 | :12579, :12631 |
+| `U64.min` | the smaller | ParserBasics.roc:341 | :12568 |
+| `U64.minus_saturated` | `a - b`, or 0 below 0 | Lexer.roc:626 | :12653 |
+| `U64.to_i64_wrap` | the same 64 bits read as an I64 | NumberText.roc:48, :78 | :13186 |
+| `U64` comparisons | | Lexer.roc:95, NumberText.roc:69 | :12474-:12510 |
+| `I64.plus`, `I64.minus` | `+`, `-`; crash outside -2^63..2^63-1 | NumberText.roc:48, :87 | :13510, :13571 |
+| `I64.negate` | unary `-`; crashes on -2^63 | NumberText.roc:85 | :13495 |
+| `I64.abs` | crashes on -2^63 | NumberText.roc:100 | :13504 |
+| `I64.to_u64_wrap` | the same 64 bits read as a U64 | NumberText.roc:80, :82 | :14254 |
+| `I64.to_str` | decimal, `-` for negatives | NumberText.roc:100 | :13346 |
+| `I64.from_str` | `Err(BadNumStr)` unless the text is an I64 (Zig) | NumberText.roc:37 | :14036 |
+| `I64` comparisons | | NumberText.roc:79, :88 | :13381-:13417 |
+| `F64.plus`, `F64.times`, `F64.negate` | IEEE 754 | Lexer.roc:317, NumberText.roc:22 | :18921, :18935, :18803 |
+| `F64` comparisons, `F64.is_eq` | IEEE 754: `nan == nan` is false, `-0.0 == 0.0` is true | NumberText.roc:14, :19 | :18710-:18768 |
+| `F64.is_nan`, `F64.is_infinite` | | NumberText.roc:11, :13 | :18616, :18627 |
+| `F64.div_floor_by` | `floor(a / b)` | Parser.roc:1572 | :18960 |
+| `F64.to_str` | below | NumberText.roc:33 | :18588 |
+| `F64.from_str` | below | Lexer.roc:301 | :19244 |
+
+**`F64.to_str`** (`src/builtins/compiler_rt_128.zig:789`,
+`formatFloatDecimal`) takes Ryu's shortest round-trip digits and lays them
+out so: any NaN is `nan`; infinities are `inf` and `-inf`; zero is `0` or
+`-0`; with `dp` the place of the decimal point after the first digit
+(digits × 10^(dp - count)), `dp > 16` or `dp <= -4` gives `d.ddde-5` or
+`de21` (no `+`, no leading zeros in the exponent, no `.` with one digit);
+`dp <= 0` gives `0.000ddd`; otherwise the digits with the point inside, or
+padded with zeros, and never a trailing `.0`. So `1e21` is `1e21`,
+`123456789012345680000.0` is `1.2345678901234568e20`, `5e-324` is
+`5e-324`, `0.0001` is `0.0001` and `0.00001` is `1e-5`.
+
+**`F64.from_str`** (`src/builtins/num.zig:271`, `parseFloatSlice`, and
+`:291`, `floatPrefixLen`) takes the whole text as one float token: an
+optional sign, then a decimal mantissa (`D+`, `D+.D*` or `.D+`) with an
+optional `e`/`E` exponent, or a hexadecimal one (`0x`, with a `p`
+exponent), or `inf`, `infinity` or `nan` in any case. An `_` is accepted
+between two digits. A finite token that rounds to infinity is refused
+(`1e999`). OCaml's `float_of_string` differs on every one of these edges, so
+the library scans the token itself.
+
+## Dict and Set: `Roc.Rdict`, `Roc.Rset`
+
+The parser's Dicts are `Dict(Str, U64)` (Resolve.roc:20) and its Sets hold
+Strs (ScopeLayout.roc:27, ClassDesugaring.roc:490). It never iterates over
+either, so their order is unobservable here, and the library keys them by
+`string` alone.
+
+| Builtin | Roc meaning | Use | Roc |
+|---|---|---|---|
+| `Dict.empty` | no entries | Resolve.roc:26 | :6257 |
+| `Dict.insert` | the entry added, replacing the key's old value | Resolve.roc:30 | :6406 |
+| `Dict.get` | the key's value, `Err(KeyNotFound)` when absent | Resolve.roc:47, :59 | :6360 |
+| `Dict.contains` | whether the key has a value | Resolve.roc:29 | :6390 |
+| `Set.empty` | no items | ScopeLayout.roc:28 | :6892 |
+| `Set.insert` | the item added | ScopeLayout.roc:38 | :6920 |
+| `Set.contains` | whether the item is in | ScopeLayout.roc:33 | :6915 |
+| `Set.from_list` | the list's items | ScopeLayout.roc:27 | :6962 |
+
+## Box: `Roc.Rbox`
+
+| Builtin | Roc meaning | Use | Roc |
+|---|---|---|---|
+| `Box.box` | the value behind one indirection | Parser.roc:91 | :5837 |
+| `Box.unbox` | the value back | ScopeLayout.roc:32, Resolve.roc:154 | :5840 |
