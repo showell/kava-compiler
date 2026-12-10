@@ -2,7 +2,8 @@
 ; by layer"): written first by the transpiler, now owned and improved by hand.
 ; Its oracles stay its regression test (gate 3). The lexer layer: lexer.ml
 ; and token_lines.ml. The parser layer: ast, number_text, parser_basics,
-; parser, class_desugaring, scope_layout and the printer ast_lines.
+; parser, class_desugaring, scope_layout and the printer ast_lines. The
+; resolver: resolve.
 (library
  (name compiler)
  (wrapped false)

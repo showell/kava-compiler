@@ -1,5 +1,6 @@
-(* Generated from js/roc/Resolve.roc by the transpiler (transpiler/, scripts/transpile.shale). Never edited by hand: fix the
-   transpiler, the support library or the Roc. *)
+(* Cut over from the transpiler's output for js/roc/Resolve.roc at commit
+   598d741; owned and improved by hand since (docs/PLAN.md, "The cutover,
+   layer by layer"). *)
 
 open Roc
 

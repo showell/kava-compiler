@@ -1,4 +1,4 @@
 # The entry points of the layers being transpiled: one `Module.function` a
 # line. A layer translates only what these reach (docs/PLAN.md).
-# Resolve, as driver/program.ml calls it after the cut-over parser.
-Resolve.program
+# None now: every layer so far is cut over to compiler/. The next layer's
+# entries go here.

@@ -512,3 +512,6 @@ let lines_of (parsed : (Ast.program, Lexer.fault) result) =
   | Error fault -> header ^ "\n" ^ Token_lines.fault_line fault
 
 let unresolved_lines_of text = lines_of (Parser.unresolved_program_of text)
+(* The resolved tree's text, as kava's `tree` mode prints it: the core
+   library's globals only. *)
+let resolved_lines_of text = lines_of (Parser.program_of text Ast.Core)

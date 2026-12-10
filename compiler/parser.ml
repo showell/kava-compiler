@@ -1003,3 +1003,7 @@ let unresolved_program_of text : (Ast.program, Lexer.fault) result =
   let* tokens = Lexer.tokens_of text in
   let* class_names = Class_desugaring.class_names_in tokens in
   match program (start tokens ~class_names) with tree -> Ok tree | exception Fault fault -> Error fault
+(* The program parsed, its names' slots then placed (Resolve), or the first
+   fault. *)
+let program_of text (library : Ast.library) : (Ast.program, Lexer.fault) result =
+  Result.map (fun unresolved -> Resolve.program unresolved library) (unresolved_program_of text)

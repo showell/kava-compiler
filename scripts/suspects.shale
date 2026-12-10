@@ -1,4 +1,4 @@
--- scripts/suspects.shale: the suspicion markers in generated/, highest score
+-- scripts/suspects.shale: the suspicion markers in generated/ and compiler/, highest score
 -- first, then by file and line. From the repository's root:
 --
 --   shale scripts/suspects.shale          every marker
@@ -12,7 +12,9 @@ const MARKER = "\\(\\* port-suspect (\\d+) ([a-z0-9-]+): (.*) \\*\\)"
 
 function main()
   local found = {}
-  for p in sort(glob("generated/*.ml")) do
+  local files = sort(glob("generated/*.ml"))
+  for p in sort(glob("compiler/*.ml")) do push(files, p) end
+  for p in files do
     for h in re_lines(read(p), MARKER) do
       local m = re_find(h.text, MARKER)
       push(found, {score = parse_int(m.groups[1]), place = p .. ":" .. (h.line + 1), kind = m.groups[2], why = m.groups[3]})
@@ -26,7 +28,7 @@ function main()
   local shown = ranked
   if TOP > 0 then shown = take(ranked, TOP) end
   for f in shown do print(f.score .. "\t" .. f.kind .. "\t" .. f.place .. "\t" .. f.why) end
-  print("suspects: " .. #found .. " markers in generated/")
+  print("suspects: " .. #found .. " markers in generated/ and compiler/")
   return nil
 end
 

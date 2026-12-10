@@ -8,3 +8,6 @@ val lines_of : (Ast.program, Lexer.fault) result -> string
 
 (* The text's tree as Parser.unresolved_program_of gives it. *)
 val unresolved_lines_of : string -> string
+
+(* The text's tree as Parser.program_of gives it, with the core library. *)
+val resolved_lines_of : string -> string
