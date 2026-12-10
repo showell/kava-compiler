@@ -31,7 +31,7 @@ let scope_names (leading_names : string list) (statements : Ast.statement list) 
     match (layout, statement) with
     | Error _, _ -> layout
     | Ok (names, held, lexical), Function_declaration (definition, _) ->
-      let name = definition.name in
+      let name = Ast.declared_name definition in
       if String_set.mem name lexical then Error (redeclaration definition.position name)
       else if String_set.mem name held then layout
       else Ok (name :: names, String_set.add name held, lexical)

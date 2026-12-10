@@ -452,7 +452,7 @@ and print_function printer ~parent ~field
       Ast.function_definition) =
   print_node printer ~parent ~field "FunctionDefinition";
   let id = printer.last_node in
-  print_text printer ~parent:id ~field:"name" function_name;
+  print_text printer ~parent:id ~field:"name" (Option.value function_name ~default:"");
   print_texts printer ~parent:id ~field:"parameters" parameter_names;
   print_parameter_binding printer ~parent:id ~field:"binding" binding;
   print_texts printer ~parent:id ~field:"names" function_names;

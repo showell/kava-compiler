@@ -17,7 +17,9 @@ module String_set = Set.Make (String)
 (* A class's constructor: the one written, or the default. *)
 type constructor_kind = Default | Written of Ast.function_definition
 
-type class_body = { constructor : constructor_kind; methods : Ast.function_definition list; statics : Ast.function_definition list; supers : string list }
+(* A class's members: the constructor, and the methods and static methods,
+   each with its name. *)
+type class_body = { constructor : constructor_kind; methods : (string * Ast.function_definition) list; statics : (string * Ast.function_definition) list; supers : string list }
 
 (* Every class refusal: its tag, and below, its text. *)
 type class_refusal =
@@ -210,7 +212,7 @@ let class_desugared ~name ~(parent : Parser_basics.parent) ~(body : class_body) 
     | Written written -> written
     | Default -> (
       let plain : Ast.function_definition =
-        { name = ""; parameters = { names = []; binding = Plain }; names = []; statements = [];
+        { name = None; parameters = { names = []; binding = Plain }; names = []; statements = [];
           captures = false; form = Ordinary; position = position }
       in
       match parent with
@@ -243,12 +245,12 @@ let class_desugared ~name ~(parent : Parser_basics.parent) ~(body : class_body) 
   let own_parts =
     List.rev
       (List.fold_left
-         (fun parts (method_definition : Ast.function_definition) ->
-           Ast.Field { key = method_definition.name; value = Function { (with_this method_definition) with form = Method } } :: parts)
+         (fun parts (method_name, method_definition) ->
+           Ast.Field { key = method_name; value = Function { (with_this method_definition) with form = Method } } :: parts)
          [] body.methods)
   in
   let methods_table = Ast.Object_lit ((inherited_parts @ own_parts @ super_parts)) in
-  let construct = { (with_this constructor) with name = "" } in
+  let construct = { (with_this constructor) with name = None } in
   let parameters, binding, forwarded =
     match constructor.parameters.binding with
     | Plain ->
@@ -261,7 +263,7 @@ let class_desugared ~name ~(parent : Parser_basics.parent) ~(body : class_body) 
   let constructs = Ast.Call (named ("#construct " ^ name), (Ast.Single this :: forwarded), position) in
   let own_table = named ("#methods " ^ name) in
   let maker : Ast.function_definition =
-    { name = name;
+    { name = Some name;
       parameters = { names = parameters; binding };
       names = parameters @ [ "this" ];
       statements =
@@ -270,8 +272,8 @@ let class_desugared ~name ~(parent : Parser_basics.parent) ~(body : class_body) 
       form = Makes_instances;
       position = position }
   in
-  let static_names = body.statics |> List.map (fun (method_definition : Ast.function_definition) -> method_definition.name) in
-  let statics = body.statics |> List.map (fun (method_definition : Ast.function_definition) -> declared (name ^ "." ^ method_definition.name) (Function method_definition)) in
+  let static_names = List.map fst body.statics in
+  let statics = body.statics |> List.map (fun (method_name, method_definition) -> declared (name ^ "." ^ method_name) (Function method_definition)) in
   let kept_statics = List.filter (fun each -> not (List.mem each static_names)) inherited.statics in
   let inherited_statics = kept_statics |> List.map (fun each -> declared (name ^ "." ^ each) (named (inherited.name ^ "." ^ each))) in
   let extends = match parent with Extends parent_class -> [ declared ("#extends " ^ name) (named parent_class.name) ] | Base -> [] in
@@ -280,7 +282,7 @@ let class_desugared ~name ~(parent : Parser_basics.parent) ~(body : class_body) 
     List.fold_left
       (fun methods each -> if List.mem each methods then methods else methods @ [ each ])
       inherited.methods
-      (body.methods |> List.map (fun (method_definition : Ast.function_definition) -> method_definition.name))
+      (List.map fst body.methods)
   in
   let functions = [ declared ("#methods " ^ name) methods_table; declared ("#construct " ^ name) (Function construct); declared name (Function maker) ] in
   { parsed_class = { name; class_names; methods; statics = static_names @ kept_statics };

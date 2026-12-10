@@ -113,7 +113,7 @@ let target_here parser ~tree ~position : Ast.target =
 (* An anonymous function takes the name it is bound to. *)
 let with_name_given (tree : Ast.expression) name : Ast.expression =
   match tree with
-  | Function definition when definition.name = "" -> Function { definition with name = name }
+  | Function ({ name = None; _ } as definition) -> Function { definition with name = Some name }
   | _ -> tree
 
 let named_for (tree : Ast.expression) (bound : Ast.pattern) = match bound with Leaf (To_name (name, _, _)) -> with_name_given tree name | _ -> tree
@@ -270,7 +270,7 @@ and class_body parser parent : Class_desugaring.class_body * state =
       let after_key = next_state key_at in
       let parameters, after_parameters = parameter_list { after_key with receiver } in
       let written, after_member =
-        function_body after_parameters ~name:key ~parameters ~position:(current_position key_at) ~functions_before:after_key.functions
+        function_body after_parameters ~name:(Some key) ~parameters ~position:(current_position key_at) ~functions_before:after_key.functions
       in
       let state = { after_member with receiver = parser.receiver } in
       match after_member.receiver with
@@ -278,10 +278,10 @@ and class_body parser parent : Class_desugaring.class_body * state =
         (match constructor with Class_desugaring.Written _ -> refuse Two_constructors | Class_desugaring.Default -> ());
         or_fault (Class_desugaring.constructor_checked ~definition:written ~made ~refused_at:key_at);
         more state ~constructor:(Class_desugaring.Written written) ~methods ~statics ~supers
-      | In_method made -> more state ~constructor ~methods:(written :: methods) ~statics ~supers:(supers @ made.supers)
+      | In_method made -> more state ~constructor ~methods:((key, written) :: methods) ~statics ~supers:(supers @ made.supers)
       | In_static ->
-        if List.exists (fun (each : Ast.function_definition) -> each.name = key) statics then refuse (Two_statics key);
-        more state ~constructor ~methods ~statics:(written :: statics) ~supers
+        if List.mem_assoc key statics then refuse (Two_statics key);
+        more state ~constructor ~methods ~statics:((key, written) :: statics) ~supers
       | No_receiver -> invalid_arg "Parser.class_body: a member's parse lost the receiver it was given"
     end
   in
@@ -369,12 +369,12 @@ and arrow parser : Ast.expression * state =
   in
   let onward = or_fault (expect_punct after_parameters "=>") in
   if is_punct onward "{" then
-    let definition, after = function_body onward ~name:"" ~parameters ~position:site ~functions_before in
+    let definition, after = function_body onward ~name:None ~parameters ~position:site ~functions_before in
     (Ast.Function definition, after)
   else
     let value, after = assignment onward in
     let definition : Ast.function_definition =
-      { name = ""; parameters = parameters; names = parameters.names;
+      { name = None; parameters = parameters; names = parameters.names;
         statements = [ Ast.Return value ]; captures = capture_since after functions_before; form = Ordinary;
         position = site }
     in
@@ -601,14 +601,14 @@ and primary parser : Ast.expression * state =
    itself by it. *)
 and function_expression parser site : Ast.expression * state =
   let definition, after = function_rest parser site Expressed in
-  let name = definition.name in
-  if name = "" then (Ast.Function definition, after)
-  else
+  match definition.name with
+  | None -> (Ast.Function definition, after)
+  | Some name ->
     let self : Ast.declarator =
       { pattern = Leaf (To_name (name, Unresolved, site)); init = Some (Function definition); position = site }
     in
     let wrapper : Ast.function_definition =
-      { name = ""; parameters = { names = []; binding = Plain }; names = [ name ];
+      { name = None; parameters = { names = []; binding = Plain }; names = [ name ];
         statements = [ Ast.Declare (Self_name, [ self ]); Ast.Return (Ast.Name (name, Unresolved, site)) ];
         captures = true; form = Ordinary; position = site }
     in
@@ -622,8 +622,10 @@ and function_rest parser position naming : Ast.function_definition * state =
   else begin
     let name, after_name =
       match (current_token parser).kind with
-      | Name _ -> or_fault (name_here parser "a function's name")
-      | _ -> ( match naming with Declared -> refuse_here parser "a function declaration without a name" | Expressed -> ("", parser))
+      | Name _ ->
+        let name, after = or_fault (name_here parser "a function's name") in
+        (Some name, after)
+      | _ -> ( match naming with Declared -> refuse_here parser "a function declaration without a name" | Expressed -> (None, parser))
     in
     let parameters, after_parameters = parameter_list { after_name with receiver = No_receiver } in
     let definition, after = function_body after_parameters ~name ~parameters ~position ~functions_before:after_name.functions in
@@ -688,7 +690,7 @@ and property parser : Ast.property * state =
     ({ key = key; value = with_name_given value key }, after)
   else if is_punct after_key "(" then
     let parameters, after_parameters = parameter_list { after_key with receiver = No_receiver } in
-    let definition, after = function_body after_parameters ~name:key ~parameters ~position:site ~functions_before:after_key.functions in
+    let definition, after = function_body after_parameters ~name:(Some key) ~parameters ~position:site ~functions_before:after_key.functions in
     ({ key = key; value = Ast.Function definition }, { after with receiver = parser.receiver })
   else
     match current.kind with

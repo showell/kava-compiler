@@ -31,7 +31,10 @@ type expression = Number of float * Lexer.spelling | Text of Rstr.t | Template o
 
 and element = Single of expression | Spread of expression * Lexer.source_position
 
-and function_definition = { name : Rstr.t; parameters : parameters; names : Rstr.t list; statements : statement list; captures : bool; form : form; position : Lexer.source_position }
+(* A function: its name (None when it is anonymous), its parameters, its
+   locals, its body, whether a function inside it captures its scope, its
+   form and where it starts. *)
+and function_definition = { name : Rstr.t option; parameters : parameters; names : Rstr.t list; statements : statement list; captures : bool; form : form; position : Lexer.source_position }
 
 (* A function's parameters: their names in order, and how they bind. *)
 and parameters = { names : Rstr.t list; binding : parameter_binding }
@@ -99,6 +102,10 @@ let pattern_names (pattern : pattern) : Rstr.t list =
       add_rest (List.fold_left (fun names (property : property_pattern) -> add names property.value.pattern) names properties) rest
   and add_rest names rest = match rest with Some inner -> add names inner | None -> names in
   (List.rev (add [] pattern))
+
+(* A function declaration's name: the parser declares none without one. *)
+let declared_name (definition : function_definition) : Rstr.t =
+  match definition.name with Some name -> name | None -> invalid_arg "Ast.declared_name: a declared function without a name, which the parser never makes"
 
 (* The names a program may use without declaring them: the core's, and in
    a canvas program the canvas's after them. *)
