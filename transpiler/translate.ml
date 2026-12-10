@@ -57,6 +57,33 @@ let all texts = if List.mem None texts then None else Some (List.filter_map Fun.
 let checked_type environment (node : _ located) =
   Option.bind node.span (Checked_types.expression_type environment.types)
 
+(* An expression's type, looking through parentheses, which the checker
+   gives no node of their own. *)
+let rec value_type environment (e : expression) =
+  match e.shape with Parenthesized inner -> value_type environment inner | _ -> checked_type environment e
+
+(* The support library module for a builtin Roc module. *)
+let library_module = function
+  | "List" -> Some "Rlist"
+  | "Str" -> Some "Rstr"
+  | "Dict" -> Some "Rdict"
+  | "Set" -> Some "Rset"
+  | "Box" -> Some "Rbox"
+  | ("U8" | "U32" | "U64" | "I64" | "F64") as number -> Some number
+  | _ -> None
+
+(* The library module a method call's receiver type dispatches to. *)
+let receiver_module = function
+  | Applied { constructor; _ } -> library_module constructor
+  | Named name -> library_module name
+  | _ -> None
+
+(* The equality the library uses for a list's items, by their type. *)
+let item_equality = function
+  | Applied { constructor = "List"; arguments = [ Named item ] } -> (
+    match library_module item with Some ("Rlist" | "Rdict" | "Rset" | "Rbox") | None -> None | Some m -> Some (m ^ ".is_eq"))
+  | _ -> None
+
 (* The support library module for a number type the checker names. *)
 let number_module = function
   | "U8" -> Some "U8"
@@ -147,8 +174,10 @@ let rec expression environment (e : expression) : string option =
   | Variable { qualifier = None; base } ->
     if is_var base then Some ("!" ^ var_name environment base) else Some (fst (Names.value environment.names base))
   | Variable { qualifier = Some q; base } when q = environment.module_name -> Some (fst (Names.value environment.names base))
-  | Variable { qualifier = Some q; _ } ->
-    refuse (Builtin_value q)
+  | Variable { qualifier = Some q; base } ->
+    (match library_module q with
+     | Some library -> Some (library ^ "." ^ base)
+     | None -> refuse (Builtin_value q))
   | Tag "True" -> Some "true"
   | Tag "False" -> Some "false"
   | Tag tag -> Some (Names.constructor environment.names tag)
@@ -163,7 +192,38 @@ let rec expression environment (e : expression) : string option =
     let* arguments = arguments in
     Some (String.concat " " (callee :: List.map parenthesized arguments))
   | Call _ -> refuse Computed_call
-  | Method_call _ -> refuse Method_call
+  | Method_call { receiver; method_name; arguments } -> (
+    let receiver_type = value_type environment receiver in
+    match Option.bind receiver_type receiver_module with
+    | None -> refuse (match receiver_type with Some t -> Method_on_type t | None -> Method_call)
+    | Some library -> (
+      let call extra texts =
+        Some (String.concat " " ((library ^ "." ^ method_name) :: extra @ List.map parenthesized texts))
+      in
+      match (method_name, arguments) with
+      | "sublist", [ { shape = Record { base = None; fields }; _ } ] -> (
+        (* sublist's one argument is the record `{ start, len }`, which
+           Rlist.sublist takes as labels. *)
+        let start = List.find_opt (fun f -> f.label = "start") fields
+        and len = List.find_opt (fun f -> f.label = "len") fields in
+        match (start, len) with
+        | Some start, Some len when List.length fields = 2 ->
+          let receiver = read receiver and start = read start.value and len = read len.value in
+          let* receiver = receiver in
+          let* start = start in
+          let* len = len in
+          call [ parenthesized receiver; "~start:" ^ parenthesized start; "~len:" ^ parenthesized len ] []
+        | _ -> refuse (Unknown_method { library; method_name }))
+      | "sublist", _ -> refuse (Unknown_method { library; method_name })
+      | ("contains" | "starts_with"), _ -> (
+        match Option.bind receiver_type item_equality with
+        | None -> refuse (Operator_on_type receiver_type)
+        | Some equality ->
+          let* texts = all (List.map read (receiver :: arguments)) in
+          call [ "~eq:" ^ equality ] texts)
+      | _ ->
+        let* texts = all (List.map read (receiver :: arguments)) in
+        call [] texts))
   | Field_access { record; field } -> (
     match checked_type environment record with
     | None -> refuse Field_read
