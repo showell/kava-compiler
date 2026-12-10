@@ -78,13 +78,14 @@ any language can read, and it is the repository's first real OCaml work.
   a choice depends on a type, it asks roc-types.
 - **It refuses** any construct it has no rule for, naming the node's kind
   and span. It never guesses. A refusal is first a question of whether the
-  Roc was awkward: often the fix is to rewrite the Roc into a plainer form
-  (in roc-js-interpreter, gated as any Roc change is), not a new rule.
+  Roc was awkward. Awkward Roc is answered here, by a fragment or a rule
+  with a marker; the Roc is never rewritten for the port, since every Roc
+  change costs roc-js-interpreter's slow gates.
 - **The generated `.ml` files are committed,** so every translation can be
   reviewed as a diff.
 - **The generated OCaml is never edited by hand** until the cutover (below).
   A wrong translation is fixed in the transpiler, in the support library,
-  or in the Roc.
+  or by a fragment (`port/fragments.txt`).
 - **It leaves suspicion markers** where a translation is correct by its
   rules but worth a reader's eye:
   `(* port-suspect <score> <kind>: <why> *)`. A script lists them, highest
@@ -101,14 +102,14 @@ Most of the code maps directly:
 | generic aliases such as `Parsed(a)` | parameterized types |
 | `Box` | nothing: OCaml values are boxed already |
 | `match` with guards | `match` with `when` |
-| `Try` and `?` | `result` and a `let*` binding operator |
+| `Try`, `?` and `return` | `result`, and one local `Return` exception per function |
 | `??` | a match on the result |
 | `var $x`, `while`, `for x in list` | `ref`, `while`, an iteration |
 | record update `{ ..r, f: v }` | `{ r with f = v }`, once the record has a declared type |
 | module-level constants | top-level `let`s |
 | string interpolation | `^` |
 | `crash` | `failwith` |
-| inline `expect` | an OCaml test |
+| inline `expect` | nothing: skipped and counted in the module report, since the oracles hold the behaviour |
 | hand-written `is_eq` | translated as written, never replaced by `=`, whose NaN rule differs |
 
 **Names.** Values and type names are snake case (TokenPlace ->
@@ -158,7 +159,7 @@ its own (`test/`), one function for each builtin the parser calls.
 3. **The lexer,** translated, with every token oracle matched. Most of the
    transpiler gets built here, and gates 3 and 4 (docs/GATES.md) arrive
    with it.
-4. **Ast, the tree printer and NumberText,** with the expects passing.
+4. **Ast, the tree printer and NumberText.**
 5. **ParserBasics, Parser and ClassDesugaring,** held to the unresolved
    trees and the faults.
 6. **ScopeLayout and Resolve,** held to the resolved trees.
@@ -166,7 +167,7 @@ its own (`test/`), one function for each builtin the parser calls.
    dev build and by the OCaml native build.
 
 After milestone 6 we know how mechanical the port really is. The
-transpiler's refusals, the Roc rewrites it needed and the size of the
+transpiler's refusals, the fragments it needed and the size of the
 support library are the measure, and that measure decides how the reader,
 the checks and the backends are ported.
 
@@ -176,3 +177,23 @@ Once every oracle matches, the port changes mode: the OCaml becomes the
 source, improved by hand, and the transpiler's job is done. From then on
 the generated-code gate (gate 4) and the oracles' freshness check retire;
 the oracle compare stays as the parser's regression test.
+
+## Improving the code after the cutover
+
+The suspicion markers are where improvement starts. A marker is a question
+for a reader, not a verdict, and the answer may be to keep the code as it
+is.
+
+- **A long function may be a workhorse.** A dispatcher, an interpreter's
+  core or a hot loop that does real work can stay long; the reason is
+  written beside it in a comment.
+- **Never scatter.** Splitting a function into small helpers that do almost
+  no computation, to make a function shorter, makes the code worse. A
+  helper is extracted only when it does real work or is the one home of a
+  rule.
+- **Split along an axis of difficulty.** When a function is hard because
+  it does two hard things at once, separate them. The usual shape is
+  decide-then-emit: first make every decision as plain data, then emit from
+  the decisions alone, so each half can be read, tested and reused on its
+  own. An optimization's core is one algorithm in one module, never rules
+  spread across sites.
