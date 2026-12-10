@@ -156,6 +156,7 @@ function main()
     -- Identical files: numstat prints nothing, and every line is kept.
     local added = 0
     if #w > 0 then added = parse_int(w[1]) end
+    if added == nil then print(r.out) fail(WHO .. ": git diff on " .. m .. " printed no counts (exit " .. r.code .. ")") end
     local same = hand - added
     kept = kept + same
     all = all + hand
