@@ -737,5 +737,50 @@ let () =
     (Translate.repacked (repack_environment [ "Lex" ]) ~value:place_value ~expected:(Checked_type.Named "M.Where") "p" = "p");
   check "a same-shaped record of a generated module is repacked"
     (contains_text (Translate.repacked (repack_environment []) ~value:place_value ~expected:(Checked_type.Named "M.Where") "p") "let repacked");
+  (* Last round's untested rules. *)
+  check "`{}` as a type is unit" (type_of (node (Type_record [])) = Some "unit");
+  check "a record type with fields is a record" (type_of (node (Type_record [ { field_name = "a"; field_type = u8 } ])) = Some "{ a : int }");
+  let try_annotated union =
+    { module_name = "M"; type_declarations = []; expects = 0;
+      definitions = [ { definition_span = None; definition_name = "f"; definition_value = variable "x";
+                        annotation = Some (node (Type_function { parameters = [ u8 ]; result = node (Type_apply { constructor = "Try"; arguments = [ u8; union ] }) })) } ] }
+  in
+  let _, added, _ = Anonymous_types.name_types plain_names (try_annotated (node (Type_tag_union (tags_of_names [ "Bad"; "Worse" ])))) in
+  check "a Try's anonymous error union is `<function>_error`" (List.map (fun d -> d.type_name) added = [ "f_error" ]);
+  let _, added, _ = Anonymous_types.name_types plain_names (try_annotated (node (Type_name "M.Fault"))) in
+  check "a Try's named error is no new type" (added = []);
+  let level_environment =
+    { (environment ~types:[ (30, "M.Level") ] ()) with
+      equality_declared =
+        Equality.declared_types
+          [ module_with "M" [ { type_declaration_span = None; named_for = None; type_name = "Level"; type_parameters = [];
+                                definition = node (Type_apply { constructor = "List"; arguments = [ u8 ] }) } ] ] }
+  in
+  let level_call = node (Method_call { receiver = node ~line:30 (Variable { qualifier = None; base = "level" }); method_name = "len"; arguments = [] }) in
+  check "a list alias's method is the list's" (Translate.expression level_environment level_call = Some "(Rlist.len (level))");
+  check "a non-list alias's method is refused"
+    (let e = { (environment ~types:[ (30, "M.Other") ] ()) with equality_declared = [] } in
+     ignore (Translate.expression e level_call);
+     kinds e = [ Refusal.Method_on_type (Checked_type.Named "M.Other") ]);
+  let nested_operand =
+    text_of_definition
+      (try_fn2
+         (node (Block [ node (Let { pattern = node (Binding "y");
+                                    bound = node (Try_or_return (node (Match { scrutinee = variable "v"; branches = [ { pattern = node Wildcard; guard = None; body =
+                                      node (Block [ node (Let { pattern = node (Binding "p"); bound = node (Try_or_return (variable "x")) }); node (Expression_statement (ok_of (variable "p"))) ]) } ] }))) });
+                        node (Expression_statement (ok_of (variable "y"))) ])))
+  in
+  check "a `?` whose operand has its own `?`s: both are let*s" (contains_text nested_operand "let* tried_1" && contains_text nested_operand "let* tried_2" && not (contains_text nested_operand "Early_return"));
+  let local_module =
+    { module_name = "M"; type_declarations = []; expects = 0;
+      definitions = [ { definition_span = None; definition_name = "f"; annotation = None;
+                        definition_value = node ~line:40 (Record { base = None; fields = [ { label = "count"; value = variable "c" }; { label = "name"; value = variable "n" } ] }) } ] }
+  in
+  let local_index = Checked_types.index [ { Checked_types.category = Checked_types.Expression; tag = "e_record";
+                                            span = Some { Span.start = { line = 40; column = 1 }; stop = { line = 40; column = 2 } };
+                                            type_text = "{ count: U64, name: Str }" } ] in
+  let named_locals known = Local_records.name_types plain_names ~types:local_index ~declared:[] ~known_shapes:known ~pairs:[] local_module in
+  check "a local record of an undeclared shape is a named type" (List.map (fun d -> d.type_name) (named_locals []) = [ "f_count_name" ]);
+  check "a local record of a declared shape is not" (named_locals [ [ "count"; "name" ] ] = []);
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

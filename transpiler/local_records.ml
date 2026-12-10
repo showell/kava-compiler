@@ -28,6 +28,33 @@ let rec expression_of ?(name_union = fun _ -> None) ~declared ~like (t : Checked
   | Checked_type.Record _ -> Option.bind (Equality.resolve declared t) named
   | _ -> None
 
+(* A declared record whose fields have these types under other names (a
+   generic one's type variables taking any type): the shape census's
+   "same types, different names" (`jump_label` and
+   `ParserBasics.Parsed(Ast.Label)`). *)
+let same_field_types ~declared ~module_name (field_types : type_expression list) =
+  let keys = List.map (Equality.type_key ~module_name) field_types in
+  let rec matches wanted candidates =
+    match wanted with
+    | [] -> candidates = []
+    | key :: rest ->
+      List.exists
+        (fun (c : string) ->
+          (String.length c > 0 && c.[0] = '\'' || c = key)
+          && matches rest (let removed = ref false in List.filter (fun x -> if x = c && not !removed then (removed := true; false) else true) candidates))
+        candidates
+  in
+  List.find_map
+    (fun (dd : Equality.declared) ->
+      match dd.declaration.definition.shape with
+      | Type_record fields when List.length fields = List.length keys && List.length fields > 1 ->
+        let theirs = List.map (fun f -> Equality.type_key ~module_name:dd.module_name f.field_type) fields in
+        if matches keys theirs && dd.module_name <> module_name then
+          Some (if dd.declaration.type_parameters = [] then dd.qualified else dd.qualified ^ "(" ^ String.concat ", " dd.declaration.type_parameters ^ ")")
+        else None
+      | _ -> None)
+    declared
+
 (* The new declarations for [m]'s reached definitions, given the shapes
    already declared (own and imported, by sorted field names). *)
 let name_types names ~types ~declared ~known_shapes ~pairs (m : roc_module) =
@@ -156,7 +183,12 @@ let name_types names ~types ~declared ~known_shapes ~pairs (m : roc_module) =
                   added :=
                     {
                       type_declaration_span = e.span;
-                      named_for = Some (Printf.sprintf "the record %s builds" d.definition_name);
+                      named_for =
+                        Some
+                          (Printf.sprintf "the record %s builds%s" d.definition_name
+                             (match same_field_types ~declared ~module_name:m.module_name (List.map (fun (_, t) -> Option.get t) converted) with
+                              | Some q -> "; it has the field types of " ^ q ^ " under other names"
+                              | None -> ""));
                       type_name = name;
                       type_parameters = [];
                       definition =

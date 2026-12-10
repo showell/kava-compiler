@@ -59,7 +59,7 @@ type jump_label_label =
 Named of Rstr.t | Unlabelled
 
 type jump_label = 
-(* port-suspect 2 anonymous-record-type: named for the record jump builds (Roc line 537) *)
+(* port-suspect 2 anonymous-record-type: named for the record jump builds; it has the field types of ParserBasics.Parsed(a) under other names (Roc line 537) *)
 { 
 (* port-suspect 1 bare-preposition-name: after is a preposition alone (Roc line 537) *)
 after : Parser_basics.state; label : jump_label_label }
