@@ -11,7 +11,6 @@
    `C.name` declarators, inherited ones bound to the parent's. Every class
    refusal's text lives here. *)
 
-open Roc
 module String_set = Set.Make (String)
 
 (* A class's constructor: the one written, or the default. *)
@@ -107,7 +106,7 @@ let class_refused parser refusal : ('a, Lexer.fault) result = Error (Parser_basi
 (* Every class's name, in order, read from the tokens before the parse (a
    name after `class`), so a use before the declaration is known; a name
    declared twice is refused. *)
-let class_names_in (tokens : Lexer.token Rlist.t) : (string list, Lexer.fault) result =
+let class_names_in (tokens : Lexer.token list) : (string list, Lexer.fault) result =
   let step found (current : Lexer.token) =
     match found with
     | Error _ -> found
@@ -119,7 +118,7 @@ let class_names_in (tokens : Lexer.token Rlist.t) : (string list, Lexer.fault) r
          else Ok (text :: names, String_set.add text seen, after_class_now)
        | _ -> Ok (names, seen, after_class_now))
   in
-  Result.map (fun (names, _, _) -> List.rev names) (Rlist.fold_left step (Ok ([], String_set.empty, false)) tokens)
+  Result.map (fun (names, _, _) -> List.rev names) (List.fold_left step (Ok ([], String_set.empty, false)) tokens)
 
 (* A class's parent: `extends` a class declared above, or none. *)
 let class_parent (parser : Parser_basics.state) : (Parser_basics.parent * Parser_basics.state, Lexer.fault) result =

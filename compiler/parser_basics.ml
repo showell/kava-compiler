@@ -8,8 +8,6 @@
    are plain ints (docs/GATES.md, the number divergence report): they count
    tokens of a text in memory, so they never come near 2^62. *)
 
-open Roc
-
 type enclosure = Looping | Switching | Loop_label of string | Block_label of string
 
 type parsed_class = { name : string; class_names : string list; methods : string list; statics : string list }
@@ -64,12 +62,12 @@ let bracket_closes (tokens : Lexer.token array) : int array =
 
 (* The state at the first token. The lexer always ends its tokens with End,
    which every lookahead counts on; tokens without it are refused. *)
-let start (tokens : Lexer.token Rlist.t) ~(class_names : string list) : state =
-  match Rlist.last tokens with
-  | Ok { kind = End; _ } ->
-    let tokens = Rlist.to_array tokens in
+let start (tokens : Lexer.token list) ~(class_names : string list) : state =
+  let tokens = Array.of_list tokens in
+  let count = Array.length tokens in
+  if count > 0 && tokens.(count - 1).kind = End then
     { tokens; closes = bracket_closes tokens; token_index = 0; functions = 0; enclosing = []; class_names; classes = []; receiver = No_receiver }
-  | _ -> invalid_arg "Parser_basics.start: the tokens must end with End"
+  else invalid_arg "Parser_basics.start: the tokens must end with End"
 
 type refusal = Accessors | Generators | Computed_names | Private_names | Colon_expected
 

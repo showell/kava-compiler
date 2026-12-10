@@ -260,7 +260,7 @@ let () =
           match Lexer.tokens_of text with
           | Error _ -> (inputs + 1, faults + 1, tokens)
           | Ok lexed -> (
-            match check_tokens text (Roc.Rlist.to_array lexed) with
+            match check_tokens text (Array.of_list lexed) with
             | tokens_held -> (inputs + 1, faults, tokens + tokens_held)
             | exception Broken why ->
               Printf.printf "token invariants: %d inputs held; %s breaks one: %s\n" inputs path why;

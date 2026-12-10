@@ -89,10 +89,10 @@ let () =
     (parse_fault "function f(a) { let a = 1; }" = "SyntaxError: Identifier 'a' has already been declared");
   check "a parameter's name declared again by a function parses" (parse_fault "function f(a) { function a() {} }" = "parsed");
   check "Number#toString of 1e17" (Number_text.text_for 1e17 = "100000000000000000");
-  let tokens = match Lexer.tokens_of "a" with Ok tokens -> tokens | Error _ -> Roc.Rlist.empty in
+  let tokens = match Lexer.tokens_of "a" with Ok tokens -> tokens | Error _ -> [] in
   check "the parser starts on tokens that end with End" (Parser_basics.is_end (Parser_basics.next_state (Parser_basics.start tokens ~class_names:[])));
   check "tokens without End are refused"
-    (match Parser_basics.start (Roc.Rlist.drop_last tokens 1) ~class_names:[] with _ -> false | exception Invalid_argument _ -> true);
+    (match Parser_basics.start (List.filter (fun (token : Lexer.token) -> token.kind <> End) tokens) ~class_names:[] with _ -> false | exception Invalid_argument _ -> true);
   (* The parser's fault boundary: a fault raised deep in the parse comes out
      of Parser.unresolved_program_of as its result, with its text and
      position, and no exception escapes. Each refusal beside its accepted
@@ -295,7 +295,7 @@ let () =
   in
   let tokens_text text =
     match Lexer.tokens_of text with
-    | Ok tokens -> String.concat ", " (List.rev (Roc.Rlist.fold_left (fun l t -> token_text t :: l) [] tokens))
+    | Ok tokens -> String.concat ", " (List.map token_text tokens)
     | Error (fault : Lexer.fault) -> Printf.sprintf "fault %d:%d %s" fault.position.line fault.position.column fault.why
   in
   let check_tokens name text expected =

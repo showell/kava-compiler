@@ -32,7 +32,7 @@ let () =
         match Lexer.tokens_of text with
         | Error _ -> incr skipped
         | Ok lexed ->
-          let tokens = Roc.Rlist.to_array lexed in
+          let tokens = Array.of_list lexed in
           (* The tokens before End, the ones a cut can start at. *)
           let cuttable = Array.length tokens - 1 in
           let every_nth = List.filter (fun index -> index mod every = every - 1) (List.init (max cuttable 0) Fun.id) in
