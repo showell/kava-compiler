@@ -8,7 +8,7 @@
    The port folder holds names.txt, suspicion.txt and fragments.txt.
    scripts/transpile.shale runs the tools and passes their outputs. *)
 
-let usage = "main.exe <module.roc> <module.flat> <app.types> <port folder> <roc-version> <out.ml>"
+let usage = "main.exe <module.roc | equality> <module.flat> <app.types> <port folder> <roc-version> <out.ml>"
 
 let run ~roc_path ~flat_path ~types_path ~port_folder ~roc_version ~out_path =
   let tree = Flat_tree.read flat_path in
@@ -18,38 +18,37 @@ let run ~roc_path ~flat_path ~types_path ~port_folder ~roc_version ~out_path =
       if version <> roc_version then
         Tool_output.malformed "%s was written by Roc %s, not the pinned %s" tool version roc_version)
     [ ("roc-ast", tree.roc_version); ("roc-types", types.roc_version) ];
-  let file =
-    match List.filter (fun (f : Flat_tree.file) -> f.path = roc_path) tree.files with
-    | [ file ] -> file
-    | _ -> Tool_output.malformed "%s holds no single tree for %s" flat_path roc_path
-  in
-  let index = Checked_types.index (Checked_types.records_for types roc_path) in
   let names = Names.read (Filename.concat port_folder "names.txt") in
   let weights = Translate.read_weights (Filename.concat port_folder "suspicion.txt") in
   let fragments = Emit.read_fragments ~port_folder in
-  let source_lines = Array.of_list (Tool_output.read_lines roc_path) in
-  let file_name = Filename.basename roc_path in
-  let refusals = Refusal.collector () in
-  match Reader.roc_module refusals file with
-  | None ->
-    Refusal.print_report ~file_name ~source_lines (Refusal.all refusals);
-    exit 1
-  | Some whole_module ->
-    (* The run's other modules, read for the reachability graph alone: their
-       own refusals are theirs to report. *)
-    let layer =
-      List.filter_map
-        (fun (f : Flat_tree.file) ->
-          if f.path = roc_path then
-            Some { Reachability.roc_module = whole_module; index }
-          else
-            Option.map
-              (fun m -> { Reachability.roc_module = m; index = Checked_types.index (Checked_types.records_for types f.path) })
-              (Reader.roc_module (Refusal.collector ()) f))
-        tree.files
+  (* Every module of the run, read (their own refusals are reported when each
+     is the target), for the reachability graph and the declared types. *)
+  let layer =
+    List.filter_map
+      (fun (f : Flat_tree.file) ->
+        Option.map
+          (fun m -> (f.path, { Reachability.roc_module = m; index = Checked_types.index (Checked_types.records_for types f.path) }))
+          (Reader.roc_module (Refusal.collector ()) f))
+      tree.files
+  in
+  let entries = Reachability.read_entry_points (Filename.concat port_folder "entry_points.txt") in
+  let is_reachable = Reachability.reachable (List.map snd layer) entries in
+  let equality_declared =
+    Equality.declared_types
+      (List.map (fun (_, l) -> fst (Anonymous_types.name_types names l.Reachability.roc_module)) layer)
+  in
+  (* One module's translation: its text, its refusals, its environment. *)
+  let translate ~roc_path ~refusals =
+    let file =
+      match List.filter (fun (f : Flat_tree.file) -> f.path = roc_path) tree.files with
+      | [ file ] -> file
+      | _ -> Tool_output.malformed "%s holds no single tree for %s" flat_path roc_path
     in
-    let entries = Reachability.read_entry_points (Filename.concat port_folder "entry_points.txt") in
-    let is_reachable = Reachability.reachable layer entries in
+    let index = Checked_types.index (Checked_types.records_for types roc_path) in
+    match Reader.roc_module refusals file with
+    | None -> None
+    | Some whole_module ->
+    let layer = List.map (fun (path, l) -> if path = roc_path then { Reachability.roc_module = whole_module; index } else l) layer in
     let reached, unreachable =
       List.partition (fun (d : Syntax.definition) -> is_reachable whole_module.module_name d.definition_name)
         whole_module.definitions
@@ -124,9 +123,43 @@ let run ~roc_path ~flat_path ~types_path ~port_folder ~roc_version ~out_path =
         var_modes = [];
         try_names = [];
         uses_let_star = false;
+        equality_declared;
+        equality_wanted = [];
       }
     in
-    let text = Emit.module_text environment ~roc_name:("js/roc/" ^ file_name) ~fragments roc_module in
+    let text = Emit.module_text environment ~roc_name:("js/roc/" ^ Filename.basename roc_path) ~fragments roc_module in
+    Some (whole_module, reached, unreachable, environment, text)
+  in
+  if roc_path = "equality" then begin
+    (* The equality run: every module's comparisons, into one equality.ml. *)
+    let roots =
+      List.concat_map
+        (fun (path, _) ->
+          match translate ~roc_path:path ~refusals:(Refusal.collector ()) with
+          | Some (_, _, _, environment, _) -> environment.Translate.equality_wanted
+          | None -> [])
+        layer
+    in
+    let roots = List.fold_left (fun acc q -> if List.mem q acc then acc else acc @ [ q ]) [] roots in
+    match Equality.module_text names equality_declared roots with
+    | Ok None -> Printf.printf "equality: no derived equality is needed\n"
+    | Ok (Some text) ->
+      Out_channel.with_open_bin out_path (fun channel -> Out_channel.output_string channel text);
+      Printf.printf "equality: %s, for %s\n" out_path (String.concat ", " roots)
+    | Error failed ->
+      Printf.printf "equality: no derived equality for %s\n" (String.concat ", " failed);
+      exit 1
+  end
+  else
+  let source_lines = Array.of_list (Tool_output.read_lines roc_path) in
+  let file_name = Filename.basename roc_path in
+  let refusals = Refusal.collector () in
+  match translate ~roc_path ~refusals with
+  | None ->
+    Refusal.print_report ~file_name ~source_lines (Refusal.all refusals);
+    exit 1
+  | Some (whole_module, reached, unreachable, environment, text) ->
+    ignore environment;
     (* The reader read the whole module; a refusal inside an unreachable
        definition is not this layer's. *)
     let inside (span : Span.t) (outer : Span.t) =

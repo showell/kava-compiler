@@ -43,6 +43,8 @@ type environment = {
   mutable try_names : (int * string) list;
       (** each `?` hoisted into a `let*`, by its node, with the name its value is bound to *)
   mutable uses_let_star : bool;  (** whether the module's text needs the `let*` of Try_syntax *)
+  equality_declared : Equality.declared list;  (** the run's declared types, for derived equality *)
+  mutable equality_wanted : string list;  (** the declared types whose derived equality this module calls *)
 }
 
 (* The weights of port/suspicion.txt: one `kind weight` a line. *)
@@ -402,6 +404,16 @@ let function_name environment ~module_name base =
   if Names.is_renamed environment.names key then fst (Names.value environment.names key)
   else fst (Names.value environment.names base)
 
+(* The derived equality for a checked type, `Equality.token_kind_is_eq`, noting
+   that the module calls it; none when the type isn't a declared one. *)
+let derived_equality environment (t : Checked_type.t) =
+  match Equality.resolve environment.equality_declared t with
+  | None -> None
+  | Some qualified ->
+    if not (List.mem qualified environment.equality_wanted) then
+      environment.equality_wanted <- environment.equality_wanted @ [ qualified ];
+    Some ("Equality." ^ Equality.function_name qualified)
+
 (* A marker when Roc's `{}` is used as data: an argument or a list item. *)
 let unit_as_data environment node (items : expression list) =
   if List.exists (fun (i : expression) -> match i.shape with Record { base = None; fields = [] } -> true | _ -> false) items
@@ -751,7 +763,11 @@ let rec expression environment (e : expression) : string option =
         | _ -> refuse (Unknown_method { library; method_name }))
       | "sublist", _ -> refuse (Unknown_method { library; method_name })
       | ("contains" | "starts_with"), _ when library = "Rlist" -> (
-        match Option.bind receiver_type item_equality with
+        let item_derived = function
+          | Applied { constructor = "List"; arguments = [ item ] } -> derived_equality environment item
+          | _ -> None
+        in
+        match (match Option.bind receiver_type item_equality with Some e -> Some e | None -> Option.bind receiver_type item_derived) with
         | None -> refuse (No_item_equality receiver_type)
         | Some equality ->
           let* texts = all (List.map read (receiver :: arguments)) in
@@ -826,7 +842,15 @@ let rec expression environment (e : expression) : string option =
       let lets, texts = in_source_order [ left; right ] [ left_text; right_text ] in
       let call = Printf.sprintf "%s %s %s" is_eq (parenthesized (List.nth texts 0)) (parenthesized (List.nth texts 1)) in
       Some (with_lets lets (if operator = Not_equal then "not (" ^ call ^ ")" else parenthesized call)))
-    | None, None -> refuse_after_parts (Operator_on_type operand_type)
+    | None, None -> (
+      match (operator, Option.bind operand_type (derived_equality environment)) with
+      | (Equal | Not_equal), Some is_eq ->
+        let* left_text = left_text in
+        let* right_text = right_text in
+        let lets, texts = in_source_order [ left; right ] [ left_text; right_text ] in
+        let call = Printf.sprintf "%s %s %s" is_eq (parenthesized (List.nth texts 0)) (parenthesized (List.nth texts 1)) in
+        Some (with_lets lets (if operator = Not_equal then "not (" ^ call ^ ")" else parenthesized call))
+      | _ -> refuse_after_parts (Operator_on_type operand_type))
     | Some library, _ ->
       let* left_text = left_text in
       let* right_text = right_text in

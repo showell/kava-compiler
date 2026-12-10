@@ -46,6 +46,8 @@ end
 function generated_modules()
   local found = {}
   for p in sort(glob("generated/*.ml")) do
+    -- equality.ml comes from the equality run below, over the run's modules.
+    if basename(p) == "equality.ml" then continue end
     local m = re_find(read(p), "^\\(\\* Generated from js/roc/([A-Za-z]+)\\.roc")
     if m == nil then fail(WHO .. ": " .. p .. " does not say which Roc module it was generated from") end
     push(found, m.group)
@@ -91,6 +93,11 @@ function main()
     print(r.out)
     if r.code ~= 0 then push(stopped, m) end
   end
+  -- The derived equalities every module of the run calls, in one file.
+  local eq = run({"dune", "exec", "--root", ".", "--no-build", "transpiler/main.exe", "--", "equality", real(OUT .. "/run.flat"),
+    real(OUT .. "/app.types"), real("port"), pin, real(OUT_ML) .. "/equality.ml"}, {timeout_ms = 120000, tail = 20})
+  for l in lines(eq.out) do if starts_with(l, "equality:") then print(l) end end
+  if eq.code ~= 0 then fail(WHO .. ": the equality run failed") end
   if #stopped > 0 then fail(WHO .. ": the transpiler wrote nothing for " .. join(stopped, ", ")) end
   return nil
 end

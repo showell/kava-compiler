@@ -64,6 +64,8 @@ let environment ?(types = []) ?(groups = []) () =
     var_modes = [];
     try_names = [];
     uses_let_star = false;
+    equality_declared = [];
+    equality_wanted = [];
   }
 
 let kinds (environment : Translate.environment) =
@@ -538,5 +540,31 @@ let () =
     (let environment = environment ~types:[ (8, "Dec") ] () in
      ignore (Translate.expression environment (node (Binary { operator = Times; left = dec_operand; right = variable "one" })));
      kinds environment = [ Refusal.Operator_on_type (Some (Checked_type.Named "Dec")) ]);
+  (* Derived equality: a declared union, compared, gets its own is_eq. *)
+  let break_module =
+    { module_name = "Lex"; definitions = []; expects = 0;
+      type_declarations =
+        [ { type_declaration_span = None; named_for = None; type_name = "Break"; type_parameters = [];
+            definition = node (Type_tag_union [ { tag_name = "SameLine"; payload_types = [] }; { tag_name = "NewLine"; payload_types = [] } ]) } ] }
+  in
+  let declared = Equality.declared_types [ break_module ] in
+  check "a union shape resolves to its declared union"
+    (Equality.resolve declared (Checked_type.Tag_union { tags = [ ("NewLine", []); ("SameLine", []) ]; union_is_open = false }) = Some "Lex.Break");
+  check "an unknown shape resolves to nothing"
+    (Equality.resolve declared (Checked_type.Tag_union { tags = [ ("Other", []) ]; union_is_open = false }) = None);
+  (match Equality.module_text plain_names declared [ "Lex.Break" ] with
+   | Ok (Some text) ->
+     check "the derived equality matches each tag with itself"
+       (contains_text text "break_is_eq (a : Lex.break) (b : Lex.break)" && contains_text text "| Lex.Same_line, Lex.Same_line -> true"
+       && contains_text text "| _ -> false")
+   | _ -> check "the derived equality is written" false);
+  let compared = environment ~types:[ (6, "[NewLine, SameLine]") ] () in
+  let compared = { compared with equality_declared = declared } in
+  let text =
+    Translate.expression compared
+      (node (Binary { operator = Equal; left = node ~line:6 (Variable { qualifier = None; base = "a" }); right = variable "b" }))
+  in
+  check "`==` on a declared union calls its derived equality"
+    (text = Some "(Equality.break_is_eq (a) (b))" && compared.equality_wanted = [ "Lex.Break" ]);
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1
