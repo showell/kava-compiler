@@ -1060,10 +1060,12 @@ and always_returns (e : expression) =
 
 (* An expression in the function's result position: `?` becomes `let*`
    and `return` its value, with no exception, so a tail call stays one. *)
-and tail environment (e : expression) : string option =
+and tail ?(wrap = false) environment (e : expression) : string option =
+  let tail = tail ~wrap in
   match e.shape with
-  | Block (_ :: _ as statements) -> tail_block environment statements
+  | Block (_ :: _ as statements) -> tail_block ~wrap environment statements
   | Parenthesized inner -> tail environment inner
+  | Return_expression _ when wrap -> refuse environment e Return_without_handler
   | Return_expression returned -> tail environment returned
   | If { condition; then_branch; else_branch = Some else_branch } ->
     let* lets = hoist environment (direct_tries condition) in
@@ -1091,15 +1093,30 @@ and tail environment (e : expression) : string option =
   | _ ->
     let* lets = hoist environment (direct_tries e) in
     let* text = expression environment e in
-    Some (lets ^ text)
+    (* Lifted (a value whose `?`s are inside its branches): each value is an Ok. *)
+    Some (lets ^ if wrap then "Ok " ^ parenthesized text else text)
 
-and tail_block environment statements =
+and tail_block ?(wrap = false) environment statements =
+  let tail = tail ~wrap in
   let saved = environment.var_modes in
   environment.var_modes <- var_modes statements @ saved;
   let rec go = function
     | [] -> Some "()"
     | [ { shape = Expression_statement last; _ } ] -> tail environment last
+    | ({ shape = Return _; _ } as s) :: _ when wrap -> refuse environment s Return_without_handler
     | { shape = Return returned; _ } :: _ -> tail environment returned
+    | ({ shape = Let { pattern = { shape = Binding name; _ } as bound_to; bound }; _ } : statement) :: rest
+      when direct_tries bound = [] && needs_return bound ->
+      (* A value whose `?`s sit inside its branches or blocks: lifted to a
+         Try (each of its values an Ok), bound with let*, so a `?` inside
+         ends the function as Roc's does. *)
+      let lifted = tail_lifted environment bound in
+      let rest_text = go rest in
+      let* ocaml, note = bound_name environment bound_to name in
+      let* lifted = lifted in
+      let* rest_text = rest_text in
+      environment.uses_let_star <- true;
+      Some (Printf.sprintf "%slet* %s = %s in\n%s" note ocaml (parenthesized lifted) rest_text)
     | { shape = Expression_statement { shape = If { condition; then_branch; else_branch = None }; _ }; _ } :: rest
       when always_returns then_branch ->
       (* `if c { ... return x }` then the rest: the rest is the else. *)
@@ -1148,6 +1165,8 @@ and tail_block environment statements =
   environment.var_modes <- saved;
   let* body = body in
   Some ("begin\n" ^ body ^ "\nend")
+
+and tail_lifted environment e = tail ~wrap:true environment e
 
 and return_text environment (s : statement) returned =
   if not environment.has_return then refuse environment s Return_without_handler

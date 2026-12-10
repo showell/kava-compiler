@@ -578,5 +578,19 @@ let () =
   check "a declared field's type is the chain's inner type" (Translate.declared_field_type chain_environment "parser" (parsed_of "Str") = Some (Checked_type.Named "P.State"));
   check "a type variable's field takes the argument" (Translate.declared_field_type chain_environment "value" (parsed_of "Str") = Some (Checked_type.Named "Str"));
   check "an undeclared field has no type" (Translate.declared_field_type chain_environment "nothing" (parsed_of "Str") = None);
+  (* A value whose `?` sits in a branch is lifted to a Try and bound with let*. *)
+  let try_fn2 body = function_definition ~result:(node (Type_apply { constructor = "Try"; arguments = [ u8; u8 ] })) "g" "x" body in
+  let lifted =
+    text_of_definition
+      (try_fn2
+         (node
+            (Block
+               [ node (Let { pattern = node (Binding "y");
+                             bound = node (If { condition = variable "c"; then_branch = node (Block [ node (Expression_statement (node (Try_or_return (variable "x")))) ]); else_branch = Some (variable "x") }) });
+                 node (Expression_statement (ok_of (variable "y"))) ])))
+  in
+  check "a branch's `?` in a bound value lifts the value to a Try" (contains_text lifted "let* y = " && contains_text lifted "Ok (" && not (contains_text lifted "Early_return"));
+  let plain_bound = text_of_definition (try_fn2 (node (Block [ node (Let { pattern = node (Binding "y"); bound = variable "x" }); node (Expression_statement (ok_of (variable "y"))) ]))) in
+  check "a bound value with no `?` is a plain let" (contains_text plain_bound "let y = x in");
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1
