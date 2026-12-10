@@ -28,7 +28,7 @@ run.
 |---|---|---|---|
 | 1. Build | type errors, and warnings left in (warnings are errors, but for the ones the dune flags turn off, which the gate's line lists) | seconds | always |
 | 2. Tests | a builtin drifting from Roc's meaning; a compiler rule no oracle holds; a transpiler rule | under a second | always |
-| 3. Oracle compare | the port disagreeing with Roc on any corpus input; a hand-edited oracle; a token that disagrees with its source | about a second | always, from the lexer lane on |
+| 3. Oracle compare | the port disagreeing with Roc on any corpus input; a hand-edited oracle; a token that disagrees with its source; an exception on a cut text | about 3 s | always, from the lexer lane on |
 | 4. Generated code is fresh | a hand edit to generated OCaml, or OCaml left stale after a transpiler change | seconds | while a module is generated; none is now (every layer is cut over) |
 
 **1. Build.** `dune build`, with warnings as errors in the dune flags. The
