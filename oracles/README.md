@@ -30,3 +30,7 @@ which the OCaml port is held to byte for byte. Written by
   its refusal (not an input, since it never reaches the parser).
 - `DECLARED` lists the token kinds, node kinds and tags the printers can
   print, read from their source, for `scripts/oracle_coverage.shale`.
+
+Oracles for later layers come from small Roc apps in this repository
+(`oracles/roc/`) that import roc-js-interpreter's packages by path and
+print; kava's four modes above stay as they are (docs/PLAN.md).

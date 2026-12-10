@@ -268,5 +268,20 @@ let () =
   check "tuples are equal item by item, by type"
     (text_of ~types:[ (3, "U8") ] tuple_equal = "((U8.is_eq (a) (b)))");
   check "a tuple of untyped items is refused" (refused_by tuple_equal = [ Refusal.Operator_on_type None ]);
+  (* Reachability: an entry reaches what it calls, and nothing else. *)
+  let definition_calling name callees =
+    { definition_span = None; definition_name = name; annotation = None;
+      definition_value =
+        node (Block (List.map (fun c -> node (Expression_statement (node (Call { callee = node (Variable { qualifier = Some "M"; base = c }); arguments = [] })))) callees)) }
+  in
+  let layer_module =
+    { roc_module = { module_name = "M"; type_declarations = []; expects = 0;
+                     definitions = [ definition_calling "entry" [ "called" ]; definition_calling "called" []; definition_calling "unused" [ "called" ] ] };
+      Reachability.index = Checked_types.index [] }
+  in
+  let reached = Reachability.reachable [ layer_module ] [ ("M", "entry") ] in
+  check "an entry is reachable" (reached "M" "entry");
+  check "what an entry calls is reachable" (reached "M" "called");
+  check "what nothing reachable calls is not" (not (reached "M" "unused"));
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

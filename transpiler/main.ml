@@ -23,8 +23,7 @@ let run ~roc_path ~flat_path ~types_path ~port_folder ~roc_version ~out_path =
     | [ file ] -> file
     | _ -> Tool_output.malformed "%s holds no single tree for %s" flat_path roc_path
   in
-  let records = Checked_types.records_for types roc_path in
-  let index = Checked_types.index records in
+  let index = Checked_types.index (Checked_types.records_for types roc_path) in
   let names = Names.read (Filename.concat port_folder "names.txt") in
   let weights = Translate.read_weights (Filename.concat port_folder "suspicion.txt") in
   let fragments = Emit.read_fragments ~port_folder in
@@ -32,8 +31,30 @@ let run ~roc_path ~flat_path ~types_path ~port_folder ~roc_version ~out_path =
   let file_name = Filename.basename roc_path in
   let refusals = Refusal.collector () in
   match Reader.roc_module refusals file with
-  | None -> Refusal.print_report ~file_name ~source_lines (Refusal.all refusals)
-  | Some roc_module ->
+  | None ->
+    Refusal.print_report ~file_name ~source_lines (Refusal.all refusals);
+    exit 1
+  | Some whole_module ->
+    (* The run's other modules, read for the reachability graph alone: their
+       own refusals are theirs to report. *)
+    let layer =
+      List.filter_map
+        (fun (f : Flat_tree.file) ->
+          if f.path = roc_path then
+            Some { Reachability.roc_module = whole_module; index }
+          else
+            Option.map
+              (fun m -> { Reachability.roc_module = m; index = Checked_types.index (Checked_types.records_for types f.path) })
+              (Reader.roc_module (Refusal.collector ()) f))
+        tree.files
+    in
+    let entries = Reachability.read_entry_points (Filename.concat port_folder "entry_points.txt") in
+    let is_reachable = Reachability.reachable layer entries in
+    let reached, unreachable =
+      List.partition (fun (d : Syntax.definition) -> is_reachable whole_module.module_name d.definition_name)
+        whole_module.definitions
+    in
+    let roc_module = { whole_module with definitions = reached } in
     let environment =
       {
         Translate.refusals;
@@ -48,10 +69,28 @@ let run ~roc_path ~flat_path ~types_path ~port_folder ~roc_version ~out_path =
       }
     in
     let text = Emit.module_text environment ~roc_name:("js/roc/" ^ file_name) ~fragments roc_module in
-    let refused = Refusal.all refusals in
+    (* The reader read the whole module; a refusal inside an unreachable
+       definition is not this layer's. *)
+    let inside (span : Span.t) (outer : Span.t) =
+      compare (outer.start.line, outer.start.column) (span.start.line, span.start.column) <= 0
+      && compare (span.stop.line, span.stop.column) (outer.stop.line, outer.stop.column) <= 0
+    in
+    let in_unreachable (r : Refusal.t) =
+      match r.span with
+      | None -> false
+      | Some span ->
+        List.exists
+          (fun (d : Syntax.definition) -> match d.definition_span with Some outer -> inside span outer | None -> false)
+          unreachable
+    in
+    let refused = List.filter (fun r -> not (in_unreachable r)) (Refusal.all refusals) in
     Refusal.print_report ~file_name ~source_lines refused;
     print_newline ();
-    Module_report.print ~file_name ~line_count:(Array.length source_lines) roc_module;
+    Module_report.print ~file_name ~line_count:(Array.length source_lines) whole_module;
+    Printf.printf "reachable from port/entry_points.txt: %d definitions; unreachable, not translated: %d%s\n"
+      (List.length reached) (List.length unreachable)
+      (if unreachable = [] then ""
+       else " (" ^ String.concat ", " (List.map (fun (d : Syntax.definition) -> d.definition_name) unreachable) ^ ")");
     match text with
     | Some text when refused = [] ->
       Out_channel.with_open_bin out_path (fun channel -> Out_channel.output_string channel text);

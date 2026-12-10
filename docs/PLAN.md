@@ -151,6 +151,29 @@ with a value Roc would not give. `docs/builtins.md` has the details.
 its own (`test/`), one function for each builtin the parser calls.
 `docs/builtins.md` is its allow-list.
 
+### What a layer translates
+
+- **Reachability first.** A layer translates only what its entry points
+  reach (`port/entry_points.txt`, one `Module.function` a line: the tree
+  printer's `AstLines.lines_of`, then `Parser.program_of`). The graph is
+  every call between the run's modules, plus `==` on a nominal type, which
+  reaches its own `is_eq`. An unreachable definition is not translated,
+  gives no refusal, and the module report lists it.
+- **Equality on demand.** `==` on a type with no hand-written `is_eq` gets
+  a generated `<type>_is_eq`, named by that rule (`where_is_eq`,
+  `binary_operator_is_eq`), only for types whose equality is reached:
+  records field by field, unions by an exhaustive match, lists through
+  `Rlist.equal ~eq:` with the item's equality, Bool through its own.
+  Never OCaml's polymorphic `=`.
+
+### Oracles for later layers
+
+The four oracle modes in roc-js-interpreter's `kava` (tokens,
+tree-unresolved, tree, blanked) stay as they are; no new modes are added
+to the compiler. An oracle a later layer needs is a small Roc app in this
+repository (under `oracles/roc/`) that imports roc-js-interpreter's
+packages by path (`js/roc/main.roc`, `kava/roc/main.roc`) and prints.
+
 ## The milestones
 
 1. **The oracle modes and their goldens,** in roc-js-interpreter. Done.
