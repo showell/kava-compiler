@@ -27,7 +27,10 @@ const OUT = "build:scratch/kava-transpile"
 const MODULES = arg("modules", "")
 -- Where the generated .ml files go: generated/, or another folder (gates.shale
 -- writes them to build:scratch/kava-transpile/fresh to compare).
-const OUT_ML = arg("out", "generated")
+-- Spelled plainly (no `./`, no trailing `/`), as Shale's paths must be; the
+-- cutover guard compares resolved paths, so a mount path to generated/
+-- is caught too.
+const OUT_ML = re_replace(re_replace(arg("out", "generated"), "^(\\./)+", ""), "/+$", "")
 
 -- The tool's first line, which must name the pinned Roc.
 function check_header(tool, out, words, pin)
@@ -75,7 +78,7 @@ function main()
     check_header("roc-ast", flat.out, "roc-ast flat 1", pin)
     replace(OUT .. "/" .. m .. ".flat", flat.out)
     local snake = lower(re_replace(m, "([a-z0-9])([A-Z])", "\\1_\\2"))
-    if OUT_ML == "generated" and exists("compiler/" .. snake .. ".ml") then
+    if real(OUT_ML) == real("generated") and exists("compiler/" .. snake .. ".ml") then
       fail(WHO .. ": " .. m .. " is past its cutover (compiler/" .. snake .. ".ml); name another out to see what the transpiler writes for it")
     end
     local r = run({"dune", "exec", "--root", ".", "--no-build", "transpiler/main.exe", "--", roc, real(OUT .. "/" .. m .. ".flat"),

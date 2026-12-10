@@ -44,6 +44,7 @@ let run ~roc_path ~flat_path ~types_path ~port_folder ~roc_version ~out_path =
         weights;
         loop_depth = 0;
         has_return = false;
+        recursion_groups = Module_report.components (Module_report.call_graph roc_module);
       }
     in
     let text = Emit.module_text environment ~roc_name:("js/roc/" ^ file_name) ~fragments roc_module in

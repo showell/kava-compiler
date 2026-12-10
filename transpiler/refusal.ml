@@ -95,7 +95,7 @@ let kind_text = function
   | Empty_block -> "an empty block"
   | No_item_equality None -> "`contains` or `starts_with` on an untyped list"
   | No_item_equality (Some t) -> "`contains` or `starts_with` on " ^ Checked_type.to_string t
-  | Self_call_with_return -> "a function that calls itself and has a `return` or `?`"
+  | Self_call_with_return -> "a recursive call (itself or a mutual partner) from a function with a `return` or `?`"
   | Unannotated_function -> "a function with no annotation"
 
 let needed = function

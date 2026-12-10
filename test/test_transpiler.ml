@@ -29,7 +29,7 @@ let weights =
     ("default-on-missing", 3); ("checked-u64-sub", 2); ("append-in-loop", 2); ("fragment", 8) ]
 
 (* An environment for module M; [types] are `(line, checked type)` pairs. *)
-let environment ?(types = []) () =
+let environment ?(types = []) ?(groups = []) () =
   let records =
     List.map
       (fun (line, type_text) ->
@@ -44,12 +44,17 @@ let environment ?(types = []) () =
   {
     Translate.refusals = Refusal.collector ();
     types = Checked_types.index records;
-    names = { Names.renames = Hashtbl.create 1 };
+    names =
+      (let renames = Hashtbl.create 4 in
+       Hashtbl.replace renames "List.find_first.NotFound" "No_match";
+       Hashtbl.replace renames "Str.split_first.NotFound" "No_delimiter";
+       { Names.renames });
     module_name = "M";
     record_aliases = [];
     weights;
     loop_depth = 0;
     has_return = false;
+    recursion_groups = groups;
   }
 
 let kinds (environment : Translate.environment) =
@@ -73,10 +78,18 @@ let function_definition ?(result = u8) name parameter body =
     definition_value = node (Lambda { parameters = [ node (Binding parameter) ]; body });
   }
 
-let refused_definition d =
-  let environment = environment () in
+let refused_definition ?groups d =
+  let environment = environment ?groups () in
   ignore (Translate.definition environment d);
   kinds environment
+
+(* The text an expression translates to, or "" when refused. *)
+let text_of ?(types = []) e = Option.value ~default:"" (Translate.expression (environment ~types ()) e)
+
+let contains_text haystack needle =
+  let n = String.length needle in
+  let rec from i = i + n <= String.length haystack && (String.sub haystack i n = needle || from (i + 1)) in
+  from 0
 
 let () =
   (* A value named as generated code's `not`, beside `note`. *)
@@ -134,5 +147,73 @@ let () =
   check "a refused operand is reported once"
     (refused_by (node (Binary { operator = Plus; left = node (Block []); right = variable "y" }))
     = [ Refusal.Empty_block; Refusal.Operator_on_type None ]);
+  (* A declared tag union with Try's or generated code's tags, beside one without. *)
+  let union_refusals tag =
+    let environment = environment () in
+    ignore (Translate.type_text environment (node (Type_tag_union [ { tag_name = tag; payload_types = [] } ])));
+    kinds environment
+  in
+  List.iter
+    (fun tag -> check ("a declared tag " ^ tag ^ " is refused") (union_refusals tag = [ Refusal.Reserved_name tag ]))
+    [ "Ok"; "Err"; "Error"; "Return" ];
+  check "a declared tag Okay is accepted" (union_refusals "Okay" = []);
+  check "Try's Ok and Err still translate"
+    (refused_by (node (Call { callee = node (Tag "Ok"); arguments = [ variable "x" ] })) = []
+    && refused_by (node (Call { callee = node (Tag "Err"); arguments = [ variable "x" ] })) = []);
+  (* A mutual call from a function with a `return`, beside a call out of the group. *)
+  let calling callee =
+    function_definition "f" "x"
+      (node (Block [ node (Return (node (Call { callee = node (Variable { qualifier = Some "M"; base = callee }); arguments = [ variable "x" ] }))) ]))
+  in
+  check "a mutual call with a `return` is refused"
+    (refused_definition ~groups:[ [ "f"; "g" ] ] (calling "g") = [ Refusal.Self_call_with_return ]);
+  check "a call out of the group with a `return` is accepted"
+    (refused_definition ~groups:[ [ "h" ]; [ "f" ] ] (calling "h") = []);
+  (* A bad escape in an interpolated string is reported once. *)
+  let interpolated = node (String_literal [ Text "a\\q"; Interpolation (node (Block [])) ]) in
+  check "a bad escape beside a refused interpolation: each once"
+    (List.sort compare (refused_by interpolated)
+    = List.sort compare [ Refusal.String_escape; Refusal.Empty_block; Refusal.Interpolation_of_type None ]);
+  (* NotFound inside a builtin's Err, named for the builtin. *)
+  let match_on scrutinee =
+    node
+      (Match
+         {
+           scrutinee;
+           branches =
+             [ { pattern = node (Tag_pattern { tag = "Ok"; payloads = [ node (Binding "v") ] }); body = variable "v" };
+               { pattern = node (Tag_pattern { tag = "Err"; payloads = [ node (Tag_pattern { tag = "NotFound"; payloads = [] }) ] });
+                 body = text "none" } ];
+         })
+  in
+  let find_first =
+    node (Method_call { receiver = node ~line:7 (Variable { qualifier = None; base = "xs" }); method_name = "find_first"; arguments = [ variable "p" ] })
+  in
+  let split_first =
+    node (Call { callee = node (Variable { qualifier = Some "Str"; base = "split_first" }); arguments = [ variable "s"; text "e" ] })
+  in
+  check "find_first's NotFound is No_match" (contains_text (text_of ~types:[ (7, "List(Str)") ] (match_on find_first)) "Error (No_match)");
+  check "split_first's NotFound is No_delimiter" (contains_text (text_of (match_on split_first)) "Error (No_delimiter)");
+  (* long-function marks a long function, never long data. *)
+  let span lines = Some { Span.start = { line = 1; column = 1 }; stop = { line = lines; column = 2 } } in
+  let notes d = match Translate.definition (environment ()) d with Some (notes, _) -> notes | None -> "refused" in
+  let long_data =
+    { definition_span = span 60; definition_name = "table"; annotation = Some (node (Type_name "Bool")); definition_value = node (Tag "True") }
+  in
+  check "long data gets no long-function marker" (not (contains_text (notes long_data) "long-function"));
+  check "a long function gets the long-function marker"
+    (contains_text (notes { (function_definition "f" "x" (variable "x")) with definition_span = span 60 }) "long-function");
+  (* `effect` is a keyword; `raise` and `ref` are reserved; `effects` is neither. *)
+  check "`effect` becomes effect_ with a marker"
+    (let t = text_of (binding "effect") in contains_text t "let effect_ =" && contains_text t "keyword-rename");
+  check "`effects` stays as it is" (contains_text (text_of (binding "effects")) "let effects =");
+  check "`raise` is refused" (refused_by (binding "raise") = [ Refusal.Reserved_name "raise" ]);
+  check "`ref` is refused" (refused_by (binding "ref") = [ Refusal.Reserved_name "ref" ]);
+  (* A declared record's field name goes through the names table. *)
+  let record_text =
+    Translate.type_text (environment ())
+      (node (Type_record [ { field_name = "end"; field_type = u8 }; { field_name = "at"; field_type = u8 } ]))
+  in
+  check "a record field `end` is declared end_" (record_text = Some "{ end_ : int; at : int }");
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

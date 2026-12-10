@@ -19,6 +19,8 @@ type environment = {
   weights : (string * int) list;  (** port/suspicion.txt: each marker kind's weight *)
   mutable loop_depth : int;  (** how many loops the construct being translated is inside *)
   mutable has_return : bool;  (** whether the function being translated has its Return exception *)
+  recursion_groups : string list list;
+      (** the call graph's strongly connected components: each function with those it can reach and be reached from *)
 }
 
 (* The weights of port/suspicion.txt: one `kind weight` a line. *)
@@ -342,7 +344,9 @@ let rec expression environment (e : expression) : string option =
     let piece = function
       | Text "" -> Some None
       | Text raw -> (
-        match decode_roc_text raw with Some text -> Some (Some (Printf.sprintf "%S" text)) | None -> refuse String_escape)
+        match decode_roc_text raw with
+        | Some text -> Some (Some (Printf.sprintf "%S" text))
+        | None -> refuse_after_parts String_escape)
       | Interpolation value -> (
         match value_type environment value with
         | Some (Named "Str") ->
@@ -672,7 +676,12 @@ let rec type_text environment (t : type_expression) : string option =
   | Type_tag_union tags ->
     let tags_node = t in
     let tag (t : tag_type) =
-      let name = constructor environment tags_node t.tag_name in
+      (* A declared tag may not be spelled as Try's or as generated code's. *)
+      let name =
+        if List.mem t.tag_name Names.reserved_constructors && not (Names.is_renamed environment.names t.tag_name) then
+          refuse_here environment tags_node (Reserved_name t.tag_name)
+        else Some (Names.constructor environment.names t.tag_name)
+      in
       match t.payload_types with
       | [] -> name
       | payloads ->
@@ -738,10 +747,16 @@ let definition environment (d : definition) =
       List.find_opt (fun (n, is_var) -> is_var && List.mem (n, false) bound) bound |> Option.map fst
     in
     let returns = needs_return body in
+    (* A call back into the function's own recursion group: itself, or a
+       function that calls it again. *)
+    let group =
+      Option.value ~default:[ d.definition_name ]
+        (List.find_opt (List.mem d.definition_name) environment.recursion_groups)
+    in
     let calls_itself =
       List.exists
         (fun (n : name) ->
-          n.base = d.definition_name && (n.qualifier = None || n.qualifier = Some environment.module_name))
+          List.mem n.base group && (n.qualifier = None || n.qualifier = Some environment.module_name))
         (Module_report.names_read body)
     in
     let* () =

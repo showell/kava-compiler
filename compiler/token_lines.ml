@@ -1,5 +1,6 @@
-(* Generated from js/roc/TokenLines.roc by the transpiler (transpiler/, scripts/transpile.shale). Never edited by hand: fix the
-   transpiler, the support library or the Roc. *)
+(* Cut over from the transpiler's output for js/roc/TokenLines.roc at commit
+   a1e3cf0; owned and improved by hand since (docs/PLAN.md, "The cutover,
+   layer by layer"). The suspicion markers are where improvement starts. *)
 
 open Roc
 
@@ -53,7 +54,7 @@ let fields = (Rlist.of_list [ "fault"; (U64.to_str (line)); (U64.to_str (column)
 (((Rstr.join_with (fields) ("\t"))) ^ "\n")
 end
 
-(* port-suspect 8 fragment: hand-written in port/fragments/token_lines_f64_bits.ml (Roc line 106) *)
+(* port-suspect 8 fragment: written by hand while the module was still generated (Roc line 106) *)
 (* TokenLines.f64_bits by hand: an F64's 64 bits as 16 lowercase hex
    digits. The Roc reads them as a U64 (F64.to_bits), which passes the
    port's 63-bit ints for any number from 2 up. *)

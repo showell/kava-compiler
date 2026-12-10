@@ -32,7 +32,7 @@ let is_keyword name = List.mem name keywords
    shadow it, so it is refused unless names.txt renames it. *)
 let reserved_values = [ "not"; "ref"; "raise" ]
 
-let reserved_constructors = [ "Ok"; "Error"; "Return" ]
+let reserved_constructors = [ "Ok"; "Err"; "Error"; "Return" ]
 
 let is_renamed t roc_name = Hashtbl.mem t.renames roc_name
 
