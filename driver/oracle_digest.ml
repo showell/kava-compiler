@@ -1,13 +1,15 @@
-(* Hand-written, not generated. The digest of an oracle folder, which
+(* Hand-written, not generated. The digest of the oracle folders, which
    scripts/refresh_oracles.shale writes into oracles/MANIFEST and gate 3
    checks, so a hand edit to any input or oracle (or a file added or taken
-   away) fails the gate.
+   away) fails the gate. Given oracles/extra too, it covers the hand-written
+   inputs the refresh copies: one edited and not refreshed fails it.
 
-     oracle_digest.exe <folder>
+     oracle_digest.exe <folder>...
 
-   It prints one line, `files <n> digest <hex>`: the number of files under
-   the folder, and the MD5 of each file's path (from the folder) and bytes,
-   in path order. *)
+   It prints one line, `files <n> under <folder>, ...; digest <hex>`: each
+   folder's count of files, and the MD5 of each file's path (as given, a
+   trailing `/` dropped) and bytes, the folders in the order given and
+   each one's files in path order. *)
 
 let rec files folder =
   Sys.readdir folder |> Array.to_list |> List.sort compare
@@ -15,16 +17,20 @@ let rec files folder =
          let path = Filename.concat folder name in
          if Sys.is_directory path then files path else [ path ])
 
+(* [folder] without its trailing slashes, so `oracles/inputs/` and
+   `oracles/inputs` name the same paths. *)
+let rec plain folder =
+  if String.length folder > 1 && folder.[String.length folder - 1] = '/' then plain (String.sub folder 0 (String.length folder - 1)) else folder
+
 let () =
-  match Sys.argv with
-  | [| _; folder |] ->
-    let all = files folder in
-    let each path =
-      let relative = String.sub path (String.length folder + 1) (String.length path - String.length folder - 1) in
-      Digest.to_hex (Digest.string (relative ^ "\000" ^ Oracle_compare.read path))
-    in
-    let digest = Digest.to_hex (Digest.string (String.concat "\n" (List.map each all))) in
-    Printf.printf "files %d digest %s\n" (List.length all) digest
+  match Array.to_list Sys.argv with
+  | _ :: (_ :: _ as folders) ->
+    let folders = List.map plain folders in
+    let each path = Digest.to_hex (Digest.string (path ^ "\000" ^ Oracle_compare.read path)) in
+    let listed = List.map (fun folder -> (folder, files folder)) folders in
+    let digest = Digest.to_hex (Digest.string (String.concat "\n" (List.concat_map (fun (_, paths) -> List.map each paths) listed))) in
+    let counts = List.map (fun (folder, paths) -> Printf.sprintf "%d under %s" (List.length paths) folder) listed in
+    Printf.printf "files %s; digest %s\n" (String.concat ", " counts) digest
   | _ ->
-    prerr_endline "usage: oracle_digest.exe <folder>";
+    prerr_endline "usage: oracle_digest.exe <folder>...";
     exit 2

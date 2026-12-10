@@ -49,7 +49,8 @@ each the corpus never raises) except the ones the coverage report lists
 as "test only", whose hand-written expectations are the only check.
 
 **3. Oracle compare.** First the digest: `driver/oracle_digest.exe` hashes
-every file under `oracles/inputs` (its path and bytes), and the gate fails
+every file under `oracles/inputs` and `oracles/extra` (its path and bytes;
+so an extra input edited and not refreshed fails too), and the gate fails
 unless that is the `digest` line `scripts/refresh_oracles.shale` wrote into
 `oracles/MANIFEST`, so an input or oracle edited, added or taken away by
 hand is caught before anything is compared; the files counted must be the

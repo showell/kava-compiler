@@ -92,12 +92,13 @@ function manifest_value(name)
   return nil
 end
 
--- Gate 3's first check: oracles/inputs is what the refresh wrote, its
--- digest (driver/oracle_digest.exe) the manifest's, so no input or oracle
--- was edited, added or taken away by hand.
+-- Gate 3's first check: oracles/inputs and oracles/extra are what the
+-- refresh wrote and read, their digest (driver/oracle_digest.exe) the
+-- manifest's, so no input or oracle was edited, added or taken away by
+-- hand, and no extra input was changed without a refresh.
 function check_digest()
-  local r = run({"dune", "exec", "--root", ".", "--no-build", "driver/oracle_digest.exe", "--", "oracles/inputs"}, {timeout_ms = 120000, tail = 5})
-  local m = re_find(r.out, "files (\\d+) digest ([0-9a-f]+)")
+  local r = run({"dune", "exec", "--root", ".", "--no-build", "driver/oracle_digest.exe", "--", "oracles/inputs", "oracles/extra"}, {timeout_ms = 120000, tail = 5})
+  local m = re_find(r.out, "files (\\d+) under oracles/inputs, (\\d+) under oracles/extra; digest ([0-9a-f]+)")
   if r.code ~= 0 or m == nil then
     print(r.out)
     fail(WHO .. ": 3 oracle digest failed")
@@ -105,10 +106,10 @@ function check_digest()
   if m.groups[1] ~= manifest_value("files") then
     fail(WHO .. ": 3 oracle digest: " .. m.groups[1] .. " files under oracles/inputs, but " .. MANIFEST .. " says " .. manifest_value("files"))
   end
-  if m.groups[2] ~= manifest_value("digest") then
-    fail(WHO .. ": 3 oracle digest: oracles/inputs differs from what the refresh wrote (" .. MANIFEST .. "'s digest); an input or oracle was edited by hand: run scripts/refresh_oracles.shale")
+  if m.groups[3] ~= manifest_value("digest") then
+    fail(WHO .. ": 3 oracle digest: oracles/inputs or oracles/extra differs from the refresh's (" .. MANIFEST .. "'s digest); an oracle was edited by hand, or an extra input changed without a refresh: run scripts/refresh_oracles.shale")
   end
-  print("ok   3 oracle digest: " .. m.groups[1] .. " files as the refresh wrote them (" .. r.ms .. " ms)")
+  print("ok   3 oracle digest: " .. m.groups[1] .. " oracle files and " .. m.groups[2] .. " extra inputs as the refresh left them (" .. r.ms .. " ms)")
   return nil
 end
 

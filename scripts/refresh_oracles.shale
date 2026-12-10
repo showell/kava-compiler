@@ -30,8 +30,8 @@
 --   text. kava's `tokens` and `tree-unresolved` modes stay in
 --   roc-js-interpreter, but their oracles retired here (docs/GATES.md);
 -- - oracles/MANIFEST: the commit, the kava build's key, the watched files,
---   the counts, the digest of oracles/inputs (driver/oracle_digest.exe,
---   which gate 3 checks) and the refusals;
+--   the counts, the digest of oracles/inputs and oracles/extra
+--   (driver/oracle_digest.exe, which gate 3 checks) and the refusals;
 -- - oracles/DECLARED: the node kinds and tags the tree printer can print
 --   (declared_lines),
 --   which scripts/oracle_coverage.shale reads.
@@ -231,10 +231,11 @@ function main()
     inputs = inputs + 1
   end
 
-  -- The digest gate 3 checks: every file under OUT, path and bytes.
+  -- The digest gate 3 checks: every file under OUT and EXTRA, path and
+  -- bytes, so an extra input edited and not refreshed fails it.
   must(run({"dune", "build", "--root", ".", "driver/oracle_digest.exe"}, {timeout_ms = 300000, tail = 20}))
-  local d = must(run({"dune", "exec", "--root", ".", "--no-build", "driver/oracle_digest.exe", "--", OUT}, {timeout_ms = 120000, tail = 3}))
-  local dm = re_find(d.out, "files (\\d+) digest ([0-9a-f]+)")
+  local d = must(run({"dune", "exec", "--root", ".", "--no-build", "driver/oracle_digest.exe", "--", OUT, EXTRA}, {timeout_ms = 120000, tail = 3}))
+  local dm = re_find(d.out, "files (\\d+) under " .. OUT .. ",.*; digest ([0-9a-f]+)")
   if dm == nil or parse_int(dm.groups[1]) ~= files then fail(WHO .. ": the digest of " .. OUT .. " did not count " .. files .. " files: " .. d.out) end
   local m = {"kava-oracles 1", "commit\t" .. commit, "branch\t" .. branch, "kava\t" .. key,
     "inputs\t" .. inputs, "files\t" .. files, "digest\t" .. dm.groups[2], "refused\t" .. #refusals, "one-text\t" .. #shared}

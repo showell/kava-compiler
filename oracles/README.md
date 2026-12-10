@@ -33,7 +33,7 @@ which the OCaml port is held to byte for byte. Written by
 - `MANIFEST` names the roc-js-interpreter commit and the kava build (its
   build-cache key) that wrote them, the modules they depend on
   (`watched`, which gates.shale's freshness line reads), the source
-  folders, the counts, the digest of `inputs/` (gate 3 checks it, so a
+  folders, the counts, the digest of `inputs/` and `extra/` (gate 3 checks it, so a
   hand edit here fails the gates), and each `.kava` program the reader refuses with
   its refusal (not an input, since it never reaches the parser).
 - `DECLARED` lists the node kinds and tags the tree printer can print, read from their source, for `scripts/oracle_coverage.shale`.
