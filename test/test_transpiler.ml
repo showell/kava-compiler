@@ -1170,6 +1170,16 @@ let () =
     (let t = tuple_equal (call "g" [ variable "y" ]) in
      contains_text t "let tuple_item_2 = " && contains_text t "(tuple_item_2)" && not (contains_text t "tuple_item_1"));
   check "plain items are compared in place" (let t = tuple_equal (variable "y") in t <> "" && not (contains_text t "tuple_item_"));
+  let tried_beside left =
+    let body = node (Tuple [ left; node (Try_or_return (call "f" [ variable "b" ])) ]) in
+    let environment = { (environment ()) with totality = mixed } in
+    match Translate.definition environment (function_definition "h" "x" body) with
+    | Some (first, second) -> first ^ second
+    | None -> "refused: " ^ String.concat ", " (List.map (fun k -> Printf.sprintf "%d" (Hashtbl.hash k)) (kinds environment))
+  in
+  check "a `?` beside a raising operand to its left: each `?` in place"
+    (let t = tried_beside (call "g" [ variable "a" ]) in contains_text t "Early_return" && not (contains_text t "let*"));
+  check "beside a plain one: hoisted into a let*" (let t = tried_beside (variable "a") in contains_text t "let* tried_1" && not (contains_text t "Early_return"));
   check "a tuple's two raising items, in source order" (ordered_text (node (Tuple [ call "g" [ variable "a" ]; call "g" [ variable "b" ] ])));
   (* `==` by its type's equality: a nominal type's own is_eq is a call. *)
   let equal = node (Binary { operator = Equal; left = variable "x"; right = variable "x" }) in

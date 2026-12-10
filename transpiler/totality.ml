@@ -118,8 +118,8 @@ let untyped = { method_builtin = (fun _ -> None); equality = (fun _ -> Unknown) 
    the function's boundary and so doesn't count, and a lambda's body counts
    (it may be called within); for an operand, a `?` or a `return` leaves
    it, and a lambda is only made. *)
-let rec raises ~total ~typed ~inside_function (e : expression) =
-  let again = raises ~total ~typed in
+let rec raises ?(hoisted = fun _ -> false) ~total ~typed ~inside_function (e : expression) =
+  let again = raises ~hoisted ~total ~typed in
   (* An `==` or `!=`: Roc compares by the type's equality, which may be a
      function of the run (a nominal type's own is_eq). *)
   let equality_raises (left : expression) =
@@ -150,6 +150,7 @@ let rec raises ~total ~typed ~inside_function (e : expression) =
   | Binary { operator = Equal | Not_equal; left = { shape = Tuple lefts; _ }; right = { shape = Tuple rights; _ } } ->
     List.exists equality_raises lefts || any lefts || any rights
   | Binary { operator = Equal | Not_equal; left; right } -> equality_raises left || any [ left; right ]
+  | Try_or_return _ when hoisted e -> false
   | Try_or_return inner | Return_expression inner -> (not inside_function) || again ~inside_function inner
   | Call { callee = { shape = Tag _; _ }; arguments } -> any arguments
   | Call { callee = { shape = Variable n; _ }; arguments } when total n -> any arguments
@@ -217,6 +218,13 @@ let assigned_outside (e : expression) =
 let may_raise t ~typed (e : expression) =
   let total n = Option.is_some (callee ~defined:t.total n) in
   raises ~total ~typed ~inside_function:false e
+
+(* Whether evaluating [e] may raise anywhere but in the `?`s [hoisted]
+   names, which translate.ml evaluates first, operands and all (its
+   `let*`s). *)
+let may_raise_beside t ~typed ~hoisted (e : expression) =
+  let total n = Option.is_some (callee ~defined:t.total n) in
+  raises ~hoisted ~total ~typed ~inside_function:false e
 
 (* Which of a construct's operands, in source order, translate.ml binds to
    lets first, to keep Roc's order: every one, when some operand assigns a

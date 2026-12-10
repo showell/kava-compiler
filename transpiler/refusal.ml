@@ -39,6 +39,7 @@ type kind =
   | Interpolation_of_type of Checked_type.t option
   | Var_capture
   | Return_without_handler
+  | Try_beside_raising
   | Unannotated_function
   | Reserved_name of string
   | Var_shadows_name of string
@@ -94,6 +95,7 @@ let kind_text = function
   | Interpolation_of_type (Some t) -> "an interpolated value of type " ^ Checked_type.to_string t
   | Var_capture -> "a lambda that reads a `var` variable"
   | Return_without_handler -> "a `return` or `?` outside a function's own body (in a lambda or a value)"
+  | Try_beside_raising -> "a `?` hoisted into a `let*` beside an operand that may raise, which might be to its left"
   | Reserved_name name -> "a Roc name generated code relies on: " ^ name
   | Var_shadows_name name -> "`var $" ^ name ^ "` and `" ^ name ^ "` in one function"
   | Empty_block -> "an empty block"
@@ -139,6 +141,7 @@ let needed = function
   | Interpolation_of_type _ -> "interpolation is of Strs only: a `to_str` in the Roc"
   | Var_capture -> "none: refused by design; rewrite the Roc so the lambda takes the value"
   | Return_without_handler -> "a Return exception for the lambda or value"
+  | Try_beside_raising -> "the exception form, each `?` in place (the definition takes it by itself)"
   | Reserved_name _ -> "a rename in port/names.txt"
   | Var_shadows_name _ -> "a rename in port/names.txt, or one name changed in the Roc"
   | Empty_block -> "a block with a value"

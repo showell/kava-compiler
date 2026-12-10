@@ -1463,8 +1463,28 @@ and statement_direct_tries (s : statement) =
   match s.shape with While _ | For _ -> [] | _ -> List.concat_map direct_tries (statement_parts s)
 
 (* `let* tried_n = <the ?'s operand> in` for each, in order; each `?` then
-   reads its name. *)
-and hoist environment tries =
+   reads its name. The lets run before everything else [within] evaluates,
+   so where anything else there may raise (totality.ml), one of them might
+   be to a `?`'s left, and Roc would fail there first: refused, as
+   Try_beside_raising, and the definition takes the exception form, which
+   evaluates each `?` in place. *)
+and hoist environment ~within tries =
+  let hoisted (x : expression) = List.exists (fun (t : expression) -> t.id = x.id) tries in
+  let typed = totality_typed environment in
+  let beside = Totality.may_raise_beside environment.totality ~typed ~hoisted in
+  (* With two `?`s or more, a `?` nested in a later one's operand is hoisted
+     ahead of that operand's other arguments, which may be to its left. *)
+  let arguments_raise (t : expression) =
+    match t.shape with
+    | Try_or_return { shape = Call { arguments; _ }; _ } -> List.exists beside arguments
+    | Try_or_return { shape = Method_call { receiver; arguments; _ }; _ } -> List.exists beside (receiver :: arguments)
+    | Try_or_return inner -> beside inner
+    | _ -> false
+  in
+  match tries with
+  | first :: rest when List.exists beside within || (rest <> [] && List.exists arguments_raise tries) ->
+    refuse environment first Try_beside_raising
+  | _ ->
   let bind (t : expression) =
     match t.shape with
     | Try_or_return inner ->
@@ -1504,7 +1524,7 @@ and tail ?(wrap = false) environment (e : expression) : string option =
   | Return_expression _ when wrap -> refuse environment e Return_without_handler
   | Return_expression returned -> tail environment returned
   | If { condition; then_branch; else_branch = Some else_branch } ->
-    let* lets = hoist environment (direct_tries condition) in
+    let* lets = hoist environment ~within:[ condition ] (direct_tries condition) in
     let condition = expression environment condition in
     let then_text = tail environment then_branch and else_text = tail environment else_branch in
     let* condition = condition in
@@ -1513,7 +1533,7 @@ and tail ?(wrap = false) environment (e : expression) : string option =
     Some (lets ^ Printf.sprintf "(if %s then %s\nelse %s)" condition (parenthesized then_text) (parenthesized else_text))
   | Match { scrutinee; branches } ->
     let builtin = builtin_called environment scrutinee in
-    let* lets = hoist environment (direct_tries scrutinee) in
+    let* lets = hoist environment ~within:[ scrutinee ] (direct_tries scrutinee) in
     let scrutinee = expression environment scrutinee in
     let branch (b : branch) =
       let p = pattern ?builtin environment b.pattern and guard = Option.map (expression environment) b.guard and body = tail environment b.body in
@@ -1527,7 +1547,7 @@ and tail ?(wrap = false) environment (e : expression) : string option =
     let* branches = branches in
     Some (lets ^ Printf.sprintf "(match %s with\n%s)" scrutinee (String.concat "\n" branches))
   | _ ->
-    let* lets = hoist environment (direct_tries e) in
+    let* lets = hoist environment ~within:[ e ] (direct_tries e) in
     let* text = expression environment e in
     (* Lifted (a value whose `?`s are inside its branches): each value is an Ok. *)
     Some (lets ^ if wrap then "Ok " ^ parenthesized text else text)
@@ -1547,7 +1567,7 @@ and tail_block ?(wrap = false) environment statements =
       environment.loop_count <- environment.loop_count + 1;
       let name = Printf.sprintf "loop_%d" environment.loop_count in
       let parameters = List.map (var_name environment) carried in
-      let* lets = hoist environment (direct_tries condition) in
+      let* lets = hoist environment ~within:[ condition ] (direct_tries condition) in
       let condition = expression environment condition in
       let again =
         { loop_body with
@@ -1579,7 +1599,7 @@ and tail_block ?(wrap = false) environment statements =
     | { shape = Expression_statement { shape = If { condition; then_branch; else_branch = None }; _ }; _ } :: rest
       when always_returns then_branch ->
       (* `if c { ... return x }` then the rest: the rest is the else. *)
-      let* lets = hoist environment (direct_tries condition) in
+      let* lets = hoist environment ~within:[ condition ] (direct_tries condition) in
       let condition = expression environment condition in
       let then_text = tail environment then_branch and rest_text = go rest in
       let* condition = condition in
@@ -1591,7 +1611,7 @@ and tail_block ?(wrap = false) environment statements =
            && List.length (List.filter (fun (b : branch) -> not (always_returns b.body)) branches) <= 1 ->
       (* A match whose branches return but one: that one goes on with the rest. *)
       let builtin = builtin_called environment scrutinee in
-      let* lets = hoist environment (direct_tries scrutinee) in
+      let* lets = hoist environment ~within:[ scrutinee ] (direct_tries scrutinee) in
       let scrutinee = expression environment scrutinee in
       let branch (b : branch) =
         let p = pattern ?builtin environment b.pattern and guard = Option.map (expression environment) b.guard in
@@ -1613,7 +1633,7 @@ and tail_block ?(wrap = false) environment statements =
       let* branches = branches in
       Some (lets ^ Printf.sprintf "(match %s with\n%s)" scrutinee (String.concat "\n" branches))
     | (s : statement) :: rest ->
-      let* lets = hoist environment (statement_direct_tries s) in
+      let* lets = hoist environment ~within:(statement_parts s) (statement_direct_tries s) in
       let text = statement environment s in
       let rest_text = go rest in
       let* text = text in
@@ -2144,12 +2164,16 @@ let definition environment (d : definition) =
     environment.annotation_types <- annotation_type_names (Option.get d.annotation);
     environment.parameter_types <- [];
     environment.parameter_types <- lambda_parameter_types environment body;
-    let carried_by_tail =
+    let probe_refusals =
       let probe = { environment with refusals = Refusal.collector (); var_modes = []; try_names = []; loop_count = 0 } in
       ignore (tail probe body);
-      Refusal.all probe.refusals = []
+      List.map (fun (r : Refusal.t) -> r.kind) (Refusal.all probe.refusals)
     in
-    let exception_mode = in_a_loop && not carried_by_tail in
+    let carried_by_tail = probe_refusals = [] in
+    (* A `?` the result position would hoist past an operand that may raise
+       (hoist's Try_beside_raising) takes the exception form too, loop or not. *)
+    let reorders = probe_refusals <> [] && List.for_all (fun k -> k = Refusal.Try_beside_raising) probe_refusals in
+    let exception_mode = (in_a_loop && not carried_by_tail) || reorders in
     let tail_recursive =
       List.exists
         (fun (n : name) ->
