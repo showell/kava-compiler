@@ -225,11 +225,23 @@ let roc_module refusals (file : Flat_tree.file) =
       when attribute header "name" <> None ->
       let module_name = Option.get (attribute header "name") in
       let annotations = Hashtbl.create 64 in
-      let type_declarations = ref [] and definitions = ref [] in
+      let type_declarations = ref [] and definitions = ref [] and inner_expects = ref 0 in
       List.iter
         (fun (item : Flat_tree.node) ->
           match (item.kind, item.children) with
-          | "s-type-decl", [ ({ kind = "header"; _ } as header); body ] when attribute header "name" <> None ->
+          | "s-expect", _ -> incr inner_expects
+          | "s-type-decl", ({ kind = "header"; _ } as header) :: body :: associated
+            when attribute header "name" <> None
+                 && (match associated with [] | [ { kind = "associated"; _ } ] -> true | _ -> false) ->
+            (* A nominal type's own functions (`Expression := [...].{ is_eq = ... }`)
+               have no home in the OCaml yet: each is refused. *)
+            List.iter
+              (fun (a : Flat_tree.node) ->
+                List.iter
+                  (fun (f : Flat_tree.node) ->
+                    Refusal.refuse context.refusals Refusal.Nominal_function (located f ()))
+                  a.children)
+              associated;
             let parameters = Option.value (wrapped header "args") ~default:[] in
             type_declarations :=
               {
@@ -252,7 +264,13 @@ let roc_module refusals (file : Flat_tree.file) =
               :: !definitions
           | _ -> refuse_module item)
         items;
-      Some { module_name; type_declarations = List.rev !type_declarations; definitions = List.rev !definitions; expects }
+      Some
+        {
+          module_name;
+          type_declarations = List.rev !type_declarations;
+          definitions = List.rev !definitions;
+          expects = expects + !inner_expects;
+        }
     | _ ->
       refuse_module declaration;
       None)

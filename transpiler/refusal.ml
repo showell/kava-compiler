@@ -45,6 +45,7 @@ type kind =
   | Empty_block
   | No_item_equality of Checked_type.t option
   | Self_call_with_return
+  | Nominal_function
 
 let place_text = function
   | In_type -> "a type"
@@ -95,6 +96,7 @@ let kind_text = function
   | Empty_block -> "an empty block"
   | No_item_equality None -> "`contains` or `starts_with` on an untyped list"
   | No_item_equality (Some t) -> "`contains` or `starts_with` on " ^ Checked_type.to_string t
+  | Nominal_function -> "a function inside a nominal type's `.{ }`"
   | Self_call_with_return -> "a recursive call (itself or a mutual partner) from a function with a `return` or `?`"
   | Unannotated_function -> "a function with no annotation"
 
@@ -135,6 +137,7 @@ let needed = function
   | Var_shadows_name _ -> "a rename in port/names.txt, or one name changed in the Roc"
   | Empty_block -> "a block with a value"
   | No_item_equality _ -> "the item type's equality in the support library"
+  | Nominal_function -> "a home and a name for a nominal type's functions (a design call)"
   | Self_call_with_return -> "none by design: the Return handler would cost Roc's tail call and can overflow the stack; a loop in the Roc"
   | Unannotated_function -> "an annotation in the Roc, which gives the OCaml its types"
 

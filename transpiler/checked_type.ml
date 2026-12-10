@@ -14,6 +14,12 @@ type t =
   | Record of { fields : (string * t) list; record_is_open : bool }
   | Tag_union of { tags : (string * t list) list; union_is_open : bool }
   | Type_variable of string  (** `b`, `_b` *)
+  | Tuple of t list  (** `(A, B)` *)
+  | Constrained of { constrained : t; constraints : constraint_ list }
+      (** `t where [b.is_eq : b, b -> Bool]` *)
+
+(* One `where` constraint: a type variable's method and its type. *)
+and constraint_ = { variable : string; method_name : string; method_type : t }
 
 exception Unparsed of string
 
@@ -70,11 +76,9 @@ let parse text =
             if looking_at "(" then (incr at; (tag, fst (items ")" whole))) else (tag, []))
       in
       Tag_union { tags; union_is_open }
-    | Some '(' ->
+    | Some '(' -> (
       incr at;
-      let t = whole () in
-      expect ")";
-      t
+      match fst (items ")" whole) with [ t ] -> t | many -> Tuple many)
     | _ ->
       let word = name () in
       if looking_at "(" then (incr at; Applied { constructor = word; arguments = fst (items ")" whole) })
@@ -100,6 +104,28 @@ let parse text =
   in
   let t = top () in
   skip_spaces ();
+  let t =
+    if looking_at "where" then begin
+      at := !at + 5;
+      expect "[";
+      let rec constraints acc =
+        let dotted = name () in
+        let variable, method_name =
+          match String.index_opt dotted '.' with
+          | Some i -> (String.sub dotted 0 i, String.sub dotted (i + 1) (String.length dotted - i - 1))
+          | None -> stop "a constraint with no method"
+        in
+        expect ":";
+        let method_type = top () in
+        let acc = { variable; method_name; method_type } :: acc in
+        skip_spaces ();
+        if looking_at "," then (incr at; constraints acc) else (expect "]"; List.rev acc)
+      in
+      Constrained { constrained = t; constraints = constraints [] }
+    end
+    else t
+  in
+  skip_spaces ();
   if !at <> n then stop "text after the type";
   t
 
@@ -113,3 +139,8 @@ let rec to_string = function
     let tag (name, payloads) = if payloads = [] then name else name ^ "(" ^ String.concat ", " (List.map to_string payloads) ^ ")" in
     "[" ^ String.concat ", " (List.map tag tags) ^ (if union_is_open then ", .." else "") ^ "]"
   | Type_variable name -> name
+  | Tuple items -> "(" ^ String.concat ", " (List.map to_string items) ^ ")"
+  | Constrained { constrained; constraints } ->
+    to_string constrained ^ " where ["
+    ^ String.concat ", " (List.map (fun c -> c.variable ^ "." ^ c.method_name ^ " : " ^ to_string c.method_type) constraints)
+    ^ "]"
