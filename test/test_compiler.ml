@@ -134,6 +134,16 @@ let () =
   check_outcome "a member assigned to" "f().x = 1;" "parsed";
   check_outcome "an unclosed template substitution" "x = `a${b c}`;" "1:11 expected `}` to close a template's `${`, found `c`";
   check_outcome "a closed template substitution" "x = `a${b}c`;" "parsed";
+  check_outcome "two constructors" "class A { constructor() {} constructor() {} }" "1:28 SyntaxError: A class may only have one constructor";
+  check_outcome "a constructor and a method" "class A { constructor() {} m() {} }" "parsed";
+  check_outcome "two static methods of one name" "class A { static m() {} static m() {} }" "1:32 unsupported: two static methods named `m`";
+  check_outcome "a static and an instance method of one name" "class A { static m() {} m() {} }" "parsed";
+  check_outcome "super(...) twice" "class A {} class B extends A { constructor() { super(); super(); } }" "1:57 unsupported: `super(...)` called twice";
+  check_outcome "this before super(...)" "class A {} class B extends A { constructor() { this.x = 1; super(); } }" "1:60 unsupported: `this` before `super(...)`";
+  check_outcome "this outside a class" "function f() { return this; }" "1:23 unsupported: `this` outside a class's constructor and methods";
+  check_outcome "this in a method" "class A { m() { return this; } }" "parsed";
+  check_outcome "a static method assigned to" "class A { static m() {} } A.m = 1;" "1:27 unsupported: assigning to a class's static method or to `super`'s";
+  check_outcome "a static method called" "class A { static m() {} } A.m();" "parsed";
   check_outcome "the lexer's fault, before the parse" "let s = \"open;" "1:9 a string that never ends";
   check_outcome "a class named twice, before the parse" "class A {} class A {}" "1:18 unsupported: two classes named `A`";
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;

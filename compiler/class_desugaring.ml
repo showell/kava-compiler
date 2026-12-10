@@ -14,9 +14,10 @@
 open Roc
 module String_set = Set.Make (String)
 
-type class_body_constructor = Default | Written of Ast.function_definition
+(* A class's constructor: the one written, or the default. *)
+type constructor_kind = Default | Written of Ast.function_definition
 
-type class_body = { constructor : class_body_constructor; methods : Ast.function_definition Rlist.t; statics : Ast.function_definition Rlist.t; supers : string Rlist.t }
+type class_body = { constructor : constructor_kind; methods : Ast.function_definition Rlist.t; statics : Ast.function_definition Rlist.t; supers : string Rlist.t }
 
 (* Every class refusal: its tag, and below, its text. *)
 type class_refusal =
@@ -98,16 +99,16 @@ let class_names_in (tokens : Lexer.token Rlist.t) : (string Rlist.t, Lexer.fault
   Result.map (fun (names, _, _) -> Rlist.of_list (List.rev names)) (Rlist.fold_left step (Ok ([], String_set.empty, false)) tokens)
 
 (* A class's parent: `extends` a class declared above, or none. *)
-let class_parent (parser : Parser_basics.state) : (Parser_basics.parent Parser_basics.parsed, Lexer.fault) result =
+let class_parent (parser : Parser_basics.state) : (Parser_basics.parent * Parser_basics.state, Lexer.fault) result =
   if Parser_basics.is_word parser "extends" then
     let onward = Parser_basics.next_state parser in
     match (Parser_basics.current_token onward).kind with
     | Name text -> (
       match Rlist.find_first parser.classes (fun (parsed : Parser_basics.parsed_class) -> parsed.name = text) with
-      | Ok parent -> Ok { parser = Parser_basics.next_state onward; value = Extends parent }
+      | Ok parent -> Ok (Extends parent, Parser_basics.next_state onward)
       | Error No_match -> class_refused onward Extends_other)
     | _ -> class_refused onward Extends_other
-  else Ok { parser; value = Base }
+  else Ok (Base, parser)
 
 (* A method's name, or the refusal of what stands where one should. *)
 let method_key parser : (string, Lexer.fault) result =
@@ -165,25 +166,26 @@ let constructor_checked ~(definition : Ast.function_definition) ~(made : Parser_
 (* The key a parent's method is copied under in the child's methods table,
    for `super.method`. It starts with `þ` (U+00FE), which no JavaScript name
    the parser reads can start with, so no own method meets it. *)
-let super_key parent method_ = "\195\190super " ^ parent ^ " " ^ method_
+let super_key parent method_name = "\195\190super " ^ parent ^ " " ^ method_name
 
 (* `super.method` in a method: `this` read at the method's super key. *)
-let super_method (parser : Parser_basics.state) ~(code : Parser_basics.class_code) ~(parent : Parser_basics.parsed_class) : Parser_basics.parsed_expression =
+let super_method (parser : Parser_basics.state) ~(code : Parser_basics.class_code) ~(parent : Parser_basics.parsed_class) :
+    (Ast.expression * Parser_basics.state, Lexer.fault) result =
   let site = Parser_basics.current_position parser in
-  Result.bind (Parser_basics.name_after_dot (Parser_basics.next_state (Parser_basics.next_state parser))) (fun (method_ : string Parser_basics.parsed) ->
-      if Rlist.contains ~eq:String.equal parent.methods method_.value then
-        let named = { code with supers = Rlist.append code.supers method_.value } in
+  Result.bind (Parser_basics.name_after_dot (Parser_basics.next_state (Parser_basics.next_state parser))) (fun (method_name, after) ->
+      if Rlist.contains ~eq:String.equal parent.methods method_name then
+        let named = { code with supers = Rlist.append code.supers method_name } in
         let receiver = Ast.Name ("this", Unresolved, site) in
-        Ok ({ parser = { method_.parser with receiver = In_method named }; value = Ast.Member (receiver, super_key parent.name method_.value, site) } : _ Parser_basics.parsed)
-      else class_refused parser (No_such_super method_.value))
+        Ok (Ast.Member (receiver, super_key parent.name method_name, site), { after with Parser_basics.receiver = In_method named })
+      else class_refused parser (No_such_super method_name))
 
 (* `this`: counted in a constructor, read in a method, refused elsewhere. *)
-let this_expression (parser : Parser_basics.state) : Parser_basics.parsed_expression =
+let this_expression (parser : Parser_basics.state) : (Ast.expression * Parser_basics.state, Lexer.fault) result =
   let this = Ast.Name ("this", Unresolved, Parser_basics.current_position parser) in
   let after = Parser_basics.next_state parser in
   match parser.receiver with
-  | Constructing code -> Ok { parser = { after with receiver = Constructing { code with this_uses = code.this_uses + 1 } }; value = this }
-  | In_method _ -> Ok { parser = after; value = this }
+  | Constructing code -> Ok (this, { after with receiver = Constructing { code with this_uses = code.this_uses + 1 } })
+  | In_method _ -> Ok (this, after)
   | In_static -> class_refused parser This_in_static
   | No_receiver -> class_refused parser This_outside
 
@@ -193,10 +195,10 @@ let distinct items =
   List.rev kept
 
 (* A class declaration as plain functions (the module's header says which). *)
-let class_desugared ~name ~(parent : Parser_basics.parent) ~(body : class_body) ~at : class_desugared =
-  let named text = Ast.Name (text, Unresolved, at) in
-  let bound text = Ast.Leaf (To_name (text, Unresolved, at)) in
-  let declared text init : Ast.declarator = { declarator_pattern = bound text; declarator_init = Initialized init; declarator_position = at } in
+let class_desugared ~name ~(parent : Parser_basics.parent) ~(body : class_body) ~position : class_desugared =
+  let named text = Ast.Name (text, Unresolved, position) in
+  let bound text = Ast.Leaf (To_name (text, Unresolved, position)) in
+  let declared text init : Ast.declarator = { declarator_pattern = bound text; declarator_init = Initialized init; declarator_position = position } in
   let this = named "this" in
   let inherited : Parser_basics.parsed_class =
     match parent with Extends parent_class -> parent_class | Base -> { name = ""; class_names = Rlist.empty; methods = Rlist.empty; statics = Rlist.empty }
@@ -209,12 +211,12 @@ let class_desugared ~name ~(parent : Parser_basics.parent) ~(body : class_body) 
     | Default -> (
       let plain : Ast.function_definition =
         { function_name = ""; function_parameters = Rlist.empty; function_binding = Plain; function_names = Rlist.empty; function_statements = Rlist.empty;
-          function_capture = Captures_nothing; function_form = Ordinary; function_position = at }
+          function_capture = Captures_nothing; function_form = Ordinary; function_position = position }
       in
       match parent with
       | Base -> plain
       | Extends parent_class ->
-        let forwarded = Ast.Call (named ("#construct " ^ parent_class.name), Rlist.of_list [ Ast.Single this; Spread (named "#arguments", at) ], at) in
+        let forwarded = Ast.Call (named ("#construct " ^ parent_class.name), Rlist.of_list [ Ast.Single this; Spread (named "#arguments", position) ], position) in
         { plain with function_parameters = Rlist.of_list [ "#arguments" ]; function_binding = passed_on; function_names = Rlist.of_list [ "#arguments" ];
           function_statements = Rlist.of_list [ Ast.Expression forwarded ] })
   in
@@ -235,15 +237,15 @@ let class_desugared ~name ~(parent : Parser_basics.parent) ~(body : class_body) 
     match parent with
     | Extends parent_class ->
       let parents = named ("#methods " ^ parent_class.name) in
-      ( [ Ast.Object_spread (parents, at) ],
-        List.map (fun method_ -> Ast.Field { property_key = super_key parent_class.name method_; property_value = Member (parents, method_, at) }) supers )
+      ( [ Ast.Object_spread (parents, position) ],
+        List.map (fun method_name -> Ast.Field { property_key = super_key parent_class.name method_name; property_value = Member (parents, method_name, position) }) supers )
     | Base -> ([], [])
   in
   let own_parts =
     List.rev
       (Rlist.fold_left
-         (fun parts (method_ : Ast.function_definition) ->
-           Ast.Field { property_key = method_.function_name; property_value = Function { (with_this method_) with function_form = Method } } :: parts)
+         (fun parts (method_definition : Ast.function_definition) ->
+           Ast.Field { property_key = method_definition.function_name; property_value = Function { (with_this method_definition) with function_form = Method } } :: parts)
          [] body.methods)
   in
   let methods_table = Ast.Object_lit (Rlist.of_list (inherited_parts @ own_parts @ super_parts)) in
@@ -254,10 +256,10 @@ let class_desugared ~name ~(parent : Parser_basics.parent) ~(body : class_body) 
       ( constructor.function_parameters,
         Ast.Plain,
         List.rev (Rlist.fold_left (fun forwarded parameter -> Ast.Single (named parameter) :: forwarded) [] constructor.function_parameters) )
-    | Patterned _ -> (Rlist.of_list [ "#arguments" ], passed_on, [ Ast.Spread (named "#arguments", at) ])
+    | Patterned _ -> (Rlist.of_list [ "#arguments" ], passed_on, [ Ast.Spread (named "#arguments", position) ])
   in
   let class_names = Rlist.concat (Rlist.of_list [ name ]) inherited.class_names in
-  let constructs = Ast.Call (named ("#construct " ^ name), Rlist.of_list (Ast.Single this :: forwarded), at) in
+  let constructs = Ast.Call (named ("#construct " ^ name), Rlist.of_list (Ast.Single this :: forwarded), position) in
   let own_table = named ("#methods " ^ name) in
   let maker : Ast.function_definition =
     { function_name = name;
@@ -268,10 +270,10 @@ let class_desugared ~name ~(parent : Parser_basics.parent) ~(body : class_body) 
         Rlist.of_list [ Ast.Declare (Const, Rlist.of_list [ declared "this" (Instance (class_names, own_table)) ]); Expression constructs; Return this ];
       function_capture = Captures_nothing;
       function_form = Makes_instances;
-      function_position = at }
+      function_position = position }
   in
-  let static_names = Rlist.map body.statics (fun (method_ : Ast.function_definition) -> method_.function_name) in
-  let statics = Rlist.map body.statics (fun (method_ : Ast.function_definition) -> declared (name ^ "." ^ method_.function_name) (Function method_)) in
+  let static_names = Rlist.map body.statics (fun (method_definition : Ast.function_definition) -> method_definition.function_name) in
+  let statics = Rlist.map body.statics (fun (method_definition : Ast.function_definition) -> declared (name ^ "." ^ method_definition.function_name) (Function method_definition)) in
   let kept_statics = Rlist.drop_if inherited.statics (fun each -> Rlist.contains ~eq:String.equal static_names each) in
   let inherited_statics = Rlist.map kept_statics (fun each -> declared (name ^ "." ^ each) (named (inherited.name ^ "." ^ each))) in
   let extends = match parent with Extends parent_class -> [ declared ("#extends " ^ name) (named parent_class.name) ] | Base -> [] in
@@ -280,7 +282,7 @@ let class_desugared ~name ~(parent : Parser_basics.parent) ~(body : class_body) 
     Rlist.fold_left
       (fun methods each -> if Rlist.contains ~eq:String.equal methods each then methods else Rlist.append methods each)
       inherited.methods
-      (Rlist.map body.methods (fun (method_ : Ast.function_definition) -> method_.function_name))
+      (Rlist.map body.methods (fun (method_definition : Ast.function_definition) -> method_definition.function_name))
   in
   let functions = [ declared ("#methods " ^ name) methods_table; declared ("#construct " ^ name) (Function construct); declared name (Function maker) ] in
   { parsed_class = { name; class_names; methods; statics = Rlist.concat static_names kept_statics };
@@ -288,13 +290,13 @@ let class_desugared ~name ~(parent : Parser_basics.parent) ~(body : class_body) 
 
 (* A member read: a class's static method by its declared name, any other
    as a member. *)
-let member_of (parser : Parser_basics.state) ~object_ ~key ~at : Ast.expression =
+let member_of (parser : Parser_basics.state) ~receiver ~key ~position : Ast.expression =
   let static_name =
-    match object_ with
+    match receiver with
     | Ast.Name (class_name, _, _) when Rlist.contains ~eq:String.equal parser.class_names class_name -> (
       match Rlist.find_first parser.classes (fun (parsed : Parser_basics.parsed_class) -> parsed.name = class_name) with
       | Ok parsed when Rlist.contains ~eq:String.equal parsed.statics key -> Some (class_name ^ "." ^ key)
       | _ -> None)
     | _ -> None
   in
-  match static_name with Some name -> Ast.Name (name, Unresolved, at) | None -> Ast.Member (object_, key, at)
+  match static_name with Some name -> Ast.Name (name, Unresolved, position) | None -> Ast.Member (receiver, key, position)

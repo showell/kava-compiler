@@ -379,7 +379,8 @@ still return results and Parsed records, crossed by `bridged` until their
 slices. Slice 2, every other function of parser.ml (expressions, patterns,
 functions and classes) in the same shape; `bridged` is left only where
 ParserBasics and ClassDesugaring give Parsed records, until slice 3 makes
-them give pairs.
+them give pairs. Slice 3: they do (results of pairs, as the Fault rule
+keeps the exception inside Parser), Parsed is gone, and so is `bridged`.
 - *Step 8:* the marker sweep and its feedback (which markers were right,
   noise or misleading, as each improvement commit has recorded), held counts
   moved with reasons.

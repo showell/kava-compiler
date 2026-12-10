@@ -25,13 +25,6 @@ let or_fault = function Ok value -> value | Error fault -> raise (Fault fault)
 (* A fault at the current token. *)
 let refuse_here parser why = raise (Fault (fault_here parser why))
 
-(* A step still written with results and a Parsed record (the expressions,
-   the functions and the classes, until their slices of the rewrite), as a
-   pair. Removed when the last of them is rewritten. *)
-let bridged parsed =
-  let { parser; value } = or_fault parsed in
-  (value, parser)
-
 type jump = Breaking | Continuing
 
 type pattern_mode = Declaring | Assigning
@@ -253,10 +246,10 @@ and class_declaration parser : Ast.statement * state =
     | Name text when not (is_reserved text) -> text
     | other -> refuse_here named ("expected a class's name, found " ^ token_text other)
   in
-  let parent, after_heading = bridged (Class_desugaring.class_parent (next_state named)) in
+  let parent, after_heading = or_fault (Class_desugaring.class_parent (next_state named)) in
   let opened = or_fault (expect_punct after_heading "{") in
   let body, after_body = class_body opened parent in
-  let desugared = Class_desugaring.class_desugared ~name ~parent ~body ~at:site in
+  let desugared = Class_desugaring.class_desugared ~name ~parent ~body ~position:site in
   let after =
     { after_body with functions = after_body.functions + desugared_functions; classes = Rlist.append after_body.classes desugared.parsed_class }
   in
@@ -376,7 +369,7 @@ and arrow parser : Ast.expression * state =
   let parameters, after_parameters =
     match (current_token parser).kind with
     | Name _ ->
-      let name, after = bridged (name_here parser "a parameter's name") in
+      let name, after = or_fault (name_here parser "a parameter's name") in
       ({ names = Rlist.of_list [ name ]; binding = Ast.Plain }, after)
     | _ -> parameter_list parser
   in
@@ -520,8 +513,8 @@ and call_or_member parser : Ast.expression * state =
     let site = position_of_token current in
     match current.kind with
     | Punct "." ->
-      let key, after = bridged (name_after_dot (next_state state)) in
-      more (Class_desugaring.member_of state ~object_:built ~key ~at:site) after ~optional
+      let key, after = or_fault (name_after_dot (next_state state)) in
+      more (Class_desugaring.member_of state ~receiver:built ~key ~position:site) after ~optional
     | Punct "?." -> (
       let onward = next_state state in
       match (current_token onward).kind with
@@ -578,7 +571,7 @@ and primary parser : Ast.expression * state =
   let site = position_of_token current in
   let after = next_state parser in
   match current.kind with
-  | Name "this" -> bridged (Class_desugaring.this_expression parser)
+  | Name "this" -> or_fault (Class_desugaring.this_expression parser)
   | Name "super" -> super_expression parser
   | Number (number, spelling) -> (Ast.Number (number, spelling), after)
   | Text text -> (Ast.Text text, after)
@@ -635,7 +628,7 @@ and function_rest parser position naming : Ast.function_definition * state =
   else begin
     let name, after_name =
       match (current_token parser).kind with
-      | Name _ -> bridged (name_here parser "a function's name")
+      | Name _ -> or_fault (name_here parser "a function's name")
       | _ -> ( match naming with Declared -> refuse_here parser "a function declaration without a name" | Expressed -> ("", parser))
     in
     let parameters, after_parameters = parameter_list { after_name with receiver = No_receiver } in
@@ -650,7 +643,7 @@ and new_callee parser : Ast.expression * state =
     let site = position_of_token current in
     match current.kind with
     | Punct "." ->
-      let key, after = bridged (name_after_dot (next_state state)) in
+      let key, after = or_fault (name_after_dot (next_state state)) in
       more (Ast.Member (built, key, site)) after
     | Punct "[" ->
       let key, after_key = expression (next_state state) in
@@ -723,7 +716,7 @@ and super_expression parser : Ast.expression * state =
     else if this_uses > 0 then refuse This_before_super
     else super_call parser parent
   | In_method ({ parent = Extends parent; _ } as code) ->
-    if is_punct after "." then bridged (Class_desugaring.super_method parser ~code ~parent) else refuse Super_unexpected
+    if is_punct after "." then or_fault (Class_desugaring.super_method parser ~code ~parent) else refuse Super_unexpected
   | In_static -> refuse Super_in_static
   | Constructing { parent = Base; _ } | In_method { parent = Base; _ } | No_receiver -> refuse Super_unexpected
 
@@ -763,7 +756,7 @@ and pattern parser mode : Ast.pattern * state =
     let site = current_position parser in
     match mode with
     | Declaring ->
-      let name, after = bridged (name_here parser "a name to declare") in
+      let name, after = or_fault (name_here parser "a name to declare") in
       (Ast.Leaf (To_name (name, Unresolved, site)), after)
     | Assigning ->
       let tree, after = call_or_member parser in

@@ -41,10 +41,6 @@ let start (tokens : Lexer.token Rlist.t) ~(class_names : string Rlist.t) : state
     { tokens = Rlist.to_array tokens; token_index = 0; functions = 0; enclosing = Rlist.empty; class_names; classes = Rlist.empty; receiver = No_receiver }
   | _ -> Crash.crash "ParserBasics.start: the tokens must end with End"
 
-type 'a parsed = { parser : state; value : 'a }
-
-type parsed_expression = (Ast.expression parsed, Lexer.fault) result
-
 type refusal = Accessors | Generators | Computed_names | Private_names | Colon_expected
 
 let state_inside (parser : state) enclosure = { parser with enclosing = Rlist.append parser.enclosing enclosure }
@@ -124,11 +120,13 @@ let reserved_words =
 
 let is_reserved text = List.mem text reserved_words
 
-let name_here (parser : state) what : (string parsed, Lexer.fault) result =
+(* A name and the state after it, [what] saying what it names; a reserved
+   word or a class's name is refused. *)
+let name_here (parser : state) what : (string * state, Lexer.fault) result =
   match (current_token parser).kind with
   | Name text when is_reserved text -> Error (fault_here parser ("`" ^ text ^ "` is a reserved word, not " ^ what))
   | Name text when Rlist.contains ~eq:String.equal parser.class_names text -> Error (fault_here parser (class_redeclared text))
-  | Name text -> Ok { parser = next_state parser; value = text }
+  | Name text -> Ok (text, next_state parser)
   | other -> Error (fault_here parser ("expected " ^ what ^ ", found " ^ token_text other))
 
 (* Why a word outside the subset is refused, if it is one. *)
@@ -220,8 +218,8 @@ let refusal_text refusal =
 
 let refusal_here parser refusal : ('a, Lexer.fault) result = Error (fault_here parser (refusal_text refusal))
 
-let name_after_dot parser : (string parsed, Lexer.fault) result =
+let name_after_dot parser : (string * state, Lexer.fault) result =
   match (current_token parser).kind with
-  | Name text -> Ok { parser = next_state parser; value = text }
+  | Name text -> Ok (text, next_state parser)
   | Punct "#" -> refusal_here parser Private_names
   | other -> Error (fault_here parser ("expected a property's name after `.`, found " ^ token_text other))
