@@ -272,7 +272,7 @@ and class_body parser parent : Class_desugaring.class_body * state =
       | In_static ->
         if List.exists (fun (each : Ast.function_definition) -> each.name = key) statics then refuse (Two_statics key);
         more state ~constructor ~methods ~statics:(written :: statics) ~supers
-      | No_receiver -> Crash.crash "Parser.class_body: a member's parse lost the receiver it was given"
+      | No_receiver -> invalid_arg "Parser.class_body: a member's parse lost the receiver it was given"
     end
   in
   more parser ~constructor:Class_desugaring.Default ~methods:[] ~statics:[] ~supers:[]
@@ -709,7 +709,7 @@ and super_expression parser : Ast.expression * state =
 and super_call parser (parent : parsed_class) : Ast.expression * state =
   let site = current_position parser in
   let given, after = arguments (next_state parser) in
-  let made = match after.receiver with Constructing now -> now | _ -> Crash.crash "Parser.super_call: the arguments are parsed in the constructor" in
+  let made = match after.receiver with Constructing now -> now | _ -> invalid_arg "Parser.super_call: the arguments lost the constructor's receiver" in
   if made.this_uses > 0 then or_fault (Class_desugaring.class_refused parser This_before_super)
   else
     let this = Ast.Name ("this", Unresolved, site) in

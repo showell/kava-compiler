@@ -6,7 +6,7 @@
    fault (Parser.program_of with the core library, then the printer), never
    an exception. A cut leaves a construct open in most places the parser
    can be, so it reaches the fault paths and the invariant checks
-   (Crash.crash, invalid_arg) that whole programs never do.
+   (invalid_arg) that whole programs never do.
 
      fuzz_cuts.exe <every> <folder>...
 

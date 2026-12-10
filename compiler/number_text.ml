@@ -38,7 +38,7 @@ let digits_of number =
     | Some text -> (
       match I64.from_str text with
       | Ok value -> value
-      | Error _ -> Crash.crash "NumberText.digits_of: F64.to_str wrote an exponent that is no integer")
+      | Error _ -> invalid_arg "Number_text.digits_of: F64.to_str wrote an exponent that is no integer")
   in
   let whole, fraction = split_at mantissa '.' in
   let all = whole ^ Option.value fraction ~default:"" in

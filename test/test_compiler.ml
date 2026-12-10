@@ -87,7 +87,7 @@ let () =
   let tokens = match Lexer.tokens_of "a" with Ok tokens -> tokens | Error _ -> Roc.Rlist.empty in
   check "the parser starts on tokens that end with End" (Parser_basics.is_end (Parser_basics.next_state (Parser_basics.start tokens ~class_names:[])));
   check "tokens without End are refused"
-    (match Parser_basics.start (Roc.Rlist.drop_last tokens 1) ~class_names:[] with _ -> false | exception Roc.Crash.Crash _ -> true);
+    (match Parser_basics.start (Roc.Rlist.drop_last tokens 1) ~class_names:[] with _ -> false | exception Invalid_argument _ -> true);
   (* The parser's fault boundary: a fault raised deep in the parse comes out
      of Parser.unresolved_program_of as its result, with its text and
      position, and no exception escapes. Each refusal beside its accepted

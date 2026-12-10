@@ -39,7 +39,7 @@ let start (tokens : Lexer.token Rlist.t) ~(class_names : string list) : state =
   match Rlist.last tokens with
   | Ok { kind = End; _ } ->
     { tokens = Rlist.to_array tokens; token_index = 0; functions = 0; enclosing = []; class_names; classes = []; receiver = No_receiver }
-  | _ -> Crash.crash "ParserBasics.start: the tokens must end with End"
+  | _ -> invalid_arg "Parser_basics.start: the tokens must end with End"
 
 type refusal = Accessors | Generators | Computed_names | Private_names | Colon_expected
 
@@ -67,7 +67,7 @@ let token_at (parser : state) index = if index < Array.length parser.tokens then
 let current_token (parser : state) =
   match token_at parser parser.token_index with
   | Some token -> token
-  | None -> Crash.crash "ParserBasics.token: the parser never passes the end token"
+  | None -> invalid_arg "Parser_basics.current_token: past the end token, which next_state never passes"
 
 (* The token after the current one; at the end, the end token again. *)
 let next_token (parser : state) =
