@@ -662,7 +662,18 @@ in an oracle, 2 test only, 1 never), with a coverage report stop failing
 statements_scope (the review's finding 7: it scopes a switch's cases
 too).
 
-**Held counts:** inputs 1363, tokens 154564, number report 13 sites,
+**After the review** (cleanup-3-review.md): the fault-text gate gives
+each oracle line to the one most specific declared text that matches it
+whole (a tie fails), so its counts are true: the "110 in an oracle"
+above had counted name_here's "expected .*, found .*" by other sites'
+lines. name_here's reachable "expected" text has an oracle now
+(oracles/extra/parser-name-to-declare-missing.js, beside its near miss),
+so the counts are again 113 declared, 110 in an oracle, 2 test only, 1
+never, each now owned.
+
+**Held counts:** inputs 1363 -> 1365 and oracle files 2726 -> 2730 (the
+two extra inputs; 117 extra), tokens 154564 -> 154575 (theirs), cuts
+2008 -> 2010, number report 13 sites,
 warnings-off lists unchanged, 6 names held for the owner. Compiler checks
 195 -> 203 (function_name's). The name lint 824 -> 830: it counts every
 line-start `let` and `and`, type lines included (property_refusal.ml's

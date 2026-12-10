@@ -7,10 +7,13 @@
 --   shale scripts/fault_texts.shale
 --
 -- It finds every fault text compiler/ declares (declared_faults, below,
--- says how it recognizes one), then asks of each whether an oracle's fault
--- line starts with it (the `fault` lines of the resolved `.tree` files
--- under oracles/inputs), or else whether test/test_compiler.ml holds it
--- inside one of its string literals. Every text must have an oracle, but
+-- says how it recognizes one) and gives each oracle fault line (the
+-- `fault` lines of the resolved `.tree` files under oracles/inputs) to
+-- the one declared text that matches it whole most specifically
+-- (attributed, below; a tie fails), so a text's `.*` can't claim another
+-- site's line. Then it asks of each declared text whether it owns an
+-- oracle line, or else whether it owns one of test/test_compiler.ml's
+-- string literals, given out the same way. Every text must have an oracle, but
 -- for the exact entries of allowed() below, each with its reason: a text
 -- kava can't be given has only its test, and one is never raised. It fails
 -- on a text with neither, on an allowed entry no declared text matches any
@@ -201,9 +204,12 @@ function declared_faults()
           if re_find(before, "\\^\\s*\\(?\\s*$") ~= nil then starts = false end
           if starts then
             local pattern = message_pattern(l, i + 1)
+            -- refuse_operator adds the operator after its text where it
+            -- raises it, so that text alone matches by its start.
+            local whole = not contains(before, "refuse_operator")
             if not has_key(seen, pattern) then
               seen[pattern] = true
-              push(found, {pattern = pattern, place = basename(p) .. ":" .. n})
+              push(found, {pattern = pattern, whole = whole, place = basename(p) .. ":" .. n})
             end
           end
           i = i + 2 + #m.groups[1]
@@ -246,8 +252,47 @@ function test_literals()
   return found
 end
 
--- A text whose end is added where it is raised (refuse_operator's
--- ` (`==`)`) is matched by its start.
+-- How specific a pattern is: its literal characters, the `.*` between
+-- them not counted.
+function specificity(pattern)
+  return #re_replace(re_replace(pattern, "\\.\\*", ""), "\\\\(.)", "\\1")
+end
+
+-- Each oracle fault text's owner: the most specific declared pattern that
+-- matches it whole (from its start to its end, but for a text matched by
+-- its start, d.whole false), so a line counts for exactly one declared
+-- text. Gives {owners = index (as text) -> count, ties = findings}.
+function attributed(declared, faults)
+  local owners = {}
+  local ties = {}
+  for why in faults do
+    local best = nil
+    local best_score = -1
+    local tied = nil
+    for k = 1, #declared do
+      local d = declared[k]
+      local anchored = "^" .. d.pattern
+      if d.whole then anchored = anchored .. "$" end
+      if re_find(why, anchored) ~= nil then
+        local score = specificity(d.pattern)
+        if score > best_score then
+          best = k
+          best_score = score
+          tied = nil
+        elseif score == best_score then
+          tied = d
+        end
+      end
+    end
+    if tied ~= nil then
+      push(ties, "the oracle text \"" .. why .. "\" matches " .. declared[best].place .. " " .. declared[best].pattern .. " and " .. tied.place .. " " .. tied.pattern .. " equally: make one more specific")
+    elseif best ~= nil then
+      owners[tostring(best)] = get(owners, tostring(best), 0) + 1
+    end
+  end
+  return {owners = owners, ties = ties}
+end
+
 function main()
   local declared = declared_faults()
   if #declared == 0 then fail(WHO .. ": no fault text found in compiler/") end
@@ -258,16 +303,15 @@ function main()
   local used = {}
   local in_oracles = 0
   local counts = {["test only"] = 0, never = 0}
-  local findings = {}
-  for d in declared do
-    local oracle = false
-    for why in faults do
-      if not oracle and re_find(why, "^" .. d.pattern) ~= nil then oracle = true end
-    end
-    local tested = false
-    for t in tests do
-      if not tested and re_find(t, d.pattern) ~= nil then tested = true end
-    end
+  local owned = attributed(declared, faults)
+  local findings = owned.ties
+  -- The tests' literals are given out the same way (a tie among them is
+  -- no finding: a test literal need not be a fault text).
+  local tested_by = attributed(declared, tests).owners
+  for k = 1, #declared do
+    local d = declared[k]
+    local oracle = has_key(owned.owners, tostring(k))
+    local tested = has_key(tested_by, tostring(k))
     if oracle then
       in_oracles = in_oracles + 1
       if has_key(exceptions, d.pattern) then push(findings, d.place .. " " .. d.pattern .. ": allowed() excuses it, but an oracle holds it now") end

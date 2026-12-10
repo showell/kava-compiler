@@ -123,8 +123,16 @@ Last, **the fault-text inventory** (`scripts/fault_texts.shale`, about
 call takes, a fault record's `why`, one of the refusal-text functions'
 arms, or any literal starting `unsupported: ` or `SyntaxError: `, with
 the literals `^` joins to it; read as OCaml's lexer reads comments,
-strings and character literals) must start some oracle's fault line. The
-script's allowed() excuses three, exactly, each with its reason: two
+strings and character literals) must own some oracle's fault line. Each
+oracle line is given to exactly one declared text: the most specific one
+(the most literal characters) whose pattern matches the line whole, from
+its start to its end (refuse_operator's text, which gets the operator
+added where it is raised, by its start); a tie fails. So a text with
+`^`-joined parts (`expected .*, found .*`) can't count another site's line
+as its own; until cleanup-3's review it could, and name_here's "expected
+a name to declare" counted as held while no oracle held it (it has
+`oracles/extra/parser-name-to-declare-missing.js` now). The tests'
+literals are given out the same way. The script's allowed() excuses three, exactly, each with its reason: two
 "test only", which test/test_compiler.ml must hold, and "a program that
 never ends", never raised, since the end closes the program. It fails on
 a text with no oracle and no excuse, on an excuse that matches nothing or
@@ -136,7 +144,13 @@ literal the scan read as a string) to cleanup-3 it stopped unseen. Planted
 by hand when it became a gate: the character-literal rule turned off
 (the script stopped; the gate failed); `refuse_here parser "unsupported:
 a planted text"` in Parser.primary (the gate failed, naming it with "no
-oracle and no test holds it").
+oracle and no test holds it"). With the attribution: a steal,
+`refuse_here parser ("unsupported: " ^ token_text current.kind)`, whose
+`unsupported: .*` matches every unsupported line (the old prefix match
+counted it as held; now it owns none and fails); and a tie,
+`("unsupported: deco" ^ ... ^ "rators")` beside "unsupported:
+decorators" (the gate failed: "matches ... equally: make one more
+specific").
 
 **The policy: a layer's oracle retires once the next layer matches its
 own; the final layer's oracle stays as the end-to-end proof.** An
