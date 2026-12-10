@@ -312,7 +312,11 @@ Where generated code may behave differently from the Roc, by choice:
   evaluate the fields in another order, and the translation's
   `evaluated_N` lets (source order) would pick a different first failure
   when two field values both fail. Every record site in translate.ml
-  assumes source order. Settling it needs a small Roc program with two
+  assumes source order, and so do two that answer the question already:
+  sublist's `{ start, len }`, bound in the literal's order (translate.ml,
+  the `sublist` case), and the hoist's walk of what Roc evaluates before
+  a `?` (totality.ml, `evaluated_before`). If Roc takes the type's order,
+  those change with the rest. Settling it needs a small Roc program with two
   failing fields run under the pinned compiler; until then it stands here.
 
 ## The coverage report, not a gate

@@ -1137,7 +1137,8 @@ let rec expression environment (e : expression) : string option =
         match (start, len) with
         | Some _, Some _ when List.length fields = 2 ->
           (* The receiver, then the fields in the literal's own order (`len`
-             may come first), as any call's operands. *)
+             may come first), as any call's operands. That Roc evaluates
+             them so is open (docs/GATES.md, record field order). *)
           let operands = receiver :: List.map (fun f -> f.value) fields in
           let* texts = all (List.map read operands) in
           let lets, texts = in_source_order environment operands texts in
@@ -1205,7 +1206,13 @@ let rec expression environment (e : expression) : string option =
     let bound = Totality.tuple_items_to_bind environment.totality ~typed:(totality_typed environment) items in
     let item_name i = generated_name environment (Printf.sprintf "tuple_item_%d" (i + 1)) in
     let named =
-      List.mapi (fun i (item : expression) -> if List.nth bound i then { item with shape = Variable { qualifier = None; base = item_name i } } else item) items
+      (* The name takes the span of the item inside any parentheses, which
+         the checker gives no type of their own. *)
+      let rec unparenthesized (item : expression) = match item.shape with Parenthesized inner -> unparenthesized inner | _ -> item in
+      List.mapi
+        (fun i (item : expression) ->
+          if List.nth bound i then { (unparenthesized item) with shape = Variable { qualifier = None; base = item_name i } } else item)
+        items
     in
     let* lets =
       all (List.concat (List.mapi (fun i (b, item) -> if b then [ Option.map (Printf.sprintf "let %s = %s in\n" (item_name i)) (read item) ] else []) (List.combine bound items)))

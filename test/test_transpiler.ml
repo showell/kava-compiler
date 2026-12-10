@@ -1067,7 +1067,7 @@ let () =
   check "a function that builds a tag is total" (total_of [ ("M", defined "f" (tagged [ variable "x" ])) ] = [ "f" ]);
   check "one with a checked `+` is not" (total_of [ ("M", defined "f" (tagged [ plus ])) ] = []);
   check "a function calling only itself is total" (total_of [ ("M", defined "f" (call "f" [ variable "x" ])) ] = [ "f" ]);
-  check "two that call each other, one crashing, are neither"
+  check "a caller of a crashing function: neither is total"
     (total_of [ ("M", defined "f" (call "g" [ variable "x" ])); ("M", defined "g" (node (Crash (node (String_literal [ Text "no" ]))))) ] = []);
   check "a total function's caller is total"
     (total_of [ ("M", defined "f" (call "g" [ variable "x" ])); ("M", defined "g" (variable "x")) ] = [ "f"; "g" ]);
@@ -1232,6 +1232,21 @@ let () =
     (let t = tuple_compare (variable "tuple_item_2") in contains_text t "let tuple_item_2' = " && contains_text t "(tuple_item_2)" && contains_text t "(tuple_item_2')");
   check "with no such Roc name: tuple_item_2"
     (let t = tuple_compare (variable "x") in contains_text t "let tuple_item_2 = " && not (contains_text t "tuple_item_2'"));
+  let parenthesized_compare second =
+    let at line (x : expression) = node ~line x.shape in
+    Option.value ~default:"refused"
+      (Translate.expression { (environment ~types:[ (11, "U8"); (12, "U8"); (13, "U8"); (14, "U8") ] ()) with totality = mixed }
+         (node (Binary { operator = Equal; left = node (Tuple [ at 11 (variable "x"); node (Parenthesized (at 12 second)) ]); right = node (Tuple [ at 13 (variable "z"); at 14 (variable "w") ]) })))
+  in
+  check "a parenthesized raising item: bound and compared by its type"
+    (let t = parenthesized_compare (call "g" [ variable "y" ]) in contains_text t "let tuple_item_2 = " && contains_text t "U8.is_eq (tuple_item_2)");
+  check "a parenthesized plain one: compared in place"
+    (let t = parenthesized_compare (variable "y") in t <> "refused" && not (contains_text t "tuple_item_"));
+  (* A block's own var hides only that block's assignments. *)
+  check "a var declared in one block, assigned outside it in another: bound"
+    (Totality.operands_to_bind none_total ~typed:Totality.untyped
+       [ node (Block [ node (Var { variable = "$n"; initial = variable "a" }); node (Expression_statement (variable "$n")) ]); assigning (variable "b") ]
+     = [ true; true ]);
   (* What Roc evaluates after a `?` stays after it: no reason not to hoist. *)
   check "a raising call of a `?`: hoisted" (hoisted_text (definition_text (call "g" [ tried (call "f" [ variable "b" ]) ])));
   check "a raising operand right of a `?`: hoisted" (hoisted_text (definition_text (node (Tuple [ tried (call "f" [ variable "b" ]); call "g" [ variable "a" ] ]))));
@@ -1249,7 +1264,16 @@ let () =
   check "== by a pure is_eq is" (comparing own_is_eq [ ("M", defined "f" equal); ("M", defined "T.is_eq" (variable "x")) ] = [ "T.is_eq"; "f" ]);
   check "== by a primitive equality is" (comparing Totality.Primitive [ ("M", defined "f" equal) ] = [ "f" ]);
   check "== by a derived or unknown one is not" (comparing Totality.Unknown [ ("M", defined "f" equal) ] = []);
+  (* The tuple's own equality is unknown and its items' primitive: total
+     only if the items are looked at, not the tuple. *)
   check "a tuple == looks at each item's equality"
+    ((Totality.decide ~cut_over:[] ~fragments:[]
+        ~definitions:[ ("M", defined "f" (node (Binary { operator = Equal; left = node (Tuple [ variable "x" ]); right = node (Tuple [ variable "x" ]) }))) ]
+        ~typed:(fun _ ->
+          { Totality.untyped with equality = (fun (e : expression) -> match e.shape with Tuple _ -> Totality.Unknown | _ -> Totality.Primitive) }))
+       .total
+     |> List.map snd = [ "f" ]);
+  check "an item of unknown equality is not total"
     (comparing Totality.Unknown [ ("M", defined "f" (node (Binary { operator = Equal; left = node (Tuple [ variable "x" ]); right = node (Tuple [ variable "x" ]) }))) ] = []);
   (* Builtins: the allow-list, a function argument's body looked into. *)
   let mapped f = node (Method_call { receiver = variable "x"; method_name = "map"; arguments = [ f ] }) in
