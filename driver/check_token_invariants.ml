@@ -54,10 +54,10 @@ exception Broken of string
 
 let broken fmt = Printf.ksprintf (fun why -> raise (Broken why)) fmt
 
-let is_digit c = c >= '0' && c <= '9'
-let is_hex c = is_digit c || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F')
-let is_name_start c = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || c = '_' || c = '$'
-let is_name_part c = is_name_start c || is_digit c
+let is_digit c : bool = c >= '0' && c <= '9'
+let is_hex c : bool = is_digit c || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F')
+let is_name_start c : bool = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || c = '_' || c = '$'
+let is_name_part c : bool = is_name_start c || is_digit c
 
 (* The byte at [i], or '\000' past the end (a source holds no NUL). *)
 let byte text i = if i < String.length text then text.[i] else '\000'
@@ -143,7 +143,7 @@ let line_starts text =
 
 (* The byte a place names, which must lie on its line (or be the byte past
    the text's end, on the last line). *)
-let offset_of starts text (place : Lexer.source_position) =
+let byte_offset starts text (place : Lexer.source_position) =
   if place.line < 1 || place.line > Array.length starts then broken "line %d, but the text has %d" place.line (Array.length starts);
   let start = starts.(place.line - 1) in
   let line_end = if place.line < Array.length starts then starts.(place.line) - 1 else String.length text in
@@ -173,26 +173,26 @@ let token_end text starts at (token : Lexer.token) =
       broken "the source there is not %S" s;
     at + String.length s
   in
-  let not_opens () = if token.opens <> token.position then broken "opens %d:%d, not its own place" token.opens.line token.opens.column in
+  let check_opens_itself () = if token.opens <> token.position then broken "opens %d:%d, not its own place" token.opens.line token.opens.column in
   let template ~first ~closes =
     if byte text at <> first then broken "the source there is %C, not %C" (byte text at) first;
     let stop = unescaped_stop text (at + 1) (fun i -> text.[i] = '`' || (text.[i] = '$' && byte text (i + 1) = '{')) in
-    let opens = offset_of starts text token.opens in
+    let opens = byte_offset starts text token.opens in
     if opens <> stop then broken "opens at byte %d, but the first backquote or ${ after it is at byte %d" opens stop;
-    let is_closing = byte text stop = '`' in
+    let is_closing : bool = byte text stop = '`' in
     if is_closing <> closes then broken "ends at %s" (if is_closing then "a backquote" else "a ${");
     (decoded text ~from:(at + 1) ~stop, if is_closing then stop + 1 else stop + 2)
   in
   let value_is expected got = if expected <> got then broken "its value is %S, but the source decodes to %S" expected got in
   match token.kind with
   | Name s ->
-    not_opens ();
+    check_opens_itself ();
     if not (is_name_start s.[0]) then broken "a name that starts with %C" s.[0];
     let stop = spelled s in
     if is_name_part (byte text stop) then broken "a name's byte follows it";
     stop
   | Punct s ->
-    not_opens ();
+    check_opens_itself ();
     if not (List.mem s punctuators) then broken "%S is no punctuator the check knows" s;
     let stop = spelled s in
     let starts p = at + String.length p <= String.length text && String.sub text at (String.length p) = p in
@@ -201,7 +201,7 @@ let token_end text starts at (token : Lexer.token) =
      | None -> ());
     stop
   | Number (value, spelling) ->
-    not_opens ();
+    check_opens_itself ();
     let stop = number_end text at in
     if stop = at then broken "no number starts there";
     let source = String.sub text at (stop - at) in
@@ -213,7 +213,7 @@ let token_end text starts at (token : Lexer.token) =
     if is_name_part (byte text stop) then broken "a name's byte follows the number %S" source;
     stop
   | Text s ->
-    not_opens ();
+    check_opens_itself ();
     let quote = byte text at in
     if quote <> '"' && quote <> '\'' then broken "the source there is %C, not a quote" quote;
     let close = unescaped_stop text (at + 1) (fun i -> text.[i] = quote) in
@@ -224,7 +224,7 @@ let token_end text starts at (token : Lexer.token) =
   | Template_head s -> let got, stop = template ~first:'`' ~closes:false in value_is s got; stop
   | Template_middle s -> let got, stop = template ~first:'}' ~closes:false in value_is s got; stop
   | Template_tail s -> let got, stop = template ~first:'}' ~closes:true in value_is s got; stop
-  | End -> not_opens (); if at <> String.length text then broken "End at byte %d, but the text has %d" at (String.length text); at
+  | End -> check_opens_itself (); if at <> String.length text then broken "End at byte %d, but the text has %d" at (String.length text); at
 
 (* Checks every token of [text]; gives how many there were. *)
 let check_tokens text (tokens : Lexer.token array) =
@@ -236,7 +236,7 @@ let check_tokens text (tokens : Lexer.token array) =
       (fun (index, previous_end) (token : Lexer.token) ->
         try
           if token.kind = End && index < count - 1 then broken "End before the last token";
-          let at = offset_of starts text token.position in
+          let at = byte_offset starts text token.position in
           if at < previous_end then broken "it starts at byte %d, inside the token before it (which ends at byte %d)" at previous_end;
           let newline = gap_has_newline text ~from:previous_end ~stop:at in
           let expected = if token.kind = End || index = 0 || newline then Lexer.New_line else Same_line in

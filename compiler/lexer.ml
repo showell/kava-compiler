@@ -182,14 +182,14 @@ let scan_number (src : string) (scanner : scan) : (scan, fault) result =
   | _ -> (
     let whole_end = past_digits scanner.at in
     let fraction_end, spelling = if char_at src whole_end = '.' then (past_digits (whole_end + 1), Decimal) else (whole_end, Integer) in
-    let read_to =
+    let number_end =
       match char_at src fraction_end with
       | 'e' | 'E' ->
         let digits_start = match char_at src (fraction_end + 1) with '+' | '-' -> fraction_end + 2 | _ -> fraction_end + 1 in
         if is_digit (char_at src digits_start) then Ok (past_digits digits_start, Decimal) else Error (fault_at scanner "a number whose exponent has no digits")
       | _ -> Ok (fraction_end, spelling)
     in
-    match read_to with
+    match number_end with
     | Error fault -> Error fault
     | Ok (stop, spelling) -> (
       let after = char_at src stop in

@@ -30,7 +30,7 @@ let split_at text separator =
   | Some at -> (String.sub text 0 at, Some (drop text (at + 1)))
   | None -> (text, None)
 
-let digits_of number =
+let significant_digits number =
   let mantissa, exponent_text = split_at (F64.to_str number) 'e' in
   let exponent =
     match exponent_text with
@@ -38,7 +38,7 @@ let digits_of number =
     | Some text -> (
       match I64.from_str text with
       | Ok value -> value
-      | Error _ -> invalid_arg "Number_text.digits_of: F64.to_str wrote an exponent that is no integer")
+      | Error _ -> invalid_arg "Number_text.significant_digits: F64.to_str wrote an exponent that is no integer")
   in
   let whole, fraction = split_at mantissa '.' in
   let all = whole ^ Option.value fraction ~default:"" in
@@ -50,7 +50,7 @@ let digits_of number =
   { digits; point = I64.plus (I64.minus (String.length whole) leading_zeros) exponent }
 
 let text_for_positive x =
-  let { digits; point } = digits_of x in
+  let { digits; point } = significant_digits x in
   let digit_count = String.length digits in
   if digit_count <= point && point <= 21 then digits ^ String.make (I64.minus point digit_count) '0'
   else if 0 < point && point <= 21 then prefix digits point ^ "." ^ drop digits point

@@ -41,9 +41,9 @@ type state = {
   receiver : receiver;
 }
 
-let is_open (kind : Lexer.token_kind) = match kind with Punct ("(" | "[" | "{") -> true | _ -> false
+let is_open (kind : Lexer.token_kind) : bool = match kind with Punct ("(" | "[" | "{") -> true | _ -> false
 
-let is_close (kind : Lexer.token_kind) = match kind with Punct (")" | "]" | "}") -> true | _ -> false
+let is_close (kind : Lexer.token_kind) : bool = match kind with Punct (")" | "]" | "}") -> true | _ -> false
 
 (* The [closes] table of [tokens] (state's header says what it holds): one
    pass with a stack of the brackets still open. *)
@@ -104,13 +104,13 @@ let current_token (parser : state) =
 let next_token (parser : state) =
   match token_at parser (parser.token_index + 1) with Some token -> token | None -> current_token parser
 
-let is_end parser = (current_token parser).kind = End
+let is_end parser : bool = (current_token parser).kind = End
 
 let next_state parser = if is_end parser then parser else { parser with token_index = parser.token_index + 1 }
 
-let is_punct parser text = (current_token parser).kind = Punct text
+let is_punct parser text : bool = (current_token parser).kind = Punct text
 
-let is_word parser text = (current_token parser).kind = Name text
+let is_word parser text : bool = (current_token parser).kind = Name text
 
 let current_position parser = (current_token parser).position
 
@@ -147,7 +147,7 @@ let reserved_words =
     "false"; "finally"; "for"; "function"; "if"; "import"; "in"; "instanceof"; "let"; "new"; "null"; "return"; "super";
     "switch"; "this"; "throw"; "true"; "try"; "typeof"; "var"; "void"; "while"; "with"; "yield"; "undefined" ]
 
-let is_reserved text = List.mem text reserved_words
+let is_reserved text : bool = List.mem text reserved_words
 
 (* A name and the state after it, [what] saying what it names; a reserved
    word or a class's name is refused. *)
@@ -208,7 +208,7 @@ let matching_close (parser : state) =
 let close_followed_by parser (kind : Lexer.token_kind) =
   match token_at parser (matching_close parser + 1) with Some current -> current.kind = kind | None -> false
 
-let is_pattern_assignment parser = (is_punct parser "[" || is_punct parser "{") && close_followed_by parser (Punct "=")
+let is_pattern_assignment parser : bool = (is_punct parser "[" || is_punct parser "{") && close_followed_by parser (Punct "=")
 
 (* The state after a binding: past a bracketed pattern's close (never past
    the end token), or past one name. *)

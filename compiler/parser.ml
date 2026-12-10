@@ -78,7 +78,7 @@ let binary_level parser (operators : operator_spelling list) operand : Ast.expre
    decimal point or an exponent is refused, so a whole power is always
    spelled as an integer. *)
 let check_power_operand ~start ~operand =
-  let is_literal = match (operand : Ast.expression) with Number _ | Unary (Negate, Number _, _) -> true | _ -> false in
+  let is_literal : bool = match (operand : Ast.expression) with Number _ | Unary (Negate, Number _, _) -> true | _ -> false in
   let rec past_signs state = if is_punct state "(" || is_punct state "-" then past_signs (next_state state) else state in
   let state = past_signs start in
   match (current_token state).kind with
@@ -119,7 +119,7 @@ let with_name_given (tree : Ast.expression) name : Ast.expression =
 
 let with_pattern_name (tree : Ast.expression) (bound : Ast.pattern) = match bound with Leaf (To_name (name, _, _)) -> with_name_given tree name | _ -> tree
 
-let is_leaf (bound : Ast.pattern) = match bound with Leaf _ -> true | _ -> false
+let is_leaf (bound : Ast.pattern) : bool = match bound with Leaf _ -> true | _ -> false
 
 (* The function count a class declaration adds, as the Roc counts it. *)
 let desugared_functions = 2
@@ -262,7 +262,7 @@ and class_body parser parent : Class_desugaring.class_body * state =
     else if is_end state then or_fault (Class_desugaring.class_refused state Never_ends)
     else if is_punct state ";" then more (next_state state) ~constructor ~methods ~statics ~supers
     else begin
-      let is_static = is_word state "static" && (next_token state).kind <> Punct "(" in
+      let is_static : bool = is_word state "static" && (next_token state).kind <> Punct "(" in
       let key_at = if is_static then next_state state else state in
       let key = or_fault (Class_desugaring.method_key key_at) in
       let refuse refusal = or_fault (Class_desugaring.class_refused key_at refusal) in
@@ -946,7 +946,7 @@ and switch_statement parser : Ast.statement * state =
       in
       let statements, after = statements_until after_test ~closes:case_ends ~unended:"a `switch` that never ends (expected `}`)" in
       let case : Ast.case = { test = test; statements = statements } in
-      let is_default = match test with Ast.Otherwise -> true | Ast.Matches _ -> false in
+      let is_default : bool = match test with Ast.Otherwise -> true | Ast.Matches _ -> false in
       more after ~seen_default:(seen_default || is_default) (case :: cases)
   in
   let cases, closing = more opened ~seen_default:false [] in

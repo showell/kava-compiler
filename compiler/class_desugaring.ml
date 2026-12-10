@@ -56,7 +56,7 @@ type class_refusal =
 let construct_name class_name = "#construct " ^ class_name
 
 (* Whether [name] is a constructor's ([construct_name]'s). *)
-let is_construct_name name = String.starts_with ~prefix:"#construct " name
+let is_construct_name name : bool = String.starts_with ~prefix:"#construct " name
 
 (* The methods table of class [class_name]. *)
 let methods_name class_name = "#methods " ^ class_name
@@ -68,7 +68,7 @@ let extends_name class_name = "#extends " ^ class_name
 let static_name class_name key = class_name ^ "." ^ key
 
 (* Whether [name] is a static method's ([static_name]'s). *)
-let is_static_name name = String.contains name '.'
+let is_static_name name : bool = String.contains name '.'
 
 type class_desugared = { parsed_class : Parser_basics.parsed_class; declarators : Ast.declarator list }
 

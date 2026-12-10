@@ -57,7 +57,7 @@ let main ~what ~suffix ~print =
      | first :: _ as found ->
        Printf.printf "%s: %d files under %s are neither an input nor an input's oracle, the first %s\n" what (List.length found) folder first;
        exit 1);
-    let rec compare_from matched = function
+    let rec compare_each matched = function
       | [] -> Printf.printf "%s: %d of %d match\n" what matched total
       | path :: rest -> (
         let oracle = path ^ suffix in
@@ -67,13 +67,13 @@ let main ~what ~suffix ~print =
         end;
         let got = try print (read path) with Roc.Crash.Crash why -> "crash: " ^ why ^ "\n" in
         match first_difference (read oracle) got with
-        | None -> compare_from (matched + 1) rest
+        | None -> compare_each (matched + 1) rest
         | Some (line, expected, actual) ->
           Printf.printf "%s: %d of %d match; the first that differs is %s, line %d:\n  oracle: %s\n  port:   %s\n" what matched total
             oracle line expected actual;
           exit 1)
     in
-    compare_from 0 all
+    compare_each 0 all
   | _ ->
     Printf.eprintf "usage: %s <oracle folder>\n" Sys.argv.(0);
     exit 2
