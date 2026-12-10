@@ -11,8 +11,7 @@ type token_kind = Number of float * spelling | Text of Rstr.t | Name of Rstr.t |
 type break = Same_line | New_line
 
 (* Where something starts in the source: its line and its column, each
-   counted from 1. The one position type: tokens, faults and the tree's
-   nodes (Ast's Where is this type) all carry it. *)
+   counted from 1. Ast's Where is this type: port/cut_over_shapes.txt. *)
 type source_position = { line : int; column : int }
 
 type token = { kind : token_kind; position : source_position; before : break; opens : source_position }
@@ -26,7 +25,7 @@ type piece = Head | Middle
 (* The source's byte at [position], or 0 past its end: the scans stop on 0,
    and tokens_of refuses a source that holds one. *)
 let byte_at (src : string) (position : int) : int =
-  if position < String.length src then Char.code (String.unsafe_get src position) else 0
+  if position < String.length src then Char.code src.[position] else 0
 
 (* The position of byte [at] on the line that starts at byte [line_start]:
    the one home of the column rule. [at] is never before [line_start], so
@@ -304,7 +303,11 @@ let punctuators : Rstr.t list = [ ">>>="; "==="; "!=="; "**="; "..."; "<<="; ">>
 
 let scan_punct (src : string) (scanner : scan) : (scan, fault) result =
   let at = scanner.at in
-  let starts_here punctuator = at + String.length punctuator <= String.length src && String.sub src at (String.length punctuator) = punctuator in
+  let starts_here punctuator =
+    let length = String.length punctuator in
+    let rec matches k = k = length || (src.[at + k] = punctuator.[k] && matches (k + 1)) in
+    at + length <= String.length src && matches 0
+  in
   match List.find_opt starts_here punctuators with
   | Some punctuator ->
     let made = with_token scanner (Punct punctuator) at in
@@ -371,5 +374,8 @@ let tokens_of (text : Rstr.t) : (token Rlist.t, fault) result =
       Ok (Rlist.append s.tokens { kind = End; position = end_position; before = New_line; opens = end_position })
     else match scan_one text s with Ok next -> scan next | Error fault -> Error fault
   in
+  (* A source of whole UTF-8 characters, with no NUL (byte_at's end): so
+     every text cut from it, or built by add_escape, is whole characters. *)
   if String.contains text '\000' then Error { why = "a NUL byte in the source"; position = { line = 1; column = 1 } }
+  else if not (String.is_valid_utf_8 text) then Error { why = "a source that is not UTF-8"; position = { line = 1; column = 1 } }
   else scan { at = 0; line = 1; line_start = 0; depth = 0; open_templates = Rlist.empty; tokens = Rlist.empty; before = New_line }

@@ -1,4 +1,4 @@
 (tests
- (names test_roc test_transpiler)
- (libraries roc transpiler)
+ (names test_roc test_transpiler test_compiler)
+ (libraries roc transpiler compiler)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
