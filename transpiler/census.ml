@@ -31,13 +31,9 @@ let union_tags (d : Equality.declared) =
 
 let pairs list = List.concat (List.mapi (fun i a -> List.filteri (fun j _ -> j > i) list |> List.map (fun b -> (a, b))) list)
 
-(* Whether the table groups exactly [fields] in [holder]. *)
-let grouped (shapes : Cut_over_shapes.t) ~holder fields =
-  List.exists
-    (fun (g : Cut_over_shapes.group) -> g.holder = holder && List.sort compare g.grouped_fields = List.sort compare fields)
-    shapes.groups
+let grouped shapes ~holder fields = Cut_over_shapes.group_of_fields shapes ~holder fields <> None
 
-let findings ?(shapes = Cut_over_shapes.none) (declared : Equality.declared list) (reached : (string * definition) list) =
+let findings ?(shapes = Cut_over_shapes.empty) (declared : Equality.declared list) (reached : (string * definition) list) =
   let records = List.filter_map (fun d -> Option.map (fun f -> (d, List.sort compare f)) (record_fields d)) declared in
   let unions = List.filter_map (fun d -> Option.map (fun t -> (d, t)) (union_tags d)) declared in
   let duplicates =

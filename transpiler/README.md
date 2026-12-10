@@ -68,7 +68,7 @@ modules `generated/` holds):
 - **Records**: `record_alias` (own, imported, generic, by shape; a shape
   two types share is settled by the function's annotation), pairs
   (`port/pairs.txt`), a cut-over record's grouped fields (the `Field_access`
-  and `Record` cases, `same_position`).
+  and `Record` cases, `position_text`).
 - **`var`**: `var_modes` (shadowing, the `for` fold, `while` loops via
   `loops.ml`, else a `ref`); collisions in `definition`.
 - **`?` and `return`**: `tail`, `tail_block`, `hoist` (the result

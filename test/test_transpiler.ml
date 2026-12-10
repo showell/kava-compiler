@@ -69,7 +69,7 @@ let environment ?(types = []) ?(groups = []) () =
     var_renames = [];
     parameter_types = [];
     cut_over = [];
-    cut_over_shapes = Cut_over_shapes.none;
+    cut_over_shapes = Cut_over_shapes.empty;
     equality_declared = [];
     equality_wanted = [];
   }
@@ -755,6 +755,52 @@ let () =
   let fault = node ~line:54 (Record { base = None; fields = [ { label = "why"; value = variable "w" }; { label = "line"; value = read_of 52 "t" "line" }; { label = "column"; value = read_of 52 "t" "column" } ] }) in
   check "a grouped record's fields are built as its group"
     (Translate.expression grouped_environment fault = Some "({ why = w; position = (t : L.token).position } : L.fault)");
+  check "a record update of a grouped field is refused"
+    (let e = { grouped_environment with refusals = Refusal.collector () } in
+     let update = node ~line:50 (Record { base = Some (variable "t"); fields = [ { label = "line"; value = variable "n" } ] }) in
+     Translate.expression e update = None && kinds e = [ Refusal.Grouped_field "L.Token" ]);
+  let pattern_environment =
+    { grouped_environment with
+      refusals = Refusal.collector ();
+      types =
+        Checked_types.index
+          [ { Checked_types.category = Checked_types.Pattern; tag = "test"; span = Some { Span.start = { line = 60; column = 1 }; stop = { line = 60; column = 2 } }; type_text = "L.Token" } ] }
+  in
+  let token_pattern labels = node ~line:60 (Record_pattern (List.map (fun l -> (l, node (Binding l))) labels)) in
+  check "a record pattern binding a grouped field is refused"
+    (Translate.pattern pattern_environment (token_pattern [ "kind"; "line" ]) = None
+     && kinds pattern_environment = [ Refusal.Grouped_field "L.Token" ]);
+  check "a record pattern of the holder's other fields is translated"
+    (Translate.pattern { pattern_environment with refusals = Refusal.collector () } (token_pattern [ "kind" ]) = Some "({ kind = kind; _ } : L.token)");
+  check "a tag's record payload binding a grouped field is refused"
+    (let e = { pattern_environment with refusals = Refusal.collector () } in
+     ignore (Translate.pattern e (node (Tag_pattern { tag = "Got"; payloads = [ token_pattern [ "column" ] ] })));
+     List.mem (Refusal.Grouped_field "L.Token") (kinds e));
+  let table = grouped_environment.cut_over_shapes in
+  check "a group is found by its fields in any order"
+    (Option.map (fun (g : Cut_over_shapes.group) -> g.field) (Cut_over_shapes.group_of_fields table ~holder:"L.Token" [ "column"; "line" ]) = Some "position"
+     && Cut_over_shapes.group_of_fields table ~holder:"L.Token" [ "line" ] = None);
+  check "a derived equality of a holder is caught" (Cut_over_shapes.holders_among table [ "L.Place"; "L.Fault" ] = [ "L.Fault" ]);
+  let declared = [ ("L.Token", [ "kind"; "line"; "column" ]); ("L.Fault", [ "why"; "line"; "column" ]); ("L.Place", [ "line"; "column" ]) ] in
+  check "a table that names only declared types and fields has no unused line" (Cut_over_shapes.unused table ~declared = []);
+  check "a group naming a field its holder lacks is unused"
+    (Cut_over_shapes.unused table ~declared:[ ("L.Token", [ "kind"; "line" ]); ("L.Fault", [ "why"; "line"; "column" ]); ("L.Place", [ "line"; "column" ]) ] = [ "L.Token:line,column" ]);
+  let identity = { Cut_over_shapes.identities = [ { roc_type = "A.Where"; cut_over_type = "L.Place" } ]; groups = [] } in
+  check "an identity naming an undeclared type is unused" (Cut_over_shapes.unused identity ~declared = [ "A.Where is L.Place" ]);
+  let where_user = { module_name = "M"; type_declarations = []; expects = 0; imports = [ "A" ];
+                     definitions = [ { definition_span = None; definition_name = "f"; definition_value = variable "x"; annotation = Some (node (Type_function { parameters = [ node (Type_name "A.Where") ]; result = u8 })) } ] } in
+  let rewritten = Cut_over_shapes.roc_module identity where_user in
+  check "a module that uses a renamed type imports the cut-over module" (rewritten.imports = [ "A"; "L" ]);
+  check "a module that doesn't keeps its imports" ((Cut_over_shapes.roc_module identity { where_user with definitions = [] }).imports = [ "A" ]);
+  check "the renamed type is the cut-over one"
+    (match rewritten.definitions with
+     | [ { annotation = Some { shape = Type_function { parameters = [ { shape = Type_name "L.Place"; _ } ]; _ }; _ }; _ } ] -> true
+     | _ -> false);
+  let table_file = Filename.temp_file "cut_over_shapes" ".txt" in
+  Out_channel.with_open_bin table_file (fun c -> Out_channel.output_string c "Where is Lexer.TokenPlace\n");
+  check "a table line naming an unqualified type is refused"
+    (match Cut_over_shapes.read table_file with _ -> false | exception Tool_output.Malformed _ -> true);
+  Sys.remove table_file;
   (* Last round's untested rules. *)
   check "`{}` as a type is unit" (type_of (node (Type_record [])) = Some "unit");
   check "a record type with fields is a record" (type_of (node (Type_record [ { field_name = "a"; field_type = u8 } ])) = Some "{ a : int }");

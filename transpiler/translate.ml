@@ -719,6 +719,11 @@ let rec calls_in_tail_position (e : expression) : name list =
 
 (* A pattern. A record pattern is annotated with its declared type: the
    checker's, or else [expected], the OCaml type its place gives it. *)
+(* Whether a record pattern of [roc_type] binds a field a cut-over record
+   holds inside another (port/cut_over_shapes.txt): no rule reads it yet. *)
+let binds_grouped_field environment ~roc_type fields =
+  List.exists (fun (label, _) -> Cut_over_shapes.group_holding environment.cut_over_shapes ~holder:roc_type label <> None) fields
+
 let rec pattern ?expected ?builtin environment (p : pattern) : string option =
   match p.shape with
   | Binding name ->
@@ -736,6 +741,8 @@ let rec pattern ?expected ?builtin environment (p : pattern) : string option =
       | Some r -> r.roc_name
       | None -> ""
     in
+    if binds_grouped_field environment ~roc_type fields then refuse environment p (Grouped_field roc_type)
+    else
     let field (label, bound) =
       let* bound = pattern environment bound in
       Some (field_name environment ~roc_type label ^ " = " ^ bound)
@@ -779,6 +786,7 @@ let rec pattern ?expected ?builtin environment (p : pattern) : string option =
        (a generic alias's arguments included); else the checker's alias. *)
     match (match expected with Some _ -> expected | None -> declared) with
     | None -> refuse environment p Pattern_parameter
+    | Some _ when binds_grouped_field environment ~roc_type fields -> refuse environment p (Grouped_field roc_type)
     | Some ocaml_type ->
       let field (label, bound) =
         let* bound = pattern environment bound in
@@ -1242,11 +1250,11 @@ let rec expression environment (e : expression) : string option =
         let shapes = environment.cut_over_shapes in
         let groups = Cut_over_shapes.groups_of shapes ~holder:roc_name in
         let group_of f = List.find_opt (fun (g : Cut_over_shapes.group) -> List.mem f.label g.grouped_fields) groups in
-        match base with
-        | None when Cut_over_shapes.is_group_type shapes roc_name && same_position environment ~position_type:roc_name fields <> None ->
-          (* A position built from one value's line and column is that value's position. *)
-          same_position environment ~position_type:roc_name fields
-        | Some _ when List.exists (fun f -> group_of f <> None) fields -> refuse (Grouped_field roc_name)
+        (* A position built from one value's line and column is that value's position. *)
+        let position = if base = None && Cut_over_shapes.is_group_type shapes roc_name then position_text environment ~position_type:roc_name fields else None in
+        match (position, base) with
+        | Some text, _ -> Some text
+        | None, Some _ when List.exists (fun f -> group_of f <> None) fields -> refuse (Grouped_field roc_name)
         | _ ->
         let operands = Option.to_list base @ List.map (fun f -> f.value) fields in
         let* texts = all (List.map read operands) in
@@ -1269,7 +1277,7 @@ let rec expression environment (e : expression) : string option =
             if f.label <> (fst (List.hd held)).label then None
             else
               let position =
-                match same_position environment ~position_type:g.field_type (List.map fst held) with
+                match position_text environment ~position_type:g.field_type (List.map fst held) with
                 | Some text -> text
                 | None ->
                   let position_type = match record_alias environment (Named g.field_type) with Some r -> r.ocaml_type | None -> g.field_type in
@@ -1312,24 +1320,23 @@ let rec expression environment (e : expression) : string option =
    are each the same field of one variable: that variable, when it is a
    position, or the field its cut-over record holds them in. None for any
    other record. *)
-and same_position environment ~position_type (fields : field_value list) =
+and position_text environment ~position_type (fields : field_value list) =
   let source (f : field_value) =
     match f.value.shape with
     | Field_access { record = { shape = Variable { qualifier = None; base }; _ } as record; field } when field = f.label -> Some (base, record)
     | _ -> None
   in
-  let labels = List.sort compare (List.map (fun (f : field_value) -> f.label) fields) in
+  let labels = List.map (fun (f : field_value) -> f.label) fields in
   match List.map source fields with
   | Some (base, record) :: rest when List.for_all (function Some (b, _) -> b = base | None -> false) rest -> (
     match Option.bind (value_type environment record) (record_alias environment) with
     | Some r when r.roc_name = position_type -> expression environment record
     | Some r -> (
-      let holds (g : Cut_over_shapes.group) = g.field_type = position_type && List.sort compare g.grouped_fields = labels in
-      match List.find_opt holds (Cut_over_shapes.groups_of environment.cut_over_shapes ~holder:r.roc_name) with
-      | Some g ->
+      match Cut_over_shapes.group_of_fields environment.cut_over_shapes ~holder:r.roc_name labels with
+      | Some g when g.field_type = position_type ->
         let* text = expression environment record in
         Some (Printf.sprintf "(%s : %s).%s" text r.ocaml_type g.field)
-      | None -> None)
+      | _ -> None)
     | None -> None)
   | _ -> None
 

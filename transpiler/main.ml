@@ -33,18 +33,36 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
   in
   (* Every module of the run, read once; each keeps its reader's refusals.
      Its types, written and checked, are the cut-over layers' from here on. *)
-  let read =
+  let as_read =
     List.filter_map
       (fun (f : Flat_tree.file) ->
         let refusals = Refusal.collector () in
-        Option.map
-          (fun m ->
-            ( f.path,
-              Cut_over_shapes.roc_module shapes m,
-              refusals,
-              Checked_types.index ~converted:(Cut_over_shapes.checked shapes) (Checked_types.records_for types f.path) ))
-          (Reader.roc_module refusals f))
+        Option.map (fun m -> (f, m, refusals)) (Reader.roc_module refusals f))
       tree.files
+  in
+  (* A table line that names no declared type or field is a no-op: stop. *)
+  (match
+     Cut_over_shapes.unused shapes
+       ~declared:
+         (List.concat_map
+            (fun (_, (m : Syntax.roc_module), _) ->
+              List.map
+                (fun (d : Syntax.type_declaration) ->
+                  ( m.module_name ^ "." ^ d.type_name,
+                    match d.definition.shape with Syntax.Type_record fields -> List.map (fun (r : Syntax.record_field_type) -> r.field_name) fields | _ -> [] ))
+                m.type_declarations)
+            as_read)
+   with
+   | [] -> ()
+   | unused -> Tool_output.malformed "port/cut_over_shapes.txt: lines that name no declared type or field: %s" (String.concat "; " unused));
+  let read =
+    List.map
+      (fun ((f : Flat_tree.file), m, refusals) ->
+        ( f.path,
+          Cut_over_shapes.roc_module shapes m,
+          refusals,
+          Checked_types.index ~converted:(Cut_over_shapes.checked shapes) (Checked_types.records_for types f.path) ))
+      as_read
   in
   let module_names = List.map (fun (_, (m : Syntax.roc_module), _, _) -> m.module_name) read in
   List.iter
@@ -179,7 +197,12 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
       List.concat_map (fun p -> if is_target p then (fst (translate p (Refusal.collector ()))).Translate.equality_wanted else []) prepared
     in
     match Equality.closure names declared (List.fold_left (fun acc q -> if List.mem q acc then acc else acc @ [ q ]) [] roots) with
-    | Ok needed -> needed
+    | Ok needed when Cut_over_shapes.holders_among shapes needed = [] -> needed
+    | Ok needed ->
+      (* Equality.declared holds a holder's flat Roc fields, not its OCaml's. *)
+      Printf.printf "equality: no derived equality for %s, whose fields port/cut_over_shapes.txt groups\n"
+        (String.concat ", " (Cut_over_shapes.holders_among shapes needed));
+      exit 1
     | Error failed ->
       Printf.printf "equality: no derived equality for %s\n" (String.concat ", " failed);
       exit 1
