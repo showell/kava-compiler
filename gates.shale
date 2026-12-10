@@ -95,13 +95,14 @@ end
 -- Gate 4: the transpiler run again into FRESH must give
 -- generated/ byte for byte, file for file.
 function fresh()
-  if not exists(SOURCE .. "/roc-version") then
-    print("skip 4 generated code is fresh: no roc-js-interpreter checkout at " .. SOURCE)
-    return nil
-  end
+  -- No generated module needs no Roc checkout: say so first.
   local committed = sort(glob("generated/*.ml"))
   if #committed == 0 then
     print("--   4 generated code is fresh: no module is generated now (every layer is cut over to compiler/)")
+    return nil
+  end
+  if not exists(SOURCE .. "/roc-version") then
+    print("skip 4 generated code is fresh: no roc-js-interpreter checkout at " .. SOURCE)
     return nil
   end
   if is_dir(FRESH) then remove_tree(FRESH) end
