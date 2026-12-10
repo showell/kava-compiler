@@ -1,8 +1,0 @@
-# The shape census of the layers in generated/ (transpiler/census.ml), ranked;
-# written by scripts/transpile.shale. For the improvement lane.
-# The last census, taken at 598d741 and no longer refreshed (nothing is
-# generated now): kept as Ast's to-do list, and deleted when its two
-# findings are done.
-2 findings
-2	loose-fields	Ast.PropertyPattern holds Ast.Parameter's fields (default, pattern) flat
-2	loose-fields	Ast.FunctionDefinition holds Parser.Parameters's fields (binding, names) flat

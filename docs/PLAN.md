@@ -213,8 +213,8 @@ packages by path (`js/roc/main.roc`, `kava/roc/main.roc`) and prints.
 6. **ScopeLayout and Resolve,** held to the resolved trees. Done: 1264 of
    1264 resolved trees. Resolve is cut over too (the resolve-cutover
    branch, `compiler/resolve.ml`) and improved by hand, so nothing is
-   generated now and Ast is free to change shape (the census's two
-   findings, its Rlist sequences). The transpiler's last end-to-end run:
+   generated now, and Ast has changed shape since (the ast-reshape
+   handoff, below). The transpiler's last end-to-end run:
    gate 4 at 598d741 regenerated resolve.ml byte for byte against the
    pinned Roc.
 7. **A timing,** recorded but not raced: the whole corpus parsed by the Roc
@@ -356,6 +356,31 @@ is.
     as Parsed under other names, and the keyword renames (`object_`,
     `method_`).
 
+  **Marker and census feedback from Resolve and Ast** (the resolve-cutover
+  and ast-reshape branches; ideas, not built):
+  - *Right, but at the symptom:* default-on-missing and checked-u64-sub on
+    slot's index arithmetic. The cause was a list used as a stack by index
+    (the builtins at 0, frames counted down); the fix was a list of frames,
+    innermost first, which removed all four markers at once. *Missing:* a
+    marker for a list read by computed index from its end.
+  - *Noise:* long-function on Resolve's statement and expression, which are
+    one match with a case per constructor. A dispatcher shouldn't fire it.
+  - *Right:* the keyword renames (`object_` → `receiver`, `class_` →
+    `class_expression`, `fun_` → `function_definition`, by the parser's
+    precedent) and the bare preposition (`at` → `position`).
+  - *Misled:* the census's FunctionDefinition finding matched Parser's
+    `parameters` by field names (`names`, `binding`), but the definition's
+    `names` are all its locals; the real pair was its parameters' names and
+    binding. A loose-fields finding should match types and meaning, not
+    names alone.
+  - *Missing:* the census never saw `Item of pattern * default`, the same
+    pair as Parameter, because it compares records only. Tag payloads
+    should join the compare.
+  - *Missing, again:* eight two-tag unions with one payload (Init,
+    Default, Rest, Updater, Finalizer, Handler, CatchBinding, Label) were
+    options, and Capture a bool. The parser layer's feedback asked for this
+    marker; Ast had eight.
+
 - **A long function may be a workhorse.** A dispatcher, an interpreter's
   core or a hot loop that does real work can stay long; the reason is
   written beside it in a comment.
@@ -432,15 +457,45 @@ parser-polish after it).
   list, innermost first, so slot walks them with a hops count: no index
   arithmetic, no invariant crashes, native ints. Resolve is pure and total
   (it raises nothing), so the evaluated_N lets went and Parser's Fault rule
-  needed no loosening. resolve.mli exports `program`. Its names are kept
-  for now (`fun_`, `object_`, `class_`, `at`, `builtin_names`); renames
-  are the owner's.
+  needed no loosening. resolve.mli exports `program`. Renamed on
+  ast-reshape (below).
 - *Tests:* Resolve's slots in test/test_compiler.ml, the canvas's globals
   among them, which no oracle holds.
 - Held counts: markers 0 (Resolve's 15 answered: 8 keyword renames held
   for the owner, 2 default-on-missing and 2 checked-u64-sub gone with the
   index arithmetic, 2 long-function kept as dispatchers with a comment, 1
   bare preposition held); census 2 (Ast's, next); number report 36.
+
+## Handoff: Ast reshaped (the ast-reshape branch)
+
+**Done.** In order, each its own commit, every resolved tree byte-identical
+at each:
+- *Oracles retired* (docs/GATES.md, gate 3, has the policy): the token and
+  unresolved-tree oracles, their drivers, token_lines.ml and
+  unresolved_lines_of; 22 token checks in test/test_compiler.ml first
+  hold what only the token oracle held. The printer's TokenLines helpers
+  live in ast_lines.ml; an Unresolved slot is no longer printable.
+- *defaulted_pattern:* one `{ pattern; default }` for a parameter, an array
+  item and an object pattern's property.
+- *parameters:* a function's parameter names and binding as one record.
+- *Lists:* every Ast sequence, and the parser's own (class names, classes,
+  enclosures, methods, statics, supers), is an OCaml list; Rlist stays
+  only for the lexer's tokens, which ParserBasics.start makes an array.
+- *Options:* the eight two-tag unions above are options and Capture is a
+  bool (`captures`); the printer keeps the format's tag names.
+- *Fields without prefixes:* `block.statements`, `for_loop.body` and the
+  rest. Records share field names, so compiler/dune turns warning 30 off.
+- *Resolve's renames:* function_definition, receiver, class_expression,
+  position, globals, block; pattern_default and pattern_rest were inlined
+  as Option.map instead, being no work once Ast had options.
+- reports/shape_census.txt is gone: both its findings are done.
+
+**Held counts:** markers 0; census retired; number report 36; gates.shale
+about 2 s (gate 3's one compare under 1 s); compiler checks 190.
+
+**What's next, not started:** the lexer (still the transpiler's shape:
+U8 comparisons, refs, Rlist scans); the printer's field bindings, which
+keep the old prefixed names as locals; Ast's `Rstr.t`, which is `string`.
 
 **Traps met.**
 - OCaml evaluates function arguments and both sides of `@` right to left:
@@ -460,3 +515,8 @@ parser-polish after it).
 - Shell steps are Shale: a heredoc may not contain its tag twice; a glob
   over the whole checkout runs out of steps (_build), so list files with
   `git ls-files`; Shale's regexes have no lazy repetition.
+- Mechanical renames by regex: `Rlist\.t` also matched `Rlist.to_array`;
+  a field at a line's end (`statements =` then a newline) escaped a rule
+  that wanted `= `. Build after each pass and grep for the old names.
+- Fields shared by records of one recursive type raise warning 30 (off in
+  compiler/dune); the printer binds each to a distinct local name.
