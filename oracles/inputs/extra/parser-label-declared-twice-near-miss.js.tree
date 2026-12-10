@@ -1,0 +1,19 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	While
+n	2	1	WhileLoop
+n	3	test	Name
+a	4	1	x
+a	4	2	Undeclared
+a	4	3	1	14
+n	3	body	BlockStatement
+n	5	1	Block
+n	6	statements	Continue
+a	7	1	Named	0
+n	6	scoping	Unscoped
+a	6	capture	CapturesNothing
+a	3	order	TestFirst
+a	3	labels	1
+a	3	labels	0
+n	1	scoping	Scoped
+a	1	capture	CapturesNothing

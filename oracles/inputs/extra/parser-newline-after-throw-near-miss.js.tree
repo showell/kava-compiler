@@ -1,0 +1,10 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	Throw
+n	2	1	Name
+a	3	1	x
+a	3	2	Undeclared
+a	3	3	1	7
+a	2	2	1	1
+n	1	scoping	Scoped
+a	1	capture	CapturesNothing

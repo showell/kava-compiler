@@ -1,0 +1,2 @@
+kava-tree 1
+fault	1	27	unsupported: assigning to a class's static method or to `super`'s

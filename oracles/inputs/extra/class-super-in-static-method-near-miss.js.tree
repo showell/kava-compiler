@@ -1,0 +1,275 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	Declare
+a	2	1	Let
+n	2	2	Declarator
+n	3	pattern	Leaf
+n	4	1	ToName
+a	5	1	#methods A
+a	5	2	Local	0	0
+a	5	3	1	1
+n	3	init	Initialized
+n	6	1	ObjectLit
+n	7	1	Field
+n	8	1	Property
+a	9	key	m
+n	9	value	Function
+n	10	1	FunctionDefinition
+a	11	name	m
+a	11	parameters	this
+n	11	binding	Plain
+a	11	names	this
+a	11	capture	CapturesNothing
+a	11	form	Method
+a	11	at	1	11
+a	3	at	1	1
+n	2	2	Declarator
+n	13	pattern	Leaf
+n	14	1	ToName
+a	15	1	#construct A
+a	15	2	Local	0	1
+a	15	3	1	1
+n	13	init	Initialized
+n	16	1	Function
+n	17	1	FunctionDefinition
+a	18	name	
+a	18	parameters	this
+n	18	binding	Plain
+a	18	names	this
+a	18	capture	CapturesNothing
+a	18	form	Ordinary
+a	18	at	1	1
+a	13	at	1	1
+n	2	2	Declarator
+n	20	pattern	Leaf
+n	21	1	ToName
+a	22	1	A
+a	22	2	Local	0	2
+a	22	3	1	1
+n	20	init	Initialized
+n	23	1	Function
+n	24	1	FunctionDefinition
+a	25	name	A
+n	25	binding	Plain
+a	25	names	this
+n	25	statements	Declare
+a	27	1	Const
+n	27	2	Declarator
+n	28	pattern	Leaf
+n	29	1	ToName
+a	30	1	this
+a	30	2	Local	0	0
+a	30	3	1	1
+n	28	init	Initialized
+n	31	1	Instance
+a	32	1	A
+n	32	2	Name
+a	33	1	#methods A
+a	33	2	Local	1	0
+a	33	3	1	1
+a	28	at	1	1
+n	25	statements	Expression
+n	34	1	Call
+n	35	1	Name
+a	36	1	#construct A
+a	36	2	Local	1	1
+a	36	3	1	1
+n	35	2	Single
+n	37	1	Name
+a	38	1	this
+a	38	2	Local	0	0
+a	38	3	1	1
+a	35	3	1	1
+n	25	statements	Return
+n	39	1	Name
+a	40	1	this
+a	40	2	Local	0	0
+a	40	3	1	1
+a	25	capture	CapturesNothing
+a	25	form	MakesInstances
+a	25	at	1	1
+a	20	at	1	1
+n	1	statements	Declare
+a	41	1	Let
+n	41	2	Declarator
+n	42	pattern	Leaf
+n	43	1	ToName
+a	44	1	#extends B
+a	44	2	Local	0	3
+a	44	3	1	20
+n	42	init	Initialized
+n	45	1	Name
+a	46	1	A
+a	46	2	Local	0	2
+a	46	3	1	20
+a	42	at	1	20
+n	41	2	Declarator
+n	47	pattern	Leaf
+n	48	1	ToName
+a	49	1	#methods B
+a	49	2	Local	0	4
+a	49	3	1	20
+n	47	init	Initialized
+n	50	1	ObjectLit
+n	51	1	Spread
+n	52	1	Name
+a	53	1	#methods A
+a	53	2	Local	0	0
+a	53	3	1	20
+a	52	2	1	20
+n	51	1	Field
+n	54	1	Property
+a	55	key	m
+n	55	value	Function
+n	56	1	FunctionDefinition
+a	57	name	m
+a	57	parameters	this
+n	57	binding	Plain
+a	57	names	this
+n	57	statements	Expression
+n	59	1	Call
+n	60	1	Member
+n	61	1	Name
+a	62	1	this
+a	62	2	Local	0	0
+a	62	3	1	46
+a	61	2	þsuper A m
+a	61	3	1	46
+a	60	3	1	53
+a	57	capture	CapturesNothing
+a	57	form	Method
+a	57	at	1	40
+n	51	1	Field
+n	63	1	Property
+a	64	key	þsuper A m
+n	64	value	Member
+n	65	1	Name
+a	66	1	#methods A
+a	66	2	Local	0	0
+a	66	3	1	20
+a	65	2	m
+a	65	3	1	20
+a	47	at	1	20
+n	41	2	Declarator
+n	67	pattern	Leaf
+n	68	1	ToName
+a	69	1	#construct B
+a	69	2	Local	0	5
+a	69	3	1	20
+n	67	init	Initialized
+n	70	1	Function
+n	71	1	FunctionDefinition
+a	72	name	
+a	72	parameters	this
+a	72	parameters	#arguments
+n	72	binding	Patterned
+n	73	items	Parameter
+n	74	pattern	Leaf
+n	75	1	ToName
+a	76	1	this
+a	76	2	Local	0	0
+a	76	3	1	20
+n	74	default	NoDefault
+n	73	rest	RestOf
+n	78	1	Leaf
+n	79	1	ToName
+a	80	1	#arguments
+a	80	2	Local	0	1
+a	80	3	1	20
+a	72	names	this
+a	72	names	#arguments
+n	72	statements	Expression
+n	81	1	Call
+n	82	1	Name
+a	83	1	#construct A
+a	83	2	Local	1	1
+a	83	3	1	20
+n	82	2	Single
+n	84	1	Name
+a	85	1	this
+a	85	2	Local	0	0
+a	85	3	1	20
+n	82	2	Spread
+n	86	1	Name
+a	87	1	#arguments
+a	87	2	Local	0	1
+a	87	3	1	20
+a	86	2	1	20
+a	82	3	1	20
+a	72	capture	CapturesNothing
+a	72	form	Ordinary
+a	72	at	1	20
+a	67	at	1	20
+n	41	2	Declarator
+n	88	pattern	Leaf
+n	89	1	ToName
+a	90	1	B
+a	90	2	Local	0	6
+a	90	3	1	20
+n	88	init	Initialized
+n	91	1	Function
+n	92	1	FunctionDefinition
+a	93	name	B
+a	93	parameters	#arguments
+n	93	binding	Patterned
+n	94	rest	RestOf
+n	95	1	Leaf
+n	96	1	ToName
+a	97	1	#arguments
+a	97	2	Local	0	0
+a	97	3	1	20
+a	93	names	#arguments
+a	93	names	this
+n	93	statements	Declare
+a	98	1	Const
+n	98	2	Declarator
+n	99	pattern	Leaf
+n	100	1	ToName
+a	101	1	this
+a	101	2	Local	0	1
+a	101	3	1	20
+n	99	init	Initialized
+n	102	1	Instance
+a	103	1	B
+a	103	1	A
+n	103	2	Name
+a	104	1	#methods B
+a	104	2	Local	1	4
+a	104	3	1	20
+a	99	at	1	20
+n	93	statements	Expression
+n	105	1	Call
+n	106	1	Name
+a	107	1	#construct B
+a	107	2	Local	1	5
+a	107	3	1	20
+n	106	2	Single
+n	108	1	Name
+a	109	1	this
+a	109	2	Local	0	1
+a	109	3	1	20
+n	106	2	Spread
+n	110	1	Name
+a	111	1	#arguments
+a	111	2	Local	0	0
+a	111	3	1	20
+a	110	2	1	20
+a	106	3	1	20
+n	93	statements	Return
+n	112	1	Name
+a	113	1	this
+a	113	2	Local	0	1
+a	113	3	1	20
+a	93	capture	CapturesNothing
+a	93	form	MakesInstances
+a	93	at	1	20
+a	88	at	1	20
+n	1	scoping	Scoped
+a	114	1	#methods A
+a	114	1	#construct A
+a	114	1	A
+a	114	1	#extends B
+a	114	1	#methods B
+a	114	1	#construct B
+a	114	1	B
+a	1	capture	Captures

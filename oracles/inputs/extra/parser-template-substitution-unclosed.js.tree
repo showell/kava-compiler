@@ -1,0 +1,2 @@
+kava-tree 1
+fault	1	11	expected `}` to close a template's `${`, found `c`

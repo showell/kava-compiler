@@ -43,10 +43,13 @@ hand-owned compiler's (test/test_compiler.ml) and the transpiler's
 (test/test_transpiler.ml). test/test_roc.ml's expected
 values come from Roc's repl or Roc's source, never from the library's own
 output. test/test_compiler.ml's fault texts and positions are written by
-hand, read from the Roc's source but never run by Roc; every fault text
-the compiler declares has an oracle (`oracles/extra` holds an input for
-each the corpus never raises) except the ones the coverage report lists
-as "test only", whose hand-written expectations are the only check.
+hand, read from the Roc's source but never run by Roc. Every fault text
+the compiler declares that kava can be given has an oracle too
+(`oracles/extra` holds an input for each the corpus never raises): all
+but three of 111. Two are "test only" in the coverage report, the NUL byte
+and a source that is not UTF-8, since kava takes its text as arguments,
+which can hold neither; their hand-written expectations are the only
+check. The third is never raised (below).
 
 **3. Oracle compare.** First the digest: `driver/oracle_digest.exe` hashes
 every file under `oracles/inputs` and `oracles/extra` (its path and bytes;

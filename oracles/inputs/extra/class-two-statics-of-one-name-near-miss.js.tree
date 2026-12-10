@@ -1,0 +1,112 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	Declare
+a	2	1	Let
+n	2	2	Declarator
+n	3	pattern	Leaf
+n	4	1	ToName
+a	5	1	#methods A
+a	5	2	Local	0	0
+a	5	3	1	1
+n	3	init	Initialized
+n	6	1	ObjectLit
+n	7	1	Field
+n	8	1	Property
+a	9	key	m
+n	9	value	Function
+n	10	1	FunctionDefinition
+a	11	name	m
+a	11	parameters	this
+n	11	binding	Plain
+a	11	names	this
+a	11	capture	CapturesNothing
+a	11	form	Method
+a	11	at	1	25
+a	3	at	1	1
+n	2	2	Declarator
+n	13	pattern	Leaf
+n	14	1	ToName
+a	15	1	#construct A
+a	15	2	Local	0	1
+a	15	3	1	1
+n	13	init	Initialized
+n	16	1	Function
+n	17	1	FunctionDefinition
+a	18	name	
+a	18	parameters	this
+n	18	binding	Plain
+a	18	names	this
+a	18	capture	CapturesNothing
+a	18	form	Ordinary
+a	18	at	1	1
+a	13	at	1	1
+n	2	2	Declarator
+n	20	pattern	Leaf
+n	21	1	ToName
+a	22	1	A
+a	22	2	Local	0	2
+a	22	3	1	1
+n	20	init	Initialized
+n	23	1	Function
+n	24	1	FunctionDefinition
+a	25	name	A
+n	25	binding	Plain
+a	25	names	this
+n	25	statements	Declare
+a	27	1	Const
+n	27	2	Declarator
+n	28	pattern	Leaf
+n	29	1	ToName
+a	30	1	this
+a	30	2	Local	0	0
+a	30	3	1	1
+n	28	init	Initialized
+n	31	1	Instance
+a	32	1	A
+n	32	2	Name
+a	33	1	#methods A
+a	33	2	Local	1	0
+a	33	3	1	1
+a	28	at	1	1
+n	25	statements	Expression
+n	34	1	Call
+n	35	1	Name
+a	36	1	#construct A
+a	36	2	Local	1	1
+a	36	3	1	1
+n	35	2	Single
+n	37	1	Name
+a	38	1	this
+a	38	2	Local	0	0
+a	38	3	1	1
+a	35	3	1	1
+n	25	statements	Return
+n	39	1	Name
+a	40	1	this
+a	40	2	Local	0	0
+a	40	3	1	1
+a	25	capture	CapturesNothing
+a	25	form	MakesInstances
+a	25	at	1	1
+a	20	at	1	1
+n	2	2	Declarator
+n	41	pattern	Leaf
+n	42	1	ToName
+a	43	1	A.m
+a	43	2	Local	0	3
+a	43	3	1	1
+n	41	init	Initialized
+n	44	1	Function
+n	45	1	FunctionDefinition
+a	46	name	m
+n	46	binding	Plain
+a	46	capture	CapturesNothing
+a	46	form	Ordinary
+a	46	at	1	18
+a	41	at	1	1
+n	1	scoping	Scoped
+a	48	1	#methods A
+a	48	1	#construct A
+a	48	1	A
+a	48	1	A.m
+a	1	capture	Captures

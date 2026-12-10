@@ -1,0 +1,18 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	Expression
+n	2	1	Destructure
+n	3	1	ObjectPattern
+n	4	2	RestOf
+n	5	1	Leaf
+n	6	1	ToName
+a	7	1	a
+a	7	2	Undeclared
+a	7	3	1	6
+n	3	2	Name
+a	8	1	x
+a	8	2	Undeclared
+a	8	3	1	11
+a	3	3	1	2
+n	1	scoping	Scoped
+a	1	capture	CapturesNothing
