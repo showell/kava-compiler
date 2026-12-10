@@ -256,13 +256,6 @@ let may_raise t ~typed (e : expression) =
   let total n = Option.is_some (callee ~defined:t.total n) in
   raises ~total ~typed ~inside_function:false e
 
-(* Whether evaluating [e] may raise anywhere but in the `?`s [hoisted]
-   names, which translate.ml evaluates first, operands and all (its
-   `let*`s). *)
-let may_raise_beside t ~typed ~hoisted (e : expression) =
-  let total n = Option.is_some (callee ~defined:t.total n) in
-  raises ~hoisted ~total ~typed ~inside_function:false e
-
 (* The operands to bind: every one, when some operand assigns a `var` from
    outside it (any other may read it); else those that may raise, when at
    least [raising_at_least] may; else none. *)
@@ -297,8 +290,10 @@ let tuple_items_to_bind t ~typed items = bound_operands t ~typed ~raising_at_lea
 let hoist_keeps_order t ~typed ~within ~(tries : expression list) =
   let hoisted (x : expression) = List.exists (fun (tried : expression) -> tried.id = x.id) tries in
   let assigned_by_tries = List.concat_map (fun (tried : expression) -> List.concat_map (fun operand -> assigned_outside operand) (parts tried)) tries in
+  let total n = Option.is_some (callee ~defined:t.total n) in
+  (* A hoisted `?` raises nothing here: it runs first, operand and all. *)
   let inert (e : expression) =
-    (not (may_raise_beside t ~typed ~hoisted e))
+    (not (raises ~hoisted ~total ~typed ~inside_function:false e))
     && assigned_outside ~skip:hoisted e = []
     && not (List.exists (fun v -> List.mem v assigned_by_tries) (vars_mentioned ~skip:hoisted e))
   in

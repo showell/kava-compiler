@@ -95,7 +95,7 @@ let kind_text = function
   | Interpolation_of_type (Some t) -> "an interpolated value of type " ^ Checked_type.to_string t
   | Var_capture -> "a lambda that reads a `var` variable"
   | Return_without_handler -> "a `return` or `?` outside a function's own body (in a lambda or a value)"
-  | Try_beside_raising -> "a `?` hoisted into a `let*` beside an operand that may raise, which might be to its left"
+  | Try_beside_raising -> "a `?` hoisted into a `let*` ahead of something to its left that may raise or touches a var"
   | Reserved_name name -> "a Roc name generated code relies on: " ^ name
   | Var_shadows_name name -> "`var $" ^ name ^ "` and `" ^ name ^ "` in one function"
   | Empty_block -> "an empty block"
