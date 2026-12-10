@@ -125,3 +125,8 @@ ParserBasics.State:$at state
 ClassDesugaring.class_desugared:$named method_names_so_far
 # Parser's `{ label, after }`: the label a break or continue names, and the state after it.
 Parser.jump_after_label jump_label
+# Local record types, named by Steve.
+ClassDesugaring.class_desugared_inherited_parts_super_parts parts_from_parent_class
+ClassDesugaring.class_desugared_binding_forwarded_parameters forwarded_constructor_parameters
+ClassDesugaring.class_desugared_items_rest parameter_items_with_rest
+Parser.parameter_list_items_rest parameter_items_with_rest

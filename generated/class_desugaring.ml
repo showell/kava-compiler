@@ -28,11 +28,11 @@ type member_read = { object_ : Ast.expression; key : Rstr.t;
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 521) *)
 at : Ast.source_position }
 
-type class_desugared_inherited_parts_super_parts = 
+type parts_from_parent_class = 
 (* port-suspect 2 anonymous-record-type: named for the record class_desugared builds (Roc line 414) *)
 { inherited_parts : Ast.object_part Rlist.t; super_parts : Ast.object_part Rlist.t }
 
-type class_desugared_binding_forwarded_parameters = 
+type forwarded_constructor_parameters = 
 (* port-suspect 2 anonymous-record-type: named for the record class_desugared builds (Roc line 445) *)
 { binding : Ast.parameter_binding; forwarded : Ast.element Rlist.t; parameters : Rstr.t Rlist.t }
 
@@ -302,7 +302,7 @@ let with_instance = (Rlist.concat ((Rlist.of_list [ instance_parameter ])) (item
 end)) in
 let evaluated_4 = (Rlist.concat ((Rlist.of_list [ "this" ])) ((method_ : Ast.function_definition).function_names)) in
 ({ (method_) with function_parameters = evaluated_2; function_binding = evaluated_3; function_names = evaluated_4; function_form = Ast.Method } : Ast.function_definition))) in
-let ({ inherited_parts = inherited_parts; super_parts = super_parts; _ } : class_desugared_inherited_parts_super_parts) = (match parent with
+let ({ inherited_parts = inherited_parts; super_parts = super_parts; _ } : parts_from_parent_class) = (match parent with
 | Parser_basics.Extends (parent_class) -> (begin
 let parents = (named (("#methods " ^ ((parent_class : Parser_basics.parsed_class).name)))) in
 (let evaluated_1 = (Rlist.of_list [ Ast.Object_spread (parents, at) ]) in
@@ -314,9 +314,9 @@ let parent_method = Ast.Member (parents, method_, at) in
 let key = (super_key ((parent_class : Parser_basics.parsed_class).name) (method_)) in
 (Ast.Field { property_key = key; property_value = parent_method })
 end))) in
-({ inherited_parts = evaluated_1; super_parts = evaluated_2 } : class_desugared_inherited_parts_super_parts))
+({ inherited_parts = evaluated_1; super_parts = evaluated_2 } : parts_from_parent_class))
 end)
-| Parser_basics.Base -> (({ inherited_parts = Rlist.empty; super_parts = Rlist.empty } : class_desugared_inherited_parts_super_parts))) in
+| Parser_basics.Base -> (({ inherited_parts = Rlist.empty; super_parts = Rlist.empty } : parts_from_parent_class))) in
 let own_parts = (Rlist.map ((body).methods) ((fun 
 (* port-suspect 1 keyword-rename: method is an OCaml keyword (Roc line 428) *)
 method_ ->
@@ -331,10 +331,10 @@ let with_instance = (Rlist.concat ((Rlist.of_list [ instance_parameter ])) (item
 end)) in
 let evaluated_5 = (Rlist.concat ((Rlist.of_list [ "this" ])) ((constructor : Ast.function_definition).function_names)) in
 ({ (constructor) with function_name = ""; function_parameters = evaluated_3; function_binding = evaluated_4; function_names = evaluated_5 } : Ast.function_definition)) in
-let ({ parameters = parameters; binding = binding; forwarded = forwarded; _ } : class_desugared_binding_forwarded_parameters) = (match (constructor : Ast.function_definition).function_binding with
+let ({ parameters = parameters; binding = binding; forwarded = forwarded; _ } : forwarded_constructor_parameters) = (match (constructor : Ast.function_definition).function_binding with
 | Ast.Plain -> (({ parameters = (constructor : Ast.function_definition).function_parameters; binding = Ast.Plain; forwarded = (Rlist.map ((constructor : Ast.function_definition).function_parameters) ((fun parameter ->
-Ast.Single ((named (parameter)))))) } : class_desugared_binding_forwarded_parameters))
-| Ast.Patterned (_) -> (({ parameters = (Rlist.of_list [ "#arguments" ]); binding = passed_on; forwarded = (Rlist.of_list [ Ast.Spread ((named ("#arguments")), at) ]) } : class_desugared_binding_forwarded_parameters))) in
+Ast.Single ((named (parameter)))))) } : forwarded_constructor_parameters))
+| Ast.Patterned (_) -> (({ parameters = (Rlist.of_list [ "#arguments" ]); binding = passed_on; forwarded = (Rlist.of_list [ Ast.Spread ((named ("#arguments")), at) ]) } : forwarded_constructor_parameters))) in
 let class_names = (Rlist.concat ((Rlist.of_list [ name ])) ((inherited : Parser_basics.parsed_class).class_names)) in
 let constructs = (let evaluated_1 = (named (("#construct " ^ (name)))) in
 let evaluated_2 = (Rlist.concat ((Rlist.of_list [ Ast.Single (this) ])) (forwarded)) in
