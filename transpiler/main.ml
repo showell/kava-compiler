@@ -115,6 +115,9 @@ let run ~roc_path ~flat_path ~types_path ~port_folder ~roc_version ~out_path =
                   | _ -> None)
                 l.roc_module.type_declarations)
             layer;
+        is_printer =
+          List.mem roc_module.module_name
+            (List.filter (fun l -> l <> "" && l.[0] <> '#') (List.map String.trim (Tool_output.read_lines (Filename.concat port_folder "printers.txt"))));
         alias_parameters =
           List.map (fun (d : Syntax.type_declaration) -> (d.type_name, List.length d.type_parameters)) roc_module.type_declarations;
         pairs = Translate.read_pairs (Filename.concat port_folder "pairs.txt");

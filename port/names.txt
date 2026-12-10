@@ -69,33 +69,33 @@ AstLines.add_index.printed printed_index
 AstLines.add_call.printed printed_call
 Ast.WhileLoop.order while_test_placement
 # AstLines' pure add_* functions: each gives new lines with something added.
-add_node lines_with_node
-add_attribute lines_with_attribute
-add_text lines_with_text
-add_texts lines_with_texts
-add_place lines_with_place
-add_numbers lines_with_numbers
-add_block lines_with_block
-add_scoping lines_with_scoping
-add_statements lines_with_statements
-add_expressions lines_with_expressions
-add_elements lines_with_elements
-add_spread lines_with_spread
-add_object_parts lines_with_object_parts
-add_function lines_with_function
-add_parameter_binding lines_with_parameter_binding
-add_declarator lines_with_declarator
-add_default lines_with_default
-add_rest lines_with_rest
-add_pattern lines_with_pattern
-add_target lines_with_target
-add_name lines_with_name
-add_expression lines_with_expression
-add_member lines_with_member
-add_index lines_with_index
-add_call lines_with_call
-add_statement lines_with_statement
-add_catch_clause lines_with_catch_clause
+AstLines.add_node lines_with_node
+AstLines.add_attribute lines_with_attribute
+AstLines.add_text lines_with_text
+AstLines.add_texts lines_with_texts
+AstLines.add_place lines_with_place
+AstLines.add_numbers lines_with_numbers
+AstLines.add_block lines_with_block
+AstLines.add_scoping lines_with_scoping
+AstLines.add_statements lines_with_statements
+AstLines.add_expressions lines_with_expressions
+AstLines.add_elements lines_with_elements
+AstLines.add_spread lines_with_spread
+AstLines.add_object_parts lines_with_object_parts
+AstLines.add_function lines_with_function
+AstLines.add_parameter_binding lines_with_parameter_binding
+AstLines.add_declarator lines_with_declarator
+AstLines.add_default lines_with_default
+AstLines.add_rest lines_with_rest
+AstLines.add_pattern lines_with_pattern
+AstLines.add_target lines_with_target
+AstLines.add_name lines_with_name
+AstLines.add_expression lines_with_expression
+AstLines.add_member lines_with_member
+AstLines.add_index lines_with_index
+AstLines.add_call lines_with_call
+AstLines.add_statement lines_with_statement
+AstLines.add_catch_clause lines_with_catch_clause
 # A tag two unions of one group share, renamed in one of them (`Module.Type:Tag`).
 Ast.ObjectPart:Spread Object_spread
 # Prepositions only within a name, never a name alone: a source position
@@ -108,3 +108,11 @@ AstLines.printed_index:at position
 AstLines.printed_call:at position
 Where source_position
 ParserBasics.State:at token_index
+# AstLines' At: its parent node's id, and the type a tree child's line is.
+AstLines.At:under parent_id
+At tree_child
+# ParserBasics' pure functions, named for what they give (keyed by module).
+ParserBasics.advance next_state
+ParserBasics.inside state_inside
+ParserBasics.outside state_outside
+ParserBasics.token current_token
