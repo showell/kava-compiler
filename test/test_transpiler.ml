@@ -56,6 +56,7 @@ let environment ?(types = []) ?(groups = []) () =
     has_return = false;
     recursion_groups = groups;
     imported_aliases = [];
+    pairs = [ [ "mantissa"; "exponent" ] ];
     var_modes = [];
   }
 
@@ -235,7 +236,7 @@ let () =
     (type_of (node (Type_apply { constructor = "Other.Pair"; arguments = [ u8; u8 ] })) = Some "(int, int) Other.pair");
   let generic parameters =
     Translate.type_declaration (environment ())
-      { type_declaration_span = None; type_name = "At"; type_parameters = parameters;
+      { type_declaration_span = None; named_for = None; type_name = "At"; type_parameters = parameters;
         definition = node (Type_record [ { field_name = "printed"; field_type = node (Type_variable "a") } ]) }
   in
   check "At(a) is 'a at" (generic [ "a" ] = Some "'a at = { printed : 'a }");
@@ -318,5 +319,40 @@ let () =
     (Option.map (fun r -> r.Translate.ocaml_type) (Translate.record_alias (imported [ ("Ast.Where", [ "column"; "line" ]) ]) where_shape) = Some "Ast.where");
   check "a shape two imported aliases declare is neither"
     (Translate.record_alias (imported [ ("Ast.Where", [ "column"; "line" ]); ("Lexer.TokenPlace", [ "column"; "line" ]) ]) where_shape = None);
+  (* Pairs, opt in by table; any other shape is not a pair. *)
+  let record_of labels = node (Record { base = None; fields = List.map (fun l -> { label = l; value = variable l }) labels }) in
+  check "a listed shape is a pair in the table's order" (text_of (record_of [ "exponent"; "mantissa" ]) = "(mantissa, exponent)");
+  check "an unlisted shape is no pair" (refused_by (record_of [ "whole"; "fraction" ]) = [ Refusal.Record_literal ]);
+  check "a listed record pattern is a pair pattern"
+    (Translate.pattern (environment ()) (node (Record_pattern [ ("exponent", node (Binding "e")); ("mantissa", node (Binding "m")) ])) = Some "(m, e)");
+  (* Shadowing inside a match arm's block. *)
+  let in_arm =
+    text_of_definition
+      (function_definition "f" "x"
+         (node
+            (Match
+               { scrutinee = variable "x";
+                 branches =
+                   [ { pattern = node Wildcard;
+                       body = node (Block [ declare "$y" (variable "x"); assign "$y" (variable "x"); read_out "$y" ]) } ] })))
+  in
+  check "a var in a match arm shadows" (contains_text in_arm "let y = x in" && not (contains_text in_arm "ref"));
+  (* Anonymous types get names by place, or names.txt's. *)
+  let union = node (Type_tag_union [ { tag_name = "Matches"; payload_types = [] }; { tag_name = "Otherwise"; payload_types = [] } ]) in
+  let case_module =
+    { module_name = "M"; definitions = []; expects = 0;
+      type_declarations =
+        [ { type_declaration_span = None; named_for = None; type_name = "Case";
+            definition = node (Type_record [ { field_name = "test"; field_type = union } ]); type_parameters = [] } ] }
+  in
+  let plain_names = { Names.renames = Hashtbl.create 1 } in
+  let _, added = Anonymous_types.name_types plain_names case_module in
+  check "a union in a record field is named record_field" (List.map (fun d -> d.type_name) added = [ "case_test" ]);
+  let renamed = Hashtbl.create 1 in
+  Hashtbl.replace renamed "M.Case.test" "switch_case_condition";
+  let _, added = Anonymous_types.name_types { Names.renames = renamed } case_module in
+  check "names.txt names it better" (List.map (fun d -> d.type_name) added = [ "switch_case_condition" ]);
+  let aliased = { case_module with type_declarations = [ { (List.hd case_module.type_declarations) with definition = node (Type_record [ { field_name = "test"; field_type = u8 } ]) } ] } in
+  check "a field with a named type names nothing" (snd (Anonymous_types.name_types plain_names aliased) = []);
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

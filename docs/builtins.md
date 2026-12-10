@@ -63,6 +63,7 @@ as it was. The lexer appends once per token and once per byte of a string
 | `List.repeat` | `n` copies of an item | NumberText.roc:80 | :5672 |
 | `List.concat` | the first list's items, then the second's | Ast.roc:200, Lexer.roc:430 | :4007 |
 | `List.append` | the list with one item added at the end | Lexer.roc:229, :433 | :4270 |
+| `List.walk` (as the fold) | the accumulator through every item, first to last: `Rlist.fold_left f init list`, which the transpiler writes for a `var` assigned only in a `for` | AstLines.roc:120 | |
 | `List.map` | a new list of the function applied to each item, in order | Resolve.roc:78 | :4599 |
 | `List.is_eq` (`==`) | the same length and equal items at each index | (`==` on lists in records and tags) | :4229 |
 

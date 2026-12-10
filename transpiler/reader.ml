@@ -246,6 +246,7 @@ let roc_module refusals (file : Flat_tree.file) =
             type_declarations :=
               {
                 type_declaration_span = item.span;
+                named_for = None;
                 type_name = Option.get (attribute header "name");
                 type_parameters =
                   List.map

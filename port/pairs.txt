@@ -1,0 +1,6 @@
+# Record shapes that are OCaml pairs, opt in only where the order is clear:
+# one pair a line, its two fields in order. Any other anonymous record is a
+# named record type (docs/PLAN.md).
+# NumberText.text_for: a number's text split at its exponent, then at its point.
+mantissa exponent
+whole fraction

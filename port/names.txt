@@ -7,3 +7,5 @@ Ast.Expression.is_eq expression_is_eq
 Ast.Pattern.is_eq pattern_is_eq
 Ast.Target.is_eq target_is_eq
 Ast.Statement.is_eq statement_is_eq
+Ast.Case.test switch_case_condition
+AstLines.add_name.printed printed_name

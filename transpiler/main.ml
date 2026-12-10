@@ -54,7 +54,7 @@ let run ~roc_path ~flat_path ~types_path ~port_folder ~roc_version ~out_path =
       List.partition (fun (d : Syntax.definition) -> is_reachable whole_module.module_name d.definition_name)
         whole_module.definitions
     in
-    let roc_module = { whole_module with definitions = reached } in
+    let roc_module, _ = Anonymous_types.name_types names { whole_module with definitions = reached } in
     let environment =
       {
         Translate.refusals;
@@ -73,6 +73,7 @@ let run ~roc_path ~flat_path ~types_path ~port_folder ~roc_version ~out_path =
               else
                 List.map (fun (alias, fields) -> (l.roc_module.module_name ^ "." ^ alias, fields)) (Translate.record_aliases l.roc_module))
             layer;
+        pairs = Translate.read_pairs (Filename.concat port_folder "pairs.txt");
         var_modes = [];
       }
     in

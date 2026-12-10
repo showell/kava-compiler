@@ -109,6 +109,8 @@ and statement_shape =
 (* `Token : { kind : ..., line : U64 }`, inside the module's `.{ }`. *)
 type type_declaration = {
   type_declaration_span : Span.t option;
+  named_for : string option;
+      (** for a type the transpiler named (an anonymous record or union), where it sits *)
   type_name : string;
   type_parameters : string list;
   definition : type_expression;

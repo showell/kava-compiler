@@ -280,6 +280,8 @@ let str_tests () =
   check "Str.split_first, empty delimiter" (Rstr.split_first "abc" "" = Ok { Rstr.before = ""; after = "abc" });
   check "Str.split_first, the whole text" (Rstr.split_first "abc" "abc" = Ok { Rstr.before = ""; after = "" });
   check "Str.split_first, at the end" (Rstr.split_first "1e" "e" = Ok { Rstr.before = "1"; after = "" });
+  check "List fold, in order" (Rlist.fold_left (fun acc s -> acc ^ s) "" (Rlist.of_list [ "a"; "b"; "c" ]) = "abc");
+  check "List fold, empty" (Rlist.fold_left (fun acc s -> acc ^ s) "z" Rlist.empty = "z");
   check "Str.join_with" (Rstr.join_with (Rlist.of_list [ "a"; "b"; "c" ]) "\t" = "a\tb\tc");
   check "Str.join_with, empties kept" (Rstr.join_with (Rlist.of_list [ ""; "a"; "" ]) "," = ",a,");
   check "Str.join_with, one part" (Rstr.join_with (Rlist.of_list [ "a" ]) "," = "a");
