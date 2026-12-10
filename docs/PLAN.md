@@ -89,8 +89,10 @@ any language can read, and it is the repository's first real OCaml work.
   or by a fragment (`port/fragments.txt`).
 - **It leaves suspicion markers** where a translation is correct by its
   rules but worth a reader's eye:
-  `(* port-suspect <score> <kind>: <why> *)`. A script lists them, highest
-  score first, or strips them.
+  `(* port-suspect <score> <kind>: <why> *)`. `scripts/suspects.shale`
+  lists them, highest score first. (`scripts/strip_markers.shale`, which
+  copied generated/'s files without them for reading, was retired once
+  no marker was left; git history keeps it for the next transpile.)
 
 Most of the code maps directly:
 
