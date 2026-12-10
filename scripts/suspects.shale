@@ -1,0 +1,33 @@
+-- scripts/suspects.shale: the suspicion markers in generated/, highest score
+-- first, then by file and line. From the repository's root:
+--
+--   shale scripts/suspects.shale          every marker
+--   shale scripts/suspects.shale top=10   the first ten
+--
+-- A marker is `(* port-suspect <score> <kind>: <why> *)` on the line above
+-- what it marks (docs/PLAN.md); port/suspicion.txt gives each kind's score.
+
+const TOP = arg("top", 0)
+const MARKER = "\\(\\* port-suspect (\\d+) ([a-z0-9-]+): (.*) \\*\\)"
+
+function main()
+  local found = {}
+  for p in sort(glob("generated/*.ml")) do
+    for h in re_lines(read(p), MARKER) do
+      local m = re_find(h.text, MARKER)
+      push(found, {score = parse_int(m.groups[1]), place = p .. ":" .. (h.line + 1), kind = m.groups[2], why = m.groups[3]})
+    end
+  end
+  -- Highest score first; equal scores keep file and line order.
+  local ranked = {}
+  for score = 100, 0, -1 do
+    for f in found do if f.score == score then push(ranked, f) end end
+  end
+  local shown = ranked
+  if TOP > 0 then shown = take(ranked, TOP) end
+  for f in shown do print(f.score .. "\t" .. f.kind .. "\t" .. f.place .. "\t" .. f.why) end
+  print("suspects: " .. #found .. " markers in generated/")
+  return nil
+end
+
+main()

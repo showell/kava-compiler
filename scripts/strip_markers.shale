@@ -1,0 +1,25 @@
+-- scripts/strip_markers.shale: generated/'s files without their suspicion
+-- markers, for reading, written to another folder (generated/ itself is
+-- never edited by hand: gate 4). From the repository's root:
+--
+--   shale scripts/strip_markers.shale                     to _transpile/stripped
+--   shale scripts/strip_markers.shale to=_transpile/x     elsewhere
+
+const TO = arg("to", "_transpile/stripped")
+const MARKER = "^\\(\\* port-suspect \\d+ [a-z0-9-]+: .* \\*\\)$"
+
+function main()
+  mkdir(TO)
+  local removed = 0
+  for p in sort(glob("generated/*.ml")) do
+    local kept = {}
+    for l in lines(read(p)) do
+      if re_find(l, MARKER) then removed = removed + 1 else push(kept, l) end
+    end
+    replace(TO .. "/" .. basename(p), join(kept, "\n") .. "\n")
+  end
+  print("strip_markers: " .. removed .. " markers left out, files in " .. TO)
+  return nil
+end
+
+main()
