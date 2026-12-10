@@ -3,3 +3,7 @@
 # (`List.find_first.NotFound`), since Roc gives two builtins the one tag.
 List.find_first.NotFound No_match
 Str.split_first.NotFound No_delimiter
+Ast.Expression.is_eq expression_is_eq
+Ast.Pattern.is_eq pattern_is_eq
+Ast.Target.is_eq target_is_eq
+Ast.Statement.is_eq statement_is_eq

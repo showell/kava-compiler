@@ -22,7 +22,7 @@ let rec names_read (e : expression) =
   | Lambda { body; _ } -> names_read body
   | Block statements -> List.concat_map statement_names_read statements
   | Record { base; fields } -> all (Option.to_list base @ List.map (fun f -> f.value) fields)
-  | List_literal items -> all items
+  | List_literal items | Tuple items -> all items
 
 and statement_names_read (s : statement) =
   match s.shape with
@@ -32,12 +32,23 @@ and statement_names_read (s : statement) =
   | For { items; body; _ } -> names_read items @ names_read body
   | Annotation _ | Unread_statement _ -> []
 
+(* The definition a name reads, when it is the module's own: `M.f` is `f`,
+   and `M.Expression.is_eq` is the nominal type's `Expression.is_eq`. *)
+let own_name module_name (n : name) =
+  let prefix = module_name ^ "." in
+  let k = String.length prefix in
+  match n.qualifier with
+  | Some q when q = module_name -> Some n.base
+  | Some q when String.length q > k && String.sub q 0 k = prefix -> Some (String.sub q k (String.length q - k) ^ "." ^ n.base)
+  | _ -> None
+
 (* The module's own definitions each definition calls. *)
 let call_graph (m : roc_module) =
   let own = List.map (fun d -> d.definition_name) m.definitions in
   let calls d =
     names_read d.definition_value
-    |> List.filter_map (fun n -> if n.qualifier = Some m.module_name && List.mem n.base own then Some n.base else None)
+    |> List.filter_map (fun n ->
+           match own_name m.module_name n with Some d when List.mem d own -> Some d | _ -> None)
     |> List.sort_uniq compare
   in
   List.map (fun d -> (d.definition_name, calls d)) m.definitions

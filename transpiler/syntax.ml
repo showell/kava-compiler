@@ -41,6 +41,7 @@ and pattern_shape =
   | Wildcard  (** `_` *)
   | Tag_pattern of { tag : string; payloads : pattern list }  (** `Ok(x)` *)
   | Character_pattern of string  (** `'n'`, its source text, quotes and all *)
+  | Tuple_pattern of pattern list  (** `(a, b)` *)
   | Record_pattern of (string * pattern) list
       (** `{ kind, place: p }`: each field and the pattern it binds (`kind` binds `kind`) *)
   | Unread_pattern of string
@@ -74,6 +75,7 @@ and expression_shape =
   | Binary of { operator : binary_operator; left : expression; right : expression }
   | Not of expression
   | Negate of expression  (** unary `-` *)
+  | Tuple of expression list  (** `(a, b)` *)
   | Parenthesized of expression
   | If of { condition : expression; then_branch : expression; else_branch : expression option }
   | Match of { scrutinee : expression; branches : branch list }

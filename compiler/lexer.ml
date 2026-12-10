@@ -177,8 +177,8 @@ end
 (* port-suspect 4 long-function: 67 lines (Roc line 449) *)
 let scan_template (src : int Rlist.t) (scanner : scan) (start : scan) (piece : piece) : (scan, fault) result =
 
-(* port-suspect 1 return-exception: early returns raise the function's Return (Roc line 449) *)
-let exception Return of (scan, fault) result in
+(* port-suspect 1 return-exception: early returns raise the function's Early_return (Roc line 449) *)
+let exception Early_return of (scan, fault) result in
 try
 begin
 let i = ref ((scanner).at) in
@@ -189,10 +189,10 @@ while ((not (U8.is_eq ((byte_at (src) (!i))) (96 (* '`' *)))) && ((not ((((U8.is
 begin
 let byte = (byte_at (src) (!i)) in
 (if (U8.is_eq (byte) (0)) then (begin
-raise (Return (Error ((fault_at (start) ("a template literal that never ends")))))
+raise (Early_return (Error ((fault_at (start) ("a template literal that never ends")))))
 end)
 else ((if (U8.is_eq (byte) (92 (* '\\' *))) then (begin
-let escaped = (match (escape_at (src) (scanner) (!i)) with Ok value -> value | Error error -> raise (Return (Error error))) in
+let escaped = (match (escape_at (src) (scanner) (!i)) with Ok value -> value | Error error -> raise (Early_return (Error error))) in
 out := 
 (* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 465) *)
 (Rlist.concat (!out) ((escaped).bytes));
@@ -249,7 +249,7 @@ else (begin
 end)) in
 Ok (({ (made) with at = after; line = !line; line_start = !line_start; open_templates = opened } : scan))
 end
-with Return value -> value
+with Early_return value -> value
 
 let with_token (scanner : scan) (kind : token_kind) (from : int) : scan =
 begin
@@ -321,8 +321,8 @@ end
 (* port-suspect 4 long-function: 58 lines (Roc line 254) *)
 let scan_number (src : int Rlist.t) (scanner : scan) : (scan, fault) result =
 
-(* port-suspect 1 return-exception: early returns raise the function's Return (Roc line 254) *)
-let exception Return of (scan, fault) result in
+(* port-suspect 1 return-exception: early returns raise the function's Early_return (Roc line 254) *)
+let exception Early_return of (scan, fault) result in
 try
 begin
 let byte = (byte_at (src) ((scanner).at)) in
@@ -363,7 +363,7 @@ i := (U64.plus (!i) (1));
 ()
 end));
 (if (not ((is_digit ((byte_at (src) (!i)))))) then (begin
-raise (Return (Error ((fault_at (scanner) ("a number whose exponent has no digits")))))
+raise (Early_return (Error ((fault_at (scanner) ("a number whose exponent has no digits")))))
 end));
 while (is_digit ((byte_at (src) (!i)))) do
 begin
@@ -394,7 +394,7 @@ end)) in
 end))))
 end))))
 end
-with Return value -> value
+with Early_return value -> value
 
 let punctuators : Rstr.t Rlist.t = (Rlist.of_list [ ">>>="; "==="; "!=="; "**="; "..."; "<<="; ">>="; ">>>"; "&&="; "||="; "??="; "=>"; "=="; "!="; "<="; ">="; "&&"; "||"; "??"; "?."; "++"; "--"; "+="; "-="; "*="; "/="; "%="; "**"; "<<"; ">>"; "&="; "|="; "^="; "{"; "("; ")"; "["; "]"; ";"; ","; "<"; ">"; "+"; "-"; "*"; "/"; "%"; "!"; "="; "."; ":"; "?"; "&"; "|"; "^"; "~"; "@"; "#" ])
 
@@ -419,8 +419,8 @@ end
 
 let scan_string (src : int Rlist.t) (scanner : scan) (quote : int) : (scan, fault) result =
 
-(* port-suspect 1 return-exception: early returns raise the function's Return (Roc line 422) *)
-let exception Return of (scan, fault) result in
+(* port-suspect 1 return-exception: early returns raise the function's Early_return (Roc line 422) *)
+let exception Early_return of (scan, fault) result in
 try
 begin
 let i = ref ((U64.plus ((scanner).at) (1))) in
@@ -429,10 +429,10 @@ while not (U8.is_eq ((byte_at (src) (!i))) (quote)) do
 begin
 let byte = (byte_at (src) (!i)) in
 (if (((U8.is_eq (byte) (0))) || ((U8.is_eq (byte) (10 (* '\n' *))))) then (begin
-raise (Return (Error ((fault_at (scanner) ("a string that never ends")))))
+raise (Early_return (Error ((fault_at (scanner) ("a string that never ends")))))
 end)
 else ((if (U8.is_eq (byte) (92 (* '\\' *))) then (begin
-let escaped = (match (escape_at (src) (scanner) (!i)) with Ok value -> value | Error error -> raise (Return (Error error))) in
+let escaped = (match (escape_at (src) (scanner) (!i)) with Ok value -> value | Error error -> raise (Early_return (Error error))) in
 out := 
 (* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 431) *)
 (Rlist.concat (!out) ((escaped).bytes));
@@ -453,7 +453,7 @@ let text =
 (match (Rstr.from_utf8 (!out)) with Ok value -> value | Error _ -> (Crash.crash "Lexer.scan_string: escapes write whole characters")) in
 Ok (({ ((with_token (scanner) (Text (text)) ((scanner).at))) with at = (U64.plus (!i) (1)) } : scan))
 end
-with Return value -> value
+with Early_return value -> value
 
 let scan_one (src : int Rlist.t) (scanner : scan) : (scan, fault) result =
 begin
@@ -496,18 +496,18 @@ end
 
 let tokens_of (text : Rstr.t) : (token Rlist.t, fault) result =
 
-(* port-suspect 1 return-exception: early returns raise the function's Return (Roc line 78) *)
-let exception Return of (token Rlist.t, fault) result in
+(* port-suspect 1 return-exception: early returns raise the function's Early_return (Roc line 78) *)
+let exception Early_return of (token Rlist.t, fault) result in
 try
 begin
 let src = (Rstr.to_utf8 (text)) in
 (if (Rlist.contains ~eq:U8.is_eq (src) (0)) then (begin
-raise (Return (Error (({ why = "a NUL byte in the source"; line = 1; column = 1 } : fault))))
+raise (Early_return (Error (({ why = "a NUL byte in the source"; line = 1; column = 1 } : fault))))
 end));
 let s = ref (({ at = 0; line = 1; line_start = 0; depth = 0; open_templates = Rlist.empty; tokens = Rlist.empty; before = New_line } : scan)) in
 while (U64.is_lt ((!s).at) ((Rlist.len (src)))) do
 begin
-s := (match (scan_one (src) (!s)) with Ok value -> value | Error error -> raise (Return (Error error)));
+s := (match (scan_one (src) (!s)) with Ok value -> value | Error error -> raise (Early_return (Error error)));
 ()
 end
 done;
@@ -519,4 +519,4 @@ let end_place = ({ line = (!s : scan).line; column = (U64.plus (
 let end_ = ({ kind = End; line = (end_place : token_place).line; column = (end_place : token_place).column; before = New_line; opens = end_place } : token) in
 Ok ((Rlist.append ((!s).tokens) (end_)))
 end
-with Return value -> value
+with Early_return value -> value

@@ -26,7 +26,7 @@ let node ?(line = 0) shape =
 
 let weights =
   [ ("keyword-rename", 1); ("long-function", 4); ("deep-nesting", 3); ("return-exception", 1);
-    ("default-on-missing", 3); ("checked-u64-sub", 2); ("append-in-loop", 2); ("fragment", 8) ]
+    ("default-on-missing", 3); ("checked-u64-sub", 2); ("append-in-loop", 2); ("fragment", 8); ("unit-as-data", 2) ]
 
 (* An environment for module M; [types] are `(line, checked type)` pairs. *)
 let environment ?(types = []) ?(groups = []) () =
@@ -98,9 +98,9 @@ let () =
   in
   check "`not` is refused" (refused_by (binding "not") = [ Refusal.Reserved_name "not" ]);
   check "`note` is accepted" (refused_by (binding "note") = []);
-  (* A tag spelled as the Return exception, beside Returned. *)
-  check "the tag Return is refused" (refused_by (node (Tag "Return")) = [ Refusal.Reserved_name "Return" ]);
-  check "the tag Returned is accepted" (refused_by (node (Tag "Returned")) = []);
+  (* A tag spelled as the Early_return exception, beside Ast's Return. *)
+  check "the tag Early_return is refused" (refused_by (node (Tag "Early_return")) = [ Refusal.Reserved_name "Early_return" ]);
+  check "the tag Return is accepted" (refused_by (node (Tag "Return")) = []);
   (* `var $x` beside a parameter `x`, then beside `var $y`. *)
   let with_var var =
     function_definition "f" "x"
@@ -155,7 +155,7 @@ let () =
   in
   List.iter
     (fun tag -> check ("a declared tag " ^ tag ^ " is refused") (union_refusals tag = [ Refusal.Reserved_name tag ]))
-    [ "Ok"; "Err"; "Error"; "Return" ];
+    [ "Ok"; "Err"; "Error"; "Early_return" ];
   check "a declared tag Okay is accepted" (union_refusals "Okay" = []);
   check "Try's Ok and Err still translate"
     (refused_by (node (Call { callee = node (Tag "Ok"); arguments = [ variable "x" ] })) = []
@@ -251,5 +251,22 @@ let () =
   check "Local({ hops: h }) builds an inline record"
     (text_of (node (Call { callee = node (Tag "Local"); arguments = [ node (Record { base = None; fields = [ { label = "hops"; value = variable "h" } ] }) ] }))
     = "(Local { hops = h })");
+  (* The second checkpoint's rules. *)
+  let empty_record = node (Record { base = None; fields = [] }) in
+  check "{} is ()" (text_of empty_record = "()");
+  check "{} as List.repeat's argument is marked unit-as-data"
+    (contains_text (text_of (node (Call { callee = node (Variable { qualifier = Some "List"; base = "repeat" }); arguments = [ empty_record; variable "n" ] }))) "unit-as-data");
+  check "a plain argument is not marked"
+    (not (contains_text (text_of (node (Call { callee = node (Variable { qualifier = Some "List"; base = "repeat" }); arguments = [ variable "x"; variable "n" ] }))) "unit-as-data"));
+  check "a tuple is an OCaml tuple" (text_of (node (Tuple [ variable "a"; variable "b" ])) = "(a, b)");
+  check "a tuple pattern is an OCaml tuple pattern"
+    (Translate.pattern (environment ()) (node (Tuple_pattern [ node (Binding "a"); node Wildcard ])) = Some "(a, _)");
+  let tuple_equal =
+    node (Binary { operator = Equal; left = node (Tuple [ node ~line:3 (Variable { qualifier = None; base = "a" }) ]);
+                   right = node (Tuple [ variable "b" ]) })
+  in
+  check "tuples are equal item by item, by type"
+    (text_of ~types:[ (3, "U8") ] tuple_equal = "((U8.is_eq (a) (b)))");
+  check "a tuple of untyped items is refused" (refused_by tuple_equal = [ Refusal.Operator_on_type None ]);
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

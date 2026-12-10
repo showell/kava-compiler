@@ -137,7 +137,7 @@ let needed = function
   | Var_shadows_name _ -> "a rename in port/names.txt, or one name changed in the Roc"
   | Empty_block -> "a block with a value"
   | No_item_equality _ -> "the item type's equality in the support library"
-  | Nominal_function -> "a home and a name for a nominal type's functions (a design call)"
+  | Nominal_function -> "a line in port/names.txt naming it (`Ast.Expression.is_eq expression_is_eq`)"
   | Self_call_with_return -> "none by design: the Return handler would cost Roc's tail call and can overflow the stack; a loop in the Roc"
   | Unannotated_function -> "an annotation in the Roc, which gives the OCaml its types"
 

@@ -75,6 +75,7 @@ let rec pattern context (node : Flat_tree.node) : pattern =
   | "p-underscore", [], None -> located node Wildcard
   | "p-tag", payloads, Some tag -> located node (Tag_pattern { tag; payloads = List.map (pattern context) payloads })
   | "p-single-quote", [], Some raw -> located node (Character_pattern raw)
+  | "p-tuple", (_ :: _ :: _ as items), None -> located node (Tuple_pattern (List.map (pattern context) items))
   | "p-record", fields, None ->
     let field (f : Flat_tree.node) =
       match (f.kind, f.children, attribute f "name", attribute f "rest") with
@@ -143,6 +144,7 @@ let rec expression context (node : Flat_tree.node) : expression =
   | "unary", [ operand ] when attribute node "value" = Some "!" -> located node (Not (read operand))
   | "unary", [ operand ] when attribute node "value" = Some "-" -> located node (Negate (read operand))
   | "e-tuple", [ inner ] -> located node (Parenthesized (read inner))
+  | "e-tuple", (_ :: _ :: _ as items) -> located node (Tuple (List.map read items))
   | "e-if-then-else", [ condition; then_branch; else_branch ] ->
     located node
       (If { condition = read condition; then_branch = read then_branch; else_branch = Some (read else_branch) })
@@ -228,22 +230,18 @@ let roc_module refusals (file : Flat_tree.file) =
       let module_name = Option.get (attribute header "name") in
       let annotations = Hashtbl.create 64 in
       let type_declarations = ref [] and definitions = ref [] and inner_expects = ref 0 in
-      List.iter
-        (fun (item : Flat_tree.node) ->
+      (* [prefix] is `Expression.` inside a nominal type's braces: its
+         functions join the module's, named `Expression.is_eq`. *)
+      let rec read_item prefix (item : Flat_tree.node) =
           match (item.kind, item.children) with
           | "s-expect", _ -> incr inner_expects
           | "s-type-decl", ({ kind = "header"; _ } as header) :: body :: associated
             when attribute header "name" <> None
                  && (match associated with [] | [ { kind = "associated"; _ } ] -> true | _ -> false) ->
             (* A nominal type's own functions (`Expression := [...].{ is_eq = ... }`)
-               have no home in the OCaml yet: each is refused. *)
-            List.iter
-              (fun (a : Flat_tree.node) ->
-                List.iter
-                  (fun (f : Flat_tree.node) ->
-                    Refusal.refuse context.refusals Refusal.Nominal_function (located f ()))
-                  a.children)
-              associated;
+               become the module's, named for the type (`Expression.is_eq`). *)
+            let inner = prefix ^ Option.get (attribute header "name") ^ "." in
+            List.iter (fun (a : Flat_tree.node) -> List.iter (read_item inner) a.children) associated;
             let parameters = Option.value (wrapped header "args") ~default:[] in
             type_declarations :=
               {
@@ -260,18 +258,19 @@ let roc_module refusals (file : Flat_tree.file) =
               }
               :: !type_declarations
           | "s-type-anno", [ annotation ] when attribute item "name" <> None ->
-            Hashtbl.replace annotations (Option.get (attribute item "name")) (type_expression context annotation)
+            Hashtbl.replace annotations (prefix ^ Option.get (attribute item "name")) (type_expression context annotation)
           | "s-decl", [ { kind = "p-ident"; attributes = [ ("raw", name) ]; _ }; value ] ->
             definitions :=
               {
                 definition_span = item.span;
-                definition_name = name;
-                annotation = Hashtbl.find_opt annotations name;
+                definition_name = prefix ^ name;
+                annotation = Hashtbl.find_opt annotations (prefix ^ name);
                 definition_value = expression context value;
               }
               :: !definitions
-          | _ -> refuse_module item)
-        items;
+          | _ -> refuse_module item
+      in
+      List.iter (read_item "") items;
       Some
         {
           module_name;
