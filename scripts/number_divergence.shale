@@ -1,4 +1,4 @@
--- budget: steps=50000000
+-- budget: steps=50000000 arena_bytes=268435456
 -- scripts/number_divergence.shale: every place the port's numbers can
 -- diverge from Roc's, found in the code as it is now (docs/GATES.md, "The
 -- number divergence report"). It never fails. From the repository's root:
@@ -8,11 +8,15 @@
 --
 -- The kinds, and where each is found:
 --   past 63 bits     a call, in generated/ or compiler/, of a support library
---                    function that raises Crash.past_63_bits (read from lib/:
---                    each top-level `let` whose body names it), where Roc goes
---                    on with a 64-bit value
+--                    function that raises Crash.past_63_bits, directly or
+--                    through another (read from lib/, comments left out: each
+--                    top-level `let`, `let rec` or `and`, to a fixed point),
+--                    where Roc goes on with a 64-bit value
 --   unsupported      the same for Crash.unsupported (I64.from_str's exponent
 --                    and radix forms), where Roc reads the text
+--   silent wrap      a call of a library `*_wrap` function that does not raise
+--                    (Roc reinterprets the bits; the port's values agree
+--                    below 2^62)
 --   dec-as-int       the transpiler's marker: a number Roc defaults to Dec,
 --                    held as an int (whole numbers only)
 --   checked-u64-sub  the transpiler's marker: a U64 `-` that crashes below 0,
@@ -23,12 +27,14 @@
 const WHO = "scripts/number_divergence.shale"
 const SUMMARY = arg("summary", false)
 const FOLDERS = {"generated", "compiler"}
-const KINDS = {"past 63 bits", "unsupported", "dec-as-int", "checked-u64-sub", "F64 text"}
+const KINDS = {"past 63 bits", "unsupported", "silent wrap", "dec-as-int", "checked-u64-sub", "F64 text"}
 
 -- Whether an oracle input can reach each kind's divergence.
 function reach(kind)
   if kind == "past 63 bits" or kind == "unsupported" then
-    return "no oracle input reaches it: there the port raises Crash where Roc goes on, so gate 3, which matches every oracle, would fail"
+    return "where one raises, the port stops and Roc goes on; gate 3 matches every oracle, so no oracle input makes one raise (whether an input reaches the site is not measured)"
+  elseif kind == "silent wrap" then
+    return "Roc reinterprets the bits; the port's values stay below 2^62 (past it they raise), so the two agree on every value the port holds"
   elseif kind == "dec-as-int" then
     return "a whole number in both; it diverges only past 63 bits, where its I64 operator crashes (past 63 bits)"
   elseif kind == "checked-u64-sub" then
@@ -37,34 +43,108 @@ function reach(kind)
   return "the library's own rules, held to Roc's repl outputs by test/test_roc.ml; F64.from_str reads every number token, so the token oracles exercise it; trees print numbers as bits, so F64.to_str is taken only for NumberText's texts, and whether an oracle does is not measured"
 end
 
--- Each support library function that raises [crash], as `U64.plus`.
-function raising(crash)
+-- [text] with its OCaml comments taken out (nested ones too).
+function without_comments(text)
+  local kept = {}
+  local depth = 0
+  local at = 1
+  while true do
+    local open = find(text, "(*", at)
+    local close = find(text, "*)", at)
+    if open == nil and close == nil then break end
+    if close == nil or (open ~= nil and open < close) then
+      if depth == 0 then push(kept, sub(text, at, open - 1)) end
+      depth = depth + 1
+      at = open + 2
+    else
+      if depth > 0 then depth = depth - 1 end
+      at = close + 2
+    end
+  end
+  if depth == 0 then push(kept, sub(text, at)) end
+  return join(kept, "")
+end
+
+-- The support library's top-level definitions, as {name = "U64.plus",
+-- module = "U64", base = "plus", body = text}: each `let`, `let rec` or
+-- `and` at the start of a line, to the next.
+function definitions()
   local found = {}
   for p in sort(glob("lib/*.ml")) do
     local module_name = upper(sub(basename(p), 1, 1)) .. sub(basename(p), 2, -4)
-    if module_name ~= "Crash" then
-      local current = nil
-      for l in lines(read(p)) do
-        local m = re_find(l, "^let (?:rec )?([a-z_0-9]+)")
-        if m ~= nil then
-          current = m.groups[1]
-        elseif re_find(l, "^(type|exception|\\(\\*)") ~= nil then
-          current = nil
-        end
-        if current ~= nil and contains(l, crash) then
-          local name = module_name .. "." .. current
-          if #found == 0 or found[#found] ~= name then push(found, name) end
+    local current = nil
+    -- Comments name functions they don't call; they go first.
+    for l in lines(without_comments(read(p))) do
+      local m = re_find(l, "^(?:let|and)(?: rec)? ([a-z_][a-zA-Z_0-9']*)")
+      if m ~= nil then
+        current = {name = module_name .. "." .. m.groups[1], module = module_name, base = m.groups[1], body = sub(l, #m.text + 1)}
+        push(found, current)
+      elseif re_find(l, "^(type|exception|module|open)\\b") ~= nil then
+        current = nil
+      elseif current ~= nil then
+        current.body = current.body .. "\n" .. l
+      end
+    end
+  end
+  return found
+end
+
+function contains_item(list, x)
+  for y in list do if y == x then return true end end
+  return false
+end
+
+-- The pattern for a call of [d] from [module_name]'s code.
+function call_pattern(d, from_module)
+  local qualified = "\\b" .. d.module .. "\\." .. d.base .. "\\b"
+  if from_module == d.module then return "(?:" .. qualified .. "|(?:^|[^.A-Za-z0-9_'])" .. d.base .. "\\b)" end
+  return qualified
+end
+
+-- Each library function that raises [crash], directly or through another
+-- library function that does (to a fixed point). Crash itself is the source.
+function raising(defs, crash)
+  local raisers = {}
+  for d in defs do
+    if d.module ~= "Crash" and contains(d.body, crash) then push(raisers, d.name) end
+  end
+  local changed = true
+  while changed do
+    changed = false
+    for d in defs do
+      if d.module ~= "Crash" and not contains_item(raisers, d.name) then
+        for r in raisers do
+          local target = nil
+          for x in defs do if x.name == r then target = x end end
+          if target.name ~= d.name and re_find(d.body, call_pattern(target, d.module)) ~= nil then
+            push(raisers, d.name)
+            changed = true
+            break
+          end
         end
       end
     end
   end
-  return unique(found)
+  return sort(raisers)
 end
 
--- Every site, as {kind, module, line, text}.
+-- How many times [pattern] matches in [l].
+function count_matches(l, pattern)
+  return #split(re_replace(l, pattern, "@@CALL@@"), "@@CALL@@") - 1
+end
+
+-- Every site, as {kind, place, line, what}: each call counts.
 function sites()
-  local past = raising("past_63_bits")
-  local unsupported = raising("Crash.unsupported")
+  local defs = definitions()
+  local by_kind = {}
+  by_kind["past 63 bits"] = raising(defs, "past_63_bits")
+  by_kind["unsupported"] = raising(defs, "Crash.unsupported")
+  local wraps = {}
+  for d in defs do
+    if ends_with(d.base, "_wrap") and not contains_item(by_kind["past 63 bits"], d.name) then push(wraps, d.name) end
+  end
+  by_kind["silent wrap"] = wraps
+  by_kind["F64 text"] = {"F64.to_str", "F64.from_str"}
   local found = {}
   for folder in FOLDERS do
     for p in sort(glob(folder .. "/*.ml")) do
@@ -74,15 +154,13 @@ function sites()
         -- A string's text (a crash's message) names no call.
         local l = re_replace(whole, "\"([^\"\\\\]|\\\\.)*\"", "\"\"")
         local place = folder .. "/" .. basename(p)
-        if contains(l, "64.") then
-          for name in past do
-            if re_find(l, "\\b" .. re_replace(name, "\\.", "\\.") .. "\\b") ~= nil then push(found, {kind = "past 63 bits", place = place, line = n, what = name}) end
+        for kind in {"past 63 bits", "unsupported", "silent wrap", "F64 text"} do
+          for name in by_kind[kind] do
+            -- A call holds the name's literal text, so a line without it holds none.
+            local times = 0
+            if contains(l, name) then times = count_matches(l, "\\b" .. re_replace(name, "\\.", "\\.") .. "\\b") end
+            for k = 1, times do push(found, {kind = kind, place = place, line = n, what = name}) end
           end
-          for name in unsupported do
-            if re_find(l, "\\b" .. re_replace(name, "\\.", "\\.") .. "\\b") ~= nil then push(found, {kind = "unsupported", place = place, line = n, what = name}) end
-          end
-          if contains(l, "F64.to_str") then push(found, {kind = "F64 text", place = place, line = n, what = "F64.to_str"}) end
-          if contains(l, "F64.from_str") then push(found, {kind = "F64 text", place = place, line = n, what = "F64.from_str"}) end
         end
         if contains(whole, "port-suspect") then
           if contains(whole, " dec-as-int:") then push(found, {kind = "dec-as-int", place = place, line = n, what = "marker"}) end
@@ -91,11 +169,12 @@ function sites()
       end
     end
   end
-  return found
+  return {found = found, by_kind = by_kind}
 end
 
 function main()
-  local found = sites()
+  local all = sites()
+  local found = all.found
   local by_kind = {}
   local modules = {}
   for k in KINDS do by_kind[k] = 0 end
@@ -106,12 +185,11 @@ function main()
   local counts = {}
   for k in KINDS do push(counts, k .. " " .. by_kind[k]) end
   if SUMMARY then
-    print("--   numbers: " .. #found .. " sites where the port's numbers can diverge from Roc's (" .. join(counts, ", ") .. ") in " .. #unique(modules) .. " modules; none reached by an oracle past 63 bits (gate 3 matches all); the list: shale scripts/number_divergence.shale")
+    print("--   numbers: " .. #found .. " call sites where the port's numbers can diverge from Roc's (" .. join(counts, ", ") .. ") in " .. #unique(modules) .. " modules; gate 3 matching every oracle means no oracle input makes one raise; the list: shale scripts/number_divergence.shale")
     return nil
   end
-  print(WHO .. ": " .. #found .. " sites where the port's numbers can diverge from Roc's (" .. join(counts, ", ") .. ")")
-  print("past 63 bits: " .. join(raising("past_63_bits"), ", "))
-  print("unsupported: " .. join(raising("Crash.unsupported"), ", "))
+  print(WHO .. ": " .. #found .. " call sites where the port's numbers can diverge from Roc's (" .. join(counts, ", ") .. ")")
+  for k in {"past 63 bits", "unsupported", "silent wrap", "F64 text"} do print(k .. ": " .. join(all.by_kind[k], ", ")) end
   for k in KINDS do
     print("")
     print("== " .. k .. ": " .. by_kind[k] .. " sites")

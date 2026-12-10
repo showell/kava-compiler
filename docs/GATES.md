@@ -90,28 +90,37 @@ whole number, and F64's texts by the library's own rules. Those are the
 places its numbers can differ from Roc's, and `gates.shale` names them on
 every run in one line, which never fails:
 
-    --   numbers: 73 sites where the port's numbers can diverge from Roc's (past 63 bits 57, unsupported 2, dec-as-int 7, checked-u64-sub 5, F64 text 2) in 7 modules; none reached by an oracle past 63 bits (gate 3 matches all); the list: shale scripts/number_divergence.shale
+    --   numbers: <N> call sites where the port's numbers can diverge from Roc's (past 63 bits <n>, unsupported <n>, silent wrap <n>, dec-as-int <n>, checked-u64-sub <n>, F64 text <n>) in <m> modules; gate 3 matching every oracle means no oracle input makes one raise; the list: shale scripts/number_divergence.shale
 
-`scripts/number_divergence.shale` (no arguments) prints the full list: for
-each kind, what an oracle can say about it, then each module's count and
-its sites by line. It reads the code as it is, so nothing in it is held:
+`scripts/number_divergence.shale` (no arguments) prints the full list: the
+library functions of each kind, then for each kind what the oracles can
+say about it, each module's count and its sites by line. It reads the code
+as it is, so nothing in it is held. Every call counts, several on a line
+included; a crash message's text names no call.
 
 - **past 63 bits**: a call, in `generated/` or `compiler/`, of a library
-  function that raises `Crash.past_63_bits` (found by reading `lib/`, so a
-  new one is counted without editing the script). Roc goes on there; the
-  port stops.
-- **unsupported**: the same for `Crash.unsupported` (the exponent and radix
-  forms of `I64.from_str`, `F64.from_str`'s leftovers).
+  function that raises `Crash.past_63_bits`, directly or through another
+  library function that does (found by reading `lib/`, its comments left
+  out, every `let`, `let rec` and `and`, to a fixed point; so a new one is
+  counted without editing the script). Roc goes on there; the port stops.
+- **unsupported**: the same for `Crash.unsupported` (`I64.from_str`'s
+  exponent and radix forms, `F64.from_str`'s fallback).
+- **silent wrap**: a call of a library `*_wrap` function that does not
+  raise (`U64.to_i64_wrap`, `U32.to_u8_wrap`). Roc reinterprets the bits;
+  the port's values stay below 2^62, so the two agree on every value the
+  port can hold, and the line counts them so that stays visible.
 - **dec-as-int** and **checked-u64-sub**: the transpiler's markers.
 - **F64 text**: `F64.to_str` and `F64.from_str`, whose rules the library
   writes itself.
 
-What the oracles say: a site past 63 bits or unsupported that an input
-reached would raise Crash where Roc gives a value, and gate 3 would fail,
-so while gate 3 passes no oracle input reaches one. Whether an input
-reaches `F64.to_str` (only NumberText's texts; trees print numbers as
-bits) is not measured: the oracles carry no per-site coverage.
-Covering it would take a counting build of the library; ask before adding one.
+What the oracles show, and no more: a raising site that an input drove
+past the edge would stop the port where Roc gives a value, and gate 3
+would fail; so while gate 3 passes, no oracle input makes one raise.
+Whether an input reaches a site at all is not measured (the oracles carry
+no per-site coverage); covering it would take a counting build of the
+library, so ask before adding one. `F64.from_str` reads every number token,
+so the token oracles exercise it; `F64.to_str` is taken only for
+NumberText's texts (trees print numbers as bits).
 
 ## The coverage report, not a gate
 
