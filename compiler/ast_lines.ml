@@ -20,6 +20,36 @@ type printer = { out : Buffer.t; mutable last_node : int }
 
 let header = "kava-tree 1"
 
+(* The helpers below came from TokenLines (kava-tokens 1), the token
+   oracle's printer, which retired with its oracle (docs/GATES.md); the
+   tree's texts, numbers and fault line keep its format. *)
+
+(* A text as the oracle prints it: a tab, a newline and a backslash as
+   `\t`, `\n` and `\\`, any other control byte as `\xhh`, every other byte
+   as it is. *)
+let escaped_text (text : string) : string =
+  let out = Buffer.create (String.length text) in
+  String.iter
+    (fun c ->
+      match c with
+      | '\t' -> Buffer.add_string out "\\t"
+      | '\n' -> Buffer.add_string out "\\n"
+      | '\\' -> Buffer.add_string out "\\\\"
+      | c when Char.code c < 0x20 || Char.code c = 0x7F -> Buffer.add_string out (Printf.sprintf "\\x%02x" (Char.code c))
+      | c -> Buffer.add_char out c)
+    text;
+  Buffer.contents out
+
+let fault_line ({ why; position = { line; column } } : Lexer.fault) : string =
+  String.concat "\t" [ "fault"; string_of_int line; string_of_int column; escaped_text why ] ^ "\n"
+
+(* An F64's 64 bits as 16 lowercase hex digits, as Roc's F64.to_bits
+   prints them. *)
+let f64_bits (value : float) : string = Printf.sprintf "%016Lx" (Int64.bits_of_float value)
+
+let spelling_text (spelling : Lexer.spelling) : string = match spelling with Integer -> "Integer" | Decimal -> "Decimal"
+
+
 (* One line: its tag (`n` or `a`), its parent node, as which field, then
    its parts, tab-separated. *)
 let add_line printer tag ~parent ~field parts =
@@ -44,7 +74,7 @@ let print_node printer ~parent ~field kind =
 (* An attribute's line: of node [parent], its value's parts. *)
 let print_attribute printer ~parent ~field parts = add_line printer "a" ~parent ~field parts
 
-let print_text printer ~parent ~field text = print_attribute printer ~parent ~field [ Token_lines.escaped_text text ]
+let print_text printer ~parent ~field text = print_attribute printer ~parent ~field [ escaped_text text ]
 
 let print_texts printer ~parent ~field texts = Rlist.iter texts (fun text -> print_text printer ~parent ~field text)
 
@@ -65,7 +95,7 @@ let capture_text (capture : Ast.capture) = match capture with Captures -> "Captu
 
 let slot_parts (slot : Ast.slot) =
   match slot with
-  | Unresolved -> [ "Unresolved" ]
+  | Unresolved -> invalid_arg "Ast_lines.slot_parts: an unresolved slot, which Resolve never leaves"
   | Local { hops; index } -> [ "Local"; string_of_int hops; string_of_int index ]
   | Global index -> [ "Global"; string_of_int index ]
   | Undeclared -> [ "Undeclared" ]
@@ -296,8 +326,8 @@ and print_expression printer ~parent ~field (expression : Ast.expression) =
   | Number (number, spelling) ->
     print_node printer ~parent ~field "Number";
     let id = printer.last_node in
-    print_attribute printer ~parent:id ~field:"1" [ Token_lines.f64_bits number ];
-    print_attribute printer ~parent:id ~field:"2" [ Token_lines.spelling_text spelling ]
+    print_attribute printer ~parent:id ~field:"1" [ f64_bits number ];
+    print_attribute printer ~parent:id ~field:"2" [ spelling_text spelling ]
   | Text text ->
     print_node printer ~parent ~field "Text";
     print_text printer ~parent:printer.last_node ~field:"1" text
@@ -509,9 +539,8 @@ let lines_of (parsed : (Ast.program, Lexer.fault) result) =
     Buffer.add_string printer.out (header ^ "\n");
     print_block printer ~parent:0 ~field:"program" program;
     Buffer.contents printer.out
-  | Error fault -> header ^ "\n" ^ Token_lines.fault_line fault
+  | Error fault -> header ^ "\n" ^ fault_line fault
 
-let unresolved_lines_of text = lines_of (Parser.unresolved_program_of text)
 (* The resolved tree's text, as kava's `tree` mode prints it: the core
    library's globals only. *)
 let resolved_lines_of text = lines_of (Parser.program_of text Ast.Core)

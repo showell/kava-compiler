@@ -58,9 +58,13 @@ their own goldens by `js/port_oracles.shale`:
   `ExpectsAsCode` and `ExpectsCut` (format `kava-blanked 1`, in
   KavaPortOracles.roc's header).
 
-`oracles/` holds their output for the whole corpus, and
+`oracles/` holds the `tree` mode's output for the whole corpus, and
 `scripts/refresh_oracles.shale` writes it all again when the Roc parser
-moves. `oracles/README.md` says the layout; `oracles/MANIFEST` names the
+moves. The `tokens` and `tree-unresolved` oracles were held too until each
+layer above them matched its own; then they retired, by the policy "a
+layer's oracle retires once the next layer matches its own; the final
+layer's oracle stays as the end-to-end proof" (docs/GATES.md, gate 3).
+kava's modes for them stay in roc-js-interpreter. `oracles/README.md` says the layout; `oracles/MANIFEST` names the
 roc-js-interpreter commit and the kava build that wrote them.
 
 The inputs are every `.js` file in `js/tests` and `js/tests/refused`, and
@@ -174,7 +178,8 @@ its own (`test/`), one function for each builtin the parser calls.
 ### Oracles for later layers
 
 The four oracle modes in roc-js-interpreter's `kava` (tokens,
-tree-unresolved, tree, blanked) stay as they are; no new modes are added
+tree-unresolved, tree, blanked) stay as they are, whichever oracles this
+repository still holds; no new modes are added
 to the compiler. An oracle a later layer needs is a small Roc app in this
 repository (under `oracles/roc/`) that imports roc-js-interpreter's
 packages by path (`js/roc/main.roc`, `kava/roc/main.roc`) and prints.

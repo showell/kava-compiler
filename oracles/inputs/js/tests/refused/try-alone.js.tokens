@@ -1,5 +1,0 @@
-kava-tokens 1
-token	Name	try	2	1	NewLine	2	1
-token	Punct	{	2	5	SameLine	2	5
-token	Punct	}	3	1	NewLine	3	1
-token	End	4	1	NewLine	4	1

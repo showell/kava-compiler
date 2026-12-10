@@ -1,2 +1,0 @@
-kava-tree 1
-fault	2	11	SyntaxError: Lexical declaration cannot appear in a single-statement context

@@ -25,11 +25,13 @@
 --   and a program whose ExpectsCut text is its ExpectsAsCode text, byte for
 --   byte (one with no `expect`), has only the ExpectsAsCode input, and is
 --   listed in the manifest as `one-text`;
--- - beside each input, `<input>.tokens`, `<input>.tree-unresolved` and
---   `<input>.tree`: kava's mode of that name on the input's text;
+-- - beside each input, `<input>.tree`: kava's `tree` mode on the input's
+--   text. kava's `tokens` and `tree-unresolved` modes stay in
+--   roc-js-interpreter, but their oracles retired here (docs/GATES.md);
 -- - oracles/MANIFEST: the commit, the kava build's key, the watched files,
 --   the counts and the refusals;
--- - oracles/DECLARED: the kinds the printers can print (declared_lines),
+-- - oracles/DECLARED: the node kinds and tags the tree printer can print
+--   (declared_lines),
 --   which scripts/oracle_coverage.shale reads.
 
 const WHO = "scripts/refresh_oracles.shale"
@@ -62,7 +64,7 @@ const SOURCES = {
 -- This repository's own inputs, written by hand for paths the corpus never
 -- takes: one per lexer fault (oracles/README.md).
 const EXTRA = "oracles/extra"
-const MODES = {"tokens", "tree-unresolved", "tree"}
+const MODES = {"tree"}
 -- A piece of a program passed as one argument: under the 131,072 bytes
 -- Linux allows one (kava joins the pieces back).
 const PIECE = 120000
@@ -131,31 +133,29 @@ function literals(text, pattern, into)
   return into
 end
 
--- oracles/DECLARED's lines: the kinds the printers can print, read from
--- their source, so the coverage report can name the ones no oracle holds.
--- A token kind is a literal of TokenLines.kind_fields; a node kind is a
--- literal AstLines passes as a node's `printed` or `kind`; a tag is a
--- literal one of AstLines' or TokenLines' matches gives (`=> "Add"`,
--- `=> ["Local", ...]`) or a literal on a line of its own (`"True"`).
+-- oracles/DECLARED's lines: the kinds the tree printer can print, read
+-- from its source, so the coverage report can name the ones no oracle
+-- holds. A node kind is a literal AstLines passes as a node's `printed` or
+-- `kind`; a tag is a literal one of AstLines' matches gives (`=> "Add"`,
+-- `=> ["Local", ...]`) or a literal on a line of its own (`"True"`), or
+-- one of TokenLines' from its spelling_text on (a number's spelling, which
+-- the tree prints through it).
 function declared_lines()
   local tokens_roc = read(SOURCE .. "/js/roc/TokenLines.roc")
   local ast_roc = read(SOURCE .. "/js/roc/AstLines.roc")
-  local from = find(tokens_roc, "\tkind_fields = ")
   local to = find(tokens_roc, "\tspelling_text = ")
-  if from == nil or to == nil then fail(WHO .. ": TokenLines.roc has no kind_fields then spelling_text") end
-  local token_kinds = literals(sub(tokens_roc, from, to), "^\\s+(?:\\S.*=> \\[)?\"([A-Z][A-Za-z]*)\"", {})
+  if to == nil then fail(WHO .. ": TokenLines.roc has no spelling_text") end
   local nodes = literals(ast_roc, "(?:printed|kind): \"([A-Z][A-Za-z]*)\"", {})
   local tags = literals(ast_roc, "=> \\[?\"([A-Z][A-Za-z]*)\"", {})
   tags = literals(ast_roc, "^\\s+\"([A-Z][A-Za-z]*)\"$", tags)
   tags = literals(sub(tokens_roc, to), "=> \"([A-Z][A-Za-z]*)\"", tags)
   local out = {"kava-declared 1"}
-  for k in sort(keys(token_kinds)) do push(out, "token\t" .. k) end
   for k in sort(keys(nodes)) do push(out, "node\t" .. k) end
   for k in sort(keys(tags)) do push(out, "tag\t" .. k) end
   return out
 end
 
--- Writes an input and its three oracles; gives how many files it wrote.
+-- Writes an input and its oracle; gives how many files it wrote.
 function write_input(exe, path, text)
   mkdir(dirname(path))
   replace(path, text)

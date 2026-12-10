@@ -1,2 +1,0 @@
-kava-tree 1
-fault	3	6	unsupported: `for ... in` (use `for ... of` over Object.keys)

@@ -5,10 +5,8 @@
 --   shale scripts/oracle_coverage.shale
 --
 -- It reads the oracle files under oracles/inputs alone and prints each
--- token kind (from the `.tokens` files), each tree node kind and each tag
--- an attribute holds (operators, slots, spellings and the like; from the
--- resolved `.tree` files, since an unresolved tree holds the same nodes),
--- with its count, then the kinds oracles/DECLARED lists that no oracle holds.
+-- tree node kind and each tag an attribute holds (operators, slots,
+-- spellings and the like; from the resolved `.tree` files), with its count, then the kinds oracles/DECLARED lists that no oracle holds.
 -- A kind no oracle holds is a place the oracles are blind: the fix is an
 -- input that uses it. Nothing is held and nothing fails (docs/GATES.md).
 --
@@ -63,35 +61,26 @@ end
 
 function main()
   if not exists(DECLARED) then fail(WHO .. ": no " .. DECLARED .. ": run scripts/refresh_oracles.shale") end
-  local declared = {token = {}, node = {}, tag = {}}
+  local declared = {node = {}, tag = {}}
   for l in lines(trim(read(DECLARED))) do
     local parts = split(l, "\t")
     if #parts == 2 then declared[parts[1]][parts[2]] = true end
   end
-  local tokens = {}
   local nodes = {}
   local tag_counts = {}
   local tag_values = {}
   local not_tags = {}
   local files = 0
-  local faults = {tokens = 0, trees = 0}
+  local faults = 0
   for e in walk_all(INPUTS) do
     local p = e.path
-    local is_tokens = ends_with(p, ".tokens")
-    local is_tree = ends_with(p, ".tree")
-    if is_tokens or is_tree then
+    if ends_with(p, ".tree") then
       files = files + 1
       local kinds = {}
       for l in lines(read(p)) do
         local parts = split(l, "\t")
         local lead = parts[1]
-        if lead == "token" then
-          bump(tokens, parts[2])
-          if parts[2] == "Number" then
-            bump(tag_counts, "Number." .. parts[4])
-            tag_values[parts[4]] = true
-          end
-        elseif lead == "n" then
+        if lead == "n" then
           bump(nodes, parts[4])
           push(kinds, parts[4])
         elseif lead == "a" then
@@ -107,7 +96,7 @@ function main()
             not_tags[field] = true
           end
         elseif lead == "fault" then
-          if is_tokens then faults.tokens = faults.tokens + 1 else faults.trees = faults.trees + 1 end
+          faults = faults + 1
         end
       end
       yield()
@@ -120,12 +109,10 @@ function main()
   end
   local seen_tags = {}
   for k in keys(tags) do seen_tags[split(k, ".")[2]] = true end
-  print("coverage: " .. files .. " oracle files; faults: " .. faults.tokens .. " of the lexer's, " .. faults.trees .. " in trees")
-  print_counts("token kinds", tokens)
+  print("coverage: " .. files .. " oracle files; faults: " .. faults .. " (the lexer's and the parser's, in trees)")
   print_counts("node kinds", nodes)
   print_counts("tags (kind/field.tag)", tags)
   local never = {}
-  for k in sort(keys(declared.token)) do if not has_key(tokens, k) then push(never, "token " .. k) end end
   for k in sort(keys(declared.node)) do if not has_key(nodes, k) then push(never, "node " .. k) end end
   for k in sort(keys(declared.tag)) do if not has_key(seen_tags, k) then push(never, "tag " .. k) end end
   print_names("never seen", never)

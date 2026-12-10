@@ -1,13 +1,4 @@
 kava-declared 1
-token	End
-token	Name
-token	Number
-token	Punct
-token	TemplateHead
-token	TemplateMiddle
-token	TemplateTail
-token	TemplateWhole
-token	Text
 node	Always
 node	ArrayLit
 node	ArrayPattern

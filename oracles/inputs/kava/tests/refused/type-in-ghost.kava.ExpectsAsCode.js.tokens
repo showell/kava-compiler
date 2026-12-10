@@ -1,9 +1,0 @@
-kava-tokens 1
-token	Name	console	3	1	NewLine	3	1
-token	Punct	.	3	8	SameLine	3	8
-token	Name	log	3	9	SameLine	3	9
-token	Punct	(	3	12	SameLine	3	12
-token	Number	3ff0000000000000	Integer	3	13	SameLine	3	13
-token	Punct	)	3	14	SameLine	3	14
-token	Punct	;	3	15	SameLine	3	15
-token	End	4	1	NewLine	4	1

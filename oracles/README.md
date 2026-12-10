@@ -5,11 +5,12 @@ which the OCaml port is held to byte for byte. Written by
 `scripts/refresh_oracles.shale`; never edited by hand.
 
 - `inputs/` mirrors roc-js-interpreter's folders. Each input is a file
-  whose name ends in `.js`, and beside it are its three oracles,
-  `<input>.tokens`, `<input>.tree-unresolved` and `<input>.tree`: kava's
-  mode of that name on the input's text (formats `kava-tokens 1` and
-  `kava-tree 1`, in the headers of roc-js-interpreter's
-  `js/roc/TokenLines.roc` and `js/roc/AstLines.roc`).
+  whose name ends in `.js`, and beside it is its oracle, `<input>.tree`:
+  kava's `tree` mode on the input's text, the resolved tree or the first
+  fault (format `kava-tree 1`, in the header of roc-js-interpreter's
+  `js/roc/AstLines.roc`). The token (`.tokens`) and unresolved-tree
+  (`.tree-unresolved`) oracles retired once the layer after each matched
+  its own (docs/GATES.md); kava's modes for them stay.
 - A `.js` input is the test file itself, copied.
 - A `.kava` program gives the texts its parser reads (kava's `blanked`
   mode, format `kava-blanked 1`): `<program>.kava.ExpectsAsCode.js`, and
@@ -18,7 +19,8 @@ which the OCaml port is held to byte for byte. Written by
 - `extra/` holds this repository's own inputs, written by hand for paths
   the corpus never takes: one small `.js` per fault path of Lexer.roc (all
   the corpus's faults come from the parser). The refresh copies each to
-  `inputs/extra/` and writes its oracles beside it, as for any input. Two
+  `inputs/extra/` and writes its oracle beside it, as for any input; each
+  holds its lexer fault, with its position. Two
   paths share the why "a string that never ends" (a newline or the end in
   a string, and the end straight after a backslash), so both have an input.
   The NUL-byte fault has none: kava takes the text as arguments, which
@@ -28,8 +30,7 @@ which the OCaml port is held to byte for byte. Written by
   (`watched`, which gates.shale's freshness line reads), the source
   folders, the counts, and each `.kava` program the reader refuses with
   its refusal (not an input, since it never reaches the parser).
-- `DECLARED` lists the token kinds, node kinds and tags the printers can
-  print, read from their source, for `scripts/oracle_coverage.shale`.
+- `DECLARED` lists the node kinds and tags the tree printer can print, read from their source, for `scripts/oracle_coverage.shale`.
 
 Oracles for later layers come from small Roc apps in this repository
 (`oracles/roc/`) that import roc-js-interpreter's packages by path and

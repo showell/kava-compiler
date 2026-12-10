@@ -37,18 +37,33 @@ formatter gate: generated code gets its layout from the transpiler.
 **2. Support library tests.** `dune test`. Its expected values come from
 Roc's repl or Roc's source, never from the library's own output.
 
-**3. Oracle compare.** For each input under `oracles/`, the OCaml parser
-prints its tokens, its unresolved tree and its resolved tree, and each is
-compared byte for byte with the oracle beside the input. On a mismatch it
-names the file, the first differing line and, for a tree, the node's path
-from the root (`program > 3 > body > 1 > test`). It stops at the first file
-that fails and says how many passed before it. It compares the tokens so far:
-`driver/compare_tokens.exe` (hand-written) runs the lexer layer's OCaml in
-`compiler/` over every input under `oracles/inputs`, and the gate also
-fails unless the inputs compared are as many as `oracles/MANIFEST`'s
-`inputs` line says. The unresolved trees (`driver/compare_trees.exe`) and the resolved
-trees (`driver/compare_resolved_trees.exe`) are compared the same way
-(`driver/oracle_compare.ml`, which also names an input with no oracle).
+**3. Oracle compare.** For each input under `oracles/`, the OCaml port
+prints its resolved tree (or the first fault, the lexer's or the
+parser's, with its position), and it is compared byte for byte with the
+`.tree` oracle beside the input (`driver/compare_resolved_trees.exe`,
+through `driver/oracle_compare.ml`, which also names an input with no
+oracle). On a mismatch it names the file, the first differing line and the
+node's path from the root (`program > 3 > body > 1 > test`). It stops at
+the first file that fails and says how many passed before it, and the gate
+also fails unless the inputs compared are as many as `oracles/MANIFEST`'s
+`inputs` line says.
+
+**The policy: a layer's oracle retires once the next layer matches its
+own; the final layer's oracle stays as the end-to-end proof.** An
+intermediate oracle is scaffolding: it lets a layer be held while the
+layer above it doesn't exist yet. Once the layer above matches its own
+oracle, the intermediate one holds the lower layer's output shape fixed
+for no reason, so it goes, and that shape is free to change. Under it, the
+token oracle (`.tokens`, the lexer's every token) and the unresolved-tree
+oracle (`.tree-unresolved`, the parser's tree before Resolve) retired; the
+resolved trees are the end-to-end proof for now. What each held that the
+resolved trees don't is a test in test/test_compiler.ml now: the tokens'
+fields no tree shows (a token's kind and spelling, the line break before
+it, a template piece's opening place, columns in bytes), each beside its
+near miss. The unresolved trees held nothing more than which of Parser
+and Resolve a wrong slot came from. Faults lost nothing: a resolved tree
+prints the lexer's or the parser's fault with its position, and the
+lexer-fault inputs in `oracles/extra` keep their `.tree` oracles.
 The resolved oracles are written with the `Core` library only
 (`Parser.program_of(text, Core)`; in the port too, through
 `Ast_lines.resolved_lines_of`), so `Ast.global_names_of`'s `Canvas`
@@ -144,15 +159,13 @@ NumberText's texts (trees print numbers as bits).
 
 `scripts/oracle_coverage.shale` reads the oracle files alone and prints:
 
-- each token kind (from the `.tokens` oracles) and each tree node kind
-  (from the resolved `.tree` oracles; an unresolved tree holds the same
-  nodes), with its count, and the attribute values that are tags
+- each tree node kind (from the resolved `.tree` oracles), with its count, and the attribute values that are tags
   (operators, slots, spellings and the like), each under its node kind and
   field;
 - the kinds `oracles/DECLARED` lists that never appear. `DECLARED` is read
-  from the printers' source when the oracles are written.
+  from the tree printer's source when the oracles are written.
 
-It takes 15 to 23 s, a third of the minute, so `gates.shale` runs it
+It takes about 6 s (15 to 23 s before the token oracles retired), so `gates.shale` runs it
 only when asked: `shale gates.shale coverage=1`. Run it after refreshing
 the oracles or adding an input.
 

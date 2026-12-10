@@ -3,8 +3,8 @@
    is printed by the port and compared byte for byte with the oracle beside
    it (`<input><suffix>`). It stops at the first file that differs, naming
    its first differing line (or the missing oracle), and says how many
-   matched. The executables (compare_tokens, compare_trees,
-   compare_resolved_trees) give it what to print. *)
+   matched. compare_resolved_trees gives it what to print; the token and
+   unresolved-tree compares retired with their oracles (docs/GATES.md). *)
 
 let rec inputs folder =
   Sys.readdir folder |> Array.to_list |> List.sort compare
@@ -28,7 +28,7 @@ let first_difference expected got =
   walk 1 expected got
 
 (* [what] names the kind in the report (`trees`), [suffix] the oracle's
-   (`.tree-unresolved`), [print] the port's output for a text. *)
+   (`.tree`), [print] the port's output for a text. *)
 let main ~what ~suffix ~print =
   match Sys.argv with
   | [| _; folder |] ->
