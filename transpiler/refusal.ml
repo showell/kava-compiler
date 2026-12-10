@@ -36,6 +36,10 @@ type kind =
   | Type_with_parameters
   | Function_type_in_type
   | Pattern_parameter
+  | Interpolation_of_type of Checked_type.t option
+  | Var_capture
+  | Return_in_lambda
+  | Unannotated_function
 
 let place_text = function
   | In_type -> "a type"
@@ -77,6 +81,11 @@ let kind_text = function
   | Type_with_parameters -> "a type with parameters"
   | Function_type_in_type -> "a function type inside a type"
   | Pattern_parameter -> "a parameter that is a pattern"
+  | Interpolation_of_type None -> "an interpolated value with no checked type"
+  | Interpolation_of_type (Some t) -> "an interpolated value of type " ^ Checked_type.to_string t
+  | Var_capture -> "a lambda that reads a `var` variable"
+  | Return_in_lambda -> "a `return` or `?` inside a lambda"
+  | Unannotated_function -> "a function with no annotation"
 
 let needed = function
   | Unread _ -> "a reading in transpiler/reader.ml for this node kind or arrangement"
@@ -108,6 +117,10 @@ let needed = function
   | Type_with_parameters -> "a parameterized OCaml type"
   | Function_type_in_type -> "a rule for function-typed fields"
   | Pattern_parameter -> "pattern rules for parameters"
+  | Interpolation_of_type _ -> "interpolation is of Strs only: a `to_str` in the Roc"
+  | Var_capture -> "none: refused by design; rewrite the Roc so the lambda takes the value"
+  | Return_in_lambda -> "a Return exception for the lambda"
+  | Unannotated_function -> "an annotation in the Roc, which gives the OCaml its types"
 
 type t = {
   kind : kind;

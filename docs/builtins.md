@@ -90,6 +90,7 @@ library keeps a Str as an OCaml string that is valid UTF-8, which only
 | `Str.count_utf8_bytes` | the number of bytes | Lexer.roc:592 | :2540 |
 | `Str.split_first` | the parts before and after the first occurrence of the delimiter, or `Err(NotFound)`; an empty delimiter splits at 0 | NumberText.roc:34, :41 | :2461 |
 | `Str.starts_with` | whether the bytes begin with the prefix's | ClassDesugaring.roc:237 | :2384 |
+| `Str.join_with` | the parts with the separator between each two | TokenLines.roc:67 | |
 | `Str.concat` | the two Strs one after the other; also what `"${a}b"` interpolation builds | Parser.roc:1960, NumberText.roc:100 | :2267 |
 | `Str.is_eq` (`==`) | the same bytes | Lexer.roc:585 | :2931 |
 
@@ -106,6 +107,7 @@ checked function. Each type's operators include the comparisons
 |---|---|---|---|
 | `U8.plus`, `U8.minus` | `+`, `-`; crash outside 0..255 (`byte - '0'`) | Lexer.roc:331, :333 | :7377, :7429 |
 | `U8` comparisons | | Lexer.roc:316, :332 | :7271-:7308 |
+| `U8.div_trunc_by`, `U8.rem_by` | quotient and remainder; crash on 0 | TokenLines.roc:136 | |
 | `U8.to_u32` | widening | Lexer.roc:366, :388 | :7917 |
 | `U8.to_f64` | exact | Lexer.roc:317 | :7934 |
 | `U32.plus`, `U32.times` | `+`, `*`; crash outside 0..2^32-1 | Lexer.roc:366, :388, :411 | :10778, :10859 |
@@ -115,6 +117,7 @@ checked function. Each type's operators include the comparisons
 | `U64.plus`, `U64.minus` | `+`, `-`; crash outside 0..2^64-1 (`tokens.len() - 1` on an empty list crashes) | Lexer.roc:98, ParserBasics.roc:341 | :12579, :12631 |
 | `U64.min` | the smaller | ParserBasics.roc:341 | :12568 |
 | `U64.minus_saturated` | `a - b`, or 0 below 0 | Lexer.roc:626 | :12653 |
+| `U64.to_str` | decimal | TokenLines.roc:60 | |
 | `U64.to_i64_wrap` | the same 64 bits read as an I64 | NumberText.roc:48, :78 | :13186 |
 | `U64` comparisons | | Lexer.roc:95, NumberText.roc:69 | :12474-:12510 |
 | `I64.plus`, `I64.minus` | `+`, `-`; crash outside -2^63..2^63-1 | NumberText.roc:48, :87 | :13510, :13571 |

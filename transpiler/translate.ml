@@ -1,8 +1,9 @@
-(* Roc's shapes to OCaml text, rule by rule. Only the trivial rules are
-   written so far; every other construct is refused, with what it needs.
-   A construct is refused for its own missing rule only: one whose part was
-   refused gives no text ([None]) and no second refusal, so each refusal in
-   the report is one rule to write. *)
+(* Roc's shapes to OCaml text, rule by rule. A construct with no rule is
+   refused, with what it needs. A construct is refused for its own missing
+   rule only: one whose part was refused gives no text ([None]) and no
+   second refusal, so each refusal in the report is one rule to write.
+   Suspicion markers (port/suspicion.txt) go on the line above what they
+   mark. *)
 
 open Syntax
 open Refusal
@@ -15,7 +16,35 @@ type environment = {
   module_name : string;
   record_aliases : (string * string list) list;
       (** each record alias the module declares, by its Roc name, with its field names sorted *)
+  weights : (string * int) list;  (** port/suspicion.txt: each marker kind's weight *)
+  mutable loop_depth : int;  (** how many loops the construct being translated is inside *)
+  mutable has_return : bool;  (** whether the function being translated has its Return exception *)
 }
+
+(* The weights of port/suspicion.txt: one `kind weight` a line. *)
+let read_weights path =
+  List.filter_map
+    (fun line ->
+      let line = String.trim line in
+      if line = "" || line.[0] = '#' then None
+      else
+        match String.split_on_char ' ' line with
+        | [ kind; weight ] -> Some (kind, Tool_output.int_field "weight" weight)
+        | _ -> Tool_output.malformed "%s: not `kind weight`: %S" path line)
+    (Tool_output.read_lines path)
+
+(* A suspicion marker, on a line of its own, above what it marks. *)
+let marker environment kind (node : _ located) why =
+  let weight =
+    match List.assoc_opt kind environment.weights with
+    | Some weight -> weight
+    | None -> Tool_output.malformed "port/suspicion.txt has no weight for %s" kind
+  in
+  let line = match node.span with Some span -> Printf.sprintf " (Roc line %d)" span.start.line | None -> "" in
+  Printf.sprintf "\n(* port-suspect %d %s: %s%s *)\n" weight kind why line
+
+(* An OCaml module's name for a Roc module: TokenLines -> Token_lines. *)
+let ocaml_module roc_module = String.capitalize_ascii (Names.snake_case roc_module)
 
 (* The record aliases a module declares, for [environment]. *)
 let record_aliases (m : roc_module) =
@@ -26,17 +55,26 @@ let record_aliases (m : roc_module) =
       | _ -> None)
     m.type_declarations
 
-(* The declared record alias a checked type is: by its name, or by its
-   shape's field names when the checker printed the shape. *)
+(* A record's OCaml type, and whether this module declares it. *)
+type record_type = { ocaml_type : string; own : bool }
+
+(* The declared record alias a checked type is: by its name, or, for this
+   module's aliases, by its shape's field names when the checker printed
+   the shape. *)
 let record_alias environment (checked : Checked_type.t) =
-  let prefix = environment.module_name ^ "." in
+  let own alias = Some { ocaml_type = Names.type_name environment.names alias; own = true } in
   match checked with
-  | Named name when String.length name > String.length prefix && String.sub name 0 (String.length prefix) = prefix ->
-    let base = String.sub name (String.length prefix) (String.length name - String.length prefix) in
-    if List.mem_assoc base environment.record_aliases then Some base else None
+  | Named name -> (
+    match String.rindex_opt name '.' with
+    | Some at ->
+      let qualifier = String.sub name 0 at and base = String.sub name (at + 1) (String.length name - at - 1) in
+      if qualifier = environment.module_name then
+        if List.mem_assoc base environment.record_aliases then own base else None
+      else Some { ocaml_type = ocaml_module qualifier ^ "." ^ Names.type_name environment.names base; own = false }
+    | None -> None)
   | Record { fields; record_is_open = false } ->
     let names = List.sort compare (List.map fst fields) in
-    List.find_map (fun (alias, alias_fields) -> if alias_fields = names then Some alias else None) environment.record_aliases
+    List.find_map (fun (alias, alias_fields) -> if alias_fields = names then own alias else None) environment.record_aliases
   | _ -> None
 
 (* Whether more than one declared record has the field, so a read of it
@@ -81,16 +119,14 @@ let receiver_module = function
 (* The equality the library uses for a list's items, by their type. *)
 let item_equality = function
   | Applied { constructor = "List"; arguments = [ Named item ] } -> (
-    match library_module item with Some ("Rlist" | "Rdict" | "Rset" | "Rbox") | None -> None | Some m -> Some (m ^ ".is_eq"))
+    match library_module item with
+    | Some ("Rlist" | "Rdict" | "Rset" | "Rbox") | None -> None
+    | Some m -> Some (m ^ ".is_eq"))
   | _ -> None
 
 (* The support library module for a number type the checker names. *)
 let number_module = function
-  | "U8" -> Some "U8"
-  | "U32" -> Some "U32"
-  | "U64" -> Some "U64"
-  | "I64" -> Some "I64"
-  | "F64" -> Some "F64"
+  | ("U8" | "U32" | "U64" | "I64" | "F64") as number -> Some number
   | _ -> None
 
 (* A Roc string literal's text, its escapes decoded, or none for an escape
@@ -100,16 +136,35 @@ let decode_roc_text raw =
   let n = String.length raw in
   let rec from i =
     if i >= n then true
-    else if raw.[i] <> '\\' then (Buffer.add_char out raw.[i]; from (i + 1))
+    else if raw.[i] <> '\\' then (
+      Buffer.add_char out raw.[i];
+      from (i + 1))
     else if i + 1 >= n then false
     else
-      let decoded = match raw.[i + 1] with
-        | '\\' -> Some '\\' | '"' -> Some '"' | '\'' -> Some '\'' | 'n' -> Some '\n' | 't' -> Some '\t'
-        | 'r' -> Some '\r' | '$' -> Some '$' | _ -> None
+      let decoded =
+        match raw.[i + 1] with
+        | '\\' -> Some '\\'
+        | '"' -> Some '"'
+        | '\'' -> Some '\''
+        | 'n' -> Some '\n'
+        | 't' -> Some '\t'
+        | 'r' -> Some '\r'
+        | '$' -> Some '$'
+        | _ -> None
       in
-      match decoded with Some c -> Buffer.add_char out c; from (i + 2) | None -> false
+      match decoded with
+      | Some c ->
+        Buffer.add_char out c;
+        from (i + 2)
+      | None -> false
   in
   if from 0 then Some (Buffer.contents out) else None
+
+(* A character literal's byte: `'n'` is 110. *)
+let character_code raw =
+  match decode_roc_text (String.sub raw 1 (String.length raw - 2)) with
+  | Some decoded when String.length decoded = 1 -> Some (Char.code decoded.[0])
+  | _ -> None
 
 let parenthesized text = "(" ^ text ^ ")"
 
@@ -118,6 +173,12 @@ let is_var name = String.length name > 0 && name.[0] = '$'
 
 let var_name environment name =
   fst (Names.value environment.names (if is_var name then String.sub name 1 (String.length name - 1) else name))
+
+(* A bound name's OCaml name, with a marker when a keyword forced a rename. *)
+let bound_name environment (node : _ located) name =
+  let ocaml, renamed = Names.value environment.names name in
+  let note = if renamed then marker environment "keyword-rename" node (name ^ " is an OCaml keyword") else "" in
+  (ocaml, note)
 
 (* An expression's own parts: the expressions directly inside it. *)
 let parts (e : expression) =
@@ -142,6 +203,52 @@ let statement_parts (s : statement) =
   | For { items; body; _ } -> [ items; body ]
   | Annotation _ | Unread_statement _ -> []
 
+(* Whether a function body needs the Return exception: a `return` or a `?`
+   anywhere in it outside an inner lambda. *)
+let rec needs_return (e : expression) =
+  match e.shape with
+  | Try_or_return _ -> true
+  | Lambda _ -> false
+  | Block statements -> List.exists statement_needs_return statements
+  | _ -> List.exists needs_return (parts e)
+
+and statement_needs_return (s : statement) =
+  match s.shape with Return _ -> true | _ -> List.exists needs_return (statement_parts s)
+
+(* A pattern. A record pattern is annotated with its declared type: the
+   checker's, or else [expected], the OCaml type its place gives it. *)
+let rec pattern ?expected environment (p : pattern) : string option =
+  match p.shape with
+  | Binding name ->
+    let ocaml, note = bound_name environment p name in
+    Some (note ^ ocaml)
+  | Wildcard -> Some "_"
+  | Tag_pattern { tag = "True"; payloads = [] } -> Some "true"
+  | Tag_pattern { tag = "False"; payloads = [] } -> Some "false"
+  | Tag_pattern { tag; payloads } -> (
+    let constructor = match tag with "Err" -> "Error" | other -> Names.constructor environment.names other in
+    let* payloads = all (List.map (pattern environment) payloads) in
+    match payloads with
+    | [] -> Some constructor
+    | _ -> Some (constructor ^ " (" ^ String.concat ", " payloads ^ ")"))
+  | Character_pattern raw -> (
+    match character_code raw with
+    | Some code -> Some (Printf.sprintf "%d (* %s *)" code raw)
+    | None -> refuse environment p Character_escape)
+  | Record_pattern fields -> (
+    let checked = Option.bind p.span (Checked_types.pattern_type environment.types) in
+    let declared = Option.map (fun r -> r.ocaml_type) (Option.bind checked (record_alias environment)) in
+    match (match declared with Some _ -> declared | None -> expected) with
+    | None -> refuse environment p Pattern_parameter
+    | Some ocaml_type ->
+      let field (label, bound) =
+        let* bound = pattern environment bound in
+        Some (fst (Names.value environment.names label) ^ " = " ^ bound)
+      in
+      let* fields = all (List.map field fields) in
+      Some (Printf.sprintf "({ %s; _ } : %s)" (String.concat "; " fields) ocaml_type))
+  | Unread_pattern _ -> None
+
 let rec expression environment (e : expression) : string option =
   let read = expression environment in
   (* A refusal still walks the construct's parts, so every refusal inside
@@ -163,21 +270,37 @@ let rec expression environment (e : expression) : string option =
     | Some other -> refuse (Literal_of_type other)
     | None -> refuse Untyped_literal)
   | Character raw -> (
-    match decode_roc_text (String.sub raw 1 (String.length raw - 2)) with
-    | Some decoded when String.length decoded = 1 -> Some (Printf.sprintf "(Char.code %C)" decoded.[0])
-    | _ -> refuse Character_escape)
+    match character_code raw with
+    | Some code -> Some (Printf.sprintf "%d (* %s *)" code raw)
+    | None -> refuse Character_escape)
   | String_literal [ Text raw ] | String_literal [ Text raw; Text "" ] -> (
-    match decode_roc_text raw with
-    | Some text -> Some (Printf.sprintf "%S" text)
-    | None -> refuse String_escape)
-  | String_literal _ -> refuse String_interpolation
+    match decode_roc_text raw with Some text -> Some (Printf.sprintf "%S" text) | None -> refuse String_escape)
+  | String_literal pieces ->
+    (* `"a${x}b"` is `"a" ^ x ^ "b"`; each interpolated value must be a Str. *)
+    let piece = function
+      | Text "" -> Some None
+      | Text raw -> (
+        match decode_roc_text raw with Some text -> Some (Some (Printf.sprintf "%S" text)) | None -> refuse String_escape)
+      | Interpolation value -> (
+        match value_type environment value with
+        | Some (Named "Str") ->
+          let* text = read value in
+          Some (Some (parenthesized text))
+        | other -> refuse (Interpolation_of_type other))
+    in
+    let pieces = List.map piece pieces in
+    if List.mem None pieces then None
+    else (
+      match List.filter_map Fun.id (List.filter_map Fun.id pieces) with
+      | [] -> Some "\"\""
+      | texts -> Some (parenthesized (String.concat " ^ " texts)))
   | Variable { qualifier = None; base } ->
     if is_var base then Some ("!" ^ var_name environment base) else Some (fst (Names.value environment.names base))
   | Variable { qualifier = Some q; base } when q = environment.module_name -> Some (fst (Names.value environment.names base))
-  | Variable { qualifier = Some q; base } ->
-    (match library_module q with
-     | Some library -> Some (library ^ "." ^ base)
-     | None -> refuse (Builtin_value q))
+  | Variable { qualifier = Some q; base } -> (
+    match library_module q with
+    | Some library -> Some (library ^ "." ^ base)
+    | None -> Some (ocaml_module q ^ "." ^ fst (Names.value environment.names base)))
   | Tag "True" -> Some "true"
   | Tag "False" -> Some "false"
   | Tag tag -> Some (Names.constructor environment.names tag)
@@ -185,20 +308,32 @@ let rec expression environment (e : expression) : string option =
     let* arguments = all (List.map read arguments) in
     let constructor = match tag with "Err" -> "Error" | other -> Names.constructor environment.names other in
     Some (constructor ^ " (" ^ String.concat ", " arguments ^ ")")
-  | Call { callee = { shape = Variable _; _ } as callee; arguments } ->
+  | Call { callee = { shape = Variable name; _ } as callee; arguments } ->
+    let note =
+      if environment.loop_depth > 0 && name.qualifier = Some "List" && name.base = "concat" then
+        marker environment "append-in-loop" e "a list grown inside a loop"
+      else ""
+    in
     let callee = read callee in
     let arguments = all (List.map read arguments) in
     let* callee = callee in
     let* arguments = arguments in
-    Some (String.concat " " (callee :: List.map parenthesized arguments))
+    Some (note ^ parenthesized (String.concat " " (callee :: List.map parenthesized arguments)))
   | Call _ -> refuse Computed_call
   | Method_call { receiver; method_name; arguments } -> (
     let receiver_type = value_type environment receiver in
     match Option.bind receiver_type receiver_module with
     | None -> refuse (match receiver_type with Some t -> Method_on_type t | None -> Method_call)
     | Some library -> (
+      let note =
+        if environment.loop_depth > 0 && library = "Rlist" && (method_name = "append" || method_name = "concat") then
+          marker environment "append-in-loop" e "a list grown inside a loop"
+        else ""
+      in
       let call extra texts =
-        Some (String.concat " " ((library ^ "." ^ method_name) :: extra @ List.map parenthesized texts))
+        Some
+          (note
+          ^ parenthesized (String.concat " " ((library ^ "." ^ method_name) :: extra @ List.map parenthesized texts)))
       in
       match (method_name, arguments) with
       | "sublist", [ { shape = Record { base = None; fields }; _ } ] -> (
@@ -225,16 +360,15 @@ let rec expression environment (e : expression) : string option =
         let* texts = all (List.map read (receiver :: arguments)) in
         call [] texts))
   | Field_access { record; field } -> (
-    match checked_type environment record with
+    match value_type environment record with
     | None -> refuse Field_read
     | Some checked -> (
       match record_alias environment checked with
       | None -> refuse (Anonymous_record checked)
-      | Some alias ->
+      | Some { ocaml_type; own } ->
         let* text = read record in
         let receiver =
-          if field_is_shared environment field then
-            Printf.sprintf "(%s : %s)" text (Names.type_name environment.names alias)
+          if field_is_shared environment field || not own then Printf.sprintf "(%s : %s)" text ocaml_type
           else parenthesized text
         in
         Some (receiver ^ "." ^ fst (Names.value environment.names field))))
@@ -242,19 +376,27 @@ let rec expression environment (e : expression) : string option =
     let left = read left and right = read right in
     let* left = left in
     let* right = right in
-    Some (parenthesized left ^ (if operator = And then " && " else " || ") ^ parenthesized right)
+    Some (parenthesized (parenthesized left ^ (if operator = And then " && " else " || ") ^ parenthesized right))
   | Binary { operator = Default_on_error; left; right } ->
     let left = read left and right = read right in
     let* left = left in
     let* right = right in
-    Some (Printf.sprintf "(match %s with Ok value -> value | Error _ -> %s)" left right)
+    Some
+      (marker environment "default-on-missing" e "an Err replaced by a default"
+      ^ Printf.sprintf "(match %s with Ok value -> value | Error _ -> %s)" left right)
   | Binary { operator; left; right } -> (
-    let operand_type = checked_type environment left in
+    let operand_type = value_type environment left in
     let left_text = read left and right_text = read right in
     let function_name =
       match operator with
-      | Equal | Not_equal -> "is_eq" | Less -> "is_lt" | Less_or_equal -> "is_lte" | Greater -> "is_gt"
-      | Greater_or_equal -> "is_gte" | Plus -> "plus" | Minus -> "minus" | Times -> "times"
+      | Equal | Not_equal -> "is_eq"
+      | Less -> "is_lt"
+      | Less_or_equal -> "is_lte"
+      | Greater -> "is_gt"
+      | Greater_or_equal -> "is_gte"
+      | Plus -> "plus"
+      | Minus -> "minus"
+      | Times -> "times"
       | And | Or | Default_on_error -> "unreachable"
     in
     let library =
@@ -268,26 +410,50 @@ let rec expression environment (e : expression) : string option =
     | Some library ->
       let* left_text = left_text in
       let* right_text = right_text in
-      let call = Printf.sprintf "%s.%s %s %s" library function_name (parenthesized left_text) (parenthesized right_text) in
-      Some (if operator = Not_equal then "not (" ^ call ^ ")" else call))
+      let note =
+        if library = "U64" && operator = Minus then marker environment "checked-u64-sub" e "crashes below 0, as Roc does"
+        else ""
+      in
+      let call =
+        Printf.sprintf "%s.%s %s %s" library function_name (parenthesized left_text) (parenthesized right_text)
+      in
+      Some (note ^ if operator = Not_equal then "not (" ^ call ^ ")" else parenthesized call))
   | Not inner ->
     let* inner = read inner in
-    Some ("not " ^ parenthesized inner)
-  | Parenthesized inner ->
-    let* inner = read inner in
-    Some (parenthesized inner)
-  | If { condition; then_branch; else_branch } ->
+    Some (parenthesized ("not " ^ parenthesized inner))
+  | Parenthesized inner -> read inner
+  | If { condition; then_branch; else_branch } -> (
     let condition = read condition and then_branch = read then_branch in
     let else_branch = Option.map read else_branch in
     let* condition = condition in
     let* then_branch = then_branch in
-    (match else_branch with
-     | None -> Some (Printf.sprintf "if %s then %s" condition (parenthesized then_branch))
-     | Some else_branch ->
-       let* else_branch = else_branch in
-       Some (Printf.sprintf "if %s then %s else %s" condition (parenthesized then_branch) (parenthesized else_branch)))
-  | Match _ -> refuse Match
-  | Lambda _ -> refuse Inner_lambda
+    match else_branch with
+    | None -> Some (Printf.sprintf "(if %s then %s)" condition (parenthesized then_branch))
+    | Some else_branch ->
+      let* else_branch = else_branch in
+      Some (Printf.sprintf "(if %s then %s\nelse %s)" condition (parenthesized then_branch) (parenthesized else_branch)))
+  | Match { scrutinee; branches } ->
+    let scrutinee = read scrutinee in
+    let branch (b : branch) =
+      let p = pattern environment b.pattern and body = read b.body in
+      let* p = p in
+      let* body = body in
+      Some (Printf.sprintf "| %s -> %s" p (parenthesized body))
+    in
+    let branches = all (List.map branch branches) in
+    let* scrutinee = scrutinee in
+    let* branches = branches in
+    Some (Printf.sprintf "(match %s with\n%s)" scrutinee (String.concat "\n" branches))
+  | Lambda { parameters; body } ->
+    let captured = List.exists (fun (n : name) -> n.qualifier = None && is_var n.base) (Module_report.names_read body) in
+    if captured then refuse Var_capture
+    else if needs_return body then refuse Return_in_lambda
+    else
+      let parameters = all (List.map (pattern environment) parameters) in
+      let body = read body in
+      let* parameters = parameters in
+      let* body = body in
+      Some (Printf.sprintf "(fun %s ->\n%s)" (String.concat " " parameters) body)
   | Block statements -> block environment statements
   | Record { base; fields } -> (
     match checked_type environment e with
@@ -295,7 +461,7 @@ let rec expression environment (e : expression) : string option =
     | Some checked -> (
       match record_alias environment checked with
       | None -> refuse (Anonymous_record checked)
-      | Some alias ->
+      | Some { ocaml_type; _ } ->
         let base = Option.map read base in
         let fields =
           all
@@ -306,17 +472,19 @@ let rec expression environment (e : expression) : string option =
         let* fields = fields in
         let* base = match base with None -> Some None | Some b -> Option.map Option.some b in
         let with_base = match base with None -> "" | Some b -> parenthesized b ^ " with " in
-        Some
-          (Printf.sprintf "({ %s%s } : %s)" with_base (String.concat "; " fields)
-             (Names.type_name environment.names alias))))
+        Some (Printf.sprintf "({ %s%s } : %s)" with_base (String.concat "; " fields) ocaml_type)))
   | List_literal [] -> Some "Rlist.empty"
   | List_literal items ->
     let* items = all (List.map read items) in
-    Some ("Rlist.of_list [ " ^ String.concat "; " items ^ " ]")
-  | Try_or_return _ -> refuse Try_suffix
+    Some ("(Rlist.of_list [ " ^ String.concat "; " items ^ " ])")
+  | Try_or_return inner ->
+    if not environment.has_return then refuse Return_in_lambda
+    else
+      let* inner = read inner in
+      Some (Printf.sprintf "(match %s with Ok value -> value | Error error -> raise (Return (Error error)))" inner)
   | Crash message ->
     let* message = read message in
-    Some ("Crash.crash " ^ message)
+    Some (parenthesized ("Crash.crash " ^ message))
   | Unread _ -> None
 
 (* A block: its statements in order, its value the last one's, or `()`
@@ -325,6 +493,7 @@ and block environment statements =
   let rec chain = function
     | [] -> Some "()"
     | [ { shape = Expression_statement last; _ } ] -> expression environment last
+    | [ ({ shape = Return returned; _ } as last) ] -> return_text environment last returned
     | (first : statement) :: rest -> (
       let first_text = statement environment first in
       let rest_text = chain rest in
@@ -337,35 +506,59 @@ and block environment statements =
     let* body = chain statements in
     Some ("begin\n" ^ body ^ "\nend")
 
+and return_text environment (s : statement) returned =
+  if not environment.has_return then refuse environment s Return_in_lambda
+  else
+    let* returned = expression environment returned in
+    Some (Printf.sprintf "raise (Return %s)" (parenthesized returned))
+
 and statement environment (s : statement) : string option =
   let refuse kind =
     List.iter (fun part -> ignore (expression environment part)) (statement_parts s);
     refuse environment s kind
   in
   match s.shape with
-  | Let { pattern = { shape = Binding name; _ }; bound } ->
+  | Let { pattern = { shape = Binding name; _ } as bound_to; bound } ->
     let* bound = expression environment bound in
-    let ocaml, _ = Names.value environment.names name in
-    Some (Printf.sprintf "let %s = %s in" ocaml bound)
-  | Let _ -> refuse Destructuring_let
+    let ocaml, note = bound_name environment bound_to name in
+    Some (Printf.sprintf "%slet %s = %s in" note ocaml bound)
+  | Let { pattern = bound_to; bound } ->
+    let bound_to = pattern environment bound_to and bound = expression environment bound in
+    let* bound_to = bound_to in
+    let* bound = bound in
+    Some (Printf.sprintf "let %s = %s in" bound_to bound)
   | Var { variable; initial } ->
     let* initial = expression environment initial in
     Some (Printf.sprintf "let %s = ref %s in" (var_name environment variable) (parenthesized initial))
   | Assign { variable; assigned } ->
     let* assigned = expression environment assigned in
     Some (Printf.sprintf "%s := %s;" (var_name environment variable) assigned)
-  | Return _ -> refuse Return_statement
+  | Return returned ->
+    let* text = return_text environment s returned in
+    Some (text ^ ";")
   | While { condition; body } ->
-    let condition = expression environment condition and body = expression environment body in
+    let condition = expression environment condition in
+    environment.loop_depth <- environment.loop_depth + 1;
+    let body = expression environment body in
+    environment.loop_depth <- environment.loop_depth - 1;
     let* condition = condition in
     let* body = body in
     Some (Printf.sprintf "while %s do\n%s\ndone;" condition body)
-  | For { item = { shape = Binding item; _ }; items; body } ->
-    let items = expression environment items and body = expression environment body in
+  | For { item; items; body } ->
+    let expected =
+      match value_type environment items with
+      | Some (Applied { constructor = "List"; arguments = [ item_type ] }) ->
+        Option.map (fun r -> r.ocaml_type) (record_alias environment item_type)
+      | _ -> None
+    in
+    let item = pattern ?expected environment item and items = expression environment items in
+    environment.loop_depth <- environment.loop_depth + 1;
+    let body = expression environment body in
+    environment.loop_depth <- environment.loop_depth - 1;
+    let* item = item in
     let* items = items in
     let* body = body in
-    Some (Printf.sprintf "Rlist.iter %s (fun %s ->\n%s);" (parenthesized items) (fst (Names.value environment.names item)) body)
-  | For _ -> refuse For_loop
+    Some (Printf.sprintf "Rlist.iter %s (fun %s ->\n%s);" (parenthesized items) item body)
   | Annotation _ -> refuse Local_annotation
   | Expression_statement e ->
     let* text = expression environment e in
@@ -378,15 +571,18 @@ let rec type_text environment (t : type_expression) : string option =
   match t.shape with
   | Type_name ("U8" | "U32" | "U64" | "I64") -> Some "int"
   | Type_name "F64" -> Some "float"
-  | Type_name "Str" -> Some "Roc.Rstr.t"
+  | Type_name "Str" -> Some "Rstr.t"
   | Type_name "Bool" -> Some "bool"
-  | Type_name name when String.length name > String.length environment.module_name
-                        && String.sub name 0 (String.length environment.module_name + 1) = environment.module_name ^ "." ->
-    Some (Names.type_name environment.names name)
-  | Type_name name -> refuse (Unknown_type name)
+  | Type_name name -> (
+    match String.rindex_opt name '.' with
+    | Some at ->
+      let qualifier = String.sub name 0 at and base = String.sub name (at + 1) (String.length name - at - 1) in
+      let local = Names.type_name environment.names base in
+      Some (if qualifier = environment.module_name then local else ocaml_module qualifier ^ "." ^ local)
+    | None -> refuse (Unknown_type name))
   | Type_apply { constructor = "List"; arguments = [ item ] } ->
     let* item = type_text environment item in
-    Some (item ^ " Roc.Rlist.t")
+    Some (item ^ " Rlist.t")
   | Type_apply { constructor = "Try"; arguments = [ ok; error ] } ->
     let ok = type_text environment ok and error = type_text environment error in
     let* ok = ok in
@@ -396,7 +592,10 @@ let rec type_text environment (t : type_expression) : string option =
   | Type_function _ -> refuse Function_type_in_type
   | Type_record fields ->
     let* fields =
-      all (List.map (fun f -> Option.map (fun ty -> f.field_name ^ " : " ^ ty) (type_text environment f.field_type)) fields)
+      all
+        (List.map
+           (fun f -> Option.map (fun ty -> f.field_name ^ " : " ^ ty) (type_text environment f.field_type))
+           fields)
     in
     Some ("{ " ^ String.concat "; " fields ^ " }")
   | Type_tag_union tags ->
@@ -411,39 +610,76 @@ let rec type_text environment (t : type_expression) : string option =
     Some (String.concat " | " tags)
   | Unread_type _ -> None
 
+(* A type declaration's `name = body`, for one `type ... and ...` group. *)
 let type_declaration environment (d : type_declaration) =
   match d.type_parameters with
   | [] ->
     let* body = type_text environment d.definition in
-    Some (Printf.sprintf "type %s = %s" (Names.type_name environment.names d.type_name) body)
+    Some (Printf.sprintf "%s = %s" (Names.type_name environment.names d.type_name) body)
   | _ -> refuse environment d.definition Type_with_parameters
 
+(* The deepest nesting of blocks inside an expression. *)
+let rec nesting (e : expression) =
+  let deepest = List.fold_left (fun acc part -> max acc (nesting part)) 0 in
+  match e.shape with
+  | Block statements -> 1 + deepest (List.concat_map statement_parts statements)
+  | _ -> deepest (parts e)
+
+let long_function_lines = 40
+let deep_nesting_levels = 5
+
+(* A definition's text after its `let` or `and`: its name, its parameters
+   with their annotated types, its result type, its body. *)
 let definition environment (d : definition) =
-  let name, _ = Names.value environment.names d.definition_name in
-  match d.definition_value.shape with
-  | Lambda { parameters; body } ->
-    let parameter (p : pattern) =
-      match p.shape with
-      | Binding n -> Some (fst (Names.value environment.names n))
-      | Record_pattern fields -> (
-        let checked = Option.bind p.span (Checked_types.pattern_type environment.types) in
-        match Option.bind checked (record_alias environment) with
-        | None -> refuse environment p Pattern_parameter
-        | Some alias ->
-          let field (label, (bound : pattern)) =
-            match bound.shape with
-            | Binding n -> Some (fst (Names.value environment.names label) ^ " = " ^ fst (Names.value environment.names n))
-            | _ -> refuse environment bound Pattern_parameter
-          in
-          let* fields = all (List.map field fields) in
-          Some (Printf.sprintf "({ %s } : %s)" (String.concat "; " fields) (Names.type_name environment.names alias)))
-      | _ -> refuse environment p Pattern_parameter
+  let name, rename_note = bound_name environment d.definition_value d.definition_name in
+  let lines = match d.definition_span with Some s -> s.stop.line - s.start.line + 1 | None -> 0 in
+  let notes =
+    rename_note
+    ^ (if lines > long_function_lines then
+         marker environment "long-function" d.definition_value (Printf.sprintf "%d lines" lines)
+       else "")
+    ^
+    let depth = nesting d.definition_value in
+    if depth > deep_nesting_levels then
+      marker environment "deep-nesting" d.definition_value (Printf.sprintf "blocks %d deep" depth)
+    else ""
+  in
+  match (d.definition_value.shape, Option.map (fun (a : type_expression) -> a.shape) d.annotation) with
+  | Lambda { parameters; body }, Some (Type_function { parameters = parameter_types; result })
+    when List.length parameters = List.length parameter_types ->
+    let parameter (p : pattern) parameter_type =
+      let parameter_type = type_text environment parameter_type in
+      let p = pattern ?expected:parameter_type environment p in
+      let* p = p in
+      let* parameter_type = parameter_type in
+      Some (Printf.sprintf "(%s : %s)" p parameter_type)
     in
-    let parameters = all (List.map parameter parameters) in
-    let body = expression environment body in
+    let parameters = all (List.map2 parameter parameters parameter_types) in
+    let result = type_text environment result in
+    environment.has_return <- needs_return body;
+    let body_text = expression environment body in
+    let returns = environment.has_return in
+    environment.has_return <- false;
     let* parameters = parameters in
-    let* body = body in
-    Some (Printf.sprintf "let %s %s =\n%s" name (String.concat " " parameters) body)
-  | _ ->
-    let* value = expression environment d.definition_value in
-    Some (Printf.sprintf "let %s = %s" name value)
+    let* result = result in
+    let* body_text = body_text in
+    let body_text =
+      if returns then
+        marker environment "return-exception" d.definition_value "early returns raise the function's Return"
+        ^ Printf.sprintf "let exception Return of %s in\ntry\n%s\nwith Return value -> value" result body_text
+      else body_text
+    in
+    Some (notes, Printf.sprintf "%s %s : %s =\n%s" name (String.concat " " parameters) result body_text)
+  | Lambda _, _ -> refuse environment d.definition_value Unannotated_function
+  | _, annotation ->
+    let annotation = Option.map (fun a -> type_text environment { (Option.get d.annotation) with shape = a }) annotation in
+    let value = expression environment d.definition_value in
+    let* value = value in
+    let typed =
+      match annotation with
+      | Some (Some t) -> Some (" : " ^ t)
+      | Some None -> None
+      | None -> Some ""
+    in
+    let* typed = typed in
+    Some (notes, Printf.sprintf "%s%s = %s" name typed value)

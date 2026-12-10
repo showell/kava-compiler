@@ -1,0 +1,7 @@
+; The port's OCaml, written by the transpiler (scripts/transpile.shale), one
+; .ml per .roc. Never edited by hand before the cutover (docs/PLAN.md).
+(library
+ (name port)
+ (wrapped false)
+ (libraries roc)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))

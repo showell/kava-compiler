@@ -123,4 +123,5 @@ type roc_module = {
   module_name : string;
   type_declarations : type_declaration list;
   definitions : definition list;
+  expects : int;  (** top-level `expect`s: tests, not part of the module's code; not translated yet *)
 }

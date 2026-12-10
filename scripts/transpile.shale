@@ -5,19 +5,23 @@
 --   shale scripts/transpile.shale                      Lexer
 --   shale scripts/transpile.shale modules=Lexer,Parser  each, in turn
 --
--- It runs roc-ast on each module and roc-types once on JsApp.roc (the app
--- that reaches the parser's eight modules), keeps their outputs in
+-- It runs roc-ast on each module and roc-types once on kava/roc/Kava.roc
+-- (the app that reaches the parser's eight modules and the printers), keeps their outputs in
 -- _transpile/ (ignored by git), checks both tools are the pinned Roc's
 -- (roc-js-interpreter's roc-version), and prints the transpiler's refusal
--- report and module report for each module. It writes no OCaml yet.
+-- report and module report for each module; a module with no refusal is
+-- written to OUT_ML as its snake-case .ml (TokenLines -> token_lines.ml).
 
 const WHO = "scripts/transpile.shale"
 const SOURCE = "repos:roc-js-interpreter"
-const APP = "js/roc/JsApp.roc"
+const APP = "kava/roc/Kava.roc"
 const ROC_AST = "tools:roc-ast/bin/roc-ast"
 const ROC_TYPES_DIR = "tools:roc-types-"
 const OUT = "_transpile"
-const MODULES = arg("modules", "Lexer")
+const MODULES = arg("modules", "Lexer,TokenLines")
+-- Where the generated .ml files go: generated/, or another folder (gates.shale
+-- writes them to _transpile/fresh to compare).
+const OUT_ML = arg("out", "generated")
 
 -- The tool's first line, which must name the pinned Roc.
 function check_header(tool, out, words, pin)
@@ -33,20 +37,22 @@ function main()
   local roc_types = ROC_TYPES_DIR .. pin .. "/bin/roc-types"
   if not exists(roc_types) then fail(WHO .. ": no roc-types for the pinned Roc " .. pin .. " at " .. roc_types) end
   mkdir(OUT)
-  local built = run({"dune", "build", "--root", "."}, {timeout_ms = 300000, tail = 40, nice = 19})
+  mkdir(OUT_ML)
+  local built = run({"dune", "build", "--root", ".", "./transpiler/main.exe"}, {timeout_ms = 300000, tail = 40, nice = 19})
   if built.code ~= 0 then print(built.out) fail(WHO .. ": dune build failed") end
   local types = run({real(roc_types), real(SOURCE .. "/" .. APP)}, {timeout_ms = 300000, whole = 200000000, nice = 19})
   if types.code ~= 0 then print(sub(types.out, 1, 4000)) fail(WHO .. ": roc-types refused " .. APP) end
   check_header("roc-types", types.out, "roc-types 1", pin)
-  replace(OUT .. "/JsApp.types", types.out)
+  replace(OUT .. "/app.types", types.out)
   for m in split(MODULES, ",") do
     local roc = real(SOURCE .. "/js/roc/" .. m .. ".roc")
     local flat = run({real(ROC_AST), "--flat"}, {stdin = roc .. "\n", timeout_ms = 60000, whole = 50000000})
     if flat.code ~= 0 then print(flat.out) fail(WHO .. ": roc-ast refused " .. m .. ".roc") end
     check_header("roc-ast", flat.out, "roc-ast flat 1", pin)
     replace(OUT .. "/" .. m .. ".flat", flat.out)
+    local snake = lower(re_replace(m, "([a-z0-9])([A-Z])", "\\1_\\2"))
     local r = run({"dune", "exec", "--root", ".", "--no-build", "transpiler/main.exe", "--", roc, real(OUT .. "/" .. m .. ".flat"),
-      real(OUT .. "/JsApp.types"), real("port/names.txt"), pin}, {timeout_ms = 120000, tail = 100000})
+      real(OUT .. "/app.types"), real("port"), pin, real(OUT_ML) .. "/" .. snake .. ".ml"}, {timeout_ms = 120000, tail = 100000})
     print(r.out)
     if r.code ~= 0 then fail(WHO .. ": the transpiler stopped on " .. m) end
   end

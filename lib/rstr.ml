@@ -100,3 +100,13 @@ let starts_with (s : t) (prefix : t) =
 let concat (a : t) (b : t) = a ^ b
 
 let is_eq (a : t) (b : t) = String.equal a b
+
+(* Roc's Str.join_with: the parts with the separator between each two. *)
+let join_with (parts : t Rlist.t) (separator : t) =
+  let out = Buffer.create 64 in
+  let first = ref true in
+  Rlist.iter parts (fun part ->
+      if not !first then Buffer.add_string out separator;
+      first := false;
+      Buffer.add_string out part);
+  Buffer.contents out

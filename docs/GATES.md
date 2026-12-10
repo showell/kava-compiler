@@ -42,15 +42,18 @@ prints its tokens, its unresolved tree and its resolved tree, and each is
 compared byte for byte with the oracle beside the input. On a mismatch it
 names the file, the first differing line and, for a tree, the node's path
 from the root (`program > 3 > body > 1 > test`). It stops at the first file
-that fails and says how many passed before it. It doesn't exist yet: it
-arrives with the lexer lane, which brings the first OCaml to compare.
+that fails and says how many passed before it. It compares the tokens so far
+(`driver/compare_tokens.exe`, hand-written, over every input under
+`oracles/inputs`); the trees join it with the parser.
 
 **4. Generated code is fresh.** The generated `.ml` files are committed, so
 every translation is reviewed as a diff. The gate runs the transpiler again
 and requires byte-identical output: that catches a hand edit, which is
 forbidden before the cutover, and generated code a transpiler change left
-stale. It arrives with the lexer lane too, and retires at the cutover
-(docs/PLAN.md), when the OCaml becomes the source.
+stale. It runs `scripts/transpile.shale out=_transpile/fresh` (the
+Roc tools and a roc-js-interpreter checkout beside this one; without one
+it says so and skips) and compares each file with `generated/`. It
+retires at the cutover (docs/PLAN.md), when the OCaml becomes the source.
 
 ## The freshness line, not a gate
 

@@ -84,6 +84,8 @@ let print ~file_name ~line_count (m : roc_module) =
     file_name line_count (List.length functions)
     (List.length m.definitions - List.length functions)
     (List.length m.type_declarations);
+  if m.expects > 0 then
+    Printf.printf "top-level expects: %d, not translated (tests, not the module's code: milestone 4)\n" m.expects;
   Printf.printf "call graph: %d strongly connected components, callees first:\n" (List.length parts);
   List.iter
     (fun component ->

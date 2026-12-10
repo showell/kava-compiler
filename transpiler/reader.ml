@@ -208,8 +208,17 @@ let roc_module refusals (file : Flat_tree.file) =
   let refuse_module node =
     ignore (unread context node Refusal.In_module (fun k -> Unread_statement k))
   in
+  (* Imports name nothing the transpiler needs (a qualifier names its module);
+     top-level expects are tests, counted for the module report. *)
+  let top_level statements =
+    List.filter (fun (s : Flat_tree.node) -> s.kind <> "s-import" && s.kind <> "s-expect") statements
+  in
+  let expect_count statements = List.length (List.filter (fun (s : Flat_tree.node) -> s.kind = "s-expect") statements) in
   match file.root.children with
-  | [ { kind = "type-mod"; _ }; { kind = "statements"; children = [ declaration ]; _ } ] -> (
+  | [ { kind = "type-mod"; _ }; { kind = "statements"; children = statements; _ } ]
+    when List.length (top_level statements) = 1 -> (
+    let declaration = List.hd (top_level statements) in
+    let expects = expect_count statements in
     match (declaration.kind, declaration.children) with
     | ( "s-type-decl",
         [ ({ kind = "header"; _ } as header); { kind = "ty-tag-union"; _ }; { kind = "associated"; children = items; _ } ] )
@@ -243,7 +252,7 @@ let roc_module refusals (file : Flat_tree.file) =
               :: !definitions
           | _ -> refuse_module item)
         items;
-      Some { module_name; type_declarations = List.rev !type_declarations; definitions = List.rev !definitions }
+      Some { module_name; type_declarations = List.rev !type_declarations; definitions = List.rev !definitions; expects }
     | _ ->
       refuse_module declaration;
       None)

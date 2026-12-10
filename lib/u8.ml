@@ -13,3 +13,5 @@ let is_gt (a : t) b = a > b
 let is_gte (a : t) b = a >= b
 let to_u32 (a : t) = a
 let to_f64 (a : t) = float_of_int a
+let div_trunc_by a b = if b = 0 then Crash.crash "U8.div_trunc_by: division by 0" else a / b
+let rem_by a b = if b = 0 then Crash.crash "U8.rem_by: remainder by 0" else a mod b
