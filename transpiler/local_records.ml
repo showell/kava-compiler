@@ -13,15 +13,19 @@ let builtin = [ "U8"; "U32"; "U64"; "I64"; "F64"; "Str"; "Bool" ]
 
 (* A checked type as a type expression a declaration can hold: names,
    applications, and unions or records the run declares. *)
-let rec expression_of ~declared ~like (t : Checked_type.t) : type_expression option =
+let rec expression_of ?(name_union = fun _ -> None) ~declared ~like (t : Checked_type.t) : type_expression option =
   let named n = Some { like with shape = Type_name n } in
   match t with
   | Checked_type.Named n when List.mem n builtin || String.contains n '.' -> named n
   | Checked_type.Applied { constructor; arguments } ->
-    let converted = List.map (expression_of ~declared ~like) arguments in
+    let converted = List.map (expression_of ~name_union ~declared ~like) arguments in
     if List.mem None converted then None
     else Some { like with shape = Type_apply { constructor; arguments = List.filter_map Fun.id converted } }
-  | Checked_type.Tag_union _ | Checked_type.Record _ -> Option.bind (Equality.resolve declared t) named
+  | Checked_type.Tag_union { tags; union_is_open = false } -> (
+    match Equality.resolve declared t with
+    | Some q -> named q
+    | None -> Option.bind (name_union tags) named)
+  | Checked_type.Record _ -> Option.bind (Equality.resolve declared t) named
   | _ -> None
 
 (* The new declarations for [m]'s reached definitions, given the shapes
@@ -45,25 +49,52 @@ let name_types names ~types ~declared ~known_shapes ~pairs (m : roc_module) =
       List.iter
         (fun (e : expression) ->
           match e.shape with
-          | Tag tag when tag <> "True" && tag <> "False" -> (
-            (* A local union of bare tags no declared type has (`Err(NotStatic)`):
-               a named variant, `<function>_<its tags>`. *)
+          | (Tag _ | Call { callee = { shape = Tag _; _ }; _ }) when (match e.shape with Tag ("True" | "False" | "Ok" | "Err") | Call { callee = { shape = Tag ("Ok" | "Err"); _ }; _ } -> false | _ -> true) -> (
+            (* A local union no declared type has (`Err(NotStatic)`,
+               `Refused("...")`): a named variant, `<function>_<its tags>`. *)
             match Option.bind e.span (Checked_types.expression_type types) with
             | Some (Checked_type.Tag_union { tags; _ } as t)
-              when tags <> [] && List.for_all (fun (_, payloads) -> payloads = []) tags && Equality.resolve declared t = None ->
+              when tags <> [] && Equality.resolve declared t = None
+                   (* not a narrowing of a declared union (`[Unresolved]` of a Slot) *)
+                   && not
+                        (List.exists
+                           (fun (dd : Equality.declared) ->
+                             match dd.declaration.definition.shape with
+                             | Type_tag_union declared_tags ->
+                               List.for_all
+                                 (fun (tag, payloads) ->
+                                   List.exists
+                                     (fun (x : tag_type) ->
+                                       x.tag_name = tag
+                                       && List.length x.payload_types = List.length payloads
+                                       && List.for_all2 (Equality.payload_agrees ~declared ~module_name:dd.module_name) x.payload_types payloads)
+                                     declared_tags)
+                                 tags
+                             | _ -> false)
+                           declared)
+                   && List.for_all (fun (_, payloads) -> List.for_all (fun p -> expression_of ~declared ~like:e p <> None) payloads) tags ->
               let tag_names = List.sort compare (List.map fst tags) in
-              if not (Hashtbl.mem shapes tag_names) then begin
+              let tag_key = "|" :: tag_names in
+              if not (Hashtbl.mem shapes tag_key) then begin
                 let mechanical = snake_join (d.definition_name :: List.map Names.snake_case tag_names) in
                 let key = m.module_name ^ "." ^ mechanical in
                 let name = if Names.is_renamed names key then fst (Names.value names key) else mechanical in
-                Hashtbl.replace shapes tag_names name;
+                Hashtbl.replace shapes tag_key name;
                 added :=
                   {
                     type_declaration_span = e.span;
                     named_for = Some (Printf.sprintf "the union %s builds" d.definition_name);
                     type_name = name;
                     type_parameters = [];
-                    definition = { e with shape = Type_tag_union (List.map (fun t -> { tag_name = t; payload_types = [] }) tag_names) };
+                    definition =
+                      { e with
+                        shape =
+                          Type_tag_union
+                            (List.map
+                               (fun t ->
+                                 { tag_name = t;
+                                   payload_types = List.filter_map (fun p -> expression_of ~declared ~like:e p) (List.assoc t tags) })
+                               tag_names) };
                   }
                   :: !added
               end
@@ -81,11 +112,45 @@ let name_types names ~types ~declared ~known_shapes ~pairs (m : roc_module) =
                 || Hashtbl.mem shapes field_names
               in
               if not known then begin
-                let converted = List.map (fun (f, t) -> (f, expression_of ~declared ~like:e t)) fields in
+                let mechanical = snake_join (d.definition_name :: field_names) in
+                let key = m.module_name ^ "." ^ mechanical in
+                let name = if Names.is_renamed names key then fst (Names.value names key) else mechanical in
+                (* A field's union no declared type has (`[Named(Str), Unlabelled]`)
+                   is its own named variant, `<record>_<field>`. *)
+                let unions = ref [] in
+                let converted =
+                  List.map
+                    (fun (f, t) ->
+                      let name_union tags =
+                        let tag_key = "|" :: List.sort compare (List.map fst tags) in
+                        match Hashtbl.find_opt shapes tag_key with
+                        | Some existing -> Some (m.module_name ^ "." ^ existing)
+                        | None ->
+                        let payloads = List.map (fun (tag, ps) -> (tag, List.map (fun p -> expression_of ~declared ~like:e p) ps)) tags in
+                        if List.exists (fun (_, ps) -> List.mem None ps) payloads then None
+                        else
+                          let union_name = snake_join [ name; f ] in
+                          Hashtbl.replace shapes tag_key union_name;
+                          unions :=
+                            {
+                              type_declaration_span = e.span;
+                              named_for = Some (Printf.sprintf "the union in %s's field %s" name f);
+                              type_name = union_name;
+                              type_parameters = [];
+                              definition =
+                                { e with
+                                  shape =
+                                    Type_tag_union
+                                      (List.map (fun (tag, ps) -> { tag_name = tag; payload_types = List.filter_map Fun.id ps }) payloads) };
+                            }
+                            :: !unions;
+                          Some (m.module_name ^ "." ^ union_name)
+                      in
+                      (f, expression_of ~name_union ~declared ~like:e t))
+                    fields
+                in
                 if not (List.exists (fun (_, t) -> t = None) converted) then begin
-                  let mechanical = snake_join (d.definition_name :: field_names) in
-                  let key = m.module_name ^ "." ^ mechanical in
-                  let name = if Names.is_renamed names key then fst (Names.value names key) else mechanical in
+                  added := !unions @ !added;
                   Hashtbl.replace shapes field_names name;
                   ignore checked;
                   added :=

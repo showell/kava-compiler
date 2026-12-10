@@ -314,11 +314,11 @@ let lines = (lines_with_node (lines) (({ parent_id = (lines).count; field = "1";
 let id = (lines).count in
 let lines = (lines_with_block (lines) (({ parent_id = id; field = "block"; printed = block } : _ tree_child))) in
 let lines = (match handler with
-| Ast.Caught (clause) -> (begin
+| Caught (clause) -> (begin
 let opened = (lines_with_node (lines) (({ parent_id = id; field = "handler"; printed = "Caught" } : _ tree_child))) in
 (lines_with_catch_clause (opened) (({ parent_id = (opened).count; field = "1"; printed = clause } : _ tree_child)))
 end)
-| Ast.Uncaught -> ((lines_with_node (lines) (({ parent_id = id; field = "handler"; printed = "Uncaught" } : _ tree_child))))) in
+| Uncaught -> ((lines_with_node (lines) (({ parent_id = id; field = "handler"; printed = "Uncaught" } : _ tree_child))))) in
 (match finalizer with
 | Ast.Finally (finally_block) -> (begin
 let opened = (lines_with_node (lines) (({ parent_id = id; field = "finalizer"; printed = "Finally" } : _ tree_child))) in
@@ -851,3 +851,6 @@ let start = ({ out = ((header) ^ "\n"); count = 0 } : lines) in
 ((lines_with_block (start) (({ parent_id = 0; field = "program"; printed = program } : _ tree_child)))).out
 end)
 | Error (fault) -> ((Rstr.concat (((header) ^ "\n")) ((Token_lines.fault_line (fault))))))
+
+let unresolved_lines_of (text : Rstr.t) : Rstr.t =
+(lines_of ((Parser.unresolved_program_of (text))))

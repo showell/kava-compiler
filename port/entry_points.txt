@@ -2,8 +2,5 @@
 # line. A layer translates only what these reach (docs/PLAN.md).
 # The tree printer, as the tree oracles use it.
 AstLines.lines_of
-# The parser before Resolve, as the tree-unresolved oracle uses it: on once
-# the parser's modules are in generated/ (until then a run of generated/
-# would call a Parser it doesn't have). Scratch runs of the parser layer
-# uncomment it.
-# AstLines.unresolved_lines_of
+# The parser before Resolve, as the tree-unresolved oracle uses it.
+AstLines.unresolved_lines_of

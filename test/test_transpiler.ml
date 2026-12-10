@@ -26,7 +26,7 @@ let node ?(line = 0) shape =
 
 let weights =
   [ ("keyword-rename", 1); ("long-function", 4); ("deep-nesting", 3); ("return-exception", 1);
-    ("default-on-missing", 3); ("checked-u64-sub", 2); ("append-in-loop", 2); ("fragment", 8); ("unit-as-data", 2); ("bare-preposition-name", 1); ("record-as-named-arguments", 2); ("unread-field", 2); ("dec-as-int", 2) ]
+    ("default-on-missing", 3); ("checked-u64-sub", 2); ("append-in-loop", 2); ("fragment", 8); ("unit-as-data", 2); ("bare-preposition-name", 1); ("record-as-named-arguments", 2); ("unread-field", 2); ("dec-as-int", 2); ("duplicate-shape", 2) ]
 
 (* An environment for module M; [types] are `(line, checked type)` pairs. *)
 let environment ?(types = []) ?(groups = []) () =
@@ -653,5 +653,16 @@ let () =
   check "a cut-over module's derived equality is equality.ml's" (Equality.reference ~cut_over:[ "Lex" ] ~from:"M" "Lex.Break" = "Equality.break_is_eq");
   check "a generated module's is that module's" (Equality.reference ~cut_over:[] ~from:"M" "Lex.Break" = "Lex.break_is_eq");
   check "in its own module it needs no qualifier" (Equality.reference ~cut_over:[] ~from:"Lex" "Lex.Break" = "break_is_eq");
+  (* A union shape resolves only to a declared union whose payloads agree. *)
+  let label_module =
+    { module_name = "A"; definitions = []; expects = 0;
+      type_declarations =
+        [ { type_declaration_span = None; named_for = None; type_name = "Label"; type_parameters = [];
+            definition = node (Type_tag_union [ { tag_name = "Named"; payload_types = [ node (Type_name "U64") ] }; { tag_name = "Unlabelled"; payload_types = [] } ]) } ] }
+  in
+  let label_declared = Equality.declared_types [ label_module ] in
+  let label_shape payload = Checked_type.Tag_union { tags = [ ("Named", [ Checked_type.Named payload ]); ("Unlabelled", []) ]; union_is_open = false } in
+  check "a shape whose payloads agree resolves" (Equality.resolve label_declared (label_shape "U64") = Some "A.Label");
+  check "a shape whose payloads differ (Named(Str)) does not" (Equality.resolve label_declared (label_shape "Str") = None);
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

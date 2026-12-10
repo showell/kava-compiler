@@ -414,12 +414,7 @@ let union_of environment = function
                   t.tag_name = tag
                   && List.length t.payload_types = List.length payloads
                   (* builtin payloads must agree: Named(Str) is not Named(U64) *)
-                  && List.for_all2
-                       (fun (declared_payload : type_expression) (checked : Checked_type.t) ->
-                         match (declared_payload.shape, checked) with
-                         | Type_name a, Named b when not (String.contains a '.') && not (String.contains b '.') -> a = b
-                         | _ -> true)
-                       t.payload_types payloads)
+                  && List.for_all2 (Equality.payload_agrees ~declared:environment.equality_declared ~module_name:d.module_name) t.payload_types payloads)
                 declared_tags)
             tags
         | _ -> false
@@ -544,6 +539,50 @@ let derived_equality environment (t : Checked_type.t) =
     if not (List.mem qualified environment.equality_wanted) then
       environment.equality_wanted <- environment.equality_wanted @ [ qualified ];
     Some (Equality.reference ~cut_over:environment.cut_over ~from:environment.module_name qualified)
+
+(* A record of one declared type where Roc's structural types let another
+   of the same shape stand (Lexer.TokenPlace where Ast.Where is due): the
+   value repacked field by field, with a duplicate-shape marker. *)
+let repacked environment ~(value : expression) ~expected text =
+  (* A shape the checker printed is the declared record it resolves to. *)
+  let expected =
+    match expected with
+    | Checked_type.Record _ -> (match record_alias environment expected with Some r -> Checked_type.Named r.roc_name | None -> expected)
+    | _ -> expected
+  in
+  (* A field read is its record's declared field type (the checker prints
+     the shape, which can't say which of two same-shaped records it is). *)
+  let given =
+    match value.shape with
+    | Field_access { record; field } -> (
+      match Option.bind (value_type environment record) (fun r -> match r with Checked_type.Named _ | Applied _ -> declared_field_type environment field r | _ -> None) with
+      | Some t -> Some t
+      | None -> value_type environment value)
+    | _ -> value_type environment value
+  in
+  match (given, expected) with
+  | Some (Named given), Named wanted when given <> wanted -> (
+    let fields_of q =
+      List.find_map
+        (fun (d : Equality.declared) ->
+          if d.qualified <> q then None
+          else match d.declaration.definition.shape with
+            | Type_record fields -> Some (List.sort compare (List.map (fun f -> f.field_name) fields))
+            | _ -> None)
+        environment.equality_declared
+    in
+    match (fields_of given, fields_of wanted, record_alias environment (Named wanted)) with
+    | Some a, Some b, Some { ocaml_type; roc_name; _ } when a = b ->
+      let given_alias = record_alias environment (Named given) in
+      let given_roc = match given_alias with Some r -> r.roc_name | None -> given in
+      let given_type = match given_alias with Some r -> r.ocaml_type | None -> "_" in
+      marker environment "duplicate-shape" value (Printf.sprintf "%s repacked as %s, the same shape" given wanted)
+      ^ Printf.sprintf "(let repacked : %s = %s in ({ %s } : %s))" given_type text
+          (String.concat "; "
+             (List.map (fun f -> field_name environment ~roc_type:roc_name f ^ " = repacked." ^ field_name environment ~roc_type:given_roc f) a))
+          ocaml_type
+    | _ -> text)
+  | _ -> text
 
 (* A marker when Roc's `{}` is used as data: an argument or a list item. *)
 let unit_as_data environment node (items : expression list) =
@@ -1001,6 +1040,14 @@ let rec expression environment (e : expression) : string option =
         | Some equality ->
           let* texts = all (List.map read (receiver :: arguments)) in
           call ~operands:(receiver :: arguments) [ "~eq:" ^ equality ] texts)
+      | "append", [ item ] -> (
+        (* The item takes the list's item type, repacked if Roc let a same-shaped record stand. *)
+        let* texts = all (List.map read [ receiver; item ]) in
+        match receiver_type with
+        | Some (Applied { constructor = "List"; arguments = [ expected ] }) ->
+          let texts = [ List.nth texts 0; repacked environment ~value:item ~expected (List.nth texts 1) ] in
+          call ~operands:[ receiver; item ] [] texts
+        | _ -> call ~operands:[ receiver; item ] [] texts)
       | _ ->
         let* texts = all (List.map read (receiver :: arguments)) in
         call ~operands:(receiver :: arguments) [] texts))
@@ -1161,7 +1208,17 @@ let rec expression environment (e : expression) : string option =
         let* texts = all (List.map read operands) in
         let lets, texts = in_source_order operands texts in
         let base_text, value_texts = if base = None then (None, texts) else (Some (List.hd texts), List.tl texts) in
-        let fields = List.map2 (fun f v -> field_name environment ~roc_type:roc_name f.label ^ " = " ^ v) fields value_texts in
+        let fields =
+          List.map2
+            (fun f v ->
+              let v =
+                match Option.bind (Some checked) (declared_field_type environment f.label) with
+                | Some expected -> repacked environment ~value:f.value ~expected v
+                | None -> v
+              in
+              field_name environment ~roc_type:roc_name f.label ^ " = " ^ v)
+            fields value_texts
+        in
         let with_base = match base_text with None -> "" | Some b -> parenthesized b ^ " with " in
         Some (with_lets lets (Printf.sprintf "({ %s%s } : %s)" with_base (String.concat "; " fields) ocaml_type))))
   | Tuple items ->
@@ -1574,6 +1631,34 @@ let type_declaration environment (d : type_declaration) =
   let* body =
     match d.definition.shape with
     | Type_record [] -> Some "unit"
+    | Type_record fields
+      when List.exists
+             (fun (q, alias_fields) ->
+               alias_fields = List.sort compare (List.map (fun f -> f.field_name) fields)
+               && List.mem (String.sub q 0 (String.index q '.')) environment.cut_over)
+             environment.imported_aliases ->
+      (* Roc's aliases are structural, so a record a cut-over module declares
+         with the same fields is the same type: OCaml says so with a type
+         equation (`type source_position = Lexer.token_place = { ... }`). *)
+      let q, _ =
+        List.find
+          (fun (q, alias_fields) ->
+            alias_fields = List.sort compare (List.map (fun f -> f.field_name) fields)
+            && List.mem (String.sub q 0 (String.index q '.')) environment.cut_over)
+          environment.imported_aliases
+      in
+      let at = String.index q '.' in
+      let path = ocaml_module (String.sub q 0 at) ^ "." ^ Names.type_name environment.names (String.sub q (at + 1) (String.length q - at - 1)) in
+      let roc_type = environment.module_name ^ "." ^ d.type_name in
+      let* fields =
+        all
+          (List.map
+             (fun f -> Option.map (fun ty -> field_name environment ~roc_type f.field_name ^ " : " ^ ty) (type_text environment f.field_type))
+             fields)
+      in
+      Some
+        (marker environment "duplicate-shape" d.definition (Printf.sprintf "the same shape as %s" q)
+        ^ path ^ " = { " ^ String.concat "; " fields ^ " }")
     | Type_record fields ->
       (* A declared record's fields, through names.txt's `Module.Type:field` lines. *)
       let roc_type = environment.module_name ^ "." ^ d.type_name in

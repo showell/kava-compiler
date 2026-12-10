@@ -74,7 +74,17 @@ let run ~roc_path ~flat_path ~types_path ~port_folder ~roc_version ~out_path =
       List.partition (fun (d : Syntax.definition) -> is_reachable whole_module.module_name d.definition_name)
         whole_module.definitions
     in
-    let roc_module, named = Anonymous_types.name_types names { whole_module with definitions = reached } in
+    (* The unions the run's other modules declare or name, so one shape gets one type. *)
+    let known =
+      List.filter_map
+        (fun (d : Equality.declared) ->
+          match d.declaration.definition.shape with
+          | Syntax.Type_tag_union tags when d.module_name <> whole_module.module_name ->
+            Some (d.qualified, List.sort compare (List.map (fun (t : Syntax.tag_type) -> t.tag_name) tags))
+          | _ -> None)
+        equality_declared
+    in
+    let roc_module, named = Anonymous_types.name_types ~known names { whole_module with definitions = reached } in
     (* Local anonymous records, named by place (local_records.ml). *)
     let local_records =
       Local_records.name_types names ~types:index ~declared:equality_declared
@@ -148,7 +158,12 @@ let run ~roc_path ~flat_path ~types_path ~port_folder ~roc_version ~out_path =
                         List.sort compare (List.map (fun (t : Syntax.tag_type) -> t.tag_name) tags) )
                   | _ -> None)
                 (if l.roc_module.module_name = roc_module.module_name then roc_module.type_declarations
-                 else l.roc_module.type_declarations))
+                 else
+                   (* the other modules' declarations with their named anonymous types *)
+                   List.filter_map
+                     (fun (d : Equality.declared) ->
+                       if d.module_name = l.roc_module.module_name then Some d.declaration else None)
+                     equality_declared))
             layer;
         is_printer =
           List.mem roc_module.module_name

@@ -3,7 +3,9 @@
 
 open Roc
 
-type source_position = { line : int; column : int }
+type source_position = 
+(* port-suspect 2 duplicate-shape: the same shape as Lexer.TokenPlace (Roc line 22) *)
+Lexer.token_place = { line : int; column : int }
 
 type binary_operator = Add | Subtract | Multiply | Divide | Remainder | Power | Strict_equal | Strict_not_equal | Less | Less_or_equal | Greater | Greater_or_equal | Bit_and | Bit_or | Bit_exclusive_or | Shift_left | Shift_right | Shift_right_unsigned
 
@@ -105,4 +107,46 @@ type library = Core | Canvas
 
 type program = block
 
+let binding_is_eq (a : binding) (b : binding) =
+match (a, b) with
+| Let, Let -> true
+| Const, Const -> true
+| Self_name, Self_name -> true
+| _ -> false
 
+let rec pattern_names (pattern : pattern) : Rstr.t Rlist.t =
+begin
+let rest_names = (fun rest ->
+(match rest with
+| Rest_of (inner) -> ((pattern_names (inner)))
+| No_rest -> (Rlist.empty))) in
+(match pattern with
+| Leaf (To_name (name, _, _)) -> ((Rlist.of_list [ name ]))
+| Leaf (_) -> (Rlist.empty)
+| Array_pattern (items, rest) -> (begin
+let names = ref (Rlist.empty) in
+Rlist.iter (items) (fun item ->
+begin
+(match item with
+| Item (inner, _) -> (begin
+names := 
+(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 200) *)
+(Rlist.concat (!names) ((pattern_names (inner))));
+()
+end)
+| Hole -> (()))
+end);
+(Rlist.concat (!names) ((rest_names (rest))))
+end)
+| Object_pattern (properties, rest) -> (begin
+let names = (Rlist.empty) in
+let names = Rlist.fold_left (fun names property ->
+begin
+let names = 
+(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 210) *)
+(Rlist.concat (names) ((pattern_names ((property : property_pattern).property_pattern_pattern)))) in
+names
+end) names (properties) in
+(Rlist.concat (names) ((rest_names (rest))))
+end))
+end

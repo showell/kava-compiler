@@ -11,6 +11,9 @@ open Syntax
 (* A declared type of the run, by its qualified Roc name (`Lexer.TokenKind`). *)
 type declared = { qualified : string; module_name : string; declaration : type_declaration }
 
+(* Whether a declared payload type agrees with the checker's: names compared
+   when both are names (a declared unqualified name is its module's). *)
+
 let declared_types (modules : roc_module list) =
   List.concat_map
     (fun (m : roc_module) ->
@@ -21,7 +24,28 @@ let declared_types (modules : roc_module list) =
 
 (* The declared type a checked type is: by name, or the union or record
    shape exactly one declared type has. *)
-let resolve declared (t : Checked_type.t) =
+let rec payload_agrees ?(declared = []) ~module_name (declared_payload : type_expression) (checked : Checked_type.t) =
+  let qualify n =
+    if String.contains n '.' || List.mem n [ "U8"; "U32"; "U64"; "I64"; "F64"; "Str"; "Bool"; "Dec" ] then n
+    else module_name ^ "." ^ n
+  in
+  match (declared_payload.shape, checked) with
+  | Type_name a, Checked_type.Named b -> qualify a = b
+  (* a union payload the checker printed as its shape: the declared union it is *)
+  | Type_name a, Checked_type.Tag_union { tags; _ } when declared <> [] -> (
+    match resolve declared checked with
+    | Some q -> q = qualify a
+    | None -> (
+      (* narrowed (`[Unresolved]` for a Slot): its tags are among the declared union's *)
+      match List.find_opt (fun d -> d.qualified = qualify a) declared with
+      | Some { declaration = { definition = { shape = Type_tag_union declared_tags; _ }; _ }; _ } ->
+        List.for_all (fun (tag, _) -> List.exists (fun (t : tag_type) -> t.tag_name = tag) declared_tags) tags
+      | _ -> false))
+  | Type_name a, Checked_type.Record _ when declared <> [] -> resolve declared checked = Some (qualify a)
+  | _ -> true
+
+and resolve declared (t : Checked_type.t) =
+  let payload_agrees = payload_agrees ~declared in
   let one fits = match List.filter fits declared with [ d ] -> Some d.qualified | _ -> None in
   match t with
   | Checked_type.Named name when List.exists (fun d -> d.qualified = name) declared -> Some name
@@ -29,7 +53,18 @@ let resolve declared (t : Checked_type.t) =
     let names = List.sort compare (List.map fst tags) in
     one (fun d ->
         match d.declaration.definition.shape with
-        | Type_tag_union declared_tags -> List.sort compare (List.map (fun t -> t.tag_name) declared_tags) = names
+        | Type_tag_union declared_tags ->
+          List.sort compare (List.map (fun t -> t.tag_name) declared_tags) = names
+          (* and each payload agrees where both name a builtin: Named(Str) is not Named(U64) *)
+          && List.for_all
+               (fun (tag, payloads) ->
+                 List.exists
+                   (fun (t : tag_type) ->
+                     t.tag_name = tag
+                     && List.length t.payload_types = List.length payloads
+                     && List.for_all2 (payload_agrees ~module_name:d.module_name) t.payload_types payloads)
+                   declared_tags)
+               tags
         | _ -> false)
   | Checked_type.Record { fields; record_is_open = false } ->
     let names = List.sort compare (List.map fst fields) in

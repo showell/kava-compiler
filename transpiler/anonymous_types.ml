@@ -24,7 +24,7 @@ let synthetic ~name ~named_for ~(like : _ located) definition =
 (* Field names of a record shape, sorted: the shape's identity. *)
 let shape_of fields = List.sort compare (List.map (fun f -> f.field_name) fields)
 
-let name_types names (m : roc_module) =
+let name_types ?(known = []) names (m : roc_module) =
   let added = ref [] in
   let shapes = Hashtbl.create 16 in
   let reference (like : _ located) name = { like with shape = Type_name (m.module_name ^ "." ^ name) } in
@@ -89,6 +89,17 @@ let name_types names (m : roc_module) =
     | Type_apply { constructor = "Try"; arguments = [ ok; error ] } ->
       (* A Try's error union is `<place>_error` (a named ordinary variant). *)
       { t with shape = Type_apply { constructor = "Try"; arguments = [ name_records function_name role ok; name_records function_name "error" error ] } }
+    | Type_tag_union tags
+      when List.exists
+             (fun ((_ : string), known_tags) -> known_tags = List.sort compare (List.map (fun (t : tag_type) -> t.tag_name) tags))
+             known ->
+      (* A union another module already declares (or names): that type, the same shape. *)
+      let q, _ =
+        List.find
+          (fun ((_ : string), known_tags) -> known_tags = List.sort compare (List.map (fun (t : tag_type) -> t.tag_name) tags))
+          known
+      in
+      { t with shape = Type_name q }
     | Type_tag_union _ ->
       let mechanical = snake_join [ function_name; role ] in
       let name = chosen names ~key:(m.module_name ^ "." ^ function_name ^ "." ^ role) ~mechanical in
