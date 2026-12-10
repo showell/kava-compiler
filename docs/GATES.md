@@ -1,6 +1,6 @@
 # The gates
 
-Four gates and one report, run by one script, `gates.shale` at the
+Four gates and two reports, run by one script, `gates.shale` at the
 repository's root (beside `dune-project`, as the one entry a merge runs;
 `scripts/` holds what runs on demand), in under a minute. Every gate names the risk it covers,
 what it costs and when it runs. A check that can't name its risk doesn't
@@ -81,6 +81,37 @@ any differ it prints one warning line, "the Roc parser moved; run
 scripts/refresh_oracles.shale", and goes on. Without a roc-js-interpreter
 checkout beside this one it says so and goes on. The check retires at the
 cutover.
+
+## The number divergence report, not a gate
+
+The port holds Roc's numbers pragmatically (docs/PLAN.md, docs/builtins.md):
+U64 and I64 in OCaml's 63-bit int, Dec as an int where it is only ever a
+whole number, and F64's texts by the library's own rules. Those are the
+places its numbers can differ from Roc's, and `gates.shale` names them on
+every run in one line, which never fails:
+
+    --   numbers: 73 sites where the port's numbers can diverge from Roc's (past 63 bits 57, unsupported 2, dec-as-int 7, checked-u64-sub 5, F64 text 2) in 7 modules; none reached by an oracle past 63 bits (gate 3 matches all); the list: shale scripts/number_divergence.shale
+
+`scripts/number_divergence.shale` (no arguments) prints the full list: for
+each kind, what an oracle can say about it, then each module's count and
+its sites by line. It reads the code as it is, so nothing in it is held:
+
+- **past 63 bits**: a call, in `generated/` or `compiler/`, of a library
+  function that raises `Crash.past_63_bits` (found by reading `lib/`, so a
+  new one is counted without editing the script). Roc goes on there; the
+  port stops.
+- **unsupported**: the same for `Crash.unsupported` (the exponent and radix
+  forms of `I64.from_str`, `F64.from_str`'s leftovers).
+- **dec-as-int** and **checked-u64-sub**: the transpiler's markers.
+- **F64 text**: `F64.to_str` and `F64.from_str`, whose rules the library
+  writes itself.
+
+What the oracles say: a site past 63 bits or unsupported that an input
+reached would raise Crash where Roc gives a value, and gate 3 would fail,
+so while gate 3 passes no oracle input reaches one. Whether an input
+reaches `F64.to_str` (only NumberText's texts; trees print numbers as
+bits) is not measured: the oracles carry no per-site coverage.
+Covering it would take a counting build of the library; ask before adding one.
 
 ## The coverage report, not a gate
 

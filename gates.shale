@@ -9,7 +9,8 @@
 -- unresolved trees and resolved trees with every oracle, gate 4 runs the transpiler again and requires
 -- generated/ byte for byte; any failing stops the run. The freshness line
 -- warns when the Roc parser has moved since the oracles were written, and
--- never fails.
+-- never fails. The numbers line counts the sites where the port's numbers
+-- can diverge from Roc's (scripts/number_divergence.shale), and never fails.
 -- It lives at the root, beside dune-project, since it is the one entry a
 -- merge runs; scripts/ holds what runs on demand.
 
@@ -132,6 +133,9 @@ function main()
   compare_oracles()
   fresh()
   freshness()
+  -- The number divergence report's one line (docs/GATES.md): never fails.
+  local numbers = run({"shale", "scripts/number_divergence.shale", "summary=1"}, {timeout_ms = 60000, tail = 3, not_re = "^── "})
+  if numbers.code == 0 then print(trim(numbers.out)) else print("WARN the number divergence report stopped (it fails nothing)") end
   if COVERAGE then
     local r = run({"shale", "scripts/oracle_coverage.shale"}, {timeout_ms = 300000, tail = 200, not_re = "^── "})
     print(r.out)

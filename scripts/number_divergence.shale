@@ -1,0 +1,141 @@
+-- budget: steps=50000000
+-- scripts/number_divergence.shale: every place the port's numbers can
+-- diverge from Roc's, found in the code as it is now (docs/GATES.md, "The
+-- number divergence report"). It never fails. From the repository's root:
+--
+--   shale scripts/number_divergence.shale              the full list
+--   shale scripts/number_divergence.shale summary=1    one line (gates.shale)
+--
+-- The kinds, and where each is found:
+--   past 63 bits     a call, in generated/ or compiler/, of a support library
+--                    function that raises Crash.past_63_bits (read from lib/:
+--                    each top-level `let` whose body names it), where Roc goes
+--                    on with a 64-bit value
+--   unsupported      the same for Crash.unsupported (I64.from_str's exponent
+--                    and radix forms), where Roc reads the text
+--   dec-as-int       the transpiler's marker: a number Roc defaults to Dec,
+--                    held as an int (whole numbers only)
+--   checked-u64-sub  the transpiler's marker: a U64 `-` that crashes below 0,
+--                    as Roc does
+--   F64 text         a call of F64.to_str or F64.from_str, whose rules the
+--                    library writes itself (docs/builtins.md)
+
+const WHO = "scripts/number_divergence.shale"
+const SUMMARY = arg("summary", false)
+const FOLDERS = {"generated", "compiler"}
+const KINDS = {"past 63 bits", "unsupported", "dec-as-int", "checked-u64-sub", "F64 text"}
+
+-- Whether an oracle input can reach each kind's divergence.
+function reach(kind)
+  if kind == "past 63 bits" or kind == "unsupported" then
+    return "no oracle input reaches it: there the port raises Crash where Roc goes on, so gate 3, which matches every oracle, would fail"
+  elseif kind == "dec-as-int" then
+    return "a whole number in both; it diverges only past 63 bits, where its I64 operator crashes (past 63 bits)"
+  elseif kind == "checked-u64-sub" then
+    return "the same crash as Roc's, below 0 (the crash's text differs); a crash writes no oracle"
+  end
+  return "the library's own rules, held to Roc's repl outputs by test/test_roc.ml; F64.from_str reads every number token, so the token oracles exercise it; trees print numbers as bits, so F64.to_str is taken only for NumberText's texts, and whether an oracle does is not measured"
+end
+
+-- Each support library function that raises [crash], as `U64.plus`.
+function raising(crash)
+  local found = {}
+  for p in sort(glob("lib/*.ml")) do
+    local module_name = upper(sub(basename(p), 1, 1)) .. sub(basename(p), 2, -4)
+    if module_name ~= "Crash" then
+      local current = nil
+      for l in lines(read(p)) do
+        local m = re_find(l, "^let (?:rec )?([a-z_0-9]+)")
+        if m ~= nil then
+          current = m.groups[1]
+        elseif re_find(l, "^(type|exception|\\(\\*)") ~= nil then
+          current = nil
+        end
+        if current ~= nil and contains(l, crash) then
+          local name = module_name .. "." .. current
+          if #found == 0 or found[#found] ~= name then push(found, name) end
+        end
+      end
+    end
+  end
+  return unique(found)
+end
+
+-- Every site, as {kind, module, line, text}.
+function sites()
+  local past = raising("past_63_bits")
+  local unsupported = raising("Crash.unsupported")
+  local found = {}
+  for folder in FOLDERS do
+    for p in sort(glob(folder .. "/*.ml")) do
+      local n = 0
+      for whole in lines(read(p)) do
+        n = n + 1
+        -- A string's text (a crash's message) names no call.
+        local l = re_replace(whole, "\"([^\"\\\\]|\\\\.)*\"", "\"\"")
+        local place = folder .. "/" .. basename(p)
+        if contains(l, "64.") then
+          for name in past do
+            if re_find(l, "\\b" .. re_replace(name, "\\.", "\\.") .. "\\b") ~= nil then push(found, {kind = "past 63 bits", place = place, line = n, what = name}) end
+          end
+          for name in unsupported do
+            if re_find(l, "\\b" .. re_replace(name, "\\.", "\\.") .. "\\b") ~= nil then push(found, {kind = "unsupported", place = place, line = n, what = name}) end
+          end
+          if contains(l, "F64.to_str") then push(found, {kind = "F64 text", place = place, line = n, what = "F64.to_str"}) end
+          if contains(l, "F64.from_str") then push(found, {kind = "F64 text", place = place, line = n, what = "F64.from_str"}) end
+        end
+        if contains(whole, "port-suspect") then
+          if contains(whole, " dec-as-int:") then push(found, {kind = "dec-as-int", place = place, line = n, what = "marker"}) end
+          if contains(whole, " checked-u64-sub:") then push(found, {kind = "checked-u64-sub", place = place, line = n, what = "marker"}) end
+        end
+      end
+    end
+  end
+  return found
+end
+
+function main()
+  local found = sites()
+  local by_kind = {}
+  local modules = {}
+  for k in KINDS do by_kind[k] = 0 end
+  for s in found do
+    by_kind[s.kind] = by_kind[s.kind] + 1
+    push(modules, s.place)
+  end
+  local counts = {}
+  for k in KINDS do push(counts, k .. " " .. by_kind[k]) end
+  if SUMMARY then
+    print("--   numbers: " .. #found .. " sites where the port's numbers can diverge from Roc's (" .. join(counts, ", ") .. ") in " .. #unique(modules) .. " modules; none reached by an oracle past 63 bits (gate 3 matches all); the list: shale scripts/number_divergence.shale")
+    return nil
+  end
+  print(WHO .. ": " .. #found .. " sites where the port's numbers can diverge from Roc's (" .. join(counts, ", ") .. ")")
+  print("past 63 bits: " .. join(raising("past_63_bits"), ", "))
+  print("unsupported: " .. join(raising("Crash.unsupported"), ", "))
+  for k in KINDS do
+    print("")
+    print("== " .. k .. ": " .. by_kind[k] .. " sites")
+    print("   oracles: " .. reach(k))
+    local per = {}
+    local names = {}
+    for s in found do
+      if s.kind == k then
+        if not has_key(per, s.place) then
+          per[s.place] = 0
+          push(names, s.place)
+        end
+        per[s.place] = per[s.place] + 1
+      end
+    end
+    for m in sort(names) do
+      local lines_here = {}
+      for s in found do
+        if s.kind == k and s.place == m then push(lines_here, s.line .. " " .. s.what) end
+      end
+      print("   " .. m .. ": " .. per[m] .. "  (" .. join(lines_here, "; ") .. ")")
+    end
+  end
+  return nil
+end
+
+main()
