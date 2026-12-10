@@ -29,6 +29,11 @@ let () =
   check "an arrow function's start" (Parser_basics.is_arrow_start (state_of "(a, [b]) => c"));
   check "a parenthesized operand is no arrow's start" (not (Parser_basics.is_arrow_start (state_of "(a) + b")));
   check "an unclosed bracket's close is the end token" (Parser_basics.matching_close (state_of "[a, b") = 4);
+  check "a close of any kind closes the innermost open bracket, as the Roc counts" (Parser_basics.matching_close (state_of "(a] b)") = 2);
+  check "an inner bracket's close skips the outer's" (Parser_basics.matching_close (Parser_basics.next_state (state_of "[(a), b]")) = 3);
+  check "a close before any open closes nothing" (Parser_basics.matching_close (Parser_basics.next_state (state_of ") (a)")) = 3);
+  check "matching_close refuses a token that opens no bracket"
+    (match Parser_basics.matching_close (state_of "a (b)") with _ -> false | exception Invalid_argument _ -> true);
   check "after an unclosed pattern: the end token, never past it" ((Parser_basics.after_binding (state_of "[a, b")).token_index = 4);
   check "after a closed pattern: the token past its close" ((Parser_basics.after_binding (state_of "[a] = b")).token_index = 3);
   check "a pattern assignment" (Parser_basics.is_pattern_assignment (state_of "[a] = b"));
