@@ -491,8 +491,9 @@ at each:
   as Option.map instead, being no work once Ast had options.
 - reports/shape_census.txt is gone: both its findings are done.
 
-**Held counts:** markers 0; census retired; number report 36; gates.shale
-about 2 s (gate 3's one compare under 1 s); compiler checks 190.
+**Held counts at the ast-reshape merge:** markers 0; census retired;
+number report 36; gates.shale about 2 s; compiler checks 190. Superseded
+by the gates-harden counts below.
 
 **What's next, not started:** the lexer (still the transpiler's shape:
 U8 comparisons, refs, Rlist scans); the printer's field bindings, which
@@ -521,3 +522,17 @@ keep the old prefixed names as locals; Ast's `Rstr.t`, which is `string`.
   that wanted `= `. Build after each pass and grep for the old names.
 - Fields shared by records of one recursive type raise warning 30 (off in
   compiler/dune); the printer binds each to a distinct local name.
+## Handoff: the gates hardened (the gates-harden branch)
+
+**Done.** Gate 3 gained an oracle digest over oracles/inputs and
+oracles/extra, the token invariants (an oracle-free check of every
+input's tokens, punctuator splitting included), the cut fuzz, a time
+bound on the compare, and stricter counts (matched == total == MANIFEST's
+inputs > 0, files, no orphans). Every fault text kava can be given has an
+oracle beside a near miss (oracles/extra). Freshness watches Kava.roc,
+roc-version and the corpus. docs/GATES.md has each check and its plant.
+
+**Held counts:** markers 0; number report 42 (other raise 6 new);
+gates.shale about 4 s (gate 3 about 3 s, the cut fuzz 2 s of it); 1363
+inputs, 2726 oracle files; fault texts 111 declared, 108 in an oracle, 2
+test only (unreachable through kava), 1 never; compiler checks 191.
