@@ -3,7 +3,7 @@
    layer by layer"). *)
 
 (* The parser's state and its small steps: the current token, lookahead,
-   the shared fault texts, and the lookups of a bracket's matching close
+   the shared fault texts (and Property_refusal's as faults), and the lookups of a bracket's matching close
    (a table built once, [close_indices]). The token index and the function
    count are plain ints (docs/GATES.md, the number divergence report): they
    count tokens of a text in memory, so they never come near 2^62. *)
@@ -74,8 +74,6 @@ let start (tokens : Lexer.token list) ~(class_names : string list) : state =
   if count > 0 && tokens.(count - 1).kind = End then
     { tokens; close_indices = bracket_close_indices tokens; token_index = 0; functions = 0; enclosing = []; class_names = String_set.of_list class_names; classes = String_map.empty; receiver = Outside_members }
   else invalid_arg "Parser_basics.start: the tokens must end with End"
-
-type refusal = Accessors | Generators | Computed_names | Private_names | Colon_expected
 
 (* Whether [name] is a class's name, declared anywhere in the program. *)
 let is_class_name (parser : state) name : bool = String_set.mem name parser.class_names
@@ -237,15 +235,9 @@ let refuse_operator parser (puncts : string list) why =
   | Punct text when List.mem text puncts -> Error (fault_here parser (why ^ " (`" ^ text ^ "`)"))
   | _ -> Ok ()
 
-let refusal_text refusal =
-  match refusal with
-  | Accessors -> "unsupported: getters, setters and async methods"
-  | Generators -> "unsupported: generators"
-  | Computed_names -> "unsupported: computed property names"
-  | Private_names -> "unsupported: private names"
-  | Colon_expected -> "expected `:` after a property's name"
-
-let refusal_here parser refusal : ('a, Lexer.fault) result = Error (fault_here parser (refusal_text refusal))
+(* A shared property refusal as a fault at the current token. *)
+let refusal_here parser (refusal : Property_refusal.t) : ('a, Lexer.fault) result =
+  Error (fault_here parser (Property_refusal.refusal_text refusal))
 
 let property_name parser : (string * state, Lexer.fault) result =
   match (current_token parser).kind with

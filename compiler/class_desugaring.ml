@@ -79,11 +79,11 @@ let class_refusal refusal =
   | Never_ends -> "a class that never ends (expected `}`)"
   | Two_constructors -> "SyntaxError: A class may only have one constructor"
   | Two_statics name -> "unsupported: two static methods named `" ^ name ^ "`"
-  | Accessors -> Parser_basics.refusal_text Accessors
+  | Accessors -> Property_refusal.refusal_text Accessors
   | Fields -> "unsupported: class fields (set them on `this` in the constructor)"
   | Private -> "unsupported: private fields and methods (`#`)"
   | Computed_names -> "unsupported: computed method names"
-  | Generators -> Parser_basics.refusal_text Generators
+  | Generators -> Property_refusal.refusal_text Generators
   | Static_blocks -> "unsupported: static blocks"
   | Named_by_literal -> "unsupported: a method named by anything but a name"
   | Returns_value -> "unsupported: a constructor that returns a value"

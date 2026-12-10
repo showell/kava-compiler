@@ -1,8 +1,8 @@
 ; The compiler's OCaml past its cutover (docs/PLAN.md, "The cutover, layer
 ; by layer"): written first by the transpiler, now owned and improved by hand.
 ; The resolved-tree oracle is its regression test (gate 3). The lexer
-; layer: lexer.ml. The parser layer: ast, number_text, parser_basics,
-; parser, class_desugaring, scope_layout and the printer ast_lines. The
+; layer: lexer.ml. The parser layer: ast, number_text, property_refusal,
+; parser_basics, parser, class_desugaring, scope_layout and the printer ast_lines. The
 ; resolver: resolve. Warning 30 is off: Ast's records share field names
 ; (statements, names, body, position), each read through its type.
 (library
