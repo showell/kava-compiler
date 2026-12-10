@@ -861,10 +861,6 @@ let rec ref_vars (e : expression) =
     @ List.concat_map ref_vars (List.concat_map statement_parts statements)
   | _ -> inside
 
-(* Roc evaluates operands left to right, and OCaml's arguments right to
-   left: when two or more may raise, each that may is bound first, in
-   source order, so the first failure is Roc's. The texts come back with
-   those operands named. *)
 (* A method call's receiver type, by which it dispatches: a list alias
    (`Parser.Level`) dispatches as its list. *)
 let method_receiver_type environment receiver =
@@ -888,13 +884,19 @@ let method_builtin environment (e : expression) =
     | _ -> None)
   | _ -> None
 
+(* Roc evaluates operands left to right, and OCaml's arguments right to
+   left: the operands Totality.operands_to_bind names (two or more that
+   may raise, or all where one assigns an outer var) are bound first, in
+   source order, so the first failure and every effect are Roc's. The texts
+   come back with those operands named. *)
 let in_source_order environment (operands : expression list) texts =
-  let may_fail = Totality.may_raise environment.totality ~builtin_of:(method_builtin environment) in
-  let failing = List.length (List.filter may_fail operands) in
-  if failing < 2 then ("", texts)
+  let to_bind = Totality.operands_to_bind environment.totality ~builtin_of:(method_builtin environment) operands in
+  if not (List.mem true to_bind) then ("", texts)
   else
-    let bound = List.mapi (fun i (operand, text) -> if may_fail operand then (Some (i, text), Printf.sprintf "evaluated_%d" (i + 1)) else (None, text)) (List.combine operands texts) in
-    let lets = List.filter_map (fun (b, name) -> Option.map (fun (_, text) -> Printf.sprintf "let %s = %s in\n" name text) b) bound in
+    let bound =
+      List.mapi (fun i (bind, text) -> if bind then (Some text, Printf.sprintf "evaluated_%d" (i + 1)) else (None, text)) (List.combine to_bind texts)
+    in
+    let lets = List.filter_map (fun (b, name) -> Option.map (fun text -> Printf.sprintf "let %s = %s in\n" name text) b) bound in
     (String.concat "" lets, List.map snd bound)
 
 (* [body] after the source-order lets, parenthesized when there are any. *)
@@ -949,12 +951,26 @@ let rec expression environment (e : expression) : string option =
           ignore (read value);
           refuse_after_parts (Interpolation_of_type other))
     in
-    let pieces = List.map piece pieces in
-    if List.mem None pieces then None
-    else (
-      match List.filter_map Fun.id (List.filter_map Fun.id pieces) with
-      | [] -> Some "\"\""
-      | texts -> Some (parenthesized (String.concat " ^ " texts)))
+    let read_pieces = List.map piece pieces in
+    if List.mem None read_pieces then None
+    else
+      (* `^` evaluates right to left: the interpolated values go through
+         in_source_order, then back into their places. *)
+      let read_pieces = List.map Option.get read_pieces in
+      let values = List.filter_map (function Interpolation v -> Some v | Text _ -> None) pieces in
+      let value_texts =
+        List.filter_map (fun (p, r) -> match p with Interpolation _ -> r | Text _ -> None) (List.combine pieces read_pieces)
+      in
+      let lets, value_texts = in_source_order environment values value_texts in
+      let rec placed pieces read_pieces value_texts =
+        match (pieces, read_pieces, value_texts) with
+        | Interpolation _ :: pieces, _ :: read_pieces, v :: value_texts -> v :: placed pieces read_pieces value_texts
+        | Text _ :: pieces, r :: read_pieces, _ -> Option.to_list r @ placed pieces read_pieces value_texts
+        | _ -> []
+      in
+      (match placed pieces read_pieces value_texts with
+       | [] -> Some "\"\""
+       | texts -> Some (with_lets lets (parenthesized (String.concat " ^ " texts))))
   | Variable { qualifier = None; base } ->
     if is_var base then
       Some
@@ -1046,11 +1062,12 @@ let rec expression environment (e : expression) : string option =
         and len = List.find_opt (fun f -> f.label = "len") fields in
         match (start, len) with
         | Some start, Some len when List.length fields = 2 ->
-          let receiver = read receiver and start = read start.value and len = read len.value in
-          let* receiver = receiver in
-          let* start = start in
-          let* len = len in
-          call [ parenthesized receiver; "~start:" ^ parenthesized start; "~len:" ^ parenthesized len ] []
+          let operands = [ receiver; start.value; len.value ] in
+          let* texts = all (List.map read operands) in
+          (* The receiver, start and len in source order, as any call's operands. *)
+          let lets, texts = in_source_order environment operands texts in
+          let labelled = List.map2 (fun label text -> label ^ parenthesized text) [ ""; "~start:"; "~len:" ] texts in
+          Some (note ^ with_lets lets (parenthesized (String.concat " " ((library ^ "." ^ method_name) :: labelled))))
         | _ -> refuse (Unknown_method { library; method_name }))
       | "sublist", _ -> refuse (Unknown_method { library; method_name })
       | ("contains" | "starts_with"), _ when library = "Rlist" -> (

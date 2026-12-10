@@ -20,11 +20,27 @@
    never total here: the first is unknown, and the second's OCaml is the
    hand's, not this Roc.
 
-   A function is total when its body raises nothing out of it: its own
-   `?` and `return` are caught at its boundary, so they don't count, but
-   everything else above does, inside its lambdas too (a lambda may be
-   called within). Recursion: the greatest fixed point, so functions that
-   call only each other and raise nothing are total. `decide` is the one
+   A function is total when its value is a lambda (a top-level value that
+   is not, `alias = M.crasher`, may be a function that crashes) with no
+   port/fragments.txt entry (a fragment's OCaml is the hand's), and its
+   body raises nothing out of it: its own `?` and `return` are caught at
+   its boundary, so they don't count, but everything else above does,
+   inside its lambdas too (a lambda may be called within). Recursion: the
+   greatest fixed point, so functions that call only each other and raise
+   nothing are total.
+
+   An operand that assigns a `var` it does not declare (a block operand's
+   `$n = M.next(n)`) is order-sensitive even when nothing in it raises:
+   OCaml would run it after the operands to its right, which may read the
+   var or assign it too. Then every operand gets its let, in source order
+   (`operands_to_bind`).
+
+   An accepted divergence: a total function may still not return, by
+   looping forever or by overflowing the stack (`spin = |x| M.spin(x)`). In
+   `Pair(M.spin(x), M.fail(x))` Roc hangs and the translation fails first.
+   Making every recursive function non-total would undo most of this
+   module's gain, so a program that hangs or overflows the stack may fail
+   differently (docs/GATES.md, "Accepted divergences"). `decide` is the one
    entry; translate.ml asks `may_raise`. *)
 
 open Syntax
@@ -129,11 +145,19 @@ let rec raises ~total ~builtin_of ~inside_function (e : expression) =
       statements
 
 (* The run's total functions: [definitions] are its reached definitions,
-   each with its module; [cut_over]'s are context, never total;
+   each with its module; [cut_over]'s are context, never total, and so are
+   [fragments]' (module, definition) pairs;
    [builtin_of m] gives the builtin a method call in module m names. *)
-let decide ~(definitions : (string * definition) list) ~cut_over ~builtin_of =
+let decide ~(definitions : (string * definition) list) ~cut_over ~fragments ~builtin_of =
   let defined = List.map (fun (m, d) -> (m, d.definition_name)) definitions in
-  let candidates = List.filter (fun (m, _) -> not (List.mem m cut_over)) definitions in
+  let candidates =
+    List.filter
+      (fun (m, d) ->
+        (not (List.mem m cut_over))
+        && (not (List.mem (m, d.definition_name) fragments))
+        && match d.definition_value.shape with Lambda _ -> true | _ -> false)
+      definitions
+  in
   let rec settle total =
     let is_total n = match callee ~defined n with Some key -> List.mem key total | None -> false in
     let still =
@@ -148,7 +172,36 @@ let decide ~(definitions : (string * definition) list) ~cut_over ~builtin_of =
   in
   settle (List.map (fun (m, d) -> (m, d.definition_name)) candidates)
 
+(* The `var`s an expression assigns and does not declare itself. *)
+let assigned_outside (e : expression) =
+  let assigned = ref [] and declared = ref [] in
+  let rec walk (e : expression) =
+    match e.shape with
+    | Block statements ->
+      List.iter
+        (fun (s : statement) ->
+          (match s.shape with
+           | Assign { variable; _ } -> assigned := variable :: !assigned
+           | Var { variable; _ } -> declared := variable :: !declared
+           | _ -> ());
+          List.iter walk (statement_parts s))
+        statements
+    | _ -> List.iter walk (parts e)
+  in
+  walk e;
+  List.filter (fun v -> not (List.mem v !declared)) !assigned
+
 (* Whether evaluating [e], an operand, may raise; [builtin_of] as above. *)
 let may_raise t ~builtin_of (e : expression) =
   let total n = Option.is_some (callee ~defined:t.total n) in
   raises ~total ~builtin_of ~inside_function:false e
+
+(* Which of a construct's operands, in source order, translate.ml binds to
+   lets first, to keep Roc's order: every one, when some operand assigns a
+   `var` from outside it (any other may read it); else those that may
+   raise, when two or more may; else none. *)
+let operands_to_bind t ~builtin_of (operands : expression list) =
+  if List.exists (fun e -> assigned_outside e <> []) operands then List.map (fun _ -> true) operands
+  else
+    let raising = List.map (may_raise t ~builtin_of) operands in
+    if List.length (List.filter Fun.id raising) < 2 then List.map (fun _ -> false) operands else raising

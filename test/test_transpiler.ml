@@ -1059,8 +1059,8 @@ let () =
   let tagged arguments = node (Call { callee = node (Tag "Leaf"); arguments }) in
   let plus = node (Binary { operator = Plus; left = variable "x"; right = variable "x" }) in
   let defined name body = function_definition name "x" body in
-  let total_of ?(cut_over = []) definitions =
-    (Totality.decide ~cut_over ~definitions ~builtin_of:(fun _ (e : expression) -> match e.shape with Method_call { method_name; _ } -> Some ("List." ^ method_name) | _ -> None)).total |> List.map snd |> List.sort compare
+  let total_of ?(cut_over = []) ?(fragments = []) definitions =
+    (Totality.decide ~cut_over ~fragments ~definitions ~builtin_of:(fun _ (e : expression) -> match e.shape with Method_call { method_name; _ } -> Some ("List." ^ method_name) | _ -> None)).total |> List.map snd |> List.sort compare
   in
   check "a function that builds a tag is total" (total_of [ ("M", defined "f" (tagged [ variable "x" ])) ] = [ "f" ]);
   check "one with a checked `+` is not" (total_of [ ("M", defined "f" (tagged [ plus ])) ] = []);
@@ -1080,12 +1080,77 @@ let () =
   check "a lambda's crash counts against its function"
     (total_of [ ("M", defined "f" (node (Lambda { parameters = []; body = node (Crash (node (String_literal [ Text "no" ]))) }))) ] = []);
   check "a pure lambda does not" (total_of [ ("M", defined "f" (node (Lambda { parameters = []; body = variable "x" }))) ] = [ "f" ]);
-  let total = Totality.decide ~builtin_of:(fun _ _ -> None) ~cut_over:[] ~definitions:[ ("M", defined "f" (variable "x")); ("M", defined "g" plus) ] in
+  let total = Totality.decide ~builtin_of:(fun _ _ -> None) ~fragments:[] ~cut_over:[] ~definitions:[ ("M", defined "f" (variable "x")); ("M", defined "g" plus) ] in
   check "an operand `?` may raise, though its function would not"
     (Totality.may_raise total ~builtin_of:(fun _ -> None) (node (Try_or_return (call "f" [ variable "a" ]))));
   check "an operand calling a total function does not" (not (Totality.may_raise total ~builtin_of:(fun _ -> None) (call "f" [ variable "a" ])));
   check "a tag of values does not raise" (not (Totality.may_raise Totality.empty ~builtin_of:(fun _ -> None) (tagged [ variable "a"; variable "b" ])));
   check "a tag of a sum may" (Totality.may_raise Totality.empty ~builtin_of:(fun _ -> None) (tagged [ plus ]));
+  (* The cold review's cases, each beside its near miss. *)
+  let value_definition name value = { definition_span = None; definition_name = name; annotation = None; definition_value = value } in
+  let crash_node = node (Crash (node (String_literal [ Text "no" ]))) in
+  let qualified name = node (Variable { qualifier = Some "M"; base = name }) in
+  check "a top-level value naming a crashing function is not total"
+    (total_of [ ("M", value_definition "alias" (qualified "crasher")); ("M", defined "crasher" crash_node) ] = []);
+  check "nor is one naming a pure function; a lambda calling it is"
+    (total_of [ ("M", value_definition "alias" (qualified "pure")); ("M", defined "pure" (variable "x")); ("M", defined "f" (call "pure" [ variable "x" ])) ] = [ "f"; "pure" ]);
+  check "a function given a fragment is not total" (total_of ~fragments:[ ("M", "f") ] [ ("M", defined "f" (variable "x")) ] = []);
+  let branching raising = node (If { condition = variable "x"; then_branch = raising; else_branch = Some (variable "x") }) in
+  check "a negation in an if branch counts" (total_of [ ("M", defined "f" (branching (node (Negate (variable "x"))))) ] = []);
+  check "a method call off the list in an if branch counts"
+    (total_of [ ("M", defined "f" (branching (node (Method_call { receiver = variable "x"; method_name = "get"; arguments = [] })))) ] = []);
+  check "a crash in a match branch counts"
+    (total_of [ ("M", defined "f" (node (Match { scrutinee = variable "x"; branches = [ { pattern = node Wildcard; guard = None; body = crash_node } ] }))) ] = []);
+  check "an if of plain values does not" (total_of [ ("M", defined "f" (branching (variable "x"))) ] = [ "f" ]);
+  check "f and g calling each other, g calling a crashing h: none total"
+    (total_of [ ("M", defined "f" (call "g" [ variable "x" ])); ("M", defined "g" (node (Tuple [ call "f" [ variable "x" ]; call "h" [ variable "x" ] ]))); ("M", defined "h" crash_node) ] = []);
+  check "the same with h pure: all three total"
+    (total_of [ ("M", defined "f" (call "g" [ variable "x" ])); ("M", defined "g" (node (Tuple [ call "f" [ variable "x" ]; call "h" [ variable "x" ] ]))); ("M", defined "h" (variable "x")) ] = [ "f"; "g"; "h" ]);
+  let none_total = Totality.empty and no_builtins _ = None in
+  check "a block operand with a return may raise"
+    (Totality.may_raise none_total ~builtin_of:no_builtins (node (Block [ node (Return (variable "x")); node (Expression_statement (variable "x")) ])));
+  check "one without does not" (not (Totality.may_raise none_total ~builtin_of:no_builtins (node (Block [ node (Expression_statement (variable "x")) ]))));
+  check "a lambda operand does not raise, crash and all"
+    (not (Totality.may_raise none_total ~builtin_of:no_builtins (node (Lambda { parameters = []; body = crash_node }))));
+  let assigning value = node (Block [ node (Assign { variable = "$n"; assigned = value }); node (Expression_statement (variable "$n")) ]) in
+  check "two operands assigning an outer var are both bound"
+    (Totality.operands_to_bind none_total ~builtin_of:no_builtins [ assigning (variable "a"); assigning (variable "b") ] = [ true; true ]);
+  check "a read beside an assignment: both bound"
+    (Totality.operands_to_bind none_total ~builtin_of:no_builtins [ variable "$n"; assigning (variable "a") ] = [ true; true ]);
+  check "a block assigning its own var: nothing bound"
+    (Totality.operands_to_bind none_total ~builtin_of:no_builtins
+       [ variable "a"; node (Block [ node (Var { variable = "$m"; initial = variable "a" }); node (Assign { variable = "$m"; assigned = variable "b" }); node (Expression_statement (variable "$m")) ]) ]
+     = [ false; false ]);
+  let mixed = Totality.decide ~builtin_of:(fun _ _ -> None) ~fragments:[] ~cut_over:[] ~definitions:[ ("M", defined "f" (variable "x")); ("M", defined "g" plus) ] in
+  check "Pair(g(a), f(b), g(c)) binds the first and the third"
+    (Totality.operands_to_bind mixed ~builtin_of:no_builtins [ call "g" [ variable "a" ]; call "f" [ variable "b" ]; call "g" [ variable "c" ] ] = [ true; false; true ]);
+  let ordered_text e =
+    let t = Option.value ~default:"" (Translate.expression { (environment ()) with totality = mixed } e) in
+    let at needle = let n = String.length needle in let rec go i = if i + n > String.length t then -1 else if String.sub t i n = needle then i else go (i + 1) in go 0 in
+    at "let evaluated_1 = " >= 0 && at "(M.g (a))" >= 0 && at "(M.g (a))" < at "(M.g (b))" && at "let evaluated_1 = " < at "let evaluated_2 = "
+    || at "let evaluated_1 = " >= 0 && at "(g (a))" >= 0 && at "(g (a))" < at "(g (b))" && at "let evaluated_1 = " < at "let evaluated_2 = "
+  in
+  check "a list's two raising items, in source order" (ordered_text (node (List_literal [ call "g" [ variable "a" ]; call "g" [ variable "b" ] ])));
+  let interpolated a b =
+    Option.value ~default:""
+      (Translate.expression { (environment ~types:[ (7, "Str"); (8, "Str") ] ()) with totality = mixed }
+         (node (String_literal [ Interpolation (node ~line:7 a.shape); Text "-"; Interpolation (node ~line:8 b.shape) ])))
+  in
+  check "an interpolation's raising values are bound in source order"
+    (let t = interpolated (call "g" [ variable "a" ]) (call "g" [ variable "b" ]) in
+     contains_text t "let evaluated_1 = ((M.g (a))) in\nlet evaluated_2 = ((M.g (b))) in" || contains_text t "let evaluated_1 = ((g (a))) in\nlet evaluated_2 = ((g (b))) in");
+  check "plain values are not" (not (contains_text (interpolated (variable "a") (variable "b")) "evaluated_"));
+  let sublist_text start len =
+    Option.value ~default:""
+      (Translate.expression { (environment ~types:[ (9, "List(U8)") ] ()) with totality = mixed }
+         (node (Method_call { receiver = node ~line:9 (Variable { qualifier = None; base = "xs" }); method_name = "sublist";
+                              arguments = [ node (Record { base = None; fields = [ { label = "start"; value = start }; { label = "len"; value = len } ] }) ] })))
+  in
+  check "sublist's start and len, raising, bound in source order"
+    (let t = sublist_text (call "g" [ variable "a" ]) (call "g" [ variable "b" ]) in
+     contains_text t "let evaluated_2 = " && contains_text t "let evaluated_3 = " && contains_text t "~start:(evaluated_2) ~len:(evaluated_3)");
+  check "plain ones stay inline" (contains_text (sublist_text (variable "a") (variable "b")) "(Rlist.sublist (xs) ~start:(a) ~len:(b))");
+  check "a tuple's two raising items, in source order" (ordered_text (node (Tuple [ call "g" [ variable "a" ]; call "g" [ variable "b" ] ])));
   (* Builtins: the allow-list, a function argument's body looked into. *)
   let mapped f = node (Method_call { receiver = variable "x"; method_name = "map"; arguments = [ f ] }) in
   let lambda body = node (Lambda { parameters = [ node (Binding "y") ]; body }) in

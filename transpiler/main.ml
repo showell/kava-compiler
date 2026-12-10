@@ -235,6 +235,10 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
         f
     in
     Totality.decide ~cut_over ~builtin_of
+      ~fragments:
+        (List.filter_map
+           (fun (key, _) -> match String.index_opt key '.' with Some at -> Some (String.sub key 0 at, String.sub key (at + 1) (String.length key - at - 1)) | None -> None)
+           fragments)
       ~definitions:
         (List.concat_map
            (fun (_, (whole : Syntax.roc_module), _, _, _, reached, _, _, _) -> List.map (fun d -> (whole.module_name, d)) reached)

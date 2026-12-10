@@ -292,6 +292,17 @@ token, so the oracle inputs, taken together, exercise it (not each one:
 many extra inputs hold no number); `F64.to_str` is taken only for
 NumberText's texts (trees print numbers as bits).
 
+## Accepted divergences
+
+Where generated code may behave differently from the Roc, by choice:
+
+- **A program that hangs or overflows the stack may fail differently.**
+  The transpiler counts a function that never raises as safe to evaluate
+  out of order (transpiler/totality.ml), and a function that loops forever
+  or recurses past the stack still counts. In `Pair(M.spin(x),
+  M.fail(x))`, Roc hangs and the translation fails first. Counting every
+  recursive function as raising would undo most of totality's gain.
+
 ## The coverage report, not a gate
 
 `scripts/oracle_coverage.shale` reads the oracle files alone and prints:
