@@ -53,7 +53,7 @@ every file under `oracles/inputs` (its path and bytes), and the gate fails
 unless that is the `digest` line `scripts/refresh_oracles.shale` wrote into
 `oracles/MANIFEST`, so an input or oracle edited, added or taken away by
 hand is caught before anything is compared; the files counted must be the
-manifest's `files` too. Then, for each input under `oracles/`, the OCaml port
+manifest's `files` too. Then, for each input under `oracles/inputs`, the OCaml port
 prints its resolved tree (or the first fault, the lexer's or the
 parser's, with its position), and it is compared byte for byte with the
 `.tree` oracle beside the input (`driver/compare_resolved_trees.exe`,
@@ -68,7 +68,8 @@ matched.
 
 Then **the token invariants**, which need no oracle
 (`driver/check_token_invariants.exe`, its header states each rule): every
-input under `oracles/inputs` and `oracles/extra` is lexed, and each token
+input under `oracles/inputs` (which holds the refreshed copies of
+`oracles/extra`, so each input is read once) is lexed, and each token
 must agree with its source. Its line and column name one byte of the text;
 the source there is the token (a name's or a punctuator's spelling, a
 number's longest text and its value bit for bit, a string's or a template

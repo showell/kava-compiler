@@ -143,7 +143,7 @@ end
 function compare_oracles()
   check_digest()
   compare_oracle("resolved trees", "driver/compare_resolved_trees.exe")
-  local r = run({"dune", "exec", "--root", ".", "--no-build", "driver/check_token_invariants.exe", "--", "oracles/inputs", "oracles/extra"}, {timeout_ms = 120000, tail = 10})
+  local r = run({"dune", "exec", "--root", ".", "--no-build", "driver/check_token_invariants.exe", "--", "oracles/inputs"}, {timeout_ms = 120000, tail = 10})
   local m = re_find(r.out, "token invariants: [^\n]*")
   if r.code ~= 0 or m == nil then
     print(r.out)
