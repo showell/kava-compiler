@@ -226,3 +226,39 @@ leave the library's types for OCaml's, each named with its user.
 |---|---|---|---|
 | `Box.box` | the value behind one indirection | Parser.roc:91 | :5837 |
 | `Box.unbox` | the value back | ScopeLayout.roc:32, Resolve.roc:154 | :5840 |
+## Builtins that never raise: the transpiler's allow-list
+
+`transpiler/totality.ml` counts a call of one of these as raising nothing when
+its operands raise nothing, so no `evaluated_N` let is needed to keep Roc's
+order of evaluation (totality.ml's header). "Calls" names the arguments
+that are functions it calls (the receiver is 0); such an argument must be a
+lambda whose body raises nothing, or a total function of the run. A test
+holds this table and totality.ml's `total_builtins` in step.
+
+Off the list on purpose: every number operation (`plus` and the other
+checked ones crash past their range), and the lookups (`get`, `first`,
+`last`, `sublist`, `drop_first`, `split_first`, `from_utf8`), kept off out
+of caution even where the library gives a result rather than a crash.
+
+| Builtin | Calls | Why it never raises |
+|---|---|---|
+| `List.len` | | a stored count |
+| `List.is_empty` | | a stored count compared |
+| `List.append` | | a persistent vector's push: no bound to break |
+| `List.concat` | | appends each item |
+| `List.map` | 1 | total iff its function is |
+| `List.any` | 1 | total iff its predicate is |
+| `List.drop_if` | 1 | total iff its predicate is |
+| `List.find_first` | 1 | total iff its predicate is; absence is a result |
+| `Str.concat` | | OCaml's `^` |
+| `Str.starts_with` | | a prefix compare |
+| `Str.join_with` | | a Buffer of the parts |
+| `Str.count_utf8_bytes` | | String.length |
+| `Dict.empty` | | a constant |
+| `Dict.insert` | | Map.add |
+| `Dict.contains` | | Map.mem |
+| `Set.empty` | | a constant |
+| `Set.insert` | | Set.add |
+| `Set.contains` | | Set.mem |
+| `Box.box` | | nothing in OCaml: the value itself |
+| `Box.unbox` | | nothing in OCaml: the value itself |

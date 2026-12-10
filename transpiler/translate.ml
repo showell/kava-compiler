@@ -865,8 +865,31 @@ let rec ref_vars (e : expression) =
    left: when two or more may raise, each that may is bound first, in
    source order, so the first failure is Roc's. The texts come back with
    those operands named. *)
+(* A method call's receiver type, by which it dispatches: a list alias
+   (`Parser.Level`) dispatches as its list. *)
+let method_receiver_type environment receiver =
+  match value_type environment receiver with
+  | Some (Named q) -> (
+    match List.find_opt (fun (d : Equality.declared) -> d.qualified = q) environment.equality_declared with
+    | Some { declaration = { definition = { shape = Type_apply { constructor = "List"; arguments = [ item ] }; _ }; _ }; module_name; _ } ->
+      let item_type = checked_of_written ~module_name item in
+      Option.map (fun it -> Applied { constructor = "List"; arguments = [ it ] }) item_type
+    | _ -> Some (Named q))
+  | other -> other
+
+(* The Roc builtin a method call names, `List.map` for `items.map(f)`, by
+   its receiver's type; none for anything else (totality.ml's allow-list
+   is keyed by it). *)
+let method_builtin environment (e : expression) =
+  match e.shape with
+  | Method_call { receiver; method_name; _ } -> (
+    match method_receiver_type environment receiver with
+    | Some (Applied { constructor = roc_type; _ } | Named roc_type) when library_module roc_type <> None -> Some (roc_type ^ "." ^ method_name)
+    | _ -> None)
+  | _ -> None
+
 let in_source_order environment (operands : expression list) texts =
-  let may_fail = Totality.may_raise environment.totality in
+  let may_fail = Totality.may_raise environment.totality ~builtin_of:(method_builtin environment) in
   let failing = List.length (List.filter may_fail operands) in
   if failing < 2 then ("", texts)
   else
@@ -995,17 +1018,7 @@ let rec expression environment (e : expression) : string option =
     Some (note ^ with_lets lets (parenthesized (String.concat " " (callee :: List.map parenthesized texts))))
   | Call _ -> refuse Computed_call
   | Method_call { receiver; method_name; arguments } -> (
-    (* A list alias (`Parser.Level`) dispatches as its list. *)
-    let receiver_type =
-      match value_type environment receiver with
-      | Some (Named q) -> (
-        match List.find_opt (fun (d : Equality.declared) -> d.qualified = q) environment.equality_declared with
-        | Some { declaration = { definition = { shape = Type_apply { constructor = "List"; arguments = [ item ] }; _ }; _ }; module_name; _ } ->
-          let item_type = checked_of_written ~module_name item in
-          Option.map (fun it -> Applied { constructor = "List"; arguments = [ it ] }) item_type
-        | _ -> Some (Named q))
-      | other -> other
-    in
+    let receiver_type = method_receiver_type environment receiver in
     match Option.bind receiver_type receiver_module with
     | None -> refuse (match receiver_type with Some t -> Method_on_type t | None -> Method_call)
     | Some "Rbox" when (method_name = "box" || method_name = "unbox") && arguments = [] ->

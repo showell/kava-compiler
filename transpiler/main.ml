@@ -150,15 +150,7 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
       ~cut_over ~shapes ~pairs ~compared
   in
   let builders = builders_for [] in
-  (* The functions that never raise (totality.ml), decided once for the run. *)
-  let totality =
-    Totality.decide ~cut_over
-      ~definitions:
-        (List.concat_map
-           (fun (_, (whole : Syntax.roc_module), _, _, _, reached, _, _, _) -> List.map (fun d -> (whole.module_name, d)) reached)
-           prepared)
-  in
-  let environment_for ?(builders = builders) (final : Syntax.roc_module) refusals index =
+  let environment_for ?(builders = builders) ?(totality = Totality.empty) (final : Syntax.roc_module) refusals index =
     {
       Translate.refusals;
       types = index;
@@ -225,8 +217,31 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
       totality;
     }
   in
+  (* The functions that never raise (totality.ml), decided once for the run;
+     a method call's builtin is read with each module's environment, made
+     once a module. *)
+  let totality =
+    let method_builtins = Hashtbl.create 16 in
+    let builtin_of module_name =
+      match Hashtbl.find_opt method_builtins module_name with
+      | Some f -> f
+      | None ->
+        let f =
+          match List.find_opt (fun (_, (whole : Syntax.roc_module), _, _, _, _, _, _, _) -> whole.module_name = module_name) prepared with
+          | Some (_, _, final, _, _, _, _, _, index) -> Translate.method_builtin (environment_for final (Refusal.collector ()) index)
+          | None -> fun _ -> None
+        in
+        Hashtbl.replace method_builtins module_name f;
+        f
+    in
+    Totality.decide ~cut_over ~builtin_of
+      ~definitions:
+        (List.concat_map
+           (fun (_, (whole : Syntax.roc_module), _, _, _, reached, _, _, _) -> List.map (fun d -> (whole.module_name, d)) reached)
+           prepared)
+  in
   let translate ?builders ?derived (path, _, final, _, _, _, _, _, index) refusals =
-    let environment = environment_for ?builders final refusals index in
+    let environment = environment_for ?builders ~totality final refusals index in
     let text = Emit.module_text ?derived environment ~roc_name:("js/roc/" ^ Filename.basename path) ~fragments final in
     (environment, text)
   in

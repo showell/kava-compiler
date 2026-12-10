@@ -1060,7 +1060,7 @@ let () =
   let plus = node (Binary { operator = Plus; left = variable "x"; right = variable "x" }) in
   let defined name body = function_definition name "x" body in
   let total_of ?(cut_over = []) definitions =
-    (Totality.decide ~cut_over ~definitions).total |> List.map snd |> List.sort compare
+    (Totality.decide ~cut_over ~definitions ~builtin_of:(fun _ (e : expression) -> match e.shape with Method_call { method_name; _ } -> Some ("List." ^ method_name) | _ -> None)).total |> List.map snd |> List.sort compare
   in
   check "a function that builds a tag is total" (total_of [ ("M", defined "f" (tagged [ variable "x" ])) ] = [ "f" ]);
   check "one with a checked `+` is not" (total_of [ ("M", defined "f" (tagged [ plus ])) ] = []);
@@ -1072,7 +1072,7 @@ let () =
   check "an unqualified call is a local's, even named as a total function"
     (total_of [ ("M", defined "f" (call ~qualifier:None "g" [ variable "x" ])); ("M", defined "g" (variable "x")) ] = [ "g" ]);
   check "a call of a parameter is not total" (total_of [ ("M", defined "f" (call ~qualifier:None "x" [])) ] = []);
-  check "a call of a builtin is not total" (total_of [ ("M", defined "f" (call ~qualifier:(Some "List") "len" [ variable "x" ])) ] = []);
+  check "a call of a builtin off the list is not total" (total_of [ ("M", defined "f" (call ~qualifier:(Some "List") "sublist" [ variable "x" ])) ] = []);
   check "an own `?` is caught at the boundary: total"
     (total_of [ ("M", defined "f" (node (Try_or_return (call "g" [ variable "x" ])))); ("M", defined "g" (variable "x")) ] = [ "f"; "g" ]);
   check "a cut-over module's function is never total"
@@ -1080,12 +1080,38 @@ let () =
   check "a lambda's crash counts against its function"
     (total_of [ ("M", defined "f" (node (Lambda { parameters = []; body = node (Crash (node (String_literal [ Text "no" ]))) }))) ] = []);
   check "a pure lambda does not" (total_of [ ("M", defined "f" (node (Lambda { parameters = []; body = variable "x" }))) ] = [ "f" ]);
-  let total = Totality.decide ~cut_over:[] ~definitions:[ ("M", defined "f" (variable "x")); ("M", defined "g" plus) ] in
+  let total = Totality.decide ~builtin_of:(fun _ _ -> None) ~cut_over:[] ~definitions:[ ("M", defined "f" (variable "x")); ("M", defined "g" plus) ] in
   check "an operand `?` may raise, though its function would not"
-    (Totality.may_raise total (node (Try_or_return (call "f" [ variable "a" ]))));
-  check "an operand calling a total function does not" (not (Totality.may_raise total (call "f" [ variable "a" ])));
-  check "a tag of values does not raise" (not (Totality.may_raise Totality.empty (tagged [ variable "a"; variable "b" ])));
-  check "a tag of a sum may" (Totality.may_raise Totality.empty (tagged [ plus ]));
+    (Totality.may_raise total ~builtin_of:(fun _ -> None) (node (Try_or_return (call "f" [ variable "a" ]))));
+  check "an operand calling a total function does not" (not (Totality.may_raise total ~builtin_of:(fun _ -> None) (call "f" [ variable "a" ])));
+  check "a tag of values does not raise" (not (Totality.may_raise Totality.empty ~builtin_of:(fun _ -> None) (tagged [ variable "a"; variable "b" ])));
+  check "a tag of a sum may" (Totality.may_raise Totality.empty ~builtin_of:(fun _ -> None) (tagged [ plus ]));
+  (* Builtins: the allow-list, a function argument's body looked into. *)
+  let mapped f = node (Method_call { receiver = variable "x"; method_name = "map"; arguments = [ f ] }) in
+  let lambda body = node (Lambda { parameters = [ node (Binding "y") ]; body }) in
+  let crash = node (Crash (node (String_literal [ Text "no" ]))) in
+  check "x.map of a pure lambda is total" (total_of [ ("M", defined "f" (mapped (lambda (variable "y")))) ] = [ "f" ]);
+  check "x.map of a crashing lambda is not" (total_of [ ("M", defined "f" (mapped (lambda crash))) ] = []);
+  check "x.map of a total function of the run is total"
+    (total_of [ ("M", defined "f" (mapped (node (Variable { qualifier = Some "M"; base = "g" })))); ("M", defined "g" (variable "x")) ] = [ "f"; "g" ]);
+  check "x.map of a parameter is not" (total_of [ ("M", defined "f" (mapped (variable "x"))) ] = []);
+  check "a method the allow-list lacks is not total"
+    (total_of [ ("M", defined "f" (node (Method_call { receiver = variable "x"; method_name = "get"; arguments = [ variable "x" ] }))) ] = []);
+  check "List.len(x) is total" (total_of [ ("M", defined "f" (call ~qualifier:(Some "List") "len" [ variable "x" ])) ] = [ "f" ]);
+  check "List.len of a sum is not" (total_of [ ("M", defined "f" (call ~qualifier:(Some "List") "len" [ plus ])) ] = []);
+  check "List.get(x, 0) stays off the list" (total_of [ ("M", defined "f" (call ~qualifier:(Some "List") "get" [ variable "x"; variable "x" ])) ] = []);
+  check "U64.plus stays off the list" (total_of [ ("M", defined "f" (call ~qualifier:(Some "U64") "plus" [ variable "x"; variable "x" ])) ] = []);
+  check "no lookup and no number operation is on the list"
+    (List.for_all
+       (fun (b : Totality.builtin) ->
+         let method_name = List.nth (String.split_on_char '.' b.builtin) 1 and type_name = List.hd (String.split_on_char '.' b.builtin) in
+         (not (List.mem method_name [ "get"; "first"; "last"; "sublist"; "drop_first"; "split_first"; "from_utf8" ]))
+         && not (List.mem type_name [ "U8"; "U32"; "U64"; "I64"; "F64" ]))
+       Totality.total_builtins);
+  check "every entry gives its reason" (List.for_all (fun (b : Totality.builtin) -> b.reason <> "") Totality.total_builtins);
+  check "docs/builtins.md lists every entry"
+    (let doc = In_channel.with_open_bin "../docs/builtins.md" In_channel.input_all in
+     List.for_all (fun (b : Totality.builtin) -> contains_text doc ("| `" ^ b.builtin ^ "` |")) Totality.total_builtins);
   let two_calls name = node (Call { callee = node (Tag "Pair"); arguments = [ call name [ variable "a" ]; call name [ variable "b" ] ] }) in
   let text_with e = Option.value ~default:"" (Translate.expression { (environment ()) with totality = total } e) in
   check "two calls of a total function need no evaluated_N lets" (not (contains_text (text_with (two_calls "f")) "evaluated_"));

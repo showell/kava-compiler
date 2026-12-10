@@ -426,7 +426,11 @@ regenerate the parser layer and Resolve into scratch:
   19, parser_basics 13 to 2); 1264 of 1264. Resolve's 64 stay: its calls
   are builtin method calls (`.map`, `.append`), never counted total yet.
   The oracles can't prove this pass sound (a plant that made `+` never
-  raise still matched 1264): its unit tests do.
+  raise still matched 1264): its unit tests do. Then the builtins that
+  never raise (`total_builtins`, listed in docs/builtins.md): 109 to 87.
+  Resolve's 64 stay for a real reason: `frame` counts with a checked `+`
+  and `slot` crashes on a broken invariant, and nearly every function
+  reaches one of them.
 
 ## Handoff: the parser layer, step 6 onward (2026-12-10)
 

@@ -13,11 +13,12 @@
    What raises, in the translation: a crash; a checked operator (`+`, `-`,
    `*`, a negation); a `?` or a `return` inside an operand (each raises
    the function's Early_return, or leaves through a `let*`); a method call
-   (a builtin's, by the receiver's type: not looked into); and a call of
+   (a builtin's, by the receiver's type) or a call of a builtin, unless the
+   allow-list below holds it and its operands raise nothing; and a call of
    anything but a total function of the run, or a tag. A function
-   parameter called (`next(parser)`), a builtin and a cut-over module's
-   function are never total here: the first is unknown, the second is not
-   looked into, and the third's OCaml is the hand's, not this Roc.
+   parameter called (`next(parser)`) and a cut-over module's function are
+   never total here: the first is unknown, and the second's OCaml is the
+   hand's, not this Roc.
 
    A function is total when its body raises nothing out of it: its own
    `?` and `return` are caught at its boundary, so they don't count, but
@@ -47,45 +48,99 @@ let callee ~defined (n : name) =
   in
   match own with Some key when List.mem key defined -> Some key | _ -> None
 
+(* The builtins that never raise when their operands don't: Roc's name
+   (`List.map`, as a method call resolves by its receiver's type, or as
+   written), the positions of the arguments that are functions it calls
+   (the receiver is 0), and why it is total in the support library (lib/).
+   A function argument is total only if it is a lambda whose body raises
+   nothing, or a total function of the run. docs/builtins.md lists the same
+   entries (a test holds the two in step). Off the list, and so raising:
+   every number operation (`plus` and the other checked ones), and `get`,
+   `first`'s kin and other lookups, kept off out of caution even where the
+   library gives a result rather than a crash. *)
+type builtin = { builtin : string; calls : int list; reason : string }
+
+let total_builtins =
+  [ { builtin = "List.len"; calls = []; reason = "a stored count" };
+    { builtin = "List.is_empty"; calls = []; reason = "a stored count compared" };
+    { builtin = "List.append"; calls = []; reason = "a persistent vector's push: no bound to break" };
+    { builtin = "List.concat"; calls = []; reason = "appends each item" };
+    { builtin = "List.map"; calls = [ 1 ]; reason = "total iff its function is" };
+    { builtin = "List.any"; calls = [ 1 ]; reason = "total iff its predicate is" };
+    { builtin = "List.drop_if"; calls = [ 1 ]; reason = "total iff its predicate is" };
+    { builtin = "List.find_first"; calls = [ 1 ]; reason = "total iff its predicate is; absence is a result" };
+    { builtin = "Str.concat"; calls = []; reason = "OCaml's `^`" };
+    { builtin = "Str.starts_with"; calls = []; reason = "a prefix compare" };
+    { builtin = "Str.join_with"; calls = []; reason = "a Buffer of the parts" };
+    { builtin = "Str.count_utf8_bytes"; calls = []; reason = "String.length" };
+    { builtin = "Dict.empty"; calls = []; reason = "a constant" };
+    { builtin = "Dict.insert"; calls = []; reason = "Map.add" };
+    { builtin = "Dict.contains"; calls = []; reason = "Map.mem" };
+    { builtin = "Set.empty"; calls = []; reason = "a constant" };
+    { builtin = "Set.insert"; calls = []; reason = "Set.add" };
+    { builtin = "Set.contains"; calls = []; reason = "Set.mem" };
+    { builtin = "Box.box"; calls = []; reason = "nothing in OCaml: the value itself" };
+    { builtin = "Box.unbox"; calls = []; reason = "nothing in OCaml: the value itself" } ]
+
 (* Whether evaluating [e] may raise, with [total] the functions known never
-   to. [inside_function]: whether [e] is a function's body, where a `?` or
-   a `return` is caught at the function's boundary and so doesn't count,
-   and a lambda's body counts (it may be called within); for an operand,
-   a `?` or a `return` leaves it, and a lambda is only made. *)
-let rec raises ~total ~inside_function (e : expression) =
-  let any = List.exists (raises ~total ~inside_function) in
+   to and [builtin_of] the builtin a method call names. [inside_function]:
+   whether [e] is a function's body, where a `?` or a `return` is caught at
+   the function's boundary and so doesn't count, and a lambda's body counts
+   (it may be called within); for an operand, a `?` or a `return` leaves
+   it, and a lambda is only made. *)
+let rec raises ~total ~builtin_of ~inside_function (e : expression) =
+  let again = raises ~total ~builtin_of in
+  let any = List.exists (again ~inside_function) in
+  (* A builtin's call: on the list, each function argument total, the rest
+     raising nothing. *)
+  let builtin_raises name operands =
+    match List.find_opt (fun b -> Some b.builtin = name) total_builtins with
+    | None -> true
+    | Some b ->
+      List.exists
+        (fun (i, (operand : expression)) ->
+          if not (List.mem i b.calls) then again ~inside_function operand
+          else
+            match operand.shape with
+            | Lambda { body; _ } -> again ~inside_function:true body
+            | Variable n -> not (total n)
+            | _ -> true)
+        (List.mapi (fun i x -> (i, x)) operands)
+  in
   match e.shape with
   | Integer _ | Fraction _ | Character _ | Variable _ | Tag _ | Unread _ -> false
-  | Lambda { body; _ } -> inside_function && raises ~total ~inside_function body
-  | Binary { operator = Plus | Minus | Times; _ } | Negate _ | Crash _ | Method_call _ -> true
-  | Try_or_return inner | Return_expression inner -> (not inside_function) || raises ~total ~inside_function inner
+  | Lambda { body; _ } -> inside_function && again ~inside_function body
+  | Binary { operator = Plus | Minus | Times; _ } | Negate _ | Crash _ -> true
+  | Method_call { receiver; arguments; _ } -> builtin_raises (builtin_of e) (receiver :: arguments)
+  | Try_or_return inner | Return_expression inner -> (not inside_function) || again ~inside_function inner
   | Call { callee = { shape = Tag _; _ }; arguments } -> any arguments
-  | Call { callee = { shape = Variable n; _ }; arguments } -> (not (total n)) || any arguments
+  | Call { callee = { shape = Variable n; _ }; arguments } when total n -> any arguments
+  | Call { callee = { shape = Variable { qualifier = Some q; base }; _ }; arguments } when not (String.contains q '.') ->
+    builtin_raises (Some (q ^ "." ^ base)) arguments
   | Call _ -> true
   | Parenthesized _ | Not _ | Field_access _ | String_literal _ | Binary _ | Record _ | Tuple _ | List_literal _ -> any (parts e)
   | If _ | Match _ -> any (parts e)
   | Block statements ->
     List.exists
-         (fun (s : statement) ->
-           match s.shape with
-           | Return value -> (not inside_function) || raises ~total ~inside_function value
-           | _ -> any (statement_parts s))
-         statements
+      (fun (s : statement) ->
+        match s.shape with
+        | Return value -> (not inside_function) || again ~inside_function value
+        | _ -> any (statement_parts s))
+      statements
 
 (* The run's total functions: [definitions] are its reached definitions,
-   each with its module; [cut_over]'s are context, never total. *)
-let decide ~(definitions : (string * definition) list) ~cut_over =
+   each with its module; [cut_over]'s are context, never total;
+   [builtin_of m] gives the builtin a method call in module m names. *)
+let decide ~(definitions : (string * definition) list) ~cut_over ~builtin_of =
   let defined = List.map (fun (m, d) -> (m, d.definition_name)) definitions in
   let candidates = List.filter (fun (m, _) -> not (List.mem m cut_over)) definitions in
   let rec settle total =
-    let is_total n =
-      match callee ~defined n with Some key -> List.mem key total | None -> false
-    in
+    let is_total n = match callee ~defined n with Some key -> List.mem key total | None -> false in
     let still =
       List.filter
         (fun (m, d) ->
           List.mem (m, d.definition_name) total
-          && not (raises ~total:is_total ~inside_function:true d.definition_value))
+          && not (raises ~total:is_total ~builtin_of:(builtin_of m) ~inside_function:true d.definition_value))
         candidates
     in
     let next = List.map (fun (m, d) -> (m, d.definition_name)) still in
@@ -93,7 +148,7 @@ let decide ~(definitions : (string * definition) list) ~cut_over =
   in
   settle (List.map (fun (m, d) -> (m, d.definition_name)) candidates)
 
-(* Whether evaluating [e], an operand, may raise. *)
-let may_raise t (e : expression) =
+(* Whether evaluating [e], an operand, may raise; [builtin_of] as above. *)
+let may_raise t ~builtin_of (e : expression) =
   let total n = Option.is_some (callee ~defined:t.total n) in
-  raises ~total ~inside_function:false e
+  raises ~total ~builtin_of ~inside_function:false e
