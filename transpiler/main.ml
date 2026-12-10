@@ -210,6 +210,12 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
         end)
       prepared
   in
+  (* The shape census over the layer's declared types and reached functions. *)
+  Census.print
+    (Census.findings declared
+       (List.concat_map
+          (fun (_, (whole : Syntax.roc_module), _, _, _, reached, _, _, _) -> List.map (fun d -> (whole.module_name, d)) reached)
+          prepared));
   (* equality.ml: the needed equalities of the modules past their cutover. *)
   (match Equality.functions_text ~cut_over ~from:Equality.Equality_module names declared needed with
    | None -> Printf.printf "equality: none needed outside the generated modules\n"

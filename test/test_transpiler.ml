@@ -782,5 +782,20 @@ let () =
   let named_locals known = Local_records.name_types plain_names ~types:local_index ~declared:[] ~known_shapes:known ~pairs:[] local_module in
   check "a local record of an undeclared shape is a named type" (List.map (fun d -> d.type_name) (named_locals []) = [ "f_count_name" ]);
   check "a local record of a declared shape is not" (named_locals [ [ "count"; "name" ] ] = []);
+  (* The shape census. *)
+  let record_decl name fields =
+    { type_declaration_span = None; named_for = None; type_name = name; type_parameters = [];
+      definition = node (Type_record (List.map (fun (f, t) -> { field_name = f; field_type = node (Type_name t) }) fields)) }
+  in
+  let census_declared =
+    Equality.declared_types
+      [ module_with "A" [ record_decl "Place" [ ("line", "U64"); ("column", "U64") ]; record_decl "Token" [ ("kind", "Str"); ("line", "U64"); ("column", "U64") ] ];
+        module_with "B" [ record_decl "Where" [ ("line", "U64"); ("column", "U64") ]; record_decl "Span" [ ("start", "U64"); ("stop", "U64") ] ] ]
+  in
+  let kinds_found = List.map (fun (f : Census.finding) -> (f.kind, f.detail)) (Census.findings census_declared []) in
+  check "the census finds a duplicate shape" (List.mem ("duplicate-shape", "A.Place and B.Where: the same record") kinds_found);
+  check "the census finds the same types under other names" (List.exists (fun (k, d) -> k = "same-types-other-names" && contains_text d "B.Span") kinds_found);
+  check "the census finds loose fields" (List.mem ("loose-fields", "A.Token holds A.Place's fields (column, line) flat") kinds_found);
+  check "a record of other types is no duplicate" (not (List.exists (fun (k, d) -> k = "duplicate-shape" && contains_text d "Span") kinds_found));
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

@@ -108,6 +108,10 @@ function main()
   local r = run({"dune", "exec", "--root", ".", "--no-build", "transpiler/main.exe", "--", real(OUT .. "/run.flat"),
     real(OUT .. "/app.types"), real("port"), pin, real(OUT_ML), join(cut_over, ","), join(modules, ",")}, {timeout_ms = 120000, tail = 100000})
   print(r.out)
+  -- The shape census, one ranked list per run, for the improvement lane.
+  local census = {}
+  for l in lines(r.out) do if starts_with(l, "census: ") then push(census, sub(l, 9)) end end
+  replace(OUT .. "/census.txt", join(census, "\n") .. "\n")
   if r.code ~= 0 then fail(WHO .. ": the transpiler wrote nothing for some module (above)") end
   return nil
 end
