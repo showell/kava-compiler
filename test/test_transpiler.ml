@@ -57,6 +57,7 @@ let environment ?(types = []) ?(groups = []) () =
     recursion_groups = groups;
     imported_aliases = [];
     pairs = [ [ "mantissa"; "exponent" ] ];
+    alias_parameters = [];
     var_modes = [];
   }
 
@@ -306,6 +307,19 @@ let () =
     text_of_definition
       (var_body [ declare "$y" (variable "x"); for_loop [ assign "$y" (variable "item"); node (Expression_statement (variable "item")) ]; read_out "$y" ])
   in
+  let step_loop_step =
+    text_of_definition
+      (var_body [ declare "$y" (variable "x"); node (Let { pattern = node (Binding "before"); bound = variable "$y" }); assign "$y" (variable "x");
+                  for_loop [ assign "$y" (variable "item"); node (Let { pattern = node (Binding "z"); bound = variable "$y" }); assign "$y" (variable "z") ];
+                  assign "$y" (variable "x"); read_out "$y" ])
+  in
+  check "step, loop, step: shadows and a fold, no ref"
+    (contains_text step_loop_step "let y = x in" && contains_text step_loop_step "Rlist.fold_left (fun y item ->" && not (contains_text step_loop_step "ref"));
+  let nested_loop =
+    text_of_definition
+      (var_body [ declare "$y" (variable "x"); for_loop [ for_loop [ assign "$y" (variable "item") ] ]; read_out "$y" ])
+  in
+  check "an assignment in a nested loop keeps a ref" (contains_text nested_loop "ref");
   check "a loop with more straight-line statements folds" (contains_text with_ref "Rlist.fold_left (fun y item ->" && not (contains_text with_ref "ref"));
   let branchy =
     text_of_definition

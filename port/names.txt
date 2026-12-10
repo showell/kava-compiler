@@ -23,13 +23,13 @@ Ast.FunctionDefinition:names function_names
 Ast.FunctionDefinition:statements function_statements
 Ast.FunctionDefinition:capture function_capture
 Ast.FunctionDefinition:form function_form
-Ast.FunctionDefinition:at function_at
+Ast.FunctionDefinition:at function_position
 Ast.Block:statements block_statements
 Ast.Block:scoping block_scoping
 Ast.Block:capture block_capture
 Ast.Declarator:pattern declarator_pattern
 Ast.Declarator:init declarator_init
-Ast.Declarator:at declarator_at
+Ast.Declarator:at declarator_position
 Ast.ForLoop:labels for_labels
 Ast.ForLoop:names for_names
 Ast.ForLoop:init for_init
@@ -44,7 +44,7 @@ Ast.ForOfLoop:names for_of_names
 Ast.ForOfLoop:iterable for_of_iterable
 Ast.ForOfLoop:body for_of_body
 Ast.ForOfLoop:capture for_of_capture
-Ast.ForOfLoop:at for_of_at
+Ast.ForOfLoop:at for_of_position
 Ast.SwitchStatement:discriminant switch_discriminant
 Ast.SwitchStatement:cases switch_cases
 Ast.SwitchStatement:scoping switch_scoping
@@ -55,7 +55,7 @@ Ast.CatchClause:parameter catch_parameter
 Ast.CatchClause:names catch_names
 Ast.CatchClause:body catch_body
 Ast.CatchClause:capture catch_capture
-Ast.CatchClause:at catch_at
+Ast.CatchClause:at catch_position
 Ast.WhileLoop:test while_test
 Ast.WhileLoop:body while_body
 Ast.WhileLoop:order while_order
@@ -98,3 +98,9 @@ add_statement lines_with_statement
 add_catch_clause lines_with_catch_clause
 # A tag two unions of one group share, renamed in one of them (`Module.Type:Tag`).
 Ast.ObjectPart:Spread Object_spread
+# Prepositions only within a name, never a name alone: a source position
+# (an Ast.Where) is a `position`; the parser's index into its tokens is a
+# `token_index`.
+at position
+Where source_position
+ParserBasics.State:at token_index

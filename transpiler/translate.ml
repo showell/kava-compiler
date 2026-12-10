@@ -9,11 +9,11 @@ open Syntax
 open Refusal
 open Checked_type
 
-(* How a `var $x` translates when it needs no `ref` (docs/PLAN.md):
-   [Shadowing] when every assignment is a statement of the function's own
-   block (successive `let x = ... in`); [Fold] when it is assigned only by
-   the one statement of one `for`'s body and read only after the loop
-   (`Rlist.fold_left`). *)
+(* How a `var $x` translates when it needs no `ref` (docs/PLAN.md), along
+   the block that declares it: [Shadowing] when every assignment is a
+   statement of that block (successive `let x = ... in`); [Fold] when the
+   others are statements of `for` bodies in that block, each loop then an
+   `Rlist.fold_left` from the current value. Reads see the current value. *)
 type var_mode = Shadowing | Fold | Reference  (** [Reference]: a `ref`, as ever *)
 
 type environment = {
@@ -32,6 +32,7 @@ type environment = {
       (** the run's other modules' record aliases, `Ast.Where`, each with its field names sorted *)
   pairs : string list list;
       (** port/pairs.txt: record shapes that are OCaml pairs, each its fields in order *)
+  alias_parameters : (string * int) list;  (** each generic alias the module declares, with its parameter count *)
   mutable var_modes : (string * var_mode) list;
       (** the function's `var`s that need no `ref`, by their Roc name (`$lines`) *)
 }
@@ -85,7 +86,14 @@ let field_name environment ~roc_type field =
    the shape. *)
 let record_alias environment (checked : Checked_type.t) =
   let own alias =
-    Some { ocaml_type = Names.type_name environment.names alias; own = true; roc_name = environment.module_name ^ "." ^ alias }
+    (* A generic alias's arguments are left to OCaml: `_ at`. *)
+    let wildcards =
+      match List.assoc_opt alias environment.alias_parameters with
+      | None | Some 0 -> ""
+      | Some 1 -> "_ "
+      | Some n -> "(" ^ String.concat ", " (List.init n (fun _ -> "_")) ^ ") "
+    in
+    Some { ocaml_type = wildcards ^ Names.type_name environment.names alias; own = true; roc_name = environment.module_name ^ "." ^ alias }
   in
   match checked with
   | Named name -> (
@@ -114,7 +122,9 @@ let record_alias environment (checked : Checked_type.t) =
     match String.rindex_opt constructor '.' with
     | Some at when String.sub constructor 0 at = environment.module_name ->
       let base = String.sub constructor (at + 1) (String.length constructor - at - 1) in
-      if List.mem_assoc base environment.record_aliases then own base else None
+      if not (List.mem_assoc base environment.record_aliases) then None
+      else
+        own base
     | _ -> None)
   | _ -> None
 
@@ -242,7 +252,17 @@ let constructor ?roc_type environment (node : _ located) tag =
   | "Ok" -> Some "Ok"
   | _ when List.mem tag Names.reserved_constructors && not (Names.is_renamed environment.names tag) ->
     refuse environment node (Reserved_name tag)
-  | _ -> Some (Names.constructor environment.names tag)
+  | _ ->
+    (* Another module's union's tag is qualified, as OCaml can't always tell. *)
+    let qualifier =
+      match roc_type with
+      | Some t -> (
+        match String.index_opt t '.' with
+        | Some at when String.sub t 0 at <> environment.module_name -> ocaml_module (String.sub t 0 at) ^ "."
+        | _ -> "")
+      | None -> ""
+    in
+    Some (qualifier ^ Names.constructor environment.names tag)
 
 (* The nominal union a tag belongs to, by the checker's type at its node. *)
 let union_of = function Some (Named name) when String.contains name '.' -> Some name | _ -> None
@@ -370,12 +390,18 @@ let rec pattern ?expected ?builtin environment (p : pattern) : string option =
   | Wildcard -> Some "_"
   | Tag_pattern { tag = "True"; payloads = [] } -> Some "true"
   | Tag_pattern { tag = "False"; payloads = [] } -> Some "false"
-  | Tag_pattern { tag; payloads = [ { shape = Record_pattern fields; _ } ] } when tag <> "Ok" && tag <> "Err" ->
-    (* A tag whose one payload is a record is OCaml's inline record:
-       `Local({ hops, index })` is `Local { hops = hops; index = index; _ }`. *)
+  | Tag_pattern { tag; payloads = [ ({ shape = Record_pattern fields; _ } as payload) ] } when tag <> "Ok" && tag <> "Err" ->
+    (* A tag whose one payload is a record, inline or an alias's:
+       `Local({ hops, index })` is `Local { hops = hops; index = index; _ }`;
+       an alias's fields take its names (`While { while_test = test; ... }`). *)
+    let roc_type =
+      match Option.bind (Option.bind payload.span (Checked_types.pattern_type environment.types)) (record_alias environment) with
+      | Some r -> r.roc_name
+      | None -> ""
+    in
     let field (label, bound) =
       let* bound = pattern environment bound in
-      Some (fst (Names.value environment.names label) ^ " = " ^ bound)
+      Some (field_name environment ~roc_type label ^ " = " ^ bound)
     in
     let fields = all (List.map field fields) in
     let* constructor = constructor ?roc_type:(pattern_union environment p) environment p tag in
@@ -405,7 +431,9 @@ let rec pattern ?expected ?builtin environment (p : pattern) : string option =
     let alias = Option.bind checked (record_alias environment) in
     let declared = Option.map (fun r -> r.ocaml_type) alias in
     let roc_type = match alias with Some r -> r.roc_name | None -> "" in
-    match (match declared with Some _ -> declared | None -> expected) with
+    (* The annotation's type, when the place gives one, is the precise one
+       (a generic alias's arguments included); else the checker's alias. *)
+    match (match expected with Some _ -> expected | None -> declared) with
     | None -> refuse environment p Pattern_parameter
     | Some ocaml_type ->
       let field (label, bound) =
@@ -439,33 +467,26 @@ let var_modes (statements : statement list) =
     let all_assignments = List.concat_map statement_assignments statements in
     let mode variable =
       let count = List.length (List.filter (( = ) variable) all_assignments) in
-      let top_level =
+      let assigns_here statements =
         List.length
           (List.filter (fun (s : statement) -> match s.shape with Assign { variable = v; _ } -> v = variable | _ -> false) statements)
       in
-      if count = top_level then Some Shadowing
-      else
-        (* The fold: one `for` whose body is that one assignment, every
-           assignment there, no `return` or `?` in it, and no read of the
-           variable between its declaration and the loop. *)
-        let rec from_declaration seen_var = function
-          | [] -> None
-          | (s : statement) :: rest -> (
+      (* Walking the block in order: each assignment that is a statement of
+         the block shadows; each `for` whose body assigns it only by its own
+         statements (lets between, no `return` or `?`) folds, from the
+         current value. Every assignment must be one of these. *)
+      let in_loops =
+        List.fold_left
+          (fun total (s : statement) ->
             match s.shape with
-            | Var { variable = v; _ } when v = variable -> from_declaration true rest
-            | For { items; body = { shape = Block loop_statements; _ } as loop_body; _ }
-              when seen_var && count >= 1
-                   && List.length
-                        (List.filter
-                           (fun (s : statement) -> match s.shape with Assign { variable = v; _ } -> v = variable | _ -> false)
-                           loop_statements)
-                      = count
-                   && (not (reads variable items)) && not (needs_return loop_body) ->
-              Some Fold
-            | _ when seen_var && List.exists (reads variable) (statement_parts s) -> None
-            | _ -> from_declaration seen_var rest)
-        in
-        from_declaration false statements
+            | For { body = { shape = Block loop_statements; _ } as loop_body; _ } when not (needs_return loop_body) ->
+              total + assigns_here loop_statements
+            | _ -> total)
+          0 statements
+      in
+      if count = assigns_here statements then Some Shadowing
+      else if count = assigns_here statements + in_loops then Some Fold
+      else None
     in
     List.map (fun v -> (v, Option.value (mode v) ~default:Reference)) declared
   end
@@ -569,6 +590,9 @@ let rec expression environment (e : expression) : string option =
     let* constructor = constructor ?roc_type:(expression_union environment e) environment e tag in
     let* arguments = arguments in
     Some (constructor ^ " (" ^ String.concat ", " arguments ^ ")")
+  | Call { callee = { shape = Variable { qualifier = Some "Box"; base = "box" | "unbox" }; _ }; arguments = [ boxed ] } ->
+    (* Box is nothing in OCaml (docs/PLAN.md), so boxing is the value itself. *)
+    read boxed
   | Call { callee = { shape = Variable name; _ } as callee; arguments } ->
     let note = unit_as_data environment e arguments ^
       if environment.loop_depth > 0 && name.qualifier = Some "List" && name.base = "concat" then

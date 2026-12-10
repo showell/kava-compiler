@@ -77,6 +77,8 @@ let run ~roc_path ~flat_path ~types_path ~port_folder ~roc_version ~out_path =
               else
                 List.map (fun (alias, fields) -> (l.roc_module.module_name ^ "." ^ alias, fields)) (Translate.record_aliases l.roc_module))
             layer;
+        alias_parameters =
+          List.map (fun (d : Syntax.type_declaration) -> (d.type_name, List.length d.type_parameters)) roc_module.type_declarations;
         pairs = Translate.read_pairs (Filename.concat port_folder "pairs.txt");
         var_modes = [];
       }
