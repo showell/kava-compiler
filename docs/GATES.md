@@ -123,7 +123,17 @@ Last, **the fault-text inventory** (`scripts/fault_texts.shale`, about
 call takes, a fault record's `why`, one of the refusal-text functions'
 arms, or any literal starting `unsupported: ` or `SyntaxError: `, with
 the literals `^` joins to it; read as OCaml's lexer reads comments,
-strings and character literals) must own some oracle's fault line. Each
+strings and character literals) must own some oracle's fault line. The
+fault-making functions are found by what they do, not by name: a binding
+that puts a parameter of its own into a fault record's `why`, or passes
+one as the text of a maker already found, to a fixed point. The script's
+FAULT_MAKERS must be that set exactly, and FAULT_TEXTS' functions (whose
+arms are texts) must each be defined in its file, so a rename or a new
+maker fails the gate instead of shrinking the inventory (planted: every
+`refuse_here` renamed `halt_here`, and a new `stop_here parser text`
+calling it; each failed, naming the function). Not read: a literal on
+the line after its maker's call, and `what` fragments (name_here's,
+after_part's), which are parts of one declared text. Each
 oracle line is given to exactly one declared text: the most specific one
 (the most literal characters) whose pattern matches the line whole, from
 its start to its end (refuse_operator's text, which gets the operator

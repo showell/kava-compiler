@@ -1,6 +1,7 @@
--- budget: steps=200000000
--- (About 18M steps and 0.4 s at 113 texts: grep_tree reads the oracles'
--- fault lines, and the scans jump from literal to literal.)
+-- budget: steps=300000000 arena_bytes=536870912
+-- (About 63M steps and 0.8 s at 113 texts: the fault makers' fixed point
+-- reads every binding's body; grep_tree reads the oracles' fault lines;
+-- the scans jump from literal to literal.)
 -- scripts/fault_texts.shale: the fault-text inventory, a gate (gates.shale,
 -- gate 3). From the repository's root:
 --
@@ -15,7 +16,12 @@
 -- oracle line, or else whether it owns one of test/test_compiler.ml's
 -- string literals, given out the same way. Every text must have an oracle, but
 -- for the exact entries of allowed() below, each with its reason: a text
--- kava can't be given has only its test, and one is never raised. It fails
+-- kava can't be given has only its test, and one is never raised. It
+-- fails when the fault makers it finds by what they do differ from
+-- FAULT_MAKERS, or a FAULT_TEXTS function is gone (checked_makers). It
+-- does not read a literal on the line after its call, nor `what`
+-- fragments (name_here's, after_part's), which are parts of one declared
+-- text, not texts. It fails
 -- on a text with neither, on an allowed entry no declared text matches any
 -- more (or that an oracle now holds), on no text found, and on any stop.
 -- It prints `ok   3 fault texts: ...` with its counts, or each finding and
@@ -23,12 +29,20 @@
 
 const WHO = "scripts/fault_texts.shale"
 const INPUTS = "oracles/inputs"
--- The compiler's functions whose literals are fault texts, beside the
--- calls that raise one (TRIGGER, below).
-const FAULT_TEXTS = {"class_refusal", "refusal_text", "unsupported_word", "class_redeclared"}
--- What stands before a literal that starts a fault text: a call that makes
--- a fault of it, a fault record's `why`, or statements_until's `unended`.
-const TRIGGER = "(?:\\brefuse_here (?:\\w+|\\([^\"]*\\))|\\brefuse|\\bfault_here (?:\\w+|\\([^\"]*\\))|\\bfault_at \\w+|~unended:|\\bwhy =)\\s*\\(?\\s*$"
+-- The compiler's functions whose arms' literals are fault texts, each by
+-- its file; one no longer defined there fails the run.
+const FAULT_TEXTS = {"class_desugaring.ml class_refusal", "property_refusal.ml refusal_text", "parser_basics.ml unsupported_word", "parser_basics.ml class_redeclared"}
+-- The fault makers: the functions that make a fault of a text argument,
+-- each by its file and name. fault_makers (below) finds them by what they
+-- do, and the run fails unless what it finds is this list exactly, so a
+-- rename or a new maker can't shrink the inventory silently. A literal
+-- after a maker's call (its text argument; for a labelled one, after
+-- `~label:`) starts a fault text, and so does one after a fault record's
+-- `why =`.
+const FAULT_MAKERS = {"lexer.ml fault_at", "parser_basics.ml fault_here", "parser_basics.ml fault_at", "parser_basics.ml refuse_operator", "parser.ml refuse_here", "parser.ml refuse", "parser.ml statements_until"}
+-- A call's arguments before its text: names, labels, and parenthesized
+-- expressions holding no parenthesis.
+const CALL_ARGUMENTS = "(?: (?:~?[A-Za-z_][\\w.']*|\\([^()]*\\)))*"
 
 -- Declared texts with no oracle, by their pattern: "test only" (the test
 -- holds it) or "never" (nothing raises it), each with why. Exact entries.
@@ -169,11 +183,146 @@ function message_pattern(l, at)
   return join(pieces, "")
 end
 
+-- A binding's parameters, from the text after its name: each at depth 0,
+-- up to its `=` or its result's `:`; `(x : t)` gives x, `~x` gives x as
+-- labelled. Gives a list of {name, labelled}.
+function parameters(head)
+  local found = {}
+  local depth = 0
+  local chunk = ""
+  local stop = false
+  local i = 1
+  while i <= #head and not stop do
+    local c = sub(head, i, i)
+    if depth == 0 and (c == "=" or c == ":") then
+      stop = true
+    else
+      if c == "(" then depth = depth + 1 end
+      if c == ")" then depth = depth - 1 end
+      if c == " " and depth == 0 then
+        push(found, chunk)
+        chunk = ""
+      else
+        chunk = chunk .. c
+      end
+    end
+    i = i + 1
+  end
+  push(found, chunk)
+  local params = {}
+  for each in found do
+    local m = re_find(each, "^(~|\\?)?\\(?\\s*([a-z_][\\w']*)")
+    if m ~= nil then push(params, {name = m.groups[2], labelled = m.groups[1] == "~"}) end
+  end
+  return params
+end
+
+-- Every binding of compiler/*.ml, comments left out: {file, name, params,
+-- body}, the body being the rest of its line and the lines indented
+-- deeper than it after it.
+function bindings()
+  local found = {}
+  local files = sort(lines(trim(must(run({"git", "ls-files", "compiler/*.ml"}, {timeout_ms = 10000, whole = 100000})).out)))
+  for p in files do
+    local ls = lines(without_comments(read(p)))
+    for i = 1, #ls do
+      local m = re_find(ls[i], "^(\\s*)(?:let|and)(?: rec)? ([a-z_][\\w']*)(.*)$")
+      if m ~= nil then
+        local indent = #m.groups[1]
+        local body = m.groups[3]
+        local j = i + 1
+        local more = true
+        while more and j <= #ls do
+          local lead = re_find(ls[j], "^(\\s*)\\S")
+          if lead ~= nil and #lead.groups[1] <= indent then more = false else body = body .. "\n" .. ls[j] end
+          j = j + 1
+        end
+        push(found, {file = basename(p), name = m.groups[2], params = parameters(m.groups[3]), body = body})
+      end
+    end
+  end
+  return found
+end
+
+-- The fault makers, found by what they do: a binding that puts a
+-- parameter of its own into a fault record's `why`, or passes one as the
+-- text argument (the last) of a maker already found, whole or as the start
+-- of a `^` (then it "extends": the text gets more where it is raised).
+-- To a fixed point. Gives "file name" -> {param, labelled, extends}.
+function fault_makers(all)
+  local makers = {}
+  local names = {}
+  local grew = true
+  while grew do
+    grew = false
+    for b in all do
+      local key = b.file .. " " .. b.name
+      if not has_key(makers, key) then
+        for prm in b.params do
+          if not has_key(makers, key) then
+            local found = nil
+            local q = quoted(prm.name)
+            if prm.name == "why" and re_find(b.body, "\\{\\s*why\\s*;") ~= nil then found = {extends = false} end
+            if re_find(b.body, "\\bwhy = " .. q .. "\\b") ~= nil then found = {extends = false} end
+            for n in keys(names) do
+              if found == nil then
+                local call = "\\b" .. quoted(n) .. CALL_ARGUMENTS .. " "
+                if re_find(b.body, call .. q .. "(?:\\s*\\)|\\s*$|[ \\t]*\\n|\\s+in\\b|\\s*;)") ~= nil then found = {extends = names[n]} end
+                if found == nil and re_find(b.body, call .. "\\(" .. q .. " \\^") ~= nil then found = {extends = true} end
+              end
+            end
+            if found ~= nil then
+              makers[key] = {name = b.name, param = prm.name, labelled = prm.labelled, extends = found.extends}
+              if prm.labelled then names["~" .. prm.name] = found.extends else names[b.name] = found.extends end
+              grew = true
+            end
+          end
+        end
+      end
+    end
+  end
+  return makers
+end
+
+-- The run's findings about the makers and FAULT_TEXTS' functions, and the
+-- triggers built from the makers: {findings, triggers = list of
+-- {pattern, extends}}.
+function checked_makers()
+  local all = bindings()
+  local found = fault_makers(all)
+  local findings = {}
+  local listed = {}
+  for k in FAULT_MAKERS do listed[k] = true end
+  for k in sort(keys(found)) do
+    if not has_key(listed, k) then push(findings, k .. " makes a fault of its argument `" .. found[k].param .. "` but FAULT_MAKERS doesn't list it: list it, so its call sites' texts are read") end
+  end
+  for k in FAULT_MAKERS do
+    if not has_key(found, k) then push(findings, "FAULT_MAKERS lists " .. k .. ", which makes no fault of an argument (renamed, or gone?)") end
+  end
+  local defined = {}
+  for b in all do defined[b.file .. " " .. b.name] = true end
+  for k in FAULT_TEXTS do
+    if not has_key(defined, k) then push(findings, "FAULT_TEXTS lists " .. k .. ", which is not defined there (renamed, or gone?)") end
+  end
+  local triggers = {{pattern = "\\bwhy =\\s*\\(?\\s*$", extends = false}}
+  local seen = {}
+  for k in sort(keys(found)) do
+    local m = found[k]
+    local pattern = ""
+    if m.labelled then pattern = "~" .. quoted(m.param) .. ":\\s*\\(?\\s*$" else pattern = "\\b" .. quoted(m.name) .. CALL_ARGUMENTS .. "\\s*\\(?\\s*$" end
+    if not has_key(seen, pattern) then
+      seen[pattern] = true
+      push(triggers, {pattern = pattern, extends = m.extends})
+    end
+  end
+  return {findings = findings, triggers = triggers}
+end
+
 -- Every fault text compiler/ declares, as {pattern, place}: a literal
 -- after a TRIGGER, a literal in one of FAULT_TEXTS' functions, or any
 -- literal starting `unsupported: ` or `SyntaxError: `, each with the
 -- literals a `^` joins to it.
-function declared_faults()
+function declared_faults(triggers)
   local found = {}
   local seen = {}
   local files = sort(lines(trim(must(run({"git", "ls-files", "compiler/*.ml"}, {timeout_ms = 10000, whole = 100000})).out)))
@@ -185,7 +334,7 @@ function declared_faults()
       local top = re_find(l, "^(?:let|and)(?: rec)? ([a-z_][A-Za-z0-9_']*)")
       if top ~= nil then current = top.groups[1] end
       local in_texts = false
-      for f in FAULT_TEXTS do if f == current then in_texts = true end end
+      for f in FAULT_TEXTS do if f == basename(p) .. " " .. current then in_texts = true end end
       local i = 1
       while i <= #l do
         -- On to the line's next `"` or `'`; nothing else starts a literal.
@@ -197,16 +346,22 @@ function declared_faults()
         if c == "\"" then
           local m = re_find(sub(l, i + 1), "^((?:[^\"\\\\]|\\\\.)*)\"")
           local before = sub(l, 1, i - 1)
-          local starts = re_find(before, TRIGGER) ~= nil
+          local starts = false
+          -- refuse_operator's text, say, gets the operator appended where
+          -- it is raised: an extending maker's text matches by its start.
+          local whole = true
+          for t in triggers do
+            if re_find(before, t.pattern) ~= nil then
+              starts = true
+              if t.extends then whole = false end
+            end
+          end
           if in_texts and re_find(before, "(?:->|Some|=)\\s*\\(?\\s*$") ~= nil then starts = true end
           if re_find(m.groups[1], "^(?:unsupported|SyntaxError): ") ~= nil then starts = true end
           -- A literal a `^` joins on is part of the one before it.
           if re_find(before, "\\^\\s*\\(?\\s*$") ~= nil then starts = false end
           if starts then
             local pattern = message_pattern(l, i + 1)
-            -- refuse_operator adds the operator after its text where it
-            -- raises it, so that text alone matches by its start.
-            local whole = not contains(before, "refuse_operator")
             if not has_key(seen, pattern) then
               seen[pattern] = true
               push(found, {pattern = pattern, whole = whole, place = basename(p) .. ":" .. n})
@@ -294,7 +449,12 @@ function attributed(declared, faults)
 end
 
 function main()
-  local declared = declared_faults()
+  local checked = checked_makers()
+  if #checked.findings > 0 then
+    for f in checked.findings do print("FAIL fault texts: " .. f) end
+    fail(WHO .. ": " .. #checked.findings .. " findings about the fault makers")
+  end
+  local declared = declared_faults(checked.triggers)
   if #declared == 0 then fail(WHO .. ": no fault text found in compiler/") end
   local faults = oracle_faults()
   if #faults == 0 then fail(WHO .. ": no fault line found under " .. INPUTS) end
