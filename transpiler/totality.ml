@@ -14,7 +14,8 @@
    `*`, a negation); a `?` or a `return` inside an operand (each raises
    the function's Early_return, or leaves through a `let*`); a method call
    (a builtin's, by the receiver's type) or a call of a builtin, unless the
-   allow-list below holds it and its operands raise nothing; and a call of
+   allow-list below holds it and its operands raise nothing; an `==` whose
+   equality may raise (`typed`, below); and a call of
    anything but a total function of the run, or a tag. A function
    parameter called (`next(parser)`) and a cut-over module's function are
    never total here: the first is unknown, and the second's OCaml is the
@@ -41,7 +42,7 @@
    Making every recursive function non-total would undo most of this
    module's gain, so a program that hangs or overflows the stack may fail
    differently (docs/GATES.md, "Accepted divergences"). `decide` is the one
-   entry; translate.ml asks `may_raise`. *)
+   entry; translate.ml asks `operands_to_bind`. *)
 
 open Syntax
 
@@ -98,14 +99,32 @@ let total_builtins =
     { builtin = "Box.box"; calls = []; reason = "nothing in OCaml: the value itself" };
     { builtin = "Box.unbox"; calls = []; reason = "nothing in OCaml: the value itself" } ]
 
+(* What only the types can say, read by translate.ml for a module: the
+   builtin a method call names (`List.map` for `items.map(f)`), and the
+   equality an `==` uses, by its left operand: a number's, a Str's or a
+   Bool's (never raises), a function of the run (a nominal type's own
+   is_eq, `Ast.Expression.is_eq`: as total as it is), or anything else
+   (a derived equality, which may call an is_eq or compare an Rbuilder:
+   counted as raising). *)
+type equality = Primitive | Calls of name | Unknown
+
+type typed = { method_builtin : expression -> string option; equality : expression -> equality }
+
+let untyped = { method_builtin = (fun _ -> None); equality = (fun _ -> Unknown) }
+
 (* Whether evaluating [e] may raise, with [total] the functions known never
-   to and [builtin_of] the builtin a method call names. [inside_function]:
+   to and [typed] what the types say (`typed`, above). [inside_function]:
    whether [e] is a function's body, where a `?` or a `return` is caught at
    the function's boundary and so doesn't count, and a lambda's body counts
    (it may be called within); for an operand, a `?` or a `return` leaves
    it, and a lambda is only made. *)
-let rec raises ~total ~builtin_of ~inside_function (e : expression) =
-  let again = raises ~total ~builtin_of in
+let rec raises ~total ~typed ~inside_function (e : expression) =
+  let again = raises ~total ~typed in
+  (* An `==` or `!=`: Roc compares by the type's equality, which may be a
+     function of the run (a nominal type's own is_eq). *)
+  let equality_raises (left : expression) =
+    match typed.equality left with Primitive -> false | Calls n -> not (total n) | Unknown -> true
+  in
   let any = List.exists (again ~inside_function) in
   (* A builtin's call: on the list, each function argument total, the rest
      raising nothing. *)
@@ -127,7 +146,10 @@ let rec raises ~total ~builtin_of ~inside_function (e : expression) =
   | Integer _ | Fraction _ | Character _ | Variable _ | Tag _ | Unread _ -> false
   | Lambda { body; _ } -> inside_function && again ~inside_function body
   | Binary { operator = Plus | Minus | Times; _ } | Negate _ | Crash _ -> true
-  | Method_call { receiver; arguments; _ } -> builtin_raises (builtin_of e) (receiver :: arguments)
+  | Method_call { receiver; arguments; _ } -> builtin_raises (typed.method_builtin e) (receiver :: arguments)
+  | Binary { operator = Equal | Not_equal; left = { shape = Tuple lefts; _ }; right = { shape = Tuple rights; _ } } ->
+    List.exists equality_raises lefts || any lefts || any rights
+  | Binary { operator = Equal | Not_equal; left; right } -> equality_raises left || any [ left; right ]
   | Try_or_return inner | Return_expression inner -> (not inside_function) || again ~inside_function inner
   | Call { callee = { shape = Tag _; _ }; arguments } -> any arguments
   | Call { callee = { shape = Variable n; _ }; arguments } when total n -> any arguments
@@ -147,8 +169,8 @@ let rec raises ~total ~builtin_of ~inside_function (e : expression) =
 (* The run's total functions: [definitions] are its reached definitions,
    each with its module; [cut_over]'s are context, never total, and so are
    [fragments]' (module, definition) pairs;
-   [builtin_of m] gives the builtin a method call in module m names. *)
-let decide ~(definitions : (string * definition) list) ~cut_over ~fragments ~builtin_of =
+   [typed m] reads module m's types (`typed`, above). *)
+let decide ~(definitions : (string * definition) list) ~cut_over ~fragments ~typed =
   let defined = List.map (fun (m, d) -> (m, d.definition_name)) definitions in
   let candidates =
     List.filter
@@ -164,7 +186,7 @@ let decide ~(definitions : (string * definition) list) ~cut_over ~fragments ~bui
       List.filter
         (fun (m, d) ->
           List.mem (m, d.definition_name) total
-          && not (raises ~total:is_total ~builtin_of:(builtin_of m) ~inside_function:true d.definition_value))
+          && not (raises ~total:is_total ~typed:(typed m) ~inside_function:true d.definition_value))
         candidates
     in
     let next = List.map (fun (m, d) -> (m, d.definition_name)) still in
@@ -191,17 +213,17 @@ let assigned_outside (e : expression) =
   walk e;
   List.filter (fun v -> not (List.mem v !declared)) !assigned
 
-(* Whether evaluating [e], an operand, may raise; [builtin_of] as above. *)
-let may_raise t ~builtin_of (e : expression) =
+(* Whether evaluating [e], an operand, may raise; [typed] as above. *)
+let may_raise t ~typed (e : expression) =
   let total n = Option.is_some (callee ~defined:t.total n) in
-  raises ~total ~builtin_of ~inside_function:false e
+  raises ~total ~typed ~inside_function:false e
 
 (* Which of a construct's operands, in source order, translate.ml binds to
    lets first, to keep Roc's order: every one, when some operand assigns a
    `var` from outside it (any other may read it); else those that may
    raise, when two or more may; else none. *)
-let operands_to_bind t ~builtin_of (operands : expression list) =
+let operands_to_bind t ~typed (operands : expression list) =
   if List.exists (fun e -> assigned_outside e <> []) operands then List.map (fun _ -> true) operands
   else
-    let raising = List.map (may_raise t ~builtin_of) operands in
+    let raising = List.map (may_raise t ~typed) operands in
     if List.length (List.filter Fun.id raising) < 2 then List.map (fun _ -> false) operands else raising

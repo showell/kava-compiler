@@ -885,13 +885,26 @@ let method_builtin environment (e : expression) =
     | _ -> None)
   | _ -> None
 
+(* What totality.ml needs of the types: a method call's builtin, and the
+   equality an `==` on [left]'s type uses (as the Binary case below
+   translates it). *)
+let totality_typed environment =
+  let equality (left : expression) : Totality.equality =
+    match value_type environment left with
+    | Some (Named ("Str" | "Bool" | "Dec")) -> Primitive
+    | Some (Named t) when number_module t <> None -> Primitive
+    | Some (Named t) when String.contains t '.' && nominal_function environment t "is_eq" <> None -> Calls { qualifier = Some t; base = "is_eq" }
+    | _ -> Unknown
+  in
+  { Totality.method_builtin = method_builtin environment; equality }
+
 (* Roc evaluates operands left to right, and OCaml's arguments right to
    left: the operands Totality.operands_to_bind names (two or more that
    may raise, or all where one assigns an outer var) are bound first, in
    source order, so the first failure and every effect are Roc's. The texts
    come back with those operands named. *)
 let in_source_order environment (operands : expression list) texts =
-  let to_bind = Totality.operands_to_bind environment.totality ~builtin_of:(method_builtin environment) operands in
+  let to_bind = Totality.operands_to_bind environment.totality ~typed:(totality_typed environment) operands in
   if not (List.mem true to_bind) then ("", texts)
   else
     let bound =

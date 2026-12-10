@@ -1061,7 +1061,7 @@ let () =
   let plus = node (Binary { operator = Plus; left = variable "x"; right = variable "x" }) in
   let defined name body = function_definition name "x" body in
   let total_of ?(cut_over = []) ?(fragments = []) definitions =
-    (Totality.decide ~cut_over ~fragments ~definitions ~builtin_of:(fun _ (e : expression) -> match e.shape with Method_call { method_name; _ } -> Some ("List." ^ method_name) | _ -> None)).total |> List.map snd |> List.sort compare
+    (Totality.decide ~cut_over ~fragments ~definitions ~typed:(fun _ -> { Totality.untyped with method_builtin = (fun (e : expression) -> match e.shape with Method_call { method_name; _ } -> Some ("List." ^ method_name) | _ -> None) })).total |> List.map snd |> List.sort compare
   in
   check "a function that builds a tag is total" (total_of [ ("M", defined "f" (tagged [ variable "x" ])) ] = [ "f" ]);
   check "one with a checked `+` is not" (total_of [ ("M", defined "f" (tagged [ plus ])) ] = []);
@@ -1081,12 +1081,12 @@ let () =
   check "a lambda's crash counts against its function"
     (total_of [ ("M", defined "f" (node (Lambda { parameters = []; body = node (Crash (node (String_literal [ Text "no" ]))) }))) ] = []);
   check "a pure lambda does not" (total_of [ ("M", defined "f" (node (Lambda { parameters = []; body = variable "x" }))) ] = [ "f" ]);
-  let total = Totality.decide ~builtin_of:(fun _ _ -> None) ~fragments:[] ~cut_over:[] ~definitions:[ ("M", defined "f" (variable "x")); ("M", defined "g" plus) ] in
+  let total = Totality.decide ~typed:(fun _ -> Totality.untyped) ~fragments:[] ~cut_over:[] ~definitions:[ ("M", defined "f" (variable "x")); ("M", defined "g" plus) ] in
   check "an operand `?` may raise, though its function would not"
-    (Totality.may_raise total ~builtin_of:(fun _ -> None) (node (Try_or_return (call "f" [ variable "a" ]))));
-  check "an operand calling a total function does not" (not (Totality.may_raise total ~builtin_of:(fun _ -> None) (call "f" [ variable "a" ])));
-  check "a tag of values does not raise" (not (Totality.may_raise Totality.empty ~builtin_of:(fun _ -> None) (tagged [ variable "a"; variable "b" ])));
-  check "a tag of a sum may" (Totality.may_raise Totality.empty ~builtin_of:(fun _ -> None) (tagged [ plus ]));
+    (Totality.may_raise total ~typed:Totality.untyped (node (Try_or_return (call "f" [ variable "a" ]))));
+  check "an operand calling a total function does not" (not (Totality.may_raise total ~typed:Totality.untyped (call "f" [ variable "a" ])));
+  check "a tag of values does not raise" (not (Totality.may_raise Totality.empty ~typed:Totality.untyped (tagged [ variable "a"; variable "b" ])));
+  check "a tag of a sum may" (Totality.may_raise Totality.empty ~typed:Totality.untyped (tagged [ plus ]));
   (* The cold review's cases, each beside its near miss. *)
   let value_definition name value = { definition_span = None; definition_name = name; annotation = None; definition_value = value } in
   let crash_node = node (Crash (node (String_literal [ Text "no" ]))) in
@@ -1107,24 +1107,24 @@ let () =
     (total_of [ ("M", defined "f" (call "g" [ variable "x" ])); ("M", defined "g" (node (Tuple [ call "f" [ variable "x" ]; call "h" [ variable "x" ] ]))); ("M", defined "h" crash_node) ] = []);
   check "the same with h pure: all three total"
     (total_of [ ("M", defined "f" (call "g" [ variable "x" ])); ("M", defined "g" (node (Tuple [ call "f" [ variable "x" ]; call "h" [ variable "x" ] ]))); ("M", defined "h" (variable "x")) ] = [ "f"; "g"; "h" ]);
-  let none_total = Totality.empty and no_builtins _ = None in
+  let none_total = Totality.empty in
   check "a block operand with a return may raise"
-    (Totality.may_raise none_total ~builtin_of:no_builtins (node (Block [ node (Return (variable "x")); node (Expression_statement (variable "x")) ])));
-  check "one without does not" (not (Totality.may_raise none_total ~builtin_of:no_builtins (node (Block [ node (Expression_statement (variable "x")) ]))));
+    (Totality.may_raise none_total ~typed:Totality.untyped (node (Block [ node (Return (variable "x")); node (Expression_statement (variable "x")) ])));
+  check "one without does not" (not (Totality.may_raise none_total ~typed:Totality.untyped (node (Block [ node (Expression_statement (variable "x")) ]))));
   check "a lambda operand does not raise, crash and all"
-    (not (Totality.may_raise none_total ~builtin_of:no_builtins (node (Lambda { parameters = []; body = crash_node }))));
+    (not (Totality.may_raise none_total ~typed:Totality.untyped (node (Lambda { parameters = []; body = crash_node }))));
   let assigning value = node (Block [ node (Assign { variable = "$n"; assigned = value }); node (Expression_statement (variable "$n")) ]) in
   check "two operands assigning an outer var are both bound"
-    (Totality.operands_to_bind none_total ~builtin_of:no_builtins [ assigning (variable "a"); assigning (variable "b") ] = [ true; true ]);
+    (Totality.operands_to_bind none_total ~typed:Totality.untyped [ assigning (variable "a"); assigning (variable "b") ] = [ true; true ]);
   check "a read beside an assignment: both bound"
-    (Totality.operands_to_bind none_total ~builtin_of:no_builtins [ variable "$n"; assigning (variable "a") ] = [ true; true ]);
+    (Totality.operands_to_bind none_total ~typed:Totality.untyped [ variable "$n"; assigning (variable "a") ] = [ true; true ]);
   check "a block assigning its own var: nothing bound"
-    (Totality.operands_to_bind none_total ~builtin_of:no_builtins
+    (Totality.operands_to_bind none_total ~typed:Totality.untyped
        [ variable "a"; node (Block [ node (Var { variable = "$m"; initial = variable "a" }); node (Assign { variable = "$m"; assigned = variable "b" }); node (Expression_statement (variable "$m")) ]) ]
      = [ false; false ]);
-  let mixed = Totality.decide ~builtin_of:(fun _ _ -> None) ~fragments:[] ~cut_over:[] ~definitions:[ ("M", defined "f" (variable "x")); ("M", defined "g" plus) ] in
+  let mixed = Totality.decide ~typed:(fun _ -> Totality.untyped) ~fragments:[] ~cut_over:[] ~definitions:[ ("M", defined "f" (variable "x")); ("M", defined "g" plus) ] in
   check "Pair(g(a), f(b), g(c)) binds the first and the third"
-    (Totality.operands_to_bind mixed ~builtin_of:no_builtins [ call "g" [ variable "a" ]; call "f" [ variable "b" ]; call "g" [ variable "c" ] ] = [ true; false; true ]);
+    (Totality.operands_to_bind mixed ~typed:Totality.untyped [ call "g" [ variable "a" ]; call "f" [ variable "b" ]; call "g" [ variable "c" ] ] = [ true; false; true ]);
   let ordered_text e =
     let t = Option.value ~default:"" (Translate.expression { (environment ()) with totality = mixed } e) in
     let at needle = let n = String.length needle in let rec go i = if i + n > String.length t then -1 else if String.sub t i n = needle then i else go (i + 1) in go 0 in
@@ -1152,6 +1152,19 @@ let () =
      contains_text t "let evaluated_2 = " && contains_text t "let evaluated_3 = " && contains_text t "~start:(evaluated_2) ~len:(evaluated_3)");
   check "plain ones stay inline" (contains_text (sublist_text (variable "a") (variable "b")) "(Rlist.sublist (xs) ~start:(a) ~len:(b))");
   check "a tuple's two raising items, in source order" (ordered_text (node (Tuple [ call "g" [ variable "a" ]; call "g" [ variable "b" ] ])));
+  (* `==` by its type's equality: a nominal type's own is_eq is a call. *)
+  let equal = node (Binary { operator = Equal; left = variable "x"; right = variable "x" }) in
+  let comparing equality definitions =
+    (Totality.decide ~cut_over:[] ~fragments:[] ~definitions ~typed:(fun _ -> { Totality.untyped with equality = (fun _ -> equality) })).total
+    |> List.map snd |> List.sort compare
+  in
+  let own_is_eq = Totality.Calls { qualifier = Some "M.T"; base = "is_eq" } in
+  check "== by a crashing is_eq is not total" (comparing own_is_eq [ ("M", defined "f" equal); ("M", defined "T.is_eq" crash_node) ] = []);
+  check "== by a pure is_eq is" (comparing own_is_eq [ ("M", defined "f" equal); ("M", defined "T.is_eq" (variable "x")) ] = [ "T.is_eq"; "f" ]);
+  check "== by a primitive equality is" (comparing Totality.Primitive [ ("M", defined "f" equal) ] = [ "f" ]);
+  check "== by a derived or unknown one is not" (comparing Totality.Unknown [ ("M", defined "f" equal) ] = []);
+  check "a tuple == looks at each item's equality"
+    (comparing Totality.Unknown [ ("M", defined "f" (node (Binary { operator = Equal; left = node (Tuple [ variable "x" ]); right = node (Tuple [ variable "x" ]) }))) ] = []);
   (* Builtins: the allow-list, a function argument's body looked into. *)
   let mapped f = node (Method_call { receiver = variable "x"; method_name = "map"; arguments = [ f ] }) in
   let lambda body = node (Lambda { parameters = [ node (Binding "y") ]; body }) in

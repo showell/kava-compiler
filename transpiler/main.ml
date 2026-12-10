@@ -232,19 +232,19 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
      once a module. *)
   let totality =
     let method_builtins = Hashtbl.create 16 in
-    let builtin_of module_name =
+    let typed module_name =
       match Hashtbl.find_opt method_builtins module_name with
       | Some f -> f
       | None ->
         let f =
           match List.find_opt (fun (_, (whole : Syntax.roc_module), _, _, _, _, _, _, _) -> whole.module_name = module_name) prepared with
-          | Some (_, _, final, _, _, _, _, _, index) -> Translate.method_builtin (environment_for final (Refusal.collector ()) index)
-          | None -> fun _ -> None
+          | Some (_, _, final, _, _, _, _, _, index) -> Translate.totality_typed (environment_for final (Refusal.collector ()) index)
+          | None -> Totality.untyped
         in
         Hashtbl.replace method_builtins module_name f;
         f
     in
-    Totality.decide ~cut_over ~builtin_of
+    Totality.decide ~cut_over ~typed
       ~fragments:
         (List.filter_map
            (fun (key, _) -> match String.index_opt key '.' with Some at -> Some (String.sub key 0 at, String.sub key (at + 1) (String.length key - at - 1)) | None -> None)
