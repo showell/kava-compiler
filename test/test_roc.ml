@@ -318,13 +318,17 @@ let () =
   (* F64.from_str's Crash.unsupported fallback never fires on what the lexer
      hands it (compiler/lexer.ml, the number scan): digits, an optional `.`
      and digits, an optional e/E, sign and digits, with "0" before a leading
-     `.`. Every such spelling reads. *)
+     `.`. Every such spelling reads, except one that rounds past the largest
+     finite float (1e999), which is Bad_num_str: the lexer's "a number that
+     does not read". None crashes. *)
   List.iter
     (fun spelled ->
       check ("F64.from_str reads the lexer's " ^ spelled)
-        (match F64.from_str spelled with Ok _ | Error F64.Bad_num_str -> true | exception Crash.Crash _ -> false))
-    [ "0"; "7"; "123"; "123."; "1.5"; "0.5"; "0.000001"; "1e5"; "1E5"; "1e+5"; "1e-5"; "1.e5"; "1.5E-300"; "1e999"; "4e-400";
+        (match F64.from_str spelled with Ok _ -> true | Error F64.Bad_num_str -> false | exception Crash.Crash _ -> false))
+    [ "0"; "7"; "123"; "123."; "1.5"; "0.5"; "0.000001"; "1e5"; "1E5"; "1e+5"; "1e-5"; "1.e5"; "1.5E-300"; "4e-400";
       "123456789012345678901234567890"; "9007199254740993"; "0.1e1" ];
+  check "F64.from_str of the lexer's 1e999 is Bad_num_str, past the largest float"
+    (match F64.from_str "1e999" with Error F64.Bad_num_str -> true | Ok _ | (exception Crash.Crash _) -> false);
   check "Rlist.to_array, in order" (Rlist.to_array (Rlist.of_list (ints 40)) = Array.of_list (ints 40));
   check "Rlist.to_array, empty" (Rlist.to_array Rlist.empty = [||]);
   (* Rbuilder: not a Roc builtin, but it must keep a Str's value meaning. *)

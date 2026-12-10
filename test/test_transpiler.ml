@@ -101,8 +101,15 @@ let refused_definition ?groups d =
   ignore (Translate.definition environment d);
   kinds environment
 
-(* The text an expression translates to, or "" when refused. *)
-let text_of ?(types = []) e = Option.value ~default:"" (Translate.expression (environment ~types ()) e)
+(* The text an expression translates to. A refusal fails a check of its
+   own (and gives ""), so a check that a text lacks something can't pass
+   on a refusal. *)
+let text_of ?(types = []) e =
+  match Translate.expression (environment ~types ()) e with
+  | Some text -> text
+  | None ->
+    check "an expression a test translates is translated, not refused" false;
+    ""
 
 let contains_text haystack needle =
   let n = String.length needle in
@@ -461,7 +468,9 @@ let () =
   check "a string field filled by literals is a tag candidate" (contains_text full "tag candidates: line only \"1\"");
   check "reading every field gives no unread-field marker" (not (contains_text full "unread-field"));
   check "no caller building a literal gives no analysis"
-    (not (contains_text (match Translate.definition { place_environment with calls_to = [ ("show", [ [ variable "p" ] ]) ] } (destructured [ "line"; "column" ]) with Some (n, _) -> n | None -> "") "record-as-named-arguments"));
+    (match Translate.definition { place_environment with calls_to = [ ("show", [ [ variable "p" ] ]) ] } (destructured [ "line"; "column" ]) with
+     | Some (n, _) -> not (contains_text n "record-as-named-arguments")
+     | None -> false);
   check "a printer's tag candidates say to keep the strings"
     (contains_text (match Translate.definition { place_environment with is_printer = true } (destructured [ "line"; "column" ]) with Some (n, _) -> n | None -> "") "printed in the oracle: keep the strings");
   check "a parameter bound whole gets no analysis"
