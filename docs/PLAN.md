@@ -386,6 +386,14 @@ parser-polish after it).
 - *Step 8, the sweep:* no markers left in compiler/ (15 in
   generated/resolve.ml); their feedback is in "Marker feedback so far"
   above. Held counts: census 2; number report 40.
+- *parser-polish:* 21 more refusals tested beside near misses; the local
+  label and `for`-head types became options (`string option`,
+  `Ast.binding option`) and jump_verdict went; check_power_operand;
+  `program` reads with statements_until. The printer renames in
+  ast_lines.ml: `lines` → `printer`, `lines_with_*` → `print_*` (and in
+  port/names.txt), `~under` → `~parent` (and in the format comment),
+  `lines.count` → `printer.last_node`, `at` → `position`, `object_` →
+  `receiver`, `class_` → `class_expression`.
 
 **Traps met.**
 - OCaml evaluates function arguments and both sides of `@` right to left:
