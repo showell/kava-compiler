@@ -7,8 +7,8 @@ type 'v t = 'v Keys.t
 
 let empty : 'v t = Keys.empty
 let insert (t : 'v t) key value = Keys.add key value t
-type get_error = KeyNotFound
+type get_error = Key_not_found
 
 let get (t : 'v t) key : ('v, get_error) result =
-  match Keys.find_opt key t with Some v -> Ok v | None -> Error KeyNotFound
+  match Keys.find_opt key t with Some v -> Ok v | None -> Error Key_not_found
 let contains (t : 'v t) key = Keys.mem key t

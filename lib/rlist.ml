@@ -106,22 +106,22 @@ let equal ~eq a b =
 (* The builtins, receiver first, as Roc's method calls give them. *)
 
 (* Each failing builtin's error, one ordinary variant per builtin, spelled
-   as Roc spells its tag. [first] and [last] share Roc's tag ListWasEmpty,
+   in OCaml's style for Roc's tag. [first] and [last] share Roc's tag ListWasEmpty,
    so their results are annotated to say which type they give. *)
-type get_error = OutOfBounds
-type first_error = ListWasEmpty
-type last_error = ListWasEmpty
-type find_first_error = NotFound
+type get_error = Out_of_bounds
+type first_error = List_was_empty
+type last_error = List_was_empty
+type find_first_error = Not_found
 
-let get t i : (_, get_error) result = if i < 0 || i >= t.count then Error OutOfBounds else Ok (unsafe_get t i)
+let get t i : (_, get_error) result = if i < 0 || i >= t.count then Error Out_of_bounds else Ok (unsafe_get t i)
 
-let first t : (_, first_error) result = if t.count = 0 then Error ListWasEmpty else Ok (unsafe_get t 0)
+let first t : (_, first_error) result = if t.count = 0 then Error List_was_empty else Ok (unsafe_get t 0)
 
-let last t : (_, last_error) result = if t.count = 0 then Error ListWasEmpty else Ok (unsafe_get t (t.count - 1))
+let last t : (_, last_error) result = if t.count = 0 then Error List_was_empty else Ok (unsafe_get t (t.count - 1))
 
 let find_first t predicate : (_, find_first_error) result =
   let rec from i =
-    if i >= t.count then Error NotFound
+    if i >= t.count then Error Not_found
     else
       let item = unsafe_get t i in
       if predicate item then Ok item else from (i + 1)

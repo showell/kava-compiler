@@ -4,18 +4,18 @@
 type t = string
 
 type utf8_problem =
-  | InvalidStartByte
-  | UnexpectedEndOfSequence
-  | ExpectedContinuation
-  | OverlongEncoding
-  | CodepointTooLarge
-  | EncodesSurrogateHalf
+  | Invalid_start_byte
+  | Unexpected_end_of_sequence
+  | Expected_continuation
+  | Overlong_encoding
+  | Codepoint_too_large
+  | Encodes_surrogate_half
 
 type bad_utf8 = { problem : utf8_problem; index : int }
 
 (* The failing builtins' errors, one ordinary variant per builtin. *)
-type from_utf8_error = BadUtf8 of bad_utf8
-type split_first_error = NotFound
+type from_utf8_error = Bad_utf8 of bad_utf8
+type split_first_error = Not_found
 
 type split = { before : t; after : t }
 
@@ -43,23 +43,23 @@ let first_problem b =
         else if lead >= 0xF0 && lead <= 0xF7 then 4
         else 0
       in
-      if length = 0 then Some { index = i; problem = InvalidStartByte }
-      else if i + length > n then Some { index = i; problem = UnexpectedEndOfSequence }
+      if length = 0 then Some { index = i; problem = Invalid_start_byte }
+      else if i + length > n then Some { index = i; problem = Unexpected_end_of_sequence }
       else
         let rec continuations k = k >= i + length || (byte k land 0xC0 = 0x80 && continuations (k + 1)) in
-        if not (continuations (i + 1)) then Some { index = i; problem = ExpectedContinuation }
+        if not (continuations (i + 1)) then Some { index = i; problem = Expected_continuation }
         else
           let problem =
             if length = 1 then None
             else
               let second = byte (i + 1) in
               match lead with
-              | 0xC0 | 0xC1 -> Some OverlongEncoding
-              | 0xE0 when second < 0xA0 -> Some OverlongEncoding
-              | 0xED when second >= 0xA0 -> Some EncodesSurrogateHalf
-              | 0xF0 when second < 0x90 -> Some OverlongEncoding
-              | 0xF4 when second >= 0x90 -> Some CodepointTooLarge
-              | 0xF5 | 0xF6 | 0xF7 -> Some CodepointTooLarge
+              | 0xC0 | 0xC1 -> Some Overlong_encoding
+              | 0xE0 when second < 0xA0 -> Some Overlong_encoding
+              | 0xED when second >= 0xA0 -> Some Encodes_surrogate_half
+              | 0xF0 when second < 0x90 -> Some Overlong_encoding
+              | 0xF4 when second >= 0x90 -> Some Codepoint_too_large
+              | 0xF5 | 0xF6 | 0xF7 -> Some Codepoint_too_large
               | _ -> None
           in
           match problem with
@@ -76,7 +76,7 @@ let from_utf8 bytes : (t, from_utf8_error) result =
       incr at);
   match first_problem b with
   | None -> Ok (Bytes.to_string b)
-  | Some bad -> Error (BadUtf8 bad)
+  | Some bad -> Error (Bad_utf8 bad)
 
 let count_utf8_bytes (s : t) = String.length s
 
@@ -89,7 +89,7 @@ let rec find s needle from =
 
 let split_first (s : t) (delimiter : t) : (split, split_first_error) result =
   match find s delimiter 0 with
-  | None -> Error NotFound
+  | None -> Error Not_found
   | Some at ->
     let after = at + String.length delimiter in
     Ok { before = String.sub s 0 at; after = String.sub s after (String.length s - after) }

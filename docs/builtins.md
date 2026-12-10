@@ -14,13 +14,16 @@ the pinned Roc, 0.1.0_RC1 (commit `15177e91`), in
 with no body there is implemented in Zig, under `src/builtins/`.
 
 **Error tags.** Each builtin that can fail has its own error type in
-OCaml, an ordinary variant named for the builtin, whose constructor keeps
-Roc's spelling, inside `Stdlib.result`: `Rlist.get_error = OutOfBounds`,
-`Rlist.first_error` and `Rlist.last_error` (both `ListWasEmpty`),
-`Rlist.find_first_error = NotFound`, `Rstr.split_first_error = NotFound`,
-`Rstr.from_utf8_error = BadUtf8 of bad_utf8` (its `problem` an ordinary
-variant, `Rstr.utf8_problem`), `Rdict.get_error = KeyNotFound`, and
-`I64.from_str_error` and `F64.from_str_error` (both `BadNumStr`). The
+OCaml, an ordinary variant named for the builtin, whose constructor is
+Roc's tag in OCaml's constructor style (docs/PLAN.md, "Names": OutOfBounds
+is `Out_of_bounds`), inside `Stdlib.result`: `Rlist.get_error =
+Out_of_bounds`, `Rlist.first_error` and `Rlist.last_error` (both
+`List_was_empty`), `Rlist.find_first_error = Not_found`,
+`Rstr.split_first_error = Not_found`, `Rstr.from_utf8_error = Bad_utf8 of
+bad_utf8` (its `problem` an ordinary variant, `Rstr.utf8_problem`),
+`Rdict.get_error = Key_not_found`, and `I64.from_str_error` and
+`F64.from_str_error` (both `Bad_num_str`). `Not_found` shadows Stdlib's
+exception of that name inside Rlist and Rstr, which use neither. The
 library has no polymorphic variants. Where Roc merges error tags across
 `?`, the transpiled code declares a named variant for the merged set and
 maps each builtin's error into it.
