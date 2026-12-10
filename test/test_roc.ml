@@ -331,6 +331,11 @@ let () =
   let many = ref (Rbuilder.of_string "") in
   for _ = 1 to 100_000 do many := Rbuilder.append !many "ab" done;
   check "Rbuilder, 100000 appends" (String.length (Rbuilder.contents !many) = 200_000);
+  (* Equal texts built differently: equal contents; polymorphic = refuses. *)
+  let whole = Rbuilder.of_string "ab" and pieces = Rbuilder.append (Rbuilder.append (Rbuilder.of_string "") "a") "b" in
+  check "Rbuilder, the same text built two ways reads the same" (Rbuilder.contents whole = Rbuilder.contents pieces);
+  check "Rbuilder, polymorphic = raises" (match whole = pieces with _ -> false | exception Invalid_argument _ -> true);
+  check "Rbuilder, polymorphic compare raises" (match compare whole pieces with _ -> false | exception Invalid_argument _ -> true);
   crashes "Crash.crash raises Crash" (fun () -> Crash.crash "a reason");
   check "past_63_bits names the gap"
     (match Crash.past_63_bits "U64.plus" with
