@@ -24,9 +24,8 @@ type scoping = Scoped of Rstr.t Rlist.t | Unscoped
 
 type label = Unlabelled | Named of int
 
-type while_test_placement = 
-(* port-suspect 2 anonymous-union-type: named for the union in WhileLoop's field order (Roc line 567) *)
-Test_first | Test_after
+(* Where a while loop tests: before its body (`while`) or after it (`do`). *)
+type test_placement = Test_first | Test_after
 
 type step = Increment | Decrement
 
@@ -72,29 +71,25 @@ and for_of_loop = { for_of_labels : int Rlist.t; for_of_binding : binding; for_o
 
 and switch_statement = { switch_discriminant : expression; switch_cases : case Rlist.t; switch_scoping : scoping; switch_capture : capture }
 
-and case = { case_test : switch_case_condition; case_statements : statement Rlist.t }
+and case = { case_test : case_test; case_statements : statement Rlist.t }
 
-and switch_case_condition = 
-(* port-suspect 2 anonymous-union-type: named for the union in Case's field test (Roc line 696) *)
-Matches of expression | Otherwise
+(* A switch case's test: `case value:` or `default:`. *)
+and case_test = Matches of expression | Otherwise
 
-and try_statement = { block : block; handler : try_statement_handler; finalizer : try_statement_finalizer }
+and try_statement = { block : block; handler : handler; finalizer : finalizer }
 
-and try_statement_finalizer = 
-(* port-suspect 2 anonymous-union-type: named for the union in TryStatement's field finalizer (Roc line 674) *)
-Finally of block | No_finally
+(* A try statement's `finally` block, if it has one. *)
+and finalizer = Finally of block | No_finally
 
-and try_statement_handler = 
-(* port-suspect 2 anonymous-union-type: named for the union in TryStatement's field handler (Roc line 673) *)
-Caught of catch_clause | Uncaught
+(* A try statement's `catch` clause, if it has one. *)
+and handler = Caught of catch_clause | Uncaught
 
-and catch_clause = { catch_parameter : catch_clause_parameter; catch_names : Rstr.t Rlist.t; catch_body : block; catch_capture : capture; catch_position : Lexer.source_position }
+and catch_clause = { catch_parameter : catch_binding; catch_names : Rstr.t Rlist.t; catch_body : block; catch_capture : capture; catch_position : Lexer.source_position }
 
-and catch_clause_parameter = 
-(* port-suspect 2 anonymous-union-type: named for the union in CatchClause's field parameter (Roc line 680) *)
-Bound of pattern | Unbound
+(* A catch clause's binding: `catch (pattern)`, or `catch` alone. *)
+and catch_binding = Bound of pattern | Unbound
 
-and while_loop = { while_test : expression; while_body : statement; while_order : while_test_placement; while_labels : int Rlist.t }
+and while_loop = { while_test : expression; while_body : statement; while_order : test_placement; while_labels : int Rlist.t }
 
 and object_part = Field of property | Object_spread of expression * Lexer.source_position
 

@@ -7,7 +7,10 @@ Ast.Expression.is_eq expression_is_eq
 Ast.Pattern.is_eq pattern_is_eq
 Ast.Target.is_eq target_is_eq
 Ast.Statement.is_eq statement_is_eq
-Ast.Case.test switch_case_condition
+Ast.Case.test case_test
+Ast.TryStatement.handler handler
+Ast.TryStatement.finalizer finalizer
+Ast.CatchClause.parameter catch_binding
 AstLines.add_name.printed printed_name
 # Record fields two record types of one recursive group share: every field of
 # each such type is prefixed with the type's short name (`Module.Type:field`).
@@ -67,7 +70,7 @@ AstLines.add_spread.printed printed_spread
 AstLines.add_member.printed printed_member
 AstLines.add_index.printed printed_index
 AstLines.add_call.printed printed_call
-Ast.WhileLoop.order while_test_placement
+Ast.WhileLoop.order test_placement
 # AstLines' pure add_* functions: each gives new lines with something added.
 AstLines.add_node lines_with_node
 AstLines.add_attribute lines_with_attribute

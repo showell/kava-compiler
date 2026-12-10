@@ -364,7 +364,7 @@ number report 51 call sites.
   `class_` → `class_expression`.
 - *Step 7, Ast's anonymous unions:* each rename in compiler/ast.ml needs its
   port/names.txt line in the same commit (the key form is already there:
-  `Ast.Case.test switch_case_condition`), or the transpile run stops: main.ml
+  `Ast.Case.test case_test`), or the transpile run stops: main.ml
   refuses a named cut-over type compiler/ no longer declares, in a cut-over
   module a generated one imports (directly or through another). Gate 4 then
   shows generated/resolve.ml agreeing (it matches on these constructors).
@@ -381,6 +381,8 @@ functions and classes) in the same shape; `bridged` is left only where
 ParserBasics and ClassDesugaring give Parsed records, until slice 3 makes
 them give pairs. Slice 3: they do (results of pairs, as the Fault rule
 keeps the exception inside Parser), Parsed is gone, and so is `bridged`.
+Step 7: Ast's five anonymous unions renamed (test_placement, case_test,
+handler, finalizer, catch_binding), each with its names.txt line.
 - *Step 8:* the marker sweep and its feedback (which markers were right,
   noise or misleading, as each improvement commit has recorded), held counts
   moved with reasons.

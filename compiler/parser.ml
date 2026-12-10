@@ -975,7 +975,7 @@ and try_statement parser : Ast.statement * state =
 
 (* `catch`, with its binding or without, and its block. The binding's names
    may not be declared twice, in the binding or again in the block. *)
-and catch_clause parser : Ast.try_statement_handler * state =
+and catch_clause parser : Ast.handler * state =
   let site = current_position parser in
   let functions_before = parser.functions in
   let onward = next_state parser in
