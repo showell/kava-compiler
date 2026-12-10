@@ -42,7 +42,11 @@ the compiler declares has an oracle (`oracles/extra` holds an input for
 each the corpus never raises) except the ones the coverage report lists
 as "test only", whose hand-written expectations are the only check.
 
-**3. Oracle compare.** For each input under `oracles/`, the OCaml port
+**3. Oracle compare.** First the digest: `driver/oracle_digest.exe` hashes
+every file under `oracles/inputs` (its path and bytes), and the gate fails
+unless that is the `digest` line `scripts/refresh_oracles.shale` wrote into
+`oracles/MANIFEST`, so an input or oracle edited, added or taken away by
+hand is caught before anything is compared. Then, for each input under `oracles/`, the OCaml port
 prints its resolved tree (or the first fault, the lexer's or the
 parser's, with its position), and it is compared byte for byte with the
 `.tree` oracle beside the input (`driver/compare_resolved_trees.exe`,
