@@ -211,6 +211,17 @@ improvement's starting list. `scripts/transpile.shale` never writes a
 module past its cutover into `generated/`; it can still show what the
 transpiler writes for one, into another folder.
 
+## The transpiler is a one-time tool
+
+It exists to port this one compiler, so its rules may be as specific to
+this compiler's shape as helps: it builds a vocabulary of its own (the
+parser's `Parsed` value-and-state, its state threading, its printers'
+named arguments) beside generic rules such as loops into folds. Each layer
+also gets a shape census: every record and union shape side by side, with
+markers where a shape is declared twice, matches another's field types
+under different names, or is a known record's fields laid out loose, and
+where a function only repacks one into another.
+
 ## Improving the code after the cutover
 
 The suspicion markers are where improvement starts. A marker is a question
