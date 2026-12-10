@@ -196,7 +196,12 @@ packages by path (`js/roc/main.roc`, `kava/roc/main.roc`) and prints.
    and AstLines.resolved_lines_of call Resolve, which is still generated and
    which `compiler/` can't call, so they live in `driver/program.ml`. The
    Lexer equalities the parser compares moved from generated/equality.ml into
-   `compiler/lexer.ml`.
+   `compiler/lexer.ml`. Improved by hand since: the printer (one Buffer,
+   labelled arguments), ParserBasics (a token array, plain ints, options),
+   ScopeLayout and NumberText (folds, digits as a string), ClassDesugaring
+   (labelled arguments, folds). Parser itself waits on how its faults travel
+   (an exception caught at the entry, or results), and every rename waits
+   on Steve; Ast keeps the Roc's shape while Resolve is generated.
 6. **ScopeLayout and Resolve,** held to the resolved trees. Done: 1264 of
    1264 resolved trees. Resolve is the one generated module now; it
    consumes the cut-over Ast, whose shape (fields, Rlist sequences) stays
