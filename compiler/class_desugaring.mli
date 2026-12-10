@@ -42,7 +42,7 @@ type class_refusal =
 type class_desugared = { parsed_class : Parser_basics.parsed_class; declarators : Ast.declarator list }
 
 (* The constructor's desugared name for a class's name. *)
-val construct_name : string -> string
+val constructor_name : string -> string
 
 (* Whether a name is a static method's desugared name. *)
 val is_static_name : string -> bool

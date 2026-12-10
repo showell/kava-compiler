@@ -53,10 +53,10 @@ type class_refusal =
    never appears in a name the parser reads, so none meets a program's own. *)
 
 (* The constructor of class [class_name], taking `this` first. *)
-let construct_name class_name = "#construct " ^ class_name
+let constructor_name class_name = "#construct " ^ class_name
 
-(* Whether [name] is a constructor's ([construct_name]'s). *)
-let is_construct_name name : bool = String.starts_with ~prefix:"#construct " name
+(* Whether [name] is a constructor's ([constructor_name]'s). *)
+let is_constructor_name name : bool = String.starts_with ~prefix:"#construct " name
 
 (* The methods table of class [class_name]. *)
 let methods_name class_name = "#methods " ^ class_name
@@ -153,7 +153,7 @@ let method_key parser : (string, Lexer.fault) result =
 
 (* A statement that is the constructor's `super(...)` call. *)
 let is_super_statement (listed : Ast.statement) : bool =
-  match listed with Expression (Call (Name (called, _, _), _, _)) -> is_construct_name called | _ -> false
+  match listed with Expression (Call (Name (called, _, _), _, _)) -> is_constructor_name called | _ -> false
 
 let rec returns_a_value (statements : Ast.statement list) = List.exists statement_returns_a_value statements
 
@@ -210,7 +210,7 @@ let this_expression (parser : Parser_basics.state) : (Ast.expression * Parser_ba
   | Constructing code -> Ok (this, { after with receiver = Constructing { code with this_used = true } })
   | In_method _ -> Ok (this, after)
   | In_static -> class_refused parser This_in_static
-  | Outside_class -> class_refused parser This_outside
+  | Outside_members -> class_refused parser This_outside
 
 (* The items of [items], in order, each once. *)
 let distinct items =
@@ -239,7 +239,7 @@ let class_desugared ~name ~(parent : Parser_basics.parent) ~(body : class_body) 
       match parent with
       | Base -> plain
       | Extends parent_class ->
-        let forwarded = Ast.Call (named (construct_name parent_class.name), [ Ast.Single this; Spread (named "#arguments", position) ], position) in
+        let forwarded = Ast.Call (named (constructor_name parent_class.name), [ Ast.Single this; Spread (named "#arguments", position) ], position) in
         { plain with parameters = { names = [ "#arguments" ]; binding = passed_on }; locals = [ "#arguments" ];
           statements = [ Ast.Expression forwarded ] })
   in
@@ -281,7 +281,7 @@ let class_desugared ~name ~(parent : Parser_basics.parent) ~(body : class_body) 
     | Patterned _ -> ([ "#arguments" ], passed_on, [ Ast.Spread (named "#arguments", position) ])
   in
   let lineage = name :: inherited.lineage in
-  let constructs = Ast.Call (named (construct_name name), (Ast.Single this :: forwarded), position) in
+  let constructs = Ast.Call (named (constructor_name name), (Ast.Single this :: forwarded), position) in
   let own_table = named (methods_name name) in
   let maker : Ast.function_definition =
     { name = Some name;
@@ -305,7 +305,7 @@ let class_desugared ~name ~(parent : Parser_basics.parent) ~(body : class_body) 
       inherited.methods
       (List.map fst body.methods)
   in
-  let functions = [ declared (methods_name name) methods_table; declared (construct_name name) (Function construct); declared name (Function maker) ] in
+  let functions = [ declared (methods_name name) methods_table; declared (constructor_name name) (Function construct); declared name (Function maker) ] in
   { parsed_class = { name; lineage; methods; statics = static_names @ kept_statics };
     declarators = extends @ functions @ statics @ inherited_statics }
 

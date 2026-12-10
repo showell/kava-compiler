@@ -25,7 +25,7 @@ type parent = Base | Extends of parsed_class
    (in a constructor), and each `super.method` called (in a method). *)
 type class_code = { parent : parent; this_used : bool; super_called : bool; supers : string list }
 
-type receiver = Outside_class | Constructing of class_code | In_method of class_code | In_static
+type receiver = Outside_members | Constructing of class_code | In_method of class_code | In_static
 
 (* The tokens are an array, read once per lookahead; the lexer gives a
    list, and [start] converts it once. The last token is always the lexer's End. [close_indices] is built once with
@@ -72,7 +72,7 @@ let start (tokens : Lexer.token list) ~(class_names : string list) : state =
   let tokens = Array.of_list tokens in
   let count = Array.length tokens in
   if count > 0 && tokens.(count - 1).kind = End then
-    { tokens; close_indices = bracket_close_indices tokens; token_index = 0; functions = 0; enclosing = []; class_names = String_set.of_list class_names; classes = String_map.empty; receiver = Outside_class }
+    { tokens; close_indices = bracket_close_indices tokens; token_index = 0; functions = 0; enclosing = []; class_names = String_set.of_list class_names; classes = String_map.empty; receiver = Outside_members }
   else invalid_arg "Parser_basics.start: the tokens must end with End"
 
 type refusal = Accessors | Generators | Computed_names | Private_names | Colon_expected

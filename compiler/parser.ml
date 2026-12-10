@@ -279,7 +279,7 @@ and class_body parser parent : Class_desugaring.class_body * state =
       | In_static ->
         if List.mem_assoc key statics then refuse (Two_statics key);
         more state ~constructor ~methods ~statics:((key, written) :: statics) ~supers
-      | Outside_class -> invalid_arg "Parser.class_body: a member's parse lost the receiver it was given"
+      | Outside_members -> invalid_arg "Parser.class_body: a member's parse lost the receiver it was given"
     end
   in
   more parser ~constructor:Class_desugaring.Default ~methods:[] ~statics:[] ~supers:[]
@@ -636,7 +636,7 @@ and function_expression parser site : Ast.expression * state =
    its name (or at its `(` when it has none); [parser] is the state after
    `function`, whose receiver is restored after. *)
 and function_rest parser ~after_name ~name ~position : Ast.function_definition * state =
-  let parameters, after_parameters = parameter_list { after_name with receiver = Outside_class } in
+  let parameters, after_parameters = parameter_list { after_name with receiver = Outside_members } in
   let definition, after = function_body after_parameters ~name ~parameters ~position ~functions_before:after_name.functions in
   (definition, { after with receiver = parser.receiver })
 
@@ -697,7 +697,7 @@ and property parser : Ast.property * state =
     let value, after = assignment (next_state after_key) in
     ({ key = key; value = with_name_given value key }, after)
   else if is_punct after_key "(" then
-    let parameters, after_parameters = parameter_list { after_key with receiver = Outside_class } in
+    let parameters, after_parameters = parameter_list { after_key with receiver = Outside_members } in
     let definition, after = function_body after_parameters ~name:(Some key) ~parameters ~position:site ~functions_before:after_key.functions in
     ({ key = key; value = Ast.Function definition }, { after with receiver = parser.receiver })
   else
@@ -722,7 +722,7 @@ and super_expression parser : Ast.expression * state =
   | In_method ({ parent = Extends parent; _ } as code) ->
     if is_punct after "." then or_fault (Class_desugaring.super_method parser ~code ~parent) else refuse Super_unexpected
   | In_static -> refuse Super_in_static
-  | Constructing { parent = Base; _ } | In_method { parent = Base; _ } | Outside_class -> refuse Super_unexpected
+  | Constructing { parent = Base; _ } | In_method { parent = Base; _ } | Outside_members -> refuse Super_unexpected
 
 (* `super(arguments)` in a constructor: the parent's constructor called
    with `this` first. *)
@@ -733,7 +733,7 @@ and super_call parser (parent : parsed_class) : Ast.expression * state =
   if made.this_used then or_fault (Class_desugaring.class_refused parser This_before_super)
   else
     let this = Ast.Name ("this", Unresolved, site) in
-    let construct = Ast.Name (Class_desugaring.construct_name parent.name, Unresolved, site) in
+    let construct = Ast.Name (Class_desugaring.constructor_name parent.name, Unresolved, site) in
     (Ast.Call (construct, Ast.Single this :: given, site), { after with receiver = Constructing { made with super_called = true } })
 
 (* A template literal after its head: each `${expression}` and the text
