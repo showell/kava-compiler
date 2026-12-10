@@ -398,7 +398,7 @@ let* tried_3 = (Parser_basics.expect_punct ((heading : _ Parser_basics.parsed).p
 let opened = tried_3 in
 let* tried_4 = (class_body (opened) ((heading : _ Parser_basics.parsed).value)) in
 let body = tried_4 in
-let* tried_5 = (Class_desugaring.class_desugared (({ name = name; parent = (heading : _ Parser_basics.parsed).value; body = (body : _ Parser_basics.parsed).value; at = site } : Class_desugaring.class_declaration))) in
+let tried_5 = (Class_desugaring.class_desugared ~name ~parent:(heading : _ Parser_basics.parsed).value ~body:(body : _ Parser_basics.parsed).value ~at:site) in
 let desugared = tried_5 in
 Ok ((let evaluated_1 = (let evaluated_2 = (U64.plus (((body : _ Parser_basics.parsed).parser : Parser_basics.state).functions) (desugared_functions)) in
 let evaluated_3 = (Rlist.append (((body : _ Parser_basics.parsed).parser : Parser_basics.state).classes) ((desugared : Class_desugaring.class_desugared).parsed_class)) in
@@ -464,7 +464,7 @@ state := ({ ((definition : _ Parser_basics.parsed).parser) with receiver = (pars
 (match !constructor with
 | Class_desugaring.Written (_) -> ((raise (Early_return ((refuse (Class_desugaring.Two_constructors))))))
 | Class_desugaring.Default -> (()));
-(match (Class_desugaring.constructor_checked (({ definition = written; made = made; at = key_at } : Class_desugaring.constructor_check))) with Ok value -> value | Error error -> raise (Early_return (Error error)));
+(match (Class_desugaring.constructor_checked ~definition:written ~made ~at:key_at) with Ok value -> value | Error error -> raise (Early_return (Error error)));
 constructor := Class_desugaring.Written (written);
 ()
 end)
@@ -860,7 +860,7 @@ let site = (Parser_basics.position_of_token (current)) in
 (match (current : Lexer.token).kind with
 | Lexer.Punct (".") -> (begin
 let name_found = (match (Parser_basics.name_after_dot ((Parser_basics.next_state (!state)))) with Ok value -> value | Error error -> raise (Early_return (Error error))) in
-built := (Class_desugaring.member_of (!state) (({ object_ = !built; key = (name_found : _ Parser_basics.parsed).value; at = site } : Class_desugaring.member_read)));
+built := (Class_desugaring.member_of (!state) ~object_:!built ~key:(name_found : _ Parser_basics.parsed).value ~at:site);
 state := (name_found : _ Parser_basics.parsed).parser;
 ()
 end)
@@ -1250,7 +1250,7 @@ end)
 | Parser_basics.In_method (code) -> ((match (code : Parser_basics.class_code).parent with
 | Parser_basics.Extends (parent) -> (begin
 (if (Parser_basics.is_punct (after) (".")) then (begin
-(Class_desugaring.super_method (parser) (({ code = code; parent = parent } : Class_desugaring.super_method)))
+(Class_desugaring.super_method (parser) ~code ~parent)
 end)
 else (begin
 (Class_desugaring.class_refused (parser) (Class_desugaring.Super_unexpected))

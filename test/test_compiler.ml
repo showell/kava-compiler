@@ -64,5 +64,18 @@ let () =
   check "a destructured name declared twice is refused" (names_of "let [a, b] = c; let a = 1;" = "fault: SyntaxError: Identifier 'a' has already been declared");
   check "the first repeated name" (Scope_layout.repeated_name (Roc.Rlist.of_list [ "a"; "b"; "b"; "a" ]) = Some "b");
   check "no name repeated" (Scope_layout.repeated_name (Roc.Rlist.of_list [ "a"; "b" ]) = None);
+  (* ClassDesugaring's refusals, each beside its accepted near miss. *)
+  let parse_fault text = match Parser.unresolved_program_of text with Ok _ -> "parsed" | Error (fault : Lexer.fault) -> fault.why in
+  check "two classes of one name are refused" (parse_fault "class A {} class A {}" = "unsupported: two classes named `A`");
+  check "two classes of two names parse" (parse_fault "class A {} class B {}" = "parsed");
+  check "a derived constructor without super(...) is refused"
+    (parse_fault "class A {} class B extends A { constructor() { this.x = 1; } }" = "unsupported: a derived class's constructor without `super(...)`");
+  check "a derived constructor calling super(...) first parses" (parse_fault "class A {} class B extends A { constructor() { super(); this.x = 1; } }" = "parsed");
+  check "a constructor returning a value is refused" (parse_fault "class A { constructor() { return 1; } }" = "unsupported: a constructor that returns a value");
+  check "a constructor's bare return parses" (parse_fault "class A { constructor() { return; } }" = "parsed");
+  check "super.m of a method the parent has parses" (parse_fault "class A { m() {} } class B extends A { m() { return super.m(); } }" = "parsed");
+  check "super.m of a method the parent lacks is refused"
+    (parse_fault "class A { m() {} } class B extends A { n() { return super.n(); } }" = "unsupported: `super.n`, which no parent class has");
+  check "extends of a class not declared above is refused" (parse_fault "class B extends A {}" = "unsupported: `extends` of anything but a class declared above");
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1
