@@ -1,0 +1,135 @@
+-- budget: steps=2000000000 arena_bytes=1073741824 reads=50000 read_bytes=1073741824 kept_bytes=16777216
+-- scripts/oracle_coverage.shale: what the oracles reach. From the
+-- repository's root:
+--
+--   shale scripts/oracle_coverage.shale
+--
+-- It reads the oracle files under oracles/inputs alone and prints each
+-- token kind (from the `.tokens` files), each tree node kind and each tag
+-- an attribute holds (operators, slots, spellings and the like; from the
+-- resolved `.tree` files, since an unresolved tree holds the same nodes),
+-- with its count, then the kinds oracles/DECLARED lists that no oracle holds.
+-- A kind no oracle holds is a place the oracles are blind: the fix is an
+-- input that uses it. Nothing is held and nothing fails (docs/GATES.md).
+--
+-- A tag is counted under its node's kind and its attribute's field
+-- (`Binary/operator`), and only for such a field whose every value starts
+-- with a declared tag, so a name that happens to spell a tag (a variable
+-- called `Set`) isn't counted as one. `Unresolved` is never seen here: it
+-- is a slot before Resolve, and the resolved trees are what is read.
+
+const WHO = "scripts/oracle_coverage.shale"
+const INPUTS = "oracles/inputs"
+const DECLARED = "oracles/DECLARED"
+const WIDTH = 100
+
+function bump(m, k)
+  m[k] = get(m, k, 0) + 1
+  return nil
+end
+
+-- `title`, then the map's keys with their counts, most first, wrapped.
+function print_counts(title, m)
+  local ks = keys(m)
+  local pairs_out = {}
+  for k in ks do push(pairs_out, {k = k, n = m[k]}) end
+  local ordered = sort(pairs_out, {{key = "n", desc = true}, "k"})
+  local line = title .. ":"
+  for p in ordered do
+    local piece = " " .. p.k .. " " .. p.n
+    if #line + #piece + 1 > WIDTH then
+      print(line)
+      line = "   "
+    end
+    line = line .. piece
+  end
+  print(line)
+  return nil
+end
+
+function print_names(title, names)
+  local line = title .. ":"
+  if #names == 0 then line = line .. " none" end
+  for k in names do
+    if #line + #k + 1 > WIDTH then
+      print(line)
+      line = "   "
+    end
+    line = line .. " " .. k
+  end
+  print(line)
+  return nil
+end
+
+function main()
+  if not exists(DECLARED) then fail(WHO .. ": no " .. DECLARED .. ": run scripts/refresh_oracles.shale") end
+  local declared = {token = {}, node = {}, tag = {}}
+  for l in lines(trim(read(DECLARED))) do
+    local parts = split(l, "\t")
+    if #parts == 2 then declared[parts[1]][parts[2]] = true end
+  end
+  local tokens = {}
+  local nodes = {}
+  local tag_counts = {}
+  local tag_values = {}
+  local not_tags = {}
+  local files = 0
+  local faults = {tokens = 0, trees = 0}
+  for e in walk_all(INPUTS) do
+    local p = e.path
+    local is_tokens = ends_with(p, ".tokens")
+    local is_tree = ends_with(p, ".tree")
+    if is_tokens or is_tree then
+      files = files + 1
+      local kinds = {}
+      for l in lines(read(p)) do
+        local parts = split(l, "\t")
+        local lead = parts[1]
+        if lead == "token" then
+          bump(tokens, parts[2])
+          if parts[2] == "Number" then
+            bump(tag_counts, "Number." .. parts[4])
+            tag_values[parts[4]] = true
+          end
+        elseif lead == "n" then
+          bump(nodes, parts[4])
+          push(kinds, parts[4])
+        elseif lead == "a" then
+          local field = kinds[parse_int(parts[2])] .. "/" .. parts[3]
+          if has_key(declared.tag, parts[4]) then
+            for i = 4, #parts do
+              if has_key(declared.tag, parts[i]) then
+                bump(tag_counts, field .. "." .. parts[i])
+                tag_values[parts[i]] = true
+              end
+            end
+          else
+            not_tags[field] = true
+          end
+        elseif lead == "fault" then
+          if is_tokens then faults.tokens = faults.tokens + 1 else faults.trees = faults.trees + 1 end
+        end
+      end
+      yield()
+    end
+  end
+  local tags = {}
+  for k in keys(tag_counts) do
+    local field = split(k, ".")[1]
+    if not has_key(not_tags, field) then tags[k] = tag_counts[k] end
+  end
+  local seen_tags = {}
+  for k in keys(tags) do seen_tags[split(k, ".")[2]] = true end
+  print("coverage: " .. files .. " oracle files; faults: " .. faults.tokens .. " of the lexer's, " .. faults.trees .. " in trees")
+  print_counts("token kinds", tokens)
+  print_counts("node kinds", nodes)
+  print_counts("tags (kind/field.tag)", tags)
+  local never = {}
+  for k in sort(keys(declared.token)) do if not has_key(tokens, k) then push(never, "token " .. k) end end
+  for k in sort(keys(declared.node)) do if not has_key(nodes, k) then push(never, "node " .. k) end end
+  for k in sort(keys(declared.tag)) do if not has_key(seen_tags, k) then push(never, "tag " .. k) end end
+  print_names("never seen", never)
+  return nil
+end
+
+main()
