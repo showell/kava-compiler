@@ -6,7 +6,8 @@
 --
 -- Gate 1 builds (dune; warnings are errors in the dune flags, but for the
 -- ones they turn off, which its line lists), gate 2 runs dune test (the
--- support library's, the compiler's and the transpiler's tests), gate 3
+-- support library's, the compiler's and the transpiler's tests) and the
+-- name lint (scripts/name_lint.shale), gate 3
 -- checks the oracles' digest, compares the port's resolved trees with every
 -- oracle within a time bound (the token and unresolved-tree oracles
 -- retired), checks every input's tokens against its source, and runs the
@@ -224,6 +225,13 @@ function main()
   gate("1 build", {"dune", "build"})
   print("--   1 warnings off: " .. warnings_off())
   gate("2 tests (dune test: support library, compiler, transpiler)", {"dune", "test", "--force"})
+  -- The name lint (scripts/name_lint.shale): a gate, fast and exact.
+  local names = run({"shale", "scripts/name_lint.shale"}, {timeout_ms = 60000, tail = 40, not_re = "^── "})
+  if names.code ~= 0 then
+    print(names.out)
+    fail(WHO .. ": 2 name lint failed")
+  end
+  print("ok   2 " .. sub(trim(names.out), 6))
   oracle_gate()
   fresh()
   freshness()

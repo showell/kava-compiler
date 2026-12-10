@@ -1,0 +1,86 @@
+-- name_lint.shale: the mechanical parts of the naming doctrine, over the
+-- hand-owned OCaml in compiler/ and driver/. From the repository's root:
+--
+--   shale scripts/name_lint.shale
+--
+-- Every `let` or `and` binding (top-level or local) is read by its name:
+--
+--   bool      a name starting is_, has_ or can_ carries `: bool` on its
+--             line, so the compiler checks what the name says; a record
+--             field so named is declared `: bool`.
+--   preposition  a name ends in _of, _for, _to, _from or _in (say what it
+--             gives: tokens_of -> tokens).
+--   negative  a name starts with not_, no_ or non_, or a constructor with
+--             No_, Not_ or Non_.
+--
+-- A name the doctrine holds for its owner is allowed only by ALLOWED below,
+-- each with its reason; anything else that breaks a rule fails the run.
+-- A counter only compared with 0 (a bool in disguise) is not checked: that
+-- needs types. It prints `ok   name lint: ...` or each hit and fails.
+
+const WHO = "scripts/name_lint.shale"
+const FOLDERS = {"compiler", "driver"}
+
+-- name -> why it is allowed. Exact names, never patterns.
+function allowed()
+  return {
+    tokens_of = "held for the owner: Lexer's entry point, called by the drivers and tests (default: tokens)",
+    unresolved_program_of = "held for the owner: Parser's entry point, called by the tests (default: unresolved_program)",
+    program_of = "held for the owner: Front_end's entry point, called by the drivers and tests (default: resolved_program)",
+    lines_of = "held for the owner: Ast_lines' entry point, called by the drivers and tests (default: program_lines)",
+    resolved_lines_of = "held for the owner: Ast_lines' entry point, called by the drivers (default: resolved_lines)",
+    text_for = "held for the owner: Number_text's entry point, called by the tests (default: number_text)",
+  }
+end
+
+function hits_in(path, allow)
+  local found = {}
+  local defs = 0
+  local text = read(path)
+  for h in re_lines(text, "^\\s*(let|and)( rec)? [a-z_]") do
+    local m = re_find(h.text, "^\\s*(?:let|and)(?: rec)? ([a-z_][A-Za-z0-9_']*)")
+    if m ~= nil then
+      defs = defs + 1
+      local name = m.groups[1]
+      local where = path .. ":" .. h.line .. ": " .. name
+      if not has_key(allow, name) then
+        if re_find(name, "^(is|has|can)_") ~= nil and not contains(h.text, ": bool") then push(found, where .. ": sounds bool, but its line has no `: bool`") end
+        if re_find(name, "_(of|for|to|from|in)$") ~= nil then push(found, where .. ": ends in a preposition") end
+        if re_find(name, "^(not|no|non)_") ~= nil then push(found, where .. ": a negative") end
+      end
+    end
+  end
+  for h in re_lines(text, "\\b(is|has|can)_[a-z_]+ : ") do
+    local m = re_find(h.text, "\\b((?:is|has|can)_[a-z_]+) : ([A-Za-z_.]+)")
+    if m ~= nil and m.groups[2] ~= "bool" and not starts_with(trim(h.text), "let") and not starts_with(trim(h.text), "and") then
+      push(found, path .. ":" .. h.line .. ": field " .. m.groups[1] .. " sounds bool, but is " .. m.groups[2])
+    end
+  end
+  for h in re_lines(text, "\\b(No|Not|Non)_[A-Za-z]") do
+    push(found, path .. ":" .. h.line .. ": a negative constructor: " .. trim(h.text))
+  end
+  return {found = found, defs = defs}
+end
+
+function main()
+  local allow = allowed()
+  local all = {}
+  local defs = 0
+  local files = 0
+  for folder in FOLDERS do
+    for path in sort(glob(folder .. "/*.ml")) do
+      local r = hits_in(path, allow)
+      files = files + 1
+      defs = defs + r.defs
+      for f in r.found do push(all, f) end
+    end
+  end
+  if #all > 0 then
+    for f in all do print(f) end
+    fail(WHO .. ": " .. #all .. " names break the naming rules (rename each, or allow it in ALLOWED with its reason)")
+  end
+  print("ok   name lint: " .. defs .. " bindings in " .. files .. " files of " .. join(FOLDERS, " and ") .. "/; " .. #keys(allow) .. " held for the owner (" .. join(sort(keys(allow)), ", ") .. ")")
+  return nil
+end
+
+main()

@@ -185,7 +185,7 @@ let refuse_unsupported_word parser =
 let capture_since (parser : state) before : bool = parser.functions > before
 
 (* A loop's start: `for`, `while` or `do`, after any labels. *)
-let rec is_loop_start parser =
+let rec is_loop_start parser : bool =
   match (current_token parser).kind with
   | Name ("for" | "while" | "do") -> true
   | Name text when (next_token parser).kind = Punct ":" && not (is_reserved text) ->
@@ -217,7 +217,7 @@ let after_binding (parser : state) =
     { parser with token_index = min (matching_close parser + 1) (Array.length parser.tokens - 1) }
   else next_state parser
 
-let is_arrow_start parser =
+let is_arrow_start parser : bool =
   match (current_token parser).kind with
   | Name _ -> (next_token parser).kind = Punct "=>"
   | Punct "(" -> close_followed_by parser (Punct "=>")

@@ -151,7 +151,7 @@ let method_key parser : (string, Lexer.fault) result =
   | other -> Error (Parser_basics.fault_here parser ("expected a method's name, found " ^ Parser_basics.token_text other))
 
 (* A statement that is the constructor's `super(...)` call. *)
-let is_super_statement (listed : Ast.statement) =
+let is_super_statement (listed : Ast.statement) : bool =
   match listed with Expression (Call (Name (called, _, _), _, _)) -> is_construct_name called | _ -> false
 
 let rec returns_a_value (statements : Ast.statement list) = List.exists statement_returns_a_value statements
