@@ -1310,6 +1310,23 @@ let () =
     (Totality.assigned_outside
        (node (Block [ node (Var { variable = "$n"; initial = variable "c" }); node (Assign { variable = "$n"; assigned = variable "y" }); node (Expression_statement (variable "$n")) ]))
      = []);
+  (* The decisions moved into totality.ml, each pinned beside its near miss. *)
+  check "{ var $n = 0; { $n = 1 } } assigns no outer var"
+    (Totality.assigned_outside
+       (node (Block [ node (Var { variable = "$n"; initial = variable "a" }); node (Expression_statement (assigning (variable "b"))) ]))
+     = []);
+  check "{ { $n = 1 } } assigns the outer $n"
+    (Totality.assigned_outside (node (Block [ node (Expression_statement (assigning (variable "b"))) ])) = [ "$n" ]);
+  let tried_f = tried (call "f" [ variable "b" ]) in
+  check "a `?` in an if's branch is not evaluated directly"
+    (Totality.direct_tries (node (If { condition = variable "c"; then_branch = tried_f; else_branch = Some (variable "a") })) = []);
+  check "one in its condition is"
+    (List.map (fun (e : expression) -> e.id) (Totality.direct_tries (node (If { condition = tried_f; then_branch = variable "a"; else_branch = Some (variable "a") })))
+     = [ tried_f.id ]);
+  check "a loop's parts are no hoist scope"
+    (Totality.statement_hoist_scope (node (While { condition = tried_f; body = node (Block [ node (Expression_statement (variable "a")) ]) })) = []);
+  check "an expression statement's are"
+    (List.map (fun (e : expression) -> e.id) (Totality.statement_hoist_scope (node (Expression_statement tried_f))) = [ tried_f.id ]);
   (* A var that shadows a var in scope is refused: Roc only warns. *)
   let var_shadowing =
     with_var_n
