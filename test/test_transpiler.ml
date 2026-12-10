@@ -58,6 +58,7 @@ let environment ?(types = []) ?(groups = []) () =
     imported_aliases = [];
     pairs = [ [ "mantissa"; "exponent" ] ];
     alias_parameters = [];
+    declared_unions = [];
     var_modes = [];
   }
 
@@ -390,5 +391,12 @@ let () =
   in
   check "a tag keyed by its union is renamed" (declare_union "ObjectPart" = Some "object_part = Object_spread");
   check "the same tag of another union is not" (declare_union "Element" = Some "element = Spread");
+  (* A union the checker printed as its shape: the one declared union with those tags. *)
+  let unions declared = { (environment ()) with declared_unions = declared } in
+  let shape = Some (Checked_type.Tag_union { tags = [ ("Hole", []); ("Single", []) ]; union_is_open = false }) in
+  check "a union shape one declared union has is that union"
+    (Translate.union_of (unions [ ("Ast.Element", [ "Hole"; "Single" ]) ]) shape = Some "Ast.Element");
+  check "a union shape two declared unions have is neither"
+    (Translate.union_of (unions [ ("Ast.Element", [ "Hole"; "Single" ]); ("Other.Kind", [ "Hole"; "Single" ]) ]) shape = None);
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

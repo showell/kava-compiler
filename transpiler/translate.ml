@@ -32,6 +32,8 @@ type environment = {
       (** the run's other modules' record aliases, `Ast.Where`, each with its field names sorted *)
   pairs : string list list;
       (** port/pairs.txt: record shapes that are OCaml pairs, each its fields in order *)
+  declared_unions : (string * string list) list;
+      (** the run's declared unions, `Ast.Element`, each with its tags sorted *)
   alias_parameters : (string * int) list;  (** each generic alias the module declares, with its parameter count *)
   mutable var_modes : (string * var_mode) list;
       (** the function's `var`s that need no `ref`, by their Roc name (`$lines`) *)
@@ -265,13 +267,22 @@ let constructor ?roc_type environment (node : _ located) tag =
     Some (qualifier ^ Names.constructor environment.names tag)
 
 (* The nominal union a tag belongs to, by the checker's type at its node. *)
-let union_of = function Some (Named name) when String.contains name '.' -> Some name | _ -> None
+let union_of environment = function
+  | Some (Named name) when String.contains name '.' -> Some name
+  | Some (Tag_union { tags; union_is_open = false }) -> (
+    (* A union the checker printed as its shape: the run's one declared
+       union with exactly these tags. *)
+    let names = List.sort compare (List.map fst tags) in
+    match List.filter (fun (_, declared) -> declared = names) environment.declared_unions with
+    | [ (qualified, _) ] -> Some qualified
+    | _ -> None)
+  | _ -> None
 
 let expression_union environment (node : _ located) =
-  union_of (Option.bind node.span (Checked_types.expression_type environment.types))
+  union_of environment (Option.bind node.span (Checked_types.expression_type environment.types))
 
 let pattern_union environment (node : _ located) =
-  union_of (Option.bind node.span (Checked_types.pattern_type environment.types))
+  union_of environment (Option.bind node.span (Checked_types.pattern_type environment.types))
 
 (* An expression's own parts: the expressions directly inside it. *)
 let parts (e : expression) =

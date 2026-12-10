@@ -77,6 +77,19 @@ let run ~roc_path ~flat_path ~types_path ~port_folder ~roc_version ~out_path =
               else
                 List.map (fun (alias, fields) -> (l.roc_module.module_name ^ "." ^ alias, fields)) (Translate.record_aliases l.roc_module))
             layer;
+        declared_unions =
+          List.concat_map
+            (fun (l : Reachability.layer_module) ->
+              List.filter_map
+                (fun (d : Syntax.type_declaration) ->
+                  match d.definition.shape with
+                  | Syntax.Type_tag_union tags ->
+                    Some
+                      ( l.roc_module.module_name ^ "." ^ d.type_name,
+                        List.sort compare (List.map (fun (t : Syntax.tag_type) -> t.tag_name) tags) )
+                  | _ -> None)
+                l.roc_module.type_declarations)
+            layer;
         alias_parameters =
           List.map (fun (d : Syntax.type_declaration) -> (d.type_name, List.length d.type_parameters)) roc_module.type_declarations;
         pairs = Translate.read_pairs (Filename.concat port_folder "pairs.txt");
