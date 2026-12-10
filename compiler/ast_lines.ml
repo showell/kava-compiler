@@ -420,13 +420,13 @@ and print_expressions printer ~parent ~field expressions =
   expressions |> List.iter (fun expression -> print_expression printer ~parent ~field expression)
 
 and print_function printer ~parent ~field
-    ({ name = function_name; parameters = { names = parameter_names; binding }; names = function_names; statements = function_statements; captures = function_captures; form = function_form; position = function_position } :
+    ({ name = function_name; parameters = { names = parameter_names; binding }; locals = function_locals; statements = function_statements; captures = function_captures; form = function_form; position = function_position } :
       Ast.function_definition) =
   let id = print_node printer ~parent ~field "FunctionDefinition" in
   print_text printer ~parent:id ~field:"name" (Option.value function_name ~default:"");
   print_texts printer ~parent:id ~field:"parameters" parameter_names;
   print_parameter_binding printer ~parent:id ~field:"binding" binding;
-  print_texts printer ~parent:id ~field:"names" function_names;
+  print_texts printer ~parent:id ~field:"names" function_locals;
   print_statements printer ~parent:id ~field:"statements" function_statements;
   print_attribute printer ~parent:id ~field:"capture" [ capture_text function_captures ];
   let form_text = match function_form with Ordinary -> "Ordinary" | Makes_instances -> "MakesInstances" | Method -> "Method" in

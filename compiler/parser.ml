@@ -87,7 +87,7 @@ let check_power_operand ~start ~operand =
 
 (* The target an assignment's left side names; anything else is refused at
    [position], the left side's start. *)
-let target_of (tree : Ast.expression) position : Ast.target =
+let assignment_target (tree : Ast.expression) position : Ast.target =
   let refuse why = raise (Fault (fault_at position why)) in
   match tree with
   | Name (text, slot, name_position) -> To_name (text, slot, name_position)
@@ -100,7 +100,7 @@ let target_of (tree : Ast.expression) position : Ast.target =
 (* [tree] as an assignment's or an update's target, at [position]: never
    `this`, a class's name or a class's static method. *)
 let target_here parser ~tree ~position : Ast.target =
-  let target = target_of tree position in
+  let target = assignment_target tree position in
   let refuse why = raise (Fault (fault_at position why)) in
   match target with
   | To_name (text, _, _) ->
@@ -116,7 +116,7 @@ let with_name_given (tree : Ast.expression) name : Ast.expression =
   | Function ({ name = None; _ } as definition) -> Function { definition with name = Some name }
   | _ -> tree
 
-let named_for (tree : Ast.expression) (bound : Ast.pattern) = match bound with Leaf (To_name (name, _, _)) -> with_name_given tree name | _ -> tree
+let with_pattern_name (tree : Ast.expression) (bound : Ast.pattern) = match bound with Leaf (To_name (name, _, _)) -> with_name_given tree name | _ -> tree
 
 let is_leaf (bound : Ast.pattern) = match bound with Leaf _ -> true | _ -> false
 
@@ -214,7 +214,7 @@ and block parser : Ast.block * state =
   let functions_before = parser.functions in
   let opened = or_fault (expect_punct parser "{") in
   let statements, closing = statements_until opened ~closes:(fun state -> is_punct state "}") ~unended:"a block that never ends (expected `}`)" in
-  let scoping = or_fault (Scope_layout.scoping_of statements) in
+  let scoping = or_fault (Scope_layout.scoping statements) in
   ({ statements = statements; scoping = scoping; captures = capture_since closing functions_before }, next_state closing)
 
 (* The body of `if`, `while` or `for`: one statement, not a declaration. *)
@@ -291,9 +291,9 @@ and class_body parser parent : Class_desugaring.class_body * state =
    the enclosing code's labels or loops, and its names. *)
 and function_body parser ~name ~parameters ~position ~functions_before : Ast.function_definition * state =
   let body, after = block { parser with enclosing = [] } in
-  let names = or_fault (Scope_layout.scope_names parameters.names body.statements) in
+  let locals = or_fault (Scope_layout.scope_names parameters.names body.statements) in
   let definition : Ast.function_definition =
-    { name = name; parameters = parameters; names = names;
+    { name = name; parameters = parameters; locals;
       statements = body.statements; captures = capture_since after functions_before; form = Ordinary;
       position = position }
   in
@@ -331,7 +331,7 @@ and parameter_list parser : Ast.parameters * state =
 and default_after parser bound : Ast.expression option * state =
   if is_punct parser "=" then
     let value, after = assignment (next_state parser) in
-    (Some (named_for value bound), after)
+    (Some (with_pattern_name value bound), after)
   else (None, parser)
 
 (* An arrow function; a pattern assigned (`[a, b] = c`); or a conditional,
@@ -374,7 +374,7 @@ and arrow parser : Ast.expression * state =
   else
     let value, after = assignment onward in
     let definition : Ast.function_definition =
-      { name = None; parameters = parameters; names = parameters.names;
+      { name = None; parameters = parameters; locals = parameters.names;
         statements = [ Ast.Return value ]; captures = capture_since after functions_before; form = Ordinary;
         position = site }
     in
@@ -508,7 +508,7 @@ and call_or_member parser : Ast.expression * state =
     match current.kind with
     | Punct "." ->
       let key, after = or_fault (property_name (next_state state)) in
-      more (Class_desugaring.member_of state ~receiver:built ~key ~position:site) after ~optional
+      more (Class_desugaring.member_read state ~receiver:built ~key ~position:site) after ~optional
     | Punct "?." -> (
       let onward = next_state state in
       match (current_token onward).kind with
@@ -608,7 +608,7 @@ and function_expression parser site : Ast.expression * state =
       { pattern = Leaf (To_name (name, Unresolved, site)); init = Some (Function definition); position = site }
     in
     let wrapper : Ast.function_definition =
-      { name = None; parameters = { names = []; binding = Plain }; names = [ name ];
+      { name = None; parameters = { names = []; binding = Plain }; locals = [ name ];
         statements = [ Ast.Declare (Self_name, [ self ]); Ast.Return (Ast.Name (name, Unresolved, site)) ];
         captures = true; form = Ordinary; position = site }
     in
@@ -824,7 +824,7 @@ and declarators parser binding : Ast.declarator list * state =
     let declarator, after =
       if is_punct after_pattern "=" then
         let value, after = assignment (next_state after_pattern) in
-        ({ Ast.pattern = bound; init = Some (named_for value bound); position = site }, after)
+        ({ Ast.pattern = bound; init = Some (with_pattern_name value bound); position = site }, after)
       else if not (is_leaf bound) then refuse_here after_pattern "SyntaxError: Missing initializer in destructuring declaration"
       else if binding = Ast.Const then refuse_here after_pattern "a `const` without a value"
       else ({ Ast.pattern = bound; init = None; position = site }, after_pattern)
@@ -950,7 +950,7 @@ and switch_statement parser : Ast.statement * state =
   in
   let cases, closing = more opened ~seen_default:false [] in
   let statements = List.concat_map (fun (case : Ast.case) -> case.statements) cases in
-  let scoping = or_fault (Scope_layout.scoping_of statements) in
+  let scoping = or_fault (Scope_layout.scoping statements) in
   let switched : Ast.switch_statement =
     { discriminant = discriminant; cases = cases; scoping = scoping; captures = capture_since closing functions_before }
   in
@@ -1015,6 +1015,6 @@ let program parser : Ast.program =
    [Fault] is caught. *)
 let unresolved_program_of text : (Ast.program, Lexer.fault) result =
   let* tokens = Lexer.tokens_of text in
-  let* class_names = Class_desugaring.class_names_in tokens in
+  let* class_names = Class_desugaring.declared_class_names tokens in
   match program (start tokens ~class_names) with tree -> Ok tree | exception Fault fault -> Error fault
 

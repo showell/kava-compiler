@@ -32,9 +32,9 @@ type expression = Number of float * Lexer.spelling | Text of Rstr.t | Template o
 and element = Single of expression | Spread of expression * Lexer.source_position
 
 (* A function: its name (None when it is anonymous), its parameters, its
-   locals, its body, whether a function inside it captures its scope, its
+   locals (every name its scope declares, its parameters first), its body, whether a function inside it captures its scope, its
    form and where it starts. *)
-and function_definition = { name : Rstr.t option; parameters : parameters; names : Rstr.t list; statements : statement list; captures : bool; form : form; position : Lexer.source_position }
+and function_definition = { name : Rstr.t option; parameters : parameters; locals : Rstr.t list; statements : statement list; captures : bool; form : form; position : Lexer.source_position }
 
 (* A function's parameters: their names in order, and how they bind. *)
 and parameters = { names : Rstr.t list; binding : parameter_binding }
@@ -109,7 +109,7 @@ let declared_name (definition : function_definition) : Rstr.t =
 
 (* The names a program may use without declaring them: the core's, and in
    a canvas program the canvas's after them. *)
-let global_names_of (library : library) : Rstr.t list =
+let global_names (library : library) : Rstr.t list =
   let core =
     [ "console"; "Math"; "Object"; "String"; "Array"; "Number"; "NaN"; "Infinity"; "setTimeout"; "setInterval"; "clearTimeout"; "clearInterval";
       "Error"; "TypeError"; "RangeError"; "ReferenceError"; "SyntaxError"; "Map"; "Set" ]

@@ -35,12 +35,12 @@ type class_refusal =
   | Static_blocks
   | Named_by_literal
   | Returns_value
-  | No_super
+  | Super_missing
   | Nested_super
   | Super_method_in_constructor
   | Super_twice
   | This_before_super
-  | No_such_super of string
+  | Super_method_unknown of string
   | Super_in_static
   | Super_unexpected
   | This_in_static
@@ -87,12 +87,12 @@ let class_refusal refusal =
   | Static_blocks -> "unsupported: static blocks"
   | Named_by_literal -> "unsupported: a method named by anything but a name"
   | Returns_value -> "unsupported: a constructor that returns a value"
-  | No_super -> "unsupported: a derived class's constructor without `super(...)`"
+  | Super_missing -> "unsupported: a derived class's constructor without `super(...)`"
   | Nested_super -> "unsupported: `super(...)` inside a block or an expression"
   | Super_method_in_constructor -> "unsupported: `super.method` in a constructor"
   | Super_twice -> "unsupported: `super(...)` called twice"
   | This_before_super -> "unsupported: `this` before `super(...)`"
-  | No_such_super method_name -> "unsupported: `super." ^ method_name ^ "`, which no parent class has"
+  | Super_method_unknown method_name -> "unsupported: `super." ^ method_name ^ "`, which no parent class has"
   | Super_in_static -> "unsupported: `super` in a static method"
   | Super_unexpected -> "SyntaxError: 'super' keyword unexpected here"
   | This_in_static -> "unsupported: `this` in a static method"
@@ -106,7 +106,7 @@ let class_refused parser refusal : ('a, Lexer.fault) result = Error (Parser_basi
 (* Every class's name, in order, read from the tokens before the parse (a
    name after `class`), so a use before the declaration is known; a name
    declared twice is refused. *)
-let class_names_in (tokens : Lexer.token list) : (string list, Lexer.fault) result =
+let declared_class_names (tokens : Lexer.token list) : (string list, Lexer.fault) result =
   let step found (current : Lexer.token) =
     match found with
     | Error _ -> found
@@ -181,7 +181,7 @@ let constructor_checked ~(definition : Ast.function_definition) ~(made : Parser_
     match made.parent with
     | Base -> Ok ()
     | Extends _ ->
-      if not made.super_called then class_refused refused_at No_super
+      if not made.super_called then class_refused refused_at Super_missing
       else if not (List.exists is_super_statement definition.statements) then class_refused refused_at Nested_super
       else Ok ()
 
@@ -199,7 +199,7 @@ let super_method (parser : Parser_basics.state) ~(code : Parser_basics.class_cod
         let named = { code with supers = code.supers @ [ method_name ] } in
         let receiver = Ast.Name ("this", Unresolved, site) in
         Ok (Ast.Member (receiver, super_key parent.name method_name, site), { after with Parser_basics.receiver = In_method named })
-      else class_refused parser (No_such_super method_name))
+      else class_refused parser (Super_method_unknown method_name))
 
 (* `this`: marked used in a constructor, read in a method, refused elsewhere. *)
 let this_expression (parser : Parser_basics.state) : (Ast.expression * Parser_basics.state, Lexer.fault) result =
@@ -232,17 +232,17 @@ let class_desugared ~name ~(parent : Parser_basics.parent) ~(body : class_body) 
     | Written written -> written
     | Default -> (
       let plain : Ast.function_definition =
-        { name = None; parameters = { names = []; binding = Plain }; names = []; statements = [];
+        { name = None; parameters = { names = []; binding = Plain }; locals = []; statements = [];
           captures = false; form = Ordinary; position = position }
       in
       match parent with
       | Base -> plain
       | Extends parent_class ->
         let forwarded = Ast.Call (named (construct_name parent_class.name), [ Ast.Single this; Spread (named "#arguments", position) ], position) in
-        { plain with parameters = { names = [ "#arguments" ]; binding = passed_on }; names = [ "#arguments" ];
+        { plain with parameters = { names = [ "#arguments" ]; binding = passed_on }; locals = [ "#arguments" ];
           statements = [ Ast.Expression forwarded ] })
   in
-  (* A function taking `this` first: its parameters, its pattern's items and its names. *)
+  (* A function taking `this` first: its parameters, its pattern's items and its locals. *)
   let with_this (definition : Ast.function_definition) : Ast.function_definition =
     let instance_parameter : Ast.defaulted_pattern = { pattern = bound "this"; default = None } in
     let binding : Ast.parameter_binding =
@@ -252,7 +252,7 @@ let class_desugared ~name ~(parent : Parser_basics.parent) ~(body : class_body) 
     in
     { definition with
       parameters = { names = "this" :: definition.parameters.names; binding };
-      names = "this" :: definition.names }
+      locals = "this" :: definition.locals }
   in
   let inherited_parts, super_parts =
     match parent with
@@ -285,7 +285,7 @@ let class_desugared ~name ~(parent : Parser_basics.parent) ~(body : class_body) 
   let maker : Ast.function_definition =
     { name = Some name;
       parameters = { names = parameters; binding };
-      names = parameters @ [ "this" ];
+      locals = parameters @ [ "this" ];
       statements =
         [ Ast.Declare (Const, [ declared "this" (Instance (lineage, own_table)) ]); Expression constructs; Return this ];
       captures = false;
@@ -310,7 +310,7 @@ let class_desugared ~name ~(parent : Parser_basics.parent) ~(body : class_body) 
 
 (* A member read: a class's static method by its declared name, any other
    as a member. *)
-let member_of (parser : Parser_basics.state) ~receiver ~key ~position : Ast.expression =
+let member_read (parser : Parser_basics.state) ~receiver ~key ~position : Ast.expression =
   let static_name =
     match receiver with
     | Ast.Name (class_name, _, _) when List.mem class_name parser.class_names -> (

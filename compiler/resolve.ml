@@ -146,7 +146,7 @@ and element (scopes : scopes) (given : Ast.element) : Ast.element =
 
 (* A function's parameters and body are read inside its own scope. *)
 and function_definition (scopes : scopes) (definition : Ast.function_definition) : Ast.function_definition =
-  let inner = enter scopes definition.names in
+  let inner = enter scopes definition.locals in
   {
     definition with
     parameters =
@@ -184,4 +184,4 @@ and target (scopes : scopes) (assigned : Ast.target) : Ast.target =
   | To_index (receiver, key) -> To_index (expression scopes receiver, expression scopes key)
 
 let program (tree : Ast.program) (library : Ast.library) : Ast.program =
-  block { frames = []; globals = frame (Ast.global_names_of library) } tree
+  block { frames = []; globals = frame (Ast.global_names library) } tree
