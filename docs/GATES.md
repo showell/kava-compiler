@@ -29,7 +29,7 @@ run.
 | 1. Build | type errors, and warnings left in (all warnings are errors) | seconds | always |
 | 2. Support library tests | a builtin drifting from Roc's meaning | under a second | always |
 | 3. Oracle compare | the port disagreeing with Roc on any program | seconds, estimated | always, from the lexer lane on |
-| 4. Generated code is fresh | a hand edit to generated OCaml, or OCaml left stale after a transpiler change | seconds | always, from the lexer lane on, until the cutover |
+| 4. Generated code is fresh | a hand edit to generated OCaml, or OCaml left stale after a transpiler change | seconds | while a module is generated; none is now (every layer is cut over) |
 
 **1. Build.** `dune build`, with warnings as errors in the dune flags. No
 formatter gate: generated code gets its layout from the transpiler.
@@ -50,8 +50,9 @@ fails unless the inputs compared are as many as `oracles/MANIFEST`'s
 trees (`driver/compare_resolved_trees.exe`) are compared the same way
 (`driver/oracle_compare.ml`, which also names an input with no oracle).
 The resolved oracles are written with the `Core` library only
-(`Parser.program_of(text, Core)`; in the port, `driver/program.ml`), so `Ast.global_names_of`'s `Canvas`
-branch has no oracle: a change there would go unseen. Covering it would
+(`Parser.program_of(text, Core)`; in the port too, through
+`Ast_lines.resolved_lines_of`), so `Ast.global_names_of`'s `Canvas`
+branch has no oracle; test/test_compiler.ml checks its slots instead. Covering it would
 need a new oracle mode in roc-js-interpreter, which this repository
 doesn't change.
 
@@ -67,9 +68,12 @@ skips. The cutover is per layer (docs/PLAN.md): a layer whose oracles pass
 moves to `compiler/`, where it is owned and improved by hand, and gate 4
 stops regenerating it. The lexer layer (`lexer.ml`, `token_lines.ml`) and
 the parser layer (Ast, NumberText, ParserBasics, Parser, ClassDesugaring,
-ScopeLayout and the printer AstLines) are cut over; `generated/` holds
-Resolve alone, which the gate regenerates against the cut-over types. With
-none left it says so.
+ScopeLayout and the printer AstLines) are cut over, and so is Resolve, so
+`generated/` is gone and the gate says no module is generated. It last
+regenerated a file (resolve.ml) at 598d741. The transpiler is parked
+(docs/PLAN.md, "The cutover, layer by layer"); its rules are still held
+by `dune test`, and the gate comes back with the next layer it
+transpiles.
 
 ## The freshness line, not a gate
 
@@ -81,8 +85,9 @@ printers, KavaPortOracles, and KavaOwnership and Edits for the blanking) at
 the commit `oracles/MANIFEST` names with roc-js-interpreter's `master`. If
 any differ it prints one warning line, "the Roc parser moved; run
 scripts/refresh_oracles.shale", and goes on. Without a roc-js-interpreter
-checkout beside this one it says so and goes on. The check retires at the
-cutover.
+checkout beside this one it says so and goes on. It stays after every
+layer's cutover: the oracles still hold the hand-owned port, and a moved
+Roc parser means the port must follow it by hand.
 
 ## The number divergence report, not a gate
 

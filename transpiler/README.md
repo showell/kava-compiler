@@ -39,7 +39,9 @@ modules `generated/` holds):
       refusal (the run exits 1 if any target is refused).
 
 `gates.shale` gate 4 runs a fresh transpile into scratch and requires
-`generated/` byte for byte.
+`generated/` byte for byte, while any module is generated. None is now:
+every layer so far is cut over and the transpiler is parked (docs/PLAN.md,
+"The cutover, layer by layer"); `dune test` still holds its rules.
 
 ## The modules
 

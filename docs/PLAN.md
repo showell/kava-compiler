@@ -154,8 +154,9 @@ its own (`test/`), one function for each builtin the parser calls.
 ### What a layer translates
 
 - **Reachability first.** A layer translates only what its entry points
-  reach (`port/entry_points.txt`, one `Module.function` a line: now
-  `Resolve.program`; before the parser layer's cutover, the tree printer's
+  reach (`port/entry_points.txt`, one `Module.function` a line: none now,
+  since every layer so far is cut over; before Resolve's cutover,
+  `Resolve.program`, and before the parser layer's, the tree printer's
   `AstLines` entries). The graph is
   every call between the run's modules, plus `==` on a nominal type, which
   reaches its own `is_eq`. An unreachable definition is not translated,
@@ -192,20 +193,22 @@ packages by path (`js/roc/main.roc`, `kava/roc/main.roc`) and prints.
    trees and the faults. Done: 1264 of 1264 unresolved trees. Cut over
    (2026-12-10): Ast, NumberText, ParserBasics, Parser, ClassDesugaring,
    ScopeLayout (the parser calls it as it parses; Resolve never does) and
-   the printer AstLines are in `compiler/`, owned by hand. Parser.program_of
-   and AstLines.resolved_lines_of call Resolve, which is still generated and
-   which `compiler/` can't call, so they live in `driver/program.ml`. The
+   the printer AstLines are in `compiler/`, owned by hand. Until Resolve's
+   cutover, Parser.program_of and AstLines.resolved_lines_of lived in
+   `driver/program.ml`, since `compiler/` couldn't call generated code;
+   they are back in parser.ml and ast_lines.ml now. The
    Lexer equalities the parser compares moved from generated/equality.ml into
    `compiler/lexer.ml`. Improved by hand since: the printer (one Buffer,
    labelled arguments), ParserBasics (a token array, plain ints, options),
    ScopeLayout and NumberText (folds, digits as a string), ClassDesugaring
-   (labelled arguments, folds). Parser itself followed ("Handoff", below);
-   Ast keeps the Roc's shape while Resolve is generated.
+   (labelled arguments, folds). Parser itself followed ("Handoff", below).
 6. **ScopeLayout and Resolve,** held to the resolved trees. Done: 1264 of
-   1264 resolved trees. Resolve is the one generated module now; it
-   consumes the cut-over Ast, whose shape (fields, Rlist sequences) stays
-   as the Roc's until Resolve is cut over too. The census's two Ast
-   findings (loose fields) wait for that.
+   1264 resolved trees. Resolve is cut over too (the resolve-cutover
+   branch, `compiler/resolve.ml`) and improved by hand, so nothing is
+   generated now and Ast is free to change shape (the census's two
+   findings, its Rlist sequences). The transpiler's last end-to-end run:
+   gate 4 at 598d741 regenerated resolve.ml byte for byte against the
+   pinned Roc.
 7. **A timing,** recorded but not raced: the whole corpus parsed by the Roc
    dev build and by the OCaml native build. Done (2026-12-10,
    `scripts/time_parse.shale`): the 1264 inputs parsed, resolved and
@@ -275,6 +278,17 @@ improvement's starting list. `scripts/transpile.shale` never writes a
 module past its cutover into `generated/`; it can still show what the
 transpiler writes for one, into another folder.
 
+**With every layer cut over** (since Resolve's cutover), `generated/` is
+gone and the transpiler is parked: gate 4 says no module is generated,
+`port/entry_points.txt` names none, and `dune test` still holds the
+transpiler's rules (test/test_transpiler.ml builds its trees by hand, so
+it needs no Roc source). Nothing runs it end to end against the Roc any
+more, and the port/ tables are not kept in step with hand changes to the
+cut-over layers. The next layer's transpile is a lane of its own that
+starts by teaching the transpiler the hand-shaped layers below it (new
+port/cut_over_shapes.txt kinds for Ast's reshaping, names.txt brought
+up to date), then turns gate 4 back on for what it generates.
+
 ## The transpiler is a one-time tool
 
 It exists to port this one compiler, so its rules may be as specific to
@@ -296,6 +310,12 @@ is.
   next layer is the reality check on the one below it (the parser on the
   lexer, the resolver on the parser), so improving a layer waits until the
   layer above it translates and matches its oracles.
+
+  **Waived for Resolve and Ast, by the owner's choice:** they are improved
+  by hand before the next Roc layer is transpiled, so the top layers are
+  firm before any backend work; there is no hurry, and thoroughness comes
+  first. The next layer's transpile meets the hand-shaped Ast instead (the
+  cutover section above).
 - **Report on the markers themselves.** Every improvement lane's report
   says which markers were noise (fired where nothing was wrong), which
   misled (a suggestion that was wrong or unsafe, such as making an oracle's
@@ -394,6 +414,25 @@ parser-polish after it).
   port/names.txt), `~under` → `~parent` (and in the format comment),
   `lines.count` → `printer.last_node`, `at` → `position`, `object_` →
   `receiver`, `class_` → `class_expression`.
+
+**Resolve's cutover** (the resolve-cutover branch).
+- *Cutover:* `git mv` of generated/resolve.ml to compiler/; Parser.program_of
+  and AstLines.resolved_lines_of back in parser.ml and ast_lines.ml;
+  driver/program.ml and the generated `port` library gone;
+  port/entry_points.txt empty; scripts/suspects.shale reads compiler/ too.
+- *Resolve by hand:* scopes is `{ frames; builtin_names }`, the frames a
+  list, innermost first, so slot walks them with a hops count: no index
+  arithmetic, no invariant crashes, native ints. Resolve is pure and total
+  (it raises nothing), so the evaluated_N lets went and Parser's Fault rule
+  needed no loosening. resolve.mli exports `program`. Its names are kept
+  for now (`fun_`, `object_`, `class_`, `at`, `builtin_names`); renames
+  are the owner's.
+- *Tests:* Resolve's slots in test/test_compiler.ml, the canvas's globals
+  among them, which no oracle holds.
+- Held counts: markers 0 (Resolve's 15 answered: 8 keyword renames held
+  for the owner, 2 default-on-missing and 2 checked-u64-sub gone with the
+  index arithmetic, 2 long-function kept as dispatchers with a comment, 1
+  bare preposition held); census 2 (Ast's, next); number report 36.
 
 **Traps met.**
 - OCaml evaluates function arguments and both sides of `@` right to left:
