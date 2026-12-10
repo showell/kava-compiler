@@ -71,13 +71,22 @@ let record_aliases (m : roc_module) =
     m.type_declarations
 
 (* A record's OCaml type, and whether this module declares it. *)
-type record_type = { ocaml_type : string; own : bool }
+type record_type = { ocaml_type : string; own : bool; roc_name : string  (** `Ast.ForLoop` *) }
+
+(* A record field's OCaml name: names.txt's `Ast.ForLoop:body for_body`, keyed
+   by the record type, else the field's own name. *)
+let field_name environment ~roc_type field =
+  let key = roc_type ^ ":" ^ field in
+  if Names.is_renamed environment.names key then fst (Names.value environment.names key)
+  else fst (Names.value environment.names field)
 
 (* The declared record alias a checked type is: by its name, or, for this
    module's aliases, by its shape's field names when the checker printed
    the shape. *)
 let record_alias environment (checked : Checked_type.t) =
-  let own alias = Some { ocaml_type = Names.type_name environment.names alias; own = true } in
+  let own alias =
+    Some { ocaml_type = Names.type_name environment.names alias; own = true; roc_name = environment.module_name ^ "." ^ alias }
+  in
   match checked with
   | Named name -> (
     match String.rindex_opt name '.' with
@@ -85,7 +94,7 @@ let record_alias environment (checked : Checked_type.t) =
       let qualifier = String.sub name 0 at and base = String.sub name (at + 1) (String.length name - at - 1) in
       if qualifier = environment.module_name then
         if List.mem_assoc base environment.record_aliases then own base else None
-      else Some { ocaml_type = ocaml_module qualifier ^ "." ^ Names.type_name environment.names base; own = false }
+      else Some { ocaml_type = ocaml_module qualifier ^ "." ^ Names.type_name environment.names base; own = false; roc_name = name }
     | None -> None)
   | Record { fields; record_is_open = false } ->
     let names = List.sort compare (List.map fst fields) in
@@ -98,7 +107,7 @@ let record_alias environment (checked : Checked_type.t) =
          let at = String.rindex qualified '.' in
          Some
            { ocaml_type = ocaml_module (String.sub qualified 0 at) ^ "." ^ Names.type_name environment.names (String.sub qualified (at + 1) (String.length qualified - at - 1));
-             own = false }
+             own = false; roc_name = qualified }
        | _ -> None))
   | Applied { constructor; _ } -> (
     (* A generic record alias, `AstLines.At(Str)`: the alias names the fields. *)
@@ -221,13 +230,28 @@ let bound_name environment (node : _ located) name =
 
 (* A tag's constructor: Roc's `Err` is OCaml's `Error`; a tag spelled as one
    generated code relies on is refused unless names.txt renames it. *)
-let constructor environment (node : _ located) tag =
+let constructor ?roc_type environment (node : _ located) tag =
+  (* A tag two unions of one group share is renamed per union: names.txt's
+     `Ast.ObjectPart:Spread object_spread`. *)
+  let keyed = Option.map (fun t -> t ^ ":" ^ tag) roc_type in
+  match keyed with
+  | Some key when Names.is_renamed environment.names key -> Some (fst (Names.value environment.names key))
+  | _ ->
   match tag with
   | "Err" -> Some "Error"
   | "Ok" -> Some "Ok"
   | _ when List.mem tag Names.reserved_constructors && not (Names.is_renamed environment.names tag) ->
     refuse environment node (Reserved_name tag)
   | _ -> Some (Names.constructor environment.names tag)
+
+(* The nominal union a tag belongs to, by the checker's type at its node. *)
+let union_of = function Some (Named name) when String.contains name '.' -> Some name | _ -> None
+
+let expression_union environment (node : _ located) =
+  union_of (Option.bind node.span (Checked_types.expression_type environment.types))
+
+let pattern_union environment (node : _ located) =
+  union_of (Option.bind node.span (Checked_types.pattern_type environment.types))
 
 (* An expression's own parts: the expressions directly inside it. *)
 let parts (e : expression) =
@@ -354,13 +378,13 @@ let rec pattern ?expected ?builtin environment (p : pattern) : string option =
       Some (fst (Names.value environment.names label) ^ " = " ^ bound)
     in
     let fields = all (List.map field fields) in
-    let* constructor = constructor environment p tag in
+    let* constructor = constructor ?roc_type:(pattern_union environment p) environment p tag in
     let* fields = fields in
     Some (Printf.sprintf "%s { %s; _ }" constructor (String.concat "; " fields))
   | Tag_pattern { tag; payloads } -> (
     (* Inside `Err(...)` of a builtin's result, the builtin's own error name. *)
     let builtin_error = Option.bind builtin (fun builtin -> Names.builtin_error environment.names ~builtin tag) in
-    let constructor = match builtin_error with Some c -> Some c | None -> constructor environment p tag in
+    let constructor = match builtin_error with Some c -> Some c | None -> constructor ?roc_type:(pattern_union environment p) environment p tag in
     let inner = if tag = "Err" then builtin else None in
     let payloads = all (List.map (pattern ?builtin:inner environment) payloads) in
     let* constructor = constructor in
@@ -378,13 +402,15 @@ let rec pattern ?expected ?builtin environment (p : pattern) : string option =
     Some (parenthesized (String.concat ", " items))
   | Record_pattern fields -> (
     let checked = Option.bind p.span (Checked_types.pattern_type environment.types) in
-    let declared = Option.map (fun r -> r.ocaml_type) (Option.bind checked (record_alias environment)) in
+    let alias = Option.bind checked (record_alias environment) in
+    let declared = Option.map (fun r -> r.ocaml_type) alias in
+    let roc_type = match alias with Some r -> r.roc_name | None -> "" in
     match (match declared with Some _ -> declared | None -> expected) with
     | None -> refuse environment p Pattern_parameter
     | Some ocaml_type ->
       let field (label, bound) =
         let* bound = pattern environment bound in
-        Some (fst (Names.value environment.names label) ^ " = " ^ bound)
+        Some (field_name environment ~roc_type label ^ " = " ^ bound)
       in
       let* fields = all (List.map field fields) in
       Some (Printf.sprintf "({ %s; _ } : %s)" (String.concat "; " fields) ocaml_type))
@@ -427,8 +453,14 @@ let var_modes (statements : statement list) =
           | (s : statement) :: rest -> (
             match s.shape with
             | Var { variable = v; _ } when v = variable -> from_declaration true rest
-            | For { items; body = { shape = Block [ { shape = Assign { variable = v; assigned }; _ } ]; _ }; _ }
-              when seen_var && v = variable && count = 1 && (not (reads variable items)) && not (needs_return assigned) ->
+            | For { items; body = { shape = Block loop_statements; _ } as loop_body; _ }
+              when seen_var && count >= 1
+                   && List.length
+                        (List.filter
+                           (fun (s : statement) -> match s.shape with Assign { variable = v; _ } -> v = variable | _ -> false)
+                           loop_statements)
+                      = count
+                   && (not (reads variable items)) && not (needs_return loop_body) ->
               Some Fold
             | _ when seen_var && List.exists (reads variable) (statement_parts s) -> None
             | _ -> from_declaration seen_var rest)
@@ -519,7 +551,7 @@ let rec expression environment (e : expression) : string option =
     | None -> Some (ocaml_module q ^ "." ^ fst (Names.value environment.names base)))
   | Tag "True" -> Some "true"
   | Tag "False" -> Some "false"
-  | Tag tag -> constructor environment e tag
+  | Tag tag -> constructor ?roc_type:(expression_union environment e) environment e tag
   | Call { callee = { shape = Tag tag; _ }; arguments = [ { shape = Record { base = None; fields }; _ } ] }
     when tag <> "Ok" && tag <> "Err" ->
     (* A tag whose one payload is a record is OCaml's inline record. *)
@@ -529,12 +561,12 @@ let rec expression environment (e : expression) : string option =
            (fun f -> Option.map (fun v -> fst (Names.value environment.names f.label) ^ " = " ^ v) (read f.value))
            fields)
     in
-    let* constructor = constructor environment e tag in
+    let* constructor = constructor ?roc_type:(expression_union environment e) environment e tag in
     let* fields = fields in
     Some (Printf.sprintf "(%s { %s })" constructor (String.concat "; " fields))
   | Call { callee = { shape = Tag tag; _ }; arguments } ->
     let arguments = all (List.map read arguments) in
-    let* constructor = constructor environment e tag in
+    let* constructor = constructor ?roc_type:(expression_union environment e) environment e tag in
     let* arguments = arguments in
     Some (constructor ^ " (" ^ String.concat ", " arguments ^ ")")
   | Call { callee = { shape = Variable name; _ } as callee; arguments } ->
@@ -595,13 +627,13 @@ let rec expression environment (e : expression) : string option =
     | Some checked -> (
       match record_alias environment checked with
       | None -> refuse (Anonymous_record checked)
-      | Some { ocaml_type; own } ->
+      | Some { ocaml_type; own; roc_name } ->
         let* text = read record in
         let receiver =
           if field_is_shared environment field || not own then Printf.sprintf "(%s : %s)" text ocaml_type
           else parenthesized text
         in
-        Some (receiver ^ "." ^ fst (Names.value environment.names field))))
+        Some (receiver ^ "." ^ field_name environment ~roc_type:roc_name field)))
   | Binary { operator = (And | Or) as operator; left; right } ->
     let left = read left and right = read right in
     let* left = left in
@@ -726,12 +758,12 @@ let rec expression environment (e : expression) : string option =
     | Some checked -> (
       match record_alias environment checked with
       | None -> refuse (Anonymous_record checked)
-      | Some { ocaml_type; _ } ->
+      | Some { ocaml_type; roc_name; _ } ->
         let base = Option.map read base in
         let fields =
           all
             (List.map
-               (fun f -> Option.map (fun v -> fst (Names.value environment.names f.label) ^ " = " ^ v) (read f.value))
+               (fun f -> Option.map (fun v -> field_name environment ~roc_type:roc_name f.label ^ " = " ^ v) (read f.value))
                fields)
         in
         let* fields = fields in
@@ -810,20 +842,43 @@ and statement environment (s : statement) : string option =
     Some (Printf.sprintf "let %s = %s%s in" (var_name environment variable) reference (parenthesized initial))
   | Assign { variable; assigned } ->
     let* assigned = expression environment assigned in
-    if List.assoc_opt variable environment.var_modes = Some Shadowing then
+    if List.mem (List.assoc_opt variable environment.var_modes) [ Some Shadowing; Some Fold ] then
       Some (Printf.sprintf "let %s = %s in" (var_name environment variable) assigned)
     else Some (Printf.sprintf "%s := %s;" (var_name environment variable) assigned)
-  | For { item; items; body = { shape = Block [ { shape = Assign { variable; assigned }; _ } ]; _ } }
-    when List.assoc_opt variable environment.var_modes = Some Fold ->
-    let item = pattern environment item and items = expression environment items in
+  | For { item; items; body = { shape = Block loop_statements; _ } as loop_body }
+    when List.exists
+           (fun (v, mode) -> mode = Fold && List.mem v (List.concat_map statement_assignments loop_statements))
+           environment.var_modes ->
+    (* The fold: the loop's assignments to the var shadow it, and the body
+       ends with its value, the accumulator for the next item. *)
+    let variable =
+      fst
+        (List.find
+           (fun (v, mode) -> mode = Fold && List.mem v (List.concat_map statement_assignments loop_statements))
+           environment.var_modes)
+    in
+    let expected =
+      match value_type environment items with
+      | Some (Applied { constructor = "List"; arguments = [ item_type ] }) ->
+        Option.map (fun r -> r.ocaml_type) (record_alias environment item_type)
+      | _ -> None
+    in
+    let item = pattern ?expected environment item and items = expression environment items in
     environment.loop_depth <- environment.loop_depth + 1;
-    let assigned = expression environment assigned in
+    let accumulated =
+      expression environment
+        { loop_body with
+          shape =
+            Block
+              (loop_statements
+              @ [ { loop_body with span = None; shape = Expression_statement { loop_body with span = None; shape = Variable { qualifier = None; base = variable } } } ]) }
+    in
     environment.loop_depth <- environment.loop_depth - 1;
     let* item = item in
     let* items = items in
-    let* assigned = assigned in
+    let* accumulated = accumulated in
     let x = var_name environment variable in
-    Some (Printf.sprintf "let %s = Rlist.fold_left (fun %s %s ->\n%s) %s %s in" x x item assigned x (parenthesized items))
+    Some (Printf.sprintf "let %s = Rlist.fold_left (fun %s %s ->\n%s) %s %s in" x x item accumulated x (parenthesized items))
   | Return returned ->
     let* text = return_text environment s returned in
     Some (text ^ ";")
@@ -930,7 +985,32 @@ let rec type_text environment (t : type_expression) : string option =
 
 (* A type declaration's `name = body`, for one `type ... and ...` group. *)
 let type_declaration environment (d : type_declaration) =
-  let* body = type_text environment d.definition in
+  let* body =
+    match d.definition.shape with
+    | Type_record fields ->
+      (* A declared record's fields, through names.txt's `Module.Type:field` lines. *)
+      let roc_type = environment.module_name ^ "." ^ d.type_name in
+      let* fields =
+        all
+          (List.map
+             (fun f -> Option.map (fun ty -> field_name environment ~roc_type f.field_name ^ " : " ^ ty) (type_text environment f.field_type))
+             fields)
+      in
+      Some ("{ " ^ String.concat "; " fields ^ " }")
+    | Type_tag_union tags ->
+      (* A declared union's tags, through names.txt's `Module.Type:Tag` lines. *)
+      let roc_type = environment.module_name ^ "." ^ d.type_name in
+      let tag (t : tag_type) =
+        let name = constructor ~roc_type environment d.definition t.tag_name in
+        let payloads = all (List.map (type_text environment) t.payload_types) in
+        let* name = name in
+        let* payloads = payloads in
+        Some (if payloads = [] then name else name ^ " of " ^ String.concat " * " payloads)
+      in
+      let* tags = all (List.map tag tags) in
+      Some (String.concat " | " tags)
+    | _ -> type_text environment d.definition
+  in
   let body =
     match d.named_for with
     | None -> body

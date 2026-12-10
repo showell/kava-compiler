@@ -306,7 +306,15 @@ let () =
     text_of_definition
       (var_body [ declare "$y" (variable "x"); for_loop [ assign "$y" (variable "item"); node (Expression_statement (variable "item")) ]; read_out "$y" ])
   in
-  check "a loop doing more than the assignment keeps a ref" (contains_text with_ref "ref" && contains_text with_ref "y :=");
+  check "a loop with more straight-line statements folds" (contains_text with_ref "Rlist.fold_left (fun y item ->" && not (contains_text with_ref "ref"));
+  let branchy =
+    text_of_definition
+      (var_body
+         [ declare "$y" (variable "x");
+           for_loop [ node (Expression_statement (node (If { condition = node (Tag "True"); then_branch = node (Block [ assign "$y" (variable "item") ]); else_branch = None }))) ];
+           read_out "$y" ])
+  in
+  check "an assignment inside an if in the loop keeps a ref" (contains_text branchy "ref" && contains_text branchy "y :=");
   let in_branch =
     text_of_definition
       (var_body [ declare "$y" (variable "x"); node (Expression_statement (node (If { condition = node (Tag "True"); then_branch = node (Block [ assign "$y" (variable "x") ]); else_branch = None }))); read_out "$y" ])
@@ -354,5 +362,19 @@ let () =
   check "names.txt names it better" (List.map (fun d -> d.type_name) added = [ "switch_case_condition" ]);
   let aliased = { case_module with type_declarations = [ { (List.hd case_module.type_declarations) with definition = node (Type_record [ { field_name = "test"; field_type = u8 } ]) } ] } in
   check "a field with a named type names nothing" (snd (Anonymous_types.name_types plain_names aliased) = []);
+  (* Field and tag renames keyed by their type. *)
+  let keyed = Hashtbl.create 2 in
+  Hashtbl.replace keyed "M.ForLoop:body" "for_body";
+  Hashtbl.replace keyed "M.ObjectPart:Spread" "Object_spread";
+  let keyed_environment = { (environment ()) with names = { Names.renames = keyed } } in
+  check "a field keyed by its type is renamed" (Translate.field_name keyed_environment ~roc_type:"M.ForLoop" "body" = "for_body");
+  check "the same field of another type is not" (Translate.field_name keyed_environment ~roc_type:"M.WhileLoop" "body" = "body");
+  let declare_union name =
+    Translate.type_declaration keyed_environment
+      { type_declaration_span = None; named_for = None; type_name = name; type_parameters = [];
+        definition = node (Type_tag_union [ { tag_name = "Spread"; payload_types = [] } ]) }
+  in
+  check "a tag keyed by its union is renamed" (declare_union "ObjectPart" = Some "object_part = Object_spread");
+  check "the same tag of another union is not" (declare_union "Element" = Some "element = Spread");
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1
