@@ -12,8 +12,6 @@ type assignment_operator = Set | Combine of binary_operator | Logically of logic
 
 type fixity = Prefix | Postfix
 
-type capture = Captures | Captures_nothing
-
 type form = Ordinary | Makes_instances | Method
 
 type slot = Unresolved | Local of { hops : int; index : int } | Global of int | Undeclared
@@ -21,8 +19,6 @@ type slot = Unresolved | Local of { hops : int; index : int } | Global of int | 
 type binding = Let | Const | Self_name
 
 type scoping = Scoped of Rstr.t list | Unscoped
-
-type label = Unlabelled | Named of int
 
 (* Where a while loop tests: before its body (`while`) or after it (`do`). *)
 type test_placement = Test_first | Test_after
@@ -35,64 +31,51 @@ type expression = Number of float * Lexer.spelling | Text of Rstr.t | Template o
 
 and element = Single of expression | Spread of expression * Lexer.source_position
 
-and function_definition = { function_name : Rstr.t; function_parameters : parameters; function_names : Rstr.t list; function_statements : statement list; function_capture : capture; function_form : form; function_position : Lexer.source_position }
+and function_definition = { function_name : Rstr.t; function_parameters : parameters; function_names : Rstr.t list; function_statements : statement list; function_captures : bool; function_form : form; function_position : Lexer.source_position }
 
 (* A function's parameters: their names in order, and how they bind. *)
 and parameters = { names : Rstr.t list; binding : parameter_binding }
 
-and parameter_binding = Plain | Patterned of { items : defaulted_pattern list; rest : rest }
+and parameter_binding = Plain | Patterned of { items : defaulted_pattern list; rest : pattern option }
 
 (* A pattern and its default (`pattern = default`), as a parameter, an
    array pattern's item or an object pattern's property binds it. *)
-and defaulted_pattern = { pattern : pattern; default : default }
+and defaulted_pattern = { pattern : pattern; default : expression option }
 
-and default = Defaulted of expression | No_default
-
-and pattern = Leaf of target | Array_pattern of array_item list * rest | Object_pattern of property_pattern list * rest
+and pattern = Leaf of target | Array_pattern of array_item list * pattern option | Object_pattern of property_pattern list * pattern option
 
 and array_item = Hole | Item of defaulted_pattern
 
 and property_pattern = { property_pattern_key : Rstr.t; property_pattern_value : defaulted_pattern }
 
-and rest = Rest_of of pattern | No_rest
-
 and target = To_name of Rstr.t * slot * Lexer.source_position | To_member of expression * Rstr.t | To_index of expression * expression
 
-and statement = Expression of expression | Declare of binding * declarator list | Function_declaration of function_definition * slot | If of expression * statement * statement | While of while_loop | For of for_loop | For_of of for_of_loop | Block_statement of block | Return of expression | Throw of expression * Lexer.source_position | Try of try_statement | Switch of switch_statement | Break of label | Continue of label | Labelled of int * statement | Empty
+and statement = Expression of expression | Declare of binding * declarator list | Function_declaration of function_definition * slot | If of expression * statement * statement | While of while_loop | For of for_loop | For_of of for_of_loop | Block_statement of block | Return of expression | Throw of expression * Lexer.source_position | Try of try_statement | Switch of switch_statement | Break of int option | Continue of int option | Labelled of int * statement | Empty
 
-and block = { block_statements : statement list; block_scoping : scoping; block_capture : capture }
+and block = { block_statements : statement list; block_scoping : scoping; block_captures : bool }
 
-and declarator = { declarator_pattern : pattern; declarator_init : init; declarator_position : Lexer.source_position }
+and declarator = { declarator_pattern : pattern; declarator_init : expression option; declarator_position : Lexer.source_position }
 
-and init = Initialized of expression | Uninitialized
-
-and for_loop = { for_labels : int list; for_names : Rstr.t list; for_init : statement; for_test : test; for_update : updater; for_body : statement; for_capture : capture }
+and for_loop = { for_labels : int list; for_names : Rstr.t list; for_init : statement; for_test : test; for_update : expression option; for_body : statement; for_captures : bool }
 
 and test = Tested of expression | Always
 
-and updater = Updated of expression | No_update
+and for_of_loop = { for_of_labels : int list; for_of_binding : binding; for_of_pattern : pattern; for_of_names : Rstr.t list; for_of_iterable : expression; for_of_body : statement; for_of_captures : bool; for_of_position : Lexer.source_position }
 
-and for_of_loop = { for_of_labels : int list; for_of_binding : binding; for_of_pattern : pattern; for_of_names : Rstr.t list; for_of_iterable : expression; for_of_body : statement; for_of_capture : capture; for_of_position : Lexer.source_position }
-
-and switch_statement = { switch_discriminant : expression; switch_cases : case list; switch_scoping : scoping; switch_capture : capture }
+and switch_statement = { switch_discriminant : expression; switch_cases : case list; switch_scoping : scoping; switch_captures : bool }
 
 and case = { case_test : case_test; case_statements : statement list }
 
 (* A switch case's test: `case value:` or `default:`. *)
 and case_test = Matches of expression | Otherwise
 
-and try_statement = { block : block; handler : handler; finalizer : finalizer }
+(* A try statement: its block, its `catch` clause and its `finally` block,
+   each of the last two if it has one. *)
+and try_statement = { block : block; handler : catch_clause option; finalizer : block option }
 
-(* A try statement's `finally` block, if it has one. *)
-and finalizer = Finally of block | No_finally
-
-(* A try statement's `catch` clause, if it has one. *)
-and handler = Caught of catch_clause | Uncaught
-
-and catch_clause = { catch_parameter : catch_binding; catch_names : Rstr.t list; catch_body : block; catch_capture : capture; catch_position : Lexer.source_position }
-
-(* A catch clause's binding: `catch (pattern)`, or `catch` alone. *)
-and catch_binding = Bound of pattern | Unbound
+(* A catch clause: its binding (`catch (pattern)`, or none for `catch`
+   alone), the names it binds, and its body. *)
+and catch_clause = { catch_parameter : pattern option; catch_names : Rstr.t list; catch_body : block; catch_captures : bool; catch_position : Lexer.source_position }
 
 and while_loop = { while_test : expression; while_body : statement; while_order : test_placement; while_labels : int list }
 
@@ -114,7 +97,7 @@ let pattern_names (pattern : pattern) : Rstr.t list =
       add_rest (List.fold_left (fun names item -> match item with Item { pattern = inner; _ } -> add names inner | Hole -> names) names items) rest
     | Object_pattern (properties, rest) ->
       add_rest (List.fold_left (fun names (property : property_pattern) -> add names property.property_pattern_value.pattern) names properties) rest
-  and add_rest names rest = match rest with Rest_of inner -> add names inner | No_rest -> names in
+  and add_rest names rest = match rest with Some inner -> add names inner | None -> names in
   (List.rev (add [] pattern))
 
 (* The names a program may use without declaring them: the core's, and in

@@ -57,7 +57,7 @@ and statement (scopes : scopes) (source : Ast.statement) : Ast.statement =
         loop with
         for_init = statement inner loop.for_init;
         for_test = (match loop.for_test with Tested tree -> Ast.Tested (expression inner tree) | Always -> Always);
-        for_update = (match loop.for_update with Updated tree -> Ast.Updated (expression inner tree) | No_update -> No_update);
+        for_update = Option.map (expression inner) loop.for_update;
         for_body = statement inner loop.for_body;
       }
   | For_of loop ->
@@ -84,19 +84,19 @@ and statement (scopes : scopes) (source : Ast.statement) : Ast.statement =
     (* The discriminant is read outside the cases' scope. *)
     Switch { switch with switch_discriminant = expression scopes switch.switch_discriminant; switch_cases = List.map case switch.switch_cases }
   | Try { block = tried; handler; finalizer } ->
-    let handler : Ast.handler =
+    let handler =
       match handler with
-      | Caught clause ->
-        let inner = match clause.catch_parameter with Bound _ -> enter scopes clause.catch_names | Unbound -> scopes in
-        Caught
+      | Some (clause : Ast.catch_clause) ->
+        let inner = match clause.catch_parameter with Some _ -> enter scopes clause.catch_names | None -> scopes in
+        Some
           {
             clause with
-            catch_parameter = (match clause.catch_parameter with Bound bound -> Ast.Bound (pattern inner bound) | Unbound -> Unbound);
+            catch_parameter = Option.map (pattern inner) clause.catch_parameter;
             catch_body = block inner clause.catch_body;
           }
-      | Uncaught -> Uncaught
+      | None -> None
     in
-    let finalizer : Ast.finalizer = match finalizer with Finally final_block -> Finally (block scopes final_block) | No_finally -> No_finally in
+    let finalizer = Option.map (block scopes) finalizer in
     Try { block = block scopes tried; handler; finalizer }
   | Labelled (label, body) -> Labelled (label, statement scopes body)
   | (Break _ | Continue _ | Empty) as unchanged -> unchanged
@@ -104,7 +104,7 @@ and statement (scopes : scopes) (source : Ast.statement) : Ast.statement =
 and declarator (scopes : scopes) (given : Ast.declarator) : Ast.declarator =
   {
     given with
-    declarator_init = (match given.declarator_init with Initialized tree -> Ast.Initialized (expression scopes tree) | Uninitialized -> Uninitialized);
+    declarator_init = Option.map (expression scopes) given.declarator_init;
     declarator_pattern = pattern scopes given.declarator_pattern;
   }
 
@@ -177,11 +177,9 @@ and pattern (scopes : scopes) (given : Ast.pattern) : Ast.pattern =
 and defaulted_pattern (scopes : scopes) ({ pattern = bound; default } : Ast.defaulted_pattern) : Ast.defaulted_pattern =
   { pattern = pattern scopes bound; default = pattern_default scopes default }
 
-and pattern_default (scopes : scopes) (given : Ast.default) : Ast.default =
-  match given with Defaulted tree -> Defaulted (expression scopes tree) | No_default -> No_default
+and pattern_default (scopes : scopes) (given : Ast.expression option) : Ast.expression option = Option.map (expression scopes) given
 
-and pattern_rest (scopes : scopes) (given : Ast.rest) : Ast.rest =
-  match given with Rest_of inner -> Rest_of (pattern scopes inner) | No_rest -> No_rest
+and pattern_rest (scopes : scopes) (given : Ast.pattern option) : Ast.pattern option = Option.map (pattern scopes) given
 
 and target (scopes : scopes) (assigned : Ast.target) : Ast.target =
   match assigned with

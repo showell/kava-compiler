@@ -153,7 +153,7 @@ let refuse_unsupported_word parser =
   | _ -> Ok ()
 
 (* Whether a function was made since [before], the function count then. *)
-let capture_since (parser : state) before : Ast.capture = if parser.functions > before then Captures else Captures_nothing
+let capture_since (parser : state) before : bool = parser.functions > before
 
 (* A loop's start: `for`, `while` or `do`, after any labels. *)
 let rec is_loop_start parser =

@@ -132,7 +132,7 @@ let jump parser jumping : Ast.statement * state =
      refuse_here parser ("SyntaxError: Undefined label '" ^ name ^ "'")
    | _ -> ());
   let ended = or_fault (end_of_statement after) in
-  let numbered = match label with None -> Ast.Unlabelled | Some name -> Ast.Named (label_number parser.enclosing name) in
+  let numbered = Option.map (label_number parser.enclosing) label in
   let jumped = match jumping with Breaking -> Ast.Break numbered | Continuing -> Ast.Continue numbered in
   (jumped, ended)
 
@@ -205,7 +205,7 @@ and block parser : Ast.block * state =
   let opened = or_fault (expect_punct parser "{") in
   let statements, closing = statements_until opened ~closes:(fun state -> is_punct state "}") ~unended:"a block that never ends (expected `}`)" in
   let scoping = or_fault (Scope_layout.scoping_of statements) in
-  ({ block_statements = statements; block_scoping = scoping; block_capture = capture_since closing functions_before }, next_state closing)
+  ({ block_statements = statements; block_scoping = scoping; block_captures = capture_since closing functions_before }, next_state closing)
 
 (* The body of `if`, `while` or `for`: one statement, not a declaration. *)
 and body_statement parser : Ast.statement * state =
@@ -284,7 +284,7 @@ and function_body parser ~name ~parameters ~position ~functions_before : Ast.fun
   let names = or_fault (Scope_layout.scope_names parameters.names body.block_statements) in
   let definition : Ast.function_definition =
     { function_name = name; function_parameters = parameters; function_names = names;
-      function_statements = body.block_statements; function_capture = capture_since after functions_before; function_form = Ordinary;
+      function_statements = body.block_statements; function_captures = capture_since after functions_before; function_form = Ordinary;
       function_position = position }
   in
   (definition, { after with functions = after.functions + 1; enclosing = parser.enclosing })
@@ -306,23 +306,23 @@ and parameter_list parser : Ast.parameters * state =
       let names = List.fold_left add names (Ast.pattern_names bound) in
       if rests then begin
         if not (is_punct after_pattern ")") then refuse_here after_pattern "SyntaxError: Rest parameter must be last formal parameter";
-        more after_pattern ~names ~items ~rest:(Ast.Rest_of bound) ~plain:false
+        more after_pattern ~names ~items ~rest:(Some bound) ~plain:false
       end
       else
         let default, after_default = default_after after_pattern bound in
-        let plain = plain && match (bound, default) with Leaf _, No_default -> true | _ -> false in
+        let plain = plain && match (bound, default) with Leaf _, None -> true | _ -> false in
         let item : Ast.defaulted_pattern = { pattern = bound; default } in
         more (or_fault (after_part after_default ")" "the parameters")) ~names ~items:(item :: items) ~rest ~plain
     end
   in
-  more (or_fault (expect_punct parser "(")) ~names:[] ~items:[] ~rest:Ast.No_rest ~plain:true
+  more (or_fault (expect_punct parser "(")) ~names:[] ~items:[] ~rest:None ~plain:true
 
 (* `= value` after a pattern, or no default. *)
-and default_after parser bound : Ast.default * state =
+and default_after parser bound : Ast.expression option * state =
   if is_punct parser "=" then
     let value, after = assignment (next_state parser) in
-    (Ast.Defaulted (Scope_layout.named_for value bound), after)
-  else (Ast.No_default, parser)
+    (Some (Scope_layout.named_for value bound), after)
+  else (None, parser)
 
 (* An arrow function; a pattern assigned (`[a, b] = c`); or a conditional,
    with an assignment operator and its value after it or not. *)
@@ -365,7 +365,7 @@ and arrow parser : Ast.expression * state =
     let value, after = assignment onward in
     let definition : Ast.function_definition =
       { function_name = ""; function_parameters = parameters; function_names = parameters.names;
-        function_statements = [ Ast.Return value ]; function_capture = capture_since after functions_before; function_form = Ordinary;
+        function_statements = [ Ast.Return value ]; function_captures = capture_since after functions_before; function_form = Ordinary;
         function_position = site }
     in
     (Ast.Function definition, { after with functions = after.functions + 1 })
@@ -595,12 +595,12 @@ and function_expression parser site : Ast.expression * state =
   if name = "" then (Ast.Function definition, after)
   else
     let self : Ast.declarator =
-      { declarator_pattern = Leaf (To_name (name, Unresolved, site)); declarator_init = Initialized (Function definition); declarator_position = site }
+      { declarator_pattern = Leaf (To_name (name, Unresolved, site)); declarator_init = Some (Function definition); declarator_position = site }
     in
     let wrapper : Ast.function_definition =
       { function_name = ""; function_parameters = { names = []; binding = Plain }; function_names = [ name ];
         function_statements = [ Ast.Declare (Self_name, [ self ]); Ast.Return (Ast.Name (name, Unresolved, site)) ];
-        function_capture = Captures; function_form = Ordinary; function_position = site }
+        function_captures = true; function_form = Ordinary; function_position = site }
     in
     (Ast.Call (Ast.Function wrapper, [], site), { after with functions = after.functions + 1 })
 
@@ -754,14 +754,14 @@ and array_pattern parser mode : Ast.pattern * state =
     else if is_punct state "..." then begin
       let bound, after = pattern (next_state state) mode in
       if not (is_punct after "]") then refuse_here after "SyntaxError: Rest element must be last element";
-      more after items ~rest:(Ast.Rest_of bound)
+      more after items ~rest:(Some bound)
     end
     else
       let bound, after_pattern = pattern state mode in
       let default, after_default = default_after after_pattern bound in
       more (or_fault (after_part after_default "]" "an array pattern")) (Ast.Item { pattern = bound; default } :: items) ~rest
   in
-  more parser [] ~rest:Ast.No_rest
+  more parser [] ~rest:None
 
 (* An object pattern after its `{`: properties, and a rest last. *)
 and object_pattern parser mode : Ast.pattern * state =
@@ -772,7 +772,7 @@ and object_pattern parser mode : Ast.pattern * state =
       if not (Scope_layout.is_leaf bound) then
         refuse_here (next_state state) "SyntaxError: `...` must be followed by an assignable reference in assignment contexts";
       if not (is_punct after "}") then refuse_here after "SyntaxError: Rest element must be last element";
-      more after properties ~rest:(Ast.Rest_of bound)
+      more after properties ~rest:(Some bound)
     end
     else begin
       let current = current_token state in
@@ -798,7 +798,7 @@ and object_pattern parser mode : Ast.pattern * state =
       more (or_fault (after_part after_default "}" "an object pattern")) (property :: properties) ~rest
     end
   in
-  more parser [] ~rest:Ast.No_rest
+  more parser [] ~rest:None
 
 and declaration parser binding : Ast.statement * state =
   let declared, after = declarators (next_state parser) binding in
@@ -812,10 +812,10 @@ and declarators parser binding : Ast.declarator list * state =
     let declarator, after =
       if is_punct after_pattern "=" then
         let value, after = assignment (next_state after_pattern) in
-        ({ Ast.declarator_pattern = bound; declarator_init = Initialized (Scope_layout.named_for value bound); declarator_position = site }, after)
+        ({ Ast.declarator_pattern = bound; declarator_init = Some (Scope_layout.named_for value bound); declarator_position = site }, after)
       else if not (Scope_layout.is_leaf bound) then refuse_here after_pattern "SyntaxError: Missing initializer in destructuring declaration"
       else if binding = Ast.Const then refuse_here after_pattern "a `const` without a value"
-      else ({ Ast.declarator_pattern = bound; declarator_init = Uninitialized; declarator_position = site }, after_pattern)
+      else ({ Ast.declarator_pattern = bound; declarator_init = None; declarator_position = site }, after_pattern)
     in
     let declared = declarator :: declared in
     if is_punct after "," then more (next_state after) declared else (List.rev declared, after)
@@ -878,10 +878,10 @@ and loop_statement parser : Ast.statement * state =
     in
     let past_test = or_fault (expect_punct after_test ";") in
     let update, after_update =
-      if is_punct past_test ")" then (Ast.No_update, past_test)
+      if is_punct past_test ")" then (None, past_test)
       else
         let value, after = expression past_test in
-        (Ast.Updated value, after)
+        (Some value, after)
     in
     let closed = or_fault (expect_punct after_update ")") in
     let body, after_body = body_statement (state_inside closed Looping) in
@@ -889,7 +889,7 @@ and loop_statement parser : Ast.statement * state =
     let names = or_fault (Scope_layout.scope_names [] ([ init ])) in
     let loop : Ast.for_loop =
       { for_labels = []; for_names = names; for_init = init; for_test = test; for_update = update; for_body = body;
-        for_capture = capture_since after functions_before }
+        for_captures = capture_since after functions_before }
     in
     (Ast.For loop, after)
 
@@ -905,10 +905,10 @@ and iteration_rest parser binding : Ast.statement * state =
   let body, after_body = body_statement (state_inside closed Looping) in
   let after = state_outside ~inner:after_body ~outer:closed in
   (* A function in the pattern's defaults captures too. *)
-  let capture = if after_pattern.functions > parser.functions then Ast.Captures else capture_since after functions_before in
+  let capture = if after_pattern.functions > parser.functions then true else capture_since after functions_before in
   let loop : Ast.for_of_loop =
     { for_of_labels = []; for_of_binding = binding; for_of_pattern = bound; for_of_names = names; for_of_iterable = iterable;
-      for_of_body = body; for_of_capture = capture; for_of_position = site }
+      for_of_body = body; for_of_captures = capture; for_of_position = site }
   in
   (Ast.For_of loop, after)
 
@@ -940,27 +940,32 @@ and switch_statement parser : Ast.statement * state =
   let statements = List.fold_left (fun all (case : Ast.case) -> all @ case.case_statements) [] cases in
   let scoping = or_fault (Scope_layout.scoping_of statements) in
   let switched : Ast.switch_statement =
-    { switch_discriminant = discriminant; switch_cases = cases; switch_scoping = scoping; switch_capture = capture_since closing functions_before }
+    { switch_discriminant = discriminant; switch_cases = cases; switch_scoping = scoping; switch_captures = capture_since closing functions_before }
   in
   (Ast.Switch switched, state_outside ~inner:(next_state closing) ~outer:parser)
 
 (* `try` with its block, then `catch`, `finally` or both. *)
 and try_statement parser : Ast.statement * state =
   let tried, after_block = block (next_state parser) in
-  let handler, after_handler = if is_word after_block "catch" then catch_clause after_block else (Ast.Uncaught, after_block) in
+  let handler, after_handler =
+    if is_word after_block "catch" then
+      let clause, after = catch_clause after_block in
+      (Some clause, after)
+    else (None, after_block)
+  in
   let finalizer, after =
     if is_word after_handler "finally" then
       let final_block, after = block (next_state after_handler) in
-      (Ast.Finally final_block, after)
-    else (Ast.No_finally, after_handler)
+      (Some final_block, after)
+    else (None, after_handler)
   in
   match (handler, finalizer) with
-  | Uncaught, No_finally -> refuse_here after "SyntaxError: Missing catch or finally after try"
+  | None, None -> refuse_here after "SyntaxError: Missing catch or finally after try"
   | _ -> (Ast.Try { block = tried; handler; finalizer }, after)
 
 (* `catch`, with its binding or without, and its block. The binding's names
    may not be declared twice, in the binding or again in the block. *)
-and catch_clause parser : Ast.handler * state =
+and catch_clause parser : Ast.catch_clause * state =
   let site = current_position parser in
   let functions_before = parser.functions in
   let onward = next_state parser in
@@ -975,23 +980,23 @@ and catch_clause parser : Ast.handler * state =
      | Scoped declared -> names |> List.iter (fun name -> if List.mem name declared then redeclared name)
      | Unscoped -> ());
     let clause : Ast.catch_clause =
-      { catch_parameter = Ast.Bound bound; catch_names = names; catch_body = body; catch_capture = capture_since after functions_before; catch_position = site }
+      { catch_parameter = Some bound; catch_names = names; catch_body = body; catch_captures = capture_since after functions_before; catch_position = site }
     in
-    (Ast.Caught clause, after)
+    (clause, after)
   end
   else
     let body, after = block onward in
     let clause : Ast.catch_clause =
-      { catch_parameter = Ast.Unbound; catch_names = []; catch_body = body; catch_capture = body.block_capture; catch_position = site }
+      { catch_parameter = None; catch_names = []; catch_body = body; catch_captures = body.block_captures; catch_position = site }
     in
-    (Ast.Caught clause, after)
+    (clause, after)
 
 (* The program: statements to the end, scoped as a block's. *)
 let program parser : Ast.program =
   (* The end closes the program, so its refusal is never made. *)
   let statements, ended = statements_until parser ~closes:is_end ~unended:"a program that never ends" in
   let names = or_fault (Scope_layout.scope_names [] statements) in
-  { block_statements = statements; block_scoping = Scoped names; block_capture = capture_since ended 0 }
+  { block_statements = statements; block_scoping = Scoped names; block_captures = capture_since ended 0 }
 
 (* The text's tree before ScopeLayout's slots are resolved, or the first
    fault: the lexer's, a class named twice, or the parser's. The one place

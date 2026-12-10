@@ -144,8 +144,8 @@ and statement_returns_a_value (listed : Ast.statement) =
   | For_of loop -> statement_returns_a_value loop.for_of_body
   | Block_statement inner -> returns_a_value inner.block_statements
   | Try tried ->
-    let caught = match tried.handler with Caught clause -> returns_a_value clause.catch_body.block_statements | Uncaught -> false in
-    let finally = match tried.finalizer with Finally final_block -> returns_a_value final_block.block_statements | No_finally -> false in
+    let caught = match tried.handler with Some clause -> returns_a_value clause.catch_body.block_statements | None -> false in
+    let finally = match tried.finalizer with Some final_block -> returns_a_value final_block.block_statements | None -> false in
     returns_a_value tried.block.block_statements || caught || finally
   | Switch switched -> switched.switch_cases |> List.exists (fun (case : Ast.case) -> returns_a_value case.case_statements)
   | Labelled (_, inner) -> statement_returns_a_value inner
@@ -198,20 +198,20 @@ let distinct items =
 let class_desugared ~name ~(parent : Parser_basics.parent) ~(body : class_body) ~position : class_desugared =
   let named text = Ast.Name (text, Unresolved, position) in
   let bound text = Ast.Leaf (To_name (text, Unresolved, position)) in
-  let declared text init : Ast.declarator = { declarator_pattern = bound text; declarator_init = Initialized init; declarator_position = position } in
+  let declared text init : Ast.declarator = { declarator_pattern = bound text; declarator_init = Some init; declarator_position = position } in
   let this = named "this" in
   let inherited : Parser_basics.parsed_class =
     match parent with Extends parent_class -> parent_class | Base -> { name = ""; class_names = []; methods = []; statics = [] }
   in
   let supers = distinct body.supers in
-  let passed_on = Ast.Patterned { items = []; rest = Rest_of (bound "#arguments") } in
+  let passed_on = Ast.Patterned { items = []; rest = Some (bound "#arguments") } in
   let constructor : Ast.function_definition =
     match body.constructor with
     | Written written -> written
     | Default -> (
       let plain : Ast.function_definition =
         { function_name = ""; function_parameters = { names = []; binding = Plain }; function_names = []; function_statements = [];
-          function_capture = Captures_nothing; function_form = Ordinary; function_position = position }
+          function_captures = false; function_form = Ordinary; function_position = position }
       in
       match parent with
       | Base -> plain
@@ -222,7 +222,7 @@ let class_desugared ~name ~(parent : Parser_basics.parent) ~(body : class_body) 
   in
   (* A function taking `this` first: its parameters, its pattern's items and its names. *)
   let with_this (definition : Ast.function_definition) : Ast.function_definition =
-    let instance_parameter : Ast.defaulted_pattern = { pattern = bound "this"; default = No_default } in
+    let instance_parameter : Ast.defaulted_pattern = { pattern = bound "this"; default = None } in
     let binding : Ast.parameter_binding =
       match definition.function_parameters.binding with
       | Plain -> Plain
@@ -266,7 +266,7 @@ let class_desugared ~name ~(parent : Parser_basics.parent) ~(body : class_body) 
       function_names = parameters @ [ "this" ];
       function_statements =
         [ Ast.Declare (Const, [ declared "this" (Instance (class_names, own_table)) ]); Expression constructs; Return this ];
-      function_capture = Captures_nothing;
+      function_captures = false;
       function_form = Makes_instances;
       function_position = position }
   in
