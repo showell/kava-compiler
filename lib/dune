@@ -1,0 +1,5 @@
+; The support library: Roc's builtins with Roc's meanings, for code
+; transpiled from Roc. docs/builtins.md is its allow-list.
+(library
+ (name roc)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
