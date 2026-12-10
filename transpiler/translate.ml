@@ -34,6 +34,8 @@ type environment = {
       (** port/pairs.txt: record shapes that are OCaml pairs, each its fields in order *)
   declared_unions : (string * string list) list;
       (** the run's declared unions, `Ast.Element`, each with its tags sorted *)
+  calls_to : (string * expression list list) list;
+      (** each of the module's functions with the argument lists of its calls in the run's reachable code *)
   alias_parameters : (string * int) list;  (** each generic alias the module declares, with its parameter count *)
   mutable var_modes : (string * var_mode) list;
       (** the function's `var`s that need no `ref`, by their Roc name (`$lines`) *)
@@ -1070,6 +1072,86 @@ let type_declaration environment (d : type_declaration) =
   | [ one ] -> Some (Printf.sprintf "%s %s = %s" one name body)
   | many -> Some (Printf.sprintf "(%s) %s = %s" (String.concat ", " many) name body)
 
+(* The triage markers for a function's destructured record parameters
+   (docs/PLAN.md): `record-as-named-arguments`, the finished analysis of
+   whether the record is named arguments in disguise, and `unread-field`,
+   the fields it never binds. *)
+
+(* The fields a parameter's annotated type declares: its own module's alias
+   (generic or not) or another module's. *)
+let annotation_fields environment (t : type_expression) =
+  let named = match t.shape with Type_name n -> Some n | Type_apply { constructor; _ } -> Some constructor | _ -> None in
+  Option.bind named (fun n ->
+      match String.rindex_opt n '.' with
+      | Some at when String.sub n 0 at = environment.module_name ->
+        List.assoc_opt (String.sub n (at + 1) (String.length n - at - 1)) environment.record_aliases
+      | Some _ -> List.assoc_opt n environment.imported_aliases
+      | None -> None)
+
+let record_parameter_notes environment (d : definition) ~function_name ~index (p : pattern) (parameter_type : type_expression)
+    ~parameter_names =
+  match p.shape with
+  | Record_pattern fields -> (
+    let bound = List.map fst fields in
+    let unread =
+      match annotation_fields environment parameter_type with
+      | Some declared -> List.filter (fun f -> not (List.mem f bound)) declared
+      | None -> []
+    in
+    let unread_note =
+      if unread = [] then ""
+      else marker environment "unread-field" p (Printf.sprintf "%s never reads %s" function_name (String.concat ", " unread))
+    in
+    (* The labels a labelled signature would take: each bound field, and a
+       nested record pattern's own fields in its place. *)
+    let labels =
+      List.concat_map
+        (fun (label, (inner : pattern)) ->
+          match inner.shape with Record_pattern nested -> List.map fst nested | _ -> [ label ])
+        fields
+    in
+    let calls = Option.value (List.assoc_opt d.definition_name environment.calls_to) ~default:[] in
+    let arguments = List.filter_map (fun args -> List.nth_opt args index) calls in
+    let literal_fields (a : expression) = match a.shape with Record { base = None; fields } -> Some fields | _ -> None in
+    let literals = List.filter_map literal_fields arguments in
+    let all_literal = arguments <> [] && List.length literals = List.length arguments in
+    (* A string field every caller fills with a literal, from a few values: a tag candidate. *)
+    let tag_candidates =
+      if not all_literal then []
+      else
+        List.filter_map
+          (fun label ->
+            let values =
+              List.map
+                (fun fields ->
+                  match List.find_opt (fun f -> f.label = label) fields with
+                  | Some { value = { shape = String_literal [ Text s ]; _ }; _ } -> Some s
+                  | _ -> None)
+                literals
+            in
+            if List.mem None values then None
+            else
+              let distinct = List.sort_uniq compare (List.filter_map Fun.id values) in
+              if List.length distinct <= 8 then
+                Some (Printf.sprintf "%s only %s" label (String.concat ", " (List.map (Printf.sprintf "%S") distinct)))
+              else None)
+          bound
+    in
+    let signature =
+      String.concat " "
+        (function_name
+        :: List.mapi (fun i name -> if i = index then String.concat " " (List.map (fun l -> "~" ^ l) labels) else name) parameter_names)
+    in
+    let analysis =
+      Printf.sprintf "%d callers%s; reads %s%s; suggested: %s" (List.length calls)
+        (if all_literal then ", every one a literal" else if calls = [] then "" else ", not all literals")
+        (if unread = [] then "every field" else "all but " ^ String.concat ", " unread)
+        (if tag_candidates = [] then "" else "; tag candidates: " ^ String.concat "; " tag_candidates)
+        signature
+    in
+    marker environment "record-as-named-arguments" p analysis ^ unread_note)
+  | _ -> ""
+
 (* The deepest nesting of blocks inside an expression. *)
 let rec nesting (e : expression) =
   let deepest = List.fold_left (fun acc part -> max acc (nesting part)) 0 in
@@ -1118,6 +1200,24 @@ let definition environment (d : definition) =
       Some (Printf.sprintf "(%s : %s)" p parameter_type)
     in
     let parameters_read = all (List.map2 parameter parameters parameter_types) in
+    (* A parameter's name in a suggested signature: its own, or for a
+       destructured one its type's (`lines` for a Lines). *)
+    let parameter_names =
+      List.map2
+        (fun (p : pattern) (t : type_expression) ->
+          match (p.shape, t.shape) with
+          | Binding n, _ -> fst (Names.value environment.names n)
+          | _, (Type_name n | Type_apply { constructor = n; _ }) ->
+            Names.snake_case (match String.rindex_opt n '.' with Some at -> String.sub n (at + 1) (String.length n - at - 1) | None -> n)
+          | _ -> "record")
+        parameters parameter_types
+    in
+    let triage =
+      String.concat ""
+        (List.mapi
+           (fun index (p, t) -> record_parameter_notes environment d ~function_name:name ~index p t ~parameter_names)
+           (List.combine parameters parameter_types))
+    in
     let result = type_text environment result in
     (* `var $x` and `x` would both be OCaml's `x`. *)
     let refs = ref_vars body in
@@ -1163,7 +1263,7 @@ let definition environment (d : definition) =
         ^ Printf.sprintf "let exception Early_return of %s in\ntry\n%s\nwith Early_return value -> value" result body_text
       else body_text
     in
-    Some (notes, Printf.sprintf "%s %s : %s =\n%s" name (String.concat " " parameters) result body_text)
+    Some (notes ^ triage, Printf.sprintf "%s %s : %s =\n%s" name (String.concat " " parameters) result body_text)
   | Lambda _, _ -> refuse environment d.definition_value Unannotated_function
   | _, annotation ->
     let annotation = Option.map (fun a -> type_text environment { (Option.get d.annotation) with shape = a }) annotation in

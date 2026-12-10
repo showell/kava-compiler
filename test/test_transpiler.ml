@@ -26,7 +26,7 @@ let node ?(line = 0) shape =
 
 let weights =
   [ ("keyword-rename", 1); ("long-function", 4); ("deep-nesting", 3); ("return-exception", 1);
-    ("default-on-missing", 3); ("checked-u64-sub", 2); ("append-in-loop", 2); ("fragment", 8); ("unit-as-data", 2); ("bare-preposition-name", 1) ]
+    ("default-on-missing", 3); ("checked-u64-sub", 2); ("append-in-loop", 2); ("fragment", 8); ("unit-as-data", 2); ("bare-preposition-name", 1); ("record-as-named-arguments", 2); ("unread-field", 2) ]
 
 (* An environment for module M; [types] are `(line, checked type)` pairs. *)
 let environment ?(types = []) ?(groups = []) () =
@@ -59,6 +59,7 @@ let environment ?(types = []) ?(groups = []) () =
     pairs = [ [ "mantissa"; "exponent" ] ];
     alias_parameters = [];
     declared_unions = [];
+    calls_to = [];
     var_modes = [];
   }
 
@@ -406,5 +407,26 @@ let () =
   (* A name that is exactly a preposition is flagged, never renamed. *)
   check "a binding `at` is flagged and kept" (let t = text_of (binding "at") in contains_text t "bare-preposition-name" && contains_text t "let at =");
   check "a binding `atlas` is not flagged" (not (contains_text (text_of (binding "atlas")) "bare-preposition-name"));
+  (* The triage markers on a destructured record parameter. *)
+  let at_record = node (Type_name "M.Place") in
+  let destructured fields =
+    { definition_span = None; definition_name = "show"; annotation = Some (node (Type_function { parameters = [ at_record ]; result = u8 }));
+      definition_value = node (Lambda { parameters = [ node (Record_pattern (List.map (fun f -> (f, node (Binding f))) fields)) ]; body = variable "line" }) }
+  in
+  let place_environment =
+    { (environment ()) with
+      record_aliases = [ ("Place", [ "column"; "line" ]) ];
+      calls_to = [ ("show", [ [ node (Record { base = None; fields = [ { label = "line"; value = text "1" }; { label = "column"; value = text "2" } ] }) ] ]) ] }
+  in
+  let notes_of d = match Translate.definition place_environment d with Some (notes, _) -> notes | None -> "refused" in
+  let full = notes_of (destructured [ "line"; "column" ]) in
+  check "a destructured record parameter gets the named-arguments analysis"
+    (contains_text full "record-as-named-arguments: 1 callers, every one a literal; reads every field"
+    && contains_text full "suggested: show ~line ~column");
+  check "a string field filled by literals is a tag candidate" (contains_text full "tag candidates: line only \"1\"");
+  check "reading every field gives no unread-field marker" (not (contains_text full "unread-field"));
+  check "a parameter bound whole gets no analysis"
+    (not (contains_text (notes_of { (destructured []) with definition_value = node (Lambda { parameters = [ node (Binding "place") ]; body = variable "place" }) }) "record-as-named-arguments"));
+  check "a field never bound gives an unread-field marker" (contains_text (notes_of (destructured [ "line" ])) "unread-field: show never reads column");
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

@@ -77,6 +77,31 @@ let run ~roc_path ~flat_path ~types_path ~port_folder ~roc_version ~out_path =
               else
                 List.map (fun (alias, fields) -> (l.roc_module.module_name ^ "." ^ alias, fields)) (Translate.record_aliases l.roc_module))
             layer;
+        calls_to =
+          (let calls = Hashtbl.create 64 in
+           List.iter
+             (fun (l : Reachability.layer_module) ->
+               List.iter
+                 (fun (d : Syntax.definition) ->
+                   if is_reachable l.roc_module.module_name d.definition_name then
+                     List.iter
+                       (fun (e : Syntax.expression) ->
+                         match e.shape with
+                         | Syntax.Call { callee = { shape = Syntax.Variable n; _ }; arguments } -> (
+                           let own =
+                             match Module_report.own_name roc_module.module_name n with
+                             | Some f -> Some f
+                             | None when n.qualifier = None && l.roc_module.module_name = roc_module.module_name -> Some n.base
+                             | None -> None
+                           in
+                           match own with
+                           | Some f -> Hashtbl.replace calls f (arguments :: Option.value (Hashtbl.find_opt calls f) ~default:[])
+                           | None -> ())
+                         | _ -> ())
+                       (Reachability.subexpressions d.definition_value))
+                 l.roc_module.definitions)
+             layer;
+           Hashtbl.fold (fun f args acc -> (f, args) :: acc) calls []);
         declared_unions =
           List.concat_map
             (fun (l : Reachability.layer_module) ->

@@ -33,6 +33,9 @@ type printed_call =
 
 let header : Rstr.t = "kava-tree 1"
 
+(* port-suspect 2 record-as-named-arguments: 27 callers, not all literals; reads every field; suggested: lines_with_attribute ~out ~count at (Roc line 108) *)
+
+(* port-suspect 2 record-as-named-arguments: 27 callers, every one a literal; reads every field; suggested: lines_with_attribute lines ~under ~field ~printed (Roc line 108) *)
 let lines_with_attribute (({ out = out; count = count; _ } : lines) : lines) (({ under = 
 (* port-suspect 1 bare-preposition-name: under is a preposition alone (Roc line 108) *)
 under; field = field; printed = parts; _ } : Rstr.t Rlist.t at) : Rstr.t Rlist.t at) : lines =
@@ -41,6 +44,9 @@ let line = (Rstr.join_with ((Rlist.concat ((Rlist.of_list [ "a"; (U64.to_str (un
 ({ out = (Rstr.concat (out) (((line) ^ "\n"))); count = count } : lines)
 end
 
+(* port-suspect 2 record-as-named-arguments: 84 callers, not all literals; reads every field; suggested: lines_with_node ~out ~count at (Roc line 101) *)
+
+(* port-suspect 2 record-as-named-arguments: 84 callers, every one a literal; reads every field; suggested: lines_with_node lines ~under ~field ~printed (Roc line 101) *)
 let lines_with_node (({ out = out; count = count; _ } : lines) : lines) (({ under = 
 (* port-suspect 1 bare-preposition-name: under is a preposition alone (Roc line 101) *)
 under; field = field; printed = kind; _ } : Rstr.t at) : Rstr.t at) : lines =
@@ -49,11 +55,13 @@ let line = (Rstr.join_with ((Rlist.of_list [ "n"; (U64.to_str (under)); field; k
 ({ out = (Rstr.concat (out) (((line) ^ "\n"))); count = (U64.plus (count) (1)) } : lines)
 end
 
+(* port-suspect 2 record-as-named-arguments: 9 callers, every one a literal; reads every field; suggested: lines_with_text lines ~under ~field ~printed (Roc line 114) *)
 let lines_with_text (lines : lines) (({ under = 
 (* port-suspect 1 bare-preposition-name: under is a preposition alone (Roc line 114) *)
 under; field = field; printed = text; _ } : Rstr.t at) : Rstr.t at) : lines =
 (lines_with_attribute (lines) (({ under = under; field = field; printed = (Rlist.of_list [ (Token_lines.escaped_text (text)) ]) } : _ at)))
 
+(* port-suspect 2 record-as-named-arguments: 8 callers, every one a literal; reads every field; tag candidates: field only "1", "names", "parameters"; suggested: lines_with_texts lines ~under ~field ~printed (Roc line 120) *)
 let lines_with_texts (lines : lines) (({ under = 
 (* port-suspect 1 bare-preposition-name: under is a preposition alone (Roc line 120) *)
 under; field = field; printed = texts; _ } : Rstr.t Rlist.t at) : Rstr.t Rlist.t at) : lines =
@@ -67,6 +75,7 @@ end) lines (texts) in
 lines
 end
 
+(* port-suspect 2 record-as-named-arguments: 2 callers, every one a literal; reads every field; tag candidates: field only "scoping"; suggested: lines_with_scoping lines ~under ~field ~printed (Roc line 257) *)
 let lines_with_scoping (lines : lines) (({ under = 
 (* port-suspect 1 bare-preposition-name: under is a preposition alone (Roc line 257) *)
 under; field = field; printed = scoping; _ } : Ast.scoping at) : Ast.scoping at) : lines =
@@ -77,6 +86,7 @@ let opened = (lines_with_node (lines) (({ under = under; field = field; printed 
 end)
 | Ast.Unscoped -> ((lines_with_node (lines) (({ under = under; field = field; printed = "Unscoped" } : _ at)))))
 
+(* port-suspect 2 record-as-named-arguments: 18 callers, every one a literal; reads every field; tag candidates: field only "2", "3", "4", "at"; suggested: lines_with_place lines ~under ~field ~line ~column (Roc line 129) *)
 let lines_with_place (lines : lines) (({ under = 
 (* port-suspect 1 bare-preposition-name: under is a preposition alone (Roc line 129) *)
 under; field = field; printed = ({ line = line; column = column; _ } : Ast.source_position); _ } : Ast.source_position at) : Ast.source_position at) : lines =
@@ -94,6 +104,7 @@ let slot_parts (slot : Ast.slot) : Rstr.t Rlist.t =
 | Ast.Global (index) -> ((Rlist.of_list [ "Global"; (U64.to_str (index)) ]))
 | Ast.Undeclared -> ((Rlist.of_list [ "Undeclared" ])))
 
+(* port-suspect 2 record-as-named-arguments: 2 callers, every one a literal; reads every field; suggested: lines_with_name lines ~under ~field ~kind ~name ~slot ~at (Roc line 784) *)
 let lines_with_name (lines : lines) (({ under = 
 (* port-suspect 1 bare-preposition-name: under is a preposition alone (Roc line 785) *)
 under; field = field; printed = ({ kind = kind; name = name; slot = slot; position = 
@@ -148,6 +159,7 @@ let unary_text (operator : Ast.unary_operator) : Rstr.t =
 | Ast.Type_of -> ("TypeOf")
 | Ast.Bit_not -> ("BitNot"))
 
+(* port-suspect 2 record-as-named-arguments: 3 callers, every one a literal; reads every field; tag candidates: field only "labels"; suggested: lines_with_numbers lines ~under ~field ~printed (Roc line 135) *)
 let lines_with_numbers (lines : lines) (({ under = 
 (* port-suspect 1 bare-preposition-name: under is a preposition alone (Roc line 135) *)
 under; field = field; printed = numbers; _ } : int Rlist.t at) : int Rlist.t at) : lines =
@@ -172,6 +184,7 @@ let label_parts (label : Ast.label) : Rstr.t Rlist.t =
 | Ast.Unlabelled -> ((Rlist.of_list [ "Unlabelled" ]))
 | Ast.Named (number) -> ((Rlist.of_list [ "Named"; (U64.to_str (number)) ])))
 
+(* port-suspect 2 record-as-named-arguments: 5 callers, every one a literal; reads every field; tag candidates: field only "1", "block", "body", "program"; suggested: lines_with_block lines ~under ~field ~statements ~scoping ~capture (Roc line 222) *)
 let rec lines_with_block (lines : lines) (({ under = 
 (* port-suspect 1 bare-preposition-name: under is a preposition alone (Roc line 223) *)
 under; field = field; printed = ({ block_statements = statements; block_scoping = scoping; block_capture = capture; _ } : Ast.block); _ } : Ast.block at) : Ast.block at) : lines =
@@ -183,6 +196,7 @@ let lines = (lines_with_scoping (lines) (({ under = id; field = "scoping"; print
 (lines_with_attribute (lines) (({ under = id; field = "capture"; printed = (Rlist.of_list [ (capture_text (capture)) ]) } : _ at)))
 end
 
+(* port-suspect 2 record-as-named-arguments: 3 callers, every one a literal; reads every field; tag candidates: field only "statements"; suggested: lines_with_statements lines ~under ~field ~printed (Roc line 273) *)
 and lines_with_statements (lines : lines) (({ under = 
 (* port-suspect 1 bare-preposition-name: under is a preposition alone (Roc line 273) *)
 under; field = field; printed = statements; _ } : Ast.statement Rlist.t at) : Ast.statement Rlist.t at) : lines =
@@ -197,6 +211,8 @@ lines
 end
 
 (* port-suspect 4 long-function: 581 lines (Roc line 1446) *)
+
+(* port-suspect 2 record-as-named-arguments: 8 callers, every one a literal; reads every field; suggested: lines_with_statement lines ~under ~field ~printed (Roc line 1446) *)
 and lines_with_statement (lines : lines) (({ under = 
 (* port-suspect 1 bare-preposition-name: under is a preposition alone (Roc line 1446) *)
 under; field = field; printed = statement; _ } : Ast.statement at) : Ast.statement at) : lines =
@@ -350,6 +366,8 @@ end)
 | Ast.Empty -> ((lines_with_node (lines) (({ under = under; field = field; printed = "Empty" } : _ at)))))
 
 (* port-suspect 4 long-function: 71 lines (Roc line 2029) *)
+
+(* port-suspect 2 record-as-named-arguments: 1 callers, every one a literal; reads every field; tag candidates: field only "1"; suggested: lines_with_catch_clause lines ~under ~field ~parameter ~names ~body ~capture ~at (Roc line 2031) *)
 and lines_with_catch_clause (lines : lines) (({ under = 
 (* port-suspect 1 bare-preposition-name: under is a preposition alone (Roc line 2032) *)
 under; field = field; printed = ({ catch_parameter = parameter; catch_names = names; catch_body = body; catch_capture = capture; catch_position = 
@@ -371,6 +389,8 @@ let lines = (lines_with_attribute (lines) (({ under = id; field = "capture"; pri
 end
 
 (* port-suspect 4 long-function: 111 lines (Roc line 608) *)
+
+(* port-suspect 2 record-as-named-arguments: 8 callers, every one a literal; reads every field; tag candidates: field only "1", "pattern"; suggested: lines_with_pattern lines ~under ~field ~printed (Roc line 608) *)
 and lines_with_pattern (lines : lines) (({ under = 
 (* port-suspect 1 bare-preposition-name: under is a preposition alone (Roc line 608) *)
 under; field = field; printed = pattern; _ } : Ast.pattern at) : Ast.pattern at) : lines =
@@ -411,6 +431,7 @@ end) lines (properties) in
 (lines_with_rest (lines) (({ under = id; field = "2"; printed = rest } : _ at)))
 end))
 
+(* port-suspect 2 record-as-named-arguments: 3 callers, every one a literal; reads every field; tag candidates: field only "2", "default"; suggested: lines_with_default lines ~under ~field ~printed (Roc line 576) *)
 and lines_with_default (lines : lines) (({ under = 
 (* port-suspect 1 bare-preposition-name: under is a preposition alone (Roc line 576) *)
 under; field = field; printed = default; _ } : Ast.default at) : Ast.default at) : lines =
@@ -422,6 +443,8 @@ end)
 | Ast.No_default -> ((lines_with_node (lines) (({ under = under; field = field; printed = "NoDefault" } : _ at)))))
 
 (* port-suspect 4 long-function: 483 lines (Roc line 821) *)
+
+(* port-suspect 2 record-as-named-arguments: 37 callers, every one a literal; reads every field; suggested: lines_with_expression lines ~under ~field ~printed (Roc line 821) *)
 and lines_with_expression (lines : lines) (({ under = 
 (* port-suspect 1 bare-preposition-name: under is a preposition alone (Roc line 821) *)
 under; field = field; printed = expression; _ } : Ast.expression at) : Ast.expression at) : lines =
@@ -599,6 +622,7 @@ let lines = (lines_with_text (lines) (({ under = id; field = "3"; printed = name
 (lines_with_place (lines) (({ under = id; field = "4"; printed = at } : _ at)))
 end))
 
+(* port-suspect 2 record-as-named-arguments: 3 callers, every one a literal; reads every field; suggested: lines_with_call lines ~under ~field ~kind ~callee ~arguments ~at (Roc line 1409) *)
 and lines_with_call (lines : lines) (({ under = 
 (* port-suspect 1 bare-preposition-name: under is a preposition alone (Roc line 1410) *)
 under; field = field; printed = ({ kind = kind; callee = callee; arguments = arguments; position = 
@@ -612,6 +636,7 @@ let lines = (lines_with_elements (lines) (({ under = id; field = "2"; printed = 
 (lines_with_place (lines) (({ under = id; field = "3"; printed = at } : _ at)))
 end
 
+(* port-suspect 2 record-as-named-arguments: 2 callers, every one a literal; reads every field; tag candidates: field only "1", "2"; suggested: lines_with_elements lines ~under ~field ~printed (Roc line 291) *)
 and lines_with_elements (lines : lines) (({ under = 
 (* port-suspect 1 bare-preposition-name: under is a preposition alone (Roc line 291) *)
 under; field = field; printed = elements; _ } : Ast.element Rlist.t at) : Ast.element Rlist.t at) : lines =
@@ -632,6 +657,7 @@ end) lines (elements) in
 lines
 end
 
+(* port-suspect 2 record-as-named-arguments: 2 callers, every one a literal; reads every field; suggested: lines_with_spread lines ~under ~field ~expression ~at (Roc line 320) *)
 and lines_with_spread (lines : lines) (({ under = 
 (* port-suspect 1 bare-preposition-name: under is a preposition alone (Roc line 320) *)
 under; field = field; printed = ({ expression = expression; position = 
@@ -644,6 +670,7 @@ let lines = (lines_with_expression (lines) (({ under = id; field = "1"; printed 
 (lines_with_place (lines) (({ under = id; field = "2"; printed = at } : _ at)))
 end
 
+(* port-suspect 2 record-as-named-arguments: 1 callers, every one a literal; reads every field; tag candidates: field only "2"; suggested: lines_with_expressions lines ~under ~field ~printed (Roc line 282) *)
 and lines_with_expressions (lines : lines) (({ under = 
 (* port-suspect 1 bare-preposition-name: under is a preposition alone (Roc line 282) *)
 under; field = field; printed = expressions; _ } : Ast.expression Rlist.t at) : Ast.expression Rlist.t at) : lines =
@@ -658,6 +685,8 @@ lines
 end
 
 (* port-suspect 4 long-function: 89 lines (Roc line 384) *)
+
+(* port-suspect 2 record-as-named-arguments: 2 callers, every one a literal; reads every field; tag candidates: field only "1"; suggested: lines_with_function lines ~under ~field ~name ~parameters ~binding ~names ~statements ~capture ~form ~at (Roc line 386) *)
 and lines_with_function (lines : lines) (({ under = 
 (* port-suspect 1 bare-preposition-name: under is a preposition alone (Roc line 387) *)
 under; field = field; printed = ({ function_name = name; function_parameters = parameters; function_binding = binding; function_names = names; function_statements = statements; function_capture = capture; function_form = form; function_position = 
@@ -681,6 +710,8 @@ let lines = (lines_with_attribute (lines) (({ under = id; field = "form"; printe
 end
 
 (* port-suspect 4 long-function: 42 lines (Roc line 475) *)
+
+(* port-suspect 2 record-as-named-arguments: 1 callers, every one a literal; reads every field; tag candidates: field only "binding"; suggested: lines_with_parameter_binding lines ~under ~field ~printed (Roc line 475) *)
 and lines_with_parameter_binding (lines : lines) (({ under = 
 (* port-suspect 1 bare-preposition-name: under is a preposition alone (Roc line 475) *)
 under; field = field; printed = binding; _ } : Ast.parameter_binding at) : Ast.parameter_binding at) : lines =
@@ -700,6 +731,7 @@ end) lines (items) in
 (lines_with_rest (lines) (({ under = id; field = "rest"; printed = rest } : _ at)))
 end))
 
+(* port-suspect 2 record-as-named-arguments: 3 callers, every one a literal; reads every field; tag candidates: field only "2", "rest"; suggested: lines_with_rest lines ~under ~field ~printed (Roc line 592) *)
 and lines_with_rest (lines : lines) (({ under = 
 (* port-suspect 1 bare-preposition-name: under is a preposition alone (Roc line 592) *)
 under; field = field; printed = rest; _ } : Ast.rest at) : Ast.rest at) : lines =
@@ -710,6 +742,7 @@ let opened = (lines_with_node (lines) (({ under = under; field = field; printed 
 end)
 | Ast.No_rest -> ((lines_with_node (lines) (({ under = under; field = field; printed = "NoRest" } : _ at)))))
 
+(* port-suspect 2 record-as-named-arguments: 2 callers, every one a literal; reads every field; suggested: lines_with_index lines ~under ~field ~kind ~object ~index ~at (Roc line 1363) *)
 and lines_with_index (lines : lines) (({ under = 
 (* port-suspect 1 bare-preposition-name: under is a preposition alone (Roc line 1364) *)
 under; field = field; printed = ({ kind = kind; object_ = 
@@ -725,6 +758,7 @@ let lines = (lines_with_expression (lines) (({ under = id; field = "2"; printed 
 (lines_with_place (lines) (({ under = id; field = "3"; printed = at } : _ at)))
 end
 
+(* port-suspect 2 record-as-named-arguments: 2 callers, every one a literal; reads every field; suggested: lines_with_member lines ~under ~field ~kind ~object ~name ~at (Roc line 1317) *)
 and lines_with_member (lines : lines) (({ under = 
 (* port-suspect 1 bare-preposition-name: under is a preposition alone (Roc line 1318) *)
 under; field = field; printed = ({ kind = kind; object_ = 
@@ -740,6 +774,7 @@ let lines = (lines_with_text (lines) (({ under = id; field = "2"; printed = name
 (lines_with_place (lines) (({ under = id; field = "3"; printed = at } : _ at)))
 end
 
+(* port-suspect 2 record-as-named-arguments: 1 callers, every one a literal; reads every field; tag candidates: field only "1"; suggested: lines_with_object_parts lines ~under ~field ~printed (Roc line 342) *)
 and lines_with_object_parts (lines : lines) (({ under = 
 (* port-suspect 1 bare-preposition-name: under is a preposition alone (Roc line 342) *)
 under; field = field; printed = parts; _ } : Ast.object_part Rlist.t at) : Ast.object_part Rlist.t at) : lines =
@@ -764,6 +799,8 @@ lines
 end
 
 (* port-suspect 4 long-function: 50 lines (Roc line 721) *)
+
+(* port-suspect 2 record-as-named-arguments: 3 callers, every one a literal; reads every field; tag candidates: field only "1"; suggested: lines_with_target lines ~under ~field ~printed (Roc line 721) *)
 and lines_with_target (lines : lines) (({ under = 
 (* port-suspect 1 bare-preposition-name: under is a preposition alone (Roc line 721) *)
 under; field = field; printed = target; _ } : Ast.target at) : Ast.target at) : lines =
@@ -789,6 +826,8 @@ let lines = (lines_with_expression (lines) (({ under = id; field = "1"; printed 
 end))
 
 (* port-suspect 4 long-function: 55 lines (Roc line 519) *)
+
+(* port-suspect 2 record-as-named-arguments: 1 callers, every one a literal; reads every field; tag candidates: field only "2"; suggested: lines_with_declarator lines ~under ~field ~pattern ~init ~at (Roc line 521) *)
 and lines_with_declarator (lines : lines) (({ under = 
 (* port-suspect 1 bare-preposition-name: under is a preposition alone (Roc line 522) *)
 under; field = field; printed = ({ declarator_pattern = pattern; declarator_init = init; declarator_position = 
