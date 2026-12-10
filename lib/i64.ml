@@ -1,0 +1,70 @@
+(* Roc's I64 as an OCaml int. Roc's limits (-2^63 and 2^63 - 1) lie past
+   OCaml's 63 bits, so any answer that would leave the int's range is refused
+   (Crash.past_63_bits), never wrapped: Roc's own crashes are past it. *)
+
+type t = int
+
+let plus a b =
+  let r = a + b in
+  if (a >= 0) = (b >= 0) && (r >= 0) <> (a >= 0) then Crash.past_63_bits "I64.plus" else r
+
+let minus a b =
+  let r = a - b in
+  if (a >= 0) <> (b >= 0) && (r >= 0) <> (a >= 0) then Crash.past_63_bits "I64.minus" else r
+
+let negate a = if a = min_int then Crash.past_63_bits "I64.negate" else -a
+let abs a = if a = min_int then Crash.past_63_bits "I64.abs" else Stdlib.abs a
+
+(* A negative I64 reads as a U64 of 2^63 or more, past 63 bits. *)
+let to_u64_wrap a = if a < 0 then Crash.past_63_bits "I64.to_u64_wrap" else a
+
+let to_str = string_of_int
+
+let is_eq (a : t) b = a = b
+let is_lt (a : t) b = a < b
+let is_lte (a : t) b = a <= b
+let is_gt (a : t) b = a > b
+let is_gte (a : t) b = a >= b
+
+let is_digit c = c >= '0' && c <= '9'
+
+(* Whether [digits] (no leading zeros) as a number is above [limit]. *)
+let above digits limit =
+  let n = String.length digits and m = String.length limit in
+  n > m || (n = m && String.compare digits limit > 0)
+
+(* Roc's I64.from_str (src/builtins/num.zig, intPrefixLen) reads a sign, then
+   decimal digits with `_` only between two digits, then an optional
+   exponent (`1e3` is 1000), or else a 0b, 0o or 0x radix token. The port
+   reads the plain decimal form exactly and refuses the exponent and radix
+   forms (Crash.unsupported) rather than answer differently from Roc. *)
+let from_str s =
+  let n = String.length s in
+  let start = if n > 0 && (s.[0] = '-' || s.[0] = '+') then 1 else 0 in
+  let negative = start = 1 && s.[0] = '-' in
+  let has_radix =
+    n - start >= 2 && s.[start] = '0'
+    && (match s.[start + 1] with 'b' | 'B' | 'o' | 'O' | 'x' | 'X' -> true | _ -> false)
+  in
+  if has_radix || String.contains s 'e' || String.contains s 'E' then
+    Crash.unsupported ("I64.from_str of " ^ s)
+  else
+    let digits = Buffer.create n in
+    let rec scan i =
+      if i >= n then i > start
+      else if is_digit s.[i] then (Buffer.add_char digits s.[i]; scan (i + 1))
+      else if s.[i] = '_' && i > start && is_digit s.[i - 1] && i + 1 < n && is_digit s.[i + 1] then scan (i + 1)
+      else false
+    in
+    if not (scan start) then Error `BadNumStr
+    else
+      let all = Buffer.contents digits in
+      let rec first_nonzero i = if i < String.length all - 1 && all.[i] = '0' then first_nonzero (i + 1) else i in
+      let from = first_nonzero 0 in
+      let magnitude = String.sub all from (String.length all - from) in
+      if above magnitude (if negative then "9223372036854775808" else "9223372036854775807") then Error `BadNumStr
+      else if above magnitude (if negative then "4611686018427387904" else "4611686018427387903") then
+        Crash.past_63_bits ("I64.from_str of " ^ s)
+      else if negative && magnitude = "4611686018427387904" then Ok min_int
+      else if negative then Ok (- int_of_string magnitude)
+      else Ok (int_of_string magnitude)

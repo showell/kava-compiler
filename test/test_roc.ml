@@ -95,8 +95,108 @@ let rlist_tests () =
   check "map" (items (Rlist.map small (fun x -> x * 10)) = [ 10; 20; 30; 40; 50 ]);
   check "map, another type" (items (Rlist.map small string_of_int) = [ "1"; "2"; "3"; "4"; "5" ])
 
+let number_tests () =
+  (* U8 *)
+  check "U8.plus" (U8.plus 250 5 = 255);
+  crashes "U8.plus past 255" (fun () -> U8.plus 250 6);
+  check "U8.minus" (U8.minus 5 5 = 0);
+  crashes "U8.minus below 0" (fun () -> U8.minus 0 1);
+  check "U8 comparisons" (U8.is_lt 1 2 && U8.is_lte 2 2 && U8.is_gt 3 2 && U8.is_gte 2 2 && U8.is_eq 7 7);
+  check "U8.to_u32" (U8.to_u32 255 = 255);
+  check "U8.to_f64" (U8.to_f64 15 = 15.0);
+  (* U32 *)
+  check "U32.plus at the top" (U32.plus 0xFFFF_FFFE 1 = 0xFFFF_FFFF);
+  crashes "U32.plus past the top" (fun () -> U32.plus 0xFFFF_FFFF 1);
+  check "U32.times" (U32.times 0x10000 0xFFFF = 0xFFFF_0000);
+  crashes "U32.times past the top" (fun () -> U32.times 0x10000 0x10000);
+  check "U32.times 0" (U32.times 0 0xFFFF_FFFF = 0);
+  check "U32.div_trunc_by" (U32.div_trunc_by 4095 64 = 63);
+  crashes "U32.div_trunc_by 0" (fun () -> U32.div_trunc_by 1 0);
+  check "U32.rem_by" (U32.rem_by 4095 64 = 63);
+  crashes "U32.rem_by 0" (fun () -> U32.rem_by 1 0);
+  check "U32.to_u8_wrap" (U32.to_u8_wrap 0x1E2 = 0xE2 && U32.to_u8_wrap 0x7F = 0x7F);
+  check "U32 comparisons" (U32.is_lt 0x7F 0x80 && not (U32.is_lt 0x80 0x80) && U32.is_gte 0xDFFF 0xD800);
+  (* U64 *)
+  check "U64.plus" (U64.plus 2 3 = 5);
+  crashes "U64.plus past 63 bits" (fun () -> U64.plus max_int 1);
+  check "U64.minus to 0" (U64.minus 1 1 = 0);
+  crashes "U64.minus 0 - 1" (fun () -> U64.minus 0 1);
+  (* ParserBasics.roc:341: `parser.tokens.len() - 1` on an empty list. *)
+  crashes "U64.minus of an empty list's len - 1" (fun () -> U64.minus (Rlist.len Rlist.empty) 1);
+  check "U64.min" (U64.min 5 3 = 3 && U64.min 3 5 = 3);
+  check "U64.minus_saturated" (U64.minus_saturated 5 3 = 2 && U64.minus_saturated 0 1 = 0);
+  check "U64.to_i64_wrap" (U64.to_i64_wrap 42 = 42);
+  check "U64 comparisons" (U64.is_lt 1 2 && U64.is_gte 2 2 && U64.is_eq 0 0);
+  (* I64 *)
+  check "I64.plus" (I64.plus (-5) 3 = -2);
+  crashes "I64.plus past 63 bits" (fun () -> I64.plus max_int 1);
+  crashes "I64.plus past 63 bits, negative" (fun () -> I64.plus min_int (-1));
+  check "I64.minus" (I64.minus 3 5 = -2);
+  crashes "I64.minus past 63 bits" (fun () -> I64.minus min_int 1);
+  check "I64.minus at the bottom" (I64.minus (-1) max_int = min_int);
+  check "I64.negate" (I64.negate 3 = -3 && I64.negate (-3) = 3);
+  crashes "I64.negate min_int" (fun () -> I64.negate min_int);
+  check "I64.abs" (I64.abs (-21) = 21 && I64.abs 21 = 21);
+  crashes "I64.abs min_int" (fun () -> I64.abs min_int);
+  check "I64.to_u64_wrap" (I64.to_u64_wrap 42 = 42 && I64.to_u64_wrap 0 = 0);
+  crashes "I64.to_u64_wrap -1" (fun () -> I64.to_u64_wrap (-1));
+  check "I64.to_str" (I64.to_str (-42) = "-42" && I64.to_str 21 = "21");
+  check "I64 comparisons" (I64.is_lt (-6) 0 && I64.is_lte 21 21 && I64.is_gt 0 (-1));
+  (* I64.from_str, held to the pinned Roc's answers. *)
+  List.iter
+    (fun (text, expected) -> check ("I64.from_str " ^ text) (I64.from_str text = expected))
+    [ ("21", Ok 21); ("-5", Ok (-5)); ("+5", Ok 5); ("-0", Ok 0); ("1_0", Ok 10); ("007", Ok 7);
+      (" 5", Error `BadNumStr); ("5 ", Error `BadNumStr); ("", Error `BadNumStr); ("-", Error `BadNumStr);
+      ("+-5", Error `BadNumStr); ("--5", Error `BadNumStr); ("1__0", Error `BadNumStr);
+      ("_1", Error `BadNumStr); ("1_", Error `BadNumStr);
+      ("9223372036854775808", Error `BadNumStr); ("-9223372036854775809", Error `BadNumStr);
+      ("4611686018427387903", Ok max_int); ("-4611686018427387904", Ok min_int) ];
+  crashes "I64.from_str past 63 bits" (fun () -> I64.from_str "9223372036854775807");
+  crashes "I64.from_str past 63 bits, negative" (fun () -> I64.from_str "-9223372036854775808");
+  crashes "I64.from_str 1e3 (unsupported)" (fun () -> I64.from_str "1e3");
+  crashes "I64.from_str 0x10 (unsupported)" (fun () -> I64.from_str "0x10");
+  (* F64 *)
+  check "F64 arithmetic" (F64.plus 0.5 0.25 = 0.75 && F64.times 16.0 3.0 = 48.0 && F64.negate 2.5 = -2.5);
+  check "F64.is_eq nan" (not (F64.is_eq Float.nan Float.nan));
+  check "F64.is_eq -0" (F64.is_eq (-0.0) 0.0);
+  check "F64 comparisons" (F64.is_lt (-1.0) 0.0 && F64.is_gt 1.0 0.0 && F64.is_lte 0.0 (-0.0) && F64.is_gte 0.0 0.0);
+  check "F64.is_nan" (F64.is_nan Float.nan && not (F64.is_nan 1.0));
+  check "F64.is_infinite" (F64.is_infinite Float.infinity && F64.is_infinite Float.neg_infinity && not (F64.is_infinite Float.nan));
+  check "F64.div_floor_by" (F64.div_floor_by 7.5 2.0 = 3.0 && F64.div_floor_by (-7.5) 2.0 = -4.0 && F64.div_floor_by 3.0 1.0 = 3.0);
+  (* F64.to_str, held to the pinned Roc's answers. *)
+  List.iter
+    (fun (x, expected) ->
+      let got = F64.to_str x in
+      check (Printf.sprintf "F64.to_str %h: %s, not %s" x expected got) (got = expected))
+    [ (0.1, "0.1"); (1e21, "1e21"); (5e-324, "5e-324"); (-0.0, "-0"); (0.0, "0");
+      (123456789012345680000.0, "1.2345678901234568e20"); (1e16, "1e16"); (1e17, "1e17");
+      (12345678901234567.0, "1.2345678901234568e16"); (1234567890123456.7, "1234567890123456.8");
+      (8e15, "8000000000000000"); (0.001, "0.001"); (0.0001, "0.0001"); (0.00001, "1e-5");
+      (1.0, "1"); (100.0, "100"); (1.5e300, "1.5e300"); (9007199254740992.0, "9007199254740992");
+      (2.2250738585072014e-308, "2.2250738585072014e-308"); (max_float, "1.7976931348623157e308");
+      (1e23, "1e23"); (0.1 +. 0.2, "0.30000000000000004"); (1152921504606846976.0, "1.152921504606847e18");
+      (9.5367431640625e-7, "9.5367431640625e-7"); (4.35, "4.35"); (1.5e-323, "1.5e-323"); (1e-7, "1e-7");
+      (-2.5, "-2.5"); (Float.nan, "nan"); (Float.infinity, "inf"); (Float.neg_infinity, "-inf") ];
+  (* F64.from_str, held to the pinned Roc's answers (through its to_str). *)
+  List.iter
+    (fun (text, expected) ->
+      let got = match F64.from_str text with Ok x -> F64.to_str x | Error `BadNumStr -> "BadNumStr" in
+      check (Printf.sprintf "F64.from_str %S: %s, not %s" text expected got) (got = expected))
+    [ ("1_0", "10"); ("1__0", "BadNumStr"); ("_1", "BadNumStr"); ("1_", "BadNumStr"); ("1.5_5", "1.55");
+      ("1_.5", "BadNumStr"); ("1._5", "BadNumStr"); ("1e1_0", "10000000000"); ("1e_10", "BadNumStr");
+      ("0x1p3", "8"); ("0x1.8p1", "3"); ("0x10", "16"); ("0x", "BadNumStr"); ("0X1P-2", "0.25");
+      ("0x1_0p1", "32"); ("inf", "inf"); ("Infinity", "inf"); ("-INF", "-inf"); ("+nan", "nan");
+      ("nan", "nan"); ("1e999", "BadNumStr"); ("-1e999", "BadNumStr"); ("1e-999", "0"); ("+1.5", "1.5");
+      (".5", "0.5"); ("5.", "5"); (".", "BadNumStr"); (" 1", "BadNumStr"); ("1 ", "BadNumStr");
+      ("", "BadNumStr"); ("-", "BadNumStr"); ("1e", "BadNumStr"); ("1e+", "BadNumStr"); ("1E5", "100000");
+      ("0x.8p1", "1"); ("0x1p", "BadNumStr"); ("1.2.3", "BadNumStr"); ("infinityx", "BadNumStr");
+      ("1d", "BadNumStr"); ("00012", "12"); ("-0", "-0"); ("0x1.fffffffffffff8p1023", "BadNumStr");
+      ("1.7976931348623158e308", "1.7976931348623157e308"); ("4.9e-324", "5e-324"); ("2.4e-324", "0");
+      ("0.1", "0.1"); ("123.25", "123.25") ]
+
 let () =
   rlist_tests ();
+  number_tests ();
   crashes "Crash.crash raises Crash" (fun () -> Crash.crash "a reason");
   check "past_63_bits names the gap"
     (match Crash.past_63_bits "U64.plus" with
