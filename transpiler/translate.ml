@@ -1102,12 +1102,13 @@ let rec expression environment (e : expression) : string option =
         let start = List.find_opt (fun f -> f.label = "start") fields
         and len = List.find_opt (fun f -> f.label = "len") fields in
         match (start, len) with
-        | Some start, Some len when List.length fields = 2 ->
-          let operands = [ receiver; start.value; len.value ] in
+        | Some _, Some _ when List.length fields = 2 ->
+          (* The receiver, then the fields in the literal's own order (`len`
+             may come first), as any call's operands. *)
+          let operands = receiver :: List.map (fun f -> f.value) fields in
           let* texts = all (List.map read operands) in
-          (* The receiver, start and len in source order, as any call's operands. *)
           let lets, texts = in_source_order environment operands texts in
-          let labelled = List.map2 (fun label text -> label ^ parenthesized text) [ ""; "~start:"; "~len:" ] texts in
+          let labelled = List.map2 (fun label text -> label ^ parenthesized text) ("" :: List.map (fun f -> "~" ^ f.label ^ ":") fields) texts in
           Some (note ^ with_lets lets (parenthesized (String.concat " " ((library ^ "." ^ method_name) :: labelled))))
         | _ -> refuse (Unknown_method { library; method_name }))
       | "sublist", _ -> refuse (Unknown_method { library; method_name })

@@ -1150,6 +1150,15 @@ let () =
   check "sublist's start and len, raising, bound in source order"
     (let t = sublist_text (call "g" [ variable "a" ]) (call "g" [ variable "b" ]) in
      contains_text t "let evaluated_2 = " && contains_text t "let evaluated_3 = " && contains_text t "~start:(evaluated_2) ~len:(evaluated_3)");
+  check "len written first is bound first"
+    (let t =
+       Option.value ~default:""
+         (Translate.expression { (environment ~types:[ (9, "List(U8)") ] ()) with totality = mixed }
+            (node (Method_call { receiver = node ~line:9 (Variable { qualifier = None; base = "xs" }); method_name = "sublist";
+                                 arguments = [ node (Record { base = None; fields = [ { label = "len"; value = call "g" [ variable "b" ] }; { label = "start"; value = call "g" [ variable "a" ] } ] }) ] })))
+     in
+     contains_text t "~len:(evaluated_2) ~start:(evaluated_3)"
+     && (contains_text t "let evaluated_2 = (M.g (b)) in\nlet evaluated_3 = (M.g (a))" || contains_text t "let evaluated_2 = (g (b)) in\nlet evaluated_3 = (g (a))"));
   check "plain ones stay inline" (contains_text (sublist_text (variable "a") (variable "b")) "(Rlist.sublist (xs) ~start:(a) ~len:(b))");
   check "a tuple's two raising items, in source order" (ordered_text (node (Tuple [ call "g" [ variable "a" ]; call "g" [ variable "b" ] ])));
   (* `==` by its type's equality: a nominal type's own is_eq is a call. *)
