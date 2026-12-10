@@ -232,6 +232,14 @@ packages by path (`js/roc/main.roc`, `kava/roc/main.roc`) and prints.
    against 116. No profile was taken: perf is installed, but the box's
    `perf_event_paranoid` is 4, which refuses it.
 
+   **So `scripts/time_parse.shale`'s per-process totals measure process
+   start, not parsing,** and say little now. The per-input view is
+   `scripts/time_large_inputs.shale` (the largest inputs, best of N, Roc and
+   OCaml interleaved, and the smallest input as the start-up floor). A
+   second run of it, quieter box: `queens.kava` 38 ms against 167 ms,
+   `city.kava` 21 against 92, `font.kava` 20 against 91; `01-hello.js`
+   3 ms in both.
+
 After milestone 6 we know how mechanical the port really is. The
 transpiler's refusals, the fragments it needed and the size of the
 support library are the measure, and that measure decides how the reader,

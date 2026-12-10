@@ -1,0 +1,68 @@
+-- budget: steps=400000000 programs=20000 reads=50000 read_bytes=1073741824 arena_bytes=1073741824
+-- scripts/time_large_inputs.shale: per input, the Roc dev build (kava's
+-- `tree` mode) against the OCaml native build (driver/tree.exe) on the
+-- corpus's largest inputs, best of a few runs, the two interleaved; and the
+-- smallest input, whose time is what starting a process costs. Recorded, not
+-- raced (docs/PLAN.md, milestone 7). scripts/time_parse.shale's sums over
+-- one process per input measure process start more than parsing; this is
+-- the per-input view. From the repository's root (dune build first):
+--
+--   shale scripts/time_large_inputs.shale                 the 8 largest, best of 3
+--   shale scripts/time_large_inputs.shale largest=20 runs=5
+
+const LARGEST = arg("largest", 8)
+const RUNS = arg("runs", 3)
+const SOURCE = "repos:roc-js-interpreter"
+const PIECE = 120000
+const WANT = "timing: kava and the port, run on purpose"
+function kava_argv(exe, mode, file, text)
+  local argv = {exe, mode, file}
+  local group = {}
+  local size = 0
+  for l in split(text, "\n") do
+    if size + #l + 1 > PIECE then
+      push(argv, join(group, "\n") .. "\n")
+      group = {}
+      size = 0
+    end
+    push(group, l)
+    size = size + #l + 1
+  end
+  push(argv, join(group, "\n"))
+  return argv
+end
+function string_pad(n)
+  local s = tostring(n)
+  while #s < 10 do s = "0" .. s end
+  return s
+end
+function main()
+  local b = run({"shale", "--root", ".", "tools/roc_build.shale", "--args-stdin"}, {cwd = SOURCE, timeout_ms = 3600000, tail = 60, stdin = "app=kava/roc/Kava.roc\nname=kava\nmode=dev\n", nice = 19})
+  local exe = nil
+  for l in lines(b.out) do if starts_with(l, "exe\t") then exe = sub(l, 5) end end
+  if b.code ~= 0 or exe == nil then fail("scripts/time_large_inputs.shale: roc-js-interpreter's tools/roc_build.shale could not build kava") end
+  must(run({"dune", "build", "--root", ".", "./driver/tree.exe"}, {timeout_ms = 300000, tail = 20, nice = 19}))
+  local tree = real("_build/default/driver/tree.exe")
+  local sized = {}
+  for p in glob("oracles/inputs/**/*.js") do push(sized, {size = #read(p), path = p}) end
+  local order = {}
+  for x in sized do push(order, string_pad(x.size) .. "\t" .. x.path) end
+  order = sort(order)
+  local picks = last(order, LARGEST)
+  push(picks, "0\toracles/inputs/js/tests/01-hello.js")
+  for line in picks do
+    local p = split(line, "\t")[2]
+    local text = read(p)
+    local roc = 1000000
+    local oc = 1000000
+    for k = 1, RUNS do
+      local r = run(kava_argv(exe, "tree", basename(p), text), {timeout_ms = 60000, tail = 1, want = WANT})
+      if r.ms < roc then roc = r.ms end
+      local o = run({tree, p}, {timeout_ms = 60000, tail = 1, want = WANT})
+      if o.ms < oc then oc = o.ms end
+    end
+    print(#text .. " bytes\t" .. basename(p) .. "\tRoc dev " .. roc .. " ms\tOCaml native " .. oc .. " ms")
+  end
+  return nil
+end
+main()

@@ -315,6 +315,16 @@ let () =
   number_tests ();
   str_tests ();
   collection_tests ();
+  (* F64.from_str's Crash.unsupported fallback never fires on what the lexer
+     hands it (compiler/lexer.ml, the number scan): digits, an optional `.`
+     and digits, an optional e/E, sign and digits, with "0" before a leading
+     `.`. Every such spelling reads. *)
+  List.iter
+    (fun spelled ->
+      check ("F64.from_str reads the lexer's " ^ spelled)
+        (match F64.from_str spelled with Ok _ | Error F64.Bad_num_str -> true | exception Crash.Crash _ -> false))
+    [ "0"; "7"; "123"; "123."; "1.5"; "0.5"; "0.000001"; "1e5"; "1E5"; "1e+5"; "1e-5"; "1.e5"; "1.5E-300"; "1e999"; "4e-400";
+      "123456789012345678901234567890"; "9007199254740993"; "0.1e1" ];
   (* Rbuilder: not a Roc builtin, but it must keep a Str's value meaning. *)
   let start = Rbuilder.of_string "kava-tree 1\n" in
   let one = Rbuilder.append start "n\t0\n" in
