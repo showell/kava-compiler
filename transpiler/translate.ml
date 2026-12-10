@@ -507,30 +507,6 @@ and statement_binders (s : statement) =
   | For { item; _ } -> List.map (fun n -> (n, false)) (pattern_binds item) @ inside
   | _ -> inside
 
-(* Every value name an expression mentions or binds, as Roc spells it: a
-   var's `$` kept, a qualified name both whole (`Parser.block`, a names.txt
-   key) and as its base. *)
-let rec value_names (e : expression) =
-  let own =
-    match e.shape with
-    | Variable { qualifier = Some q; base } -> [ q ^ "." ^ base; base ]
-    | Variable { qualifier = None; base } -> [ base ]
-    | Lambda { parameters; _ } -> List.concat_map pattern_binds parameters
-    | Match { branches; _ } -> List.concat_map (fun (b : branch) -> pattern_binds b.pattern) branches
-    | Block statements ->
-      List.concat_map
-        (fun (s : statement) ->
-          (match s.shape with
-           | Let { pattern; _ } -> pattern_binds pattern
-           | For { item; _ } -> pattern_binds item
-           | Var { variable; _ } | Assign { variable; _ } -> [ variable ]
-           | _ -> [])
-          @ List.concat_map value_names (statement_parts s))
-        statements
-    | _ -> []
-  in
-  own @ List.concat_map value_names (parts e)
-
 (* A nominal type's function by its Roc path (`Ast.Expression`, `is_eq`):
    port/names.txt names it (`Ast.Expression.is_eq expression_is_eq`), and
    another module's is reached through that module. *)
