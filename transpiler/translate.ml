@@ -49,6 +49,8 @@ type environment = {
       (** the function's `var`s renamed by their type (names.txt `ParserBasics.State:$onward state`) *)
   mutable annotation_types : string list;  (** the qualified type names the current function's annotation mentions *)
   mutable loop_count : int;  (** the loops made local functions so far in the function, for their names *)
+  mutable mentioned_names : string list;
+      (** the OCaml spelling of every value name the definition being translated mentions or binds, which a generated name never takes (`generated_name`) *)
   cut_over : string list;  (** the Roc modules past their cutover (compiler/): context, never written *)
   cut_over_shapes : Cut_over_shapes.t;  (** port/cut_over_shapes.txt: the cut-over records that hold fields in one *)
   equality_declared : Equality.declared list;  (** the run's declared types, for derived equality *)
@@ -346,6 +348,13 @@ let var_name environment name =
   | Some renamed -> renamed
   | None -> fst (Names.value environment.names (if is_var name then String.sub name 1 (String.length name - 1) else name))
 
+(* The name generated code binds (`evaluated_1`, `tuple_item_1`, `tried_1`,
+   `loop_1`): [candidate], or where the definition mentions a Roc name
+   spelled so, [candidate] primed (`evaluated_1'`), a spelling no Roc name
+   can take. So a generated name never captures a Roc one. *)
+let generated_name environment candidate =
+  if List.mem candidate environment.mentioned_names then candidate ^ "'" else candidate
+
 (* Names that are exactly a preposition, which are flagged, never renamed blindly. *)
 let prepositions = [ "at"; "under"; "of"; "in"; "to"; "for"; "by"; "from"; "with"; "on"; "after"; "before" ]
 
@@ -485,6 +494,30 @@ and statement_binders (s : statement) =
   | Var { variable; _ } -> (String.sub variable 1 (String.length variable - 1), true) :: inside
   | For { item; _ } -> List.map (fun n -> (n, false)) (pattern_binds item) @ inside
   | _ -> inside
+
+(* Every value name an expression mentions or binds, as Roc spells it: a
+   var's `$` kept, a qualified name both whole (`Parser.block`, a names.txt
+   key) and as its base. *)
+let rec value_names (e : expression) =
+  let own =
+    match e.shape with
+    | Variable { qualifier = Some q; base } -> [ q ^ "." ^ base; base ]
+    | Variable { qualifier = None; base } -> [ base ]
+    | Lambda { parameters; _ } -> List.concat_map pattern_binds parameters
+    | Match { branches; _ } -> List.concat_map (fun (b : branch) -> pattern_binds b.pattern) branches
+    | Block statements ->
+      List.concat_map
+        (fun (s : statement) ->
+          (match s.shape with
+           | Let { pattern; _ } -> pattern_binds pattern
+           | For { item; _ } -> pattern_binds item
+           | Var { variable; _ } | Assign { variable; _ } -> [ variable ]
+           | _ -> [])
+          @ List.concat_map value_names (statement_parts s))
+        statements
+    | _ -> []
+  in
+  own @ List.concat_map value_names (parts e)
 
 (* A nominal type's function by its Roc path (`Ast.Expression`, `is_eq`):
    port/names.txt names it (`Ast.Expression.is_eq expression_is_eq`), and
@@ -908,7 +941,7 @@ let in_source_order environment (operands : expression list) texts =
   if not (List.mem true to_bind) then ("", texts)
   else
     let bound =
-      List.mapi (fun i (bind, text) -> if bind then (Some text, Printf.sprintf "evaluated_%d" (i + 1)) else (None, text)) (List.combine to_bind texts)
+      List.mapi (fun i (bind, text) -> if bind then (Some text, generated_name environment (Printf.sprintf "evaluated_%d" (i + 1))) else (None, text)) (List.combine to_bind texts)
     in
     let lets = List.filter_map (fun (b, name) -> Option.map (fun text -> Printf.sprintf "let %s = %s in\n" name text) b) bound in
     (String.concat "" lets, List.map snd bound)
@@ -1170,11 +1203,12 @@ let rec expression environment (e : expression) : string option =
        variable with the item's span, so its type is the item's. *)
     let items = lefts @ rights in
     let bound = Totality.tuple_items_to_bind environment.totality ~typed:(totality_typed environment) items in
+    let item_name i = generated_name environment (Printf.sprintf "tuple_item_%d" (i + 1)) in
     let named =
-      List.mapi (fun i (item : expression) -> if List.nth bound i then { item with shape = Variable { qualifier = None; base = Printf.sprintf "tuple_item_%d" (i + 1) } } else item) items
+      List.mapi (fun i (item : expression) -> if List.nth bound i then { item with shape = Variable { qualifier = None; base = item_name i } } else item) items
     in
     let* lets =
-      all (List.concat (List.mapi (fun i (b, item) -> if b then [ Option.map (Printf.sprintf "let tuple_item_%d = %s in\n" (i + 1)) (read item) ] else []) (List.combine bound items)))
+      all (List.concat (List.mapi (fun i (b, item) -> if b then [ Option.map (Printf.sprintf "let %s = %s in\n" (item_name i)) (read item) ] else []) (List.combine bound items)))
     in
     let count = List.length lefts in
     let lefts = List.filteri (fun i _ -> i < count) named and rights = List.filteri (fun i _ -> i >= count) named in
@@ -1474,7 +1508,7 @@ and hoist environment ~within tries =
       (* `(match ... { ... f()? ... })?`: the operand is itself in a result
          position (its own `?`s let*s, its Err the operand's value). *)
       let* text = if needs_return inner then tail environment inner else expression environment inner in
-      let name = Printf.sprintf "tried_%d" (List.length environment.try_names + 1) in
+      let name = generated_name environment (Printf.sprintf "tried_%d" (List.length environment.try_names + 1)) in
       environment.try_names <- (t.id, name) :: environment.try_names;
       environment.uses_let_star <- true;
       Some (Printf.sprintf "let* %s = %s in\n" name text)
@@ -1548,7 +1582,7 @@ and tail_block ?(wrap = false) environment statements =
       (* The loop as a tail-recursive local function (loops.ml). *)
       let carried = Loops.carried ~threaded:(fun v -> List.assoc_opt v environment.var_modes = Some Fold) s in
       environment.loop_count <- environment.loop_count + 1;
-      let name = Printf.sprintf "loop_%d" environment.loop_count in
+      let name = generated_name environment (Printf.sprintf "loop_%d" environment.loop_count) in
       let parameters = List.map (var_name environment) carried in
       let* lets = hoist environment ~within:[ condition ] (direct_tries condition) in
       let condition = expression environment condition in
@@ -2006,6 +2040,12 @@ let deep_nesting_levels = 5
 (* A definition's text after its `let` or `and`: its name, its parameters
    with their annotated types, its result type, its body. *)
 let definition environment (d : definition) =
+  environment.mentioned_names <-
+    List.concat_map
+      (fun roc ->
+        let bare = if is_var roc then String.sub roc 1 (String.length roc - 1) else roc in
+        [ bare; fst (Names.value environment.names bare) ])
+      (value_names d.definition_value);
   let* name, rename_note =
     match String.rindex_opt d.definition_name '.' with
     | Some at -> (
@@ -2106,6 +2146,7 @@ let definition environment (d : definition) =
             (fun key -> if Names.is_renamed environment.names key then Some (variable, fst (Names.value environment.names key)) else None)
             (Option.to_list by_type @ [ by_function ]))
         (var_initials body);
+    environment.mentioned_names <- List.map snd environment.var_renames @ environment.mentioned_names;
     let renamed_vars = List.map fst environment.var_renames in
     let refs = ref_vars body in
     let bound =

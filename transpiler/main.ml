@@ -215,6 +215,7 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
       try_names = [];
       uses_let_star = false;
       loop_count = 0;
+      mentioned_names = [];
       annotation_types = [];
       var_renames = [];
       parameter_types = [];

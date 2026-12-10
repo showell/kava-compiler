@@ -65,6 +65,7 @@ let environment ?(types = []) ?(groups = []) () =
     try_names = [];
     uses_let_star = false;
     loop_count = 0;
+    mentioned_names = [];
     annotation_types = [];
     var_renames = [];
     parameter_types = [];
@@ -1209,6 +1210,28 @@ let () =
     (in_place (definition_text (with_var_n (tried (call "f" [ assigning (variable "y"); tried (call "f" [ variable "$n" ]) ])))));
   check "two `?`s, a plain value there: hoisted"
     (hoisted_text (definition_text (with_var_n (tried (call "f" [ variable "a"; tried (call "f" [ variable "$n" ]) ])))));
+  (* A generated name never captures a Roc one: where the definition
+     mentions a Roc name spelled as one, the generated one is primed. *)
+  check "a Roc evaluated_1 read in an operand: the let is evaluated_1'"
+    (let t = definition_text (node (Tuple [ call "g" [ variable "a" ]; call "g" [ variable "evaluated_1" ] ])) in
+     contains_text t "let evaluated_1' = " && contains_text t "(M.g (evaluated_1))" && contains_text t "(evaluated_1', evaluated_2)"
+     || contains_text t "let evaluated_1' = " && contains_text t "(g (evaluated_1))" && contains_text t "(evaluated_1', evaluated_2)");
+  check "with no such Roc name: evaluated_1"
+    (let t = definition_text (node (Tuple [ call "g" [ variable "a" ]; call "g" [ variable "b" ] ])) in
+     contains_text t "let evaluated_1 = " && not (contains_text t "'"));
+  check "a Roc tried_1 beside a `?`: the let* is tried_1'"
+    (let t = tried_beside (variable "tried_1") in contains_text t "let* tried_1' = " && contains_text t "(tried_1, tried_1')");
+  check "with no such Roc name: tried_1" (let t = tried_beside (variable "a") in contains_text t "let* tried_1 = " && not (contains_text t "'"));
+  let tuple_compare first =
+    let at line (x : expression) = node ~line x.shape in
+    let environment = { (environment ~types:[ (11, "U8"); (12, "U8"); (13, "U8"); (14, "U8") ] ()) with totality = mixed } in
+    let body = node (Binary { operator = Equal; left = node (Tuple [ at 11 first; at 12 (call "g" [ variable "y" ]) ]); right = node (Tuple [ at 13 (variable "z"); at 14 (variable "w") ]) }) in
+    match Translate.definition environment (function_definition "h" "x" body) with Some (first, second) -> first ^ second | None -> "refused"
+  in
+  check "a Roc tuple_item_2 in a tuple ==: the let is tuple_item_2'"
+    (let t = tuple_compare (variable "tuple_item_2") in contains_text t "let tuple_item_2' = " && contains_text t "(tuple_item_2)" && contains_text t "(tuple_item_2')");
+  check "with no such Roc name: tuple_item_2"
+    (let t = tuple_compare (variable "x") in contains_text t "let tuple_item_2 = " && not (contains_text t "tuple_item_2'"));
   (* What Roc evaluates after a `?` stays after it: no reason not to hoist. *)
   check "a raising call of a `?`: hoisted" (hoisted_text (definition_text (call "g" [ tried (call "f" [ variable "b" ]) ])));
   check "a raising operand right of a `?`: hoisted" (hoisted_text (definition_text (node (Tuple [ tried (call "f" [ variable "b" ]); call "g" [ variable "a" ] ]))));
