@@ -161,7 +161,7 @@ whole number, and F64's texts by the library's own rules. Those are the
 places its numbers can differ from Roc's, and `gates.shale` names them on
 every run in one line, which never fails:
 
-    --   numbers: <N> call sites where the port's numbers can diverge from Roc's (past 63 bits <n>, unsupported <n>, silent wrap <n>, dec-as-int <n>, checked-u64-sub <n>, F64 text <n>) in <m> modules; gate 3 matching every oracle means no oracle input makes one raise; hand-owned token indices, counters and depths are native int, not counted (docs/GATES.md); the list: shale scripts/number_divergence.shale
+    --   numbers: <N> call sites where the port's numbers can diverge from Roc's (past 63 bits <n>, unsupported <n>, silent wrap <n>, dec-as-int <n>, checked-u64-sub <n>, F64 text <n>, other raise <n>) in <m> modules; gate 3 matching every oracle means no oracle input makes one raise; hand-owned token indices, counters and depths are native int, not counted (docs/GATES.md); the list: shale scripts/number_divergence.shale
 
 `scripts/number_divergence.shale` (no arguments) prints the full list: the
 library functions of each kind, then for each kind what the oracles can
@@ -185,6 +185,19 @@ literal such as '"' starts none), each newline kept so line numbers hold.
 - **dec-as-int** and **checked-u64-sub**: the transpiler's markers.
 - **F64 text**: `F64.to_str` and `F64.from_str`, whose rules the library
   writes itself.
+- **other raise**: the same as past 63 bits for OCaml's own raises rather
+  than Crash's: `invalid_arg`, `failwith`, `int_of_string`,
+  `float_of_string` and `Char.chr`. `I64.from_str`'s `int_of_string`
+  raises Failure on a magnitude past 63 bits, where Roc gives a value; the
+  rest are Rlist's and Rstr's invariants.
+
+**What the report leaves out**, said plainly: a raise by indexing (`a.(i)`
+and `s.[i]` out of bounds; Rlist indexes its own arrays); a wrap whose name
+doesn't end in `_wrap`, since silent wraps are found by name; and a
+function defined inside a submodule (`module M = struct ... end`), which it
+doesn't read. It names any such submodule, in the full list and as a
+warning on the gates' line, so none goes unseen; lib/ has none now (Rdict's
+and Rset's modules are functor applications, with no code of their own).
 
 **Native int in hand-owned code, not counted.** Where `compiler/` has been
 improved by hand, token indices, node and function counts, bracket depths

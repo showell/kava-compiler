@@ -23,11 +23,24 @@
 --                    as Roc does
 --   F64 text         a call of F64.to_str or F64.from_str, whose rules the
 --                    library writes itself (docs/builtins.md)
+--   other raise      the same as past 63 bits for OCaml's own raises, not
+--                    Crash: invalid_arg, failwith, int_of_string,
+--                    float_of_string and Char.chr (OTHER_RAISES), where Roc
+--                    gives a value or its own crash
+--
+-- What it leaves out, said plainly: a raise by indexing (`a.(i)`,
+-- `s.[i]`, which raise Invalid_argument out of bounds; Rlist indexes its
+-- own arrays); a wrap whose name doesn't end in `_wrap` (silent wraps are
+-- found by name); and a function defined inside a submodule (`module M =
+-- struct ... end`), which it doesn't read: it names any such submodule on
+-- a line of its own, so none goes unseen.
 
 const WHO = "scripts/number_divergence.shale"
 const SUMMARY = arg("summary", false)
 const FOLDERS = {"generated", "compiler"}
-const KINDS = {"past 63 bits", "unsupported", "silent wrap", "dec-as-int", "checked-u64-sub", "F64 text"}
+const KINDS = {"past 63 bits", "unsupported", "silent wrap", "dec-as-int", "checked-u64-sub", "F64 text", "other raise"}
+-- OCaml's own raising functions the library calls (not Crash's).
+const OTHER_RAISES = "\\b(?:invalid_arg|failwith|int_of_string|float_of_string|Char\\.chr)\\b"
 
 -- Whether an oracle input can reach each kind's divergence.
 function reach(kind)
@@ -39,6 +52,8 @@ function reach(kind)
     return "a whole number in both; it diverges only past 63 bits, where its I64 operator crashes (past 63 bits)"
   elseif kind == "checked-u64-sub" then
     return "the same crash as Roc's, below 0 (the crash's text differs); a crash writes no oracle"
+  elseif kind == "other raise" then
+    return "an OCaml exception where Roc gives a value (I64.from_str's int_of_string past 63 bits) or stops on an invariant; gate 3 matching every oracle and the cut fuzz mean no oracle input or cut makes one raise"
   end
   return "the library's own rules, held to Roc's repl outputs by test/test_roc.ml; F64.from_str reads every number token, so the token oracles exercise it; trees print numbers as bits, so F64.to_str is taken only for NumberText's texts, and whether an oracle does is not measured"
 end
@@ -117,6 +132,18 @@ function definitions()
   return found
 end
 
+-- Each submodule a library file defines with code of its own (`module M =
+-- struct`), as `lib/<file>:<line>`: the report reads top-level definitions
+-- only. A functor's application (`module Keys = Map.Make (String)`) defines
+-- none of the library's own.
+function submodules()
+  local found = {}
+  for p in sort(glob("lib/*.ml")) do
+    for h in re_lines(code_only(read(p)), "^\\s*module\\s+\\w+.*=\\s*struct\\b") do push(found, "lib/" .. basename(p) .. ":" .. h.line) end
+  end
+  return found
+end
+
 function contains_item(list, x)
   for y in list do if y == x then return true end end
   return false
@@ -129,12 +156,13 @@ function call_pattern(d, from_module)
   return qualified
 end
 
--- Each library function that raises [crash], directly or through another
--- library function that does (to a fixed point). Crash itself is the source.
-function raising(defs, crash)
+-- Each library function whose body matches [pattern] (a raise), directly or
+-- through another library function that does (to a fixed point). Crash
+-- itself is the source.
+function raising(defs, pattern)
   local raisers = {}
   for d in defs do
-    if d.module ~= "Crash" and contains(d.body, crash) then push(raisers, d.name) end
+    if d.module ~= "Crash" and re_find(d.body, pattern) ~= nil then push(raisers, d.name) end
   end
   local changed = true
   while changed do
@@ -166,7 +194,8 @@ function sites()
   local defs = definitions()
   local by_kind = {}
   by_kind["past 63 bits"] = raising(defs, "past_63_bits")
-  by_kind["unsupported"] = raising(defs, "Crash.unsupported")
+  by_kind["unsupported"] = raising(defs, "Crash\\.unsupported")
+  by_kind["other raise"] = raising(defs, OTHER_RAISES)
   local wraps = {}
   for d in defs do
     if ends_with(d.base, "_wrap") and not contains_item(by_kind["past 63 bits"], d.name) then push(wraps, d.name) end
@@ -186,7 +215,7 @@ function sites()
         -- A string's text (a crash's message) names no call.
         local l = code
         local place = folder .. "/" .. basename(p)
-        for kind in {"past 63 bits", "unsupported", "silent wrap", "F64 text"} do
+        for kind in {"past 63 bits", "unsupported", "silent wrap", "F64 text", "other raise"} do
           for name in by_kind[kind] do
             -- A call holds the name's literal text, so a line without it holds none.
             local times = 0
@@ -217,11 +246,13 @@ function main()
   local counts = {}
   for k in KINDS do push(counts, k .. " " .. by_kind[k]) end
   if SUMMARY then
+    for s in submodules() do print("WARN number divergence: " .. s .. " (its functions are not read)") end
     print("--   numbers: " .. #found .. " call sites where the port's numbers can diverge from Roc's (" .. join(counts, ", ") .. ") in " .. #unique(modules) .. " modules; gate 3 matching every oracle means no oracle input makes one raise; hand-owned token indices, counters and depths are native int, not counted (docs/GATES.md); the list: shale scripts/number_divergence.shale")
     return nil
   end
   print(WHO .. ": " .. #found .. " call sites where the port's numbers can diverge from Roc's (" .. join(counts, ", ") .. ")")
-  for k in {"past 63 bits", "unsupported", "silent wrap", "F64 text"} do print(k .. ": " .. join(all.by_kind[k], ", ")) end
+  for k in {"past 63 bits", "unsupported", "silent wrap", "F64 text", "other raise"} do print(k .. ": " .. join(all.by_kind[k], ", ")) end
+  for s in submodules() do print("not read: " .. s) end
   for k in KINDS do
     print("")
     print("== " .. k .. ": " .. by_kind[k] .. " sites")
