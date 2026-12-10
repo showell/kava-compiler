@@ -312,6 +312,10 @@ and class_declaration parser : Ast.statement * state =
   let opened = or_fault (expect_punct after_heading "{") in
   let body, after_body = class_body opened parent in
   let desugared = Class_desugaring.class_desugared ~name ~parent ~body ~position:site in
+  (* A name is declared once: declared_class_names refused a repeat before
+     the parse began, so a class already here is a broken invariant, never
+     a later class quietly replacing the first. *)
+  if String_map.mem name after_body.classes then invalid_arg "Parser.class_declaration: a class name parsed twice, which declared_class_names refuses first";
   let after =
     { after_body with functions = after_body.functions + desugared_functions; classes = String_map.add name desugared.parsed_class after_body.classes }
   in
