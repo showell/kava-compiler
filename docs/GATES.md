@@ -302,20 +302,52 @@ Where generated code may behave differently from the Roc, by choice:
   or recurses past the stack still counts. In `Pair(M.spin(x),
   M.fail(x))`, Roc hangs and the translation fails first. Counting every
   recursive function as raising would undo most of totality's gain.
-Settled, and no divergence: **Roc evaluates a record literal's fields in
-source order**, as every record site in translate.ml assumes (sublist's
-`{ start, len }`, bound in the literal's order, and the hoist's walk of
-what Roc evaluates before a `?`, totality.ml's `evaluated_before`). The
-pinned compiler's monotype lowering walks the record type's fields
-(src/postcheck/monotype/lower.zig, lowerRecordExpr), which made it an open
-question, but the fields' values are lowered first. A probe settled it on
-2026-12-11, under the pinned Roc 0.1.0_RC1: an app whose literal
-`{ b: fail_with(n, "b"), a: fail_with(n, "a") }` names b first (the type's
-order is a, b) crashed with "field b first", in both `--opt=dev` and
-`--opt=speed`; `{ b: n - 1000, a: fail_with(n, "a") }` crashed with
-"Integer subtraction overflowed". The probe was an untracked app in
-roc-js-interpreter, built by its tools/roc_build.shale, then deleted; to
-run it again after a pin moves, do the same.
+Settled for a literal, and no divergence: **Roc evaluates a record
+literal's fields in source order**, as every record site in translate.ml
+assumes (sublist's `{ start, len }`, bound in the literal's order, and the
+hoist's walk of what Roc evaluates before a `?`, totality.ml's
+`evaluated_before`). The pinned compiler's monotype lowering walks the
+record type's fields (src/postcheck/monotype/lower.zig, lowerRecordExpr),
+which made it an open question, but the fields' values are lowered first.
+
+- **A record update's fields follow the build mode.** Roc evaluates the
+  base first, then, in a dev build (`--opt=dev`, the build the oracles
+  come from: scripts/refresh_oracles.shale), the fields in source order,
+  as the translation does (translate.ml and Syntax.parts: the base, then
+  the fields). A release build (`--opt=speed`) evaluates them in the
+  type's field order. So against a release build, `{ ..r, b: M.f(x),
+  a: M.g(y) }` with f and g both failing fails at g in Roc and at f here:
+  an accepted divergence, since the oracles are the dev build's.
+
+The probes, 2026-12-10, under the pinned Roc 0.1.0_RC1, each an untracked
+app at roc-js-interpreter's root, built by its
+`shale tools/roc_build.shale app=<file> name=<name> mode=dev` (and
+`mode=speed`), run with no arguments, then deleted with its build. The
+literal probe:
+
+```roc
+main! = |arguments| {
+	n = arguments.len()
+	r = { b: fail_with(n, "b"), a: fail_with(n, "a") }
+	echo!("${r.a.to_str()} ${r.b.to_str()}\n")
+	Ok({})
+}
+
+fail_with : U64, Str -> U64
+fail_with = |n, which| if n < 100 { crash "field ${which} first" } else { n }
+```
+
+It crashed with "field b first" in dev and speed; with `b: n - 1000` in
+place of b's call, with "Integer subtraction overflowed". The update probe
+is the same `fail_with` and `main!` with
+`r = { ..base_of(n), b: fail_with(n, "b"), a: fail_with(n, "a") }`
+(and `${r.c.to_str()}` printed too), and
+`base_of : U64 -> { a : U64, b : U64, c : U64 }`. With
+`base_of = |n| if n < 100 { crash "base first" } else { { a: n, b: n, c: n } }`
+it crashed with "base first" in dev and speed. With
+`base_of = |n| { a: n, b: n, c: n }` it crashed with "field b first" in
+dev and "field a first" in speed; written `a` then `b`, "field a first"
+in speed too.
 
 ## The coverage report, not a gate
 
