@@ -225,5 +225,45 @@ let () =
   check "a block with names is a scope" (slot_of Ast.Core "let a = 1; { let b = 2; a; }" "a" = "Local 1 0");
   check "a for-of's iterable is read outside the loop's scope" (slot_of Ast.Core "let a = 1; for (const b of a) {}" "a" = "Local 0 0");
   check "a for-of's body is read inside it" (slot_of Ast.Core "let a = 1; for (const b of c) { a; }" "a" = "Local 1 0");
+  (* An index counts a scope's names in order, parameters first. A repeated
+     name would leave a gap after it (frame keeps a name's first index), but
+     the parser refuses every repetition it was tried with (parameters,
+     patterns, catch bindings, lets) and ScopeLayout keeps a hoisted
+     function's name once, so no test can reach that rule. *)
+  check "a local after two parameters is the third name" (slot_of Ast.Core "function f(p, q) { let r = 1; return r; }" "r" = "Local 0 2");
+  check "the second parameter is the second name" (slot_of Ast.Core "function f(p, q) { let r = 1; return q; }" "q" = "Local 0 1");
+  check "a block that declares no name but has a pattern is a scope" (slot_of Ast.Core "let a = 1; { let [] = []; a; }" "a" = "Local 1 0");
+  check "a catch with a binding is a scope" (slot_of Ast.Core "let a = 1; try {} catch (e) { a; }" "a" = "Local 1 0");
+  check "a catch without one is no scope" (slot_of Ast.Core "let a = 1; try {} catch { a; }" "a" = "Local 0 0");
+  check "a for loop is a scope, even with no names" (slot_of Ast.Core "let a = 1; for (;;) { a; }" "a" = "Local 1 0");
+  check "a while loop is no scope" (slot_of Ast.Core "let a = 1; while (x) { a; }" "a" = "Local 0 0");
+  check "a switch whose cases declare is a scope" (slot_of Ast.Core "let a = 1; switch (x) { case 1: let b = 2; a; }" "a" = "Local 1 0");
+  check "a switch whose cases declare nothing is no scope" (slot_of Ast.Core "let a = 1; switch (x) { case 1: a; }" "a" = "Local 0 0");
+  (* A function declaration's own slot: its name looked up where it is
+     declared, outside its own scope. The printer writes it as the
+     declaration's second field, after the definition. *)
+  let declaration_slot text name =
+    match Parser.program_of text Ast.Core with
+    | Error (fault : Lexer.fault) -> "fault: " ^ fault.why
+    | Ok program ->
+      let printed = Array.of_list (String.split_on_char '\n' (Ast_lines.lines_of (Ok program))) in
+      let field i = String.split_on_char '\t' printed.(i) in
+      let found = ref "none" in
+      Array.iteri
+        (fun i line ->
+          match String.split_on_char '\t' line with
+          | [ "n"; _; _; "FunctionDeclaration" ] when i + 2 < Array.length printed -> (
+            match (field (i + 1), field (i + 2)) with
+            | [ "n"; declaration; "1"; "FunctionDefinition" ], [ "a"; _; "name"; named ] when named = name ->
+              Array.iter
+                (fun later -> match String.split_on_char '\t' later with "a" :: id :: "2" :: slot when id = declaration -> found := String.concat " " slot | _ -> ())
+                printed
+            | _ -> ())
+          | _ -> ())
+        printed;
+      !found
+  in
+  check "a function declaration's slot is read where it is declared" (declaration_slot "let a = 1; function f(p) {}" "f" = "Local 0 1");
+  check "a nested one's slot is in its enclosing function" (declaration_slot "let a = 1; function f(p) { function g() {} }" "g" = "Local 0 1");
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1
