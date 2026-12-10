@@ -12,6 +12,10 @@ open Roc
 
 module Places = Map.Make (String)
 
+(* A tree with every name's slot placed. resolve.mli makes it private, so
+   [program] alone makes one, and the printer takes nothing else. *)
+type resolved_program = { tree : Ast.program }
+
 (* The scopes around a node: the frames, innermost first, and outside them
    all the library's names. *)
 type scopes = { frames : int Places.t list; globals : int Places.t }
@@ -184,5 +188,5 @@ and target (scopes : scopes) (assigned : Ast.target) : Ast.target =
   | To_member (receiver, key) -> To_member (expression scopes receiver, key)
   | To_index (receiver, key) -> To_index (expression scopes receiver, expression scopes key)
 
-let program (tree : Ast.program) (library : Ast.library) : Ast.program =
-  block { frames = []; globals = frame (Ast.global_names library) } tree
+let program (tree : Ast.program) (library : Ast.library) : resolved_program =
+  { tree = block { frames = []; globals = frame (Ast.global_names library) } tree }

@@ -495,13 +495,13 @@ and print_declarator printer ~parent ~field ({ pattern = declarator_pattern; ini
    | None -> print_leaf printer ~parent:id ~field:"init" "Uninitialized");
   print_place printer ~parent:id ~field:"at" declarator_position
 
-(* The program's tree, or the parser's fault, after the format's header. *)
-let lines_of (parsed : (Ast.program, Lexer.fault) result) =
+(* The resolved tree, or the parser's fault, after the format's header. *)
+let lines_of (parsed : (Resolve.resolved_program, Lexer.fault) result) =
   match parsed with
-  | Ok program ->
+  | Ok resolved ->
     let printer = { out = Buffer.create 65536; last_node = 0 } in
     Buffer.add_string printer.out (header ^ "\n");
-    print_block printer ~parent:0 ~field:"program" program;
+    print_block printer ~parent:0 ~field:"program" resolved.tree;
     Buffer.contents printer.out
   | Error fault -> header ^ "\n" ^ fault_line fault
 

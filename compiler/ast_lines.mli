@@ -3,8 +3,9 @@
 (* The format's first line. *)
 val header : string
 
-(* The program's tree, or the parser's fault, after the header. *)
-val lines_of : (Ast.program, Lexer.fault) result -> string
+(* The resolved tree, or the parser's fault, after the header. Only
+   Resolve makes a resolved_program, so no unresolved slot reaches it. *)
+val lines_of : (Resolve.resolved_program, Lexer.fault) result -> string
 
 
 (* The text's tree as Front_end.program_of gives it, with the core library. *)
