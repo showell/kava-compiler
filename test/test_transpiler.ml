@@ -1035,5 +1035,13 @@ let () =
   check "a parameterized type is found" (Cut_over_shapes.declares_type ocaml "parsed");
   check "a type renamed by hand is refused" (not (Cut_over_shapes.declares_type ocaml "case_test"));
   check "a prefix of a declared name is no declaration" (not (Cut_over_shapes.declares_type ocaml "switch_case"));
+  (* Which cut-over modules are checked: those a target imports, directly or
+     through another, never one no target imports. *)
+  let imports_of = function "Resolve" -> [ "Ast"; "ScopeLayout" ] | "ScopeLayout" -> [ "Lexer" ] | "Parser" -> [ "Ast"; "ParserBasics" ] | _ -> [] in
+  let checked = Cut_over_shapes.checked_modules ~imports_of ~cut_over:[ "Ast"; "Lexer"; "Parser"; "ParserBasics" ] ~targets:[ "Resolve" ] in
+  check "a cut-over module a target imports is checked" (List.mem "Ast" checked);
+  check "one it imports through another is checked" (List.mem "Lexer" checked);
+  check "a cut-over module no target imports is not" (not (List.mem "Parser" checked));
+  check "nor one only it imports" (not (List.mem "ParserBasics" checked));
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

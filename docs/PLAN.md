@@ -303,6 +303,15 @@ is.
   printed label into a tag), and what a marker should have said but didn't.
   That feedback tunes the transpiler's markers for the next layer.
 
+  **Marker feedback so far** (the parser layer's rewrite; ideas, not built):
+  - *Missing: a union tag never built.* Parser's `assigning_error` had an
+    `Unsupported` tag that no code built, only matched; its anonymous-union
+    marker named the type but not the dead tag. A marker for a tag that
+    appears in patterns alone would have found it (OCaml's warning 37 did,
+    once parser.mli hid the type).
+  - *append-in-loop overstates the cost:* `Rlist.append` is O(log n), so a
+    list grown in a loop was a style question, not a quadratic one.
+
 - **A long function may be a workhorse.** A dispatcher, an interpreter's
   core or a hot loop that does real work can stay long; the reason is
   written beside it in a comment.

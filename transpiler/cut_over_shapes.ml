@@ -223,3 +223,16 @@ let declares_type text name =
         let rest = skip_parameters (match after "nonrec " (String.trim rest) with Some r -> r | None -> rest) in
         match after name rest with Some tail -> String.trim tail = "" || (String.trim tail).[0] = '=' | None -> false))
     (String.split_on_char '\n' text)
+
+(* The cut-over modules whose named types must still be declared (main.ml
+   checks them with [declares_type]): those a target imports, directly or
+   through another module, since generated code can name only those types.
+   [imports_of] gives a module's imports. A cut-over module no target
+   imports (the parser, for Resolve) is free to drop or rename its own. *)
+let checked_modules ~imports_of ~cut_over ~targets =
+  let rec imported_from seen = function
+    | [] -> seen
+    | name :: rest -> if List.mem name seen then imported_from seen rest else imported_from (name :: seen) (imports_of name @ rest)
+  in
+  let imported = imported_from [] (List.concat_map imports_of targets) in
+  List.filter (fun name -> List.mem name imported) cut_over
