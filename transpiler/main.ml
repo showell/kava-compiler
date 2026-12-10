@@ -66,6 +66,14 @@ let run ~roc_path ~flat_path ~types_path ~port_folder ~roc_version ~out_path =
         loop_depth = 0;
         has_return = false;
         recursion_groups = Module_report.components (Module_report.call_graph roc_module);
+        imported_aliases =
+          List.concat_map
+            (fun (l : Reachability.layer_module) ->
+              if l.roc_module.module_name = roc_module.module_name then []
+              else
+                List.map (fun (alias, fields) -> (l.roc_module.module_name ^ "." ^ alias, fields)) (Translate.record_aliases l.roc_module))
+            layer;
+        var_modes = [];
       }
     in
     let text = Emit.module_text environment ~roc_name:("js/roc/" ^ file_name) ~fragments roc_module in

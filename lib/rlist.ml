@@ -173,3 +173,9 @@ let map t f =
   let out = ref empty in
   iter t (fun item -> out := append !out (f item));
   !out
+
+(* Roc's walk, left to right: the accumulator through every item. *)
+let fold_left f init t =
+  let acc = ref init in
+  iter t (fun item -> acc := f !acc item);
+  !acc

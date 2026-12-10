@@ -55,6 +55,8 @@ let environment ?(types = []) ?(groups = []) () =
     loop_depth = 0;
     has_return = false;
     recursion_groups = groups;
+    imported_aliases = [];
+    var_modes = [];
   }
 
 let kinds (environment : Translate.environment) =
@@ -104,7 +106,12 @@ let () =
   (* `var $x` beside a parameter `x`, then beside `var $y`. *)
   let with_var var =
     function_definition "f" "x"
-      (node (Block [ node (Var { variable = var; initial = variable "x" }); node (Expression_statement (variable var)) ]))
+      (node
+         (Block
+            [ node (Var { variable = var; initial = variable "x" });
+              (* Assigned inside an `if`, so it stays a `ref` and the strict check applies. *)
+              node (Expression_statement (node (If { condition = node (Tag "True"); then_branch = node (Block [ node (Assign { variable = var; assigned = variable "x" }) ]); else_branch = None })));
+              node (Expression_statement (variable var)) ]))
   in
   check "`var $x` beside `x` is refused" (refused_definition (with_var "$x") = [ Refusal.Var_shadows_name "x" ]);
   check "`var $y` beside `x` is accepted" (refused_definition (with_var "$y") = []);
@@ -283,5 +290,33 @@ let () =
   check "an entry is reachable" (reached "M" "entry");
   check "what an entry calls is reachable" (reached "M" "called");
   check "what nothing reachable calls is not" (not (reached "M" "unused"));
+  (* var: shadowing, fold, and a ref when neither applies. *)
+  let var_body statements = function_definition "f" "x" (node (Block statements)) in
+  let text_of_definition d = match Translate.definition (environment ()) d with Some (_, text) -> text | None -> "refused" in
+  let assign v value = node (Assign { variable = v; assigned = value }) in
+  let declare v init = node (Var { variable = v; initial = init }) in
+  let read_out v = node (Expression_statement (variable v)) in
+  let shadowed = text_of_definition (var_body [ declare "$y" (variable "x"); assign "$y" (variable "x"); read_out "$y" ]) in
+  check "straight-line assignments shadow" (contains_text shadowed "let y = (x) in" && contains_text shadowed "let y = x in" && not (contains_text shadowed "ref"));
+  let for_loop body = node (For { item = node (Binding "item"); items = variable "xs"; body = node (Block body) }) in
+  let folded = text_of_definition (var_body [ declare "$y" (variable "x"); for_loop [ assign "$y" (variable "item") ]; read_out "$y" ]) in
+  check "a loop of one assignment folds" (contains_text folded "Rlist.fold_left (fun y item ->");
+  let with_ref =
+    text_of_definition
+      (var_body [ declare "$y" (variable "x"); for_loop [ assign "$y" (variable "item"); node (Expression_statement (variable "item")) ]; read_out "$y" ])
+  in
+  check "a loop doing more than the assignment keeps a ref" (contains_text with_ref "ref" && contains_text with_ref "y :=");
+  let in_branch =
+    text_of_definition
+      (var_body [ declare "$y" (variable "x"); node (Expression_statement (node (If { condition = node (Tag "True"); then_branch = node (Block [ assign "$y" (variable "x") ]); else_branch = None }))); read_out "$y" ])
+  in
+  check "an assignment inside an if keeps a ref" (contains_text in_branch "ref");
+  (* Another module's alias, matched by shape when exactly one fits. *)
+  let imported aliases = { (environment ()) with imported_aliases = aliases } in
+  let where_shape = Checked_type.Record { fields = [ ("line", Checked_type.Named "U64"); ("column", Checked_type.Named "U64") ]; record_is_open = false } in
+  check "a shape one imported alias declares is that alias"
+    (Option.map (fun r -> r.Translate.ocaml_type) (Translate.record_alias (imported [ ("Ast.Where", [ "column"; "line" ]) ]) where_shape) = Some "Ast.where");
+  check "a shape two imported aliases declare is neither"
+    (Translate.record_alias (imported [ ("Ast.Where", [ "column"; "line" ]); ("Lexer.TokenPlace", [ "column"; "line" ]) ]) where_shape = None);
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

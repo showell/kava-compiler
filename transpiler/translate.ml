@@ -9,6 +9,13 @@ open Syntax
 open Refusal
 open Checked_type
 
+(* How a `var $x` translates when it needs no `ref` (docs/PLAN.md):
+   [Shadowing] when every assignment is a statement of the function's own
+   block (successive `let x = ... in`); [Fold] when it is assigned only by
+   the one statement of one `for`'s body and read only after the loop
+   (`Rlist.fold_left`). *)
+type var_mode = Shadowing | Fold
+
 type environment = {
   refusals : Refusal.collector;
   types : Checked_types.index;
@@ -21,6 +28,10 @@ type environment = {
   mutable has_return : bool;  (** whether the function being translated has its Return exception *)
   recursion_groups : string list list;
       (** the call graph's strongly connected components: each function with those it can reach and be reached from *)
+  imported_aliases : (string * string list) list;
+      (** the run's other modules' record aliases, `Ast.Where`, each with its field names sorted *)
+  mutable var_modes : (string * var_mode) list;
+      (** the function's `var`s that need no `ref`, by their Roc name (`$lines`) *)
 }
 
 (* The weights of port/suspicion.txt: one `kind weight` a line. *)
@@ -76,7 +87,17 @@ let record_alias environment (checked : Checked_type.t) =
     | None -> None)
   | Record { fields; record_is_open = false } ->
     let names = List.sort compare (List.map fst fields) in
-    List.find_map (fun (alias, alias_fields) -> if alias_fields = names then own alias else None) environment.record_aliases
+    (match List.find_map (fun (alias, alias_fields) -> if alias_fields = names then own alias else None) environment.record_aliases with
+     | Some found -> Some found
+     | None -> (
+       (* Another module's alias of this shape, when exactly one matches. *)
+       match List.filter (fun (_, alias_fields) -> alias_fields = names) environment.imported_aliases with
+       | [ (qualified, _) ] ->
+         let at = String.rindex qualified '.' in
+         Some
+           { ocaml_type = ocaml_module (String.sub qualified 0 at) ^ "." ^ Names.type_name environment.names (String.sub qualified (at + 1) (String.length qualified - at - 1));
+             own = false }
+       | _ -> None))
   | Applied { constructor; _ } -> (
     (* A generic record alias, `AstLines.At(Str)`: the alias names the fields. *)
     match String.rindex_opt constructor '.' with
@@ -403,7 +424,9 @@ let rec expression environment (e : expression) : string option =
       | [] -> Some "\"\""
       | texts -> Some (parenthesized (String.concat " ^ " texts)))
   | Variable { qualifier = None; base } ->
-    if is_var base then Some ("!" ^ var_name environment base) else Some (fst (Names.value environment.names base))
+    if is_var base then
+      Some ((if List.mem_assoc base environment.var_modes then "" else "!") ^ var_name environment base)
+    else Some (fst (Names.value environment.names base))
   | Variable { qualifier = Some q; base } when q = environment.module_name -> Some (fst (Names.value environment.names base))
   | Variable { qualifier = Some q; base } when String.contains q '.' -> (
     (* A nominal type's function, `Ast.Expression.is_eq`: its name is in names.txt. *)
@@ -689,10 +712,24 @@ and statement environment (s : statement) : string option =
     let initial = expression environment initial in
     let* _ = bound_name environment s (String.sub variable 1 (String.length variable - 1)) in
     let* initial = initial in
-    Some (Printf.sprintf "let %s = ref %s in" (var_name environment variable) (parenthesized initial))
+    let reference = if List.mem_assoc variable environment.var_modes then "" else "ref " in
+    Some (Printf.sprintf "let %s = %s%s in" (var_name environment variable) reference (parenthesized initial))
   | Assign { variable; assigned } ->
     let* assigned = expression environment assigned in
-    Some (Printf.sprintf "%s := %s;" (var_name environment variable) assigned)
+    if List.assoc_opt variable environment.var_modes = Some Shadowing then
+      Some (Printf.sprintf "let %s = %s in" (var_name environment variable) assigned)
+    else Some (Printf.sprintf "%s := %s;" (var_name environment variable) assigned)
+  | For { item; items; body = { shape = Block [ { shape = Assign { variable; assigned }; _ } ]; _ } }
+    when List.assoc_opt variable environment.var_modes = Some Fold ->
+    let item = pattern environment item and items = expression environment items in
+    environment.loop_depth <- environment.loop_depth + 1;
+    let assigned = expression environment assigned in
+    environment.loop_depth <- environment.loop_depth - 1;
+    let* item = item in
+    let* items = items in
+    let* assigned = assigned in
+    let x = var_name environment variable in
+    Some (Printf.sprintf "let %s = Rlist.fold_left (fun %s %s ->\n%s) %s %s in" x x item assigned x (parenthesized items))
   | Return returned ->
     let* text = return_text environment s returned in
     Some (text ^ ";")
@@ -806,6 +843,52 @@ let type_declaration environment (d : type_declaration) =
   | [ one ] -> Some (Printf.sprintf "%s %s = %s" one name body)
   | many -> Some (Printf.sprintf "(%s) %s = %s" (String.concat ", " many) name body)
 
+(* Every assignment to a `var` inside an expression, by its Roc name. *)
+let rec assignments (e : expression) =
+  let inside = List.concat_map assignments (parts e) in
+  match e.shape with Block statements -> List.concat_map statement_assignments statements | _ -> inside
+
+and statement_assignments (s : statement) =
+  let inside = List.concat_map assignments (statement_parts s) in
+  match s.shape with Assign { variable; _ } -> variable :: inside | _ -> inside
+
+(* Whether an expression reads the variable. *)
+let reads variable (e : expression) =
+  List.exists (fun (n : name) -> n.qualifier = None && n.base = variable) (Module_report.names_read e)
+
+(* The modes of a function body's `var`s that need no `ref` (see [var_mode]). *)
+let var_modes (body : expression) =
+  match body.shape with
+  | Block statements ->
+    let declared = List.filter_map (fun (s : statement) -> match s.shape with Var { variable; _ } -> Some variable | _ -> None) statements in
+    let all_assignments = List.concat_map statement_assignments statements in
+    let mode variable =
+      let count = List.length (List.filter (( = ) variable) all_assignments) in
+      let top_level =
+        List.length
+          (List.filter (fun (s : statement) -> match s.shape with Assign { variable = v; _ } -> v = variable | _ -> false) statements)
+      in
+      if count = top_level then Some Shadowing
+      else
+        (* The fold: one `for` whose body is that one assignment, every
+           assignment there, no `return` or `?` in it, and no read of the
+           variable between its declaration and the loop. *)
+        let rec from_declaration seen_var = function
+          | [] -> None
+          | (s : statement) :: rest -> (
+            match s.shape with
+            | Var { variable = v; _ } when v = variable -> from_declaration true rest
+            | For { items; body = { shape = Block [ { shape = Assign { variable = v; assigned }; _ } ]; _ }; _ }
+              when seen_var && v = variable && count = 1 && (not (reads variable items)) && not (needs_return assigned) ->
+              Some Fold
+            | _ when seen_var && List.exists (reads variable) (statement_parts s) -> None
+            | _ -> from_declaration seen_var rest)
+        in
+        from_declaration false statements
+    in
+    List.filter_map (fun v -> Option.map (fun m -> (v, m)) (mode v)) declared
+  | _ -> []
+
 (* The deepest nesting of blocks inside an expression. *)
 let rec nesting (e : expression) =
   let deepest = List.fold_left (fun acc part -> max acc (nesting part)) 0 in
@@ -856,7 +939,11 @@ let definition environment (d : definition) =
     let parameters_read = all (List.map2 parameter parameters parameter_types) in
     let result = type_text environment result in
     (* `var $x` and `x` would both be OCaml's `x`. *)
-    let bound = List.map (fun n -> (n, false)) (List.concat_map pattern_binds parameters) @ binders body in
+    let modes = var_modes body in
+    let bound =
+      List.map (fun n -> (n, false)) (List.concat_map pattern_binds parameters)
+      @ List.filter (fun (n, is_var) -> not (is_var && List.mem_assoc ("$" ^ n) modes)) (binders body)
+    in
     let shadowed =
       List.find_opt (fun (n, is_var) -> is_var && List.mem (n, false) bound) bound |> Option.map fst
     in
@@ -882,9 +969,11 @@ let definition environment (d : definition) =
     let* () = if returns && calls_itself then refuse environment d.definition_value Self_call_with_return else Some () in
     let parameters = parameters_read in
     environment.has_return <- returns;
+    environment.var_modes <- modes;
     let body_text = expression environment body in
     let returns = environment.has_return in
     environment.has_return <- false;
+    environment.var_modes <- [];
     let* parameters = parameters in
     let* result = result in
     let* body_text = body_text in
