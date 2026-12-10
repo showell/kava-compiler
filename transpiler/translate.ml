@@ -477,6 +477,17 @@ and statement_assignments (s : statement) =
   let inside = List.concat_map assignments (statement_parts s) in
   match s.shape with Assign { variable; _ } -> variable :: inside | _ -> inside
 
+(* Every `var` declared anywhere inside an expression. *)
+let rec declared_inside (e : expression) =
+  let inside = List.concat_map declared_inside (parts e) in
+  match e.shape with
+  | Block statements ->
+    List.concat_map
+      (fun (s : statement) ->
+        (match s.shape with Var { variable; _ } -> [ variable ] | _ -> []) @ List.concat_map declared_inside (statement_parts s))
+      statements
+  | _ -> inside
+
 (* Whether an expression reads the variable. *)
 let reads variable (e : expression) =
   List.exists (fun (n : name) -> n.qualifier = None && n.base = variable) (Module_report.names_read e)
@@ -500,7 +511,13 @@ let var_modes (statements : statement list) =
         List.fold_left
           (fun total (s : statement) ->
             match s.shape with
-            | For { body = { shape = Block loop_statements; _ } as loop_body; _ } when not (needs_return loop_body) ->
+            | For { body = { shape = Block loop_statements; _ } as loop_body; _ }
+              when (not (needs_return loop_body))
+                   (* A loop that assigns another outer var too folds neither: one
+                      fold, one var. Vars the loop declares itself are its own. *)
+                   && List.for_all
+                        (fun v -> v = variable || List.mem v (declared_inside loop_body))
+                        (List.concat_map statement_assignments loop_statements) ->
               total + assigns_here loop_statements
             | _ -> total)
           0 statements
@@ -525,6 +542,31 @@ let rec ref_vars (e : expression) =
       statements
     @ List.concat_map ref_vars (List.concat_map statement_parts statements)
   | _ -> inside
+
+(* Whether evaluating an expression may raise: a call, a checked operator,
+   `?`, a crash, or a part that may. A literal or a name never does. *)
+let rec may_fail (e : expression) =
+  match e.shape with
+  | Integer _ | Fraction _ | Character _ | Variable _ | Tag _ | Unread _ | Lambda _ -> false
+  | Binary { operator = Plus | Minus | Times; _ } -> true
+  | Parenthesized _ | Not _ | Field_access _ | String_literal _ | Binary _ | Record _ | Tuple _ | List_literal _ ->
+    List.exists may_fail (parts e)
+  | _ -> true
+
+(* Roc evaluates operands left to right, and OCaml's arguments right to
+   left: when two or more may raise, each that may is bound first, in
+   source order, so the first failure is Roc's. The texts come back with
+   those operands named. *)
+let in_source_order (operands : expression list) texts =
+  let failing = List.length (List.filter may_fail operands) in
+  if failing < 2 then ("", texts)
+  else
+    let bound = List.mapi (fun i (operand, text) -> if may_fail operand then (Some (i, text), Printf.sprintf "evaluated_%d" (i + 1)) else (None, text)) (List.combine operands texts) in
+    let lets = List.filter_map (fun (b, name) -> Option.map (fun (_, text) -> Printf.sprintf "let %s = %s in\n" name text) b) bound in
+    (String.concat "" lets, List.map snd bound)
+
+(* [body] after the source-order lets, parenthesized when there are any. *)
+let with_lets lets body = if lets = "" then body else "(" ^ lets ^ body ^ ")"
 
 let rec expression environment (e : expression) : string option =
   let read = expression environment in
@@ -597,20 +639,24 @@ let rec expression environment (e : expression) : string option =
   | Call { callee = { shape = Tag tag; _ }; arguments = [ { shape = Record { base = None; fields }; _ } ] }
     when tag <> "Ok" && tag <> "Err" ->
     (* A tag whose one payload is a record is OCaml's inline record. *)
-    let fields =
-      all
-        (List.map
-           (fun f -> Option.map (fun v -> fst (Names.value environment.names f.label) ^ " = " ^ v) (read f.value))
-           fields)
+    (* The payload's fields take its alias's names, as matching does. *)
+    let roc_type =
+      match List.hd (match e.shape with Call { arguments; _ } -> arguments | _ -> []) with
+      | payload -> (
+        match Option.bind (checked_type environment payload) (record_alias environment) with Some r -> r.roc_name | None -> "")
     in
+    let values = all (List.map (fun f -> read f.value) fields) in
     let* constructor = constructor ?roc_type:(expression_union environment e) environment e tag in
-    let* fields = fields in
-    Some (Printf.sprintf "(%s { %s })" constructor (String.concat "; " fields))
+    let* values = values in
+    let lets, values = in_source_order (List.map (fun f -> f.value) fields) values in
+    let fields = List.map2 (fun f v -> field_name environment ~roc_type f.label ^ " = " ^ v) fields values in
+    Some (with_lets lets (Printf.sprintf "(%s { %s })" constructor (String.concat "; " fields)))
   | Call { callee = { shape = Tag tag; _ }; arguments } ->
-    let arguments = all (List.map read arguments) in
+    let texts = all (List.map read arguments) in
     let* constructor = constructor ?roc_type:(expression_union environment e) environment e tag in
-    let* arguments = arguments in
-    Some (constructor ^ " (" ^ String.concat ", " arguments ^ ")")
+    let* texts = texts in
+    let lets, texts = in_source_order arguments texts in
+    Some (with_lets lets (constructor ^ " (" ^ String.concat ", " texts ^ ")"))
   | Call { callee = { shape = Variable { qualifier = Some "Box"; base = "box" | "unbox" }; _ }; arguments = [ boxed ] } ->
     (* Box is nothing in OCaml (docs/PLAN.md), so boxing is the value itself. *)
     read boxed
@@ -621,10 +667,11 @@ let rec expression environment (e : expression) : string option =
       else ""
     in
     let callee = read callee in
-    let arguments = all (List.map read arguments) in
+    let texts = all (List.map read arguments) in
     let* callee = callee in
-    let* arguments = arguments in
-    Some (note ^ parenthesized (String.concat " " (callee :: List.map parenthesized arguments)))
+    let* texts = texts in
+    let lets, texts = in_source_order arguments texts in
+    Some (note ^ with_lets lets (parenthesized (String.concat " " (callee :: List.map parenthesized texts))))
   | Call _ -> refuse Computed_call
   | Method_call { receiver; method_name; arguments } -> (
     let receiver_type = value_type environment receiver in
@@ -637,10 +684,12 @@ let rec expression environment (e : expression) : string option =
         else ""
       in
       let note = note ^ unit_as_data environment e arguments in
-      let call extra texts =
+      let call ?(operands = []) extra texts =
+        let lets, texts = if operands = [] then ("", texts) else in_source_order operands texts in
         Some
           (note
-          ^ parenthesized (String.concat " " ((library ^ "." ^ method_name) :: extra @ List.map parenthesized texts)))
+          ^ with_lets lets
+              (parenthesized (String.concat " " ((library ^ "." ^ method_name) :: extra @ List.map parenthesized texts))))
       in
       match (method_name, arguments) with
       | "sublist", [ { shape = Record { base = None; fields }; _ } ] -> (
@@ -662,10 +711,10 @@ let rec expression environment (e : expression) : string option =
         | None -> refuse (No_item_equality receiver_type)
         | Some equality ->
           let* texts = all (List.map read (receiver :: arguments)) in
-          call [ "~eq:" ^ equality ] texts)
+          call ~operands:(receiver :: arguments) [ "~eq:" ^ equality ] texts)
       | _ ->
         let* texts = all (List.map read (receiver :: arguments)) in
-        call [] texts))
+        call ~operands:(receiver :: arguments) [] texts))
   | Field_access { record; field } -> (
     match value_type environment record with
     | None -> refuse Field_read
@@ -729,8 +778,9 @@ let rec expression environment (e : expression) : string option =
     | None, Some is_eq -> (
       let* left_text = left_text in
       let* right_text = right_text in
-      let call = Printf.sprintf "%s %s %s" is_eq (parenthesized left_text) (parenthesized right_text) in
-      Some (if operator = Not_equal then "not (" ^ call ^ ")" else parenthesized call))
+      let lets, texts = in_source_order [ left; right ] [ left_text; right_text ] in
+      let call = Printf.sprintf "%s %s %s" is_eq (parenthesized (List.nth texts 0)) (parenthesized (List.nth texts 1)) in
+      Some (with_lets lets (if operator = Not_equal then "not (" ^ call ^ ")" else parenthesized call)))
     | None, None -> refuse_after_parts (Operator_on_type operand_type)
     | Some library, _ ->
       let* left_text = left_text in
@@ -739,10 +789,11 @@ let rec expression environment (e : expression) : string option =
         if library = "U64" && operator = Minus then marker environment "checked-u64-sub" e "crashes below 0, as Roc does"
         else ""
       in
+      let lets, texts = in_source_order [ left; right ] [ left_text; right_text ] in
       let call =
-        Printf.sprintf "%s.%s %s %s" library function_name (parenthesized left_text) (parenthesized right_text)
+        Printf.sprintf "%s.%s %s %s" library function_name (parenthesized (List.nth texts 0)) (parenthesized (List.nth texts 1))
       in
-      Some (note ^ if operator = Not_equal then "not (" ^ call ^ ")" else parenthesized call))
+      Some (note ^ with_lets lets (if operator = Not_equal then "not (" ^ call ^ ")" else parenthesized call)))
   | Not inner ->
     let* inner = read inner in
     Some (parenthesized ("not " ^ parenthesized inner))
@@ -795,8 +846,11 @@ let rec expression environment (e : expression) : string option =
   | Record { base = None; fields } when pair_order environment (List.map (fun f -> f.label) fields) <> None ->
     (* A shape port/pairs.txt lists is a pair, its fields in the table's order. *)
     let order = Option.get (pair_order environment (List.map (fun f -> f.label) fields)) in
-    let* items = all (List.map (fun label -> read (List.find (fun f -> f.label = label) fields).value) order) in
-    Some (parenthesized (String.concat ", " items))
+    let values = List.map (fun f -> f.value) fields in
+    let* texts = all (List.map read values) in
+    let lets, texts = in_source_order values texts in
+    let by_label = List.combine (List.map (fun f -> f.label) fields) texts in
+    Some (with_lets lets (parenthesized (String.concat ", " (List.map (fun label -> List.assoc label by_label) order))))
   | Record { base; fields } -> (
     match checked_type environment e with
     | None -> refuse (if base = None then Record_literal else Record_update)
@@ -804,25 +858,23 @@ let rec expression environment (e : expression) : string option =
       match record_alias environment checked with
       | None -> refuse (Anonymous_record checked)
       | Some { ocaml_type; roc_name; _ } ->
-        let base = Option.map read base in
-        let fields =
-          all
-            (List.map
-               (fun f -> Option.map (fun v -> field_name environment ~roc_type:roc_name f.label ^ " = " ^ v) (read f.value))
-               fields)
-        in
-        let* fields = fields in
-        let* base = match base with None -> Some None | Some b -> Option.map Option.some b in
-        let with_base = match base with None -> "" | Some b -> parenthesized b ^ " with " in
-        Some (Printf.sprintf "({ %s%s } : %s)" with_base (String.concat "; " fields) ocaml_type)))
+        let operands = Option.to_list base @ List.map (fun f -> f.value) fields in
+        let* texts = all (List.map read operands) in
+        let lets, texts = in_source_order operands texts in
+        let base_text, value_texts = if base = None then (None, texts) else (Some (List.hd texts), List.tl texts) in
+        let fields = List.map2 (fun f v -> field_name environment ~roc_type:roc_name f.label ^ " = " ^ v) fields value_texts in
+        let with_base = match base_text with None -> "" | Some b -> parenthesized b ^ " with " in
+        Some (with_lets lets (Printf.sprintf "({ %s%s } : %s)" with_base (String.concat "; " fields) ocaml_type))))
   | Tuple items ->
-    let* items = all (List.map read items) in
-    Some (parenthesized (String.concat ", " items))
+    let* texts = all (List.map read items) in
+    let lets, texts = in_source_order items texts in
+    Some (with_lets lets (parenthesized (String.concat ", " texts)))
   | List_literal [] -> Some "Rlist.empty"
   | List_literal items ->
     let note = unit_as_data environment e items in
-    let* items = all (List.map read items) in
-    Some (note ^ "(Rlist.of_list [ " ^ String.concat "; " items ^ " ])")
+    let* texts = all (List.map read items) in
+    let lets, texts = in_source_order items texts in
+    Some (note ^ with_lets lets ("(Rlist.of_list [ " ^ String.concat "; " texts ^ " ])"))
   | Try_or_return inner ->
     if not environment.has_return then refuse Return_without_handler
     else
@@ -1152,6 +1204,32 @@ let record_parameter_notes environment (d : definition) ~function_name ~index (p
     marker environment "record-as-named-arguments" p analysis ^ unread_note)
   | _ -> ""
 
+(* A shadowing or fold var is OCaml's plain name for the rest of its block,
+   so a plain read or binding of that name after its declaration would meet
+   the var instead: the first such name, or none. (Its own initializer may
+   read the plain name: `var $lines = lines` is `let lines = lines in`.) *)
+let rec moded_var_collision (e : expression) =
+  let inside () = List.find_map moded_var_collision (parts e) in
+  match e.shape with
+  | Block statements -> (
+    let modes = var_modes statements in
+    let rec after = function
+      | [] -> None
+      | (s : statement) :: rest -> (
+        match s.shape with
+        | Var { variable; _ } when List.assoc_opt variable modes <> Some Reference ->
+          let plain = String.sub variable 1 (String.length variable - 1) in
+          let later = { e with shape = Block rest } in
+          let reads_plain = List.exists (fun (n : name) -> n.qualifier = None && n.base = plain) (Module_report.names_read later) in
+          let binds_plain = List.mem (plain, false) (binders later) in
+          if reads_plain || binds_plain then Some plain else after rest
+        | _ -> after rest)
+    in
+    match after statements with
+    | Some n -> Some n
+    | None -> List.find_map moded_var_collision (List.concat_map statement_parts statements))
+  | _ -> inside ()
+
 (* The deepest nesting of blocks inside an expression. *)
 let rec nesting (e : expression) =
   let deepest = List.fold_left (fun acc part -> max acc (nesting part)) 0 in
@@ -1226,7 +1304,9 @@ let definition environment (d : definition) =
       @ List.filter (fun (n, is_var) -> (not is_var) || List.mem ("$" ^ n) refs) (binders body)
     in
     let shadowed =
-      List.find_opt (fun (n, is_var) -> is_var && List.mem (n, false) bound) bound |> Option.map fst
+      match List.find_opt (fun (n, is_var) -> is_var && List.mem (n, false) bound) bound with
+      | Some (n, _) -> Some n
+      | None -> moded_var_collision body
     in
     let returns = needs_return body in
     (* A call back into the function's own recursion group: itself, or a

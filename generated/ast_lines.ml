@@ -52,7 +52,9 @@ let lines_with_node (({ out = out; count = count; _ } : lines) : lines) (({ unde
 under; field = field; printed = kind; _ } : Rstr.t at) : Rstr.t at) : lines =
 begin
 let line = (Rstr.join_with ((Rlist.of_list [ "n"; (U64.to_str (under)); field; kind ])) ("\t")) in
-({ out = (Rstr.concat (out) (((line) ^ "\n"))); count = (U64.plus (count) (1)) } : lines)
+(let evaluated_1 = (Rstr.concat (out) (((line) ^ "\n"))) in
+let evaluated_2 = (U64.plus (count) (1)) in
+({ out = evaluated_1; count = evaluated_2 } : lines))
 end
 
 (* port-suspect 2 record-as-named-arguments: 9 callers, every one a literal; reads every field; suggested: lines_with_text lines ~under ~field ~printed (Roc line 114) *)
@@ -90,7 +92,9 @@ end)
 let lines_with_place (lines : lines) (({ under = 
 (* port-suspect 1 bare-preposition-name: under is a preposition alone (Roc line 129) *)
 under; field = field; printed = ({ line = line; column = column; _ } : Ast.source_position); _ } : Ast.source_position at) : Ast.source_position at) : lines =
-(lines_with_attribute (lines) (({ under = under; field = field; printed = (Rlist.of_list [ (U64.to_str (line)); (U64.to_str (column)) ]) } : _ at)))
+(lines_with_attribute (lines) (({ under = under; field = field; printed = (let evaluated_1 = (U64.to_str (line)) in
+let evaluated_2 = (U64.to_str (column)) in
+(Rlist.of_list [ evaluated_1; evaluated_2 ])) } : _ at)))
 
 let capture_text (capture : Ast.capture) : Rstr.t =
 (match capture with
@@ -100,7 +104,9 @@ let capture_text (capture : Ast.capture) : Rstr.t =
 let slot_parts (slot : Ast.slot) : Rstr.t Rlist.t =
 (match slot with
 | Ast.Unresolved -> ((Rlist.of_list [ "Unresolved" ]))
-| Ast.Local { hops = hops; index = index; _ } -> ((Rlist.of_list [ "Local"; (U64.to_str (hops)); (U64.to_str (index)) ]))
+| Ast.Local { hops = hops; index = index; _ } -> ((let evaluated_2 = (U64.to_str (hops)) in
+let evaluated_3 = (U64.to_str (index)) in
+(Rlist.of_list [ "Local"; evaluated_2; evaluated_3 ])))
 | Ast.Global (index) -> ((Rlist.of_list [ "Global"; (U64.to_str (index)) ]))
 | Ast.Undeclared -> ((Rlist.of_list [ "Undeclared" ])))
 

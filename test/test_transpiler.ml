@@ -428,5 +428,45 @@ let () =
   check "a parameter bound whole gets no analysis"
     (not (contains_text (notes_of { (destructured []) with definition_value = node (Lambda { parameters = [ node (Binding "place") ]; body = variable "place" }) }) "record-as-named-arguments"));
   check "a field never bound gives an unread-field marker" (contains_text (notes_of (destructured [ "line" ])) "unread-field: show never reads column");
+  (* Review fixes. *)
+  let two_vars =
+    text_of_definition
+      (var_body [ declare "$y" (variable "x"); declare "$z" (variable "x");
+                  for_loop [ assign "$y" (variable "item"); assign "$z" (variable "item") ]; read_out "$y" ])
+  in
+  check "a loop assigning two outer vars folds neither" (contains_text two_vars "y := " && contains_text two_vars "z := ");
+  let own_inner =
+    text_of_definition
+      (var_body [ declare "$y" (variable "x");
+                  for_loop [ assign "$y" (node (Block [ declare "$w" (variable "item"); assign "$w" (variable "item"); read_out "$w" ])) ];
+                  read_out "$y" ])
+  in
+  check "a var the loop declares itself doesn't stop the fold" (contains_text own_inner "Rlist.fold_left (fun y item ->");
+  let later_read =
+    refused_definition
+      (function_definition "f" "y" (node (Block [ declare "$y" (variable "y"); assign "$y" (variable "y"); read_out "$y" ])))
+  in
+  check "a plain read after a shadowing var is refused" (later_read = [ Refusal.Var_shadows_name "y" ]);
+  check "a plain read in the var's own initializer is accepted"
+    (refused_definition (function_definition "f" "y" (node (Block [ declare "$y" (variable "y"); read_out "$y" ]))) = []);
+  (* Operands that may fail are evaluated in source order. *)
+  let failing name argument = node (Try_or_return (node (Call { callee = node (Variable { qualifier = Some "M"; base = name }); arguments = [ variable argument ] }))) in
+  let two_failing = node (Call { callee = node (Variable { qualifier = Some "M"; base = "f" }); arguments = [ failing "a" "x"; failing "b" "y" ] }) in
+  let ordered =
+    match Translate.definition (environment ())
+            (function_definition ~result:(node (Type_apply { constructor = "Try"; arguments = [ u8; u8 ] })) "g" "x"
+               (node (Block [ node (Expression_statement two_failing) ]))) with
+    | Some (_, text) -> text
+    | None -> ""
+  in
+  let position needle =
+    let n = String.length needle in
+    let rec from i = if i + n > String.length ordered then -1 else if String.sub ordered i n = needle then i else from (i + 1) in
+    from 0
+  in
+  check "f(a(x)?, b(y)?) binds a's result before b's"
+    (position "let evaluated_1 = " >= 0 && position "(a (x))" >= 0 && position "(a (x))" < position "(b (y))"
+    && position "let evaluated_1 = " < position "let evaluated_2 = ");
+  check "pure arguments stay inline" (not (contains_text (text_of (node (Call { callee = node (Variable { qualifier = Some "M"; base = "f" }); arguments = [ variable "a"; variable "b" ] }))) "evaluated_"));
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1
