@@ -2,11 +2,9 @@
    trie whose last up-to-32 items sit in a tail, so get and append cost
    O(log n) and an old list stays as it was.
 
-   The shape is canonical: every list is built by appends from [empty], and
-   the shape after n appends depends on n alone (each array exactly full, none
-   empty). So two lists of equal items have equal shapes, and OCaml's
-   structural equality cannot be fooled by layout. Roc's [==] on lists is still
-   [equal ~eq], since the items' own [is_eq] decides. *)
+   The shape is canonical: every list is built by appends from [empty], so
+   its shape depends on its length alone. Roc's [==] on lists is [equal ~eq]
+   and nothing else: the items' own [is_eq] decides. *)
 
 type 'a node =
   | Branch of 'a node array
@@ -128,10 +126,11 @@ let any t predicate =
 
 let contains ~eq t value = any t (fun item -> eq item value)
 
+(* Roc compares [prefix == take_first(list, ...)]: the prefix's item first. *)
 let starts_with ~eq t prefix =
   prefix.count <= t.count
   &&
-  let rec from i = i >= prefix.count || (eq (unsafe_get t i) (unsafe_get prefix i) && from (i + 1)) in
+  let rec from i = i >= prefix.count || (eq (unsafe_get prefix i) (unsafe_get t i) && from (i + 1)) in
   from 0
 
 (* Clamped at the end: a start past it gives [], a length past it stops there. *)

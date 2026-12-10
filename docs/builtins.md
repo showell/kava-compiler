@@ -58,7 +58,14 @@ as it was. The lexer appends once per token and once per byte of a string
 The language needs three more things from `Rlist` that are not calls: a list
 literal (`[a, b]`), iteration in order (`for x in list`, Ast.roc:197,
 Lexer.roc:383), and equality (`==`, above). Their homes are `Rlist.of_list`,
-`Rlist.iter` and `Rlist.equal`.
+`Rlist.iter` and `Rlist.equal`. Equality is `Rlist.equal ~eq` and nothing
+else: the transpiler supplies each item type's `is_eq`, and so it does for
+`contains` and `starts_with`, which compare in Roc's order.
+
+**A known cost.** Roc's `sublist`, `drop_first` and `drop_last` take a
+slice in O(1). Here they rebuild the list, in O(k log k) for k items kept.
+The parser uses them only on short lists (four bytes at Lexer.roc:580, a
+number's digits, the open templates).
 
 ## Str: `Roc.Rstr`
 

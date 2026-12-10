@@ -5,7 +5,7 @@ module Items = Set.Make (String)
 
 type t = Items.t
 
-let empty () : t = Items.empty
+let empty : t = Items.empty
 let insert (t : t) item = Items.add item t
 let contains (t : t) item = Items.mem item t
 
