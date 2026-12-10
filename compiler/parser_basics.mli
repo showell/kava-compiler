@@ -1,7 +1,8 @@
 (* The parser's state and its small steps (parser_basics.ml). Parser opens
    this module and builds new states with `{ state with ... }`, so the
-   state's record stays concrete; what is hidden is how the bracket table
-   is built and read, and the reserved words' list. *)
+   state's record stays concrete, the bracket table (close_indices)
+   included; what is hidden is how that table is built, the token lookup
+   by index, and the reserved words' list. *)
 
 module String_set : Set.S with type elt = string
 
@@ -51,7 +52,8 @@ val state_outside : inner:state -> outer:state -> state
 (* The labels in force, outermost first. *)
 val label_names : enclosure list -> string list
 
-(* A label's number: the place of its innermost use among the labels in force. *)
+(* A label's number: the place of its innermost use among the labels in
+   force. *)
 val label_number : enclosure list -> string -> int
 
 val current_token : state -> Lexer.token

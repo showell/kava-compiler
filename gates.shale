@@ -12,7 +12,8 @@
 -- checks the oracles' digest, compares the port's resolved trees with every
 -- oracle within a time bound (the token and unresolved-tree oracles
 -- retired), checks every input's tokens against its source, runs the
--- cut fuzz and the fault-text inventory (scripts/fault_texts.shale); gate 4 runs the transpiler again and requires generated/ byte
+-- cut fuzz and the fault-text inventory (scripts/fault_texts.shale);
+-- gate 4 runs the transpiler again and requires generated/ byte
 -- for byte (none is generated now: it says so). Any failing stops the
 -- run. The freshness line
 -- warns when the Roc parser has moved since the oracles were written, and

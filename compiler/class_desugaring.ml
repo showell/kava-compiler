@@ -12,9 +12,11 @@
 
    This module builds; it reads no parser state. Parser reads a class's
    tokens (its parent, its methods' names, `this` and `super`) and calls
-   here for the desugared trees and names. Every class refusal's text lives
-   here ([class_refusal]); the faults Parser raises with them are Parser's,
-   as are its plain syntax faults (`expected ...`). *)
+   here for the desugared trees and names. The class refusals' texts live
+   here ([class_refusal]), but for the two a class shares with object
+   literals (Accessors, Generators), which are Property_refusal's; the
+   faults Parser raises with them are Parser's, as are its plain syntax
+   faults (`expected ...`). *)
 
 module String_set = Set.Make (String)
 

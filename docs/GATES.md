@@ -142,7 +142,8 @@ added where it is raised, by its start); a tie fails. So a text with
 as its own; until cleanup-3's review it could, and name_here's "expected
 a name to declare" counted as held while no oracle held it (it has
 `oracles/extra/parser-name-to-declare-missing.js` now). The tests'
-literals are given out the same way. The script's allowed() excuses three, exactly, each with its reason: two
+literals are given out the same way. The script's allowed() excuses
+three, exactly, each with its reason: two
 "test only", which test/test_compiler.ml must hold, and "a program that
 never ends", never raised, since the end closes the program. It fails on
 a text with no oracle and no excuse, on an excuse that matches nothing or
@@ -200,7 +201,8 @@ moves to `compiler/`, where it is owned and improved by hand, and gate 4
 stops regenerating it. The lexer layer (`lexer.ml`; `token_lines.ml`
 retired with the token oracle) and the parser layer (Ast, NumberText,
 ParserBasics, Parser, ClassDesugaring, ScopeLayout and the printer
-AstLines) are cut over, and so is Resolve, so
+AstLines; Property_refusal, split out of ParserBasics by hand since) are
+cut over, and so is Resolve, so
 `generated/` is gone and the gate says no module is generated. It last
 regenerated a file (resolve.ml) at 598d741. The transpiler is parked
 (docs/PLAN.md, "The cutover, layer by layer"); its rules are still held

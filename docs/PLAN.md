@@ -671,6 +671,16 @@ lines. name_here's reachable "expected" text has an oracle now
 so the counts are again 113 declared, 110 in an oracle, 2 test only, 1
 never, each now owned.
 
+**History notes.** dcea36d is headed "Rename only" but also wrote
+the handoff's paragraph about the fault-text gate (its message says so);
+that paragraph belongs with b9c63d9. Left as it is, not rewritten.
+After the review: the fault makers found by behaviour (finding 2),
+Property_refusal's header (4), print_function's name read from the
+shape (5), refuse_class -> class_refusal_here (6) and the doc nits (7),
+one commit each. Held for the owner: Property_refusal's module name,
+which says less than it holds (a `function*` is no property); default
+Shared_refusal.
+
 **Held counts:** inputs 1363 -> 1365 and oracle files 2726 -> 2730 (the
 two extra inputs; 117 extra), tokens 154564 -> 154575 (theirs), cuts
 2008 -> 2010, number report 13 sites,

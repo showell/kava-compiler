@@ -11,8 +11,10 @@
    result. Nothing outside this module sees the exception: parser.mli does
    not export it, and no other module raises or catches it. The modules the
    parser calls (ParserBasics, ScopeLayout) return their faults as results,
-   which [or_fault] raises; ClassDesugaring reads no parser state and
-   gives a class refusal as a value, which [class_refusal_here] raises here.
+   which [or_fault] raises; ClassDesugaring reads no parser state: its
+   refusals are values (a class_refusal, or constructor_refusal's option),
+   which [class_refusal_here] raises here. Its declared_class_names, the
+   pass before the parse, gives a result the entry binds with `let*`.
 
    A class's tokens are read here too (its parent, its methods' names,
    `this` and `super`); ClassDesugaring builds the desugared trees. *)

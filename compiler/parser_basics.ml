@@ -3,8 +3,9 @@
    layer by layer"). *)
 
 (* The parser's state and its small steps: the current token, lookahead,
-   the shared fault texts (and Property_refusal's as faults), and the lookups of a bracket's matching close
-   (a table built once, [close_indices]). The token index and the function
+   the shared fault texts (and Property_refusal's as faults), and the
+   lookups of a bracket's matching close (a table built once,
+   [close_indices]). The token index and the function
    count are plain ints (docs/GATES.md, the number divergence report): they
    count tokens of a text in memory, so they never come near 2^62. *)
 
