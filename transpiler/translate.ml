@@ -122,14 +122,23 @@ let record_alias environment (checked : Checked_type.t) =
            { ocaml_type = ocaml_module (String.sub qualified 0 at) ^ "." ^ Names.type_name environment.names (String.sub qualified (at + 1) (String.length qualified - at - 1));
              own = false; roc_name = qualified }
        | _ -> None))
-  | Applied { constructor; _ } -> (
-    (* A generic record alias, `AstLines.At(Str)`: the alias names the fields. *)
+  | Applied { constructor; arguments } -> (
+    (* A generic record alias, `AstLines.At(Str)` or another module's
+       `ParserBasics.Parsed(Str)`: the alias names the fields, and its
+       arguments are left to OCaml (`_ parsed`). *)
     match String.rindex_opt constructor '.' with
     | Some at when String.sub constructor 0 at = environment.module_name ->
       let base = String.sub constructor (at + 1) (String.length constructor - at - 1) in
-      if not (List.mem_assoc base environment.record_aliases) then None
-      else
-        own base
+      if not (List.mem_assoc base environment.record_aliases) then None else own base
+    | Some at when List.mem_assoc constructor environment.imported_aliases ->
+      let wildcards =
+        match arguments with [ _ ] -> "_ " | _ -> "(" ^ String.concat ", " (List.map (fun _ -> "_") arguments) ^ ") "
+      in
+      Some
+        { ocaml_type =
+            wildcards ^ ocaml_module (String.sub constructor 0 at) ^ "."
+            ^ Names.type_name environment.names (String.sub constructor (at + 1) (String.length constructor - at - 1));
+          own = false; roc_name = constructor }
     | _ -> None)
   | _ -> None
 
@@ -304,9 +313,9 @@ let parts (e : expression) =
   | Method_call { receiver; arguments; _ } -> receiver :: arguments
   | Field_access { record; _ } -> [ record ]
   | Binary { left; right; _ } -> [ left; right ]
-  | Not e | Negate e | Parenthesized e | Try_or_return e | Crash e -> [ e ]
+  | Not e | Negate e | Parenthesized e | Try_or_return e | Return_expression e | Crash e -> [ e ]
   | If { condition; then_branch; else_branch } -> condition :: then_branch :: Option.to_list else_branch
-  | Match { scrutinee; branches } -> scrutinee :: List.map (fun (b : branch) -> b.body) branches
+  | Match { scrutinee; branches } -> scrutinee :: List.concat_map (fun (b : branch) -> Option.to_list b.guard @ [ b.body ]) branches
   | Lambda { body; _ } -> [ body ]
   | Record { base; fields } -> Option.to_list base @ List.map (fun f -> f.value) fields
   | List_literal items | Tuple items -> items
@@ -322,7 +331,7 @@ let statement_parts (s : statement) =
    anywhere in it outside an inner lambda. *)
 let rec needs_return (e : expression) =
   match e.shape with
-  | Try_or_return _ -> true
+  | Try_or_return _ | Return_expression _ -> true
   | Lambda _ -> false
   | Block statements -> List.exists statement_needs_return statements
   | _ -> List.exists needs_return (parts e)
@@ -348,6 +357,8 @@ let rec pattern_binds (p : pattern) =
   match p.shape with
   | Binding name -> [ name ]
   | Tag_pattern { payloads; _ } | Tuple_pattern payloads -> List.concat_map pattern_binds payloads
+  | Alternatives (first :: _) -> pattern_binds first
+  | Alternatives [] | String_pattern _ -> []
   | Record_pattern fields -> List.concat_map (fun (_, bound) -> pattern_binds bound) fields
   | Wildcard | Character_pattern _ | Unread_pattern _ -> []
 
@@ -474,6 +485,11 @@ let rec pattern ?expected ?builtin environment (p : pattern) : string option =
   | Tuple_pattern items ->
     let* items = all (List.map (pattern environment) items) in
     Some (parenthesized (String.concat ", " items))
+  | String_pattern raw -> (
+    match decode_roc_text raw with Some text -> Some (Printf.sprintf "%S" text) | None -> refuse environment p String_escape)
+  | Alternatives alternatives ->
+    let* alternatives = all (List.map (pattern ?builtin environment) alternatives) in
+    Some (parenthesized (String.concat " | " alternatives))
   | Unread_pattern _ -> None
 
 (* Every assignment to a `var` inside an expression, by its Roc name. *)
@@ -714,7 +730,7 @@ let rec expression environment (e : expression) : string option =
           call [ parenthesized receiver; "~start:" ^ parenthesized start; "~len:" ^ parenthesized len ] []
         | _ -> refuse (Unknown_method { library; method_name }))
       | "sublist", _ -> refuse (Unknown_method { library; method_name })
-      | ("contains" | "starts_with"), _ -> (
+      | ("contains" | "starts_with"), _ when library = "Rlist" -> (
         match Option.bind receiver_type item_equality with
         | None -> refuse (No_item_equality receiver_type)
         | Some equality ->
@@ -829,10 +845,11 @@ let rec expression environment (e : expression) : string option =
     let builtin = builtin_called environment scrutinee in
     let scrutinee = read scrutinee in
     let branch (b : branch) =
-      let p = pattern ?builtin environment b.pattern and body = read b.body in
+      let p = pattern ?builtin environment b.pattern and guard = Option.map read b.guard and body = read b.body in
       let* p = p in
+      let* guard = match guard with None -> Some "" | Some g -> Option.map (fun g -> " when " ^ g) g in
       let* body = body in
-      Some (Printf.sprintf "| %s -> %s" p (parenthesized body))
+      Some (Printf.sprintf "| %s%s -> %s" p guard (parenthesized body))
     in
     let branches = all (List.map branch branches) in
     let* scrutinee = scrutinee in
@@ -883,6 +900,11 @@ let rec expression environment (e : expression) : string option =
     let* texts = all (List.map read items) in
     let lets, texts = in_source_order items texts in
     Some (note ^ with_lets lets ("(Rlist.of_list [ " ^ String.concat "; " texts ^ " ])"))
+  | Return_expression returned ->
+    if not environment.has_return then refuse Return_without_handler
+    else
+      let* returned = read returned in
+      Some (parenthesized (Printf.sprintf "raise (Early_return %s)" (parenthesized returned)))
   | Try_or_return inner ->
     if not environment.has_return then refuse Return_without_handler
     else
@@ -1055,7 +1077,10 @@ let rec type_text environment (t : type_expression) : string option =
     | [ one ] -> Some (one ^ " " ^ path)
     | many -> Some ("(" ^ String.concat ", " many ^ ") " ^ path))
   | Type_apply { constructor; _ } -> refuse (Unknown_type constructor)
-  | Type_function _ -> refuse Function_type_in_type
+  | Type_function { parameters; result } ->
+    let* parameters = all (List.map (type_text environment) parameters) in
+    let* result = type_text environment result in
+    Some (parenthesized (String.concat " -> " (parameters @ [ result ])))
   | Type_record fields ->
     let* fields =
       all

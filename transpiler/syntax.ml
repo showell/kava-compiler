@@ -42,6 +42,8 @@ and pattern_shape =
   | Tag_pattern of { tag : string; payloads : pattern list }  (** `Ok(x)` *)
   | Character_pattern of string  (** `'n'`, its source text, quotes and all *)
   | Tuple_pattern of pattern list  (** `(a, b)` *)
+  | String_pattern of string  (** `"class"`, its source text between the quotes *)
+  | Alternatives of pattern list  (** `A | B` *)
   | Record_pattern of (string * pattern) list
       (** `{ kind, place: p }`: each field and the pattern it binds (`kind` binds `kind`) *)
   | Unread_pattern of string
@@ -84,12 +86,13 @@ and expression_shape =
   | Record of { base : expression option; fields : field_value list }  (** [base]: `{ ..r, f: v }` *)
   | List_literal of expression list
   | Try_or_return of expression  (** `e?` *)
+  | Return_expression of expression  (** `return e` where a value is due, as a match branch *)
   | Crash of expression
   | Unread of string
 
 and string_part = Text of string | Interpolation of expression
 
-and branch = { pattern : pattern; body : expression }
+and branch = { pattern : pattern; guard : expression option; body : expression }
 
 and field_value = { label : string; value : expression }
 

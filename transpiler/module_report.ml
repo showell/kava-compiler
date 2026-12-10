@@ -16,9 +16,9 @@ let rec names_read (e : expression) =
   | Method_call { receiver; arguments; _ } -> all (receiver :: arguments)
   | Field_access { record; _ } -> names_read record
   | Binary { left; right; _ } -> all [ left; right ]
-  | Not e | Negate e | Parenthesized e | Try_or_return e | Crash e -> names_read e
+  | Not e | Negate e | Parenthesized e | Try_or_return e | Return_expression e | Crash e -> names_read e
   | If { condition; then_branch; else_branch } -> all (condition :: then_branch :: Option.to_list else_branch)
-  | Match { scrutinee; branches } -> all (scrutinee :: List.map (fun b -> b.body) branches)
+  | Match { scrutinee; branches } -> all (scrutinee :: List.concat_map (fun b -> Option.to_list b.guard @ [ b.body ]) branches)
   | Lambda { body; _ } -> names_read body
   | Block statements -> List.concat_map statement_names_read statements
   | Record { base; fields } -> all (Option.to_list base @ List.map (fun f -> f.value) fields)
