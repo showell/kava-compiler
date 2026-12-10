@@ -28,7 +28,7 @@ name its risk doesn't run.
 |---|---|---|---|
 | 1. Build | type errors, and warnings left in (warnings are errors, but for the ones the dune flags turn off, which the gate's line lists) | seconds | always |
 | 2. Tests | a builtin drifting from Roc's meaning; a compiler rule no oracle holds; a transpiler rule | under a second | always |
-| 3. Oracle compare | the port disagreeing with Roc on any corpus input; a hand-edited oracle; a token that disagrees with its source; an exception on a cut text | about 3 s | always, from the lexer lane on |
+| 3. Oracle compare | the port disagreeing with Roc on any corpus input; a hand-edited oracle; a token that disagrees with its source; an exception on a cut text; a fault text no oracle holds | about 3 s | always, from the lexer lane on |
 | 4. Generated code is fresh | a hand edit to generated OCaml, or OCaml left stale after a transpiler change | seconds | while a module is generated; none is now (every layer is cut over) |
 
 **1. Build.** `dune build`, with warnings as errors in the dune flags. The
@@ -55,11 +55,11 @@ values come from Roc's repl or Roc's source, never from the library's own
 output. test/test_compiler.ml's fault texts and positions are written by
 hand, read from the Roc's source but never run by Roc. Every fault text
 the compiler declares that kava can be given has an oracle too
-(`oracles/extra` holds an input for each the corpus never raises): all
-but three of 111. Two are "test only" in the coverage report, the NUL byte
-and a source that is not UTF-8, since kava takes its text as arguments,
-which can hold neither; their hand-written expectations are the only
-check. The third is never raised (below).
+(`oracles/extra` holds an input for each the corpus never raises), and
+gate 3's fault-text inventory holds that: all but three of 113. Two are
+"test only", the NUL byte and a source that is not UTF-8, since kava
+takes its text as arguments, which can hold neither; their hand-written
+expectations are the only check. The third is never raised (below).
 
 **3. Oracle compare.** First the digest: `driver/oracle_digest.exe` hashes
 every file under `oracles/inputs` and `oracles/extra` (its path and bytes;
@@ -117,6 +117,26 @@ cut).
 And **a time bound**: the resolved-tree compare must finish within 6 s
 (`COMPARE_BOUND_MS`, about 10 times its 0.55 s when set), so a change that
 makes the parse or the printer quadratic again fails the gate.
+
+Last, **the fault-text inventory** (`scripts/fault_texts.shale`, about
+0.4 s): each fault text `compiler/` declares (a literal a fault-making
+call takes, a fault record's `why`, one of the refusal-text functions'
+arms, or any literal starting `unsupported: ` or `SyntaxError: `, with
+the literals `^` joins to it; read as OCaml's lexer reads comments,
+strings and character literals) must start some oracle's fault line. The
+script's allowed() excuses three, exactly, each with its reason: two
+"test only", which test/test_compiler.ml must hold, and "a program that
+never ends", never raised, since the end closes the program. It fails on
+a text with no oracle and no excuse, on an excuse that matches nothing or
+that an oracle now holds, on finding no text, and on stopping. The counts
+it prints move with the code and are not held. It was the coverage
+report's section until cleanup-3; there a stop only warned, and from the
+lexer's rewrite (b0e1244, where `'"'` first appeared as a character
+literal the scan read as a string) to cleanup-3 it stopped unseen. Planted
+by hand when it became a gate: the character-literal rule turned off
+(the script stopped; the gate failed); `refuse_here parser "unsupported:
+a planted text"` in Parser.primary (the gate failed, naming it with "no
+oracle and no test holds it").
 
 **The policy: a layer's oracle retires once the next layer matches its
 own; the final layer's oracle stays as the end-to-end proof.** An
@@ -254,20 +274,19 @@ NumberText's texts (trees print numbers as bits).
   and the attribute values that are tags (operators, slots, spellings and
   the like), each under its node kind and field;
 - the kinds `oracles/DECLARED` lists that never appear. `DECLARED` is read
-  from the tree printer's source when the oracles are written;
-- the fault messages declared vs seen: each fault text `compiler/`
-  declares (a literal a fault-making call takes, a fault record's `why`,
-  one of the refusal-text functions' arms, or any literal starting
-  `unsupported: ` or `SyntaxError: `, with the literals `^` joins to it),
-  whether an oracle's fault line holds it, only test/test_compiler.ml does,
-  or neither. "a program that never ends" is the one never seen: the end
-  closes the program, so that refusal is never made.
+  from the tree printer's source when the oracles are written.
 
-It takes about 7 s (15 to 23 s before the token oracles retired), so
+(The fault texts declared against those seen were its section until
+cleanup-3; they are gate 3's fault-text inventory now.)
+
+It takes about 6 s (15 to 23 s before the token oracles retired), so
 `gates.shale` runs it only when asked: `shale gates.shale coverage=1`.
-Run it after refreshing the oracles or adding an input.
+Run it after refreshing the oracles or adding an input. Its findings fail
+nothing, but the script stopping fails the run, so a broken report can't
+pass for a quiet one. Planted by hand: a `fail` before its main; `shale
+gates.shale coverage=1` failed with "the coverage report stopped".
 
-Nothing here is held, and nothing fails the run. A kind that never appears
+Nothing here is held, and no finding fails the run. A kind that never appears
 means the oracles are blind there, and the fix is a program that uses it.
 That replaces the plants roc-js-interpreter keeps. When the transpiler
 exists, the report adds its refusals and its suspicion markers by kind.

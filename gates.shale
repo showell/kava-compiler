@@ -2,7 +2,8 @@
 -- the repository's root:
 --
 --   shale gates.shale              the gates and the freshness line
---   shale gates.shale coverage=1   and the coverage report too (about 7 s more)
+--   shale gates.shale coverage=1   and the coverage report too (about 6 s
+--                                  more; it fails the run only if it stops)
 --
 -- Gate 1 builds (dune; warnings are errors in the dune flags, but for the
 -- ones they turn off, which its line lists), gate 2 runs dune test (the
@@ -10,8 +11,8 @@
 -- name lint (scripts/name_lint.shale), gate 3
 -- checks the oracles' digest, compares the port's resolved trees with every
 -- oracle within a time bound (the token and unresolved-tree oracles
--- retired), checks every input's tokens against its source, and runs the
--- cut fuzz; gate 4 runs the transpiler again and requires generated/ byte
+-- retired), checks every input's tokens against its source, runs the
+-- cut fuzz and the fault-text inventory (scripts/fault_texts.shale); gate 4 runs the transpiler again and requires generated/ byte
 -- for byte (none is generated now: it says so). Any failing stops the
 -- run. The freshness line
 -- warns when the Roc parser has moved since the oracles were written, and
@@ -239,6 +240,15 @@ function main()
   end
   print("ok   2 " .. sub(summary.text, 6))
   oracle_gate()
+  -- The fault-text inventory (scripts/fault_texts.shale): every fault text
+  -- compiler/ declares has an oracle, or an excuse it names; a stop fails.
+  local texts = run({"shale", "scripts/fault_texts.shale"}, {timeout_ms = 60000, tail = 40})
+  local texts_line = re_find(texts.out, "ok   3 fault texts: [^\n]*")
+  if texts.ended ~= "exit" or texts.code ~= 0 or texts_line == nil then
+    print(texts.out)
+    fail(WHO .. ": 3 fault texts failed")
+  end
+  print(texts_line.text .. " (" .. texts.ms .. " ms)")
   fresh()
   freshness()
   -- The number divergence report's one line (docs/GATES.md): never fails.
@@ -247,7 +257,9 @@ function main()
   if COVERAGE then
     local r = run({"shale", "scripts/oracle_coverage.shale"}, {timeout_ms = 300000, tail = 200, not_re = "^── "})
     print(r.out)
-    if r.code ~= 0 then print("WARN the coverage report stopped (it fails nothing)") end
+    -- Its findings fail nothing; the script stopping fails the run, so a
+    -- broken report is never mistaken for a quiet one.
+    if r.ended ~= "exit" or r.code ~= 0 then fail(WHO .. ": the coverage report stopped") end
   else
     print("--   coverage report: shale gates.shale coverage=1")
   end
