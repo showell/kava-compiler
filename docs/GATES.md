@@ -58,14 +58,16 @@ doesn't change.
 **4. Generated code is fresh.** The generated `.ml` files are committed, so
 every translation is reviewed as a diff. The gate runs the transpiler again
 on the modules `generated/` holds, into
-`build:scratch/kava-transpile/fresh`, and requires each file byte for byte:
+`build:scratch/kava-transpile/<checkout>/fresh` (a folder of the checkout's own,
+named for its path, so two lanes' gates never share one), and requires each file byte for byte:
 that catches a hand edit, which is forbidden in `generated/`, and generated
 code a transpiler change left stale. It needs the Roc tools and a
 roc-js-interpreter checkout beside this one; without one it says so and
 skips. The cutover is per layer (docs/PLAN.md): a layer whose oracles pass
 moves to `compiler/`, where it is owned and improved by hand, and gate 4
 stops regenerating it. The lexer layer (`lexer.ml`, `token_lines.ml`) is cut
-over, so `generated/` holds nothing now and the gate's line says so.
+over; `generated/` holds the layers above it (Ast and the printer, the
+parser, the resolver), which the gate regenerates. With none left it says so.
 
 ## The freshness line, not a gate
 

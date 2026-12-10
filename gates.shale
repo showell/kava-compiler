@@ -17,6 +17,10 @@ const WHO = "gates.shale"
 const SOURCE = "repos:roc-js-interpreter"
 const MANIFEST = "oracles/MANIFEST"
 const COVERAGE = arg("coverage", false)
+-- Gate 4's scratch folder, one a checkout (named for its path, as
+-- scripts/transpile.shale names its own), so two lanes running their gates
+-- at once never write over each other's fresh run.
+const FRESH = "build:scratch/kava-transpile/" .. re_replace(real("."), "[^A-Za-z0-9]+", "-") .. "/fresh"
 
 function gate(name, argv)
   local r = run(argv, {timeout_ms = 300000, tail = 40})
@@ -87,7 +91,7 @@ function compare_oracles()
   return nil
 end
 
--- Gate 4: the transpiler run again into build:scratch/kava-transpile/fresh must give
+-- Gate 4: the transpiler run again into FRESH must give
 -- generated/ byte for byte, file for file.
 function fresh()
   if not exists(SOURCE .. "/roc-version") then
@@ -99,21 +103,21 @@ function fresh()
     print("--   4 generated code is fresh: no module is generated now (the lexer layer is cut over to compiler/)")
     return nil
   end
-  if is_dir("build:scratch/kava-transpile/fresh") then remove_tree("build:scratch/kava-transpile/fresh") end
-  mkdir("build:scratch/kava-transpile/fresh")
-  local r = run({"shale", "scripts/transpile.shale", "out=build:scratch/kava-transpile/fresh"}, {timeout_ms = 120000, tail = 40})
+  if is_dir(FRESH) then remove_tree(FRESH) end
+  mkdir(FRESH)
+  local r = run({"shale", "scripts/transpile.shale", "out=" .. FRESH}, {timeout_ms = 120000, tail = 40})
   if r.code ~= 0 then
     print(r.out)
     fail(WHO .. ": 4 generated code is fresh: the transpiler failed")
   end
-  local again = sort(glob("build:scratch/kava-transpile/fresh/*.ml"))
+  local again = sort(glob(FRESH .. "/*.ml"))
   -- The census too: a fresh run's must be the report's.
-  if read_or("build:scratch/kava-transpile/fresh/census.txt", "") ~= read_or("reports/shape_census.txt", "none") then
+  if read_or(FRESH .. "/census.txt", "") ~= read_or("reports/shape_census.txt", "none") then
     fail(WHO .. ": 4 generated code is fresh: reports/shape_census.txt differs from the census the transpiler writes now")
   end
   if #committed ~= #again then fail(WHO .. ": 4 generated code is fresh: " .. #committed .. " files in generated/, " .. #again .. " written again") end
   for p in committed do
-    local other = "build:scratch/kava-transpile/fresh/" .. basename(p)
+    local other = FRESH .. "/" .. basename(p)
     if not exists(other) or read(other) ~= read(p) then
       fail(WHO .. ": 4 generated code is fresh: " .. p .. " differs from what the transpiler writes now (a hand edit, or stale after a transpiler change)")
     end

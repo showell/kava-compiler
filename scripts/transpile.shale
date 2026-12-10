@@ -13,7 +13,8 @@
 --
 -- It runs roc-ast on each module and roc-types once on kava/roc/Kava.roc
 -- (the app that reaches the parser's eight modules and the printers), keeps their outputs in
--- build:scratch/kava-transpile/ (scratch space, outside the repository), checks both tools are the pinned Roc's
+-- build:scratch/kava-transpile/<this checkout's path> (scratch space, outside the repository,
+-- one folder a checkout so two lanes never share one), checks both tools are the pinned Roc's
 -- (roc-js-interpreter's roc-version), and prints the transpiler's refusal
 -- report and module report for each module; a module with no refusal is
 -- written to OUT_ML as its snake-case .ml (TokenLines -> token_lines.ml).
@@ -23,12 +24,12 @@ const SOURCE = "repos:roc-js-interpreter"
 const APP = "kava/roc/Kava.roc"
 const ROC_AST = "tools:roc-ast/bin/roc-ast"
 const ROC_TYPES_DIR = "tools:roc-types-"
-const OUT = "build:scratch/kava-transpile"
+const OUT = "build:scratch/kava-transpile/" .. re_replace(real("."), "[^A-Za-z0-9]+", "-")
 const CENSUS = "reports/shape_census.txt"
 const CENSUS_HEADER = "# The shape census of the layers in generated/ (transpiler/census.ml), ranked;\n# written by scripts/transpile.shale. For the improvement lane.\n"
 const MODULES = arg("modules", "")
 -- Where the generated .ml files go: generated/, or another folder (gates.shale
--- writes them to build:scratch/kava-transpile/fresh to compare).
+-- writes them to its own scratch folder's fresh/ to compare).
 -- Spelled plainly (no `./`, no trailing `/`), as Shale's paths must be; the
 -- cutover guard compares resolved paths, so a mount path to generated/
 -- is caught too.
