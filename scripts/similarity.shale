@@ -5,22 +5,29 @@
 --
 --   shale scripts/similarity.shale
 --
+-- (It reads the generated files of the latest run, which that script names
+-- in build:scratch/transpiled-trees/run<checkout>.latest.)
+--
 -- Two views, per module and in total, generated against hand:
 --
 -- 1. An idiom fingerprint: how often each idiom the hand cleanup removed or
---    added appears (the rows of IDIOMS). A transpiler pass moves its own
---    row toward the hand column (docs/PLAN.md, "Passes from the hand
---    cleanup").
--- 2. A line diff, ignoring white space (the generated code is not
---    indented): the hand lines that appear verbatim in the generated file.
---    The transpile applied port/names.txt's renames already, so the lines
---    lost are those a rename names.txt lacks, or a rewrite, changed.
+--    added appears in the code, comments left out (the rows of IDIOMS; the
+--    markers row counts the comments themselves). A transpiler pass moves
+--    its own row toward the hand column (docs/PLAN.md, "Passes from the
+--    hand cleanup"). The lines row compares unformatted generated code (no
+--    indentation, a match's arms on few lines) with formatted hand code:
+--    a rough size, not a like-for-like count.
+-- 2. The hand lines kept in a line diff's alignment, white space ignored:
+--    those the diff pairs with a generated line unchanged. A moved line
+--    counts as lost. The transpile applied port/names.txt's renames
+--    already, so a line is lost to a rename names.txt lacks, a rewrite, or
+--    a move.
 --
 -- A module with no generated file (the lexer, which the harness does not
 -- transpile) is skipped.
 
 const WHO = "scripts/similarity.shale"
-const GENERATED = "build:scratch/transpiled-trees/" .. re_replace(real("."), "[^A-Za-z0-9]+", "-") .. "/generated"
+const LATEST = "build:scratch/transpiled-trees/run" .. re_replace(real("."), "[^A-Za-z0-9]+", "-") .. ".latest"
 const MODULES = {"ast", "number_text", "parser_basics", "parser", "class_desugaring", "scope_layout", "ast_lines", "resolve"}
 -- Each row: its name, then the regular expression whose matches it counts.
 const IDIOMS = {
@@ -34,7 +41,7 @@ const IDIOMS = {
   {"Rlist.", "\\bRlist\\."},
   {"Rstr.", "\\bRstr\\."},
   {"derived _is_eq", "[a-z]_is_eq\\b"},
-  {"markers", "port-suspect"},
+  {"markers (comments)", "port-suspect"},
   {"labels ~x", "~[a-z_]+"},
 }
 
@@ -54,6 +61,36 @@ function occurrences(text, pattern)
   return n
 end
 
+-- [text] with its OCaml comments, nested ones too, left out.
+function without_comments(text)
+  local kept = {}
+  local at = 1
+  local depth = 0
+  while true do
+    local opens = find(text, "(*", at)
+    local closes = find(text, "*)", at)
+    if depth == 0 then
+      if opens == nil then
+        push(kept, sub(text, at))
+        break
+      end
+      push(kept, sub(text, at, opens - 1))
+      depth = 1
+      at = opens + 2
+    else
+      if closes == nil then break end
+      if opens ~= nil and opens < closes then
+        depth = depth + 1
+        at = opens + 2
+      else
+        depth = depth - 1
+        at = closes + 2
+      end
+    end
+  end
+  return join(kept, "")
+end
+
 function column(s, width)
   local t = tostring(s)
   while #t < width do t = t .. " " end
@@ -61,24 +98,27 @@ function column(s, width)
 end
 
 function main()
-  if not exists(GENERATED) then fail(WHO .. ": no " .. GENERATED .. ": run scripts/transpiled_trees.shale first") end
+  if not exists(LATEST) then fail(WHO .. ": no " .. LATEST .. ": run scripts/transpiled_trees.shale first") end
+  local GENERATED = trim(read(LATEST))
   local modules = {}
   local texts = {}
   for m in MODULES do
     local g = GENERATED .. "/" .. m .. ".ml"
     if exists(g) then
       push(modules, m)
-      texts[m] = {generated = read(g), hand = read("compiler/" .. m .. ".ml")}
+      local generated = read(g)
+      local hand = read("compiler/" .. m .. ".ml")
+      texts[m] = {generated = generated, hand = hand, generated_code = without_comments(generated), hand_code = without_comments(hand)}
     end
   end
   print("Idioms, generated/hand (" .. GENERATED .. " against compiler/):")
-  local header = column("", 18)
+  local header = column("", 20)
   for m in modules do header = header .. column(sub(m, 1, 12), 13) end
   print(header .. "total")
   local rows = {{"lines", ""}}
   for idiom in IDIOMS do push(rows, idiom) end
   for row in rows do
-    local line = column(row[1], 18)
+    local line = column(row[1], 20)
     local tg = 0
     local th = 0
     for m in modules do
@@ -87,9 +127,12 @@ function main()
       if row[1] == "lines" then
         g = #lines(texts[m].generated)
         h = #lines(texts[m].hand)
-      else
+      elseif row[1] == "markers (comments)" then
         g = occurrences(texts[m].generated, row[2])
         h = occurrences(texts[m].hand, row[2])
+      else
+        g = occurrences(texts[m].generated_code, row[2])
+        h = occurrences(texts[m].hand_code, row[2])
       end
       tg = tg + g
       th = th + h
@@ -98,7 +141,7 @@ function main()
     print(line .. tg .. "/" .. th)
   end
   print("")
-  print("Hand lines found verbatim in the generated file (white space ignored):")
+  print("Hand lines kept in the diff's alignment, white space ignored (a moved line counts as lost):")
   local kept = 0
   local all = 0
   for m in modules do
@@ -106,7 +149,10 @@ function main()
       real(GENERATED .. "/" .. m .. ".ml"), real("compiler/" .. m .. ".ml")}, {timeout_ms = 30000, tail = 3})
     local w = words(r.out)
     local hand = #lines(texts[m].hand)
-    local same = hand - parse_int(w[1])
+    -- Identical files: numstat prints nothing, and every line is kept.
+    local added = 0
+    if #w > 0 then added = parse_int(w[1]) end
+    local same = hand - added
     kept = kept + same
     all = all + hand
     print(column(m, 18) .. same .. " of " .. hand .. " (" .. (100 * same) // hand .. "%)")
