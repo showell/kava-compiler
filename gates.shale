@@ -225,13 +225,19 @@ function main()
   gate("1 build", {"dune", "build"})
   print("--   1 warnings off: " .. warnings_off())
   gate("2 tests (dune test: support library, compiler, transpiler)", {"dune", "test", "--force"})
-  -- The name lint (scripts/name_lint.shale): a gate, fast and exact.
-  local names = run({"shale", "scripts/name_lint.shale"}, {timeout_ms = 60000, tail = 40, not_re = "^── "})
-  if names.code ~= 0 then
+  -- The name lint (scripts/name_lint.shale): a gate, fast; its header
+  -- says exactly what it reads and what it leaves out.
+  local names = run({"shale", "scripts/name_lint.shale"}, {timeout_ms = 60000, tail = 40})
+  if names.ended ~= "exit" or names.code ~= 0 then
     print(names.out)
     fail(WHO .. ": 2 name lint failed")
   end
-  print("ok   2 " .. sub(trim(names.out), 6))
+  local summary = re_find(names.out, "ok   name lint: [^\n]*")
+  if summary == nil then
+    print(names.out)
+    fail(WHO .. ": 2 name lint printed no summary")
+  end
+  print("ok   2 " .. sub(summary.text, 6))
   oracle_gate()
   fresh()
   freshness()

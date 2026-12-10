@@ -40,11 +40,17 @@ No formatter gate: generated code gets its layout from the transpiler.
 
 **2. Tests.** `dune test`: the support library's (test/test_roc.ml), the
 hand-owned compiler's (test/test_compiler.ml) and the transpiler's
-(test/test_transpiler.ml). Then the name lint (scripts/name_lint.shale):
-over compiler/ and driver/, an is_/has_/can_ binding carries `: bool`, and
-no name ends in a preposition or starts with a negative, but for the
-entry points its ALLOWED list holds for the owner, each with its reason;
-its header says the rules and its commit records the plant. test/test_roc.ml's expected
+(test/test_transpiler.ml). Then the name lint (scripts/name_lint.shale),
+over every .ml under compiler/ and driver/: a binding at a line's start
+(`let`, `let rec`, `and`) named is_/has_/can_ declares `: bool` as its
+head's own result type (the compiler then checks it), and a record field
+so named is `bool`; no such binding ends in _of/_for/_to/_from/_in or
+starts with not_/no_/non_, and no constructor starts with No_/Not_/Non_.
+Its allowed() holds the owner's names, each by file and name with its
+reason, and fails on an entry that names nothing. It fails when it reads
+no file. Its header lists what it does not read (a second binding on a
+line, `fun` parameters, labelled arguments); its commits record the
+plants. test/test_roc.ml's expected
 values come from Roc's repl or Roc's source, never from the library's own
 output. test/test_compiler.ml's fault texts and positions are written by
 hand, read from the Roc's source but never run by Roc. Every fault text
