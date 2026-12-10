@@ -66,7 +66,7 @@ let binary_level parser (operators : operator_spelling list) operand : Ast.expre
     match List.find_opt (fun spelled -> current.kind = Punct spelled.punct) operators with
     | Some spelled ->
       let right, after = operand (next_state state) in
-      more (Ast.Binary (spelled.operator, built, right, position_of_token current)) after
+      more (Ast.Binary (spelled.operator, built, right, current.position)) after
     | None -> (built, state)
   in
   let first, after = operand parser in
@@ -162,7 +162,7 @@ let rec statement parser : Ast.statement * state =
     | Name "let" -> declaration parser Ast.Let
     | Name "const" -> declaration parser Ast.Const
     | Name "function" ->
-      let definition, after = function_rest (next_state parser) (position_of_token current) Declared in
+      let definition, after = function_rest (next_state parser) (current.position) Declared in
       (Ast.Function_declaration (definition, Ast.Unresolved), after)
     | Name "if" -> if_statement parser
     | Name "while" ->
@@ -190,7 +190,7 @@ let rec statement parser : Ast.statement * state =
       let onward = next_state parser in
       if (current_token onward).before = New_line then refuse_here onward "SyntaxError: Illegal newline after throw";
       let value, after = expression onward in
-      (Ast.Throw (value, position_of_token current), or_fault (end_of_statement after))
+      (Ast.Throw (value, current.position), or_fault (end_of_statement after))
     | Name "break" -> jump parser Breaking
     | Name "continue" -> jump parser Continuing
     | _ ->
@@ -282,7 +282,7 @@ and class_body parser parent : Class_desugaring.class_body * state =
       | In_static ->
         if List.mem_assoc key statics then refuse (Two_statics key);
         more state ~constructor ~methods ~statics:((key, written) :: statics) ~supers
-      | No_receiver -> invalid_arg "Parser.class_body: a member's parse lost the receiver it was given"
+      | Outside_class -> invalid_arg "Parser.class_body: a member's parse lost the receiver it was given"
     end
   in
   more parser ~constructor:Class_desugaring.Default ~methods:[] ~statics:[] ~supers:[]
@@ -504,10 +504,10 @@ and postfix parser : Ast.expression * state =
 and call_or_member parser : Ast.expression * state =
   let rec more built state ~optional =
     let current = current_token state in
-    let site = position_of_token current in
+    let site = current.position in
     match current.kind with
     | Punct "." ->
-      let key, after = or_fault (name_after_dot (next_state state)) in
+      let key, after = or_fault (property_name (next_state state)) in
       more (Class_desugaring.member_of state ~receiver:built ~key ~position:site) after ~optional
     | Punct "?." -> (
       let onward = next_state state in
@@ -562,7 +562,7 @@ and expression parser : Ast.expression * state =
 and primary parser : Ast.expression * state =
   or_fault (refuse_unsupported_word parser);
   let current = current_token parser in
-  let site = position_of_token current in
+  let site = current.position in
   let after = next_state parser in
   match current.kind with
   | Name "this" -> or_fault (Class_desugaring.this_expression parser)
@@ -627,7 +627,7 @@ and function_rest parser position naming : Ast.function_definition * state =
         (Some name, after)
       | _ -> ( match naming with Declared -> refuse_here parser "a function declaration without a name" | Expressed -> (None, parser))
     in
-    let parameters, after_parameters = parameter_list { after_name with receiver = No_receiver } in
+    let parameters, after_parameters = parameter_list { after_name with receiver = Outside_class } in
     let definition, after = function_body after_parameters ~name ~parameters ~position ~functions_before:after_name.functions in
     (definition, { after with receiver = parser.receiver })
   end
@@ -636,10 +636,10 @@ and function_rest parser position naming : Ast.function_definition * state =
 and new_callee parser : Ast.expression * state =
   let rec more built state =
     let current = current_token state in
-    let site = position_of_token current in
+    let site = current.position in
     match current.kind with
     | Punct "." ->
-      let key, after = or_fault (name_after_dot (next_state state)) in
+      let key, after = or_fault (property_name (next_state state)) in
       more (Ast.Member (built, key, site)) after
     | Punct "[" ->
       let key, after_key = expression (next_state state) in
@@ -671,7 +671,7 @@ and object_rest parser : Ast.expression * state =
    name alone. *)
 and property parser : Ast.property * state =
   let current = current_token parser in
-  let site = position_of_token current in
+  let site = current.position in
   let next = (next_token parser).kind in
   let key =
     match current.kind with
@@ -689,7 +689,7 @@ and property parser : Ast.property * state =
     let value, after = assignment (next_state after_key) in
     ({ key = key; value = with_name_given value key }, after)
   else if is_punct after_key "(" then
-    let parameters, after_parameters = parameter_list { after_key with receiver = No_receiver } in
+    let parameters, after_parameters = parameter_list { after_key with receiver = Outside_class } in
     let definition, after = function_body after_parameters ~name:(Some key) ~parameters ~position:site ~functions_before:after_key.functions in
     ({ key = key; value = Ast.Function definition }, { after with receiver = parser.receiver })
   else
@@ -714,7 +714,7 @@ and super_expression parser : Ast.expression * state =
   | In_method ({ parent = Extends parent; _ } as code) ->
     if is_punct after "." then or_fault (Class_desugaring.super_method parser ~code ~parent) else refuse Super_unexpected
   | In_static -> refuse Super_in_static
-  | Constructing { parent = Base; _ } | In_method { parent = Base; _ } | No_receiver -> refuse Super_unexpected
+  | Constructing { parent = Base; _ } | In_method { parent = Base; _ } | Outside_class -> refuse Super_unexpected
 
 (* `super(arguments)` in a constructor: the parent's constructor called
    with `this` first. *)
@@ -788,7 +788,7 @@ and object_pattern parser mode : Ast.pattern * state =
     end
     else begin
       let current = current_token state in
-      let site = position_of_token current in
+      let site = current.position in
       let key =
         match current.kind with
         | Name text | Text text -> text

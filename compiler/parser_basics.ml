@@ -10,7 +10,10 @@
 
 type enclosure = Looping | Switching | Loop_label of string | Block_label of string
 
-type parsed_class = { name : string; class_names : string list; methods : string list; statics : string list }
+(* A class the parser has read: its name, its lineage (its name, then its
+   ancestors', nearest first), its instances' methods and its static
+   methods. *)
+type parsed_class = { name : string; lineage : string list; methods : string list; statics : string list }
 
 type parent = Base | Extends of parsed_class
 
@@ -19,7 +22,7 @@ type parent = Base | Extends of parsed_class
    (in a constructor), and each `super.method` called (in a method). *)
 type class_code = { parent : parent; this_used : bool; super_called : bool; supers : string list }
 
-type receiver = No_receiver | Constructing of class_code | In_method of class_code | In_static
+type receiver = Outside_class | Constructing of class_code | In_method of class_code | In_static
 
 (* The tokens are an array, read once per lookahead; the lexer gives a
    list, and the parser converts it once (Parser.unresolved_program_of).
@@ -66,7 +69,7 @@ let start (tokens : Lexer.token list) ~(class_names : string list) : state =
   let tokens = Array.of_list tokens in
   let count = Array.length tokens in
   if count > 0 && tokens.(count - 1).kind = End then
-    { tokens; closes = bracket_closes tokens; token_index = 0; functions = 0; enclosing = []; class_names; classes = []; receiver = No_receiver }
+    { tokens; closes = bracket_closes tokens; token_index = 0; functions = 0; enclosing = []; class_names; classes = []; receiver = Outside_class }
   else invalid_arg "Parser_basics.start: the tokens must end with End"
 
 type refusal = Accessors | Generators | Computed_names | Private_names | Colon_expected
@@ -109,9 +112,7 @@ let is_punct parser text = (current_token parser).kind = Punct text
 
 let is_word parser text = (current_token parser).kind = Name text
 
-let position_of_token (current : Lexer.token) = current.position
-
-let current_position parser = position_of_token (current_token parser)
+let current_position parser = (current_token parser).position
 
 let fault_here parser why : Lexer.fault = { why; position = (current_token parser).position }
 
@@ -204,10 +205,10 @@ let matching_close (parser : state) =
   else invalid_arg "Parser_basics.matching_close: the current token opens no bracket"
 
 (* Whether the token after the current bracket's match is [kind]. *)
-let after_close_is parser (kind : Lexer.token_kind) =
+let close_followed_by parser (kind : Lexer.token_kind) =
   match token_at parser (matching_close parser + 1) with Some current -> current.kind = kind | None -> false
 
-let is_pattern_assignment parser = (is_punct parser "[" || is_punct parser "{") && after_close_is parser (Punct "=")
+let is_pattern_assignment parser = (is_punct parser "[" || is_punct parser "{") && close_followed_by parser (Punct "=")
 
 (* The state after a binding: past a bracketed pattern's close (never past
    the end token), or past one name. *)
@@ -219,7 +220,7 @@ let after_binding (parser : state) =
 let is_arrow_start parser =
   match (current_token parser).kind with
   | Name _ -> (next_token parser).kind = Punct "=>"
-  | Punct "(" -> after_close_is parser (Punct "=>")
+  | Punct "(" -> close_followed_by parser (Punct "=>")
   | _ -> false
 
 let refuse_operator parser (puncts : string list) why =
@@ -237,7 +238,7 @@ let refusal_text refusal =
 
 let refusal_here parser refusal : ('a, Lexer.fault) result = Error (fault_here parser (refusal_text refusal))
 
-let name_after_dot parser : (string * state, Lexer.fault) result =
+let property_name parser : (string * state, Lexer.fault) result =
   match (current_token parser).kind with
   | Name text -> Ok (text, next_state parser)
   | Punct "#" -> refusal_here parser Private_names

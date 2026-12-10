@@ -194,7 +194,7 @@ let super_key parent method_name = "\195\190super " ^ parent ^ " " ^ method_name
 let super_method (parser : Parser_basics.state) ~(code : Parser_basics.class_code) ~(parent : Parser_basics.parsed_class) :
     (Ast.expression * Parser_basics.state, Lexer.fault) result =
   let site = Parser_basics.current_position parser in
-  Result.bind (Parser_basics.name_after_dot (Parser_basics.next_state (Parser_basics.next_state parser))) (fun (method_name, after) ->
+  Result.bind (Parser_basics.property_name (Parser_basics.next_state (Parser_basics.next_state parser))) (fun (method_name, after) ->
       if List.mem method_name parent.methods then
         let named = { code with supers = code.supers @ [ method_name ] } in
         let receiver = Ast.Name ("this", Unresolved, site) in
@@ -209,7 +209,7 @@ let this_expression (parser : Parser_basics.state) : (Ast.expression * Parser_ba
   | Constructing code -> Ok (this, { after with receiver = Constructing { code with this_used = true } })
   | In_method _ -> Ok (this, after)
   | In_static -> class_refused parser This_in_static
-  | No_receiver -> class_refused parser This_outside
+  | Outside_class -> class_refused parser This_outside
 
 (* The items of [items], in order, each once. *)
 let distinct items =
@@ -223,7 +223,7 @@ let class_desugared ~name ~(parent : Parser_basics.parent) ~(body : class_body) 
   let declared text init : Ast.declarator = { pattern = bound text; init = Some init; position = position } in
   let this = named "this" in
   let inherited : Parser_basics.parsed_class =
-    match parent with Extends parent_class -> parent_class | Base -> { name = ""; class_names = []; methods = []; statics = [] }
+    match parent with Extends parent_class -> parent_class | Base -> { name = ""; lineage = []; methods = []; statics = [] }
   in
   let supers = distinct body.supers in
   let passed_on = Ast.Patterned { items = []; rest = Some (bound "#arguments") } in
@@ -279,7 +279,7 @@ let class_desugared ~name ~(parent : Parser_basics.parent) ~(body : class_body) 
         List.rev (List.fold_left (fun forwarded parameter -> Ast.Single (named parameter) :: forwarded) [] constructor.parameters.names) )
     | Patterned _ -> ([ "#arguments" ], passed_on, [ Ast.Spread (named "#arguments", position) ])
   in
-  let class_names = name :: inherited.class_names in
+  let lineage = name :: inherited.lineage in
   let constructs = Ast.Call (named (construct_name name), (Ast.Single this :: forwarded), position) in
   let own_table = named (methods_name name) in
   let maker : Ast.function_definition =
@@ -287,7 +287,7 @@ let class_desugared ~name ~(parent : Parser_basics.parent) ~(body : class_body) 
       parameters = { names = parameters; binding };
       names = parameters @ [ "this" ];
       statements =
-        [ Ast.Declare (Const, [ declared "this" (Instance (class_names, own_table)) ]); Expression constructs; Return this ];
+        [ Ast.Declare (Const, [ declared "this" (Instance (lineage, own_table)) ]); Expression constructs; Return this ];
       captures = false;
       form = Makes_instances;
       position = position }
@@ -305,7 +305,7 @@ let class_desugared ~name ~(parent : Parser_basics.parent) ~(body : class_body) 
       (List.map fst body.methods)
   in
   let functions = [ declared (methods_name name) methods_table; declared (construct_name name) (Function construct); declared name (Function maker) ] in
-  { parsed_class = { name; class_names; methods; statics = static_names @ kept_statics };
+  { parsed_class = { name; lineage; methods; statics = static_names @ kept_statics };
     declarators = extends @ functions @ statics @ inherited_statics }
 
 (* A member read: a class's static method by its declared name, any other
