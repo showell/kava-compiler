@@ -638,6 +638,10 @@ let () =
   let two = loop_fn [ declare "$y" (variable "x"); declare "$z" (variable "x"); while_loop (variable "c") [ assign "$y" (variable "z"); assign "$z" (variable "y") ]; node (Expression_statement (ok_of (variable "$z"))) ] in
   check "two carried vars are both parameters" (contains_text two "let rec loop_1 y z =");
   check "a var read after the loop is read in the continuation" (contains_text two "else (Ok (z))");
+  let read_inside_named name = loop_fn [ declare "$y" (variable "x"); let_of name (variable "x"); while_loop (variable "c") [ assign "$y" (variable name) ]; node (Expression_statement (ok_of (variable "$y"))) ] in
+  check "a Roc loop_1 read inside the loop: the local function is loop_1'"
+    (let t = read_inside_named "loop_1" in contains_text t "let rec loop_1' y =" && contains_text t "loop_1' y" && not (contains_text t "let rec loop_1 "));
+  check "a Roc w there: loop_1" (let t = read_inside_named "w" in contains_text t "let rec loop_1 y =" && not (contains_text t "loop_1'"));
   let read_inside = loop_fn [ declare "$y" (variable "x"); let_of "w" (variable "x"); while_loop (variable "c") [ assign "$y" (variable "w") ]; node (Expression_statement (ok_of (variable "$y"))) ] in
   check "a value only read inside is no parameter" (contains_text read_inside "let rec loop_1 y =");
   let escaping =
@@ -1221,6 +1225,11 @@ let () =
      contains_text t "let evaluated_1 = " && not (contains_text t "'"));
   check "a Roc tried_1 beside a `?`: the let* is tried_1'"
     (let t = tried_beside (variable "tried_1") in contains_text t "let* tried_1' = " && contains_text t "(tried_1, tried_1')");
+  let beside_binder parameter =
+    definition_text (node (Tuple [ call "g" [ variable "a" ]; call "g" [ variable "b" ]; node (Lambda { parameters = [ node (Binding parameter) ]; body = variable "x" }) ])) in
+  check "a Roc binder evaluated_1, never read: the let is evaluated_1'"
+    (let t = beside_binder "evaluated_1" in contains_text t "let evaluated_1' = " && not (contains_text t "let evaluated_1 = "));
+  check "a binder named otherwise: evaluated_1" (let t = beside_binder "z" in contains_text t "let evaluated_1 = " && not (contains_text t "evaluated_1'"));
   check "with no such Roc name: tried_1" (let t = tried_beside (variable "a") in contains_text t "let* tried_1 = " && not (contains_text t "'"));
   let tuple_compare first =
     let at line (x : expression) = node ~line x.shape in
