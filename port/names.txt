@@ -116,3 +116,6 @@ ParserBasics.advance next_state
 ParserBasics.inside state_inside
 ParserBasics.outside state_outside
 ParserBasics.token current_token
+ParserBasics.where_of position_of_token
+ParserBasics.here current_position
+ParserBasics.token_after next_token

@@ -622,6 +622,10 @@ let rec expression environment (e : expression) : string option =
   | Integer raw -> (
     match checked_type environment e with
     | Some (Named ("U8" | "U32" | "U64" | "I64")) -> Some raw
+    | Some (Named "Dec") ->
+      (* A number Roc defaults to Dec is an int while every use is a whole
+         literal, `+`, `-` or a comparison; any other use is refused there. *)
+      Some (marker environment "dec-as-int" e "Roc's Dec default, used only as a whole number" ^ raw)
     | Some (Named "F64") -> Some (raw ^ ".")
     | Some other -> refuse (Literal_of_type other)
     | None -> refuse Untyped_literal)
@@ -806,6 +810,7 @@ let rec expression environment (e : expression) : string option =
       match (operand_type, operator) with
       | Some (Named t), _ when number_module t <> None -> number_module t
       | Some (Named "Str"), (Equal | Not_equal) -> Some "Rstr"
+      | Some (Named "Dec"), (Plus | Minus | Equal | Not_equal | Less | Less_or_equal | Greater | Greater_or_equal) -> Some "I64"
       | _ -> None
     in
     (* `==` on a nominal type is its own is_eq. *)

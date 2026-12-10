@@ -26,7 +26,7 @@ let node ?(line = 0) shape =
 
 let weights =
   [ ("keyword-rename", 1); ("long-function", 4); ("deep-nesting", 3); ("return-exception", 1);
-    ("default-on-missing", 3); ("checked-u64-sub", 2); ("append-in-loop", 2); ("fragment", 8); ("unit-as-data", 2); ("bare-preposition-name", 1); ("record-as-named-arguments", 2); ("unread-field", 2) ]
+    ("default-on-missing", 3); ("checked-u64-sub", 2); ("append-in-loop", 2); ("fragment", 8); ("unit-as-data", 2); ("bare-preposition-name", 1); ("record-as-named-arguments", 2); ("unread-field", 2); ("dec-as-int", 2) ]
 
 (* An environment for module M; [types] are `(line, checked type)` pairs. *)
 let environment ?(types = []) ?(groups = []) () =
@@ -529,5 +529,14 @@ let () =
   check "`if c { return x }` and the rest is an if with the rest as its else" (contains_text early "(if c then" && contains_text early "else " && not (contains_text early "Early_return"));
   let in_loop_try = text_of_definition (try_fn (node (Block [ node (For { item = node (Binding "item"); items = variable "xs"; body = node (Block [ node (Expression_statement (node (Try_or_return (variable "item")))) ]) }); node (Expression_statement (ok_of (variable "x"))) ]))) in
   check "a `?` in a loop keeps the Early_return exception" (contains_text in_loop_try "Early_return");
+  (* Dec as int: whole literals, `+`, `-`, comparisons; a product is refused. *)
+  let dec_literal = node ~line:8 (Integer "0") in
+  check "a Dec literal is an int with a marker" (let t = text_of ~types:[ (8, "Dec") ] dec_literal in contains_text t "dec-as-int" && contains_text t "0");
+  let dec_operand = node ~line:8 (Variable { qualifier = None; base = "d" }) in
+  check "Dec + is I64.plus" (contains_text (text_of ~types:[ (8, "Dec") ] (node (Binary { operator = Plus; left = dec_operand; right = variable "one" }))) "I64.plus");
+  check "Dec * is refused"
+    (let environment = environment ~types:[ (8, "Dec") ] () in
+     ignore (Translate.expression environment (node (Binary { operator = Times; left = dec_operand; right = variable "one" })));
+     kinds environment = [ Refusal.Operator_on_type (Some (Checked_type.Named "Dec")) ]);
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1
