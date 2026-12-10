@@ -18,6 +18,13 @@ and the generated code is never edited by hand.
   implements exactly these. A builtin missing from the list is missing from
   the library, so code that calls one fails to compile.
 - `test/`: a test for each builtin, edge cases included.
+- `oracles/`: what the Roc compiler's front end prints for the parser's
+  corpus (tokens, the tree before and after name resolution), which the
+  port is held to byte for byte; `oracles/README.md` says the layout.
+- `scripts/refresh_oracles.shale` writes the oracles again from a
+  roc-js-interpreter checkout; `scripts/oracle_coverage.shale` reports
+  which token and node kinds they reach.
+- `docs/PLAN.md`: the plan for the port. `docs/GATES.md`: the gates.
 
 ## Building
 
@@ -26,7 +33,11 @@ With OCaml 4.14 and dune 3.14, standard library only:
     dune build
     dune test
 
-Warnings are errors.
+Warnings are errors. The gates (docs/GATES.md) are a Shale script, run
+from the repository's root:
+
+    shale gates.shale
+    shale gates.shale coverage=1    with the oracles' coverage report
 
 ## Authorship
 

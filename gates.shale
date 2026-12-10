@@ -1,0 +1,73 @@
+-- gates.shale: kava-compiler's gates, the ones docs/GATES.md designs. From
+-- the repository's root:
+--
+--   shale gates.shale              the gates and the freshness line
+--   shale gates.shale coverage=1   and the coverage report too (about 25 s)
+--
+-- Gate 1 builds (dune; warnings are errors in the dune flags), gate 2 runs
+-- the support library's tests; either failing stops the run. The
+-- freshness line warns when the Roc parser has moved since the oracles
+-- were written, and never fails. Gates 3 and 4 arrive with the lexer lane.
+-- It lives at the root, beside dune-project, since it is the one entry a
+-- merge runs; scripts/ holds what runs on demand.
+
+const WHO = "gates.shale"
+const SOURCE = "repos:roc-js-interpreter"
+const MANIFEST = "oracles/MANIFEST"
+const COVERAGE = arg("coverage", false)
+
+function gate(name, argv)
+  local r = run(argv, {timeout_ms = 300000, tail = 40})
+  if r.ended ~= "exit" or r.code ~= 0 then
+    print(r.out)
+    fail(WHO .. ": " .. name .. " failed")
+  end
+  print("ok   " .. name .. " (" .. r.ms .. " ms)")
+  return nil
+end
+
+-- The freshness line: whether a watched module differs between the
+-- manifest's commit and roc-js-interpreter's master.
+function freshness()
+  local commit = nil
+  local watched = {}
+  for l in lines(trim(read(MANIFEST))) do
+    local parts = split(l, "\t")
+    if parts[1] == "commit" then commit = parts[2] end
+    if parts[1] == "watched" then push(watched, parts[2]) end
+  end
+  if commit == nil or #watched == 0 then fail(WHO .. ": " .. MANIFEST .. " names no commit or no watched module") end
+  if not exists(SOURCE .. "/roc-version") then
+    print("skip freshness: no roc-js-interpreter checkout at " .. SOURCE)
+    return nil
+  end
+  local argv = {"git", "diff", "--quiet", commit, "master", "--"}
+  for w in watched do push(argv, w) end
+  local r = run(argv, {cwd = SOURCE, timeout_ms = 30000, tail = 5})
+  if r.code == 0 then
+    print("ok   oracles fresh: the Roc parser is as at " .. sub(commit, 1, 8))
+  elseif r.code == 1 then
+    print("WARN the Roc parser moved; run scripts/refresh_oracles.shale")
+  else
+    print("WARN freshness unknown: git diff " .. sub(commit, 1, 8) .. " master failed: " .. trim(r.out))
+  end
+  return nil
+end
+
+function main()
+  gate("1 build", {"dune", "build"})
+  gate("2 support library tests", {"dune", "test", "--force"})
+  print("--   3 oracle compare: not yet: no OCaml parser")
+  print("--   4 generated code is fresh: not yet: no OCaml parser")
+  freshness()
+  if COVERAGE then
+    local r = run({"shale", "scripts/oracle_coverage.shale"}, {timeout_ms = 300000, tail = 200, not_re = "^── "})
+    print(r.out)
+    if r.code ~= 0 then print("WARN the coverage report stopped (it fails nothing)") end
+  else
+    print("--   coverage report: shale gates.shale coverage=1")
+  end
+  return nil
+end
+
+main()

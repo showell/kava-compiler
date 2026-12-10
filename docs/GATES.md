@@ -1,7 +1,8 @@
 # The gates
 
 Four gates and one report, run by one script, `gates.shale` at the
-repository's root, in under a minute. Every gate names the risk it covers,
+repository's root (beside `dune-project`, as the one entry a merge runs;
+`scripts/` holds what runs on demand), in under a minute. Every gate names the risk it covers,
 what it costs and when it runs. A check that can't name its risk doesn't
 run.
 
@@ -66,13 +67,19 @@ cutover.
 
 ## The coverage report, not a gate
 
-`scripts/oracle_coverage.shale`, which `gates.shale` runs, reads the oracle
-files alone and prints:
+`scripts/oracle_coverage.shale` reads the oracle files alone and prints:
 
-- each token kind and each tree node kind, with its count across all the
-  oracles, and the attribute values that are tags (operators, slots,
-  spellings and the like), with theirs;
-- the kinds the formats declare that never appear.
+- each token kind (from the `.tokens` oracles) and each tree node kind
+  (from the resolved `.tree` oracles; an unresolved tree holds the same
+  nodes), with its count, and the attribute values that are tags
+  (operators, slots, spellings and the like), each under its node kind and
+  field;
+- the kinds `oracles/DECLARED` lists that never appear. `DECLARED` is read
+  from the printers' source when the oracles are written.
+
+It takes 15 to 23 s, a third of the minute, so `gates.shale` runs it
+only when asked: `shale gates.shale coverage=1`. Run it after refreshing
+the oracles or adding an input.
 
 Nothing here is held, and nothing fails the run. A kind that never appears
 means the oracles are blind there, and the fix is a program that uses it.
