@@ -88,5 +88,41 @@ let () =
   check "the parser starts on tokens that end with End" (Parser_basics.is_end (Parser_basics.next_state (Parser_basics.start tokens ~class_names:Roc.Rlist.empty)));
   check "tokens without End are refused"
     (match Parser_basics.start (Roc.Rlist.drop_last tokens 1) ~class_names:Roc.Rlist.empty with _ -> false | exception Roc.Crash.Crash _ -> true);
+  (* The parser's fault boundary: a fault raised deep in the parse comes out
+     of Parser.unresolved_program_of as its result, with its text and
+     position, and no exception escapes. Each refusal beside its accepted
+     near miss. *)
+  let outcome text =
+    match Parser.unresolved_program_of text with
+    | Ok _ -> "parsed"
+    | Error (fault : Lexer.fault) -> Printf.sprintf "%d:%d %s" fault.position.line fault.position.column fault.why
+    | exception escaped -> "escaped: " ^ Printexc.to_string escaped
+  in
+  let check_outcome name text expected =
+    let actual = outcome text in
+    check (Printf.sprintf "%s (%s gave %s)" name text actual) (actual = expected)
+  in
+  check_outcome "a name declared twice in a loop's block" "while (x) { let a = 1; let a = 2; }"
+    "1:28 SyntaxError: Identifier 'a' has already been declared";
+  check_outcome "a name declared once and assigned in a loop's block" "while (x) { let a = 1; a = 2; }" "parsed";
+  check_outcome "two defaults in a switch inside a function expression" "let f = function () { switch (x) { default: default: } };"
+    "1:45 SyntaxError: More than one default clause in switch statement";
+  check_outcome "a case and a default in a switch inside a function expression" "let f = function () { switch (x) { case 1: default: } };" "parsed";
+  check_outcome "a break in an arrow function inside a loop" "while (x) { (() => { break; })(); }" "1:22 SyntaxError: Illegal break statement";
+  check_outcome "a break in a loop in an arrow function" "while (x) { (() => { while (y) { break; } })(); }" "parsed";
+  check_outcome "a try with neither catch nor finally" "try {} x();" "1:8 SyntaxError: Missing catch or finally after try";
+  check_outcome "a try with finally" "try {} finally {} x();" "parsed";
+  check_outcome "a do loop without its while" "do x(); until (y);" "1:9 expected `while` after a `do` loop's body";
+  check_outcome "a do loop with its while" "do x(); while (y);" "parsed";
+  check_outcome "a block that never ends" "{ let a = 1;" "1:13 a block that never ends (expected `}`)";
+  check_outcome "a block that ends" "{ let a = 1; }" "parsed";
+  check_outcome "a catch binding declared again in its block" "try {} catch (e) { let e = 1; }" "1:8 SyntaxError: Identifier 'e' has already been declared";
+  check_outcome "a catch binding assigned in its block" "try {} catch (e) { e = 1; }" "parsed";
+  check_outcome "a label declared twice" "a: a: while (x) {}" "1:4 SyntaxError: Label 'a' has already been declared";
+  check_outcome "two labels" "a: b: while (x) { continue a; }" "parsed";
+  check_outcome "a for-of binding repeated" "for (const [a, a] of x) {}" "1:12 SyntaxError: Identifier 'a' has already been declared";
+  check_outcome "a for-of binding" "for (const [a, b] of x) {}" "parsed";
+  check_outcome "the lexer's fault, before the parse" "let s = \"open;" "1:9 a string that never ends";
+  check_outcome "a class named twice, before the parse" "class A {} class A {}" "1:18 unsupported: two classes named `A`";
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

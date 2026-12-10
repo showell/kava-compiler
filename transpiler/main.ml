@@ -111,12 +111,23 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
         (path, whole, final, named @ local_records, ambiguous, reached, unreachable, refusals, index))
       annotated
   in
-  (* A type the run names in a cut-over module must still be declared by
-     that module's hand-owned OCaml, under the name names.txt gives it. *)
+  (* A type the run names in a cut-over module that a target imports,
+     directly or through another module, must still be declared by that
+     module's hand-owned OCaml, under the name names.txt gives it: generated
+     code can name those types. A cut-over module no target imports (the
+     parser, for Resolve) is free to drop or rename its own types. *)
   let compiler_folder = Filename.concat (Filename.dirname port_folder) "compiler" in
+  let imports_of name =
+    match List.find_opt (fun (_, (m : Syntax.roc_module), _, _) -> m.module_name = name) read with Some (_, m, _, _) -> m.imports | None -> []
+  in
+  let rec imported_from seen = function
+    | [] -> seen
+    | name :: rest -> if List.mem name seen then imported_from seen rest else imported_from (name :: seen) (imports_of name @ rest)
+  in
+  let imported_by_targets = imported_from [] (List.concat_map imports_of targets) in
   List.iter
     (fun (_, (whole : Syntax.roc_module), _, named, _, _, _, _, _) ->
-      if List.mem whole.module_name cut_over then begin
+      if List.mem whole.module_name cut_over && List.mem whole.module_name imported_by_targets then begin
         let path = Filename.concat compiler_folder (Names.snake_case whole.module_name ^ ".ml") in
         let text = if Sys.file_exists path then In_channel.with_open_bin path In_channel.input_all else "" in
         List.iter

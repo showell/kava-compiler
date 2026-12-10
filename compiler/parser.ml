@@ -2,8 +2,35 @@
    18dec86; owned and improved by hand since (docs/PLAN.md, "The cutover,
    layer by layer"). The suspicion markers are where improvement starts. *)
 
+(* Recursive descent, one function per statement form and per precedence
+   level. A parse step takes the state at its first token and gives its
+   value and the state after it, as a pair.
+
+   Faults: a parse that fails raises [Fault] where it fails, and the one
+   entry, [unresolved_program_of], catches it and returns the fault as its
+   result. Nothing outside this module sees the exception: parser.mli does
+   not export it, and no other module raises or catches it. The modules the
+   parser calls (ParserBasics, ScopeLayout, ClassDesugaring) return their
+   faults as results, which [or_fault] raises. *)
+
 open Roc
 open Try_syntax
+open Parser_basics
+
+exception Fault of Lexer.fault
+
+(* A result's value, or its fault raised. *)
+let or_fault = function Ok value -> value | Error fault -> raise (Fault fault)
+
+(* A fault at the current token. *)
+let refuse_here parser why = raise (Fault (fault_here parser why))
+
+(* A step still written with results and a Parsed record (the expressions,
+   the functions and the classes, until their slices of the rewrite), as a
+   pair. Removed when the last of them is rewritten. *)
+let bridged parsed =
+  let { parser; value } = or_fault parsed in
+  (value, parser)
 
 type jump = Breaking | Continuing
 
@@ -20,12 +47,6 @@ type signature = { name : Rstr.t; parameters : parameters;
 at : Lexer.source_position; 
 (* port-suspect 1 bare-preposition-name: before is a preposition alone (Roc line 1025) *)
 before : int }
-
-type assigning_error = 
-(* port-suspect 2 anonymous-union-type: named for the union assigning takes as error (Roc line 1260) *)
-Not_assignment | Unsupported of Rstr.t
-
-type assigning = (Ast.assignment_operator, assigning_error) result
 
 type assigned = { tree : Ast.expression; 
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 1297) *)
@@ -51,23 +72,14 @@ type template_rest_argument =
 (* port-suspect 2 anonymous-record-type: named for the record template_rest takes as argument (Roc line 1883) *)
 { head : Rstr.t; opens : Lexer.source_position }
 
-type loop_statement_bound_unbound = 
-(* port-suspect 2 anonymous-union-type: named for the union loop_statement builds (Roc line 235) *)
-Bound of Ast.binding | Unbound
+(* A `for` loop's head: `let` or `const`, or neither. *)
+type loop_binding = Bound of Ast.binding | Unbound
 
-type jump_label_label = 
-(* port-suspect 2 anonymous-union-type: named for the union in jump_label's field label (Roc line 537) *)
-Named of Rstr.t | Unlabelled
+(* A `break` or `continue`'s label, as written. *)
+type label_name = Named of string | Unlabelled
 
-type jump_label = 
-(* port-suspect 2 anonymous-record-type: named for the record jump builds; it has the field types of ParserBasics.Parsed(a) under other names (Roc line 537) *)
-{ 
-(* port-suspect 1 bare-preposition-name: after is a preposition alone (Roc line 537) *)
-after : Parser_basics.state; label : jump_label_label }
-
-type jump_allowed_refused = 
-(* port-suspect 2 anonymous-union-type: named for the union jump builds (Roc line 545) *)
-Allowed | Refused of Rstr.t
+(* Whether a `break` or `continue` may jump where it stands. *)
+type jump_verdict = Allowed | Refused of string
 
 type unary_no_operator_operator_prefixed = 
 (* port-suspect 2 anonymous-union-type: named for the union unary builds (Roc line 1590) *)
@@ -77,25 +89,26 @@ type postfix_no_step_stepped =
 (* port-suspect 2 anonymous-union-type: named for the union postfix builds (Roc line 1619) *)
 No_step | Stepped of Ast.step
 
-let assignment_operator (kind : Lexer.token_kind) : assigning =
-(match kind with
-| Lexer.Punct ("=") -> (Ok (Ast.Set))
-| Lexer.Punct ("+=") -> (Ok (Ast.Combine (Ast.Add)))
-| Lexer.Punct ("-=") -> (Ok (Ast.Combine (Ast.Subtract)))
-| Lexer.Punct ("*=") -> (Ok (Ast.Combine (Ast.Multiply)))
-| Lexer.Punct ("/=") -> (Ok (Ast.Combine (Ast.Divide)))
-| Lexer.Punct ("%=") -> (Ok (Ast.Combine (Ast.Remainder)))
-| Lexer.Punct ("**=") -> (Ok (Ast.Combine (Ast.Power)))
-| Lexer.Punct ("<<=") -> (Ok (Ast.Combine (Ast.Shift_left)))
-| Lexer.Punct (">>=") -> (Ok (Ast.Combine (Ast.Shift_right)))
-| Lexer.Punct (">>>=") -> (Ok (Ast.Combine (Ast.Shift_right_unsigned)))
-| Lexer.Punct ("&=") -> (Ok (Ast.Combine (Ast.Bit_and)))
-| Lexer.Punct ("|=") -> (Ok (Ast.Combine (Ast.Bit_or)))
-| Lexer.Punct ("^=") -> (Ok (Ast.Combine (Ast.Bit_exclusive_or)))
-| Lexer.Punct ("&&=") -> (Ok (Ast.Logically (Ast.And)))
-| Lexer.Punct ("||=") -> (Ok (Ast.Logically (Ast.Or)))
-| Lexer.Punct ("??=") -> (Ok (Ast.Logically (Ast.Nullish)))
-| _ -> (Error (Not_assignment)))
+(* The assignment operator [kind] spells, if it spells one. *)
+let assignment_operator (kind : Lexer.token_kind) : Ast.assignment_operator option =
+  match kind with
+  | Punct "=" -> Some Set
+  | Punct "+=" -> Some (Combine Add)
+  | Punct "-=" -> Some (Combine Subtract)
+  | Punct "*=" -> Some (Combine Multiply)
+  | Punct "/=" -> Some (Combine Divide)
+  | Punct "%=" -> Some (Combine Remainder)
+  | Punct "**=" -> Some (Combine Power)
+  | Punct "<<=" -> Some (Combine Shift_left)
+  | Punct ">>=" -> Some (Combine Shift_right)
+  | Punct ">>>=" -> Some (Combine Shift_right_unsigned)
+  | Punct "&=" -> Some (Combine Bit_and)
+  | Punct "|=" -> Some (Combine Bit_or)
+  | Punct "^=" -> Some (Combine Bit_exclusive_or)
+  | Punct "&&=" -> Some (Logically And)
+  | Punct "||=" -> Some (Logically Or)
+  | Punct "??=" -> Some (Logically Nullish)
+  | _ -> None
 
 let binary_level (parser : Parser_basics.state) (level : level) (next : operand) : Parser_basics.parsed_expression =
 
@@ -200,186 +213,117 @@ end
 
 let desugared_functions : int = 2
 
-let jump (parser : Parser_basics.state) (jumping : jump) : (Ast.statement Parser_basics.parsed, Lexer.fault) result =
-begin
-let onward = (Parser_basics.next_state (parser)) in
-let name_found = (Parser_basics.current_token (onward)) in
-let ({ label = label; after = 
-(* port-suspect 1 bare-preposition-name: after is a preposition alone (Roc line 536) *)
-after; _ } : jump_label) = (match (name_found : Lexer.token).kind with
-| Lexer.Name (text) when (((( = ) ((name_found : Lexer.token).before) (Lexer.Same_line))) && ((not ((Parser_basics.is_reserved (text)))))) -> ((let evaluated_1 = Named (text) in
-let evaluated_2 = (Parser_basics.next_state (onward)) in
-({ label = evaluated_1; after = evaluated_2 } : jump_label)))
-| _ -> (({ label = Unlabelled; after = onward } : jump_label))) in
-let enclosing = (parser : Parser_basics.state).enclosing in
-let refusal = (match (jumping, label) with
-| (Breaking, Unlabelled) when (((not ((Rlist.contains ~eq:( = ) (enclosing) (Parser_basics.Looping))))) && ((not ((Rlist.contains ~eq:( = ) (enclosing) (Parser_basics.Switching)))))) -> (Refused ("SyntaxError: Illegal break statement"))
-| (Continuing, Unlabelled) when (not ((Rlist.contains ~eq:( = ) (enclosing) (Parser_basics.Looping)))) -> (Refused ("SyntaxError: Illegal continue statement: no surrounding iteration statement"))
-| (Continuing, Named (name)) when (Rlist.contains ~eq:( = ) (enclosing) (Parser_basics.Block_label (name))) -> (Refused (("SyntaxError: Illegal continue statement: '" ^ (name) ^ "' does not denote an iteration statement")))
-| (_, Named (name)) when (((not ((Rlist.contains ~eq:( = ) (enclosing) (Parser_basics.Loop_label (name)))))) && ((not ((Rlist.contains ~eq:( = ) (enclosing) (Parser_basics.Block_label (name))))))) -> (Refused (("SyntaxError: Undefined label '" ^ (name) ^ "'")))
-| _ -> (Allowed)) in
-(match refusal with
-| Refused (why) -> (Error ((Parser_basics.fault_here (parser) (why))))
-| Allowed -> (begin
-let* tried_1 = (Parser_basics.end_of_statement (after)) in
-let ended = tried_1 in
-let numbered = (match label with
-| Unlabelled -> (Ast.Unlabelled)
-| Named (name) -> (Ast.Named ((Parser_basics.label_number (enclosing) (name))))) in
-let jumped = (match jumping with
-| Breaking -> (Ast.Break (numbered))
-| Continuing -> (Ast.Continue (numbered))) in
-Ok (({ parser = ended; value = jumped } : _ Parser_basics.parsed))
-end))
-end
+(* `break` or `continue`, with its label if one follows on the same line. *)
+let jump parser jumping : Ast.statement * state =
+  let onward = next_state parser in
+  let found = current_token onward in
+  let label, after =
+    match found.kind with
+    | Name text when found.before = Same_line && not (is_reserved text) -> (Named text, next_state onward)
+    | _ -> (Unlabelled, onward)
+  in
+  let encloses enclosure = Rlist.contains ~eq:( = ) parser.enclosing enclosure in
+  let verdict =
+    match (jumping, label) with
+    | Breaking, Unlabelled when (not (encloses Looping)) && not (encloses Switching) -> Refused "SyntaxError: Illegal break statement"
+    | Continuing, Unlabelled when not (encloses Looping) -> Refused "SyntaxError: Illegal continue statement: no surrounding iteration statement"
+    | Continuing, Named name when encloses (Block_label name) ->
+      Refused ("SyntaxError: Illegal continue statement: '" ^ name ^ "' does not denote an iteration statement")
+    | _, Named name when (not (encloses (Loop_label name))) && not (encloses (Block_label name)) -> Refused ("SyntaxError: Undefined label '" ^ name ^ "'")
+    | _ -> Allowed
+  in
+  match verdict with
+  | Refused why -> refuse_here parser why
+  | Allowed ->
+    let ended = or_fault (end_of_statement after) in
+    let numbered = match label with Unlabelled -> Ast.Unlabelled | Named name -> Ast.Named (label_number parser.enclosing name) in
+    let jumped = match jumping with Breaking -> Ast.Break numbered | Continuing -> Ast.Continue numbered in
+    (jumped, ended)
 
-(* port-suspect 4 long-function: 118 lines (Roc line 73) *)
-let rec statement (parser : Parser_basics.state) : (Ast.statement Parser_basics.parsed, Lexer.fault) result =
-begin
-(if (Parser_basics.is_word (parser) ("class")) then (begin
-(class_declaration (parser))
-end)
-else (let* tried_1 = (Parser_basics.refuse_unsupported_word (parser)) in
-tried_1;
-let current = (Parser_basics.current_token (parser)) in
-(match (current : Lexer.token).kind with
-| Lexer.Punct ("{") -> (begin
-let* tried_2 = (block (parser)) in
-let parsed = tried_2 in
-Ok (({ parser = (parsed : _ Parser_basics.parsed).parser; value = Ast.Block_statement ((parsed : _ Parser_basics.parsed).value) } : _ Parser_basics.parsed))
-end)
-| Lexer.Punct (";") -> (Ok (({ parser = (Parser_basics.next_state (parser)); value = Ast.Empty } : _ Parser_basics.parsed)))
-| Lexer.Name ("let") -> ((declaration (parser) (Ast.Let)))
-| Lexer.Name ("const") -> ((declaration (parser) (Ast.Const)))
-| Lexer.Name ("function") -> (begin
-let* tried_3 = (let evaluated_1 = (Parser_basics.next_state (parser)) in
-let evaluated_2 = (Parser_basics.position_of_token (current)) in
-(function_rest (evaluated_1) (evaluated_2) (Declared))) in
-let parsed = tried_3 in
-Ok (({ parser = (parsed : _ Parser_basics.parsed).parser; value = Ast.Function_declaration ((parsed : _ Parser_basics.parsed).value, Ast.Unresolved) } : _ Parser_basics.parsed))
-end)
-| Lexer.Name ("if") -> ((if_statement (parser)))
-| Lexer.Name ("while") -> (begin
-let* tried_4 = (Parser_basics.expect_punct ((Parser_basics.next_state (parser))) ("(")) in
-let onward = tried_4 in
-let* tried_5 = (expression (onward)) in
-let test = tried_5 in
-let* tried_6 = (Parser_basics.expect_punct ((test : _ Parser_basics.parsed).parser) (")")) in
-let closed = tried_6 in
-let* tried_7 = (body_statement ((Parser_basics.state_inside (closed) (Parser_basics.Looping)))) in
-let body = tried_7 in
-Ok ((let evaluated_1 = (Parser_basics.state_outside ~inner:((body : _ Parser_basics.parsed).parser) ~outer:(parser)) in
-let evaluated_2 = (Ast.While { while_test = (test : _ Parser_basics.parsed).value; while_body = (body : _ Parser_basics.parsed).value; while_order = Ast.Test_first; while_labels = Rlist.empty }) in
-({ parser = evaluated_1; value = evaluated_2 } : _ Parser_basics.parsed)))
-end)
-| Lexer.Name ("do") -> (begin
-let* tried_8 = (body_statement ((Parser_basics.state_inside ((Parser_basics.next_state (parser))) (Parser_basics.Looping)))) in
-let body = tried_8 in
-(if (not ((Parser_basics.is_word ((body : _ Parser_basics.parsed).parser) ("while")))) then (begin
-Error ((Parser_basics.fault_here ((body : _ Parser_basics.parsed).parser) ("expected `while` after a `do` loop's body")))
-end)
-else (let* tried_9 = (Parser_basics.expect_punct ((Parser_basics.next_state ((Parser_basics.state_outside ~inner:((body : _ Parser_basics.parsed).parser) ~outer:(parser))))) ("(")) in
-let onward = tried_9 in
-let* tried_10 = (expression (onward)) in
-let test = tried_10 in
-let* tried_11 = (Parser_basics.expect_punct ((test : _ Parser_basics.parsed).parser) (")")) in
-let closed = tried_11 in
-let ended = (if (Parser_basics.is_punct (closed) (";")) then (begin
-(Parser_basics.next_state (closed))
-end)
-else (begin
-closed
-end)) in
-Ok (({ parser = ended; value = (Ast.While { while_test = (test : _ Parser_basics.parsed).value; while_body = (body : _ Parser_basics.parsed).value; while_order = Ast.Test_after; while_labels = Rlist.empty }) } : _ Parser_basics.parsed))))
-end)
-| Lexer.Name (text) when (((let evaluated_1 = ((Parser_basics.next_token (parser)) : Lexer.token).kind in
-let evaluated_2 = Lexer.Punct (":") in
-(( = ) (evaluated_1) (evaluated_2)))) && ((not ((Parser_basics.is_reserved (text)))))) -> (begin
-(labelled_statement (parser) (text))
-end)
-| Lexer.Name ("for") -> ((loop_statement (parser)))
-| Lexer.Name ("return") -> (begin
-let onward = (Parser_basics.next_state (parser)) in
-let next_token = (Parser_basics.current_token (onward)) in
-(if (((Parser_basics.is_punct (onward) (";"))) || ((((Parser_basics.is_punct (onward) ("}"))) || ((((( = ) ((next_token : Lexer.token).kind) (Lexer.End))) || ((( = ) ((next_token : Lexer.token).before) (Lexer.New_line)))))))) then (begin
-let* tried_12 = (Parser_basics.end_of_statement (onward)) in
-let ended = tried_12 in
-Ok (({ parser = ended; value = Ast.Return (Ast.Undefined) } : _ Parser_basics.parsed))
-end)
-else (begin
-let* tried_13 = (expression (onward)) in
-let parsed_expression = tried_13 in
-let* tried_14 = (Parser_basics.end_of_statement ((parsed_expression : _ Parser_basics.parsed).parser)) in
-let ended = tried_14 in
-Ok (({ parser = ended; value = Ast.Return ((parsed_expression : _ Parser_basics.parsed).value) } : _ Parser_basics.parsed))
-end))
-end)
-| Lexer.Name ("try") -> ((try_statement (parser)))
-| Lexer.Name ("switch") -> ((switch_statement (parser)))
-| Lexer.Name ("throw") -> (begin
-let onward = (Parser_basics.next_state (parser)) in
-(if (( = ) (((Parser_basics.current_token (onward)) : Lexer.token).before) (Lexer.New_line)) then (begin
-Error ((Parser_basics.fault_here (onward) ("SyntaxError: Illegal newline after throw")))
-end)
-else (begin
-let* tried_15 = (expression (onward)) in
-let parsed_expression = tried_15 in
-let* tried_16 = (Parser_basics.end_of_statement ((parsed_expression : _ Parser_basics.parsed).parser)) in
-let ended = tried_16 in
-Ok (({ parser = ended; value = Ast.Throw ((parsed_expression : _ Parser_basics.parsed).value, (Parser_basics.position_of_token (current))) } : _ Parser_basics.parsed))
-end))
-end)
-| Lexer.Name ("break") -> ((jump (parser) (Breaking)))
-| Lexer.Name ("continue") -> ((jump (parser) (Continuing)))
-| _ -> (begin
-let* tried_17 = (expression (parser)) in
-let parsed_expression = tried_17 in
-let* tried_18 = (Parser_basics.end_of_statement ((parsed_expression : _ Parser_basics.parsed).parser)) in
-let onward = tried_18 in
-Ok (({ parser = onward; value = Ast.Expression ((parsed_expression : _ Parser_basics.parsed).value) } : _ Parser_basics.parsed))
-end))))
-end
+(* One statement, chosen by its first token. A dispatcher, long because the
+   statement forms are many; each form with more than a few steps has its
+   own function. *)
+let rec statement parser : Ast.statement * state =
+  if is_word parser "class" then bridged (class_declaration parser)
+  else begin
+    or_fault (refuse_unsupported_word parser);
+    let current = current_token parser in
+    match current.kind with
+    | Punct "{" ->
+      let body, after = block parser in
+      (Ast.Block_statement body, after)
+    | Punct ";" -> (Ast.Empty, next_state parser)
+    | Name "let" -> declaration parser Ast.Let
+    | Name "const" -> declaration parser Ast.Const
+    | Name "function" ->
+      let definition, after = bridged (function_rest (next_state parser) (position_of_token current) Declared) in
+      (Ast.Function_declaration (definition, Ast.Unresolved), after)
+    | Name "if" -> if_statement parser
+    | Name "while" ->
+      let test, closed = parenthesized (next_state parser) in
+      let body, after = body_statement (state_inside closed Looping) in
+      (Ast.While { while_test = test; while_body = body; while_order = Test_first; while_labels = Rlist.empty }, state_outside ~inner:after ~outer:parser)
+    | Name "do" ->
+      let body, after_body = body_statement (state_inside (next_state parser) Looping) in
+      if not (is_word after_body "while") then refuse_here after_body "expected `while` after a `do` loop's body";
+      let test, closed = parenthesized (next_state (state_outside ~inner:after_body ~outer:parser)) in
+      let ended = if is_punct closed ";" then next_state closed else closed in
+      (Ast.While { while_test = test; while_body = body; while_order = Test_after; while_labels = Rlist.empty }, ended)
+    | Name text when (next_token parser).kind = Punct ":" && not (is_reserved text) -> labelled_statement parser text
+    | Name "for" -> loop_statement parser
+    | Name "return" ->
+      let onward = next_state parser in
+      let next = current_token onward in
+      if is_punct onward ";" || is_punct onward "}" || next.kind = End || next.before = New_line then (Ast.Return Ast.Undefined, or_fault (end_of_statement onward))
+      else
+        let value, after = bridged (expression onward) in
+        (Ast.Return value, or_fault (end_of_statement after))
+    | Name "try" -> try_statement parser
+    | Name "switch" -> switch_statement parser
+    | Name "throw" ->
+      let onward = next_state parser in
+      if (current_token onward).before = New_line then refuse_here onward "SyntaxError: Illegal newline after throw";
+      let value, after = bridged (expression onward) in
+      (Ast.Throw (value, position_of_token current), or_fault (end_of_statement after))
+    | Name "break" -> jump parser Breaking
+    | Name "continue" -> jump parser Continuing
+    | _ ->
+      let value, after = bridged (expression parser) in
+      (Ast.Expression value, or_fault (end_of_statement after))
+  end
 
-and block (parser : Parser_basics.state) : (Ast.block Parser_basics.parsed, Lexer.fault) result =
-begin
+(* Statements up to the first token [closes] accepts, which is left; the
+   end of the program before it is refused with [unended]. *)
+and statements_until parser ~closes ~unended : Ast.statement Rlist.t * state =
+  let rec more parser listed =
+    if closes parser then (Rlist.of_list (List.rev listed), parser)
+    else if is_end parser then refuse_here parser unended
+    else
+      let each, after = statement parser in
+      more after (each :: listed)
+  in
+  more parser []
 
-(* port-suspect 1 bare-preposition-name: before is a preposition alone (Roc line 570) *)
-let before = (parser : Parser_basics.state).functions in
-let* tried_1 = (Parser_basics.expect_punct (parser) ("{")) in
-let state = (tried_1) in
-let statements = (Rlist.empty) in
-let rec loop_1 state statements =
-(if (not ((Parser_basics.is_punct (state) ("}")))) then (begin
-(if (Parser_basics.is_end (state)) then (begin
-Error ((Parser_basics.fault_here (state) ("a block that never ends (expected `}`)")))
-end)
-else (let* tried_2 = (statement (state)) in
-let parsed = tried_2 in
-let state = (parsed : _ Parser_basics.parsed).parser in
-let statements = (Rlist.append (statements) ((parsed : _ Parser_basics.parsed).value)) in
-(loop_1 (state) (statements))))
-end)
-else (let* tried_3 = (Scope_layout.scoping_of (statements)) in
-Ok ((let evaluated_1 = (Parser_basics.next_state (state)) in
-let evaluated_2 = (let evaluated_2 = tried_3 in
-let evaluated_3 = (Parser_basics.capture_since (state) (before)) in
-({ block_statements = statements; block_scoping = evaluated_2; block_capture = evaluated_3 } : Ast.block)) in
-({ parser = evaluated_1; value = evaluated_2 } : _ Parser_basics.parsed)))))
-in
-loop_1 state statements
-end
+and block parser : Ast.block * state =
+  let functions_before = parser.functions in
+  let opened = or_fault (expect_punct parser "{") in
+  let statements, closing = statements_until opened ~closes:(fun state -> is_punct state "}") ~unended:"a block that never ends (expected `}`)" in
+  let scoping = or_fault (Scope_layout.scoping_of statements) in
+  ({ block_statements = statements; block_scoping = scoping; block_capture = capture_since closing functions_before }, next_state closing)
 
-and body_statement (parser : Parser_basics.state) : (Ast.statement Parser_basics.parsed, Lexer.fault) result =
-(if (Rlist.any ((Rlist.of_list [ "let"; "const"; "class" ])) ((fun word ->
-(Parser_basics.is_word (parser) (word))))) then (begin
-Error ((Parser_basics.fault_here (parser) ("SyntaxError: Lexical declaration cannot appear in a single-statement context")))
-end)
-else ((if (Parser_basics.is_word (parser) ("function")) then (begin
-Error ((Parser_basics.fault_here (parser) ("unsupported: a function declared as the lone body of `if`, `while` or `for` (put it in a block)")))
-end)
-else (begin
-(statement (parser))
-end))))
+(* The body of `if`, `while` or `for`: one statement, not a declaration. *)
+and body_statement parser : Ast.statement * state =
+  if is_word parser "let" || is_word parser "const" || is_word parser "class" then
+    refuse_here parser "SyntaxError: Lexical declaration cannot appear in a single-statement context"
+  else if is_word parser "function" then
+    refuse_here parser "unsupported: a function declared as the lone body of `if`, `while` or `for` (put it in a block)"
+  else statement parser
+
+(* `(test)`, as `if`, `while`, `do` and `switch` write it. *)
+and parenthesized parser : Ast.expression * state =
+  let opened = or_fault (expect_punct parser "(") in
+  let test, after = bridged (expression opened) in
+  (test, or_fault (expect_punct after ")"))
 
 and class_declaration (parser : Parser_basics.state) : (Ast.statement Parser_basics.parsed, Lexer.fault) result =
 begin
@@ -500,8 +444,7 @@ begin
 let ({ name = name; parameters = parameters; at = site; before = 
 (* port-suspect 1 bare-preposition-name: before is a preposition alone (Roc line 1172) *)
 before; _ } : signature) = signature in
-let* tried_1 = (block (({ (parser) with enclosing = Rlist.empty } : Parser_basics.state))) in
-let parsed_block = tried_1 in
+let parsed_block = (let value, after = block { parser with enclosing = Rlist.empty } in { parser = after; value }) in
 let* tried_2 = (Scope_layout.scope_names ((parameters).names) (((parsed_block : _ Parser_basics.parsed).value : Ast.block).block_statements)) in
 let definition = (let evaluated_4 = tried_2 in
 let evaluated_6 = (Parser_basics.capture_since ((parsed_block : _ Parser_basics.parsed).parser) (before)) in
@@ -605,7 +548,7 @@ let site = (Parser_basics.current_position (parser)) in
 let* tried_4 = (conditional (parser)) in
 let left = tried_4 in
 (match (assignment_operator (((Parser_basics.current_token ((left : _ Parser_basics.parsed).parser)) : Lexer.token).kind)) with
-| Ok (operator) -> (begin
+| Some operator -> (begin
 let* tried_5 = (target_here ((left : _ Parser_basics.parsed).parser) (({ tree = (left : _ Parser_basics.parsed).value; at = site } : assigned))) in
 let target = tried_5 in
 let* tried_6 = (assignment ((Parser_basics.next_state ((left : _ Parser_basics.parsed).parser)))) in
@@ -615,8 +558,7 @@ let value = (match target with
 | _ -> ((right : _ Parser_basics.parsed).value)) in
 Ok (({ parser = (right : _ Parser_basics.parsed).parser; value = Ast.Assign (target, operator, value, site) } : _ Parser_basics.parsed))
 end)
-| Error (Unsupported (why)) -> (Error ((Parser_basics.fault_here ((left : _ Parser_basics.parsed).parser) (why))))
-| Error (Not_assignment) -> (Ok (left)))
+| None -> (Ok (left)))
 end))))
 
 (* port-suspect 4 long-function: 46 lines (Roc line 1196) *)
@@ -1459,373 +1401,207 @@ let evaluated_2 = Ast.Object_pattern (!properties, !rest) in
 end
 with Early_return value -> value
 
-and declaration (parser : Parser_basics.state) (binding : Ast.binding) : (Ast.statement Parser_basics.parsed, Lexer.fault) result =
-begin
-let* tried_1 = (declarators ((Parser_basics.next_state (parser))) (binding)) in
-let parsed = tried_1 in
-let* tried_2 = (Parser_basics.end_of_statement ((parsed : _ Parser_basics.parsed).parser)) in
-let onward = tried_2 in
-Ok (({ parser = onward; value = Ast.Declare (binding, (parsed : _ Parser_basics.parsed).value) } : _ Parser_basics.parsed))
-end
+and declaration parser binding : Ast.statement * state =
+  let declared, after = declarators (next_state parser) binding in
+  (Ast.Declare (binding, declared), or_fault (end_of_statement after))
 
-and declarators (parser : Parser_basics.state) (binding : Ast.binding) : (Ast.declarator Rlist.t Parser_basics.parsed, Lexer.fault) result =
+(* A `let` or `const`'s declarators, up to the first that no `,` follows. *)
+and declarators parser binding : Ast.declarator Rlist.t * state =
+  let rec more parser declared =
+    let site = current_position parser in
+    let bound, after_pattern = bridged (pattern parser Declaring) in
+    let declarator, after =
+      if is_punct after_pattern "=" then
+        let value, after = bridged (assignment (next_state after_pattern)) in
+        ({ Ast.declarator_pattern = bound; declarator_init = Initialized (Scope_layout.named_for value bound); declarator_position = site }, after)
+      else if not (Scope_layout.is_leaf bound) then refuse_here after_pattern "SyntaxError: Missing initializer in destructuring declaration"
+      else if binding = Ast.Const then refuse_here after_pattern "a `const` without a value"
+      else ({ Ast.declarator_pattern = bound; declarator_init = Uninitialized; declarator_position = site }, after_pattern)
+    in
+    let declared = declarator :: declared in
+    if is_punct after "," then more (next_state after) declared else (Rlist.of_list (List.rev declared), after)
+  in
+  more parser []
 
-(* port-suspect 1 return-exception: early returns raise the function's Early_return (Roc line 609) *)
-let exception Early_return of (Ast.declarator Rlist.t Parser_basics.parsed, Lexer.fault) result in
-try
-begin
-let state = ref (parser) in
-let out = ref (Rlist.empty) in
-let more = ref (true) in
-while !more do
-begin
-let site = (Parser_basics.current_position (!state)) in
-let bound = (match (pattern (!state) (Declaring)) with Ok value -> value | Error error -> raise (Early_return (Error error))) in
-(if (Parser_basics.is_punct ((bound : _ Parser_basics.parsed).parser) ("=")) then (begin
-let parsed_expression = (match (assignment ((Parser_basics.next_state ((bound : _ Parser_basics.parsed).parser)))) with Ok value -> value | Error error -> raise (Early_return (Error error))) in
-out := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 618) *)
-(Rlist.append (!out) (({ declarator_pattern = (bound : _ Parser_basics.parsed).value; declarator_init = Ast.Initialized ((Scope_layout.named_for ((parsed_expression : _ Parser_basics.parsed).value) ((bound : _ Parser_basics.parsed).value))); declarator_position = site } : Ast.declarator)));
-state := (parsed_expression : _ Parser_basics.parsed).parser;
-()
-end)
-else ((if (not ((Scope_layout.is_leaf ((bound : _ Parser_basics.parsed).value)))) then (begin
-raise (Early_return (Error ((Parser_basics.fault_here ((bound : _ Parser_basics.parsed).parser) ("SyntaxError: Missing initializer in destructuring declaration")))))
-end)
-else ((if (( = ) (binding) (Ast.Const)) then (begin
-raise (Early_return (Error ((Parser_basics.fault_here ((bound : _ Parser_basics.parsed).parser) ("a `const` without a value")))))
-end)
-else (begin
-out := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 634) *)
-(Rlist.append (!out) (({ declarator_pattern = (bound : _ Parser_basics.parsed).value; declarator_init = Ast.Uninitialized; declarator_position = site } : Ast.declarator)));
-state := (bound : _ Parser_basics.parsed).parser;
-()
-end))))));
-(if (Parser_basics.is_punct (!state) (",")) then (begin
-state := (Parser_basics.next_state (!state));
-()
-end)
-else (begin
-more := false;
-()
-end))
-end
-done;
-Ok (({ parser = !state; value = !out } : _ Parser_basics.parsed))
-end
-with Early_return value -> value
+and if_statement parser : Ast.statement * state =
+  let test, closed = parenthesized (next_state parser) in
+  let yes, after_yes = body_statement closed in
+  if is_word after_yes "else" then
+    let no, after = body_statement (next_state after_yes) in
+    (Ast.If (test, yes, no), after)
+  else (Ast.If (test, yes, Ast.Empty), after_yes)
 
-and if_statement (parser : Parser_basics.state) : (Ast.statement Parser_basics.parsed, Lexer.fault) result =
-begin
-let* tried_1 = (Parser_basics.expect_punct ((Parser_basics.next_state (parser))) ("(")) in
-let onward = tried_1 in
-let* tried_2 = (expression (onward)) in
-let test = tried_2 in
-let* tried_3 = (Parser_basics.expect_punct ((test : _ Parser_basics.parsed).parser) (")")) in
-let closed = tried_3 in
-let* tried_4 = (body_statement (closed)) in
-let yes = tried_4 in
-(if (Parser_basics.is_word ((yes : _ Parser_basics.parsed).parser) ("else")) then (begin
-let* tried_5 = (body_statement ((Parser_basics.next_state ((yes : _ Parser_basics.parsed).parser)))) in
-let no = tried_5 in
-Ok (({ parser = (no : _ Parser_basics.parsed).parser; value = Ast.If ((test : _ Parser_basics.parsed).value, (yes : _ Parser_basics.parsed).value, (no : _ Parser_basics.parsed).value) } : _ Parser_basics.parsed))
-end)
-else (begin
-Ok (({ parser = (yes : _ Parser_basics.parsed).parser; value = Ast.If ((test : _ Parser_basics.parsed).value, (yes : _ Parser_basics.parsed).value, Ast.Empty) } : _ Parser_basics.parsed))
-end))
-end
+(* `name: statement`. A label on a loop is the loop's own; on anything else
+   it wraps the statement. *)
+and labelled_statement parser name : Ast.statement * state =
+  if Rlist.contains ~eq:( = ) parser.enclosing (Loop_label name) || Rlist.contains ~eq:( = ) parser.enclosing (Block_label name) then
+    refuse_here parser ("SyntaxError: Label '" ^ name ^ "' has already been declared");
+  let after_colon = next_state (next_state parser) in
+  let enclosure = if is_loop_start after_colon then Loop_label name else Block_label name in
+  let number = List.length (label_names parser.enclosing) in
+  let body, after = body_statement (state_inside after_colon enclosure) in
+  let labelled =
+    match body with
+    | Ast.While loop -> Ast.While { loop with while_labels = Rlist.append loop.while_labels number }
+    | Ast.For loop -> Ast.For { loop with for_labels = Rlist.append loop.for_labels number }
+    | Ast.For_of loop -> Ast.For_of { loop with for_of_labels = Rlist.append loop.for_of_labels number }
+    | other -> Ast.Labelled (number, other)
+  in
+  (labelled, state_outside ~inner:after ~outer:parser)
 
-and labelled_statement (parser : Parser_basics.state) (name : Rstr.t) : (Ast.statement Parser_basics.parsed, Lexer.fault) result =
-begin
-(if (((Rlist.contains ~eq:( = ) ((parser : Parser_basics.state).enclosing) (Parser_basics.Loop_label (name)))) || ((Rlist.contains ~eq:( = ) ((parser : Parser_basics.state).enclosing) (Parser_basics.Block_label (name))))) then (begin
-Error ((Parser_basics.fault_here (parser) (("SyntaxError: Label '" ^ (name) ^ "' has already been declared"))))
-end)
-else (let after_colon = (Parser_basics.next_state ((Parser_basics.next_state (parser)))) in
-let enclosure = (if (Parser_basics.is_loop_start (after_colon)) then (begin
-Parser_basics.Loop_label (name)
-end)
-else (begin
-Parser_basics.Block_label (name)
-end)) in
-let number = (List.length ((Parser_basics.label_names ((parser : Parser_basics.state).enclosing)))) in
-let* tried_1 = (body_statement ((Parser_basics.state_inside (after_colon) (enclosure)))) in
-let body = tried_1 in
-let labelled = (match (body : _ Parser_basics.parsed).value with
-| Ast.While (loop) -> (Ast.While (({ (loop) with while_labels = (Rlist.append ((loop : Ast.while_loop).while_labels) (number)) } : Ast.while_loop)))
-| Ast.For (loop) -> (Ast.For (({ (loop) with for_labels = (Rlist.append ((loop : Ast.for_loop).for_labels) (number)) } : Ast.for_loop)))
-| Ast.For_of (loop) -> (Ast.For_of (({ (loop) with for_of_labels = (Rlist.append ((loop : Ast.for_of_loop).for_of_labels) (number)) } : Ast.for_of_loop)))
-| other -> (Ast.Labelled (number, other))) in
-Ok (({ parser = (Parser_basics.state_outside ~inner:((body : _ Parser_basics.parsed).parser) ~outer:(parser)); value = labelled } : _ Parser_basics.parsed))))
-end
+(* `for (init; test; update) body`, or a `for ... of` (iteration_rest). *)
+and loop_statement parser : Ast.statement * state =
+  let functions_before = parser.functions in
+  let onward = or_fault (expect_punct (next_state parser) "(") in
+  let binding = if is_word onward "let" then Bound Ast.Let else if is_word onward "const" then Bound Ast.Const else Unbound in
+  let past_binding = after_binding (next_state onward) in
+  match binding with
+  | Bound binding when is_word past_binding "of" -> iteration_rest (next_state onward) binding
+  | Bound _ when is_word past_binding "in" -> refuse_here onward "unsupported: `for ... in` (use `for ... of` over Object.keys)"
+  | _ ->
+    let init, after_init =
+      match binding with
+      | Bound binding ->
+        let declared, after = declarators (next_state onward) binding in
+        (Ast.Declare (binding, declared), after)
+      | Unbound when is_punct onward ";" -> (Ast.Empty, onward)
+      | Unbound ->
+        let value, after = bridged (expression onward) in
+        (Ast.Expression value, after)
+    in
+    let past_init = or_fault (expect_punct after_init ";") in
+    let test, after_test =
+      if is_punct past_init ";" then (Ast.Always, past_init)
+      else
+        let value, after = bridged (expression past_init) in
+        (Ast.Tested value, after)
+    in
+    let past_test = or_fault (expect_punct after_test ";") in
+    let update, after_update =
+      if is_punct past_test ")" then (Ast.No_update, past_test)
+      else
+        let value, after = bridged (expression past_test) in
+        (Ast.Updated value, after)
+    in
+    let closed = or_fault (expect_punct after_update ")") in
+    let body, after_body = body_statement (state_inside closed Looping) in
+    let after = state_outside ~inner:after_body ~outer:closed in
+    let names = or_fault (Scope_layout.scope_names Rlist.empty (Rlist.of_list [ init ])) in
+    let loop : Ast.for_loop =
+      { for_labels = Rlist.empty; for_names = names; for_init = init; for_test = test; for_update = update; for_body = body;
+        for_capture = capture_since after functions_before }
+    in
+    (Ast.For loop, after)
 
-(* port-suspect 4 long-function: 69 lines (Roc line 231) *)
-and loop_statement (parser : Parser_basics.state) : (Ast.statement Parser_basics.parsed, Lexer.fault) result =
-begin
+(* A `for ... of`, from its pattern on. *)
+and iteration_rest parser binding : Ast.statement * state =
+  let site = current_position parser in
+  let bound, after_pattern = bridged (pattern parser Declaring) in
+  let names = Ast.pattern_names bound in
+  Option.iter (fun name -> raise (Fault (Scope_layout.redeclaration site name))) (Scope_layout.repeated_name names);
+  let iterable, after_iterable = bridged (assignment (next_state after_pattern)) in
+  let closed = or_fault (expect_punct after_iterable ")") in
+  let functions_before = closed.functions in
+  let body, after_body = body_statement (state_inside closed Looping) in
+  let after = state_outside ~inner:after_body ~outer:closed in
+  (* A function in the pattern's defaults captures too. *)
+  let capture = if after_pattern.functions > parser.functions then Ast.Captures else capture_since after functions_before in
+  let loop : Ast.for_of_loop =
+    { for_of_labels = Rlist.empty; for_of_binding = binding; for_of_pattern = bound; for_of_names = names; for_of_iterable = iterable;
+      for_of_body = body; for_of_capture = capture; for_of_position = site }
+  in
+  (Ast.For_of loop, after)
 
-(* port-suspect 1 bare-preposition-name: before is a preposition alone (Roc line 232) *)
-let before = (parser : Parser_basics.state).functions in
-let* tried_1 = (Parser_basics.expect_punct ((Parser_basics.next_state (parser))) ("(")) in
-let onward = tried_1 in
-let binding_word = (if (Parser_basics.is_word (onward) ("let")) then (begin
-Bound (Ast.Let)
-end)
-else ((if (Parser_basics.is_word (onward) ("const")) then (begin
-Bound (Ast.Const)
-end)
-else (begin
-Unbound
-end)))) in
-let past_binding = (Parser_basics.after_binding ((Parser_basics.next_state (onward)))) in
-(match binding_word with
-| Bound (binding) when (Parser_basics.is_word (past_binding) ("of")) -> (begin
-(iteration_rest ((Parser_basics.next_state (onward))) (binding))
-end)
-| Bound (_) when (Parser_basics.is_word (past_binding) ("in")) -> (begin
-Error ((Parser_basics.fault_here (onward) ("unsupported: `for ... in` (use `for ... of` over Object.keys)")))
-end)
-| _ -> (begin
-let* tried_4 = (match binding_word with
-| Bound (binding) -> (begin
-let* tried_2 = (declarators ((Parser_basics.next_state (onward))) (binding)) in
-let parsed = tried_2 in
-Ok (({ parser = (parsed : _ Parser_basics.parsed).parser; value = Ast.Declare (binding, (parsed : _ Parser_basics.parsed).value) } : _ Parser_basics.parsed))
-end)
-| Unbound -> ((if (Parser_basics.is_punct (onward) (";")) then (begin
-Ok (({ parser = onward; value = Ast.Empty } : _ Parser_basics.parsed))
-end)
-else (begin
-let* tried_3 = (expression (onward)) in
-let parsed_expression = tried_3 in
-Ok (({ parser = (parsed_expression : _ Parser_basics.parsed).parser; value = Ast.Expression ((parsed_expression : _ Parser_basics.parsed).value) } : _ Parser_basics.parsed))
-end)))) in
-let init = tried_4 in
-let* tried_5 = (Parser_basics.expect_punct ((init : _ Parser_basics.parsed).parser) (";")) in
-let past_init = tried_5 in
-let* test = ((if (Parser_basics.is_punct (past_init) (";")) then (begin
-Ok (({ parser = past_init; value = Ast.Always } : _ Parser_basics.parsed))
-end)
-else (begin
-let* tried_6 = (expression (past_init)) in
-let parsed_expression = tried_6 in
-Ok (({ parser = (parsed_expression : _ Parser_basics.parsed).parser; value = Ast.Tested ((parsed_expression : _ Parser_basics.parsed).value) } : _ Parser_basics.parsed))
-end))) in
-let* tried_7 = (Parser_basics.expect_punct ((test : _ Parser_basics.parsed).parser) (";")) in
-let past_test = tried_7 in
-let* update = ((if (Parser_basics.is_punct (past_test) (")")) then (begin
-Ok (({ parser = past_test; value = Ast.No_update } : _ Parser_basics.parsed))
-end)
-else (begin
-let* tried_8 = (expression (past_test)) in
-let parsed_expression = tried_8 in
-Ok (({ parser = (parsed_expression : _ Parser_basics.parsed).parser; value = Ast.Updated ((parsed_expression : _ Parser_basics.parsed).value) } : _ Parser_basics.parsed))
-end))) in
-let* tried_9 = (Parser_basics.expect_punct ((update : _ Parser_basics.parsed).parser) (")")) in
-let closed = tried_9 in
-let* tried_10 = (body_statement ((Parser_basics.state_inside (closed) (Parser_basics.Looping)))) in
-let looped = tried_10 in
-let body = ({ (looped) with parser = (Parser_basics.state_outside ~inner:((looped : _ Parser_basics.parsed).parser) ~outer:(closed)) } : _ Parser_basics.parsed) in
-let* tried_11 = (Scope_layout.scope_names (Rlist.empty) ((Rlist.of_list [ (init : _ Parser_basics.parsed).value ]))) in
-let loop = (let evaluated_2 = tried_11 in
-let evaluated_7 = (Parser_basics.capture_since ((body : _ Parser_basics.parsed).parser) (before)) in
-({ for_labels = Rlist.empty; for_names = evaluated_2; for_init = (init : _ Parser_basics.parsed).value; for_test = (test : _ Parser_basics.parsed).value; for_update = (update : _ Parser_basics.parsed).value; for_body = (body : _ Parser_basics.parsed).value; for_capture = evaluated_7 } : Ast.for_loop)) in
-Ok (({ parser = (body : _ Parser_basics.parsed).parser; value = Ast.For (loop) } : _ Parser_basics.parsed))
-end))
-end
+(* `switch (discriminant) { cases }`. Its cases' statements share one scope. *)
+and switch_statement parser : Ast.statement * state =
+  let functions_before = parser.functions in
+  let discriminant, closed = parenthesized (next_state parser) in
+  let opened = state_inside (or_fault (expect_punct closed "{")) Switching in
+  let case_ends state = is_punct state "}" || is_word state "case" || is_word state "default" in
+  let rec more state ~seen_default cases =
+    if is_punct state "}" then (List.rev cases, state)
+    else
+      let test, after_test =
+        if is_word state "case" then
+          let value, after = bridged (expression (next_state state)) in
+          (Ast.Matches value, or_fault (expect_punct after ":"))
+        else if is_word state "default" then begin
+          if seen_default then refuse_here state "SyntaxError: More than one default clause in switch statement";
+          (Ast.Otherwise, or_fault (expect_punct (next_state state) ":"))
+        end
+        else refuse_here state ("expected `case`, `default` or `}` in a `switch`, found " ^ token_text (current_token state).kind)
+      in
+      let statements, after = statements_until after_test ~closes:case_ends ~unended:"a `switch` that never ends (expected `}`)" in
+      let case : Ast.case = { case_test = test; case_statements = statements } in
+      let is_default = match test with Ast.Otherwise -> true | Ast.Matches _ -> false in
+      more after ~seen_default:(seen_default || is_default) (case :: cases)
+  in
+  let cases, closing = more opened ~seen_default:false [] in
+  let statements = List.fold_left (fun all (case : Ast.case) -> Rlist.concat all case.case_statements) Rlist.empty cases in
+  let scoping = or_fault (Scope_layout.scoping_of statements) in
+  let switched : Ast.switch_statement =
+    { switch_discriminant = discriminant; switch_cases = Rlist.of_list cases; switch_scoping = scoping; switch_capture = capture_since closing functions_before }
+  in
+  (Ast.Switch switched, state_outside ~inner:(next_state closing) ~outer:parser)
 
-and iteration_rest (parser : Parser_basics.state) (binding : Ast.binding) : (Ast.statement Parser_basics.parsed, Lexer.fault) result =
-begin
-let site = (Parser_basics.current_position (parser)) in
-let* tried_1 = (pattern (parser) (Declaring)) in
-let bound = tried_1 in
-let names = (Ast.pattern_names ((bound : _ Parser_basics.parsed).value)) in
-(match (Scope_layout.repeated_name (names)) with
-| Some (name) -> (Error ((Scope_layout.redeclaration (site) (name))))
-| None -> (();
-let* tried_2 = (assignment ((Parser_basics.next_state ((bound : _ Parser_basics.parsed).parser)))) in
-let parsed_expression = tried_2 in
-let* tried_3 = (Parser_basics.expect_punct ((parsed_expression : _ Parser_basics.parsed).parser) (")")) in
-let onward = tried_3 in
+(* `try` with its block, then `catch`, `finally` or both. *)
+and try_statement parser : Ast.statement * state =
+  let tried, after_block = block (next_state parser) in
+  let handler, after_handler = if is_word after_block "catch" then catch_clause after_block else (Ast.Uncaught, after_block) in
+  let finalizer, after =
+    if is_word after_handler "finally" then
+      let final_block, after = block (next_state after_handler) in
+      (Ast.Finally final_block, after)
+    else (Ast.No_finally, after_handler)
+  in
+  match (handler, finalizer) with
+  | Uncaught, No_finally -> refuse_here after "SyntaxError: Missing catch or finally after try"
+  | _ -> (Ast.Try { block = tried; handler; finalizer }, after)
 
-(* port-suspect 1 bare-preposition-name: before is a preposition alone (Roc line 318) *)
-let before = (onward : Parser_basics.state).functions in
-let* tried_4 = (body_statement ((Parser_basics.state_inside (onward) (Parser_basics.Looping)))) in
-let looped = tried_4 in
-let body = ({ (looped) with parser = (Parser_basics.state_outside ~inner:((looped : _ Parser_basics.parsed).parser) ~outer:(onward)) } : _ Parser_basics.parsed) in
-let loop = ({ for_of_labels = Rlist.empty; for_of_binding = binding; for_of_pattern = (bound : _ Parser_basics.parsed).value; for_of_names = names; for_of_iterable = (parsed_expression : _ Parser_basics.parsed).value; for_of_body = (body : _ Parser_basics.parsed).value; for_of_capture = (if (U64.is_gt (((bound : _ Parser_basics.parsed).parser : Parser_basics.state).functions) ((parser : Parser_basics.state).functions)) then (begin
-Ast.Captures
-end)
-else (begin
-(Parser_basics.capture_since ((body : _ Parser_basics.parsed).parser) (before))
-end)); for_of_position = site } : Ast.for_of_loop) in
-Ok (({ parser = (body : _ Parser_basics.parsed).parser; value = Ast.For_of (loop) } : _ Parser_basics.parsed))))
-end
+(* `catch`, with its binding or without, and its block. The binding's names
+   may not be declared twice, in the binding or again in the block. *)
+and catch_clause parser : Ast.try_statement_handler * state =
+  let site = current_position parser in
+  let functions_before = parser.functions in
+  let onward = next_state parser in
+  let redeclared name = raise (Fault (Scope_layout.redeclaration site name)) in
+  if is_punct onward "(" then begin
+    let bound, after_pattern = bridged (pattern (next_state onward) Declaring) in
+    let closed = or_fault (expect_punct after_pattern ")") in
+    let names = Ast.pattern_names bound in
+    Option.iter redeclared (Scope_layout.repeated_name names);
+    let body, after = block closed in
+    (match body.block_scoping with
+     | Scoped declared -> Rlist.iter names (fun name -> if Rlist.contains ~eq:String.equal declared name then redeclared name)
+     | Unscoped -> ());
+    let clause : Ast.catch_clause =
+      { catch_parameter = Ast.Bound bound; catch_names = names; catch_body = body; catch_capture = capture_since after functions_before; catch_position = site }
+    in
+    (Ast.Caught clause, after)
+  end
+  else
+    let body, after = block onward in
+    let clause : Ast.catch_clause =
+      { catch_parameter = Ast.Unbound; catch_names = Rlist.empty; catch_body = body; catch_capture = body.block_capture; catch_position = site }
+    in
+    (Ast.Caught clause, after)
 
-(* port-suspect 4 long-function: 67 lines (Roc line 341) *)
-and switch_statement (parser : Parser_basics.state) : (Ast.statement Parser_basics.parsed, Lexer.fault) result =
+(* The program: statements to the end, scoped as a block's. *)
+let program parser : Ast.program =
+  let rec more parser listed =
+    if is_end parser then (Rlist.of_list (List.rev listed), parser)
+    else
+      let each, after = statement parser in
+      more after (each :: listed)
+  in
+  let statements, ended = more parser [] in
+  let names = or_fault (Scope_layout.scope_names Rlist.empty statements) in
+  { block_statements = statements; block_scoping = Scoped names; block_capture = capture_since ended 0 }
 
-(* port-suspect 1 return-exception: early returns raise the function's Early_return (Roc line 341) *)
-let exception Early_return of (Ast.statement Parser_basics.parsed, Lexer.fault) result in
-try
-begin
-
-(* port-suspect 1 bare-preposition-name: before is a preposition alone (Roc line 342) *)
-let before = (parser : Parser_basics.state).functions in
-let onward = (match (Parser_basics.expect_punct ((Parser_basics.next_state (parser))) ("(")) with Ok value -> value | Error error -> raise (Early_return (Error error))) in
-let discriminant = (match (expression (onward)) with Ok value -> value | Error error -> raise (Early_return (Error error))) in
-let closed = (match (Parser_basics.expect_punct ((discriminant : _ Parser_basics.parsed).parser) (")")) with Ok value -> value | Error error -> raise (Early_return (Error error))) in
-let state = ref ((Parser_basics.state_inside ((match (Parser_basics.expect_punct (closed) ("{")) with Ok value -> value | Error error -> raise (Early_return (Error error)))) (Parser_basics.Switching))) in
-let cases = ref (Rlist.empty) in
-let statements = ref (Rlist.empty) in
-let defaults = ref (
-(* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number (Roc line 349) *)
-0) in
-while (not ((Parser_basics.is_punct (!state) ("}")))) do
-begin
-let test = (if (Parser_basics.is_word (!state) ("case")) then (begin
-let parsed = (match (expression ((Parser_basics.next_state (!state)))) with Ok value -> value | Error error -> raise (Early_return (Error error))) in
-(let evaluated_1 = (match (Parser_basics.expect_punct ((parsed : _ Parser_basics.parsed).parser) (":")) with Ok value -> value | Error error -> raise (Early_return (Error error))) in
-let evaluated_2 = Ast.Matches ((parsed : _ Parser_basics.parsed).value) in
-({ parser = evaluated_1; value = evaluated_2 } : _ Parser_basics.parsed))
-end)
-else ((if (Parser_basics.is_word (!state) ("default")) then (begin
-(if (I64.is_gt (!defaults) (
-(* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number (Roc line 358) *)
-0)) then (begin
-raise (Early_return (Error ((Parser_basics.fault_here (!state) ("SyntaxError: More than one default clause in switch statement")))))
-end));
-defaults := (I64.plus (!defaults) (
-(* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number (Roc line 366) *)
-1));
-({ parser = (match (Parser_basics.expect_punct ((Parser_basics.next_state (!state))) (":")) with Ok value -> value | Error error -> raise (Early_return (Error error))); value = Ast.Otherwise } : _ Parser_basics.parsed)
-end)
-else (begin
-raise (Early_return (Error ((Parser_basics.fault_here (!state) (("expected `case`, `default` or `}` in a `switch`, found " ^ ((Parser_basics.token_text (((Parser_basics.current_token (!state)) : Lexer.token).kind)))))))))
-end)))) in
-let body = ref (Rlist.empty) in
-let p = ref ((test : _ Parser_basics.parsed).parser) in
-while (((not ((Parser_basics.is_punct (!p) ("}"))))) && ((((not ((Parser_basics.is_word (!p) ("case"))))) && ((not ((Parser_basics.is_word (!p) ("default")))))))) do
-begin
-(if (Parser_basics.is_end (!p)) then (begin
-raise (Early_return (Error ((Parser_basics.fault_here (!p) ("a `switch` that never ends (expected `}`)")))))
-end));
-let parsed = (match (statement (!p)) with Ok value -> value | Error error -> raise (Early_return (Error error))) in
-body := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 391) *)
-(Rlist.append (!body) ((parsed : _ Parser_basics.parsed).value));
-p := (parsed : _ Parser_basics.parsed).parser;
-()
-end
-done;
-cases := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 394) *)
-(Rlist.append (!cases) (({ case_test = (test : _ Parser_basics.parsed).value; case_statements = !body } : Ast.case)));
-statements := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 395) *)
-(Rlist.concat (!statements) (!body));
-state := !p;
-()
-end
-done;
-Ok ((let evaluated_1 = (Parser_basics.state_outside ~inner:((Parser_basics.next_state (!state))) ~outer:(parser)) in
-let evaluated_2 = (let evaluated_3 = (match (Scope_layout.scoping_of (!statements)) with Ok value -> value | Error error -> raise (Early_return (Error error))) in
-let evaluated_4 = (Parser_basics.capture_since (!state) (before)) in
-(Ast.Switch { switch_discriminant = (discriminant : _ Parser_basics.parsed).value; switch_cases = !cases; switch_scoping = evaluated_3; switch_capture = evaluated_4 })) in
-({ parser = evaluated_1; value = evaluated_2 } : _ Parser_basics.parsed)))
-end
-with Early_return value -> value
-
-and try_statement (parser : Parser_basics.state) : (Ast.statement Parser_basics.parsed, Lexer.fault) result =
-begin
-let* tried_1 = (block ((Parser_basics.next_state (parser)))) in
-let tried = tried_1 in
-let* handler = ((if (Parser_basics.is_word ((tried : _ Parser_basics.parsed).parser) ("catch")) then (begin
-let* tried_2 = (catch_clause ((tried : _ Parser_basics.parsed).parser)) in
-Ok (tried_2)
-end)
-else (begin
-Ok (({ parser = (tried : _ Parser_basics.parsed).parser; value = Ast.Uncaught } : _ Parser_basics.parsed))
-end))) in
-let* finalizer = ((if (Parser_basics.is_word ((handler : _ Parser_basics.parsed).parser) ("finally")) then (begin
-let* tried_3 = (block ((Parser_basics.next_state ((handler : _ Parser_basics.parsed).parser)))) in
-let final_block = tried_3 in
-Ok (({ parser = (final_block : _ Parser_basics.parsed).parser; value = Ast.Finally ((final_block : _ Parser_basics.parsed).value) } : _ Parser_basics.parsed))
-end)
-else (begin
-Ok (({ parser = (handler : _ Parser_basics.parsed).parser; value = Ast.No_finally } : _ Parser_basics.parsed))
-end))) in
-(match ((handler : _ Parser_basics.parsed).value, (finalizer : _ Parser_basics.parsed).value) with
-| (Ast.Uncaught, Ast.No_finally) -> (Error ((Parser_basics.fault_here ((finalizer : _ Parser_basics.parsed).parser) ("SyntaxError: Missing catch or finally after try"))))
-| _ -> (Ok (({ parser = (finalizer : _ Parser_basics.parsed).parser; value = (Ast.Try { block = (tried : _ Parser_basics.parsed).value; handler = (handler : _ Parser_basics.parsed).value; finalizer = (finalizer : _ Parser_basics.parsed).value }) } : _ Parser_basics.parsed))))
-end
-
-(* port-suspect 4 long-function: 47 lines (Roc line 447) *)
-and catch_clause (parser : Parser_basics.state) : (Ast.try_statement_handler Parser_basics.parsed, Lexer.fault) result =
-
-(* port-suspect 1 return-exception: early returns raise the function's Early_return (Roc line 447) *)
-let exception Early_return of (Ast.try_statement_handler Parser_basics.parsed, Lexer.fault) result in
-try
-begin
-let site = (Parser_basics.current_position (parser)) in
-
-(* port-suspect 1 bare-preposition-name: before is a preposition alone (Roc line 449) *)
-let before = (parser : Parser_basics.state).functions in
-let onward = (Parser_basics.next_state (parser)) in
-(if (Parser_basics.is_punct (onward) ("(")) then (begin
-let bound = (match (pattern ((Parser_basics.next_state (onward))) (Declaring)) with Ok value -> value | Error error -> raise (Early_return (Error error))) in
-let closed = (match (Parser_basics.expect_punct ((bound : _ Parser_basics.parsed).parser) (")")) with Ok value -> value | Error error -> raise (Early_return (Error error))) in
-let names = (Ast.pattern_names ((bound : _ Parser_basics.parsed).value)) in
-(match (Scope_layout.repeated_name (names)) with
-| Some (name) -> ((raise (Early_return (Error ((Scope_layout.redeclaration (site) (name)))))))
-| None -> (()));
-let body = (match (block (closed)) with Ok value -> value | Error error -> raise (Early_return (Error error))) in
-(match ((body : _ Parser_basics.parsed).value : Ast.block).block_scoping with
-| Ast.Scoped (declared) -> (begin
-Rlist.iter (names) (fun name ->
-begin
-(if (Rlist.contains ~eq:Rstr.is_eq (declared) (name)) then (begin
-raise (Early_return (Error ((Scope_layout.redeclaration (site) (name)))))
-end))
-end);
-()
-end)
-| Ast.Unscoped -> (()));
-Ok (({ parser = (body : _ Parser_basics.parsed).parser; value = (let evaluated_1 = Ast.Bound ((bound : _ Parser_basics.parsed).value) in
-let evaluated_4 = (Parser_basics.capture_since ((body : _ Parser_basics.parsed).parser) (before)) in
-(Ast.Caught { catch_parameter = evaluated_1; catch_names = names; catch_body = (body : _ Parser_basics.parsed).value; catch_capture = evaluated_4; catch_position = site })) } : _ Parser_basics.parsed))
-end)
-else (begin
-let body = (match (block (onward)) with Ok value -> value | Error error -> raise (Early_return (Error error))) in
-Ok (({ parser = (body : _ Parser_basics.parsed).parser; value = (Ast.Caught { catch_parameter = Ast.Unbound; catch_names = Rlist.empty; catch_body = (body : _ Parser_basics.parsed).value; catch_capture = ((body : _ Parser_basics.parsed).value : Ast.block).block_capture; catch_position = site }) } : _ Parser_basics.parsed))
-end))
-end
-with Early_return value -> value
-
-let unresolved_program_of (text : Rstr.t) : (Ast.program, Lexer.fault) result =
-begin
-let* tried_1 = (Lexer.tokens_of (text)) in
-let tokens = tried_1 in
-let* tried_2 = (Class_desugaring.class_names_in (tokens)) in
-let parser = Parser_basics.start tokens ~class_names:tried_2 in
-let statements = (Rlist.empty) in
-let rec loop_1 parser statements =
-(if (not ((Parser_basics.is_end (parser)))) then (begin
-let* tried_3 = (statement (parser)) in
-let parsed = tried_3 in
-let parser = (parsed : _ Parser_basics.parsed).parser in
-let statements = (Rlist.append (statements) ((parsed : _ Parser_basics.parsed).value)) in
-(loop_1 (parser) (statements))
-end)
-else (let* tried_4 = (Scope_layout.scope_names (Rlist.empty) (statements)) in
-Ok ((let evaluated_2 = Ast.Scoped (tried_4) in
-let evaluated_3 = (if (U64.is_gt ((parser : Parser_basics.state).functions) (0)) then (begin
-Ast.Captures
-end)
-else (begin
-Ast.Captures_nothing
-end)) in
-({ block_statements = statements; block_scoping = evaluated_2; block_capture = evaluated_3 } : Ast.block)))))
-in
-loop_1 parser statements
-end
-
+(* The text's tree before ScopeLayout's slots are resolved, or the first
+   fault: the lexer's, a class named twice, or the parser's. The one place
+   [Fault] is caught. *)
+let unresolved_program_of text : (Ast.program, Lexer.fault) result =
+  let* tokens = Lexer.tokens_of text in
+  let* class_names = Class_desugaring.class_names_in tokens in
+  match program (start tokens ~class_names) with tree -> Ok tree | exception Fault fault -> Error fault

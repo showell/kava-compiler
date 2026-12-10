@@ -356,8 +356,18 @@ number report 51 call sites.
 - *Step 7, Ast's anonymous unions:* each rename in compiler/ast.ml needs its
   port/names.txt line in the same commit (the key form is already there:
   `Ast.Case.test switch_case_condition`), or the transpile run stops: main.ml
-  refuses a named cut-over type compiler/ no longer declares. Gate 4 then
+  refuses a named cut-over type compiler/ no longer declares, in a cut-over
+  module a generated one imports (directly or through another). Gate 4 then
   shows generated/resolve.ml agreeing (it matches on these constructors).
+  Parser's own types are free: Resolve imports no Parser, so dropping or
+  renaming them needs no names.txt line (the check was narrowed to imported
+  modules in slice 1, when it refused a parser type the rewrite dropped).
+
+**Done since.** Slice 1, statements (parser-rewrite branch): `Fault`, its
+one handler in `unresolved_program_of`, parser.mli, `(value, state)` pairs
+for the statement functions; the expression, function and class functions
+still return results and Parsed records, crossed by `bridged` until their
+slices.
 - *Step 8:* the marker sweep and its feedback (which markers were right,
   noise or misleading, as each improvement commit has recorded), held counts
   moved with reasons.
