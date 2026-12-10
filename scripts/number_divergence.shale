@@ -185,7 +185,7 @@ function main()
   local counts = {}
   for k in KINDS do push(counts, k .. " " .. by_kind[k]) end
   if SUMMARY then
-    print("--   numbers: " .. #found .. " call sites where the port's numbers can diverge from Roc's (" .. join(counts, ", ") .. ") in " .. #unique(modules) .. " modules; gate 3 matching every oracle means no oracle input makes one raise; the list: shale scripts/number_divergence.shale")
+    print("--   numbers: " .. #found .. " call sites where the port's numbers can diverge from Roc's (" .. join(counts, ", ") .. ") in " .. #unique(modules) .. " modules; gate 3 matching every oracle means no oracle input makes one raise; hand-owned token indices, counters and depths are native int, not counted (docs/GATES.md); the list: shale scripts/number_divergence.shale")
     return nil
   end
   print(WHO .. ": " .. #found .. " call sites where the port's numbers can diverge from Roc's (" .. join(counts, ", ") .. ")")

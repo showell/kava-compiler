@@ -2,19 +2,36 @@
    18dec86; owned and improved by hand since (docs/PLAN.md, "The cutover,
    layer by layer"). The suspicion markers are where improvement starts. *)
 
+(* The parser's state and its small steps: the current token, lookahead,
+   the shared fault texts, and the scans that look ahead to a matching
+   close bracket. The token index, the function count and the bracket depth
+   are plain ints (docs/GATES.md, the number divergence report): they count
+   tokens of a text in memory, so they never come near 2^62. *)
+
 open Roc
 
-type enclosure = Looping | Switching | Loop_label of Rstr.t | Block_label of Rstr.t
+type enclosure = Looping | Switching | Loop_label of string | Block_label of string
 
-type parsed_class = { name : Rstr.t; class_names : Rstr.t Rlist.t; methods : Rstr.t Rlist.t; statics : Rstr.t Rlist.t }
+type parsed_class = { name : string; class_names : string Rlist.t; methods : string Rlist.t; statics : string Rlist.t }
 
 type parent = Base | Extends of parsed_class
 
-type class_code = { parent : parent; this_uses : int; super_calls : int; supers : Rstr.t Rlist.t }
+type class_code = { parent : parent; this_uses : int; super_calls : int; supers : string Rlist.t }
 
 type receiver = No_receiver | Constructing of class_code | In_method of class_code | In_static
 
-type state = { tokens : Lexer.token Rlist.t; token_index : int; functions : int; enclosing : enclosure Rlist.t; class_names : Rstr.t Rlist.t; classes : parsed_class Rlist.t; receiver : receiver }
+(* The tokens are an array, read once per lookahead; the lexer gives a
+   list, and the parser converts it once (Parser.unresolved_program_of).
+   The last token is always the lexer's End. *)
+type state = {
+  tokens : Lexer.token array;
+  token_index : int;
+  functions : int;
+  enclosing : enclosure Rlist.t;
+  class_names : string Rlist.t;
+  classes : parsed_class Rlist.t;
+  receiver : receiver;
+}
 
 type 'a parsed = { parser : state; value : 'a }
 
@@ -22,329 +39,185 @@ type parsed_expression = (Ast.expression parsed, Lexer.fault) result
 
 type refusal = Accessors | Generators | Computed_names | Private_names | Colon_expected
 
-type unsupported_word_error = 
-(* port-suspect 2 anonymous-union-type: named for the union unsupported_word takes as error (Roc line 258) *)
-Supported
-
 let enclosure_is_eq (a : enclosure) (b : enclosure) =
-match (a, b) with
-| Looping, Looping -> true
-| Switching, Switching -> true
-| Loop_label (x1), Loop_label (y1) -> Rstr.is_eq x1 y1
-| Block_label (x1), Block_label (y1) -> Rstr.is_eq x1 y1
-| _ -> false
+  match (a, b) with
+  | Looping, Looping | Switching, Switching -> true
+  | Loop_label x, Loop_label y | Block_label x, Block_label y -> String.equal x y
+  | _ -> false
 
-let state_inside (parser : state) (enclosure : enclosure) : state =
-({ (parser) with enclosing = (Rlist.append ((parser).enclosing) (enclosure)) } : state)
+let state_inside (parser : state) enclosure = { parser with enclosing = Rlist.append parser.enclosing enclosure }
 
-let state_outside (
-(* port-suspect 1 bare-preposition-name: after is a preposition alone (Roc line 52) *)
-after : state) (
-(* port-suspect 1 bare-preposition-name: before is a preposition alone (Roc line 52) *)
-before : state) : state =
-({ (after) with enclosing = (before).enclosing } : state)
+let state_outside (after : state) (before : state) = { after with enclosing = before.enclosing }
 
-let label_names (enclosing : enclosure Rlist.t) : Rstr.t Rlist.t =
-begin
-let names = ref (Rlist.empty) in
-Rlist.iter (enclosing) (fun each ->
-begin
-(match each with
-| Loop_label (name) -> (begin
-names := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 61) *)
-(Rlist.append (!names) (name));
-()
-end)
-| Block_label (name) -> (begin
-names := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 64) *)
-(Rlist.append (!names) (name));
-()
-end)
-| _ -> (()))
-end);
-!names
-end
+(* The labels in force, outermost first. *)
+let label_names (enclosing : enclosure Rlist.t) =
+  List.rev
+    (Rlist.fold_left
+       (fun names each -> match each with Loop_label name | Block_label name -> name :: names | Looping | Switching -> names)
+       [] enclosing)
 
-let label_number (enclosing : enclosure Rlist.t) (name : Rstr.t) : int =
-begin
-let at = ref (0) in
-let found = ref (0) in
-Rlist.iter ((label_names (enclosing))) (fun each ->
-begin
-(if (Rstr.is_eq (each) (name)) then (begin
-found := !at;
-()
-end));
-at := (U64.plus (!at) (1));
-()
-end);
-!found
-end
+(* A label's number: the place of its innermost use among the labels in force. *)
+let label_number (enclosing : enclosure Rlist.t) name =
+  let _, found = List.fold_left (fun (at, found) each -> (at + 1, if String.equal each name then at else found)) (0, 0) (label_names enclosing) in
+  found
 
-let current_token (parser : state) : Lexer.token =
+(* The token at [index], when there is one. *)
+let token_at (parser : state) index = if index < Array.length parser.tokens then Some parser.tokens.(index) else None
 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 92) *)
-(match (Rlist.get ((parser).tokens) ((parser).token_index)) with Ok value -> value | Error _ -> (Crash.crash "ParserBasics.token: the parser never passes the end token"))
+let current_token (parser : state) =
+  match token_at parser parser.token_index with
+  | Some token -> token
+  | None -> Crash.crash "ParserBasics.token: the parser never passes the end token"
 
-let next_token (parser : state) : Lexer.token =
+(* The token after the current one; at the end, the end token again. *)
+let next_token (parser : state) =
+  match token_at parser (parser.token_index + 1) with Some token -> token | None -> current_token parser
 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 95) *)
-(match (Rlist.get ((parser).tokens) ((U64.plus ((parser).token_index) (1)))) with Ok value -> value | Error _ -> (current_token (parser)))
+let is_end parser = match (current_token parser).kind with End -> true | _ -> false
 
-let is_end (parser : state) : bool =
-(Lexer.token_kind_is_eq (((current_token (parser)) : Lexer.token).kind) (Lexer.End))
+let next_state parser = if is_end parser then parser else { parser with token_index = parser.token_index + 1 }
 
-let next_state (parser : state) : state =
-(if (is_end (parser)) then (begin
-parser
-end)
-else (begin
-({ (parser) with token_index = (U64.plus ((parser).token_index) (1)) } : state)
-end))
+let is_punct parser text = Lexer.token_kind_is_eq (current_token parser).kind (Punct text)
 
-let is_punct (parser : state) (text : Rstr.t) : bool =
-(let evaluated_1 = ((current_token (parser)) : Lexer.token).kind in
-let evaluated_2 = Lexer.Punct (text) in
-(Lexer.token_kind_is_eq (evaluated_1) (evaluated_2)))
+let is_word parser text = Lexer.token_kind_is_eq (current_token parser).kind (Name text)
 
-let is_word (parser : state) (text : Rstr.t) : bool =
-(let evaluated_1 = ((current_token (parser)) : Lexer.token).kind in
-let evaluated_2 = Lexer.Name (text) in
-(Lexer.token_kind_is_eq (evaluated_1) (evaluated_2)))
+let position_of_token (current : Lexer.token) = current.position
 
-let position_of_token (current : Lexer.token) : Lexer.source_position =
-(current : Lexer.token).position
+let current_position parser = position_of_token (current_token parser)
 
-let current_position (parser : state) : Lexer.source_position =
-(position_of_token ((current_token (parser))))
+let fault_here parser why : Lexer.fault = { why; position = (current_token parser).position }
 
-let fault_here (parser : state) (why : Rstr.t) : Lexer.fault =
-begin
-let current = (current_token (parser)) in
-({ why = why; position = (current : Lexer.token).position } : Lexer.fault)
-end
+let fault_at site why : Lexer.fault = { why; position = site }
 
-let fault_at (site : Lexer.source_position) (why : Rstr.t) : Lexer.fault =
-({ why = why; position = site } : Lexer.fault)
+let token_text (kind : Lexer.token_kind) =
+  match kind with
+  | Number (number, _) -> Number_text.text_for number
+  | Text _ -> "a string"
+  | Name text | Punct text -> "`" ^ text ^ "`"
+  | Template_whole _ | Template_head _ -> "a template literal"
+  | Template_middle _ -> "the middle of a template literal"
+  | Template_tail _ -> "the end of a template literal"
+  | End -> "the end of the program"
 
-let token_text (kind : Lexer.token_kind) : Rstr.t =
-(match kind with
-| Lexer.Number (number, _) -> ((Number_text.text_for (number)))
-| Lexer.Text (_) -> ("a string")
-| Lexer.Name (text) -> (("`" ^ (text) ^ "`"))
-| Lexer.Punct (text) -> (("`" ^ (text) ^ "`"))
-| Lexer.Template_whole (_) -> ("a template literal")
-| Lexer.Template_head (_) -> ("a template literal")
-| Lexer.Template_middle (_) -> ("the middle of a template literal")
-| Lexer.Template_tail (_) -> ("the end of a template literal")
-| Lexer.End -> ("the end of the program"))
+let expect_punct parser text =
+  if is_punct parser text then Ok (next_state parser)
+  else Error (fault_here parser ("expected `" ^ text ^ "`, found " ^ token_text (current_token parser).kind))
 
-let expect_punct (parser : state) (text : Rstr.t) : (state, Lexer.fault) result =
-(if (is_punct (parser) (text)) then (begin
-Ok ((next_state (parser)))
-end)
-else (begin
-Error ((fault_here (parser) (("expected `" ^ (text) ^ "`, found " ^ ((token_text (((current_token (parser)) : Lexer.token).kind)))))))
-end))
+(* A statement's end: a `;` (taken), or a `}`, the end, or a line break
+   (left), as JavaScript inserts semicolons. *)
+let end_of_statement parser =
+  let current = current_token parser in
+  if is_punct parser ";" then Ok (next_state parser)
+  else if is_punct parser "}" || (match current.kind with End -> true | _ -> false) || current.before = New_line then Ok parser
+  else Error (fault_here parser ("expected `;` or a line break, found " ^ token_text current.kind))
 
-let end_of_statement (parser : state) : (state, Lexer.fault) result =
-begin
-let current = (current_token (parser)) in
-(if (is_punct (parser) (";")) then (begin
-Ok ((next_state (parser)))
-end)
-else ((if (((is_punct (parser) ("}"))) || ((((Lexer.token_kind_is_eq ((current : Lexer.token).kind) (Lexer.End))) || ((Lexer.break_is_eq ((current : Lexer.token).before) (Lexer.New_line)))))) then (begin
-Ok (parser)
-end)
-else (begin
-Error ((fault_here (parser) (("expected `;` or a line break, found " ^ ((token_text ((current : Lexer.token).kind)))))))
-end))))
-end
+let class_redeclared name = "unsupported: `" ^ name ^ "` declared again, a class's name"
 
-let class_redeclared (name : Rstr.t) : Rstr.t =
-("unsupported: `" ^ (name) ^ "` declared again, a class's name")
+let reserved_words =
+  [ "break"; "case"; "catch"; "class"; "const"; "continue"; "debugger"; "default"; "delete"; "do"; "else"; "export"; "extends";
+    "false"; "finally"; "for"; "function"; "if"; "import"; "in"; "instanceof"; "let"; "new"; "null"; "return"; "super";
+    "switch"; "this"; "throw"; "true"; "try"; "typeof"; "var"; "void"; "while"; "with"; "yield"; "undefined" ]
 
-let reserved_words : Rstr.t Rlist.t = (Rlist.of_list [ "break"; "case"; "catch"; "class"; "const"; "continue"; "debugger"; "default"; "delete"; "do"; "else"; "export"; "extends"; "false"; "finally"; "for"; "function"; "if"; "import"; "in"; "instanceof"; "let"; "new"; "null"; "return"; "super"; "switch"; "this"; "throw"; "true"; "try"; "typeof"; "var"; "void"; "while"; "with"; "yield"; "undefined" ])
+let is_reserved text = List.mem text reserved_words
 
-let is_reserved (text : Rstr.t) : bool =
-(Rlist.contains ~eq:Rstr.is_eq (reserved_words) (text))
+let name_here (parser : state) what : (string parsed, Lexer.fault) result =
+  match (current_token parser).kind with
+  | Name text when is_reserved text -> Error (fault_here parser ("`" ^ text ^ "` is a reserved word, not " ^ what))
+  | Name text when Rlist.contains ~eq:String.equal parser.class_names text -> Error (fault_here parser (class_redeclared text))
+  | Name text -> Ok { parser = next_state parser; value = text }
+  | other -> Error (fault_here parser ("expected " ^ what ^ ", found " ^ token_text other))
 
-let name_here (parser : state) (what : Rstr.t) : (Rstr.t parsed, Lexer.fault) result =
-(match ((current_token (parser)) : Lexer.token).kind with
-| Lexer.Name (text) -> (begin
-(if (is_reserved (text)) then (begin
-Error ((fault_here (parser) (("`" ^ (text) ^ "` is a reserved word, not " ^ (what)))))
-end)
-else ((if (Rlist.contains ~eq:Rstr.is_eq ((parser : state).class_names) (text)) then (begin
-Error ((fault_here (parser) ((class_redeclared (text)))))
-end)
-else (begin
-Ok (({ parser = (next_state (parser)); value = text } : _ parsed))
-end))))
-end)
-| other -> (Error ((fault_here (parser) (("expected " ^ (what) ^ ", found " ^ ((token_text (other)))))))))
+(* Why a word outside the subset is refused, if it is one. *)
+let unsupported_word text =
+  match text with
+  | "class" -> Some "unsupported: class expressions"
+  | "var" -> Some "unsupported: `var` (use `let` or `const`)"
+  | "delete" -> Some "unsupported: `delete`"
+  | "void" -> Some "unsupported: `void`"
+  | "import" -> Some "unsupported: modules (`import`)"
+  | "export" -> Some "unsupported: modules (`export`)"
+  | "async" -> Some "unsupported: async functions"
+  | "await" -> Some "unsupported: `await`"
+  | "yield" -> Some "unsupported: generators (`yield`)"
+  | "with" -> Some "unsupported: `with`"
+  | "eval" -> Some "unsupported: `eval`"
+  | "arguments" -> Some "unsupported: `arguments`"
+  | "debugger" -> Some "unsupported: `debugger`"
+  | _ -> None
 
-let unsupported_word (text : Rstr.t) : (Rstr.t, unsupported_word_error) result =
-(match text with
-| "class" -> (Ok ("unsupported: class expressions"))
-| "var" -> (Ok ("unsupported: `var` (use `let` or `const`)"))
-| "delete" -> (Ok ("unsupported: `delete`"))
-| "void" -> (Ok ("unsupported: `void`"))
-| "import" -> (Ok ("unsupported: modules (`import`)"))
-| "export" -> (Ok ("unsupported: modules (`export`)"))
-| "async" -> (Ok ("unsupported: async functions"))
-| "await" -> (Ok ("unsupported: `await`"))
-| "yield" -> (Ok ("unsupported: generators (`yield`)"))
-| "with" -> (Ok ("unsupported: `with`"))
-| "eval" -> (Ok ("unsupported: `eval`"))
-| "arguments" -> (Ok ("unsupported: `arguments`"))
-| "debugger" -> (Ok ("unsupported: `debugger`"))
-| _ -> (Error (Supported)))
+let refuse_unsupported_word parser =
+  match (current_token parser).kind with
+  | Name text -> ( match unsupported_word text with Some why -> Error (fault_here parser why) | None -> Ok ())
+  | _ -> Ok ()
 
-let refuse_unsupported_word (parser : state) : (unit, Lexer.fault) result =
-(match ((current_token (parser)) : Lexer.token).kind with
-| Lexer.Name (text) -> ((match (unsupported_word (text)) with
-| Ok (why) -> (Error ((fault_here (parser) (why))))
-| Error (Supported) -> (Ok (()))))
-| _ -> (Ok (())))
+(* Whether a function was made since [before], the function count then. *)
+let capture_since (parser : state) before : Ast.capture = if parser.functions > before then Captures else Captures_nothing
 
-let capture_since (parser : state) (
-(* port-suspect 1 bare-preposition-name: before is a preposition alone (Roc line 287) *)
-before : int) : Ast.capture =
-(if (U64.is_gt ((parser).functions) (before)) then (begin
-Ast.Captures
-end)
-else (begin
-Ast.Captures_nothing
-end))
+(* A loop's start: `for`, `while` or `do`, after any labels. *)
+let rec is_loop_start parser =
+  match (current_token parser).kind with
+  | Name ("for" | "while" | "do") -> true
+  | Name text when Lexer.token_kind_is_eq (next_token parser).kind (Punct ":") && not (is_reserved text) ->
+    is_loop_start (next_state (next_state parser))
+  | _ -> false
 
-let rec is_loop_start (parser : state) : bool =
-(match ((current_token (parser)) : Lexer.token).kind with
-| (Lexer.Name ("for") | Lexer.Name ("while") | Lexer.Name ("do")) -> (true)
-| Lexer.Name (text) when (((let evaluated_1 = ((next_token (parser)) : Lexer.token).kind in
-let evaluated_2 = Lexer.Punct (":") in
-(Lexer.token_kind_is_eq (evaluated_1) (evaluated_2)))) && ((not ((is_reserved (text)))))) -> (begin
-(is_loop_start ((next_state ((next_state (parser))))))
-end)
-| _ -> (false))
+(* After a list's part: a `,` (taken) or the closing [close] (left). *)
+let after_part parser close what =
+  if is_punct parser "," then Ok (next_state parser)
+  else if is_punct parser close then Ok parser
+  else Error (fault_here parser ("expected `,` or `" ^ close ^ "` in " ^ what ^ ", found " ^ token_text (current_token parser).kind))
 
-let after_part (parser : state) (close : Rstr.t) (what : Rstr.t) : (state, Lexer.fault) result =
-(if (is_punct (parser) (",")) then (begin
-Ok ((next_state (parser)))
-end)
-else ((if (is_punct (parser) (close)) then (begin
-Ok (parser)
-end)
-else (begin
-Error ((fault_here (parser) (("expected `,` or `" ^ (close) ^ "` in " ^ (what) ^ ", found " ^ ((token_text (((current_token (parser)) : Lexer.token).kind)))))))
-end))))
+(* The index of the bracket that closes the one at the current token, or of
+   the end token when none does. *)
+let matching_close (parser : state) =
+  let is_open (kind : Lexer.token_kind) = match kind with Punct ("(" | "[" | "{") -> true | _ -> false in
+  let is_close (kind : Lexer.token_kind) = match kind with Punct (")" | "]" | "}") -> true | _ -> false in
+  let rec scan i depth =
+    match token_at parser i with
+    | None -> i
+    | Some current when is_open current.kind -> scan (i + 1) (depth + 1)
+    | Some current when is_close current.kind -> if depth - 1 = 0 then i else scan (i + 1) (depth - 1)
+    | Some { kind = End; _ } -> i
+    | Some _ -> scan (i + 1) depth
+  in
+  scan parser.token_index 0
 
-let matching_close (parser : state) : int =
-begin
-let i = ref ((parser).token_index) in
-let depth = ref (
-(* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number (Roc line 403) *)
-0) in
-let found = ref (false) in
-while (((not (!found))) && ((U64.is_lt (!i) ((Rlist.len ((parser).tokens)))))) do
-begin
-let current = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 406) *)
-(match (Rlist.get ((parser).tokens) (!i)) with Ok value -> value | Error _ -> (Crash.crash "ParserBasics.matching_close: inside the tokens")) in
-let opens = (let evaluated_1 = Lexer.Punct ("(") in
-let evaluated_2 = Lexer.Punct ("[") in
-let evaluated_3 = Lexer.Punct ("{") in
-(Rlist.of_list [ evaluated_1; evaluated_2; evaluated_3 ])) in
-(if (Rlist.contains ~eq:Lexer.token_kind_is_eq (opens) ((current : Lexer.token).kind)) then (begin
-depth := (I64.plus (!depth) (
-(* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number (Roc line 413) *)
-1));
-i := (U64.plus (!i) (1));
-()
-end)
-else ((if (((Lexer.token_kind_is_eq ((current : Lexer.token).kind) (Lexer.Punct (")")))) || ((((Lexer.token_kind_is_eq ((current : Lexer.token).kind) (Lexer.Punct ("]")))) || ((Lexer.token_kind_is_eq ((current : Lexer.token).kind) (Lexer.Punct ("}"))))))) then (begin
-depth := (I64.minus (!depth) (
-(* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number (Roc line 416) *)
-1));
-(if (I64.is_eq (!depth) (
-(* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number (Roc line 417) *)
-0)) then (begin
-found := true;
-()
-end)
-else (begin
-i := (U64.plus (!i) (1));
-()
-end))
-end)
-else ((if (Lexer.token_kind_is_eq ((current : Lexer.token).kind) (Lexer.End)) then (begin
-found := true;
-()
-end)
-else (begin
-i := (U64.plus (!i) (1));
-()
-end))))))
-end
-done;
-!i
-end
+(* Whether the token after the current bracket's match is [kind]. *)
+let after_close_is parser (kind : Lexer.token_kind) =
+  match token_at parser (matching_close parser + 1) with Some current -> Lexer.token_kind_is_eq current.kind kind | None -> false
 
-let is_pattern_assignment (parser : state) : bool =
-(if (((is_punct (parser) ("["))) || ((is_punct (parser) ("{")))) then (begin
-(match (Rlist.get ((parser).tokens) ((U64.plus ((matching_close (parser))) (1)))) with
-| Ok (current) -> ((Lexer.token_kind_is_eq ((current : Lexer.token).kind) (Lexer.Punct ("="))))
-| Error (Out_of_bounds) -> (false))
-end)
-else (begin
-false
-end))
+let is_pattern_assignment parser = (is_punct parser "[" || is_punct parser "{") && after_close_is parser (Punct "=")
 
-let after_binding (parser : state) : state =
-(if (((is_punct (parser) ("["))) || ((is_punct (parser) ("{")))) then (begin
-({ (parser) with token_index = (let evaluated_1 = (U64.plus ((matching_close (parser))) (1)) in
-let evaluated_2 = 
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 341) *)
-(U64.minus ((Rlist.len ((parser).tokens))) (1)) in
-(U64.min (evaluated_1) (evaluated_2))) } : state)
-end)
-else (begin
-(next_state (parser))
-end))
+(* The state after a binding: past a bracketed pattern's close (never past
+   the end token), or past one name. *)
+let after_binding (parser : state) =
+  if is_punct parser "[" || is_punct parser "{" then
+    { parser with token_index = min (matching_close parser + 1) (Array.length parser.tokens - 1) }
+  else next_state parser
 
-let is_arrow_start (parser : state) : bool =
-(match ((current_token (parser)) : Lexer.token).kind with
-| Lexer.Name (_) -> ((let evaluated_1 = ((next_token (parser)) : Lexer.token).kind in
-let evaluated_2 = Lexer.Punct ("=>") in
-(Lexer.token_kind_is_eq (evaluated_1) (evaluated_2))))
-| Lexer.Punct ("(") -> (begin
-let close = (matching_close (parser)) in
-(match (Rlist.get ((parser).tokens) ((U64.plus (close) (1)))) with
-| Ok (current) -> ((Lexer.token_kind_is_eq ((current : Lexer.token).kind) (Lexer.Punct ("=>"))))
-| Error (Out_of_bounds) -> (false))
-end)
-| _ -> (false))
+let is_arrow_start parser =
+  match (current_token parser).kind with
+  | Name _ -> Lexer.token_kind_is_eq (next_token parser).kind (Punct "=>")
+  | Punct "(" -> after_close_is parser (Punct "=>")
+  | _ -> false
 
-let refuse_operator (parser : state) (puncts : Rstr.t Rlist.t) (why : Rstr.t) : (unit, Lexer.fault) result =
-(match ((current_token (parser)) : Lexer.token).kind with
-| Lexer.Punct (text) when (Rlist.contains ~eq:Rstr.is_eq (puncts) (text)) -> (Error ((fault_here (parser) (((why) ^ " (`" ^ (text) ^ "`)")))))
-| _ -> (Ok (())))
+let refuse_operator parser (puncts : string Rlist.t) why =
+  match (current_token parser).kind with
+  | Punct text when Rlist.contains ~eq:String.equal puncts text -> Error (fault_here parser (why ^ " (`" ^ text ^ "`)"))
+  | _ -> Ok ()
 
-let refusal_text (refusal : refusal) : Rstr.t =
-(match refusal with
-| Accessors -> ("unsupported: getters, setters and async methods")
-| Generators -> ("unsupported: generators")
-| Computed_names -> ("unsupported: computed property names")
-| Private_names -> ("unsupported: private names")
-| Colon_expected -> ("expected `:` after a property's name"))
+let refusal_text refusal =
+  match refusal with
+  | Accessors -> "unsupported: getters, setters and async methods"
+  | Generators -> "unsupported: generators"
+  | Computed_names -> "unsupported: computed property names"
+  | Private_names -> "unsupported: private names"
+  | Colon_expected -> "expected `:` after a property's name"
 
-let refusal_here (parser : state) (refusal : refusal) : ('a, Lexer.fault) result =
-Error ((fault_here (parser) ((refusal_text (refusal)))))
+let refusal_here parser refusal : ('a, Lexer.fault) result = Error (fault_here parser (refusal_text refusal))
 
-let name_after_dot (parser : state) : (Rstr.t parsed, Lexer.fault) result =
-(match ((current_token (parser)) : Lexer.token).kind with
-| Lexer.Name (text) -> (Ok (({ parser = (next_state (parser)); value = text } : _ parsed)))
-| Lexer.Punct ("#") -> ((refusal_here (parser) (Private_names)))
-| other -> (Error ((fault_here (parser) (("expected a property's name after `.`, found " ^ ((token_text (other)))))))))
+let name_after_dot parser : (string parsed, Lexer.fault) result =
+  match (current_token parser).kind with
+  | Name text -> Ok { parser = next_state parser; value = text }
+  | Punct "#" -> refusal_here parser Private_names
+  | other -> Error (fault_here parser ("expected a property's name after `.`, found " ^ token_text other))

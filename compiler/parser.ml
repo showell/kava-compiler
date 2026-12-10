@@ -1548,7 +1548,7 @@ end)
 else (begin
 Parser_basics.Block_label (name)
 end)) in
-let number = (Rlist.len ((Parser_basics.label_names ((parser : Parser_basics.state).enclosing)))) in
+let number = (List.length ((Parser_basics.label_names ((parser : Parser_basics.state).enclosing)))) in
 let* tried_1 = (body_statement ((Parser_basics.state_inside (after_colon) (enclosure)))) in
 let body = tried_1 in
 let labelled = (match (body : _ Parser_basics.parsed).value with
@@ -1806,7 +1806,7 @@ begin
 let* tried_1 = (Lexer.tokens_of (text)) in
 let tokens = tried_1 in
 let* tried_2 = (Class_desugaring.class_names_in (tokens)) in
-let parser = (({ tokens = tokens; token_index = 0; functions = 0; enclosing = Rlist.empty; class_names = tried_2; classes = Rlist.empty; receiver = Parser_basics.No_receiver } : Parser_basics.state)) in
+let parser = (({ tokens = Array.of_list (List.rev (Rlist.fold_left (fun listed token -> token :: listed) [] tokens)); token_index = 0; functions = 0; enclosing = Rlist.empty; class_names = tried_2; classes = Rlist.empty; receiver = Parser_basics.No_receiver } : Parser_basics.state)) in
 let statements = (Rlist.empty) in
 let rec loop_1 parser statements =
 (if (not ((Parser_basics.is_end (parser)))) then (begin

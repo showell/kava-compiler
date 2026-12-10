@@ -92,7 +92,7 @@ whole number, and F64's texts by the library's own rules. Those are the
 places its numbers can differ from Roc's, and `gates.shale` names them on
 every run in one line, which never fails:
 
-    --   numbers: <N> call sites where the port's numbers can diverge from Roc's (past 63 bits <n>, unsupported <n>, silent wrap <n>, dec-as-int <n>, checked-u64-sub <n>, F64 text <n>) in <m> modules; gate 3 matching every oracle means no oracle input makes one raise; the list: shale scripts/number_divergence.shale
+    --   numbers: <N> call sites where the port's numbers can diverge from Roc's (past 63 bits <n>, unsupported <n>, silent wrap <n>, dec-as-int <n>, checked-u64-sub <n>, F64 text <n>) in <m> modules; gate 3 matching every oracle means no oracle input makes one raise; hand-owned token indices, counters and depths are native int, not counted (docs/GATES.md); the list: shale scripts/number_divergence.shale
 
 `scripts/number_divergence.shale` (no arguments) prints the full list: the
 library functions of each kind, then for each kind what the oracles can
@@ -114,6 +114,15 @@ included; a crash message's text names no call.
 - **dec-as-int** and **checked-u64-sub**: the transpiler's markers.
 - **F64 text**: `F64.to_str` and `F64.from_str`, whose rules the library
   writes itself.
+
+**Native int in hand-owned code, not counted.** Where `compiler/` has been
+improved by hand, token indices, node and function counts, bracket depths
+and ids are plain OCaml `int` with `+` and `-`, not the library's checked
+U64 and I64 (a decision of 2026-12-10). They count the tokens and nodes of
+one text held in memory, so they cannot come near 2^62, where OCaml's int
+would wrap and Roc's U64 would not; the report does not count them, and
+this paragraph is their call-out. Values that come from the program's own
+numbers (NumberText's exponents and digit counts) keep the checked I64.
 
 What the oracles show, and no more: a raising site that an input drove
 past the edge would stop the port where Roc gives a value, and gate 3
