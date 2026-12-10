@@ -26,7 +26,7 @@ let node ?(line = 0) shape =
 
 let weights =
   [ ("keyword-rename", 1); ("long-function", 4); ("deep-nesting", 3); ("return-exception", 1);
-    ("default-on-missing", 3); ("checked-u64-sub", 2); ("append-in-loop", 2); ("fragment", 8); ("unit-as-data", 2) ]
+    ("default-on-missing", 3); ("checked-u64-sub", 2); ("append-in-loop", 2); ("fragment", 8); ("unit-as-data", 2); ("bare-preposition-name", 1) ]
 
 (* An environment for module M; [types] are `(line, checked type)` pairs. *)
 let environment ?(types = []) ?(groups = []) () =
@@ -241,8 +241,13 @@ let () =
       { type_declaration_span = None; named_for = None; type_name = "At"; type_parameters = parameters;
         definition = node (Type_record [ { field_name = "printed"; field_type = node (Type_variable "a") } ]) }
   in
-  check "At(a) is 'a at" (generic [ "a" ] = Some "'a at = { printed : 'a }");
-  check "At(a, b) is ('a, 'b) at" (generic [ "a"; "b" ] = Some "('a, 'b) at = { printed : 'a }");
+  (* `at` alone is a preposition, so the declaration carries that marker too. *)
+  let without_marker = function
+    | Some text -> (match String.index_opt text '\n' with Some _ -> Some (List.nth (String.split_on_char '\n' text) 0 ^ List.nth (String.split_on_char '\n' text) 2) | None -> Some text)
+    | None -> None
+  in
+  check "At(a) is 'a at" (without_marker (generic [ "a" ]) = Some "'a at = { printed : 'a }");
+  check "At(a, b) is ('a, 'b) at" (without_marker (generic [ "a"; "b" ]) = Some "('a, 'b) at = { printed : 'a }");
   let negate type_text = text_of ~types:[ (9, type_text) ] (node (Negate (node ~line:9 (Variable { qualifier = None; base = "n" })))) in
   check "-n on an I64 is I64.negate" (negate "I64" = "(I64.negate (n))");
   check "-n on a U64 is refused"
@@ -398,5 +403,8 @@ let () =
     (Translate.union_of (unions [ ("Ast.Element", [ "Hole"; "Single" ]) ]) shape = Some "Ast.Element");
   check "a union shape two declared unions have is neither"
     (Translate.union_of (unions [ ("Ast.Element", [ "Hole"; "Single" ]); ("Other.Kind", [ "Hole"; "Single" ]) ]) shape = None);
+  (* A name that is exactly a preposition is flagged, never renamed. *)
+  check "a binding `at` is flagged and kept" (let t = text_of (binding "at") in contains_text t "bare-preposition-name" && contains_text t "let at =");
+  check "a binding `atlas` is not flagged" (not (contains_text (text_of (binding "atlas")) "bare-preposition-name"));
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

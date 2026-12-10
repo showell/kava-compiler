@@ -231,6 +231,14 @@ let is_var name = String.length name > 0 && name.[0] = '$'
 let var_name environment name =
   fst (Names.value environment.names (if is_var name then String.sub name 1 (String.length name - 1) else name))
 
+(* Names that are exactly a preposition, which are flagged, never renamed blindly. *)
+let prepositions = [ "at"; "under"; "of"; "in"; "to"; "for"; "by"; "from"; "with"; "on"; "after"; "before" ]
+
+let preposition_note environment (node : _ located) ocaml =
+  (* `in_`, a keyword renamed, is still the preposition. *)
+  let bare = if String.length ocaml > 1 && ocaml.[String.length ocaml - 1] = '_' then String.sub ocaml 0 (String.length ocaml - 1) else ocaml in
+  if List.mem bare prepositions then marker environment "bare-preposition-name" node (ocaml ^ " is a preposition alone") else ""
+
 (* A bound name's OCaml name, with a marker when a keyword forced a rename. *)
 let bound_name environment (node : _ located) name =
   if List.mem name Names.reserved_values && not (Names.is_renamed environment.names name) then
@@ -238,7 +246,7 @@ let bound_name environment (node : _ located) name =
   else
     let ocaml, renamed = Names.value environment.names name in
     let note = if renamed then marker environment "keyword-rename" node (name ^ " is an OCaml keyword") else "" in
-    Some (ocaml, note)
+    Some (ocaml, note ^ preposition_note environment node ocaml)
 
 (* A tag's constructor: Roc's `Err` is OCaml's `Error`; a tag spelled as one
    generated code relies on is refused unless names.txt renames it. *)
@@ -1028,7 +1036,9 @@ let type_declaration environment (d : type_declaration) =
       let* fields =
         all
           (List.map
-             (fun f -> Option.map (fun ty -> field_name environment ~roc_type f.field_name ^ " : " ^ ty) (type_text environment f.field_type))
+             (fun f ->
+               let name = field_name environment ~roc_type f.field_name in
+               Option.map (fun ty -> preposition_note environment f.field_type name ^ name ^ " : " ^ ty) (type_text environment f.field_type))
              fields)
       in
       Some ("{ " ^ String.concat "; " fields ^ " }")
@@ -1054,6 +1064,7 @@ let type_declaration environment (d : type_declaration) =
       marker environment kind d.definition ("named for " ^ place) ^ body
   in
   let name = Names.type_name environment.names d.type_name in
+  let body = preposition_note environment d.definition name ^ body in
   match List.map (fun p -> "'" ^ p) d.type_parameters with
   | [] -> Some (Printf.sprintf "%s = %s" name body)
   | [ one ] -> Some (Printf.sprintf "%s %s = %s" one name body)

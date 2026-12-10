@@ -12,3 +12,4 @@ anonymous-record-type 2
 keyword-rename 1
 unit-as-data 2
 anonymous-union-type 2
+bare-preposition-name 1
