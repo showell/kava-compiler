@@ -1,0 +1,25 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	Expression
+n	2	1	Assign
+n	3	1	ToName
+a	4	1	x
+a	4	2	Undeclared
+a	4	3	1	1
+a	3	2	Set
+n	3	3	ObjectLit
+n	5	1	Field
+n	6	1	Property
+a	7	key	a
+n	7	value	Number
+a	8	1	3ff0000000000000
+a	8	2	Integer
+n	5	1	Field
+n	9	1	Property
+a	10	key	b
+n	10	value	Number
+a	11	1	4000000000000000
+a	11	2	Integer
+a	3	4	1	1
+n	1	scoping	Scoped
+a	1	capture	CapturesNothing

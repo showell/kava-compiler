@@ -1,0 +1,24 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	Switch
+n	2	1	SwitchStatement
+n	3	discriminant	Name
+a	4	1	x
+a	4	2	Undeclared
+a	4	3	1	9
+n	3	cases	Case
+n	5	test	Matches
+n	6	1	Number
+a	7	1	3ff0000000000000
+a	7	2	Integer
+n	5	statements	Expression
+n	8	1	Call
+n	9	1	Name
+a	10	1	f
+a	10	2	Undeclared
+a	10	3	1	22
+a	9	3	1	23
+n	3	scoping	Unscoped
+a	3	capture	CapturesNothing
+n	1	scoping	Scoped
+a	1	capture	CapturesNothing

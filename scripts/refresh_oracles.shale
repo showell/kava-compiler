@@ -18,7 +18,8 @@
 --
 -- - each .js of SOURCES' `js` folders, copied as an input;
 -- - each .js of EXTRA, this repository's own inputs for paths the corpus
---   never takes (the lexer's faults), copied as an input under `extra/`;
+--   never takes (the lexer's faults, and the parser's refusals beside
+--   their near misses), copied as an input under `extra/`;
 -- - each .kava the reader accepts, as its two blanked texts (kava's
 --   `blanked` mode), each an input named `<file>.kava.<which>.js`; a .kava
 --   the reader refuses is listed in the manifest with its refusal instead,
@@ -62,7 +63,8 @@ const SOURCES = {
   {kind = "kava", folder = "benchmark_races/squares"},
 }
 -- This repository's own inputs, written by hand for paths the corpus never
--- takes: one per lexer fault (oracles/README.md).
+-- takes: one per lexer fault, and one per parser refusal beside its near
+-- miss (oracles/README.md).
 const EXTRA = "oracles/extra"
 const MODES = {"tree"}
 -- A piece of a program passed as one argument: under the 131,072 bytes

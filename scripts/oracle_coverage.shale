@@ -4,11 +4,14 @@
 --
 --   shale scripts/oracle_coverage.shale
 --
--- It reads the oracle files under oracles/inputs alone and prints each
--- tree node kind and each tag an attribute holds (operators, slots,
--- spellings and the like; from the resolved `.tree` files), with its count, then the kinds oracles/DECLARED lists that no oracle holds.
--- A kind no oracle holds is a place the oracles are blind: the fix is an
--- input that uses it. Nothing is held and nothing fails (docs/GATES.md).
+-- It reads the oracle files under oracles/inputs and prints each tree node
+-- kind and each tag an attribute holds (operators, slots, spellings and the
+-- like; from the resolved `.tree` files), with its count, then the kinds
+-- oracles/DECLARED lists that no oracle holds. A kind no oracle holds is a
+-- place the oracles are blind: the fix is an input that uses it. Then the
+-- fault messages the compiler declares against those the oracles and
+-- test/test_compiler.ml show (fault_messages, below). Nothing is held and
+-- nothing fails (docs/GATES.md).
 --
 -- A tag is counted under its node's kind and its attribute's field
 -- (`Binary/operator`), and only for such a field whose every value starts
@@ -20,6 +23,12 @@ const WHO = "scripts/oracle_coverage.shale"
 const INPUTS = "oracles/inputs"
 const DECLARED = "oracles/DECLARED"
 const WIDTH = 100
+-- The compiler's functions whose literals are fault texts, beside the
+-- calls that raise one (TRIGGER, below).
+const FAULT_TEXTS = {"class_refusal", "refusal_text", "unsupported_word", "class_redeclared"}
+-- What stands before a literal that starts a fault text: a call that makes
+-- a fault of it, a fault record's `why`, or statements_until's `unended`.
+const TRIGGER = "(?:\\brefuse_here (?:\\w+|\\([^\"]*\\))|\\brefuse|\\bfault_here (?:\\w+|\\([^\"]*\\))|\\bfault_at \\w+|~unended:|\\bwhy =)\\s*\\(?\\s*$"
 
 function bump(m, k)
   m[k] = get(m, k, 0) + 1
@@ -59,6 +68,191 @@ function print_names(title, names)
   return nil
 end
 
+-- [text] with each comment (nested ones too) blanked, its newlines kept, so
+-- each line keeps its number; strings kept whole. Read as OCaml's lexer
+-- reads it: a string inside a comment is a string, so a `*)` in it closes
+-- nothing, and a character literal such as '"' starts no string.
+function without_comments(text)
+  local kept = {}
+  local n = #text
+  local depth = 0
+  local i = 1
+  local start = 1
+  while i <= n do
+    local c = sub(text, i, i)
+    local two = sub(text, i, i + 1)
+    if c == "\"" then
+      local j = i + 1
+      while j <= n and sub(text, j, j) ~= "\"" do
+        if sub(text, j, j) == "\\" then j = j + 1 end
+        if depth > 0 and sub(text, j, j) == "\n" then push(kept, "\n") end
+        j = j + 1
+      end
+      i = j + 1
+      if depth > 0 then start = i end
+    elseif c == "'" and (sub(text, i + 2, i + 2) == "'" or (sub(text, i + 1, i + 1) == "\\" and find(sub(text, i + 2, i + 6), "'") ~= nil)) then
+      local close = i + 2
+      if sub(text, i + 1, i + 1) == "\\" then close = i + 1 + find(sub(text, i + 2, i + 6), "'") end
+      i = close + 1
+      if depth > 0 then start = i end
+    elseif two == "(*" then
+      if depth == 0 then push(kept, sub(text, start, i - 1)) end
+      depth = depth + 1
+      i = i + 2
+      start = i
+    elseif two == "*)" and depth > 0 then
+      depth = depth - 1
+      i = i + 2
+      start = i
+    else
+      if depth > 0 and c == "\n" then push(kept, "\n") end
+      i = i + 1
+      if depth > 0 then start = i end
+    end
+  end
+  if depth == 0 then push(kept, sub(text, start)) end
+  return join(kept, "")
+end
+
+-- An OCaml string literal's text: its escapes read.
+function unescaped(raw)
+  local out = re_replace(raw, "\\\\\"", "\"")
+  out = re_replace(out, "\\\\n", "\n")
+  return re_replace(out, "\\\\\\\\", "\\")
+end
+
+-- [text] as a regular expression that matches it literally.
+function quoted(text)
+  return re_replace(text, "([\\\\^$.|?*+()\\[\\]{}])", "\\\\1")
+end
+
+-- The fault text that starts with the literal at [at] (just past its
+-- opening quote) on [l], as a pattern: each literal after it that a `^`
+-- joins on, the code between as `.*`.
+function message_pattern(l, at)
+  local pieces = {}
+  local i = at
+  local more = true
+  while more do
+    local m = re_find(sub(l, i), "^((?:[^\"\\\\]|\\\\.)*)\"")
+    push(pieces, quoted(unescaped(m.groups[1])))
+    i = i + #m.text
+    -- On to the next literal while a `^` joins one on; code between is `.*`.
+    local joined = re_find(sub(l, i), "^\\s*\\^\\s*")
+    more = false
+    while joined ~= nil do
+      i = i + #joined.text
+      if sub(l, i, i) == "\"" then
+        i = i + 1
+        more = true
+        joined = nil
+      else
+        push(pieces, ".*")
+        local depth = 0
+        local stop = false
+        while i <= #l and not stop do
+          local c = sub(l, i, i)
+          if c == "(" then depth = depth + 1
+          elseif c == ")" then
+            if depth == 0 then stop = true else depth = depth - 1 end
+          elseif c == "^" and depth == 0 then stop = true
+          elseif c == "\"" then stop = true
+          end
+          if not stop then i = i + 1 end
+        end
+        joined = nil
+        if sub(l, i, i) == "^" then joined = re_find(sub(l, i), "^\\^\\s*") end
+      end
+    end
+  end
+  return join(pieces, "")
+end
+
+-- Every fault text compiler/ declares, as {pattern, place}: a literal
+-- after a TRIGGER, a literal in one of FAULT_TEXTS' functions, or any
+-- literal starting `unsupported: ` or `SyntaxError: `, each with the
+-- literals a `^` joins to it.
+function declared_faults()
+  local found = {}
+  local seen = {}
+  local files = sort(lines(trim(must(run({"git", "ls-files", "compiler/*.ml"}, {timeout_ms = 10000, whole = 100000})).out)))
+  for p in files do
+    local n = 0
+    local current = ""
+    for l in lines(without_comments(read(p))) do
+      n = n + 1
+      local top = re_find(l, "^(?:let|and)(?: rec)? ([a-z_][A-Za-z0-9_']*)")
+      if top ~= nil then current = top.groups[1] end
+      local in_texts = false
+      for f in FAULT_TEXTS do if f == current then in_texts = true end end
+      local i = 1
+      while i <= #l do
+        local c = sub(l, i, i)
+        if c == "\"" then
+          local m = re_find(sub(l, i + 1), "^((?:[^\"\\\\]|\\\\.)*)\"")
+          local before = sub(l, 1, i - 1)
+          local starts = re_find(before, TRIGGER) ~= nil
+          if in_texts and re_find(before, "(?:->|Some|=)\\s*\\(?\\s*$") ~= nil then starts = true end
+          if re_find(m.groups[1], "^(?:unsupported|SyntaxError): ") ~= nil then starts = true end
+          -- A literal a `^` joins on is part of the one before it.
+          if re_find(before, "\\^\\s*\\(?\\s*$") ~= nil then starts = false end
+          if starts then
+            local pattern = message_pattern(l, i + 1)
+            if not has_key(seen, pattern) then
+              seen[pattern] = true
+              push(found, {pattern = pattern, place = basename(p) .. ":" .. n})
+            end
+          end
+          i = i + 2 + #m.groups[1]
+        else
+          i = i + 1
+        end
+      end
+    end
+  end
+  return found
+end
+
+-- The section: each declared fault text, whether an oracle's fault line
+-- starts with it or only test/test_compiler.ml holds it (inside one of its
+-- string literals), or neither. A text whose end is added where it is
+-- raised (refuse_operator's ` (`==`)`) is matched by its start.
+function fault_messages(oracle_faults)
+  local declared = declared_faults()
+  local test_literals = {}
+  for h in re_lines(read("test/test_compiler.ml"), "\"") do
+    local rest = h.text
+    local m = re_find(rest, "\"((?:[^\"\\\\]|\\\\.)*)\"")
+    while m ~= nil do
+      push(test_literals, unescaped(m.groups[1]))
+      rest = sub(rest, m.at + #m.text)
+      m = re_find(rest, "\"((?:[^\"\\\\]|\\\\.)*)\"")
+    end
+  end
+  local in_oracles = 0
+  local in_tests = {}
+  local never = {}
+  for d in declared do
+    local oracle = false
+    for why in oracle_faults do
+      if not oracle and re_find(why, "^" .. d.pattern) ~= nil then oracle = true end
+    end
+    if oracle then
+      in_oracles = in_oracles + 1
+    else
+      local tested = false
+      for t in test_literals do
+        if not tested and re_find(t, d.pattern) ~= nil then tested = true end
+      end
+      if tested then push(in_tests, d.place .. " " .. d.pattern) else push(never, d.place .. " " .. d.pattern) end
+    end
+  end
+  print("fault messages: " .. #declared .. " declared in compiler/; " .. in_oracles .. " seen in an oracle, " .. #in_tests .. " only in test/test_compiler.ml, " .. #never .. " never")
+  for t in in_tests do print("   test only: " .. t) end
+  for t in never do print("   never: " .. t) end
+  return nil
+end
+
 function main()
   if not exists(DECLARED) then fail(WHO .. ": no " .. DECLARED .. ": run scripts/refresh_oracles.shale") end
   local declared = {node = {}, tag = {}}
@@ -72,6 +266,7 @@ function main()
   local not_tags = {}
   local files = 0
   local faults = 0
+  local oracle_faults = {}
   for e in walk_all(INPUTS) do
     local p = e.path
     if ends_with(p, ".tree") then
@@ -97,6 +292,8 @@ function main()
           end
         elseif lead == "fault" then
           faults = faults + 1
+          -- The format writes a backslash as two (its \t and \n no fault holds).
+          oracle_faults[re_replace(parts[4], "\\\\\\\\", "\\")] = true
         end
       end
       yield()
@@ -116,6 +313,7 @@ function main()
   for k in sort(keys(declared.node)) do if not has_key(nodes, k) then push(never, "node " .. k) end end
   for k in sort(keys(declared.tag)) do if not has_key(seen_tags, k) then push(never, "tag " .. k) end end
   print_names("never seen", never)
+  fault_messages(keys(oracle_faults))
   return nil
 end
 

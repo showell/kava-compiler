@@ -1,0 +1,13 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	FunctionDeclaration
+n	2	1	FunctionDefinition
+a	3	name	f
+n	3	binding	Plain
+a	3	capture	CapturesNothing
+a	3	form	Ordinary
+a	3	at	1	1
+a	2	2	Local	0	0
+n	1	scoping	Scoped
+a	5	1	f
+a	1	capture	Captures

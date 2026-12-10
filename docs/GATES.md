@@ -34,8 +34,13 @@ run.
 **1. Build.** `dune build`, with warnings as errors in the dune flags. No
 formatter gate: generated code gets its layout from the transpiler.
 
-**2. Support library tests.** `dune test`. Its expected values come from
-Roc's repl or Roc's source, never from the library's own output.
+**2. Support library tests.** `dune test`. test/test_roc.ml's expected
+values come from Roc's repl or Roc's source, never from the library's own
+output. test/test_compiler.ml's fault texts and positions are written by
+hand, read from the Roc's source but never run by Roc; every fault text
+the compiler declares has an oracle (`oracles/extra` holds an input for
+each the corpus never raises) except the ones the coverage report lists
+as "test only", whose hand-written expectations are the only check.
 
 **3. Oracle compare.** For each input under `oracles/`, the OCaml port
 prints its resolved tree (or the first fault, the lexer's or the
@@ -178,7 +183,14 @@ NumberText's texts (trees print numbers as bits).
   (operators, slots, spellings and the like), each under its node kind and
   field;
 - the kinds `oracles/DECLARED` lists that never appear. `DECLARED` is read
-  from the tree printer's source when the oracles are written.
+  from the tree printer's source when the oracles are written;
+- the fault messages declared vs seen: each fault text `compiler/`
+  declares (a literal a fault-making call takes, a fault record's `why`,
+  one of the refusal-text functions' arms, or any literal starting
+  `unsupported: ` or `SyntaxError: `, with the literals `^` joins to it),
+  whether an oracle's fault line holds it, only test/test_compiler.ml does,
+  or neither. "a program that never ends" is the one never seen: the end
+  closes the program, so that refusal is never made.
 
 It takes about 6 s (15 to 23 s before the token oracles retired), so `gates.shale` runs it
 only when asked: `shale gates.shale coverage=1`. Run it after refreshing

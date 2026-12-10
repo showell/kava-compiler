@@ -17,10 +17,12 @@ which the OCaml port is held to byte for byte. Written by
   `<program>.kava.ExpectsCut.js` when that text differs. A program with
   one text (no `expect` in it) is listed in `MANIFEST` as `one-text`.
 - `extra/` holds this repository's own inputs, written by hand for paths
-  the corpus never takes: one small `.js` per fault path of Lexer.roc (all
-  the corpus's faults come from the parser). The refresh copies each to
-  `inputs/extra/` and writes its oracle beside it, as for any input; each
-  holds its lexer fault, with its position. Two
+  the corpus never takes: one small `.js` per fault path of Lexer.roc
+  (`lexer-*`; all the corpus's faults come from the parser), and one per
+  parser or class refusal the corpus never raises (`parser-*`, `class-*`),
+  each beside its accepted near miss (`<name>-near-miss.js`). The refresh
+  copies each to `inputs/extra/` and writes its oracle beside it, as for
+  any input; each holds its fault, with its position. Two
   paths share the why "a string that never ends" (a newline or the end in
   a string, and the end straight after a backslash), so both have an input.
   The NUL-byte fault has none: kava takes the text as arguments, which

@@ -1,0 +1,29 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	Declare
+a	2	1	Let
+n	2	2	Declarator
+n	3	pattern	Leaf
+n	4	1	ToName
+a	5	1	a
+a	5	2	Local	0	0
+a	5	3	1	5
+n	3	init	Initialized
+n	6	1	Number
+a	7	1	3ff0000000000000
+a	7	2	Integer
+a	3	at	1	5
+n	1	statements	Expression
+n	8	1	Assign
+n	9	1	ToName
+a	10	1	a
+a	10	2	Local	0	0
+a	10	3	2	1
+a	9	2	Combine	Add
+n	9	3	Number
+a	11	1	3ff0000000000000
+a	11	2	Integer
+a	9	4	2	1
+n	1	scoping	Scoped
+a	12	1	a
+a	1	capture	CapturesNothing

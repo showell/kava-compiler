@@ -1,0 +1,2 @@
+kava-tree 1
+fault	1	22	SyntaxError: Illegal continue statement: no surrounding iteration statement

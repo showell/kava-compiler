@@ -1,0 +1,15 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	Expression
+n	2	1	Assign
+n	3	1	ToName
+a	4	1	x
+a	4	2	Undeclared
+a	4	3	1	1
+a	3	2	Set
+n	3	3	Number
+a	5	1	3ff0000000000000
+a	5	2	Integer
+a	3	4	1	1
+n	1	scoping	Scoped
+a	1	capture	CapturesNothing
