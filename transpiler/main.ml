@@ -119,35 +119,17 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
          prepared)
   in
   let finals = List.map (fun (_, _, final, _, _, _, _, _, _) -> final) prepared in
-  (* The string builders (string_builders.ml), once for the run, over every
-     declared record and every reachable definition. *)
-  let builders =
-    String_builders.find
-      ~records:
-        (List.filter_map
-           (fun (d : Equality.declared) ->
-             match d.declaration.definition.shape with Syntax.Type_record fields -> Some (d.qualified, fields) | _ -> None)
-           declared)
+  (* The string builders (string_builders.ml): decided for the run, first
+     before the run's compared types are known, then again with them. *)
+  let builders_for compared =
+    String_builders.decide ~declared
       ~definitions:
         (List.concat_map
            (fun (_, (whole : Syntax.roc_module), _, _, _, reached, _, _, _) -> List.map (fun d -> (whole.module_name, d)) reached)
            prepared)
-      ~excluded:(fun q ->
-        let module_name = String.sub q 0 (String.index q '.') in
-        let fields =
-          List.concat_map
-            (fun (d : Equality.declared) ->
-              match d.declaration.definition.shape with
-              | Syntax.Type_record fields when d.qualified = q -> List.map (fun (f : Syntax.record_field_type) -> f.field_name) fields
-              | _ -> [])
-            declared
-        in
-        if List.mem module_name cut_over then Some (q ^ " is a cut-over module's type")
-        else if Cut_over_shapes.groups_of shapes ~holder:q <> [] || Cut_over_shapes.is_group_type shapes q then
-          Some (q ^ " is a cut-over shape (port/cut_over_shapes.txt)")
-        else if List.exists (fun pair -> List.sort compare pair = List.sort compare fields) pairs then Some (q ^ " is a pair (port/pairs.txt)")
-        else None)
+      ~cut_over ~shapes ~pairs ~compared
   in
+  let builders = builders_for [] in
   let environment_for ?(builders = builders) (final : Syntax.roc_module) refusals index =
     {
       Translate.refusals;
@@ -238,7 +220,7 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
       exit 1
   in
   (* A builder whose type the run compares stays a Str. *)
-  let builders = String_builders.without_compared builders needed in
+  let builders = builders_for needed in
   let stopped =
     List.filter
       (fun ((path, (whole : Syntax.roc_module), _, named, ambiguous, reached, unreachable, reader_refusals, _) as p) ->

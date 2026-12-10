@@ -81,10 +81,10 @@ modules `generated/` holds):
 - **Equality**: library types, nominal is_eq (names.txt), derived
   (`derived_equality` → equality.ml).
 - **Markers**: `marker`; weights in `port/suspicion.txt`.
-- **String builders**: decided in `string_builders.ml` (`String_builders.find`,
-  once for the run, in main.ml; a type the run compares is dropped by
-  `without_compared`); translate.ml only consults the decision, in the
-  `Record` and `Field_access` cases and `type_declaration`.
+- **String builders**: decided in `string_builders.ml` by its one entry,
+  `String_builders.decide` (called from main.ml, first without the run's
+  compared types, then with them); translate.ml only consults the decision,
+  in the `Record` and `Field_access` cases and `type_declaration`.
 
 ## String builders
 
@@ -92,12 +92,15 @@ Roc appends in place to a Str it holds uniquely; OCaml's `^` copies, so a
 Str grown a line at a time is quadratic. One rule answers it: a Str record
 field whose every write is a seed or an append to its own value
 (`Str.concat(own, s)`, `own.concat(s)`, `"${own}..."`), and whose every
-other read is in a definition that never appends to it, becomes an
+other read is final (in a definition that never appends to it, that no
+definition inside the build calls, and not in a loop while it builds),
+becomes an
 `Rbuilder.t` (docs/builtins.md). A field something appends or prepends to
 that misses the shape stays a Str, with a `string-builder-declined` marker
-saying why: a prepend, a read mid-build, its value used another way, a
-field name another record shares, a compared type, a pair or a cut-over
-shape. Today one field is a builder, AstLines' `Lines.out`.
+saying why: a prepend, a read mid-build or not final, its value used
+another way, a field name any other record shape of the run has (declared,
+nested, or written in an annotation), a compared type (directly or through
+another's field), a pair or a cut-over shape. Today one field is a builder, AstLines' `Lines.out`.
 
 Fields only, for now: a Str `var` grown in a loop is the same shape, but no
 module translated so far has one. Add the `var` form when a real customer

@@ -9,7 +9,8 @@
    interpolation that starts with `own`), where `own` is the place's own
    value: that field read from a record, or a name a record pattern binds to
    it. Every other read of the place must be a final one: in a definition
-   that appends to it nowhere. Such a place becomes the support library's
+   that appends to it nowhere, that no building definition calls, and not in
+   a loop of a definition that builds it (final_read_reasons). Such a place becomes the support library's
    Rbuilder (lib/rbuilder.ml): the field's type is `Rbuilder.t`, a seed is
    `Rbuilder.of_string`, an append `Rbuilder.append`, a final read
    `Rbuilder.contents`. Rbuilder is a value, so the translation keeps Roc's
@@ -17,8 +18,9 @@
 
    A place written by an append or a prepend that misses the shape is
    declined, with the reason, and stays a Str: a prepend, a read mid-build,
-   the own value used any other way, a field name another record type
-   shares, a type the run compares or a pair or cut-over shape. translate.ml
+   the own value used any other way, a field name any other record shape of
+   the run has (declared, nested, or written in an annotation), a type the
+   run compares, or a pair or cut-over shape. `decide` is the one entry. translate.ml
    puts a `string-builder-declined` marker on the field's declaration.
 
    Fields only: a Str `var` grown in a loop has no customer yet
@@ -95,21 +97,64 @@ let rec walk (e : expression) =
   let inner = List.map walk expressions in
   (e :: List.concat_map fst inner, List.concat_map patterns_in patterns @ List.concat_map snd inner)
 
+(* The ids of the expressions inside a loop's body or a lambda's (run once
+   per item or per call), anywhere in [e]. *)
+let rec looped ?(inside = false) (e : expression) =
+  let own = if inside then [ e.id ] else [] in
+  let loop_parts =
+    match e.shape with
+    | Lambda { body; _ } -> [ (body, true) ]
+    | Block statements ->
+      List.concat_map
+        (fun (s : statement) ->
+          match s.shape with
+          | While { condition; body } -> [ (condition, true); (body, true) ]
+          | For { items; body; _ } -> [ (items, inside); (body, true) ]
+          | _ -> List.map (fun x -> (x, inside)) (fst (children { e with shape = Block [ s ] })))
+        statements
+    | _ -> List.map (fun x -> (x, inside)) (fst (children e))
+  in
+  own @ List.concat_map (fun (x, inside) -> looped ~inside x) loop_parts
+
+(* The ids [looped] gives for a definition: its own parameters' lambda is
+   the function itself, not a loop. *)
+let looped_in (d : definition) =
+  match d.definition_value.shape with Lambda { body; _ } -> looped body | _ -> looped d.definition_value
+
+(* Every record shape written in a type: its fields, wherever it sits. *)
+let rec record_shapes (t : type_expression) =
+  match t.shape with
+  | Type_record fields -> t :: List.concat_map (fun f -> record_shapes f.field_type) fields
+  | Type_apply { arguments; _ } -> List.concat_map record_shapes arguments
+  | Type_function { parameters; result } -> List.concat_map record_shapes (parameters @ [ result ])
+  | Type_tag_union tags -> List.concat_map (fun tag -> List.concat_map record_shapes tag.payload_types) tags
+  | Type_name _ | Type_variable _ | Unread_type _ -> []
+
 (* ---- one place, over the run's definitions ------------------------------ *)
 
+(* What one definition does with a place. *)
+type use = {
+  key : string;  (** `Module.function` *)
+  appends : int;
+  reads : bool;  (** a read that is no append's base: final, if nothing builds while it reads *)
+  reads_in_loop : bool;
+}
+
 type finding = {
-  mutable append_count : int;
   mutable prepended : bool;  (** whether some write prepends to it: a builder's shape missed, so declined *)
   mutable reasons : string list;  (** why it is declined, first found first *)
   mutable found_appends : ((string * int) * (expression * expression)) list;
+  mutable uses : use list;
 }
 
-(* [own]: whether an expression is the place's own value in this definition. *)
+(* [own]: whether an expression is the place's own value in this definition.
+   The appended part of an interpolation is a node of its own, numbered past
+   every node roc-ast numbers (negative), so it never meets one. *)
 let append_parts ~own (v : expression) =
   match v.shape with
   | Call { callee = { shape = Variable { qualifier = Some "Str"; base = "concat" }; _ }; arguments = [ b; s ] } when own b -> Some (b, s)
   | Method_call { receiver = b; method_name = "concat"; arguments = [ s ] } when own b -> Some (b, s)
-  | String_literal (Interpolation b :: rest) when own b -> Some (b, { v with id = -v.id; shape = String_literal rest })
+  | String_literal (Interpolation b :: rest) when own b -> Some (b, { v with id = -1 - v.id; shape = String_literal rest })
   | _ -> None
 
 let prepended ~own (v : expression) =
@@ -175,59 +220,175 @@ let examine field (finding : finding) ((module_name : string), (d : definition))
           fields
       | _ -> ())
     expressions;
-  finding.append_count <- finding.append_count + !appends_here;
-  (* Every other use of the own value: a final read, or a decline. *)
+  (* Every other use of the own value: a read, or a decline. *)
+  let in_loop = looped_in d in
+  let reads = ref false and reads_in_loop = ref false in
   List.iter
     (fun (e : expression) ->
       if own e && not (List.mem e.id !bases) then
         match e.shape with
         | Variable { base; _ } -> decline (Printf.sprintf "%s uses %s, its value, other than as an append's base" definition_name base)
-        | _ -> if !appends_here > 0 then decline (Printf.sprintf "%s reads it mid-build" definition_name))
-    expressions
+        | _ ->
+          if !appends_here > 0 then decline (Printf.sprintf "%s reads it mid-build" definition_name);
+          reads := true;
+          if List.mem e.id in_loop then reads_in_loop := true)
+    expressions;
+  if !appends_here > 0 || !reads then
+    finding.uses <- { key = definition_name; appends = !appends_here; reads = !reads; reads_in_loop = !reads_in_loop } :: finding.uses
 
-(* The run's decision. [records]: every declared record type of the run, by
-   its qualified Roc name, with its fields; [definitions]: the reachable
-   definitions, each with its module's name; [excluded]: a type that must keep
-   its Roc shape (a pair, a cut-over type), with why. *)
-let find ~(records : (string * record_field_type list) list) ~(definitions : (string * definition) list)
-    ~(excluded : string -> string option) =
+(* A definition's calls among the run's definitions, by `Module.function`:
+   all of them, and those made inside a loop or a lambda. *)
+type calls = { callees : string list; callees_in_loop : string list }
+
+let call_graph (definitions : (string * definition) list) =
+  let keys = List.map (fun (m, (d : definition)) -> m ^ "." ^ d.definition_name) definitions in
+  List.map
+    (fun (m, (d : definition)) ->
+      let in_loop = looped_in d in
+      let named =
+        List.filter_map
+          (fun (e : expression) ->
+            match e.shape with
+            | Variable n ->
+              let key = match n.qualifier with None -> m ^ "." ^ n.base | Some q -> q ^ "." ^ n.base in
+              if List.mem key keys then Some (key, List.mem e.id in_loop) else None
+            | _ -> None)
+          (fst (walk d.definition_value))
+      in
+      ( m ^ "." ^ d.definition_name,
+        {
+          callees = List.sort_uniq compare (List.map fst named);
+          callees_in_loop = List.sort_uniq compare (List.filter_map (fun (k, l) -> if l then Some k else None) named);
+        } ))
+    definitions
+
+(* A read is final only when nothing builds the place around it. The
+   building definitions are those that append, and those that reach one
+   through calls without passing a reading definition (a reader that calls
+   the build, as AstLines.lines_of does, finishes it). The build's inside is
+   a building definition some building definition calls. A reader called
+   from the build's inside, or from a building definition's loop, is read
+   once an append or an item, and a reader that reads in a loop while it
+   reaches the build likewise: quadratic again, so declined. A reader the
+   build's root calls once, after it, is final. *)
+let final_read_reasons graph (uses : use list) =
+  let appenders = List.filter_map (fun u -> if u.appends > 0 then Some u.key else None) uses in
+  let readers = List.filter_map (fun u -> if u.reads then Some u.key else None) uses in
+  let calls_of key = Option.value ~default:{ callees = []; callees_in_loop = [] } (List.assoc_opt key graph) in
+  let building = ref appenders in
+  let changed = ref true in
+  while !changed do
+    changed := false;
+    List.iter
+      (fun (key, calls) ->
+        if (not (List.mem key !building)) && (not (List.mem key readers)) && List.exists (fun c -> List.mem c !building) calls.callees then begin
+          building := key :: !building;
+          changed := true
+        end)
+      graph
+  done;
+  let building = !building in
+  let inside = List.filter (fun key -> List.exists (fun (caller, calls) -> List.mem caller building && List.mem key calls.callees) graph) building in
+  List.concat_map
+    (fun u ->
+      if not u.reads then []
+      else
+        let callers =
+          List.filter_map
+            (fun (key, calls) ->
+              if (List.mem key inside && List.mem u.key calls.callees) || (List.mem key building && List.mem u.key calls.callees_in_loop) then Some key
+              else None)
+            graph
+        in
+        (match callers with
+         | [] -> []
+         | caller :: _ -> [ Printf.sprintf "%s reads it while it is built (%s calls it for each piece)" u.key caller ])
+        @
+        if u.reads_in_loop && List.exists (fun c -> List.mem c building) (calls_of u.key).callees then
+          [ Printf.sprintf "%s reads it in a loop while it builds it" u.key ]
+        else [])
+    uses
+
+(* Why a type must keep its Roc shape, if it must: a cut-over module's type,
+   a cut-over shape, or a pair. *)
+let excluded ~cut_over ~shapes ~pairs (d : Equality.declared) =
+  let fields = match d.declaration.definition.shape with Type_record fields -> List.map (fun f -> f.field_name) fields | _ -> [] in
+  if List.mem d.module_name cut_over then Some (d.qualified ^ " is a cut-over module's type")
+  else if Cut_over_shapes.groups_of shapes ~holder:d.qualified <> [] || Cut_over_shapes.is_group_type shapes d.qualified then
+    Some (d.qualified ^ " is a cut-over shape (port/cut_over_shapes.txt)")
+  else if List.exists (fun pair -> List.sort compare pair = List.sort compare fields) pairs then
+    Some (d.qualified ^ " is a pair (port/pairs.txt)")
+  else None
+
+(* The run's decision, the rule's one entry. [declared]: the run's declared
+   types (Equality.declared_types, anonymous ones named); [definitions]: the
+   reachable definitions, each with its module's name; [cut_over], [shapes]
+   and [pairs]: what keeps a type in its Roc shape; [compared]: the types
+   the run compares with `==`, its derived equalities' closure (Rbuilder
+   has no equality, and a derived one would compare versions, not texts). *)
+let decide ~(declared : Equality.declared list) ~(definitions : (string * definition) list) ~cut_over ~shapes ~pairs ~compared =
+  let graph = call_graph definitions in
+  (* Every record shape the run writes: declared, nested, annotated. *)
+  let written =
+    List.concat_map (fun (d : Equality.declared) -> record_shapes d.declaration.definition) declared
+    @ List.concat_map
+        (fun (_, (d : definition)) ->
+          let annotations =
+            Option.to_list d.annotation
+            @ List.concat_map
+                (fun (e : expression) ->
+                  match e.shape with
+                  | Block statements ->
+                    List.filter_map (fun (s : statement) -> match s.shape with Annotation { annotation; _ } -> Some annotation | _ -> None) statements
+                  | _ -> [])
+                (fst (walk d.definition_value))
+          in
+          List.concat_map record_shapes annotations)
+        definitions
+  in
+  let shape_name (shape : type_expression) =
+    match List.find_opt (fun (d : Equality.declared) -> d.declaration.definition == shape) declared with
+    | Some d -> d.qualified
+    | None -> "a record shape written in a type"
+  in
   List.fold_left
-    (fun t (roc_type, fields) ->
-      List.fold_left
-        (fun t (f : record_field_type) ->
-          match f.field_type.shape with
-          | Type_name "Str" ->
-            let finding = { append_count = 0; prepended = false; reasons = []; found_appends = [] } in
-            List.iter (examine f.field_name finding) definitions;
-            let place = { roc_type; field = f.field_name } in
-            let sharers =
-              List.filter_map
-                (fun (other, other_fields) ->
-                  if other <> roc_type && List.exists (fun (o : record_field_type) -> o.field_name = f.field_name) other_fields then Some other
-                  else None)
-                records
-            in
-            let reasons =
-              (match sharers with [] -> [] | other :: _ -> [ "its field name is shared with " ^ other ])
-              @ (match excluded roc_type with Some why -> [ why ] | None -> [])
-              @ finding.reasons
-            in
-            (* Only a place something appends or prepends to is a candidate. *)
-            if finding.append_count = 0 && not finding.prepended then t
-            else if reasons <> [] then { t with declined = t.declined @ [ (place, String.concat "; " reasons) ] }
-            else
-              {
-                t with
-                builders = t.builders @ [ place ];
-                appends = t.appends @ List.rev finding.found_appends;
-                bases = t.bases @ List.map (fun ((m, _), ((b : expression), _)) -> (m, b.id)) finding.found_appends;
-              }
-          | _ -> t)
-        t fields)
-    empty records
-
-(* A builder whose type the run compares with `==` is declined: Rbuilder
-   has no equality, and a derived one would compare versions, not texts. *)
-let without_compared t compared =
-  let kept, dropped = List.partition (fun p -> not (List.mem p.roc_type compared)) t.builders in
-  { t with builders = kept; declined = t.declined @ List.map (fun p -> (p, "the run compares " ^ p.roc_type ^ " with ==")) dropped }
+    (fun t (d : Equality.declared) ->
+      match d.declaration.definition.shape with
+      | Type_record fields ->
+        let roc_type = d.qualified in
+        List.fold_left
+          (fun t (f : record_field_type) ->
+            match f.field_type.shape with
+            | Type_name "Str" ->
+              let finding = { prepended = false; reasons = []; found_appends = []; uses = [] } in
+              List.iter (examine f.field_name finding) definitions;
+              let place = { roc_type; field = f.field_name } in
+              let sharers =
+                List.filter
+                  (fun (shape : type_expression) ->
+                    shape != d.declaration.definition
+                    && match shape.shape with Type_record others -> List.exists (fun (o : record_field_type) -> o.field_name = f.field_name) others | _ -> false)
+                  written
+              in
+              let appended = List.exists (fun u -> u.appends > 0) finding.uses in
+              let reasons =
+                (match sharers with [] -> [] | other :: _ -> [ "its field name is shared with " ^ shape_name other ])
+                @ (match excluded ~cut_over ~shapes ~pairs d with Some why -> [ why ] | None -> [])
+                @ (if List.mem roc_type compared then [ "the run compares " ^ roc_type ^ " with ==" ] else [])
+                @ finding.reasons
+                @ final_read_reasons graph finding.uses
+              in
+              (* Only a place something appends or prepends to is a candidate. *)
+              if (not appended) && not finding.prepended then t
+              else if reasons <> [] then { t with declined = t.declined @ [ (place, String.concat "; " reasons) ] }
+              else
+                {
+                  t with
+                  builders = t.builders @ [ place ];
+                  appends = t.appends @ List.rev finding.found_appends;
+                  bases = t.bases @ List.map (fun ((m, _), ((b : expression), _)) -> (m, b.id)) finding.found_appends;
+                }
+            | _ -> t)
+          t fields
+      | _ -> t)
+    empty declared
