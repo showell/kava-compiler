@@ -363,9 +363,11 @@ let preposition_note environment (node : _ located) ocaml =
   let bare = if String.length ocaml > 1 && ocaml.[String.length ocaml - 1] = '_' then String.sub ocaml 0 (String.length ocaml - 1) else ocaml in
   if List.mem bare prepositions then marker environment "bare-preposition-name" node (ocaml ^ " is a preposition alone") else ""
 
-(* A bound name's OCaml name, with a marker when a keyword forced a rename. *)
+(* A bound name's OCaml name, with a marker when a keyword forced a rename.
+   A pattern can't bind a var's `$` name: OCaml has no such name. *)
 let bound_name environment (node : _ located) name =
-  if List.mem name Names.reserved_values && not (Names.is_renamed environment.names name) then
+  if is_var name then refuse environment node (Var_in_pattern name)
+  else if List.mem name Names.reserved_values && not (Names.is_renamed environment.names name) then
     refuse environment node (Reserved_name name)
   else
     let ocaml, renamed = Names.value environment.names name in

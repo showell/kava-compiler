@@ -129,6 +129,13 @@ let () =
   (* A tag spelled as the Early_return exception, beside Ast's Return. *)
   check "the tag Early_return is refused" (refused_by (node (Tag "Early_return")) = [ Refusal.Reserved_name "Early_return" ]);
   check "the tag Return is accepted" (refused_by (node (Tag "Return")) = []);
+  (* A pattern binding a var's `$` name is refused by name, not left to OCaml. *)
+  let lambda_of name = node (Lambda { parameters = [ node (Binding name) ]; body = variable "x" }) in
+  check "a lambda parameter `$n` is refused" (List.mem (Refusal.Var_in_pattern "$n") (refused_by (lambda_of "$n")));
+  check "a parameter `n` is not" (not (List.exists (function Refusal.Var_in_pattern _ -> true | _ -> false) (refused_by (lambda_of "n"))));
+  let branch_binding name = node (Match { scrutinee = variable "x"; branches = [ { pattern = node (Binding name); guard = None; body = variable "x" } ] }) in
+  check "a branch binding `$n` is refused" (List.mem (Refusal.Var_in_pattern "$n") (refused_by (branch_binding "$n")));
+  check "one binding `n` is not" (not (List.exists (function Refusal.Var_in_pattern _ -> true | _ -> false) (refused_by (branch_binding "n"))));
   (* `var $x` beside a parameter `x`, then beside `var $y`. *)
   let with_var var =
     function_definition "f" "x"

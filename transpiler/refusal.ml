@@ -44,6 +44,7 @@ type kind =
   | Reserved_name of string
   | Var_shadows_name of string
   | Var_shadows_var of string  (** the var's name, `$` and all *)
+  | Var_in_pattern of string  (** the name, `$` and all *)
   | Empty_block
   | No_item_equality of Checked_type.t option
   | Self_call_with_return
@@ -100,6 +101,7 @@ let kind_text = function
     "a `?` hoisted into a `let*` ahead of something to its left that may raise, assigns an outer var, or mentions a var the hoisted operands assign"
   | Reserved_name name -> "a Roc name generated code relies on: " ^ name
   | Var_shadows_name name -> "`var $" ^ name ^ "` and `" ^ name ^ "` in one function"
+  | Var_in_pattern name -> "a pattern binding the var name `" ^ name ^ "` (a lambda's parameter, a branch's, a for's or a destructuring reassignment)"
   | Var_shadows_var variable -> "`var " ^ variable ^ "` declared where a `var " ^ variable ^ "` is already in scope"
   | Empty_block -> "an empty block"
   | No_item_equality None -> "`contains` or `starts_with` on an untyped list"
@@ -147,6 +149,7 @@ let needed = function
   | Hoist_breaks_order -> "the exception form, each `?` in place (the definition takes it by itself)"
   | Reserved_name _ -> "a rename in port/names.txt"
   | Var_shadows_name _ -> "a rename in port/names.txt, or one name changed in the Roc"
+  | Var_in_pattern _ -> "a plain name in the pattern, assigned to the var after"
   | Var_shadows_var _ -> "none by design: one of the two renamed in the Roc (Roc warns of the shadowing)"
   | Empty_block -> "a block with a value"
   | No_item_equality _ -> "the item type's equality in the support library"
