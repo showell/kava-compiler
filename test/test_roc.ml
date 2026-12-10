@@ -49,7 +49,7 @@ let rlist_tests () =
   check "two appends to one list" (Rlist.get longer 1056 = Ok 99 && Rlist.get other 1056 = Ok 77);
   (* The canonical shape: equal items, equal structure. *)
   let built = Rlist.concat (Rlist.sublist base ~start:0 ~len:500) (Rlist.drop_first base 500) in
-  check "a rebuilt list is structurally equal" (built = base);
+  check "the shape is canonical" (built = base);
   check "equal ~eq" (Rlist.equal ~eq built base);
   check "equal ~eq, lengths differ" (not (Rlist.equal ~eq base longer));
   check "equal ~eq, items differ" (not (Rlist.equal ~eq longer other));
@@ -74,6 +74,12 @@ let rlist_tests () =
   check "starts_with, whole" (Rlist.starts_with ~eq small small);
   check "starts_with, empty prefix" (Rlist.starts_with ~eq Rlist.empty Rlist.empty);
   check "starts_with, longer prefix" (not (Rlist.starts_with ~eq (Rlist.of_list [ 1 ]) (Rlist.of_list [ 1; 2 ])));
+  let seen = ref [] in
+  ignore (Rlist.starts_with ~eq:(fun a b -> seen := (a, b) :: !seen; a = b) (Rlist.of_list [ 1; 2 ]) (Rlist.of_list [ 10 ]));
+  check "starts_with compares the prefix's item first" (!seen = [ (10, 1) ]);
+  let seen = ref [] in
+  ignore (Rlist.contains ~eq:(fun a b -> seen := (a, b) :: !seen; a = b) (Rlist.of_list [ 1 ]) 10);
+  check "contains compares the list's item first" (!seen = [ (1, 10) ]);
   check "starts_with, differs" (not (Rlist.starts_with ~eq small (Rlist.of_list [ 1; 3 ])));
   check "sublist" (items (Rlist.sublist small ~start:1 ~len:3) = [ 2; 3; 4 ]);
   check "sublist, length past the end" (items (Rlist.sublist small ~start:3 ~len:10) = [ 4; 5 ]);
@@ -155,6 +161,11 @@ let number_tests () =
   crashes "I64.from_str past 63 bits, negative" (fun () -> I64.from_str "-9223372036854775808");
   crashes "I64.from_str 1e3 (unsupported)" (fun () -> I64.from_str "1e3");
   crashes "I64.from_str 0x10 (unsupported)" (fun () -> I64.from_str "0x10");
+  crashes "I64.from_str 1_0e+2 (unsupported)" (fun () -> I64.from_str "1_0e+2");
+  crashes "I64.from_str -0b101 (unsupported)" (fun () -> I64.from_str "-0b101");
+  List.iter
+    (fun text -> check ("I64.from_str " ^ text ^ " is BadNumStr") (I64.from_str text = Error `BadNumStr))
+    [ "hello"; "0x"; "0xg"; "1e"; "1e+"; "e5"; "1e5x"; "0b2"; "1E"; "0x1_" ];
   (* F64 *)
   check "F64 arithmetic" (F64.plus 0.5 0.25 = 0.75 && F64.times 16.0 3.0 = 48.0 && F64.negate 2.5 = -2.5);
   check "F64.is_eq nan" (not (F64.is_eq Float.nan Float.nan));
@@ -176,23 +187,63 @@ let number_tests () =
       (2.2250738585072014e-308, "2.2250738585072014e-308"); (max_float, "1.7976931348623157e308");
       (1e23, "1e23"); (0.1 +. 0.2, "0.30000000000000004"); (1152921504606846976.0, "1.152921504606847e18");
       (9.5367431640625e-7, "9.5367431640625e-7"); (4.35, "4.35"); (1.5e-323, "1.5e-323"); (1e-7, "1e-7");
+      (Float.ldexp 1.0 (-24), "5.960464477539063e-8"); (Float.ldexp 1.0 (-44), "5.684341886080802e-14");
+      (Float.ldexp 1.0 89, "6.189700196426902e26");
       (-2.5, "-2.5"); (Float.nan, "nan"); (Float.infinity, "inf"); (Float.neg_infinity, "-inf") ];
-  (* F64.from_str, held to the pinned Roc's answers (through its to_str). *)
+  (* F64.from_str, held to the pinned Roc's answers, compared bit for bit
+     (any nan stands for every nan: Roc's nan bits are unobservable). *)
+  let same_float x y =
+    (Float.is_nan x && Float.is_nan y) || Int64.equal (Int64.bits_of_float x) (Int64.bits_of_float y)
+  in
   List.iter
     (fun (text, expected) ->
-      let got = match F64.from_str text with Ok x -> F64.to_str x | Error `BadNumStr -> "BadNumStr" in
-      check (Printf.sprintf "F64.from_str %S: %s, not %s" text expected got) (got = expected))
-    [ ("1_0", "10"); ("1__0", "BadNumStr"); ("_1", "BadNumStr"); ("1_", "BadNumStr"); ("1.5_5", "1.55");
-      ("1_.5", "BadNumStr"); ("1._5", "BadNumStr"); ("1e1_0", "10000000000"); ("1e_10", "BadNumStr");
-      ("0x1p3", "8"); ("0x1.8p1", "3"); ("0x10", "16"); ("0x", "BadNumStr"); ("0X1P-2", "0.25");
-      ("0x1_0p1", "32"); ("inf", "inf"); ("Infinity", "inf"); ("-INF", "-inf"); ("+nan", "nan");
-      ("nan", "nan"); ("1e999", "BadNumStr"); ("-1e999", "BadNumStr"); ("1e-999", "0"); ("+1.5", "1.5");
-      (".5", "0.5"); ("5.", "5"); (".", "BadNumStr"); (" 1", "BadNumStr"); ("1 ", "BadNumStr");
-      ("", "BadNumStr"); ("-", "BadNumStr"); ("1e", "BadNumStr"); ("1e+", "BadNumStr"); ("1E5", "100000");
-      ("0x.8p1", "1"); ("0x1p", "BadNumStr"); ("1.2.3", "BadNumStr"); ("infinityx", "BadNumStr");
-      ("1d", "BadNumStr"); ("00012", "12"); ("-0", "-0"); ("0x1.fffffffffffff8p1023", "BadNumStr");
-      ("1.7976931348623158e308", "1.7976931348623157e308"); ("4.9e-324", "5e-324"); ("2.4e-324", "0");
-      ("0.1", "0.1"); ("123.25", "123.25") ]
+      let ok =
+        match (F64.from_str text, expected) with
+        | Ok x, Some y -> same_float x y
+        | Error `BadNumStr, None -> true
+        | _ -> false
+      in
+      check (Printf.sprintf "F64.from_str %S" text) ok)
+    [ ("1_0", Some 10.0); ("1__0", None); ("_1", None); ("1_", None); ("1.5_5", Some 1.55);
+      ("1_.5", None); ("1._5", None); ("1e1_0", Some 1e10); ("1e_10", None);
+      ("0x1p3", Some 8.0); ("0x1.8p1", Some 3.0); ("0x10", Some 16.0); ("0x", None); ("0X1P-2", Some 0.25);
+      ("0x1_0p1", Some 32.0); ("inf", Some Float.infinity); ("Infinity", Some Float.infinity);
+      ("-INF", Some Float.neg_infinity); ("+nan", Some Float.nan); ("nan", Some Float.nan);
+      ("1e999", None); ("-1e999", None); ("1e-999", Some 0.0); ("+1.5", Some 1.5);
+      (".5", Some 0.5); ("5.", Some 5.0); (".", None); (" 1", None); ("1 ", None);
+      ("", None); ("-", None); ("1e", None); ("1e+", None); ("1E5", Some 100000.0);
+      ("0x.8p1", Some 1.0); ("0x1p", None); ("1.2.3", None); ("infinityx", None);
+      ("1d", None); ("00012", Some 12.0); ("-0", Some (-0.0)); ("0", Some 0.0);
+      ("0x1.fffffffffffff8p1023", None); ("1.7976931348623158e308", Some max_float);
+      ("4.9e-324", Some 5e-324); ("2.4e-324", Some 0.0); ("0.1", Some 0.1); ("123.25", Some 123.25) ];
+  (* F64.to_str at every power of two: it reads back, and no shorter decimal
+     does (a shorter one would be within a unit of the correctly rounded one). *)
+  let power_failures = ref 0 in
+  for e = -1074 to 1023 do
+    let x = Float.ldexp 1.0 e in
+    let text = F64.to_str x in
+    let digits =
+      let mantissa = List.hd (String.split_on_char 'e' text) in
+      let plain = String.concat "" (String.split_on_char '.' mantissa) in
+      let rec leading i = if i < String.length plain - 1 && plain.[i] = '0' then leading (i + 1) else i in
+      String.length plain - leading 0
+    in
+    let rec trailing_zeros s n = if n > 1 && s.[n - 1] = '0' then trailing_zeros s (n - 1) else n in
+    let significant =
+      if String.contains text 'e' || String.contains text '.' then digits
+      else trailing_zeros text (String.length text)
+    in
+    let shorter_reads_back q =
+      let t = Printf.sprintf "%.*e" (q - 1) x in
+      let at_e = String.index t 'e' in
+      let m = int_of_string (String.concat "" (String.split_on_char '.' (String.sub t 0 at_e))) in
+      let scale = int_of_string (String.sub t (at_e + 1) (String.length t - at_e - 1)) - (q - 1) in
+      List.exists (fun m' -> m' > 0 && float_of_string (Printf.sprintf "%de%d" m' scale) = x) [ m - 1; m; m + 1 ]
+    in
+    let rec any_shorter q = q < significant && (shorter_reads_back q || any_shorter (q + 1)) in
+    if float_of_string text <> x || any_shorter 1 then incr power_failures
+  done;
+  check "F64.to_str at every power of two: reads back, shortest" (!power_failures = 0)
 
 let str_tests () =
   check "Str.to_utf8" (items (Rstr.to_utf8 "A\xe2\x82\xac") = [ 0x41; 0xE2; 0x82; 0xAC ]);
@@ -233,16 +284,16 @@ let str_tests () =
   check "Str.is_eq" (Rstr.is_eq "{" "{" && not (Rstr.is_eq "{" "}"))
 
 let collection_tests () =
-  let d = Rdict.insert (Rdict.insert (Rdict.empty ()) "x" 0) "y" 1 in
+  let d = Rdict.insert (Rdict.insert Rdict.empty "x" 0) "y" 1 in
   check "Dict.get" (Rdict.get d "x" = Ok 0 && Rdict.get d "y" = Ok 1);
   check "Dict.get, absent" (Rdict.get d "z" = Error `KeyNotFound);
-  check "Dict.get, empty" (Rdict.get (Rdict.empty ()) "x" = Error `KeyNotFound);
+  check "Dict.get, empty" (Rdict.get Rdict.empty "x" = Error `KeyNotFound);
   check "Dict.insert replaces" (Rdict.get (Rdict.insert d "x" 9) "x" = Ok 9);
   check "Dict.insert leaves the old dict" (Rdict.get d "x" = Ok 0);
   check "Dict.contains" (Rdict.contains d "y" && not (Rdict.contains d "z"));
   let s = Rset.from_list (Rlist.of_list [ "a"; "b"; "a" ]) in
   check "Set.from_list, contains" (Rset.contains s "a" && Rset.contains s "b" && not (Rset.contains s "c"));
-  check "Set.empty" (not (Rset.contains (Rset.empty ()) "a"));
+  check "Set.empty" (not (Rset.contains Rset.empty "a"));
   let s2 = Rset.insert s "c" in
   check "Set.insert" (Rset.contains s2 "c" && not (Rset.contains s "c"));
   check "Set.from_list, empty" (not (Rset.contains (Rset.from_list Rlist.empty) ""));

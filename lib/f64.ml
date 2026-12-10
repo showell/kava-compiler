@@ -19,18 +19,29 @@ let div_floor_by (a : t) b = Float.floor (a /. b)
 (* The shortest digits that read back as [x] (positive, finite, not 0), with
    no trailing zeros, and the exponent [e] of the first: x is d.ddd x 10^e. *)
 let shortest x =
+  (* The p-digit decimals worth trying: the correctly rounded one, which is
+     the closest, then its neighbours a unit apart in the last digit. Beside a
+     power of two the gap below is half the gap above, so the closest can
+     miss while a neighbour reads back (2^-24 is 5.960464477539063e-8). Each
+     is an integer mantissa times 10 to a scale. *)
+  let reads_back (mantissa, scale) =
+    mantissa > 0 && float_of_string (Printf.sprintf "%de%d" mantissa scale) = x
+  in
   let rec try_precision p =
     let text = Printf.sprintf "%.*e" (p - 1) x in
-    if p < 17 && float_of_string text <> x then try_precision (p + 1)
-    else
-      let at_e = String.index text 'e' in
-      let mantissa = String.sub text 0 at_e in
-      let exponent = int_of_string (String.sub text (at_e + 1) (String.length text - at_e - 1)) in
-      let digits = String.concat "" (String.split_on_char '.' mantissa) in
-      let rec trimmed n = if n > 1 && digits.[n - 1] = '0' then trimmed (n - 1) else n in
-      (String.sub digits 0 (trimmed (String.length digits)), exponent)
+    let at_e = String.index text 'e' in
+    let mantissa = int_of_string (String.concat "" (String.split_on_char '.' (String.sub text 0 at_e))) in
+    let scale = int_of_string (String.sub text (at_e + 1) (String.length text - at_e - 1)) - (p - 1) in
+    let candidates = [ (mantissa, scale); (mantissa - 1, scale); (mantissa + 1, scale) ] in
+    match List.find_opt reads_back candidates with
+    | Some found -> found
+    | None -> if p < 17 then try_precision (p + 1) else (mantissa, scale)
   in
-  try_precision 1
+  let mantissa, scale = try_precision 1 in
+  let digits = string_of_int mantissa in
+  let rec trimmed n = if n > 1 && digits.[n - 1] = '0' then trimmed (n - 1) else n in
+  let count = String.length digits in
+  (String.sub digits 0 (trimmed count), scale + count - 1)
 
 (* Roc's F64.to_str (src/builtins/compiler_rt_128.zig, formatFloatDecimal):
    the shortest round-trip digits; nan, inf and -inf; 0 and -0; exponent form
