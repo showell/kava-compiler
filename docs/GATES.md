@@ -46,16 +46,19 @@ as "test only", whose hand-written expectations are the only check.
 every file under `oracles/inputs` (its path and bytes), and the gate fails
 unless that is the `digest` line `scripts/refresh_oracles.shale` wrote into
 `oracles/MANIFEST`, so an input or oracle edited, added or taken away by
-hand is caught before anything is compared. Then, for each input under `oracles/`, the OCaml port
+hand is caught before anything is compared; the files counted must be the
+manifest's `files` too. Then, for each input under `oracles/`, the OCaml port
 prints its resolved tree (or the first fault, the lexer's or the
 parser's, with its position), and it is compared byte for byte with the
 `.tree` oracle beside the input (`driver/compare_resolved_trees.exe`,
 through `driver/oracle_compare.ml`, which also names an input with no
 oracle). On a mismatch it names the file, the first differing line and the
 node's path from the root (`program > 3 > body > 1 > test`). It stops at
-the first file that fails and says how many passed before it, and the gate
-also fails unless the inputs compared are as many as `oracles/MANIFEST`'s
-`inputs` line says.
+the first file that fails and says how many passed before it. It refuses
+a folder holding any file that is neither an input nor an input's oracle
+(an orphan). The gate fails unless the inputs compared are as many as
+`oracles/MANIFEST`'s `inputs` line says, that is above 0, and every one
+matched.
 
 Then **the token invariants**, which need no oracle
 (`driver/check_token_invariants.exe`, its header states each rule): every

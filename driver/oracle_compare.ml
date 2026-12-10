@@ -3,7 +3,7 @@
    is printed by the port and compared byte for byte with the oracle beside
    it (`<input><suffix>`). It stops at the first file that differs, naming
    its first differing line (or the missing oracle), and says how many
-   matched. compare_resolved_trees gives it what to print; the token and
+   matched. First, it refuses a folder holding any other file (orphans). compare_resolved_trees gives it what to print; the token and
    unresolved-tree compares retired with their oracles (docs/GATES.md). *)
 
 let rec inputs folder =
@@ -13,6 +13,24 @@ let rec inputs folder =
          if Sys.is_directory path then inputs path else if Filename.check_suffix name ".js" then [ path ] else [])
 
 let read path = In_channel.with_open_bin path In_channel.input_all
+
+(* Every file under [folder] that is neither an input nor an input's
+   oracle (`<input><suffix>` beside it): an orphan, left by an input taken
+   away or a name mistyped. *)
+let orphans folder ~suffix =
+  let rec all folder =
+    Sys.readdir folder |> Array.to_list |> List.sort compare
+    |> List.concat_map (fun name ->
+           let path = Filename.concat folder name in
+           if Sys.is_directory path then all path else [ path ])
+  in
+  List.filter
+    (fun path ->
+      not
+        (Filename.check_suffix path ".js"
+        || (Filename.check_suffix path suffix && Filename.check_suffix (Filename.chop_suffix path suffix) ".js"
+           && Sys.file_exists (Filename.chop_suffix path suffix))))
+    (all folder)
 
 (* The first line where two texts differ, 1-based, with each side's line. *)
 let first_difference expected got =
@@ -34,6 +52,11 @@ let main ~what ~suffix ~print =
   | [| _; folder |] ->
     let all = inputs folder in
     let total = List.length all in
+    (match orphans folder ~suffix with
+     | [] -> ()
+     | first :: _ as found ->
+       Printf.printf "%s: %d files under %s are neither an input nor an input's oracle, the first %s\n" what (List.length found) folder first;
+       exit 1);
     let rec compare_from matched = function
       | [] -> Printf.printf "%s: %d of %d match\n" what matched total
       | path :: rest -> (

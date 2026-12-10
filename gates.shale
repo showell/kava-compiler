@@ -92,6 +92,9 @@ function check_digest()
     print(r.out)
     fail(WHO .. ": 3 oracle digest failed")
   end
+  if m.groups[1] ~= manifest_value("files") then
+    fail(WHO .. ": 3 oracle digest: " .. m.groups[1] .. " files under oracles/inputs, but " .. MANIFEST .. " says " .. manifest_value("files"))
+  end
   if m.groups[2] ~= manifest_value("digest") then
     fail(WHO .. ": 3 oracle digest: oracles/inputs differs from what the refresh wrote (" .. MANIFEST .. "'s digest); an input or oracle was edited by hand: run scripts/refresh_oracles.shale")
   end
@@ -109,8 +112,12 @@ function compare_oracle(what, driver)
     print(r.out)
     fail(WHO .. ": 3 oracle compare, " .. what .. " failed")
   end
+  if expected == nil or expected <= 0 then fail(WHO .. ": 3 oracle compare: " .. MANIFEST .. "'s inputs line is not a count above 0") end
   if parse_int(m.groups[2]) ~= expected then
     fail(WHO .. ": 3 oracle compare, " .. what .. ": " .. m.groups[2] .. " inputs compared, but " .. MANIFEST .. " says " .. expected)
+  end
+  if m.groups[1] ~= m.groups[2] then
+    fail(WHO .. ": 3 oracle compare, " .. what .. ": only " .. m.groups[1] .. " of " .. m.groups[2] .. " match")
   end
   print("ok   3 oracle compare, " .. what .. ": " .. m.groups[1] .. " of " .. expected .. " match (" .. r.ms .. " ms)")
   return nil
