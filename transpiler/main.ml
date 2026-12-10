@@ -54,7 +54,11 @@ let run ~roc_path ~flat_path ~types_path ~port_folder ~roc_version ~out_path =
       List.partition (fun (d : Syntax.definition) -> is_reachable whole_module.module_name d.definition_name)
         whole_module.definitions
     in
-    let roc_module, _ = Anonymous_types.name_types names { whole_module with definitions = reached } in
+    let roc_module, named = Anonymous_types.name_types names { whole_module with definitions = reached } in
+    List.iter
+      (fun (d : Syntax.type_declaration) ->
+        Printf.printf "named type: %s, %s\n" d.type_name (Option.value d.named_for ~default:""))
+      named;
     let environment =
       {
         Translate.refusals;
