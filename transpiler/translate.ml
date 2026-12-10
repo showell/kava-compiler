@@ -40,6 +40,9 @@ type environment = {
   alias_parameters : (string * int) list;  (** each generic alias the module declares, with its parameter count *)
   mutable var_modes : (string * var_mode) list;
       (** the function's `var`s that need no `ref`, by their Roc name (`$lines`) *)
+  mutable try_names : (int * string) list;
+      (** each `?` hoisted into a `let*`, by its node, with the name its value is bound to *)
+  mutable uses_let_star : bool;  (** whether the module's text needs the `let*` of Try_syntax *)
 }
 
 (* The weights of port/suspicion.txt: one `kind weight` a line. *)
@@ -419,6 +422,19 @@ let read_pairs path =
         | [ first; second ] -> Some [ first; second ]
         | _ -> Tool_output.malformed "%s: not `first second`: %S" path line)
     (Tool_output.read_lines path)
+
+(* Whether a `return` or `?` sits inside a loop's body. *)
+let rec loop_needs_return (e : expression) =
+  match e.shape with
+  | Block statements ->
+    List.exists
+      (fun (s : statement) ->
+        match s.shape with
+        | While { body; _ } | For { body; _ } -> needs_return body
+        | _ -> List.exists loop_needs_return (statement_parts s))
+      statements
+  | Lambda _ -> false
+  | _ -> List.exists loop_needs_return (parts e)
 
 (* A pattern. A record pattern is annotated with its declared type: the
    checker's, or else [expected], the OCaml type its place gives it. *)
@@ -905,6 +921,7 @@ let rec expression environment (e : expression) : string option =
     else
       let* returned = read returned in
       Some (parenthesized (Printf.sprintf "raise (Early_return %s)" (parenthesized returned)))
+  | Try_or_return _ when List.mem_assoc e.id environment.try_names -> Some (List.assoc e.id environment.try_names)
   | Try_or_return inner ->
     if not environment.has_return then refuse Return_without_handler
     else
@@ -933,6 +950,142 @@ and block environment statements =
   let saved = environment.var_modes in
   environment.var_modes <- var_modes statements @ saved;
   let body = chain statements in
+  environment.var_modes <- saved;
+  let* body = body in
+  Some ("begin\n" ^ body ^ "\nend")
+
+(* The `?`s an expression evaluates directly, innermost first in source
+   order: not those inside a block, a branch, a lambda or a lazy operand,
+   which a `let*` before the expression would evaluate too early. *)
+and direct_tries (e : expression) : expression list =
+  match e.shape with
+  | Try_or_return inner -> direct_tries inner @ [ e ]
+  | Block _ | Lambda _ -> []
+  | If { condition; _ } -> direct_tries condition
+  | Match { scrutinee; _ } -> direct_tries scrutinee
+  | Binary { operator = And | Or | Default_on_error; left; _ } -> direct_tries left
+  | _ -> List.concat_map direct_tries (parts e)
+
+and statement_direct_tries (s : statement) =
+  match s.shape with While _ | For _ -> [] | _ -> List.concat_map direct_tries (statement_parts s)
+
+(* `let* tried_n = <the ?'s operand> in` for each, in order; each `?` then
+   reads its name. *)
+and hoist environment tries =
+  let bind (t : expression) =
+    match t.shape with
+    | Try_or_return inner ->
+      let* text = expression environment inner in
+      let name = Printf.sprintf "tried_%d" (List.length environment.try_names + 1) in
+      environment.try_names <- (t.id, name) :: environment.try_names;
+      environment.uses_let_star <- true;
+      Some (Printf.sprintf "let* %s = %s in\n" name text)
+    | _ -> Some ""
+  in
+  let* lets = all (List.map bind tries) in
+  Some (String.concat "" lets)
+
+(* Whether an expression ends every path in a `return`. *)
+and always_returns (e : expression) =
+  match e.shape with
+  | Return_expression _ -> true
+  | Block statements ->
+    List.exists (fun (s : statement) -> match s.shape with Return _ -> true | _ -> false) statements
+    || (match List.rev statements with
+        | { shape = Expression_statement last; _ } :: _ -> always_returns last
+        | _ -> false)
+  | If { then_branch; else_branch = Some else_branch; _ } -> always_returns then_branch && always_returns else_branch
+  | Match { branches; _ } -> List.for_all (fun (b : branch) -> always_returns b.body) branches
+  | Parenthesized inner -> always_returns inner
+  | _ -> false
+
+(* An expression in the function's result position: `?` becomes `let*`
+   and `return` its value, with no exception, so a tail call stays one. *)
+and tail environment (e : expression) : string option =
+  match e.shape with
+  | Block (_ :: _ as statements) -> tail_block environment statements
+  | Parenthesized inner -> tail environment inner
+  | Return_expression returned -> tail environment returned
+  | If { condition; then_branch; else_branch = Some else_branch } ->
+    let* lets = hoist environment (direct_tries condition) in
+    let condition = expression environment condition in
+    let then_text = tail environment then_branch and else_text = tail environment else_branch in
+    let* condition = condition in
+    let* then_text = then_text in
+    let* else_text = else_text in
+    Some (lets ^ Printf.sprintf "(if %s then %s\nelse %s)" condition (parenthesized then_text) (parenthesized else_text))
+  | Match { scrutinee; branches } ->
+    let builtin = builtin_called environment scrutinee in
+    let* lets = hoist environment (direct_tries scrutinee) in
+    let scrutinee = expression environment scrutinee in
+    let branch (b : branch) =
+      let p = pattern ?builtin environment b.pattern and guard = Option.map (expression environment) b.guard and body = tail environment b.body in
+      let* p = p in
+      let* guard = match guard with None -> Some "" | Some g -> Option.map (fun g -> " when " ^ g) g in
+      let* body = body in
+      Some (Printf.sprintf "| %s%s -> %s" p guard (parenthesized body))
+    in
+    let branches = all (List.map branch branches) in
+    let* scrutinee = scrutinee in
+    let* branches = branches in
+    Some (lets ^ Printf.sprintf "(match %s with\n%s)" scrutinee (String.concat "\n" branches))
+  | _ ->
+    let* lets = hoist environment (direct_tries e) in
+    let* text = expression environment e in
+    Some (lets ^ text)
+
+and tail_block environment statements =
+  let saved = environment.var_modes in
+  environment.var_modes <- var_modes statements @ saved;
+  let rec go = function
+    | [] -> Some "()"
+    | [ { shape = Expression_statement last; _ } ] -> tail environment last
+    | { shape = Return returned; _ } :: _ -> tail environment returned
+    | { shape = Expression_statement { shape = If { condition; then_branch; else_branch = None }; _ }; _ } :: rest
+      when always_returns then_branch ->
+      (* `if c { ... return x }` then the rest: the rest is the else. *)
+      let* lets = hoist environment (direct_tries condition) in
+      let condition = expression environment condition in
+      let then_text = tail environment then_branch and rest_text = go rest in
+      let* condition = condition in
+      let* then_text = then_text in
+      let* rest_text = rest_text in
+      Some (lets ^ Printf.sprintf "(if %s then %s\nelse %s)" condition (parenthesized then_text) (parenthesized rest_text))
+    | { shape = Expression_statement { shape = Match { scrutinee; branches }; _ }; _ } :: rest
+      when List.exists (fun (b : branch) -> always_returns b.body) branches
+           && List.length (List.filter (fun (b : branch) -> not (always_returns b.body)) branches) <= 1 ->
+      (* A match whose branches return but one: that one goes on with the rest. *)
+      let builtin = builtin_called environment scrutinee in
+      let* lets = hoist environment (direct_tries scrutinee) in
+      let scrutinee = expression environment scrutinee in
+      let branch (b : branch) =
+        let p = pattern ?builtin environment b.pattern and guard = Option.map (expression environment) b.guard in
+        let body =
+          if always_returns b.body then tail environment b.body
+          else
+            let first = expression environment b.body and rest_text = go rest in
+            let* first = first in
+            let* rest_text = rest_text in
+            Some (first ^ ";\n" ^ rest_text)
+        in
+        let* p = p in
+        let* guard = match guard with None -> Some "" | Some g -> Option.map (fun g -> " when " ^ g) g in
+        let* body = body in
+        Some (Printf.sprintf "| %s%s -> %s" p guard (parenthesized body))
+      in
+      let branches = all (List.map branch branches) in
+      let* scrutinee = scrutinee in
+      let* branches = branches in
+      Some (lets ^ Printf.sprintf "(match %s with\n%s)" scrutinee (String.concat "\n" branches))
+    | (s : statement) :: rest ->
+      let* lets = hoist environment (statement_direct_tries s) in
+      let text = statement environment s in
+      let rest_text = go rest in
+      let* text = text in
+      let* rest_text = rest_text in
+      Some (lets ^ text ^ "\n" ^ rest_text)
+  in
+  let body = go statements in
   environment.var_modes <- saved;
   let* body = body in
   Some ("begin\n" ^ body ^ "\nend")
@@ -1349,6 +1502,9 @@ let definition environment (d : definition) =
       | None -> moded_var_collision body
     in
     let returns = needs_return body in
+    (* The exception only where a `return` or `?` sits in a loop; elsewhere
+       the result position carries them (`let*`, and `return` as a value). *)
+    let in_a_loop = loop_needs_return body in
     (* A call back into the function's own recursion group: itself, or a
        function that calls it again. *)
     let group =
@@ -1367,12 +1523,14 @@ let definition environment (d : definition) =
       | Some n -> refuse environment d.definition_value (Var_shadows_name n)
       | None -> Some ()
     in
-    let* () = if returns && calls_itself then refuse environment d.definition_value Self_call_with_return else Some () in
+    let* () = if in_a_loop && calls_itself then refuse environment d.definition_value Self_call_with_return else Some () in
     let parameters = parameters_read in
-    environment.has_return <- returns;
-    let body_text = expression environment body in
+    environment.has_return <- in_a_loop;
+    environment.try_names <- [];
+    let body_text = if returns && not in_a_loop then tail environment body else expression environment body in
     let returns = environment.has_return in
     environment.has_return <- false;
+    environment.try_names <- [];
     environment.var_modes <- [];
     let* parameters = parameters in
     let* result = result in

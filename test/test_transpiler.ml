@@ -62,6 +62,8 @@ let environment ?(types = []) ?(groups = []) () =
     declared_unions = [];
     calls_to = [];
     var_modes = [];
+    try_names = [];
+    uses_let_star = false;
   }
 
 let kinds (environment : Translate.environment) =
@@ -125,9 +127,18 @@ let () =
   check "a block with a value is accepted" (refused_by (node (Block [ node (Expression_statement (node (Tag "True"))) ])) = []);
   (* A self-call in a function with a `return`, beside one without. *)
   let self_call = node (Call { callee = node (Variable { qualifier = Some "M"; base = "f" }); arguments = [ variable "x" ] }) in
-  check "a self-call with a `return` is refused"
-    (refused_definition (function_definition "f" "x" (node (Block [ node (Return self_call) ])))
+  let in_loop statement = node (For { item = node (Binding "item"); items = variable "xs"; body = node (Block [ statement ]) }) in
+  check "a self-call with a `return` in a loop is refused"
+    (refused_definition (function_definition "f" "x" (node (Block [ in_loop (node (Return self_call)); node (Expression_statement self_call) ])))
     = [ Refusal.Self_call_with_return ]);
+  check "a self-call with a `return` outside any loop is accepted, with no exception"
+    (refused_definition (function_definition "f" "x" (node (Block [ node (Return self_call) ]))) = []
+    && not
+         (contains_text
+            (match Translate.definition (environment ()) (function_definition "f" "x" (node (Block [ node (Return self_call) ]))) with
+             | Some (_, text) -> text
+             | None -> "")
+            "Early_return"));
   check "a self-call with no `return` is accepted"
     (refused_definition (function_definition "f" "x" (node (Block [ node (Expression_statement self_call) ]))) = []);
   (* `?` in a value, beside `?` in a function. *)
@@ -175,11 +186,15 @@ let () =
   (* A mutual call from a function with a `return`, beside a call out of the group. *)
   let calling callee =
     function_definition "f" "x"
-      (node (Block [ node (Return (node (Call { callee = node (Variable { qualifier = Some "M"; base = callee }); arguments = [ variable "x" ] }))) ]))
+      (node
+         (Block
+            [ node (For { item = node (Binding "item"); items = variable "xs";
+                          body = node (Block [ node (Return (node (Call { callee = node (Variable { qualifier = Some "M"; base = callee }); arguments = [ variable "x" ] }))) ]) });
+              node (Expression_statement (variable "x")) ]))
   in
-  check "a mutual call with a `return` is refused"
+  check "a mutual call with a `return` in a loop is refused"
     (refused_definition ~groups:[ [ "f"; "g" ] ] (calling "g") = [ Refusal.Self_call_with_return ]);
-  check "a call out of the group with a `return` is accepted"
+  check "a call out of the group with a `return` in a loop is accepted"
     (refused_definition ~groups:[ [ "h" ]; [ "f" ] ] (calling "h") = []);
   (* A bad escape in an interpolated string is reported once. *)
   let interpolated = node (String_literal [ Text "a\\q"; Interpolation (node (Block [])) ]) in
@@ -501,5 +516,18 @@ let () =
             definition = node (Type_apply { constructor = "List"; arguments = [ node (Type_record [ { field_name = "punct"; field_type = u8 } ]) ] }) } ] }
   in
   check "a list alias of anonymous records names its item" (List.map (fun d -> d.type_name) (snd (Anonymous_types.name_types plain_names level_module)) = [ "level_item" ]);
+  (* `?` in the result position is `let*`; `if c { return x }` makes the rest the else. *)
+  let try_fn body = function_definition ~result:(node (Type_apply { constructor = "Try"; arguments = [ u8; u8 ] })) "g" "x" body in
+  let let_star = text_of_definition (try_fn (node (Block [ node (Let { pattern = node (Binding "y"); bound = node (Try_or_return (variable "x")) }); node (Expression_statement (ok_of (variable "y"))) ]))) in
+  check "a `?` in the result position is a let*" (contains_text let_star "let* tried_1 = x in" && not (contains_text let_star "Early_return"));
+  let early =
+    text_of_definition
+      (try_fn
+         (node (Block [ node (Expression_statement (node (If { condition = variable "c"; then_branch = node (Block [ node (Return (ok_of (variable "x"))) ]); else_branch = None })));
+                        node (Expression_statement (ok_of (variable "x"))) ])))
+  in
+  check "`if c { return x }` and the rest is an if with the rest as its else" (contains_text early "(if c then" && contains_text early "else " && not (contains_text early "Early_return"));
+  let in_loop_try = text_of_definition (try_fn (node (Block [ node (For { item = node (Binding "item"); items = variable "xs"; body = node (Block [ node (Expression_statement (node (Try_or_return (variable "item")))) ]) }); node (Expression_statement (ok_of (variable "x"))) ]))) in
+  check "a `?` in a loop keeps the Early_return exception" (contains_text in_loop_try "Early_return");
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

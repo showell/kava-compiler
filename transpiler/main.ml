@@ -122,6 +122,8 @@ let run ~roc_path ~flat_path ~types_path ~port_folder ~roc_version ~out_path =
           List.map (fun (d : Syntax.type_declaration) -> (d.type_name, List.length d.type_parameters)) roc_module.type_declarations;
         pairs = Translate.read_pairs (Filename.concat port_folder "pairs.txt");
         var_modes = [];
+        try_names = [];
+        uses_let_star = false;
       }
     in
     let text = Emit.module_text environment ~roc_name:("js/roc/" ^ file_name) ~fragments roc_module in

@@ -87,7 +87,7 @@ let module_text (environment : Translate.environment) ~roc_name ~fragments (m : 
     let type_group = type_groups m types in
     Some
       ("(* Generated from " ^ roc_name
-     ^ " by the transpiler (transpiler/, scripts/transpile.shale). Never edited by hand: fix the\n   transpiler, the support library or the Roc. *)\n\nopen Roc\n\n" ^ type_group
+     ^ " by the transpiler (transpiler/, scripts/transpile.shale). Never edited by hand: fix the\n   transpiler, the support library or the Roc. *)\n\nopen Roc\n" ^ (if environment.uses_let_star then "open Try_syntax\n" else "") ^ "\n" ^ type_group
       ^ String.concat "\n\n" (List.map group (Module_report.components graph))
       ^ "\n")
   | _ -> None
