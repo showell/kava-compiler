@@ -23,10 +23,10 @@ type scan = { at : int; line : int; line_start : int; depth : int; open_template
 
 type piece = Head | Middle
 
-let byte_at (src : int Rlist.t) (position : int) : int =
-
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 111) *)
-(match (Rlist.get (src) (position)) with Ok value -> value | Error _ -> 0)
+(* The source's byte at [position], or 0 past its end: the scans stop on 0,
+   and tokens_of refuses a source that holds one. *)
+let byte_at (src : string) (position : int) : int =
+  if position < String.length src then Char.code (String.unsafe_get src position) else 0
 
 (* The position of byte [at] on the line that starts at byte [line_start]:
    the one home of the column rule. [at] is never before [line_start], so
@@ -43,10 +43,10 @@ let is_digit (byte : int) : bool =
 let is_name_start (byte : int) : bool =
 (((((U8.is_gte (byte) (97 (* 'a' *)))) && ((U8.is_lte (byte) (122 (* 'z' *)))))) || ((((((U8.is_gte (byte) (65 (* 'A' *)))) && ((U8.is_lte (byte) (90 (* 'Z' *)))))) || ((((U8.is_eq (byte) (95 (* '_' *)))) || ((U8.is_eq (byte) (36 (* '$' *)))))))))
 
-let line_end (src : int Rlist.t) (from : int) : int =
+let line_end (src : string) (from : int) : int =
 begin
 let i = ref (from) in
-while (((U64.is_lt (!i) ((Rlist.len (src))))) && (not (U8.is_eq ((byte_at (src) (!i))) (10 (* '\n' *))))) do
+while (((U64.is_lt (!i) ((String.length src)))) && (not (U8.is_eq ((byte_at (src) (!i))) (10 (* '\n' *))))) do
 begin
 i := (U64.plus (!i) (1));
 ()
@@ -55,13 +55,13 @@ done;
 !i
 end
 
-let past_block_comment (src : int Rlist.t) (scanner : scan) : (scan, fault) result =
+let past_block_comment (src : string) (scanner : scan) : (scan, fault) result =
 begin
 let i = ref ((U64.plus ((scanner).at) (2))) in
 let line = ref ((scanner : scan).line) in
 let line_start = ref ((scanner).line_start) in
 let before = ref ((scanner : scan).before) in
-while (((U64.is_lt (!i) ((Rlist.len (src))))) && ((not ((((U8.is_eq ((byte_at (src) (!i))) (42 (* '*' *)))) && ((U8.is_eq ((byte_at (src) ((U64.plus (!i) (1))))) (47 (* '/' *))))))))) do
+while (((U64.is_lt (!i) ((String.length src)))) && ((not ((((U8.is_eq ((byte_at (src) (!i))) (42 (* '*' *)))) && ((U8.is_eq ((byte_at (src) ((U64.plus (!i) (1))))) (47 (* '/' *))))))))) do
 begin
 (if (U8.is_eq ((byte_at (src) (!i))) (10 (* '\n' *))) then (begin
 line := (U64.plus (!line) (1));
@@ -73,7 +73,7 @@ i := (U64.plus (!i) (1));
 ()
 end
 done;
-(if (U64.is_gte (!i) ((Rlist.len (src)))) then (begin
+(if (U64.is_gte (!i) ((String.length src))) then (begin
 Error ((fault_at (scanner) ("a comment that never ends")))
 end)
 else (begin
@@ -99,7 +99,7 @@ end))))))
    index just past it, or its fault. A \x or \u escape adds its character's
    UTF-8 bytes; any other byte after the backslash stands for itself, so
    what [out] holds is always whole characters. *)
-let add_escape (out : Buffer.t) (src : int Rlist.t) (scanner : scan) (at : int) : (int, fault) result =
+let add_escape (out : Buffer.t) (src : string) (scanner : scan) (at : int) : (int, fault) result =
   let add_byte byte = Buffer.add_char out (Char.chr byte); Ok (at + 2) in
   let add_character code next = Buffer.add_utf_8_uchar out (Uchar.of_int code); Ok next in
   match byte_at src (at + 1) with
@@ -132,7 +132,7 @@ let with_opening_token (scanner : scan) ~(kind : token_kind) ~(position : source
 (* A template's piece, from [scanner.at] (just past its backquote or its
    `}`) to its closing backquote or its next `${`. [start] is where the
    piece's token starts, and where a template that never ends is faulted. *)
-let scan_template (src : int Rlist.t) (scanner : scan) (start : scan) (piece : piece) : (scan, fault) result =
+let scan_template (src : string) (scanner : scan) (start : scan) (piece : piece) : (scan, fault) result =
   let out = Buffer.create 16 in
   let rec scan i line line_start =
     let byte = byte_at src i in
@@ -168,7 +168,7 @@ let with_token (scanner : scan) (kind : token_kind) (from : int) : scan =
   let position = position_at ~line:scanner.line ~line_start:scanner.line_start from in
   with_opening_token scanner ~kind ~position ~opens:position
 
-let scan_close_brace (src : int Rlist.t) (scanner : scan) : (scan, fault) result =
+let scan_close_brace (src : string) (scanner : scan) : (scan, fault) result =
 begin
 let closes_substitution = (match (Rlist.last ((scanner).open_templates)) with
 | Ok (open_depth) -> ((U64.is_eq (open_depth) ((scanner).depth)))
@@ -187,16 +187,11 @@ end
 let is_name_part (byte : int) : bool =
 (((is_name_start (byte))) || ((is_digit (byte))))
 
-let text_between (src : int Rlist.t) (from : int) (
-(* port-suspect 1 keyword-rename: to is an OCaml keyword (Roc line 236) *)
-to_ : int) : Rstr.t =
+(* The source's text from [from] up to [stop]: names, numbers and single
+   ASCII characters, so never a cut inside a character. *)
+let text_between (src : string) (from : int) (stop : int) : Rstr.t = String.sub src from (stop - from)
 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 236) *)
-(match (Rstr.from_utf8 ((Rlist.sublist (src) ~start:(from) ~len:(
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 237) *)
-(U64.minus (to_) (from)))))) with Ok value -> value | Error _ -> (Crash.crash "Lexer.text_between: a cut inside a character"))
-
-let scan_name (src : int Rlist.t) (scanner : scan) : scan =
+let scan_name (src : string) (scanner : scan) : scan =
 begin
 let i = ref ((scanner).at) in
 while (is_name_part ((byte_at (src) (!i)))) do
@@ -208,7 +203,7 @@ done;
 ({ ((with_token (scanner) (Name ((text_between (src) ((scanner).at) (!i)))) ((scanner).at))) with at = !i } : scan)
 end
 
-let scan_hex (src : int Rlist.t) (scanner : scan) : (scan, fault) result =
+let scan_hex (src : string) (scanner : scan) : (scan, fault) result =
 begin
 let i = ref ((U64.plus ((scanner).at) (2))) in
 let value = ref (0.0) in
@@ -228,7 +223,7 @@ end))
 end
 
 (* port-suspect 4 long-function: 58 lines (Roc line 254) *)
-let scan_number (src : int Rlist.t) (scanner : scan) : (scan, fault) result =
+let scan_number (src : string) (scanner : scan) : (scan, fault) result =
 
 (* port-suspect 1 return-exception: early returns raise the function's Early_return (Roc line 254) *)
 let exception Early_return of (scan, fault) result in
@@ -305,28 +300,19 @@ end))))
 end
 with Early_return value -> value
 
-let punctuators : Rstr.t Rlist.t = (Rlist.of_list [ ">>>="; "==="; "!=="; "**="; "..."; "<<="; ">>="; ">>>"; "&&="; "||="; "??="; "=>"; "=="; "!="; "<="; ">="; "&&"; "||"; "??"; "?."; "++"; "--"; "+="; "-="; "*="; "/="; "%="; "**"; "<<"; ">>"; "&="; "|="; "^="; "{"; "("; ")"; "["; "]"; ";"; ","; "<"; ">"; "+"; "-"; "*"; "/"; "%"; "!"; "="; "."; ":"; "?"; "&"; "|"; "^"; "~"; "@"; "#" ])
+let punctuators : Rstr.t list = [ ">>>="; "==="; "!=="; "**="; "..."; "<<="; ">>="; ">>>"; "&&="; "||="; "??="; "=>"; "=="; "!="; "<="; ">="; "&&"; "||"; "??"; "?."; "++"; "--"; "+="; "-="; "*="; "/="; "%="; "**"; "<<"; ">>"; "&="; "|="; "^="; "{"; "("; ")"; "["; "]"; ";"; ","; "<"; ">"; "+"; "-"; "*"; "/"; "%"; "!"; "="; "."; ":"; "?"; "&"; "|"; "^"; "~"; "@"; "#" ]
 
-let scan_punct (src : int Rlist.t) (scanner : scan) : (scan, fault) result =
-begin
-let rest = (Rlist.sublist (src) ~start:((scanner).at) ~len:(4)) in
-(match (Rlist.find_first (punctuators) ((fun punctuator ->
-(Rlist.starts_with ~eq:U8.is_eq (rest) ((Rstr.to_utf8 (punctuator))))))) with
-| Ok (punctuator) -> (begin
-let from = (scanner).at in
-let made = (with_token (scanner) (Punct (punctuator)) (from)) in
-let opened = (if (Rstr.is_eq (punctuator) ("{")) then (begin
-(U64.plus ((made).depth) (1))
-end)
-else (begin
-(made).depth
-end)) in
-Ok (({ (made) with at = (U64.plus (from) ((Rstr.count_utf8_bytes (punctuator)))); depth = opened } : scan))
-end)
-| Error (No_match) -> (Error ((fault_at (scanner) (("a character the language has no use for: " ^ ((text_between (src) ((scanner).at) ((U64.plus ((scanner).at) (1)))))))))))
-end
+let scan_punct (src : string) (scanner : scan) : (scan, fault) result =
+  let at = scanner.at in
+  let starts_here punctuator = at + String.length punctuator <= String.length src && String.sub src at (String.length punctuator) = punctuator in
+  match List.find_opt starts_here punctuators with
+  | Some punctuator ->
+    let made = with_token scanner (Punct punctuator) at in
+    let depth = if punctuator = "{" then made.depth + 1 else made.depth in
+    Ok { made with at = at + String.length punctuator; depth }
+  | None -> Error (fault_at scanner ("a character the language has no use for: " ^ text_between src at (at + 1)))
 
-let scan_string (src : int Rlist.t) (scanner : scan) (quote : int) : (scan, fault) result =
+let scan_string (src : string) (scanner : scan) (quote : int) : (scan, fault) result =
   let out = Buffer.create 16 in
   let rec scan i =
     let byte = byte_at src i in
@@ -339,7 +325,7 @@ let scan_string (src : int Rlist.t) (scanner : scan) (quote : int) : (scan, faul
   | Error fault -> Error fault
   | Ok i -> Ok { (with_token scanner (Text (Buffer.contents out)) scanner.at) with at = i + 1 }
 
-let scan_one (src : int Rlist.t) (scanner : scan) : (scan, fault) result =
+let scan_one (src : string) (scanner : scan) : (scan, fault) result =
 begin
 let byte = (byte_at (src) ((scanner).at)) in
 let next = (byte_at (src) ((U64.plus ((scanner).at) (1)))) in
@@ -379,24 +365,11 @@ end))))))))))))))))))))
 end
 
 let tokens_of (text : Rstr.t) : (token Rlist.t, fault) result =
-
-(* port-suspect 1 return-exception: early returns raise the function's Early_return (Roc line 78) *)
-let exception Early_return of (token Rlist.t, fault) result in
-try
-begin
-let src = (Rstr.to_utf8 (text)) in
-(if (Rlist.contains ~eq:U8.is_eq (src) (0)) then (begin
-raise (Early_return (Error { why = "a NUL byte in the source"; position = { line = 1; column = 1 } }))
-end));
-let s = ref (({ at = 0; line = 1; line_start = 0; depth = 0; open_templates = Rlist.empty; tokens = Rlist.empty; before = New_line } : scan)) in
-while (U64.is_lt ((!s).at) ((Rlist.len (src)))) do
-begin
-s := (match (scan_one (src) (!s)) with Ok value -> value | Error error -> raise (Early_return (Error error)));
-()
-end
-done;
-let end_position = position_at ~line:!s.line ~line_start:!s.line_start !s.at in
-let last = { kind = End; position = end_position; before = New_line; opens = end_position } in
-Ok (Rlist.append !s.tokens last)
-end
-with Early_return value -> value
+  let rec scan (s : scan) =
+    if s.at >= String.length text then
+      let end_position = position_at ~line:s.line ~line_start:s.line_start s.at in
+      Ok (Rlist.append s.tokens { kind = End; position = end_position; before = New_line; opens = end_position })
+    else match scan_one text s with Ok next -> scan next | Error fault -> Error fault
+  in
+  if String.contains text '\000' then Error { why = "a NUL byte in the source"; position = { line = 1; column = 1 } }
+  else scan { at = 0; line = 1; line_start = 0; depth = 0; open_templates = Rlist.empty; tokens = Rlist.empty; before = New_line }
