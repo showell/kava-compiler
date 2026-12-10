@@ -72,7 +72,8 @@ let name_types names (m : roc_module) =
   in
   let rec name_records function_name role (t : type_expression) : type_expression =
     match t.shape with
-    | Type_record fields -> (
+    | Type_record (_ :: _ as fields) -> (
+      (* `{}` is unit, no record. *)
       let shape = shape_of fields in
       match Hashtbl.find_opt shapes shape with
       | Some name -> reference t name
@@ -85,6 +86,14 @@ let name_types names (m : roc_module) =
           synthetic ~name ~like:t ~named_for:(Printf.sprintf "the record %s takes as %s" function_name role) { t with shape = Type_record fields }
           :: !added;
         reference t name)
+    | Type_apply { constructor = "Try"; arguments = [ ok; error ] } ->
+      (* A Try's error union is `<place>_error` (a named ordinary variant). *)
+      { t with shape = Type_apply { constructor = "Try"; arguments = [ name_records function_name role ok; name_records function_name "error" error ] } }
+    | Type_tag_union _ ->
+      let mechanical = snake_join [ function_name; role ] in
+      let name = chosen names ~key:(m.module_name ^ "." ^ function_name ^ "." ^ role) ~mechanical in
+      added := synthetic ~name ~like:t ~named_for:(Printf.sprintf "the union %s takes as %s" function_name role) t :: !added;
+      reference t name
     | Type_apply { constructor; arguments } ->
       let role = Option.value (generic_role constructor) ~default:role in
       { t with shape = Type_apply { constructor; arguments = List.map (name_records function_name role) arguments } }
@@ -97,5 +106,14 @@ let name_types names (m : roc_module) =
     List.map
       (fun d -> { d with annotation = Option.map (name_records d.definition_name "argument") d.annotation })
       m.definitions
+  in
+  (* Aliases of applications (`Assigning : Try(..., [NotAssignment, ...])`): their unions too. *)
+  let type_declarations =
+    List.map
+      (fun (d : type_declaration) ->
+        match d.definition.shape with
+        | Type_apply _ -> { d with definition = name_records (Names.snake_case d.type_name) "value" d.definition }
+        | _ -> d)
+      type_declarations
   in
   ({ m with type_declarations = type_declarations @ List.rev !added; definitions }, List.rev !added)

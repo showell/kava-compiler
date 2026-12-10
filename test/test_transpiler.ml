@@ -67,6 +67,7 @@ let environment ?(types = []) ?(groups = []) () =
     loop_count = 0;
     annotation_types = [];
     var_renames = [];
+    parameter_types = [];
     equality_declared = [];
     equality_wanted = [];
   }
@@ -629,5 +630,23 @@ let () =
     (Option.map (fun r -> r.Translate.roc_name) (Translate.record_alias two_places where_shape) = Some "Ast.Where");
   check "an annotation naming neither leaves it unsettled"
     (Translate.record_alias { two_places with annotation_types = [ "Other.Thing" ] } where_shape = None);
+  let nested_lift =
+    let environment = environment () in
+    let d =
+      try_fn2
+        (node
+           (Block
+              [ node (Expression_statement
+                  (node (Match { scrutinee = variable "w"; branches = [ { pattern = node Wildcard; guard = None; body =
+                    node (Block
+                      [ node (Let { pattern = node (Binding "init");
+                                    bound = node (Match { scrutinee = variable "v"; branches = [ { pattern = node Wildcard; guard = None; body =
+                                      node (Block [ node (Let { pattern = node (Binding "parsed"); bound = node (Try_or_return (variable "x")) }); node (Expression_statement (ok_of (variable "parsed"))) ]) } ] }) });
+                        node (Expression_statement (variable "init")) ]) } ] }))) ]))
+    in
+    ignore (Translate.definition environment d);
+    kinds environment
+  in
+  check "a nested lifted value's `?`" (nested_lift = []);
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

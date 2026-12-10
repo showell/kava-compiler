@@ -77,6 +77,17 @@ function main()
   -- follow calls between them from the entry points.
   local paths = {}
   for m in modules do push(paths, real(SOURCE .. "/js/roc/" .. m .. ".roc")) end
+  -- The layers past their cutover (compiler/) join every run as context: their
+  -- types and records are read, never written.
+  for p in sort(glob("compiler/*.ml")) do
+    local c = re_find(read(p), "js/roc/([A-Za-z]+)\\.roc")
+    if c ~= nil then
+      local roc = real(SOURCE .. "/js/roc/" .. c.group .. ".roc")
+      local seen = false
+      for q in paths do if q == roc then seen = true end end
+      if not seen then push(paths, roc) end
+    end
+  end
   local flat = run({real(ROC_AST), "--flat"}, {stdin = join(paths, "\n") .. "\n", timeout_ms = 60000, whole = 200000000})
   if flat.code ~= 0 then print(sub(flat.out, 1, 4000)) fail(WHO .. ": roc-ast refused a module") end
   check_header("roc-ast", flat.out, "roc-ast flat 1", pin)

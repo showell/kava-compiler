@@ -54,6 +54,20 @@ let run ~roc_path ~flat_path ~types_path ~port_folder ~roc_version ~out_path =
         whole_module.definitions
     in
     let roc_module, named = Anonymous_types.name_types names { whole_module with definitions = reached } in
+    (* Local anonymous records, named by place (local_records.ml). *)
+    let local_records =
+      Local_records.name_types names ~types:index ~declared:equality_declared
+        ~known_shapes:
+          (List.map snd (Translate.record_aliases roc_module)
+          @ List.concat_map
+              (fun (l : Reachability.layer_module) ->
+                if l.roc_module.module_name = roc_module.module_name then [] else List.map snd (Translate.record_aliases l.roc_module))
+              layer)
+        ~pairs:(Translate.read_pairs (Filename.concat port_folder "pairs.txt"))
+        roc_module
+    in
+    let roc_module = { roc_module with type_declarations = roc_module.type_declarations @ local_records } in
+    let named = named @ local_records in
     List.iter
       (fun (d : Syntax.type_declaration) ->
         Printf.printf "named type: %s, %s\n" d.type_name (Option.value d.named_for ~default:""))
@@ -126,6 +140,7 @@ let run ~roc_path ~flat_path ~types_path ~port_folder ~roc_version ~out_path =
         loop_count = 0;
         annotation_types = [];
         var_renames = [];
+        parameter_types = [];
         equality_declared;
         equality_wanted = [];
       }

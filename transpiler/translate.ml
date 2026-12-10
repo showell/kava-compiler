@@ -43,6 +43,8 @@ type environment = {
   mutable try_names : (int * string) list;
       (** each `?` hoisted into a `let*`, by its node, with the name its value is bound to *)
   mutable uses_let_star : bool;  (** whether the module's text needs the `let*` of Try_syntax *)
+  mutable parameter_types : (string * Checked_type.t) list;
+      (** unannotated lambdas' parameters, typed from where each lambda is used *)
   mutable var_renames : (string * string) list;
       (** the function's `var`s renamed by their type (names.txt `ParserBasics.State:$onward state`) *)
   mutable annotation_types : string list;  (** the qualified type names the current function's annotation mentions *)
@@ -98,7 +100,7 @@ let field_name environment ~roc_type field =
 (* The declared record alias a checked type is: by its name, or, for this
    module's aliases, by its shape's field names when the checker printed
    the shape. *)
-let record_alias environment (checked : Checked_type.t) =
+let rec record_alias environment (checked : Checked_type.t) =
   let own alias =
     (* A generic alias's arguments are left to OCaml: `_ at`. *)
     let wildcards =
@@ -118,6 +120,10 @@ let record_alias environment (checked : Checked_type.t) =
         if List.mem_assoc base environment.record_aliases then own base else None
       else Some { ocaml_type = ocaml_module qualifier ^ "." ^ Names.type_name environment.names base; own = false; roc_name = name }
     | None -> None)
+  | Record { fields = [ ("after", _); ("before", _) ]; record_is_open = false }
+    when not (List.exists (fun (_, f) -> f = [ "after"; "before" ]) environment.record_aliases) ->
+    (* Str.split_first's record is the library's own. *)
+    Some { ocaml_type = "Rstr.split"; own = false; roc_name = "Str.Split" }
   | Record { fields; record_is_open = false } ->
     let names = List.sort compare (List.map fst fields) in
     (match List.find_map (fun (alias, alias_fields) -> if alias_fields = names then own alias else None) environment.record_aliases with
@@ -138,6 +144,23 @@ let record_alias environment (checked : Checked_type.t) =
            { ocaml_type = ocaml_module (String.sub qualified 0 at) ^ "." ^ Names.type_name environment.names (String.sub qualified (at + 1) (String.length qualified - at - 1));
              own = false; roc_name = qualified }
        | _ -> None))
+  | Constrained { constrained; _ } -> record_alias environment constrained
+  | Record { fields; record_is_open = true } -> (
+    (* An open record (a lambda's unannotated parameter): the one declared
+       record that has all its fields. *)
+    let names = List.map fst fields in
+    let candidates =
+      List.filter (fun (_, alias_fields) -> List.for_all (fun f -> List.mem f alias_fields) names) environment.record_aliases
+      |> List.map (fun (alias, _) -> `Own alias)
+    in
+    let imported =
+      List.filter (fun (_, alias_fields) -> List.for_all (fun f -> List.mem f alias_fields) names) environment.imported_aliases
+      |> List.map (fun (q, _) -> `Imported q)
+    in
+    match candidates @ imported with
+    | [ `Own alias ] -> own alias
+    | [ `Imported q ] -> record_alias environment (Named q)
+    | _ -> None)
   | Applied { constructor; arguments } -> (
     (* A generic record alias, `AstLines.At(Str)` or another module's
        `ParserBasics.Parsed(Str)`: the alias names the fields, and its
@@ -183,6 +206,9 @@ let checked_type environment (node : _ located) =
 let rec value_type environment (e : expression) =
   match e.shape with
   | Parenthesized inner | Negate inner -> value_type environment inner
+  | Variable { qualifier = None; base } when List.mem_assoc base environment.parameter_types ->
+    (* An unannotated lambda's parameter, typed from where the lambda is used. *)
+    Some (List.assoc base environment.parameter_types)
   | Field_access { record; field } when checked_type environment e = None ->
     (* The checker gives an inner read of a chain (`bound.parser` in
        `bound.parser.functions`) no type: the record's declared field says it. *)
@@ -192,6 +218,9 @@ let rec value_type environment (e : expression) =
 (* A field's type, from the declaration of the record type it is read from:
    `ParserBasics.Parsed(Ast.Pattern)`'s `parser` is `ParserBasics.State`. *)
 and declared_field_type environment field (record : Checked_type.t) =
+  match record with
+  | Record { fields; _ } when List.mem_assoc field fields -> Some (List.assoc field fields)
+  | _ ->
   let qualified, arguments =
     match record with
     | Named n -> (Some n, [])
@@ -201,7 +230,9 @@ and declared_field_type environment field (record : Checked_type.t) =
   Option.bind qualified (fun q ->
       match List.find_opt (fun (d : Equality.declared) -> d.qualified = q) environment.equality_declared with
       | Some { declaration = { definition = { shape = Type_record fields; _ }; type_parameters; _ }; module_name; _ } ->
-        let substitution = List.combine type_parameters (List.filteri (fun i _ -> i < List.length type_parameters) arguments) in
+        let substitution =
+          if List.length arguments = List.length type_parameters then List.combine type_parameters arguments else []
+        in
         let rec convert (t : type_expression) : Checked_type.t option =
           match t.shape with
           | Type_variable v -> List.assoc_opt v substitution
@@ -490,6 +521,51 @@ let rec loop_needs_return (e : expression) =
       statements
   | Lambda _ -> false
   | _ -> List.exists loop_needs_return (parts e)
+
+(* Unannotated lambdas' parameters typed from their use: a lambda bound to a
+   name, or written inline, passed to a list's method (`cases.any(returns)`)
+   takes the list's item type; refused when used at two types. *)
+let lambda_parameter_types environment (body : expression) =
+  let rec subexpressions (e : expression) =
+    let inner = match e.shape with Block statements -> List.concat_map statement_parts statements | _ -> parts e in
+    e :: List.concat_map subexpressions inner
+  in
+  let all = subexpressions body in
+  let bound_lambdas =
+    List.concat_map
+      (fun (e : expression) ->
+        match e.shape with
+        | Block statements ->
+          List.filter_map
+            (fun (s : statement) ->
+              match s.shape with
+              | Let { pattern = { shape = Binding f; _ }; bound = { shape = Lambda { parameters = [ { shape = Binding p; _ } ]; _ }; _ } } -> Some (f, p)
+              | _ -> None)
+            statements
+        | _ -> [])
+      all
+  in
+  let uses =
+    List.concat_map
+      (fun (e : expression) ->
+        match e.shape with
+        | Method_call { receiver; arguments = [ argument ]; _ } -> (
+          let item =
+            match value_type environment receiver with
+            | Some (Applied { constructor = "List"; arguments = [ item ] }) -> Some item
+            | _ -> None
+          in
+          match (item, argument.shape) with
+          | Some item, Variable { qualifier = None; base = f } -> (
+            match List.assoc_opt f bound_lambdas with Some p -> [ (p, item) ] | None -> [])
+          | Some item, Lambda { parameters = [ { shape = Binding p; _ } ]; _ } -> [ (p, item) ]
+          | _ -> [])
+        | _ -> [])
+      all
+  in
+  List.filter_map
+    (fun (p, t) -> if List.for_all (fun (p', t') -> p' <> p || t' = t) uses then Some (p, t) else None)
+    (List.sort_uniq compare uses)
 
 (* Every `var` declared in an expression, with its initial value. *)
 let rec var_initials (e : expression) =
@@ -813,7 +889,17 @@ let rec expression environment (e : expression) : string option =
     Some (note ^ with_lets lets (parenthesized (String.concat " " (callee :: List.map parenthesized texts))))
   | Call _ -> refuse Computed_call
   | Method_call { receiver; method_name; arguments } -> (
-    let receiver_type = value_type environment receiver in
+    (* A list alias (`Parser.Level`) dispatches as its list. *)
+    let receiver_type =
+      match value_type environment receiver with
+      | Some (Named q) -> (
+        match List.find_opt (fun (d : Equality.declared) -> d.qualified = q) environment.equality_declared with
+        | Some { declaration = { definition = { shape = Type_apply { constructor = "List"; arguments = [ item ] }; _ }; _ }; module_name; _ } ->
+          let item_type = match item.shape with Type_name n -> Some (Named (if String.contains n '.' then n else module_name ^ "." ^ n)) | _ -> None in
+          Option.map (fun it -> Applied { constructor = "List"; arguments = [ it ] }) item_type
+        | _ -> Some (Named q))
+      | other -> other
+    in
     match Option.bind receiver_type receiver_module with
     | None -> refuse (match receiver_type with Some t -> Method_on_type t | None -> Method_call)
     | Some library -> (
@@ -1087,7 +1173,9 @@ and hoist environment tries =
   let bind (t : expression) =
     match t.shape with
     | Try_or_return inner ->
-      let* text = expression environment inner in
+      (* `(match ... { ... f()? ... })?`: the operand is itself in a result
+         position (its own `?`s let*s, its Err the operand's value). *)
+      let* text = if needs_return inner then tail environment inner else expression environment inner in
       let name = Printf.sprintf "tried_%d" (List.length environment.try_names + 1) in
       environment.try_names <- (t.id, name) :: environment.try_names;
       environment.uses_let_star <- true;
@@ -1388,6 +1476,7 @@ let rec type_text environment (t : type_expression) : string option =
     let* parameters = all (List.map (type_text environment) parameters) in
     let* result = type_text environment result in
     Some (parenthesized (String.concat " -> " (parameters @ [ result ])))
+  | Type_record [] -> Some "unit"
   | Type_record fields ->
     let* fields =
       all
@@ -1424,6 +1513,7 @@ let rec type_text environment (t : type_expression) : string option =
 let type_declaration environment (d : type_declaration) =
   let* body =
     match d.definition.shape with
+    | Type_record [] -> Some "unit"
     | Type_record fields ->
       (* A declared record's fields, through names.txt's `Module.Type:field` lines. *)
       let roc_type = environment.module_name ^ "." ^ d.type_name in
@@ -1618,6 +1708,7 @@ let definition environment (d : definition) =
   match (d.definition_value.shape, Option.map (fun (a : type_expression) -> a.shape) d.annotation) with
   | Lambda { parameters; body }, Some (Type_function { parameters = parameter_types; result })
     when List.length parameters = List.length parameter_types ->
+    environment.annotation_types <- annotation_type_names (Option.get d.annotation);
     let parameter (p : pattern) parameter_type =
       let parameter_type = type_text environment parameter_type in
       let p = pattern ?expected:parameter_type environment p in
@@ -1701,6 +1792,8 @@ let definition environment (d : definition) =
        Early_return exception, refused only where a recursive call is truly
        in tail position, a tail call the handler would cost. *)
     environment.annotation_types <- annotation_type_names (Option.get d.annotation);
+    environment.parameter_types <- [];
+    environment.parameter_types <- lambda_parameter_types environment body;
     let carried_by_tail =
       let probe = { environment with refusals = Refusal.collector (); var_modes = []; try_names = []; loop_count = 0 } in
       ignore (tail probe body);
