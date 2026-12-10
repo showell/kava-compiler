@@ -26,13 +26,13 @@ type receiver = Outside_class | Constructing of class_code | In_method of class_
 
 (* The tokens are an array, read once per lookahead; the lexer gives a
    list, and the parser converts it once (Parser.unresolved_program_of).
-   The last token is always the lexer's End. [closes] is built once with
+   The last token is always the lexer's End. [close_indices] is built once with
    them: at each opening bracket's index, the index of the bracket that
    closes it (any of `)`, `]` or `}`, as the Roc counts them), or of End
    when none does. *)
 type state = {
   tokens : Lexer.token array;
-  closes : int array;
+  close_indices : int array;
   token_index : int;
   functions : int;
   enclosing : enclosure list;
@@ -45,23 +45,23 @@ let is_open (kind : Lexer.token_kind) : bool = match kind with Punct ("(" | "[" 
 
 let is_close (kind : Lexer.token_kind) : bool = match kind with Punct (")" | "]" | "}") -> true | _ -> false
 
-(* The [closes] table of [tokens] (state's header says what it holds): one
+(* The [close_indices] table of [tokens] (state's header says what it holds): one
    pass with a stack of the brackets still open. *)
-let bracket_closes (tokens : Lexer.token array) : int array =
+let bracket_close_indices (tokens : Lexer.token array) : int array =
   let end_index = Array.length tokens - 1 in
-  let closes = Array.make (Array.length tokens) end_index in
+  let close_indices = Array.make (Array.length tokens) end_index in
   let _ =
     Array.fold_left
       (fun (index, open_indices) (token : Lexer.token) ->
         if is_open token.kind then (index + 1, index :: open_indices)
         else if is_close token.kind then
           match open_indices with
-          | opened :: outer -> closes.(opened) <- index; (index + 1, outer)
+          | opened :: outer -> close_indices.(opened) <- index; (index + 1, outer)
           | [] -> (index + 1, [])
         else (index + 1, open_indices))
       (0, []) tokens
   in
-  closes
+  close_indices
 
 (* The state at the first token. The lexer always ends its tokens with End,
    which every lookahead counts on; tokens without it are refused. *)
@@ -69,7 +69,7 @@ let start (tokens : Lexer.token list) ~(class_names : string list) : state =
   let tokens = Array.of_list tokens in
   let count = Array.length tokens in
   if count > 0 && tokens.(count - 1).kind = End then
-    { tokens; closes = bracket_closes tokens; token_index = 0; functions = 0; enclosing = []; class_names; classes = []; receiver = Outside_class }
+    { tokens; close_indices = bracket_close_indices tokens; token_index = 0; functions = 0; enclosing = []; class_names; classes = []; receiver = Outside_class }
   else invalid_arg "Parser_basics.start: the tokens must end with End"
 
 type refusal = Accessors | Generators | Computed_names | Private_names | Colon_expected
@@ -201,7 +201,7 @@ let after_part parser close what =
 (* The index of the bracket that closes the opening bracket at the current
    token, or of the end token when none does; looked up, not scanned. *)
 let matching_close (parser : state) =
-  if is_open (current_token parser).kind then parser.closes.(parser.token_index)
+  if is_open (current_token parser).kind then parser.close_indices.(parser.token_index)
   else invalid_arg "Parser_basics.matching_close: the current token opens no bracket"
 
 (* Whether the token after the current bracket's match is [kind]. *)
