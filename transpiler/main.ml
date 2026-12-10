@@ -51,6 +51,7 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
      shape the run already declares or named is that type (one owner per
      shape); a module's local records come after its annotations' types. *)
   let declared_so_far = ref (Equality.declared_types (List.map (fun (_, m, _, _) -> m) read)) in
+  let visible = Equality.visible_to in
   (* First every module's declared and annotated types (their anonymous
      unions and records), then every module's local records, so a local
      shape finds a type some module declares before naming its own. *)
@@ -60,8 +61,11 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
         let reached, unreachable =
           List.partition (fun (d : Syntax.definition) -> is_reachable whole.module_name d.definition_name) whole.definitions
         in
+        (* A module names only its own types and those of modules it imports:
+           ownership follows the import order, so no module comes to depend
+           on one that depends on it. *)
         let named_module, named, ambiguous =
-          Anonymous_types.name_types ~declared:!declared_so_far names { whole with definitions = reached }
+          Anonymous_types.name_types ~declared:(visible whole !declared_so_far) names { whole with definitions = reached }
         in
         declared_so_far := !declared_so_far @ Equality.declared_types [ { named_module with type_declarations = named } ];
         (path, whole, named_module, named, ambiguous, reached, unreachable, refusals, index))
@@ -74,7 +78,7 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
       (fun (path, whole, (named_module : Syntax.roc_module), named, ambiguous, reached, unreachable, refusals, index) ->
         let own_aliases m = List.map snd (Translate.record_aliases m) in
         let local_records =
-          Local_records.name_types names ~types:index ~declared:!declared_so_far
+          Local_records.name_types names ~types:index ~declared:(visible named_module !declared_so_far)
             ~known_shapes:(own_aliases named_module @ List.concat_map (fun (_, m, _, _) -> if m == whole then [] else own_aliases m) read)
             ~pairs named_module
         in

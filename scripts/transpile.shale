@@ -24,6 +24,8 @@ const APP = "kava/roc/Kava.roc"
 const ROC_AST = "tools:roc-ast/bin/roc-ast"
 const ROC_TYPES_DIR = "tools:roc-types-"
 const OUT = "build:scratch/kava-transpile"
+const CENSUS = "reports/shape_census.txt"
+const CENSUS_HEADER = "# The shape census of the layers in generated/ (transpiler/census.ml), ranked;\n# written by scripts/transpile.shale. For the improvement lane.\n"
 const MODULES = arg("modules", "")
 -- Where the generated .ml files go: generated/, or another folder (gates.shale
 -- writes them to build:scratch/kava-transpile/fresh to compare).
@@ -108,16 +110,14 @@ function main()
   local r = run({"dune", "exec", "--root", ".", "--no-build", "transpiler/main.exe", "--", real(OUT .. "/run.flat"),
     real(OUT .. "/app.types"), real("port"), pin, real(OUT_ML), join(cut_over, ","), join(modules, ",")}, {timeout_ms = 120000, tail = 100000})
   print(r.out)
-  -- The shape census, one ranked list per run, for the improvement lane.
+  if r.code ~= 0 then fail(WHO .. ": the transpiler wrote nothing for some module (above)") end
+  -- The shape census, one ranked list per run, beside the .ml files it
+  -- describes: generated/'s goes to reports/shape_census.txt, where the
+  -- improvement lane reads it (gate 4 holds it fresh).
   local census = {}
   for l in lines(r.out) do if starts_with(l, "census: ") then push(census, sub(l, 9)) end end
-  replace(OUT .. "/census.txt", join(census, "\n") .. "\n")
-  -- A run that writes generated/ also writes the census where the
-  -- improvement lane reads it.
-  if real(OUT_ML) == real("generated") then
-    replace("reports/shape_census.txt", "# The shape census of the layers in generated/ (transpiler/census.ml), ranked;\n# written by scripts/transpile.shale. For the improvement lane.\n" .. join(census, "\n") .. "\n")
-  end
-  if r.code ~= 0 then fail(WHO .. ": the transpiler wrote nothing for some module (above)") end
+  local text = CENSUS_HEADER .. join(census, "\n") .. "\n"
+  if real(OUT_ML) == real("generated") then replace(CENSUS, text) else replace(OUT_ML .. "/census.txt", text) end
   return nil
 end
 

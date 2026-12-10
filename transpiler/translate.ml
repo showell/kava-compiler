@@ -210,13 +210,32 @@ let all texts = if List.mem None texts then None else Some (List.filter_map Fun.
 let checked_type environment (node : _ located) =
   Option.bind node.span (Checked_types.expression_type environment.types)
 
+(* A written type as the checker would print it (`List(Dict(Str, U64))`):
+   names qualified as [module_name] writes them, type variables replaced by
+   [substitution] (a generic alias's arguments), none for what can't be. The
+   one converter from written types to checked ones. *)
+let rec checked_of_written ?(substitution = []) ~module_name (t : type_expression) : Checked_type.t option =
+  match t.shape with
+  | Type_variable v -> List.assoc_opt v substitution
+  | Type_name n -> Some (Named (Equality.qualify ~module_name n))
+  | Type_apply { constructor; arguments } ->
+    let converted = List.map (checked_of_written ~substitution ~module_name) arguments in
+    if List.mem None converted then None
+    else Some (Applied { constructor = Equality.qualify ~module_name constructor; arguments = List.filter_map Fun.id converted })
+  | _ -> None
+
 (* An expression's type, looking through parentheses, which the checker
    gives no node of their own. *)
 let rec value_type environment (e : expression) =
   match e.shape with
   | Parenthesized inner | Negate inner -> value_type environment inner
-  | Variable { qualifier = None; base } when List.mem_assoc base environment.parameter_types ->
-    (* An unannotated lambda's parameter, typed from where the lambda is used. *)
+  | Variable { qualifier = None; base }
+    when List.mem_assoc base environment.parameter_types
+         && (match checked_type environment e with
+             | None | Some (Type_variable _ | Constrained _ | Record { record_is_open = true; _ }) -> true
+             | Some _ -> false) ->
+    (* An unannotated lambda's parameter, typed from where the lambda is used,
+       only where the checker leaves it open. *)
     Some (List.assoc base environment.parameter_types)
   | Field_access { record; field } when checked_type environment e = None ->
     (* The checker gives an inner read of a chain (`bound.parser` in
@@ -242,15 +261,7 @@ and declared_field_type environment field (record : Checked_type.t) =
         let substitution =
           if List.length arguments = List.length type_parameters then List.combine type_parameters arguments else []
         in
-        let rec convert (t : type_expression) : Checked_type.t option =
-          match t.shape with
-          | Type_variable v -> List.assoc_opt v substitution
-          | Type_name n -> Some (Named (if String.contains n '.' || not (String.length n > 0 && n.[0] >= 'A' && n.[0] <= 'Z') || List.mem n [ "U8"; "U32"; "U64"; "I64"; "F64"; "Str"; "Bool"; "Dec" ] then n else module_name ^ "." ^ n))
-          | Type_apply { constructor; arguments } -> (
-            let converted = List.map convert arguments in
-            if List.mem None converted then None else Some (Applied { constructor; arguments = List.filter_map Fun.id converted }))
-          | _ -> None
-        in
+        let convert = checked_of_written ~substitution ~module_name in
         if List.length substitution <> List.length type_parameters then None
         else Option.bind (List.find_opt (fun f -> f.field_name = field) fields) (fun f -> convert f.field_type)
       | _ -> None)
@@ -512,17 +523,6 @@ let function_name environment ~module_name base =
   if Names.is_renamed environment.names key then fst (Names.value environment.names key)
   else fst (Names.value environment.names base)
 
-(* A written type as the checker would print it, for the types a list
-   alias's items have (`List(Dict(Str, U64))`). *)
-let rec checked_of_written ~module_name (t : type_expression) : Checked_type.t option =
-  match t.shape with
-  | Type_name n -> Some (Named (Equality.qualify ~module_name n))
-  | Type_apply { constructor; arguments } ->
-    let converted = List.map (checked_of_written ~module_name) arguments in
-    if List.mem None converted then None
-    else Some (Applied { constructor = Equality.qualify ~module_name constructor; arguments = List.filter_map Fun.id converted })
-  | _ -> None
-
 (* The derived equality for a checked type, `Equality.token_kind_is_eq`, noting
    that the module calls it; none when the type isn't a declared one. *)
 let derived_equality environment (t : Checked_type.t) =
@@ -624,6 +624,10 @@ let lambda_parameter_types environment (body : expression) =
     e :: List.concat_map subexpressions inner
   in
   let all = subexpressions body in
+  (* A name is a binding's identity only when the function binds it once:
+     then every read of it reads that binding. *)
+  let binding_count name = List.length (List.filter (fun (n, _) -> n = name) (binders body)) in
+  let bound_once name = binding_count name = 1 in
   let bound_lambdas =
     List.concat_map
       (fun (e : expression) ->
@@ -632,38 +636,52 @@ let lambda_parameter_types environment (body : expression) =
           List.filter_map
             (fun (s : statement) ->
               match s.shape with
-              | Let { pattern = { shape = Binding f; _ }; bound = { shape = Lambda { parameters = [ { shape = Binding p; _ } ]; _ }; _ } } -> Some (f, p)
+              | Let { pattern = { shape = Binding f; _ }; bound = { shape = Lambda { parameters = [ { shape = Binding p; _ } ]; _ }; _ } }
+                when bound_once f && bound_once p ->
+                Some (f, p)
               | _ -> None)
             statements
         | _ -> [])
       all
   in
-  let uses =
+  let list_item receiver =
+    match value_type environment receiver with Some (Applied { constructor = "List"; arguments = [ item ] }) -> Some item | _ -> None
+  in
+  (* Each recognised use of a bound lambda, with the type its parameter gets
+     there (none when unknown): passed to a list's method, or called. *)
+  let recognised =
     List.concat_map
       (fun (e : expression) ->
         match e.shape with
-        | Method_call { receiver; arguments = [ argument ]; _ } -> (
-          let item =
-            match value_type environment receiver with
-            | Some (Applied { constructor = "List"; arguments = [ item ] }) -> Some item
-            | _ -> None
-          in
-          match (item, argument.shape) with
-          | Some item, Variable { qualifier = None; base = f } -> (
-            match List.assoc_opt f bound_lambdas with Some p -> [ (p, item) ] | None -> [])
-          | Some item, Lambda { parameters = [ { shape = Binding p; _ } ]; _ } -> [ (p, item) ]
-          | _ -> [])
-        (* A bound lambda called directly: its parameter takes the argument's type. *)
-        | Call { callee = { shape = Variable { qualifier = None; base = f }; _ }; arguments = [ argument ] } -> (
-          match (List.assoc_opt f bound_lambdas, value_type environment argument) with
-          | Some p, Some t -> [ (p, t) ]
-          | _ -> [])
+        | Method_call { receiver; arguments = [ { shape = Variable { qualifier = None; base = f }; _ } ]; _ } when List.mem_assoc f bound_lambdas ->
+          [ (f, list_item receiver) ]
+        | Call { callee = { shape = Variable { qualifier = None; base = f }; _ }; arguments = [ argument ] } when List.mem_assoc f bound_lambdas ->
+          [ (f, value_type environment argument) ]
         | _ -> [])
       all
   in
-  List.filter_map
-    (fun (p, t) -> if List.for_all (fun (p', t') -> p' <> p || t' = t) uses then Some (p, t) else None)
-    (List.sort_uniq compare uses)
+  let reads f = List.length (List.filter (fun (n : name) -> n.qualifier = None && n.base = f) (Module_report.names_read body)) in
+  let bound_types =
+    List.filter_map
+      (fun (f, p) ->
+        let uses = List.filter (fun (g, _) -> g = f) recognised in
+        (* Every occurrence a recognised use with a known type, all one type;
+           a lambda that escapes (stored, returned, passed elsewhere) gets none. *)
+        if uses = [] || List.length uses <> reads f || List.exists (fun (_, t) -> t = None) uses then None
+        else
+          match List.sort_uniq compare (List.filter_map snd uses) with [ t ] -> Some (p, t) | _ -> None)
+      bound_lambdas
+  in
+  let inline_types =
+    List.concat_map
+      (fun (e : expression) ->
+        match e.shape with
+        | Method_call { receiver; arguments = [ { shape = Lambda { parameters = [ { shape = Binding p; _ } ]; _ }; _ } ]; _ } when bound_once p -> (
+          match list_item receiver with Some item -> [ (p, item) ] | None -> [])
+        | _ -> [])
+      all
+  in
+  bound_types @ inline_types
 
 (* Every `var` declared in an expression, with its initial value. *)
 let rec var_initials (e : expression) =

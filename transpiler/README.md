@@ -24,7 +24,9 @@ modules `generated/` holds):
    4. names the anonymous types once for the run, in the run's order
       (`anonymous_types.ml`, `local_records.ml`): a shape the run already
       declares or named is that type (`Equality.union_owner`), two such is
-      refused;
+      refused; a module sees only its own types and its imports'
+      (`Equality.visible_to`), so ownership follows the import order and
+      never makes a dependency cycle;
    5. collects, once, the derived equalities the targets need
       (`equality.ml`): each lives in the module that declares its type,
       equality.ml holding only the cut-over modules';

@@ -47,7 +47,13 @@ that fails and says how many passed before it. It compares the tokens so far:
 `compiler/` over every input under `oracles/inputs`, and the gate also
 fails unless the inputs compared are as many as `oracles/MANIFEST`'s
 `inputs` line says. The unresolved trees (`driver/compare_trees.exe`) and the resolved
-trees (`driver/compare_resolved_trees.exe`) are compared the same way.
+trees (`driver/compare_resolved_trees.exe`) are compared the same way
+(`driver/oracle_compare.ml`, which also names an input with no oracle).
+The resolved oracles are written with the `Core` library only
+(`Parser.program_of(text, Core)`), so `Ast.global_names_of`'s `Canvas`
+branch has no oracle: a change there would go unseen. Covering it would
+need a new oracle mode in roc-js-interpreter, which this repository
+doesn't change.
 
 **4. Generated code is fresh.** The generated `.ml` files are committed, so
 every translation is reviewed as a diff. The gate runs the transpiler again

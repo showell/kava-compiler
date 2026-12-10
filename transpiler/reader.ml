@@ -303,6 +303,10 @@ let roc_module refusals (file : Flat_tree.file) =
           type_declarations = List.rev !type_declarations;
           definitions = List.rev !definitions;
           expects = expects + !inner_expects;
+          imports =
+            List.filter_map
+              (fun (s : Flat_tree.node) -> if s.kind = "s-import" then attribute s "raw" else None)
+              statements;
         }
     | _ ->
       refuse_module declaration;

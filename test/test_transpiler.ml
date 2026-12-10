@@ -315,7 +315,7 @@ let () =
         node (Block (List.map (fun c -> node (Expression_statement (node (Call { callee = node (Variable { qualifier = Some "M"; base = c }); arguments = [] })))) callees)) }
   in
   let layer_module =
-    { roc_module = { module_name = "M"; type_declarations = []; expects = 0;
+    { roc_module = { module_name = "M"; type_declarations = []; expects = 0; imports = [];
                      definitions = [ definition_calling "entry" [ "called" ]; definition_calling "called" []; definition_calling "unused" [ "called" ] ] };
       Reachability.index = Checked_types.index [] }
   in
@@ -393,7 +393,7 @@ let () =
   (* Anonymous types get names by place, or names.txt's. *)
   let union = node (Type_tag_union [ { tag_name = "Matches"; payload_types = [] }; { tag_name = "Otherwise"; payload_types = [] } ]) in
   let case_module =
-    { module_name = "M"; definitions = []; expects = 0;
+    { module_name = "M"; definitions = []; expects = 0; imports = [];
       type_declarations =
         [ { type_declaration_span = None; named_for = None; type_name = "Case";
             definition = node (Type_record [ { field_name = "test"; field_type = union } ]); type_parameters = [] } ] }
@@ -425,7 +425,7 @@ let () =
   let unions declared =
     let union_module (qualified, tags) =
       let at = String.index qualified '.' in
-      { module_name = String.sub qualified 0 at; definitions = []; expects = 0;
+      { module_name = String.sub qualified 0 at; definitions = []; expects = 0; imports = [];
         type_declarations =
           [ { type_declaration_span = None; named_for = None; type_name = String.sub qualified (at + 1) (String.length qualified - at - 1); type_parameters = [];
               definition = node (Type_tag_union (List.map (fun t -> { tag_name = t; payload_types = [] }) tags)) } ] }
@@ -527,7 +527,7 @@ let () =
   check "an undeclared generic alias is none"
     (Translate.record_alias imported_parsed (Checked_type.Applied { constructor = "Other.Unknown"; arguments = [ Checked_type.Named "Str" ] }) = None);
   let level_module =
-    { module_name = "M"; definitions = []; expects = 0;
+    { module_name = "M"; definitions = []; expects = 0; imports = [];
       type_declarations =
         [ { type_declaration_span = None; named_for = None; type_name = "Level"; type_parameters = [];
             definition = node (Type_apply { constructor = "List"; arguments = [ node (Type_record [ { field_name = "punct"; field_type = u8 } ]) ] }) } ] }
@@ -557,7 +557,7 @@ let () =
      kinds environment = [ Refusal.Operator_on_type (Some (Checked_type.Named "Dec")) ]);
   (* Derived equality: a declared union, compared, gets its own is_eq. *)
   let break_module =
-    { module_name = "Lex"; definitions = []; expects = 0;
+    { module_name = "Lex"; definitions = []; expects = 0; imports = [];
       type_declarations =
         [ { type_declaration_span = None; named_for = None; type_name = "Break"; type_parameters = [];
             definition = node (Type_tag_union [ { tag_name = "SameLine"; payload_types = [] }; { tag_name = "NewLine"; payload_types = [] } ]) } ] }
@@ -583,7 +583,7 @@ let () =
     (text = Some "(Equality.break_is_eq (a) (b))" && compared.equality_wanted = [ "Lex.Break" ]);
   (* An inner read of a chain, untyped by the checker, takes its declared field's type. *)
   let parsed_module =
-    { module_name = "P"; definitions = []; expects = 0;
+    { module_name = "P"; definitions = []; expects = 0; imports = [];
       type_declarations =
         [ { type_declaration_span = None; named_for = None; type_name = "Parsed"; type_parameters = [ "a" ];
             definition = node (Type_record [ { field_name = "parser"; field_type = node (Type_name "P.State") }; { field_name = "value"; field_type = node (Type_variable "a") } ]) } ] }
@@ -664,7 +664,7 @@ let () =
   check "in its own module it needs no qualifier" (Equality.reference ~cut_over:[] ~from:(Equality.Module "Lex") "Lex.Break" = "break_is_eq");
   (* A union shape resolves only to a declared union whose payloads agree. *)
   let label_module =
-    { module_name = "A"; definitions = []; expects = 0;
+    { module_name = "A"; definitions = []; expects = 0; imports = [];
       type_declarations =
         [ { type_declaration_span = None; named_for = None; type_name = "Label"; type_parameters = [];
             definition = node (Type_tag_union [ { tag_name = "Named"; payload_types = [ node (Type_name "U64") ] }; { tag_name = "Unlabelled"; payload_types = [] } ]) } ] }
@@ -688,7 +688,7 @@ let () =
     { type_declaration_span = None; named_for = None; type_name = name; type_parameters = [];
       definition = node (Type_tag_union (List.map (fun t -> { tag_name = t; payload_types = payload }) tags)) }
   in
-  let module_with name decls = { module_name = name; definitions = []; expects = 0; type_declarations = decls } in
+  let module_with name decls = { module_name = name; definitions = []; expects = 0; imports = []; type_declarations = decls } in
   let two_owners = Equality.declared_types [ module_with "A" [ union_decl "Mode" [ "On"; "Off" ] ]; module_with "B" [ union_decl "Mode" [ "On"; "Off" ] ] ] in
   let tags_of_names ts = List.map (fun t -> { tag_name = t; payload_types = [] }) ts in
   check "two declared unions of one shape: no owner, ambiguous"
@@ -696,7 +696,7 @@ let () =
   check "one declared union of the shape owns it"
     (Equality.union_owner (Equality.declared_types [ module_with "A" [ union_decl "Mode" [ "On"; "Off" ] ] ]) ~module_name:"C" (tags_of_names [ "Off"; "On" ]) = Equality.Owned_by "A.Mode");
   let named_union = node (Type_tag_union (tags_of_names [ "On"; "Off" ])) in
-  let annotated = { module_name = "C"; type_declarations = []; expects = 0;
+  let annotated = { module_name = "C"; type_declarations = []; expects = 0; imports = [];
                     definitions = [ { definition_span = None; definition_name = "f"; annotation = Some (node (Type_function { parameters = [ u8 ]; result = named_union })); definition_value = variable "x" } ] } in
   let _, _, ambiguous = Anonymous_types.name_types ~declared:two_owners plain_names annotated in
   check "an annotation's union two modules declare is refused as ambiguous" (List.length ambiguous = 1);
@@ -741,7 +741,7 @@ let () =
   check "`{}` as a type is unit" (type_of (node (Type_record [])) = Some "unit");
   check "a record type with fields is a record" (type_of (node (Type_record [ { field_name = "a"; field_type = u8 } ])) = Some "{ a : int }");
   let try_annotated union =
-    { module_name = "M"; type_declarations = []; expects = 0;
+    { module_name = "M"; type_declarations = []; expects = 0; imports = [];
       definitions = [ { definition_span = None; definition_name = "f"; definition_value = variable "x";
                         annotation = Some (node (Type_function { parameters = [ u8 ]; result = node (Type_apply { constructor = "Try"; arguments = [ u8; union ] }) })) } ] }
   in
@@ -772,7 +772,7 @@ let () =
   in
   check "a `?` whose operand has its own `?`s: both are let*s" (contains_text nested_operand "let* tried_1" && contains_text nested_operand "let* tried_2" && not (contains_text nested_operand "Early_return"));
   let local_module =
-    { module_name = "M"; type_declarations = []; expects = 0;
+    { module_name = "M"; type_declarations = []; expects = 0; imports = [];
       definitions = [ { definition_span = None; definition_name = "f"; annotation = None;
                         definition_value = node ~line:40 (Record { base = None; fields = [ { label = "count"; value = variable "c" }; { label = "name"; value = variable "n" } ] }) } ] }
   in
@@ -816,5 +816,44 @@ let () =
   let typed_lambda line = Translate.lambda_parameter_types (environment ~types:[ (50, "List(Str)"); (51, "List(U8)") ] ()) (called_lambda line) in
   check "a lambda called directly takes its argument's type" (typed_lambda 50 = [ ("xs", Checked_type.Applied { constructor = "List"; arguments = [ Checked_type.Named "Str" ] }) ]);
   check "a lambda called at two types is typed by neither" (typed_lambda 51 = []);
+  (* The review of milestone 6. *)
+  check "Set(Str) is Rset.t" (type_of (node (Type_apply { constructor = "Set"; arguments = [ node (Type_name "Str") ] })) = Some "Rset.t");
+  check "Set of another type is refused"
+    (let e = environment () in
+     ignore (Translate.type_text e (node (Type_apply { constructor = "Set"; arguments = [ u8 ] })));
+     kinds e = [ Refusal.Unknown_type "Set" ]);
+  (* A lambda's parameter is typed from its uses only when its name is bound
+     once, every occurrence of the lambda is a recognised use, and every
+     argument's type is known. *)
+  let lambda_body ?(extra = []) () =
+    node
+      (Block
+         ([ node (Let { pattern = node (Binding "f"); bound = node (Lambda { parameters = [ node (Binding "n") ]; body = variable "n" }) });
+            node (Expression_statement (node (Call { callee = variable "f"; arguments = [ node ~line:60 (Variable { qualifier = None; base = "byte" }) ] }))) ]
+         @ extra))
+  in
+  let types_of body = Translate.lambda_parameter_types (environment ~types:[ (60, "U8") ] ()) body in
+  check "a lambda called once at a known type types its parameter" (types_of (lambda_body ()) = [ ("n", Checked_type.Named "U8") ]);
+  check "a lambda that escapes (passed to another function) types nothing"
+    (types_of (lambda_body ~extra:[ node (Expression_statement (node (Call { callee = variable "g"; arguments = [ variable "f" ] }))) ] ()) = []);
+  check "a lambda called at an untyped site types nothing"
+    (types_of (lambda_body ~extra:[ node (Expression_statement (node (Call { callee = variable "f"; arguments = [ variable "untyped" ] }))) ] ()) = []);
+  check "a parameter name bound twice in the function types nothing"
+    (types_of (lambda_body ~extra:[ node (Let { pattern = node (Binding "n"); bound = variable "z" }) ] ()) = []);
+  (* One converter: a lowercase name is a type variable, never a module's type. *)
+  check "a type variable stays one" (Equality.qualify ~module_name:"M" "a" = "a");
+  check "a module's own type is qualified" (Equality.qualify ~module_name:"M" "Where" = "M.Where");
+  (* Naming sees only the modules a module imports. *)
+  let exporter = { (module_with "Later" [ union_decl "Mode" [ "On"; "Off" ] ]) with imports = [] } in
+  let annotated_importing imports = { annotated with imports; module_name = "Early" } in
+  let declared_from m = Equality.declared_types [ m ] in
+  let visible = Equality.visible_to in
+  let owners imports =
+    let m = annotated_importing imports in
+    let _, added, _ = Anonymous_types.name_types ~declared:(visible m (declared_from exporter)) plain_names m in
+    added
+  in
+  check "a module that imports the owner reuses its union" (owners [ "Later" ] = []);
+  check "a module that doesn't import it names its own" (List.length (owners []) = 1);
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

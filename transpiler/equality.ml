@@ -27,6 +27,8 @@ let declared_types (modules : roc_module list) =
    types and type constructors (List, Box, Try, ...) as they are. *)
 let qualify ~module_name n =
   if String.contains n '.' || List.mem n builtin_types || List.mem n [ "List"; "Box"; "Try"; "Dict"; "Set" ] then n
+    (* a lowercase name is a type variable, never a module's type *)
+  else if String.length n > 0 && n.[0] >= 'a' && n.[0] <= 'z' then n
   else module_name ^ "." ^ n
 
 let tags_of d = match d.declaration.definition.shape with Type_tag_union tags -> Some tags | _ -> None
@@ -288,3 +290,9 @@ let functions_text ~cut_over ~from names declared needed =
   | [] -> None
   | (first, _) :: rest ->
     Some ((if recursive then "let rec " else "let ") ^ first ^ String.concat "" (List.map (fun (t, _) -> "\n\nand " ^ t) rest))
+
+(* The declared types a module may name: its own and those of the modules it
+   imports. Ownership of a shape follows the import order, so naming never
+   makes a module depend on one that depends on it. *)
+let visible_to (m : roc_module) declared =
+  List.filter (fun d -> d.module_name = m.module_name || List.mem d.module_name m.imports) declared
