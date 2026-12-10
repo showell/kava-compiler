@@ -204,7 +204,7 @@ let () =
      a name. The oracles are written with the core library alone, so the
      canvas's names have no oracle (docs/GATES.md). *)
   let slot_of library text name =
-    match Parser.program_of text library with
+    match Front_end.program_of text library with
     | Error (fault : Lexer.fault) -> "fault: " ^ fault.why
     | Ok program ->
       let printed = Array.of_list (String.split_on_char '\n' (Ast_lines.lines_of (Ok program))) in
@@ -248,7 +248,7 @@ let () =
      declared, outside its own scope. The printer writes it as the
      declaration's second field, after the definition. *)
   let declaration_slot text name =
-    match Parser.program_of text Ast.Core with
+    match Front_end.program_of text Ast.Core with
     | Error (fault : Lexer.fault) -> "fault: " ^ fault.why
     | Ok program ->
       let printed = Array.of_list (String.split_on_char '\n' (Ast_lines.lines_of (Ok program))) in

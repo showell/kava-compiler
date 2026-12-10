@@ -3,7 +3,7 @@
    start of every [every]th token, or of its middle token when it has fewer
    (so every input the lexer reads is cut at least once; End is never cut
    at, which would be the whole text), and each cut text must give a tree or a
-   fault (Parser.program_of with the core library, then the printer), never
+   fault (Front_end.program_of with the core library, then the printer), never
    an exception. A cut leaves a construct open in most places the parser
    can be, so it reaches the fault paths and the invariant checks
    (invalid_arg) that whole programs never do.
@@ -45,7 +45,7 @@ let () =
               let cut_at = starts.(token.position.line - 1) + token.position.column - 1 in
               let cut = String.sub text 0 cut_at in
               incr cuts;
-              match Parser.program_of cut Ast.Core with
+              match Front_end.program_of cut Ast.Core with
               | Ok _ as parsed -> ignore (Ast_lines.lines_of parsed); incr trees
               | Error _ as parsed -> ignore (Ast_lines.lines_of parsed); incr faults
               | exception escaped ->
