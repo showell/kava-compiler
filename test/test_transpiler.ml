@@ -141,6 +141,43 @@ let () =
   in
   check "`var $x` beside `x` is refused" (refused_definition (with_var "$x") = [ Refusal.Var_shadows_name "x" ]);
   check "`var $y` beside `x` is accepted" (refused_definition (with_var "$y") = []);
+  (* The same checks for a value definition, which is no lambda. *)
+  let value_with_var var =
+    { definition_span = None; definition_name = "v"; annotation = None;
+      definition_value =
+        node
+          (Block
+             [ node (Let { pattern = node (Binding "x"); bound = variable "a" });
+               node (Var { variable = var; initial = variable "x" });
+               node (Expression_statement (node (If { condition = node (Tag "True"); then_branch = node (Block [ node (Assign { variable = var; assigned = variable "x" }) ]); else_branch = None })));
+               node (Expression_statement (variable var)) ]) }
+  in
+  check "a value: `var $x` beside `x` is refused" (List.mem (Refusal.Var_shadows_name "x") (refused_definition (value_with_var "$x")));
+  check "a value: `var $y` beside `x` is not" (not (List.mem (Refusal.Var_shadows_name "y") (refused_definition (value_with_var "$y"))));
+  (* v = { var $n = x; ({ $n = y; var $n = c; $n }, $n) }: Roc gives (c, y). *)
+  let value_shadowing inner_var =
+    { definition_span = None; definition_name = "v"; annotation = None;
+      definition_value =
+        node
+          (Block
+             [ node (Var { variable = "$n"; initial = variable "x" });
+               node
+                 (Expression_statement
+                    (node
+                       (Tuple
+                          [ node
+                              (Block
+                                 ([ node (Assign { variable = "$n"; assigned = variable "y" }) ]
+                                 @ (if inner_var then [ node (Var { variable = "$n"; initial = variable "c" }) ] else [])
+                                 @ [ node (Expression_statement (variable "$n")) ]));
+                            variable "$n" ]))) ]) }
+  in
+  check "a value whose var shadows a var: refused" (List.mem (Refusal.Var_shadows_var "$n") (refused_definition (value_shadowing true)));
+  check "the same with no inner var: translated, the outer var assigned"
+    (let environment = environment () in
+     match Translate.definition environment (value_shadowing false) with
+     | Some (_, text) -> kinds environment = [] && contains_text text "n := y"
+     | None -> false);
   (* An empty block, beside a block with a value. *)
   check "an empty block is refused" (refused_by (node (Block [])) = [ Refusal.Empty_block ]);
   check "a block with a value is accepted" (refused_by (node (Block [ node (Expression_statement (node (Tag "True"))) ])) = []);

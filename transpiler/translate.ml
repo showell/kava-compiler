@@ -496,7 +496,8 @@ and statement_binders (s : statement) =
   | _ -> inside
 
 (* The first `var` declared where a `var` of its name is already in scope
-   (declared earlier in its block or in an enclosing one), `$` and all.
+   (declared earlier in its block or in an enclosing one): its statement,
+   and its name, `$` and all.
    Roc only warns of it; the order rules and the `var` modes read a var's
    name as one variable, so the transpiler refuses it. *)
 let var_shadowing_var (e : expression) =
@@ -507,10 +508,10 @@ let var_shadowing_var (e : expression) =
         | [] -> None
         | (s : statement) :: rest -> (
           match List.find_map (walk scope) (statement_parts s) with
-          | Some variable -> Some variable
+          | Some found -> Some found
           | None -> (
             match s.shape with
-            | Var { variable; _ } when List.mem variable scope -> Some variable
+            | Var { variable; _ } when List.mem variable scope -> Some (s, variable)
             | Var { variable; _ } -> each (variable :: scope) rest
             | _ -> each scope rest))
       in
@@ -2055,6 +2056,56 @@ let deep_nesting_levels = 5
 
 (* A definition's text after its `let` or `and`: its name, its parameters
    with their annotated types, its result type, its body. *)
+(* The `var` renames of a definition, function or value, set for its
+   translation (names.txt `ParserBasics.State:$onward state`,
+   `Module.function:$x name`), and the var collision it is refused for, if
+   any (refused, at the shadowing `var` where there is one; None then): a
+   `var $x` beside a plain `x` (both OCaml's `x`), or a `var` shadowing a
+   `var` in scope. Every definition passes here, so no form skips the
+   checks; the order rules (totality.ml) and the var modes rest on them. *)
+let var_checks environment (d : definition) =
+  let parameters, body = match d.definition_value.shape with Lambda { parameters; body } -> (parameters, body) | _ -> ([], d.definition_value) in
+  environment.var_renames <-
+    List.filter_map
+      (fun (variable, (initial : expression)) ->
+        let by_type =
+          match value_type environment initial with
+          | Some (Named t) -> Some (t ^ ":" ^ variable)
+          | Some (Applied { constructor; _ }) -> Some (constructor ^ ":" ^ variable)
+          | _ -> None
+        in
+        let by_function = environment.module_name ^ "." ^ d.definition_name ^ ":" ^ variable in
+        List.find_map
+          (fun key -> if Names.is_renamed environment.names key then Some (variable, fst (Names.value environment.names key)) else None)
+          (Option.to_list by_type @ [ by_function ]))
+      (var_initials body);
+  environment.mentioned_names <- List.map snd environment.var_renames @ environment.mentioned_names;
+  let renamed_vars = List.map fst environment.var_renames in
+  let refs = ref_vars body in
+  let bound =
+    List.map (fun n -> (n, false)) (List.concat_map pattern_binds parameters)
+    @ List.filter_map
+        (fun (n, is_var) ->
+          if not is_var then Some (n, false)
+          else if List.mem ("$" ^ n) renamed_vars then
+            (* A renamed var is its new name, a plain one as far as collisions go. *)
+            Some (List.assoc ("$" ^ n) environment.var_renames, false)
+          else if List.mem ("$" ^ n) refs then Some (n, true)
+          else None)
+        (binders body)
+  in
+  let shadowed =
+    match List.find_opt (fun (n, is_var) -> is_var && List.mem (n, false) bound) bound with
+    | Some (n, _) -> Some n
+    | None -> moded_var_collision ~renamed:renamed_vars body
+  in
+  match shadowed with
+  | Some n -> refuse environment d.definition_value (Var_shadows_name n)
+  | None -> (
+    match var_shadowing_var body with
+    | Some ((s : statement), variable) -> refuse environment s (Var_shadows_var variable)
+    | None -> Some ())
+
 let definition environment (d : definition) =
   environment.mentioned_names <-
     List.concat_map
@@ -2062,6 +2113,12 @@ let definition environment (d : definition) =
         let bare = if is_var roc then String.sub roc 1 (String.length roc - 1) else roc in
         [ bare; fst (Names.value environment.names bare) ])
       (value_names d.definition_value);
+  (* An annotated function's annotation names the types its vars' initial
+     values are read by. *)
+  (match (d.definition_value.shape, d.annotation) with
+   | Lambda _, Some a -> environment.annotation_types <- annotation_type_names a
+   | _ -> ());
+  let* () = var_checks environment d in
   let* name, rename_note =
     match String.rindex_opt d.definition_name '.' with
     | Some at -> (
@@ -2145,43 +2202,6 @@ let definition environment (d : definition) =
            (List.combine parameters parameter_types))
     in
     let result = type_text environment result in
-    (* `var $x` and `x` would both be OCaml's `x`. *)
-    (* A `var` renamed by its type or its function (names.txt
-       `ParserBasics.State:$onward state`, `Module.function:$x name`). *)
-    environment.var_renames <-
-      List.filter_map
-        (fun (variable, (initial : expression)) ->
-          let by_type =
-            match value_type environment initial with
-            | Some (Named t) -> Some (t ^ ":" ^ variable)
-            | Some (Applied { constructor; _ }) -> Some (constructor ^ ":" ^ variable)
-            | _ -> None
-          in
-          let by_function = environment.module_name ^ "." ^ d.definition_name ^ ":" ^ variable in
-          List.find_map
-            (fun key -> if Names.is_renamed environment.names key then Some (variable, fst (Names.value environment.names key)) else None)
-            (Option.to_list by_type @ [ by_function ]))
-        (var_initials body);
-    environment.mentioned_names <- List.map snd environment.var_renames @ environment.mentioned_names;
-    let renamed_vars = List.map fst environment.var_renames in
-    let refs = ref_vars body in
-    let bound =
-      List.map (fun n -> (n, false)) (List.concat_map pattern_binds parameters)
-      @ List.filter_map
-          (fun (n, is_var) ->
-            if not is_var then Some (n, false)
-            else if List.mem ("$" ^ n) renamed_vars then
-              (* A renamed var is its new name, a plain one as far as collisions go. *)
-              Some (List.assoc ("$" ^ n) environment.var_renames, false)
-            else if List.mem ("$" ^ n) refs then Some (n, true)
-            else None)
-          (binders body)
-    in
-    let shadowed =
-      match List.find_opt (fun (n, is_var) -> is_var && List.mem (n, false) bound) bound with
-      | Some (n, _) -> Some n
-      | None -> moded_var_collision ~renamed:renamed_vars body
-    in
     (* The exception only where a `return` or `?` sits in a loop; elsewhere
        the result position carries them (`let*`, and `return` as a value). *)
     let in_a_loop = loop_needs_return body in
@@ -2190,16 +2210,6 @@ let definition environment (d : definition) =
     let group =
       Option.value ~default:[ d.definition_name ]
         (List.find_opt (List.mem d.definition_name) environment.recursion_groups)
-    in
-    let* () =
-      match shadowed with
-      | Some n -> refuse environment d.definition_value (Var_shadows_name n)
-      | None -> Some ()
-    in
-    let* () =
-      match var_shadowing_var body with
-      | Some variable -> refuse environment d.definition_value (Var_shadows_var variable)
-      | None -> Some ()
     in
     (* The result position carries `?`, `return` and `while` loops (as local
        functions) with no exception; a trial says whether it carries this
