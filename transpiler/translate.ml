@@ -31,12 +31,12 @@ type definition_state = {
       (** the function's `var`s renamed by their type (names.txt `ParserBasics.State:$onward state`) *)
   mutable annotation_types : string list;  (** the qualified type names the current function's annotation mentions *)
   mutable loop_count : int;  (** the loops made local functions so far in the function, for their names *)
-  mutable mentioned_names : string list;
+  mutable ocaml_spellings : string list;
       (** the OCaml spelling of every value name the definition being translated reads or binds (`name_resolution`), which a generated name never takes (`generated_name`) *)
 }
 
 let fresh_definition_state () =
-  { var_modes = []; try_names = []; has_return = false; parameter_types = []; var_renames = []; annotation_types = []; loop_count = 0; mentioned_names = [] }
+  { var_modes = []; try_names = []; has_return = false; parameter_types = []; var_renames = []; annotation_types = []; loop_count = 0; ocaml_spellings = [] }
 
 type environment = {
   refusals : Refusal.collector;
@@ -363,7 +363,7 @@ let var_name environment name =
    OCaml spells so, [candidate] primed (`evaluated_1'`), a spelling no Roc
    name can take. So a generated name never captures a Roc one. *)
 let generated_name environment candidate =
-  if List.mem candidate environment.current_definition.mentioned_names then candidate ^ "'" else candidate
+  if List.mem candidate environment.current_definition.ocaml_spellings then candidate ^ "'" else candidate
 
 (* Names that are exactly a preposition, which are flagged, never renamed blindly. *)
 let prepositions = [ "at"; "under"; "of"; "in"; "to"; "for"; "by"; "from"; "with"; "on"; "after"; "before" ]
@@ -2142,7 +2142,7 @@ let definition environment (d : definition) =
   environment.current_definition.var_renames <- definition_var_renames environment d;
   (* The one place the rule for OCaml names is asked (`name_resolution`). *)
   let resolution = name_resolution environment d in
-  environment.current_definition.mentioned_names <- resolution.ocaml_spellings;
+  environment.current_definition.ocaml_spellings <- resolution.ocaml_spellings;
   List.iter (fun (bound_at, kind) -> Refusal.refuse environment.refusals kind bound_at) resolution.collisions;
   let names_collide = resolution.collisions <> [] in
   let* name, rename_note =
