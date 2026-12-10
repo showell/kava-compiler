@@ -171,7 +171,7 @@ and print_statement printer ~parent ~field (statement : Ast.statement) =
     declarators |> List.iter (fun declarator -> print_declarator printer ~parent:id ~field:"2" declarator)
   | Function_declaration { definition; slot; _ } ->
     let id = print_node printer ~parent ~field "FunctionDeclaration" in
-    print_function printer ~parent:id ~field:"1" ~name_text:definition.name definition;
+    print_function printer ~parent:id ~field:"1" ~name_text:Fun.id definition;
     print_attribute printer ~parent:id ~field:"2" (slot_parts slot)
   | If (test, consequent, alternate) ->
     let id = print_node printer ~parent ~field "If" in
@@ -380,7 +380,7 @@ and print_expression printer ~parent ~field (expression : Ast.expression) =
     print_expression printer ~parent:id ~field:"1" inner
   | Function definition ->
     let id = print_node printer ~parent ~field "Function" in
-    print_function printer ~parent:id ~field:"1" ~name_text:(Option.value definition.name ~default:"") definition
+    print_function printer ~parent:id ~field:"1" ~name_text:(Option.value ~default:"") definition
   | Destructure (written, assigned, position) ->
     let id = print_node printer ~parent ~field "Destructure" in
     print_pattern printer ~parent:id ~field:"1" written;
@@ -420,12 +420,15 @@ and print_spread printer ~parent ~field ~expression ~position =
 and print_expressions printer ~parent ~field expressions =
   expressions |> List.iter (fun expression -> print_expression printer ~parent ~field expression)
 
-and print_function : 'name. printer -> parent:int -> field:string -> name_text:string -> 'name Ast.function_shape -> unit =
+(* A function, its name printed as [name_text] reads the shape's own name
+   (a declaration's is a string; an expression's is None when anonymous,
+   printed ""). *)
+and print_function : 'name. printer -> parent:int -> field:string -> name_text:('name -> string) -> 'name Ast.function_shape -> unit =
  fun printer ~parent ~field ~name_text
-    ({ name = _; parameters = { names = parameter_names; binding }; locals = function_locals; statements = function_statements; captures = function_captures; form = function_form; position = function_position } :
+    ({ name = function_name; parameters = { names = parameter_names; binding }; locals = function_locals; statements = function_statements; captures = function_captures; form = function_form; position = function_position } :
       _ Ast.function_shape) ->
   let id = print_node printer ~parent ~field "FunctionDefinition" in
-  print_text printer ~parent:id ~field:"name" name_text;
+  print_text printer ~parent:id ~field:"name" (name_text function_name);
   print_texts printer ~parent:id ~field:"parameters" parameter_names;
   print_parameter_binding printer ~parent:id ~field:"binding" binding;
   print_texts printer ~parent:id ~field:"names" function_locals;
