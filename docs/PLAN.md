@@ -194,7 +194,8 @@ packages by path (`js/roc/main.roc`, `kava/roc/main.roc`) and prints.
    transpiler gets built here, and gates 3 and 4 (docs/GATES.md) arrive
    with it. Done, and cut over: `compiler/lexer.ml` and
    `compiler/token_lines.ml`. TokenLines' `f64_bits` was the one fragment;
-   it is now plain code in `compiler/token_lines.ml`.
+   it became plain code, and lives in `compiler/ast_lines.ml` since
+   token_lines.ml retired with the token oracle.
 4. **Ast, the tree printer and NumberText.** Done, and cut over with the
    parser layer (below).
 5. **ParserBasics, Parser and ClassDesugaring,** held to the unresolved

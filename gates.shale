@@ -2,10 +2,12 @@
 -- the repository's root:
 --
 --   shale gates.shale              the gates and the freshness line
---   shale gates.shale coverage=1   and the coverage report too (about 25 s)
+--   shale gates.shale coverage=1   and the coverage report too (about 7 s more)
 --
--- Gate 1 builds (dune; warnings are errors in the dune flags), gate 2 runs
--- the support library's tests, gate 3 compares the port's resolved trees
+-- Gate 1 builds (dune; warnings are errors in the dune flags, but for the
+-- ones they turn off, which its line lists), gate 2 runs dune test (the
+-- support library's, the compiler's and the transpiler's tests), gate 3
+-- checks the oracles' digest, compares the port's resolved trees
 -- with every oracle (the token and unresolved-tree oracles retired) and
 -- checks every input's tokens against its source, gate 4 runs the transpiler again and requires
 -- generated/ byte for byte (none is generated now: it says so); any failing stops the run. The freshness line
@@ -161,10 +163,6 @@ function fresh()
     fail(WHO .. ": 4 generated code is fresh: the transpiler failed")
   end
   local again = sort(glob(FRESH .. "/*.ml"))
-  -- The census too: a fresh run's must be the report's.
-  if read_or(FRESH .. "/census.txt", "") ~= read_or("reports/shape_census.txt", "none") then
-    fail(WHO .. ": 4 generated code is fresh: reports/shape_census.txt differs from the census the transpiler writes now")
-  end
   if #committed ~= #again then fail(WHO .. ": 4 generated code is fresh: " .. #committed .. " files in generated/, " .. #again .. " written again") end
   for p in committed do
     local other = FRESH .. "/" .. basename(p)
@@ -176,9 +174,32 @@ function fresh()
   return nil
 end
 
+-- The warnings each dune file's flags turn off (`-w +a-4-9...`), folders
+-- with the same set grouped, so gate 1's claim is read, not written.
+function warnings_off()
+  local by_set = {}
+  local order = {}
+  for p in sort(lines(trim(must(run({"git", "ls-files", "*dune"}, {timeout_ms = 10000, whole = 100000})).out))) do
+    for h in re_lines(read(p), "-w \\+a") do
+      local m = re_find(h.text, "-w \\+a((?:-\\d+)+)")
+      local set = "none"
+      if m ~= nil then set = join(split(sub(m.groups[1], 2), "-"), " ") end
+      if not has_key(by_set, set) then
+        by_set[set] = {}
+        push(order, set)
+      end
+      push(by_set[set], dirname(p))
+    end
+  end
+  local parts = {}
+  for set in order do push(parts, join(unique(by_set[set]), ", ") .. ": " .. set) end
+  return join(parts, "; ")
+end
+
 function main()
   gate("1 build", {"dune", "build"})
-  gate("2 support library tests", {"dune", "test", "--force"})
+  print("--   1 warnings off: " .. warnings_off())
+  gate("2 tests (dune test: support library, compiler, transpiler)", {"dune", "test", "--force"})
   compare_oracles()
   fresh()
   freshness()

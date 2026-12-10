@@ -26,15 +26,21 @@ run.
 
 | Gate | The risk it covers | Cost | When |
 |---|---|---|---|
-| 1. Build | type errors, and warnings left in (all warnings are errors) | seconds | always |
-| 2. Support library tests | a builtin drifting from Roc's meaning | under a second | always |
-| 3. Oracle compare | the port disagreeing with Roc on any program | seconds, estimated | always, from the lexer lane on |
+| 1. Build | type errors, and warnings left in (warnings are errors, but for the ones the dune flags turn off, which the gate's line lists) | seconds | always |
+| 2. Tests | a builtin drifting from Roc's meaning; a compiler rule no oracle holds; a transpiler rule | under a second | always |
+| 3. Oracle compare | the port disagreeing with Roc on any corpus input; a hand-edited oracle; a token that disagrees with its source | about a second | always, from the lexer lane on |
 | 4. Generated code is fresh | a hand edit to generated OCaml, or OCaml left stale after a transpiler change | seconds | while a module is generated; none is now (every layer is cut over) |
 
-**1. Build.** `dune build`, with warnings as errors in the dune flags. No
-formatter gate: generated code gets its layout from the transpiler.
+**1. Build.** `dune build`, with warnings as errors in the dune flags. The
+flags turn some warnings off (4, 9, 40, 41, 42, 44, 45 and 70 everywhere,
+and 30 in compiler/); the gate's line lists each folder's, read from its
+dune file, so the claim can't drift. With 70 off, a module without an
+.mli exports everything, so warning 32 (an unused value) can't fire there.
+No formatter gate: generated code gets its layout from the transpiler.
 
-**2. Support library tests.** `dune test`. test/test_roc.ml's expected
+**2. Tests.** `dune test`: the support library's (test/test_roc.ml), the
+hand-owned compiler's (test/test_compiler.ml) and the transpiler's
+(test/test_transpiler.ml). test/test_roc.ml's expected
 values come from Roc's repl or Roc's source, never from the library's own
 output. test/test_compiler.ml's fault texts and positions are written by
 hand, read from the Roc's source but never run by Roc; every fault text
@@ -52,8 +58,8 @@ prints its resolved tree (or the first fault, the lexer's or the
 parser's, with its position), and it is compared byte for byte with the
 `.tree` oracle beside the input (`driver/compare_resolved_trees.exe`,
 through `driver/oracle_compare.ml`, which also names an input with no
-oracle). On a mismatch it names the file, the first differing line and the
-node's path from the root (`program > 3 > body > 1 > test`). It stops at
+oracle). On a mismatch it names the oracle file, the line number where
+they first differ, and that line from each side. It stops at
 the first file that fails and says how many passed before it. It refuses
 a folder holding any file that is neither an input nor an input's oracle
 (an orphan). The gate fails unless the inputs compared are as many as
@@ -108,7 +114,7 @@ code a transpiler change left stale. It needs the Roc tools and a
 roc-js-interpreter checkout beside this one; without one it says so and
 skips. The cutover is per layer (docs/PLAN.md): a layer whose oracles pass
 moves to `compiler/`, where it is owned and improved by hand, and gate 4
-stops regenerating it. The lexer layer (`lexer.ml`, `token_lines.ml`) and
+stops regenerating it. The lexer layer (`lexer.ml`; `token_lines.ml` retired with the token oracle) and
 the parser layer (Ast, NumberText, ParserBasics, Parser, ClassDesugaring,
 ScopeLayout and the printer AstLines) are cut over, and so is Resolve, so
 `generated/` is gone and the gate says no module is generated. It last
@@ -202,7 +208,7 @@ NumberText's texts (trees print numbers as bits).
   or neither. "a program that never ends" is the one never seen: the end
   closes the program, so that refusal is never made.
 
-It takes about 6 s (15 to 23 s before the token oracles retired), so `gates.shale` runs it
+It takes about 7 s (15 to 23 s before the token oracles retired), so `gates.shale` runs it
 only when asked: `shale gates.shale coverage=1`. Run it after refreshing
 the oracles or adding an input.
 

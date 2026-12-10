@@ -17,7 +17,8 @@
 -- one folder a checkout so two lanes never share one), checks both tools are the pinned Roc's
 -- (roc-js-interpreter's roc-version), and prints the transpiler's refusal
 -- report and module report for each module; a module with no refusal is
--- written to OUT_ML as its snake-case .ml (TokenLines -> token_lines.ml).
+-- written to OUT_ML as its snake-case .ml (TokenLines -> token_lines.ml),
+-- and the run's shape census to OUT_ML/census.txt.
 
 const WHO = "scripts/transpile.shale"
 const SOURCE = "repos:roc-js-interpreter"
@@ -25,8 +26,7 @@ const APP = "kava/roc/Kava.roc"
 const ROC_AST = "tools:roc-ast/bin/roc-ast"
 const ROC_TYPES_DIR = "tools:roc-types-"
 const OUT = "build:scratch/kava-transpile/" .. re_replace(real("."), "[^A-Za-z0-9]+", "-")
-const CENSUS = "reports/shape_census.txt"
-const CENSUS_HEADER = "# The shape census of the layers in generated/ (transpiler/census.ml), ranked;\n# written by scripts/transpile.shale. For the improvement lane.\n"
+const CENSUS_HEADER = "# The shape census of this run's layers (transpiler/census.ml), ranked;\n# written by scripts/transpile.shale. For the improvement lane.\n"
 const MODULES = arg("modules", "")
 -- Where the generated .ml files go: generated/, or another folder (gates.shale
 -- writes them to its own scratch folder's fresh/ to compare).
@@ -113,12 +113,11 @@ function main()
   print(r.out)
   if r.code ~= 0 then fail(WHO .. ": the transpiler wrote nothing for some module (above)") end
   -- The shape census, one ranked list per run, beside the .ml files it
-  -- describes: generated/'s goes to reports/shape_census.txt, where the
-  -- improvement lane reads it (gate 4 holds it fresh).
+  -- describes, in the out folder; nothing holds it (the report it fed
+  -- retired with its findings, docs/PLAN.md).
   local census = {}
   for l in lines(r.out) do if starts_with(l, "census: ") then push(census, sub(l, 9)) end end
-  local text = CENSUS_HEADER .. join(census, "\n") .. "\n"
-  if real(OUT_ML) == real("generated") then replace(CENSUS, text) else replace(OUT_ML .. "/census.txt", text) end
+  replace(OUT_ML .. "/census.txt", CENSUS_HEADER .. join(census, "\n") .. "\n")
   return nil
 end
 
