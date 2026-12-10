@@ -110,6 +110,16 @@ let target_here parser ~tree ~position : Ast.target =
     else target
   | To_member _ | To_index _ -> target
 
+(* An anonymous function takes the name it is bound to. *)
+let with_name_given (tree : Ast.expression) name : Ast.expression =
+  match tree with
+  | Function definition when definition.name = "" -> Function { definition with name = name }
+  | _ -> tree
+
+let named_for (tree : Ast.expression) (bound : Ast.pattern) = match bound with Leaf (To_name (name, _, _)) -> with_name_given tree name | _ -> tree
+
+let is_leaf (bound : Ast.pattern) = match bound with Leaf _ -> true | _ -> false
+
 (* The function count a class declaration adds, as the Roc counts it. *)
 let desugared_functions = 2
 
@@ -321,7 +331,7 @@ and parameter_list parser : Ast.parameters * state =
 and default_after parser bound : Ast.expression option * state =
   if is_punct parser "=" then
     let value, after = assignment (next_state parser) in
-    (Some (Scope_layout.named_for value bound), after)
+    (Some (named_for value bound), after)
   else (None, parser)
 
 (* An arrow function; a pattern assigned (`[a, b] = c`); or a conditional,
@@ -343,7 +353,7 @@ and assignment parser : Ast.expression * state =
     | Some operator ->
       let target = target_here after_left ~tree:left ~position:site in
       let value, after = assignment (next_state after_left) in
-      let value = match target with To_name (text, _, _) -> Scope_layout.with_name_given value text | To_member _ | To_index _ -> value in
+      let value = match target with To_name (text, _, _) -> with_name_given value text | To_member _ | To_index _ -> value in
       (Ast.Assign (target, operator, value, site), after)
 
 (* `x => body` or `(parameters) => body`, the body a block or an expression. *)
@@ -675,7 +685,7 @@ and property parser : Ast.property * state =
   let after_key = next_state parser in
   if is_punct after_key ":" then
     let value, after = assignment (next_state after_key) in
-    ({ key = key; value = Scope_layout.with_name_given value key }, after)
+    ({ key = key; value = with_name_given value key }, after)
   else if is_punct after_key "(" then
     let parameters, after_parameters = parameter_list { after_key with receiver = No_receiver } in
     let definition, after = function_body after_parameters ~name:key ~parameters ~position:site ~functions_before:after_key.functions in
@@ -769,7 +779,7 @@ and object_pattern parser mode : Ast.pattern * state =
     if is_punct state "}" then (Ast.Object_pattern (List.rev properties, rest), next_state state)
     else if is_punct state "..." then begin
       let bound, after = pattern (next_state state) mode in
-      if not (Scope_layout.is_leaf bound) then
+      if not (is_leaf bound) then
         refuse_here (next_state state) "SyntaxError: `...` must be followed by an assignable reference in assignment contexts";
       if not (is_punct after "}") then refuse_here after "SyntaxError: Rest element must be last element";
       more after properties ~rest:(Some bound)
@@ -812,8 +822,8 @@ and declarators parser binding : Ast.declarator list * state =
     let declarator, after =
       if is_punct after_pattern "=" then
         let value, after = assignment (next_state after_pattern) in
-        ({ Ast.pattern = bound; init = Some (Scope_layout.named_for value bound); position = site }, after)
-      else if not (Scope_layout.is_leaf bound) then refuse_here after_pattern "SyntaxError: Missing initializer in destructuring declaration"
+        ({ Ast.pattern = bound; init = Some (named_for value bound); position = site }, after)
+      else if not (is_leaf bound) then refuse_here after_pattern "SyntaxError: Missing initializer in destructuring declaration"
       else if binding = Ast.Const then refuse_here after_pattern "a `const` without a value"
       else ({ Ast.pattern = bound; init = None; position = site }, after_pattern)
     in

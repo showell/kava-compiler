@@ -62,12 +62,3 @@ let scoping_of (statements : Ast.statement list) : (Ast.scoping, Lexer.fault) re
   let declares = statements |> List.exists (fun (listed : Ast.statement) -> match listed with Declare _ | Function_declaration _ -> true | _ -> false) in
   if declares then Result.map (fun names -> Ast.Scoped names) (scope_names [] statements) else Ok Ast.Unscoped
 
-(* An anonymous function takes the name it is bound to. *)
-let with_name_given (tree : Ast.expression) name : Ast.expression =
-  match tree with
-  | Function definition when definition.name = "" -> Function { definition with name = name }
-  | _ -> tree
-
-let named_for (tree : Ast.expression) (bound : Ast.pattern) = match bound with Leaf (To_name (name, _, _)) -> with_name_given tree name | _ -> tree
-
-let is_leaf (bound : Ast.pattern) = match bound with Leaf _ -> true | _ -> false
