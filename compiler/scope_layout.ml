@@ -22,17 +22,17 @@ let scope_names (leading_names : string list) (statements : Ast.statement list) 
         match layout with
         | Error _ -> layout
         | Ok (names, held, lexical) ->
-          if String_set.mem name held then Error (redeclaration declarator.declarator_position name)
+          if String_set.mem name held then Error (redeclaration declarator.position name)
           else Ok (name :: names, String_set.add name held, String_set.add name lexical))
       (Ok (names, held, lexical))
-      (Ast.pattern_names declarator.declarator_pattern)
+      (Ast.pattern_names declarator.pattern)
   in
   let declare layout (statement : Ast.statement) =
     match (layout, statement) with
     | Error _, _ -> layout
     | Ok (names, held, lexical), Function_declaration (definition, _) ->
-      let name = definition.function_name in
-      if String_set.mem name lexical then Error (redeclaration definition.function_position name)
+      let name = definition.name in
+      if String_set.mem name lexical then Error (redeclaration definition.position name)
       else if String_set.mem name held then layout
       else Ok (name :: names, String_set.add name held, lexical)
     | Ok layout, Declare (_, declarators) ->
@@ -65,7 +65,7 @@ let scoping_of (statements : Ast.statement list) : (Ast.scoping, Lexer.fault) re
 (* An anonymous function takes the name it is bound to. *)
 let with_name_given (tree : Ast.expression) name : Ast.expression =
   match tree with
-  | Function definition when definition.function_name = "" -> Function { definition with function_name = name }
+  | Function definition when definition.name = "" -> Function { definition with name = name }
   | _ -> tree
 
 let named_for (tree : Ast.expression) (bound : Ast.pattern) = match bound with Leaf (To_name (name, _, _)) -> with_name_given tree name | _ -> tree

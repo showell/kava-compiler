@@ -139,28 +139,28 @@ and statement_returns_a_value (listed : Ast.statement) =
   | Return Undefined -> false
   | Return _ -> true
   | If (_, yes, no) -> statement_returns_a_value yes || statement_returns_a_value no
-  | While loop -> statement_returns_a_value loop.while_body
-  | For loop -> statement_returns_a_value loop.for_body
-  | For_of loop -> statement_returns_a_value loop.for_of_body
-  | Block_statement inner -> returns_a_value inner.block_statements
+  | While loop -> statement_returns_a_value loop.body
+  | For loop -> statement_returns_a_value loop.body
+  | For_of loop -> statement_returns_a_value loop.body
+  | Block_statement inner -> returns_a_value inner.statements
   | Try tried ->
-    let caught = match tried.handler with Some clause -> returns_a_value clause.catch_body.block_statements | None -> false in
-    let finally = match tried.finalizer with Some final_block -> returns_a_value final_block.block_statements | None -> false in
-    returns_a_value tried.block.block_statements || caught || finally
-  | Switch switched -> switched.switch_cases |> List.exists (fun (case : Ast.case) -> returns_a_value case.case_statements)
+    let caught = match tried.handler with Some clause -> returns_a_value clause.body.statements | None -> false in
+    let finally = match tried.finalizer with Some final_block -> returns_a_value final_block.statements | None -> false in
+    returns_a_value tried.block.statements || caught || finally
+  | Switch switched -> switched.cases |> List.exists (fun (case : Ast.case) -> returns_a_value case.statements)
   | Labelled (_, inner) -> statement_returns_a_value inner
   | _ -> false
 
 (* A written constructor's checks: it returns no value, and a derived
    class's calls `super(...)` as a statement of its own. *)
 let constructor_checked ~(definition : Ast.function_definition) ~(made : Parser_basics.class_code) ~refused_at : (unit, Lexer.fault) result =
-  if returns_a_value definition.function_statements then class_refused refused_at Returns_value
+  if returns_a_value definition.statements then class_refused refused_at Returns_value
   else
     match made.parent with
     | Base -> Ok ()
     | Extends _ ->
       if made.super_calls = 0 then class_refused refused_at No_super
-      else if not (List.exists is_super_statement definition.function_statements) then class_refused refused_at Nested_super
+      else if not (List.exists is_super_statement definition.statements) then class_refused refused_at Nested_super
       else Ok ()
 
 (* The key a parent's method is copied under in the child's methods table,
@@ -198,7 +198,7 @@ let distinct items =
 let class_desugared ~name ~(parent : Parser_basics.parent) ~(body : class_body) ~position : class_desugared =
   let named text = Ast.Name (text, Unresolved, position) in
   let bound text = Ast.Leaf (To_name (text, Unresolved, position)) in
-  let declared text init : Ast.declarator = { declarator_pattern = bound text; declarator_init = Some init; declarator_position = position } in
+  let declared text init : Ast.declarator = { pattern = bound text; init = Some init; position = position } in
   let this = named "this" in
   let inherited : Parser_basics.parsed_class =
     match parent with Extends parent_class -> parent_class | Base -> { name = ""; class_names = []; methods = []; statics = [] }
@@ -210,68 +210,68 @@ let class_desugared ~name ~(parent : Parser_basics.parent) ~(body : class_body) 
     | Written written -> written
     | Default -> (
       let plain : Ast.function_definition =
-        { function_name = ""; function_parameters = { names = []; binding = Plain }; function_names = []; function_statements = [];
-          function_captures = false; function_form = Ordinary; function_position = position }
+        { name = ""; parameters = { names = []; binding = Plain }; names = []; statements = [];
+          captures = false; form = Ordinary; position = position }
       in
       match parent with
       | Base -> plain
       | Extends parent_class ->
         let forwarded = Ast.Call (named ("#construct " ^ parent_class.name), [ Ast.Single this; Spread (named "#arguments", position) ], position) in
-        { plain with function_parameters = { names = [ "#arguments" ]; binding = passed_on }; function_names = [ "#arguments" ];
-          function_statements = [ Ast.Expression forwarded ] })
+        { plain with parameters = { names = [ "#arguments" ]; binding = passed_on }; names = [ "#arguments" ];
+          statements = [ Ast.Expression forwarded ] })
   in
   (* A function taking `this` first: its parameters, its pattern's items and its names. *)
   let with_this (definition : Ast.function_definition) : Ast.function_definition =
     let instance_parameter : Ast.defaulted_pattern = { pattern = bound "this"; default = None } in
     let binding : Ast.parameter_binding =
-      match definition.function_parameters.binding with
+      match definition.parameters.binding with
       | Plain -> Plain
       | Patterned { items; rest } -> Patterned { items = instance_parameter :: items; rest }
     in
     { definition with
-      function_parameters = { names = "this" :: definition.function_parameters.names; binding };
-      function_names = "this" :: definition.function_names }
+      parameters = { names = "this" :: definition.parameters.names; binding };
+      names = "this" :: definition.names }
   in
   let inherited_parts, super_parts =
     match parent with
     | Extends parent_class ->
       let parents = named ("#methods " ^ parent_class.name) in
       ( [ Ast.Object_spread (parents, position) ],
-        List.map (fun method_name -> Ast.Field { property_key = super_key parent_class.name method_name; property_value = Member (parents, method_name, position) }) supers )
+        List.map (fun method_name -> Ast.Field { key = super_key parent_class.name method_name; value = Member (parents, method_name, position) }) supers )
     | Base -> ([], [])
   in
   let own_parts =
     List.rev
       (List.fold_left
          (fun parts (method_definition : Ast.function_definition) ->
-           Ast.Field { property_key = method_definition.function_name; property_value = Function { (with_this method_definition) with function_form = Method } } :: parts)
+           Ast.Field { key = method_definition.name; value = Function { (with_this method_definition) with form = Method } } :: parts)
          [] body.methods)
   in
   let methods_table = Ast.Object_lit ((inherited_parts @ own_parts @ super_parts)) in
-  let construct = { (with_this constructor) with function_name = "" } in
+  let construct = { (with_this constructor) with name = "" } in
   let parameters, binding, forwarded =
-    match constructor.function_parameters.binding with
+    match constructor.parameters.binding with
     | Plain ->
-      ( constructor.function_parameters.names,
+      ( constructor.parameters.names,
         Ast.Plain,
-        List.rev (List.fold_left (fun forwarded parameter -> Ast.Single (named parameter) :: forwarded) [] constructor.function_parameters.names) )
+        List.rev (List.fold_left (fun forwarded parameter -> Ast.Single (named parameter) :: forwarded) [] constructor.parameters.names) )
     | Patterned _ -> ([ "#arguments" ], passed_on, [ Ast.Spread (named "#arguments", position) ])
   in
   let class_names = name :: inherited.class_names in
   let constructs = Ast.Call (named ("#construct " ^ name), (Ast.Single this :: forwarded), position) in
   let own_table = named ("#methods " ^ name) in
   let maker : Ast.function_definition =
-    { function_name = name;
-      function_parameters = { names = parameters; binding };
-      function_names = parameters @ [ "this" ];
-      function_statements =
+    { name = name;
+      parameters = { names = parameters; binding };
+      names = parameters @ [ "this" ];
+      statements =
         [ Ast.Declare (Const, [ declared "this" (Instance (class_names, own_table)) ]); Expression constructs; Return this ];
-      function_captures = false;
-      function_form = Makes_instances;
-      function_position = position }
+      captures = false;
+      form = Makes_instances;
+      position = position }
   in
-  let static_names = body.statics |> List.map (fun (method_definition : Ast.function_definition) -> method_definition.function_name) in
-  let statics = body.statics |> List.map (fun (method_definition : Ast.function_definition) -> declared (name ^ "." ^ method_definition.function_name) (Function method_definition)) in
+  let static_names = body.statics |> List.map (fun (method_definition : Ast.function_definition) -> method_definition.name) in
+  let statics = body.statics |> List.map (fun (method_definition : Ast.function_definition) -> declared (name ^ "." ^ method_definition.name) (Function method_definition)) in
   let kept_statics = List.filter (fun each -> not (List.mem each static_names)) inherited.statics in
   let inherited_statics = kept_statics |> List.map (fun each -> declared (name ^ "." ^ each) (named (inherited.name ^ "." ^ each))) in
   let extends = match parent with Extends parent_class -> [ declared ("#extends " ^ name) (named parent_class.name) ] | Base -> [] in
@@ -280,7 +280,7 @@ let class_desugared ~name ~(parent : Parser_basics.parent) ~(body : class_body) 
     List.fold_left
       (fun methods each -> if List.mem each methods then methods else methods @ [ each ])
       inherited.methods
-      (body.methods |> List.map (fun (method_definition : Ast.function_definition) -> method_definition.function_name))
+      (body.methods |> List.map (fun (method_definition : Ast.function_definition) -> method_definition.name))
   in
   let functions = [ declared ("#methods " ^ name) methods_table; declared ("#construct " ^ name) (Function construct); declared name (Function maker) ] in
   { parsed_class = { name; class_names; methods; statics = static_names @ kept_statics };

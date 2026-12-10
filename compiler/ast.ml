@@ -31,7 +31,7 @@ type expression = Number of float * Lexer.spelling | Text of Rstr.t | Template o
 
 and element = Single of expression | Spread of expression * Lexer.source_position
 
-and function_definition = { function_name : Rstr.t; function_parameters : parameters; function_names : Rstr.t list; function_statements : statement list; function_captures : bool; function_form : form; function_position : Lexer.source_position }
+and function_definition = { name : Rstr.t; parameters : parameters; names : Rstr.t list; statements : statement list; captures : bool; form : form; position : Lexer.source_position }
 
 (* A function's parameters: their names in order, and how they bind. *)
 and parameters = { names : Rstr.t list; binding : parameter_binding }
@@ -46,25 +46,25 @@ and pattern = Leaf of target | Array_pattern of array_item list * pattern option
 
 and array_item = Hole | Item of defaulted_pattern
 
-and property_pattern = { property_pattern_key : Rstr.t; property_pattern_value : defaulted_pattern }
+and property_pattern = { key : Rstr.t; value : defaulted_pattern }
 
 and target = To_name of Rstr.t * slot * Lexer.source_position | To_member of expression * Rstr.t | To_index of expression * expression
 
 and statement = Expression of expression | Declare of binding * declarator list | Function_declaration of function_definition * slot | If of expression * statement * statement | While of while_loop | For of for_loop | For_of of for_of_loop | Block_statement of block | Return of expression | Throw of expression * Lexer.source_position | Try of try_statement | Switch of switch_statement | Break of int option | Continue of int option | Labelled of int * statement | Empty
 
-and block = { block_statements : statement list; block_scoping : scoping; block_captures : bool }
+and block = { statements : statement list; scoping : scoping; captures : bool }
 
-and declarator = { declarator_pattern : pattern; declarator_init : expression option; declarator_position : Lexer.source_position }
+and declarator = { pattern : pattern; init : expression option; position : Lexer.source_position }
 
-and for_loop = { for_labels : int list; for_names : Rstr.t list; for_init : statement; for_test : test; for_update : expression option; for_body : statement; for_captures : bool }
+and for_loop = { labels : int list; names : Rstr.t list; init : statement; test : test; update : expression option; body : statement; captures : bool }
 
 and test = Tested of expression | Always
 
-and for_of_loop = { for_of_labels : int list; for_of_binding : binding; for_of_pattern : pattern; for_of_names : Rstr.t list; for_of_iterable : expression; for_of_body : statement; for_of_captures : bool; for_of_position : Lexer.source_position }
+and for_of_loop = { labels : int list; binding : binding; pattern : pattern; names : Rstr.t list; iterable : expression; body : statement; captures : bool; position : Lexer.source_position }
 
-and switch_statement = { switch_discriminant : expression; switch_cases : case list; switch_scoping : scoping; switch_captures : bool }
+and switch_statement = { discriminant : expression; cases : case list; scoping : scoping; captures : bool }
 
-and case = { case_test : case_test; case_statements : statement list }
+and case = { test : case_test; statements : statement list }
 
 (* A switch case's test: `case value:` or `default:`. *)
 and case_test = Matches of expression | Otherwise
@@ -75,13 +75,13 @@ and try_statement = { block : block; handler : catch_clause option; finalizer : 
 
 (* A catch clause: its binding (`catch (pattern)`, or none for `catch`
    alone), the names it binds, and its body. *)
-and catch_clause = { catch_parameter : pattern option; catch_names : Rstr.t list; catch_body : block; catch_captures : bool; catch_position : Lexer.source_position }
+and catch_clause = { parameter : pattern option; names : Rstr.t list; body : block; captures : bool; position : Lexer.source_position }
 
-and while_loop = { while_test : expression; while_body : statement; while_order : test_placement; while_labels : int list }
+and while_loop = { test : expression; body : statement; order : test_placement; labels : int list }
 
 and object_part = Field of property | Object_spread of expression * Lexer.source_position
 
-and property = { property_key : Rstr.t; property_value : expression }
+and property = { key : Rstr.t; value : expression }
 
 type library = Core | Canvas
 
@@ -96,7 +96,7 @@ let pattern_names (pattern : pattern) : Rstr.t list =
     | Array_pattern (items, rest) ->
       add_rest (List.fold_left (fun names item -> match item with Item { pattern = inner; _ } -> add names inner | Hole -> names) names items) rest
     | Object_pattern (properties, rest) ->
-      add_rest (List.fold_left (fun names (property : property_pattern) -> add names property.property_pattern_value.pattern) names properties) rest
+      add_rest (List.fold_left (fun names (property : property_pattern) -> add names property.value.pattern) names properties) rest
   and add_rest names rest = match rest with Some inner -> add names inner | None -> names in
   (List.rev (add [] pattern))
 

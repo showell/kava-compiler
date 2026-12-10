@@ -158,13 +158,13 @@ let rec statement parser : Ast.statement * state =
     | Name "while" ->
       let test, closed = parenthesized (next_state parser) in
       let body, after = body_statement (state_inside closed Looping) in
-      (Ast.While { while_test = test; while_body = body; while_order = Test_first; while_labels = [] }, state_outside ~inner:after ~outer:parser)
+      (Ast.While { test = test; body = body; order = Test_first; labels = [] }, state_outside ~inner:after ~outer:parser)
     | Name "do" ->
       let body, after_body = body_statement (state_inside (next_state parser) Looping) in
       if not (is_word after_body "while") then refuse_here after_body "expected `while` after a `do` loop's body";
       let test, closed = parenthesized (next_state (state_outside ~inner:after_body ~outer:parser)) in
       let ended = if is_punct closed ";" then next_state closed else closed in
-      (Ast.While { while_test = test; while_body = body; while_order = Test_after; while_labels = [] }, ended)
+      (Ast.While { test = test; body = body; order = Test_after; labels = [] }, ended)
     | Name text when (next_token parser).kind = Punct ":" && not (is_reserved text) -> labelled_statement parser text
     | Name "for" -> loop_statement parser
     | Name "return" ->
@@ -205,7 +205,7 @@ and block parser : Ast.block * state =
   let opened = or_fault (expect_punct parser "{") in
   let statements, closing = statements_until opened ~closes:(fun state -> is_punct state "}") ~unended:"a block that never ends (expected `}`)" in
   let scoping = or_fault (Scope_layout.scoping_of statements) in
-  ({ block_statements = statements; block_scoping = scoping; block_captures = capture_since closing functions_before }, next_state closing)
+  ({ statements = statements; scoping = scoping; captures = capture_since closing functions_before }, next_state closing)
 
 (* The body of `if`, `while` or `for`: one statement, not a declaration. *)
 and body_statement parser : Ast.statement * state =
@@ -270,7 +270,7 @@ and class_body parser parent : Class_desugaring.class_body * state =
         more state ~constructor:(Class_desugaring.Written written) ~methods ~statics ~supers
       | In_method made -> more state ~constructor ~methods:(written :: methods) ~statics ~supers:(supers @ made.supers)
       | In_static ->
-        if List.exists (fun (each : Ast.function_definition) -> each.function_name = key) statics then refuse (Two_statics key);
+        if List.exists (fun (each : Ast.function_definition) -> each.name = key) statics then refuse (Two_statics key);
         more state ~constructor ~methods ~statics:(written :: statics) ~supers
       | No_receiver -> Crash.crash "Parser.class_body: a member's parse lost the receiver it was given"
     end
@@ -281,11 +281,11 @@ and class_body parser parent : Class_desugaring.class_body * state =
    the enclosing code's labels or loops, and its names. *)
 and function_body parser ~name ~parameters ~position ~functions_before : Ast.function_definition * state =
   let body, after = block { parser with enclosing = [] } in
-  let names = or_fault (Scope_layout.scope_names parameters.names body.block_statements) in
+  let names = or_fault (Scope_layout.scope_names parameters.names body.statements) in
   let definition : Ast.function_definition =
-    { function_name = name; function_parameters = parameters; function_names = names;
-      function_statements = body.block_statements; function_captures = capture_since after functions_before; function_form = Ordinary;
-      function_position = position }
+    { name = name; parameters = parameters; names = names;
+      statements = body.statements; captures = capture_since after functions_before; form = Ordinary;
+      position = position }
   in
   (definition, { after with functions = after.functions + 1; enclosing = parser.enclosing })
 
@@ -364,9 +364,9 @@ and arrow parser : Ast.expression * state =
   else
     let value, after = assignment onward in
     let definition : Ast.function_definition =
-      { function_name = ""; function_parameters = parameters; function_names = parameters.names;
-        function_statements = [ Ast.Return value ]; function_captures = capture_since after functions_before; function_form = Ordinary;
-        function_position = site }
+      { name = ""; parameters = parameters; names = parameters.names;
+        statements = [ Ast.Return value ]; captures = capture_since after functions_before; form = Ordinary;
+        position = site }
     in
     (Ast.Function definition, { after with functions = after.functions + 1 })
 
@@ -591,16 +591,16 @@ and primary parser : Ast.expression * state =
    itself by it. *)
 and function_expression parser site : Ast.expression * state =
   let definition, after = function_rest parser site Expressed in
-  let name = definition.function_name in
+  let name = definition.name in
   if name = "" then (Ast.Function definition, after)
   else
     let self : Ast.declarator =
-      { declarator_pattern = Leaf (To_name (name, Unresolved, site)); declarator_init = Some (Function definition); declarator_position = site }
+      { pattern = Leaf (To_name (name, Unresolved, site)); init = Some (Function definition); position = site }
     in
     let wrapper : Ast.function_definition =
-      { function_name = ""; function_parameters = { names = []; binding = Plain }; function_names = [ name ];
-        function_statements = [ Ast.Declare (Self_name, [ self ]); Ast.Return (Ast.Name (name, Unresolved, site)) ];
-        function_captures = true; function_form = Ordinary; function_position = site }
+      { name = ""; parameters = { names = []; binding = Plain }; names = [ name ];
+        statements = [ Ast.Declare (Self_name, [ self ]); Ast.Return (Ast.Name (name, Unresolved, site)) ];
+        captures = true; form = Ordinary; position = site }
     in
     (Ast.Call (Ast.Function wrapper, [], site), { after with functions = after.functions + 1 })
 
@@ -675,16 +675,16 @@ and property parser : Ast.property * state =
   let after_key = next_state parser in
   if is_punct after_key ":" then
     let value, after = assignment (next_state after_key) in
-    ({ property_key = key; property_value = Scope_layout.with_name_given value key }, after)
+    ({ key = key; value = Scope_layout.with_name_given value key }, after)
   else if is_punct after_key "(" then
     let parameters, after_parameters = parameter_list { after_key with receiver = No_receiver } in
     let definition, after = function_body after_parameters ~name:key ~parameters ~position:site ~functions_before:after_key.functions in
-    ({ property_key = key; property_value = Ast.Function definition }, { after with receiver = parser.receiver })
+    ({ key = key; value = Ast.Function definition }, { after with receiver = parser.receiver })
   else
     match current.kind with
     | Name text ->
       if is_reserved text then refuse_here parser ("`" ^ text ^ "` is a reserved word, not a name")
-      else ({ property_key = text; property_value = Ast.Name (text, Unresolved, site) }, after_key)
+      else ({ key = text; value = Ast.Name (text, Unresolved, site) }, after_key)
     | _ -> or_fault (refusal_here after_key Colon_expected)
 
 (* `super`: a call in a derived class's constructor, `super.method` in a
@@ -794,7 +794,7 @@ and object_pattern parser mode : Ast.pattern * state =
           | _ -> or_fault (refusal_here after_key Colon_expected)
       in
       let default, after_default = default_after after_pattern bound in
-      let property : Ast.property_pattern = { property_pattern_key = key; property_pattern_value = { pattern = bound; default } } in
+      let property : Ast.property_pattern = { key = key; value = { pattern = bound; default } } in
       more (or_fault (after_part after_default "}" "an object pattern")) (property :: properties) ~rest
     end
   in
@@ -812,10 +812,10 @@ and declarators parser binding : Ast.declarator list * state =
     let declarator, after =
       if is_punct after_pattern "=" then
         let value, after = assignment (next_state after_pattern) in
-        ({ Ast.declarator_pattern = bound; declarator_init = Some (Scope_layout.named_for value bound); declarator_position = site }, after)
+        ({ Ast.pattern = bound; init = Some (Scope_layout.named_for value bound); position = site }, after)
       else if not (Scope_layout.is_leaf bound) then refuse_here after_pattern "SyntaxError: Missing initializer in destructuring declaration"
       else if binding = Ast.Const then refuse_here after_pattern "a `const` without a value"
-      else ({ Ast.declarator_pattern = bound; declarator_init = None; declarator_position = site }, after_pattern)
+      else ({ Ast.pattern = bound; init = None; position = site }, after_pattern)
     in
     let declared = declarator :: declared in
     if is_punct after "," then more (next_state after) declared else (List.rev declared, after)
@@ -841,9 +841,9 @@ and labelled_statement parser name : Ast.statement * state =
   let body, after = body_statement (state_inside after_colon enclosure) in
   let labelled =
     match body with
-    | Ast.While loop -> Ast.While { loop with while_labels = loop.while_labels @ [ number ] }
-    | Ast.For loop -> Ast.For { loop with for_labels = loop.for_labels @ [ number ] }
-    | Ast.For_of loop -> Ast.For_of { loop with for_of_labels = loop.for_of_labels @ [ number ] }
+    | Ast.While loop -> Ast.While { loop with labels = loop.labels @ [ number ] }
+    | Ast.For loop -> Ast.For { loop with labels = loop.labels @ [ number ] }
+    | Ast.For_of loop -> Ast.For_of { loop with labels = loop.labels @ [ number ] }
     | other -> Ast.Labelled (number, other)
   in
   (labelled, state_outside ~inner:after ~outer:parser)
@@ -888,8 +888,8 @@ and loop_statement parser : Ast.statement * state =
     let after = state_outside ~inner:after_body ~outer:closed in
     let names = or_fault (Scope_layout.scope_names [] ([ init ])) in
     let loop : Ast.for_loop =
-      { for_labels = []; for_names = names; for_init = init; for_test = test; for_update = update; for_body = body;
-        for_captures = capture_since after functions_before }
+      { labels = []; names = names; init = init; test = test; update = update; body = body;
+        captures = capture_since after functions_before }
     in
     (Ast.For loop, after)
 
@@ -907,8 +907,8 @@ and iteration_rest parser binding : Ast.statement * state =
   (* A function in the pattern's defaults captures too. *)
   let capture = if after_pattern.functions > parser.functions then true else capture_since after functions_before in
   let loop : Ast.for_of_loop =
-    { for_of_labels = []; for_of_binding = binding; for_of_pattern = bound; for_of_names = names; for_of_iterable = iterable;
-      for_of_body = body; for_of_captures = capture; for_of_position = site }
+    { labels = []; binding = binding; pattern = bound; names = names; iterable = iterable;
+      body = body; captures = capture; position = site }
   in
   (Ast.For_of loop, after)
 
@@ -932,15 +932,15 @@ and switch_statement parser : Ast.statement * state =
         else refuse_here state ("expected `case`, `default` or `}` in a `switch`, found " ^ token_text (current_token state).kind)
       in
       let statements, after = statements_until after_test ~closes:case_ends ~unended:"a `switch` that never ends (expected `}`)" in
-      let case : Ast.case = { case_test = test; case_statements = statements } in
+      let case : Ast.case = { test = test; statements = statements } in
       let is_default = match test with Ast.Otherwise -> true | Ast.Matches _ -> false in
       more after ~seen_default:(seen_default || is_default) (case :: cases)
   in
   let cases, closing = more opened ~seen_default:false [] in
-  let statements = List.fold_left (fun all (case : Ast.case) -> all @ case.case_statements) [] cases in
+  let statements = List.fold_left (fun all (case : Ast.case) -> all @ case.statements) [] cases in
   let scoping = or_fault (Scope_layout.scoping_of statements) in
   let switched : Ast.switch_statement =
-    { switch_discriminant = discriminant; switch_cases = cases; switch_scoping = scoping; switch_captures = capture_since closing functions_before }
+    { discriminant = discriminant; cases = cases; scoping = scoping; captures = capture_since closing functions_before }
   in
   (Ast.Switch switched, state_outside ~inner:(next_state closing) ~outer:parser)
 
@@ -976,18 +976,18 @@ and catch_clause parser : Ast.catch_clause * state =
     let names = Ast.pattern_names bound in
     Option.iter redeclared (Scope_layout.repeated_name names);
     let body, after = block closed in
-    (match body.block_scoping with
+    (match body.scoping with
      | Scoped declared -> names |> List.iter (fun name -> if List.mem name declared then redeclared name)
      | Unscoped -> ());
     let clause : Ast.catch_clause =
-      { catch_parameter = Some bound; catch_names = names; catch_body = body; catch_captures = capture_since after functions_before; catch_position = site }
+      { parameter = Some bound; names = names; body = body; captures = capture_since after functions_before; position = site }
     in
     (clause, after)
   end
   else
     let body, after = block onward in
     let clause : Ast.catch_clause =
-      { catch_parameter = None; catch_names = []; catch_body = body; catch_captures = body.block_captures; catch_position = site }
+      { parameter = None; names = []; body = body; captures = body.captures; position = site }
     in
     (clause, after)
 
@@ -996,7 +996,7 @@ let program parser : Ast.program =
   (* The end closes the program, so its refusal is never made. *)
   let statements, ended = statements_until parser ~closes:is_end ~unended:"a program that never ends" in
   let names = or_fault (Scope_layout.scope_names [] statements) in
-  { block_statements = statements; block_scoping = Scoped names; block_captures = capture_since ended 0 }
+  { statements = statements; scoping = Scoped names; captures = capture_since ended 0 }
 
 (* The text's tree before ScopeLayout's slots are resolved, or the first
    fault: the lexer's, a class named twice, or the parser's. The one place

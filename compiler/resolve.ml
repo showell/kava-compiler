@@ -39,60 +39,60 @@ let slot (scopes : scopes) (name : Rstr.t) : Ast.slot =
   find 0 scopes.frames
 
 let rec block (scopes : scopes) (tree_block : Ast.block) : Ast.block =
-  let inner = match tree_block.block_scoping with Scoped names -> enter scopes names | Unscoped -> scopes in
-  { tree_block with block_statements = List.map (statement inner) tree_block.block_statements }
+  let inner = match tree_block.scoping with Scoped names -> enter scopes names | Unscoped -> scopes in
+  { tree_block with statements = List.map (statement inner) tree_block.statements }
 
 (* One case for each statement form: long, as a dispatcher is. *)
 and statement (scopes : scopes) (source : Ast.statement) : Ast.statement =
   match source with
   | Expression tree -> Expression (expression scopes tree)
   | Declare (binding, declarations) -> Declare (binding, List.map (declarator scopes) declarations)
-  | Function_declaration (definition, _) -> Function_declaration (fun_ scopes definition, slot scopes definition.function_name)
+  | Function_declaration (definition, _) -> Function_declaration (fun_ scopes definition, slot scopes definition.name)
   | If (test, yes, no) -> If (expression scopes test, statement scopes yes, statement scopes no)
-  | While loop -> While { loop with while_test = expression scopes loop.while_test; while_body = statement scopes loop.while_body }
+  | While loop -> While { loop with test = expression scopes loop.test; body = statement scopes loop.body }
   | For loop ->
-    let inner = enter scopes loop.for_names in
+    let inner = enter scopes loop.names in
     For
       {
         loop with
-        for_init = statement inner loop.for_init;
-        for_test = (match loop.for_test with Tested tree -> Ast.Tested (expression inner tree) | Always -> Always);
-        for_update = Option.map (expression inner) loop.for_update;
-        for_body = statement inner loop.for_body;
+        init = statement inner loop.init;
+        test = (match loop.test with Tested tree -> Ast.Tested (expression inner tree) | Always -> Always);
+        update = Option.map (expression inner) loop.update;
+        body = statement inner loop.body;
       }
   | For_of loop ->
-    let inner = enter scopes loop.for_of_names in
+    let inner = enter scopes loop.names in
     (* The iterable is read outside the loop's scope. *)
     For_of
       {
         loop with
-        for_of_pattern = pattern inner loop.for_of_pattern;
-        for_of_iterable = expression scopes loop.for_of_iterable;
-        for_of_body = statement inner loop.for_of_body;
+        pattern = pattern inner loop.pattern;
+        iterable = expression scopes loop.iterable;
+        body = statement inner loop.body;
       }
   | Block_statement tree_block -> Block_statement (block scopes tree_block)
   | Return tree -> Return (expression scopes tree)
   | Throw (tree, site) -> Throw (expression scopes tree, site)
   | Switch switch ->
-    let inner = match switch.switch_scoping with Scoped names -> enter scopes names | Unscoped -> scopes in
+    let inner = match switch.scoping with Scoped names -> enter scopes names | Unscoped -> scopes in
     let case (each : Ast.case) : Ast.case =
       {
-        case_test = (match each.case_test with Matches tree -> Ast.Matches (expression inner tree) | Otherwise -> Otherwise);
-        case_statements = List.map (statement inner) each.case_statements;
+        test = (match each.test with Matches tree -> Ast.Matches (expression inner tree) | Otherwise -> Otherwise);
+        statements = List.map (statement inner) each.statements;
       }
     in
     (* The discriminant is read outside the cases' scope. *)
-    Switch { switch with switch_discriminant = expression scopes switch.switch_discriminant; switch_cases = List.map case switch.switch_cases }
+    Switch { switch with discriminant = expression scopes switch.discriminant; cases = List.map case switch.cases }
   | Try { block = tried; handler; finalizer } ->
     let handler =
       match handler with
       | Some (clause : Ast.catch_clause) ->
-        let inner = match clause.catch_parameter with Some _ -> enter scopes clause.catch_names | None -> scopes in
+        let inner = match clause.parameter with Some _ -> enter scopes clause.names | None -> scopes in
         Some
           {
             clause with
-            catch_parameter = Option.map (pattern inner) clause.catch_parameter;
-            catch_body = block inner clause.catch_body;
+            parameter = Option.map (pattern inner) clause.parameter;
+            body = block inner clause.body;
           }
       | None -> None
     in
@@ -104,8 +104,8 @@ and statement (scopes : scopes) (source : Ast.statement) : Ast.statement =
 and declarator (scopes : scopes) (given : Ast.declarator) : Ast.declarator =
   {
     given with
-    declarator_init = Option.map (expression scopes) given.declarator_init;
-    declarator_pattern = pattern scopes given.declarator_pattern;
+    init = Option.map (expression scopes) given.init;
+    pattern = pattern scopes given.pattern;
   }
 
 (* One case for each expression form: long, as a dispatcher is. *)
@@ -120,7 +120,7 @@ and expression (scopes : scopes) (tree : Ast.expression) : Ast.expression =
     Object_lit
       (parts |> List.map (fun (part : Ast.object_part) : Ast.object_part ->
            match part with
-           | Field p -> Field { p with property_value = each p.property_value }
+           | Field p -> Field { p with value = each p.value }
            | Object_spread (spread, site) -> Object_spread (each spread, site)))
   | Unary (operator, left, site) -> Unary (operator, each left, site)
   | Binary (operator, left, right, site) -> Binary (operator, each left, each right, site)
@@ -146,18 +146,18 @@ and element (scopes : scopes) (given : Ast.element) : Ast.element =
 
 (* A function's parameters and body are read inside its own scope. *)
 and fun_ (scopes : scopes) (definition : Ast.function_definition) : Ast.function_definition =
-  let inner = enter scopes definition.function_names in
+  let inner = enter scopes definition.names in
   {
     definition with
-    function_parameters =
+    parameters =
       {
-        definition.function_parameters with
+        definition.parameters with
         binding =
-          (match definition.function_parameters.binding with
+          (match definition.parameters.binding with
            | Plain -> Plain
            | Patterned { items; rest } -> Ast.Patterned { items = List.map (defaulted_pattern inner) items; rest = pattern_rest inner rest });
       };
-    function_statements = List.map (statement inner) definition.function_statements;
+    statements = List.map (statement inner) definition.statements;
   }
 
 and pattern (scopes : scopes) (given : Ast.pattern) : Ast.pattern =
@@ -170,7 +170,7 @@ and pattern (scopes : scopes) (given : Ast.pattern) : Ast.pattern =
     Array_pattern (List.map item items, pattern_rest scopes rest)
   | Object_pattern (properties, rest) ->
     let property (each : Ast.property_pattern) : Ast.property_pattern =
-      { each with property_pattern_value = defaulted_pattern scopes each.property_pattern_value }
+      { each with value = defaulted_pattern scopes each.value }
     in
     Object_pattern (List.map property properties, pattern_rest scopes rest)
 
