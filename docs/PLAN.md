@@ -211,6 +211,27 @@ packages by path (`js/roc/main.roc`, `kava/roc/main.roc`) and prints.
    tree is quadratic. That is the improvement lane's first target, not a
    translation error (the trees match).
 
+   **After the string-builder rule** (2026-12-10, transpiler/string_builders.ml:
+   `Lines.out` is an `Rbuilder`, docs/builtins.md), the same script, load
+   0.3 rising to 1.0:
+
+   | Run | Roc dev build | OCaml native |
+   |---|---|---|
+   | 1 | 10.1 s | 10.5 s |
+   | 2 | 17.3 s | 19.0 s |
+   | 3 | 22.8 s | 22.7 s |
+
+   The OCaml in one process, all 1264 inputs with the compare: 6.5 s before,
+   1.0 s after; `queens.kava` alone: 2.7 s before, 50 ms after. The sums
+   are now a tie because they measure starting a process: the smallest input
+   (`01-hello.js`, 99 bytes) takes 4 to 6 ms in either, so 1264 starts
+   are most of the 10 to 23 s, and the drift between runs is the box's. Per
+   input, on the eight largest inputs (best of three, interleaved), the
+   OCaml is 2.4 to 4.5 times as fast as the Roc dev build: `queens.kava`
+   56 ms against 198 ms, `city.kava` 24 against 109, `font.kava` 31
+   against 116. No profile was taken: perf is installed, but the box's
+   `perf_event_paranoid` is 4, which refuses it.
+
 After milestone 6 we know how mechanical the port really is. The
 transpiler's refusals, the fragments it needed and the size of the
 support library are the measure, and that measure decides how the reader,
