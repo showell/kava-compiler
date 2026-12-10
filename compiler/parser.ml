@@ -668,28 +668,20 @@ and primary parser : Ast.expression * state =
 and function_declaration parser : Ast.statement * state =
   let site = current_position parser in
   let onward = next_state parser in
-  if is_punct onward "*" then or_fault (refusal_here onward Generators);
   let name, after_name =
-    match (current_token onward).kind with
-    | Name _ -> or_fault (name_here onward "a function's name")
-    | _ -> refuse_here onward "a function declaration without a name"
+    match function_name onward with
+    | Some name, after -> (name, after)
+    | None, _ -> refuse_here onward "a function declaration without a name"
   in
-  let definition, after = function_rest onward ~after_name ~name:(Some name) ~position:site in
+  let definition, after = function_rest after_name ~receiver:parser.receiver ~name:(Some name) ~position:site in
   (Ast.Function_declaration { definition = { definition with name }; slot = Unresolved }, after)
 
 (* A function expression, [parser] at the token after `function`. A named
    one is wrapped in a call that declares its name, so its body can call
    itself by it. *)
 and function_expression parser site : Ast.expression * state =
-  if is_punct parser "*" then or_fault (refusal_here parser Generators);
-  let name, after_name =
-    match (current_token parser).kind with
-    | Name _ ->
-      let name, after = or_fault (name_here parser "a function's name") in
-      (Some name, after)
-    | _ -> (None, parser)
-  in
-  let definition, after = function_rest parser ~after_name ~name ~position:site in
+  let name, after_name = function_name parser in
+  let definition, after = function_rest after_name ~receiver:parser.receiver ~name ~position:site in
   match name with
   | None -> (Ast.Function definition, after)
   | Some name ->
@@ -703,13 +695,25 @@ and function_expression parser site : Ast.expression * state =
     in
     (Ast.Call (Ast.Function wrapper, [], site), { after with functions = after.functions + 1 })
 
-(* A function's parameters and body, from [after_name], the state past
-   its name (or at its `(` when it has none); [parser] is the state after
-   `function`, whose receiver is restored after. *)
-and function_rest parser ~after_name ~name ~position : Ast.function_definition * state =
-  let parameters, after_parameters = parameter_list { after_name with receiver = Outside_members } in
-  let definition, after = function_body after_parameters ~name ~parameters ~position ~functions_before:after_name.functions in
-  (definition, { after with receiver = parser.receiver })
+(* The name after `function`, if one is there, and the state after it; a
+   generator (`function*`) is refused. The one home of both checks, for
+   declarations and expressions alike. *)
+and function_name parser : string option * state =
+  if is_punct parser "*" then or_fault (refusal_here parser Generators)
+  else
+    match (current_token parser).kind with
+    | Name _ ->
+      let name, after = or_fault (name_here parser "a function's name") in
+      (Some name, after)
+    | _ -> (None, parser)
+
+(* A function's parameters and body, [parser] at its `(`; the parameters
+   and body are parsed outside any class member, and the state after has
+   [receiver], the enclosing code's, again. *)
+and function_rest parser ~receiver ~name ~position : Ast.function_definition * state =
+  let parameters, after_parameters = parameter_list { parser with receiver = Outside_members } in
+  let definition, after = function_body after_parameters ~name ~parameters ~position ~functions_before:parser.functions in
+  (definition, { after with receiver })
 
 (* The callee of `new`: a primary and its members and indexes, no calls. *)
 and new_callee parser : Ast.expression * state =

@@ -158,6 +158,16 @@ let () =
   (* Refusals no oracle holds, each beside its accepted near miss. *)
   check_outcome "a rest parameter before another" "function f(...a, b) {}" "1:16 SyntaxError: Rest parameter must be last formal parameter";
   check_outcome "a rest parameter last" "function f(a, ...b) {}" "parsed";
+  (* Parser.function_name, the one home of a function's `*` and name checks,
+     from a declaration and from an expression. *)
+  check_outcome "a generator declared" "function* f() {}" "1:9 unsupported: generators";
+  check_outcome "a function declared" "function f() {}" "parsed";
+  check_outcome "a generator expression" "x = function* () {};" "1:13 unsupported: generators";
+  check_outcome "a function expression" "x = function () {};" "parsed";
+  check_outcome "a function declaration without a name" "function () {}" "1:10 a function declaration without a name";
+  check_outcome "a function expression named by a reserved word" "x = function if() {};" "1:14 `if` is a reserved word, not a function's name";
+  check_outcome "a function expression named" "x = function g() {};" "parsed";
+  check_outcome "a function declaration named by a reserved word" "function if() {}" "1:10 `if` is a reserved word, not a function's name";
   check_outcome "a rest element before another" "let [...a, b] = c;" "1:10 SyntaxError: Rest element must be last element";
   check_outcome "a rest element last" "let [b, ...a] = c;" "parsed";
   check_outcome "an object rest of a pattern" "({...[a]} = x);" "1:6 SyntaxError: `...` must be followed by an assignable reference in assignment contexts";
