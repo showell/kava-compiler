@@ -664,5 +664,15 @@ let () =
   let label_shape payload = Checked_type.Tag_union { tags = [ ("Named", [ Checked_type.Named payload ]); ("Unlabelled", []) ]; union_is_open = false } in
   check "a shape whose payloads agree resolves" (Equality.resolve label_declared (label_shape "U64") = Some "A.Label");
   check "a shape whose payloads differ (Named(Str)) does not" (Equality.resolve label_declared (label_shape "Str") = None);
+  (* A local Result whose error is one bare tag is an option. *)
+  let optional = "[Err([NotStatic]), Ok(Str)]" in
+  let ok_call = node ~line:11 (Call { callee = node (Tag "Ok"); arguments = [ variable "s" ] }) in
+  let err_call = node ~line:12 (Call { callee = node (Tag "Err"); arguments = [ node (Tag "NotStatic") ] }) in
+  check "Ok x of an optional result is Some x" (text_of ~types:[ (11, optional) ] ok_call = "Some (s)");
+  check "Err Tag of an optional result is None" (text_of ~types:[ (12, optional) ] err_call = "None");
+  check "Ok x of a Result with a payload-carrying error stays Ok"
+    (text_of ~types:[ (11, "[Err([Refused(Str)]), Ok(Str)]") ] ok_call = "Ok (s)");
+  check "Ok x of a Result with two error tags stays Ok"
+    (text_of ~types:[ (11, "[Err([A, B]), Ok(Str)]") ] ok_call = "Ok (s)");
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

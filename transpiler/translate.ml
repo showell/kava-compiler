@@ -727,6 +727,13 @@ let rec pattern ?expected ?builtin environment (p : pattern) : string option =
     let* constructor = constructor ?roc_type:(pattern_union environment p) environment p tag in
     let* fields = fields in
     Some (Printf.sprintf "%s { %s; _ }" constructor (String.concat "; " fields))
+  | Tag_pattern { tag = ("Ok" | "Err") as tag; payloads }
+    when Checked_type.is_optional_result (Option.bind p.span (Checked_types.pattern_type environment.types)) ->
+    (* A local Result whose error is one bare tag is an option. *)
+    if tag = "Err" then Some "None"
+    else
+      let* payloads = all (List.map (pattern environment) payloads) in
+      Some ("Some (" ^ String.concat ", " payloads ^ ")")
   | Tag_pattern { tag; payloads } -> (
     (* Inside `Err(...)` of a builtin's result, the builtin's own error name. *)
     let builtin_error = Option.bind builtin (fun builtin -> Names.builtin_error environment.names ~builtin tag) in
@@ -962,6 +969,14 @@ let rec expression environment (e : expression) : string option =
     let lets, values = in_source_order (List.map (fun f -> f.value) fields) values in
     let fields = List.map2 (fun f v -> field_name environment ~roc_type f.label ^ " = " ^ v) fields values in
     Some (with_lets lets (Printf.sprintf "(%s { %s })" constructor (String.concat "; " fields)))
+  | Call { callee = { shape = Tag ("Ok" | "Err" as tag); _ }; arguments }
+    when Checked_type.is_optional_result (checked_type environment e) ->
+    (* A local Result whose error is one bare tag is an option: Ok x is
+       Some x, Err Tag is None. *)
+    if tag = "Err" then Some "None"
+    else
+      let* texts = all (List.map read arguments) in
+      Some ("Some (" ^ String.concat ", " texts ^ ")")
   | Call { callee = { shape = Tag tag; _ }; arguments } ->
     let texts = all (List.map read arguments) in
     let* constructor = constructor ?roc_type:(expression_union environment e) environment e tag in

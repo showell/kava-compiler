@@ -32,8 +32,21 @@ let rec expression_of ?(name_union = fun _ -> None) ~declared ~like (t : Checked
    already declared (own and imported, by sorted field names). *)
 let name_types names ~types ~declared ~known_shapes ~pairs (m : roc_module) =
   let shapes = Hashtbl.create 16 in
-  (* A record that is a tag's one payload is that tag's inline record. *)
+  (* A record that is a tag's one payload is that tag's inline record; the
+     bare tag inside an option's `Err(...)` is no type of its own. *)
   let payloads = Hashtbl.create 16 in
+  let optional_errors = Hashtbl.create 16 in
+  List.iter
+    (fun (d : definition) ->
+      List.iter
+        (fun (e : expression) ->
+          match e.shape with
+          | Call { callee = { shape = Tag "Err"; _ }; arguments = [ payload ] }
+            when Checked_type.is_optional_result (Option.bind e.span (Checked_types.expression_type types)) ->
+            Hashtbl.replace optional_errors payload.id ()
+          | _ -> ())
+        (Reachability.subexpressions d.definition_value))
+    m.definitions;
   List.iter
     (fun (d : definition) ->
       List.iter
@@ -55,6 +68,8 @@ let name_types names ~types ~declared ~known_shapes ~pairs (m : roc_module) =
             match Option.bind e.span (Checked_types.expression_type types) with
             | Some (Checked_type.Tag_union { tags; _ } as t)
               when tags <> [] && Equality.resolve declared t = None
+                   (* the bare tag of an option's Err is no type: the option has None *)
+                   && not (Hashtbl.mem optional_errors e.id)
                    (* not a narrowing of a declared union (`[Unresolved]` of a Slot) *)
                    && not
                         (List.exists

@@ -36,10 +36,6 @@ type forwarded_constructor_parameters =
 (* port-suspect 2 anonymous-record-type: named for the record class_desugared builds (Roc line 445) *)
 { binding : Ast.parameter_binding; forwarded : Ast.element Rlist.t; parameters : Rstr.t Rlist.t }
 
-type member_of_not_static = 
-(* port-suspect 2 anonymous-union-type: named for the union member_of builds (Roc line 533) *)
-Not_static
-
 let class_refusal (refusal : class_refusal) : Rstr.t =
 (match refusal with
 | Two_classes_named (name) -> (("unsupported: two classes named `" ^ (name) ^ "`"))
@@ -398,11 +394,11 @@ let static_name = (match object_ with
 let declared = (Rlist.find_first ((parser : Parser_basics.state).classes) ((fun parsed ->
 (Rstr.is_eq ((parsed : Parser_basics.parsed_class).name) (class_name))))) in
 (match declared with
-| Ok (parsed) when (Rlist.contains ~eq:Rstr.is_eq ((parsed : Parser_basics.parsed_class).statics) (key)) -> (Ok (((class_name) ^ "." ^ (key))))
-| _ -> (Error (Not_static)))
+| Ok (parsed) when (Rlist.contains ~eq:Rstr.is_eq ((parsed : Parser_basics.parsed_class).statics) (key)) -> (Some (((class_name) ^ "." ^ (key))))
+| _ -> (None))
 end)
-| _ -> (Error (Not_static))) in
+| _ -> (None)) in
 (match static_name with
-| Ok (name) -> (Ast.Name (name, Ast.Unresolved, at))
-| Error (Not_static) -> (Ast.Member (object_, key, at)))
+| Some (name) -> (Ast.Name (name, Ast.Unresolved, at))
+| None -> (Ast.Member (object_, key, at)))
 end
