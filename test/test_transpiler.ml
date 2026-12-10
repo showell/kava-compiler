@@ -193,8 +193,8 @@ let () =
          {
            scrutinee;
            branches =
-             [ { pattern = node (Tag_pattern { tag = "Ok"; payloads = [ node (Binding "v") ] }); body = variable "v" };
-               { pattern = node (Tag_pattern { tag = "Err"; payloads = [ node (Tag_pattern { tag = "NotFound"; payloads = [] }) ] });
+             [ { pattern = node (Tag_pattern { tag = "Ok"; payloads = [ node (Binding "v") ] }); guard = None; body = variable "v" };
+               { guard = None; pattern = node (Tag_pattern { tag = "Err"; payloads = [ node (Tag_pattern { tag = "NotFound"; payloads = [] }) ] });
                  body = text "none" } ];
          })
   in
@@ -363,7 +363,7 @@ let () =
             (Match
                { scrutinee = variable "x";
                  branches =
-                   [ { pattern = node Wildcard;
+                   [ { pattern = node Wildcard; guard = None;
                        body = node (Block [ declare "$y" (variable "x"); assign "$y" (variable "x"); read_out "$y" ]) } ] })))
   in
   check "a var in a match arm shadows" (contains_text in_arm "let y = x in" && not (contains_text in_arm "ref"));
@@ -473,5 +473,33 @@ let () =
     (position "let evaluated_1 = " >= 0 && position "(a (x))" >= 0 && position "(a (x))" < position "(b (y))"
     && position "let evaluated_1 = " < position "let evaluated_2 = ");
   check "pure arguments stay inline" (not (contains_text (text_of (node (Call { callee = node (Variable { qualifier = Some "M"; base = "f" }); arguments = [ variable "a"; variable "b" ] }))) "evaluated_"));
+  (* Milestone 5's mechanical rules. *)
+  let pat p = Translate.pattern (environment ()) (node p) in
+  check "a string pattern is an OCaml string pattern" (pat (String_pattern "class") = Some "\"class\"");
+  check "alternatives are an or-pattern" (pat (Alternatives [ node (Tag_pattern { tag = "Null"; payloads = [] }); node (Tag_pattern { tag = "Undefined"; payloads = [] }) ]) = Some "(Null | Undefined)");
+  let guarded =
+    text_of (node (Match { scrutinee = variable "x"; branches = [ { pattern = node (Binding "y"); guard = Some (node (Tag "True")); body = variable "y" } ] }))
+  in
+  check "a guard is `when`" (contains_text guarded "| y when true -> (y)");
+  check "an unguarded branch has no `when`"
+    (not (contains_text (text_of (node (Match { scrutinee = variable "x"; branches = [ { pattern = node (Binding "y"); guard = None; body = variable "y" } ] }))) "when"));
+  check "a return where a value is due needs the handler" (refused_by (node (Return_expression (variable "x"))) = [ Refusal.Return_without_handler ]);
+  check "a function type is an OCaml arrow" (type_of (node (Type_function { parameters = [ u8 ]; result = u8 })) = Some "(int -> int)");
+  let str_starts = node (Method_call { receiver = node ~line:4 (Variable { qualifier = None; base = "s" }); method_name = "starts_with"; arguments = [ text "#" ] }) in
+  check "Str.starts_with is the library's own" (text_of ~types:[ (4, "Str") ] str_starts = "(Rstr.starts_with (s) (\"#\"))");
+  let imported_parsed = { (environment ()) with imported_aliases = [ ("Other.Parsed", [ "parser"; "value" ]) ] } in
+  check "another module's generic alias leaves its argument to OCaml"
+    (Option.map (fun r -> r.Translate.ocaml_type)
+       (Translate.record_alias imported_parsed (Checked_type.Applied { constructor = "Other.Parsed"; arguments = [ Checked_type.Named "Str" ] }))
+    = Some "_ Other.parsed");
+  check "an undeclared generic alias is none"
+    (Translate.record_alias imported_parsed (Checked_type.Applied { constructor = "Other.Unknown"; arguments = [ Checked_type.Named "Str" ] }) = None);
+  let level_module =
+    { module_name = "M"; definitions = []; expects = 0;
+      type_declarations =
+        [ { type_declaration_span = None; named_for = None; type_name = "Level"; type_parameters = [];
+            definition = node (Type_apply { constructor = "List"; arguments = [ node (Type_record [ { field_name = "punct"; field_type = u8 } ]) ] }) } ] }
+  in
+  check "a list alias of anonymous records names its item" (List.map (fun d -> d.type_name) (snd (Anonymous_types.name_types plain_names level_module)) = [ "level_item" ]);
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

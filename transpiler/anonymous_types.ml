@@ -47,6 +47,12 @@ let name_types names (m : roc_module) =
             | _ -> f
           in
           { d with definition = { d.definition with shape = Type_record (List.map field fields) } }
+        | Type_apply { constructor = "List"; arguments = [ ({ shape = Type_record _; _ } as item) ] } ->
+          (* A list alias of anonymous records: its item is `<alias>_item`. *)
+          let mechanical = snake_join [ Names.snake_case d.type_name; "item" ] in
+          let name = chosen names ~key:(m.module_name ^ "." ^ d.type_name ^ ".item") ~mechanical in
+          added := synthetic ~name ~like:item ~named_for:(Printf.sprintf "the record each item of %s is" d.type_name) item :: !added;
+          { d with definition = { d.definition with shape = Type_apply { constructor = "List"; arguments = [ reference item name ] } } }
         | _ -> d)
       m.type_declarations
   in

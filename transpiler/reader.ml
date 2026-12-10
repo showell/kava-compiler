@@ -76,6 +76,10 @@ let rec pattern context (node : Flat_tree.node) : pattern =
   | "p-tag", payloads, Some tag -> located node (Tag_pattern { tag; payloads = List.map (pattern context) payloads })
   | "p-single-quote", [], Some raw -> located node (Character_pattern raw)
   | "p-tuple", (_ :: _ :: _ as items), None -> located node (Tuple_pattern (List.map (pattern context) items))
+  | "p-string", [ { kind = "p-string-text"; children = []; attributes = [ ("raw", text) ]; _ } ], _ ->
+    located node (String_pattern text)
+  | "p-string", [], _ -> located node (String_pattern "")
+  | "p-alternatives", (_ :: _ :: _ as alternatives), None -> located node (Alternatives (List.map (pattern context) alternatives))
   | "p-record", fields, None ->
     let field (f : Flat_tree.node) =
       match (f.kind, f.children, attribute f "name", attribute f "rest") with
@@ -133,6 +137,24 @@ let rec expression context (node : Flat_tree.node) : expression =
              arguments = List.map read arguments;
            })
     | _ -> unread_expression ())
+  | "e-field-access", { kind = "receiver"; children = [ record ]; _ } :: (_ :: _ :: _ as segments)
+    when List.for_all (fun (s : Flat_tree.node) -> s.kind = "segment" && attribute s "mode" = Some "required" && attribute s "field" <> None) segments
+         && Option.is_some record.span ->
+    (* `a.b.c`: nested reads, each inner one given the span its text has
+       (the receiver's, then `.field` after it), so its type can be joined. *)
+    let receiver_span = Option.get record.span in
+    let rec nest (inner : expression) stop_column = function
+      | [] -> inner
+      | (s : Flat_tree.node) :: rest ->
+        let field = Option.get (attribute s "field") in
+        let stop_column = stop_column + 1 + String.length field in
+        let span =
+          if rest = [] then node.span
+          else Some { receiver_span with stop = { receiver_span.stop with column = stop_column } }
+        in
+        nest { id = s.id; roc_kind = node.kind; span; shape = Field_access { record = inner; field } } stop_column rest
+    in
+    nest (read record) receiver_span.stop.column segments
   | "e-field-access", [ { kind = "receiver"; children = [ record ]; _ }; segment ] -> (
     match (segment.kind, attribute segment "mode", attribute segment "field") with
     | "segment", Some "required", Some field -> located node (Field_access { record = read record; field })
@@ -153,7 +175,9 @@ let rec expression context (node : Flat_tree.node) : expression =
   | "e-match", [ scrutinee; { kind = "branches"; children = branches; _ } ] ->
     let branch (b : Flat_tree.node) =
       match (b.kind, b.children) with
-      | "branch", [ p; body ] -> Some { pattern = pattern context p; body = read body }
+      | "branch", [ p; body ] -> Some { pattern = pattern context p; guard = None; body = read body }
+      | "branch", [ p; { kind = "guard"; children = [ g ]; _ }; body ] ->
+        Some { pattern = pattern context p; guard = Some (read g); body = read body }
       | _ -> None
     in
     let all = List.map branch branches in
@@ -183,6 +207,7 @@ let rec expression context (node : Flat_tree.node) : expression =
      | _ -> unread_expression ())
   | "e-list", items -> located node (List_literal (List.map read items))
   | "e-question-suffix", [ inner ] -> located node (Try_or_return (read inner))
+  | "e-return", [ inner ] -> located node (Return_expression (read inner))
   | "e-crash", [ message ] -> located node (Crash (read message))
   | _ -> unread_expression ()
 
