@@ -316,3 +316,67 @@ is.
   the decisions alone, so each half can be read, tested and reused on its
   own. An optimization's core is one algorithm in one module, never rules
   spread across sites.
+
+## Handoff: the parser layer, step 6 onward (2026-12-10)
+
+**Done.** The parser layer is cut over (milestone 5 above). By hand so far:
+the printer, ParserBasics, ScopeLayout, NumberText and ClassDesugaring;
+review fixes on top. Equality in hand-owned code is OCaml's `=` (it agrees
+with the derived equalities here, floats included). Gates green; tokens,
+trees and resolved trees 1264 of 1264. Held counts at handoff: markers 91 in
+compiler/ (parser 81, ast 8, lexer 2) and 15 in generated/resolve.ml;
+census 2 findings (Ast's loose fields, deferred until Resolve cuts over);
+number report 51 call sites.
+
+**Decided, not yet done.**
+- *Faults:* one exception, `Fault of Lexer.fault`, raised inside Parser
+  where a parse fails and caught only in `Parser.unresolved_program_of`,
+  which still returns a result. Nothing outside Parser sees it; write that
+  rule in parser.ml's header (and an .mli that doesn't export it).
+- *Step 6, Parser itself,* in three slices, a commit each (statements,
+  expressions, functions and classes): the Fault exception in place of the
+  108 Early_return lines and the Try `let*` plumbing; `(value, parser)`
+  pairs in place of `Parser_basics.parsed` (ParserBasics, ScopeLayout and
+  ClassDesugaring follow); refs and `loop_N` local functions made plain;
+  lists built by folds or reversed accumulators; the `( = ) (a) (b)` prefix
+  forms written infix.
+- *Renames, all approved:* printer `lines` → `printer`, `lines_with_*` →
+  `print_*`, `~under` → `~parent`, `lines.count` → `last_node`;
+  assigning_error → assignment_refusal; jump_label_label → label_name;
+  loop_statement_bound_unbound → loop_binding; jump_allowed_refused →
+  jump_verdict; unary_no_operator_operator_prefixed → unary_prefix;
+  postfix_no_step_stepped → postfix_step; level_item → operator_spelling;
+  Ast while_test_placement → test_placement, switch_case_condition →
+  case_test, try_statement_handler → handler, try_statement_finalizer →
+  finalizer, catch_clause_parameter → catch_binding; class_body_constructor
+  → constructor_kind; position fields and parameters named `at` →
+  `position`; `before : int` (a function count) → `functions_before`;
+  keyword renames `object_` → `receiver`, `method_` → `method_name`,
+  `class_` → `class_expression`.
+- *Step 7, Ast's anonymous unions:* each rename in compiler/ast.ml needs its
+  port/names.txt line in the same commit (the key form is already there:
+  `Ast.Case.test switch_case_condition`), or the transpile run stops: main.ml
+  refuses a named cut-over type compiler/ no longer declares. Gate 4 then
+  shows generated/resolve.ml agreeing (it matches on these constructors).
+- *Step 8:* the marker sweep and its feedback (which markers were right,
+  noise or misleading, as each improvement commit has recorded), held counts
+  moved with reasons.
+
+**Traps met.**
+- OCaml evaluates function arguments and both sides of `@` right to left:
+  when a translation's reads have effects (refusals, counters), bind them
+  with `let` first.
+- A record literal of a type from another module needs its type named
+  (`({ parser = ...; value = ... } : _ Parser_basics.parsed)`), or the
+  field is unbound.
+- With warning 40 off, an unqualified constructor compiles by type-directed
+  disambiguation even when the transpiler lost track of its owner: read
+  generated diffs for dropped `Ast.` qualifiers.
+- Rbuilder forbids polymorphic compare (it raises); `=` is fine on the
+  parser's own types.
+- The printer's text is held byte for byte by the tree oracles, so a
+  printer change needs no test of its own; the parser's refusals and
+  positions do (test/test_compiler.ml, each beside an accepted near miss).
+- Shell steps are Shale: a heredoc may not contain its tag twice; a glob
+  over the whole checkout runs out of steps (_build), so list files with
+  `git ls-files`; Shale's regexes have no lazy repetition.
