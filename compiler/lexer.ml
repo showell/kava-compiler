@@ -221,83 +221,39 @@ Ok (({ ((with_token (scanner) (Number (!value, Integer)) ((scanner).at))) with a
 end))
 end
 
-(* port-suspect 4 long-function: 58 lines (Roc line 254) *)
+(* A number: digits, then a fraction and an exponent, each if present;
+   hexadecimal by scan_hex. Octal and binary numbers, separators, BigInts
+   and a name straight after a number are refused. *)
 let scan_number (src : string) (scanner : scan) : (scan, fault) result =
-
-(* port-suspect 1 return-exception: early returns raise the function's Early_return (Roc line 254) *)
-let exception Early_return of (scan, fault) result in
-try
-begin
-let byte = (byte_at (src) ((scanner).at)) in
-let next = (byte_at (src) ((U64.plus ((scanner).at) (1)))) in
-(if (((U8.is_eq (byte) (48 (* '0' *)))) && ((((U8.is_eq (next) (120 (* 'x' *)))) || ((U8.is_eq (next) (88 (* 'X' *))))))) then (begin
-(scan_hex (src) (scanner))
-end)
-else ((if (((U8.is_eq (byte) (48 (* '0' *)))) && ((((is_digit (next))) || ((((U8.is_eq (next) (98 (* 'b' *)))) || ((((U8.is_eq (next) (66 (* 'B' *)))) || ((((U8.is_eq (next) (111 (* 'o' *)))) || ((U8.is_eq (next) (79 (* 'O' *))))))))))))) then (begin
-Error ((fault_at (scanner) ("unsupported: an octal or binary number")))
-end)
-else (begin
-let i = ref ((scanner).at) in
-let spelling = ref (Integer) in
-while (is_digit ((byte_at (src) (!i)))) do
-begin
-i := (U64.plus (!i) (1));
-()
-end
-done;
-(if (U8.is_eq ((byte_at (src) (!i))) (46 (* '.' *))) then (begin
-spelling := Decimal;
-i := (U64.plus (!i) (1));
-while (is_digit ((byte_at (src) (!i)))) do
-begin
-i := (U64.plus (!i) (1));
-()
-end
-done;
-()
-end));
-let exponent_mark = (byte_at (src) (!i)) in
-(if (((U8.is_eq (exponent_mark) (101 (* 'e' *)))) || ((U8.is_eq (exponent_mark) (69 (* 'E' *))))) then (begin
-spelling := Decimal;
-i := (U64.plus (!i) (1));
-let sign = (byte_at (src) (!i)) in
-(if (((U8.is_eq (sign) (43 (* '+' *)))) || ((U8.is_eq (sign) (45 (* '-' *))))) then (begin
-i := (U64.plus (!i) (1));
-()
-end));
-(if (not ((is_digit ((byte_at (src) (!i)))))) then (begin
-raise (Early_return (Error ((fault_at (scanner) ("a number whose exponent has no digits")))))
-end));
-while (is_digit ((byte_at (src) (!i)))) do
-begin
-i := (U64.plus (!i) (1));
-()
-end
-done;
-()
-end));
-let after = (byte_at (src) (!i)) in
-(if (((U8.is_eq (after) (95 (* '_' *)))) || ((U8.is_eq (after) (110 (* 'n' *))))) then (begin
-Error ((fault_at (scanner) ("unsupported: a numeric separator or a BigInt")))
-end)
-else ((if (is_name_start (after)) then (begin
-Error ((fault_at (scanner) ("a name straight after a number")))
-end)
-else (begin
-let digits = (text_between (src) ((scanner).at) (!i)) in
-let spelled = (if (U8.is_eq (byte) (46 (* '.' *))) then (begin
-("0" ^ (digits))
-end)
-else (begin
-digits
-end)) in
-(match (F64.from_str (spelled)) with
-| Ok (number) -> (Ok (({ ((with_token (scanner) (Number (number, !spelling)) ((scanner).at))) with at = !i } : scan)))
-| Error (_) -> (Error ((fault_at (scanner) (("a number that does not read: " ^ (digits)))))))
-end))))
-end))))
-end
-with Early_return value -> value
+  let byte = byte_at src scanner.at in
+  let next = byte_at src (U64.plus scanner.at 1) in
+  let rec past_digits i = if is_digit (byte_at src i) then past_digits (U64.plus i 1) else i in
+  if byte = Char.code '0' && (next = Char.code 'x' || next = Char.code 'X') then scan_hex src scanner
+  else if byte = Char.code '0' && (is_digit next || List.mem next (List.map Char.code [ 'b'; 'B'; 'o'; 'O' ])) then
+    Error (fault_at scanner "unsupported: an octal or binary number")
+  else
+    let whole_end = past_digits scanner.at in
+    let fraction_end, spelling = if byte_at src whole_end = Char.code '.' then (past_digits (U64.plus whole_end 1), Decimal) else (whole_end, Integer) in
+    let mark = byte_at src fraction_end in
+    let read_to =
+      if mark = Char.code 'e' || mark = Char.code 'E' then
+        let sign = byte_at src (U64.plus fraction_end 1) in
+        let digits_start = U64.plus fraction_end (if sign = Char.code '+' || sign = Char.code '-' then 2 else 1) in
+        if is_digit (byte_at src digits_start) then Ok (past_digits digits_start, Decimal) else Error (fault_at scanner "a number whose exponent has no digits")
+      else Ok (fraction_end, spelling)
+    in
+    match read_to with
+    | Error fault -> Error fault
+    | Ok (stop, spelling) ->
+      let after = byte_at src stop in
+      if after = Char.code '_' || after = Char.code 'n' then Error (fault_at scanner "unsupported: a numeric separator or a BigInt")
+      else if is_name_start after then Error (fault_at scanner "a name straight after a number")
+      else
+        let digits = text_between src scanner.at stop in
+        let spelled = if byte = Char.code '.' then "0" ^ digits else digits in
+        match F64.from_str spelled with
+        | Ok number -> Ok { (with_token scanner (Number (number, spelling)) scanner.at) with at = stop }
+        | Error _ -> Error (fault_at scanner ("a number that does not read: " ^ digits))
 
 let punctuators : Rstr.t list = [ ">>>="; "==="; "!=="; "**="; "..."; "<<="; ">>="; ">>>"; "&&="; "||="; "??="; "=>"; "=="; "!="; "<="; ">="; "&&"; "||"; "??"; "?."; "++"; "--"; "+="; "-="; "*="; "/="; "%="; "**"; "<<"; ">>"; "&="; "|="; "^="; "{"; "("; ")"; "["; "]"; ";"; ","; "<"; ">"; "+"; "-"; "*"; "/"; "%"; "!"; "="; "."; ":"; "?"; "&"; "|"; "^"; "~"; "@"; "#" ]
 

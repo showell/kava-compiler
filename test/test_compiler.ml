@@ -144,6 +144,12 @@ let () =
   check_outcome "this in a method" "class A { m() { return this; } }" "parsed";
   check_outcome "a static method assigned to" "class A { static m() {} } A.m = 1;" "1:27 unsupported: assigning to a class's static method or to `super`'s";
   check_outcome "a static method called" "class A { static m() {} } A.m();" "parsed";
+  check_outcome "an exponent without digits" "x = 1e+;" "1:5 a number whose exponent has no digits";
+  check_outcome "an exponent with digits" "x = 1e+5 + .5;" "parsed";
+  check_outcome "a binary number" "x = 0b1;" "1:5 unsupported: an octal or binary number";
+  check_outcome "a hexadecimal number" "x = 0x1F;" "parsed";
+  check_outcome "a numeric separator" "x = 1_000;" "1:5 unsupported: a numeric separator or a BigInt";
+  check_outcome "a name after a number" "x = 3in;" "1:5 a name straight after a number";
   check_outcome "the lexer's fault, before the parse" "let s = \"open;" "1:9 a string that never ends";
   check_outcome "a class named twice, before the parse" "class A {} class A {}" "1:18 unsupported: two classes named `A`";
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;

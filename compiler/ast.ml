@@ -99,48 +99,28 @@ type library = Core | Canvas
 
 type program = block
 
-let rec pattern_names (pattern : pattern) : Rstr.t Rlist.t =
-begin
-let rest_names = (fun rest ->
-(match rest with
-| Rest_of (inner) -> ((pattern_names (inner)))
-| No_rest -> (Rlist.empty))) in
-(match pattern with
-| Leaf (To_name (name, _, _)) -> ((Rlist.of_list [ name ]))
-| Leaf (_) -> (Rlist.empty)
-| Array_pattern (items, rest) -> (begin
-let names = ref (Rlist.empty) in
-Rlist.iter (items) (fun item ->
-begin
-(match item with
-| Item (inner, _) -> (begin
-names := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 200) *)
-(Rlist.concat (!names) ((pattern_names (inner))));
-()
-end)
-| Hole -> (()))
-end);
-(Rlist.concat (!names) ((rest_names (rest))))
-end)
-| Object_pattern (properties, rest) -> (begin
-let names = (Rlist.empty) in
-let names = Rlist.fold_left (fun names property ->
-begin
-let names = 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 210) *)
-(Rlist.concat (names) ((pattern_names ((property : property_pattern).property_pattern_pattern)))) in
-names
-end) names (properties) in
-(Rlist.concat (names) ((rest_names (rest))))
-end))
-end
+(* The names a pattern binds, in order. *)
+let pattern_names (pattern : pattern) : Rstr.t Rlist.t =
+  let rec add names (pattern : pattern) =
+    match pattern with
+    | Leaf (To_name (name, _, _)) -> name :: names
+    | Leaf (To_member _ | To_index _) -> names
+    | Array_pattern (items, rest) ->
+      add_rest (Rlist.fold_left (fun names item -> match item with Item (inner, _) -> add names inner | Hole -> names) names items) rest
+    | Object_pattern (properties, rest) ->
+      add_rest (Rlist.fold_left (fun names (property : property_pattern) -> add names property.property_pattern_pattern) names properties) rest
+  and add_rest names rest = match rest with Rest_of inner -> add names inner | No_rest -> names in
+  Rlist.of_list (List.rev (add [] pattern))
 
-(* port-suspect 4 long-function: 53 lines (Roc line 310) *)
+(* The names a program may use without declaring them: the core's, and in
+   a canvas program the canvas's after them. *)
 let global_names_of (library : library) : Rstr.t Rlist.t =
-begin
-let core = (Rlist.of_list [ "console"; "Math"; "Object"; "String"; "Array"; "Number"; "NaN"; "Infinity"; "setTimeout"; "setInterval"; "clearTimeout"; "clearInterval"; "Error"; "TypeError"; "RangeError"; "ReferenceError"; "SyntaxError"; "Map"; "Set" ]) in
-(match library with
-| Core -> (core)
-| Canvas -> ((Rlist.concat (core) ((Rlist.of_list [ "background"; "fill"; "noFill"; "stroke"; "noStroke"; "line"; "rect"; "circle"; "ellipse"; "polygon"; "text"; "forward"; "back"; "turn"; "penUp"; "penDown"; "goto"; "mouseX"; "mouseY"; "keyIsDown"; "onClick"; "onCollect" ])))))
-end
+  let core =
+    [ "console"; "Math"; "Object"; "String"; "Array"; "Number"; "NaN"; "Infinity"; "setTimeout"; "setInterval"; "clearTimeout"; "clearInterval";
+      "Error"; "TypeError"; "RangeError"; "ReferenceError"; "SyntaxError"; "Map"; "Set" ]
+  in
+  let canvas =
+    [ "background"; "fill"; "noFill"; "stroke"; "noStroke"; "line"; "rect"; "circle"; "ellipse"; "polygon"; "text"; "forward"; "back"; "turn";
+      "penUp"; "penDown"; "goto"; "mouseX"; "mouseY"; "keyIsDown"; "onClick"; "onCollect" ]
+  in
+  match library with Core -> Rlist.of_list core | Canvas -> Rlist.of_list (core @ canvas)

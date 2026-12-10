@@ -311,6 +311,23 @@ is.
     once parser.mli hid the type).
   - *append-in-loop overstates the cost:* `Rlist.append` is O(log n), so a
     list grown in a loop was a style question, not a quadratic one.
+  - *Misled: two markers on one name.* record-as-named-arguments suggested
+    `operand_spelled ~at ~operand`, and bare-preposition-name said `at`
+    should go; the field was a parser state, not a position, so neither
+    name fit (it is `~start` now). A suggested label should come from the
+    field's type, not its Roc name.
+  - *Missing: an option in disguise.* postfix's anonymous union `No_step |
+    Stepped of step` was named by place; it was `step option`. A two-tag
+    union with one payload should be marked as an option.
+  - *Missing: a counter used as a flag.* dec-as-int was right about
+    switch's default counter but not that only `> 0` was ever asked; it is
+    a bool now.
+  - *Noise: long-function on data.* Ast.global_names_of was long only
+    because of two list literals.
+  - *Right, every time:* return-exception (all 16 became Fault or plain
+    results), the anonymous-record marker that saw jump's `{ label, after }`
+    as Parsed under other names, and the keyword renames (`object_`,
+    `method_`).
 
 - **A long function may be a workhorse.** A dispatcher, an interpreter's
   core or a hot loop that does real work can stay long; the reason is
@@ -382,7 +399,15 @@ ParserBasics and ClassDesugaring give Parsed records, until slice 3 makes
 them give pairs. Slice 3: they do (results of pairs, as the Fault rule
 keeps the exception inside Parser), Parsed is gone, and so is `bridged`.
 Step 7: Ast's five anonymous unions renamed (test_placement, case_test,
-handler, finalizer, catch_binding), each with its names.txt line.
+handler, finalizer, catch_binding), each with its names.txt line. Step 8,
+the sweep: the last markers in compiler/ cleared (Ast.pattern_names and
+global_names_of, Lexer.scan_number without Early_return), and their
+feedback is in "Marker feedback so far" above. Held counts now: markers 0
+in compiler/ (15 in generated/resolve.ml, untouched); census 2; number
+report 40. Not done: the printer renames (`lines` -> `printer`,
+`lines_with_*` -> `print_*`, `~under` -> `~parent`, `lines.count` ->
+`last_node`) and `class_` -> `class_expression` in ast_lines.ml, which is
+outside parser.ml's slices.
 - *Step 8:* the marker sweep and its feedback (which markers were right,
   noise or misleading, as each improvement commit has recorded), held counts
   moved with reasons.
