@@ -122,6 +122,18 @@ let () =
   check_outcome "two labels" "a: b: while (x) { continue a; }" "parsed";
   check_outcome "a for-of binding repeated" "for (const [a, a] of x) {}" "1:12 SyntaxError: Identifier 'a' has already been declared";
   check_outcome "a for-of binding" "for (const [a, b] of x) {}" "parsed";
+  check_outcome "a whole power spelled with a decimal point" "x = 2 ** 3.0;" "1:10 `**` takes a whole number spelled as an integer: write `3`, with no decimal point or exponent";
+  check_outcome "a whole power spelled as an integer" "x = 2 ** 3;" "parsed";
+  check_outcome "the comma operator in a call's argument" "f((a, b));" "1:5 unsupported: the comma operator";
+  check_outcome "two arguments" "f(a, b);" "parsed";
+  check_outcome "a hole in an array" "x = [1, , 2];" "1:9 unsupported: holes in an array (`,,`), or a missing item";
+  check_outcome "an array without a hole" "x = [1, 2];" "parsed";
+  check_outcome "a parameter named twice in an arrow function" "let f = (a, [b, a]) => a;" "1:13 unsupported: two parameters named `a`";
+  check_outcome "two parameters in an arrow function" "let f = (a, [b, c]) => a;" "parsed";
+  check_outcome "a call assigned to" "f() = 1;" "1:1 this can't be assigned to";
+  check_outcome "a member assigned to" "f().x = 1;" "parsed";
+  check_outcome "an unclosed template substitution" "x = `a${b c}`;" "1:11 expected `}` to close a template's `${`, found `c`";
+  check_outcome "a closed template substitution" "x = `a${b}c`;" "parsed";
   check_outcome "the lexer's fault, before the parse" "let s = \"open;" "1:9 a string that never ends";
   check_outcome "a class named twice, before the parse" "class A {} class A {}" "1:18 unsupported: two classes named `A`";
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;

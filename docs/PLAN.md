@@ -376,7 +376,10 @@ number report 51 call sites.
 one handler in `unresolved_program_of`, parser.mli, `(value, state)` pairs
 for the statement functions; the expression, function and class functions
 still return results and Parsed records, crossed by `bridged` until their
-slices.
+slices. Slice 2, every other function of parser.ml (expressions, patterns,
+functions and classes) in the same shape; `bridged` is left only where
+ParserBasics and ClassDesugaring give Parsed records, until slice 3 makes
+them give pairs.
 - *Step 8:* the marker sweep and its feedback (which markers were right,
   noise or misleading, as each improvement commit has recorded), held counts
   moved with reasons.
