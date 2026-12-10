@@ -64,6 +64,7 @@ let environment ?(types = []) ?(groups = []) () =
     var_modes = [];
     try_names = [];
     uses_let_star = false;
+    loop_count = 0;
     equality_declared = [];
     equality_wanted = [];
   }
@@ -192,7 +193,8 @@ let () =
          (Block
             [ node (For { item = node (Binding "item"); items = variable "xs";
                           body = node (Block [ node (Return (node (Call { callee = node (Variable { qualifier = Some "M"; base = callee }); arguments = [ variable "x" ] }))) ]) });
-              node (Expression_statement (variable "x")) ]))
+              (* The value: the same call, in tail position. *)
+              node (Expression_statement (node (Call { callee = node (Variable { qualifier = Some "M"; base = callee }); arguments = [ variable "x" ] }))) ]))
   in
   check "a mutual call with a `return` in a loop is refused"
     (refused_definition ~groups:[ [ "f"; "g" ] ] (calling "g") = [ Refusal.Self_call_with_return ]);
@@ -592,5 +594,32 @@ let () =
   check "a branch's `?` in a bound value lifts the value to a Try" (contains_text lifted "let* y = " && contains_text lifted "Ok (" && not (contains_text lifted "Early_return"));
   let plain_bound = text_of_definition (try_fn2 (node (Block [ node (Let { pattern = node (Binding "y"); bound = variable "x" }); node (Expression_statement (ok_of (variable "y"))) ]))) in
   check "a bound value with no `?` is a plain let" (contains_text plain_bound "let y = x in");
+  (* Loops as tail-recursive local functions (loops.ml). *)
+  let while_loop condition body = node (While { condition; body = node (Block body) }) in
+  let let_of name value = node (Let { pattern = node (Binding name); bound = value }) in
+  let loop_fn body = text_of_definition (function_definition ~result:(node (Type_apply { constructor = "Try"; arguments = [ u8; u8 ] })) "g" "x" (node (Block body))) in
+  let early =
+    loop_fn
+      [ declare "$y" (variable "x");
+        while_loop (variable "c")
+          [ node (Expression_statement (node (If { condition = variable "d"; then_branch = node (Block [ node (Return (ok_of (variable "y"))) ]); else_branch = None })));
+            assign "$y" (variable "z") ];
+        node (Expression_statement (ok_of (variable "$y"))) ]
+  in
+  check "a loop with an early return is a local function, no ref, no exception"
+    (contains_text early "let rec loop_1 y =" && contains_text early "loop_1 y" && not (contains_text early "ref") && not (contains_text early "Early_return"));
+  let two = loop_fn [ declare "$y" (variable "x"); declare "$z" (variable "x"); while_loop (variable "c") [ assign "$y" (variable "z"); assign "$z" (variable "y") ]; node (Expression_statement (ok_of (variable "$z"))) ] in
+  check "two carried vars are both parameters" (contains_text two "let rec loop_1 y z =");
+  check "a var read after the loop is read in the continuation" (contains_text two "else (Ok (z))");
+  let read_inside = loop_fn [ declare "$y" (variable "x"); let_of "w" (variable "x"); while_loop (variable "c") [ assign "$y" (variable "w") ]; node (Expression_statement (ok_of (variable "$y"))) ] in
+  check "a value only read inside is no parameter" (contains_text read_inside "let rec loop_1 y =");
+  let escaping =
+    loop_fn
+      [ declare "$y" (variable "x");
+        while_loop (variable "c") [ assign "$y" (variable "z") ];
+        node (Expression_statement (node (Lambda { parameters = [ node (Binding "q") ]; body = variable "$y" })));
+        node (Expression_statement (ok_of (variable "$y"))) ]
+  in
+  check "a loop whose state escapes into a lambda is no local function" (not (contains_text escaping "let rec loop_1"));
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

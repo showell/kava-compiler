@@ -43,6 +43,7 @@ type environment = {
   mutable try_names : (int * string) list;
       (** each `?` hoisted into a `let*`, by its node, with the name its value is bound to *)
   mutable uses_let_star : bool;  (** whether the module's text needs the `let*` of Try_syntax *)
+  mutable loop_count : int;  (** the loops made local functions so far in the function, for their names *)
   equality_declared : Equality.declared list;  (** the run's declared types, for derived equality *)
   mutable equality_wanted : string list;  (** the declared types whose derived equality this module calls *)
 }
@@ -478,6 +479,21 @@ let rec loop_needs_return (e : expression) =
   | Lambda _ -> false
   | _ -> List.exists loop_needs_return (parts e)
 
+(* The callees of calls in tail position: the value of a block, a branch,
+   a `return` outside loops. *)
+let rec calls_in_tail_position (e : expression) : name list =
+  match e.shape with
+  | Call { callee = { shape = Variable n; _ }; _ } -> [ n ]
+  | Parenthesized inner -> calls_in_tail_position inner
+  | Block statements -> (
+    match List.rev statements with
+    | { shape = Expression_statement last; _ } :: _ -> calls_in_tail_position last
+    | { shape = Return last; _ } :: _ -> calls_in_tail_position last
+    | _ -> [])
+  | If { then_branch; else_branch = Some else_branch; _ } -> calls_in_tail_position then_branch @ calls_in_tail_position else_branch
+  | Match { branches; _ } -> List.concat_map (fun (b : branch) -> calls_in_tail_position b.body) branches
+  | _ -> []
+
 (* A pattern. A record pattern is annotated with its declared type: the
    checker's, or else [expected], the OCaml type its place gives it. *)
 let rec pattern ?expected ?builtin environment (p : pattern) : string option =
@@ -575,7 +591,7 @@ let reads variable (e : expression) =
   List.exists (fun (n : name) -> n.qualifier = None && n.base = variable) (Module_report.names_read e)
 
 (* The modes of a block's `var`s that need no `ref` (see [var_mode]). *)
-let var_modes (statements : statement list) =
+let var_modes ?(whiles = false) (statements : statement list) =
   begin
     let declared = List.filter_map (fun (s : statement) -> match s.shape with Var { variable; _ } -> Some variable | _ -> None) statements in
     let all_assignments = List.concat_map statement_assignments statements in
@@ -601,6 +617,9 @@ let var_modes (statements : statement list) =
                         (fun v -> v = variable || List.mem v (declared_inside loop_body))
                         (List.concat_map statement_assignments loop_statements) ->
               total + assigns_here loop_statements
+            (* In the result position a `while` is a tail-recursive local
+               function (loops.ml): its carried vars are threaded through it. *)
+            | While _ when whiles -> total + Loops.carried_assignments variable s
             | _ -> total)
           0 statements
       in
@@ -1099,11 +1118,34 @@ and tail ?(wrap = false) environment (e : expression) : string option =
 and tail_block ?(wrap = false) environment statements =
   let tail = tail ~wrap in
   let saved = environment.var_modes in
-  environment.var_modes <- var_modes statements @ saved;
+  environment.var_modes <- var_modes ~whiles:true statements @ saved;
   let rec go = function
     | [] -> Some "()"
     | [ { shape = Expression_statement last; _ } ] -> tail environment last
     | ({ shape = Return _; _ } as s) :: _ when wrap -> refuse environment s Return_without_handler
+    | ({ shape = While { condition; body = { shape = Block loop_statements; _ } as loop_body }; _ } as s) :: rest
+      when Loops.carried ~threaded:(fun v -> List.assoc_opt v environment.var_modes = Some Fold) s <> [] ->
+      (* The loop as a tail-recursive local function (loops.ml). *)
+      let carried = Loops.carried ~threaded:(fun v -> List.assoc_opt v environment.var_modes = Some Fold) s in
+      environment.loop_count <- environment.loop_count + 1;
+      let name = Printf.sprintf "loop_%d" environment.loop_count in
+      let parameters = List.map (var_name environment) carried in
+      let* lets = hoist environment (direct_tries condition) in
+      let condition = expression environment condition in
+      let again =
+        { loop_body with
+          span = None;
+          shape =
+            Call
+              { callee = { loop_body with span = None; shape = Variable { qualifier = None; base = name } };
+                arguments = List.map (fun v -> { loop_body with span = None; shape = Variable { qualifier = None; base = v } }) carried } }
+      in
+      let body = tail_block ~wrap environment (loop_statements @ [ { s with span = None; shape = Expression_statement again } ]) in
+      let continuation = go rest in
+      let* condition = condition in
+      let* body = body in
+      let* continuation = continuation in
+      Some (Loops.text ~name ~parameters ~lets ~condition ~body ~continuation)
     | { shape = Return returned; _ } :: _ -> tail environment returned
     | ({ shape = Let { pattern = { shape = Binding name; _ } as bound_to; bound }; _ } : statement) :: rest
       when direct_tries bound = [] && needs_return bound ->
@@ -1579,7 +1621,6 @@ let definition environment (d : definition) =
       | Some (n, _) -> Some n
       | None -> moded_var_collision body
     in
-    let returns = needs_return body in
     (* The exception only where a `return` or `?` sits in a loop; elsewhere
        the result position carries them (`let*`, and `return` as a value). *)
     let in_a_loop = loop_needs_return body in
@@ -1589,23 +1630,35 @@ let definition environment (d : definition) =
       Option.value ~default:[ d.definition_name ]
         (List.find_opt (List.mem d.definition_name) environment.recursion_groups)
     in
-    let calls_itself =
-      List.exists
-        (fun (n : name) ->
-          (n.qualifier = None && List.mem n.base group)
-          || match Module_report.own_name environment.module_name n with Some own -> List.mem own group | None -> false)
-        (Module_report.names_read body)
-    in
     let* () =
       match shadowed with
       | Some n -> refuse environment d.definition_value (Var_shadows_name n)
       | None -> Some ()
     in
-    let* () = if in_a_loop && calls_itself then refuse environment d.definition_value Self_call_with_return else Some () in
+    (* The result position carries `?`, `return` and `while` loops (as local
+       functions) with no exception; a trial says whether it carries this
+       body. Where it can't, a `return` or `?` in a loop takes the
+       Early_return exception, refused only where a recursive call is truly
+       in tail position, a tail call the handler would cost. *)
+    let carried_by_tail =
+      let probe = { environment with refusals = Refusal.collector (); var_modes = []; try_names = []; loop_count = 0 } in
+      ignore (tail probe body);
+      Refusal.all probe.refusals = []
+    in
+    let exception_mode = in_a_loop && not carried_by_tail in
+    let tail_recursive =
+      List.exists
+        (fun (n : name) ->
+          (n.qualifier = None && List.mem n.base group)
+          || match Module_report.own_name environment.module_name n with Some own -> List.mem own group | None -> false)
+        (calls_in_tail_position body)
+    in
+    let* () = if exception_mode && tail_recursive then refuse environment d.definition_value Self_call_with_return else Some () in
     let parameters = parameters_read in
-    environment.has_return <- in_a_loop;
+    environment.has_return <- exception_mode;
     environment.try_names <- [];
-    let body_text = if returns && not in_a_loop then tail environment body else expression environment body in
+    environment.loop_count <- 0;
+    let body_text = if exception_mode then expression environment body else tail environment body in
     let returns = environment.has_return in
     environment.has_return <- false;
     environment.try_names <- [];
