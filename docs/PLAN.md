@@ -410,8 +410,17 @@ regenerate the parser layer and Resolve into scratch:
 
 - `scripts/transpiled_trees.shale` transpiles them (Ast included: the
   generated Ast, not the hand one), builds them as a scratch dune library
-  beside the hand lexer, and holds them to the 1264 resolved-tree oracles.
-  A pass must leave that at 1264 of 1264.
+  beside the hand lexer, and holds them to the resolved-tree oracles
+  (1363 today). A pass must leave every one matching.
+  *A stopgap:* the hand lexer was reshaped as plain OCaml (b0e1244: token
+  lists, not Rlists), so the build takes compiler/lexer.ml as of
+  `b0e1244^`, while the transpile step still checks the hand types
+  against the current compiler/lexer.ml (and port/cut_over_shapes.txt
+  names its records). Two lexers in one run: a disagreement is a build
+  error, never a silent pass, but the harness no longer tests the lexer
+  that ships, and a later lexer change can fail it for lexer reasons. The
+  fix is one lexer: the transpiler learns the plain-OCaml lexer's API, or
+  the build and the check read the same pinned copy.
 - `scripts/similarity.shale` compares that output with compiler/'s hand
   versions: an idiom fingerprint per module (Early_return, `let*`,
   evaluated_N lets, refs, U64, Rlist, derived equalities, markers, ...),

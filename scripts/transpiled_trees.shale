@@ -33,6 +33,10 @@ const MODULES = "Ast,NumberText,ParserBasics,Parser,ClassDesugaring,ScopeLayout,
 const ENTRIES = "Resolve.program\nAstLines.resolved_lines_of\n"
 -- The hand lexer as it was before it was reshaped as plain OCaml (b0e1244:
 -- token lists, not Rlists): the generated layers call it as Roc shaped it.
+-- A STOPGAP (docs/PLAN.md, "Proving a pass on real code"): the transpile
+-- step checks the hand types against the current compiler/lexer.ml, so one
+-- run reads two lexers. A disagreement is a build error, never a silent
+-- pass, but this no longer tests the lexer that ships.
 const ROC_SHAPED_LEXER_REVISION = "b0e1244^"
 const TOKEN_LINES = "transpiler/fixtures/token_lines.ml"
 const FLAGS = "(flags (:standard -w +a-4-9-30-40-41-42-44-45-70 -warn-error +a))"
