@@ -20,6 +20,8 @@ watched	js/roc/AstLines.roc
 watched	kava/roc/KavaPortOracles.roc
 watched	kava/roc/KavaOwnership.roc
 watched	kava/roc/Edits.roc
+watched	kava/roc/Kava.roc
+watched	roc-version
 source	js	js/tests
 source	js	js/tests/refused
 source	kava	kava/tests

@@ -34,8 +34,10 @@ function gate(name, argv)
   return nil
 end
 
--- The freshness line: whether a watched module differs between the
--- manifest's commit and roc-js-interpreter's master.
+-- The freshness line: whether a watched file or a corpus folder differs
+-- between the manifest's commit and the local roc-js-interpreter
+-- checkout's `master`, as last fetched: the gates never fetch (no network
+-- in a gate), so the line names the commit it compared.
 function freshness()
   local commit = nil
   local watched = {}
@@ -43,19 +45,27 @@ function freshness()
     local parts = split(l, "\t")
     if parts[1] == "commit" then commit = parts[2] end
     if parts[1] == "watched" then push(watched, parts[2]) end
+    if parts[1] == "source" and parts[2] ~= "extra" then push(watched, parts[3]) end
   end
-  if commit == nil or #watched == 0 then fail(WHO .. ": " .. MANIFEST .. " names no commit or no watched module") end
+  if commit == nil or #watched == 0 then fail(WHO .. ": " .. MANIFEST .. " names no commit or no watched file") end
   if not exists(SOURCE .. "/roc-version") then
     print("skip freshness: no roc-js-interpreter checkout at " .. SOURCE)
     return nil
   end
+  local master = run({"git", "rev-parse", "--short=8", "master"}, {cwd = SOURCE, timeout_ms = 30000, tail = 2})
+  if master.code ~= 0 then
+    print("WARN freshness unknown: roc-js-interpreter has no master: " .. trim(master.out))
+    return nil
+  end
+  local compared = trim(master.out)
   local argv = {"git", "diff", "--quiet", commit, "master", "--"}
   for w in watched do push(argv, w) end
   local r = run(argv, {cwd = SOURCE, timeout_ms = 30000, tail = 5})
+  local which = "roc-js-interpreter's local master " .. compared .. " (as last fetched)"
   if r.code == 0 then
-    print("ok   oracles fresh: the Roc parser is as at " .. sub(commit, 1, 8))
+    print("ok   oracles fresh: " .. which .. " has the watched files and corpus as at the oracles' " .. sub(commit, 1, 8))
   elseif r.code == 1 then
-    print("WARN the Roc parser moved; run scripts/refresh_oracles.shale")
+    print("WARN the Roc parser or corpus moved: " .. which .. " differs from the oracles' " .. sub(commit, 1, 8) .. "; run scripts/refresh_oracles.shale")
   else
     print("WARN freshness unknown: git diff " .. sub(commit, 1, 8) .. " master failed: " .. trim(r.out))
   end

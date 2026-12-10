@@ -42,15 +42,17 @@ const OUT = "oracles/inputs"
 const MANIFEST = "oracles/MANIFEST"
 const DECLARED = "oracles/DECLARED"
 const WANT = "kava: roc-js-interpreter's KavaScript front end, built by its own script"
--- The modules the oracles are written by: the parser's eight, the two
--- printers, the oracle modes, and the blanking. gates.shale reads this
--- list back from the manifest for its freshness line.
+-- The files the oracles are written by: the parser's eight, the two
+-- printers, the oracle modes, the blanking, kava's own app (its modes'
+-- dispatch) and the pinned Roc. gates.shale reads this list back from the
+-- manifest for its freshness line, with SOURCES' folders (the corpus).
 const WATCHED = {
   "js/roc/Lexer.roc", "js/roc/NumberText.roc", "js/roc/ParserBasics.roc",
   "js/roc/Parser.roc", "js/roc/ClassDesugaring.roc", "js/roc/ScopeLayout.roc",
   "js/roc/Resolve.roc", "js/roc/Ast.roc", "js/roc/TokenLines.roc",
   "js/roc/AstLines.roc", "kava/roc/KavaPortOracles.roc",
-  "kava/roc/KavaOwnership.roc", "kava/roc/Edits.roc",
+  "kava/roc/KavaOwnership.roc", "kava/roc/Edits.roc", "kava/roc/Kava.roc",
+  "roc-version",
 }
 -- The inputs' folders: `js` takes the folder's own .js files; `kava`
 -- takes every .kava under the folder, subfolders included.
