@@ -36,8 +36,9 @@ let above digits limit =
 (* Roc's I64.from_str (src/builtins/num.zig, intPrefixLen) reads a sign, then
    decimal digits with `_` only between two digits, then an optional
    exponent (`1e3` is 1000), or else a 0b, 0o or 0x radix token. The port
-   reads the plain decimal form exactly and refuses the exponent and radix
-   forms (Crash.unsupported) rather than answer differently from Roc. *)
+   reads the plain decimal form exactly, refuses a whole exponent or radix
+   token (Crash.unsupported) rather than answer differently from Roc, and
+   gives Err(BadNumStr) for any other text, as Roc does. *)
 let from_str s =
   let n = String.length s in
   let start = if n > 0 && (s.[0] = '-' || s.[0] = '+') then 1 else 0 in
@@ -46,8 +47,36 @@ let from_str s =
     n - start >= 2 && s.[start] = '0'
     && (match s.[start + 1] with 'b' | 'B' | 'o' | 'O' | 'x' | 'X' -> true | _ -> false)
   in
-  if has_radix || String.contains s 'e' || String.contains s 'E' then
-    Crash.unsupported ("I64.from_str of " ^ s)
+  (* The end of a run `D (_ D)*` of [radix] digits from [i]; [i] when none. *)
+  let rec run i radix =
+    let digit c = match c with
+      | '0' .. '9' -> Char.code c - 48 < radix
+      | 'a' .. 'f' -> radix = 16
+      | 'A' .. 'F' -> radix = 16
+      | _ -> false
+    in
+    if i < n && digit s.[i] then
+      if i + 2 < n && s.[i + 1] = '_' && digit s.[i + 2] then run (i + 2) radix else run (i + 1) radix
+    else i
+  in
+  let radix_form =
+    has_radix
+    &&
+    let radix = match s.[start + 1] with 'b' | 'B' -> 2 | 'o' | 'O' -> 8 | _ -> 16 in
+    let after = run (start + 2) radix in
+    after > start + 2 && after = n
+  in
+  let exponent_form =
+    let mantissa_end = run start 10 in
+    mantissa_end > start && mantissa_end < n
+    && (s.[mantissa_end] = 'e' || s.[mantissa_end] = 'E')
+    &&
+    let signed = mantissa_end + 1 in
+    let digits_at = if signed < n && (s.[signed] = '-' || s.[signed] = '+') then signed + 1 else signed in
+    let after = run digits_at 10 in
+    after > digits_at && after = n
+  in
+  if radix_form || exponent_form then Crash.unsupported ("I64.from_str of " ^ s)
   else
     let digits = Buffer.create n in
     let rec scan i =
