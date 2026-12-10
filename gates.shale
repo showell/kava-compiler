@@ -21,9 +21,10 @@ const WHO = "gates.shale"
 const SOURCE = "repos:roc-js-interpreter"
 const MANIFEST = "oracles/MANIFEST"
 const COVERAGE = arg("coverage", false)
--- Gate 3's cut fuzz cuts each input at every CUT_EVERY-th token: about 3 s
--- (970 cuts). Every 37th takes about 6 s; every token (154,201 cuts), the
--- sweep run once when the fuzz was written, 183 s, and none raised.
+-- Gate 3's cut fuzz cuts each input at every CUT_EVERY-th token, or at its
+-- middle token when it has fewer: about 2 s (1974 cuts). Every token
+-- (154,201 cuts), the sweep run once when the fuzz was written, took 183 s,
+-- and none raised.
 const CUT_EVERY = 101
 -- Gate 3's bound on the resolved-tree compare: about 10 times its time when
 -- the bound was set (0.55 s, dune exec included), so a change that makes

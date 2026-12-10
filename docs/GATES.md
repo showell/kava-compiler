@@ -88,13 +88,17 @@ each failed it, naming the token and the rule. Later, the punctuator rule:
 at js/tests/refused/loose-equality.js.
 
 Then **the cut fuzz** (`driver/fuzz_cuts.exe`): each input is cut short
-at the start of every 101st token (gates.shale's `CUT_EVERY`, about 970
-cuts, under 2 s), and each cut text must give a tree or a fault, printed,
+at the start of every 101st token (gates.shale's `CUT_EVERY`), or of its
+middle token when it has fewer, so every input the lexer reads is cut at
+least once (about 1970 cuts, about 2 s), and each cut text must give a tree or a fault, printed,
 never an exception. A cut leaves a construct open where the parser can
 be, so it reaches fault paths and invariant crashes whole programs don't.
 When it was written, a cut at every token (154,201 cuts, 183 s) raised
 nothing. Planted by hand: `Not_found` in place of statements_until's
-refusal failed it on the first open block.
+refusal failed it on the first open block. Later, `Not_found` for the
+decorator refusal, which only a small extra input reaches, failed it once
+small inputs got their cut (before, an input under 101 tokens was never
+cut).
 
 And **a time bound**: the resolved-tree compare must finish within 6 s
 (`COMPARE_BOUND_MS`, about 10 times its 0.55 s when set), so a change that
