@@ -71,7 +71,9 @@ Then **the token invariants**, which need no oracle
 input under `oracles/inputs` (which holds the refreshed copies of
 `oracles/extra`, so each input is read once) is lexed, and each token
 must agree with its source. Its line and column name one byte of the text;
-the source there is the token (a name's or a punctuator's spelling, a
+the source there is the token (a name's spelling; a punctuator's, which
+must be on the check's own list of punctuators and the longest of them the
+source starts with there, so `==` never splits into `=` `=`; a
 number's longest text and its value bit for bit, a string's or a template
 piece's text with the escapes decoded, a template piece's `opens` at the
 first unescaped backquote or `${`); the gap before it holds only blanks and
@@ -80,7 +82,9 @@ that gap; and End is the one last token, at the text's end. That holds for
 every input what the token oracle held, the inputs whose parse faults
 included, whose tokens no tree shows. Planted by hand when it was written:
 a template piece's column one past its `}`, and New_line on every `)`;
-each failed it, naming the token and the rule.
+each failed it, naming the token and the rule. Later, the punctuator rule:
+`==` taken out of the lexer's list (so `x == y` lexed `=` `=`) failed it
+at js/tests/refused/loose-equality.js.
 
 Then **the cut fuzz** (`driver/fuzz_cuts.exe`): each input is cut short
 at the start of every 101st token (gates.shale's `CUT_EVERY`, about 970

@@ -13,7 +13,9 @@
      that line's start (a column counts bytes, not characters).
    - Spelling: the source at that byte is the token. A name or a
      punctuator is its spelling, byte for byte, and a name is never
-     followed by a name's byte. A number is the longest number text there
+     followed by a name's byte. A punctuator is one of PUNCTUATORS (this
+     check's own list, so a change to the lexer's shows here), and the
+     longest of them the source there starts with: `==` is never `=` `=`. A number is the longest number text there
      (`0x` and hex digits; or digits, `.` and digits, and an exponent), its
      value that text read as a float, bit for bit; it is a Decimal exactly
      when the text holds a `.` or an exponent and is not hexadecimal, and a
@@ -40,6 +42,13 @@
    with its file, index, place and the rule, and exits 1. *)
 
 let read path = In_channel.with_open_bin path In_channel.input_all
+
+(* Every punctuator the subset reads: JavaScript's, as the lexer knows
+   them, `}` included (the lexer reads it apart, for templates). *)
+let punctuators =
+  [ ">>>="; "==="; "!=="; "**="; "..."; "<<="; ">>="; ">>>"; "&&="; "||="; "??="; "=>"; "=="; "!="; "<="; ">="; "&&"; "||"; "??"; "?."; "++";
+    "--"; "+="; "-="; "*="; "/="; "%="; "**"; "<<"; ">>"; "&="; "|="; "^="; "{"; "}"; "("; ")"; "["; "]"; ";"; ","; "<"; ">"; "+"; "-"; "*";
+    "/"; "%"; "!"; "="; "."; ":"; "?"; "&"; "|"; "^"; "~"; "@"; "#" ]
 
 exception Broken of string
 
@@ -182,7 +191,15 @@ let token_end text starts at (token : Lexer.token) =
     let stop = spelled s in
     if is_name_part (byte text stop) then broken "a name's byte follows it";
     stop
-  | Punct s -> not_opens (); spelled s
+  | Punct s ->
+    not_opens ();
+    if not (List.mem s punctuators) then broken "%S is no punctuator the check knows" s;
+    let stop = spelled s in
+    let starts p = at + String.length p <= String.length text && String.sub text at (String.length p) = p in
+    (match List.find_opt (fun p -> String.length p > String.length s && starts p) punctuators with
+     | Some longer -> broken "the source there starts with %S, a longer punctuator than %S" longer s
+     | None -> ());
+    stop
   | Number (value, spelling) ->
     not_opens ();
     let stop = number_end text at in
