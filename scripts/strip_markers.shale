@@ -2,10 +2,10 @@
 -- markers, for reading, written to another folder (generated/ itself is
 -- never edited by hand: gate 4). From the repository's root:
 --
---   shale scripts/strip_markers.shale                     to _transpile/stripped
---   shale scripts/strip_markers.shale to=_transpile/x     elsewhere
+--   shale scripts/strip_markers.shale                     to build:scratch/kava-transpile/stripped
+--   shale scripts/strip_markers.shale to=build:scratch/kava-transpile/x     elsewhere
 
-const TO = arg("to", "_transpile/stripped")
+const TO = arg("to", "build:scratch/kava-transpile/stripped")
 const MARKER = "^\\(\\* port-suspect \\d+ [a-z0-9-]+: .* \\*\\)$"
 
 function main()

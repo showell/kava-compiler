@@ -50,7 +50,7 @@ that fails and says how many passed before it. It compares the tokens so far
 every translation is reviewed as a diff. The gate runs the transpiler again
 and requires byte-identical output: that catches a hand edit, which is
 forbidden before the cutover, and generated code a transpiler change left
-stale. It runs `scripts/transpile.shale out=_transpile/fresh` (the
+stale. It runs `scripts/transpile.shale out=build:scratch/kava-transpile/fresh` (the
 Roc tools and a roc-js-interpreter checkout beside this one; without one
 it says so and skips) and compares each file with `generated/`. It
 retires at the cutover (docs/PLAN.md), when the OCaml becomes the source.
