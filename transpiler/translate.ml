@@ -1669,7 +1669,7 @@ and tail_block ?(wrap = false) environment statements =
       let* branches = branches in
       Some (lets ^ Printf.sprintf "(match %s with\n%s)" scrutinee (String.concat "\n" branches))
     | (s : statement) :: rest ->
-      let* lets = hoist environment ~within:(Totality.statement_within s) in
+      let* lets = hoist environment ~within:(Totality.statement_hoist_scope s) in
       let text = statement environment s in
       let rest_text = go rest in
       let* text = text in

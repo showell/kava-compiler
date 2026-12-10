@@ -46,7 +46,10 @@
    emits the answer: `operand_binding_flags` (a call's, a tuple's, a list's
    operands), `tuple_item_binding_flags` (a tuple `==`) and `hoistable_tries`
    (which `?`s it lifts into `let*`s, and whether it may). Every order rule
-   is here, `direct_tries` (which `?`s Roc evaluates eagerly) included. *)
+   is here, `direct_tries` (which `?`s Roc evaluates eagerly) included.
+   They know a var by its name, which is sound only because translate.ml
+   refuses a `var` that shadows a `var` in scope, for every definition
+   (`var_checks`, Var_shadows_var). *)
 
 open Syntax
 
@@ -238,8 +241,9 @@ let rec vars_mentioned ~skip (e : expression) =
     in
     read @ in_statements @ List.concat_map (vars_mentioned ~skip) (parts e)
 
-(* Whether the node numbered [id] is [e] or inside it. *)
-let rec contains_id id (e : expression) = e.id = id || List.exists (contains_id id) (parts e)
+(* Whether the node numbered [id] is [e] or reachable from it through
+   `parts`, which never enter a block's statements. *)
+let rec parts_reach_id id (e : expression) = e.id = id || List.exists (parts_reach_id id) (parts e)
 
 (* The `?`s an expression evaluates directly, innermost first in source
    order: not those inside a block, a branch, a lambda or a lazy operand,
@@ -263,7 +267,7 @@ let rec direct_tries (e : expression) : expression list =
 let evaluated_before target roots =
   let rec left_of = function
     | [] -> []
-    | (e : expression) :: rest -> if contains_id target e then down e else e :: left_of rest
+    | (e : expression) :: rest -> if parts_reach_id target e then down e else e :: left_of rest
   and down (e : expression) = if e.id = target then [] else left_of (parts e) in
   left_of roots
 
@@ -324,6 +328,7 @@ let hoistable_tries t ~typed ~within =
   | first :: _ as tries when not (hoist_keeps_order t ~typed ~within ~tries) -> Error first
   | tries -> Ok tries
 
-(* What a statement evaluates directly, for `hoistable_tries`: its parts,
-   but nothing of a loop's, which runs again on each pass. *)
-let statement_within (s : statement) = match s.shape with While _ | For _ -> [] | _ -> statement_parts s
+(* The parts of a statement that a hoist ahead of it may lift `?`s from,
+   for `hoistable_tries`: none of a loop's (its body runs again on each
+   pass, and a `for`'s items are the loop's lambda's), else all its parts. *)
+let statement_hoist_scope (s : statement) = match s.shape with While _ | For _ -> [] | _ -> statement_parts s

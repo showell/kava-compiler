@@ -73,14 +73,15 @@ function main()
   step("build", run({"dune", "build", "--root", real(build), "./driver/compare_resolved_trees.exe"}, {timeout_ms = 300000, tail = 40, nice = 19}))
   local compared = step("compare", run({"dune", "exec", "--root", real(build), "--no-build", "./driver/compare_resolved_trees.exe", "--",
     real("oracles/inputs")}, {timeout_ms = 300000, tail = 10}))
-  local compared_total = nil
+  local oracles_compared = 0
   for l in lines(compared.out) do
     if starts_with(l, "resolved trees:") then
       print("transpiled " .. l)
-      compared_total = re_find(l, "of ([0-9]+) match")
+      local m = re_find(l, "of ([0-9]+) match")
+      if m ~= nil then oracles_compared = parse_int(m.group) end
     end
   end
-  if compared_total == nil or compared_total.group == "0" then fail(WHO .. ": no resolved-tree oracle was compared") end
+  if oracles_compared == 0 then fail(WHO .. ": no resolved-tree oracle was compared") end
   -- The run before this one is pruned once this one has matched.
   local before = trim(read_or(LATEST, ""))
   replace(LATEST, generated .. "\n")
