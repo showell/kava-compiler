@@ -4,6 +4,10 @@
 --
 --   shale scripts/name_lint.shale
 --
+-- budget: steps=20000000
+-- (It spent 4.7M of the 5M default steps at 821 bindings, nearly all in
+-- re_lines and re_find; the budget leaves room as the code grows.)
+--
 -- What it reads, exactly: each line that starts (after blanks) with `let`,
 -- `let rec` or `and`, and the name bound right after it; each record field
 -- declared `name : type` after a `{` or a `;` or at a line's start (never
@@ -16,7 +20,7 @@
 --             `: bool` just before its `=` (the head's last annotation, at
 --             depth 0, so `(b : bool)` or `: bool option` is not it), and
 --             the compiler then checks it; a field so named is `bool`.
---   preposition  a binding's name ends in _of, _for, _to, _from or _in.
+--   preposition  a binding's name ends in _of, _for, _to, _from, _in or _by.
 --   negative  a binding's name starts with not_, no_ or non_; a
 --             constructor starts with No_, Not_ or Non_.
 --
@@ -75,7 +79,7 @@ function hits_in(path, allow)
         if re_find(name, "^(is|has|can)_") ~= nil and re_find(head_after(m.groups[2]), "(^|[^A-Za-z0-9_'.]):\\s*bool$") == nil then
           push(found, where .. ": sounds bool, but its head declares no `: bool` result")
         end
-        if re_find(name, "_(of|for|to|from|in)$") ~= nil then push(found, where .. ": ends in a preposition") end
+        if re_find(name, "_(of|for|to|from|in|by)$") ~= nil then push(found, where .. ": ends in a preposition") end
         if re_find(name, "^(not|no|non)_") ~= nil then push(found, where .. ": a negative") end
       end
     end

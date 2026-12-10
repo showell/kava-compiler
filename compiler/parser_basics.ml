@@ -3,10 +3,10 @@
    layer by layer"). *)
 
 (* The parser's state and its small steps: the current token, lookahead,
-   the shared fault texts, and the scans that look ahead to a matching
-   close bracket. The token index, the function count and the bracket depth
-   are plain ints (docs/GATES.md, the number divergence report): they count
-   tokens of a text in memory, so they never come near 2^62. *)
+   the shared fault texts, and the lookups of a bracket's matching close
+   (a table built once, [close_indices]). The token index and the function
+   count are plain ints (docs/GATES.md, the number divergence report): they
+   count tokens of a text in memory, so they never come near 2^62. *)
 
 type enclosure = Looping | Switching | Loop_label of string | Block_label of string
 
@@ -25,8 +25,7 @@ type class_code = { parent : parent; this_used : bool; super_called : bool; supe
 type receiver = Outside_class | Constructing of class_code | In_method of class_code | In_static
 
 (* The tokens are an array, read once per lookahead; the lexer gives a
-   list, and the parser converts it once (Parser.unresolved_program_of).
-   The last token is always the lexer's End. [close_indices] is built once with
+   list, and [start] converts it once. The last token is always the lexer's End. [close_indices] is built once with
    them: at each opening bracket's index, the index of the bracket that
    closes it (any of `)`, `]` or `}`, as the Roc counts them), or of End
    when none does. *)
@@ -204,11 +203,11 @@ let matching_close (parser : state) =
   if is_open (current_token parser).kind then parser.close_indices.(parser.token_index)
   else invalid_arg "Parser_basics.matching_close: the current token opens no bracket"
 
-(* Whether the token after the current bracket's match is [kind]. *)
-let close_followed_by parser (kind : Lexer.token_kind) =
+(* Whether the current bracket's match comes just before a token of [kind]. *)
+let close_precedes parser (kind : Lexer.token_kind) =
   match token_at parser (matching_close parser + 1) with Some current -> current.kind = kind | None -> false
 
-let is_pattern_assignment parser : bool = (is_punct parser "[" || is_punct parser "{") && close_followed_by parser (Punct "=")
+let is_pattern_assignment parser : bool = (is_punct parser "[" || is_punct parser "{") && close_precedes parser (Punct "=")
 
 (* The state after a binding: past a bracketed pattern's close (never past
    the end token), or past one name. *)
@@ -220,7 +219,7 @@ let after_binding (parser : state) =
 let is_arrow_start parser : bool =
   match (current_token parser).kind with
   | Name _ -> (next_token parser).kind = Punct "=>"
-  | Punct "(" -> close_followed_by parser (Punct "=>")
+  | Punct "(" -> close_precedes parser (Punct "=>")
   | _ -> false
 
 let refuse_operator parser (puncts : string list) why =

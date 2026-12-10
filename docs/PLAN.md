@@ -64,8 +64,8 @@ moves. The `tokens` and `tree-unresolved` oracles were held too until each
 layer above them matched its own; then they retired, by the policy "a
 layer's oracle retires once the next layer matches its own; the final
 layer's oracle stays as the end-to-end proof" (docs/GATES.md, gate 3).
-kava's modes for them stay in roc-js-interpreter. `oracles/README.md` says the layout; `oracles/MANIFEST` names the
-roc-js-interpreter commit and the kava build that wrote them.
+kava's modes for them stay in roc-js-interpreter. `oracles/README.md` says
+the layout; `oracles/MANIFEST` names the roc-js-interpreter commit and the kava build that wrote them.
 
 The inputs are every `.js` file in `js/tests` and `js/tests/refused`, and
 the two blanked texts of every `.kava` program the reader accepts (kava's
@@ -481,7 +481,8 @@ at each:
 - *parameters:* a function's parameter names and binding as one record.
 - *Lists:* every Ast sequence, and the parser's own (class names, classes,
   enclosures, methods, statics, supers), is an OCaml list; Rlist stays
-  only for the lexer's tokens, which ParserBasics.start makes an array.
+  only for the lexer's tokens, which ParserBasics.start makes an array
+  (superseded on the cleanup branch: the lexer gives a list).
 - *Options:* the eight two-tag unions above are options and Capture is a
   bool (`captures`); the printer keeps the format's tag names.
 - *Fields without prefixes:* `block.statements`, `for_loop.body` and the
@@ -522,6 +523,7 @@ keep the old prefixed names as locals; Ast's `Rstr.t`, which is `string`.
   that wanted `= `. Build after each pass and grep for the old names.
 - Fields shared by records of one recursive type raise warning 30 (off in
   compiler/dune); the printer binds each to a distinct local name.
+
 ## Handoff: the gates hardened (the gates-harden branch)
 
 **Done.** Gate 3 gained an oracle digest over oracles/inputs and
@@ -559,7 +561,7 @@ against the code at 05153a0 first.
 | CQ11 Result folds walk on after an error; the layout triple | will do: a record and a stop at the first fault |
 | CQ12 Roc wrappers (Rstr.t, Rlist in the lexer, linear class lookups) | will do; Number_text's checked I64 won't: GATES.md chose it and the number report counts it (the owner's call) |
 | CQ13 lookahead rescans brackets, O(n·depth) | will do: a bracket-match table built once |
-| CQ14 names with prepositions and negatives | will do, but exported entry points (tokens_of, unresolved_program_of, program_of, lines_of, resolved_lines_of) are held for the owner |
+| CQ14 names with prepositions and negatives | will do, but exported entry points (tokens_of, unresolved_program_of, program_of, lines_of, resolved_lines_of, text_for) are held for the owner |
 | CQ15 Crash.crash for internal invariants | will do: invalid_arg with the function's name |
 | CQ16 Parser.program_of calls Resolve | will do: a Front_end module composes them |
 | CQ17 "" for no name | will do: a function's name is a string option |
@@ -571,7 +573,7 @@ against the code at 05153a0 first.
 | AR6 function_definition.names, two-tag unions, `if … then true` | will do: `locals`; label alias; `||`; the two-tag unions (test, case_test, scoping) become options if time allows |
 | gates-harden review 8, 9, 15, 17 | not attempted (low value; only if they fall out) |
 
-## Handoff: the cleanup branch (2026-12-11)
+## Handoff: the cleanup branch (2026-12-10)
 
 **Done** (one commit each, gates green and trees byte-identical after
 every one): invariants raise invalid_arg (CQ15); switch's statements in
@@ -594,3 +596,4 @@ two-tag unions (test, case_test, scoping as options).
 32 -> 7, other raise 6 -> 2): the lexer's U64.plus and Rlist calls became
 native ints and lists. Inputs 1363, tokens 154564, warnings-off lists
 unchanged. The name lint: 821 bindings, 6 names held for the owner.
+Compiler checks 191 -> 195.
