@@ -17,6 +17,8 @@
 -- What it writes (oracles/README.md says the layout):
 --
 -- - each .js of SOURCES' `js` folders, copied as an input;
+-- - each .js of EXTRA, this repository's own inputs for paths the corpus
+--   never takes (the lexer's faults), copied as an input under `extra/`;
 -- - each .kava the reader accepts, as its two blanked texts (kava's
 --   `blanked` mode), each an input named `<file>.kava.<which>.js`; a .kava
 --   the reader refuses is listed in the manifest with its refusal instead,
@@ -57,6 +59,9 @@ const SOURCES = {
   {kind = "kava", folder = "kava/lib"},
   {kind = "kava", folder = "benchmark_races/squares"},
 }
+-- This repository's own inputs, written by hand for paths the corpus never
+-- takes: one per lexer fault (oracles/README.md).
+const EXTRA = "oracles/extra"
 const MODES = {"tokens", "tree-unresolved", "tree"}
 -- A piece of a program passed as one argument: under the 131,072 bytes
 -- Linux allows one (kava joins the pieces back).
@@ -216,11 +221,16 @@ function main()
       yield()
     end
   end
+  for p in sort(glob(EXTRA .. "/*.js")) do
+    files = files + write_input(exe, OUT .. "/extra/" .. basename(p), read(p))
+    inputs = inputs + 1
+  end
 
   local m = {"kava-oracles 1", "commit\t" .. commit, "branch\t" .. branch, "kava\t" .. key,
     "inputs\t" .. inputs, "files\t" .. files, "refused\t" .. #refusals, "one-text\t" .. #shared}
   for w in WATCHED do push(m, "watched\t" .. w) end
   for s in SOURCES do push(m, "source\t" .. s.kind .. "\t" .. s.folder) end
+  push(m, "source\textra\t" .. EXTRA)
   for r in refusals do push(m, "refusal\t" .. r) end
   for s in shared do push(m, "one-text\t" .. s) end
   replace(MANIFEST, join(m, "\n") .. "\n")

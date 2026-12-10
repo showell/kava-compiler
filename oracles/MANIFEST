@@ -2,8 +2,8 @@ kava-oracles 1
 commit	45396c210a10eefa1116004c60477e6273a8b5c1
 branch	master
 kava	f79bc5600da39cfb
-inputs	1248
-files	4992
+inputs	1264
+files	5056
 refused	56
 one-text	1039
 watched	js/roc/Lexer.roc
@@ -26,6 +26,7 @@ source	kava	benchmark_kava_programs
 source	kava	canvas
 source	kava	kava/lib
 source	kava	benchmark_races/squares
+source	extra	oracles/extra
 refusal	kava/tests/refused/alias-builtin.kava	kava: type: `number` is a builtin type, so an alias can't be named it: name the alias otherwise (line 2, column 6)
 refusal	kava/tests/refused/alias-class.kava	kava: type: `Point` names both a class and an alias: rename one (line 2, column 6)
 refusal	kava/tests/refused/alias-duplicate.kava	kava: type: a second alias `Point`: an alias is declared once: rename this one, or delete it (line 3, column 6)

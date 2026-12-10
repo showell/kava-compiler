@@ -15,6 +15,14 @@ which the OCaml port is held to byte for byte. Written by
   mode, format `kava-blanked 1`): `<program>.kava.ExpectsAsCode.js`, and
   `<program>.kava.ExpectsCut.js` when that text differs. A program with
   one text (no `expect` in it) is listed in `MANIFEST` as `one-text`.
+- `extra/` holds this repository's own inputs, written by hand for paths
+  the corpus never takes: one small `.js` per fault path of Lexer.roc (all
+  the corpus's faults come from the parser). The refresh copies each to
+  `inputs/extra/` and writes its oracles beside it, as for any input. Two
+  paths share the why "a string that never ends" (a newline or the end in
+  a string, and the end straight after a backslash), so both have an input.
+  The NUL-byte fault has none: kava takes the text as arguments, which
+  cannot hold a NUL byte.
 - `MANIFEST` names the roc-js-interpreter commit and the kava build (its
   build-cache key) that wrote them, the modules they depend on
   (`watched`, which gates.shale's freshness line reads), the source
