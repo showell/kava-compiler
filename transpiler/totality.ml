@@ -42,7 +42,10 @@
    Making every recursive function non-total would undo most of this
    module's gain, so a program that hangs or overflows the stack may fail
    differently (docs/GATES.md, "Accepted divergences"). `decide` is the one
-   entry; translate.ml asks `operands_to_bind`. *)
+   entry that decides; translate.ml asks one question per construct and
+   emits the answer: `operands_to_bind` (a call's, a tuple's, a list's
+   operands), `tuple_items_to_bind` (a tuple `==`) and `hoist_keeps_order`
+   (the `?`s it would lift into `let*`s). Every order rule is here. *)
 
 open Syntax
 
@@ -226,12 +229,40 @@ let may_raise_beside t ~typed ~hoisted (e : expression) =
   let total n = Option.is_some (callee ~defined:t.total n) in
   raises ~hoisted ~total ~typed ~inside_function:false e
 
-(* Which of a construct's operands, in source order, translate.ml binds to
-   lets first, to keep Roc's order: every one, when some operand assigns a
-   `var` from outside it (any other may read it); else those that may
-   raise, when two or more may; else none. *)
-let operands_to_bind t ~typed (operands : expression list) =
+(* The operands to bind: every one, when some operand assigns a `var` from
+   outside it (any other may read it); else those that may raise, when at
+   least [raising_at_least] may; else none. *)
+let bound_operands t ~typed ~raising_at_least (operands : expression list) =
   if List.exists (fun e -> assigned_outside e <> []) operands then List.map (fun _ -> true) operands
   else
     let raising = List.map (may_raise t ~typed) operands in
-    if List.length (List.filter Fun.id raising) < 2 then List.map (fun _ -> false) operands else raising
+    if List.length (List.filter Fun.id raising) < raising_at_least then List.map (fun _ -> false) operands else raising
+
+(* Which of a construct's operands, in source order, translate.ml binds to
+   lets first, to keep Roc's order: as `bound_operands`, where two or more
+   raise (one alone has nothing to be reordered against). *)
+let operands_to_bind t ~typed operands = bound_operands t ~typed ~raising_at_least:2 operands
+
+(* Which items of a tuple `==`, left tuple's then right's, translate.ml
+   binds first: every one that may raise, even one alone, as the pairs'
+   `&&` would skip the items after the first unequal pair; every item where
+   one assigns an outer var. *)
+let tuple_items_to_bind t ~typed items = bound_operands t ~typed ~raising_at_least:1 items
+
+(* Whether translate.ml may hoist [tries], the `?`s [within] evaluates
+   directly (innermost first, in source order), into `let*`s ahead of
+   everything else there, and keep Roc's order. Where it may not, the
+   definition takes the exception form, which evaluates each `?` in place. *)
+let hoist_keeps_order t ~typed ~within ~(tries : expression list) =
+  let hoisted (x : expression) = List.exists (fun (tried : expression) -> tried.id = x.id) tries in
+  let beside = may_raise_beside t ~typed ~hoisted in
+  (* With two `?`s or more, a `?` nested in a later one's operand is hoisted
+     ahead of that operand's other arguments, which may be to its left. *)
+  let arguments_raise (tried : expression) =
+    match tried.shape with
+    | Try_or_return { shape = Call { arguments; _ }; _ } -> List.exists beside arguments
+    | Try_or_return { shape = Method_call { receiver; arguments; _ }; _ } -> List.exists beside (receiver :: arguments)
+    | Try_or_return inner -> beside inner
+    | _ -> false
+  in
+  tries = [] || not (List.exists beside within || (List.length tries > 1 && List.exists arguments_raise tries))

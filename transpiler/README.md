@@ -82,9 +82,12 @@ every layer so far is cut over and the transpiler is parked (docs/PLAN.md,
   position: `let*`, a `return` as the value, an if with the rest as its
   else, a value lifted to a Try); `Early_return` only where a trial of the
   result position fails (a `return` in a loop it can't carry).
-- **Order of evaluation**: `in_source_order` (operands that may raise are
-  bound to lets left to right); which are bound is `Totality.operands_to_bind`,
-  from the run's total functions (`Totality.decide`, called from main.ml).
+- **Order of evaluation**: every rule lives in totality.ml, one question
+  each, and translate.ml only emits the answer: which operands
+  `in_source_order` binds to lets left to right (`Totality.operands_to_bind`),
+  which items a tuple `==` binds (`Totality.tuple_items_to_bind`), and
+  whether `hoist` may lift the `?`s into `let*`s (`Totality.hoist_keeps_order`),
+  all from the run's total functions (`Totality.decide`, called from main.ml).
 - **Equality**: library types, nominal is_eq (names.txt), derived
   (`derived_equality` → equality.ml).
 - **Markers**: `marker`; weights in `port/suspicion.txt`.

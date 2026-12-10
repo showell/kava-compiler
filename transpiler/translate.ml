@@ -1169,16 +1169,12 @@ let rec expression environment (e : expression) : string option =
        var) is bound first, in source order, and compared by its name: a
        variable with the item's span, so its type is the item's. *)
     let items = lefts @ rights in
-    let typed = totality_typed environment in
-    let bind =
-      if List.exists (fun item -> Totality.assigned_outside item <> []) items then List.map (fun _ -> true) items
-      else List.map (Totality.may_raise environment.totality ~typed) items
-    in
+    let bound = Totality.tuple_items_to_bind environment.totality ~typed:(totality_typed environment) items in
     let named =
-      List.mapi (fun i (item : expression) -> if List.nth bind i then { item with shape = Variable { qualifier = None; base = Printf.sprintf "tuple_item_%d" (i + 1) } } else item) items
+      List.mapi (fun i (item : expression) -> if List.nth bound i then { item with shape = Variable { qualifier = None; base = Printf.sprintf "tuple_item_%d" (i + 1) } } else item) items
     in
     let* lets =
-      all (List.concat (List.mapi (fun i (b, item) -> if b then [ Option.map (Printf.sprintf "let tuple_item_%d = %s in\n" (i + 1)) (read item) ] else []) (List.combine bind items)))
+      all (List.concat (List.mapi (fun i (b, item) -> if b then [ Option.map (Printf.sprintf "let tuple_item_%d = %s in\n" (i + 1)) (read item) ] else []) (List.combine bound items)))
     in
     let count = List.length lefts in
     let lefts = List.filteri (fun i _ -> i < count) named and rights = List.filteri (fun i _ -> i >= count) named in
@@ -1463,26 +1459,13 @@ and statement_direct_tries (s : statement) =
   match s.shape with While _ | For _ -> [] | _ -> List.concat_map direct_tries (statement_parts s)
 
 (* `let* tried_n = <the ?'s operand> in` for each, in order; each `?` then
-   reads its name. The lets run before everything else [within] evaluates,
-   so where anything else there may raise (totality.ml), one of them might
-   be to a `?`'s left, and Roc would fail there first: refused, as
-   Try_beside_raising, and the definition takes the exception form, which
-   evaluates each `?` in place. *)
+   reads its name. The lets run before everything else [within] evaluates;
+   where that would change Roc's order (Totality.hoist_keeps_order), it is
+   refused, as Try_beside_raising, and the definition takes the exception
+   form, which evaluates each `?` in place. *)
 and hoist environment ~within tries =
-  let hoisted (x : expression) = List.exists (fun (t : expression) -> t.id = x.id) tries in
-  let typed = totality_typed environment in
-  let beside = Totality.may_raise_beside environment.totality ~typed ~hoisted in
-  (* With two `?`s or more, a `?` nested in a later one's operand is hoisted
-     ahead of that operand's other arguments, which may be to its left. *)
-  let arguments_raise (t : expression) =
-    match t.shape with
-    | Try_or_return { shape = Call { arguments; _ }; _ } -> List.exists beside arguments
-    | Try_or_return { shape = Method_call { receiver; arguments; _ }; _ } -> List.exists beside (receiver :: arguments)
-    | Try_or_return inner -> beside inner
-    | _ -> false
-  in
   match tries with
-  | first :: rest when List.exists beside within || (rest <> [] && List.exists arguments_raise tries) ->
+  | first :: _ when not (Totality.hoist_keeps_order environment.totality ~typed:(totality_typed environment) ~within ~tries) ->
     refuse environment first Try_beside_raising
   | _ ->
   let bind (t : expression) =
