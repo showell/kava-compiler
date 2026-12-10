@@ -2025,8 +2025,10 @@ let definition_var_renames environment (d : definition) =
     (var_initials body)
 
 (* One Roc binding as `name_resolution` walks it: its Roc name (a var's
-   `$` kept), its OCaml spelling, and the node that binds it. *)
-type scoped_binding = { roc_spelling : string; ocaml_spelling : string; bound_at : unit located }
+   `$` kept), its OCaml spelling, the node that binds it, and whether Roc's
+   scope has it there ([false] where only the OCaml layout puts it in scope:
+   a continuing branch's binders over the rest of the block). *)
+type scoped_binding = { roc_spelling : string; ocaml_spelling : string; bound_at : unit located; in_roc_scope : bool }
 
 (* What `name_resolution` gives: the collisions to refuse, each with the
    node of the binding that hides another, and every OCaml spelling the
@@ -2062,17 +2064,17 @@ let name_resolution environment (d : definition) : name_resolution =
     ocaml_name
   in
   let spelling roc_spelling = spelled (if is_var roc_spelling then var_name environment roc_spelling else fst (Names.value environment.names roc_spelling)) in
-  let bind scope (node : _ located) roc_spelling =
+  let bind ?(in_roc_scope = true) scope (node : _ located) roc_spelling =
     let ocaml_name = spelling roc_spelling and bound_at = at node in
     let own = if is_var roc_spelling then String.sub roc_spelling 1 (String.length roc_spelling - 1) else roc_spelling in
     (* A name spelled so in the Roc is bound_name's refusal (Reserved_name). *)
     if List.mem ocaml_name Names.reserved_values && ocaml_name <> own then
       collide bound_at (Name_collision { hidden = "Stdlib." ^ ocaml_name; hidden_by = roc_spelling; ocaml_name });
-    { roc_spelling; ocaml_spelling = ocaml_name; bound_at } :: scope
+    { roc_spelling; ocaml_spelling = ocaml_name; bound_at; in_roc_scope } :: scope
   in
   (* A pattern binding a var's `$` name is bound_name's refusal (Var_in_pattern). *)
-  let bind_pattern scope (p : pattern) =
-    List.fold_left (fun scope n -> if is_var n then scope else bind scope p n) scope (pattern_binds p)
+  let bind_pattern ?in_roc_scope scope (p : pattern) =
+    List.fold_left (fun scope n -> if is_var n then scope else bind ?in_roc_scope scope p n) scope (pattern_binds p)
   in
   (* A read of [hidden], spelled [ocaml_name], that Roc resolves to
      [roc_target] (none: a module-level name). *)
@@ -2083,7 +2085,7 @@ let name_resolution environment (d : definition) : name_resolution =
     | _ -> ()
   in
   let read scope roc_spelling =
-    resolve scope ~hidden:roc_spelling ~ocaml_name:(spelling roc_spelling) (List.find_opt (fun b -> b.roc_spelling = roc_spelling) scope)
+    resolve scope ~hidden:roc_spelling ~ocaml_name:(spelling roc_spelling) (List.find_opt (fun b -> b.in_roc_scope && b.roc_spelling = roc_spelling) scope)
   in
   (* The one branch a match statement goes on in: where every other
      returns, the result position puts the rest of the block inside it
@@ -2106,7 +2108,7 @@ let name_resolution environment (d : definition) : name_resolution =
       match text with
       | Some ocaml_name when not (String.contains ocaml_name '.') -> resolve scope ~hidden:(q ^ "." ^ base) ~ocaml_name:(spelled ocaml_name) None
       | _ -> ())
-    | Lambda { parameters; body } -> walk (List.fold_left bind_pattern scope parameters) body
+    | Lambda { parameters; body } -> walk (List.fold_left (fun scope p -> bind_pattern scope p) scope parameters) body
     | Match { scrutinee; branches } ->
       walk scope scrutinee;
       List.iter
@@ -2126,7 +2128,7 @@ let name_resolution environment (d : definition) : name_resolution =
         walk_statements (bind_pattern scope pattern) rest
       | Var { variable; initial } ->
         walk scope initial;
-        if List.exists (fun b -> b.roc_spelling = variable) scope then collide (at s) (Var_shadows_var variable);
+        if List.exists (fun b -> b.in_roc_scope && b.roc_spelling = variable) scope then collide (at s) (Var_shadows_var variable);
         walk_statements (bind scope s variable) rest
       | Assign { variable; assigned } ->
         walk scope assigned;
@@ -2138,12 +2140,12 @@ let name_resolution environment (d : definition) : name_resolution =
         walk_statements scope rest
       | Expression_statement ({ shape = Match { branches; _ }; _ } as matched) ->
         walk scope matched;
-        walk_statements (match continuing branches with Some b -> bind_pattern scope b.pattern | None -> scope) rest
+        walk_statements (match continuing branches with Some b -> bind_pattern ~in_roc_scope:false scope b.pattern | None -> scope) rest
       | _ ->
         List.iter (walk scope) (statement_parts s);
         walk_statements scope rest)
   in
-  walk (List.fold_left bind_pattern [] parameters) body;
+  walk (List.fold_left (fun scope p -> bind_pattern scope p) [] parameters) body;
   { collisions = List.rev !collisions; ocaml_spellings = !spellings }
 
 (* A definition's text after its `let` or `and`: its name, its parameters

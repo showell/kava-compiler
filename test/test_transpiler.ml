@@ -1526,5 +1526,127 @@ let () =
     (match Translate.definition labelled_env (taking "f" [ "a"; "b" ] (variable "a")) with Some (first, second) -> contains_text (first ^ second) "~a:(a) ~b:(b)" | None -> false);
   check "a function not converted keeps its record"
     (not (contains_text (Option.value ~default:"" (Translate.expression (environment ()) (call "f" [ literal [ "a"; "b" ] ]))) "~a:"));
+  (* One rule for OCaml names (translate.ml, `name_resolution`): every read
+     reaches in OCaml the binding it reaches in Roc. Each shape refused,
+     beside a near miss; a refused definition gives no text. *)
+  let named_call f arguments = node (Call { callee = variable f; arguments }) in
+  let own_read n = node (Variable { qualifier = Some "M"; base = n }) in
+  let set v e = node (Assign { variable = v; assigned = e }) in
+  let var v e = node (Var { variable = v; initial = e }) in
+  let value e = node (Expression_statement e) in
+  let bind n e = node (Let { pattern = node (Binding n); bound = e }) in
+  (* Assigned inside an `if`, so the var stays a `ref`. *)
+  let set_in_if statements = value (node (If { condition = variable "c"; then_branch = node (Block (statements @ [ value (variable "x") ])); else_branch = Some (variable "x") })) in
+  (* f = |x| body, with names.txt lines [renames]: its refusals, its text (none when refused). *)
+  let resolved renames body =
+    let environment = environment () in
+    List.iter (fun (k, v) -> Hashtbl.replace environment.names.Names.renames k v) renames;
+    let result = Translate.definition environment (function_definition "f" "x" body) in
+    (kinds environment, Option.map (fun (first, second) -> first ^ second) result)
+  in
+  let collision hidden hidden_by ocaml_name = Refusal.Name_collision { hidden; hidden_by; ocaml_name } in
+  let refused_alone kind (refusals, text) = refusals = [ kind ] && text = None in
+  let translated_with needle (refusals, text) = refusals = [] && match text with Some t -> contains_text t needle | None -> false in
+  (* (a) Two vars given one OCaml name. *)
+  let two_shadowing b_target =
+    resolved [ ("M.f:$a", "t"); ("M.f:$b", b_target) ]
+      (node (Block [ var "$a" (variable "x"); var "$b" (variable "y"); set "$a" (named_call "g" [ variable "$a" ]); value (named_call "h" [ variable "$a"; variable "$b" ]) ]))
+  in
+  check "two shadowing vars renamed onto one name: refused, no text" (refused_alone (collision "$a" "$b" "t") (two_shadowing "t"));
+  check "renamed onto two names: translated" (translated_with "(h (t) (u))" (two_shadowing "u"));
+  let two_refs b_target =
+    resolved [ ("M.f:$a", "t"); ("M.f:$b", b_target) ]
+      (node (Block [ var "$a" (variable "x"); var "$b" (variable "x"); set_in_if [ set "$a" (named_call "g" [ variable "$a" ]); set "$b" (named_call "g" [ variable "$b" ]) ]; value (named_call "h" [ variable "$a"; variable "$b" ]) ]))
+  in
+  check "two ref vars renamed onto one name: refused, no text" (refused_alone (collision "$a" "$b" "t") (two_refs "t"));
+  check "two ref vars renamed apart: translated" (translated_with "t := " (two_refs "u"));
+  let renamed_onto_var a_target =
+    resolved [ ("M.f:$a", a_target) ]
+      (node (Block [ var "$a" (variable "x"); var "$b" (variable "y"); set "$b" (named_call "g" [ variable "$b" ]); value (named_call "h" [ variable "$a"; variable "$b" ]) ]))
+  in
+  check "$a renamed onto b beside var $b: refused, no text" (refused_alone (collision "$a" "$b" "b") (renamed_onto_var "b"));
+  check "$a renamed onto c beside var $b: translated" (translated_with "(h (c) (b))" (renamed_onto_var "c"));
+  (* (b) A var beside the module's own name read qualified. *)
+  let limit_read later =
+    resolved [] (node (Block ([ var "$limit" (own_read "limit"); set "$limit" (named_call "g" [ variable "$limit" ]) ] @ later)))
+  in
+  check "a shadowing $limit, then M.limit read: refused, no text"
+    (refused_alone (collision "M.limit" "$limit" "limit") (limit_read [ value (named_call "h" [ variable "$limit"; own_read "limit" ]) ]));
+  check "M.limit read in $limit's initializer only: translated" (translated_with "let limit = (limit) in" (limit_read [ value (named_call "h" [ variable "$limit" ]) ]));
+  (* (c) Both sides compared as OCaml spells them. *)
+  let beside_type a_target =
+    resolved [ ("M.f:$a", a_target) ]
+      (node (Block [ bind "type" (variable "x"); var "$a" (variable "y"); set "$a" (named_call "g" [ variable "$a" ]); value (named_call "h" [ variable "type"; variable "$a" ]) ]))
+  in
+  check "$a renamed onto type_ beside a plain type (OCaml type_): refused" (refused_alone (collision "type" "$a" "type_") (beside_type "type_"));
+  check "$a renamed onto kind beside a plain type: translated, type is type_" (translated_with "(h (type_) (kind))" (beside_type "kind"));
+  let bare_rename plain =
+    resolved [ ("count", "n") ]
+      (node (Block [ bind plain (variable "x"); var "$count" (variable "y"); set "$count" (named_call "g" [ variable "$count" ]); value (named_call "h" [ variable plain; variable "$count" ]) ]))
+  in
+  check "$count (OCaml n by a bare rename) beside a plain n: refused" (refused_alone (collision "n" "$count" "n") (bare_rename "n"));
+  check "beside a plain m: translated" (translated_with "(h (m) (n))" (bare_rename "m"));
+  check "$a renamed onto count, where a plain count is OCaml total: translated"
+    (translated_with "(h (total) (count))"
+       (resolved [ ("M.f:$a", "count"); ("count", "total") ]
+          (node (Block [ bind "count" (variable "x"); var "$a" (variable "y"); set "$a" (named_call "g" [ variable "$a" ]); value (named_call "h" [ variable "count"; variable "$a" ]) ]))));
+  (* (d) A ref var beside the module's function it calls. *)
+  let calls_count variable_name =
+    resolved [] (node (Block [ var variable_name (variable "x"); set_in_if [ set variable_name (named_call "g" [ variable variable_name ]) ]; value (node (Call { callee = own_read "count"; arguments = [ variable variable_name ] })) ]))
+  in
+  check "a ref $count, then M.count called: refused, no text" (refused_alone (collision "M.count" "$count" "count") (calls_count "$count"));
+  check "a ref $total, then M.count called: translated" (translated_with "(count (!total))" (calls_count "$total"));
+  check "a ref $count, then count called unqualified: refused"
+    (refused_alone (collision "count" "$count" "count")
+       (resolved [] (node (Block [ var "$count" (variable "x"); set_in_if [ set "$count" (named_call "g" [ variable "$count" ]) ]; value (named_call "count" [ variable "$count" ]) ]))));
+  (* A rename onto a name generated code calls. *)
+  let renamed_onto_reserved target =
+    resolved [ ("M.f:$a", target) ] (node (Block [ var "$a" (variable "y"); set_in_if [ set "$a" (named_call "g" [ variable "$a" ]) ]; value (variable "$a") ]))
+  in
+  check "$a renamed onto ref: refused" (refused_alone (collision "Stdlib.ref" "$a" "ref") (renamed_onto_reserved "ref"));
+  check "$a renamed onto reference: translated" (translated_with "let reference = ref" (renamed_onto_reserved "reference"));
+  (* Where the result position puts the rest of a block inside a match's one
+     continuing branch, that branch's binders scope over the rest. *)
+  let continuing binder =
+    resolved []
+      (node
+         (Block
+            [ value
+                (node
+                   (Match
+                      { scrutinee = variable "c";
+                        branches =
+                          [ { pattern = node (Tag_pattern { tag = "Ok"; payloads = [ node (Binding binder) ] }); guard = None; body = named_call "g" [ variable binder ] };
+                            { pattern = node (Tag_pattern { tag = "Err"; payloads = [ node (Binding "e") ] }); guard = None; body = node (Return_expression (variable "e")) } ] }));
+              value (named_call "h" [ variable "x" ]) ]))
+  in
+  check "a continuing branch binding x, then the parameter x read: refused" (refused_alone (collision "x" "x" "x") (continuing "x"));
+  check "binding v there: translated, the rest inside the branch" (translated_with "(h (x))" (continuing "v"));
+  (* Generated names avoid a var's new name. *)
+  check "a var renamed onto loop_1, carried by a loop: the local function is loop_1'"
+    (let renames = [ ("M.f:$y", "loop_1") ] in
+     let body = node (Block [ var "$y" (variable "x"); node (While { condition = variable "c"; body = node (Block [ set "$y" (variable "z") ]) }); value (variable "$y") ]) in
+     translated_with "let rec loop_1' loop_1 =" (resolved renames body));
+  (* Every collision is reported, each at its hiding binding. *)
+  check "two collisions and a var shadowing a var: all three refused, no text"
+    (let refusals, text =
+       resolved [ ("M.f:$a", "t"); ("M.f:$b", "t") ]
+         (node
+            (Block
+               [ var "$a" (variable "x"); var "$b" (variable "y"); value (named_call "h" [ variable "$a"; variable "$b" ]);
+                 var "$x" (variable "y"); set "$x" (variable "x");
+                 value (node (Block [ var "$a" (variable "y"); value (variable "$a") ])); value (variable "$x") ]))
+     in
+     text = None
+     && List.sort compare refusals
+        = List.sort compare [ collision "$a" "$b" "t"; collision "x" "$x" "x"; Refusal.Var_shadows_var "$a" ]);
+  check "the refusal is placed at the hiding var"
+    (let environment = environment () in
+     Hashtbl.replace environment.names.Names.renames "M.f:$a" "b";
+     let hiding = var "$b" (variable "y") in
+     ignore
+       (Translate.definition environment
+          (function_definition "f" "x" (node (Block [ var "$a" (variable "x"); hiding; set "$b" (named_call "g" [ variable "$b" ]); value (named_call "h" [ variable "$a"; variable "$b" ]) ]))));
+     List.map (fun (r : Refusal.t) -> r.node_id) (Refusal.all environment.refusals) = [ hiding.id ]);
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1
