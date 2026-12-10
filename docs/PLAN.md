@@ -217,6 +217,10 @@ The suspicion markers are where improvement starts. A marker is a question
 for a reader, not a verdict, and the answer may be to keep the code as it
 is.
 
+- **A layer is improved only after the next layer is transpiled.** The
+  next layer is the reality check on the one below it (the parser on the
+  lexer, the resolver on the parser), so improving a layer waits until the
+  layer above it translates and matches its oracles.
 - **Report on the markers themselves.** Every improvement lane's report
   says which markers were noise (fired where nothing was wrong), which
   misled (a suggestion that was wrong or unsafe, such as making an oracle's
