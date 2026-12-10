@@ -18,8 +18,6 @@ type slot = Unresolved | Local of { hops : int; index : int } | Global of int | 
 
 type binding = Let | Const | Self_name
 
-type scoping = Scoped of Rstr.t list | Unscoped
-
 (* Where a while loop tests: before its body (`while`) or after it (`do`). *)
 type test_placement = Test_first | Test_after
 
@@ -62,22 +60,22 @@ and function_declaration = { name : Rstr.t; definition : function_definition; sl
 (* A label's number: its place among the labels in force where it is used. *)
 and label = int
 
-and block = { statements : statement list; scoping : scoping; captures : bool }
+(* A block: its statements; its scope, the names it declares, when it
+   declares any (a scope may hold no name: `let [] = x;`); and whether a
+   function inside it captures that scope. *)
+and block = { statements : statement list; scope : Rstr.t list option; captures : bool }
 
 and declarator = { pattern : pattern; init : expression option; position : Lexer.source_position }
 
-and for_loop = { labels : int list; names : Rstr.t list; init : statement; test : test; update : expression option; body : statement; captures : bool }
-
-and test = Tested of expression | Always
+and for_loop = { labels : int list; names : Rstr.t list; init : statement; test : expression option; update : expression option; body : statement; captures : bool }
 
 and for_of_loop = { labels : int list; binding : binding; pattern : pattern; names : Rstr.t list; iterable : expression; body : statement; captures : bool; position : Lexer.source_position }
 
-and switch_statement = { discriminant : expression; cases : case list; scoping : scoping; captures : bool }
+and switch_statement = { discriminant : expression; cases : case list; scope : Rstr.t list option; captures : bool }
 
-and case = { test : case_test; statements : statement list }
-
-(* A switch case's test: `case value:` or `default:`. *)
-and case_test = Matches of expression | Otherwise
+(* A switch case: its test, the value of `case value:` (None for
+   `default:`), and its statements. *)
+and case = { test : expression option; statements : statement list }
 
 (* A try statement: its block, its `catch` clause and its `finally` block,
    each of the last two if it has one. *)

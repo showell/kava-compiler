@@ -55,7 +55,7 @@ let () =
   (* ScopeLayout's redeclarations, each beside its near miss. *)
   let names_of text =
     match Parser.unresolved_program_of text with
-    | Ok program -> (match program.scoping with Scoped names -> String.concat "," names | Unscoped -> "")
+    | Ok program -> (match program.scope with Some names -> String.concat "," names | None -> "")
     | Error (fault : Lexer.fault) -> "fault: " ^ fault.why
   in
   check "names in declaration order" (names_of "let a = 1; function f() {} const b = 2;" = "a,f,b");

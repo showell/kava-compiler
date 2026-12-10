@@ -211,8 +211,8 @@ and block parser : Ast.block * state =
   let functions_before = parser.functions in
   let opened = or_fault (expect_punct parser "{") in
   let statements, closing = statements_until opened ~closes:(fun state -> is_punct state "}") ~unended:"a block that never ends (expected `}`)" in
-  let scoping = or_fault (Scope_layout.scoping statements) in
-  ({ statements = statements; scoping = scoping; captures = capture_since closing functions_before }, next_state closing)
+  let scope = or_fault (Scope_layout.block_scope statements) in
+  ({ statements = statements; scope; captures = capture_since closing functions_before }, next_state closing)
 
 (* The body of `if`, `while` or `for`: one statement, not a declaration. *)
 and body_statement parser : Ast.statement * state =
@@ -891,10 +891,10 @@ and loop_statement parser : Ast.statement * state =
     in
     let past_init = or_fault (expect_punct after_init ";") in
     let test, after_test =
-      if is_punct past_init ";" then (Ast.Always, past_init)
+      if is_punct past_init ";" then (None, past_init)
       else
         let value, after = expression past_init in
-        (Ast.Tested value, after)
+        (Some value, after)
     in
     let past_test = or_fault (expect_punct after_test ";") in
     let update, after_update =
@@ -944,23 +944,23 @@ and switch_statement parser : Ast.statement * state =
       let test, after_test =
         if is_word state "case" then
           let value, after = expression (next_state state) in
-          (Ast.Matches value, or_fault (expect_punct after ":"))
+          (Some value, or_fault (expect_punct after ":"))
         else if is_word state "default" then begin
           if seen_default then refuse_here state "SyntaxError: More than one default clause in switch statement";
-          (Ast.Otherwise, or_fault (expect_punct (next_state state) ":"))
+          (None, or_fault (expect_punct (next_state state) ":"))
         end
         else refuse_here state ("expected `case`, `default` or `}` in a `switch`, found " ^ token_text (current_token state).kind)
       in
       let statements, after = statements_until after_test ~closes:case_ends ~unended:"a `switch` that never ends (expected `}`)" in
       let case : Ast.case = { test = test; statements = statements } in
-      let is_default : bool = match test with Ast.Otherwise -> true | Ast.Matches _ -> false in
+      let is_default : bool = Option.is_none test in
       more after ~seen_default:(seen_default || is_default) (case :: cases)
   in
   let cases, closing = more opened ~seen_default:false [] in
   let statements = List.concat_map (fun (case : Ast.case) -> case.statements) cases in
-  let scoping = or_fault (Scope_layout.scoping statements) in
+  let scope = or_fault (Scope_layout.block_scope statements) in
   let switched : Ast.switch_statement =
-    { discriminant = discriminant; cases = cases; scoping = scoping; captures = capture_since closing functions_before }
+    { discriminant = discriminant; cases = cases; scope; captures = capture_since closing functions_before }
   in
   (Ast.Switch switched, state_outside ~inner:(next_state closing) ~outer:parser)
 
@@ -996,9 +996,9 @@ and catch_clause parser : Ast.catch_clause * state =
     let names = Ast.pattern_names bound in
     Option.iter redeclared (Scope_layout.repeated_name names);
     let body, after = block closed in
-    (match body.scoping with
-     | Scoped declared -> names |> List.iter (fun name -> if List.mem name declared then redeclared name)
-     | Unscoped -> ());
+    (match body.scope with
+     | Some declared -> names |> List.iter (fun name -> if List.mem name declared then redeclared name)
+     | None -> ());
     let clause : Ast.catch_clause =
       { parameter = Some bound; names = names; body = body; captures = capture_since after functions_before; position = site }
     in
@@ -1016,7 +1016,7 @@ let program parser : Ast.program =
   (* The end closes the program, so its refusal is never made. *)
   let statements, ended = statements_until parser ~closes:is_end ~unended:"a program that never ends" in
   let names = or_fault (Scope_layout.scope_names [] statements) in
-  { statements = statements; scoping = Scoped names; captures = capture_since ended 0 }
+  { statements = statements; scope = Some names; captures = capture_since ended 0 }
 
 (* The text's tree before ScopeLayout's slots are resolved, or the first
    fault: the lexer's, a class named twice, or the parser's. The one place

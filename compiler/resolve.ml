@@ -43,7 +43,7 @@ let slot (scopes : scopes) (name : Rstr.t) : Ast.slot =
   find 0 scopes.frames
 
 let rec block (scopes : scopes) (block : Ast.block) : Ast.block =
-  let inner = match block.scoping with Scoped names -> enter scopes names | Unscoped -> scopes in
+  let inner = match block.scope with Some names -> enter scopes names | None -> scopes in
   { block with statements = List.map (statement inner) block.statements }
 
 (* One case for each statement form: long, as a dispatcher is. *)
@@ -61,7 +61,7 @@ and statement (scopes : scopes) (source : Ast.statement) : Ast.statement =
       {
         loop with
         init = statement inner loop.init;
-        test = (match loop.test with Tested tree -> Ast.Tested (expression inner tree) | Always -> Always);
+        test = Option.map (expression inner) loop.test;
         update = Option.map (expression inner) loop.update;
         body = statement inner loop.body;
       }
@@ -79,10 +79,10 @@ and statement (scopes : scopes) (source : Ast.statement) : Ast.statement =
   | Return tree -> Return (expression scopes tree)
   | Throw (tree, site) -> Throw (expression scopes tree, site)
   | Switch switch ->
-    let inner = match switch.scoping with Scoped names -> enter scopes names | Unscoped -> scopes in
+    let inner = match switch.scope with Some names -> enter scopes names | None -> scopes in
     let case (each : Ast.case) : Ast.case =
       {
-        test = (match each.test with Matches tree -> Ast.Matches (expression inner tree) | Otherwise -> Otherwise);
+        test = Option.map (expression inner) each.test;
         statements = List.map (statement inner) each.statements;
       }
     in

@@ -61,8 +61,8 @@ let repeated_name (names : string list) =
   in
   found
 
-(* A block's scoping: Scoped with its names when it declares any. *)
-let scoping (statements : Ast.statement list) : (Ast.scoping, Lexer.fault) result =
+(* A block's scope: its names when it declares any, else None. *)
+let block_scope (statements : Ast.statement list) : (string list option, Lexer.fault) result =
   let declares = statements |> List.exists (fun (listed : Ast.statement) -> match listed with Declare _ | Function_declaration _ -> true | _ -> false) in
-  if declares then Result.map (fun names -> Ast.Scoped names) (scope_names [] statements) else Ok Ast.Unscoped
+  if declares then Result.map Option.some (scope_names [] statements) else Ok None
 

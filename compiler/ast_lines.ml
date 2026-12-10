@@ -87,12 +87,13 @@ let print_place printer ~parent ~field ({ line; column } : Lexer.source_position
 let print_numbers printer ~parent ~field numbers =
   numbers |> List.iter (fun number -> print_attribute printer ~parent ~field [ string_of_int number ])
 
-let print_scoping printer ~parent ~field (scoping : Ast.scoping) =
-  match scoping with
-  | Scoped names ->
+(* A scope as the format spells it: `Scoped` with its names, or `Unscoped`. *)
+let print_scope printer ~parent ~field (scope : string list option) =
+  match scope with
+  | Some names ->
     let id = print_node printer ~parent ~field "Scoped" in
     print_texts printer ~parent:id ~field:"1" names
-  | Unscoped -> print_leaf printer ~parent ~field "Unscoped"
+  | None -> print_leaf printer ~parent ~field "Unscoped"
 
 (* Whether a scope's names are captured by a function inside it, as the
    format spells it. *)
@@ -148,10 +149,10 @@ let binding_text (binding : Ast.binding) = match binding with Let -> "Let" | Con
 
 let label_parts (label : int option) = match label with None -> [ "Unlabelled" ] | Some number -> [ "Named"; string_of_int number ]
 
-let rec print_block printer ~parent ~field ({ statements = block_statements; scoping = block_scoping; captures = block_captures } : Ast.block) =
+let rec print_block printer ~parent ~field ({ statements = block_statements; scope = block_scope; captures = block_captures } : Ast.block) =
   let id = print_node printer ~parent ~field "Block" in
   print_statements printer ~parent:id ~field:"statements" block_statements;
-  print_scoping printer ~parent:id ~field:"scoping" block_scoping;
+  print_scope printer ~parent:id ~field:"scoping" block_scope;
   print_attribute printer ~parent:id ~field:"capture" [ capture_text block_captures ]
 
 and print_statements printer ~parent ~field statements =
@@ -192,10 +193,10 @@ and print_statement printer ~parent ~field (statement : Ast.statement) =
     print_texts printer ~parent:id ~field:"names" for_names;
     print_statement printer ~parent:id ~field:"init" for_init;
     (match for_test with
-     | Tested expression ->
+     | Some expression ->
        let id = print_node printer ~parent:id ~field:"test" "Tested" in
        print_expression printer ~parent:id ~field:"1" expression
-     | Always -> print_leaf printer ~parent:id ~field:"test" "Always");
+     | None -> print_leaf printer ~parent:id ~field:"test" "Always");
     (match for_update with
      | Some expression ->
        let id = print_node printer ~parent:id ~field:"update" "Updated" in
@@ -238,19 +239,19 @@ and print_statement printer ~parent ~field (statement : Ast.statement) =
        let id = print_node printer ~parent:id ~field:"finalizer" "Finally" in
        print_block printer ~parent:id ~field:"1" finally_block
      | None -> print_leaf printer ~parent:id ~field:"finalizer" "NoFinally")
-  | Switch { discriminant = switch_discriminant; cases = switch_cases; scoping = switch_scoping; captures = switch_captures } ->
+  | Switch { discriminant = switch_discriminant; cases = switch_cases; scope = switch_scope; captures = switch_captures } ->
     let id = print_node printer ~parent ~field "Switch" in
     let id = print_node printer ~parent:id ~field:"1" "SwitchStatement" in
     print_expression printer ~parent:id ~field:"discriminant" switch_discriminant;
     switch_cases |> List.iter (fun ({ test = case_test; statements = case_statements } : Ast.case) ->
         let case_id = print_node printer ~parent:id ~field:"cases" "Case" in
         (match case_test with
-         | Matches expression ->
+         | Some expression ->
            let id = print_node printer ~parent:case_id ~field:"test" "Matches" in
            print_expression printer ~parent:id ~field:"1" expression
-         | Otherwise -> print_leaf printer ~parent:case_id ~field:"test" "Otherwise");
+         | None -> print_leaf printer ~parent:case_id ~field:"test" "Otherwise");
         print_statements printer ~parent:case_id ~field:"statements" case_statements);
-    print_scoping printer ~parent:id ~field:"scoping" switch_scoping;
+    print_scope printer ~parent:id ~field:"scoping" switch_scope;
     print_attribute printer ~parent:id ~field:"capture" [ capture_text switch_captures ]
   | Break label ->
     let id = print_node printer ~parent ~field "Break" in

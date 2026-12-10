@@ -28,7 +28,7 @@ Ast.FunctionDefinition:capture function_capture
 Ast.FunctionDefinition:form function_form
 Ast.FunctionDefinition:at function_position
 Ast.Block:statements block_statements
-Ast.Block:scoping block_scoping
+Ast.Block:scoping block_scope
 Ast.Block:capture block_capture
 Ast.Declarator:pattern declarator_pattern
 Ast.Declarator:init declarator_init
@@ -50,7 +50,7 @@ Ast.ForOfLoop:capture for_of_capture
 Ast.ForOfLoop:at for_of_position
 Ast.SwitchStatement:discriminant switch_discriminant
 Ast.SwitchStatement:cases switch_cases
-Ast.SwitchStatement:scoping switch_scoping
+Ast.SwitchStatement:scoping switch_scope
 Ast.SwitchStatement:capture switch_capture
 Ast.Case:test case_test
 Ast.Case:statements case_statements
@@ -79,7 +79,7 @@ AstLines.add_texts print_texts
 AstLines.add_place print_place
 AstLines.add_numbers print_numbers
 AstLines.add_block print_block
-AstLines.add_scoping print_scoping
+AstLines.add_scoping print_scope
 AstLines.add_statements print_statements
 AstLines.add_expressions print_expressions
 AstLines.add_elements print_elements
