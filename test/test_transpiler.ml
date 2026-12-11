@@ -1692,7 +1692,13 @@ let () =
   in
   let postfix = anonymous "postfix_no_step_stepped" [ ("NoStep", []); ("Stepped", [ step ]) ] in
   check "a two-tag union, one payload and one bare: an option" (options_of [ postfix ] = [ "P.postfix_no_step_stepped" ]);
-  check "its tags in either order" (options_of [ anonymous "u" [ ("Stepped", [ step ]); ("NoStep", []) ] ] = [ "P.u" ]);
+  let roles decls =
+    let m = { module_name = "P"; type_declarations = decls; definitions = []; expects = 0; imports = [] } in
+    List.map (fun (_, (o : Options.option_union)) -> (o.some_tag, o.none_tag))
+      (Options.decide ~compared:[] ~declared:(Equality.declared_types [ m ]) ~cut_over:[] ~printers:[] ~modules:[ (m, Checked_types.index [], []) ]).unions
+  in
+  check "bare tag first: the payload's tag is Some, the bare one None" (roles [ postfix ] = [ ("Stepped", "NoStep") ]);
+  check "payload tag first: the same roles" (roles [ anonymous "postfix_no_step_stepped" [ ("Stepped", [ step ]); ("NoStep", []) ] ] = [ ("Stepped", "NoStep") ]);
   check "three tags: none" (options_of [ anonymous "u" [ ("A", []); ("B", [ step ]); ("C", []) ] ] = []);
   check "both with a payload: none" (options_of [ anonymous "u" [ ("A", [ step ]); ("B", [ step ]) ] ] = []);
   check "both bare: none" (options_of [ anonymous "u" [ ("A", []); ("B", []) ] ] = []);
@@ -1747,8 +1753,17 @@ let () =
     (Translate.type_declaration (options_environment ()) postfix
      |> Option.map (fun text -> contains_text text "postfix_no_step_stepped = " && contains_text text "Ast.step option" && not (contains_text text "Stepped"))
      = Some true);
-  check "a union that is no option keeps its constructors"
-    (translated (environment ~types:[ (5, union_text) ] ()) (node ~line:5 (Tag "NoStep")) = Some "No_step");
+  check "a typed tag of a declared union that is no option keeps its constructor"
+    (let plain = anonymous "mode" [ ("NoStep", []); ("Stepped", [ step ]); ("Extra", []) ] in
+     let m = { module_name = "M"; type_declarations = [ postfix; plain ]; definitions = []; expects = 0; imports = [] } in
+     let declared = Equality.declared_types [ m ] in
+     let environment =
+       { (environment ~types:[ (5, "[Extra, NoStep, Stepped(Ast.Step)]") ] ()) with
+         equality_declared = declared;
+         options = Options.decide ~compared:[] ~declared ~cut_over:[] ~printers:[] ~modules:[ (m, Checked_types.index [], []) ] }
+     in
+     List.map fst environment.options.unions = [ "M.postfix_no_step_stepped" ]
+     && translated environment (node ~line:5 (Tag "NoStep")) = Some "No_step");
   check "untyped, a tag an option and another union share: refused"
     (let environment = { (options_environment ()) with declared_unions = [ ("M.postfix_no_step_stepped", [ "NoStep"; "Stepped" ]); ("M.other", [ "NoStep"; "Other" ]) ] } in
      translated environment (node (Tag "NoStep")) = None
@@ -1764,5 +1779,22 @@ let () =
   let pattern_environment = options_environment () in
   check "a pattern's payload tag is Some"
     (Translate.pattern pattern_environment (node (Tag_pattern { tag = "Stepped"; payloads = [ node (Binding "s") ] })) = Some "Some (s)");
+  let typed_patterns = options_environment ~types:[] () in
+  let typed_pattern_environment =
+    { typed_patterns with
+      (* A plain union holding NoStep too, so only the checked type can tell. *)
+      declared_unions = typed_patterns.declared_unions @ [ ("M.other", [ "NoStep"; "Other" ]) ];
+      types =
+        Checked_types.index
+          [ { Checked_types.category = Checked_types.Pattern; tag = "test"; span = Some { Span.start = { line = 9; column = 1 }; stop = { line = 9; column = 2 } }; type_text = union_text } ] }
+  in
+  check "a typed pattern's bare tag is None"
+    (Translate.pattern typed_pattern_environment (node ~line:9 (Tag_pattern { tag = "NoStep"; payloads = [] })) = Some "None");
+  check "nested: a tuple of an option's tag and a binding"
+    (Translate.pattern typed_pattern_environment (node (Tuple_pattern [ node ~line:9 (Tag_pattern { tag = "NoStep"; payloads = [] }); node (Binding "x") ])) = Some "(None, x)");
+  check "nested: alternatives of both tags"
+    (Translate.pattern typed_pattern_environment
+       (node (Alternatives [ node ~line:9 (Tag_pattern { tag = "NoStep"; payloads = [] }); node ~line:9 (Tag_pattern { tag = "Stepped"; payloads = [ node Wildcard ] }) ]))
+     = Some "(None | Some (_))");
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1
