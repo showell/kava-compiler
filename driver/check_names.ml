@@ -20,7 +20,7 @@
 
      check_names.exe <folder of .cmt files> <folder of .names tables>
 
-   It prints each failure, a line for each module (`checked parser: N
+   Every .ml in the tables' folder must have its table. It prints each failure, a line for each module (`checked parser: N
    reads, M mismatches`), then `names checked: N reads, M mismatches`, and
    exits 1 on any. *)
 
@@ -130,6 +130,13 @@ let () =
       List.sort compare (List.filter (fun f -> Filename.check_suffix f ".names") (Array.to_list (Sys.readdir generated)))
     in
     if modules = [] then (prerr_endline ("check_names: no .names table in " ^ generated); exit 1);
+    (* Every generated module has its table: one without is unchecked. *)
+    Array.iter
+      (fun f ->
+        if Filename.check_suffix f ".ml" && not (List.mem (Filename.remove_extension f ^ ".names") modules) then (
+          prerr_endline ("check_names: " ^ Filename.concat generated f ^ " has no .names table, so its names can't be checked");
+          exit 1))
+      (Sys.readdir generated);
     let reads, failures =
       List.fold_left
         (fun (reads, failures) names ->
