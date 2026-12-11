@@ -39,111 +39,12 @@ const ENTRIES = "Resolve.program\nAstLines.resolved_lines_of\n"
 -- pass, but this no longer tests the lexer that ships.
 const ROC_SHAPED_LEXER_REVISION = "b0e1244^"
 const TOKEN_LINES = "transpiler/fixtures/token_lines.ml"
--- The names check's fixtures, each with the outcome it must have: exactly
--- these, in this order (driver/name_fixtures.ml writes expected.txt; one
--- missing, added or renamed stops the run).
-const NAME_FIXTURES = [=[
-r7_p1_while_call_caught caught
-r7_p1_while_call_clean clean
-r7_p2_fold_result_caught caught
-r7_p2_fold_result_clean clean
-r7_p3_continuing_branch_in_loop_caught caught
-r7_p3_continuing_branch_in_loop_clean clean
-r7_p4_renamed_var_in_loop_caught caught
-r7_p4_renamed_var_in_loop_clean clean
-r7_p5_module_level_caught caught
-r7_p5_module_level_clean clean
-r7_p6_primed_rename_caught caught
-r7_p6_primed_rename_clean clean
-r7_p7_nominal_function_caught caught
-r7_p7_nominal_function_clean clean
-r7_p8_unqualified_renamed_call_caught caught
-r7_p8_unqualified_renamed_call_clean clean
-r6_two_vars_one_name_caught caught
-r6_two_vars_one_name_clean clean
-r6_var_beside_own_qualified_caught caught
-r6_var_beside_own_qualified_clean clean
-r6_keyword_rename_caught caught
-r6_keyword_rename_clean clean
-r6_bare_rename_caught caught
-r6_bare_rename_clean clean
-r5_rename_onto_var_caught caught
-r5_rename_onto_var_clean clean
-r7_continuing_branch_over_parameter_caught caught
-r7_continuing_branch_over_parameter_clean clean
-r7_guard_under_var_caught caught
-r7_guard_under_var_clean clean
-r7_assigned_under_plain_caught caught
-r7_assigned_under_plain_clean clean
-r7_for_item_over_var_caught caught
-r7_for_item_over_var_clean clean
-r7_branch_over_var_caught caught
-r7_branch_over_var_clean clean
-r7_module_value_onto_ref_clean clean
-review_generated_spelling_clean clean
-review_alternatives_clean clean
-review_stale_version_caught caught
-review_stale_version_clean clean
-review_local_recursion_caught caught
-review_local_recursion_clean clean
-names_local_onto_not_caught caught
-names_local_onto_not_clean clean
-names_module_value_onto_not_caught caught
-names_module_value_onto_not_clean clean
-rv_dup_exported_caught caught
-rv_dup_exported_clean clean
-names_roc_local_not_caught caught
-names_roc_local_not_clean clean
-names_two_refs_one_name_caught caught
-names_two_refs_one_name_clean clean
-]=]
 const FLAGS = "(flags (:standard -w +a-4-9-30-40-41-42-44-45-70 -warn-error +a))"
 
 function step(what, r)
   print(what .. ": " .. r.ms .. " ms")
   if r.code ~= 0 then print(r.out) fail(WHO .. ": " .. what .. " failed") end
   return r
-end
-
--- The fixtures checked: each `caught` one must have a mismatch, each
--- `clean` one none (expected.txt, written by driver/name_fixtures.ml). It
--- prints each caught fixture's first message, and stops on any other outcome.
-function check_fixtures(build, fixtures)
-  local r = run({"dune", "exec", "--root", real(build), "--no-build", "./driver/check_names.exe", "--",
-    real(build .. "/_build/default/fixtures/.name_fixtures.objs/byte"), real(fixtures)}, {timeout_ms = 120000, tail = 100000})
-  print("fixtures: " .. r.ms .. " ms")
-  local first = {}
-  local counts = {}
-  for l in lines(r.out) do
-    local m = re_find(l, "^checked ([a-z0-9_]+): [0-9]+ reads, ([0-9]+) mismatches")
-    if m ~= nil then counts[m.groups[1]] = parse_int(m.groups[2])
-    else
-      local at = re_find(l, "^([a-z0-9_]+)\\.ml:")
-      if at ~= nil and not has_key(first, at.group) then first[at.group] = l end
-    end
-  end
-  local wrong = {}
-  local caught = 0
-  local clean = 0
-  if read(fixtures .. "/expected.txt") ~= NAME_FIXTURES then
-    push(wrong, "the fixtures driver/name_fixtures.ml writes are not NAME_FIXTURES's list")
-  end
-  for l in lines(read(fixtures .. "/expected.txt")) do
-    local w = words(l)
-    local name = w[1]
-    local got = get(counts, name, -1)
-    if got < 0 then push(wrong, name .. ": not checked")
-    elseif w[2] == "caught" and got == 0 then push(wrong, name .. ": not caught")
-    -- Caught for the capture: a read reaching the wrong binder, or a
-    -- top-level binder hiding an export, not a name the table lacks.
-    elseif w[2] == "caught" and not contains(first[name], " reaches `") and not contains(first[name], " hides `") then push(wrong, name .. ": caught for another reason: " .. first[name])
-    elseif w[2] == "clean" and got > 0 then push(wrong, name .. ": " .. got .. " mismatches, first: " .. first[name])
-    elseif w[2] == "caught" then caught = caught + 1 print("caught " .. first[name])
-    else clean = clean + 1 end
-  end
-  print("names fixtures: " .. caught .. " captures caught, " .. clean .. " near misses clean")
-  if #wrong > 0 then print(join(wrong, "\n")) fail(WHO .. ": a names fixture's outcome is wrong (above)") end
-  return nil
 end
 
 function main()
@@ -175,22 +76,8 @@ function main()
   replace(build .. "/port/dune", "; Scratch: the transpiler's output (" .. WHO .. ").\n(library\n (name port)\n (wrapped false)\n (libraries roc)\n " .. FLAGS .. ")\n")
   copy("driver/oracle_compare.ml", build .. "/driver/oracle_compare.ml")
   copy("driver/compare_resolved_trees.ml", build .. "/driver/compare_resolved_trees.ml")
-  -- The names checker (driver/check_names.ml), for the fixtures below.
-  copy("driver/check_names.ml", build .. "/driver/check_names.ml")
-  copy("transpiler/provenance.ml", build .. "/driver/provenance.ml")
-  replace(build .. "/driver/dune", "(executable\n (name compare_resolved_trees)\n (modules oracle_compare compare_resolved_trees)\n (libraries port roc)\n " .. FLAGS .. ")\n\n(executable\n (name check_names)\n (modules provenance check_names)\n (libraries compiler-libs.common)\n " .. FLAGS .. ")\n")
-  -- The names check's fixtures (driver/name_fixtures.ml): the reviews'
-  -- captures, emitted with the collision refusals off, and their near misses.
-  local fixtures = SCRATCH .. "/fixtures"
-  mkdir(fixtures)
-  step("fixtures", run({"dune", "build", "--root", ".", "./driver/name_fixtures.exe"}, {timeout_ms = 300000, tail = 40, nice = 19}))
-  step("fixtures", run({"dune", "exec", "--root", ".", "--no-build", "./driver/name_fixtures.exe", "--", real(fixtures)}, {timeout_ms = 60000, tail = 40}))
-  mkdir(build .. "/fixtures")
-  for p in glob(fixtures .. "/*.ml") do copy(p, build .. "/fixtures/" .. basename(p)) end
-  -- Warnings off and no strict sequence (dune's :standard has it): a capture
-  -- leaves unused names, and the bodies' statements are calls of `h`.
-  replace(build .. "/fixtures/dune", "; Scratch: the names check's fixtures (" .. WHO .. ").\n(library\n (name name_fixtures)\n (wrapped false)\n (libraries roc)\n (flags (-w -a)))\n")
-  step("build", run({"dune", "build", "--root", real(build), "./driver/compare_resolved_trees.exe", "./driver/check_names.exe", "@port/check", "@fixtures/check"}, {timeout_ms = 300000, tail = 40, nice = 19}))
+  replace(build .. "/driver/dune", "(executable\n (name compare_resolved_trees)\n (modules oracle_compare compare_resolved_trees)\n (libraries port roc)\n " .. FLAGS .. ")\n")
+  step("build", run({"dune", "build", "--root", real(build), "./driver/compare_resolved_trees.exe", "@port/check"}, {timeout_ms = 300000, tail = 40, nice = 19}))
   local compared = step("compare", run({"dune", "exec", "--root", real(build), "--no-build", "./driver/compare_resolved_trees.exe", "--",
     real("oracles/inputs")}, {timeout_ms = 300000, tail = 10}))
   local oracles_compared = 0
@@ -202,7 +89,10 @@ function main()
     end
   end
   if oracles_compared == 0 then fail(WHO .. ": no resolved-tree oracle was compared") end
-  check_fixtures(build, fixtures)
+  -- The names check's fixtures (scripts/name_fixtures.shale, which gate 2
+  -- runs too), kept in this run's folder.
+  local fixtures = step("fixtures", run({"shale", "scripts/name_fixtures.shale", "out=" .. SCRATCH .. "/fixtures"}, {timeout_ms = 300000, tail = 200}))
+  for l in lines(fixtures.out) do if starts_with(l, "names fixtures:") or starts_with(l, "caught ") then print(l) end end
   -- The run before this one is pruned once this one has matched.
   local before = trim(read_or(LATEST, ""))
   replace(LATEST, generated .. "\n")

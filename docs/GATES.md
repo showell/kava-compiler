@@ -214,9 +214,9 @@ AstLines; Shared_refusal, split out of ParserBasics by hand since) are
 cut over, and so is Resolve, so
 `generated/` is gone and the gate says no module is generated. It last
 regenerated a file (resolve.ml) at 598d741. The transpiler is parked
-(docs/PLAN.md, "The cutover, layer by layer"); its rules are still held
-by `dune test`, and the gate comes back with the next layer it
-transpiles.
+(docs/PLAN.md, "The cutover, layer by layer"); its rules are held by
+`dune test` and, for names, by gate 2's names fixtures (below), and the
+gate comes back with the next layer it transpiles.
 
 ## The transpiler's names check, in every transpile
 
@@ -231,10 +231,21 @@ mismatch, on output that doesn't build, and on a generated .ml with no
 0.1 s). **This check is the only guard against a name capture**: main.exe
 no longer refuses captures at translate time (the walk's OCaml model was
 deleted on the delete-model branch); it refuses only a var shadowing a var,
-and a binding or definition spelled as a derived equality the module holds.
-transpiled_trees.shale then holds the pinned list of names fixtures
-(driver/name_fixtures.ml) to their outcomes: each capture caught by a read
-reaching the wrong binder, each near miss clean.
+a local binding spelled `*_is_eq`, and a definition spelled as a derived
+equality the module holds. A qualified read of a module of the run carries
+its Module_value and must reach that module's export; an unlabelled
+qualified path must start at `Roc` or `Stdlib`; a later top-level binder
+hiding an earlier module value (a hidden export) fails.
+
+**Gate 2's names fixtures.** `scripts/name_fixtures.shale` (gates.shale runs
+it; so does transpiled_trees.shale) writes driver/name_fixtures.ml's
+fixtures, builds them with the support library, runs check_names on them,
+and holds them to the pinned list in its header: each capture caught by a
+read reaching the wrong binder (or a binder hiding an export), each near
+miss clean. It needs no Roc tool and costs about 3 s. With no generated
+module, it is the only gate that exercises the checker and the emitter's
+labels; the ~30 unit checks of the deleted refusals live on as these
+fixtures.
 
 ## The freshness line, not a gate
 

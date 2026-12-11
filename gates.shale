@@ -8,7 +8,8 @@
 -- Gate 1 builds (dune; warnings are errors in the dune flags, but for the
 -- ones they turn off, which its line lists), gate 2 runs dune test (the
 -- support library's, the compiler's and the transpiler's tests) and the
--- name lint (scripts/name_lint.shale), gate 3
+-- name lint (scripts/name_lint.shale) and the names fixtures
+-- (scripts/name_fixtures.shale), gate 3
 -- checks the oracles' digest, compares the port's resolved trees with every
 -- oracle within a time bound (the token and unresolved-tree oracles
 -- retired), checks every input's tokens against its source, runs the
@@ -240,6 +241,15 @@ function main()
     fail(WHO .. ": 2 name lint printed no summary")
   end
   print("ok   2 " .. sub(summary.text, 6))
+  -- The names fixtures (scripts/name_fixtures.shale): the emitted OCaml's
+  -- one capture guard, held to its pinned outcomes; needs no Roc tool.
+  local fixtures = run({"shale", "scripts/name_fixtures.shale"}, {timeout_ms = 300000, tail = 200})
+  local fixtures_line = re_find(fixtures.out, "names fixtures: [^\n]*")
+  if fixtures.ended ~= "exit" or fixtures.code ~= 0 or fixtures_line == nil then
+    print(fixtures.out)
+    fail(WHO .. ": 2 names fixtures failed")
+  end
+  print("ok   2 " .. fixtures_line.text .. " (" .. fixtures.ms .. " ms)")
   oracle_gate()
   -- The fault-text inventory (scripts/fault_texts.shale): every fault text
   -- compiler/ declares has an oracle, or an excuse it names; a stop fails.
