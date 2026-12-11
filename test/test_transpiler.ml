@@ -903,7 +903,7 @@ let () =
   let group holder = { Cut_over_shapes.holder; grouped_fields = [ "line"; "column" ]; field = "position"; field_type = "L.Place" } in
   let grouped_environment =
     { (environment ~types:[ (50, "L.Token"); (51, "L.Place"); (52, "L.Token"); (53, "L.Token"); (54, "L.Fault") ] ()) with
-      cut_over_shapes = { Cut_over_shapes.identities = []; options = []; groups = [ group "L.Token"; group "L.Fault" ] } }
+      cut_over_shapes = { Cut_over_shapes.identities = []; option_unions = []; groups = [ group "L.Token"; group "L.Fault" ] } }
   in
   let read_of line base field = node (Field_access { record = node ~line (Variable { qualifier = None; base }); field }) in
   check "a grouped field is read through its group"
@@ -944,11 +944,23 @@ let () =
      && Cut_over_shapes.group_of_fields table ~holder:"L.Token" [ "line" ] = None);
   check "a derived equality of a holder is caught" (Cut_over_shapes.holders_among table [ "L.Place"; "L.Fault" ] = [ "L.Fault" ]);
   let declared = [ ("L.Token", [ "kind"; "line"; "column" ]); ("L.Fault", [ "why"; "line"; "column" ]); ("L.Place", [ "line"; "column" ]) ] in
-  check "a table that names only declared types and fields has no unused line" (Cut_over_shapes.unused table ~declared = []);
+  check "a table that names only declared types and fields has no unused line" (Cut_over_shapes.unused table ~modules:[ "L" ] ~declared = []);
   check "a group naming a field its holder lacks is unused"
-    (Cut_over_shapes.unused table ~declared:[ ("L.Token", [ "kind"; "line" ]); ("L.Fault", [ "why"; "line"; "column" ]); ("L.Place", [ "line"; "column" ]) ] = [ "L.Token:line,column" ]);
-  let identity = { Cut_over_shapes.identities = [ { roc_type = "A.Where"; cut_over_type = "L.Place" } ]; groups = []; options = [] } in
-  check "an identity naming an undeclared type is unused" (Cut_over_shapes.unused identity ~declared = [ "A.Where is L.Place" ]);
+    (Cut_over_shapes.unused table ~modules:[ "L" ] ~declared:[ ("L.Token", [ "kind"; "line" ]); ("L.Fault", [ "why"; "line"; "column" ]); ("L.Place", [ "line"; "column" ]) ] = [ "L.Token:line,column" ]);
+  let identity = { Cut_over_shapes.identities = [ { roc_type = "A.Where"; cut_over_type = "L.Place" } ]; groups = []; option_unions = [] } in
+  check "an identity naming an undeclared type is unused" (Cut_over_shapes.unused identity ~modules:[ "A"; "L" ] ~declared = [ "A.Where is L.Place" ]);
+  (* `is option` lines: each checked, none inert by accident. *)
+  let options_table = { Cut_over_shapes.empty with option_unions = [ "Ast.handler" ] } in
+  let typo_table = { Cut_over_shapes.empty with option_unions = [ "Asst.handler" ] } in
+  check "an `is option` line of a module the run holds is used" (Cut_over_shapes.unused options_table ~modules:[ "Ast" ] ~declared:[] = []);
+  check "a typo'd module (`Asst.handler is option`) is unused" (Cut_over_shapes.unused typo_table ~modules:[ "Ast" ] ~declared:[] = [ "Asst.handler is option" ]);
+  let unmet ?(named = [ "handler" ]) ?(option = true) ~cut_over table =
+    Cut_over_shapes.option_lines_unmet table ~cut_over ~named_in:(fun m -> if m = "Ast" then named else []) ~is_option:(fun _ -> option)
+  in
+  check "a cut-over module's named, option-shaped union meets its line" (unmet ~cut_over:[ "Ast" ] options_table = []);
+  check "near miss: one the module doesn't name fails it" (unmet ~named:[ "finalizer" ] ~cut_over:[ "Ast" ] options_table = [ "Ast.handler" ]);
+  check "near miss: one that is no option-shaped union fails it" (unmet ~option:false ~cut_over:[ "Ast" ] options_table = [ "Ast.handler" ]);
+  check "a translated module's line is inert, its type named" (unmet ~option:false ~cut_over:[] options_table = []);
   let where_user = { module_name = "M"; type_declarations = []; expects = 0; imports = [ "A" ];
                      definitions = [ { definition_span = None; definition_name = "f"; definition_value = variable "x"; annotation = Some (node (Type_function { parameters = [ node (Type_name "A.Where") ]; result = u8 })) } ] } in
   let rewritten = Cut_over_shapes.roc_module identity where_user in

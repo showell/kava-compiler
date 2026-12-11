@@ -59,6 +59,7 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
   (* A table line that names no declared type or field is a no-op: stop. *)
   (match
      Cut_over_shapes.unused shapes
+       ~modules:(List.map (fun (_, (m : Syntax.roc_module), _) -> m.module_name) as_read)
        ~declared:
          (List.concat_map
             (fun (_, (m : Syntax.roc_module), _) ->
@@ -164,7 +165,7 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
           (fun (d : Syntax.type_declaration) ->
             let ocaml = Names.type_name names d.type_name in
             (* An option in the hand code (port/cut_over_shapes.txt) is no declared type. *)
-            if not (List.mem (whole.module_name ^ "." ^ d.type_name) shapes.Cut_over_shapes.options) && not (Cut_over_shapes.declares_type text ocaml) then
+            if not (List.mem (whole.module_name ^ "." ^ d.type_name) shapes.Cut_over_shapes.option_unions) && not (Cut_over_shapes.declares_type text ocaml) then
               Tool_output.malformed "%s.%s (named for %s) is named %s, which %s does not declare: rename it there, or give port/names.txt its new name"
                 whole.module_name d.type_name (Option.value d.named_for ~default:"a place") ocaml path)
           named
@@ -199,17 +200,20 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
   (* The unions that are options (options.ml): decided for the run, first
      before the run's compared types are known, then again with them. *)
   let options_for compared =
-    Options.decide ~cut_over_options:shapes.Cut_over_shapes.options ~compared ~cut_over
+    Options.decide ~cut_over_options:shapes.Cut_over_shapes.option_unions ~compared ~cut_over
       ~modules:(List.map (fun (_, _, final, _, _, reached, _, _, index) -> (final, index, reached)) prepared)
   in
   let options = options_for [] in
-  (* A table line calling a cut-over module's union an option that isn't
-     one is a no-op: stop. A line of a module the run translates says
-     nothing (that module's options are decided by the rule). *)
+  (* An `is option` line naming no type of its module, or in a cut-over
+     module no option-shaped union, is a no-op: stop. *)
   (match
-     List.filter
-       (fun q -> List.mem (Cut_over_shapes.module_of q) cut_over && not (List.mem_assoc q options.Options.unions))
-       shapes.Cut_over_shapes.options
+     Cut_over_shapes.option_lines_unmet shapes ~cut_over
+       ~named_in:(fun m ->
+         List.concat_map
+           (fun (_, _, (final : Syntax.roc_module), _, _, _, _, _, _) ->
+             if final.module_name = m then List.map (fun (d : Syntax.type_declaration) -> d.type_name) final.type_declarations else [])
+           prepared)
+       ~is_option:(fun q -> List.mem_assoc q options.Options.unions)
    with
    | [] -> ()
    | missing -> Tool_output.malformed "port/cut_over_shapes.txt: `is option` lines that name no option-shaped union the run names: %s" (String.concat ", " missing));

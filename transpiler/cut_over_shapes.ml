@@ -14,7 +14,11 @@
    - `Ast.handler is option`: an anonymous union the transpiler names in a
      cut-over module is OCaml's option in the hand code (`catch_clause
      option`), as options.ml would have made it: Options.decide takes it
-     as one, and main.ml stops a run where it is no option-shaped union. *)
+     as one. Every such line is checked: [unused] names one whose module
+     the run doesn't hold, and main.ml ([option_lines_unmet]) stops a run
+     where a line names no type its module declares or names, or, in a
+     cut-over module, no option-shaped union. A line of a module the run
+     translates is inert: that module's options follow options.ml's rule. *)
 
 open Syntax
 
@@ -24,9 +28,12 @@ type identity = { roc_type : string; cut_over_type : string }
    [field], a [field_type]. *)
 type group = { holder : string; grouped_fields : string list; field : string; field_type : string }
 
-type t = { identities : identity list; groups : group list; options : string list  (** `Ast.handler`: the named unions that are options *) }
+type t = { identities : identity list; groups : group list; option_unions : string list  (** `Ast.handler`: the named unions that are options *) }
 
-let empty = { identities = []; groups = []; options = [] }
+let empty = { identities = []; groups = []; option_unions = [] }
+
+(* `Ast` of `Ast.handler`. *)
+let module_of_line qualified = match String.index_opt qualified '.' with Some at -> String.sub qualified 0 at | None -> qualified
 
 let is_qualified name = match String.index_opt name '.' with Some at -> at > 0 && at < String.length name - 1 | None -> false
 
@@ -40,7 +47,7 @@ let read path =
         match List.filter (fun w -> w <> "") (String.split_on_char ' ' line) with
         | [ roc_type; "is"; "option" ] ->
           qualified line roc_type;
-          { t with options = t.options @ [ roc_type ] }
+          { t with option_unions = t.option_unions @ [ roc_type ] }
         | [ roc_type; "is"; cut_over_type ] ->
           qualified line roc_type;
           qualified line cut_over_type;
@@ -58,8 +65,12 @@ let read path =
 (* The lines that name a type the run doesn't declare, or fields a holder
    doesn't have: each a no-op, which main.ml stops on. [declared] is each
    declared record or type of the run, before the renames, with its fields. *)
-let unused t ~(declared : (string * string list) list) =
+let unused t ~modules ~(declared : (string * string list) list) =
   let has name = List.mem_assoc name declared in
+  List.filter_map
+    (fun q -> if List.mem (module_of_line q) modules then None else Some (q ^ " is option"))
+    t.option_unions
+  @
   List.filter_map
     (fun i -> if has i.roc_type && has i.cut_over_type then None else Some (i.roc_type ^ " is " ^ i.cut_over_type))
     t.identities
@@ -172,6 +183,17 @@ and statement ~rename ~module_name (s : statement) : statement =
   { s with shape }
 
 let module_of qualified = String.sub qualified 0 (String.index qualified '.')
+
+(* The `is option` lines that name no union the run can make an option:
+   no type [named_in] gives for the module (its declared and named types),
+   or, in a cut-over module, none [is_option] calls option-shaped. *)
+let option_lines_unmet t ~cut_over ~named_in ~is_option =
+  List.filter
+    (fun q ->
+      let m = module_of q in
+      let base = String.sub q (String.length m + 1) (String.length q - String.length m - 1) in
+      (not (List.mem base (named_in m))) || (List.mem m cut_over && not (is_option q)))
+    t.option_unions
 
 (* A module as the cut-over OCaml has it: a type the table renames is not
    declared, every use of it is the cut-over type's, and the module imports
