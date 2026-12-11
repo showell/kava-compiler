@@ -1,8 +1,10 @@
 # The plan: porting kava's middle layers to OCaml
 
 The front end (lexer, parser, Resolve) is ported, hand-owned and gated
-(docs/PLAN.md). The backend order is kava's middle layers, then the VM,
-then wasm, then x86. This doc plans the middle: roc-js-interpreter's
+(docs/PLAN.md). The order, by the director's call of 2026-12-11: the VM
+first (docs/VM.md, "transpiling UP from the bottom layers before
+continuing down"), then the rest of the middle, then wasm, then x86. The
+middle is paused after U3 and resumes after the VM. This doc plans the middle: roc-js-interpreter's
 `kava/roc`, 69 modules and 35,309 lines of Roc (35,602 with the four apps),
 from the resolved tree to what a backend reads. It writes no port code.
 The method is the front end's: transpile, match the oracle byte for byte,
@@ -563,7 +565,10 @@ something at a unit's cutover.
 4. **U3 and U4**, held to `kava-found 1`. Then the reader's oracle retires.
 5. **U5 typing**, held to `kava-proved 1`.
 6. **U7 contracts and U8**, held to `kava-read 1`: what a backend reads.
-   This is where the VM, wasm and x86 lanes can start.
+   This is where the wasm and x86 lanes can start. (The VM no longer waits
+   for it: it runs stripped JavaScript and needs only the front end, so
+   by the 12-11 call its lanes, docs/VM.md, come first, and this order
+   resumes after them, from U3.)
 7. **U6 cost check and U9 output**, held to the end-to-end oracle. The
    cost check only refuses, so it can come last. Until it lands, the port
    accepts the cost check's refusals (they start `cost: `), and the

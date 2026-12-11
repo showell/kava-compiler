@@ -104,7 +104,8 @@ so the transpiler learns no reshaping rule. The probe ran that way, and Ast
 came through with no refusal. The other road is Compile over the hand Ast,
 which needs the cut_over_shapes rules for Ast's reshaping (options, lists,
 renamed fields) or a hand-written Compile. **Decided: the Roc-shaped
-tree**, deleted with the middle's at its cutover (section 8, choice 1).
+tree** until the VM's cutover (lane 7), when the VM's reads of it become
+the hand Ast's, by hand (section 8, choice 1).
 
 ## 3. The oracles
 
@@ -143,6 +144,23 @@ exists:
 | `.counts` | js-vm `--counts`, both schedules (`Doubling`, `--collect-at-every-allocation`) | steps, the heap's cells, live cells, collections: the allocator, the collector's schedule and its roots, exactly | V4, V5 |
 | `.log` | js-canvas, as js/canvas.shale runs it | the canvas samples' logs (a copy of the goldens, checked equal at refresh) and canvas_rails' stops | V4's Canvas, V5, the drivers |
 
+Beside the corpus, **this repository's own inputs**, `oracles/vm-extra/*.js`,
+for limits the corpus never reaches, each run as a console input (all four
+outputs): `core-library-forward.js` (`forward(10)` on the core library, a
+ReferenceError) and `callback-depth.js` (the 400-callback limit, which stops
+a recursion through `forEach` at n = 200, where js/tests/56-call-depth.js
+stops at 10,000 calls: the two limits print the same RangeError, so only
+the depth logged before it tells them apart). Each input's first line says
+what it holds; the gate checks each is its copy under `vm-extra/`.
+
+**Canvas programs have no `.dump`.** js-dump parses on the core library only
+(JsDump.roc:34, `Parser.program_of(src, Core)`), and pointing it at the
+canvas library is a change to roc-js-interpreter, which this repository
+never makes. So the 9 canvas samples' and the 6 rails' compiles are held end
+to end only, by their `.log`s in V5. Lane 2's bytecode printer takes the
+library as an argument (below), and its app then writes a `.dump` for every
+canvas input too, as an oracle from the Roc side.
+
 **The `vm-numbers 1` printer** is the one new Roc. A small app importing
 js/roc/main.roc by path, as oracles/roc/FoundLines.roc imports kava's, and
 ValueRules is exposed there. It prints, a line each, the operator and
@@ -153,7 +171,16 @@ values), the bit operations and shifts, and NumberText.text_for of each
 answer. Math's sin, cos, tan, atan, pow and sqrt are BuiltinRules', not
 exposed; the printer either calls Roc's F64 methods directly (the same
 calls BuiltinRules makes) or the package exposes BuiltinRules (a one-line
-Roc lift). Decided: the direct calls, no lift (choice 3).
+Roc lift). Decided: the direct calls, no lift (choice 3). The grid also
+names the float details beyond Math's functions: `F64.fround` and
+`to_f32_wrap` (Math.fround), `floor_to_i64_try` (ValueRules:740),
+`floor_to_u64_try` (Inspect:612), `div_floor_by` (Canvas:384, the turtle's
+heading) and remainder's fmod. **The risk of the direct calls:** the
+printer repeats BuiltinRules' dispatch (BuiltinRules:299-336), so a change
+to the method BuiltinRules calls would leave the printer behind with no
+signal. So the printer's header lists each method it calls beside the
+BuiltinRules line that calls it, and lane 3 adds a gate check that each of
+those lines is still in BuiltinRules at the oracles' commit.
 
 **The bytecode printer.** js-dump is an app, which the transpiler doesn't
 read. Its printing functions go into a printer module beside FoundLines
@@ -162,20 +189,28 @@ transpiled with V2 as AstLines was with the parser; the format stays
 js-dump's, so js/dump/loop.txt holds it too. js-dump leaves out the places
 (`Ast.Where`) an instruction carries for its messages; the end-to-end
 outputs hold those wherever a message prints a line. Decided: js-dump's
-format (choice 2).
+format (choice 2). **Its own agreement check:** the printer reprints
+js-dump's format, so lane 2 adds a gate line, as the middle's found-printer
+check does, that the Roc BytecodeLines app's output on every console input
+is that input's `.dump` byte for byte (loop.txt alone is one program); until
+then the risk is that the two printers drift apart.
 
 **Not proposed: per-instruction heap traces.** The `.counts` lines hold
 the allocator and the collector exactly, at no new Roc; a trace printer
 would be a debugging aid for a mismatch, written then, not an oracle.
 
 **The end-to-end proof**: the playground's 20 programs (9 console and 2
-stripped kava to `.out`, 9 canvas to `.log`) and the corpus (72 programs
+stripped kava to `.out`, 9 canvas to `.log`), the corpus (72 programs
 and 103 refusals to `.out`, 6 rails to their stops, and every program's
-`.counts` on both schedules), all byte for byte.
+`.counts` on both schedules) and the 2 extras, all byte for byte. The gate
+checks that every program of the playground list the refresh read has its
+oracle.
 
 ## 4. The probe
 
-`shale scripts/probe_kava.shale unit=vm` (committed with this doc): the 15
+`shale scripts/probe_kava.shale unit=vm` (committed with this doc, but as
+committed it stops at the `=>` blocker below; the 176 refusals need the
+uncommitted one-rule change it describes): the 15
 modules and the Roc-shaped Ast, entries `Compile.program`, `Vm.run!`,
 `Vm.start!`, `Vm.tick!`, `Vm.with_click`, `Vm.waits`, `Vm.standing`,
 `Vm.cell_count`, `Vm.in_use_count` and `Canvas.line_of` (what js-vm and
@@ -270,6 +305,11 @@ errors and the names check are still to come, as they were for U1+U2.
   `F64.shortest`. The front end's oracles hold it only on literals; the VM
   prints computed values (`0.1 + 0.2`, `1e21`, `-0`, `5e-7`), a much wider
   domain. `vm-numbers 1` holds it there.
+- *Float details beyond Math's.* `F64.fround` and `to_f32_wrap`,
+  `floor_to_i64_try` (ValueRules:740), `floor_to_u64_try` (Inspect:612),
+  `div_floor_by` (Canvas:384, the turtle's heading) and remainder's fmod each
+  need the library's exact Roc meaning (rounding, the range of a `_try`, the
+  sign of a floored division and of fmod). `vm-numbers 1`'s grid names them.
 - *U64 below 2^62* (docs/GATES.md, "The number divergence report"). The
   VM's counters fit (steps 2e8, effects 1e12). An index of 2^62 to 2^64
   (`a[2 ** 63]`) gets `Ok` from Roc's `F64.to_u64_try` and is then out of
@@ -295,6 +335,24 @@ edit. `local_appended` meets that rule when V5 is transpiled. The rest
 is measured in lane 6 (js/bench, js/probes and fib(22) against js-vm's
 release build).
 
+**Dict.** Two Dicts in the VM: Heap's `places` (Heap.roc:237, a Map or Set
+table's key to its entry) and Compile's `$kinds` (Compile.roc:222, a name to
+its kind). Neither is iterated in an order that reaches output: `$kinds` is
+only read by `get`, and `places` by `get`, `insert`, `remove` and a `map`
+over its values (Heap.compacted), while a Map's or Set's order is its
+`entries` list's. So the library's Rdict serves, and Hashtbl would too; the
+middle's Dict-order risk (docs/MIDDLE.md, section 7) does not reach the VM
+as the code stands. A transpiled `walk` or `to_list` over either would.
+
+**Running `kava checked`'s output (open question, not a goal of this
+plan).** docs/MIDDLE.md, section 6, asks whether the VM can run checked
+builds, whose helpers need `Math.trunc`, `Math.floor`, string `slice` and
+`throw`; nothing runs checked output on the VM today. The port is held to
+what js-vm does, so it inherits whatever js-vm does with them; the probe
+MIDDLE.md describes (each kava/tests program's checked build on js-vm
+against its `.checked.out`) belongs to roc-js-interpreter, and its answer
+would add inputs here.
+
 **The host boundary.** Effects are OCaml closures in a record, which reads
 naturally once `=>` is `->`. The order of effects is the program's, and
 both drivers write as they go, so a program that stops halfway has drawn
@@ -316,10 +374,22 @@ frame, 20,000 effects) are Canvas's constants and come with the transpile.
 - js-vm on the core library knows no canvas builtin (`forward(10)` is a
   ReferenceError).
 
-All of these are in js/tests/refused (103), js/tests/56-call-depth.js and
-canvas_rails (6), so the `.out` and `.log` oracles hold them. The 400 is
-the one limit an OCaml VM wouldn't need; ported as is, it stays, marked
-for the improvement pass (choice 7).
+**What the oracles hold of these:** the parser's and Compile's refusals and
+the run's `unsupported` messages and the 100,000 timer callbacks
+(js/tests/refused, 103; runaway-interval.js); the 10,000 calls
+(js/tests/56-call-depth.js); the canvas rails' step and effect budgets
+(canvas_rails, 6, whose `while (true) {}` stops at 3,000,000 steps with
+Machine.stepped's "ran past its budget" text); the 400 callbacks
+(vm-extra/callback-depth.js, told from the 10,000 by the depth it logs
+first, since both print the same RangeError); and `forward(10)` on the core
+library (vm-extra/core-library-forward.js). **Not held:** js-vm's own
+200,000,000-step stop. It is the same Machine.stepped path and text as the
+rails' 3,000,000, with js-vm's constant, but reaching it takes about 27
+minutes on the dev build (a million loop passes take 8 s), three times a
+refresh; the constant is checked by reading JsVm.roc:79 when V6's js-vm is
+written. The 400 is the one limit an
+OCaml VM wouldn't need; ported as is, it stays, marked for the improvement
+pass (choice 7).
 
 **Roc's crashes.** The VM's modules have about 180 `crash` sites (invariants: "a slot
 of the frame", the collector's "a live value naming a freed cell"). In the
@@ -346,22 +416,27 @@ change; port against one pinned commit per unit, as the middle does.
    each refused program's `.out` ends with its own first line's refusal;
    the `.log`s equal playground_canvas_goldens/ byte for byte; the 2 kava
    programs run from oracles/middle's strips; `shale gates.shale` green.
-   *Done (the vm-port branch):* 201 inputs, 960 files; two refreshes gave
-   the same bytes; the gate's checks are docs/GATES.md's "the VM's
-   oracles".
+   *Done (the vm-port branch):* 203 inputs (the 2 extras among them), 970
+   files; two refreshes gave the same bytes; the gate's checks are
+   docs/GATES.md's "the VM's oracles".
 2. **The transpiler learns the VM's shapes, and V1+V2 are written.** `=>`
    read as `->`; the kinds of section 4 that V1 and V2 meet (the shared
    `Unsupported`, division, I32 and F32, the patterns, the renames), each
    one rule with a test, a near miss and a plant; the bytecode printer
-   module, transpiled with them. *Accepted when:* `probe_kava.shale unit=vm`
-   shows 0 for V1 and V2; they build and pass the names check; every
+   module, transpiled with them, taking the library (core or canvas) as an
+   argument. *Accepted when:* `probe_kava.shale unit=vm`
+   shows 0 for V1 and V2; they build and pass the names check; the Roc
+   BytecodeLines app's output is every console input's `.dump` (a gate
+   line), and it writes a `.dump` for each canvas input; every
    program's bytecode matches its `.dump` (N of N, the first differing
    line named), js/dump/loop.txt included; the middle's gates and
    transpiled_trees stay as they were.
 3. **`vm-numbers 1`**, the printer app and its compare against V1.
    *Accepted when:* every line matches, or each differing function (likely
    the libm ones) is named and gets Roc's implementation in the library,
-   with a test from Roc's repl. Can run beside lane 2.
+   with a test from Roc's repl; the gate checks the printer header's
+   BuiltinRules lines are still BuiltinRules' (section 3). Can run beside
+   lane 2.
 4. **V3 and V4.** The rest of the kinds but V5's. *Accepted when:* the
    probe shows 0 through V4; built; names check; the library's new pieces
    tested.
@@ -377,7 +452,12 @@ change; port against one pinned commit per unit, as the middle does.
    among them); the string append is the transpiler's rule, in lane 5.
 7. **The cutover** of V1 to V6, as the front end's layers were cut over,
    and the bytecode oracle retires once the end-to-end compare holds
-   everything it held.
+   everything it held. The VM now comes before the middle, so the cutover
+   also replaces its reads of the Roc-shaped Ast (Compile's, and wherever
+   else a VM module reads the tree) with the hand Ast's, by hand, as
+   docs/MIDDLE.md says the middle will at its own cutover; the VM then
+   needs no converter (`Roc_shaped_ast`, `Roc_shaped_parser`), which stays
+   only as long as the middle reads it.
 
 ## 8. The choices, decided (2026-12-11)
 
@@ -386,8 +466,8 @@ decision:
 
 1. **The tree Compile reads: the Roc-shaped Ast**, through the middle's
    converter (the director chose the adapter for U3). The probe ran that
-   way, with 0 refusals in Ast; it is deleted with the middle's at its
-   cutover.
+   way, with 0 refusals in Ast; the VM leaves it for the hand Ast at its
+   own cutover (lane 7).
 2. **The bytecode oracle: js-dump's format, without source places,**
    through a printer module in oracles/roc for the port's side.
 3. **`vm-numbers 1`: yes,** a printer app calling Roc's F64 methods
