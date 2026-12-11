@@ -317,7 +317,12 @@ literal such as '"' starts none), each newline kept so line numbers hold.
   raise (`U64.to_i64_wrap`, `U32.to_u8_wrap`). Roc reinterprets the bits;
   the port's values stay below 2^62, so the two agree on every value the
   port can hold, and the line counts them so that stays visible.
-- **dec-as-int** and **checked-u64-sub**: the transpiler's markers.
+- **dec-as-int** and **checked-u64-sub**: the transpiler's markers. A
+  Dec's `minus_saturated` and `plus_saturated` are I64's checked `minus`
+  and `plus` (translate.ml's `dec_methods`): Roc saturates at Dec's bounds
+  (about 1.7e20), where the port crashes past 63 bits instead. Each such
+  call carries the dec-as-int marker and calls a function that raises
+  `Crash.past_63_bits`, so the report counts it under both.
 - **F64 text**: `F64.to_str` and `F64.from_str`, whose rules the library
   writes itself.
 - **other raise**: the same as past 63 bits for OCaml's own raises rather

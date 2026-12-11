@@ -1263,7 +1263,7 @@ let rec expression environment (e : expression) : string option =
       let* texts = all (List.map read operands) in
       let lets, texts = in_source_order environment operands texts in
       Some
-        (marker environment "dec-as-int" e "Roc's Dec default, used only as a whole number"
+        (marker environment "dec-as-int" e "Roc's Dec default, used only as a whole number; Roc saturates where this crashes past 63 bits"
         ^ with_lets lets (parenthesized (String.concat " " (("I64." ^ List.assoc method_name dec_methods) :: List.map parenthesized texts))))
     | None -> refuse (match receiver_type with Some t -> Method_on_type t | None -> Method_call)
     | Some "Rbox" when (method_name = "box" || method_name = "unbox") && arguments = [] ->
