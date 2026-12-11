@@ -1338,7 +1338,7 @@ let rec expression environment (e : expression) : string option =
     environment.current_definition.generated_reads <- saved_reads;
     let* pairs = pairs in
     let all_equal = parenthesized (String.concat " && " pairs) in
-    Some (with_lets (String.concat "" lets) (if operator = Not_equal then parenthesized (Provenance.library "not" ^ " " ^ all_equal) else all_equal))
+    Some (with_lets (String.concat "" lets) (if operator = Not_equal then parenthesized (Provenance.stdlib "not" ^ " " ^ all_equal) else all_equal))
   | Binary { operator = Default_on_error; left; right } ->
     let left = read left and right = read right in
     let* left = left in
@@ -1386,7 +1386,7 @@ let rec expression environment (e : expression) : string option =
       in
       let lets, texts = in_source_order environment [ left; right ] [ left_text; right_text ] in
       let call = Printf.sprintf "%s %s %s" is_eq (parenthesized (List.nth texts 0)) (parenthesized (List.nth texts 1)) in
-      Some (with_lets lets (if operator = Not_equal then Provenance.library "not" ^ " (" ^ call ^ ")" else parenthesized call)))
+      Some (with_lets lets (if operator = Not_equal then Provenance.stdlib "not" ^ " (" ^ call ^ ")" else parenthesized call)))
     | None, None -> (
       match (operator, Option.bind operand_type (derived_equality environment)) with
       | (Equal | Not_equal), Some is_eq ->
@@ -1394,7 +1394,7 @@ let rec expression environment (e : expression) : string option =
         let* right_text = right_text in
         let lets, texts = in_source_order environment [ left; right ] [ left_text; right_text ] in
         let call = Printf.sprintf "%s %s %s" is_eq (parenthesized (List.nth texts 0)) (parenthesized (List.nth texts 1)) in
-        Some (with_lets lets (if operator = Not_equal then Provenance.library "not" ^ " (" ^ call ^ ")" else parenthesized call))
+        Some (with_lets lets (if operator = Not_equal then Provenance.stdlib "not" ^ " (" ^ call ^ ")" else parenthesized call))
       | _ -> refuse_after_parts (Operator_on_type operand_type))
     | Some library, _ ->
       let* left_text = left_text in
@@ -1407,10 +1407,10 @@ let rec expression environment (e : expression) : string option =
       let call =
         Printf.sprintf "%s.%s %s %s" library function_name (parenthesized (List.nth texts 0)) (parenthesized (List.nth texts 1))
       in
-      Some (note ^ with_lets lets (if operator = Not_equal then Provenance.library "not" ^ " (" ^ call ^ ")" else parenthesized call)))
+      Some (note ^ with_lets lets (if operator = Not_equal then Provenance.stdlib "not" ^ " (" ^ call ^ ")" else parenthesized call)))
   | Not inner ->
     let* inner = read inner in
-    Some (parenthesized (Provenance.library "not" ^ " " ^ parenthesized inner))
+    Some (parenthesized (Provenance.stdlib "not" ^ " " ^ parenthesized inner))
   | Parenthesized inner -> read inner
   | Negate inner -> (
     (* Unary `-` by the operand's type, through the library's checked negate. *)
@@ -1548,7 +1548,7 @@ let rec expression environment (e : expression) : string option =
     if not environment.current_definition.has_return then refuse Return_without_handler
     else
       let* returned = read returned in
-      Some (parenthesized (Printf.sprintf "%s (Early_return %s)" (Provenance.library "raise") (parenthesized returned)))
+      Some (parenthesized (Printf.sprintf "%s (Early_return %s)" (Provenance.stdlib "raise") (parenthesized returned)))
   | Try_or_return _ when List.mem_assoc e.id environment.current_definition.try_names -> Some (List.assoc e.id environment.current_definition.try_names)
   | Try_or_return inner ->
     if not environment.current_definition.has_return then refuse Return_without_handler
@@ -1557,7 +1557,7 @@ let rec expression environment (e : expression) : string option =
       let value = Provenance.generated "value" and error = Provenance.generated "error" in
       Some
         (Printf.sprintf "(match %s with Ok %s -> %s | Error %s -> %s (Early_return (Error %s)))" inner value.binder value.read error.binder
-           (Provenance.library "raise") error.read)
+           (Provenance.stdlib "raise") error.read)
   | Crash message ->
     let* message = read message in
     Some (parenthesized ("Crash.crash " ^ message))
@@ -1798,7 +1798,7 @@ and return_text environment (s : statement) returned =
   if not environment.current_definition.has_return then refuse environment s Return_without_handler
   else
     let* returned = expression environment returned in
-    Some (Printf.sprintf "%s (Early_return %s)" (Provenance.library "raise") (parenthesized returned))
+    Some (Printf.sprintf "%s (Early_return %s)" (Provenance.stdlib "raise") (parenthesized returned))
 
 and statement environment (s : statement) : string option =
   let refuse kind =
@@ -1834,7 +1834,7 @@ and statement environment (s : statement) : string option =
     let reference =
       match List.assoc_opt variable environment.current_definition.var_modes with Some (Shadowing | Fold) -> "" | _ -> "ref "
     in
-    let reference = if reference = "" then "" else Provenance.library "ref" ^ " " in
+    let reference = if reference = "" then "" else Provenance.stdlib "ref" ^ " " in
     (* A ref holds every version of the var; otherwise this binder holds its first. *)
     let version = if reference = "" then Some s.id else None in
     Some (Printf.sprintf "let %s = %s%s in" (Provenance.emit ~provenance:(Roc_var_binder { var = s.id; version }) (var_name environment variable)) reference (parenthesized initial))

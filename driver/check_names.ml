@@ -105,11 +105,11 @@ let check_module ~cmt_path ~names_path =
       | Module_value name, _ -> mismatch (Printf.sprintf "reaches %s, not the top-level %s" (binder_text reached) name)
       | Generated_read n, Some (Generated_binder bound) when n = bound -> ()
       | Generated_read _, _ -> mismatch (Printf.sprintf "reaches %s, not its generated binder" (binder_text reached))
-      | Library name, _ -> mismatch (Printf.sprintf "reaches %s, not %s" (binder_text reached) name)
+      | Stdlib_value name, _ -> mismatch (Printf.sprintf "reaches %s, not %s" (binder_text reached) name)
       | Unresolved _, _ -> mismatch "has no resolution from the transpiler"
       | (Roc_binder _ | Roc_var_binder _ | Generated_binder _), _ -> mismatch "is recorded as a binder")
     | _, None -> ()
-    | _, Some (Library name) when Path.name path = name -> ()
+    | _, Some (Stdlib_value name) when Path.name path = name -> ()
     | _, Some _ -> mismatch "is qualified, which its provenance never is"
   in
   let read_iterator =

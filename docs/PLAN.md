@@ -237,7 +237,7 @@ before any text is emitted:
 **Built (the translation-check branch).** transpiler/provenance.ml: every
 value name a template writes goes through `Provenance.emit` (or
 `Provenance.generated`, a binder and its read numbered together, or
-`Provenance.library`). While recording (main.exe only; the unit tests see
+`Provenance.stdlib`). While recording (main.exe only; the unit tests see
 plain spellings) it writes a sentinel that `Provenance.splice_names` replaces,
 so the .ml is byte-identical, and main writes `<module>.names` beside it.
 A Roc read's binding comes from `name_resolution`'s Roc side

@@ -20,7 +20,7 @@ type t =
       (** a module's top-level value, bound or read unqualified: `Parser.advance`, or a derived equality `Equality:Lexer.TokenKind` *)
   | Generated_binder of int  (** a name the emitter binds on its own (`loop_1`, `value`), numbered once per binding *)
   | Generated_read of int  (** a read of the generated binding of that number *)
-  | Library of string  (** a Stdlib value the templates call unqualified: `Stdlib.not` *)
+  | Stdlib_value of string  (** a Stdlib value the templates call unqualified: `Stdlib.not` *)
   | Unresolved of string  (** a read the emitter can't attribute, with why: the checker fails it *)
 
 let to_line = function
@@ -32,7 +32,7 @@ let to_line = function
   | Module_value name -> "module-value " ^ name
   | Generated_binder n -> Printf.sprintf "generated-binder %d" n
   | Generated_read n -> Printf.sprintf "generated-read %d" n
-  | Library path -> "library " ^ path
+  | Stdlib_value path -> "stdlib " ^ path
   | Unresolved why -> "unresolved " ^ why
 
 let of_line words =
@@ -45,7 +45,7 @@ let of_line words =
   | [ "module-value"; name ] -> Module_value name
   | [ "generated-binder"; n ] -> Generated_binder (int_of_string n)
   | [ "generated-read"; n ] -> Generated_read (int_of_string n)
-  | [ "library"; path ] -> Library path
+  | [ "stdlib"; path ] -> Stdlib_value path
   | "unresolved" :: why -> Unresolved (String.concat " " why)
   | _ -> failwith ("provenance: not a provenance: " ^ String.concat " " words)
 
@@ -85,7 +85,7 @@ let generated spelling =
   { binder = emit ~provenance:(Generated_binder n) spelling; read = emit ~provenance:(Generated_read n) spelling }
 
 (* A Stdlib value the templates call unqualified (`not`, `ref`, `raise`). *)
-let library name = emit ~provenance:(Library ("Stdlib." ^ name)) name
+let stdlib name = emit ~provenance:(Stdlib_value ("Stdlib." ^ name)) name
 
 (* One name of the final text: its byte offset, spelling and provenance. *)
 type entry = { offset : int; spelling : string; provenance : t }
