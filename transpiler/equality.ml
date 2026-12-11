@@ -128,6 +128,7 @@ let rec type_key ~module_name (t : type_expression) =
     String.concat ", " (List.map (type_key ~module_name) parameters) ^ " -> " ^ type_key ~module_name result
   | Type_record fields -> "{" ^ String.concat ", " (List.map (fun f -> f.field_name ^ ": " ^ type_key ~module_name f.field_type) fields) ^ "}"
   | Type_tag_union tags -> "[" ^ String.concat ", " (List.map (fun t -> t.tag_name ^ "(" ^ String.concat ", " (List.map (type_key ~module_name) t.payload_types) ^ ")") tags) ^ "]"
+  | Type_tuple items -> "(" ^ String.concat ", " (List.map (type_key ~module_name) items) ^ ")"
   | Unread_type k -> "?" ^ k
 
 let union_owner declared ~module_name (tags : tag_type list) =
@@ -213,6 +214,7 @@ let rec structural_refusal ~cut_over names declared ?(seen = []) qualified =
         | Type_function _ -> Some ("it holds a function (" ^ type_key ~module_name t ^ "), which `=` raises on")
         | Type_variable v -> Some ("it holds the type variable " ^ v ^ ", whose equality is its use's")
         | Type_record fields -> List.find_map (fun f -> part f.field_type) fields
+        | Type_tuple items -> List.find_map part items
         | Type_tag_union tags -> List.find_map (fun (g : tag_type) -> List.find_map part g.payload_types) tags
         | Type_apply _ | Unread_type _ -> Some ("it holds " ^ type_key ~module_name t ^ ", which no rule proves")
       in

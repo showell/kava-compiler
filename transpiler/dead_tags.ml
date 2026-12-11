@@ -50,6 +50,7 @@ let tags_entries_reach ~entries (modules : (roc_module * Checked_types.index * d
       List.iter (walk ~module_name) arguments
     | Type_function { parameters; result } -> List.iter (walk ~module_name) (result :: parameters)
     | Type_record fields -> List.iter (fun f -> walk ~module_name f.field_type) fields
+    | Type_tuple items -> List.iter (walk ~module_name) items
     | Type_tag_union union ->
       List.iter (fun (g : tag_type) -> tags := g.tag_name :: !tags; List.iter (walk ~module_name) g.payload_types) union
     | Type_variable _ | Unread_type _ -> ()
@@ -134,6 +135,7 @@ and without_dead_tags dead (t : type_expression) : type_expression =
     | Type_apply a -> Type_apply { a with arguments = List.map ty a.arguments }
     | Type_function { parameters; result } -> Type_function { parameters = List.map ty parameters; result = ty result }
     | Type_record fields -> Type_record (List.map (fun f -> { f with field_type = ty f.field_type }) fields)
+    | Type_tuple items -> Type_tuple (List.map ty items)
     | Type_tag_union union ->
       Type_tag_union
         (List.filter_map (fun (g : tag_type) -> if List.mem g.tag_name dead then None else Some { g with payload_types = List.map ty g.payload_types }) union)

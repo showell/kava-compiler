@@ -81,6 +81,7 @@ let rec type_key (t : type_expression) =
   | Type_tag_union tags ->
     "[" ^ String.concat ", " (List.map (fun t -> t.tag_name ^ "(" ^ String.concat ", " (List.map type_key t.payload_types) ^ ")") tags) ^ "]"
   | Type_variable v -> "'" ^ v
+  | Type_tuple items -> "(" ^ String.concat ", " (List.map type_key items) ^ ")"
   | Unread_type _ -> "?"
 
 (* [t] with each type variable of [substitution] replaced. *)
@@ -92,6 +93,7 @@ let rec substitute substitution (t : type_expression) =
   | Type_function { parameters; result } -> { t with shape = Type_function { parameters = List.map again parameters; result = again result } }
   | Type_record fields -> { t with shape = Type_record (List.map (fun f -> { f with field_type = again f.field_type }) fields) }
   | Type_tag_union tags -> { t with shape = Type_tag_union (List.map (fun g -> { g with payload_types = List.map again g.payload_types }) tags) }
+  | Type_tuple items -> { t with shape = Type_tuple (List.map again items) }
   | Type_name _ | Unread_type _ -> t
 
 (* The Ok and error types of a written type that is a Try, through the
@@ -122,6 +124,7 @@ let rec unusable ~aliases (t : type_expression) =
   | Type_apply { arguments; _ } -> List.find_map (unusable ~aliases) arguments
   | Type_record fields -> List.find_map (fun f -> unusable ~aliases f.field_type) fields
   | Type_tag_union tags -> List.find_map (fun g -> List.find_map (unusable ~aliases) g.payload_types) tags
+  | Type_tuple items -> List.find_map (unusable ~aliases) items
   | Type_function _ -> None
 
 (* A definition's Try result: its Ok and error types. *)

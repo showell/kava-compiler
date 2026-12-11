@@ -63,7 +63,7 @@ let empty = { unions = []; declined = []; option_error_tags = []; error_tags_dec
    variable the alias doesn't declare. *)
 let unwritable_payload (payload_type : type_expression) =
   match payload_type.shape with
-  | Type_name _ | Type_apply _ | Type_function _ | Type_record [] -> None
+  | Type_name _ | Type_apply _ | Type_function _ | Type_record [] | Type_tuple _ -> None
   | Type_record _ -> Some "its payload is a record literal type, and `{ ... } option` is no OCaml type"
   | Type_tag_union _ -> Some "its payload is a union written in place, and `A | B option` is no OCaml type"
   | Type_variable v -> Some ("its payload is the type variable " ^ v ^ ", which the alias doesn't declare")

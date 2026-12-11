@@ -44,6 +44,7 @@ let rec type_expression context (node : Flat_tree.node) : type_expression =
            parameters = List.rev_map (type_expression context) (List.tl reversed);
            result = type_expression context (List.hd reversed);
          })
+  | "ty-tuple", (_ :: _ :: _ as items), _ -> located node (Type_tuple (List.map (type_expression context) items))
   | "ty-record", fields, _ ->
     let field (f : Flat_tree.node) =
       match (f.kind, f.children, attribute f "name") with
@@ -319,6 +320,7 @@ let rec qualified_private_types module_name private_types (t : type_expression) 
     | Type_function { parameters; result } -> Type_function { parameters = List.map again parameters; result = again result }
     | Type_record fields -> Type_record (List.map (fun f -> { f with field_type = again f.field_type }) fields)
     | Type_tag_union tags -> Type_tag_union (List.map (fun t -> { t with payload_types = List.map again t.payload_types }) tags)
+    | Type_tuple items -> Type_tuple (List.map again items)
     | (Type_variable _ | Unread_type _) as unchanged -> unchanged
   in
   { t with shape }

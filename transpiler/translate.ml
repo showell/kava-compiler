@@ -802,6 +802,7 @@ let rec annotation_type_names (t : type_expression) =
   | Type_function { parameters; result } -> List.concat_map annotation_type_names (result :: parameters)
   | Type_record fields -> List.concat_map (fun f -> annotation_type_names f.field_type) fields
   | Type_tag_union tags -> List.concat_map (fun t -> List.concat_map annotation_type_names t.payload_types) tags
+  | Type_tuple items -> List.concat_map annotation_type_names items
   | Type_variable _ | Unread_type _ -> []
 
 (* A pattern. A record pattern is annotated with its declared type: the
@@ -2092,6 +2093,10 @@ let rec type_text environment (t : type_expression) : string option =
     in
     let* tags = all (List.map tag tags) in
     Some (String.concat " | " tags)
+  | Type_tuple items ->
+    (* Roc's tuple is OCaml's, parenthesized so it can be an argument (`(Rstr.t * shape) Rlist.t`). *)
+    let* items = all (List.map (type_text environment) items) in
+    Some ("(" ^ String.concat " * " items ^ ")")
   | Unread_type _ -> None
 
 (* A type declaration's `name = body`, for one `type ... and ...` group. *)

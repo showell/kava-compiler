@@ -2305,5 +2305,18 @@ let () =
          ~file_level:[ decl "g" (lambda "y" (ident "y")) ])
   in
   check "a parameter named for a file-level definition is refused" (refused = [ Refusal.Private_name_bound "g" ]);
+  (* Tuples in types: `List((Str, U8))`. *)
+  let ty name = flat ~attributes:[ ("name", name) ] "ty" [] in
+  let read_type node =
+    let refusals = Refusal.collector () in
+    let t = Reader.type_expression { Reader.refusals } node in
+    (t, Refusal.all refusals)
+  in
+  let pair_list, refused = read_type (flat "ty-apply" [ ty "List"; flat "ty-tuple" [ ty "Str"; ty "U8" ] ]) in
+  check "a tuple in a type is read" (refused = []);
+  check "a tuple type is OCaml's, parenthesized as an argument"
+    (Translate.type_text (environment ()) pair_list = Some "(Rstr.t * int) Rlist.t");
+  let _, refused = read_type (flat "ty-tuple" [ ty "Str" ]) in
+  check "near miss: a one-item ty-tuple is no tuple, and stays unread" (List.length refused = 1);
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

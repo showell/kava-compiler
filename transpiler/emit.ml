@@ -34,6 +34,7 @@ let rec types_named module_name (t : type_expression) =
   | Type_function { parameters; result } -> List.concat_map (types_named module_name) (result :: parameters)
   | Type_record fields -> List.concat_map (fun f -> types_named module_name f.field_type) fields
   | Type_tag_union tags -> List.concat_map (fun t -> List.concat_map (types_named module_name) t.payload_types) tags
+  | Type_tuple items -> List.concat_map (types_named module_name) items
   | Type_variable _ | Unread_type _ -> []
 
 (* The types, each group of mutually recursive ones as one `type ... and`,

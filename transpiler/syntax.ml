@@ -28,6 +28,7 @@ and type_shape =
   | Type_record of record_field_type list
   | Type_tag_union of tag_type list
   | Type_variable of string  (** `a` in `At(a)` *)
+  | Type_tuple of type_expression list  (** `(Str, Shape)`: two or more items *)
   | Unread_type of string
 
 and record_field_type = { field_name : string; field_type : type_expression }

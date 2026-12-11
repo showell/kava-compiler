@@ -115,6 +115,7 @@ let rec written ~rename ~module_name (e : type_expression) : type_expression =
     | Type_function { parameters; result } -> Type_function { parameters = List.map written parameters; result = written result }
     | Type_record fields -> Type_record (List.map (fun (f : record_field_type) -> { f with field_type = written f.field_type }) fields)
     | Type_tag_union tags -> Type_tag_union (List.map (fun g -> { g with payload_types = List.map written g.payload_types }) tags)
+    | Type_tuple items -> Type_tuple (List.map written items)
     | (Type_variable _ | Unread_type _) as s -> s
   in
   { e with shape }

@@ -125,7 +125,7 @@ let looped_in (d : definition) =
 let rec record_shapes (t : type_expression) =
   match t.shape with
   | Type_record fields -> t :: List.concat_map (fun f -> record_shapes f.field_type) fields
-  | Type_apply { arguments; _ } -> List.concat_map record_shapes arguments
+  | Type_apply { arguments; _ } | Type_tuple arguments -> List.concat_map record_shapes arguments
   | Type_function { parameters; result } -> List.concat_map record_shapes (parameters @ [ result ])
   | Type_tag_union tags -> List.concat_map (fun tag -> List.concat_map record_shapes tag.payload_types) tags
   | Type_name _ | Type_variable _ | Unread_type _ -> []
