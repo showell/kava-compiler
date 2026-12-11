@@ -156,7 +156,9 @@ let name_types names ~types ~declared ~known_shapes ~pairs (m : roc_module) =
                         let payloads = List.map (fun (tag, ps) -> (tag, List.map (fun p -> expression_of ~declared ~like:e p) ps)) tags in
                         if List.exists (fun (_, ps) -> List.mem None ps) payloads then None
                         else
-                          let union_name = snake_join [ name; f ] in
+                          let mechanical = snake_join [ name; f ] in
+                          let key = m.module_name ^ "." ^ mechanical in
+                          let union_name = if Names.is_renamed names key then fst (Names.value names key) else mechanical in
                           Hashtbl.replace shapes tag_key union_name;
                           unions :=
                             {

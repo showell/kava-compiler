@@ -133,3 +133,11 @@ ClassDesugaring.class_desugared:$named method_names_so_far
 ClassDesugaring.class_desugared_inherited_parts_super_parts parts_from_parent_class
 ClassDesugaring.class_desugared_binding_forwarded_parameters forwarded_constructor_parameters
 ClassDesugaring.class_desugared_items_rest parameter_items_with_rest
+# Pass 3's options (transpiler/options.ml), named for what they hold: each
+# is `<payload> option`, so the mechanical name's tags no longer exist.
+Parser.assigning.error unsupported_reason
+Parser.loop_statement_bound_unbound loop_binding
+Parser.jump_after_label_label label_name
+Parser.jump_allowed_refused jump_refusal
+Parser.postfix_no_step_stepped postfix_step
+ClassDesugaring.ClassBody.constructor written_constructor
