@@ -1,0 +1,319 @@
+# The plan: porting kava's middle layers to OCaml
+
+The front end (lexer, parser, Resolve) is ported, hand-owned and gated
+(docs/PLAN.md). The backend order is kava's middle layers, then the VM,
+then wasm, then x86. This doc plans the middle: roc-js-interpreter's
+`kava/roc`, 69 modules and 35,309 lines of Roc (35,602 with the four apps),
+from the resolved tree to what a backend reads. It writes no port code.
+The method is the front end's: transpile, match the oracle byte for byte,
+cut over, improve by hand, and retire a layer's oracle once the layer after
+it matches its own.
+
+Everything below was read at roc-js-interpreter 45396c2 (the oracles'
+MANIFEST commit) and kava-compiler ed8357c.
+
+## 1. The pipeline
+
+`KavaProgram.read` (KavaProgram.roc:64-157) is the whole middle. Kava's own
+command (Kava.roc), js-x86 (x86/roc/JsToX86.roc:170) and js-to-wasm
+(wasm/roc/JsToWasm.roc:243) all call it; the playground calls it through
+`KavaOutput.output_of` (js/roc/JsApp.roc:60).
+
+```
+text -> KavaTokens.spanned_tokens_of --------> tokens with byte spans
+     -> KavaReader.program -------------------> KavaState.State (the facts,
+                                                 the strip and checked edits)
+     -> KavaOwnership.tree_of (blank, parse) -> Ast.Program (front end)
+     -> KavaBindings.of ----------------------> each name's variable
+     -> rules, ownership, cost, typing -------> refusals; Found; Proved
+     -> KavaContracts, KavaFacts -------------> required ranges; trap texts
+     => KavaProgram.Read
+```
+
+The layers give two kinds of output:
+
+- **Facts a backend reads** (the `Read` record, KavaProgram.roc:32-46): the
+  reader's state, the tree with each `expect` cut, the ownership rules'
+  `Found` (moves, appends, takes), the type rules' `Proved` (each binding's
+  and operation's `KavaTypes.Shape`, the signatures, the traps), the trap
+  messages (KavaFacts), each parameter's required range (KavaContracts) and
+  the `indexOfFrom` call sites. KavaProved turns `Proved` into the kinds
+  both backends lower by (x86/roc/LoweringBasics.roc:16-18).
+- **Refusals only**: the static rules (KavaRules: claims, ghosts,
+  defaults, math, searches, builtins, arity, hand-overs, block functions,
+  early calls, enforced-only), KavaOwnershipExpects, and the static cost
+  check (KavaCostCheck and its 14 parts). A program they accept goes on
+  unchanged; one they refuse ends with `kava: <why> (line, column)`.
+
+Kava's own modes write JavaScript from the same `Read`: KavaOutput applies
+the reader's edits (Edits) plus the typing edits (KavaTypingEdits) and the
+cost counter (KavaCost) for strip, checked, counted and test mode.
+
+```
+            +--> facts: State, tree, Found, Proved, ranges --> backends
+Read -------+
+            +--> KavaOutput (edits) --> strip / checked JS --> node, the VM
+```
+
+## 2. The port units
+
+Grouped by the import graph (each `import` line of each module), lowest
+first. Each unit depends only on the units above it and the front end.
+
+| Unit | Modules | Lines | Depends on |
+|---|---|---|---|
+| U1 base | Edits 263, KavaTokens 74, KavaTypes 377, KavaChecks 426, KavaCostSize 158, KavaCoercions 603, KavaTypingSyntax 458 | 2,359 | Lexer, Ast |
+| U2 reader | KavaState 638, KavaReaderSyntax 286, KavaTypingAliases 291, KavaReaderAnnotations 243, KavaReaderClaims 131, KavaReaderExpects 106, KavaReaderFunctions 369, KavaReaderHolds 290, KavaReaderUses 175, KavaReaderGrammar 1,686, KavaReader 119 | 4,334 | U1, Lexer |
+| U3 ownership | KavaOwnershipTypes 187, Paths 254, Names 268, Holds 332, Handlings 194, Scopes 301, Walk 1,194, KavaOwnership 259, KavaOwnershipExpects 67 | 3,056 | U1, U2, Parser |
+| U4 bindings and rules | KavaBindings 2,625, KavaLengths 335, KavaCost 912, KavaRules 897 | 4,769 | U1, U2, Parser |
+| U5 typing | KavaClasses 320, KavaTypingProved 82, Types 303, Shapes 259, Reasons 461, Sweep 304, Locals 422, Reads 294, Arguments 203, Expressions 3,430, Declarations 341, Statements 283, Functions 206, Classes 409, KavaTyping 391 | 7,708 | U1, U2 |
+| U6 cost check | KavaCostTypes 287, Syntax 891, Flow 254, LoopTrips 450, Floors 316, Points 649, Texts 335, ReachedArrays 877, Family 251, Escape 247, Growth 398, Summaries 281, ParameterWalks 573, UnnamedSizes 920, KavaCostCheck 648 | 7,377 | U1, U2, U4 |
+| U7 contracts | KavaContracts 2,891 | 2,891 | U1, U2, U4, U5's Shapes, Parser |
+| U8 program | KavaTypingOperands 349, KavaTypingPatches 359, KavaFacts 162, KavaProgram 679, KavaProved 499 | 2,048 | all above |
+| U9 output | KavaTypingEdits 360, KavaOutput 407 | 767 | U8 |
+
+Not ported: the apps Kava.roc (145), KavaDrafts.roc (44), KavaPortOracles.roc
+(82) and main.roc (22, the package header). Their jobs become drivers.
+
+Two front-end ties need care. KavaTokens reads `Lexer.scan_one`, a step the
+hand lexer may no longer expose in the same shape (it was reshaped as plain
+OCaml on the cleanup branch). KavaBindings, KavaContracts and KavaOwnership
+call `Parser.program_of` on fragments and on the blanked text, so they meet
+the hand-shaped Ast (options, lists, renamed fields).
+
+## 3. The oracles
+
+**The end-to-end oracle needs no new Roc.** `kava strip|checked|counted|test
+<file> <text>` already prints the written JavaScript, or the refusal line
+`kava: <why> (line <n>, column <n>)`, exit 1 (Kava.roc:108-126). Its outputs
+for the corpus are the middle's final proof, and stay after every per-layer
+oracle has retired. The OCaml driver prints the same bytes.
+
+**Per-layer oracles** come from small Roc apps under `oracles/roc/` that
+import `kava/roc/main.roc` by path (docs/PLAN.md, "Oracles for later
+layers"). No new mode goes into kava. The package exposes KavaProgram,
+KavaOwnership, KavaTyping, KavaTypingProved, KavaTypes, KavaProved,
+KavaFacts and KavaOutput, but not KavaReader or KavaState. The reader's
+state is reached as `KavaProgram.read(...).reader`, a structural record, so
+its printer needs no change to roc-js-interpreter. Each printer is written
+once in Roc and transpiled with its layer, as AstLines was.
+
+| Oracle (format) | What it prints | For |
+|---|---|---|
+| `kava-reader 1` | the State's facts and both edit lists, every field but `src` and `tokens`, or the reader's refusal | U1, U2 |
+| `kava-found 1` | the ownership rules' `Found`, or the first refusal up to `found_in` | U3, U4 |
+| `kava-proved 1` | `Proved`: traps in order; bindings, expressions and signatures as Dicts sorted by key | U5 |
+| `kava-read 1` | the `Read` record a backend gets: Found, Proved, the trap messages, the required ranges, the searches, and `KavaProved`'s kinds; or the refusal | U6, U7, U8 |
+| kava's own `strip`, `checked`, `counted`, `test` | the JavaScript, or the refusal | U9, end to end |
+
+Dicts are printed sorted by key, so neither side's hash order shows.
+
+**The corpus**: every `.kava` of the folders `oracles/MANIFEST` already
+names (kava/tests, benchmark_kava_programs, canvas, kava/lib,
+benchmark_races/squares), plus `playground_kava_programs` (20),
+`x86/tests` (244 `.kava`, 91 of them refused) and `wasm/tests` (158 `.kava`,
+37 refused). In all, about 1,530 programs. kava/tests holds 723 refused
+programs, each naming its exact refusal on its first line (`// refused:
+<why> (line, column)`), so every refusal text already has its oracle.
+kava/tests/drafts are read with `Drafts`, a mode kava's command never uses,
+so they wait until the drafts harness is ported. `js/tests` `.js` files go
+through strip and checked as the identity (kava/programs.shale's first
+check), which is a cheap oracle of its own.
+
+## 4. Transpile or hand-write: the probe
+
+The transpiler (`scripts/transpile.shale`) reads modules of `js/roc` only.
+The probe was a copy of it, `scripts/probe_transpile_kava.shale`, left in
+the lane clone and not committed. It differs in one line: a module found in
+`kava/roc` is read from there. Its port tables were a scratch copy with
+entry points written per unit. Each run took 7 to 15 s (roc-types on
+Kava.roc 4 to 5 s). The output check (the names check) never ran, since no
+run got through translation.
+
+**Two blockers stop a whole run, before any module is translated:**
+
+1. **Modules with file-level definitions.** `Reader.roc_module`
+   (transpiler/reader.ml:235-248) takes a module whose one statement is
+   `Name :: [].{ ... }`. 17 modules also define private functions after the
+   block: all of U6 but KavaCost and KavaCostSize, plus KavaOutput and
+   KavaProved. Each is read as no module (`the run holds no module
+   KavaCostCheck`, main.ml:85). The fix is small: read file-level
+   `s-decl` and `s-type-anno` as the module's private definitions.
+2. **Tuples in types.** `KavaTypes.Shape`'s `Record(List((Str,
+   KavaTypes.Shape)))` (KavaTypes.roc:34) is `unread: a type`. `Shape` then
+   has no derived equality, and the run stops: `equality: no derived
+   equality for KavaTypes.Shape, KavaTypingTypes.Unknowing`. Every entry
+   into U5 hits this, so typing gave no per-module numbers.
+
+**Refusals by unit**, counting the modules each unit's entry points reach.
+Probes of U6, U8 and U9 can't start until blocker 1 is fixed.
+
+| Unit (entry points) | Modules reached | Refusals | Most of them |
+|---|---|---|---|
+| U1+U2 (`KavaReader.program`) | 13 | 86 | KavaReaderGrammar 20, KavaTypes 16, KavaReaderAnnotations 12, KavaReaderFunctions 12; KavaReaderClaims and KavaReaderHolds 0 |
+| U3 (`tree_of`, `found_in`, `expects_read_only`) | 13 | 147 | Walk 37, KavaOwnership 32, Holds 26, Scopes 26, Paths 12 |
+| U4 (`KavaBindings.of`, the rules) | 5 | 56 | KavaBindings 30, KavaRules 21 |
+| U5 (`KavaTyping.found_in`) | blocked | (blocker 2) | type-level refusals alone: Expressions 26, Sweep 9 |
+| U6 cost, U8, U9 | blocked | (blocker 1) | |
+| U7 (`KavaContracts.proved_in`) | 7 | 76 | KavaContracts 46, KavaLengths 17, KavaBindings 10 |
+
+**What this Roc uses that the front end didn't**, the refusal kinds across
+the probes, most frequent first:
+
+- *Records no alias declares* (about 60): small anonymous records
+  (`{ line, column }`, `{ index, hold }`, `{ holds, site }`) and **open
+  records**, `{ column, line, .. }` and `{ index, .. }`. Roc's row
+  polymorphism has no direct OCaml form. The fix is a declared record per
+  shape, with a function over the shared fields where a row is open.
+- *Tags shared by several unions* (about 75): `Typed`, `Untyped`, `Named`,
+  `Ends` and `Falls` each belong to several structural unions, one of
+  which became an option. The transpiler refuses to choose. The rule
+  needed is per union, not per tag name.
+- *Unread types* (45): tuples in types, mostly; and some patterns (list
+  patterns `[a, b]` with guards, KavaCostSize.roc:26-41).
+- *Dict and Set* (24 and 2): no support-library type yet. Roc's Dict
+  iterates in insertion order, so `Rdict` must too. The oracles print Dicts
+  sorted anyway, but a fold over a Dict that writes text would show the
+  order.
+- *`==` on structural unions and on Try* (about 25), which needs derived
+  equality for anonymous unions and for results.
+- *`return` or `?` inside a lambda* (12, mostly ownership), and *a lambda
+  that reads a `var`* (4).
+- *Dec method calls* (12, the reader's cost sizes and annotations), so the
+  support library needs Dec, or a pass proves those values whole.
+- *The hand-shaped front end*: `a record with the fields of the cut-over
+  Lexer.TokenPlace`, and calls into Parser, whose hand OCaml no longer has
+  the Roc's shapes. docs/PLAN.md ("The cutover, layer by layer") already
+  names this: the next layer's transpile starts by teaching the transpiler
+  the hand-shaped layers below it.
+
+**The similarity rows** (`scripts/similarity.shale`) compare generated
+OCaml with the hand OCaml in `compiler/`. No middle module has a hand
+version, and no run got far enough to write any. They start to mean
+something at a unit's cutover.
+
+**The call per unit:**
+
+| Unit | Call | Why |
+|---|---|---|
+| U1 Edits, KavaTokens | by hand | 337 lines, glue to the hand lexer (`scan_one`, spans); refusals here are front-end shapes, not logic |
+| U1 the rest, U2 | transpile | a grammar like Parser's; 86 refusals in a few kinds; two modules already clean |
+| U3 | transpile, after U2 | the refusals are U2's kinds plus `return` in lambdas; Walk is one large dispatcher, the kind the transpiler did well on Parser |
+| U4 | transpile | KavaBindings (2,625 lines) is a tree walk over Resolve's scopes, the same shape as Resolve |
+| U5 | transpile, after blocker 2 and Dict | 7,708 lines, the largest unit; by hand would be the costliest |
+| U6 | transpile, after blocker 1 | 7,377 lines, refusal only: can come late |
+| U7 | transpile | one 2,891-line module; 46 refusals of the common kinds |
+| U8, U9 | by hand | 2,815 lines of composition and text: KavaProgram.read is a sequence of calls, KavaOutput an edit list; the drivers replace the apps |
+
+## 5. The order
+
+1. **The end-to-end oracle** (no transpiler work): `scripts/refresh_middle_oracles.shale`
+   writes kava's `strip` and `checked` outputs, or the refusal, for the
+   corpus, with a MANIFEST like `oracles/MANIFEST`. It is cheap, needs no
+   new Roc, and is the proof every later unit is held to.
+2. **The transpiler learns the middle's shapes:** blockers 1 and 2, then
+   the common kinds (declared records for anonymous and open ones, shared
+   tags per union, `return` in lambdas, Rdict and Rset), each with unit
+   tests beside a near miss, and `scripts/transpiled_trees.shale` held at
+   1365 of 1365 throughout. Plus the hand-shaped front end
+   (`port/cut_over_shapes.txt` kinds for Ast's reshaping).
+3. **U1 and U2, the reader**, held to `kava-reader 1`; Edits and
+   KavaTokens by hand.
+4. **U3 and U4**, held to `kava-found 1`. Then the reader's oracle retires.
+5. **U5 typing**, held to `kava-proved 1`.
+6. **U7 contracts and U8**, held to `kava-read 1`: what a backend reads.
+   This is where the VM, wasm and x86 lanes can start.
+7. **U6 cost check and U9 output**, held to the end-to-end oracle. The
+   cost check only refuses, so it can come last. Until it lands, the port
+   accepts the cost check's refusals (they start `cost: `), and the
+   end-to-end compare lists them as known gaps, never as passes.
+
+**The first lane (60 to 90 minutes): the end-to-end oracle.**
+
+- *Scope:* `scripts/refresh_middle_oracles.shale`, built from the shape of
+  refresh_oracles.shale (the same kava build, the same refusal of a dirty
+  checkout). For each `.kava` program of the corpus (section 3): `kava
+  strip` and `kava checked` on its text, each output or refusal written as
+  `oracles/middle/<path>.strip` and `.checked`. An `oracles/middle/MANIFEST`
+  holds the commit, the kava build's key, the watched files (all of
+  `kava/roc/*.roc` and the front end's), the counts and a digest. No
+  OCaml, no new Roc.
+- *Gates:* the refresh run twice gives byte-identical files (kava is
+  deterministic); every kava/tests/refused program's oracle is its own
+  first-line refusal, exactly (a check of the oracle against the corpus's
+  own statement); the counts are written to the MANIFEST and held there;
+  gates.shale's freshness line watches the new files; `shale gates.shale`
+  green.
+- *Then:* the transpiler lane (step 2), whose first measure is this probe
+  run again to completion, with per-module refusal counts for all 69
+  modules.
+
+## 6. The VM question
+
+**js/roc's VM runs plain JavaScript only, not kava's semantics.**
+
+- The js package imports nothing (js/roc/main.roc:6-19, its dependency
+  record `{}`), and Vm.roc imports only js modules (Vm.roc:71-84). Compile
+  (Compile.roc:39-41) and Bytecode (Bytecode.roc:24-25) import Ast and
+  ValueRules alone.
+- The VM's numbers are F64. `ValueRules.arithmetic : Ast.BinaryOperator,
+  F64, F64 -> Heap.Value` (ValueRules.roc:691), with remainder, power and
+  the bit operations on F64 (:729-770). There is no i32 or i64 type and no
+  trap.
+- The playground runs a kava program by stripping it first
+  (`KavaOutput.output_of` with `mode: Strip`, js/roc/JsApp.roc:59-66), then
+  parsing and compiling the stripped JavaScript (:81-82). Strip writes no
+  checks, so the VM runs JavaScript's semantics.
+- **The bytecode compiler is shared, though.** js-x86 and js-to-wasm both
+  run `Compile.program` on kava's tree (JsToX86.roc:506, 534, 548;
+  JsToWasm.roc:193, 570, 597, 770, 833) and lower its bytecode with kava's
+  facts beside it. Bytecode carries the places kava's facts are keyed by
+  (`MakeArray`'s `at`, Bytecode.roc:101-103; `Declaration`, :381-384).
+  Compile and Bytecode (2,305 lines) are therefore on the path to both
+  backends, whatever is decided about the VM.
+
+**Can the VM still be the in-OCaml reference?** Only through checked mode.
+A checked build is plain JavaScript whose helpers throw kava's trap
+messages (`$kava_i32`, `$kava_div_i64`, `$kava_item`, ...;
+KavaTypingEdits.roc:271-354). kava's i64 is the safe-integer range
+(KavaTypes' `safe_integer_range`), which F64 holds exactly. So the VM
+running `kava checked`'s output should give the trap behaviour x86 and wasm
+compile (x86 throws "the Error checked mode throws", JsToX86.roc:57-58).
+This is unverified: nothing runs checked output on the VM today (JsApp
+strips), and the helpers use `Math.trunc`, `Math.floor`, string `slice` and
+`throw`, which the VM must support. A probe would settle it: run every
+kava/tests program's checked build on js-vm and compare with its
+`.checked.out`.
+
+## 7. Risks
+
+- **Box time.** The probe runs took 7 to 15 s each. The end-to-end refresh
+  is about 1,530 programs × 2 modes of a native kava run, a few ms each, so
+  well under 10 minutes, once kava is built. **A kava build that misses the
+  shared cache** (any kava/roc or js/roc change since the last build) is a
+  full Roc build of kava on a 2-core box; the front end's refresh says
+  "minutes". Untimed here, so the first lane measures it and stops to ask
+  if it passes 10 minutes. Each per-layer oracle app is a new Roc build of
+  an app importing all of kava, a similar cost each time it changes.
+- **The transpiler's gaps are wider than the front end's.** The front end
+  met one record shape per type. The middle has open records, tags shared
+  across unions, Dict and Dec, and two blockers that stop a run. Step 2 is
+  real transpiler work, several lanes, before any middle module is
+  generated.
+- **The hand-shaped front end.** The middle calls Parser and reads Ast,
+  whose OCaml differs from the Roc by hand reshaping. Until the transpiler
+  knows those shapes (cut_over_shapes), every Ast-reading module refuses or
+  mistranslates. The `transpiled_trees.shale` stopgap (the lexer pinned at
+  `b0e1244^`) is a second risk of the same kind.
+- **Order of Dict iteration.** Roc's Dict keeps insertion order. A port
+  that uses Hashtbl changes any text built by folding a Dict. The oracles
+  print sorted, so they would not catch it; the end-to-end oracle would,
+  if the corpus reaches such a fold.
+- **The oracle's moving source.** kava/roc changes often (it is the
+  compiler's focus). A per-layer oracle is pinned to one commit; a refresh
+  that crosses a kava change moves every unit's target at once. Port
+  against one pinned commit per unit, as the front end did.
+- **Refusal-only layers come late.** Until U6 lands, the OCaml accepts
+  programs Roc refuses. The end-to-end compare must list those as known
+  gaps, never as passes.
+- **The VM as reference is unproven** (section 6).
