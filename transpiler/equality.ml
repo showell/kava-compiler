@@ -306,10 +306,6 @@ let functions_text ~cut_over ~from names declared needed =
   | (first, _) :: rest ->
     Some ((if recursive then "let rec " else "let ") ^ first ^ String.concat "" (List.map (fun (t, _) -> "\n\nand " ^ t) rest))
 
-(* The names of the derived equalities [from] holds, which its code calls
-   unqualified (`token_kind_is_eq`). *)
-let held_names ~cut_over ~from needed = List.map function_name (List.filter (held_in ~cut_over ~from) needed)
-
 (* The declared types a module may name: its own and those of the modules it
    imports. Ownership of a shape follows the import order, so naming never
    makes a module depend on one that depends on it. *)

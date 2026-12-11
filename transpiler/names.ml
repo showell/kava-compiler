@@ -58,10 +58,6 @@ let read path =
     (Tool_output.read_lines path);
   { renames }
 
-(* The suffix of a derived equality's name (equality.ml, `token_kind_is_eq`),
-   which the emitted text calls unqualified within its own module. *)
-let derived_equality_suffix = "_is_eq"
-
 (* Constructors the emitted text writes: a Roc tag spelled so would be
    read as OCaml's (`Some`/`None` stand for a local Result, translate.ml's
    is_optional_result). *)

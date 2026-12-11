@@ -157,7 +157,7 @@ with a value Roc would not give. `docs/builtins.md` has the details.
 
 **Superseded (the delete-model branch, 2026-12-11).** The rule below was
 the walk's model of the emitter's OCaml scoping. Its refusals are gone,
-except Var_shadows_var and the derived-equality rule; the names check
+except Var_shadows_var, a Roc-side rule; the names check
 ("Checking the emitted OCaml") holds the output instead, and
 "Deleting the model" lists what went, each with its proving fixtures.
 What follows is kept as the record of what the walk used to refuse.
@@ -250,9 +250,9 @@ parentheses), and fails any local binder or read with no provenance.
 transpiled_trees.shale prints `names checked: N reads, M mismatches`.
 **Fixtures.** driver/name_fixtures.ml builds the captures the round 5 to
 7 reviews found (P1 to P8 and the mutants of round 7's item 6) as Roc
-trees, translated with `name_collisions_refused = false` (that driver
-only), each beside its near miss; transpiled_trees.shale builds them and
-fails unless every capture has a mismatch and every near miss none. One
+trees, each beside its near miss; scripts/name_fixtures.shale (gate 2, and
+transpiled_trees.shale) builds them and fails unless every capture has a
+mismatch and every near miss none. One
 repro has no silent form: a module value renamed onto `ref` makes `:=`
 and `!` fail to type, so the build refuses it first (its near miss is
 kept). **The one-function rule** is test/test_emitted_names.ml: snippets
@@ -260,9 +260,9 @@ translated while recording, parsed by compiler-libs' parser, every bare
 `Pexp_ident` and `Ppat_var` at a recorded offset (no typing needed).
 Step 5, the deletions, is done: see "Deleting the model" below.
 Differences from the design: no `Roc read of <node id>` resolved at check
-time; the table carries the Roc binding's node id directly. Qualified
-paths with no provenance (`Rlist.get`) pass unchecked: no local binder can
-capture them.
+time; the table carries the Roc binding's node id directly. A qualified
+path with no provenance must start at `Roc` or `Stdlib`; one to a module
+of the run carries its Module_value and must reach that module's export.
 
 **After the review (2026-12-11).** Generated reads and the emitter's own
 reads (loop calls, the fold's accumulator) are keyed by synthetic node ids
@@ -300,9 +300,10 @@ scoping differs from the walk, and why each is safe or fixed:
 scoping, with the fixtures (driver/name_fixtures.ml) that show the checker
 catches what it refused. A piece goes only once its fixtures are caught with
 it gone, one commit each; the corpus's .ml and .names stay byte-identical.
-**Done** (the delete-model branch): every row below is deleted, and
-main.exe refuses no capture at translate time; transpiled_trees.shale's
-names check is the only guard (docs/GATES.md).
+**Done** (the delete-model branch, its last row on pass-options): every
+row below is deleted, and main.exe refuses no capture at translate time;
+the names check is the only guard: in every transpile.shale run, and on
+the fixtures in gate 2 (docs/GATES.md).
 
 | piece | what it refused | proving fixtures |
 |---|---|---|
@@ -313,17 +314,11 @@ names check is the only guard (docs/GATES.md).
 | the module-level check's duplicates and Stdlib rule | two definitions with one OCaml name; one onto `not` | r7_p5_module_level, names_module_value_onto_not (new); r7_module_value_onto_ref_clean (the build refuses `ref`) |
 | Unqualified_renamed_name | the module's renamed `x` read unqualified | r7_p8_unqualified_renamed_call |
 | `resolve`: each read by its OCaml spelling (Name_collision) | every capture in plain lexical scope | r5_rename_onto_var, r6_two_vars_one_name, names_two_refs_one_name (new), r6_var_beside_own_qualified, r6_keyword_rename, r6_bare_rename, r7_p7_nominal_function, r7_guard_under_var, r7_assigned_under_plain, r7_for_item_over_var, r7_branch_over_var |
+| the `*_is_eq` rule (`name_resolution`'s and `refuse_module_name_collisions`), Name_collision itself and `name_collisions_refused` (pass-options) | a local or a definition spelled as a derived equality | names_local_is_eq, names_definition_is_eq (new: a declared union compared with a typed `==`, the derived text emitted as main.ml emits it) |
 
-Kept: the `*_is_eq` rule (a binding, or a definition, spelled as a derived
-equality the module calls): no fixture yet, since a derived equality needs a
-typed `==` in the fixture (types joined by span, and the module's derived
-functions emitted). Next: give name_fixtures.ml a module with a declared
-union, an f whose parameter has that type (a span on the `==` operand,
-typed through `Checked_types.index`), and `Emit.module_text ~derived
-~derived_names` as main.ml passes them; caught with a local spelled
-`<type>_is_eq`, clean with another name. Then this rule, Name_collision
-and `name_collisions_refused` (which gates this rule alone: Var_shadows_var, a Roc-side rule, is refused either way) go. The Roc side stays: `roc_reads`, `var_versions` and
-`vars_at_loops`, Var_shadows_var, `Names.read`'s target checks, and the
+Every piece of the model is gone. The Roc side stays: `roc_reads`,
+`var_versions` and `vars_at_loops`, Var_shadows_var (`name_resolution`'s
+`shadowing_vars`, its only refusal), `Names.read`'s target checks, and the
 spellings `generated_name` primes against.
 
 Still open: the walk is a model. A roc-ast mode exporting Can's

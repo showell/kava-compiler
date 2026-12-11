@@ -59,7 +59,6 @@ let environment () =
     totality = Totality.empty;
     named_arguments = Named_arguments.empty;
     current_definition = Translate.fresh_definition_state ();
-    name_collisions_refused = true;
   }
 
 (* f = |x| body, its text recorded: `let ` and the definition's text. *)

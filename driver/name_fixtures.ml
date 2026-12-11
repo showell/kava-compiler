@@ -1,9 +1,8 @@
 (* The names check's fixtures (docs/PLAN.md, "Checking the emitted OCaml"):
    each name capture a review found, as a Roc tree built by hand the way
-   the reader would give it, translated with the walk's collision refusals
-   off (`name_collisions_refused = false`, here only), so the emitter writes
-   the capturing OCaml and driver/check_names.exe must catch it; and beside
-   each, its near miss, which must check clean.
+   the reader would give it. The transpiler refuses no capture, so the
+   emitter writes the capturing OCaml and driver/check_names.exe must catch
+   it; and beside each, its near miss, which must check clean.
 
      name_fixtures.exe <out folder>
 
@@ -61,7 +60,7 @@ let stubs =
 
 (* Each fixture numbers its own nodes from here, so adding a fixture
    renumbers no other's. *)
-let first_fixture_id = !next_id
+let fixture_ids_after = !next_id
 
 (* f's parameters: x, c, xs, r and k, each a name the bodies read. *)
 let f body =
@@ -77,12 +76,24 @@ let weights =
     ("checked-u64-sub", 2); ("append-in-loop", 2); ("fragment", 8); ("unit-as-data", 2); ("bare-preposition-name", 1);
     ("record-as-named-arguments", 2); ("unread-field", 2); ("dec-as-int", 2); ("duplicate-shape", 2); ("string-builder-declined", 3) ]
 
-let environment renames =
+(* A node typed on its own line: [types] gives the line's checked type. *)
+let typed_node line shape =
+  incr next_id;
+  { id = !next_id; roc_kind = "fixture"; span = Some { Span.start = { line; column = 1 }; stop = { line; column = 2 } }; shape }
+
+let environment ~types ~declared renames =
   let table = Hashtbl.create 4 in
   List.iter (fun (k, v) -> Hashtbl.replace table k v) renames;
+  let records =
+    List.map
+      (fun (line, type_text) ->
+        { Checked_types.category = Checked_types.Expression; tag = "fixture";
+          span = Some { Span.start = { line; column = 1 }; stop = { line; column = 2 } }; type_text })
+      types
+  in
   {
     Translate.refusals = Refusal.collector ();
-    types = Checked_types.index [];
+    types = Checked_types.index records;
     names = { Names.renames = table };
     module_name = "M";
     record_aliases = [];
@@ -98,33 +109,48 @@ let environment renames =
     uses_let_star = false;
     cut_over = [];
     cut_over_shapes = Cut_over_shapes.empty;
-    equality_declared = [];
+    equality_declared = declared;
     equality_wanted = [];
     builders = String_builders.empty;
     totality = Totality.empty;
     named_arguments = Named_arguments.empty;
     current_definition = Translate.fresh_definition_state ();
-    name_collisions_refused = false;
   }
 
 (* [mutation]: a text the emitted OCaml must hold once, and the text of the
    same length it is replaced with: an emitter bug planted in the output (a
-   dropped binder), which the checker must catch. *)
-type fixture = { name : string; caught : bool; renames : (string * string) list; definitions : definition list; mutation : (string * string) option }
+   dropped binder), which the checker must catch. [type_declarations] are
+   the module's own types, [types] the checked types by line, and
+   [compared] the declared types whose derived equality the module holds. *)
+type fixture = {
+  name : string;
+  caught : bool;
+  renames : (string * string) list;
+  definitions : definition list;
+  mutation : (string * string) option;
+  type_declarations : type_declaration list;
+  types : (int * string) list;
+  compared : string list;
+}
+
+let untyped = ([], [], [])
 
 (* A repro and its near miss: [make binder] with the capturing binder, then
    with a harmless one. *)
 let pair ?(renames = fun _ -> []) ?(extra = fun _ -> []) name ~capturing ~harmless make =
   let one caught choice =
-    next_id := first_fixture_id;
-    { name = name ^ (if caught then "_caught" else "_clean"); caught; renames = renames choice; definitions = stubs @ extra choice @ [ f (make choice) ]; mutation = None }
+    next_id := fixture_ids_after;
+    { name = name ^ (if caught then "_caught" else "_clean"); caught; renames = renames choice; definitions = stubs @ extra choice @ [ f (make choice) ]; mutation = None;
+      type_declarations = []; types = []; compared = [] }
   in
   [ one true capturing; one false harmless ]
 
-(* A fixture written out: [definitions ()], beside the stubs. *)
-let single ?(renames = []) ?mutation ~caught name definitions =
-  next_id := first_fixture_id;
-  { name; caught; renames; mutation; definitions = stubs @ definitions () }
+(* One fixture, no near miss made beside it: [definitions ()], beside the
+   stubs. *)
+let unpaired ?(renames = []) ?mutation ?(typed = untyped) ~caught name definitions =
+  next_id := fixture_ids_after;
+  let type_declarations, types, compared = typed in
+  { name; caught; renames; mutation; definitions = stubs @ definitions (); type_declarations; types; compared }
 
 let while_loop condition statements = node (While { condition; body = block statements })
 let for_loop item items statements = node (For { item = node (Binding item); items; body = block statements })
@@ -228,25 +254,25 @@ let fixtures =
          form: `ref` then names a non-ref, and `:=` and `!` fail to type, so
          the build refuses it before the checker runs. Here the near miss
          only, a ref var beside M.helper renamed onto reference. *)
-      [ single "r7_module_value_onto_ref_clean" ~caught:false ~renames:[ ("M.helper", "reference") ] (fun () ->
+      [ unpaired "r7_module_value_onto_ref_clean" ~caught:false ~renames:[ ("M.helper", "reference") ] (fun () ->
             [ value_definition "helper" (text "a"); f (block [ var "$a" (variable "x"); set_in_if [ set "$a" (call "g" [ variable "$a" ]) ]; value (variable "$a") ]) ]) ];
       (* The translation-check review, A: a Roc name spelled as a generated
          one (loop_1, renamed onto first) read in a loop body took the loop
          function's label. Generated reads are keyed by the emitter's own
          nodes now: the read is the Roc's, and checks clean. *)
-      [ single "review_generated_spelling_clean" ~caught:false ~renames:[ ("loop_1", "first") ] (fun () ->
+      [ unpaired "review_generated_spelling_clean" ~caught:false ~renames:[ ("loop_1", "first") ] (fun () ->
             [ f (block [ bind "loop_1" (variable "x"); var "$y" (variable "x");
                          while_loop (variable "c") [ set "$y" (call "h2" [ variable "$y"; variable "loop_1" ]) ]; value (variable "$y") ]) ]) ];
       (* Review, B: alternatives binding one name; OCaml's or-pattern shares
          one ident, which the first alternative's node labels. *)
-      [ single "review_alternatives_clean" ~caught:false (fun () ->
+      [ unpaired "review_alternatives_clean" ~caught:false (fun () ->
             [ f (block [ value (node (Match { scrutinee = variable "r"; branches = [
                   { pattern = node (Alternatives [ node (Tag_pattern { tag = "Ok"; payloads = [ node (Binding "v") ] }); node (Tag_pattern { tag = "Err"; payloads = [ node (Binding "v") ] }) ]);
                     guard = None; body = call "h" [ variable "v" ] } ] })) ]) ]) ];
       (* Review, C: versions of a var. The assignment's binder dropped from
          the output (planted): `h(b)` then reads the stale first version. *)
       (let stale mutation name =
-         single name ~caught:(mutation <> None) ?mutation (fun () ->
+         unpaired name ~caught:(mutation <> None) ?mutation (fun () ->
              [ f (block [ var "$b" (variable "x"); set "$b" (call "g" [ variable "$b" ]); value (call "h" [ variable "$b" ]) ]) ])
        in
        [ stale (Some ("let b = (g (b)) in", "let _ = (g (b)) in")) "review_stale_version_caught"; stale None "review_stale_version_clean" ]);
@@ -254,7 +280,7 @@ let fixtures =
          scoping puts the local in its own body (Can.zig:10048, 10100): `let
          rec`. Planted: the `rec` dropped, so the call reaches the module's g. *)
       (let local_recursion mutation name =
-         single name ~caught:(mutation <> None) ?mutation (fun () ->
+         unpaired name ~caught:(mutation <> None) ?mutation (fun () ->
              [ f (block [ bind "g" (node (Lambda { parameters = [ node (Binding "n") ]; body = call "g" [ variable "n" ] })); value (call "g" [ variable "x" ]) ]) ])
        in
        [ local_recursion (Some ("let rec g = ", "let     g = ")) "review_local_recursion_caught"; local_recursion None "review_local_recursion_clean" ]);
@@ -272,6 +298,28 @@ let fixtures =
       pair "rv_dup_exported" ~renames:(fun target -> [ ("M.max_depth", target) ]) ~capturing:"limit" ~harmless:"depth_limit"
         ~extra:(fun _ -> [ value_definition "max_depth" (text "a"); value_definition "uses" (own_read "max_depth"); value_definition "limit" (text "b") ])
         (fun _ -> block [ value (variable "x") ]);
+      (* A derived equality: M.Kind compared with `==` gets `kind_is_eq`,
+         emitted before the definitions and called unqualified. A local
+         spelled kind_is_eq captures the call; a definition spelled so
+         hides the export. Each beside a near miss spelled kind_equal. *)
+      (let kind =
+         { type_declaration_span = None; named_for = None; type_name = "Kind"; type_parameters = [];
+           definition = node (Type_tag_union [ { tag_name = "On"; payload_types = [] }; { tag_name = "Off"; payload_types = [] } ]) }
+       in
+       let typed = ([ kind ], [ (7, "[Off, On]") ], [ "M.Kind" ]) in
+       let same body = definition "same" (function_type [ type_name "M.Kind"; type_name "M.Kind" ] (type_name "Bool")) [ "a"; "b" ] body in
+       let compare_kinds () = node (Binary { operator = Equal; left = typed_node 7 (Variable { qualifier = None; base = "a" }); right = variable "b" }) in
+       let always_true () = node (Lambda { parameters = [ node (Binding "v"); node (Binding "w") ]; body = node (Tag "True") }) in
+       let local name ~caught =
+         unpaired name ~caught ~typed (fun () -> [ same (block [ bind (if caught then "kind_is_eq" else "kind_equal") (always_true ()); value (compare_kinds ()) ]) ])
+       in
+       let top_level name ~caught =
+         unpaired name ~caught ~typed (fun () ->
+             [ same (compare_kinds ());
+               definition (if caught then "kind_is_eq" else "kind_equal") (function_type [ type_variable "a"; type_variable "b" ] (type_name "Bool")) [ "v"; "w" ] (node (Tag "True")) ])
+       in
+       [ local "names_local_is_eq_caught" ~caught:true; local "names_local_is_eq_clean" ~caught:false;
+         top_level "names_definition_is_eq_caught" ~caught:true; top_level "names_definition_is_eq_clean" ~caught:false ]);
       (* A Roc local spelled `not`. *)
       pair "names_roc_local_not" ~capturing:"not" ~harmless:"flip" (fun n ->
           block [ bind n (variable "h"); value (call "h2" [ call n [ variable "x" ]; node (Not (variable "c")) ]) ]);
@@ -289,9 +337,13 @@ let () =
     let expected =
       List.map
         (fun fixture ->
-          let environment = environment fixture.renames in
-          let m = { module_name = "M"; type_declarations = []; definitions = fixture.definitions; expects = 0; imports = [] } in
-          (match Emit.module_text environment ~roc_name:(fixture.name ^ ".roc") ~fragments:[] m with
+          let m = { module_name = "M"; type_declarations = fixture.type_declarations; definitions = fixture.definitions; expects = 0; imports = [] } in
+          let declared = Equality.declared_types [ m ] in
+          let environment = environment ~types:fixture.types ~declared fixture.renames in
+          let names = environment.names in
+          let from = Equality.Module "M" in
+          let derived = Equality.functions_text ~cut_over:[] ~from names declared fixture.compared in
+          (match Emit.module_text ?derived environment ~roc_name:(fixture.name ^ ".roc") ~fragments:[] m with
            | Some text ->
              let text, entries = Provenance.splice_names text in
              let text =

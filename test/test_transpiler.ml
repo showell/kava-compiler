@@ -69,7 +69,6 @@ let environment ?(types = []) ?(groups = []) () =
     totality = Totality.empty;
     named_arguments = Named_arguments.empty;
     current_definition = Translate.fresh_definition_state ();
-    name_collisions_refused = true;
   }
 
 let kinds (environment : Translate.environment) =
@@ -1537,8 +1536,6 @@ let () =
     let result = Translate.definition environment (function_definition "f" "x" body) in
     (kinds environment, Option.map (fun (first, second) -> first ^ second) result)
   in
-  let collision hidden hidden_by ocaml_name = Refusal.Name_collision { hidden; hidden_by; ocaml_name } in
-  let refused_alone kind (refusals, text) = refusals = [ kind ] && text = None in
   let translated_with needle (refusals, text) = refusals = [] && match text with Some t -> contains_text t needle | None -> false in
   (* (a) Two vars given one OCaml name. *)
   let two_shadowing b_target =
@@ -1592,30 +1589,11 @@ let () =
        resolved [] (node (Block [ var "$a" (variable "x"); value (node (Block [ var "$a" (variable "y"); value (variable "$a") ])); value (variable "$a") ]))
      in
      text = None && refusals = [ Refusal.Var_shadows_var "$a" ]);
-  check "with name_collisions_refused off (the fixtures'), still refused"
-    (let environment = { (environment ()) with name_collisions_refused = false } in
-     let shadowing = node (Block [ var "$a" (variable "x"); value (node (Block [ var "$a" (variable "y"); value (variable "$a") ])); value (variable "$a") ]) in
-     Translate.definition environment (function_definition "f" "x" shadowing) = None && kinds environment = [ Refusal.Var_shadows_var "$a" ]);
-  (* A derived equality of the module's own type is called unqualified
-     (`token_kind_is_eq`): a binding spelled `*_is_eq` would hide it. *)
+  (* A name spelled as a derived equality is no refusal: the names check
+     holds it (driver/name_fixtures.ml, names_local_is_eq and
+     names_definition_is_eq). *)
   let binds name = resolved [] (node (Block [ bind name (variable "x"); value (variable name) ])) in
-  check "a binding spelled token_is_eq: refused" (refused_alone (collision "token_is_eq (a derived equality)" "token_is_eq" "token_is_eq") (binds "token_is_eq"));
-  check "token_equal: translated" (translated_with "let token_equal = x in" (binds "token_equal"));
-  (* Names at module level: no two definitions, and no definition beside a
-     name the emitted text calls, share an OCaml name. *)
-  let value_definition name = { definition_span = None; definition_name = name; annotation = None; definition_value = node (String_literal [ Text name ]) } in
-  let module_refusals ?(derived_names = []) renames names =
-    let environment = environment () in
-    List.iter (fun (k, v) -> Hashtbl.replace environment.names.Names.renames k v) renames;
-    let m = { module_name = "M"; type_declarations = []; definitions = List.map value_definition names; expects = 0; imports = [] } in
-    let text = Emit.module_text ~derived_names environment ~roc_name:"M.roc" ~fragments:[] m in
-    (kinds environment, text)
-  in
-  let refused_module kind (refusals, _) = refusals = [ kind ] in
-  check "a definition named as a derived equality the module holds: refused"
-    (refused_module (collision "token_kind_is_eq (a derived equality)" "M.token_kind_is_eq" "token_kind_is_eq")
-       (module_refusals ~derived_names:[ "token_kind_is_eq" ] [] [ "token_kind_is_eq" ]));
-  check "one the module doesn't hold: translated" (fst (module_refusals ~derived_names:[ "token_is_eq" ] [] [ "token_kind_is_eq" ]) = []);
+  check "a binding spelled token_is_eq: translated" (translated_with "let token_is_eq = x in" (binds "token_is_eq"));
   (* The module's own renamed function read unqualified would be spelled
      by its Roc name, not its rename. *)
   let calls_advance callee = resolved [ ("M.advance", "next_state") ] (node (Block [ value (node (Call { callee; arguments = [ variable "x" ] })) ])) in
@@ -1623,7 +1601,8 @@ let () =
   check "a local advance read beside the rename: translated"
     (translated_with "(advance (x))"
        (resolved [ ("M.advance", "next_state") ] (node (Block [ bind "advance" (variable "g"); value (named_call "advance" [ variable "x" ]) ]))));
-  (* Each binder and read the walk knows, pinned: refused beside a near miss. *)
+  (* Each binder and read the walk knows: its near miss translated (the
+     captures are the names check's fixtures, driver/name_fixtures.ml). *)
   let calls_where_is_eq local =
     resolved [ ("M.Where.is_eq", "where_equal") ]
       (node (Block [ bind local (variable "x"); value (node (Call { callee = node (Variable { qualifier = Some "M.Where"; base = "is_eq" }); arguments = [ variable "a"; variable "b" ] })) ]))

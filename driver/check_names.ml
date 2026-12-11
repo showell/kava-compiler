@@ -12,7 +12,8 @@
      of it, and no later top-level binder hides that binder (a hidden
      export, which another module's read would reach);
    - a generated read reaches its own generated binder;
-   - a library name (`not`, `ref`, `raise`) reaches Stdlib;
+   - a Stdlib value the text calls unqualified (`not`, `ref`, `raise`)
+     reaches Stdlib;
    - a local identifier, read or binder, with no provenance fails, and so
      does an Unresolved one.
 

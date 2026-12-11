@@ -230,9 +230,9 @@ mismatch, on output that doesn't build, and on a generated .ml with no
 .names table. It costs about 3 s a run (the build; the check itself takes
 0.1 s). **This check is the only guard against a name capture**: main.exe
 no longer refuses captures at translate time (the walk's OCaml model was
-deleted on the delete-model branch); it refuses only a var shadowing a var,
-a local binding spelled `*_is_eq`, and a definition spelled as a derived
-equality the module holds. A qualified read of a module of the run carries
+deleted on the delete-model branch, its last rule, a name spelled as a
+derived equality, on pass-options); it refuses only a var shadowing a var,
+a Roc-side rule the order rules need. A qualified read of a module of the run carries
 its Module_value and must reach that module's export; an unlabelled
 qualified path must start at `Roc` or `Stdlib`; a later top-level binder
 hiding an earlier module value (a hidden export) fails.
@@ -242,7 +242,7 @@ it; so does transpiled_trees.shale) writes driver/name_fixtures.ml's
 fixtures, builds them with the support library, runs check_names on them,
 and holds them to the pinned list in its header: each capture caught by a
 read reaching the wrong binder (or a binder hiding an export), each near
-miss clean. It needs no Roc tool and costs about 3 s. With no generated
+miss clean (27 caught, 30 clean). It needs no Roc tool and costs about 3 s. With no generated
 module, it is the only gate that exercises the checker and the emitter's
 labels; the ~30 unit checks of the deleted refusals live on as these
 fixtures.

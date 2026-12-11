@@ -82,9 +82,10 @@ every layer so far is cut over and the transpiler is parked (docs/PLAN.md,
   Roc's scopes and gives each read its Roc binding (`roc_reads`,
   `var_versions`, `vars_at_loops`), which the emitted names are labelled
   with (provenance.ml); driver/check_names.exe, run by
-  scripts/transpiled_trees.shale, holds OCaml's resolution to them
-  (docs/PLAN.md, "Checking the emitted OCaml"). The walk itself refuses
-  only Var_shadows_var and a name spelled as a derived equality.
+  scripts/transpile.shale on every transpile and by
+  scripts/name_fixtures.shale on the fixtures (gate 2), holds OCaml's
+  resolution to them (docs/PLAN.md, "Checking the emitted OCaml"). The
+  walk itself refuses only Var_shadows_var.
 - **`?` and `return`**: `tail`, `tail_block`, `hoist` (the result
   position: `let*`, a `return` as the value, an if with the rest as its
   else, a value lifted to a Try); `Early_return` only where a trial of the

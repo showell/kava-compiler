@@ -21,12 +21,15 @@
 -- written to OUT_ML as its snake-case .ml (TokenLines -> token_lines.ml),
 -- and the run's shape census to OUT_ML/census.txt.
 --
--- Then the names check (docs/PLAN.md, "Checking the emitted OCaml"; the
--- only guard against a name capture, docs/GATES.md): OUT_ML's .ml files
--- are built in OUT/check with the support library and their context, and
--- driver/check_names.exe holds every identifier in them to the .names
--- table main.exe wrote beside each. A build failure, a mismatch, or an .ml
--- with no table stops the run. The context is compiler/'s modules the
+-- main.exe writes into OUT/staged, never into OUT_ML directly. Then the
+-- names check (docs/PLAN.md, "Checking the emitted OCaml"; the only guard
+-- against a name capture, docs/GATES.md): OUT_ML's .ml files with the
+-- staged ones over them are built in OUT/check with the support library
+-- and their context, and driver/check_names.exe holds every identifier in
+-- them to the .names table main.exe wrote beside each. Only when the check
+-- passes are the staged files copied into OUT_ML; a refusal, a build
+-- failure, a mismatch, or an .ml with no table stops the run and leaves
+-- OUT_ML as it was. The context is compiler/'s modules the
 -- output reads, transitively (never one the run wrote), or
 -- `context=<folder>`'s .ml and .mli files instead
 -- (scripts/transpiled_trees.shale passes the Roc-shaped lexer the
@@ -56,7 +59,11 @@ const PORT = arg("port", "port")
 const HAND_ONLY = {"compiler/front_end.ml", "compiler/shared_refusal.ml"}
 const OUT_ML = re_replace(re_replace(arg("out", "generated"), "^(\\./)+", ""), "/+$", "")
 const CONTEXT = arg("context", "")
-const FLAGS = "(flags (:standard -w +a-4-9-30-40-41-42-44-45-70 -warn-error +a))"
+const CHECK_FLAGS = "(flags (:standard -w +a-4-9-30-40-41-42-44-45-70 -warn-error +a))"
+-- What main.exe writes this run, before the names check passes.
+const STAGED = OUT .. "/staged"
+-- OUT_ML's files with the staged ones over them: what the check holds.
+const CANDIDATE = OUT .. "/candidate"
 
 -- The tool's first line, which must name the pinned Roc.
 function check_header(tool, out, words, pin)
@@ -81,9 +88,9 @@ function generated_modules()
   return found
 end
 
--- The names check of what this run wrote (see the header). [cut_over]:
--- the Roc modules read as context.
-function check_names(cut_over)
+-- Builds CANDIDATE with its context and runs the names check on it (see
+-- the header); stops the run on a build failure or a mismatch.
+function build_and_check_names()
   local build = OUT .. "/check"
   if exists(build) then remove_tree(build) end
   mkdir(build .. "/roc")
@@ -100,9 +107,9 @@ function check_names(cut_over)
     -- reads it (a cut-over module built over its re-transpiled
     -- dependency would not type).
     local texts = {}
-    for p in glob(OUT_ML .. "/*.ml") do push(texts, read(p)) end
+    for p in glob(CANDIDATE .. "/*.ml") do push(texts, read(p)) end
     local written = {}
-    for p in glob(OUT_ML .. "/*.ml") do written[basename(p)] = true end
+    for p in glob(CANDIDATE .. "/*.ml") do written[basename(p)] = true end
     local taken = {x = true}
     local grew = true
     while grew do
@@ -123,18 +130,25 @@ function check_names(cut_over)
       end
     end
   end
-  for p in glob(OUT_ML .. "/*.ml") do copy(p, build .. "/port/" .. basename(p)) end
-  replace(build .. "/port/dune", "; Scratch: the transpiler's output, for the names check (" .. WHO .. ").\n(library\n (name port)\n (wrapped false)\n (libraries roc)\n " .. FLAGS .. ")\n")
+  for p in glob(CANDIDATE .. "/*.ml") do copy(p, build .. "/port/" .. basename(p)) end
+  replace(build .. "/port/dune", "; Scratch: the transpiler's output, for the names check (" .. WHO .. ").\n(library\n (name port)\n (wrapped false)\n (libraries roc)\n " .. CHECK_FLAGS .. ")\n")
   copy("driver/check_names.ml", build .. "/driver/check_names.ml")
   copy("transpiler/provenance.ml", build .. "/driver/provenance.ml")
-  replace(build .. "/driver/dune", "(executable\n (name check_names)\n (modules provenance check_names)\n (libraries compiler-libs.common)\n " .. FLAGS .. ")\n")
+  replace(build .. "/driver/dune", "(executable\n (name check_names)\n (modules provenance check_names)\n (libraries compiler-libs.common)\n " .. CHECK_FLAGS .. ")\n")
   local built = run({"dune", "build", "--root", real(build), "./driver/check_names.exe", "@port/check"}, {timeout_ms = 300000, tail = 40, nice = 19})
   if built.code ~= 0 then print(built.out) fail(WHO .. ": the generated .ml files don't build, so their names can't be checked (above)") end
   local checked = run({"dune", "exec", "--root", real(build), "--no-build", "./driver/check_names.exe", "--",
-    real(build .. "/_build/default/port/.port.objs/byte"), real(OUT_ML)}, {timeout_ms = 120000, tail = 60})
+    real(build .. "/_build/default/port/.port.objs/byte"), real(CANDIDATE)}, {timeout_ms = 120000, tail = 60})
   print(checked.out)
-  if checked.code ~= 0 then fail(WHO .. ": the names check failed (above): a name in the output reaches the wrong binder, or has no table") end
+  if checked.code ~= 0 then fail(WHO .. ": the names check failed (above): a name in the output reaches the wrong binder, or has no table; " .. OUT_ML .. " is unchanged, the output is in " .. STAGED) end
   return nil
+end
+
+-- A fresh, empty folder at [p].
+function emptied(p)
+  if exists(p) then remove_tree(p) end
+  mkdir(p)
+  return p
 end
 
 function main()
@@ -149,6 +163,7 @@ function main()
   if not exists(roc_types) then fail(WHO .. ": no roc-types for the pinned Roc " .. pin .. " at " .. roc_types) end
   mkdir(OUT)
   mkdir(OUT_ML)
+  emptied(STAGED)
   local built = run({"dune", "build", "--root", ".", "./transpiler/main.exe"}, {timeout_ms = 300000, tail = 40, nice = 19})
   if built.code ~= 0 then print(built.out) fail(WHO .. ": dune build failed") end
   local types = run({real(roc_types), real(SOURCE .. "/" .. APP)}, {timeout_ms = 300000, whole = 200000000, nice = 19})
@@ -191,16 +206,24 @@ function main()
   -- One run of the transpiler over the whole layer: it writes each target
   -- module with no refusal, and equality.ml when the cut-over modules need one.
   local r = run({"dune", "exec", "--root", ".", "--no-build", "transpiler/main.exe", "--", real(OUT .. "/run.flat"),
-    real(OUT .. "/app.types"), real(PORT), pin, real(OUT_ML), join(cut_over, ","), join(modules, ",")}, {timeout_ms = 120000, tail = 100000})
+    real(OUT .. "/app.types"), real(PORT), pin, real(STAGED), join(cut_over, ","), join(modules, ",")}, {timeout_ms = 120000, tail = 100000})
   print(r.out)
-  if r.code ~= 0 then fail(WHO .. ": the transpiler wrote nothing for some module (above)") end
+  if r.code ~= 0 then fail(WHO .. ": the transpiler wrote nothing for some module (above); " .. OUT_ML .. " is unchanged, what it wrote is in " .. STAGED) end
   -- The shape census, one ranked list per run, beside the .ml files it
   -- describes, in the out folder; nothing holds it (the report it fed
   -- retired with its findings, docs/PLAN.md).
   local census = {}
   for l in lines(r.out) do if starts_with(l, "census: ") then push(census, sub(l, 9)) end end
-  replace(OUT_ML .. "/census.txt", CENSUS_HEADER .. join(census, "\n") .. "\n")
-  check_names(cut_over)
+  replace(STAGED .. "/census.txt", CENSUS_HEADER .. join(census, "\n") .. "\n")
+  emptied(CANDIDATE)
+  for p in glob(OUT_ML .. "/*.ml") do copy(p, CANDIDATE .. "/" .. basename(p)) end
+  for p in glob(OUT_ML .. "/*.names") do copy(p, CANDIDATE .. "/" .. basename(p)) end
+  for p in glob(STAGED .. "/*.ml") do copy(p, CANDIDATE .. "/" .. basename(p)) end
+  for p in glob(STAGED .. "/*.names") do copy(p, CANDIDATE .. "/" .. basename(p)) end
+  build_and_check_names()
+  -- Checked: the staged files join OUT_ML.
+  for p in glob(STAGED .. "/*") do copy(p, OUT_ML .. "/" .. basename(p)) end
+  print("transpile: the names check passed; " .. STAGED .. "'s files copied into " .. OUT_ML)
   return nil
 end
 

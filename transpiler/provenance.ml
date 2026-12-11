@@ -17,7 +17,7 @@ type t =
       (** a binder of the var whose `var` statement has node id [var], holding the value [version] gives it (the node of its `var` statement, an assignment, a loop's body or a fold's `for`); none for a ref, which holds every version *)
   | Roc_var_read of { var : int; version : int }  (** a read of that var where Roc's order gives it that version *)
   | Module_value of string
-      (** a module's top-level value, bound or read unqualified: `Parser.advance`, or a derived equality `Equality:Lexer.TokenKind` *)
+      (** a module's top-level value, bound or read unqualified: `Parser.advance`, or a derived equality `Lexer.TokenKind.derived_is_eq` *)
   | Generated_binder of int  (** a name the emitter binds on its own (`loop_1`, `value`), numbered once per binding *)
   | Generated_read of int  (** a read of the generated binding of that number *)
   | Stdlib_value of string  (** a Stdlib value the templates call unqualified: `Stdlib.not` *)
