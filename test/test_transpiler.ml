@@ -65,7 +65,7 @@ let environment ?(types = []) ?(groups = []) () =
     cut_over_shapes = Cut_over_shapes.empty;
     equality_declared = [];
     equality_wanted = [];
-    equality_structural = [];
+    structural_types = [];
     builders = String_builders.empty;
     totality = Totality.empty;
     named_arguments = Named_arguments.empty;
@@ -732,7 +732,7 @@ let () =
      check "a derived equality compares a `=` part with `( = )`, and none is written for that part"
        (contains_text text "kind_is_eq" && contains_text text "( = )" && not (contains_text text "inner_is_eq"))
    | None -> check "the derived equality is written" false);
-  let structural_compared = { compared with equality_structural = [ "Lex.Break" ]; equality_wanted = [] } in
+  let structural_compared = { compared with structural_types = [ "Lex.Break" ]; equality_wanted = [] } in
   let comparing operator =
     Translate.expression structural_compared
       (node (Binary { operator; left = node ~line:6 (Variable { qualifier = None; base = "a" }); right = variable "b" }))

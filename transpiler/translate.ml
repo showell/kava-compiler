@@ -90,7 +90,7 @@ type environment = {
   cut_over_shapes : Cut_over_shapes.t;  (** port/cut_over_shapes.txt: the cut-over records that hold fields in one *)
   equality_declared : Equality.declared list;  (** the run's declared types, for derived equality *)
   mutable equality_wanted : string list;  (** the declared types whose derived equality this module calls *)
-  equality_structural : string list;  (** the compared types `=` decides, as Equality.decide_structural found them *)
+  structural_types : string list;  (** the compared types `=` decides, as Equality.decide_structural found them *)
   builders : String_builders.t;  (** the run's string builders (string_builders.ml): Str fields that are Rbuilders *)
   totality : Totality.t;  (** the run's functions that never raise (totality.ml), for the order of evaluation *)
   named_arguments : Named_arguments.t;  (** the record parameters that are labelled arguments (named_arguments.ml) *)
@@ -632,7 +632,7 @@ let derived_equality environment (t : Checked_type.t) =
   | Some qualified ->
     if not (List.mem qualified environment.equality_wanted) then
       environment.equality_wanted <- environment.equality_wanted @ [ qualified ];
-    if List.mem qualified environment.equality_structural then Some Equality.structural_equality
+    if List.mem qualified environment.structural_types then Some Equality.structural_equality
     else Some (Equality.reference ~cut_over:environment.cut_over ~from:(Equality.Module environment.module_name) qualified)
 
 (* A record of one declared type where Roc's structural types let another
@@ -1858,7 +1858,7 @@ and result_position_value environment (e : expression) =
    an Err raises Fault with no handler; anything else leaves through the
    function's Early_return, of the Ok type, which needs [has_return]. *)
 and fault_return environment (returned : expression) =
-  if Faults.is_err returned then match result_position_value environment returned with Some text -> `Text text | None -> `Refused
+  if Faults.is_err_tag returned then match result_position_value environment returned with Some text -> `Text text | None -> `Refused
   else if not environment.current_definition.has_return then `Needs_handler
   else
     match result_position_value environment returned with

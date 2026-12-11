@@ -101,7 +101,7 @@ every layer so far is cut over and the transpiler is parked (docs/PLAN.md,
   a result position as `Faults.result_value` decides (Ok is its value, Err
   a raise of Fault, a raising call or a loop's next round itself), a
   raising function's `?` is its call and any other's `or_fault`,
-  `fault_return` a `return` (an Err, `Faults.is_err`, raises; anything else
+  `fault_return` a `return` (an Err, `Faults.is_err_tag`, raises; anything else
   outside a result position takes `Early_return` of the Ok type, which
   `Faults.takes_early_return` decides), `hoist` lifts nothing, and
   `definition` wraps a catching host and `fault_preamble` (emit.ml)

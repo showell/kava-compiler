@@ -264,7 +264,7 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
       cut_over_shapes = shapes;
       equality_declared = declared;
       equality_wanted = [];
-      equality_structural = structural;
+      structural_types = structural;
       builders;
       totality;
       named_arguments;

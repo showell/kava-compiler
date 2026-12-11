@@ -811,7 +811,7 @@ regenerate the parser layer and Resolve into scratch:
   `Faults.result_positions` collects what they name (for `returned_calls`,
   `takes_early_return` and the tail-recursion refusal). The raising-form
   decisions moved to faults.ml too: `takes_early_return` (was the probe's
-  Return_without_handler), `is_err` (the Err-return short cut) and
+  Return_without_handler), `is_err_tag` (the Err-return short cut) and
   `result_value` (Ok, Err, a raising call, the loop's next round, or
   `or_fault`); the fragment rule is `host_refusal`'s alone. Generated
   .ml and .names byte-identical. The unit tests pin the agreement: a

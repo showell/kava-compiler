@@ -224,7 +224,7 @@ let loop_round (loop : statement) loop_statements (next_round : expression) =
 (* What `result_positions` collects for a body, outside lambdas. *)
 type result_positions = {
   given : expression list;  (** the expressions whose own value is the result (Given), Roc's nodes only *)
-  returns_given : int list;  (** the `return` nodes (expressions and statements) whose value is in a result position *)
+  returns_in_position : int list;  (** the `return` nodes (expressions and statements) whose value is in a result position *)
 }
 
 (* The result positions of [body], walked through `result_step` and
@@ -233,12 +233,12 @@ type result_positions = {
    in the position (translate.ml: the block's var modes on top). *)
 let result_positions ~(scope : 'scope) ~(enter : 'scope -> statement list -> 'scope) ~(carries : 'scope -> statement -> bool)
     (body : expression) =
-  let given = ref [] and returns_given = ref [] in
+  let given = ref [] and returns_in_position = ref [] in
   let rec value scope (e : expression) =
     match result_step e with
     | Given -> given := e :: !given
     | Parenthesized_value inner -> value scope inner
-    | Returned_value returned -> returns_given := e.id :: !returns_given; value scope returned
+    | Returned_value returned -> returns_in_position := e.id :: !returns_in_position; value scope returned
     | Both_branches { then_branch; else_branch; _ } -> value scope then_branch; value scope else_branch
     | Every_branch { branches; _ } -> List.iter (fun (b : branch) -> value scope b.body) branches
     | Statements statements -> block (enter scope statements) statements
@@ -246,7 +246,7 @@ let result_positions ~(scope : 'scope) ~(enter : 'scope -> statement list -> 'sc
     match block_step ~carries:(carries scope) statements with
     | No_statements -> ()
     | Last_value last -> value scope last
-    | Return_statement (s, returned) -> returns_given := s.id :: !returns_given; value scope returned
+    | Return_statement (s, returned) -> returns_in_position := s.id :: !returns_in_position; value scope returned
     | Carried_loop { loop; loop_body; loop_statements; rest; _ } ->
       (* The next round is the emitter's own call, no Roc node: Unread
          stands for it, and is never collected. *)
@@ -262,7 +262,7 @@ let result_positions ~(scope : 'scope) ~(enter : 'scope -> statement list -> 'sc
   in
   value scope body;
   { given = List.rev (List.filter (fun (e : expression) -> match e.shape with Unread _ -> false | _ -> true) !given);
-    returns_given = List.rev !returns_given }
+    returns_in_position = List.rev !returns_in_position }
 
 (* Every `return`'s value outside lambdas, with the return's node id. *)
 let rec returns_outside_lambdas (e : expression) =
@@ -292,9 +292,9 @@ let returned_calls (body : expression) =
 
 (* Whether an expression, in a result position, is an `Err(...)`: the
    raising form raises it in place, at any `return`, needing no handler. *)
-let rec is_err (e : expression) =
+let rec is_err_tag (e : expression) =
   match e.shape with
-  | Parenthesized inner -> is_err inner
+  | Parenthesized inner -> is_err_tag inner
   | Call { callee = { shape = Tag "Err"; _ }; arguments = [ _ ] } -> true
   | _ -> false
 
@@ -304,12 +304,12 @@ let rec is_err (e : expression) =
 let takes_early_return ~scope ~enter ~carries body =
   let positions = result_positions ~scope ~enter ~carries body in
   List.exists
-    (fun (id, returned) -> (not (List.mem id positions.returns_given)) && not (is_err returned))
+    (fun (id, returned) -> (not (List.mem id positions.returns_in_position)) && not (is_err_tag returned))
     (returns_outside_lambdas body)
 
 (* How the raising form writes the value of [e], a Try in a result
    position. *)
-type result_value =
+type result_writing =
   | Ok_value of expression  (** `Ok(x)`: x *)
   | Raised of expression  (** `Err(e)`: `raise (Fault e)` *)
   | Itself of expression  (** a crash; a raising function's call; the loop's next round: as written *)
