@@ -1743,6 +1743,14 @@ let () =
     (let environment = { (options_environment ()) with declared_unions = [ ("M.postfix_no_step_stepped", [ "NoStep"; "Stepped" ]); ("M.other", [ "NoStep"; "Other" ]) ] } in
      translated environment (node (Tag "NoStep")) = None
      && kinds environment = [ Refusal.Option_tag_untyped { tag = "NoStep"; candidates = [ "M.postfix_no_step_stepped"; "M.other" ] } ]);
+  check "untyped, a tag two options share in one role: that role"
+    (let environment = { (options_environment ()) with declared_unions = [ ("M.postfix_no_step_stepped", [ "NoStep"; "Stepped" ]); ("M.other", [ "NoStep"; "Got" ]) ] } in
+     let environment = { environment with options = { Options.unions = environment.options.unions @ [ ("M.other", { Options.some_tag = "Got"; none_tag = "NoStep"; payload_type = step }) ] } } in
+     translated environment (node (Tag "NoStep")) = Some "None");
+  check "the record-literal forms are options.ml's: a tag built with a record literal"
+    (Options.inline_record_build (node (Call { callee = node (Tag "Local"); arguments = [ node (Record { base = None; fields = [] }) ] })) = Some "Local");
+  check "Ok built with a record literal is no inline record"
+    (Options.inline_record_build (node (Call { callee = node (Tag "Ok"); arguments = [ node (Record { base = None; fields = [] }) ] })) = None);
   let pattern_environment = options_environment () in
   check "a pattern's payload tag is Some"
     (Translate.pattern pattern_environment (node (Tag_pattern { tag = "Stepped"; payloads = [ node (Binding "s") ] })) = Some "Some (s)");

@@ -473,13 +473,11 @@ let constructor ?roc_type environment (node : _ located) tag =
   (* An option's tag (options.ml) is `Some` or `None`. *)
   let option_tag =
     match roc_type with
-    | Some t -> (match Options.tag environment.options ~roc_type:t tag with Some written -> Options.Option_tag written | None -> Options.Plain)
-    | None ->
-      let candidates = List.filter_map (fun (q, tags) -> if List.mem tag tags then Some q else None) environment.declared_unions in
-      Options.untyped environment.options ~candidates tag
+    | Some t -> (match Options.written_tag environment.options ~roc_type:t tag with Some written -> Options.Written written | None -> Options.Plain)
+    | None -> Options.untyped_tag environment.options ~declared_unions:environment.declared_unions tag
   in
   match option_tag with
-  | Options.Option_tag written -> Some written
+  | Options.Written written -> Some (Options.written_text written)
   | Options.Ambiguous_option candidates -> refuse environment node (Option_tag_untyped { tag; candidates })
   | Options.Plain ->
   match keyed with
@@ -830,7 +828,7 @@ let rec pattern ?expected ?builtin environment (p : pattern) : string option =
   | Wildcard -> Some "_"
   | Tag_pattern { tag = "True"; payloads = [] } -> Some "true"
   | Tag_pattern { tag = "False"; payloads = [] } -> Some "false"
-  | Tag_pattern { tag; payloads = [ ({ shape = Record_pattern fields; _ } as payload) ] } when tag <> "Ok" && tag <> "Err" ->
+  | Tag_pattern { tag; payloads = [ ({ shape = Record_pattern fields; _ } as payload) ] } when Options.inline_record_match p <> None ->
     (* A tag whose one payload is a record, inline or an alias's:
        `Local({ hops, index })` is `Local { hops = hops; index = index; _ }`;
        an alias's fields take its names (`While { while_test = test; ... }`). *)
@@ -1143,7 +1141,7 @@ let rec expression environment (e : expression) : string option =
   | Tag "False" -> Some "false"
   | Tag tag -> constructor ?roc_type:(expression_union environment e) environment e tag
   | Call { callee = { shape = Tag tag; _ }; arguments = [ { shape = Record { base = None; fields }; _ } ] }
-    when tag <> "Ok" && tag <> "Err" ->
+    when Options.inline_record_build e <> None ->
     (* A tag whose one payload is a record is OCaml's inline record. *)
     (* The payload's fields take its alias's names, as matching does. *)
     let roc_type =
@@ -2053,12 +2051,13 @@ let type_declaration environment (d : type_declaration) =
              fields)
       in
       Some ("{ " ^ String.concat "; " fields ^ " }")
-    | Type_tag_union _ when Options.declared environment.options (environment.module_name ^ "." ^ d.type_name) <> None ->
-      (* An option (options.ml): its payload's type. *)
-      let o = Option.get (Options.declared environment.options (environment.module_name ^ "." ^ d.type_name)) in
-      let* payload = type_text environment o.payload in
-      Some (payload ^ " option")
-    | Type_tag_union tags ->
+    | Type_tag_union tags -> (
+      match Options.find environment.options (environment.module_name ^ "." ^ d.type_name) with
+      | Some o ->
+        (* An option (options.ml): its payload's type. *)
+        let* payload = type_text environment o.payload_type in
+        Some (payload ^ " option")
+      | None ->
       (* A declared union's tags, through names.txt's `Module.Type:Tag` lines. *)
       let roc_type = environment.module_name ^ "." ^ d.type_name in
       let tag (t : tag_type) =
@@ -2069,7 +2068,7 @@ let type_declaration environment (d : type_declaration) =
         Some (if payloads = [] then name else name ^ " of " ^ String.concat " * " payloads)
       in
       let* tags = all (List.map tag tags) in
-      Some (String.concat " | " tags)
+      Some (String.concat " | " tags))
     | _ -> type_text environment d.definition
   in
   let body =

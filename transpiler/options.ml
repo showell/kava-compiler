@@ -21,7 +21,10 @@
    Then the type is `payload option` (an alias, so every place that names
    it keeps its name), the payload's tag is `Some` and the bare one `None`,
    in expressions and patterns alike. `decide` is the one entry; translate.ml
-   asks `declared` at a type declaration and `tag` at a constructor.
+   asks `find` at a type declaration, `written_tag` at a typed constructor
+   and `untyped_tag` at an untyped one. This module is also the one home of
+   the inline-record forms (`inline_record_build`, `inline_record_match`),
+   which translate.ml writes and an option can't take.
 
    Not here yet (docs/PLAN.md's design): the tags no code builds, and a Try
    whose error is one bare tag; a local Result of that shape is already an
@@ -31,7 +34,7 @@ open Syntax
 
 (* An option-shaped union: its tag with the payload, its bare tag, and the
    payload's type. *)
-type option_union = { some_tag : string; none_tag : string; payload : type_expression }
+type option_union = { some_tag : string; none_tag : string; payload_type : type_expression }
 
 type t = { unions : (string * option_union) list  (** by qualified Roc name, `Parser.postfix_no_step_stepped` *) }
 
@@ -42,7 +45,7 @@ let shape_of (tags : tag_type list) =
   match tags with
   | [ { tag_name = a; payload_types = [ payload ] }; { tag_name = b; payload_types = [] } ]
   | [ { tag_name = b; payload_types = [] }; { tag_name = a; payload_types = [ payload ] } ] ->
-    Some { some_tag = a; none_tag = b; payload }
+    Some { some_tag = a; none_tag = b; payload_type = payload }
   | _ -> None
 
 (* Every pattern under [p], [p] included. *)
@@ -69,20 +72,26 @@ let patterns_of (d : definition) =
       | _ -> [])
     (Reachability.subexpressions d.definition_value)
 
-(* The tags built or matched with a record literal as their one payload. *)
-let record_payload_tags (definitions : definition list) =
+(* A tag built with a record literal as its one payload (`Local({ hops,
+   index })`), which translate.ml writes as OCaml's inline record: the tag. *)
+let inline_record_build (e : expression) =
+  match e.shape with
+  | Call { callee = { shape = Tag tag; _ }; arguments = [ { shape = Record { base = None; _ }; _ } ] } when tag <> "Ok" && tag <> "Err" -> Some tag
+  | _ -> None
+
+(* A tag matched with a record pattern as its one payload, translate.ml's
+   inline record pattern: the tag. *)
+let inline_record_match (p : pattern) =
+  match p.shape with
+  | Tag_pattern { tag; payloads = [ { shape = Record_pattern _; _ } ] } when tag <> "Ok" && tag <> "Err" -> Some tag
+  | _ -> None
+
+(* The tags built or matched as inline records. *)
+let inline_record_tags (definitions : definition list) =
   List.concat_map
     (fun (d : definition) ->
-      List.filter_map
-        (fun (e : expression) ->
-          match e.shape with
-          | Call { callee = { shape = Tag tag; _ }; arguments = [ { shape = Record _; _ } ] } -> Some tag
-          | _ -> None)
-        (Reachability.subexpressions d.definition_value)
-      @ List.filter_map
-          (fun (p : pattern) ->
-            match p.shape with Tag_pattern { tag; payloads = [ { shape = Record_pattern _; _ } ] } -> Some tag | _ -> None)
-          (patterns_of d))
+      List.filter_map inline_record_build (Reachability.subexpressions d.definition_value)
+      @ List.filter_map inline_record_match (patterns_of d))
     definitions
 
 (* The declared unions a printer's expressions have as their checked type. *)
@@ -108,7 +117,7 @@ let decide ~compared ~declared ~cut_over ~printers ~(modules : (roc_module * Che
       (fun ((m : roc_module), index, reached) -> if List.mem m.module_name printers then printed_unions ~declared ~index reached else [])
       modules
   in
-  let record_tags = record_payload_tags (List.concat_map (fun (_, _, reached) -> reached) modules) in
+  let record_tags = inline_record_tags (List.concat_map (fun (_, _, reached) -> reached) modules) in
   let unions =
     List.concat_map
       (fun ((m : roc_module), _, _) ->
@@ -134,24 +143,31 @@ let decide ~compared ~declared ~cut_over ~printers ~(modules : (roc_module * Che
   { unions }
 
 (* The option a declared union is, if any. *)
-let declared t qualified = List.assoc_opt qualified t.unions
+let find t qualified = List.assoc_opt qualified t.unions
 
-(* A tag the checker gave no union, by the run's declared unions that have
-   it ([candidates], qualified): written as `Some` or `None` when its one
-   union is an option; refused when one of several is (which it belongs to
-   can't be told); else a plain constructor. *)
-type untyped = Option_tag of string | Ambiguous_option of string list | Plain
+(* An option's tag as the translation writes it. *)
+type written = Some_tag | None_tag
 
-let untyped t ~candidates tag =
-  match candidates with
-  | [ only ] -> (match declared t only with Some o when tag = o.some_tag -> Option_tag "Some" | Some o when tag = o.none_tag -> Option_tag "None" | _ -> Plain)
-  | many when List.exists (fun q -> declared t q <> None) many -> Ambiguous_option many
-  | _ -> Plain
+let written_text = function Some_tag -> "Some" | None_tag -> "None"
 
-(* What a tag of [roc_type] is written as: `Some` or `None` when its union
-   is an option. *)
-let tag t ~roc_type tag =
-  match declared t roc_type with
-  | Some o when tag = o.some_tag -> Some "Some"
-  | Some o when tag = o.none_tag -> Some "None"
+(* What a tag of [roc_type] is written as, when its union is an option. *)
+let written_tag t ~roc_type tag =
+  match find t roc_type with
+  | Some o when tag = o.some_tag -> Some Some_tag
+  | Some o when tag = o.none_tag -> Some None_tag
   | _ -> None
+
+(* A tag no one union was found for (no checked type, or a narrowing
+   several unions hold), read by the run's declared unions that have it
+   ([declared_unions]: each qualified, with its tags). *)
+type untyped_reading = Written of written | Ambiguous_option of string list | Plain
+
+let untyped_tag t ~declared_unions tag =
+  let candidates = List.filter_map (fun (q, tags) -> if List.mem tag tags then Some q else None) declared_unions in
+  let roles = List.map (fun q -> written_tag t ~roc_type:q tag) candidates in
+  match roles with
+  | Some role :: rest when List.for_all (fun r -> r = Some role) rest ->
+    (* One union, an option; or several, each an option giving the tag one role. *)
+    Written role
+  | _ when List.exists Option.is_some roles -> Ambiguous_option candidates
+  | _ -> Plain
