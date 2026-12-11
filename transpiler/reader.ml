@@ -88,6 +88,17 @@ let rec pattern context (node : Flat_tree.node) : pattern =
       | "field", [ bound ], Some name, Some "false" -> Some (name, pattern context bound)
       | _ -> None
     in
+    (* An open pattern, `{ class, .. }`: its `..` (a last field with no name,
+       binding nothing) reads as nothing. Every record pattern the
+       translation writes is OCaml's open `{ f = p; _ }` already, which
+       matches exactly the values Roc's open pattern matches. *)
+    let fields =
+      match List.rev fields with
+      | { kind = "field"; children = []; attributes; _ } :: before
+        when List.assoc_opt "rest" attributes = Some "true" && List.assoc_opt "name" attributes = None ->
+        List.rev before
+      | _ -> fields
+    in
     let read = List.map field fields in
     if List.mem None read then unread_pattern () else located node (Record_pattern (List.filter_map Fun.id read))
   | _ -> unread_pattern ()

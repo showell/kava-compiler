@@ -2713,5 +2713,22 @@ let () =
            contains_text why "the module's top-level g" && contains_text why "Roc's Can to the pattern at 3.6-3.7"
          | _ -> false))
     m;
+  (* An open record pattern, `{ class, .. }`: its `..` field reads as nothing. *)
+  let read_pattern node =
+    let refusals = Refusal.collector () in
+    let p = Reader.pattern { Reader.refusals } node in
+    (p, Refusal.all refusals)
+  in
+  let named_field name = flat ~attributes:[ ("name", name); ("rest", "false") ] "field" [] in
+  let rest_field = flat ~attributes:[ ("rest", "true") ] "field" [] in
+  let opened, refused = read_pattern (flat "p-record" [ named_field "hops"; rest_field ]) in
+  check "an open record pattern is read as its named fields"
+    (refused = [] && match opened.shape with Record_pattern [ ("hops", { shape = Binding "hops"; _ }) ] -> true | _ -> false);
+  check "and written as OCaml's open record pattern"
+    (match Translate.pattern ~expected:"t" (environment ()) opened with Some text -> contains_text text "{ hops = hops; _ }" | None -> false);
+  let _, refused = read_pattern (flat "p-record" [ rest_field; named_field "hops" ]) in
+  check "near miss: a `..` before the last field stays unread" (List.length refused = 1);
+  let _, refused = read_pattern (flat "p-record" [ named_field "hops"; flat ~attributes:[ ("name", "others"); ("rest", "true") ] "field" [] ]) in
+  check "near miss: a named rest (`..others`) stays unread" (List.length refused = 1);
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1
