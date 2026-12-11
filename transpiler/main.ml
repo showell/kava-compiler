@@ -175,6 +175,12 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
            (fun (_, (whole : Syntax.roc_module), _, _, _, reached, _, _, _) -> List.map (fun d -> (whole.module_name, d)) reached)
            prepared)
   in
+  (* The unions that are options (options.ml), decided once for the run. *)
+  let options =
+    Options.decide ~declared ~cut_over ~printers
+      ~modules:(List.map (fun (_, _, final, _, _, reached, _, _, index) -> (final, index, reached)) prepared)
+  in
+  List.iter (fun (q, (o : Options.option_union)) -> Printf.printf "option: %s (%s is Some, %s is None)\n" q o.some_tag o.none_tag) options.unions;
   let environment_for ?(builders = builders) ?(totality = Totality.empty) (final : Syntax.roc_module) refusals index =
     {
       Translate.refusals;
@@ -234,6 +240,7 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
       builders;
       totality;
       named_arguments;
+      options;
       current_definition = Translate.fresh_definition_state ();
     }
   in
@@ -277,6 +284,11 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
       List.concat_map (fun p -> if is_target p then (fst (translate p (Refusal.collector ()))).Translate.equality_wanted else []) prepared
     in
     match Equality.closure names declared (List.fold_left (fun acc q -> if List.mem q acc then acc else acc @ [ q ]) [] roots) with
+    | Ok needed when List.exists (fun q -> Options.declared options q <> None) needed ->
+      (* equality.ml derives a union's equality by its constructors, which an option has none of. *)
+      Printf.printf "equality: no derived equality for %s, which options.ml made an option\n"
+        (String.concat ", " (List.filter (fun q -> Options.declared options q <> None) needed));
+      exit 1
     | Ok needed when Cut_over_shapes.holders_among shapes needed = [] -> needed
     | Ok needed ->
       (* Equality.declared holds a holder's flat Roc fields, not its OCaml's. *)

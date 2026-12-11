@@ -91,6 +91,7 @@ type environment = {
   builders : String_builders.t;  (** the run's string builders (string_builders.ml): Str fields that are Rbuilders *)
   totality : Totality.t;  (** the run's functions that never raise (totality.ml), for the order of evaluation *)
   named_arguments : Named_arguments.t;  (** the record parameters that are labelled arguments (named_arguments.ml) *)
+  options : Options.t;  (** the run's unions that are options (options.ml) *)
   mutable current_definition : definition_state;  (** what one definition's translation keeps (`definition_state`) *)
 }
 
@@ -469,6 +470,18 @@ let constructor ?roc_type environment (node : _ located) tag =
   (* A tag two unions of one group share is renamed per union: names.txt's
      `Ast.ObjectPart:Spread object_spread`. *)
   let keyed = Option.map (fun t -> t ^ ":" ^ tag) roc_type in
+  (* An option's tag (options.ml) is `Some` or `None`. *)
+  let option_tag =
+    match roc_type with
+    | Some t -> (match Options.tag environment.options ~roc_type:t tag with Some written -> Options.Option_tag written | None -> Options.Plain)
+    | None ->
+      let candidates = List.filter_map (fun (q, tags) -> if List.mem tag tags then Some q else None) environment.declared_unions in
+      Options.untyped environment.options ~candidates tag
+  in
+  match option_tag with
+  | Options.Option_tag written -> Some written
+  | Options.Ambiguous_option candidates -> refuse environment node (Option_tag_untyped { tag; candidates })
+  | Options.Plain ->
   match keyed with
   | Some key when Names.is_renamed environment.names key ->
     let qualifier =
@@ -2040,6 +2053,11 @@ let type_declaration environment (d : type_declaration) =
              fields)
       in
       Some ("{ " ^ String.concat "; " fields ^ " }")
+    | Type_tag_union _ when Options.declared environment.options (environment.module_name ^ "." ^ d.type_name) <> None ->
+      (* An option (options.ml): its payload's type. *)
+      let o = Option.get (Options.declared environment.options (environment.module_name ^ "." ^ d.type_name)) in
+      let* payload = type_text environment o.payload in
+      Some (payload ^ " option")
     | Type_tag_union tags ->
       (* A declared union's tags, through names.txt's `Module.Type:Tag` lines. *)
       let roc_type = environment.module_name ^ "." ^ d.type_name in

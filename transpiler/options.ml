@@ -1,0 +1,152 @@
+(* Pass 3, options (docs/PLAN.md, "Passes from the hand cleanup"): an
+   anonymous union of two tags, one with a single payload and one bare, is
+   OCaml's `option`, decided once for the run.
+
+   The hand cleanup turned every such union into an option (postfix's
+   `No_step | Stepped of step` is `step option`; Ast's eight). This decides
+   which of the run's unions become one: a union becomes `payload option`
+   when
+
+   - it is anonymous: the transpiler named it (anonymous_types.ml,
+     local_records.ml), so no Roc name and no other module's hand code
+     depends on its constructors;
+   - it is declared in a module the run translates, not a cut-over one;
+   - it has exactly two tags, one with exactly one payload and one bare;
+   - no printer (port/printers.txt) holds a value of it: a printer prints
+     a tag's name, which an option no longer has;
+   - neither tag is ever built or matched with a record literal as its
+     payload (`Tag({ ... })`), which the translation writes as an inline
+     record, a form `Some` can't take.
+
+   Then the type is `payload option` (an alias, so every place that names
+   it keeps its name), the payload's tag is `Some` and the bare one `None`,
+   in expressions and patterns alike. `decide` is the one entry; translate.ml
+   asks `declared` at a type declaration and `tag` at a constructor.
+
+   Not here yet (docs/PLAN.md's design): the tags no code builds, and a Try
+   whose error is one bare tag; a local Result of that shape is already an
+   option (Checked_type.is_optional_result). *)
+
+open Syntax
+
+(* An option-shaped union: its tag with the payload, its bare tag, and the
+   payload's type. *)
+type option_union = { some_tag : string; none_tag : string; payload : type_expression }
+
+type t = { unions : (string * option_union) list  (** by qualified Roc name, `Parser.postfix_no_step_stepped` *) }
+
+let empty = { unions = [] }
+
+(* The two tags' roles, when the union has the shape. *)
+let shape_of (tags : tag_type list) =
+  match tags with
+  | [ { tag_name = a; payload_types = [ payload ] }; { tag_name = b; payload_types = [] } ]
+  | [ { tag_name = b; payload_types = [] }; { tag_name = a; payload_types = [ payload ] } ] ->
+    Some { some_tag = a; none_tag = b; payload }
+  | _ -> None
+
+(* Every pattern under [p], [p] included. *)
+let rec subpatterns (p : pattern) =
+  p
+  :: (match p.shape with
+     | Tag_pattern { payloads; _ } -> List.concat_map subpatterns payloads
+     | Tuple_pattern items | Alternatives items -> List.concat_map subpatterns items
+     | Record_pattern fields -> List.concat_map (fun (_, q) -> subpatterns q) fields
+     | _ -> [])
+
+(* The patterns a definition holds: branches', lambdas', lets' and fors'. *)
+let patterns_of (d : definition) =
+  List.concat_map
+    (fun (e : expression) ->
+      match e.shape with
+      | Match { branches; _ } -> List.concat_map (fun (b : branch) -> subpatterns b.pattern) branches
+      | Lambda { parameters; _ } -> List.concat_map subpatterns parameters
+      | Block statements ->
+        List.concat_map
+          (fun (s : statement) ->
+            match s.shape with Let { pattern; _ } -> subpatterns pattern | For { item; _ } -> subpatterns item | _ -> [])
+          statements
+      | _ -> [])
+    (Reachability.subexpressions d.definition_value)
+
+(* The tags built or matched with a record literal as their one payload. *)
+let record_payload_tags (definitions : definition list) =
+  List.concat_map
+    (fun (d : definition) ->
+      List.filter_map
+        (fun (e : expression) ->
+          match e.shape with
+          | Call { callee = { shape = Tag tag; _ }; arguments = [ { shape = Record _; _ } ] } -> Some tag
+          | _ -> None)
+        (Reachability.subexpressions d.definition_value)
+      @ List.filter_map
+          (fun (p : pattern) ->
+            match p.shape with Tag_pattern { tag; payloads = [ { shape = Record_pattern _; _ } ] } -> Some tag | _ -> None)
+          (patterns_of d))
+    definitions
+
+(* The declared unions a printer's expressions have as their checked type. *)
+let printed_unions ~declared ~(index : Checked_types.index) (definitions : definition list) =
+  List.filter_map
+    (fun (e : expression) ->
+      match Option.bind e.span (Checked_types.expression_type index) with
+      | Some (Checked_type.Named n) when String.contains n '.' -> Some n
+      | Some (Checked_type.Tag_union _ as t) -> Equality.resolve declared t
+      | _ -> None)
+    (List.concat_map (fun (d : definition) -> Reachability.subexpressions d.definition_value) definitions)
+
+(* [modules]: each module of the run, with its checked types and its reached
+   definitions; [declared]: the run's declared types, the anonymous ones
+   named; [printers]: port/printers.txt's modules. *)
+let decide ~declared ~cut_over ~printers ~(modules : (roc_module * Checked_types.index * definition list) list) =
+  let printed =
+    List.concat_map
+      (fun ((m : roc_module), index, reached) -> if List.mem m.module_name printers then printed_unions ~declared ~index reached else [])
+      modules
+  in
+  let record_tags = record_payload_tags (List.concat_map (fun (_, _, reached) -> reached) modules) in
+  let unions =
+    List.concat_map
+      (fun ((m : roc_module), _, _) ->
+        if List.mem m.module_name cut_over then []
+        else
+          List.filter_map
+            (fun (d : type_declaration) ->
+              let qualified = m.module_name ^ "." ^ d.type_name in
+              match (d.named_for, d.definition.shape) with
+              | Some _, Type_tag_union tags -> (
+                match shape_of tags with
+                | Some o
+                  when (not (List.mem qualified printed))
+                       && (not (List.mem o.some_tag record_tags))
+                       && not (List.mem o.none_tag record_tags) ->
+                  Some (qualified, o)
+                | _ -> None)
+              | _ -> None)
+            m.type_declarations)
+      modules
+  in
+  { unions }
+
+(* The option a declared union is, if any. *)
+let declared t qualified = List.assoc_opt qualified t.unions
+
+(* A tag the checker gave no union, by the run's declared unions that have
+   it ([candidates], qualified): written as `Some` or `None` when its one
+   union is an option; refused when one of several is (which it belongs to
+   can't be told); else a plain constructor. *)
+type untyped = Option_tag of string | Ambiguous_option of string list | Plain
+
+let untyped t ~candidates tag =
+  match candidates with
+  | [ only ] -> (match declared t only with Some o when tag = o.some_tag -> Option_tag "Some" | Some o when tag = o.none_tag -> Option_tag "None" | _ -> Plain)
+  | many when List.exists (fun q -> declared t q <> None) many -> Ambiguous_option many
+  | _ -> Plain
+
+(* What a tag of [roc_type] is written as: `Some` or `None` when its union
+   is an option. *)
+let tag t ~roc_type tag =
+  match declared t roc_type with
+  | Some o when tag = o.some_tag -> Some "Some"
+  | Some o when tag = o.none_tag -> Some "None"
+  | _ -> None

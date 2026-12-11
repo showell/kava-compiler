@@ -58,6 +58,7 @@ let environment () =
     builders = String_builders.empty;
     totality = Totality.empty;
     named_arguments = Named_arguments.empty;
+    options = Options.empty;
     current_definition = Translate.fresh_definition_state ();
   }
 

@@ -26,7 +26,7 @@ let node ?(line = 0) shape =
 
 let weights =
   [ ("keyword-rename", 1); ("long-function", 4); ("deep-nesting", 3); ("return-exception", 1);
-    ("default-on-missing", 3); ("checked-u64-sub", 2); ("append-in-loop", 2); ("fragment", 8); ("unit-as-data", 2); ("bare-preposition-name", 1); ("record-as-named-arguments", 2); ("unread-field", 2); ("dec-as-int", 2); ("duplicate-shape", 2); ("string-builder-declined", 3) ]
+    ("default-on-missing", 3); ("checked-u64-sub", 2); ("append-in-loop", 2); ("fragment", 8); ("unit-as-data", 2); ("bare-preposition-name", 1); ("record-as-named-arguments", 2); ("unread-field", 2); ("dec-as-int", 2); ("duplicate-shape", 2); ("string-builder-declined", 3); ("anonymous-union-type", 2) ]
 
 (* An environment for module M; [types] are `(line, checked type)` pairs. *)
 let environment ?(types = []) ?(groups = []) () =
@@ -68,6 +68,7 @@ let environment ?(types = []) ?(groups = []) () =
     builders = String_builders.empty;
     totality = Totality.empty;
     named_arguments = Named_arguments.empty;
+    options = Options.empty;
     current_definition = Translate.fresh_definition_state ();
   }
 
@@ -1673,5 +1674,71 @@ let () =
   in
   check "k = |n| k(n): let rec" (translated_with "let rec k = " (local_lambda "k"));
   check "k = |n| g(n): a plain let" (let _, text = local_lambda "g" in match text with Some t -> contains_text t "let k = " && not (contains_text t "let rec") | None -> false);
+  (* Pass 3, options (options.ml): which unions are options, each beside a near miss. *)
+  let anonymous ?(named_for = Some "a place") name tags =
+    { type_declaration_span = None; named_for; type_name = name; type_parameters = [];
+      definition = node (Type_tag_union (List.map (fun (tag, payloads) -> { tag_name = tag; payload_types = payloads }) tags)) }
+  in
+  let step = node (Type_name "Ast.Step") in
+  let options_of ?(module_name = "P") ?(cut_over = []) ?(printers = []) ?(reached = []) ?(printer_types = []) decls =
+    let m = { module_name; type_declarations = decls; definitions = []; expects = 0; imports = [] } in
+    let printer = { module_name = "Lines"; type_declarations = []; definitions = []; expects = 0; imports = [] } in
+    let printer_index = (environment ~types:printer_types ()).types in
+    let options =
+      Options.decide ~declared:(Equality.declared_types [ m ]) ~cut_over ~printers
+        ~modules:[ (m, Checked_types.index [], reached); (printer, printer_index, if printer_types = [] then [] else [ { definition_span = None; definition_name = "print"; annotation = None; definition_value = node ~line:3 (Variable { qualifier = None; base = "u" }) } ]) ]
+    in
+    List.map fst options.unions
+  in
+  let postfix = anonymous "postfix_no_step_stepped" [ ("NoStep", []); ("Stepped", [ step ]) ] in
+  check "a two-tag union, one payload and one bare: an option" (options_of [ postfix ] = [ "P.postfix_no_step_stepped" ]);
+  check "its tags in either order" (options_of [ anonymous "u" [ ("Stepped", [ step ]); ("NoStep", []) ] ] = [ "P.u" ]);
+  check "three tags: none" (options_of [ anonymous "u" [ ("A", []); ("B", [ step ]); ("C", []) ] ] = []);
+  check "both with a payload: none" (options_of [ anonymous "u" [ ("A", [ step ]); ("B", [ step ]) ] ] = []);
+  check "both bare: none" (options_of [ anonymous "u" [ ("A", []); ("B", []) ] ] = []);
+  check "a payload of two: none" (options_of [ anonymous "u" [ ("A", []); ("B", [ step; step ]) ] ] = []);
+  check "a union the Roc names (not anonymous): none" (options_of [ anonymous ~named_for:None "u" [ ("NoStep", []); ("Stepped", [ step ]) ] ] = []);
+  check "in a cut-over module: none" (options_of ~cut_over:[ "P" ] [ postfix ] = []);
+  check "a printer holds a value of it: none"
+    (options_of ~printers:[ "Lines" ] ~printer_types:[ (3, "[NoStep, Stepped(Ast.Step)]") ] [ postfix ] = []);
+  check "a printer holding another type: an option"
+    (options_of ~printers:[ "Lines" ] ~printer_types:[ (3, "Str") ] [ postfix ] = [ "P.postfix_no_step_stepped" ]);
+  let built_with argument = [ { definition_span = None; definition_name = "g"; annotation = None; definition_value = node (Call { callee = node (Tag "Stepped"); arguments = [ argument ] }) } ] in
+  check "a tag built with a record literal: none" (options_of ~reached:(built_with (node (Record { base = None; fields = [] }))) [ postfix ] = []);
+  check "built with a plain value: an option" (options_of ~reached:(built_with (variable "s")) [ postfix ] = [ "P.postfix_no_step_stepped" ]);
+  let matched_with payload =
+    [ { definition_span = None; definition_name = "g"; annotation = None;
+        definition_value = node (Match { scrutinee = variable "x"; branches = [ { pattern = node (Tag_pattern { tag = "Stepped"; payloads = [ payload ] }); guard = None; body = variable "x" } ] }) } ]
+  in
+  check "a tag matched with a record pattern: none" (options_of ~reached:(matched_with (node (Record_pattern []))) [ postfix ] = []);
+  check "matched with a binding: an option" (options_of ~reached:(matched_with (node (Binding "s"))) [ postfix ] = [ "P.postfix_no_step_stepped" ]);
+  (* The translation consults the decision. *)
+  let options_environment ?(types = []) () =
+    let m = { module_name = "M"; type_declarations = [ postfix ]; definitions = []; expects = 0; imports = [] } in
+    let declared = Equality.declared_types [ m ] in
+    { (environment ~types ()) with
+      equality_declared = declared;
+      declared_unions = [ ("M.postfix_no_step_stepped", [ "NoStep"; "Stepped" ]) ];
+      options = Options.decide ~declared ~cut_over:[] ~printers:[] ~modules:[ (m, Checked_types.index [], []) ] }
+  in
+  let union_text = "[NoStep, Stepped(Ast.Step)]" in
+  let translated environment e = Translate.expression environment e in
+  check "the payload's tag is Some"
+    (translated (options_environment ~types:[ (5, union_text) ] ()) (node ~line:5 (Call { callee = node (Tag "Stepped"); arguments = [ variable "s" ] })) = Some "Some (s)");
+  check "the bare tag is None" (translated (options_environment ~types:[ (5, union_text) ] ()) (node ~line:5 (Tag "NoStep")) = Some "None");
+  check "untyped, the tag's one union decides" (translated (options_environment ()) (node (Tag "NoStep")) = Some "None");
+  check "the declaration is the payload's option"
+    (Translate.type_declaration (options_environment ()) postfix
+     |> Option.map (fun text -> contains_text text "postfix_no_step_stepped = " && contains_text text "Ast.step option" && not (contains_text text "Stepped"))
+     = Some true);
+  check "a union that is no option keeps its constructors"
+    (translated (environment ~types:[ (5, union_text) ] ()) (node ~line:5 (Tag "NoStep")) = Some "No_step");
+  check "untyped, a tag an option and another union share: refused"
+    (let environment = { (options_environment ()) with declared_unions = [ ("M.postfix_no_step_stepped", [ "NoStep"; "Stepped" ]); ("M.other", [ "NoStep"; "Other" ]) ] } in
+     translated environment (node (Tag "NoStep")) = None
+     && kinds environment = [ Refusal.Option_tag_untyped { tag = "NoStep"; candidates = [ "M.postfix_no_step_stepped"; "M.other" ] } ]);
+  let pattern_environment = options_environment () in
+  check "a pattern's payload tag is Some"
+    (Translate.pattern pattern_environment (node (Tag_pattern { tag = "Stepped"; payloads = [ node (Binding "s") ] })) = Some "Some (s)");
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1
