@@ -96,6 +96,7 @@ type environment = {
   named_arguments : Named_arguments.t;  (** the record parameters that are labelled arguments (named_arguments.ml) *)
   options : Options.t;  (** the run's unions that are options (options.ml) *)
   faults : Faults.t;  (** the run's functions whose Err raises Fault (faults.ml) *)
+  counts : Counts.t;  (** the count additions written as OCaml's `+` (counts.ml) *)
   mutable current_definition : definition_state;  (** what one definition's translation keeps (`definition_state`) *)
 }
 
@@ -1012,6 +1013,16 @@ let method_builtin environment (e : expression) =
     | _ -> None)
   | _ -> None
 
+(* Whether [e] is a count addition counts.ml writes as OCaml's `+`: by its
+   left operand's number type, as the Binary case reads it. *)
+let count_addition environment (e : expression) =
+  match e.shape with
+  | Binary { operator = Plus; left; _ } -> (
+    match value_type environment left with
+    | Some (Named t) -> ( match number_module t with Some library -> Counts.native environment.counts ~library e | None -> false)
+    | _ -> false)
+  | _ -> false
+
 (* What totality.ml needs of the types: a method call's builtin, and the
    equality an `==` on [left]'s type uses (as the Binary case below
    translates it). *)
@@ -1023,7 +1034,7 @@ let totality_typed environment =
     | Some (Named t) when String.contains t '.' && nominal_function environment t "is_eq" <> None -> Calls { qualifier = Some t; base = "is_eq" }
     | _ -> Unknown
   in
-  { Totality.method_builtin = method_builtin environment; equality }
+  { Totality.method_builtin = method_builtin environment; equality; native_addition = count_addition environment }
 
 (* Roc evaluates operands left to right, and OCaml's arguments right to
    left: the operands Totality.operand_binding_flags names (two or more that
@@ -1432,7 +1443,10 @@ let rec expression environment (e : expression) : string option =
       in
       let lets, texts = in_source_order environment [ left; right ] [ left_text; right_text ] in
       let call =
-        Printf.sprintf "%s.%s %s %s" library function_name (parenthesized (List.nth texts 0)) (parenthesized (List.nth texts 1))
+        if count_addition environment e then
+          (* A count addition (counts.ml): OCaml's `+`, exact below 2^62. *)
+          Printf.sprintf "%s + %s" (parenthesized (List.nth texts 0)) (parenthesized (List.nth texts 1))
+        else Printf.sprintf "%s.%s %s %s" library function_name (parenthesized (List.nth texts 0)) (parenthesized (List.nth texts 1))
       in
       Some (note ^ with_lets lets (if operator = Not_equal then Provenance.stdlib "not" ^ " (" ^ call ^ ")" else parenthesized call)))
   | Not inner ->

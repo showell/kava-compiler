@@ -115,9 +115,11 @@ let total_builtins =
    counted as raising). *)
 type equality = Primitive | Calls of name | Unknown
 
-type typed = { method_builtin : expression -> string option; equality : expression -> equality }
+(* [native_addition]: whether a `+` is a count addition written as OCaml's
+   own `+`, which never raises (counts.ml). *)
+type typed = { method_builtin : expression -> string option; equality : expression -> equality; native_addition : expression -> bool }
 
-let untyped = { method_builtin = (fun _ -> None); equality = (fun _ -> Unknown) }
+let untyped = { method_builtin = (fun _ -> None); equality = (fun _ -> Unknown); native_addition = (fun _ -> false) }
 
 (* Whether evaluating [e] may raise, with [total] the functions known never
    to and [typed] what the types say (`typed`, above). [inside_function]:
@@ -152,6 +154,7 @@ let rec raises ?(hoisted = fun _ -> false) ~total ~typed ~inside_function (e : e
   match e.shape with
   | Integer _ | Fraction _ | Character _ | Variable _ | Tag _ | Unread _ -> false
   | Lambda { body; _ } -> inside_function && again ~inside_function body
+  | Binary { operator = Plus; left; right } when typed.native_addition e -> any [ left; right ]
   | Binary { operator = Plus | Minus | Times; _ } | Negate _ | Crash _ -> true
   | Method_call { receiver; arguments; _ } -> builtin_raises (typed.method_builtin e) (receiver :: arguments)
   | Binary { operator = Equal | Not_equal; left = { shape = Tuple lefts; _ }; right = { shape = Tuple rights; _ } } ->

@@ -883,6 +883,20 @@ measure.
   The stale names.txt key `jump_after_label_label` is fixed there.
 - *Native ints* (decision 4), additions on counts and indices only, would
   also let Resolve's `frame` become total and clear most of its 64 lets.
+  **Built** (the passes-finish branch): `transpiler/counts.ml`,
+  `Counts.decide`, once a run; translate.ml writes and totality.ml reads
+  its `Counts.native`. A counter is a `var` that starts at an integer
+  literal of at most 2^31 and is only ever assigned itself plus 1; its
+  `$x + 1` of U64 or I64 is OCaml's `+` (exact: reaching 2^62 takes about
+  4.6e18 steps) and total. Record fields decline (code the run doesn't
+  see can build a record). In the harness: NumberText.leading_zero_count
+  `$i`, ParserBasics.label_number `$at`, Resolve.frame `$at`, Resolve.slot
+  `$hops` (and Parser.switch_statement's `$defaults`, a Dec, which only
+  U64 and I64 take); ParserBasics.matching_close's `$i` (starts at a
+  field) and `$depth` (also decremented) declined. `U64.` 48 to 44;
+  Resolve's 64 lets stay, since `frame` subtracts (a subtraction is no
+  addition, and below 0 it must crash as Roc does). The number-divergence
+  report counts compiler/ only, so it is unchanged (13 sites).
 
 ## Handoff: the parser layer, step 6 onward (2026-12-10)
 

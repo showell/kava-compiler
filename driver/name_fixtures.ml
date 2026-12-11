@@ -117,6 +117,7 @@ let environment ~types ~declared renames =
     named_arguments = Named_arguments.empty;
     options = Options.empty;
     faults = Faults.empty;
+    counts = Counts.empty;
     current_definition = Translate.fresh_definition_state ();
   }
 

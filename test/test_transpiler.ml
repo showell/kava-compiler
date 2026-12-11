@@ -71,6 +71,7 @@ let environment ?(types = []) ?(groups = []) () =
     named_arguments = Named_arguments.empty;
     options = Options.empty;
     faults = Faults.empty;
+    counts = Counts.empty;
     current_definition = Translate.fresh_definition_state ();
   }
 
@@ -2162,5 +2163,37 @@ let () =
     (contains_text text "let evaluated_1 = (f (a)) in\nlet evaluated_2 = (f (b)) in");
   check "near miss: one faulting operand beside a plain one binds nothing"
     (not (contains_text (Option.value ~default:"" (Translate.expression (fault_environment ~totality:total ()) (pair "a" (variable "b")))) "evaluated_"));
+  (* Native ints for counts (counts.ml), each rule beside its near miss. *)
+  let plus_one name = node (Binary { operator = Plus; left = variable name; right = node (Integer "1") }) in
+  let counted ?(start = node (Integer "0")) ?assigned () =
+    let increment = plus_one "$i" in
+    let assigned = Option.value assigned ~default:increment in
+    let body =
+      node
+        (Block
+           [ node (Var { variable = "$i"; initial = start });
+             node (Assign { variable = "$i"; assigned });
+             node (Expression_statement (variable "$i")) ])
+    in
+    (increment, Counts.decide ~definitions:[ ("M", function_definition "f" "x" body) ])
+  in
+  let increment, t = counted () in
+  check "a var from 0, only `+ 1`: its addition is native for U64 and I64"
+    (Counts.native t ~library:"U64" increment && Counts.native t ~library:"I64" increment && t.counters = [ ("M.f", "$i") ]);
+  check "near miss: U8 keeps its checked plus (its bound is 255)" (not (Counts.native t ~library:"U8" increment));
+  let increment, t = counted ~start:(variable "x") () in
+  check "a var that starts at a parameter keeps the checked plus"
+    (not (Counts.native t ~library:"U64" increment) && List.map fst t.declined = [ "M.f $i" ]);
+  let increment, t = counted ~start:(node (Integer "4294967296")) () in
+  check "a var that starts past 2^31 keeps it" (not (Counts.native t ~library:"U64" increment));
+  let increment, t = counted ~start:(node (Integer "2147483648")) () in
+  check "near miss: a start of exactly 2^31 is a counter" (Counts.native t ~library:"U64" increment);
+  let increment, t = counted ~assigned:(node (Binary { operator = Plus; left = variable "$i"; right = node (Integer "2") })) () in
+  check "a var also assigned `+ 2` keeps it" (not (Counts.native t ~library:"U64" increment));
+  let increment, t = counted ~assigned:(node (Binary { operator = Plus; left = variable "$i"; right = variable "x" })) () in
+  check "a var also assigned `+ x` keeps it" (not (Counts.native t ~library:"U64" increment));
+  check "a count addition never raises (Totality reads native_addition)"
+    (not (Totality.may_raise Totality.empty ~typed:{ Totality.untyped with native_addition = (fun _ -> true) } (plus_one "$i")));
+  check "near miss: any other `+` may raise" (Totality.may_raise Totality.empty ~typed:Totality.untyped (plus_one "$i"));
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1
