@@ -53,6 +53,7 @@ type kind =
   | Ambiguous_shape of string list  (** the declared types an anonymous shape could be *)
   | Grouped_field of string  (** the cut-over record whose OCaml holds the field inside another *)
   | Twin_of_cut_over of string  (** the cut-over type a declared record has the fields of *)
+  | Private_name_bound of string  (** a file-level definition's name, which a pattern in the module binds too *)
 
 let place_text = function
   | In_type -> "a type"
@@ -114,6 +115,7 @@ let kind_text = function
   | Unannotated_function -> "a function with no annotation"
   | Grouped_field holder -> "a pattern or record update on fields " ^ holder ^ " holds inside one field"
   | Twin_of_cut_over cut_over -> "a record with the fields of the cut-over " ^ cut_over
+  | Private_name_bound name -> "a pattern binding " ^ name ^ ", the name of a file-level definition of its module"
 
 let needed = function
   | Unread _ -> "a reading in transpiler/reader.ml for this node kind or arrangement"
@@ -161,6 +163,7 @@ let needed = function
   | Unannotated_function -> "an annotation in the Roc, which gives the OCaml its types"
   | Grouped_field _ -> "a rule in translate.ml for the grouped field here (port/cut_over_shapes.txt)"
   | Twin_of_cut_over _ -> "a `Type is Type` line in port/cut_over_shapes.txt, or a record of other fields"
+  | Private_name_bound _ -> "none by design: one of the two renamed in the Roc, so an unqualified read names one definition"
 
 type t = {
   kind : kind;

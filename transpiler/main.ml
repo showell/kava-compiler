@@ -327,7 +327,9 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
   List.iter (fun (key, why) -> Printf.printf "fault result kept: %s: %s\n" key why) faults.results_kept;
   let translate ?builders ?options ?structural ?derived (path, _, final, _, _, _, _, _, index) refusals =
     let environment = environment_for ?builders ?options ?structural ~totality final refusals index in
-    let text = Emit.module_text ?derived environment ~roc_name:("js/roc/" ^ Filename.basename path) ~fragments final in
+    (* `js/roc/Parser.roc`, `kava/roc/KavaTypes.roc`: the source's folder and its file. *)
+    let roc_name = Filename.concat (Filename.basename (Filename.dirname (Filename.dirname path))) (Filename.concat "roc" (Filename.basename path)) in
+    let text = Emit.module_text ?derived environment ~roc_name ~fragments final in
     (environment, text)
   in
   let is_target (_, (whole : Syntax.roc_module), _, _, _, _, _, _, _) = List.mem whole.module_name targets in

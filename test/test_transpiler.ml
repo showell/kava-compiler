@@ -2254,5 +2254,56 @@ let () =
   check "a count addition never raises (Totality reads native_addition)"
     (not (Totality.may_raise Totality.empty ~typed:{ Totality.untyped with native_addition = (fun _ -> true) } (plus_one "$i")));
   check "near miss: any other `+` may raise" (Totality.may_raise Totality.empty ~typed:Totality.untyped (plus_one "$i"));
+  (* The reader: a module's file-level definitions, after its `.{ }`. *)
+  let flat_id = ref 0 in
+  let flat ?(attributes = []) kind children =
+    incr flat_id;
+    { Flat_tree.id = !flat_id; kind; span = None; attributes; children }
+  in
+  let ident raw = flat ~attributes:[ ("raw", raw) ] "e-ident" [] in
+  let lambda parameter body = flat "e-lambda" [ flat "args" [ flat ~attributes:[ ("raw", parameter) ] "p-ident" [] ]; body ] in
+  let decl name value = flat "s-decl" [ flat ~attributes:[ ("raw", name) ] "p-ident" []; value ] in
+  let roc_file ~inside ~file_level =
+    let block =
+      flat "s-type-decl"
+        [ flat ~attributes:[ ("name", "M") ] "header" []; flat "ty-tag-union" [ flat "tags" [] ]; flat "associated" inside ]
+    in
+    { Flat_tree.path = "M.roc"; root = flat "file" [ flat "type-mod" []; flat "statements" (block :: file_level) ] }
+  in
+  let read_module file =
+    let refusals = Refusal.collector () in
+    let m = Reader.roc_module refusals file in
+    (m, List.map (fun (r : Refusal.t) -> r.kind) (Refusal.all refusals))
+  in
+  let callee_of (m : roc_module option) name =
+    match m with
+    | Some m -> (
+      match (List.find (fun (d : definition) -> d.definition_name = name) m.definitions).definition_value.shape with
+      | Lambda { body = { shape = Call { callee = { shape = Variable n; _ }; _ }; _ }; _ } -> Some n
+      | _ -> None)
+    | None -> None
+  in
+  let m, refused =
+    read_module
+      (roc_file
+         ~inside:[ decl "f" (lambda "x" (flat "e-apply" [ ident "g"; ident "x" ])) ]
+         ~file_level:[ decl "g" (lambda "y" (ident "y")) ])
+  in
+  check "a file-level definition is the module's, and a read of it inside the braces is qualified"
+    (refused = []
+    && Option.map (fun (m : roc_module) -> List.map (fun (d : definition) -> d.definition_name) m.definitions) m = Some [ "f"; "g" ]
+    && callee_of m "f" = Some { qualifier = Some "M"; base = "g" });
+  let m, refused =
+    read_module (roc_file ~inside:[ decl "f" (lambda "x" (flat "e-apply" [ ident "g"; ident "x" ])) ] ~file_level:[])
+  in
+  check "near miss: with no file-level `g`, the read of `g` stays unqualified"
+    (refused = [] && callee_of m "f" = Some { qualifier = None; base = "g" });
+  let _, refused =
+    read_module
+      (roc_file
+         ~inside:[ decl "f" (lambda "g" (flat "e-apply" [ ident "g"; ident "g" ])) ]
+         ~file_level:[ decl "g" (lambda "y" (ident "y")) ])
+  in
+  check "a parameter named for a file-level definition is refused" (refused = [ Refusal.Private_name_bound "g" ]);
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

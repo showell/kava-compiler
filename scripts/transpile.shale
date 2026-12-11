@@ -1,6 +1,6 @@
 -- budget: arena_bytes=1073741824 steps=400000000
 -- scripts/transpile.shale: runs the transpiler on named modules of
--- roc-js-interpreter's js/roc. From the repository's root:
+-- roc-js-interpreter's js/roc or kava/roc. From the repository's root:
 --
 --   shale scripts/transpile.shale                      the modules in generated/
 --   shale scripts/transpile.shale modules=Parser        named modules, each in turn
@@ -109,11 +109,23 @@ function generated_modules()
   for p in sort(glob("generated/*.ml")) do
     -- equality.ml comes from the equality run below, over the run's modules.
     if basename(p) == "equality.ml" then continue end
-    local m = re_find(read(p), "^\\(\\* Generated from js/roc/([A-Za-z]+)\\.roc")
+    local m = re_find(read(p), "^\\(\\* Generated from (?:js|kava)/roc/([A-Za-z]+)\\.roc")
     if m == nil then fail(WHO .. ": " .. p .. " does not say which Roc module it was generated from") end
     push(found, m.group)
   end
   return found
+end
+
+-- The Roc file of module [m]: the front end's (js/roc) or kava's middle
+-- layers' (kava/roc); a name both folders hold, or neither, stops the run.
+function roc_path(m)
+  local front = SOURCE .. "/js/roc/" .. m .. ".roc"
+  local middle = SOURCE .. "/kava/roc/" .. m .. ".roc"
+  if exists(front) and exists(middle) then fail(WHO .. ": " .. m .. " is both js/roc's and kava/roc's") end
+  if exists(front) then return front end
+  if exists(middle) then return middle end
+  fail(WHO .. ": no module " .. m .. " in js/roc or kava/roc")
+  return nil
 end
 
 -- Builds CANDIDATE with its context and runs the names check on it (see
@@ -237,7 +249,7 @@ function main()
   -- One flat file holds every module of the run, so the transpiler can
   -- follow calls between them from the entry points.
   local paths = {}
-  for m in modules do push(paths, real(SOURCE .. "/js/roc/" .. m .. ".roc")) end
+  for m in modules do push(paths, real(roc_path(m))) end
   -- The layers past their cutover (compiler/) join every run as context:
   -- their types and records are read, never written. Each file's first line
   -- names its Roc module, but HAND_ONLY's.

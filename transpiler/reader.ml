@@ -231,7 +231,101 @@ and statement context (node : Flat_tree.node) : statement =
     located node (Expression_statement (read node))
   | _ -> unread context node Refusal.In_statement (fun k -> Unread_statement k)
 
-(* A type module: `Name :: [].{ declarations }`, the file's one statement. *)
+(* Every name a pattern binds, at any depth. *)
+let rec pattern_bindings (p : pattern) =
+  match p.shape with
+  | Binding name -> [ name ]
+  | Tag_pattern { payloads = items; _ } | Tuple_pattern items | Alternatives items -> List.concat_map pattern_bindings items
+  | Record_pattern fields -> List.concat_map (fun (_, bound) -> pattern_bindings bound) fields
+  | Wildcard | Character_pattern _ | String_pattern _ | Unread_pattern _ -> []
+
+(* Every name the expression's patterns bind: lambda parameters, `=`,
+   branches and `for` items. *)
+let rec expression_bindings (e : expression) =
+  let own =
+    match e.shape with
+    | Lambda { parameters; _ } -> List.concat_map pattern_bindings parameters
+    | Match { branches; _ } -> List.concat_map (fun (b : branch) -> pattern_bindings b.pattern) branches
+    | Block statements ->
+      List.concat_map
+        (fun (s : statement) ->
+          (match s.shape with
+           | Let { pattern; _ } | For { item = pattern; _ } -> pattern_bindings pattern
+           | _ -> [])
+          @ List.concat_map expression_bindings (statement_parts s))
+        statements
+    | _ -> []
+  in
+  own @ List.concat_map expression_bindings (parts e)
+
+(* [e] with each unqualified read of a name in [private_names] qualified by
+   [module_name]: a file-level definition (after the module's `.{ }`) is read
+   as one of the module's own, as `Module.name` reads one inside the braces. *)
+let rec qualified_privates module_name private_names (e : expression) : expression =
+  let again = qualified_privates module_name private_names in
+  let again_statement (s : statement) : statement =
+    let shape =
+      match s.shape with
+      | Let r -> Let { r with bound = again r.bound }
+      | Var r -> Var { r with initial = again r.initial }
+      | Assign r -> Assign { r with assigned = again r.assigned }
+      | Return r -> Return (again r)
+      | While { condition; body } -> While { condition = again condition; body = again body }
+      | For r -> For { r with items = again r.items; body = again r.body }
+      | Expression_statement r -> Expression_statement (again r)
+      | (Annotation _ | Unread_statement _) as unchanged -> unchanged
+    in
+    { s with shape }
+  in
+  let shape =
+    match e.shape with
+    | Variable { qualifier = None; base } when List.mem base private_names -> Variable { qualifier = Some module_name; base }
+    | (Integer _ | Fraction _ | Character _ | Variable _ | Tag _ | Unread _) as unchanged -> unchanged
+    | String_literal pieces -> String_literal (List.map (function Text t -> Text t | Interpolation i -> Interpolation (again i)) pieces)
+    | Call { callee; arguments } -> Call { callee = again callee; arguments = List.map again arguments }
+    | Method_call r -> Method_call { r with receiver = again r.receiver; arguments = List.map again r.arguments }
+    | Field_access r -> Field_access { r with record = again r.record }
+    | Binary r -> Binary { r with left = again r.left; right = again r.right }
+    | Not i -> Not (again i)
+    | Negate i -> Negate (again i)
+    | Tuple items -> Tuple (List.map again items)
+    | Parenthesized i -> Parenthesized (again i)
+    | If { condition; then_branch; else_branch } ->
+      If { condition = again condition; then_branch = again then_branch; else_branch = Option.map again else_branch }
+    | Match { scrutinee; branches } ->
+      Match
+        {
+          scrutinee = again scrutinee;
+          branches = List.map (fun (b : branch) -> { b with guard = Option.map again b.guard; body = again b.body }) branches;
+        }
+    | Lambda r -> Lambda { r with body = again r.body }
+    | Block statements -> Block (List.map again_statement statements)
+    | Record { base; fields } -> Record { base = Option.map again base; fields = List.map (fun f -> { f with value = again f.value }) fields }
+    | List_literal items -> List_literal (List.map again items)
+    | Try_or_return i -> Try_or_return (again i)
+    | Return_expression i -> Return_expression (again i)
+    | Crash i -> Crash (again i)
+  in
+  { e with shape }
+
+(* [t] with each unqualified file-level type name qualified by [module_name]. *)
+let rec qualified_private_types module_name private_types (t : type_expression) : type_expression =
+  let again = qualified_private_types module_name private_types in
+  let qualify name = if List.mem name private_types then module_name ^ "." ^ name else name in
+  let shape =
+    match t.shape with
+    | Type_name name -> Type_name (qualify name)
+    | Type_apply { constructor; arguments } -> Type_apply { constructor = qualify constructor; arguments = List.map again arguments }
+    | Type_function { parameters; result } -> Type_function { parameters = List.map again parameters; result = again result }
+    | Type_record fields -> Type_record (List.map (fun f -> { f with field_type = again f.field_type }) fields)
+    | Type_tag_union tags -> Type_tag_union (List.map (fun t -> { t with payload_types = List.map again t.payload_types }) tags)
+    | (Type_variable _ | Unread_type _) as unchanged -> unchanged
+  in
+  { t with shape }
+
+(* A type module: `Name :: [].{ declarations }`, the file's first statement,
+   then any file-level definitions, types and annotations: the module's
+   private ones, read as its own (each unqualified read of one qualified). *)
 let roc_module refusals (file : Flat_tree.file) =
   let context = { refusals } in
   let refuse_module node =
@@ -244,9 +338,8 @@ let roc_module refusals (file : Flat_tree.file) =
   in
   let expect_count statements = List.length (List.filter (fun (s : Flat_tree.node) -> s.kind = "s-expect") statements) in
   match file.root.children with
-  | [ { kind = "type-mod"; _ }; { kind = "statements"; children = statements; _ } ]
-    when List.length (top_level statements) = 1 -> (
-    let declaration = List.hd (top_level statements) in
+  | [ { kind = "type-mod"; _ }; { kind = "statements"; children = statements; _ } ] when top_level statements <> [] -> (
+    let declaration = List.hd (top_level statements) and file_level = List.tl (top_level statements) in
     let expects = expect_count statements in
     match (declaration.kind, declaration.children) with
     | ( "s-type-decl",
@@ -297,11 +390,44 @@ let roc_module refusals (file : Flat_tree.file) =
           | _ -> refuse_module item
       in
       List.iter (read_item "") items;
+      let inside_types = List.map (fun (d : type_declaration) -> d.type_name) !type_declarations
+      and inside_definitions = List.map (fun (d : definition) -> d.definition_name) !definitions in
+      List.iter (read_item "") file_level;
+      (* The file-level names: what was read after the braces' items. *)
+      let private_types =
+        List.filter (fun n -> not (List.mem n inside_types)) (List.map (fun (d : type_declaration) -> d.type_name) !type_declarations)
+      and private_names =
+        List.filter (fun n -> not (List.mem n inside_definitions)) (List.map (fun (d : definition) -> d.definition_name) !definitions)
+      in
+      (* A private name a pattern also binds would make an unqualified read
+         ambiguous to this rewrite: refused, never guessed. *)
+      List.iter
+        (fun (d : definition) ->
+          List.iter
+            (fun name ->
+              if List.mem name private_names then
+                Refusal.refuse context.refusals (Refusal.Private_name_bound name) d.definition_value)
+            (List.sort_uniq compare (expression_bindings d.definition_value)))
+        !definitions;
+      let definitions =
+        List.rev_map
+          (fun (d : definition) ->
+            {
+              d with
+              definition_value = qualified_privates module_name private_names d.definition_value;
+              annotation = Option.map (qualified_private_types module_name private_types) d.annotation;
+            })
+          !definitions
+      and type_declarations =
+        List.rev_map
+          (fun (d : type_declaration) -> { d with definition = qualified_private_types module_name private_types d.definition })
+          !type_declarations
+      in
       Some
         {
           module_name;
-          type_declarations = List.rev !type_declarations;
-          definitions = List.rev !definitions;
+          type_declarations;
+          definitions;
           expects = expects + !inner_expects;
           imports =
             List.filter_map
