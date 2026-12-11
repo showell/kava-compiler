@@ -928,7 +928,7 @@ the fault-text gate; the fault-text gate reads a literal on the line
 after its call and a `^` joining one from the next line, and no longer
 takes a call that goes on to its next line for a fault maker; CQ6, the
 template `${` place moved from every token into Template_head's and
-Template_middle's payload (`(text, substitution)`), and a whole's or a
+Template_middle's payload (`(text, substitution_place)`), and a whole's or a
 tail's closing place, which nothing read, dropped.
 
 **A stated limit, not closed:** the fault-text gate reads a fragment a
@@ -942,8 +942,9 @@ with no port/cut_over_shapes.txt rule: it builds against the lexer
 pinned at b0e1244^, so the token type change never reaches it.
 
 **Renames:** Lexer.with_opening_token -> with_placed_token;
-Parser.template_rest's ~opens -> ~substitution; the token check's
-template rule takes ~substitution (an option) for ~closes.
+Parser.template_rest's ~opens -> ~substitution_place; the token check's
+template rule takes ~substitution_place (an option) for ~closes; the
+lexer's place is `piece_end` (a whole's or tail's backquote too).
 
 **Held counts:** inputs 1365, tokens 154575, fault texts 113/110/2/1,
 number report 13 sites, all unchanged. The name lint 829 -> 824 (five

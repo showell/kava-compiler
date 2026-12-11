@@ -173,18 +173,18 @@ let token_end text starts at (token : Lexer.token) =
       broken "the source there is not %S" s;
     at + String.length s
   in
-  (* A piece's text and the byte past it; [substitution], a head's or a
+  (* A piece's text and the byte past it; [substitution_place], a head's or a
      middle's `${` place, must be where the piece ends. *)
-  let template ~first ~substitution =
+  let template ~first ~substitution_place =
     if byte text at <> first then broken "the source there is %C, not %C" (byte text at) first;
     let stop = unescaped_stop text (at + 1) (fun i -> text.[i] = '`' || (text.[i] = '$' && byte text (i + 1) = '{')) in
     let is_closing : bool = byte text stop = '`' in
-    let closes : bool = Option.is_none substitution in
+    let closes : bool = Option.is_none substitution_place in
     if is_closing <> closes then broken "ends at %s" (if is_closing then "a backquote" else "a ${");
-    (match substitution with
+    (match substitution_place with
      | Some place ->
-       let substitution_at = byte_offset starts text place in
-       if substitution_at <> stop then broken "its substitution is at byte %d, but the first backquote or ${ after it is at byte %d" substitution_at stop
+       let substitution_byte = byte_offset starts text place in
+       if substitution_byte <> stop then broken "its substitution place is at byte %d, but the first backquote or ${ after it is at byte %d" substitution_byte stop
      | None -> ());
     (decoded text ~from:(at + 1) ~stop, if is_closing then stop + 1 else stop + 2)
   in
@@ -221,10 +221,10 @@ let token_end text starts at (token : Lexer.token) =
     if close >= String.length text then broken "its string never closes";
     value_is s (decoded text ~from:(at + 1) ~stop:close);
     close + 1
-  | Template_whole s -> let got, stop = template ~first:'`' ~substitution:None in value_is s got; stop
-  | Template_head (s, place) -> let got, stop = template ~first:'`' ~substitution:(Some place) in value_is s got; stop
-  | Template_middle (s, place) -> let got, stop = template ~first:'}' ~substitution:(Some place) in value_is s got; stop
-  | Template_tail s -> let got, stop = template ~first:'}' ~substitution:None in value_is s got; stop
+  | Template_whole s -> let got, stop = template ~first:'`' ~substitution_place:None in value_is s got; stop
+  | Template_head (s, place) -> let got, stop = template ~first:'`' ~substitution_place:(Some place) in value_is s got; stop
+  | Template_middle (s, place) -> let got, stop = template ~first:'}' ~substitution_place:(Some place) in value_is s got; stop
+  | Template_tail s -> let got, stop = template ~first:'}' ~substitution_place:None in value_is s got; stop
   | End -> if at <> String.length text then broken "End at byte %d, but the text has %d" at (String.length text); at
 
 (* Checks every token of [text]; gives how many there were. *)

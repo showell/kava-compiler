@@ -296,8 +296,8 @@ let () =
       | Name text -> "Name " ^ text
       | Punct text -> "Punct " ^ text
       | Template_whole text -> "Whole " ^ text
-      | Template_head (text, substitution) -> "Head " ^ text ^ " substitution " ^ place_text substitution
-      | Template_middle (text, substitution) -> "Middle " ^ text ^ " substitution " ^ place_text substitution
+      | Template_head (text, substitution_place) -> "Head " ^ text ^ " substitution place " ^ place_text substitution_place
+      | Template_middle (text, substitution_place) -> "Middle " ^ text ^ " substitution place " ^ place_text substitution_place
       | Template_tail text -> "Tail " ^ text
       | End -> "End"
     in
@@ -325,8 +325,8 @@ let () =
   check_tokens "the longest punctuation" "a >>>= b" "Name a at 1:1 newline, Punct >>>= at 1:3, Name b at 1:8, End at 1:9 newline";
   check_tokens "two punctuations, spaced" "a >> >= b" "Name a at 1:1 newline, Punct >> at 1:3, Punct >= at 1:6, Name b at 1:9, End at 1:10 newline";
   check_tokens "a template without substitutions" "`a`" "Whole a at 1:1 newline, End at 1:4 newline";
-  check_tokens "a template's head and tail" "`a${b}c`" "Head a substitution 1:3 at 1:1 newline, Name b at 1:5, Tail c at 1:6, End at 1:9 newline";
-  check_tokens "a template's middle" "`a${b}c${d}e`" "Head a substitution 1:3 at 1:1 newline, Name b at 1:5, Middle c substitution 1:8 at 1:6, Name d at 1:10, Tail e at 1:11, End at 1:14 newline";
+  check_tokens "a template's head and tail" "`a${b}c`" "Head a substitution place 1:3 at 1:1 newline, Name b at 1:5, Tail c at 1:6, End at 1:9 newline";
+  check_tokens "a template's middle" "`a${b}c${d}e`" "Head a substitution place 1:3 at 1:1 newline, Name b at 1:5, Middle c substitution place 1:8 at 1:6, Name d at 1:10, Tail e at 1:11, End at 1:14 newline";
   check_tokens "a newline before a token" "a\nb" "Name a at 1:1 newline, Name b at 2:1 newline, End at 2:2 newline";
   check_tokens "a space before a token" "a b" "Name a at 1:1 newline, Name b at 1:3, End at 1:4 newline";
   check_tokens "a line comment ends in a newline" "a // c\nb" "Name a at 1:1 newline, Name b at 2:1 newline, End at 2:2 newline";

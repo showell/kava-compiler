@@ -124,13 +124,13 @@ let scan_template (src : string) (scanner : scan) (start : scan) (piece : piece)
   | Ok (i, line, line_start) ->
     let text = Buffer.contents out in
     let closes = byte_at src i = '`' in
-    let substitution = position_at ~line ~line_start i in
+    let piece_end = position_at ~line ~line_start i in
     let kind =
       match (piece, closes) with
       | Head, true -> Template_whole text
-      | Head, false -> Template_head (text, substitution)
+      | Head, false -> Template_head (text, piece_end)
       | Middle, true -> Template_tail text
-      | Middle, false -> Template_middle (text, substitution)
+      | Middle, false -> Template_middle (text, piece_end)
     in
     let made = with_placed_token start ~kind ~position:(position_at ~line:start.line ~line_start:start.line_start start.at) in
     let open_templates = if closes then made.open_templates else made.depth :: made.open_templates in
