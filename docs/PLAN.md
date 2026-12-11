@@ -322,7 +322,7 @@ union, an f whose parameter has that type (a span on the `==` operand,
 typed through `Checked_types.index`), and `Emit.module_text ~derived
 ~derived_names` as main.ml passes them; caught with a local spelled
 `<type>_is_eq`, clean with another name. Then this rule, Name_collision
-and `name_collisions_refused` (which now gates this rule alone) go. The Roc side stays: `roc_reads`, `var_versions` and
+and `name_collisions_refused` (which gates this rule alone: Var_shadows_var, a Roc-side rule, is refused either way) go. The Roc side stays: `roc_reads`, `var_versions` and
 `vars_at_loops`, Var_shadows_var, `Names.read`'s target checks, and the
 spellings `generated_name` primes against.
 

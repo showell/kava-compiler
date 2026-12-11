@@ -1592,6 +1592,10 @@ let () =
        resolved [] (node (Block [ var "$a" (variable "x"); value (node (Block [ var "$a" (variable "y"); value (variable "$a") ])); value (variable "$a") ]))
      in
      text = None && refusals = [ Refusal.Var_shadows_var "$a" ]);
+  check "with name_collisions_refused off (the fixtures'), still refused"
+    (let environment = { (environment ()) with name_collisions_refused = false } in
+     let shadowing = node (Block [ var "$a" (variable "x"); value (node (Block [ var "$a" (variable "y"); value (variable "$a") ])); value (variable "$a") ]) in
+     Translate.definition environment (function_definition "f" "x" shadowing) = None && kinds environment = [ Refusal.Var_shadows_var "$a" ]);
   (* A derived equality of the module's own type is called unqualified
      (`token_kind_is_eq`): a binding spelled `*_is_eq` would hide it. *)
   let binds name = resolved [] (node (Block [ bind name (variable "x"); value (variable name) ])) in

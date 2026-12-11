@@ -93,7 +93,7 @@ type environment = {
   named_arguments : Named_arguments.t;  (** the record parameters that are labelled arguments (named_arguments.ml) *)
   mutable current_definition : definition_state;  (** what one definition's translation keeps (`definition_state`) *)
   name_collisions_refused : bool;
-      (** whether `name_resolution`'s collisions and the module-level ones are refused: false only in the names check's fixtures (driver/name_fixtures.ml), so the emitter writes the capture and the checker must catch it *)
+      (** whether a name spelled as a derived equality (Name_collision, in `name_resolution` and at module level) is refused; Var_shadows_var is refused either way. False only in the names check's fixtures (driver/name_fixtures.ml), so the emitter writes the capture and the checker must catch it *)
 }
 
 (* The weights of port/suspicion.txt: one `kind weight` a line. *)
@@ -2189,12 +2189,13 @@ let definition_var_renames environment (d : definition) =
     (var_initials body)
 
 (* One Roc binding as `name_resolution` walks it: its Roc name (a var's
-   `$` kept), its OCaml spelling, the node that binds it. *)
+   `$` kept) and the node that binds it. *)
 type scoped_binding = { roc_spelling : string; bound_at : unit located }
 
-(* What `name_resolution` gives: the collisions to refuse, each with the
-   node of the binding that hides another, and every OCaml spelling the
-   definition binds or reads (`generated_name` avoids them). *)
+(* What `name_resolution` gives: the refusals it found, each at its node
+   (Var_shadows_var, and a binding spelled as a derived equality); every
+   OCaml spelling the definition binds or reads (`generated_name` avoids
+   them); and the Roc side the emitter labels its names with. *)
 type name_resolution = {
   collisions : (unit located * Refusal.kind) list;
   ocaml_spellings : string list;
@@ -2204,21 +2205,21 @@ type name_resolution = {
 }
 
 
-(* THE rule for OCaml names (docs/PLAN.md, "One rule for OCaml names"):
-   every read of a name, and every assignment to a var, reaches in OCaml
-   the binding it reaches in Roc. The walk keeps Roc's scopes, each binding
-   with its OCaml spelling: parameters, pattern binders, lets, vars
-   (renamed or not; ref, shadowing or fold alike, each bound from its
-   declaration to its block's end). Each read is resolved twice, by its Roc
-   name and by the OCaml name the translation spells it with (`var_name`,
-   `Names.value`, `function_name` for the module's own `M.x`,
-   `nominal_function` for its own `M.Type.f`); where the two differ, the
-   binding OCaml reaches hides the one Roc reads (Name_collision, once a
-   pair). A binding a rename spells as a name generated code calls
-   (Names.reserved_values) hides that name. A `var` declared where a var of
-   its Roc name is in scope is refused too (Var_shadows_var): the order
-   rules (totality.ml) know a var by its name. Every collision is given,
-   none stops the walk. [environment.current_definition.var_renames] must be
+(* Roc's scoping of a definition, walked once before any text is emitted
+   (docs/PLAN.md, "Checking the emitted OCaml"). The walk keeps Roc's
+   scopes: parameters, pattern binders, lets (a declaration's own name in
+   its right side, as Roc's Can does), vars (each bound from its
+   declaration to its block's end). It gives each read the Roc binding it
+   reaches (`roc_reads`), each var read its version in Roc's order
+   (`var_versions`), and the vars at each loop (`vars_at_loops`): the
+   labels the emitter writes and driver/check_names.ml holds OCaml's own
+   resolution to. It is the checker's oracle, not a model of OCaml's
+   scoping, which the check reads from the build itself. It also collects
+   every OCaml spelling the definition binds or reads, which generated
+   names avoid, and refuses a `var` declared where a var of its Roc name
+   is in scope (Var_shadows_var: the order rules, totality.ml, know a var
+   by its name) and a binding spelled as a derived equality. No refusal
+   stops the walk. [environment.current_definition.var_renames] must be
    set first. *)
 let name_resolution environment (d : definition) : name_resolution =
   let parameters, body = parameters_and_body d in
@@ -2414,8 +2415,15 @@ let definition environment (d : definition) =
   environment.current_definition.roc_reads <- resolution.roc_reads;
   environment.current_definition.var_versions <- resolution.var_versions;
   environment.current_definition.vars_at_loops <- resolution.vars_at_loops;
-  let names_collide = environment.name_collisions_refused && resolution.collisions <> [] in
-  if names_collide then List.iter (fun (bound_at, kind) -> Refusal.refuse environment.refusals kind bound_at) resolution.collisions;
+  (* Var_shadows_var, a Roc-side rule, always; the derived-equality
+     Name_collision unless the fixtures turned it off. *)
+  let refused =
+    List.filter
+      (fun (_, kind) -> match kind with Refusal.Name_collision _ -> environment.name_collisions_refused | _ -> true)
+      resolution.collisions
+  in
+  let names_collide = refused <> [] in
+  List.iter (fun (bound_at, kind) -> Refusal.refuse environment.refusals kind bound_at) refused;
   let* name, rename_note =
     match String.rindex_opt d.definition_name '.' with
     | Some _ -> (
