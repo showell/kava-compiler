@@ -53,7 +53,10 @@ let reserved_values = [ "not"; "ref"; "raise" ]
    which the emitted text calls unqualified within its own module. *)
 let derived_equality_suffix = "_is_eq"
 
-let reserved_constructors = [ "Ok"; "Err"; "Error"; "Early_return" ]
+(* Constructors the emitted text writes: a Roc tag spelled so would be
+   read as OCaml's (`Some`/`None` stand for a local Result, translate.ml's
+   is_optional_result). *)
+let reserved_constructors = [ "Ok"; "Err"; "Error"; "Early_return"; "Some"; "None" ]
 
 let is_renamed t roc_name = Hashtbl.mem t.renames roc_name
 

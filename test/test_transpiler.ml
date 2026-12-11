@@ -122,6 +122,8 @@ let () =
   (* A tag spelled as the Early_return exception, beside Ast's Return. *)
   check "the tag Early_return is refused" (refused_by (node (Tag "Early_return")) = [ Refusal.Reserved_name "Early_return" ]);
   check "the tag Return is accepted" (refused_by (node (Tag "Return")) = []);
+  check "the tag None, which the text writes for an option, is refused" (refused_by (node (Tag "None")) = [ Refusal.Reserved_name "None" ]);
+  check "the tag Nothing is accepted" (refused_by (node (Tag "Nothing")) = []);
   (* A pattern binding a var's `$` name is refused by name, not left to OCaml. *)
   let lambda_of name = node (Lambda { parameters = [ node (Binding name) ]; body = variable "x" }) in
   check "a lambda parameter `$n` is refused" (List.mem (Refusal.Var_in_pattern "$n") (refused_by (lambda_of "$n")));
@@ -930,11 +932,16 @@ let () =
   check "a plain target and a constructor are read" (not (names_file "M.f:$a type_\nM.g:$b loop_1\nList.find_first.NotFound No_match\n"));
   (* The unqualified names the emitter's templates call. Every string
      literal of translate.ml, loops.ml and equality.ml is read, and each
-     lowercase name in it in a call's place (before ` (` or ` %`, or at a
-     literal's end before a space: `"not "`) is listed. A name is either an
-     OCaml keyword, one of Names.reserved_values (which name_resolution
-     keeps every binding off), or prose in a marker or report text. A new
-     name fails here until it is put in one of the three. *)
+     lowercase name in it in a call's place (before `(`, ` (` or ` %`, or
+     at a literal's end before a space: `"not "`), and every one in a
+     literal that opens with `(` (`"(compare a b)"`), is listed; `{|...|}`
+     literals too. A name is an OCaml keyword, one of Names.reserved_values
+     (which name_resolution keeps every binding off), a generated binder
+     whose scope holds generated text only, or prose in a marker or report
+     text. A new name fails here until it is put in one of these. The scan
+     can't see a name chosen in a literal of its own and placed with `%s`
+     (how Binary picks `is_eq`); docs/PLAN.md, "Checking the emitted
+     OCaml", is the check that would. *)
   let literals path =
     let text = In_channel.with_open_bin path In_channel.input_all in
     let n = String.length text in
@@ -942,6 +949,17 @@ let () =
     let rec scan i =
       if i >= n then ()
       else if text.[i] = '\'' && i + 2 < n && text.[i + 1] = '"' && text.[i + 2] = '\'' then scan (i + 3)
+      else if text.[i] = '{' && i + 1 < n && (text.[i + 1] = '|' || (text.[i + 1] >= 'a' && text.[i + 1] <= 'z')) then (
+        (* A quoted string, `{|...|}` or `{id|...|id}`. *)
+        let j = ref (i + 1) in
+        while !j < n && ((text.[!j] >= 'a' && text.[!j] <= 'z') || text.[!j] = '_') do incr j done;
+        if !j < n && text.[!j] = '|' then (
+          let closing = "|" ^ String.sub text (i + 1) (!j - i - 1) ^ "}" in
+          let rec close k = if k + String.length closing > n then n else if String.sub text k (String.length closing) = closing then k else close (k + 1) in
+          let stop = close (!j + 1) in
+          found := String.sub text (!j + 1) (stop - !j - 1) :: !found;
+          scan (stop + String.length closing))
+        else scan (i + 1))
       else if text.[i] = '"' then (
         let buffer = Buffer.create 16 in
         let rec inside j =
@@ -970,7 +988,9 @@ let () =
         (* `%slet`: the conversion's letter is no part of the name. *)
         let word = if before = '%' then String.sub literal (i + 1) (!j - i - 1) else String.sub literal i (!j - i) in
         let in_call_place =
-          (!j + 1 < n && literal.[!j] = ' ' && (literal.[!j + 1] = '(' || literal.[!j + 1] = '%'))
+          (n > 0 && literal.[0] = '(')
+          || (!j < n && literal.[!j] = '(')
+          || (!j + 1 < n && literal.[!j] = ' ' && (literal.[!j + 1] = '(' || literal.[!j + 1] = '%'))
           || (!j + 1 = n && literal.[!j] = ' ')
         in
         let qualified = before = '.' || before = '~' || before = '\'' || is_name_char before in
@@ -986,7 +1006,14 @@ let () =
   (* Words of marker and report texts: `(Roc line %d)`, `port-suspect %d`,
      `blocks %d deep`, `all but `, `%s only %s`, `reads %s`. *)
   let prose = [ "blocks"; "but"; "line"; "only"; "reads"; "suspect" ] in
-  let unlisted = List.filter (fun w -> not (Names.is_keyword w || List.mem w Names.reserved_values || List.mem w prose)) emitted_calls in
+  (* `Ok value -> value`, `Error error -> raise ...`, `let repacked = ...`:
+     binders over generated text only. `(a, b) result`: a type. *)
+  let generated_binders = [ "error"; "repacked"; "value" ] and types = [ "result" ] in
+  let unlisted =
+    List.filter
+      (fun w -> not (Names.is_keyword w || List.mem w Names.reserved_values || List.mem w prose || List.mem w generated_binders || List.mem w types))
+      emitted_calls
+  in
   if unlisted <> [] then Printf.printf "unlisted emitted names: %s\n" (String.concat " " unlisted);
   check "every unqualified name the emitter calls is a keyword, reserved or prose" (unlisted = []);
   check "and every reserved name is one it calls" (List.for_all (fun r -> List.mem r emitted_calls) Names.reserved_values);
