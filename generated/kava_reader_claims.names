@@ -1,0 +1,95 @@
+568 class_named module-value KavaReaderClaims.class_named
+581 word roc-binder 32
+633 word roc-read 32 read 34
+959 is_drafted module-value KavaReaderClaims.is_drafted
+1049 class_ roc-binder 95
+1098 class_ roc-read 95 read 97
+1283 is_cost_start module-value KavaReaderClaims.is_cost_start
+1298 reader roc-binder 122
+1344 is_named roc-binder 126
+1364 Kava_state.next_token module-value KavaState.next_token
+1387 reader roc-read 122 read 132
+1443 word roc-binder 137
+1454 not stdlib Stdlib.not
+1460 Kava_reader_syntax.is_infix_word module-value KavaReaderSyntax.is_infix_word
+1494 word roc-read 137 read 141
+1526 Kava_state.is_word module-value KavaState.is_word
+1546 reader roc-read 122 read 148
+1572 Kava_state.is_next_on_line module-value KavaState.is_next_on_line
+1600 reader roc-read 122 read 154
+1614 is_named roc-read 126 read 155
+1636 enforced_spellings module-value KavaReaderClaims.enforced_spellings
+1810 classes_named module-value KavaReaderClaims.classes_named
+1825 lead roc-binder 174
+1853 lead roc-read 174 read 177
+1875 enforced_spellings module-value KavaReaderClaims.enforced_spellings
+1901 carry module-value KavaReaderClaims.carry
+1908 reader roc-binder 203
+1936 carrying roc-binder 204
+2010 first roc-binder 208
+2019 carrying roc-read 204 read 211
+2042 past roc-binder 214
+2050 carrying roc-read 204 read 217
+2072 side roc-binder 220
+2080 carrying roc-read 204 read 223
+2102 start roc-binder 226
+2112 Kava_state.token_at module-value KavaState.token_at
+2133 reader roc-read 203 read 231
+2142 first roc-read 208 read 232
+2262 end_ roc-binder 235
+2271 Kava_state.token_at module-value KavaState.token_at
+2292 reader roc-read 203 read 240
+2395 past roc-read 214 read 242
+2443 text roc-binder 246
+2576 reader roc-read 203 read 254
+2616 start roc-read 226 read 259
+2723 end_ roc-read 235 read 262
+2730 start roc-read 226 read 263
+2750 value generated-binder 255
+2759 value generated-read 255
+2865 text roc-read 246 read 270
+2899 Kava_state.fault_here module-value KavaState.fault_here
+2926 reader roc-read 203 read 283
+2944 first roc-read 208 read 285
+3029 cut roc-binder 289
+3036 Edits.deletion module-value Edits.deletion
+3053 reader roc-read 203 read 294
+3097 start roc-read 226 read 298
+3111 end_ roc-read 235 read 300
+3124 side roc-read 220 read 302
+3153 kept roc-binder 304
+3164 reader roc-read 203 read 307
+3203 reader roc-read 203 read 313
+3250 text roc-read 246 read 318
+3265 Kava_state.token_at module-value KavaState.token_at
+3286 reader roc-read 203 read 324
+3295 first roc-read 208 read 325
+3393 Kava_state.with_edits module-value KavaState.with_edits
+3416 kept roc-read 304 read 331
+3457 cut roc-read 289 read 335
+3499 Edits.insertion module-value Edits.insertion
+3516 start roc-read 226 read 340
+3534 Edits.insertion module-value Edits.insertion
+3551 end_ roc-read 235 read 345
+3619 ported_spelling module-value KavaReaderClaims.ported_spelling
+3636 claim roc-binder 357
+3653 size roc-binder 358
+3689 sized roc-binder 362
+3702 word roc-binder 365
+3723 word roc-read 365 read 368
+3738 size roc-read 358 read 370
+3773 claim roc-read 357 read 374
+3845 claim roc-read 357 read 383
+3872 sized roc-read 362 read 389
+3920 claim roc-read 357 read 395
+3956 claim roc-read 357 read 400
+3996 claim roc-read 357 read 404
+4031 sized roc-read 362 read 410
+4080 claim roc-read 357 read 415
+4111 sized roc-read 362 read 421
+4162 claim roc-read 357 read 426
+4195 sized roc-read 362 read 432
+4249 claim roc-read 357 read 438
+4283 claim roc-read 357 read 442
+4320 sized roc-read 362 read 448
+4354 enforced_spellings module-value KavaReaderClaims.enforced_spellings

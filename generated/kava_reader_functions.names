@@ -1,0 +1,347 @@
+2111 bound_to module-value KavaReaderFunctions.bound_to
+2121 reader roc-binder 47
+2149 placing roc-binder 48
+2189 kind roc-binder 52
+2286 at roc-binder 55
+2294 Kava_state.token_at module-value KavaState.token_at
+2315 reader roc-read 47 read 60
+2324 at roc-read 55 read 61
+2365 is_expression roc-binder 64
+2386 placing roc-read 48 read 69
+2457 placing roc-read 48 read 76
+2507 placing roc-read 48 read 83
+2637 before roc-binder 87
+2669 placing roc-read 48 read 92
+2706 is_assigned roc-binder 97
+2723 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
+2748 kind roc-read 52 read 101
+2755 placing roc-read 48 read 104
+2815 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
+2840 kind roc-read 52 read 112
+2846 before roc-read 87 read 113
+2888 is_expression roc-read 64 read 120
+2907 is_assigned roc-read 97 read 121
+2941 kind roc-read 52 read 126
+3042 placing roc-read 48 read 130
+3093 word roc-binder 136
+3103 word roc-read 136 read 137
+3157 with_holds module-value KavaReaderFunctions.with_holds
+3169 reader roc-binder 161
+3197 met roc-binder 162
+3268 met roc-read 162 read 170
+3313 parameter roc-binder 175
+3329 parameter roc-read 175 read 179
+3409 reader roc-read 161 read 184
+3437 holds roc-binder 188
+3458 met roc-read 162 read 193
+3503 parameter roc-binder 198
+3534 parameter roc-read 198 read 204
+3600 word roc-binder 209
+3610 word roc-read 209 read 210
+3658 parameter roc-read 198 read 218
+3746 reader roc-read 161 read 222
+3793 reader roc-read 161 read 228
+3849 met roc-read 162 read 235
+3890 holds roc-read 188 read 238
+4026 olds_in module-value KavaReaderFunctions.olds_in
+4035 reader roc-binder 280
+4063 stretch roc-binder 281
+4122 first roc-binder 285
+4131 stretch roc-read 281 read 288
+4174 past roc-binder 291
+4182 stretch roc-read 281 read 294
+4224 pieces roc-var-binder 296 every-version
+4233 ref stdlib Stdlib.ref
+4258 olds roc-var-binder 298 every-version
+4265 ref stdlib Stdlib.ref
+4290 count roc-var-binder 300 every-version
+4298 ref stdlib Stdlib.ref
+4304 reader roc-read 280 read 303
+4344 at roc-var-binder 305 every-version
+4349 ref stdlib Stdlib.ref
+4354 first roc-read 285 read 306
+4368 last_end roc-var-binder 307 every-version
+4379 ref stdlib Stdlib.ref
+4386 Kava_state.token_at module-value KavaState.token_at
+4407 reader roc-read 280 read 312
+4416 first roc-read 285 read 313
+4476 at roc-var-read 305 version 319 read 317
+4481 past roc-read 291 read 318
+4501 here roc-binder 322
+4509 Kava_state.token_at module-value KavaState.token_at
+4530 reader roc-read 280 read 325
+4540 at roc-var-read 305 version 319 read 326
+4552 space roc-binder 328
+4579 here roc-read 322 read 334
+4616 last_end roc-var-read 307 version 319 read 336
+4645 at roc-var-read 305 version 319 read 338
+4650 first roc-read 285 read 339
+4709 is_called roc-binder 349
+4722 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
+4748 Kava_state.token_at module-value KavaState.token_at
+4769 reader roc-read 280 read 355
+4790 at roc-var-read 305 version 319 read 357
+4858 is_field roc-binder 365
+4870 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
+4896 Kava_state.token_at module-value KavaState.token_at
+4917 reader roc-read 280 read 371
+4949 at roc-var-read 305 version 319 read 374
+5017 is_old roc-binder 383
+5029 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
+5054 here roc-read 322 read 388
+5117 is_called roc-read 349 read 395
+5133 not stdlib Stdlib.not
+5138 is_field roc-read 365 read 397
+5160 is_old roc-read 383 read 399
+5183 closing roc-binder 403
+5194 Kava_state.past_closing module-value KavaState.past_closing
+5219 reader roc-read 280 read 406
+5240 at roc-var-read 305 version 319 read 408
+5254 count roc-var-read 300 version 319 read 410
+5275 count roc-var-read 300 version 319 read 413
+5292 local roc-binder 416
+5331 count roc-var-read 300 version 410 read 421
+5344 olds roc-var-read 298 version 319 read 424
+5448 olds roc-var-read 298 version 319 read 428
+5466 local roc-read 416 read 432
+5481 Kava_state.one_line module-value KavaState.one_line
+5502 reader roc-read 280 read 436
+5516 evaluated_1 generated-binder 246
+5542 at roc-var-read 305 version 319 read 440
+5558 evaluated_2 generated-binder 247
+5667 closing roc-read 403 read 444
+5695 evaluated_1 generated-read 246
+5715 evaluated_2 generated-read 247
+5778 pieces roc-var-read 296 version 319 read 446
+5884 pieces roc-var-read 296 version 319 read 450
+5895 space roc-read 328 read 454
+5905 local roc-read 416 read 456
+5916 last_end roc-var-read 307 version 319 read 458
+5930 Kava_state.token_at module-value KavaState.token_at
+5951 reader roc-read 280 read 464
+6055 closing roc-read 403 read 466
+6100 at roc-var-read 305 version 319 read 469
+6106 closing roc-read 403 read 471
+6139 piece roc-binder 475
+6148 Kava_state.one_line module-value KavaState.one_line
+6169 reader roc-read 280 read 478
+6190 at roc-var-read 305 version 469 read 481
+6213 at roc-var-read 305 version 469 read 484
+6251 pieces roc-var-read 296 version 446 read 486
+6357 pieces roc-var-read 296 version 446 read 490
+6368 space roc-read 328 read 494
+6378 piece roc-read 475 read 496
+6389 last_end roc-var-read 307 version 458 read 498
+6402 here roc-read 322 read 502
+6436 at roc-var-read 305 version 469 read 504
+6454 at roc-var-read 305 version 469 read 507
+6511 pieces roc-var-read 296 version 319 read 513
+6534 olds roc-var-read 298 version 319 read 517
+6549 count roc-var-read 300 version 319 read 519
+6584 with_contracted module-value KavaReaderFunctions.with_contracted
+6601 reader roc-binder 563
+6629 met roc-binder 564
+6701 met roc-read 564 read 572
+6728 reader roc-read 563 read 577
+6756 parameters roc-binder 581
+6782 met roc-read 564 read 586
+6823 parameter roc-binder 591
+6854 parameter roc-read 591 read 597
+6920 word roc-binder 602
+6930 word roc-read 602 read 603
+6979 parameter roc-read 591 read 611
+7068 contracted roc-binder 614
+7092 met roc-read 564 read 619
+7129 met roc-read 564 read 624
+7171 parameters roc-read 581 read 626
+7194 met roc-read 564 read 630
+7241 reader roc-read 563 read 634
+7293 reader roc-read 563 read 640
+7343 contracted roc-read 614 read 643
+7393 result_named module-value KavaReaderFunctions.result_named
+7531 result_kept_apart module-value KavaReaderFunctions.result_kept_apart
+7550 reader roc-binder 656
+7578 stretch roc-binder 657
+7649 is_inside roc-binder 661
+7666 met roc-binder 664
+7689 met roc-read 664 read 669
+7720 stretch roc-read 657 read 673
+7776 met roc-read 664 read 678
+7807 stretch roc-read 657 read 682
+7854 is_variable roc-binder 685
+7873 met roc-binder 688
+7885 met roc-read 688 read 693
+7948 met roc-read 688 read 700
+8007 met roc-read 688 read 706
+8078 is_result roc-binder 710
+8095 met roc-binder 713
+8105 is_inside roc-read 661 read 716
+8116 met roc-read 713 read 717
+8128 is_variable roc-read 685 read 719
+8141 met roc-read 713 read 720
+8157 named roc-binder 722
+8185 reader roc-read 656 read 727
+8228 is_result roc-read 710 read 730
+8250 named roc-read 722 read 732
+8267 met roc-binder 736
+8292 result_named module-value KavaReaderFunctions.result_named
+8328 met roc-read 736 read 745
+8366 met roc-read 736 read 750
+8483 cost_claims_of module-value KavaReaderFunctions.cost_claims_of
+8499 costing roc-binder 788
+8519 body roc-binder 789
+8590 contract roc-binder 793
+8602 costing roc-read 788 read 796
+8646 costing roc-read 788 read 802
+8679 claim roc-binder 807
+8699 costing roc-read 788 read 812
+8732 claim roc-read 807 read 815
+8746 body roc-read 789 read 817
+8760 costing roc-read 788 read 821
+8799 contract roc-read 793 read 826
+8861 contract roc-read 793 read 832
+8973 costing roc-read 788 read 838
+9026 with_body_closed module-value KavaReaderFunctions.with_body_closed
+9044 reader roc-binder 857
+9072 closing roc-binder 858
+9134 reader roc-read 857 read 861
+9175 reader roc-read 857 read 867
+9241 reader roc-read 857 read 876
+9278 closing roc-read 858 read 881
+9357 reader roc-read 857 read 888
+9412 closing roc-read 858 read 895
+9495 closing roc-read 858 read 901
+9585 closing roc-read 858 read 908
+9775 reader roc-read 857 read 923
+9817 closing roc-read 858 read 927
+9867 exit_edits module-value KavaReaderFunctions.exit_edits
+9879 returns roc-binder 1245
+9929 exits roc-binder 1247
+9946 closing roc-binder 1248
+9962 past roc-binder 1249
+10001 edits roc-var-binder 1252 version 1252
+10030 edits roc-var-binder 1252 version 1254
+10059 edits roc-var-binder 1252 version 1257
+10065 site roc-binder 1255
+10083 value roc-binder 1260
+10099 site roc-read 1255 read 1264
+10216 edits roc-var-binder 1252 version 1275
+10319 edits roc-var-read 1252 version 1257 read 1279
+10339 site roc-read 1255 read 1285
+10393 site roc-read 1255 read 1290
+10467 value roc-read 1260 read 1295
+10500 edits roc-var-binder 1252 version 1297
+10516 site roc-read 1255 read 1302
+10669 at roc-binder 1307
+10772 edits roc-var-read 1252 version 1275 read 1310
+10781 Edits.insertion module-value Edits.insertion
+10798 at roc-read 1307 read 1314
+10811 exits roc-read 1247 read 1317
+10959 at roc-binder 1321
+11062 edits roc-var-read 1252 version 1275 read 1324
+11071 Edits.insertion module-value Edits.insertion
+11088 at roc-read 1321 read 1328
+11102 exits roc-read 1247 read 1331
+11141 edits roc-var-read 1252 version 1297
+11152 edits roc-var-read 1252 version 1252
+11159 returns roc-read 1245 read 1256
+11175 ends_in_return roc-binder 1334
+11212 returns roc-read 1245 read 1338
+11233 site roc-binder 1343
+11256 site roc-read 1343 read 1347
+11300 past roc-read 1249 read 1349
+11352 ends_in_return roc-read 1334 read 1355
+11379 edits roc-var-read 1252 version 1254 read 1358
+11417 edits roc-var-read 1252 version 1254 read 1363
+11426 Edits.insertion module-value Edits.insertion
+11443 closing roc-read 1248 read 1367
+11488 exits roc-read 1247 read 1370
+11583 closed_body module-value KavaReaderFunctions.closed_body
+11596 closed roc-binder 949
+11633 costing roc-binder 951
+11728 open_ roc-binder 952
+11745 closing roc-binder 953
+11764 stretch roc-binder 954
+11826 contract roc-binder 958
+11838 costing roc-read 951 read 961
+11873 returns roc-binder 964
+11990 closed roc-read 949 read 970
+12034 value generated-binder 251
+12043 value generated-read 251
+12082 claimed roc-binder 975
+12093 cost_claims_of module-value KavaReaderFunctions.cost_claims_of
+12109 costing roc-read 951 read 978
+12148 open_ roc-read 952 read 983
+12163 closing roc-read 953 read 985
+12183 declared roc-binder 987
+12212 costing roc-read 951 read 992
+12256 closed roc-read 949 read 1000
+12326 closed roc-read 949 read 1008
+12376 costing roc-read 951 read 1015
+12410 stretch roc-read 954 read 1020
+12455 stretch roc-read 954 read 1025
+12537 guards roc-binder 1028
+12564 costing roc-read 951 read 1033
+12637 Kava_checks.edge_guards module-value KavaChecks.edge_guards
+12662 contract roc-read 958 read 1044
+12686 edge_guards roc-binder 1046
+12721 guards roc-read 1028 read 1050
+12743 closed roc-read 949 read 1056
+12815 closed roc-read 949 read 1064
+12867 costing roc-read 951 read 1071
+12901 guards roc-read 1028 read 1073
+12952 entered_contract roc-binder 1075
+12989 costing roc-read 951 read 1080
+13032 contract roc-read 958 read 1086
+13062 untyped roc-binder 1090
+13077 parameter roc-binder 1093
+13094 parameter roc-read 1093 read 1096
+13161 contract roc-read 958 read 1101
+13202 contract roc-read 958 read 1107
+13248 untyped roc-read 1090 read 1110
+13297 framed roc-binder 1112
+13311 with_body_closed module-value KavaReaderFunctions.with_body_closed
+13329 closed roc-read 949 read 1117
+13351 stretch roc-read 954 read 1119
+13371 contract roc-read 958 read 1120
+13395 claimed roc-read 975 read 1122
+13454 declared roc-read 987 read 1124
+13478 edge_guards roc-read 1046 read 1125
+13519 entry roc-binder 1127
+13528 Kava_checks.entry_checks module-value KavaChecks.entry_checks
+13555 framed roc-read 1112 read 1132
+13589 entered_contract roc-read 1075 read 1134
+13615 exits roc-binder 1136
+13624 Kava_checks.exit_checks module-value KavaChecks.exit_checks
+13650 framed roc-read 1112 read 1141
+13684 contract roc-read 958 read 1143
+13702 entered roc-binder 1145
+13729 entry roc-read 1127 read 1148
+13801 Edits.insertion module-value Edits.insertion
+13818 open_ roc-read 952 read 1159
+13834 entry roc-read 1127 read 1162
+13873 exits roc-read 1136 read 1166
+13913 costing roc-read 951 read 1174
+13953 tried_1 generated-binder 252
+13964 result_kept_apart module-value KavaReaderFunctions.result_kept_apart
+13983 framed roc-read 1112 read 1181
+13992 stretch roc-read 954 read 1182
+14009 tried_1 generated-read 252
+14043 Kava_state.with_edits module-value KavaState.with_edits
+14066 framed roc-read 1112 read 1187
+14121 entered roc-read 1145 read 1192
+14190 tried_2 generated-binder 253
+14201 result_kept_apart module-value KavaReaderFunctions.result_kept_apart
+14220 framed roc-read 1112 read 1198
+14229 stretch roc-read 954 read 1199
+14242 tried_2 generated-read 253
+14255 edits roc-binder 1201
+14278 entered roc-read 1145 read 1204
+14289 exit_edits module-value KavaReaderFunctions.exit_edits
+14301 returns roc-read 964 read 1207
+14318 exits roc-read 1136 read 1209
+14335 closing roc-read 953 read 1210
+14352 stretch roc-read 954 read 1214
+14399 Kava_state.with_edits module-value KavaState.with_edits
+14422 framed roc-read 1112 read 1220
+14477 edits roc-read 1201 read 1225

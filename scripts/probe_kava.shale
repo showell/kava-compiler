@@ -39,7 +39,9 @@ function main()
   local port = scratch .. "/port"
   mkdir(port)
   for p in glob("port/*") do copy(p, port .. "/" .. basename(p)) end
-  append(port .. "/entry_points.txt", UNIT_ENTRIES)
+  -- port/entry_points.txt names a written unit's entries already: add the rest.
+  local present = set_of(lines(read(port .. "/entry_points.txt")))
+  for e in lines(UNIT_ENTRIES) do if e ~= "" and not has_key(present, e) then append(port .. "/entry_points.txt", e .. "\n") end end
   local argv = {"shale", "scripts/transpile.shale", "modules=" .. UNIT_MODULES, "out=" .. scratch .. "/generated", "port=" .. port,
     "scratch=" .. scratch .. "/tools"}
   if ROC_TYPES ~= "" then push(argv, "roc_types=" .. ROC_TYPES) end

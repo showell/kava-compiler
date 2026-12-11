@@ -1,0 +1,426 @@
+1051 or_fault module-value KavaTypes.or_fault
+1074 value generated-binder 232
+1083 value generated-read 232
+1097 error generated-binder 233
+1106 raise stdlib Stdlib.raise
+1119 error generated-read 233
+1131 byte_order module-value KavaTypes.byte_order
+1143 one roc-binder 199
+1158 other roc-binder 200
+1206 left roc-binder 204
+1228 one roc-read 199 read 207
+1241 right roc-binder 210
+1264 other roc-read 200 read 213
+1279 at roc-var-binder 215 version 215
+1295 order roc-var-binder 217 version 217
+1321 loop_1 generated-binder 219
+1328 at roc-var-binder 215 version 238
+1331 order roc-var-binder 217 version 238
+1347 order roc-var-read 217 version 238 read 222
+1383 at roc-var-read 215 version 238 read 227
+1400 left roc-read 204 read 230
+1426 at roc-var-read 215 version 238 read 233
+1443 right roc-read 210 read 236
+1473 order roc-var-binder 217 version 240
+1493 evaluated_1 generated-binder 220
+1519 left roc-read 204 read 246
+1526 at roc-var-read 215 version 238 read 248
+1538 evaluated_2 generated-binder 221
+1564 right roc-read 210 read 251
+1572 at roc-var-read 215 version 238 read 253
+1581 evaluated_1 generated-read 220
+1594 evaluated_2 generated-read 221
+1620 left_byte roc-binder 258
+1636 right_byte roc-binder 260
+1668 left_byte roc-read 258 read 263
+1680 right_byte roc-read 260 read 264
+1738 left_byte roc-read 258 read 270
+1750 right_byte roc-read 260 read 271
+1901 at roc-var-binder 215 version 295
+1908 at roc-var-read 215 version 238 read 298
+1923 loop_1 generated-read 219
+1931 at roc-var-read 215 version 295
+1936 order roc-var-read 217 version 240
+1955 order roc-var-read 217 version 238 read 300
+1966 loop_1 generated-read 219
+1973 at roc-var-read 215 version 215
+1976 order roc-var-read 217 version 217
+1991 sorted_texts module-value KavaTypes.sorted_texts
+2005 texts roc-binder 180
+2092 texts roc-read 180 read 183
+2100 byte_order module-value KavaTypes.byte_order
+2122 spelling module-value KavaTypes.spelling
+2132 shape roc-binder 70
+2165 shape roc-read 70 read 72
+2316 inner roc-binder 100
+2330 spelling module-value KavaTypes.spelling
+2340 inner roc-read 100 read 105
+2368 fields roc-binder 109
+2390 spelled roc-binder 113
+2412 fields roc-read 109 read 116
+2427 field_name roc-binder 121
+2439 field roc-binder 122
+2451 field_name roc-read 121 read 125
+2474 spelling module-value KavaTypes.spelling
+2484 field roc-read 122 read 129
+2527 sorted_texts module-value KavaTypes.sorted_texts
+2541 spelled roc-read 113 read 137
+2586 class_name roc-binder 143
+2602 class_name roc-read 143 read 144
+2623 key roc-binder 147
+2628 value roc-binder 148
+2644 evaluated_1 generated-binder 214
+2660 spelling module-value KavaTypes.spelling
+2670 key roc-read 147 read 153
+2684 evaluated_2 generated-binder 215
+2700 spelling module-value KavaTypes.spelling
+2710 value roc-read 148 read 157
+2732 evaluated_1 generated-read 214
+2753 evaluated_2 generated-read 215
+2785 item roc-binder 161
+2807 spelling module-value KavaTypes.spelling
+2817 item roc-read 161 read 166
+2839 kind_at module-value KavaTypes.kind_at
+2848 tokens roc-binder 328
+2887 index roc-binder 329
+2940 tokens roc-read 328 read 333
+2949 index roc-read 329 read 335
+2968 found roc-binder 339
+2980 found roc-read 339 read 342
+3060 fault_at module-value KavaTypes.fault_at
+3070 tokens roc-binder 363
+3109 place roc-binder 364
+3162 why roc-binder 368
+3169 place roc-read 364 read 371
+3187 no_end roc-binder 374
+3262 found roc-binder 378
+3375 tokens roc-read 363 read 382
+3385 place roc-read 364 read 386
+3408 value generated-binder 225
+3417 value generated-read 225
+3542 tokens roc-read 363 read 392
+3559 value generated-binder 224
+3568 value generated-read 224
+3600 no_end roc-read 374 read 395
+3622 why roc-read 368 read 398
+3649 found roc-read 378 read 402
+3694 found roc-read 378 read 407
+3783 closed_at module-value KavaTypes.closed_at
+3794 tokens roc-binder 859
+3833 index roc-binder 860
+3862 kind_at module-value KavaTypes.kind_at
+3871 tokens roc-read 859 read 864
+3880 index roc-read 860 read 865
+3928 index roc-read 860 read 874
+3976 nested roc-binder 883
+4036 raise stdlib Stdlib.raise
+4051 fault_at module-value KavaTypes.fault_at
+4061 tokens roc-read 859 read 890
+4081 index roc-read 860 read 892
+4094 nested roc-read 883 read 894
+4143 raise stdlib Stdlib.raise
+4158 fault_at module-value KavaTypes.fault_at
+4168 tokens roc-read 859 read 901
+4188 index roc-read 860 read 903
+4284 named_shape module-value KavaTypes.named_shape
+4297 word roc-binder 971
+4329 word roc-read 971 read 973
+4488 word roc-read 971 read 1003
+4505 shape_at module-value KavaTypes.shape_at
+4515 tokens roc-binder 423
+4554 index roc-binder 424
+4619 after_word roc-binder 428
+4640 kind_at module-value KavaTypes.kind_at
+4649 tokens roc-read 423 read 432
+4658 index roc-read 424 read 433
+4707 index roc-read 424 read 440
+4757 index roc-read 424 read 447
+4778 index roc-read 424 read 451
+4793 primary roc-binder 453
+4804 primary_at module-value KavaTypes.primary_at
+4816 tokens roc-read 423 read 457
+4825 after_word roc-read 428 read 458
+4845 shape roc-var-binder 459 version 459
+4855 primary roc-read 453 read 462
+4888 next roc-var-binder 464 version 464
+4897 primary roc-read 453 read 467
+4923 loop_1 generated-binder 227
+4930 next roc-var-binder 464 version 491
+4935 shape roc-var-binder 459 version 491
+4950 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
+4975 kind_at module-value KavaTypes.kind_at
+4984 tokens roc-read 423 read 474
+4993 next roc-var-read 464 version 491 read 475
+5028 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
+5053 kind_at module-value KavaTypes.kind_at
+5062 tokens roc-read 423 read 483
+5082 next roc-var-read 464 version 491 read 485
+5135 shape roc-var-binder 459 version 493
+5150 shape roc-var-read 459 version 491 read 497
+5164 next roc-var-binder 464 version 498
+5182 next roc-var-read 464 version 491 read 501
+5197 loop_1 generated-read 227
+5205 next roc-var-read 464 version 498
+5212 shape roc-var-read 459 version 493
+5242 shape roc-var-read 459 version 491 read 507
+5256 next roc-var-read 464 version 491 read 509
+5279 loop_1 generated-read 227
+5286 next roc-var-read 464 version 464
+5291 shape roc-var-read 459 version 459
+5307 value generated-binder 228
+5319 value generated-read 228
+5343 error generated-binder 229
+5358 error generated-read 229
+5370 primary_at module-value KavaTypes.primary_at
+5382 tokens roc-binder 524
+5421 index roc-binder 525
+5454 kind_at module-value KavaTypes.kind_at
+5463 tokens roc-read 524 read 529
+5472 index roc-read 525 read 530
+5512 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
+5537 kind_at module-value KavaTypes.kind_at
+5546 tokens roc-read 524 read 540
+5566 index roc-read 525 read 542
+5616 key roc-binder 551
+5623 key_at module-value KavaTypes.key_at
+5631 tokens roc-read 524 read 555
+5651 index roc-read 525 read 557
+5672 not stdlib Stdlib.not
+5677 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
+5702 kind_at module-value KavaTypes.kind_at
+5711 tokens roc-read 524 read 563
+5721 key roc-read 551 read 566
+5768 raise stdlib Stdlib.raise
+5783 fault_at module-value KavaTypes.fault_at
+5793 tokens roc-read 524 read 579
+5814 key roc-read 551 read 584
+5932 value roc-binder 590
+5941 or_fault module-value KavaTypes.or_fault
+5952 shape_at module-value KavaTypes.shape_at
+5962 tokens roc-read 524 read 594
+5983 key roc-read 551 read 598
+6010 next roc-binder 602
+6018 closed_at module-value KavaTypes.closed_at
+6029 tokens roc-read 524 read 606
+6039 value roc-read 590 read 609
+6075 key roc-read 551 read 619
+6098 value roc-read 590 read 623
+6130 next roc-read 602 read 625
+6182 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
+6207 kind_at module-value KavaTypes.kind_at
+6216 tokens roc-read 524 read 634
+6236 index roc-read 525 read 636
+6286 item roc-binder 645
+6294 key_at module-value KavaTypes.key_at
+6302 tokens roc-read 524 read 649
+6322 index roc-read 525 read 651
+6343 next roc-binder 654
+6351 closed_at module-value KavaTypes.closed_at
+6362 tokens roc-read 524 read 658
+6372 item roc-read 645 read 661
+6409 item roc-read 645 read 671
+6440 next roc-read 654 read 673
+6477 word roc-binder 676
+6499 named_shape module-value KavaTypes.named_shape
+6512 word roc-read 676 read 683
+6538 index roc-read 525 read 686
+6598 inner roc-binder 695
+6607 or_fault module-value KavaTypes.or_fault
+6618 shape_at module-value KavaTypes.shape_at
+6628 tokens roc-read 524 read 699
+6648 index roc-read 525 read 701
+6672 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
+6697 kind_at module-value KavaTypes.kind_at
+6706 tokens roc-read 524 read 707
+6716 inner roc-read 695 read 710
+6776 inner roc-read 695 read 724
+6819 inner roc-read 695 read 730
+6868 raise stdlib Stdlib.raise
+6883 fault_at module-value KavaTypes.fault_at
+6893 tokens roc-read 524 read 739
+6914 inner roc-read 695 read 744
+7028 record_at module-value KavaTypes.record_at
+7039 tokens roc-read 524 read 755
+7059 index roc-read 525 read 757
+7083 raise stdlib Stdlib.raise
+7098 fault_at module-value KavaTypes.fault_at
+7108 tokens roc-read 524 read 765
+7128 index roc-read 525 read 768
+7194 key_at module-value KavaTypes.key_at
+7202 tokens roc-binder 786
+7241 index roc-binder 787
+7276 read roc-binder 791
+7284 or_fault module-value KavaTypes.or_fault
+7295 shape_at module-value KavaTypes.shape_at
+7305 tokens roc-read 786 read 795
+7314 index roc-read 787 read 796
+7335 read roc-read 791 read 800
+7395 read roc-read 791 read 810
+7403 other roc-binder 812
+7423 spelled roc-binder 816
+7434 spelling module-value KavaTypes.spelling
+7444 other roc-read 812 read 819
+7459 why roc-binder 821
+7572 spelled roc-read 816 read 829
+7709 raise stdlib Stdlib.raise
+7724 fault_at module-value KavaTypes.fault_at
+7734 tokens roc-read 786 read 841
+7754 index roc-read 787 read 843
+7767 why roc-read 821 read 844
+7874 record_at module-value KavaTypes.record_at
+7885 tokens roc-binder 1018
+7924 index roc-binder 1019
+7959 fields roc-var-binder 1022 version 1022
+7989 at roc-var-binder 1024 version 1024
+7995 index roc-read 1019 read 1025
+8013 loop_1 generated-binder 231
+8020 at roc-var-binder 1024 version 1036
+8023 fields roc-var-binder 1022 version 1036
+8036 not stdlib Stdlib.not
+8041 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
+8066 kind_at module-value KavaTypes.kind_at
+8075 tokens roc-read 1018 read 1030
+8084 at roc-var-read 1024 version 1036 read 1031
+8127 field_name roc-binder 1039
+8141 or_fault module-value KavaTypes.or_fault
+8159 kind_at module-value KavaTypes.kind_at
+8168 tokens roc-read 1018 read 1044
+8177 at roc-var-read 1024 version 1036 read 1045
+8201 word roc-binder 1049
+8215 word roc-read 1049 read 1052
+8238 fault_at module-value KavaTypes.fault_at
+8248 tokens roc-read 1018 read 1059
+8268 at roc-var-read 1024 version 1036 read 1062
+8358 not stdlib Stdlib.not
+8363 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
+8388 kind_at module-value KavaTypes.kind_at
+8397 tokens roc-read 1018 read 1070
+8417 at roc-var-read 1024 version 1036 read 1072
+8463 raise stdlib Stdlib.raise
+8478 fault_at module-value KavaTypes.fault_at
+8488 tokens roc-read 1018 read 1085
+8519 at roc-var-read 1024 version 1036 read 1089
+8631 field roc-binder 1095
+8640 or_fault module-value KavaTypes.or_fault
+8651 shape_at module-value KavaTypes.shape_at
+8661 tokens roc-read 1018 read 1099
+8681 at roc-var-read 1024 version 1036 read 1101
+8701 fields roc-var-binder 1022 version 1103
+8725 fields roc-var-read 1022 version 1036 read 1107
+8735 field_name roc-read 1039 read 1110
+8748 field roc-read 1095 read 1113
+8781 at roc-var-binder 1024 version 1115
+8791 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
+8816 kind_at module-value KavaTypes.kind_at
+8825 tokens roc-read 1018 read 1121
+8835 field roc-read 1095 read 1124
+8895 field roc-read 1095 read 1135
+8929 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
+8954 kind_at module-value KavaTypes.kind_at
+8963 tokens roc-read 1018 read 1142
+8973 field roc-read 1095 read 1145
+9022 field roc-read 1095 read 1155
+9052 raise stdlib Stdlib.raise
+9067 fault_at module-value KavaTypes.fault_at
+9077 tokens roc-read 1018 read 1164
+9098 field roc-read 1095 read 1169
+9196 loop_1 generated-read 231
+9204 at roc-var-read 1024 version 1115
+9209 fields roc-var-read 1022 version 1103
+9250 fields roc-var-read 1022 version 1036 read 1180
+9277 at roc-var-read 1024 version 1036 read 1183
+9304 loop_1 generated-read 231
+9311 at roc-var-read 1024 version 1024
+9314 fields roc-var-read 1022 version 1022
+9394 check_at_depth module-value KavaTypes.check_at_depth
+9410 shape roc-binder 1217
+9426 place roc-binder 1218
+9480 subject roc-binder 1222
+9491 place roc-read 1218 read 1225
+9513 depth roc-binder 1228
+9522 place roc-read 1218 read 1231
+9545 shape roc-read 1217 read 1234
+9583 subject roc-read 1222 read 1240
+9648 subject roc-read 1222 read 1246
+9699 subject roc-read 1222 read 1252
+9741 subject roc-read 1222 read 1258
+9800 subject roc-read 1222 read 1264
+9856 subject roc-read 1222 read 1270
+9896 inner roc-binder 1274
+9917 item roc-binder 1278
+9955 depth roc-read 1228 read 1283
+9972 each roc-binder 1287
+9980 check_at_depth module-value KavaTypes.check_at_depth
+9996 inner roc-read 1274 read 1290
+10017 item roc-read 1278 read 1293
+10042 depth roc-read 1228 read 1296
+10110 subject roc-read 1222 read 1300
+10132 subject roc-read 1222 read 1302
+10157 item roc-read 1278 read 1304
+10176 each roc-read 1287 read 1306
+10205 fields roc-binder 1310
+10227 names roc-binder 1314
+10247 fields roc-read 1310 read 1317
+10262 field_name roc-binder 1322
+10289 field_name roc-read 1322 read 1326
+10319 checks roc-binder 1329
+10340 fields roc-read 1310 read 1332
+10355 field_name roc-binder 1337
+10367 field roc-binder 1338
+10378 check_at_depth module-value KavaTypes.check_at_depth
+10394 field roc-read 1338 read 1341
+10417 subject roc-read 1222 read 1346
+10435 field_name roc-read 1337 read 1348
+10457 depth roc-read 1228 read 1351
+10504 whole roc-binder 1353
+10552 subject roc-read 1222 read 1357
+10589 names roc-read 1314 read 1361
+10659 whole roc-read 1353 read 1371
+10667 checks roc-read 1329 read 1372
+10712 class_name roc-binder 1378
+10730 subject roc-read 1222 read 1381
+10759 class_name roc-read 1378 read 1383
+10782 key roc-binder 1387
+10787 value roc-binder 1388
+10808 named roc-binder 1392
+10846 depth roc-read 1228 read 1397
+10863 held roc-binder 1401
+10902 depth roc-read 1228 read 1406
+10919 keys roc-binder 1410
+10927 check_at_depth module-value KavaTypes.check_at_depth
+10943 key roc-read 1387 read 1413
+10962 named roc-read 1392 read 1416
+10988 depth roc-read 1228 read 1419
+11038 values roc-binder 1422
+11048 check_at_depth module-value KavaTypes.check_at_depth
+11064 value roc-read 1388 read 1425
+11085 held roc-read 1401 read 1428
+11110 depth roc-read 1228 read 1431
+11160 pair roc-binder 1434
+11175 named roc-read 1392 read 1437
+11192 held roc-read 1401 read 1439
+11212 every roc-binder 1442
+11238 subject roc-read 1222 read 1445
+11264 pair roc-read 1434 read 1447
+11283 keys roc-read 1410 read 1449
+11301 values roc-read 1422 read 1451
+11327 subject roc-read 1222 read 1455
+11363 every roc-read 1442 read 1457
+11393 item roc-binder 1461
+11413 named roc-binder 1465
+11454 depth roc-read 1228 read 1470
+11471 each roc-binder 1474
+11479 check_at_depth module-value KavaTypes.check_at_depth
+11495 item roc-read 1461 read 1477
+11515 named roc-read 1465 read 1480
+11541 depth roc-read 1228 read 1483
+11595 subject roc-read 1222 read 1487
+11642 subject roc-read 1222 read 1489
+11668 named roc-read 1465 read 1491
+11688 each roc-read 1474 read 1493
+11717 check_of module-value KavaTypes.check_of
+11727 shape roc-binder 1194
+11743 subject roc-binder 1195
+11773 check_at_depth module-value KavaTypes.check_at_depth
+11789 shape roc-read 1194 read 1198
+11810 subject roc-read 1195 read 1201

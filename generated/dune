@@ -1,0 +1,9 @@
+; The OCaml of the layers not yet cut over, written by the transpiler
+; (scripts/transpile.shale), one .ml per .roc, never edited by hand. A layer
+; whose oracles pass moves to compiler/ (docs/PLAN.md). kava's middle, U1+U2
+; now (docs/MIDDLE.md): the reader.
+(library
+ (name port)
+ (wrapped false)
+ (libraries roc compiler)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))

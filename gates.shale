@@ -6,6 +6,9 @@
 --                                  more; it fails the run only if it stops)
 --   shale gates.shale roc_types=P  gate 4's transpile with another roc-types
 --                                  (docs/GATES.md, "Another roc-types")
+--   shale gates.shale source=P     gate 4's transpile from another
+--                                  roc-js-interpreter checkout (a Roc lift
+--                                  under review, before its merge)
 --
 -- Gate 1 builds (dune; warnings are errors in the dune flags, but for the
 -- ones they turn off, which its line lists), gate 2 runs dune test (the
@@ -16,7 +19,9 @@
 -- oracle within a time bound (the token and unresolved-tree oracles
 -- retired), checks every input's tokens against its source, runs the
 -- cut fuzz and the fault-text inventory (scripts/fault_texts.shale), and
--- checks the middle layers' oracles (scripts/middle_oracles_gate.shale);
+-- checks the middle layers' oracles (scripts/middle_oracles_gate.shale)
+-- and holds the transpiled reader's strip texts to them
+-- (driver/compare_reader_strips.ml, READER_STRIPS);
 -- gate 4 runs the transpiler again and requires generated/ byte
 -- for byte (none is generated now: it says so). Any failing stops the
 -- run. The freshness line
@@ -31,6 +36,15 @@ const SOURCE = "repos:roc-js-interpreter"
 const MANIFEST = "oracles/MANIFEST"
 const COVERAGE = arg("coverage", false)
 const ROC_TYPES = arg("roc_types", "")
+const ROC_SOURCE = arg("source", "")
+-- Gate 3's end-to-end compare of the middle's written unit, U1+U2
+-- (driver/compare_reader_strips.ml): its summary line, held exactly. Every
+-- kind is a count of this port against these oracles, so a program that
+-- moves between kinds (a match lost, a reader refusal become a later
+-- layer's) fails here; a refresh of the middle oracles or a new unit moves
+-- it on purpose, in the same commit. Any program that differs fails the
+-- driver itself. About 1 s.
+const READER_STRIPS = "reader strips: 724 of 1534 match (667 strip texts, 57 refusals); 37 match once the conversions the type rules prove are erased; 712 refused by a later layer, 61 with another later layer's strip edits, not compared; 0 differ"
 -- Gate 3's cut fuzz cuts each input at every CUT_EVERY-th token, or at its
 -- middle token when it has fewer: about 2 s (1974 cuts). Every token
 -- (154,201 cuts), the sweep run once when the fuzz was written, took 183 s,
@@ -191,6 +205,7 @@ function fresh()
   mkdir(FRESH)
   local argv = {"shale", "scripts/transpile.shale", "out=" .. FRESH}
   if ROC_TYPES ~= "" then push(argv, "roc_types=" .. ROC_TYPES) end
+  if ROC_SOURCE ~= "" then push(argv, "source=" .. ROC_SOURCE) end
   local r = run(argv, {timeout_ms = 120000, tail = 40})
   if r.code ~= 0 then
     print(r.out)
@@ -205,6 +220,22 @@ function fresh()
     end
   end
   print("ok   4 generated code is fresh (" .. #committed .. " files, " .. r.ms .. " ms)")
+  return nil
+end
+
+-- Gate 3's end-to-end compare of the middle's written unit: the transpiled
+-- reader's strip texts and refusals against kava's (READER_STRIPS).
+function reader_strips()
+  local r = run({"dune", "exec", "--root", ".", "--no-build", "driver/compare_reader_strips.exe", "--", "oracles/middle/programs"}, {timeout_ms = 120000, tail = 40})
+  local m = re_find(r.out, "reader strips: [^\n]*")
+  if r.code ~= 0 or m == nil then
+    print(r.out)
+    fail(WHO .. ": 3 reader strips failed: a program's strip text or refusal differs from kava's (above)")
+  end
+  if m.text ~= READER_STRIPS then
+    fail(WHO .. ": 3 reader strips: the port now says\n  " .. m.text .. "\nwhere gates.shale's READER_STRIPS holds\n  " .. READER_STRIPS)
+  end
+  print("ok   3 " .. m.text .. " (" .. r.ms .. " ms)")
   return nil
 end
 
@@ -282,6 +313,7 @@ function main()
   local said = {}
   for h in re_lines(middle.out, "^(ok|WARN|skip) ") do push(said, h.text) end
   print(join(said, "\n") .. " (" .. middle.ms .. " ms in all)")
+  reader_strips()
   fresh()
   freshness()
   -- The number divergence report's one line (docs/GATES.md): never fails.

@@ -1,0 +1,148 @@
+799 insertion module-value Edits.insertion
+895 at roc-binder 36
+906 text roc-binder 37
+941 at roc-read 36 read 40
+952 at roc-read 36 read 42
+963 text roc-read 37 read 44
+983 is_space_at module-value Edits.is_space_at
+996 src roc-binder 204
+1101 at roc-binder 205
+1139 src roc-read 204 read 209
+1145 at roc-read 205 read 211
+1161 byte roc-binder 215
+1184 byte roc-read 215 read 218
+1224 byte roc-read 215 read 222
+1262 byte roc-read 215 read 225
+1331 deletion module-value Edits.deletion
+1341 src roc-binder 66
+1361 cut roc-binder 67
+1391 start roc-binder 71
+1400 cut roc-read 67 read 74
+1500 end_ roc-binder 77
+1508 cut roc-read 67 read 80
+1531 before roc-var-binder 82 version 82
+1541 start roc-read 71 read 83
+1559 loop_1 generated-binder 200
+1566 before roc-var-binder 82 version 95
+1593 before roc-var-read 82 version 95 read 87
+1612 is_space_at module-value Edits.is_space_at
+1625 src roc-read 66 read 91
+1725 before roc-var-read 82 version 95 read 93
+1758 before roc-var-binder 82 version 97
+1861 before roc-var-read 82 version 95 read 100
+1878 loop_1 generated-read 200
+1886 before roc-var-read 82 version 97
+1910 after roc-var-binder 102 version 102
+1919 end_ roc-read 77 read 103
+1936 loop_2 generated-binder 201
+1943 after roc-var-binder 102 version 109
+1956 is_space_at module-value Edits.is_space_at
+1969 src roc-read 66 read 107
+1975 after roc-var-read 102 version 109 read 108
+1999 after roc-var-binder 102 version 111
+2018 after roc-var-read 102 version 109 read 114
+2034 loop_2 generated-read 201
+2042 after roc-var-read 102 version 111
+2065 starts_line roc-binder 117
+2093 before roc-var-read 82 version 95 read 120
+2125 src roc-read 66 read 125
+2225 before roc-var-read 82 version 95 read 128
+2274 ends_line roc-binder 134
+2301 after roc-var-read 102 version 109 read 137
+2321 src roc-read 66 read 140
+2348 src roc-read 66 read 145
+2354 after roc-var-read 102 version 109 read 147
+2398 starts_line roc-read 117 read 153
+2415 ends_line roc-read 134 read 154
+2450 before roc-var-read 82 version 95 read 159
+2465 after roc-var-read 102 version 109 read 161
+2517 cut roc-read 67 read 170
+2563 before roc-var-read 82 version 95 read 177
+2578 end_ roc-read 77 read 179
+2635 start roc-read 71 read 187
+2649 after roc-var-read 102 version 109 read 189
+2689 loop_2 generated-read 201
+2696 after roc-var-read 102 version 102
+2707 loop_1 generated-read 200
+2714 before roc-var-read 82 version 82
+2730 order_of module-value Edits.order_of
+2740 left roc-binder 252
+2767 right roc-binder 253
+2838 left roc-read 252 read 260
+2867 right roc-read 253 read 265
+2943 left roc-read 252 read 275
+2972 right roc-read 253 read 280
+3049 left roc-read 252 read 291
+3077 left roc-read 252 read 296
+3123 right roc-read 253 read 302
+3152 right roc-read 253 read 307
+3232 right roc-read 253 read 318
+3261 right roc-read 253 read 323
+3308 left roc-read 252 read 329
+3336 left roc-read 252 read 334
+3411 left roc-read 252 read 344
+3426 right roc-read 253 read 348
+3488 left roc-read 252 read 357
+3503 right roc-read 253 read 361
+3583 text_with module-value Edits.text_with
+3594 src roc-binder 389
+3614 edits roc-binder 390
+3856 numbered roc-var-binder 393 every-version
+3867 ref stdlib Stdlib.ref
+3892 count roc-var-binder 395 every-version
+3900 ref stdlib Stdlib.ref
+3923 edits roc-read 390 read 399
+3935 each roc-binder 398
+3949 numbered roc-var-read 393 version 400 read 402
+4057 numbered roc-var-read 393 version 400 read 406
+4078 each roc-read 398 read 410
+4093 count roc-var-read 395 version 400 read 412
+4125 count roc-var-read 395 version 400 read 413
+4137 count roc-var-read 395 version 400 read 416
+4165 ordered roc-binder 419
+4220 numbered roc-var-read 393 version 397 read 422
+4231 order_of module-value Edits.order_of
+4249 out roc-var-binder 425 every-version
+4255 ref stdlib Stdlib.ref
+4280 at roc-var-binder 427 every-version
+4285 ref stdlib Stdlib.ref
+4308 ordered roc-read 419 read 431
+4322 each roc-binder 430
+4340 change roc-binder 435
+4350 each roc-read 430 read 438
+4381 change roc-read 435 read 444
+4405 at roc-var-read 427 version 432 read 446
+4422 raise stdlib Stdlib.raise
+4464 change roc-read 435 read 456
+4496 out roc-var-read 425 version 432 read 458
+4599 out roc-var-read 425 version 432 read 462
+4621 src roc-read 389 read 465
+4635 at roc-var-read 427 version 432 read 469
+4741 change roc-read 435 read 474
+4765 at roc-var-read 427 version 432 read 476
+4775 out roc-var-read 425 version 458 read 477
+4878 out roc-var-read 425 version 458 read 481
+4900 change roc-read 435 read 486
+4922 removed roc-binder 490
+4948 src roc-read 389 read 493
+4962 change roc-read 435 read 499
+5086 change roc-read 435 read 505
+5109 change roc-read 435 read 509
+5137 out roc-var-read 425 version 477 read 511
+5240 out roc-var-read 425 version 477 read 515
+5262 removed roc-read 490 read 518
+5277 byte roc-binder 522
+5296 byte roc-read 522 read 524
+5325 at roc-var-read 427 version 432 read 526
+5332 change roc-read 435 read 530
+5362 out roc-var-read 425 version 429 read 532
+5385 out roc-var-read 425 version 429 read 536
+5407 src roc-read 389 read 539
+5421 at roc-var-read 427 version 429 read 543
+5538 src roc-read 389 read 548
+5547 at roc-var-read 427 version 429 read 550
+5672 out roc-var-read 425 version 532 read 556
+5686 value generated-binder 203
+5695 value generated-read 203
+5805 value generated-binder 204
+5814 value generated-read 204

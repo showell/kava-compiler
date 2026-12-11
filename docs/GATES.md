@@ -28,8 +28,8 @@ name its risk doesn't run.
 |---|---|---|---|
 | 1. Build | type errors, and warnings left in (warnings are errors, but for the ones the dune flags turn off, which the gate's line lists) | seconds | always |
 | 2. Tests | a builtin drifting from Roc's meaning; a compiler rule no oracle holds; a transpiler rule | under a second | always |
-| 3. Oracle compare | the port disagreeing with Roc on any corpus input; a hand-edited oracle; a token that disagrees with its source; an exception on a cut text; a fault text no oracle holds | about 3 s | always, from the lexer lane on |
-| 4. Generated code is fresh | a hand edit to generated OCaml, or OCaml left stale after a transpiler change | seconds | while a module is generated; none is now (every layer is cut over) |
+| 3. Oracle compare | the port disagreeing with Roc on any corpus input; a hand-edited oracle; a token that disagrees with its source; an exception on a cut text; a fault text no oracle holds; the transpiled reader's strip text or refusal disagreeing with kava's | about 4 s | always, from the lexer lane on |
+| 4. Generated code is fresh | a hand edit to generated OCaml, or OCaml left stale after a transpiler change | about 9 s | while a module is generated: kava's middle, U1+U2, now |
 
 **1. Build.** `dune build`, with warnings as errors in the dune flags. The
 flags turn some warnings off (4, 9, 40, 41, 42, 44, 45 and 70 everywhere,
@@ -195,6 +195,25 @@ Its freshness line warns, never fails, when kava/roc, js/roc, roc-version
 or a corpus folder differs between the MANIFEST's commit and
 roc-js-interpreter's local master.
 
+Then **the reader strips** (`driver/compare_reader_strips.exe`, about 1 s),
+the middle's end-to-end compare for its one written unit, U1+U2
+(docs/MIDDLE.md): every program under `oracles/middle/programs`, read by
+the transpiled reader (`generated/`, on `compiler/kava_tokens.ml`'s
+tokens), its strip edits applied as kava's strip mode applies them (each
+`expect` erased), against kava's `strip` output or refusal, byte for byte.
+The reader is the middle's first layer, so the driver puts each program in
+one kind, every one counted: a match; a match once the conversions the type
+rules prove are erased (U5 writes those); refused by a later layer (the
+oracle refuses what the reader reads: U3 to U6); a later layer's other strip
+edits (the program calls a division, a wrap, kava's search or `.take(`,
+which only U3 and U5 write), not compared; and differs, which fails the
+driver, naming each with its first differing line. The last two kinds are
+read from the program's text, a bound on what the reader alone can be held
+to, not a proof. gates.shale's `READER_STRIPS` holds the summary line
+exactly, so a program moving between kinds fails too; a new unit or a
+middle refresh moves it on purpose. Planted once: the `expect` deletions
+left out of the erasure failed it, three programs named.
+
 **The policy: a layer's oracle retires once the next layer matches its
 own; the final layer's oracle stays as the end-to-end proof.** An
 intermediate oracle is scaffolding: it lets a layer be held while the
@@ -234,12 +253,14 @@ stops regenerating it. The lexer layer (`lexer.ml`; `token_lines.ml`
 retired with the token oracle) and the parser layer (Ast, NumberText,
 ParserBasics, Parser, ClassDesugaring, ScopeLayout and the printer
 AstLines; Shared_refusal, split out of ParserBasics by hand since) are
-cut over, and so is Resolve, so
-`generated/` is gone and the gate says no module is generated. It last
-regenerated a file (resolve.ml) at 598d741. The transpiler is parked
-(docs/PLAN.md, "The cutover, layer by layer"); its rules are held by
-`dune test` and, for names, by gate 2's names fixtures (below), and the
-gate comes back with the next layer it transpiles.
+cut over, and so is Resolve. Since the middle-u12c lane, `generated/`
+holds kava's middle unit U1+U2 (docs/MIDDLE.md; its entries in
+port/entry_points.txt), and the gate regenerates it on every run (about
+9 s). A full run takes its modules from generated/'s first lines and
+transpile.shale orders them canonically (each after the run's modules it
+imports, ties alphabetical), the order a named run (the probe) uses too.
+`shale gates.shale source=<checkout>` regenerates from another
+roc-js-interpreter checkout, for a Roc lift waiting for its merge.
 
 ## The transpiler's names check, in every transpile
 
@@ -265,7 +286,9 @@ it; so does transpiled_trees.shale) writes driver/name_fixtures.ml's
 fixtures, builds them with the support library, runs check_names on them,
 and holds them to the pinned list in its header: each capture caught by a
 read reaching the wrong binder (or a binder hiding an export), each near
-miss clean (27 caught, 30 clean). It needs no Roc tool and costs about 3 s. With no generated
+miss clean (29 caught, 33 clean; the seven var-over-binding captures pin
+the var onto the binding's spelling by names.txt, since the transpiler
+primes such a var on its own). It needs no Roc tool and costs about 3 s. With no generated
 module, it is the only gate that exercises the checker and the emitter's
 labels; the ~30 unit checks of the deleted refusals live on as these
 fixtures.

@@ -138,6 +138,41 @@ function roc_path(m)
   return nil
 end
 
+-- [modules] in one canonical order, whatever order they were named in: each
+-- after the modules of the run it imports (`import X` or `import js.X`),
+-- ties alphabetical. The run's order decides which module owns a shape
+-- named twice (main.ml: duplicate unions, anonymous types), so a full run
+-- (generated/'s modules, alphabetical) and a named one (a probe's unit)
+-- must agree on it, or gate 4 could not write generated/ again.
+function in_import_order(modules)
+  local imports = {}
+  for m in modules do
+    local mine = {}
+    for h in re_lines(read(roc_path(m)), "^import (?:js\\.)?([A-Za-z]+)") do
+      local i = re_find(h.text, "^import (?:js\\.)?([A-Za-z]+)").groups[1]
+      if has_item(modules, i) then push(mine, i) end
+    end
+    imports[m] = mine
+  end
+  local ordered = {}
+  local placed = {}
+  while #ordered < #modules do
+    local ready = {}
+    for m in modules do
+      if not has_key(placed, m) then
+        local waiting = false
+        for i in imports[m] do if not has_key(placed, i) then waiting = true end end
+        if not waiting then push(ready, m) end
+      end
+    end
+    if #ready == 0 then fail(WHO .. ": the modules' imports make a cycle") end
+    local first = sort(ready)[1]
+    push(ordered, first)
+    placed[first] = true
+  end
+  return ordered
+end
+
 -- Builds CANDIDATE with its context and runs the names check on it (see
 -- the header); stops the run on a build failure or a mismatch.
 function build_and_check_names()
@@ -248,6 +283,7 @@ function main()
     print("transpile: no module to transpile: generated/ holds none (every layer so far is cut over to compiler/)")
     return nil
   end
+  modules = in_import_order(modules)
   local pin = trim(read(SOURCE .. "/roc-version"))
   local roc_types = ROC_TYPES_DIR .. pin .. "/bin/roc-types"
   if ROC_TYPES ~= "" then roc_types = ROC_TYPES end

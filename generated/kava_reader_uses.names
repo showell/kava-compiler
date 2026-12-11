@@ -1,0 +1,209 @@
+591 is_statement_start module-value KavaReaderUses.is_statement_start
+611 previous roc-binder 345
+730 before roc-binder 346
+768 previous roc-read 345 read 348
+989 Equality.break_is_eq module-value Lexer.Break.derived_is_eq
+1011 before roc-read 346 read 385
+1060 Equality.break_is_eq module-value Lexer.Break.derived_is_eq
+1082 before roc-read 346 read 391
+1136 Equality.break_is_eq module-value Lexer.Break.derived_is_eq
+1158 before roc-read 346 read 398
+1207 Equality.break_is_eq module-value Lexer.Break.derived_is_eq
+1229 before roc-read 346 read 404
+1277 with_charged module-value KavaReaderUses.with_charged
+1291 reader roc-binder 315
+1319 kind roc-binder 316
+1381 reader roc-read 315 read 319
+1418 reader roc-read 315 read 325
+1465 reader roc-read 315 read 332
+1503 kind roc-read 316 read 335
+1625 with_site module-value KavaReaderUses.with_site
+1636 reader roc-binder 21
+1694 current roc-binder 25
+1705 Kava_state.token module-value KavaState.token
+1723 reader roc-read 21 read 28
+1739 previous roc-binder 30
+1767 reader roc-read 21 read 35
+1852 Kava_state.previous_token module-value KavaState.previous_token
+1879 reader roc-read 21 read 50
+2017 after roc-binder 53
+2027 Kava_state.next_token module-value KavaState.next_token
+2050 reader roc-read 21 read 58
+2094 is_member roc-binder 61
+2109 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
+2133 previous roc-read 30 read 64
+2170 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
+2194 previous roc-read 30 read 70
+2235 is_super roc-binder 76
+2247 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
+2273 Kava_state.token_at module-value KavaState.token_at
+2294 reader roc-read 21 read 82
+2326 reader roc-read 21 read 87
+2424 kind roc-binder 97
+2439 current roc-read 25 read 101
+2494 word roc-binder 106
+2507 is_member roc-read 61 read 109
+2525 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
+2549 after roc-read 53 read 112
+2583 not stdlib Stdlib.not
+2588 is_super roc-read 76 read 118
+2615 word roc-read 106 read 121
+2636 word roc-binder 124
+2650 not stdlib Stdlib.not
+2655 is_member roc-read 61 read 128
+2675 not stdlib Stdlib.not
+2681 Kava_reader_syntax.is_keyword module-value KavaReaderSyntax.is_keyword
+2712 word roc-read 124 read 133
+2727 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
+2751 after roc-read 53 read 135
+2799 is_statement_start module-value KavaReaderUses.is_statement_start
+2819 previous roc-read 30 read 145
+2831 current roc-read 25 read 148
+2890 word roc-read 124 read 154
+2948 word roc-binder 160
+2962 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
+2986 previous roc-read 30 read 164
+3023 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
+3047 after roc-read 53 read 170
+3091 target roc-binder 178
+3102 Kava_state.token_at module-value KavaState.token_at
+3123 reader roc-read 21 read 183
+3155 reader roc-read 21 read 188
+3228 before_target roc-binder 194
+3246 Kava_state.token_at module-value KavaState.token_at
+3267 reader roc-read 21 read 199
+3299 reader roc-read 21 read 204
+3372 is_field roc-binder 210
+3386 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
+3410 before_target roc-read 194 read 213
+3452 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
+3476 before_target roc-read 194 read 219
+3538 reader roc-read 21 read 229
+3582 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
+3606 target roc-read 178 read 234
+3627 word roc-read 160 read 237
+3641 not stdlib Stdlib.not
+3646 is_field roc-read 210 read 239
+3683 word roc-read 160 read 244
+3759 reader roc-read 21 read 255
+3792 kind roc-read 97 read 257
+3835 word roc-binder 263
+3847 with_charged module-value KavaReaderUses.with_charged
+3861 reader roc-read 21 read 266
+3889 word roc-read 263 read 269
+3929 word roc-binder 274
+3941 with_charged module-value KavaReaderUses.with_charged
+3955 reader roc-read 21 read 277
+3982 word roc-read 274 read 280
+4025 word roc-binder 285
+4037 with_charged module-value KavaReaderUses.with_charged
+4051 reader roc-read 21 read 288
+4081 word roc-read 285 read 291
+4098 reader roc-read 21 read 294
+4116 spread_met module-value KavaReaderUses.spread_met
+4128 reader roc-binder 417
+4186 met roc-binder 421
+4200 reader roc-read 417 read 425
+4264 with_charged module-value KavaReaderUses.with_charged
+4278 reader roc-read 417 read 432
+4316 reader roc-read 417 read 436
+4329 Kava_state.advance module-value KavaState.advance
+4349 met roc-read 421 read 439
+4364 without_pattern_spreads module-value KavaReaderUses.without_pattern_spreads
+4389 reader roc-binder 449
+4417 first roc-binder 450
+4461 next roc-binder 454
+4470 Kava_state.token module-value KavaState.token
+4488 reader roc-read 449 read 459
+4535 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
+4559 next roc-read 454 read 464
+4594 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
+4618 next roc-read 454 read 471
+4651 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
+4675 next roc-read 454 read 477
+4722 kept roc-binder 485
+4746 reader roc-read 449 read 490
+4786 site roc-binder 495
+4809 site roc-read 495 read 500
+4849 first roc-read 450 read 502
+4865 site roc-read 495 read 506
+4939 reader roc-read 449 read 511
+4960 kept roc-read 485 read 513
+5004 reader roc-read 449 read 516
+5026 name_met module-value KavaReaderUses.name_met
+5036 reader roc-binder 526
+5064 word roc-binder 527
+5200 before roc-binder 531
+5211 Kava_state.previous_token module-value KavaState.previous_token
+5238 reader roc-read 526 read 536
+5371 after roc-binder 539
+5380 Kava_state.next_token module-value KavaState.next_token
+5403 reader roc-read 526 read 542
+5419 is_field roc-binder 544
+5445 reader roc-read 526 read 549
+5489 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
+5513 before roc-read 531 read 555
+5548 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
+5572 before roc-read 531 read 561
+5613 is_step roc-binder 567
+5626 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
+5651 after roc-read 539 read 572
+5714 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
+5739 after roc-read 539 read 581
+5805 is_postfix roc-binder 588
+5821 Equality.break_is_eq module-value Lexer.Break.derived_is_eq
+5844 after roc-read 539 read 593
+5905 is_step roc-read 567 read 596
+5922 is_compound roc-binder 598
+5944 after roc-read 539 read 602
+5998 text roc-binder 607
+6040 Kava_reader_syntax.assignments module-value KavaReaderSyntax.assignments
+6073 text roc-read 607 read 612
+6104 is_prefixed roc-binder 617
+6133 reader roc-read 526 read 622
+6177 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
+6201 before roc-read 531 read 628
+6237 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
+6261 before roc-read 531 read 634
+6302 is_assigned roc-binder 640
+6317 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
+6342 after roc-read 539 read 644
+6405 role roc-binder 651
+6418 is_field roc-read 544 read 654
+6434 is_assigned roc-read 640 read 657
+6453 is_compound roc-read 598 read 659
+6470 is_postfix roc-read 588 read 660
+6539 is_field roc-read 544 read 665
+6592 is_assigned roc-read 640 read 670
+6653 is_compound roc-read 598 read 676
+6672 is_postfix roc-read 588 read 678
+6688 is_prefixed roc-read 617 read 679
+6784 Kava_state.with_use module-value KavaState.with_use
+6805 reader roc-read 526 read 688
+6826 reader roc-read 526 read 693
+6864 word roc-read 527 read 696
+6877 role roc-read 651 read 698
+6927 bound_names module-value KavaReaderUses.bound_names
+6940 reader roc-binder 710
+7056 from roc-binder 711
+7135 reader roc-read 710 read 720
+7169 from roc-read 711 read 723
+7183 met roc-binder 727
+7193 met roc-read 727 read 731
+7253 met roc-binder 737
+7261 met roc-read 737 read 740
+7296 bound_name module-value KavaReaderUses.bound_name
+7308 reader roc-binder 754
+7366 Kava_state.token module-value KavaState.token
+7384 reader roc-read 754 read 760
+7440 word roc-binder 765
+7452 not stdlib Stdlib.not
+7458 Kava_reader_syntax.is_keyword module-value KavaReaderSyntax.is_keyword
+7489 word roc-read 765 read 770
+7515 Kava_state.advance module-value KavaState.advance
+7536 Kava_state.with_use module-value KavaState.with_use
+7557 reader roc-read 754 read 777
+7578 reader roc-read 754 read 782
+7616 word roc-read 765 read 785
+7692 word roc-read 765 read 789
+7741 reader roc-read 754 read 793

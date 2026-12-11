@@ -295,6 +295,82 @@ Roc` in KavaTokens and KavaTypingSyntax (warning 33); and the derived
 equality of Lexer.TokenKind meets the hand lexer's `Template_head`, of two
 payloads where the Roc's has one (cut_over_shapes).
 
+**The U1+U2 unit after the middle-u12c lane: written, built, checked,
+compared.** With roc-js-interpreter's `kava-lifts-3` branch (two Roc lifts
+waiting for the owner's merge, below), the probe writes all 17 modules
+with no refusal (`shale scripts/probe_kava.shale
+source=build:lanes/kava-lifts-3`); they build with the support library and
+the hand front end; the names check holds 5506 reads with 0 mismatches,
+the Can check on (roc-types format 2), and the fault-order check 2923
+constructs, 0 unordered. The unit is committed in `generated/`, its entries
+in port/entry_points.txt (KavaReader.program, Edits.text_with,
+KavaState.expect_statements), and gate 4 regenerates it byte for byte.
+KavaTokens is written by hand, as section 4's call says
+(`compiler/kava_tokens.ml`, over `Lexer.spanned_tokens`), and the run reads
+it as context (`Written by hand for kava/roc/KavaTokens.roc`).
+
+The build errors, each fixed once, by a rule with its test, near miss and
+plant (the lane's commits say each):
+
+- *Records written inline in a field* (KavaState's Contracted.parameters,
+  ExpectSpan.first and past, EdgeGuarded.guards, State.aliases): a field's
+  record, or each item of a field's list, is the declared record of its
+  fields and types when one owns it (Lexer.TokenPlace,
+  KavaChecks.EdgeGuard), else `<owner>_<field>`, one name a shape; a
+  field's union takes its owner as an annotation's does; within a module,
+  one name a union shape (KavaCostSize's `parse` and `atom_of` both fail
+  with `[NotASum]`). State.aliases is KavaTypingAliases.Alias's shape in a
+  module that can't import it: a Roc lift (below).
+- *Records of one field names and other types* (KavaState.Contracted and
+  KavaReaderFunctions.ProvedFunction): record_alias and Equality.resolve
+  choose by field types; local records see every module's named records.
+- *Template_head's payloads*: decided by the Roc's behaviour, at the seam:
+  `compiler/lexer.ml`'s hand-written `token_kind_is_eq` is Roc's `==` on
+  TokenKind (a template piece's text alone, its substitution place not
+  compared), named in port/names.txt; generated code calls it and derives
+  no TokenKind equality.
+- *An unused `open Roc`*: written only where a module names the library.
+- *The library*: Rlist.all, keep_if, take_first and sort_with (stable; told
+  which of the comparator's own union's constructors are Before and Same),
+  Rstr.split_on and contains, and a polymorphic Rset (a `Set(U64)`).
+- *A builtin's result read through a name* (`named = xs.find_first(p)`,
+  then `match named`) stays the library's result, never an option.
+- *A var spelled as a parameter* (`var $reader = reader`) is primed
+  (`reader'`).
+- *Two unions of a module with one constructor name* (KavaChecks' two
+  `Typed`): a built tag is ascribed its union's type.
+- *Equality's provenance*: a hand-written is_eq is read with its module
+  value, so the names check holds it.
+- *The run's order*: transpile.shale orders the modules canonically (each
+  after those it imports, ties alphabetical), so a full run of generated/
+  and the probe agree on which module owns a shape.
+
+The Roc lifts, waiting in `kava-lifts-3` (roc check only): `KavaTypes.Alias`
+names the alias record once, for KavaState.State's `aliases` and
+KavaTypingAliases (which held it twice, inline and declared); KavaReader
+imports KavaReaderSyntax, whose `Stop` its `AtStatementEnd` is. Until they
+merge, the probe and gate 4 need `source=build:lanes/kava-lifts-3`.
+
+**The end-to-end compare** (gates.shale, gate 3's reader strips;
+docs/GATES.md): the transpiled reader on all 1534 programs of
+oracles/middle, its strip edits applied as strip mode applies them, against
+kava's `strip` output or refusal. 724 of 1534 match byte for byte (667
+strip texts, 57 refusals); 37 more match once the conversions the type
+rules prove are erased; 712 are refused by a later layer (the reader reads
+them; U3 to U6 refuse); 61 call another later layer's strip edits
+(divisions, wraps, the search, `.take`); 0 differ. It costs about 1 s
+(0.9 s CPU).
+
+**What U3 needs next.** U3's entries (`KavaOwnership.tree_of`,
+`found_in`, `KavaOwnershipExpects.expects_read_only`) blank the reader's
+additions and call `Parser.program_of` on the text, so the hand Parser and
+Ast meet transpiled code for the first time: port/cut_over_shapes.txt
+needs Ast's reshaping (options, OCaml lists, renamed fields), the
+section-4 refusals of U3's kind (`return` in lambdas, Walk's dispatcher)
+return, and its oracle is `kava-found 1` (section 3), a Roc printer app not
+written yet. The compare above grows as U3 lands: `.take(` and the
+ownership refusals move from "later layer" to compared.
+
 Left over from middle-u12b, queued: a match of list patterns costs a
 whole `Rlist.to_list` (O(n)) each time it runs, where Roc reads the length
 and the items it needs. The corpus matches only `Str.split_on`'s short

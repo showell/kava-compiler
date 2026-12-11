@@ -1,0 +1,174 @@
+1610 string_literal module-value KavaChecks.string_literal
+1626 text roc-binder 180
+1662 out roc-var-binder 183 version 183
+1710 out roc-var-binder 183 version 186
+1737 out roc-var-binder 183 version 192
+1741 byte roc-binder 187
+1759 out roc-var-binder 183 version 194
+1772 byte roc-read 187 read 197
+1895 out roc-var-read 183 version 192 read 203
+2066 out roc-var-read 183 version 192 read 211
+2238 out roc-var-read 183 version 192 read 219
+2398 out roc-var-read 183 version 192 read 227
+2404 byte roc-read 187 read 229
+2416 out roc-var-read 183 version 194
+2425 out roc-var-read 183 version 183
+2445 text roc-read 180 read 190
+2460 why roc-binder 231
+2652 out roc-var-read 183 version 186 read 239
+2683 value generated-binder 235
+2692 value generated-read 235
+2724 why roc-read 231 read 243
+2739 handed_over module-value KavaChecks.handed_over
+2752 handing roc-binder 67
+2805 place roc-binder 71
+2816 handing roc-read 67 read 76
+2883 handing roc-read 67 read 83
+2931 spent roc-binder 88
+2942 handing roc-read 67 read 93
+3022 said roc-binder 97
+3030 string_literal module-value KavaChecks.string_literal
+3059 spent roc-read 88 read 102
+3076 place roc-read 71 read 104
+3112 handing roc-read 67 read 110
+3174 said roc-read 97 read 113
+3207 handing roc-read 67 read 117
+3262 guard module-value KavaChecks.guard
+3269 test roc-binder 253
+3285 failure roc-binder 254
+3325 place roc-binder 258
+3336 failure roc-read 254 read 263
+3390 failure roc-read 254 read 270
+3425 said roc-binder 275
+3433 string_literal module-value KavaChecks.string_literal
+3463 failure roc-read 254 read 282
+3505 place roc-read 258 read 285
+3537 test roc-read 253 read 289
+3565 said roc-read 275 read 291
+3648 entry_checks module-value KavaChecks.entry_checks
+3662 file roc-binder 302
+3678 contract roc-binder 303
+3720 parts roc-var-binder 306 every-version
+3728 ref stdlib Stdlib.ref
+3762 contract roc-read 303 read 312
+3789 parameter roc-binder 309
+3817 parameter roc-read 309 read 320
+3847 parameter roc-read 309 read 324
+3880 name roc-binder 330
+3894 shape roc-binder 332
+3901 text roc-binder 333
+3918 parts roc-var-read 306 version 314 read 336
+4023 parts roc-var-read 306 version 314 read 340
+4032 guard module-value KavaChecks.guard
+4040 Kava_types.check_of module-value KavaTypes.check_of
+4061 shape roc-read 332 read 346
+4069 name roc-read 330 read 347
+4088 file roc-read 302 read 350
+4113 name roc-read 330 read 354
+4129 text roc-read 333 read 356
+4145 parameter roc-read 309 read 361
+4231 contract roc-read 303 read 370
+4256 clause roc-binder 367
+4272 parts roc-var-read 306 version 372 read 374
+4377 parts roc-var-read 306 version 372 read 378
+4386 guard module-value KavaChecks.guard
+4394 clause roc-read 367 read 384
+4428 file roc-read 302 read 388
+4458 clause roc-read 367 read 394
+4482 clause roc-read 367 read 400
+4544 contract roc-read 303 read 406
+4565 old roc-binder 403
+4578 parts roc-var-read 306 version 408 read 410
+4683 parts roc-var-read 306 version 408 read 414
+4705 old roc-read 403 read 420
+4730 old roc-read 403 read 425
+4780 contract roc-read 303 read 432
+4807 parameter roc-binder 429
+4835 parameter roc-read 429 read 440
+4865 parameter roc-read 429 read 444
+4897 name roc-binder 450
+4924 written roc-binder 455
+4946 name roc-read 450 read 458
+4988 place roc-binder 461
+4998 file roc-read 302 read 464
+5033 parameter roc-read 429 read 470
+5072 said roc-binder 475
+5080 string_literal module-value KavaChecks.string_literal
+5109 written roc-read 455 read 480
+5128 place roc-read 461 read 482
+5147 parts roc-var-read 306 version 434 read 484
+5252 parts roc-var-read 306 version 434 read 488
+5262 name roc-read 450 read 492
+5290 name roc-read 450 read 494
+5306 said roc-read 475 read 496
+5368 parts roc-var-read 306 version 428 read 503
+5391 edge_guards module-value KavaChecks.edge_guards
+5404 contract roc-binder 528
+5458 guards roc-var-binder 531 every-version
+5467 ref stdlib Stdlib.ref
+5492 position roc-var-binder 533 every-version
+5503 ref stdlib Stdlib.ref
+5527 contract roc-read 528 read 539
+5554 parameter roc-binder 536
+5582 parameter roc-read 536 read 547
+5612 parameter roc-read 536 read 551
+5645 name roc-binder 557
+5659 shape roc-binder 559
+5666 text roc-binder 560
+5687 subject roc-binder 564
+5702 parameter roc-read 536 read 568
+5765 position roc-var-read 533 version 541 read 576
+5830 position roc-var-read 533 version 541 read 585
+5858 guards roc-var-read 531 version 541 read 588
+5964 guards roc-var-read 531 version 541 read 592
+5988 position roc-var-read 533 version 541 read 596
+6006 Kava_types.check_of module-value KavaTypes.check_of
+6027 shape roc-read 559 read 600
+6035 subject roc-read 564 read 601
+6065 name roc-read 557 read 605
+6081 text roc-read 560 read 607
+6097 parameter roc-read 536 read 612
+6166 position roc-var-read 533 version 541 read 617
+6181 position roc-var-read 533 version 541 read 620
+6209 guards roc-var-read 531 version 535 read 622
+6285 exit_checks module-value KavaChecks.exit_checks
+6298 file roc-binder 778
+6314 contract roc-binder 779
+6356 parts roc-var-binder 782 version 782
+6373 contract roc-read 779 read 786
+6404 shape roc-binder 791
+6411 text roc-binder 792
+6417 line roc-binder 793
+6445 guard module-value KavaChecks.guard
+6453 Kava_types.check_of module-value KavaTypes.check_of
+6474 shape roc-read 791 read 799
+6505 file roc-read 778 read 804
+6538 text roc-read 792 read 808
+6553 line roc-read 793 read 811
+6637 parts roc-var-binder 782 version 818
+6666 parts roc-var-binder 782 version 824
+6672 clause roc-binder 819
+6692 parts roc-var-binder 782 version 826
+6795 parts roc-var-read 782 version 824 read 830
+6804 guard module-value KavaChecks.guard
+6812 clause roc-read 819 read 836
+6846 file roc-read 778 read 840
+6875 clause roc-read 819 read 846
+6899 clause roc-read 819 read 852
+6941 parts roc-var-read 782 version 826
+6952 parts roc-var-read 782 version 782
+6960 contract roc-read 779 read 822
+6986 parts roc-var-binder 782 version 854
+7015 parts roc-var-binder 782 version 860
+7021 clause roc-binder 855
+7041 parts roc-var-binder 782 version 862
+7144 parts roc-var-read 782 version 860 read 866
+7153 guard module-value KavaChecks.guard
+7161 clause roc-read 855 read 872
+7195 file roc-read 778 read 876
+7226 clause roc-read 855 read 882
+7250 clause roc-read 855 read 888
+7292 parts roc-var-read 782 version 862
+7303 parts roc-var-read 782 version 818
+7311 contract roc-read 779 read 858
+7353 parts roc-var-read 782 version 854 read 892

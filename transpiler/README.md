@@ -48,9 +48,9 @@ modules `generated/` holds):
       refusal (the run exits 1 if any target is refused).
 
 `gates.shale` gate 4 runs a fresh transpile into scratch and requires
-`generated/` byte for byte, while any module is generated. None is now:
-every layer so far is cut over and the transpiler is parked (docs/PLAN.md,
-"The cutover, layer by layer"); `dune test` still holds its rules.
+`generated/` byte for byte, while any module is generated: kava's middle
+unit U1+U2 now (docs/MIDDLE.md). The front end's layers are cut over;
+`scripts/transpiled_trees.shale` still transpiles them on demand.
 
 ## The modules
 
@@ -126,6 +126,16 @@ every layer so far is cut over and the transpiler is parked (docs/PLAN.md,
 - **Equality**: library types, nominal is_eq (names.txt), `=` on a plain
   Try (`is_plain_try`: a whole number, Str or Bool ok, bare error tags),
   derived (`derived_equality` → equality.ml).
+- **Library calls with a shape of their own**: `sublist`'s record is
+  labels; `contains` and `starts_with` take the item's equality;
+  `sort_with` is told the comparator's union's Before and Same
+  (`~before ~same`), since each module names `[Before, Same, After]` for
+  itself; a builtin's result, matched directly or through a name bound to
+  it (`let_values`), is the library's result, never an option.
+- **Constructors two unions of a module share** (`Typed`): a built tag is
+  ascribed its union's type (`ascribed`).
+- **A var spelled as a plain binding** of its definition is primed
+  (`definition_var_renames`), unless names.txt names it.
 - **Dec**: a whole-number Dec is an int (`dec-as-int`); its
   `minus_saturated` and `plus_saturated` are I64's checked steps
   (`dec_methods`), any other Dec method is refused.

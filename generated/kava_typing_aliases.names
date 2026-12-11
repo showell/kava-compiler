@@ -1,0 +1,338 @@
+658 builtins module-value KavaTypingAliases.builtins
+765 kind_at module-value KavaTypingAliases.kind_at
+774 tokens roc-binder 67
+813 index roc-binder 68
+866 tokens roc-read 67 read 72
+875 index roc-read 68 read 74
+894 found roc-binder 78
+906 found roc-read 78 read 81
+986 alias_name_at module-value KavaTypingAliases.alias_name_at
+1001 tokens roc-binder 103
+1040 index roc-binder 104
+1088 on_line roc-binder 108
+1188 at roc-binder 111
+1213 tokens roc-read 103 read 115
+1222 at roc-read 111 read 117
+1238 found roc-binder 121
+1250 Equality.break_is_eq module-value Lexer.Break.derived_is_eq
+1273 found roc-read 121 read 125
+1374 is_equals roc-binder 133
+1387 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
+1412 kind_at module-value KavaTypingAliases.kind_at
+1421 tokens roc-read 103 read 137
+1441 index roc-read 104 read 139
+1484 is_assigned roc-binder 146
+1501 on_line roc-read 108 read 149
+1521 index roc-read 104 read 151
+1540 is_equals roc-read 133 read 153
+1559 is_typed roc-binder 155
+1571 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
+1596 kind_at module-value KavaTypingAliases.kind_at
+1605 tokens roc-read 103 read 159
+1614 index roc-read 104 read 160
+1657 kind_at module-value KavaTypingAliases.kind_at
+1666 tokens roc-read 103 read 168
+1686 index roc-read 104 read 170
+1719 word roc-binder 175
+1732 is_typed roc-read 155 read 178
+1748 is_assigned roc-read 146 read 180
+1766 on_line roc-read 108 read 182
+1786 index roc-read 104 read 184
+1813 Kava_reader_syntax.is_infix_word module-value KavaReaderSyntax.is_infix_word
+1847 word roc-read 175 read 189
+1898 word roc-read 175 read 197
+1938 is_alias_start module-value KavaTypingAliases.is_alias_start
+1954 tokens roc-binder 212
+1993 index roc-binder 213
+2018 alias_name_at module-value KavaTypingAliases.alias_name_at
+2033 tokens roc-read 212 read 217
+2042 index roc-read 213 read 218
+2134 expansion module-value KavaTypingAliases.expansion
+2145 shape roc-binder 660
+2172 expanding roc-binder 661
+2240 shape roc-read 660 read 663
+2274 name roc-binder 667
+2315 written_aliases roc-binder 672
+2342 classes roc-binder 673
+2359 owner roc-binder 674
+2379 open_names roc-binder 675
+2410 expanding roc-read 661 read 676
+2459 open_names roc-read 675 read 680
+2472 name roc-read 667 read 682
+2495 through roc-binder 686
+2524 open_names roc-read 675 read 689
+2548 how roc-binder 693
+2575 through roc-read 686 read 697
+2621 named roc-binder 706
+2641 through roc-read 686 read 709
+2656 step roc-binder 713
+2672 step roc-read 713 read 716
+2725 named roc-read 706 read 722
+2819 owner roc-read 674 read 733
+2848 how roc-read 693 read 735
+3034 written_aliases roc-read 672 read 748
+3057 alias roc-binder 752
+3080 alias roc-read 752 read 756
+3094 name roc-read 667 read 758
+3115 alias roc-binder 762
+3127 expansion module-value KavaTypingAliases.expansion
+3139 alias roc-read 762 read 767
+3158 expanding roc-read 661 read 771
+3202 open_names roc-read 675 read 775
+3215 name roc-read 667 read 777
+3299 classes roc-read 673 read 784
+3309 name roc-read 667 read 786
+3332 shape roc-read 660 read 791
+3421 owner roc-read 674 read 801
+3445 name roc-read 667 read 803
+3518 name roc-read 667 read 809
+3554 name roc-read 667 read 811
+3649 inner roc-binder 819
+3671 tried_1 generated-binder 274
+3682 expansion module-value KavaTypingAliases.expansion
+3693 inner roc-read 819 read 827
+3701 expanding roc-read 661 read 828
+3720 item roc-binder 823
+3727 tried_1 generated-read 274
+3760 item roc-read 823 read 833
+3793 fields roc-binder 836
+3816 tried_2 generated-binder 275
+3827 expanded_fields module-value KavaTypingAliases.expanded_fields
+3844 fields roc-read 836 read 844
+3853 expanding roc-read 661 read 845
+3872 expanded roc-binder 840
+3883 tried_2 generated-read 275
+3917 expanded roc-read 840 read 850
+3953 key roc-binder 853
+3958 value roc-binder 854
+3980 tried_3 generated-binder 276
+3991 expansion module-value KavaTypingAliases.expansion
+4002 value roc-read 854 read 862
+4010 expanding roc-read 661 read 863
+4029 found roc-binder 858
+4037 tried_3 generated-read 276
+4070 key roc-read 853 read 868
+4075 found roc-read 858 read 869
+4100 shape roc-read 660 read 874
+4114 expanded_fields module-value KavaTypingAliases.expanded_fields
+4131 fields roc-binder 895
+4178 expanding roc-binder 896
+4461 fields' roc-var-binder 899 every-version
+4471 ref stdlib Stdlib.ref
+4504 fields roc-read 895 read 905
+4518 field_name roc-binder 903
+4530 field roc-binder 904
+4550 found roc-binder 909
+4566 expansion module-value KavaTypingAliases.expansion
+4577 field roc-read 904 read 913
+4585 expanding roc-read 896 read 914
+4605 value generated-binder 277
+4614 value generated-read 277
+4628 error generated-binder 278
+4637 raise stdlib Stdlib.raise
+4664 error generated-read 278
+4676 fields' roc-var-read 899 version 906 read 915
+4783 fields' roc-var-read 899 version 906 read 919
+4794 field_name roc-read 903 read 922
+4806 found roc-read 909 read 923
+4830 fields' roc-var-read 899 version 901 read 926
+4861 value generated-binder 279
+4870 value generated-read 279
+4940 scanned_in module-value KavaTypingAliases.scanned_in
+4952 tokens roc-binder 233
+5203 depth roc-var-binder 236 every-version
+5211 ref stdlib Stdlib.ref
+5321 at roc-var-binder 238 every-version
+5326 ref stdlib Stdlib.ref
+5341 written roc-var-binder 240 every-version
+5351 ref stdlib Stdlib.ref
+5376 starts roc-var-binder 242 every-version
+5385 ref stdlib Stdlib.ref
+5410 classes roc-var-binder 244 every-version
+5420 ref stdlib Stdlib.ref
+5460 at roc-var-read 238 version 253 read 248
+5477 tokens roc-read 233 read 251
+5501 kind roc-binder 256
+5509 kind_at module-value KavaTypingAliases.kind_at
+5518 tokens roc-read 233 read 259
+5528 at roc-var-read 238 version 253 read 260
+5544 kind roc-read 256 read 263
+5551 kind_at module-value KavaTypingAliases.kind_at
+5560 tokens roc-read 233 read 266
+5581 at roc-var-read 238 version 253 read 268
+5635 class_name roc-binder 277
+5658 classes roc-var-read 244 version 253 read 280
+5764 classes roc-var-read 244 version 253 read 284
+5774 class_name roc-read 277 read 286
+5818 alias_name_at module-value KavaTypingAliases.alias_name_at
+5833 tokens roc-read 233 read 293
+5843 at roc-var-read 238 version 253 read 294
+5862 name roc-binder 298
+5886 depth roc-var-read 236 version 253 read 301
+6007 read roc-binder 306
+6022 Kava_types.shape_at module-value KavaTypes.shape_at
+6043 tokens roc-read 233 read 310
+6064 at roc-var-read 238 version 253 read 312
+6083 value generated-binder 268
+6092 value generated-read 268
+6106 error generated-binder 269
+6115 raise stdlib Stdlib.raise
+6142 error generated-read 269
+6158 refused roc-binder 315
+6173 index roc-binder 318
+6179 why roc-binder 319
+6194 Kava_types.fault_at module-value KavaTypes.fault_at
+6215 tokens roc-read 233 read 324
+6235 index roc-read 318 read 326
+6248 why roc-read 319 read 327
+6297 not stdlib Stdlib.not
+6302 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
+6327 kind_at module-value KavaTypingAliases.kind_at
+6336 tokens roc-read 233 read 332
+6346 read roc-read 306 read 335
+6414 raise stdlib Stdlib.raise
+6436 refused roc-read 315 read 345
+6446 read roc-read 306 read 348
+6532 name roc-read 298 read 354
+6568 name roc-read 298 read 358
+6640 builtins module-value KavaTypingAliases.builtins
+6651 name roc-read 298 read 365
+6670 raise stdlib Stdlib.raise
+6692 refused roc-read 315 read 370
+6713 at roc-var-read 238 version 253 read 372
+6752 name roc-read 298 read 378
+6875 written roc-var-read 240 version 253 read 385
+6890 alias roc-binder 389
+6913 alias roc-read 389 read 393
+6927 name roc-read 298 read 395
+6949 raise stdlib Stdlib.raise
+6971 refused roc-read 315 read 400
+6992 at roc-var-read 238 version 253 read 402
+7046 name roc-read 298 read 408
+7135 written roc-var-read 240 version 253 read 412
+7242 written roc-var-read 240 version 253 read 416
+7262 name roc-read 298 read 419
+7277 read roc-read 306 read 423
+7331 at roc-var-read 238 version 253 read 427
+7356 starts roc-var-read 242 version 253 read 429
+7462 starts roc-var-read 242 version 253 read 433
+7472 at roc-var-read 238 version 253 read 435
+7478 at roc-var-read 238 version 253 read 436
+7496 read roc-read 306 read 441
+7557 depth roc-var-read 236 version 253 read 448
+7573 kind roc-read 256 read 451
+7619 depth roc-var-read 236 version 253 read 458
+7764 depth roc-var-read 236 version 253 read 465
+7909 depth roc-var-read 236 version 253 read 472
+8060 depth roc-var-read 236 version 253 read 478
+8349 depth roc-var-read 236 version 253 read 486
+8638 depth roc-var-read 236 version 253 read 495
+8927 depth roc-var-read 236 version 253 read 504
+9222 depth roc-var-read 236 version 253 read 512
+9340 depth roc-var-read 236 version 253 read 517
+9349 at roc-var-read 238 version 436 read 518
+9367 at roc-var-read 238 version 436 read 521
+9400 aliases roc-var-binder 523 every-version
+9410 ref stdlib Stdlib.ref
+9444 written roc-var-read 240 version 253 read 527
+9458 alias roc-binder 526
+9477 refused roc-binder 531
+9492 why roc-binder 534
+9507 Kava_types.fault_at module-value KavaTypes.fault_at
+9528 tokens roc-read 233 read 539
+9549 alias roc-read 526 read 544
+9569 why roc-read 534 read 546
+9651 classes roc-var-read 244 version 253 read 550
+9662 alias roc-read 526 read 554
+9688 raise stdlib Stdlib.raise
+9710 refused roc-read 531 read 560
+9734 alias roc-read 526 read 565
+9813 expanding roc-binder 569
+9847 written roc-var-read 240 version 253 read 572
+9867 classes roc-var-read 244 version 253 read 574
+9885 alias roc-read 526 read 578
+9929 alias roc-read 526 read 584
+9970 expansion module-value KavaTypingAliases.expansion
+9982 alias roc-read 526 read 591
+9997 expanding roc-read 569 read 593
+10020 found roc-binder 597
+10037 aliases roc-var-read 523 version 528 read 600
+10144 aliases roc-var-read 523 version 528 read 604
+10165 alias roc-read 526 read 610
+10186 found roc-read 597 read 613
+10234 why roc-binder 616
+10249 raise stdlib Stdlib.raise
+10271 refused roc-read 531 read 621
+10280 why roc-read 616 read 622
+10318 aliases roc-var-read 523 version 525 read 627
+10337 starts roc-var-read 242 version 253 read 629
+10380 value generated-binder 270
+10389 value generated-read 270
+10404 resolved_in module-value KavaTypingAliases.resolved_in
+10417 shape roc-binder 938
+10444 aliases roc-binder 939
+10522 aliases roc-read 939 read 943
+10544 shape roc-read 938 read 947
+10574 shape roc-read 938 read 951
+10608 name roc-binder 955
+10644 aliases roc-read 939 read 959
+10659 alias roc-binder 963
+10682 alias roc-read 963 read 967
+10715 name roc-read 955 read 969
+10736 alias roc-binder 973
+10748 alias roc-read 973 read 976
+10804 shape roc-read 938 read 981
+10833 inner roc-binder 984
+10863 resolved_in module-value KavaTypingAliases.resolved_in
+10876 inner roc-read 984 read 989
+10884 aliases roc-read 939 read 990
+10917 fields roc-binder 993
+10939 resolve roc-binder 997
+10955 field_name roc-binder 1001
+10967 field roc-binder 1002
+10978 field_name roc-read 1001 read 1004
+10991 resolved_in module-value KavaTypingAliases.resolved_in
+11004 field roc-read 1002 read 1007
+11012 aliases roc-read 939 read 1008
+11058 fields roc-read 993 read 1013
+11067 resolve roc-read 997 read 1015
+11103 key roc-binder 1018
+11108 value roc-binder 1019
+11137 key roc-read 1018 read 1022
+11143 resolved_in module-value KavaTypingAliases.resolved_in
+11156 value roc-read 1019 read 1025
+11164 aliases roc-read 939 read 1026
+11184 shape roc-read 938 read 1029
+11203 type_alias module-value KavaTypingAliases.type_alias
+11215 reader roc-binder 1041
+11295 name roc-binder 1045
+11303 Kava_state.one_line module-value KavaState.one_line
+11324 reader roc-read 1041 read 1048
+11338 evaluated_1 generated-binder 283
+11364 reader roc-read 1041 read 1054
+11407 evaluated_2 generated-binder 284
+11433 reader roc-read 1041 read 1061
+11483 evaluated_1 generated-read 283
+11503 evaluated_2 generated-read 284
+11554 reader roc-read 1041 read 1069
+11619 not stdlib Stdlib.not
+11656 reader roc-read 1041 read 1077
+11699 reader roc-read 1041 read 1082
+11755 Kava_state.fault_here module-value KavaState.fault_here
+11778 reader roc-read 1041 read 1091
+11845 name roc-read 1045 read 1094
+11894 tried_1 generated-binder 285
+11905 Kava_types.shape_at module-value KavaTypes.shape_at
+11927 reader roc-read 1041 read 1103
+11975 reader roc-read 1041 read 1108
+12020 read roc-binder 1097
+12027 tried_1 generated-read 285
+12042 past roc-binder 1112
+12061 read roc-read 1097 read 1116
+12106 cut roc-binder 1120
+12113 Kava_state.deleted_in_both module-value KavaState.deleted_in_both
+12141 reader roc-read 1041 read 1123
+12162 reader roc-read 1041 read 1128
+12200 past roc-read 1112 read 1130
+12242 cut roc-read 1120 read 1135
+12257 past roc-read 1112 read 1137

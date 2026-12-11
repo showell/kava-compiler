@@ -1,4 +1,8 @@
 # The entry points of the layers being transpiled: one `Module.function` a
 # line. A layer translates only what these reach (docs/PLAN.md).
-# None now: every layer so far is cut over to compiler/. The next layer's
-# entries go here.
+# kava's middle, U1+U2 (docs/MIDDLE.md): the reader, and what strip mode
+# applies its edits with (KavaOutput.output_of), for the end-to-end gate
+# (driver/compare_reader_strips.ml).
+KavaReader.program
+Edits.text_with
+KavaState.expect_statements
