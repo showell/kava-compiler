@@ -7,7 +7,11 @@
    `[exit <code>]` as the refresh writes after each output, against its
    `.dump` oracle byte for byte. A run that raises differs too.
 
-     compare_bytecode.exe <oracles/vm/programs>
+     compare_bytecode.exe <oracles/vm/programs> [<loop.js> <loop.txt>]
+
+   With the last two, also roc-js-interpreter's own dump golden,
+   js/dump/loop.txt (js/dump.shale holds js-dump to it: the program's
+   output alone, no `[exit]` line), against loop.js's bytecode.
 
    It prints `bytecode: N of M match`, then each differing input with its
    first differing line (ten at most), and exits 1 when any differs or
@@ -33,13 +37,21 @@ let port_dump text =
 
 let () =
   match Sys.argv with
-  | [| _; folder |] ->
-    let all = inputs folder in
+  | [| _; folder |] | [| _; folder; _; _ |] ->
+    (* Each input with its oracle's path and what that oracle holds of a run. *)
+    let corpus = List.map (fun path -> (path, path ^ ".dump", port_dump)) (inputs folder) in
+    let golden =
+      match Sys.argv with
+      | [| _; _; loop_js; loop_txt |] ->
+        [ (loop_js, loop_txt, fun text -> match Bytecode_lines.dump_of text Roc_shaped_ast.Core with Ok printed -> printed | Error refusal -> refusal) ]
+      | _ -> []
+    in
+    let all = corpus @ golden in
     let differing =
       List.filter_map
-        (fun path ->
-          let oracle = read (path ^ ".dump") in
-          match port_dump (read path) with
+        (fun (path, oracle_path, printed) ->
+          let oracle = read oracle_path in
+          match printed (read path) with
           | got when got = oracle -> None
           | got -> (
             match Oracle_compare.first_difference oracle got with

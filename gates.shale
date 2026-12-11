@@ -278,7 +278,17 @@ function bytecode()
   local refused = re_find(manifest, "\ndump-exit-1\t(\\d+)\n")
   if dumps == nil or refused == nil then fail(WHO .. ": 3 bytecode: oracles/vm/MANIFEST has no dump-exit-0 or dump-exit-1 line") end
   local expected = parse_int(dumps.groups[1]) + parse_int(refused.groups[1])
-  local r = run({"dune", "exec", "--root", ".", "--no-build", "driver/compare_bytecode.exe", "--", "oracles/vm/programs"}, {timeout_ms = 120000, tail = 40})
+  local argv = {"dune", "exec", "--root", ".", "--no-build", "driver/compare_bytecode.exe", "--", "oracles/vm/programs"}
+  -- roc-js-interpreter's own dump golden (js/dump.shale's), when the
+  -- checkout is there: loop.js's bytecode against js/dump/loop.txt.
+  local golden = ""
+  if exists(SOURCE .. "/js/dump/loop.txt") then
+    push(argv, real(SOURCE .. "/js/dump/loop.js"))
+    push(argv, real(SOURCE .. "/js/dump/loop.txt"))
+    expected = expected + 1
+    golden = " and js/dump/loop.txt"
+  end
+  local r = run(argv, {timeout_ms = 120000, tail = 40})
   local m = re_find(r.out, "bytecode: (\\d+) of (\\d+) match")
   if r.code ~= 0 or m == nil then
     print(r.out)
@@ -287,7 +297,7 @@ function bytecode()
   if parse_int(m.groups[2]) ~= expected then
     fail(WHO .. ": 3 bytecode: " .. m.groups[2] .. " inputs compared, where oracles/vm/MANIFEST has " .. expected .. " dumps")
   end
-  print("ok   3 " .. m.text .. " (every console input's .dump, as oracles/vm/MANIFEST counts them; " .. r.ms .. " ms)")
+  print("ok   3 " .. m.text .. " (every console input's .dump, as oracles/vm/MANIFEST counts them" .. golden .. "; " .. r.ms .. " ms)")
   return nil
 end
 
