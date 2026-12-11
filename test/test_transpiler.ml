@@ -1643,12 +1643,6 @@ let () =
     (kinds environment, text)
   in
   let refused_module kind (refusals, _) = refusals = [ kind ] in
-  check "M.max_depth renamed onto limit beside M.limit: refused"
-    (refused_module (collision "M.max_depth" "M.limit" "limit") (module_refusals [ ("M.max_depth", "limit") ] [ "max_depth"; "limit" ]));
-  check "renamed onto depth_limit: translated"
-    (match module_refusals [ ("M.max_depth", "depth_limit") ] [ "max_depth"; "limit" ] with
-     | [], Some text -> contains_text text "let depth_limit = " && contains_text text "let limit = "
-     | _ -> false);
   check "a definition named as a derived equality the module holds: refused"
     (refused_module (collision "token_kind_is_eq (a derived equality)" "M.token_kind_is_eq" "token_kind_is_eq")
        (module_refusals ~derived_names:[ "token_kind_is_eq" ] [] [ "token_kind_is_eq" ]));

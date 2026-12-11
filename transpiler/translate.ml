@@ -2391,27 +2391,22 @@ let top_level_name environment (d : definition) =
     nominal_function environment (environment.module_name ^ "." ^ type_name) base
   | None -> Some (function_name environment ~module_name:environment.module_name d.definition_name)
 
-(* The rule for OCaml names at module level (docs/PLAN.md, "One rule for
-   OCaml names"): no two definitions share an OCaml name (the later `let`
-   would win for every read after it), and none takes a name the emitted
-   text calls unqualified: Names.reserved_values, or a derived equality the
-   module holds ([derived_names], `token_kind_is_eq`). Each collision is
-   refused at the later definition. (A definition spelled `not` in the Roc
-   is bound_name's Reserved_name.) *)
+(* No definition takes the name of a derived equality the module holds
+   ([derived_names], `token_kind_is_eq`), which the emitted text calls
+   unqualified. Two definitions with one OCaml name, or one spelled as a
+   Stdlib value the text calls, are the names check's (docs/PLAN.md,
+   "Checking the emitted OCaml"). This rule stays until a fixture with a
+   typed `==` shows the check catches it ("Deleting the model"). *)
 let refuse_module_name_collisions environment ~derived_names (definitions : definition list) =
   if environment.name_collisions_refused then
-  ignore
-    (List.fold_left
-       (fun seen (d : definition) ->
-         match top_level_name environment d with
-         | None -> seen
-         | Some ocaml_name ->
-           let roc_name = environment.module_name ^ "." ^ d.definition_name in
-           let refuse_hiding hidden = Refusal.refuse environment.refusals (Name_collision { hidden; hidden_by = roc_name; ocaml_name }) d.definition_value in
-           Option.iter refuse_hiding (List.assoc_opt ocaml_name seen);
-           if List.mem ocaml_name derived_names then refuse_hiding (ocaml_name ^ " (a derived equality)");
-           (ocaml_name, roc_name) :: seen)
-       [] definitions)
+    List.iter
+      (fun (d : definition) ->
+        match top_level_name environment d with
+        | Some ocaml_name when List.mem ocaml_name derived_names ->
+          let hidden_by = environment.module_name ^ "." ^ d.definition_name in
+          Refusal.refuse environment.refusals (Name_collision { hidden = ocaml_name ^ " (a derived equality)"; hidden_by; ocaml_name }) d.definition_value
+        | _ -> ())
+      definitions
 
 (* A definition's text after its `let` or `and`: its name, its parameters
    with their annotated types, its result type, its body. Every
