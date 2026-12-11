@@ -128,9 +128,6 @@ let marker environment kind (node : _ located) why =
   let line = match node.span with Some span -> Printf.sprintf " (Roc line %d)" span.start.line | None -> "" in
   Printf.sprintf "\n(* port-suspect %d %s: %s%s *)\n" weight kind why line
 
-(* An OCaml module's name for a Roc module: TokenLines -> Token_lines. *)
-let ocaml_module roc_module = String.capitalize_ascii (Names.snake_case roc_module)
-
 (* The record aliases a module declares, for [environment]. *)
 let record_aliases (m : roc_module) =
   List.filter_map
@@ -171,7 +168,7 @@ let rec record_alias environment (checked : Checked_type.t) =
       let qualifier = String.sub name 0 at and base = String.sub name (at + 1) (String.length name - at - 1) in
       if qualifier = environment.module_name then
         if List.mem_assoc base environment.record_aliases then own base else None
-      else Some { ocaml_type = ocaml_module qualifier ^ "." ^ Names.type_name environment.names base; own = false; roc_name = name }
+      else Some { ocaml_type = Names.ocaml_module environment.names qualifier ^ "." ^ Names.type_name environment.names base; own = false; roc_name = name }
     | None -> None)
   | Record { fields = [ ("after", _); ("before", _) ]; record_is_open = false }
     when not (List.exists (fun (_, f) -> f = [ "after"; "before" ]) environment.record_aliases) ->
@@ -227,7 +224,7 @@ let rec record_alias environment (checked : Checked_type.t) =
            | _ -> ""
          in
          Some
-           { ocaml_type = wildcards ^ ocaml_module (String.sub qualified 0 at) ^ "." ^ Names.type_name environment.names (String.sub qualified (at + 1) (String.length qualified - at - 1));
+           { ocaml_type = wildcards ^ Names.ocaml_module environment.names (String.sub qualified 0 at) ^ "." ^ Names.type_name environment.names (String.sub qualified (at + 1) (String.length qualified - at - 1));
              own = false; roc_name = qualified }
        | _ -> None))
   | Constrained { constrained; _ } -> record_alias environment constrained
@@ -261,7 +258,7 @@ let rec record_alias environment (checked : Checked_type.t) =
       in
       Some
         { ocaml_type =
-            wildcards ^ ocaml_module (String.sub constructor 0 at) ^ "."
+            wildcards ^ Names.ocaml_module environment.names (String.sub constructor 0 at) ^ "."
             ^ Names.type_name environment.names (String.sub constructor (at + 1) (String.length constructor - at - 1));
           own = false; roc_name = constructor }
     | _ -> None)
@@ -561,7 +558,7 @@ let constructor ?roc_type environment (node : _ located) tag =
       match roc_type with
       | Some t -> (
         match String.index_opt t '.' with
-        | Some at when String.sub t 0 at <> environment.module_name -> ocaml_module (String.sub t 0 at) ^ "."
+        | Some at when String.sub t 0 at <> environment.module_name -> Names.ocaml_module environment.names (String.sub t 0 at) ^ "."
         | _ -> "")
       | None -> ""
     in
@@ -578,7 +575,7 @@ let constructor ?roc_type environment (node : _ located) tag =
       match roc_type with
       | Some t -> (
         match String.index_opt t '.' with
-        | Some at when String.sub t 0 at <> environment.module_name -> ocaml_module (String.sub t 0 at) ^ "."
+        | Some at when String.sub t 0 at <> environment.module_name -> Names.ocaml_module environment.names (String.sub t 0 at) ^ "."
         | _ -> "")
       | None -> (
         (* Untyped here: the module whose declared unions have the tag, when
@@ -589,7 +586,7 @@ let constructor ?roc_type environment (node : _ located) tag =
                (fun (q, tags) -> if List.mem tag tags then Some (String.sub q 0 (String.index q '.')) else None)
                environment.declared_unions)
         in
-        match modules with [ m ] when m <> environment.module_name -> ocaml_module m ^ "." | _ -> "")
+        match modules with [ m ] when m <> environment.module_name -> Names.ocaml_module environment.names m ^ "." | _ -> "")
     in
     Some (qualifier ^ Names.constructor environment.names tag)
 
@@ -605,7 +602,7 @@ let ascribed environment ~roc_type tag text =
          && List.exists (fun (other, tags) -> other <> q && String.contains other '.' && module_of other = module_of q && List.mem tag tags) environment.declared_unions -> (
     let qualifier = module_of q and base = String.sub q (String.index q '.' + 1) (String.length q - String.index q '.' - 1) in
     let local = Names.type_name environment.names base in
-    Printf.sprintf "(%s : %s)" text (if qualifier = environment.module_name then local else ocaml_module qualifier ^ "." ^ local))
+    Printf.sprintf "(%s : %s)" text (if qualifier = environment.module_name then local else Names.ocaml_module environment.names qualifier ^ "." ^ local))
   | _ -> text
 
 (* The nominal union a tag belongs to, by the checker's type at its node. *)
@@ -718,7 +715,7 @@ let nominal_function environment qualified_type method_name =
   else
     let ocaml = fst (Names.value environment.names key) in
     let roc_module = String.sub qualified_type 0 (String.index qualified_type '.') in
-    Some (if roc_module = environment.module_name then ocaml else ocaml_module roc_module ^ "." ^ ocaml)
+    Some (if roc_module = environment.module_name then ocaml else Names.ocaml_module environment.names roc_module ^ "." ^ ocaml)
 
 (* A module's function by name: names.txt's `ParserBasics.advance next_state`,
    keyed by the module so no local of that name is renamed, else the name. *)
@@ -747,7 +744,7 @@ let derived_equality environment (t : Checked_type.t) =
     if not (List.mem qualified environment.equality_wanted) then
       environment.equality_wanted <- environment.equality_wanted @ [ qualified ];
     if List.mem qualified environment.structural_types then Some Equality.structural_equality
-    else Some (Equality.reference ~cut_over:environment.cut_over ~from:(Equality.Module environment.module_name) qualified)
+    else Some (Equality.reference ~cut_over:environment.cut_over ~from:(Equality.Module environment.module_name) environment.names qualified)
 
 (* A record of one declared type where Roc's structural types let another
    of the same shape stand (Lexer.TokenPlace where Ast.Where is due): the
@@ -1218,7 +1215,7 @@ let rec type_text environment (t : type_expression) : string option =
     | Some at ->
       let qualifier = String.sub name 0 at and base = String.sub name (at + 1) (String.length name - at - 1) in
       let local = Names.type_name environment.names base in
-      Some (if qualifier = environment.module_name then local else ocaml_module qualifier ^ "." ^ local)
+      Some (if qualifier = environment.module_name then local else Names.ocaml_module environment.names qualifier ^ "." ^ local)
     | None -> refuse (Unknown_type name))
   | Type_variable name -> Some ("'" ^ name)
   | Type_apply { constructor = "Box"; arguments = [ boxed ] } ->
@@ -1253,7 +1250,7 @@ let rec type_text environment (t : type_expression) : string option =
     let qualifier = String.sub constructor 0 at
     and base = String.sub constructor (at + 1) (String.length constructor - at - 1) in
     let local = Names.type_name environment.names base in
-    let path = if qualifier = environment.module_name then local else ocaml_module qualifier ^ "." ^ local in
+    let path = if qualifier = environment.module_name then local else Names.ocaml_module environment.names qualifier ^ "." ^ local in
     let* arguments = all (List.map (type_text environment) arguments) in
     match arguments with
     | [ one ] -> Some (one ^ " " ^ path)
@@ -1397,7 +1394,7 @@ let rec expression environment (e : expression) : string option =
   | Variable { qualifier = Some q; base } -> (
     match library_module q with
     | Some library -> Some (library ^ "." ^ base)
-    | None -> Some (Provenance.emit ~provenance:(Module_value (q ^ "." ^ base)) (ocaml_module q ^ "." ^ function_name environment ~module_name:q base)))
+    | None -> Some (Provenance.emit ~provenance:(Module_value (q ^ "." ^ base)) (Names.ocaml_module environment.names q ^ "." ^ function_name environment ~module_name:q base)))
   | Tag "True" -> Some "true"
   | Tag "False" -> Some "false"
   | Tag tag ->

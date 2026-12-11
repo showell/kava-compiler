@@ -1,0 +1,48 @@
+6322 pattern_names module-value Ast.pattern_names
+6337 pattern roc-binder 967
+6385 rest_names roc-binder 971
+6403 rest roc-binder 974
+6418 rest roc-read 974 read 976
+6439 inner roc-binder 980
+6451 pattern_names module-value Ast.pattern_names
+6466 inner roc-read 980 read 983
+6514 pattern roc-read 967 read 988
+6544 name roc-binder 993
+6578 name roc-read 993 read 997
+6632 items roc-binder 1004
+6639 rest roc-binder 1005
+6659 names roc-var-binder 1008 every-version
+6667 ref stdlib Stdlib.ref
+6700 items roc-read 1004 read 1012
+6712 item roc-binder 1011
+6733 item roc-read 1011 read 1016
+6751 inner roc-binder 1020
+6771 names roc-var-read 1008 version 1013 read 1024
+6876 names roc-var-read 1008 version 1013 read 1028
+6885 pattern_names module-value Ast.pattern_names
+6900 inner roc-read 1020 read 1031
+6957 names roc-var-read 1008 version 1010 read 1037
+6966 rest_names roc-read 971 read 1039
+6978 rest roc-read 1005 read 1040
+7010 properties roc-binder 1043
+7022 rest roc-binder 1044
+7042 names roc-var-binder 1047 version 1047
+7071 names roc-var-binder 1047 version 1049
+7100 names roc-var-binder 1047 version 1052
+7106 property roc-binder 1050
+7128 names roc-var-binder 1047 version 1054
+7231 names roc-var-read 1047 version 1052 read 1058
+7240 pattern_names module-value Ast.pattern_names
+7256 property roc-read 1050 read 1063
+7317 names roc-var-read 1047 version 1054
+7328 names roc-var-read 1047 version 1047
+7335 properties roc-read 1043 read 1051
+7365 names roc-var-read 1047 version 1049 read 1067
+7374 rest_names roc-read 971 read 1069
+7386 rest roc-read 1044 read 1070
+7470 global_names_of module-value Ast.global_names_of
+7487 library roc-binder 1328
+7535 core roc-binder 1332
+7793 library roc-read 1328 read 1373
+7817 core roc-read 1332 read 1377
+7851 core roc-read 1332 read 1382

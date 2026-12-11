@@ -38,7 +38,7 @@ let environment () =
   {
     Translate.refusals = Refusal.collector ();
     types = Checked_types.index [];
-    names = { Names.renames = Hashtbl.create 4 };
+    names = (Names.of_renames (Hashtbl.create 4));
     module_name = "M";
     record_aliases = [];
     weights = [ ("return-exception", 1); ("bare-preposition-name", 1); ("keyword-rename", 1) ];

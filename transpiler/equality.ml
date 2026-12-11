@@ -174,8 +174,6 @@ let function_name qualified =
   in
   Names.snake_case base ^ "_is_eq"
 
-let ocaml_module roc_module = String.capitalize_ascii (Names.snake_case roc_module)
-
 (* Where generated code goes: a generated module's text, or equality.ml. *)
 type place = Module of string | Equality_module
 
@@ -185,13 +183,13 @@ type place = Module of string | Equality_module
    binder and its unqualified reads both carry it. *)
 let provenance qualified = Provenance.Module_value (qualified ^ ".derived_is_eq")
 
-let reference ~cut_over ~from qualified =
+let reference ~cut_over ~from names qualified =
   let roc_module = String.sub qualified 0 (String.index qualified '.') in
   match from with
   | Equality_module -> Provenance.emit ~provenance:(provenance qualified) (function_name qualified)
   | Module m when List.mem roc_module cut_over -> ignore m; Provenance.emit ~provenance:(provenance qualified) ("Equality." ^ function_name qualified)
   | Module m when m = roc_module -> Provenance.emit ~provenance:(provenance qualified) (function_name qualified)
-  | Module _ -> Provenance.emit ~provenance:(provenance qualified) (ocaml_module roc_module ^ "." ^ function_name qualified)
+  | Module _ -> Provenance.emit ~provenance:(provenance qualified) (Names.ocaml_module names roc_module ^ "." ^ function_name qualified)
 
 (* ---- `=` for derived equality (the owner's decision 2) ----
 
@@ -268,7 +266,7 @@ let hand_written names q =
   let key = q ^ ".is_eq" in
   if Names.is_renamed names key then
     let roc_module = String.sub q 0 (String.index q '.') in
-    Some (Provenance.emit ~provenance:(Provenance.Module_value key) (ocaml_module roc_module ^ "." ^ fst (Names.value names key)))
+    Some (Provenance.emit ~provenance:(Provenance.Module_value key) (Names.ocaml_module names roc_module ^ "." ^ fst (Names.value names key)))
   else None
 
 (* The equality code in [from] uses for a type written in [module_name]'s
@@ -287,7 +285,7 @@ let rec equality_of ?(structural = []) ~cut_over ~from names ~module_name ~refs 
     else if List.mem q structural then Some structural_equality
     else if List.exists (fun d -> d.qualified = q) declared then begin
       if not (List.mem q !refs) then refs := !refs @ [ q ];
-      Some (reference ~cut_over ~from q)
+      Some (reference ~cut_over ~from names q)
     end
     else None
   | Type_apply { constructor = "List"; arguments = [ item ] } -> Option.map (fun eq -> "(Rlist.equal ~eq:" ^ eq ^ ")") (equality_of item)
@@ -309,7 +307,7 @@ let function_text ?structural ~cut_over ~from names declared d =
   let module_name = d.module_name in
   let refs = ref [] in
   (* In its own module a type and its constructors need no qualifier. *)
-  let qualifier = if from = Module module_name then "" else ocaml_module module_name ^ "." in
+  let qualifier = if from = Module module_name then "" else Names.ocaml_module names module_name ^ "." in
   let path = qualifier ^ Names.type_name names d.declaration.type_name in
   let eq t = equality_of ?structural ~cut_over ~from names ~module_name ~refs declared t in
   let field_name field =

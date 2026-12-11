@@ -7,3 +7,10 @@
  (wrapped false)
  (libraries roc compiler)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
+
+; The hand bridge to the Roc-shaped tree (roc_shaped/: the converter from
+; the hand Ast, and Parser.program_of as the middle calls it), built into
+; this library beside the Roc-shaped Ast it builds and the middle that
+; calls it (port/module_names.txt). Never in generated/ itself, which the
+; transpiler writes whole.
+(copy_files# (files ../roc_shaped/*.ml))

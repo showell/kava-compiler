@@ -1,0 +1,9 @@
+# Roc modules the run writes, or reads, as another OCaml module than their
+# own name: one `RocModule Ocaml_module` a line (transpiler/names.ml's
+# read_module_names). Scaffolding for kava's middle (docs/MIDDLE.md, "The
+# Roc-shaped tree"), deleted with the middle's cutover.
+# The tree as Roc shapes it, generated beside the hand Ast (compiler/ast.ml).
+Ast Roc_shaped_ast
+# Parser.program_of as the middle calls it: the hand front end's tree,
+# converted to the Roc-shaped one (roc_shaped/roc_shaped_parser.ml).
+Parser Roc_shaped_parser

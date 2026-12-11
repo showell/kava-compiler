@@ -50,7 +50,7 @@ let run ~flat_path ~types_path ~port_folder ~hand_folder ~roc_version ~out_folde
       if version <> roc_version then
         Tool_output.malformed "%s was written by Roc %s, not the pinned %s" tool version roc_version)
     [ ("roc-ast", tree.roc_version); ("roc-types", types.roc_version) ];
-  let names = Names.read (Filename.concat port_folder "names.txt") in
+  let names = { (Names.read (Filename.concat port_folder "names.txt")) with modules = Names.read_module_names (Filename.concat port_folder "module_names.txt") } in
   let weights = Translate.read_weights (Filename.concat port_folder "suspicion.txt") in
   let fragments = Emit.read_fragments ~port_folder in
   let pairs = Translate.read_pairs (Filename.concat port_folder "pairs.txt") in
@@ -92,6 +92,10 @@ let run ~flat_path ~types_path ~port_folder ~hand_folder ~roc_version ~out_folde
           (Array.to_list (Sys.readdir folder)))
       (List.sort_uniq compare (List.map (fun (f : Flat_tree.file) -> Filename.dirname f.path) tree.files))
   in
+  (* A module written as another Roc module's own name would meet it: stop. *)
+  (match Names.module_names_taken names ~source_modules with
+   | [] -> ()
+   | taken -> Tool_output.malformed "port/module_names.txt: OCaml modules that are a Roc module's own name: %s" (String.concat ", " (List.map (fun (roc, ocaml) -> roc ^ " " ^ ocaml) taken)));
   (* A table line that names no declared type or field is a no-op: stop. *)
   (match
      Cut_over_shapes.unused shapes ~source_modules
@@ -256,6 +260,11 @@ let run ~flat_path ~types_path ~port_folder ~hand_folder ~roc_version ~out_folde
             named
         in
         if not (List.mem whole.module_name cut_over) || to_check = [] then []
+        else if List.mem_assoc whole.module_name names.Names.modules then
+          (* A cut-over module read as another OCaml module (port/module_names.txt) has no hand file of its own name to hold its types. *)
+          Tool_output.malformed "%s is read as %s (port/module_names.txt), so generated code can't name its types: %s" whole.module_name
+            (Names.ocaml_module names whole.module_name)
+            (String.concat ", " (List.map (fun (d : Syntax.type_declaration) -> d.type_name) to_check))
         else begin
           let path = Filename.concat hand_folder (Names.snake_case whole.module_name ^ ".ml") in
           if not (Sys.file_exists path) then Tool_output.malformed "%s is a cut-over module with no %s" whole.module_name path;
@@ -552,7 +561,7 @@ let run ~flat_path ~types_path ~port_folder ~hand_folder ~roc_version ~out_folde
             (List.length reached) (List.length unreachable)
             (if unreachable = [] then ""
              else " (" ^ String.concat ", " (List.map (fun (d : Syntax.definition) -> d.definition_name) unreachable) ^ ")");
-          let out_path = Filename.concat out_folder (Names.snake_case whole.module_name ^ ".ml") in
+          let out_path = Filename.concat out_folder (Names.ocaml_file names whole.module_name) in
           match text with
           | Some text when refused = [] ->
             write_with_names out_path text;

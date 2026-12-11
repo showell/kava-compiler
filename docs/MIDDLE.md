@@ -441,6 +441,31 @@ strip and checked outputs (at roc-js-interpreter 9dd69e88: 1335 Found, 199
 refused, of which 67 by U3's steps: tree 20, expects 7, found 40). The compare above grows as U3 lands: `.take(` and the
 ownership refusals move from "later layer" to compared.
 
+**The Roc-shaped tree** (the director's option A: an adapter, so the
+transpiler learns no reshaping rule). The middle reads Ast exactly as the
+Roc shapes it, through scaffolding deleted at the middle's cutover:
+
+- `generated/roc_shaped_ast.ml`, module `Roc_shaped_ast`: js/roc/Ast.roc
+  transpiled as the transpiled_trees harness writes it (its types are that
+  harness's `ast.ml`, byte for byte), under another name so it can sit
+  beside the hand `Ast` in one program. The name says what it is: the Ast,
+  Roc-shaped. `port/module_names.txt` says so (`Ast Roc_shaped_ast`), and
+  `Names.ocaml_module` is the one place a Roc module's OCaml module is
+  spelled. `port/entry_points.txt` names `Parser.program_of`, whose
+  annotation reaches every tag of the tree, so the dead-tag step keeps
+  them all: the bridge builds them, out of the run's sight.
+- `roc_shaped/` (built into the `port` library by generated/dune's
+  `copy_files`, so it sits beside the module it builds and the middle that
+  calls it): `roc_shaped.ml`, the converter, one pass from the hand Ast
+  (`Roc_shaped.program : Ast.program -> Roc_shaped_ast.program`, and
+  `hand_library` the other way); `roc_shaped_parser.ml`, Roc's
+  `Parser.program_of` as the middle calls it (`Parser Roc_shaped_parser`
+  in port/module_names.txt): the hand front end's resolved tree, converted.
+  test/test_roc_shaped.ml holds each reshaping beside its near miss, the
+  expectations read from the `.tree` oracles' printing of the Roc's tree.
+- scripts/transpiled_trees.shale empties the module table in its own
+  copy of port/: there Ast and Parser are the front end itself.
+
 Left over from middle-u12b, queued: a match of list patterns costs a
 whole `Rlist.to_list` (O(n)) each time it runs, where Roc reads the length
 and the items it needs. The corpus matches only `Str.split_on`'s short

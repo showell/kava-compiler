@@ -94,7 +94,7 @@ let environment ~types ~declared renames =
   {
     Translate.refusals = Refusal.collector ();
     types = Checked_types.index records;
-    names = { Names.renames = table };
+    names = (Names.of_renames (table));
     module_name = "M";
     record_aliases = [];
     weights;

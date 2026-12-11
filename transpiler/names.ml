@@ -5,7 +5,12 @@
    style (TemplateWhole -> Template_whole). port/names.txt, reviewed by hand, renames
    any name first: one `RocName ocaml_name` a line, `#` for a comment. *)
 
-type t = { renames : (string, string) Hashtbl.t }
+(* [modules]: port/module_names.txt's lines (read_module_names), each a
+   Roc module whose OCaml module is another than its own name. *)
+type t = { renames : (string, string) Hashtbl.t; modules : (string * string) list }
+
+(* A table of renames alone, every module under its own name. *)
+let of_renames renames = { renames; modules = [] }
 
 let keywords =
   [ "and"; "as"; "assert"; "begin"; "class"; "constraint"; "do"; "done"; "downto"; "else"; "end";
@@ -56,7 +61,7 @@ let read path =
           Tool_output.malformed "%s:%d: %S renames to %S, which a names.txt target can't be (a keyword, a prime, a generated name's spelling, or not an identifier)" path (index + 1) line ocaml
         | _ -> Tool_output.malformed "%s:%d: not `RocName ocaml_name`: %S" path (index + 1) line)
     (Tool_output.read_lines path);
-  { renames }
+  { renames; modules = [] }
 
 (* Constructors the emitted text writes: a Roc tag spelled so would be
    read as OCaml's (`Some`/`None` stand for a local Result, translate.ml's
@@ -82,6 +87,51 @@ let snake_case name =
       else Buffer.add_char out c)
     base;
   Buffer.contents out
+
+(* A Roc module's OCaml module by the plain rule: TokenLines -> Token_lines. *)
+let plain_module roc_module = String.capitalize_ascii (snake_case roc_module)
+
+(* port/module_names.txt: one `RocModule Ocaml_module` a line, `#` for a
+   comment: a Roc module the run writes, or reads, as another OCaml module
+   than its own name (the Roc-shaped tree beside the hand Ast). Each name
+   is a capitalized identifier; a Roc module has one line, and an OCaml
+   module one Roc module (main.ml also refuses a Roc module's own name as a
+   target: module_names_taken), so two Roc modules never meet in one. *)
+let read_module_names path =
+  let is_module_name m =
+    m <> ""
+    && (match m.[0] with 'A' .. 'Z' -> true | _ -> false)
+    && String.for_all (function 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9' | '_' -> true | _ -> false) m
+  in
+  let pairs =
+    List.concat
+      (List.mapi
+         (fun index line ->
+           let line = String.trim line in
+           if line = "" || line.[0] = '#' then []
+           else
+             match String.split_on_char ' ' line |> List.filter (fun w -> w <> "") with
+             | [ roc; ocaml ] when is_module_name roc && is_module_name ocaml -> [ (roc, ocaml) ]
+             | _ -> Tool_output.malformed "%s:%d: not `RocModule Ocaml_module`: %S" path (index + 1) line)
+         (Tool_output.read_lines path))
+  in
+  List.iter
+    (fun (roc, ocaml) ->
+      if List.length (List.filter (fun (r, _) -> r = roc) pairs) > 1 then Tool_output.malformed "%s: %s is named twice" path roc;
+      if List.length (List.filter (fun (_, o) -> o = ocaml) pairs) > 1 then Tool_output.malformed "%s: two modules are written as %s" path ocaml)
+    pairs;
+  pairs
+
+(* The lines of [t]'s module table whose OCaml module is the own name of a
+   Roc module of [source_modules] (main.ml refuses them). *)
+let module_names_taken t ~source_modules =
+  List.filter (fun (_, ocaml) -> List.exists (fun m -> plain_module m = ocaml) source_modules) t.modules
+
+(* A Roc module's OCaml module: port/module_names.txt's, else the plain rule. *)
+let ocaml_module t roc_module = match List.assoc_opt roc_module t.modules with Some m -> m | None -> plain_module roc_module
+
+(* The .ml file a Roc module is written to: roc_shaped_ast.ml for Ast. *)
+let ocaml_file t roc_module = String.uncapitalize_ascii (ocaml_module t roc_module) ^ ".ml"
 
 (* A value's OCaml name, and whether it was renamed for a keyword (which
    earns a suspicion marker where it is declared). *)

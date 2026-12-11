@@ -6,3 +6,7 @@
 KavaReader.program
 Edits.text_with
 KavaState.expect_statements
+# The Roc-shaped tree (port/module_names.txt): the hand bridge
+# (roc_shaped/roc_shaped_parser.ml) is Parser.program_of to the middle, and
+# builds every tag of the tree it gives.
+Parser.program_of

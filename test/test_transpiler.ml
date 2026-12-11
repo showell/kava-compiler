@@ -48,7 +48,7 @@ let environment ?(types = []) ?(groups = []) ?roc_can_scopes () =
       (let renames = Hashtbl.create 4 in
        Hashtbl.replace renames "List.find_first.NotFound" "No_match";
        Hashtbl.replace renames "Str.split_first.NotFound" "No_delimiter";
-       { Names.renames });
+       (Names.of_renames renames));
     module_name = "M";
     record_aliases = [];
     weights;
@@ -551,12 +551,12 @@ let () =
         [ { type_declaration_span = None; named_for = None; type_kind = Alias; type_name = "Case";
             definition = node (Type_record [ { field_name = "test"; field_type = union } ]); type_parameters = [] } ] }
   in
-  let plain_names = { Names.renames = Hashtbl.create 1 } in
+  let plain_names = (Names.of_renames (Hashtbl.create 1)) in
   let _, added, _ = Anonymous_types.name_types plain_names case_module in
   check "a union in a record field is named record_field" (List.map (fun d -> d.type_name) added = [ "case_test" ]);
   let renamed = Hashtbl.create 1 in
   Hashtbl.replace renamed "M.Case.test" "switch_case_condition";
-  let _, added, _ = Anonymous_types.name_types { Names.renames = renamed } case_module in
+  let _, added, _ = Anonymous_types.name_types (Names.of_renames (renamed)) case_module in
   check "names.txt names it better" (List.map (fun d -> d.type_name) added = [ "switch_case_condition" ]);
   let aliased = { case_module with type_declarations = [ { (List.hd case_module.type_declarations) with definition = node (Type_record [ { field_name = "test"; field_type = u8 } ]) } ] } in
   check "a field with a named type names nothing" ((fun (_, added, _) -> added) (Anonymous_types.name_types plain_names aliased) = []);
@@ -564,7 +564,7 @@ let () =
   let keyed = Hashtbl.create 2 in
   Hashtbl.replace keyed "M.ForLoop:body" "for_body";
   Hashtbl.replace keyed "M.ObjectPart:Spread" "Object_spread";
-  let keyed_environment = { (environment ()) with names = { Names.renames = keyed } } in
+  let keyed_environment = { (environment ()) with names = (Names.of_renames (keyed)) } in
   check "a field keyed by its type is renamed" (Translate.field_name keyed_environment ~roc_type:"M.ForLoop" "body" = "for_body");
   check "the same field of another type is not" (Translate.field_name keyed_environment ~roc_type:"M.WhileLoop" "body" = "body");
   let declare_union name =
@@ -706,7 +706,7 @@ let () =
   let kind_equality renamed =
     let renames = Hashtbl.create 1 in
     if renamed then Hashtbl.replace renames "Lexer.TokenKind.is_eq" "token_kind_is_eq";
-    let environment = { (environment ()) with names = { Names.renames }; equality_declared = Equality.declared_types [ kind_module ] } in
+    let environment = { (environment ()) with names = (Names.of_renames renames); equality_declared = Equality.declared_types [ kind_module ] } in
     let equality = Translate.derived_equality environment (Checked_type.Named "Lexer.TokenKind") in
     (equality, environment.equality_wanted)
   in
@@ -827,7 +827,7 @@ let () =
   let hand_is_eq =
     let renames = Hashtbl.create 1 in
     Hashtbl.replace renames "M.Inner.is_eq" "inner_equal";
-    { Names.renames }
+    (Names.of_renames renames)
   in
   check "a union of declared, number, Str, F64 and list parts is decided by `=`"
     (refusal [ kind_holding (node (Type_name "Inner")); inner ] = None
@@ -841,7 +841,7 @@ let () =
   let own_is_eq =
     let renames = Hashtbl.create 1 in
     Hashtbl.replace renames "M.Kind.is_eq" "kind_equal";
-    { Names.renames }
+    (Names.of_renames renames)
   in
   check "the compared type's own hand-written is_eq keeps it derived"
     (match refusal ~names:own_is_eq [ kind_holding u8 ] with Some why -> contains_text why "M.Kind has a hand-written is_eq" | None -> false);
@@ -990,9 +990,9 @@ let () =
   in
   check "a nested lifted value's `?`" (nested_lift = []);
   (* A derived equality lives in its type's declaring module. *)
-  check "a cut-over module's derived equality is equality.ml's" (Equality.reference ~cut_over:[ "Lex" ] ~from:(Equality.Module "M") "Lex.Break" = "Equality.break_is_eq");
-  check "a generated module's is that module's" (Equality.reference ~cut_over:[] ~from:(Equality.Module "M") "Lex.Break" = "Lex.break_is_eq");
-  check "in its own module it needs no qualifier" (Equality.reference ~cut_over:[] ~from:(Equality.Module "Lex") "Lex.Break" = "break_is_eq");
+  check "a cut-over module's derived equality is equality.ml's" (Equality.reference ~cut_over:[ "Lex" ] ~from:(Equality.Module "M") (Names.of_renames (Hashtbl.create 1)) "Lex.Break" = "Equality.break_is_eq");
+  check "a generated module's is that module's" (Equality.reference ~cut_over:[] ~from:(Equality.Module "M") (Names.of_renames (Hashtbl.create 1)) "Lex.Break" = "Lex.break_is_eq");
+  check "in its own module it needs no qualifier" (Equality.reference ~cut_over:[] ~from:(Equality.Module "Lex") (Names.of_renames (Hashtbl.create 1)) "Lex.Break" = "break_is_eq");
   (* A union shape resolves only to a declared union whose payloads agree. *)
   let label_module =
     { module_name = "A"; definitions = []; expects = 0; imports = [];
@@ -1431,6 +1431,31 @@ let () =
   check "a target spelled as a generated name (loop_1) is refused" (names_file "M.g:$b loop_1\n");
   check "and tuple_item_2, evaluated_3, tried_1" (names_file "M.g:$b tuple_item_2\n" && names_file "M.g:$b evaluated_3\n" && names_file "M.g:$b tried_1\n");
   check "a plain target and a constructor are read" (not (names_file "M.f:$a type_\nM.g:$b loop\nM.h:$c loop_one\nList.find_first.NotFound No_match\n"));
+  (* port/module_names.txt: a Roc module written, and read, as another OCaml module. *)
+  let module_names text =
+    let file = Filename.temp_file "module_names" ".txt" in
+    Out_channel.with_open_bin file (fun c -> Out_channel.output_string c text);
+    let read = match Names.read_module_names file with pairs -> Some pairs | exception Tool_output.Malformed _ -> None in
+    Sys.remove file;
+    read
+  in
+  check "a module table line is read" (module_names "# a comment\nAst Roc_shaped_ast\n" = Some [ ("Ast", "Roc_shaped_ast") ]);
+  check "an OCaml module in lower case is refused" (module_names "Ast roc_shaped_ast\n" = None);
+  check "a Roc module named twice is refused" (module_names "Ast Roc_a\nAst Roc_b\n" = None);
+  check "two Roc modules written as one OCaml module are refused" (module_names "Ast Roc_a\nParser Roc_a\n" = None);
+  let renamed = { (Names.of_renames (Hashtbl.create 1)) with modules = [ ("Ast", "Roc_shaped_ast") ] } in
+  check "a target that is a Roc module's own name is found"
+    (Names.module_names_taken { renamed with modules = [ ("Ast", "Parser") ] } ~source_modules:[ "Ast"; "Parser" ] = [ ("Ast", "Parser") ]);
+  check "near miss: a name no Roc module has is free" (Names.module_names_taken renamed ~source_modules:[ "Ast"; "Parser" ] = []);
+  check "a renamed module's OCaml module and file" (Names.ocaml_module renamed "Ast" = "Roc_shaped_ast" && Names.ocaml_file renamed "Ast" = "roc_shaped_ast.ml");
+  check "near miss: any other by the plain rule" (Names.ocaml_module renamed "TokenLines" = "Token_lines" && Names.ocaml_file renamed "KavaOwnership" = "kava_ownership.ml");
+  check "a type of a renamed module is written in it"
+    (Translate.type_text { (environment ()) with names = renamed } (node (Type_name "Ast.Program")) = Some "Roc_shaped_ast.program");
+  check "near miss: with no table, the module's own name" (Translate.type_text (environment ()) (node (Type_name "Ast.Program")) = Some "Ast.program");
+  check "a call into a renamed module is written to it"
+    (match Translate.expression { (environment ()) with names = renamed } (node (Call { callee = node (Variable { qualifier = Some "Ast"; base = "f" }); arguments = [ variable "x" ] })) with
+     | Some text -> contains_text text "Roc_shaped_ast.f"
+     | None -> false);
   (* Last round's untested rules. *)
   check "`{}` as a type is unit" (type_of (node (Type_record [])) = Some "unit");
   check "a record type with fields is a record" (type_of (node (Type_record [ { field_name = "a"; field_type = u8 } ])) = Some "{ a : int }");

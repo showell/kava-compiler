@@ -1,0 +1,17 @@
+-- scripts/module_files.shale: a library (use("./module_files.shale")), not
+-- a script to run: the .ml file a Roc module is written to, as
+-- transpiler/names.ml's ocaml_file names it, for the scripts that look for
+-- what a transpile wrote (scripts/transpile.shale, scripts/probe_kava.shale).
+
+-- [m]'s .ml file: port/module_names.txt's OCaml module for it (in the port
+-- folder [port]), uncapitalized, else its snake-case name
+-- (TokenLines -> token_lines.ml).
+function module_file(m, port)
+  for l in lines(read_or(port .. "/module_names.txt", "")) do
+    local words_of = words(l)
+    if #words_of == 2 and not starts_with(l, "#") and words_of[1] == m then
+      return lower(sub(words_of[2], 1, 1)) .. sub(words_of[2], 2) .. ".ml"
+    end
+  end
+  return lower(re_replace(m, "([a-z0-9])([A-Z])", "\\1_\\2")) .. ".ml"
+end

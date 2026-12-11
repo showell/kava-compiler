@@ -241,6 +241,36 @@ let check_module ~run_exports ~context_units ~roc_can ~cmt_path ~names_path =
   read_iterator.structure read_iterator structure;
   (!reads, List.rev !failures)
 
+(* A Roc module's name as the Can views are keyed: KavaOwnership -> kava_ownership. *)
+let snake name =
+  let b = Buffer.create (String.length name + 4) in
+  String.iteri
+    (fun i c ->
+      if i > 0 && Char.uppercase_ascii c = c && Char.lowercase_ascii c <> c
+         && (let p = name.[i - 1] in Char.lowercase_ascii p = p && Char.uppercase_ascii p <> p || (p >= '0' && p <= '9'))
+      then Buffer.add_char b '_';
+      Buffer.add_char b (Char.lowercase_ascii c))
+    name;
+  Buffer.contents b
+
+(* The Can view's key of the generated module [base] (`parser`): the Roc
+   file its first line names (`Generated from js/roc/Ast.roc`), snake
+   cased as the views are keyed, since port/module_names.txt may write a
+   module under another name (roc_shaped_ast.ml for Ast.roc); else [base]. *)
+let roc_view_key ~generated base =
+  let first_line = In_channel.with_open_bin (Filename.concat generated (base ^ ".ml")) (fun c -> Option.value (In_channel.input_line c) ~default:"") in
+  let prefix = "(* Generated from " in
+  let n = String.length prefix in
+  if String.length first_line > n && String.sub first_line 0 n = prefix then
+    match String.index_from_opt first_line n ' ' with
+    | Some stop ->
+      let roc_path = String.sub first_line n (stop - n) in
+      if Filename.check_suffix roc_path ".roc" then
+        snake (Filename.remove_extension (Filename.basename roc_path))
+      else base
+    | None -> base
+  else base
+
 let () =
   let cmt_folder, generated, can_inputs =
     match Sys.argv with
@@ -264,17 +294,6 @@ let () =
         print_endline (Can_bindings.skipped_line why);
         None
       | Held modules ->
-        let snake name =
-          let b = Buffer.create (String.length name + 4) in
-          String.iteri
-            (fun i c ->
-              if i > 0 && Char.uppercase_ascii c = c && Char.lowercase_ascii c <> c
-                 && (let p = name.[i - 1] in Char.lowercase_ascii p = p && Char.uppercase_ascii p <> p || (p >= '0' && p <= '9'))
-              then Buffer.add_char b '_';
-              Buffer.add_char b (Char.lowercase_ascii c))
-            name;
-          Buffer.contents b
-        in
         let views = Hashtbl.create 16 in
         List.iter
           (fun (f : Flat_tree.file) ->
@@ -328,7 +347,7 @@ let () =
           let roc_can =
             match roc_can_views with
             | None -> Roc_can_off
-            | Some views -> ( match Hashtbl.find_opt views base with Some view -> Roc_can_on view | None -> Roc_can_unmatched)
+            | Some views -> ( match Hashtbl.find_opt views (roc_view_key ~generated base) with Some view -> Roc_can_on view | None -> Roc_can_unmatched)
           in
           let r, f = check_module ~run_exports ~context_units ~roc_can ~cmt_path ~names_path:(Filename.concat generated names) in
           let c, u = Fault_order.unordered raising (List.assoc (unit_name names) units) in

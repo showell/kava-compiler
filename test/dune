@@ -12,3 +12,12 @@
  (modules test_emitted_names)
  (libraries transpiler compiler-libs.common)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
+
+; The hand bridge to the Roc-shaped tree (roc_shaped/), which lives in the
+; port library beside the generated middle: its own stanza, since port's
+; Equality would clash with the transpiler's.
+(test
+ (name test_roc_shaped)
+ (modules test_roc_shaped)
+ (libraries roc compiler port)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))

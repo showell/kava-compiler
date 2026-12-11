@@ -37,13 +37,14 @@
 -- failure, a mismatch, or an .ml with no table stops the run and leaves
 -- OUT_ML as it was; so does a copy-in that stops part-way (undone at once,
 -- or by the next run if the run itself stopped). The context is compiler/'s modules the
--- output reads, transitively (never one the run wrote), or
+-- output reads, and roc_shaped/'s (the bridge to the Roc-shaped tree), transitively (never one the run wrote), or
 -- `context=<folder>`'s .ml and .mli files instead
 -- (scripts/transpiled_trees.shale passes the Roc-shaped lexer the
 -- generated layers call).
 
 use("./scratch_flags.shale")
 use("./module_order.shale")
+use("./module_files.shale")
 const WHO = "scripts/transpile.shale"
 const SOURCE = arg("source", "repos:roc-js-interpreter")
 const APP = "kava/roc/Kava.roc"
@@ -177,10 +178,14 @@ function build_and_check_names()
     local written = {}
     for p in glob(CANDIDATE .. "/*.ml") do written[basename(p)] = true end
     local taken = {x = true}
+    -- compiler/, and roc_shaped/: the hand bridge from the hand front end to
+    -- the Roc-shaped tree the middle reads (port/module_names.txt).
+    local hand_files = sort(glob("compiler/*.ml"))
+    for p in sort(glob("roc_shaped/*.ml")) do push(hand_files, p) end
     local grew = true
     while grew do
       grew = false
-      for p in sort(glob("compiler/*.ml")) do
+      for p in hand_files do
         local file = basename(p)
         if has_key(written, file) or has_key(taken, file) then continue end
         local unit = upper(sub(file, 1, 1)) .. sub(file, 2, -4) .. "."
@@ -315,9 +320,11 @@ function main()
   check_header("roc-ast", flat.out, "roc-ast flat 1", pin)
   replace(RUN_DIR .. "/run.flat", flat.out)
   for m in modules do
-    local snake = lower(re_replace(m, "([a-z0-9])([A-Z])", "\\1_\\2"))
-    if real(OUT_ML) == real("generated") and exists("compiler/" .. snake .. ".ml") then
-      fail(WHO .. ": " .. m .. " is past its cutover (compiler/" .. snake .. ".ml); name another out to see what the transpiler writes for it")
+    -- The file the run writes m to (port/module_names.txt's, for the
+    -- Roc-shaped tree beside the hand Ast).
+    local file = module_file(m, PORT)
+    if real(OUT_ML) == real("generated") and exists("compiler/" .. file) then
+      fail(WHO .. ": " .. m .. " is past its cutover (compiler/" .. file .. "); name another out to see what the transpiler writes for it")
     end
   end
   -- One run of the transpiler over the whole layer: it writes each target
