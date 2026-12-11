@@ -1968,8 +1968,18 @@ let () =
      = []);
   check "near miss: a call from another module keeps f a result"
     (raising (decided ~others:[ ("N", [ fault_function "h" (ok (tried (call_in "f" [ variable "x" ]))) ]) ] [ fails ]) = []);
-  check "near miss: f read as a value keeps it a result"
-    (raising (decided [ fails; fault_function "h" (call_in "g" [ node (Variable { qualifier = Some "M"; base = "f" }) ]) ]) = []);
+  (* f is called with `?` in a host either way, so a value read is the
+     only thing that can keep it a result. *)
+  let calls_and_reads ~read_as_value =
+    fault_function "h"
+      (ok
+         (call_in "g"
+            [ tried (call_in "f" [ variable "x" ]); (if read_as_value then node (Variable { qualifier = Some "M"; base = "f" }) else variable "x") ]))
+  in
+  check "f called with `?` and also read as a value keeps it a result"
+    (let t = decided [ fails; calls_and_reads ~read_as_value:true ] in
+     raising t = [] && List.exists (fun (k, why) -> k = "M.f" && contains_text why "read as a value") t.results_kept);
+  check "near miss: f only called with `?` raises" (raising (decided [ fails; calls_and_reads ~read_as_value:false ]) = [ "M.f" ]);
   check "near miss: f's `?` inside a lambda keeps it a result"
     (raising (decided [ fails; fault_function "h" (node (Lambda { parameters = []; body = tried (call_in "f" [ variable "x" ]) })) ]) = []);
   check "near miss: an entry point keeps its result" (raising (decided ~entries:[ ("M", "f") ] [ fails; fault_function "h" (ok (tried (call_in "f" [ variable "x" ]))) ]) = []);
