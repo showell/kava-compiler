@@ -103,12 +103,20 @@ and resolve declared (t : Checked_type.t) =
                    declared_tags)
                tags
         | None -> false)
-  | Checked_type.Record { fields; record_is_open = false } ->
+  | Checked_type.Record { fields; record_is_open = false } -> (
     let names = List.sort compare (List.map fst fields) in
-    one (fun d ->
+    let named = List.filter (fun d ->
         match d.declaration.definition.shape with
         | Type_record declared_fields -> List.sort compare (List.map (fun f -> f.field_name) declared_fields) = names
-        | _ -> false)
+        | _ -> false) declared
+    in
+    match named with
+    | [ d ] -> Some d.qualified
+    | _ :: _ :: _ ->
+      (* Several of these field names: the one whose field types agree
+         (KavaState.contracted_parameters' and KavaTypes.Alias's `shape`). *)
+      one (fun d -> List.memq d named && payload_agrees ~declared ~module_name:d.module_name d.declaration.definition t)
+    | [] -> None)
   | _ -> None
 
 (* Who owns a union written in a declaration of [module_name] (its tags and
@@ -131,12 +139,27 @@ let rec type_key ~module_name (t : type_expression) =
   | Type_tuple items -> "(" ^ String.concat ", " (List.map (type_key ~module_name) items) ^ ")"
   | Unread_type k -> "?" ^ k
 
+(* A union's identity: its tags and their payload types, in any order. *)
+let union_key ~module_name (tags : tag_type list) =
+  List.sort compare (List.map (fun (t : tag_type) -> t.tag_name ^ "(" ^ String.concat ", " (List.map (type_key ~module_name) t.payload_types) ^ ")") tags)
+
 let union_owner declared ~module_name (tags : tag_type list) =
-  let key_of ~module_name (tags : tag_type list) =
-    List.sort compare (List.map (fun (t : tag_type) -> t.tag_name ^ "(" ^ String.concat ", " (List.map (type_key ~module_name) t.payload_types) ^ ")") tags)
+  let wanted = union_key ~module_name tags in
+  let fits d = match tags_of d with Some declared_tags -> union_key ~module_name:d.module_name declared_tags = wanted | None -> false in
+  match List.filter fits declared with
+  | [] -> Unowned
+  | [ d ] -> Owned_by d.qualified
+  | many -> Ambiguous (List.map (fun d -> d.qualified) many)
+
+(* Who owns a record written in a declaration of [module_name] (its field
+   names and their types), as [union_owner] for a union: the one declared
+   record of the same fields, or several, or none. *)
+let record_owner declared ~module_name (fields : record_field_type list) =
+  let key_of ~module_name (fields : record_field_type list) =
+    List.sort compare (List.map (fun f -> f.field_name ^ ": " ^ type_key ~module_name f.field_type) fields)
   in
-  let wanted = key_of ~module_name tags in
-  let fits d = match tags_of d with Some declared_tags -> key_of ~module_name:d.module_name declared_tags = wanted | None -> false in
+  let wanted = key_of ~module_name fields in
+  let fits d = match d.declaration.definition.shape with Type_record declared_fields -> key_of ~module_name:d.module_name declared_fields = wanted | _ -> false in
   match List.filter fits declared with
   | [] -> Unowned
   | [ d ] -> Owned_by d.qualified
@@ -236,6 +259,18 @@ let decide_structural ~cut_over names declared compared =
 (* OCaml's `=` as a function, where an equality is passed or applied. *)
 let structural_equality = "( = )"
 
+(* A declared type's hand-written is_eq, named in names.txt
+   (`Lexer.TokenKind.is_eq token_kind_is_eq`), as code calls it
+   (`Lexer.token_kind_is_eq`): the one answer for a type written in a
+   declaration (equality_of) and for a checked type (translate.ml's
+   derived_equality). No derived equality is generated for such a type. *)
+let hand_written names q =
+  let key = q ^ ".is_eq" in
+  if Names.is_renamed names key then
+    let roc_module = String.sub q 0 (String.index q '.') in
+    Some (Provenance.emit ~provenance:(Provenance.Module_value key) (ocaml_module roc_module ^ "." ^ fst (Names.value names key)))
+  else None
+
 (* The equality code in [from] uses for a type written in [module_name]'s
    declarations: the library's, a hand-written is_eq named in names.txt,
    `=` for a [structural] type, or a derived one, which joins [refs] (the
@@ -248,10 +283,7 @@ let rec equality_of ?(structural = []) ~cut_over ~from names ~module_name ~refs 
   | Type_name "Bool" -> Some "Bool.equal"
   | Type_name n ->
     let q = qualify ~module_name n in
-    let hand_written = q ^ ".is_eq" in
-    if Names.is_renamed names hand_written then
-      let roc_module = String.sub q 0 (String.index q '.') in
-      Some (ocaml_module roc_module ^ "." ^ fst (Names.value names hand_written))
+    if hand_written names q <> None then hand_written names q
     else if List.mem q structural then Some structural_equality
     else if List.exists (fun d -> d.qualified = q) declared then begin
       if not (List.mem q !refs) then refs := !refs @ [ q ];

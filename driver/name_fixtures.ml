@@ -213,14 +213,18 @@ let file_level_reads ~lambda_binder =
 let fixtures =
   List.concat
     [ (* Round 7, P1: a while body binds the var's spelling after its last
-         assignment; the loop call's argument reads it. *)
-      pair "r7_p1_while_call" ~capturing:"y" ~harmless:"z" (fun n ->
+         assignment; the loop call's argument reads it. The transpiler primes
+         a var spelled as a plain binding of its definition (`y'`,
+         translate.ml's definition_var_renames), so these var-over-binding
+         fixtures pin the var onto that spelling by names.txt, which comes
+         first: a hand rename is how such a capture can still be written. *)
+      pair "r7_p1_while_call" ~renames:(fun _ -> [ ("M.f:$y", "y") ]) ~capturing:"y" ~harmless:"z" (fun n ->
           block [ var "$y" (variable "x"); while_loop (variable "c") [ set "$y" (call "g" [ variable "$y" ]); bind n (variable "x"); value (call "h" [ variable n ]) ]; value (variable "$y") ]);
       (* P2: the same in a fold; its closing accumulator reads it. *)
-      pair "r7_p2_fold_result" ~capturing:"y" ~harmless:"z" (fun n ->
+      pair "r7_p2_fold_result" ~renames:(fun _ -> [ ("M.f:$y", "y") ]) ~capturing:"y" ~harmless:"z" (fun n ->
           block [ var "$y" (variable "x"); for_loop "item" (variable "xs") [ set "$y" (variable "item"); bind n (variable "x"); value (call "h" [ variable n ]) ]; value (variable "$y") ]);
       (* P3: a while body ending in a match whose one continuing branch binds y. *)
-      pair "r7_p3_continuing_branch_in_loop" ~capturing:"y" ~harmless:"v" (fun n ->
+      pair "r7_p3_continuing_branch_in_loop" ~renames:(fun _ -> [ ("M.f:$y", "y") ]) ~capturing:"y" ~harmless:"v" (fun n ->
           block
             [ var "$y" (variable "x");
               while_loop (variable "c")
@@ -285,7 +289,7 @@ let fixtures =
             [ value (ok_err_match ~scrutinee:(variable "r") ~ok_binder:n ~ok_body:(call "g" [ variable n ]) ~err_body:(node (Return_expression (variable "e"))));
               value (call "h" [ variable "x" ]) ]);
       (* Round 7, 6 (M11): a guard reading the parameter k under var $k. *)
-      pair "r7_guard_under_var" ~capturing:"k" ~harmless:"c" (fun n ->
+      pair "r7_guard_under_var" ~renames:(fun _ -> [ ("M.f:$k", "k") ]) ~capturing:"k" ~harmless:"c" (fun n ->
           block
             [ var "$k" (variable "c");
               set "$k" (call "g" [ variable "$k" ]);
@@ -297,13 +301,13 @@ let fixtures =
                           [ { pattern = node (Binding "v"); guard = Some (variable n); body = call "h2" [ variable "v"; variable "$k" ] };
                             { pattern = node Wildcard; guard = None; body = variable "x" } ] })) ]);
       (* Round 7, 6 (M6): $y assigned, never read, under a plain y. *)
-      pair "r7_assigned_under_plain" ~capturing:"y" ~harmless:"w" (fun n ->
+      pair "r7_assigned_under_plain" ~renames:(fun _ -> [ ("M.f:$y", "y") ]) ~capturing:"y" ~harmless:"w" (fun n ->
           block [ var "$y" (variable "x"); bind n (variable "x"); set "$y" (call "g" [ variable "x" ]); value (call "h" [ variable n ]) ]);
       (* Round 7, 6 (M13): a for item y, and $y read in the body. *)
-      pair "r7_for_item_over_var" ~capturing:"y" ~harmless:"item" (fun n ->
+      pair "r7_for_item_over_var" ~renames:(fun _ -> [ ("M.f:$y", "y") ]) ~capturing:"y" ~harmless:"item" (fun n ->
           block [ var "$y" (variable "x"); for_loop n (variable "xs") [ value (call "h" [ variable "$y" ]); value (node (Record { base = None; fields = [] })) ]; value (variable "$y") ]);
       (* Round 7, 6 (M16): a branch binding y, and $y read in it. *)
-      pair "r7_branch_over_var" ~capturing:"y" ~harmless:"v" (fun n ->
+      pair "r7_branch_over_var" ~renames:(fun _ -> [ ("M.f:$y", "y") ]) ~capturing:"y" ~harmless:"v" (fun n ->
           block [ var "$y" (variable "x"); value (ok_err_match ~scrutinee:(variable "r") ~ok_binder:n ~ok_body:(call "h" [ variable "$y" ]) ~err_body:(variable "$y")) ]);
       (* Round 7, 2: M.helper renamed onto ref, beside a ref var. No silent
          form: `ref` then names a non-ref, and `:=` and `!` fail to type, so

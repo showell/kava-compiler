@@ -138,6 +138,25 @@ let any t predicate =
   let rec from i = i < t.count && (predicate (unsafe_get t i) || from (i + 1)) in
   from 0
 
+(* Roc's List.sort_with: the items ordered by [compare], whose answers are
+   a union of Before, Same and After that each module names for itself, so
+   the caller says which values are [before] and [same] (anything else is
+   After). Stable, as Roc's sort_impl is (Builtin.roc's sort_by: "items with
+   equal fields retain their input order"). *)
+let sort_with t compare ~before ~same =
+  let items = Array.init t.count (unsafe_get t) in
+  Array.stable_sort
+    (fun a b ->
+      let answer = compare a b in
+      if answer = before then -1 else if answer = same then 0 else 1)
+    items;
+  Array.fold_left append empty items
+
+(* Roc stops at the first item the predicate refuses. *)
+let all t predicate =
+  let rec from i = i >= t.count || (predicate (unsafe_get t i) && from (i + 1)) in
+  from 0
+
 let contains ~eq t value = any t (fun item -> eq item value)
 
 (* Roc compares [prefix == take_first(list, ...)]: the prefix's item first. *)
@@ -156,12 +175,18 @@ let sublist t ~start ~len =
 
 let drop_first t n = sublist t ~start:n ~len:t.count
 
+(* Roc's List.take_first: the first [n] items, or all of them when fewer. *)
+let take_first t n = sublist t ~start:0 ~len:n
+
 let drop_last t n = sublist t ~start:0 ~len:(if t.count <= n then 0 else t.count - n)
 
 let drop_if t predicate =
   let out = ref empty in
   iter t (fun item -> if not (predicate item) then out := append !out item);
   !out
+
+(* The items the predicate accepts, in order. *)
+let keep_if t predicate = drop_if t (fun item -> not (predicate item))
 
 let repeat item n =
   let out = ref empty in

@@ -54,12 +54,16 @@ as it was. The lexer appends once per token and once per byte of a string
 | `List.last` | the last item, `Err(ListWasEmpty)` when empty | Lexer.roc:608 | :5330 |
 | `List.find_first` | the first item the predicate accepts, `Err(NotFound)` when none | Lexer.roc:581 | :5482 |
 | `List.any` | whether the predicate accepts any item, first to last, stopping at the first | Parser.roc:192 | :5281 |
+| `List.all` | whether the predicate accepts every item, first to last, stopping at the first it refuses; `True` when empty | kava/roc/KavaReaderFunctions.roc:56, KavaCoercions.roc:318 | :4739 |
+| `List.sort_with` | the items in the comparator's order, ties in their input order (stable: Builtin.roc's `sort_impl`, as its `sort_by` says); the comparator answers `[Before, Same, After]`, a union each module names for itself, so `Rlist.sort_with ~before ~same` is told which constructors are which (translate.ml's `sort_with` rule) | kava/roc/Edits.roc:126, KavaTypes.roc:72 | `sort_with` |
 | `List.contains` | whether an item equals the value (`List.any` with `==`) | Lexer.roc:79, Parser.roc:499 | :5300 |
 | `List.starts_with` | whether the first `len(prefix)` items equal the prefix; an empty prefix always | Lexer.roc:581 | :5260 |
 | `List.sublist` | the items from `start`, at most `len` of them; clamped at the end, so a start past the end gives `[]` (Zig) | Lexer.roc:236, :580 | :5381 |
 | `List.drop_first` | `sublist({ start: n, len: len(list) })`; `[]` when `n` passes the end | NumberText.roc:47 | :5458 |
+| `List.take_first` | the first `n` items, all of them when fewer (`sublist({ start: 0, len: n })`) | kava/roc/KavaReaderGrammar.roc | `take_first` |
 | `List.drop_last` | the first `len - n` items; `[]` when `n >= len` | Lexer.roc:613 | :5471 |
 | `List.drop_if` | the items the predicate refuses, in order | ClassDesugaring.roc:481 | :4796 |
+| `List.keep_if` | the items the predicate accepts, in order | kava/roc/Edits.roc:137 | `keep_if` |
 | `List.repeat` | `n` copies of an item | NumberText.roc:80 | :5672 |
 | `List.concat` | the first list's items, then the second's | Ast.roc:200, Lexer.roc:430 | :4007 |
 | `List.append` | the list with one item added at the end | Lexer.roc:229, :433 | :4270 |
@@ -94,6 +98,8 @@ library keeps a Str as an OCaml string that is valid UTF-8, which only
 | `Str.from_utf8` | the Str of the bytes, or `Err(BadUtf8({ problem, index }))` when they are not valid UTF-8 | Lexer.roc:235, :437 | :2746 |
 | `Str.count_utf8_bytes` | the number of bytes | Lexer.roc:592 | :2540 |
 | `Str.split_first` | the parts before and after the first occurrence of the delimiter, or `Err(NotFound)`; an empty delimiter splits at 0 | NumberText.roc:34, :41 | :2461 |
+| `Str.split_on` | the parts around each occurrence of the separator, empty parts kept; `[s]` for an empty separator (Builtin.roc's examples, and the repl's) | kava/roc/KavaCostSize.roc:24, :39 | `split_on` |
+| `Str.contains` | whether the needle occurs in the text; an empty needle always (the repl's) | kava/roc/KavaReaderClaims.roc | `contains` |
 | `Str.starts_with` | whether the bytes begin with the prefix's | ClassDesugaring.roc:237 | :2384 |
 | `Str.join_with` | the parts with the separator between each two | TokenLines.roc:67 | |
 | `Str.concat` | the two Strs one after the other; also what `"${a}b"` interpolation builds | Parser.roc:1960, NumberText.roc:100 | :2267 |

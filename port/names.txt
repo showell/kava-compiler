@@ -3,6 +3,9 @@
 # (`List.find_first.NotFound`), since Roc gives two builtins the one tag.
 List.find_first.NotFound No_match
 Str.split_first.NotFound No_delimiter
+# The hand lexer's Roc equality (compiler/lexer.ml): its template pieces hold
+# a substitution place Roc's kinds lack, which Roc's `==` never compared.
+Lexer.TokenKind.is_eq token_kind_is_eq
 Ast.Expression.is_eq expression_is_eq
 Ast.Pattern.is_eq pattern_is_eq
 Ast.Target.is_eq target_is_eq

@@ -86,6 +86,31 @@ let rlist_tests () =
   let calls = ref 0 in
   ignore (Rlist.any small (fun x -> incr calls; x = 2));
   check "any stops at the first" (!calls = 2);
+  (* Roc's Builtin.roc: [2, 4, 6].all(is_even) and ![1, 2, 3].all(is_even). *)
+  check "all" (Rlist.all (Rlist.of_list [ 2; 4; 6 ]) (fun x -> x mod 2 = 0));
+  check "all, one refused" (not (Rlist.all (Rlist.of_list [ 1; 2; 3 ]) (fun x -> x mod 2 = 0)));
+  check "all, empty" (Rlist.all Rlist.empty (fun _ -> false));
+  let calls = ref 0 in
+  ignore (Rlist.all small (fun x -> incr calls; x < 2));
+  check "all stops at the first refused" (!calls = 2);
+  (* take_first: the first n, clamped (sublist's rule). *)
+  check "take_first" (Rlist.to_list (Rlist.take_first small 2) = [ 1; 2 ] && Rlist.to_list (Rlist.take_first small 9) = [ 1; 2; 3; 4; 5 ] && Rlist.to_list (Rlist.take_first small 0) = []);
+  (* Builtin.roc's keep_if: the items the predicate accepts, in order. *)
+  check "keep_if" (Rlist.to_list (Rlist.keep_if small (fun x -> x mod 2 = 1)) = [ 1; 3; 5 ]);
+  check "keep_if, none" (Rlist.to_list (Rlist.keep_if small (fun _ -> false)) = []);
+  (* sort_with: the module's own Before/Same/After; stable (Builtin.roc's sort_impl, as sort_by says). *)
+  let by_first (a, _) (b, _) = if a < b then `Before else if a > b then `After else `Same in
+  let sorted = Rlist.sort_with (Rlist.of_list [ (2, "a"); (1, "b"); (2, "c"); (1, "d") ]) by_first ~before:`Before ~same:`Same in
+  check "sort_with orders by the comparator, ties in input order" (Rlist.to_list sorted = [ (1, "b"); (1, "d"); (2, "a"); (2, "c") ]);
+  check "sort_with, empty" (Rlist.to_list (Rlist.sort_with Rlist.empty by_first ~before:`Before ~same:`Same) = []);
+  (* Builtin.roc's own examples: "1,2,3".split_on(",") and split_on(""); the
+     last two are the pinned Roc's repl's answers. *)
+  check "split_on" (Rlist.to_list (Rstr.split_on "1,2,3" ",") = [ "1"; "2"; "3" ]);
+  check "split_on, an empty separator" (Rlist.to_list (Rstr.split_on "1,2,3" "") = [ "1,2,3" ]);
+  check "split_on keeps empty parts" (Rlist.to_list (Rstr.split_on ",a,,b," ",") = [ ""; "a"; ""; "b"; "" ]);
+  (* The pinned Roc's repl: "abc".contains("bc"), ("") and ("ac"), "".contains(""). *)
+  check "Str.contains" (Rstr.contains "abc" "bc" && Rstr.contains "abc" "" && Rstr.contains "" "" && not (Rstr.contains "abc" "ac"));
+  check "split_on, a longer separator" (Rlist.to_list (Rstr.split_on "a::b" "::") = [ "a"; "b" ]);
   check "contains" (Rlist.contains ~eq small 3);
   check "contains, absent" (not (Rlist.contains ~eq small 0));
   check "starts_with" (Rlist.starts_with ~eq small (Rlist.of_list [ 1; 2 ]));
@@ -326,6 +351,11 @@ let collection_tests () =
   let s2 = Rset.insert s "c" in
   check "Set.insert" (Rset.contains s2 "c" && not (Rset.contains s "c"));
   check "Set.from_list, empty" (not (Rset.contains (Rset.from_list Rlist.empty) ""));
+  (* Whole numbers too (KavaReaderExpects' Set of token indices), and the
+     tree stays balanced however the items come. *)
+  let ascending = List.fold_left Rset.insert Rset.empty (List.init 1000 Fun.id) in
+  check "Set of U64: every item in, none other" (List.for_all (Rset.contains ascending) (List.init 1000 Fun.id) && not (Rset.contains ascending 1000));
+  check "Set: 1000 ascending inserts, height at most 1.44 log2" (Rset.height ascending <= 15);
   check "Box" (Rbox.unbox (Rbox.box [ 1; 2 ]) = [ 1; 2 ])
 
 let () =

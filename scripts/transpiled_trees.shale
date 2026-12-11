@@ -59,6 +59,10 @@ function main()
   mkdir(port)
   for p in glob("port/*") do copy(p, port .. "/" .. basename(p)) end
   append(port .. "/entry_points.txt", ENTRIES)
+  -- The stopgap's lexer predates compiler/lexer.ml's hand-written
+  -- token_kind_is_eq (port/names.txt's `Lexer.TokenKind.is_eq` line), so
+  -- this run derives TokenKind's equality as it did before that line.
+  edit(port .. "/names.txt", "Lexer.TokenKind.is_eq token_kind_is_eq\n", "")
   -- The layer below as the generated modules call it, for transpile.shale's
   -- names check and for this run's build.
   local context = SCRATCH .. "/context"

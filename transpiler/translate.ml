@@ -51,6 +51,8 @@ type definition_state = {
       (** the reads the emitter adds on its own (a loop call's argument, a fold's accumulator), by their synthetic node's id ([synthetic_node_id]), with what each stands for *)
   mutable generated_reads : (int * string) list;
       (** the generated names the emitter reads through a Variable node of its own (`tuple_item_1`, `loop_1`), by that node's synthetic id, with the read's text (Provenance.generated) *)
+  mutable let_values : (int * expression) list;
+      (** each `name = value` of the definition, by its binding's node id (what [roc_reads] resolves a read to), with its value ([builtin_called]) *)
 }
 
 (* An id for a node the emitter makes on its own: negative, so it is never
@@ -62,7 +64,7 @@ let synthetic_node_id () =
   !last_synthetic_node_id
 
 let fresh_definition_state () =
-  { var_modes = []; try_names = []; has_return = false; in_raising_form = false; parameter_types = []; var_renames = []; annotation_types = []; loop_count = 0; ocaml_spellings = []; roc_reads = []; var_versions = []; vars_at_loops = []; synthetic_reads = []; generated_reads = [] }
+  { var_modes = []; try_names = []; has_return = false; in_raising_form = false; parameter_types = []; var_renames = []; annotation_types = []; loop_count = 0; ocaml_spellings = []; roc_reads = []; var_versions = []; vars_at_loops = []; synthetic_reads = []; generated_reads = []; let_values = [] }
 
 type environment = {
   refusals : Refusal.collector;
@@ -177,12 +179,37 @@ let rec record_alias environment (checked : Checked_type.t) =
     Some { ocaml_type = "Rstr.split"; own = false; roc_name = "Str.Split" }
   | Record { fields; record_is_open = false } ->
     let names = List.sort compare (List.map fst fields) in
-    (match List.find_map (fun (alias, alias_fields) -> if alias_fields = names then own alias else None) environment.record_aliases with
-     | Some found -> Some found
-     | None -> (
+    (* Whether a declared record's field types are the checked record's
+       (Equality.payload_agrees, the one home of shape matching). *)
+    let agrees q =
+      match List.find_opt (fun (d : Equality.declared) -> d.qualified = q) environment.equality_declared with
+      | Some d ->
+        Equality.payload_agrees ~declared:environment.equality_declared ~module_name:d.module_name d.declaration.definition
+          (Checked_type.Record { fields; record_is_open = false })
+      | None -> false
+    in
+    let imported_of_names = List.filter (fun (_, alias_fields) -> alias_fields = names) environment.imported_aliases in
+    (* This module's alias of the shape, unless its field types differ from
+       the checked record's and another module's agree (KavaReaderFunctions'
+       ProvedFunction and KavaState.Contracted share their field names). *)
+    let own_found = List.find_map (fun (alias, alias_fields) -> if alias_fields = names then Some alias else None) environment.record_aliases in
+    let own_stands alias =
+      agrees (environment.module_name ^ "." ^ alias) || not (List.exists (fun (q, _) -> agrees q) imported_of_names)
+    in
+    (match own_found with
+     | Some alias when own_stands alias -> own alias
+     | _ -> (
        (* Another module's alias of this shape, when exactly one matches. *)
-       let candidates = List.filter (fun (_, alias_fields) -> alias_fields = names) environment.imported_aliases in
-       (* Two declared types of one shape: the one the function's annotation names. *)
+       let candidates = imported_of_names in
+       (* Two declared types of one shape (field names): those whose field
+          types are the checked record's: KavaState.contracted_parameters'
+          `shape` is a union, KavaTypingAliases.Alias's a KavaTypes.Shape. *)
+       let candidates =
+         match (candidates, own_found) with
+         | _ :: _ :: _, _ | _, Some _ -> (match List.filter (fun (q, _) -> agrees q) candidates with [] -> candidates | agreeing -> agreeing)
+         | _ -> candidates
+       in
+       (* Still two: the one the function's annotation names. *)
        let candidates =
          match candidates with
          | _ :: _ :: _ -> List.filter (fun (q, _) -> List.mem q environment.current_definition.annotation_types) candidates
@@ -532,6 +559,21 @@ let constructor ?roc_type environment (node : _ located) tag =
     in
     Some (qualifier ^ Names.constructor environment.names tag)
 
+(* A tag built where another union of its union's module has a tag of the
+   same name (KavaChecks' parameter_shape and contract_result both have
+   Typed): OCaml takes the module's last such constructor unless the type is
+   known, so the value is written with its union's type. *)
+let ascribed environment ~roc_type tag text =
+  let module_of q = String.sub q 0 (String.index q '.') in
+  match roc_type with
+  | Some q
+    when String.contains q '.'
+         && List.exists (fun (other, tags) -> other <> q && String.contains other '.' && module_of other = module_of q && List.mem tag tags) environment.declared_unions -> (
+    let qualifier = module_of q and base = String.sub q (String.index q '.' + 1) (String.length q - String.index q '.' - 1) in
+    let local = Names.type_name environment.names base in
+    Printf.sprintf "(%s : %s)" text (if qualifier = environment.module_name then local else ocaml_module qualifier ^ "." ^ local))
+  | _ -> text
+
 (* The nominal union a tag belongs to, by the checker's type at its node. *)
 let union_of environment = function
   | Some (Named name) when String.contains name '.' -> Some name
@@ -562,10 +604,28 @@ let rec needs_return (e : expression) =
 and statement_needs_return (s : statement) =
   match s.shape with Return _ -> true | _ -> List.exists needs_return (statement_parts s)
 
+(* Each `name = value` in a definition, by its binding's node id. *)
+let let_values (body : expression) =
+  List.concat_map
+    (fun (e : expression) ->
+      match e.shape with
+      | Block statements ->
+        List.filter_map
+          (fun (s : statement) -> match s.shape with Let { pattern = { shape = Binding _; id; _ }; bound } -> Some (id, bound) | _ -> None)
+          statements
+      | _ -> [])
+    (Reachability.subexpressions body)
+
 (* The builtin an expression calls, as Roc names it (`List.find_first`),
    so a match on its result can name its errors. *)
-let builtin_called environment (e : expression) =
+let rec builtin_called environment (e : expression) =
   match e.shape with
+  | Variable { qualifier = None; base } -> (
+    (* A name bound to a builtin's call (`named = xs.find_first(p)`, then
+       `match named`) is that call's result, the library's own. *)
+    match List.assoc_opt (e.id, base) environment.current_definition.roc_reads with
+    | Some (Some binder) -> Option.bind (List.assoc_opt binder environment.current_definition.let_values) (builtin_called environment)
+    | _ -> None)
   | Call { callee = { shape = Variable { qualifier = Some q; base }; _ }; _ } when library_module q <> None ->
     Some (q ^ "." ^ base)
   | Method_call { receiver; method_name; _ } -> (
@@ -648,6 +708,7 @@ let is_plain_try (t : Checked_type.t) =
 let derived_equality environment (t : Checked_type.t) =
   match Equality.resolve environment.equality_declared t with
   | None -> None
+  | Some qualified when Equality.hand_written environment.names qualified <> None -> Equality.hand_written environment.names qualified
   | Some qualified ->
     if not (List.mem qualified environment.equality_wanted) then
       environment.equality_wanted <- environment.equality_wanted @ [ qualified ];
@@ -833,8 +894,11 @@ let rec pattern ?expected ?builtin environment (p : pattern) : string option =
     let* fields = fields in
     Some (Printf.sprintf "%s { %s; _ }" constructor (String.concat "; " fields))
   | Tag_pattern { tag = ("Ok" | "Err") as tag; payloads }
-    when Options.is_optional_result environment.options (Option.bind p.span (Checked_types.pattern_type environment.types)) ->
-    (* A result whose error is one bare tag is an option (options.ml). *)
+    when builtin = None && Options.is_optional_result environment.options (Option.bind p.span (Checked_types.pattern_type environment.types)) ->
+    (* A result whose error is one bare tag is an option (options.ml), but
+       a builtin's, which is the library's result whatever its shape
+       (KavaTypingAliases' `find_first` match, whose `Try(Written,
+       [NotFound])` some function of the run returns as an option). *)
     if tag = "Err" then Some "None"
     else
       let* payloads = all (List.map (pattern environment) payloads) in
@@ -1181,7 +1245,10 @@ let rec expression environment (e : expression) : string option =
     | None -> Some (Provenance.emit ~provenance:(Module_value (q ^ "." ^ base)) (ocaml_module q ^ "." ^ function_name environment ~module_name:q base)))
   | Tag "True" -> Some "true"
   | Tag "False" -> Some "false"
-  | Tag tag -> constructor ?roc_type:(expression_union environment e) environment e tag
+  | Tag tag ->
+    let roc_type = expression_union environment e in
+    let* text = constructor ?roc_type environment e tag in
+    Some (ascribed environment ~roc_type tag text)
   | Call { callee = { shape = Tag tag; _ }; arguments = [ { shape = Record { base = None; fields }; _ } ] }
     when Options.inline_record_build e <> None ->
     (* A tag whose one payload is a record is OCaml's inline record. *)
@@ -1207,10 +1274,11 @@ let rec expression environment (e : expression) : string option =
       Some ("Some (" ^ String.concat ", " texts ^ ")")
   | Call { callee = { shape = Tag tag; _ }; arguments } ->
     let texts = all (List.map read arguments) in
-    let* constructor = constructor ?roc_type:(expression_union environment e) environment e tag in
+    let roc_type = expression_union environment e in
+    let* constructor = constructor ?roc_type environment e tag in
     let* texts = texts in
     let lets, texts = in_source_order environment arguments texts in
-    Some (with_lets lets (constructor ^ " (" ^ String.concat ", " texts ^ ")"))
+    Some (with_lets lets (ascribed environment ~roc_type tag (constructor ^ " (" ^ String.concat ", " texts ^ ")")))
   | Call { callee = { shape = Variable { qualifier = Some "Box"; base = "box" | "unbox" }; _ }; arguments = [ boxed ] } ->
     (* Box is nothing in OCaml (docs/PLAN.md), so boxing is the value itself. *)
     read boxed
@@ -1313,6 +1381,29 @@ let rec expression environment (e : expression) : string option =
         | Some equality ->
           let* texts = all (List.map read (receiver :: arguments)) in
           call ~operands:(receiver :: arguments) [ "~eq:" ^ equality ] texts)
+      | "sort_with", [ compare ] when library = "Rlist" -> (
+        (* Roc's comparator answers `[Before, Same, After]`, a union each
+           module names for itself (Edits.order_of_result); Rlist.sort_with
+           is told which of its constructors are Before and Same, spelled
+           as any tag of that union is. *)
+        (* Several modules name the union's shape, so it is the one the
+           comparator's own module names (a function's qualifier, else
+           this module), or the run's one union of that shape. *)
+        let owner_module = match compare.shape with Variable { qualifier = Some q; _ } -> q | _ -> environment.module_name in
+        let owned_by_module result =
+          Equality.resolve (List.filter (fun (d : Equality.declared) -> d.module_name = owner_module) environment.equality_declared) result
+        in
+        let union_of_result = function
+          | Function { result; _ } -> (match owned_by_module result with Some q -> Some q | None -> union_of environment (Some result))
+          | _ -> None
+        in
+        match Option.bind (value_type environment compare) union_of_result with
+        | None -> refuse (Unknown_method { library; method_name })
+        | Some roc_type ->
+          let* before = constructor ~roc_type environment compare "Before" in
+          let* same = constructor ~roc_type environment compare "Same" in
+          let* texts = all (List.map read (receiver :: arguments)) in
+          call ~operands:(receiver :: arguments) [ "~before:" ^ before; "~same:" ^ same ] texts)
       | "append", [ item ] -> (
         (* The item takes the list's item type, repacked if Roc let a same-shaped record stand. *)
         let* texts = all (List.map read [ receiver; item ]) in
@@ -1441,7 +1532,9 @@ let rec expression environment (e : expression) : string option =
       let* right_text = right_text in
       let is_eq =
         match operand_type with
-        | Some (Named t) when not (String.contains is_eq '.') -> Provenance.emit ~provenance:(Module_value (t ^ ".is_eq")) is_eq
+        (* This module's (`expression_is_eq`) or another's, a cut-over module's
+           hand-written one included (`Lexer.token_kind_is_eq`). *)
+        | Some (Named t) -> Provenance.emit ~provenance:(Module_value (t ^ ".is_eq")) is_eq
         | _ -> is_eq
       in
       let lets, texts = in_source_order environment [ left; right ] [ left_text; right_text ] in
@@ -2115,7 +2208,10 @@ let rec type_text environment (t : type_expression) : string option =
     (* The library's Dict is keyed by Str, the parser's one kind (docs/builtins.md). *)
     let* value = type_text environment value in
     Some (value ^ " Rdict.t")
-  | Type_apply { constructor = "Set"; arguments = [ { shape = Type_name "Str"; _ } ] } -> Some "Rset.t"
+  | Type_apply { constructor = "Set"; arguments = [ ({ shape = Type_name ("Str" | "U8" | "U32" | "U64" | "I64"); _ } as item) ] } ->
+    (* The library's Set holds what OCaml's compare tells apart as Roc's == does (docs/builtins.md). *)
+    let* item = type_text environment item in
+    Some (item ^ " Rset.t")
   | Type_apply { constructor = "Try"; arguments = [ ok; error ] } when Options.is_optional_error environment.options (written_union_tags environment error) ->
     (* A Try whose error is one bare tag is an option (options.ml). *)
     let* ok = type_text environment ok in
@@ -2376,9 +2472,16 @@ let parameters_and_body (d : definition) =
 (* The `var` renames of a definition, function or value, each var with its
    new name: names.txt keys it by the var's initial type
    (`ParserBasics.State:$onward state`) or by the function
-   (`Module.function:$x name`). *)
+   (`Module.function:$x name`). A var names.txt doesn't name, spelled as
+   a parameter or another binding of the definition (`var $reader =
+   reader`, KavaReaderGrammar.class_invariants, which reads `reader`
+   after it), would shadow that binding under OCaml's one spelling, so it
+   is primed (`reader'`), a spelling no Roc name can take. *)
 let definition_var_renames environment (d : definition) =
-  let _, body = parameters_and_body d in
+  let parameters, body = parameters_and_body d in
+  let plain_binders =
+    List.concat_map pattern_binds parameters @ List.filter_map (fun (n, is_var) -> if is_var then None else Some n) (binders body)
+  in
   List.filter_map
     (fun (variable, (initial : expression)) ->
       let by_type =
@@ -2388,9 +2491,16 @@ let definition_var_renames environment (d : definition) =
         | _ -> None
       in
       let by_function = environment.module_name ^ "." ^ d.definition_name ^ ":" ^ variable in
-      List.find_map
-        (fun key -> if Names.is_renamed environment.names key then Some (variable, fst (Names.value environment.names key)) else None)
-        (Option.to_list by_type @ [ by_function ]))
+      let named =
+        List.find_map
+          (fun key -> if Names.is_renamed environment.names key then Some (variable, fst (Names.value environment.names key)) else None)
+          (Option.to_list by_type @ [ by_function ])
+      in
+      match named with
+      | Some _ -> named
+      | None ->
+        let bare = String.sub variable 1 (String.length variable - 1) in
+        if List.mem bare plain_binders then Some (variable, fst (Names.value environment.names bare) ^ "'") else None)
     (var_initials body)
 
 (* One Roc binding as `name_resolution` walks it: its Roc name (a var's
@@ -2604,6 +2714,7 @@ let definition environment (d : definition) =
   let resolution = name_resolution environment d in
   environment.current_definition.ocaml_spellings <- resolution.ocaml_spellings;
   environment.current_definition.roc_reads <- resolution.roc_reads;
+  environment.current_definition.let_values <- let_values d.definition_value;
   environment.current_definition.var_versions <- resolution.var_versions;
   environment.current_definition.vars_at_loops <- resolution.vars_at_loops;
   (* The walk held to Roc's own Can (docs/PLAN.md, "Roc's own scoping as

@@ -538,6 +538,11 @@ let () =
                        body = node (Block [ declare "$y" (variable "x"); assign "$y" (variable "x"); read_out "$y" ]) } ] })))
   in
   check "a var in a match arm shadows" (contains_text in_arm "let y = x in" && not (contains_text in_arm "ref"));
+  (* A var spelled as a parameter (`var $x = x`) is primed, so the parameter stays readable. *)
+  let primed = text_of_definition (function_definition "f" "x" (node (Block [ declare "$x" (variable "x"); assign "$x" (variable "x"); read_out "$x" ]))) in
+  check "a var spelled as its function's parameter is primed" (contains_text primed "x'" && contains_text primed "= x");
+  let unprimed = text_of_definition (function_definition "f" "x" (node (Block [ declare "$y" (variable "x"); assign "$y" (variable "x"); read_out "$y" ]))) in
+  check "near miss: a var of another spelling is not" (not (contains_text unprimed "'"));
   (* Anonymous types get names by place, or names.txt's. *)
   let union = node (Type_tag_union [ { tag_name = "Matches"; payload_types = [] }; { tag_name = "Otherwise"; payload_types = [] } ]) in
   let case_module =
@@ -664,6 +669,67 @@ let () =
   check "a function type is an OCaml arrow" (type_of (node (Type_function { parameters = [ u8 ]; result = u8 })) = Some "(int -> int)");
   let str_starts = node (Method_call { receiver = node ~line:4 (Variable { qualifier = None; base = "s" }); method_name = "starts_with"; arguments = [ text "#" ] }) in
   check "Str.starts_with is the library's own" (text_of ~types:[ (4, "Str") ] str_starts = "(Rstr.starts_with (s) (\"#\"))");
+  (* sort_with: Rlist.sort_with told the comparator's union's Before and Same,
+     the union its own module names when two modules name the shape. *)
+  let order_union module_name =
+    { module_name; definitions = []; expects = 0; imports = [];
+      type_declarations =
+        [ { type_declaration_span = None; named_for = None; type_kind = Alias; type_name = "order"; type_parameters = [];
+            definition = node (Type_tag_union (List.map (fun t -> { tag_name = t; payload_types = [] }) [ "Before"; "Same"; "After" ])) } ] }
+  in
+  let sort_call qualifier =
+    node
+      (Method_call
+         { receiver = node ~line:4 (Variable { qualifier = None; base = "xs" }); method_name = "sort_with";
+           arguments = [ node ~line:5 (Variable { qualifier; base = "cmp" }) ] })
+  in
+  let sorted_text declared_in qualifier =
+    let environment =
+      { (environment ~types:[ (4, "List(U8)"); (5, "U8, U8 -> [Before, Same, After]") ] ()) with
+        equality_declared = Equality.declared_types (List.map order_union declared_in) }
+    in
+    match Translate.expression environment (sort_call qualifier) with Some text -> text | None -> "refused"
+  in
+  check "sort_with names this module's Before and Same"
+    (sorted_text [ "M"; "N" ] None = "(Rlist.sort_with ~before:Before ~same:Same (xs) (cmp))");
+  check "sort_with: another module's comparator, that module's constructors"
+    (contains_text (sorted_text [ "M"; "N" ] (Some "N")) "~before:N.Before ~same:N.Same");
+  check "near miss: no union of the shape is refused" (sorted_text [] None = "refused");
+  (* `==` on a type with a hand-written is_eq (names.txt) calls it, and
+     derives nothing (Lexer.TokenKind's, compiler/lexer.ml). *)
+  let kind_module =
+    { module_name = "Lexer"; definitions = []; expects = 0; imports = [];
+      type_declarations =
+        [ { type_declaration_span = None; named_for = None; type_kind = Alias; type_name = "TokenKind"; type_parameters = [];
+            definition = node (Type_tag_union [ { tag_name = "End"; payload_types = [] }; { tag_name = "Name"; payload_types = [ node (Type_name "Str") ] } ]) } ] }
+  in
+  let kind_equality renamed =
+    let renames = Hashtbl.create 1 in
+    if renamed then Hashtbl.replace renames "Lexer.TokenKind.is_eq" "token_kind_is_eq";
+    let environment = { (environment ()) with names = { Names.renames }; equality_declared = Equality.declared_types [ kind_module ] } in
+    let equality = Translate.derived_equality environment (Checked_type.Named "Lexer.TokenKind") in
+    (equality, environment.equality_wanted)
+  in
+  check "a hand-written is_eq is called, nothing derived" (kind_equality true = (Some "Lexer.token_kind_is_eq", []));
+  check "near miss: none hand-written, the derived one, wanted" (snd (kind_equality false) = [ "Lexer.TokenKind" ]);
+  (* A tag built where another union of its module shares its name is
+     written with its union's type (KavaChecks' two `Typed`s). *)
+  let shape_union =
+    { module_name = "M"; definitions = []; expects = 0; imports = [];
+      type_declarations =
+        [ { type_declaration_span = None; named_for = None; type_kind = Alias; type_name = "shape"; type_parameters = [];
+            definition = node (Type_tag_union [ { tag_name = "Typed"; payload_types = [ u8 ] }; { tag_name = "Untyped"; payload_types = [] } ]) } ] }
+  in
+  let typed_text others =
+    let environment =
+      { (environment ~types:[ (6, "[Typed(U8), Untyped]") ] ()) with
+        equality_declared = Equality.declared_types [ shape_union ];
+        declared_unions = ("M.shape", [ "Typed"; "Untyped" ]) :: others }
+    in
+    Translate.expression environment (node ~line:6 (Call { callee = node (Tag "Typed"); arguments = [ variable "x" ] }))
+  in
+  check "a tag another union of its module shares is ascribed its union" (typed_text [ ("M.result", [ "Typed"; "Void" ]) ] = Some "(Typed (x) : shape)");
+  check "near miss: a tag its module's unions don't share is not" (typed_text [ ("N.result", [ "Typed"; "Void" ]) ] = Some "Typed (x)");
   let imported_parsed = { (environment ()) with imported_aliases = [ ("Other.Parsed", [ "parser"; "value" ]) ] } in
   check "another module's generic alias leaves its argument to OCaml"
     (Option.map (fun r -> r.Translate.ocaml_type)
@@ -678,6 +744,29 @@ let () =
             definition = node (Type_apply { constructor = "List"; arguments = [ node (Type_record [ { field_name = "punct"; field_type = u8 } ]) ] }) } ] }
   in
   check "a list alias of anonymous records names its item" (List.map (fun d -> d.type_name) ((fun (_, added, _) -> added) (Anonymous_types.name_types plain_names level_module)) = [ "level_item" ]);
+  (* A record field holding a list of anonymous records (KavaState.Contracted's
+     `parameters`): the item is `<record>_<field>`, and a union in the item's
+     field is named beneath it. *)
+  let contracted_module parameters =
+    { level_module with
+      type_declarations =
+        [ { (List.hd level_module.type_declarations) with
+            type_name = "Contracted";
+            definition = node (Type_record [ { field_name = "site"; field_type = u8 }; { field_name = "parameters"; field_type = parameters } ]) } ] }
+  in
+  let item_record = node (Type_record [ { field_name = "name"; field_type = u8 }; { field_name = "shape"; field_type = union } ]) in
+  let named_in parameters =
+    let m, added, _ = Anonymous_types.name_types plain_names (contracted_module (node (Type_apply { constructor = "List"; arguments = [ parameters ] }))) in
+    let item_type =
+      match (List.hd m.type_declarations).definition.shape with
+      | Type_record [ _; { field_type = { shape = Type_apply { constructor = "List"; arguments = [ { shape = Type_name n; _ } ] }; _ }; _ } ] -> n
+      | _ -> "not a named list item"
+    in
+    (List.sort compare (List.map (fun d -> d.type_name) added), item_type)
+  in
+  check "a field's list of anonymous records names its item, and the item's union"
+    (named_in item_record = ([ "contracted_parameters"; "contracted_parameters_shape" ], "M.contracted_parameters"));
+  check "near miss: a field's list of a named type names nothing" (named_in u8 = ([], "U8"));
   (* `?` in the result position is `let*`; `if c { return x }` makes the rest the else. *)
   let try_fn body = function_definition ~result:(node (Type_apply { constructor = "Try"; arguments = [ u8; u8 ] })) "g" "x" body in
   let let_star = text_of_definition (try_fn (node (Block [ node (Let { pattern = node (Binding "y"); bound = node (Try_or_return (variable "x")) }); node (Expression_statement (ok_of (variable "y"))) ]))) in
@@ -942,6 +1031,76 @@ let () =
                     definitions = [ { definition_span = None; definition_name = "f"; annotation = Some (node (Type_function { parameters = [ u8 ]; result = named_union })); definition_value = variable "x" } ] } in
   let _, _, ambiguous = Anonymous_types.name_types ~declared:two_owners plain_names annotated in
   check "an annotation's union two modules declare is refused as ambiguous" (List.length ambiguous = 1);
+  (* A record field's union an earlier module owns is that union, named nowhere new. *)
+  let record_decl name fields =
+    { type_declaration_span = None; named_for = None; type_kind = Alias; type_name = name; type_parameters = [];
+      definition = node (Type_record (List.map (fun (f, t) -> { field_name = f; field_type = t }) fields)) }
+  in
+  let holder = module_with "C" [ record_decl "Holder" [ ("mode", named_union) ] ] in
+  let owned_m, owned_added, _ =
+    Anonymous_types.name_types ~declared:(Equality.declared_types [ module_with "A" [ union_decl "Mode" [ "On"; "Off" ] ] ]) plain_names holder
+  in
+  check "a field's union an earlier module owns is that union"
+    (owned_added = []
+    && (match (List.hd owned_m.type_declarations).definition.shape with
+        | Type_record [ { field_type = { shape = Type_name "A.Mode"; _ }; _ } ] -> true
+        | _ -> false));
+  (* A record in a field: a declared record of its fields and types owns it;
+     else one name for its shape, however many fields hold it. *)
+  let place = node (Type_record [ { field_name = "line"; field_type = u8 }; { field_name = "column"; field_type = u8 } ]) in
+  let span_module = module_with "C" [ record_decl "Span" [ ("first", place); ("past", place) ] ] in
+  let span_fields m = match (List.hd m.type_declarations).definition.shape with Type_record fs -> List.map (fun f -> f.field_type.shape) fs | _ -> [] in
+  let owned_span, owned_span_added, _ =
+    Anonymous_types.name_types ~declared:(Equality.declared_types [ module_with "L" [ record_decl "Place" [ ("column", u8); ("line", u8) ] ] ]) plain_names span_module
+  in
+  check "a field's record a declared record of its fields owns is that record"
+    (owned_span_added = [] && span_fields owned_span = [ Type_name "L.Place"; Type_name "L.Place" ]);
+  let guarded = module_with "C" [ record_decl "Guarded" [ ("guards", node (Type_apply { constructor = "List"; arguments = [ place ] })) ] ] in
+  let owned_guards, owned_guards_added, _ =
+    Anonymous_types.name_types ~declared:(Equality.declared_types [ module_with "L" [ record_decl "Place" [ ("column", u8); ("line", u8) ] ] ]) plain_names guarded
+  in
+  check "a field's list of records a declared record owns is a list of that record"
+    (owned_guards_added = []
+    && (match span_fields owned_guards with [ Type_apply { constructor = "List"; arguments = [ { shape = Type_name "L.Place"; _ } ] } ] -> true | _ -> false));
+  let unowned_span, unowned_added, _ = Anonymous_types.name_types plain_names span_module in
+  check "near miss: an unowned field record gets one name for its shape"
+    (List.map (fun d -> d.type_name) unowned_added = [ "span_first" ] && span_fields unowned_span = [ Type_name "C.span_first"; Type_name "C.span_first" ]);
+  check "near miss: an unowned field union is named record_field"
+    (List.map (fun d -> d.type_name) ((fun (_, added, _) -> added) (Anonymous_types.name_types plain_names holder)) = [ "holder_mode" ]);
+  (* Two imported records of one field names: the one whose field types are
+     the checked record's (translate.ml's record_alias). *)
+  let two_shapes =
+    { (environment ()) with
+      imported_aliases = [ ("A.Named", [ "name"; "shape" ]); ("B.Alias", [ "name"; "shape" ]) ];
+      equality_declared =
+        Equality.declared_types
+          [ module_with "A" [ record_decl "Named" [ ("name", node (Type_name "Str")); ("shape", u8) ] ];
+            module_with "B" [ record_decl "Alias" [ ("name", node (Type_name "Str")); ("shape", node (Type_name "Str")) ] ] ] }
+  in
+  let checked_record shape = Checked_type.Record { fields = [ ("name", Checked_type.Named "Str"); ("shape", Checked_type.Named shape) ]; record_is_open = false } in
+  check "two records of one shape: the one whose field types agree"
+    (Option.map (fun r -> r.Translate.roc_name) (Translate.record_alias two_shapes (checked_record "U8")) = Some "A.Named");
+  let own_and_imported =
+    { (environment ()) with
+      record_aliases = [ ("Proved", [ "parameters"; "site" ]) ];
+      imported_aliases = [ ("B.Contracted", [ "parameters"; "site" ]) ];
+      equality_declared =
+        Equality.declared_types
+          [ module_with "M" [ record_decl "Proved" [ ("site", u8); ("parameters", node (Type_name "Str")) ] ];
+            module_with "B" [ record_decl "Contracted" [ ("site", u8); ("parameters", node (Type_name "U64")) ] ] ] }
+  in
+  let site_record parameters = Checked_type.Record { fields = [ ("parameters", Checked_type.Named parameters); ("site", Checked_type.Named "U8") ]; record_is_open = false } in
+  check "this module's alias of the field names yields to another module's whose types agree"
+    (Option.map (fun r -> r.Translate.roc_name) (Translate.record_alias own_and_imported (site_record "U64")) = Some "B.Contracted");
+  check "near miss: this module's alias whose types agree stands"
+    (Option.map (fun r -> r.Translate.roc_name) (Translate.record_alias own_and_imported (site_record "Str")) = Some "M.Proved");
+  check "resolve: two records of one field names, the one whose types agree"
+    (Equality.resolve two_shapes.equality_declared (checked_record "U8") = Some "A.Named");
+  check "near miss: resolve, a record of one field names alone, whatever its types"
+    (Equality.resolve (Equality.declared_types [ module_with "A" [ record_decl "Named" [ ("name", node (Type_name "Str")); ("shape", u8) ] ] ]) (checked_record "F64")
+     = Some "A.Named");
+  check "near miss: field types neither has leave it undecided"
+    (Translate.record_alias two_shapes (checked_record "F64") = None);
   (* Duplicate unions (duplicate_unions.ml): a later module's declared union
      of an earlier union's shape is that union; its uses are renamed. *)
   let hold_user = { (module_with "S" [ union_decl "Hold" [ "Shared"; "Owned" ] ]) with
@@ -1277,6 +1436,17 @@ let () =
   check "a Try's anonymous error union is `<function>_error`" (List.map (fun d -> d.type_name) added = [ "f_error" ]);
   let _, added, _ = Anonymous_types.name_types plain_names (try_annotated (node (Type_name "M.Fault"))) in
   check "a Try's named error is no new type" (added = []);
+  (* One name a union shape within a module (KavaCostSize's parse and atom_of). *)
+  let twice union other =
+    let m = try_annotated union in
+    let g = { (List.hd m.definitions) with definition_name = "g"; annotation = Some (node (Type_function { parameters = [ u8 ]; result = node (Type_apply { constructor = "Try"; arguments = [ u8; other ] }) })) } in
+    let _, added, _ = Anonymous_types.name_types plain_names { m with definitions = m.definitions @ [ g ] } in
+    List.map (fun d -> d.type_name) added
+  in
+  check "two functions' errors of one shape share the first's name"
+    (twice (node (Type_tag_union (tags_of_names [ "NotASum" ]))) (node (Type_tag_union (tags_of_names [ "NotASum" ]))) = [ "f_error" ]);
+  check "near miss: two shapes get two names"
+    (twice (node (Type_tag_union (tags_of_names [ "NotASum" ]))) (node (Type_tag_union (tags_of_names [ "NotAWord" ]))) = [ "f_error"; "g_error" ]);
   let level_environment =
     { (environment ~types:[ (30, "M.Level") ] ()) with
       equality_declared =
@@ -1344,10 +1514,12 @@ let () =
   let typed_lambda line = Translate.lambda_parameter_types (environment ~types:[ (50, "List(Str)"); (51, "List(U8)") ] ()) (called_lambda line) in
   check "a lambda bound to a name is not lambda_parameter_types' (generalized_lambdas.ml types it)" (typed_lambda 50 = []);
   (* The review of milestone 6. *)
-  check "Set(Str) is Rset.t" (type_of (node (Type_apply { constructor = "Set"; arguments = [ node (Type_name "Str") ] })) = Some "Rset.t");
-  check "Set of another type is refused"
+  check "Set(Str) is Rstr.t Rset.t" (type_of (node (Type_apply { constructor = "Set"; arguments = [ node (Type_name "Str") ] })) = Some "Rstr.t Rset.t");
+  check "Set(U64) is int Rset.t" (type_of (node (Type_apply { constructor = "Set"; arguments = [ node (Type_name "U64") ] })) = Some "int Rset.t");
+  check "near miss: a Set of records has no library type" (type_of (node (Type_apply { constructor = "Set"; arguments = [ node (Type_record [ { field_name = "a"; field_type = u8 } ]) ] })) = None);
+  check "Set of another type (F64, whose nan compare can't tell apart as Roc does) is refused"
     (let e = environment () in
-     ignore (Translate.type_text e (node (Type_apply { constructor = "Set"; arguments = [ u8 ] })));
+     ignore (Translate.type_text e (node (Type_apply { constructor = "Set"; arguments = [ node (Type_name "F64") ] })));
      kinds e = [ Refusal.Unknown_type "Set" ]);
   (* An inline lambda passed to a list's method takes the list's item type,
      when its parameter's name is bound once in the function. *)
@@ -1824,6 +1996,19 @@ let () =
   in
   let doc = In_channel.with_open_bin "../docs/builtins.md" In_channel.input_all in
   check "docs/builtins.md's allow-list table is total_builtins, Calls and all" (allow_list_rows doc = code_rows);
+  (* `open Roc` only where a module names the library (emit.ml). *)
+  let lib_modules =
+    List.sort compare
+      (List.filter_map
+         (fun f -> if Filename.check_suffix f ".ml" then Some (String.capitalize_ascii (Filename.chop_suffix f ".ml")) else None)
+         (Array.to_list (Sys.readdir "../lib")))
+  in
+  check "Emit.library_modules is lib/'s modules" (List.sort compare Emit.library_modules = lib_modules);
+  check "a text naming Rlist. names the library" (Emit.names_library "let x = Rlist.len xs");
+  check "a type of Rstr names the library" (Emit.names_library "type t = { s : Rstr.t }");
+  check "near miss: Lexer's fields name no library module" (not (Emit.names_library "type spanned = { kind : Lexer.token_kind; line : int }"));
+  check "near miss: a longer name ending in Rlist is no library module" (not (Emit.names_library "let x = Kava_rlist.len xs"));
+  check "near miss: Rlist inside a path is another module's" (not (Emit.names_library "let x = Other.Rlist.len xs"));
   check "a row the code lacks breaks it"
     (allow_list_rows (doc ^ "| `List.get` | | a result |\n") <> code_rows);
   check "a row elsewhere in the doc does not count"
@@ -2141,6 +2326,52 @@ let () =
     (Translate.pattern typed_pattern_environment
        (node (Alternatives [ node ~line:9 (Tag_pattern { tag = "NoStep"; payloads = [] }); node ~line:9 (Tag_pattern { tag = "Stepped"; payloads = [ node Wildcard ] }) ]))
      = Some "(None | Some (_))");
+  (* A builtin's result is the library's result, whatever its shape: the
+     run writing some `Try(_, [NotFound])` as an option doesn't make
+     `find_first`'s one (KavaTypingAliases' `expansion`). *)
+  let not_found_options =
+    { (environment ()) with
+      options = { Options.empty with option_error_tags = [ "NotFound" ] };
+      types =
+        Checked_types.index
+          [ { Checked_types.category = Checked_types.Pattern; tag = "test"; span = Some { Span.start = { line = 9; column = 1 }; stop = { line = 9; column = 2 } }; type_text = "Try(Str, [NotFound])" } ] }
+  in
+  let ok_pattern = node ~line:9 (Tag_pattern { tag = "Ok"; payloads = [ node (Binding "v") ] }) in
+  check "a builtin's Ok stays Ok where the run's shape is an option" (Translate.pattern ~builtin:"List.find_first" not_found_options ok_pattern = Some "Ok (v)");
+  check "near miss: no builtin, the option's Some" (Translate.pattern not_found_options ok_pattern = Some "Some (v)");
+  (* And through a name bound to the call (`named = xs.find_first(p)`, `match named`). *)
+  let named_match scrutinee_name =
+    let found = node (Method_call { receiver = node ~line:7 (Variable { qualifier = None; base = "xs" }); method_name = "find_first"; arguments = [ variable "p" ] }) in
+    let body =
+      node
+        (Block
+           [ node (Let { pattern = node (Binding "named"); bound = found });
+             node (Let { pattern = node (Binding "other"); bound = variable "xs" });
+             node
+               (Expression_statement
+                  (node
+                     (Match
+                        { scrutinee = variable scrutinee_name;
+                          branches =
+                            [ { pattern = ok_pattern; guard = None; body = variable "v" };
+                              { pattern = node (Tag_pattern { tag = "Err"; payloads = [ node Wildcard ] }); guard = None; body = node (String_literal [ Text "none" ]) } ] }))) ])
+    in
+    let e = { not_found_options with types = Checked_types.index [] } in
+    let e =
+      { e with
+        types =
+          Checked_types.index
+            [ { Checked_types.category = Checked_types.Pattern; tag = "test"; span = Some { Span.start = { line = 9; column = 1 }; stop = { line = 9; column = 2 } }; type_text = "Try(Str, [NotFound])" };
+              { Checked_types.category = Checked_types.Expression; tag = "test"; span = Some { Span.start = { line = 7; column = 1 }; stop = { line = 7; column = 2 } }; type_text = "List(Str)" } ] }
+    in
+    match Translate.definition e { definition_span = None; definition_name = "f";
+        annotation = Some (node (Type_function { parameters = [ node (Type_apply { constructor = "List"; arguments = [ node (Type_name "Str") ] }); u8 ]; result = node (Type_name "Str") }));
+        definition_value = node (Lambda { parameters = [ node (Binding "xs"); node (Binding "p") ]; body }) } with
+    | Some (_, text) -> text
+    | None -> "refused: " ^ String.concat "; " (List.map (fun (r : Refusal.t) -> Refusal.kind_text r.kind) (Refusal.all e.refusals))
+  in
+  check "a name bound to a builtin's call: its Ok stays Ok" (contains_text (named_match "named") "| Ok (v) ->");
+  check "near miss: a name bound to no builtin's call: the option's Some" (contains_text (named_match "other") "| Some (v) ->");
   (* Pass 3's dead-tag step (Dead_tags.remove): which tags no code builds go,
      each rule beside a near miss. The union [Live, Dead(Str)] in module P. *)
   let reason = anonymous "reason" [ ("Live", []); ("Dead", [ node (Type_name "Str") ]) ] in

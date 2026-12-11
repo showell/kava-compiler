@@ -29,30 +29,92 @@ let name_types ?(declared = []) names (m : roc_module) =
   let added = ref [] in
   let shapes = Hashtbl.create 16 in
   let reference (like : _ located) name = { like with shape = Type_name (m.module_name ^ "." ^ name) } in
-  (* Unions in record aliases' fields. *)
+  (* The anonymous types in a declared record's fields, [owner] the record's
+     OCaml name and [key] its names.txt key: a union in a field is
+     `<owner>_<field>`, unless a declared union of its shape owns it; a
+     record in a field is the declared record of its shape, else
+     `<owner>_<field>`, one name a shape; a list of anonymous records in a field is
+     `<owner>_<field>`, the record each item is, whose own fields are named
+     the same way (KavaState.Contracted's `parameters`, each a `{ name, shape
+     }` whose `shape` is a union: `contracted_parameters`, then
+     `contracted_parameters_shape`). One walk, for a record alias and a
+     list alias's item alike. *)
+  let field_records = Hashtbl.create 16 in
+  (* The unions this module names, by Equality.union_key: one name a shape. *)
+  let union_names = Hashtbl.create 16 in
+  let rec name_fields ~owner ~key ~record_name fields =
+    let field f =
+      let mechanical = snake_join [ owner; Names.snake_case f.field_name ] in
+      let field_key = key ^ "." ^ f.field_name in
+      match f.field_type.shape with
+      | Type_tag_union tags -> (
+        (* One owner per shape, as for an annotation's union (below). *)
+        match Equality.union_owner declared ~module_name:m.module_name tags with
+        | Equality.Owned_by q -> { f with field_type = { f.field_type with shape = Type_name q } }
+        | Equality.Ambiguous candidates ->
+          ambiguous := (f.field_type, candidates) :: !ambiguous;
+          f
+        | Equality.Unowned -> (
+          let union_key = Equality.union_key ~module_name:m.module_name tags in
+          match Hashtbl.find_opt union_names union_key with
+          | Some name -> { f with field_type = reference f.field_type name }
+          | None ->
+            let name = chosen names ~key:field_key ~mechanical in
+            Hashtbl.replace union_names union_key name;
+            added :=
+              synthetic ~name ~like:f.field_type ~named_for:(Printf.sprintf "the union in %s's field %s" record_name f.field_name) f.field_type
+              :: !added;
+            { f with field_type = reference f.field_type name }))
+      | Type_record (_ :: _ as record_fields) ->
+        let named_for = Printf.sprintf "the record in %s's field %s" record_name f.field_name in
+        { f with field_type = field_record ~field_key ~mechanical ~named_for f.field_type record_fields }
+      | Type_apply { constructor = "List"; arguments = [ ({ shape = Type_record (_ :: _ as item_fields); _ } as item) ] } ->
+        let named_for = Printf.sprintf "the record each item of %s's field %s is" record_name f.field_name in
+        let item = field_record ~field_key ~mechanical ~named_for item item_fields in
+        { f with field_type = { f.field_type with shape = Type_apply { constructor = "List"; arguments = [ item ] } } }
+      | _ -> f
+    in
+    List.map field fields
+  (* A record in a field, or each item of a field's list: the one declared
+     record of its fields and types (KavaState.ExpectSpan's `first` and
+     `past` are each a Lexer.TokenPlace, EdgeGuarded's `guards` each a
+     KavaChecks.EdgeGuard), else `<owner>_<field>`, one name a shape, its
+     own fields named beneath it. *)
+  and field_record ~field_key ~mechanical ~named_for (record : type_expression) record_fields =
+    match Equality.record_owner declared ~module_name:m.module_name record_fields with
+    | Equality.Owned_by q -> { record with shape = Type_name q }
+    | Equality.Ambiguous candidates ->
+      ambiguous := (record, candidates) :: !ambiguous;
+      record
+    | Equality.Unowned -> (
+      let shape_key = Equality.type_key ~module_name:m.module_name record in
+      match Hashtbl.find_opt field_records shape_key with
+      | Some name -> reference record name
+      | None ->
+        let name = chosen names ~key:field_key ~mechanical in
+        Hashtbl.replace field_records shape_key name;
+        let record_fields = name_fields ~owner:name ~key:field_key ~record_name:name record_fields in
+        added := synthetic ~name ~like:record ~named_for { record with shape = Type_record record_fields } :: !added;
+        reference record name)
+  in
   let type_declarations =
     List.map
       (fun (d : type_declaration) ->
+        let key = m.module_name ^ "." ^ d.type_name in
         match d.definition.shape with
         | Type_record fields ->
-          let field f =
-            match f.field_type.shape with
-            | Type_tag_union _ ->
-              let mechanical = snake_join [ Names.snake_case d.type_name; Names.snake_case f.field_name ] in
-              let name = chosen names ~key:(m.module_name ^ "." ^ d.type_name ^ "." ^ f.field_name) ~mechanical in
-              added :=
-                synthetic ~name ~like:f.field_type ~named_for:(Printf.sprintf "the union in %s's field %s" d.type_name f.field_name)
-                  f.field_type
-                :: !added;
-              { f with field_type = reference f.field_type name }
-            | _ -> f
-          in
-          { d with definition = { d.definition with shape = Type_record (List.map field fields) } }
-        | Type_apply { constructor = "List"; arguments = [ ({ shape = Type_record _; _ } as item) ] } ->
+          let fields = name_fields ~owner:(Names.snake_case d.type_name) ~key ~record_name:d.type_name fields in
+          { d with definition = { d.definition with shape = Type_record fields } }
+        | Type_apply { constructor = "List"; arguments = [ ({ shape = Type_record item_fields; _ } as item) ] } ->
           (* A list alias of anonymous records: its item is `<alias>_item`. *)
           let mechanical = snake_join [ Names.snake_case d.type_name; "item" ] in
-          let name = chosen names ~key:(m.module_name ^ "." ^ d.type_name ^ ".item") ~mechanical in
-          added := synthetic ~name ~like:item ~named_for:(Printf.sprintf "the record each item of %s is" d.type_name) item :: !added;
+          let item_key = key ^ ".item" in
+          let name = chosen names ~key:item_key ~mechanical in
+          let item_fields = name_fields ~owner:name ~key:item_key ~record_name:name item_fields in
+          added :=
+            synthetic ~name ~like:item ~named_for:(Printf.sprintf "the record each item of %s is" d.type_name)
+              { item with shape = Type_record item_fields }
+            :: !added;
           { d with definition = { d.definition with shape = Type_apply { constructor = "List"; arguments = [ reference item name ] } } }
         | _ -> d)
       m.type_declarations
@@ -98,11 +160,18 @@ let name_types ?(declared = []) names (m : roc_module) =
       | Equality.Ambiguous candidates ->
         ambiguous := (t, candidates) :: !ambiguous;
         t
-      | Equality.Unowned ->
+      | Equality.Unowned -> (
+      (* And within the module: a shape it named already is that name
+         (KavaCostSize's `parse` and `atom_of` both fail with [NotASum]). *)
+      let key = Equality.union_key ~module_name:m.module_name tags in
+      match Hashtbl.find_opt union_names key with
+      | Some name -> reference t name
+      | None ->
       let mechanical = snake_join [ function_name; role ] in
       let name = chosen names ~key:(m.module_name ^ "." ^ function_name ^ "." ^ role) ~mechanical in
+      Hashtbl.replace union_names key name;
       added := synthetic ~name ~like:t ~named_for:(Printf.sprintf "the union %s takes as %s" function_name role) t :: !added;
-      reference t name)
+      reference t name))
     | Type_apply { constructor; arguments } ->
       let role = Option.value (generic_role constructor) ~default:role in
       { t with shape = Type_apply { constructor; arguments = List.map (name_records function_name role) arguments } }

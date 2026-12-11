@@ -24,6 +24,14 @@ let () =
   check "half a character at the end is a fault" (fault_of "x \xc3" = Some "a source that is not UTF-8");
   check "a UTF-8 character in a string is read" (match Lexer.tokens "let s = \"caf\xc3\xa9\";" with Ok _ -> true | Error _ -> false);
   check "a NUL is still its own fault" (fault_of "a\000\xe9" = Some "a NUL byte in the source");
+  (* Roc's TokenKind equality: a template piece's text alone. *)
+  let head text line = Lexer.Template_head (text, { Lexer.line; column = 3 }) in
+  check "template heads of one text at two places are Roc-equal" (Lexer.token_kind_is_eq (head "a" 1) (head "a" 2));
+  check "near miss: template heads of two texts differ" (not (Lexer.token_kind_is_eq (head "a" 1) (head "b" 1)));
+  check "a head is no middle of its text"
+    (not (Lexer.token_kind_is_eq (head "a" 1) (Lexer.Template_middle ("a", { Lexer.line = 1; column = 3 }))));
+  check "nan is no number's equal, its own included" (not (Lexer.token_kind_is_eq (Lexer.Number (nan, Lexer.Decimal)) (Lexer.Number (nan, Lexer.Decimal))));
+  check "a number's spelling counts" (not (Lexer.token_kind_is_eq (Lexer.Number (1., Lexer.Integer)) (Lexer.Number (1., Lexer.Decimal))));
   (* ParserBasics' lookahead over the token array, each beside its near miss. *)
   check "the close of `(a, [b])` is its `)`" (Parser_basics.matching_close (state_of "(a, [b]) => c") = 6);
   check "an arrow function's start" (Parser_basics.is_arrow_start (state_of "(a, [b]) => c"));

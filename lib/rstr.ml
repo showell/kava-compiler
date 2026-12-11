@@ -94,6 +94,23 @@ let split_first (s : t) (delimiter : t) : (split, split_first_error) result =
     let after = at + String.length delimiter in
     Ok { before = String.sub s 0 at; after = String.sub s after (String.length s - after) }
 
+(* Roc's Str.split_on: the parts around each occurrence of [separator], left
+   to right, empty parts kept; an empty separator gives [s] alone
+   (Builtin.roc: `"1,2,3".split_on("") == ["1,2,3"]`). *)
+let split_on (s : t) (separator : t) : t Rlist.t =
+  if separator = "" then Rlist.of_list [ s ]
+  else
+    let rec from start parts =
+      match find s separator start with
+      | None -> Rlist.append parts (String.sub s start (String.length s - start))
+      | Some at -> from (at + String.length separator) (Rlist.append parts (String.sub s start (at - start)))
+    in
+    from 0 Rlist.empty
+
+(* Roc's Str.contains: whether [needle] occurs in [s]; an empty needle
+   always (the pinned Roc's repl). *)
+let contains (s : t) (needle : t) = find s needle 0 <> None
+
 let starts_with (s : t) (prefix : t) =
   String.length prefix <= String.length s && String.sub s 0 (String.length prefix) = prefix
 

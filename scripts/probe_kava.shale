@@ -5,6 +5,7 @@
 --
 --   shale scripts/probe_kava.shale            U1+U2, the base and the reader
 --   ... roc_types=P                           with another roc-types (docs/GATES.md, "Another roc-types")
+--   ... source=P                              another roc-js-interpreter checkout (a Roc lift under review)
 --
 -- Like scripts/transpiled_trees.shale, it never edits port/: it copies
 -- port/ into a fresh scratch folder, adds the unit's entry points, and runs
@@ -20,9 +21,13 @@ const WHO = "scripts/probe_kava.shale"
 const CHECKOUT = "probe" .. re_replace(real("."), "[^A-Za-z0-9]+", "-")
 -- One unit for now; the next unit's lane adds its row (its modules, all of
 -- the units below it, and its entry points).
-const UNIT_MODULES = "Edits,KavaTokens,KavaTypes,KavaChecks,KavaCostSize,KavaCoercions,KavaTypingSyntax,KavaState,KavaReaderSyntax,KavaTypingAliases,KavaReaderAnnotations,KavaReaderClaims,KavaReaderExpects,KavaReaderFunctions,KavaReaderHolds,KavaReaderUses,KavaReaderGrammar,KavaReader"
-const UNIT_ENTRIES = "KavaReader.program\n"
+-- KavaTokens is written by hand (compiler/kava_tokens.ml), context to the run.
+const UNIT_MODULES = "Edits,KavaTypes,KavaChecks,KavaCostSize,KavaCoercions,KavaTypingSyntax,KavaState,KavaReaderSyntax,KavaTypingAliases,KavaReaderAnnotations,KavaReaderClaims,KavaReaderExpects,KavaReaderFunctions,KavaReaderHolds,KavaReaderUses,KavaReaderGrammar,KavaReader"
+-- The reader, and what kava's strip mode applies its edits with
+-- (KavaOutput.output_of): the end-to-end gate's (driver/compare_reader_strips.ml).
+const UNIT_ENTRIES = "KavaReader.program\nEdits.text_with\nKavaState.expect_statements\n"
 const ROC_TYPES = arg("roc_types", "")
+const SOURCE = arg("source", "")
 
 function main()
   mkdir("build:scratch/probe-kava")
@@ -38,6 +43,7 @@ function main()
   local argv = {"shale", "scripts/transpile.shale", "modules=" .. UNIT_MODULES, "out=" .. scratch .. "/generated", "port=" .. port,
     "scratch=" .. scratch .. "/tools"}
   if ROC_TYPES ~= "" then push(argv, "roc_types=" .. ROC_TYPES) end
+  if SOURCE ~= "" then push(argv, "source=" .. SOURCE) end
   local r = run(argv, {timeout_ms = 300000, tail = 100000})
   replace(scratch .. "/transpile.out", r.out)
   local counts = {}

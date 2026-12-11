@@ -1,4 +1,5 @@
-(* A module's OCaml: a header, `open Roc`, its types as one recursive
+(* A module's OCaml: a header, `open Roc` when it names the support
+   library (names_library), its types as one recursive
    group, then its definitions callees first, `let rec` where a function
    calls itself and `let rec ... and ...` for mutual recursion. A definition
    named in port/fragments.txt is that file's text, under a marker. *)
@@ -54,6 +55,24 @@ let type_groups (m : roc_module) texts =
          "type " ^ String.concat "\n\nand " (List.map (fun name -> List.assoc name text_of) component) ^ "\n\n")
        (Module_report.components graph))
 
+(* The support library's modules (lib/, the `roc` library, wrapped as
+   `Roc`). test/test_transpiler.ml holds this list to lib/'s files. *)
+let library_modules = [ "Crash"; "F64"; "I64"; "Rbox"; "Rbuilder"; "Rdict"; "Rlist"; "Rset"; "Rstr"; "Rtuple"; "Try_syntax"; "U32"; "U64"; "U8" ]
+
+(* Whether OCaml [text] names a library module: its name then `.`, not
+   inside a longer name or path (`Kava_rlist.`, `X.Rlist.`). A module whose
+   text names none gets no `open Roc`, which OCaml would call unused
+   (warning 33, an error here): KavaTokens, whose one type is Lexer's
+   fields, and KavaTypingSyntax, of which the reader reaches nothing. *)
+let names_library text =
+  let is_name_char c = match c with 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9' | '_' | '\'' | '.' -> true | _ -> false in
+  let names_at at m =
+    let n = String.length m in
+    at + n < String.length text && String.sub text at n = m && text.[at + n] = '.' && (at = 0 || not (is_name_char text.[at - 1]))
+  in
+  let rec from at = at < String.length text && (List.exists (names_at at) library_modules || from (at + 1)) in
+  from 0
+
 let module_text ?derived (environment : Translate.environment) ~roc_name ~fragments (m : roc_module) =
   let types = List.map (Translate.type_declaration environment) m.type_declarations in
   let definition (d : definition) =
@@ -86,11 +105,18 @@ let module_text ?derived (environment : Translate.environment) ~roc_name ~fragme
            component)
     in
     let type_group = type_groups m types in
-    Some
-      ("(* Generated from " ^ roc_name
-     ^ " by the transpiler (transpiler/, scripts/transpile.shale). Never edited by hand: fix the\n   transpiler, the support library or the Roc. *)\n\nopen Roc\n" ^ (if environment.uses_let_star then "open Try_syntax\n" else "") ^ "\n" ^ type_group
+    let body =
+      type_group
       ^ Translate.fault_preamble environment
       ^ (match derived with Some text -> text ^ "\n\n" | None -> "")
       ^ String.concat "\n\n" (List.map group (Module_report.components graph))
-      ^ "\n")
+      ^ "\n"
+    in
+    let opens =
+      (if environment.uses_let_star || names_library body then "open Roc\n" else "")
+      ^ if environment.uses_let_star then "open Try_syntax\n" else ""
+    in
+    Some
+      ("(* Generated from " ^ roc_name
+     ^ " by the transpiler (transpiler/, scripts/transpile.shale). Never edited by hand: fix the\n   transpiler, the support library or the Roc. *)\n\n" ^ opens ^ "\n" ^ body)
   | _ -> None

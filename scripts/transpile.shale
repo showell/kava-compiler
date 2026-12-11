@@ -8,6 +8,8 @@
 --   ... port=build:scratch/x/port                    another copy of port/ (its entry points)
 --   ... roc_types=build:scratch/rt2/bin/roc-types    another roc-types binary (docs/GATES.md,
 --                                                    "Another roc-types"), for a release not yet installed
+--   ... source=build:lanes/kava-lifts-3              another roc-js-interpreter checkout (a Roc lift
+--                                                    under review), in place of repos:roc-js-interpreter
 --
 -- With no `modules`, it runs on the modules generated/ holds (each file's
 -- first line names its Roc module); with none there, it says so. A module
@@ -42,7 +44,7 @@
 
 use("./scratch_flags.shale")
 const WHO = "scripts/transpile.shale"
-const SOURCE = "repos:roc-js-interpreter"
+const SOURCE = arg("source", "repos:roc-js-interpreter")
 const APP = "kava/roc/Kava.roc"
 const ROC_AST = "tools:roc-ast/bin/roc-ast"
 const ROC_TYPES_DIR = "tools:roc-types-"
@@ -272,13 +274,15 @@ function main()
   for m in modules do push(paths, real(roc_path(m))) end
   -- The layers past their cutover (compiler/) join every run as context:
   -- their types and records are read, never written. Each file's first line
-  -- names its Roc module, but HAND_ONLY's.
+  -- names its Roc module, but HAND_ONLY's: `Cut over from the transpiler's
+  -- output for js/roc/<M>.roc`, or `Written by hand for kava/roc/<M>.roc`
+  -- for a module never transpiled (KavaTokens, glue to the hand lexer).
   local cut_over = {}
   for p in sort(glob("compiler/*.ml")) do
     local hand_only = false
     for h in HAND_ONLY do if p == h then hand_only = true end end
     if hand_only then continue end
-    local c = re_find(lines(read(p))[1], "^\\(\\* Cut over from the transpiler's output for js/roc/([A-Za-z]+)\\.roc")
+    local c = re_find(lines(read(p))[1], "^\\(\\* (?:Cut over from the transpiler's output|Written by hand) for (?:js|kava)/roc/([A-Za-z]+)\\.roc")
     if c == nil then fail(WHO .. ": " .. p .. "'s first line does not name the Roc module it was cut over from") end
     local targeted = false
     for m in modules do if m == c.group then targeted = true end end
@@ -286,7 +290,7 @@ function main()
     -- for it, into another out) is a target, not context.
     if not targeted then
       push(cut_over, c.group)
-      push(paths, real(SOURCE .. "/js/roc/" .. c.group .. ".roc"))
+      push(paths, real(roc_path(c.group)))
     end
   end
   local flat = run({real(ROC_AST), "--flat"}, {stdin = join(paths, "\n") .. "\n", timeout_ms = 60000, whole = 200000000})

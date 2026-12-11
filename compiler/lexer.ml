@@ -20,6 +20,18 @@ type source_position = { line : int; column : int }
    place of the substitution it opens); a whole or a tail, its text. *)
 type token_kind = Number of float * spelling | Text of string | Name of string | Punct of string | Template_whole of string | Template_head of string * source_position | Template_middle of string * source_position | Template_tail of string | End
 
+(* Roc's `==` on Lexer.TokenKind, for the transpiled middle layers
+   (port/names.txt names it): Roc's TemplateHead and TemplateMiddle hold
+   their text alone, so a substitution place, the hand lexer's addition, is
+   not compared. A number is IEEE equality of its value, and its spelling. *)
+let token_kind_is_eq (a : token_kind) (b : token_kind) : bool =
+  match (a, b) with
+  | Number (x, s), Number (y, t) -> x = y && s = t
+  | Text x, Text y | Name x, Name y | Punct x, Punct y | Template_whole x, Template_whole y | Template_tail x, Template_tail y -> String.equal x y
+  | Template_head (x, _), Template_head (y, _) | Template_middle (x, _), Template_middle (y, _) -> String.equal x y
+  | End, End -> true
+  | (Number _ | Text _ | Name _ | Punct _ | Template_whole _ | Template_head _ | Template_middle _ | Template_tail _ | End), _ -> false
+
 type token = { kind : token_kind; position : source_position; before : break }
 
 type fault = { why : string; position : source_position }
@@ -247,6 +259,15 @@ let scan_one (src : string) (scanner : scan) : (scan, fault) result =
   | c, _ when Char.code c >= 128 -> Error (fault_at scanner "unsupported: a non-ASCII character outside a string")
   | _ -> scan_punct src scanner
 
+(* A source of whole UTF-8 characters, with no NUL (byte_at's end): so
+   every text cut from it, or built by add_escape, is whole characters. *)
+let source_fault (text : string) : fault option =
+  if String.contains text '\000' then Some { why = "a NUL byte in the source"; position = { line = 1; column = 1 } }
+  else if not (String.is_valid_utf_8 text) then Some { why = "a source that is not UTF-8"; position = { line = 1; column = 1 } }
+  else None
+
+let start_scan : scan = { at = 0; line = 1; line_start = 0; depth = 0; open_templates = []; tokens = []; before = New_line }
+
 (* The text's tokens, in order, the last always End; or the first fault. *)
 let tokens (text : string) : (token list, fault) result =
   let rec scan (s : scan) =
@@ -255,8 +276,26 @@ let tokens (text : string) : (token list, fault) result =
       Ok (List.rev ({ kind = End; position = end_position; before = New_line } :: s.tokens))
     else match scan_one text s with Ok next -> scan next | Error fault -> Error fault
   in
-  (* A source of whole UTF-8 characters, with no NUL (byte_at's end): so
-     every text cut from it, or built by add_escape, is whole characters. *)
-  if String.contains text '\000' then Error { why = "a NUL byte in the source"; position = { line = 1; column = 1 } }
-  else if not (String.is_valid_utf_8 text) then Error { why = "a source that is not UTF-8"; position = { line = 1; column = 1 } }
-  else scan { at = 0; line = 1; line_start = 0; depth = 0; open_templates = []; tokens = []; before = New_line }
+  match source_fault text with Some fault -> Error fault | None -> scan start_scan
+
+(* The text's tokens as [tokens] gives them, each with the byte its step
+   began at and the byte after the step ended: a step is one token, or a run
+   of space or a comment (which makes none), so a token's start is where its
+   step began (KavaTokens.roc's spans, compiler/kava_tokens.ml). End's span
+   is the text's length, twice. *)
+let spanned_tokens (text : string) : ((token * int * int) list, fault) result =
+  let rec scan (s : scan) spans =
+    if s.at >= String.length text then
+      let end_position = position_at ~line:s.line ~line_start:s.line_start s.at in
+      let ended = { kind = End; position = end_position; before = New_line } in
+      Ok (List.rev ((ended, s.at, s.at) :: spans))
+    else
+      match scan_one text s with
+      | Error fault -> Error fault
+      | Ok next -> (
+        (* A step that made a token put it at the head of the tokens. *)
+        match next.tokens with
+        | made :: older when older == s.tokens -> scan next ((made, s.at, next.at) :: spans)
+        | _ -> scan next spans)
+  in
+  match source_fault text with Some fault -> Error fault | None -> scan start_scan []
