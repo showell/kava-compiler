@@ -176,10 +176,10 @@ end)) in
 Rlist.iter (holds) (fun held ->
 begin
 let declared = (match (Rlist.find_first ((function_).shapes) ((fun typed ->
-(Rstr.is_eq ((typed : Kava_ownership_types.parameter_typing).name) ((held : Kava_ownership_types.held).name))))) with
+(Rstr.is_eq ((typed : Kava_ownership_types.parameter_typing).name) ((held : Kava_state.parameter_hold).name))))) with
 | Ok (typed) -> ((typed : Kava_ownership_types.parameter_typing).shape)
 | Error (No_match) -> (Kava_ownership_types.Untyped)) in
-let (mode, shape) = (match ((held : Kava_ownership_types.held).hold, (function_).lent_items) with
+let (mode, shape) = (match ((held : Kava_state.parameter_hold).hold, (function_).lent_items) with
 | (Kava_checks.Shared, Kava_ownership_types.Items (visited)) when (Rlist.contains ~eq:U64.is_eq ((visited : Kava_ownership_types.items_callback).numbers) (!number)) -> ((Kava_ownership_types.Part ((visited : Kava_ownership_types.items_callback).container), (visited : Kava_ownership_types.items_callback).shape))
 | (Kava_checks.Shared, _) -> ((Kava_ownership_types.Plain, declared))
 | (Kava_checks.Owned, _) -> ((Kava_ownership_types.Owned, declared))
@@ -188,7 +188,7 @@ let (mode, shape) = (match ((held : Kava_ownership_types.held).hold, (function_)
 (match (mode, (parameter_index ((function_ : parameters_tracked_argument).definition) (!number))) with
 | (Kava_ownership_types.Plain, _) -> (())
 | (_, Some (index)) -> (begin
-let tracked = ({ variable = ({ scope = (function_ : parameters_tracked_argument).serial; index = index } : Kava_ownership_types.variable); name = (held : Kava_ownership_types.held).name; mode = mode; status = Kava_ownership_types.Live; owner = (function_ : parameters_tracked_argument).serial; shape = shape } : Kava_ownership_types.tracked) in
+let tracked = ({ variable = ({ scope = (function_ : parameters_tracked_argument).serial; index = index } : Kava_ownership_types.variable); name = (held : Kava_state.parameter_hold).name; mode = mode; status = Kava_ownership_types.Live; owner = (function_ : parameters_tracked_argument).serial; shape = shape } : Kava_ownership_types.tracked) in
 path' := (Kava_ownership_paths.with_tracked (!path') (tracked));
 ()
 end)

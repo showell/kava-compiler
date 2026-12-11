@@ -75,7 +75,7 @@ let parameter_of ~callee:(callee) ~number:(number) (flow : Kava_ownership_types.
 | Roc_shaped_ast.Name (_, slot, _) -> ((match (Kava_ownership_names.variable_of ((flow : Kava_ownership_types.flow).walk) (slot)) with
 | Ok (variable) -> ((match (Rdict.get (((flow : Kava_ownership_types.flow).gathered : Kava_ownership_types.gathered).callees) (variable)) with
 | Ok (found) -> ((match (Rlist.get ((found : Kava_ownership_types.callee).holds) (number)) with
-| Ok (held) -> (Some (({ callee = (found : Kava_ownership_types.callee).name; name = (held : Kava_ownership_types.held).name; hold = (held : Kava_ownership_types.held).hold } : parameter_of_result)))
+| Ok (held) -> (Some (({ callee = (found : Kava_ownership_types.callee).name; name = (held : Kava_state.parameter_hold).name; hold = (held : Kava_state.parameter_hold).hold } : parameter_of_result)))
 | Error (Out_of_bounds) -> (None)))
 | Error (Key_not_found) -> (None)))
 | Error (Kava_ownership_names.Unplaced) -> (None)))

@@ -1112,6 +1112,35 @@ let () =
   in
   let module_with name decls = { module_name = name; definitions = []; expects = 0; imports = []; type_declarations = decls } in
   let two_owners = Equality.declared_types [ module_with "A" [ union_decl "Mode" [ "On"; "Off" ] ]; module_with "B" [ union_decl "Mode" [ "On"; "Off" ] ] ] in
+  (* Payload records (payload_records.ml). *)
+  let binding_union =
+    { type_declaration_span = None; named_for = None; type_kind = Alias; type_name = "Binding"; type_parameters = [];
+      definition = node (Type_tag_union [ { tag_name = "Plain"; payload_types = [] }; { tag_name = "Patterned"; payload_types = [ node (Type_record [ { field_name = "items"; field_type = u8 } ]) ] } ]) }
+  in
+  let payload_module = module_with "A" [ binding_union ] in
+  let held_by pattern =
+    let index =
+      Checked_types.index
+        [ { Checked_types.category = Checked_types.Pattern; tag = "test"; span = Some { Span.start = { line = 50; column = 1 }; stop = { line = 50; column = 2 } };
+            type_text = "A.Binding" } ]
+    in
+    let user = { definition_span = None; definition_name = "f"; annotation = None;
+                 definition_value = node (Lambda { parameters = [ node ~line:50 pattern ]; body = variable "x" }) } in
+    snd (Payload_records.name plain_names ~cut_over:[] ~declared:(Equality.declared_types [ payload_module ]) [ (payload_module, index, [ user ]) ])
+  in
+  check "a payload a pattern binds whole is a record of its own, union_tag"
+    (held_by (Tag_pattern { tag = "Patterned"; payloads = [ node (Binding "p") ] }) = [ ({ Payload_records.union = "A.Binding"; tag = "Patterned" }, "A.binding_patterned") ]);
+  check "near miss: a record pattern of it names nothing"
+    (held_by (Tag_pattern { tag = "Patterned"; payloads = [ node (Record_pattern [ ("items", node (Binding "i")) ]) ] }) = []);
+  (* A record alias of another record is that record (record_alias). *)
+  let block_decl = { type_declaration_span = None; named_for = None; type_kind = Alias; type_name = "Block"; type_parameters = [];
+                     definition = node (Type_record [ { field_name = "scoping"; field_type = u8 } ]) } in
+  let program_decl = { block_decl with type_name = "Program"; definition = node (Type_name "M.Block") } in
+  let alias_environment = { (environment ()) with equality_declared = Equality.declared_types [ module_with "M" [ block_decl; program_decl ] ]; record_aliases = [ ("Block", [ "scoping" ]) ] } in
+  check "M.Program, an alias of M.Block, is M.Block's record"
+    (match Translate.record_alias alias_environment (Checked_type.Named "M.Program") with Some r -> r.roc_name = "M.Block" | None -> false);
+  check "near miss: M.Block is itself"
+    (match Translate.record_alias alias_environment (Checked_type.Named "M.Block") with Some r -> r.roc_name = "M.Block" | None -> false);
   (* A tag's union among the modules its module sees (visible_modules). *)
   let on_tag = node ~line:40 (Tag "On") in
   let seeing visible = { (environment ~types:[ (40, "[Off, On]") ] ()) with equality_declared = two_owners; visible_modules = visible } in

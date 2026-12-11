@@ -236,6 +236,22 @@ let run ~flat_path ~types_path ~port_folder ~hand_folder ~roc_version ~out_folde
         prepared pruned,
       dead_tags )
   in
+  (* Payload records (payload_records.ml): a tag's record payload that
+     reached code holds whole gets a record type of its own. *)
+  let prepared =
+    let rewritten, payloads =
+      Payload_records.name names ~cut_over
+        ~declared:(Equality.declared_types (List.map (fun (_, _, final, _, _, _, _, _, _) -> final) prepared))
+        (List.map (fun (_, _, final, _, _, reached, _, _, index) -> (final, index, reached)) prepared)
+    in
+    List.iter
+      (fun ((h : Payload_records.held), q) -> Printf.printf "payload record: %s's %s holds a %s (code holds its payload whole)\n" h.union h.tag q)
+      payloads;
+    List.map2
+      (fun (path, whole, _, named, ambiguous, reached, unreachable, refusals, index) final ->
+        (path, whole, final, named, ambiguous, reached, unreachable, refusals, index))
+      prepared rewritten
+  in
   (* A type the run names in a cut-over module that generated code can name
      must still be declared by that module's hand-owned OCaml, under the name
      names.txt gives it (Cut_over_shapes.nameable_types says which: those the

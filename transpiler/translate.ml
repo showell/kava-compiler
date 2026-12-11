@@ -166,8 +166,18 @@ let rec record_alias environment (checked : Checked_type.t) =
     in
     Some { ocaml_type = wildcards ^ Names.type_name environment.names alias; own = true; roc_name = environment.module_name ^ "." ^ alias }
   in
+  (* An alias of another named record (`Program : Ast.Block`) is that
+     record: its fields are keyed by it in names.txt (`Ast.Block:scoping`). *)
+  let rec aliased name seen =
+    match List.find_opt (fun (d : Equality.declared) -> d.qualified = name) environment.equality_declared with
+    | Some { declaration = { definition = { shape = Type_name other; _ }; type_parameters = []; _ }; module_name; _ }
+      when not (List.mem name seen) ->
+      aliased (Equality.qualify ~module_name other) (name :: seen)
+    | _ -> name
+  in
   match checked with
   | Named name -> (
+    let name = aliased name [] in
     match String.rindex_opt name '.' with
     | Some at ->
       let qualifier = String.sub name 0 at and base = String.sub name (at + 1) (String.length name - at - 1) in
@@ -194,7 +204,14 @@ let rec record_alias environment (checked : Checked_type.t) =
     (* This module's alias of the shape, unless its field types differ from
        the checked record's and another module's agree (KavaReaderFunctions'
        ProvedFunction and KavaState.Contracted share their field names). *)
-    let own_found = List.find_map (fun (alias, alias_fields) -> if alias_fields = names then Some alias else None) environment.record_aliases in
+    (* Of two own aliases of the shape's names (Heap.Property's `{ key,
+       value }` beside Heap.held_standing's), the one whose types agree. *)
+    let own_of_names = List.filter_map (fun (alias, alias_fields) -> if alias_fields = names then Some alias else None) environment.record_aliases in
+    let own_found =
+      match List.find_opt (fun alias -> agrees (environment.module_name ^ "." ^ alias)) own_of_names with
+      | Some alias -> Some alias
+      | None -> (match own_of_names with alias :: _ -> Some alias | [] -> None)
+    in
     let own_stands alias =
       agrees (environment.module_name ^ "." ^ alias) || not (List.exists (fun (q, _) -> agrees q) imported_of_names)
     in
