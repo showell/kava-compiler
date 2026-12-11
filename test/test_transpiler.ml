@@ -1497,10 +1497,21 @@ let () =
   check "the census finds loose fields" (List.mem ("loose-fields", "A.Token holds A.Place's fields (column, line) flat") kinds_found);
   check "a record of other types is no duplicate" (not (List.exists (fun (k, d) -> k = "duplicate-shape" && contains_text d "Span") kinds_found));
   (* Milestone 6's rules. *)
-  check "Dict(Str, U64) is int Rdict.t" (type_of (node (Type_apply { constructor = "Dict"; arguments = [ node (Type_name "Str"); u8 ] })) = Some "int Rdict.t");
-  check "Dict keyed by another type is refused"
+  let dict key = node (Type_apply { constructor = "Dict"; arguments = [ key; u8 ] }) in
+  check "Dict(Str, U8) is (Rstr.t, int) Rdict.t" (type_of (dict (node (Type_name "Str"))) = Some "(Rstr.t, int) Rdict.t");
+  check "a Dict keyed by a whole number is an Rdict" (type_of (dict u8) = Some "(int, int) Rdict.t");
+  let keyed_by key =
+    let e = { (environment ()) with equality_declared = census_declared @ Equality.declared_types [ module_with "A" [ record_decl "Ratio" [ ("value", "F64") ] ] ] } in
+    let text = Translate.type_text e (dict key) in
+    (text, kinds e)
+  in
+  check "a Dict keyed by a declared record of whole numbers is an Rdict"
+    (keyed_by (node (Type_name "A.Place")) = (Some "(A.place, int) Rdict.t", []));
+  check "near miss: one keyed by a record holding an F64 is refused"
+    (snd (keyed_by (node (Type_name "A.Ratio"))) = [ Refusal.Unknown_type "Dict" ]);
+  check "near miss: one keyed by an F64 is refused"
     (let e = environment () in
-     ignore (Translate.type_text e (node (Type_apply { constructor = "Dict"; arguments = [ u8; u8 ] })));
+     ignore (Translate.type_text e (dict (node (Type_name "F64"))));
      kinds e = [ Refusal.Unknown_type "Dict" ]);
   check "a written List(Dict(Str, U64)) reads as the checker would print it"
     (Translate.checked_of_written ~module_name:"M" (node (Type_apply { constructor = "List"; arguments = [ node (Type_apply { constructor = "Dict"; arguments = [ node (Type_name "Str"); node (Type_name "U64") ] }) ] }))

@@ -343,6 +343,21 @@ and declared_field_type environment field (record : Checked_type.t) =
         else Option.bind (List.find_opt (fun f -> f.field_name = field) fields) (fun f -> convert f.field_type)
       | _ -> None)
 
+(* Whether OCaml's compare tells values of a written type apart exactly as
+   Roc's == does, so the library's Dict may be keyed by it: a Str, a whole
+   number, or a record the run declares whose fields are all such
+   (KavaOwnershipTypes.Variable, `{ scope, index }`). F64 (nan) is not. *)
+let rec is_compare_key ?(seen = []) environment (t : type_expression) =
+  match t.shape with
+  | Type_name ("Str" | "U8" | "U32" | "U64" | "I64") -> true
+  | Type_name name -> (
+    let q = Equality.qualify ~module_name:environment.module_name name in
+    match List.find_opt (fun (d : Equality.declared) -> d.qualified = q) environment.equality_declared with
+    | Some { declaration = { definition = { shape = Type_record (_ :: _ as fields); _ }; type_parameters = []; _ }; module_name; _ } when not (List.mem q seen) ->
+      List.for_all (fun (f : record_field_type) -> is_compare_key ~seen:(q :: seen) { environment with module_name } f.field_type) fields
+    | _ -> false)
+  | _ -> false
+
 (* The support library module for a builtin Roc module. *)
 let library_module = function
   | "List" -> Some "Rlist"
@@ -2207,10 +2222,13 @@ let rec type_text environment (t : type_expression) : string option =
   | Type_apply { constructor = "List"; arguments = [ item ] } ->
     let* item = type_text environment item in
     Some (item ^ " Rlist.t")
-  | Type_apply { constructor = "Dict"; arguments = [ { shape = Type_name "Str"; _ }; value ] } ->
-    (* The library's Dict is keyed by Str, the parser's one kind (docs/builtins.md). *)
-    let* value = type_text environment value in
-    Some (value ^ " Rdict.t")
+  | Type_apply { constructor = "Dict"; arguments = [ key; value ] } when is_compare_key environment key ->
+    (* The library's Dict is ordered by OCaml's compare, so its keys are
+       those compare tells apart as Roc's == does (docs/builtins.md). *)
+    let key = type_text environment key and value = type_text environment value in
+    let* key = key in
+    let* value = value in
+    Some ("(" ^ key ^ ", " ^ value ^ ") Rdict.t")
   | Type_apply { constructor = "Set"; arguments = [ ({ shape = Type_name ("Str" | "U8" | "U32" | "U64" | "I64"); _ } as item) ] } ->
     (* The library's Set holds what OCaml's compare tells apart as Roc's == does (docs/builtins.md). *)
     let* item = type_text environment item in

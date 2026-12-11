@@ -347,6 +347,8 @@ let collection_tests () =
   check "Dict.insert replaces" (Rdict.get (Rdict.insert d "x" 9) "x" = Ok 9);
   check "Dict.insert leaves the old dict" (Rdict.get d "x" = Ok 0);
   check "Dict.contains" (Rdict.contains d "y" && not (Rdict.contains d "z"));
+  let keyed = List.fold_left (fun t i -> Rdict.insert t (i mod 7, i) i) Rdict.empty (List.init 100 Fun.id) in
+  check "Dict keyed by a pair of whole numbers, many entries" (List.for_all (fun i -> Rdict.get keyed (i mod 7, i) = Ok i) (List.init 100 Fun.id) && Rdict.get keyed (0, 1) = Error Rdict.Key_not_found);
   let s = Rset.from_list (Rlist.of_list [ "a"; "b"; "a" ]) in
   check "Set.from_list, contains" (Rset.contains s "a" && Rset.contains s "b" && not (Rset.contains s "c"));
   check "Set.empty" (not (Rset.contains Rset.empty "a"));

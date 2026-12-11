@@ -184,18 +184,21 @@ choice is still open.
 ## Dict and Set: `Roc.Rdict`, `Roc.Rset`
 
 The parser's Dicts are `Dict(Str, U64)` (Resolve.roc:20) and its Sets hold
-Strs (ScopeLayout.roc:27, ClassDesugaring.roc:490). The Dict is keyed by
-`string` alone. The Set is polymorphic since kava's reader holds a
-`Set(U64)` of token indices (KavaReaderExpects.roc): a persistent AVL tree
-ordered by OCaml's `compare`, which tells Strs and whole numbers apart
-exactly as Roc's `==` does, so the transpiler writes a Set of Str, U8, U32,
-U64 or I64 as `<item> Rset.t` and refuses any other (F64's nan). Nothing
-iterates over either yet, so Roc's insertion order is unobservable here; a
-Set or Dict iterated over needs that order first.
+Strs (ScopeLayout.roc:27, ClassDesugaring.roc:490). The Set is polymorphic
+since kava's reader holds a `Set(U64)` of token indices
+(KavaReaderExpects.roc), and the Dict since kava's ownership walk keys its
+callees by a `{ scope, index }` Variable (KavaOwnershipTypes.roc): each a
+persistent AVL tree ordered by OCaml's `compare`, which tells Strs, whole
+numbers and records of them apart exactly as Roc's `==` does. So the
+transpiler writes a Set of Str, U8, U32, U64 or I64 as `<item> Rset.t`, and
+a Dict keyed by one of those or by a declared record of only those
+(translate.ml's `is_compare_key`) as `(<key>, <value>) Rdict.t`; it refuses
+any other (F64's nan). Nothing iterates over either yet, so Roc's
+insertion order is unobservable here; a Set or Dict iterated over needs
+that order first.
 
 No `compiler/` module uses `Rdict` now: the hand-owned Resolve keeps its
-scopes in a `Map.Make (String)` of its own. `Rdict` stays in the library
-for the next transpile, which may want it.
+scopes in a `Map.Make (String)` of its own.
 
 | Builtin | Roc meaning | Use | Roc |
 |---|---|---|---|
