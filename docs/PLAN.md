@@ -918,3 +918,34 @@ refusal_text; Parser's refuse_class, class_parent, method_key,
 this_expression, super_method, member_read and function_name in, with
 their locals; class_refused and the old copies out; Ast's
 `and declared_function`; super_member).
+
+## Handoff: the cleanup-4 branch (2026-12-11)
+
+**Done** (one commit each, gates green and resolved trees byte-identical
+after every one): the name lint skips comments, through
+scripts/ocaml_comments.shale, the comment stripper it now shares with
+the fault-text gate; the fault-text gate reads a literal on the line
+after its call and a `^` joining one from the next line, and no longer
+takes a call that goes on to its next line for a fault maker; CQ6, the
+template `${` place moved from every token into Template_head's and
+Template_middle's payload (`(text, substitution)`), and a whole's or a
+tail's closing place, which nothing read, dropped.
+
+**A stated limit, not closed:** the fault-text gate reads a fragment a
+function joins into its text (name_here's and after_part's `what`,
+after_part's `close`, expression_list's ~what) as `.*`. Reading each
+call's fragment would make each such text one per call site, each
+needing an oracle, which is a refresh.
+
+**The harness:** scripts/transpiled_trees.shale, 1365 of 1365 after CQ6
+with no port/cut_over_shapes.txt rule: it builds against the lexer
+pinned at b0e1244^, so the token type change never reaches it.
+
+**Renames:** Lexer.with_opening_token -> with_placed_token;
+Parser.template_rest's ~opens -> ~substitution; the token check's
+template rule takes ~substitution (an option) for ~closes.
+
+**Held counts:** inputs 1365, tokens 154575, fault texts 113/110/2/1,
+number report 13 sites, all unchanged. The name lint 829 -> 824 (five
+comment lines starting with `and` no longer counted) -> 825 (Lexer's
+`let substitution`).
