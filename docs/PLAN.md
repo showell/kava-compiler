@@ -225,7 +225,29 @@ before any text is emitted:
   var-against-var collisions, and reported one per definition.
   Var_shadows_name and Var_renamed_onto_name folded into Name_collision.
 
-### Checking the emitted OCaml (a design, not built; for the owner's decision)
+### Checking the emitted OCaml (steps 1 and 2 built, beside the walk)
+
+**Built (the translation-check branch).** transpiler/provenance.ml: every
+value name a template writes goes through `Provenance.emit` (or
+`Provenance.generated`, a binder and its read numbered together, or
+`Provenance.library`). While recording (main.exe only; the unit tests see
+plain spellings) it writes a sentinel that `Provenance.resolve` replaces,
+so the .ml is byte-identical, and main writes `<module>.names` beside it.
+A Roc read's binding comes from `name_resolution`'s Roc side
+(`roc_reads`, keyed by node and name; `loop_scopes` for the reads the
+emitter adds to a loop); a binding's identity is its Binding node, a var's
+statement, or `M.x` for a top-level value. driver/check_names.exe reads the
+.cmt files (compiler-libs) and checks every `Texp_ident` by its
+identifier's own location (a parenthesized read's `exp_loc` takes in the
+parentheses), and fails any local binder or read with no provenance.
+transpiled_trees.shale prints `names checked: N reads, M mismatches`.
+Not built yet: the review repros as harness fixtures (step 3), the unit
+tests' in-process typecheck (step 4), and the deletions below (step 5).
+Differences from the design: no `Roc read of <node id>` resolved at check
+time; the table carries the Roc binding's node id directly. Qualified
+paths with no provenance (`Rlist.get`) pass unchecked: no local binder can
+capture them.
+
 
 The rule above checks a *model* of the emitter's scoping. Any read or binder
 the emitter writes on its own (a loop call, a fold's result, `ref`, a
