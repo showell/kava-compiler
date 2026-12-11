@@ -320,6 +320,8 @@ let str_tests () =
       ([ 0xED; 0x9F; 0xBF ], Ok "\xed\x9f\xbf");
       ([ 0xF4; 0x8F; 0xBF; 0xBF ], Ok "\xf4\x8f\xbf\xbf");
       ([], Ok "") ];
+  let five = Rlist.of_list [ 1; 2; 3; 4; 5 ] in
+  check "Rlist.first_items: n of them, or all when fewer" (Rlist.first_items five 3 = [ 1; 2; 3 ] && Rlist.first_items five 9 = [ 1; 2; 3; 4; 5 ] && Rlist.first_items Rlist.empty 2 = []);
   check "Str.is_empty" (Rstr.is_empty "" && not (Rstr.is_empty " "));
   check "Str.count_utf8_bytes" (Rstr.count_utf8_bytes "A\xe2\x82\xac" = 4 && Rstr.count_utf8_bytes "" = 0);
   (* Str.split_first, held to the pinned Roc's answers. *)

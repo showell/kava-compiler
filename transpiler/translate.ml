@@ -1008,10 +1008,13 @@ let rec pattern ?expected ?builtin environment (p : pattern) : string option =
   | Unread_pattern _ -> None
 
 (* A match's list patterns, `[word, "length"]`: the one rule. A match whose
-   branches are each a list pattern or `_` matches its scrutinee's items as
-   an OCaml list (`Rlist.to_list`), each list pattern written as OCaml's
+   branches are each a list pattern or `_` matches its scrutinee's first
+   items as an OCaml list, each list pattern written as OCaml's
    `[word; "length"]`, which matches a list of exactly those items, as
-   Roc's does. A list pattern anywhere else, inside another pattern or
+   Roc's does. It reads one item more than the longest pattern holds
+   (`Rlist.first_items parts 3` for `[word, "length"]`), so a longer list
+   matches no list pattern, as in Roc, and a long list costs no more than a
+   short one (never a whole `Rlist.to_list`). A list pattern anywhere else, inside another pattern or
    beside a branch of another pattern, is refused (List_pattern_place).
    Gives the scrutinee's text as matched, and each branch's pattern. *)
 let match_patterns ?builtin environment (branches : branch list) =
@@ -1026,7 +1029,8 @@ let match_patterns ?builtin environment (branches : branch list) =
     | _ when list_match -> refuse environment p List_pattern_place
     | _ -> pattern ?builtin environment p
   in
-  let scrutinee text = if list_match then "(Rlist.to_list " ^ text ^ ")" else text in
+  let longest = List.fold_left (fun n (b : branch) -> match b.pattern.shape with List_pattern items -> max n (List.length items) | _ -> n) 0 branches in
+  let scrutinee text = if list_match then Printf.sprintf "(Rlist.first_items %s %d)" text (longest + 1) else text in
   (scrutinee, branch_pattern)
 
 (* The node ids of an expression and everything inside it. *)

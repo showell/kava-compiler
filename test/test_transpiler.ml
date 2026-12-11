@@ -3078,12 +3078,12 @@ let () =
   let one_word = node (List_pattern [ node (Binding "word") ]) in
   let word_length = node (List_pattern [ node (Binding "word"); node (String_pattern "length") ]) in
   let matched = text_of (list_match [ arm one_word (variable "word"); arm word_length (variable "word"); arm (node Wildcard) none_text ]) in
-  check "a match of list patterns matches the items as an OCaml list"
-    (contains_text matched "(match (Rlist.to_list parts) with" && contains_text matched "| [word] ->"
+  check "a match of list patterns matches the first items, one past the longest pattern, as an OCaml list"
+    (contains_text matched "(match (Rlist.first_items parts 3) with" && contains_text matched "| [word] ->"
     && contains_text matched "| [word; \"length\"] ->" && contains_text matched "| _ ->");
   check "near miss: a match of no list pattern matches the value itself"
     (let plain = text_of (list_match [ arm (node (Binding "word")) (variable "word") ]) in
-     contains_text plain "(match parts with" && not (contains_text plain "Rlist.to_list"));
+     contains_text plain "(match parts with" && not (contains_text plain "Rlist.first_items"));
   check "near miss: a list pattern beside a binding is refused"
     (refused_by (list_match [ arm one_word (variable "word"); arm (node (Binding "rest")) none_text ]) = [ Refusal.List_pattern_place ]);
   check "near miss: a list pattern inside a tag's is refused"
