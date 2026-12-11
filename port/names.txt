@@ -135,7 +135,6 @@ ClassDesugaring.class_desugared_binding_forwarded_parameters forwarded_construct
 ClassDesugaring.class_desugared_items_rest parameter_items_with_rest
 # Pass 3's options (transpiler/options.ml), named for what they hold: each
 # is `<payload> option`, so the mechanical name's tags no longer exist.
-Parser.assigning.error unsupported_reason
 Parser.loop_statement_bound_unbound loop_binding
 Parser.jump_after_label_label label_name
 Parser.jump_allowed_refused jump_refusal
