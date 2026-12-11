@@ -402,6 +402,16 @@ let () =
   check "At(a, b) is ('a, 'b) at" (without_marker (generic [ "a"; "b" ]) = Some "('a, 'b) at = { printed : 'a }");
   let negate type_text = text_of ~types:[ (9, type_text) ] (node (Negate (node ~line:9 (Variable { qualifier = None; base = "n" })))) in
   check "-n on an I64 is I64.negate" (negate "I64" = "(I64.negate (n))");
+  let divided operator type_text =
+    let operand line = node ~line (Variable { qualifier = None; base = (if line = 9 then "a" else "b") }) in
+    text_of ~types:[ (9, type_text); (10, type_text) ] (node (Binary { operator; left = operand 9; right = operand 10 }))
+  in
+  check "a / b on F64 is F64.div_by" (divided Divide "F64" = "(F64.div_by (a) (b))");
+  check "a // b on U64 is U64.div_trunc_by" (divided Divide_truncated "U64" = "(U64.div_trunc_by (a) (b))");
+  check "near miss: a / b on Str is refused"
+    (let environment = environment ~types:[ (9, "Str"); (10, "Str") ] () in
+     ignore (Translate.expression environment (node (Binary { operator = Divide; left = node ~line:9 (Variable { qualifier = None; base = "a" }); right = node ~line:10 (Variable { qualifier = None; base = "b" }) })));
+     kinds environment = [ Refusal.Operator_on_type (Some (Checked_type.Named "Str")) ]);
   check "-n on a U64 is refused"
     (let environment = environment ~types:[ (9, "U64") ] () in
      ignore (Translate.expression environment (node (Negate (node ~line:9 (Variable { qualifier = None; base = "n" })))));

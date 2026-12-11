@@ -1663,6 +1663,8 @@ let rec expression environment (e : expression) : string option =
       | Plus -> "plus"
       | Minus -> "minus"
       | Times -> "times"
+      | Divide -> "div_by"
+      | Divide_truncated -> "div_trunc_by"
       | And | Or | Default_on_error -> "unreachable"
     in
     let library =

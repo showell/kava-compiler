@@ -149,7 +149,7 @@ and expression ctx env (expected : Checked_type.t option) (e : expression) : Che
       if l = None && r <> None then ignore (type_of r left);
       bool
     | Binary { operator = And | Or; left; right } -> ignore (type_of bool left); ignore (type_of bool right); bool
-    | Binary { operator = Plus | Minus | Times; left; right } ->
+    | Binary { operator = Plus | Minus | Times | Divide | Divide_truncated; left; right } ->
       let l = type_of expected left in
       let r = type_of (if l = None then expected else l) right in
       if l = None && r <> None then type_of r left else l

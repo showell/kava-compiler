@@ -131,6 +131,7 @@ checked function. Each type's operators include the comparisons
 | `U32` comparisons | | Lexer.roc:398, :408 | :10673-:10709 |
 | `U64.plus`, `U64.minus` | `+`, `-`; crash outside 0..2^64-1 (`tokens.len() - 1` on an empty list crashes) | Lexer.roc:98, ParserBasics.roc:341 | :12579, :12631 |
 | `U64.min` | the smaller | ParserBasics.roc:341 | :12568 |
+| `U64.div_trunc_by` (`//`) | the quotient, toward zero; crashes on 0 (its example: 7 by 2 is 3) | js/roc/Heap.roc:388 | `div_trunc_by` (read at the box's Roc checkout) |
 | `U64.minus_saturated` | `a - b`, or 0 below 0 | Lexer.roc:626 | :12653 |
 | `U64.to_str` | decimal | TokenLines.roc:60 | |
 | `U64.to_i64_wrap` | the same 64 bits read as an I64 | NumberText.roc:48, :78 | :13186 |
@@ -145,6 +146,7 @@ checked function. Each type's operators include the comparisons
 | `F64.plus`, `F64.times`, `F64.negate` | IEEE 754 | Lexer.roc:317, NumberText.roc:22 | :18921, :18935, :18803 |
 | `F64` comparisons, `F64.is_eq` | IEEE 754: `nan == nan` is false, `-0.0 == 0.0` is true | NumberText.roc:14, :19 | :18710-:18768 |
 | `F64.is_nan`, `F64.is_infinite` | | NumberText.roc:11, :13 | :18616, :18627 |
+| `F64.div_by` (`/`) | IEEE 754 division: `0.0 / 0.0` is NaN, `1.0 / 0.0` infinity, `1.0 / -0.0` minus infinity (its example: 10.0 by 4.0 is 2.5) | js/roc/ValueRules.roc:695, Inspect.roc:125 | `div_by` (read at the box's Roc checkout) |
 | `F64.div_floor_by` | `floor(a / b)` | Parser.roc:1572 | :18960 |
 | `F64.div_trunc_by` | `trunc(a / b)`, toward zero (its examples: 7.5 by 2.0 is 3, -7.5 by 2.0 is -3) | kava/roc/KavaTypingSyntax.roc:61 | :18952 |
 | `F64.to_u64_try` | truncated toward zero; `Err(OutOfRange)` (`F64.to_u64_try_error`) for NaN, the infinities, and a truncated value below 0 or at or past 2^64, so -0.5 is `Ok(0)` (numeric_conversions.zig's `floatToIntTry`); from 2^62 the port crashes, past 63 bits | kava/roc/KavaTypingSyntax.roc | `to_u64_try` (read at the box's Roc checkout, d6312ed7) |

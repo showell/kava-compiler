@@ -116,6 +116,8 @@ let binary_operator = function
   | "+" -> Some Plus
   | "-" -> Some Minus
   | "*" -> Some Times
+  | "/" -> Some Divide
+  | "//" -> Some Divide_truncated
   | "and" -> Some And
   | "or" -> Some Or
   | "??" -> Some Default_on_error

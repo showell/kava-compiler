@@ -14,6 +14,9 @@ let is_gt (a : t) b = a > b
 let is_gte (a : t) b = a >= b
 let is_nan (a : t) = Float.is_nan a
 let is_infinite (a : t) = classify_float a = FP_infinite
+(* `/`: IEEE division, as OCaml's `/.` is: 0.0 / 0.0 is nan, 1.0 / 0.0 is
+   infinity, 1.0 / -0.0 is -infinity. *)
+let div_by (a : t) b = a /. b
 let div_floor_by (a : t) b = Float.floor (a /. b)
 (* `trunc(a / b)`: toward zero (Builtin.roc's examples: 7.5 by 2.0 is 3, -7.5 by 2.0 is -3). *)
 let div_trunc_by (a : t) b = Float.trunc (a /. b)

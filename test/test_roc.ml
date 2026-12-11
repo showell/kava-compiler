@@ -250,6 +250,13 @@ let number_tests () =
   check "F64 comparisons" (F64.is_lt (-1.0) 0.0 && F64.is_gt 1.0 0.0 && F64.is_lte 0.0 (-0.0) && F64.is_gte 0.0 0.0);
   check "F64.is_nan" (F64.is_nan Float.nan && not (F64.is_nan 1.0));
   check "F64.is_infinite" (F64.is_infinite Float.infinity && F64.is_infinite Float.neg_infinity && not (F64.is_infinite Float.nan));
+  check "F64.div_by, `/` (Builtin.roc's example: 10.0 by 4.0 is 2.5)" (F64.div_by 10.0 4.0 = 2.5);
+  check "F64.div_by, IEEE at zero: nan, infinity, and -infinity by -0.0"
+    (Float.is_nan (F64.div_by 0.0 0.0) && F64.div_by 1.0 0.0 = Float.infinity && F64.div_by 1.0 (-0.0) = Float.neg_infinity);
+  check "near miss: F64.div_by 0.0 by 1.0 is 0.0, no nan" (F64.div_by 0.0 1.0 = 0.0);
+  check "U64.div_trunc_by, `//` (Builtin.roc's examples: 7 by 2 is 3; div_by's 11 by 2 is 5)"
+    (U64.div_trunc_by 7 2 = 3 && U64.div_trunc_by 11 2 = 5 && U64.div_trunc_by 10 2 = 5);
+  crashes "U64.div_trunc_by 0" (fun () -> U64.div_trunc_by 7 0);
   check "F64.div_trunc_by, toward zero (Builtin.roc's examples)" (F64.div_trunc_by 7.5 2.0 = 3.0 && F64.div_trunc_by (-7.5) 2.0 = -3.0 && F64.div_trunc_by 3.0 1.0 = 3.0);
   (* F64.to_u64_try (Builtin.roc: 42.5 is Ok(42); numeric_conversions.zig's floatToIntTry for the edges). *)
   check "F64.to_u64_try's example and truncation" (F64.to_u64_try 42.5 = Ok 42 && F64.to_u64_try 0.0 = Ok 0 && F64.to_u64_try (-0.5) = Ok 0);

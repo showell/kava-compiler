@@ -60,6 +60,8 @@ type binary_operator =
   | Plus
   | Minus
   | Times
+  | Divide  (** `/`: F64's IEEE division *)
+  | Divide_truncated  (** `//`: an integer's quotient, toward zero; a zero divisor crashes *)
   | And
   | Or
   | Default_on_error  (** `??`: the value of an `Ok`, else the right side *)

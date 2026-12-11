@@ -156,7 +156,9 @@ let rec raises ?(hoisted = fun _ -> false) ~total ~typed ~inside_function (e : e
   | Integer _ | Fraction _ | Character _ | Variable _ | Tag _ | Unread _ -> false
   | Lambda { body; _ } -> inside_function && again ~inside_function body
   | Binary { operator = Plus; left; right } when typed.native_addition e -> any [ left; right ]
-  | Binary { operator = Plus | Minus | Times; _ } | Negate _ | Crash _ -> true
+  (* `/` on F64 never raises, but it counts with the rest: the order lets
+     it costs are harmless, and `//` crashes on a zero divisor. *)
+  | Binary { operator = Plus | Minus | Times | Divide | Divide_truncated; _ } | Negate _ | Crash _ -> true
   | Method_call { receiver; arguments; _ } -> builtin_raises (typed.method_builtin e) (receiver :: arguments)
   | Binary { operator = Equal | Not_equal; left = { shape = Tuple lefts; _ }; right = { shape = Tuple rights; _ } } ->
     List.exists equality_raises lefts || any lefts || any rights

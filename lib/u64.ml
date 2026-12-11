@@ -10,6 +10,10 @@ let plus a b =
 
 let minus a b = if b > a then Crash.crash "U64.minus: the answer is below 0" else a - b
 let min (a : t) b = if a < b then a else b
+
+(* `//`: the quotient toward zero (for an unsigned one, the floor); a zero
+   divisor crashes, as Roc's does. *)
+let div_trunc_by a b = if b = 0 then Crash.crash "U64.div_trunc_by: division by zero" else a / b
 let minus_saturated a b = if b > a then 0 else a - b
 
 (* Every U64 the port holds is below 2^62, so its bits read as an I64 are the
