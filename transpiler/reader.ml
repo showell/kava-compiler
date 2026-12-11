@@ -239,6 +239,9 @@ and statement context (node : Flat_tree.node) : statement =
   | "s-var", [ initial ] when attribute node "name" <> None ->
     located node (Var { variable = Option.get (attribute node "name"); initial = read initial })
   | "s-return", [ returned ] -> located node (Return (read returned))
+  (* `crash why` as a statement (a block's last, for one): the crash read as
+     the statement's expression, as an `e-` statement is. *)
+  | "s-crash", [ message ] -> located node (Expression_statement (located node (Crash (read message))))
   | "s-while", [ condition; body ] -> located node (While { condition = read condition; body = read body })
   | "s-for", [ item; items; body ] ->
     located node (For { item = pattern context item; items = read items; body = read body })

@@ -3039,6 +3039,26 @@ let () =
   check "near miss: `{ .. }` alone stays unread" (List.length refused = 1);
   let _, refused = read_pattern (flat "p-record" [ named_field "hops"; flat ~attributes:[ ("name", "others"); ("rest", "true") ] "field" [] ]) in
   check "near miss: a named rest (`..others`) stays unread" (List.length refused = 1);
+  (* `Ok({})`: the empty record pattern is unit. *)
+  let empty, refused = read_pattern (flat "p-record" []) in
+  check "an empty record pattern is read as one of no field" (refused = [] && match empty.shape with Record_pattern [] -> true | _ -> false);
+  check "and written as unit, with no type to name"
+    (match Translate.pattern (environment ()) (node (Tag_pattern { tag = "Ok"; payloads = [ empty ] })) with Some text -> contains_text text "(())" | None -> false);
+  check "near miss: a record pattern with a field and no type is refused"
+    (let environment = environment () in
+     ignore (Translate.pattern environment (node (Record_pattern [ ("hops", node (Binding "hops")) ])));
+     kinds environment = [ Refusal.Pattern_parameter ]);
+  (* `crash why` as a statement: read as the statement's expression. *)
+  let crash_statement =
+    let refusals = Refusal.collector () in
+    (Reader.statement { Reader.refusals } (flat "s-crash" [ flat ~attributes:[ ("raw", "why") ] "e-ident" [] ]), Refusal.all refusals)
+  in
+  check "a crash statement is read as a crash expression's statement"
+    (match crash_statement with { shape = Expression_statement { shape = Crash { shape = Variable { base = "why"; _ }; _ }; _ }; _ }, [] -> true | _ -> false);
+  check "near miss: a statement of no rule stays unread"
+    (let refusals = Refusal.collector () in
+     ignore (Reader.statement { Reader.refusals } (flat "s-dbg" []));
+     List.length (Refusal.all refusals) = 1);
   (* List patterns (translate.ml's match_patterns): a match of list patterns
      and `_` matches the items as an OCaml list. *)
   let arm pattern body = { pattern; guard = None; body } in

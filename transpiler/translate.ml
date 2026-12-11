@@ -918,6 +918,9 @@ let rec pattern ?expected ?builtin environment (p : pattern) : string option =
     match character_code raw with
     | Some code -> Some (Printf.sprintf "%d (* %s *)" code raw)
     | None -> refuse environment p Character_escape)
+  | Record_pattern [] ->
+    (* `Ok({})`: Roc's empty record is unit, `{}` written as OCaml's `()`. *)
+    Some "()"
   | Record_pattern fields when pair_order environment (List.map fst fields) <> None ->
     let order = Option.get (pair_order environment (List.map fst fields)) in
     let* items = all (List.map (fun label -> pattern environment (List.assoc label fields)) order) in
