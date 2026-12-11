@@ -193,6 +193,26 @@ let number_tests () =
   crashes "U32.times past the top" (fun () -> U32.times 0x10000 0x10000);
   check "U32.times 0" (U32.times 0 0xFFFF_FFFF = 0);
   check "U32.div_trunc_by" (U32.div_trunc_by 4095 64 = 63);
+  (* Builtin.roc's examples, each beside a near miss. *)
+  check "U32.to_i32_wrap (Builtin.roc: 42 is 42, 3000000000 is -1294967296)"
+    (U32.to_i32_wrap 42 = 42 && U32.to_i32_wrap 3000000000 = -1294967296);
+  check "near miss: U32.to_i32_wrap at the edge: 2^31 - 1 stays, 2^31 is -2^31, 2^32 - 1 is -1"
+    (U32.to_i32_wrap 0x7FFF_FFFF = 0x7FFF_FFFF && U32.to_i32_wrap 0x8000_0000 = -0x8000_0000 && U32.to_i32_wrap 0xFFFF_FFFF = -1);
+  check "U32.bitwise_and, _or, _xor (Builtin.roc: 0b1100 and 0b1010 is 0b1000)"
+    (U32.bitwise_and 0b1100 0b1010 = 0b1000 && U32.bitwise_or 0b1100 0b1010 = 0b1110 && U32.bitwise_xor 0b1100 0b1010 = 0b0110);
+  check "U32.bitwise_not (Builtin.roc: 0 is 4294967295)" (U32.bitwise_not 0 = 4294967295 && U32.bitwise_not 4294967295 = 0);
+  check "U32.shl_wrap (Builtin.roc: 1 by 3 is 8, 0b101 by 2 is 0b10100, 1 by 32 is 1)"
+    (U32.shl_wrap 1 3 = 8 && U32.shl_wrap 0b0000_0101 2 = 0b0001_0100 && U32.shl_wrap 1 32 = 1);
+  check "near miss: U32.shl_wrap drops the bits past 32" (U32.shl_wrap 0x8000_0001 1 = 2);
+  check "U32.shr_zf_wrap (Builtin.roc: 32 by 2 is 8, 0b10100000 by 3 is 0b10100, 32 by 32 is 32)"
+    (U32.shr_zf_wrap 32 2 = 8 && U32.shr_zf_wrap 0b1010_0000 3 = 0b0001_0100 && U32.shr_zf_wrap 32 32 = 32);
+  check "near miss: U32.shr_zf_wrap fills the top with zeros" (U32.shr_zf_wrap 0xFFFF_FFFF 31 = 1);
+  check "I32.shr_wrap (Builtin.roc: 32 by 2 is 8, -32 by 2 is -8, 32 by 32 is 32)"
+    (I32.shr_wrap 32 2 = 8 && I32.shr_wrap (-32) 2 = -8 && I32.shr_wrap 32 32 = 32);
+  check "near miss: I32.shr_wrap of -1 stays -1 (the sign fills)" (I32.shr_wrap (-1) 31 = -1);
+  check "I32.to_f64, exact at the ends" (I32.to_f64 (-0x8000_0000) = -2147483648.0 && I32.to_f64 0x7FFF_FFFF = 2147483647.0);
+  check "Rtry.map_err maps an Err" (Rtry.map_err (Error 1) (fun e -> e + 1) = (Error 2 : (unit, int) result));
+  check "near miss: Rtry.map_err leaves an Ok" (Rtry.map_err (Ok "x") (fun e -> e + 1) = (Ok "x" : (string, int) result));
   crashes "U32.div_trunc_by 0" (fun () -> U32.div_trunc_by 1 0);
   check "U32.rem_by" (U32.rem_by 4095 64 = 63);
   crashes "U32.rem_by 0" (fun () -> U32.rem_by 1 0);

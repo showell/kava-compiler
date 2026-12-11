@@ -412,6 +412,12 @@ let () =
     (let environment = environment ~types:[ (9, "Str"); (10, "Str") ] () in
      ignore (Translate.expression environment (node (Binary { operator = Divide; left = node ~line:9 (Variable { qualifier = None; base = "a" }); right = node ~line:10 (Variable { qualifier = None; base = "b" }) })));
      kinds environment = [ Refusal.Operator_on_type (Some (Checked_type.Named "Str")) ]);
+  check "a == b on Bool is Bool.equal" (divided Equal "Bool" = "(Bool.equal (a) (b))");
+  check "and a != b on Bool its negation" (divided Not_equal "Bool" = "not (Bool.equal (a) (b))");
+  check "near miss: a < b on Bool is refused"
+    (let environment = environment ~types:[ (9, "Bool"); (10, "Bool") ] () in
+     ignore (Translate.expression environment (node (Binary { operator = Less; left = node ~line:9 (Variable { qualifier = None; base = "a" }); right = node ~line:10 (Variable { qualifier = None; base = "b" }) })));
+     kinds environment = [ Refusal.Operator_on_type (Some (Checked_type.Named "Bool")) ]);
   check "-n on a U64 is refused"
     (let environment = environment ~types:[ (9, "U64") ] () in
      ignore (Translate.expression environment (node (Negate (node ~line:9 (Variable { qualifier = None; base = "n" })))));
@@ -679,6 +685,15 @@ let () =
   check "a function type is an OCaml arrow" (type_of (node (Type_function { parameters = [ u8 ]; result = u8 })) = Some "(int -> int)");
   let str_starts = node (Method_call { receiver = node ~line:4 (Variable { qualifier = None; base = "s" }); method_name = "starts_with"; arguments = [ text "#" ] }) in
   check "Str.starts_with is the library's own" (text_of ~types:[ (4, "Str") ] str_starts = "(Rstr.starts_with (s) (\"#\"))");
+  let method_on type_text method_name arguments =
+    text_of ~types:[ (4, type_text) ] (node (Method_call { receiver = node ~line:4 (Variable { qualifier = None; base = "s" }); method_name; arguments }))
+  in
+  check "a method on I32 is the library's I32" (method_on "I32" "to_f64" [] = "(I32.to_f64 (s))");
+  check "a method on a Try is the library's Rtry" (method_on "Try(U64, [OutOfRange])" "map_err" [ variable "f" ] = "(Rtry.map_err (s) (f))");
+  check "near miss: a method on I16 is refused"
+    (let environment = environment ~types:[ (4, "I16") ] () in
+     ignore (Translate.expression environment (node (Method_call { receiver = node ~line:4 (Variable { qualifier = None; base = "s" }); method_name = "to_f64"; arguments = [] })));
+     kinds environment = [ Refusal.Method_on_type (Checked_type.Named "I16") ]);
   (* sort_with: Rlist.sort_with told the comparator's union's Before and Same,
      the union its own module names when two modules name the shape. *)
   let order_union module_name =

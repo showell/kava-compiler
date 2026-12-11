@@ -381,7 +381,8 @@ let library_module = function
   | "Dict" -> Some "Rdict"
   | "Set" -> Some "Rset"
   | "Box" -> Some "Rbox"
-  | ("U8" | "U32" | "U64" | "I64" | "F64") as number -> Some number
+  | "Try" -> Some "Rtry"
+  | ("U8" | "U32" | "I32" | "U64" | "I64" | "F64") as number -> Some number
   | _ -> None
 
 (* The library module a method call's receiver type dispatches to. *)
@@ -394,7 +395,7 @@ let receiver_module = function
 let item_equality = function
   | Applied { constructor = "List"; arguments = [ Named item ] } -> (
     match library_module item with
-    | Some ("Rlist" | "Rdict" | "Rset" | "Rbox") | None -> None
+    | Some ("Rlist" | "Rdict" | "Rset" | "Rbox" | "Rtry") | None -> None
     | Some m -> Some (m ^ ".is_eq"))
   | _ -> None
 
@@ -405,7 +406,7 @@ let dec_methods = [ ("minus_saturated", "minus"); ("plus_saturated", "plus") ]
 
 (* The support library module for a number type the checker names. *)
 let number_module = function
-  | ("U8" | "U32" | "U64" | "I64" | "F64") as number -> Some number
+  | ("U8" | "U32" | "I32" | "U64" | "I64" | "F64") as number -> Some number
   | _ -> None
 
 (* A Roc string literal's text, its escapes decoded, or none for an escape
@@ -1671,6 +1672,8 @@ let rec expression environment (e : expression) : string option =
       match (operand_type, operator) with
       | Some (Named t), _ when number_module t <> None -> number_module t
       | Some (Named "Str"), (Equal | Not_equal) -> Some "Rstr"
+      (* Bool's `==` is Stdlib's `Bool.equal`, as a derived equality's Bool part is. *)
+      | Some (Named "Bool"), (Equal | Not_equal) -> Some "Bool"
       | Some (Named "Dec"), (Plus | Minus | Equal | Not_equal | Less | Less_or_equal | Greater | Greater_or_equal) -> Some "I64"
       | _ -> None
     in
@@ -1727,7 +1730,9 @@ let rec expression environment (e : expression) : string option =
         if is_native_count_addition environment e then
           (* A count addition (counts.ml): OCaml's `+`, exact below 2^62. *)
           Printf.sprintf "%s + %s" (parenthesized (List.nth texts 0)) (parenthesized (List.nth texts 1))
-        else Printf.sprintf "%s.%s %s %s" library function_name (parenthesized (List.nth texts 0)) (parenthesized (List.nth texts 1))
+        else
+          let function_name = if library = "Bool" then "equal" else function_name in
+          Printf.sprintf "%s.%s %s %s" library function_name (parenthesized (List.nth texts 0)) (parenthesized (List.nth texts 1))
       in
       Some (note ^ with_lets lets (if operator = Not_equal then Provenance.stdlib "not" ^ " (" ^ call ^ ")" else parenthesized call)))
   | Not inner ->

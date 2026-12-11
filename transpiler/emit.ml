@@ -57,7 +57,7 @@ let type_groups (m : roc_module) texts =
 
 (* The support library's modules (lib/, the `roc` library, wrapped as
    `Roc`). test/test_transpiler.ml holds this list to lib/'s files. *)
-let library_modules = [ "Crash"; "F64"; "I64"; "Rbox"; "Rbuilder"; "Rdict"; "Rlist"; "Rset"; "Rstr"; "Rtuple"; "Try_syntax"; "U32"; "U64"; "U8" ]
+let library_modules = [ "Crash"; "F64"; "I32"; "I64"; "Rbox"; "Rbuilder"; "Rdict"; "Rlist"; "Rset"; "Rstr"; "Rtry"; "Rtuple"; "Try_syntax"; "U32"; "U64"; "U8" ]
 
 (* Whether OCaml [text] names a library module: its name then `.`, not
    inside a longer name or path (`Kava_rlist.`, `X.Rlist.`). A module whose

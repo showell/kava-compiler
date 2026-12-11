@@ -128,6 +128,11 @@ checked function. Each type's operators include the comparisons
 | `U32.plus`, `U32.times` | `+`, `*`; crash outside 0..2^32-1 | Lexer.roc:366, :388, :411 | :10778, :10859 |
 | `U32.div_trunc_by`, `U32.rem_by` | quotient and remainder; crash on 0 | Lexer.roc:411, :415 | :10962, :10968 |
 | `U32.to_u8_wrap` | the low 8 bits | Lexer.roc:409 | :11367 |
+| `U32.to_i32_wrap` | the same 32 bits read as an I32 (3000000000 is -1294967296) | js/roc/ValueRules.roc:718, :748 | `to_i32_wrap` (read at the box's Roc checkout) |
+| `U32.bitwise_and`, `_or`, `_xor`, `_not` | bit by bit, within 32 bits | js/roc/ValueRules.roc:706-:756 | `bitwise_and` and the rest |
+| `U32.shl_wrap`, `U32.shr_zf_wrap` | shifts, the count modulo 32 (`shl_wrap(1, 32)` is 1), bits past 32 lost, zeros filling a right shift | js/roc/ValueRules.roc:715, :721 | `shl_wrap`, `shr_zf_wrap` |
+| `I32.shr_wrap` | the arithmetic right shift, the count modulo 32 (`shr_wrap(-32, 2)` is -8); `Roc.I32`, an OCaml int | js/roc/ValueRules.roc:718 | `shr_wrap` |
+| `I32.to_f64` | exact | js/roc/ValueRules.roc:718, :748 | `to_f64` |
 | `U32` comparisons | | Lexer.roc:398, :408 | :10673-:10709 |
 | `U64.plus`, `U64.minus` | `+`, `-`; crash outside 0..2^64-1 (`tokens.len() - 1` on an empty list crashes) | Lexer.roc:98, ParserBasics.roc:341 | :12579, :12631 |
 | `U64.min` | the smaller | ParserBasics.roc:341 | :12568 |
@@ -244,6 +249,14 @@ leave the library's types for OCaml's, each named with its user.
 | Function | What it gives | Used by |
 |---|---|---|
 | `Rlist.to_array` | the items as an array, in order | test/test_roc.ml only (since the lexer returns an OCaml list, `Parser_basics.start` uses `Array.of_list`) |
+
+## Try: `Roc.Rtry`
+
+A Roc `Try` is OCaml's `result` (docs/PLAN.md); its methods are here.
+
+| Builtin | Roc meaning | Use | Roc |
+|---|---|---|---|
+| `Try.map_err` | the Err's value mapped; an Ok as it is | js/roc/ValueRules.roc:403, :581 | `map_err` |
 
 ## Box: `Roc.Rbox`
 
