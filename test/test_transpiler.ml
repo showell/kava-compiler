@@ -1985,6 +1985,49 @@ let () =
   check "near miss: an entry point keeps its result" (raising (decided ~entries:[ ("M", "f") ] [ fails; fault_function "h" (ok (tried (call_in "f" [ variable "x" ]))) ]) = []);
   check "near miss: a host of another error type keeps f a result"
     (raising (decided [ fails; fault_function "h" (ok (tried (call_in "f" [ variable "x" ]))); fault_function ~result:other_try "k" (ok (tried (call_in "f" [ variable "x" ]))) ]) = []);
+  (* The rules the review found unpinned, each beside its near miss. *)
+  let host_of_f = fault_function "h" (ok (tried (call_in "f" [ variable "x" ]))) in
+  check "a fragment keeps its result"
+    (raising (Faults.decide ~cut_over:[] ~entries:[] ~fragments:[ ("M", "f") ] ~modules:[ (module_of [ fails; host_of_f ], [ fails; host_of_f ]) ]) = []);
+  check "near miss: a fragment elsewhere changes nothing"
+    (raising (Faults.decide ~cut_over:[] ~entries:[] ~fragments:[ ("M", "other") ] ~modules:[ (module_of [ fails; host_of_f ], [ fails; host_of_f ]) ]) = [ "M.f" ]);
+  let with_types type_declarations definitions =
+    Faults.decide ~cut_over:[] ~entries:[] ~fragments:[] ~modules:[ ({ (module_of definitions) with type_declarations }, definitions) ]
+  in
+  let union name tags =
+    { type_declaration_span = None; named_for = None; type_name = name; type_parameters = [];
+      definition = node (Type_tag_union (List.map (fun t -> { tag_name = t; payload_types = [] }) tags)) }
+  in
+  let declared = [ fails; host_of_f; function_definition "y" "x" (variable "x") ] in
+  check "a module declaring a tag Fault keeps its results" (raising (with_types [ union "Kind" [ "Fault"; "Other" ] ] declared) = []);
+  check "a module defining or_fault keeps its results"
+    (raising (with_types [] [ fails; host_of_f; function_definition "or_fault" "x" (variable "x") ]) = []);
+  check "near miss: other tags and names change nothing" (raising (with_types [ union "Kind" [ "Faulty"; "Other" ] ] declared) = [ "M.f" ]);
+  (* The fault type: the majority error type, whatever comes first. *)
+  let other_function name = fault_function ~result:other_try name (err (variable "x")) in
+  check "the majority error type wins though a minority function comes first"
+    (raising (decided [ other_function "o"; fails; host_of_f ]) = [ "M.f" ]);
+  check "near miss: with the minority the majority, f keeps its result"
+    (raising (decided [ other_function "o"; other_function "p"; other_function "q"; fails; host_of_f ]) = []);
+  check "a tie goes to the type whose text sorts first (M.Other), whatever the order"
+    (let t = decided [ fails; host_of_f; other_function "o"; other_function "p" ] in
+     raising t = [] && List.exists (fun (k, why) -> k = "M.f" && contains_text why "fault type M.Other") t.results_kept);
+  let variable_try = node (Type_apply { constructor = "Try"; arguments = [ u8; node (Type_variable "e") ] }) in
+  check "a type-variable error declines with why, never a fault type"
+    (let t = decided [ fault_function ~result:variable_try "f" (err (variable "x")); fault_function ~result:variable_try "h" (ok (tried (call_in "f" [ variable "x" ]))) ] in
+     raising t = [] && List.exists (fun (k, why) -> k = "M.f" && contains_text why "type variable") t.results_kept);
+  let tag_try = node (Type_apply { constructor = "Try"; arguments = [ u8; node (Type_name "M.Missing") ] }) in
+  check "a one-bare-tag error declines with why (options.ml's shape)"
+    (let t =
+       with_types [ union "Missing" [ "Missing" ] ]
+         [ fault_function ~result:tag_try "f" (err (node (Tag "Missing"))); fault_function ~result:tag_try "h" (ok (tried (call_in "f" [ variable "x" ]))) ]
+     in
+     raising t = [] && List.exists (fun (k, why) -> k = "M.f" && contains_text why "one bare tag") t.results_kept);
+  check "near miss: a two-tag error is a fault type"
+    (raising
+       (with_types [ union "Missing" [ "Missing"; "Other" ] ]
+          [ fault_function ~result:tag_try "f" (err (node (Tag "Missing"))); fault_function ~result:tag_try "h" (ok (tried (call_in "f" [ variable "x" ]))) ])
+     = [ "M.f" ]);
   (* The raising form's text. *)
   let host = fault_function "h" (ok (variable "x")) in
   let faults = decided [ fails; host; fault_function "k" (ok (tried (call_in "f" [ variable "x" ]))) ] in

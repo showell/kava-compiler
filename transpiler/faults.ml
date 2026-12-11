@@ -109,6 +109,21 @@ let rec try_parts ~aliases (t : type_expression) =
     | _ -> None)
   | _ -> None
 
+(* Why an error type can't be a fault type, if it can't: a type variable
+   (a generic helper's `Try(a, e)`: `exception Fault of 'e` is no OCaml), a
+   type not read, or one bare tag (options.ml may make that Try an option,
+   which the raising form's `Ok`, `Error` and `or_fault` don't fit). *)
+let rec unusable ~aliases (t : type_expression) =
+  match t.shape with
+  | Type_variable v -> Some ("its error type is the type variable " ^ v ^ ", which no exception can carry")
+  | Unread_type _ -> Some "its error type wasn't read"
+  | Type_tag_union [ { payload_types = []; tag_name } ] -> Some ("its error is the one bare tag " ^ tag_name ^ ", whose Try options.ml may make an option")
+  | Type_name n -> ( match List.assoc_opt n aliases with Some ([], definition) -> unusable ~aliases definition | _ -> None)
+  | Type_apply { arguments; _ } -> List.find_map (unusable ~aliases) arguments
+  | Type_record fields -> List.find_map (fun f -> unusable ~aliases f.field_type) fields
+  | Type_tag_union tags -> List.find_map (fun g -> List.find_map (unusable ~aliases) g.payload_types) tags
+  | Type_function _ -> None
+
 (* A definition's Try result: its Ok and error types. *)
 let try_result ~aliases (d : definition) =
   match (d.definition_value.shape, Option.map (fun (a : type_expression) -> a.shape) d.annotation) with
@@ -187,11 +202,16 @@ let decide ~cut_over ~entries ~fragments ~(modules : (roc_module * definition li
             reached)
       modules
   in
-  (* A module's fault type: the error type most of its Try functions share. *)
+  (* A module's fault type: the error type most of its Try functions share,
+     a tie going to the type whose text sorts first, so adding a function
+     can't flip it silently by its place in the source; among the error
+     types `unusable` allows. *)
   let fault_type module_name =
-    let keys = List.filter_map (fun (m, _, _, error) -> if m = module_name then Some error else None) tried in
-    let counted = List.map (fun e -> (e, List.length (List.filter (fun x -> type_key x = type_key e) keys))) keys in
-    List.fold_left (fun best (e, n) -> match best with Some (_, m) when m >= n -> best | _ -> Some (e, n)) None counted |> Option.map fst
+    let keys = List.filter_map (fun (m, _, _, error) -> if m = module_name && unusable ~aliases error = None then Some error else None) tried in
+    let counted = List.map (fun e -> (List.length (List.filter (fun x -> type_key x = type_key e) keys), e)) keys in
+    match List.sort (fun (n, a) (m, b) -> compare (m, type_key a) (n, type_key b)) counted with
+    | (_, best) :: _ -> Some best
+    | [] -> None
   in
   let is_host module_name (d : definition) =
     List.exists (fun (m, (h : definition), _, error) -> m = module_name && h.definition_name = d.definition_name
@@ -264,7 +284,12 @@ let decide ~cut_over ~entries ~fragments ~(modules : (roc_module * definition li
         let why =
           if List.mem (m, d.definition_name) entries then Some "an entry point, which code outside the run calls"
           else if List.mem (m, d.definition_name) fragments then Some "a fragment's hand OCaml gives a result"
-          else if not (is_host m d) then Some ("its error type " ^ type_key error ^ " is not the module's fault type")
+          else if unusable ~aliases error <> None then Some (Option.get (unusable ~aliases error))
+          else if not (is_host m d) then
+            Some
+              ("its error type " ^ type_key error ^ " is not the module's fault type "
+              ^ (match fault_type m with Some f -> type_key f | None -> "(none)")
+              ^ " (the error type most of its Try functions share, a tie to the first by name)")
           else
             match Hashtbl.find_all uses (m, d.definition_name) with
             | [] -> Some "nothing in the run calls it"
