@@ -44,7 +44,7 @@ const ROC_SOURCE = arg("source", "")
 -- layer's) fails here; a refresh of the middle oracles or a new unit moves
 -- it on purpose, in the same commit. Any program that differs fails the
 -- driver itself. About 1 s.
-const READER_STRIPS = "reader strips: 724 of 1534 match (667 strip texts, 57 refusals); 37 match once the conversions the type rules prove are erased; 712 refused by a later layer, 61 with another later layer's strip edits, not compared; 0 differ"
+const READER_STRIPS = "reader strips: 724 of 1534 match (667 strip texts, 57 refusals); 37 match once the conversions the type rules prove are erased; 712 refused by a later layer, not compared; 61 differ only on lines calling another later layer's strip edits; 0 differ"
 -- Gate 3's cut fuzz cuts each input at every CUT_EVERY-th token, or at its
 -- middle token when it has fewer: about 2 s (1974 cuts). Every token
 -- (154,201 cuts), the sweep run once when the fuzz was written, took 183 s,

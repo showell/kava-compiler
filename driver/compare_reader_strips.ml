@@ -20,15 +20,15 @@
    - later layer: the reader reads the program and the oracle is a refusal,
      which a layer after the reader makes (ownership, the rules, typing,
      cost: U3 to U6), never compared;
-   - later edits: the reader's strip text differs from the oracle's, and the
-     program calls what only a later layer writes in strip mode: one of
-     kava's own functions (KavaTypingShapes.reserved: the conversions and
+   - later edits: the reader's strip text differs from the oracle's only on
+     lines where it calls what only a later layer writes in strip mode: one
+     of kava's own functions (KavaTypingShapes.reserved: the conversions and
      divisions the type rules prove, KavaTypingEdits.strip_edits, and the
      search, KavaTypingEdits.search_edits) or a `.take(`, which the
-     ownership rules place (KavaOutput.taken_edits); never compared. This
-     kind is read from the program's text, so it is a bound on what the
-     reader alone can be held to, not a proof the difference is the later
-     layer's: it goes as those layers are written;
+     ownership rules place (KavaOutput.taken_edits), plus the `$kava_take`
+     helper strip mode appends after a program it places a take in. The
+     two texts have the same lines, so every other line is compared; a line
+     holding a call is not, and is held as those layers are written;
    - differs: anything else, each named with its first differing line.
 
    It prints the counts and the first differences, and exits 1 when any
@@ -111,6 +111,33 @@ let contains_text text part =
   let rec from i = i + n <= String.length text && (String.sub text i n = part || from (i + 1)) in
   from 0
 
+(* The `$kava_take` helper's first line: strip mode appends the helper,
+   from this line to the end, after a program it places a take in
+   (KavaOutput's take helper). *)
+let take_helper_start = "function $kava_take() {"
+
+(* The later-edits kind's rule: [oracle], less a `$kava_take` helper at its
+   end (allowed only when [got] calls `.take(`), has [got]'s lines, and each
+   line where the two differ calls one of [later_edit_calls] in [got]. The
+   first line that breaks the rule, else None. *)
+let stray_difference ~got ~oracle =
+  let got_lines = String.split_on_char '\n' got in
+  let calls_take = List.exists (fun line -> contains_text line ".take(") got_lines in
+  let rec program_part = function
+    | [] -> []
+    | line :: _ when calls_take && line = take_helper_start -> [ "" ]
+    | line :: rest -> line :: program_part rest
+  in
+  let rec walk n expected got =
+    match (expected, got) with
+    | [], [] -> None
+    | x :: expected, y :: got when x = y || List.exists (contains_text y) later_edit_calls -> walk (n + 1) expected got
+    | x :: _, y :: _ -> Some (n, x, y)
+    | x :: _, [] -> Some (n, x, "(the port's output ends)")
+    | [], y :: _ -> Some (n, "(the oracle ends)", y)
+  in
+  walk 1 (program_part (String.split_on_char '\n' oracle)) got_lines
+
 let () =
   match Sys.argv with
   | [| _; folder |] ->
@@ -120,8 +147,7 @@ let () =
     let differs path line expected actual = differing := (path, Printf.sprintf "line %d:\n    oracle: %s\n    port:   %s" line expected actual) :: !differing in
     List.iter
       (fun path ->
-        let text = read path in
-        let got = reader_strip ~file:(Filename.basename path) text in
+        let got = reader_strip ~file:(Filename.basename path) (read path) in
         let js = path ^ ".strip.js" and refusal = path ^ ".strip.refusal" in
         let oracle_is_refusal = Sys.file_exists refusal in
         let oracle = if oracle_is_refusal then read refusal else if Sys.file_exists js then read js else "(no strip oracle)\n" in
@@ -135,11 +161,10 @@ let () =
           incr matched_text
         | Strip _ when oracle_is_refusal -> incr later_layer
         | Strip got when conversions_erased got = oracle -> incr conversions
-        | Strip _ when List.exists (contains_text text) later_edit_calls -> incr later_edits
         | Strip got -> (
-          match Oracle_compare.first_difference oracle got with
-          | Some (line, expected, actual) -> differs path line expected actual
-          | None -> ())
+          match stray_difference ~got ~oracle with
+          | None -> incr later_edits
+          | Some (line, expected, actual) -> differs path line expected actual)
         | Refusal got -> (
           match Oracle_compare.first_difference oracle got with
           | Some (line, expected, actual) -> differs path line expected actual
@@ -147,7 +172,7 @@ let () =
       all;
     let differing = List.rev !differing in
     Printf.printf
-      "reader strips: %d of %d match (%d strip texts, %d refusals); %d match once the conversions the type rules prove are erased; %d refused by a later layer, %d with another later layer's strip edits, not compared; %d differ\n"
+      "reader strips: %d of %d match (%d strip texts, %d refusals); %d match once the conversions the type rules prove are erased; %d refused by a later layer, not compared; %d differ only on lines calling another later layer's strip edits; %d differ\n"
       !matched (List.length all) !matched_text !matched_refusal !conversions !later_layer !later_edits (List.length differing);
     List.iteri (fun i (path, detail) -> if i < 10 then Printf.printf "  %s, %s\n" path detail) differing;
     if differing <> [] then exit 1

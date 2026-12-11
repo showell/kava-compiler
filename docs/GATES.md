@@ -206,18 +206,21 @@ overlapping) differs before any kind is chosen. The reader is the middle's
 first layer, so the driver puts each other program in one kind, every one
 counted: a match; a match once the conversions the type
 rules prove are erased (U5 writes those); refused by a later layer (the
-oracle refuses what the reader reads: U3 to U6); a later layer's other strip
-edits (the program calls a division, a wrap, kava's search or `.take(`,
-which only U3 and U5 write), not compared; and differs, which fails the
-driver, naming each with its first differing line. The last two kinds are
-read from the program's text, a bound on what the reader alone can be held
-to, not a proof. gates.shale's `READER_STRIPS` holds the summary line
-exactly, so a program moving between kinds fails too; a new unit or a
-middle refresh moves it on purpose. Planted once: the `expect` deletions
-left out of the erasure failed it, three programs named; and a crash in
-`Kava_reader.program` (`ignore (U64.minus 0 1)`) for two programs, one a
-later layer's refusal and one with later edits, failed it, both named as
-broken.
+oracle refuses what the reader reads: U3 to U6), not compared; differs only
+on lines calling a later layer's other strip edits (a division, a wrap,
+kava's search or `.take(`, which only U3 and U5 write, plus the
+`$kava_take` helper strip mode appends: the driver checks the two texts
+have the same lines and that each line where they differ holds such a
+call, so every other line is compared); and differs, which fails the
+driver, naming each with its first differing line. gates.shale's
+`READER_STRIPS` holds the summary line exactly, so a program moving
+between kinds fails too; a new unit or a middle refresh moves it on
+purpose. Planted once each: the `expect` deletions left out of the erasure
+failed it, three programs named; a crash in `Kava_reader.program`
+(`ignore (U64.minus 0 1)`) for two programs, one a later layer's refusal
+and one with later edits, failed it, both named as broken; and one line
+without a call changed in city.kava's oracle (a later-edits program)
+failed it, that line named.
 
 **The policy: a layer's oracle retires once the next layer matches its
 own; the final layer's oracle stays as the end-to-end proof.** An

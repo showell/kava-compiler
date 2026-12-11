@@ -357,8 +357,9 @@ oracles/middle, its strip edits applied as strip mode applies them, against
 kava's `strip` output or refusal. 724 of 1534 match byte for byte (667
 strip texts, 57 refusals); 37 more match once the conversions the type
 rules prove are erased; 712 are refused by a later layer (the reader reads
-them; U3 to U6 refuse); 61 call another later layer's strip edits
-(divisions, wraps, the search, `.take`); 0 differ. It costs about 1 s
+them; U3 to U6 refuse); 61 differ only on lines that call another later
+layer's strip edits (divisions, wraps, the search, `.take`, and the
+`$kava_take` helper), every other line compared; 0 differ. It costs about 1 s
 (0.9 s CPU).
 
 **What U3 needs next.** U3's entries (`KavaOwnership.tree_of`,
