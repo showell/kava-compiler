@@ -195,8 +195,9 @@ before any text is emitted:
   `Crash.`) or a generated binder whose scope holds generated text only
   (`value`, `error`, `repacked`).
 - **Targets OCaml can bind.** A port/names.txt target is emitted as
-  written, so `Names.read` refuses one that is a keyword or no identifier
-  (`Names.is_ocaml_identifier`), naming the file's line.
+  written, so `Names.read` refuses one that is a keyword, no identifier,
+  or primed (`Names.is_rename_target`), naming the file's line: a prime is
+  for generated names alone.
 - **The layout it knows.** Where the translation moves code into a binder's
   scope, the walk does too: in a result position, a match whose branches
   return but one continues the block inside that one branch, so its

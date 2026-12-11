@@ -16,12 +16,13 @@ let keywords =
 
 let is_keyword name = List.mem name keywords
 
-(* Whether OCaml can bind or declare [name] as written: a letter or `_`,
-   then letters, digits, `_` and `'`, and no keyword (`_` alone binds
-   nothing). The emitted text spells a names.txt target as it is. *)
-let is_ocaml_identifier name =
+(* Whether [name] may be a names.txt target, which the emitted text spells
+   as it is: an OCaml identifier (a letter or `_`, then letters, digits and
+   `_`; `_` alone binds nothing), no keyword, and no prime, which
+   generated names alone take (`loop_1'`, translate.ml's `generated_name`). *)
+let is_rename_target name =
   let first_ok = function 'a' .. 'z' | 'A' .. 'Z' | '_' -> true | _ -> false in
-  let rest_ok = function 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9' | '_' | '\'' -> true | _ -> false in
+  let rest_ok = function 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9' | '_' -> true | _ -> false in
   name <> "" && name <> "_" && first_ok name.[0]
   && String.for_all rest_ok name
   && not (is_keyword name)
@@ -33,9 +34,9 @@ let read path =
       let line = String.trim line in
       if line <> "" && line.[0] <> '#' then
         match String.split_on_char ' ' line |> List.filter (fun w -> w <> "") with
-        | [ roc; ocaml ] when is_ocaml_identifier ocaml -> Hashtbl.replace renames roc ocaml
+        | [ roc; ocaml ] when is_rename_target ocaml -> Hashtbl.replace renames roc ocaml
         | [ _; ocaml ] ->
-          Tool_output.malformed "%s:%d: %S renames to %S, which OCaml can't bind (a keyword, or not an identifier)" path (index + 1) line ocaml
+          Tool_output.malformed "%s:%d: %S renames to %S, which a names.txt target can't be (a keyword, a prime, or not an identifier)" path (index + 1) line ocaml
         | _ -> Tool_output.malformed "%s:%d: not `RocName ocaml_name`: %S" path (index + 1) line)
     (Tool_output.read_lines path);
   { renames }

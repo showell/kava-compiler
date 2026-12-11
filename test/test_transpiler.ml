@@ -926,7 +926,8 @@ let () =
   in
   check "a names.txt target that is a keyword is refused" (names_file "# a comment\nM.f:$a type\n");
   check "one that is not an identifier is refused" (names_file "M.f:$a state-2\n");
-  check "a plain target, a primed one and a constructor are read" (not (names_file "M.f:$a type_\nM.g:$b state'\nList.find_first.NotFound No_match\n"));
+  check "a primed one, which generated names alone take, is refused" (names_file "M.f:$z loop_1'\n");
+  check "a plain target and a constructor are read" (not (names_file "M.f:$a type_\nM.g:$b loop_1\nList.find_first.NotFound No_match\n"));
   (* The unqualified names the emitter's templates call. Every string
      literal of translate.ml, loops.ml and equality.ml is read, and each
      lowercase name in it in a call's place (before ` (` or ` %`, or at a
