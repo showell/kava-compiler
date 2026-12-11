@@ -21,11 +21,11 @@
 -- written to OUT_ML as its snake-case .ml (TokenLines -> token_lines.ml),
 -- and the run's shape census to OUT_ML/census.txt.
 --
--- main.exe writes into RUN/staged, never into OUT_ML directly. Then the
+-- main.exe writes into RUN_DIR/staged, never into OUT_ML directly. Then the
 -- names check (docs/PLAN.md, "Checking the emitted OCaml"; the only guard
 -- against a name capture, docs/GATES.md): OUT_ML's .ml files with the
 -- staged ones over them (a full run, with no `modules`: the staged ones
--- alone) are built in RUN/check with the support library and their
+-- alone) are built in RUN_DIR/check with the support library and their
 -- context, and driver/check_names.exe holds every identifier in them to
 -- the .names table main.exe wrote beside each. Only when the check passes
 -- are the staged files copied into OUT_ML (a full run replaces its .ml and
@@ -66,16 +66,32 @@ const CONTEXT = arg("context", "")
 -- This `out`'s own folder under OUT, named for OUT_ML as spelled, so runs
 -- into two outs from one checkout (gates.shale's fresh/ and generated/)
 -- never share a tool output, a staging folder or a backup.
-const RUN = OUT .. "/out-" .. re_replace(OUT_ML, "[^A-Za-z0-9]+", "-")
+-- Keyed by the out as spelled and by `scratch=`: a run under another key
+-- (`out=repos:.../generated`, another scratch) doesn't see an unfinished
+-- copy-in of this one. The folders under OUT/out mirror the out's path,
+-- each part escaped (`_` as `_u`, `.` as `_p`, `:` as `_c`, any other but
+-- a letter, digit or `-` as `_x`), so two spellings never share a folder
+-- and no part grows past a name's length.
+function escaped_parts(s)
+  local parts = {}
+  for part in split(s, "/") do
+    local t = re_replace(part, "_", "_u")
+    t = re_replace(t, "\\.", "_p")
+    t = re_replace(t, ":", "_c")
+    push(parts, re_replace(t, "[^A-Za-z0-9_-]", "_x"))
+  end
+  return join(parts, "/")
+end
+const RUN_DIR = OUT .. "/out/" .. escaped_parts(OUT_ML)
 -- What main.exe writes this run, before the names check passes.
-const STAGED = RUN .. "/staged"
+const STAGED = RUN_DIR .. "/staged"
 -- OUT_ML's files with the staged ones over them: what the check holds.
-const CANDIDATE = RUN .. "/candidate"
+const CANDIDATE = RUN_DIR .. "/candidate"
 -- OUT_ML's files as they were before the copy-in, and the mark that a
 -- copy-in began and hasn't ended: a run that finds the mark (the last one
 -- stopped part-way, a full disk or a budget) puts the backup back first.
-const BACKUP = RUN .. "/backup"
-const COPYING = RUN .. "/copy-in-unfinished"
+const BACKUP = RUN_DIR .. "/backup"
+const COPY_UNFINISHED = RUN_DIR .. "/copy-in-unfinished"
 
 -- The tool's first line, which must name the pinned Roc.
 function check_header(tool, out, words, pin)
@@ -103,7 +119,7 @@ end
 -- Builds CANDIDATE with its context and runs the names check on it (see
 -- the header); stops the run on a build failure or a mismatch.
 function build_and_check_names()
-  local build = RUN .. "/check"
+  local build = RUN_DIR .. "/check"
   if exists(build) then remove_tree(build) end
   mkdir(build .. "/roc")
   mkdir(build .. "/port")
@@ -192,6 +208,15 @@ function copy_in(full)
 end
 
 function main()
+  -- First of all, before anything reads OUT_ML (a full run takes its module
+  -- list from it): a copy-in the last run left unfinished is undone.
+  mkdir(RUN_DIR)
+  mkdir(OUT_ML)
+  if exists(COPY_UNFINISHED) then
+    print("transpile: the last run's copy into " .. OUT_ML .. " stopped part-way; putting back its files as they were before it, from " .. BACKUP)
+    restore_backup()
+    remove(COPY_UNFINISHED)
+  end
   local modules = split(MODULES, ",")
   if MODULES == "" then modules = generated_modules() end
   if #modules == 0 then
@@ -201,20 +226,13 @@ function main()
   local pin = trim(read(SOURCE .. "/roc-version"))
   local roc_types = ROC_TYPES_DIR .. pin .. "/bin/roc-types"
   if not exists(roc_types) then fail(WHO .. ": no roc-types for the pinned Roc " .. pin .. " at " .. roc_types) end
-  mkdir(RUN)
-  mkdir(OUT_ML)
-  if exists(COPYING) then
-    restore_backup()
-    remove(COPYING)
-    print("transpile: the last run's copy into " .. OUT_ML .. " stopped part-way; its files are as they were before it")
-  end
   fresh_folder(STAGED)
   local built = run({"dune", "build", "--root", ".", "./transpiler/main.exe"}, {timeout_ms = 300000, tail = 40, nice = 19})
   if built.code ~= 0 then print(built.out) fail(WHO .. ": dune build failed") end
   local types = run({real(roc_types), real(SOURCE .. "/" .. APP)}, {timeout_ms = 300000, whole = 200000000, nice = 19})
   if types.code ~= 0 then print(sub(types.out, 1, 4000)) fail(WHO .. ": roc-types refused " .. APP) end
   check_header("roc-types", types.out, "roc-types 1", pin)
-  replace(RUN .. "/app.types", types.out)
+  replace(RUN_DIR .. "/app.types", types.out)
   -- One flat file holds every module of the run, so the transpiler can
   -- follow calls between them from the entry points.
   local paths = {}
@@ -241,7 +259,7 @@ function main()
   local flat = run({real(ROC_AST), "--flat"}, {stdin = join(paths, "\n") .. "\n", timeout_ms = 60000, whole = 200000000})
   if flat.code ~= 0 then print(sub(flat.out, 1, 4000)) fail(WHO .. ": roc-ast refused a module") end
   check_header("roc-ast", flat.out, "roc-ast flat 1", pin)
-  replace(RUN .. "/run.flat", flat.out)
+  replace(RUN_DIR .. "/run.flat", flat.out)
   for m in modules do
     local snake = lower(re_replace(m, "([a-z0-9])([A-Z])", "\\1_\\2"))
     if real(OUT_ML) == real("generated") and exists("compiler/" .. snake .. ".ml") then
@@ -250,8 +268,8 @@ function main()
   end
   -- One run of the transpiler over the whole layer: it writes each target
   -- module with no refusal, and equality.ml when the cut-over modules need one.
-  local r = run({"dune", "exec", "--root", ".", "--no-build", "transpiler/main.exe", "--", real(RUN .. "/run.flat"),
-    real(RUN .. "/app.types"), real(PORT), pin, real(STAGED), join(cut_over, ","), join(modules, ",")}, {timeout_ms = 120000, tail = 100000})
+  local r = run({"dune", "exec", "--root", ".", "--no-build", "transpiler/main.exe", "--", real(RUN_DIR .. "/run.flat"),
+    real(RUN_DIR .. "/app.types"), real(PORT), pin, real(STAGED), join(cut_over, ","), join(modules, ",")}, {timeout_ms = 120000, tail = 100000})
   print(r.out)
   if r.code ~= 0 then fail(WHO .. ": the transpiler wrote nothing for some module (above); " .. OUT_ML .. " is unchanged, what it wrote is in " .. STAGED) end
   -- The shape census, one ranked list per run, beside the .ml files it
@@ -275,17 +293,17 @@ function main()
   build_and_check_names()
   -- Checked: the staged files join OUT_ML (and, in a full run, replace its
   -- .ml and .names), all or none: a copy that stops part-way is undone,
-  -- here or, if the run itself stopped, by the next run (COPYING).
+  -- here or, if the run itself stopped, by the next run (COPY_UNFINISHED).
   fresh_folder(BACKUP)
   for p in glob(OUT_ML .. "/*") do if not is_dir(p) then copy(p, BACKUP .. "/" .. basename(p)) end end
-  replace(COPYING, "a copy into " .. OUT_ML .. " began\n")
+  replace(COPY_UNFINISHED, "a copy into " .. OUT_ML .. " began\n")
   local copied = attempt(copy_in, full)
   if not copied.ok then
     restore_backup()
-    remove(COPYING)
+    remove(COPY_UNFINISHED)
     fail(WHO .. ": the copy into " .. OUT_ML .. " stopped part-way (" .. copied.error .. "); its files are as they were, the output is in " .. STAGED)
   end
-  remove(COPYING)
+  remove(COPY_UNFINISHED)
   print("transpile: the names check passed; " .. STAGED .. "'s files copied into " .. OUT_ML)
   return nil
 end
