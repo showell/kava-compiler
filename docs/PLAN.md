@@ -225,6 +225,71 @@ before any text is emitted:
   var-against-var collisions, and reported one per definition.
   Var_shadows_name and Var_renamed_onto_name folded into Name_collision.
 
+### Checking the emitted OCaml (a design, not built; for the owner's decision)
+
+The rule above checks a *model* of the emitter's scoping. Any read or binder
+the emitter writes on its own (a loop call, a fold's result, `ref`, a
+derived `_is_eq`) escapes it until the model learns it, and seven reviews in
+a row found one. The alternative is to check the output, which is
+translation validation.
+
+- **What the compiler already gives.** dune builds with `-bin-annot`, so
+  the harness's build of the generated modules leaves a `.cmt` for each.
+  compiler-libs (`Cmt_format.read_cmt`, then `Tast_iterator`) gives every
+  `Texp_ident` with its `Path`. A `Pident` carries a unique `Ident.t`, the
+  same one its binder's `Tpat_var` or `Tpat_alias` carries, and the
+  binder's `loc`. So OCaml's own resolution can be read, exactly.
+- **Provenance.** Every name the emitter writes goes through one function,
+  `emit_name ~provenance spelling`, where provenance is `Roc binder <node
+  id>`, `Roc read of <node id>`, `Module <M.x>`, `Generated <kind>` or
+  `Library`. The function writes a sentinel, and the module's final
+  assembly replaces each sentinel with its spelling while recording `byte
+  offset -> provenance` in a side table (`<module>.names`). The .ml stays
+  byte-identical. Comment markers would change the text and bloat it, so I
+  rejected them. One spelling function is also the cure for the walk's
+  copied dispatch.
+- **Roc's resolution.** This is still a model, but a small one. Roc's
+  scoping is plain lexical (parameters, patterns, lets, vars to the block's
+  end), and the walk already computes it, minus all of the OCaml layout
+  knowledge. Roc's own canonical resolution (Can) would be better, but
+  neither roc-ast nor roc-types exports it today. Exporting it is a Roc-side
+  change, worth asking about upstream.
+- **The check.** Every `Texp_ident` must have a provenance, and a local
+  one with none fails: that is what makes it complete by construction.
+  - A Roc read must reach the binder that Roc's resolution names.
+  - A `Module M.x` read must reach M's top-level `x`.
+  - A generated read must reach a generated binder or a library path.
+  - No Roc-sourced read may reach a generated binder.
+  - `not`, `ref` and `raise` must reach `Stdlib`.
+- **Cost.** About 40 template sites move to `emit_name`, plus 150 to 200
+  lines for the sentinel table and a `driver/check_names.exe` on
+  compiler-libs. Gate time: a second small exe in the harness's dune build,
+  and under 1 s to read eight .cmt files, so about 2 s on its 12 s.
+- **What it deletes.** In `name_resolution`: the continuing-branch layout,
+  `walk_loop_body`, the OCaml spellings and `in_roc_scope`. Also the
+  module-level check, the `*_is_eq` rule, the reserved-values scan test and
+  the hand list it guards. What stays: Var_shadows_var (a Roc-side rule),
+  `Names.read`'s target checks (an earlier, clearer error), and
+  `generated_name`'s priming (it keeps the text valid; the check proves
+  it).
+- **Risks.**
+  - It checks what the harness builds: the eight corpus modules. Unit
+    tests' synthetic trees would need an in-process typecheck of a
+    snippet against the support library's `.cmi`s (doable, but the
+    biggest unknown).
+  - A capture that breaks typing shows up as a build error, not a named
+    refusal. That is loud, but less precise.
+  - Refusal moves from translate time to gate time.
+  - compiler-libs' Typedtree changes between OCaml releases; the toolchain
+    is pinned.
+  - The `emit_name` migration is one large diff, and a template missed in
+    it is caught only when the harness reaches it.
+- **Recommendation.** Build it, but beside the walk first. Make P1 to P5
+  of round 7 harness fixtures, and have the check catch each of them and
+  every earlier review's repro. Only then delete the model's layout
+  knowledge. Keep the walk's Roc-side resolution as the oracle until Roc
+  exports its own.
+
 ## The support library
 
 `lib/` is Roc's builtins with Roc's meanings, written by hand and tested on
