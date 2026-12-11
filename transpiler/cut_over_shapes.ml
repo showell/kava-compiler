@@ -254,15 +254,39 @@ let declares_type text name =
         match after name rest with Some tail -> String.trim tail = "" || (String.trim tail).[0] = '=' | None -> false))
     (String.split_on_char '\n' text)
 
-(* The cut-over modules whose named types must still be declared (main.ml
-   checks them with [declares_type]): those a target imports, directly or
-   through another module, since generated code can name only those types.
-   [imports_of] gives a module's imports. A cut-over module no target
-   imports (the parser, for Resolve) is free to drop or rename its own. *)
-let checked_modules ~imports_of ~cut_over ~targets =
-  let rec imported_from seen = function
-    | [] -> seen
-    | name :: rest -> if List.mem name seen then imported_from seen rest else imported_from (name :: seen) (imports_of name @ rest)
+(* The types generated code can name, each qualified (`Ast.Program`): those
+   [roots] name, each root a type and the module it is written in, and every
+   type the declaration of one of them names in turn, to a fixed point.
+   [declaration_of] gives a qualified type's module and definition. The
+   roots are the targets' own declarations and annotations and the
+   annotations of the cut-over functions they call (main.ml), so only those
+   of a cut-over module's types must still be declared by its hand OCaml
+   ([declares_type]): a type the run names inside the parser's own functions
+   (Parser.assigning_error), which U3 reaches through `Parser.program_of`,
+   is no type U3's code can write. *)
+let nameable_types ~declaration_of (roots : (string * type_expression) list) =
+  let seen = Hashtbl.create 64 in
+  let order = ref [] in
+  let rec visit ~module_name (t : type_expression) =
+    let visit_all = List.iter (visit ~module_name) in
+    let name n =
+      let q = Equality.qualify ~module_name n in
+      if String.contains q '.' && not (Hashtbl.mem seen q) then begin
+        Hashtbl.replace seen q ();
+        order := q :: !order;
+        match declaration_of q with Some (m, definition) -> visit ~module_name:m definition | None -> ()
+      end
+    in
+    match t.shape with
+    | Type_name n -> name n
+    | Type_apply { constructor; arguments } ->
+      name constructor;
+      visit_all arguments
+    | Type_function { parameters; result } -> visit_all (parameters @ [ result ])
+    | Type_record fields -> visit_all (List.map (fun (f : record_field_type) -> f.field_type) fields)
+    | Type_tag_union tags -> visit_all (List.concat_map (fun (g : tag_type) -> g.payload_types) tags)
+    | Type_tuple items -> visit_all items
+    | Type_variable _ | Unread_type _ -> ()
   in
-  let imported = imported_from [] (List.concat_map imports_of targets) in
-  List.filter (fun name -> List.mem name imported) cut_over
+  List.iter (fun (module_name, t) -> visit ~module_name t) roots;
+  List.rev !order

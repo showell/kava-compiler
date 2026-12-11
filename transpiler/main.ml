@@ -188,29 +188,75 @@ let run ~flat_path ~types_path ~port_folder ~hand_folder ~roc_version ~out_folde
         prepared pruned,
       dead_tags )
   in
-  (* A type the run names in a cut-over module that a target imports must
-     still be declared by that module's hand-owned OCaml, under the name
-     names.txt gives it (Cut_over_shapes.checked_modules says which). *)
-  let imports_of name =
-    match List.find_opt (fun (_, (m : Syntax.roc_module), _, _) -> m.module_name = name) read with Some (_, m, _, _) -> m.imports | None -> []
+  (* A type the run names in a cut-over module that generated code can name
+     must still be declared by that module's hand-owned OCaml, under the name
+     names.txt gives it (Cut_over_shapes.nameable_types says which: those the
+     targets' types and annotations reach, and the annotations of the
+     cut-over functions they call). *)
+  let nameable =
+    let final_of name =
+      List.find_map (fun (_, _, (final : Syntax.roc_module), _, _, _, _, _, _) -> if final.module_name = name then Some final else None) prepared
+    in
+    let declaration_of qualified =
+      let m = Cut_over_shapes.module_of qualified in
+      let base = String.sub qualified (String.length m + 1) (String.length qualified - String.length m - 1) in
+      Option.bind (final_of m) (fun (final : Syntax.roc_module) ->
+          List.find_map
+            (fun (d : Syntax.type_declaration) -> if d.type_name = base then Some (m, d.definition) else None)
+            final.type_declarations)
+    in
+    let annotation_of (module_name, name) =
+      Option.bind (final_of module_name) (fun (final : Syntax.roc_module) ->
+          List.find_map
+            (fun (d : Syntax.definition) -> if d.definition_name = name then Option.map (fun a -> (module_name, a)) d.annotation else None)
+            final.definitions)
+    in
+    let roots =
+      List.concat_map
+        (fun (l : Reachability.layer_module) ->
+          if not (List.mem l.roc_module.module_name targets) then []
+          else
+            match final_of l.roc_module.module_name with
+            | None -> []
+            | Some final ->
+              List.map (fun (d : Syntax.type_declaration) -> (final.module_name, d.definition)) final.type_declarations
+              @ List.filter_map (fun (d : Syntax.definition) -> Option.map (fun a -> (final.module_name, a)) d.annotation) final.definitions
+              @ List.filter_map annotation_of
+                  (List.concat_map
+                     (fun (d : Syntax.definition) ->
+                       if is_reachable l.roc_module.module_name d.definition_name then
+                         List.filter (fun (m, _) -> List.mem m cut_over) (Reachability.edges layer l d)
+                       else [])
+                     l.roc_module.definitions))
+        layer
+    in
+    Cut_over_shapes.nameable_types ~declaration_of roots
   in
-  let checked = Cut_over_shapes.checked_modules ~imports_of ~cut_over ~targets in
-  List.iter
-    (fun (_, (whole : Syntax.roc_module), _, named, _, _, _, _, _) ->
-      if List.mem whole.module_name checked then begin
-        let path = Filename.concat hand_folder (Names.snake_case whole.module_name ^ ".ml") in
-        if not (Sys.file_exists path) then Tool_output.malformed "%s is a cut-over module with no %s" whole.module_name path;
-        let text = In_channel.with_open_bin path In_channel.input_all in
-        List.iter
-          (fun (d : Syntax.type_declaration) ->
-            let ocaml = Names.type_name names d.type_name in
-            (* An option in the hand code (port/cut_over_shapes.txt) is no declared type. *)
-            if not (List.mem (whole.module_name ^ "." ^ d.type_name) shapes.Cut_over_shapes.option_unions) && not (Cut_over_shapes.declares_type text ocaml) then
-              Tool_output.malformed "%s.%s (named for %s) is named %s, which %s does not declare: rename it there, or give port/names.txt its new name"
-                whole.module_name d.type_name (Option.value d.named_for ~default:"a place") ocaml path)
-          named
-      end)
-    prepared;
+  let undeclared =
+    List.concat_map
+      (fun (_, (whole : Syntax.roc_module), _, named, _, _, _, _, _) ->
+        if not (List.mem whole.module_name cut_over) then []
+        else begin
+          let path = Filename.concat hand_folder (Names.snake_case whole.module_name ^ ".ml") in
+          if not (Sys.file_exists path) then Tool_output.malformed "%s is a cut-over module with no %s" whole.module_name path;
+          let text = In_channel.with_open_bin path In_channel.input_all in
+          List.filter_map
+            (fun (d : Syntax.type_declaration) ->
+              let ocaml = Names.type_name names d.type_name in
+              (* An option in the hand code (port/cut_over_shapes.txt) is no declared type. *)
+              let qualified = whole.module_name ^ "." ^ d.type_name in
+              if (not (List.mem qualified nameable)) || List.mem qualified shapes.Cut_over_shapes.option_unions || Cut_over_shapes.declares_type text ocaml then None
+              else
+                Some
+                  (Printf.sprintf "%s.%s (named for %s) is named %s, which %s does not declare" whole.module_name d.type_name
+                     (Option.value d.named_for ~default:"a place") ocaml path))
+            named
+        end)
+      prepared
+  in
+  if undeclared <> [] then
+    Tool_output.malformed "types the run names in cut-over modules that their hand OCaml no longer declares (rename each there, or give port/names.txt its new name):\n  %s"
+      (String.concat "\n  " undeclared);
   (* The run's declared types, each anonymous one named: one list everywhere. *)
   let declared =
     Equality.declared_types

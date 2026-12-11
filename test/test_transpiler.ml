@@ -1665,14 +1665,23 @@ let () =
   check "a parameterized type is found" (Cut_over_shapes.declares_type ocaml "parsed");
   check "a type renamed by hand is refused" (not (Cut_over_shapes.declares_type ocaml "case_test"));
   check "a prefix of a declared name is no declaration" (not (Cut_over_shapes.declares_type ocaml "switch_case"));
-  (* Which cut-over modules are checked: those a target imports, directly or
-     through another, never one no target imports. *)
-  let imports_of = function "Resolve" -> [ "Ast"; "ScopeLayout" ] | "ScopeLayout" -> [ "Lexer" ] | "Parser" -> [ "Ast"; "ParserBasics" ] | _ -> [] in
-  let checked = Cut_over_shapes.checked_modules ~imports_of ~cut_over:[ "Ast"; "Lexer"; "Parser"; "ParserBasics" ] ~targets:[ "Resolve" ] in
-  check "a cut-over module a target imports is checked" (List.mem "Ast" checked);
-  check "one it imports through another is checked" (List.mem "Lexer" checked);
-  check "a cut-over module no target imports is not" (not (List.mem "Parser" checked));
-  check "nor one only it imports" (not (List.mem "ParserBasics" checked));
+  (* Which named types generated code can name: those the roots name, and
+     what their declarations name in turn; never a type only a cut-over
+     function's body names (Parser.assigning_error, reached through
+     Parser.program_of). *)
+  let declarations =
+    [ ("Ast.Program", ("Ast", node (Type_name "Block")));
+      ("Ast.Block", ("Ast", node (Type_record [ { field_name = "at"; field_type = node (Type_name "Lexer.TokenPlace") } ])));
+      ("Parser.assigning_error", ("Parser", node (Type_tag_union [ { tag_name = "NotAssignment"; payload_types = [] } ]))) ]
+  in
+  let nameable =
+    Cut_over_shapes.nameable_types ~declaration_of:(fun q -> List.assoc_opt q declarations)
+      [ ("K", node (Type_function { parameters = [ node (Type_name "Str") ]; result = node (Type_apply { constructor = "Try"; arguments = [ node (Type_name "Ast.Program"); node (Type_name "Lexer.Fault") ] }) })) ]
+  in
+  check "a type a root names is nameable" (List.mem "Ast.Program" nameable && List.mem "Lexer.Fault" nameable);
+  check "one its declaration names, through an unqualified own name, is too" (List.mem "Ast.Block" nameable && List.mem "Lexer.TokenPlace" nameable);
+  check "near miss: a type only a cut-over function's body names is not" (not (List.mem "Parser.assigning_error" nameable));
+  check "a builtin is no module's type" (not (List.mem "Str" nameable) && not (List.mem "K.Str" nameable));
   (* Totality (totality.ml): which functions never raise, each case beside
      its near miss. *)
   let call ?(qualifier = Some "M") name arguments = node (Call { callee = node (Variable { qualifier; base = name }); arguments }) in
