@@ -313,10 +313,11 @@ function main()
   end
   print(texts_line.text .. " (" .. texts.ms .. " ms)")
   -- The middle layers' oracles (scripts/middle_oracles_gate.shale): their
-  -- digest, the stated refusals, the counts, the `kava-found 1` printer's
-  -- hash and each `.found` held to kava's strip refusal (docs/MIDDLE.md);
-  -- the reader strips below compare the OCaml with them. Its freshness
-  -- line warns and never fails.
+  -- digest, the stated refusals, the counts and format, the `kava-found 1`
+  -- printer's hash and steps, and each `.found` refusal held to kava's
+  -- strip refusal (docs/MIDDLE.md). The reader strips below compare the
+  -- OCaml with the strip and checked outputs; no OCaml reads `.found` yet.
+  -- Its freshness line warns and never fails.
   local middle = run({"shale", "scripts/middle_oracles_gate.shale"}, {timeout_ms = 120000, tail = 40})
   if middle.ended ~= "exit" or middle.code ~= 0 then
     print(middle.out)

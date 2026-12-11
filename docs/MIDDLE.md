@@ -136,6 +136,42 @@ take-calls <TAB> <n>        then n lines   take-call <TAB> <i> <TAB> <line> <TAB
 or a line break stops the printer (none in the corpus does). Every line
 ends with `\n`.
 
+**What holds the printer to kava.** Its steps are a copy of
+`KavaProgram.read`'s. Three checks hold the copy, and one case is left
+open:
+
+- *The calls*: the refresh and the gate compare the printer's calls with
+  `KavaProgram.read`'s up to `found_in`, in order, from the two texts
+  (scripts/found_format.shale's `printer_steps_drift`). A dropped, added
+  or swapped step fails; the calls' arguments are not compared.
+- *Against `read` itself*: the printer also calls `KavaProgram.read` and
+  crashes, stopping the refresh, unless a program `read` accepts has
+  exactly `read`'s `found`, and a program the steps refuse is refused by
+  `read` with the same fault. Planted, this alone caught a dropped step on
+  few programs (dropping `ghosts`: 0 of the 4 refused there; `defaults`:
+  0 of 39), which is why the calls are compared too.
+- *Against kava strip*: the gate holds each `.found` refusal to the
+  program's `.strip.refusal`, byte for byte, and gives every stripped
+  program a Found.
+- *Open*: a program `read` refuses after `found_in` (570 of the 1335
+  Founds) has the steps' Found alone, checked by nothing in kava. The cure
+  is a Roc change: one prefix function in kava (`found_of`, say) that
+  `read` itself calls and the printer calls, so the steps have one home.
+
+**How much of the rules the Found oracles exercise.** Only 19 of the 1335
+Founds hold any item (at roc-js-interpreter 9dd69e88), 8 of them in
+programs kava refuses later, so 11 are checked against `read`:
+
+| Items | Programs |
+|---|---|
+| moves | kava/lib/raster, kava/tests/{appends, bank/bank, bank/ids, owned}, playground shopping_cart_ownership; refused later: canvas campfire/raster_wasm, queens/queens_wasm |
+| appends | kava/tests/{appends, compile/ownership, owned}, playground shopping_cart_ownership, x86/tests/kava/boxed-owned; refused later: kava/tests/cost/owned |
+| takes and take-calls (always paired) | kava/tests/{containers, loop-take, map-entries, trap-take-missing}; refused later: four of kava/tests/refused |
+
+No benchmark, wasm/tests or squares program has an item, and only one
+x86/tests program does. A U3 compare that says "N of N match" rests mostly
+on four zero counts.
+
 **The corpus**: every `.kava` of the folders `oracles/MANIFEST` already
 names (kava/tests, benchmark_kava_programs, canvas, kava/lib,
 benchmark_races/squares), plus `playground_kava_programs` (20),
@@ -401,7 +437,7 @@ needs Ast's reshaping (options, OCaml lists, renamed fields), the
 section-4 refusals of U3's kind (`return` in lambdas, Walk's dispatcher)
 return, and its oracle is `kava-found 1` (section 3), written by
 `oracles/roc/FoundLines.roc` into each program's `.found` beside its
-strip and checked outputs (at roc-js-interpreter c77f4c92: 1335 Found, 199
+strip and checked outputs (at roc-js-interpreter 9dd69e88: 1335 Found, 199
 refused, of which 67 by U3's steps: tree 20, expects 7, found 40). The compare above grows as U3 lands: `.take(` and the
 ownership refusals move from "later layer" to compared.
 

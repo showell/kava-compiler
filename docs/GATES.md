@@ -176,11 +176,11 @@ decorators" (the gate failed: "matches ... equally: make one more
 specific").
 
 Then **the middle layers' oracles** (`scripts/middle_oracles_gate.shale`,
-about 0.8 s; the `.found` checks are 0.3 s of it) (docs/MIDDLE.md): kava's
-`strip` and `checked` output, or its refusal, and the `kava-found 1`
-oracle, for each `.kava` program of the corpus, written by `scripts/refresh_middle_oracles.shale` into
-`oracles/middle/` (oracles/README.md). Five checks, each planted by hand
-when written:
+about 0.5 s, most of it two walks of `oracles/middle/programs`)
+(docs/MIDDLE.md): kava's `strip` and `checked` output, or its refusal, and
+the `kava-found 1` oracle, for each `.kava` program of the corpus, written
+by `scripts/refresh_middle_oracles.shale` into `oracles/middle/`
+(oracles/README.md). Six checks, each planted by hand when written:
 - *The digest*: `driver/oracle_digest.exe` over `oracles/middle/programs`
   must give the MANIFEST's `files` and `digest` (planted: a line appended
   to one `.checked.js`; failed, naming the refresh).
@@ -195,22 +195,33 @@ when written:
   the digest made to agree, failed naming the program; `strip-js` misstated
   in the MANIFEST, failed naming both counts). They count each program's
   `.found` too (one a program; Found, and refused per step, as the
-  MANIFEST's `found-found` and `found-refused` lines say; planted: a
-  stripped program's `.found` made a refusal, digest check off, failed
-  naming both counts).
+  MANIFEST's `found-found` and `found-refused` lines say), and read each
+  back by the format (scripts/found_format.shale: a refusal's one line of
+  five fields; a Found's four sections in order, each count its items,
+  numbered 0 to n-1, of the format's fields), which the refresh also
+  checks before it writes one (planted: a stripped program's `.found` made
+  a refusal, digest check off, failed naming both counts; the format's own
+  first run caught its author's miscount of an append's fields).
 - *The found printer*: `oracles/roc/FoundLines.roc`'s git hash is the
   MANIFEST's `printer` line, so the `.found` oracles are the committed
-  printer's output; an edit without a refresh fails.
-- *Found agrees with kava*: the printer writes `KavaProgram.read`'s steps up
-  to `found_in` again, so each `.found` refusal, rebuilt as kava's line,
-  must be its program's `.strip.refusal` byte for byte, and every program
-  kava strips must have a Found. This holds the printer's steps and their
-  order to kava's own, on every program, a stronger check than the stated
-  refusals alone (planted: a `kava/tests/refused` program's `.found` why
-  rewritten, digest check off; failed, naming both texts).
-Its freshness line warns, never fails, when kava/roc, js/roc, roc-version
-or a corpus folder differs between the MANIFEST's commit and
-roc-js-interpreter's local master.
+  printer's output; the refresh refuses a printer with uncommitted changes
+  (planted: a line added to the printer; failed, naming the refresh).
+- *The found steps*: the printer's calls are `KavaProgram.read`'s up to
+  `found_in` at the MANIFEST's commit, in order, but for three that can't
+  refuse there; the arguments are not compared (planted: `ghosts` dropped
+  and committed; the refresh stopped before it built).
+- *Found agrees with kava strip*: each `.found` refusal, rebuilt as kava's
+  line, must be its program's `.strip.refusal` byte for byte, and every
+  program kava strips must have a Found (planted: a `kava/tests/refused`
+  program's `.found` why rewritten, digest check off; failed, naming both
+  texts). A Found's contents are not held here: the printer holds each
+  against `KavaProgram.read`'s `found` as it runs, for the programs `read`
+  accepts; for one `read` refuses after `found_in`, nothing does
+  (docs/MIDDLE.md, "What holds the printer to kava").
+Its freshness line warns, never fails, when a watched folder (kava/roc,
+js/roc, native/platform, roc-version) or a corpus folder differs between
+the MANIFEST's commit and roc-js-interpreter's local master. Its read
+budget (50,000) holds about 2,500 programs; past that it needs raising.
 
 Then **the reader strips** (`driver/compare_reader_strips.exe`, about 1 s),
 the middle's end-to-end compare for its one written unit, U1+U2
