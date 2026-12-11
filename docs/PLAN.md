@@ -502,6 +502,40 @@ translation validation.
   knowledge. Keep the walk's Roc-side resolution as the oracle until Roc
   exports its own.
 
+### Run-wide decisions (known action at a distance)
+
+Two of the transpiler's shape decisions are made once a run, keyed by a
+name, not per function. A function written in one module can then change
+the OCaml of another module it never calls. Either change is a build
+error, never a silent wrong answer, but it lands in whichever lane added
+the function, though that lane never touched the module that changed.
+
+- **A lone error tag's option** (transpiler/options.ml, `decide`'s
+  `option_error_tags`). A `Try(ok, [Tag])` is `ok option` only if no use
+  anywhere in the run keeps it a result. One such use (a `?`, a method or
+  an operator reading the value, a method's result given as the
+  function's own, and so on) turns every `Try` with that error tag into a
+  result, in every module. U3's KavaOwnershipPaths.tracked_of did this to
+  `NotFound`, and so changed U2's KavaReaderExpects.joined_line. Each run
+  prints the decision and the use that made it:
+
+      optional error declined: NotFound: a method's result is the function's result (in KavaOwnershipPaths.tracked_of); so every Try whose error is NotFound alone, in every module of the run, stays a result
+
+  A tag that flips moves from an `optional error:` line to an `optional
+  error declined:` line (or back), so a lane compares these lines with the
+  last run's before it looks at a generated diff. The cure is to decide
+  per function result (the function's own Try), not per tag. That is not
+  built.
+- **A string builder** (transpiler/string_builders.ml). A Str field is a
+  builder only if no record of the run with the same field name reads it
+  or prepends to it. So `AstLines.Lines.out`, printed for the Roc-shaped
+  tree gate, is a plain Str, because KavaOwnershipTypes.Pass also has an
+  `out`. The marker on the field says so (`string-builder-declined: its
+  field name is shared with KavaOwnershipTypes.Pass`). Its cost: the
+  generated printer is quadratic in a tree's lines, about 6 s on the
+  corpus where the hand printer takes 0.5 s (docs/GATES.md, the Roc-shaped
+  trees).
+
 ## The support library
 
 `lib/` is Roc's builtins with Roc's meanings, written by hand and tested on

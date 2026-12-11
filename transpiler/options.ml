@@ -136,14 +136,19 @@ let lone_error_tag (c : Checked_type.t option) =
    builtin or a cut-over module's hand OCaml reading the value, or Ok or Err
    passed as a function, would read or write it as a result. [run_modules]
    are the modules the run translates (a call qualified by another is a
-   builtin's or hand OCaml's). *)
-let uses_keeping_result ~run_modules (index : Checked_types.index) (definitions : definition list) =
+   builtin's or hand OCaml's). Each why names the function it is in
+   ([module_name]'s): the decision is the tag's for the whole run, so the
+   report must say which function made it (docs/PLAN.md, "Run-wide
+   decisions"). *)
+let uses_keeping_result ~run_modules ~module_name (index : Checked_types.index) (definitions : definition list) =
   let typed (e : expression) = lone_error_tag (Option.bind e.span (Checked_types.expression_type index)) in
   let pattern_typed (p : pattern) = lone_error_tag (Option.bind p.span (Checked_types.pattern_type index)) in
   let found = ref [] in
-  let note tag why = match tag with Some t -> found := (t, why) :: !found | None -> () in
+  let within = ref "" in
+  let note tag why = match tag with Some t -> found := (t, why ^ " (in " ^ !within ^ ")") :: !found | None -> () in
   List.iter
     (fun (d : definition) ->
+      within := module_name ^ "." ^ d.definition_name;
       let callees =
         List.filter_map (fun (e : expression) -> match e.shape with Call { callee; _ } -> Some callee.id | _ -> None) (Reachability.subexpressions d.definition_value)
       in
@@ -248,7 +253,7 @@ let decide ~cut_over_options ~compared ~cut_over ~(modules : (roc_module * Check
   (* The modules whose functions are translated with the run: a call into a
      cut-over one is hand OCaml, which takes a result. *)
   let run_modules = List.filter (fun n -> not (List.mem n cut_over)) (List.map (fun ((m : roc_module), _, _) -> m.module_name) modules) in
-  let uses = List.concat_map (fun (_, index, reached) -> uses_keeping_result ~run_modules index reached) modules in
+  let uses = List.concat_map (fun ((m : roc_module), index, reached) -> uses_keeping_result ~run_modules ~module_name:m.module_name index reached) modules in
   let error_tags_declined = ref [] in
   let option_error_tags =
     List.sort_uniq compare
