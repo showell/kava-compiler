@@ -127,6 +127,20 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
         (path, whole, final, named @ local_records, ambiguous, reached, unreachable, refusals, index))
       annotated
   in
+  (* Pass 3's dead-tag step (options.ml): a tag no code of the run builds
+     leaves its union, its match arms and the checked types, before anything
+     reads the declarations. *)
+  let prepared, pruning =
+    let pruned, pruning =
+      Options.prune ~cut_over ~entries
+        ~modules:(List.map (fun (_, _, final, _, _, reached, _, _, index) -> (final, index, reached)) prepared)
+    in
+    ( List.map2
+        (fun (path, whole, _, named, ambiguous, _, unreachable, refusals, _) (final, index, reached) ->
+          (path, whole, final, named, ambiguous, reached, unreachable, refusals, index))
+        prepared pruned,
+      pruning )
+  in
   (* A type the run names in a cut-over module that a target imports must
      still be declared by that module's hand-owned OCaml, under the name
      names.txt gives it (Cut_over_shapes.checked_modules says which). *)
@@ -301,6 +315,8 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
   let options = options_for needed in
   List.iter (fun (q, (o : Options.option_union)) -> Printf.printf "option: %s (%s is Some, %s is None)\n" q o.some_tag o.none_tag) options.unions;
   List.iter (fun (q, why) -> Printf.printf "option declined: %s: %s\n" q why) options.declined;
+  List.iter (fun tag -> Printf.printf "dead tag: %s (no code builds it; gone from its union and its match arms)\n" tag) pruning.Options.dead_tags;
+  List.iter (fun (tag, why) -> Printf.printf "unbuilt tag kept: %s: %s\n" tag why) pruning.unbuilt_kept;
   let stopped =
     List.filter
       (fun ((path, (whole : Syntax.roc_module), _, named, ambiguous, reached, unreachable, reader_refusals, _) as p) ->

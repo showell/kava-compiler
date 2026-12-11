@@ -1787,5 +1787,61 @@ let () =
     (Translate.pattern typed_pattern_environment
        (node (Alternatives [ node ~line:9 (Tag_pattern { tag = "NoStep"; payloads = [] }); node ~line:9 (Tag_pattern { tag = "Stepped"; payloads = [ node Wildcard ] }) ]))
      = Some "(None | Some (_))");
+  (* Pass 3's dead-tag step (Options.prune): which tags no code builds go,
+     each rule beside a near miss. The union [Live, Dead(Str)] in module P. *)
+  let reason = anonymous "reason" [ ("Live", []); ("Dead", [ node (Type_name "Str") ]) ] in
+  let defined ?annotation name value = { definition_span = None; definition_name = name; annotation; definition_value = value } in
+  let builds tag = defined "builder" (node (Tag tag)) in
+  let arm tag = { pattern = node (Tag_pattern { tag; payloads = (if tag = "Dead" then [ node (Binding "why") ] else []) }); guard = None; body = variable "x" } in
+  let matcher arms = defined "matcher" (node (Match { scrutinee = variable "r"; branches = arms })) in
+  let prune ?(cut_over = []) ?(entries = []) ?(decls = [ reason ]) ?(module_name = "P") reached =
+    let m = { module_name; type_declarations = decls; definitions = reached; expects = 0; imports = [] } in
+    Options.prune ~cut_over ~entries ~modules:[ (m, Checked_types.index [], reached) ]
+  in
+  let dead_of ?cut_over ?entries ?decls reached = (snd (prune ?cut_over ?entries ?decls reached)).dead_tags in
+  check "a tag no code builds is dead" (dead_of [ builds "Live" ] = [ "Dead" ]);
+  check "near miss: a tag built (bare or called) is live" (dead_of [ builds "Live"; builds "Dead" ] = []);
+  check "a tag passed as a function is built" (dead_of [ builds "Live"; defined "g" (node (Call { callee = variable "map"; arguments = [ node (Tag "Dead") ] })) ] = []);
+  check "a union the Roc names (not anonymous): its tags stay"
+    (dead_of ~decls:[ anonymous ~named_for:None "reason" [ ("Live", []); ("Dead", []) ] ] [ builds "Live" ] = []);
+  check "a tag a named union holds too: it stays"
+    (dead_of ~decls:[ reason; anonymous ~named_for:None "other" [ ("Dead", []); ("Else", []) ] ] [ builds "Live"; builds "Else" ] = []);
+  check "in a cut-over module: it stays" (dead_of ~cut_over:[ "P" ] [ builds "Live" ] = []);
+  let entry annotation = defined ?annotation "entry" (node (Tag "Live")) in
+  check "an entry point's annotation reaches the union: it stays"
+    (dead_of ~entries:[ ("P", "entry") ] [ entry (Some (node (Type_function { parameters = [ node (Type_name "P.reason") ]; result = u8 }))) ] = []);
+  check "near miss: an entry point's annotation that doesn't reach it: dead"
+    (dead_of ~entries:[ ("P", "entry") ] [ entry (Some (node (Type_function { parameters = [ u8 ]; result = u8 }))) ] = [ "Dead" ]);
+  check "an entry point with no annotation: every unbuilt tag stays" (dead_of ~entries:[ ("P", "entry") ] [ entry None ] = []);
+  check "every tag of a union unbuilt: they stay" (dead_of [] = []);
+  check "pruned, two unions would be one: it stays"
+    (dead_of ~decls:[ reason; anonymous "other" [ ("Live", []) ] ] [ builds "Live" ] = []);
+  check "an arm that needs the tag goes; the match keeps the rest"
+    (match prune [ builds "Live"; matcher [ arm "Live"; arm "Dead" ] ] with
+     | [ (m, _, reached) ], { dead_tags = [ "Dead" ]; _ } ->
+       let arms (d : definition) = match d.definition_value.shape with Match { branches; _ } -> List.map (fun (b : branch) -> Options.tags_in b.pattern) branches | _ -> [] in
+       List.map arms (List.filter (fun (d : definition) -> d.definition_name = "matcher") reached) = [ [ [ "Live" ] ] ]
+       && List.map arms (List.filter (fun (d : definition) -> d.definition_name = "matcher") m.definitions) = [ [ [ "Live" ] ] ]
+       && (match m.type_declarations with
+           | [ { definition = { shape = Type_tag_union [ { tag_name = "Live"; _ } ]; _ }; _ } ] -> true
+           | _ -> false)
+     | _ -> false);
+  let alternatives = { pattern = node (Alternatives [ node (Tag_pattern { tag = "Live"; payloads = [] }); node (Tag_pattern { tag = "Dead"; payloads = [ node Wildcard ] }) ]); guard = None; body = variable "x" } in
+  check "one alternative of several names it: it stays"
+    (dead_of [ builds "Live"; matcher [ alternatives; { pattern = node Wildcard; guard = None; body = variable "x" } ] ] = []);
+  check "near miss: an Err arm whose payload needs it goes"
+    (dead_of [ builds "Live"; matcher [ { pattern = node (Tag_pattern { tag = "Err"; payloads = [ node (Tag_pattern { tag = "Dead"; payloads = [ node Wildcard ] }) ] }); guard = None; body = variable "x" }; arm "Live" ] ]
+     = [ "Dead" ]);
+  check "a let's pattern names it: it stays"
+    (dead_of [ builds "Live"; defined "g" (node (Block [ node (Let { pattern = node (Tag_pattern { tag = "Dead"; payloads = [ node Wildcard ] }); bound = variable "r" }) ])) ] = []);
+  check "every arm of a match would go: it stays" (dead_of [ builds "Live"; matcher [ arm "Dead" ] ] = []);
+  check "the checked types lose the dead tag"
+    (let records = [ { Checked_types.category = Checked_types.Expression; tag = "test"; span = Some { Span.start = { line = 3; column = 1 }; stop = { line = 3; column = 2 } }; type_text = "Try(U8, [Live, Dead(Str)])" } ] in
+     let m = { module_name = "P"; type_declarations = [ reason ]; definitions = []; expects = 0; imports = [] } in
+     match Options.prune ~cut_over:[] ~entries:[] ~modules:[ (m, Checked_types.index records, [ builds "Live" ]) ] with
+     | [ (_, index, _) ], _ ->
+       Checked_types.expression_type index { Span.start = { line = 3; column = 1 }; stop = { line = 3; column = 2 } }
+       = Some (Checked_type.parse "Try(U8, [Live])")
+     | _ -> false);
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1
