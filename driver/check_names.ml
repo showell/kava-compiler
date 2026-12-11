@@ -9,7 +9,8 @@
      rules cite Roc's Can.zig), and a var's read reaches a binder holding
      the version Roc's order gives it there (a ref holds every version);
    - a module value (`M.x`, a derived equality) reaches M's top-level binder
-     of it;
+     of it, and no later top-level binder hides that binder (a hidden
+     export, which another module's read would reach);
    - a generated read reaches its own generated binder;
    - a library name (`not`, `ref`, `raise`) reaches Stdlib;
    - a local identifier, read or binder, with no provenance fails, and so
@@ -52,6 +53,33 @@ let check_module ~cmt_path ~names_path =
       match item.str_desc with
       | Tstr_value (_, bindings) ->
         List.iter (fun vb -> match vb.vb_pat.pat_desc with Tpat_var (id, _) -> Hashtbl.replace top_level id () | _ -> ()) bindings
+      | _ -> ())
+    structure.str_items;
+  (* A hidden export: a later top-level binder spelled like an earlier
+     module value (`let limit = ... let limit = ...`). The module still
+     builds and its own reads may be right, but another module's read of
+     the earlier value now reaches the later one. *)
+  let exported = Hashtbl.create 64 in
+  List.iter
+    (fun item ->
+      match item.str_desc with
+      | Tstr_value (_, bindings) ->
+        List.iter
+          (fun vb ->
+            match vb.vb_pat.pat_desc with
+            | Tpat_var (_, name) ->
+              let provenance = Option.map (fun (e : Provenance.entry) -> e.provenance) (provenance_at name.loc) in
+              (match Hashtbl.find_opt exported name.txt with
+               | Some (earlier_loc, Some (Provenance.Module_value earlier)) when provenance <> Some (Provenance.Module_value earlier) ->
+                 fail
+                   (Printf.sprintf "%s: the top-level `%s` (%s) hides `%s` bound at %s (module-value %s), which another module's read of %s would reach no more"
+                      (place name.loc) name.txt
+                      (match provenance with Some p -> describe p | None -> "no provenance")
+                      name.txt (place earlier_loc) earlier earlier)
+               | _ -> ());
+              Hashtbl.replace exported name.txt (name.loc, provenance)
+            | _ -> ())
+          bindings
       | _ -> ())
     structure.str_items;
   let add_binder ident (name : string Location.loc) =

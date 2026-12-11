@@ -90,6 +90,8 @@ names_local_onto_not_caught caught
 names_local_onto_not_clean clean
 names_module_value_onto_not_caught caught
 names_module_value_onto_not_clean clean
+rv_dup_exported_caught caught
+rv_dup_exported_clean clean
 names_roc_local_not_caught caught
 names_roc_local_not_clean clean
 names_two_refs_one_name_caught caught
@@ -132,9 +134,9 @@ function check_fixtures(build, fixtures)
     local got = get(counts, name, -1)
     if got < 0 then push(wrong, name .. ": not checked")
     elseif w[2] == "caught" and got == 0 then push(wrong, name .. ": not caught")
-    -- Caught for the capture: a read reaching the wrong binder, not a
-    -- name the table lacks.
-    elseif w[2] == "caught" and not contains(first[name], " reaches `") then push(wrong, name .. ": caught for another reason: " .. first[name])
+    -- Caught for the capture: a read reaching the wrong binder, or a
+    -- top-level binder hiding an export, not a name the table lacks.
+    elseif w[2] == "caught" and not contains(first[name], " reaches `") and not contains(first[name], " hides `") then push(wrong, name .. ": caught for another reason: " .. first[name])
     elseif w[2] == "clean" and got > 0 then push(wrong, name .. ": " .. got .. " mismatches, first: " .. first[name])
     elseif w[2] == "caught" then caught = caught + 1 print("caught " .. first[name])
     else clean = clean + 1 end

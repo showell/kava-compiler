@@ -266,6 +266,12 @@ let fixtures =
       pair "names_module_value_onto_not" ~renames:(fun target -> [ ("M.flip", target) ]) ~capturing:"not" ~harmless:"flip_it"
         ~extra:(fun _ -> [ definition "flip" (function_type [ type_variable "a" ] (type_variable "a")) [ "v" ] (variable "v") ])
         (fun _ -> block [ value (call "h2" [ variable "x"; node (Not (variable "c")) ]) ]);
+      (* The delete-model review, 1: M.max_depth renamed onto limit beside
+         M.limit, read in between: the module's own read is right, but the
+         later `let limit` hides M.max_depth from every other module. *)
+      pair "rv_dup_exported" ~renames:(fun target -> [ ("M.max_depth", target) ]) ~capturing:"limit" ~harmless:"depth_limit"
+        ~extra:(fun _ -> [ value_definition "max_depth" (text "a"); value_definition "uses" (own_read "max_depth"); value_definition "limit" (text "b") ])
+        (fun _ -> block [ value (variable "x") ]);
       (* A Roc local spelled `not`. *)
       pair "names_roc_local_not" ~capturing:"not" ~harmless:"flip" (fun n ->
           block [ bind n (variable "h"); value (call "h2" [ call n [ variable "x" ]; node (Not (variable "c")) ]) ]);
