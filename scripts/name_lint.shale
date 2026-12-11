@@ -5,10 +5,12 @@
 --   shale scripts/name_lint.shale
 --
 -- budget: steps=20000000
--- (It spent 4.7M of the 5M default steps at 821 bindings, nearly all in
--- re_lines and re_find; the budget leaves room as the code grows.)
+-- (It spent about 8.8M steps at 824 bindings: re_lines and re_find, and
+-- without_comments over every file; the budget leaves room as the code
+-- grows.)
 --
--- What it reads, exactly: each line that starts (after blanks) with `let`,
+-- What it reads, exactly, with comments blanked first
+-- (scripts/ocaml_comments.shale, as fault_texts.shale reads them): each line that starts (after blanks) with `let`,
 -- `let rec` or `and`, and the name bound right after it; each record field
 -- declared `name : type` after a `{` or a `;` or at a line's start (never
 -- inside parentheses, which is a parameter); and each constructor-shaped
@@ -32,6 +34,8 @@
 -- hit and fails.
 
 const WHO = "scripts/name_lint.shale"
+-- without_comments, shared with fault_texts.shale.
+use("./ocaml_comments.shale")
 const FOLDERS = {"compiler", "driver"}
 
 -- "<file> <name>" -> why it is allowed. Exact, never patterns.
@@ -65,7 +69,9 @@ function hits_in(path, allow)
   local found = {}
   local used = {}
   local names = 0
-  local text = read(path)
+  -- Comments blanked (each line keeps its number), so a comment line that
+  -- starts with `let` or `and` is no binding.
+  local text = without_comments(read(path))
   for h in re_lines(text, "^\\s*(let|and)( rec)? [a-z_]") do
     local m = re_find(h.text, "^\\s*(?:let|and)(?: rec)? ([a-z_][A-Za-z0-9_']*)(.*)$")
     if m ~= nil then

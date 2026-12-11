@@ -41,7 +41,9 @@ No formatter gate: generated code gets its layout from the transpiler.
 **2. Tests.** `dune test`: the support library's (test/test_roc.ml), the
 hand-owned compiler's (test/test_compiler.ml) and the transpiler's
 (test/test_transpiler.ml). Then the name lint (scripts/name_lint.shale),
-over every .ml under compiler/ and driver/: a binding at a line's start
+over every .ml under compiler/ and driver/, comments blanked first (the
+stripper scripts/ocaml_comments.shale, which the fault-text inventory
+shares, so a comment line starting with `and` is no binding): a binding at a line's start
 (`let`, `let rec`, `and`) named is_/has_/can_ declares `: bool` as its
 head's own result type (the compiler then checks it), and a record field
 so named is `bool`; no such binding ends in _of/_for/_to/_from/_in/_by or
