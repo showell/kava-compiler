@@ -282,11 +282,14 @@ function declared_faults(triggers)
       for f in FAULT_TEXTS do if f == basename(p) .. " " .. current then in_texts = true end end
       local i = 1
       while i <= #l do
-        -- On to the line's next `"` or `'`; nothing else starts a literal.
+        -- On to the line's next `"`, `'` or `{`; nothing else starts a
+        -- literal.
         local quote = find(l, "\"", i)
         local tick = find(l, "'", i)
+        local brace = find(l, "{", i)
         if quote == nil then i = #l + 1 else i = quote end
         if tick ~= nil and tick < i then i = tick end
+        if brace ~= nil and brace < i then i = brace end
         local c = sub(l, i, i)
         if c == "\"" then
           local m = re_find(sub(l, i + 1), "^((?:[^\"\\\\]|\\\\.)*)\"")
@@ -318,6 +321,10 @@ function declared_faults(triggers)
           i = i + 2 + #m.groups[1]
         elseif char_literal_close(l, i) ~= nil then
           i = char_literal_close(l, i) + 1
+        elseif quoted_string_close(l, i) ~= nil then
+          -- A quoted string could be a fault text this scan can't read
+          -- (it may span lines): refused, so none hides.
+          fail(WHO .. ": " .. p .. ":" .. n .. ": a quoted string ({|...|}); this gate reads no fault text in one, so write it as a \"...\" literal")
         else
           i = i + 1
         end

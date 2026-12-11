@@ -1,6 +1,6 @@
 -- scripts/ocaml_comments.shale: a library (use("./ocaml_comments.shale")),
 -- not a script to run: OCaml text read as OCaml's lexer reads its comments,
--- strings and character literals. scripts/fault_texts.shale and
+-- strings, quoted strings ({|...|}, {id|...|id}) and character literals. scripts/fault_texts.shale and
 -- scripts/name_lint.shale share it, so both gates skip the same comments.
 
 -- The index of the closing quote of the character literal that starts at
@@ -17,30 +17,47 @@ function char_literal_close(text, i)
   return nil
 end
 
+-- The index of the last byte of the quoted string (`{|...|}`, `{id|...|id}`,
+-- id lowercase letters and `_`) that starts at [i] of [text], or nil when
+-- the `{` there starts none. It closes only at the same `|id}`, as OCaml's
+-- lexer reads it; one never closed runs to the text's end.
+function quoted_string_close(text, i)
+  if sub(text, i, i) ~= "{" then return nil end
+  local m = re_find(sub(text, i, i + 40), "^\\{([a-z_]*)\\|")
+  if m == nil then return nil end
+  local close = find(text, "|" .. m.groups[1] .. "}", i + #m.text)
+  if close == nil then return #text end
+  return close + #m.groups[1] + 1
+end
+
 -- [text] with each comment (nested ones too) blanked, its newlines kept, so
 -- each line keeps its number; strings kept whole. Read as OCaml's lexer
--- reads it: a string inside a comment is a string, so a `*)` in it closes
--- nothing, and a character literal such as '"' starts no string.
+-- reads it: a string or a quoted string (`{|...|}`) inside a comment is a
+-- string, so a `*)` in it closes nothing, a `(*` inside either outside a
+-- comment opens none, and a character literal such as '"' starts no string.
 function without_comments(text)
   local kept = {}
   local n = #text
   local depth = 0
   local i = 1
   local start = 1
-  -- Outside comments, jump to the next `"`, `'` or `(*` (code between is
-  -- kept as it is); each next place is found once and kept until passed.
+  -- Outside comments, jump to the next `"`, `'`, `{` or `(*` (code between
+  -- is kept as it is); each next place is found once and kept until passed.
   local next_quote = 0
   local next_tick = 0
   local next_open = 0
+  local next_brace = 0
   while i <= n do
     if depth == 0 then
       if next_quote ~= nil and next_quote < i then next_quote = find(text, "\"", i) end
       if next_tick ~= nil and next_tick < i then next_tick = find(text, "'", i) end
       if next_open ~= nil and next_open < i then next_open = find(text, "(*", i) end
+      if next_brace ~= nil and next_brace < i then next_brace = find(text, "{", i) end
       local jump = n + 1
       if next_quote ~= nil and next_quote < jump then jump = next_quote end
       if next_tick ~= nil and next_tick < jump then jump = next_tick end
       if next_open ~= nil and next_open < jump then jump = next_open end
+      if next_brace ~= nil and next_brace < jump then jump = next_brace end
       i = jump
     end
     local c = sub(text, i, i)
@@ -59,6 +76,17 @@ function without_comments(text)
     elseif char_literal_close(text, i) ~= nil then
       i = char_literal_close(text, i) + 1
       if depth > 0 then start = i end
+    elseif quoted_string_close(text, i) ~= nil then
+      local close = quoted_string_close(text, i)
+      if depth > 0 then
+        local nl = find(text, "\n", i)
+        while nl ~= nil and nl <= close do
+          push(kept, "\n")
+          nl = find(text, "\n", nl + 1)
+        end
+        start = close + 1
+      end
+      i = close + 1
     elseif two == "(*" then
       if depth == 0 then push(kept, sub(text, start, i - 1)) end
       depth = depth + 1

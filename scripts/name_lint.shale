@@ -10,7 +10,9 @@
 -- grows.)
 --
 -- What it reads, exactly, with comments blanked first
--- (scripts/ocaml_comments.shale, as fault_texts.shale reads them): each line that starts (after blanks) with `let`,
+-- (scripts/ocaml_comments.shale, as fault_texts.shale reads them; a
+-- string's text is kept, so a quoted string's line that starts with `let`
+-- is read as a binding, a loud false hit): each line that starts (after blanks) with `let`,
 -- `let rec` or `and`, and the name bound right after it; each record field
 -- declared `name : type` after a `{` or a `;` or at a line's start (never
 -- inside parentheses, which is a parameter); and each constructor-shaped
