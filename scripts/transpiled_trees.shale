@@ -153,21 +153,27 @@ function main()
   mkdir(port)
   for p in glob("port/*") do copy(p, port .. "/" .. basename(p)) end
   append(port .. "/entry_points.txt", ENTRIES)
-  step("transpile", run({"shale", "scripts/transpile.shale", "modules=" .. MODULES, "out=" .. generated, "port=" .. port, "scratch=" .. SCRATCH .. "/tools"},
-    {timeout_ms = 300000, tail = 60}))
+  -- The layer below as the generated modules call it, for transpile.shale's
+  -- names check and for this run's build.
+  local context = SCRATCH .. "/context"
+  mkdir(context)
+  replace(context .. "/lexer.ml", git_show("", ROC_SHAPED_LEXER_REVISION .. ":compiler/lexer.ml"))
+  copy(TOKEN_LINES, context .. "/token_lines.ml")
+  -- transpile.shale checks the names of what it writes (driver/check_names.ml).
+  local transpiled = step("transpile", run({"shale", "scripts/transpile.shale", "modules=" .. MODULES, "out=" .. generated, "port=" .. port,
+    "scratch=" .. SCRATCH .. "/tools", "context=" .. context}, {timeout_ms = 300000, tail = 60}))
+  for l in lines(transpiled.out) do if starts_with(l, "names checked:") then print(l) end end
   mkdir(build .. "/roc")
   mkdir(build .. "/port")
   mkdir(build .. "/driver")
   replace(build .. "/dune-project", "(lang dune 3.14)\n")
   for p in glob("lib/*") do copy(p, build .. "/roc/" .. basename(p)) end
   for p in glob(generated .. "/*.ml") do copy(p, build .. "/port/" .. basename(p)) end
-  replace(build .. "/port/lexer.ml", git_show("", ROC_SHAPED_LEXER_REVISION .. ":compiler/lexer.ml"))
-  copy(TOKEN_LINES, build .. "/port/token_lines.ml")
+  for p in glob(context .. "/*.ml") do copy(p, build .. "/port/" .. basename(p)) end
   replace(build .. "/port/dune", "; Scratch: the transpiler's output (" .. WHO .. ").\n(library\n (name port)\n (wrapped false)\n (libraries roc)\n " .. FLAGS .. ")\n")
   copy("driver/oracle_compare.ml", build .. "/driver/oracle_compare.ml")
   copy("driver/compare_resolved_trees.ml", build .. "/driver/compare_resolved_trees.ml")
-  -- The names checker (driver/check_names.ml) reads the build's .cmt files
-  -- (dune's -bin-annot) beside generated/'s .names tables.
+  -- The names checker (driver/check_names.ml), for the fixtures below.
   copy("driver/check_names.ml", build .. "/driver/check_names.ml")
   copy("transpiler/provenance.ml", build .. "/driver/provenance.ml")
   replace(build .. "/driver/dune", "(executable\n (name compare_resolved_trees)\n (modules oracle_compare compare_resolved_trees)\n (libraries port roc)\n " .. FLAGS .. ")\n\n(executable\n (name check_names)\n (modules provenance check_names)\n (libraries compiler-libs.common)\n " .. FLAGS .. ")\n")
@@ -194,9 +200,6 @@ function main()
     end
   end
   if oracles_compared == 0 then fail(WHO .. ": no resolved-tree oracle was compared") end
-  local checked = step("names", run({"dune", "exec", "--root", real(build), "--no-build", "./driver/check_names.exe", "--",
-    real(build .. "/_build/default/port/.port.objs/byte"), real(generated)}, {timeout_ms = 120000, tail = 40}))
-  for l in lines(checked.out) do if starts_with(l, "names checked:") then print(l) end end
   check_fixtures(build, fixtures)
   -- The run before this one is pruned once this one has matched.
   local before = trim(read_or(LATEST, ""))

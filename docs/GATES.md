@@ -218,21 +218,22 @@ regenerated a file (resolve.ml) at 598d741. The transpiler is parked
 by `dune test`, and the gate comes back with the next layer it
 transpiles.
 
-## The transpiler's names check, outside gates.shale
+## The transpiler's names check, in every transpile
 
-`scripts/transpiled_trees.shale` regenerates the parser layer and Resolve,
-holds them to the resolved-tree oracles, and runs driver/check_names.exe
-on the build's .cmt files: every identifier must reach the binder its
-provenance names (docs/PLAN.md, "Checking the emitted OCaml"). It prints
-`names checked: N reads, M mismatches` and stops on any mismatch, then
-holds the pinned list of names fixtures (driver/name_fixtures.ml) to their
-outcomes: each capture caught by a read reaching the wrong binder, each
-near miss clean. **This check is the only guard against a name capture.**
-main.exe no longer refuses captures at translate time (the walk's OCaml
-model was deleted on the delete-model branch); it refuses only a binding
-or definition spelled as a derived equality the module holds, and a var
-shadowing a var. So a run of `scripts/transpile.shale` alone, the cutover
-path, is unchecked for captures: run transpiled_trees.shale beside it.
+Every run of `scripts/transpile.shale` (the cutover path, and the one
+`scripts/transpiled_trees.shale` makes) builds what it wrote, with the
+support library and its context, in its scratch folder's `check/`, and runs
+driver/check_names.exe on the build's .cmt files: every identifier must
+reach the binder its provenance names (docs/PLAN.md, "Checking the emitted
+OCaml"). It prints `names checked: N reads, M mismatches` and fails on any
+mismatch, on output that doesn't build, and on a generated .ml with no
+.names table. It costs about 3 s a run (the build; the check itself takes
+0.1 s). **This check is the only guard against a name capture**: main.exe
+no longer refuses captures at translate time (the walk's OCaml model was
+deleted on the delete-model branch); it refuses only a var shadowing a var.
+transpiled_trees.shale then holds the pinned list of names fixtures
+(driver/name_fixtures.ml) to their outcomes: each capture caught by a read
+reaching the wrong binder, each near miss clean.
 
 ## The freshness line, not a gate
 

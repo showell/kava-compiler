@@ -20,6 +20,16 @@
 -- report and module report for each module; a module with no refusal is
 -- written to OUT_ML as its snake-case .ml (TokenLines -> token_lines.ml),
 -- and the run's shape census to OUT_ML/census.txt.
+--
+-- Then the names check (docs/PLAN.md, "Checking the emitted OCaml"; the
+-- only guard against a name capture, docs/GATES.md): OUT_ML's .ml files
+-- are built in OUT/check with the support library and their context, and
+-- driver/check_names.exe holds every identifier in them to the .names
+-- table main.exe wrote beside each. A build failure, a mismatch, or an .ml
+-- with no table stops the run. The context is compiler/'s cut-over modules
+-- the run reads (and shared_refusal.ml), or `context=<folder>`'s .ml and
+-- .mli files instead (scripts/transpiled_trees.shale passes the
+-- Roc-shaped lexer the generated layers call).
 
 const WHO = "scripts/transpile.shale"
 const SOURCE = "repos:roc-js-interpreter"
@@ -44,6 +54,8 @@ const PORT = arg("port", "port")
 -- shared_refusal.ml holds refusal texts several parse sites share).
 const HAND_ONLY = {"compiler/front_end.ml", "compiler/shared_refusal.ml"}
 const OUT_ML = re_replace(re_replace(arg("out", "generated"), "^(\\./)+", ""), "/+$", "")
+const CONTEXT = arg("context", "")
+const FLAGS = "(flags (:standard -w +a-4-9-30-40-41-42-44-45-70 -warn-error +a))"
 
 -- The tool's first line, which must name the pinned Roc.
 function check_header(tool, out, words, pin)
@@ -66,6 +78,42 @@ function generated_modules()
     push(found, m.group)
   end
   return found
+end
+
+-- The names check of what this run wrote (see the header). [cut_over]:
+-- the Roc modules read as context.
+function check_names(cut_over)
+  local build = OUT .. "/check"
+  if exists(build) then remove_tree(build) end
+  mkdir(build .. "/roc")
+  mkdir(build .. "/port")
+  mkdir(build .. "/driver")
+  replace(build .. "/dune-project", "(lang dune 3.14)\n")
+  for p in glob("lib/*") do copy(p, build .. "/roc/" .. basename(p)) end
+  if CONTEXT ~= "" then
+    for p in glob(CONTEXT .. "/*.ml") do copy(p, build .. "/port/" .. basename(p)) end
+    for p in glob(CONTEXT .. "/*.mli") do copy(p, build .. "/port/" .. basename(p)) end
+  else
+    local context = {"shared_refusal"}
+    for m in cut_over do push(context, lower(re_replace(m, "([a-z0-9])([A-Z])", "\\1_\\2"))) end
+    for c in context do
+      for ext in {".ml", ".mli"} do
+        if exists("compiler/" .. c .. ext) then copy("compiler/" .. c .. ext, build .. "/port/" .. c .. ext) end
+      end
+    end
+  end
+  for p in glob(OUT_ML .. "/*.ml") do copy(p, build .. "/port/" .. basename(p)) end
+  replace(build .. "/port/dune", "; Scratch: the transpiler's output, for the names check (" .. WHO .. ").\n(library\n (name port)\n (wrapped false)\n (libraries roc)\n " .. FLAGS .. ")\n")
+  copy("driver/check_names.ml", build .. "/driver/check_names.ml")
+  copy("transpiler/provenance.ml", build .. "/driver/provenance.ml")
+  replace(build .. "/driver/dune", "(executable\n (name check_names)\n (modules provenance check_names)\n (libraries compiler-libs.common)\n " .. FLAGS .. ")\n")
+  local built = run({"dune", "build", "--root", real(build), "./driver/check_names.exe", "@port/check"}, {timeout_ms = 300000, tail = 40, nice = 19})
+  if built.code ~= 0 then print(built.out) fail(WHO .. ": the generated .ml files don't build, so their names can't be checked (above)") end
+  local checked = run({"dune", "exec", "--root", real(build), "--no-build", "./driver/check_names.exe", "--",
+    real(build .. "/_build/default/port/.port.objs/byte"), real(OUT_ML)}, {timeout_ms = 120000, tail = 60})
+  print(checked.out)
+  if checked.code ~= 0 then fail(WHO .. ": the names check failed (above): a name in the output reaches the wrong binder, or has no table") end
+  return nil
 end
 
 function main()
@@ -131,6 +179,7 @@ function main()
   local census = {}
   for l in lines(r.out) do if starts_with(l, "census: ") then push(census, sub(l, 9)) end end
   replace(OUT_ML .. "/census.txt", CENSUS_HEADER .. join(census, "\n") .. "\n")
+  check_names(cut_over)
   return nil
 end
 
