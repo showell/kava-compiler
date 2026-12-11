@@ -2124,8 +2124,15 @@ let rec type_text environment (t : type_expression) : string option =
     let* tags = all (List.map tag tags) in
     Some (String.concat " | " tags)
   | Type_tuple items ->
-    (* Roc's tuple is OCaml's, parenthesized so it can be an argument (`(Rstr.t * shape) Rlist.t`). *)
-    let* items = all (List.map (type_text environment) items) in
+    (* Roc's tuple is OCaml's, parenthesized so it can be an argument
+       (`(Rstr.t * shape) Rlist.t`). A record or union written inside one
+       is named by no pass, and OCaml has no inline form of it there. *)
+    let item (i : type_expression) =
+      match i.shape with
+      | Type_record (_ :: _) | Type_tag_union _ -> refuse_here environment i Anonymous_type_in_tuple
+      | _ -> type_text environment i
+    in
+    let* items = all (List.map item items) in
     Some ("(" ^ String.concat " * " items ^ ")")
   | Unread_type _ -> None
 

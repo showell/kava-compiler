@@ -2393,6 +2393,12 @@ let () =
   check "a tuple in a type is read" (refused = []);
   check "a tuple type is OCaml's, parenthesized as an argument"
     (Translate.type_text (environment ()) pair_list = Some "(Rstr.t * int) Rlist.t");
+  let union_pair, _ = read_type (flat "ty-tuple" [ ty "Str"; flat "ty-tag-union" [ flat "tags" [ ty "Typed"; ty "Untyped" ] ] ]) in
+  check "a union written inside a tuple type is refused, by name"
+    (let e = environment () in
+     Translate.type_text e union_pair = None && kinds e = [ Refusal.Anonymous_type_in_tuple ]);
+  let record_pair, _ = read_type (flat "ty-tuple" [ ty "Str"; flat "ty-record" [ flat ~attributes:[ ("name", "f") ] "anno-record-field" [ ty "U8" ] ] ]) in
+  check "so is a record" (let e = environment () in Translate.type_text e record_pair = None && kinds e = [ Refusal.Anonymous_type_in_tuple ]);
   let _, refused = read_type (flat "ty-tuple" [ ty "Str" ]) in
   check "near miss: a one-item ty-tuple is no tuple, and stays unread" (List.length refused = 1);
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
