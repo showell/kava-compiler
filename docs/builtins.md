@@ -97,6 +97,7 @@ library keeps a Str as an OCaml string that is valid UTF-8, which only
 | `Str.to_utf8` | the bytes, as a `List(U8)` | Lexer.roc:78 | :2711 |
 | `Str.from_utf8` | the Str of the bytes, or `Err(BadUtf8({ problem, index }))` when they are not valid UTF-8 | Lexer.roc:235, :437 | :2746 |
 | `Str.count_utf8_bytes` | the number of bytes | Lexer.roc:592 | :2540 |
+| `Str.is_empty` | whether it has no bytes | kava/roc/Edits.roc:153 | :2258 |
 | `Str.split_first` | the parts before and after the first occurrence of the delimiter, or `Err(NotFound)`; an empty delimiter splits at 0 | NumberText.roc:34, :41 | :2461 |
 | `Str.split_on` | the parts around each occurrence of the separator, empty parts kept; `[s]` for an empty separator (Builtin.roc's examples, and the repl's) | kava/roc/KavaCostSize.roc:24, :39 | `split_on` |
 | `Str.contains` | whether the needle occurs in the text; an empty needle always (the repl's) | kava/roc/KavaReaderClaims.roc | `contains` |
@@ -142,6 +143,7 @@ checked function. Each type's operators include the comparisons
 | `F64` comparisons, `F64.is_eq` | IEEE 754: `nan == nan` is false, `-0.0 == 0.0` is true | NumberText.roc:14, :19 | :18710-:18768 |
 | `F64.is_nan`, `F64.is_infinite` | | NumberText.roc:11, :13 | :18616, :18627 |
 | `F64.div_floor_by` | `floor(a / b)` | Parser.roc:1572 | :18960 |
+| `F64.div_trunc_by` | `trunc(a / b)`, toward zero (its examples: 7.5 by 2.0 is 3, -7.5 by 2.0 is -3) | kava/roc/KavaTypingSyntax.roc:61 | :18952 |
 | `F64.to_str` | below | NumberText.roc:33 | :18588 |
 | `F64.from_str` | below | Lexer.roc:301 | :19244 |
 
@@ -283,9 +285,10 @@ of caution even where the library gives a result rather than a crash.
 | `Str.starts_with` | | a prefix compare |
 | `Str.join_with` | | a Buffer of the parts |
 | `Str.count_utf8_bytes` | | String.length |
+| `Str.is_empty` | | a string compare |
 | `Dict.empty` | | a constant |
-| `Dict.insert` | | Map.add |
-| `Dict.contains` | | Map.mem |
+| `Dict.insert` | | an AVL insert, ordered by compare |
+| `Dict.contains` | | an AVL lookup, ordered by compare |
 | `Set.empty` | | a constant |
 | `Set.insert` | | Set.add |
 | `Set.contains` | | Set.mem |

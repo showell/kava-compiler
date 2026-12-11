@@ -97,9 +97,10 @@ let total_builtins =
     { builtin = "Str.starts_with"; calls = []; reason = "a prefix compare" };
     { builtin = "Str.join_with"; calls = []; reason = "a Buffer of the parts" };
     { builtin = "Str.count_utf8_bytes"; calls = []; reason = "String.length" };
+    { builtin = "Str.is_empty"; calls = []; reason = "a string compare" };
     { builtin = "Dict.empty"; calls = []; reason = "a constant" };
-    { builtin = "Dict.insert"; calls = []; reason = "Map.add" };
-    { builtin = "Dict.contains"; calls = []; reason = "Map.mem" };
+    { builtin = "Dict.insert"; calls = []; reason = "an AVL insert, ordered by compare" };
+    { builtin = "Dict.contains"; calls = []; reason = "an AVL lookup, ordered by compare" };
     { builtin = "Set.empty"; calls = []; reason = "a constant" };
     { builtin = "Set.insert"; calls = []; reason = "Set.add" };
     { builtin = "Set.contains"; calls = []; reason = "Set.mem" };
