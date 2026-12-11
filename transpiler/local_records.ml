@@ -11,22 +11,37 @@ let snake_join parts = String.concat "_" (List.filter (fun p -> p <> "") parts)
 
 let builtin = Equality.builtin_types
 
-(* A checked type as a type expression a declaration can hold: names,
-   applications, and unions or records the run declares. *)
-let rec expression_of ?(name_union = fun _ -> None) ~declared ~like (t : Checked_type.t) : type_expression option =
-  let named n = Some { like with shape = Type_name n } in
+(* A checked type as a written one, each node made [like] the given one:
+   each closed union or record the declared type it resolves to
+   (Equality.resolve); a closed union none does, [unresolved_union]'s
+   (none by default); none for what has no written form (a type variable,
+   an open row, a record no type declares). The one converter from checked
+   types to written ones: a local record's fields and union payloads are
+   declared by it, and translate.ml types a lambda's Early_return by it.
+   [names] is the names it may write (a local declaration only builtins and
+   qualified ones). *)
+let rec written_of_checked ?(names = fun _ -> true) ?(unresolved_union = fun _ -> None) ~declared ~like (t : Checked_type.t) : type_expression option =
+  let convert = written_of_checked ~names ~unresolved_union ~declared ~like in
+  let written shape = Some { like with shape } in
+  let all_written items = let items = List.map convert items in if List.mem None items then None else Some (List.filter_map Fun.id items) in
   match t with
-  | Checked_type.Named n when List.mem n builtin || String.contains n '.' -> named n
-  | Checked_type.Applied { constructor; arguments } ->
-    let converted = List.map (expression_of ~name_union ~declared ~like) arguments in
-    if List.mem None converted then None
-    else Some { like with shape = Type_apply { constructor; arguments = List.filter_map Fun.id converted } }
-  | Checked_type.Tag_union { tags; union_is_open = false } -> (
-    match Equality.resolve declared t with
-    | Some q -> named q
-    | None -> Option.bind (name_union tags) named)
-  | Checked_type.Record _ -> Option.bind (Equality.resolve declared t) named
-  | _ -> None
+  | Checked_type.Named n -> if names n then written (Type_name n) else None
+  | Checked_type.Applied { constructor; arguments } -> Option.bind (all_written arguments) (fun arguments -> written (Type_apply { constructor; arguments }))
+  | Checked_type.Tuple items -> Option.bind (all_written items) (fun items -> written (Type_tuple items))
+  | Checked_type.Function { parameters; result } ->
+    Option.bind (all_written parameters) (fun parameters -> Option.bind (convert result) (fun result -> written (Type_function { parameters; result })))
+  | Checked_type.Constrained { constrained; _ } -> convert constrained
+  | Checked_type.Record { record_is_open = false; _ } | Checked_type.Tag_union { union_is_open = false; _ } when Equality.resolve declared t <> None ->
+    written (Type_name (Option.get (Equality.resolve declared t)))
+  | Checked_type.Tag_union { tags; union_is_open = false } -> unresolved_union tags
+  | Checked_type.Record _ | Checked_type.Tag_union _ | Checked_type.Type_variable _ -> None
+
+(* [written_of_checked] for a local declaration: only builtin and qualified
+   names, a union no type declares named by [name_union]. *)
+let declarable ?(name_union = fun _ -> None) ~declared ~like t =
+  written_of_checked ~names:(fun n -> List.mem n builtin || String.contains n '.')
+    ~unresolved_union:(fun tags -> Option.map (fun n -> { like with shape = Type_name n }) (name_union tags))
+    ~declared ~like t
 
 (* A declared record whose fields have these types under other names (a
    generic one's type variables taking any type): the shape census's
@@ -99,7 +114,7 @@ let name_types names ~types ~declared ~known_shapes ~pairs (m : roc_module) =
                    && not (Hashtbl.mem optional_errors e.id)
                    (* not a narrowing of a declared union (`[Unresolved]` of a Slot) *)
                    && Equality.narrowing_of declared tags = None
-                   && List.for_all (fun (_, payloads) -> List.for_all (fun p -> expression_of ~declared ~like:e p <> None) payloads) tags ->
+                   && List.for_all (fun (_, payloads) -> List.for_all (fun p -> declarable ~declared ~like:e p <> None) payloads) tags ->
               let tag_names = List.sort compare (List.map fst tags) in
               let tag_key = "|" :: tag_names in
               if not (Hashtbl.mem shapes tag_key) then begin
@@ -121,7 +136,7 @@ let name_types names ~types ~declared ~known_shapes ~pairs (m : roc_module) =
                             (List.map
                                (fun t ->
                                  { tag_name = t;
-                                   payload_types = List.filter_map (fun p -> expression_of ~declared ~like:e p) (List.assoc t tags) })
+                                   payload_types = List.filter_map (fun p -> declarable ~declared ~like:e p) (List.assoc t tags) })
                                tag_names) };
                   }
                   :: !added
@@ -154,7 +169,7 @@ let name_types names ~types ~declared ~known_shapes ~pairs (m : roc_module) =
                         match Hashtbl.find_opt shapes tag_key with
                         | Some existing -> Some (m.module_name ^ "." ^ existing)
                         | None ->
-                        let payloads = List.map (fun (tag, ps) -> (tag, List.map (fun p -> expression_of ~declared ~like:e p) ps)) tags in
+                        let payloads = List.map (fun (tag, ps) -> (tag, List.map (fun p -> declarable ~declared ~like:e p) ps)) tags in
                         if List.exists (fun (_, ps) -> List.mem None ps) payloads then None
                         else
                           let mechanical = snake_join [ name; f ] in
@@ -177,7 +192,7 @@ let name_types names ~types ~declared ~known_shapes ~pairs (m : roc_module) =
                             :: !unions;
                           Some (m.module_name ^ "." ^ union_name)
                       in
-                      (f, expression_of ~name_union ~declared ~like:e t))
+                      (f, declarable ~name_union ~declared ~like:e t))
                     fields
                 in
                 if not (List.exists (fun (_, t) -> t = None) converted) then begin

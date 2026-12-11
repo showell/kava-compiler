@@ -1379,17 +1379,23 @@ let () =
      && Cut_over_shapes.group_of_fields table ~holder:"L.Token" [ "line" ] = None);
   check "a derived equality of a holder is caught" (Cut_over_shapes.holders_among table [ "L.Place"; "L.Fault" ] = [ "L.Fault" ]);
   let declared = [ ("L.Token", [ "kind"; "line"; "column" ]); ("L.Fault", [ "why"; "line"; "column" ]); ("L.Place", [ "line"; "column" ]) ] in
-  check "a table that names only declared types and fields has no unused line" (Cut_over_shapes.unused table ~modules:[ "L" ] ~declared = []);
+  check "a table that names only declared types and fields has no unused line" (Cut_over_shapes.unused table ~modules:[ "L" ] ~source_modules:[ "L" ] ~declared = []);
   check "a group naming a field its holder lacks is unused"
-    (Cut_over_shapes.unused table ~modules:[ "L" ] ~declared:[ ("L.Token", [ "kind"; "line" ]); ("L.Fault", [ "why"; "line"; "column" ]); ("L.Place", [ "line"; "column" ]) ] = [ "L.Token:line,column" ]);
+    (Cut_over_shapes.unused table ~modules:[ "L" ] ~source_modules:[ "L" ] ~declared:[ ("L.Token", [ "kind"; "line" ]); ("L.Fault", [ "why"; "line"; "column" ]); ("L.Place", [ "line"; "column" ]) ] = [ "L.Token:line,column" ]);
   let identity = { Cut_over_shapes.identities = [ { roc_type = "A.Where"; cut_over_type = "L.Place" } ]; groups = []; option_unions = [] } in
-  check "an identity naming an undeclared type is unused" (Cut_over_shapes.unused identity ~modules:[ "A"; "L" ] ~declared = [ "A.Where is L.Place" ]);
-  check "near miss: an identity of a module the run doesn't hold is inert (U3's line in a U1+U2 run)" (Cut_over_shapes.unused identity ~modules:[ "L" ] ~declared = []);
+  check "an identity naming an undeclared type is unused" (Cut_over_shapes.unused identity ~modules:[ "A"; "L" ] ~source_modules:[ "A"; "L" ] ~declared = [ "A.Where is L.Place" ]);
+  check "near miss: an identity of a source module the run doesn't hold is inert (U3's line in a U1+U2 run)"
+    (Cut_over_shapes.unused identity ~modules:[ "L" ] ~source_modules:[ "A"; "L" ] ~declared = []);
+  let typo_identity = { identity with identities = [ { roc_type = "Ab.Where"; cut_over_type = "L.Place" } ] } in
+  check "an identity of a module the source has nowhere (a typo) is unused"
+    (Cut_over_shapes.unused typo_identity ~modules:[ "L" ] ~source_modules:[ "A"; "L" ] ~declared = [ "Ab.Where is L.Place" ]);
   (* `is option` lines: each checked, none inert by accident. *)
   let options_table = { Cut_over_shapes.empty with option_unions = [ "Ast.handler" ] } in
   let typo_table = { Cut_over_shapes.empty with option_unions = [ "Asst.handler" ] } in
-  check "an `is option` line of a module the run holds is used" (Cut_over_shapes.unused options_table ~modules:[ "Ast" ] ~declared:[] = []);
-  check "a typo'd module (`Asst.handler is option`) is unused" (Cut_over_shapes.unused typo_table ~modules:[ "Ast" ] ~declared:[] = [ "Asst.handler is option" ]);
+  check "an `is option` line of a module the run holds is used" (Cut_over_shapes.unused options_table ~modules:[ "Ast" ] ~source_modules:[ "Ast" ] ~declared:[] = []);
+  check "near miss: one of a source module the run doesn't hold is inert, as an identity's is"
+    (Cut_over_shapes.unused options_table ~modules:[] ~source_modules:[ "Ast" ] ~declared:[] = []);
+  check "a typo'd module (`Asst.handler is option`) is unused" (Cut_over_shapes.unused typo_table ~modules:[ "Ast" ] ~source_modules:[ "Ast" ] ~declared:[] = [ "Asst.handler is option" ]);
   let unmet ?(named = [ "handler" ]) ?(option = true) ~cut_over table =
     Cut_over_shapes.option_lines_unmet table ~cut_over ~named_in:(fun m -> if m = "Ast" then named else []) ~is_option:(fun _ -> option)
   in
@@ -3102,7 +3108,7 @@ let () =
      | None -> false);
   check "and the enclosing definition's handler state is put back" (not lambda_environment.current_definition.has_return);
   check "near miss: one with no checked type is refused, its return having no type"
-    (refused_by (node (Lambda { parameters = [ node (Binding "y") ]; body = node (Return_expression (variable "y")) })) = [ Refusal.Return_without_handler ]);
+    (refused_by (node (Lambda { parameters = [ node (Binding "y") ]; body = node (Return_expression (variable "y")) })) = [ Refusal.Lambda_result_untyped ]);
   check "near miss: a lambda with no return has no handler"
     (match Translate.expression (environment ~types:[ (7, "U64 -> U64") ] ()) (node ~line:7 (Lambda { parameters = [ node (Binding "y") ]; body = variable "y" })) with
      | Some t -> not (contains_text t "Early_return")
@@ -3119,5 +3125,52 @@ let () =
   in
   check "a return in a let's value takes the function's Early_return" (contains_text (value_return false) "let exception Early_return of");
   check "near miss: one in the result position is its value, with no exception" (let t = value_return true in t <> "refused" && not (contains_text t "Early_return"));
+  (* A `?` in a lambda (`|x| f(x)?`): it raises the lambda's own
+     Early_return, never the enclosing function's. *)
+  let position_of ?(from = 0) haystack needle =
+    let n = String.length needle in
+    let rec at i = if i + n > String.length haystack then None else if String.sub haystack i n = needle then Some i else at (i + 1) in
+    at from
+  in
+  let occurrences haystack needle =
+    let n = String.length needle in
+    let rec at i count = if i + n > String.length haystack then count else at (i + 1) (if String.sub haystack i n = needle then count + 1 else count) in
+    at 0 0
+  in
+  (* Whether the lambda's `raise (Early_return (Error` sits between its own
+     `let exception` and its own `with Early_return`. *)
+  let raises_its_own text =
+    match position_of text "(fun x ->\nlet exception Early_return of" with
+    | None -> false
+    | Some handler -> (
+      match (position_of ~from:handler text "raise (Early_return (Error", position_of ~from:handler text "with Early_return") with
+      | Some raised, Some handled -> raised < handled
+      | _ -> false)
+  in
+  let f_of_x = node (Call { callee = variable "f"; arguments = [ variable "x" ] }) in
+  let trying_lambda tried = node ~line:8 (Lambda { parameters = [ node (Binding "x") ]; body = (if tried then node (Try_or_return f_of_x) else f_of_x) }) in
+  let lambda_types = [ (8, "U64 -> Try(U64, Str)") ] in
+  let tried_text = text_of ~types:lambda_types (trying_lambda true) in
+  check "a `?` in a lambda raises the lambda's own Early_return, inside its `let exception`" (raises_its_own tried_text);
+  check "near miss: a lambda of no `?` has no handler"
+    (let t = text_of ~types:lambda_types (trying_lambda false) in t <> "" && not (contains_text t "Early_return"));
+  (* The same lambda inside a function with its own Early_return (a
+     `return` in a let's value): two handlers, the lambda's innermost. *)
+  let in_returning_function tried =
+    let matched = node (Match { scrutinee = variable "x"; branches = [ { pattern = node Wildcard; guard = None; body = node (Return_expression (variable "x")) } ] }) in
+    let body =
+      node
+        (Block
+           [ node (Let { pattern = node (Binding "v"); bound = matched });
+             node (Let { pattern = node (Binding "h"); bound = trying_lambda tried });
+             node (Expression_statement (node (Call { callee = variable "h"; arguments = [ variable "v" ] }))) ])
+    in
+    match Translate.definition (environment ~types:lambda_types ()) (function_definition "g" "x" body) with Some (_, text) -> text | None -> "refused"
+  in
+  let nested = in_returning_function true in
+  check "a lambda's `?` inside a function with its own Early_return raises the innermost handler, the lambda's"
+    (occurrences nested "let exception Early_return of" = 2 && raises_its_own nested);
+  check "near miss: with no `?` in the lambda, the function's is the one handler"
+    (let t = in_returning_function false in t <> "refused" && occurrences t "let exception Early_return of" = 1);
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

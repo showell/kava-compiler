@@ -82,9 +82,19 @@ let run ~flat_path ~types_path ~port_folder ~hand_folder ~roc_version ~out_folde
              top_level = List.filter_map (fun (d : Syntax.definition) -> Option.map (fun s -> (last_part d.definition_name, s)) d.definition_span) m.definitions;
            })
        as_read);
+  (* Every Roc module of the source tree: each `.roc` file in a folder the
+     run's files are in (js/roc, kava/roc), by its module name. *)
+  let source_modules =
+    List.concat_map
+      (fun folder ->
+        List.filter_map
+          (fun file -> if Filename.check_suffix file ".roc" then Some (Filename.chop_suffix file ".roc") else None)
+          (Array.to_list (Sys.readdir folder)))
+      (List.sort_uniq compare (List.map (fun (f : Flat_tree.file) -> Filename.dirname f.path) tree.files))
+  in
   (* A table line that names no declared type or field is a no-op: stop. *)
   (match
-     Cut_over_shapes.unused shapes
+     Cut_over_shapes.unused shapes ~source_modules
        ~modules:(List.map (fun (_, (m : Syntax.roc_module), _) -> m.module_name) as_read)
        ~declared:
          (List.concat_map
@@ -132,7 +142,9 @@ let run ~flat_path ~types_path ~port_folder ~hand_folder ~roc_version ~out_folde
         in
         (* A module names only its own types and those of modules it imports:
            ownership follows the import order, so no module comes to depend
-           on one that depends on it. *)
+           on one that depends on it. Its local records (below) also see the
+           owners of the merged unions it imports, which are earlier in the
+           run, so they make no cycle either. *)
         let named_module, named, ambiguous =
           Anonymous_types.name_types ~declared:(visible whole declared) names { whole with definitions = reached }
         in

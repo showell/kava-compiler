@@ -137,7 +137,7 @@ these, one `RocName ocaml_name` a line.
    shared. Record update needs this too.
 2. **Early `return`** (most of them in Parser.roc, some inside lambdas).
    OCaml has none; the translation is a local exception per function or
-   lambda (`let exception Return of t`).
+   lambda (`let exception Early_return of t`).
 3. **Roc's `List`** is a value with O(1) indexing and cheap append when
    uniquely held. The lexer appends per token and per string byte, so a
    copying list would be quadratic. The support library's `Rlist` is a

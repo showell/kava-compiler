@@ -346,7 +346,10 @@ and declared_field_type environment field (record : Checked_type.t) =
 (* Whether OCaml's compare tells values of a written type apart exactly as
    Roc's == does, so the library's Dict may be keyed by it: a Str, a whole
    number, or a record the run declares whose fields are all such
-   (KavaOwnershipTypes.Variable, `{ scope, index }`). F64 (nan) is not. *)
+   (KavaOwnershipTypes.Variable, `{ scope, index }`). F64 (nan) is not.
+   It reads the Roc record's fields: a record cut over by identity
+   (KavaOwnershipTypes.Place is Lexer.TokenPlace) is compared by the hand
+   type's, which holds today because both are `{ line; column }`. *)
 let rec is_compare_key ?(seen = []) environment (t : type_expression) =
   match t.shape with
   | Type_name ("Str" | "U8" | "U32" | "U64" | "I64") -> true
@@ -358,30 +361,21 @@ let rec is_compare_key ?(seen = []) environment (t : type_expression) =
     | _ -> false)
   | _ -> false
 
-(* A checked type as a written one, for [type_text]: each union or record
-   the declared type it resolves to (Equality.resolve), a union none does
-   left as written (a Try's one bare error tag, which type_text makes an
-   option), none for what has no written form (a type variable, an open
-   row). The one converter from checked types to written ones; a lambda's
-   `return` types its Early_return by it. *)
+(* A checked type as a written one, for [type_text], by the one converter
+   (Local_records.written_of_checked): a union no type declares is left as
+   written (a Try's one bare error tag, which type_text makes an option).
+   A lambda's `return` types its Early_return by it. *)
 let rec written_of_checked environment (c : Checked_type.t) : type_expression option =
-  let written shape = Some { id = 0; roc_kind = "checked"; span = None; shape } in
-  let all_written items = let items = List.map (written_of_checked environment) items in if List.mem None items then None else Some (List.filter_map Fun.id items) in
-  match c with
-  | Named n -> written (Type_name n)
-  | Applied { constructor; arguments } -> Option.bind (all_written arguments) (fun arguments -> written (Type_apply { constructor; arguments }))
-  | Tuple items -> Option.bind (all_written items) (fun items -> written (Type_tuple items))
-  | Function { parameters; result } ->
-    Option.bind (all_written parameters) (fun parameters ->
-        Option.bind (written_of_checked environment result) (fun result -> written (Type_function { parameters; result })))
-  | Constrained { constrained; _ } -> written_of_checked environment constrained
-  | (Record { record_is_open = false; _ } | Tag_union { union_is_open = false; _ }) when Equality.resolve environment.equality_declared c <> None ->
-    written (Type_name (Option.get (Equality.resolve environment.equality_declared c)))
-  | Tag_union { tags; union_is_open = false } ->
-    let tag (tag_name, payloads) = Option.map (fun payload_types -> { tag_name; payload_types }) (all_written payloads) in
+  let like = { id = 0; roc_kind = "checked"; span = None; shape = () } in
+  let as_written tags =
+    let tag (tag_name, payloads) =
+      let payloads = List.map (written_of_checked environment) payloads in
+      if List.mem None payloads then None else Some { tag_name; payload_types = List.filter_map Fun.id payloads }
+    in
     let tags = List.map tag tags in
-    if List.mem None tags then None else written (Type_tag_union (List.filter_map Fun.id tags))
-  | Record _ | Tag_union _ | Type_variable _ -> None
+    if List.mem None tags then None else Some { like with shape = Type_tag_union (List.filter_map Fun.id tags) }
+  in
+  Local_records.written_of_checked ~unresolved_union:as_written ~declared:environment.equality_declared ~like c
 
 (* The support library module for a builtin Roc module. *)
 let library_module = function
@@ -1313,9 +1307,6 @@ let rec type_text environment (t : type_expression) : string option =
     Some ("(" ^ String.concat " * " items ^ ")")
   | Unread_type _ -> None
 
-(* A type declaration's `name = body`, for one `type ... and ...` group. *)
-(* The module's Fault exception and its `or_fault`, when its functions
-   raise (faults.ml): declared after its types, before its functions. *)
 let rec expression environment (e : expression) : string option =
   let read = expression environment in
   (* A refusal still walks the construct's parts, so every refusal inside
@@ -1797,7 +1788,7 @@ let rec expression environment (e : expression) : string option =
     state.has_return <- outer_return;
     state.in_raising_form <- outer_raising;
     match result with
-    | None -> Refusal.refuse environment.refusals Return_without_handler e; None
+    | None -> Refusal.refuse environment.refusals Lambda_result_untyped e; None
     | Some result ->
       let* parameters = parameters in
       let* body = body in
@@ -2360,6 +2351,8 @@ and statement environment (s : statement) : string option =
     Some (text ^ ";")
   | Unread_statement _ -> None
 
+(* The module's Fault exception and its `or_fault`, when its functions
+   raise (faults.ml): declared after its types, before its functions. *)
 let fault_preamble environment =
   match Faults.fault_type environment.faults environment.module_name with
   | None -> ""
@@ -2372,6 +2365,7 @@ let fault_preamble environment =
         value.binder value.read error.binder (Provenance.stdlib "raise") error.read
     | None -> "")
 
+(* A type declaration's `name = body`, for one `type ... and ...` group. *)
 let type_declaration environment (d : type_declaration) =
   (* The cut-over module's record of the same fields, if any (its twin). *)
   let twin =
