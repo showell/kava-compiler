@@ -220,17 +220,6 @@ let drop_if t predicate =
   !out
 
 (* The items the predicate accepts, in order. *)
-(* Roc's List.drop_at: the list without the item at [i]; unchanged when [i]
-   is out of bounds (Builtin.roc's `drop_at`, Zig). *)
-let drop_at t i =
-  if i < 0 || i >= t.count then t
-  else
-    let out = ref empty in
-    for j = 0 to t.count - 1 do
-      if j <> i then out := append !out (unsafe_get t j)
-    done;
-    !out
-
 let keep_if t predicate = drop_if t (fun item -> not (predicate item))
 
 let repeat item n =
@@ -244,6 +233,11 @@ let concat a b =
   let out = ref a in
   iter b (fun item -> out := append !out item);
   !out
+
+(* Roc's List.drop_at: the list without the item at [i]; unchanged when [i]
+   is out of bounds (Builtin.roc's `drop_at`, Zig). The items before [i]
+   are shared, not copied; those after it are appended. *)
+let drop_at t i = if i < 0 || i >= t.count then t else concat (take_first t i) (drop_first t (i + 1))
 
 let map t f =
   let out = ref empty in
