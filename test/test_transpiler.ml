@@ -1805,5 +1805,76 @@ let () =
   check "a local advance read beside the rename: translated"
     (translated_with "(advance (x))"
        (resolved [ ("M.advance", "next_state") ] (node (Block [ bind "advance" (variable "g"); value (named_call "advance" [ variable "x" ]) ]))));
+  (* Each binder and read the walk knows, pinned: refused beside a near miss. *)
+  let calls_where_is_eq local =
+    resolved [ ("M.Where.is_eq", "where_equal") ]
+      (node (Block [ bind local (variable "x"); value (node (Call { callee = node (Variable { qualifier = Some "M.Where"; base = "is_eq" }); arguments = [ variable "a"; variable "b" ] })) ]))
+  in
+  check "M.Where.is_eq (OCaml where_equal) read under a local where_equal: refused"
+    (refused_alone (collision "M.Where.is_eq" "where_equal" "where_equal") (calls_where_is_eq "where_equal"));
+  check "under a local other: translated" (translated_with "(where_equal (a) (b))" (calls_where_is_eq "other"));
+  let assigned_only name =
+    resolved [] (node (Block [ var "$y" (variable "x"); bind name (variable "x"); set "$y" (variable "z"); value (named_call "h" [ variable name ]) ]))
+  in
+  check "$y assigned, never read, under a plain y: refused" (refused_alone (collision "$y" "y" "y") (assigned_only "y"));
+  check "under a plain w: translated" (translated_with "(h (w))" (assigned_only "w"));
+  let loop_reading own_name =
+    resolved []
+      (node
+         (Block
+            [ var "$y" (variable "x");
+              node (While { condition = variable "c"; body = node (Block [ set "$y" (named_call "g" [ own_read own_name ]) ]) });
+              value (variable "$y") ]))
+  in
+  check "a loop reading M.loop_1: the local function is loop_1'" (translated_with "let rec loop_1' y =" (loop_reading "loop_1"));
+  check "one reading M.loop_2: loop_1" (translated_with "let rec loop_1 y =" (loop_reading "loop_2"));
+  let guard_reading name =
+    resolved []
+      (node
+         (Block
+            [ var "$k" (variable "x");
+              set "$k" (named_call "g" [ variable "$k" ]);
+              value
+                (node
+                   (Match
+                      { scrutinee = variable "c";
+                        branches =
+                          [ { pattern = node (Binding "v"); guard = Some (variable name); body = named_call "h" [ variable "v"; variable "$k" ] };
+                            { pattern = node Wildcard; guard = None; body = variable "$k" } ] })) ]))
+  in
+  check "a guard reading k under var $k: refused" (refused_alone (collision "k" "$k" "k") (guard_reading "k"));
+  check "a guard reading j: translated" (translated_with " when j " (guard_reading "j"));
+  let item_named name =
+    resolved []
+      (node
+         (Block
+            [ var "$y" (variable "x");
+              node (For { item = node (Binding name); items = variable "xs"; body = node (Block [ value (named_call "h" [ variable "$y" ]) ]) });
+              value (variable "$y") ]))
+  in
+  check "a for item y, and $y read in the body: refused" (refused_alone (collision "$y" "y" "y") (item_named "y"));
+  check "an item named item: translated" (translated_with "(h (y))" (item_named "item"));
+  let branch_binding name =
+    resolved []
+      (node
+         (Block
+            [ var "$y" (variable "x");
+              value
+                (node
+                   (Match
+                      { scrutinee = variable "c";
+                        branches =
+                          [ { pattern = node (Tag_pattern { tag = "Ok"; payloads = [ node (Binding name) ] }); guard = None; body = named_call "h" [ variable "$y" ] };
+                            { pattern = node (Tag_pattern { tag = "Err"; payloads = [ node (Binding "e") ] }); guard = None; body = variable "$y" } ] })) ]))
+  in
+  check "a branch binding y, and $y read in it: refused" (refused_alone (collision "$y" "y" "y") (branch_binding "y"));
+  check "a branch binding v: translated" (translated_with "(h (y))" (branch_binding "v"));
+  let parameter_named name =
+    let environment = environment () in
+    let result = Translate.definition environment (function_definition "f" name (node (Block [ value (own_read "limit") ]))) in
+    (kinds environment, Option.map (fun (first, second) -> first ^ second) result)
+  in
+  check "a parameter limit, and M.limit read: refused" (refused_alone (collision "M.limit" "limit" "limit") (parameter_named "limit"));
+  check "a parameter x: translated" (translated_with "limit" (parameter_named "x"));
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1
