@@ -326,6 +326,82 @@ Still open: the walk is a model. A roc-ast mode exporting Can's
 `e_lookup_local` (lookup span -> pattern span) would let check_names hold
 the table's Roc ids to Roc's own answer.
 
+### Roc's own scoping as the Roc side (design, the roc-scopes branch, for review)
+
+**The goal.** Today a Roc read's binding comes from the walk
+(`name_resolution`: `roc_reads`, `var_versions`, `vars_at_loops`), and the
+emitter labels its names from the same walk, so a wrong walk is certified
+(translation-check review, finding 3). After this, the binding comes from
+Roc's canonicalizer (Can), and the walk is checked against it.
+
+**Where Can's answer comes from.** The full design, with what each tool
+can reach, is roc-ast's docs/CAN-BINDINGS.md (branch export-lookups).
+In short: roc-ast runs Roc's parser only. Can needs the Builtin module,
+which only Roc's `eval` and `compile` reach, and that is roc-types' build.
+roc-types already runs Can and the checker on every module of
+`kava/roc/Kava.roc`, once a transpile, and already prints a `t` line for
+each `e_lookup_local`. So the recommendation is that **roc-types** prints,
+as format 2:
+
+- `l` records: a local read's span, then its binding pattern's tag and
+  span (`e_lookup_local.pattern_idx`, Expression.zig:170). A read of the
+  module's own top-level value is local in Can, so `Module_value` reads are
+  covered too.
+- `r` records: a var reassignment's span, then the var's pattern span
+  (`s_reassign.pattern_idx`, Statement.zig:66).
+
+Can models which var a read or an assignment names, never which assignment
+a var read sees: versions stay the walk's (finding 2 stands, as dataflow).
+
+**The join.** Spans, as the types join already does. For each roc-ast read
+node, Can's candidates are the `l` records at its span; a desugared lookup
+(interpolation binds at the read's own span) is dropped by keeping only
+bindings at a roc-ast binder's span other than the read's. Exactly one
+distinct binding span must remain, or the run fails naming the read and
+the candidates. Measured on the corpus first, before the check is on.
+
+**The checks (step 2).**
+1. **The walk against Can, in main.exe.** After `name_resolution`, each
+   read in `roc_reads` (and each var read's var, each assignment's var):
+   the walk's binder node's span must be Can's binding span. A
+   disagreement fails the run, naming the read, the walk's binding and
+   Can's.
+2. **OCaml against Can, in check_names.** The .names table's Roc reads
+   carry the read's own node id beside the walk's binder
+   (`Roc_read { read; binder }`, `Roc_var_read { read; var; version }`).
+   check_names reads run.flat (node spans) and app.types (the `l`
+   records) itself, and for every Roc read the binder OCaml reaches must
+   carry the Roc binding whose span is Can's. So the OCaml is held to Roc's
+   own scoping without the walk in between; the walk's label is held
+   separately, by check 1.
+
+**Costs.** roc-types: about 40 lines, a FORMAT.md section, format 2, pin
+unchanged (0.1.0_RC1). Its build links LLVM and runs on GitHub Actions,
+so a new asset needs the branch pushed and the workflow run (the owner's
+call); a local build on this box is likely past 10 minutes. The install
+needs the tools mount writable. Output: app.types grows about 1.2 MB on its
+7.0 MB (28 382 local lookups). kava-compiler: `checked_types.ml` reads
+format 2, a new `can_bindings.ml` (the join), the two checks, provenance's
+two changed constructors, transpile.shale's header check, and a fixture.
+driver/name_fixtures.ml's trees are built by hand with no spans, so Can
+never sees them; the new fixture is a small Roc app (review finding 3's
+local recursion beside a module value of the same name) run through
+roc-ast and roc-types, with the walk planted wrong, which must fail.
+
+**Risks.** A desugared binding at a real binder's span (`?`, `for`) would
+pass the filter; the one-distinct-span rule fails loud instead of
+guessing. Spans may differ by a byte (a var's `$`); measured, fixed in the
+reader. The unit tests' and name_fixtures' hand-built trees have no Roc
+source, so both checks run on real transpiles (the corpus, the new
+fixture app) only. A roc-types pin move re-checks the CIR tags.
+
+**Names introduced.** roc-types: the `l` and `r` records, format 2.
+kava-compiler: `can_bindings.ml` (Can's binding span for each read span,
+after the join), `Roc_read { read; binder }` and
+`Roc_var_read { read; var; version }` (the read's own node beside the
+walk's answer), and the failure `Walk_binding_differs` (main.exe: the
+walk's binding is not Can's).
+
 
 The rule above checks a *model* of the emitter's scoping. Any read or binder
 the emitter writes on its own (a loop call, a fold's result, `ref`, a
