@@ -87,7 +87,7 @@ let check_power_operand ~start ~operand =
   let state = past_signs start in
   match (current_token state).kind with
   | Number (number, Decimal) when is_literal && Float.floor number = number ->
-    refuse_here state ("`**` takes a whole number spelled as an integer: write `" ^ Number_text.text_for number ^ "`, with no decimal point or exponent")
+    refuse_here state ("`**` takes a whole number spelled as an integer: write `" ^ Number_text.number_text number ^ "`, with no decimal point or exponent")
   | _ -> ()
 
 (* The target an assignment's left side names; anything else is refused at
@@ -767,7 +767,7 @@ and property parser : Ast.property * state =
     | Name (("get" | "set" | "async") as text) ->
       if next <> Punct ":" && next <> Punct "(" && next <> Punct "," && next <> Punct "}" then or_fault (refusal_here parser Accessors) else text
     | Name text | Text text -> text
-    | Number (number, _) -> Number_text.text_for number
+    | Number (number, _) -> Number_text.number_text number
     | Punct "[" -> or_fault (refusal_here parser Computed_names)
     | Punct "*" -> or_fault (refusal_here parser Generators)
     | other -> refuse_here parser ("expected a property's name, found " ^ token_text other)
@@ -881,7 +881,7 @@ and object_pattern parser mode : Ast.pattern * state =
       let key =
         match current.kind with
         | Name text | Text text -> text
-        | Number (number, _) -> Number_text.text_for number
+        | Number (number, _) -> Number_text.number_text number
         | Punct "[" -> or_fault (refusal_here state Computed_names)
         | other -> refuse_here state ("expected a property's name, found " ^ token_text other)
       in

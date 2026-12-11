@@ -43,7 +43,6 @@ const FOLDERS = {"compiler", "driver"}
 -- "<file> <name>" -> why it is allowed. Exact, never patterns.
 function allowed()
   return {
-    ["compiler/number_text.ml text_for"] = "held for the owner: Number_text's entry point, called by the tests (default: number_text)",
   }
 end
 

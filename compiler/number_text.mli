@@ -9,4 +9,4 @@ val significant_digits : float -> digits
 
 (* The number's text: `NaN`, `Infinity`, digits laid out by JavaScript's
    rules, a `-` before a negative one. *)
-val text_for : float -> string
+val number_text : float -> string

@@ -62,7 +62,7 @@ let text_for_positive x =
     let mantissa = if rest = "" then prefix digits 1 else prefix digits 1 ^ "." ^ rest in
     mantissa ^ "e" ^ sign ^ I64.to_str (I64.abs exponent)
 
-let text_for number =
+let number_text number =
   if Float.is_nan number then "NaN"
   else if number = Float.infinity then "Infinity"
   else if number = Float.neg_infinity then "-Infinity"

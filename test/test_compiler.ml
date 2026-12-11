@@ -47,7 +47,7 @@ let () =
   check "`let` is no unsupported word" (Parser_basics.unsupported_word "let" = None);
   (* NumberText against JavaScript's Number#toString. *)
   List.iter
-    (fun (number, text) -> check (Printf.sprintf "Number#toString of %h is %s" number text) (Number_text.text_for number = text))
+    (fun (number, text) -> check (Printf.sprintf "Number#toString of %h is %s" number text) (Number_text.number_text number = text))
     [ (0., "0"); (-0., "0"); (Float.nan, "NaN"); (Float.infinity, "Infinity"); (Float.neg_infinity, "-Infinity");
       (100., "100"); (1.5, "1.5"); (-1.5, "-1.5"); (0.1, "0.1"); (123.456, "123.456"); (0.000001, "0.000001");
       (1e-7, "1e-7"); (1.23e-18, "1.23e-18"); (1e21, "1e+21"); (123456789012345680000., "123456789012345680000");
@@ -88,7 +88,7 @@ let () =
   check "a parameter's name declared again by `let` is refused"
     (parse_fault "function f(a) { let a = 1; }" = "SyntaxError: Identifier 'a' has already been declared");
   check "a parameter's name declared again by a function parses" (parse_fault "function f(a) { function a() {} }" = "parsed");
-  check "Number#toString of 1e17" (Number_text.text_for 1e17 = "100000000000000000");
+  check "Number#toString of 1e17" (Number_text.number_text 1e17 = "100000000000000000");
   let tokens = match Lexer.tokens "a" with Ok tokens -> tokens | Error _ -> [] in
   check "the parser starts on tokens that end with End" (Parser_basics.is_end (Parser_basics.next_state (Parser_basics.start tokens ~class_names:[])));
   check "tokens without End are refused"

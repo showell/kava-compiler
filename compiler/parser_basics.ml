@@ -119,7 +119,7 @@ let fault_at site why : Lexer.fault = { why; position = site }
 
 let token_text (kind : Lexer.token_kind) =
   match kind with
-  | Number (number, _) -> Number_text.text_for number
+  | Number (number, _) -> Number_text.number_text number
   | Text _ -> "a string"
   | Name text | Punct text -> "`" ^ text ^ "`"
   | Template_whole _ | Template_head _ -> "a template literal"
