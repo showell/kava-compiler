@@ -103,8 +103,8 @@ tree": `Roc_shaped_ast`, `Roc_shaped_parser`, held 1365 of 1365 by gate 3),
 so the transpiler learns no reshaping rule. The probe ran that way, and Ast
 came through with no refusal. The other road is Compile over the hand Ast,
 which needs the cut_over_shapes rules for Ast's reshaping (options, lists,
-renamed fields) or a hand-written Compile. **Lean: the Roc-shaped tree**,
-deleted with the middle's at its cutover (choice 1).
+renamed fields) or a hand-written Compile. **Decided: the Roc-shaped
+tree**, deleted with the middle's at its cutover (section 8, choice 1).
 
 ## 3. The oracles
 
@@ -120,9 +120,9 @@ deleted with the middle's at its cutover (choice 1).
 
 **The playground's programs** (js/playground_list.shale): 20 in all, 2
 `kava` (stripped by kava, then run), **9 `console`** (held to node) and
-**9 `canvas`** (held to their logs). The brief said 8 and 10; the list
-says 9 and 9 (garbage_collection_heard is a canvas program, held to its
-log). The 2 kava programs' stripped JavaScript is already an oracle here
+**9 `canvas`** (held to their logs); garbage_collection_heard is a canvas
+program, held to its log. That list is the requirement (section 8,
+choice 9). The 2 kava programs' stripped JavaScript is already an oracle here
 (oracles/middle/programs/playground_kava_programs/*.strip.js), so the
 OCaml VM can run them before the middle's U9 (KavaOutput) lands.
 
@@ -153,7 +153,7 @@ values), the bit operations and shifts, and NumberText.text_for of each
 answer. Math's sin, cos, tan, atan, pow and sqrt are BuiltinRules', not
 exposed; the printer either calls Roc's F64 methods directly (the same
 calls BuiltinRules makes) or the package exposes BuiltinRules (a one-line
-Roc lift). Lean: the direct calls, no lift (choice 3).
+Roc lift). Decided: the direct calls, no lift (choice 3).
 
 **The bytecode printer.** js-dump is an app, which the transpiler doesn't
 read. Its printing functions go into a printer module beside FoundLines
@@ -161,9 +161,8 @@ read. Its printing functions go into a printer module beside FoundLines
 transpiled with V2 as AstLines was with the parser; the format stays
 js-dump's, so js/dump/loop.txt holds it too. js-dump leaves out the places
 (`Ast.Where`) an instruction carries for its messages; the end-to-end
-outputs hold those wherever a message prints a line. Lean: js-dump's
-format now; a format with places only when the backends read them through
-the port (choice 2).
+outputs hold those wherever a message prints a line. Decided: js-dump's
+format (choice 2).
 
 **Not proposed: per-instruction heap traces.** The `.counts` lines hold
 the allocator and the collector exactly, at no new Roc; a trace printer
@@ -289,11 +288,12 @@ quadratic. **One shape does turn quadratic:** `s += e` on a string
 (`Instructions.local_appended`) grows Roc's string in place, but OCaml's
 strings are immutable, so a string built a piece at a time copies every
 piece (js/probes' string append, 160,000 characters, would copy about 13
-GB). The corpus and the playground build only short strings. **Lean: port
-as is, including this, and measure** (a lane after the end-to-end compare:
-js/bench, js/probes and fib(22) against js-vm's release build); a string
-representation that appends in place is the first improvement after the
-cutover (choice 5).
+GB). **Decided (choice 5): the port is as is, but this one shape is the
+transpiler's to fix,** by the director's rule of 12-10: a quadratic string
+build gets a Buffer-backed builder rule in the transpiler, never a hand
+edit. `local_appended` meets that rule when V5 is transpiled. The rest
+is measured in lane 6 (js/bench, js/probes and fib(22) against js-vm's
+release build).
 
 **The host boundary.** Effects are OCaml closures in a record, which reads
 naturally once `=>` is `->`. The order of effects is the program's, and
@@ -318,7 +318,8 @@ frame, 20,000 effects) are Canvas's constants and come with the transpile.
 
 All of these are in js/tests/refused (103), js/tests/56-call-depth.js and
 canvas_rails (6), so the `.out` and `.log` oracles hold them. The 400 is
-the one limit an OCaml VM wouldn't need; ported as is, it stays (choice 7).
+the one limit an OCaml VM wouldn't need; ported as is, it stays, marked
+for the improvement pass (choice 7).
 
 **Roc's crashes.** The VM's modules have about 180 `crash` sites (invariants: "a slot
 of the frame", the collector's "a live value naming a freed cell"). In the
@@ -345,6 +346,9 @@ change; port against one pinned commit per unit, as the middle does.
    each refused program's `.out` ends with its own first line's refusal;
    the `.log`s equal playground_canvas_goldens/ byte for byte; the 2 kava
    programs run from oracles/middle's strips; `shale gates.shale` green.
+   *Done (the vm-port branch):* 201 inputs, 960 files; two refreshes gave
+   the same bytes; the gate's checks are docs/GATES.md's "the VM's
+   oracles".
 2. **The transpiler learns the VM's shapes, and V1+V2 are written.** `=>`
    read as `->`; the kinds of section 4 that V1 and V2 meet (the shared
    `Unsupported`, division, I32 and F32, the patterns, the renames), each
@@ -362,41 +366,44 @@ change; port against one pinned commit per unit, as the middle does.
    probe shows 0 through V4; built; names check; the library's new pieces
    tested.
 5. **V5 and the drivers, end to end.** Vm and Instructions transpiled
-   (`ArrayCall` declared, `Walk`'s equality), js-vm and js-canvas by hand
+   (`ArrayCall` declared, `Walk`'s equality, the Buffer-backed builder
+   rule for `local_appended`'s string), js-vm and js-canvas by hand
    under driver/. *Accepted when:* every `.out`, `.counts` (both
    schedules) and `.log` matches: the corpus's 72 and 103, the 6 rails, the
    playground's 20; gate 3 holds it, inside the minute.
 6. **Speed, measured.** The OCaml VM against js-vm's release build on
    js/bench, js/probes and fib(22). No change in this lane: a report and a
-   list of improvements for after the cutover, the string append first.
+   list of improvements for after the cutover (the 400-callback limit
+   among them); the string append is the transpiler's rule, in lane 5.
 7. **The cutover** of V1 to V6, as the front end's layers were cut over,
    and the bytecode oracle retires once the end-to-end compare holds
    everything it held.
 
-## 8. The director's choices, each with a lean
+## 8. The choices, decided (2026-12-11)
 
-1. **The tree Compile reads**: the Roc-shaped Ast through the middle's
-   converter, or the hand Ast. *Lean: the Roc-shaped one;* the probe ran
-   that way with 0 refusals in Ast, and it is deleted with the middle's at
-   its cutover.
-2. **The bytecode oracle's format**: js-dump's (no places), or a new one
-   with every place. *Lean: js-dump's,* through a printer module in
-   oracles/roc; places when a backend reads them through the port.
-3. **`vm-numbers 1`**: a new printer app, the one new Roc. *Lean: yes,*
-   calling Roc's F64 methods directly, no change to the js package.
-4. **`.counts` on both schedules as an oracle**: it holds the allocator and
-   collector exactly, which as-is allows. *Lean: yes.*
-5. **Speed, and the string append**: port the persistent heap and the
-   immutable strings as is and measure (lean), or give strings an
-   in-place append in the port itself.
-6. **The page**: stays on the Roc wasm (JsApp), the OCaml VM being the
-   command-line VM and the oracle runner (lean); or plan a browser build of
-   the OCaml VM after the cutover.
-7. **The 400-callback limit**, which exists for Roc's stack alone: keep it,
-   as is (lean), or lift it in OCaml and change the corpus's expectation
-   after the cutover.
-8. **The oracles' source**: js-vm and js-canvas outputs, which
-   roc-js-interpreter holds to node and to the goldens (lean), rather than
-   running node in this repository's gates.
-9. **The playground's count**: the list holds 9 console and 9 canvas
-   programs, not 8 and 10. Confirm the list is the requirement.
+Each choice this plan put to the director is settled by a standing
+decision:
+
+1. **The tree Compile reads: the Roc-shaped Ast**, through the middle's
+   converter (the director chose the adapter for U3). The probe ran that
+   way, with 0 refusals in Ast; it is deleted with the middle's at its
+   cutover.
+2. **The bytecode oracle: js-dump's format, without source places,**
+   through a printer module in oracles/roc for the port's side.
+3. **`vm-numbers 1`: yes,** a printer app calling Roc's F64 methods
+   directly, no change to the js package.
+4. **`.counts` on both schedules: yes,** an oracle of the allocator and
+   the collector.
+5. **Speed: port as is, but the string build is the transpiler's.** The
+   director decided (12-10) that a quadratic string build is fixed in the
+   transpiler, by a Buffer-backed builder rule, never by hand. So `s += e`
+   (`Instructions.local_appended`) gets that rule when V5 is transpiled;
+   the persistent heap and stack stay as they are, and lane 6 measures.
+6. **The page stays on the Roc wasm** (JsApp); the OCaml VM is the
+   command-line VM and the oracle runner.
+7. **The 400-callback limit stays as is,** marked for the improvement
+   pass after the cutover.
+8. **The oracles come from js-vm, js-canvas and js-dump,** which
+   roc-js-interpreter holds to node and to the goldens; no node runs here.
+9. **The requirement is the playground list as js/playground_list.shale
+   has it:** 2 kava, 9 console and 9 canvas programs, 20 in all.
