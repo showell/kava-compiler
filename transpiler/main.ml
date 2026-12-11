@@ -235,7 +235,15 @@ let run ~flat_path ~types_path ~port_folder ~hand_folder ~roc_version ~out_folde
   let undeclared =
     List.concat_map
       (fun (_, (whole : Syntax.roc_module), _, named, _, _, _, _, _) ->
-        if not (List.mem whole.module_name cut_over) then []
+        (* An option in the hand code (port/cut_over_shapes.txt) is no declared type. *)
+        let to_check =
+          List.filter
+            (fun (d : Syntax.type_declaration) ->
+              let qualified = whole.module_name ^ "." ^ d.type_name in
+              List.mem qualified nameable && not (List.mem qualified shapes.Cut_over_shapes.option_unions))
+            named
+        in
+        if not (List.mem whole.module_name cut_over) || to_check = [] then []
         else begin
           let path = Filename.concat hand_folder (Names.snake_case whole.module_name ^ ".ml") in
           if not (Sys.file_exists path) then Tool_output.malformed "%s is a cut-over module with no %s" whole.module_name path;
@@ -243,14 +251,12 @@ let run ~flat_path ~types_path ~port_folder ~hand_folder ~roc_version ~out_folde
           List.filter_map
             (fun (d : Syntax.type_declaration) ->
               let ocaml = Names.type_name names d.type_name in
-              (* An option in the hand code (port/cut_over_shapes.txt) is no declared type. *)
-              let qualified = whole.module_name ^ "." ^ d.type_name in
-              if (not (List.mem qualified nameable)) || List.mem qualified shapes.Cut_over_shapes.option_unions || Cut_over_shapes.declares_type text ocaml then None
+              if Cut_over_shapes.declares_type text ocaml then None
               else
                 Some
                   (Printf.sprintf "%s.%s (named for %s) is named %s, which %s does not declare" whole.module_name d.type_name
                      (Option.value d.named_for ~default:"a place") ocaml path))
-            named
+            to_check
         end)
       prepared
   in
