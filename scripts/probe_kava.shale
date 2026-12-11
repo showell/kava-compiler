@@ -6,6 +6,7 @@
 --   shale scripts/probe_kava.shale            U1+U2, the base and the reader
 --   ... unit=u3                               U3, ownership (with U1+U2 below it)
 --   ... unit=vm                               the VM's modules (docs/VM.md), on the Roc-shaped tree
+--   ... unit=v12                              the VM's V1 and V2 alone (values and the compiler)
 --   ... roc_types=P                           with another roc-types (docs/GATES.md, "Another roc-types")
 --   ... source=P                              another roc-js-interpreter checkout (a Roc lift under review)
 --
@@ -40,14 +41,21 @@ const U3_ENTRIES = U12_ENTRIES .. "KavaOwnership.tree_of\nKavaOwnership.found_in
 const VM_MODULES = "Ast,Heap,Inspect,ValueRules,Bytecode,Compile,Canvas,Collector,Events,Machine,ArrayRules,CollectionRules,StringRules,BuiltinRules,Instructions,Vm"
 const VM_ENTRIES = "Compile.program\nVm.run!\nVm.start!\nVm.tick!\nVm.with_click\nVm.waits\nVm.standing\nVm.cell_count\nVm.in_use_count\nCanvas.line_of\n"
 const VM_APP = "js/roc/JsCanvas.roc"
+-- V1 (values) and V2 (the compiler) alone (docs/VM.md, lane 2): their
+-- entries are Compile.program and every V1 function the VM's other modules
+-- and its apps call (V3 to V6's reads of V1), so the run translates what
+-- the whole VM will need of V1, not only what Compile reaches.
+const V12_MODULES = "Ast,Heap,Inspect,ValueRules,Bytecode,Compile"
+const V12_ENTRIES = "Compile.program\nHeap.allocated\nHeap.cell_at\nHeap.cleared\nHeap.empty_table\nHeap.entry_from\nHeap.entry_value\nHeap.error_name_text\nHeap.in_use_count\nHeap.instance_property\nHeap.native_name\nHeap.property_value\nHeap.table_of\nHeap.with_entry\nHeap.with_item\nHeap.with_items\nHeap.with_items_pushed\nHeap.with_iterator_at\nHeap.with_last_dropped\nHeap.with_property\nHeap.without_entry\nInspect.instance_listed\nInspect.line_of\nInspect.properties_in_key_order\nValueRules.added_text\nValueRules.alloc\nValueRules.arithmetic\nValueRules.at_index\nValueRules.binary\nValueRules.bit_not\nValueRules.builtin_constructor\nValueRules.char_at\nValueRules.characters\nValueRules.collection_name\nValueRules.destructure_message\nValueRules.error_got\nValueRules.fault_got\nValueRules.index_of\nValueRules.indexed_value\nValueRules.is_array_cell\nValueRules.is_ascii\nValueRules.is_callable\nValueRules.is_nullish\nValueRules.is_numbered\nValueRules.is_running\nValueRules.is_same_value_zero\nValueRules.is_strictly_equal\nValueRules.is_truthy\nValueRules.items_of\nValueRules.kind_of\nValueRules.line_note\nValueRules.max_depth\nValueRules.missing_name_got\nValueRules.numbered_places\nValueRules.ordering_of_text\nValueRules.power\nValueRules.properties_left\nValueRules.property\nValueRules.relative_index\nValueRules.shown_value\nValueRules.source_text\nValueRules.spread_properties\nValueRules.text_of\nValueRules.type_of\nValueRules.unary\nValueRules.uncaught_ending\nValueRules.unnumbered_why\nValueRules.unready_message\nValueRules.with_error\nValueRules.with_fault\nValueRules.with_not_iterable\nValueRules.with_stored\n"
 const UNIT = arg("unit", "u12")
-const UNIT_MODULES = (UNIT == "u3" and U3_MODULES) or (UNIT == "vm" and VM_MODULES) or U12_MODULES
-const UNIT_ENTRIES = (UNIT == "u3" and U3_ENTRIES) or (UNIT == "vm" and VM_ENTRIES) or U12_ENTRIES
+const IS_VM_UNIT = UNIT == "vm" or UNIT == "v12"
+const UNIT_MODULES = (UNIT == "u3" and U3_MODULES) or (UNIT == "vm" and VM_MODULES) or (UNIT == "v12" and V12_MODULES) or U12_MODULES
+const UNIT_ENTRIES = (UNIT == "u3" and U3_ENTRIES) or (UNIT == "vm" and VM_ENTRIES) or (UNIT == "v12" and V12_ENTRIES) or U12_ENTRIES
 const ROC_TYPES = arg("roc_types", "")
 const SOURCE = arg("source", "")
 
 function main()
-  if UNIT ~= "u12" and UNIT ~= "u3" and UNIT ~= "vm" then fail(WHO .. ": unit is u12, u3 or vm, not " .. UNIT) end
+  if UNIT ~= "u12" and UNIT ~= "u3" and not IS_VM_UNIT then fail(WHO .. ": unit is u12, u3, vm or v12, not " .. UNIT) end
   mkdir("build:scratch/probe-kava")
   -- This checkout's earlier probes go first: one report a checkout.
   for name in ls("build:scratch/probe-kava") do
@@ -60,7 +68,7 @@ function main()
   -- The VM's run holds none of kava's middle: port/'s lines that name a
   -- kava module (its entries, its ownership place) would name nothing there.
   -- Parser.program_of stays an entry: the Roc-shaped tree keeps every tag.
-  if UNIT == "vm" then
+  if IS_VM_UNIT then
     local shapes = {}
     for l in lines(read(port .. "/cut_over_shapes.txt")) do if not starts_with(l, "Kava") then push(shapes, l) end end
     replace(port .. "/cut_over_shapes.txt", join(shapes, "\n") .. "\n")
@@ -73,7 +81,7 @@ function main()
     "scratch=" .. scratch .. "/tools"}
   if ROC_TYPES ~= "" then push(argv, "roc_types=" .. ROC_TYPES) end
   if SOURCE ~= "" then push(argv, "source=" .. SOURCE) end
-  if UNIT == "vm" then push(argv, "app=" .. VM_APP) end
+  if IS_VM_UNIT then push(argv, "app=" .. VM_APP) end
   local r = run(argv, {timeout_ms = 300000, tail = 100000})
   replace(scratch .. "/transpile.out", r.out)
   local counts = {}
