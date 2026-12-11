@@ -752,8 +752,9 @@ regenerate the parser layer and Resolve into scratch:
     form and wrapped, `match <body> with v -> Ok v | exception Fault e ->
     Error e`: the hand's `unresolved_program`. A Fault never leaves the
     module, since a raising function is called only by hosts of its module.
-  - *`?` on a result that stays one* is its value or its Err raised (the
-    hand's `or_fault`, inlined: the support library is out of the lane).
+  - *`?` on a result that stays one* is its value or its Err raised: an
+    `or_fault` the module declares beside its exception, as by hand (the
+    support library can't hold it, the exception being the module's).
   The raising form evaluates each `?` in place, as the exception form
   does, so the order rule is Totality's operand binding (every operand
   holding a `?` counts as raising): no `let*` hoisting. A `return` of an
