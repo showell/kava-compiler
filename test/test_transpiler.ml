@@ -1796,5 +1796,13 @@ let () =
     (refused_module (collision "token_kind_is_eq (a derived equality)" "M.token_kind_is_eq" "token_kind_is_eq")
        (module_refusals ~derived_names:[ "token_kind_is_eq" ] [] [ "token_kind_is_eq" ]));
   check "one the module doesn't hold: translated" (fst (module_refusals ~derived_names:[ "token_is_eq" ] [] [ "token_kind_is_eq" ]) = []);
+  (* The module's own renamed function read unqualified would be spelled
+     by its Roc name, not its rename. *)
+  let calls_advance callee = resolved [ ("M.advance", "next_state") ] (node (Block [ value (node (Call { callee; arguments = [ variable "x" ] })) ])) in
+  check "advance(x), where names.txt renames M.advance: refused" (refused_alone (Refusal.Unqualified_renamed_name "M.advance") (calls_advance (variable "advance")));
+  check "M.advance(x): translated as next_state" (translated_with "(next_state (x))" (calls_advance (own_read "advance")));
+  check "a local advance read beside the rename: translated"
+    (translated_with "(advance (x))"
+       (resolved [ ("M.advance", "next_state") ] (node (Block [ bind "advance" (variable "g"); value (named_call "advance" [ variable "x" ]) ]))));
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

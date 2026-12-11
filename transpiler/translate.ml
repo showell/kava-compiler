@@ -2075,7 +2075,14 @@ let name_resolution environment (d : definition) : name_resolution =
   in
   let rec walk scope (e : expression) =
     match e.shape with
-    | Variable { qualifier = None; base } -> read scope base
+    | Variable { qualifier = None; base } ->
+      read scope base;
+      (* The module's own name read unqualified is spelled as a plain name
+         (`Names.value`), so a module-keyed rename would be missed. *)
+      let key = environment.module_name ^ "." ^ base in
+      if (not (is_var base)) && Names.is_renamed environment.names key
+         && not (List.exists (fun b -> b.in_roc_scope && b.roc_spelling = base) scope)
+      then collide (at e) (Unqualified_renamed_name key)
     | Variable { qualifier = Some q; base } -> (
       (* The module's own names, which the translation may spell unqualified. *)
       let text =
