@@ -944,6 +944,14 @@ let () =
   check "near miss: reads at two instances are refused, nothing rewritten"
     ((match refused with [ { Refusal.kind = Refusal.Generalized_lambda _; _ } ] -> true | _ -> false)
      && Generalized_lambdas.is_generalized (Option.get (Checked_types.expression_type index (line_span 6))));
+  (* Closing by the annotation: an open union with exactly a reached union's tags is it. *)
+  let role_unions = List.filter (fun (d : Equality.declared) -> d.qualified = "S.Role") (Equality.declared_types [ use_module ]) in
+  check "an open union with exactly a reached union's tags is that union"
+    (Generalized_lambdas.closed role_unions (Checked_type.parse "[Bound, Read, ..c] where [c.is_eq : c, c -> Bool]") = Checked_type.Named "S.Role");
+  check "near miss: an open union with fewer tags stays open"
+    (Generalized_lambdas.is_generalized (Generalized_lambdas.closed role_unions (Checked_type.parse "[Bound, ..c] where [c.is_eq : c, c -> Bool]")));
+  check "near miss: an open union with a tag payload the union lacks stays open"
+    (Generalized_lambdas.is_generalized (Generalized_lambdas.closed role_unions (Checked_type.parse "[Bound(Str), Read, ..c] where [c.is_eq : c, c -> Bool]")));
   let _, refused = retyped ~reads:[] [] in
   check "near miss: a lambda never read is refused" (match refused with [ { Refusal.kind = Refusal.Generalized_lambda _; _ } ] -> true | _ -> false);
   (* `let rec` from the calls, not from names: kind_is_eq is inside token_kind_is_eq. *)

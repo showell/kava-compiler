@@ -857,9 +857,19 @@ reads only what it always read.
    checked type, and translate.ml refuses it where it is, as before. A node
    whose checked type is already closed is never changed.
 
-Tested in test/test_transpiler.ml beside two near misses (reads at two
-instances; a lambda never read). Plant: the field rule removed fails the
-first test.
+5. *Open values of an annotated definition* (`name = match ... { ... =>
+   Named(word); _ => Patterned }` in `parameter_list`, whose checked type
+   Roc left open though its annotation names List(KavaChecks.Parameter)):
+   an open union with exactly the tags and payloads of one union the
+   definition's annotation reaches (`unions_reached`) is that union
+   (`closed`), and a node is rewritten only when that closes it whole.
+   Fewer tags, or another payload, stays open and is refused as before.
+
+Tested in test/test_transpiler.ml beside near misses (reads at two
+instances; a lambda never read; an open union with fewer tags; one with a
+payload the union lacks). Plants: the field rule removed fails the first
+test; closing every union, open or not, fails "near miss: an open union
+with fewer tags stays open".
 
 ## Handoff: pass 3 done (the pass-options-2 branch, 2026-12-11)
 
