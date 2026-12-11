@@ -1722,12 +1722,6 @@ let () =
   check "a ref $count, then count called unqualified: refused"
     (refused_alone (collision "count" "$count" "count")
        (resolved [] (node (Block [ var "$count" (variable "x"); set_in_if [ set "$count" (named_call "g" [ variable "$count" ]) ]; value (named_call "count" [ variable "$count" ]) ]))));
-  (* A rename onto a name generated code calls. *)
-  let renamed_onto_reserved target =
-    resolved [ ("M.f:$a", target) ] (node (Block [ var "$a" (variable "y"); set_in_if [ set "$a" (named_call "g" [ variable "$a" ]) ]; value (variable "$a") ]))
-  in
-  check "$a renamed onto ref: refused" (refused_alone (collision "Stdlib.ref" "$a" "ref") (renamed_onto_reserved "ref"));
-  check "$a renamed onto reference: translated" (translated_with "let reference = ref" (renamed_onto_reserved "reference"));
   (* Generated names avoid a var's new name. *)
   check "a var renamed onto loop_1, carried by a loop: the local function is loop_1'"
     (let renames = [ ("M.f:$y", "loop_1") ] in
@@ -1776,8 +1770,6 @@ let () =
     (match module_refusals [ ("M.max_depth", "depth_limit") ] [ "max_depth"; "limit" ] with
      | [], Some text -> contains_text text "let depth_limit = " && contains_text text "let limit = "
      | _ -> false);
-  check "M.helper renamed onto ref: refused" (refused_module (collision "Stdlib.ref" "M.helper" "ref") (module_refusals [ ("M.helper", "ref") ] [ "helper" ]));
-  check "renamed onto reference: translated" (fst (module_refusals [ ("M.helper", "reference") ] [ "helper" ]) = []);
   check "a definition named as a derived equality the module holds: refused"
     (refused_module (collision "token_kind_is_eq (a derived equality)" "M.token_kind_is_eq" "token_kind_is_eq")
        (module_refusals ~derived_names:[ "token_kind_is_eq" ] [] [ "token_kind_is_eq" ]));

@@ -2242,10 +2242,6 @@ let name_resolution environment (d : definition) : name_resolution =
   let spelling roc_spelling = spelled (if is_var roc_spelling then var_name environment roc_spelling else fst (Names.value environment.names roc_spelling)) in
   let bind scope (node : _ located) roc_spelling =
     let ocaml_name = spelling roc_spelling and bound_at = at node in
-    let own = if is_var roc_spelling then String.sub roc_spelling 1 (String.length roc_spelling - 1) else roc_spelling in
-    (* A name spelled so in the Roc is bound_name's refusal (Reserved_name). *)
-    if List.mem ocaml_name Names.reserved_values && ocaml_name <> own then
-      collide bound_at (Name_collision { hidden = "Stdlib." ^ ocaml_name; hidden_by = roc_spelling; ocaml_name });
     if String.ends_with ~suffix:Names.derived_equality_suffix ocaml_name then
       collide bound_at (Name_collision { hidden = ocaml_name ^ " (a derived equality)"; hidden_by = roc_spelling; ocaml_name });
     { roc_spelling; ocaml_spelling = ocaml_name; bound_at } :: scope
@@ -2415,7 +2411,6 @@ let refuse_module_name_collisions environment ~derived_names (definitions : defi
            let roc_name = environment.module_name ^ "." ^ d.definition_name in
            let refuse_hiding hidden = Refusal.refuse environment.refusals (Name_collision { hidden; hidden_by = roc_name; ocaml_name }) d.definition_value in
            Option.iter refuse_hiding (List.assoc_opt ocaml_name seen);
-           if List.mem ocaml_name Names.reserved_values && ocaml_name <> d.definition_name then refuse_hiding ("Stdlib." ^ ocaml_name);
            if List.mem ocaml_name derived_names then refuse_hiding (ocaml_name ^ " (a derived equality)");
            (ocaml_name, roc_name) :: seen)
        [] definitions)
