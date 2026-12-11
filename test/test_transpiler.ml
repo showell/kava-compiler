@@ -2052,6 +2052,52 @@ let () =
     (match Translate.definition { (environment ()) with faults } (fault_function "k" (ok (tried (call_in "f" [ variable "x" ])))) with
      | Some (_, text) -> contains_text text "| exception Fault error -> Error error" && not (contains_text text "Early_return")
      | None -> false);
+  (* The result position's one home (Faults.result_step and block_step):
+     decide's propagating calls and the raising form's text read it alike. *)
+  let statement_of e = node (Expression_statement e) in
+  let returning e = node (Block [ node (Return e) ]) in
+  let after_a_returning_if = call_in "f" [ variable "c" ] in
+  let in_a_returning_branch = call_in "f" [ variable "b" ] in
+  let returned_by_the_if = call_in "f" [ variable "a" ] in
+  let every_step =
+    node
+      (Block
+         [ statement_of (node (If { condition = variable "p"; then_branch = returning returned_by_the_if; else_branch = None }));
+           statement_of
+             (node
+                (Match
+                   { scrutinee = variable "q";
+                     branches =
+                       [ { pattern = node (Binding "one"); guard = None; body = returning in_a_returning_branch };
+                         { pattern = node Wildcard; guard = None; body = call_in "g" [ variable "d" ] } ] }));
+           statement_of after_a_returning_if ])
+  in
+  check "every block step's result positions are returned calls"
+    (List.sort_uniq compare (Faults.returned_calls every_step)
+     = List.sort compare [ returned_by_the_if.id; in_a_returning_branch.id; after_a_returning_if.id ]);
+  check "the raising form writes each of them as the call itself"
+    (let text = Option.value ~default:"" (Translate.tail (fault_environment ()) every_step) in
+     contains_text text "(f (a))" && contains_text text "(f (b))" && contains_text text "(f (c))" && not (contains_text text "or_fault ((f"));
+  let bound_first = call_in "f" [ variable "e" ] in
+  let bound_then_read =
+    node (Block [ node (Let { pattern = node (Binding "y"); bound = bound_first }); statement_of (variable "y") ])
+  in
+  check "near miss: a bound call is no returned call" (Faults.returned_calls bound_then_read = []);
+  (* The raising form's Early_return (Faults.takes_early_return): a
+     `return` outside every result position, of no Err. *)
+  let early returned =
+    node
+      (Block
+         [ node
+             (Let
+                { pattern = node (Binding "y");
+                  bound = node (If { condition = variable "p"; then_branch = returning returned; else_branch = Some (variable "z") }) });
+           statement_of (ok (variable "y")) ])
+  in
+  let takes body = Faults.takes_early_return ~scope:() ~enter:(fun () _ -> ()) ~carries:(fun () _ -> false) body in
+  check "a `return` of no Err inside a bound value takes Early_return" (takes (early (ok (variable "w"))));
+  check "near miss: a `return` of an Err there raises in place" (not (takes (early (err (variable "w")))));
+  check "near miss: a `return` in a result position is its value" (not (takes (returning (ok (variable "w")))));
   (* The order proof: two operands whose `?`s may each raise Fault, f's
      body total by Totality (its Err is a value there). Roc's left one must
      win, so both are bound, left first; one alone binds nothing. *)

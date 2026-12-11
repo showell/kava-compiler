@@ -90,12 +90,18 @@ every layer so far is cut over and the transpiler is parked (docs/PLAN.md,
 - **`?` and `return`**: `tail`, `tail_block`, `hoist` (the result
   position: `let*`, a `return` as the value, an if with the rest as its
   else, a value lifted to a Try); `Early_return` only where a trial of the
-  result position fails (a `return` in a loop it can't carry). A function
-  faults.ml puts in the raising form takes none of that: `result_position_value`
-  writes a result position (Ok is its value, Err a raise of Fault), a
+  result position fails (a `return` in a loop it can't carry). Which parts
+  are in the result position is one rule, `Faults.result_step` and
+  `Faults.block_step`: `tail` and `tail_block` write what they name, and
+  `Faults.result_positions` collects the same positions for faults.ml's
+  decisions and the tail-recursion refusal. A function faults.ml puts in
+  the raising form takes none of the rest: `result_position_value` writes
+  a result position as `Faults.result_value` decides (Ok is its value, Err
+  a raise of Fault, a raising call or a loop's next round itself), a
   raising function's `?` is its call and any other's `or_fault`,
-  `fault_return` a `return` (an Err raises; anything else outside a result
-  position takes `Early_return` of the Ok type), `hoist` lifts nothing, and
+  `fault_return` a `return` (an Err, `Faults.is_err`, raises; anything else
+  outside a result position takes `Early_return` of the Ok type, which
+  `Faults.takes_early_return` decides), `hoist` lifts nothing, and
   `definition` wraps a catching host and `fault_preamble` (emit.ml)
   declares the exception and `or_fault`.
 - **Order of evaluation**: every rule lives in totality.ml, one question

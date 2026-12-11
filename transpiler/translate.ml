@@ -801,21 +801,6 @@ let rec annotation_type_names (t : type_expression) =
   | Type_tag_union tags -> List.concat_map (fun t -> List.concat_map annotation_type_names t.payload_types) tags
   | Type_variable _ | Unread_type _ -> []
 
-(* The callees of calls in tail position: the value of a block, a branch,
-   a `return` outside loops. *)
-let rec calls_in_tail_position (e : expression) : name list =
-  match e.shape with
-  | Call { callee = { shape = Variable n; _ }; _ } -> [ n ]
-  | Parenthesized inner -> calls_in_tail_position inner
-  | Block statements -> (
-    match List.rev statements with
-    | { shape = Expression_statement last; _ } :: _ -> calls_in_tail_position last
-    | { shape = Return last; _ } :: _ -> calls_in_tail_position last
-    | _ -> [])
-  | If { then_branch; else_branch = Some else_branch; _ } -> calls_in_tail_position then_branch @ calls_in_tail_position else_branch
-  | Match { branches; _ } -> List.concat_map (fun (b : branch) -> calls_in_tail_position b.body) branches
-  | _ -> []
-
 (* A pattern. A record pattern is annotated with its declared type: the
    checker's, or else [expected], the OCaml type its place gives it. *)
 (* Whether a record pattern of [roc_type] binds a field a cut-over record
@@ -988,6 +973,19 @@ let var_modes ?(whiles = false) (statements : statement list) =
     in
     List.map (fun v -> (v, Option.value (mode v) ~default:Reference)) declared
   end
+
+(* Whether a `while` statement in a result position goes on as a
+   tail-recursive local function under the var modes [modes]: whether it
+   carries a var (loops.ml). Faults.block_step asks it. *)
+let loop_carries modes (s : statement) = Loops.carried ~threaded:(fun v -> List.assoc_opt v modes = Some Fold) s <> []
+
+(* The var modes inside a block in a result position: its own, `while`s
+   threading theirs, on top of [modes]. *)
+let result_block_modes modes statements = var_modes ~whiles:true statements @ modes
+
+(* The result positions of a function's body (Faults.result_positions),
+   walked with the var modes `tail` walks it with. *)
+let body_result_positions body = Faults.result_positions ~scope:[] ~enter:result_block_modes ~carries:loop_carries body
 
 (* A method call's receiver type, by which it dispatches: a list alias
    (`Parser.Level`) dispatches as its list. *)
@@ -1669,30 +1667,18 @@ and hoist environment ~within =
   let* lets = all (List.map bind tries) in
   Some (String.concat "" lets)
 
-(* Whether an expression ends every path in a `return`. *)
-and always_returns (e : expression) =
-  match e.shape with
-  | Return_expression _ -> true
-  | Block statements ->
-    List.exists (fun (s : statement) -> match s.shape with Return _ -> true | _ -> false) statements
-    || (match List.rev statements with
-        | { shape = Expression_statement last; _ } :: _ -> always_returns last
-        | _ -> false)
-  | If { then_branch; else_branch = Some else_branch; _ } -> always_returns then_branch && always_returns else_branch
-  | Match { branches; _ } -> List.for_all (fun (b : branch) -> always_returns b.body) branches
-  | Parenthesized inner -> always_returns inner
-  | _ -> false
-
 (* An expression in the function's result position: `?` becomes `let*`
-   and `return` its value, with no exception, so a tail call stays one. *)
+   and `return` its value, with no exception, so a tail call stays one.
+   Which parts are in the position is Faults.result_step's, the rule's one
+   home; this writes them. *)
 and tail ?(wrap = false) environment (e : expression) : string option =
   let tail = tail ~wrap in
-  match e.shape with
-  | Block (_ :: _ as statements) -> tail_block ~wrap environment statements
-  | Parenthesized inner -> tail environment inner
-  | Return_expression _ when wrap -> refuse environment e Return_without_handler
-  | Return_expression returned -> tail environment returned
-  | If { condition; then_branch; else_branch = Some else_branch } ->
+  match Faults.result_step e with
+  | Statements statements -> tail_block ~wrap environment statements
+  | Parenthesized_value inner -> tail environment inner
+  | Returned_value _ when wrap -> refuse environment e Return_without_handler
+  | Returned_value returned -> tail environment returned
+  | Both_branches { condition; then_branch; else_branch } ->
     let* lets = hoist environment ~within:[ condition ] in
     let condition = expression environment condition in
     let then_text = tail environment then_branch and else_text = tail environment else_branch in
@@ -1700,7 +1686,7 @@ and tail ?(wrap = false) environment (e : expression) : string option =
     let* then_text = then_text in
     let* else_text = else_text in
     Some (lets ^ Printf.sprintf "(if %s then %s\nelse %s)" condition (parenthesized then_text) (parenthesized else_text))
-  | Match { scrutinee; branches } ->
+  | Every_branch { scrutinee; branches } ->
     let builtin = builtin_called environment scrutinee in
     let* lets = hoist environment ~within:[ scrutinee ] in
     let scrutinee = expression environment scrutinee in
@@ -1715,8 +1701,8 @@ and tail ?(wrap = false) environment (e : expression) : string option =
     let* scrutinee = scrutinee in
     let* branches = branches in
     Some (lets ^ Printf.sprintf "(match %s with\n%s)" scrutinee (String.concat "\n" branches))
-  | _ when environment.current_definition.in_raising_form -> result_position_value environment e
-  | _ ->
+  | Given when environment.current_definition.in_raising_form -> result_position_value environment e
+  | Given ->
     let* lets = hoist environment ~within:[ e ] in
     let* text = expression environment e in
     (* Lifted (a value whose `?`s are inside its branches): each value is an Ok. *)
@@ -1725,13 +1711,13 @@ and tail ?(wrap = false) environment (e : expression) : string option =
 and tail_block ?(wrap = false) environment statements =
   let tail = tail ~wrap in
   let saved = environment.current_definition.var_modes in
-  environment.current_definition.var_modes <- var_modes ~whiles:true statements @ saved;
-  let rec go = function
-    | [] -> Some "()"
-    | [ { shape = Expression_statement last; _ } ] -> tail environment last
-    | ({ shape = Return _; _ } as s) :: _ when wrap -> refuse environment s Return_without_handler
-    | ({ shape = While { condition; body = { shape = Block loop_statements; _ } as loop_body }; _ } as s) :: rest
-      when Loops.carried ~threaded:(fun v -> List.assoc_opt v environment.current_definition.var_modes = Some Fold) s <> [] ->
+  environment.current_definition.var_modes <- result_block_modes saved statements;
+  let rec go statements =
+    match Faults.block_step ~carries:(loop_carries environment.current_definition.var_modes) statements with
+    | No_statements -> Some "()"
+    | Last_value last -> tail environment last
+    | Return_statement (s, _) when wrap -> refuse environment s Return_without_handler
+    | Carried_loop { loop = s; condition; loop_body; loop_statements; rest } ->
       (* The loop as a tail-recursive local function (loops.ml). *)
       let carried = Loops.carried ~threaded:(fun v -> List.assoc_opt v environment.current_definition.var_modes = Some Fold) s in
       environment.current_definition.loop_count <- environment.current_definition.loop_count + 1;
@@ -1758,7 +1744,7 @@ and tail_block ?(wrap = false) environment statements =
       let saved_synthetic = state.synthetic_reads and saved_generated = state.generated_reads in
       state.synthetic_reads <- List.map (fun (v, id) -> (id, loop_var_read_at_body_end environment s v)) argument_ids @ saved_synthetic;
       state.generated_reads <- (callee_id, loop_function.read) :: saved_generated;
-      let body = tail_block ~wrap environment (loop_statements @ [ { s with span = None; shape = Expression_statement again } ]) in
+      let body = tail_block ~wrap environment (Faults.loop_round s loop_statements again) in
       state.synthetic_reads <- saved_synthetic;
       state.generated_reads <- saved_generated;
       let continuation = go rest in
@@ -1766,8 +1752,8 @@ and tail_block ?(wrap = false) environment statements =
       let* body = body in
       let* continuation = continuation in
       Some (Loops.text ~name:loop_function ~parameters ~arguments ~lets ~condition ~body ~continuation)
-    | { shape = Return returned; _ } :: _ -> tail environment returned
-    | ({ shape = Let { pattern = { shape = Binding name; _ } as bound_to; bound }; _ } : statement) :: rest
+    | Return_statement (_, returned) -> tail environment returned
+    | Next_statement (({ shape = Let { pattern = { shape = Binding name; _ } as bound_to; bound }; _ } : statement), rest)
       when Totality.direct_tries bound = [] && needs_return bound && not environment.current_definition.in_raising_form ->
       (* A value whose `?`s sit inside its branches or blocks: lifted to a
          Try (each of its values an Ok), bound with let*, so a `?` inside
@@ -1779,8 +1765,7 @@ and tail_block ?(wrap = false) environment statements =
       let* rest_text = rest_text in
       environment.uses_let_star <- true;
       Some (Printf.sprintf "%slet* %s = %s in\n%s" note ocaml (parenthesized lifted) rest_text)
-    | { shape = Expression_statement { shape = If { condition; then_branch; else_branch = None }; _ }; _ } :: rest
-      when always_returns then_branch ->
+    | Returning_if { condition; then_branch; rest } ->
       (* `if c { ... return x }` then the rest: the rest is the else. *)
       let* lets = hoist environment ~within:[ condition ] in
       let condition = expression environment condition in
@@ -1789,9 +1774,7 @@ and tail_block ?(wrap = false) environment statements =
       let* then_text = then_text in
       let* rest_text = rest_text in
       Some (lets ^ Printf.sprintf "(if %s then %s\nelse %s)" condition (parenthesized then_text) (parenthesized rest_text))
-    | { shape = Expression_statement { shape = Match { scrutinee; branches }; _ }; _ } :: rest
-      when List.exists (fun (b : branch) -> always_returns b.body) branches
-           && List.length (List.filter (fun (b : branch) -> not (always_returns b.body)) branches) <= 1 ->
+    | Continuing_match { scrutinee; branches; rest } ->
       (* A match whose branches return but one: that one goes on with the rest. *)
       let builtin = builtin_called environment scrutinee in
       let* lets = hoist environment ~within:[ scrutinee ] in
@@ -1799,7 +1782,7 @@ and tail_block ?(wrap = false) environment statements =
       let branch (b : branch) =
         let p = pattern ?builtin environment b.pattern and guard = Option.map (expression environment) b.guard in
         let body =
-          if always_returns b.body then tail environment b.body
+          if Faults.always_returns b.body then tail environment b.body
           else
             let first = expression environment b.body and rest_text = go rest in
             let* first = first in
@@ -1815,7 +1798,7 @@ and tail_block ?(wrap = false) environment statements =
       let* scrutinee = scrutinee in
       let* branches = branches in
       Some (lets ^ Printf.sprintf "(match %s with\n%s)" scrutinee (String.concat "\n" branches))
-    | (s : statement) :: rest ->
+    | Next_statement (s, rest) ->
       let* lets = hoist environment ~within:(Totality.statement_hoist_scope s) in
       let text = statement environment s in
       let rest_text = go rest in
@@ -1830,23 +1813,20 @@ and tail_block ?(wrap = false) environment statements =
 
 and tail_lifted environment e = tail ~wrap:true environment e
 
-(* The raising form's value of [e], a Try in a result position (faults.ml):
-   `Ok(x)` is x, `Err(e)` raises Fault, a raising function's call or the
-   loop function's (loops.ml) is the call, a crash is itself, and any other
-   Try is its value or its Err raised. *)
+(* The raising form's value of [e], a Try in a result position, as
+   Faults.result_value decides it. *)
 and result_position_value environment (e : expression) =
-  match e.shape with
-  | Parenthesized inner -> result_position_value environment inner
-  | Call { callee = { shape = Tag "Ok"; _ }; arguments = [ value ] } -> expression environment value
-  | Call { callee = { shape = Tag "Err"; _ }; arguments = [ error ] } ->
+  match
+    Faults.result_value e
+      ~raising_call:(Faults.names_raising_function environment.faults ~module_name:environment.module_name)
+      ~next_round:(fun id -> List.mem_assoc id environment.current_definition.generated_reads)
+  with
+  | Ok_value value -> expression environment value
+  | Raised error ->
     let* error = expression environment error in
     Some (fault_raise_text error)
-  | Crash _ -> expression environment e
-  | Call { callee = { shape = Variable n; id; _ }; _ }
-    when Faults.names_raising_function environment.faults ~module_name:environment.module_name n
-         || List.mem_assoc id environment.current_definition.generated_reads ->
-    expression environment e
-  | _ ->
+  | Itself e -> expression environment e
+  | Or_fault e ->
     let* text = expression environment e in
     Some (fault_or_value environment text)
 
@@ -1854,13 +1834,7 @@ and result_position_value environment (e : expression) =
    an Err raises Fault with no handler; anything else leaves through the
    function's Early_return, of the Ok type, which needs [has_return]. *)
 and fault_return environment (returned : expression) =
-  let rec err (e : expression) =
-    match e.shape with
-    | Parenthesized inner -> err inner
-    | Call { callee = { shape = Tag "Err"; _ }; arguments = [ _ ] } -> true
-    | _ -> false
-  in
-  if err returned then match result_position_value environment returned with Some text -> `Text text | None -> `Refused
+  if Faults.is_err returned then match result_position_value environment returned with Some text -> `Text text | None -> `Refused
   else if not environment.current_definition.has_return then `Needs_handler
   else
     match result_position_value environment returned with
@@ -2628,14 +2602,17 @@ let definition environment (d : definition) =
     let reorders = probe_refusals <> [] && List.for_all (fun k -> k = Refusal.Hoist_breaks_order) probe_refusals in
     let exception_mode = (not in_raising_form) && ((in_a_loop && not carried_by_tail) || reorders) in
     (* The raising form's `return` outside a result position, of no Err,
-       takes the Early_return of the Ok type. *)
-    let fault_handler = in_raising_form && List.mem Refusal.Return_without_handler probe_refusals in
+       takes the Early_return of the Ok type (faults.ml decides). *)
+    let fault_handler = in_raising_form && Faults.takes_early_return ~scope:[] ~enter:result_block_modes ~carries:loop_carries body in
     let tail_recursive =
       List.exists
-        (fun (n : name) ->
-          (n.qualifier = None && List.mem n.base group)
-          || match Module_report.own_name environment.module_name n with Some own -> List.mem own group | None -> false)
-        (calls_in_tail_position body)
+        (fun (e : expression) ->
+          match e.shape with
+          | Call { callee = { shape = Variable n; _ }; _ } ->
+            (n.qualifier = None && List.mem n.base group)
+            || (match Module_report.own_name environment.module_name n with Some own -> List.mem own group | None -> false)
+          | _ -> false)
+        (body_result_positions body).given
     in
     let* () = if (exception_mode || fault_handler) && tail_recursive then refuse environment d.definition_value Self_call_with_return else Some () in
     let parameters = parameters_read in

@@ -134,39 +134,195 @@ let try_result ~aliases (d : definition) =
    `statement`. Roc qualifies a call of its own module's function. *)
 let own_function module_name (n : name) = Module_report.own_name module_name n
 
-(* The calls a host returns unchanged, by node id: those in a result
-   position (the body; a block's last expression; an if's or a match's
-   branches there; a parenthesized one there) and every `return`'s value,
-   outside lambdas. translate.ml's `tail` writes the same positions; a
-   call this function counts as in a result position that translate.ml
-   writes elsewhere is a type error, loud, never silent. *)
+(* ---- The result position: its one home ----
+
+   A function's result position is where its value is given: the body; a
+   parenthesized expression or a `return`'s value there; both branches of
+   an if with an else there; every branch of a match there; and in a block
+   there, the steps `block_step` names. Two walks read it, and both descend
+   only through `result_step` and `block_step`, so neither can name a
+   result position the other doesn't: translate.ml's `tail` (which writes
+   each position, and in the raising form writes its value through
+   `result_value`) and `result_positions` below (which collects them, for
+   `decide`'s propagating uses, the raising form's Early_return and the
+   tail-recursion refusal). *)
+
+(* Whether an expression ends every path in a `return`. *)
+let rec always_returns (e : expression) =
+  match e.shape with
+  | Return_expression _ -> true
+  | Block statements ->
+    List.exists (fun (s : statement) -> match s.shape with Return _ -> true | _ -> false) statements
+    || (match List.rev statements with
+        | { shape = Expression_statement last; _ } :: _ -> always_returns last
+        | _ -> false)
+  | If { then_branch; else_branch = Some else_branch; _ } -> always_returns then_branch && always_returns else_branch
+  | Match { branches; _ } -> List.for_all (fun (b : branch) -> always_returns b.body) branches
+  | Parenthesized inner -> always_returns inner
+  | _ -> false
+
+(* How an expression in a result position passes the position on. *)
+type result_step =
+  | Given  (** the expression's own value is the result *)
+  | Parenthesized_value of expression
+  | Returned_value of expression  (** `return e` as a value: e is in the position *)
+  | Both_branches of { condition : expression; then_branch : expression; else_branch : expression }
+  | Every_branch of { scrutinee : expression; branches : branch list }
+  | Statements of statement list  (** a block, never empty *)
+
+let result_step (e : expression) =
+  match e.shape with
+  | Block (_ :: _ as statements) -> Statements statements
+  | Parenthesized inner -> Parenthesized_value inner
+  | Return_expression returned -> Returned_value returned
+  | If { condition; then_branch; else_branch = Some else_branch } -> Both_branches { condition; then_branch; else_branch }
+  | Match { scrutinee; branches } -> Every_branch { scrutinee; branches }
+  | _ -> Given
+
+(* How a block in a result position passes it on, from its first
+   statement. [carries] says whether a `while` statement goes on as a
+   tail-recursive local function (loops.ml; the caller's var modes
+   decide), whose body is then in the result position, followed by the
+   call that goes round again (`next_round`). *)
+type block_step =
+  | No_statements  (** the value is `()` *)
+  | Last_value of expression  (** the last statement, an expression: in the position *)
+  | Return_statement of statement * expression  (** `return e`: e in the position; the rest is never reached *)
+  | Carried_loop of { loop : statement; condition : expression; loop_body : expression; loop_statements : statement list; rest : statement list }
+      (** the loop's statements then its next round are in the position, and so is [rest] *)
+  | Returning_if of { condition : expression; then_branch : expression; rest : statement list }
+      (** `if c { ... return x }` then the rest: the then branch and the rest (as its else) are in the position *)
+  | Continuing_match of { scrutinee : expression; branches : branch list; rest : statement list }
+      (** a match whose branches all return but at most one: the returning ones are in the position; the one other
+          is a value, followed by [rest], which is *)
+  | Next_statement of statement * statement list  (** a statement, then [rest] in the position *)
+
+let block_step ~carries (statements : statement list) =
+  match statements with
+  | [] -> No_statements
+  | [ { shape = Expression_statement last; _ } ] -> Last_value last
+  | ({ shape = Return returned; _ } as s) :: _ -> Return_statement (s, returned)
+  | ({ shape = While { condition; body = { shape = Block loop_statements; _ } as loop_body }; _ } as loop) :: rest when carries loop ->
+    Carried_loop { loop; condition; loop_body; loop_statements; rest }
+  | { shape = Expression_statement { shape = If { condition; then_branch; else_branch = None }; _ }; _ } :: rest
+    when always_returns then_branch ->
+    Returning_if { condition; then_branch; rest }
+  | { shape = Expression_statement { shape = Match { scrutinee; branches }; _ }; _ } :: rest
+    when List.exists (fun (b : branch) -> always_returns b.body) branches
+         && List.length (List.filter (fun (b : branch) -> not (always_returns b.body)) branches) <= 1 ->
+    Continuing_match { scrutinee; branches; rest }
+  | s :: rest -> Next_statement (s, rest)
+
+(* A carried loop's body in the result position: its statements, then
+   [next_round], the expression that goes round again. *)
+let loop_round (loop : statement) loop_statements (next_round : expression) =
+  loop_statements @ [ { loop with span = None; shape = Expression_statement next_round } ]
+
+(* What `result_positions` collects for a body, outside lambdas. *)
+type result_positions = {
+  given : expression list;  (** the expressions whose own value is the result (Given), Roc's nodes only *)
+  returns_given : int list;  (** the `return` nodes (expressions and statements) whose value is in a result position *)
+}
+
+(* The result positions of [body], walked through `result_step` and
+   `block_step` exactly as translate.ml's `tail` walks them. [scope] is
+   the caller's state for [carries], and [enter] gives it for a block
+   in the position (translate.ml: the block's var modes on top). *)
+let result_positions ~(scope : 'scope) ~(enter : 'scope -> statement list -> 'scope) ~(carries : 'scope -> statement -> bool)
+    (body : expression) =
+  let given = ref [] and returns_given = ref [] in
+  let rec value scope (e : expression) =
+    match result_step e with
+    | Given -> given := e :: !given
+    | Parenthesized_value inner -> value scope inner
+    | Returned_value returned -> returns_given := e.id :: !returns_given; value scope returned
+    | Both_branches { then_branch; else_branch; _ } -> value scope then_branch; value scope else_branch
+    | Every_branch { branches; _ } -> List.iter (fun (b : branch) -> value scope b.body) branches
+    | Statements statements -> block (enter scope statements) statements
+  and block scope statements =
+    match block_step ~carries:(carries scope) statements with
+    | No_statements -> ()
+    | Last_value last -> value scope last
+    | Return_statement (s, returned) -> returns_given := s.id :: !returns_given; value scope returned
+    | Carried_loop { loop; loop_body; loop_statements; rest; _ } ->
+      (* The next round is the emitter's own call, no Roc node: Unread
+         stands for it, and is never collected. *)
+      let next_round = { loop_body with span = None; shape = Unread "the loop's next round" } in
+      let round = loop_round loop loop_statements next_round in
+      block (enter scope round) round;
+      block scope rest
+    | Returning_if { then_branch; rest; _ } -> value scope then_branch; block scope rest
+    | Continuing_match { branches; rest; _ } ->
+      List.iter (fun (b : branch) -> if always_returns b.body then value scope b.body) branches;
+      if List.exists (fun (b : branch) -> not (always_returns b.body)) branches then block scope rest
+    | Next_statement (_, rest) -> block scope rest
+  in
+  value scope body;
+  { given = List.rev (List.filter (fun (e : expression) -> match e.shape with Unread _ -> false | _ -> true) !given);
+    returns_given = List.rev !returns_given }
+
+(* Every `return`'s value outside lambdas, with the return's node id. *)
+let rec returns_outside_lambdas (e : expression) =
+  match e.shape with
+  | Lambda _ -> []
+  | Return_expression x -> (e.id, x) :: returns_outside_lambdas x
+  | Block statements ->
+    List.concat_map
+      (fun (s : statement) ->
+        (match s.shape with Return x -> [ (s.id, x) ] | _ -> []) @ List.concat_map returns_outside_lambdas (statement_parts s))
+      statements
+  | _ -> List.concat_map returns_outside_lambdas (parts e)
+
+(* The calls a host returns unchanged, by node id: those `given` in a
+   result position, and those given in one by a `return` anywhere (the
+   raising form writes every `return`'s value through `result_value`).
+   A carried loop adds no call here: its body's positions are its
+   `return`s' values and its next round, so [carries] can't move this
+   set, and the walk runs with none. *)
 let returned_calls (body : expression) =
-  let found = ref [] in
-  let rec result_position (e : expression) =
-    match e.shape with
-    | Call { callee = { shape = Variable _; _ }; _ } -> found := e.id :: !found
-    | Parenthesized x | Return_expression x -> result_position x
-    | If { then_branch; else_branch = Some else_branch; _ } -> result_position then_branch; result_position else_branch
-    | Match { branches; _ } -> List.iter (fun (b : branch) -> result_position b.body) branches
-    | Block statements -> (
-      match List.rev statements with { shape = Expression_statement last; _ } :: _ -> result_position last | _ -> ())
-    | _ -> ()
+  let collect e =
+    (result_positions ~scope:() ~enter:(fun () _ -> ()) ~carries:(fun () _ -> false) e).given
   in
-  let rec returns (e : expression) =
-    match e.shape with
-    | Lambda _ -> ()
-    | Return_expression x -> result_position x; returns x
-    | Block statements ->
-      List.iter
-        (fun (s : statement) ->
-          (match s.shape with Return x -> result_position x | _ -> ());
-          List.iter returns (statement_parts s))
-        statements
-    | _ -> List.iter returns (parts e)
-  in
-  result_position body;
-  returns body;
-  !found
+  List.filter_map
+    (fun (e : expression) -> match e.shape with Call { callee = { shape = Variable _; _ }; _ } -> Some e.id | _ -> None)
+    (collect body @ List.concat_map (fun (_, returned) -> collect returned) (returns_outside_lambdas body))
+
+(* Whether an expression, in a result position, is an `Err(...)`: the
+   raising form raises it in place, at any `return`, needing no handler. *)
+let rec is_err (e : expression) =
+  match e.shape with
+  | Parenthesized inner -> is_err inner
+  | Call { callee = { shape = Tag "Err"; _ }; arguments = [ _ ] } -> true
+  | _ -> false
+
+(* The raising form's Early_return: a function in it needs one when a
+   `return` outside its result positions gives no Err (an Err raises
+   Fault in place; a result position's `return` is its value). *)
+let takes_early_return ~scope ~enter ~carries body =
+  let positions = result_positions ~scope ~enter ~carries body in
+  List.exists
+    (fun (id, returned) -> (not (List.mem id positions.returns_given)) && not (is_err returned))
+    (returns_outside_lambdas body)
+
+(* How the raising form writes the value of [e], a Try in a result
+   position. *)
+type result_value =
+  | Ok_value of expression  (** `Ok(x)`: x *)
+  | Raised of expression  (** `Err(e)`: `raise (Fault e)` *)
+  | Itself of expression  (** a crash; a raising function's call; the loop's next round: as written *)
+  | Or_fault of expression  (** any other Try: its value, or its Err raised, through `or_fault` *)
+
+(* [raising_call]: whether a call's name names a raising function;
+   [next_round]: whether a callee's node is a loop's next round (the
+   emitter's own call, which gives the Ok type in the raising form). *)
+let rec result_value ~raising_call ~next_round (e : expression) =
+  match e.shape with
+  | Parenthesized inner -> result_value ~raising_call ~next_round inner
+  | Call { callee = { shape = Tag "Ok"; _ }; arguments = [ value ] } -> Ok_value value
+  | Call { callee = { shape = Tag "Err"; _ }; arguments = [ error ] } -> Raised error
+  | Crash _ -> Itself e
+  | Call { callee = { shape = Variable n; id; _ }; _ } when raising_call n || next_round id -> Itself e
+  | _ -> Or_fault e
 
 (* The `?` nodes of a body, outside its lambdas. *)
 let rec tries_outside_lambdas (e : expression) =
@@ -212,11 +368,25 @@ let decide ~cut_over ~entries ~fragments ~(modules : (roc_module * definition li
     | (_, best) :: _ -> Some best
     | [] -> None
   in
-  let is_host module_name (d : definition) =
-    List.exists (fun (m, (h : definition), _, error) -> m = module_name && h.definition_name = d.definition_name
-                  && match majority_error_type m with Some f -> type_key f = type_key error | None -> false) tried
-    && not (List.mem (module_name, d.definition_name) fragments)
+  (* Why a definition is no host, if it isn't: the one home of the
+     fragment rule (a fragment's body is hand OCaml, which gives a result,
+     so its uses never propagate) and of the fault-type rule. *)
+  let host_refusal module_name (d : definition) =
+    if List.mem (module_name, d.definition_name) fragments then Some "a fragment's hand OCaml gives a result"
+    else
+      match List.find_opt (fun (m, (h : definition), _, _) -> m = module_name && h.definition_name = d.definition_name) tried with
+      | None -> Some "it gives no Try"
+      | Some (_, _, _, error) when unusable ~aliases error <> None -> unusable ~aliases error
+      | Some (_, _, _, error) -> (
+        match majority_error_type module_name with
+        | Some f when type_key f = type_key error -> None
+        | majority ->
+          Some
+            ("its error type " ^ type_key error ^ " is not the module's fault type "
+            ^ (match majority with Some f -> type_key f | None -> "(none)")
+            ^ " (the error type most of its Try functions share, a tie to the first by name)"))
   in
+  let is_host module_name d = host_refusal module_name d = None in
   (* Every use of every function in the run: (used module, used function),
      with whether it is a propagating use in a host of the same module. *)
   let uses = Hashtbl.create 256 in
@@ -278,17 +448,11 @@ let decide ~cut_over ~entries ~fragments ~(modules : (roc_module * definition li
     modules;
   let raising =
     List.filter_map
-      (fun (m, (d : definition), ok, error) ->
+      (fun (m, (d : definition), ok, _) ->
         let key = m ^ "." ^ d.definition_name in
         let why =
           if List.mem (m, d.definition_name) entries then Some "an entry point, which code outside the run calls"
-          else if List.mem (m, d.definition_name) fragments then Some "a fragment's hand OCaml gives a result"
-          else if unusable ~aliases error <> None then Some (Option.get (unusable ~aliases error))
-          else if not (is_host m d) then
-            Some
-              ("its error type " ^ type_key error ^ " is not the module's fault type "
-              ^ (match majority_error_type m with Some f -> type_key f | None -> "(none)")
-              ^ " (the error type most of its Try functions share, a tie to the first by name)")
+          else if not (is_host m d) then host_refusal m d
           else
             match Hashtbl.find_all uses (m, d.definition_name) with
             | [] -> Some "nothing in the run calls it"

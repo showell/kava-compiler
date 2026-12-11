@@ -791,6 +791,21 @@ regenerate the parser layer and Resolve into scratch:
   program_of, so every fault input exercises the raising form; no corpus
   operand holds a `?` of a total raising function, so the oracles alone
   would not catch a broken order rule (the plant above matched 1365).
+  **One home for the result position** (the passes-finish branch). The
+  rule lived in three walks (`returned_calls`, translate.ml's
+  `tail`/`tail_block`, and `calls_in_tail_position`/`always_returns`).
+  Now `Faults.result_step` and `Faults.block_step` name which parts of an
+  expression or block are in the result position, and nothing else does:
+  `tail` and `tail_block` write what they name, and
+  `Faults.result_positions` collects what they name (for `returned_calls`,
+  `takes_early_return` and the tail-recursion refusal). The raising-form
+  decisions moved to faults.ml too: `takes_early_return` (was the probe's
+  Return_without_handler), `is_err` (the Err-return short cut) and
+  `result_value` (Ok, Err, a raising call, the loop's next round, or
+  `or_fault`); the fragment rule is `host_refusal`'s alone. Generated
+  .ml and .names byte-identical. The unit tests pin the agreement: a
+  collector that skips a step, or a writer that wraps a raising call, fails
+  one.
 
 ## Handoff: pass 3 done (the pass-options-2 branch, 2026-12-11)
 
