@@ -733,6 +733,35 @@ regenerate the parser layer and Resolve into scratch:
   `Ok|Error` 440 to 397, `Some|None` 71 to 109, lines 4033 to 4032;
   1365 of 1365.
 
+- `transpiler/faults.ml`, `Faults.decide` (pass 4, the pass-faults
+  branch). The design below refines the approved one ("Next, approved by
+  the owner") in three places, none a change of aim:
+  - *Per function, not per module.* A module's fault type is the error
+    type most of its Try functions share. A function **raises** (its OCaml
+    gives the Ok type, its Err is `raise (Fault e)`) when it is annotated
+    with a Try of that type, is no entry point or fragment, and every use
+    of it in the run is in a *host* of its own module (a function with a
+    Try of the same type), outside lambdas, as `f(...)?` or as a value the
+    host returns unchanged (a result position, or a `return`'s value).
+    Anything else (read as a value, called from another module, matched,
+    `??`, bound to a name, inside a lambda) keeps the callee a result, as
+    the hand ParserBasics stays one.
+  - *Catchers, not wrappers at every entry.* A host that calls a raising
+    function but doesn't raise itself (an entry point, a function another
+    module calls, one whose result is inspected) is written in the raising
+    form and wrapped, `match <body> with v -> Ok v | exception Fault e ->
+    Error e`: the hand's `unresolved_program`. A Fault never leaves the
+    module, since a raising function is called only by hosts of its module.
+  - *`?` on a result that stays one* is its value or its Err raised (the
+    hand's `or_fault`, inlined: the support library is out of the lane).
+  The raising form evaluates each `?` in place, as the exception form
+  does, so the order rule is Totality's operand binding (every operand
+  holding a `?` counts as raising): no `let*` hoisting. A `return` of an
+  `Err` raises with no handler; any other `return` outside a result
+  position takes `Early_return` of the Ok type. Baseline before the pass
+  (similarity.shale): Ok|Error 397/41, let* 122/2, Early_return 112/0,
+  lines 4032/2609.
+
 ## Handoff: pass 3 done (the pass-options-2 branch, 2026-12-11)
 
 **Pass 3 now does three things**, decided once a run and consulted by
