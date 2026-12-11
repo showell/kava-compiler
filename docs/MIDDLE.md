@@ -275,6 +275,26 @@ What the 27 left need:
 - *`?` inside a lambda* (1, KavaReaderFunctions:319) and *a recursive call
   from a function with `?`* (1, KavaTypingAliases' `expansion`, by design).
 
+**The U1+U2 probe after the middle-u12b lane:** 10 refusals to 1, by four
+transpiler rules, each one entry: an open record pattern's `..` reads as
+nothing (reader.ml; every record pattern is written open); a match of list
+patterns and `_` matches `Rlist.to_list` of its scrutinee
+(translate.ml's `match_patterns`); a statement `if c { f()? }` is lifted to
+a Try of `{}` and bound with let* (tail_block); and a record literal passed
+to an annotated function of the run is settled by that function's
+parameter type (translate.ml's `argument`: WrittenSignature and
+ProvedFunction have the field names of KavaState.TypedFunction and
+Contracted). The one left, KavaTypingAliases' `expansion` (a tail call
+from a function whose `?` sits in a loop, refused by design), goes with a
+Roc lift waiting in roc-js-interpreter's `kava-lifts-2` branch
+(`expanded_fields`). With that branch, the probe has 0 refusals, and the
+unit is written but doesn't build yet. The first errors: KavaState's
+`Contracted.parameters` holds a record written inline in a list (no
+declared type); `Rlist.all` is missing from the library; an unused `open
+Roc` in KavaTokens and KavaTypingSyntax (warning 33); and the derived
+equality of Lexer.TokenKind meets the hand lexer's `Template_head`, of two
+payloads where the Roc's has one (cut_over_shapes).
+
 **The similarity rows** (`scripts/similarity.shale`) compare generated
 OCaml with the hand OCaml in `compiler/`. No middle module has a hand
 version, and no run got far enough to write any. They start to mean
