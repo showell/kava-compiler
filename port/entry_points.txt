@@ -19,3 +19,81 @@ KavaOwnershipExpects.expects_read_only
 # converter's gate prints Parser.program_of's tree for every `.tree` oracle
 # (driver/compare_roc_shaped_trees.ml).
 AstLines.resolved_lines_of
+# The VM's V1 (values) and V2 (the compiler), docs/VM.md lane 2: the bytecode
+# printer (oracles/roc/BytecodeLines.roc), which calls Parser.program_of and
+# Compile.program, for the bytecode compare (driver/compare_bytecode.ml);
+# and every V1 function the VM's other modules and apps call (V3 to V6's
+# reads of V1, as scripts/probe_kava.shale's unit=v12 has them), so the
+# whole of V1 they will need is written and built now.
+BytecodeLines.dump_of
+Heap.allocated
+Heap.cell_at
+Heap.cleared
+Heap.empty_table
+Heap.entry_from
+Heap.entry_value
+Heap.error_name_text
+Heap.in_use_count
+Heap.instance_property
+Heap.native_name
+Heap.property_value
+Heap.table_of
+Heap.with_entry
+Heap.with_item
+Heap.with_items
+Heap.with_items_pushed
+Heap.with_iterator_at
+Heap.with_last_dropped
+Heap.with_property
+Heap.without_entry
+Inspect.instance_listed
+Inspect.line_of
+Inspect.properties_in_key_order
+ValueRules.added_text
+ValueRules.alloc
+ValueRules.arithmetic
+ValueRules.at_index
+ValueRules.binary
+ValueRules.bit_not
+ValueRules.builtin_constructor
+ValueRules.char_at
+ValueRules.characters
+ValueRules.collection_name
+ValueRules.destructure_message
+ValueRules.error_got
+ValueRules.fault_got
+ValueRules.index_of
+ValueRules.indexed_value
+ValueRules.is_array_cell
+ValueRules.is_ascii
+ValueRules.is_callable
+ValueRules.is_nullish
+ValueRules.is_numbered
+ValueRules.is_running
+ValueRules.is_same_value_zero
+ValueRules.is_strictly_equal
+ValueRules.is_truthy
+ValueRules.items_of
+ValueRules.kind_of
+ValueRules.line_note
+ValueRules.max_depth
+ValueRules.missing_name_got
+ValueRules.numbered_places
+ValueRules.ordering_of_text
+ValueRules.power
+ValueRules.properties_left
+ValueRules.property
+ValueRules.relative_index
+ValueRules.shown_value
+ValueRules.source_text
+ValueRules.spread_properties
+ValueRules.text_of
+ValueRules.type_of
+ValueRules.unary
+ValueRules.uncaught_ending
+ValueRules.unnumbered_why
+ValueRules.unready_message
+ValueRules.with_error
+ValueRules.with_fault
+ValueRules.with_not_iterable
+ValueRules.with_stored

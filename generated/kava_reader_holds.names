@@ -1,9 +1,9 @@
 873 or_fault module-value KavaReaderHolds.or_fault
-896 value generated-binder 509
-905 value generated-read 509
-919 error generated-binder 510
+896 value generated-binder 1072
+905 value generated-read 1072
+919 error generated-binder 1073
 928 raise stdlib Stdlib.raise
-941 error generated-read 510
+941 error generated-read 1073
 953 is_held_opener module-value KavaReaderHolds.is_held_opener
 969 reader roc-binder 25
 997 word roc-binder 26
@@ -134,10 +134,10 @@
 5338 reader roc-read 249 read 287
 5357 is_whole roc-read 267 read 289
 5373 fix roc-read 282 read 290
-5389 value generated-binder 503
-5401 value generated-read 503
-5425 error generated-binder 504
-5440 error generated-read 504
+5389 value generated-binder 1066
+5401 value generated-read 1066
+5425 error generated-binder 1067
+5440 error generated-read 1067
 5452 assigned_handover module-value KavaReaderHolds.assigned_handover
 5471 reader roc-binder 302
 5647 after roc-binder 306
@@ -153,10 +153,10 @@
 6122 reader roc-read 302 read 361
 6141 is_end roc-read 317 read 364
 6155 fix roc-read 356 read 365
-6171 value generated-binder 505
-6183 value generated-read 505
-6207 error generated-binder 506
-6222 error generated-read 506
+6171 value generated-binder 1068
+6183 value generated-read 1068
+6207 error generated-binder 1069
+6222 error generated-read 1069
 6294 lending_for_change module-value KavaReaderHolds.lending_for_change
 6314 reader roc-binder 560
 6394 keyword roc-binder 564
@@ -169,7 +169,7 @@
 6586 Kava_state.token_at module-value KavaState.token_at
 6607 reader roc-read 560 read 579
 6628 reader roc-read 560 read 583
-6702 tried_1 generated-binder 508
+6702 tried_1 generated-binder 1071
 6720 named roc-read 569 read 593
 6773 word roc-binder 598
 6787 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
@@ -180,7 +180,7 @@
 6930 Kava_state.fault_here module-value KavaState.fault_here
 6953 reader roc-read 560 read 622
 7034 name roc-binder 588
-7041 tried_1 generated-read 508
+7041 tried_1 generated-read 1071
 7059 reader roc-read 560 read 629
 7138 Kava_state.fault_here module-value KavaState.fault_here
 7161 reader roc-read 560 read 639

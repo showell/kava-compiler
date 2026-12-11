@@ -1,7 +1,8 @@
 ; The OCaml of the layers not yet cut over, written by the transpiler
 ; (scripts/transpile.shale), one .ml per .roc, never edited by hand. A layer
-; whose oracles pass moves to compiler/ (docs/PLAN.md). kava's middle, U1+U2
-; now (docs/MIDDLE.md): the reader.
+; whose oracles pass moves to compiler/ (docs/PLAN.md). Now kava's middle,
+; U1 to U3 (docs/MIDDLE.md), and the VM's V1 and V2 with the bytecode
+; printer (docs/VM.md, lane 2).
 (library
  (name port)
  (wrapped false)

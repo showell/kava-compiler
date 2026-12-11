@@ -65,7 +65,7 @@ let environment () =
     counts = Counts.empty;
     current_definition = Translate.fresh_definition_state ();
     roc_can_scopes = None;
-    visible_modules = None;
+
   }
 
 (* f = |x| body, its text recorded: `let ` and the definition's text. *)

@@ -16,8 +16,8 @@
 592 value roc-read 223 read 267
 625 why roc-binder 272
 823 value roc-read 223 read 281
-839 value generated-binder 583
-848 value generated-read 583
+839 value generated-binder 1146
+848 value generated-read 1146
 880 why roc-read 272 read 284
 905 operator_spelling module-value KavaTypingSyntax.operator_spelling
 924 operator roc-binder 294
@@ -75,96 +75,96 @@
 3389 operator roc-binder 590
 3399 left roc-binder 591
 3405 right roc-binder 592
-3424 evaluated_1 generated-binder 611
+3424 evaluated_1 generated-binder 1174
 3440 inner roc-read 382 read 597
 3447 left roc-read 591 read 598
-3462 evaluated_3 generated-binder 612
+3462 evaluated_3 generated-binder 1175
 3478 inner roc-read 382 read 605
 3485 right roc-read 592 read 606
-3498 evaluated_1 generated-read 611
+3498 evaluated_1 generated-read 1174
 3520 operator_spelling module-value KavaTypingSyntax.operator_spelling
 3539 operator roc-read 590 read 602
-3559 evaluated_3 generated-read 612
+3559 evaluated_3 generated-read 1175
 3620 left roc-binder 611
 3626 right roc-binder 612
-3642 evaluated_1 generated-binder 613
+3642 evaluated_1 generated-binder 1176
 3658 inner roc-read 382 read 616
 3665 left roc-read 611 read 617
-3680 evaluated_2 generated-binder 614
+3680 evaluated_2 generated-binder 1177
 3696 inner roc-read 382 read 620
 3703 right roc-read 612 read 621
-3716 evaluated_1 generated-read 613
-3739 evaluated_2 generated-read 614
+3716 evaluated_1 generated-read 1176
+3739 evaluated_2 generated-read 1177
 3799 left roc-binder 626
 3805 right roc-binder 627
-3821 evaluated_1 generated-binder 615
+3821 evaluated_1 generated-binder 1178
 3837 inner roc-read 382 read 631
 3844 left roc-read 626 read 632
-3859 evaluated_2 generated-binder 616
+3859 evaluated_2 generated-binder 1179
 3875 inner roc-read 382 read 635
 3882 right roc-read 627 read 636
-3895 evaluated_1 generated-read 615
-3918 evaluated_2 generated-read 616
+3895 evaluated_1 generated-read 1178
+3918 evaluated_2 generated-read 1179
 3983 left roc-binder 641
 3989 right roc-binder 642
-4005 evaluated_1 generated-binder 617
+4005 evaluated_1 generated-binder 1180
 4021 inner roc-read 382 read 646
 4028 left roc-read 641 read 647
-4043 evaluated_2 generated-binder 618
+4043 evaluated_2 generated-binder 1181
 4059 inner roc-read 382 read 650
 4066 right roc-read 642 read 651
-4079 evaluated_1 generated-read 617
-4102 evaluated_2 generated-read 618
+4079 evaluated_1 generated-read 1180
+4102 evaluated_2 generated-read 1181
 4147 test roc-binder 655
 4153 yes roc-binder 656
 4158 no roc-binder 657
-4171 evaluated_1 generated-binder 619
+4171 evaluated_1 generated-binder 1182
 4187 inner roc-read 382 read 661
 4194 test roc-read 655 read 662
-4209 evaluated_2 generated-binder 620
+4209 evaluated_2 generated-binder 1183
 4225 inner roc-read 382 read 665
 4232 yes roc-read 656 read 666
-4246 evaluated_3 generated-binder 621
+4246 evaluated_3 generated-binder 1184
 4262 inner roc-read 382 read 669
 4269 no roc-read 657 read 670
-4279 evaluated_1 generated-read 619
-4301 evaluated_2 generated-read 620
-4323 evaluated_3 generated-read 621
+4279 evaluated_1 generated-read 1182
+4301 evaluated_2 generated-read 1183
+4323 evaluated_3 generated-read 1184
 4363 target roc-binder 674
 4391 value roc-binder 676
-4410 evaluated_1 generated-binder 622
+4410 evaluated_1 generated-binder 1185
 4426 target_text module-value KavaTypingSyntax.target_text
 4439 target roc-read 674 read 682
-4456 evaluated_2 generated-binder 623
+4456 evaluated_2 generated-binder 1186
 4472 inner roc-read 382 read 685
 4479 value roc-read 676 read 686
-4492 evaluated_1 generated-read 622
-4514 evaluated_2 generated-read 623
+4492 evaluated_1 generated-read 1185
+4514 evaluated_2 generated-read 1186
 4554 target roc-binder 690
 4586 operator roc-binder 692
 4597 value roc-binder 693
 4621 spelled roc-binder 698
 4632 operator_spelling module-value KavaTypingSyntax.operator_spelling
 4651 operator roc-read 692 read 701
-4670 evaluated_1 generated-binder 624
+4670 evaluated_1 generated-binder 1187
 4686 target_text module-value KavaTypingSyntax.target_text
 4699 target roc-read 690 read 706
-4716 evaluated_3 generated-binder 625
+4716 evaluated_3 generated-binder 1188
 4732 inner roc-read 382 read 711
 4739 value roc-read 693 read 712
-4752 evaluated_1 generated-read 624
+4752 evaluated_1 generated-read 1187
 4773 spelled roc-read 698 read 708
-4791 evaluated_3 generated-read 625
+4791 evaluated_3 generated-read 1188
 4835 target roc-binder 716
 4846 value roc-binder 718
-4865 evaluated_1 generated-binder 626
+4865 evaluated_1 generated-binder 1189
 4881 target_text module-value KavaTypingSyntax.target_text
 4894 target roc-read 716 read 724
-4911 evaluated_2 generated-binder 627
+4911 evaluated_2 generated-binder 1190
 4927 inner roc-read 382 read 727
 4934 value roc-read 718 read 728
-4947 evaluated_1 generated-read 626
-4971 evaluated_2 generated-read 627
+4947 evaluated_1 generated-read 1189
+4971 evaluated_2 generated-read 1190
 5011 target roc-binder 732
 5085 target_text module-value KavaTypingSyntax.target_text
 5098 target roc-read 732 read 740
@@ -184,34 +184,34 @@
 5640 key roc-read 781 read 789
 5751 object_ roc-binder 793
 5760 key roc-binder 794
-5777 evaluated_1 generated-binder 628
+5777 evaluated_1 generated-binder 1191
 5793 inner roc-read 382 read 799
 5800 object_ roc-read 793 read 800
-5818 evaluated_2 generated-binder 629
+5818 evaluated_2 generated-binder 1192
 5834 text_of module-value KavaTypingSyntax.text_of
 5843 key roc-read 794 read 804
-5854 evaluated_1 generated-read 628
-5874 evaluated_2 generated-read 629
+5854 evaluated_1 generated-read 1191
+5874 evaluated_2 generated-read 1192
 5918 callee roc-binder 808
 5926 arguments roc-binder 809
-5949 evaluated_1 generated-binder 630
+5949 evaluated_1 generated-binder 1193
 5965 inner roc-read 382 read 814
 5972 callee roc-read 808 read 815
-5989 evaluated_2 generated-binder 631
+5989 evaluated_2 generated-binder 1194
 6005 listed roc-read 441 read 818
 6013 arguments roc-read 809 read 819
-6030 evaluated_1 generated-read 630
-6050 evaluated_2 generated-read 631
+6030 evaluated_1 generated-read 1193
+6050 evaluated_2 generated-read 1194
 6093 callee roc-binder 823
 6101 arguments roc-binder 824
-6124 evaluated_1 generated-binder 632
+6124 evaluated_1 generated-binder 1195
 6140 inner roc-read 382 read 829
 6147 callee roc-read 823 read 830
-6164 evaluated_2 generated-binder 633
+6164 evaluated_2 generated-binder 1196
 6180 listed roc-read 441 read 833
 6188 arguments roc-read 824 read 834
-6214 evaluated_1 generated-read 632
-6234 evaluated_2 generated-read 633
+6214 evaluated_1 generated-read 1195
+6234 evaluated_2 generated-read 1196
 6369 object_ roc-binder 838
 6378 key roc-binder 839
 6393 inner roc-read 382 read 844
@@ -219,24 +219,24 @@
 6421 key roc-read 839 read 847
 6541 object_ roc-binder 851
 6550 key roc-binder 852
-6567 evaluated_1 generated-binder 634
+6567 evaluated_1 generated-binder 1197
 6583 inner roc-read 382 read 857
 6590 object_ roc-read 851 read 858
-6608 evaluated_2 generated-binder 635
+6608 evaluated_2 generated-binder 1198
 6624 text_of module-value KavaTypingSyntax.text_of
 6633 key roc-read 852 read 862
-6644 evaluated_1 generated-read 634
-6666 evaluated_2 generated-read 635
+6644 evaluated_1 generated-read 1197
+6666 evaluated_2 generated-read 1198
 6719 callee roc-binder 866
 6727 arguments roc-binder 867
-6750 evaluated_1 generated-binder 636
+6750 evaluated_1 generated-binder 1199
 6766 inner roc-read 382 read 872
 6773 callee roc-read 866 read 873
-6790 evaluated_2 generated-binder 637
+6790 evaluated_2 generated-binder 1200
 6806 listed roc-read 441 read 876
 6814 arguments roc-read 867 read 877
-6831 evaluated_1 generated-read 636
-6853 evaluated_2 generated-read 637
+6831 evaluated_1 generated-read 1199
+6853 evaluated_2 generated-read 1200
 6898 chain roc-binder 881
 6910 text_of module-value KavaTypingSyntax.text_of
 6919 chain roc-read 881 read 884
@@ -252,11 +252,11 @@
 7292 key roc-read 915 read 922
 7406 object_ roc-binder 926
 7415 key roc-binder 927
-7429 evaluated_1 generated-binder 640
+7429 evaluated_1 generated-binder 1203
 7445 text_of module-value KavaTypingSyntax.text_of
 7454 object_ roc-read 926 read 932
-7472 evaluated_2 generated-binder 641
+7472 evaluated_2 generated-binder 1204
 7488 text_of module-value KavaTypingSyntax.text_of
 7497 key roc-read 927 read 936
-7508 evaluated_1 generated-read 640
-7528 evaluated_2 generated-read 641
+7508 evaluated_1 generated-read 1203
+7528 evaluated_2 generated-read 1204

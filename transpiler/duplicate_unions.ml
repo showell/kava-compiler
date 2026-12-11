@@ -63,7 +63,7 @@ let is_alias (d : type_declaration) = d.type_kind = Alias
    declared and named types as they stand, every merge so far applied;
    [earlier_modules] the modules before [m] in the run's order; [imports_of]
    the import graph as it stands. Gives the module and the merges it added. *)
-let merge_module ?(is_allowed = fun (_ : merge) -> true) ~cut_over ~imports_of ~earlier_modules ~(declared : Equality.declared list) ~(merges_so_far : merge list) (m : roc_module) =
+let merge_module ?(is_allowed = fun (_ : merge) -> true) ?(owners_seen_only = false) ~cut_over ~imports_of ~earlier_modules ~(declared : Equality.declared list) ~(merges_so_far : merge list) (m : roc_module) =
   let m = Cut_over_shapes.roc_module { Cut_over_shapes.empty with identities = identities merges_so_far } m in
   let imported_earlier = List.exists (fun e -> List.mem m.module_name (imports_of e)) earlier_modules in
   if List.mem m.module_name cut_over || imported_earlier then (m, [])
@@ -74,7 +74,8 @@ let merge_module ?(is_allowed = fun (_ : merge) -> true) ~cut_over ~imports_of ~
         (fun (e : Equality.declared) ->
           List.mem e.module_name earlier_modules
           && is_alias e.declaration
-          && not (List.mem m.module_name (imports_transitively ~memo ~imports_of e.module_name)))
+          && not (List.mem m.module_name (imports_transitively ~memo ~imports_of e.module_name))
+          && ((not owners_seen_only) || List.mem e.module_name (imports_transitively ~memo ~imports_of m.module_name)))
         declared
     in
     let own =
@@ -126,16 +127,19 @@ let rename_checked merges (index : Checked_types.index) =
    result and the declarations it added. Once every module is merged, each
    index's checked types are renamed. Gives each merged module with its
    [name_own] result, and the merges in the run's order. [is_allowed]
-   says which merges the run makes (main.ml's second run: those with a
-   local union on either side). *)
-let merge_run ?is_allowed ~cut_over ~name_own (modules : (roc_module * Checked_types.index) list) =
+   says which merges the run makes, and [owners_seen_only] limits the
+   owners to the modules the merged one imports, directly or through
+   others (main.ml's second run: a local union on either side, an owner it
+   sees, so a merge adds no import: Inspect's local `[After, Before,
+   Same]` never merges into Edits', a module Inspect doesn't import). *)
+let merge_run ?is_allowed ?owners_seen_only ~cut_over ~name_own (modules : (roc_module * Checked_types.index) list) =
   let current = Hashtbl.create 16 in
   List.iter (fun ((m : roc_module), _) -> Hashtbl.replace current m.module_name m) modules;
   let imports_of name = match Hashtbl.find_opt current name with Some (m : roc_module) -> m.imports | None -> [] in
   let rec go ~earlier_modules ~declared ~merges acc = function
     | [] -> (List.rev acc, merges)
     | ((m : roc_module), _) :: rest ->
-      let merged_module, added = merge_module ?is_allowed ~cut_over ~imports_of ~earlier_modules ~declared ~merges_so_far:merges m in
+      let merged_module, added = merge_module ?is_allowed ?owners_seen_only ~cut_over ~imports_of ~earlier_modules ~declared ~merges_so_far:merges m in
       Hashtbl.replace current merged_module.module_name merged_module;
       let declared = declared_after added declared in
       let result, named = name_own ~declared merged_module in

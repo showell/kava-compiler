@@ -421,6 +421,14 @@ let functions_text ?(structural = []) ~cut_over ~from names declared needed =
   | (first, _) :: rest ->
     Some ((if recursive then "let rec " else "let ") ^ first ^ String.concat "" (List.map (fun (t, _) -> "\n\nand " ^ t) rest))
 
+(* The declared types of [modules] (main.ml gives each module's environment
+   those of the modules it sees: itself and those it imports, directly or
+   through others), so a twin shape a module it never imports declares
+   (Compile.program_error beside Inspect.line_of_error, both
+   `[Unsupported(Str)]`, for a tag of ValueRules; Edits.order_of_result
+   beside Inspect's `[After, Before, Same]`) is never a candidate. *)
+let declared_in ~modules declared = List.filter (fun d -> List.mem d.module_name modules) declared
+
 (* The declared types a module may name: its own and those of the modules it
    imports. Ownership of a shape follows the import order, so naming never
    makes a module depend on one that depends on it. *)

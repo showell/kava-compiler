@@ -75,7 +75,7 @@ let environment ?(types = []) ?(groups = []) ?roc_can_scopes () =
     counts = Counts.empty;
     current_definition = Translate.fresh_definition_state ();
     roc_can_scopes;
-    visible_modules = None;
+
   }
 
 let kinds (environment : Translate.environment) =
@@ -1143,10 +1143,10 @@ let () =
     (match Translate.record_alias alias_environment (Checked_type.Named "M.Block") with Some r -> r.roc_name = "M.Block" | None -> false);
   (* A tag's union among the modules its module sees (visible_modules). *)
   let on_tag = node ~line:40 (Tag "On") in
-  let seeing visible = { (environment ~types:[ (40, "[Off, On]") ] ()) with equality_declared = two_owners; visible_modules = visible } in
+  let seeing modules = { (environment ~types:[ (40, "[Off, On]") ] ()) with equality_declared = Equality.declared_in ~modules two_owners } in
   check "a tag of a shape two modules declare is the one its module sees"
-    (Translate.expression_union (seeing (Some [ "C"; "A" ])) on_tag = Some "A.Mode");
-  check "near miss: seeing both, it is neither" (Translate.expression_union (seeing (Some [ "C"; "A"; "B" ])) on_tag = None);
+    (Translate.expression_union (seeing [ "C"; "A" ]) on_tag = Some "A.Mode");
+  check "near miss: seeing both, it is neither" (Translate.expression_union (seeing [ "C"; "A"; "B" ]) on_tag = None);
   let tags_of_names ts = List.map (fun t -> { tag_name = t; payload_types = [] }) ts in
   check "two declared unions of one shape: no owner, ambiguous"
     (Equality.union_owner two_owners ~module_name:"C" (tags_of_names [ "On"; "Off" ]) = Equality.Ambiguous [ "A.Mode"; "B.Mode" ]);

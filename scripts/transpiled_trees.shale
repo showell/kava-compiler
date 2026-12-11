@@ -74,8 +74,11 @@ function main()
   replace(context .. "/lexer.ml", git_show("", ROC_SHAPED_LEXER_REVISION .. ":compiler/lexer.ml"))
   copy(TOKEN_LINES, context .. "/token_lines.ml")
   -- transpile.shale checks the names of what it writes (driver/check_names.ml).
+  -- kava/roc/Kava.roc's types, as this harness has always read them (the
+  -- cut-over layers' every Roc module joins the run as context); generated/'s
+  -- own app, oracles/roc/PortTypes.roc, takes only the context its modules import.
   local argv = {"shale", "scripts/transpile.shale", "modules=" .. MODULES, "out=" .. generated, "port=" .. port,
-    "scratch=" .. SCRATCH .. "/tools", "context=" .. context}
+    "scratch=" .. SCRATCH .. "/tools", "context=" .. context, "app=kava/roc/Kava.roc"}
   if ROC_TYPES ~= "" then push(argv, "roc_types=" .. ROC_TYPES) end
   local transpiled = step("transpile", run(argv, {timeout_ms = 300000, tail = 100000}))
   for l in lines(transpiled.out) do

@@ -1,8 +1,16 @@
 # The shape census of this run's layers (transpiler/census.ml), ranked;
 # written by scripts/transpile.shale. For the improvement lane.
-83 findings
+133 findings
+3	duplicate-shape	Ast.parameter_binding_patterned and Compile.parameters_bound_patterns: the same record
+3	duplicate-shape	KavaOwnershipNames.name_assigned_argument and Compile.name_read_argument: the same record
+3	duplicate-shape	KavaOwnershipWalk.expression_walked_arguments_at_callee and Compile.call_compiled_argument: the same record
+3	duplicate-shape	Edits.order_of_result and Inspect.properties_in_key_order_after_before_same: the same union
 3	duplicate-shape	Edits.order_of_result and KavaTypes.byte_order_result: the same union
+3	duplicate-shape	Inspect.properties_in_key_order_after_before_same and KavaTypes.byte_order_result: the same union
 3	duplicate-shape	KavaReaderGrammar.jump_named_unlabelled and Parser.label_name: the same union
+3	duplicate-shape	Compile.pattern_binding_how and Parser.PatternMode: the same union
+3	duplicate-shape	Compile.exit_target_leaving and Parser.Jump: the same union
+2	same-types-other-names	AstLines.Lines and Inspect.Formatted
 2	same-types-other-names	AstLines.Lines and KavaTypes.fault_at_argument
 2	same-types-other-names	AstLines.Lines and KavaTypes.check_at_depth_argument
 2	same-types-other-names	AstLines.Lines and KavaState.state_carried
@@ -13,6 +21,12 @@
 2	same-types-other-names	Edits.Edit and KavaReaderFunctions.exit_edits_argument
 2	same-types-other-names	Edits.Edit and Lexer.Fault
 2	same-types-other-names	Edits.Cut and KavaReaderClaims.Carrying
+2	same-types-other-names	Heap.Property and ValueRules.ConversionAsked
+2	same-types-other-names	Inspect.Formatted and KavaTypes.fault_at_argument
+2	same-types-other-names	Inspect.Formatted and KavaTypes.check_at_depth_argument
+2	same-types-other-names	Inspect.Formatted and KavaState.state_carried
+2	same-types-other-names	Inspect.Formatted and KavaState.state_drafted
+2	same-types-other-names	Inspect.Formatted and KavaReaderGrammar.declared_field_argument
 2	same-types-other-names	KavaTypes.Alias and KavaReaderAnnotations.annotation_result
 2	same-types-other-names	KavaTypes.Reading and KavaState.state_typed_parameters
 2	same-types-other-names	KavaTypes.fault_at_argument and KavaTypes.check_at_depth_argument
@@ -28,6 +42,7 @@
 2	same-types-other-names	KavaChecks.Failure and KavaChecks.handed_over_argument
 2	same-types-other-names	KavaState.Stretch and KavaOwnershipTypes.Variable
 2	same-types-other-names	KavaState.Stretch and Lexer.TokenPlace
+2	same-types-other-names	KavaState.LoopBody and Compile.capture_slot_argument
 2	same-types-other-names	KavaState.state_carried and KavaState.state_drafted
 2	same-types-other-names	KavaState.state_carried and KavaReaderGrammar.declared_field_argument
 2	same-types-other-names	KavaState.state_functions and KavaReaderFunctions.exit_edits_argument
@@ -38,10 +53,22 @@
 2	same-types-other-names	KavaOwnershipHolds.change_met_argument and ClassDesugaring.MemberRead
 2	same-types-other-names	KavaOwnershipHolds.visiting_of_argument and KavaOwnershipHandlings.parameter_of_argument
 2	same-types-other-names	KavaReaderFunctions.exit_edits_argument and Lexer.Fault
+2	same-types-other-names	KavaOwnershipWalk.expression_walked_at_given_operator_target and Compile.Assignment
+2	same-types-other-names	ValueRules.missing_property_argument and Compile.name_write_argument
+2	same-types-other-names	ValueRules.missing_property_argument and Parser.template_rest_argument
+2	same-types-other-names	Bytecode.Named and Bytecode.CallSite
+2	same-types-other-names	Compile.with_hidden_slots_result and Compile.breakable_entered_result
+2	same-types-other-names	Compile.name_write_argument and Parser.template_rest_argument
 2	loose-fields	Ast.PropertyPattern holds Ast.Parameter's fields (default, pattern) flat
+2	loose-fields	Ast.FunctionDefinition holds Compile.name_write_argument's fields (at, name) flat
 2	loose-fields	Ast.FunctionDefinition holds Parser.Parameters's fields (binding, names) flat
 2	loose-fields	AstLines.printed_name holds KavaOwnershipNames.name_assigned_argument's fields (at, name, slot) flat
+2	loose-fields	AstLines.printed_name holds Compile.name_declared_argument's fields (at, slot) flat
+2	loose-fields	AstLines.printed_name holds Compile.name_read_argument's fields (at, name, slot) flat
+2	loose-fields	AstLines.printed_name holds Compile.name_write_argument's fields (at, name) flat
+2	loose-fields	AstLines.printed_member holds Compile.name_write_argument's fields (at, name) flat
 2	loose-fields	AstLines.printed_call holds KavaOwnershipWalk.expression_walked_arguments_at_callee's fields (arguments, at, callee) flat
+2	loose-fields	AstLines.printed_call holds Compile.call_compiled_argument's fields (arguments, at, callee) flat
 2	loose-fields	KavaChecks.Clause holds KavaState.state_carried's fields (line, text) flat
 2	loose-fields	KavaChecks.Parameter holds KavaState.state_argument_holds's fields (hold, index) flat
 2	loose-fields	KavaState.Use holds KavaState.with_use_argument's fields (index, name, role) flat
@@ -64,8 +91,16 @@
 2	loose-fields	KavaOwnershipTypes.facts_parameters holds Lexer.TokenPlace's fields (column, line) flat
 2	loose-fields	KavaOwnershipTypes.facts_arguments holds Lexer.TokenPlace's fields (column, line) flat
 2	loose-fields	KavaOwnershipNames.name_used_argument holds KavaOwnershipNames.name_assigned_argument's fields (at, name, slot) flat
+2	loose-fields	KavaOwnershipNames.name_used_argument holds Compile.name_declared_argument's fields (at, slot) flat
+2	loose-fields	KavaOwnershipNames.name_used_argument holds Compile.name_read_argument's fields (at, name, slot) flat
+2	loose-fields	KavaOwnershipNames.name_used_argument holds Compile.name_write_argument's fields (at, name) flat
+2	loose-fields	KavaOwnershipNames.name_assigned_argument holds Compile.name_declared_argument's fields (at, slot) flat
+2	loose-fields	KavaOwnershipNames.name_assigned_argument holds Compile.name_write_argument's fields (at, name) flat
 2	loose-fields	KavaOwnershipNames.declared_in_argument holds KavaOwnershipTypes.ParameterTyping's fields (name, shape) flat
 2	loose-fields	KavaOwnershipScopes.owned_declared_argument holds KavaOwnershipNames.name_assigned_argument's fields (at, name, slot) flat
+2	loose-fields	KavaOwnershipScopes.owned_declared_argument holds Compile.name_declared_argument's fields (at, slot) flat
+2	loose-fields	KavaOwnershipScopes.owned_declared_argument holds Compile.name_read_argument's fields (at, name, slot) flat
+2	loose-fields	KavaOwnershipScopes.owned_declared_argument holds Compile.name_write_argument's fields (at, name) flat
 2	loose-fields	KavaReaderFunctions.Costing holds KavaReaderGrammar.contract_head_result's fields (claims, contract, proves_result) flat
 2	loose-fields	KavaReaderFunctions.ProvedFunction holds KavaReaderFunctions.with_holds_argument's fields (parameters, site) flat
 2	loose-fields	KavaReaderClaims.Carrying holds KavaState.Stretch's fields (first, past) flat
@@ -82,5 +117,20 @@
 2	loose-fields	KavaReaderGrammar.class_invariants_result holds KavaState.Stretch's fields (first, past) flat
 2	loose-fields	KavaOwnershipHandlings.parameter_of_result holds KavaState.ParameterHold's fields (hold, name) flat
 2	loose-fields	KavaOwnershipHandlings.is_lent_twice_argument holds KavaOwnershipHandlings.parameter_of_argument's fields (callee, number) flat
+2	loose-fields	Bytecode.Named holds Bytecode.Declaration's fields (at, slot) flat
+2	loose-fields	Bytecode.Named holds Compile.name_write_argument's fields (at, name) flat
+2	loose-fields	Bytecode.Assigned holds Bytecode.Named's fields (at, name, slot) flat
+2	loose-fields	Bytecode.Assigned holds Bytecode.Declaration's fields (at, slot) flat
+2	loose-fields	Bytecode.Assigned holds Compile.name_write_argument's fields (at, name) flat
+2	loose-fields	Compile.Breakable holds Compile.breakable_entered_argument's fields (kind, labels) flat
+2	loose-fields	Compile.Capture holds KavaOwnershipTypes.Variable's fields (index, scope) flat
+2	loose-fields	Compile.capture_slot_argument holds KavaOwnershipTypes.Variable's fields (index, scope) flat
+2	loose-fields	Compile.name_read_argument holds Compile.name_declared_argument's fields (at, slot) flat
+2	loose-fields	Compile.name_read_argument holds Compile.name_write_argument's fields (at, name) flat
+2	loose-fields	Compile.chain_call_argument holds KavaOwnershipWalk.expression_walked_arguments_at_callee's fields (arguments, at, callee) flat
+2	loose-fields	Compile.chain_call_argument holds Compile.call_compiled_argument's fields (arguments, at, callee) flat
+2	loose-fields	Compile.function_made_arguments_ops_state holds Compile.Compiled's fields (ops, state) flat
+2	loose-fields	ClassDesugaring.ClassDeclaration holds Compile.name_write_argument's fields (at, name) flat
 2	loose-fields	KavaTokens.Spanned holds Lexer.TokenPlace's fields (column, line) flat
+2	loose-fields	Parser.Signature holds Compile.name_write_argument's fields (at, name) flat
 1	repack-only	KavaOwnershipTypes.place_of builds a record from at's fields alone

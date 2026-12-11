@@ -1,4 +1,4 @@
--- budget: arena_bytes=1073741824 steps=400000000
+-- budget: arena_bytes=1073741824 steps=400000000 output_bytes=4194304 change_bytes=1073741824
 -- scripts/transpile.shale: runs the transpiler on named modules of
 -- roc-js-interpreter's js/roc or kava/roc. From the repository's root:
 --
@@ -11,15 +11,15 @@
 --   ... source=build:lanes/kava-lifts-3              another roc-js-interpreter checkout (a Roc lift
 --                                                    under review), in place of repos:roc-js-interpreter
 --   ... app=js/roc/JsCanvas.roc                     another app for roc-types, one that reaches the
---                                                    run's modules (the VM's: docs/VM.md)
+--                                                    run's modules (the VM's: docs/VM.md); by default
+--                                                    oracles/roc/PortTypes.roc, which reaches generated/'s
 --
 -- With no `modules`, it runs on the modules generated/ holds (each file's
 -- first line names its Roc module); with none there, it says so. A module
 -- past its cutover (its .ml in compiler/) is never written to generated/:
 -- name another `out` to see what the transpiler writes for it now.
 --
--- It runs roc-ast on each module and roc-types once on kava/roc/Kava.roc
--- (the app that reaches the parser's eight modules and the printers), keeps their outputs in
+-- It runs roc-ast on each module and roc-types once on the app (APP, below), keeps their outputs in
 -- build:scratch/kava-transpile/<this checkout's path>/out-<out> (scratch space, outside the repository,
 -- one folder a checkout and an out, so two lanes or two outs never share one), checks both tools are the pinned Roc's
 -- (roc-js-interpreter's roc-version), and prints the transpiler's refusal
@@ -49,10 +49,13 @@ use("./module_order.shale")
 use("./module_files.shale")
 const WHO = "scripts/transpile.shale"
 const SOURCE = arg("source", "repos:roc-js-interpreter")
--- The app roc-types reads, which must reach every module of the run:
--- kava's command by default; the VM's modules need an app that runs the VM
--- (scripts/probe_kava.shale's unit=vm passes js/roc/JsCanvas.roc).
-const APP = arg("app", "kava/roc/Kava.roc")
+-- The app roc-types reads, which must reach every module of the run: by
+-- default this repository's oracles/roc/PortTypes.roc, which imports
+-- kava's middle, the tree printer and the VM's V1 and V2 with the bytecode
+-- printer (oracles/roc/BytecodeLines.roc); a path under oracles/roc/ is
+-- this repository's, any other roc-js-interpreter's (the whole VM's needs
+-- js/roc/JsCanvas.roc: scripts/probe_kava.shale's unit=vm passes it).
+const APP = arg("app", "oracles/roc/PortTypes.roc")
 const ROC_AST = "tools:roc-ast/bin/roc-ast"
 const ROC_TYPES_DIR = "tools:roc-types-"
 -- Another roc-types than the installed one for the pin (a Shale path), to
@@ -100,6 +103,39 @@ function escaped_parts(s)
   return join(parts, "/")
 end
 const RUN_DIR = OUT .. "/out/" .. escaped_parts(OUT_ML)
+-- This repository's Roc (oracles/roc/: the bytecode printer, PortTypes),
+-- copied with its headers' package paths made to reach SOURCE: Roc takes
+-- only relative paths there, and the checkout sits elsewhere in each lane.
+-- roc-ast and roc-types read the copy, so their paths agree. Its folder
+-- ends `oracles/roc`, as the original's does, since main.exe names a
+-- module's source in its output's first line by the folder's last two
+-- parts (`Generated from oracles/roc/BytecodeLines.roc`).
+const OWN_ROC = RUN_DIR .. "/oracles/roc"
+
+-- [to] as a path relative to the folder [from_dir], both absolute.
+function relative_path(from_dir, to)
+  local a = split(from_dir, "/")
+  local b = split(to, "/")
+  local i = 1
+  while i <= #a and i <= #b and a[i] == b[i] do i = i + 1 end
+  local parts = {}
+  for k = i, #a do push(parts, "..") end
+  for k = i, #b do push(parts, b[k]) end
+  return join(parts, "/")
+end
+
+-- OWN_ROC afresh: each oracles/roc/*.roc with `"../js/`, `"../kava/` and
+-- `"../native/` (its header's package paths, written for a copy at
+-- roc-js-interpreter's kava-compiler-oracles/) reaching SOURCE instead.
+function stage_own_roc()
+  if exists(OWN_ROC) then remove_tree(OWN_ROC) end
+  mkdir(OWN_ROC)
+  local source = relative_path(real(OWN_ROC), real(SOURCE))
+  for p in glob("oracles/roc/*.roc") do
+    create(OWN_ROC .. "/" .. basename(p), re_replace(read(p), "\"\\.\\./(js|kava|native)/", "\"" .. source .. "/\\1/"))
+  end
+  return nil
+end
 -- What main.exe writes this run, before the names check passes.
 const STAGED = RUN_DIR .. "/staged"
 -- OUT_ML's files with the staged ones over them: what the check holds.
@@ -126,23 +162,30 @@ function generated_modules()
   for p in sort(glob("generated/*.ml")) do
     -- equality.ml comes from the equality run below, over the run's modules.
     if basename(p) == "equality.ml" then continue end
-    local m = re_find(read(p), "^\\(\\* Generated from (?:js|kava)/roc/([A-Za-z]+)\\.roc")
+    local m = re_find(read(p), "^\\(\\* Generated from (?:js|kava|oracles)/roc/([A-Za-z]+)\\.roc")
     if m == nil then fail(WHO .. ": " .. p .. " does not say which Roc module it was generated from") end
     push(found, m.group)
   end
   return found
 end
 
--- The Roc file of module [m]: the front end's (js/roc) or kava's middle
--- layers' (kava/roc); a name both folders hold, or neither, stops the run.
+-- The Roc file of module [m]: the front end's (js/roc), kava's middle
+-- layers' (kava/roc), or this repository's (oracles/roc, as OWN_ROC copies
+-- it); a name two of them hold, or none, stops the run.
 function roc_path(m)
-  local front = SOURCE .. "/js/roc/" .. m .. ".roc"
-  local middle = SOURCE .. "/kava/roc/" .. m .. ".roc"
-  if exists(front) and exists(middle) then fail(WHO .. ": " .. m .. " is both js/roc's and kava/roc's") end
-  if exists(front) then return front end
-  if exists(middle) then return middle end
-  fail(WHO .. ": no module " .. m .. " in js/roc or kava/roc")
-  return nil
+  local found = {}
+  for p in {SOURCE .. "/js/roc/" .. m .. ".roc", SOURCE .. "/kava/roc/" .. m .. ".roc", OWN_ROC .. "/" .. m .. ".roc"} do
+    if exists(p) then push(found, p) end
+  end
+  if #found > 1 then fail(WHO .. ": " .. m .. " is in more than one of js/roc, kava/roc and oracles/roc") end
+  if #found == 0 then fail(WHO .. ": no module " .. m .. " in js/roc, kava/roc or oracles/roc") end
+  return found[1]
+end
+
+-- The app's file: this repository's copy (OWN_ROC) for oracles/roc/'s, else SOURCE's.
+function app_path()
+  if starts_with(APP, "oracles/roc/") then return OWN_ROC .. "/" .. basename(APP) end
+  return SOURCE .. "/" .. APP
 end
 
 -- Each of [modules]' imports of the run's modules (`import X` or `import
@@ -286,6 +329,7 @@ function main()
   -- list from it): a copy-in the last run left unfinished is undone.
   mkdir(RUN_DIR)
   mkdir(OUT_ML)
+  stage_own_roc()
   if exists(COPY_UNFINISHED) then
     print("transpile: the last run's copy into " .. OUT_ML .. " stopped part-way; putting back its files as they were before it, from " .. BACKUP)
     restore_backup()
@@ -311,7 +355,7 @@ function main()
     types_options.want = "roc-types: a release under test, named by roc_types="
     print("transpile: roc-types is " .. ROC_TYPES .. " (roc_types=), not the installed one")
   end
-  local types = run({real(roc_types), real(SOURCE .. "/" .. APP)}, types_options)
+  local types = run({real(roc_types), real(app_path())}, types_options)
   if types.code ~= 0 then print(sub(types.out, 1, 4000)) fail(WHO .. ": roc-types refused " .. APP) end
   -- Format 2 adds Roc's Can bindings (the Can check); format 1 has none,
   -- and main.exe and check_names each say the Can check was skipped.
