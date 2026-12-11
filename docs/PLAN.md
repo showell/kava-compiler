@@ -416,7 +416,18 @@ its own (`test/`), one function for each builtin the parser calls.
   `binary_operator_is_eq`), only for types whose equality is reached:
   records field by field, unions by an exhaustive match, lists through
   `Rlist.equal ~eq:` with the item's equality, Bool through its own.
-  Never OCaml's polymorphic `=`.
+  **`=` where it is provably the same** (the owner's decision 2, the
+  passes-finish branch): `Equality.decide_structural`, once a run over the
+  compared types, writes OCaml's `=` (`<>`, `( = )` where passed) for a
+  type whose every part is a number, Str, Bool, F64 (IEEE `=` either way),
+  a list or Box of such, or a record or union of the run made of them;
+  `Equality.structural_refusal` keeps the derived one, printing why, for a
+  part with a hand-written is_eq, a function, a type variable, a cut-over
+  module's type (its OCaml is hand-owned) or no rule (Dict, Set, Dec).
+  The compared types stay in the string-builder and option decisions as
+  before, so none becomes an Rbuilder (which `=` raises on). In the
+  harness: Ast.Binding and ParserBasics.Enclosure by `=`; Lexer.TokenKind,
+  Break and Spelling derived (cut over); derived `_is_eq` 46 to 35.
 
 ### Oracles for later layers
 

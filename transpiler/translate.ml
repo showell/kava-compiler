@@ -90,6 +90,7 @@ type environment = {
   cut_over_shapes : Cut_over_shapes.t;  (** port/cut_over_shapes.txt: the cut-over records that hold fields in one *)
   equality_declared : Equality.declared list;  (** the run's declared types, for derived equality *)
   mutable equality_wanted : string list;  (** the declared types whose derived equality this module calls *)
+  equality_structural : string list;  (** the compared types `=` decides, as Equality.decide_structural found them *)
   builders : String_builders.t;  (** the run's string builders (string_builders.ml): Str fields that are Rbuilders *)
   totality : Totality.t;  (** the run's functions that never raise (totality.ml), for the order of evaluation *)
   named_arguments : Named_arguments.t;  (** the record parameters that are labelled arguments (named_arguments.ml) *)
@@ -630,7 +631,8 @@ let derived_equality environment (t : Checked_type.t) =
   | Some qualified ->
     if not (List.mem qualified environment.equality_wanted) then
       environment.equality_wanted <- environment.equality_wanted @ [ qualified ];
-    Some (Equality.reference ~cut_over:environment.cut_over ~from:(Equality.Module environment.module_name) qualified)
+    if List.mem qualified environment.equality_structural then Some Equality.structural_equality
+    else Some (Equality.reference ~cut_over:environment.cut_over ~from:(Equality.Module environment.module_name) qualified)
 
 (* A record of one declared type where Roc's structural types let another
    of the same shape stand (Lexer.TokenPlace where Ast.Where is due): the
@@ -1407,6 +1409,13 @@ let rec expression environment (e : expression) : string option =
       Some (with_lets lets (if operator = Not_equal then Provenance.stdlib "not" ^ " (" ^ call ^ ")" else parenthesized call)))
     | None, None -> (
       match (operator, Option.bind operand_type (derived_equality environment)) with
+      | (Equal | Not_equal), Some is_eq when is_eq = Equality.structural_equality ->
+        (* `=` decides (Equality.decide_structural): written infix. *)
+        let* left_text = left_text in
+        let* right_text = right_text in
+        let lets, texts = in_source_order environment [ left; right ] [ left_text; right_text ] in
+        let infix = if operator = Not_equal then "<>" else "=" in
+        Some (with_lets lets (Printf.sprintf "(%s %s %s)" (parenthesized (List.nth texts 0)) infix (parenthesized (List.nth texts 1))))
       | (Equal | Not_equal), Some is_eq ->
         let* left_text = left_text in
         let* right_text = right_text in

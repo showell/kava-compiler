@@ -50,6 +50,18 @@ let rlist_tests () =
   (* The canonical shape: equal items, equal structure. *)
   let built = Rlist.concat (Rlist.sublist base ~start:0 ~len:500) (Rlist.drop_first base 500) in
   check "the shape is canonical" (built = base);
+  (* The transpiler writes `=` for a compared type holding lists
+     (Equality.structural_refusal), which leans on this. *)
+  check "the shape is canonical: mapped, dropped, repeated"
+    (Rlist.map base (fun x -> x) = base
+     && Rlist.drop_if (Rlist.of_list (ints 70)) (fun x -> x >= 40) = Rlist.of_list (ints 40)
+     && Rlist.repeat 7 33 = Rlist.of_list (List.init 33 (fun _ -> 7)));
+  check "near miss: `=`, items differ" (longer <> other);
+  (* And F64 inside a value: `=` is IEEE there, as F64.is_eq is. *)
+  check "`=` on a float inside a value is F64.is_eq: nan unequal, -0.0 equal"
+    ((Some nan = Some nan) = F64.is_eq nan nan
+     && (Some (-0.0) = Some 0.0) = F64.is_eq (-0.0) 0.0
+     && Some (-0.0) = Some 0.0);
   check "equal ~eq" (Rlist.equal ~eq built base);
   check "equal ~eq, lengths differ" (not (Rlist.equal ~eq base longer));
   check "equal ~eq, items differ" (not (Rlist.equal ~eq longer other));

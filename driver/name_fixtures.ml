@@ -111,6 +111,7 @@ let environment ~types ~declared renames =
     cut_over_shapes = Cut_over_shapes.empty;
     equality_declared = declared;
     equality_wanted = [];
+    equality_structural = [];
     builders = String_builders.empty;
     totality = Totality.empty;
     named_arguments = Named_arguments.empty;

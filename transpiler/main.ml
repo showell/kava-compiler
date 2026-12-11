@@ -208,7 +208,7 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
            fragments)
       ~modules:(List.map (fun (_, _, (final : Syntax.roc_module), _, _, _, _, _, _) -> (final, final.definitions)) prepared)
   in
-  let environment_for ?(builders = builders) ?(options = options) ?(totality = Totality.empty) (final : Syntax.roc_module) refusals index =
+  let environment_for ?(builders = builders) ?(options = options) ?(totality = Totality.empty) ?(structural = []) (final : Syntax.roc_module) refusals index =
     {
       Translate.refusals;
       types = index;
@@ -264,6 +264,7 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
       cut_over_shapes = shapes;
       equality_declared = declared;
       equality_wanted = [];
+      equality_structural = structural;
       builders;
       totality;
       named_arguments;
@@ -302,8 +303,8 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
   List.iter (fun (key, _) -> Printf.printf "fault raising: %s\n" key) faults.Faults.raising_functions;
   List.iter (fun (key, _) -> Printf.printf "fault catching: %s\n" key) faults.catching_functions;
   List.iter (fun (key, why) -> Printf.printf "fault result kept: %s: %s\n" key why) faults.results_kept;
-  let translate ?builders ?options ?derived (path, _, final, _, _, _, _, _, index) refusals =
-    let environment = environment_for ?builders ?options ~totality final refusals index in
+  let translate ?builders ?options ?structural ?derived (path, _, final, _, _, _, _, _, index) refusals =
+    let environment = environment_for ?builders ?options ?structural ~totality final refusals index in
     let text = Emit.module_text ?derived environment ~roc_name:("js/roc/" ^ Filename.basename path) ~fragments final in
     (environment, text)
   in
@@ -325,6 +326,12 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
       Printf.printf "equality: no derived equality for %s\n" (String.concat ", " failed);
       exit 1
   in
+  (* Which compared types `=` decides (equality.ml), once for the run; the
+     rest keep their derived `_is_eq`. *)
+  let structural = Equality.decide_structural ~cut_over names declared needed in
+  List.iter (fun q -> Printf.printf "equality by `=`: %s\n" q) structural.structural_types;
+  List.iter (fun (q, why) -> Printf.printf "equality derived: %s: %s\n" q why) structural.derived_kept;
+  let structural = structural.structural_types in
   (* A builder whose type the run compares stays a Str. *)
   let builders = builders_for needed in
   (* A union the run compares stays plain. *)
@@ -347,8 +354,8 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
             named;
           let refusals = reader_refusals in
           List.iter (fun (t, candidates) -> Refusal.refuse refusals (Refusal.Ambiguous_shape candidates) t) ambiguous;
-          let derived = Equality.functions_text ~cut_over ~from:(Equality.Module whole.module_name) names declared needed in
-          let _, text = translate ~builders ~options ?derived p refusals in
+          let derived = Equality.functions_text ~structural ~cut_over ~from:(Equality.Module whole.module_name) names declared needed in
+          let _, text = translate ~builders ~options ~structural ?derived p refusals in
           (* The reader read the whole module; a refusal inside an unreachable
              definition is not this layer's. *)
           let inside (span : Span.t) (outer : Span.t) =
@@ -390,7 +397,7 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
           (fun (_, (whole : Syntax.roc_module), _, _, _, reached, _, _, _) -> List.map (fun d -> (whole.module_name, d)) reached)
           prepared));
   (* equality.ml: the needed equalities of the modules past their cutover. *)
-  (match Equality.functions_text ~cut_over ~from:Equality.Equality_module names declared needed with
+  (match Equality.functions_text ~structural ~cut_over ~from:Equality.Equality_module names declared needed with
    | None -> Printf.printf "equality: none needed outside the generated modules\n"
    | Some text ->
      let out_path = Filename.concat out_folder "equality.ml" in

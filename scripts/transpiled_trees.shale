@@ -64,8 +64,10 @@ function main()
   copy(TOKEN_LINES, context .. "/token_lines.ml")
   -- transpile.shale checks the names of what it writes (driver/check_names.ml).
   local transpiled = step("transpile", run({"shale", "scripts/transpile.shale", "modules=" .. MODULES, "out=" .. generated, "port=" .. port,
-    "scratch=" .. SCRATCH .. "/tools", "context=" .. context}, {timeout_ms = 300000, tail = 60}))
-  for l in lines(transpiled.out) do if starts_with(l, "names checked:") or starts_with(l, "fault order checked:") or starts_with(l, "faults:") then print(l) end end
+    "scratch=" .. SCRATCH .. "/tools", "context=" .. context}, {timeout_ms = 300000, tail = 100000}))
+  for l in lines(transpiled.out) do
+    if starts_with(l, "names checked:") or starts_with(l, "fault order checked:") or starts_with(l, "faults:") or starts_with(l, "equality by `=`:") or starts_with(l, "equality derived:") then print(l) end
+  end
   mkdir(build .. "/roc")
   mkdir(build .. "/port")
   mkdir(build .. "/driver")

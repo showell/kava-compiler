@@ -169,11 +169,77 @@ let reference ~cut_over ~from qualified =
   | Module m when m = roc_module -> Provenance.emit ~provenance:(provenance qualified) (function_name qualified)
   | Module _ -> Provenance.emit ~provenance:(provenance qualified) (ocaml_module roc_module ^ "." ^ function_name qualified)
 
+(* ---- `=` for derived equality (the owner's decision 2) ----
+
+   OCaml's structural `=` replaces a derived `<type>_is_eq` only where it
+   is provably Roc's derived equality. `structural_refusal` is the one
+   rule, and `decide_structural` the one entry, run once a run over the
+   compared types (main.ml). A declared type is structural when every part
+   of it is:
+   - U8, U32, U64, I64, Str and Bool: the library's is_eq is `=` on int,
+     string and bool (lib/);
+   - F64: F64.is_eq is IEEE `=` (lib/f64.ml), and `=` on a float inside a
+     value is IEEE too (nan equals nothing, -0.0 equals 0.0);
+   - List(item) and Box(item), item structural: an Rlist's shape is its
+     length's alone (lib/rlist.ml, built by appends from empty; test_roc
+     holds two lists built differently `=`), so `=` is Rlist.equal ~eq:`=`;
+   - a record or a union of the run, each field or payload structural
+     (a recursive type is checked once).
+   Refused, with why: a type with a hand-written is_eq (names.txt), which
+   `=` would skip; a function (`=` raises); a type variable; a type of a
+   cut-over module (its OCaml is hand-owned, and its Roc declaration
+   doesn't prove the OCaml has no other field); anything else (Dict, Set,
+   Dec, Try: no rule). The string builders never reach a compared type
+   (main.ml's builders_for keeps every compared type's Str a Str), so no
+   Rbuilder, which `=` raises on, is ever inside one. *)
+let rec structural_refusal ~cut_over names declared ?(seen = []) qualified =
+  if List.mem qualified seen then None
+  else
+    match List.find_opt (fun d -> d.qualified = qualified) declared with
+    | None -> Some (qualified ^ " is no declared type of the run")
+    | Some d when List.mem d.module_name cut_over ->
+      Some (qualified ^ " is a cut-over module's type, whose OCaml is hand-owned: its Roc declaration doesn't prove `=`")
+    | Some d ->
+      let module_name = d.module_name in
+      let seen = qualified :: seen in
+      let rec part (t : type_expression) =
+        match t.shape with
+        | Type_name ("U8" | "U32" | "U64" | "I64" | "F64" | "Str" | "Bool") -> None
+        | Type_name n ->
+          let q = qualify ~module_name n in
+          if Names.is_renamed names (q ^ ".is_eq") then Some (q ^ " has a hand-written is_eq, which `=` would skip")
+          else structural_refusal ~cut_over names declared ~seen q
+        | Type_apply { constructor = "List" | "Box"; arguments = [ item ] } -> part item
+        | Type_function _ -> Some ("it holds a function (" ^ type_key ~module_name t ^ "), which `=` raises on")
+        | Type_variable v -> Some ("it holds the type variable " ^ v ^ ", whose equality is its use's")
+        | Type_record fields -> List.find_map (fun f -> part f.field_type) fields
+        | Type_tag_union tags -> List.find_map (fun (g : tag_type) -> List.find_map part g.payload_types) tags
+        | Type_apply _ | Unread_type _ -> Some ("it holds " ^ type_key ~module_name t ^ ", which no rule proves")
+      in
+      Option.map (fun why -> if String.starts_with ~prefix:qualified why then why else qualified ^ ": " ^ why) (part d.declaration.definition)
+
+(* The compared types' equality, decided once for the run: those [`=`]
+   writes, and those that keep a derived `_is_eq`, each with why. *)
+type structural = { structural_types : string list; derived_kept : (string * string) list }
+
+let decide_structural ~cut_over names declared compared =
+  List.fold_left
+    (fun t q ->
+      match structural_refusal ~cut_over names declared q with
+      | None -> { t with structural_types = t.structural_types @ [ q ] }
+      | Some why -> { t with derived_kept = t.derived_kept @ [ (q, why) ] })
+    { structural_types = []; derived_kept = [] }
+    compared
+
+(* OCaml's `=` as a function, where an equality is passed or applied. *)
+let structural_equality = "( = )"
+
 (* The equality code in [from] uses for a type written in [module_name]'s
-   declarations: the library's, a hand-written is_eq named in names.txt, or
-   a derived one, which joins [refs] (the derived ones this one calls). *)
-let rec equality_of ~cut_over ~from names ~module_name ~refs declared (t : type_expression) =
-  let equality_of = equality_of ~cut_over ~from names ~module_name ~refs declared in
+   declarations: the library's, a hand-written is_eq named in names.txt,
+   `=` for a [structural] type, or a derived one, which joins [refs] (the
+   derived ones this one calls). *)
+let rec equality_of ?(structural = []) ~cut_over ~from names ~module_name ~refs declared (t : type_expression) =
+  let equality_of = equality_of ~structural ~cut_over ~from names ~module_name ~refs declared in
   match t.shape with
   | Type_name ("U8" | "U32" | "U64" | "I64" | "F64" as number) -> Some (number ^ ".is_eq")
   | Type_name "Str" -> Some "Rstr.is_eq"
@@ -184,6 +250,7 @@ let rec equality_of ~cut_over ~from names ~module_name ~refs declared (t : type_
     if Names.is_renamed names hand_written then
       let roc_module = String.sub q 0 (String.index q '.') in
       Some (ocaml_module roc_module ^ "." ^ fst (Names.value names hand_written))
+    else if List.mem q structural then Some structural_equality
     else if List.exists (fun d -> d.qualified = q) declared then begin
       if not (List.mem q !refs) then refs := !refs @ [ q ];
       Some (reference ~cut_over ~from q)
@@ -199,13 +266,13 @@ let all xs = if List.mem None xs then None else Some (List.filter_map Fun.id xs)
 
 (* One derived function's text with the derived equalities it calls, or
    none when a part has no equality. *)
-let function_text ~cut_over ~from names declared d =
+let function_text ?structural ~cut_over ~from names declared d =
   let module_name = d.module_name in
   let refs = ref [] in
   (* In its own module a type and its constructors need no qualifier. *)
   let qualifier = if from = Module module_name then "" else ocaml_module module_name ^ "." in
   let path = qualifier ^ Names.type_name names d.declaration.type_name in
-  let eq t = equality_of ~cut_over ~from names ~module_name ~refs declared t in
+  let eq t = equality_of ?structural ~cut_over ~from names ~module_name ~refs declared t in
   let field_name field =
     let key = d.qualified ^ ":" ^ field in
     if Names.is_renamed names key then fst (Names.value names key) else fst (Names.value names field)
@@ -292,12 +359,12 @@ let held_in ~cut_over ~from q =
   let roc_module = String.sub q 0 (String.index q '.') in
   match from with Equality_module -> List.mem roc_module cut_over | Module m -> roc_module = m
 
-let functions_text ~cut_over ~from names declared needed =
-  let own = List.filter (held_in ~cut_over ~from) needed in
+let functions_text ?(structural = []) ~cut_over ~from names declared needed =
+  let own = List.filter (fun q -> held_in ~cut_over ~from q && not (List.mem q structural)) needed in
   let texts =
     List.filter_map
       (fun q ->
-        Option.bind (List.find_opt (fun d -> d.qualified = q) declared) (fun d -> function_text ~cut_over ~from names declared d))
+        Option.bind (List.find_opt (fun d -> d.qualified = q) declared) (fun d -> function_text ~structural ~cut_over ~from names declared d))
       own
   in
   let recursive = List.exists (fun (_, refs) -> List.exists (fun r -> List.mem r own) refs) texts in

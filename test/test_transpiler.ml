@@ -65,6 +65,7 @@ let environment ?(types = []) ?(groups = []) () =
     cut_over_shapes = Cut_over_shapes.empty;
     equality_declared = [];
     equality_wanted = [];
+    equality_structural = [];
     builders = String_builders.empty;
     totality = Totality.empty;
     named_arguments = Named_arguments.empty;
@@ -673,6 +674,58 @@ let () =
   in
   check "`==` on a declared union calls its derived equality"
     (text = Some "(Equality.break_is_eq (a) (b))" && compared.equality_wanted = [ "Lex.Break" ]);
+  (* `=` for derived equality (Equality.structural_refusal), each rule
+     beside its near miss. M.Kind holds one payload of [payload]. *)
+  let declaration name definition = { type_declaration_span = None; named_for = None; type_name = name; type_parameters = []; definition } in
+  let kind_holding payload =
+    declaration "Kind" (node (Type_tag_union [ { tag_name = "Plain"; payload_types = [] }; { tag_name = "Holding"; payload_types = [ payload ] } ]))
+  in
+  let inner = declaration "Inner" (node (Type_tag_union [ { tag_name = "A"; payload_types = [] }; { tag_name = "B"; payload_types = [] } ])) in
+  let in_m declarations = Equality.declared_types [ { module_name = "M"; definitions = []; expects = 0; imports = []; type_declarations = declarations } ] in
+  let refusal ?(names = plain_names) ?(cut_over = []) declarations = Equality.structural_refusal ~cut_over names (in_m declarations) "M.Kind" in
+  let hand_is_eq =
+    let renames = Hashtbl.create 1 in
+    Hashtbl.replace renames "M.Inner.is_eq" "inner_equal";
+    { Names.renames }
+  in
+  check "a union of declared, number, Str, F64 and list parts is decided by `=`"
+    (refusal [ kind_holding (node (Type_name "Inner")); inner ] = None
+     && refusal [ kind_holding (node (Type_apply { constructor = "List"; arguments = [ node (Type_name "F64") ] })) ] = None
+     && refusal [ kind_holding (node (Type_record [ { field_name = "s"; field_type = node (Type_name "Str") } ])) ] = None);
+  check "a part with a hand-written is_eq keeps the derived equality"
+    (match refusal ~names:hand_is_eq [ kind_holding (node (Type_name "Inner")); inner ] with
+     | Some why -> contains_text why "M.Inner has a hand-written is_eq"
+     | None -> false);
+  check "near miss: the same part, no hand is_eq (above), is `=`" (refusal [ kind_holding (node (Type_name "Inner")); inner ] = None);
+  check "a function part keeps it derived"
+    (refusal [ kind_holding (node (Type_function { parameters = [ u8 ]; result = u8 })) ] <> None);
+  check "a type variable part keeps it derived" (refusal [ kind_holding (node (Type_variable "a")) ] <> None);
+  check "a Dict part keeps it derived (no rule)"
+    (refusal [ kind_holding (node (Type_apply { constructor = "Dict"; arguments = [ u8; u8 ] })) ] <> None);
+  check "a cut-over module's type keeps it derived" (refusal ~cut_over:[ "M" ] [ kind_holding u8 ] <> None);
+  check "near miss: the same type, not cut over, is `=`" (refusal [ kind_holding u8 ] = None);
+  let recursive = declaration "Kind" (node (Type_tag_union [ { tag_name = "Leaf"; payload_types = [] }; { tag_name = "Node"; payload_types = [ node (Type_name "Kind") ] } ])) in
+  check "a recursive type is checked once, and is `=`" (refusal [ recursive ] = None);
+  let decided = Equality.decide_structural ~cut_over:[] hand_is_eq (in_m [ kind_holding (node (Type_name "Inner")); inner ]) [ "M.Kind"; "M.Inner" ] in
+  check "decide_structural: Inner by `=`, Kind derived with why"
+    (decided.structural_types = [ "M.Inner" ] && List.map fst decided.derived_kept = [ "M.Kind" ]);
+  (match
+     Equality.functions_text ~structural:[ "M.Inner" ] ~cut_over:[] ~from:(Equality.Module "M") plain_names
+       (in_m [ kind_holding (node (Type_name "Inner")); inner ])
+       [ "M.Kind"; "M.Inner" ]
+   with
+   | Some text ->
+     check "a derived equality compares a `=` part with `( = )`, and none is written for that part"
+       (contains_text text "kind_is_eq" && contains_text text "( = )" && not (contains_text text "inner_is_eq"))
+   | None -> check "the derived equality is written" false);
+  let structural_compared = { compared with equality_structural = [ "Lex.Break" ]; equality_wanted = [] } in
+  let comparing operator =
+    Translate.expression structural_compared
+      (node (Binary { operator; left = node ~line:6 (Variable { qualifier = None; base = "a" }); right = variable "b" }))
+  in
+  check "`==` on a type `=` decides is `=`, and `!=` is `<>`"
+    (comparing Equal = Some "((a) = (b))" && comparing Not_equal = Some "((a) <> (b))"
+     && structural_compared.equality_wanted = [ "Lex.Break" ]);
   (* An inner read of a chain, untyped by the checker, takes its declared field's type. *)
   let parsed_module =
     { module_name = "P"; definitions = []; expects = 0; imports = [];
