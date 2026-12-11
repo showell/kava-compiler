@@ -53,7 +53,8 @@ let type_groups (m : roc_module) texts =
          "type " ^ String.concat "\n\nand " (List.map (fun name -> List.assoc name text_of) component) ^ "\n\n")
        (Module_report.components graph))
 
-let module_text ?derived (environment : Translate.environment) ~roc_name ~fragments (m : roc_module) =
+let module_text ?derived ?(derived_names = []) (environment : Translate.environment) ~roc_name ~fragments (m : roc_module) =
+  Translate.refuse_module_name_collisions environment ~derived_names m.definitions;
   let types = List.map (Translate.type_declaration environment) m.type_declarations in
   let definition (d : definition) =
     match List.assoc_opt (m.module_name ^ "." ^ d.definition_name) fragments with

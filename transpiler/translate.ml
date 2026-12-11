@@ -2047,7 +2047,7 @@ let name_resolution environment (d : definition) : name_resolution =
     if List.mem ocaml_name Names.reserved_values && ocaml_name <> own then
       collide bound_at (Name_collision { hidden = "Stdlib." ^ ocaml_name; hidden_by = roc_spelling; ocaml_name });
     if String.ends_with ~suffix:Names.derived_equality_suffix ocaml_name then
-      collide bound_at (Name_collision { hidden = "a derived equality, " ^ ocaml_name; hidden_by = roc_spelling; ocaml_name });
+      collide bound_at (Name_collision { hidden = ocaml_name ^ " (a derived equality)"; hidden_by = roc_spelling; ocaml_name });
     { roc_spelling; ocaml_spelling = ocaml_name; bound_at; in_roc_scope } :: scope
   in
   (* A pattern binding a var's `$` name is bound_name's refusal (Var_in_pattern). *)
@@ -2139,6 +2139,39 @@ let name_resolution environment (d : definition) : name_resolution =
   walk (List.fold_left (fun scope p -> bind_pattern scope p) [] parameters) body;
   { collisions = List.rev !collisions; ocaml_spellings = !spellings }
 
+(* A definition's OCaml name at module level, as `definition` writes it:
+   a nominal type's function by names.txt (none when it names none, which
+   `definition` refuses), else the module-keyed rename, else its own. *)
+let top_level_name environment (d : definition) =
+  match String.rindex_opt d.definition_name '.' with
+  | Some at ->
+    let type_name = String.sub d.definition_name 0 at
+    and base = String.sub d.definition_name (at + 1) (String.length d.definition_name - at - 1) in
+    nominal_function environment (environment.module_name ^ "." ^ type_name) base
+  | None -> Some (function_name environment ~module_name:environment.module_name d.definition_name)
+
+(* The rule for OCaml names at module level (docs/PLAN.md, "One rule for
+   OCaml names"): no two definitions share an OCaml name (the later `let`
+   would win for every read after it), and none takes a name the emitted
+   text calls unqualified: Names.reserved_values, or a derived equality the
+   module holds ([derived_names], `token_kind_is_eq`). Each collision is
+   refused at the later definition. (A definition spelled `not` in the Roc
+   is bound_name's Reserved_name.) *)
+let refuse_module_name_collisions environment ~derived_names (definitions : definition list) =
+  ignore
+    (List.fold_left
+       (fun seen (d : definition) ->
+         match top_level_name environment d with
+         | None -> seen
+         | Some ocaml_name ->
+           let roc_name = environment.module_name ^ "." ^ d.definition_name in
+           let refuse_hiding hidden = Refusal.refuse environment.refusals (Name_collision { hidden; hidden_by = roc_name; ocaml_name }) d.definition_value in
+           Option.iter refuse_hiding (List.assoc_opt ocaml_name seen);
+           if List.mem ocaml_name Names.reserved_values && ocaml_name <> d.definition_name then refuse_hiding ("Stdlib." ^ ocaml_name);
+           if List.mem ocaml_name derived_names then refuse_hiding (ocaml_name ^ " (a derived equality)");
+           (ocaml_name, roc_name) :: seen)
+       [] definitions)
+
 (* A definition's text after its `let` or `and`: its name, its parameters
    with their annotated types, its result type, its body. Every
    definition starts from a fresh `definition_state`, so nothing carries
@@ -2160,11 +2193,9 @@ let definition environment (d : definition) =
   let names_collide = resolution.collisions <> [] in
   let* name, rename_note =
     match String.rindex_opt d.definition_name '.' with
-    | Some at -> (
+    | Some _ -> (
       (* A nominal type's function: names.txt names it. *)
-      let type_name = String.sub d.definition_name 0 at
-      and base = String.sub d.definition_name (at + 1) (String.length d.definition_name - at - 1) in
-      match nominal_function environment (environment.module_name ^ "." ^ type_name) base with
+      match top_level_name environment d with
       | Some name -> Some (name, "")
       | None -> refuse environment d.definition_value Nominal_function)
     | None ->

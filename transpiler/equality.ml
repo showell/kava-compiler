@@ -273,12 +273,12 @@ let closure names declared roots =
 (* The derived equalities [from] holds (the needed types it declares, or for
    equality.ml those of the modules past their cutover), as one `let ...
    and ...`, `let rec` only when one of them calls one of the group. *)
+let held_in ~cut_over ~from q =
+  let roc_module = String.sub q 0 (String.index q '.') in
+  match from with Equality_module -> List.mem roc_module cut_over | Module m -> roc_module = m
+
 let functions_text ~cut_over ~from names declared needed =
-  let here q =
-    let roc_module = String.sub q 0 (String.index q '.') in
-    match from with Equality_module -> List.mem roc_module cut_over | Module m -> roc_module = m
-  in
-  let own = List.filter here needed in
+  let own = List.filter (held_in ~cut_over ~from) needed in
   let texts =
     List.filter_map
       (fun q ->
@@ -290,6 +290,10 @@ let functions_text ~cut_over ~from names declared needed =
   | [] -> None
   | (first, _) :: rest ->
     Some ((if recursive then "let rec " else "let ") ^ first ^ String.concat "" (List.map (fun (t, _) -> "\n\nand " ^ t) rest))
+
+(* The names of the derived equalities [from] holds, which its code calls
+   unqualified (`token_kind_is_eq`). *)
+let held_names ~cut_over ~from needed = List.map function_name (List.filter (held_in ~cut_over ~from) needed)
 
 (* The declared types a module may name: its own and those of the modules it
    imports. Ownership of a shape follows the import order, so naming never

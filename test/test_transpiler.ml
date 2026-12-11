@@ -1725,7 +1725,7 @@ let () =
   (* A derived equality of the module's own type is called unqualified
      (`token_kind_is_eq`): a binding spelled `*_is_eq` would hide it. *)
   let binds name = resolved [] (node (Block [ bind name (variable "x"); value (variable name) ])) in
-  check "a binding spelled token_is_eq: refused" (refused_alone (collision "a derived equality, token_is_eq" "token_is_eq" "token_is_eq") (binds "token_is_eq"));
+  check "a binding spelled token_is_eq: refused" (refused_alone (collision "token_is_eq (a derived equality)" "token_is_eq" "token_is_eq") (binds "token_is_eq"));
   check "token_equal: translated" (translated_with "let token_equal = x in" (binds "token_equal"));
   (* The reads the emitter adds at a loop's end: the `loop_N` call's
      arguments and the fold's closing accumulator read the carried var in
@@ -1773,5 +1773,28 @@ let () =
   in
   check "a while body ending in a continuing branch that binds y: refused" (refused_alone (collision "$y" "y" "y") (while_continuing "y"));
   check "one binding v: translated" (translated_with "(loop_1 (y))" (while_continuing "v"));
+  (* Names at module level: no two definitions, and no definition beside a
+     name the emitted text calls, share an OCaml name. *)
+  let value_definition name = { definition_span = None; definition_name = name; annotation = None; definition_value = node (String_literal [ Text name ]) } in
+  let module_refusals ?(derived_names = []) renames names =
+    let environment = environment () in
+    List.iter (fun (k, v) -> Hashtbl.replace environment.names.Names.renames k v) renames;
+    let m = { module_name = "M"; type_declarations = []; definitions = List.map value_definition names; expects = 0; imports = [] } in
+    let text = Emit.module_text ~derived_names environment ~roc_name:"M.roc" ~fragments:[] m in
+    (kinds environment, text)
+  in
+  let refused_module kind (refusals, _) = refusals = [ kind ] in
+  check "M.max_depth renamed onto limit beside M.limit: refused"
+    (refused_module (collision "M.max_depth" "M.limit" "limit") (module_refusals [ ("M.max_depth", "limit") ] [ "max_depth"; "limit" ]));
+  check "renamed onto depth_limit: translated"
+    (match module_refusals [ ("M.max_depth", "depth_limit") ] [ "max_depth"; "limit" ] with
+     | [], Some text -> contains_text text "let depth_limit = " && contains_text text "let limit = "
+     | _ -> false);
+  check "M.helper renamed onto ref: refused" (refused_module (collision "Stdlib.ref" "M.helper" "ref") (module_refusals [ ("M.helper", "ref") ] [ "helper" ]));
+  check "renamed onto reference: translated" (fst (module_refusals [ ("M.helper", "reference") ] [ "helper" ]) = []);
+  check "a definition named as a derived equality the module holds: refused"
+    (refused_module (collision "token_kind_is_eq (a derived equality)" "M.token_kind_is_eq" "token_kind_is_eq")
+       (module_refusals ~derived_names:[ "token_kind_is_eq" ] [] [ "token_kind_is_eq" ]));
+  check "one the module doesn't hold: translated" (fst (module_refusals ~derived_names:[ "token_is_eq" ] [] [ "token_kind_is_eq" ]) = []);
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

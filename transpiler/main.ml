@@ -248,9 +248,9 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
            (fun (_, (whole : Syntax.roc_module), _, _, _, reached, _, _, _) -> List.map (fun d -> (whole.module_name, d)) reached)
            prepared)
   in
-  let translate ?builders ?derived (path, _, final, _, _, _, _, _, index) refusals =
+  let translate ?builders ?derived ?derived_names (path, _, final, _, _, _, _, _, index) refusals =
     let environment = environment_for ?builders ~totality final refusals index in
-    let text = Emit.module_text ?derived environment ~roc_name:("js/roc/" ^ Filename.basename path) ~fragments final in
+    let text = Emit.module_text ?derived ?derived_names environment ~roc_name:("js/roc/" ^ Filename.basename path) ~fragments final in
     (environment, text)
   in
   let is_target (_, (whole : Syntax.roc_module), _, _, _, _, _, _, _) = List.mem whole.module_name targets in
@@ -286,7 +286,8 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
           let refusals = reader_refusals in
           List.iter (fun (t, candidates) -> Refusal.refuse refusals (Refusal.Ambiguous_shape candidates) t) ambiguous;
           let derived = Equality.functions_text ~cut_over ~from:(Equality.Module whole.module_name) names declared needed in
-          let _, text = translate ~builders ?derived p refusals in
+          let derived_names = Equality.held_names ~cut_over ~from:(Equality.Module whole.module_name) needed in
+          let _, text = translate ~builders ?derived ~derived_names p refusals in
           (* The reader read the whole module; a refusal inside an unreachable
              definition is not this layer's. *)
           let inside (span : Span.t) (outer : Span.t) =

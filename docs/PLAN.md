@@ -179,8 +179,9 @@ before any text is emitted:
 - **Why reads, not mere scope** (the owner's call, 2026-12-11). A
   collision matters only where a read resolves to a different binding in
   OCaml than in Roc, so comparing the two resolutions read by read is the
-  precise rule: it refuses every miscompile of this class and nothing
-  else. Example: `var $lines = lines` is `let lines = lines in`. The
+  precise rule for the reads it sees (the emitter's own reads are
+  modelled below, which is the rule's weak point: see "Checking the
+  emitted OCaml"). Example: `var $lines = lines` is `let lines = lines in`. The
   parameter `lines` and the var share a spelling, but the parameter is
   never read again, so nothing differs; refusing every pair in scope
   together would refuse this accepted idiom.
@@ -202,6 +203,13 @@ before any text is emitted:
   binders scope over the rest of the block (the walk assumes so in every
   block, which can only refuse more). A hoisted `?` and an
   evaluated-in-order operand never cross a binder (Totality.direct_tries).
+  The reads the emitter adds at a loop's end (the `loop_N` call's
+  arguments, the fold's closing accumulator) are resolved in the body's
+  last scope (`walk_loop_body`).
+- **At module level.** `Translate.refuse_module_name_collisions`, called by
+  `Emit.module_text`, refuses two definitions with one OCaml name (the
+  later `let` would win), and a definition spelled as a reserved value or
+  as a derived equality the module holds (`Equality.held_names`).
 - **Generated names.** `evaluated_N`, `tuple_item_N`, `tried_N` and
   `loop_N` take a prime when the function's table of OCaml spellings
   (every binding and read it saw) has them, and no Roc name is spelled with
