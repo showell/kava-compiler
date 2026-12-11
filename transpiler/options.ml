@@ -97,8 +97,12 @@ let printed_unions ~declared ~(index : Checked_types.index) (definitions : defin
 
 (* [modules]: each module of the run, with its checked types and its reached
    definitions; [declared]: the run's declared types, the anonymous ones
-   named; [printers]: port/printers.txt's modules. *)
-let decide ~declared ~cut_over ~printers ~(modules : (roc_module * Checked_types.index * definition list) list) =
+   named; [printers]: port/printers.txt's modules; [compared]: the declared
+   types whose derived equality the run needs (equality.ml derives a
+   union's equality by its constructors, which an option has none of), so
+   a compared union stays plain. main.ml decides twice, the second time
+   with the run's compared types, as it does the string builders. *)
+let decide ~compared ~declared ~cut_over ~printers ~(modules : (roc_module * Checked_types.index * definition list) list) =
   let printed =
     List.concat_map
       (fun ((m : roc_module), index, reached) -> if List.mem m.module_name printers then printed_unions ~declared ~index reached else [])
@@ -118,6 +122,7 @@ let decide ~declared ~cut_over ~printers ~(modules : (roc_module * Checked_types
                 match shape_of tags with
                 | Some o
                   when (not (List.mem qualified printed))
+                       && (not (List.mem qualified compared))
                        && (not (List.mem o.some_tag record_tags))
                        && not (List.mem o.none_tag record_tags) ->
                   Some (qualified, o)

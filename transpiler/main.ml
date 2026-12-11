@@ -175,13 +175,14 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
            (fun (_, (whole : Syntax.roc_module), _, _, _, reached, _, _, _) -> List.map (fun d -> (whole.module_name, d)) reached)
            prepared)
   in
-  (* The unions that are options (options.ml), decided once for the run. *)
-  let options =
-    Options.decide ~declared ~cut_over ~printers
+  (* The unions that are options (options.ml): decided for the run, first
+     before the run's compared types are known, then again with them. *)
+  let options_for compared =
+    Options.decide ~compared ~declared ~cut_over ~printers
       ~modules:(List.map (fun (_, _, final, _, _, reached, _, _, index) -> (final, index, reached)) prepared)
   in
-  List.iter (fun (q, (o : Options.option_union)) -> Printf.printf "option: %s (%s is Some, %s is None)\n" q o.some_tag o.none_tag) options.unions;
-  let environment_for ?(builders = builders) ?(totality = Totality.empty) (final : Syntax.roc_module) refusals index =
+  let options = options_for [] in
+  let environment_for ?(builders = builders) ?(options = options) ?(totality = Totality.empty) (final : Syntax.roc_module) refusals index =
     {
       Translate.refusals;
       types = index;
@@ -271,8 +272,8 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
            (fun (_, (whole : Syntax.roc_module), _, _, _, reached, _, _, _) -> List.map (fun d -> (whole.module_name, d)) reached)
            prepared)
   in
-  let translate ?builders ?derived (path, _, final, _, _, _, _, _, index) refusals =
-    let environment = environment_for ?builders ~totality final refusals index in
+  let translate ?builders ?options ?derived (path, _, final, _, _, _, _, _, index) refusals =
+    let environment = environment_for ?builders ?options ~totality final refusals index in
     let text = Emit.module_text ?derived environment ~roc_name:("js/roc/" ^ Filename.basename path) ~fragments final in
     (environment, text)
   in
@@ -284,11 +285,6 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
       List.concat_map (fun p -> if is_target p then (fst (translate p (Refusal.collector ()))).Translate.equality_wanted else []) prepared
     in
     match Equality.closure names declared (List.fold_left (fun acc q -> if List.mem q acc then acc else acc @ [ q ]) [] roots) with
-    | Ok needed when List.exists (fun q -> Options.declared options q <> None) needed ->
-      (* equality.ml derives a union's equality by its constructors, which an option has none of. *)
-      Printf.printf "equality: no derived equality for %s, which options.ml made an option\n"
-        (String.concat ", " (List.filter (fun q -> Options.declared options q <> None) needed));
-      exit 1
     | Ok needed when Cut_over_shapes.holders_among shapes needed = [] -> needed
     | Ok needed ->
       (* Equality.declared holds a holder's flat Roc fields, not its OCaml's. *)
@@ -301,6 +297,9 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
   in
   (* A builder whose type the run compares stays a Str. *)
   let builders = builders_for needed in
+  (* A union the run compares stays plain. *)
+  let options = options_for needed in
+  List.iter (fun (q, (o : Options.option_union)) -> Printf.printf "option: %s (%s is Some, %s is None)\n" q o.some_tag o.none_tag) options.unions;
   let stopped =
     List.filter
       (fun ((path, (whole : Syntax.roc_module), _, named, ambiguous, reached, unreachable, reader_refusals, _) as p) ->
@@ -314,7 +313,7 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
           let refusals = reader_refusals in
           List.iter (fun (t, candidates) -> Refusal.refuse refusals (Refusal.Ambiguous_shape candidates) t) ambiguous;
           let derived = Equality.functions_text ~cut_over ~from:(Equality.Module whole.module_name) names declared needed in
-          let _, text = translate ~builders ?derived p refusals in
+          let _, text = translate ~builders ~options ?derived p refusals in
           (* The reader read the whole module; a refusal inside an unreachable
              definition is not this layer's. *)
           let inside (span : Span.t) (outer : Span.t) =

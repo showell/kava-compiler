@@ -696,8 +696,9 @@ regenerate the parser layer and Resolve into scratch:
   of and whose tags are never built or matched with a record literal,
   becomes `payload option` (an alias under its old name); its tags are
   `Some` and `None`. An untyped tag that an option and another union share
-  is refused (Option_tag_untyped); an option the run compares with `==`
-  stops main.exe (equality.ml derives by constructors). Six unions in the
+  is refused (Option_tag_untyped); a union the run compares with `==`
+  stays plain (equality.ml derives by constructors): main.ml decides twice,
+  the second time with the compared types, as for the string builders. Six unions in the
   harness (Parser's assigning_error, loop_statement_bound_unbound,
   jump_after_label_label, jump_allowed_refused, postfix_no_step_stepped;
   ClassDesugaring's class_body_constructor); `Some|None` 5 to 42 (hand

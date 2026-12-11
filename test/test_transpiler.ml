@@ -1685,7 +1685,7 @@ let () =
     let printer = { module_name = "Lines"; type_declarations = []; definitions = []; expects = 0; imports = [] } in
     let printer_index = (environment ~types:printer_types ()).types in
     let options =
-      Options.decide ~declared:(Equality.declared_types [ m ]) ~cut_over ~printers
+      Options.decide ~compared:[] ~declared:(Equality.declared_types [ m ]) ~cut_over ~printers
         ~modules:[ (m, Checked_types.index [], reached); (printer, printer_index, if printer_types = [] then [] else [ { definition_span = None; definition_name = "print"; annotation = None; definition_value = node ~line:3 (Variable { qualifier = None; base = "u" }) } ]) ]
     in
     List.map fst options.unions
@@ -1699,6 +1699,12 @@ let () =
   check "a payload of two: none" (options_of [ anonymous "u" [ ("A", []); ("B", [ step; step ]) ] ] = []);
   check "a union the Roc names (not anonymous): none" (options_of [ anonymous ~named_for:None "u" [ ("NoStep", []); ("Stepped", [ step ]) ] ] = []);
   check "in a cut-over module: none" (options_of ~cut_over:[ "P" ] [ postfix ] = []);
+  let compared_options compared =
+    let m = { module_name = "P"; type_declarations = [ postfix ]; definitions = []; expects = 0; imports = [] } in
+    List.map fst (Options.decide ~compared ~declared:(Equality.declared_types [ m ]) ~cut_over:[] ~printers:[] ~modules:[ (m, Checked_types.index [], []) ]).unions
+  in
+  check "a union the run compares with ==: none, it stays plain" (compared_options [ "P.postfix_no_step_stepped" ] = []);
+  check "another type compared: an option" (compared_options [ "P.other" ] = [ "P.postfix_no_step_stepped" ]);
   check "a printer holds a value of it: none"
     (options_of ~printers:[ "Lines" ] ~printer_types:[ (3, "[NoStep, Stepped(Ast.Step)]") ] [ postfix ] = []);
   check "a printer holding another type: an option"
@@ -1719,7 +1725,7 @@ let () =
     { (environment ~types ()) with
       equality_declared = declared;
       declared_unions = [ ("M.postfix_no_step_stepped", [ "NoStep"; "Stepped" ]) ];
-      options = Options.decide ~declared ~cut_over:[] ~printers:[] ~modules:[ (m, Checked_types.index [], []) ] }
+      options = Options.decide ~compared:[] ~declared ~cut_over:[] ~printers:[] ~modules:[ (m, Checked_types.index [], []) ] }
   in
   let union_text = "[NoStep, Stepped(Ast.Step)]" in
   let translated environment e = Translate.expression environment e in
