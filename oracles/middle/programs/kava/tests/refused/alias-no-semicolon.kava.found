@@ -1,0 +1,2 @@
+kava-found 1
+refused	reader	3	1	expected `;` to end the alias `Count`: write `type Count = <type>;`

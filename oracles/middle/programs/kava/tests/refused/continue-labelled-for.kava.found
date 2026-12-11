@@ -1,0 +1,2 @@
+kava-found 1
+refused	reader	5	16	a labelled `continue` (`continue outer`) jumps back across loops, which costs every loop's optimizations: `break` out of the inner loop instead, and if the outer loop's body goes on after it, set a flag before the `break` and test it there with a plain `continue`

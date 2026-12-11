@@ -1,0 +1,2 @@
+kava-found 1
+refused	reader	4	1	an `expect` ends with `;`: the line starting with `-` reads as part of the `expect` above it

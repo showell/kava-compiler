@@ -1,0 +1,2 @@
+kava-found 1
+refused	claims	3	32	cost: the claim measures `s`, but `s` is string, which a size would read as a number made from its items: claim its length, `s.length`

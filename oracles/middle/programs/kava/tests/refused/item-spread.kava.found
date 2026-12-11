@@ -1,0 +1,2 @@
+kava-found 1
+refused	found	3	18	`...rows` copies `rows`'s items into another value, which would share them: hand `rows` over whole, or take each item out (`rows.take(...)`)

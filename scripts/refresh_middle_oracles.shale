@@ -1,21 +1,29 @@
 -- budget: steps=4000000000 arena_bytes=1073741824 reads=50000 read_bytes=1073741824 changes=50000 change_bytes=1073741824 programs=20000 kept_bytes=16777216
--- scripts/refresh_middle_oracles.shale: writes the middle layers' end-to-end
--- oracles (docs/MIDDLE.md, section 3) under oracles/middle/ again, from
--- roc-js-interpreter's `kava` binary. From the repository's root:
+-- scripts/refresh_middle_oracles.shale: writes the middle layers' oracles
+-- (docs/MIDDLE.md, section 3) under oracles/middle/ again: the end-to-end
+-- ones from roc-js-interpreter's `kava` binary, and `kava-found 1` from this
+-- repository's printer, oracles/roc/FoundLines.roc. From the repository's
+-- root:
 --
 --   shale scripts/refresh_middle_oracles.shale
 --
--- It runs only when asked: when kava/roc, the front end or the corpus has
--- moved and the oracles should follow (gates.shale's middle freshness line
--- says when). It takes a few minutes: a Roc build of kava when the shared
--- build cache holds none of these sources, then two runs of kava for each
+-- It runs only when asked: when kava/roc, the front end, the corpus or the
+-- printer has moved and the oracles should follow (gates.shale's middle
+-- freshness line says when, and the gate fails on a printer edited since).
+-- It takes a few minutes: a Roc build of kava and of the printer when the
+-- shared build cache holds none of these sources, then three runs for each
 -- program of the corpus.
 --
 -- It reads roc-js-interpreter's checkout at the `repos:` mount, as it
 -- stands, and refuses one with uncommitted changes to anything the oracles
 -- depend on (WATCHED and SOURCES below), since the manifest names a commit.
 -- kava is built by that repository's own tools/roc_build.shale, as
--- scripts/refresh_oracles.shale builds it.
+-- scripts/refresh_oracles.shale builds it. The printer imports kava's
+-- package by path (docs/PLAN.md, "Oracles for later layers"); since
+-- tools/roc_build.shale builds only an app under that repository's root,
+-- the printer is copied to its STAGE folder (untracked, outside every
+-- watched path), built there by the same script, and the copy taken away
+-- however the build ends.
 --
 -- What it writes (oracles/README.md says the layout), under PROGRAMS, for
 -- each `.kava` file git tracks in SOURCES' folders (subfolders included),
@@ -28,18 +36,25 @@
 --   kava/programs.shale names it, so checked mode's messages name it so):
 --   `<path>.<mode>.js`, the JavaScript, when kava exits 0, or
 --   `<path>.<mode>.refusal`, kava's refusal line, when it exits 1. Any other
---   end stops the refresh.
+--   end stops the refresh;
+-- - `<path>.found`, the printer's `kava-found 1` oracle on the program's
+--   text, its file named as kava's is: the ownership rules' Found, or the
+--   first refusal up to them and its step. The printer exits 0 for both;
+--   any other end stops the refresh.
 --
 -- And MANIFEST, beside PROGRAMS: the commit, the kava build's key, the
--- counts (programs, and per mode the JavaScript outputs and the refusals),
--- the digest of PROGRAMS (driver/oracle_digest.exe, which the gate checks),
--- the watched files and the source folders.
+-- printer's build key and its git hash (which the gate holds the committed
+-- printer to), the counts (programs; per mode the JavaScript outputs and
+-- the refusals; the Found oracles, and the refused ones per step), the
+-- digest of PROGRAMS (driver/oracle_digest.exe, which the gate checks), the
+-- watched files and the source folders.
 
 const WHO = "scripts/refresh_middle_oracles.shale"
 const SOURCE = "repos:roc-js-interpreter"
 const PROGRAMS = "oracles/middle/programs"
 const MANIFEST = "oracles/middle/MANIFEST"
 const WANT = "kava: roc-js-interpreter's KavaScript front end, built by its own script"
+const WANT_FOUND = "found-lines: the kava-found 1 printer, built by roc-js-interpreter's script"
 -- The files the oracles are written by: all of kava's Roc, the front end
 -- it reads through, and the pinned Roc. A change to any of them may move an
 -- output, so the gates' freshness line watches them.
@@ -52,6 +67,13 @@ const SOURCES = {
   "canvas", "kava/lib", "benchmark_races/squares", "x86/tests", "wasm/tests",
 }
 const MODES = {"strip", "checked"}
+-- The `kava-found 1` printer, and the folder of roc-js-interpreter it is
+-- staged in to be built.
+const PRINTER = "oracles/roc/FoundLines.roc"
+const STAGE = "kava-compiler-oracles"
+-- The steps a `kava-found 1` refusal names, in KavaProgram.read's order
+-- (docs/MIDDLE.md, section 3).
+const FOUND_STEPS = {"tokens", "reader", "claims", "ghosts", "tree", "expects", "defaults", "math", "searches", "builtins", "found"}
 -- A piece of a program passed as one argument: under the 131,072 bytes
 -- Linux allows one (kava joins the pieces back).
 const PIECE = 120000
@@ -62,9 +84,12 @@ function git_out(args)
   return trim(must(run(argv, {cwd = SOURCE, timeout_ms = 30000, whole = 4000000})).out)
 end
 
--- kava's argv: mode, file, then the text in pieces cut at lines' ends.
-function kava_argv(exe, mode, file, text)
-  local argv = {exe, mode, file}
+-- A program's argv: `head` (the executable and the words before the
+-- program), then the text in pieces cut at lines' ends, as kava and the
+-- printer take it.
+function program_argv(head, file, text)
+  local argv = {}
+  for h in head do push(argv, h) end
   local group = {}
   local size = 0
   for l in split(text, "\n") do
@@ -81,6 +106,40 @@ function kava_argv(exe, mode, file, text)
   return argv
 end
 
+-- The executable roc-js-interpreter's tools/roc_build.shale gives for `app`
+-- (a path in that repository), and its build key.
+function built(app, name)
+  local stdin = "app=" .. app .. "\nname=" .. name .. "\nmode=dev\n"
+  local b = run({"shale", "--root", ".", "tools/roc_build.shale", "--args-stdin"}, {cwd = SOURCE, timeout_ms = 3600000, tail = 60, stdin = stdin, nice = 19})
+  local exe = nil
+  for l in lines(b.out) do
+    if starts_with(l, "exe\t") then exe = sub(l, 5) else print(l) end
+  end
+  if b.code ~= 0 or exe == nil then fail(WHO .. ": roc-js-interpreter's tools/roc_build.shale could not build " .. name) end
+  return {exe = exe, key = basename(dirname(exe))}
+end
+
+-- The printer, built from its copy in STAGE, which goes however the build
+-- ends.
+function built_printer()
+  local stage = SOURCE .. "/" .. STAGE
+  if exists(stage) then fail(WHO .. ": roc-js-interpreter already has " .. STAGE .. "/, where this script stages its printer: a stopped run left it, or something else made it; look, then take it away") end
+  mkdir(stage)
+  replace(stage .. "/" .. basename(PRINTER), read(PRINTER))
+  local b = attempt(built, STAGE .. "/" .. basename(PRINTER), "found-lines")
+  remove_tree(stage)
+  if not b.ok then fail(b.error) end
+  return b.value
+end
+
+-- The step a `kava-found 1` oracle's refusal names, or "" for a Found.
+function refused_step(out, p)
+  local ls = lines(out)
+  if ls[1] ~= "kava-found 1" or ls[2] == nil then fail(WHO .. ": found-lines " .. p .. " printed no `kava-found 1` oracle: " .. sub(out, 1, 400)) end
+  if starts_with(ls[2], "refused\t") then return split(ls[2], "\t")[2] end
+  return ""
+end
+
 function main()
   if not exists(SOURCE .. "/roc-version") then fail(WHO .. ": no roc-js-interpreter checkout at " .. SOURCE) end
   local dirty_args = {"status", "--porcelain", "--"}
@@ -91,14 +150,9 @@ function main()
   local commit = git_out({"rev-parse", "HEAD"})
   local branch = git_out({"rev-parse", "--abbrev-ref", "HEAD"})
 
-  local stdin = "app=kava/roc/Kava.roc\nname=kava\nmode=dev\n"
-  local b = run({"shale", "--root", ".", "tools/roc_build.shale", "--args-stdin"}, {cwd = SOURCE, timeout_ms = 3600000, tail = 60, stdin = stdin, nice = 19})
-  local exe = nil
-  for l in lines(b.out) do
-    if starts_with(l, "exe\t") then exe = sub(l, 5) else print(l) end
-  end
-  if b.code ~= 0 or exe == nil then fail(WHO .. ": roc-js-interpreter's tools/roc_build.shale could not build kava") end
-  local key = basename(dirname(exe))
+  local kava = built("kava/roc/Kava.roc", "kava")
+  local printer = built_printer()
+  local printer_hash = trim(must(run({"git", "hash-object", "--no-filters", PRINTER}, {timeout_ms = 10000, tail = 2})).out)
 
   if is_dir(PROGRAMS) then remove_tree(PROGRAMS) end
   mkdir(PROGRAMS)
@@ -110,6 +164,9 @@ function main()
     outputs[mode] = 0
     refusals[mode] = 0
   end
+  local found = 0
+  local refused_at = {}
+  for s in FOUND_STEPS do refused_at[s] = 0 end
   for folder in SOURCES do
     for p in lines(git_out({"ls-files", "--", folder})) do
       if not ends_with(p, ".kava") then continue end
@@ -120,7 +177,7 @@ function main()
       programs = programs + 1
       files = files + 1
       for mode in MODES do
-        local r = run(kava_argv(exe, mode, basename(p), text), {timeout_ms = 60000, whole = 200000000, want = WANT})
+        local r = run(program_argv({kava.exe, mode, basename(p)}, p, text), {timeout_ms = 60000, whole = 200000000, want = WANT})
         if r.ended == "exit" and r.code == 0 then
           replace(at .. "." .. mode .. ".js", r.out)
           outputs[mode] = outputs[mode] + 1
@@ -132,6 +189,20 @@ function main()
         end
         files = files + 1
       end
+      local f = run(program_argv({printer.exe, basename(p)}, p, text), {timeout_ms = 60000, whole = 200000000, want = WANT_FOUND})
+      if f.ended ~= "exit" or f.code ~= 0 then
+        fail(WHO .. ": found-lines " .. p .. " ended " .. f.ended .. " " .. get(f, "code", "") .. ": " .. sub(f.out, 1, 2000))
+      end
+      local step = refused_step(f.out, p)
+      if step == "" then
+        found = found + 1
+      elseif has_key(refused_at, step) then
+        refused_at[step] = refused_at[step] + 1
+      else
+        fail(WHO .. ": found-lines " .. p .. " names a step this script doesn't know: " .. step)
+      end
+      replace(at .. ".found", f.out)
+      files = files + 1
       yield()
     end
   end
@@ -142,18 +213,22 @@ function main()
   local d = must(run({"dune", "exec", "--root", ".", "--no-build", "driver/oracle_digest.exe", "--", PROGRAMS}, {timeout_ms = 120000, tail = 3}))
   local dm = re_find(d.out, "files (\\d+) under " .. PROGRAMS .. "; digest ([0-9a-f]+)")
   if dm == nil or parse_int(dm.groups[1]) ~= files then fail(WHO .. ": the digest of " .. PROGRAMS .. " did not count " .. files .. " files: " .. d.out) end
-  local m = {"kava-middle-oracles 1", "commit\t" .. commit, "branch\t" .. branch, "kava\t" .. key,
+  local m = {"kava-middle-oracles 1", "commit\t" .. commit, "branch\t" .. branch, "kava\t" .. kava.key,
+    "found-lines\t" .. printer.key, "printer\t" .. PRINTER .. "\t" .. printer_hash,
     "programs\t" .. programs, "files\t" .. files, "digest\t" .. dm.groups[2]}
   for mode in MODES do
     push(m, mode .. "-js\t" .. outputs[mode])
     push(m, mode .. "-refusal\t" .. refusals[mode])
   end
+  push(m, "found-found\t" .. found)
+  for s in FOUND_STEPS do push(m, "found-refused\t" .. s .. "\t" .. refused_at[s]) end
   for w in WATCHED do push(m, "watched\t" .. w) end
   for s in SOURCES do push(m, "source\t" .. s) end
   replace(MANIFEST, join(m, "\n") .. "\n")
   local said = {}
   for mode in MODES do push(said, mode .. " " .. outputs[mode] .. " js, " .. refusals[mode] .. " refused") end
-  print("refresh_middle_oracles: " .. programs .. " programs (" .. join(said, "; ") .. "), " .. files .. " files under " .. PROGRAMS .. ", from roc-js-interpreter " .. sub(commit, 1, 8) .. ", kava " .. key)
+  push(said, "found " .. found .. ", " .. (programs - found) .. " refused")
+  print("refresh_middle_oracles: " .. programs .. " programs (" .. join(said, "; ") .. "), " .. files .. " files under " .. PROGRAMS .. ", from roc-js-interpreter " .. sub(commit, 1, 8) .. ", kava " .. kava.key .. ", found-lines " .. printer.key)
   return nil
 end
 

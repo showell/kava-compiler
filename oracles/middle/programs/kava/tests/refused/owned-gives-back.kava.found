@@ -1,0 +1,2 @@
+kava-found 1
+refused	found	3	11	`s` is owned, and this use would share it: hand it over (`own s`) or lend it (`lent s`)

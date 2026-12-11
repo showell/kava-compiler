@@ -1,0 +1,2 @@
+kava-found 1
+refused	reader	3	6	`inout` lends a variable for change: a literal has no owner to lend from; name it first (`const xs = [...]`)

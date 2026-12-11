@@ -1,0 +1,2 @@
+kava-found 1
+refused	reader	2	6	type: the alias `Pair` names `Nope`, which is no type of this program: declare `type Nope = <type>;` or `class Nope`, or name a type it declares

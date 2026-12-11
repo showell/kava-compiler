@@ -1,0 +1,2 @@
+kava-found 1
+refused	found	12	5	`add` lends its parameter `checksum` for change, and `inout` lends only a variable: copy `ledgers[0]` to a local, write `inout` before the local, and store it back

@@ -1,0 +1,2 @@
+kava-found 1
+refused	defaults	4	15	defaults: `h`'s parameter `k` has a default value, but a function takes exactly the parameters it declares: drop the default and pass the value at the call

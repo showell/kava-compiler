@@ -1,0 +1,2 @@
+kava-found 1
+refused	reader	3	14	a Map's key or a Set's item is a string, an i32 or an i64, not number: a number may be NaN or -0, and an object is keyed by its identity: key by a string or an integer id

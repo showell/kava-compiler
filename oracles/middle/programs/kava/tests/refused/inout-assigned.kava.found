@@ -1,0 +1,2 @@
+kava-found 1
+refused	found	3	3	`xs` is lent for change (`inout`): a new value wouldn't reach the caller, so change it in place

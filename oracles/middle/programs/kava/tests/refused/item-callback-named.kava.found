@@ -1,0 +1,2 @@
+kava-found 1
+refused	found	6	22	`rows.map`'s callback must be written in place, so its use of each item can be held: write `rows.map((item) => ...)`

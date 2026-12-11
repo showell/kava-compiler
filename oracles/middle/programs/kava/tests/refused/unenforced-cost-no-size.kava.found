@@ -1,0 +1,2 @@
+kava-found 1
+refused	claims	2	30	a `cost` claim on `sum`, which has no `size` generator, isn't enforced yet, so a program can't use it

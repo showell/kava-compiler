@@ -1,0 +1,2 @@
+kava-found 1
+refused	claims	4	19	a `cost` claim on a constructor isn't enforced yet, so a program can't use it

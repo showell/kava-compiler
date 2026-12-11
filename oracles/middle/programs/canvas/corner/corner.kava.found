@@ -1,0 +1,2 @@
+kava-found 1
+refused	reader	126	6	type: the alias `Light` names `V3`, which is no type of this program: declare `type V3 = <type>;` or `class V3`, or name a type it declares

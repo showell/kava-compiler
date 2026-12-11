@@ -1,14 +1,28 @@
 kava-middle-oracles 1
-commit	c68a2fab8cedce24cc558e586c32a984810140dd
+commit	c77f4c923cb5d6cdf80d2c0318d8584326722ddc
 branch	master
 kava	cd55aaf4cccb97fb
+found-lines	4340c53a372245e5
+printer	oracles/roc/FoundLines.roc	263d6a3df8c48f98a0ff8718c028be4f4e678e0e
 programs	1534
-files	4602
-digest	f4bd65d7b0c07b1c33fba5538148cca9
+files	6136
+digest	0bb048619ad294f30aa95333118bd349
 strip-js	765
 strip-refusal	769
 checked-js	765
 checked-refusal	769
+found-found	1335
+found-refused	tokens	3
+found-refused	reader	54
+found-refused	claims	18
+found-refused	ghosts	4
+found-refused	tree	20
+found-refused	expects	7
+found-refused	defaults	39
+found-refused	math	9
+found-refused	searches	2
+found-refused	builtins	3
+found-refused	found	40
 watched	kava/roc
 watched	js/roc
 watched	roc-version

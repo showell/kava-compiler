@@ -55,10 +55,14 @@ section 3): what kava writes for each KavaScript program. Written by
   `kava: <why> (line <n>, column <n>)` when it exits 1. kava is given the
   program's base name as its file, as kava/programs.shale gives it, so
   checked mode's messages name the file the same way.
-- `middle/MANIFEST` names the roc-js-interpreter commit and the kava build
-  that wrote them, the counts (`programs`, `files`, and per mode `-js` and
-  `-refusal`), the digest of `middle/programs/`, the watched folders and the
-  sources.
+- Beside each too, `<path>.found`: the `kava-found 1` oracle (docs/MIDDLE.md,
+  section 3), the ownership rules' Found or the first refusal up to them,
+  printed by `roc/FoundLines.roc` given the same file name.
+- `middle/MANIFEST` names the roc-js-interpreter commit, the kava build and
+  the printer's build (`found-lines`) that wrote them, the printer's git
+  hash (`printer`), the counts (`programs`, `files`, per mode `-js` and
+  `-refusal`, `found-found` and `found-refused` per step), the digest of
+  `middle/programs/`, the watched folders and the sources.
 
 Oracles for later layers come from small Roc apps in this repository
 (`oracles/roc/`) that import roc-js-interpreter's packages by path and

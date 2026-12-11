@@ -1,0 +1,2 @@
+kava-found 1
+refused	reader	3	11	`own` goes before a variable's bare name, `own a`: JavaScript reads `own(...)` as a call of a function `own`, which KavaScript doesn't allow: drop the parentheses

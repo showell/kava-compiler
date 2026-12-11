@@ -1,0 +1,2 @@
+kava-found 1
+refused	math	3	17	math: `Math` is read only as a member, `Math.<name>`, which are `floor`, `ceil`, `round`, `trunc`, `abs`, `sign`, `sqrt`, `min`, `max`, `random`, `fround`, `imul`, `PI`, `E`: `**` is the integer power, and any other power is a function of your own

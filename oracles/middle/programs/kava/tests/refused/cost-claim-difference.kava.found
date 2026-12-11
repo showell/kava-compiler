@@ -1,0 +1,2 @@
+kava-found 1
+refused	reader	2	39	cost: the claim's size `xs.length - ys.length` isn't a sum of names and `.length`s, `xs.length + k`, or a difference `a - b` only when the function's `requires` proves `0 <= b` and `b <= a`: write the size as one

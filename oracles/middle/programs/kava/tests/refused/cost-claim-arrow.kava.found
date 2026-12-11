@@ -1,0 +1,2 @@
+kava-found 1
+refused	claims	3	25	a `cost` claim on an arrow function isn't enforced yet, so a program can't use it

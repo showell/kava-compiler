@@ -1,0 +1,2 @@
+kava-found 1
+refused	reader	2	6	type: `number` is a builtin type, so an alias can't be named it: name the alias otherwise

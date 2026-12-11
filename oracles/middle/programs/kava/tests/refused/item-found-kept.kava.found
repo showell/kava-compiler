@@ -1,0 +1,2 @@
+kava-found 1
+refused	found	3	15	`xs.find(...)` is lent by `xs`, and this use would keep it: use it in place, or take each item out (`xs.take(...)`)

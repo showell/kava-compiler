@@ -1,0 +1,2 @@
+kava-found 1
+refused	reader	2	5	`expect` is kava's: it states an example at the top level (`expect e;`), so a name can't be `expect`: rename it

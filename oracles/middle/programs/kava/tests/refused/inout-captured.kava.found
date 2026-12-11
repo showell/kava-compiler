@@ -1,0 +1,2 @@
+kava-found 1
+refused	found	3	16	`xs` is lent for change (`inout`), and a closure can't take a loan

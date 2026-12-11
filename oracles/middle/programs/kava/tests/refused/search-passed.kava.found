@@ -1,0 +1,2 @@
+kava-found 1
+refused	searches	6	22	search: `indexOfFrom` is kava's own search from a position, written only as a call, `indexOfFrom(s, t, start)`: call it where the search is made

@@ -1,0 +1,2 @@
+kava-found 1
+refused	builtins	5	1	builtins: this writes over an array's `slice`, and kava's builtins are fixed: name your own function instead

@@ -1,0 +1,2 @@
+kava-found 1
+refused	claims	4	38	cost: the claim subtracts `k`, but `k` is i64[]: a difference's smaller side is a number its `requires` bounds: take it as a number parameter, `k: i64`

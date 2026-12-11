@@ -1,0 +1,2 @@
+kava-found 1
+refused	claims	3	32	cost: the claim's size names `zz`, which is no parameter of `total`: a claim's size comes from its function's typed parameters alone: pass `zz` as a typed parameter, `zz: i64`, and claim it there
