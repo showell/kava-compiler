@@ -629,6 +629,16 @@ let function_name environment ~module_name base =
   if Names.is_renamed environment.names key then fst (Names.value environment.names key)
   else fst (Names.value environment.names base)
 
+(* Whether `=` is Roc's `==` on a Try: its ok a whole number, Str or Bool,
+   and its error a closed union of bare tags (`Try(U8, [OutOfBounds])`), so
+   every value is an int, a string, a bool or a constant constructor,
+   whether it is written as a result or an option (options.ml). *)
+let is_plain_try (t : Checked_type.t) =
+  match t with
+  | Applied { constructor = "Try"; arguments = [ Named ("U8" | "U32" | "U64" | "I64" | "Str" | "Bool"); Tag_union { tags = _ :: _ as tags; union_is_open = false } ] } ->
+    List.for_all (fun (_, payloads) -> payloads = []) tags
+  | _ -> false
+
 (* The derived equality for a checked type, `Equality.token_kind_is_eq`, noting
    that the module calls it; none when the type isn't a declared one. *)
 let derived_equality environment (t : Checked_type.t) =
@@ -1436,7 +1446,12 @@ let rec expression environment (e : expression) : string option =
       let call = Printf.sprintf "%s %s %s" is_eq (parenthesized (List.nth texts 0)) (parenthesized (List.nth texts 1)) in
       Some (with_lets lets (if operator = Not_equal then Provenance.stdlib "not" ^ " (" ^ call ^ ")" else parenthesized call)))
     | None, None -> (
-      match (operator, Option.bind operand_type (derived_equality environment)) with
+      let equality =
+        match operand_type with
+        | Some t when is_plain_try t -> Some Equality.structural_equality
+        | _ -> Option.bind operand_type (derived_equality environment)
+      in
+      match (operator, equality) with
       | (Equal | Not_equal), Some is_eq when is_eq = Equality.structural_equality ->
         (* `=` decides (Equality.decide_structural): written infix. *)
         let* left_text = left_text in

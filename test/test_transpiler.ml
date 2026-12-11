@@ -2310,6 +2310,20 @@ let () =
   check "a parameter named for a file-level definition is refused" (refused = [ Refusal.Private_name_bound "g" ]);
   check "a package's import (`js.Lexer`) names the module as the code qualifies it" (Reader.imported_module "js.Lexer" = "Lexer");
   check "near miss: a plain import stays as it is" (Reader.imported_module "KavaTokens" = "KavaTokens");
+  let typed_int, refused = (let refusals = Refusal.collector () in
+    let e = Reader.expression { Reader.refusals } (flat ~attributes:[ ("raw", "1"); ("type", "U64") ] "e-typed-int" []) in
+    (e, Refusal.all refusals)) in
+  check "`1.U64` is read as the integer 1" (refused = [] && typed_int.shape = Integer "1");
+  (* `==` on a Try of a plain ok and bare error tags. *)
+  let try_compare type_text =
+    let environment = environment ~types:[ (9, type_text) ] () in
+    let text = Translate.expression environment (node (Binary { operator = Equal; left = node ~line:9 (Variable { qualifier = None; base = "got" }); right = variable "wanted" })) in
+    (text, kinds environment)
+  in
+  check "`==` on Try(U8, [OutOfBounds]) is OCaml's `=`"
+    (match try_compare "Try(U8, [OutOfBounds])" with Some t, [] -> contains_text t "(got) = (wanted)" | _ -> false);
+  check "near miss: an error tag with a payload is refused"
+    (match try_compare "Try(U8, [Bad(Str)])" with None, [ Refusal.Operator_on_type _ ] -> true | _ -> false);
   (* A whole-number Dec's saturating step. *)
   let dec_call method_name =
     node (Method_call { receiver = node ~line:9 (Variable { qualifier = None; base = "depth" }); method_name; arguments = [ node ~line:10 (Integer "1") ] })

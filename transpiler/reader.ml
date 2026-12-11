@@ -114,6 +114,9 @@ let rec expression context (node : Flat_tree.node) : expression =
   match (node.kind, node.children) with
   | "e-int", [] when raw <> None -> located node (Integer (Option.get raw))
   | "e-frac", [] when raw <> None -> located node (Fraction (Option.get raw))
+  | "e-typed-int", [] when raw <> None && attribute node "type" <> None ->
+    (* `1.U64`: its digits; the checker's type at its span says which type. *)
+    located node (Integer (Option.get raw))
   | "e-single-quote", [] when raw <> None -> located node (Character (Option.get raw))
   | "e-ident", [] when raw <> None -> located node (Variable (name_of (Option.get raw)))
   | "e-tag", [] when raw <> None -> located node (Tag (Option.get raw))
