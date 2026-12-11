@@ -761,6 +761,25 @@ regenerate the parser layer and Resolve into scratch:
   position takes `Early_return` of the Ok type. Baseline before the pass
   (similarity.shale): Ok|Error 397/41, let* 122/2, Early_return 112/0,
   lines 4032/2609.
+  **Built.** In the harness, Parser alone raises: 46 raising functions, 10
+  catching (Parser.program_of, parameter_list, and the eight binary levels
+  that binary_level takes as values), 31 results kept, each with why
+  (main.exe's `fault` lines; transpiled_trees.shale prints the count).
+  Every ParserBasics, ClassDesugaring and ScopeLayout function stays a
+  result, as by hand: Parser calls them. After: Ok|Error 123 (parser 324 to
+  50), let* 2, Early_return 18, lines 3856; loop_N 21 to 36 and refs 65 to
+  56 (the raising form's whiles go through the result position's loop
+  functions); 1365 of 1365, names checked 0 mismatches.
+  **The order proof.** Unit tests (test/test_transpiler.ml): two operands
+  `f(a)?` and `f(b)?`, f raising and total by Totality, are bound left
+  first; one beside a plain operand binds nothing; `Faults.unbound_raise_sites`
+  finds no unbound `?` operand, and with Totality's `?` rule planted away
+  finds both. main.exe runs that check on every raising-form function of
+  the run. The corpus: all 130 fault oracles (18 the lexer's) pass through
+  the raising Parser.unresolved_program_of and are caught at the catching
+  program_of, so every fault input exercises the raising form; no corpus
+  operand holds a `?` of a total raising function, so the oracles alone
+  would not catch a broken order rule (the plant above matched 1365).
 
 ## Handoff: pass 3 done (the pass-options-2 branch, 2026-12-11)
 
@@ -785,7 +804,7 @@ whole run; the copy-in's restore is keyed by `out=` as spelled and by
 (`assigning_error`, `unsupported_word_error`, `repeated_name_error`) is
 still written. Inspect support must bring back the printer rule (above).
 
-**Next:** pass 4 (faults.ml) in its own lane: the next item below. Then
+**Next:** pass 4 (faults.ml) in its own lane: the next item below (done on pass-faults: "The passes built"). Then
 `=` for derived equality, the rename report as one report, and native
 ints.
 

@@ -60,6 +60,7 @@ every layer so far is cut over and the transpiler is parked (docs/PLAN.md,
 | `loops.ml` | `while` as a tail-recursive local function: analysis and rewrite |
 | `named_arguments.ml` | the record parameters that are labelled arguments, decided once for the run |
 | `totality.ml` | which functions never raise, decided once for the run; whether an operand may raise |
+| `faults.ml` | pass 4: which functions raise their module's Fault (raising), which catch it (catching), decided once for the run |
 | `string_builders.ml` | the string-builder rule: which Str fields are `Rbuilder`s, decided once for the run |
 | `translate.ml` | the rules: expressions, statements, patterns, types, definitions |
 | `equality.ml` | derived equality for compared types |
@@ -89,7 +90,14 @@ every layer so far is cut over and the transpiler is parked (docs/PLAN.md,
 - **`?` and `return`**: `tail`, `tail_block`, `hoist` (the result
   position: `let*`, a `return` as the value, an if with the rest as its
   else, a value lifted to a Try); `Early_return` only where a trial of the
-  result position fails (a `return` in a loop it can't carry).
+  result position fails (a `return` in a loop it can't carry). A function
+  faults.ml puts in the raising form takes none of that: `fault_value`
+  writes a result position (Ok is its value, Err a raise of Fault), a
+  raising function's `?` is its call and any other's `or_fault`,
+  `fault_return` a `return` (an Err raises; anything else outside a result
+  position takes `Early_return` of the Ok type), `hoist` lifts nothing, and
+  `definition` wraps a catching host and `fault_declaration` (emit.ml)
+  declares the exception and `or_fault`.
 - **Order of evaluation**: every rule lives in totality.ml, one question
   each, and translate.ml only emits the answer: which operands
   `in_source_order` binds to lets left to right (`Totality.operand_binding_flags`),
