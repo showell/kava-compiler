@@ -263,6 +263,13 @@ let run ~flat_path ~types_path ~port_folder ~hand_folder ~roc_version ~out_folde
       (List.map (fun (_, _, (final : Syntax.roc_module), _, _, _, _, _, _) -> final) prepared)
   in
   let finals = List.map (fun (_, _, final, _, _, _, _, _, _) -> final) prepared in
+  (* The declared types translation may choose among (a tag's union, a
+     record literal's type): a type named inside a cut-over module's own
+     code, which no generated code can name (Parser.label_name, met through
+     Parser.program_of), is none of them. *)
+  let nameable_declared =
+    List.filter (fun (d : Equality.declared) -> Cut_over_shapes.is_nameable ~cut_over ~nameable d.module_name d.qualified) declared
+  in
   (* Generalized local lambdas (generalized_lambdas.ml): typed from their
      reads, into each module's checked types, before anything translates;
      then each annotated definition's open unions closed by its annotation
@@ -366,16 +373,17 @@ let run ~flat_path ~types_path ~port_folder ~hand_folder ~roc_version ~out_folde
         List.filter_map
           (fun (d : Equality.declared) ->
             match d.declaration.definition.shape with
-            | Syntax.Type_tag_union tags -> Some (d.qualified, List.sort compare (List.map (fun (t : Syntax.tag_type) -> t.tag_name) tags))
+            | Syntax.Type_tag_union tags ->
+              Some (d.qualified, List.sort compare (List.map (fun (t : Syntax.tag_type) -> t.tag_name) tags))
             | _ -> None)
-          declared;
+          nameable_declared;
       is_printer = List.mem final.module_name printers;
       alias_parameters = List.map (fun (d : Syntax.type_declaration) -> (d.type_name, List.length d.type_parameters)) final.type_declarations;
       pairs;
       uses_let_star = false;
       cut_over;
       cut_over_shapes = shapes;
-      equality_declared = declared;
+      equality_declared = nameable_declared;
       equality_wanted = [];
       structural_types = structural;
       builders;

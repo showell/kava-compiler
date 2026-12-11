@@ -1384,6 +1384,7 @@ let () =
     (Cut_over_shapes.unused table ~modules:[ "L" ] ~declared:[ ("L.Token", [ "kind"; "line" ]); ("L.Fault", [ "why"; "line"; "column" ]); ("L.Place", [ "line"; "column" ]) ] = [ "L.Token:line,column" ]);
   let identity = { Cut_over_shapes.identities = [ { roc_type = "A.Where"; cut_over_type = "L.Place" } ]; groups = []; option_unions = [] } in
   check "an identity naming an undeclared type is unused" (Cut_over_shapes.unused identity ~modules:[ "A"; "L" ] ~declared = [ "A.Where is L.Place" ]);
+  check "near miss: an identity of a module the run doesn't hold is inert (U3's line in a U1+U2 run)" (Cut_over_shapes.unused identity ~modules:[ "L" ] ~declared = []);
   (* `is option` lines: each checked, none inert by accident. *)
   let options_table = { Cut_over_shapes.empty with option_unions = [ "Ast.handler" ] } in
   let typo_table = { Cut_over_shapes.empty with option_unions = [ "Asst.handler" ] } in
@@ -1682,6 +1683,10 @@ let () =
   check "one its declaration names, through an unqualified own name, is too" (List.mem "Ast.Block" nameable && List.mem "Lexer.TokenPlace" nameable);
   check "near miss: a type only a cut-over function's body names is not" (not (List.mem "Parser.assigning_error" nameable));
   check "a builtin is no module's type" (not (List.mem "Str" nameable) && not (List.mem "K.Str" nameable));
+  let cut_over = [ "Ast"; "Parser" ] in
+  check "a cut-over union no generated code can name is no candidate" (not (Cut_over_shapes.is_nameable ~cut_over ~nameable "Parser" "Parser.assigning_error"));
+  check "near miss: a nameable cut-over type is one" (Cut_over_shapes.is_nameable ~cut_over ~nameable "Ast" "Ast.Block");
+  check "and any type of a translated module is one" (Cut_over_shapes.is_nameable ~cut_over ~nameable "K" "K.Unnamed");
   (* Totality (totality.ml): which functions never raise, each case beside
      its near miss. *)
   let call ?(qualifier = Some "M") name arguments = node (Call { callee = node (Variable { qualifier; base = name }); arguments }) in

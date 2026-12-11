@@ -72,7 +72,10 @@ let unused t ~modules ~(declared : (string * string list) list) =
     t.option_unions
   @
   List.filter_map
-    (fun i -> if has i.roc_type && has i.cut_over_type then None else Some (i.roc_type ^ " is " ^ i.cut_over_type))
+    (fun i ->
+        (* A line of a module the run doesn't hold (U3's, in a U1+U2 run) is inert. *)
+        if (not (List.mem (module_of_line i.roc_type) modules)) || (has i.roc_type && has i.cut_over_type) then None
+        else Some (i.roc_type ^ " is " ^ i.cut_over_type))
     t.identities
   @ List.filter_map
       (fun g ->
@@ -290,3 +293,8 @@ let nameable_types ~declaration_of (roots : (string * type_expression) list) =
   in
   List.iter (fun (module_name, t) -> visit ~module_name t) roots;
   List.rev !order
+
+(* Whether generated code can name a declared type of [module_name]: any of
+   a module the run translates, and of a cut-over one only those
+   [nameable_types] gives. *)
+let is_nameable ~cut_over ~nameable module_name qualified = (not (List.mem module_name cut_over)) || List.mem qualified nameable
