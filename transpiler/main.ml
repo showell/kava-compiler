@@ -299,22 +299,6 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
            (fun (_, (whole : Syntax.roc_module), _, _, _, reached, _, _, _) -> List.map (fun d -> (whole.module_name, d)) reached)
            prepared)
   in
-  (* The order proof's check (faults.ml): every operand holding a `?` in a
-     function of the raising form is one totality.ml counts as raising, so
-     in_source_order binds it and the first Fault is Roc's first Err. *)
-  List.iter
-    (fun (_, (whole : Syntax.roc_module), final, _, _, reached, _, _, index) ->
-      let typed = Translate.totality_typed (environment_for final (Refusal.collector ()) index) in
-      List.iter
-        (fun (d : Syntax.definition) ->
-          if Faults.is_raising_form faults (whole.module_name ^ "." ^ d.definition_name) then
-            match Faults.unbound_raise_sites ~may_raise:(Totality.may_raise totality ~typed) d.definition_value with
-            | [] -> ()
-            | (site : Syntax.expression) :: _ ->
-              Tool_output.malformed "%s.%s: an operand holding a `?` (node %d) that totality.ml counts as never raising: its Fault could overtake an earlier operand's"
-                whole.module_name d.definition_name site.id)
-        reached)
-    prepared;
   List.iter (fun (key, _) -> Printf.printf "fault raising: %s\n" key) faults.Faults.raising_functions;
   List.iter (fun (key, _) -> Printf.printf "fault catching: %s\n" key) faults.catching_functions;
   List.iter (fun (key, why) -> Printf.printf "fault result kept: %s: %s\n" key why) faults.results_kept;

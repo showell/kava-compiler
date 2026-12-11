@@ -32,20 +32,31 @@
 
    Evaluation order: a raise inside an operand stops the OCaml at the
    first raise in OCaml's right-to-left order, unless the operands are
-   bound. Totality counts every `?` inside an operand as raising
-   (Totality.raises, `Try_or_return` with `inside_function` false), so
-   translate.ml's in_source_order binds every operand holding a `?` in
-   source order once two may raise, and the first Fault is Roc's first Err.
-   A raising function's Err sits in a result position, never in an operand,
-   and every call of it is under a `?` or in a result position, so no raise
-   reaches an operand except through a `?`. `unbound_raise_sites` checks
-   this against totality.ml for every operand list of every raising and
-   catching function; main.exe stops the run on a site it finds.
+   bound. The raise sites in an operand are a `?` (a raising function's
+   call, or `or_fault`) and a `return` (`return Err(e)` raises Fault in
+   place). Totality counts both as raising in an operand (Totality.raises,
+   `Try_or_return` and `Return_expression` with `inside_function` false), so
+   translate.ml's in_source_order binds every operand holding one, in
+   source order, once two may raise. A raising function Totality calls
+   total (its Roc body's Errs are values there) is called only under a `?`
+   or in a result position, never bare in an operand.
 
-   A raising function Totality calls total (its Roc body raises nothing:
-   its own Errs are values there) may raise Fault in OCaml; every call of
-   it is under a `?` or in a result position, which Totality already
-   counts, so the order rules hold. *)
+   The guards, each covering what it says:
+   - the output check, driver/fault_order.ml, run with the names check on
+     every transpile: in the emitted OCaml's typed trees, no construct of
+     unspecified order (an application, a tuple, a record and its base, a
+     constructor of several arguments, an array) holds two parts that may
+     raise Fault, read from the output alone (a `Fault`, a call of a
+     function whose body may raise one, a passed function that may). It
+     holds every operand shape, interpolation and `return` included, and
+     doesn't ask totality.ml. Its fixtures (driver/name_fixtures.ml,
+     faults_two_operands_clean and _caught): a near miss that must check clean, which a
+     broken Totality `?` rule unbinds and fails, and a planted capture.
+   - the unit tests (test/test_transpiler.ml): two faulting operands bound
+     left first, beside one that binds nothing.
+   - the corpus: every oracle fault passes through the raising form, but no
+     corpus construct has two faulting operands, so the oracles alone would
+     not catch a broken order rule. *)
 
 open Syntax
 
@@ -335,23 +346,3 @@ let raising_form_ok_type t key = match List.assoc_opt key t.raising_functions wi
 (* The fault type of a module that raises, if it does. *)
 let fault_type t module_name = List.assoc_opt module_name t.fault_types
 
-(* The operands of [body] (a call's arguments, a tuple's, a list's, a
-   record's fields) that hold a `?` outside a lambda, where [may_raise]
-   (Totality's, for the module) says the operand may not raise: every such
-   operand is a raise site translate.ml's in_source_order would leave
-   unbound. Empty when the order rules hold. *)
-let unbound_raise_sites ~may_raise (body : expression) =
-  let holds_try (e : expression) = tries_outside_lambdas e <> [] in
-  List.concat_map
-    (fun (e : expression) ->
-      let operands =
-        match e.shape with
-        | Call { arguments; _ } -> arguments
-        | Method_call { receiver; arguments; _ } -> receiver :: arguments
-        | Tuple items | List_literal items -> items
-        | Record { fields; _ } -> List.map (fun f -> f.value) fields
-        | Binary { left; right; _ } -> [ left; right ]
-        | _ -> []
-      in
-      List.filter (fun operand -> holds_try operand && not (may_raise operand)) operands)
-    (Reachability.subexpressions body)

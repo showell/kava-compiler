@@ -2010,10 +2010,5 @@ let () =
     (contains_text text "let evaluated_1 = (f (a)) in\nlet evaluated_2 = (f (b)) in");
   check "near miss: one faulting operand beside a plain one binds nothing"
     (not (contains_text (Option.value ~default:"" (Translate.expression (fault_environment ~totality:total ()) (pair "a" (variable "b")))) "evaluated_"));
-  let two_tries = pair "a" (tried (call_in "f" [ variable "b" ])) in
-  check "every operand holding a `?` counts as raising: no unbound raise site"
-    (Faults.unbound_raise_sites ~may_raise:(Totality.may_raise total ~typed:Totality.untyped) two_tries = []);
-  check "near miss (the plant): were a `?` counted as never raising, both sites are found"
-    (List.length (Faults.unbound_raise_sites ~may_raise:(fun _ -> false) two_tries) = 2);
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

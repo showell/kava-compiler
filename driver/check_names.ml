@@ -27,8 +27,9 @@
      check_names.exe <folder of .cmt files> <folder of .names tables>
 
    Every .ml in the tables' folder must have its table. It prints each failure, a line for each module (`checked parser: N
-   reads, M mismatches`), then `names checked: N reads, M mismatches`, and
-   exits 1 on any. *)
+   reads, M mismatches`), then `names checked: N reads, M mismatches`, then
+   the fault order check's line (fault_order.ml), and exits 1 on any
+   failure of either. *)
 
 open Typedtree
 
@@ -223,19 +224,28 @@ let () =
         (fun f -> if Filename.check_suffix f ".cmt" && not (Hashtbl.mem run_exports (unit_name f)) then Some (unit_name f) else None)
         (Array.to_list (Sys.readdir cmt_folder))
     in
-    let reads, failures =
+    (* The fault order check (fault_order.ml) reads the same typed trees;
+       its functions raising Fault are found over every module at once. *)
+    let units = List.map (fun names -> (unit_name names, read_structure (module_cmt names))) modules in
+    let raising = Fault_order.raising_functions units in
+    (* A module's line counts its name and order failures together as its
+       mismatches (the fixtures read it). *)
+    let reads, failures, constructs, unordered =
       List.fold_left
-        (fun (reads, failures) names ->
+        (fun (reads, failures, constructs, unordered) names ->
           let base = Filename.remove_extension names in
           let cmt_path = module_cmt names in
           let r, f = check_module ~run_exports ~context_units ~cmt_path ~names_path:(Filename.concat generated names) in
-          List.iter print_endline f;
-          Printf.printf "checked %s: %d reads, %d mismatches\n" base r (List.length f);
-          (reads + r, failures @ f))
-        (0, []) modules
+          let c, u = Fault_order.unordered raising (List.assoc (unit_name names) units) in
+          List.iter print_endline (f @ u);
+          Printf.printf "checked %s: %d reads, %d mismatches\n" base r (List.length f + List.length u);
+          (reads + r, failures @ f, constructs + c, unordered @ u))
+        (0, [], 0, []) modules
     in
     Printf.printf "names checked: %d reads, %d mismatches\n" reads (List.length failures);
-    if failures <> [] then exit 1
+    Printf.printf "fault order checked: %d constructs, %d functions raising Fault, %d unordered\n" constructs
+      (Hashtbl.length raising.Fault_order.idents) (List.length unordered);
+    if failures <> [] || unordered <> [] then exit 1
   | _ ->
     prerr_endline "usage: check_names.exe <folder of .cmt files> <folder of .names tables>";
     exit 2

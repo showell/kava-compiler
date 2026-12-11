@@ -161,14 +161,15 @@ function build_and_check_names()
   for p in glob(CANDIDATE .. "/*.ml") do copy(p, build .. "/port/" .. basename(p)) end
   replace(build .. "/port/dune", "; Scratch: the transpiler's output, for the names check (" .. WHO .. ").\n(library\n (name port)\n (wrapped false)\n (libraries roc)\n " .. STRICT_FLAGS .. ")\n")
   copy("driver/check_names.ml", build .. "/driver/check_names.ml")
+  copy("driver/fault_order.ml", build .. "/driver/fault_order.ml")
   copy("transpiler/provenance.ml", build .. "/driver/provenance.ml")
-  replace(build .. "/driver/dune", "(executable\n (name check_names)\n (modules provenance check_names)\n (libraries compiler-libs.common)\n " .. STRICT_FLAGS .. ")\n")
+  replace(build .. "/driver/dune", "(executable\n (name check_names)\n (modules provenance fault_order check_names)\n (libraries compiler-libs.common)\n " .. STRICT_FLAGS .. ")\n")
   local built = run({"dune", "build", "--root", real(build), "./driver/check_names.exe", "@port/check"}, {timeout_ms = 300000, tail = 40, nice = 19})
   if built.code ~= 0 then print(built.out) fail(WHO .. ": the generated .ml files don't build, so their names can't be checked (above)") end
   local checked = run({"dune", "exec", "--root", real(build), "--no-build", "./driver/check_names.exe", "--",
     real(build .. "/_build/default/port/.port.objs/byte"), real(CANDIDATE)}, {timeout_ms = 120000, tail = 60})
   print(checked.out)
-  if checked.code ~= 0 then fail(WHO .. ": the names check failed (above): a name in the output reaches the wrong binder, or has no table; " .. OUT_ML .. " is unchanged, the output is in " .. STAGED) end
+  if checked.code ~= 0 then fail(WHO .. ": the names check failed (above): a name in the output reaches the wrong binder, or has no table, or two parts that may raise Fault sit in a construct of unspecified order; " .. OUT_ML .. " is unchanged, the output is in " .. STAGED) end
   return nil
 end
 

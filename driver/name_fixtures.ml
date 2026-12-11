@@ -330,7 +330,28 @@ let fixtures =
           block
             [ var "$a" (variable "x"); var "$b" (variable "x");
               set_in_if [ set "$a" (call "g" [ variable "$a" ]); set "$b" (call "g" [ variable "$b" ]) ];
-              value (call "h2" [ variable "$a"; variable "$b" ]) ]) ]
+              value (call "h2" [ variable "$a"; variable "$b" ]) ]);
+      (* The fault order check (driver/fault_order.ml): two operands that
+         each raise Fault, bound in source order by totality.ml's rule, so
+         the output checks clean. With that rule broken (a `?` counted as
+         never raising) both sit unbound in one application, and the check
+         fails this fixture. *)
+      (let fault_try = node (Type_apply { constructor = "Try"; arguments = [ type_name "U8"; type_name "Str" ] }) in
+       let own_call name arguments = node (Call { callee = own_read name; arguments }) in
+       let tried e = node (Try_or_return e) in
+       [ unpaired "faults_two_operands_clean" ~caught:false (fun () ->
+             [ definition "fails" (function_type [ type_name "U8" ] fault_try) [ "x" ]
+                 (node (Call { callee = node (Tag "Err"); arguments = [ text "no" ] }));
+               definition "both" (function_type [ type_name "U8" ] fault_try) [ "x" ]
+                 (node (Call { callee = node (Tag "Ok"); arguments = [ own_call "h2" [ tried (own_call "fails" [ variable "x" ]); tried (own_call "fails" [ variable "x" ]) ] ] })) ]);
+         (* Its capture: one faulting operand beside a literal, so nothing
+            is bound, and the literal planted as a second raise of Fault
+            (an emitter that dropped the binding). *)
+         unpaired "faults_two_operands_caught" ~caught:true ~mutation:("\"abcdefghijklmnopqrst\"", "(raise (Fault \"xxxx\"))") (fun () ->
+             [ definition "fails" (function_type [ type_name "U8" ] fault_try) [ "x" ]
+                 (node (Call { callee = node (Tag "Err"); arguments = [ text "no" ] }));
+               definition "both" (function_type [ type_name "U8" ] fault_try) [ "x" ]
+                 (node (Call { callee = node (Tag "Ok"); arguments = [ own_call "h2" [ tried (own_call "fails" [ variable "x" ]); text "abcdefghijklmnopqrst" ] ] })) ]) ]) ]
 
 let () =
   match Sys.argv with
@@ -342,6 +363,7 @@ let () =
           let m = { module_name = "M"; type_declarations = fixture.type_declarations; definitions = fixture.definitions; expects = 0; imports = [] } in
           let declared = Equality.declared_types [ m ] in
           let environment = environment ~types:fixture.types ~declared fixture.renames in
+          let environment = { environment with faults = Faults.decide ~cut_over:[] ~entries:[] ~fragments:[] ~modules:[ (m, m.definitions) ] } in
           let names = environment.names in
           let from = Equality.Module "M" in
           let derived = Equality.functions_text ~cut_over:[] ~from names declared fixture.compared in

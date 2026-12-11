@@ -78,6 +78,8 @@ names_roc_local_not_caught caught
 names_roc_local_not_clean clean
 names_two_refs_one_name_caught caught
 names_two_refs_one_name_clean clean
+faults_two_operands_clean clean
+faults_two_operands_caught caught
 ]=]
 function step(what, r)
   if r.code ~= 0 then print(r.out) fail(WHO .. ": " .. what .. " failed") end
@@ -113,9 +115,11 @@ function check_fixtures(build, fixtures)
     local got = get(counts, name, -1)
     if got < 0 then push(wrong, name .. ": not checked")
     elseif w[2] == "caught" and got == 0 then push(wrong, name .. ": not caught")
-    -- Caught for the capture: a read reaching the wrong binder, or a
-    -- top-level binder hiding an export, not a name the table lacks.
-    elseif w[2] == "caught" and not contains(first[name], " reaches `") and not contains(first[name], " hides `") then push(wrong, name .. ": caught for another reason: " .. first[name])
+    -- Caught for the capture: a read reaching the wrong binder, a
+    -- top-level binder hiding an export, or (a faults_ fixture) two parts
+    -- that may raise Fault unordered; not a name the table lacks.
+    elseif w[2] == "caught" and not contains(first[name], " reaches `") and not contains(first[name], " hides `")
+      and not (starts_with(name, "faults_") and contains(first[name], " may raise Fault in a construct whose order OCaml leaves unspecified")) then push(wrong, name .. ": caught for another reason: " .. first[name])
     elseif w[2] == "clean" and got > 0 then push(wrong, name .. ": " .. got .. " mismatches, first: " .. first[name])
     elseif w[2] == "caught" then caught = caught + 1 print("caught " .. first[name])
     else clean = clean + 1 end
@@ -146,8 +150,9 @@ function main()
   -- leaves unused names, and the bodies' statements are calls of `h`.
   replace(build .. "/fixtures/dune", "; Scratch: the names check's fixtures (" .. WHO .. ").\n(library\n (name name_fixtures)\n (wrapped false)\n (libraries roc)\n (flags (-w -a)))\n")
   copy("driver/check_names.ml", build .. "/driver/check_names.ml")
+  copy("driver/fault_order.ml", build .. "/driver/fault_order.ml")
   copy("transpiler/provenance.ml", build .. "/driver/provenance.ml")
-  replace(build .. "/driver/dune", "(executable\n (name check_names)\n (modules provenance check_names)\n (libraries compiler-libs.common)\n " .. STRICT_FLAGS .. ")\n")
+  replace(build .. "/driver/dune", "(executable\n (name check_names)\n (modules provenance fault_order check_names)\n (libraries compiler-libs.common)\n " .. STRICT_FLAGS .. ")\n")
   step("the fixtures' build", run({"dune", "build", "--root", real(build), "./driver/check_names.exe", "@fixtures/check"}, {timeout_ms = 300000, tail = 40, nice = 19}))
   check_fixtures(build, fixtures)
   if OUT == "" then remove_tree(fixtures) end

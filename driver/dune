@@ -10,7 +10,7 @@
 ; "Checking the emitted OCaml"); scripts/transpiled_trees.shale runs it.
 (executable
  (name check_names)
- (modules check_names)
+ (modules fault_order check_names)
  (libraries transpiler compiler-libs.common)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
