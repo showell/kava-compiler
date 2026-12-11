@@ -49,6 +49,11 @@ let generated_count = ref 0
 
 let record () = recording := true
 
+(* [f ()] with recording on, then off again (test/test_emitted_names.ml). *)
+let record_while f =
+  recording := true;
+  Fun.protect ~finally:(fun () -> recording := false) f
+
 let sentinel_start = '\001'
 let sentinel_stop = '\002'
 

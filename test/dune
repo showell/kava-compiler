@@ -1,5 +1,14 @@
 (tests
  (names test_roc test_transpiler test_compiler)
+ (modules test_roc test_transpiler test_compiler)
  (deps %{project_root}/docs/builtins.md %{project_root}/transpiler/translate.ml %{project_root}/transpiler/loops.ml %{project_root}/transpiler/equality.ml)
  (libraries roc transpiler compiler)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
+
+; The one-function rule for emitted names, by OCaml's own parser. Its own
+; stanza: compiler-libs' Lexer and Parser would clash with compiler/'s.
+(test
+ (name test_emitted_names)
+ (modules test_emitted_names)
+ (libraries transpiler compiler-libs.common)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))

@@ -241,8 +241,17 @@ statement, or `M.x` for a top-level value. driver/check_names.exe reads the
 identifier's own location (a parenthesized read's `exp_loc` takes in the
 parentheses), and fails any local binder or read with no provenance.
 transpiled_trees.shale prints `names checked: N reads, M mismatches`.
-Not built yet: the review repros as harness fixtures (step 3), the unit
-tests' in-process typecheck (step 4), and the deletions below (step 5).
+**Fixtures.** driver/name_fixtures.ml builds the captures the round 5 to
+7 reviews found (P1 to P8 and the mutants of round 7's item 6) as Roc
+trees, translated with `name_collisions_refused = false` (that driver
+only), each beside its near miss; transpiled_trees.shale builds them and
+fails unless every capture has a mismatch and every near miss none. One
+repro has no silent form: a module value renamed onto `ref` makes `:=`
+and `!` fail to type, so the build refuses it first (its near miss is
+kept). **The one-function rule** is test/test_emitted_names.ml: snippets
+translated while recording, parsed by compiler-libs' parser, every bare
+`Pexp_ident` and `Ppat_var` at a recorded offset (no typing needed).
+Not built yet: the deletions below (step 5).
 Differences from the design: no `Roc read of <node id>` resolved at check
 time; the table carries the Roc binding's node id directly. Qualified
 paths with no provenance (`Rlist.get`) pass unchecked: no local binder can
