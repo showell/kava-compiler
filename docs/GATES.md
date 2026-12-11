@@ -82,6 +82,19 @@ a folder holding any file that is neither an input nor an input's oracle
 `oracles/MANIFEST`'s `inputs` line says, that is above 0, and every one
 matched.
 
+Then **the Roc-shaped trees** (`driver/compare_roc_shaped_trees.exe`, the
+same compare, about 6 s, its own bound 30 s), the gate of the converter
+to the Roc-shaped tree kava's middle reads (roc_shaped/, docs/MIDDLE.md,
+"The Roc-shaped tree"): Roc's AstLines, transpiled over that tree
+(`generated/roc_shaped_ast_lines.ml`), prints `Parser.program_of`'s tree,
+the hand front end's converted, against the same `.tree` oracles, which
+print the Roc's own tree. AstLines prints every field and tag, so every
+reshaping is held on the corpus but for the Canvas library, which no input
+reads (test/test_roc_shaped.ml holds it). Planted once each: a while's
+Test_first and Test_after swapped, and a block's capture inverted (U3
+reads neither, and the found compare passed both); each failed it,
+naming the first differing line.
+
 Then **the token invariants**, which need no oracle
 (`driver/check_token_invariants.exe`, its header states each rule): every
 input under `oracles/inputs` (which holds the refreshed copies of
@@ -262,12 +275,19 @@ its `.found` oracle byte for byte. A run that raises differs first. Then
 three kinds, each counted: a match (a Found, or a refusal by a step the
 port has); refused by a later layer (the oracle names one of U4's steps,
 KavaRules' claims, ghosts, defaults, math, searches or builtins, which
-the port doesn't run), not compared; and differs, which fails the driver,
-naming each program's first differing line. gates.shale's `FOUND` holds
-the summary line exactly. Planted once each: the bridge turning every
-local slot Undeclared (failed, programs named with their moves and
-appends lost); the printer writing take-calls for takes (failed, the take
-programs named).
+the port doesn't run), not compared line by line, but only when the
+port's answer agrees with kava having reached that step (a Found, or a
+refusal at a later step); and differs, which fails the driver, naming
+each program's first differing line, or, for a later-layer program the
+port refuses at an earlier step, both steps. The steps' order is
+scripts/found_format.shale's `FOUND_STEPS`, their one home: gates.shale
+passes it to the driver, and the middle oracles gate holds FoundLines.roc's
+`Step` to it. gates.shale's `FOUND` holds the summary line exactly.
+Planted once each: the bridge turning every local slot Undeclared
+(failed, programs named with their moves and appends lost); the printer
+writing take-calls for takes (failed, the take programs named); every
+program whose oracle refuses at `defaults` refused by the port at `tree`
+(failed, 39 named with both steps).
 
 **The policy: a layer's oracle retires once the next layer matches its
 own; the final layer's oracle stays as the end-to-end proof.** An

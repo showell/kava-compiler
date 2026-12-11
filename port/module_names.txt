@@ -7,3 +7,11 @@ Ast Roc_shaped_ast
 # Parser.program_of as the middle calls it: the hand front end's tree,
 # converted to the Roc-shaped one (roc_shaped/roc_shaped_parser.ml).
 Parser Roc_shaped_parser
+# The tree printer over the Roc-shaped tree, the converter's gate
+# (driver/compare_roc_shaped_trees.ml): beside the hand printer
+# (compiler/ast_lines.ml), never in its place.
+AstLines Roc_shaped_ast_lines
+# The token printer's helpers it calls (escaped_text, fault_line, f64_bits,
+# spelling_text): roc_shaped/roc_shaped_token_lines.ml gives the hand
+# printer's own (compiler/ast_lines.ml holds them since TokenLines retired).
+TokenLines Roc_shaped_token_lines

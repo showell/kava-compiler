@@ -1,9 +1,9 @@
 279 or_fault module-value KavaReader.or_fault
-302 value generated-binder 564
-311 value generated-read 564
-325 error generated-binder 565
+302 value generated-binder 580
+311 value generated-read 580
+325 error generated-binder 581
 334 raise stdlib Stdlib.raise
-347 error generated-read 565
+347 error generated-read 581
 359 expect_stop module-value KavaReader.expect_stop
 499 expect_statement module-value KavaReader.expect_statement
 517 reader roc-binder 125
@@ -116,7 +116,7 @@
 3555 source roc-read 27 read 44
 3581 scanned roc-read 31 read 48
 3645 scanned roc-read 31 read 53
-3725 loop_1 generated-binder 561
+3725 loop_1 generated-binder 577
 3732 reader roc-var-binder 39 version 64
 3745 not stdlib Stdlib.not
 3750 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
@@ -135,15 +135,15 @@
 4118 or_fault module-value KavaReader.or_fault
 4129 Kava_reader_grammar.statement module-value KavaReaderGrammar.statement
 4160 reader roc-var-read 39 version 64 read 101
-4181 loop_1 generated-read 561
+4181 loop_1 generated-read 577
 4189 reader roc-var-read 39 version 82
 4212 or_fault module-value KavaReader.or_fault
 4223 Kava_reader_expects.expect_kept_apart module-value KavaReaderExpects.expect_kept_apart
 4262 reader roc-var-read 39 version 64 read 105
 4274 reader roc-var-read 39 version 64 read 108
-4286 loop_1 generated-read 561
+4286 loop_1 generated-read 577
 4293 reader roc-var-read 39 version 39
-4310 value generated-binder 562
-4322 value generated-read 562
-4346 error generated-binder 563
-4361 error generated-read 563
+4310 value generated-binder 578
+4322 value generated-read 578
+4346 error generated-binder 579
+4361 error generated-read 579

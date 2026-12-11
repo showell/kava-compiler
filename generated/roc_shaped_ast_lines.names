@@ -1,0 +1,1752 @@
+1607 header module-value AstLines.header
+1644 print_attribute module-value AstLines.add_attribute
+1670 out roc-binder 187
+1683 count roc-binder 188
+1813 under roc-binder 190
+1828 field roc-binder 191
+1845 parts roc-binder 193
+1872 line roc-binder 197
+1946 under roc-read 190 read 207
+1955 field roc-read 191 read 209
+1966 parts roc-read 193 read 210
+2009 out roc-read 187 read 217
+2017 line roc-read 197 read 220
+2042 count roc-read 188 read 222
+2068 print_node module-value AstLines.add_node
+2089 out roc-binder 136
+2102 count roc-binder 137
+2232 under roc-binder 139
+2247 field roc-binder 140
+2264 kind roc-binder 142
+2290 line roc-binder 146
+2349 under roc-read 139 read 154
+2358 field roc-read 140 read 156
+2365 kind roc-read 142 read 157
+2408 out roc-read 136 read 164
+2416 line roc-read 146 read 167
+2452 count roc-read 137 read 171
+2484 print_text module-value AstLines.add_text
+2496 lines roc-binder 234
+2612 under roc-binder 236
+2627 field roc-binder 237
+2644 text roc-binder 239
+2661 print_attribute module-value AstLines.add_attribute
+2678 lines roc-read 234 read 242
+2697 under roc-read 236 read 244
+2712 field roc-read 237 read 245
+2747 Roc_shaped_token_lines.escaped_text module-value TokenLines.escaped_text
+2784 text roc-read 239 read 250
+2801 print_texts module-value AstLines.add_texts
+2814 lines roc-binder 264
+2930 under roc-binder 266
+2945 field roc-binder 267
+2962 texts roc-binder 269
+2989 lines' roc-var-binder 272 version 272
+2999 lines roc-read 264 read 273
+3013 lines' roc-var-binder 272 version 274
+3043 lines' roc-var-binder 272 version 277
+3050 text roc-binder 275
+3068 lines' roc-var-binder 272 version 279
+3078 print_text module-value AstLines.add_text
+3090 lines' roc-var-read 272 version 277 read 283
+3110 under roc-read 266 read 285
+3125 field roc-read 267 read 286
+3142 text roc-read 275 read 288
+3152 lines' roc-var-read 272 version 279
+3164 lines' roc-var-read 272 version 272
+3172 texts roc-read 269 read 276
+3182 lines' roc-var-read 272 version 274 read 289
+3198 print_scope module-value AstLines.add_scoping
+3211 lines roc-binder 757
+3327 under roc-binder 759
+3342 field roc-binder 760
+3359 scoping roc-binder 762
+3385 scoping roc-read 762 read 764
+3423 names roc-binder 768
+3444 opened roc-binder 772
+3454 print_node module-value AstLines.add_node
+3466 lines roc-read 757 read 775
+3485 under roc-read 759 read 777
+3500 field roc-read 760 read 778
+3532 print_texts module-value AstLines.add_texts
+3545 opened roc-read 772 read 784
+3566 opened roc-read 772 read 789
+3604 names roc-read 768 read 795
+3648 print_node module-value AstLines.add_node
+3660 lines roc-read 757 read 800
+3679 under roc-read 759 read 802
+3694 field roc-read 760 read 803
+3993 print_place module-value AstLines.add_place
+4006 lines roc-binder 301
+4126 under roc-binder 303
+4141 field roc-binder 304
+4168 line roc-binder 307
+4183 column roc-binder 308
+4308 print_attribute module-value AstLines.add_attribute
+4325 lines roc-read 301 read 311
+4344 under roc-read 303 read 313
+4359 field roc-read 304 read 314
+4381 evaluated_1 generated-binder 403
+4408 line roc-read 307 read 319
+4422 evaluated_2 generated-binder 404
+4449 column roc-read 308 read 323
+4478 evaluated_1 generated-read 403
+4491 evaluated_2 generated-read 404
+4514 capture_text module-value AstLines.capture_text
+4528 capture roc-binder 455
+4580 capture roc-read 455 read 457
+4698 slot_parts module-value AstLines.slot_parts
+4710 slot roc-binder 378
+4764 slot roc-read 378 read 380
+4872 hops roc-binder 390
+4886 index roc-binder 391
+4906 evaluated_2 generated-binder 407
+4933 hops roc-read 390 read 397
+4947 evaluated_3 generated-binder 408
+4974 index roc-read 391 read 401
+5011 evaluated_2 generated-read 407
+5024 evaluated_3 generated-read 408
+5066 index roc-binder 405
+5117 index roc-read 405 read 411
+5379 print_name module-value AstLines.add_name
+5391 lines roc-binder 2067
+5511 under roc-binder 2069
+5526 field roc-binder 2070
+5553 kind roc-binder 2073
+5566 name roc-binder 2074
+5579 slot roc-binder 2075
+5682 at roc-binder 2076
+5785 lines' roc-var-binder 2079 version 2079
+5796 print_node module-value AstLines.add_node
+5808 lines roc-read 2067 read 2082
+5827 under roc-read 2069 read 2084
+5842 field roc-read 2070 read 2085
+5859 kind roc-read 2073 read 2087
+5874 id roc-binder 2089
+5880 lines' roc-var-read 2079 version 2079 read 2092
+5901 lines' roc-var-binder 2079 version 2094
+5911 print_text module-value AstLines.add_text
+5923 lines' roc-var-read 2079 version 2079 read 2098
+5943 id roc-read 2089 read 2101
+5970 name roc-read 2074 read 2106
+5984 lines' roc-var-binder 2079 version 2107
+5994 print_attribute module-value AstLines.add_attribute
+6011 lines' roc-var-read 2079 version 2094 read 2111
+6031 id roc-read 2089 read 2114
+6059 slot_parts module-value AstLines.slot_parts
+6071 slot roc-read 2075 read 2121
+6084 print_place module-value AstLines.add_place
+6097 lines' roc-var-read 2079 version 2107 read 2124
+6121 id roc-read 2089 read 2127
+6148 at roc-read 2076 read 2132
+6180 binary_text module-value AstLines.binary_text
+6193 operator roc-binder 531
+6254 operator roc-read 531 read 533
+7081 logical_text module-value AstLines.logical_text
+7095 operator roc-binder 615
+7157 operator roc-read 615 read 617
+7279 assignment_parts module-value AstLines.assignment_parts
+7297 operator roc-binder 641
+7370 operator roc-read 641 read 643
+7462 combined roc-binder 652
+7505 binary_text module-value AstLines.binary_text
+7518 combined roc-read 652 read 658
+7561 logical roc-binder 661
+7605 logical_text module-value AstLines.logical_text
+7619 logical roc-read 661 read 667
+7639 unary_text module-value AstLines.unary_text
+7651 operator roc-binder 499
+7711 operator roc-read 499 read 501
+7913 print_numbers module-value AstLines.add_numbers
+7928 lines roc-binder 338
+8044 under roc-binder 340
+8059 field roc-binder 341
+8076 numbers roc-binder 343
+8105 lines' roc-var-binder 346 version 346
+8115 lines roc-read 338 read 347
+8129 lines' roc-var-binder 346 version 348
+8159 lines' roc-var-binder 346 version 351
+8166 number roc-binder 349
+8186 lines' roc-var-binder 346 version 353
+8196 print_attribute module-value AstLines.add_attribute
+8213 lines' roc-var-read 346 version 351 read 357
+8233 under roc-read 340 read 359
+8248 field roc-read 341 read 360
+8295 number roc-read 349 read 365
+8312 lines' roc-var-read 346 version 353
+8324 lines' roc-var-read 346 version 346
+8332 numbers roc-read 343 read 350
+8344 lines' roc-var-read 346 version 348 read 367
+8360 binding_text module-value AstLines.binding_text
+8374 binding roc-binder 475
+8426 binding roc-read 475 read 477
+8556 label_parts module-value AstLines.label_parts
+8569 label roc-binder 428
+8625 label roc-read 428 read 430
+8726 number roc-binder 439
+8777 number roc-read 439 read 445
+9089 print_block module-value AstLines.add_block
+9102 lines roc-binder 679
+9222 under roc-binder 681
+9237 field roc-binder 682
+9276 statements roc-binder 685
+9302 scoping roc-binder 686
+9327 capture roc-binder 687
+9459 lines' roc-var-binder 690 version 690
+9470 print_node module-value AstLines.add_node
+9482 lines roc-read 679 read 693
+9501 under roc-read 681 read 695
+9516 field roc-read 682 read 696
+9551 id roc-binder 701
+9557 lines' roc-var-read 690 version 690 read 704
+9578 lines' roc-var-binder 690 version 706
+9588 print_statements module-value AstLines.add_statements
+9606 lines' roc-var-read 690 version 690 read 710
+9626 id roc-read 701 read 713
+9662 statements roc-read 685 read 718
+9682 lines' roc-var-binder 690 version 719
+9692 print_scope module-value AstLines.add_scoping
+9705 lines' roc-var-read 690 version 706 read 723
+9725 id roc-read 701 read 726
+9758 scoping roc-read 686 read 731
+9772 print_attribute module-value AstLines.add_attribute
+9789 lines' roc-var-read 690 version 719 read 734
+9809 id roc-read 701 read 737
+9860 capture_text module-value AstLines.capture_text
+9874 capture roc-read 687 read 745
+9898 print_statements module-value AstLines.add_statements
+9916 lines roc-binder 820
+10032 under roc-binder 822
+10047 field roc-binder 823
+10064 statements roc-binder 825
+10096 lines' roc-var-binder 828 version 828
+10106 lines roc-read 820 read 829
+10120 lines' roc-var-binder 828 version 830
+10150 lines' roc-var-binder 828 version 833
+10157 statement roc-binder 831
+10180 lines' roc-var-binder 828 version 835
+10190 print_statement module-value AstLines.add_statement
+10207 lines' roc-var-read 828 version 833 read 839
+10227 under roc-read 822 read 841
+10242 field roc-read 823 read 842
+10259 statement roc-read 831 read 844
+10274 lines' roc-var-read 828 version 835
+10286 lines' roc-var-read 828 version 828
+10294 statements roc-read 825 read 832
+10309 lines' roc-var-read 828 version 830 read 845
+10387 print_statement module-value AstLines.add_statement
+10404 lines roc-binder 3541
+10521 under roc-binder 3543
+10536 field roc-binder 3544
+10553 statement roc-binder 3546
+10581 statement roc-read 3546 read 3548
+10625 expression roc-binder 3552
+10651 opened roc-binder 3556
+10661 print_node module-value AstLines.add_node
+10673 lines roc-read 3541 read 3559
+10692 under roc-read 3543 read 3561
+10707 field roc-read 3544 read 3562
+10743 print_expression module-value AstLines.add_expression
+10761 opened roc-read 3556 read 3568
+10782 opened roc-read 3556 read 3573
+10820 expression roc-read 3552 read 3579
+10864 binding roc-binder 3582
+10873 declarators roc-binder 3583
+10900 lines' roc-var-binder 3586 version 3586
+10911 print_node module-value AstLines.add_node
+10923 lines roc-read 3541 read 3589
+10942 under roc-read 3543 read 3591
+10957 field roc-read 3544 read 3592
+10994 id roc-binder 3597
+11000 lines' roc-var-read 3586 version 3586 read 3600
+11021 lines' roc-var-binder 3586 version 3602
+11031 print_attribute module-value AstLines.add_attribute
+11048 lines' roc-var-read 3586 version 3586 read 3606
+11068 id roc-read 3597 read 3609
+11113 binding_text module-value AstLines.binding_text
+11127 binding roc-read 3582 read 3617
+11149 lines' roc-var-binder 3586 version 3618
+11179 lines' roc-var-binder 3586 version 3621
+11186 declarator roc-binder 3619
+11210 lines' roc-var-binder 3586 version 3623
+11220 print_declarator module-value AstLines.add_declarator
+11238 lines' roc-var-read 3586 version 3621 read 3627
+11262 id roc-read 3597 read 3630
+11289 declarator roc-read 3619 read 3635
+11323 lines' roc-var-read 3586 version 3623
+11335 lines' roc-var-read 3586 version 3602
+11343 declarators roc-read 3583 read 3620
+11359 lines' roc-var-read 3586 version 3618 read 3636
+11410 boxed roc-binder 3639
+11417 slot roc-binder 3640
+11437 lines' roc-var-binder 3643 version 3643
+11448 print_node module-value AstLines.add_node
+11460 lines roc-read 3541 read 3646
+11479 under roc-read 3543 read 3648
+11494 field roc-read 3544 read 3649
+11543 id roc-binder 3654
+11549 lines' roc-var-read 3643 version 3643 read 3657
+11570 lines' roc-var-binder 3643 version 3659
+11580 print_function module-value AstLines.add_function
+11596 lines' roc-var-read 3643 version 3643 read 3663
+11620 id roc-read 3654 read 3666
+11647 boxed roc-read 3639 read 3673
+11677 print_attribute module-value AstLines.add_attribute
+11694 lines' roc-var-read 3643 version 3659 read 3676
+11714 id roc-read 3654 read 3679
+11742 slot_parts module-value AstLines.slot_parts
+11754 slot roc-read 3640 read 3686
+11789 test roc-binder 3689
+11795 consequent roc-binder 3690
+11807 alternate roc-binder 3691
+11832 lines' roc-var-binder 3694 version 3694
+11843 print_node module-value AstLines.add_node
+11855 lines roc-read 3541 read 3697
+11874 under roc-read 3543 read 3699
+11889 field roc-read 3544 read 3700
+11921 id roc-binder 3705
+11927 lines' roc-var-read 3694 version 3694 read 3708
+11948 lines' roc-var-binder 3694 version 3710
+11958 print_expression module-value AstLines.add_expression
+11976 lines' roc-var-read 3694 version 3694 read 3714
+11996 id roc-read 3705 read 3717
+12023 test roc-read 3689 read 3722
+12037 lines' roc-var-binder 3694 version 3723
+12047 print_statement module-value AstLines.add_statement
+12064 lines' roc-var-read 3694 version 3710 read 3727
+12084 id roc-read 3705 read 3730
+12111 consequent roc-read 3690 read 3735
+12128 print_statement module-value AstLines.add_statement
+12145 lines' roc-var-read 3694 version 3723 read 3738
+12165 id roc-read 3705 read 3741
+12192 alternate roc-read 3691 read 3746
+12247 test roc-binder 3750
+12266 body roc-binder 3751
+12286 order roc-binder 3752
+12308 labels roc-binder 3753
+12334 lines' roc-var-binder 3756 version 3756
+12345 print_node module-value AstLines.add_node
+12357 lines roc-read 3541 read 3759
+12376 under roc-read 3543 read 3761
+12391 field roc-read 3544 read 3762
+12426 lines' roc-var-binder 3756 version 3766
+12436 print_node module-value AstLines.add_node
+12448 lines' roc-var-read 3756 version 3756 read 3770
+12469 lines' roc-var-read 3756 version 3756 read 3775
+12528 id roc-binder 3784
+12534 lines' roc-var-read 3756 version 3766 read 3787
+12555 lines' roc-var-binder 3756 version 3789
+12565 print_expression module-value AstLines.add_expression
+12583 lines' roc-var-read 3756 version 3766 read 3793
+12603 id roc-read 3784 read 3796
+12633 test roc-read 3750 read 3801
+12647 lines' roc-var-binder 3756 version 3802
+12657 print_statement module-value AstLines.add_statement
+12674 lines' roc-var-read 3756 version 3789 read 3806
+12694 id roc-read 3784 read 3809
+12724 body roc-read 3751 read 3814
+12738 order_text roc-binder 3816
+12758 order roc-read 3752 read 3818
+12867 lines' roc-var-binder 3756 version 3828
+12877 print_attribute module-value AstLines.add_attribute
+12894 lines' roc-var-read 3756 version 3802 read 3832
+12914 id roc-read 3784 read 3835
+12962 order_text roc-read 3816 read 3841
+12982 print_numbers module-value AstLines.add_numbers
+12997 lines' roc-var-read 3756 version 3828 read 3844
+13017 id roc-read 3784 read 3847
+13049 labels roc-read 3753 read 3852
+13099 labels roc-binder 3856
+13119 names roc-binder 3857
+13137 init roc-binder 3858
+13154 test roc-binder 3859
+13173 update roc-binder 3860
+13192 body roc-binder 3861
+13212 capture roc-binder 3862
+13239 lines' roc-var-binder 3865 version 3865
+13250 print_node module-value AstLines.add_node
+13262 lines roc-read 3541 read 3868
+13281 under roc-read 3543 read 3870
+13296 field roc-read 3544 read 3871
+13329 lines' roc-var-binder 3865 version 3875
+13339 print_node module-value AstLines.add_node
+13351 lines' roc-var-read 3865 version 3865 read 3879
+13372 lines' roc-var-read 3865 version 3865 read 3884
+13429 id roc-binder 3893
+13435 lines' roc-var-read 3865 version 3875 read 3896
+13456 lines' roc-var-binder 3865 version 3898
+13466 print_numbers module-value AstLines.add_numbers
+13481 lines' roc-var-read 3865 version 3875 read 3902
+13501 id roc-read 3893 read 3905
+13533 labels roc-read 3856 read 3910
+13549 lines' roc-var-binder 3865 version 3911
+13559 print_texts module-value AstLines.add_texts
+13572 lines' roc-var-read 3865 version 3898 read 3915
+13592 id roc-read 3893 read 3918
+13623 names roc-read 3857 read 3923
+13638 lines' roc-var-binder 3865 version 3924
+13648 print_statement module-value AstLines.add_statement
+13665 lines' roc-var-read 3865 version 3911 read 3928
+13685 id roc-read 3893 read 3931
+13715 init roc-read 3858 read 3936
+13729 lines' roc-var-binder 3865 version 3937
+13745 test roc-read 3859 read 3940
+13780 expression roc-binder 3944
+13806 opened roc-binder 3948
+13816 print_node module-value AstLines.add_node
+13828 lines' roc-var-read 3865 version 3924 read 3951
+13848 id roc-read 3893 read 3954
+13893 print_expression module-value AstLines.add_expression
+13911 opened roc-read 3948 read 3963
+13932 opened roc-read 3948 read 3968
+13970 expression roc-read 3944 read 3974
+14017 print_node module-value AstLines.add_node
+14029 lines' roc-var-read 3865 version 3924 read 3979
+14049 id roc-read 3893 read 3982
+14099 lines' roc-var-binder 3865 version 3989
+14115 update roc-read 3860 read 3992
+14153 expression roc-binder 3996
+14179 opened roc-binder 4000
+14189 print_node module-value AstLines.add_node
+14201 lines' roc-var-read 3865 version 3937 read 4003
+14221 id roc-read 3893 read 4006
+14269 print_expression module-value AstLines.add_expression
+14287 opened roc-read 4000 read 4015
+14308 opened roc-read 4000 read 4020
+14346 expression roc-read 3996 read 4026
+14396 print_node module-value AstLines.add_node
+14408 lines' roc-var-read 3865 version 3937 read 4031
+14428 id roc-read 3893 read 4034
+14482 lines' roc-var-binder 3865 version 4041
+14492 print_statement module-value AstLines.add_statement
+14509 lines' roc-var-read 3865 version 3989 read 4045
+14529 id roc-read 3893 read 4048
+14559 body roc-read 3861 read 4053
+14570 print_attribute module-value AstLines.add_attribute
+14587 lines' roc-var-read 3865 version 4041 read 4056
+14607 id roc-read 3893 read 4059
+14658 capture_text module-value AstLines.capture_text
+14672 capture roc-read 3862 read 4067
+14734 labels roc-binder 4071
+14759 binding roc-binder 4072
+14785 pattern roc-binder 4073
+14809 names roc-binder 4074
+14834 iterable roc-binder 4075
+14858 body roc-binder 4076
+14881 capture roc-binder 4077
+14995 at roc-binder 4078
+15017 lines' roc-var-binder 4081 version 4081
+15028 print_node module-value AstLines.add_node
+15040 lines roc-read 3541 read 4084
+15059 under roc-read 3543 read 4086
+15074 field roc-read 3544 read 4087
+15109 lines' roc-var-binder 4081 version 4091
+15119 print_node module-value AstLines.add_node
+15131 lines' roc-var-read 4081 version 4081 read 4095
+15152 lines' roc-var-read 4081 version 4081 read 4100
+15211 id roc-binder 4109
+15217 lines' roc-var-read 4081 version 4091 read 4112
+15238 lines' roc-var-binder 4081 version 4114
+15248 print_numbers module-value AstLines.add_numbers
+15263 lines' roc-var-read 4081 version 4091 read 4118
+15283 id roc-read 4109 read 4121
+15315 labels roc-read 4071 read 4126
+15331 lines' roc-var-binder 4081 version 4127
+15341 print_attribute module-value AstLines.add_attribute
+15358 lines' roc-var-read 4081 version 4114 read 4131
+15378 id roc-read 4109 read 4134
+15429 binding_text module-value AstLines.binding_text
+15443 binding roc-read 4072 read 4142
+15465 lines' roc-var-binder 4081 version 4143
+15475 print_pattern module-value AstLines.add_pattern
+15490 lines' roc-var-read 4081 version 4127 read 4147
+15510 id roc-read 4109 read 4150
+15543 pattern roc-read 4073 read 4155
+15560 lines' roc-var-binder 4081 version 4156
+15570 print_texts module-value AstLines.add_texts
+15583 lines' roc-var-read 4081 version 4143 read 4160
+15603 id roc-read 4109 read 4163
+15634 names roc-read 4074 read 4168
+15649 lines' roc-var-binder 4081 version 4169
+15659 print_expression module-value AstLines.add_expression
+15677 lines' roc-var-read 4081 version 4156 read 4173
+15697 id roc-read 4109 read 4176
+15731 iterable roc-read 4075 read 4181
+15749 lines' roc-var-binder 4081 version 4182
+15759 print_statement module-value AstLines.add_statement
+15776 lines' roc-var-read 4081 version 4169 read 4186
+15796 id roc-read 4109 read 4189
+15826 body roc-read 4076 read 4194
+15840 lines' roc-var-binder 4081 version 4195
+15850 print_attribute module-value AstLines.add_attribute
+15867 lines' roc-var-read 4081 version 4182 read 4199
+15887 id roc-read 4109 read 4202
+15938 capture_text module-value AstLines.capture_text
+15952 capture roc-read 4077 read 4210
+15971 print_place module-value AstLines.add_place
+15984 lines' roc-var-read 4081 version 4195 read 4213
+16008 id roc-read 4109 read 4216
+16036 at roc-read 4078 read 4221
+16098 inner roc-binder 4224
+16119 opened roc-binder 4228
+16129 print_node module-value AstLines.add_node
+16141 lines roc-read 3541 read 4231
+16160 under roc-read 3543 read 4233
+16175 field roc-read 3544 read 4234
+16215 print_block module-value AstLines.add_block
+16228 opened roc-read 4228 read 4240
+16253 opened roc-read 4228 read 4245
+16291 inner roc-read 4224 read 4251
+16347 expression roc-binder 4254
+16373 opened roc-binder 4258
+16383 print_node module-value AstLines.add_node
+16395 lines roc-read 3541 read 4261
+16414 under roc-read 3543 read 4263
+16429 field roc-read 3544 read 4264
+16461 print_expression module-value AstLines.add_expression
+16479 opened roc-read 4258 read 4270
+16500 opened roc-read 4258 read 4275
+16538 expression roc-read 4254 read 4281
+16580 expression roc-binder 4284
+16679 at roc-binder 4285
+16697 lines' roc-var-binder 4288 version 4288
+16708 print_node module-value AstLines.add_node
+16720 lines roc-read 3541 read 4291
+16739 under roc-read 3543 read 4293
+16754 field roc-read 3544 read 4294
+16789 id roc-binder 4299
+16795 lines' roc-var-read 4288 version 4288 read 4302
+16816 lines' roc-var-binder 4288 version 4304
+16826 print_expression module-value AstLines.add_expression
+16844 lines' roc-var-read 4288 version 4288 read 4308
+16864 id roc-read 4299 read 4311
+16891 expression roc-read 4284 read 4316
+16908 print_place module-value AstLines.add_place
+16921 lines' roc-var-read 4288 version 4304 read 4319
+16945 id roc-read 4299 read 4322
+16972 at roc-read 4285 read 4327
+17031 block roc-binder 4331
+17048 handler roc-binder 4332
+17069 finalizer roc-binder 4333
+17098 lines' roc-var-binder 4336 version 4336
+17109 print_node module-value AstLines.add_node
+17121 lines roc-read 3541 read 4339
+17140 under roc-read 3543 read 4341
+17155 field roc-read 3544 read 4342
+17188 lines' roc-var-binder 4336 version 4346
+17198 print_node module-value AstLines.add_node
+17210 lines' roc-var-read 4336 version 4336 read 4350
+17231 lines' roc-var-read 4336 version 4336 read 4355
+17293 id roc-binder 4364
+17299 lines' roc-var-read 4336 version 4346 read 4367
+17320 lines' roc-var-binder 4336 version 4369
+17330 print_block module-value AstLines.add_block
+17343 lines' roc-var-read 4336 version 4346 read 4373
+17367 id roc-read 4364 read 4376
+17398 block roc-read 4331 read 4381
+17431 lines' roc-var-binder 4336 version 4382
+17447 handler roc-read 4332 read 4385
+17485 clause roc-binder 4389
+17507 opened roc-binder 4393
+17517 print_node module-value AstLines.add_node
+17529 lines' roc-var-read 4336 version 4369 read 4396
+17549 id roc-read 4364 read 4399
+17597 print_catch_clause module-value AstLines.add_catch_clause
+17617 opened roc-read 4393 read 4408
+17642 opened roc-read 4393 read 4413
+17680 clause roc-read 4389 read 4419
+17743 print_node module-value AstLines.add_node
+17755 lines' roc-var-read 4336 version 4369 read 4424
+17775 id roc-read 4364 read 4427
+17833 finalizer roc-read 4333 read 4435
+17856 finally_block roc-binder 4439
+17885 opened roc-binder 4443
+17895 print_node module-value AstLines.add_node
+17907 lines' roc-var-read 4336 version 4382 read 4446
+17927 id roc-read 4364 read 4449
+17978 print_block module-value AstLines.add_block
+17991 opened roc-read 4443 read 4458
+18016 opened roc-read 4443 read 4463
+18054 finally_block roc-read 4439 read 4469
+18105 print_node module-value AstLines.add_node
+18117 lines' roc-var-read 4336 version 4382 read 4474
+18137 id roc-read 4364 read 4477
+18241 discriminant roc-binder 4487
+18270 cases roc-binder 4488
+18292 scoping roc-binder 4489
+18318 capture roc-binder 4490
+18345 lines' roc-var-binder 4493 version 4493
+18356 print_node module-value AstLines.add_node
+18368 lines roc-read 3541 read 4496
+18387 under roc-read 3543 read 4498
+18402 field roc-read 3544 read 4499
+18438 lines' roc-var-binder 4493 version 4503
+18448 print_node module-value AstLines.add_node
+18460 lines' roc-var-read 4493 version 4493 read 4507
+18481 lines' roc-var-read 4493 version 4493 read 4512
+18546 id roc-binder 4521
+18552 lines' roc-var-read 4493 version 4503 read 4524
+18573 lines' roc-var-binder 4493 version 4526
+18583 print_expression module-value AstLines.add_expression
+18601 lines' roc-var-read 4493 version 4503 read 4530
+18621 id roc-read 4521 read 4533
+18659 discriminant roc-read 4487 read 4538
+18681 lines' roc-var-binder 4493 version 4539
+18711 lines' roc-var-binder 4493 version 4544
+18733 test roc-binder 4541
+18757 statements roc-binder 4542
+18809 lines' roc-var-binder 4493 version 4546
+18819 print_node module-value AstLines.add_node
+18831 lines' roc-var-read 4493 version 4544 read 4550
+18851 id roc-read 4521 read 4553
+18898 case_id roc-binder 4561
+18909 lines' roc-var-read 4493 version 4546 read 4564
+18930 lines' roc-var-binder 4493 version 4566
+18946 test roc-read 4541 read 4569
+18964 expression roc-binder 4573
+18990 opened roc-binder 4577
+19000 print_node module-value AstLines.add_node
+19012 lines' roc-var-read 4493 version 4546 read 4580
+19032 case_id roc-read 4561 read 4583
+19083 print_expression module-value AstLines.add_expression
+19101 opened roc-read 4577 read 4592
+19122 opened roc-read 4577 read 4597
+19160 expression roc-read 4573 read 4603
+19190 print_node module-value AstLines.add_node
+19202 lines' roc-var-read 4493 version 4546 read 4608
+19222 case_id roc-read 4561 read 4611
+19280 lines' roc-var-binder 4493 version 4618
+19290 print_statements module-value AstLines.add_statements
+19308 lines' roc-var-read 4493 version 4566 read 4622
+19328 case_id roc-read 4561 read 4625
+19369 statements roc-read 4542 read 4630
+19385 lines' roc-var-read 4493 version 4618
+19397 lines' roc-var-read 4493 version 4526
+19405 cases roc-read 4488 read 4543
+19419 lines' roc-var-binder 4493 version 4631
+19429 print_scope module-value AstLines.add_scoping
+19442 lines' roc-var-read 4493 version 4539 read 4635
+19462 id roc-read 4521 read 4638
+19495 scoping roc-read 4489 read 4643
+19509 print_attribute module-value AstLines.add_attribute
+19526 lines' roc-var-read 4493 version 4631 read 4646
+19546 id roc-read 4521 read 4649
+19597 capture_text module-value AstLines.capture_text
+19611 capture roc-read 4490 read 4657
+19655 label roc-binder 4660
+19676 opened roc-binder 4664
+19686 print_node module-value AstLines.add_node
+19698 lines roc-read 3541 read 4667
+19717 under roc-read 3543 read 4669
+19732 field roc-read 3544 read 4670
+19763 print_attribute module-value AstLines.add_attribute
+19780 opened roc-read 4664 read 4676
+19801 opened roc-read 4664 read 4681
+19840 label_parts module-value AstLines.label_parts
+19853 label roc-read 4660 read 4689
+19895 label roc-binder 4692
+19916 opened roc-binder 4696
+19926 print_node module-value AstLines.add_node
+19938 lines roc-read 3541 read 4699
+19957 under roc-read 3543 read 4701
+19972 field roc-read 3544 read 4702
+20006 print_attribute module-value AstLines.add_attribute
+20023 opened roc-read 4696 read 4708
+20044 opened roc-read 4696 read 4713
+20083 label_parts module-value AstLines.label_parts
+20096 label roc-read 4692 read 4721
+20138 number roc-binder 4724
+20146 inner roc-binder 4725
+20167 lines' roc-var-binder 4728 version 4728
+20178 print_node module-value AstLines.add_node
+20190 lines roc-read 3541 read 4731
+20209 under roc-read 3543 read 4733
+20224 field roc-read 3544 read 4734
+20262 id roc-binder 4739
+20268 lines' roc-var-read 4728 version 4728 read 4742
+20289 lines' roc-var-binder 4728 version 4744
+20299 print_attribute module-value AstLines.add_attribute
+20316 lines' roc-var-read 4728 version 4728 read 4748
+20336 id roc-read 4739 read 4751
+20393 number roc-read 4724 read 4759
+20411 print_statement module-value AstLines.add_statement
+20428 lines' roc-var-read 4728 version 4744 read 4763
+20448 id roc-read 4739 read 4766
+20475 inner roc-read 4725 read 4771
+20516 print_node module-value AstLines.add_node
+20528 lines roc-read 3541 read 4776
+20547 under roc-read 3543 read 4778
+20562 field roc-read 3544 read 4779
+20934 print_catch_clause module-value AstLines.add_catch_clause
+20954 lines roc-binder 4794
+21075 under roc-binder 4796
+21090 field roc-binder 4797
+21128 parameter roc-binder 4800
+21153 names roc-binder 4801
+21173 body roc-binder 4802
+21195 capture roc-binder 4803
+21308 at roc-binder 4804
+21456 lines' roc-var-binder 4807 version 4807
+21467 print_node module-value AstLines.add_node
+21479 lines roc-read 4794 read 4810
+21498 under roc-read 4796 read 4812
+21513 field roc-read 4797 read 4813
+21554 id roc-binder 4818
+21560 lines' roc-var-read 4807 version 4807 read 4821
+21581 lines' roc-var-binder 4807 version 4823
+21597 parameter roc-read 4800 read 4826
+21620 bound roc-binder 4830
+21641 opened roc-binder 4834
+21651 print_node module-value AstLines.add_node
+21663 lines' roc-var-read 4807 version 4807 read 4837
+21683 id roc-read 4818 read 4840
+21732 print_pattern module-value AstLines.add_pattern
+21747 opened roc-read 4834 read 4849
+21768 opened roc-read 4834 read 4854
+21806 bound roc-read 4830 read 4860
+21831 print_node module-value AstLines.add_node
+21843 lines' roc-var-read 4807 version 4807 read 4865
+21863 id roc-read 4818 read 4868
+21919 lines' roc-var-binder 4807 version 4875
+21929 print_texts module-value AstLines.add_texts
+21942 lines' roc-var-read 4807 version 4823 read 4879
+21962 id roc-read 4818 read 4882
+21993 names roc-read 4801 read 4887
+22008 lines' roc-var-binder 4807 version 4888
+22018 print_block module-value AstLines.add_block
+22031 lines' roc-var-read 4807 version 4875 read 4892
+22055 id roc-read 4818 read 4895
+22085 body roc-read 4802 read 4900
+22117 lines' roc-var-binder 4807 version 4901
+22127 print_attribute module-value AstLines.add_attribute
+22144 lines' roc-var-read 4807 version 4888 read 4905
+22164 id roc-read 4818 read 4908
+22215 capture_text module-value AstLines.capture_text
+22229 capture roc-read 4803 read 4916
+22248 print_place module-value AstLines.add_place
+22261 lines' roc-var-read 4807 version 4901 read 4919
+22285 id roc-read 4818 read 4922
+22313 at roc-read 4804 read 4927
+22406 print_pattern module-value AstLines.add_pattern
+22421 lines roc-binder 1671
+22537 under roc-binder 1673
+22552 field roc-binder 1674
+22569 pattern roc-binder 1676
+22595 pattern roc-read 1676 read 1678
+22631 target roc-binder 1682
+22653 opened roc-binder 1686
+22663 print_node module-value AstLines.add_node
+22675 lines roc-read 1671 read 1689
+22694 under roc-read 1673 read 1691
+22709 field roc-read 1674 read 1692
+22739 print_target module-value AstLines.add_target
+22753 opened roc-read 1686 read 1698
+22774 opened roc-read 1686 read 1703
+22812 target roc-read 1682 read 1709
+22858 items roc-binder 1712
+22865 rest roc-binder 1713
+22885 lines' roc-var-binder 1716 version 1716
+22896 print_node module-value AstLines.add_node
+22908 lines roc-read 1671 read 1719
+22927 under roc-read 1673 read 1721
+22942 field roc-read 1674 read 1722
+22984 id roc-binder 1727
+22990 lines' roc-var-read 1716 version 1716 read 1730
+23011 lines' roc-var-binder 1716 version 1732
+23041 lines' roc-var-binder 1716 version 1735
+23048 item roc-binder 1733
+23066 lines' roc-var-binder 1716 version 1737
+23082 item roc-read 1733 read 1740
+23119 print_node module-value AstLines.add_node
+23131 lines' roc-var-read 1716 version 1735 read 1746
+23151 id roc-read 1727 read 1749
+23211 inner roc-binder 1758
+23218 default roc-binder 1759
+23241 item' roc-var-binder 1762 version 1762
+23251 print_node module-value AstLines.add_node
+23263 lines' roc-var-read 1716 version 1735 read 1765
+23283 id roc-read 1727 read 1768
+23327 item_id roc-binder 1776
+23338 item' roc-var-read 1762 version 1762 read 1779
+23358 item' roc-var-binder 1762 version 1781
+23367 print_pattern module-value AstLines.add_pattern
+23382 item' roc-var-read 1762 version 1762 read 1785
+23401 item_id roc-read 1776 read 1788
+23433 inner roc-read 1758 read 1793
+23445 print_default module-value AstLines.add_default
+23460 item' roc-var-read 1762 version 1781 read 1796
+23479 item_id roc-read 1776 read 1799
+23511 default roc-read 1759 read 1804
+23530 lines' roc-var-read 1716 version 1737
+23542 lines' roc-var-read 1716 version 1716
+23550 items roc-read 1712 read 1734
+23561 print_rest module-value AstLines.add_rest
+23573 lines' roc-var-read 1716 version 1732 read 1807
+23593 id roc-read 1727 read 1810
+23620 rest roc-read 1713 read 1815
+23665 properties roc-binder 1818
+23677 rest roc-binder 1819
+23697 lines' roc-var-binder 1822 version 1822
+23708 print_node module-value AstLines.add_node
+23720 lines roc-read 1671 read 1825
+23739 under roc-read 1673 read 1827
+23754 field roc-read 1674 read 1828
+23797 id roc-binder 1833
+23803 lines' roc-var-read 1822 version 1822 read 1836
+23824 lines' roc-var-binder 1822 version 1838
+23854 lines' roc-var-binder 1822 version 1845
+23887 key roc-binder 1840
+23919 inner roc-binder 1842
+23953 default roc-binder 1843
+24014 lines' roc-var-binder 1822 version 1847
+24024 print_node module-value AstLines.add_node
+24036 lines' roc-var-read 1822 version 1845 read 1851
+24056 id roc-read 1833 read 1854
+24110 property_id roc-binder 1862
+24125 lines' roc-var-read 1822 version 1847 read 1865
+24146 lines' roc-var-binder 1822 version 1867
+24156 print_text module-value AstLines.add_text
+24168 lines' roc-var-read 1822 version 1847 read 1871
+24188 property_id roc-read 1862 read 1874
+24226 key roc-read 1840 read 1879
+24239 lines' roc-var-binder 1822 version 1880
+24249 print_pattern module-value AstLines.add_pattern
+24264 lines' roc-var-read 1822 version 1867 read 1884
+24284 property_id roc-read 1862 read 1887
+24326 inner roc-read 1842 read 1892
+24341 lines' roc-var-binder 1822 version 1893
+24351 print_default module-value AstLines.add_default
+24366 lines' roc-var-read 1822 version 1880 read 1897
+24386 property_id roc-read 1862 read 1900
+24428 default roc-read 1843 read 1905
+24441 lines' roc-var-read 1822 version 1893
+24453 lines' roc-var-read 1822 version 1822
+24461 properties roc-read 1818 read 1844
+24477 print_rest module-value AstLines.add_rest
+24489 lines' roc-var-read 1822 version 1838 read 1908
+24509 id roc-read 1833 read 1911
+24536 rest roc-read 1819 read 1916
+24554 print_default module-value AstLines.add_default
+24569 lines roc-binder 1549
+24685 under roc-binder 1551
+24700 field roc-binder 1552
+24717 default roc-binder 1554
+24743 default roc-read 1554 read 1556
+24784 expression roc-binder 1560
+24810 opened roc-binder 1564
+24820 print_node module-value AstLines.add_node
+24832 lines roc-read 1549 read 1567
+24851 under roc-read 1551 read 1569
+24866 field roc-read 1552 read 1570
+24901 print_expression module-value AstLines.add_expression
+24919 opened roc-read 1564 read 1576
+24940 opened roc-read 1564 read 1581
+24978 expression roc-read 1560 read 1587
+25029 print_node module-value AstLines.add_node
+25041 lines roc-read 1549 read 1592
+25060 under roc-read 1551 read 1594
+25075 field roc-read 1552 read 1595
+25174 print_expression module-value AstLines.add_expression
+25192 lines roc-binder 2144
+25308 under roc-binder 2146
+25323 field roc-binder 2147
+25340 expression roc-binder 2149
+25369 expression roc-read 2149 read 2151
+25410 number roc-binder 2155
+25418 spelling roc-binder 2156
+25442 lines' roc-var-binder 2159 version 2159
+25453 print_node module-value AstLines.add_node
+25465 lines roc-read 2144 read 2162
+25484 under roc-read 2146 read 2164
+25499 field roc-read 2147 read 2165
+25535 id roc-binder 2170
+25541 lines' roc-var-read 2159 version 2159 read 2173
+25562 lines' roc-var-binder 2159 version 2175
+25572 print_attribute module-value AstLines.add_attribute
+25589 lines' roc-var-read 2159 version 2159 read 2179
+25609 id roc-read 2170 read 2182
+25654 Roc_shaped_token_lines.f64_bits module-value TokenLines.f64_bits
+25687 number roc-read 2155 read 2190
+25705 print_attribute module-value AstLines.add_attribute
+25722 lines' roc-var-read 2159 version 2175 read 2193
+25742 id roc-read 2170 read 2196
+25787 Roc_shaped_token_lines.spelling_text module-value TokenLines.spelling_text
+25825 spelling roc-read 2156 read 2204
+25869 text roc-binder 2207
+25889 opened roc-binder 2211
+25899 print_node module-value AstLines.add_node
+25911 lines roc-read 2144 read 2214
+25930 under roc-read 2146 read 2216
+25945 field roc-read 2147 read 2217
+25975 print_text module-value AstLines.add_text
+25987 opened roc-read 2211 read 2223
+26008 opened roc-read 2211 read 2228
+26046 text roc-read 2207 read 2234
+26085 pieces roc-binder 2237
+26093 substitutions roc-binder 2238
+26108 places roc-binder 2239
+26130 lines' roc-var-binder 2242 version 2242
+26141 print_node module-value AstLines.add_node
+26153 lines roc-read 2144 read 2245
+26172 under roc-read 2146 read 2247
+26187 field roc-read 2147 read 2248
+26225 id roc-binder 2253
+26231 lines' roc-var-read 2242 version 2242 read 2256
+26252 lines' roc-var-binder 2242 version 2258
+26262 print_texts module-value AstLines.add_texts
+26275 lines' roc-var-read 2242 version 2242 read 2262
+26295 id roc-read 2253 read 2265
+26322 pieces roc-read 2237 read 2270
+26338 lines' roc-var-binder 2242 version 2271
+26348 print_expressions module-value AstLines.add_expressions
+26367 lines' roc-var-read 2242 version 2258 read 2275
+26387 id roc-read 2253 read 2278
+26414 substitutions roc-read 2238 read 2283
+26437 lines' roc-var-binder 2242 version 2284
+26467 lines' roc-var-binder 2242 version 2287
+26474 place roc-binder 2285
+26493 lines' roc-var-binder 2242 version 2289
+26503 print_place module-value AstLines.add_place
+26516 lines' roc-var-read 2242 version 2287 read 2293
+26540 id roc-read 2253 read 2296
+26567 place roc-read 2285 read 2301
+26596 lines' roc-var-read 2242 version 2289
+26608 lines' roc-var-read 2242 version 2271
+26616 places roc-read 2239 read 2286
+26627 lines' roc-var-read 2242 version 2284 read 2302
+26665 truth roc-binder 2305
+26686 opened roc-binder 2309
+26696 print_node module-value AstLines.add_node
+26708 lines roc-read 2144 read 2312
+26727 under roc-read 2146 read 2314
+26742 field roc-read 2147 read 2315
+26778 truth_text roc-binder 2320
+26795 truth roc-read 2305 read 2322
+26855 print_attribute module-value AstLines.add_attribute
+26872 opened roc-read 2309 read 2333
+26893 opened roc-read 2309 read 2338
+26948 truth_text roc-read 2320 read 2345
+26996 print_node module-value AstLines.add_node
+27008 lines roc-read 2144 read 2350
+27027 under roc-read 2146 read 2352
+27042 field roc-read 2147 read 2353
+27101 print_node module-value AstLines.add_node
+27113 lines roc-read 2144 read 2361
+27132 under roc-read 2146 read 2363
+27147 field roc-read 2147 read 2364
+27202 name roc-binder 2370
+27208 slot roc-binder 2371
+27300 at roc-binder 2372
+27309 print_name module-value AstLines.add_name
+27321 lines roc-read 2144 read 2375
+27344 under roc-read 2146 read 2377
+27359 field roc-read 2147 read 2378
+27401 name roc-read 2370 read 2384
+27414 slot roc-read 2371 read 2385
+27431 at roc-read 2372 read 2386
+27501 items roc-binder 2389
+27594 at roc-binder 2390
+27612 lines' roc-var-binder 2393 version 2393
+27623 print_node module-value AstLines.add_node
+27635 lines roc-read 2144 read 2396
+27654 under roc-read 2146 read 2398
+27669 field roc-read 2147 read 2399
+27707 id roc-binder 2404
+27713 lines' roc-var-read 2393 version 2393 read 2407
+27734 lines' roc-var-binder 2393 version 2409
+27744 print_elements module-value AstLines.add_elements
+27760 lines' roc-var-read 2393 version 2393 read 2413
+27780 id roc-read 2404 read 2416
+27807 items roc-read 2389 read 2421
+27819 print_place module-value AstLines.add_place
+27832 lines' roc-var-read 2393 version 2409 read 2424
+27856 id roc-read 2404 read 2427
+27883 at roc-read 2390 read 2432
+27940 parts roc-binder 2435
+27961 opened roc-binder 2439
+27971 print_node module-value AstLines.add_node
+27983 lines roc-read 2144 read 2442
+28002 under roc-read 2146 read 2444
+28017 field roc-read 2147 read 2445
+28052 print_object_parts module-value AstLines.add_object_parts
+28072 opened roc-read 2439 read 2451
+28093 opened roc-read 2439 read 2456
+28131 parts roc-read 2435 read 2462
+28168 operator roc-binder 2465
+28178 operand roc-binder 2466
+28273 at roc-binder 2467
+28291 lines' roc-var-binder 2470 version 2470
+28302 print_node module-value AstLines.add_node
+28314 lines roc-read 2144 read 2473
+28333 under roc-read 2146 read 2475
+28348 field roc-read 2147 read 2476
+28383 id roc-binder 2481
+28389 lines' roc-var-read 2470 version 2470 read 2484
+28410 lines' roc-var-binder 2470 version 2486
+28420 print_attribute module-value AstLines.add_attribute
+28437 lines' roc-var-read 2470 version 2470 read 2490
+28457 id roc-read 2481 read 2493
+28502 unary_text module-value AstLines.unary_text
+28514 operator roc-read 2465 read 2501
+28537 lines' roc-var-binder 2470 version 2502
+28547 print_expression module-value AstLines.add_expression
+28565 lines' roc-var-read 2470 version 2486 read 2506
+28585 id roc-read 2481 read 2509
+28612 operand roc-read 2466 read 2514
+28626 print_place module-value AstLines.add_place
+28639 lines' roc-var-read 2470 version 2502 read 2517
+28663 id roc-read 2481 read 2520
+28690 at roc-read 2467 read 2525
+28743 operator roc-binder 2528
+28753 left roc-binder 2529
+28759 right roc-binder 2530
+28852 at roc-binder 2531
+28870 lines' roc-var-binder 2534 version 2534
+28881 print_node module-value AstLines.add_node
+28893 lines roc-read 2144 read 2537
+28912 under roc-read 2146 read 2539
+28927 field roc-read 2147 read 2540
+28963 id roc-binder 2545
+28969 lines' roc-var-read 2534 version 2534 read 2548
+28990 lines' roc-var-binder 2534 version 2550
+29000 print_attribute module-value AstLines.add_attribute
+29017 lines' roc-var-read 2534 version 2534 read 2554
+29037 id roc-read 2545 read 2557
+29082 binary_text module-value AstLines.binary_text
+29095 operator roc-read 2528 read 2565
+29118 lines' roc-var-binder 2534 version 2566
+29128 print_expression module-value AstLines.add_expression
+29146 lines' roc-var-read 2534 version 2550 read 2570
+29166 id roc-read 2545 read 2573
+29193 left roc-read 2529 read 2578
+29207 lines' roc-var-binder 2534 version 2579
+29217 print_expression module-value AstLines.add_expression
+29235 lines' roc-var-read 2534 version 2566 read 2583
+29255 id roc-read 2545 read 2586
+29282 right roc-read 2530 read 2591
+29294 print_place module-value AstLines.add_place
+29307 lines' roc-var-read 2534 version 2579 read 2594
+29331 id roc-read 2545 read 2597
+29358 at roc-read 2531 read 2602
+29412 operator roc-binder 2605
+29422 left roc-binder 2606
+29428 right roc-binder 2607
+29449 lines' roc-var-binder 2610 version 2610
+29460 print_node module-value AstLines.add_node
+29472 lines roc-read 2144 read 2613
+29491 under roc-read 2146 read 2615
+29506 field roc-read 2147 read 2616
+29543 id roc-binder 2621
+29549 lines' roc-var-read 2610 version 2610 read 2624
+29570 lines' roc-var-binder 2610 version 2626
+29580 print_attribute module-value AstLines.add_attribute
+29597 lines' roc-var-read 2610 version 2610 read 2630
+29617 id roc-read 2621 read 2633
+29662 logical_text module-value AstLines.logical_text
+29676 operator roc-read 2605 read 2641
+29699 lines' roc-var-binder 2610 version 2642
+29709 print_expression module-value AstLines.add_expression
+29727 lines' roc-var-read 2610 version 2626 read 2646
+29747 id roc-read 2621 read 2649
+29774 left roc-read 2606 read 2654
+29785 print_expression module-value AstLines.add_expression
+29803 lines' roc-var-read 2610 version 2642 read 2657
+29823 id roc-read 2621 read 2660
+29850 right roc-read 2607 read 2665
+29893 test roc-binder 2668
+29899 consequent roc-binder 2669
+29911 alternate roc-binder 2670
+29936 lines' roc-var-binder 2673 version 2673
+29947 print_node module-value AstLines.add_node
+29959 lines roc-read 2144 read 2676
+29978 under roc-read 2146 read 2678
+29993 field roc-read 2147 read 2679
+30034 id roc-binder 2684
+30040 lines' roc-var-read 2673 version 2673 read 2687
+30061 lines' roc-var-binder 2673 version 2689
+30071 print_expression module-value AstLines.add_expression
+30089 lines' roc-var-read 2673 version 2673 read 2693
+30109 id roc-read 2684 read 2696
+30136 test roc-read 2668 read 2701
+30150 lines' roc-var-binder 2673 version 2702
+30160 print_expression module-value AstLines.add_expression
+30178 lines' roc-var-read 2673 version 2689 read 2706
+30198 id roc-read 2684 read 2709
+30225 consequent roc-read 2669 read 2714
+30242 print_expression module-value AstLines.add_expression
+30260 lines' roc-var-read 2673 version 2702 read 2717
+30280 id roc-read 2684 read 2720
+30307 alternate roc-read 2670 read 2725
+30349 written roc-binder 2728
+30358 operator roc-binder 2729
+30368 assigned roc-binder 2730
+30465 at roc-binder 2731
+30483 lines' roc-var-binder 2734 version 2734
+30494 print_node module-value AstLines.add_node
+30506 lines roc-read 2144 read 2737
+30525 under roc-read 2146 read 2739
+30540 field roc-read 2147 read 2740
+30576 id roc-binder 2745
+30582 lines' roc-var-read 2734 version 2734 read 2748
+30603 lines' roc-var-binder 2734 version 2750
+30613 print_target module-value AstLines.add_target
+30627 lines' roc-var-read 2734 version 2734 read 2754
+30647 id roc-read 2745 read 2757
+30674 written roc-read 2728 read 2762
+30691 lines' roc-var-binder 2734 version 2763
+30701 print_attribute module-value AstLines.add_attribute
+30718 lines' roc-var-read 2734 version 2750 read 2767
+30738 id roc-read 2745 read 2770
+30766 assignment_parts module-value AstLines.assignment_parts
+30784 operator roc-read 2729 read 2777
+30804 lines' roc-var-binder 2734 version 2778
+30814 print_expression module-value AstLines.add_expression
+30832 lines' roc-var-read 2734 version 2763 read 2782
+30852 id roc-read 2745 read 2785
+30879 assigned roc-read 2730 read 2790
+30894 print_place module-value AstLines.add_place
+30907 lines' roc-var-read 2734 version 2778 read 2793
+30931 id roc-read 2745 read 2796
+30958 at roc-read 2731 read 2801
+31011 written roc-binder 2804
+31020 step roc-binder 2805
+31026 fixity roc-binder 2806
+31121 at roc-binder 2807
+31139 lines' roc-var-binder 2810 version 2810
+31150 print_node module-value AstLines.add_node
+31162 lines roc-read 2144 read 2813
+31181 under roc-read 2146 read 2815
+31196 field roc-read 2147 read 2816
+31232 id roc-binder 2821
+31238 lines' roc-var-read 2810 version 2810 read 2824
+31259 lines' roc-var-binder 2810 version 2826
+31269 print_target module-value AstLines.add_target
+31283 lines' roc-var-read 2810 version 2810 read 2830
+31303 id roc-read 2821 read 2833
+31330 written roc-read 2804 read 2838
+31347 step_text roc-binder 2840
+31366 step roc-read 2805 read 2842
+31472 lines' roc-var-binder 2810 version 2852
+31482 print_attribute module-value AstLines.add_attribute
+31499 lines' roc-var-read 2810 version 2826 read 2856
+31519 id roc-read 2821 read 2859
+31563 step_text roc-read 2840 read 2865
+31585 fixity_text roc-binder 2867
+31606 fixity roc-read 2806 read 2869
+31704 lines' roc-var-binder 2810 version 2879
+31714 print_attribute module-value AstLines.add_attribute
+31731 lines' roc-var-read 2810 version 2852 read 2883
+31751 id roc-read 2821 read 2886
+31795 fixity_text roc-read 2867 read 2892
+31816 print_place module-value AstLines.add_place
+31829 lines' roc-var-read 2810 version 2879 read 2895
+31853 id roc-read 2821 read 2898
+31880 at roc-read 2807 read 2903
+32014 object_ roc-binder 2906
+32023 name roc-binder 2907
+32116 at roc-binder 2908
+32125 print_member module-value AstLines.add_member
+32139 lines roc-read 2144 read 2911
+32162 under roc-read 2146 read 2913
+32177 field roc-read 2147 read 2914
+32224 object_ roc-read 2906 read 2920
+32240 name roc-read 2907 read 2921
+32257 at roc-read 2908 read 2922
+32406 object_ roc-binder 2925
+32415 index roc-binder 2926
+32509 at roc-binder 2927
+32518 print_index module-value AstLines.add_index
+32531 lines roc-read 2144 read 2930
+32554 under roc-read 2146 read 2932
+32569 field roc-read 2147 read 2933
+32615 object_ roc-read 2925 read 2939
+32632 index roc-read 2926 read 2940
+32650 at roc-read 2927 read 2941
+32716 callee roc-binder 2944
+32724 arguments roc-binder 2945
+32822 at roc-binder 2946
+32831 print_call module-value AstLines.add_call
+32843 lines roc-read 2144 read 2949
+32866 under roc-read 2146 read 2951
+32881 field roc-read 2147 read 2952
+32925 callee roc-read 2944 read 2958
+32945 arguments roc-read 2945 read 2959
+32967 at roc-read 2946 read 2960
+33124 object_ roc-binder 2963
+33133 name roc-binder 2964
+33226 at roc-binder 2965
+33235 print_member module-value AstLines.add_member
+33249 lines roc-read 2144 read 2968
+33272 under roc-read 2146 read 2970
+33287 field roc-read 2147 read 2971
+33342 object_ roc-read 2963 read 2977
+33358 name roc-read 2964 read 2978
+33375 at roc-read 2965 read 2979
+33533 object_ roc-binder 2982
+33542 index roc-binder 2983
+33636 at roc-binder 2984
+33645 print_index module-value AstLines.add_index
+33658 lines roc-read 2144 read 2987
+33681 under roc-read 2146 read 2989
+33696 field roc-read 2147 read 2990
+33750 object_ roc-read 2982 read 2996
+33767 index roc-read 2983 read 2997
+33785 at roc-read 2984 read 2998
+33860 callee roc-binder 3001
+33868 arguments roc-binder 3002
+33966 at roc-binder 3003
+33975 print_call module-value AstLines.add_call
+33987 lines roc-read 2144 read 3006
+34010 under roc-read 2146 read 3008
+34025 field roc-read 2147 read 3009
+34077 callee roc-read 3001 read 3015
+34097 arguments roc-read 3002 read 3016
+34119 at roc-read 3003 read 3017
+34185 inner roc-binder 3020
+34206 opened roc-binder 3024
+34216 print_node module-value AstLines.add_node
+34228 lines roc-read 2144 read 3027
+34247 under roc-read 2146 read 3029
+34262 field roc-read 2147 read 3030
+34293 print_expression module-value AstLines.add_expression
+34311 opened roc-read 3024 read 3036
+34332 opened roc-read 3024 read 3041
+34370 inner roc-read 3020 read 3047
+34410 boxed roc-binder 3050
+34431 opened roc-binder 3054
+34441 print_node module-value AstLines.add_node
+34453 lines roc-read 2144 read 3057
+34472 under roc-read 2146 read 3059
+34487 field roc-read 2147 read 3060
+34521 print_function module-value AstLines.add_function
+34537 opened roc-read 3054 read 3066
+34562 opened roc-read 3054 read 3071
+34600 boxed roc-read 3050 read 3079
+34661 written roc-binder 3082
+34670 assigned roc-binder 3083
+34767 at roc-binder 3084
+34785 lines' roc-var-binder 3087 version 3087
+34796 print_node module-value AstLines.add_node
+34808 lines roc-read 2144 read 3090
+34827 under roc-read 2146 read 3092
+34842 field roc-read 2147 read 3093
+34883 id roc-binder 3098
+34889 lines' roc-var-read 3087 version 3087 read 3101
+34910 lines' roc-var-binder 3087 version 3103
+34920 print_pattern module-value AstLines.add_pattern
+34935 lines' roc-var-read 3087 version 3087 read 3107
+34955 id roc-read 3098 read 3110
+34982 written roc-read 3082 read 3115
+34999 lines' roc-var-binder 3087 version 3116
+35009 print_expression module-value AstLines.add_expression
+35027 lines' roc-var-read 3087 version 3103 read 3120
+35047 id roc-read 3098 read 3123
+35074 assigned roc-read 3083 read 3128
+35089 print_place module-value AstLines.add_place
+35102 lines' roc-var-read 3087 version 3116 read 3131
+35126 id roc-read 3098 read 3134
+35153 at roc-read 3084 read 3139
+35203 callee roc-binder 3142
+35211 arguments roc-binder 3143
+35309 at roc-binder 3144
+35318 print_call module-value AstLines.add_call
+35330 lines roc-read 2144 read 3147
+35353 under roc-read 2146 read 3149
+35368 field roc-read 2147 read 3150
+35411 callee roc-read 3142 read 3156
+35431 arguments roc-read 3143 read 3157
+35453 at roc-read 3144 read 3158
+35522 classes roc-binder 3161
+35531 methods roc-binder 3162
+35554 lines' roc-var-binder 3165 version 3165
+35565 print_node module-value AstLines.add_node
+35577 lines roc-read 2144 read 3168
+35596 under roc-read 2146 read 3170
+35611 field roc-read 2147 read 3171
+35649 id roc-binder 3176
+35655 lines' roc-var-read 3165 version 3165 read 3179
+35676 lines' roc-var-binder 3165 version 3181
+35686 print_texts module-value AstLines.add_texts
+35699 lines' roc-var-read 3165 version 3165 read 3185
+35719 id roc-read 3176 read 3188
+35746 classes roc-read 3161 read 3193
+35760 print_expression module-value AstLines.add_expression
+35778 lines' roc-var-read 3165 version 3181 read 3196
+35798 id roc-read 3176 read 3199
+35825 methods roc-read 3162 read 3204
+35870 tested roc-binder 3207
+35958 class_ roc-binder 3208
+35966 name roc-binder 3209
+36059 at roc-binder 3210
+36077 lines' roc-var-binder 3213 version 3213
+36088 print_node module-value AstLines.add_node
+36100 lines roc-read 2144 read 3216
+36119 under roc-read 2146 read 3218
+36134 field roc-read 2147 read 3219
+36174 id roc-binder 3224
+36180 lines' roc-var-read 3213 version 3213 read 3227
+36201 lines' roc-var-binder 3213 version 3229
+36211 print_expression module-value AstLines.add_expression
+36229 lines' roc-var-read 3213 version 3213 read 3233
+36249 id roc-read 3224 read 3236
+36276 tested roc-read 3207 read 3241
+36292 lines' roc-var-binder 3213 version 3242
+36302 print_expression module-value AstLines.add_expression
+36320 lines' roc-var-read 3213 version 3229 read 3246
+36340 id roc-read 3224 read 3249
+36367 class_ roc-read 3208 read 3254
+36383 lines' roc-var-binder 3213 version 3255
+36393 print_text module-value AstLines.add_text
+36405 lines' roc-var-read 3213 version 3242 read 3259
+36425 id roc-read 3224 read 3262
+36452 name roc-read 3209 read 3267
+36463 print_place module-value AstLines.add_place
+36476 lines' roc-var-read 3213 version 3255 read 3270
+36500 id roc-read 3224 read 3273
+36527 at roc-read 3210 read 3278
+36747 print_call module-value AstLines.add_call
+36759 lines roc-binder 3466
+36880 under roc-binder 3468
+36895 field roc-binder 3469
+36922 kind roc-binder 3472
+36937 callee roc-binder 3473
+36957 arguments roc-binder 3474
+37066 at roc-binder 3475
+37169 lines' roc-var-binder 3478 version 3478
+37180 print_node module-value AstLines.add_node
+37192 lines roc-read 3466 read 3481
+37211 under roc-read 3468 read 3483
+37226 field roc-read 3469 read 3484
+37243 kind roc-read 3472 read 3486
+37258 id roc-binder 3488
+37264 lines' roc-var-read 3478 version 3478 read 3491
+37285 lines' roc-var-binder 3478 version 3493
+37295 print_expression module-value AstLines.add_expression
+37313 lines' roc-var-read 3478 version 3478 read 3497
+37333 id roc-read 3488 read 3500
+37360 callee roc-read 3473 read 3505
+37376 lines' roc-var-binder 3478 version 3506
+37386 print_elements module-value AstLines.add_elements
+37402 lines' roc-var-read 3478 version 3493 read 3510
+37422 id roc-read 3488 read 3513
+37449 arguments roc-read 3474 read 3518
+37465 print_place module-value AstLines.add_place
+37478 lines' roc-var-read 3478 version 3506 read 3521
+37502 id roc-read 3488 read 3524
+37529 at roc-read 3475 read 3529
+37561 print_elements module-value AstLines.add_elements
+37577 lines roc-binder 898
+37693 under roc-binder 900
+37708 field roc-binder 901
+37725 elements roc-binder 903
+37755 lines' roc-var-binder 906 version 906
+37765 lines roc-read 898 read 907
+37779 lines' roc-var-binder 906 version 908
+37809 lines' roc-var-binder 906 version 911
+37816 element roc-binder 909
+37837 lines' roc-var-binder 906 version 913
+37853 element roc-read 909 read 916
+37891 expression roc-binder 920
+37917 opened roc-binder 924
+37927 print_node module-value AstLines.add_node
+37939 lines' roc-var-read 906 version 911 read 927
+37959 under roc-read 900 read 929
+37974 field roc-read 901 read 930
+38006 print_expression module-value AstLines.add_expression
+38024 opened roc-read 924 read 936
+38045 opened roc-read 924 read 941
+38083 expression roc-read 920 read 947
+38126 expression roc-binder 950
+38224 at roc-binder 951
+38233 print_spread module-value AstLines.add_spread
+38247 lines' roc-var-read 906 version 911 read 954
+38271 under roc-read 900 read 956
+38286 field roc-read 901 read 957
+38319 expression roc-read 950 read 960
+38342 at roc-read 951 read 961
+38390 lines' roc-var-read 906 version 913
+38402 lines' roc-var-read 906 version 906
+38410 elements roc-read 903 read 910
+38423 lines' roc-var-read 906 version 908 read 962
+38613 print_spread module-value AstLines.add_spread
+38627 lines roc-binder 978
+38747 under roc-binder 980
+38762 field roc-binder 981
+38795 expression roc-binder 984
+38904 at roc-binder 985
+39013 lines' roc-var-binder 988 version 988
+39024 print_node module-value AstLines.add_node
+39036 lines roc-read 978 read 991
+39055 under roc-read 980 read 993
+39070 field roc-read 981 read 994
+39106 id roc-binder 999
+39112 lines' roc-var-read 988 version 988 read 1002
+39133 lines' roc-var-binder 988 version 1004
+39143 print_expression module-value AstLines.add_expression
+39161 lines' roc-var-read 988 version 988 read 1008
+39181 id roc-read 999 read 1011
+39208 expression roc-read 984 read 1016
+39225 print_place module-value AstLines.add_place
+39238 lines' roc-var-read 988 version 1004 read 1019
+39262 id roc-read 999 read 1022
+39289 at roc-read 985 read 1027
+39321 print_expressions module-value AstLines.add_expressions
+39340 lines roc-binder 859
+39456 under roc-binder 861
+39471 field roc-binder 862
+39488 expressions roc-binder 864
+39521 lines' roc-var-binder 867 version 867
+39531 lines roc-read 859 read 868
+39545 lines' roc-var-binder 867 version 869
+39575 lines' roc-var-binder 867 version 872
+39582 expression roc-binder 870
+39606 lines' roc-var-binder 867 version 874
+39616 print_expression module-value AstLines.add_expression
+39634 lines' roc-var-read 867 version 872 read 878
+39654 under roc-read 861 read 880
+39669 field roc-read 862 read 881
+39686 expression roc-read 870 read 883
+39702 lines' roc-var-read 867 version 874
+39714 lines' roc-var-read 867 version 867
+39722 expressions roc-read 864 read 871
+39738 lines' roc-var-read 867 version 869 read 884
+40114 print_function module-value AstLines.add_function
+40130 lines roc-binder 1151
+40250 under roc-binder 1153
+40265 field roc-binder 1154
+40301 name roc-binder 1157
+40329 parameters roc-binder 1158
+40360 binding roc-binder 1159
+40386 names roc-binder 1160
+40415 statements roc-binder 1161
+40446 capture roc-binder 1162
+40471 form roc-binder 1163
+40583 at roc-binder 1164
+40752 lines' roc-var-binder 1167 version 1167
+40763 print_node module-value AstLines.add_node
+40775 lines roc-read 1151 read 1170
+40794 under roc-read 1153 read 1172
+40809 field roc-read 1154 read 1173
+40857 id roc-binder 1178
+40863 lines' roc-var-read 1167 version 1167 read 1181
+40884 lines' roc-var-binder 1167 version 1183
+40894 print_text module-value AstLines.add_text
+40906 lines' roc-var-read 1167 version 1167 read 1187
+40926 id roc-read 1178 read 1190
+40956 name roc-read 1157 read 1195
+40970 lines' roc-var-binder 1167 version 1196
+40980 print_texts module-value AstLines.add_texts
+40993 lines' roc-var-read 1167 version 1183 read 1200
+41013 id roc-read 1178 read 1203
+41049 parameters roc-read 1158 read 1208
+41069 lines' roc-var-binder 1167 version 1209
+41079 print_parameter_binding module-value AstLines.add_parameter_binding
+41104 lines' roc-var-read 1167 version 1196 read 1213
+41124 id roc-read 1178 read 1216
+41157 binding roc-read 1159 read 1221
+41174 lines' roc-var-binder 1167 version 1222
+41184 print_texts module-value AstLines.add_texts
+41197 lines' roc-var-read 1167 version 1209 read 1226
+41217 id roc-read 1178 read 1229
+41248 names roc-read 1160 read 1234
+41263 lines' roc-var-binder 1167 version 1235
+41273 print_statements module-value AstLines.add_statements
+41291 lines' roc-var-read 1167 version 1222 read 1239
+41311 id roc-read 1178 read 1242
+41347 statements roc-read 1161 read 1247
+41367 lines' roc-var-binder 1167 version 1248
+41377 print_attribute module-value AstLines.add_attribute
+41394 lines' roc-var-read 1167 version 1235 read 1252
+41414 id roc-read 1178 read 1255
+41465 capture_text module-value AstLines.capture_text
+41479 capture roc-read 1162 read 1263
+41501 form_text roc-binder 1265
+41520 form roc-read 1163 read 1267
+41673 lines' roc-var-binder 1167 version 1281
+41683 print_attribute module-value AstLines.add_attribute
+41700 lines' roc-var-read 1167 version 1248 read 1285
+41720 id roc-read 1178 read 1288
+41767 form_text roc-read 1265 read 1294
+41786 print_place module-value AstLines.add_place
+41799 lines' roc-var-read 1167 version 1281 read 1297
+41823 id roc-read 1178 read 1300
+41851 at roc-read 1164 read 1305
+41943 print_parameter_binding module-value AstLines.add_parameter_binding
+41968 lines roc-binder 1317
+42084 under roc-binder 1319
+42099 field roc-binder 1320
+42116 binding roc-binder 1322
+42142 binding roc-read 1322 read 1324
+42183 print_node module-value AstLines.add_node
+42195 lines roc-read 1317 read 1330
+42214 under roc-read 1319 read 1332
+42229 field roc-read 1320 read 1333
+42294 items roc-binder 1340
+42308 rest roc-binder 1341
+42332 lines' roc-var-binder 1344 version 1344
+42343 print_node module-value AstLines.add_node
+42355 lines roc-read 1317 read 1347
+42374 under roc-read 1319 read 1349
+42389 field roc-read 1320 read 1350
+42428 id roc-binder 1355
+42434 lines' roc-var-read 1344 version 1344 read 1358
+42455 lines' roc-var-binder 1344 version 1360
+42485 lines' roc-var-binder 1344 version 1365
+42515 pattern roc-binder 1362
+42544 default roc-binder 1363
+42598 lines' roc-var-binder 1344 version 1367
+42608 print_node module-value AstLines.add_node
+42620 lines' roc-var-read 1344 version 1365 read 1371
+42640 id roc-read 1355 read 1374
+42692 item_id roc-binder 1382
+42703 lines' roc-var-read 1344 version 1367 read 1385
+42724 lines' roc-var-binder 1344 version 1387
+42734 print_pattern module-value AstLines.add_pattern
+42749 lines' roc-var-read 1344 version 1367 read 1391
+42769 item_id roc-read 1382 read 1394
+42807 pattern roc-read 1362 read 1399
+42824 lines' roc-var-binder 1344 version 1400
+42834 print_default module-value AstLines.add_default
+42849 lines' roc-var-read 1344 version 1387 read 1404
+42869 item_id roc-read 1382 read 1407
+42907 default roc-read 1363 read 1412
+42920 lines' roc-var-read 1344 version 1400
+42932 lines' roc-var-read 1344 version 1344
+42940 items roc-read 1340 read 1364
+42951 print_rest module-value AstLines.add_rest
+42963 lines' roc-var-read 1344 version 1360 read 1415
+42983 id roc-read 1355 read 1418
+43013 rest roc-read 1341 read 1423
+43031 print_rest module-value AstLines.add_rest
+43043 lines roc-binder 1610
+43159 under roc-binder 1612
+43174 field roc-binder 1613
+43191 rest roc-binder 1615
+43214 rest roc-read 1615 read 1617
+43250 inner roc-binder 1621
+43271 opened roc-binder 1625
+43281 print_node module-value AstLines.add_node
+43293 lines roc-read 1610 read 1628
+43312 under roc-read 1612 read 1630
+43327 field roc-read 1613 read 1631
+43359 print_pattern module-value AstLines.add_pattern
+43374 opened roc-read 1625 read 1637
+43395 opened roc-read 1625 read 1642
+43433 inner roc-read 1621 read 1648
+43476 print_node module-value AstLines.add_node
+43488 lines roc-read 1610 read 1653
+43507 under roc-read 1612 read 1655
+43522 field roc-read 1613 read 1656
+43740 print_index module-value AstLines.add_index
+43753 lines roc-binder 3381
+43874 under roc-binder 3383
+43889 field roc-binder 3384
+43916 kind roc-binder 3387
+44013 object_ roc-binder 3388
+44030 index roc-binder 3389
+44135 at roc-binder 3390
+44241 lines' roc-var-binder 3393 version 3393
+44252 print_node module-value AstLines.add_node
+44264 lines roc-read 3381 read 3396
+44283 under roc-read 3383 read 3398
+44298 field roc-read 3384 read 3399
+44315 kind roc-read 3387 read 3401
+44330 id roc-binder 3403
+44336 lines' roc-var-read 3393 version 3393 read 3406
+44357 lines' roc-var-binder 3393 version 3408
+44367 print_expression module-value AstLines.add_expression
+44385 lines' roc-var-read 3393 version 3393 read 3412
+44405 id roc-read 3403 read 3415
+44432 object_ roc-read 3388 read 3420
+44449 lines' roc-var-binder 3393 version 3421
+44459 print_expression module-value AstLines.add_expression
+44477 lines' roc-var-read 3393 version 3408 read 3425
+44497 id roc-read 3403 read 3428
+44524 index roc-read 3389 read 3433
+44536 print_place module-value AstLines.add_place
+44549 lines' roc-var-read 3393 version 3421 read 3436
+44573 id roc-read 3403 read 3439
+44600 at roc-read 3390 read 3444
+44815 print_member module-value AstLines.add_member
+44829 lines roc-binder 3298
+44950 under roc-binder 3300
+44965 field roc-binder 3301
+44992 kind roc-binder 3304
+45089 object_ roc-binder 3305
+45105 name roc-binder 3306
+45209 at roc-binder 3307
+45318 lines' roc-var-binder 3310 version 3310
+45329 print_node module-value AstLines.add_node
+45341 lines roc-read 3298 read 3313
+45360 under roc-read 3300 read 3315
+45375 field roc-read 3301 read 3316
+45392 kind roc-read 3304 read 3318
+45407 id roc-binder 3320
+45413 lines' roc-var-read 3310 version 3310 read 3323
+45434 lines' roc-var-binder 3310 version 3325
+45444 print_expression module-value AstLines.add_expression
+45462 lines' roc-var-read 3310 version 3310 read 3329
+45482 id roc-read 3320 read 3332
+45509 object_ roc-read 3305 read 3337
+45526 lines' roc-var-binder 3310 version 3338
+45536 print_text module-value AstLines.add_text
+45548 lines' roc-var-read 3310 version 3325 read 3342
+45568 id roc-read 3320 read 3345
+45595 name roc-read 3306 read 3350
+45606 print_place module-value AstLines.add_place
+45619 lines' roc-var-read 3310 version 3338 read 3353
+45643 id roc-read 3320 read 3356
+45670 at roc-read 3307 read 3361
+45702 print_object_parts module-value AstLines.add_object_parts
+45722 lines roc-binder 1041
+45838 under roc-binder 1043
+45853 field roc-binder 1044
+45870 parts roc-binder 1046
+45897 lines' roc-var-binder 1049 version 1049
+45907 lines roc-read 1041 read 1050
+45921 lines' roc-var-binder 1049 version 1051
+45951 lines' roc-var-binder 1049 version 1054
+45958 part roc-binder 1052
+45976 lines' roc-var-binder 1049 version 1056
+45992 part roc-read 1052 read 1059
+46042 key roc-binder 1064
+46064 value roc-binder 1065
+46089 field' roc-var-binder 1068 version 1068
+46100 print_node module-value AstLines.add_node
+46112 lines' roc-var-read 1049 version 1054 read 1071
+46132 under roc-read 1043 read 1073
+46147 field roc-read 1044 read 1074
+46182 field' roc-var-binder 1068 version 1078
+46192 print_node module-value AstLines.add_node
+46204 field' roc-var-read 1068 version 1068 read 1082
+46225 field' roc-var-read 1068 version 1068 read 1087
+46283 id roc-binder 1096
+46289 field' roc-var-read 1068 version 1078 read 1099
+46310 field' roc-var-binder 1068 version 1101
+46320 print_text module-value AstLines.add_text
+46332 field' roc-var-read 1068 version 1078 read 1105
+46352 id roc-read 1096 read 1108
+46381 key roc-read 1064 read 1113
+46391 print_expression module-value AstLines.add_expression
+46409 field' roc-var-read 1068 version 1101 read 1116
+46429 id roc-read 1096 read 1119
+46460 value roc-read 1065 read 1124
+46505 expression roc-binder 1127
+46603 at roc-binder 1128
+46612 print_spread module-value AstLines.add_spread
+46626 lines' roc-var-read 1049 version 1054 read 1131
+46650 under roc-read 1043 read 1133
+46665 field roc-read 1044 read 1134
+46698 expression roc-read 1127 read 1137
+46721 at roc-read 1128 read 1138
+46769 lines' roc-var-read 1049 version 1056
+46781 lines' roc-var-read 1049 version 1049
+46789 parts roc-read 1046 read 1053
+46799 lines' roc-var-read 1049 version 1051 read 1139
+46875 print_target module-value AstLines.add_target
+46889 lines roc-binder 1928
+47005 under roc-binder 1930
+47020 field roc-binder 1931
+47037 target roc-binder 1933
+47062 target roc-read 1933 read 1935
+47100 name roc-binder 1939
+47106 slot roc-binder 1940
+47198 at roc-binder 1941
+47207 print_name module-value AstLines.add_name
+47219 lines roc-read 1928 read 1944
+47242 under roc-read 1930 read 1946
+47257 field roc-read 1931 read 1947
+47301 name roc-read 1939 read 1953
+47314 slot roc-read 1940 read 1954
+47331 at roc-read 1941 read 1955
+47481 object_ roc-binder 1958
+47490 name roc-binder 1959
+47510 lines' roc-var-binder 1962 version 1962
+47521 print_node module-value AstLines.add_node
+47533 lines roc-read 1928 read 1965
+47552 under roc-read 1930 read 1967
+47567 field roc-read 1931 read 1968
+47605 id roc-binder 1973
+47611 lines' roc-var-read 1962 version 1962 read 1976
+47632 lines' roc-var-binder 1962 version 1978
+47642 print_expression module-value AstLines.add_expression
+47660 lines' roc-var-read 1962 version 1962 read 1982
+47680 id roc-read 1973 read 1985
+47707 object_ roc-read 1958 read 1990
+47721 print_text module-value AstLines.add_text
+47733 lines' roc-var-read 1962 version 1978 read 1993
+47753 id roc-read 1973 read 1996
+47780 name roc-read 1959 read 2001
+47899 object_ roc-binder 2004
+47908 index roc-binder 2005
+47929 lines' roc-var-binder 2008 version 2008
+47940 print_node module-value AstLines.add_node
+47952 lines roc-read 1928 read 2011
+47971 under roc-read 1930 read 2013
+47986 field roc-read 1931 read 2014
+48023 id roc-binder 2019
+48029 lines' roc-var-read 2008 version 2008 read 2022
+48050 lines' roc-var-binder 2008 version 2024
+48060 print_expression module-value AstLines.add_expression
+48078 lines' roc-var-read 2008 version 2008 read 2028
+48098 id roc-read 2019 read 2031
+48125 object_ roc-read 2004 read 2036
+48139 print_expression module-value AstLines.add_expression
+48157 lines' roc-var-read 2008 version 2024 read 2039
+48177 id roc-read 2019 read 2042
+48204 index roc-read 2005 read 2047
+48539 print_declarator module-value AstLines.add_declarator
+48557 lines roc-binder 1435
+48677 under roc-binder 1437
+48692 field roc-binder 1438
+48733 pattern roc-binder 1441
+48760 init roc-binder 1442
+48874 at roc-binder 1443
+49016 lines' roc-var-binder 1446 version 1446
+49027 print_node module-value AstLines.add_node
+49039 lines roc-read 1435 read 1449
+49058 under roc-read 1437 read 1451
+49073 field roc-read 1438 read 1452
+49113 id roc-binder 1457
+49119 lines' roc-var-read 1446 version 1446 read 1460
+49140 lines' roc-var-binder 1446 version 1462
+49150 print_pattern module-value AstLines.add_pattern
+49165 lines' roc-var-read 1446 version 1446 read 1466
+49185 id roc-read 1457 read 1469
+49218 pattern roc-read 1441 read 1474
+49235 lines' roc-var-binder 1446 version 1475
+49251 init roc-read 1442 read 1478
+49291 expression roc-binder 1482
+49317 opened roc-binder 1486
+49327 print_node module-value AstLines.add_node
+49339 lines' roc-var-read 1446 version 1462 read 1489
+49359 id roc-read 1457 read 1492
+49409 print_expression module-value AstLines.add_expression
+49427 opened roc-read 1486 read 1501
+49448 opened roc-read 1486 read 1506
+49486 expression roc-read 1482 read 1512
+49540 print_node module-value AstLines.add_node
+49552 lines' roc-var-read 1446 version 1462 read 1517
+49572 id roc-read 1457 read 1520
+49626 print_place module-value AstLines.add_place
+49639 lines' roc-var-read 1446 version 1475 read 1529
+49663 id roc-read 1457 read 1532
+49691 at roc-read 1443 read 1537
+49723 lines_of module-value AstLines.lines_of
+49733 parsed roc-binder 79
+49806 parsed roc-read 79 read 81
+49824 program roc-binder 85
+49847 start roc-binder 89
+49866 header module-value AstLines.header
+49909 print_block module-value AstLines.add_block
+49922 start roc-read 89 read 102
+49977 program roc-read 85 read 110
+50024 fault roc-binder 114
+50051 header module-value AstLines.header
+50070 Roc_shaped_token_lines.fault_line module-value TokenLines.fault_line
+50105 fault roc-read 114 read 123
+50122 resolved_lines module-value AstLines.resolved_lines_of
+50138 text roc-binder 47
+50165 lines_of module-value AstLines.lines_of
+50176 Roc_shaped_parser.program_of module-value Parser.program_of
+50206 text roc-read 47 read 52

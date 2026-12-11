@@ -447,7 +447,11 @@ written in one run; the names check holds 8694 reads, 0 mismatches. The
 found compare (gates.shale's `FOUND`, docs/GATES.md): 1459 of 1534 match
 (1335 Founds, 124 refusals: tokens 3, reader 54, tree 20, expects 7, found
 40), 75 refused by U4's steps and not compared, 0 differ, on the first
-run. What the build needed: four library functions (Rlist.set, drop_at,
+run (counts at e39fcb5; gates.shale's `FOUND` holds the current line). A
+later-layer program is not compared line by line, but the port's answer
+must agree with kava reaching the oracle's step: a port refusal at an
+earlier step differs (planted: every `defaults` program refused at
+`tree`; 39 differ, each named with both steps). What the build needed: four library functions (Rlist.set, drop_at,
 join, F64.to_u64_try) and three transpiler rules, each one entry with
 tests and a plant: an annotation's record, and a union's payload record,
 that a declared record of its fields and types owns is that record
@@ -463,8 +467,9 @@ How much this proves is §3's caveat again: only 19 Founds hold an item,
 so most of the 1335 matches are four zero counts. All 19 match (their
 programs, refused after `found_in` or not, all have a Found oracle). The
 refusals say more: the 67 of U3's own steps match by fault text and
-position, and every one of the 1459 went through the bridge and, where
-the reader accepted it, the whole ownership walk. Still to do: the reader
+position. Every Found and every `found` refusal went through the bridge
+and the whole ownership walk; the tree and expects refusals stop before
+`found_in`. Still to do: the reader
 strips compare's `.take(` edits and ownership refusals stay "later layer"
 there; moving them to compared needs KavaOutput's take edits (U9).
 
@@ -491,8 +496,29 @@ header says so:
   `hand_library` the other way); `roc_shaped_parser.ml`, Roc's
   `Parser.program_of` as the middle calls it (`Parser Roc_shaped_parser`
   in port/module_names.txt): the hand front end's resolved tree, converted.
-  test/test_roc_shaped.ml holds each reshaping beside its near miss, the
-  expectations read from the `.tree` oracles' printing of the Roc's tree.
+  `roc_shaped_token_lines.ml`, the four TokenLines helpers the printer
+  below calls, given as the hand printer's own (`TokenLines
+  Roc_shaped_token_lines`).
+- What holds the converter: gate 3's **Roc-shaped tree compare**
+  (driver/compare_roc_shaped_trees.ml). Roc's AstLines, transpiled with Ast
+  read as `Roc_shaped_ast` and Parser as `Roc_shaped_parser`
+  (`generated/roc_shaped_ast_lines.ml`, `AstLines Roc_shaped_ast_lines`;
+  entry `AstLines.resolved_lines_of`), prints `Parser.program_of`'s tree
+  for every oracle input against its `.tree` oracle, the Roc's own tree:
+  1365 of 1365. AstLines prints every field and tag of the tree, so every
+  reshaping (options, lists, flattened records, an anonymous function's
+  empty name, captures, scopes, labels, a while's order) is held on the
+  whole corpus. Only the Canvas library is outside it (no input reads
+  it); test/test_roc_shaped.ml holds that, and each reshaping beside its
+  near miss. Planted: a while's Test_first and Test_after swapped, and a
+  block's capture inverted; each failed it, the first line named. The
+  found compare holds much less of the converter: only what U3 reads and
+  a Found shows (scopes, slots, catch bindings).
+- Its cost, about 6 s where the hand printer takes 0.5 s: the generated
+  printer's `out` is a Str appended a line at a time, quadratic in a
+  tree's lines, since the transpiler declines a string builder for a
+  field name another run module's record shares (KavaOwnershipTypes.Pass'
+  `out`; docs/PLAN.md, "Run-wide decisions").
 - scripts/transpiled_trees.shale empties the module table in its own
   copy of port/: there Ast and Parser are the front end itself.
 

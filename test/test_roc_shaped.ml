@@ -2,7 +2,13 @@
    place where the hand Ast's shape differs from the Roc's, converted as
    the Roc's parser builds it (js/roc/Parser.roc, and the `.tree` oracles,
    which print the Roc's tree), each beside its near miss. The whole
-   converter is held end to end by the U3 compare (docs/GATES.md). *)
+   converter is held on the corpus by gate 3's Roc-shaped tree compare
+   (driver/compare_roc_shaped_trees.ml: every field and tag, printed by the
+   generated AstLines, against every `.tree` oracle), but for the Canvas
+   library, which no oracle input reads: the canvas check below holds it.
+   The found compare (driver/compare_found.ml) reaches only what U3 reads
+   and its Founds show (scopes, slots, catch bindings), so it holds the
+   converter much less. *)
 
 open Roc
 module R = Roc_shaped_ast

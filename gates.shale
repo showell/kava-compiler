@@ -18,7 +18,8 @@
 -- (scripts/test_module_order.shale), gate 3
 -- checks the oracles' digest, compares the port's resolved trees with every
 -- oracle within a time bound (the token and unresolved-tree oracles
--- retired), checks every input's tokens against its source, runs the
+-- retired), and the same trees converted to the Roc-shaped tree the
+-- middle reads (driver/compare_roc_shaped_trees.ml), checks every input's tokens against its source, runs the
 -- cut fuzz and the fault-text inventory (scripts/fault_texts.shale), and
 -- checks the middle layers' oracles (scripts/middle_oracles_gate.shale)
 -- and holds the transpiled reader's strip texts to them
@@ -33,6 +34,8 @@
 -- can diverge from Roc's (scripts/number_divergence.shale), and never fails.
 -- It lives at the root, beside dune-project, since it is the one entry a
 -- merge runs; scripts/ holds what runs on demand.
+
+use("./scripts/found_format.shale")
 
 const WHO = "gates.shale"
 const SOURCE = "repos:roc-js-interpreter"
@@ -64,6 +67,14 @@ const CUT_EVERY = 101
 -- the bound was set (0.55 s, dune exec included), so a change that makes
 -- the parse or the printer quadratic again fails here, not in a timing.
 const COMPARE_BOUND_MS = 6000
+-- Gate 3's bound on the Roc-shaped tree compare (the converter's gate,
+-- driver/compare_roc_shaped_trees.ml): about 5 times its time when the
+-- bound was set (6 s). The generated printer it runs builds each tree's
+-- text with a Str append a line, quadratic in a tree's lines, since the
+-- transpiler declines a string builder for a field name another module's
+-- record shares (KavaOwnershipTypes.Pass' `out`; docs/PLAN.md, "Run-wide
+-- decisions"); the bound catches a converter gone quadratic on top.
+const ROC_SHAPED_COMPARE_BOUND_MS = 30000
 -- Gate 4's scratch folder, one a checkout (named for its path, as
 -- scripts/transpile.shale names its own), so two lanes running their gates
 -- at once never write over each other's fresh run.
@@ -151,7 +162,7 @@ end
 
 -- One of gate 3's compares: every input's printed output matches its oracle,
 -- and the inputs compared are as many as the manifest's `inputs` line says.
-function compare_oracle(what, driver)
+function compare_oracle(what, driver, bound_ms)
   local expected = parse_int(manifest_value("inputs"))
   local r = run({"dune", "exec", "--root", ".", "--no-build", driver, "--", "oracles/inputs"}, {timeout_ms = 120000, tail = 10})
   local m = re_find(r.out, what .. ": (\\d+) of (\\d+) match")
@@ -166,10 +177,10 @@ function compare_oracle(what, driver)
   if m.groups[1] ~= m.groups[2] then
     fail(WHO .. ": 3 oracle compare, " .. what .. ": only " .. m.groups[1] .. " of " .. m.groups[2] .. " match")
   end
-  if r.ms > COMPARE_BOUND_MS then
-    fail(WHO .. ": 3 oracle compare, " .. what .. ": took " .. r.ms .. " ms, past the bound of " .. COMPARE_BOUND_MS .. " ms (gates.shale's COMPARE_BOUND_MS)")
+  if r.ms > bound_ms then
+    fail(WHO .. ": 3 oracle compare, " .. what .. ": took " .. r.ms .. " ms, past the bound of " .. bound_ms .. " ms (gates.shale's bounds)")
   end
-  print("ok   3 oracle compare, " .. what .. ": " .. m.groups[1] .. " of " .. expected .. " match (" .. r.ms .. " ms, bound " .. COMPARE_BOUND_MS .. ")")
+  print("ok   3 oracle compare, " .. what .. ": " .. m.groups[1] .. " of " .. expected .. " match (" .. r.ms .. " ms, bound " .. bound_ms .. ")")
   return nil
 end
 
@@ -180,7 +191,11 @@ end
 -- its own (docs/GATES.md).
 function oracle_gate()
   check_digest()
-  compare_oracle("resolved trees", "driver/compare_resolved_trees.exe")
+  compare_oracle("resolved trees", "driver/compare_resolved_trees.exe", COMPARE_BOUND_MS)
+  -- The converter to the Roc-shaped tree, the middle's view of the tree:
+  -- its every field and tag, printed by the generated AstLines, against
+  -- the same oracles (driver/compare_roc_shaped_trees.ml).
+  compare_oracle("Roc-shaped trees", "driver/compare_roc_shaped_trees.exe", ROC_SHAPED_COMPARE_BOUND_MS)
   local r = run({"dune", "exec", "--root", ".", "--no-build", "driver/check_token_invariants.exe", "--", "oracles/inputs"}, {timeout_ms = 120000, tail = 10})
   local m = re_find(r.out, "token invariants: [^\n]*")
   if r.code ~= 0 or m == nil then
@@ -236,7 +251,8 @@ end
 -- Gate 3's compare of U3: the transpiled ownership rules' `kava-found 1`
 -- lines against the oracles (FOUND).
 function found()
-  local r = run({"dune", "exec", "--root", ".", "--no-build", "driver/compare_found.exe", "--", "oracles/middle/programs"}, {timeout_ms = 120000, tail = 40})
+  -- The steps' order from their one home (scripts/found_format.shale).
+  local r = run({"dune", "exec", "--root", ".", "--no-build", "driver/compare_found.exe", "--", "oracles/middle/programs", join(FOUND_STEPS, ",")}, {timeout_ms = 120000, tail = 40})
   local m = re_find(r.out, "found: [^\n]*")
   if r.code ~= 0 or m == nil then
     print(r.out)

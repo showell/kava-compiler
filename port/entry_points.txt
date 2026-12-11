@@ -15,3 +15,7 @@ Parser.program_of
 KavaOwnership.tree_of
 KavaOwnership.found_in
 KavaOwnershipExpects.expects_read_only
+# The tree printer over the Roc-shaped tree (port/module_names.txt): the
+# converter's gate prints Parser.program_of's tree for every `.tree` oracle
+# (driver/compare_roc_shaped_trees.ml).
+AstLines.resolved_lines_of

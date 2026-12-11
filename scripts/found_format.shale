@@ -7,6 +7,47 @@
 -- The steps a refusal names, in KavaProgram.read's order.
 const FOUND_STEPS = {"tokens", "reader", "claims", "ghosts", "tree", "expects", "defaults", "math", "searches", "builtins", "found"}
 
+-- Where the printer's own list of steps (FoundLines.roc's `Step` union and
+-- its `step_word`) parts from FOUND_STEPS: "" when the union's tags, in
+-- order, are FOUND_STEPS' words capitalized, and step_word gives each its
+-- word. FOUND_STEPS is the steps' one home; the printer is held to it here
+-- and driver/compare_found.ml is given it (gates.shale), so a step added or
+-- moved in one place shows in the gates, never as a silent change of kind.
+function printer_step_words_drift(printer_text)
+  local tags = {}
+  local words_given = {}
+  local in_union = false
+  local in_word = false
+  for l in lines(printer_text) do
+    if starts_with(l, "Step : [") then in_union = true continue end
+    if in_union then
+      if trim(l) == "]" then in_union = false continue end
+      push(tags, re_replace(trim(l), ",$", ""))
+    end
+    if starts_with(l, "step_word = ") then in_word = true continue end
+    if in_word then
+      if trim(l) == "}" then in_word = false continue end
+      local m = re_find(trim(l), "^([A-Za-z]+) => \"([a-z-]+)\"$")
+      if m == nil then return "FoundLines.roc's step_word has a line that is no `Tag => \"word\"`: " .. trim(l) end
+      push(words_given, m.groups[1] .. "=" .. m.groups[2])
+    end
+  end
+  local want_tags = {}
+  local want_words = {}
+  for s in FOUND_STEPS do
+    local tag = upper(sub(s, 1, 1)) .. sub(s, 2)
+    push(want_tags, tag)
+    push(want_words, tag .. "=" .. s)
+  end
+  if join(tags, " ") ~= join(want_tags, " ") then
+    return "FoundLines.roc's Step is " .. join(tags, ", ") .. "; FOUND_STEPS (scripts/found_format.shale) is " .. join(FOUND_STEPS, ", ")
+  end
+  if join(words_given, " ") ~= join(want_words, " ") then
+    return "FoundLines.roc's step_word gives " .. join(words_given, ", ") .. "; FOUND_STEPS wants " .. join(want_words, ", ")
+  end
+  return ""
+end
+
 -- A Found's sections in order: heading, item word, an item line's fields.
 const FOUND_SECTIONS = {{"moves", "move", 4}, {"appends", "append", 7}, {"takes", "take", 4}, {"take-calls", "take-call", 4}}
 

@@ -1,8 +1,14 @@
 # The shape census of this run's layers (transpiler/census.ml), ranked;
 # written by scripts/transpile.shale. For the improvement lane.
-80 findings
+83 findings
 3	duplicate-shape	Edits.order_of_result and KavaTypes.byte_order_result: the same union
 3	duplicate-shape	KavaReaderGrammar.jump_named_unlabelled and Parser.label_name: the same union
+2	same-types-other-names	AstLines.Lines and KavaTypes.fault_at_argument
+2	same-types-other-names	AstLines.Lines and KavaTypes.check_at_depth_argument
+2	same-types-other-names	AstLines.Lines and KavaState.state_carried
+2	same-types-other-names	AstLines.Lines and KavaState.state_drafted
+2	same-types-other-names	AstLines.Lines and KavaReaderGrammar.declared_field_argument
+2	same-types-other-names	AstLines.printed_spread and Parser.Assigned
 2	same-types-other-names	Edits.Edit and KavaState.state_functions
 2	same-types-other-names	Edits.Edit and KavaReaderFunctions.exit_edits_argument
 2	same-types-other-names	Edits.Edit and Lexer.Fault
@@ -13,11 +19,9 @@
 2	same-types-other-names	KavaTypes.fault_at_argument and KavaState.state_carried
 2	same-types-other-names	KavaTypes.fault_at_argument and KavaState.state_drafted
 2	same-types-other-names	KavaTypes.fault_at_argument and KavaReaderGrammar.declared_field_argument
-2	same-types-other-names	KavaTypes.fault_at_argument and AstLines.Lines
 2	same-types-other-names	KavaTypes.check_at_depth_argument and KavaState.state_carried
 2	same-types-other-names	KavaTypes.check_at_depth_argument and KavaState.state_drafted
 2	same-types-other-names	KavaTypes.check_at_depth_argument and KavaReaderGrammar.declared_field_argument
-2	same-types-other-names	KavaTypes.check_at_depth_argument and AstLines.Lines
 2	same-types-other-names	KavaChecks.Clause and KavaChecks.Failure
 2	same-types-other-names	KavaChecks.Clause and KavaChecks.handed_over_argument
 2	same-types-other-names	KavaChecks.Old and Parser.Closing
@@ -26,19 +30,18 @@
 2	same-types-other-names	KavaState.Stretch and Lexer.TokenPlace
 2	same-types-other-names	KavaState.state_carried and KavaState.state_drafted
 2	same-types-other-names	KavaState.state_carried and KavaReaderGrammar.declared_field_argument
-2	same-types-other-names	KavaState.state_carried and AstLines.Lines
 2	same-types-other-names	KavaState.state_functions and KavaReaderFunctions.exit_edits_argument
 2	same-types-other-names	KavaState.state_functions and Lexer.Fault
 2	same-types-other-names	KavaState.state_drafted and KavaReaderGrammar.declared_field_argument
-2	same-types-other-names	KavaState.state_drafted and AstLines.Lines
 2	same-types-other-names	KavaState.state_typed_names and KavaTypingAliases.Written
 2	same-types-other-names	KavaOwnershipTypes.Variable and Lexer.TokenPlace
 2	same-types-other-names	KavaOwnershipHolds.change_met_argument and ClassDesugaring.MemberRead
 2	same-types-other-names	KavaOwnershipHolds.visiting_of_argument and KavaOwnershipHandlings.parameter_of_argument
 2	same-types-other-names	KavaReaderFunctions.exit_edits_argument and Lexer.Fault
-2	same-types-other-names	KavaReaderGrammar.declared_field_argument and AstLines.Lines
 2	loose-fields	Ast.PropertyPattern holds Ast.Parameter's fields (default, pattern) flat
 2	loose-fields	Ast.FunctionDefinition holds Parser.Parameters's fields (binding, names) flat
+2	loose-fields	AstLines.printed_name holds KavaOwnershipNames.name_assigned_argument's fields (at, name, slot) flat
+2	loose-fields	AstLines.printed_call holds KavaOwnershipWalk.expression_walked_arguments_at_callee's fields (arguments, at, callee) flat
 2	loose-fields	KavaChecks.Clause holds KavaState.state_carried's fields (line, text) flat
 2	loose-fields	KavaChecks.Parameter holds KavaState.state_argument_holds's fields (hold, index) flat
 2	loose-fields	KavaState.Use holds KavaState.with_use_argument's fields (index, name, role) flat
