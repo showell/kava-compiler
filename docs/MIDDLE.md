@@ -399,8 +399,10 @@ additions and call `Parser.program_of` on the text, so the hand Parser and
 Ast meet transpiled code for the first time: port/cut_over_shapes.txt
 needs Ast's reshaping (options, OCaml lists, renamed fields), the
 section-4 refusals of U3's kind (`return` in lambdas, Walk's dispatcher)
-return, and its oracle is `kava-found 1` (section 3), a Roc printer app not
-written yet. The compare above grows as U3 lands: `.take(` and the
+return, and its oracle is `kava-found 1` (section 3), written by
+`oracles/roc/FoundLines.roc` into each program's `.found` beside its
+strip and checked outputs (at roc-js-interpreter c77f4c92: 1335 Found, 199
+refused, of which 67 by U3's steps: tree 20, expects 7, found 40). The compare above grows as U3 lands: `.take(` and the
 ownership refusals move from "later layer" to compared.
 
 Left over from middle-u12b, queued: a match of list patterns costs a

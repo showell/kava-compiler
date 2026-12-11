@@ -176,10 +176,10 @@ decorators" (the gate failed: "matches ... equally: make one more
 specific").
 
 Then **the middle layers' oracles** (`scripts/middle_oracles_gate.shale`,
-about 0.5 s), which no OCaml is compared with yet (docs/MIDDLE.md): kava's
-`strip` and `checked` output, or its refusal, for each `.kava` program of
-the corpus, written by `scripts/refresh_middle_oracles.shale` into
-`oracles/middle/` (oracles/README.md). Three checks, each planted by hand
+about 0.8 s; the `.found` checks are 0.3 s of it) (docs/MIDDLE.md): kava's
+`strip` and `checked` output, or its refusal, and the `kava-found 1`
+oracle, for each `.kava` program of the corpus, written by `scripts/refresh_middle_oracles.shale` into
+`oracles/middle/` (oracles/README.md). Five checks, each planted by hand
 when written:
 - *The digest*: `driver/oracle_digest.exe` over `oracles/middle/programs`
   must give the MANIFEST's `files` and `digest` (planted: a line appended
@@ -193,7 +193,21 @@ when written:
   its program, and the programs and each mode's JavaScript outputs and
   refusals are the MANIFEST's counts (planted: one `.checked.js` removed,
   the digest made to agree, failed naming the program; `strip-js` misstated
-  in the MANIFEST, failed naming both counts).
+  in the MANIFEST, failed naming both counts). They count each program's
+  `.found` too (one a program; Found, and refused per step, as the
+  MANIFEST's `found-found` and `found-refused` lines say; planted: a
+  stripped program's `.found` made a refusal, digest check off, failed
+  naming both counts).
+- *The found printer*: `oracles/roc/FoundLines.roc`'s git hash is the
+  MANIFEST's `printer` line, so the `.found` oracles are the committed
+  printer's output; an edit without a refresh fails.
+- *Found agrees with kava*: the printer writes `KavaProgram.read`'s steps up
+  to `found_in` again, so each `.found` refusal, rebuilt as kava's line,
+  must be its program's `.strip.refusal` byte for byte, and every program
+  kava strips must have a Found. This holds the printer's steps and their
+  order to kava's own, on every program, a stronger check than the stated
+  refusals alone (planted: a `kava/tests/refused` program's `.found` why
+  rewritten, digest check off; failed, naming both texts).
 Its freshness line warns, never fails, when kava/roc, js/roc, roc-version
 or a corpus folder differs between the MANIFEST's commit and
 roc-js-interpreter's local master.

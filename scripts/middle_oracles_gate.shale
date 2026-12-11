@@ -17,9 +17,18 @@
 --   exactly `kava: ` and the refusal its own first line states
 --   (`// refused: <why> (line <n>, column <n>)`), as kava/programs.shale
 --   holds kava itself to it;
--- - counts: the programs, and per mode the JavaScript outputs and the
---   refusals, are the MANIFEST's counts; every program has exactly one
---   output a mode, and every output its program.
+-- - counts: the programs, per mode the JavaScript outputs and the
+--   refusals, and the `kava-found 1` oracles (Found, and refused per step)
+--   are the MANIFEST's counts; every program has exactly one output a mode
+--   and one `.found`, and every output its program;
+-- - found printer: oracles/roc/FoundLines.roc is the printer the MANIFEST's
+--   `printer` line names by its git hash, so the `.found` oracles are its
+--   output, not an older printer's;
+-- - found agrees with kava: the printer writes KavaProgram.read's steps up
+--   to found_in again (FoundLines.roc's header), so each `.found` refusal
+--   is, rebuilt as `kava: <why> (line <n>, column <n>)`, its program's
+--   `.strip.refusal` byte for byte, and every program kava strips has a
+--   Found. This holds the printer's steps and their order to kava's own.
 --
 -- Then the freshness line, which never fails: whether kava/roc, js/roc,
 -- roc-version or a corpus folder differs between the MANIFEST's commit and
@@ -32,6 +41,11 @@ const MANIFEST = "oracles/middle/MANIFEST"
 const REFUSED = "kava/tests/refused"
 const MODES = {"strip", "checked"}
 const MARK = "// refused: "
+const PRINTER = "oracles/roc/FoundLines.roc"
+-- The steps a `kava-found 1` refusal names (docs/MIDDLE.md, section 3), and
+-- those of them that are U3's.
+const FOUND_STEPS = {"tokens", "reader", "claims", "ghosts", "tree", "expects", "defaults", "math", "searches", "builtins", "found"}
+const U3_STEPS = {tree = true, expects = true, found = true}
 
 -- The MANIFEST's one-value line [name].
 function manifest_value(name)
@@ -51,6 +65,30 @@ function manifest_values(name)
     if parts[1] == name and #parts == 2 then push(out, parts[2]) end
   end
   return out
+end
+
+-- The MANIFEST's count of `.found` oracles refused at [step].
+function manifest_refused_at(step)
+  for l in lines(read(MANIFEST)) do
+    local parts = split(l, "\t")
+    if parts[1] == "found-refused" and #parts == 3 and parts[2] == step then return parts[3] end
+  end
+  fail(WHO .. ": " .. MANIFEST .. " has no found-refused line for " .. step)
+  return nil
+end
+
+-- The step a `kava-found 1` oracle's refusal names, or "" for a Found; an
+-- oracle of neither shape fails.
+function refused_step(p)
+  local ls = lines(read(p))
+  if ls[1] ~= "kava-found 1" or ls[2] == nil then fail(WHO .. ": 3 middle found: " .. p .. " is no `kava-found 1` oracle") end
+  if starts_with(ls[2], "refused\t") then
+    local parts = split(ls[2], "\t")
+    if #parts ~= 5 or #ls ~= 2 then fail(WHO .. ": 3 middle found: " .. p .. "'s refusal is not one line of five fields") end
+    return parts[2]
+  end
+  if not starts_with(ls[2], "moves\t") then fail(WHO .. ": 3 middle found: " .. p .. " is neither a refusal nor a Found") end
+  return ""
 end
 
 function check_digest()
@@ -101,9 +139,33 @@ end
 function check_counts()
   local programs = {}
   local outputs = {}
+  local founds = {}
   for p in glob(PROGRAMS .. "/**/*") do
     if is_dir(p) then continue end
-    if ends_with(p, ".kava") then programs[p] = true else push(outputs, p) end
+    if ends_with(p, ".kava") then
+      programs[p] = true
+    elseif ends_with(p, ".kava.found") then
+      push(founds, p)
+    else
+      push(outputs, p)
+    end
+  end
+  local found = 0
+  local refused_at = {}
+  for s in FOUND_STEPS do refused_at[s] = 0 end
+  local found_seen = {}
+  for f in founds do
+    local program = sub(f, 1, #f - #".found")
+    if not has_key(programs, program) then fail(WHO .. ": 3 middle counts: " .. f .. " is no program's oracle") end
+    found_seen[program] = true
+    local step = refused_step(f)
+    if step == "" then
+      found = found + 1
+    elseif has_key(refused_at, step) then
+      refused_at[step] = refused_at[step] + 1
+    else
+      fail(WHO .. ": 3 middle counts: " .. f .. " names no step of the format: " .. step)
+    end
   end
   local counts = {}
   for mode in MODES do
@@ -128,6 +190,7 @@ function check_counts()
     for mode in MODES do
       if get(seen, p .. " " .. mode, 0) ~= 1 then push(missing, p .. " (" .. mode .. ": " .. get(seen, p .. " " .. mode, 0) .. " outputs)") end
     end
+    if not has_key(found_seen, p) then push(missing, p .. " (no .found)") end
   end
   if #missing > 0 then fail(WHO .. ": 3 middle counts: programs without exactly one output a mode: " .. join(take(sort(missing), 5), ", ")) end
   local n = #keys(programs)
@@ -142,7 +205,65 @@ function check_counts()
     end
     push(said, mode .. " " .. counts[mode .. "-js"] .. " js, " .. counts[mode .. "-refusal"] .. " refused")
   end
+  if tostring(found) ~= manifest_value("found-found") then fail(WHO .. ": 3 middle counts: " .. found .. " Found oracles, but " .. MANIFEST .. " says " .. manifest_value("found-found")) end
+  for s in FOUND_STEPS do
+    if tostring(refused_at[s]) ~= manifest_refused_at(s) then fail(WHO .. ": 3 middle counts: " .. refused_at[s] .. " oracles refused at " .. s .. ", but " .. MANIFEST .. " says " .. manifest_refused_at(s)) end
+  end
+  push(said, "found " .. found .. ", " .. (#founds - found) .. " refused")
   print("ok   3 middle counts: " .. n .. " programs; " .. join(said, "; ") .. ", as " .. MANIFEST .. " says")
+  return nil
+end
+
+-- The committed printer is the one that wrote the `.found` oracles.
+function check_found_printer()
+  local line = nil
+  for l in lines(read(MANIFEST)) do
+    local parts = split(l, "\t")
+    if parts[1] == "printer" and #parts == 3 and parts[2] == PRINTER then line = parts end
+  end
+  if line == nil then fail(WHO .. ": " .. MANIFEST .. " has no printer line for " .. PRINTER) end
+  local r = must(run({"git", "hash-object", "--no-filters", PRINTER}, {timeout_ms = 10000, tail = 2}))
+  if trim(r.out) ~= line[3] then
+    fail(WHO .. ": 3 middle found printer: " .. PRINTER .. " differs from the printer that wrote the .found oracles (" .. MANIFEST .. "'s printer line): run scripts/refresh_middle_oracles.shale")
+  end
+  print("ok   3 middle found printer: " .. PRINTER .. " wrote the .found oracles")
+  return nil
+end
+
+-- Each `.found` refusal is its program's strip refusal, and each program
+-- kava strips has a Found: the printer's steps are kava's.
+function check_found_agrees()
+  local wrong = {}
+  local refused = 0
+  local u3 = 0
+  local stated_u3 = 0
+  local stripped = 0
+  for f in sort(glob(PROGRAMS .. "/**/*.kava.found")) do
+    local program = sub(f, 1, #f - #".found")
+    local ls = lines(read(f))
+    if starts_with(ls[2], "refused\t") then
+      refused = refused + 1
+      local parts = split(ls[2], "\t")
+      local want = "kava: " .. parts[5] .. " (line " .. parts[3] .. ", column " .. parts[4] .. ")\n"
+      local strip = program .. ".strip.refusal"
+      if not exists(strip) then
+        push(wrong, f .. ": refused at " .. parts[2] .. ", but kava strips the program")
+      elseif read(strip) ~= want then
+        push(wrong, f .. ": `" .. trim(want) .. "`, but kava strip says `" .. trim(read(strip)) .. "`")
+      end
+      if has_key(U3_STEPS, parts[2]) then
+        u3 = u3 + 1
+        if contains(program, "/" .. REFUSED .. "/") then stated_u3 = stated_u3 + 1 end
+      end
+    elseif exists(program .. ".strip.js") then
+      stripped = stripped + 1
+    end
+  end
+  if #wrong > 0 then
+    for w in take(wrong, 10) do print(w) end
+    fail(WHO .. ": 3 middle found agrees with kava: " .. #wrong .. " .found oracles disagree with kava strip")
+  end
+  print("ok   3 middle found agrees with kava: " .. refused .. " refusals each kava strip's, byte for byte (" .. u3 .. " U3's, " .. stated_u3 .. " of them stated in " .. REFUSED .. "); " .. stripped .. " programs kava strips, each a Found")
   return nil
 end
 
@@ -171,4 +292,6 @@ end
 check_digest()
 check_refusals()
 check_counts()
+check_found_printer()
+check_found_agrees()
 freshness()
