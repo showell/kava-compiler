@@ -1,0 +1,39 @@
+-- scripts/test_module_order.shale: scripts/module_order.shale's canonical
+-- order held, each case beside its near miss. gates.shale runs it in gate
+-- 2; it needs no Roc. Prints one `module order: N cases hold` line, or
+-- stops naming the case that broke.
+
+use("./module_order.shale")
+
+const WHO = "scripts/test_module_order.shale"
+
+function check(name, got, want)
+  if join(got, " ") ~= join(want, " ") then
+    fail(WHO .. ": " .. name .. ": got `" .. join(got, " ") .. "`, wanted `" .. join(want, " ") .. "`")
+  end
+  return nil
+end
+
+function cyclic()
+  return in_import_order({"A", "B"}, {A = {"B"}, B = {"A"}})
+end
+
+function main()
+  -- A diamond: Top imports Left and Right, each imports Base.
+  local diamond = {Top = {"Left", "Right"}, Left = {"Base"}, Right = {"Base"}, Base = {}}
+  local want = {"Base", "Left", "Right", "Top"}
+  check("a diamond, named alphabetically", in_import_order({"Base", "Left", "Right", "Top"}, diamond), want)
+  check("a diamond, named in reverse", in_import_order({"Top", "Right", "Left", "Base"}, diamond), want)
+  check("a diamond, named shuffled", in_import_order({"Right", "Top", "Base", "Left"}, diamond), want)
+  -- Imports put a module before an alphabetically earlier one.
+  check("an import beats the alphabet", in_import_order({"A", "Z"}, {A = {"Z"}, Z = {}}), {"Z", "A"})
+  check("near miss: no import, the alphabet", in_import_order({"Z", "A"}, {A = {}, Z = {}}), {"A", "Z"})
+  -- An import of a module outside the run doesn't hold a module back.
+  check("an import outside the run", in_import_order({"B", "A"}, {A = {"Lexer"}, B = {}}), {"A", "B"})
+  local r = attempt(cyclic)
+  if r.ok or find(r.error, "make a cycle") == nil then fail(WHO .. ": a cycle of imports did not stop the order") end
+  print("module order: 7 cases hold")
+  return nil
+end
+
+main()

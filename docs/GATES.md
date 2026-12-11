@@ -101,7 +101,10 @@ included, whose tokens no tree shows. Planted by hand when it was written:
 a template piece's column one past its `}`, and New_line on every `)`;
 each failed it, naming the token and the rule. Later, the punctuator rule:
 `==` taken out of the lexer's list (so `x == y` lexed `=` `=`) failed it
-at js/tests/refused/loose-equality.js.
+at js/tests/refused/loose-equality.js. And for every input, its faults
+included: `Lexer.spanned_tokens`, the tokens the middle reads, gives what
+`Lexer.tokens` gives, field for field, each span starting at its token's
+byte (planted: one span started a byte late, failed naming the token).
 
 Then **the cut fuzz** (`driver/fuzz_cuts.exe`): each input is cut short
 at the start of every 101st token (gates.shale's `CUT_EVERY`), or of its

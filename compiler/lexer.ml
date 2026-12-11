@@ -21,9 +21,13 @@ type source_position = { line : int; column : int }
 type token_kind = Number of float * spelling | Text of string | Name of string | Punct of string | Template_whole of string | Template_head of string * source_position | Template_middle of string * source_position | Template_tail of string | End
 
 (* Roc's `==` on Lexer.TokenKind, for the transpiled middle layers
-   (port/names.txt names it): Roc's TemplateHead and TemplateMiddle hold
-   their text alone, so a substitution place, the hand lexer's addition, is
-   not compared. A number is IEEE equality of its value, and its spelling. *)
+   (port/names.txt names it): two kinds are equal when they are the same
+   constructor and its payloads are equal. A string payload is compared
+   byte for byte; a number by IEEE equality of its value (so NaN equals
+   nothing) and by its spelling. Roc's TemplateHead and TemplateMiddle hold
+   a text and nothing else, so of the hand lexer's Template_head and
+   Template_middle only the text is compared: the substitution place, the
+   hand lexer's addition, is not. *)
 let token_kind_is_eq (a : token_kind) (b : token_kind) : bool =
   match (a, b) with
   | Number (x, s), Number (y, t) -> x = y && s = t

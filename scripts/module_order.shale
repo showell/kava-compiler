@@ -1,0 +1,31 @@
+-- scripts/module_order.shale: a library (use("./module_order.shale")), not
+-- a script to run: the run's canonical module order, which
+-- scripts/transpile.shale reads its modules' imports for, and
+-- scripts/test_module_order.shale holds.
+
+-- [modules] in one canonical order, whatever order they were named in: each
+-- after the modules of the run it imports ([imports], a map from each
+-- module to the modules it imports, any outside the run left out), ties
+-- alphabetical. The run's order decides which module owns a shape
+-- named twice (main.ml: duplicate unions, anonymous types), so a full run
+-- (generated/'s modules, alphabetical) and a named one (a probe's unit)
+-- must agree on it, or gate 4 could not write generated/ again.
+function in_import_order(modules, imports)
+  local ordered = {}
+  local placed = {}
+  while #ordered < #modules do
+    local ready = {}
+    for m in modules do
+      if not has_key(placed, m) then
+        local waiting = false
+        for i in imports[m] do if has_item(modules, i) and not has_key(placed, i) then waiting = true end end
+        if not waiting then push(ready, m) end
+      end
+    end
+    if #ready == 0 then fail("scripts/module_order.shale: the modules' imports make a cycle") end
+    local first = sort(ready)[1]
+    push(ordered, first)
+    placed[first] = true
+  end
+  return ordered
+end

@@ -14,7 +14,8 @@
 -- ones they turn off, which its line lists), gate 2 runs dune test (the
 -- support library's, the compiler's and the transpiler's tests) and the
 -- name lint (scripts/name_lint.shale) and the names fixtures
--- (scripts/name_fixtures.shale), gate 3
+-- (scripts/name_fixtures.shale) and the module order's test
+-- (scripts/test_module_order.shale), gate 3
 -- checks the oracles' digest, compares the port's resolved trees with every
 -- oracle within a time bound (the token and unresolved-tree oracles
 -- retired), checks every input's tokens against its source, runs the
@@ -287,6 +288,15 @@ function main()
     fail(WHO .. ": 2 names fixtures failed")
   end
   print("ok   2 " .. fixtures_line.text .. " (" .. fixtures.ms .. " ms)")
+  -- The transpile's canonical module order (scripts/module_order.shale),
+  -- held by scripts/test_module_order.shale; needs no Roc tool.
+  local order = run({"shale", "scripts/test_module_order.shale"}, {timeout_ms = 30000, tail = 20})
+  local order_line = re_find(order.out, "module order: [^\n]*")
+  if order.ended ~= "exit" or order.code ~= 0 or order_line == nil then
+    print(order.out)
+    fail(WHO .. ": 2 module order failed")
+  end
+  print("ok   2 " .. order_line.text)
   -- The Can check's line (driver/check_names.ml): the fixtures are built by
   -- hand, so it says the check was skipped, and why; it must be said.
   local can_line = re_find(fixtures.out, "can check: [^\n]*")

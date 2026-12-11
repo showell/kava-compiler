@@ -341,7 +341,8 @@ plant (the lane's commits say each):
 - *Equality's provenance*: a hand-written is_eq is read with its module
   value, so the names check holds it.
 - *The run's order*: transpile.shale orders the modules canonically (each
-  after those it imports, ties alphabetical), so a full run of generated/
+  after those it imports, ties alphabetical: scripts/module_order.shale,
+  held by scripts/test_module_order.shale in gate 2), so a full run of generated/
   and the probe agree on which module owns a shape.
 
 The Roc lifts, merged in roc-js-interpreter at daea8e2b (the middle

@@ -108,6 +108,8 @@ let rlist_tests () =
   check "split_on" (Rlist.to_list (Rstr.split_on "1,2,3" ",") = [ "1"; "2"; "3" ]);
   check "split_on, an empty separator" (Rlist.to_list (Rstr.split_on "1,2,3" "") = [ "1,2,3" ]);
   check "split_on keeps empty parts" (Rlist.to_list (Rstr.split_on ",a,,b," ",") = [ ""; "a"; ""; "b"; "" ]);
+  (* The pinned Roc's repl: "".split_on(",") is [""], one empty part. *)
+  check "split_on, an empty text" (Rlist.to_list (Rstr.split_on "" ",") = [ "" ]);
   (* The pinned Roc's repl: "abc".contains("bc"), ("") and ("ac"), "".contains(""). *)
   check "Str.contains" (Rstr.contains "abc" "bc" && Rstr.contains "abc" "" && Rstr.contains "" "" && not (Rstr.contains "abc" "ac"));
   check "split_on, a longer separator" (Rlist.to_list (Rstr.split_on "a::b" "::") = [ "a"; "b" ]);
