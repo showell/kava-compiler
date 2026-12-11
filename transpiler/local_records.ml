@@ -111,6 +111,7 @@ let name_types names ~types ~declared ~known_shapes ~pairs (m : roc_module) =
                   {
                     type_declaration_span = e.span;
                     named_for = Some (Printf.sprintf "the union %s builds" d.definition_name);
+                    type_kind = Alias;
                     type_name = name;
                     type_parameters = [];
                     definition =
@@ -164,6 +165,7 @@ let name_types names ~types ~declared ~known_shapes ~pairs (m : roc_module) =
                             {
                               type_declaration_span = e.span;
                               named_for = Some (Printf.sprintf "the union in %s's field %s" name f);
+                              type_kind = Alias;
                               type_name = union_name;
                               type_parameters = [];
                               definition =
@@ -191,6 +193,7 @@ let name_types names ~types ~declared ~known_shapes ~pairs (m : roc_module) =
                              (match same_field_types ~declared ~module_name:m.module_name (List.map (fun (_, t) -> Option.get t) converted) with
                               | Some q -> "; it has the field types of " ^ q ^ " under other names"
                               | None -> ""));
+                      type_kind = Alias;
                       type_name = name;
                       type_parameters = [];
                       definition =

@@ -19,7 +19,7 @@ let chosen names ~key ~mechanical =
   if Names.is_renamed names key then fst (Names.value names key) else mechanical
 
 let synthetic ~name ~named_for ~(like : _ located) definition =
-  { type_declaration_span = like.span; named_for = Some named_for; type_name = name; type_parameters = []; definition }
+  { type_declaration_span = like.span; named_for = Some named_for; type_kind = Alias; type_name = name; type_parameters = []; definition }
 
 (* Field names of a record shape, sorted: the shape's identity. *)
 let shape_of fields = List.sort compare (List.map (fun f -> f.field_name) fields)

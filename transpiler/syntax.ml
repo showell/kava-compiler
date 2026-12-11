@@ -110,11 +110,19 @@ and statement_shape =
   | Expression_statement of expression
   | Unread_statement of string
 
+(* How a type is declared: `Name : ...` is a structural alias, the type it
+   names; `Name := ...` (nominal) and `Name :: ...` (opaque) are each a type
+   of their own, with their own methods, never equal to another of the same
+   shape. A type the transpiler names (an anonymous union or record) is an
+   alias. *)
+type type_kind = Alias | Nominal
+
 (* `Token : { kind : ..., line : U64 }`, inside the module's `.{ }`. *)
 type type_declaration = {
   type_declaration_span : Span.t option;
   named_for : string option;
       (** for a type the transpiler named (an anonymous record or union), where it sits *)
+  type_kind : type_kind;
   type_name : string;
   type_parameters : string list;
   definition : type_expression;

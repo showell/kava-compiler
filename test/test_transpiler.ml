@@ -360,7 +360,7 @@ let () =
     (type_of (node (Type_apply { constructor = "Other.Pair"; arguments = [ u8; u8 ] })) = Some "(int, int) Other.pair");
   let generic parameters =
     Translate.type_declaration (environment ())
-      { type_declaration_span = None; named_for = None; type_name = "At"; type_parameters = parameters;
+      { type_declaration_span = None; named_for = None; type_kind = Alias; type_name = "At"; type_parameters = parameters;
         definition = node (Type_record [ { field_name = "printed"; field_type = node (Type_variable "a") } ]) }
   in
   (* `at` alone is a preposition, so the declaration carries that marker too. *)
@@ -492,7 +492,7 @@ let () =
   let case_module =
     { module_name = "M"; definitions = []; expects = 0; imports = [];
       type_declarations =
-        [ { type_declaration_span = None; named_for = None; type_name = "Case";
+        [ { type_declaration_span = None; named_for = None; type_kind = Alias; type_name = "Case";
             definition = node (Type_record [ { field_name = "test"; field_type = union } ]); type_parameters = [] } ] }
   in
   let plain_names = { Names.renames = Hashtbl.create 1 } in
@@ -513,7 +513,7 @@ let () =
   check "the same field of another type is not" (Translate.field_name keyed_environment ~roc_type:"M.WhileLoop" "body" = "body");
   let declare_union name =
     Translate.type_declaration keyed_environment
-      { type_declaration_span = None; named_for = None; type_name = name; type_parameters = [];
+      { type_declaration_span = None; named_for = None; type_kind = Alias; type_name = name; type_parameters = [];
         definition = node (Type_tag_union [ { tag_name = "Spread"; payload_types = [] } ]) }
   in
   check "a tag keyed by its union is renamed" (declare_union "ObjectPart" = Some "object_part = Object_spread");
@@ -524,7 +524,7 @@ let () =
       let at = String.index qualified '.' in
       { module_name = String.sub qualified 0 at; definitions = []; expects = 0; imports = [];
         type_declarations =
-          [ { type_declaration_span = None; named_for = None; type_name = String.sub qualified (at + 1) (String.length qualified - at - 1); type_parameters = [];
+          [ { type_declaration_span = None; named_for = None; type_kind = Alias; type_name = String.sub qualified (at + 1) (String.length qualified - at - 1); type_parameters = [];
               definition = node (Type_tag_union (List.map (fun t -> { tag_name = t; payload_types = [] }) tags)) } ] }
     in
     { (environment ()) with declared_unions = declared; equality_declared = Equality.declared_types (List.map union_module declared) }
@@ -623,7 +623,7 @@ let () =
   let level_module =
     { module_name = "M"; definitions = []; expects = 0; imports = [];
       type_declarations =
-        [ { type_declaration_span = None; named_for = None; type_name = "Level"; type_parameters = [];
+        [ { type_declaration_span = None; named_for = None; type_kind = Alias; type_name = "Level"; type_parameters = [];
             definition = node (Type_apply { constructor = "List"; arguments = [ node (Type_record [ { field_name = "punct"; field_type = u8 } ]) ] }) } ] }
   in
   check "a list alias of anonymous records names its item" (List.map (fun d -> d.type_name) ((fun (_, added, _) -> added) (Anonymous_types.name_types plain_names level_module)) = [ "level_item" ]);
@@ -653,7 +653,7 @@ let () =
   let break_module =
     { module_name = "Lex"; definitions = []; expects = 0; imports = [];
       type_declarations =
-        [ { type_declaration_span = None; named_for = None; type_name = "Break"; type_parameters = [];
+        [ { type_declaration_span = None; named_for = None; type_kind = Alias; type_name = "Break"; type_parameters = [];
             definition = node (Type_tag_union [ { tag_name = "SameLine"; payload_types = [] }; { tag_name = "NewLine"; payload_types = [] } ]) } ] }
   in
   let declared = Equality.declared_types [ break_module ] in
@@ -677,7 +677,7 @@ let () =
     (text = Some "(Equality.break_is_eq (a) (b))" && compared.equality_wanted = [ "Lex.Break" ]);
   (* `=` for derived equality (Equality.structural_refusal), each rule
      beside its near miss. M.Kind holds one payload of [payload]. *)
-  let declaration name definition = { type_declaration_span = None; named_for = None; type_name = name; type_parameters = []; definition } in
+  let declaration name definition = { type_declaration_span = None; named_for = None; type_kind = Alias; type_name = name; type_parameters = []; definition } in
   let kind_holding payload =
     declaration "Kind" (node (Type_tag_union [ { tag_name = "Plain"; payload_types = [] }; { tag_name = "Holding"; payload_types = [ payload ] } ]))
   in
@@ -744,7 +744,7 @@ let () =
   let parsed_module =
     { module_name = "P"; definitions = []; expects = 0; imports = [];
       type_declarations =
-        [ { type_declaration_span = None; named_for = None; type_name = "Parsed"; type_parameters = [ "a" ];
+        [ { type_declaration_span = None; named_for = None; type_kind = Alias; type_name = "Parsed"; type_parameters = [ "a" ];
             definition = node (Type_record [ { field_name = "parser"; field_type = node (Type_name "P.State") }; { field_name = "value"; field_type = node (Type_variable "a") } ]) } ] }
   in
   let chain_environment = { (environment ()) with equality_declared = Equality.declared_types [ parsed_module ] } in
@@ -829,7 +829,7 @@ let () =
   let label_module =
     { module_name = "A"; definitions = []; expects = 0; imports = [];
       type_declarations =
-        [ { type_declaration_span = None; named_for = None; type_name = "Label"; type_parameters = [];
+        [ { type_declaration_span = None; named_for = None; type_kind = Alias; type_name = "Label"; type_parameters = [];
             definition = node (Type_tag_union [ { tag_name = "Named"; payload_types = [ node (Type_name "U64") ] }; { tag_name = "Unlabelled"; payload_types = [] } ]) } ] }
   in
   let label_declared = Equality.declared_types [ label_module ] in
@@ -848,7 +848,7 @@ let () =
     (text_of ~types:[ (11, "[Err([A, B]), Ok(Str)]") ] ok_call = "Ok (s)");
   (* The review's findings. *)
   let union_decl ?(payload = []) name tags =
-    { type_declaration_span = None; named_for = None; type_name = name; type_parameters = [];
+    { type_declaration_span = None; named_for = None; type_kind = Alias; type_name = name; type_parameters = [];
       definition = node (Type_tag_union (List.map (fun t -> { tag_name = t; payload_types = payload }) tags)) }
   in
   let module_with name decls = { module_name = name; definitions = []; expects = 0; imports = []; type_declarations = decls } in
@@ -868,8 +868,12 @@ let () =
   let hold_user = { (module_with "S" [ union_decl "Hold" [ "Shared"; "Owned" ] ]) with
                     imports = [ "P" ];
                     definitions = [ { definition_span = None; definition_name = "f"; annotation = Some (node (Type_function { parameters = [ node (Type_name "Hold") ]; result = u8 })); definition_value = variable "x" } ] } in
-  let earlier = Equality.declared_types [ module_with "P" [ union_decl "parameter_hold" [ "Owned"; "Shared" ] ] ] in
-  let merged, merges = Duplicate_unions.merged ~cut_over:[] ~imports_of:(fun _ -> []) ~earlier ~merges_so_far:[] hold_user in
+  let owner_module = module_with "P" [ union_decl "parameter_hold" [ "Owned"; "Shared" ] ] in
+  let earlier = Equality.declared_types [ owner_module ] in
+  let merge_into ?(cut_over = []) ?(imports_of = fun _ -> []) ?(earlier_modules = [ "P" ]) ?(declared = earlier) m =
+    Duplicate_unions.merge_module ~cut_over ~imports_of ~earlier_modules ~declared ~merges_so_far:[] m
+  in
+  let merged, merges = merge_into hold_user in
   check "a declared union of an earlier union's shape merges into it"
     (merges = [ { Duplicate_unions.merged = "S.Hold"; owner = "P.parameter_hold" } ] && merged.type_declarations = []);
   check "a merged union's written uses are the earlier type"
@@ -877,32 +881,76 @@ let () =
      | [ { annotation = Some { shape = Type_function { parameters = [ { shape = Type_name "P.parameter_hold"; _ } ]; _ }; _ }; _ } ] -> true
      | _ -> false);
   let _, payload_merges =
-    Duplicate_unions.merged ~cut_over:[] ~imports_of:(fun _ -> []) ~merges_so_far:[]
-      ~earlier:(Equality.declared_types [ module_with "P" [ union_decl ~payload:[ node (Type_name "Str") ] "parameter_hold" [ "Owned"; "Shared" ] ] ])
+    merge_into ~declared:(Equality.declared_types [ module_with "P" [ union_decl ~payload:[ node (Type_name "Str") ] "parameter_hold" [ "Owned"; "Shared" ] ] ])
       (module_with "S" [ union_decl ~payload:[ node (Type_name "U64") ] "Hold" [ "Shared"; "Owned" ] ])
   in
   check "near miss: the same tags with other payload types don't merge" (payload_merges = []);
-  let _, cut_over_merges = Duplicate_unions.merged ~cut_over:[ "S" ] ~imports_of:(fun _ -> []) ~earlier ~merges_so_far:[] hold_user in
+  let _, cut_over_merges = merge_into ~cut_over:[ "S" ] hold_user in
   check "near miss: a cut-over module's union doesn't merge" (cut_over_merges = []);
-  let _, cyclic_merges = Duplicate_unions.merged ~cut_over:[] ~imports_of:(fun m -> if m = "P" then [ "S" ] else []) ~earlier ~merges_so_far:[] hold_user in
+  let _, cyclic_merges = merge_into ~imports_of:(fun m -> if m = "P" then [ "S" ] else []) hold_user in
   check "near miss: an earlier union whose module imports the later one doesn't own it" (cyclic_merges = []);
+  let _, transitive_merges = merge_into ~imports_of:(fun m -> if m = "P" then [ "Q" ] else if m = "Q" then [ "S" ] else []) hold_user in
+  check "near miss: nor one whose module imports it through another" (transitive_merges = []);
+  let _, importer_merges = merge_into ~earlier_modules:[ "P"; "T" ] ~imports_of:(fun m -> if m = "T" then [ "S" ] else []) hold_user in
+  check "near miss: a union of a module an earlier module imports doesn't merge" (importer_merges = []);
+  (* Nominal types are types of their own: neither side of a merge. *)
+  let nominal d = { d with type_kind = Nominal } in
+  let _, nominal_merges =
+    merge_into { hold_user with type_declarations = [ nominal (union_decl "Hold" [ "Shared"; "Owned" ]) ] }
+  in
+  check "near miss: a nominal union of an earlier union's shape stays apart" (nominal_merges = []);
+  let _, nominal_owner_merges =
+    merge_into ~declared:(Equality.declared_types [ module_with "P" [ nominal (union_decl "Hold" [ "Owned"; "Shared" ]) ] ]) hold_user
+  in
+  check "near miss: an alias of a nominal union's shape doesn't merge into it" (nominal_owner_merges = []);
+  let _, generic_merges =
+    merge_into { hold_user with type_declarations = [ { (union_decl "Hold" [ "Shared"; "Owned" ]) with type_parameters = [ "a" ] } ] }
+  in
+  check "near miss: a union with type parameters doesn't merge" (generic_merges = []);
+  let _, ambiguous_merges =
+    merge_into ~earlier_modules:[ "P"; "Q" ]
+      ~declared:(Equality.declared_types [ owner_module; module_with "Q" [ union_decl "Hold" [ "Owned"; "Shared" ] ] ])
+      hold_user
+  in
+  check "near miss: a shape two earlier unions have doesn't merge" (ambiguous_merges = []);
   let later_user = { (module_with "R" []) with
                      definitions = [ { definition_span = None; definition_name = "g"; annotation = Some (node (Type_name "S.Hold")); definition_value = variable "x" } ] } in
-  let later, _ = Duplicate_unions.merged ~cut_over:[] ~imports_of:(fun _ -> []) ~earlier:[] ~merges_so_far:merges later_user in
+  let later, _ =
+    Duplicate_unions.merge_module ~cut_over:[] ~imports_of:(fun _ -> []) ~earlier_modules:[] ~declared:[] ~merges_so_far:merges later_user
+  in
   check "a later module's use of the merged union is the earlier type, and it imports the owner"
     ((match later.definitions with [ { annotation = Some { shape = Type_name "P.parameter_hold"; _ }; _ } ] -> true | _ -> false)
      && List.mem "P" later.imports);
   let checked_index : Checked_types.index = Hashtbl.create 1 in
   let a_span = { Span.start = { line = 1; column = 1 }; stop = { line = 1; column = 2 } } in
+  let b_span = { Span.start = { line = 2; column = 1 }; stop = { line = 2; column = 2 } } in
   Hashtbl.replace checked_index a_span [ { Checked_types.typed_category = Checked_types.Expression; checked = Checked_type.Named "S.Hold" } ];
+  Hashtbl.replace checked_index b_span [ { Checked_types.typed_category = Checked_types.Expression; checked = Checked_type.parse "List(S.Hold)" } ];
   Duplicate_unions.rename_checked merges checked_index;
   check "a merged union's checked uses are the earlier type"
     (Checked_types.expression_type checked_index a_span = Some (Checked_type.Named "P.parameter_hold"));
+  check "and inside another type (List(S.Hold))"
+    (Checked_types.expression_type checked_index b_span = Some (Checked_type.parse "List(P.parameter_hold)"));
+  (* The run's entry: a merge renames the declarations a later merge reads.
+     S's Wrap holds S.Hold, which merges into P.parameter_hold; R's Wrap
+     holds P.parameter_hold, so it is S's Wrap only once S's is renamed. *)
+  let wrap_decl hold = union_decl ~payload:[ node (Type_name hold) ] "Wrap" [ "Held" ] in
+  let run_modules =
+    [ owner_module;
+      { (module_with "S" [ union_decl "Hold" [ "Shared"; "Owned" ]; wrap_decl "Hold" ]) with imports = [ "P" ] };
+      { (module_with "R" [ wrap_decl "P.parameter_hold" ]) with imports = [ "P" ] } ]
+  in
+  let _, run_merges =
+    Duplicate_unions.merge_run ~cut_over:[] ~name_own:(fun ~declared:_ _ -> ((), []))
+      (List.map (fun m -> (m, (Hashtbl.create 1 : Checked_types.index))) run_modules)
+  in
+  check "a later merge reads the earlier modules' declarations as renamed"
+    (run_merges = [ { Duplicate_unions.merged = "S.Hold"; owner = "P.parameter_hold" }; { merged = "R.Wrap"; owner = "S.Wrap" } ]);
   (* Generalized lambdas (generalized_lambdas.ml): `is_bound = |met| met.role
      == Bound`, typed from its read's instance `S.Use -> Bool`. *)
   let use_module =
     module_with "S"
-      [ { type_declaration_span = None; named_for = None; type_name = "Use"; type_parameters = [];
+      [ { type_declaration_span = None; named_for = None; type_kind = Alias; type_name = "Use"; type_parameters = [];
           definition = node (Type_record [ { field_name = "role"; field_type = node (Type_name "Role") } ]) };
         union_decl "Role" [ "Read"; "Bound" ] ]
   in
@@ -971,7 +1019,7 @@ let () =
   check "a narrowing two unions allow is none"
     (Equality.narrowing_of (Equality.declared_types [ module_with "A" [ union_decl "S" [ "U"; "V" ]; union_decl "T" [ "U"; "W" ] ] ]) [ ("U", []) ] = None);
   (* A cut-over module's same-shaped record is refused (port/cut_over_shapes.txt names it instead). *)
-  let where_record = { type_declaration_span = None; named_for = None; type_name = "Where"; type_parameters = [];
+  let where_record = { type_declaration_span = None; named_for = None; type_kind = Alias; type_name = "Where"; type_parameters = [];
                        definition = node (Type_record [ { field_name = "line"; field_type = u8 }; { field_name = "column"; field_type = u8 } ]) } in
   let equation_environment = { (environment ()) with cut_over = [ "Lex" ]; imported_aliases = [ ("Lex.Place", [ "column"; "line" ]) ] } in
   check "a record a cut-over module declares too is refused"
@@ -1096,7 +1144,7 @@ let () =
     { (environment ~types:[ (30, "M.Level") ] ()) with
       equality_declared =
         Equality.declared_types
-          [ module_with "M" [ { type_declaration_span = None; named_for = None; type_name = "Level"; type_parameters = [];
+          [ module_with "M" [ { type_declaration_span = None; named_for = None; type_kind = Alias; type_name = "Level"; type_parameters = [];
                                 definition = node (Type_apply { constructor = "List"; arguments = [ u8 ] }) } ] ] }
   in
   let level_call = node (Method_call { receiver = node ~line:30 (Variable { qualifier = None; base = "level" }); method_name = "len"; arguments = [] }) in
@@ -1127,7 +1175,7 @@ let () =
   check "a local record of a declared shape is not" (named_locals [ [ "count"; "name" ] ] = []);
   (* The shape census. *)
   let record_decl name fields =
-    { type_declaration_span = None; named_for = None; type_name = name; type_parameters = [];
+    { type_declaration_span = None; named_for = None; type_kind = Alias; type_name = name; type_parameters = [];
       definition = node (Type_record (List.map (fun (f, t) -> { field_name = f; field_type = node (Type_name t) }) fields)) }
   in
   let census_declared =
@@ -1203,7 +1251,7 @@ let () =
   let lines_fields = [ { field_name = "out"; field_type = str_type }; { field_name = "count"; field_type = u8 } ] in
   let declared_record ?(module_name = "M") name fields =
     { Equality.qualified = module_name ^ "." ^ name; module_name;
-      declaration = { type_declaration_span = None; named_for = None; type_name = name; type_parameters = []; definition = node (Type_record fields) } }
+      declaration = { type_declaration_span = None; named_for = None; type_kind = Alias; type_name = name; type_parameters = []; definition = node (Type_record fields) } }
   in
   let lines_type = declared_record "Lines" lines_fields in
   let concat a b = node (Call { callee = node (Variable { qualifier = Some "Str"; base = "concat" }); arguments = [ a; b ] }) in
@@ -1847,7 +1895,7 @@ let () =
   check "k = |n| g(n): a plain let" (let _, text = local_lambda "g" in match text with Some t -> contains_text t "let k = " && not (contains_text t "let rec") | None -> false);
   (* Pass 3, options (options.ml): which unions are options, each beside a near miss. *)
   let anonymous ?(named_for = Some "a place") name tags =
-    { type_declaration_span = None; named_for; type_name = name; type_parameters = [];
+    { type_declaration_span = None; named_for; type_kind = Alias; type_name = name; type_parameters = [];
       definition = node (Type_tag_union (List.map (fun (tag, payloads) -> { tag_name = tag; payload_types = payloads }) tags)) }
   in
   let step = node (Type_name "Ast.Step") in
@@ -2168,7 +2216,7 @@ let () =
     Faults.decide ~cut_over:[] ~entries:[] ~fragments:[] ~modules:[ ({ (module_of definitions) with type_declarations }, definitions) ]
   in
   let union name tags =
-    { type_declaration_span = None; named_for = None; type_name = name; type_parameters = [];
+    { type_declaration_span = None; named_for = None; type_kind = Alias; type_name = name; type_parameters = [];
       definition = node (Type_tag_union (List.map (fun t -> { tag_name = t; payload_types = [] }) tags)) }
   in
   let declared = [ fails; host_of_f; function_definition "y" "x" (variable "x") ] in
@@ -2376,9 +2424,9 @@ let () =
     in
     { Flat_tree.path = "M.roc"; root = flat "file" [ flat "type-mod" []; flat "statements" (block :: file_level) ] }
   in
-  let read_module file =
+  let read_module ?(source = [||]) file =
     let refusals = Refusal.collector () in
-    let m = Reader.roc_module refusals file in
+    let m = Reader.roc_module refusals ~source file in
     (m, List.map (fun (r : Refusal.t) -> r.kind) (Refusal.all refusals))
   in
   let callee_of (m : roc_module option) name =
@@ -2432,12 +2480,30 @@ let () =
     (with_binder "g") (with_binder "h");
   (* A file-level type, named in an annotation inside the braces. *)
   let ty_named name = flat ~attributes:[ ("name", name) ] "ty" [] in
+  (* `T : [A]` on line 1: the header's span ends at T, the body's starts at `[`. *)
+  let at_line ~from ~until (n : Flat_tree.node) = { n with span = Some { Span.start = { line = 1; column = from }; stop = { line = 1; column = until } } } in
+  let type_decl_of name ~source =
+    let body_column = String.index source '[' + 1 in
+    flat "s-type-decl"
+      [ at_line ~from:1 ~until:(String.length name + 1) (flat ~attributes:[ ("name", name) ] "header" []);
+        at_line ~from:body_column ~until:(String.length source + 1) (flat "ty-tag-union" [ flat "tags" [ ty_named "A" ] ]) ]
+  in
   let m, refused =
-    read_module
+    read_module ~source:[| "T : [A]" |]
       (roc_file
          ~inside:[ flat ~attributes:[ ("name", "f") ] "s-type-anno" [ flat "ty-fn" [ ty_named "T"; ty_named "U8" ] ]; decl "f" (lambda "x" (ident "x")) ]
-         ~file_level:[ flat "s-type-decl" [ flat ~attributes:[ ("name", "T") ] "header" []; flat "ty-tag-union" [ flat "tags" [ ty_named "A" ] ] ] ])
+         ~file_level:[ type_decl_of "T" ~source:"T : [A]" ])
   in
+  let kind_read source =
+    match read_module ~source:[| source |] (roc_file ~inside:[ type_decl_of "T" ~source ] ~file_level:[]) with
+    | Some m, _ -> (List.hd m.type_declarations).type_kind
+    | None, _ -> failwith "no module"
+  in
+  check "a type declared with `:` is read as an alias" (kind_read "T : [A]" = Alias);
+  check "near miss: a type declared with `:=` is read as nominal" (kind_read "T := [A]" = Nominal);
+  check "near miss: a type declared with `::` is read as nominal (opaque)" (kind_read "T :: [A]" = Nominal);
+  check "a declaration split by neither stops the run"
+    (match kind_read "T = [A]" with _ -> false | exception Tool_output.Malformed _ -> true);
   check "a file-level type named in an annotation is qualified (`M.T`), other names not"
     (refused = []
     && match m with

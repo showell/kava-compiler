@@ -195,7 +195,7 @@ let file_level_reads ~lambda_binder =
             flat "statements" [ block; anno "g" (flat "ty-fn" [ ty_var "a"; ty_var "a" ]); decl "g" (lambda "y" (ident "y")) ] ] }
   in
   let refusals = Refusal.collector () in
-  match Reader.roc_module refusals file with
+  match Reader.roc_module refusals ~source:[||] file with
   | Some m ->
     let refused = List.map (fun (r : Refusal.t) -> r.kind) (Refusal.all refusals) in
     let expected = if lambda_binder = "g" then [ Refusal.Private_name_bound "g" ] else [] in
@@ -356,7 +356,7 @@ let fixtures =
          spelled kind_is_eq captures the call; a definition spelled so
          hides the export. Each beside a near miss spelled kind_equal. *)
       (let kind =
-         { type_declaration_span = None; named_for = None; type_name = "Kind"; type_parameters = [];
+         { type_declaration_span = None; named_for = None; type_kind = Alias; type_name = "Kind"; type_parameters = [];
            definition = node (Type_tag_union [ { tag_name = "On"; payload_types = [] }; { tag_name = "Off"; payload_types = [] } ]) }
        in
        let typed = ([ kind ], [ (7, "[Off, On]") ], [ "M.Kind" ]) in

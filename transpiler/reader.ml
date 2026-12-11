@@ -338,7 +338,34 @@ let rec qualified_private_types module_name private_types (t : type_expression) 
 (* A type module: `Name :: [].{ declarations }`, the file's first statement,
    then any file-level definitions, types and annotations: the module's
    private ones, read as its own (each unqualified read of one qualified). *)
-let roc_module refusals (file : Flat_tree.file) =
+(* Whether a declaration is `Name : ...` (an alias) or `Name := ...` /
+   `Name :: ...` (a type of its own). Roc's printer leaves the kind out of
+   the tree, so it is read from [source] (the file's lines), between the
+   header's end and the body's start; anything else there stops the run. *)
+let type_kind ~source ~path (header : Flat_tree.node) (body : Flat_tree.node) =
+  match (header.span, body.span) with
+  | Some h, Some b ->
+    let line n = if n >= 1 && n <= Array.length source then source.(n - 1) else Tool_output.malformed "%s has no line %d" path n in
+    let piece n ~from ~until =
+      let text = line n in
+      let until = min until (String.length text) in
+      if from > until then "" else String.sub text from (until - from)
+    in
+    let between =
+      if h.stop.line = b.start.line then piece h.stop.line ~from:(h.stop.column - 1) ~until:(b.start.column - 1)
+      else
+        String.concat " "
+          (piece h.stop.line ~from:(h.stop.column - 1) ~until:max_int
+           :: List.init (b.start.line - h.stop.line - 1) (fun i -> line (h.stop.line + 1 + i))
+          @ [ piece b.start.line ~from:0 ~until:(b.start.column - 1) ])
+    in
+    (match String.trim between with
+     | ":" -> Alias
+     | ":=" | "::" -> Nominal
+     | other -> Tool_output.malformed "%s:%d: a type declaration's header and body are split by %S, not `:`, `:=` or `::`" path h.stop.line other)
+  | _ -> Tool_output.malformed "%s: a type declaration with no span: whether it is `:` or `:=` can't be read" path
+
+let roc_module refusals ~source (file : Flat_tree.file) =
   let context = { refusals } in
   let refuse_module node =
     ignore (unread context node Refusal.In_module (fun k -> Unread_statement k))
@@ -377,6 +404,7 @@ let roc_module refusals (file : Flat_tree.file) =
               {
                 type_declaration_span = item.span;
                 named_for = None;
+                type_kind = type_kind ~source ~path:file.path header body;
                 type_name = Option.get (attribute header "name");
                 type_parameters =
                   List.map

@@ -57,7 +57,8 @@ let run ~flat_path ~types_path ~port_folder ~hand_folder ~roc_version ~out_folde
     List.filter_map
       (fun (f : Flat_tree.file) ->
         let refusals = Refusal.collector () in
-        Option.map (fun m -> (f, m, refusals)) (Reader.roc_module refusals f))
+        let source = Array.of_list (Tool_output.read_lines f.path) in
+        Option.map (fun m -> (f, m, refusals)) (Reader.roc_module refusals ~source f))
       tree.files
   in
   (* A table line that names no declared type or field is a no-op: stop. *)
@@ -95,30 +96,16 @@ let run ~flat_path ~types_path ~port_folder ~hand_folder ~roc_version ~out_folde
   (* The anonymous types, named once for the run, in the run's order: a
      shape the run already declares or named is that type (one owner per
      shape); a module's local records come after its annotations' types. *)
-  let declared_so_far = ref (Equality.declared_types (List.map (fun (_, m, _, _) -> m) read)) in
   let visible = Equality.visible_to in
   (* First every module's declared and annotated types (their anonymous
      unions and records), then every module's local records, so a local
-     shape finds a type some module declares before naming its own. *)
-  (* Duplicate unions (duplicate_unions.ml), merged in the run's order: a
-     module's declared union of an earlier module's union's shape is that
-     union, before the module names its own anonymous types. *)
-  let merges = ref [] in
-  let imports_of name =
-    match List.find_opt (fun (_, (m : Syntax.roc_module), _, _) -> m.module_name = name) read with Some (_, m, _, _) -> m.imports | None -> []
-  in
-  let annotated =
-    List.mapi
-      (fun position (path, (whole : Syntax.roc_module), refusals, index) ->
-        let earlier_modules = List.filteri (fun i _ -> i < position) module_names in
-        let whole, added =
-          Duplicate_unions.merged ~cut_over ~imports_of
-            ~earlier:(List.filter (fun (d : Equality.declared) -> List.mem d.module_name earlier_modules) !declared_so_far)
-            ~merges_so_far:!merges whole
-        in
-        List.iter (fun (m : Duplicate_unions.merge) -> Printf.printf "merged union: %s is %s (the same tags and payload types, named earlier in the run)\n" m.merged m.owner) added;
-        merges := !merges @ added;
-        declared_so_far := List.filter (fun (d : Equality.declared) -> not (List.exists (fun (m : Duplicate_unions.merge) -> m.merged = d.qualified) added)) !declared_so_far;
+     shape finds a type some module declares before naming its own. The
+     duplicate unions (duplicate_unions.ml) merge in the run's order, each
+     module's before it names its own anonymous types. *)
+  let merged, merges =
+    Duplicate_unions.merge_run ~cut_over
+      (List.map (fun (_, m, _, index) -> (m, index)) read)
+      ~name_own:(fun ~declared (whole : Syntax.roc_module) ->
         let reached, unreachable =
           List.partition (fun (d : Syntax.definition) -> is_reachable whole.module_name d.definition_name) whole.definitions
         in
@@ -126,15 +113,22 @@ let run ~flat_path ~types_path ~port_folder ~hand_folder ~roc_version ~out_folde
            ownership follows the import order, so no module comes to depend
            on one that depends on it. *)
         let named_module, named, ambiguous =
-          Anonymous_types.name_types ~declared:(visible whole !declared_so_far) names { whole with definitions = reached }
+          Anonymous_types.name_types ~declared:(visible whole declared) names { whole with definitions = reached }
         in
-        declared_so_far := !declared_so_far @ Equality.declared_types [ { named_module with type_declarations = named } ];
-        (path, whole, named_module, named, ambiguous, reached, unreachable, refusals, index))
-      read
+        ( (named_module, named, ambiguous, reached, unreachable),
+          Equality.declared_types [ { named_module with type_declarations = named } ] ))
   in
-  List.iter (fun (_, _, _, _, _, _, _, _, index) -> Duplicate_unions.rename_checked !merges index) annotated;
+  List.iter
+    (fun (m : Duplicate_unions.merge) -> Printf.printf "merged union: %s is %s (the same tags and payload types, named earlier in the run)\n" m.merged m.owner)
+    merges;
+  let annotated =
+    List.map2
+      (fun (path, _, refusals, index) (whole, (named_module, named, ambiguous, reached, unreachable)) ->
+        (path, whole, named_module, named, ambiguous, reached, unreachable, refusals, index))
+      read merged
+  in
   (* The declared list again, each module's fields now naming their unions. *)
-  declared_so_far := Equality.declared_types (List.map (fun (_, _, named_module, _, _, _, _, _, _) -> named_module) annotated);
+  let declared_so_far = ref (Equality.declared_types (List.map (fun (_, _, named_module, _, _, _, _, _, _) -> named_module) annotated)) in
   let prepared =
     List.map
       (fun (path, whole, (named_module : Syntax.roc_module), named, ambiguous, reached, unreachable, refusals, index) ->
