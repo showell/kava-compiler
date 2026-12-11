@@ -14,7 +14,7 @@
    tokens (its parent, its methods' names, `this` and `super`) and calls
    here for the desugared trees and names. The class refusals' texts live
    here ([class_refusal]), but for the two a class shares with object
-   literals (Accessors, Generators), which are Property_refusal's; the
+   literals (Accessors, Generators), which are Shared_refusal's; the
    faults Parser raises with them are Parser's, as are its plain syntax
    faults (`expected ...`). *)
 
@@ -98,11 +98,11 @@ let class_refusal refusal =
   | Never_ends -> "a class that never ends (expected `}`)"
   | Two_constructors -> "SyntaxError: A class may only have one constructor"
   | Two_statics name -> "unsupported: two static methods named `" ^ name ^ "`"
-  | Accessors -> Property_refusal.refusal_text Accessors
+  | Accessors -> Shared_refusal.refusal_text Accessors
   | Fields -> "unsupported: class fields (set them on `this` in the constructor)"
   | Private -> "unsupported: private fields and methods (`#`)"
   | Computed_names -> "unsupported: computed method names"
-  | Generators -> Property_refusal.refusal_text Generators
+  | Generators -> Shared_refusal.refusal_text Generators
   | Static_blocks -> "unsupported: static blocks"
   | Named_by_literal -> "unsupported: a method named by anything but a name"
   | Returns_value -> "unsupported: a constructor that returns a value"

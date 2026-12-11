@@ -1,4 +1,4 @@
-(* Refusals several parse sites share, and their texts; property_refusal.ml
+(* Refusals several parse sites share, and their texts; shared_refusal.ml
    says which sites use each. *)
 
 type t = Accessors | Generators | Computed_names | Private_names | Colon_expected

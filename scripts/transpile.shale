@@ -41,8 +41,8 @@ const PORT = arg("port", "port")
 -- is caught too.
 -- compiler/'s modules written by hand, never cut over from a Roc module:
 -- not context for a run (front_end.ml composes Parser and Resolve;
--- property_refusal.ml holds refusal texts several parse sites share).
-const HAND_ONLY = {"compiler/front_end.ml", "compiler/property_refusal.ml"}
+-- shared_refusal.ml holds refusal texts several parse sites share).
+const HAND_ONLY = {"compiler/front_end.ml", "compiler/shared_refusal.ml"}
 const OUT_ML = re_replace(re_replace(arg("out", "generated"), "^(\\./)+", ""), "/+$", "")
 
 -- The tool's first line, which must name the pinned Roc.

@@ -210,7 +210,7 @@ moves to `compiler/`, where it is owned and improved by hand, and gate 4
 stops regenerating it. The lexer layer (`lexer.ml`; `token_lines.ml`
 retired with the token oracle) and the parser layer (Ast, NumberText,
 ParserBasics, Parser, ClassDesugaring, ScopeLayout and the printer
-AstLines; Property_refusal, split out of ParserBasics by hand since) are
+AstLines; Shared_refusal, split out of ParserBasics by hand since) are
 cut over, and so is Resolve, so
 `generated/` is gone and the gate says no module is generated. It last
 regenerated a file (resolve.ml) at 598d741. The transpiler is parked

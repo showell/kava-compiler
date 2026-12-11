@@ -35,7 +35,7 @@ const WHO = "scripts/fault_texts.shale"
 const INPUTS = "oracles/inputs"
 -- The compiler's functions whose arms' literals are fault texts, each by
 -- its file; one no longer defined there fails the run.
-const FAULT_TEXTS = {"class_desugaring.ml class_refusal", "property_refusal.ml refusal_text", "parser_basics.ml unsupported_word", "parser_basics.ml class_redeclared"}
+const FAULT_TEXTS = {"class_desugaring.ml class_refusal", "shared_refusal.ml refusal_text", "parser_basics.ml unsupported_word", "parser_basics.ml class_redeclared"}
 -- The fault makers: the functions that make a fault of a text argument,
 -- each by its file and name. fault_makers (below) finds them by what they
 -- do, and the run fails unless what it finds is this list exactly, so a

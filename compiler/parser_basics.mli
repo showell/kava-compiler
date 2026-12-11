@@ -130,7 +130,7 @@ val is_arrow_start : state -> bool
 val refuse_operator : state -> string list -> string -> (unit, Lexer.fault) result
 
 (* A shared property refusal as a fault at the current token. *)
-val refusal_here : state -> Property_refusal.t -> ('a, Lexer.fault) result
+val refusal_here : state -> Shared_refusal.t -> ('a, Lexer.fault) result
 
 (* A property's name after `.`, and the state after it. *)
 val property_name : state -> (string * state, Lexer.fault) result

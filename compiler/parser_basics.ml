@@ -3,7 +3,7 @@
    layer by layer"). *)
 
 (* The parser's state and its small steps: the current token, lookahead,
-   the shared fault texts (and Property_refusal's as faults), and the
+   the shared fault texts (and Shared_refusal's as faults), and the
    lookups of a bracket's matching close (a table built once,
    [close_indices]). The token index and the function
    count are plain ints (docs/GATES.md, the number divergence report): they
@@ -228,8 +228,8 @@ let refuse_operator parser (puncts : string list) why =
   | _ -> Ok ()
 
 (* A shared property refusal as a fault at the current token. *)
-let refusal_here parser (refusal : Property_refusal.t) : ('a, Lexer.fault) result =
-  Error (fault_here parser (Property_refusal.refusal_text refusal))
+let refusal_here parser (refusal : Shared_refusal.t) : ('a, Lexer.fault) result =
+  Error (fault_here parser (Shared_refusal.refusal_text refusal))
 
 let property_name parser : (string * state, Lexer.fault) result =
   match (current_token parser).kind with
