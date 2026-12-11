@@ -94,6 +94,8 @@ type environment = {
   builders : String_builders.t;  (** the run's string builders (string_builders.ml): Str fields that are Rbuilders *)
   totality : Totality.t;  (** the run's functions that never raise (totality.ml), for the order of evaluation *)
   named_arguments : Named_arguments.t;  (** the record parameters that are labelled arguments (named_arguments.ml) *)
+  parameter_annotations : ((string * string) * type_expression list) list;
+      (** each annotated function of the run, by (module, name), with its annotation's parameter types: what settles a call's record argument ([argument]) *)
   options : Options.t;  (** the run's unions that are options (options.ml) *)
   faults : Faults.t;  (** the run's functions whose Err raises Fault (faults.ml) *)
   counts : Counts.t;  (** the count additions written as OCaml's `+` (counts.ml) *)
@@ -1245,9 +1247,9 @@ let rec expression environment (e : expression) : string option =
         marker environment "append-in-loop" e "a list grown inside a loop"
       else ""
     in
-    let callee = read callee in
-    let texts = all (List.map read arguments) in
-    let* callee = callee in
+    let callee_text = read callee in
+    let texts = all (List.mapi (argument environment name) arguments) in
+    let* callee = callee_text in
     let* texts = texts in
     let lets, texts = in_source_order environment arguments texts in
     Some (note ^ with_lets lets (parenthesized (String.concat " " (callee :: List.map parenthesized texts))))
@@ -1671,6 +1673,33 @@ and position_text environment ~position_type (fields : field_value list) =
       | _ -> None)
     | None -> None)
   | _ -> None
+
+(* A call's argument at [index]. A record literal passed to an annotated
+   function of the run takes that function's parameter type's names among
+   the ones that settle a shape several declared records share
+   (record_alias's `annotation_types`), as the caller's own annotation
+   does: `with_signature(reader, { site, parameters, result })` is a
+   KavaReaderAnnotations.WrittenSignature, not the KavaState.TypedFunction
+   of the same field names. The one place a callee's annotation reaches a
+   caller. *)
+and argument environment (callee : name) index (a : expression) =
+  let parameter_type =
+    match (a.shape, callee.qualifier) with
+    | Record { base = None; _ }, Some q -> (
+      match List.assoc_opt (q, callee.base) environment.parameter_annotations with
+      | Some parameters -> List.nth_opt parameters index
+      | None -> None)
+    | _ -> None
+  in
+  match parameter_type with
+  | None -> expression environment a
+  | Some parameter_type ->
+    let state = environment.current_definition in
+    let saved = state.annotation_types in
+    state.annotation_types <- annotation_type_names parameter_type @ saved;
+    let text = expression environment a in
+    state.annotation_types <- saved;
+    text
 
 (* A block: its statements in order, its value the last one's, or `()`
    (Roc's `{}`) when the last is no expression. *)

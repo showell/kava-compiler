@@ -59,6 +59,7 @@ let environment () =
     builders = String_builders.empty;
     totality = Totality.empty;
     named_arguments = Named_arguments.empty;
+    parameter_annotations = [];
     options = Options.empty;
     faults = Faults.empty;
     counts = Counts.empty;

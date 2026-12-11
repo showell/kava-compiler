@@ -69,6 +69,7 @@ let environment ?(types = []) ?(groups = []) ?roc_can_scopes () =
     builders = String_builders.empty;
     totality = Totality.empty;
     named_arguments = Named_arguments.empty;
+    parameter_annotations = [];
     options = Options.empty;
     faults = Faults.empty;
     counts = Counts.empty;
@@ -498,6 +499,23 @@ let () =
     (Option.map (fun r -> r.Translate.ocaml_type) (Translate.record_alias (imported [ ("Ast.Where", [ "column"; "line" ]) ]) where_shape) = Some "Ast.where");
   check "a shape two imported aliases declare is neither"
     (Translate.record_alias (imported [ ("Ast.Where", [ "column"; "line" ]); ("Lexer.TokenPlace", [ "column"; "line" ]) ]) where_shape = None);
+  (* A record literal passed to an annotated function: the callee's
+     parameter type settles a shape two declared records share. *)
+  let place_record = node ~line:70 (Record { base = None; fields = [ { label = "line"; value = variable "l" }; { label = "column"; value = variable "c" } ] }) in
+  let call_with_place callee_module =
+    node (Call { callee = node (Variable { qualifier = Some callee_module; base = "at" }); arguments = [ variable "s"; place_record ] })
+  in
+  let two_places_environment () =
+    { (environment ~types:[ (70, "{ column : U64, line : U64 }") ] ()) with
+      imported_aliases = [ ("P.Where", [ "column"; "line" ]); ("Q.Place", [ "column"; "line" ]) ];
+      parameter_annotations = [ (("Q", "at"), [ node (Type_name "Q.State"); node (Type_name "Q.Place") ]) ] }
+  in
+  check "a record argument takes the type the callee's annotation gives its parameter"
+    (match Translate.expression (two_places_environment ()) (call_with_place "Q") with Some t -> contains_text t ": Q.place)" | None -> false);
+  check "near miss: a callee with no annotation in the run leaves the shape unsettled"
+    (let e = two_places_environment () in
+     Translate.expression e (call_with_place "R") = None
+     && match kinds e with [ Refusal.Anonymous_record _ ] -> true | _ -> false);
   (* Pairs, opt in by table; any other shape is not a pair. *)
   let record_of labels = node (Record { base = None; fields = List.map (fun l -> { label = l; value = variable l }) labels }) in
   check "a listed shape is a pair in the table's order" (text_of (record_of [ "exponent"; "mantissa" ]) = "(mantissa, exponent)");
