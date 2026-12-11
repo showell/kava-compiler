@@ -22,21 +22,21 @@ Valued | Bare
 type return_site = { keyword_start : int; keyword_end : int; returned : return_site_returned; ending : return_site_ending; next_token : int }
 
 type charged_site_kind = 
-(* port-suspect 2 anonymous-union-type: named for the union in ChargedSite's field kind (Roc line 238) *)
+(* port-suspect 2 anonymous-union-type: named for the union in ChargedSite's field kind (Roc line 243) *)
 Called of Rstr.t | Spread | Grown of Rstr.t | Grown_by of Rstr.t
 
 type charged_site = { index : int; kind : charged_site_kind }
 
 type proved_clause_word = 
-(* port-suspect 2 anonymous-union-type: named for the union in ProvedClause's field word (Roc line 320) *)
+(* port-suspect 2 anonymous-union-type: named for the union in ProvedClause's field word (Roc line 325) *)
 Requires | Ensures
 
 type proved_clause = { word : proved_clause_word; text : Rstr.t; 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 322) *)
+(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 327) *)
 at : int }
 
 type contracted_parameters = 
-(* port-suspect 2 anonymous-record-type: named for the record each item of Contracted's field parameters is (Roc line 331) *)
+(* port-suspect 2 anonymous-record-type: named for the record each item of Contracted's field parameters is (Roc line 336) *)
 { name : Rstr.t; shape : Kava_checks.parameter_shape }
 
 type contracted = { site : int; name : Rstr.t; parameters : contracted_parameters Rlist.t; clauses : proved_clause Rlist.t }
@@ -46,7 +46,7 @@ type contracts = Proved | Guarded
 type sized_class = Logarithmic | Linear | Linearithmic | Quadratic | Cubic
 
 type claim_over = 
-(* port-suspect 2 anonymous-union-type: named for the union in Claim's field over (Roc line 271) *)
+(* port-suspect 2 anonymous-union-type: named for the union in Claim's field over (Roc line 276) *)
 Constant | Over of { class_ : sized_class; size : Kava_cost_size.claim_size }
 
 type claim = { over : claim_over; token : int; line : int; column : int }
@@ -54,7 +54,7 @@ type claim = { over : claim_over; token : int; line : int; column : int }
 type function_kind = Function | Method | Constructor | Arrow
 
 type costed_body = 
-(* port-suspect 2 anonymous-union-type: named for the union in Costed's field body (Roc line 290) *)
+(* port-suspect 2 anonymous-union-type: named for the union in Costed's field body (Roc line 295) *)
 Framed of { open_ : int; close : int } | Unframed
 
 type costed = { name : Rstr.t; claim : claim; body : costed_body; kind : function_kind; parameters : Kava_checks.parameter Rlist.t; result_said : bool; bound_to : Rstr.t }
@@ -67,23 +67,19 @@ type expected = { keyword : int; past : int; span : expect_span }
 
 type loop_body = { line : int; first : int; past : int }
 
-type parameter_holds_holds = 
-(* port-suspect 2 anonymous-record-type: named for the record each item of ParameterHolds's field holds is (Roc line 224) *)
-{ name : Rstr.t; hold : Kava_checks.parameter_hold }
+type parameter_hold = { name : Rstr.t; hold : Kava_checks.parameter_hold }
 
-type parameter_holds = { site : int; holds : parameter_holds_holds Rlist.t }
+type parameter_holds = { site : int; holds : parameter_hold Rlist.t }
 
 type typed_body = { first : int; past : int; typed : bool }
 
-type typed_function_parameters = 
-(* port-suspect 2 anonymous-record-type: named for the record each item of TypedFunction's field parameters is (Roc line 209) *)
-{ name : Rstr.t; shape : Kava_checks.parameter_shape; rest : bool }
+type typed_parameter = { name : Rstr.t; shape : Kava_checks.parameter_shape; rest : bool }
 
 type typed_function_result = 
-(* port-suspect 2 anonymous-union-type: named for the union in TypedFunction's field result (Roc line 215) *)
+(* port-suspect 2 anonymous-union-type: named for the union in TypedFunction's field result (Roc line 209) *)
 Typed of Kava_types.shape * Rstr.t | Void | Untyped
 
-type typed_function = { site : int; parameters : typed_function_parameters Rlist.t; result : typed_function_result }
+type typed_function = { site : int; parameters : typed_parameter Rlist.t; result : typed_function_result }
 
 type state_argument_holds = 
 (* port-suspect 2 anonymous-record-type: named for the record each item of State's field argument_holds is (Roc line 134) *)
@@ -128,18 +124,18 @@ at : int; file : Rstr.t; code : code; strip_edits : Edits.edit Rlist.t; checked_
 type source = { src : int Rlist.t; tokens : Kava_tokens.spanned Rlist.t; file : Rstr.t; contracts : contracts }
 
 type with_edits_argument = 
-(* port-suspect 2 anonymous-record-type: named for the record with_edits takes as argument (Roc line 520) *)
+(* port-suspect 2 anonymous-record-type: named for the record with_edits takes as argument (Roc line 525) *)
 { strip_edits : Edits.edit Rlist.t; checked_edits : Edits.edit Rlist.t }
 
 type with_use_argument = 
-(* port-suspect 2 anonymous-record-type: named for the record with_use takes as argument (Roc line 578) *)
+(* port-suspect 2 anonymous-record-type: named for the record with_use takes as argument (Roc line 583) *)
 { index : int; name : Rstr.t; role : role }
 
 type with_loop_body_argument = 
-(* port-suspect 2 anonymous-record-type: named for the record with_loop_body takes as argument (Roc line 634) *)
+(* port-suspect 2 anonymous-record-type: named for the record with_loop_body takes as argument (Roc line 639) *)
 { code : code; body : loop_body }
 
-(* port-suspect 4 long-function: 42 lines (Roc line 336) *)
+(* port-suspect 4 long-function: 42 lines (Roc line 341) *)
 let start_of (source : source) : state =
 ({ src = (source : source).src; tokens = (source : source).tokens; at = 0; file = (source : source).file; code = Ordinary; strip_edits = Rlist.empty; checked_edits = Rlist.empty; body_wraps = Rlist.empty; uses = Rlist.empty; results_named = Rlist.empty; constants = Rlist.empty; ghost_names = Rlist.empty; ghost_fields = Rlist.empty; loops = Rlist.empty; bodies = Rlist.empty; frames = Rlist.empty; olds = 0; carried = Rlist.empty; loop_bodies = Rlist.empty; sites = Rlist.empty; cost_claims = Rlist.empty; loop_claims = Rlist.empty; sizes = Rlist.empty; functions = Rlist.empty; bodies_typed = Rlist.empty; edge_guards = Rlist.empty; owned_declared = Rlist.empty; parameter_holds = Rlist.empty; argument_holds = Rlist.empty; drafted = Rlist.empty; contracts = (source : source).contracts; contracted_functions = Rlist.empty; typed_names = Rlist.empty; signatures = Rlist.empty; typed_parameters = Rlist.empty; typed_fields = Rlist.empty; tree_cuts = Rlist.empty; aliases = Rlist.empty; alias_starts = Rlist.empty; expects = Rlist.empty } : state)
 
@@ -149,7 +145,7 @@ let token_at (reader : state) (index : int) : Kava_tokens.spanned =
 | Error (Out_of_bounds) -> (begin
 let why = "KavaState.token_at: the tokens end with an end token" in
 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 386) *)
+(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 391) *)
 (match (Rlist.last ((reader : state).tokens)) with Ok value -> value | Error _ -> (Crash.crash why))
 end))
 
@@ -208,19 +204,19 @@ let rec loop_1 at =
 (if (U64.is_lt (at) (past)) then (begin
 let here = (token_at (reader) (at)) in
 (if (((U64.is_gt (at) (first))) && ((U64.is_gt ((here : Kava_tokens.spanned).start) (((token_at (reader) (
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 501) *)
+(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 506) *)
 (U64.minus (at) (1)))) : Kava_tokens.spanned).end_)))) then (begin
 out := (Rlist.append (!out) (32 (* ' ' *)));
 ()
 end));
 out := (Rlist.concat (!out) ((Rlist.sublist ((reader : state).src) ~start:((here : Kava_tokens.spanned).start) ~len:(
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 506) *)
+(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 511) *)
 (U64.minus ((here : Kava_tokens.spanned).end_) ((here : Kava_tokens.spanned).start))))));
 let at = (U64.plus (at) (1)) in
 (loop_1 (at))
 end)
 else (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 510) *)
+(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 515) *)
 (match (Rstr.from_utf8 (!out)) with Ok value -> value | Error _ -> (Crash.crash "KavaState.one_line: tokens hold whole characters"))))
 in
 loop_1 at
@@ -242,7 +238,7 @@ end))
 let past_closing (reader : state) (index : int) : int =
 begin
 let depth = (
-(* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number (Roc line 465) *)
+(* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number (Roc line 470) *)
 0) in
 let at = (index) in
 let done_ = ref (false) in
@@ -251,41 +247,41 @@ let rec loop_1 at depth =
 let kind = ((token_at (reader) (at)) : Kava_tokens.spanned).kind in
 let depth = (match kind with
 | Lexer.Punct ("(") -> ((I64.plus (depth) (
-(* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number (Roc line 471) *)
-1)))
-| Lexer.Punct ("[") -> ((I64.plus (depth) (
-(* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number (Roc line 472) *)
-1)))
-| Lexer.Punct ("{") -> ((I64.plus (depth) (
-(* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number (Roc line 473) *)
-1)))
-| Lexer.Template_head (_) -> ((I64.plus (depth) (
-(* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number (Roc line 474) *)
-1)))
-| Lexer.Punct (")") -> (
-(* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number; Roc saturates where this crashes past 63 bits (Roc line 475) *)
-(I64.minus (depth) (
-(* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number (Roc line 475) *)
-1)))
-| Lexer.Punct ("]") -> (
-(* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number; Roc saturates where this crashes past 63 bits (Roc line 476) *)
-(I64.minus (depth) (
 (* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number (Roc line 476) *)
 1)))
-| Lexer.Punct ("}") -> (
-(* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number; Roc saturates where this crashes past 63 bits (Roc line 477) *)
-(I64.minus (depth) (
+| Lexer.Punct ("[") -> ((I64.plus (depth) (
 (* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number (Roc line 477) *)
 1)))
-| Lexer.Template_tail (_) -> (
-(* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number; Roc saturates where this crashes past 63 bits (Roc line 478) *)
-(I64.minus (depth) (
+| Lexer.Punct ("{") -> ((I64.plus (depth) (
 (* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number (Roc line 478) *)
+1)))
+| Lexer.Template_head (_) -> ((I64.plus (depth) (
+(* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number (Roc line 479) *)
+1)))
+| Lexer.Punct (")") -> (
+(* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number; Roc saturates where this crashes past 63 bits (Roc line 480) *)
+(I64.minus (depth) (
+(* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number (Roc line 480) *)
+1)))
+| Lexer.Punct ("]") -> (
+(* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number; Roc saturates where this crashes past 63 bits (Roc line 481) *)
+(I64.minus (depth) (
+(* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number (Roc line 481) *)
+1)))
+| Lexer.Punct ("}") -> (
+(* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number; Roc saturates where this crashes past 63 bits (Roc line 482) *)
+(I64.minus (depth) (
+(* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number (Roc line 482) *)
+1)))
+| Lexer.Template_tail (_) -> (
+(* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number; Roc saturates where this crashes past 63 bits (Roc line 483) *)
+(I64.minus (depth) (
+(* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number (Roc line 483) *)
 1)))
 | _ -> (depth)) in
 let at = (U64.plus (at) (1)) in
 (if (((I64.is_eq (depth) (
-(* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number (Roc line 482) *)
+(* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number (Roc line 487) *)
 0))) || ((Lexer.token_kind_is_eq (kind) (Lexer.End)))) then (begin
 done_ := true;
 ()
@@ -307,9 +303,9 @@ let deleted_in_both (reader : state) (stretch : stretch) : state =
 begin
 let start = ((token_at (reader) ((stretch : stretch).first)) : Kava_tokens.spanned).start in
 
-(* port-suspect 1 keyword-rename: end is an OCaml keyword (Roc line 542) *)
+(* port-suspect 1 keyword-rename: end is an OCaml keyword (Roc line 547) *)
 let end_ = ((token_at (reader) (
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 542) *)
+(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 547) *)
 (U64.minus ((stretch : stretch).past) (1)))) : Kava_tokens.spanned).end_ in
 let cut = (Edits.deletion ((reader : state).src) (({ start = start; end_ = end_; side = Edits.Spaces_before } : Edits.cut))) in
 (with_edits (reader) (({ strip_edits = (Rlist.of_list [ cut ]); checked_edits = (Rlist.of_list [ cut ]) } : with_edits_argument)))

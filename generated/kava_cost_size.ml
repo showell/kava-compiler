@@ -35,7 +35,7 @@ end)
 end
 
 let atom_of (text : Rstr.t) : (atom, parse_error) result =
-(match (Rlist.to_list (Rstr.split_on (text) ("."))) with
+(match (Rlist.first_items (Rstr.split_on (text) (".")) 3) with
 | [word] when (is_word (word)) -> (Ok (({ root = word; measure = Value } : atom)))
 | [word; "length"] when (is_word (word)) -> (Ok (({ root = word; measure = Length } : atom)))
 | _ -> (Error (Not_a_sum)))
@@ -58,7 +58,7 @@ begin
 let terms = ref (Rlist.empty) in
 Rlist.iter ((Rstr.split_on ((without_spaces (text))) ("+"))) (fun piece ->
 begin
-let term = (match (Rlist.to_list (Rstr.split_on (piece) ("-"))) with
+let term = (match (Rlist.first_items (Rstr.split_on (piece) ("-")) 3) with
 | [plain] -> (Plain ((match (atom_of (plain)) with Ok value -> value | Error error -> raise (Early_return (Error error)))))
 | [larger; smaller] when (is_word (smaller)) -> (begin
 (Difference { larger = (match (atom_of (larger)) with Ok value -> value | Error error -> raise (Early_return (Error error))); smaller = smaller })

@@ -25,67 +25,67 @@
 1344 is_word_byte module-value KavaCostSize.is_word_byte
 1399 atom_of module-value KavaCostSize.atom_of
 1408 text roc-binder 144
-1492 text roc-read 144 read 148
-1514 word roc-binder 154
-1526 is_word module-value KavaCostSize.is_word
-1535 word roc-read 154 read 158
-1560 word roc-read 154 read 163
-1597 word roc-binder 168
-1619 is_word module-value KavaCostSize.is_word
-1628 word roc-read 168 read 174
-1653 word roc-read 168 read 179
-1721 without_spaces module-value KavaCostSize.without_spaces
-1737 text roc-binder 539
-1773 kept roc-binder 543
-1811 text roc-read 539 read 548
-1825 byte roc-binder 553
-1844 byte roc-read 553 read 555
-1982 kept roc-read 543 read 560
-1997 value generated-binder 211
-2006 value generated-read 211
-2111 parse module-value KavaCostSize.parse
-2118 text roc-binder 59
-2352 terms roc-var-binder 62 every-version
-2360 ref stdlib Stdlib.ref
-2410 without_spaces module-value KavaCostSize.without_spaces
-2426 text roc-read 59 read 70
-2447 piece roc-binder 65
-2466 term roc-binder 76
-2511 piece roc-read 65 read 80
-2534 plain roc-binder 86
-2560 atom_of module-value KavaCostSize.atom_of
-2569 plain roc-read 86 read 92
-2585 value generated-binder 205
-2594 value generated-read 205
-2608 error generated-binder 206
-2617 raise stdlib Stdlib.raise
-2644 error generated-read 206
-2658 larger roc-binder 95
-2666 smaller roc-binder 96
-2681 is_word module-value KavaCostSize.is_word
-2690 smaller roc-read 96 read 100
-2741 atom_of module-value KavaCostSize.atom_of
-2750 larger roc-read 95 read 110
-2767 value generated-binder 207
-2776 value generated-read 207
-2790 error generated-binder 208
-2799 raise stdlib Stdlib.raise
-2826 error generated-read 208
-2846 smaller roc-read 96 read 111
-2871 raise stdlib Stdlib.raise
-2918 terms roc-var-read 62 version 73 read 118
-3022 terms roc-var-read 62 version 73 read 122
-3030 term roc-read 76 read 124
-3061 text roc-read 59 read 128
-3076 terms roc-var-read 62 version 64 read 130
-3121 value generated-binder 209
-3130 value generated-read 209
-3141 unread_text module-value KavaCostSize.unread_text
-3154 text roc-binder 409
-3190 sum roc-binder 413
-3252 proved roc-binder 417
-3325 difference roc-binder 421
-3376 proved roc-read 417 read 424
-3413 text roc-read 409 read 428
-3435 sum roc-read 413 read 430
-3453 difference roc-read 421 read 432
+1496 text roc-read 144 read 148
+1520 word roc-binder 154
+1532 is_word module-value KavaCostSize.is_word
+1541 word roc-read 154 read 158
+1566 word roc-read 154 read 163
+1603 word roc-binder 168
+1625 is_word module-value KavaCostSize.is_word
+1634 word roc-read 168 read 174
+1659 word roc-read 168 read 179
+1727 without_spaces module-value KavaCostSize.without_spaces
+1743 text roc-binder 539
+1779 kept roc-binder 543
+1817 text roc-read 539 read 548
+1831 byte roc-binder 553
+1850 byte roc-read 553 read 555
+1988 kept roc-read 543 read 560
+2003 value generated-binder 211
+2012 value generated-read 211
+2117 parse module-value KavaCostSize.parse
+2124 text roc-binder 59
+2358 terms roc-var-binder 62 every-version
+2366 ref stdlib Stdlib.ref
+2416 without_spaces module-value KavaCostSize.without_spaces
+2432 text roc-read 59 read 70
+2453 piece roc-binder 65
+2472 term roc-binder 76
+2521 piece roc-read 65 read 80
+2546 plain roc-binder 86
+2572 atom_of module-value KavaCostSize.atom_of
+2581 plain roc-read 86 read 92
+2597 value generated-binder 205
+2606 value generated-read 205
+2620 error generated-binder 206
+2629 raise stdlib Stdlib.raise
+2656 error generated-read 206
+2670 larger roc-binder 95
+2678 smaller roc-binder 96
+2693 is_word module-value KavaCostSize.is_word
+2702 smaller roc-read 96 read 100
+2753 atom_of module-value KavaCostSize.atom_of
+2762 larger roc-read 95 read 110
+2779 value generated-binder 207
+2788 value generated-read 207
+2802 error generated-binder 208
+2811 raise stdlib Stdlib.raise
+2838 error generated-read 208
+2858 smaller roc-read 96 read 111
+2883 raise stdlib Stdlib.raise
+2930 terms roc-var-read 62 version 73 read 118
+3034 terms roc-var-read 62 version 73 read 122
+3042 term roc-read 76 read 124
+3073 text roc-read 59 read 128
+3088 terms roc-var-read 62 version 64 read 130
+3133 value generated-binder 209
+3142 value generated-read 209
+3153 unread_text module-value KavaCostSize.unread_text
+3166 text roc-binder 409
+3202 sum roc-binder 413
+3264 proved roc-binder 417
+3337 difference roc-binder 421
+3388 proved roc-read 417 read 424
+3425 text roc-read 409 read 428
+3447 sum roc-read 413 read 430
+3465 difference roc-read 421 read 432

@@ -1,279 +1,279 @@
-7704 start_of module-value KavaState.start_of
-7714 source roc-binder 565
-7751 source roc-read 565 read 570
-7783 source roc-read 565 read 575
-7824 source roc-read 565 read 582
-8503 source roc-read 565 read 639
-8794 token_at module-value KavaState.token_at
-8804 reader roc-binder 668
-8821 index roc-binder 669
-8878 reader roc-read 668 read 675
-8903 index roc-read 669 read 678
-8922 found roc-binder 682
-8933 found roc-read 682 read 683
-8978 why roc-binder 690
-9149 reader roc-read 668 read 698
-9182 value generated-binder 237
-9191 value generated-read 237
-9223 why roc-read 690 read 702
-9240 token module-value KavaState.token
-9247 reader roc-binder 711
-9288 token_at module-value KavaState.token_at
-9298 reader roc-read 711 read 714
-9308 reader roc-read 711 read 717
-9334 next_token module-value KavaState.next_token
-9346 reader roc-binder 727
-9387 token_at module-value KavaState.token_at
-9397 reader roc-read 727 read 730
-9418 reader roc-read 727 read 734
-9450 previous_token module-value KavaState.previous_token
-9466 reader roc-binder 745
-9507 token_at module-value KavaState.token_at
-9517 reader roc-read 745 read 748
-9549 reader roc-read 745 read 753
-9581 advance module-value KavaState.advance
-9590 reader roc-binder 765
-9621 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
-9647 token module-value KavaState.token
-9654 reader roc-read 765 read 772
-9717 reader roc-read 765 read 777
-9745 reader roc-read 765 read 782
-9775 reader roc-read 765 read 787
-9822 is_punct module-value KavaState.is_punct
-9832 reader roc-binder 799
-9849 text roc-binder 800
-9874 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
-9900 token module-value KavaState.token
-9907 reader roc-read 799 read 806
-9959 text roc-read 800 read 810
-9972 is_word module-value KavaState.is_word
-9981 reader roc-binder 820
-9998 text roc-binder 821
-10023 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
-10049 token module-value KavaState.token
-10056 reader roc-read 820 read 827
-10107 text roc-read 821 read 831
-10120 is_closer module-value KavaState.is_closer
-10131 kind roc-binder 840
-10172 kind roc-read 840 read 842
-10389 is_next_on_line module-value KavaState.is_next_on_line
-10406 reader roc-binder 881
-10441 next roc-binder 885
-10449 next_token module-value KavaState.next_token
-10461 reader roc-read 881 read 888
-10476 Equality.break_is_eq module-value Lexer.Break.derived_is_eq
-10499 next roc-read 885 read 893
-10559 not stdlib Stdlib.not
-10564 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
-10589 next roc-read 885 read 899
-10647 fault_here module-value KavaState.fault_here
-10659 reader roc-binder 911
-10676 why roc-binder 912
-10716 current roc-binder 916
-10727 token module-value KavaState.token
-10734 reader roc-read 911 read 919
-10755 why roc-read 912 read 922
-10782 current roc-read 916 read 926
-10829 current roc-read 916 read 931
-10920 one_line module-value KavaState.one_line
-10930 reader roc-binder 1148
-10947 stretch roc-binder 1149
-10987 first roc-binder 1153
-10996 stretch roc-read 1149 read 1156
-11028 past roc-binder 1159
-11036 stretch roc-read 1149 read 1162
-11067 out roc-var-binder 1164 every-version
-11073 ref stdlib Stdlib.ref
-11098 at roc-var-binder 1166 version 1166
-11104 first roc-read 1153 read 1167
-11122 loop_1 generated-binder 242
-11129 at roc-var-binder 1166 version 1172
-11150 at roc-var-read 1166 version 1172 read 1170
-11155 past roc-read 1159 read 1171
-11178 here roc-binder 1175
-11186 token_at module-value KavaState.token_at
-11196 reader roc-read 1148 read 1178
-11205 at roc-var-read 1166 version 1172 read 1179
-11231 at roc-var-read 1166 version 1172 read 1183
-11236 first roc-read 1153 read 1184
-11262 here roc-read 1175 read 1188
-11300 token_at module-value KavaState.token_at
-11310 reader roc-read 1148 read 1194
-11414 at roc-var-read 1166 version 1172 read 1196
-11469 out roc-var-read 1164 version 1172 read 1201
-11492 out roc-var-read 1164 version 1172 read 1205
-11524 out roc-var-read 1164 version 1201 read 1208
-11547 out roc-var-read 1164 version 1201 read 1212
-11570 reader roc-read 1148 read 1217
-11600 here roc-read 1175 read 1224
-11737 here roc-read 1175 read 1230
-11773 here roc-read 1175 read 1234
-11818 at roc-var-binder 1166 version 1236
-11834 at roc-var-read 1166 version 1172 read 1239
-11847 loop_1 generated-read 242
-11855 at roc-var-read 1166 version 1236
-11982 out roc-var-read 1164 version 1172 read 1244
-11996 value generated-binder 243
-12005 value generated-read 243
-12095 loop_1 generated-read 242
-12102 at roc-var-read 1166 version 1166
-12114 spelling module-value KavaState.spelling
-12124 reader roc-binder 987
-12141 index roc-binder 988
-12174 token_at module-value KavaState.token_at
-12184 reader roc-read 987 read 994
-12193 index roc-read 988 read 995
-12293 one_line module-value KavaState.one_line
-12303 reader roc-read 987 read 1008
-12323 index roc-read 988 read 1011
-12348 index roc-read 988 read 1014
-12390 expect_punct module-value KavaState.expect_punct
-12404 reader roc-binder 945
-12421 text roc-binder 946
-12473 is_punct module-value KavaState.is_punct
-12483 reader roc-read 945 read 950
-12492 text roc-read 946 read 951
-12516 advance module-value KavaState.advance
-12525 reader roc-read 945 read 958
-12560 fault_here module-value KavaState.fault_here
-12572 reader roc-read 945 read 965
-12598 text roc-read 946 read 968
-12622 spelling module-value KavaState.spelling
-12632 reader roc-read 945 read 972
-12642 reader roc-read 945 read 975
-12679 past_closing module-value KavaState.past_closing
-12693 reader roc-binder 1026
-12710 index roc-binder 1027
-12741 depth roc-var-binder 1030 version 1030
-12856 at roc-var-binder 1032 version 1032
-12862 index roc-read 1027 read 1033
-12876 done_ roc-var-binder 1034 every-version
-12884 ref stdlib Stdlib.ref
-12907 loop_1 generated-binder 239
-12914 at roc-var-binder 1032 version 1039
-12917 depth roc-var-binder 1030 version 1039
-12930 not stdlib Stdlib.not
-12936 done_ roc-var-read 1034 version 1039 read 1038
-12960 kind roc-binder 1042
-12969 token_at module-value KavaState.token_at
-12979 reader roc-read 1026 read 1047
-12988 at roc-var-read 1032 version 1039 read 1048
-13028 depth roc-var-binder 1030 version 1050
-13043 kind roc-read 1042 read 1053
-13088 depth roc-var-read 1030 version 1039 read 1060
-13232 depth roc-var-read 1030 version 1039 read 1067
-13376 depth roc-var-read 1030 version 1039 read 1074
-13526 depth roc-var-read 1030 version 1039 read 1080
-13814 depth roc-var-read 1030 version 1039 read 1088
-14102 depth roc-var-read 1030 version 1039 read 1097
-14390 depth roc-var-read 1030 version 1039 read 1106
-14684 depth roc-var-read 1030 version 1039 read 1114
-14801 depth roc-var-read 1030 version 1039 read 1119
-14816 at roc-var-binder 1032 version 1120
-14832 at roc-var-read 1032 version 1039 read 1123
-14862 depth roc-var-read 1030 version 1050 read 1128
-14976 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
-15000 kind roc-read 1042 read 1131
-15033 done_ roc-var-read 1034 version 1039 read 1135
-15059 loop_1 generated-read 239
-15067 at roc-var-read 1032 version 1120
-15072 depth roc-var-read 1030 version 1050
-15091 at roc-var-read 1032 version 1039 read 1138
-15099 loop_1 generated-read 239
-15106 at roc-var-read 1032 version 1032
-15109 depth roc-var-read 1030 version 1030
-15124 with_edits module-value KavaState.with_edits
-15136 reader roc-binder 1265
-15153 edits roc-binder 1266
-15200 reader roc-read 1265 read 1270
-15245 reader roc-read 1265 read 1277
-15288 reader roc-read 1265 read 1283
-15319 edits roc-read 1266 read 1287
-15395 reader roc-read 1265 read 1294
-15428 edits roc-read 1266 read 1298
-15503 reader roc-read 1265 read 1304
-15548 reader roc-read 1265 read 1310
-15581 edits roc-read 1266 read 1314
-15652 reader roc-read 1265 read 1318
-15666 deleted_in_both module-value KavaState.deleted_in_both
-15683 reader roc-binder 1328
-15700 stretch roc-binder 1329
-15739 start roc-binder 1333
-15749 token_at module-value KavaState.token_at
-15759 reader roc-read 1328 read 1338
-15769 stretch roc-read 1329 read 1341
-15909 end_ roc-binder 1345
-15918 token_at module-value KavaState.token_at
-15928 reader roc-read 1328 read 1350
-16033 stretch roc-read 1329 read 1354
-16100 cut roc-binder 1359
-16107 Edits.deletion module-value Edits.deletion
-16124 reader roc-read 1328 read 1364
-16157 start roc-read 1333 read 1368
-16171 end_ roc-read 1345 read 1370
-16225 with_edits module-value KavaState.with_edits
-16237 reader roc-read 1328 read 1375
-16280 cut roc-read 1359 read 1379
-16321 cut roc-read 1359 read 1382
-16364 expect_statements module-value KavaState.expect_statements
-16383 reader roc-binder 1483
-16435 reader roc-read 1483 read 1488
-16458 expected roc-binder 1493
-16471 Edits.deletion module-value Edits.deletion
-16488 reader roc-read 1483 read 1498
-16523 expected roc-read 1493 read 1504
-16555 expected roc-read 1493 read 1510
-16628 with_use module-value KavaState.with_use
-16638 reader roc-binder 1530
-16655 meeting roc-binder 1531
-16704 here roc-binder 1535
-16712 token_at module-value KavaState.token_at
-16722 reader roc-read 1530 read 1538
-16732 meeting roc-read 1531 read 1541
-16776 met roc-binder 1544
-16793 meeting roc-read 1531 read 1549
-16837 meeting roc-read 1531 read 1554
-16881 here roc-read 1535 read 1559
-16925 here roc-read 1535 read 1564
-16969 meeting roc-read 1531 read 1569
-17012 reader roc-read 1530 read 1574
-17063 met roc-read 1544 read 1580
-17108 reader roc-read 1530 read 1588
-17144 reader roc-read 1530 read 1594
-17159 met roc-read 1544 read 1597
-17198 reader roc-read 1530 read 1603
-17222 met roc-read 1544 read 1606
-17260 reader roc-read 1530 read 1611
-17296 reader roc-read 1530 read 1617
-17311 met roc-read 1544 read 1620
-17343 with_code module-value KavaState.with_code
-17354 reader roc-binder 1630
-17371 code roc-binder 1631
-17398 reader roc-read 1630 read 1634
-17418 code roc-read 1631 read 1636
-17439 ghost_deleted module-value KavaState.ghost_deleted
-17454 reader roc-binder 1646
-17471 keyword roc-binder 1647
-17522 whole roc-binder 1651
-17531 Edits.deletion module-value Edits.deletion
-17548 reader roc-read 1646 read 1656
-17582 keyword roc-read 1647 read 1662
-17629 previous_token module-value KavaState.previous_token
-17645 reader roc-read 1646 read 1669
-17733 word roc-binder 1674
-17741 Edits.deletion module-value Edits.deletion
-17758 reader roc-read 1646 read 1679
-17792 keyword roc-read 1647 read 1685
-17838 keyword roc-read 1647 read 1690
-17922 with_edits module-value KavaState.with_edits
-17934 reader roc-read 1646 read 1696
-17977 whole roc-read 1651 read 1700
-18020 word roc-read 1674 read 1703
-18064 with_loop_body module-value KavaState.with_loop_body
-18080 reader roc-binder 1717
-18097 read roc-binder 1718
-18147 read roc-read 1718 read 1722
-18208 reader roc-read 1717 read 1729
-18251 reader roc-read 1717 read 1735
-18274 read roc-read 1718 read 1740
-18333 reader roc-read 1717 read 1744
+7414 start_of module-value KavaState.start_of
+7424 source roc-binder 573
+7461 source roc-read 573 read 578
+7493 source roc-read 573 read 583
+7534 source roc-read 573 read 590
+8213 source roc-read 573 read 647
+8504 token_at module-value KavaState.token_at
+8514 reader roc-binder 676
+8531 index roc-binder 677
+8588 reader roc-read 676 read 683
+8613 index roc-read 677 read 686
+8632 found roc-binder 690
+8643 found roc-read 690 read 691
+8688 why roc-binder 698
+8859 reader roc-read 676 read 706
+8892 value generated-binder 237
+8901 value generated-read 237
+8933 why roc-read 698 read 710
+8950 token module-value KavaState.token
+8957 reader roc-binder 719
+8998 token_at module-value KavaState.token_at
+9008 reader roc-read 719 read 722
+9018 reader roc-read 719 read 725
+9044 next_token module-value KavaState.next_token
+9056 reader roc-binder 735
+9097 token_at module-value KavaState.token_at
+9107 reader roc-read 735 read 738
+9128 reader roc-read 735 read 742
+9160 previous_token module-value KavaState.previous_token
+9176 reader roc-binder 753
+9217 token_at module-value KavaState.token_at
+9227 reader roc-read 753 read 756
+9259 reader roc-read 753 read 761
+9291 advance module-value KavaState.advance
+9300 reader roc-binder 773
+9331 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
+9357 token module-value KavaState.token
+9364 reader roc-read 773 read 780
+9427 reader roc-read 773 read 785
+9455 reader roc-read 773 read 790
+9485 reader roc-read 773 read 795
+9532 is_punct module-value KavaState.is_punct
+9542 reader roc-binder 807
+9559 text roc-binder 808
+9584 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
+9610 token module-value KavaState.token
+9617 reader roc-read 807 read 814
+9669 text roc-read 808 read 818
+9682 is_word module-value KavaState.is_word
+9691 reader roc-binder 828
+9708 text roc-binder 829
+9733 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
+9759 token module-value KavaState.token
+9766 reader roc-read 828 read 835
+9817 text roc-read 829 read 839
+9830 is_closer module-value KavaState.is_closer
+9841 kind roc-binder 848
+9882 kind roc-read 848 read 850
+10099 is_next_on_line module-value KavaState.is_next_on_line
+10116 reader roc-binder 889
+10151 next roc-binder 893
+10159 next_token module-value KavaState.next_token
+10171 reader roc-read 889 read 896
+10186 Equality.break_is_eq module-value Lexer.Break.derived_is_eq
+10209 next roc-read 893 read 901
+10269 not stdlib Stdlib.not
+10274 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
+10299 next roc-read 893 read 907
+10357 fault_here module-value KavaState.fault_here
+10369 reader roc-binder 919
+10386 why roc-binder 920
+10426 current roc-binder 924
+10437 token module-value KavaState.token
+10444 reader roc-read 919 read 927
+10465 why roc-read 920 read 930
+10492 current roc-read 924 read 934
+10539 current roc-read 924 read 939
+10630 one_line module-value KavaState.one_line
+10640 reader roc-binder 1156
+10657 stretch roc-binder 1157
+10697 first roc-binder 1161
+10706 stretch roc-read 1157 read 1164
+10738 past roc-binder 1167
+10746 stretch roc-read 1157 read 1170
+10777 out roc-var-binder 1172 every-version
+10783 ref stdlib Stdlib.ref
+10808 at roc-var-binder 1174 version 1174
+10814 first roc-read 1161 read 1175
+10832 loop_1 generated-binder 242
+10839 at roc-var-binder 1174 version 1180
+10860 at roc-var-read 1174 version 1180 read 1178
+10865 past roc-read 1167 read 1179
+10888 here roc-binder 1183
+10896 token_at module-value KavaState.token_at
+10906 reader roc-read 1156 read 1186
+10915 at roc-var-read 1174 version 1180 read 1187
+10941 at roc-var-read 1174 version 1180 read 1191
+10946 first roc-read 1161 read 1192
+10972 here roc-read 1183 read 1196
+11010 token_at module-value KavaState.token_at
+11020 reader roc-read 1156 read 1202
+11124 at roc-var-read 1174 version 1180 read 1204
+11179 out roc-var-read 1172 version 1180 read 1209
+11202 out roc-var-read 1172 version 1180 read 1213
+11234 out roc-var-read 1172 version 1209 read 1216
+11257 out roc-var-read 1172 version 1209 read 1220
+11280 reader roc-read 1156 read 1225
+11310 here roc-read 1183 read 1232
+11447 here roc-read 1183 read 1238
+11483 here roc-read 1183 read 1242
+11528 at roc-var-binder 1174 version 1244
+11544 at roc-var-read 1174 version 1180 read 1247
+11557 loop_1 generated-read 242
+11565 at roc-var-read 1174 version 1244
+11692 out roc-var-read 1172 version 1180 read 1252
+11706 value generated-binder 243
+11715 value generated-read 243
+11805 loop_1 generated-read 242
+11812 at roc-var-read 1174 version 1174
+11824 spelling module-value KavaState.spelling
+11834 reader roc-binder 995
+11851 index roc-binder 996
+11884 token_at module-value KavaState.token_at
+11894 reader roc-read 995 read 1002
+11903 index roc-read 996 read 1003
+12003 one_line module-value KavaState.one_line
+12013 reader roc-read 995 read 1016
+12033 index roc-read 996 read 1019
+12058 index roc-read 996 read 1022
+12100 expect_punct module-value KavaState.expect_punct
+12114 reader roc-binder 953
+12131 text roc-binder 954
+12183 is_punct module-value KavaState.is_punct
+12193 reader roc-read 953 read 958
+12202 text roc-read 954 read 959
+12226 advance module-value KavaState.advance
+12235 reader roc-read 953 read 966
+12270 fault_here module-value KavaState.fault_here
+12282 reader roc-read 953 read 973
+12308 text roc-read 954 read 976
+12332 spelling module-value KavaState.spelling
+12342 reader roc-read 953 read 980
+12352 reader roc-read 953 read 983
+12389 past_closing module-value KavaState.past_closing
+12403 reader roc-binder 1034
+12420 index roc-binder 1035
+12451 depth roc-var-binder 1038 version 1038
+12566 at roc-var-binder 1040 version 1040
+12572 index roc-read 1035 read 1041
+12586 done_ roc-var-binder 1042 every-version
+12594 ref stdlib Stdlib.ref
+12617 loop_1 generated-binder 239
+12624 at roc-var-binder 1040 version 1047
+12627 depth roc-var-binder 1038 version 1047
+12640 not stdlib Stdlib.not
+12646 done_ roc-var-read 1042 version 1047 read 1046
+12670 kind roc-binder 1050
+12679 token_at module-value KavaState.token_at
+12689 reader roc-read 1034 read 1055
+12698 at roc-var-read 1040 version 1047 read 1056
+12738 depth roc-var-binder 1038 version 1058
+12753 kind roc-read 1050 read 1061
+12798 depth roc-var-read 1038 version 1047 read 1068
+12942 depth roc-var-read 1038 version 1047 read 1075
+13086 depth roc-var-read 1038 version 1047 read 1082
+13236 depth roc-var-read 1038 version 1047 read 1088
+13524 depth roc-var-read 1038 version 1047 read 1096
+13812 depth roc-var-read 1038 version 1047 read 1105
+14100 depth roc-var-read 1038 version 1047 read 1114
+14394 depth roc-var-read 1038 version 1047 read 1122
+14511 depth roc-var-read 1038 version 1047 read 1127
+14526 at roc-var-binder 1040 version 1128
+14542 at roc-var-read 1040 version 1047 read 1131
+14572 depth roc-var-read 1038 version 1058 read 1136
+14686 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
+14710 kind roc-read 1050 read 1139
+14743 done_ roc-var-read 1042 version 1047 read 1143
+14769 loop_1 generated-read 239
+14777 at roc-var-read 1040 version 1128
+14782 depth roc-var-read 1038 version 1058
+14801 at roc-var-read 1040 version 1047 read 1146
+14809 loop_1 generated-read 239
+14816 at roc-var-read 1040 version 1040
+14819 depth roc-var-read 1038 version 1038
+14834 with_edits module-value KavaState.with_edits
+14846 reader roc-binder 1273
+14863 edits roc-binder 1274
+14910 reader roc-read 1273 read 1278
+14955 reader roc-read 1273 read 1285
+14998 reader roc-read 1273 read 1291
+15029 edits roc-read 1274 read 1295
+15105 reader roc-read 1273 read 1302
+15138 edits roc-read 1274 read 1306
+15213 reader roc-read 1273 read 1312
+15258 reader roc-read 1273 read 1318
+15291 edits roc-read 1274 read 1322
+15362 reader roc-read 1273 read 1326
+15376 deleted_in_both module-value KavaState.deleted_in_both
+15393 reader roc-binder 1336
+15410 stretch roc-binder 1337
+15449 start roc-binder 1341
+15459 token_at module-value KavaState.token_at
+15469 reader roc-read 1336 read 1346
+15479 stretch roc-read 1337 read 1349
+15619 end_ roc-binder 1353
+15628 token_at module-value KavaState.token_at
+15638 reader roc-read 1336 read 1358
+15743 stretch roc-read 1337 read 1362
+15810 cut roc-binder 1367
+15817 Edits.deletion module-value Edits.deletion
+15834 reader roc-read 1336 read 1372
+15867 start roc-read 1341 read 1376
+15881 end_ roc-read 1353 read 1378
+15935 with_edits module-value KavaState.with_edits
+15947 reader roc-read 1336 read 1383
+15990 cut roc-read 1367 read 1387
+16031 cut roc-read 1367 read 1390
+16074 expect_statements module-value KavaState.expect_statements
+16093 reader roc-binder 1491
+16145 reader roc-read 1491 read 1496
+16168 expected roc-binder 1501
+16181 Edits.deletion module-value Edits.deletion
+16198 reader roc-read 1491 read 1506
+16233 expected roc-read 1501 read 1512
+16265 expected roc-read 1501 read 1518
+16338 with_use module-value KavaState.with_use
+16348 reader roc-binder 1538
+16365 meeting roc-binder 1539
+16414 here roc-binder 1543
+16422 token_at module-value KavaState.token_at
+16432 reader roc-read 1538 read 1546
+16442 meeting roc-read 1539 read 1549
+16486 met roc-binder 1552
+16503 meeting roc-read 1539 read 1557
+16547 meeting roc-read 1539 read 1562
+16591 here roc-read 1543 read 1567
+16635 here roc-read 1543 read 1572
+16679 meeting roc-read 1539 read 1577
+16722 reader roc-read 1538 read 1582
+16773 met roc-read 1552 read 1588
+16818 reader roc-read 1538 read 1596
+16854 reader roc-read 1538 read 1602
+16869 met roc-read 1552 read 1605
+16908 reader roc-read 1538 read 1611
+16932 met roc-read 1552 read 1614
+16970 reader roc-read 1538 read 1619
+17006 reader roc-read 1538 read 1625
+17021 met roc-read 1552 read 1628
+17053 with_code module-value KavaState.with_code
+17064 reader roc-binder 1638
+17081 code roc-binder 1639
+17108 reader roc-read 1638 read 1642
+17128 code roc-read 1639 read 1644
+17149 ghost_deleted module-value KavaState.ghost_deleted
+17164 reader roc-binder 1654
+17181 keyword roc-binder 1655
+17232 whole roc-binder 1659
+17241 Edits.deletion module-value Edits.deletion
+17258 reader roc-read 1654 read 1664
+17292 keyword roc-read 1655 read 1670
+17339 previous_token module-value KavaState.previous_token
+17355 reader roc-read 1654 read 1677
+17443 word roc-binder 1682
+17451 Edits.deletion module-value Edits.deletion
+17468 reader roc-read 1654 read 1687
+17502 keyword roc-read 1655 read 1693
+17548 keyword roc-read 1655 read 1698
+17632 with_edits module-value KavaState.with_edits
+17644 reader roc-read 1654 read 1704
+17687 whole roc-read 1659 read 1708
+17730 word roc-read 1682 read 1711
+17774 with_loop_body module-value KavaState.with_loop_body
+17790 reader roc-binder 1725
+17807 read roc-binder 1726
+17857 read roc-read 1726 read 1730
+17918 reader roc-read 1725 read 1737
+17961 reader roc-read 1725 read 1743
+17984 read roc-read 1726 read 1748
+18043 reader roc-read 1725 read 1752
