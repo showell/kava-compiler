@@ -8,3 +8,8 @@
 Ast.Where is Lexer.TokenPlace
 Lexer.Token:line,column position Lexer.TokenPlace
 Lexer.Fault:line,column position Lexer.TokenPlace
+# The hand Ast's options: anonymous unions of the Roc that are `option`s.
+Ast.handler is option
+Ast.finalizer is option
+Ast.catch_binding is option
+Ast.case_test is option

@@ -10,7 +10,11 @@
      them: from then on there is one type.
    - `Lexer.Token:line,column position Lexer.TokenPlace`: a cut-over record
      holds these Roc fields inside one field, of that record type.
-     translate.ml reads and builds the record through that field. *)
+     translate.ml reads and builds the record through that field.
+   - `Ast.handler is option`: an anonymous union the transpiler names in a
+     cut-over module is OCaml's option in the hand code (`catch_clause
+     option`), as options.ml would have made it: Options.decide takes it
+     as one, and main.ml stops a run where it is no option-shaped union. *)
 
 open Syntax
 
@@ -20,9 +24,9 @@ type identity = { roc_type : string; cut_over_type : string }
    [field], a [field_type]. *)
 type group = { holder : string; grouped_fields : string list; field : string; field_type : string }
 
-type t = { identities : identity list; groups : group list }
+type t = { identities : identity list; groups : group list; options : string list  (** `Ast.handler`: the named unions that are options *) }
 
-let empty = { identities = []; groups = [] }
+let empty = { identities = []; groups = []; options = [] }
 
 let is_qualified name = match String.index_opt name '.' with Some at -> at > 0 && at < String.length name - 1 | None -> false
 
@@ -34,6 +38,9 @@ let read path =
       if line = "" || line.[0] = '#' then t
       else
         match List.filter (fun w -> w <> "") (String.split_on_char ' ' line) with
+        | [ roc_type; "is"; "option" ] ->
+          qualified line roc_type;
+          { t with options = t.options @ [ roc_type ] }
         | [ roc_type; "is"; cut_over_type ] ->
           qualified line roc_type;
           qualified line cut_over_type;
@@ -45,7 +52,7 @@ let read path =
             qualified line field_type;
             { t with groups = t.groups @ [ { holder; grouped_fields = String.split_on_char ',' fields; field; field_type } ] }
           | _ -> Tool_output.malformed "%s: not `Module.Type:field,field field Module.Type`: %S" path line)
-        | _ -> Tool_output.malformed "%s: not `Type is Type` or `Type:fields field Type`: %S" path line)
+        | _ -> Tool_output.malformed "%s: not `Type is Type`, `Type is option` or `Type:fields field Type`: %S" path line)
     empty (Tool_output.read_lines path)
 
 (* The lines that name a type the run doesn't declare, or fields a holder

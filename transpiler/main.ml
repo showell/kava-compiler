@@ -147,7 +147,9 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
   (* A type the run names in a cut-over module that a target imports must
      still be declared by that module's hand-owned OCaml, under the name
      names.txt gives it (Cut_over_shapes.checked_modules says which). *)
-  let compiler_folder = Filename.concat (Filename.dirname port_folder) "compiler" in
+  (* The repository's compiler/, where main.exe runs (scripts/transpile.shale
+     runs it from the root), whatever port/ copy the run reads. *)
+  let compiler_folder = Filename.concat (Sys.getcwd ()) "compiler" in
   let imports_of name =
     match List.find_opt (fun (_, (m : Syntax.roc_module), _, _) -> m.module_name = name) read with Some (_, m, _, _) -> m.imports | None -> []
   in
@@ -156,11 +158,13 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
     (fun (_, (whole : Syntax.roc_module), _, named, _, _, _, _, _) ->
       if List.mem whole.module_name checked then begin
         let path = Filename.concat compiler_folder (Names.snake_case whole.module_name ^ ".ml") in
-        let text = if Sys.file_exists path then In_channel.with_open_bin path In_channel.input_all else "" in
+        if not (Sys.file_exists path) then Tool_output.malformed "%s is a cut-over module with no %s" whole.module_name path;
+        let text = In_channel.with_open_bin path In_channel.input_all in
         List.iter
           (fun (d : Syntax.type_declaration) ->
             let ocaml = Names.type_name names d.type_name in
-            if not (Cut_over_shapes.declares_type text ocaml) then
+            (* An option in the hand code (port/cut_over_shapes.txt) is no declared type. *)
+            if not (List.mem (whole.module_name ^ "." ^ d.type_name) shapes.Cut_over_shapes.options) && not (Cut_over_shapes.declares_type text ocaml) then
               Tool_output.malformed "%s.%s (named for %s) is named %s, which %s does not declare: rename it there, or give port/names.txt its new name"
                 whole.module_name d.type_name (Option.value d.named_for ~default:"a place") ocaml path)
           named
@@ -195,10 +199,20 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
   (* The unions that are options (options.ml): decided for the run, first
      before the run's compared types are known, then again with them. *)
   let options_for compared =
-    Options.decide ~compared ~cut_over
+    Options.decide ~cut_over_options:shapes.Cut_over_shapes.options ~compared ~cut_over
       ~modules:(List.map (fun (_, _, final, _, _, reached, _, _, index) -> (final, index, reached)) prepared)
   in
   let options = options_for [] in
+  (* A table line calling a cut-over module's union an option that isn't
+     one is a no-op: stop. A line of a module the run translates says
+     nothing (that module's options are decided by the rule). *)
+  (match
+     List.filter
+       (fun q -> List.mem (Cut_over_shapes.module_of q) cut_over && not (List.mem_assoc q options.Options.unions))
+       shapes.Cut_over_shapes.options
+   with
+   | [] -> ()
+   | missing -> Tool_output.malformed "port/cut_over_shapes.txt: `is option` lines that name no option-shaped union the run names: %s" (String.concat ", " missing));
   (* The functions whose Err raises Fault (faults.ml), decided once for the run. *)
   let faults =
     Faults.decide ~cut_over ~entries

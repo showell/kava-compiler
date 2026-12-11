@@ -185,18 +185,23 @@ let uses_keeping_result ~run_modules (index : Checked_types.index) (definitions 
    union's equality by its constructors, which an option has none of), so
    a compared union stays plain. main.ml decides twice, the second time
    with the run's compared types, as it does the string builders. *)
-let decide ~compared ~cut_over ~(modules : (roc_module * Checked_types.index * definition list) list) =
+let decide ~cut_over_options ~compared ~cut_over ~(modules : (roc_module * Checked_types.index * definition list) list) =
   let record_tags = inline_record_tags (List.concat_map (fun (_, _, reached) -> reached) modules) in
   let declined = ref [] in
   let unions =
     List.concat_map
       (fun ((m : roc_module), _, _) ->
-        if List.mem m.module_name cut_over then []
-        else
+        let is_cut_over = List.mem m.module_name cut_over in
           List.filter_map
             (fun (d : type_declaration) ->
               let qualified = m.module_name ^ "." ^ d.type_name in
               match (d.named_for, d.definition.shape) with
+              | Some _, Type_tag_union tags when is_cut_over -> (
+                (* A cut-over module's union is an option only where its hand
+                   OCaml made it one (port/cut_over_shapes.txt). *)
+                match shape_of tags with
+                | Some o when List.mem qualified cut_over_options -> Some (qualified, o)
+                | _ -> None)
               | Some _, Type_tag_union tags -> (
                 match shape_of tags with
                 | Some o

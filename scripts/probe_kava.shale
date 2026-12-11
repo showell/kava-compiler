@@ -25,7 +25,9 @@ const UNIT_ENTRIES = "KavaReader.program\n"
 function main()
   mkdir("build:scratch/probe-kava")
   -- This checkout's earlier probes go first: one report a checkout.
-  for p in glob("build:scratch/probe-kava/" .. CHECKOUT .. ".*") do remove_tree(p) end
+  for name in ls("build:scratch/probe-kava") do
+    if starts_with(name, CHECKOUT .. ".") then remove_tree("build:scratch/probe-kava/" .. name) end
+  end
   local scratch = fresh_dir("build:scratch/probe-kava", CHECKOUT)
   local port = scratch .. "/port"
   mkdir(port)

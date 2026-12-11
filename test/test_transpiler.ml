@@ -903,7 +903,7 @@ let () =
   let group holder = { Cut_over_shapes.holder; grouped_fields = [ "line"; "column" ]; field = "position"; field_type = "L.Place" } in
   let grouped_environment =
     { (environment ~types:[ (50, "L.Token"); (51, "L.Place"); (52, "L.Token"); (53, "L.Token"); (54, "L.Fault") ] ()) with
-      cut_over_shapes = { Cut_over_shapes.identities = []; groups = [ group "L.Token"; group "L.Fault" ] } }
+      cut_over_shapes = { Cut_over_shapes.identities = []; options = []; groups = [ group "L.Token"; group "L.Fault" ] } }
   in
   let read_of line base field = node (Field_access { record = node ~line (Variable { qualifier = None; base }); field }) in
   check "a grouped field is read through its group"
@@ -947,7 +947,7 @@ let () =
   check "a table that names only declared types and fields has no unused line" (Cut_over_shapes.unused table ~declared = []);
   check "a group naming a field its holder lacks is unused"
     (Cut_over_shapes.unused table ~declared:[ ("L.Token", [ "kind"; "line" ]); ("L.Fault", [ "why"; "line"; "column" ]); ("L.Place", [ "line"; "column" ]) ] = [ "L.Token:line,column" ]);
-  let identity = { Cut_over_shapes.identities = [ { roc_type = "A.Where"; cut_over_type = "L.Place" } ]; groups = [] } in
+  let identity = { Cut_over_shapes.identities = [ { roc_type = "A.Where"; cut_over_type = "L.Place" } ]; groups = []; options = [] } in
   check "an identity naming an undeclared type is unused" (Cut_over_shapes.unused identity ~declared = [ "A.Where is L.Place" ]);
   let where_user = { module_name = "M"; type_declarations = []; expects = 0; imports = [ "A" ];
                      definitions = [ { definition_span = None; definition_name = "f"; definition_value = variable "x"; annotation = Some (node (Type_function { parameters = [ node (Type_name "A.Where") ]; result = u8 })) } ] } in
@@ -1748,17 +1748,20 @@ let () =
       definition = node (Type_tag_union (List.map (fun (tag, payloads) -> { tag_name = tag; payload_types = payloads }) tags)) }
   in
   let step = node (Type_name "Ast.Step") in
-  let options_of ?(module_name = "P") ?(cut_over = []) ?(reached = []) decls =
+  let options_of ?(module_name = "P") ?(cut_over = []) ?(cut_over_options = []) ?(reached = []) decls =
     let m = { module_name; type_declarations = decls; definitions = []; expects = 0; imports = [] } in
-    let options = Options.decide ~compared:[] ~cut_over ~modules:[ (m, Checked_types.index [], reached) ] in
+    let options = Options.decide ~cut_over_options ~compared:[] ~cut_over ~modules:[ (m, Checked_types.index [], reached) ] in
     List.map fst options.unions
   in
   let postfix = anonymous "postfix_no_step_stepped" [ ("NoStep", []); ("Stepped", [ step ]) ] in
   check "a two-tag union, one payload and one bare: an option" (options_of [ postfix ] = [ "P.postfix_no_step_stepped" ]);
+  check "a cut-over module's union that port/cut_over_shapes.txt calls an option is one"
+    (options_of ~cut_over:[ "P" ] ~cut_over_options:[ "P.postfix_no_step_stepped" ] [ postfix ] = [ "P.postfix_no_step_stepped" ]);
+  check "near miss: one the table doesn't name stays plain" (options_of ~cut_over:[ "P" ] [ postfix ] = []);
   let roles decls =
     let m = { module_name = "P"; type_declarations = decls; definitions = []; expects = 0; imports = [] } in
     List.map (fun (_, (o : Options.option_union)) -> (o.some_tag, o.none_tag))
-      (Options.decide ~compared:[] ~cut_over:[] ~modules:[ (m, Checked_types.index [], []) ]).unions
+      (Options.decide ~cut_over_options:[] ~compared:[] ~cut_over:[] ~modules:[ (m, Checked_types.index [], []) ]).unions
   in
   check "bare tag first: the payload's tag is Some, the bare one None" (roles [ postfix ] = [ ("Stepped", "NoStep") ]);
   check "payload tag first: the same roles" (roles [ anonymous "postfix_no_step_stepped" [ ("Stepped", [ step ]); ("NoStep", []) ] ] = [ ("Stepped", "NoStep") ]);
@@ -1768,7 +1771,7 @@ let () =
   check "a payload of two: none" (options_of [ anonymous "u" [ ("A", []); ("B", [ step; step ]) ] ] = []);
   let declined_why payload =
     let m = { module_name = "P"; type_declarations = [ anonymous "u" [ ("A", []); ("B", [ payload ]) ] ]; definitions = []; expects = 0; imports = [] } in
-    let o = Options.decide ~compared:[] ~cut_over:[] ~modules:[ (m, Checked_types.index [], []) ] in
+    let o = Options.decide ~cut_over_options:[] ~compared:[] ~cut_over:[] ~modules:[ (m, Checked_types.index [], []) ] in
     (List.map fst o.unions, List.map fst o.declined)
   in
   check "a record payload type: declined, named" (declined_why (node (Type_record [ { field_name = "f"; field_type = u8 } ])) = ([], [ "P.u" ]));
@@ -1780,7 +1783,7 @@ let () =
   check "in a cut-over module: none" (options_of ~cut_over:[ "P" ] [ postfix ] = []);
   let compared_options compared =
     let m = { module_name = "P"; type_declarations = [ postfix ]; definitions = []; expects = 0; imports = [] } in
-    List.map fst (Options.decide ~compared ~cut_over:[] ~modules:[ (m, Checked_types.index [], []) ]).unions
+    List.map fst (Options.decide ~cut_over_options:[] ~compared ~cut_over:[] ~modules:[ (m, Checked_types.index [], []) ]).unions
   in
   check "a union the run compares with ==: none, it stays plain" (compared_options [ "P.postfix_no_step_stepped" ] = []);
   check "another type compared: an option" (compared_options [ "P.other" ] = [ "P.postfix_no_step_stepped" ]);
@@ -1800,7 +1803,7 @@ let () =
     { (environment ~types ()) with
       equality_declared = declared;
       declared_unions = [ ("M.postfix_no_step_stepped", [ "NoStep"; "Stepped" ]) ];
-      options = Options.decide ~compared:[] ~cut_over:[] ~modules:[ (m, Checked_types.index [], []) ] }
+      options = Options.decide ~cut_over_options:[] ~compared:[] ~cut_over:[] ~modules:[ (m, Checked_types.index [], []) ] }
   in
   let union_text = "[NoStep, Stepped(Ast.Step)]" in
   let translated environment e = Translate.expression environment e in
@@ -1819,7 +1822,7 @@ let () =
      let environment =
        { (environment ~types:[ (5, "[Extra, NoStep, Stepped(Ast.Step)]") ] ()) with
          equality_declared = declared;
-         options = Options.decide ~compared:[] ~cut_over:[] ~modules:[ (m, Checked_types.index [], []) ] }
+         options = Options.decide ~cut_over_options:[] ~compared:[] ~cut_over:[] ~modules:[ (m, Checked_types.index [], []) ] }
      in
      List.map fst environment.options.unions = [ "M.postfix_no_step_stepped" ]
      && translated environment (node ~line:5 (Tag "NoStep")) = Some "No_step");
@@ -1939,7 +1942,7 @@ let () =
   let decided ?(compared = []) ?(cut_over = []) ?(decls = [ lone ]) ?(records = []) reached =
     let m = { module_name = "P"; type_declarations = decls; definitions = reached; expects = 0; imports = [] } in
     let hand = List.map (fun n -> ({ module_name = n; type_declarations = []; definitions = []; expects = 0; imports = [] }, Checked_types.index [], [])) cut_over in
-    let o = Options.decide ~compared ~cut_over ~modules:((m, Checked_types.index records, reached) :: hand) in
+    let o = Options.decide ~cut_over_options:[] ~compared ~cut_over ~modules:((m, Checked_types.index records, reached) :: hand) in
     (o.option_error_tags, List.map fst o.error_tags_declined)
   in
   check "a lone bare error tag of the run's own union: its Try is an option" (decided [] = ([ "Missing" ], []));
@@ -1991,7 +1994,7 @@ let () =
     { base with
       types = Checked_types.index (typed_records types @ typed_records ~category:Checked_types.Pattern pattern_types);
       equality_declared = Equality.declared_types [ m ];
-      options = Options.decide ~compared:[] ~cut_over:[] ~modules:[ (m, Checked_types.index [], []) ] }
+      options = Options.decide ~cut_over_options:[] ~compared:[] ~cut_over:[] ~modules:[ (m, Checked_types.index [], []) ] }
   in
   let try_type error = node (Type_apply { constructor = "Try"; arguments = [ u8; node (Type_name error) ] }) in
   check "the Try's type is the ok type's option" (Translate.type_text (try_environment ()) (try_type "M.f_error") = Some "int option");
@@ -2305,6 +2308,19 @@ let () =
          ~file_level:[ decl "g" (lambda "y" (ident "y")) ])
   in
   check "a parameter named for a file-level definition is refused" (refused = [ Refusal.Private_name_bound "g" ]);
+  check "a package's import (`js.Lexer`) names the module as the code qualifies it" (Reader.imported_module "js.Lexer" = "Lexer");
+  check "near miss: a plain import stays as it is" (Reader.imported_module "KavaTokens" = "KavaTokens");
+  (* A whole-number Dec's saturating step. *)
+  let dec_call method_name =
+    node (Method_call { receiver = node ~line:9 (Variable { qualifier = None; base = "depth" }); method_name; arguments = [ node ~line:10 (Integer "1") ] })
+  in
+  let dec_types = [ (9, "Dec"); (10, "Dec") ] in
+  check "a Dec's minus_saturated is I64's checked minus"
+    (contains_text (text_of ~types:dec_types (dec_call "minus_saturated")) "(I64.minus (depth) (");
+  check "near miss: any other Dec method is refused"
+    (let environment = environment ~types:dec_types () in
+     ignore (Translate.expression environment (dec_call "div_trunc"));
+     kinds environment = [ Refusal.Method_on_type (Checked_type.Named "Dec") ]);
   (* Tuples in types: `List((Str, U8))`. *)
   let ty name = flat ~attributes:[ ("name", name) ] "ty" [] in
   let read_type node =

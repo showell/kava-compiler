@@ -336,6 +336,11 @@ let item_equality = function
     | Some m -> Some (m ^ ".is_eq"))
   | _ -> None
 
+(* The Dec methods a whole-number Dec takes, each with the I64 function it
+   is (see the Method_call case): Roc's saturation is at Dec's bounds, past
+   63 bits, where I64's checked step crashes instead. *)
+let dec_methods = [ ("minus_saturated", "minus"); ("plus_saturated", "plus") ]
+
 (* The support library module for a number type the checker names. *)
 let number_module = function
   | ("U8" | "U32" | "U64" | "I64" | "F64") as number -> Some number
@@ -1240,6 +1245,16 @@ let rec expression environment (e : expression) : string option =
   | Method_call { receiver; method_name; arguments } -> (
     let receiver_type = method_receiver_type environment receiver in
     match Option.bind receiver_type receiver_module with
+    | None when receiver_type = Some (Named "Dec") && List.mem_assoc method_name dec_methods && List.length arguments = 1 ->
+      (* A Dec used as a whole number (the `dec-as-int` rule of literals and
+         operators): its saturating step is I64's checked one, the same
+         for every value both hold, a crash past 63 bits where Dec goes on. *)
+      let operands = receiver :: arguments in
+      let* texts = all (List.map read operands) in
+      let lets, texts = in_source_order environment operands texts in
+      Some
+        (marker environment "dec-as-int" e "Roc's Dec default, used only as a whole number"
+        ^ with_lets lets (parenthesized (String.concat " " (("I64." ^ List.assoc method_name dec_methods) :: List.map parenthesized texts))))
     | None -> refuse (match receiver_type with Some t -> Method_on_type t | None -> Method_call)
     | Some "Rbox" when (method_name = "box" || method_name = "unbox") && arguments = [] ->
       (* Box is nothing in OCaml (docs/PLAN.md). *)

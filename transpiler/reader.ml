@@ -232,6 +232,13 @@ and statement context (node : Flat_tree.node) : statement =
     located node (Expression_statement (read node))
   | _ -> unread context node Refusal.In_statement (fun k -> Unread_statement k)
 
+(* The module an import names: `import js.Lexer` (Lexer of the package
+   `js`, kava's import of the front end) is Lexer, as the code qualifies it. *)
+let imported_module raw =
+  match String.index_opt raw '.' with
+  | Some at when at > 0 && raw.[0] >= 'a' && raw.[0] <= 'z' -> String.sub raw (at + 1) (String.length raw - at - 1)
+  | _ -> raw
+
 (* Every name a pattern binds, at any depth. *)
 let rec pattern_bindings (p : pattern) =
   match p.shape with
@@ -433,7 +440,7 @@ let roc_module refusals (file : Flat_tree.file) =
           expects = expects + !inner_expects;
           imports =
             List.filter_map
-              (fun (s : Flat_tree.node) -> if s.kind = "s-import" then attribute s "raw" else None)
+              (fun (s : Flat_tree.node) -> if s.kind = "s-import" then Option.map imported_module (attribute s "raw") else None)
               statements;
         }
     | _ ->
