@@ -136,7 +136,14 @@ ClassDesugaring.class_desugared_items_rest parameter_items_with_rest
 # Pass 3's options (transpiler/options.ml), named for what they hold: each
 # is `<payload> option`, so the mechanical name's tags no longer exist.
 Parser.loop_statement_bound_unbound loop_binding
-Parser.jump_after_label_label label_name
+Parser.jump_label_label label_name
 Parser.jump_allowed_refused jump_refusal
 Parser.postfix_no_step_stepped postfix_step
+# The rename report (the passes-finish branch): place-named types, by what
+# they hold, as the hand parser names them where it has one.
+Parser.unary_no_operator_operator_prefixed unary_prefix
+Parser.Level.item operator_spelling
+Parser.jump_after_label jump_label
+Parser.jump_label:after state
+Parser.Assigned:at position
 ClassDesugaring.ClassBody.constructor written_constructor
