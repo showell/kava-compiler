@@ -795,6 +795,20 @@ let () =
   check "a branch's `?` in a bound value lifts the value to a Try" (contains_text lifted "let* y = " && contains_text lifted "Ok (" && not (contains_text lifted "Early_return"));
   let plain_bound = text_of_definition (try_fn2 (node (Block [ node (Let { pattern = node (Binding "y"); bound = variable "x" }); node (Expression_statement (ok_of (variable "y"))) ]))) in
   check "a bound value with no `?` is a plain let" (contains_text plain_bound "let y = x in");
+  (* `if c { x? }`, a statement: lifted to a Try of `{}`, bound with let*. *)
+  let if_statement then_statements =
+    try_fn2
+      (node
+         (Block
+            [ node (Expression_statement (node (If { condition = variable "c"; then_branch = node (Block then_statements); else_branch = None })));
+              node (Expression_statement (ok_of (variable "x"))) ]))
+  in
+  let statement_lifted = text_of_definition (if_statement [ node (Expression_statement (node (Try_or_return (variable "x")))) ]) in
+  check "a statement if's `?` lifts the if to a Try of {}, bound with let*"
+    (contains_text statement_lifted "let* () = (if c then" && contains_text statement_lifted "else Ok ()) in"
+    && not (contains_text statement_lifted "Early_return"));
+  let plain_if = text_of_definition (if_statement [ node (Expression_statement (variable "x")) ]) in
+  check "near miss: a statement if with no `?` is no let*" (not (contains_text plain_if "let* ()"));
   (* Loops as tail-recursive local functions (loops.ml). *)
   let while_loop condition body = node (While { condition; body = node (Block body) }) in
   let let_of name value = node (Let { pattern = node (Binding name); bound = value }) in

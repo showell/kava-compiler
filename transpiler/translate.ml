@@ -1821,6 +1821,21 @@ and tail_block ?(wrap = false) environment statements =
       let* rest_text = rest_text in
       environment.uses_let_star <- true;
       Some (Printf.sprintf "%slet* %s = %s in\n%s" note ocaml (parenthesized lifted) rest_text)
+    | Next_statement (({ shape = Expression_statement { shape = If { condition; then_branch; else_branch = None }; _ }; _ } : statement), rest)
+      when needs_return then_branch && not environment.current_definition.in_raising_form ->
+      (* `if c { f()? }`, a statement whose `?`s sit in its branch: lifted to
+         a Try of `{}` as a let's value is (its branch's value an Ok, the
+         missing else `Ok ()`), bound with let*, so a failing `?` ends the
+         function as Roc's does. *)
+      let* lets = hoist environment ~within:[ condition ] in
+      let condition = expression environment condition in
+      let then_text = tail_lifted environment then_branch in
+      let rest_text = go rest in
+      let* condition = condition in
+      let* then_text = then_text in
+      let* rest_text = rest_text in
+      environment.uses_let_star <- true;
+      Some (lets ^ Printf.sprintf "let* () = (if %s then %s\nelse Ok ()) in\n%s" condition (parenthesized then_text) rest_text)
     | Returning_if { condition; then_branch; rest } ->
       (* `if c { ... return x }` then the rest: the rest is the else. *)
       let* lets = hoist environment ~within:[ condition ] in
