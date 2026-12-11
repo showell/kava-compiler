@@ -2338,14 +2338,6 @@ let name_resolution environment (d : definition) : name_resolution =
         branches
     | Block statements -> ignore (walk_statements scope statements)
     | _ -> List.iter (walk scope) (parts e)
-  (* A loop's body, then the reads the emitter adds at its end: the
-     `loop_N` call's arguments (a `while` in the result position) and the
-     fold's closing accumulator (a `for`) read each var the body assigns,
-     in the body's last scope. *)
-  and walk_loop_body scope (body : expression) =
-    let last_scope = match body.shape with Block statements -> walk_statements scope statements | _ -> walk scope body; scope in
-    let carried = List.sort_uniq compare (assignments body) in
-    List.iter (fun v -> if List.exists (fun b -> b.roc_spelling = v) scope then read last_scope v) carried
   (* The statements of a block; the scope after the last. *)
   and walk_statements scope = function
     | [] -> scope
@@ -2375,7 +2367,7 @@ let name_resolution environment (d : definition) : name_resolution =
       | For { item; items; body } ->
         walk scope items;
         let loop = start_loop scope body in
-        walk_loop_body (bind_pattern scope item) body;
+        walk (bind_pattern scope item) body;
         (* After a fold, the var's version is the `for`'s own. *)
         finish_loop s ~after:s.id loop;
         walk_statements scope rest
@@ -2383,7 +2375,7 @@ let name_resolution environment (d : definition) : name_resolution =
         (* The condition reads each round's value: the body's entry. *)
         let loop = start_loop scope body in
         walk scope condition;
-        walk_loop_body scope body;
+        walk scope body;
         (* After the loop, the last round's: the body's entry too. *)
         finish_loop s ~after:body.id loop;
         walk_statements scope rest

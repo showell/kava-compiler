@@ -1759,29 +1759,6 @@ let () =
   let binds name = resolved [] (node (Block [ bind name (variable "x"); value (variable name) ])) in
   check "a binding spelled token_is_eq: refused" (refused_alone (collision "token_is_eq (a derived equality)" "token_is_eq" "token_is_eq") (binds "token_is_eq"));
   check "token_equal: translated" (translated_with "let token_equal = x in" (binds "token_equal"));
-  (* The reads the emitter adds at a loop's end: the `loop_N` call's
-     arguments and the fold's closing accumulator read the carried var in
-     the body's last scope. *)
-  let while_binding name =
-    resolved []
-      (node
-         (Block
-            [ var "$y" (variable "x");
-              node (While { condition = variable "c"; body = node (Block [ set "$y" (named_call "g" [ variable "$y" ]); bind name (variable "x"); value (named_call "h" [ variable name ]) ]) });
-              value (variable "$y") ]))
-  in
-  check "a while body binding y after $y's assignment: refused, no text" (refused_alone (collision "$y" "y" "y") (while_binding "y"));
-  check "binding z there: translated, the loop called with y" (translated_with "(loop_1 (y))" (while_binding "z"));
-  let fold_binding name =
-    resolved []
-      (node
-         (Block
-            [ var "$y" (variable "x");
-              node (For { item = node (Binding "item"); items = variable "xs"; body = node (Block [ set "$y" (variable "item"); bind name (variable "x"); value (named_call "h" [ variable name ]) ]) });
-              value (variable "$y") ]))
-  in
-  check "a fold body binding y after $y's assignment: refused, no text" (refused_alone (collision "$y" "y" "y") (fold_binding "y"));
-  check "binding z there: translated, the fold's result y" (translated_with "(h (z));\ny" (fold_binding "z"));
   (* Names at module level: no two definitions, and no definition beside a
      name the emitted text calls, share an OCaml name. *)
   let value_definition name = { definition_span = None; definition_name = name; annotation = None; definition_value = node (String_literal [ Text name ]) } in
