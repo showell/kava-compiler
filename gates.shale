@@ -26,7 +26,8 @@
 -- (driver/compare_reader_strips.ml, READER_STRIPS) and the transpiled
 -- ownership rules to the `kava-found 1` oracles (driver/compare_found.ml,
 -- FOUND); and checks the VM's oracles (scripts/vm_oracles_gate.shale,
--- docs/VM.md);
+-- docs/VM.md) and holds the transpiled compiler's bytecode to them
+-- (driver/compare_bytecode.ml);
 -- gate 4 runs the transpiler again and requires generated/ byte
 -- for byte (none is generated now: it says so). Any failing stops the
 -- run. The freshness line
@@ -266,6 +267,30 @@ function found()
   return nil
 end
 
+-- Gate 3's compare of the VM's V2 (driver/compare_bytecode.ml, docs/VM.md
+-- lane 2): the transpiled compiler's bytecode, printed by the transpiled
+-- printer (oracles/roc/BytecodeLines.roc), against every console input's
+-- `.dump`; every one must match, and they must be as many as
+-- oracles/vm/MANIFEST's dumps and dump refusals. About 0.2 s.
+function bytecode()
+  local manifest = read("oracles/vm/MANIFEST")
+  local dumps = re_find(manifest, "\ndump-exit-0\t(\\d+)\n")
+  local refused = re_find(manifest, "\ndump-exit-1\t(\\d+)\n")
+  if dumps == nil or refused == nil then fail(WHO .. ": 3 bytecode: oracles/vm/MANIFEST has no dump-exit-0 or dump-exit-1 line") end
+  local expected = parse_int(dumps.groups[1]) + parse_int(refused.groups[1])
+  local r = run({"dune", "exec", "--root", ".", "--no-build", "driver/compare_bytecode.exe", "--", "oracles/vm/programs"}, {timeout_ms = 120000, tail = 40})
+  local m = re_find(r.out, "bytecode: (\\d+) of (\\d+) match")
+  if r.code ~= 0 or m == nil then
+    print(r.out)
+    fail(WHO .. ": 3 bytecode failed: the port's bytecode differs from js-dump's (above)")
+  end
+  if parse_int(m.groups[2]) ~= expected then
+    fail(WHO .. ": 3 bytecode: " .. m.groups[2] .. " inputs compared, where oracles/vm/MANIFEST has " .. expected .. " dumps")
+  end
+  print("ok   3 " .. m.text .. " (every console input's .dump, as oracles/vm/MANIFEST counts them; " .. r.ms .. " ms)")
+  return nil
+end
+
 -- Gate 3's end-to-end compare of the middle's written unit: the transpiled
 -- reader's strip texts and refusals against kava's (READER_STRIPS).
 function reader_strips()
@@ -381,6 +406,7 @@ function main()
   print(join(vm_said, "\n") .. " (" .. vm.ms .. " ms in all)")
   reader_strips()
   found()
+  bytecode()
   fresh()
   freshness()
   -- The number divergence report's one line (docs/GATES.md): never fails.
