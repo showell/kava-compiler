@@ -8,5 +8,5 @@ val header : string
 val lines_of : (Resolve.resolved_program, Lexer.fault) result -> string
 
 
-(* The text's tree as Front_end.program_of gives it, with the core library. *)
+(* The text's tree as Front_end.resolved_program gives it, with the core library. *)
 val resolved_lines_of : string -> string

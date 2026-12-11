@@ -512,4 +512,4 @@ let lines_of (parsed : (Resolve.resolved_program, Lexer.fault) result) =
 
 (* The resolved tree's text, as kava's `tree` mode prints it: the core
    library's globals only. *)
-let resolved_lines_of text = lines_of (Front_end.program_of text Ast.Core)
+let resolved_lines_of text = lines_of (Front_end.resolved_program text Ast.Core)

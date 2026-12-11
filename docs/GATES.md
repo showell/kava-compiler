@@ -191,7 +191,7 @@ prints the lexer's or the parser's fault with its position, and the
 lexer-fault inputs in `oracles/extra` keep their `.tree` oracles.
 The resolved oracles are written with the `Core` library only
 (`Parser.program_of(text, Core)` in the Roc; in the port too, through
-`Ast_lines.resolved_lines_of` and `Front_end.program_of`), so
+`Ast_lines.resolved_lines_of` and `Front_end.resolved_program`), so
 `Ast.global_names`'s `Canvas` branch has no oracle; test/test_compiler.ml
 checks its slots instead. Covering it would need a new oracle mode in
 roc-js-interpreter, which this repository doesn't change.

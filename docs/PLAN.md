@@ -638,7 +638,7 @@ number report 51 call sites.
 **Done since** (the parser-rewrite branch, merged at d4d7947, and
 parser-polish after it).
 - *Faults:* one exception, `Fault of Lexer.fault`, raised inside Parser
-  where a parse fails and caught only in `Parser.unresolved_program_of`,
+  where a parse fails and caught only in `Parser.unresolved_program`,
   which still returns a result. parser.ml's header states the rule, and
   parser.mli exports that function alone. The modules the parser calls
   (ParserBasics, ScopeLayout, ClassDesugaring) return their faults as

@@ -7,7 +7,7 @@
    value and the state after it, as a pair.
 
    Faults: a parse that fails raises [Fault] where it fails, and the one
-   entry, [unresolved_program_of], catches it and returns the fault as its
+   entry, [unresolved_program], catches it and returns the fault as its
    result. Nothing outside this module sees the exception: parser.mli does
    not export it, and no other module raises or catches it. The modules the
    parser calls (ParserBasics, ScopeLayout) return their faults as results,
@@ -1102,7 +1102,7 @@ let program parser : Ast.program =
 (* The text's tree before ScopeLayout's slots are resolved, or the first
    fault: the lexer's, a class named twice, or the parser's. The one place
    [Fault] is caught. *)
-let unresolved_program_of text : (Ast.program, Lexer.fault) result =
+let unresolved_program text : (Ast.program, Lexer.fault) result =
   let* tokens = Lexer.tokens text in
   let* class_names = Class_desugaring.declared_class_names tokens in
   match program (start tokens ~class_names) with tree -> Ok tree | exception Fault fault -> Error fault

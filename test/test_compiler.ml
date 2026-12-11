@@ -54,7 +54,7 @@ let () =
       (1.5e300, "1.5e+300"); (5e-324, "5e-324"); (1.7976931348623157e308, "1.7976931348623157e+308") ];
   (* ScopeLayout's redeclarations, each beside its near miss. *)
   let names_of text =
-    match Parser.unresolved_program_of text with
+    match Parser.unresolved_program text with
     | Ok program -> (match program.scope with Some names -> String.concat "," names | None -> "")
     | Error (fault : Lexer.fault) -> "fault: " ^ fault.why
   in
@@ -68,7 +68,7 @@ let () =
   check "the first repeated name" (Scope_layout.repeated_name [ "a"; "b"; "b"; "a" ] = Some "b");
   check "no name repeated" (Scope_layout.repeated_name [ "a"; "b" ] = None);
   (* ClassDesugaring's refusals, each beside its accepted near miss. *)
-  let parse_fault text = match Parser.unresolved_program_of text with Ok _ -> "parsed" | Error (fault : Lexer.fault) -> fault.why in
+  let parse_fault text = match Parser.unresolved_program text with Ok _ -> "parsed" | Error (fault : Lexer.fault) -> fault.why in
   check "two classes of one name are refused" (parse_fault "class A {} class A {}" = "unsupported: two classes named `A`");
   check "two classes of two names parse" (parse_fault "class A {} class B {}" = "parsed");
   check "a derived constructor without super(...) is refused"
@@ -82,7 +82,7 @@ let () =
   check "extends of a class not declared above is refused" (parse_fault "class B extends A {}" = "unsupported: `extends` of anything but a class declared above");
   (* The review's gaps. *)
   check "a fault's position: the second `A` of `class A {} class A {}`"
-    (match Parser.unresolved_program_of "class A {} class A {}" with
+    (match Parser.unresolved_program "class A {} class A {}" with
      | Error fault -> fault.position = { line = 1; column = 18 }
      | Ok _ -> false);
   check "a parameter's name declared again by `let` is refused"
@@ -94,11 +94,11 @@ let () =
   check "tokens without End are refused"
     (match Parser_basics.start (List.filter (fun (token : Lexer.token) -> token.kind <> End) tokens) ~class_names:[] with _ -> false | exception Invalid_argument _ -> true);
   (* The parser's fault boundary: a fault raised deep in the parse comes out
-     of Parser.unresolved_program_of as its result, with its text and
+     of Parser.unresolved_program as its result, with its text and
      position, and no exception escapes. Each refusal beside its accepted
      near miss. *)
   let outcome text =
-    match Parser.unresolved_program_of text with
+    match Parser.unresolved_program text with
     | Ok _ -> "parsed"
     | Error (fault : Lexer.fault) -> Printf.sprintf "%d:%d %s" fault.position.line fault.position.column fault.why
     | exception escaped -> "escaped: " ^ Printexc.to_string escaped
@@ -214,7 +214,7 @@ let () =
      a name. The oracles are written with the core library alone, so the
      canvas's names have no oracle (docs/GATES.md). *)
   let slot_of library text name =
-    match Front_end.program_of text library with
+    match Front_end.resolved_program text library with
     | Error (fault : Lexer.fault) -> "fault: " ^ fault.why
     | Ok program ->
       let printed = Array.of_list (String.split_on_char '\n' (Ast_lines.lines_of (Ok program))) in
@@ -258,7 +258,7 @@ let () =
      declared, outside its own scope. The printer writes it as the
      declaration's second field, after the definition. *)
   let declaration_slot text name =
-    match Front_end.program_of text Ast.Core with
+    match Front_end.resolved_program text Ast.Core with
     | Error (fault : Lexer.fault) -> "fault: " ^ fault.why
     | Ok program ->
       let printed = Array.of_list (String.split_on_char '\n' (Ast_lines.lines_of (Ok program))) in
