@@ -1,0 +1,75 @@
+code 0: frame 2, arguments Each(1), entry [CapturedBox(1, 0)]
+0  LoadBoxed(1, "twice")
+1  LoadLocal(0)
+2  Call(1, "twice")
+3  Return
+4  PushUndefined
+5  Return
+code 1: frame 1, arguments Each(1), entry []
+0  LoadLocal(0)
+1  PushNumber(2)
+2  Binary(Multiply)
+3  Return
+4  PushUndefined
+5  Return
+code 2: frame 2, arguments Each(1), entry [CapturedBox(1, 0)]
+0  LoadLocal(0)
+1  PushNumber(0)
+2  Binary(StrictEqual)
+3  JumpIfFalse(2)
+4  PushBoolean(True)
+5  Jump(5)
+6  LoadBoxed(1, "isOdd")
+7  LoadLocal(0)
+8  PushNumber(1)
+9  Binary(Subtract)
+10  Call(1, "isOdd")
+11  Return
+12  PushUndefined
+13  Return
+code 3: frame 2, arguments Each(1), entry [CapturedBox(1, 0)]
+0  LoadLocal(0)
+1  PushNumber(0)
+2  Binary(StrictEqual)
+3  JumpIfFalse(2)
+4  PushBoolean(False)
+5  Jump(5)
+6  LoadBoxed(1, "isEven")
+7  LoadLocal(0)
+8  PushNumber(1)
+9  Binary(Subtract)
+10  Call(1, "isEven")
+11  Return
+12  PushUndefined
+13  Return
+code 4 (main): frame 4, arguments Each(0), entry [FreshBox(0), FreshBox(1), FreshBox(2), FreshBox(3)]
+0  MakeClosure(0, [1])
+1  SetBoxed(0)
+2  MakeClosure(1, [])
+3  SetBoxed(1)
+4  MakeClosure(2, [3])
+5  SetBoxed(2)
+6  MakeClosure(3, [2])
+7  SetBoxed(3)
+8  LoadBuiltin(0)
+9  MethodLookup("log")
+10  LoadBoxed(0, "double")
+11  PushNumber(21)
+12  Call(1, "double")
+13  CallMethod("log", 1)
+14  Pop
+15  LoadBuiltin(0)
+16  MethodLookup("log")
+17  LoadBoxed(2, "isEven")
+18  PushNumber(10)
+19  Call(1, "isEven")
+20  LoadBoxed(3, "isOdd")
+21  PushNumber(7)
+22  Call(1, "isOdd")
+23  LoadBoxed(2, "isEven")
+24  PushNumber(7)
+25  Call(1, "isEven")
+26  CallMethod("log", 3)
+27  Pop
+28  Finish
+[exit 0]

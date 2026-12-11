@@ -1,0 +1,2 @@
+js: unsupported: `new` on a function of the program (constructors and prototypes) (line 3)
+[exit 1]

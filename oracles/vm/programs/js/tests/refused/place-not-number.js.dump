@@ -1,0 +1,34 @@
+code 0 (main): frame 0, arguments Each(0), entry []
+0  LoadBuiltin(0)
+1  MethodLookup("log")
+2  PushText("abcd")
+3  MethodLookup("slice")
+4  LoadBuiltin(7)
+5  CallMethod("slice", 1)
+6  PushText("|")
+7  Binary(Add)
+8  CallMethod("log", 1)
+9  Pop
+10  LoadBuiltin(0)
+11  MethodLookup("log")
+12  PushText("abcd")
+13  MethodLookup("slice")
+14  PushText("1")
+15  CallMethod("slice", 1)
+16  PushText("abcd")
+17  MethodLookup("slice")
+18  PushNull
+19  PushBoolean(True)
+20  CallMethod("slice", 2)
+21  CallMethod("log", 2)
+22  Pop
+23  LoadBuiltin(0)
+24  MethodLookup("log")
+25  PushText("abcd")
+26  MethodLookup("slice")
+27  PushText(" 1")
+28  CallMethod("slice", 1)
+29  CallMethod("log", 1)
+30  Pop
+31  Finish
+[exit 0]

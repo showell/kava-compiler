@@ -1,0 +1,19 @@
+code 0 (main): frame 1, arguments Each(0), entry []
+0  LoadBuiltin(0)
+1  MethodLookup("log")
+2  PushText("before")
+3  CallMethod("log", 1)
+4  Pop
+5  NewObject
+6  PushNumber(5)
+7  SetField("toString")
+8  SetLocal(0)
+9  LoadBuiltin(0)
+10  MethodLookup("log")
+11  PushText("")
+12  LoadLocal(0)
+13  TemplatePart("")
+14  CallMethod("log", 1)
+15  Pop
+16  Finish
+[exit 0]

@@ -1,0 +1,22 @@
+{ a: { b: { c: [Object] } } }
+[ [ 1, [ 2, [Array] ] ] ]
+{ list: [ 1, 2, 3 ], nested: { deep: [ [Object], [Object] ] } }
+[ {}, [], { a: [] }, [ {} ] ]
+{
+  alpha: 'some longer string here',
+  beta: [ 1, 2, 3 ],
+  gamma: { delta: 'more text to make it long', eps: 12345 }
+}
+[
+  {
+    alpha: 'some longer string here',
+    beta: [ 1, 2, 3 ],
+    gamma: { delta: 'more text to make it long', eps: 12345 }
+  },
+  {
+    alpha: 'some longer string here',
+    beta: [ 1, 2, 3 ],
+    gamma: { delta: 'more text to make it long', eps: 12345 }
+  }
+]
+[exit 0]

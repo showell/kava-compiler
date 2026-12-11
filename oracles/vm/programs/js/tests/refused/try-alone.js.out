@@ -1,0 +1,2 @@
+js: SyntaxError: Missing catch or finally after try (line 4, column 1)
+[exit 1]

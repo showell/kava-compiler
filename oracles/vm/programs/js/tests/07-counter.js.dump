@@ -1,0 +1,70 @@
+code 0: frame 1, arguments Each(0), entry [CapturedBox(0, 0)]
+0  UpdateBoxed(0, "count", Mutable, 1, Prefix)
+1  Return
+2  PushUndefined
+3  Return
+code 1: frame 1, arguments Each(0), entry [CapturedBox(0, 0)]
+0  UpdateBoxed(0, "count", Mutable, -1, Prefix)
+1  Return
+2  PushUndefined
+3  Return
+code 2: frame 1, arguments Each(0), entry [CapturedBox(0, 0)]
+0  LoadBoxed(0, "count")
+1  Return
+2  PushUndefined
+3  Return
+code 3: frame 1, arguments Each(0), entry [FreshBox(0)]
+0  PushNumber(0)
+1  SetBoxed(0)
+2  NewObject
+3  MakeClosure(0, [0])
+4  SetField("up")
+5  MakeClosure(1, [0])
+6  SetField("down")
+7  MakeClosure(2, [0])
+8  SetField("get")
+9  Return
+10  PushUndefined
+11  Return
+code 4 (main): frame 3, arguments Each(0), entry [FreshBox(0), FreshBox(1), FreshBox(2)]
+0  MakeClosure(3, [])
+1  SetBoxed(0)
+2  LoadBoxed(0, "counter")
+3  Call(0, "counter")
+4  SetBoxed(1)
+5  LoadBoxed(0, "counter")
+6  Call(0, "counter")
+7  SetBoxed(2)
+8  LoadBoxed(1, "c1")
+9  MethodLookup("up")
+10  CallMethod("up", 0)
+11  Pop
+12  LoadBoxed(1, "c1")
+13  MethodLookup("up")
+14  CallMethod("up", 0)
+15  Pop
+16  LoadBoxed(1, "c1")
+17  MethodLookup("up")
+18  CallMethod("up", 0)
+19  Pop
+20  LoadBoxed(2, "c2")
+21  MethodLookup("down")
+22  CallMethod("down", 0)
+23  Pop
+24  LoadBuiltin(0)
+25  MethodLookup("log")
+26  LoadBoxed(1, "c1")
+27  MethodLookup("get")
+28  CallMethod("get", 0)
+29  LoadBoxed(2, "c2")
+30  MethodLookup("get")
+31  CallMethod("get", 0)
+32  CallMethod("log", 2)
+33  Pop
+34  LoadBuiltin(0)
+35  MethodLookup("log")
+36  LoadBoxed(1, "c1")
+37  CallMethod("log", 1)
+38  Pop
+39  Finish
+[exit 0]

@@ -1,0 +1,263 @@
+code 0: frame 3, arguments Each(0), entry []
+0  PushNumber(0)
+1  SetLocal(0)
+2  PushNumber(0)
+3  SetLocal(1)
+4  LoadLocal(1)
+5  PushNumber(3000)
+6  Binary(Less)
+7  JumpIfFalse(13)
+8  LoadLocal(1)
+9  MakeArray(1)
+10  SetLocal(2)
+11  LoadLocal(0)
+12  LoadLocal(2)
+13  PushNumber(0)
+14  GetIndex
+15  Binary(Add)
+16  StoreLocal(0)
+17  Pop
+18  UpdateLocal(1, 1, Postfix)
+19  Pop
+20  Loop(17)
+21  LoadLocal(0)
+22  Return
+23  PushUndefined
+24  Return
+code 1: frame 4, arguments Each(3), entry [CapturedBox(3, 0)]
+0  LoadLocal(1)
+1  PushNumber(0)
+2  Binary(StrictEqual)
+3  JumpIfFalse(7)
+4  LoadLocal(2)
+5  MethodLookup("shift")
+6  CallMethod("shift", 0)
+7  Pop
+8  PushNull
+9  StoreLocal(0)
+10  Pop
+11  LoadBoxed(3, "churn")
+12  Call(0, "churn")
+13  Pop
+14  PushBoolean(True)
+15  Return
+16  PushUndefined
+17  Return
+code 2: frame 1, arguments Each(1), entry []
+0  LoadLocal(0)
+1  GetProperty("n")
+2  Return
+3  PushUndefined
+4  Return
+code 3: frame 4, arguments Each(3), entry [CapturedBox(3, 0)]
+0  LoadLocal(2)
+1  MethodLookup("pop")
+2  CallMethod("pop", 0)
+3  Pop
+4  PushNull
+5  StoreLocal(0)
+6  Pop
+7  LoadBoxed(3, "churn")
+8  Call(0, "churn")
+9  Pop
+10  LoadLocal(1)
+11  PushNumber(0)
+12  Binary(StrictEqual)
+13  Return
+14  PushUndefined
+15  Return
+code 4: frame 3, arguments Each(2), entry [CapturedBox(2, 0)]
+0  LoadBoxed(2, "churn")
+1  Call(0, "churn")
+2  Pop
+3  LoadLocal(0)
+4  GetProperty("n")
+5  LoadLocal(1)
+6  GetProperty("n")
+7  Binary(Subtract)
+8  Return
+9  PushUndefined
+10  Return
+code 5: frame 1, arguments Each(1), entry []
+0  LoadLocal(0)
+1  GetProperty("n")
+2  Return
+3  PushUndefined
+4  Return
+code 6: frame 5, arguments Packed(2), entry [CapturedBox(4, 0)]
+0  LoadLocal(2)
+1  ItemOf(0)
+2  DestructureItems
+3  SetLocal(3)
+4  LoadLocal(3)
+5  ItemOf(0)
+6  SetLocal(0)
+7  LoadLocal(3)
+8  ItemOf(1)
+9  SetLocal(1)
+10  LoadBoxed(4, "churn")
+11  Call(0, "churn")
+12  Pop
+13  LoadLocal(0)
+14  LoadLocal(1)
+15  GetProperty("v")
+16  Binary(Add)
+17  Return
+18  PushUndefined
+19  Return
+code 7: frame 2, arguments Each(1), entry [CapturedBox(1, 0)]
+0  LoadBoxed(1, "churn")
+1  Call(0, "churn")
+2  Pop
+3  NewObject
+4  LoadLocal(0)
+5  SetField("x")
+6  Return
+7  PushUndefined
+8  Return
+code 8: frame 1, arguments Each(1), entry []
+0  LoadLocal(0)
+1  GetProperty("x")
+2  Return
+3  PushUndefined
+4  Return
+code 9: frame 3, arguments Each(2), entry [CapturedBox(2, 0)]
+0  LoadBoxed(2, "churn")
+1  Call(0, "churn")
+2  Pop
+3  NewObject
+4  LoadLocal(0)
+5  GetProperty("n")
+6  LoadLocal(1)
+7  GetProperty("n")
+8  Binary(Add)
+9  SetField("n")
+10  Return
+11  PushUndefined
+12  Return
+code 10 (main): frame 8, arguments Each(0), entry [FreshBox(0), FreshBox(1), FreshBox(2), FreshBox(3), FreshBox(4), FreshBox(5), FreshBox(6), FreshBox(7)]
+0  MakeClosure(0, [])
+1  SetBoxed(0)
+2  NewObject
+3  PushNumber(1)
+4  SetField("n")
+5  NewObject
+6  PushNumber(2)
+7  SetField("n")
+8  NewObject
+9  PushNumber(3)
+10  SetField("n")
+11  MakeArray(3)
+12  SetBoxed(1)
+13  LoadBoxed(1, "a")
+14  MethodLookup("filter")
+15  MakeClosure(1, [0])
+16  CallMethod("filter", 1)
+17  SetBoxed(2)
+18  LoadBuiltin(0)
+19  MethodLookup("log")
+20  LoadBoxed(2, "kept")
+21  MethodLookup("map")
+22  MakeClosure(2, [])
+23  CallMethod("map", 1)
+24  CallMethod("log", 1)
+25  Pop
+26  NewObject
+27  PushNumber(1)
+28  SetField("n")
+29  MakeArray(1)
+30  SetBoxed(3)
+31  LoadBoxed(3, "b")
+32  MethodLookup("find")
+33  MakeClosure(3, [0])
+34  CallMethod("find", 1)
+35  SetBoxed(4)
+36  LoadBuiltin(0)
+37  MethodLookup("log")
+38  LoadBoxed(4, "found")
+39  GetProperty("n")
+40  CallMethod("log", 1)
+41  Pop
+42  NewObject
+43  PushNumber(3)
+44  SetField("n")
+45  NewObject
+46  PushNumber(1)
+47  SetField("n")
+48  NewObject
+49  PushNumber(2)
+50  SetField("n")
+51  MakeArray(3)
+52  SetBoxed(5)
+53  LoadBoxed(5, "c")
+54  MethodLookup("slice")
+55  CallMethod("slice", 0)
+56  MethodLookup("sort")
+57  MakeClosure(4, [0])
+58  CallMethod("sort", 1)
+59  SetBoxed(6)
+60  LoadBuiltin(0)
+61  MethodLookup("log")
+62  LoadBoxed(6, "sorted")
+63  MethodLookup("map")
+64  MakeClosure(5, [])
+65  CallMethod("map", 1)
+66  CallMethod("log", 1)
+67  Pop
+68  LoadBuiltin(17)
+69  PushText("a")
+70  NewObject
+71  PushNumber(1)
+72  SetField("v")
+73  MakeArray(2)
+74  PushText("b")
+75  NewObject
+76  PushNumber(2)
+77  SetField("v")
+78  MakeArray(2)
+79  MakeArray(2)
+80  Construct(1)
+81  SetBoxed(7)
+82  LoadBuiltin(0)
+83  MethodLookup("log")
+84  LoadBuiltin(4)
+85  MethodLookup("from")
+86  LoadBoxed(7, "m")
+87  MakeClosure(6, [0])
+88  CallMethod("from", 2)
+89  CallMethod("log", 1)
+90  Pop
+91  LoadBuiltin(0)
+92  MethodLookup("log")
+93  PushNumber(1)
+94  PushNumber(2)
+95  PushNumber(3)
+96  MakeArray(3)
+97  MethodLookup("map")
+98  MakeClosure(7, [0])
+99  CallMethod("map", 1)
+100  MethodLookup("map")
+101  MakeClosure(8, [])
+102  CallMethod("map", 1)
+103  CallMethod("log", 1)
+104  Pop
+105  LoadBuiltin(0)
+106  MethodLookup("log")
+107  NewObject
+108  PushNumber(1)
+109  SetField("n")
+110  NewObject
+111  PushNumber(2)
+112  SetField("n")
+113  MakeArray(2)
+114  MethodLookup("reduce")
+115  MakeClosure(9, [0])
+116  NewObject
+117  PushNumber(0)
+118  SetField("n")
+119  CallMethod("reduce", 2)
+120  GetProperty("n")
+121  CallMethod("log", 1)
+122  Pop
+123  Finish
+[exit 0]

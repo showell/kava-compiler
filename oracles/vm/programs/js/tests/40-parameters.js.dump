@@ -1,0 +1,367 @@
+code 0: frame 4, arguments Packed(3), entry []
+0  LoadLocal(3)
+1  ItemOf(0)
+2  SetLocal(0)
+3  LoadLocal(3)
+4  ItemOf(1)
+5  SkipIfNotUndefined(1)
+6  PushText("hello")
+7  SetLocal(1)
+8  LoadLocal(3)
+9  ItemOf(2)
+10  SkipIfNotUndefined(7)
+11  LoadLocal(1)
+12  PushText("hello")
+13  Binary(StrictEqual)
+14  JumpIfFalse(2)
+15  PushText("!")
+16  Jump(1)
+17  PushText(".")
+18  SetLocal(2)
+19  PushText("")
+20  LoadLocal(1)
+21  TemplatePart(", ")
+22  LoadLocal(0)
+23  TemplatePart("")
+24  LoadLocal(2)
+25  TemplatePart("")
+26  Return
+27  PushUndefined
+28  Return
+code 1: frame 7, arguments Packed(3), entry []
+0  LoadLocal(3)
+1  ItemOf(0)
+2  SetLocal(0)
+3  LoadLocal(3)
+4  ItemsFrom(1)
+5  SetLocal(1)
+6  LoadLocal(0)
+7  SetLocal(2)
+8  LoadLocal(1)
+9  IterStart
+10  SetLocal(4)
+11  PushNumber(0)
+12  SetLocal(5)
+13  IterNext(4, 5)
+14  SetLocal(6)
+15  LoadLocal(6)
+16  AppendLocal(2)
+17  Pop
+18  Loop(6)
+19  LoadLocal(2)
+20  Return
+21  PushUndefined
+22  Return
+code 2: frame 4, arguments Packed(2), entry []
+0  LoadLocal(2)
+1  ItemOf(0)
+2  CheckDestructurable(["width", "height"])
+3  SetLocal(3)
+4  LoadLocal(3)
+5  GetProperty("width")
+6  SetLocal(0)
+7  LoadLocal(3)
+8  GetProperty("height")
+9  SkipIfNotUndefined(1)
+10  LoadLocal(0)
+11  SetLocal(1)
+12  LoadLocal(0)
+13  LoadLocal(1)
+14  Binary(Multiply)
+15  Return
+16  PushUndefined
+17  Return
+code 3: frame 6, arguments Packed(3), entry []
+0  LoadLocal(3)
+1  ItemOf(0)
+2  SkipIfNotUndefined(3)
+3  PushNumber(0)
+4  PushNumber(0)
+5  MakeArray(2)
+6  DestructureItems
+7  SetLocal(4)
+8  LoadLocal(4)
+9  ItemOf(0)
+10  SetLocal(0)
+11  LoadLocal(4)
+12  ItemOf(1)
+13  SetLocal(1)
+14  LoadLocal(3)
+15  ItemOf(1)
+16  SkipIfNotUndefined(1)
+17  NewObject
+18  CheckDestructurable(["scale"])
+19  SetLocal(5)
+20  LoadLocal(5)
+21  GetProperty("scale")
+22  SkipIfNotUndefined(1)
+23  PushNumber(1)
+24  SetLocal(2)
+25  LoadLocal(0)
+26  LoadLocal(2)
+27  Binary(Multiply)
+28  LoadLocal(1)
+29  LoadLocal(2)
+30  Binary(Multiply)
+31  MakeArray(2)
+32  Return
+33  PushUndefined
+34  Return
+code 4: frame 1, arguments Each(0), entry [CapturedBox(0, 0)]
+0  LoadBoxed(0, "a")
+1  PushNumber(2)
+2  Binary(Multiply)
+3  Return
+4  PushUndefined
+5  Return
+code 5: frame 3, arguments Packed(2), entry [FreshBox(0), FreshBox(1)]
+0  LoadLocal(2)
+1  ItemOf(0)
+2  SetBoxed(0)
+3  LoadLocal(2)
+4  ItemOf(1)
+5  SkipIfNotUndefined(1)
+6  MakeClosure(4, [0])
+7  SetBoxed(1)
+8  PushNumber(5)
+9  StoreBoxed(0, "a", Mutable)
+10  Pop
+11  LoadBoxed(1, "b")
+12  Call(0, "b")
+13  Return
+14  PushUndefined
+15  Return
+code 6: frame 2, arguments Each(0), entry [CapturedBox(0, 0), CapturedBox(1, 1)]
+0  PeekBoxed(0)
+1  LoadBoxed(1, "step")
+2  Binary(Add)
+3  StoreBoxed(0, "n", Mutable)
+4  Pop
+5  LoadBoxed(0, "n")
+6  Return
+7  PushUndefined
+8  Return
+code 7: frame 4, arguments Packed(3), entry [FreshBox(0), FreshBox(1), FreshBox(2)]
+0  LoadLocal(3)
+1  ItemOf(0)
+2  SkipIfNotUndefined(1)
+3  PushNumber(0)
+4  SetBoxed(0)
+5  LoadLocal(3)
+6  ItemOf(1)
+7  SkipIfNotUndefined(1)
+8  PushNumber(1)
+9  SetBoxed(1)
+10  LoadBoxed(0, "start")
+11  SetBoxed(2)
+12  MakeClosure(6, [2, 1])
+13  Return
+14  PushUndefined
+15  Return
+code 8: frame 4, arguments Packed(3), entry []
+0  LoadLocal(3)
+1  ItemOf(0)
+2  SetLocal(0)
+3  LoadLocal(3)
+4  ItemOf(1)
+5  SkipIfNotUndefined(3)
+6  LoadLocal(0)
+7  PushNumber(1)
+8  Binary(Add)
+9  SetLocal(1)
+10  LoadLocal(3)
+11  ItemOf(2)
+12  SkipIfNotUndefined(3)
+13  LoadLocal(1)
+14  PushNumber(1)
+15  Binary(Add)
+16  SetLocal(2)
+17  LoadLocal(0)
+18  LoadLocal(1)
+19  LoadLocal(2)
+20  MakeArray(3)
+21  Return
+22  PushUndefined
+23  Return
+code 9: frame 2, arguments Packed(1), entry []
+0  LoadLocal(1)
+1  ItemsFrom(0)
+2  SetLocal(0)
+3  LoadLocal(0)
+4  MethodLookup("slice")
+5  PushNumber(1)
+6  CallMethod("slice", 1)
+7  Return
+8  PushUndefined
+9  Return
+code 10: frame 0, arguments Each(0), entry []
+0  PushNumber(0)
+1  Return
+2  PushUndefined
+3  Return
+code 11 (main): frame 10, arguments Each(0), entry [FreshBox(0), FreshBox(1), FreshBox(2), FreshBox(3), FreshBox(4), FreshBox(5), FreshBox(6), FreshBox(7), FreshBox(8), FreshBox(9)]
+0  MakeClosure(0, [])
+1  SetBoxed(0)
+2  MakeClosure(1, [])
+3  SetBoxed(1)
+4  MakeClosure(2, [])
+5  SetBoxed(3)
+6  MakeClosure(3, [])
+7  SetBoxed(4)
+8  MakeClosure(5, [])
+9  SetBoxed(5)
+10  MakeClosure(7, [])
+11  SetBoxed(6)
+12  MakeClosure(8, [])
+13  SetBoxed(9)
+14  LoadBuiltin(0)
+15  MethodLookup("log")
+16  LoadBoxed(0, "greet")
+17  PushText("ann")
+18  Call(1, "greet")
+19  CallMethod("log", 1)
+20  Pop
+21  LoadBuiltin(0)
+22  MethodLookup("log")
+23  LoadBoxed(0, "greet")
+24  PushText("bob")
+25  PushText("bye")
+26  Call(2, "greet")
+27  CallMethod("log", 1)
+28  Pop
+29  LoadBuiltin(0)
+30  MethodLookup("log")
+31  LoadBoxed(0, "greet")
+32  PushText("cy")
+33  PushUndefined
+34  PushText("?")
+35  Call(3, "greet")
+36  CallMethod("log", 1)
+37  Pop
+38  LoadBuiltin(0)
+39  MethodLookup("log")
+40  LoadBoxed(1, "sum")
+41  PushNumber(1)
+42  Call(1, "sum")
+43  LoadBoxed(1, "sum")
+44  PushNumber(1)
+45  PushNumber(2)
+46  PushNumber(3)
+47  PushNumber(4)
+48  Call(4, "sum")
+49  CallMethod("log", 2)
+50  Pop
+51  MakeClosure(9, [])
+52  SetBoxed(2)
+53  LoadBuiltin(0)
+54  MethodLookup("log")
+55  LoadBoxed(2, "tail")
+56  Call(0, "tail")
+57  LoadBoxed(2, "tail")
+58  PushNumber(1)
+59  Call(1, "tail")
+60  LoadBoxed(2, "tail")
+61  PushNumber(1)
+62  PushNumber(2)
+63  PushNumber(3)
+64  Call(3, "tail")
+65  CallMethod("log", 3)
+66  Pop
+67  LoadBuiltin(0)
+68  MethodLookup("log")
+69  LoadBoxed(3, "area")
+70  NewObject
+71  PushNumber(3)
+72  SetField("width")
+73  Call(1, "area")
+74  LoadBoxed(3, "area")
+75  NewObject
+76  PushNumber(3)
+77  SetField("width")
+78  PushNumber(4)
+79  SetField("height")
+80  Call(1, "area")
+81  CallMethod("log", 2)
+82  Pop
+83  LoadBuiltin(0)
+84  MethodLookup("log")
+85  LoadBoxed(4, "point")
+86  Call(0, "point")
+87  LoadBoxed(4, "point")
+88  PushNumber(1)
+89  PushNumber(2)
+90  MakeArray(2)
+91  Call(1, "point")
+92  LoadBoxed(4, "point")
+93  PushNumber(1)
+94  PushNumber(2)
+95  MakeArray(2)
+96  NewObject
+97  PushNumber(3)
+98  SetField("scale")
+99  Call(2, "point")
+100  CallMethod("log", 3)
+101  Pop
+102  LoadBuiltin(0)
+103  MethodLookup("log")
+104  LoadBoxed(5, "later")
+105  PushNumber(1)
+106  Call(1, "later")
+107  LoadBoxed(5, "later")
+108  PushNumber(1)
+109  MakeClosure(10, [])
+110  Call(2, "later")
+111  CallMethod("log", 2)
+112  Pop
+113  LoadBoxed(6, "counter")
+114  PushNumber(10)
+115  PushNumber(5)
+116  Call(2, "counter")
+117  SetBoxed(7)
+118  LoadBoxed(7, "c")
+119  Call(0, "c")
+120  Pop
+121  LoadBuiltin(0)
+122  MethodLookup("log")
+123  LoadBoxed(7, "c")
+124  Call(0, "c")
+125  CallMethod("log", 1)
+126  Pop
+127  PushNumber(1)
+128  PushNumber(2)
+129  PushNumber(3)
+130  MakeArray(3)
+131  SetBoxed(8)
+132  LoadBuiltin(0)
+133  MethodLookup("log")
+134  LoadBoxed(1, "sum")
+135  NewArray
+136  LoadBoxed(8, "spread")
+137  AppendSpread
+138  CallSpread("sum")
+139  LoadBuiltin(1)
+140  MethodLookup("max")
+141  NewArray
+142  LoadBoxed(8, "spread")
+143  AppendSpread
+144  CallMethodSpread("max")
+145  CallMethod("log", 2)
+146  Pop
+147  LoadBuiltin(0)
+148  MethodLookup("log")
+149  LoadBoxed(9, "chosen")
+150  PushNumber(1)
+151  Call(1, "chosen")
+152  LoadBoxed(9, "chosen")
+153  PushNumber(1)
+154  PushNumber(5)
+155  Call(2, "chosen")
+156  LoadBoxed(9, "chosen")
+157  PushNumber(1)
+158  PushUndefined
+159  PushNumber(0)
+160  Call(3, "chosen")
+161  CallMethod("log", 3)
+162  Pop
+163  Finish
+[exit 0]

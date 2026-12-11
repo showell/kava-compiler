@@ -1,0 +1,9 @@
+D.n>C.n>A.n:D.m>B.m>A.m
+C.n>A.n:B.m>A.m A.n:B.m>A.m A.n:A.m
+A.m | B.m>A.m | B.m>A.m | D.m>B.m>A.m
+false/false true/false true/true true/true
+F>A.m A.n:F>A.m
+G>A.m H>A.m A.n:G>A.m
+small rex makes a sound (woof) dog true true true
+fido makes a sound (woof) cat makes a sound
+[exit 0]

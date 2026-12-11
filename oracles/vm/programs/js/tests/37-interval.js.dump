@@ -1,0 +1,63 @@
+code 0: frame 2, arguments Each(0), entry [CapturedBox(0, 0), CapturedBox(1, 1)]
+0  UpdateBoxed(0, "ticks", Mutable, 1, Postfix)
+1  Pop
+2  LoadBuiltin(0)
+3  MethodLookup("log")
+4  PushText("tick")
+5  LoadBoxed(0, "ticks")
+6  CallMethod("log", 2)
+7  Pop
+8  LoadBoxed(0, "ticks")
+9  PushNumber(4)
+10  Binary(StrictEqual)
+11  JumpIfFalse(11)
+12  LoadBuiltin(11)
+13  LoadBoxed(1, "id")
+14  Call(1, "clearInterval")
+15  Pop
+16  LoadBuiltin(0)
+17  MethodLookup("log")
+18  PushText("cleared after")
+19  LoadBoxed(0, "ticks")
+20  PushText("ticks")
+21  CallMethod("log", 3)
+22  Pop
+23  PushUndefined
+24  Return
+code 1: frame 0, arguments Each(0), entry []
+0  LoadBuiltin(0)
+1  MethodLookup("log")
+2  PushText("between ticks 2 and 3")
+3  CallMethod("log", 1)
+4  Return
+5  PushUndefined
+6  Return
+code 2: frame 1, arguments Each(0), entry [CapturedBox(0, 0)]
+0  LoadBuiltin(0)
+1  MethodLookup("log")
+2  PushText("long after the last tick:")
+3  LoadBoxed(0, "ticks")
+4  CallMethod("log", 2)
+5  Return
+6  PushUndefined
+7  Return
+code 3 (main): frame 2, arguments Each(0), entry [FreshBox(0), FreshBox(1)]
+0  PushNumber(0)
+1  SetBoxed(0)
+2  LoadBuiltin(9)
+3  MakeClosure(0, [0, 1])
+4  PushNumber(100)
+5  Call(2, "setInterval")
+6  SetBoxed(1)
+7  LoadBuiltin(8)
+8  MakeClosure(1, [])
+9  PushNumber(250)
+10  Call(2, "setTimeout")
+11  Pop
+12  LoadBuiltin(8)
+13  MakeClosure(2, [0])
+14  PushNumber(700)
+15  Call(2, "setTimeout")
+16  Pop
+17  Finish
+[exit 0]

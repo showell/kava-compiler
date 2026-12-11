@@ -1,0 +1,33 @@
+code 0: frame 2, arguments Each(1), entry [CapturedBox(1, 0)]
+0  LoadBoxed(1, "f")
+1  MethodLookup("pop")
+2  CallMethod("pop", 0)
+3  Pop
+4  LoadLocal(0)
+5  PushNumber(2)
+6  Binary(Multiply)
+7  Return
+8  PushUndefined
+9  Return
+code 1 (main): frame 1, arguments Each(0), entry [FreshBox(0)]
+0  PushNumber(1)
+1  PushNumber(2)
+2  PushNumber(3)
+3  PushNumber(4)
+4  MakeArray(4)
+5  SetBoxed(0)
+6  LoadBuiltin(0)
+7  MethodLookup("log")
+8  PushText("before")
+9  CallMethod("log", 1)
+10  Pop
+11  LoadBuiltin(0)
+12  MethodLookup("log")
+13  LoadBoxed(0, "f")
+14  MethodLookup("map")
+15  MakeClosure(0, [0])
+16  CallMethod("map", 1)
+17  CallMethod("log", 1)
+18  Pop
+19  Finish
+[exit 0]

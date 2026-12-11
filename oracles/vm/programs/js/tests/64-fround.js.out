@@ -1,0 +1,12 @@
+true true
+16777216 16777220 123456792
+-16777216 false
+true Infinity -Infinity
+-Infinity Infinity
+Infinity -Infinity
+true
+true 0 2
+-Infinity true
+3187670773
+12787200 true
+[exit 0]

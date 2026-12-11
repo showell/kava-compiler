@@ -236,6 +236,34 @@ js/roc, native/platform, roc-version) or a corpus folder differs between
 the MANIFEST's commit and roc-js-interpreter's local master. Its read
 budget (50,000) holds about 2,500 programs; past that it needs raising.
 
+Then **the VM's oracles** (`scripts/vm_oracles_gate.shale`, about 1 s)
+(docs/VM.md, section 3): js-vm's output, its `--counts` line on both
+collection schedules and js-dump's bytecode for each console input (the
+corpus, the refused programs, the playground's console programs and its
+two kava programs as kava strips them), and js-canvas's log for each
+canvas sample and rails program, written by `scripts/refresh_vm_oracles.shale`
+into `oracles/vm/` (oracles/README.md). No OCaml reads them yet. The
+refresh takes about a minute (201 inputs, 768 runs of the dev builds),
+and itself checks that each run collecting at every allocation prints what
+the doubling run prints, and that each sample's log is its golden; two
+refreshes gave the same bytes. Three checks, each planted by hand when
+written:
+- *The digest*: as the middle's, over `oracles/vm/programs` (planted: a
+  line appended to one `.out`; failed, naming the refresh).
+- *The counts*: every console input has its `.out`, `.counts`,
+  `.every.counts` and `.dump`, every canvas input its `.log`, nothing else
+  is there, each output ends `[exit 0]` or `[exit 1]`, a counts file is a
+  counts line or `none` on both schedules alike, and the counts are the
+  MANIFEST's (planted: `logs` misstated in the MANIFEST; failed, naming
+  both counts).
+- *The stated refusals and stops*: each js/tests/refused program's `.out`
+  ends `js: ` and what its first line states, exit 1, and each
+  canvas_rails program's `.log` ends `js: ` and its `// stops:` text, exit 1
+  (planted: one refusal's line rewritten, the digest made to agree; failed,
+  naming both texts).
+Its freshness line warns, never fails, when js/roc, roc-version or a source
+differs between the MANIFEST's commit and roc-js-interpreter's local master.
+
 Then **the reader strips** (`driver/compare_reader_strips.exe`, about 1 s),
 the middle's end-to-end compare for its one written unit, U1+U2
 (docs/MIDDLE.md): every program under `oracles/middle/programs`, read by

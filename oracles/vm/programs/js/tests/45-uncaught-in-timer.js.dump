@@ -1,0 +1,73 @@
+code 0: frame 0, arguments Each(0), entry []
+0  LoadBuiltin(0)
+1  MethodLookup("log")
+2  PushText("first")
+3  CallMethod("log", 1)
+4  Return
+5  PushUndefined
+6  Return
+code 1: frame 1, arguments Each(0), entry []
+0  EnterTry(6, Catching)
+1  LoadBuiltin(12)
+2  PushText("caught in the callback")
+3  Construct(1)
+4  Throw
+5  LeaveTry
+6  Jump(7)
+7  SetLocal(0)
+8  LoadBuiltin(0)
+9  MethodLookup("log")
+10  LoadLocal(0)
+11  GetProperty("message")
+12  CallMethod("log", 1)
+13  Pop
+14  PushUndefined
+15  Return
+code 2: frame 0, arguments Each(0), entry []
+0  LoadBuiltin(0)
+1  MethodLookup("log")
+2  PushText("about to throw")
+3  CallMethod("log", 1)
+4  Pop
+5  LoadBuiltin(14)
+6  PushText("not caught")
+7  Construct(1)
+8  Throw
+9  PushUndefined
+10  Return
+code 3: frame 0, arguments Each(0), entry []
+0  LoadBuiltin(0)
+1  MethodLookup("log")
+2  PushText("never")
+3  CallMethod("log", 1)
+4  Return
+5  PushUndefined
+6  Return
+code 4 (main): frame 0, arguments Each(0), entry []
+0  LoadBuiltin(8)
+1  MakeClosure(0, [])
+2  PushNumber(10)
+3  Call(2, "setTimeout")
+4  Pop
+5  LoadBuiltin(8)
+6  MakeClosure(1, [])
+7  PushNumber(20)
+8  Call(2, "setTimeout")
+9  Pop
+10  LoadBuiltin(8)
+11  MakeClosure(2, [])
+12  PushNumber(30)
+13  Call(2, "setTimeout")
+14  Pop
+15  LoadBuiltin(8)
+16  MakeClosure(3, [])
+17  PushNumber(40)
+18  Call(2, "setTimeout")
+19  Pop
+20  LoadBuiltin(0)
+21  MethodLookup("log")
+22  PushText("scheduled")
+23  CallMethod("log", 1)
+24  Pop
+25  Finish
+[exit 0]

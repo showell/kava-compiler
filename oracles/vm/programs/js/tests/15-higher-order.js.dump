@@ -1,0 +1,207 @@
+code 0: frame 1, arguments Each(1), entry []
+0  LoadLocal(0)
+1  PushNumber(2)
+2  Binary(Multiply)
+3  Return
+4  PushUndefined
+5  Return
+code 1: frame 1, arguments Each(1), entry []
+0  LoadLocal(0)
+1  PushNumber(3)
+2  Binary(Remainder)
+3  PushNumber(0)
+4  Binary(StrictEqual)
+5  Return
+6  PushUndefined
+7  Return
+code 2: frame 2, arguments Each(2), entry []
+0  LoadLocal(0)
+1  LoadLocal(1)
+2  Binary(Add)
+3  Return
+4  PushUndefined
+5  Return
+code 3: frame 2, arguments Each(2), entry []
+0  LoadLocal(0)
+1  LoadLocal(1)
+2  Binary(Multiply)
+3  Return
+4  PushUndefined
+5  Return
+code 4: frame 1, arguments Each(1), entry []
+0  LoadLocal(0)
+1  PushNumber(9)
+2  Binary(Greater)
+3  Return
+4  PushUndefined
+5  Return
+code 5: frame 1, arguments Each(1), entry []
+0  LoadLocal(0)
+1  PushNumber(0)
+2  Binary(Greater)
+3  Return
+4  PushUndefined
+5  Return
+code 6: frame 1, arguments Each(1), entry []
+0  LoadLocal(0)
+1  PushNumber(4)
+2  Binary(Greater)
+3  Return
+4  PushUndefined
+5  Return
+code 7: frame 1, arguments Each(1), entry []
+0  LoadLocal(0)
+1  PushNumber(4)
+2  Binary(Greater)
+3  Return
+4  PushUndefined
+5  Return
+code 8: frame 2, arguments Each(2), entry []
+0  LoadLocal(1)
+1  PushNumber(2)
+2  Binary(Less)
+3  JumpIfFalse(7)
+4  LoadBuiltin(0)
+5  MethodLookup("log")
+6  PushText("item")
+7  LoadLocal(1)
+8  LoadLocal(0)
+9  CallMethod("log", 3)
+10  Pop
+11  PushUndefined
+12  Return
+code 9: frame 3, arguments Each(1), entry [CapturedBox(1, 0), CapturedBox(2, 1)]
+0  LoadBoxed(1, "f")
+1  LoadBoxed(2, "g")
+2  LoadLocal(0)
+3  Call(1, "g")
+4  Call(1, "f")
+5  Return
+6  PushUndefined
+7  Return
+code 10: frame 2, arguments Each(2), entry [FilledBox(0), FilledBox(1)]
+0  MakeClosure(9, [0, 1])
+1  Return
+2  PushUndefined
+3  Return
+code 11: frame 1, arguments Each(1), entry []
+0  LoadLocal(0)
+1  PushNumber(1)
+2  Binary(Add)
+3  Return
+4  PushUndefined
+5  Return
+code 12: frame 1, arguments Each(1), entry []
+0  LoadLocal(0)
+1  PushNumber(10)
+2  Binary(Multiply)
+3  Return
+4  PushUndefined
+5  Return
+code 13 (main): frame 2, arguments Each(0), entry [FreshBox(0), FreshBox(1)]
+0  PushNumber(1)
+1  PushNumber(2)
+2  PushNumber(3)
+3  PushNumber(4)
+4  PushNumber(5)
+5  PushNumber(6)
+6  PushNumber(7)
+7  PushNumber(8)
+8  PushNumber(9)
+9  PushNumber(10)
+10  MakeArray(10)
+11  SetBoxed(0)
+12  LoadBuiltin(0)
+13  MethodLookup("log")
+14  LoadBoxed(0, "xs")
+15  MethodLookup("map")
+16  MakeClosure(0, [])
+17  CallMethod("map", 1)
+18  CallMethod("log", 1)
+19  Pop
+20  LoadBuiltin(0)
+21  MethodLookup("log")
+22  LoadBoxed(0, "xs")
+23  MethodLookup("filter")
+24  MakeClosure(1, [])
+25  CallMethod("filter", 1)
+26  CallMethod("log", 1)
+27  Pop
+28  LoadBuiltin(0)
+29  MethodLookup("log")
+30  LoadBoxed(0, "xs")
+31  MethodLookup("reduce")
+32  MakeClosure(2, [])
+33  PushNumber(0)
+34  CallMethod("reduce", 2)
+35  LoadBoxed(0, "xs")
+36  MethodLookup("reduce")
+37  MakeClosure(3, [])
+38  CallMethod("reduce", 1)
+39  CallMethod("log", 2)
+40  Pop
+41  LoadBuiltin(0)
+42  MethodLookup("log")
+43  LoadBoxed(0, "xs")
+44  MethodLookup("some")
+45  MakeClosure(4, [])
+46  CallMethod("some", 1)
+47  LoadBoxed(0, "xs")
+48  MethodLookup("every")
+49  MakeClosure(5, [])
+50  CallMethod("every", 1)
+51  LoadBoxed(0, "xs")
+52  MethodLookup("find")
+53  MakeClosure(6, [])
+54  CallMethod("find", 1)
+55  LoadBoxed(0, "xs")
+56  MethodLookup("findIndex")
+57  MakeClosure(7, [])
+58  CallMethod("findIndex", 1)
+59  CallMethod("log", 4)
+60  Pop
+61  LoadBoxed(0, "xs")
+62  MethodLookup("forEach")
+63  MakeClosure(8, [])
+64  CallMethod("forEach", 1)
+65  Pop
+66  LoadBuiltin(0)
+67  MethodLookup("log")
+68  LoadBoxed(0, "xs")
+69  MethodLookup("indexOf")
+70  PushNumber(4)
+71  CallMethod("indexOf", 1)
+72  LoadBoxed(0, "xs")
+73  MethodLookup("indexOf")
+74  PushNumber(42)
+75  CallMethod("indexOf", 1)
+76  LoadBoxed(0, "xs")
+77  MethodLookup("includes")
+78  PushNumber(10)
+79  CallMethod("includes", 1)
+80  LoadBuiltin(6)
+81  MakeArray(1)
+82  MethodLookup("includes")
+83  LoadBuiltin(6)
+84  CallMethod("includes", 1)
+85  LoadBuiltin(6)
+86  MakeArray(1)
+87  MethodLookup("indexOf")
+88  LoadBuiltin(6)
+89  CallMethod("indexOf", 1)
+90  CallMethod("log", 5)
+91  Pop
+92  MakeClosure(10, [])
+93  SetBoxed(1)
+94  LoadBuiltin(0)
+95  MethodLookup("log")
+96  LoadBoxed(1, "compose")
+97  MakeClosure(11, [])
+98  MakeClosure(12, [])
+99  Call(2, "compose")
+100  PushNumber(5)
+101  Call(1, "compose(...)")
+102  CallMethod("log", 1)
+103  Pop
+104  Finish
+[exit 0]

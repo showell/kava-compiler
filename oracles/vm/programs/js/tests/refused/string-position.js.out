@@ -1,0 +1,2 @@
+js: unsupported: `startsWith` of anything but a string, or from a position (line 2)
+[exit 1]

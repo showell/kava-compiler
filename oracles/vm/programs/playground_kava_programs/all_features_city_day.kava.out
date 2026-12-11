@@ -1,0 +1,36 @@
+census: 100 residents in 4 districts, checksum 622959
+{
+  oldest: {
+    id: 28,
+    name: 'gus wood',
+    district: 'harbor',
+    age: 87,
+    house: 409,
+    job: 'doctor',
+    sector: 'health'
+  },
+  sectors: Map(4) {
+    'trade' => 27,
+    'schools' => 18,
+    'other' => 28,
+    'health' => 27
+  },
+  flags: [ true, true, 99 ]
+}
+clerk: 4 lookups, 2 missing ("Cannot read properties of null (reading 'name')"), RangeError: no one is 187, checksum 65064
+sort: 100 sorted, agrees with sort: true, checksum 97120
+eldest by district: [ 'gus wood', 'ada marsh', 'bo marsh', 'bo hill' ]
+streets: 6x6 corners, 4 closed (first 3,0), 32 reachable
+  the far corner is 24 blocks away, 7.07 as the crow flies, 11 corners on the way
+  checksum 910490
+sieve: 239 primes up to 1500, the largest 1499; 16 residents live at a prime, checksum 64838
+words: 42 distinct, the longest "teachers", checksum 357976
+most used: [ [ 'the', 53 ], [ 'and', 20 ], [ 'in', 20 ], [ 'of', 20 ] ]
+headline:   A doctor and a nurse walk the uplands; the old town sleeps.
+the city waits for evening
+19:00, lights on in 37 homes
+20:00, lights on in 52 homes
+21:00, lights on in 67 homes
+22:00, lights on in 85 homes
+midnight: { hour: 22, done: true, final: 656499 }
+[exit 0]

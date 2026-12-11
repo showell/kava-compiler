@@ -1,0 +1,8 @@
+tick 1
+tick 2
+between ticks 2 and 3
+tick 3
+tick 4
+cleared after 4 ticks
+long after the last tick: 4
+[exit 0]

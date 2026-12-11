@@ -1,0 +1,107 @@
+code 0: frame 9, arguments Each(2), entry []
+0  LoadBuiltin(18)
+1  Construct(0)
+2  SetLocal(2)
+3  PushNumber(0)
+4  SetLocal(3)
+5  LoadLocal(0)
+6  IterStart
+7  SetLocal(5)
+8  PushNumber(0)
+9  SetLocal(6)
+10  IterNext(5, 15)
+11  SetLocal(7)
+12  LoadLocal(2)
+13  MethodLookup("has")
+14  LoadLocal(7)
+15  CallMethod("has", 1)
+16  Unary(Not)
+17  JumpIfFalse(7)
+18  LoadLocal(2)
+19  MethodLookup("add")
+20  LoadLocal(7)
+21  CallMethod("add", 1)
+22  Pop
+23  UpdateLocal(3, 1, Postfix)
+24  Pop
+25  Loop(16)
+26  PushNumber(0)
+27  SetLocal(4)
+28  LoadLocal(3)
+29  SetLocal(8)
+30  LoadLocal(8)
+31  PushNumber(0)
+32  Binary(Greater)
+33  JumpIfFalse(8)
+34  UpdateLocal(4, 1, Postfix)
+35  Pop
+36  LoadLocal(8)
+37  LoadLocal(1)
+38  Binary(Subtract)
+39  StoreLocal(8)
+40  Pop
+41  Loop(12)
+42  LoadLocal(4)
+43  Return
+44  PushUndefined
+45  Return
+code 1: frame 3, arguments Each(2), entry [CapturedBox(2, 0)]
+0  LoadLocal(1)
+1  PushNumber(1)
+2  Binary(GreaterOrEqual)
+3  JumpIfFalse(12)
+4  LoadBuiltin(0)
+5  MethodLookup("log")
+6  LoadLocal(1)
+7  PushText("words to a row:")
+8  LoadBoxed(2, "rows")
+9  LoadLocal(0)
+10  LoadLocal(1)
+11  Call(2, "rows")
+12  PushText("rows")
+13  CallMethod("log", 4)
+14  Pop
+15  Jump(6)
+16  LoadBuiltin(0)
+17  MethodLookup("log")
+18  LoadLocal(1)
+19  PushText("words to a row: no rows")
+20  CallMethod("log", 2)
+21  Pop
+22  PushUndefined
+23  Return
+code 2 (main): frame 3, arguments Each(0), entry [FreshBox(0), FreshBox(1), FreshBox(2)]
+0  MakeClosure(0, [])
+1  SetBoxed(0)
+2  MakeClosure(1, [0])
+3  SetBoxed(1)
+4  PushText("the")
+5  PushText("cat")
+6  PushText("saw")
+7  PushText("the")
+8  PushText("dog")
+9  PushText("and")
+10  PushText("the")
+11  PushText("dog")
+12  PushText("saw")
+13  PushText("the")
+14  PushText("cat")
+15  MakeArray(11)
+16  SetBoxed(2)
+17  LoadBoxed(1, "report")
+18  LoadBoxed(2, "words")
+19  PushNumber(2)
+20  Call(2, "report")
+21  Pop
+22  LoadBoxed(1, "report")
+23  LoadBoxed(2, "words")
+24  PushNumber(4)
+25  Call(2, "report")
+26  Pop
+27  LoadBoxed(1, "report")
+28  LoadBoxed(2, "words")
+29  PushNumber(0)
+30  Call(2, "report")
+31  Pop
+32  Finish
+[exit 0]

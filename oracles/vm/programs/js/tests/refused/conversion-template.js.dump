@@ -1,0 +1,90 @@
+code 0: frame 1, arguments Each(1), entry []
+0  PushText("S!")
+1  Return
+2  PushUndefined
+3  Return
+code 1: frame 1, arguments Each(1), entry []
+0  PushUndefined
+1  Return
+code 2: frame 3, arguments Each(0), entry [CapturedBox(1, 0), CapturedBox(2, 1)]
+0  LoadBoxed(1, "#methods S")
+1  NewInstance(["S"])
+2  SetLocal(0)
+3  LoadBoxed(2, "#construct S")
+4  LoadLocal(0)
+5  Call(1, "#construct S")
+6  Pop
+7  LoadLocal(0)
+8  Return
+9  PushUndefined
+10  Return
+code 3: frame 4, arguments Packed(2), entry [CapturedBox(3, 0)]
+0  LoadLocal(2)
+1  ItemOf(0)
+2  SetLocal(0)
+3  LoadLocal(2)
+4  ItemsFrom(1)
+5  SetLocal(1)
+6  LoadBoxed(3, "#construct S")
+7  NewArray
+8  LoadLocal(0)
+9  AppendItem
+10  LoadLocal(1)
+11  AppendSpread
+12  CallSpread("#construct S")
+13  Pop
+14  PushUndefined
+15  Return
+code 4: frame 5, arguments Packed(2), entry [CapturedBox(3, 0), CapturedBox(4, 1)]
+0  LoadLocal(2)
+1  ItemsFrom(0)
+2  SetLocal(0)
+3  LoadBoxed(3, "#methods T")
+4  NewInstance(["T", "S"])
+5  SetLocal(1)
+6  LoadBoxed(4, "#construct T")
+7  NewArray
+8  LoadLocal(1)
+9  AppendItem
+10  LoadLocal(0)
+11  AppendSpread
+12  CallSpread("#construct T")
+13  Pop
+14  LoadLocal(1)
+15  Return
+16  PushUndefined
+17  Return
+code 5 (main): frame 7, arguments Each(0), entry [FreshBox(0), FreshBox(1), FreshBox(2), FreshBox(3), FreshBox(4), FreshBox(5), FreshBox(6)]
+0  NewObject
+1  MakeClosure(0, [])
+2  SetField("toString")
+3  SetBoxed(0)
+4  MakeClosure(1, [])
+5  SetBoxed(1)
+6  MakeClosure(2, [0, 1])
+7  SetBoxed(2)
+8  LoadBoxed(2, "S")
+9  SetBoxed(3)
+10  NewObject
+11  LoadBoxed(0, "#methods S")
+12  SpreadFields
+13  SetBoxed(4)
+14  MakeClosure(3, [1])
+15  SetBoxed(5)
+16  MakeClosure(4, [4, 5])
+17  SetBoxed(6)
+18  LoadBuiltin(0)
+19  MethodLookup("log")
+20  PushText("before")
+21  CallMethod("log", 1)
+22  Pop
+23  LoadBuiltin(0)
+24  MethodLookup("log")
+25  PushText("<")
+26  LoadBoxed(6, "T")
+27  Call(0, "T")
+28  TemplatePart(">")
+29  CallMethod("log", 1)
+30  Pop
+31  Finish
+[exit 0]

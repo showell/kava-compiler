@@ -1,0 +1,2 @@
+js: unsupported: `+` on a boolean and a number (a coercion) (line 2)
+[exit 1]

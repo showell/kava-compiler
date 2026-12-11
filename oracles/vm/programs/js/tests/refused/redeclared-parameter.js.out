@@ -1,0 +1,2 @@
+js: SyntaxError: Identifier 'n' has already been declared (line 3, column 7)
+[exit 1]

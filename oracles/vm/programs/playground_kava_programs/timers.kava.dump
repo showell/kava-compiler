@@ -1,0 +1,64 @@
+code 0: frame 0, arguments Each(0), entry []
+0  LoadBuiltin(0)
+1  MethodLookup("log")
+2  PushText("half a second")
+3  CallMethod("log", 1)
+4  Return
+5  PushUndefined
+6  Return
+code 1: frame 0, arguments Each(0), entry []
+0  LoadBuiltin(0)
+1  MethodLookup("log")
+2  PushText("a tenth of a second")
+3  CallMethod("log", 1)
+4  Return
+5  PushUndefined
+6  Return
+code 2: frame 3, arguments Each(0), entry [CapturedBox(0, 0), CapturedBox(1, 1), CapturedBox(2, 2)]
+0  UpdateBoxed(0, "n", Mutable, 1, Postfix)
+1  Pop
+2  LoadBuiltin(0)
+3  MethodLookup("log")
+4  PushText("tick")
+5  LoadBoxed(0, "n")
+6  CallMethod("log", 2)
+7  Pop
+8  LoadBoxed(0, "n")
+9  LoadBoxed(1, "TICKS")
+10  Binary(StrictEqual)
+11  JumpIfFalse(4)
+12  LoadBuiltin(11)
+13  LoadBoxed(2, "every")
+14  Call(1, "clearInterval")
+15  Pop
+16  PushUndefined
+17  Return
+code 3 (main): frame 4, arguments Each(0), entry [FreshBox(0), FreshBox(1), FreshBox(2), FreshBox(3)]
+0  PushNumber(3)
+1  SetBoxed(0)
+2  PushNumber(300)
+3  SetBoxed(1)
+4  LoadBuiltin(8)
+5  MakeClosure(0, [])
+6  PushNumber(500)
+7  Call(2, "setTimeout")
+8  Pop
+9  LoadBuiltin(8)
+10  MakeClosure(1, [])
+11  PushNumber(100)
+12  Call(2, "setTimeout")
+13  Pop
+14  PushNumber(0)
+15  SetBoxed(2)
+16  LoadBuiltin(9)
+17  MakeClosure(2, [2, 0, 3])
+18  LoadBoxed(1, "TICK_MS")
+19  Call(2, "setInterval")
+20  SetBoxed(3)
+21  LoadBuiltin(0)
+22  MethodLookup("log")
+23  PushText("the program's end comes first")
+24  CallMethod("log", 1)
+25  Pop
+26  Finish
+[exit 0]

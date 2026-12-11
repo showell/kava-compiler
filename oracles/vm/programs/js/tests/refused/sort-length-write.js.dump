@@ -1,0 +1,39 @@
+code 0: frame 3, arguments Each(2), entry [CapturedBox(2, 0)]
+0  LoadBoxed(2, "b")
+1  PushNumber(0)
+2  SetProperty("length")
+3  Pop
+4  LoadLocal(0)
+5  LoadLocal(1)
+6  Binary(Subtract)
+7  Return
+8  PushUndefined
+9  Return
+code 1 (main): frame 1, arguments Each(0), entry [FreshBox(0)]
+0  LoadBuiltin(0)
+1  MethodLookup("log")
+2  PushText("before")
+3  CallMethod("log", 1)
+4  Pop
+5  PushNumber(3)
+6  PushNumber(1)
+7  PushNumber(2)
+8  MakeArray(3)
+9  SetBoxed(0)
+10  LoadBoxed(0, "b")
+11  MethodLookup("sort")
+12  MakeClosure(0, [0])
+13  CallMethod("sort", 1)
+14  Pop
+15  LoadBuiltin(0)
+16  MethodLookup("log")
+17  LoadBoxed(0, "b")
+18  GetProperty("length")
+19  LoadBoxed(0, "b")
+20  MethodLookup("join")
+21  PushText(",")
+22  CallMethod("join", 1)
+23  CallMethod("log", 2)
+24  Pop
+25  Finish
+[exit 0]

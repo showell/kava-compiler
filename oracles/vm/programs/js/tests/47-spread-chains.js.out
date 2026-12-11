@@ -1,0 +1,22 @@
+{ a: 1, b: 20, c: 3, d: 4 } { a: 1, b: 2 }
+{ '0': 10, '1': 20 } { '0': 'h', '1': 'i' } {}
+{ '1': 'one', '2': 'two', z: 0, y: 9 }
+100 1
+{ name: 'n', count: 2 }
+ann paris undefined undefined
+ann undefined x undefined
+hi undefined undefined hi
+undefined undefined
+undefined undefined
+[ 2, 4, 6 ] 3 4
+0
+fallback
+set
+5 1
+7 0
+{ size: 20, color: 'red' }
+3 3 2 [ 'abc', 'de' ]
+[Function: named]
+no write, so no error
+TypeError Assignment to constant variable.
+[exit 0]

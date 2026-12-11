@@ -1,0 +1,10 @@
+code 0 (main): frame 1, arguments Each(0), entry []
+0  MakeArray(0)
+1  SetLocal(0)
+2  LoadLocal(0)
+3  PushNumber(3)
+4  PushNumber(1)
+5  SetIndex
+6  Pop
+7  Finish
+[exit 0]

@@ -1,0 +1,22 @@
+code 0 (main): frame 1, arguments Each(0), entry []
+0  EnterTry(10, Catching)
+1  LoadBuiltin(0)
+2  MethodLookup("log")
+3  LoadBuiltin(4)
+4  PushNumber(4)
+5  Construct(1)
+6  GetProperty("length")
+7  CallMethod("log", 1)
+8  Pop
+9  LeaveTry
+10  Jump(8)
+11  SetLocal(0)
+12  LoadBuiltin(0)
+13  MethodLookup("log")
+14  PushText("caught")
+15  LoadLocal(0)
+16  GetProperty("message")
+17  CallMethod("log", 2)
+18  Pop
+19  Finish
+[exit 0]

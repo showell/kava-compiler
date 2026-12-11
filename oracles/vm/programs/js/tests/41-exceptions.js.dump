@@ -1,0 +1,565 @@
+code 0: frame 2, arguments Each(1), entry []
+0  EnterTry(8, Catching)
+1  PushText("ok ")
+2  LoadLocal(0)
+3  Call(0, "f")
+4  TemplatePart("")
+5  LeaveTry
+6  Return
+7  LeaveTry
+8  Jump(10)
+9  SetLocal(1)
+10  PushText("caught ")
+11  LoadLocal(1)
+12  Unary(TypeOf)
+13  TemplatePart(" ")
+14  LoadBuiltin(3)
+15  LoadLocal(1)
+16  Call(1, "String")
+17  TemplatePart("")
+18  Return
+19  PushUndefined
+20  Return
+code 1: frame 6, arguments Each(1), entry [CapturedBox(1, 0)]
+0  EnterTry(41, Catching)
+1  LoadBoxed(1, "order")
+2  MethodLookup("push")
+3  PushText("try ")
+4  LoadLocal(0)
+5  TemplatePart("")
+6  CallMethod("push", 1)
+7  Pop
+8  LoadLocal(0)
+9  PushText("throw")
+10  Binary(StrictEqual)
+11  JumpIfFalse(4)
+12  LoadBuiltin(13)
+13  PushText("thrown")
+14  Construct(1)
+15  Throw
+16  LoadLocal(0)
+17  PushText("return")
+18  Binary(StrictEqual)
+19  JumpIfFalse(10)
+20  PushText("returned")
+21  LeaveTry
+22  LoadBoxed(1, "order")
+23  MethodLookup("push")
+24  PushText("finally ")
+25  LoadLocal(0)
+26  TemplatePart("")
+27  CallMethod("push", 1)
+28  Pop
+29  Return
+30  PushText("fell through")
+31  LeaveTry
+32  LoadBoxed(1, "order")
+33  MethodLookup("push")
+34  PushText("finally ")
+35  LoadLocal(0)
+36  TemplatePart("")
+37  CallMethod("push", 1)
+38  Pop
+39  Return
+40  LeaveTry
+41  Jump(36)
+42  EnterTry(21, Finishing)
+43  SetLocal(2)
+44  LoadBoxed(1, "order")
+45  MethodLookup("push")
+46  PushText("catch ")
+47  LoadLocal(2)
+48  GetProperty("message")
+49  TemplatePart("")
+50  CallMethod("push", 1)
+51  Pop
+52  PushText("from catch")
+53  LeaveTry
+54  LoadBoxed(1, "order")
+55  MethodLookup("push")
+56  PushText("finally ")
+57  LoadLocal(0)
+58  TemplatePart("")
+59  CallMethod("push", 1)
+60  Pop
+61  Return
+62  LeaveTry
+63  Jump(14)
+64  SetLocal(5)
+65  SetLocal(4)
+66  SetLocal(3)
+67  LoadBoxed(1, "order")
+68  MethodLookup("push")
+69  PushText("finally ")
+70  LoadLocal(0)
+71  TemplatePart("")
+72  CallMethod("push", 1)
+73  Pop
+74  LoadLocal(3)
+75  LoadLocal(4)
+76  LoadLocal(5)
+77  Rethrow
+78  LoadBoxed(1, "order")
+79  MethodLookup("push")
+80  PushText("finally ")
+81  LoadLocal(0)
+82  TemplatePart("")
+83  CallMethod("push", 1)
+84  Pop
+85  PushUndefined
+86  Return
+code 2: frame 3, arguments Each(0), entry []
+0  EnterTry(7, Finishing)
+1  PushText("try")
+2  LeaveTry
+3  PushText("finally")
+4  Return
+5  Return
+6  LeaveTry
+7  Jump(9)
+8  SetLocal(2)
+9  SetLocal(1)
+10  SetLocal(0)
+11  PushText("finally")
+12  Return
+13  LoadLocal(0)
+14  LoadLocal(1)
+15  LoadLocal(2)
+16  Rethrow
+17  PushText("finally")
+18  Return
+19  PushUndefined
+20  Return
+code 3: frame 4, arguments Each(0), entry []
+0  PushNumber(0)
+1  SetLocal(0)
+2  LoadLocal(0)
+3  PushNumber(3)
+4  Binary(Less)
+5  JumpIfFalse(31)
+6  EnterTry(8, Finishing)
+7  LoadBuiltin(12)
+8  PushText("pass ")
+9  LoadLocal(0)
+10  TemplatePart("")
+11  Construct(1)
+12  Throw
+13  LeaveTry
+14  Jump(13)
+15  SetLocal(3)
+16  SetLocal(2)
+17  SetLocal(1)
+18  LoadLocal(0)
+19  PushNumber(2)
+20  Binary(Less)
+21  JumpIfFalse(1)
+22  Jump(11)
+23  Jump(13)
+24  LoadLocal(1)
+25  LoadLocal(2)
+26  LoadLocal(3)
+27  Rethrow
+28  LoadLocal(0)
+29  PushNumber(2)
+30  Binary(Less)
+31  JumpIfFalse(1)
+32  Jump(1)
+33  Jump(3)
+34  UpdateLocal(0, 1, Postfix)
+35  Pop
+36  Loop(35)
+37  PushText("swallowed")
+38  Return
+39  PushUndefined
+40  Return
+code 4: frame 5, arguments Each(0), entry []
+0  EnterTry(37, Catching)
+1  EnterTry(6, Catching)
+2  LoadBuiltin(12)
+3  PushText("inner")
+4  Construct(1)
+5  Throw
+6  LeaveTry
+7  Jump(23)
+8  EnterTry(10, Finishing)
+9  SetLocal(0)
+10  LoadBuiltin(12)
+11  PushText("")
+12  LoadLocal(0)
+13  GetProperty("message")
+14  TemplatePart(", again")
+15  Construct(1)
+16  Throw
+17  LeaveTry
+18  Jump(12)
+19  SetLocal(3)
+20  SetLocal(2)
+21  SetLocal(1)
+22  LoadBuiltin(0)
+23  MethodLookup("log")
+24  PushText("inner finally")
+25  CallMethod("log", 1)
+26  Pop
+27  LoadLocal(1)
+28  LoadLocal(2)
+29  LoadLocal(3)
+30  Rethrow
+31  LoadBuiltin(0)
+32  MethodLookup("log")
+33  PushText("inner finally")
+34  CallMethod("log", 1)
+35  Pop
+36  LeaveTry
+37  Jump(4)
+38  SetLocal(4)
+39  LoadLocal(4)
+40  GetProperty("message")
+41  Return
+42  PushUndefined
+43  Return
+code 5: frame 2, arguments Each(1), entry [CapturedBox(1, 0)]
+0  LoadLocal(0)
+1  PushNumber(0)
+2  Binary(StrictEqual)
+3  JumpIfFalse(4)
+4  LoadBuiltin(12)
+5  PushText("at the bottom")
+6  Construct(1)
+7  Throw
+8  LoadBoxed(1, "deep")
+9  LoadLocal(0)
+10  PushNumber(1)
+11  Binary(Subtract)
+12  Call(1, "deep")
+13  PushNumber(1)
+14  Binary(Add)
+15  Return
+16  PushUndefined
+17  Return
+code 6: frame 0, arguments Each(0), entry []
+0  PushNumber(1)
+1  Return
+2  PushUndefined
+3  Return
+code 7: frame 0, arguments Each(0), entry []
+0  PushNumber(42)
+1  Throw
+2  PushUndefined
+3  Return
+code 8: frame 0, arguments Each(0), entry []
+0  PushText("words")
+1  Throw
+2  PushUndefined
+3  Return
+code 9: frame 0, arguments Each(0), entry []
+0  PushNull
+1  Throw
+2  PushUndefined
+3  Return
+code 10: frame 0, arguments Each(0), entry []
+0  LoadBuiltin(12)
+1  PushText("plain")
+2  Construct(1)
+3  Throw
+4  PushUndefined
+5  Return
+code 11: frame 0, arguments Each(0), entry []
+0  LoadBuiltin(14)
+1  PushText("out of range")
+2  Construct(1)
+3  Throw
+4  PushUndefined
+5  Return
+code 12: frame 3, arguments Each(2), entry []
+0  EnterTry(13, Catching)
+1  LoadLocal(1)
+2  PushNumber(2)
+3  Binary(StrictEqual)
+4  JumpIfFalse(2)
+5  LoadLocal(1)
+6  Throw
+7  LoadLocal(0)
+8  LoadLocal(1)
+9  Binary(Add)
+10  LeaveTry
+11  Return
+12  LeaveTry
+13  Jump(7)
+14  SetLocal(2)
+15  LoadLocal(0)
+16  LoadLocal(2)
+17  PushNumber(100)
+18  Binary(Multiply)
+19  Binary(Add)
+20  Return
+21  PushUndefined
+22  Return
+code 13: frame 1, arguments Each(1), entry []
+0  LoadLocal(0)
+1  PushNumber(2)
+2  Binary(StrictEqual)
+3  JumpIfFalse(6)
+4  LoadBuiltin(12)
+5  PushText("stopped at ")
+6  LoadLocal(0)
+7  TemplatePart("")
+8  Construct(1)
+9  Throw
+10  LoadBuiltin(0)
+11  MethodLookup("log")
+12  PushText("visited")
+13  LoadLocal(0)
+14  CallMethod("log", 2)
+15  Pop
+16  PushUndefined
+17  Return
+code 14 (main): frame 15, arguments Each(0), entry [FreshBox(0), FreshBox(1), FreshBox(2), FreshBox(3), FreshBox(4), FreshBox(5), FreshBox(6), FreshBox(7), FreshBox(8)]
+0  MakeClosure(0, [])
+1  SetBoxed(0)
+2  MakeClosure(1, [1])
+3  SetBoxed(2)
+4  MakeClosure(2, [])
+5  SetBoxed(3)
+6  MakeClosure(3, [])
+7  SetBoxed(4)
+8  MakeClosure(4, [])
+9  SetBoxed(5)
+10  MakeClosure(5, [6])
+11  SetBoxed(6)
+12  LoadBuiltin(0)
+13  MethodLookup("log")
+14  LoadBoxed(0, "attempt")
+15  MakeClosure(6, [])
+16  Call(1, "attempt")
+17  CallMethod("log", 1)
+18  Pop
+19  LoadBuiltin(0)
+20  MethodLookup("log")
+21  LoadBoxed(0, "attempt")
+22  MakeClosure(7, [])
+23  Call(1, "attempt")
+24  CallMethod("log", 1)
+25  Pop
+26  LoadBuiltin(0)
+27  MethodLookup("log")
+28  LoadBoxed(0, "attempt")
+29  MakeClosure(8, [])
+30  Call(1, "attempt")
+31  CallMethod("log", 1)
+32  Pop
+33  LoadBuiltin(0)
+34  MethodLookup("log")
+35  LoadBoxed(0, "attempt")
+36  MakeClosure(9, [])
+37  Call(1, "attempt")
+38  CallMethod("log", 1)
+39  Pop
+40  LoadBuiltin(0)
+41  MethodLookup("log")
+42  LoadBoxed(0, "attempt")
+43  MakeClosure(10, [])
+44  Call(1, "attempt")
+45  CallMethod("log", 1)
+46  Pop
+47  LoadBuiltin(0)
+48  MethodLookup("log")
+49  LoadBoxed(0, "attempt")
+50  MakeClosure(11, [])
+51  Call(1, "attempt")
+52  CallMethod("log", 1)
+53  Pop
+54  EnterTry(8, Catching)
+55  NewObject
+56  PushNumber(7)
+57  SetField("code")
+58  PushText("an object")
+59  SetField("why")
+60  Throw
+61  LeaveTry
+62  Jump(14)
+63  CheckDestructurable(["code", "why"])
+64  SetLocal(11)
+65  LoadLocal(11)
+66  GetProperty("code")
+67  SetLocal(9)
+68  LoadLocal(11)
+69  GetProperty("why")
+70  SetLocal(10)
+71  LoadBuiltin(0)
+72  MethodLookup("log")
+73  LoadLocal(9)
+74  LoadLocal(10)
+75  CallMethod("log", 2)
+76  Pop
+77  EnterTry(7, Catching)
+78  PushNumber(1)
+79  PushNumber(2)
+80  PushNumber(3)
+81  MakeArray(3)
+82  Throw
+83  LeaveTry
+84  Jump(8)
+85  SetLocal(12)
+86  LoadBuiltin(0)
+87  MethodLookup("log")
+88  LoadLocal(12)
+89  LoadLocal(12)
+90  GetProperty("length")
+91  CallMethod("log", 2)
+92  Pop
+93  EnterTry(4, Catching)
+94  PushNumber(1)
+95  Throw
+96  LeaveTry
+97  Jump(6)
+98  Pop
+99  LoadBuiltin(0)
+100  MethodLookup("log")
+101  PushText("caught without a binding")
+102  CallMethod("log", 1)
+103  Pop
+104  MakeArray(0)
+105  SetBoxed(1)
+106  LoadBuiltin(0)
+107  MethodLookup("log")
+108  LoadBoxed(2, "withFinally")
+109  PushText("return")
+110  Call(1, "withFinally")
+111  LoadBoxed(2, "withFinally")
+112  PushText("throw")
+113  Call(1, "withFinally")
+114  LoadBoxed(2, "withFinally")
+115  PushText("plain")
+116  Call(1, "withFinally")
+117  CallMethod("log", 3)
+118  Pop
+119  LoadBuiltin(0)
+120  MethodLookup("log")
+121  LoadBoxed(1, "order")
+122  CallMethod("log", 1)
+123  Pop
+124  LoadBuiltin(0)
+125  MethodLookup("log")
+126  LoadBoxed(3, "finallyWins")
+127  Call(0, "finallyWins")
+128  CallMethod("log", 1)
+129  Pop
+130  LoadBuiltin(0)
+131  MethodLookup("log")
+132  LoadBoxed(4, "finallySwallows")
+133  Call(0, "finallySwallows")
+134  CallMethod("log", 1)
+135  Pop
+136  LoadBuiltin(0)
+137  MethodLookup("log")
+138  LoadBoxed(5, "rethrows")
+139  Call(0, "rethrows")
+140  CallMethod("log", 1)
+141  Pop
+142  EnterTry(6, Catching)
+143  LoadBoxed(6, "deep")
+144  PushNumber(50)
+145  Call(1, "deep")
+146  Pop
+147  LeaveTry
+148  Jump(9)
+149  SetLocal(13)
+150  LoadBuiltin(0)
+151  MethodLookup("log")
+152  LoadLocal(13)
+153  GetProperty("name")
+154  LoadLocal(13)
+155  GetProperty("message")
+156  CallMethod("log", 2)
+157  Pop
+158  PushNumber(1)
+159  PushNumber(2)
+160  PushNumber(3)
+161  MakeArray(3)
+162  MethodLookup("reduce")
+163  MakeClosure(12, [])
+164  PushNumber(0)
+165  CallMethod("reduce", 2)
+166  SetBoxed(7)
+167  LoadBuiltin(0)
+168  MethodLookup("log")
+169  LoadBoxed(7, "total")
+170  CallMethod("log", 1)
+171  Pop
+172  EnterTry(10, Catching)
+173  PushNumber(1)
+174  PushNumber(2)
+175  PushNumber(3)
+176  MakeArray(3)
+177  MethodLookup("forEach")
+178  MakeClosure(13, [])
+179  CallMethod("forEach", 1)
+180  Pop
+181  LeaveTry
+182  Jump(7)
+183  SetLocal(14)
+184  LoadBuiltin(0)
+185  MethodLookup("log")
+186  LoadLocal(14)
+187  GetProperty("message")
+188  CallMethod("log", 1)
+189  Pop
+190  LoadBuiltin(12)
+191  PushText("described")
+192  Construct(1)
+193  SetBoxed(8)
+194  LoadBuiltin(0)
+195  MethodLookup("log")
+196  LoadBuiltin(3)
+197  LoadBoxed(8, "e")
+198  Call(1, "String")
+199  PushText("")
+200  LoadBoxed(8, "e")
+201  TemplatePart("")
+202  LoadBoxed(8, "e")
+203  PushText("!")
+204  Binary(Add)
+205  LoadBoxed(8, "e")
+206  GetProperty("name")
+207  LoadBoxed(8, "e")
+208  GetProperty("message")
+209  LoadBoxed(8, "e")
+210  Unary(TypeOf)
+211  CallMethod("log", 6)
+212  Pop
+213  LoadBuiltin(0)
+214  MethodLookup("log")
+215  LoadBuiltin(3)
+216  LoadBuiltin(13)
+217  Construct(0)
+218  Call(1, "String")
+219  LoadBuiltin(3)
+220  LoadBuiltin(16)
+221  PushText("s")
+222  Construct(1)
+223  Call(1, "String")
+224  LoadBuiltin(15)
+225  PushText("r")
+226  Construct(1)
+227  GetProperty("name")
+228  CallMethod("log", 3)
+229  Pop
+230  LoadBuiltin(0)
+231  MethodLookup("log")
+232  LoadBuiltin(12)
+233  PushNumber(5)
+234  Construct(1)
+235  GetProperty("message")
+236  LoadBuiltin(12)
+237  PushUndefined
+238  Construct(1)
+239  GetProperty("message")
+240  PushText("")
+241  Binary(StrictEqual)
+242  LoadBoxed(8, "e")
+243  LoadBoxed(8, "e")
+244  Binary(StrictEqual)
+245  CallMethod("log", 3)
+246  Pop
+247  Finish
+[exit 0]

@@ -1,0 +1,11 @@
+code 0 (main): frame 2, arguments Each(0), entry []
+0  PushNumber(1)
+1  PushNumber(2)
+2  MakeArray(2)
+3  CheckDestructurable([])
+4  SetLocal(1)
+5  LoadLocal(1)
+6  PropertiesLeft([])
+7  SetLocal(0)
+8  Finish
+[exit 0]

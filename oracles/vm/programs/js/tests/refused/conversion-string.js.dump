@@ -1,0 +1,53 @@
+code 0: frame 1, arguments Each(1), entry []
+0  PushText("P(")
+1  LoadLocal(0)
+2  GetProperty("x")
+3  TemplatePart(")")
+4  Return
+5  PushUndefined
+6  Return
+code 1: frame 2, arguments Each(2), entry []
+0  LoadLocal(0)
+1  LoadLocal(1)
+2  SetProperty("x")
+3  Pop
+4  PushUndefined
+5  Return
+code 2: frame 4, arguments Each(1), entry [CapturedBox(2, 0), CapturedBox(3, 1)]
+0  LoadBoxed(2, "#methods P")
+1  NewInstance(["P"])
+2  SetLocal(1)
+3  LoadBoxed(3, "#construct P")
+4  LoadLocal(1)
+5  LoadLocal(0)
+6  Call(2, "#construct P")
+7  Pop
+8  LoadLocal(1)
+9  Return
+10  PushUndefined
+11  Return
+code 3 (main): frame 3, arguments Each(0), entry [FreshBox(0), FreshBox(1), FreshBox(2)]
+0  NewObject
+1  MakeClosure(0, [])
+2  SetField("toString")
+3  SetBoxed(0)
+4  MakeClosure(1, [])
+5  SetBoxed(1)
+6  MakeClosure(2, [0, 1])
+7  SetBoxed(2)
+8  LoadBuiltin(0)
+9  MethodLookup("log")
+10  PushText("before")
+11  CallMethod("log", 1)
+12  Pop
+13  LoadBuiltin(0)
+14  MethodLookup("log")
+15  LoadBuiltin(3)
+16  LoadBoxed(2, "P")
+17  PushNumber(3)
+18  Call(1, "P")
+19  Call(1, "String")
+20  CallMethod("log", 1)
+21  Pop
+22  Finish
+[exit 0]

@@ -1,0 +1,78 @@
+code 0: frame 2, arguments Each(1), entry [CapturedBox(1, 0)]
+0  LoadLocal(0)
+1  LoadBoxed(1, "pivot")
+2  Binary(Less)
+3  Return
+4  PushUndefined
+5  Return
+code 1: frame 2, arguments Each(1), entry [CapturedBox(1, 0)]
+0  LoadLocal(0)
+1  LoadBoxed(1, "pivot")
+2  Binary(GreaterOrEqual)
+3  Return
+4  PushUndefined
+5  Return
+code 2: frame 4, arguments Each(1), entry [FilledBox(0), FreshBox(1), FreshBox(2), CapturedBox(3, 0)]
+0  LoadBoxed(0, "xs")
+1  GetProperty("length")
+2  PushNumber(1)
+3  Binary(LessOrEqual)
+4  JumpIfFalse(2)
+5  LoadBoxed(0, "xs")
+6  Return
+7  LoadBoxed(0, "xs")
+8  PushNumber(0)
+9  GetIndex
+10  SetBoxed(1)
+11  LoadBoxed(0, "xs")
+12  MethodLookup("slice")
+13  PushNumber(1)
+14  LoadBoxed(0, "xs")
+15  GetProperty("length")
+16  CallMethod("slice", 2)
+17  SetBoxed(2)
+18  LoadBoxed(3, "quicksort")
+19  LoadBoxed(2, "rest")
+20  MethodLookup("filter")
+21  MakeClosure(0, [1])
+22  CallMethod("filter", 1)
+23  Call(1, "quicksort")
+24  MethodLookup("concat")
+25  LoadBoxed(1, "pivot")
+26  MakeArray(1)
+27  CallMethod("concat", 1)
+28  MethodLookup("concat")
+29  LoadBoxed(3, "quicksort")
+30  LoadBoxed(2, "rest")
+31  MethodLookup("filter")
+32  MakeClosure(1, [1])
+33  CallMethod("filter", 1)
+34  Call(1, "quicksort")
+35  CallMethod("concat", 1)
+36  Return
+37  PushUndefined
+38  Return
+code 3 (main): frame 2, arguments Each(0), entry [FreshBox(0), FreshBox(1)]
+0  MakeClosure(2, [1])
+1  SetBoxed(1)
+2  PushNumber(5)
+3  PushNumber(3)
+4  PushNumber(9)
+5  PushNumber(1)
+6  PushNumber(7)
+7  PushNumber(2)
+8  PushNumber(8)
+9  PushNumber(6)
+10  PushNumber(4)
+11  PushNumber(0)
+12  MakeArray(10)
+13  SetBoxed(0)
+14  LoadBuiltin(0)
+15  MethodLookup("log")
+16  LoadBoxed(1, "quicksort")
+17  LoadBoxed(0, "NUMBERS")
+18  Call(1, "quicksort")
+19  CallMethod("log", 1)
+20  Pop
+21  Finish
+[exit 0]

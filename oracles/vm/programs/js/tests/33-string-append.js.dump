@@ -1,0 +1,155 @@
+code 0: frame 2, arguments Each(0), entry [CapturedBox(0, 0), CapturedBox(1, 1)]
+0  UpdateBoxed(0, "calls", Mutable, 1, Postfix)
+1  Pop
+2  PushText("reset")
+3  StoreBoxed(1, "s", Mutable)
+4  Pop
+5  PushText("!")
+6  Return
+7  PushUndefined
+8  Return
+code 1: frame 2, arguments Each(1), entry [CapturedBox(1, 0)]
+0  PeekBoxed(1)
+1  LoadLocal(0)
+2  Binary(Add)
+3  StoreBoxed(1, "t", Mutable)
+4  Pop
+5  LoadBoxed(1, "t")
+6  Return
+7  PushUndefined
+8  Return
+code 2: frame 2, arguments Each(0), entry [FreshBox(0), FreshBox(1)]
+0  PushText("")
+1  SetBoxed(0)
+2  MakeClosure(1, [0])
+3  SetBoxed(1)
+4  LoadBoxed(1, "add")
+5  PushText("a")
+6  Call(1, "add")
+7  Pop
+8  LoadBoxed(1, "add")
+9  PushText("b")
+10  Call(1, "add")
+11  Pop
+12  LoadBoxed(1, "add")
+13  PushText("c")
+14  Call(1, "add")
+15  Return
+16  PushUndefined
+17  Return
+code 3 (main): frame 8, arguments Each(0), entry [FreshBox(0), FreshBox(1), FreshBox(2), FreshBox(3), FreshBox(4), FreshBox(5), FreshBox(6)]
+0  MakeClosure(0, [1, 0])
+1  SetBoxed(2)
+2  MakeClosure(2, [])
+3  SetBoxed(6)
+4  PushText("ab")
+5  SetBoxed(0)
+6  PeekBoxed(0)
+7  LoadBoxed(0, "s")
+8  Binary(Add)
+9  StoreBoxed(0, "s", Mutable)
+10  Pop
+11  PeekBoxed(0)
+12  PushNumber(1)
+13  Binary(Add)
+14  StoreBoxed(0, "s", Mutable)
+15  Pop
+16  PeekBoxed(0)
+17  PushNumber(2)
+18  PushNumber(3)
+19  MakeArray(2)
+20  Binary(Add)
+21  StoreBoxed(0, "s", Mutable)
+22  Pop
+23  PeekBoxed(0)
+24  PushText("-")
+25  LoadBoxed(0, "s")
+26  GetProperty("length")
+27  TemplatePart("-")
+28  Binary(Add)
+29  StoreBoxed(0, "s", Mutable)
+30  Pop
+31  LoadBuiltin(0)
+32  MethodLookup("log")
+33  LoadBoxed(0, "s")
+34  CallMethod("log", 1)
+35  Pop
+36  PushNumber(0)
+37  SetBoxed(1)
+38  PeekBoxed(0)
+39  LoadBoxed(2, "bump")
+40  Call(0, "bump")
+41  Binary(Add)
+42  StoreBoxed(0, "s", Mutable)
+43  Pop
+44  LoadBuiltin(0)
+45  MethodLookup("log")
+46  LoadBoxed(0, "s")
+47  LoadBoxed(1, "calls")
+48  CallMethod("log", 2)
+49  Pop
+50  PushNumber(1)
+51  SetBoxed(3)
+52  PeekBoxed(3)
+53  PushNumber(2)
+54  Binary(Add)
+55  StoreBoxed(3, "n", Mutable)
+56  Pop
+57  PeekBoxed(3)
+58  PushText("x")
+59  Binary(Add)
+60  StoreBoxed(3, "n", Mutable)
+61  Pop
+62  LoadBuiltin(0)
+63  MethodLookup("log")
+64  LoadBoxed(3, "n")
+65  CallMethod("log", 1)
+66  Pop
+67  MakeArray(0)
+68  SetBoxed(4)
+69  PushText("")
+70  SetBoxed(5)
+71  PushNumber(0)
+72  SetLocal(7)
+73  LoadLocal(7)
+74  PushNumber(30)
+75  Binary(Less)
+76  JumpIfFalse(23)
+77  PeekBoxed(5)
+78  LoadLocal(7)
+79  PushNumber(10)
+80  Binary(Remainder)
+81  Binary(Add)
+82  StoreBoxed(5, "line", Mutable)
+83  Pop
+84  LoadBoxed(5, "line")
+85  GetProperty("length")
+86  PushNumber(10)
+87  Binary(StrictEqual)
+88  JumpIfFalse(8)
+89  LoadBoxed(4, "parts")
+90  MethodLookup("push")
+91  LoadBoxed(5, "line")
+92  CallMethod("push", 1)
+93  Pop
+94  PushText("")
+95  StoreBoxed(5, "line", Mutable)
+96  Pop
+97  UpdateLocal(7, 1, Postfix)
+98  Pop
+99  Loop(27)
+100  LoadBuiltin(0)
+101  MethodLookup("log")
+102  LoadBoxed(4, "parts")
+103  CallMethod("log", 1)
+104  Pop
+105  LoadBuiltin(0)
+106  MethodLookup("log")
+107  LoadBoxed(6, "keep")
+108  Call(0, "keep")
+109  LoadBoxed(6, "keep")
+110  Call(0, "keep")
+111  CallMethod("log", 2)
+112  Pop
+113  Finish
+[exit 0]

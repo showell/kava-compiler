@@ -1,0 +1,239 @@
+-- budget: steps=2000000000 arena_bytes=1073741824 reads=20000 read_bytes=1073741824 changes=20000 change_bytes=1073741824 programs=5000 kept_bytes=16777216
+-- scripts/refresh_vm_oracles.shale: writes the VM's oracles (docs/VM.md,
+-- section 3) under oracles/vm/ again, from roc-js-interpreter's own
+-- commands: js-vm (js/roc/JsVm.roc), js-canvas (JsCanvas.roc) and js-dump
+-- (JsDump.roc), each built on the dev backend by that repository's
+-- tools/roc_build.shale. No node runs here: js-vm and js-canvas are held to
+-- node and to the golden logs by roc-js-interpreter's own gates
+-- (js/oracle.shale, js/canvas.shale). From the repository's root:
+--
+--   shale scripts/refresh_vm_oracles.shale
+--
+-- It runs only when asked: when js/roc, the corpus, the playground or the
+-- middle's strips of the playground's kava programs have moved (gates.shale's
+-- VM freshness line says when). It reads roc-js-interpreter at the `repos:`
+-- mount as it stands, and refuses one with uncommitted changes to anything
+-- the oracles depend on (WATCHED, SOURCES), since the MANIFEST names a
+-- commit; and it refuses oracles/middle at another commit, whose strips it
+-- reads.
+--
+-- What it writes under PROGRAMS, each input copied at its path in
+-- roc-js-interpreter, and its oracles beside it. Every output file is what
+-- the command printed, stdout and stderr together, then a last line
+-- `[exit <code>]`, as js/canvas.shale writes a golden log:
+--
+-- - console programs: js/tests/*.js, js/tests/refused/*.js, the
+--   playground's `console` programs (playground_kava_programs/*.kava), and
+--   its `kava` programs as kava strips them (`<name>.kava.strip.js`,
+--   copied from oracles/middle, which kava wrote at the same commit):
+--   - `<input>.out`: js-vm on the text;
+--   - `<input>.counts`: js-vm --counts, its counts line alone (`js-vm:
+--     steps <n> cells <n> live <n> collections <n>`), or `none` for a
+--     program the parser or the compiler refuses, which runs nothing;
+--   - `<input>.every.counts`: the same with --collect-at-every-allocation,
+--     whose output but for that line must be `.out` exactly (a root the
+--     collector misses shows as a difference), or the refresh stops;
+--   - `<input>.dump`: js-dump on the text: the bytecode, or the refusal.
+-- - canvas programs: the playground's `canvas` programs, each recorded as
+--   js/canvas.shale records it (playground_canvas_goldens/goldens.txt's
+--   frames, keys and clicks, copied to GOLDENS), and js/tests/canvas_rails
+--   at 3 frames: `<input>.log`, js-canvas's log. A sample's log must equal
+--   its golden in roc-js-interpreter byte for byte, or the refresh stops.
+--
+-- And MANIFEST, beside PROGRAMS: the commit, the three builds' keys, the
+-- counts (inputs; outputs by exit code; dumps and their refusals; counts
+-- lines and nones; logs), the digest of PROGRAMS (driver/oracle_digest.exe,
+-- which the gate checks), the watched files and the source folders.
+
+const WHO = "scripts/refresh_vm_oracles.shale"
+const SOURCE = "repos:roc-js-interpreter"
+const ROOT = "oracles/vm"
+const PROGRAMS = "oracles/vm/programs"
+const MANIFEST = "oracles/vm/MANIFEST"
+const GOLDENS = "oracles/vm/goldens.txt"
+const MIDDLE = "oracles/middle"
+const WANT = "js-vm, js-canvas, js-dump: roc-js-interpreter's VM commands, built by its own script"
+-- What the oracles are written by: the VM and the front end (js/roc), and
+-- the pinned Roc.
+const WATCHED = {"js/roc", "roc-version"}
+-- The inputs: the corpus, the playground's programs and its list, the
+-- golden logs and the frames, keys and clicks they are recorded at.
+const SOURCES = {"js/tests", "playground_kava_programs", "playground_canvas_goldens", "js/playground.shale"}
+const RUN_MS = 300000
+const COUNTS = "^js-vm: steps [0-9]+ cells [0-9]+ live [0-9]+ collections [0-9]+$"
+
+function git_out(args)
+  local argv = {"git"}
+  for a in args do push(argv, a) end
+  return trim(must(run(argv, {cwd = SOURCE, timeout_ms = 30000, whole = 4000000})).out)
+end
+
+-- The executable roc-js-interpreter's tools/roc_build.shale gives for `app`,
+-- and its build key.
+function built(app, name)
+  local stdin = "app=" .. app .. "\nname=" .. name .. "\nmode=dev\n"
+  local b = run({"shale", "--root", ".", "tools/roc_build.shale", "--args-stdin"}, {cwd = SOURCE, timeout_ms = 3600000, tail = 60, stdin = stdin, nice = 19})
+  local exe = nil
+  for l in lines(b.out) do
+    if starts_with(l, "exe\t") then exe = sub(l, 5) else print(l) end
+  end
+  if b.code ~= 0 or exe == nil then fail(WHO .. ": roc-js-interpreter's tools/roc_build.shale could not build " .. name) end
+  return {exe = exe, key = basename(dirname(exe))}
+end
+
+-- A command's run as an oracle's text: what it printed, then `[exit <n>]`.
+-- Any end but an exit, or an exit past 1, stops the refresh.
+function ran(argv, label)
+  local r = run(argv, {timeout_ms = RUN_MS, whole = 8000000, want = WANT})
+  if r.ended ~= "exit" or r.code > 1 then fail(WHO .. ": " .. label .. " ended " .. r.ended .. " " .. get(r, "code", "") .. ": " .. sub(r.out, 1, 2000)) end
+  return {text = r.out .. "[exit " .. r.code .. "]\n", out = r.out, code = r.code}
+end
+
+-- [out] without its counts line, and the line ("none" when there is none).
+function counts_apart(out, label)
+  local found = "none"
+  for l in lines(out) do
+    if re_find(l, COUNTS) ~= nil then
+      if found ~= "none" then fail(WHO .. ": " .. label .. " printed two counts lines") end
+      found = l
+    end
+  end
+  if found == "none" then return {text = out, counts = found} end
+  local at = find(out, found .. "\n")
+  if at == nil then fail(WHO .. ": " .. label .. "'s counts line ends no line") end
+  return {text = sub(out, 1, at - 1) .. sub(out, at + #found + 1), counts = found}
+end
+
+function main()
+  if not exists(SOURCE .. "/roc-version") then fail(WHO .. ": no roc-js-interpreter checkout at " .. SOURCE) end
+  local dirty_args = {"status", "--porcelain", "--"}
+  for w in WATCHED do push(dirty_args, w) end
+  for f in SOURCES do push(dirty_args, f) end
+  local dirty = git_out(dirty_args)
+  if dirty ~= "" then fail(WHO .. ": roc-js-interpreter has uncommitted changes the oracles would read:\n" .. dirty) end
+  local commit = git_out({"rev-parse", "HEAD"})
+  local branch = git_out({"rev-parse", "--abbrev-ref", "HEAD"})
+  local middle_commit = nil
+  for l in lines(read(MIDDLE .. "/MANIFEST")) do
+    local parts = split(l, "\t")
+    if parts[1] == "commit" then middle_commit = parts[2] end
+  end
+  if middle_commit ~= commit then fail(WHO .. ": " .. MIDDLE .. " was written at " .. tostring(middle_commit) .. ", roc-js-interpreter is at " .. commit .. ": refresh the middle's oracles first, whose strips of the playground's kava programs this reads") end
+
+  local vm = built("js/roc/JsVm.roc", "js-vm")
+  local canvas = built("js/roc/JsCanvas.roc", "js-canvas")
+  local dump = built("js/roc/JsDump.roc", "js-dump")
+
+  -- The playground's list, in the page's order: `<kind> <file>` a line.
+  local listed = must(run({"shale", "--root", ".", "js/playground_list.shale"}, {cwd = SOURCE, timeout_ms = 60000, tail = 200}))
+  local console = {}
+  local kava = {}
+  local samples = {}
+  for l in lines(trim(listed.out)) do
+    local w = words(l)
+    if #w ~= 2 then continue end
+    if w[1] == "console" then push(console, w[2])
+    elseif w[1] == "kava" then push(kava, w[2])
+    elseif w[1] == "canvas" then push(samples, w[2])
+    else fail(WHO .. ": js/playground_list.shale lists `" .. l .. "`, of no kind this script knows") end
+  end
+  if #console + #kava + #samples == 0 then fail(WHO .. ": js/playground_list.shale listed nothing: " .. listed.out) end
+
+  if is_dir(ROOT) then remove_tree(ROOT) end
+  mkdir(PROGRAMS)
+  local c = {inputs = 0, files = 0, exit0 = 0, exit1 = 0, dumps = 0, dump_refused = 0, counted = 0, uncounted = 0, logs = 0, rails = 0}
+
+  -- The console inputs: each a path under PROGRAMS and its text.
+  local inputs = {}
+  for p in sort(glob(SOURCE .. "/js/tests/*.js")) do push(inputs, {path = "js/tests/" .. basename(p), text = read(p)}) end
+  for p in sort(glob(SOURCE .. "/js/tests/refused/*.js")) do push(inputs, {path = "js/tests/refused/" .. basename(p), text = read(p)}) end
+  for f in console do push(inputs, {path = f, text = read(SOURCE .. "/" .. f)}) end
+  for f in kava do
+    local strip = MIDDLE .. "/programs/" .. f .. ".strip.js"
+    if not exists(strip) then fail(WHO .. ": kava refuses to strip the playground's " .. f .. " (no " .. strip .. ")") end
+    push(inputs, {path = f .. ".strip.js", text = read(strip)})
+  end
+  for i in inputs do
+    local at = PROGRAMS .. "/" .. i.path
+    mkdir(dirname(at))
+    create(at, i.text)
+    c.inputs = c.inputs + 1
+    local plain = ran({vm.exe, i.text}, "js-vm " .. i.path)
+    create(at .. ".out", plain.text)
+    if plain.code == 0 then c.exit0 = c.exit0 + 1 else c.exit1 = c.exit1 + 1 end
+    local counted = ran({vm.exe, i.text, "--counts"}, "js-vm --counts " .. i.path)
+    local apart = counts_apart(counted.out, "js-vm --counts " .. i.path)
+    if apart.text .. "[exit " .. counted.code .. "]\n" ~= plain.text then fail(WHO .. ": js-vm --counts " .. i.path .. " printed other than js-vm, its counts line aside") end
+    create(at .. ".counts", apart.counts .. "\n")
+    if apart.counts == "none" then c.uncounted = c.uncounted + 1 else c.counted = c.counted + 1 end
+    local every = ran({vm.exe, i.text, "--collect-at-every-allocation", "--counts"}, "js-vm --collect-at-every-allocation " .. i.path)
+    local every_apart = counts_apart(every.out, "js-vm --collect-at-every-allocation " .. i.path)
+    if every_apart.text .. "[exit " .. every.code .. "]\n" ~= plain.text then fail(WHO .. ": js-vm collecting at every allocation printed other than js-vm on " .. i.path .. ": a root the collector misses?") end
+    if (every_apart.counts == "none") ~= (apart.counts == "none") then fail(WHO .. ": " .. i.path .. " has a counts line on one schedule alone") end
+    create(at .. ".every.counts", every_apart.counts .. "\n")
+    local dumped = ran({dump.exe, i.text}, "js-dump " .. i.path)
+    create(at .. ".dump", dumped.text)
+    if dumped.code == 0 then c.dumps = c.dumps + 1 else c.dump_refused = c.dump_refused + 1 end
+    c.files = c.files + 4
+    yield()
+  end
+
+  -- The canvas samples, at goldens.txt's frames, keys and clicks.
+  local goldens = read(SOURCE .. "/playground_canvas_goldens/goldens.txt")
+  create(GOLDENS, goldens)
+  local named = {}
+  for l in lines(trim(goldens)) do
+    local w = words(l)
+    if #w < 2 or #w > 4 then fail(WHO .. ": goldens.txt: `" .. l .. "` is not `<name> <frames> [<keys>|-] [<clicks>]`") end
+    local keys = get(w, 3, "")
+    if keys == "-" then keys = "" end
+    named["playground_kava_programs/" .. w[1] .. ".kava"] = {name = w[1], frames = w[2], keys = keys, clicks = get(w, 4, "")}
+  end
+  for f in samples do
+    if not has_key(named, f) then fail(WHO .. ": the canvas program " .. f .. " is named in no line of goldens.txt") end
+    local e = named[f]
+    local text = read(SOURCE .. "/" .. f)
+    local argv = {canvas.exe, e.frames, text}
+    if e.keys ~= "" or e.clicks ~= "" then push(argv, e.keys) end
+    if e.clicks ~= "" then push(argv, e.clicks) end
+    local log = ran(argv, "js-canvas " .. f)
+    if log.text ~= read(SOURCE .. "/playground_canvas_goldens/" .. e.name .. ".log") then fail(WHO .. ": js-canvas's log of " .. f .. " is not its golden; js/canvas.shale in roc-js-interpreter says where") end
+    local at = PROGRAMS .. "/" .. f
+    mkdir(dirname(at))
+    create(at, text)
+    create(at .. ".log", log.text)
+    c.inputs = c.inputs + 1
+    c.logs = c.logs + 1
+    c.files = c.files + 1
+  end
+  for p in sort(glob(SOURCE .. "/js/tests/canvas_rails/*.js")) do
+    local text = read(p)
+    local log = ran({canvas.exe, "3", text}, "js-canvas " .. basename(p))
+    local at = PROGRAMS .. "/js/tests/canvas_rails/" .. basename(p)
+    mkdir(dirname(at))
+    create(at, text)
+    create(at .. ".log", log.text)
+    c.inputs = c.inputs + 1
+    c.rails = c.rails + 1
+    c.files = c.files + 1
+  end
+  c.files = c.files + c.inputs
+
+  -- The digest the gate checks: every file under PROGRAMS, path and bytes.
+  must(run({"dune", "build", "--root", ".", "driver/oracle_digest.exe"}, {timeout_ms = 300000, tail = 20}))
+  local d = must(run({"dune", "exec", "--root", ".", "--no-build", "driver/oracle_digest.exe", "--", PROGRAMS}, {timeout_ms = 120000, tail = 3}))
+  local dm = re_find(d.out, "files (\\d+) under " .. PROGRAMS .. "; digest ([0-9a-f]+)")
+  if dm == nil or parse_int(dm.groups[1]) ~= c.files then fail(WHO .. ": the digest of " .. PROGRAMS .. " did not count " .. c.files .. " files: " .. d.out) end
+  local m = {"kava-vm-oracles 1", "commit\t" .. commit, "branch\t" .. branch,
+    "js-vm\t" .. vm.key, "js-canvas\t" .. canvas.key, "js-dump\t" .. dump.key,
+    "inputs\t" .. c.inputs, "files\t" .. c.files, "digest\t" .. dm.groups[2],
+    "out-exit-0\t" .. c.exit0, "out-exit-1\t" .. c.exit1, "dump-exit-0\t" .. c.dumps, "dump-exit-1\t" .. c.dump_refused,
+    "counts\t" .. c.counted, "counts-none\t" .. c.uncounted, "logs\t" .. c.logs, "rails\t" .. c.rails}
+  for w in WATCHED do push(m, "watched\t" .. w) end
+  for s in SOURCES do push(m, "source\t" .. s) end
+  create(MANIFEST, join(m, "\n") .. "\n")
+  print("refresh_vm_oracles: " .. c.inputs .. " inputs (" .. (c.exit0 + c.exit1) .. " console: " .. c.exit0 .. " exit 0, " .. c.exit1 .. " exit 1; " .. c.dumps .. " dumps, " .. c.dump_refused .. " refused; " .. c.counted .. " counted on both schedules; " .. c.logs .. " canvas logs, each its golden; " .. c.rails .. " rails), " .. c.files .. " files under " .. PROGRAMS .. ", from roc-js-interpreter " .. sub(commit, 1, 8))
+  return nil
+end
+
+main()

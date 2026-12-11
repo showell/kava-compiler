@@ -1,0 +1,56 @@
+code 0: frame 2, arguments Each(1), entry [CapturedBox(1, 0)]
+0  LoadLocal(0)
+1  PushNumber(2)
+2  Binary(Less)
+3  JumpIfFalse(2)
+4  LoadLocal(0)
+5  Return
+6  LoadBoxed(1, "fib")
+7  LoadLocal(0)
+8  PushNumber(1)
+9  Binary(Subtract)
+10  Call(1, "fib")
+11  LoadBoxed(1, "fib")
+12  LoadLocal(0)
+13  PushNumber(2)
+14  Binary(Subtract)
+15  Call(1, "fib")
+16  Binary(Add)
+17  Return
+18  PushUndefined
+19  Return
+code 1 (main): frame 3, arguments Each(0), entry [FreshBox(0), FreshBox(1)]
+0  MakeClosure(0, [0])
+1  SetBoxed(0)
+2  MakeArray(0)
+3  SetBoxed(1)
+4  PushNumber(0)
+5  SetLocal(2)
+6  LoadLocal(2)
+7  PushNumber(20)
+8  Binary(LessOrEqual)
+9  JumpIfFalse(10)
+10  LoadBoxed(1, "out")
+11  MethodLookup("push")
+12  LoadBoxed(0, "fib")
+13  LoadLocal(2)
+14  Call(1, "fib")
+15  CallMethod("push", 1)
+16  Pop
+17  UpdateLocal(2, 1, Postfix)
+18  Pop
+19  Loop(14)
+20  LoadBuiltin(0)
+21  MethodLookup("log")
+22  LoadBoxed(1, "out")
+23  CallMethod("log", 1)
+24  Pop
+25  LoadBuiltin(0)
+26  MethodLookup("log")
+27  LoadBoxed(0, "fib")
+28  PushNumber(22)
+29  Call(1, "fib")
+30  CallMethod("log", 1)
+31  Pop
+32  Finish
+[exit 0]

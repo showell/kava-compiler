@@ -1,0 +1,31 @@
+ok 1
+caught number 42
+caught string words
+caught object null
+caught object Error: plain
+caught object RangeError: out of range
+7 an object
+[ 1, 2, 3 ] 3
+caught without a binding
+returned from catch fell through
+[
+  'try return',
+  'finally return',
+  'try throw',
+  'catch thrown',
+  'finally throw',
+  'try plain',
+  'finally plain'
+]
+finally
+swallowed
+inner finally
+inner, again
+Error at the bottom
+204
+visited 1
+stopped at 2
+Error: described Error: described Error: described! Error described object
+TypeError SyntaxError: s ReferenceError
+5 true true
+[exit 0]

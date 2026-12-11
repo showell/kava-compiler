@@ -1,0 +1,115 @@
+code 0: frame 2, arguments Each(2), entry []
+0  LoadLocal(0)
+1  LoadLocal(1)
+2  Binary(Subtract)
+3  Return
+4  PushUndefined
+5  Return
+code 1: frame 2, arguments Each(2), entry []
+0  LoadLocal(1)
+1  LoadLocal(0)
+2  Binary(Subtract)
+3  Return
+4  PushUndefined
+5  Return
+code 2: frame 2, arguments Each(2), entry []
+0  LoadLocal(0)
+1  GetProperty("age")
+2  LoadLocal(1)
+3  GetProperty("age")
+4  Binary(Subtract)
+5  Return
+6  PushUndefined
+7  Return
+code 3: frame 1, arguments Each(1), entry []
+0  LoadLocal(0)
+1  GetProperty("name")
+2  Return
+3  PushUndefined
+4  Return
+code 4 (main): frame 2, arguments Each(0), entry [FreshBox(0), FreshBox(1)]
+0  PushNumber(10)
+1  PushNumber(9)
+2  PushNumber(1)
+3  PushNumber(100)
+4  PushNumber(25)
+5  PushNumber(3)
+6  MakeArray(6)
+7  SetBoxed(0)
+8  LoadBuiltin(0)
+9  MethodLookup("log")
+10  LoadBoxed(0, "xs")
+11  MethodLookup("slice")
+12  CallMethod("slice", 0)
+13  MethodLookup("sort")
+14  CallMethod("sort", 0)
+15  LoadBoxed(0, "xs")
+16  MethodLookup("slice")
+17  CallMethod("slice", 0)
+18  MethodLookup("sort")
+19  MakeClosure(0, [])
+20  CallMethod("sort", 1)
+21  LoadBoxed(0, "xs")
+22  MethodLookup("slice")
+23  CallMethod("slice", 0)
+24  MethodLookup("sort")
+25  MakeClosure(1, [])
+26  CallMethod("sort", 1)
+27  CallMethod("log", 3)
+28  Pop
+29  NewObject
+30  PushText("Ann")
+31  SetField("name")
+32  PushNumber(30)
+33  SetField("age")
+34  NewObject
+35  PushText("Bob")
+36  SetField("name")
+37  PushNumber(25)
+38  SetField("age")
+39  NewObject
+40  PushText("Cy")
+41  SetField("name")
+42  PushNumber(30)
+43  SetField("age")
+44  NewObject
+45  PushText("Di")
+46  SetField("name")
+47  PushNumber(25)
+48  SetField("age")
+49  MakeArray(4)
+50  SetBoxed(1)
+51  LoadBoxed(1, "people")
+52  MethodLookup("sort")
+53  MakeClosure(2, [])
+54  CallMethod("sort", 1)
+55  Pop
+56  LoadBuiltin(0)
+57  MethodLookup("log")
+58  LoadBoxed(1, "people")
+59  MethodLookup("map")
+60  MakeClosure(3, [])
+61  CallMethod("map", 1)
+62  MethodLookup("join")
+63  PushText(",")
+64  CallMethod("join", 1)
+65  CallMethod("log", 1)
+66  Pop
+67  LoadBuiltin(0)
+68  MethodLookup("log")
+69  PushText("b")
+70  PushText("a")
+71  PushText("c")
+72  MakeArray(3)
+73  MethodLookup("sort")
+74  CallMethod("sort", 0)
+75  PushNumber(3)
+76  PushNumber(1)
+77  PushNumber(2)
+78  MakeArray(3)
+79  MethodLookup("reverse")
+80  CallMethod("reverse", 0)
+81  CallMethod("log", 2)
+82  Pop
+83  Finish
+[exit 0]

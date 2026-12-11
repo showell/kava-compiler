@@ -1,0 +1,112 @@
+code 0: frame 3, arguments Each(0), entry []
+0  PushNumber(0)
+1  SetLocal(0)
+2  PushNumber(0)
+3  SetLocal(1)
+4  LoadLocal(1)
+5  PushNumber(3000)
+6  Binary(Less)
+7  JumpIfFalse(13)
+8  NewObject
+9  LoadLocal(1)
+10  SetField("i")
+11  SetLocal(2)
+12  LoadLocal(0)
+13  LoadLocal(2)
+14  GetProperty("i")
+15  Binary(Add)
+16  StoreLocal(0)
+17  Pop
+18  UpdateLocal(1, 1, Postfix)
+19  Pop
+20  Loop(17)
+21  LoadLocal(0)
+22  Return
+23  PushUndefined
+24  Return
+code 1: frame 2, arguments Each(0), entry [CapturedBox(0, 0), CapturedBox(1, 1)]
+0  LoadBuiltin(0)
+1  MethodLookup("log")
+2  PushText("timer")
+3  LoadBoxed(0, "held")
+4  GetProperty("name")
+5  LoadBoxed(1, "churn")
+6  Call(0, "churn")
+7  PushNumber(0)
+8  Binary(Greater)
+9  CallMethod("log", 3)
+10  Return
+11  PushUndefined
+12  Return
+code 2: frame 3, arguments Each(1), entry [FilledBox(0), FreshBox(1), CapturedBox(2, 0)]
+0  NewObject
+1  LoadBoxed(0, "name")
+2  SetField("name")
+3  SetBoxed(1)
+4  MakeClosure(1, [1, 2])
+5  Return
+6  PushUndefined
+7  Return
+code 3: frame 4, arguments Each(0), entry [CapturedBox(0, 0), CapturedBox(1, 1), CapturedBox(2, 2), CapturedBox(3, 3)]
+0  LoadBoxed(0, "churn")
+1  Call(0, "churn")
+2  Pop
+3  LoadBoxed(1, "state")
+4  LoadBoxed(1, "state")
+5  GetProperty("count")
+6  PushNumber(1)
+7  Binary(Add)
+8  SetProperty("count")
+9  Pop
+10  UpdateBoxed(2, "runs", Mutable, 1, Postfix)
+11  Pop
+12  LoadBuiltin(0)
+13  MethodLookup("log")
+14  PushText("interval")
+15  LoadBoxed(1, "state")
+16  GetProperty("count")
+17  CallMethod("log", 2)
+18  Pop
+19  LoadBoxed(2, "runs")
+20  PushNumber(3)
+21  Binary(StrictEqual)
+22  JumpIfFalse(4)
+23  LoadBuiltin(11)
+24  LoadBoxed(3, "interval")
+25  Call(1, "clearInterval")
+26  Pop
+27  PushUndefined
+28  Return
+code 4 (main): frame 5, arguments Each(0), entry [FreshBox(0), FreshBox(1), FreshBox(2), FreshBox(3), FreshBox(4)]
+0  MakeClosure(0, [])
+1  SetBoxed(0)
+2  MakeClosure(2, [0])
+3  SetBoxed(1)
+4  LoadBuiltin(8)
+5  LoadBoxed(1, "later")
+6  PushText("first")
+7  Call(1, "later")
+8  PushNumber(1000)
+9  Call(2, "setTimeout")
+10  Pop
+11  PushNumber(0)
+12  SetBoxed(2)
+13  NewObject
+14  PushNumber(0)
+15  SetField("count")
+16  SetBoxed(3)
+17  LoadBuiltin(9)
+18  MakeClosure(3, [0, 3, 2, 4])
+19  PushNumber(2)
+20  Call(2, "setInterval")
+21  SetBoxed(4)
+22  LoadBoxed(0, "churn")
+23  Call(0, "churn")
+24  Pop
+25  LoadBuiltin(0)
+26  MethodLookup("log")
+27  PushText("main done")
+28  CallMethod("log", 1)
+29  Pop
+30  Finish
+[exit 0]

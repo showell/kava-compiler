@@ -1,0 +1,91 @@
+code 0 (main): frame 1, arguments Each(0), entry []
+0  LoadBuiltin(0)
+1  MethodLookup("log")
+2  NewObject
+3  NewObject
+4  NewObject
+5  NewObject
+6  PushNumber(1)
+7  SetField("d")
+8  SetField("c")
+9  SetField("b")
+10  SetField("a")
+11  CallMethod("log", 1)
+12  Pop
+13  LoadBuiltin(0)
+14  MethodLookup("log")
+15  PushNumber(1)
+16  PushNumber(2)
+17  PushNumber(3)
+18  PushNumber(4)
+19  PushNumber(5)
+20  MakeArray(1)
+21  MakeArray(2)
+22  MakeArray(2)
+23  MakeArray(2)
+24  MakeArray(2)
+25  MakeArray(1)
+26  CallMethod("log", 1)
+27  Pop
+28  LoadBuiltin(0)
+29  MethodLookup("log")
+30  NewObject
+31  PushNumber(1)
+32  PushNumber(2)
+33  PushNumber(3)
+34  MakeArray(3)
+35  SetField("list")
+36  NewObject
+37  NewObject
+38  PushNumber(1)
+39  SetField("x")
+40  NewObject
+41  PushNumber(2)
+42  MakeArray(1)
+43  SetField("y")
+44  MakeArray(2)
+45  SetField("deep")
+46  SetField("nested")
+47  CallMethod("log", 1)
+48  Pop
+49  LoadBuiltin(0)
+50  MethodLookup("log")
+51  NewObject
+52  MakeArray(0)
+53  NewObject
+54  MakeArray(0)
+55  SetField("a")
+56  NewObject
+57  MakeArray(1)
+58  MakeArray(4)
+59  CallMethod("log", 1)
+60  Pop
+61  NewObject
+62  PushText("some longer string here")
+63  SetField("alpha")
+64  PushNumber(1)
+65  PushNumber(2)
+66  PushNumber(3)
+67  MakeArray(3)
+68  SetField("beta")
+69  NewObject
+70  PushText("more text to make it long")
+71  SetField("delta")
+72  PushNumber(12345)
+73  SetField("eps")
+74  SetField("gamma")
+75  SetLocal(0)
+76  LoadBuiltin(0)
+77  MethodLookup("log")
+78  LoadLocal(0)
+79  CallMethod("log", 1)
+80  Pop
+81  LoadBuiltin(0)
+82  MethodLookup("log")
+83  LoadLocal(0)
+84  LoadLocal(0)
+85  MakeArray(2)
+86  CallMethod("log", 1)
+87  Pop
+88  Finish
+[exit 0]

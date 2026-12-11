@@ -1,0 +1,12 @@
+code 0: frame 1, arguments Each(1), entry []
+0  PushUndefined
+1  Return
+code 1 (main): frame 2, arguments Each(0), entry [FreshBox(0), FreshBox(1)]
+0  MakeClosure(0, [])
+1  SetBoxed(0)
+2  LoadBoxed(0, "Point")
+3  PushNumber(1)
+4  Construct(1)
+5  SetBoxed(1)
+6  Finish
+[exit 0]

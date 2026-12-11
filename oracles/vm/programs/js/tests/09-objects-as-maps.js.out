@@ -1,0 +1,6 @@
+{ apple: 3, pear: 2, fig: 1 }
+[ 'apple', 'pear', 'fig' ] [ 3, 2, 1 ]
+[ [ 'apple', 3 ], [ 'pear', 2 ], [ 'fig', 1 ] ]
+{ '1': 'one', '2': 'two', '10': 'ten', name: 'numbers' } [ '1', '2', '10', 'name' ]
+undefined 1
+[exit 0]

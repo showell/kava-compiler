@@ -1,0 +1,12 @@
+code 0 (main): frame 0, arguments Each(0), entry []
+0  LoadBuiltin(0)
+1  MethodLookup("log")
+2  PushNumber(6)
+3  PushNumber(3)
+4  PushNumber(3)
+5  Binary(StrictEqual)
+6  Binary(BitAnd)
+7  CallMethod("log", 1)
+8  Pop
+9  Finish
+[exit 0]

@@ -1,0 +1,6 @@
+link 1
+link 2
+at 310, between links 2 and 3
+link 3
+the chain: [ 1, 2, 3 ]
+[exit 0]

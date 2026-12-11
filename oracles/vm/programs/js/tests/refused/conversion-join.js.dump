@@ -1,0 +1,27 @@
+code 0: frame 0, arguments Each(0), entry []
+0  PushText("O!")
+1  Return
+2  PushUndefined
+3  Return
+code 1 (main): frame 1, arguments Each(0), entry [FreshBox(0)]
+0  LoadBuiltin(0)
+1  MethodLookup("log")
+2  PushText("before")
+3  CallMethod("log", 1)
+4  Pop
+5  NewObject
+6  MakeClosure(0, [])
+7  SetField("toString")
+8  SetBoxed(0)
+9  LoadBuiltin(0)
+10  MethodLookup("log")
+11  PushNumber(1)
+12  LoadBoxed(0, "o")
+13  MakeArray(2)
+14  MethodLookup("join")
+15  PushText("-")
+16  CallMethod("join", 1)
+17  CallMethod("log", 1)
+18  Pop
+19  Finish
+[exit 0]

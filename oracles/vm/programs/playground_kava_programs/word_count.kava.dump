@@ -1,0 +1,64 @@
+code 0: frame 2, arguments Each(2), entry []
+0  LoadLocal(1)
+1  PushNumber(1)
+2  GetIndex
+3  LoadLocal(0)
+4  PushNumber(1)
+5  GetIndex
+6  Binary(Subtract)
+7  Return
+8  PushUndefined
+9  Return
+code 1 (main): frame 7, arguments Each(0), entry [FreshBox(0), FreshBox(1), FreshBox(2), FreshBox(3)]
+0  PushText("the quick brown fox jumps over the lazy dog the fox")
+1  SetBoxed(0)
+2  PushNumber(3)
+3  SetBoxed(1)
+4  NewObject
+5  SetBoxed(2)
+6  LoadBoxed(0, "TEXT")
+7  MethodLookup("split")
+8  PushText(" ")
+9  CallMethod("split", 1)
+10  IterStart
+11  SetLocal(4)
+12  PushNumber(0)
+13  SetLocal(5)
+14  IterNext(4, 13)
+15  SetLocal(6)
+16  LoadBoxed(2, "counts")
+17  LoadLocal(6)
+18  LoadBoxed(2, "counts")
+19  LoadLocal(6)
+20  GetIndex
+21  SkipIfDefined(1)
+22  PushNumber(0)
+23  PushNumber(1)
+24  Binary(Add)
+25  SetIndex
+26  Pop
+27  Loop(14)
+28  LoadBuiltin(0)
+29  MethodLookup("log")
+30  LoadBoxed(2, "counts")
+31  CallMethod("log", 1)
+32  Pop
+33  LoadBuiltin(2)
+34  MethodLookup("entries")
+35  LoadBoxed(2, "counts")
+36  CallMethod("entries", 1)
+37  MethodLookup("sort")
+38  MakeClosure(0, [])
+39  CallMethod("sort", 1)
+40  SetBoxed(3)
+41  LoadBuiltin(0)
+42  MethodLookup("log")
+43  LoadBoxed(3, "top")
+44  MethodLookup("slice")
+45  PushNumber(0)
+46  LoadBoxed(1, "TOP")
+47  CallMethod("slice", 2)
+48  CallMethod("log", 1)
+49  Pop
+50  Finish
+[exit 0]

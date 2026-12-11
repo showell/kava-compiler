@@ -1,0 +1,7 @@
+code 0 (main): frame 1, arguments Each(0), entry []
+0  LoadBuiltin(12)
+1  PushText("x")
+2  Call(1, "Error")
+3  SetLocal(0)
+4  Finish
+[exit 0]

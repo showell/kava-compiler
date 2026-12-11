@@ -1,0 +1,78 @@
+code 0 (main): frame 6, arguments Each(0), entry []
+0  PushNumber(1)
+1  SetLocal(0)
+2  PushNumber(2)
+3  SetLocal(1)
+4  PushNumber(10)
+5  SetLocal(4)
+6  LoadLocal(4)
+7  LoadLocal(1)
+8  Binary(Add)
+9  SetLocal(5)
+10  LoadBuiltin(0)
+11  MethodLookup("log")
+12  LoadLocal(4)
+13  LoadLocal(1)
+14  LoadLocal(5)
+15  CallMethod("log", 3)
+16  Pop
+17  LoadBuiltin(0)
+18  MethodLookup("log")
+19  LoadLocal(0)
+20  LoadLocal(1)
+21  CallMethod("log", 2)
+22  Pop
+23  PushUndefined
+24  SetLocal(2)
+25  LoadBuiltin(0)
+26  MethodLookup("log")
+27  LoadLocal(2)
+28  CallMethod("log", 1)
+29  Pop
+30  PushNumber(5)
+31  StoreLocal(2)
+32  Pop
+33  PushNumber(2)
+34  AppendLocal(2)
+35  Pop
+36  LoadLocal(2)
+37  PushNumber(3)
+38  Binary(Multiply)
+39  StoreLocal(2)
+40  Pop
+41  LoadLocal(2)
+42  PushNumber(1)
+43  Binary(Subtract)
+44  StoreLocal(2)
+45  Pop
+46  LoadLocal(2)
+47  PushNumber(4)
+48  Binary(Divide)
+49  StoreLocal(2)
+50  Pop
+51  LoadLocal(2)
+52  PushNumber(3)
+53  Binary(Remainder)
+54  StoreLocal(2)
+55  Pop
+56  LoadBuiltin(0)
+57  MethodLookup("log")
+58  LoadLocal(2)
+59  CallMethod("log", 1)
+60  Pop
+61  PushNumber(0)
+62  SetLocal(3)
+63  UpdateLocal(3, 1, Postfix)
+64  Pop
+65  UpdateLocal(3, 1, Prefix)
+66  Pop
+67  LoadBuiltin(0)
+68  MethodLookup("log")
+69  UpdateLocal(3, 1, Postfix)
+70  LoadLocal(3)
+71  UpdateLocal(3, -1, Prefix)
+72  LoadLocal(3)
+73  CallMethod("log", 4)
+74  Pop
+75  Finish
+[exit 0]

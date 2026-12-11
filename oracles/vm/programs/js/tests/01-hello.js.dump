@@ -1,0 +1,22 @@
+code 0 (main): frame 0, arguments Each(0), entry []
+0  LoadBuiltin(0)
+1  MethodLookup("log")
+2  PushText("hello, world")
+3  CallMethod("log", 1)
+4  Pop
+5  LoadBuiltin(0)
+6  MethodLookup("log")
+7  PushText("two")
+8  PushText("words")
+9  PushNumber(3)
+10  PushBoolean(True)
+11  PushNull
+12  PushUndefined
+13  CallMethod("log", 6)
+14  Pop
+15  LoadBuiltin(0)
+16  MethodLookup("log")
+17  CallMethod("log", 0)
+18  Pop
+19  Finish
+[exit 0]

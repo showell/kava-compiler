@@ -1,0 +1,13 @@
+code 0 (main): frame 1, arguments Each(0), entry []
+0  LoadBuiltin(12)
+1  PushText("x")
+2  Construct(1)
+3  SetLocal(0)
+4  LoadBuiltin(0)
+5  MethodLookup("log")
+6  LoadLocal(0)
+7  GetProperty("stack")
+8  CallMethod("log", 1)
+9  Pop
+10  Finish
+[exit 0]

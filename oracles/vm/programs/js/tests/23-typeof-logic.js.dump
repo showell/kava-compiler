@@ -1,0 +1,136 @@
+code 0: frame 0, arguments Each(0), entry []
+0  PushNumber(1)
+1  Return
+2  PushUndefined
+3  Return
+code 1 (main): frame 2, arguments Each(0), entry [FreshBox(0), FreshBox(1)]
+0  LoadBuiltin(0)
+1  MethodLookup("log")
+2  PushNumber(1)
+3  Unary(TypeOf)
+4  PushText("s")
+5  Unary(TypeOf)
+6  PushBoolean(True)
+7  Unary(TypeOf)
+8  PushNull
+9  Unary(TypeOf)
+10  PushUndefined
+11  Unary(TypeOf)
+12  NewObject
+13  Unary(TypeOf)
+14  MakeArray(0)
+15  Unary(TypeOf)
+16  MakeClosure(0, [])
+17  Unary(TypeOf)
+18  LoadBuiltin(1)
+19  GetProperty("floor")
+20  Unary(TypeOf)
+21  CallMethod("log", 9)
+22  Pop
+23  LoadBuiltin(0)
+24  MethodLookup("log")
+25  PushNumber(1)
+26  SkipIfFalsy(1)
+27  PushNumber(2)
+28  PushNumber(0)
+29  SkipIfFalsy(1)
+30  PushNumber(2)
+31  PushNumber(0)
+32  SkipIfTruthy(1)
+33  PushText("x")
+34  PushText("")
+35  SkipIfTruthy(1)
+36  PushNull
+37  PushNull
+38  SkipIfDefined(1)
+39  PushText("d")
+40  PushNumber(0)
+41  SkipIfDefined(1)
+42  PushText("d")
+43  PushUndefined
+44  SkipIfDefined(1)
+45  PushNull
+46  CallMethod("log", 7)
+47  Pop
+48  LoadBuiltin(0)
+49  MethodLookup("log")
+50  PushNumber(0)
+51  Unary(Not)
+52  PushNumber(1)
+53  Unary(Not)
+54  PushText("")
+55  Unary(Not)
+56  PushText("a")
+57  Unary(Not)
+58  MakeArray(0)
+59  Unary(Not)
+60  PushNull
+61  Unary(Not)
+62  PushUndefined
+63  Unary(Not)
+64  LoadBuiltin(6)
+65  Unary(Not)
+66  CallMethod("log", 8)
+67  Pop
+68  LoadBuiltin(0)
+69  MethodLookup("log")
+70  PushNumber(1)
+71  PushNumber(1)
+72  Binary(StrictEqual)
+73  PushNumber(1)
+74  PushText("1")
+75  Binary(StrictEqual)
+76  PushText("a")
+77  PushText("a")
+78  Binary(StrictNotEqual)
+79  PushNull
+80  PushUndefined
+81  Binary(StrictEqual)
+82  MakeArray(0)
+83  MakeArray(0)
+84  Binary(StrictEqual)
+85  LoadBuiltin(6)
+86  LoadBuiltin(6)
+87  Binary(StrictEqual)
+88  CallMethod("log", 6)
+89  Pop
+90  NewObject
+91  SetBoxed(0)
+92  LoadBoxed(0, "o")
+93  SetBoxed(1)
+94  LoadBuiltin(0)
+95  MethodLookup("log")
+96  LoadBoxed(0, "o")
+97  LoadBoxed(1, "p")
+98  Binary(StrictEqual)
+99  LoadBoxed(0, "o")
+100  NewObject
+101  Binary(StrictNotEqual)
+102  CallMethod("log", 2)
+103  Pop
+104  LoadBuiltin(0)
+105  MethodLookup("log")
+106  PushNumber(3)
+107  PushNumber(2)
+108  Binary(Greater)
+109  JumpIfFalse(2)
+110  PushText("yes")
+111  Jump(1)
+112  PushText("no")
+113  PushNumber(1)
+114  PushNumber(2)
+115  Binary(Greater)
+116  JumpIfFalse(2)
+117  PushText("yes")
+118  Jump(7)
+119  PushNumber(2)
+120  PushNumber(1)
+121  Binary(Greater)
+122  JumpIfFalse(2)
+123  PushText("inner")
+124  Jump(1)
+125  PushText("no")
+126  CallMethod("log", 2)
+127  Pop
+128  Finish
+[exit 0]

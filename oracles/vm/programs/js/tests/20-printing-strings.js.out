@@ -1,0 +1,27 @@
+[
+  'plain',
+  "it's",
+  'say "hi"',
+  `both ' and "`,
+  'tab\there',
+  'new\nline',
+  'back\\slash'
+]
+{
+  '1': 4,
+  'key-with-dash': 1,
+  valid_name: 2,
+  '$dollar': 3,
+  '01': 5,
+  '': 6
+}
+[
+  "a very long string that goes on and on and on, well past the line's width of eighty columns"
+]
+{
+  text: 'first line\n' +
+    'second line\n' +
+    'third line, which is long enough to make the whole thing wrap around'
+}
+top level strings print raw: it's "quoted"
+[exit 0]

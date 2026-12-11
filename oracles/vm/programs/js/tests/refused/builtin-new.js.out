@@ -1,0 +1,2 @@
+js: unsupported: `new` of the builtin `Array` (line 3)
+[exit 1]

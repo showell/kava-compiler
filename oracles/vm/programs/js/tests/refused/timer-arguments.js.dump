@@ -1,0 +1,17 @@
+code 0: frame 1, arguments Each(1), entry []
+0  LoadBuiltin(0)
+1  MethodLookup("log")
+2  LoadLocal(0)
+3  CallMethod("log", 1)
+4  Return
+5  PushUndefined
+6  Return
+code 1 (main): frame 0, arguments Each(0), entry []
+0  LoadBuiltin(8)
+1  MakeClosure(0, [])
+2  PushNumber(10)
+3  PushText("hello")
+4  Call(3, "setTimeout")
+5  Pop
+6  Finish
+[exit 0]

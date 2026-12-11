@@ -1,0 +1,814 @@
+code 0: frame 2, arguments Each(2), entry []
+0  LoadLocal(0)
+1  GetProperty("items")
+2  MethodLookup("push")
+3  LoadLocal(1)
+4  CallMethod("push", 1)
+5  Pop
+6  LoadLocal(0)
+7  GetProperty("items")
+8  GetProperty("length")
+9  Return
+10  PushUndefined
+11  Return
+code 1: frame 1, arguments Each(1), entry []
+0  LoadLocal(0)
+1  GetProperty("items")
+2  MethodLookup("pop")
+3  CallMethod("pop", 0)
+4  Return
+5  PushUndefined
+6  Return
+code 2: frame 1, arguments Each(1), entry []
+0  LoadLocal(0)
+1  MakeArray(0)
+2  SetProperty("items")
+3  Pop
+4  PushUndefined
+5  Return
+code 3: frame 3, arguments Each(0), entry [CapturedBox(1, 0), CapturedBox(2, 1)]
+0  LoadBoxed(1, "#methods Stack")
+1  NewInstance(["Stack"])
+2  SetLocal(0)
+3  LoadBoxed(2, "#construct Stack")
+4  LoadLocal(0)
+5  Call(1, "#construct Stack")
+6  Pop
+7  LoadLocal(0)
+8  Return
+9  PushUndefined
+10  Return
+code 4: frame 3, arguments Each(0), entry [FreshBox(0), FreshBox(1), FreshBox(2)]
+0  NewObject
+1  MakeClosure(0, [])
+2  SetField("push")
+3  MakeClosure(1, [])
+4  SetField("pop")
+5  SetBoxed(0)
+6  MakeClosure(2, [])
+7  SetBoxed(1)
+8  MakeClosure(3, [0, 1])
+9  SetBoxed(2)
+10  LoadBoxed(2, "Stack")
+11  Call(0, "Stack")
+12  Return
+13  PushUndefined
+14  Return
+code 5: frame 3, arguments Each(2), entry [CapturedBox(2, 0)]
+0  LoadBoxed(2, "Point")
+1  LoadLocal(0)
+2  GetProperty("x")
+3  LoadLocal(1)
+4  GetProperty("x")
+5  Binary(Add)
+6  LoadLocal(0)
+7  GetProperty("y")
+8  LoadLocal(1)
+9  GetProperty("y")
+10  Binary(Add)
+11  Call(2, "Point")
+12  Return
+13  PushUndefined
+14  Return
+code 6: frame 3, arguments Each(2), entry [CapturedBox(2, 0)]
+0  LoadBoxed(2, "Point")
+1  LoadLocal(0)
+2  GetProperty("x")
+3  LoadLocal(1)
+4  Binary(Multiply)
+5  LoadLocal(0)
+6  GetProperty("y")
+7  LoadLocal(1)
+8  Binary(Multiply)
+9  Call(2, "Point")
+10  Return
+11  PushUndefined
+12  Return
+code 7: frame 1, arguments Each(1), entry []
+0  LoadBuiltin(1)
+1  MethodLookup("sqrt")
+2  LoadLocal(0)
+3  GetProperty("x")
+4  LoadLocal(0)
+5  GetProperty("x")
+6  Binary(Multiply)
+7  LoadLocal(0)
+8  GetProperty("y")
+9  LoadLocal(0)
+10  GetProperty("y")
+11  Binary(Multiply)
+12  Binary(Add)
+13  CallMethod("sqrt", 1)
+14  Return
+15  PushUndefined
+16  Return
+code 8: frame 1, arguments Each(1), entry []
+0  PushText("(")
+1  LoadLocal(0)
+2  GetProperty("x")
+3  TemplatePart(", ")
+4  LoadLocal(0)
+5  GetProperty("y")
+6  TemplatePart(")")
+7  Return
+8  PushUndefined
+9  Return
+code 9: frame 3, arguments Each(3), entry []
+0  LoadLocal(0)
+1  LoadLocal(1)
+2  SetProperty("x")
+3  Pop
+4  LoadLocal(0)
+5  LoadLocal(2)
+6  SetProperty("y")
+7  Pop
+8  PushUndefined
+9  Return
+code 10: frame 5, arguments Each(2), entry [CapturedBox(3, 0), CapturedBox(4, 1)]
+0  LoadBoxed(3, "#methods Point")
+1  NewInstance(["Point"])
+2  SetLocal(2)
+3  LoadBoxed(4, "#construct Point")
+4  LoadLocal(2)
+5  LoadLocal(0)
+6  LoadLocal(1)
+7  Call(3, "#construct Point")
+8  Pop
+9  LoadLocal(2)
+10  Return
+11  PushUndefined
+12  Return
+code 11: frame 1, arguments Each(0), entry [CapturedBox(0, 0)]
+0  LoadBoxed(0, "Point")
+1  PushNumber(0)
+2  PushNumber(0)
+3  Call(2, "Point")
+4  Return
+5  PushUndefined
+6  Return
+code 12: frame 2, arguments Each(2), entry []
+0  LoadLocal(0)
+1  MethodLookup("plus")
+2  LoadLocal(1)
+3  CallMethod("plus", 1)
+4  MethodLookup("scaled")
+5  PushNumber(0.5)
+6  CallMethod("scaled", 1)
+7  Return
+8  PushUndefined
+9  Return
+code 13: frame 2, arguments Each(2), entry []
+0  LoadLocal(0)
+1  Duplicate
+2  GetProperty("count")
+3  LoadLocal(1)
+4  Binary(Add)
+5  SetProperty("count")
+6  Pop
+7  LoadLocal(0)
+8  GetProperty("log")
+9  MethodLookup("push")
+10  LoadLocal(1)
+11  CallMethod("push", 1)
+12  Pop
+13  LoadLocal(0)
+14  Return
+15  PushUndefined
+16  Return
+code 14: frame 2, arguments Each(1), entry [CapturedBox(1, 0)]
+0  LoadBoxed(1, "this")
+1  MethodLookup("bump")
+2  LoadLocal(0)
+3  CallMethod("bump", 1)
+4  Return
+5  PushUndefined
+6  Return
+code 15: frame 2, arguments Each(2), entry [FilledBox(0), FilledBox(1)]
+0  LoadBoxed(1, "list")
+1  MethodLookup("forEach")
+2  MakeClosure(14, [0])
+3  CallMethod("forEach", 1)
+4  Pop
+5  LoadBoxed(0, "this")
+6  GetProperty("count")
+7  Return
+8  PushUndefined
+9  Return
+code 16: frame 2, arguments Each(1), entry [CapturedBox(1, 0)]
+0  PushText("")
+1  LoadBoxed(1, "this")
+2  GetProperty("name")
+3  TemplatePart("+")
+4  LoadLocal(0)
+5  TemplatePart("")
+6  Return
+7  PushUndefined
+8  Return
+code 17: frame 2, arguments Each(1), entry [FilledBox(0), FreshBox(1)]
+0  LoadBoxed(0, "this")
+1  GetProperty("log")
+2  MethodLookup("map")
+3  MakeClosure(16, [0])
+4  CallMethod("map", 1)
+5  SetBoxed(1)
+6  LoadBoxed(1, "parts")
+7  MethodLookup("join")
+8  PushText(" ")
+9  CallMethod("join", 1)
+10  Return
+11  PushUndefined
+12  Return
+code 18: frame 1, arguments Each(0), entry [CapturedBox(0, 0)]
+0  LoadBoxed(0, "this")
+1  GetProperty("count")
+2  PushNumber(10)
+3  Binary(Multiply)
+4  Return
+5  PushUndefined
+6  Return
+code 19: frame 1, arguments Each(1), entry [FilledBox(0)]
+0  MakeClosure(18, [0])
+1  Return
+2  PushUndefined
+3  Return
+code 20: frame 4, arguments Packed(3), entry []
+0  LoadLocal(3)
+1  ItemOf(0)
+2  SetLocal(0)
+3  LoadLocal(3)
+4  ItemOf(1)
+5  SetLocal(1)
+6  LoadLocal(3)
+7  ItemOf(2)
+8  SkipIfNotUndefined(1)
+9  PushNumber(0)
+10  SetLocal(2)
+11  LoadLocal(0)
+12  LoadLocal(1)
+13  SetProperty("name")
+14  Pop
+15  LoadLocal(0)
+16  LoadLocal(2)
+17  SetProperty("count")
+18  Pop
+19  LoadLocal(0)
+20  MakeArray(0)
+21  SetProperty("log")
+22  Pop
+23  PushUndefined
+24  Return
+code 21: frame 5, arguments Packed(2), entry [CapturedBox(3, 0), CapturedBox(4, 1)]
+0  LoadLocal(2)
+1  ItemsFrom(0)
+2  SetLocal(0)
+3  LoadBoxed(3, "#methods Counter")
+4  NewInstance(["Counter"])
+5  SetLocal(1)
+6  LoadBoxed(4, "#construct Counter")
+7  NewArray
+8  LoadLocal(1)
+9  AppendItem
+10  LoadLocal(0)
+11  AppendSpread
+12  CallSpread("#construct Counter")
+13  Pop
+14  LoadLocal(1)
+15  Return
+16  PushUndefined
+17  Return
+code 22: frame 1, arguments Each(1), entry []
+0  PushText("")
+1  LoadLocal(0)
+2  GetProperty("kind")
+3  TemplatePart(" with ")
+4  LoadLocal(0)
+5  GetProperty("sides")
+6  TemplatePart(" sides [")
+7  LoadLocal(0)
+8  GetProperty("tags")
+9  MethodLookup("join")
+10  PushText(",")
+11  CallMethod("join", 1)
+12  TemplatePart("]")
+13  Return
+14  PushUndefined
+15  Return
+code 23: frame 6, arguments Packed(4), entry []
+0  LoadLocal(4)
+1  ItemOf(0)
+2  SetLocal(0)
+3  LoadLocal(4)
+4  ItemOf(1)
+5  CheckDestructurable(["kind", "sides"])
+6  SetLocal(5)
+7  LoadLocal(5)
+8  GetProperty("kind")
+9  SetLocal(1)
+10  LoadLocal(5)
+11  GetProperty("sides")
+12  SkipIfNotUndefined(1)
+13  PushNumber(0)
+14  SetLocal(2)
+15  LoadLocal(4)
+16  ItemsFrom(2)
+17  SetLocal(3)
+18  LoadLocal(0)
+19  LoadLocal(1)
+20  SetProperty("kind")
+21  Pop
+22  LoadLocal(0)
+23  LoadLocal(2)
+24  SetProperty("sides")
+25  Pop
+26  LoadLocal(0)
+27  LoadLocal(3)
+28  SetProperty("tags")
+29  Pop
+30  PushUndefined
+31  Return
+code 24: frame 5, arguments Packed(2), entry [CapturedBox(3, 0), CapturedBox(4, 1)]
+0  LoadLocal(2)
+1  ItemsFrom(0)
+2  SetLocal(0)
+3  LoadBoxed(3, "#methods Shape")
+4  NewInstance(["Shape"])
+5  SetLocal(1)
+6  LoadBoxed(4, "#construct Shape")
+7  NewArray
+8  LoadLocal(1)
+9  AppendItem
+10  LoadLocal(0)
+11  AppendSpread
+12  CallSpread("#construct Shape")
+13  Pop
+14  LoadLocal(1)
+15  Return
+16  PushUndefined
+17  Return
+code 25: frame 1, arguments Each(1), entry []
+0  PushText("hello from an empty class")
+1  Return
+2  PushUndefined
+3  Return
+code 26: frame 1, arguments Each(1), entry []
+0  PushUndefined
+1  Return
+code 27: frame 3, arguments Each(0), entry [CapturedBox(1, 0), CapturedBox(2, 1)]
+0  LoadBoxed(1, "#methods Empty")
+1  NewInstance(["Empty"])
+2  SetLocal(0)
+3  LoadBoxed(2, "#construct Empty")
+4  LoadLocal(0)
+5  Call(1, "#construct Empty")
+6  Pop
+7  LoadLocal(0)
+8  Return
+9  PushUndefined
+10  Return
+code 28: frame 2, arguments Each(2), entry []
+0  LoadLocal(1)
+1  LoadLocal(0)
+2  GetProperty("balance")
+3  Binary(Greater)
+4  JumpIfFalse(7)
+5  LoadBuiltin(14)
+6  PushText("only ")
+7  LoadLocal(0)
+8  GetProperty("balance")
+9  TemplatePart(" left")
+10  Construct(1)
+11  Throw
+12  LoadLocal(0)
+13  Duplicate
+14  GetProperty("balance")
+15  LoadLocal(1)
+16  Binary(Subtract)
+17  SetProperty("balance")
+18  Pop
+19  LoadLocal(0)
+20  GetProperty("balance")
+21  Return
+22  PushUndefined
+23  Return
+code 29: frame 2, arguments Each(2), entry []
+0  LoadLocal(0)
+1  LoadLocal(1)
+2  SetProperty("balance")
+3  Pop
+4  PushUndefined
+5  Return
+code 30: frame 4, arguments Each(1), entry [CapturedBox(2, 0), CapturedBox(3, 1)]
+0  LoadBoxed(2, "#methods Account")
+1  NewInstance(["Account"])
+2  SetLocal(1)
+3  LoadBoxed(3, "#construct Account")
+4  LoadLocal(1)
+5  LoadLocal(0)
+6  Call(2, "#construct Account")
+7  Pop
+8  LoadLocal(1)
+9  Return
+10  PushUndefined
+11  Return
+code 31: frame 1, arguments Each(1), entry []
+0  LoadLocal(0)
+1  MethodLookup("toText")
+2  CallMethod("toText", 0)
+3  Return
+4  PushUndefined
+5  Return
+code 32: frame 2, arguments Each(1), entry [CapturedBox(1, 0)]
+0  LoadLocal(0)
+1  LoadBoxed(1, "Point")
+2  InstanceOf("Point")
+3  Return
+4  PushUndefined
+5  Return
+code 33 (main): frame 30, arguments Each(0), entry [FreshBox(0), FreshBox(1), FreshBox(2), FreshBox(3), FreshBox(4), FreshBox(5), FreshBox(6), FreshBox(7), FreshBox(8), FreshBox(9), FreshBox(10), FreshBox(11), FreshBox(12), FreshBox(13), FreshBox(14), FreshBox(15), FreshBox(16), FreshBox(17), FreshBox(18), FreshBox(19), FreshBox(20), FreshBox(21), FreshBox(22), FreshBox(23), FreshBox(24), FreshBox(25), FreshBox(26), FreshBox(27), FreshBox(28)]
+0  MakeClosure(4, [])
+1  SetBoxed(24)
+2  NewObject
+3  MakeClosure(5, [2])
+4  SetField("plus")
+5  MakeClosure(6, [2])
+6  SetField("scaled")
+7  MakeClosure(7, [])
+8  SetField("length")
+9  MakeClosure(8, [])
+10  SetField("toText")
+11  SetBoxed(0)
+12  MakeClosure(9, [])
+13  SetBoxed(1)
+14  MakeClosure(10, [0, 1])
+15  SetBoxed(2)
+16  MakeClosure(11, [2])
+17  SetBoxed(3)
+18  MakeClosure(12, [])
+19  SetBoxed(4)
+20  LoadBoxed(2, "Point")
+21  PushNumber(3)
+22  PushNumber(4)
+23  Call(2, "Point")
+24  SetBoxed(5)
+25  LoadBuiltin(0)
+26  MethodLookup("log")
+27  LoadBoxed(5, "p")
+28  GetProperty("x")
+29  LoadBoxed(5, "p")
+30  GetProperty("y")
+31  LoadBoxed(5, "p")
+32  MethodLookup("length")
+33  CallMethod("length", 0)
+34  CallMethod("log", 3)
+35  Pop
+36  LoadBuiltin(0)
+37  MethodLookup("log")
+38  LoadBoxed(5, "p")
+39  MethodLookup("plus")
+40  LoadBoxed(2, "Point")
+41  PushNumber(1)
+42  PushNumber(1)
+43  Call(2, "Point")
+44  CallMethod("plus", 1)
+45  MethodLookup("toText")
+46  CallMethod("toText", 0)
+47  CallMethod("log", 1)
+48  Pop
+49  LoadBuiltin(0)
+50  MethodLookup("log")
+51  LoadBoxed(3, "Point.origin")
+52  Call(0, "Point.origin")
+53  MethodLookup("toText")
+54  CallMethod("toText", 0)
+55  LoadBoxed(4, "Point.between")
+56  LoadBoxed(5, "p")
+57  LoadBoxed(3, "Point.origin")
+58  Call(0, "Point.origin")
+59  Call(2, "Point.between")
+60  MethodLookup("toText")
+61  CallMethod("toText", 0)
+62  CallMethod("log", 2)
+63  Pop
+64  LoadBuiltin(0)
+65  MethodLookup("log")
+66  LoadBoxed(2, "Point")
+67  Unary(TypeOf)
+68  LoadBoxed(5, "p")
+69  Unary(TypeOf)
+70  LoadBoxed(5, "p")
+71  LoadBoxed(2, "Point")
+72  InstanceOf("Point")
+73  NewObject
+74  LoadBoxed(2, "Point")
+75  InstanceOf("Point")
+76  PushNumber(3)
+77  LoadBoxed(2, "Point")
+78  InstanceOf("Point")
+79  CallMethod("log", 5)
+80  Pop
+81  NewObject
+82  MakeClosure(13, [])
+83  SetField("bump")
+84  MakeClosure(15, [])
+85  SetField("bumpAll")
+86  MakeClosure(17, [])
+87  SetField("report")
+88  MakeClosure(19, [])
+89  SetField("later")
+90  SetBoxed(6)
+91  MakeClosure(20, [])
+92  SetBoxed(7)
+93  MakeClosure(21, [6, 7])
+94  SetBoxed(8)
+95  LoadBoxed(8, "Counter")
+96  PushText("c")
+97  Call(1, "Counter")
+98  SetBoxed(9)
+99  LoadBuiltin(0)
+100  MethodLookup("log")
+101  LoadBoxed(9, "c")
+102  MethodLookup("bump")
+103  PushNumber(1)
+104  CallMethod("bump", 1)
+105  MethodLookup("bump")
+106  PushNumber(2)
+107  CallMethod("bump", 1)
+108  GetProperty("count")
+109  LoadBoxed(9, "c")
+110  MethodLookup("bumpAll")
+111  PushNumber(3)
+112  PushNumber(4)
+113  MakeArray(2)
+114  CallMethod("bumpAll", 1)
+115  LoadBoxed(9, "c")
+116  MethodLookup("report")
+117  CallMethod("report", 0)
+118  CallMethod("log", 3)
+119  Pop
+120  LoadBoxed(9, "c")
+121  MethodLookup("later")
+122  CallMethod("later", 0)
+123  SetBoxed(10)
+124  LoadBoxed(9, "c")
+125  MethodLookup("bump")
+126  PushNumber(5)
+127  CallMethod("bump", 1)
+128  Pop
+129  LoadBuiltin(0)
+130  MethodLookup("log")
+131  LoadBoxed(10, "later")
+132  Call(0, "later")
+133  CallMethod("log", 1)
+134  Pop
+135  LoadBoxed(8, "Counter")
+136  PushText("d")
+137  PushNumber(100)
+138  Call(2, "Counter")
+139  SetBoxed(11)
+140  LoadBuiltin(0)
+141  MethodLookup("log")
+142  LoadBoxed(11, "d")
+143  GetProperty("count")
+144  LoadBoxed(9, "c")
+145  GetProperty("count")
+146  LoadBoxed(11, "d")
+147  MethodLookup("bump")
+148  PushNumber(1)
+149  CallMethod("bump", 1)
+150  GetProperty("count")
+151  LoadBoxed(9, "c")
+152  GetProperty("count")
+153  CallMethod("log", 4)
+154  Pop
+155  NewObject
+156  MakeClosure(22, [])
+157  SetField("describe")
+158  SetBoxed(12)
+159  MakeClosure(23, [])
+160  SetBoxed(13)
+161  MakeClosure(24, [12, 13])
+162  SetBoxed(14)
+163  LoadBuiltin(0)
+164  MethodLookup("log")
+165  LoadBoxed(14, "Shape")
+166  NewObject
+167  PushText("square")
+168  SetField("kind")
+169  PushNumber(4)
+170  SetField("sides")
+171  PushText("flat")
+172  PushText("even")
+173  Call(3, "Shape")
+174  MethodLookup("describe")
+175  CallMethod("describe", 0)
+176  CallMethod("log", 1)
+177  Pop
+178  LoadBuiltin(0)
+179  MethodLookup("log")
+180  LoadBoxed(14, "Shape")
+181  NewObject
+182  PushText("blob")
+183  SetField("kind")
+184  Call(1, "Shape")
+185  MethodLookup("describe")
+186  CallMethod("describe", 0)
+187  CallMethod("log", 1)
+188  Pop
+189  NewObject
+190  MakeClosure(25, [])
+191  SetField("hello")
+192  SetBoxed(15)
+193  MakeClosure(26, [])
+194  SetBoxed(16)
+195  MakeClosure(27, [15, 16])
+196  SetBoxed(17)
+197  LoadBoxed(17, "Empty")
+198  Call(0, "Empty")
+199  SetBoxed(18)
+200  LoadBuiltin(0)
+201  MethodLookup("log")
+202  LoadBoxed(18, "e")
+203  MethodLookup("hello")
+204  CallMethod("hello", 0)
+205  LoadBoxed(18, "e")
+206  LoadBoxed(17, "Empty")
+207  InstanceOf("Empty")
+208  LoadBoxed(18, "e")
+209  LoadBoxed(2, "Point")
+210  InstanceOf("Point")
+211  CallMethod("log", 3)
+212  Pop
+213  LoadBoxed(2, "Point")
+214  PushNumber(1)
+215  PushNumber(2)
+216  Call(2, "Point")
+217  SetBoxed(19)
+218  LoadBoxed(19, "q")
+219  PushNumber(10)
+220  SetProperty("x")
+221  Pop
+222  LoadBoxed(19, "q")
+223  PushText("y")
+224  PushNumber(20)
+225  SetIndex
+226  Pop
+227  LoadBoxed(19, "q")
+228  PushText("yes")
+229  SetProperty("extra")
+230  Pop
+231  LoadBuiltin(0)
+232  MethodLookup("log")
+233  LoadBoxed(19, "q")
+234  GetProperty("x")
+235  LoadBoxed(19, "q")
+236  GetProperty("y")
+237  LoadBoxed(19, "q")
+238  GetProperty("extra")
+239  LoadBoxed(19, "q")
+240  GetProperty("missing")
+241  LoadBoxed(19, "q")
+242  MethodLookup("toText")
+243  CallMethod("toText", 0)
+244  CallMethod("log", 5)
+245  Pop
+246  LoadBuiltin(0)
+247  MethodLookup("log")
+248  PushText("")
+249  LoadBoxed(19, "q")
+250  TemplatePart("")
+251  LoadBuiltin(3)
+252  LoadBoxed(19, "q")
+253  Call(1, "String")
+254  LoadBoxed(19, "q")
+255  LoadBoxed(19, "q")
+256  Binary(StrictEqual)
+257  LoadBoxed(19, "q")
+258  LoadBoxed(2, "Point")
+259  PushNumber(10)
+260  PushNumber(20)
+261  Call(2, "Point")
+262  Binary(StrictEqual)
+263  CallMethod("log", 4)
+264  Pop
+265  NewObject
+266  MakeClosure(28, [])
+267  SetField("withdraw")
+268  SetBoxed(20)
+269  MakeClosure(29, [])
+270  SetBoxed(21)
+271  MakeClosure(30, [20, 21])
+272  SetBoxed(22)
+273  LoadBoxed(22, "Account")
+274  PushNumber(50)
+275  Call(1, "Account")
+276  SetBoxed(23)
+277  EnterTry(12, Catching)
+278  LoadBoxed(23, "account")
+279  MethodLookup("withdraw")
+280  PushNumber(20)
+281  CallMethod("withdraw", 1)
+282  Pop
+283  LoadBoxed(23, "account")
+284  MethodLookup("withdraw")
+285  PushNumber(40)
+286  CallMethod("withdraw", 1)
+287  Pop
+288  LeaveTry
+289  Jump(11)
+290  SetLocal(29)
+291  LoadBuiltin(0)
+292  MethodLookup("log")
+293  LoadLocal(29)
+294  GetProperty("name")
+295  LoadLocal(29)
+296  GetProperty("message")
+297  LoadBoxed(23, "account")
+298  GetProperty("balance")
+299  CallMethod("log", 3)
+300  Pop
+301  LoadBoxed(24, "makeStack")
+302  Call(0, "makeStack")
+303  SetBoxed(25)
+304  LoadBoxed(25, "s")
+305  MethodLookup("push")
+306  PushNumber(1)
+307  CallMethod("push", 1)
+308  Pop
+309  LoadBoxed(25, "s")
+310  MethodLookup("push")
+311  PushNumber(2)
+312  CallMethod("push", 1)
+313  Pop
+314  LoadBuiltin(0)
+315  MethodLookup("log")
+316  LoadBoxed(25, "s")
+317  MethodLookup("pop")
+318  CallMethod("pop", 0)
+319  LoadBoxed(25, "s")
+320  MethodLookup("push")
+321  PushNumber(3)
+322  CallMethod("push", 1)
+323  LoadBoxed(25, "s")
+324  GetProperty("items")
+325  CallMethod("log", 3)
+326  Pop
+327  LoadBoxed(2, "Point")
+328  PushNumber(1)
+329  PushNumber(1)
+330  Call(2, "Point")
+331  LoadBoxed(2, "Point")
+332  PushNumber(2)
+333  PushNumber(2)
+334  Call(2, "Point")
+335  MakeArray(2)
+336  SetBoxed(26)
+337  LoadBuiltin(17)
+338  PushText("a")
+339  LoadBoxed(2, "Point")
+340  PushNumber(5)
+341  PushNumber(5)
+342  Call(2, "Point")
+343  MakeArray(2)
+344  MakeArray(1)
+345  Construct(1)
+346  SetBoxed(27)
+347  LoadBuiltin(0)
+348  MethodLookup("log")
+349  LoadBoxed(26, "shelf")
+350  MethodLookup("map")
+351  MakeClosure(31, [])
+352  CallMethod("map", 1)
+353  MethodLookup("join")
+354  PushText(" ")
+355  CallMethod("join", 1)
+356  LoadBoxed(27, "named")
+357  MethodLookup("get")
+358  PushText("a")
+359  CallMethod("get", 1)
+360  MethodLookup("length")
+361  CallMethod("length", 0)
+362  PushNumber(7)
+363  Binary(Greater)
+364  CallMethod("log", 2)
+365  Pop
+366  NewObject
+367  LoadBoxed(2, "Point")
+368  PushNumber(7)
+369  PushNumber(8)
+370  Call(2, "Point")
+371  SetField("pt")
+372  SetBoxed(28)
+373  LoadBuiltin(0)
+374  MethodLookup("log")
+375  LoadBoxed(28, "holder")
+376  GetProperty("pt")
+377  MethodLookup("toText")
+378  CallMethod("toText", 0)
+379  LoadBoxed(26, "shelf")
+380  MethodLookup("every")
+381  MakeClosure(32, [2])
+382  CallMethod("every", 1)
+383  CallMethod("log", 2)
+384  Pop
+385  Finish
+[exit 0]

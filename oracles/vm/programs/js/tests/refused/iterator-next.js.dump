@@ -1,0 +1,12 @@
+code 0 (main): frame 1, arguments Each(0), entry []
+0  PushNumber(1)
+1  MakeArray(1)
+2  MethodLookup("values")
+3  CallMethod("values", 0)
+4  SetLocal(0)
+5  LoadLocal(0)
+6  MethodLookup("next")
+7  CallMethod("next", 0)
+8  Pop
+9  Finish
+[exit 0]

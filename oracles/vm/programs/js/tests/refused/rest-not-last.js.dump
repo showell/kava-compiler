@@ -1,0 +1,2 @@
+js: SyntaxError: Rest parameter must be last formal parameter (line 2, column 16)
+[exit 1]

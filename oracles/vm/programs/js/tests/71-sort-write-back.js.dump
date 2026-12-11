@@ -1,0 +1,255 @@
+code 0: frame 4, arguments Each(2), entry [CapturedBox(2, 0), CapturedBox(3, 1)]
+0  LoadBoxed(2, "count")
+1  PushNumber(2)
+2  Binary(Less)
+3  JumpIfFalse(9)
+4  LoadBoxed(3, "pushed")
+5  MethodLookup("push")
+6  PushNumber(100)
+7  LoadBoxed(2, "count")
+8  Binary(Add)
+9  CallMethod("push", 1)
+10  Pop
+11  UpdateBoxed(2, "count", Mutable, 1, Postfix)
+12  Pop
+13  LoadLocal(0)
+14  LoadLocal(1)
+15  Binary(Subtract)
+16  Return
+17  PushUndefined
+18  Return
+code 1: frame 3, arguments Each(2), entry [CapturedBox(2, 0)]
+0  LoadBoxed(2, "popped")
+1  MethodLookup("pop")
+2  CallMethod("pop", 0)
+3  Pop
+4  LoadLocal(0)
+5  LoadLocal(1)
+6  Binary(Subtract)
+7  Return
+8  PushUndefined
+9  Return
+code 2: frame 3, arguments Each(2), entry [CapturedBox(2, 0)]
+0  LoadBoxed(2, "emptied")
+1  GetProperty("length")
+2  PushNumber(0)
+3  Binary(Greater)
+4  JumpIfFalse(5)
+5  LoadBoxed(2, "emptied")
+6  MethodLookup("pop")
+7  CallMethod("pop", 0)
+8  Pop
+9  Loop(10)
+10  LoadBoxed(2, "emptied")
+11  MethodLookup("push")
+12  PushText("s")
+13  CallMethod("push", 1)
+14  Pop
+15  LoadLocal(0)
+16  LoadLocal(1)
+17  Binary(Subtract)
+18  Return
+19  PushUndefined
+20  Return
+code 3: frame 3, arguments Each(2), entry [CapturedBox(2, 0)]
+0  LoadBoxed(2, "written")
+1  PushNumber(0)
+2  PushNumber(99)
+3  SetIndex
+4  Pop
+5  LoadLocal(0)
+6  LoadLocal(1)
+7  Binary(Subtract)
+8  Return
+9  PushUndefined
+10  Return
+code 4: frame 3, arguments Each(2), entry [CapturedBox(2, 0)]
+0  LoadBoxed(2, "mixed")
+1  MethodLookup("push")
+2  PushText("t")
+3  CallMethod("push", 1)
+4  Pop
+5  LoadLocal(0)
+6  LoadLocal(1)
+7  Binary(Subtract)
+8  Return
+9  PushUndefined
+10  Return
+code 5: frame 4, arguments Each(2), entry [CapturedBox(2, 0), CapturedBox(3, 1)]
+0  LoadBoxed(2, "more")
+1  PushNumber(3)
+2  Binary(Less)
+3  JumpIfFalse(8)
+4  LoadBoxed(3, "big")
+5  MethodLookup("push")
+6  LoadBoxed(2, "more")
+7  Unary(Negate)
+8  CallMethod("push", 1)
+9  Pop
+10  UpdateBoxed(2, "more", Mutable, 1, Postfix)
+11  Pop
+12  LoadBoxed(3, "big")
+13  MethodLookup("pop")
+14  CallMethod("pop", 0)
+15  Pop
+16  LoadLocal(0)
+17  LoadLocal(1)
+18  Binary(Subtract)
+19  Return
+20  PushUndefined
+21  Return
+code 6 (main): frame 9, arguments Each(0), entry [FreshBox(0), FreshBox(1), FreshBox(2), FreshBox(3), FreshBox(4), FreshBox(5), FreshBox(6), FreshBox(7)]
+0  PushNumber(4)
+1  PushNumber(2)
+2  PushNumber(3)
+3  PushNumber(1)
+4  MakeArray(4)
+5  SetBoxed(0)
+6  PushNumber(0)
+7  SetBoxed(1)
+8  LoadBoxed(0, "pushed")
+9  MethodLookup("sort")
+10  MakeClosure(0, [1, 0])
+11  CallMethod("sort", 1)
+12  Pop
+13  LoadBuiltin(0)
+14  MethodLookup("log")
+15  LoadBoxed(0, "pushed")
+16  GetProperty("length")
+17  LoadBoxed(0, "pushed")
+18  MethodLookup("join")
+19  PushText(",")
+20  CallMethod("join", 1)
+21  CallMethod("log", 2)
+22  Pop
+23  PushNumber(3)
+24  PushNumber(1)
+25  PushNumber(2)
+26  MakeArray(3)
+27  SetBoxed(2)
+28  LoadBoxed(2, "popped")
+29  MethodLookup("sort")
+30  MakeClosure(1, [2])
+31  CallMethod("sort", 1)
+32  Pop
+33  LoadBuiltin(0)
+34  MethodLookup("log")
+35  LoadBoxed(2, "popped")
+36  GetProperty("length")
+37  LoadBoxed(2, "popped")
+38  MethodLookup("join")
+39  PushText(",")
+40  CallMethod("join", 1)
+41  CallMethod("log", 2)
+42  Pop
+43  PushNumber(5)
+44  PushNumber(4)
+45  PushNumber(3)
+46  PushNumber(2)
+47  PushNumber(1)
+48  PushNumber(0)
+49  MakeArray(6)
+50  SetBoxed(3)
+51  LoadBoxed(3, "emptied")
+52  MethodLookup("sort")
+53  MakeClosure(2, [3])
+54  CallMethod("sort", 1)
+55  Pop
+56  LoadBuiltin(0)
+57  MethodLookup("log")
+58  LoadBoxed(3, "emptied")
+59  GetProperty("length")
+60  LoadBoxed(3, "emptied")
+61  MethodLookup("join")
+62  PushText(",")
+63  CallMethod("join", 1)
+64  CallMethod("log", 2)
+65  Pop
+66  PushNumber(3)
+67  PushNumber(1)
+68  PushNumber(2)
+69  PushNumber(5)
+70  MakeArray(4)
+71  SetBoxed(4)
+72  LoadBoxed(4, "written")
+73  MethodLookup("sort")
+74  MakeClosure(3, [4])
+75  CallMethod("sort", 1)
+76  Pop
+77  LoadBuiltin(0)
+78  MethodLookup("log")
+79  LoadBoxed(4, "written")
+80  MethodLookup("join")
+81  PushText(",")
+82  CallMethod("join", 1)
+83  CallMethod("log", 1)
+84  Pop
+85  PushNumber(2.5)
+86  PushNumber(1)
+87  PushUndefined
+88  PushNumber(0)
+89  MakeArray(4)
+90  SetBoxed(5)
+91  LoadBoxed(5, "mixed")
+92  MethodLookup("sort")
+93  MakeClosure(4, [5])
+94  CallMethod("sort", 1)
+95  Pop
+96  LoadBuiltin(0)
+97  MethodLookup("log")
+98  LoadBoxed(5, "mixed")
+99  GetProperty("length")
+100  LoadBoxed(5, "mixed")
+101  MethodLookup("join")
+102  PushText(",")
+103  CallMethod("join", 1)
+104  CallMethod("log", 2)
+105  Pop
+106  MakeArray(0)
+107  SetBoxed(6)
+108  PushNumber(0)
+109  SetLocal(8)
+110  LoadLocal(8)
+111  PushNumber(70)
+112  Binary(Less)
+113  JumpIfFalse(10)
+114  LoadBoxed(6, "big")
+115  MethodLookup("push")
+116  PushNumber(70)
+117  LoadLocal(8)
+118  Binary(Subtract)
+119  CallMethod("push", 1)
+120  Pop
+121  UpdateLocal(8, 1, Postfix)
+122  Pop
+123  Loop(14)
+124  PushNumber(0)
+125  SetBoxed(7)
+126  LoadBoxed(6, "big")
+127  MethodLookup("sort")
+128  MakeClosure(5, [7, 6])
+129  CallMethod("sort", 1)
+130  Pop
+131  LoadBuiltin(0)
+132  MethodLookup("log")
+133  LoadBoxed(6, "big")
+134  GetProperty("length")
+135  LoadBoxed(6, "big")
+136  MethodLookup("slice")
+137  PushNumber(0)
+138  PushNumber(3)
+139  CallMethod("slice", 2)
+140  MethodLookup("join")
+141  PushText(",")
+142  CallMethod("join", 1)
+143  LoadBoxed(6, "big")
+144  MethodLookup("slice")
+145  PushNumber(66)
+146  CallMethod("slice", 1)
+147  MethodLookup("join")
+148  PushText(",")
+149  CallMethod("join", 1)
+150  CallMethod("log", 3)
+151  Pop
+152  Finish
+[exit 0]

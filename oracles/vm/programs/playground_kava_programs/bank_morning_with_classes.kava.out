@@ -1,0 +1,8 @@
+RangeError ada has only 320
+ada: +50, ada: -30, ada: +200
+bob: +50, bob: -200 (savings at 5%)
+balances: 320 850
+ada true false
+bob true true
+110 220 330 440 550 7
+[exit 0]

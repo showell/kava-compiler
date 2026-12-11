@@ -1,0 +1,39 @@
+code 0: frame 1, arguments Each(1), entry []
+0  LoadLocal(0)
+1  PushNumber(2)
+2  Binary(Greater)
+3  JumpIfFalse(6)
+4  NewObject
+5  LoadLocal(0)
+6  SetField("tooBig")
+7  PushNumber(2)
+8  SetField("limit")
+9  Throw
+10  LoadLocal(0)
+11  Return
+12  PushUndefined
+13  Return
+code 1 (main): frame 4, arguments Each(0), entry [FreshBox(0)]
+0  MakeClosure(0, [])
+1  SetBoxed(0)
+2  PushNumber(1)
+3  PushNumber(2)
+4  PushNumber(3)
+5  PushNumber(4)
+6  MakeArray(4)
+7  IterStart
+8  SetLocal(1)
+9  PushNumber(0)
+10  SetLocal(2)
+11  IterNext(1, 9)
+12  SetLocal(3)
+13  LoadBuiltin(0)
+14  MethodLookup("log")
+15  LoadBoxed(0, "check")
+16  LoadLocal(3)
+17  Call(1, "check")
+18  CallMethod("log", 1)
+19  Pop
+20  Loop(10)
+21  Finish
+[exit 0]

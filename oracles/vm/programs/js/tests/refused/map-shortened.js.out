@@ -1,0 +1,3 @@
+before
+js: unsupported: `map` over an array its function shortened, which leaves holes in node (line 6)
+[exit 1]

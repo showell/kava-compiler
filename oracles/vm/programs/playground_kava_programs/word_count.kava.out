@@ -1,0 +1,12 @@
+{
+  the: 3,
+  quick: 1,
+  brown: 1,
+  fox: 2,
+  jumps: 1,
+  over: 1,
+  lazy: 1,
+  dog: 1
+}
+[ [ 'the', 3 ], [ 'fox', 2 ], [ 'quick', 1 ] ]
+[exit 0]

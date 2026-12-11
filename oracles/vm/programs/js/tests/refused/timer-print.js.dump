@@ -1,0 +1,16 @@
+code 0: frame 0, arguments Each(0), entry []
+0  PushUndefined
+1  Return
+code 1 (main): frame 1, arguments Each(0), entry [FreshBox(0)]
+0  LoadBuiltin(8)
+1  MakeClosure(0, [])
+2  PushNumber(10)
+3  Call(2, "setTimeout")
+4  SetBoxed(0)
+5  LoadBuiltin(0)
+6  MethodLookup("log")
+7  LoadBoxed(0, "t")
+8  CallMethod("log", 1)
+9  Pop
+10  Finish
+[exit 0]

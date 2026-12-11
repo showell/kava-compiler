@@ -1,0 +1,35 @@
+code 0: frame 2, arguments Each(0), entry [CapturedBox(1, 0)]
+0  NewObject
+1  PushNumber(1)
+2  SetField("self")
+3  Duplicate
+4  CheckDestructurable(["self"])
+5  SetLocal(0)
+6  LoadLocal(0)
+7  GetProperty("self")
+8  Refuse("unsupported: assigning to `self`, a function expression's own name, which node ignores (line 2)")
+9  Pop
+10  LoadBoxed(1, "self")
+11  Unary(TypeOf)
+12  Return
+13  PushUndefined
+14  Return
+code 1: frame 1, arguments Each(0), entry [FreshBox(0)]
+0  MakeClosure(0, [0])
+1  SetBoxed(0)
+2  LoadBoxed(0, "self")
+3  Return
+4  PushUndefined
+5  Return
+code 2 (main): frame 1, arguments Each(0), entry [FreshBox(0)]
+0  MakeClosure(1, [])
+1  Call(0, "(intermediate value)")
+2  SetBoxed(0)
+3  LoadBuiltin(0)
+4  MethodLookup("log")
+5  LoadBoxed(0, "r")
+6  Call(0, "r")
+7  CallMethod("log", 1)
+8  Pop
+9  Finish
+[exit 0]

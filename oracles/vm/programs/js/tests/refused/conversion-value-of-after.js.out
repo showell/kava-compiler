@@ -1,0 +1,3 @@
+before
+js: unsupported: the property `valueOf` of an object, which node would call here (line 6)
+[exit 1]

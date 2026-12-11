@@ -1,0 +1,2 @@
+js: unsupported: the property `toString` of an object, which node would call here (line 5)
+[exit 1]

@@ -1,0 +1,38 @@
+code 0: frame 1, arguments Each(1), entry []
+0  LoadLocal(0)
+1  PushNumber(1)
+2  SetProperty("x")
+3  Pop
+4  PushUndefined
+5  Return
+code 1: frame 3, arguments Each(0), entry [CapturedBox(1, 0), CapturedBox(2, 1)]
+0  LoadBoxed(1, "#methods P")
+1  NewInstance(["P"])
+2  SetLocal(0)
+3  LoadBoxed(2, "#construct P")
+4  LoadLocal(0)
+5  Call(1, "#construct P")
+6  Pop
+7  LoadLocal(0)
+8  Return
+9  PushUndefined
+10  Return
+code 2 (main): frame 6, arguments Each(0), entry [FreshBox(0), FreshBox(1), FreshBox(2), FreshBox(3), FreshBox(4)]
+0  NewObject
+1  SetBoxed(0)
+2  MakeClosure(0, [])
+3  SetBoxed(1)
+4  MakeClosure(1, [0, 1])
+5  SetBoxed(2)
+6  LoadBoxed(2, "P")
+7  Call(0, "P")
+8  CheckDestructurable(["x"])
+9  SetLocal(5)
+10  LoadLocal(5)
+11  GetProperty("x")
+12  SetBoxed(3)
+13  LoadLocal(5)
+14  PropertiesLeft(["x"])
+15  SetBoxed(4)
+16  Finish
+[exit 0]

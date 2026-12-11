@@ -1,0 +1,373 @@
+code 0: frame 1, arguments Each(0), entry []
+0  PushNull
+1  SetLocal(0)
+2  LoadLocal(0)
+3  GetProperty("x")
+4  Return
+5  PushUndefined
+6  Return
+code 1: frame 1, arguments Each(0), entry []
+0  PushUndefined
+1  SetLocal(0)
+2  LoadLocal(0)
+3  GetProperty("x")
+4  GetProperty("y")
+5  Return
+6  PushUndefined
+7  Return
+code 2: frame 1, arguments Each(0), entry []
+0  PushNull
+1  SetLocal(0)
+2  LoadLocal(0)
+3  PushNumber(1)
+4  SetProperty("x")
+5  Pop
+6  PushUndefined
+7  Return
+code 3: frame 1, arguments Each(0), entry []
+0  PushUndefined
+1  SetLocal(0)
+2  LoadLocal(0)
+3  PushNumber(3)
+4  PushNumber(1)
+5  SetIndex
+6  Pop
+7  PushUndefined
+8  Return
+code 4: frame 1, arguments Each(0), entry []
+0  PushNumber(3)
+1  SetLocal(0)
+2  LoadLocal(0)
+3  Call(0, "n")
+4  Pop
+5  PushUndefined
+6  Return
+code 5: frame 1, arguments Each(0), entry []
+0  NewObject
+1  SetLocal(0)
+2  LoadLocal(0)
+3  MethodLookup("f")
+4  CallMethod("f", 0)
+5  Pop
+6  PushUndefined
+7  Return
+code 6: frame 1, arguments Each(0), entry []
+0  NewObject
+1  NewObject
+2  SetField("a")
+3  SetLocal(0)
+4  LoadLocal(0)
+5  GetProperty("a")
+6  MethodLookup("b")
+7  CallMethod("b", 0)
+8  Pop
+9  PushUndefined
+10  Return
+code 7: frame 1, arguments Each(0), entry []
+0  PushNumber(1)
+1  MakeArray(1)
+2  SetLocal(0)
+3  LoadLocal(0)
+4  Duplicate
+5  PushNumber(0)
+6  GetIndex
+7  CallIndexed(0)
+8  Pop
+9  PushUndefined
+10  Return
+code 8: frame 0, arguments Each(0), entry []
+0  PushNumber(1)
+1  Return
+2  PushUndefined
+3  Return
+code 9: frame 1, arguments Each(0), entry [FreshBox(0)]
+0  MakeClosure(8, [])
+1  SetBoxed(0)
+2  LoadBoxed(0, "f")
+3  Call(0, "f")
+4  Call(0, "f(...)")
+5  Pop
+6  PushUndefined
+7  Return
+code 10: frame 0, arguments Each(0), entry []
+0  MissingName("notDeclared")
+1  Return
+2  PushUndefined
+3  Return
+code 11: frame 1, arguments Each(0), entry []
+0  PushNumber(1)
+1  SetLocal(0)
+2  PushNumber(2)
+3  ThrowConstant
+4  Pop
+5  PushUndefined
+6  Return
+code 12: frame 1, arguments Each(0), entry []
+0  ThrowUnready("q")
+1  PushNumber(1)
+2  Binary(Add)
+3  SetLocal(0)
+4  PushUndefined
+5  Return
+code 13: frame 3, arguments Packed(2), entry []
+0  LoadLocal(2)
+1  ItemOf(0)
+2  SkipIfNotUndefined(1)
+3  ThrowUnready("b")
+4  SetLocal(0)
+5  LoadLocal(2)
+6  ItemOf(1)
+7  SetLocal(1)
+8  PushUndefined
+9  Return
+code 14: frame 1, arguments Each(0), entry [FreshBox(0)]
+0  MakeClosure(13, [])
+1  SetBoxed(0)
+2  LoadBoxed(0, "f")
+3  Call(0, "f")
+4  Pop
+5  PushUndefined
+6  Return
+code 15: frame 2, arguments Each(0), entry []
+0  ThrowUnready("later")
+1  SetLocal(0)
+2  PushNumber(1)
+3  SetLocal(1)
+4  PushUndefined
+5  Return
+code 16: frame 2, arguments Each(0), entry []
+0  PushNumber(3)
+1  SetLocal(0)
+2  ThrowUnready("i")
+3  PushNumber(1)
+4  Binary(Add)
+5  SetLocal(1)
+6  LoadLocal(1)
+7  PushNumber(5)
+8  Binary(Less)
+9  JumpIfFalse(3)
+10  UpdateLocal(1, 1, Postfix)
+11  Pop
+12  Loop(7)
+13  PushUndefined
+14  Return
+code 17: frame 2, arguments Each(0), entry []
+0  PushNumber(1)
+1  SetLocal(0)
+2  PushNumber(2)
+3  ThrowUnready("x")
+4  Pop
+5  PushNumber(3)
+6  SetLocal(1)
+7  PushUndefined
+8  Return
+code 18: frame 0, arguments Each(0), entry []
+0  NewArray
+1  PushNumber(5)
+2  AppendSpread
+3  Return
+4  PushUndefined
+5  Return
+code 19: frame 4, arguments Each(0), entry []
+0  PushNumber(5)
+1  SetLocal(0)
+2  LoadLocal(0)
+3  IterStart
+4  SetLocal(1)
+5  PushNumber(0)
+6  SetLocal(2)
+7  IterNext(1, 2)
+8  SetLocal(3)
+9  Loop(3)
+10  PushUndefined
+11  Return
+code 20: frame 3, arguments Each(0), entry []
+0  PushNumber(5)
+1  SetLocal(0)
+2  LoadLocal(0)
+3  DestructureItems
+4  SetLocal(2)
+5  LoadLocal(2)
+6  ItemOf(0)
+7  SetLocal(1)
+8  PushUndefined
+9  Return
+code 21: frame 3, arguments Each(0), entry []
+0  PushNull
+1  SetLocal(0)
+2  LoadLocal(0)
+3  CheckDestructurable(["a"])
+4  SetLocal(2)
+5  LoadLocal(2)
+6  GetProperty("a")
+7  SetLocal(1)
+8  PushUndefined
+9  Return
+code 22: frame 3, arguments Each(0), entry []
+0  NewObject
+1  PushNull
+2  SetField("p")
+3  SetLocal(0)
+4  LoadLocal(0)
+5  GetProperty("p")
+6  CheckDestructurable(["a"])
+7  SetLocal(2)
+8  LoadLocal(2)
+9  GetProperty("a")
+10  SetLocal(1)
+11  PushUndefined
+12  Return
+code 23: frame 3, arguments Packed(1), entry []
+0  LoadLocal(1)
+1  ItemOf(0)
+2  CheckDestructurable(["a"])
+3  SetLocal(2)
+4  LoadLocal(2)
+5  GetProperty("a")
+6  SetLocal(0)
+7  PushUndefined
+8  Return
+code 24: frame 1, arguments Each(0), entry [FreshBox(0)]
+0  MakeClosure(23, [])
+1  SetBoxed(0)
+2  LoadBoxed(0, "f")
+3  PushNull
+4  Call(1, "f")
+5  Pop
+6  PushUndefined
+7  Return
+code 25: frame 3, arguments Packed(1), entry []
+0  LoadLocal(1)
+1  ItemOf(0)
+2  DestructureItems
+3  SetLocal(2)
+4  LoadLocal(2)
+5  ItemOf(0)
+6  SetLocal(0)
+7  PushUndefined
+8  Return
+code 26: frame 1, arguments Each(0), entry [FreshBox(0)]
+0  MakeClosure(25, [])
+1  SetBoxed(0)
+2  LoadBoxed(0, "f")
+3  PushNumber(5)
+4  Call(1, "f")
+5  Pop
+6  PushUndefined
+7  Return
+code 27: frame 3, arguments Each(0), entry []
+0  NewObject
+1  CheckDestructurable(["a"])
+2  SetLocal(1)
+3  LoadLocal(1)
+4  GetProperty("a")
+5  CheckDestructurable(["b"])
+6  SetLocal(2)
+7  LoadLocal(2)
+8  GetProperty("b")
+9  SetLocal(0)
+10  PushUndefined
+11  Return
+code 28: frame 2, arguments Each(2), entry []
+0  LoadLocal(0)
+1  Return
+2  PushUndefined
+3  Return
+code 29: frame 0, arguments Each(0), entry []
+0  MakeArray(0)
+1  MethodLookup("reduce")
+2  MakeClosure(28, [])
+3  CallMethod("reduce", 1)
+4  Return
+5  PushUndefined
+6  Return
+code 30: frame 1, arguments Each(0), entry []
+0  LoadBuiltin(1)
+1  GetProperty("floor")
+2  SetLocal(0)
+3  LoadLocal(0)
+4  Construct(0)
+5  Pop
+6  PushUndefined
+7  Return
+code 31: frame 2, arguments Each(1), entry [CapturedBox(1, 0)]
+0  LoadBoxed(1, "f")
+1  LoadLocal(0)
+2  PushNumber(1)
+3  Binary(Add)
+4  Call(1, "f")
+5  Return
+6  PushUndefined
+7  Return
+code 32: frame 1, arguments Each(0), entry [FreshBox(0)]
+0  MakeClosure(31, [0])
+1  SetBoxed(0)
+2  LoadBoxed(0, "f")
+3  PushNumber(0)
+4  Call(1, "f")
+5  Pop
+6  PushUndefined
+7  Return
+code 33 (main): frame 5, arguments Each(0), entry [FreshBox(0)]
+0  MakeClosure(0, [])
+1  MakeClosure(1, [])
+2  MakeClosure(2, [])
+3  MakeClosure(3, [])
+4  MakeClosure(4, [])
+5  MakeClosure(5, [])
+6  MakeClosure(6, [])
+7  MakeClosure(7, [])
+8  MakeClosure(9, [])
+9  MakeClosure(10, [])
+10  MakeClosure(11, [])
+11  MakeClosure(12, [])
+12  MakeClosure(14, [])
+13  MakeClosure(15, [])
+14  MakeClosure(16, [])
+15  MakeClosure(17, [])
+16  MakeClosure(18, [])
+17  MakeClosure(19, [])
+18  MakeClosure(20, [])
+19  MakeClosure(21, [])
+20  MakeClosure(22, [])
+21  MakeClosure(24, [])
+22  MakeClosure(26, [])
+23  MakeClosure(27, [])
+24  MakeClosure(29, [])
+25  MakeClosure(30, [])
+26  MakeClosure(32, [])
+27  MakeArray(27)
+28  SetBoxed(0)
+29  LoadBoxed(0, "cases")
+30  IterStart
+31  SetLocal(1)
+32  PushNumber(0)
+33  SetLocal(2)
+34  IterNext(1, 25)
+35  SetLocal(3)
+36  EnterTry(10, Catching)
+37  LoadLocal(3)
+38  Call(0, "c")
+39  Pop
+40  LoadBuiltin(0)
+41  MethodLookup("log")
+42  PushText("no error")
+43  CallMethod("log", 1)
+44  Pop
+45  LeaveTry
+46  Jump(12)
+47  SetLocal(4)
+48  LoadBuiltin(0)
+49  MethodLookup("log")
+50  PushText("")
+51  LoadLocal(4)
+52  GetProperty("name")
+53  TemplatePart(" | ")
+54  LoadLocal(4)
+55  GetProperty("message")
+56  TemplatePart("")
+57  CallMethod("log", 1)
+58  Pop
+59  Loop(26)
+60  Finish
+[exit 0]

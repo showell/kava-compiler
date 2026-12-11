@@ -1,0 +1,12 @@
+code 0 (main): frame 0, arguments Each(0), entry []
+0  LoadBuiltin(0)
+1  MethodLookup("log")
+2  PushText("abc")
+3  MethodLookup("startsWith")
+4  PushText("b")
+5  PushNumber(1)
+6  CallMethod("startsWith", 2)
+7  CallMethod("log", 1)
+8  Pop
+9  Finish
+[exit 0]

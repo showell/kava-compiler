@@ -1,0 +1,13 @@
+code 0 (main): frame 1, arguments Each(0), entry []
+0  NewObject
+1  SetLocal(0)
+2  LoadBuiltin(0)
+3  MethodLookup("log")
+4  LoadLocal(0)
+5  MethodLookup("hasOwnProperty")
+6  PushText("a")
+7  CallMethod("hasOwnProperty", 1)
+8  CallMethod("log", 1)
+9  Pop
+10  Finish
+[exit 0]

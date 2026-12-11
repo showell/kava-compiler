@@ -1,0 +1,134 @@
+code 0: frame 1, arguments Each(1), entry []
+0  LoadLocal(0)
+1  LoadLocal(0)
+2  Binary(Multiply)
+3  Return
+4  PushUndefined
+5  Return
+code 1: frame 2, arguments Each(2), entry []
+0  LoadLocal(0)
+1  LoadLocal(1)
+2  Binary(Add)
+3  Return
+4  PushUndefined
+5  Return
+code 2: frame 0, arguments Each(0), entry []
+0  PushNumber(42)
+1  Return
+2  PushUndefined
+3  Return
+code 3: frame 2, arguments Each(1), entry []
+0  LoadLocal(0)
+1  PushNumber(2)
+2  Binary(Multiply)
+3  SetLocal(1)
+4  LoadLocal(1)
+5  PushNumber(1)
+6  Binary(Add)
+7  Return
+8  PushUndefined
+9  Return
+code 4: frame 1, arguments Each(1), entry []
+0  LoadLocal(0)
+1  Return
+2  PushUndefined
+3  Return
+code 5: frame 0, arguments Each(0), entry []
+0  PushNumber(1)
+1  Return
+2  PushUndefined
+3  Return
+code 6: frame 0, arguments Each(0), entry []
+0  PushUndefined
+1  Return
+code 7: frame 1, arguments Each(0), entry [FreshBox(0)]
+0  MakeClosure(6, [])
+1  SetBoxed(0)
+2  LoadBoxed(0, "named")
+3  Return
+4  PushUndefined
+5  Return
+code 8: frame 0, arguments Each(0), entry []
+0  PushUndefined
+1  Return
+code 9: frame 0, arguments Each(0), entry []
+0  PushNumber(1)
+1  Return
+2  PushUndefined
+3  Return
+code 10: frame 0, arguments Each(0), entry []
+0  PushNumber(2)
+1  Return
+2  PushUndefined
+3  Return
+code 11: frame 0, arguments Each(0), entry []
+0  PushNumber(3)
+1  Return
+2  PushUndefined
+3  Return
+code 12 (main): frame 6, arguments Each(0), entry [FreshBox(0), FreshBox(1), FreshBox(2), FreshBox(3), FreshBox(4), FreshBox(5)]
+0  MakeClosure(0, [])
+1  SetBoxed(0)
+2  MakeClosure(1, [])
+3  SetBoxed(1)
+4  MakeClosure(2, [])
+5  SetBoxed(2)
+6  MakeClosure(3, [])
+7  SetBoxed(3)
+8  MakeClosure(4, [])
+9  SetBoxed(4)
+10  LoadBuiltin(0)
+11  MethodLookup("log")
+12  LoadBoxed(0, "square")
+13  PushNumber(7)
+14  Call(1, "square")
+15  LoadBoxed(1, "add")
+16  PushNumber(2)
+17  PushNumber(3)
+18  Call(2, "add")
+19  LoadBoxed(2, "answer")
+20  Call(0, "answer")
+21  LoadBoxed(3, "block")
+22  PushNumber(5)
+23  Call(1, "block")
+24  LoadBoxed(4, "one")
+25  PushText("one")
+26  Call(1, "one")
+27  CallMethod("log", 5)
+28  Pop
+29  LoadBuiltin(0)
+30  MethodLookup("log")
+31  LoadBoxed(0, "square")
+32  LoadBoxed(1, "add")
+33  MakeClosure(5, [])
+34  MakeClosure(7, [])
+35  Call(0, "(intermediate value)")
+36  MakeClosure(8, [])
+37  CallMethod("log", 5)
+38  Pop
+39  NewObject
+40  MakeClosure(9, [])
+41  SetField("f")
+42  MakeClosure(10, [])
+43  SetField("g")
+44  MakeClosure(11, [])
+45  SetField("h")
+46  SetBoxed(5)
+47  LoadBuiltin(0)
+48  MethodLookup("log")
+49  LoadBoxed(5, "obj")
+50  MethodLookup("f")
+51  CallMethod("f", 0)
+52  LoadBoxed(5, "obj")
+53  MethodLookup("g")
+54  CallMethod("g", 0)
+55  Binary(Add)
+56  LoadBoxed(5, "obj")
+57  MethodLookup("h")
+58  CallMethod("h", 0)
+59  Binary(Add)
+60  LoadBoxed(5, "obj")
+61  CallMethod("log", 2)
+62  Pop
+63  Finish
+[exit 0]

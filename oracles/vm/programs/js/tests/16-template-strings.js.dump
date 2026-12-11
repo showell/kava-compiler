@@ -1,0 +1,71 @@
+code 0: frame 1, arguments Each(1), entry []
+0  PushText("[")
+1  LoadLocal(0)
+2  TemplatePart("]")
+3  Return
+4  PushUndefined
+5  Return
+code 1 (main): frame 3, arguments Each(0), entry [FreshBox(0), FreshBox(1), FreshBox(2)]
+0  PushNumber(3)
+1  SetBoxed(0)
+2  PushNumber(4)
+3  SetBoxed(1)
+4  LoadBuiltin(0)
+5  MethodLookup("log")
+6  PushText("")
+7  LoadBoxed(0, "a")
+8  TemplatePart(" + ")
+9  LoadBoxed(1, "b")
+10  TemplatePart(" = ")
+11  LoadBoxed(0, "a")
+12  LoadBoxed(1, "b")
+13  Binary(Add)
+14  TemplatePart("")
+15  CallMethod("log", 1)
+16  Pop
+17  LoadBuiltin(0)
+18  MethodLookup("log")
+19  PushText("nested ")
+20  PushText("inner ")
+21  LoadBoxed(0, "a")
+22  LoadBoxed(1, "b")
+23  Binary(Multiply)
+24  TemplatePart("")
+25  TemplatePart(" done")
+26  CallMethod("log", 1)
+27  Pop
+28  LoadBuiltin(0)
+29  MethodLookup("log")
+30  PushText("multi
+line")
+31  CallMethod("log", 1)
+32  Pop
+33  LoadBuiltin(0)
+34  MethodLookup("log")
+35  PushText("braces { } and ")
+36  NewObject
+37  PushNumber(1)
+38  SetField("x")
+39  GetProperty("x")
+40  TemplatePart(" and `ticks`")
+41  CallMethod("log", 1)
+42  Pop
+43  PushText("x")
+44  PushText("y")
+45  MakeArray(2)
+46  SetBoxed(2)
+47  LoadBuiltin(0)
+48  MethodLookup("log")
+49  PushText("")
+50  LoadBoxed(2, "items")
+51  MethodLookup("map")
+52  MakeClosure(0, [])
+53  CallMethod("map", 1)
+54  MethodLookup("join")
+55  PushText("")
+56  CallMethod("join", 1)
+57  TemplatePart("")
+58  CallMethod("log", 1)
+59  Pop
+60  Finish
+[exit 0]

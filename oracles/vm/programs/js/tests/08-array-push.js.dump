@@ -1,0 +1,86 @@
+code 0 (main): frame 4, arguments Each(0), entry []
+0  MakeArray(0)
+1  SetLocal(0)
+2  PushNumber(0)
+3  SetLocal(3)
+4  LoadLocal(3)
+5  PushNumber(10)
+6  Binary(Less)
+7  JumpIfFalse(10)
+8  LoadLocal(0)
+9  MethodLookup("push")
+10  LoadLocal(3)
+11  PushNumber(3)
+12  Binary(Multiply)
+13  CallMethod("push", 1)
+14  Pop
+15  UpdateLocal(3, 1, Postfix)
+16  Pop
+17  Loop(14)
+18  LoadBuiltin(0)
+19  MethodLookup("log")
+20  LoadLocal(0)
+21  LoadLocal(0)
+22  GetProperty("length")
+23  CallMethod("log", 2)
+24  Pop
+25  LoadBuiltin(0)
+26  MethodLookup("log")
+27  LoadLocal(0)
+28  MethodLookup("pop")
+29  CallMethod("pop", 0)
+30  LoadLocal(0)
+31  GetProperty("length")
+32  LoadLocal(0)
+33  PushNumber(0)
+34  GetIndex
+35  LoadLocal(0)
+36  PushNumber(8)
+37  GetIndex
+38  LoadLocal(0)
+39  PushNumber(99)
+40  GetIndex
+41  CallMethod("log", 5)
+42  Pop
+43  PushNumber(1)
+44  PushNumber(2)
+45  MakeArray(2)
+46  SetLocal(1)
+47  LoadBuiltin(0)
+48  MethodLookup("log")
+49  LoadLocal(1)
+50  MethodLookup("push")
+51  PushNumber(3)
+52  PushNumber(4)
+53  PushNumber(5)
+54  CallMethod("push", 3)
+55  LoadLocal(1)
+56  CallMethod("log", 2)
+57  Pop
+58  LoadLocal(1)
+59  PushNumber(5)
+60  PushNumber(6)
+61  SetIndex
+62  Pop
+63  LoadLocal(1)
+64  PushNumber(0)
+65  PushText("first")
+66  SetIndex
+67  Pop
+68  LoadBuiltin(0)
+69  MethodLookup("log")
+70  LoadLocal(1)
+71  CallMethod("log", 1)
+72  Pop
+73  MakeArray(0)
+74  SetLocal(2)
+75  LoadBuiltin(0)
+76  MethodLookup("log")
+77  LoadLocal(2)
+78  MethodLookup("pop")
+79  CallMethod("pop", 0)
+80  LoadLocal(2)
+81  CallMethod("log", 2)
+82  Pop
+83  Finish
+[exit 0]

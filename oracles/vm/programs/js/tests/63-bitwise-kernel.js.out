@@ -1,0 +1,15 @@
+[ 0, 3, 4, 7, 8, 11 ] [ 1, 2, 5, 6, 9, 10 ] [ 0, 1, 2, 3, 4, 5 ] [ 0, 1, 0, 1, 0, 1 ]
+size 3, learnt false, deleted false, marked false, word 3
+size 7, learnt true, deleted false, marked false, word 268435463
+size 200000, learnt true, deleted false, marked true, word 2416119104
+size 2, learnt false, deleted true, marked false, word 536870914
+0 size 3, learnt false, deleted false, marked false, word 3
+1 size 7, learnt true, deleted false, marked true, word 2415919111
+2 size 200000, learnt true, deleted false, marked false, word 268635456
+3 size 2, learnt true, deleted false, marked false, word 268435458
+[ -2147483647, -2147483647, -2147483647 ] [ 2147483649, 2147483649, 2147483649 ]
+[ 0, 31, 32, 63, 64, 95 ]
+[ 2, 0, 0, 2, 1, 1 ] [ 2, 1, 1, 2, 0, 0 ]
+759693168 880 759693168
+[ 0, 1, 8, 32, 16, 1 ] [ 4, 8, 8, -2147483648 ]
+[exit 0]

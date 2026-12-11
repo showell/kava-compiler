@@ -1,0 +1,2 @@
+js: SyntaxError: Undefined label 'nowhere' (line 3, column 3)
+[exit 1]

@@ -1,0 +1,146 @@
+code 0: frame 3, arguments Each(3), entry []
+0  LoadLocal(0)
+1  LoadLocal(1)
+2  Binary(Add)
+3  LoadLocal(2)
+4  Binary(Add)
+5  Return
+6  PushUndefined
+7  Return
+code 1 (main): frame 6, arguments Each(0), entry [FreshBox(0), FreshBox(1), FreshBox(2), FreshBox(3), FreshBox(4), FreshBox(5)]
+0  MakeClosure(0, [])
+1  SetBoxed(2)
+2  PushNumber(1)
+3  PushNumber(2)
+4  PushNumber(3)
+5  MakeArray(3)
+6  SetBoxed(0)
+7  NewArray
+8  PushNumber(0)
+9  AppendItem
+10  LoadBoxed(0, "a")
+11  AppendSpread
+12  PushNumber(4)
+13  AppendItem
+14  SetBoxed(1)
+15  LoadBuiltin(0)
+16  MethodLookup("log")
+17  LoadBoxed(1, "b")
+18  LoadBoxed(1, "b")
+19  GetProperty("length")
+20  CallMethod("log", 2)
+21  Pop
+22  LoadBuiltin(0)
+23  MethodLookup("log")
+24  LoadBuiltin(1)
+25  MethodLookup("max")
+26  NewArray
+27  LoadBoxed(0, "a")
+28  AppendSpread
+29  CallMethodSpread("max")
+30  LoadBuiltin(1)
+31  MethodLookup("min")
+32  NewArray
+33  LoadBoxed(1, "b")
+34  AppendSpread
+35  PushNumber(1)
+36  Unary(Negate)
+37  AppendItem
+38  CallMethodSpread("min")
+39  CallMethod("log", 2)
+40  Pop
+41  LoadBuiltin(0)
+42  MethodLookup("log")
+43  NewArray
+44  LoadBoxed(0, "a")
+45  AppendSpread
+46  LoadBoxed(1, "b")
+47  AppendSpread
+48  CallMethod("log", 1)
+49  Pop
+50  LoadBuiltin(0)
+51  MethodLookup("log")
+52  NewArray
+53  PushText("hey")
+54  AppendSpread
+55  NewArray
+56  PushText("héllo")
+57  AppendSpread
+58  GetProperty("length")
+59  CallMethod("log", 2)
+60  Pop
+61  LoadBuiltin(0)
+62  MethodLookup("log")
+63  LoadBoxed(2, "sum")
+64  NewArray
+65  LoadBoxed(0, "a")
+66  AppendSpread
+67  CallSpread("sum")
+68  LoadBoxed(2, "sum")
+69  NewArray
+70  PushNumber(1)
+71  AppendItem
+72  PushNumber(2)
+73  PushNumber(3)
+74  MakeArray(2)
+75  AppendSpread
+76  CallSpread("sum")
+77  CallMethod("log", 2)
+78  Pop
+79  NewArray
+80  LoadBoxed(0, "a")
+81  AppendSpread
+82  SetBoxed(3)
+83  LoadBoxed(3, "copy")
+84  MethodLookup("push")
+85  PushNumber(9)
+86  CallMethod("push", 1)
+87  Pop
+88  LoadBuiltin(0)
+89  MethodLookup("log")
+90  LoadBoxed(0, "a")
+91  LoadBoxed(3, "copy")
+92  CallMethod("log", 2)
+93  Pop
+94  PushNumber(1)
+95  PushNumber(2)
+96  MakeArray(2)
+97  PushNumber(3)
+98  MakeArray(1)
+99  MakeArray(2)
+100  SetBoxed(4)
+101  LoadBuiltin(0)
+102  MethodLookup("log")
+103  NewArray
+104  LoadBoxed(4, "nested")
+105  PushNumber(0)
+106  GetIndex
+107  AppendSpread
+108  LoadBoxed(4, "nested")
+109  PushNumber(1)
+110  GetIndex
+111  AppendSpread
+112  NewArray
+113  MakeArray(0)
+114  AppendSpread
+115  GetProperty("length")
+116  CallMethod("log", 2)
+117  Pop
+118  MakeArray(0)
+119  SetBoxed(5)
+120  LoadBoxed(5, "more")
+121  MethodLookup("push")
+122  NewArray
+123  LoadBoxed(0, "a")
+124  AppendSpread
+125  LoadBoxed(0, "a")
+126  AppendSpread
+127  CallMethodSpread("push")
+128  Pop
+129  LoadBuiltin(0)
+130  MethodLookup("log")
+131  LoadBoxed(5, "more")
+132  CallMethod("log", 1)
+133  Pop
+134  Finish
+[exit 0]

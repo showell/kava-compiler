@@ -1,0 +1,103 @@
+code 0: frame 2, arguments Each(1), entry [CapturedBox(1, 0)]
+0  LoadLocal(0)
+1  LoadBoxed(1, "n")
+2  Binary(Add)
+3  Return
+4  PushUndefined
+5  Return
+code 1: frame 1, arguments Each(1), entry [FilledBox(0)]
+0  MakeClosure(0, [0])
+1  Return
+2  PushUndefined
+3  Return
+code 2: frame 1, arguments Each(0), entry [CapturedBox(0, 0)]
+0  LoadBoxed(0, "i")
+1  LoadBoxed(0, "i")
+2  Binary(Multiply)
+3  Return
+4  PushUndefined
+5  Return
+code 3: frame 1, arguments Each(1), entry []
+0  LoadLocal(0)
+1  Call(0, "f")
+2  Return
+3  PushUndefined
+4  Return
+code 4: frame 1, arguments Each(0), entry [CapturedBox(0, 0)]
+0  UpdateBoxed(0, "shared", Mutable, 1, Postfix)
+1  Pop
+2  LoadBoxed(0, "shared")
+3  Return
+4  PushUndefined
+5  Return
+code 5 (main): frame 7, arguments Each(0), entry [FreshBox(0), FreshBox(1), FreshBox(2), FreshBox(3), FreshBox(4), FreshBox(5)]
+0  MakeClosure(1, [])
+1  SetBoxed(0)
+2  LoadBoxed(0, "makeAdder")
+3  PushNumber(5)
+4  Call(1, "makeAdder")
+5  SetBoxed(1)
+6  LoadBoxed(0, "makeAdder")
+7  PushNumber(10)
+8  Call(1, "makeAdder")
+9  SetBoxed(2)
+10  LoadBuiltin(0)
+11  MethodLookup("log")
+12  LoadBoxed(1, "add5")
+13  PushNumber(1)
+14  Call(1, "add5")
+15  LoadBoxed(2, "add10")
+16  PushNumber(1)
+17  Call(1, "add10")
+18  LoadBoxed(1, "add5")
+19  LoadBoxed(2, "add10")
+20  PushNumber(0)
+21  Call(1, "add10")
+22  Call(1, "add5")
+23  CallMethod("log", 3)
+24  Pop
+25  MakeArray(0)
+26  SetBoxed(3)
+27  NewBox(6)
+28  PushNumber(0)
+29  SetBoxed(6)
+30  LoadBoxed(6, "i")
+31  PushNumber(4)
+32  Binary(Less)
+33  JumpIfFalse(9)
+34  LoadBoxed(3, "fs")
+35  MethodLookup("push")
+36  MakeClosure(2, [6])
+37  CallMethod("push", 1)
+38  Pop
+39  CopyBox(6)
+40  UpdateBoxed(6, "i", Mutable, 1, Postfix)
+41  Pop
+42  Loop(13)
+43  LoadBuiltin(0)
+44  MethodLookup("log")
+45  LoadBoxed(3, "fs")
+46  MethodLookup("map")
+47  MakeClosure(3, [])
+48  CallMethod("map", 1)
+49  CallMethod("log", 1)
+50  Pop
+51  PushNumber(0)
+52  SetBoxed(4)
+53  MakeClosure(4, [4])
+54  SetBoxed(5)
+55  LoadBoxed(5, "inc")
+56  Call(0, "inc")
+57  Pop
+58  LoadBoxed(5, "inc")
+59  Call(0, "inc")
+60  Pop
+61  LoadBuiltin(0)
+62  MethodLookup("log")
+63  LoadBoxed(4, "shared")
+64  LoadBoxed(5, "inc")
+65  Call(0, "inc")
+66  CallMethod("log", 2)
+67  Pop
+68  Finish
+[exit 0]

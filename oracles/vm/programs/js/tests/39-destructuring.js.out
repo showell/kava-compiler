@@ -1,0 +1,18 @@
+1 3 [ 4, 5 ]
+1 20 21
+1 2 { r: 3, s: 4 }
+ann 3 4 none []
+h [ 'e', 'y' ]
+4
+2 1
+{ k: 1 }
+{ inner: [ 0, 'one' ], first: 'two' }
+a 1
+b 2
+1 m
+2 l
+[ 'item 1', 'two' ]
+[Function: g] [Function: hidden] [Function: f]
+[ 2, 1 ]
+6
+[exit 0]

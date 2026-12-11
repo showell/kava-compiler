@@ -1,0 +1,308 @@
+code 0: frame 2, arguments Each(1), entry [CapturedBox(1, 0)]
+0  LoadLocal(0)
+1  PushNumber(0)
+2  Binary(LessOrEqual)
+3  JumpIfFalse(2)
+4  PushText("done")
+5  Jump(5)
+6  LoadBoxed(1, "named")
+7  LoadLocal(0)
+8  PushNumber(1)
+9  Binary(Subtract)
+10  Call(1, "named")
+11  Return
+12  PushUndefined
+13  Return
+code 1: frame 1, arguments Each(0), entry [FreshBox(0)]
+0  MakeClosure(0, [0])
+1  SetBoxed(0)
+2  LoadBoxed(0, "named")
+3  Return
+4  PushUndefined
+5  Return
+code 2: frame 1, arguments Each(0), entry [CapturedBox(0, 0)]
+0  LoadBoxed(0, "inner")
+1  Unary(TypeOf)
+2  Return
+3  PushUndefined
+4  Return
+code 3: frame 1, arguments Each(0), entry [FreshBox(0)]
+0  MakeClosure(2, [0])
+1  SetBoxed(0)
+2  LoadBoxed(0, "inner")
+3  Return
+4  PushUndefined
+5  Return
+code 4: frame 2, arguments Each(1), entry [CapturedBox(1, 0)]
+0  LoadLocal(0)
+1  PushNumber(1)
+2  Binary(LessOrEqual)
+3  JumpIfFalse(2)
+4  PushNumber(1)
+5  Jump(7)
+6  LoadLocal(0)
+7  LoadBoxed(1, "fact")
+8  LoadLocal(0)
+9  PushNumber(1)
+10  Binary(Subtract)
+11  Call(1, "fact")
+12  Binary(Multiply)
+13  Return
+14  PushUndefined
+15  Return
+code 5: frame 1, arguments Each(0), entry [FreshBox(0)]
+0  MakeClosure(4, [0])
+1  SetBoxed(0)
+2  LoadBoxed(0, "fact")
+3  Return
+4  PushUndefined
+5  Return
+code 6: frame 4, arguments Each(1), entry [CapturedBox(1, 0), CapturedBox(2, 1), CapturedBox(3, 2)]
+0  PeekBoxed(1)
+1  LoadBoxed(2, "i")
+2  Binary(Add)
+3  StoreBoxed(1, "total", Mutable)
+4  Pop
+5  LoadLocal(0)
+6  PushNumber(0)
+7  Binary(Greater)
+8  JumpIfFalse(6)
+9  LoadBoxed(3, "count")
+10  LoadLocal(0)
+11  PushNumber(1)
+12  Binary(Subtract)
+13  Call(1, "count")
+14  Jump(1)
+15  LoadBoxed(2, "i")
+16  Return
+17  PushUndefined
+18  Return
+code 7: frame 3, arguments Each(0), entry [FreshBox(0), CapturedBox(1, 0), CapturedBox(2, 1)]
+0  MakeClosure(6, [1, 2, 0])
+1  SetBoxed(0)
+2  LoadBoxed(0, "count")
+3  Return
+4  PushUndefined
+5  Return
+code 8: frame 1, arguments Each(1), entry []
+0  LoadLocal(0)
+1  PushNumber(2)
+2  Call(1, "c")
+3  Return
+4  PushUndefined
+5  Return
+code 9: frame 2, arguments Each(1), entry [CapturedBox(1, 0)]
+0  LoadLocal(0)
+1  PushNumber(0)
+2  Binary(StrictEqual)
+3  JumpIfFalse(2)
+4  MakeArray(0)
+5  Jump(9)
+6  NewArray
+7  LoadLocal(0)
+8  AppendItem
+9  LoadBoxed(1, "walk")
+10  LoadLocal(0)
+11  PushNumber(1)
+12  Binary(Subtract)
+13  Call(1, "walk")
+14  AppendSpread
+15  Return
+16  PushUndefined
+17  Return
+code 10: frame 1, arguments Each(0), entry [FreshBox(0)]
+0  MakeClosure(9, [0])
+1  SetBoxed(0)
+2  LoadBoxed(0, "walk")
+3  Return
+4  PushUndefined
+5  Return
+code 11: frame 0, arguments Each(0), entry []
+0  PushNumber(1)
+1  Return
+2  PushUndefined
+3  Return
+code 12: frame 3, arguments Each(0), entry [CapturedBox(1, 0)]
+0  LoadBoxed(1, "n")
+1  SetLocal(0)
+2  PushNumber(1)
+3  AppendLocal(0)
+4  Pop
+5  LoadLocal(0)
+6  PushNumber(2)
+7  Binary(Multiply)
+8  MakeArray(1)
+9  Duplicate
+10  DestructureItems
+11  SetLocal(2)
+12  LoadLocal(2)
+13  ItemOf(0)
+14  StoreLocal(0)
+15  Pop
+16  Pop
+17  LoadLocal(0)
+18  Return
+19  PushUndefined
+20  Return
+code 13: frame 3, arguments Each(1), entry [FilledBox(0), FreshBox(1), CapturedBox(2, 0)]
+0  MakeClosure(12, [0])
+1  SetBoxed(1)
+2  LoadBoxed(1, "inner")
+3  Call(0, "inner")
+4  LoadBoxed(2, "twin")
+5  Unary(TypeOf)
+6  MakeArray(2)
+7  Return
+8  PushUndefined
+9  Return
+code 14: frame 1, arguments Each(0), entry [FreshBox(0)]
+0  MakeClosure(13, [0])
+1  SetBoxed(0)
+2  LoadBoxed(0, "twin")
+3  Return
+4  PushUndefined
+5  Return
+code 15: frame 1, arguments Each(1), entry []
+0  LoadLocal(0)
+1  PushNumber(1)
+2  Binary(Add)
+3  StoreLocal(0)
+4  Pop
+5  LoadLocal(0)
+6  Return
+7  PushUndefined
+8  Return
+code 16: frame 1, arguments Each(0), entry [FreshBox(0)]
+0  MakeClosure(15, [])
+1  SetBoxed(0)
+2  LoadBoxed(0, "same")
+3  Return
+4  PushUndefined
+5  Return
+code 17 (main): frame 9, arguments Each(0), entry [FreshBox(0), FreshBox(1), FreshBox(2), FreshBox(3), FreshBox(4), FreshBox(5), FreshBox(6), FreshBox(7)]
+0  MakeClosure(1, [])
+1  Call(0, "(intermediate value)")
+2  SetBoxed(0)
+3  LoadBuiltin(0)
+4  MethodLookup("log")
+5  LoadBoxed(0, "f")
+6  PushNumber(3)
+7  Call(1, "f")
+8  LoadBoxed(0, "f")
+9  PushNumber(0)
+10  Call(1, "f")
+11  CallMethod("log", 2)
+12  Pop
+13  LoadBuiltin(0)
+14  MethodLookup("log")
+15  LoadBoxed(0, "f")
+16  LoadBoxed(0, "f")
+17  MakeArray(1)
+18  CallMethod("log", 2)
+19  Pop
+20  MakeClosure(3, [])
+21  Call(0, "(intermediate value)")
+22  SetBoxed(1)
+23  LoadBuiltin(0)
+24  MethodLookup("log")
+25  LoadBoxed(1, "g")
+26  Call(0, "g")
+27  PushUndefined
+28  Unary(TypeOf)
+29  CallMethod("log", 2)
+30  Pop
+31  LoadBuiltin(0)
+32  MethodLookup("log")
+33  PushNumber(1)
+34  PushNumber(2)
+35  PushNumber(3)
+36  PushNumber(4)
+37  PushNumber(5)
+38  MakeArray(5)
+39  MethodLookup("map")
+40  MakeClosure(5, [])
+41  Call(0, "(intermediate value)")
+42  CallMethod("map", 1)
+43  CallMethod("log", 1)
+44  Pop
+45  PushNumber(0)
+46  SetBoxed(2)
+47  MakeArray(0)
+48  SetBoxed(3)
+49  NewBox(8)
+50  PushNumber(0)
+51  SetBoxed(8)
+52  LoadBoxed(8, "i")
+53  PushNumber(3)
+54  Binary(Less)
+55  JumpIfFalse(10)
+56  LoadBoxed(3, "counters")
+57  MethodLookup("push")
+58  MakeClosure(7, [2, 8])
+59  Call(0, "(intermediate value)")
+60  CallMethod("push", 1)
+61  Pop
+62  CopyBox(8)
+63  UpdateBoxed(8, "i", Mutable, 1, Postfix)
+64  Pop
+65  Loop(14)
+66  LoadBuiltin(0)
+67  MethodLookup("log")
+68  LoadBoxed(3, "counters")
+69  MethodLookup("map")
+70  MakeClosure(8, [])
+71  CallMethod("map", 1)
+72  LoadBoxed(2, "total")
+73  LoadBoxed(3, "counters")
+74  PushNumber(0)
+75  GetIndex
+76  LoadBoxed(3, "counters")
+77  PushNumber(1)
+78  GetIndex
+79  Binary(StrictEqual)
+80  CallMethod("log", 3)
+81  Pop
+82  NewObject
+83  MakeClosure(10, [])
+84  Call(0, "(intermediate value)")
+85  SetField("left")
+86  SetBoxed(4)
+87  LoadBuiltin(0)
+88  MethodLookup("log")
+89  LoadBoxed(4, "pair")
+90  MethodLookup("left")
+91  PushNumber(4)
+92  CallMethod("left", 1)
+93  CallMethod("log", 1)
+94  Pop
+95  MakeClosure(11, [])
+96  SetBoxed(5)
+97  LoadBuiltin(0)
+98  MethodLookup("log")
+99  LoadBoxed(5, "anonymous")
+100  LoadBoxed(5, "anonymous")
+101  Call(0, "anonymous")
+102  CallMethod("log", 2)
+103  Pop
+104  MakeClosure(14, [])
+105  Call(0, "(intermediate value)")
+106  SetBoxed(6)
+107  LoadBuiltin(0)
+108  MethodLookup("log")
+109  LoadBoxed(6, "shadow")
+110  PushNumber(3)
+111  Call(1, "shadow")
+112  CallMethod("log", 1)
+113  Pop
+114  MakeClosure(16, [])
+115  Call(0, "(intermediate value)")
+116  SetBoxed(7)
+117  LoadBuiltin(0)
+118  MethodLookup("log")
+119  LoadBoxed(7, "param")
+120  PushNumber(1)
+121  Call(1, "param")
+122  CallMethod("log", 1)
+123  Pop
+124  Finish
+[exit 0]

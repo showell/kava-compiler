@@ -1,0 +1,288 @@
+code 0: frame 3, arguments Each(2), entry [CapturedBox(2, 0)]
+0  LoadLocal(1)
+1  PushNumber(0)
+2  Binary(StrictEqual)
+3  JumpIfFalse(4)
+4  LoadBoxed(2, "g")
+5  MethodLookup("pop")
+6  CallMethod("pop", 0)
+7  Pop
+8  LoadLocal(0)
+9  PushUndefined
+10  Binary(StrictEqual)
+11  Return
+12  PushUndefined
+13  Return
+code 1: frame 4, arguments Each(2), entry [CapturedBox(2, 0), CapturedBox(3, 1)]
+0  LoadLocal(1)
+1  PushNumber(0)
+2  Binary(StrictEqual)
+3  JumpIfFalse(4)
+4  LoadBoxed(2, "f")
+5  MethodLookup("pop")
+6  CallMethod("pop", 0)
+7  Pop
+8  LoadBoxed(3, "seen")
+9  MethodLookup("push")
+10  LoadLocal(0)
+11  CallMethod("push", 1)
+12  Pop
+13  PushBoolean(False)
+14  Return
+15  PushUndefined
+16  Return
+code 2: frame 4, arguments Each(2), entry [CapturedBox(2, 0), CapturedBox(3, 1)]
+0  LoadLocal(1)
+1  PushNumber(3)
+2  Binary(StrictEqual)
+3  JumpIfFalse(6)
+4  LoadBoxed(2, "fl")
+5  MethodLookup("splice")
+6  PushNumber(0)
+7  PushNumber(3)
+8  CallMethod("splice", 2)
+9  Pop
+10  LoadBoxed(3, "backSeen")
+11  MethodLookup("push")
+12  LoadLocal(0)
+13  CallMethod("push", 1)
+14  Pop
+15  PushBoolean(False)
+16  Return
+17  PushUndefined
+18  Return
+code 3: frame 3, arguments Each(2), entry [CapturedBox(2, 0)]
+0  LoadLocal(1)
+1  PushNumber(3)
+2  Binary(StrictEqual)
+3  JumpIfFalse(6)
+4  LoadBoxed(2, "fli")
+5  MethodLookup("splice")
+6  PushNumber(0)
+7  PushNumber(3)
+8  CallMethod("splice", 2)
+9  Pop
+10  LoadLocal(0)
+11  PushUndefined
+12  Binary(StrictEqual)
+13  Return
+14  PushUndefined
+15  Return
+code 4: frame 4, arguments Each(3), entry [CapturedBox(3, 0)]
+0  LoadLocal(2)
+1  PushNumber(3)
+2  Binary(StrictEqual)
+3  JumpIfFalse(16)
+4  LoadBoxed(3, "r")
+5  MethodLookup("pop")
+6  CallMethod("pop", 0)
+7  Pop
+8  LoadBoxed(3, "r")
+9  MethodLookup("pop")
+10  CallMethod("pop", 0)
+11  Pop
+12  LoadBoxed(3, "r")
+13  MethodLookup("pop")
+14  CallMethod("pop", 0)
+15  Pop
+16  LoadBoxed(3, "r")
+17  MethodLookup("pop")
+18  CallMethod("pop", 0)
+19  Pop
+20  LoadLocal(0)
+21  PushText(",")
+22  Binary(Add)
+23  LoadLocal(1)
+24  Binary(Add)
+25  PushText("@")
+26  Binary(Add)
+27  LoadLocal(2)
+28  Binary(Add)
+29  Return
+30  PushUndefined
+31  Return
+code 5: frame 4, arguments Each(3), entry [CapturedBox(3, 0)]
+0  LoadLocal(2)
+1  PushNumber(4)
+2  Binary(StrictEqual)
+3  JumpIfFalse(6)
+4  LoadBoxed(3, "rr")
+5  MethodLookup("splice")
+6  PushNumber(1)
+7  PushNumber(2)
+8  CallMethod("splice", 2)
+9  Pop
+10  LoadLocal(0)
+11  PushText(",")
+12  Binary(Add)
+13  LoadLocal(1)
+14  Binary(Add)
+15  PushText("@")
+16  Binary(Add)
+17  LoadLocal(2)
+18  Binary(Add)
+19  Return
+20  PushUndefined
+21  Return
+code 6: frame 4, arguments Each(3), entry [CapturedBox(3, 0)]
+0  LoadLocal(2)
+1  PushNumber(0)
+2  Binary(StrictEqual)
+3  JumpIfFalse(8)
+4  LoadBoxed(3, "rf")
+5  MethodLookup("pop")
+6  CallMethod("pop", 0)
+7  Pop
+8  LoadBoxed(3, "rf")
+9  MethodLookup("pop")
+10  CallMethod("pop", 0)
+11  Pop
+12  LoadLocal(0)
+13  PushText(",")
+14  Binary(Add)
+15  LoadLocal(1)
+16  Binary(Add)
+17  PushText("@")
+18  Binary(Add)
+19  LoadLocal(2)
+20  Binary(Add)
+21  Return
+22  PushUndefined
+23  Return
+code 7: frame 2, arguments Each(1), entry [CapturedBox(1, 0)]
+0  LoadBoxed(1, "m")
+1  MethodLookup("push")
+2  PushNumber(0)
+3  CallMethod("push", 1)
+4  Pop
+5  LoadLocal(0)
+6  PushNumber(2)
+7  Binary(Multiply)
+8  Return
+9  PushUndefined
+10  Return
+code 8 (main): frame 10, arguments Each(0), entry [FreshBox(0), FreshBox(1), FreshBox(2), FreshBox(3), FreshBox(4), FreshBox(5), FreshBox(6), FreshBox(7), FreshBox(8), FreshBox(9)]
+0  PushNumber(5)
+1  PushNumber(6)
+2  PushNumber(7)
+3  MakeArray(3)
+4  SetBoxed(0)
+5  LoadBuiltin(0)
+6  MethodLookup("log")
+7  LoadBoxed(0, "g")
+8  MethodLookup("findIndex")
+9  MakeClosure(0, [0])
+10  CallMethod("findIndex", 1)
+11  CallMethod("log", 1)
+12  Pop
+13  PushNumber(5)
+14  PushNumber(6)
+15  PushNumber(7)
+16  MakeArray(3)
+17  SetBoxed(1)
+18  MakeArray(0)
+19  SetBoxed(2)
+20  LoadBuiltin(0)
+21  MethodLookup("log")
+22  LoadBoxed(1, "f")
+23  MethodLookup("find")
+24  MakeClosure(1, [1, 2])
+25  CallMethod("find", 1)
+26  LoadBoxed(2, "seen")
+27  CallMethod("log", 2)
+28  Pop
+29  PushNumber(5)
+30  PushNumber(6)
+31  PushNumber(7)
+32  PushNumber(8)
+33  MakeArray(4)
+34  SetBoxed(3)
+35  MakeArray(0)
+36  SetBoxed(4)
+37  LoadBuiltin(0)
+38  MethodLookup("log")
+39  LoadBoxed(3, "fl")
+40  MethodLookup("findLast")
+41  MakeClosure(2, [3, 4])
+42  CallMethod("findLast", 1)
+43  LoadBoxed(4, "backSeen")
+44  CallMethod("log", 2)
+45  Pop
+46  PushNumber(5)
+47  PushNumber(6)
+48  PushNumber(7)
+49  PushNumber(8)
+50  MakeArray(4)
+51  SetBoxed(5)
+52  LoadBuiltin(0)
+53  MethodLookup("log")
+54  LoadBoxed(5, "fli")
+55  MethodLookup("findLastIndex")
+56  MakeClosure(3, [5])
+57  CallMethod("findLastIndex", 1)
+58  CallMethod("log", 1)
+59  Pop
+60  PushNumber(1)
+61  PushNumber(2)
+62  PushNumber(3)
+63  PushNumber(4)
+64  PushNumber(5)
+65  MakeArray(5)
+66  SetBoxed(6)
+67  LoadBuiltin(0)
+68  MethodLookup("log")
+69  LoadBoxed(6, "r")
+70  MethodLookup("reduceRight")
+71  MakeClosure(4, [6])
+72  CallMethod("reduceRight", 1)
+73  CallMethod("log", 1)
+74  Pop
+75  PushNumber(1)
+76  PushNumber(2)
+77  PushNumber(3)
+78  PushNumber(4)
+79  PushNumber(5)
+80  MakeArray(5)
+81  SetBoxed(7)
+82  LoadBuiltin(0)
+83  MethodLookup("log")
+84  LoadBoxed(7, "rr")
+85  MethodLookup("reduceRight")
+86  MakeClosure(5, [7])
+87  PushText("start")
+88  CallMethod("reduceRight", 2)
+89  CallMethod("log", 1)
+90  Pop
+91  PushNumber(1)
+92  PushNumber(2)
+93  PushNumber(3)
+94  PushNumber(4)
+95  PushNumber(5)
+96  MakeArray(5)
+97  SetBoxed(8)
+98  LoadBuiltin(0)
+99  MethodLookup("log")
+100  LoadBoxed(8, "rf")
+101  MethodLookup("reduce")
+102  MakeClosure(6, [8])
+103  PushText("start")
+104  CallMethod("reduce", 2)
+105  CallMethod("log", 1)
+106  Pop
+107  PushNumber(1)
+108  PushNumber(2)
+109  PushNumber(3)
+110  MakeArray(3)
+111  SetBoxed(9)
+112  LoadBuiltin(0)
+113  MethodLookup("log")
+114  LoadBoxed(9, "m")
+115  MethodLookup("map")
+116  MakeClosure(7, [9])
+117  CallMethod("map", 1)
+118  LoadBoxed(9, "m")
+119  GetProperty("length")
+120  CallMethod("log", 2)
+121  Pop
+122  Finish
+[exit 0]

@@ -1,0 +1,2 @@
+js: unsupported: circle(x, y, r) of anything but numbers (line 2)
+[exit 1]

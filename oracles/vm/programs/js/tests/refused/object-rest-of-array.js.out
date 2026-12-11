@@ -1,0 +1,2 @@
+js: unsupported: `...rest` of anything but a plain object (line 2)
+[exit 1]

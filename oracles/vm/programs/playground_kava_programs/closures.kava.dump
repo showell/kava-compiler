@@ -1,0 +1,88 @@
+code 0: frame 1, arguments Each(0), entry [CapturedBox(0, 0)]
+0  UpdateBoxed(0, "count", Mutable, 1, Prefix)
+1  Return
+2  PushUndefined
+3  Return
+code 1: frame 1, arguments Each(0), entry [CapturedBox(0, 0)]
+0  LoadBoxed(0, "count")
+1  Return
+2  PushUndefined
+3  Return
+code 2: frame 1, arguments Each(0), entry [FreshBox(0)]
+0  PushNumber(0)
+1  SetBoxed(0)
+2  NewObject
+3  MakeClosure(0, [0])
+4  SetField("up")
+5  MakeClosure(1, [0])
+6  SetField("get")
+7  Return
+8  PushUndefined
+9  Return
+code 3: frame 1, arguments Each(0), entry [CapturedBox(0, 0)]
+0  LoadBoxed(0, "i")
+1  LoadBoxed(0, "i")
+2  Binary(Multiply)
+3  Return
+4  PushUndefined
+5  Return
+code 4: frame 1, arguments Each(1), entry []
+0  LoadLocal(0)
+1  Call(0, "f")
+2  Return
+3  PushUndefined
+4  Return
+code 5 (main): frame 4, arguments Each(0), entry [FreshBox(0), FreshBox(1), FreshBox(2)]
+0  MakeClosure(2, [])
+1  SetBoxed(0)
+2  LoadBoxed(0, "counter")
+3  Call(0, "counter")
+4  SetBoxed(1)
+5  LoadBoxed(1, "c")
+6  MethodLookup("up")
+7  CallMethod("up", 0)
+8  Pop
+9  LoadBoxed(1, "c")
+10  MethodLookup("up")
+11  CallMethod("up", 0)
+12  Pop
+13  LoadBoxed(1, "c")
+14  MethodLookup("up")
+15  CallMethod("up", 0)
+16  Pop
+17  LoadBuiltin(0)
+18  MethodLookup("log")
+19  PushText("count:")
+20  LoadBoxed(1, "c")
+21  MethodLookup("get")
+22  CallMethod("get", 0)
+23  CallMethod("log", 2)
+24  Pop
+25  MakeArray(0)
+26  SetBoxed(2)
+27  NewBox(3)
+28  PushNumber(0)
+29  SetBoxed(3)
+30  LoadBoxed(3, "i")
+31  PushNumber(4)
+32  Binary(Less)
+33  JumpIfFalse(9)
+34  LoadBoxed(2, "fs")
+35  MethodLookup("push")
+36  MakeClosure(3, [3])
+37  CallMethod("push", 1)
+38  Pop
+39  CopyBox(3)
+40  UpdateBoxed(3, "i", Mutable, 1, Postfix)
+41  Pop
+42  Loop(13)
+43  LoadBuiltin(0)
+44  MethodLookup("log")
+45  LoadBoxed(2, "fs")
+46  MethodLookup("map")
+47  MakeClosure(4, [])
+48  CallMethod("map", 1)
+49  CallMethod("log", 1)
+50  Pop
+51  Finish
+[exit 0]

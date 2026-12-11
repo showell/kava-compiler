@@ -1,0 +1,8 @@
+the program's end comes first; object
+at 1, its delay 0
+at 1, its delay left out
+at 100
+at 200, set first
+at 200, set second
+at 300
+[exit 0]

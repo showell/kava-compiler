@@ -1,0 +1,473 @@
+code 0: frame 2, arguments Each(1), entry [CapturedBox(1, 0)]
+0  LoadBoxed(1, "seen")
+1  MethodLookup("push")
+2  LoadLocal(0)
+3  CallMethod("push", 1)
+4  Pop
+5  LoadLocal(0)
+6  GetProperty("length")
+7  Return
+8  PushUndefined
+9  Return
+code 1: frame 3, arguments Each(1), entry [CapturedBox(1, 0), CapturedBox(2, 1)]
+0  LoadBoxed(1, "cache")
+1  LoadLocal(0)
+2  DuplicatePair
+3  GetIndex
+4  SkipIfDefined(5)
+5  LoadBoxed(2, "measured")
+6  LoadLocal(0)
+7  Call(1, "measured")
+8  SetIndex
+9  Jump(2)
+10  Nip
+11  Nip
+12  Return
+13  PushUndefined
+14  Return
+code 2: frame 1, arguments Each(1), entry []
+0  NewObject
+1  LoadLocal(0)
+2  SpreadFields
+3  LoadLocal(0)
+4  GetProperty("count")
+5  SkipIfDefined(1)
+6  PushNumber(0)
+7  PushNumber(1)
+8  Binary(Add)
+9  SetField("count")
+10  Return
+11  PushUndefined
+12  Return
+code 3: frame 0, arguments Each(0), entry []
+0  PushText("hi")
+1  Return
+2  PushUndefined
+3  Return
+code 4: frame 1, arguments Each(1), entry []
+0  LoadLocal(0)
+1  PushNumber(2)
+2  Binary(Multiply)
+3  Return
+4  PushUndefined
+5  Return
+code 5: frame 1, arguments Each(0), entry [CapturedBox(0, 0)]
+0  UpdateBoxed(0, "calls", Mutable, 1, Prefix)
+1  Return
+2  PushUndefined
+3  Return
+code 6: frame 0, arguments Each(0), entry []
+0  PushUndefined
+1  Return
+code 7 (main): frame 24, arguments Each(0), entry [FreshBox(0), FreshBox(1), FreshBox(2), FreshBox(3), FreshBox(4), FreshBox(5), FreshBox(6), FreshBox(7), FreshBox(8), FreshBox(9), FreshBox(10), FreshBox(11), FreshBox(12), FreshBox(13), FreshBox(14), FreshBox(15), FreshBox(16), FreshBox(17), FreshBox(18), FreshBox(19), FreshBox(20), FreshBox(21)]
+0  MakeClosure(0, [16])
+1  SetBoxed(18)
+2  MakeClosure(1, [17, 18])
+3  SetBoxed(19)
+4  NewObject
+5  PushNumber(1)
+6  SetField("a")
+7  PushNumber(2)
+8  SetField("b")
+9  SetBoxed(0)
+10  NewObject
+11  LoadBoxed(0, "base")
+12  SpreadFields
+13  PushNumber(20)
+14  SetField("b")
+15  PushNumber(3)
+16  SetField("c")
+17  NewObject
+18  PushNumber(4)
+19  SetField("d")
+20  SpreadFields
+21  SetBoxed(1)
+22  LoadBuiltin(0)
+23  MethodLookup("log")
+24  LoadBoxed(1, "merged")
+25  LoadBoxed(0, "base")
+26  CallMethod("log", 2)
+27  Pop
+28  LoadBuiltin(0)
+29  MethodLookup("log")
+30  NewObject
+31  PushNumber(10)
+32  PushNumber(20)
+33  MakeArray(2)
+34  SpreadFields
+35  NewObject
+36  PushText("hi")
+37  SpreadFields
+38  NewObject
+39  PushNull
+40  SpreadFields
+41  PushUndefined
+42  SpreadFields
+43  PushNumber(5)
+44  SpreadFields
+45  PushBoolean(True)
+46  SpreadFields
+47  CallMethod("log", 3)
+48  Pop
+49  LoadBuiltin(0)
+50  MethodLookup("log")
+51  NewObject
+52  PushNumber(0)
+53  SetField("z")
+54  PushText("two")
+55  SetField("2")
+56  NewObject
+57  PushText("one")
+58  SetField("1")
+59  PushNumber(9)
+60  SetField("y")
+61  SpreadFields
+62  CallMethod("log", 1)
+63  Pop
+64  NewObject
+65  LoadBoxed(0, "base")
+66  SpreadFields
+67  SetBoxed(2)
+68  LoadBoxed(2, "copy")
+69  PushNumber(100)
+70  SetProperty("a")
+71  Pop
+72  LoadBuiltin(0)
+73  MethodLookup("log")
+74  LoadBoxed(2, "copy")
+75  GetProperty("a")
+76  LoadBoxed(0, "base")
+77  GetProperty("a")
+78  CallMethod("log", 2)
+79  Pop
+80  MakeClosure(2, [])
+81  SetBoxed(3)
+82  LoadBuiltin(0)
+83  MethodLookup("log")
+84  LoadBoxed(3, "counted")
+85  LoadBoxed(3, "counted")
+86  NewObject
+87  PushText("n")
+88  SetField("name")
+89  Call(1, "counted")
+90  Call(1, "counted")
+91  CallMethod("log", 1)
+92  Pop
+93  NewObject
+94  PushText("ann")
+95  SetField("name")
+96  NewObject
+97  PushText("paris")
+98  SetField("city")
+99  SetField("address")
+100  PushText("x")
+101  MakeArray(1)
+102  SetField("tags")
+103  MakeClosure(3, [])
+104  SetField("greet")
+105  SetBoxed(4)
+106  PushNull
+107  SetBoxed(5)
+108  LoadBuiltin(0)
+109  MethodLookup("log")
+110  LoadBoxed(4, "user")
+111  ShortIfNullish(1)
+112  GetProperty("name")
+113  LoadBoxed(4, "user")
+114  GetProperty("address")
+115  ShortIfNullish(1)
+116  GetProperty("city")
+117  LoadBoxed(4, "user")
+118  GetProperty("phone")
+119  ShortIfNullish(1)
+120  GetProperty("number")
+121  LoadBoxed(5, "nobody")
+122  ShortIfNullish(1)
+123  GetProperty("name")
+124  CallMethod("log", 4)
+125  Pop
+126  LoadBuiltin(0)
+127  MethodLookup("log")
+128  LoadBoxed(4, "user")
+129  ShortIfNullish(2)
+130  PushText("name")
+131  GetIndex
+132  LoadBoxed(5, "nobody")
+133  ShortIfNullish(2)
+134  PushText("name")
+135  GetIndex
+136  LoadBoxed(4, "user")
+137  GetProperty("tags")
+138  ShortIfNullish(2)
+139  PushNumber(0)
+140  GetIndex
+141  LoadBoxed(4, "user")
+142  GetProperty("tags")
+143  ShortIfNullish(2)
+144  PushNumber(5)
+145  GetIndex
+146  CallMethod("log", 4)
+147  Pop
+148  LoadBuiltin(0)
+149  MethodLookup("log")
+150  LoadBoxed(4, "user")
+151  GetProperty("greet")
+152  ShortIfNullish(1)
+153  Call(0, "user.greet")
+154  LoadBoxed(4, "user")
+155  GetProperty("missing")
+156  ShortIfNullish(1)
+157  Call(0, "user.missing")
+158  LoadBoxed(5, "nobody")
+159  ShortIfNullish(2)
+160  MethodLookup("greet")
+161  CallMethod("greet", 0)
+162  LoadBoxed(4, "user")
+163  ShortIfNullish(2)
+164  MethodLookup("greet")
+165  CallMethod("greet", 0)
+166  CallMethod("log", 4)
+167  Pop
+168  LoadBuiltin(0)
+169  MethodLookup("log")
+170  LoadBoxed(5, "nobody")
+171  ShortIfNullish(4)
+172  GetProperty("a")
+173  GetProperty("b")
+174  GetProperty("c")
+175  GetProperty("d")
+176  LoadBoxed(4, "user")
+177  GetProperty("phone")
+178  ShortIfNullish(3)
+179  GetProperty("a")
+180  GetProperty("b")
+181  GetProperty("c")
+182  CallMethod("log", 2)
+183  Pop
+184  PushUndefined
+185  SetBoxed(6)
+186  LoadBuiltin(0)
+187  MethodLookup("log")
+188  LoadBoxed(6, "maybe")
+189  ShortIfNullish(1)
+190  Call(0, "maybe")
+191  LoadBoxed(6, "maybe")
+192  ShortIfNullish(1)
+193  GetProperty("x")
+194  Unary(TypeOf)
+195  CallMethod("log", 2)
+196  Pop
+197  PushNumber(1)
+198  PushNumber(2)
+199  PushNumber(3)
+200  MakeArray(3)
+201  SetBoxed(7)
+202  LoadBuiltin(0)
+203  MethodLookup("log")
+204  LoadBoxed(7, "list")
+205  ShortIfNullish(3)
+206  MethodLookup("map")
+207  MakeClosure(4, [])
+208  CallMethod("map", 1)
+209  LoadBoxed(7, "list")
+210  ShortIfNullish(1)
+211  GetProperty("length")
+212  PushText("word")
+213  ShortIfNullish(1)
+214  GetProperty("length")
+215  CallMethod("log", 3)
+216  Pop
+217  PushNumber(0)
+218  SetBoxed(8)
+219  MakeClosure(5, [8])
+220  SetBoxed(9)
+221  LoadBoxed(5, "nobody")
+222  ShortIfNullish(3)
+223  LoadBoxed(9, "counter")
+224  Call(0, "counter")
+225  GetIndex
+226  Pop
+227  LoadBuiltin(0)
+228  MethodLookup("log")
+229  LoadBoxed(8, "calls")
+230  CallMethod("log", 1)
+231  Pop
+232  LoadBuiltin(0)
+233  MethodLookup("log")
+234  LoadBoxed(5, "nobody")
+235  ShortIfNullish(1)
+236  GetProperty("a")
+237  SkipIfDefined(1)
+238  PushText("fallback")
+239  CallMethod("log", 1)
+240  Pop
+241  PushNull
+242  SetBoxed(10)
+243  LoadBoxed(10, "x")
+244  SkipIfDefined(2)
+245  PushText("set")
+246  StoreBoxed(10, "x", Mutable)
+247  Pop
+248  LoadBoxed(10, "x")
+249  SkipIfDefined(2)
+250  PushText("not again")
+251  StoreBoxed(10, "x", Mutable)
+252  Pop
+253  LoadBuiltin(0)
+254  MethodLookup("log")
+255  LoadBoxed(10, "x")
+256  CallMethod("log", 1)
+257  Pop
+258  PushNumber(0)
+259  SetBoxed(11)
+260  LoadBoxed(11, "y")
+261  SkipIfTruthy(2)
+262  PushNumber(5)
+263  StoreBoxed(11, "y", Mutable)
+264  Pop
+265  PushNumber(1)
+266  SetBoxed(12)
+267  LoadBoxed(12, "z")
+268  SkipIfTruthy(2)
+269  PushNumber(99)
+270  StoreBoxed(12, "z", Mutable)
+271  Pop
+272  LoadBuiltin(0)
+273  MethodLookup("log")
+274  LoadBoxed(11, "y")
+275  LoadBoxed(12, "z")
+276  CallMethod("log", 2)
+277  Pop
+278  PushNumber(1)
+279  SetBoxed(13)
+280  LoadBoxed(13, "w")
+281  SkipIfFalsy(2)
+282  PushNumber(7)
+283  StoreBoxed(13, "w", Mutable)
+284  Pop
+285  PushNumber(0)
+286  SetBoxed(14)
+287  LoadBoxed(14, "v")
+288  SkipIfFalsy(2)
+289  PushNumber(7)
+290  StoreBoxed(14, "v", Mutable)
+291  Pop
+292  LoadBuiltin(0)
+293  MethodLookup("log")
+294  LoadBoxed(13, "w")
+295  LoadBoxed(14, "v")
+296  CallMethod("log", 2)
+297  Pop
+298  NewObject
+299  PushNumber(0)
+300  SetField("size")
+301  SetBoxed(15)
+302  LoadBoxed(15, "opts")
+303  Duplicate
+304  GetProperty("size")
+305  SkipIfTruthy(3)
+306  PushNumber(10)
+307  SetProperty("size")
+308  Jump(1)
+309  Nip
+310  Pop
+311  LoadBoxed(15, "opts")
+312  Duplicate
+313  GetProperty("color")
+314  SkipIfDefined(3)
+315  PushText("red")
+316  SetProperty("color")
+317  Jump(1)
+318  Nip
+319  Pop
+320  LoadBoxed(15, "opts")
+321  Duplicate
+322  GetProperty("color")
+323  SkipIfDefined(3)
+324  PushText("blue")
+325  SetProperty("color")
+326  Jump(1)
+327  Nip
+328  Pop
+329  LoadBoxed(15, "opts")
+330  PushText("size")
+331  DuplicatePair
+332  GetIndex
+333  SkipIfFalsy(6)
+334  LoadBoxed(15, "opts")
+335  GetProperty("size")
+336  PushNumber(2)
+337  Binary(Multiply)
+338  SetIndex
+339  Jump(2)
+340  Nip
+341  Nip
+342  Pop
+343  LoadBuiltin(0)
+344  MethodLookup("log")
+345  LoadBoxed(15, "opts")
+346  CallMethod("log", 1)
+347  Pop
+348  MakeArray(0)
+349  SetBoxed(16)
+350  NewObject
+351  SetBoxed(17)
+352  LoadBuiltin(0)
+353  MethodLookup("log")
+354  LoadBoxed(19, "memo")
+355  PushText("abc")
+356  Call(1, "memo")
+357  LoadBoxed(19, "memo")
+358  PushText("abc")
+359  Call(1, "memo")
+360  LoadBoxed(19, "memo")
+361  PushText("de")
+362  Call(1, "memo")
+363  LoadBoxed(16, "seen")
+364  CallMethod("log", 4)
+365  Pop
+366  PushNull
+367  SetBoxed(20)
+368  PushUndefined
+369  SetBoxed(21)
+370  LoadBoxed(21, "named")
+371  SkipIfTruthy(2)
+372  MakeClosure(6, [])
+373  StoreBoxed(21, "named", Mutable)
+374  Pop
+375  LoadBuiltin(0)
+376  MethodLookup("log")
+377  LoadBoxed(21, "named")
+378  CallMethod("log", 1)
+379  Pop
+380  EnterTry(19, Catching)
+381  PushNumber(1)
+382  SetLocal(22)
+383  LoadLocal(22)
+384  SkipIfTruthy(2)
+385  PushNumber(2)
+386  ThrowConstant
+387  Pop
+388  LoadBuiltin(0)
+389  MethodLookup("log")
+390  PushText("no write, so no error")
+391  CallMethod("log", 1)
+392  Pop
+393  LoadLocal(22)
+394  SkipIfFalsy(2)
+395  PushNumber(2)
+396  ThrowConstant
+397  Pop
+398  LeaveTry
+399  Jump(9)
+400  SetLocal(23)
+401  LoadBuiltin(0)
+402  MethodLookup("log")
+403  LoadLocal(23)
+404  GetProperty("name")
+405  LoadLocal(23)
+406  GetProperty("message")
+407  CallMethod("log", 2)
+408  Pop
+409  Finish
+[exit 0]

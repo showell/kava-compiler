@@ -1,0 +1,53 @@
+code 0 (main): frame 0, arguments Each(0), entry []
+0  LoadBuiltin(0)
+1  MethodLookup("log")
+2  PushText("plain")
+3  PushText("it's")
+4  PushText("say \"hi\"")
+5  PushText("both ' and \"")
+6  PushText("tab	here")
+7  PushText("new
+line")
+8  PushText("back\\slash")
+9  MakeArray(7)
+10  CallMethod("log", 1)
+11  Pop
+12  LoadBuiltin(0)
+13  MethodLookup("log")
+14  NewObject
+15  PushNumber(1)
+16  SetField("key-with-dash")
+17  PushNumber(2)
+18  SetField("valid_name")
+19  PushNumber(3)
+20  SetField("$dollar")
+21  PushNumber(4)
+22  SetField("1")
+23  PushNumber(5)
+24  SetField("01")
+25  PushNumber(6)
+26  SetField("")
+27  CallMethod("log", 1)
+28  Pop
+29  LoadBuiltin(0)
+30  MethodLookup("log")
+31  PushText("a very long string that goes on and on and on, well past the line's width of eighty columns")
+32  MakeArray(1)
+33  CallMethod("log", 1)
+34  Pop
+35  LoadBuiltin(0)
+36  MethodLookup("log")
+37  NewObject
+38  PushText("first line
+second line
+third line, which is long enough to make the whole thing wrap around")
+39  SetField("text")
+40  CallMethod("log", 1)
+41  Pop
+42  LoadBuiltin(0)
+43  MethodLookup("log")
+44  PushText("top level strings print raw: it's \"quoted\"")
+45  CallMethod("log", 1)
+46  Pop
+47  Finish
+[exit 0]

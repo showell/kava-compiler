@@ -1,0 +1,15 @@
+code 0 (main): frame 0, arguments Each(0), entry []
+0  LoadBuiltin(0)
+1  MethodLookup("log")
+2  PushNumber(1)
+3  Unary(BitNot)
+4  CallMethod("log", 1)
+5  Pop
+6  LoadBuiltin(0)
+7  MethodLookup("log")
+8  PushBoolean(True)
+9  Unary(BitNot)
+10  CallMethod("log", 1)
+11  Pop
+12  Finish
+[exit 0]

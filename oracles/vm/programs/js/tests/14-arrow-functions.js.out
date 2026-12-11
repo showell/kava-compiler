@@ -1,0 +1,4 @@
+49 5 42 11 one
+[Function: square] [Function: add] [Function (anonymous)] [Function: named] [Function (anonymous)]
+6 { f: [Function: f], g: [Function: g], h: [Function: h] }
+[exit 0]

@@ -1,0 +1,38 @@
+code 0: frame 2, arguments Each(2), entry []
+0  LoadLocal(0)
+1  LoadLocal(1)
+2  GetIndex
+3  GetProperty("value")
+4  Return
+5  PushUndefined
+6  Return
+code 1 (main): frame 1, arguments Each(0), entry [FreshBox(0)]
+0  MakeClosure(0, [])
+1  SetBoxed(0)
+2  LoadBuiltin(0)
+3  MethodLookup("log")
+4  LoadBoxed(0, "lookup")
+5  NewObject
+6  NewObject
+7  PushNumber(1)
+8  SetField("value")
+9  SetField("a")
+10  PushText("a")
+11  Call(2, "lookup")
+12  CallMethod("log", 1)
+13  Pop
+14  LoadBuiltin(0)
+15  MethodLookup("log")
+16  LoadBoxed(0, "lookup")
+17  NewObject
+18  PushText("b")
+19  Call(2, "lookup")
+20  CallMethod("log", 1)
+21  Pop
+22  LoadBuiltin(0)
+23  MethodLookup("log")
+24  PushText("never printed")
+25  CallMethod("log", 1)
+26  Pop
+27  Finish
+[exit 0]

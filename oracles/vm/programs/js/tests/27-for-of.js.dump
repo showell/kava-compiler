@@ -1,0 +1,122 @@
+code 0: frame 1, arguments Each(0), entry [CapturedBox(0, 0)]
+0  LoadBoxed(0, "name")
+1  Return
+2  PushUndefined
+3  Return
+code 1 (main): frame 17, arguments Each(0), entry [FreshBox(0), FreshBox(1)]
+0  PushNumber(1)
+1  PushNumber(2)
+2  PushNumber(3)
+3  MakeArray(3)
+4  IterStart
+5  SetLocal(2)
+6  PushNumber(0)
+7  SetLocal(3)
+8  IterNext(2, 7)
+9  SetLocal(4)
+10  LoadBuiltin(0)
+11  MethodLookup("log")
+12  LoadLocal(4)
+13  CallMethod("log", 1)
+14  Pop
+15  Loop(8)
+16  PushText("hey")
+17  IterStart
+18  SetLocal(5)
+19  PushNumber(0)
+20  SetLocal(6)
+21  IterNext(5, 7)
+22  SetLocal(7)
+23  LoadBuiltin(0)
+24  MethodLookup("log")
+25  LoadLocal(7)
+26  CallMethod("log", 1)
+27  Pop
+28  Loop(8)
+29  PushNumber(1)
+30  MakeArray(1)
+31  SetBoxed(0)
+32  LoadBoxed(0, "grow")
+33  IterStart
+34  SetLocal(8)
+35  PushNumber(0)
+36  SetLocal(9)
+37  IterNext(8, 13)
+38  SetLocal(10)
+39  LoadLocal(10)
+40  PushNumber(5)
+41  Binary(Less)
+42  JumpIfFalse(7)
+43  LoadBoxed(0, "grow")
+44  MethodLookup("push")
+45  LoadLocal(10)
+46  PushNumber(1)
+47  Binary(Add)
+48  CallMethod("push", 1)
+49  Pop
+50  Loop(14)
+51  LoadBuiltin(0)
+52  MethodLookup("log")
+53  LoadBoxed(0, "grow")
+54  CallMethod("log", 1)
+55  Pop
+56  MakeArray(0)
+57  SetBoxed(1)
+58  PushText("a")
+59  PushText("b")
+60  MakeArray(2)
+61  IterStart
+62  SetLocal(11)
+63  PushNumber(0)
+64  SetLocal(12)
+65  IterNext(11, 8)
+66  NewBox(13)
+67  SetBoxed(13)
+68  LoadBoxed(1, "fs")
+69  MethodLookup("push")
+70  MakeClosure(0, [13])
+71  CallMethod("push", 1)
+72  Pop
+73  Loop(9)
+74  LoadBuiltin(0)
+75  MethodLookup("log")
+76  LoadBoxed(1, "fs")
+77  Duplicate
+78  PushNumber(0)
+79  GetIndex
+80  CallIndexed(0)
+81  LoadBoxed(1, "fs")
+82  Duplicate
+83  PushNumber(1)
+84  GetIndex
+85  CallIndexed(0)
+86  CallMethod("log", 2)
+87  Pop
+88  PushNumber(1)
+89  PushNumber(2)
+90  PushNumber(3)
+91  MakeArray(3)
+92  IterStart
+93  SetLocal(14)
+94  PushNumber(0)
+95  SetLocal(15)
+96  IterNext(14, 17)
+97  SetLocal(16)
+98  LoadLocal(16)
+99  PushNumber(10)
+100  Binary(Multiply)
+101  StoreLocal(16)
+102  Pop
+103  LoadLocal(16)
+104  PushNumber(20)
+105  Binary(StrictEqual)
+106  JumpIfFalse(1)
+107  Loop(12)
+108  LoadBuiltin(0)
+109  MethodLookup("log")
+110  LoadLocal(16)
+111  CallMethod("log", 1)
+112  Pop
+113  Loop(18)
+114  Finish
+[exit 0]

@@ -1,0 +1,31 @@
+code 0: frame 0, arguments Each(0), entry []
+0  PushText("b")
+1  Return
+2  PushUndefined
+3  Return
+code 1: frame 0, arguments Each(0), entry []
+0  PushText("a")
+1  Return
+2  PushUndefined
+3  Return
+code 2 (main): frame 2, arguments Each(0), entry [FreshBox(0), FreshBox(1)]
+0  NewObject
+1  MakeClosure(0, [])
+2  SetField("toString")
+3  SetBoxed(0)
+4  NewObject
+5  MakeClosure(1, [])
+6  SetField("toString")
+7  SetBoxed(1)
+8  LoadBuiltin(0)
+9  MethodLookup("log")
+10  LoadBoxed(0, "b")
+11  LoadBoxed(1, "a")
+12  MakeArray(2)
+13  MethodLookup("sort")
+14  CallMethod("sort", 0)
+15  GetProperty("length")
+16  CallMethod("log", 1)
+17  Pop
+18  Finish
+[exit 0]

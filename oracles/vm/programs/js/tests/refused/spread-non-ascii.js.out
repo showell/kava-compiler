@@ -1,0 +1,2 @@
+js: unsupported: spreading a string with non-ASCII text into an object (line 2)
+[exit 1]

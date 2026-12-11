@@ -64,6 +64,28 @@ section 3): what kava writes for each KavaScript program. Written by
   `-refusal`, `found-found` and `found-refused` per step), the digest of
   `middle/programs/`, the watched folders and the sources.
 
+## The VM's oracles (`vm/`)
+
+The proof for the port of the bytecode compiler and VM (docs/VM.md,
+section 3): what roc-js-interpreter's js-vm, js-canvas and js-dump print.
+Written by `scripts/refresh_vm_oracles.shale`; never edited by hand;
+checked by `scripts/vm_oracles_gate.shale` (gate 3). Each output is what
+the command printed, then a line `[exit <code>]`.
+
+- `vm/programs/` mirrors roc-js-interpreter's folders. The console inputs
+  are js/tests/*.js, js/tests/refused/*.js, the playground's console
+  programs, and its kava programs as kava strips them
+  (`<name>.kava.strip.js`, from `middle/`); beside each, `.out` (js-vm),
+  `.counts` and `.every.counts` (js-vm's `--counts` line, on the doubling
+  schedule and collecting at every allocation; `none` for a program that
+  never runs) and `.dump` (js-dump's bytecode, or the refusal).
+- The canvas inputs are the playground's canvas programs, each with
+  `.log`, js-canvas's log at `vm/goldens.txt`'s frames, keys and clicks
+  (equal to roc-js-interpreter's golden, which the refresh checks), and
+  js/tests/canvas_rails, each with its `.log` at 3 frames.
+- `vm/MANIFEST` names the commit, the three builds, the counts, the digest
+  of `vm/programs/`, the watched files and the sources.
+
 Oracles for later layers come from small Roc apps in this repository
 (`oracles/roc/`) that import roc-js-interpreter's packages by path and
 print; kava's four modes above stay as they are (docs/PLAN.md).

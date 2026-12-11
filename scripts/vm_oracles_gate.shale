@@ -1,0 +1,198 @@
+-- budget: steps=300000000 reads=20000 read_bytes=1073741824 arena_bytes=1073741824
+-- scripts/vm_oracles_gate.shale: gate 3's checks of the VM's oracles
+-- (oracles/vm/, written by scripts/refresh_vm_oracles.shale; docs/VM.md,
+-- section 3). gates.shale runs it; from the repository's root:
+--
+--   shale scripts/vm_oracles_gate.shale
+--
+-- It needs `dune build` first (driver/oracle_digest.exe), and no
+-- roc-js-interpreter checkout but for the freshness line. Each check that
+-- fails stops the run; it prints one `ok   3 vm ...` line a check:
+--
+-- - digest: oracles/vm/programs is what the refresh wrote, its file count
+--   and digest the MANIFEST's, so nothing was edited, added or taken away
+--   by hand;
+-- - counts: every console input has exactly its `.out`, `.counts`,
+--   `.every.counts` and `.dump`, every canvas input its `.log`, and nothing
+--   else is there; each output ends `[exit <code>]`, each counts file is a
+--   counts line or `none`, `none` on both schedules or on neither; and the
+--   counts (inputs, outputs by exit code, dumps, counts lines, logs, rails)
+--   are the MANIFEST's;
+-- - refusals: each js/tests/refused program's `.out` is `js: ` and what its
+--   first line states (`// refused: <text>`) as its last line, exit 1, as
+--   js/oracle.shale holds js-vm to it; each canvas_rails program's `.log`
+--   ends `js: ` and its `// stops: <text>`, exit 1.
+--
+-- Then the freshness line, which never fails: whether a watched file (the
+-- MANIFEST's: js/roc, roc-version) or a source differs between the
+-- MANIFEST's commit and roc-js-interpreter's local master.
+
+const WHO = "scripts/vm_oracles_gate.shale"
+const SOURCE = "repos:roc-js-interpreter"
+const PROGRAMS = "oracles/vm/programs"
+const MANIFEST = "oracles/vm/MANIFEST"
+const CONSOLE_OUTPUTS = {".out", ".counts", ".every.counts", ".dump"}
+const COUNTS = "^js-vm: steps [0-9]+ cells [0-9]+ live [0-9]+ collections [0-9]+$"
+
+-- The MANIFEST's one-value line [name].
+function manifest_value(name)
+  for l in lines(read(MANIFEST)) do
+    local parts = split(l, "\t")
+    if parts[1] == name and #parts == 2 then return parts[2] end
+  end
+  fail(WHO .. ": " .. MANIFEST .. " has no " .. name .. " line")
+  return nil
+end
+
+function manifest_values(name)
+  local out = {}
+  for l in lines(read(MANIFEST)) do
+    local parts = split(l, "\t")
+    if parts[1] == name and #parts == 2 then push(out, parts[2]) end
+  end
+  return out
+end
+
+function check_digest()
+  local r = run({"dune", "exec", "--root", ".", "--no-build", "driver/oracle_digest.exe", "--", PROGRAMS}, {timeout_ms = 120000, tail = 5})
+  local m = re_find(r.out, "files (\\d+) under " .. PROGRAMS .. "; digest ([0-9a-f]+)")
+  if r.code ~= 0 or m == nil then
+    print(r.out)
+    fail(WHO .. ": 3 vm oracle digest failed")
+  end
+  if m.groups[1] ~= manifest_value("files") then
+    fail(WHO .. ": 3 vm oracle digest: " .. m.groups[1] .. " files under " .. PROGRAMS .. ", but " .. MANIFEST .. " says " .. manifest_value("files"))
+  end
+  if m.groups[2] ~= manifest_value("digest") then
+    fail(WHO .. ": 3 vm oracle digest: " .. PROGRAMS .. " differs from the refresh's (" .. MANIFEST .. "'s digest); a file was edited, added or taken away by hand: run scripts/refresh_vm_oracles.shale")
+  end
+  print("ok   3 vm oracle digest: " .. m.groups[1] .. " files as the refresh left them (" .. r.ms .. " ms)")
+  return nil
+end
+
+-- An output's exit code, from its last line `[exit <n>]`.
+function exit_of(path)
+  local all = lines(trim(read(path)))
+  local m = re_find(get(all, #all, ""), "^\\[exit ([01])\\]$")
+  if m == nil then fail(WHO .. ": 3 vm counts: " .. path .. " does not end `[exit 0]` or `[exit 1]`") end
+  return m.group
+end
+
+-- An output's last line before its `[exit <n>]`.
+function last_said(path)
+  local all = lines(trim(read(path)))
+  return get(all, #all - 1, "")
+end
+
+-- The inputs, by kind: console ones (with the four outputs) and canvas
+-- ones (with a log).
+function check_counts()
+  local files = {}
+  for p in glob(PROGRAMS .. "/**/*") do if not is_dir(p) then files[p] = true end end
+  local console = {}
+  local canvas = {}
+  for p in keys(files) do
+    if ends_with(p, ".dump") then push(console, sub(p, 1, #p - #".dump")) end
+    if ends_with(p, ".log") then push(canvas, sub(p, 1, #p - #".log")) end
+  end
+  local owned = {}
+  local c = {exit0 = 0, exit1 = 0, dumps = 0, dump_refused = 0, counted = 0, uncounted = 0, logs = 0, rails = 0}
+  for i in console do
+    if not has_key(files, i) then fail(WHO .. ": 3 vm counts: " .. i .. ".dump is no input's") end
+    owned[i] = true
+    for o in CONSOLE_OUTPUTS do
+      if not has_key(files, i .. o) then fail(WHO .. ": 3 vm counts: " .. i .. " has no " .. o) end
+      owned[i .. o] = true
+    end
+    if exit_of(i .. ".out") == "0" then c.exit0 = c.exit0 + 1 else c.exit1 = c.exit1 + 1 end
+    if exit_of(i .. ".dump") == "0" then c.dumps = c.dumps + 1 else c.dump_refused = c.dump_refused + 1 end
+    local a = trim(read(i .. ".counts"))
+    local b = trim(read(i .. ".every.counts"))
+    for line in {a, b} do
+      if line ~= "none" and re_find(line, COUNTS) == nil then fail(WHO .. ": 3 vm counts: " .. i .. "'s counts are `" .. line .. "`, no counts line") end
+    end
+    if (a == "none") ~= (b == "none") then fail(WHO .. ": 3 vm counts: " .. i .. " has a counts line on one schedule alone") end
+    if a == "none" then c.uncounted = c.uncounted + 1 else c.counted = c.counted + 1 end
+  end
+  for i in canvas do
+    if not has_key(files, i) then fail(WHO .. ": 3 vm counts: " .. i .. ".log is no input's") end
+    owned[i] = true
+    owned[i .. ".log"] = true
+    exit_of(i .. ".log")
+    if contains(i, "/canvas_rails/") then c.rails = c.rails + 1 else c.logs = c.logs + 1 end
+  end
+  local orphans = {}
+  for p in keys(files) do if not has_key(owned, p) then push(orphans, p) end end
+  if #orphans > 0 then fail(WHO .. ": 3 vm counts: files that are no input's or no input's oracle: " .. join(take(sort(orphans), 5), ", ")) end
+  local inputs = #console + #canvas
+  local want = {{"inputs", inputs}, {"out-exit-0", c.exit0}, {"out-exit-1", c.exit1}, {"dump-exit-0", c.dumps}, {"dump-exit-1", c.dump_refused},
+    {"counts", c.counted}, {"counts-none", c.uncounted}, {"logs", c.logs}, {"rails", c.rails}}
+  for w in want do
+    if tostring(w[2]) ~= manifest_value(w[1]) then fail(WHO .. ": 3 vm counts: " .. w[2] .. " " .. w[1] .. ", but " .. MANIFEST .. " says " .. manifest_value(w[1])) end
+  end
+  print("ok   3 vm counts: " .. inputs .. " inputs; " .. #console .. " console (" .. c.exit0 .. " exit 0, " .. c.exit1 .. " exit 1; " .. c.dumps .. " dumps, " .. c.dump_refused .. " refused; " .. c.counted .. " counted on both schedules), " .. c.logs .. " canvas logs, " .. c.rails .. " rails, as " .. MANIFEST .. " says")
+  return nil
+end
+
+-- What a program's first line states after [mark], or nil.
+function stated(path, mark)
+  local first = lines(read(path))[1]
+  if first == nil or not starts_with(first, mark) then return nil end
+  return sub(first, #mark + 1)
+end
+
+function check_refusals()
+  local wrong = {}
+  local refused = sort(glob(PROGRAMS .. "/js/tests/refused/*.js"))
+  for p in refused do
+    local why = stated(p, "// refused: ")
+    if why == nil then
+      push(wrong, p .. ": its first line states no refusal")
+    elseif exit_of(p .. ".out") ~= "1" or last_said(p .. ".out") ~= "js: " .. why then
+      push(wrong, p .. ".out: `" .. last_said(p .. ".out") .. "`, not `js: " .. why .. "` and exit 1")
+    end
+  end
+  local rails = sort(glob(PROGRAMS .. "/js/tests/canvas_rails/*.js"))
+  for p in rails do
+    local why = stated(p, "// stops: ")
+    if why == nil then
+      push(wrong, p .. ": its first line states no stop")
+    elseif exit_of(p .. ".log") ~= "1" or last_said(p .. ".log") ~= "js: " .. why then
+      push(wrong, p .. ".log: `" .. last_said(p .. ".log") .. "`, not `js: " .. why .. "` and exit 1")
+    end
+  end
+  if #refused == 0 or #rails == 0 then fail(WHO .. ": 3 vm refusals: no refused program or no rails program under " .. PROGRAMS) end
+  if #wrong > 0 then
+    for w in take(wrong, 10) do print(w) end
+    fail(WHO .. ": 3 vm refusals: " .. #wrong .. " oracles are not their program's stated refusal or stop")
+  end
+  print("ok   3 vm refusals: " .. #refused .. " refused programs and " .. #rails .. " rails, each oracle its own first line's refusal or stop")
+  return nil
+end
+
+function freshness()
+  if not exists(SOURCE .. "/roc-version") then
+    print("skip vm freshness: no roc-js-interpreter checkout at " .. SOURCE)
+    return nil
+  end
+  local commit = manifest_value("commit")
+  local argv = {"git", "diff", "--quiet", commit, "master", "--"}
+  for w in manifest_values("watched") do push(argv, w) end
+  for s in manifest_values("source") do push(argv, s) end
+  local master = run({"git", "rev-parse", "--short=8", "master"}, {cwd = SOURCE, timeout_ms = 30000, tail = 2})
+  local r = run(argv, {cwd = SOURCE, timeout_ms = 30000, tail = 5})
+  local which = "roc-js-interpreter's local master at " .. trim(master.out)
+  if r.code == 0 then
+    print("ok   vm oracles fresh: " .. which .. " has js/roc and the VM's corpus as at " .. sub(commit, 1, 8))
+  elseif r.code == 1 then
+    print("WARN js/roc or the VM's corpus moved: " .. which .. " differs from the VM oracles' " .. sub(commit, 1, 8) .. "; run scripts/refresh_vm_oracles.shale")
+  else
+    print("WARN vm freshness unknown: git diff " .. sub(commit, 1, 8) .. " master failed: " .. trim(r.out))
+  end
+  return nil
+end
+
+check_digest()
+check_counts()
+check_refusals()
+freshness()

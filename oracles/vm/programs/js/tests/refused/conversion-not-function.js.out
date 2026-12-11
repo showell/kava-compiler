@@ -1,0 +1,3 @@
+before
+js: unsupported: an object whose `toString` and `valueOf` give no primitive, where node throws "TypeError: Cannot convert object to primitive value" (line 6)
+[exit 1]

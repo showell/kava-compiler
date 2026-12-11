@@ -1,0 +1,116 @@
+code 0: frame 4, arguments Each(1), entry [CapturedBox(2, 0), CapturedBox(3, 1)]
+0  LoadBoxed(2, "cache")
+1  LoadLocal(0)
+2  GetIndex
+3  PushUndefined
+4  Binary(StrictNotEqual)
+5  JumpIfFalse(4)
+6  LoadBoxed(2, "cache")
+7  LoadLocal(0)
+8  GetIndex
+9  Return
+10  LoadBoxed(3, "f")
+11  LoadLocal(0)
+12  Call(1, "f")
+13  SetLocal(1)
+14  LoadBoxed(2, "cache")
+15  LoadLocal(0)
+16  LoadLocal(1)
+17  SetIndex
+18  Pop
+19  LoadLocal(1)
+20  Return
+21  PushUndefined
+22  Return
+code 1: frame 2, arguments Each(1), entry [FilledBox(0), FreshBox(1)]
+0  NewObject
+1  SetBoxed(1)
+2  MakeClosure(0, [1, 0])
+3  Return
+4  PushUndefined
+5  Return
+code 2: frame 4, arguments Each(1), entry [CapturedBox(2, 0), CapturedBox(3, 1)]
+0  LoadLocal(0)
+1  PushNumber(2)
+2  Binary(Less)
+3  JumpIfFalse(2)
+4  LoadLocal(0)
+5  Return
+6  LoadBoxed(2, "memo")
+7  LoadLocal(0)
+8  GetIndex
+9  PushUndefined
+10  Binary(StrictNotEqual)
+11  JumpIfFalse(4)
+12  LoadBoxed(2, "memo")
+13  LoadLocal(0)
+14  GetIndex
+15  Return
+16  LoadBoxed(3, "fib")
+17  LoadLocal(0)
+18  PushNumber(1)
+19  Binary(Subtract)
+20  Call(1, "fib")
+21  LoadBoxed(3, "fib")
+22  LoadLocal(0)
+23  PushNumber(2)
+24  Binary(Subtract)
+25  Call(1, "fib")
+26  Binary(Add)
+27  SetLocal(1)
+28  LoadBoxed(2, "memo")
+29  LoadLocal(0)
+30  LoadLocal(1)
+31  SetIndex
+32  Pop
+33  LoadLocal(1)
+34  Return
+35  PushUndefined
+36  Return
+code 3: frame 1, arguments Each(1), entry []
+0  LoadLocal(0)
+1  LoadLocal(0)
+2  Binary(Multiply)
+3  Return
+4  PushUndefined
+5  Return
+code 4 (main): frame 5, arguments Each(0), entry [FreshBox(0), FreshBox(1), FreshBox(2), FreshBox(3), FreshBox(4)]
+0  MakeClosure(1, [])
+1  SetBoxed(0)
+2  MakeClosure(2, [3, 4])
+3  SetBoxed(4)
+4  MakeClosure(3, [])
+5  SetBoxed(1)
+6  LoadBoxed(0, "memoize")
+7  LoadBoxed(1, "slowSquare")
+8  Call(1, "memoize")
+9  SetBoxed(2)
+10  LoadBuiltin(0)
+11  MethodLookup("log")
+12  LoadBoxed(2, "fast")
+13  PushNumber(9)
+14  Call(1, "fast")
+15  LoadBoxed(2, "fast")
+16  PushNumber(9)
+17  Call(1, "fast")
+18  LoadBoxed(2, "fast")
+19  PushNumber(12)
+20  Call(1, "fast")
+21  CallMethod("log", 3)
+22  Pop
+23  NewObject
+24  SetBoxed(3)
+25  LoadBuiltin(0)
+26  MethodLookup("log")
+27  LoadBoxed(4, "fib")
+28  PushNumber(90)
+29  Call(1, "fib")
+30  LoadBuiltin(2)
+31  MethodLookup("keys")
+32  LoadBoxed(3, "memo")
+33  CallMethod("keys", 1)
+34  GetProperty("length")
+35  CallMethod("log", 2)
+36  Pop
+37  Finish
+[exit 0]

@@ -1,0 +1,2 @@
+js: unsupported: an array with holes (a write past its end) (line 3)
+[exit 1]

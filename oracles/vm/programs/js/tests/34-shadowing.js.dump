@@ -1,0 +1,168 @@
+code 0: frame 1, arguments Each(0), entry [CapturedBox(0, 0)]
+0  LoadBoxed(0, "x")
+1  Return
+2  PushUndefined
+3  Return
+code 1: frame 3, arguments Each(1), entry [CapturedBox(1, 0), CapturedBox(2, 1)]
+0  LoadBoxed(1, "n")
+1  LoadBoxed(2, "k")
+2  Binary(Add)
+3  LoadLocal(0)
+4  Binary(Add)
+5  Return
+6  PushUndefined
+7  Return
+code 2: frame 3, arguments Each(1), entry [FilledBox(0), FreshBox(1), CapturedBox(2, 0)]
+0  MakeClosure(1, [2, 0])
+1  SetBoxed(1)
+2  LoadBoxed(1, "inner")
+3  PushNumber(1)
+4  Call(1, "inner")
+5  Return
+6  PushUndefined
+7  Return
+code 3: frame 2, arguments Each(1), entry [FilledBox(0), FreshBox(1)]
+0  MakeClosure(2, [0])
+1  SetBoxed(1)
+2  LoadBoxed(1, "add")
+3  PushNumber(10)
+4  Call(1, "add")
+5  Return
+6  PushUndefined
+7  Return
+code 4: frame 0, arguments Each(0), entry []
+0  PushText("the function")
+1  Return
+2  PushUndefined
+3  Return
+code 5: frame 1, arguments Each(1), entry [FilledBox(0)]
+0  MakeClosure(4, [])
+1  SetBoxed(0)
+2  LoadBoxed(0, "g")
+3  Call(0, "g")
+4  Return
+5  PushUndefined
+6  Return
+code 6: frame 2, arguments Each(0), entry [CapturedBox(0, 0), CapturedBox(1, 1)]
+0  PushText("")
+1  LoadBoxed(0, "x")
+2  TemplatePart(" ")
+3  LoadBoxed(1, "show")
+4  Unary(TypeOf)
+5  TemplatePart("")
+6  Return
+7  PushUndefined
+8  Return
+code 7: frame 0, arguments Each(0), entry []
+0  PushText("mine")
+1  Return
+2  PushUndefined
+3  Return
+code 8 (main): frame 15, arguments Each(0), entry [FreshBox(0), FreshBox(1), FreshBox(2), FreshBox(3), FreshBox(4), FreshBox(5)]
+0  MakeClosure(0, [0])
+1  SetBoxed(1)
+2  MakeClosure(3, [])
+3  SetBoxed(2)
+4  MakeClosure(5, [])
+5  SetBoxed(3)
+6  PushText("outer")
+7  SetBoxed(0)
+8  PushText("block")
+9  SetLocal(6)
+10  LoadBuiltin(0)
+11  MethodLookup("log")
+12  LoadLocal(6)
+13  LoadBoxed(1, "show")
+14  Call(0, "show")
+15  CallMethod("log", 2)
+16  Pop
+17  LoadLocal(6)
+18  PushText("!")
+19  Binary(Add)
+20  SetLocal(7)
+21  LoadBuiltin(0)
+22  MethodLookup("log")
+23  LoadLocal(7)
+24  CallMethod("log", 1)
+25  Pop
+26  NewBox(8)
+27  PushNumber(0)
+28  SetBoxed(8)
+29  LoadBoxed(8, "x")
+30  PushNumber(2)
+31  Binary(Less)
+32  JumpIfFalse(13)
+33  NewBox(9)
+34  MakeClosure(6, [8, 1])
+35  SetBoxed(9)
+36  LoadBuiltin(0)
+37  MethodLookup("log")
+38  LoadBoxed(9, "shown")
+39  Call(0, "shown")
+40  CallMethod("log", 1)
+41  Pop
+42  CopyBox(8)
+43  UpdateBoxed(8, "x", Mutable, 1, Postfix)
+44  Pop
+45  Loop(17)
+46  LoadBuiltin(0)
+47  MethodLookup("log")
+48  LoadBoxed(2, "later")
+49  PushNumber(4)
+50  Call(1, "later")
+51  CallMethod("log", 1)
+52  Pop
+53  LoadBuiltin(0)
+54  MethodLookup("log")
+55  LoadBoxed(3, "f")
+56  PushNumber(1)
+57  Call(1, "f")
+58  CallMethod("log", 1)
+59  Pop
+60  PushNumber(0)
+61  SetBoxed(4)
+62  PushNumber(1)
+63  PushNumber(2)
+64  PushNumber(3)
+65  MakeArray(3)
+66  IterStart
+67  SetLocal(10)
+68  PushNumber(0)
+69  SetLocal(11)
+70  IterNext(10, 9)
+71  SetLocal(12)
+72  LoadBoxed(4, "total")
+73  LoadLocal(12)
+74  Binary(Add)
+75  SetLocal(13)
+76  LoadLocal(13)
+77  StoreBoxed(4, "total", Mutable)
+78  Pop
+79  Loop(10)
+80  LoadBuiltin(0)
+81  MethodLookup("log")
+82  LoadBoxed(4, "total")
+83  LoadBoxed(0, "x")
+84  CallMethod("log", 2)
+85  Pop
+86  LoadBuiltin(1)
+87  MethodLookup("max")
+88  PushNumber(1)
+89  PushNumber(2)
+90  CallMethod("max", 2)
+91  SetBoxed(5)
+92  NewBox(14)
+93  NewObject
+94  MakeClosure(7, [])
+95  SetField("max")
+96  SetBoxed(14)
+97  LoadBuiltin(0)
+98  MethodLookup("log")
+99  LoadBoxed(14, "Math")
+100  MethodLookup("max")
+101  CallMethod("max", 0)
+102  LoadBoxed(5, "Math2")
+103  CallMethod("log", 2)
+104  Pop
+105  Finish
+[exit 0]

@@ -1,0 +1,2 @@
+js: unsupported: `var` (use `let` or `const`) (line 2, column 1)
+[exit 1]

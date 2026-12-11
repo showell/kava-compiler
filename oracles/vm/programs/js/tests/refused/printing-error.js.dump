@@ -1,0 +1,10 @@
+code 0 (main): frame 0, arguments Each(0), entry []
+0  LoadBuiltin(0)
+1  MethodLookup("log")
+2  LoadBuiltin(12)
+3  PushText("x")
+4  Construct(1)
+5  CallMethod("log", 1)
+6  Pop
+7  Finish
+[exit 0]

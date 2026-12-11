@@ -1,0 +1,2 @@
+js: SyntaxError: 'super' keyword unexpected here (line 4, column 12)
+[exit 1]

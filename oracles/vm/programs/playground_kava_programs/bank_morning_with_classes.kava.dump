@@ -1,0 +1,382 @@
+code 0: frame 2, arguments Each(2), entry []
+0  LoadLocal(0)
+1  Duplicate
+2  GetProperty("balance")
+3  LoadLocal(1)
+4  Binary(Add)
+5  SetProperty("balance")
+6  Pop
+7  LoadLocal(0)
+8  GetProperty("history")
+9  MethodLookup("push")
+10  PushText("+")
+11  LoadLocal(1)
+12  TemplatePart("")
+13  CallMethod("push", 1)
+14  Pop
+15  LoadLocal(0)
+16  Return
+17  PushUndefined
+18  Return
+code 1: frame 2, arguments Each(2), entry []
+0  LoadLocal(1)
+1  LoadLocal(0)
+2  GetProperty("balance")
+3  Binary(Greater)
+4  JumpIfFalse(10)
+5  LoadBuiltin(14)
+6  PushText("")
+7  LoadLocal(0)
+8  GetProperty("owner")
+9  TemplatePart(" has only ")
+10  LoadLocal(0)
+11  GetProperty("balance")
+12  TemplatePart("")
+13  Construct(1)
+14  Throw
+15  LoadLocal(0)
+16  Duplicate
+17  GetProperty("balance")
+18  LoadLocal(1)
+19  Binary(Subtract)
+20  SetProperty("balance")
+21  Pop
+22  LoadLocal(0)
+23  GetProperty("history")
+24  MethodLookup("push")
+25  PushText("-")
+26  LoadLocal(1)
+27  TemplatePart("")
+28  CallMethod("push", 1)
+29  Pop
+30  LoadLocal(0)
+31  Return
+32  PushUndefined
+33  Return
+code 2: frame 2, arguments Each(1), entry [CapturedBox(1, 0)]
+0  PushText("")
+1  LoadBoxed(1, "this")
+2  GetProperty("owner")
+3  TemplatePart(": ")
+4  LoadLocal(0)
+5  TemplatePart("")
+6  Return
+7  PushUndefined
+8  Return
+code 3: frame 2, arguments Each(1), entry [FilledBox(0), FreshBox(1)]
+0  LoadBoxed(0, "this")
+1  GetProperty("history")
+2  MethodLookup("map")
+3  MakeClosure(2, [0])
+4  CallMethod("map", 1)
+5  SetBoxed(1)
+6  LoadBoxed(1, "lines")
+7  MethodLookup("join")
+8  PushText(", ")
+9  CallMethod("join", 1)
+10  Return
+11  PushUndefined
+12  Return
+code 4: frame 5, arguments Packed(3), entry [CapturedBox(4, 0)]
+0  LoadLocal(3)
+1  ItemOf(0)
+2  SetLocal(0)
+3  LoadLocal(3)
+4  ItemOf(1)
+5  SetLocal(1)
+6  LoadLocal(3)
+7  ItemOf(2)
+8  SkipIfNotUndefined(1)
+9  PushNumber(0)
+10  SetLocal(2)
+11  LoadLocal(0)
+12  LoadLocal(1)
+13  SetProperty("owner")
+14  Pop
+15  LoadLocal(0)
+16  LoadLocal(2)
+17  SetProperty("balance")
+18  Pop
+19  LoadLocal(0)
+20  MakeArray(0)
+21  SetProperty("history")
+22  Pop
+23  LoadBoxed(4, "opened")
+24  MethodLookup("push")
+25  LoadLocal(1)
+26  CallMethod("push", 1)
+27  Pop
+28  PushUndefined
+29  Return
+code 5: frame 5, arguments Packed(2), entry [CapturedBox(3, 0), CapturedBox(4, 1)]
+0  LoadLocal(2)
+1  ItemsFrom(0)
+2  SetLocal(0)
+3  LoadBoxed(3, "#methods Account")
+4  NewInstance(["Account"])
+5  SetLocal(1)
+6  LoadBoxed(4, "#construct Account")
+7  NewArray
+8  LoadLocal(1)
+9  AppendItem
+10  LoadLocal(0)
+11  AppendSpread
+12  CallSpread("#construct Account")
+13  Pop
+14  LoadLocal(1)
+15  Return
+16  PushUndefined
+17  Return
+code 6: frame 3, arguments Each(3), entry []
+0  LoadLocal(0)
+1  MethodLookup("withdraw")
+2  LoadLocal(2)
+3  CallMethod("withdraw", 1)
+4  Pop
+5  LoadLocal(1)
+6  MethodLookup("deposit")
+7  LoadLocal(2)
+8  CallMethod("deposit", 1)
+9  Pop
+10  PushUndefined
+11  Return
+code 7: frame 1, arguments Each(1), entry []
+0  LoadLocal(0)
+1  MethodLookup("deposit")
+2  LoadBuiltin(1)
+3  MethodLookup("round")
+4  LoadLocal(0)
+5  GetProperty("balance")
+6  LoadLocal(0)
+7  GetProperty("rate")
+8  Binary(Multiply)
+9  CallMethod("round", 1)
+10  CallMethod("deposit", 1)
+11  Return
+12  PushUndefined
+13  Return
+code 8: frame 1, arguments Each(1), entry []
+0  PushText("")
+1  LoadLocal(0)
+2  MethodLookup("þsuper Account statement")
+3  CallMethod("þsuper Account statement", 0)
+4  TemplatePart(" (savings at ")
+5  LoadLocal(0)
+6  GetProperty("rate")
+7  PushNumber(100)
+8  Binary(Multiply)
+9  TemplatePart("%)")
+10  Return
+11  PushUndefined
+12  Return
+code 9: frame 5, arguments Each(4), entry [CapturedBox(4, 0)]
+0  LoadBoxed(4, "#construct Account")
+1  LoadLocal(0)
+2  LoadLocal(1)
+3  LoadLocal(2)
+4  Call(3, "#construct Account")
+5  Pop
+6  LoadLocal(0)
+7  LoadLocal(3)
+8  SetProperty("rate")
+9  Pop
+10  PushUndefined
+11  Return
+code 10: frame 6, arguments Each(3), entry [CapturedBox(4, 0), CapturedBox(5, 1)]
+0  LoadBoxed(4, "#methods Savings")
+1  NewInstance(["Savings", "Account"])
+2  SetLocal(3)
+3  LoadBoxed(5, "#construct Savings")
+4  LoadLocal(3)
+5  LoadLocal(0)
+6  LoadLocal(1)
+7  LoadLocal(2)
+8  Call(4, "#construct Savings")
+9  Pop
+10  LoadLocal(3)
+11  Return
+12  PushUndefined
+13  Return
+code 11: frame 3, arguments Each(2), entry [CapturedBox(2, 0)]
+0  LoadBoxed(2, "Savings")
+1  PushText("saver")
+2  LoadLocal(1)
+3  TemplatePart("")
+4  PushNumber(100)
+5  LoadLocal(1)
+6  PushNumber(1)
+7  Binary(Add)
+8  Binary(Multiply)
+9  PushNumber(0.1)
+10  Call(3, "Savings")
+11  Return
+12  PushUndefined
+13  Return
+code 12: frame 1, arguments Each(1), entry []
+0  LoadLocal(0)
+1  MethodLookup("addInterest")
+2  CallMethod("addInterest", 0)
+3  Return
+4  PushUndefined
+5  Return
+code 13: frame 1, arguments Each(1), entry []
+0  LoadLocal(0)
+1  GetProperty("balance")
+2  Return
+3  PushUndefined
+4  Return
+code 14 (main): frame 17, arguments Each(0), entry [FreshBox(0), FreshBox(1), FreshBox(2), FreshBox(3), FreshBox(4), FreshBox(5), FreshBox(6), FreshBox(7), FreshBox(8), FreshBox(9), FreshBox(10), FreshBox(11), FreshBox(12)]
+0  MakeArray(0)
+1  SetBoxed(0)
+2  NewObject
+3  MakeClosure(0, [])
+4  SetField("deposit")
+5  MakeClosure(1, [])
+6  SetField("withdraw")
+7  MakeClosure(3, [])
+8  SetField("statement")
+9  SetBoxed(1)
+10  MakeClosure(4, [0])
+11  SetBoxed(2)
+12  MakeClosure(5, [1, 2])
+13  SetBoxed(3)
+14  MakeClosure(6, [])
+15  SetBoxed(4)
+16  LoadBoxed(3, "Account")
+17  SetBoxed(5)
+18  NewObject
+19  LoadBoxed(1, "#methods Account")
+20  SpreadFields
+21  MakeClosure(7, [])
+22  SetField("addInterest")
+23  MakeClosure(8, [])
+24  SetField("statement")
+25  LoadBoxed(1, "#methods Account")
+26  GetProperty("statement")
+27  SetField("þsuper Account statement")
+28  SetBoxed(6)
+29  MakeClosure(9, [2])
+30  SetBoxed(7)
+31  MakeClosure(10, [6, 7])
+32  SetBoxed(8)
+33  LoadBoxed(4, "Account.between")
+34  SetBoxed(9)
+35  LoadBoxed(3, "Account")
+36  PushText("ada")
+37  PushNumber(100)
+38  Call(2, "Account")
+39  SetBoxed(10)
+40  LoadBoxed(8, "Savings")
+41  PushText("bob")
+42  PushNumber(1000)
+43  PushNumber(0.05)
+44  Call(3, "Savings")
+45  SetBoxed(11)
+46  LoadBoxed(10, "ada")
+47  MethodLookup("deposit")
+48  PushNumber(50)
+49  CallMethod("deposit", 1)
+50  MethodLookup("withdraw")
+51  PushNumber(30)
+52  CallMethod("withdraw", 1)
+53  Pop
+54  LoadBoxed(11, "bob")
+55  MethodLookup("addInterest")
+56  CallMethod("addInterest", 0)
+57  Pop
+58  LoadBoxed(9, "Savings.between")
+59  LoadBoxed(11, "bob")
+60  LoadBoxed(10, "ada")
+61  PushNumber(200)
+62  Call(3, "Savings.between")
+63  Pop
+64  EnterTry(7, Catching)
+65  LoadBoxed(10, "ada")
+66  MethodLookup("withdraw")
+67  PushNumber(10000)
+68  CallMethod("withdraw", 1)
+69  Pop
+70  LeaveTry
+71  Jump(9)
+72  SetLocal(13)
+73  LoadBuiltin(0)
+74  MethodLookup("log")
+75  LoadLocal(13)
+76  GetProperty("name")
+77  LoadLocal(13)
+78  GetProperty("message")
+79  CallMethod("log", 2)
+80  Pop
+81  LoadBuiltin(0)
+82  MethodLookup("log")
+83  LoadBoxed(10, "ada")
+84  MethodLookup("statement")
+85  CallMethod("statement", 0)
+86  CallMethod("log", 1)
+87  Pop
+88  LoadBuiltin(0)
+89  MethodLookup("log")
+90  LoadBoxed(11, "bob")
+91  MethodLookup("statement")
+92  CallMethod("statement", 0)
+93  CallMethod("log", 1)
+94  Pop
+95  LoadBuiltin(0)
+96  MethodLookup("log")
+97  PushText("balances:")
+98  LoadBoxed(10, "ada")
+99  GetProperty("balance")
+100  LoadBoxed(11, "bob")
+101  GetProperty("balance")
+102  CallMethod("log", 3)
+103  Pop
+104  LoadBoxed(10, "ada")
+105  LoadBoxed(11, "bob")
+106  MakeArray(2)
+107  IterStart
+108  SetLocal(14)
+109  PushNumber(0)
+110  SetLocal(15)
+111  IterNext(14, 14)
+112  SetLocal(16)
+113  LoadBuiltin(0)
+114  MethodLookup("log")
+115  LoadLocal(16)
+116  GetProperty("owner")
+117  LoadLocal(16)
+118  LoadBoxed(3, "Account")
+119  InstanceOf("Account")
+120  LoadLocal(16)
+121  LoadBoxed(8, "Savings")
+122  InstanceOf("Savings")
+123  CallMethod("log", 3)
+124  Pop
+125  Loop(15)
+126  LoadBuiltin(4)
+127  MethodLookup("from")
+128  NewObject
+129  PushNumber(5)
+130  SetField("length")
+131  MakeClosure(11, [8])
+132  CallMethod("from", 2)
+133  SetBoxed(12)
+134  LoadBoxed(12, "town")
+135  MethodLookup("forEach")
+136  MakeClosure(12, [])
+137  CallMethod("forEach", 1)
+138  Pop
+139  LoadBuiltin(0)
+140  MethodLookup("log")
+141  LoadBoxed(12, "town")
+142  MethodLookup("map")
+143  MakeClosure(13, [])
+144  CallMethod("map", 1)
+145  MethodLookup("join")
+146  PushText(" ")
+147  CallMethod("join", 1)
+148  LoadBoxed(0, "opened")
+149  GetProperty("length")
+150  CallMethod("log", 2)
+151  Pop
+152  Finish
+[exit 0]

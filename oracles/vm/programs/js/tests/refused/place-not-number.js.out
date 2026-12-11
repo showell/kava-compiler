@@ -1,0 +1,4 @@
+|
+bcd a
+js: unsupported: `slice` given a string other than an index, or an object, which node would make a number (line 6)
+[exit 1]

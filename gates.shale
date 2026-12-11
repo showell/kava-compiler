@@ -25,7 +25,8 @@
 -- and holds the transpiled reader's strip texts to them
 -- (driver/compare_reader_strips.ml, READER_STRIPS) and the transpiled
 -- ownership rules to the `kava-found 1` oracles (driver/compare_found.ml,
--- FOUND);
+-- FOUND); and checks the VM's oracles (scripts/vm_oracles_gate.shale,
+-- docs/VM.md);
 -- gate 4 runs the transpiler again and requires generated/ byte
 -- for byte (none is generated now: it says so). Any failing stops the
 -- run. The freshness line
@@ -367,6 +368,17 @@ function main()
   local said = {}
   for h in re_lines(middle.out, "^(ok|WARN|skip) ") do push(said, h.text) end
   print(join(said, "\n") .. " (" .. middle.ms .. " ms in all)")
+  -- The VM's oracles (scripts/vm_oracles_gate.shale, docs/VM.md): their
+  -- digest, counts and stated refusals and stops; no OCaml reads them yet.
+  -- Its freshness line warns and never fails.
+  local vm = run({"shale", "scripts/vm_oracles_gate.shale"}, {timeout_ms = 120000, tail = 40})
+  if vm.ended ~= "exit" or vm.code ~= 0 then
+    print(vm.out)
+    fail(WHO .. ": 3 vm oracles failed")
+  end
+  local vm_said = {}
+  for h in re_lines(vm.out, "^(ok|WARN|skip) ") do push(vm_said, h.text) end
+  print(join(vm_said, "\n") .. " (" .. vm.ms .. " ms in all)")
   reader_strips()
   found()
   fresh()

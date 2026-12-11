@@ -1,0 +1,17 @@
+3 4 5
+(4, 5)
+(0, 0) (1.5, 2)
+function object true false false
+3 10 c+1 c+2 c+3 c+4
+150
+100 15 101 15
+square with 4 sides [flat,even]
+blob with 0 sides []
+hello from an empty class true false
+10 20 yes undefined (10, 20)
+[object Object] [object Object] true false
+RangeError only 30 left 30
+2 2 [ 1, 3 ]
+(1, 1) (2, 2) true
+(7, 8) true
+[exit 0]

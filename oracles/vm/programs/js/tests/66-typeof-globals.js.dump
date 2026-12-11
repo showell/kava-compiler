@@ -1,0 +1,53 @@
+code 0 (main): frame 0, arguments Each(0), entry []
+0  LoadBuiltin(0)
+1  MethodLookup("log")
+2  LoadBuiltin(0)
+3  Unary(TypeOf)
+4  LoadBuiltin(1)
+5  Unary(TypeOf)
+6  LoadBuiltin(2)
+7  Unary(TypeOf)
+8  LoadBuiltin(3)
+9  Unary(TypeOf)
+10  LoadBuiltin(4)
+11  Unary(TypeOf)
+12  LoadBuiltin(5)
+13  Unary(TypeOf)
+14  CallMethod("log", 6)
+15  Pop
+16  LoadBuiltin(0)
+17  MethodLookup("log")
+18  LoadBuiltin(6)
+19  Unary(TypeOf)
+20  LoadBuiltin(7)
+21  Unary(TypeOf)
+22  LoadBuiltin(8)
+23  Unary(TypeOf)
+24  LoadBuiltin(11)
+25  Unary(TypeOf)
+26  CallMethod("log", 4)
+27  Pop
+28  LoadBuiltin(0)
+29  MethodLookup("log")
+30  LoadBuiltin(12)
+31  Unary(TypeOf)
+32  LoadBuiltin(13)
+33  Unary(TypeOf)
+34  LoadBuiltin(17)
+35  Unary(TypeOf)
+36  LoadBuiltin(18)
+37  Unary(TypeOf)
+38  CallMethod("log", 4)
+39  Pop
+40  LoadBuiltin(0)
+41  MethodLookup("log")
+42  PushUndefined
+43  Unary(TypeOf)
+44  PushUndefined
+45  Unary(TypeOf)
+46  PushUndefined
+47  Unary(TypeOf)
+48  CallMethod("log", 3)
+49  Pop
+50  Finish
+[exit 0]

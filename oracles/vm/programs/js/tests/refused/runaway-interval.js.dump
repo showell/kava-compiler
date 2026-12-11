@@ -1,0 +1,15 @@
+code 0: frame 1, arguments Each(0), entry [CapturedBox(0, 0)]
+0  UpdateBoxed(0, "n", Mutable, 1, Postfix)
+1  Pop
+2  PushUndefined
+3  Return
+code 1 (main): frame 1, arguments Each(0), entry [FreshBox(0)]
+0  PushNumber(0)
+1  SetBoxed(0)
+2  LoadBuiltin(9)
+3  MakeClosure(0, [0])
+4  PushNumber(5)
+5  Call(2, "setInterval")
+6  Pop
+7  Finish
+[exit 0]

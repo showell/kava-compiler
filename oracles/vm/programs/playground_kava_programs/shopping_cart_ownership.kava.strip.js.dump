@@ -1,0 +1,102 @@
+code 0: frame 2, arguments Each(2), entry []
+0  LoadLocal(0)
+1  MethodLookup("push")
+2  LoadLocal(1)
+3  CallMethod("push", 1)
+4  Pop
+5  PushUndefined
+6  Return
+code 1: frame 6, arguments Each(2), entry []
+0  PushNumber(0)
+1  SetLocal(2)
+2  LoadLocal(0)
+3  IterStart
+4  SetLocal(3)
+5  PushNumber(0)
+6  SetLocal(4)
+7  IterNext(3, 8)
+8  SetLocal(5)
+9  LoadLocal(5)
+10  LoadLocal(1)
+11  Binary(StrictEqual)
+12  JumpIfFalse(2)
+13  UpdateLocal(2, 1, Postfix)
+14  Pop
+15  Loop(9)
+16  LoadLocal(2)
+17  Return
+18  PushUndefined
+19  Return
+code 2: frame 5, arguments Each(1), entry []
+0  PushText("")
+1  SetLocal(1)
+2  LoadLocal(0)
+3  IterStart
+4  SetLocal(2)
+5  PushNumber(0)
+6  SetLocal(3)
+7  IterNext(2, 7)
+8  SetLocal(4)
+9  LoadLocal(4)
+10  PushText(" ")
+11  Binary(Add)
+12  AppendLocal(1)
+13  Pop
+14  Loop(8)
+15  LoadLocal(1)
+16  Return
+17  PushUndefined
+18  Return
+code 3 (main): frame 5, arguments Each(0), entry [FreshBox(0), FreshBox(1), FreshBox(2), FreshBox(3), FreshBox(4)]
+0  MakeClosure(0, [])
+1  SetBoxed(0)
+2  MakeClosure(1, [])
+3  SetBoxed(1)
+4  MakeClosure(2, [])
+5  SetBoxed(2)
+6  MakeArray(0)
+7  SetBoxed(3)
+8  LoadBoxed(0, "add")
+9  LoadBoxed(3, "cart")
+10  PushText("apples")
+11  Call(2, "add")
+12  Pop
+13  LoadBoxed(0, "add")
+14  LoadBoxed(3, "cart")
+15  PushText("bread")
+16  Call(2, "add")
+17  Pop
+18  LoadBoxed(0, "add")
+19  LoadBoxed(3, "cart")
+20  PushText("apples")
+21  Call(2, "add")
+22  Pop
+23  LoadBuiltin(0)
+24  MethodLookup("log")
+25  PushText("apples:")
+26  LoadBoxed(1, "count")
+27  LoadBoxed(3, "cart")
+28  PushText("apples")
+29  Call(2, "count")
+30  CallMethod("log", 2)
+31  Pop
+32  LoadBuiltin(0)
+33  MethodLookup("log")
+34  PushText("the cart holds")
+35  LoadBoxed(3, "cart")
+36  GetProperty("length")
+37  PushText("items")
+38  CallMethod("log", 3)
+39  Pop
+40  LoadBoxed(2, "checkout")
+41  LoadBoxed(3, "cart")
+42  Call(1, "checkout")
+43  SetBoxed(4)
+44  LoadBuiltin(0)
+45  MethodLookup("log")
+46  PushText("receipt:")
+47  LoadBoxed(4, "receipt")
+48  CallMethod("log", 2)
+49  Pop
+50  Finish
+[exit 0]

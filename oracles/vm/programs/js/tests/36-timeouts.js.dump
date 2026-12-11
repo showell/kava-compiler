@@ -1,0 +1,108 @@
+code 0: frame 0, arguments Each(0), entry []
+0  LoadBuiltin(0)
+1  MethodLookup("log")
+2  PushText("at 300")
+3  CallMethod("log", 1)
+4  Return
+5  PushUndefined
+6  Return
+code 1: frame 0, arguments Each(0), entry []
+0  LoadBuiltin(0)
+1  MethodLookup("log")
+2  PushText("at 100")
+3  CallMethod("log", 1)
+4  Return
+5  PushUndefined
+6  Return
+code 2: frame 0, arguments Each(0), entry []
+0  LoadBuiltin(0)
+1  MethodLookup("log")
+2  PushText("at 200, set first")
+3  CallMethod("log", 1)
+4  Return
+5  PushUndefined
+6  Return
+code 3: frame 0, arguments Each(0), entry []
+0  LoadBuiltin(0)
+1  MethodLookup("log")
+2  PushText("at 200, set second")
+3  CallMethod("log", 1)
+4  Return
+5  PushUndefined
+6  Return
+code 4: frame 0, arguments Each(0), entry []
+0  LoadBuiltin(0)
+1  MethodLookup("log")
+2  PushText("at 1, its delay 0")
+3  CallMethod("log", 1)
+4  Return
+5  PushUndefined
+6  Return
+code 5: frame 0, arguments Each(0), entry []
+0  LoadBuiltin(0)
+1  MethodLookup("log")
+2  PushText("at 1, its delay left out")
+3  CallMethod("log", 1)
+4  Return
+5  PushUndefined
+6  Return
+code 6: frame 0, arguments Each(0), entry []
+0  LoadBuiltin(0)
+1  MethodLookup("log")
+2  PushText("never: cleared")
+3  CallMethod("log", 1)
+4  Return
+5  PushUndefined
+6  Return
+code 7 (main): frame 1, arguments Each(0), entry [FreshBox(0)]
+0  LoadBuiltin(8)
+1  MakeClosure(0, [])
+2  PushNumber(300)
+3  Call(2, "setTimeout")
+4  Pop
+5  LoadBuiltin(8)
+6  MakeClosure(1, [])
+7  PushNumber(100)
+8  Call(2, "setTimeout")
+9  Pop
+10  LoadBuiltin(8)
+11  MakeClosure(2, [])
+12  PushNumber(200)
+13  Call(2, "setTimeout")
+14  Pop
+15  LoadBuiltin(8)
+16  MakeClosure(3, [])
+17  PushNumber(200)
+18  Call(2, "setTimeout")
+19  Pop
+20  LoadBuiltin(8)
+21  MakeClosure(4, [])
+22  PushNumber(0)
+23  Call(2, "setTimeout")
+24  Pop
+25  LoadBuiltin(8)
+26  MakeClosure(5, [])
+27  Call(1, "setTimeout")
+28  Pop
+29  LoadBuiltin(8)
+30  MakeClosure(6, [])
+31  PushNumber(150)
+32  Call(2, "setTimeout")
+33  SetBoxed(0)
+34  LoadBuiltin(10)
+35  LoadBoxed(0, "never")
+36  Call(1, "clearTimeout")
+37  Pop
+38  LoadBuiltin(10)
+39  PushUndefined
+40  Call(1, "clearTimeout")
+41  Pop
+42  LoadBuiltin(0)
+43  MethodLookup("log")
+44  PushText("the program's end comes first;")
+45  LoadBoxed(0, "never")
+46  Unary(TypeOf)
+47  CallMethod("log", 2)
+48  Pop
+49  Finish
+[exit 0]

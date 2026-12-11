@@ -1,0 +1,104 @@
+code 0 (main): frame 6, arguments Each(0), entry []
+0  NewObject
+1  SetLocal(0)
+2  PushText("apple")
+3  PushText("pear")
+4  PushText("apple")
+5  PushText("fig")
+6  PushText("pear")
+7  PushText("apple")
+8  MakeArray(6)
+9  SetLocal(1)
+10  LoadLocal(1)
+11  IterStart
+12  SetLocal(3)
+13  PushNumber(0)
+14  SetLocal(4)
+15  IterNext(3, 21)
+16  SetLocal(5)
+17  LoadLocal(0)
+18  LoadLocal(5)
+19  GetIndex
+20  PushUndefined
+21  Binary(StrictEqual)
+22  JumpIfFalse(5)
+23  LoadLocal(0)
+24  LoadLocal(5)
+25  PushNumber(0)
+26  SetIndex
+27  Pop
+28  LoadLocal(0)
+29  LoadLocal(5)
+30  DuplicatePair
+31  GetIndex
+32  PushNumber(1)
+33  Binary(Add)
+34  SetIndex
+35  Pop
+36  Loop(22)
+37  LoadBuiltin(0)
+38  MethodLookup("log")
+39  LoadLocal(0)
+40  CallMethod("log", 1)
+41  Pop
+42  LoadBuiltin(0)
+43  MethodLookup("log")
+44  LoadBuiltin(2)
+45  MethodLookup("keys")
+46  LoadLocal(0)
+47  CallMethod("keys", 1)
+48  LoadBuiltin(2)
+49  MethodLookup("values")
+50  LoadLocal(0)
+51  CallMethod("values", 1)
+52  CallMethod("log", 2)
+53  Pop
+54  LoadBuiltin(0)
+55  MethodLookup("log")
+56  LoadBuiltin(2)
+57  MethodLookup("entries")
+58  LoadLocal(0)
+59  CallMethod("entries", 1)
+60  CallMethod("log", 1)
+61  Pop
+62  NewObject
+63  SetLocal(2)
+64  LoadLocal(2)
+65  PushNumber(10)
+66  PushText("ten")
+67  SetIndex
+68  Pop
+69  LoadLocal(2)
+70  PushNumber(2)
+71  PushText("two")
+72  SetIndex
+73  Pop
+74  LoadLocal(2)
+75  PushText("numbers")
+76  SetProperty("name")
+77  Pop
+78  LoadLocal(2)
+79  PushText("1")
+80  PushText("one")
+81  SetIndex
+82  Pop
+83  LoadBuiltin(0)
+84  MethodLookup("log")
+85  LoadLocal(2)
+86  LoadBuiltin(2)
+87  MethodLookup("keys")
+88  LoadLocal(2)
+89  CallMethod("keys", 1)
+90  CallMethod("log", 2)
+91  Pop
+92  LoadBuiltin(0)
+93  MethodLookup("log")
+94  LoadLocal(0)
+95  GetProperty("missing")
+96  LoadLocal(0)
+97  PushText("fig")
+98  GetIndex
+99  CallMethod("log", 2)
+100  Pop
+101  Finish
+[exit 0]

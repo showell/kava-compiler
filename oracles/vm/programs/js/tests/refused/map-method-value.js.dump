@@ -1,0 +1,9 @@
+code 0 (main): frame 2, arguments Each(0), entry []
+0  LoadBuiltin(17)
+1  Construct(0)
+2  SetLocal(0)
+3  LoadLocal(0)
+4  GetProperty("get")
+5  SetLocal(1)
+6  Finish
+[exit 0]

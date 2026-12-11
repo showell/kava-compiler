@@ -1,0 +1,853 @@
+code 0: frame 1, arguments Each(1), entry []
+0  PushText("...")
+1  Return
+2  PushUndefined
+3  Return
+code 1: frame 1, arguments Each(1), entry []
+0  PushText("")
+1  LoadLocal(0)
+2  GetProperty("name")
+3  TemplatePart(" says ")
+4  LoadLocal(0)
+5  MethodLookup("voice")
+6  CallMethod("voice", 0)
+7  TemplatePart("")
+8  Return
+9  PushUndefined
+10  Return
+code 2: frame 1, arguments Each(1), entry []
+0  PushText("")
+1  LoadLocal(0)
+2  GetProperty("name")
+3  TemplatePart(" has ")
+4  LoadLocal(0)
+5  GetProperty("legs")
+6  TemplatePart(" legs")
+7  Return
+8  PushUndefined
+9  Return
+code 3: frame 3, arguments Each(3), entry []
+0  LoadLocal(0)
+1  LoadLocal(1)
+2  SetProperty("name")
+3  Pop
+4  LoadLocal(0)
+5  LoadLocal(2)
+6  SetProperty("legs")
+7  Pop
+8  LoadLocal(0)
+9  LoadLocal(0)
+10  MethodLookup("voice")
+11  CallMethod("voice", 0)
+12  SetProperty("sound")
+13  Pop
+14  PushUndefined
+15  Return
+code 4: frame 5, arguments Each(2), entry [CapturedBox(3, 0), CapturedBox(4, 1)]
+0  LoadBoxed(3, "#methods Animal")
+1  NewInstance(["Animal"])
+2  SetLocal(2)
+3  LoadBoxed(4, "#construct Animal")
+4  LoadLocal(2)
+5  LoadLocal(0)
+6  LoadLocal(1)
+7  Call(3, "#construct Animal")
+8  Pop
+9  LoadLocal(2)
+10  Return
+11  PushUndefined
+12  Return
+code 5: frame 0, arguments Each(0), entry []
+0  PushText("animalia")
+1  Return
+2  PushUndefined
+3  Return
+code 6: frame 2, arguments Each(1), entry [CapturedBox(1, 0)]
+0  LoadBoxed(1, "Animal")
+1  LoadLocal(0)
+2  PushNumber(4)
+3  Call(2, "Animal")
+4  Return
+5  PushUndefined
+6  Return
+code 7: frame 1, arguments Each(1), entry []
+0  PushText("woof")
+1  Return
+2  PushUndefined
+3  Return
+code 8: frame 1, arguments Each(1), entry []
+0  PushText("")
+1  LoadLocal(0)
+2  MethodLookup("þsuper Animal describe")
+3  CallMethod("þsuper Animal describe", 0)
+4  TemplatePart(" and knows ")
+5  LoadLocal(0)
+6  GetProperty("tricks")
+7  GetProperty("length")
+8  TemplatePart(" tricks")
+9  Return
+10  PushUndefined
+11  Return
+code 9: frame 4, arguments Each(3), entry [CapturedBox(3, 0)]
+0  LoadBoxed(3, "#construct Animal")
+1  LoadLocal(0)
+2  LoadLocal(1)
+3  PushNumber(4)
+4  Call(3, "#construct Animal")
+5  Pop
+6  LoadLocal(0)
+7  LoadLocal(2)
+8  SetProperty("tricks")
+9  Pop
+10  PushUndefined
+11  Return
+code 10: frame 5, arguments Each(2), entry [CapturedBox(3, 0), CapturedBox(4, 1)]
+0  LoadBoxed(3, "#methods Dog")
+1  NewInstance(["Dog", "Animal"])
+2  SetLocal(2)
+3  LoadBoxed(4, "#construct Dog")
+4  LoadLocal(2)
+5  LoadLocal(0)
+6  LoadLocal(1)
+7  Call(3, "#construct Dog")
+8  Pop
+9  LoadLocal(2)
+10  Return
+11  PushUndefined
+12  Return
+code 11: frame 2, arguments Each(1), entry [CapturedBox(1, 0)]
+0  LoadBoxed(1, "Dog")
+1  LoadLocal(0)
+2  PushText("sit")
+3  MakeArray(1)
+4  Call(2, "Dog")
+5  Return
+6  PushUndefined
+7  Return
+code 12: frame 1, arguments Each(1), entry []
+0  PushText("")
+1  LoadLocal(0)
+2  MethodLookup("þsuper Dog voice")
+3  CallMethod("þsuper Dog voice", 0)
+4  TemplatePart(" (squeaky)")
+5  Return
+6  PushUndefined
+7  Return
+code 13: frame 1, arguments Each(1), entry []
+0  LoadLocal(0)
+1  MethodLookup("þsuper Dog speak")
+2  CallMethod("þsuper Dog speak", 0)
+3  MethodLookup("toUpperCase")
+4  CallMethod("toUpperCase", 0)
+5  Return
+6  PushUndefined
+7  Return
+code 14: frame 4, arguments Packed(2), entry [CapturedBox(3, 0)]
+0  LoadLocal(2)
+1  ItemOf(0)
+2  SetLocal(0)
+3  LoadLocal(2)
+4  ItemsFrom(1)
+5  SetLocal(1)
+6  LoadBoxed(3, "#construct Dog")
+7  NewArray
+8  LoadLocal(0)
+9  AppendItem
+10  LoadLocal(1)
+11  AppendSpread
+12  CallSpread("#construct Dog")
+13  Pop
+14  PushUndefined
+15  Return
+code 15: frame 5, arguments Packed(2), entry [CapturedBox(3, 0), CapturedBox(4, 1)]
+0  LoadLocal(2)
+1  ItemsFrom(0)
+2  SetLocal(0)
+3  LoadBoxed(3, "#methods Puppy")
+4  NewInstance(["Puppy", "Dog", "Animal"])
+5  SetLocal(1)
+6  LoadBoxed(4, "#construct Puppy")
+7  NewArray
+8  LoadLocal(1)
+9  AppendItem
+10  LoadLocal(0)
+11  AppendSpread
+12  CallSpread("#construct Puppy")
+13  Pop
+14  LoadLocal(1)
+15  Return
+16  PushUndefined
+17  Return
+code 16: frame 4, arguments Each(2), entry [CapturedBox(3, 0)]
+0  PushNumber(2)
+1  SetLocal(2)
+2  LoadBoxed(3, "#construct Animal")
+3  LoadLocal(0)
+4  LoadLocal(1)
+5  LoadLocal(2)
+6  Call(3, "#construct Animal")
+7  Pop
+8  LoadLocal(0)
+9  PushBoolean(True)
+10  SetProperty("flies")
+11  Pop
+12  PushUndefined
+13  Return
+code 17: frame 4, arguments Each(1), entry [CapturedBox(2, 0), CapturedBox(3, 1)]
+0  LoadBoxed(2, "#methods Bird")
+1  NewInstance(["Bird", "Animal"])
+2  SetLocal(1)
+3  LoadBoxed(3, "#construct Bird")
+4  LoadLocal(1)
+5  LoadLocal(0)
+6  Call(2, "#construct Bird")
+7  Pop
+8  LoadLocal(1)
+9  Return
+10  PushUndefined
+11  Return
+code 18: frame 5, arguments Packed(4), entry []
+0  LoadLocal(4)
+1  ItemOf(0)
+2  SetLocal(0)
+3  LoadLocal(4)
+4  ItemOf(1)
+5  SetLocal(1)
+6  LoadLocal(4)
+7  ItemOf(2)
+8  SkipIfNotUndefined(1)
+9  PushText("Smith")
+10  SetLocal(2)
+11  LoadLocal(4)
+12  ItemsFrom(3)
+13  SetLocal(3)
+14  LoadLocal(0)
+15  PushText("")
+16  LoadLocal(3)
+17  MethodLookup("join")
+18  PushText(" ")
+19  CallMethod("join", 1)
+20  TemplatePart(" ")
+21  LoadLocal(1)
+22  TemplatePart(" ")
+23  LoadLocal(2)
+24  TemplatePart("")
+25  MethodLookup("trim")
+26  CallMethod("trim", 0)
+27  SetProperty("full")
+28  Pop
+29  PushUndefined
+30  Return
+code 19: frame 5, arguments Packed(2), entry [CapturedBox(3, 0), CapturedBox(4, 1)]
+0  LoadLocal(2)
+1  ItemsFrom(0)
+2  SetLocal(0)
+3  LoadBoxed(3, "#methods Named")
+4  NewInstance(["Named"])
+5  SetLocal(1)
+6  LoadBoxed(4, "#construct Named")
+7  NewArray
+8  LoadLocal(1)
+9  AppendItem
+10  LoadLocal(0)
+11  AppendSpread
+12  CallSpread("#construct Named")
+13  Pop
+14  LoadLocal(1)
+15  Return
+16  PushUndefined
+17  Return
+code 20: frame 1, arguments Each(1), entry []
+0  PushText("hello, ")
+1  LoadLocal(0)
+2  GetProperty("full")
+3  TemplatePart("")
+4  Return
+5  PushUndefined
+6  Return
+code 21: frame 4, arguments Packed(2), entry [CapturedBox(3, 0)]
+0  LoadLocal(2)
+1  ItemOf(0)
+2  SetLocal(0)
+3  LoadLocal(2)
+4  ItemsFrom(1)
+5  SetLocal(1)
+6  LoadBoxed(3, "#construct Named")
+7  NewArray
+8  LoadLocal(0)
+9  AppendItem
+10  LoadLocal(1)
+11  AppendSpread
+12  CallSpread("#construct Named")
+13  Pop
+14  PushUndefined
+15  Return
+code 22: frame 5, arguments Packed(2), entry [CapturedBox(3, 0), CapturedBox(4, 1)]
+0  LoadLocal(2)
+1  ItemsFrom(0)
+2  SetLocal(0)
+3  LoadBoxed(3, "#methods Person")
+4  NewInstance(["Person", "Named"])
+5  SetLocal(1)
+6  LoadBoxed(4, "#construct Person")
+7  NewArray
+8  LoadLocal(1)
+9  AppendItem
+10  LoadLocal(0)
+11  AppendSpread
+12  CallSpread("#construct Person")
+13  Pop
+14  LoadLocal(1)
+15  Return
+16  PushUndefined
+17  Return
+code 23: frame 1, arguments Each(1), entry []
+0  LoadLocal(0)
+1  GetProperty("log")
+2  GetProperty("length")
+3  Return
+4  PushUndefined
+5  Return
+code 24: frame 2, arguments Each(2), entry []
+0  LoadLocal(0)
+1  LoadLocal(1)
+2  SetProperty("log")
+3  Pop
+4  LoadLocal(1)
+5  MethodLookup("push")
+6  PushText("base")
+7  CallMethod("push", 1)
+8  Pop
+9  PushUndefined
+10  Return
+code 25: frame 4, arguments Each(1), entry [CapturedBox(2, 0), CapturedBox(3, 1)]
+0  LoadBoxed(2, "#methods Base")
+1  NewInstance(["Base"])
+2  SetLocal(1)
+3  LoadBoxed(3, "#construct Base")
+4  LoadLocal(1)
+5  LoadLocal(0)
+6  Call(2, "#construct Base")
+7  Pop
+8  LoadLocal(1)
+9  Return
+10  PushUndefined
+11  Return
+code 26: frame 3, arguments Each(2), entry [CapturedBox(2, 0)]
+0  LoadLocal(1)
+1  MethodLookup("push")
+2  PushText("before middle")
+3  CallMethod("push", 1)
+4  Pop
+5  LoadBoxed(2, "#construct Base")
+6  LoadLocal(0)
+7  LoadLocal(1)
+8  Call(2, "#construct Base")
+9  Pop
+10  LoadLocal(1)
+11  MethodLookup("push")
+12  PushText("middle")
+13  CallMethod("push", 1)
+14  Pop
+15  PushUndefined
+16  Return
+code 27: frame 4, arguments Each(1), entry [CapturedBox(2, 0), CapturedBox(3, 1)]
+0  LoadBoxed(2, "#methods Middle")
+1  NewInstance(["Middle", "Base"])
+2  SetLocal(1)
+3  LoadBoxed(3, "#construct Middle")
+4  LoadLocal(1)
+5  LoadLocal(0)
+6  Call(2, "#construct Middle")
+7  Pop
+8  LoadLocal(1)
+9  Return
+10  PushUndefined
+11  Return
+code 28: frame 1, arguments Each(1), entry []
+0  LoadLocal(0)
+1  MethodLookup("þsuper Middle total")
+2  CallMethod("þsuper Middle total", 0)
+3  PushNumber(100)
+4  Binary(Multiply)
+5  Return
+6  PushUndefined
+7  Return
+code 29: frame 3, arguments Each(2), entry [CapturedBox(2, 0)]
+0  LoadBoxed(2, "#construct Middle")
+1  LoadLocal(0)
+2  LoadLocal(1)
+3  Call(2, "#construct Middle")
+4  Pop
+5  LoadLocal(0)
+6  GetProperty("log")
+7  MethodLookup("push")
+8  PushText("top")
+9  CallMethod("push", 1)
+10  Pop
+11  PushUndefined
+12  Return
+code 30: frame 4, arguments Each(1), entry [CapturedBox(2, 0), CapturedBox(3, 1)]
+0  LoadBoxed(2, "#methods Top")
+1  NewInstance(["Top", "Middle", "Base"])
+2  SetLocal(1)
+3  LoadBoxed(3, "#construct Top")
+4  LoadLocal(1)
+5  LoadLocal(0)
+6  Call(2, "#construct Top")
+7  Pop
+8  LoadLocal(1)
+9  Return
+10  PushUndefined
+11  Return
+code 31: frame 2, arguments Each(2), entry []
+0  LoadLocal(0)
+1  Duplicate
+2  GetProperty("sum")
+3  LoadLocal(1)
+4  Binary(Add)
+5  SetProperty("sum")
+6  Pop
+7  PushUndefined
+8  Return
+code 32: frame 1, arguments Each(1), entry []
+0  LoadLocal(0)
+1  PushNumber(0)
+2  SetProperty("sum")
+3  Pop
+4  PushUndefined
+5  Return
+code 33: frame 3, arguments Each(0), entry [CapturedBox(1, 0), CapturedBox(2, 1)]
+0  LoadBoxed(1, "#methods Tally")
+1  NewInstance(["Tally"])
+2  SetLocal(0)
+3  LoadBoxed(2, "#construct Tally")
+4  LoadLocal(0)
+5  Call(1, "#construct Tally")
+6  Pop
+7  LoadLocal(0)
+8  Return
+9  PushUndefined
+10  Return
+code 34: frame 2, arguments Each(2), entry []
+0  LoadLocal(0)
+1  MethodLookup("þsuper Tally add")
+2  LoadLocal(1)
+3  PushNumber(2)
+4  Binary(Multiply)
+5  CallMethod("þsuper Tally add", 1)
+6  Pop
+7  PushUndefined
+8  Return
+code 35: frame 4, arguments Packed(2), entry [CapturedBox(3, 0)]
+0  LoadLocal(2)
+1  ItemOf(0)
+2  SetLocal(0)
+3  LoadLocal(2)
+4  ItemsFrom(1)
+5  SetLocal(1)
+6  LoadBoxed(3, "#construct Tally")
+7  NewArray
+8  LoadLocal(0)
+9  AppendItem
+10  LoadLocal(1)
+11  AppendSpread
+12  CallSpread("#construct Tally")
+13  Pop
+14  PushUndefined
+15  Return
+code 36: frame 5, arguments Packed(2), entry [CapturedBox(3, 0), CapturedBox(4, 1)]
+0  LoadLocal(2)
+1  ItemsFrom(0)
+2  SetLocal(0)
+3  LoadBoxed(3, "#methods LoudTally")
+4  NewInstance(["LoudTally", "Tally"])
+5  SetLocal(1)
+6  LoadBoxed(4, "#construct LoudTally")
+7  NewArray
+8  LoadLocal(1)
+9  AppendItem
+10  LoadLocal(0)
+11  AppendSpread
+12  CallSpread("#construct LoudTally")
+13  Pop
+14  LoadLocal(1)
+15  Return
+16  PushUndefined
+17  Return
+code 37: frame 2, arguments Each(1), entry [CapturedBox(1, 0)]
+0  LoadBoxed(1, "tally")
+1  MethodLookup("add")
+2  LoadLocal(0)
+3  CallMethod("add", 1)
+4  Return
+5  PushUndefined
+6  Return
+code 38: frame 1, arguments Each(0), entry [CapturedBox(0, 0)]
+0  LoadBuiltin(0)
+1  MethodLookup("log")
+2  PushText("tally")
+3  LoadBoxed(0, "tally")
+4  GetProperty("sum")
+5  CallMethod("log", 2)
+6  Return
+7  PushUndefined
+8  Return
+code 39 (main): frame 60, arguments Each(0), entry [FreshBox(0), FreshBox(1), FreshBox(2), FreshBox(3), FreshBox(4), FreshBox(5), FreshBox(6), FreshBox(7), FreshBox(8), FreshBox(9), FreshBox(10), FreshBox(11), FreshBox(12), FreshBox(13), FreshBox(14), FreshBox(15), FreshBox(16), FreshBox(17), FreshBox(18), FreshBox(19), FreshBox(20), FreshBox(21), FreshBox(22), FreshBox(23), FreshBox(24), FreshBox(25), FreshBox(26), FreshBox(27), FreshBox(28), FreshBox(29), FreshBox(30), FreshBox(31), FreshBox(32), FreshBox(33), FreshBox(34), FreshBox(35), FreshBox(36), FreshBox(37), FreshBox(38), FreshBox(39), FreshBox(40), FreshBox(41), FreshBox(42), FreshBox(43), FreshBox(44), FreshBox(45), FreshBox(46), FreshBox(47), FreshBox(48), FreshBox(49), FreshBox(50), FreshBox(51), FreshBox(52), FreshBox(53), FreshBox(54)]
+0  NewObject
+1  MakeClosure(0, [])
+2  SetField("voice")
+3  MakeClosure(1, [])
+4  SetField("speak")
+5  MakeClosure(2, [])
+6  SetField("describe")
+7  SetBoxed(0)
+8  MakeClosure(3, [])
+9  SetBoxed(1)
+10  MakeClosure(4, [0, 1])
+11  SetBoxed(2)
+12  MakeClosure(5, [])
+13  SetBoxed(3)
+14  MakeClosure(6, [2])
+15  SetBoxed(4)
+16  LoadBoxed(2, "Animal")
+17  SetBoxed(5)
+18  NewObject
+19  LoadBoxed(0, "#methods Animal")
+20  SpreadFields
+21  MakeClosure(7, [])
+22  SetField("voice")
+23  MakeClosure(8, [])
+24  SetField("describe")
+25  LoadBoxed(0, "#methods Animal")
+26  GetProperty("describe")
+27  SetField("þsuper Animal describe")
+28  SetBoxed(6)
+29  MakeClosure(9, [1])
+30  SetBoxed(7)
+31  MakeClosure(10, [6, 7])
+32  SetBoxed(8)
+33  MakeClosure(11, [8])
+34  SetBoxed(9)
+35  LoadBoxed(3, "Animal.kingdom")
+36  SetBoxed(10)
+37  LoadBoxed(8, "Dog")
+38  SetBoxed(11)
+39  NewObject
+40  LoadBoxed(6, "#methods Dog")
+41  SpreadFields
+42  MakeClosure(12, [])
+43  SetField("voice")
+44  MakeClosure(13, [])
+45  SetField("speak")
+46  LoadBoxed(6, "#methods Dog")
+47  GetProperty("voice")
+48  SetField("þsuper Dog voice")
+49  LoadBoxed(6, "#methods Dog")
+50  GetProperty("speak")
+51  SetField("þsuper Dog speak")
+52  SetBoxed(12)
+53  MakeClosure(14, [7])
+54  SetBoxed(13)
+55  MakeClosure(15, [12, 13])
+56  SetBoxed(14)
+57  LoadBoxed(9, "Dog.make")
+58  SetBoxed(15)
+59  LoadBoxed(10, "Dog.kingdom")
+60  SetBoxed(16)
+61  LoadBoxed(2, "Animal")
+62  SetBoxed(17)
+63  NewObject
+64  LoadBoxed(0, "#methods Animal")
+65  SpreadFields
+66  SetBoxed(18)
+67  MakeClosure(16, [1])
+68  SetBoxed(19)
+69  MakeClosure(17, [18, 19])
+70  SetBoxed(20)
+71  LoadBoxed(3, "Animal.kingdom")
+72  SetBoxed(21)
+73  LoadBoxed(4, "Animal.make")
+74  SetBoxed(22)
+75  LoadBoxed(2, "Animal")
+76  PushText("generic")
+77  PushNumber(6)
+78  Call(2, "Animal")
+79  SetBoxed(23)
+80  LoadBoxed(8, "Dog")
+81  PushText("rex")
+82  PushText("sit")
+83  PushText("roll")
+84  MakeArray(2)
+85  Call(2, "Dog")
+86  SetBoxed(24)
+87  LoadBoxed(14, "Puppy")
+88  PushText("bit")
+89  PushText("beg")
+90  MakeArray(1)
+91  Call(2, "Puppy")
+92  SetBoxed(25)
+93  LoadBoxed(20, "Bird")
+94  PushText("tweety")
+95  Call(1, "Bird")
+96  SetBoxed(26)
+97  LoadBuiltin(0)
+98  MethodLookup("log")
+99  LoadBoxed(23, "a")
+100  GetProperty("sound")
+101  LoadBoxed(24, "d")
+102  GetProperty("sound")
+103  LoadBoxed(25, "p")
+104  GetProperty("sound")
+105  LoadBoxed(26, "b")
+106  GetProperty("sound")
+107  CallMethod("log", 4)
+108  Pop
+109  LoadBuiltin(0)
+110  MethodLookup("log")
+111  LoadBoxed(23, "a")
+112  MethodLookup("speak")
+113  CallMethod("speak", 0)
+114  CallMethod("log", 1)
+115  Pop
+116  LoadBuiltin(0)
+117  MethodLookup("log")
+118  LoadBoxed(24, "d")
+119  MethodLookup("speak")
+120  CallMethod("speak", 0)
+121  CallMethod("log", 1)
+122  Pop
+123  LoadBuiltin(0)
+124  MethodLookup("log")
+125  LoadBoxed(25, "p")
+126  MethodLookup("speak")
+127  CallMethod("speak", 0)
+128  CallMethod("log", 1)
+129  Pop
+130  LoadBuiltin(0)
+131  MethodLookup("log")
+132  LoadBoxed(24, "d")
+133  MethodLookup("describe")
+134  CallMethod("describe", 0)
+135  CallMethod("log", 1)
+136  Pop
+137  LoadBuiltin(0)
+138  MethodLookup("log")
+139  LoadBoxed(25, "p")
+140  MethodLookup("describe")
+141  CallMethod("describe", 0)
+142  CallMethod("log", 1)
+143  Pop
+144  LoadBuiltin(0)
+145  MethodLookup("log")
+146  LoadBoxed(26, "b")
+147  MethodLookup("describe")
+148  CallMethod("describe", 0)
+149  LoadBoxed(26, "b")
+150  GetProperty("flies")
+151  CallMethod("log", 2)
+152  Pop
+153  LoadBuiltin(0)
+154  MethodLookup("log")
+155  LoadBoxed(3, "Animal.kingdom")
+156  Call(0, "Animal.kingdom")
+157  LoadBoxed(10, "Dog.kingdom")
+158  Call(0, "Dog.kingdom")
+159  LoadBoxed(16, "Puppy.kingdom")
+160  Call(0, "Puppy.kingdom")
+161  CallMethod("log", 3)
+162  Pop
+163  LoadBuiltin(0)
+164  MethodLookup("log")
+165  LoadBoxed(4, "Animal.make")
+166  PushText("cow")
+167  Call(1, "Animal.make")
+168  MethodLookup("describe")
+169  CallMethod("describe", 0)
+170  LoadBoxed(9, "Dog.make")
+171  PushText("fido")
+172  Call(1, "Dog.make")
+173  MethodLookup("describe")
+174  CallMethod("describe", 0)
+175  LoadBoxed(15, "Puppy.make")
+176  PushText("tiny")
+177  Call(1, "Puppy.make")
+178  MethodLookup("describe")
+179  CallMethod("describe", 0)
+180  CallMethod("log", 3)
+181  Pop
+182  PushText("a")
+183  LoadBoxed(23, "a")
+184  MakeArray(2)
+185  PushText("d")
+186  LoadBoxed(24, "d")
+187  MakeArray(2)
+188  PushText("p")
+189  LoadBoxed(25, "p")
+190  MakeArray(2)
+191  PushText("b")
+192  LoadBoxed(26, "b")
+193  MakeArray(2)
+194  PushText("o")
+195  NewObject
+196  MakeArray(2)
+197  MakeArray(5)
+198  IterStart
+199  SetLocal(55)
+200  PushNumber(0)
+201  SetLocal(56)
+202  IterNext(55, 26)
+203  DestructureItems
+204  SetLocal(59)
+205  LoadLocal(59)
+206  ItemOf(0)
+207  SetLocal(57)
+208  LoadLocal(59)
+209  ItemOf(1)
+210  SetLocal(58)
+211  LoadBuiltin(0)
+212  MethodLookup("log")
+213  LoadLocal(57)
+214  LoadLocal(58)
+215  LoadBoxed(2, "Animal")
+216  InstanceOf("Animal")
+217  LoadLocal(58)
+218  LoadBoxed(8, "Dog")
+219  InstanceOf("Dog")
+220  LoadLocal(58)
+221  LoadBoxed(14, "Puppy")
+222  InstanceOf("Puppy")
+223  LoadLocal(58)
+224  LoadBoxed(20, "Bird")
+225  InstanceOf("Bird")
+226  CallMethod("log", 5)
+227  Pop
+228  Loop(27)
+229  NewObject
+230  SetBoxed(27)
+231  MakeClosure(18, [])
+232  SetBoxed(28)
+233  MakeClosure(19, [27, 28])
+234  SetBoxed(29)
+235  LoadBoxed(29, "Named")
+236  SetBoxed(30)
+237  NewObject
+238  LoadBoxed(27, "#methods Named")
+239  SpreadFields
+240  MakeClosure(20, [])
+241  SetField("greet")
+242  SetBoxed(31)
+243  MakeClosure(21, [28])
+244  SetBoxed(32)
+245  MakeClosure(22, [31, 32])
+246  SetBoxed(33)
+247  LoadBuiltin(0)
+248  MethodLookup("log")
+249  LoadBoxed(33, "Person")
+250  PushText("Ada")
+251  Call(1, "Person")
+252  MethodLookup("greet")
+253  CallMethod("greet", 0)
+254  LoadBoxed(33, "Person")
+255  PushText("Alan")
+256  PushText("Turing")
+257  PushText("Dr")
+258  PushText("Prof")
+259  Call(4, "Person")
+260  MethodLookup("greet")
+261  CallMethod("greet", 0)
+262  CallMethod("log", 2)
+263  Pop
+264  NewObject
+265  MakeClosure(23, [])
+266  SetField("total")
+267  SetBoxed(34)
+268  MakeClosure(24, [])
+269  SetBoxed(35)
+270  MakeClosure(25, [34, 35])
+271  SetBoxed(36)
+272  LoadBoxed(36, "Base")
+273  SetBoxed(37)
+274  NewObject
+275  LoadBoxed(34, "#methods Base")
+276  SpreadFields
+277  SetBoxed(38)
+278  MakeClosure(26, [35])
+279  SetBoxed(39)
+280  MakeClosure(27, [38, 39])
+281  SetBoxed(40)
+282  LoadBoxed(40, "Middle")
+283  SetBoxed(41)
+284  NewObject
+285  LoadBoxed(38, "#methods Middle")
+286  SpreadFields
+287  MakeClosure(28, [])
+288  SetField("total")
+289  LoadBoxed(38, "#methods Middle")
+290  GetProperty("total")
+291  SetField("þsuper Middle total")
+292  SetBoxed(42)
+293  MakeClosure(29, [39])
+294  SetBoxed(43)
+295  MakeClosure(30, [42, 43])
+296  SetBoxed(44)
+297  MakeArray(0)
+298  SetBoxed(45)
+299  LoadBoxed(44, "Top")
+300  LoadBoxed(45, "log")
+301  Call(1, "Top")
+302  SetBoxed(46)
+303  LoadBuiltin(0)
+304  MethodLookup("log")
+305  LoadBoxed(45, "log")
+306  LoadBoxed(46, "t")
+307  MethodLookup("total")
+308  CallMethod("total", 0)
+309  LoadBoxed(36, "Base")
+310  MakeArray(0)
+311  Call(1, "Base")
+312  MethodLookup("total")
+313  CallMethod("total", 0)
+314  CallMethod("log", 3)
+315  Pop
+316  NewObject
+317  MakeClosure(31, [])
+318  SetField("add")
+319  SetBoxed(47)
+320  MakeClosure(32, [])
+321  SetBoxed(48)
+322  MakeClosure(33, [47, 48])
+323  SetBoxed(49)
+324  LoadBoxed(49, "Tally")
+325  SetBoxed(50)
+326  NewObject
+327  LoadBoxed(47, "#methods Tally")
+328  SpreadFields
+329  MakeClosure(34, [])
+330  SetField("add")
+331  LoadBoxed(47, "#methods Tally")
+332  GetProperty("add")
+333  SetField("þsuper Tally add")
+334  SetBoxed(51)
+335  MakeClosure(35, [48])
+336  SetBoxed(52)
+337  MakeClosure(36, [51, 52])
+338  SetBoxed(53)
+339  LoadBoxed(53, "LoudTally")
+340  Call(0, "LoudTally")
+341  SetBoxed(54)
+342  PushNumber(1)
+343  PushNumber(2)
+344  PushNumber(3)
+345  MakeArray(3)
+346  MethodLookup("forEach")
+347  MakeClosure(37, [54])
+348  CallMethod("forEach", 1)
+349  Pop
+350  LoadBuiltin(8)
+351  MakeClosure(38, [54])
+352  PushNumber(5)
+353  Call(2, "setTimeout")
+354  Pop
+355  Finish
+[exit 0]
