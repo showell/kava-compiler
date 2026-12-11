@@ -11,8 +11,8 @@ executable, `main.exe`; `scripts/transpile.shale` runs it.
 modules `generated/` holds):
 
 1. **The tools.** roc-types once, on `kava/roc/Kava.roc` (the app that
-   reaches the layers' modules); roc-ast once, on every module of the run,
-   into one flat file. Both must name the pinned Roc.
+   reaches the layers' modules); roc-ast once, on every module of the run
+   (each from `js/roc` or `kava/roc`), into one flat file. Both must name the pinned Roc.
 2. **One `main.exe` run for the whole layer**, given the run's flat file,
    the types, the cut-over modules (compiler/'s, from their first lines:
    context, never written) and the targets. It:
@@ -20,7 +20,11 @@ modules `generated/` holds):
       (`checked_types.ml`, each type parsed once by `checked_type.ml`);
       a type port/cut_over_shapes.txt names as a cut-over type is that
       type from here on, written and checked (`cut_over_shapes.ml`);
-   2. reads every module into Roc's shapes (`reader.ml` → `syntax.ml`);
+   2. reads every module into Roc's shapes (`reader.ml` → `syntax.ml`):
+      the `Name :: [].{ ... }` block and any file-level definitions and
+      types after it, each unqualified read of one qualified by the
+      module (a pattern binding such a name is refused); an import of a
+      package's module (`import js.Lexer`) is that module (`Lexer`);
    3. finds what the entry points reach (`reachability.ml`, entries in
       `port/entry_points.txt`); nothing else is translated;
    4. names the anonymous types once for the run, in the run's order,
@@ -112,8 +116,12 @@ every layer so far is cut over and the transpiler is parked (docs/PLAN.md,
   which items a tuple `==` binds (`Totality.tuple_item_binding_flags`), and
   whether `hoist` may lift the `?`s into `let*`s (`Totality.hoistable_tries`),
   all from the run's total functions (`Totality.decide`, called from main.ml).
-- **Equality**: library types, nominal is_eq (names.txt), derived
-  (`derived_equality` → equality.ml).
+- **Equality**: library types, nominal is_eq (names.txt), `=` on a plain
+  Try (`is_plain_try`: a whole number, Str or Bool ok, bare error tags),
+  derived (`derived_equality` → equality.ml).
+- **Dec**: a whole-number Dec is an int (`dec-as-int`); its
+  `minus_saturated` and `plus_saturated` are I64's checked steps
+  (`dec_methods`), any other Dec method is refused.
 - **Markers**: `marker`; weights in `port/suspicion.txt`.
 - **String builders**: decided in `string_builders.ml` by its one entry,
   `String_builders.decide` (called from main.ml, first without the run's
@@ -145,10 +153,10 @@ test/test_transpiler.ml.
 
 | File | What it holds |
 |---|---|
-| `entry_points.txt` | the layers' entry points |
+| `entry_points.txt` | the layers' entry points (scripts/probe_kava.shale and scripts/transpiled_trees.shale add theirs to a scratch copy) |
 | `names.txt` | every rename, reviewed by hand |
 | `pairs.txt` | record shapes that are OCaml pairs |
-| `cut_over_shapes.txt` | a declared type that is a cut-over one (`Ast.Where is Lexer.TokenPlace`); Roc fields a cut-over record holds in one (`Lexer.Token:line,column position Lexer.TokenPlace`) |
+| `cut_over_shapes.txt` | a declared type that is a cut-over one (`Ast.Where is Lexer.TokenPlace`); Roc fields a cut-over record holds in one (`Lexer.Token:line,column position Lexer.TokenPlace`); a cut-over module's anonymous union its hand OCaml made an option (`Ast.handler is option`) |
 | `printers.txt` | the oracle printers (their strings are output) |
 | `suspicion.txt` | each marker kind's weight |
 | `fragments.txt` | hand-written OCaml for a Roc function (none now) |

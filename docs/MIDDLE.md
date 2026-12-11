@@ -122,9 +122,10 @@ check), which is a cheap oracle of its own.
 
 ## 4. Transpile or hand-write: the probe
 
-The transpiler (`scripts/transpile.shale`) reads modules of `js/roc` only.
-The probe was a copy of it, `scripts/probe_transpile_kava.shale`, left in
-the lane clone and not committed. It differs in one line: a module found in
+The transpiler (`scripts/transpile.shale`) read modules of `js/roc` only
+(it now reads `kava/roc` too). The probe was a copy of it,
+`scripts/probe_transpile_kava.shale`, left in the lane clone and not
+committed; `scripts/probe_kava.shale` is the committed one. It differs in one line: a module found in
 `kava/roc` is read from there. Its port tables were a scratch copy with
 entry points written per unit. Each run took 7 to 15 s (roc-types on
 Kava.roc 4 to 5 s). The output check (the names check) never ran, since no
@@ -186,6 +187,54 @@ the probes, most frequent first:
   the Roc's shapes. docs/PLAN.md ("The cutover, layer by layer") already
   names this: the next layer's transpile starts by teaching the transpiler
   the hand-shaped layers below it.
+
+**The U1+U2 probe, before and after the first transpiler lane**
+(`shale scripts/probe_kava.shale`, committed: U1+U2's 18 modules, entry
+`KavaReader.program`; the numbers above came from an uncommitted copy
+with another module list, hence 86 there and 72 here). Both blockers are
+fixed: a module's file-level definitions are read as its own (U6's
+modules, KavaOutput and KavaProved now read), and tuples in types are
+OCaml's tuples.
+
+| Module | Before | After |
+|---|---|---|
+| Edits | 2 | 0 |
+| KavaTypes | 16 | 15 |
+| KavaCostSize | 4 | 4 |
+| KavaState | 4 | 0 |
+| KavaReaderSyntax | 1 | 0 |
+| KavaTypingAliases | 5 | 1 |
+| KavaReaderAnnotations | 5 | 3 |
+| KavaReaderExpects | 2 | 0 |
+| KavaReaderFunctions | 10 | 10 |
+| KavaReaderUses | 3 | 0 |
+| KavaReaderGrammar | 20 | 15 |
+| the other seven | 0 | 0 |
+| **all** | **72** | **48** |
+
+What fixed the most: kava imports the front end as `js.Lexer`, which the
+reader took for a module named `js.Lexer`, so no kava module saw Lexer's or
+Ast's types (a twin of TokenKind was named in KavaState, and every `==` on
+a token kind was refused); and Dec's `minus_saturated` (12).
+
+What the 48 left need, most first:
+
+- *Generalized local lambdas* (about 27): a lambda bound to a name
+  (`is_before = |one, other| ...`, `is_inside = |met| ...`) is generalized
+  by Roc, so its body's types are open records, open unions and number
+  variables with `where` constraints. KavaTypes.sorted_texts alone is 15. The
+  rule needed: type such a lambda's body at its uses (one pass, one entry).
+- *One union, two declared owners* (the rest of the `==` refusals and both
+  shared-tag refusals): KavaChecks.Parameter's `hold` union is named
+  `parameter_hold` (KavaChecks doesn't import KavaState), and KavaState
+  declares `Hold` with the same tags, so `Equality.resolve` finds two and
+  gives none. The rule needed: a declared alias of a shape an earlier
+  module already named is that type, not a second one.
+- *List patterns* (`[word, "length"]`, 4, KavaCostSize) and record patterns
+  with `..` (2).
+- *Records no alias declares* (5), `return`/`?` in a lambda (1), a
+  recursive call from a function with `?` (1), a lambda reading a `var` (4,
+  refused by design).
 
 **The similarity rows** (`scripts/similarity.shale`) compare generated
 OCaml with the hand OCaml in `compiler/`. No middle module has a hand
