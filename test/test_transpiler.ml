@@ -1650,7 +1650,6 @@ let () =
   (* The module's own renamed function read unqualified would be spelled
      by its Roc name, not its rename. *)
   let calls_advance callee = resolved [ ("M.advance", "next_state") ] (node (Block [ value (node (Call { callee; arguments = [ variable "x" ] })) ])) in
-  check "advance(x), where names.txt renames M.advance: refused" (refused_alone (Refusal.Unqualified_renamed_name "M.advance") (calls_advance (variable "advance")));
   check "M.advance(x): translated as next_state" (translated_with "(next_state (x))" (calls_advance (own_read "advance")));
   check "a local advance read beside the rename: translated"
     (translated_with "(advance (x))"

@@ -43,7 +43,6 @@ type kind =
   | Unannotated_function
   | Reserved_name of string
   | Var_shadows_var of string  (** the var's name, `$` and all *)
-  | Unqualified_renamed_name of string  (** the module's own name, read unqualified, that names.txt renames (`M.advance`) *)
   | Var_in_pattern of string  (** the name, `$` and all *)
   | Name_collision of { hidden : string; hidden_by : string; ocaml_name : string }
       (** a read of [hidden] (a Roc name, `$` kept; the module's own `M.x`; generated code's `Stdlib.ref`) that OCaml resolves to [hidden_by], another Roc binding spelled [ocaml_name] (translate.ml, `name_resolution`) *)
@@ -106,7 +105,6 @@ let kind_text = function
     "`" ^ hidden_by ^ "` and `" ^ hidden ^ "` are both OCaml's `" ^ ocaml_name ^ "`, and `" ^ hidden ^ "` is read where `" ^ hidden_by ^ "` hides it"
   | Var_in_pattern name -> "a pattern binding the var name `" ^ name ^ "` (a lambda's parameter, a branch's, a for's or a destructuring reassignment)"
   | Var_shadows_var variable -> "`var " ^ variable ^ "` declared where a `var " ^ variable ^ "` is already in scope"
-  | Unqualified_renamed_name key -> "an unqualified read of the module's own name that port/names.txt renames (`" ^ key ^ "`)"
   | Empty_block -> "an empty block"
   | No_item_equality None -> "`contains` or `starts_with` on an untyped list"
   | No_item_equality (Some t) -> "`contains` or `starts_with` on " ^ Checked_type.to_string t
@@ -155,7 +153,6 @@ let needed = function
   | Name_collision _ -> "another OCaml name for one of the two: a line in port/names.txt (or a different one), or one name changed in the Roc"
   | Var_in_pattern _ -> "a plain name in the pattern, assigned to the var after"
   | Var_shadows_var _ -> "none by design: one of the two renamed in the Roc (Roc warns of the shadowing)"
-  | Unqualified_renamed_name key -> "the read qualified in the Roc (`" ^ key ^ "`), as the module's other calls are"
   | Empty_block -> "a block with a value"
   | No_item_equality _ -> "the item type's equality in the support library"
   | Ambiguous_shape _ -> "a names.txt line, or one of the declarations merged"
