@@ -63,6 +63,9 @@ const PORT = arg("port", "port")
 const HAND_ONLY = {"compiler/front_end.ml", "compiler/shared_refusal.ml"}
 const OUT_ML = re_replace(re_replace(arg("out", "generated"), "^(\\./)+", ""), "/+$", "")
 const CONTEXT = arg("context", "")
+-- The hand OCaml the output is built with, where main.exe looks for the
+-- types a cut-over module must still declare: `context`, or compiler/.
+const HAND = (CONTEXT ~= "" and CONTEXT) or "compiler"
 -- This `out`'s own folder under OUT, named for OUT_ML as spelled, so runs
 -- into two outs from one checkout (gates.shale's fresh/ and generated/)
 -- never share a tool output, a staging folder or a backup.
@@ -282,7 +285,7 @@ function main()
   -- One run of the transpiler over the whole layer: it writes each target
   -- module with no refusal, and equality.ml when the cut-over modules need one.
   local r = run({"dune", "exec", "--root", ".", "--no-build", "transpiler/main.exe", "--", real(RUN_DIR .. "/run.flat"),
-    real(RUN_DIR .. "/app.types"), real(PORT), pin, real(STAGED), join(cut_over, ","), join(modules, ",")}, {timeout_ms = 120000, tail = 100000})
+    real(RUN_DIR .. "/app.types"), real(PORT), real(HAND), pin, real(STAGED), join(cut_over, ","), join(modules, ",")}, {timeout_ms = 120000, tail = 100000})
   print(r.out)
   if r.code ~= 0 then fail(WHO .. ": the transpiler wrote nothing for some module (above); " .. OUT_ML .. " is unchanged, what it wrote is in " .. STAGED) end
   -- The shape census, one ranked list per run, beside the .ml files it

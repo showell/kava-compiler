@@ -5,7 +5,11 @@
    target module and writes it when nothing is refused (and equality.ml
    for the modules past their cutover, when they need one).
 
-     main.exe <run.flat> <app.types> <port folder> <roc-version> <out folder> <cut-over modules> <targets>
+     main.exe <run.flat> <app.types> <port folder> <hand folder> <roc-version> <out folder> <cut-over modules> <targets>
+
+   <hand folder> holds the cut-over modules' hand OCaml the run's output is
+   built with (compiler/, or transpile.shale's `context=`): where the names
+   a cut-over module must still declare are looked for.
 
    <cut-over modules> and <targets> are comma lists of Roc module names
    (`Lexer`; `NumberText,Ast,...`); the cut-over ones are context, never
@@ -17,7 +21,7 @@
    run that check (driver/check_names.exe on the build's .cmt files) before
    trusting the text. *)
 
-let usage = "main.exe <run.flat> <app.types> <port folder> <roc-version> <out folder> <cut-over modules> <targets>"
+let usage = "main.exe <run.flat> <app.types> <port folder> <hand folder> <roc-version> <out folder> <cut-over modules> <targets>"
 
 let words list = List.filter (fun w -> w <> "") (String.split_on_char ',' list)
 
@@ -30,7 +34,7 @@ let write_with_names out_path text =
   Out_channel.with_open_bin (Filename.remove_extension out_path ^ ".names") (fun channel ->
       Out_channel.output_string channel (Provenance.table_text entries))
 
-let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~targets =
+let run ~flat_path ~types_path ~port_folder ~hand_folder ~roc_version ~out_folder ~cut_over ~targets =
   Provenance.start_recording ();
   let tree = Flat_tree.read flat_path in
   let types = Checked_types.read types_path in
@@ -148,9 +152,6 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
   (* A type the run names in a cut-over module that a target imports must
      still be declared by that module's hand-owned OCaml, under the name
      names.txt gives it (Cut_over_shapes.checked_modules says which). *)
-  (* The repository's compiler/, where main.exe runs (scripts/transpile.shale
-     runs it from the root), whatever port/ copy the run reads. *)
-  let compiler_folder = Filename.concat (Sys.getcwd ()) "compiler" in
   let imports_of name =
     match List.find_opt (fun (_, (m : Syntax.roc_module), _, _) -> m.module_name = name) read with Some (_, m, _, _) -> m.imports | None -> []
   in
@@ -158,7 +159,7 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
   List.iter
     (fun (_, (whole : Syntax.roc_module), _, named, _, _, _, _, _) ->
       if List.mem whole.module_name checked then begin
-        let path = Filename.concat compiler_folder (Names.snake_case whole.module_name ^ ".ml") in
+        let path = Filename.concat hand_folder (Names.snake_case whole.module_name ^ ".ml") in
         if not (Sys.file_exists path) then Tool_output.malformed "%s is a cut-over module with no %s" whole.module_name path;
         let text = In_channel.with_open_bin path In_channel.input_all in
         List.iter
@@ -454,8 +455,11 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
 
 let () =
   match Sys.argv with
-  | [| _; flat_path; types_path; port_folder; roc_version; out_folder; cut_over; targets |] -> (
-    try run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over:(words cut_over) ~targets:(words targets)
+  | [| _; flat_path; types_path; port_folder; hand_folder; roc_version; out_folder; cut_over; targets |] -> (
+    try
+      if not (Sys.file_exists hand_folder && Sys.is_directory hand_folder) then
+        Tool_output.malformed "the hand folder %s is no folder" hand_folder;
+      run ~flat_path ~types_path ~port_folder ~hand_folder ~roc_version ~out_folder ~cut_over:(words cut_over) ~targets:(words targets)
     with Tool_output.Malformed message ->
       prerr_endline ("transpile: " ^ message);
       exit 1)
