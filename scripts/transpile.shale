@@ -26,10 +26,11 @@
 -- are built in OUT/check with the support library and their context, and
 -- driver/check_names.exe holds every identifier in them to the .names
 -- table main.exe wrote beside each. A build failure, a mismatch, or an .ml
--- with no table stops the run. The context is compiler/'s cut-over modules
--- the run reads (and shared_refusal.ml), or `context=<folder>`'s .ml and
--- .mli files instead (scripts/transpiled_trees.shale passes the
--- Roc-shaped lexer the generated layers call).
+-- with no table stops the run. The context is compiler/'s modules the
+-- output reads, transitively (never one the run wrote), or
+-- `context=<folder>`'s .ml and .mli files instead
+-- (scripts/transpiled_trees.shale passes the Roc-shaped lexer the
+-- generated layers call).
 
 const WHO = "scripts/transpile.shale"
 const SOURCE = "repos:roc-js-interpreter"
@@ -94,11 +95,31 @@ function check_names(cut_over)
     for p in glob(CONTEXT .. "/*.ml") do copy(p, build .. "/port/" .. basename(p)) end
     for p in glob(CONTEXT .. "/*.mli") do copy(p, build .. "/port/" .. basename(p)) end
   else
-    local context = {"shared_refusal"}
-    for m in cut_over do push(context, lower(re_replace(m, "([a-z0-9])([A-Z])", "\\1_\\2"))) end
-    for c in context do
-      for ext in {".ml", ".mli"} do
-        if exists("compiler/" .. c .. ext) then copy("compiler/" .. c .. ext, build .. "/port/" .. c .. ext) end
+    -- compiler/'s modules the output reads (`Parser_basics.`), and the
+    -- ones those read in turn; never one the run wrote, nor one that
+    -- reads it (a cut-over module built over its re-transpiled
+    -- dependency would not type).
+    local texts = {}
+    for p in glob(OUT_ML .. "/*.ml") do push(texts, read(p)) end
+    local written = {}
+    for p in glob(OUT_ML .. "/*.ml") do written[basename(p)] = true end
+    local taken = {x = true}
+    local grew = true
+    while grew do
+      grew = false
+      for p in sort(glob("compiler/*.ml")) do
+        local file = basename(p)
+        if has_key(written, file) or has_key(taken, file) then continue end
+        local unit = upper(sub(file, 1, 1)) .. sub(file, 2, -4) .. "."
+        local read_by = false
+        for t in texts do if contains(t, unit) then read_by = true end end
+        if read_by then
+          taken[file] = true
+          push(texts, read(p))
+          grew = true
+          copy(p, build .. "/port/" .. file)
+          if exists(p .. "i") then copy(p .. "i", build .. "/port/" .. file .. "i") end
+        end
       end
     end
   end
