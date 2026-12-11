@@ -33,6 +33,28 @@ let qualify ~module_name n =
 
 let tags_of d = match d.declaration.definition.shape with Type_tag_union tags -> Some tags | _ -> None
 
+(* Who owns a union or a record: the one declared type that is it, or
+   several (ambiguous), or none. *)
+type owner = Owned_by of string | Ambiguous of string list | Unowned
+
+(* The one rule for which declared record owns some fields, whether the
+   fields are a checked type's ([resolve]) or a written one's
+   ([record_owner]): the declared records with exactly these field names
+   ([names], sorted) whose field types agree with them ([types_agree], the
+   caller's reading of its own kind of types). Names alone never decide: a
+   record whose names match one declaration and whose types match none is
+   unowned. *)
+let owning_record declared ~names ~types_agree =
+  let fits d =
+    match d.declaration.definition.shape with
+    | Type_record declared_fields -> List.sort compare (List.map (fun f -> f.field_name) declared_fields) = names && types_agree d declared_fields
+    | _ -> false
+  in
+  match List.filter fits declared with
+  | [] -> Unowned
+  | [ d ] -> Owned_by d.qualified
+  | many -> Ambiguous (List.map (fun d -> d.qualified) many)
+
 (* Whether a declared payload type agrees with the checker's: names by their
    qualified names, applications part by part, a union or record the checker
    printed as its shape by the declared type it is (or narrows); only a type
@@ -104,25 +126,17 @@ and resolve declared (t : Checked_type.t) =
                tags
         | None -> false)
   | Checked_type.Record { fields; record_is_open = false } -> (
-    let names = List.sort compare (List.map fst fields) in
-    let named = List.filter (fun d ->
-        match d.declaration.definition.shape with
-        | Type_record declared_fields -> List.sort compare (List.map (fun f -> f.field_name) declared_fields) = names
-        | _ -> false) declared
-    in
-    match named with
-    | [ d ] -> Some d.qualified
-    | _ :: _ :: _ ->
-      (* Several of these field names: the one whose field types agree
-         (KavaState.contracted_parameters' and KavaTypes.Alias's `shape`). *)
-      one (fun d -> List.memq d named && payload_agrees ~declared ~module_name:d.module_name d.declaration.definition t)
-    | [] -> None)
+    (* Several records may have these field names (KavaState.contracted_parameters'
+       and KavaTypes.Alias's `shape`): the one whose field types agree. *)
+    let types_agree d _ = payload_agrees ~declared ~module_name:d.module_name d.declaration.definition t in
+    match owning_record declared ~names:(List.sort compare (List.map fst fields)) ~types_agree with
+    | Owned_by q -> Some q
+    | Ambiguous _ | Unowned -> None)
   | _ -> None
 
 (* Who owns a union written in a declaration of [module_name] (its tags and
    their payload types): the one declared union of the same tags and
    payload types, or several (ambiguous), or none. *)
-type owner = Owned_by of string | Ambiguous of string list | Unowned
 
 (* A type expression as text, its names qualified by the module it is written
    in: two written types are the same when their keys are. *)
@@ -159,11 +173,8 @@ let record_owner declared ~module_name (fields : record_field_type list) =
     List.sort compare (List.map (fun f -> f.field_name ^ ": " ^ type_key ~module_name f.field_type) fields)
   in
   let wanted = key_of ~module_name fields in
-  let fits d = match d.declaration.definition.shape with Type_record declared_fields -> key_of ~module_name:d.module_name declared_fields = wanted | _ -> false in
-  match List.filter fits declared with
-  | [] -> Unowned
-  | [ d ] -> Owned_by d.qualified
-  | many -> Ambiguous (List.map (fun d -> d.qualified) many)
+  let types_agree d declared_fields = key_of ~module_name:d.module_name declared_fields = wanted in
+  owning_record declared ~names:(List.sort compare (List.map (fun f -> f.field_name) fields)) ~types_agree
 
 (* The generated function's name: `token_kind_is_eq` for Lexer.TokenKind. *)
 let function_name qualified =

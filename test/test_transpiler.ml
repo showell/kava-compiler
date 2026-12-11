@@ -1120,9 +1120,18 @@ let () =
     (Option.map (fun r -> r.Translate.roc_name) (Translate.record_alias own_and_imported (site_record "Str")) = Some "M.Proved");
   check "resolve: two records of one field names, the one whose types agree"
     (Equality.resolve two_shapes.equality_declared (checked_record "U8") = Some "A.Named");
-  check "near miss: resolve, a record of one field names alone, whatever its types"
-    (Equality.resolve (Equality.declared_types [ module_with "A" [ record_decl "Named" [ ("name", node (Type_name "Str")); ("shape", u8) ] ] ]) (checked_record "F64")
-     = Some "A.Named");
+  (* One rule decides a record's owner (Equality.owning_record), for a
+     checked record and a written one alike: names and types together. *)
+  let one_named = Equality.declared_types [ module_with "A" [ record_decl "Named" [ ("name", node (Type_name "Str")); ("shape", u8) ] ] ] in
+  check "resolve: a record whose names match one declaration and whose types match none is unowned"
+    (Equality.resolve one_named (checked_record "F64") = None);
+  check "near miss: resolve, the same names with the types agreeing"
+    (Equality.resolve one_named (checked_record "U8") = Some "A.Named");
+  let written shape : Syntax.record_field_type list = [ { field_name = "name"; field_type = node (Type_name "Str") }; { field_name = "shape"; field_type = node (Type_name shape) } ] in
+  check "record_owner: the same record written, by the same rule, unowned"
+    (Equality.record_owner one_named ~module_name:"A" (written "F64") = Equality.Unowned);
+  check "near miss: record_owner, the types agreeing"
+    (Equality.record_owner one_named ~module_name:"A" (written "U8") = Equality.Owned_by "A.Named");
   check "near miss: field types neither has leave it undecided"
     (Translate.record_alias two_shapes (checked_record "F64") = None);
   (* Duplicate unions (duplicate_unions.ml): a later module's declared union

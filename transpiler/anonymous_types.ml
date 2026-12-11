@@ -177,7 +177,12 @@ let name_types ?(declared = []) names (m : roc_module) =
                     | Type_record (_ :: _ as fields) -> (
                       match Equality.record_owner declared ~module_name:m.module_name fields with
                       | Equality.Owned_by q -> { p with shape = Type_name q }
-                      | _ -> p)
+                      (* Several owners (Ambiguous) is left inline on
+                         purpose, unlike an annotation's, which is refused:
+                         the inline record is the tag's own, and a mismatch
+                         with a caller's declared record is a build error,
+                         never a silent one. *)
+                      | Equality.Ambiguous _ | Equality.Unowned -> p)
                     | _ -> p)
                   g.payload_types })
           tags
