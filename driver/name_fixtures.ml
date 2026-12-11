@@ -260,6 +260,9 @@ let fixtures =
       pair "names_module_value_onto_not" ~renames:(fun target -> [ ("M.flip", target) ]) ~capturing:"not" ~harmless:"flip_it"
         ~extra:(fun _ -> [ definition "flip" (function_type [ type_variable "a" ] (type_variable "a")) [ "v" ] (variable "v") ])
         (fun _ -> block [ value (call "h2" [ variable "x"; node (Not (variable "c")) ]) ]);
+      (* A Roc local spelled `not`. *)
+      pair "names_roc_local_not" ~capturing:"not" ~harmless:"flip" (fun n ->
+          block [ bind n (variable "h"); value (call "h2" [ call n [ variable "x" ]; node (Not (variable "c")) ]) ]);
       (* Two ref vars renamed onto one name. *)
       pair "names_two_refs_one_name" ~renames:(fun target -> [ ("M.f:$a", "t"); ("M.f:$b", target) ]) ~capturing:"t" ~harmless:"u" (fun _ ->
           block

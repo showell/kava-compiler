@@ -403,8 +403,6 @@ let preposition_note environment (node : _ located) ocaml =
    A pattern can't bind a var's `$` name: OCaml has no such name. *)
 let bound_name ?provenance environment (node : _ located) name =
   if is_var name then refuse environment node (Var_in_pattern name)
-  else if List.mem name Names.reserved_values && not (Names.is_renamed environment.names name) then
-    refuse environment node (Reserved_name name)
   else
     let ocaml, renamed = Names.value environment.names name in
     let note = if renamed then marker environment "keyword-rename" node (name ^ " is an OCaml keyword") else "" in

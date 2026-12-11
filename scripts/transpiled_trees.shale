@@ -90,6 +90,8 @@ names_local_onto_not_caught caught
 names_local_onto_not_clean clean
 names_module_value_onto_not_caught caught
 names_module_value_onto_not_clean clean
+names_roc_local_not_caught caught
+names_roc_local_not_clean clean
 names_two_refs_one_name_caught caught
 names_two_refs_one_name_clean clean
 ]=]

@@ -58,14 +58,6 @@ let read path =
     (Tool_output.read_lines path);
   { renames }
 
-(* The Stdlib values the emitted text calls unqualified: a binding spelled
-   so would hide it (Reserved_name for a Roc name, Name_collision for a
-   rename). Exactly the names translate.ml's, loops.ml's and equality.ml's
-   templates call: test/test_transpiler.ml scans their string literals and
-   fails on a name missing here, or one here none calls. Hand-listed, as
-   the templates are literals the program can't read back. *)
-let reserved_values = [ "not"; "ref"; "raise" ]
-
 (* The suffix of a derived equality's name (equality.ml, `token_kind_is_eq`),
    which the emitted text calls unqualified within its own module. *)
 let derived_equality_suffix = "_is_eq"
