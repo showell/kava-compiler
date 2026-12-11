@@ -27,3 +27,15 @@ let is_gt (a : t) b = a > b
 let is_gte (a : t) b = a >= b
 
 let to_str (a : t) = string_of_int a
+
+(* Checked, as plus is: an answer past 63 bits is refused, never wrapped. *)
+let times a b = if a <> 0 && b > max_int / a then Crash.past_63_bits "U64.times" else a * b
+
+let max (a : t) b = if a > b then a else b
+
+(* Exact below 2^53, rounded to the nearest double above, as Roc's is. *)
+let to_f64 (a : t) = float_of_int a
+
+(* Roc's U64.until: the numbers from [a] up to but not [b], as an iterator
+   (Rlist.from_iter). *)
+let until (a : t) (b : t) : t Seq.t = Seq.init (if b > a then b - a else 0) (fun i -> a + i)

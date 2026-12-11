@@ -121,6 +121,7 @@ let environment ~types ~declared renames =
     counts = Counts.empty;
     current_definition = Translate.fresh_definition_state ();
     roc_can_scopes = None;
+    visible_modules = None;
   }
 
 (* [mutation]: a text the emitted OCaml must hold once, and the text of the

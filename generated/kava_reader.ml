@@ -37,7 +37,7 @@ let joins = "reads as part of the `expect` above it" in
 let why = ((missing) ^ ": the line starting with " ^ (first) ^ " " ^ (joins)) in
 (raise (Fault ((Kava_state.fault_here (({ (read) with at = at } : Kava_state.state)) (why)))))
 end)
-| Error (Not_found) -> (();
+| Error (Kava_reader_expects.Not_found) -> (();
 (if (not ((Kava_state.is_punct (read) (";")))) then (begin
 let found = (Kava_state.spelling (read) ((read : Kava_state.state).at)) in
 (raise (Fault ((Kava_state.fault_here (read) (((missing) ^ ", not " ^ (found)))))))

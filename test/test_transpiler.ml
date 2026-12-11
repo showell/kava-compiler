@@ -75,6 +75,7 @@ let environment ?(types = []) ?(groups = []) ?roc_can_scopes () =
     counts = Counts.empty;
     current_definition = Translate.fresh_definition_state ();
     roc_can_scopes;
+    visible_modules = None;
   }
 
 let kinds (environment : Translate.environment) =
@@ -616,6 +617,31 @@ let () =
   check "names.txt names it better" (List.map (fun d -> d.type_name) added = [ "switch_case_condition" ]);
   let aliased = { case_module with type_declarations = [ { (List.hd case_module.type_declarations) with definition = node (Type_record [ { field_name = "test"; field_type = u8 } ]) } ] } in
   check "a field with a named type names nothing" ((fun (_, added, _) -> added) (Anonymous_types.name_types plain_names aliased) = []);
+  (* A union in a tag's payload inside a field's union: `<union>_<tag>`. *)
+  let inner = node (Type_tag_union [ { tag_name = "Slot"; payload_types = [ u8 ] }; { tag_name = "Boxed"; payload_types = [ u8 ] } ]) in
+  let frame = node (Type_tag_union [ { tag_name = "Declared"; payload_types = [ inner ] }; { tag_name = "Undeclared"; payload_types = [] } ]) in
+  let program_module =
+    { case_module with
+      type_declarations =
+        [ { type_declaration_span = None; named_for = None; type_kind = Alias; type_name = "Program";
+            definition = node (Type_record [ { field_name = "frame"; field_type = frame } ]); type_parameters = [] } ] }
+  in
+  let _, added, _ = Anonymous_types.name_types plain_names program_module in
+  check "a union in a payload of a field's union is named union_tag, and the outer names it"
+    (List.sort compare (List.map (fun d -> d.type_name) added) = [ "program_frame"; "program_frame_declared" ]
+     && List.exists
+          (fun d ->
+            d.type_name = "program_frame"
+            && match d.definition.shape with
+               | Type_tag_union tags -> List.exists (fun t -> t.payload_types <> [] && List.for_all (fun (p : type_expression) -> p.shape = Type_name "M.program_frame_declared") t.payload_types) tags
+               | _ -> false)
+          added);
+  let flat_frame = node (Type_tag_union [ { tag_name = "Declared"; payload_types = [ u8 ] }; { tag_name = "Undeclared"; payload_types = [] } ]) in
+  let _, added, _ =
+    Anonymous_types.name_types plain_names
+      { program_module with type_declarations = [ { (List.hd program_module.type_declarations) with definition = node (Type_record [ { field_name = "frame"; field_type = flat_frame } ]) } ] }
+  in
+  check "near miss: a payload of no union names one type" (List.map (fun d -> d.type_name) added = [ "program_frame" ]);
   (* Field and tag renames keyed by their type. *)
   let keyed = Hashtbl.create 2 in
   Hashtbl.replace keyed "M.ForLoop:body" "for_body";
@@ -1086,6 +1112,12 @@ let () =
   in
   let module_with name decls = { module_name = name; definitions = []; expects = 0; imports = []; type_declarations = decls } in
   let two_owners = Equality.declared_types [ module_with "A" [ union_decl "Mode" [ "On"; "Off" ] ]; module_with "B" [ union_decl "Mode" [ "On"; "Off" ] ] ] in
+  (* A tag's union among the modules its module sees (visible_modules). *)
+  let on_tag = node ~line:40 (Tag "On") in
+  let seeing visible = { (environment ~types:[ (40, "[Off, On]") ] ()) with equality_declared = two_owners; visible_modules = visible } in
+  check "a tag of a shape two modules declare is the one its module sees"
+    (Translate.expression_union (seeing (Some [ "C"; "A" ])) on_tag = Some "A.Mode");
+  check "near miss: seeing both, it is neither" (Translate.expression_union (seeing (Some [ "C"; "A"; "B" ])) on_tag = None);
   let tags_of_names ts = List.map (fun t -> { tag_name = t; payload_types = [] }) ts in
   check "two declared unions of one shape: no owner, ambiguous"
     (Equality.union_owner two_owners ~module_name:"C" (tags_of_names [ "On"; "Off" ]) = Equality.Ambiguous [ "A.Mode"; "B.Mode" ]);

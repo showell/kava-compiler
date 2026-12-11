@@ -99,3 +99,6 @@ let from_str s : (int, from_str_error) result =
       else if negative && magnitude = "4611686018427387904" then Ok min_int
       else if negative then Ok (- int_of_string magnitude)
       else Ok (int_of_string magnitude)
+
+(* The low 32 bits, as a U32 (two's complement for a negative, as Roc's). *)
+let to_u32_wrap (a : t) = a land 0xFFFF_FFFF

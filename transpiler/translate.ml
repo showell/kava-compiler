@@ -94,6 +94,8 @@ type environment = {
   cut_over : string list;  (** the Roc modules past their cutover (compiler/): context, never written *)
   cut_over_shapes : Cut_over_shapes.t;  (** port/cut_over_shapes.txt: the cut-over records that hold fields in one *)
   equality_declared : Equality.declared list;  (** the run's declared types, for derived equality *)
+  visible_modules : string list option;
+      (** the module and those it imports, directly or through others: the only modules whose unions a tag of its code can be ([union_of]); none, no such limit (hand-built tests) *)
   mutable equality_wanted : string list;  (** the declared types whose derived equality this module calls *)
   structural_types : string list;  (** the compared types `=` decides, as Equality.decide_structural found them *)
   builders : String_builders.t;  (** the run's string builders (string_builders.ml): Str fields that are Rbuilders *)
@@ -609,8 +611,19 @@ let ascribed environment ~roc_type tag text =
     Printf.sprintf "(%s : %s)" text (if qualifier = environment.module_name then local else Names.ocaml_module environment.names qualifier ^ "." ^ local))
   | _ -> text
 
-(* The nominal union a tag belongs to, by the checker's type at its node. *)
-let union_of environment = function
+(* The nominal union a tag belongs to, by the checker's type at its node:
+   one of a module the code's module can see (`visible_modules`), so a twin
+   shape a module it never imports declares (Compile.program_error beside
+   Inspect.line_of_error, both `[Unsupported(Str)]`, for a tag of
+   ValueRules) is no candidate. *)
+let union_of environment checked =
+  let environment =
+    match environment.visible_modules with
+    | None -> environment
+    | Some visible ->
+      { environment with equality_declared = List.filter (fun (d : Equality.declared) -> List.mem d.module_name visible) environment.equality_declared }
+  in
+  match checked with
   | Some (Named name) when String.contains name '.' -> Some name
   | Some (Tag_union { tags; union_is_open = false } as shape) -> (
     (* A union the checker printed as its shape: the run's one declared union

@@ -250,6 +250,29 @@ leave the library's types for OCaml's, each named with its user.
 |---|---|---|
 | `Rlist.to_array` | the items as an array, in order | test/test_roc.ml only (since the lexer returns an OCaml list, `Parser_basics.start` uses `Array.of_list`) |
 
+## The VM's values and compiler (V1, V2)
+
+What js/roc's Heap, Inspect, ValueRules and Compile call besides the rows
+above (docs/VM.md, lane 2). "Roc" is read at the box's Roc checkout.
+
+| Builtin | Roc meaning | Use |
+|---|---|---|
+| `List.update` | the item at an index replaced by a function of it, `Err(OutOfBounds)` past the end (`Rlist.update_error`) | Heap.roc, Compile.roc |
+| `List.find_first_index` | the first accepted item's index, `Err(NotFound)` (`Rlist.find_first_index_error = No_match`, port/names.txt) | Heap.roc, Compile.roc |
+| `List.fold` | the state through every item, first to last | Inspect.roc |
+| `List.map_with_index` | the function of each item and its index | ValueRules.roc |
+| `List.join_map` | the lists the function gives, joined | Compile.roc |
+| `List.keep_oks` | the Ok values the function gives; its function's local Try of one bare tag is an option here (Checked_type.is_local_optional_result), so `Rlist.keep_oks` takes an option, and any other is a build error | Compile.roc |
+| `List.sum` | of U64s, checked | Compile.roc |
+| `List.from_iter`, `U64.until` | a range's numbers, `a` up to but not `b`, as a list (an iterator is an OCaml `Seq.t`) | Compile.roc |
+| `Dict.map`, `Dict.remove` | each value mapped with its key; the key's entry gone, unchanged when absent | Heap.roc |
+| `Str.repeat` | `n` copies | Inspect.roc |
+| `U64.times`, `U64.max`, `U64.to_f64` | checked (past 63 bits refused); the larger; the nearest double | Inspect.roc, ValueRules.roc |
+| `U32.to_f64`, `U8.to_u64` | exact | ValueRules.roc, Inspect.roc |
+| `I64.to_u32_wrap` | the low 32 bits | ValueRules.roc |
+| `F64.minus`, `F64.max`, `F64.sqrt`, `F64.pow`, `F64.rem_by` | IEEE; max is `if a > b then a else b` (a NaN gives the second); sqrt of a negative crashes; pow the platform's (vm-numbers 1 holds it); rem_by the dividend's sign (fmod) | Inspect.roc, ValueRules.roc |
+| `F64.floor_to_i64_try`, `F64.floor_to_u64_try` | the floor, then `to_i64_try` / `to_u64_try`: `Err(OutOfRange)` for NaN, the infinities and outside the type; from 2^62 out the port crashes past 63 bits | ValueRules.roc, Inspect.roc |
+
 ## Try: `Roc.Rtry`
 
 A Roc `Try` is OCaml's `result` (docs/PLAN.md); its methods are here.

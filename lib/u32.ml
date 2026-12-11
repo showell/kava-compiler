@@ -35,3 +35,5 @@ let is_lt (a : t) b = a < b
 let is_lte (a : t) b = a <= b
 let is_gt (a : t) b = a > b
 let is_gte (a : t) b = a >= b
+
+let to_f64 (a : t) = float_of_int a

@@ -211,6 +211,34 @@ let number_tests () =
     (I32.shr_wrap 32 2 = 8 && I32.shr_wrap (-32) 2 = -8 && I32.shr_wrap 32 32 = 32);
   check "near miss: I32.shr_wrap of -1 stays -1 (the sign fills)" (I32.shr_wrap (-1) 31 = -1);
   check "I32.to_f64, exact at the ends" (I32.to_f64 (-0x8000_0000) = -2147483648.0 && I32.to_f64 0x7FFF_FFFF = 2147483647.0);
+  (* The VM's V1+V2 builtins (docs/builtins.md); Builtin.roc's examples where it gives one. *)
+  check "F64.rem_by (Builtin.roc: 7.5 by 2.0 is 1.5, -7.5 by 2.0 is -1.5)" (F64.rem_by 7.5 2.0 = 1.5 && F64.rem_by (-7.5) 2.0 = -1.5);
+  check "F64.max (Builtin.roc: 5 and 3 is 5, -3 and -1 is -1); a NaN first gives the second"
+    (F64.max 5.0 3.0 = 5.0 && F64.max (-3.0) (-1.0) = -1.0 && F64.max Float.nan 1.0 = 1.0);
+  check "F64.sqrt (Builtin.roc: 9.0 is 3, 2.25 is 1.5)" (F64.sqrt 9.0 = 3.0 && F64.sqrt 2.25 = 1.5);
+  crashes "F64.sqrt of a negative" (fun () -> F64.sqrt (-1.0));
+  check "F64.floor_to_i64_try (Builtin.roc: 3.8 is Ok(3)); -3.2 is -4; NaN and 2^63 out of range"
+    (F64.floor_to_i64_try 3.8 = Ok 3 && F64.floor_to_i64_try (-3.2) = Ok (-4) && F64.floor_to_i64_try Float.nan = Error F64.Out_of_range
+     && F64.floor_to_i64_try 0x1p63 = Error F64.Out_of_range);
+  check "F64.floor_to_u64_try (Builtin.roc: 3.8 is Ok(3)); -0.5 is out of range" (F64.floor_to_u64_try 3.8 = Ok 3 && F64.floor_to_u64_try (-0.5) = Error F64.Out_of_range);
+  check "I64.to_u32_wrap: -1 is 2^32 - 1, 2^32 + 5 is 5" (I64.to_u32_wrap (-1) = 0xFFFF_FFFF && I64.to_u32_wrap 0x1_0000_0005 = 5);
+  check "U64.times, U64.max" (U64.times 6 7 = 42 && U64.max 3 9 = 9);
+  crashes "U64.times past 63 bits" (fun () -> U64.times (1 lsl 40) (1 lsl 40));
+  check "U64.until and Rlist.from_iter: 2 up to 5 is [2, 3, 4]; 5 up to 2 is []"
+    (Rlist.to_list (Rlist.from_iter (U64.until 2 5)) = [ 2; 3; 4 ] && Rlist.to_list (Rlist.from_iter (U64.until 5 2)) = []);
+  let l = Rlist.of_list [ 10; 20; 30 ] in
+  check "Rlist.update" (Result.map Rlist.to_list (Rlist.update l 1 (fun x -> x + 1)) = Ok [ 10; 21; 30 ] && Rlist.update l 3 Fun.id = Error Rlist.Out_of_bounds);
+  check "Rlist.find_first_index" (Rlist.find_first_index l (fun x -> x > 15) = Ok 1 && Rlist.find_first_index l (fun x -> x > 99) = Error Rlist.No_match);
+  check "Rlist.fold, sum, map_with_index, join_map"
+    (Rlist.fold l 0 (fun a x -> a - x) = -60 && Rlist.sum l = 60
+     && Rlist.to_list (Rlist.map_with_index l (fun x i -> x + i)) = [ 10; 21; 32 ]
+     && Rlist.to_list (Rlist.join_map l (fun x -> Rlist.of_list [ x; x ])) = [ 10; 10; 20; 20; 30; 30 ]);
+  check "Rlist.keep_oks keeps the Somes' values, in order" (Rlist.to_list (Rlist.keep_oks l (fun x -> if x = 20 then None else Some (x / 10))) = [ 1; 3 ]);
+  let d = Rdict.insert (Rdict.insert (Rdict.insert Rdict.empty "a" 1) "b" 2) "c" 3 in
+  check "Rdict.map and remove"
+    (Rdict.get (Rdict.map d (fun k v -> k ^ string_of_int v)) "b" = Ok "b2"
+     && Rdict.get (Rdict.remove d "b") "b" = Error Rdict.Key_not_found && Rdict.get (Rdict.remove d "b") "c" = Ok 3 && Rdict.get (Rdict.remove d "z") "a" = Ok 1);
+  check "Rstr.repeat" (Rstr.repeat "ab" 3 = "ababab" && Rstr.repeat "x" 0 = "");
   check "Rtry.map_err maps an Err" (Rtry.map_err (Error 1) (fun e -> e + 1) = (Error 2 : (unit, int) result));
   check "near miss: Rtry.map_err leaves an Ok" (Rtry.map_err (Ok "x") (fun e -> e + 1) = (Ok "x" : (string, int) result));
   crashes "U32.div_trunc_by 0" (fun () -> U32.div_trunc_by 1 0);

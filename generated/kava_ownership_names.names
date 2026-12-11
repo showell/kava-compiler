@@ -85,224 +85,224 @@
 4912 Kava_ownership_paths.tracked_of module-value KavaOwnershipPaths.tracked_of
 4946 flow roc-read 250 read 307
 4987 variable roc-read 284 read 309
-5033 handling roc-read 258 read 316
-5092 tracked roc-binder 321
-5116 variable roc-read 284 read 324
-5133 name roc-read 255 read 326
-5219 walk roc-read 261 read 334
-5343 Kava_ownership_paths.spend module-value KavaOwnershipPaths.spend
-5371 flow roc-read 250 read 342
-5387 tracked roc-read 321 read 344
-5404 at roc-read 257 read 348
-5461 flow roc-read 250 read 354
-5480 tracked roc-binder 357
-5503 is_outer roc-binder 361
-5514 not stdlib Stdlib.not
-5531 tracked roc-read 357 read 365
-5580 walk roc-read 261 read 369
-5634 not stdlib Stdlib.not
-5639 is_outer roc-read 361 read 373
-5670 spent_why module-value KavaOwnershipNames.spent_why
-5681 name roc-read 255 read 379
-5689 tracked roc-read 357 read 382
-5770 why roc-binder 391
-5785 raise stdlib Stdlib.raise
-5807 refused roc-read 273 read 396
-5816 why roc-read 391 read 397
-5841 hand_or_lend roc-binder 399
-5882 name roc-read 255 read 402
-5917 name roc-read 255 read 404
-5938 shares roc-binder 407
-5949 named roc-read 267 read 410
-6004 hand_or_lend roc-read 399 read 412
-6026 lent_change roc-binder 415
-6042 named roc-read 267 read 418
-6091 no_loan roc-binder 421
-6138 belongs roc-binder 425
-6150 named roc-read 267 read 428
-6227 closure_hands roc-binder 431
-6245 belongs roc-read 425 read 434
-6303 tracked roc-read 357 read 440
-6349 handling roc-read 258 read 442
-6430 not stdlib Stdlib.not
-6435 is_outer roc-read 361 read 450
-6455 Kava_ownership_paths.spend module-value KavaOwnershipPaths.spend
-6483 flow roc-read 250 read 455
-6499 tracked roc-read 357 read 457
-6516 at roc-read 257 read 461
-6595 flow roc-read 250 read 469
-6642 is_outer roc-read 361 read 475
-6656 refused roc-read 273 read 477
-6667 lent_change roc-read 415 read 480
-6694 no_loan roc-read 421 read 482
-6755 is_outer roc-read 361 read 489
-6769 refused roc-read 273 read 491
-6780 named roc-read 267 read 494
-6809 no_loan roc-read 421 read 496
-6887 refused roc-read 273 read 503
-6898 lent_change roc-read 415 read 506
-7011 refused roc-read 273 read 513
-7022 lent_change roc-read 415 read 516
-7133 refused roc-read 273 read 523
-7144 lent_change roc-read 415 read 526
-7238 flow roc-read 250 read 534
-7318 refused roc-read 273 read 540
-7329 named roc-read 267 read 543
-7452 refused roc-read 273 read 550
-7463 named roc-read 267 read 553
-7595 refused roc-read 273 read 560
-7606 named roc-read 267 read 563
-7731 refused roc-read 273 read 570
-7742 named roc-read 267 read 573
-7845 flow roc-read 250 read 581
-7882 container roc-binder 585
-7902 is_outer roc-read 361 read 588
-7922 refused roc-read 273 read 592
-7933 named roc-read 267 read 595
-7970 container roc-read 585 read 599
-8035 no_loan roc-read 421 read 602
-8082 container roc-binder 607
-8126 refused roc-read 273 read 610
-8136 item_kept module-value KavaOwnershipNames.item_kept
-8147 name roc-read 255 read 613
-8155 container roc-read 607 read 616
-8239 container roc-binder 621
-8284 refused roc-read 273 read 624
-8294 item_kept module-value KavaOwnershipNames.item_kept
-8305 name roc-read 255 read 627
-8313 container roc-read 621 read 630
-8397 container roc-binder 635
-8443 refused roc-read 273 read 638
-8453 item_kept module-value KavaOwnershipNames.item_kept
-8464 name roc-read 255 read 641
-8472 container roc-read 635 read 644
-8571 flow roc-read 250 read 653
-8616 refused roc-read 273 read 659
-8625 shares roc-read 407 read 660
-8674 is_outer roc-read 361 read 666
-8688 refused roc-read 273 read 668
-8697 closure_hands roc-read 431 read 669
-8754 is_outer roc-read 361 read 675
-8768 refused roc-read 273 read 677
-8777 closure_hands roc-read 431 read 678
-8808 is_outer roc-read 361 read 684
-8831 gathered roc-binder 688
-8843 flow roc-read 250 read 691
-8893 captured roc-binder 694
-8936 gathered roc-read 688 read 700
-8989 variable roc-read 284 read 703
-9013 gathered roc-read 688 read 708
-9097 gathered roc-read 688 read 716
-9150 variable roc-read 284 read 719
-9178 flow roc-read 250 read 724
-9204 gathered roc-read 688 read 728
-9230 captured roc-read 694 read 730
-9359 spent roc-binder 738
-9368 Kava_ownership_paths.spend module-value KavaOwnershipPaths.spend
-9396 flow roc-read 250 read 741
-9412 tracked roc-read 357 read 743
-9429 at roc-read 257 read 747
-9471 gathered roc-binder 750
-9483 spent roc-read 738 read 753
-9534 moves roc-binder 756
-9558 gathered roc-read 750 read 761
-9609 Kava_ownership_types.place_of module-value KavaOwnershipTypes.place_of
-9640 at roc-read 257 read 766
-9658 spent roc-read 738 read 771
-9685 gathered roc-read 750 read 775
-9708 moves roc-read 756 read 777
-9830 Kava_ownership_paths.spend module-value KavaOwnershipPaths.spend
-9858 flow roc-read 250 read 786
-9874 tracked roc-read 357 read 788
-9891 at roc-read 257 read 792
-9945 flow roc-read 250 read 800
-9981 value generated-binder 474
-9990 value generated-read 474
-10001 name_assigned module-value KavaOwnershipNames.name_assigned
-10016 assigned roc-binder 848
-10052 flow roc-binder 849
-10336 variable roc-binder 853
-10355 variable_of module-value KavaOwnershipNames.variable_of
-10369 flow roc-read 849 read 859
-10411 assigned roc-read 848 read 863
-10464 found roc-binder 868
-10475 found roc-read 868 read 869
-10506 raise stdlib Stdlib.raise
-10531 flow roc-read 849 read 876
-10549 named roc-binder 878
-10566 assigned roc-read 848 read 883
-10625 Kava_ownership_paths.tracked_of module-value KavaOwnershipPaths.tracked_of
-10659 flow roc-read 849 read 891
-10700 variable roc-read 853 read 893
-10722 tracked roc-binder 897
-10743 tracked roc-read 897 read 901
-10842 why roc-binder 909
-10850 named roc-read 878 read 912
-10925 fault_at module-value KavaOwnershipNames.fault_at
-10936 assigned roc-read 848 read 920
-10976 why roc-read 909 read 922
-11032 lost roc-binder 928
-11109 why roc-binder 932
-11117 named roc-read 878 read 935
-11163 lost roc-read 928 read 937
-11181 fault_at module-value KavaOwnershipNames.fault_at
-11192 assigned roc-read 848 read 945
-11232 why roc-read 932 read 947
-11257 Kava_ownership_paths.with_path module-value KavaOwnershipPaths.with_path
-11289 flow roc-read 849 read 954
-11297 Kava_ownership_paths.renew module-value KavaOwnershipPaths.renew
-11326 flow roc-read 849 read 959
-11367 variable roc-read 853 read 961
-11412 flow roc-read 849 read 967
-11442 value generated-binder 475
-11451 value generated-read 475
-11462 declared_in module-value KavaOwnershipNames.declared_in
-11475 declaring roc-binder 985
-11510 flow roc-binder 986
-11582 variable_of module-value KavaOwnershipNames.variable_of
-11596 flow roc-read 986 read 992
-11638 declaring roc-read 985 read 996
-11690 variable roc-binder 1001
-11714 tracked roc-binder 1005
-11738 variable roc-read 1001 read 1008
-11756 declaring roc-read 985 read 1012
-11804 declaring roc-read 985 read 1017
-11867 flow roc-read 986 read 1024
-11955 declaring roc-read 985 read 1030
-12010 Kava_ownership_paths.with_path module-value KavaOwnershipPaths.with_path
-12042 flow roc-read 986 read 1034
-12050 Kava_ownership_paths.with_tracked module-value KavaOwnershipPaths.with_tracked
-12086 flow roc-read 986 read 1039
-12127 tracked roc-read 1005 read 1041
-12167 flow roc-read 986 read 1045
-12179 owned_variable module-value KavaOwnershipNames.owned_variable
-12195 slot roc-binder 1060
-12224 flow roc-binder 1061
-12307 variable_of module-value KavaOwnershipNames.variable_of
-12321 flow roc-read 1061 read 1067
-12362 slot roc-read 1060 read 1069
-12380 variable roc-binder 1073
-12402 Kava_ownership_paths.tracked_of module-value KavaOwnershipPaths.tracked_of
-12436 flow roc-read 1061 read 1079
-12477 variable roc-read 1073 read 1081
-12499 tracked roc-binder 1085
-12522 is_owned roc-binder 1089
-12538 tracked roc-read 1085 read 1094
-12624 tracked roc-read 1085 read 1100
-12719 is_owned roc-read 1089 read 1105
-12746 tracked roc-read 1085 read 1109
-12796 flow roc-read 1061 read 1113
-12896 variable roc-read 1073 read 1120
-13006 with_append module-value KavaOwnershipNames.with_append
-13019 flow roc-binder 1147
-13054 made roc-binder 1148
-13130 gathered roc-binder 1152
-13142 flow roc-read 1147 read 1155
-13212 Kava_ownership_types.append_is_eq module-value KavaOwnershipTypes.Append.derived_is_eq
-13248 gathered roc-read 1152 read 1162
-13300 made roc-read 1148 read 1165
-13319 flow roc-read 1147 read 1168
-13345 flow roc-read 1147 read 1173
-13371 gathered roc-read 1152 read 1177
-13412 gathered roc-read 1152 read 1183
-13464 made roc-read 1148 read 1186
+5054 handling roc-read 258 read 316
+5113 tracked roc-binder 321
+5137 variable roc-read 284 read 324
+5154 name roc-read 255 read 326
+5240 walk roc-read 261 read 334
+5364 Kava_ownership_paths.spend module-value KavaOwnershipPaths.spend
+5392 flow roc-read 250 read 342
+5408 tracked roc-read 321 read 344
+5425 at roc-read 257 read 348
+5482 flow roc-read 250 read 354
+5501 tracked roc-binder 357
+5524 is_outer roc-binder 361
+5535 not stdlib Stdlib.not
+5552 tracked roc-read 357 read 365
+5601 walk roc-read 261 read 369
+5655 not stdlib Stdlib.not
+5660 is_outer roc-read 361 read 373
+5691 spent_why module-value KavaOwnershipNames.spent_why
+5702 name roc-read 255 read 379
+5710 tracked roc-read 357 read 382
+5791 why roc-binder 391
+5806 raise stdlib Stdlib.raise
+5828 refused roc-read 273 read 396
+5837 why roc-read 391 read 397
+5862 hand_or_lend roc-binder 399
+5903 name roc-read 255 read 402
+5938 name roc-read 255 read 404
+5959 shares roc-binder 407
+5970 named roc-read 267 read 410
+6025 hand_or_lend roc-read 399 read 412
+6047 lent_change roc-binder 415
+6063 named roc-read 267 read 418
+6112 no_loan roc-binder 421
+6159 belongs roc-binder 425
+6171 named roc-read 267 read 428
+6248 closure_hands roc-binder 431
+6266 belongs roc-read 425 read 434
+6324 tracked roc-read 357 read 440
+6370 handling roc-read 258 read 442
+6451 not stdlib Stdlib.not
+6456 is_outer roc-read 361 read 450
+6476 Kava_ownership_paths.spend module-value KavaOwnershipPaths.spend
+6504 flow roc-read 250 read 455
+6520 tracked roc-read 357 read 457
+6537 at roc-read 257 read 461
+6616 flow roc-read 250 read 469
+6663 is_outer roc-read 361 read 475
+6677 refused roc-read 273 read 477
+6688 lent_change roc-read 415 read 480
+6715 no_loan roc-read 421 read 482
+6776 is_outer roc-read 361 read 489
+6790 refused roc-read 273 read 491
+6801 named roc-read 267 read 494
+6830 no_loan roc-read 421 read 496
+6908 refused roc-read 273 read 503
+6919 lent_change roc-read 415 read 506
+7032 refused roc-read 273 read 513
+7043 lent_change roc-read 415 read 516
+7154 refused roc-read 273 read 523
+7165 lent_change roc-read 415 read 526
+7259 flow roc-read 250 read 534
+7339 refused roc-read 273 read 540
+7350 named roc-read 267 read 543
+7473 refused roc-read 273 read 550
+7484 named roc-read 267 read 553
+7616 refused roc-read 273 read 560
+7627 named roc-read 267 read 563
+7752 refused roc-read 273 read 570
+7763 named roc-read 267 read 573
+7866 flow roc-read 250 read 581
+7903 container roc-binder 585
+7923 is_outer roc-read 361 read 588
+7943 refused roc-read 273 read 592
+7954 named roc-read 267 read 595
+7991 container roc-read 585 read 599
+8056 no_loan roc-read 421 read 602
+8103 container roc-binder 607
+8147 refused roc-read 273 read 610
+8157 item_kept module-value KavaOwnershipNames.item_kept
+8168 name roc-read 255 read 613
+8176 container roc-read 607 read 616
+8260 container roc-binder 621
+8305 refused roc-read 273 read 624
+8315 item_kept module-value KavaOwnershipNames.item_kept
+8326 name roc-read 255 read 627
+8334 container roc-read 621 read 630
+8418 container roc-binder 635
+8464 refused roc-read 273 read 638
+8474 item_kept module-value KavaOwnershipNames.item_kept
+8485 name roc-read 255 read 641
+8493 container roc-read 635 read 644
+8592 flow roc-read 250 read 653
+8637 refused roc-read 273 read 659
+8646 shares roc-read 407 read 660
+8695 is_outer roc-read 361 read 666
+8709 refused roc-read 273 read 668
+8718 closure_hands roc-read 431 read 669
+8775 is_outer roc-read 361 read 675
+8789 refused roc-read 273 read 677
+8798 closure_hands roc-read 431 read 678
+8829 is_outer roc-read 361 read 684
+8852 gathered roc-binder 688
+8864 flow roc-read 250 read 691
+8914 captured roc-binder 694
+8957 gathered roc-read 688 read 700
+9010 variable roc-read 284 read 703
+9034 gathered roc-read 688 read 708
+9118 gathered roc-read 688 read 716
+9171 variable roc-read 284 read 719
+9199 flow roc-read 250 read 724
+9225 gathered roc-read 688 read 728
+9251 captured roc-read 694 read 730
+9380 spent roc-binder 738
+9389 Kava_ownership_paths.spend module-value KavaOwnershipPaths.spend
+9417 flow roc-read 250 read 741
+9433 tracked roc-read 357 read 743
+9450 at roc-read 257 read 747
+9492 gathered roc-binder 750
+9504 spent roc-read 738 read 753
+9555 moves roc-binder 756
+9579 gathered roc-read 750 read 761
+9630 Kava_ownership_types.place_of module-value KavaOwnershipTypes.place_of
+9661 at roc-read 257 read 766
+9679 spent roc-read 738 read 771
+9706 gathered roc-read 750 read 775
+9729 moves roc-read 756 read 777
+9851 Kava_ownership_paths.spend module-value KavaOwnershipPaths.spend
+9879 flow roc-read 250 read 786
+9895 tracked roc-read 357 read 788
+9912 at roc-read 257 read 792
+9966 flow roc-read 250 read 800
+10002 value generated-binder 474
+10011 value generated-read 474
+10022 name_assigned module-value KavaOwnershipNames.name_assigned
+10037 assigned roc-binder 848
+10073 flow roc-binder 849
+10357 variable roc-binder 853
+10376 variable_of module-value KavaOwnershipNames.variable_of
+10390 flow roc-read 849 read 859
+10432 assigned roc-read 848 read 863
+10485 found roc-binder 868
+10496 found roc-read 868 read 869
+10527 raise stdlib Stdlib.raise
+10552 flow roc-read 849 read 876
+10570 named roc-binder 878
+10587 assigned roc-read 848 read 883
+10646 Kava_ownership_paths.tracked_of module-value KavaOwnershipPaths.tracked_of
+10680 flow roc-read 849 read 891
+10721 variable roc-read 853 read 893
+10743 tracked roc-binder 897
+10764 tracked roc-read 897 read 901
+10863 why roc-binder 909
+10871 named roc-read 878 read 912
+10946 fault_at module-value KavaOwnershipNames.fault_at
+10957 assigned roc-read 848 read 920
+10997 why roc-read 909 read 922
+11053 lost roc-binder 928
+11130 why roc-binder 932
+11138 named roc-read 878 read 935
+11184 lost roc-read 928 read 937
+11202 fault_at module-value KavaOwnershipNames.fault_at
+11213 assigned roc-read 848 read 945
+11253 why roc-read 932 read 947
+11278 Kava_ownership_paths.with_path module-value KavaOwnershipPaths.with_path
+11310 flow roc-read 849 read 954
+11318 Kava_ownership_paths.renew module-value KavaOwnershipPaths.renew
+11347 flow roc-read 849 read 959
+11388 variable roc-read 853 read 961
+11454 flow roc-read 849 read 967
+11484 value generated-binder 475
+11493 value generated-read 475
+11504 declared_in module-value KavaOwnershipNames.declared_in
+11517 declaring roc-binder 985
+11552 flow roc-binder 986
+11624 variable_of module-value KavaOwnershipNames.variable_of
+11638 flow roc-read 986 read 992
+11680 declaring roc-read 985 read 996
+11732 variable roc-binder 1001
+11756 tracked roc-binder 1005
+11780 variable roc-read 1001 read 1008
+11798 declaring roc-read 985 read 1012
+11846 declaring roc-read 985 read 1017
+11909 flow roc-read 986 read 1024
+11997 declaring roc-read 985 read 1030
+12052 Kava_ownership_paths.with_path module-value KavaOwnershipPaths.with_path
+12084 flow roc-read 986 read 1034
+12092 Kava_ownership_paths.with_tracked module-value KavaOwnershipPaths.with_tracked
+12128 flow roc-read 986 read 1039
+12169 tracked roc-read 1005 read 1041
+12209 flow roc-read 986 read 1045
+12221 owned_variable module-value KavaOwnershipNames.owned_variable
+12237 slot roc-binder 1060
+12266 flow roc-binder 1061
+12349 variable_of module-value KavaOwnershipNames.variable_of
+12363 flow roc-read 1061 read 1067
+12404 slot roc-read 1060 read 1069
+12422 variable roc-binder 1073
+12444 Kava_ownership_paths.tracked_of module-value KavaOwnershipPaths.tracked_of
+12478 flow roc-read 1061 read 1079
+12519 variable roc-read 1073 read 1081
+12541 tracked roc-binder 1085
+12564 is_owned roc-binder 1089
+12580 tracked roc-read 1085 read 1094
+12666 tracked roc-read 1085 read 1100
+12761 is_owned roc-read 1089 read 1105
+12788 tracked roc-read 1085 read 1109
+12838 flow roc-read 1061 read 1113
+12938 variable roc-read 1073 read 1120
+13069 with_append module-value KavaOwnershipNames.with_append
+13082 flow roc-binder 1147
+13117 made roc-binder 1148
+13193 gathered roc-binder 1152
+13205 flow roc-read 1147 read 1155
+13275 Kava_ownership_types.append_is_eq module-value KavaOwnershipTypes.Append.derived_is_eq
+13311 gathered roc-read 1152 read 1162
+13363 made roc-read 1148 read 1165
+13382 flow roc-read 1147 read 1168
+13408 flow roc-read 1147 read 1173
+13434 gathered roc-read 1152 read 1177
+13475 gathered roc-read 1152 read 1183
+13527 made roc-read 1148 read 1186

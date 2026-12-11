@@ -2,6 +2,7 @@
 # a line, reviewed by hand. A builtin's error tag is keyed by the builtin
 # (`List.find_first.NotFound`), since Roc gives two builtins the one tag.
 List.find_first.NotFound No_match
+List.find_first_index.NotFound No_match
 Str.split_first.NotFound No_delimiter
 # The hand lexer's Roc equality (compiler/lexer.ml): its template pieces hold
 # a substitution place Roc's kinds lack, which Roc's `==` never compared.
@@ -105,6 +106,9 @@ AstLines.add_catch_clause print_catch_clause
 # AstLines' entry point as compiler/ast_lines.ml names it, so the drivers
 # scripts/transpiled_trees.shale builds against the generated layer call one name.
 AstLines.resolved_lines_of resolved_lines
+# NumberText as compiler/number_text.ml names it since the owner's renames:
+# the VM's modules call it (Heap, Inspect, ValueRules).
+NumberText.text_for number_text
 # A tag two unions of one group share, renamed in one of them (`Module.Type:Tag`).
 Ast.ObjectPart:Spread Object_spread
 # JavaScript's plain `Error`, beside TypeError and the rest: OCaml's result

@@ -443,6 +443,15 @@ let run ~flat_path ~types_path ~port_folder ~hand_folder ~roc_version ~out_folde
       cut_over;
       cut_over_shapes = shapes;
       equality_declared = nameable_declared;
+      visible_modules =
+        (let imports_of name =
+           match List.find_opt (fun (f : Syntax.roc_module) -> f.module_name = name) finals with Some f -> f.imports | None -> []
+         in
+         let rec reach seen = function
+           | [] -> seen
+           | m :: rest -> if List.mem m seen then reach seen rest else reach (m :: seen) (imports_of m @ rest)
+         in
+         Some (reach [] [ final.module_name ]));
       equality_wanted = [];
       structural_types = structural;
       builders;

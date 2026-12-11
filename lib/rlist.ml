@@ -265,3 +265,46 @@ let to_array t =
 
 (* Roc's List.join: each list's items, the lists in order (Builtin.roc's `join`). *)
 let join lists = fold_left concat empty lists
+
+(* The VM's builtins (docs/builtins.md, the V1+V2 rows). *)
+
+type update_error = Out_of_bounds
+type find_first_index_error = No_match
+
+(* Roc's List.update: the item at [i] replaced by [f] of it, `Err(OutOfBounds)`
+   at or past the end. *)
+let update t i f : (_, update_error) result =
+  match get t i with Ok item -> (match set t i (f item) with Ok t -> Ok t | Error Out_of_bounds -> Error Out_of_bounds) | Error Out_of_bounds -> Error Out_of_bounds
+
+(* The index of the first item the predicate accepts, `Err(NotFound)` when none. *)
+let find_first_index t predicate : (int, find_first_index_error) result =
+  let rec from i = if i >= t.count then Error No_match else if predicate (unsafe_get t i) then Ok i else from (i + 1) in
+  from 0
+
+(* Roc's List.fold: the state through every item, first to last. *)
+let fold t init f = fold_left f init t
+
+(* Roc's List.map_with_index: [f] of each item and its index. *)
+let map_with_index t f =
+  let out = ref empty in
+  for i = 0 to t.count - 1 do
+    out := append !out (f (unsafe_get t i) i)
+  done;
+  !out
+
+(* Roc's List.join_map: the lists [f] gives for each item, joined in order. *)
+let join_map t f = fold_left (fun out item -> concat out (f item)) empty t
+
+(* Roc's List.keep_oks: the Ok values [f] gives, in order. The function's
+   Try is a local one with one bare error tag, which the transpiler writes
+   as an option (Checked_type.is_local_optional_result), so [f] gives an
+   option here; a function with any other error is a result, and fails to
+   build against this one, never silently. *)
+let keep_oks t f =
+  fold_left (fun out item -> match f item with Some value -> append out value | None -> out) empty t
+
+(* Roc's List.sum of U64s: checked, as U64.plus is. *)
+let sum t = fold_left U64.plus 0 t
+
+(* Roc's List.from_iter: an iterator's items, in order (U64.until's). *)
+let from_iter (items : 'a Seq.t) = Seq.fold_left append empty items

@@ -97,7 +97,7 @@ let variable = (match (variable_of (walk) (slot)) with
 | Ok (found) -> (found)
 | Error (Unplaced) -> ((raise (Early_return (Ok (flow)))))) in
 (match (Kava_ownership_paths.tracked_of ((flow : Kava_ownership_types.flow).path) (variable)) with
-| Error (Not_found) -> ((if ((handling) = (Kava_ownership_types.Handed)) then (begin
+| Error (Kava_ownership_paths.Not_found) -> ((if ((handling) = (Kava_ownership_types.Handed)) then (begin
 let tracked = ({ variable = variable; name = name; mode = Kava_ownership_types.Plain; status = Kava_ownership_types.Live; owner = (walk : Kava_ownership_types.walk).function_; shape = Kava_ownership_types.Untyped } : Kava_ownership_types.tracked) in
 Ok ((Kava_ownership_paths.spend (flow) ~tracked:(tracked) ~line:((at : Lexer.source_position).line)))
 end)
@@ -187,7 +187,7 @@ let why = ((named) ^ " is lent for change (`inout`): " ^ (lost)) in
 Error ((fault_at ((assigned : name_assigned_argument).at) (why)))
 end)
 | _ -> (Ok ((Kava_ownership_paths.with_path (flow) ((Kava_ownership_paths.renew ((flow : Kava_ownership_types.flow).path) (variable))))))))
-| Error (Not_found) -> (Ok (flow)))
+| Error (Kava_ownership_paths.Not_found) -> (Ok (flow)))
 end
 with Early_return value -> value
 
@@ -211,7 +211,7 @@ else (begin
 None
 end))
 end)
-| Error (Not_found) -> (None)))
+| Error (Kava_ownership_paths.Not_found) -> (None)))
 | Error (Unplaced) -> (None))
 
 let with_append (flow : Kava_ownership_types.flow) (made : Kava_ownership_types.append) : Kava_ownership_types.flow =

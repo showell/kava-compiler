@@ -128,3 +128,6 @@ let join_with (parts : t Rlist.t) (separator : t) =
       first := false;
       Buffer.add_string out part);
   Buffer.contents out
+
+(* Roc's Str.repeat: [n] copies, one after another. *)
+let repeat (s : t) n = String.concat "" (List.init n (fun _ -> s))

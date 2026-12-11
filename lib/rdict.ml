@@ -51,3 +51,32 @@ let rec get (t : ('k, 'v) t) key : ('v, get_error) result =
     if c = 0 then Ok n.value else get (if c < 0 then n.left else n.right) key
 
 let contains (t : ('k, 'v) t) key = Result.is_ok (get t key)
+
+(* Roc's Dict.map: each value replaced by [f] of its key and value. *)
+let rec map (t : ('k, 'v) t) (f : 'k -> 'v -> 'w) : ('k, 'w) t =
+  match t with
+  | Empty -> Empty
+  | Node n -> Node { left = map n.left f; key = n.key; value = f n.key n.value; right = map n.right f; height = n.height }
+
+(* The smallest entry of a tree that has one, and the tree without it. *)
+let rec without_smallest = function
+  | Empty -> invalid_arg "Rdict.without_smallest: an empty tree"
+  | Node { left = Empty; key; value; right; _ } -> (key, value, right)
+  | Node n ->
+    let key, value, left = without_smallest n.left in
+    (key, value, balanced left n.key n.value n.right)
+
+(* Roc's Dict.remove: the key's entry gone; unchanged when it has none. *)
+let rec remove (t : ('k, 'v) t) key =
+  match t with
+  | Empty -> Empty
+  | Node n ->
+    let c = compare key n.key in
+    if c < 0 then balanced (remove n.left key) n.key n.value n.right
+    else if c > 0 then balanced n.left n.key n.value (remove n.right key)
+    else
+      match n.right with
+      | Empty -> n.left
+      | right ->
+        let k, v, rest = without_smallest right in
+        balanced n.left k v rest

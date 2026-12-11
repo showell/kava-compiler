@@ -18,6 +18,23 @@ let is_infinite (a : t) = classify_float a = FP_infinite
    infinity, 1.0 / -0.0 is -infinity. *)
 let div_by (a : t) b = a /. b
 let div_floor_by (a : t) b = Float.floor (a /. b)
+let minus (a : t) b = a -. b
+
+(* Builtin.roc's F64.max: `if a > b then a else b`, so a NaN on either side
+   gives [b]. *)
+let max (a : t) b = if a > b then a else b
+
+(* Builtin.roc: a negative crashes (sqrt_try's SqrtOfNegative); -0.0, NaN
+   and infinity are IEEE's. *)
+let sqrt (a : t) = if a < 0.0 then Crash.crash "F64.sqrt of negative number" else Float.sqrt a
+
+(* IEEE's pow, the platform's (Roc's f64_pow_unsafe): docs/VM.md's
+   vm-numbers 1 holds it to Roc's. *)
+let pow (a : t) b = Float.pow a b
+
+(* The remainder with the dividend's sign (Builtin.roc: 7.5 by 2.0 is 1.5,
+   -7.5 by 2.0 is -1.5), C's fmod. *)
+let rem_by (a : t) b = Float.rem a b
 (* `trunc(a / b)`: toward zero (Builtin.roc's examples: 7.5 by 2.0 is 3, -7.5 by 2.0 is -3). *)
 let div_trunc_by (a : t) b = Float.trunc (a /. b)
 
@@ -35,6 +52,22 @@ let to_u64_try (a : t) : (int, to_u64_try_error) result =
     if truncated < 0.0 || truncated >= 0x1p64 then Error Out_of_range
     else if truncated >= 0x1p62 then Crash.past_63_bits "F64.to_u64_try"
     else Ok (int_of_float truncated)
+
+(* Builtin.roc's floor_to_u64_try: to_u64_try of the floor. *)
+let floor_to_u64_try (a : t) = to_u64_try (Float.floor a)
+
+type floor_to_i64_try_error = Out_of_range
+
+(* Builtin.roc's floor_to_i64_try: F64.to_i64_try of the floor,
+   `Err(OutOfRange)` for NaN, the infinities and a floor outside -2^63 to
+   2^63 - 1; from 2^62 out the port crashes past 63 bits. *)
+let floor_to_i64_try (a : t) : (int, floor_to_i64_try_error) result =
+  if not (Float.is_finite a) then Error Out_of_range
+  else
+    let floored = Float.floor a in
+    if floored < -0x1p63 || floored >= 0x1p63 then Error Out_of_range
+    else if floored < -0x1p62 || floored >= 0x1p62 then Crash.past_63_bits "F64.floor_to_i64_try"
+    else Ok (int_of_float floored)
 
 (* The shortest digits that read back as [x] (positive, finite, not 0), with
    no trailing zeros, and the exponent [e] of the first: x is d.ddd x 10^e. *)

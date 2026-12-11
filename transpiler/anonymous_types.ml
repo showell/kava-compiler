@@ -47,24 +47,8 @@ let name_types ?(declared = []) names (m : roc_module) =
       let mechanical = snake_join [ owner; Names.snake_case f.field_name ] in
       let field_key = key ^ "." ^ f.field_name in
       match f.field_type.shape with
-      | Type_tag_union tags -> (
-        (* One owner per shape, as for an annotation's union (below). *)
-        match Equality.union_owner declared ~module_name:m.module_name tags with
-        | Equality.Owned_by q -> { f with field_type = { f.field_type with shape = Type_name q } }
-        | Equality.Ambiguous candidates ->
-          ambiguous := (f.field_type, candidates) :: !ambiguous;
-          f
-        | Equality.Unowned -> (
-          let union_key = Equality.union_key ~module_name:m.module_name tags in
-          match Hashtbl.find_opt union_names union_key with
-          | Some name -> { f with field_type = reference f.field_type name }
-          | None ->
-            let name = chosen names ~key:field_key ~mechanical in
-            Hashtbl.replace union_names union_key name;
-            added :=
-              synthetic ~name ~like:f.field_type ~named_for:(Printf.sprintf "the union in %s's field %s" record_name f.field_name) f.field_type
-              :: !added;
-            { f with field_type = reference f.field_type name }))
+      | Type_tag_union tags ->
+        { f with field_type = field_union ~mechanical ~key:field_key ~named_for:(Printf.sprintf "the union in %s's field %s" record_name f.field_name) f.field_type tags }
       | Type_record (_ :: _ as record_fields) ->
         let named_for = Printf.sprintf "the record in %s's field %s" record_name f.field_name in
         { f with field_type = field_record ~field_key ~mechanical ~named_for f.field_type record_fields }
@@ -75,6 +59,44 @@ let name_types ?(declared = []) names (m : roc_module) =
       | _ -> f
     in
     List.map field fields
+  (* A union in a field, or in a tag's payload inside one: the one declared
+     union of its shape, else `<owner>_<field>` (a payload's `<union>_<tag>`:
+     Bytecode.Program's `frame`, `[Declared([Slot(U64), Boxed(U64)]),
+     Undeclared]`, is `program_frame`, and its Declared's union
+     `program_frame_declared`), one name a shape. *)
+  and field_union ~mechanical ~key ~named_for (union : type_expression) tags =
+    let tags =
+      List.map
+        (fun (g : tag_type) ->
+          { g with
+            payload_types =
+              List.map
+                (fun (p : type_expression) ->
+                  match p.shape with
+                  | Type_tag_union inner ->
+                    let mechanical = snake_join [ mechanical; Names.snake_case g.tag_name ] in
+                    field_union ~mechanical ~key:(key ^ "." ^ g.tag_name)
+                      ~named_for:(Printf.sprintf "the union in %s's payload" g.tag_name) p inner
+                  | _ -> p)
+                g.payload_types })
+        tags
+    in
+    let union = { union with shape = Type_tag_union tags } in
+    (* One owner per shape, as for an annotation's union (below). *)
+    match Equality.union_owner declared ~module_name:m.module_name tags with
+    | Equality.Owned_by q -> { union with shape = Type_name q }
+    | Equality.Ambiguous candidates ->
+      ambiguous := (union, candidates) :: !ambiguous;
+      union
+    | Equality.Unowned -> (
+      let union_key = Equality.union_key ~module_name:m.module_name tags in
+      match Hashtbl.find_opt union_names union_key with
+      | Some name -> reference union name
+      | None ->
+        let name = chosen names ~key ~mechanical in
+        Hashtbl.replace union_names union_key name;
+        added := synthetic ~name ~like:union ~named_for union :: !added;
+        reference union name)
   (* A record in a field, or each item of a field's list: the one declared
      record of its fields and types (KavaState.ExpectSpan's `first` and
      `past` are each a Lexer.TokenPlace, EdgeGuarded's `guards` each a
