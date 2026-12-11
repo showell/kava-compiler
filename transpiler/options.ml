@@ -36,9 +36,23 @@ open Syntax
    payload's type. *)
 type option_union = { some_tag : string; none_tag : string; payload_type : type_expression }
 
-type t = { unions : (string * option_union) list  (** by qualified Roc name, `Parser.postfix_no_step_stepped` *) }
+type t = {
+  unions : (string * option_union) list;  (** by qualified Roc name, `Parser.postfix_no_step_stepped` *)
+  declined : (string * string) list;  (** option-shaped unions left plain, each with why (main.exe prints them) *)
+}
 
-let empty = { unions = [] }
+let empty = { unions = []; declined = [] }
+
+(* Why `<payload> option` can't be written for this payload type, if it
+   can't: type_text writes a record or a union unparenthesized, and a type
+   variable the alias doesn't declare. *)
+let unwritable_payload (payload_type : type_expression) =
+  match payload_type.shape with
+  | Type_name _ | Type_apply _ | Type_function _ | Type_record [] -> None
+  | Type_record _ -> Some "its payload is a record literal type, and `{ ... } option` is no OCaml type"
+  | Type_tag_union _ -> Some "its payload is a union written in place, and `A | B option` is no OCaml type"
+  | Type_variable v -> Some ("its payload is the type variable " ^ v ^ ", which the alias doesn't declare")
+  | Unread_type _ -> Some "its payload's type wasn't read"
 
 (* The two tags' roles, when the union has the shape. *)
 let shape_of (tags : tag_type list) =
@@ -118,6 +132,7 @@ let decide ~compared ~declared ~cut_over ~printers ~(modules : (roc_module * Che
       modules
   in
   let record_tags = inline_record_tags (List.concat_map (fun (_, _, reached) -> reached) modules) in
+  let declined = ref [] in
   let unions =
     List.concat_map
       (fun ((m : roc_module), _, _) ->
@@ -133,14 +148,18 @@ let decide ~compared ~declared ~cut_over ~printers ~(modules : (roc_module * Che
                   when (not (List.mem qualified printed))
                        && (not (List.mem qualified compared))
                        && (not (List.mem o.some_tag record_tags))
-                       && not (List.mem o.none_tag record_tags) ->
-                  Some (qualified, o)
+                       && not (List.mem o.none_tag record_tags) -> (
+                  match unwritable_payload o.payload_type with
+                  | None -> Some (qualified, o)
+                  | Some why ->
+                    declined := (qualified, why) :: !declined;
+                    None)
                 | _ -> None)
               | _ -> None)
             m.type_declarations)
       modules
   in
-  { unions }
+  { unions; declined = List.rev !declined }
 
 (* The option a declared union is, if any. *)
 let find t qualified = List.assoc_opt qualified t.unions

@@ -300,6 +300,7 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
   (* A union the run compares stays plain. *)
   let options = options_for needed in
   List.iter (fun (q, (o : Options.option_union)) -> Printf.printf "option: %s (%s is Some, %s is None)\n" q o.some_tag o.none_tag) options.unions;
+  List.iter (fun (q, why) -> Printf.printf "option declined: %s: %s\n" q why) options.declined;
   let stopped =
     List.filter
       (fun ((path, (whole : Syntax.roc_module), _, named, ambiguous, reached, unreachable, reader_refusals, _) as p) ->

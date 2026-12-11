@@ -1697,6 +1697,16 @@ let () =
   check "both with a payload: none" (options_of [ anonymous "u" [ ("A", [ step ]); ("B", [ step ]) ] ] = []);
   check "both bare: none" (options_of [ anonymous "u" [ ("A", []); ("B", []) ] ] = []);
   check "a payload of two: none" (options_of [ anonymous "u" [ ("A", []); ("B", [ step; step ]) ] ] = []);
+  let declined_why payload =
+    let m = { module_name = "P"; type_declarations = [ anonymous "u" [ ("A", []); ("B", [ payload ]) ] ]; definitions = []; expects = 0; imports = [] } in
+    let o = Options.decide ~compared:[] ~declared:(Equality.declared_types [ m ]) ~cut_over:[] ~printers:[] ~modules:[ (m, Checked_types.index [], []) ] in
+    (List.map fst o.unions, List.map fst o.declined)
+  in
+  check "a record payload type: declined, named" (declined_why (node (Type_record [ { field_name = "f"; field_type = u8 } ])) = ([], [ "P.u" ]));
+  check "a union payload written in place: declined" (declined_why (node (Type_tag_union [ { tag_name = "X"; payload_types = [] } ])) = ([], [ "P.u" ]));
+  check "a type-variable payload: declined" (declined_why (node (Type_variable "a")) = ([], [ "P.u" ]));
+  check "an applied payload (List(U8)): an option"
+    (declined_why (node (Type_apply { constructor = "List"; arguments = [ u8 ] })) = ([ "P.u" ], []));
   check "a union the Roc names (not anonymous): none" (options_of [ anonymous ~named_for:None "u" [ ("NoStep", []); ("Stepped", [ step ]) ] ] = []);
   check "in a cut-over module: none" (options_of ~cut_over:[ "P" ] [ postfix ] = []);
   let compared_options compared =
@@ -1745,7 +1755,7 @@ let () =
      && kinds environment = [ Refusal.Option_tag_ambiguous { tag = "NoStep"; candidates = [ "M.postfix_no_step_stepped"; "M.other" ] } ]);
   check "untyped, a tag two options share in one role: that role"
     (let environment = { (options_environment ()) with declared_unions = [ ("M.postfix_no_step_stepped", [ "NoStep"; "Stepped" ]); ("M.other", [ "NoStep"; "Got" ]) ] } in
-     let environment = { environment with options = { Options.unions = environment.options.unions @ [ ("M.other", { Options.some_tag = "Got"; none_tag = "NoStep"; payload_type = step }) ] } } in
+     let environment = { environment with options = { environment.options with Options.unions = environment.options.unions @ [ ("M.other", { Options.some_tag = "Got"; none_tag = "NoStep"; payload_type = step }) ] } } in
      translated environment (node (Tag "NoStep")) = Some "None");
   check "the record-literal forms are options.ml's: a tag built with a record literal"
     (Options.inline_record_build (node (Call { callee = node (Tag "Local"); arguments = [ node (Record { base = None; fields = [] }) ] })) = Some "Local");
