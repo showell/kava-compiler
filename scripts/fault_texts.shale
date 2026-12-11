@@ -48,11 +48,13 @@ const FAULT_MAKERS = {"lexer.ml fault_at", "parser_basics.ml fault_here", "parse
 -- expressions holding no parenthesis.
 const CALL_ARGUMENTS = "(?: (?:~?[A-Za-z_][\\w.']*|\\([^()]*\\)))*"
 
--- What follows a call's last argument: a `)`, the text's end, `in` or `;`,
--- or a line's end when the next line starts with none of an argument's
--- first characters (it starts with `|`, `]`, `}`, `,`, `then`, `else`,
--- `with`, `and`, `end`, `done` or `let`), so a call that goes on to its
--- next line passes no argument at that line's end.
+-- What follows a call's last argument, an allow-list of enders: a `)`,
+-- the text's end, `in` or `;`; or a line's end (`\n` only, so not a CRLF's)
+-- when the next line, after blanks, starts with one of `|`, `]`, `}`, `,`
+-- or the words then, else, with, and, end, done, let. A next line starting
+-- with anything else (a literal, a name, `(`, `&&`, `::`, `@`, `^`, `=`)
+-- is read as the call going on. A maker missed this way fails loud, since
+-- FAULT_MAKERS must be what fault_makers finds exactly.
 const ARGUMENTS_END = "(?:\\s*\\)|\\s*$|\\s+in\\b|\\s*;|[ \\t]*\\n\\s*(?:[|\\]},]|(?:then|else|with|and|end|done|let)\\b))"
 
 -- Declared texts with no oracle, by their pattern: "test only" (the test
