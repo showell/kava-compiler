@@ -501,7 +501,7 @@ and print_declarator printer ~parent ~field ({ pattern = declarator_pattern; ini
   print_place printer ~parent:id ~field:"at" declarator_position
 
 (* The resolved tree, or the parser's fault, after the format's header. *)
-let lines_of (parsed : (Resolve.resolved_program, Lexer.fault) result) =
+let program_lines (parsed : (Resolve.resolved_program, Lexer.fault) result) =
   match parsed with
   | Ok resolved ->
     let printer = { out = Buffer.create 65536; last_node = 0 } in
@@ -512,4 +512,4 @@ let lines_of (parsed : (Resolve.resolved_program, Lexer.fault) result) =
 
 (* The resolved tree's text, as kava's `tree` mode prints it: the core
    library's globals only. *)
-let resolved_lines_of text = lines_of (Front_end.resolved_program text Ast.Core)
+let resolved_lines text = program_lines (Front_end.resolved_program text Ast.Core)

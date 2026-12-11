@@ -43,8 +43,6 @@ const FOLDERS = {"compiler", "driver"}
 -- "<file> <name>" -> why it is allowed. Exact, never patterns.
 function allowed()
   return {
-    ["compiler/ast_lines.ml lines_of"] = "held for the owner: Ast_lines' entry point, called by the drivers and tests (default: program_lines)",
-    ["compiler/ast_lines.ml resolved_lines_of"] = "held for the owner: Ast_lines' entry point, called by the drivers (default: resolved_lines)",
     ["compiler/number_text.ml text_for"] = "held for the owner: Number_text's entry point, called by the tests (default: number_text)",
   }
 end

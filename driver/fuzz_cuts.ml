@@ -46,8 +46,8 @@ let () =
               let cut = String.sub text 0 cut_at in
               incr cuts;
               match Front_end.resolved_program cut Ast.Core with
-              | Ok _ as parsed -> ignore (Ast_lines.lines_of parsed); incr trees
-              | Error _ as parsed -> ignore (Ast_lines.lines_of parsed); incr faults
+              | Ok _ as parsed -> ignore (Ast_lines.program_lines parsed); incr trees
+              | Error _ as parsed -> ignore (Ast_lines.program_lines parsed); incr faults
               | exception escaped ->
                 Printf.printf "cut fuzz: %s cut at byte %d (before token %d) raised %s\n" path cut_at index (Printexc.to_string escaped);
                 exit 1)

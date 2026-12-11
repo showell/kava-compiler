@@ -99,6 +99,9 @@ AstLines.add_index print_index
 AstLines.add_call print_call
 AstLines.add_statement print_statement
 AstLines.add_catch_clause print_catch_clause
+# AstLines' entry point as compiler/ast_lines.ml names it, so the drivers
+# scripts/transpiled_trees.shale builds against the generated layer call one name.
+AstLines.resolved_lines_of resolved_lines
 # A tag two unions of one group share, renamed in one of them (`Module.Type:Tag`).
 Ast.ObjectPart:Spread Object_spread
 # Prepositions only within a name, never a name alone: a source position

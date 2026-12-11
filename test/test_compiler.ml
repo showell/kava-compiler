@@ -217,7 +217,7 @@ let () =
     match Front_end.resolved_program text library with
     | Error (fault : Lexer.fault) -> "fault: " ^ fault.why
     | Ok program ->
-      let printed = Array.of_list (String.split_on_char '\n' (Ast_lines.lines_of (Ok program))) in
+      let printed = Array.of_list (String.split_on_char '\n' (Ast_lines.program_lines (Ok program))) in
       let found = ref "none" in
       Array.iteri
         (fun i line ->
@@ -261,7 +261,7 @@ let () =
     match Front_end.resolved_program text Ast.Core with
     | Error (fault : Lexer.fault) -> "fault: " ^ fault.why
     | Ok program ->
-      let printed = Array.of_list (String.split_on_char '\n' (Ast_lines.lines_of (Ok program))) in
+      let printed = Array.of_list (String.split_on_char '\n' (Ast_lines.program_lines (Ok program))) in
       let field i = String.split_on_char '\t' printed.(i) in
       let found = ref "none" in
       Array.iteri
