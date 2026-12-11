@@ -80,7 +80,9 @@ the command printed, then a line `[exit <code>]`.
   schedule and collecting at every allocation; `none` for a program that
   never runs) and `.dump` (js-dump's bytecode, or the refusal).
 - The canvas inputs are the playground's canvas programs, each with
-  `.log`, js-canvas's log at `vm/goldens.txt`'s frames, keys and clicks
+  `.canvas-dump` (its bytecode on the canvas library, or the refusal, from
+  this repository's bytecode printer, `roc/BytecodeDump.roc`, since
+  js-dump reads the core library only) and `.log`, js-canvas's log at `vm/goldens.txt`'s frames, keys and clicks
   (equal to roc-js-interpreter's golden, which the refresh checks), and
   js/tests/canvas_rails, each with its `.log` at 3 frames.
 - `vm/programs/vm-extra/` holds copies of `vm-extra/*.js`, this

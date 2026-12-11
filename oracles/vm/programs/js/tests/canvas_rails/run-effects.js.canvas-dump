@@ -1,0 +1,17 @@
+code 0 (main): frame 1, arguments Each(0), entry []
+0  PushNumber(0)
+1  SetLocal(0)
+2  LoadLocal(0)
+3  PushNumber(30000)
+4  Binary(Less)
+5  JumpIfFalse(8)
+6  LoadBuiltin(0)
+7  MethodLookup("log")
+8  LoadLocal(0)
+9  CallMethod("log", 1)
+10  Pop
+11  UpdateLocal(0, 1, Postfix)
+12  Pop
+13  Loop(12)
+14  Finish
+[exit 0]

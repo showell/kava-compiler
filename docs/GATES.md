@@ -297,10 +297,13 @@ the VM's V2 (docs/VM.md, lane 2): every console input under
 transpiled Compile over the Roc-shaped tree, printed by the transpiled
 BytecodeLines on the core library, `[exit <code>]` added as the refresh
 adds it, against its `.dump` byte for byte; a run that raises differs.
-With a roc-js-interpreter checkout beside this one, js/dump/loop.js's
-bytecode is held to js/dump/loop.txt too (js/dump.shale's own golden).
-Every input must match, and they must be as many as the VM MANIFEST's
-`dump-exit-0` plus `dump-exit-1` (plus the golden). A byte compare naming the first
+Each canvas input's `.canvas-dump` is compared the same way, compiled on
+the canvas library: the Roc printer app wrote it at the refresh, js-dump
+reading the core library only. With a roc-js-interpreter checkout beside
+this one, js/dump/loop.js's bytecode is held to js/dump/loop.txt too
+(js/dump.shale's own golden). Every input must match, and they must be
+as many as the VM MANIFEST's `dump-exit-0`, `dump-exit-1`,
+`canvas-dump-exit-0` and `canvas-dump-exit-1` (plus the golden). A byte compare naming the first
 differing line needs no plant (above).
 
 Then **the reader strips** (`driver/compare_reader_strips.exe`, about 1 s),

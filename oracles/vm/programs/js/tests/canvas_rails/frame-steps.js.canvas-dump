@@ -1,0 +1,15 @@
+code 0: frame 2, arguments Each(1), entry []
+0  PushNumber(0)
+1  SetLocal(1)
+2  PushBoolean(True)
+3  JumpIfFalse(3)
+4  UpdateLocal(1, 1, Postfix)
+5  Pop
+6  Loop(5)
+7  PushUndefined
+8  Return
+code 1 (main): frame 1, arguments Each(0), entry [FreshBox(0)]
+0  MakeClosure(0, [])
+1  SetBoxed(0)
+2  Finish
+[exit 0]

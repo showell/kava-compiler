@@ -440,9 +440,10 @@ change; port against one pinned commit per unit, as the middle does.
    BytecodeDump.roc to js-dump on all 188 and the VM gate holds its hash;
    transpiled trees 1365 of 1365. The whole VM's probe: 176 refusals to 77
    (Canvas 1, StringRules 5, BuiltinRules 3, Instructions 11, Vm 57).
-   js/dump/loop.txt is in the compare too (189 of 189), read from the
-   roc-js-interpreter checkout when there is one.
-   *Not done:* a `.dump` for each canvas input from the printer app.
+   js/dump/loop.txt is in the compare too, read from the
+   roc-js-interpreter checkout when there is one, and each canvas input's
+   `.canvas-dump`, which the refresh writes with the Roc printer app on the
+   canvas library (15, none refused): 204 of 204.
    The rules it took are docs/PLAN.md's "Handoff: the VM's V1 and V2".
 3. **`vm-numbers 1`**, the printer app and its compare against V1.
    *Accepted when:* every line matches, or each differing function (likely

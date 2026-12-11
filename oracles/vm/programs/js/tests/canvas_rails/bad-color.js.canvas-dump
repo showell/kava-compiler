@@ -1,0 +1,14 @@
+code 0 (main): frame 0, arguments Each(0), entry []
+0  LoadBuiltin(26)
+1  PushNumber(1)
+2  PushNumber(2)
+3  PushNumber(3)
+4  Call(3, "circle")
+5  Pop
+6  LoadBuiltin(20)
+7  PushText("red;
+")
+8  Call(1, "fill")
+9  Pop
+10  Finish
+[exit 0]

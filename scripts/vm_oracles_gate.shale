@@ -13,7 +13,8 @@
 --   and digest the MANIFEST's, so nothing was edited, added or taken away
 --   by hand;
 -- - counts: every console input has exactly its `.out`, `.counts`,
---   `.every.counts` and `.dump`, every canvas input its `.log`, and nothing
+--   `.every.counts` and `.dump`, every canvas input its `.log` and
+--   `.canvas-dump` (the bytecode printer's, on the canvas library), and nothing
 --   else is there; each output ends `[exit <code>]`, each counts file is a
 --   counts line or `none`, `none` on both schedules or on neither; and the
 --   counts (inputs, outputs by exit code, dumps, counts lines, logs, rails)
@@ -115,7 +116,7 @@ function check_counts()
     if ends_with(p, ".log") then push(canvas, sub(p, 1, #p - #".log")) end
   end
   local owned = {}
-  local c = {exit0 = 0, exit1 = 0, dumps = 0, dump_refused = 0, counted = 0, uncounted = 0, logs = 0, rails = 0}
+  local c = {exit0 = 0, exit1 = 0, dumps = 0, dump_refused = 0, counted = 0, uncounted = 0, logs = 0, rails = 0, canvas_dumps = 0, canvas_dump_refused = 0}
   for i in console do
     if not has_key(files, i) then fail(WHO .. ": 3 vm counts: " .. i .. ".dump is no input's") end
     owned[i] = true
@@ -138,6 +139,9 @@ function check_counts()
     owned[i] = true
     owned[i .. ".log"] = true
     exit_of(i .. ".log")
+    if not has_key(files, i .. ".canvas-dump") then fail(WHO .. ": 3 vm counts: " .. i .. " has no .canvas-dump") end
+    owned[i .. ".canvas-dump"] = true
+    if exit_of(i .. ".canvas-dump") == "0" then c.canvas_dumps = c.canvas_dumps + 1 else c.canvas_dump_refused = c.canvas_dump_refused + 1 end
     if contains(i, "/canvas_rails/") then c.rails = c.rails + 1 else c.logs = c.logs + 1 end
   end
   local orphans = {}
@@ -145,11 +149,12 @@ function check_counts()
   if #orphans > 0 then fail(WHO .. ": 3 vm counts: files that are no input's or no input's oracle: " .. join(take(sort(orphans), 5), ", ")) end
   local inputs = #console + #canvas
   local want = {{"inputs", inputs}, {"out-exit-0", c.exit0}, {"out-exit-1", c.exit1}, {"dump-exit-0", c.dumps}, {"dump-exit-1", c.dump_refused},
-    {"counts", c.counted}, {"counts-none", c.uncounted}, {"logs", c.logs}, {"rails", c.rails}}
+    {"counts", c.counted}, {"counts-none", c.uncounted}, {"logs", c.logs}, {"rails", c.rails},
+    {"canvas-dump-exit-0", c.canvas_dumps}, {"canvas-dump-exit-1", c.canvas_dump_refused}}
   for w in want do
     if tostring(w[2]) ~= manifest_value(w[1]) then fail(WHO .. ": 3 vm counts: " .. w[2] .. " " .. w[1] .. ", but " .. MANIFEST .. " says " .. manifest_value(w[1])) end
   end
-  print("ok   3 vm counts: " .. inputs .. " inputs; " .. #console .. " console (" .. c.exit0 .. " exit 0, " .. c.exit1 .. " exit 1; " .. c.dumps .. " dumps, " .. c.dump_refused .. " refused; " .. c.counted .. " counted on both schedules), " .. c.logs .. " canvas logs, " .. c.rails .. " rails, as " .. MANIFEST .. " says")
+  print("ok   3 vm counts: " .. inputs .. " inputs; " .. #console .. " console (" .. c.exit0 .. " exit 0, " .. c.exit1 .. " exit 1; " .. c.dumps .. " dumps, " .. c.dump_refused .. " refused; " .. c.counted .. " counted on both schedules), " .. c.logs .. " canvas logs, " .. c.rails .. " rails, each with its canvas dump (" .. c.canvas_dumps .. " dumps, " .. c.canvas_dump_refused .. " refused), as " .. MANIFEST .. " says")
   return nil
 end
 

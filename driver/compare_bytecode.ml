@@ -5,7 +5,10 @@
    transpiled bytecode printer (oracles/roc/BytecodeLines.roc's
    `dump_of`, on the core library, as js-dump reads it), then a line
    `[exit <code>]` as the refresh writes after each output, against its
-   `.dump` oracle byte for byte. A run that raises differs too.
+   `.dump` oracle byte for byte; and every canvas input (a `.canvas-dump`
+   beside it) on the canvas library against that oracle, which the Roc
+   printer (oracles/roc/BytecodeDump.roc) wrote, js-dump reading the core
+   library only. A run that raises differs too.
 
      compare_bytecode.exe <oracles/vm/programs> [<loop.js> <loop.txt>]
 
@@ -19,19 +22,20 @@
 
 let read path = In_channel.with_open_bin path In_channel.input_all
 
-(* Every file under [folder] with a `.dump` beside it, sorted. *)
-let rec inputs folder =
+(* Every file under [folder] with a `<suffix>` oracle beside it, sorted. *)
+let rec inputs ~suffix folder =
   Sys.readdir folder |> Array.to_list |> List.sort compare
   |> List.concat_map (fun name ->
          let path = Filename.concat folder name in
-         if Sys.is_directory path then inputs path
-         else if Filename.check_suffix name ".dump" then []
-         else if Sys.file_exists (path ^ ".dump") then [ path ]
+         if Sys.is_directory path then inputs ~suffix path
+         else if Filename.check_suffix name suffix then []
+         else if Sys.file_exists (path ^ suffix) then [ path ]
          else [])
 
-(* What js-dump printed for [text], with the refresh's `[exit <code>]`. *)
-let port_dump text =
-  match Bytecode_lines.dump_of text Roc_shaped_ast.Core with
+(* What the printer prints for [text] on [library], with the refresh's
+   `[exit <code>]`. *)
+let port_dump library text =
+  match Bytecode_lines.dump_of text library with
   | Ok printed -> printed ^ "[exit 0]\n"
   | Error refusal -> refusal ^ "[exit 1]\n"
 
@@ -39,14 +43,18 @@ let () =
   match Sys.argv with
   | [| _; folder |] | [| _; folder; _; _ |] ->
     (* Each input with its oracle's path and what that oracle holds of a run. *)
-    let corpus = List.map (fun path -> (path, path ^ ".dump", port_dump)) (inputs folder) in
+    let corpus = List.map (fun path -> (path, path ^ ".dump", port_dump Roc_shaped_ast.Core)) (inputs ~suffix:".dump" folder) in
+    (* The canvas inputs' `.canvas-dump`s, the Roc printer's on the canvas library. *)
+    let canvas =
+      List.map (fun path -> (path, path ^ ".canvas-dump", port_dump Roc_shaped_ast.Canvas)) (inputs ~suffix:".canvas-dump" folder)
+    in
     let golden =
       match Sys.argv with
       | [| _; _; loop_js; loop_txt |] ->
         [ (loop_js, loop_txt, fun text -> match Bytecode_lines.dump_of text Roc_shaped_ast.Core with Ok printed -> printed | Error refusal -> refusal) ]
       | _ -> []
     in
-    let all = corpus @ golden in
+    let all = corpus @ canvas @ golden in
     let differing =
       List.filter_map
         (fun (path, oracle_path, printed) ->

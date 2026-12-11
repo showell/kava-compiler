@@ -1,0 +1,6 @@
+code 0 (main): frame 0, arguments Each(0), entry []
+0  PushBoolean(True)
+1  JumpIfFalse(1)
+2  Loop(3)
+3  Finish
+[exit 0]

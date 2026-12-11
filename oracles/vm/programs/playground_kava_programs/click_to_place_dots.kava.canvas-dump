@@ -1,0 +1,177 @@
+code 0: frame 7, arguments Each(0), entry [CapturedBox(0, 0), CapturedBox(1, 1), CapturedBox(3, 2), CapturedBox(5, 3), CapturedBox(6, 4)]
+0  LoadBuiltin(19)
+1  LoadBoxed(0, "BACKGROUND")
+2  Call(1, "background")
+3  Pop
+4  LoadBuiltin(22)
+5  LoadBoxed(1, "LINE_COLOR")
+6  PushNumber(2)
+7  Call(2, "stroke")
+8  Pop
+9  PushNumber(1)
+10  SetLocal(2)
+11  LoadLocal(2)
+12  LoadBoxed(3, "dots")
+13  GetProperty("length")
+14  Binary(Less)
+15  JumpIfFalse(30)
+16  LoadBuiltin(24)
+17  LoadBoxed(3, "dots")
+18  LoadLocal(2)
+19  PushNumber(1)
+20  Binary(Subtract)
+21  GetIndex
+22  PushNumber(0)
+23  GetIndex
+24  LoadBoxed(3, "dots")
+25  LoadLocal(2)
+26  PushNumber(1)
+27  Binary(Subtract)
+28  GetIndex
+29  PushNumber(1)
+30  GetIndex
+31  LoadBoxed(3, "dots")
+32  LoadLocal(2)
+33  GetIndex
+34  PushNumber(0)
+35  GetIndex
+36  LoadBoxed(3, "dots")
+37  LoadLocal(2)
+38  GetIndex
+39  PushNumber(1)
+40  GetIndex
+41  Call(4, "line")
+42  Pop
+43  UpdateLocal(2, 1, Postfix)
+44  Pop
+45  Loop(35)
+46  LoadBuiltin(23)
+47  Call(0, "noStroke")
+48  Pop
+49  PushNumber(0)
+50  SetLocal(4)
+51  LoadLocal(4)
+52  LoadBoxed(3, "dots")
+53  GetProperty("length")
+54  Binary(Less)
+55  JumpIfFalse(26)
+56  LoadBuiltin(20)
+57  LoadBoxed(5, "DOT_COLORS")
+58  LoadLocal(4)
+59  LoadBoxed(5, "DOT_COLORS")
+60  GetProperty("length")
+61  Binary(Remainder)
+62  GetIndex
+63  Call(1, "fill")
+64  Pop
+65  LoadBuiltin(26)
+66  LoadBoxed(3, "dots")
+67  LoadLocal(4)
+68  GetIndex
+69  PushNumber(0)
+70  GetIndex
+71  LoadBoxed(3, "dots")
+72  LoadLocal(4)
+73  GetIndex
+74  PushNumber(1)
+75  GetIndex
+76  LoadBoxed(6, "DOT_RADIUS")
+77  Call(3, "circle")
+78  Pop
+79  UpdateLocal(4, 1, Postfix)
+80  Pop
+81  Loop(31)
+82  LoadBuiltin(20)
+83  PushText("#333")
+84  Call(1, "fill")
+85  Pop
+86  LoadBuiltin(29)
+87  LoadBoxed(3, "dots")
+88  GetProperty("length")
+89  PushNumber(0)
+90  Binary(StrictEqual)
+91  JumpIfFalse(2)
+92  PushText("click the canvas")
+93  Jump(13)
+94  PushText("")
+95  LoadBoxed(3, "dots")
+96  GetProperty("length")
+97  TemplatePart(" dot")
+98  LoadBoxed(3, "dots")
+99  GetProperty("length")
+100  PushNumber(1)
+101  Binary(StrictEqual)
+102  JumpIfFalse(2)
+103  PushText("")
+104  Jump(1)
+105  PushText("s")
+106  TemplatePart("")
+107  PushNumber(12)
+108  PushNumber(28)
+109  PushNumber(16)
+110  Call(4, "text")
+111  Pop
+112  PushUndefined
+113  Return
+code 1: frame 4, arguments Each(2), entry [CapturedBox(2, 0), CapturedBox(3, 1)]
+0  LoadBoxed(2, "dots")
+1  MethodLookup("push")
+2  LoadBuiltin(1)
+3  MethodLookup("round")
+4  LoadLocal(0)
+5  CallMethod("round", 1)
+6  LoadBuiltin(1)
+7  MethodLookup("round")
+8  LoadLocal(1)
+9  CallMethod("round", 1)
+10  MakeArray(2)
+11  CallMethod("push", 1)
+12  Pop
+13  LoadBuiltin(0)
+14  MethodLookup("log")
+15  PushText("dot")
+16  LoadBoxed(2, "dots")
+17  GetProperty("length")
+18  PushText("at")
+19  LoadBuiltin(1)
+20  MethodLookup("round")
+21  LoadLocal(0)
+22  CallMethod("round", 1)
+23  LoadBuiltin(1)
+24  MethodLookup("round")
+25  LoadLocal(1)
+26  CallMethod("round", 1)
+27  CallMethod("log", 5)
+28  Pop
+29  LoadBoxed(3, "draw")
+30  Call(0, "draw")
+31  Pop
+32  PushUndefined
+33  Return
+code 2 (main): frame 6, arguments Each(0), entry [FreshBox(0), FreshBox(1), FreshBox(2), FreshBox(3), FreshBox(4), FreshBox(5)]
+0  MakeClosure(0, [3, 2, 4, 0, 1])
+1  SetBoxed(5)
+2  PushText("tomato")
+3  PushText("gold")
+4  PushText("#2a9d8f")
+5  PushText("orchid")
+6  PushText("#4a90d9")
+7  MakeArray(5)
+8  SetBoxed(0)
+9  PushNumber(12)
+10  SetBoxed(1)
+11  PushText("#8a8178")
+12  SetBoxed(2)
+13  PushText("#f4efe6")
+14  SetBoxed(3)
+15  MakeArray(0)
+16  SetBoxed(4)
+17  LoadBuiltin(39)
+18  MakeClosure(1, [4, 5])
+19  Call(1, "onClick")
+20  Pop
+21  LoadBoxed(5, "draw")
+22  Call(0, "draw")
+23  Pop
+24  Finish
+[exit 0]

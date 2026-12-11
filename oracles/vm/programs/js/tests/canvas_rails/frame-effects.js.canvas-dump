@@ -1,0 +1,17 @@
+code 0: frame 1, arguments Each(1), entry []
+0  PushBoolean(True)
+1  JumpIfFalse(7)
+2  LoadBuiltin(26)
+3  PushNumber(200)
+4  PushNumber(200)
+5  PushNumber(10)
+6  Call(3, "circle")
+7  Pop
+8  Loop(9)
+9  PushUndefined
+10  Return
+code 1 (main): frame 1, arguments Each(0), entry [FreshBox(0)]
+0  MakeClosure(0, [])
+1  SetBoxed(0)
+2  Finish
+[exit 0]

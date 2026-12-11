@@ -1,0 +1,130 @@
+code 0: frame 3, arguments Each(3), entry []
+0  LoadBuiltin(19)
+1  LoadLocal(1)
+2  Call(1, "background")
+3  Pop
+4  LoadBuiltin(20)
+5  PushText("white")
+6  Call(1, "fill")
+7  Pop
+8  LoadBuiltin(29)
+9  LoadLocal(0)
+10  PushNumber(40)
+11  PushNumber(220)
+12  LoadLocal(2)
+13  Call(4, "text")
+14  Pop
+15  PushUndefined
+16  Return
+code 1: frame 3, arguments Each(0), entry [CapturedBox(0, 0), CapturedBox(1, 1), CapturedBox(2, 2)]
+0  LoadBoxed(0, "show")
+1  PushText("click to go again")
+2  LoadBoxed(1, "DONE_COLOR")
+3  PushNumber(32)
+4  Call(3, "show")
+5  Pop
+6  PushBoolean(False)
+7  StoreBoxed(2, "counting", Mutable)
+8  Pop
+9  PushUndefined
+10  Return
+code 2: frame 8, arguments Each(0), entry [CapturedBox(0, 0), CapturedBox(1, 1), CapturedBox(2, 2), CapturedBox(3, 3), CapturedBox(4, 4), CapturedBox(5, 5), CapturedBox(6, 6), CapturedBox(7, 7)]
+0  UpdateBoxed(0, "left", Mutable, -1, Postfix)
+1  Pop
+2  LoadBuiltin(0)
+3  MethodLookup("log")
+4  PushText("left")
+5  LoadBoxed(0, "left")
+6  CallMethod("log", 2)
+7  Pop
+8  LoadBoxed(0, "left")
+9  PushNumber(0)
+10  Binary(Greater)
+11  JumpIfFalse(9)
+12  LoadBoxed(1, "show")
+13  PushText("")
+14  LoadBoxed(0, "left")
+15  TemplatePart("...")
+16  LoadBoxed(2, "COUNT_COLOR")
+17  PushNumber(64)
+18  Call(3, "show")
+19  Pop
+20  Jump(15)
+21  LoadBuiltin(11)
+22  LoadBoxed(3, "tick")
+23  Call(1, "clearInterval")
+24  Pop
+25  LoadBoxed(1, "show")
+26  PushText("go!")
+27  LoadBoxed(4, "GO_COLOR")
+28  PushNumber(64)
+29  Call(3, "show")
+30  Pop
+31  LoadBuiltin(8)
+32  MakeClosure(1, [1, 5, 6])
+33  LoadBoxed(7, "GO_MS")
+34  Call(2, "setTimeout")
+35  Pop
+36  PushUndefined
+37  Return
+code 3: frame 10, arguments Each(0), entry [FreshBox(0), CapturedBox(1, 0), CapturedBox(2, 1), CapturedBox(3, 2), CapturedBox(4, 3), CapturedBox(5, 4), CapturedBox(6, 5), CapturedBox(7, 6), CapturedBox(8, 7), CapturedBox(9, 8)]
+0  PushBoolean(True)
+1  StoreBoxed(1, "counting", Mutable)
+2  Pop
+3  LoadBoxed(3, "COUNT_FROM")
+4  StoreBoxed(2, "left", Mutable)
+5  Pop
+6  LoadBoxed(4, "show")
+7  PushText("")
+8  LoadBoxed(2, "left")
+9  TemplatePart("...")
+10  LoadBoxed(5, "COUNT_COLOR")
+11  PushNumber(64)
+12  Call(3, "show")
+13  Pop
+14  LoadBuiltin(9)
+15  MakeClosure(2, [2, 4, 5, 0, 6, 7, 1, 8])
+16  LoadBoxed(9, "TICK_MS")
+17  Call(2, "setInterval")
+18  SetBoxed(0)
+19  PushUndefined
+20  Return
+code 4: frame 2, arguments Each(0), entry [CapturedBox(0, 0), CapturedBox(1, 1)]
+0  LoadBoxed(0, "counting")
+1  Unary(Not)
+2  JumpIfFalse(3)
+3  LoadBoxed(1, "countdown")
+4  Call(0, "countdown")
+5  Pop
+6  PushUndefined
+7  Return
+code 5 (main): frame 10, arguments Each(0), entry [FreshBox(0), FreshBox(1), FreshBox(2), FreshBox(3), FreshBox(4), FreshBox(5), FreshBox(6), FreshBox(7), FreshBox(8), FreshBox(9)]
+0  MakeClosure(0, [])
+1  SetBoxed(8)
+2  MakeClosure(3, [7, 6, 0, 8, 3, 4, 5, 2, 1])
+3  SetBoxed(9)
+4  PushNumber(3)
+5  SetBoxed(0)
+6  PushNumber(600)
+7  SetBoxed(1)
+8  PushNumber(900)
+9  SetBoxed(2)
+10  PushText("#3a6ea5")
+11  SetBoxed(3)
+12  PushText("#2e8b57")
+13  SetBoxed(4)
+14  PushText("#555")
+15  SetBoxed(5)
+16  PushNumber(0)
+17  SetBoxed(6)
+18  PushBoolean(False)
+19  SetBoxed(7)
+20  LoadBuiltin(39)
+21  MakeClosure(4, [7, 9])
+22  Call(1, "onClick")
+23  Pop
+24  LoadBoxed(9, "countdown")
+25  Call(0, "countdown")
+26  Pop
+27  Finish
+[exit 0]
