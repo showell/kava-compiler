@@ -108,6 +108,34 @@ once in Roc and transpiled with its layer, as AstLines was.
 
 Dicts are printed sorted by key, so neither side's hash order shows.
 
+**The `kava-found 1` format.** The printer (`oracles/roc/`) runs the
+prefix of `KavaProgram.read` that ends at `found_in`, as kava's modes
+call it (`additions: EnforcedOnly`; `claims` is read only after it), and
+prints its first refusal, or `Found`. The first line is `kava-found 1`.
+Then a refused program has one line, and an accepted one four sections,
+each a count and then its items numbered from 0, in `Found`'s own order
+(lists, never sorted: a backend may read the order):
+
+```
+refused <TAB> <step> <TAB> <line> <TAB> <column> <TAB> <why>
+moves <TAB> <n>             then n lines   move <TAB> <i> <TAB> <line> <TAB> <column>
+appends <TAB> <n>           then n lines   append <TAB> <i> <TAB> <name line> <TAB> <name column> <TAB> <operator line> <TAB> <operator column> <TAB> Plus|PlusAssign
+takes <TAB> <n>             then n lines   take <TAB> <i> <TAB> <line> <TAB> <column>
+take-calls <TAB> <n>        then n lines   take-call <TAB> <i> <TAB> <line> <TAB> <column>
+```
+
+`<step>` names the call that refused, in `KavaProgram.read`'s order:
+`tokens` (KavaTokens.spanned_tokens_of), `reader` (KavaReader.program),
+`claims` (KavaRules.claims_measured), `ghosts`, `tree`
+(KavaOwnership.tree_of, `ExpectsAsCode`), `expects`
+(KavaOwnershipExpects.expects_read_only), `defaults`, `math`,
+`searches`, `builtins` (KavaRules' `*_held` and `builtins_kept`), `found`
+(KavaOwnership.found_in). U3's steps are `tree`, `expects` and `found`.
+`<why>` is the fault's text as kava prints it, so `kava: <why> (line
+<line>, column <column>)` is kava's own refusal line; a why holding a tab
+or a line break stops the printer (none in the corpus does). Every line
+ends with `\n`.
+
 **The corpus**: every `.kava` of the folders `oracles/MANIFEST` already
 names (kava/tests, benchmark_kava_programs, canvas, kava/lib,
 benchmark_races/squares), plus `playground_kava_programs` (20),
