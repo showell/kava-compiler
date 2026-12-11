@@ -38,6 +38,28 @@ which the OCaml port is held to byte for byte. Written by
   its refusal (not an input, since it never reaches the parser).
 - `DECLARED` lists the node kinds and tags the tree printer can print, read from their source, for `scripts/oracle_coverage.shale`.
 
+## The middle layers' oracles (`middle/`)
+
+The end-to-end proof for the port of kava's middle layers (docs/MIDDLE.md,
+section 3): what kava writes for each KavaScript program. Written by
+`scripts/refresh_middle_oracles.shale`; never edited by hand; checked by
+`scripts/middle_oracles_gate.shale` (gate 3).
+
+- `middle/programs/` mirrors roc-js-interpreter's folders: each `.kava`
+  file git tracks under the corpus folders the MANIFEST's `source` lines
+  name (kava/tests with its subfolders, the benchmark, playground and
+  canvas programs, kava/lib, the squares race, x86/tests and wasm/tests),
+  copied as `<path>`.
+- Beside each, for each mode, `strip` and `checked`: `<path>.<mode>.js`,
+  kava's JavaScript when it exits 0, or `<path>.<mode>.refusal`, its line
+  `kava: <why> (line <n>, column <n>)` when it exits 1. kava is given the
+  program's base name as its file, as kava/programs.shale gives it, so
+  checked mode's messages name the file the same way.
+- `middle/MANIFEST` names the roc-js-interpreter commit and the kava build
+  that wrote them, the counts (`programs`, `files`, and per mode `-js` and
+  `-refusal`), the digest of `middle/programs/`, the watched folders and the
+  sources.
+
 Oracles for later layers come from small Roc apps in this repository
 (`oracles/roc/`) that import roc-js-interpreter's packages by path and
 print; kava's four modes above stay as they are (docs/PLAN.md).

@@ -264,12 +264,14 @@ function main()
   -- The middle layers' oracles (scripts/middle_oracles_gate.shale): their
   -- digest, the stated refusals and the counts; no OCaml is compared with
   -- them yet (docs/MIDDLE.md). Its freshness line warns and never fails.
-  local middle = run({"shale", "scripts/middle_oracles_gate.shale"}, {timeout_ms = 120000, tail = 40, not_re = "^── "})
+  local middle = run({"shale", "scripts/middle_oracles_gate.shale"}, {timeout_ms = 120000, tail = 40})
   if middle.ended ~= "exit" or middle.code ~= 0 then
     print(middle.out)
     fail(WHO .. ": 3 middle oracles failed")
   end
-  print(trim(middle.out) .. " (" .. middle.ms .. " ms in all)")
+  local said = {}
+  for h in re_lines(middle.out, "^(ok|WARN|skip) ") do push(said, h.text) end
+  print(join(said, "\n") .. " (" .. middle.ms .. " ms in all)")
   fresh()
   freshness()
   -- The number divergence report's one line (docs/GATES.md): never fails.

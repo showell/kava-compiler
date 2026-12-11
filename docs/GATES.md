@@ -172,6 +172,29 @@ counted it as held; now it owns none and fails); and a tie,
 decorators" (the gate failed: "matches ... equally: make one more
 specific").
 
+Then **the middle layers' oracles** (`scripts/middle_oracles_gate.shale`,
+about 0.5 s), which no OCaml is compared with yet (docs/MIDDLE.md): kava's
+`strip` and `checked` output, or its refusal, for each `.kava` program of
+the corpus, written by `scripts/refresh_middle_oracles.shale` into
+`oracles/middle/` (oracles/README.md). Three checks, each planted by hand
+when written:
+- *The digest*: `driver/oracle_digest.exe` over `oracles/middle/programs`
+  must give the MANIFEST's `files` and `digest` (planted: a line appended
+  to one `.checked.js`; failed, naming the refresh).
+- *The stated refusals*: each `kava/tests/refused` program's oracle, in
+  both modes, must be exactly `kava: ` and the refusal its first line
+  states (`// refused: <why> (line <n>, column <n>)`), so the oracles agree
+  with what kava/programs.shale holds kava to (planted: one `.strip.refusal`
+  rewritten, the digest made to agree; failed, naming both texts).
+- *The counts*: every program has exactly one output a mode, every output
+  its program, and the programs and each mode's JavaScript outputs and
+  refusals are the MANIFEST's counts (planted: one `.checked.js` removed,
+  the digest made to agree, failed naming the program; `strip-js` misstated
+  in the MANIFEST, failed naming both counts).
+Its freshness line warns, never fails, when kava/roc, js/roc, roc-version
+or a corpus folder differs between the MANIFEST's commit and
+roc-js-interpreter's local master.
+
 **The policy: a layer's oracle retires once the next layer matches its
 own; the final layer's oracle stays as the end-to-end proof.** An
 intermediate oracle is scaffolding: it lets a layer be held while the
