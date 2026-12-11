@@ -251,7 +251,21 @@ let fixtures =
          { name; caught = mutation <> None; renames = []; mutation;
            definitions = stubs @ [ f (block [ bind "g" (node (Lambda { parameters = [ node (Binding "n") ]; body = call "g" [ variable "n" ] })); value (call "g" [ variable "x" ]) ]) ] }
        in
-       [ local_recursion (Some ("let rec g = ", "let     g = ")) "review_local_recursion_caught"; local_recursion None "review_local_recursion_clean" ]) ]
+       [ local_recursion (Some ("let rec g = ", "let     g = ")) "review_local_recursion_caught"; local_recursion None "review_local_recursion_clean" ]);
+      (* The model's deletion (docs/PLAN.md, "Deleting the model"): a local
+         renamed onto `not`, which `!c` then calls. *)
+      pair "names_local_onto_not" ~renames:(fun target -> [ ("neg", target) ]) ~capturing:"not" ~harmless:"negate" (fun _ ->
+          block [ bind "neg" (variable "h"); value (call "h2" [ call "neg" [ variable "x" ]; node (Not (variable "c")) ]) ]);
+      (* A module value renamed onto `not`. *)
+      pair "names_module_value_onto_not" ~renames:(fun target -> [ ("M.flip", target) ]) ~capturing:"not" ~harmless:"flip_it"
+        ~extra:(fun _ -> [ definition "flip" (function_type [ type_variable "a" ] (type_variable "a")) [ "v" ] (variable "v") ])
+        (fun _ -> block [ value (call "h2" [ variable "x"; node (Not (variable "c")) ]) ]);
+      (* Two ref vars renamed onto one name. *)
+      pair "names_two_refs_one_name" ~renames:(fun target -> [ ("M.f:$a", "t"); ("M.f:$b", target) ]) ~capturing:"t" ~harmless:"u" (fun _ ->
+          block
+            [ var "$a" (variable "x"); var "$b" (variable "x");
+              set_in_if [ set "$a" (call "g" [ variable "$a" ]); set "$b" (call "g" [ variable "$b" ]) ];
+              value (call "h2" [ variable "$a"; variable "$b" ]) ]) ]
 
 let () =
   match Sys.argv with
