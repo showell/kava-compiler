@@ -4,6 +4,8 @@
 --   shale gates.shale              the gates and the freshness line
 --   shale gates.shale coverage=1   and the coverage report too (about 6 s
 --                                  more; it fails the run only if it stops)
+--   shale gates.shale roc_types=P  gate 4's transpile with another roc-types
+--                                  (docs/GATES.md, "Another roc-types")
 --
 -- Gate 1 builds (dune; warnings are errors in the dune flags, but for the
 -- ones they turn off, which its line lists), gate 2 runs dune test (the
@@ -28,6 +30,7 @@ const WHO = "gates.shale"
 const SOURCE = "repos:roc-js-interpreter"
 const MANIFEST = "oracles/MANIFEST"
 const COVERAGE = arg("coverage", false)
+const ROC_TYPES = arg("roc_types", "")
 -- Gate 3's cut fuzz cuts each input at every CUT_EVERY-th token, or at its
 -- middle token when it has fewer: about 2 s (1974 cuts). Every token
 -- (154,201 cuts), the sweep run once when the fuzz was written, took 183 s,
@@ -186,7 +189,9 @@ function fresh()
   end
   if is_dir(FRESH) then remove_tree(FRESH) end
   mkdir(FRESH)
-  local r = run({"shale", "scripts/transpile.shale", "out=" .. FRESH}, {timeout_ms = 120000, tail = 40})
+  local argv = {"shale", "scripts/transpile.shale", "out=" .. FRESH}
+  if ROC_TYPES ~= "" then push(argv, "roc_types=" .. ROC_TYPES) end
+  local r = run(argv, {timeout_ms = 120000, tail = 40})
   if r.code ~= 0 then
     print(r.out)
     fail(WHO .. ": 4 generated code is fresh: the transpiler failed")

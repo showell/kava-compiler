@@ -4,6 +4,8 @@
 -- repository's root:
 --
 --   shale scripts/transpiled_trees.shale
+--   shale scripts/transpiled_trees.shale roc_types=P   with another roc-types
+--                                                      (docs/GATES.md, "Another roc-types")
 --
 -- The proof for a transpiler pass on real code (docs/PLAN.md, "Passes from
 -- the hand cleanup"). Every layer is cut over, so nothing in the repository
@@ -40,6 +42,7 @@ const ENTRIES = "Resolve.program\nAstLines.resolved_lines_of\n"
 -- pass, but this no longer tests the lexer that ships.
 const ROC_SHAPED_LEXER_REVISION = "b0e1244^"
 const TOKEN_LINES = "transpiler/fixtures/token_lines.ml"
+const ROC_TYPES = arg("roc_types", "")
 
 function step(what, r)
   print(what .. ": " .. r.ms .. " ms")
@@ -63,10 +66,12 @@ function main()
   replace(context .. "/lexer.ml", git_show("", ROC_SHAPED_LEXER_REVISION .. ":compiler/lexer.ml"))
   copy(TOKEN_LINES, context .. "/token_lines.ml")
   -- transpile.shale checks the names of what it writes (driver/check_names.ml).
-  local transpiled = step("transpile", run({"shale", "scripts/transpile.shale", "modules=" .. MODULES, "out=" .. generated, "port=" .. port,
-    "scratch=" .. SCRATCH .. "/tools", "context=" .. context}, {timeout_ms = 300000, tail = 100000}))
+  local argv = {"shale", "scripts/transpile.shale", "modules=" .. MODULES, "out=" .. generated, "port=" .. port,
+    "scratch=" .. SCRATCH .. "/tools", "context=" .. context}
+  if ROC_TYPES ~= "" then push(argv, "roc_types=" .. ROC_TYPES) end
+  local transpiled = step("transpile", run(argv, {timeout_ms = 300000, tail = 100000}))
   for l in lines(transpiled.out) do
-    if starts_with(l, "names checked:") or starts_with(l, "can check:") or starts_with(l, "fault order checked:") or starts_with(l, "faults:") or starts_with(l, "equality by `=`:") or starts_with(l, "equality derived:") or starts_with(l, "native int") then print(l) end
+    if starts_with(l, "transpile: roc-types is") or starts_with(l, "names checked:") or starts_with(l, "can check:") or starts_with(l, "fault order checked:") or starts_with(l, "faults:") or starts_with(l, "equality by `=`:") or starts_with(l, "equality derived:") or starts_with(l, "native int") then print(l) end
   end
   mkdir(build .. "/roc")
   mkdir(build .. "/port")

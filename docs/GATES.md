@@ -270,6 +270,20 @@ module, it is the only gate that exercises the checker and the emitter's
 labels; the ~30 unit checks of the deleted refusals live on as these
 fixtures.
 
+**Another roc-types.** The transpile runs the installed roc-types for the
+pin (`tools:roc-types-<pin>/bin/roc-types`). To try a release before it is
+installed, extract it to scratch and name its binary with `roc_types=` (a
+Shale path), which `gates.shale`, `scripts/transpiled_trees.shale` and
+`scripts/probe_kava.shale` pass on to `scripts/transpile.shale`:
+
+    shale scripts/probe_kava.shale roc_types=build:scratch/kava-scopes-rt2/bin/roc-types
+
+The run says which binary it used, and its header must still name the pin.
+Format 1 and format 2 are both read; with format 2 (Roc's Can bindings)
+main.exe prints `can check: on ...` and holds the walk to Can, and
+check_names prints `can check: N reads held to Roc's Can ...` and holds
+the emitted names to it; with format 1 each prints `can check: skipped`.
+
 ## The freshness line, not a gate
 
 The oracles are written by roc-js-interpreter's `kava` binary, which needs

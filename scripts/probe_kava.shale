@@ -4,6 +4,7 @@
 -- From the repository's root:
 --
 --   shale scripts/probe_kava.shale            U1+U2, the base and the reader
+--   ... roc_types=P                           with another roc-types (docs/GATES.md, "Another roc-types")
 --
 -- Like scripts/transpiled_trees.shale, it never edits port/: it copies
 -- port/ into a fresh scratch folder, adds the unit's entry points, and runs
@@ -21,6 +22,7 @@ const CHECKOUT = "probe" .. re_replace(real("."), "[^A-Za-z0-9]+", "-")
 -- the units below it, and its entry points).
 const UNIT_MODULES = "Edits,KavaTokens,KavaTypes,KavaChecks,KavaCostSize,KavaCoercions,KavaTypingSyntax,KavaState,KavaReaderSyntax,KavaTypingAliases,KavaReaderAnnotations,KavaReaderClaims,KavaReaderExpects,KavaReaderFunctions,KavaReaderHolds,KavaReaderUses,KavaReaderGrammar,KavaReader"
 const UNIT_ENTRIES = "KavaReader.program\n"
+const ROC_TYPES = arg("roc_types", "")
 
 function main()
   mkdir("build:scratch/probe-kava")
@@ -33,8 +35,10 @@ function main()
   mkdir(port)
   for p in glob("port/*") do copy(p, port .. "/" .. basename(p)) end
   append(port .. "/entry_points.txt", UNIT_ENTRIES)
-  local r = run({"shale", "scripts/transpile.shale", "modules=" .. UNIT_MODULES, "out=" .. scratch .. "/generated", "port=" .. port,
-    "scratch=" .. scratch .. "/tools"}, {timeout_ms = 300000, tail = 100000})
+  local argv = {"shale", "scripts/transpile.shale", "modules=" .. UNIT_MODULES, "out=" .. scratch .. "/generated", "port=" .. port,
+    "scratch=" .. scratch .. "/tools"}
+  if ROC_TYPES ~= "" then push(argv, "roc_types=" .. ROC_TYPES) end
+  local r = run(argv, {timeout_ms = 300000, tail = 100000})
   replace(scratch .. "/transpile.out", r.out)
   local counts = {}
   local written = {}
@@ -57,7 +61,7 @@ function main()
     end
   end
   for l in lines(r.out) do
-    if starts_with(l, "transpile: ") or starts_with(l, "equality: no") or starts_with(l, "names checked:") or starts_with(l, "fault order checked:") then print(l) end
+    if starts_with(l, "transpile: ") or starts_with(l, "can check:") or starts_with(l, "equality: no") or starts_with(l, "names checked:") or starts_with(l, "fault order checked:") then print(l) end
   end
   if r.code == 0 then
     print("probe: the unit transpiled with no refusal, built, and passed the names check (" .. r.ms .. " ms)")

@@ -6,6 +6,8 @@
 --   shale scripts/transpile.shale modules=Parser        named modules, each in turn
 --   shale scripts/transpile.shale modules=Lexer out=build:scratch/kava-transpile/x
 --   ... port=build:scratch/x/port                    another copy of port/ (its entry points)
+--   ... roc_types=build:scratch/rt2/bin/roc-types    another roc-types binary (docs/GATES.md,
+--                                                    "Another roc-types"), for a release not yet installed
 --
 -- With no `modules`, it runs on the modules generated/ holds (each file's
 -- first line names its Roc module); with none there, it says so. A module
@@ -44,6 +46,9 @@ const SOURCE = "repos:roc-js-interpreter"
 const APP = "kava/roc/Kava.roc"
 const ROC_AST = "tools:roc-ast/bin/roc-ast"
 const ROC_TYPES_DIR = "tools:roc-types-"
+-- Another roc-types than the installed one for the pin (a Shale path), to
+-- try a release before it is installed; its header must still name the pin.
+const ROC_TYPES = arg("roc_types", "")
 -- Where the tools' outputs go (run.flat, app.types): one folder a checkout,
 -- or the caller's own (scripts/transpiled_trees.shale gives a fresh one a run).
 const OUT = arg("scratch", "build:scratch/kava-transpile/" .. re_replace(real("."), "[^A-Za-z0-9]+", "-"))
@@ -243,11 +248,18 @@ function main()
   end
   local pin = trim(read(SOURCE .. "/roc-version"))
   local roc_types = ROC_TYPES_DIR .. pin .. "/bin/roc-types"
+  if ROC_TYPES ~= "" then roc_types = ROC_TYPES end
   if not exists(roc_types) then fail(WHO .. ": no roc-types for the pinned Roc " .. pin .. " at " .. roc_types) end
   fresh_folder(STAGED)
   local built = run({"dune", "build", "--root", ".", "./transpiler/main.exe"}, {timeout_ms = 300000, tail = 40, nice = 19})
   if built.code ~= 0 then print(built.out) fail(WHO .. ": dune build failed") end
-  local types = run({real(roc_types), real(SOURCE .. "/" .. APP)}, {timeout_ms = 300000, whole = 200000000, nice = 19})
+  local types_options = {timeout_ms = 300000, whole = 200000000, nice = 19}
+  -- A binary outside the tools mount is one git doesn't track: `run` wants a reason.
+  if ROC_TYPES ~= "" then
+    types_options.want = "roc-types: a release under test, named by roc_types="
+    print("transpile: roc-types is " .. ROC_TYPES .. " (roc_types=), not the installed one")
+  end
+  local types = run({real(roc_types), real(SOURCE .. "/" .. APP)}, types_options)
   if types.code ~= 0 then print(sub(types.out, 1, 4000)) fail(WHO .. ": roc-types refused " .. APP) end
   -- Format 2 adds Roc's Can bindings (the Can check); format 1 has none,
   -- and main.exe and check_names each say the Can check was skipped.
