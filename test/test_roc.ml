@@ -66,6 +66,12 @@ let rlist_tests () =
   check "equal ~eq, lengths differ" (not (Rlist.equal ~eq base longer));
   check "equal ~eq, items differ" (not (Rlist.equal ~eq longer other));
   check "equal, both empty" (Rlist.equal ~eq Rlist.empty (Rlist.of_list []));
+  (* Roc's `==` on a pair: both items, each by its own equality. *)
+  check "Rtuple.equal2, both items equal" (Rtuple.equal2 ~eq1:Rstr.is_eq ~eq2:U64.is_eq ("a", 1) ("a", 1));
+  check "Rtuple.equal2 near miss: the second item differs" (not (Rtuple.equal2 ~eq1:Rstr.is_eq ~eq2:U64.is_eq ("a", 1) ("a", 2)));
+  check "Rtuple.equal2 near miss: the first item differs" (not (Rtuple.equal2 ~eq1:Rstr.is_eq ~eq2:U64.is_eq ("a", 1) ("b", 1)));
+  check "Rtuple.equal2 uses the items' equality: F64's nan is unequal"
+    (not (Rtuple.equal2 ~eq1:F64.is_eq ~eq2:Rstr.is_eq (Float.nan, "a") (Float.nan, "a")));
   check "is_empty" (Rlist.is_empty Rlist.empty && not (Rlist.is_empty base));
   check "first" (Rlist.first base = Ok 0);
   check "first, empty" (Rlist.first Rlist.empty = Error (Rlist.List_was_empty : Rlist.first_error));

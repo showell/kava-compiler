@@ -27,7 +27,12 @@ modules `generated/` holds):
       package's module (`import js.Lexer`) is that module (`Lexer`);
    3. finds what the entry points reach (`reachability.ml`, entries in
       `port/entry_points.txt`); nothing else is translated;
-   4. names the anonymous types once for the run, in the run's order,
+   4. merges duplicate unions, module by module in the run's order
+      (`duplicate_unions.ml`): a module's declared union with the same
+      tags and payload types as one an earlier module declares or named is
+      that earlier type, its declaration dropped and its uses renamed,
+      written and checked; each prints `merged union: A is B`. Then it
+      names the anonymous types once for the run, in the run's order,
       the cut-over modules' too (so a cut-over module's anonymous union,
       such as Ast's `Matches | Otherwise`, keeps its owner in generated code)
       (`anonymous_types.ml`, `local_records.ml`): a shape the run already
@@ -60,6 +65,7 @@ every layer so far is cut over and the transpiler is parked (docs/PLAN.md,
 | `cut_over_shapes.ml` | where a cut-over layer's OCaml shapes differ from its Roc's; port/cut_over_shapes.txt |
 | `refusal.ml` | refusal kinds (a variant), the report |
 | `reachability.ml` | entry points, the cross-module graph |
+| `duplicate_unions.ml` | a declared union of an earlier module's union's shape (same tags, same payload types) is that union, in the run's order (the owner's rule, 2026-12-11) |
 | `anonymous_types.ml` | anonymous records and unions, named by place |
 | `loops.ml` | `while` as a tail-recursive local function: analysis and rewrite |
 | `named_arguments.ml` | the record parameters that are labelled arguments, decided once for the run |

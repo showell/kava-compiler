@@ -226,6 +226,18 @@ leave the library's types for OCaml's, each named with its user.
 |---|---|---|---|
 | `Box.box` | the value behind one indirection | Parser.roc:91 | :5837 |
 | `Box.unbox` | the value back | ScopeLayout.roc:32, Resolve.roc:154 | :5840 |
+
+## Tuples: `Roc.Rtuple`
+
+Roc's `==` on a tuple compares item by item, each item by its own type's
+equality; the tuple is equal when every item is. A derived equality
+(transpiler/equality.ml) of a type holding a tuple passes each item's
+equality, as it passes `Rlist.equal` its items'.
+
+| Builtin | Roc meaning | Use | Roc |
+|---|---|---|---|
+| `==` on `(a, b)` | `Rtuple.equal2 ~eq1 ~eq2`: both items equal | KavaTypes.roc:34 (`Record(List((Str, KavaTypes.Shape)))`) | structural equality, the checker's |
+
 ## Builtins that never raise: the transpiler's allow-list
 
 `transpiler/totality.ml` counts a call of one of these as raising nothing when

@@ -863,6 +863,41 @@ let () =
                     definitions = [ { definition_span = None; definition_name = "f"; annotation = Some (node (Type_function { parameters = [ u8 ]; result = named_union })); definition_value = variable "x" } ] } in
   let _, _, ambiguous = Anonymous_types.name_types ~declared:two_owners plain_names annotated in
   check "an annotation's union two modules declare is refused as ambiguous" (List.length ambiguous = 1);
+  (* Duplicate unions (duplicate_unions.ml): a later module's declared union
+     of an earlier union's shape is that union; its uses are renamed. *)
+  let hold_user = { (module_with "S" [ union_decl "Hold" [ "Shared"; "Owned" ] ]) with
+                    imports = [ "P" ];
+                    definitions = [ { definition_span = None; definition_name = "f"; annotation = Some (node (Type_function { parameters = [ node (Type_name "Hold") ]; result = u8 })); definition_value = variable "x" } ] } in
+  let earlier = Equality.declared_types [ module_with "P" [ union_decl "parameter_hold" [ "Owned"; "Shared" ] ] ] in
+  let merged, merges = Duplicate_unions.merged ~cut_over:[] ~imports_of:(fun _ -> []) ~earlier ~merges_so_far:[] hold_user in
+  check "a declared union of an earlier union's shape merges into it"
+    (merges = [ { Duplicate_unions.merged = "S.Hold"; owner = "P.parameter_hold" } ] && merged.type_declarations = []);
+  check "a merged union's written uses are the earlier type"
+    (match merged.definitions with
+     | [ { annotation = Some { shape = Type_function { parameters = [ { shape = Type_name "P.parameter_hold"; _ } ]; _ }; _ }; _ } ] -> true
+     | _ -> false);
+  let _, payload_merges =
+    Duplicate_unions.merged ~cut_over:[] ~imports_of:(fun _ -> []) ~merges_so_far:[]
+      ~earlier:(Equality.declared_types [ module_with "P" [ union_decl ~payload:[ node (Type_name "Str") ] "parameter_hold" [ "Owned"; "Shared" ] ] ])
+      (module_with "S" [ union_decl ~payload:[ node (Type_name "U64") ] "Hold" [ "Shared"; "Owned" ] ])
+  in
+  check "near miss: the same tags with other payload types don't merge" (payload_merges = []);
+  let _, cut_over_merges = Duplicate_unions.merged ~cut_over:[ "S" ] ~imports_of:(fun _ -> []) ~earlier ~merges_so_far:[] hold_user in
+  check "near miss: a cut-over module's union doesn't merge" (cut_over_merges = []);
+  let _, cyclic_merges = Duplicate_unions.merged ~cut_over:[] ~imports_of:(fun m -> if m = "P" then [ "S" ] else []) ~earlier ~merges_so_far:[] hold_user in
+  check "near miss: an earlier union whose module imports the later one doesn't own it" (cyclic_merges = []);
+  let later_user = { (module_with "R" []) with
+                     definitions = [ { definition_span = None; definition_name = "g"; annotation = Some (node (Type_name "S.Hold")); definition_value = variable "x" } ] } in
+  let later, _ = Duplicate_unions.merged ~cut_over:[] ~imports_of:(fun _ -> []) ~earlier:[] ~merges_so_far:merges later_user in
+  check "a later module's use of the merged union is the earlier type, and it imports the owner"
+    ((match later.definitions with [ { annotation = Some { shape = Type_name "P.parameter_hold"; _ }; _ } ] -> true | _ -> false)
+     && List.mem "P" later.imports);
+  let checked_index : Checked_types.index = Hashtbl.create 1 in
+  let a_span = { Span.start = { line = 1; column = 1 }; stop = { line = 1; column = 2 } } in
+  Hashtbl.replace checked_index a_span [ { Checked_types.typed_category = Checked_types.Expression; checked = Checked_type.Named "S.Hold" } ];
+  Duplicate_unions.rename_checked merges checked_index;
+  check "a merged union's checked uses are the earlier type"
+    (Checked_types.expression_type checked_index a_span = Some (Checked_type.Named "P.parameter_hold"));
   (* `let rec` from the calls, not from names: kind_is_eq is inside token_kind_is_eq. *)
   let suffix_names = Equality.declared_types [ module_with "L" [ union_decl "Kind" [ "A"; "B" ]; union_decl "TokenKind" [ "C"; "D" ] ] ] in
   (match Equality.functions_text ~cut_over:[] ~from:(Equality.Module "L") plain_names suffix_names [ "L.Kind"; "L.TokenKind" ] with

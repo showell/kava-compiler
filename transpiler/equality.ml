@@ -260,6 +260,11 @@ let rec equality_of ?(structural = []) ~cut_over ~from names ~module_name ~refs 
     else None
   | Type_apply { constructor = "List"; arguments = [ item ] } -> Option.map (fun eq -> "(Rlist.equal ~eq:" ^ eq ^ ")") (equality_of item)
   | Type_apply { constructor = "Box"; arguments = [ boxed ] } -> equality_of boxed
+  | Type_tuple [ first; second ] -> (
+    (* A pair: each item by its own equality (lib/rtuple.ml); another arity has none. *)
+    match (equality_of first, equality_of second) with
+    | Some eq1, Some eq2 -> Some ("(Rtuple.equal2 ~eq1:" ^ eq1 ^ " ~eq2:" ^ eq2 ^ ")")
+    | _ -> None)
   | _ -> None
 
 let ( let* ) = Option.bind
