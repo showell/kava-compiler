@@ -2137,6 +2137,22 @@ let () =
     node (Block [ node (Let { pattern = node (Binding "y"); bound = bound_first }); statement_of (variable "y") ])
   in
   check "near miss: a bound call is no returned call" (Faults.returned_calls bound_then_read = []);
+  (* Both branches of an if with an else, and a `return` in a loop that no
+     result position carries (found by the walk over every `return`). *)
+  let then_call = call_in "f" [ variable "a" ] and else_call = call_in "g" [ variable "b" ] in
+  check "both branches of an if-else in a result position are returned calls"
+    (List.sort_uniq compare (Faults.returned_calls (node (If { condition = variable "p"; then_branch = then_call; else_branch = Some else_call })))
+     = List.sort compare [ then_call.id; else_call.id ]);
+  let in_loop = call_in "f" [ variable "c" ] in
+  let looping =
+    node
+      (Block
+         [ node (While { condition = variable "p"; body = node (Block [ node (Return in_loop) ]) });
+           statement_of (ok (variable "x")) ])
+  in
+  check "a `return f(x)` in a loop is a returned call" (Faults.returned_calls looping = [ in_loop.id ]);
+  check "near miss: an if with no else gives no result position"
+    (Faults.returned_calls (node (If { condition = variable "p"; then_branch = then_call; else_branch = None })) = []);
   (* The raising form's Early_return (Faults.takes_early_return): a
      `return` outside every result position, of no Err. *)
   let early returned =
@@ -2152,6 +2168,13 @@ let () =
   check "a `return` of no Err inside a bound value takes Early_return" (takes (early (ok (variable "w"))));
   check "near miss: a `return` of an Err there raises in place" (not (takes (early (err (variable "w")))));
   check "near miss: a `return` in a result position is its value" (not (takes (returning (ok (variable "w")))));
+  check "near miss: a returning if's `return` is in a result position too"
+    (not
+       (takes
+          (node
+             (Block
+                [ statement_of (node (If { condition = variable "p"; then_branch = returning (ok (variable "w")); else_branch = None }));
+                  statement_of (ok (variable "y")) ]))));
   (* The order proof: two operands whose `?`s may each raise Fault, f's
      body total by Totality (its Err is a value there). Roc's left one must
      win, so both are bound, left first; one alone binds nothing. *)

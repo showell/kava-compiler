@@ -94,7 +94,9 @@ every layer so far is cut over and the transpiler is parked (docs/PLAN.md,
   are in the result position is one rule, `Faults.result_step` and
   `Faults.block_step`: `tail` and `tail_block` write what they name, and
   `Faults.result_positions` collects the same positions for faults.ml's
-  decisions and the tail-recursion refusal. A function faults.ml puts in
+  decisions and the tail-recursion refusal. (`tail` is also reused, outside
+  the raising form, for a hoisted `?` operand and a lifted let's value;
+  those are not result positions, and the collector walks neither.) A function faults.ml puts in
   the raising form takes none of the rest: `result_position_value` writes
   a result position as `Faults.result_value` decides (Ok is its value, Err
   a raise of Fault, a raising call or a loop's next round itself), a
