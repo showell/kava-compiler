@@ -1683,6 +1683,18 @@ let () =
   check "one its declaration names, through an unqualified own name, is too" (List.mem "Ast.Block" nameable && List.mem "Lexer.TokenPlace" nameable);
   check "near miss: a type only a cut-over function's body names is not" (not (List.mem "Parser.assigning_error" nameable));
   check "a builtin is no module's type" (not (List.mem "Str" nameable) && not (List.mem "K.Str" nameable));
+  (* A merged union's owner is seen wherever the merged one was imported. *)
+  let declared_union module_name type_name =
+    { Equality.qualified = module_name ^ "." ^ type_name; module_name;
+      declaration = { type_declaration_span = None; named_for = None; type_kind = Alias; type_name; type_parameters = [];
+                      definition = node (Type_tag_union [ { tag_name = "Shared"; payload_types = [] } ]) } }
+  in
+  let owner = declared_union "C" "parameter_hold" in
+  let importing imports = { module_name = "S"; type_declarations = []; definitions = []; expects = 0; imports } in
+  let merges = [ { Duplicate_unions.merged = "T.Hold"; owner = "C.parameter_hold" } ] in
+  check "a merged union's owner is visible to a module importing the merged one's module"
+    (List.memq owner (Duplicate_unions.visible_with_owners merges (importing [ "T" ]) [ owner ]));
+  check "near miss: not to one that doesn't" (not (List.memq owner (Duplicate_unions.visible_with_owners merges (importing [ "U" ]) [ owner ])));
   let cut_over = [ "Ast"; "Parser" ] in
   check "a cut-over union no generated code can name is no candidate" (not (Cut_over_shapes.is_nameable ~cut_over ~nameable "Parser" "Parser.assigning_error"));
   check "near miss: a nameable cut-over type is one" (Cut_over_shapes.is_nameable ~cut_over ~nameable "Ast" "Ast.Block");

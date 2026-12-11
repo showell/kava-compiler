@@ -155,7 +155,7 @@ let run ~flat_path ~types_path ~port_folder ~hand_folder ~roc_version ~out_folde
       (fun (path, whole, (named_module : Syntax.roc_module), named, ambiguous, reached, unreachable, refusals, index) ->
         let own_aliases m = List.map snd (Translate.record_aliases m) in
         let local_records =
-          Local_records.name_types names ~types:index ~declared:(visible named_module !declared_so_far)
+          Local_records.name_types names ~types:index ~declared:(Duplicate_unions.visible_with_owners merges named_module !declared_so_far)
             ~known_shapes:
               (* Every module's records as named so far: declared, and named
                  from fields and annotations (KavaState's
