@@ -92,6 +92,14 @@ the command printed, then a line `[exit <code>]`.
   strips were copied at, the strips' writer (`strips-watched`), the
   watched files and the sources.
 
+- The bytecode printer: `roc/BytecodeLines.roc`, js-dump's printing as a
+  module, which the transpiler writes the port's printer from, and
+  `roc/BytecodeDump.roc`, the app that runs it; the refresh builds it and
+  stops unless it prints every console input's `.dump`, and the MANIFEST's
+  `bytecode-printer` lines name the files by their git hashes.
+  `roc/PortTypes.roc` is no oracle: the app roc-types reads for a transpile
+  of generated/ (scripts/transpile.shale).
+
 Oracles for later layers come from small Roc apps in this repository
 (`oracles/roc/`) that import roc-js-interpreter's packages by path and
 print; kava's four modes above stay as they are (docs/PLAN.md).

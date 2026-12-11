@@ -1471,3 +1471,41 @@ generated output; the harness gives 1365 of 1365.
 held for the owner 6 -> 0, and its line now says "none held for the
 owner". Inputs 1365, tokens 154575, fault texts 113/110/2/1, number
 report 13 sites, all unchanged.
+## Handoff: the VM's V1 and V2 (the vm-v1v2 branch, 2026-12-11)
+
+**Done**, each rule with tests beside a near miss (docs/VM.md, lane 2):
+- Roc's `=>` (an effectful function) reads as `->` (checked_type.ml); a
+  name may end in `!`.
+- Division: `/` (`F64.div_by`) and `//` (`U64.div_trunc_by`, crashing on
+  0); Bool's `==` is Stdlib's `Bool.equal`; I32 (lib/i32.ml) and U32's bit
+  operations; Try's methods (lib/rtry.ml, `map_err`); the builtins V1 and
+  V2 call (docs/builtins.md's V1+V2 section).
+- Patterns: integer literals, `as` (bound to the whole pattern, Roc's
+  Can's binding), alternatives of list patterns, and a nested list pattern
+  that binds nothing (a generated binder and a guard).
+- A tag built from a record update of its payload (`{ walk with ... }`).
+- Unions in a tag's payload inside a field's union are named
+  `<union>_<tag>` (Anonymous_types).
+- transpiler/payload_records.ml: a tag's record payload that code holds
+  whole is a record type of its own (OCaml refuses an escaping inline
+  record).
+- A second duplicate-union merge after the local records, only with a
+  local union on either side and an owner the module sees.
+- Visibility: each module's environment holds only the declared types,
+  unions and record aliases of the modules it sees (itself and its
+  imports, through others), and the local records' known shapes too; one
+  run of kava's middle and the VM needed it (twin shapes in unrelated
+  modules: `[Unsupported(Str)]`, `[After, Before, Same]`, `{ callee,
+  arguments, at }`).
+- record_alias follows an alias of a record (`Program : Ast.Block`); of two
+  own aliases of one field-name set, the one whose types agree.
+- port/names.txt: Heap's `Error` tag is `Plain_error`;
+  `NumberText.text_for` is `number_text`; `List.find_first_index`'s
+  NotFound is `No_match`.
+
+**Known limits.** `Rlist.keep_oks` takes an option-returning function,
+since a lambda's local Try of one bare tag is written as an option; a
+lambda with another error type would not build (loud). Equality of the
+compared types still writes OCaml's `=` where Equality.decide_structural
+proves it (decision 2, above), the new unions included; Bool alone moved
+to `Bool.equal`.

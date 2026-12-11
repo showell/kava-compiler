@@ -431,6 +431,18 @@ change; port against one pinned commit per unit, as the middle does.
    program's bytecode matches its `.dump` (N of N, the first differing
    line named), js/dump/loop.txt included; the middle's gates and
    transpiled_trees stay as they were.
+   *Done (the vm-v1v2 branch):* `probe_kava.shale unit=v12` (V1 and V2
+   alone, with V1's 71 functions the rest of the VM calls as entries)
+   transpiles with no refusal, builds and passes the names check;
+   generated/ holds them with the printer (one run with kava's middle,
+   oracles/roc/PortTypes.roc's types); gate 3's bytecode compare gives 188
+   of 188 console inputs, no difference found; the refresh holds
+   BytecodeDump.roc to js-dump on all 188 and the VM gate holds its hash;
+   transpiled trees 1365 of 1365. The whole VM's probe: 176 refusals to 77
+   (Canvas 1, StringRules 5, BuiltinRules 3, Instructions 11, Vm 57).
+   *Not done:* a `.dump` for each canvas input from the printer app, and
+   js/dump/loop.txt in the compare (its loop.js is no input here).
+   The rules it took are docs/PLAN.md's "Handoff: the VM's V1 and V2".
 3. **`vm-numbers 1`**, the printer app and its compare against V1.
    *Accepted when:* every line matches, or each differing function (likely
    the libm ones) is named and gets Roc's implementation in the library,

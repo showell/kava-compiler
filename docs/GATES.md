@@ -28,8 +28,8 @@ name its risk doesn't run.
 |---|---|---|---|
 | 1. Build | type errors, and warnings left in (warnings are errors, but for the ones the dune flags turn off, which the gate's line lists) | seconds | always |
 | 2. Tests | a builtin drifting from Roc's meaning; a compiler rule no oracle holds; a transpiler rule | under a second | always |
-| 3. Oracle compare | the port disagreeing with Roc on any corpus input; a hand-edited oracle; a token that disagrees with its source; an exception on a cut text; a fault text no oracle holds; the transpiled reader's strip text or refusal disagreeing with kava's; the transpiled ownership rules' Found or refusal disagreeing with `kava-found 1` | about 6 s | always, from the lexer lane on |
-| 4. Generated code is fresh | a hand edit to generated OCaml, or OCaml left stale after a transpiler change | about 9 s | while a module is generated: kava's middle, U1+U2, now |
+| 3. Oracle compare | the port disagreeing with Roc on any corpus input; a hand-edited oracle; a token that disagrees with its source; an exception on a cut text; a fault text no oracle holds; the transpiled reader's strip text or refusal disagreeing with kava's; the transpiled ownership rules' Found or refusal disagreeing with `kava-found 1`; the transpiled bytecode compiler's output disagreeing with js-dump's | about 6 s | always, from the lexer lane on |
+| 4. Generated code is fresh | a hand edit to generated OCaml, or OCaml left stale after a transpiler change | about 16 s | while a module is generated: kava's middle, U1 to U3, and the VM's V1 and V2, now |
 
 **1. Build.** `dune build`, with warnings as errors in the dune flags. The
 flags turn some warnings off (4, 9, 40, 41, 42, 44, 45 and 70 everywhere,
@@ -281,6 +281,26 @@ Its freshness lines warn, never fail, when js/roc, roc-version or a source
 differs between the MANIFEST's commit and roc-js-interpreter's local
 master, and when kava/roc (`strips-watched`, the strips' writer) does.
 
+Its seventh check, **the bytecode printer**: oracles/roc/BytecodeDump.roc
+and BytecodeLines.roc (the Roc the port's printer is transpiled from) are
+the files the MANIFEST's `bytecode-printer <file> <git hash>` lines name.
+The refresh writes those lines only after the built bytecode-dump printed
+every console input's js-dump output byte for byte, and refuses
+uncommitted printer files, so the printer the port's is transpiled from
+agrees with js-dump on the whole corpus (docs/VM.md, section 3, "Its own
+agreement check"). Planted when written: none beyond its first run, which
+had no line to find and failed until the refresh wrote them.
+
+Then **the bytecode compare** (`driver/compare_bytecode.exe`, about 0.2 s),
+the VM's V2 (docs/VM.md, lane 2): every console input under
+`oracles/vm/programs` (each file with a `.dump` beside it) compiled by the
+transpiled Compile over the Roc-shaped tree, printed by the transpiled
+BytecodeLines on the core library, `[exit <code>]` added as the refresh
+adds it, against its `.dump` byte for byte; a run that raises differs.
+Every input must match, and they must be as many as the VM MANIFEST's
+`dump-exit-0` plus `dump-exit-1`. A byte compare naming the first
+differing line needs no plant (above).
+
 Then **the reader strips** (`driver/compare_reader_strips.exe`, about 1 s),
 the middle's end-to-end compare for its one written unit, U1+U2
 (docs/MIDDLE.md): every program under `oracles/middle/programs`, read by
@@ -374,9 +394,14 @@ retired with the token oracle) and the parser layer (Ast, NumberText,
 ParserBasics, Parser, ClassDesugaring, ScopeLayout and the printer
 AstLines; Shared_refusal, split out of ParserBasics by hand since) are
 cut over, and so is Resolve. Since the middle-u12c lane, `generated/`
-holds kava's middle unit U1+U2 (docs/MIDDLE.md; its entries in
-port/entry_points.txt), and the gate regenerates it on every run (about
-9 s). A full run takes its modules from generated/'s first lines and
+holds kava's middle (U1 to U3 now, docs/MIDDLE.md), and since the
+vm-v1v2 lane the VM's V1 and V2 with the bytecode printer
+(oracles/roc/BytecodeLines.roc; docs/VM.md), their entries in
+port/entry_points.txt, all one run: roc-types reads
+oracles/roc/PortTypes.roc, an app that imports them all, from the run's
+scratch copy of oracles/roc/ whose package paths reach the
+roc-js-interpreter checkout (Roc takes only relative ones). The gate
+regenerates it on every run (about 16 s). A full run takes its modules from generated/'s first lines and
 transpile.shale orders them canonically (each after the run's modules it
 imports, ties alphabetical), the order a named run (the probe) uses too.
 `shale gates.shale source=<checkout>` regenerates from another
