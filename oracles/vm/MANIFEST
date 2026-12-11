@@ -22,6 +22,9 @@ playground-canvas	9
 middle-commit	4ed59954a732b38186de23906063896306f14a94
 middle-digest	0bb048619ad294f30aa95333118bd349
 strips-watched	kava/roc
+bytecode-dump	537f32564fe7ec82
+bytecode-printer	oracles/roc/BytecodeDump.roc	828171d7eccab949150fdebabd69ffbb6c87c83e
+bytecode-printer	oracles/roc/BytecodeLines.roc	99cc8228b0fa4238eb2c1e6ea9bee813a4ff7040
 playground	kava	playground_kava_programs/types_contracts_and_cost_claims.kava
 playground	kava	playground_kava_programs/shopping_cart_ownership.kava
 playground	console	playground_kava_programs/all_features_city_day.kava
