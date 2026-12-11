@@ -3271,5 +3271,17 @@ let () =
     (occurrences nested "let exception Early_return of" = 2 && raises_its_own nested);
   check "near miss: with no `?` in the lambda, the function's is the one handler"
     (let t = in_returning_function false in t <> "refused" && occurrences t "let exception Early_return of" = 1);
+  (* Roc's `=>`, a function with effects (`Canvas.Host, Bytecode.Program,
+     Vm.Settings => Vm.Outcome`), reads as `->` does: one OCaml function type. *)
+  let host = Checked_type.Named "Canvas.Host" in
+  let outcome = Checked_type.Named "Vm.Outcome" in
+  check "`=>` reads as a function, its parameters the comma list before it"
+    (Checked_type.parse "Canvas.Host, Bytecode.Program => Vm.Outcome"
+     = Checked_type.Function { parameters = [ host; Checked_type.Named "Bytecode.Program" ]; result = outcome });
+  check "`=>` reads as a function inside a record field, as `->` does"
+    (Checked_type.parse "{ emit!: Str => {} }"
+     = Checked_type.parse "{ emit!: Str -> {} }");
+  check "near miss: `=` alone is no arrow, so a comma list before it stops the parse"
+    (match Checked_type.parse "Canvas.Host, Vm.Outcome = Vm.Outcome" with _ -> false | exception Checked_type.Unparsed _ -> true);
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

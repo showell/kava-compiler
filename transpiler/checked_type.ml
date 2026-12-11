@@ -31,7 +31,9 @@ let parse text =
   let skip_spaces () = while !at < n && text.[!at] = ' ' do incr at done in
   let looking_at word = !at + String.length word <= n && String.sub text !at (String.length word) = word in
   let expect word = skip_spaces (); if looking_at word then at := !at + String.length word else stop ("expected " ^ word) in
-  let is_name_byte c = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c = '_' || c = '.' in
+  (* A name's bytes; `!` ends an effectful function's name, a host
+     record's field among them (`emit!`). *)
+  let is_name_byte c = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c = '_' || c = '.' || c = '!' in
   let name () =
     skip_spaces ();
     let start = !at in
@@ -61,6 +63,10 @@ let parse text =
     in
     more []
   in
+  (* A function's arrow: `->`, or Roc's `=>`, a function with effects. Both
+     are one OCaml function type, since any OCaml function may have effects;
+     so the type keeps no mark of the arrow, and [to_string] writes `->`. *)
+  let skip_arrow () = if looking_at "->" || looking_at "=>" then (at := !at + 2; true) else false in
   let rec single () =
     skip_spaces ();
     match peek () with
@@ -84,21 +90,21 @@ let parse text =
       if looking_at "(" then (incr at; Applied { constructor = word; arguments = fst (items ")" whole) })
       else if word.[0] >= 'A' && word.[0] <= 'Z' then Named word
       else Type_variable word
-  (* A function's parameters are a comma list before `->`; elsewhere a
+  (* A function's parameters are a comma list before its arrow; elsewhere a
      comma ends the type. *)
   and whole () =
     let first = single () in
     skip_spaces ();
-    if looking_at "->" then (at := !at + 2; Function { parameters = [ first ]; result = whole () }) else first
+    if skip_arrow () then Function { parameters = [ first ]; result = whole () } else first
   in
   let top () =
     let rec parameters acc =
       let t = single () in
       skip_spaces ();
       if looking_at "," then (incr at; parameters (t :: acc))
-      else if looking_at "->" then (at := !at + 2; Function { parameters = List.rev (t :: acc); result = whole () })
+      else if skip_arrow () then Function { parameters = List.rev (t :: acc); result = whole () }
       else if acc = [] then t
-      else stop "a comma list with no ->"
+      else stop "a comma list with no arrow"
     in
     parameters []
   in
