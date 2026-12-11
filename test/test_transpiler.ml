@@ -69,6 +69,7 @@ let environment ?(types = []) ?(groups = []) () =
     totality = Totality.empty;
     named_arguments = Named_arguments.empty;
     options = Options.empty;
+    faults = Faults.empty;
     current_definition = Translate.fresh_definition_state ();
   }
 
@@ -1938,5 +1939,81 @@ let () =
     (let environment = try_environment ~pattern_types:[ (8, lone_try) ] () in
      Translate.pattern environment (node ~line:8 (Tag_pattern { tag = "Ok"; payloads = [ node (Binding "v") ] })) = Some "Some (v)"
      && Translate.pattern environment (node ~line:8 (Tag_pattern { tag = "Err"; payloads = [ node (Tag_pattern { tag = "Missing"; payloads = [] }) ] })) = Some "None");
+  (* Pass 4, faults (faults.ml): which functions raise Fault, each rule
+     beside its near miss, then the order proof. *)
+  let fault_try = node (Type_apply { constructor = "Try"; arguments = [ u8; node (Type_name "M.Problem") ] }) in
+  let other_try = node (Type_apply { constructor = "Try"; arguments = [ u8; node (Type_name "M.Other") ] }) in
+  let fault_function ?(result = fault_try) name body = function_definition ~result name "x" body in
+  let call_in ?(qualifier = "M") name arguments = node (Call { callee = node (Variable { qualifier = Some qualifier; base = name }); arguments }) in
+  let tried e = node (Try_or_return e) in
+  let ok e = node (Call { callee = node (Tag "Ok"); arguments = [ e ] }) in
+  let err e = node (Call { callee = node (Tag "Err"); arguments = [ e ] }) in
+  let fails = fault_function "f" (err (variable "x")) in
+  let module_of ?(name = "M") definitions = { module_name = name; type_declarations = []; definitions; expects = 0; imports = [] } in
+  let decided ?(entries = []) ?(others = []) definitions =
+    Faults.decide ~cut_over:[] ~entries ~fragments:[] ~modules:((module_of definitions, definitions) :: List.map (fun (m, ds) -> (module_of ~name:m ds, ds)) others)
+  in
+  let raising t = List.sort compare (List.map fst t.Faults.raising) in
+  check "f called only as `f(x)?` in a host raises; the host catches"
+    (let t = decided [ fails; fault_function "h" (ok (tried (call_in "f" [ variable "x" ]))) ] in
+     raising t = [ "M.f" ] && List.map fst t.catching = [ "M.h" ]);
+  check "f returned unchanged in a host's result position raises"
+    (raising (decided [ fails; fault_function "h" (call_in "f" [ variable "x" ]) ]) = [ "M.f" ]);
+  check "near miss: a caller that binds f's result keeps f a result"
+    (raising
+       (decided
+          [ fails;
+            fault_function "h"
+              (node (Block [ node (Let { pattern = node (Binding "y"); bound = call_in "f" [ variable "x" ] }); node (Expression_statement (variable "y")) ])) ])
+     = []);
+  check "near miss: a call from another module keeps f a result"
+    (raising (decided ~others:[ ("N", [ fault_function "h" (ok (tried (call_in "f" [ variable "x" ]))) ]) ] [ fails ]) = []);
+  check "near miss: f read as a value keeps it a result"
+    (raising (decided [ fails; fault_function "h" (call_in "g" [ node (Variable { qualifier = Some "M"; base = "f" }) ]) ]) = []);
+  check "near miss: f's `?` inside a lambda keeps it a result"
+    (raising (decided [ fails; fault_function "h" (node (Lambda { parameters = []; body = tried (call_in "f" [ variable "x" ]) })) ]) = []);
+  check "near miss: an entry point keeps its result" (raising (decided ~entries:[ ("M", "f") ] [ fails; fault_function "h" (ok (tried (call_in "f" [ variable "x" ]))) ]) = []);
+  check "near miss: a host of another error type keeps f a result"
+    (raising (decided [ fails; fault_function "h" (ok (tried (call_in "f" [ variable "x" ]))); fault_function ~result:other_try "k" (ok (tried (call_in "f" [ variable "x" ]))) ]) = []);
+  (* The raising form's text. *)
+  let host = fault_function "h" (ok (variable "x")) in
+  let faults = decided [ fails; host; fault_function "k" (ok (tried (call_in "f" [ variable "x" ]))) ] in
+  let fault_environment ?(totality = Totality.empty) () =
+    let environment = { (environment ()) with faults; totality } in
+    environment.current_definition.raises_faults <- true;
+    environment
+  in
+  check "in the raising form, a raising function's `?` is its call"
+    (Translate.expression (fault_environment ()) (tried (call_in "f" [ variable "a" ])) = Some "(f (a))");
+  check "near miss: another Try's `?` is its value or its Err raised"
+    (Translate.expression (fault_environment ()) (tried (call_in "g" [ variable "a" ])) = Some "(or_fault ((g (a))))");
+  check "a result position's Ok is its value, its Err a raise"
+    (Translate.tail (fault_environment ()) (ok (variable "x")) = Some "x"
+     && Translate.tail (fault_environment ()) (err (variable "x")) = Some "(raise (Fault (x)))");
+  check "near miss: outside the raising form Ok stays Ok" (Translate.tail (environment ()) (ok (variable "x")) = Some "Ok (x)");
+  check "a raising function gives its Ok type and raises its Err"
+    (match Translate.definition { (environment ()) with faults } fails with
+     | Some (_, text) -> contains_text text "f (x : int) : int =" && contains_text text "raise (Fault (x))"
+     | None -> false);
+  check "a catching host gives its Try and turns a Fault into its Error"
+    (match Translate.definition { (environment ()) with faults } (fault_function "k" (ok (tried (call_in "f" [ variable "x" ])))) with
+     | Some (_, text) -> contains_text text "| exception Fault error -> Error error" && not (contains_text text "Early_return")
+     | None -> false);
+  (* The order proof: two operands whose `?`s may each raise Fault, f's
+     body total by Totality (its Err is a value there). Roc's left one must
+     win, so both are bound, left first; one alone binds nothing. *)
+  let total = Totality.decide ~typed:(fun _ -> Totality.untyped) ~fragments:[] ~cut_over:[] ~definitions:[ ("M", fails) ] in
+  check "f's Roc body is total (the case the order rule must still bind)" (total.total = [ ("M", "f") ]);
+  let pair a b = call_in "g" [ tried (call_in "f" [ variable a ]); b ] in
+  let text = Option.value ~default:"" (Translate.expression (fault_environment ~totality:total ()) (pair "a" (tried (call_in "f" [ variable "b" ])))) in
+  check "two faulting operands are bound in source order: the left one's Fault wins"
+    (contains_text text "let evaluated_1 = (f (a)) in\nlet evaluated_2 = (f (b)) in");
+  check "near miss: one faulting operand beside a plain one binds nothing"
+    (not (contains_text (Option.value ~default:"" (Translate.expression (fault_environment ~totality:total ()) (pair "a" (variable "b")))) "evaluated_"));
+  let two_tries = pair "a" (tried (call_in "f" [ variable "b" ])) in
+  check "every operand holding a `?` counts as raising: no unbound raise site"
+    (Faults.unbound_raise_sites ~may_raise:(Totality.may_raise total ~typed:Totality.untyped) two_tries = []);
+  check "near miss (the plant): were a `?` counted as never raising, both sites are found"
+    (List.length (Faults.unbound_raise_sites ~may_raise:(fun _ -> false) two_tries) = 2);
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

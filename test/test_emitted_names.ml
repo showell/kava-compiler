@@ -59,6 +59,7 @@ let environment () =
     totality = Totality.empty;
     named_arguments = Named_arguments.empty;
     options = Options.empty;
+    faults = Faults.empty;
     current_definition = Translate.fresh_definition_state ();
   }
 

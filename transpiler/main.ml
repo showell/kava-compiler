@@ -199,6 +199,15 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
       ~modules:(List.map (fun (_, _, final, _, _, reached, _, _, index) -> (final, index, reached)) prepared)
   in
   let options = options_for [] in
+  (* The functions whose Err raises Fault (faults.ml), decided once for the run. *)
+  let faults =
+    Faults.decide ~cut_over ~entries
+      ~fragments:
+        (List.filter_map
+           (fun (key, _) -> match String.index_opt key '.' with Some at -> Some (String.sub key 0 at, String.sub key (at + 1) (String.length key - at - 1)) | None -> None)
+           fragments)
+      ~modules:(List.map (fun (_, _, (final : Syntax.roc_module), _, _, _, _, _, _) -> (final, final.definitions)) prepared)
+  in
   let environment_for ?(builders = builders) ?(options = options) ?(totality = Totality.empty) (final : Syntax.roc_module) refusals index =
     {
       Translate.refusals;
@@ -259,6 +268,7 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
       totality;
       named_arguments;
       options;
+      faults;
       current_definition = Translate.fresh_definition_state ();
     }
   in
@@ -289,6 +299,25 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
            (fun (_, (whole : Syntax.roc_module), _, _, _, reached, _, _, _) -> List.map (fun d -> (whole.module_name, d)) reached)
            prepared)
   in
+  (* The order proof's check (faults.ml): every operand holding a `?` in a
+     function of the raising form is one totality.ml counts as raising, so
+     in_source_order binds it and the first Fault is Roc's first Err. *)
+  List.iter
+    (fun (_, (whole : Syntax.roc_module), final, _, _, reached, _, _, index) ->
+      let typed = Translate.totality_typed (environment_for final (Refusal.collector ()) index) in
+      List.iter
+        (fun (d : Syntax.definition) ->
+          if Faults.raising_form faults (whole.module_name ^ "." ^ d.definition_name) then
+            match Faults.unbound_raise_sites ~may_raise:(Totality.may_raise totality ~typed) d.definition_value with
+            | [] -> ()
+            | (site : Syntax.expression) :: _ ->
+              Tool_output.malformed "%s.%s: an operand holding a `?` (node %d) that totality.ml counts as never raising: its Fault could overtake an earlier operand's"
+                whole.module_name d.definition_name site.id)
+        reached)
+    prepared;
+  List.iter (fun (key, _) -> Printf.printf "fault raising: %s\n" key) faults.Faults.raising;
+  List.iter (fun (key, _) -> Printf.printf "fault catching: %s\n" key) faults.catching;
+  List.iter (fun (key, why) -> Printf.printf "fault result kept: %s: %s\n" key why) faults.declined;
   let translate ?builders ?options ?derived (path, _, final, _, _, _, _, _, index) refusals =
     let environment = environment_for ?builders ?options ~totality final refusals index in
     let text = Emit.module_text ?derived environment ~roc_name:("js/roc/" ^ Filename.basename path) ~fragments final in
@@ -386,6 +415,8 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
      in
      write_with_names out_path text;
      Printf.printf "equality: %s\n" out_path);
+  Printf.printf "faults: %d raising, %d catching, %d results kept (the `fault` lines above name them)\n"
+    (List.length faults.raising) (List.length faults.catching) (List.length faults.declined);
   if stopped <> [] then exit 1
 
 let () =
