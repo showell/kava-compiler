@@ -2095,10 +2095,19 @@ let name_resolution environment (d : definition) : name_resolution =
           Option.iter (walk inner) b.guard;
           walk inner b.body)
         branches
-    | Block statements -> walk_statements scope statements
+    | Block statements -> ignore (walk_statements scope statements)
     | _ -> List.iter (walk scope) (parts e)
+  (* A loop's body, then the reads the emitter adds at its end: the
+     `loop_N` call's arguments (a `while` in the result position) and the
+     fold's closing accumulator (a `for`) read each var the body assigns,
+     in the body's last scope, the continuing-branch binders included. *)
+  and walk_loop_body scope (body : expression) =
+    let last_scope = match body.shape with Block statements -> walk_statements scope statements | _ -> walk scope body; scope in
+    let carried = List.sort_uniq compare (assignments body) in
+    List.iter (fun v -> if List.exists (fun b -> b.in_roc_scope && b.roc_spelling = v) scope then read last_scope v) carried
+  (* The statements of a block; the scope after the last. *)
   and walk_statements scope = function
-    | [] -> ()
+    | [] -> scope
     | (s : statement) :: rest -> (
       match s.shape with
       | Let { pattern; bound } ->
@@ -2114,7 +2123,11 @@ let name_resolution environment (d : definition) : name_resolution =
         walk_statements scope rest
       | For { item; items; body } ->
         walk scope items;
-        walk (bind_pattern scope item) body;
+        walk_loop_body (bind_pattern scope item) body;
+        walk_statements scope rest
+      | While { condition; body } ->
+        walk scope condition;
+        walk_loop_body scope body;
         walk_statements scope rest
       | Expression_statement ({ shape = Match { branches; _ }; _ } as matched) ->
         walk scope matched;
