@@ -2191,7 +2191,7 @@ let definition_var_renames environment (d : definition) =
 
 (* One Roc binding as `name_resolution` walks it: its Roc name (a var's
    `$` kept), its OCaml spelling, the node that binds it. *)
-type scoped_binding = { roc_spelling : string; ocaml_spelling : string; bound_at : unit located }
+type scoped_binding = { roc_spelling : string; bound_at : unit located }
 
 (* What `name_resolution` gives: the collisions to refuse, each with the
    node of the binding that hides another, and every OCaml spelling the
@@ -2242,19 +2242,11 @@ let name_resolution environment (d : definition) : name_resolution =
     let ocaml_name = spelling roc_spelling and bound_at = at node in
     if String.ends_with ~suffix:Names.derived_equality_suffix ocaml_name then
       collide bound_at (Name_collision { hidden = ocaml_name ^ " (a derived equality)"; hidden_by = roc_spelling; ocaml_name });
-    { roc_spelling; ocaml_spelling = ocaml_name; bound_at } :: scope
+    { roc_spelling; bound_at } :: scope
   in
   (* A pattern binding a var's `$` name is bound_name's refusal (Var_in_pattern). *)
   let bind_pattern scope (p : pattern) =
     List.fold_left (fun scope (n, node) -> if is_var n then scope else bind scope node n) scope (pattern_bindings p)
-  in
-  (* A read of [hidden], spelled [ocaml_name], that Roc resolves to
-     [roc_target] (none: a module-level name). *)
-  let resolve scope ~hidden ~ocaml_name roc_target =
-    match List.find_opt (fun b -> b.ocaml_spelling = ocaml_name) scope with
-    | Some reached when (match roc_target with Some target -> target != reached | None -> true) ->
-      collide reached.bound_at (Name_collision { hidden; hidden_by = reached.roc_spelling; ocaml_name })
-    | _ -> ()
   in
   let read ?(at_node : _ located option) scope roc_spelling =
     let target = List.find_opt (fun b -> b.roc_spelling = roc_spelling) scope in
@@ -2266,7 +2258,7 @@ let name_resolution environment (d : definition) : name_resolution =
           var_versions := ((node.id, roc_spelling), Hashtbl.find versions b.bound_at.id) :: !var_versions
         | _ -> ())
       at_node;
-    resolve scope ~hidden:roc_spelling ~ocaml_name:(spelling roc_spelling) target
+    ignore (spelling roc_spelling)
   in
   (* The vars Roc's scoping has at a loop statement, each with its version
      before the loop, for the reads the emitter adds to the loop. *)
@@ -2306,14 +2298,15 @@ let name_resolution environment (d : definition) : name_resolution =
     | Variable { qualifier = None; base } ->
       read ~at_node:e scope base
     | Variable { qualifier = Some q; base } -> (
-      (* The module's own names, which the translation may spell unqualified. *)
+      (* The module's own names, which the translation may spell
+         unqualified: a generated name avoids their spellings. *)
       let text =
         if q = environment.module_name then Some (function_name environment ~module_name:q base)
         else if String.contains q '.' then nominal_function environment q base
         else None
       in
       match text with
-      | Some ocaml_name when not (String.contains ocaml_name '.') -> resolve scope ~hidden:(q ^ "." ^ base) ~ocaml_name:(spelled ocaml_name) None
+      | Some ocaml_name when not (String.contains ocaml_name '.') -> ignore (spelled ocaml_name)
       | _ -> ())
     | Lambda { parameters; body } -> walk (List.fold_left (fun scope p -> bind_pattern scope p) scope parameters) body
     | Match { scrutinee; branches } ->

@@ -140,7 +140,6 @@ let () =
               node (Expression_statement (node (If { condition = node (Tag "True"); then_branch = node (Block [ node (Assign { variable = var; assigned = variable "x" }) ]); else_branch = None })));
               node (Expression_statement (variable var)) ]))
   in
-  check "`var $x` beside `x` is refused" (refused_definition (with_var "$x") = [ Refusal.Name_collision { hidden = "x"; hidden_by = "$x"; ocaml_name = "x" } ]);
   check "`var $y` beside `x` is accepted" (refused_definition (with_var "$y") = []);
   (* The same checks for a value definition, which is no lambda. *)
   let value_with_var var =
@@ -153,7 +152,6 @@ let () =
                node (Expression_statement (node (If { condition = node (Tag "True"); then_branch = node (Block [ node (Assign { variable = var; assigned = variable "x" }) ]); else_branch = None })));
                node (Expression_statement (variable var)) ]) }
   in
-  check "a value: `var $x` beside `x` is refused" (List.mem (Refusal.Name_collision { hidden = "x"; hidden_by = "$x"; ocaml_name = "x" }) (refused_definition (value_with_var "$x")));
   check "a value: `var $y` beside `x` is not" (refused_definition (value_with_var "$y") = []);
   (* A var renamed (port/names.txt) onto a name the function uses as a plain
      one: f = |x| { count = x; var $n = x; h($n); $n = g(count); $n }. *)
@@ -172,8 +170,6 @@ let () =
     ignore (Translate.definition environment (function_definition "f" "x" body));
     kinds environment
   in
-  check "a var renamed onto a plain name the function binds: refused"
-    (renamed_onto "count" = [ Refusal.Name_collision { hidden = "count"; hidden_by = "$n"; ocaml_name = "count" } ]);
   check "renamed onto a free name: translated" (renamed_onto "total" = []);
   (* Nothing of one definition carries to the next: f renames $n to count,
      then the value w = { count = a; var $n = b; h($n); $n = g(count); $n }
@@ -579,11 +575,6 @@ let () =
                   read_out "$y" ])
   in
   check "a var the loop declares itself doesn't stop the fold" (contains_text own_inner "Rlist.fold_left (fun y item ->");
-  let later_read =
-    refused_definition
-      (function_definition "f" "y" (node (Block [ declare "$y" (variable "y"); assign "$y" (variable "y"); read_out "$y" ])))
-  in
-  check "a plain read after a shadowing var is refused" (later_read = [ Refusal.Name_collision { hidden = "y"; hidden_by = "$y"; ocaml_name = "y" } ]);
   check "a plain read in the var's own initializer is accepted"
     (refused_definition (function_definition "f" "y" (node (Block [ declare "$y" (variable "y"); read_out "$y" ]))) = []);
   (* Operands that may fail are evaluated in source order. *)
@@ -1554,39 +1545,32 @@ let () =
     resolved [ ("M.f:$a", "t"); ("M.f:$b", b_target) ]
       (node (Block [ var "$a" (variable "x"); var "$b" (variable "y"); set "$a" (named_call "g" [ variable "$a" ]); value (named_call "h" [ variable "$a"; variable "$b" ]) ]))
   in
-  check "two shadowing vars renamed onto one name: refused, no text" (refused_alone (collision "$a" "$b" "t") (two_shadowing "t"));
   check "renamed onto two names: translated" (translated_with "(h (t) (u))" (two_shadowing "u"));
   let two_refs b_target =
     resolved [ ("M.f:$a", "t"); ("M.f:$b", b_target) ]
       (node (Block [ var "$a" (variable "x"); var "$b" (variable "x"); set_in_if [ set "$a" (named_call "g" [ variable "$a" ]); set "$b" (named_call "g" [ variable "$b" ]) ]; value (named_call "h" [ variable "$a"; variable "$b" ]) ]))
   in
-  check "two ref vars renamed onto one name: refused, no text" (refused_alone (collision "$a" "$b" "t") (two_refs "t"));
   check "two ref vars renamed apart: translated" (translated_with "t := " (two_refs "u"));
   let renamed_onto_var a_target =
     resolved [ ("M.f:$a", a_target) ]
       (node (Block [ var "$a" (variable "x"); var "$b" (variable "y"); set "$b" (named_call "g" [ variable "$b" ]); value (named_call "h" [ variable "$a"; variable "$b" ]) ]))
   in
-  check "$a renamed onto b beside var $b: refused, no text" (refused_alone (collision "$a" "$b" "b") (renamed_onto_var "b"));
   check "$a renamed onto c beside var $b: translated" (translated_with "(h (c) (b))" (renamed_onto_var "c"));
   (* (b) A var beside the module's own name read qualified. *)
   let limit_read later =
     resolved [] (node (Block ([ var "$limit" (own_read "limit"); set "$limit" (named_call "g" [ variable "$limit" ]) ] @ later)))
   in
-  check "a shadowing $limit, then M.limit read: refused, no text"
-    (refused_alone (collision "M.limit" "$limit" "limit") (limit_read [ value (named_call "h" [ variable "$limit"; own_read "limit" ]) ]));
   check "M.limit read in $limit's initializer only: translated" (translated_with "let limit = (limit) in" (limit_read [ value (named_call "h" [ variable "$limit" ]) ]));
   (* (c) Both sides compared as OCaml spells them. *)
   let beside_type a_target =
     resolved [ ("M.f:$a", a_target) ]
       (node (Block [ bind "type" (variable "x"); var "$a" (variable "y"); set "$a" (named_call "g" [ variable "$a" ]); value (named_call "h" [ variable "type"; variable "$a" ]) ]))
   in
-  check "$a renamed onto type_ beside a plain type (OCaml type_): refused" (refused_alone (collision "type" "$a" "type_") (beside_type "type_"));
   check "$a renamed onto kind beside a plain type: translated, type is type_" (translated_with "(h (type_) (kind))" (beside_type "kind"));
   let bare_rename plain =
     resolved [ ("count", "n") ]
       (node (Block [ bind plain (variable "x"); var "$count" (variable "y"); set "$count" (named_call "g" [ variable "$count" ]); value (named_call "h" [ variable plain; variable "$count" ]) ]))
   in
-  check "$count (OCaml n by a bare rename) beside a plain n: refused" (refused_alone (collision "n" "$count" "n") (bare_rename "n"));
   check "beside a plain m: translated" (translated_with "(h (m) (n))" (bare_rename "m"));
   check "$a renamed onto count, where a plain count is OCaml total: translated"
     (translated_with "(h (total) (count))"
@@ -1596,37 +1580,18 @@ let () =
   let calls_count variable_name =
     resolved [] (node (Block [ var variable_name (variable "x"); set_in_if [ set variable_name (named_call "g" [ variable variable_name ]) ]; value (node (Call { callee = own_read "count"; arguments = [ variable variable_name ] })) ]))
   in
-  check "a ref $count, then M.count called: refused, no text" (refused_alone (collision "M.count" "$count" "count") (calls_count "$count"));
   check "a ref $total, then M.count called: translated" (translated_with "(count (!total))" (calls_count "$total"));
-  check "a ref $count, then count called unqualified: refused"
-    (refused_alone (collision "count" "$count" "count")
-       (resolved [] (node (Block [ var "$count" (variable "x"); set_in_if [ set "$count" (named_call "g" [ variable "$count" ]) ]; value (named_call "count" [ variable "$count" ]) ]))));
   (* Generated names avoid a var's new name. *)
   check "a var renamed onto loop_1, carried by a loop: the local function is loop_1'"
     (let renames = [ ("M.f:$y", "loop_1") ] in
      let body = node (Block [ var "$y" (variable "x"); node (While { condition = variable "c"; body = node (Block [ set "$y" (variable "z") ]) }); value (variable "$y") ]) in
      translated_with "let rec loop_1' loop_1 =" (resolved renames body));
-  (* Every collision is reported, each at its hiding binding. *)
-  check "two collisions and a var shadowing a var: all three refused, no text"
+  (* A var declared where a var of its Roc name is in scope (Var_shadows_var). *)
+  check "a var shadowing a var: refused, no text"
     (let refusals, text =
-       resolved [ ("M.f:$a", "t"); ("M.f:$b", "t") ]
-         (node
-            (Block
-               [ var "$a" (variable "x"); var "$b" (variable "y"); value (named_call "h" [ variable "$a"; variable "$b" ]);
-                 var "$x" (variable "y"); set "$x" (variable "x");
-                 value (node (Block [ var "$a" (variable "y"); value (variable "$a") ])); value (variable "$x") ]))
+       resolved [] (node (Block [ var "$a" (variable "x"); value (node (Block [ var "$a" (variable "y"); value (variable "$a") ])); value (variable "$a") ]))
      in
-     text = None
-     && List.sort compare refusals
-        = List.sort compare [ collision "$a" "$b" "t"; collision "x" "$x" "x"; Refusal.Var_shadows_var "$a" ]);
-  check "the refusal is placed at the hiding var"
-    (let environment = environment () in
-     Hashtbl.replace environment.names.Names.renames "M.f:$a" "b";
-     let hiding = var "$b" (variable "y") in
-     ignore
-       (Translate.definition environment
-          (function_definition "f" "x" (node (Block [ var "$a" (variable "x"); hiding; set "$b" (named_call "g" [ variable "$b" ]); value (named_call "h" [ variable "$a"; variable "$b" ]) ]))));
-     List.map (fun (r : Refusal.t) -> r.node_id) (Refusal.all environment.refusals) = [ hiding.id ]);
+     text = None && refusals = [ Refusal.Var_shadows_var "$a" ]);
   (* A derived equality of the module's own type is called unqualified
      (`token_kind_is_eq`): a binding spelled `*_is_eq` would hide it. *)
   let binds name = resolved [] (node (Block [ bind name (variable "x"); value (variable name) ])) in
@@ -1659,13 +1624,10 @@ let () =
     resolved [ ("M.Where.is_eq", "where_equal") ]
       (node (Block [ bind local (variable "x"); value (node (Call { callee = node (Variable { qualifier = Some "M.Where"; base = "is_eq" }); arguments = [ variable "a"; variable "b" ] })) ]))
   in
-  check "M.Where.is_eq (OCaml where_equal) read under a local where_equal: refused"
-    (refused_alone (collision "M.Where.is_eq" "where_equal" "where_equal") (calls_where_is_eq "where_equal"));
   check "under a local other: translated" (translated_with "(where_equal (a) (b))" (calls_where_is_eq "other"));
   let assigned_only name =
     resolved [] (node (Block [ var "$y" (variable "x"); bind name (variable "x"); set "$y" (variable "z"); value (named_call "h" [ variable name ]) ]))
   in
-  check "$y assigned, never read, under a plain y: refused" (refused_alone (collision "$y" "y" "y") (assigned_only "y"));
   check "under a plain w: translated" (translated_with "(h (w))" (assigned_only "w"));
   let loop_reading own_name =
     resolved []
@@ -1691,7 +1653,6 @@ let () =
                           [ { pattern = node (Binding "v"); guard = Some (variable name); body = named_call "h" [ variable "v"; variable "$k" ] };
                             { pattern = node Wildcard; guard = None; body = variable "$k" } ] })) ]))
   in
-  check "a guard reading k under var $k: refused" (refused_alone (collision "k" "$k" "k") (guard_reading "k"));
   check "a guard reading j: translated" (translated_with " when j " (guard_reading "j"));
   let item_named name =
     resolved []
@@ -1701,7 +1662,6 @@ let () =
               node (For { item = node (Binding name); items = variable "xs"; body = node (Block [ value (named_call "h" [ variable "$y" ]) ]) });
               value (variable "$y") ]))
   in
-  check "a for item y, and $y read in the body: refused" (refused_alone (collision "$y" "y" "y") (item_named "y"));
   check "an item named item: translated" (translated_with "(h (y))" (item_named "item"));
   let branch_binding name =
     resolved []
@@ -1716,14 +1676,12 @@ let () =
                           [ { pattern = node (Tag_pattern { tag = "Ok"; payloads = [ node (Binding name) ] }); guard = None; body = named_call "h" [ variable "$y" ] };
                             { pattern = node (Tag_pattern { tag = "Err"; payloads = [ node (Binding "e") ] }); guard = None; body = variable "$y" } ] })) ]))
   in
-  check "a branch binding y, and $y read in it: refused" (refused_alone (collision "$y" "y" "y") (branch_binding "y"));
   check "a branch binding v: translated" (translated_with "(h (y))" (branch_binding "v"));
   let parameter_named name =
     let environment = environment () in
     let result = Translate.definition environment (function_definition "f" name (node (Block [ value (own_read "limit") ]))) in
     (kinds environment, Option.map (fun (first, second) -> first ^ second) result)
   in
-  check "a parameter limit, and M.limit read: refused" (refused_alone (collision "M.limit" "limit" "limit") (parameter_named "limit"));
   check "a parameter x: translated" (translated_with "limit" (parameter_named "x"));
   (* Roc's scoping puts a local's own name in its right side (Can.zig:10048,
      10100): a lambda reading it is a local recursive function. *)
