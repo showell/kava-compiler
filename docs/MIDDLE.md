@@ -194,7 +194,10 @@ the probes, most frequent first:
 with another module list, hence 86 there and 72 here). Both blockers are
 fixed: a module's file-level definitions are read as its own (U6's
 modules, KavaOutput and KavaProved now read), and tuples in types are
-OCaml's tuples.
+OCaml's tuples. Neither fix moved the U1+U2 count: no U1+U2 module has
+file-level definitions (all 17 that do are U3 and later), so the probe
+never exercises that rewrite; the names fixtures
+`reader_file_level_reads_*` hold it end to end instead.
 
 | Module | Before | After |
 |---|---|---|
