@@ -43,7 +43,6 @@ const FOLDERS = {"compiler", "driver"}
 -- "<file> <name>" -> why it is allowed. Exact, never patterns.
 function allowed()
   return {
-    ["compiler/lexer.ml tokens_of"] = "held for the owner: Lexer's entry point, called by the drivers and tests (default: tokens)",
     ["compiler/parser.ml unresolved_program_of"] = "held for the owner: Parser's entry point, called by the tests (default: unresolved_program)",
     ["compiler/front_end.ml program_of"] = "held for the owner: Front_end's entry point, called by the drivers and tests (default: resolved_program)",
     ["compiler/ast_lines.ml lines_of"] = "held for the owner: Ast_lines' entry point, called by the drivers and tests (default: program_lines)",

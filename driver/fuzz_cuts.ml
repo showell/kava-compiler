@@ -29,7 +29,7 @@ let () =
     List.iter
       (fun path ->
         let text = Oracle_compare.read path in
-        match Lexer.tokens_of text with
+        match Lexer.tokens text with
         | Error _ -> incr skipped
         | Ok lexed ->
           let tokens = Array.of_list lexed in

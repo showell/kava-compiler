@@ -19,4 +19,4 @@ type token = { kind : token_kind; position : source_position; before : break }
 type fault = { why : string; position : source_position }
 
 (* The text's tokens, in order, the last always End; or the first fault. *)
-val tokens_of : string -> (token list, fault) result
+val tokens : string -> (token list, fault) result

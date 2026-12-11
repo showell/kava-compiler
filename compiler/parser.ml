@@ -1103,7 +1103,7 @@ let program parser : Ast.program =
    fault: the lexer's, a class named twice, or the parser's. The one place
    [Fault] is caught. *)
 let unresolved_program_of text : (Ast.program, Lexer.fault) result =
-  let* tokens = Lexer.tokens_of text in
+  let* tokens = Lexer.tokens text in
   let* class_names = Class_desugaring.declared_class_names tokens in
   match program (start tokens ~class_names) with tree -> Ok tree | exception Fault fault -> Error fault
 

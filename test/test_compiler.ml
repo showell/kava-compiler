@@ -11,18 +11,18 @@ let check name ok =
     Printf.printf "FAIL %s\n" name
   end
 
-let fault_of text = match Lexer.tokens_of text with Ok _ -> None | Error (fault : Lexer.fault) -> Some fault.why
+let fault_of text = match Lexer.tokens text with Ok _ -> None | Error (fault : Lexer.fault) -> Some fault.why
 
 (* The parser's state at the first token of [text]. *)
 let state_of text : Parser_basics.state =
-  match Lexer.tokens_of text with
+  match Lexer.tokens text with
   | Error _ -> failwith ("the lexer refused " ^ text)
   | Ok tokens -> Parser_basics.start tokens ~class_names:[]
 
 let () =
   check "a Latin-1 byte in a string is a fault" (fault_of "let s = \"caf\xe9\";" = Some "a source that is not UTF-8");
   check "half a character at the end is a fault" (fault_of "x \xc3" = Some "a source that is not UTF-8");
-  check "a UTF-8 character in a string is read" (match Lexer.tokens_of "let s = \"caf\xc3\xa9\";" with Ok _ -> true | Error _ -> false);
+  check "a UTF-8 character in a string is read" (match Lexer.tokens "let s = \"caf\xc3\xa9\";" with Ok _ -> true | Error _ -> false);
   check "a NUL is still its own fault" (fault_of "a\000\xe9" = Some "a NUL byte in the source");
   (* ParserBasics' lookahead over the token array, each beside its near miss. *)
   check "the close of `(a, [b])` is its `)`" (Parser_basics.matching_close (state_of "(a, [b]) => c") = 6);
@@ -89,7 +89,7 @@ let () =
     (parse_fault "function f(a) { let a = 1; }" = "SyntaxError: Identifier 'a' has already been declared");
   check "a parameter's name declared again by a function parses" (parse_fault "function f(a) { function a() {} }" = "parsed");
   check "Number#toString of 1e17" (Number_text.text_for 1e17 = "100000000000000000");
-  let tokens = match Lexer.tokens_of "a" with Ok tokens -> tokens | Error _ -> [] in
+  let tokens = match Lexer.tokens "a" with Ok tokens -> tokens | Error _ -> [] in
   check "the parser starts on tokens that end with End" (Parser_basics.is_end (Parser_basics.next_state (Parser_basics.start tokens ~class_names:[])));
   check "tokens without End are refused"
     (match Parser_basics.start (List.filter (fun (token : Lexer.token) -> token.kind <> End) tokens) ~class_names:[] with _ -> false | exception Invalid_argument _ -> true);
@@ -305,7 +305,7 @@ let () =
     Printf.sprintf "%s at %s%s" kind_text (place_text position) before_text
   in
   let tokens_text text =
-    match Lexer.tokens_of text with
+    match Lexer.tokens text with
     | Ok tokens -> String.concat ", " (List.map token_text tokens)
     | Error (fault : Lexer.fault) -> Printf.sprintf "fault %d:%d %s" fault.position.line fault.position.column fault.why
   in

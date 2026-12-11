@@ -33,7 +33,7 @@ type scan = { at : int; line : int; line_start : int; depth : int; open_template
 type piece = Head | Middle
 
 (* The source's byte at [index], or '\000' past its end: the scans stop on
-   it, and tokens_of refuses a source that holds one. *)
+   it, and [tokens] refuses a source that holds one. *)
 let byte_at (src : string) (index : int) : char = if index < String.length src then src.[index] else '\000'
 
 (* The position of byte [at] on the line that starts at byte [line_start]:
@@ -248,7 +248,7 @@ let scan_one (src : string) (scanner : scan) : (scan, fault) result =
   | _ -> scan_punct src scanner
 
 (* The text's tokens, in order, the last always End; or the first fault. *)
-let tokens_of (text : string) : (token list, fault) result =
+let tokens (text : string) : (token list, fault) result =
   let rec scan (s : scan) =
     if s.at >= String.length text then
       let end_position = position_at ~line:s.line ~line_start:s.line_start s.at in

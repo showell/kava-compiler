@@ -258,7 +258,7 @@ let () =
       List.fold_left
         (fun (inputs, faults, tokens) path ->
           let text = read path in
-          match Lexer.tokens_of text with
+          match Lexer.tokens text with
           | Error _ -> (inputs + 1, faults + 1, tokens)
           | Ok lexed -> (
             match check_tokens text (Array.of_list lexed) with
