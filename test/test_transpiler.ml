@@ -434,6 +434,26 @@ let () =
   check "Local({ hops: h }) builds an inline record"
     (text_of (node (Call { callee = node (Tag "Local"); arguments = [ node (Record { base = None; fields = [ { label = "hops"; value = variable "h" } ] }) ] }))
     = "(Local { hops = h })");
+  (* Integer and `as` patterns. *)
+  let pattern_typed line type_text =
+    { (environment ()) with
+      types =
+        Checked_types.index
+          [ { Checked_types.category = Checked_types.Pattern; tag = "test"; span = Some { Span.start = { line; column = 1 }; stop = { line; column = 2 } }; type_text } ] }
+  in
+  check "an integer pattern of a U64 is its literal"
+    (Translate.pattern (pattern_typed 30 "U64") (node ~line:30 (Integer_pattern "0")) = Some "0");
+  check "near miss: an integer pattern of an F64 is refused"
+    (let e = pattern_typed 30 "F64" in
+     ignore (Translate.pattern e (node ~line:30 (Integer_pattern "0")));
+     kinds e = [ Refusal.Literal_of_type (Checked_type.Named "F64") ]);
+  let map_of_as_cell = node (As_pattern { inner = node (Tag_pattern { tag = "MapOf"; payloads = [ node Wildcard ] }); name = "cell" }) in
+  check "MapOf(_) as cell is OCaml's `as`" (Translate.pattern (environment ()) map_of_as_cell = Some "(Map_of (_) as cell)");
+  check "and binds its name, to the whole pattern" (Translate.pattern_bindings map_of_as_cell = [ ("cell", map_of_as_cell) ]);
+  check "near miss: MapOf(cell) binds the payload, not the whole"
+    (match Translate.pattern_bindings (node (Tag_pattern { tag = "MapOf"; payloads = [ node (Binding "cell") ] })) with
+     | [ ("cell", { shape = Binding "cell"; _ }) ] -> true
+     | _ -> false);
   check "Iteration({ ..walk, next: n }) updates the inline record walk"
     (text_of (node (Call { callee = node (Tag "Iteration"); arguments = [ node (Record { base = Some (variable "walk"); fields = [ { label = "next"; value = variable "n" } ] }) ] }))
     = "(Iteration { walk with next = n })");

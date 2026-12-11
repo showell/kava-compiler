@@ -48,6 +48,8 @@ and pattern_shape =
   | Alternatives of pattern list  (** `A | B` *)
   | Record_pattern of (string * pattern) list
       (** `{ kind, place: p }`: each field and the pattern it binds (`kind` binds `kind`) *)
+  | As_pattern of { inner : pattern; name : string }  (** `MapOf(_) as cell`: the value [inner] matches, bound to [name] *)
+  | Integer_pattern of string  (** `0`, its source text; the checker says which type *)
   | Unread_pattern of string
 
 type binary_operator =

@@ -28,7 +28,8 @@ let rec matches_only_dead dead (p : pattern) =
   | Tuple_pattern items | List_pattern items -> List.exists (matches_only_dead dead) items
   | Record_pattern fields -> List.exists (fun (_, q) -> matches_only_dead dead q) fields
   | Alternatives items -> List.for_all (matches_only_dead dead) items
-  | Binding _ | Wildcard | Character_pattern _ | String_pattern _ | Unread_pattern _ -> false
+  | As_pattern { inner; _ } -> matches_only_dead dead inner
+  | Binding _ | Wildcard | Character_pattern _ | String_pattern _ | Integer_pattern _ | Unread_pattern _ -> false
 
 let pattern_tags (p : pattern) = List.filter_map (fun (q : pattern) -> match q.shape with Tag_pattern { tag; _ } -> Some tag | _ -> None) (Options.subpatterns p)
 

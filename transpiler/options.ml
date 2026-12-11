@@ -84,6 +84,7 @@ let rec subpatterns (p : pattern) =
      | Tag_pattern { payloads; _ } -> List.concat_map subpatterns payloads
      | Tuple_pattern items | List_pattern items | Alternatives items -> List.concat_map subpatterns items
      | Record_pattern fields -> List.concat_map (fun (_, q) -> subpatterns q) fields
+     | As_pattern { inner; _ } -> subpatterns inner
      | _ -> [])
 
 (* The patterns a definition holds: branches', lambdas', lets' and fors'. *)

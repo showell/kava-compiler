@@ -76,6 +76,9 @@ let rec pattern context (node : Flat_tree.node) : pattern =
   | "p-underscore", [], None -> located node Wildcard
   | "p-tag", payloads, Some tag -> located node (Tag_pattern { tag; payloads = List.map (pattern context) payloads })
   | "p-single-quote", [], Some raw -> located node (Character_pattern raw)
+  | "p-int", [], Some raw -> located node (Integer_pattern raw)
+  | "p-as", [ inner ], None when attribute node "name" <> None ->
+    located node (As_pattern { inner = pattern context inner; name = Option.get (attribute node "name") })
   | "p-tuple", (_ :: _ :: _ as items), None -> located node (Tuple_pattern (List.map (pattern context) items))
   | "p-list", items, None when List.for_all (fun (i : Flat_tree.node) -> i.kind <> "p-list-rest") items ->
     located node (List_pattern (List.map (pattern context) items))
@@ -267,7 +270,8 @@ let rec bound_names (p : pattern) =
   | Binding name -> [ name ]
   | Tag_pattern { payloads = items; _ } | Tuple_pattern items | List_pattern items | Alternatives items -> List.concat_map bound_names items
   | Record_pattern fields -> List.concat_map (fun (_, bound) -> bound_names bound) fields
-  | Wildcard | Character_pattern _ | String_pattern _ | Unread_pattern _ -> []
+  | As_pattern { inner; name } -> name :: bound_names inner
+  | Wildcard | Character_pattern _ | String_pattern _ | Integer_pattern _ | Unread_pattern _ -> []
 
 (* Every name the expression's patterns bind: lambda parameters, `=`,
    branches and `for` items. *)

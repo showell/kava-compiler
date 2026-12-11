@@ -683,7 +683,9 @@ let rec pattern_bindings (p : pattern) =
   | Tag_pattern { payloads; _ } | Tuple_pattern payloads | List_pattern payloads -> List.concat_map pattern_bindings payloads
   | Alternatives (first :: _) -> pattern_bindings first
   | Record_pattern fields -> List.concat_map (fun (_, bound) -> pattern_bindings bound) fields
-  | Alternatives [] | String_pattern _ | Wildcard | Character_pattern _ | Unread_pattern _ -> []
+  (* `MapOf(_) as cell`: the name's binding is the whole pattern, as Roc's Can's is. *)
+  | As_pattern { inner; name } -> (name, p) :: pattern_bindings inner
+  | Alternatives [] | String_pattern _ | Wildcard | Character_pattern _ | Integer_pattern _ | Unread_pattern _ -> []
 
 (* The names a pattern binds. *)
 let pattern_binds (p : pattern) = List.map fst (pattern_bindings p)
@@ -950,6 +952,19 @@ let rec pattern ?expected ?builtin environment (p : pattern) : string option =
     match character_code raw with
     | Some code -> Some (Printf.sprintf "%d (* %s *)" code raw)
     | None -> refuse environment p Character_escape)
+  | Integer_pattern raw -> (
+    (* An integer type is an OCaml int (lib/), so its literal is the
+       pattern; any other type (F64, Dec) has no rule. *)
+    match Option.bind p.span (Checked_types.pattern_type environment.types) with
+    | Some (Named ("U8" | "U32" | "I32" | "U64" | "I64")) -> Some (if String.starts_with ~prefix:"-" raw then "(" ^ raw ^ ")" else raw)
+    | Some t -> refuse environment p (Literal_of_type t)
+    | None -> refuse environment p Untyped_literal)
+  | As_pattern { inner; name } ->
+    (* `MapOf(_) as cell`: OCaml's own `as`, the name bound to the whole value. *)
+    let inner_text = pattern ?expected ?builtin environment inner in
+    let* ocaml, note = bound_name environment p name in
+    let* inner_text = inner_text in
+    Some (Printf.sprintf "(%s as %s%s)" inner_text note ocaml)
   | Record_pattern [] ->
     (* `Ok({})`: Roc's empty record is unit, `{}` written as OCaml's `()`. *)
     Some "()"
@@ -992,7 +1007,10 @@ let rec pattern ?expected ?builtin environment (p : pattern) : string option =
       | List_pattern items -> { p with shape = List_pattern (List.map as_first items) }
       | Record_pattern fields -> { p with shape = Record_pattern (List.map (fun (l, b) -> (l, as_first b)) fields) }
       | Alternatives inner -> { p with shape = Alternatives (List.map as_first inner) }
-      | Wildcard | Character_pattern _ | String_pattern _ | Unread_pattern _ -> p
+      | As_pattern { inner; name } ->
+        let id = match List.assoc_opt name first_nodes with Some (first : pattern) -> first.id | None -> p.id in
+        { p with id; shape = As_pattern { inner = as_first inner; name } }
+      | Wildcard | Character_pattern _ | String_pattern _ | Integer_pattern _ | Unread_pattern _ -> p
     in
     let* alternatives = all (List.map (fun a -> pattern ?builtin environment (as_first a)) alternatives) in
     Some (parenthesized (String.concat " | " alternatives))
@@ -1318,7 +1336,7 @@ let rec expression environment (e : expression) : string option =
   match e.shape with
   | Integer raw -> (
     match checked_type environment e with
-    | Some (Named ("U8" | "U32" | "U64" | "I64")) -> Some raw
+    | Some (Named ("U8" | "U32" | "I32" | "U64" | "I64")) -> Some raw
     | Some (Named "Dec") ->
       (* A number Roc defaults to Dec is an int while every use is a whole
          literal, `+`, `-` or a comparison; any other use is refused there. *)

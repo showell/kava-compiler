@@ -135,7 +135,8 @@ let rec pattern ctx env (t : Checked_type.t option) (p : pattern) =
     match t with
     | Some (Checked_type.Applied { constructor = "List"; arguments = [ item ] }) -> List.iter (pattern ctx env (Some item)) items
     | _ -> List.iter (pattern ctx env None) items)
-  | Wildcard | Character_pattern _ | String_pattern _ | Unread_pattern _ -> ()
+  | As_pattern { inner; name } -> Hashtbl.replace env name t; pattern ctx env t inner
+  | Wildcard | Character_pattern _ | String_pattern _ | Integer_pattern _ | Unread_pattern _ -> ()
 
 and expression ctx env (expected : Checked_type.t option) (e : expression) : Checked_type.t option =
   let type_of = expression ctx env in

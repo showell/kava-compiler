@@ -59,6 +59,7 @@ let rec patterns_in (p : pattern) =
        | Tag_pattern { payloads; _ } -> payloads
        | Tuple_pattern ps | List_pattern ps | Alternatives ps -> ps
        | Record_pattern fields -> List.map snd fields
+       | As_pattern { inner; _ } -> [ inner ]
        | _ -> [])
 
 (* An expression's direct parts: its expressions and the patterns it binds. *)
