@@ -44,8 +44,8 @@ type kind =
   | Reserved_name of string
   | Var_shadows_var of string  (** the var's name, `$` and all *)
   | Var_in_pattern of string  (** the name, `$` and all *)
-  | Option_tag_untyped of { tag : string; candidates : string list }
-      (** a tag with no checked type that several declared unions have, one of them an option (options.ml) *)
+  | Option_tag_ambiguous of { tag : string; candidates : string list }
+      (** a tag no one union was found for (its checked type is none, or a narrowing several unions hold) that several declared unions have, one of them an option (options.ml) *)
   | Empty_block
   | No_item_equality of Checked_type.t option
   | Self_call_with_return
@@ -103,8 +103,8 @@ let kind_text = function
   | Reserved_name name -> "a Roc name generated code relies on: " ^ name
   | Var_in_pattern name -> "a pattern binding the var name `" ^ name ^ "` (a lambda's parameter, a branch's, a for's or a destructuring reassignment)"
   | Var_shadows_var variable -> "`var " ^ variable ^ "` declared where a `var " ^ variable ^ "` is already in scope"
-  | Option_tag_untyped { tag; candidates } ->
-    "the tag " ^ tag ^ " with no checked type, which " ^ String.concat ", " candidates ^ " all have, and one of them is an option, so neither `Some`/`None` nor a constructor can be chosen"
+  | Option_tag_ambiguous { tag; candidates } ->
+    "the tag " ^ tag ^ ", whose checked type names no one union (it has none, or it is a narrowing several unions hold), held by " ^ String.concat ", " candidates ^ ", where one is an option and another not, so neither `Some`/`None` nor a constructor can be chosen"
   | Empty_block -> "an empty block"
   | No_item_equality None -> "`contains` or `starts_with` on an untyped list"
   | No_item_equality (Some t) -> "`contains` or `starts_with` on " ^ Checked_type.to_string t
@@ -152,7 +152,7 @@ let needed = function
   | Reserved_name _ -> "a rename in port/names.txt"
   | Var_in_pattern _ -> "a plain name in the pattern, assigned to the var after"
   | Var_shadows_var _ -> "none by design: one of the two renamed in the Roc (Roc warns of the shadowing)"
-  | Option_tag_untyped _ -> "the checker's type at the tag's node, or a pass that tells the unions apart"
+  | Option_tag_ambiguous _ -> "the checker's type at the tag's node, or a pass that tells the unions apart"
   | Empty_block -> "a block with a value"
   | No_item_equality _ -> "the item type's equality in the support library"
   | Ambiguous_shape _ -> "a names.txt line, or one of the declarations merged"

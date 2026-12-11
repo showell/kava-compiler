@@ -478,7 +478,7 @@ let constructor ?roc_type environment (node : _ located) tag =
   in
   match option_tag with
   | Options.Written written -> Some (Options.written_text written)
-  | Options.Ambiguous_option candidates -> refuse environment node (Option_tag_untyped { tag; candidates })
+  | Options.Ambiguous_option candidates -> refuse environment node (Option_tag_ambiguous { tag; candidates })
   | Options.Plain ->
   match keyed with
   | Some key when Names.is_renamed environment.names key ->

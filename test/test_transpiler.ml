@@ -1742,7 +1742,7 @@ let () =
   check "untyped, a tag an option and another union share: refused"
     (let environment = { (options_environment ()) with declared_unions = [ ("M.postfix_no_step_stepped", [ "NoStep"; "Stepped" ]); ("M.other", [ "NoStep"; "Other" ]) ] } in
      translated environment (node (Tag "NoStep")) = None
-     && kinds environment = [ Refusal.Option_tag_untyped { tag = "NoStep"; candidates = [ "M.postfix_no_step_stepped"; "M.other" ] } ]);
+     && kinds environment = [ Refusal.Option_tag_ambiguous { tag = "NoStep"; candidates = [ "M.postfix_no_step_stepped"; "M.other" ] } ]);
   check "untyped, a tag two options share in one role: that role"
     (let environment = { (options_environment ()) with declared_unions = [ ("M.postfix_no_step_stepped", [ "NoStep"; "Stepped" ]); ("M.other", [ "NoStep"; "Got" ]) ] } in
      let environment = { environment with options = { Options.unions = environment.options.unions @ [ ("M.other", { Options.some_tag = "Got"; none_tag = "NoStep"; payload_type = step }) ] } } in
