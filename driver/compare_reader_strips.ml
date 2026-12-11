@@ -9,10 +9,14 @@
 
      compare_reader_strips.exe <oracles/middle/programs>
 
-   The reader is only the first of the middle's layers, so each program
-   falls in one of four kinds, every one counted:
+   First, a reader that breaks (a Crash, an Invalid_argument, or two of its
+   strip edits overlapping) differs, whatever the oracle says: a break is
+   never put in a kind below. The reader is only the first of the middle's
+   layers, so every other program falls in one of four kinds, every one
+   counted:
 
-   - match: the reader's strip text, or its refusal, is the oracle's bytes;
+   - match: the reader's strip text, or its refusal, is the oracle's bytes
+     (or is, once the conversions the type rules prove are erased);
    - later layer: the reader reads the program and the oracle is a refusal,
      which a layer after the reader makes (ownership, the rules, typing,
      cost: U3 to U6), never compared;
@@ -38,6 +42,12 @@ let rec programs folder =
          let path = Filename.concat folder name in
          if Sys.is_directory path then programs path else if Filename.check_suffix name ".kava" then [ path ] else [])
 
+(* What the reader made of a program. *)
+type output =
+  | Strip of string (* its strip text *)
+  | Refusal of string (* its refusal line *)
+  | Broke of string (* a crash, a failed invariant or overlapping edits *)
+
 (* kava's refusal line (Kava.roc). *)
 let refusal_line (fault : Lexer.fault) = Printf.sprintf "kava: %s (line %d, column %d)\n" fault.why fault.position.line fault.position.column
 
@@ -54,18 +64,22 @@ let erased (reader : Kava_state.state) (edits : Edits.edit Roc.Rlist.t) =
   in
   Roc.Rlist.concat (Roc.Rlist.drop_if edits is_inside) (Kava_state.expect_statements reader)
 
-(* The reader's strip text of [text], or its refusal line. *)
+(* The reader's strip text of [text], its refusal line, or how it broke. *)
 let reader_strip ~file text =
-  match Kava_tokens.spanned_tokens text with
-  | Error fault -> refusal_line fault
-  | Ok tokens -> (
-    let src = Roc.Rlist.of_list (List.init (String.length text) (fun i -> Char.code text.[i])) in
-    match Kava_reader.program { src; tokens; file; contracts = Proved } with
-    | Error fault -> refusal_line fault
-    | Ok reader -> (
-      match Edits.text_with src (erased reader reader.strip_edits) with
-      | Ok stripped -> stripped
-      | Error (Overlapping at) -> Printf.sprintf "two of the reader's edits overlap at byte %d\n" at))
+  try
+    match Kava_tokens.spanned_tokens text with
+    | Error fault -> Refusal (refusal_line fault)
+    | Ok tokens -> (
+      let src = Roc.Rlist.of_list (List.init (String.length text) (fun i -> Char.code text.[i])) in
+      match Kava_reader.program { src; tokens; file; contracts = Proved } with
+      | Error fault -> Refusal (refusal_line fault)
+      | Ok reader -> (
+        match Edits.text_with src (erased reader reader.strip_edits) with
+        | Ok stripped -> Strip stripped
+        | Error (Overlapping at) -> Broke (Printf.sprintf "two of the reader's edits overlap at byte %d" at)))
+  with
+  | Roc.Crash.Crash why -> Broke ("crash: " ^ why)
+  | Invalid_argument why -> Broke ("invalid_arg: " ^ why)
 
 (* What only a later layer writes in strip mode (the header's list). *)
 let later_edit_calls =
@@ -103,38 +117,39 @@ let () =
     let all = programs folder in
     let matched_text = ref 0 and matched_refusal = ref 0 and conversions = ref 0 in
     let matched = ref 0 and later_layer = ref 0 and later_edits = ref 0 and differing = ref [] in
+    let differs path line expected actual = differing := (path, Printf.sprintf "line %d:\n    oracle: %s\n    port:   %s" line expected actual) :: !differing in
     List.iter
       (fun path ->
         let text = read path in
-        let got =
-          try reader_strip ~file:(Filename.basename path) text with
-          | Roc.Crash.Crash why -> "crash: " ^ why ^ "\n"
-          | Invalid_argument why -> "invalid_arg: " ^ why ^ "\n"
-        in
+        let got = reader_strip ~file:(Filename.basename path) text in
         let js = path ^ ".strip.js" and refusal = path ^ ".strip.refusal" in
         let oracle_is_refusal = Sys.file_exists refusal in
         let oracle = if oracle_is_refusal then read refusal else if Sys.file_exists js then read js else "(no strip oracle)\n" in
-        let got_refusal = String.length got >= 6 && String.sub got 0 6 = "kava: " in
-        if got = oracle then begin
+        match got with
+        | Broke why -> differing := (path, "the reader broke: " ^ why) :: !differing
+        | Refusal got when got = oracle ->
           incr matched;
-          if got_refusal then incr matched_refusal else incr matched_text
-        end
-        else if oracle_is_refusal && not got_refusal then incr later_layer
-        else if (not oracle_is_refusal) && (not got_refusal) && conversions_erased got = oracle then incr conversions
-        else if (not oracle_is_refusal) && (not got_refusal) && List.exists (contains_text text) later_edit_calls then incr later_edits
-        else
+          incr matched_refusal
+        | Strip got when got = oracle ->
+          incr matched;
+          incr matched_text
+        | Strip _ when oracle_is_refusal -> incr later_layer
+        | Strip got when conversions_erased got = oracle -> incr conversions
+        | Strip _ when List.exists (contains_text text) later_edit_calls -> incr later_edits
+        | Strip got -> (
           match Oracle_compare.first_difference oracle got with
-          | Some (line, expected, actual) -> differing := (path, line, expected, actual) :: !differing
+          | Some (line, expected, actual) -> differs path line expected actual
           | None -> ())
+        | Refusal got -> (
+          match Oracle_compare.first_difference oracle got with
+          | Some (line, expected, actual) -> differs path line expected actual
+          | None -> ()))
       all;
     let differing = List.rev !differing in
     Printf.printf
       "reader strips: %d of %d match (%d strip texts, %d refusals); %d match once the conversions the type rules prove are erased; %d refused by a later layer, %d with another later layer's strip edits, not compared; %d differ\n"
       !matched (List.length all) !matched_text !matched_refusal !conversions !later_layer !later_edits (List.length differing);
-    List.iteri
-      (fun i (path, line, expected, actual) ->
-        if i < 10 then Printf.printf "  %s, line %d:\n    oracle: %s\n    port:   %s\n" path line expected actual)
-      differing;
+    List.iteri (fun i (path, detail) -> if i < 10 then Printf.printf "  %s, %s\n" path detail) differing;
     if differing <> [] then exit 1
   | _ ->
     Printf.eprintf "usage: %s <oracles/middle/programs>\n" Sys.argv.(0);

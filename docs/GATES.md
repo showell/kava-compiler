@@ -201,8 +201,10 @@ the middle's end-to-end compare for its one written unit, U1+U2
 the transpiled reader (`generated/`, on `compiler/kava_tokens.ml`'s
 tokens), its strip edits applied as kava's strip mode applies them (each
 `expect` erased), against kava's `strip` output or refusal, byte for byte.
-The reader is the middle's first layer, so the driver puts each program in
-one kind, every one counted: a match; a match once the conversions the type
+A reader that breaks (a Crash, an Invalid_argument, two of its edits
+overlapping) differs before any kind is chosen. The reader is the middle's
+first layer, so the driver puts each other program in one kind, every one
+counted: a match; a match once the conversions the type
 rules prove are erased (U5 writes those); refused by a later layer (the
 oracle refuses what the reader reads: U3 to U6); a later layer's other strip
 edits (the program calls a division, a wrap, kava's search or `.take(`,
@@ -212,7 +214,10 @@ read from the program's text, a bound on what the reader alone can be held
 to, not a proof. gates.shale's `READER_STRIPS` holds the summary line
 exactly, so a program moving between kinds fails too; a new unit or a
 middle refresh moves it on purpose. Planted once: the `expect` deletions
-left out of the erasure failed it, three programs named.
+left out of the erasure failed it, three programs named; and a crash in
+`Kava_reader.program` (`ignore (U64.minus 0 1)`) for two programs, one a
+later layer's refusal and one with later edits, failed it, both named as
+broken.
 
 **The policy: a layer's oracle retires once the next layer matches its
 own; the final layer's oracle stays as the end-to-end proof.** An
@@ -333,7 +338,7 @@ whole number, and F64's texts by the library's own rules. Those are the
 places its numbers can differ from Roc's, and `gates.shale` names them on
 every run in one line, which never fails:
 
-    --   numbers: <N> call sites where the port's numbers can diverge from Roc's (past 63 bits <n>, unsupported <n>, silent wrap <n>, dec-as-int <n>, checked-u64-sub <n>, F64 text <n>, other raise <n>) in <m> modules; gate 3 matching every oracle means no oracle input makes one raise; hand-owned token indices, counters and depths are native int, not counted (docs/GATES.md); the list: shale scripts/number_divergence.shale
+    --   numbers: <N> call sites where the port's numbers can diverge from Roc's (past 63 bits <n>, unsupported <n>, silent wrap <n>, dec-as-int <n>, checked-u64-sub <n>, F64 text <n>, other raise <n>) in <m> modules; gate 3 passing means none raises in the runs it makes (the front end on every oracle input, the reader unit on every middle program); hand-owned token indices, counters and depths are native int, not counted (docs/GATES.md); the list: shale scripts/number_divergence.shale
 
 `scripts/number_divergence.shale` (no arguments) prints the full list: the
 library functions of each kind, then for each kind what the oracles can
@@ -387,7 +392,11 @@ numbers (NumberText's exponents and digit counts) keep the checked I64.
 
 What the oracles show, and no more: a raising site that an input drove
 past the edge would stop the port where Roc gives a value, and gate 3
-would fail; so while gate 3 passes, no oracle input makes one raise.
+would fail. Gate 3 runs the front end on every oracle input (the resolved
+trees) and every fuzz cut, and the reader unit (`generated/`) on every
+middle program (the reader strips, where a crash differs before any kind
+is chosen); so while gate 3 passes, none of those runs makes one raise. The
+middle's other generated code is not run by any gate yet.
 Whether an input reaches a site at all is not measured (the oracles carry
 no per-site coverage); covering it would take a counting build of the
 library, so ask before adding one. `F64.from_str` reads every number
