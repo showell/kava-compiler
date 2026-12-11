@@ -1,4 +1,8 @@
-(* Written by hand: Roc's Parser.program_of as kava's transpiled middle
+(* SCAFFOLDING: deleted, with roc_shaped.ml, generated/roc_shaped_ast.ml and
+   port/module_names.txt, when the middle layers cut over to the hand Ast
+   (docs/MIDDLE.md, "The Roc-shaped tree").
+
+   Written by hand: Roc's Parser.program_of as kava's transpiled middle
    calls it (port/module_names.txt reads Parser as this module): the hand
    front end's resolved tree of the text, converted to the Roc-shaped tree
    (roc_shaped.ml). Scaffolding, deleted with the middle's cutover. *)

@@ -1,4 +1,8 @@
-(* Written by hand: the hand front end's tree (compiler/ast.ml) in the shape
+(* SCAFFOLDING: deleted, with roc_shaped_parser.ml, generated/roc_shaped_ast.ml
+   and port/module_names.txt, when the middle layers cut over to the hand
+   Ast (docs/MIDDLE.md, "The Roc-shaped tree").
+
+   Written by hand: the hand front end's tree (compiler/ast.ml) in the shape
    Roc's Ast has (Roc_shaped_ast, which the transpiler generates from
    js/roc/Ast.roc beside the hand Ast: port/module_names.txt), so the
    transpiled middle reads exactly the shapes the Roc reads, and the

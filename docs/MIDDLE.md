@@ -443,7 +443,10 @@ ownership refusals move from "later layer" to compared.
 
 **The Roc-shaped tree** (the director's option A: an adapter, so the
 transpiler learns no reshaping rule). The middle reads Ast exactly as the
-Roc shapes it, through scaffolding deleted at the middle's cutover:
+Roc shapes it, through scaffolding: everything below is deleted when the
+middle layers cut over to the hand Ast (their reads of Ast then become
+the hand Ast's, by hand, as the front end's layers did), and each file's
+header says so:
 
 - `generated/roc_shaped_ast.ml`, module `Roc_shaped_ast`: js/roc/Ast.roc
   transpiled as the transpiled_trees harness writes it (its types are that
