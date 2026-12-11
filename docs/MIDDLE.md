@@ -239,6 +239,42 @@ What the 48 left need, most first:
   recursive call from a function with `?` (1), a lambda reading a `var` (4,
   refused by design).
 
+**The U1+U2 probe after the middle-u12 lane** (duplicate unions merged,
+generalized lambdas typed from their reads, annotated definitions' open
+unions closed; docs/PLAN.md, "Generalized local lambdas"):
+
+| Module | Before | After |
+|---|---|---|
+| KavaTypes | 15 | 13 |
+| KavaCostSize | 4 | 4 |
+| KavaTypingAliases | 1 | 1 |
+| KavaReaderAnnotations | 3 | 2 |
+| KavaReaderFunctions | 10 | 2 |
+| KavaReaderGrammar | 15 | 5 |
+| the other twelve | 0 | 0 |
+| **all** | **48** | **27** |
+
+The run prints two merged unions: KavaState.Hold is
+KavaChecks.parameter_hold, and KavaReaderAnnotations.ResultType is
+KavaChecks.contract_result (whose derived equality needs Shape's, whose
+field holds a pair: `Rtuple.equal2`).
+
+What the 27 left need:
+
+- *KavaTypes.sorted_texts' `is_before`* (13): refused as a lambda reading
+  a `var`, but the vars it reads are its own (`var $at`, `var $order`),
+  not captured. The other 12 are its body's constrained numbers and method
+  calls (`to_utf8`, `len`, `get`), which the lambda pass leaves: typing
+  them needs the builtins' method signatures.
+- *A lambda reading a `var`* (3 more): only KavaReaderGrammar:1291 (`|each|
+  ... $reader.file`) captures one. KavaReaderAnnotations' `is_function_in`
+  and `is_arrow_from` read only vars they declare, like `is_before`.
+- *List patterns* (4, KavaCostSize) and `{ class, .. }` record patterns (2).
+- *Records no alias declares* (3): `{ site, holds }`, and two contract
+  records in KavaReaderGrammar.
+- *`?` inside a lambda* (1, KavaReaderFunctions:319) and *a recursive call
+  from a function with `?`* (1, KavaTypingAliases' `expansion`, by design).
+
 **The similarity rows** (`scripts/similarity.shale`) compare generated
 OCaml with the hand OCaml in `compiler/`. No middle module has a hand
 version, and no run got far enough to write any. They start to mean
