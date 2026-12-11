@@ -25,7 +25,7 @@ let write_with_names out_path text =
       Out_channel.output_string channel (Provenance.table_text entries))
 
 let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~targets =
-  Provenance.record ();
+  Provenance.start_recording ();
   let tree = Flat_tree.read flat_path in
   let types = Checked_types.read types_path in
   List.iter

@@ -4,7 +4,7 @@
    build's .cmt files and holds OCaml's own resolution of every identifier
    to it.
 
-   While recording ([record], which the transpiler's main turns on), [emit]
+   While recording ([start_recording], which the transpiler's main turns on), [emit]
    writes a sentinel in place of the name, and [resolve] gives the text with
    each sentinel replaced by its spelling, beside each name's byte offset
    and provenance: the text is byte for byte what it would be unrecorded.
@@ -56,7 +56,7 @@ let recorded : (int, string * t) Hashtbl.t = Hashtbl.create 1024
 let recording = ref false
 let generated_count = ref 0
 
-let record () = recording := true
+let start_recording () = recording := true
 
 (* [f ()] with recording on, then off again (test/test_emitted_names.ml). *)
 let record_while f =

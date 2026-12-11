@@ -279,7 +279,7 @@ let fixtures =
 let () =
   match Sys.argv with
   | [| _; out |] ->
-    Provenance.record ();
+    Provenance.start_recording ();
     let expected =
       List.map
         (fun fixture ->
