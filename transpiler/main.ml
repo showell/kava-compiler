@@ -190,9 +190,13 @@ let run ~flat_path ~types_path ~port_folder ~hand_folder ~roc_version ~out_folde
   in
   let finals = List.map (fun (_, _, final, _, _, _, _, _, _) -> final) prepared in
   (* Generalized local lambdas (generalized_lambdas.ml): typed from their
-     reads, into each module's checked types, before anything translates. *)
+     reads, into each module's checked types, before anything translates;
+     then each annotated definition's open unions closed by its annotation
+     (annotated_unions.ml). *)
   List.iter
-    (fun (_, _, (final : Syntax.roc_module), _, _, _, _, refusals, index) -> Generalized_lambdas.retype ~module_name:final.module_name ~index ~declared refusals final.definitions)
+    (fun (_, _, (final : Syntax.roc_module), _, _, _, _, refusals, index) ->
+      Generalized_lambdas.retype ~index ~declared refusals final.definitions;
+      Annotated_unions.close ~module_name:final.module_name ~index ~declared final.definitions)
     prepared;
   (* The string builders (string_builders.ml): decided for the run, first
      before the run's compared types are known, then again with them. *)

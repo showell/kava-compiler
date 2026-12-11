@@ -729,73 +729,29 @@ let rec loop_needs_return (e : expression) =
   | Lambda _ -> false
   | _ -> List.exists loop_needs_return (parts e)
 
-(* Unannotated lambdas' parameters typed from their use: a lambda bound to a
-   name, or written inline, passed to a list's method (`cases.any(returns)`)
-   takes the list's item type; refused when used at two types. *)
+(* Unannotated inline lambdas' parameters typed from their use: a lambda
+   written inline and passed to a list's method (`cases.any(|c|
+   ...)`) takes the list's item type. A lambda bound to a name is not this
+   rule's: Roc generalizes it, and generalized_lambdas.ml types it from the
+   checker's instance at its reads. *)
 let lambda_parameter_types environment (body : expression) =
   let rec subexpressions (e : expression) =
     let inner = match e.shape with Block statements -> List.concat_map statement_parts statements | _ -> parts e in
     e :: List.concat_map subexpressions inner
   in
-  let all = subexpressions body in
   (* A name is a binding's identity only when the function binds it once:
      then every read of it reads that binding. *)
-  let binding_count name = List.length (List.filter (fun (n, _) -> n = name) (binders body)) in
-  let bound_once name = binding_count name = 1 in
-  let bound_lambdas =
-    List.concat_map
-      (fun (e : expression) ->
-        match e.shape with
-        | Block statements ->
-          List.filter_map
-            (fun (s : statement) ->
-              match s.shape with
-              | Let { pattern = { shape = Binding f; _ }; bound = { shape = Lambda { parameters = [ { shape = Binding p; _ } ]; _ }; _ } }
-                when bound_once f && bound_once p ->
-                Some (f, p)
-              | _ -> None)
-            statements
-        | _ -> [])
-      all
-  in
+  let bound_once name = List.length (List.filter (fun (n, _) -> n = name) (binders body)) = 1 in
   let list_item receiver =
     match value_type environment receiver with Some (Applied { constructor = "List"; arguments = [ item ] }) -> Some item | _ -> None
   in
-  (* Each recognised use of a bound lambda, with the type its parameter gets
-     there (none when unknown): passed to a list's method, or called. *)
-  let recognised =
-    List.concat_map
-      (fun (e : expression) ->
-        match e.shape with
-        | Method_call { receiver; arguments = [ { shape = Variable { qualifier = None; base = f }; _ } ]; _ } when List.mem_assoc f bound_lambdas ->
-          [ (f, list_item receiver) ]
-        | Call { callee = { shape = Variable { qualifier = None; base = f }; _ }; arguments = [ argument ] } when List.mem_assoc f bound_lambdas ->
-          [ (f, value_type environment argument) ]
-        | _ -> [])
-      all
-  in
-  let reads f = List.length (List.filter (fun (n : name) -> n.qualifier = None && n.base = f) (Module_report.names_read body)) in
-  let bound_types =
-    List.filter_map
-      (fun (f, p) ->
-        let uses = List.filter (fun (g, _) -> g = f) recognised in
-        (* Every occurrence a recognised use with a known type, all one type;
-           a lambda that escapes (stored, returned, passed elsewhere) gets none. *)
-        if uses = [] || List.length uses <> reads f || List.exists (fun (_, t) -> t = None) uses then None
-        else
-          match List.sort_uniq compare (List.filter_map snd uses) with [ t ] -> Some (p, t) | _ -> None)
-      bound_lambdas
-  in
-  let inline_types =
-    List.concat_map
-      (fun (e : expression) ->
-        match e.shape with
-        | Method_call { receiver; arguments = [ { shape = Lambda { parameters = [ { shape = Binding p; _ } ]; _ }; _ } ]; _ } when bound_once p -> (
-          match list_item receiver with Some item -> [ (p, item) ] | None -> [])
-        | _ -> [])
-      all
-  in
-  bound_types @ inline_types
+  List.concat_map
+    (fun (e : expression) ->
+      match e.shape with
+      | Method_call { receiver; arguments = [ { shape = Lambda { parameters = [ { shape = Binding p; _ } ]; _ }; _ } ]; _ } when bound_once p -> (
+        match list_item receiver with Some item -> [ (p, item) ] | None -> [])
+      | _ -> [])
+    (subexpressions body)
 
 (* Every `var` declared in an expression, with its initial value. *)
 let rec var_initials (e : expression) =

@@ -979,7 +979,7 @@ let () =
     let index = lambda_index (open_types reads_types) in
     let refusals = Refusal.collector () in
     let definition = { definition_span = None; definition_name = "f"; annotation = None; definition_value = generalized_block ~reads } in
-    Generalized_lambdas.retype ~module_name:"S" ~index ~declared:(Equality.declared_types [ use_module ]) refusals [ definition ];
+    Generalized_lambdas.retype ~index ~declared:(Equality.declared_types [ use_module ]) refusals [ definition ];
     (index, Refusal.all refusals)
   in
   let line_span line = { Span.start = { line; column = 1 }; stop = { line; column = 2 } } in
@@ -995,13 +995,71 @@ let () =
   (* Closing by the annotation: an open union with exactly a reached union's tags is it. *)
   let role_unions = List.filter (fun (d : Equality.declared) -> d.qualified = "S.Role") (Equality.declared_types [ use_module ]) in
   check "an open union with exactly a reached union's tags is that union"
-    (Generalized_lambdas.closed role_unions (Checked_type.parse "[Bound, Read, ..c] where [c.is_eq : c, c -> Bool]") = Checked_type.Named "S.Role");
+    (Annotated_unions.closed role_unions (Checked_type.parse "[Bound, Read, ..c] where [c.is_eq : c, c -> Bool]") = Checked_type.Named "S.Role");
   check "near miss: an open union with fewer tags stays open"
-    (Generalized_lambdas.is_generalized (Generalized_lambdas.closed role_unions (Checked_type.parse "[Bound, ..c] where [c.is_eq : c, c -> Bool]")));
+    (Generalized_lambdas.is_generalized (Annotated_unions.closed role_unions (Checked_type.parse "[Bound, ..c] where [c.is_eq : c, c -> Bool]")));
   check "near miss: an open union with a tag payload the union lacks stays open"
-    (Generalized_lambdas.is_generalized (Generalized_lambdas.closed role_unions (Checked_type.parse "[Bound(Str), Read, ..c] where [c.is_eq : c, c -> Bool]")));
+    (Generalized_lambdas.is_generalized (Annotated_unions.closed role_unions (Checked_type.parse "[Bound(Str), Read, ..c] where [c.is_eq : c, c -> Bool]")));
   let _, refused = retyped ~reads:[] [] in
   check "near miss: a lambda never read is refused" (match refused with [ { Refusal.kind = Refusal.Generalized_lambda _; _ } ] -> true | _ -> false);
+  (* A node whose checked type is already closed keeps it, even where a
+     rule would give another (the tag at line 6 closed as S.Kept). *)
+  let index =
+    lambda_index
+      (List.filter (fun (line, _, _) -> line <> 6) (open_types [ (8, Checked_types.Expression, "S.Use -> Bool") ])
+      @ [ (6, Checked_types.Expression, "S.Kept") ])
+  in
+  Generalized_lambdas.retype ~index ~declared:(Equality.declared_types [ use_module ]) (Refusal.collector ())
+    [ { definition_span = None; definition_name = "f"; annotation = None; definition_value = generalized_block ~reads:[ 8 ] } ];
+  check "a node already closed keeps its checked type"
+    (Checked_types.expression_type index (line_span 6) = Some (Checked_type.Named "S.Kept"));
+  (* Two lambdas, the later calling the earlier: `is_bound = |met| met.role
+     == Bound`, then `is_result = |m| is_bound(m)`, read once as S.Use ->
+     Bool. Taken last first, is_result's body types the call of is_bound
+     (the Call fallback), which is is_bound's one instance. *)
+  let two_lambdas =
+    let bound_lambda =
+      match (generalized_block ~reads:[]).shape with
+      | Block [ { shape = Let { bound; _ }; _ } ] -> bound
+      | _ -> failwith "the block"
+    in
+    let call = node ~line:13 (Call { callee = node ~line:12 (Variable { qualifier = None; base = "is_bound" }); arguments = [ node ~line:14 (Variable { qualifier = None; base = "m" }) ] }) in
+    let result_lambda = node ~line:11 (Lambda { parameters = [ node ~line:10 (Binding "m") ]; body = call }) in
+    node
+      (Block
+         [ node (Let { pattern = node ~line:1 (Binding "is_bound"); bound = bound_lambda });
+           node (Let { pattern = node ~line:15 (Binding "is_result"); bound = result_lambda });
+           node (Expression_statement (node ~line:16 (Variable { qualifier = None; base = "is_result" }))) ])
+  in
+  let two_index =
+    lambda_index
+      (open_types
+         [ (12, Checked_types.Expression, "{ role: [Bound, ..c], .. } -> Bool where [c.is_eq : c, c -> Bool]");
+           (15, Checked_types.Pattern, "{ role: [Bound, ..c], .. } -> Bool where [c.is_eq : c, c -> Bool]");
+           (16, Checked_types.Expression, "S.Use -> Bool") ])
+  in
+  let two_refusals = Refusal.collector () in
+  Generalized_lambdas.retype ~index:two_index ~declared:(Equality.declared_types [ use_module ]) two_refusals
+    [ { definition_span = None; definition_name = "f"; annotation = None; definition_value = two_lambdas } ];
+  check "a lambda called by a later one takes its instance from the later one's typed body"
+    (Refusal.all two_refusals = [] && Checked_types.expression_type two_index (line_span 6) = Some (Checked_type.Named "S.Role"));
+  (* Closing by the annotation, over a definition: `f : Use -> Bool` reaches
+     Role through Use's field; a node inside f's span is closed, one outside
+     it (line 20) is not. *)
+  let annotated_index =
+    lambda_index
+      [ (11, Checked_types.Expression, "[Bound, Read, ..c] where [c.is_eq : c, c -> Bool]");
+        (20, Checked_types.Expression, "[Bound, Read, ..c] where [c.is_eq : c, c -> Bool]") ]
+  in
+  Annotated_unions.close ~module_name:"S" ~index:annotated_index ~declared:(Equality.declared_types [ use_module ])
+    [ { definition_span = Some { Span.start = { line = 10; column = 1 }; stop = { line = 12; column = 2 } };
+        definition_name = "f";
+        annotation = Some (node (Type_function { parameters = [ node (Type_name "Use") ]; result = node (Type_name "Bool") }));
+        definition_value = variable "x" } ];
+  check "an open union inside an annotated definition is the union its annotation reaches through a field"
+    (Checked_types.expression_type annotated_index (line_span 11) = Some (Checked_type.Named "S.Role"));
+  check "near miss: one outside the definition's span stays open"
+    (Generalized_lambdas.is_generalized (Option.get (Checked_types.expression_type annotated_index (line_span 20))));
   (* `let rec` from the calls, not from names: kind_is_eq is inside token_kind_is_eq. *)
   let suffix_names = Equality.declared_types [ module_with "L" [ union_decl "Kind" [ "A"; "B" ]; union_decl "TokenKind" [ "C"; "D" ] ] ] in
   (match Equality.functions_text ~cut_over:[] ~from:(Equality.Module "L") plain_names suffix_names [ "L.Kind"; "L.TokenKind" ] with
@@ -1205,32 +1263,27 @@ let () =
            node (Expression_statement (node (Call { callee = variable "each"; arguments = [ node ~line:used_at (Variable { qualifier = None; base = "other" }) ] }))) ])
   in
   let typed_lambda line = Translate.lambda_parameter_types (environment ~types:[ (50, "List(Str)"); (51, "List(U8)") ] ()) (called_lambda line) in
-  check "a lambda called directly takes its argument's type" (typed_lambda 50 = [ ("xs", Checked_type.Applied { constructor = "List"; arguments = [ Checked_type.Named "Str" ] }) ]);
-  check "a lambda called at two types is typed by neither" (typed_lambda 51 = []);
+  check "a lambda bound to a name is not lambda_parameter_types' (generalized_lambdas.ml types it)" (typed_lambda 50 = []);
   (* The review of milestone 6. *)
   check "Set(Str) is Rset.t" (type_of (node (Type_apply { constructor = "Set"; arguments = [ node (Type_name "Str") ] })) = Some "Rset.t");
   check "Set of another type is refused"
     (let e = environment () in
      ignore (Translate.type_text e (node (Type_apply { constructor = "Set"; arguments = [ u8 ] })));
      kinds e = [ Refusal.Unknown_type "Set" ]);
-  (* A lambda's parameter is typed from its uses only when its name is bound
-     once, every occurrence of the lambda is a recognised use, and every
-     argument's type is known. *)
-  let lambda_body ?(extra = []) () =
+  (* An inline lambda passed to a list's method takes the list's item type,
+     when its parameter's name is bound once in the function. *)
+  let inline_body ?(extra = []) () =
     node
       (Block
-         ([ node (Let { pattern = node (Binding "f"); bound = node (Lambda { parameters = [ node (Binding "n") ]; body = variable "n" }) });
-            node (Expression_statement (node (Call { callee = variable "f"; arguments = [ node ~line:60 (Variable { qualifier = None; base = "byte" }) ] }))) ]
-         @ extra))
+         (node (Expression_statement
+                  (node (Method_call { receiver = node ~line:60 (Variable { qualifier = None; base = "bytes" }); method_name = "any";
+                                       arguments = [ node (Lambda { parameters = [ node (Binding "n") ]; body = variable "n" }) ] })))
+          :: extra))
   in
-  let types_of body = Translate.lambda_parameter_types (environment ~types:[ (60, "U8") ] ()) body in
-  check "a lambda called once at a known type types its parameter" (types_of (lambda_body ()) = [ ("n", Checked_type.Named "U8") ]);
-  check "a lambda that escapes (passed to another function) types nothing"
-    (types_of (lambda_body ~extra:[ node (Expression_statement (node (Call { callee = variable "g"; arguments = [ variable "f" ] }))) ] ()) = []);
-  check "a lambda called at an untyped site types nothing"
-    (types_of (lambda_body ~extra:[ node (Expression_statement (node (Call { callee = variable "f"; arguments = [ variable "untyped" ] }))) ] ()) = []);
-  check "a parameter name bound twice in the function types nothing"
-    (types_of (lambda_body ~extra:[ node (Let { pattern = node (Binding "n"); bound = variable "z" }) ] ()) = []);
+  let types_of body = Translate.lambda_parameter_types (environment ~types:[ (60, "List(U8)") ] ()) body in
+  check "an inline lambda passed to a list's method takes its item type" (types_of (inline_body ()) = [ ("n", Checked_type.Named "U8") ]);
+  check "near miss: a parameter name bound twice in the function types nothing"
+    (types_of (inline_body ~extra:[ node (Let { pattern = node (Binding "n"); bound = variable "z" }) ] ()) = []);
   (* One converter: a lowercase name is a type variable, never a module's type. *)
   check "a type variable stays one" (Equality.qualify ~module_name:"M" "a" = "a");
   check "a module's own type is qualified" (Equality.qualify ~module_name:"M" "Where" = "M.Where");

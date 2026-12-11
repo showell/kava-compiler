@@ -857,7 +857,9 @@ reads only what it always read.
    checked type, and translate.ml refuses it where it is, as before. A node
    whose checked type is already closed is never changed.
 
-5. *Open values of an annotated definition* (`name = match ... { ... =>
+5. *Open values of an annotated definition*, a rule of its own in
+   `annotated_unions.ml` (`Annotated_unions.close`, run by main.ml after
+   `retype`) (`name = match ... { ... =>
    Named(word); _ => Patterned }` in `parameter_list`, whose checked type
    Roc left open though its annotation names List(KavaChecks.Parameter)):
    an open union with exactly the tags and payloads of one union the
@@ -869,7 +871,18 @@ Tested in test/test_transpiler.ml beside near misses (reads at two
 instances; a lambda never read; an open union with fewer tags; one with a
 payload the union lacks). Plants: the field rule removed fails the first
 test; closing every union, open or not, fails "near miss: an open union
-with fewer tags stays open".
+with fewer tags stays open". The cold review's plants (each fails its
+test): settle's keep-already-closed guard, the Call fallback, the
+last-first order, close's `inside` filter and unions_reached's walk into
+the declared types it names.
+
+**One home for typing a bound lambda's parameters.** translate.ml's
+`lambda_parameter_types` also typed a bound lambda's parameter from its
+calls and list-method uses. That is this rule's case (a bound lambda is
+generalized; the checker's instance at its reads types it), so that half
+is gone: the parser layer's generated .ml and .names are byte-identical
+without it, and the U1+U2 probe stays at 27. Its other half, an inline
+lambda passed to a list's method, is not generalized and stays there.
 
 ## Handoff: pass 3 done (the pass-options-2 branch, 2026-12-11)
 
