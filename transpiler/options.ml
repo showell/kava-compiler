@@ -30,9 +30,20 @@
    `Inspect.to_str` are an unbound module, a build error). Inspect support
    must bring back a rule that no printed value's type is an option.
 
-   Not here yet (docs/PLAN.md's design): the tags no code builds, and a Try
-   whose error is one bare tag; a local Result of that shape is already an
-   option (Checked_type.is_optional_result). *)
+   Two more steps, each with its own entry:
+
+   - The dead-tag step (`prune`, run first, before anything reads the
+     declarations): a tag no reached code builds goes from its union, the
+     checked types and its match arms, where that is provable (`prune`'s
+     comment has the conditions; the others stay, each with why).
+   - A Try whose error is one bare tag (`decide`'s `optional_errors`): its
+     type is `ok option`, Ok x is Some x and Err Tag None, in expressions
+     and patterns, wherever the checked type is that Try; translate.ml asks
+     `is_optional_error` at a written Try and `is_optional_result` at Ok and
+     Err. A `?`, a method, an operator or a builtin reading it, an Err built
+     from a value, or an Err arm binding the error keeps it a result
+     (`errors_declined`). A local Result of that shape was an option
+     already (Checked_type.is_optional_result). *)
 
 open Syntax
 
@@ -43,9 +54,12 @@ type option_union = { some_tag : string; none_tag : string; payload_type : type_
 type t = {
   unions : (string * option_union) list;  (** by qualified Roc name, `Parser.postfix_no_step_stepped` *)
   declined : (string * string) list;  (** option-shaped unions left plain, each with why (main.exe prints them) *)
+  optional_errors : string list;
+      (** the bare tags a Try whose error is that tag alone is an option for (`Supported`: Try(Str, [Supported]) is `Rstr.t option`) *)
+  errors_declined : (string * string) list;  (** such tags whose Try stays a result, each with why (main.exe prints them) *)
 }
 
-let empty = { unions = []; declined = [] }
+let empty = { unions = []; declined = []; optional_errors = []; errors_declined = [] }
 
 (* Why `<payload> option` can't be written for this payload type, if it
    can't: type_text writes a record or a union unparenthesized, and a type
@@ -111,6 +125,50 @@ let inline_record_tags (definitions : definition list) =
       List.filter_map inline_record_build (Reachability.subexpressions d.definition_value)
       @ List.filter_map inline_record_match (patterns_of d))
     definitions
+
+(* The error tag of a checked `Try(ok, [Tag])` whose error is one bare tag. *)
+let lone_error_tag (c : Checked_type.t option) =
+  match c with
+  | Some (Checked_type.Applied { constructor = "Try"; arguments = [ _; Tag_union { tags = [ (tag, []) ]; _ } ] }) -> Some tag
+  | _ -> None
+
+(* Why each lone error tag's Try can't become an option where the run uses
+   it, from the checked types: a `?` would have to carry the error on; an
+   Err built from a value other than the tag would drop an evaluation; an
+   Err arm binding the error would bind nothing; a method, an operator or a
+   builtin reading the value would read an option as a result. [run_modules]
+   are the run's module names (a call qualified by another is a builtin's). *)
+let error_uses ~run_modules (index : Checked_types.index) (definitions : definition list) =
+  let typed (e : expression) = lone_error_tag (Option.bind e.span (Checked_types.expression_type index)) in
+  let pattern_typed (p : pattern) = lone_error_tag (Option.bind p.span (Checked_types.pattern_type index)) in
+  let found = ref [] in
+  let note tag why = match tag with Some t -> found := (t, why) :: !found | None -> () in
+  List.iter
+    (fun (d : definition) ->
+      List.iter
+        (fun (e : expression) ->
+          match e.shape with
+          | Try_or_return inner -> note (typed inner) "a `?` carries its error on"
+          | Call { callee = { shape = Tag "Err"; _ }; arguments } ->
+            if not (List.for_all (fun (a : expression) -> match a.shape with Tag _ -> true | _ -> false) arguments) then
+              note (typed e) "an Err is built from a value, not the tag"
+          | Method_call { receiver; arguments; _ } ->
+            List.iter (fun a -> note (typed a) "a method reads it") (receiver :: arguments)
+          | Binary { left; right; _ } -> List.iter (fun a -> note (typed a) "an operator reads it") [ left; right ]
+          | Call { callee = { shape = Variable { qualifier = Some q; _ }; _ }; arguments } when not (List.mem q run_modules) ->
+            List.iter (fun a -> note (typed a) ("a builtin of " ^ q ^ " reads it")) arguments
+          | _ -> ())
+        (Reachability.subexpressions d.definition_value);
+      List.iter
+        (fun (p : pattern) ->
+          match p.shape with
+          | Tag_pattern { tag = "Err"; payloads } ->
+            if not (List.for_all (fun (q : pattern) -> match q.shape with Tag_pattern _ | Wildcard -> true | _ -> false) payloads) then
+              note (pattern_typed p) "an Err arm binds the error"
+          | _ -> ())
+        (patterns_of d))
+    definitions;
+  !found
 
 (* ---- The dead-tag step: the tags no code of the run builds ---- *)
 
@@ -415,7 +473,58 @@ let decide ~compared ~cut_over ~(modules : (roc_module * Checked_types.index * d
             m.type_declarations)
       modules
   in
-  { unions; declined = List.rev !declined }
+  (* A Try whose error is one bare tag (after the dead-tag step) is
+     `ok option`: Ok x is Some x, Err Tag None. The tag's union must be the
+     run's own (anonymous, in a translated module), and no union the run
+     doesn't own may be that tag alone; a compared union stays a result. *)
+  let lone_unions =
+    List.concat_map
+      (fun ((m : roc_module), _, _) ->
+        List.filter_map
+          (fun (d : type_declaration) ->
+            match d.definition.shape with
+            | Type_tag_union [ { tag_name; payload_types = [] } ] ->
+              let qualified = m.module_name ^ "." ^ d.type_name in
+              Some (tag_name, qualified, d.named_for <> None && not (List.mem m.module_name cut_over))
+            | _ -> None)
+          m.type_declarations)
+      modules
+  in
+  let run_modules = List.map (fun ((m : roc_module), _, _) -> m.module_name) modules in
+  let uses = List.concat_map (fun (_, index, reached) -> error_uses ~run_modules index reached) modules in
+  let errors_declined = ref [] in
+  let optional_errors =
+    List.sort_uniq compare
+      (List.filter_map
+         (fun (tag, _, owned) ->
+           let why =
+             match List.find_opt (fun (t, _, o) -> t = tag && not o) lone_unions with
+             | Some (_, q, _) -> Some (q ^ " is that tag alone too, a union the run doesn't own")
+             | None -> (
+               match List.find_opt (fun (t, q, _) -> t = tag && List.mem q compared) lone_unions with
+               | Some (_, q, _) -> Some ("the run compares " ^ q)
+               | None -> List.assoc_opt tag uses)
+           in
+           match why with
+           | None when owned -> Some tag
+           | None -> None
+           | Some why ->
+             if not (List.mem_assoc tag !errors_declined) then errors_declined := (tag, why) :: !errors_declined;
+             None)
+         lone_unions)
+  in
+  { unions; declined = List.rev !declined; optional_errors; errors_declined = List.rev !errors_declined }
+
+(* Whether a written Try's error, as its union's tags, is one bare tag
+   whose Try is an option. *)
+let is_optional_error t (error_tags : tag_type list option) =
+  match error_tags with Some [ { tag_name; payload_types = [] } ] -> List.mem tag_name t.optional_errors | _ -> false
+
+(* Whether a checked type is a result the translation writes as an option:
+   a local Result whose error is one bare tag (Checked_type.is_optional_result),
+   or a Try whose error is a tag of [optional_errors]. *)
+let is_optional_result t (c : Checked_type.t option) =
+  Checked_type.is_optional_result c || match lone_error_tag c with Some tag -> List.mem tag t.optional_errors | None -> false
 
 (* The option a declared union is, if any. *)
 let find t qualified = List.assoc_opt qualified t.unions

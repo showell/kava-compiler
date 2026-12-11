@@ -848,8 +848,8 @@ let rec pattern ?expected ?builtin environment (p : pattern) : string option =
     let* fields = fields in
     Some (Printf.sprintf "%s { %s; _ }" constructor (String.concat "; " fields))
   | Tag_pattern { tag = ("Ok" | "Err") as tag; payloads }
-    when Checked_type.is_optional_result (Option.bind p.span (Checked_types.pattern_type environment.types)) ->
-    (* A local Result whose error is one bare tag is an option. *)
+    when Options.is_optional_result environment.options (Option.bind p.span (Checked_types.pattern_type environment.types)) ->
+    (* A result whose error is one bare tag is an option (options.ml). *)
     if tag = "Err" then Some "None"
     else
       let* payloads = all (List.map (pattern environment) payloads) in
@@ -1156,9 +1156,9 @@ let rec expression environment (e : expression) : string option =
     let fields = List.map2 (fun f v -> field_name environment ~roc_type f.label ^ " = " ^ v) fields values in
     Some (with_lets lets (Printf.sprintf "(%s { %s })" constructor (String.concat "; " fields)))
   | Call { callee = { shape = Tag ("Ok" | "Err" as tag); _ }; arguments }
-    when Checked_type.is_optional_result (checked_type environment e) ->
-    (* A local Result whose error is one bare tag is an option: Ok x is
-       Some x, Err Tag is None. *)
+    when Options.is_optional_result environment.options (checked_type environment e) ->
+    (* A result whose error is one bare tag is an option (options.ml): Ok x
+       is Some x, Err Tag is None. *)
     if tag = "Err" then Some "None"
     else
       let* texts = all (List.map read arguments) in
@@ -1928,6 +1928,18 @@ and statement environment (s : statement) : string option =
     Some (text ^ ";")
   | Unread_statement _ -> None
 
+(* A written union's tags: in place, or its declared union's; none for any
+   other type. *)
+let written_union_tags environment (t : type_expression) =
+  match t.shape with
+  | Type_tag_union tags -> Some tags
+  | Type_name n -> (
+    let qualified = Equality.qualify ~module_name:environment.module_name n in
+    match List.find_opt (fun (d : Equality.declared) -> d.qualified = qualified) environment.equality_declared with
+    | Some d -> Equality.tags_of d
+    | None -> None)
+  | _ -> None
+
 (* An OCaml type for a Roc type annotation. *)
 let rec type_text environment (t : type_expression) : string option =
   let refuse = refuse environment t in
@@ -1955,6 +1967,10 @@ let rec type_text environment (t : type_expression) : string option =
     let* value = type_text environment value in
     Some (value ^ " Rdict.t")
   | Type_apply { constructor = "Set"; arguments = [ { shape = Type_name "Str"; _ } ] } -> Some "Rset.t"
+  | Type_apply { constructor = "Try"; arguments = [ ok; error ] } when Options.is_optional_error environment.options (written_union_tags environment error) ->
+    (* A Try whose error is one bare tag is an option (options.ml). *)
+    let* ok = type_text environment ok in
+    Some (ok ^ " option")
   | Type_apply { constructor = "Try"; arguments = [ ok; error ] } ->
     let ok = type_text environment ok and error = type_text environment error in
     let* ok = ok in

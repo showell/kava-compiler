@@ -702,8 +702,7 @@ regenerate the parser layer and Resolve into scratch:
   harness (Parser's assigning_error, loop_statement_bound_unbound,
   jump_after_label_label, jump_allowed_refused, postfix_no_step_stepped;
   ClassDesugaring's class_body_constructor); `Some|None` 5 to 42 (hand
-  197), every other row unchanged; 1365 of 1365. Not built yet: the tags
-  no code builds, and a Try whose error is one bare tag.
+  197), every other row unchanged; 1365 of 1365.
   **No printer rule** (dropped on the owner's call, after the review): a
   rule that no printer holds a value of an option guarded nothing, since
   the printer prints its own string literals, never a constructor's name;
@@ -712,6 +711,23 @@ regenerate the parser layer and Resolve into scratch:
   it Ast's case_test, finalizer and catch_binding are options too (nine
   in all); `Some|None` 42 to 71 (ast_lines 0 to 6, resolve 0 to 14,
   parser 35 to 42, class_desugaring 7 to 9), every other row unchanged.
+
+  Then two more steps (the pass-options-2 branch). *The dead-tag step*
+  (`Options.prune`, run in main.ml before anything reads the
+  declarations): a tag no reached code builds leaves its union, the
+  checked types and every match arm that needs it, when every union
+  holding it is anonymous and translated, no entry point's annotation
+  reaches it, its union keeps a tag and becomes no other's twin, and every
+  pattern naming it is a whole arm that goes; else it stays, with why. In
+  the harness Parser's `Unsupported` goes. *The Try rule* (in
+  `Options.decide`): a Try whose error is one bare tag is `ok option`, Ok
+  x Some x and Err Tag None, in types, expressions and patterns alike; a
+  `?`, a method, an operator or a builtin reading it, an Err built from a
+  value, or an Err arm binding the error keeps it a result (none in the
+  harness). ParserBasics.unsupported_word, ScopeLayout.repeated_name and
+  Parser.assignment_operator (Assigning) are options now, as by hand:
+  `Ok|Error` 440 to 397, `Some|None` 71 to 109, lines 4033 to 4032;
+  1365 of 1365.
 
 ## Handoff: the transpiler passes, after pass 2
 

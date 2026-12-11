@@ -1843,5 +1843,74 @@ let () =
        Checked_types.expression_type index { Span.start = { line = 3; column = 1 }; stop = { line = 3; column = 2 } }
        = Some (Checked_type.parse "Try(U8, [Live])")
      | _ -> false);
+  (* Pass 3's Try rule (Options.decide): a Try whose error is one bare tag
+     is an option, each rule beside a near miss. P.f_error is [Missing]. *)
+  let lone = anonymous "f_error" [ ("Missing", []) ] in
+  let at line = Some { Span.start = { line; column = 1 }; stop = { line; column = 2 } } in
+  let typed_records ?(category = Checked_types.Expression) pairs =
+    List.map (fun (line, type_text) -> { Checked_types.category; tag = "test"; span = at line; type_text }) pairs
+  in
+  let lone_try = "Try(U8, [Missing])" in
+  let decided ?(compared = []) ?(decls = [ lone ]) ?(records = []) reached =
+    let m = { module_name = "P"; type_declarations = decls; definitions = reached; expects = 0; imports = [] } in
+    let o = Options.decide ~compared ~cut_over:[] ~modules:[ (m, Checked_types.index records, reached) ] in
+    (o.optional_errors, List.map fst o.errors_declined)
+  in
+  check "a lone bare error tag of the run's own union: its Try is an option" (decided [] = ([ "Missing" ], []));
+  check "near miss: two error tags: no option" (decided ~decls:[ anonymous "f_error" [ ("Missing", []); ("Other", []) ] ] [] = ([], []));
+  check "near miss: a lone tag with a payload: no option" (decided ~decls:[ anonymous "f_error" [ ("Missing", [ u8 ]) ] ] [] = ([], []));
+  check "a union the run doesn't own is that tag alone: declined"
+    (decided ~decls:[ lone; anonymous ~named_for:None "named" [ ("Missing", []) ] ] [] = ([], [ "Missing" ]));
+  check "the run compares the union: declined" (decided ~compared:[ "P.f_error" ] [] = ([], [ "Missing" ]));
+  let use value = [ defined "g" value ] in
+  let try_of line = node ~line (Call { callee = variable "f"; arguments = [] }) in
+  check "a `?` on it: declined"
+    (decided ~records:(typed_records [ (4, lone_try) ]) (use (node (Try_or_return (try_of 4)))) = ([], [ "Missing" ]));
+  check "near miss: a `?` on another Try: an option"
+    (decided ~records:(typed_records [ (4, "Try(U8, [Other])") ]) (use (node (Try_or_return (try_of 4)))) = ([ "Missing" ], []));
+  check "an Err built from a value: declined"
+    (decided ~records:(typed_records [ (5, lone_try) ]) (use (node ~line:5 (Call { callee = node (Tag "Err"); arguments = [ variable "e" ] })))
+     = ([], [ "Missing" ]));
+  check "near miss: an Err built from the tag: an option"
+    (decided ~records:(typed_records [ (5, lone_try) ]) (use (node ~line:5 (Call { callee = node (Tag "Err"); arguments = [ node (Tag "Missing") ] })))
+     = ([ "Missing" ], []));
+  let err_arm payload =
+    use (node (Match { scrutinee = variable "r"; branches = [ { pattern = node ~line:6 (Tag_pattern { tag = "Err"; payloads = [ payload ] }); guard = None; body = variable "x" } ] }))
+  in
+  let pattern_records = typed_records ~category:Checked_types.Pattern [ (6, lone_try) ] in
+  check "an Err arm binding the error: declined" (decided ~records:pattern_records (err_arm (node (Binding "e"))) = ([], [ "Missing" ]));
+  check "near miss: an Err arm of the tag: an option"
+    (decided ~records:pattern_records (err_arm (node (Tag_pattern { tag = "Missing"; payloads = [] }))) = ([ "Missing" ], []));
+  check "a method reads it: declined"
+    (decided ~records:(typed_records [ (4, lone_try) ]) (use (node (Method_call { receiver = try_of 4; method_name = "is_ok"; arguments = [] }))) = ([], [ "Missing" ]));
+  check "a builtin reads it: declined"
+    (decided ~records:(typed_records [ (4, lone_try) ])
+       (use (node (Call { callee = node (Variable { qualifier = Some "Try"; base = "is_ok" }); arguments = [ try_of 4 ] }))) = ([], [ "Missing" ]));
+  check "near miss: a function of the run takes it: an option"
+    (decided ~records:(typed_records [ (4, lone_try) ])
+       (use (node (Call { callee = node (Variable { qualifier = Some "P"; base = "h" }); arguments = [ try_of 4 ] }))) = ([ "Missing" ], []));
+  (* The translation consults the decision: the type, Ok and Err, and arms. *)
+  let try_environment ?(types = []) ?(pattern_types = []) () =
+    let two = anonymous "two_error" [ ("Missing2", []); ("Other", []) ] in
+    let m = { module_name = "M"; type_declarations = [ lone; two ]; definitions = []; expects = 0; imports = [] } in
+    let base = environment () in
+    { base with
+      types = Checked_types.index (typed_records types @ typed_records ~category:Checked_types.Pattern pattern_types);
+      equality_declared = Equality.declared_types [ m ];
+      options = Options.decide ~compared:[] ~cut_over:[] ~modules:[ (m, Checked_types.index [], []) ] }
+  in
+  let try_type error = node (Type_apply { constructor = "Try"; arguments = [ u8; node (Type_name error) ] }) in
+  check "the Try's type is the ok type's option" (Translate.type_text (try_environment ()) (try_type "M.f_error") = Some "int option");
+  check "near miss: a Try of two error tags stays a result" (Translate.type_text (try_environment ()) (try_type "M.two_error") = Some "(int, two_error) result");
+  let ok_x line = node ~line (Call { callee = node (Tag "Ok"); arguments = [ variable "x" ] }) in
+  check "Ok x is Some x" (Translate.expression (try_environment ~types:[ (7, lone_try) ] ()) (ok_x 7) = Some "Some (x)");
+  check "Err Tag is None"
+    (Translate.expression (try_environment ~types:[ (7, lone_try) ] ()) (node ~line:7 (Call { callee = node (Tag "Err"); arguments = [ node (Tag "Missing") ] })) = Some "None");
+  check "near miss: Ok of a two-tag error's Try stays Ok"
+    (Translate.expression (try_environment ~types:[ (7, "Try(U8, [Missing2, Other])") ] ()) (ok_x 7) = Some "Ok (x)");
+  check "an Ok arm is Some, an Err arm None"
+    (let environment = try_environment ~pattern_types:[ (8, lone_try) ] () in
+     Translate.pattern environment (node ~line:8 (Tag_pattern { tag = "Ok"; payloads = [ node (Binding "v") ] })) = Some "Some (v)"
+     && Translate.pattern environment (node ~line:8 (Tag_pattern { tag = "Err"; payloads = [ node (Tag_pattern { tag = "Missing"; payloads = [] }) ] })) = Some "None");
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

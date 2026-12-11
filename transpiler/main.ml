@@ -315,6 +315,8 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
   let options = options_for needed in
   List.iter (fun (q, (o : Options.option_union)) -> Printf.printf "option: %s (%s is Some, %s is None)\n" q o.some_tag o.none_tag) options.unions;
   List.iter (fun (q, why) -> Printf.printf "option declined: %s: %s\n" q why) options.declined;
+  List.iter (fun tag -> Printf.printf "optional error: %s (a Try whose error is %s alone is an option)\n" tag tag) options.optional_errors;
+  List.iter (fun (tag, why) -> Printf.printf "optional error declined: %s: %s\n" tag why) options.errors_declined;
   List.iter (fun tag -> Printf.printf "dead tag: %s (no code builds it; gone from its union and its match arms)\n" tag) pruning.Options.dead_tags;
   List.iter (fun (tag, why) -> Printf.printf "unbuilt tag kept: %s: %s\n" tag why) pruning.unbuilt_kept;
   let stopped =
