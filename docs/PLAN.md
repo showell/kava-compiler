@@ -692,8 +692,8 @@ regenerate the parser layer and Resolve into scratch:
 
 - `transpiler/options.ml`, `Options.decide` (pass 3, the pass-options
   branch): an anonymous union of two tags, one with a single payload and
-  one bare, in a module the run translates, that no printer holds a value
-  of and whose tags are never built or matched with a record literal,
+  one bare, in a module the run translates, whose tags are never built or
+  matched with a record literal and whose payload type `option` can follow,
   becomes `payload option` (an alias under its old name); its tags are
   `Some` and `None`. An untyped tag that an option and another union share
   is refused (Option_tag_ambiguous); a union the run compares with `==`
@@ -703,10 +703,15 @@ regenerate the parser layer and Resolve into scratch:
   jump_after_label_label, jump_allowed_refused, postfix_no_step_stepped;
   ClassDesugaring's class_body_constructor); `Some|None` 5 to 42 (hand
   197), every other row unchanged; 1365 of 1365. Not built yet: the tags
-  no code builds, and a Try whose error is one bare tag. With the printer
-  rule off, Ast's case_test, finalizer and catch_binding became options
-  too and every tree still matched: the printer prints tag names from its
-  own string literals, so the rule guards nothing here (the owner's call).
+  no code builds, and a Try whose error is one bare tag.
+  **No printer rule** (dropped on the owner's call, after the review): a
+  rule that no printer holds a value of an option guarded nothing, since
+  the printer prints its own string literals, never a constructor's name;
+  the transpiler has no Inspect (`dbg` and `Inspect.to_str` would be an
+  unbound module). **Inspect support must bring that rule back.** Without
+  it Ast's case_test, finalizer and catch_binding are options too (nine
+  in all); `Some|None` 42 to 71 (ast_lines 0 to 6, resolve 0 to 14,
+  parser 35 to 42, class_desugaring 7 to 9), every other row unchanged.
 
 ## Handoff: the transpiler passes, after pass 2
 

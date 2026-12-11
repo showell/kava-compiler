@@ -12,8 +12,6 @@
      depends on its constructors;
    - it is declared in a module the run translates, not a cut-over one;
    - it has exactly two tags, one with exactly one payload and one bare;
-   - no printer (port/printers.txt) holds a value of it: a printer prints
-     a tag's name, which an option no longer has;
    - neither tag is ever built or matched with a record literal as its
      payload (`Tag({ ... })`), which the translation writes as an inline
      record, a form `Some` can't take.
@@ -25,6 +23,11 @@
    and `untyped_tag` at an untyped one. This module is also the one home of
    the inline-record forms (`inline_record_build`, `inline_record_match`),
    which translate.ml writes and an option can't take.
+
+   A printer may hold an option: it prints its own string literals, never
+   a constructor's name, since the transpiler has no Inspect (`dbg`,
+   `Inspect.to_str` are an unbound module, a build error). Inspect support
+   must bring back a rule that no printed value's type is an option.
 
    Not here yet (docs/PLAN.md's design): the tags no code builds, and a Try
    whose error is one bare tag; a local Result of that shape is already an
@@ -108,29 +111,13 @@ let inline_record_tags (definitions : definition list) =
       @ List.filter_map inline_record_match (patterns_of d))
     definitions
 
-(* The declared unions a printer's expressions have as their checked type. *)
-let printed_unions ~declared ~(index : Checked_types.index) (definitions : definition list) =
-  List.filter_map
-    (fun (e : expression) ->
-      match Option.bind e.span (Checked_types.expression_type index) with
-      | Some (Checked_type.Named n) when String.contains n '.' -> Some n
-      | Some (Checked_type.Tag_union _ as t) -> Equality.resolve declared t
-      | _ -> None)
-    (List.concat_map (fun (d : definition) -> Reachability.subexpressions d.definition_value) definitions)
-
 (* [modules]: each module of the run, with its checked types and its reached
-   definitions; [declared]: the run's declared types, the anonymous ones
-   named; [printers]: port/printers.txt's modules; [compared]: the declared
+   definitions, the anonymous types named; [compared]: the declared
    types whose derived equality the run needs (equality.ml derives a
    union's equality by its constructors, which an option has none of), so
    a compared union stays plain. main.ml decides twice, the second time
    with the run's compared types, as it does the string builders. *)
-let decide ~compared ~declared ~cut_over ~printers ~(modules : (roc_module * Checked_types.index * definition list) list) =
-  let printed =
-    List.concat_map
-      (fun ((m : roc_module), index, reached) -> if List.mem m.module_name printers then printed_unions ~declared ~index reached else [])
-      modules
-  in
+let decide ~compared ~cut_over ~(modules : (roc_module * Checked_types.index * definition list) list) =
   let record_tags = inline_record_tags (List.concat_map (fun (_, _, reached) -> reached) modules) in
   let declined = ref [] in
   let unions =
@@ -145,8 +132,7 @@ let decide ~compared ~declared ~cut_over ~printers ~(modules : (roc_module * Che
               | Some _, Type_tag_union tags -> (
                 match shape_of tags with
                 | Some o
-                  when (not (List.mem qualified printed))
-                       && (not (List.mem qualified compared))
+                  when (not (List.mem qualified compared))
                        && (not (List.mem o.some_tag record_tags))
                        && not (List.mem o.none_tag record_tags) -> (
                   match unwritable_payload o.payload_type with

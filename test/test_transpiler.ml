@@ -1680,14 +1680,9 @@ let () =
       definition = node (Type_tag_union (List.map (fun (tag, payloads) -> { tag_name = tag; payload_types = payloads }) tags)) }
   in
   let step = node (Type_name "Ast.Step") in
-  let options_of ?(module_name = "P") ?(cut_over = []) ?(printers = []) ?(reached = []) ?(printer_types = []) decls =
+  let options_of ?(module_name = "P") ?(cut_over = []) ?(reached = []) decls =
     let m = { module_name; type_declarations = decls; definitions = []; expects = 0; imports = [] } in
-    let printer = { module_name = "Lines"; type_declarations = []; definitions = []; expects = 0; imports = [] } in
-    let printer_index = (environment ~types:printer_types ()).types in
-    let options =
-      Options.decide ~compared:[] ~declared:(Equality.declared_types [ m ]) ~cut_over ~printers
-        ~modules:[ (m, Checked_types.index [], reached); (printer, printer_index, if printer_types = [] then [] else [ { definition_span = None; definition_name = "print"; annotation = None; definition_value = node ~line:3 (Variable { qualifier = None; base = "u" }) } ]) ]
-    in
+    let options = Options.decide ~compared:[] ~cut_over ~modules:[ (m, Checked_types.index [], reached) ] in
     List.map fst options.unions
   in
   let postfix = anonymous "postfix_no_step_stepped" [ ("NoStep", []); ("Stepped", [ step ]) ] in
@@ -1695,7 +1690,7 @@ let () =
   let roles decls =
     let m = { module_name = "P"; type_declarations = decls; definitions = []; expects = 0; imports = [] } in
     List.map (fun (_, (o : Options.option_union)) -> (o.some_tag, o.none_tag))
-      (Options.decide ~compared:[] ~declared:(Equality.declared_types [ m ]) ~cut_over:[] ~printers:[] ~modules:[ (m, Checked_types.index [], []) ]).unions
+      (Options.decide ~compared:[] ~cut_over:[] ~modules:[ (m, Checked_types.index [], []) ]).unions
   in
   check "bare tag first: the payload's tag is Some, the bare one None" (roles [ postfix ] = [ ("Stepped", "NoStep") ]);
   check "payload tag first: the same roles" (roles [ anonymous "postfix_no_step_stepped" [ ("Stepped", [ step ]); ("NoStep", []) ] ] = [ ("Stepped", "NoStep") ]);
@@ -1705,7 +1700,7 @@ let () =
   check "a payload of two: none" (options_of [ anonymous "u" [ ("A", []); ("B", [ step; step ]) ] ] = []);
   let declined_why payload =
     let m = { module_name = "P"; type_declarations = [ anonymous "u" [ ("A", []); ("B", [ payload ]) ] ]; definitions = []; expects = 0; imports = [] } in
-    let o = Options.decide ~compared:[] ~declared:(Equality.declared_types [ m ]) ~cut_over:[] ~printers:[] ~modules:[ (m, Checked_types.index [], []) ] in
+    let o = Options.decide ~compared:[] ~cut_over:[] ~modules:[ (m, Checked_types.index [], []) ] in
     (List.map fst o.unions, List.map fst o.declined)
   in
   check "a record payload type: declined, named" (declined_why (node (Type_record [ { field_name = "f"; field_type = u8 } ])) = ([], [ "P.u" ]));
@@ -1717,14 +1712,10 @@ let () =
   check "in a cut-over module: none" (options_of ~cut_over:[ "P" ] [ postfix ] = []);
   let compared_options compared =
     let m = { module_name = "P"; type_declarations = [ postfix ]; definitions = []; expects = 0; imports = [] } in
-    List.map fst (Options.decide ~compared ~declared:(Equality.declared_types [ m ]) ~cut_over:[] ~printers:[] ~modules:[ (m, Checked_types.index [], []) ]).unions
+    List.map fst (Options.decide ~compared ~cut_over:[] ~modules:[ (m, Checked_types.index [], []) ]).unions
   in
   check "a union the run compares with ==: none, it stays plain" (compared_options [ "P.postfix_no_step_stepped" ] = []);
   check "another type compared: an option" (compared_options [ "P.other" ] = [ "P.postfix_no_step_stepped" ]);
-  check "a printer holds a value of it: none"
-    (options_of ~printers:[ "Lines" ] ~printer_types:[ (3, "[NoStep, Stepped(Ast.Step)]") ] [ postfix ] = []);
-  check "a printer holding another type: an option"
-    (options_of ~printers:[ "Lines" ] ~printer_types:[ (3, "Str") ] [ postfix ] = [ "P.postfix_no_step_stepped" ]);
   let built_with argument = [ { definition_span = None; definition_name = "g"; annotation = None; definition_value = node (Call { callee = node (Tag "Stepped"); arguments = [ argument ] }) } ] in
   check "a tag built with a record literal: none" (options_of ~reached:(built_with (node (Record { base = None; fields = [] }))) [ postfix ] = []);
   check "built with a plain value: an option" (options_of ~reached:(built_with (variable "s")) [ postfix ] = [ "P.postfix_no_step_stepped" ]);
@@ -1741,7 +1732,7 @@ let () =
     { (environment ~types ()) with
       equality_declared = declared;
       declared_unions = [ ("M.postfix_no_step_stepped", [ "NoStep"; "Stepped" ]) ];
-      options = Options.decide ~compared:[] ~declared ~cut_over:[] ~printers:[] ~modules:[ (m, Checked_types.index [], []) ] }
+      options = Options.decide ~compared:[] ~cut_over:[] ~modules:[ (m, Checked_types.index [], []) ] }
   in
   let union_text = "[NoStep, Stepped(Ast.Step)]" in
   let translated environment e = Translate.expression environment e in
@@ -1760,7 +1751,7 @@ let () =
      let environment =
        { (environment ~types:[ (5, "[Extra, NoStep, Stepped(Ast.Step)]") ] ()) with
          equality_declared = declared;
-         options = Options.decide ~compared:[] ~declared ~cut_over:[] ~printers:[] ~modules:[ (m, Checked_types.index [], []) ] }
+         options = Options.decide ~compared:[] ~cut_over:[] ~modules:[ (m, Checked_types.index [], []) ] }
      in
      List.map fst environment.options.unions = [ "M.postfix_no_step_stepped" ]
      && translated environment (node ~line:5 (Tag "NoStep")) = Some "No_step");

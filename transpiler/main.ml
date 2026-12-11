@@ -178,7 +178,7 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
   (* The unions that are options (options.ml): decided for the run, first
      before the run's compared types are known, then again with them. *)
   let options_for compared =
-    Options.decide ~compared ~declared ~cut_over ~printers
+    Options.decide ~compared ~cut_over
       ~modules:(List.map (fun (_, _, final, _, _, reached, _, _, index) -> (final, index, reached)) prepared)
   in
   let options = options_for [] in
