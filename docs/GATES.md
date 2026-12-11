@@ -402,3 +402,18 @@ exists, the report adds its refusals and its suspicion markers by kind.
   builds and tests everything it knows about.
 - **Tiers.** One fast set needs none. A slow check, a timing for instance,
   is its own script, run on purpose.
+
+## Shared with Roc: known divergences from JavaScript
+
+The port matches Roc's lexer here, so the oracles agree with it, but both
+differ from JavaScript:
+
+- **A backslash before a newline, in a string or a template, never
+  counts the line.** add_escape (compiler/lexer.ml) steps past `\` and the
+  newline without moving the line or its start; Roc's Lexer.roc does the
+  same (its escape reader and scan_template). Every place after it is
+  then wrong: lines too few, columns counted from the old line's start,
+  a template head's or middle's substitution place included. No oracle
+  input has the shape; the token check fails it loudly (`` `x\<newline>
+  y${b}` `` gives `Head "xy" at 1:9: column 14, past line 1's 11 bytes`).
+  It is the Roc's to fix first; the port follows when the oracles do.
