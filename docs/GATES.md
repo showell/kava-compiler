@@ -28,7 +28,7 @@ name its risk doesn't run.
 |---|---|---|---|
 | 1. Build | type errors, and warnings left in (warnings are errors, but for the ones the dune flags turn off, which the gate's line lists) | seconds | always |
 | 2. Tests | a builtin drifting from Roc's meaning; a compiler rule no oracle holds; a transpiler rule | under a second | always |
-| 3. Oracle compare | the port disagreeing with Roc on any corpus input; a hand-edited oracle; a token that disagrees with its source; an exception on a cut text; a fault text no oracle holds; the transpiled reader's strip text or refusal disagreeing with kava's | about 4 s | always, from the lexer lane on |
+| 3. Oracle compare | the port disagreeing with Roc on any corpus input; a hand-edited oracle; a token that disagrees with its source; an exception on a cut text; a fault text no oracle holds; the transpiled reader's strip text or refusal disagreeing with kava's; the transpiled ownership rules' Found or refusal disagreeing with `kava-found 1` | about 6 s | always, from the lexer lane on |
 | 4. Generated code is fresh | a hand edit to generated OCaml, or OCaml left stale after a transpiler change | about 9 s | while a module is generated: kava's middle, U1+U2, now |
 
 **1. Build.** `dune build`, with warnings as errors in the dune flags. The
@@ -253,6 +253,22 @@ and one with later edits, failed it, both named as broken; and one line
 without a call changed in city.kava's oracle (a later-edits program)
 failed it, that line named.
 
+Then **the found compare** (`driver/compare_found.exe`, about 1.5 s), U3's
+(docs/MIDDLE.md): every program under `oracles/middle/programs` read by
+the transpiled steps of KavaProgram.read up to `found_in` that the port
+has (tokens, the reader, the tree through the Roc-shaped bridge, the
+expects' check, the ownership rules), printed as `kava-found 1`, against
+its `.found` oracle byte for byte. A run that raises differs first. Then
+three kinds, each counted: a match (a Found, or a refusal by a step the
+port has); refused by a later layer (the oracle names one of U4's steps,
+KavaRules' claims, ghosts, defaults, math, searches or builtins, which
+the port doesn't run), not compared; and differs, which fails the driver,
+naming each program's first differing line. gates.shale's `FOUND` holds
+the summary line exactly. Planted once each: the bridge turning every
+local slot Undeclared (failed, programs named with their moves and
+appends lost); the printer writing take-calls for takes (failed, the take
+programs named).
+
 **The policy: a layer's oracle retires once the next layer matches its
 own; the final layer's oracle stays as the end-to-end proof.** An
 intermediate oracle is scaffolding: it lets a layer be held while the
@@ -372,7 +388,7 @@ whole number, and F64's texts by the library's own rules. Those are the
 places its numbers can differ from Roc's, and `gates.shale` names them on
 every run in one line, which never fails:
 
-    --   numbers: <N> call sites where the port's numbers can diverge from Roc's (past 63 bits <n>, unsupported <n>, silent wrap <n>, dec-as-int <n>, checked-u64-sub <n>, F64 text <n>, other raise <n>) in <m> modules; gate 3 passing means none raises in the runs it makes (the front end on every oracle input, the reader unit on every middle program); hand-owned token indices, counters and depths are native int, not counted (docs/GATES.md); the list: shale scripts/number_divergence.shale
+    --   numbers: <N> call sites where the port's numbers can diverge from Roc's (past 63 bits <n>, unsupported <n>, silent wrap <n>, dec-as-int <n>, checked-u64-sub <n>, F64 text <n>, other raise <n>) in <m> modules; gate 3 passing means none raises in the runs it makes (the front end on every oracle input, U1 to U3 on every middle program); hand-owned token indices, counters and depths are native int, not counted (docs/GATES.md); the list: shale scripts/number_divergence.shale
 
 `scripts/number_divergence.shale` (no arguments) prints the full list: the
 library functions of each kind, then for each kind what the oracles can
@@ -429,8 +445,9 @@ past the edge would stop the port where Roc gives a value, and gate 3
 would fail. Gate 3 runs the front end on every oracle input (the resolved
 trees) and every fuzz cut, and the reader unit (`generated/`) on every
 middle program (the reader strips, where a crash differs before any kind
-is chosen); so while gate 3 passes, none of those runs makes one raise. The
-middle's other generated code is not run by any gate yet.
+is chosen), and U3 with it (the found compare, likewise); so while gate 3
+passes, none of those runs makes one raise. Edits.text_with and U1's
+functions U3 reaches are run there too; no other generated code is.
 Whether an input reaches a site at all is not measured (the oracles carry
 no per-site coverage); covering it would take a counting build of the
 library, so ask before adding one. `F64.from_str` reads every number

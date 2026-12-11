@@ -441,6 +441,33 @@ strip and checked outputs (at roc-js-interpreter 9dd69e88: 1335 Found, 199
 refused, of which 67 by U3's steps: tree 20, expects 7, found 40). The compare above grows as U3 lands: `.take(` and the
 ownership refusals move from "later layer" to compared.
 
+**U3 after the u3-compare lane: transpiled, built, compared.** U3's nine
+modules are in `generated/` with U1+U2 and the Roc-shaped Ast (below),
+written in one run; the names check holds 8694 reads, 0 mismatches. The
+found compare (gates.shale's `FOUND`, docs/GATES.md): 1459 of 1534 match
+(1335 Founds, 124 refusals: tokens 3, reader 54, tree 20, expects 7, found
+40), 75 refused by U4's steps and not compared, 0 differ, on the first
+run. What the build needed: four library functions (Rlist.set, drop_at,
+join, F64.to_u64_try) and three transpiler rules, each one entry with
+tests and a plant: an annotation's record, and a union's payload record,
+that a declared record of its fields and types owns is that record
+(anonymous_types.ml; Roc's records are structural, and KavaOwnershipWalk
+passes them between modules); a method's result given as the function's
+own declines its lone error tag's option (options.ml); and a builtin's
+result given as the function's maps the library's error variant to the
+function's tag (translate.ml's result position). The second moved
+NotFound from option to result for the whole run, so
+KavaReaderExpects.joined_line changed shape too.
+
+How much this proves is §3's caveat again: only 19 Founds hold an item,
+so most of the 1335 matches are four zero counts. All 19 match (their
+programs, refused after `found_in` or not, all have a Found oracle). The
+refusals say more: the 67 of U3's own steps match by fault text and
+position, and every one of the 1459 went through the bridge and, where
+the reader accepted it, the whole ownership walk. Still to do: the reader
+strips compare's `.take(` edits and ownership refusals stay "later layer"
+there; moving them to compared needs KavaOutput's take edits (U9).
+
 **The Roc-shaped tree** (the director's option A: an adapter, so the
 transpiler learns no reshaping rule). The middle reads Ast exactly as the
 Roc shapes it, through scaffolding: everything below is deleted when the

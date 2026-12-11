@@ -45,7 +45,7 @@ const OTHER_RAISES = "\\b(?:invalid_arg|failwith|int_of_string|float_of_string|C
 -- Whether an oracle input can reach each kind's divergence.
 function reach(kind)
   if kind == "past 63 bits" or kind == "unsupported" then
-    return "where one raises, the port stops and Roc goes on; gate 3 runs the front end on every oracle input and the reader unit on every middle program, and fails on a raise in either, so none of those runs makes one raise (whether an input reaches the site is not measured)"
+    return "where one raises, the port stops and Roc goes on; gate 3 runs the front end on every oracle input and the reader and ownership units (U1 to U3) on every middle program, and fails on a raise in any, so none of those runs makes one raise (whether an input reaches the site is not measured)"
   elseif kind == "silent wrap" then
     return "Roc reinterprets the bits; the port's values stay below 2^62 (past it they raise), so the two agree on every value the port holds"
   elseif kind == "dec-as-int" then
@@ -53,7 +53,7 @@ function reach(kind)
   elseif kind == "checked-u64-sub" then
     return "the same crash as Roc's, below 0 (the crash's text differs); a crash writes no oracle"
   elseif kind == "other raise" then
-    return "an OCaml exception where Roc gives a value (I64.from_str's int_of_string past 63 bits) or stops on an invariant; gate 3 (the front end on every oracle input and fuzz cut, the reader unit on every middle program) fails on a raise in any of those runs"
+    return "an OCaml exception where Roc gives a value (I64.from_str's int_of_string past 63 bits) or stops on an invariant; gate 3 (the front end on every oracle input and fuzz cut, U1 to U3 on every middle program) fails on a raise in any of those runs"
   end
   return "the library's own rules, held to Roc's repl outputs by test/test_roc.ml; F64.from_str reads every number token, so the token oracles exercise it; trees print numbers as bits, so F64.to_str is taken only for NumberText's texts, and whether an oracle does is not measured"
 end
@@ -247,7 +247,7 @@ function main()
   for k in KINDS do push(counts, k .. " " .. by_kind[k]) end
   if SUMMARY then
     for s in submodules() do print("WARN number divergence: " .. s .. " (its functions are not read)") end
-    print("--   numbers: " .. #found .. " call sites where the port's numbers can diverge from Roc's (" .. join(counts, ", ") .. ") in " .. #unique(modules) .. " modules; gate 3 passing means none raises in the runs it makes (the front end on every oracle input, the reader unit on every middle program); hand-owned token indices, counters and depths are native int, not counted (docs/GATES.md); the list: shale scripts/number_divergence.shale")
+    print("--   numbers: " .. #found .. " call sites where the port's numbers can diverge from Roc's (" .. join(counts, ", ") .. ") in " .. #unique(modules) .. " modules; gate 3 passing means none raises in the runs it makes (the front end on every oracle input, U1 to U3 on every middle program); hand-owned token indices, counters and depths are native int, not counted (docs/GATES.md); the list: shale scripts/number_divergence.shale")
     return nil
   end
   print(WHO .. ": " .. #found .. " call sites where the port's numbers can diverge from Roc's (" .. join(counts, ", ") .. ")")
