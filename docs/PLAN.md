@@ -872,7 +872,7 @@ instances; a lambda never read; an open union with fewer tags; one with a
 payload the union lacks). Plants: the field rule removed fails the first
 test; closing every union, open or not, fails "near miss: an open union
 with fewer tags stays open". The cold review's plants (each fails its
-test): settle's keep-already-closed guard, the Call fallback, the
+test): node_type's keep-already-closed guard, the Call fallback, the
 last-first order, close's `inside` filter and unions_reached's walk into
 the declared types it names.
 

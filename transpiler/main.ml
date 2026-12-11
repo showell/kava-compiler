@@ -135,7 +135,9 @@ let run ~flat_path ~types_path ~port_folder ~hand_folder ~roc_version ~out_folde
         let own_aliases m = List.map snd (Translate.record_aliases m) in
         let local_records =
           Local_records.name_types names ~types:index ~declared:(visible named_module !declared_so_far)
-            ~known_shapes:(own_aliases named_module @ List.concat_map (fun (_, m, _, _) -> if m == whole then [] else own_aliases m) read)
+            ~known_shapes:
+              (own_aliases named_module
+              @ List.concat_map (fun (_, (m : Syntax.roc_module), _, _) -> if m.module_name = named_module.module_name then [] else own_aliases m) read)
             ~pairs named_module
         in
         declared_so_far := !declared_so_far @ Equality.declared_types [ { named_module with type_declarations = local_records } ];

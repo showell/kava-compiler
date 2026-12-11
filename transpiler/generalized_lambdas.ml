@@ -98,7 +98,7 @@ let payload_types ctx t tag =
 
 (* The checked type at [span], or [t] in its place when the checked one is
    generalized: the type the node has from here on. *)
-let settle ctx category (span : Span.t option) (t : Checked_type.t option) =
+let node_type ctx category (span : Span.t option) (t : Checked_type.t option) =
   let found = Option.bind span (fun s -> (if category = Checked_types.Expression then Checked_types.expression_type else Checked_types.pattern_type) ctx.index s) in
   match (found, t, span) with
   | Some f, _, _ when not (is_generalized f) -> Some f
@@ -118,7 +118,7 @@ let settle ctx category (span : Span.t option) (t : Checked_type.t option) =
 let bool = Some (Checked_type.Named "Bool")
 
 let rec pattern ctx env (t : Checked_type.t option) (p : pattern) =
-  let t = settle ctx Checked_types.Pattern p.span t in
+  let t = node_type ctx Checked_types.Pattern p.span t in
   match p.shape with
   | Binding n -> Hashtbl.replace env n t
   | Tag_pattern { tag; payloads } -> (
@@ -134,73 +134,73 @@ let rec pattern ctx env (t : Checked_type.t option) (p : pattern) =
   | Wildcard | Character_pattern _ | String_pattern _ | Unread_pattern _ -> ()
 
 and expression ctx env (expected : Checked_type.t option) (e : expression) : Checked_type.t option =
-  let ex = expression ctx env in
+  let type_of = expression ctx env in
   let typed =
     match e.shape with
     | Variable { qualifier = None; base } when Hashtbl.mem env base -> Hashtbl.find env base
-    | Field_access { record; field } -> field_type ctx (ex None record) field
+    | Field_access { record; field } -> field_type ctx (type_of None record) field
     | Binary { operator = Equal | Not_equal | Less | Less_or_equal | Greater | Greater_or_equal; left; right } ->
-      let l = ex None left in
-      let r = ex l right in
-      if l = None && r <> None then ignore (ex r left);
+      let l = type_of None left in
+      let r = type_of l right in
+      if l = None && r <> None then ignore (type_of r left);
       bool
-    | Binary { operator = And | Or; left; right } -> ignore (ex bool left); ignore (ex bool right); bool
+    | Binary { operator = And | Or; left; right } -> ignore (type_of bool left); ignore (type_of bool right); bool
     | Binary { operator = Plus | Minus | Times; left; right } ->
-      let l = ex expected left in
-      let r = ex (if l = None then expected else l) right in
-      if l = None && r <> None then ex r left else l
-    | Binary { operator = Default_on_error; left; right } -> ignore (ex None left); ex expected right
-    | Not x -> ignore (ex bool x); bool
-    | Parenthesized x -> ex expected x
+      let l = type_of expected left in
+      let r = type_of (if l = None then expected else l) right in
+      if l = None && r <> None then type_of r left else l
+    | Binary { operator = Default_on_error; left; right } -> ignore (type_of None left); type_of expected right
+    | Not x -> ignore (type_of bool x); bool
+    | Parenthesized x -> type_of expected x
     | Tag _ -> expected
     | Call { callee = { shape = Tag tag; _ }; arguments } ->
       (match payload_types ctx expected tag with
-       | Some ps when List.length ps = List.length arguments -> List.iter2 (fun p a -> ignore (ex (Some p) a)) ps arguments
-       | _ -> List.iter (fun a -> ignore (ex None a)) arguments);
+       | Some ps when List.length ps = List.length arguments -> List.iter2 (fun p a -> ignore (type_of (Some p) a)) ps arguments
+       | _ -> List.iter (fun a -> ignore (type_of None a)) arguments);
       expected
     | Call { callee; arguments } -> (
-      match ex None callee with
+      match type_of None callee with
       | Some (Function { parameters; result }) when List.length parameters = List.length arguments ->
-        List.iter2 (fun p a -> ignore (ex (Some p) a)) parameters arguments;
+        List.iter2 (fun p a -> ignore (type_of (Some p) a)) parameters arguments;
         Some result
       | _ -> (
         (* A call of another generalized lambda: its read is this instance. *)
-        let types = List.map (ex None) arguments in
+        let types = List.map (type_of None) arguments in
         match (callee.shape, expected) with
         | Variable { qualifier = None; _ }, Some result when List.for_all Option.is_some types ->
-          ignore (settle ctx Checked_types.Expression callee.span (Some (Checked_type.Function { parameters = List.filter_map Fun.id types; result })));
+          ignore (node_type ctx Checked_types.Expression callee.span (Some (Checked_type.Function { parameters = List.filter_map Fun.id types; result })));
           expected
         | _ -> None))
-    | Method_call { receiver; arguments; _ } -> ignore (ex None receiver); List.iter (fun a -> ignore (ex None a)) arguments; None
+    | Method_call { receiver; arguments; _ } -> ignore (type_of None receiver); List.iter (fun a -> ignore (type_of None a)) arguments; None
     | Record { base = Some b; fields } ->
-      let t = ex None b in
-      List.iter (fun f -> ignore (ex (field_type ctx t f.label) f.value)) fields;
+      let t = type_of None b in
+      List.iter (fun f -> ignore (type_of (field_type ctx t f.label) f.value)) fields;
       t
     | Record { base = None; fields } ->
-      List.iter (fun f -> ignore (ex (field_type ctx expected f.label) f.value)) fields;
+      List.iter (fun f -> ignore (type_of (field_type ctx expected f.label) f.value)) fields;
       expected
     | If { condition; then_branch; else_branch } ->
-      ignore (ex bool condition);
-      let t = ex expected then_branch in
+      ignore (type_of bool condition);
+      let t = type_of expected then_branch in
       let expected = if expected = None then t else expected in
-      Option.iter (fun x -> ignore (ex expected x)) else_branch;
+      Option.iter (fun x -> ignore (type_of expected x)) else_branch;
       expected
     | Match { scrutinee; branches } ->
-      let s = ex None scrutinee in
+      let s = type_of None scrutinee in
       List.fold_left
         (fun expected (b : branch) ->
           pattern ctx env s b.pattern;
-          Option.iter (fun g -> ignore (ex bool g)) b.guard;
-          let t = ex expected b.body in
+          Option.iter (fun g -> ignore (type_of bool g)) b.guard;
+          let t = type_of expected b.body in
           if expected = None then t else expected)
         expected branches
     | Block statements -> block ctx env expected statements
-    | Try_or_return x | Return_expression x | Crash x | Negate x -> ignore (ex None x); None
-    | List_literal items | Tuple items -> List.iter (fun x -> ignore (ex None x)) items; None
-    | String_literal parts -> List.iter (function Interpolation x -> ignore (ex None x) | Text _ -> ()) parts; None
+    | Try_or_return x | Return_expression x | Crash x | Negate x -> ignore (type_of None x); None
+    | List_literal items | Tuple items -> List.iter (fun x -> ignore (type_of None x)) items; None
+    | String_literal parts -> List.iter (function Interpolation x -> ignore (type_of None x) | Text _ -> ()) parts; None
     | Lambda _ | Variable _ | Integer _ | Fraction _ | Character _ | Unread _ -> None
   in
-  settle ctx Checked_types.Expression e.span typed
+  node_type ctx Checked_types.Expression e.span typed
 
 and block ctx env expected statements =
   match statements with
@@ -242,8 +242,8 @@ let retype_lambda ctx refusals ~name ~(binder : pattern) ~(lambda : expression) 
       let env = Hashtbl.create 8 in
       List.iter2 (fun t p -> pattern ctx env (Some t) p) types parameters;
       ignore (expression ctx env (Some result) body);
-      ignore (settle ctx Checked_types.Expression lambda.span (Some instance));
-      ignore (settle ctx Checked_types.Pattern binder.span (Some instance))
+      ignore (node_type ctx Checked_types.Expression lambda.span (Some instance));
+      ignore (node_type ctx Checked_types.Pattern binder.span (Some instance))
     | [ Some t ] -> refuse ("its reads' type " ^ Checked_type.to_string t ^ " is no closed function of its arity")
     | [ None ] -> refuse "a read of it has no checked type"
     | many ->
