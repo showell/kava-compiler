@@ -21,15 +21,20 @@ app [main!] {
 # repository's tools/roc_build.shale and takes it away), so the header's
 # paths are relative to that folder.
 #
-# **THE STEPS ARE KavaProgram.read's, WRITTEN AGAIN HERE.** The gate holds
-# them to it: each refusal printed here is the program's `kava strip`
-# refusal, byte for byte, and every program kava strips gives a `Found`
-# (scripts/middle_oracles_gate.shale).
+# **THE STEPS ARE KavaProgram.read's, WRITTEN AGAIN HERE,** so each run
+# also calls KavaProgram.read itself and crashes unless the two agree
+# (`checked_against_read`): a program read accepts has this Found, exactly
+# read's `found`; a program the steps refuse is refused by read with the
+# same fault. A program read refuses after `found_in` is the one case it
+# can't check: its Found is the steps' alone. The lasting cure is one
+# prefix function in kava that read itself calls (docs/MIDDLE.md, section
+# 3).
 import pf.Echo
 import js.Lexer
 import kava.KavaBindings
 import kava.KavaOwnership
 import kava.KavaOwnershipExpects
+import kava.KavaProgram
 import kava.KavaReader
 import kava.KavaRules
 import kava.KavaTokens
@@ -69,7 +74,7 @@ main! = |arguments| match arguments.get(0) {
 ## refusal's line or its `Found`'s sections.
 oracle_lines : Str, Str -> Str
 oracle_lines = |file, text| {
-	body = match found_of(file, text) {
+	body = match checked_against_read(file, text, found_of(file, text)) {
 		Ok(found) => found_lines(found)
 		Err(refusal) => refusal_line(refusal)
 	}
@@ -94,6 +99,32 @@ found_of = |file, text| {
 	at_step(KavaRules.searches_held(bindings), Searches)?
 	at_step(KavaRules.builtins_kept(bindings), Builtins)?
 	at_step(KavaOwnership.found_in(reader, tree), Found)
+}
+
+## The steps' answer, once KavaProgram.read, as kava's strip and checked
+## modes call it, agrees with it; a disagreement crashes, since the steps
+## would no longer be kava's.
+checked_against_read : Str, Str, Try(KavaOwnership.Found, Refusal) -> Try(KavaOwnership.Found, Refusal)
+checked_against_read = |file, text, stepped| {
+	read = KavaProgram.read({ file, text, claims: Checked, additions: EnforcedOnly })
+	match (stepped, read) {
+		(Ok(found), Ok(program)) => {
+			if found != program.found {
+				crash "FoundLines: ${file}: the steps' Found is not KavaProgram.read's"
+			}
+			stepped
+		}
+		(Ok(_), Err(_)) => stepped
+		(Err(refusal), Ok(_)) => {
+			crash "FoundLines: ${file}: the steps refuse at ${step_word(refusal.step)}, but KavaProgram.read accepts it"
+		}
+		(Err(refusal), Err(fault)) => {
+			if refusal.fault != fault {
+				crash "FoundLines: ${file}: the steps refuse at ${step_word(refusal.step)} with another fault than KavaProgram.read's: ${refusal.fault.why} / ${fault.why}"
+			}
+			stepped
+		}
+	}
 }
 
 ## A step's answer, its fault named by the step.

@@ -9,21 +9,25 @@
 --
 -- It runs only when asked: when kava/roc, the front end, the corpus or the
 -- printer has moved and the oracles should follow (gates.shale's middle
--- freshness line says when, and the gate fails on a printer edited since).
+-- freshness line says when; the gate fails on a printer committed since).
 -- It takes a few minutes: a Roc build of kava and of the printer when the
 -- shared build cache holds none of these sources, then three runs for each
 -- program of the corpus.
 --
 -- It reads roc-js-interpreter's checkout at the `repos:` mount, as it
 -- stands, and refuses one with uncommitted changes to anything the oracles
--- depend on (WATCHED and SOURCES below), since the manifest names a commit.
+-- depend on (WATCHED and SOURCES below), since the manifest names a commit;
+-- it refuses a printer with uncommitted changes too, since the manifest
+-- names the committed printer by its hash.
 -- kava is built by that repository's own tools/roc_build.shale, as
 -- scripts/refresh_oracles.shale builds it. The printer imports kava's
 -- package by path (docs/PLAN.md, "Oracles for later layers"); since
 -- tools/roc_build.shale builds only an app under that repository's root,
 -- the printer is copied to its STAGE folder (untracked, outside every
--- watched path), built there by the same script, and the copy taken away
--- however the build ends.
+-- watched path, and in that repository's .gitignore), built there by the
+-- same script, and the copy taken away when the build ends (a stop the
+-- run can't catch, a budget's or a kill, leaves it: the next run refuses
+-- to start until it is taken away).
 --
 -- What it writes (oracles/README.md says the layout), under PROGRAMS, for
 -- each `.kava` file git tracks in SOURCES' folders (subfolders included),
@@ -39,8 +43,10 @@
 --   end stops the refresh;
 -- - `<path>.found`, the printer's `kava-found 1` oracle on the program's
 --   text, its file named as kava's is: the ownership rules' Found, or the
---   first refusal up to them and its step. The printer exits 0 for both;
---   any other end stops the refresh.
+--   first refusal up to them and its step. The printer exits 0 for both,
+--   and crashes when its steps disagree with KavaProgram.read
+--   (FoundLines.roc's header); any other end, or an oracle that doesn't
+--   hold the format (scripts/found_format.shale), stops the refresh.
 --
 -- And MANIFEST, beside PROGRAMS: the commit, the kava build's key, the
 -- printer's build key and its git hash (which the gate holds the committed
@@ -49,6 +55,8 @@
 -- digest of PROGRAMS (driver/oracle_digest.exe, which the gate checks), the
 -- watched files and the source folders.
 
+use("./found_format.shale")
+
 const WHO = "scripts/refresh_middle_oracles.shale"
 const SOURCE = "repos:roc-js-interpreter"
 const PROGRAMS = "oracles/middle/programs"
@@ -56,9 +64,10 @@ const MANIFEST = "oracles/middle/MANIFEST"
 const WANT = "kava: roc-js-interpreter's KavaScript front end, built by its own script"
 const WANT_FOUND = "found-lines: the kava-found 1 printer, built by roc-js-interpreter's script"
 -- The files the oracles are written by: all of kava's Roc, the front end
--- it reads through, and the pinned Roc. A change to any of them may move an
+-- it reads through, the platform kava and the printer run on, and the
+-- pinned Roc. A change to any of them may move an
 -- output, so the gates' freshness line watches them.
-const WATCHED = {"kava/roc", "js/roc", "roc-version"}
+const WATCHED = {"kava/roc", "js/roc", "native/platform", "roc-version"}
 -- The corpus: every `.kava` git tracks under each folder, subfolders
 -- included (docs/MIDDLE.md, section 3). kava/tests/drafts' programs are
 -- refused in every mode of kava's command, so they come in as refusals.
@@ -71,9 +80,6 @@ const MODES = {"strip", "checked"}
 -- staged in to be built.
 const PRINTER = "oracles/roc/FoundLines.roc"
 const STAGE = "kava-compiler-oracles"
--- The steps a `kava-found 1` refusal names, in KavaProgram.read's order
--- (docs/MIDDLE.md, section 3).
-const FOUND_STEPS = {"tokens", "reader", "claims", "ghosts", "tree", "expects", "defaults", "math", "searches", "builtins", "found"}
 -- A piece of a program passed as one argument: under the 131,072 bytes
 -- Linux allows one (kava joins the pieces back).
 const PIECE = 120000
@@ -132,13 +138,6 @@ function built_printer()
   return b.value
 end
 
--- The step a `kava-found 1` oracle's refusal names, or "" for a Found.
-function refused_step(out, p)
-  local ls = lines(out)
-  if ls[1] ~= "kava-found 1" or ls[2] == nil then fail(WHO .. ": found-lines " .. p .. " printed no `kava-found 1` oracle: " .. sub(out, 1, 400)) end
-  if starts_with(ls[2], "refused\t") then return split(ls[2], "\t")[2] end
-  return ""
-end
 
 function main()
   if not exists(SOURCE .. "/roc-version") then fail(WHO .. ": no roc-js-interpreter checkout at " .. SOURCE) end
@@ -147,6 +146,8 @@ function main()
   for f in SOURCES do push(dirty_args, f) end
   local dirty = git_out(dirty_args)
   if dirty ~= "" then fail(WHO .. ": roc-js-interpreter has uncommitted changes the oracles would read:\n" .. dirty) end
+  local printer_dirty = trim(must(run({"git", "status", "--porcelain", "--", PRINTER}, {timeout_ms = 10000, tail = 5})).out)
+  if printer_dirty ~= "" then fail(WHO .. ": " .. PRINTER .. " has uncommitted changes; the MANIFEST names the committed printer, so commit it first") end
   local commit = git_out({"rev-parse", "HEAD"})
   local branch = git_out({"rev-parse", "--abbrev-ref", "HEAD"})
 
@@ -193,14 +194,8 @@ function main()
       if f.ended ~= "exit" or f.code ~= 0 then
         fail(WHO .. ": found-lines " .. p .. " ended " .. f.ended .. " " .. get(f, "code", "") .. ": " .. sub(f.out, 1, 2000))
       end
-      local step = refused_step(f.out, p)
-      if step == "" then
-        found = found + 1
-      elseif has_key(refused_at, step) then
-        refused_at[step] = refused_at[step] + 1
-      else
-        fail(WHO .. ": found-lines " .. p .. " names a step this script doesn't know: " .. step)
-      end
+      local step = found_oracle_step(f.out, WHO .. ": found-lines " .. p)
+      if step == "" then found = found + 1 else refused_at[step] = refused_at[step] + 1 end
       replace(at .. ".found", f.out)
       files = files + 1
       yield()

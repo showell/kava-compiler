@@ -1,0 +1,44 @@
+-- scripts/found_format.shale: the `kava-found 1` format (docs/MIDDLE.md,
+-- section 3) read back, the one home of it for the refresh
+-- (scripts/refresh_middle_oracles.shale, before it writes an oracle) and
+-- the gate (scripts/middle_oracles_gate.shale, on every oracle written). A
+-- library: `use("./found_format.shale")`.
+
+-- The steps a refusal names, in KavaProgram.read's order.
+const FOUND_STEPS = {"tokens", "reader", "claims", "ghosts", "tree", "expects", "defaults", "math", "searches", "builtins", "found"}
+
+-- A Found's sections in order: heading, item word, an item line's fields.
+const FOUND_SECTIONS = {{"moves", "move", 4}, {"appends", "append", 8}, {"takes", "take", 4}, {"take-calls", "take-call", 4}}
+
+-- The step oracle `text` (of `where`) refuses at, or "" for a Found; text
+-- that doesn't hold the format stops the run, naming its first wrong line:
+-- a refusal is one line of five fields, a step of FOUND_STEPS; a Found is
+-- the four sections in order, each count its items' lines, numbered 0 to
+-- n-1, each item's fields as many as the format's.
+function found_oracle_step(text, where)
+  local bad = where .. ": not a `kava-found 1` oracle: "
+  if not ends_with(text, "\n") then fail(bad .. "it doesn't end a line") end
+  local ls = lines(text)
+  if ls[1] ~= "kava-found 1" or #ls < 2 then fail(bad .. "no header") end
+  if starts_with(ls[2], "refused\t") then
+    local parts = split(ls[2], "\t")
+    if #ls ~= 2 or #parts ~= 5 then fail(bad .. "a refusal is one line of five fields") end
+    for s in FOUND_STEPS do
+      if s == parts[2] then return s end
+    end
+    fail(bad .. "no step of the format: " .. parts[2])
+  end
+  local at = 2
+  for section in FOUND_SECTIONS do
+    local head = split(get(ls, at, ""), "\t")
+    if head[1] ~= section[1] or #head ~= 2 or parse_int(head[2]) == nil then fail(bad .. "line " .. at .. " is no `" .. section[1] .. "` heading") end
+    at = at + 1
+    for i = 0, parse_int(head[2]) - 1 do
+      local item = split(get(ls, at, ""), "\t")
+      if item[1] ~= section[2] or #item ~= section[3] or item[2] ~= tostring(i) then fail(bad .. "line " .. at .. " is not `" .. section[2] .. "` " .. i .. " of " .. section[3] .. " fields") end
+      at = at + 1
+    end
+  end
+  if at ~= #ls + 1 then fail(bad .. "lines past its take-calls section") end
+  return ""
+end

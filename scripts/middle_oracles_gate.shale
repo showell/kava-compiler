@@ -1,7 +1,8 @@
 -- budget: steps=800000000 reads=50000 read_bytes=1073741824 arena_bytes=1073741824
+-- (reads: about 28k for 1534 programs, so it needs raising near 2.5k)
 -- scripts/middle_oracles_gate.shale: gate 3's checks of the middle layers'
--- oracles (oracles/middle/, written by scripts/refresh_middle_oracles.shale),
--- which no OCaml is compared with yet. gates.shale runs it; from the
+-- oracles (oracles/middle/, written by scripts/refresh_middle_oracles.shale).
+-- gates.shale runs it; from the
 -- repository's root:
 --
 --   shale scripts/middle_oracles_gate.shale
@@ -20,19 +21,27 @@
 -- - counts: the programs, per mode the JavaScript outputs and the
 --   refusals, and the `kava-found 1` oracles (Found, and refused per step)
 --   are the MANIFEST's counts; every program has exactly one output a mode
---   and one `.found`, and every output its program;
+--   and one `.found`, and every output its program; every `.found` holds
+--   the format (scripts/found_format.shale: a refusal's one line, or the
+--   four sections in order, each count its numbered items);
 -- - found printer: oracles/roc/FoundLines.roc is the printer the MANIFEST's
 --   `printer` line names by its git hash, so the `.found` oracles are its
 --   output, not an older printer's;
--- - found agrees with kava: the printer writes KavaProgram.read's steps up
---   to found_in again (FoundLines.roc's header), so each `.found` refusal
---   is, rebuilt as `kava: <why> (line <n>, column <n>)`, its program's
+-- - found agrees with kava strip: each `.found` refusal, rebuilt as
+--   `kava: <why> (line <n>, column <n>)`, is its program's
 --   `.strip.refusal` byte for byte, and every program kava strips has a
---   Found. This holds the printer's steps and their order to kava's own.
+--   Found. What this can't see, the printer checks as it runs (its
+--   header): a Found of a program KavaProgram.read accepts is read's own
+--   `found`, and a refusal is read's. Neither can check the Found of a
+--   program kava refuses after found_in: that one is the printer's steps'
+--   alone, a copy of read's (docs/MIDDLE.md, section 3).
 --
--- Then the freshness line, which never fails: whether kava/roc, js/roc,
--- roc-version or a corpus folder differs between the MANIFEST's commit and
+-- Then the freshness line, which never fails: whether a watched folder
+-- (the MANIFEST's: kava/roc, js/roc, native/platform, roc-version) or a
+-- corpus folder differs between the MANIFEST's commit and
 -- roc-js-interpreter's local master.
+
+use("./found_format.shale")
 
 const WHO = "scripts/middle_oracles_gate.shale"
 const SOURCE = "repos:roc-js-interpreter"
@@ -42,9 +51,8 @@ const REFUSED = "kava/tests/refused"
 const MODES = {"strip", "checked"}
 const MARK = "// refused: "
 const PRINTER = "oracles/roc/FoundLines.roc"
--- The steps a `kava-found 1` refusal names (docs/MIDDLE.md, section 3), and
--- those of them that are U3's.
-const FOUND_STEPS = {"tokens", "reader", "claims", "ghosts", "tree", "expects", "defaults", "math", "searches", "builtins", "found"}
+-- The steps of a `kava-found 1` refusal that are U3's (the format's steps
+-- are scripts/found_format.shale's FOUND_STEPS).
 const U3_STEPS = {tree = true, expects = true, found = true}
 
 -- The MANIFEST's one-value line [name].
@@ -75,20 +83,6 @@ function manifest_refused_at(step)
   end
   fail(WHO .. ": " .. MANIFEST .. " has no found-refused line for " .. step)
   return nil
-end
-
--- The step a `kava-found 1` oracle's refusal names, or "" for a Found; an
--- oracle of neither shape fails.
-function refused_step(p)
-  local ls = lines(read(p))
-  if ls[1] ~= "kava-found 1" or ls[2] == nil then fail(WHO .. ": 3 middle found: " .. p .. " is no `kava-found 1` oracle") end
-  if starts_with(ls[2], "refused\t") then
-    local parts = split(ls[2], "\t")
-    if #parts ~= 5 or #ls ~= 2 then fail(WHO .. ": 3 middle found: " .. p .. "'s refusal is not one line of five fields") end
-    return parts[2]
-  end
-  if not starts_with(ls[2], "moves\t") then fail(WHO .. ": 3 middle found: " .. p .. " is neither a refusal nor a Found") end
-  return ""
 end
 
 function check_digest()
@@ -136,6 +130,8 @@ function check_refusals()
   return nil
 end
 
+-- The counts; it gives each `.found` oracle's step ("" for a Found), by
+-- its path, for check_found_agrees.
 function check_counts()
   local programs = {}
   local outputs = {}
@@ -154,18 +150,14 @@ function check_counts()
   local refused_at = {}
   for s in FOUND_STEPS do refused_at[s] = 0 end
   local found_seen = {}
+  local steps = {}
   for f in founds do
     local program = sub(f, 1, #f - #".found")
     if not has_key(programs, program) then fail(WHO .. ": 3 middle counts: " .. f .. " is no program's oracle") end
     found_seen[program] = true
-    local step = refused_step(f)
-    if step == "" then
-      found = found + 1
-    elseif has_key(refused_at, step) then
-      refused_at[step] = refused_at[step] + 1
-    else
-      fail(WHO .. ": 3 middle counts: " .. f .. " names no step of the format: " .. step)
-    end
+    local step = found_oracle_step(read(f), WHO .. ": 3 middle counts: " .. f)
+    steps[f] = step
+    if step == "" then found = found + 1 else refused_at[step] = refused_at[step] + 1 end
   end
   local counts = {}
   for mode in MODES do
@@ -210,8 +202,8 @@ function check_counts()
     if tostring(refused_at[s]) ~= manifest_refused_at(s) then fail(WHO .. ": 3 middle counts: " .. refused_at[s] .. " oracles refused at " .. s .. ", but " .. MANIFEST .. " says " .. manifest_refused_at(s)) end
   end
   push(said, "found " .. found .. ", " .. (#founds - found) .. " refused")
-  print("ok   3 middle counts: " .. n .. " programs; " .. join(said, "; ") .. ", as " .. MANIFEST .. " says")
-  return nil
+  print("ok   3 middle counts: " .. n .. " programs; " .. join(said, "; ") .. ", as " .. MANIFEST .. " says; each .found holds the format")
+  return steps
 end
 
 -- The committed printer is the one that wrote the `.found` oracles.
@@ -231,19 +223,18 @@ function check_found_printer()
 end
 
 -- Each `.found` refusal is its program's strip refusal, and each program
--- kava strips has a Found: the printer's steps are kava's.
-function check_found_agrees()
+-- kava strips has a Found; `steps` is check_counts' answer.
+function check_found_agrees(steps)
   local wrong = {}
   local refused = 0
   local u3 = 0
   local stated_u3 = 0
   local stripped = 0
-  for f in sort(glob(PROGRAMS .. "/**/*.kava.found")) do
+  for f in sort(keys(steps)) do
     local program = sub(f, 1, #f - #".found")
-    local ls = lines(read(f))
-    if starts_with(ls[2], "refused\t") then
+    if steps[f] ~= "" then
       refused = refused + 1
-      local parts = split(ls[2], "\t")
+      local parts = split(lines(read(f))[2], "\t")
       local want = "kava: " .. parts[5] .. " (line " .. parts[3] .. ", column " .. parts[4] .. ")\n"
       local strip = program .. ".strip.refusal"
       if not exists(strip) then
@@ -261,9 +252,9 @@ function check_found_agrees()
   end
   if #wrong > 0 then
     for w in take(wrong, 10) do print(w) end
-    fail(WHO .. ": 3 middle found agrees with kava: " .. #wrong .. " .found oracles disagree with kava strip")
+    fail(WHO .. ": 3 middle found agrees with kava strip: " .. #wrong .. " .found oracles disagree with kava strip")
   end
-  print("ok   3 middle found agrees with kava: " .. refused .. " refusals each kava strip's, byte for byte (" .. u3 .. " U3's, " .. stated_u3 .. " of them stated in " .. REFUSED .. "); " .. stripped .. " programs kava strips, each a Found")
+  print("ok   3 middle found agrees with kava strip: " .. refused .. " refusals each kava strip's, byte for byte (" .. u3 .. " U3's, " .. stated_u3 .. " of them stated in " .. REFUSED .. "); " .. stripped .. " programs kava strips, each a Found")
   return nil
 end
 
@@ -291,7 +282,7 @@ end
 
 check_digest()
 check_refusals()
-check_counts()
+local steps = check_counts()
 check_found_printer()
-check_found_agrees()
+check_found_agrees(steps)
 freshness()
