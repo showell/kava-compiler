@@ -333,7 +333,7 @@ let close_by_annotation ctx ~module_name (d : definition) =
 (* The pass's one entry: every generalized lambda bound to a name in
    [definitions], typed from its reads, then each annotated definition's
    open unions closed by its annotation, written into [index]. *)
-let retype ?(module_name = "") ~index ~declared refusals (definitions : definition list) =
+let retype ~module_name ~index ~declared refusals (definitions : definition list) =
   let ctx = { index; declared } in
   (* A block's lambdas last first: a lambda read inside a later one gets
      its instance from the later one's typed body. *)

@@ -979,7 +979,7 @@ let () =
     let index = lambda_index (open_types reads_types) in
     let refusals = Refusal.collector () in
     let definition = { definition_span = None; definition_name = "f"; annotation = None; definition_value = generalized_block ~reads } in
-    Generalized_lambdas.retype ~index ~declared:(Equality.declared_types [ use_module ]) refusals [ definition ];
+    Generalized_lambdas.retype ~module_name:"S" ~index ~declared:(Equality.declared_types [ use_module ]) refusals [ definition ];
     (index, Refusal.all refusals)
   in
   let line_span line = { Span.start = { line; column = 1 }; stop = { line; column = 2 } } in
