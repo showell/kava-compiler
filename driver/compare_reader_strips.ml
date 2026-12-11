@@ -19,7 +19,10 @@
      (or is, once the conversions the type rules prove are erased);
    - later layer: the reader reads the program and the oracle is a refusal,
      which a layer after the reader makes (ownership, the rules, typing,
-     cost: U3 to U6), never compared;
+     cost: U3 to U6), never compared. Its limit is inherent: a reader that
+     wrongly accepts what kava's reader refuses lands here too, since the
+     driver can't tell from the oracle's refusal which layer made it; only the later layers' own compares,
+     as they are written, can tell the two apart;
    - later edits: the reader's strip text differs from the oracle's only on
      lines where it calls what only a later layer writes in strip mode: one
      of kava's own functions (KavaTypingShapes.reserved: the conversions and

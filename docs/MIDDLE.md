@@ -296,10 +296,9 @@ equality of Lexer.TokenKind meets the hand lexer's `Template_head`, of two
 payloads where the Roc's has one (cut_over_shapes).
 
 **The U1+U2 unit after the middle-u12c lane: written, built, checked,
-compared.** With roc-js-interpreter's `kava-lifts-3` branch (two Roc lifts
-waiting for the owner's merge, below), the probe writes all 17 modules
-with no refusal (`shale scripts/probe_kava.shale
-source=build:lanes/kava-lifts-3`); they build with the support library and
+compared.** With two Roc lifts (below, merged in roc-js-interpreter at
+daea8e2b), the probe writes all 17 modules with no refusal (`shale
+scripts/probe_kava.shale`); they build with the support library and
 the hand front end; the names check holds 5506 reads with 0 mismatches,
 the Can check on (roc-types format 2), and the fault-order check 2923
 constructs, 0 unordered. The unit is committed in `generated/`, its entries
@@ -345,11 +344,11 @@ plant (the lane's commits say each):
   after those it imports, ties alphabetical), so a full run of generated/
   and the probe agree on which module owns a shape.
 
-The Roc lifts, waiting in `kava-lifts-3` (roc check only): `KavaTypes.Alias`
-names the alias record once, for KavaState.State's `aliases` and
-KavaTypingAliases (which held it twice, inline and declared); KavaReader
-imports KavaReaderSyntax, whose `Stop` its `AtStatementEnd` is. Until they
-merge, the probe and gate 4 need `source=build:lanes/kava-lifts-3`.
+The Roc lifts, merged in roc-js-interpreter at daea8e2b (the middle
+oracles' refresh): `KavaTypes.Alias` names the alias record once, for
+KavaState.State's `aliases` and KavaTypingAliases (which held it twice,
+inline and declared); KavaReader imports KavaReaderSyntax, whose `Stop`
+its `AtStatementEnd` is.
 
 **The end-to-end compare** (gates.shale, gate 3's reader strips;
 docs/GATES.md): the transpiled reader on all 1534 programs of
@@ -357,7 +356,10 @@ oracles/middle, its strip edits applied as strip mode applies them, against
 kava's `strip` output or refusal. 724 of 1534 match byte for byte (667
 strip texts, 57 refusals); 37 more match once the conversions the type
 rules prove are erased; 712 are refused by a later layer (the reader reads
-them; U3 to U6 refuse); 61 differ only on lines that call another later
+them; U3 to U6 refuse), a kind that by its nature can't catch a reader
+that wrongly accepts what kava's reader refuses, since the driver can't
+tell from a refusal which layer made it (the later layers' compares will, as they are
+written); 61 differ only on lines that call another later
 layer's strip edits (divisions, wraps, the search, `.take`, and the
 `$kava_take` helper), every other line compared; 0 differ. It costs about 1 s
 (0.9 s CPU).

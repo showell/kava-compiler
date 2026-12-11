@@ -206,7 +206,10 @@ overlapping) differs before any kind is chosen. The reader is the middle's
 first layer, so the driver puts each other program in one kind, every one
 counted: a match; a match once the conversions the type
 rules prove are erased (U5 writes those); refused by a later layer (the
-oracle refuses what the reader reads: U3 to U6), not compared; differs only
+oracle refuses what the reader reads: U3 to U6), not compared, and by its
+nature unable to catch a reader that wrongly accepts what kava's reader
+refuses (the driver can't tell from a refusal which layer made it; the later
+layers' compares will); differs only
 on lines calling a later layer's other strip edits (a division, a wrap,
 kava's search or `.take(`, which only U3 and U5 write, plus the
 `$kava_take` helper strip mode appends: the driver checks the two texts
