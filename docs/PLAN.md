@@ -155,6 +155,13 @@ with a value Roc would not give. `docs/builtins.md` has the details.
 
 ### One rule for OCaml names
 
+**Superseded (the delete-model branch, 2026-12-11).** The rule below was
+the walk's model of the emitter's OCaml scoping. Its refusals are gone,
+except Var_shadows_var and the derived-equality rule; the names check
+("Checking the emitted OCaml") holds the output instead, and
+"Deleting the model" lists what went, each with its proving fixtures.
+What follows is kept as the record of what the walk used to refuse.
+
 Two Roc bindings can get one OCaml spelling: port/names.txt renames vars
 (`ParserBasics.State:$onward` and `$at` both go to `state`) and bare names,
 a var drops its `$`, a keyword takes a `_`, and the module's own `M.limit`
@@ -251,7 +258,7 @@ and `!` fail to type, so the build refuses it first (its near miss is
 kept). **The one-function rule** is test/test_emitted_names.ml: snippets
 translated while recording, parsed by compiler-libs' parser, every bare
 `Pexp_ident` and `Ppat_var` at a recorded offset (no typing needed).
-Not built yet: the deletions below (step 5).
+Step 5, the deletions, is done: see "Deleting the model" below.
 Differences from the design: no `Roc read of <node id>` resolved at check
 time; the table carries the Roc binding's node id directly. Qualified
 paths with no provenance (`Rlist.get`) pass unchecked: no local binder can
@@ -293,6 +300,9 @@ scoping differs from the walk, and why each is safe or fixed:
 scoping, with the fixtures (driver/name_fixtures.ml) that show the checker
 catches what it refused. A piece goes only once its fixtures are caught with
 it gone, one commit each; the corpus's .ml and .names stay byte-identical.
+**Done** (the delete-model branch): every row below is deleted, and
+main.exe refuses no capture at translate time; transpiled_trees.shale's
+names check is the only guard (docs/GATES.md).
 
 | piece | what it refused | proving fixtures |
 |---|---|---|
