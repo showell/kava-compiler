@@ -195,6 +195,11 @@ let run ~flat_path ~types_path ~port_folder ~hand_folder ~roc_version ~out_folde
       (List.map (fun (_, _, (final : Syntax.roc_module), _, _, _, _, _, _) -> final) prepared)
   in
   let finals = List.map (fun (_, _, final, _, _, _, _, _, _) -> final) prepared in
+  (* Generalized local lambdas (generalized_lambdas.ml): typed from their
+     reads, into each module's checked types, before anything translates. *)
+  List.iter
+    (fun (_, _, (final : Syntax.roc_module), _, _, _, _, refusals, index) -> Generalized_lambdas.retype ~index ~declared refusals final.definitions)
+    prepared;
   (* The string builders (string_builders.ml): decided for the run, first
      before the run's compared types are known, then again with them. *)
   let builders_for compared =

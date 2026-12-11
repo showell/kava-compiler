@@ -55,6 +55,7 @@ type kind =
   | Twin_of_cut_over of string  (** the cut-over type a declared record has the fields of *)
   | Private_name_bound of string  (** a file-level definition's name, which a pattern in the module binds too *)
   | Anonymous_type_in_tuple
+  | Generalized_lambda of string  (** why the pass (generalized_lambdas.ml) can't type it *)
 
 let place_text = function
   | In_type -> "a type"
@@ -118,6 +119,7 @@ let kind_text = function
   | Twin_of_cut_over cut_over -> "a record with the fields of the cut-over " ^ cut_over
   | Private_name_bound name -> "a pattern binding " ^ name ^ ", the name of a file-level definition of its module"
   | Anonymous_type_in_tuple -> "a record or union written inside a tuple type"
+  | Generalized_lambda why -> "a lambda bound to a name, which Roc generalizes, with no one instance: " ^ why
 
 let needed = function
   | Unread _ -> "a reading in transpiler/reader.ml for this node kind or arrangement"
@@ -167,6 +169,7 @@ let needed = function
   | Twin_of_cut_over _ -> "a `Type is Type` line in port/cut_over_shapes.txt, or a record of other fields"
   | Private_name_bound _ -> "none by design: one of the two renamed in the Roc, so an unqualified read names one definition"
   | Anonymous_type_in_tuple -> "a declared alias for it in the Roc, or the naming passes (anonymous_types.ml, local_records.ml) walking tuple items"
+  | Generalized_lambda _ -> "one closed instance type at its reads (generalized_lambdas.ml), or an annotation in the Roc"
 
 type t = {
   kind : kind;

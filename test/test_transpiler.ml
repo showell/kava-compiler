@@ -898,6 +898,54 @@ let () =
   Duplicate_unions.rename_checked merges checked_index;
   check "a merged union's checked uses are the earlier type"
     (Checked_types.expression_type checked_index a_span = Some (Checked_type.Named "P.parameter_hold"));
+  (* Generalized lambdas (generalized_lambdas.ml): `is_bound = |met| met.role
+     == Bound`, typed from its read's instance `S.Use -> Bool`. *)
+  let use_module =
+    module_with "S"
+      [ { type_declaration_span = None; named_for = None; type_name = "Use"; type_parameters = [];
+          definition = node (Type_record [ { field_name = "role"; field_type = node (Type_name "Role") } ]) };
+        union_decl "Role" [ "Read"; "Bound" ] ]
+  in
+  let lambda_index lines =
+    Checked_types.index
+      (List.map
+         (fun (line, category, text) ->
+           { Checked_types.category; tag = "test"; span = Some { Span.start = { line; column = 1 }; stop = { line; column = 2 } }; type_text = text })
+         lines)
+  in
+  let generalized_block ~reads =
+    let met_read = node ~line:4 (Variable { qualifier = None; base = "met" }) in
+    let role = node ~line:5 (Field_access { record = met_read; field = "role" }) in
+    let bound_tag = node ~line:6 (Tag "Bound") in
+    let lambda = node ~line:2 (Lambda { parameters = [ node ~line:3 (Binding "met") ]; body = node ~line:7 (Binary { operator = Equal; left = role; right = bound_tag }) }) in
+    let binder = node ~line:1 (Binding "is_bound") in
+    node (Block (node (Let { pattern = binder; bound = lambda }) :: List.map (fun line -> node (Expression_statement (node ~line (Variable { qualifier = None; base = "is_bound" })))) reads))
+  in
+  let open_types reads_types =
+    [ (1, Checked_types.Pattern, "{ role: [Bound, ..c], .. } -> Bool where [c.is_eq : c, c -> Bool]");
+      (5, Checked_types.Expression, "[Bound, ..c] where [c.is_eq : c, c -> Bool]");
+      (6, Checked_types.Expression, "[Bound, ..c] where [c.is_eq : c, c -> Bool]") ]
+    @ reads_types
+  in
+  let retyped ~reads reads_types =
+    let index = lambda_index (open_types reads_types) in
+    let refusals = Refusal.collector () in
+    let definition = { definition_span = None; definition_name = "f"; annotation = None; definition_value = generalized_block ~reads } in
+    Generalized_lambdas.retype ~index ~declared:(Equality.declared_types [ use_module ]) refusals [ definition ];
+    (index, Refusal.all refusals)
+  in
+  let line_span line = { Span.start = { line; column = 1 }; stop = { line; column = 2 } } in
+  let index, refused = retyped ~reads:[ 8; 9 ] [ (8, Checked_types.Expression, "S.Use -> Bool"); (9, Checked_types.Expression, "S.Use -> Bool") ] in
+  check "a generalized lambda's field and tag are typed from its reads' instance"
+    (refused = []
+     && Checked_types.expression_type index (line_span 5) = Some (Checked_type.Named "S.Role")
+     && Checked_types.expression_type index (line_span 6) = Some (Checked_type.Named "S.Role"));
+  let index, refused = retyped ~reads:[ 8; 9 ] [ (8, Checked_types.Expression, "S.Use -> Bool"); (9, Checked_types.Expression, "S.Other -> Bool") ] in
+  check "near miss: reads at two instances are refused, nothing rewritten"
+    ((match refused with [ { Refusal.kind = Refusal.Generalized_lambda _; _ } ] -> true | _ -> false)
+     && Generalized_lambdas.is_generalized (Option.get (Checked_types.expression_type index (line_span 6))));
+  let _, refused = retyped ~reads:[] [] in
+  check "near miss: a lambda never read is refused" (match refused with [ { Refusal.kind = Refusal.Generalized_lambda _; _ } ] -> true | _ -> false);
   (* `let rec` from the calls, not from names: kind_is_eq is inside token_kind_is_eq. *)
   let suffix_names = Equality.declared_types [ module_with "L" [ union_decl "Kind" [ "A"; "B" ]; union_decl "TokenKind" [ "C"; "D" ] ] ] in
   (match Equality.functions_text ~cut_over:[] ~from:(Equality.Module "L") plain_names suffix_names [ "L.Kind"; "L.TokenKind" ] with

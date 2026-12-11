@@ -67,6 +67,7 @@ every layer so far is cut over and the transpiler is parked (docs/PLAN.md,
 | `reachability.ml` | entry points, the cross-module graph |
 | `duplicate_unions.ml` | a declared union of an earlier module's union's shape (same tags, same payload types) is that union, in the run's order (the owner's rule, 2026-12-11) |
 | `anonymous_types.ml` | anonymous records and unions, named by place |
+| `generalized_lambdas.ml` | a lambda bound to a name, which Roc generalizes: its body's checked types closed from its reads' one instance (docs/PLAN.md, "Generalized local lambdas") |
 | `loops.ml` | `while` as a tail-recursive local function: analysis and rewrite |
 | `named_arguments.ml` | the record parameters that are labelled arguments, decided once for the run |
 | `totality.ml` | which functions never raise, decided once for the run; whether an operand may raise |

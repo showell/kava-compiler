@@ -818,6 +818,49 @@ regenerate the parser layer and Resolve into scratch:
   collector that skips a step, or a writer that wraps a raising call, fails
   one.
 
+## Generalized local lambdas (the middle-u12 branch, 2026-12-11)
+
+**The problem.** Roc generalizes a lambda bound to a name (`is_bound =
+|met| met.role == Bound`): its checked type, and the type of every node in
+its body, has open records (`{ role: [Bound, ..c], .. }`), open unions and
+constrained variables. No OCaml type is any of those, so the translation of
+each such node was refused (about 27 of the U1+U2 probe's 48).
+
+**The design: one pass, `generalized_lambdas.ml`, one entry
+(`Generalized_lambdas.retype`),** run by main.ml once a module after the
+types are named and before anything translates. It writes closed types
+into the module's checked types, so translate.ml has no rule of its own and
+reads only what it always read.
+
+1. *Which lambdas:* a `Let` binding a plain name to a lambda whose checked
+   type at the binder is generalized. A block's lambdas are taken last
+   first, so a lambda read inside a later one (`is_result = |met|
+   is_inside(met) and ...`) gets its instance from the later one's typed
+   body.
+2. *The instance:* every read of the name in the statements after it has
+   one closed function type of the lambda's arity. Refused
+   (`Refusal.Generalized_lambda`, at the lambda, nothing rewritten): no
+   read, two instances, an instance still generalized, or the name bound
+   again in the block.
+3. *The body,* from the parameters' instance types, by a few rules, each a
+   fact of Roc's typing: a field of a declared record (or a closed record
+   type) is its declared type; a tag takes the other operand's type in
+   `==`, `!=` and the orderings, else the type its place expects (a
+   branch's, the lambda's result, a record field's, a tag payload's); a
+   record update is its base's type; a match's patterns are the
+   scrutinee's, their payloads the union's payload types; `and`, `or` and
+   `!` are Bool; a call's arguments are its callee's parameters, and a
+   call of another generalized lambda with typed arguments is that lambda's
+   instance.
+4. *What can't be proven is left:* a node no rule types (a method call on
+   a generalized receiver, a number of a constrained type) keeps its
+   checked type, and translate.ml refuses it where it is, as before. A node
+   whose checked type is already closed is never changed.
+
+Tested in test/test_transpiler.ml beside two near misses (reads at two
+instances; a lambda never read). Plant: the field rule removed fails the
+first test.
+
 ## Handoff: pass 3 done (the pass-options-2 branch, 2026-12-11)
 
 **Pass 3 now does three things**, decided once a run and consulted by
