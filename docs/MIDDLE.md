@@ -295,6 +295,12 @@ Roc` in KavaTokens and KavaTypingSyntax (warning 33); and the derived
 equality of Lexer.TokenKind meets the hand lexer's `Template_head`, of two
 payloads where the Roc's has one (cut_over_shapes).
 
+Left over from middle-u12b, queued: a match of list patterns costs a
+whole `Rlist.to_list` (O(n)) each time it runs, where Roc reads the length
+and the items it needs. The corpus matches only `Str.split_on`'s short
+results, but a match over a long list should take a length check and
+`Rlist.get`s instead.
+
 **The similarity rows** (`scripts/similarity.shale`) compare generated
 OCaml with the hand OCaml in `compiler/`. No middle module has a hand
 version, and no run got far enough to write any. They start to mean

@@ -93,10 +93,11 @@ let rec pattern context (node : Flat_tree.node) : pattern =
     (* An open pattern, `{ class, .. }`: its `..` (a last field with no name,
        binding nothing) reads as nothing. Every record pattern the
        translation writes is OCaml's open `{ f = p; _ }` already, which
-       matches exactly the values Roc's open pattern matches. *)
+       matches exactly the values Roc's open pattern matches. `{ .. }`
+       alone names no field and stays unread: it would read as `{}`, unit. *)
     let fields =
       match List.rev fields with
-      | { kind = "field"; children = []; attributes; _ } :: before
+      | { kind = "field"; children = []; attributes; _ } :: (_ :: _ as before)
         when List.assoc_opt "rest" attributes = Some "true" && List.assoc_opt "name" attributes = None ->
         List.rev before
       | _ -> fields

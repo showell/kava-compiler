@@ -150,8 +150,10 @@ let own_function module_name (n : name) = Module_report.own_name module_name n
    `decide`'s propagating uses, the raising form's Early_return and the
    tail-recursion refusal). translate.ml also reuses `tail` outside the
    result position, never in the raising form: for a `?` operand that
-   holds a `return` (`hoist`) and for a let's value lifted to a Try
-   (`tail_lifted`); `result_positions` walks neither, by design. *)
+   holds a `return` (`hoist`), for a let's value lifted to a Try
+   (`tail_lifted`), and for a statement `if c { f()? }`'s branch, lifted
+   to a Try of `{}` (tail_block, through `tail_lifted`);
+   `result_positions` walks none of them, by design. *)
 
 (* Whether an expression ends every path in a `return`. *)
 let rec always_returns (e : expression) =

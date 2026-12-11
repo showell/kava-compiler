@@ -1681,7 +1681,10 @@ and position_text environment ~position_type (fields : field_value list) =
    does: `with_signature(reader, { site, parameters, result })` is a
    KavaReaderAnnotations.WrittenSignature, not the KavaState.TypedFunction
    of the same field names. The one place a callee's annotation reaches a
-   caller. *)
+   caller. Its limit: the names are taken as the annotation writes them,
+   and the shapes they settle are qualified (`Q.Place`), so an annotation
+   writing an unqualified name settles nothing (kava qualifies every type
+   it names; the reader qualifies a file-level one). *)
 and argument environment (callee : name) index (a : expression) =
   let parameter_type =
     match (a.shape, callee.qualifier) with
@@ -1799,7 +1802,7 @@ and tail_block ?(wrap = false) environment statements =
   environment.current_definition.var_modes <- result_block_modes saved statements;
   let rec go statements =
     match Faults.block_step ~carries:(loop_carries environment.current_definition.var_modes) statements with
-    | No_statements -> Some "()"
+    | No_statements -> Some (if wrap then "Ok ()" else "()")
     | Last_value last -> tail environment last
     | Return_statement (s, _) when wrap -> refuse environment s Return_without_handler
     | Carried_loop { loop = s; condition; loop_body; loop_statements; rest } ->

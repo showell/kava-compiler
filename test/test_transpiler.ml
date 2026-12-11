@@ -512,6 +512,10 @@ let () =
   in
   check "a record argument takes the type the callee's annotation gives its parameter"
     (match Translate.expression (two_places_environment ()) (call_with_place "Q") with Some t -> contains_text t ": Q.place)" | None -> false);
+  check "near miss: a callee's annotation writing the type unqualified settles nothing"
+    (let e = { (two_places_environment ()) with parameter_annotations = [ (("Q", "at"), [ node (Type_name "State"); node (Type_name "Place") ]) ] } in
+     Translate.expression e (call_with_place "Q") = None
+     && match kinds e with [ Refusal.Anonymous_record _ ] -> true | _ -> false);
   check "near miss: a callee with no annotation in the run leaves the shape unsettled"
     (let e = two_places_environment () in
      Translate.expression e (call_with_place "R") = None
@@ -827,6 +831,20 @@ let () =
     && not (contains_text statement_lifted "Early_return"));
   let plain_if = text_of_definition (if_statement [ node (Expression_statement (variable "x")) ]) in
   check "near miss: a statement if with no `?` is no let*" (not (contains_text plain_if "let* ()"));
+  (* A lifted branch ending in a statement, not a value, gives `Ok ()`. *)
+  let ends_ok text = contains_text text "Ok ()\nend)\nelse Ok ()) in" in
+  let assigned_last =
+    text_of_definition
+      (try_fn2
+         (node
+            (Block
+               [ declare "$n" (variable "x");
+                 node (Expression_statement (node (If { condition = variable "c"; then_branch = node (Block [ assign "$n" (node (Try_or_return (variable "x"))) ]); else_branch = None })));
+                 node (Expression_statement (ok_of (variable "$n"))) ])))
+  in
+  check "a statement if's branch ending in an assignment is `Ok ()`" (ends_ok assigned_last);
+  let discarded_last = text_of_definition (if_statement [ node (Let { pattern = node Wildcard; bound = node (Try_or_return (variable "x")) }) ]) in
+  check "a statement if's branch ending in `_ = x?` is `Ok ()`" (ends_ok discarded_last);
   (* Loops as tail-recursive local functions (loops.ml). *)
   let while_loop condition body = node (While { condition; body = node (Block body) }) in
   let let_of name value = node (Let { pattern = node (Binding name); bound = value }) in
@@ -2760,6 +2778,8 @@ let () =
     (match Translate.pattern ~expected:"t" (environment ()) opened with Some text -> contains_text text "{ hops = hops; _ }" | None -> false);
   let _, refused = read_pattern (flat "p-record" [ rest_field; named_field "hops" ]) in
   check "near miss: a `..` before the last field stays unread" (List.length refused = 1);
+  let _, refused = read_pattern (flat "p-record" [ rest_field ]) in
+  check "near miss: `{ .. }` alone stays unread" (List.length refused = 1);
   let _, refused = read_pattern (flat "p-record" [ named_field "hops"; flat ~attributes:[ ("name", "others"); ("rest", "true") ] "field" [] ]) in
   check "near miss: a named rest (`..others`) stays unread" (List.length refused = 1);
   (* List patterns (translate.ml's match_patterns): a match of list patterns
