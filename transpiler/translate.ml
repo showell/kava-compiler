@@ -1122,13 +1122,12 @@ let rec expression environment (e : expression) : string option =
   | Variable { qualifier = Some q; base } when String.contains q '.' -> (
     (* A nominal type's function, `Ast.Expression.is_eq`: its name is in names.txt. *)
     match nominal_function environment q base with
-    | Some text when String.contains text '.' -> Some text
     | Some text -> Some (Provenance.emit ~provenance:(Module_value (q ^ "." ^ base)) text)
     | None -> refuse Nominal_function)
   | Variable { qualifier = Some q; base } -> (
     match library_module q with
     | Some library -> Some (library ^ "." ^ base)
-    | None -> Some (ocaml_module q ^ "." ^ function_name environment ~module_name:q base))
+    | None -> Some (Provenance.emit ~provenance:(Module_value (q ^ "." ^ base)) (ocaml_module q ^ "." ^ function_name environment ~module_name:q base)))
   | Tag "True" -> Some "true"
   | Tag "False" -> Some "false"
   | Tag tag -> constructor ?roc_type:(expression_union environment e) environment e tag

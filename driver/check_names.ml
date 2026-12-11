@@ -16,8 +16,12 @@
    - a local identifier, read or binder, with no provenance fails, and so
      does an Unresolved one.
 
-   A qualified path with no provenance (`Rlist.get`, `Lexer.scan`) is not
-   checked: no local binder can capture it.
+   A qualified path to a module of the run carries its Module_value, and
+   must reach that module's exported (last) top-level binder of it; one to
+   a module of the build with no table (the context, compiler/'s cut-over
+   modules) is held by OCaml's typing alone. A qualified path with no
+   provenance must start at the support library (`Roc`, which the emitted
+   text opens) or `Stdlib`: an exact list.
 
      check_names.exe <folder of .cmt files> <folder of .names tables>
 
@@ -33,15 +37,39 @@ let place (l : Location.t) = Printf.sprintf "%s:%d:%d" (Filename.basename l.loc_
 
 let describe = Provenance.to_line
 
-let check_module ~cmt_path ~names_path =
+(* The roots an unlabelled qualified path may start at. *)
+let unlabelled_roots = [ "Roc"; "Stdlib" ]
+
+let read_structure cmt_path =
+  match (Cmt_format.read_cmt cmt_path).cmt_annots with
+  | Implementation s -> s
+  | _ -> failwith (cmt_path ^ ": not an implementation")
+
+let read_provenances names_path =
+  let table = Hashtbl.create 1024 in
+  List.iter (fun (e : Provenance.entry) -> Hashtbl.replace table e.offset e) (Provenance.read_table names_path);
+  fun (l : Location.t) -> Option.map (fun (e : Provenance.entry) -> e.provenance) (Hashtbl.find_opt table l.loc_start.pos_cnum)
+
+(* A module's exports: each top-level spelling's last binder's provenance. *)
+let module_exports ~cmt_path ~names_path =
+  let binder_provenance = read_provenances names_path in
+  let exports = Hashtbl.create 64 in
+  List.iter
+    (fun item ->
+      match item.str_desc with
+      | Tstr_value (_, bindings) ->
+        List.iter (fun vb -> match vb.vb_pat.pat_desc with Tpat_var (_, name) -> Hashtbl.replace exports name.txt (binder_provenance name.loc) | _ -> ()) bindings
+      | _ -> ())
+    (read_structure cmt_path).str_items;
+  exports
+
+(* [run_exports]: each module of the run (one with a table) by its OCaml
+   unit name, with its exports; [context_units]: the build's other units. *)
+let check_module ~run_exports ~context_units ~cmt_path ~names_path =
   let table = Hashtbl.create 1024 in
   List.iter (fun (e : Provenance.entry) -> Hashtbl.replace table e.offset e) (Provenance.read_table names_path);
   let provenance_at (l : Location.t) = Hashtbl.find_opt table l.loc_start.pos_cnum in
-  let structure =
-    match (Cmt_format.read_cmt cmt_path).cmt_annots with
-    | Implementation s -> s
-    | _ -> failwith (cmt_path ^ ": not an implementation")
-  in
+  let structure = read_structure cmt_path in
   let failures = ref [] in
   let fail message = failures := message :: !failures in
   (* Every binder, by its ident; and the Roc bindings' OCaml binders, by the Roc node. *)
@@ -136,9 +164,23 @@ let check_module ~cmt_path ~names_path =
       | Stdlib_value name, _ -> mismatch (Printf.sprintf "reaches %s, not %s" (binder_text reached) name)
       | Unresolved _, _ -> mismatch "has no resolution from the transpiler"
       | (Roc_binder _ | Roc_var_binder _ | Generated_binder _), _ -> mismatch "is recorded as a binder")
-    | _, None -> ()
+    | _, None ->
+      let root = Ident.name (Path.head path) in
+      if not (List.mem root unlabelled_roots) then mismatch (Printf.sprintf "is qualified by %s, which is neither the support library nor Stdlib, and has no provenance" root)
     | _, Some (Stdlib_value name) when Path.name path = name -> ()
-    | _, Some _ -> mismatch "is qualified, which its provenance never is"
+    | Pdot (Pident unit, field), Some (Module_value name) -> (
+      match Hashtbl.find_opt run_exports (Ident.name unit) with
+      | Some exports -> (
+        match Hashtbl.find_opt exports field with
+        | Some (Some (Provenance.Module_value bound)) when bound = name -> ()
+        | Some found ->
+          mismatch
+            (Printf.sprintf "reaches `%s.%s` (%s), not the top-level %s" (Ident.name unit) field
+               (match found with Some p -> describe p | None -> "no provenance") name)
+        | None -> mismatch (Printf.sprintf "reaches `%s.%s`, which that module doesn't export" (Ident.name unit) field))
+      | None when List.mem (Ident.name unit) context_units -> ()
+      | None -> mismatch (Printf.sprintf "reaches `%s.%s`, not a module of the run or its context, for %s" (Ident.name unit) field name))
+    | _, Some _ -> mismatch "is qualified, and its provenance isn't a module value"
   in
   let read_iterator =
     { Tast_iterator.default_iterator with
@@ -165,13 +207,27 @@ let () =
           prerr_endline ("check_names: " ^ Filename.concat generated f ^ " has no .names table, so its names can't be checked");
           exit 1))
       (Sys.readdir generated);
+    let module_cmt names =
+      let cmt_path = Filename.concat cmt_folder (Filename.remove_extension names ^ ".cmt") in
+      if not (Sys.file_exists cmt_path) then (prerr_endline ("check_names: no " ^ cmt_path); exit 1);
+      cmt_path
+    in
+    let unit_name file = String.capitalize_ascii (Filename.remove_extension file) in
+    let run_exports = Hashtbl.create 16 in
+    List.iter
+      (fun names -> Hashtbl.replace run_exports (unit_name names) (module_exports ~cmt_path:(module_cmt names) ~names_path:(Filename.concat generated names)))
+      modules;
+    let context_units =
+      List.filter_map
+        (fun f -> if Filename.check_suffix f ".cmt" && not (Hashtbl.mem run_exports (unit_name f)) then Some (unit_name f) else None)
+        (Array.to_list (Sys.readdir cmt_folder))
+    in
     let reads, failures =
       List.fold_left
         (fun (reads, failures) names ->
           let base = Filename.remove_extension names in
-          let cmt_path = Filename.concat cmt_folder (base ^ ".cmt") in
-          if not (Sys.file_exists cmt_path) then (prerr_endline ("check_names: no " ^ cmt_path); exit 1);
-          let r, f = check_module ~cmt_path ~names_path:(Filename.concat generated names) in
+          let cmt_path = module_cmt names in
+          let r, f = check_module ~run_exports ~context_units ~cmt_path ~names_path:(Filename.concat generated names) in
           List.iter print_endline f;
           Printf.printf "checked %s: %d reads, %d mismatches\n" base r (List.length f);
           (reads + r, failures @ f))

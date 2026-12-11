@@ -165,9 +165,9 @@ let reference ~cut_over ~from qualified =
   let roc_module = String.sub qualified 0 (String.index qualified '.') in
   match from with
   | Equality_module -> Provenance.emit ~provenance:(provenance qualified) (function_name qualified)
-  | Module m when List.mem roc_module cut_over -> ignore m; "Equality." ^ function_name qualified
+  | Module m when List.mem roc_module cut_over -> ignore m; Provenance.emit ~provenance:(provenance qualified) ("Equality." ^ function_name qualified)
   | Module m when m = roc_module -> Provenance.emit ~provenance:(provenance qualified) (function_name qualified)
-  | Module _ -> ocaml_module roc_module ^ "." ^ function_name qualified
+  | Module _ -> Provenance.emit ~provenance:(provenance qualified) (ocaml_module roc_module ^ "." ^ function_name qualified)
 
 (* The equality code in [from] uses for a type written in [module_name]'s
    declarations: the library's, a hand-written is_eq named in names.txt, or
