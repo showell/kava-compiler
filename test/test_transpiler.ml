@@ -930,7 +930,9 @@ let () =
   check "a names.txt target that is a keyword is refused" (names_file "# a comment\nM.f:$a type\n");
   check "one that is not an identifier is refused" (names_file "M.f:$a state-2\n");
   check "a primed one, which generated names alone take, is refused" (names_file "M.f:$z loop_1'\n");
-  check "a plain target and a constructor are read" (not (names_file "M.f:$a type_\nM.g:$b loop_1\nList.find_first.NotFound No_match\n"));
+  check "a target spelled as a generated name (loop_1) is refused" (names_file "M.g:$b loop_1\n");
+  check "and tuple_item_2, evaluated_3, tried_1" (names_file "M.g:$b tuple_item_2\n" && names_file "M.g:$b evaluated_3\n" && names_file "M.g:$b tried_1\n");
+  check "a plain target and a constructor are read" (not (names_file "M.f:$a type_\nM.g:$b loop\nM.h:$c loop_one\nList.find_first.NotFound No_match\n"));
   (* The unqualified names the emitter's templates call. Every string
      literal of translate.ml, loops.ml and equality.ml is read, and each
      lowercase name in it in a call's place (before `(`, ` (` or ` %`, or
@@ -1922,5 +1924,12 @@ let () =
   in
   check "a parameter limit, and M.limit read: refused" (refused_alone (collision "M.limit" "limit" "limit") (parameter_named "limit"));
   check "a parameter x: translated" (translated_with "limit" (parameter_named "x"));
+  (* Roc's scoping puts a local's own name in its right side (Can.zig:10048,
+     10100): a lambda reading it is a local recursive function. *)
+  let local_lambda body_callee =
+    resolved [] (node (Block [ bind "k" (node (Lambda { parameters = [ node (Binding "n") ]; body = named_call body_callee [ variable "n" ] })); value (named_call "k" [ variable "x" ]) ]))
+  in
+  check "k = |n| k(n): let rec" (translated_with "let rec k = " (local_lambda "k"));
+  check "k = |n| g(n): a plain let" (let _, text = local_lambda "g" in match text with Some t -> contains_text t "let k = " && not (contains_text t "let rec") | None -> false);
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

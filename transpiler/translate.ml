@@ -19,6 +19,12 @@ type var_mode = Shadowing | Fold | Reference  (** [Reference]: a `ref`, as ever 
 (* What the translation of one definition keeps: reset to
    `fresh_definition_state` at the start of every definition (`definition`),
    so nothing carries from one definition to the next. *)
+(* A var the walk's Roc scoping has at a loop statement: its binding's
+   node, and its version (the node that gave it its value: its `var`
+   statement, an assignment, a loop's body or a fold's `for`) before the
+   loop and at the end of the loop's body. *)
+type loop_var = { var_binding : int; version_before : int; version_at_body_end : int }
+
 type definition_state = {
   mutable has_return : bool;  (** whether the function being translated has its Return exception *)
   mutable var_modes : (string * var_mode) list;
@@ -34,17 +40,27 @@ type definition_state = {
   mutable ocaml_spellings : string list;
       (** the OCaml spelling of every value name the definition being translated reads or binds (`name_resolution`), which a generated name never takes (`generated_name`) *)
   mutable roc_reads : ((int * string) * int option) list;
-      (** each read of a name in the definition (a variable's node, or an assignment's statement, with the Roc name) with the node id of the binding Roc's scoping resolves it to; none for a module-level name (`name_resolution`) *)
-  mutable loop_scopes : (int * (string * int) list) list;
-      (** each loop statement's node id, with the node id of every var Roc's scoping has there, by its Roc name (`name_resolution`) *)
-  mutable synthetic_reads : (string * int) list;
-      (** while a loop's text is made: the binding each var the emitter reads on its own (a loop call's argument, a fold's accumulator) stands for *)
-  mutable generated_reads : (string * string) list;
-      (** each generated name the emitter reads through a Variable node (`tuple_item_1`, `loop_1`), with its read's text (Provenance.generated) *)
+      (** each read of a name in the definition (a variable's node, or an assignment's statement, with the Roc name) with the node id of the binding the walk's Roc scoping resolves it to; none for a module-level name (`name_resolution`) *)
+  mutable var_versions : ((int * string) * int) list;
+      (** each read of a var (keyed as [roc_reads]) with the version Roc's order gives it there (see [loop_var]) *)
+  mutable vars_at_loops : (int * (string * loop_var) list) list;
+      (** each loop statement's node id, with every var the walk's Roc scoping has there, by its Roc name (`name_resolution`) *)
+  mutable synthetic_reads : (int * Provenance.t) list;
+      (** the reads the emitter adds on its own (a loop call's argument, a fold's accumulator), by their synthetic node's id ([synthetic_node_id]), with what each stands for *)
+  mutable generated_reads : (int * string) list;
+      (** the generated names the emitter reads through a Variable node of its own (`tuple_item_1`, `loop_1`), by that node's synthetic id, with the read's text (Provenance.generated) *)
 }
 
+(* An id for a node the emitter makes on its own: negative, so it is never
+   roc-ast's, and no Roc read can carry a label meant for it. *)
+let last_synthetic_node_id = ref 0
+
+let synthetic_node_id () =
+  decr last_synthetic_node_id;
+  !last_synthetic_node_id
+
 let fresh_definition_state () =
-  { var_modes = []; try_names = []; has_return = false; parameter_types = []; var_renames = []; annotation_types = []; loop_count = 0; ocaml_spellings = []; roc_reads = []; loop_scopes = []; synthetic_reads = []; generated_reads = [] }
+  { var_modes = []; try_names = []; has_return = false; parameter_types = []; var_renames = []; annotation_types = []; loop_count = 0; ocaml_spellings = []; roc_reads = []; var_versions = []; vars_at_loops = []; synthetic_reads = []; generated_reads = [] }
 
 type environment = {
   refusals : Refusal.collector;
@@ -395,41 +411,61 @@ let bound_name ?provenance environment (node : _ located) name =
     let provenance = match provenance with Some p -> p | None -> Provenance.Roc_binder node.id in
     Some (Provenance.emit ~provenance ocaml, note ^ preposition_note environment node ocaml)
 
-(* What a read of [base] at [e] stands for, by Roc's scoping
-   (`name_resolution`): a read the emitter adds on its own (a node with no
-   span that no Roc read is: a loop call's argument, a fold's accumulator)
-   stands for the var the loop being made names so. *)
+(* What a read of [base] at [e] stands for, by the walk's Roc scoping
+   (`name_resolution`): a var's read, its binding and version; a read the
+   emitter added on its own, what it registered for that node. *)
 let read_provenance environment (e : _ located) base : Provenance.t =
   let state = environment.current_definition in
   match List.assoc_opt (e.id, base) state.roc_reads with
+  | Some (Some binder) when is_var base -> (
+    match List.assoc_opt (e.id, base) state.var_versions with
+    | Some version -> Roc_var_read { var = binder; version }
+    | None -> Unresolved (Printf.sprintf "no-version-for-%s-at-node-%d" base e.id))
   | Some (Some binder) -> Roc_read binder
   | Some None -> Module_value (environment.module_name ^ "." ^ base)
   | None -> (
-    (* No read of the Roc has this node and name: one the emitter added. *)
-    match List.assoc_opt base state.synthetic_reads with
-    | Some binder when e.span = None -> Roc_read binder
-    | _ -> Unresolved (Printf.sprintf "no-Roc-resolution-for-%s-at-node-%d" base e.id))
+    match List.assoc_opt e.id state.synthetic_reads with
+    | Some provenance -> provenance
+    | None -> Unresolved (Printf.sprintf "no-Roc-resolution-for-%s-at-node-%d" base e.id))
 
-(* The binding a var's assignment at [s] reassigns, by Roc's scoping. *)
-let assigned_binder environment (s : _ located) variable : Provenance.t =
+(* The var a statement at [s] (an assignment) names, by the walk's Roc scoping. *)
+let assigned_var environment (s : _ located) variable =
   match List.assoc_opt (s.id, variable) environment.current_definition.roc_reads with
-  | Some (Some binder) -> Roc_binder binder
+  | Some (Some binder) -> Some binder
+  | _ -> None
+
+(* The binder an assignment writes in a shadowing form: the var's version [s]. *)
+let assigned_binder environment (s : _ located) variable : Provenance.t =
+  match assigned_var environment s variable with
+  | Some var -> Roc_var_binder { var; version = Some s.id }
+  | None -> Unresolved (Printf.sprintf "no-Roc-binding-for-%s-at-node-%d" variable s.id)
+
+(* A ref's assignment reads the ref: the version before it. *)
+let assigned_read environment (s : _ located) variable : Provenance.t =
+  match (assigned_var environment s variable, List.assoc_opt (s.id, variable) environment.current_definition.var_versions) with
+  | Some var, Some version -> Roc_var_read { var; version }
   | _ -> Unresolved (Printf.sprintf "no-Roc-binding-for-%s-at-node-%d" variable s.id)
 
-let assigned_read environment (s : _ located) variable : Provenance.t =
-  match assigned_binder environment s variable with Roc_binder binder -> Roc_read binder | other -> other
-
-(* The var bindings Roc's scoping has at a loop statement. *)
+(* The vars the walk's Roc scoping has at a loop statement. *)
 let loop_vars environment (s : _ located) =
-  Option.value ~default:[] (List.assoc_opt s.id environment.current_definition.loop_scopes)
+  Option.value ~default:[] (List.assoc_opt s.id environment.current_definition.vars_at_loops)
 
-let loop_var_binder environment (s : _ located) variable : Provenance.t =
+let loop_var environment (s : _ located) variable k : Provenance.t =
   match List.assoc_opt variable (loop_vars environment s) with
-  | Some binder -> Roc_binder binder
+  | Some v -> k v
   | None -> Unresolved (Printf.sprintf "no-var-%s-at-loop-%d" variable s.id)
 
-let loop_var_read environment (s : _ located) variable : Provenance.t =
-  match loop_var_binder environment s variable with Roc_binder binder -> Roc_read binder | other -> other
+(* A loop's binder of a var: its version at the loop body's entry, [body]. *)
+let loop_var_binder environment s ~(body : _ located) variable =
+  loop_var environment s variable (fun v -> Roc_var_binder { var = v.var_binding; version = Some body.id })
+
+(* A read of a var as the loop starts. *)
+let loop_var_read_before environment s variable =
+  loop_var environment s variable (fun v -> Roc_var_read { var = v.var_binding; version = v.version_before })
+
+(* A read of a var at the end of the loop's body (the next round's value). *)
+let loop_var_read_at_body_end environment s variable =
+  loop_var environment s variable (fun v -> Roc_var_read { var = v.var_binding; version = v.version_at_body_end })
 
 (* A tag's constructor: Roc's `Err` is OCaml's `Error`; a tag spelled as one
    generated code relies on is refused unless names.txt renames it. *)
@@ -525,15 +561,19 @@ let builtin_called environment (e : expression) =
     | _ -> None)
   | _ -> None
 
-(* The names a pattern binds. *)
-let rec pattern_binds (p : pattern) =
+(* The names a pattern binds, each with its Binding node: a binding's
+   identity for Provenance. Alternatives bind the first's names, as Roc's
+   Can does (Can.zig:14252). *)
+let rec pattern_bindings (p : pattern) =
   match p.shape with
-  | Binding name -> [ name ]
-  | Tag_pattern { payloads; _ } | Tuple_pattern payloads -> List.concat_map pattern_binds payloads
-  | Alternatives (first :: _) -> pattern_binds first
-  | Alternatives [] | String_pattern _ -> []
-  | Record_pattern fields -> List.concat_map (fun (_, bound) -> pattern_binds bound) fields
-  | Wildcard | Character_pattern _ | Unread_pattern _ -> []
+  | Binding name -> [ (name, p) ]
+  | Tag_pattern { payloads; _ } | Tuple_pattern payloads -> List.concat_map pattern_bindings payloads
+  | Alternatives (first :: _) -> pattern_bindings first
+  | Record_pattern fields -> List.concat_map (fun (_, bound) -> pattern_bindings bound) fields
+  | Alternatives [] | String_pattern _ | Wildcard | Character_pattern _ | Unread_pattern _ -> []
+
+(* The names a pattern binds. *)
+let pattern_binds (p : pattern) = List.map fst (pattern_bindings p)
 
 (* Every name bound inside an expression, each with whether it is a `var`
    (its `$` dropped, as OCaml spells it). *)
@@ -849,9 +889,31 @@ let rec pattern ?expected ?builtin environment (p : pattern) : string option =
   | String_pattern raw -> (
     match decode_roc_text raw with Some text -> Some (Printf.sprintf "%S" text) | None -> refuse environment p String_escape)
   | Alternatives alternatives ->
-    let* alternatives = all (List.map (pattern ?builtin environment) alternatives) in
+    (* OCaml's or-pattern binds one ident per name, and Roc's the first
+       alternative's binders (Can.zig:14252): every alternative's binder
+       of a name carries the first's node. *)
+    let first_nodes = match alternatives with first :: _ -> pattern_bindings first | [] -> [] in
+    let rec as_first (p : pattern) : pattern =
+      match p.shape with
+      | Binding name -> (match List.assoc_opt name first_nodes with Some (first : pattern) -> { p with id = first.id } | None -> p)
+      | Tag_pattern { tag; payloads } -> { p with shape = Tag_pattern { tag; payloads = List.map as_first payloads } }
+      | Tuple_pattern items -> { p with shape = Tuple_pattern (List.map as_first items) }
+      | Record_pattern fields -> { p with shape = Record_pattern (List.map (fun (l, b) -> (l, as_first b)) fields) }
+      | Alternatives inner -> { p with shape = Alternatives (List.map as_first inner) }
+      | Wildcard | Character_pattern _ | String_pattern _ | Unread_pattern _ -> p
+    in
+    let* alternatives = all (List.map (fun a -> pattern ?builtin environment (as_first a)) alternatives) in
     Some (parenthesized (String.concat " | " alternatives))
   | Unread_pattern _ -> None
+
+(* The node ids of an expression and everything inside it. *)
+let rec node_ids (e : expression) =
+  let inside =
+    match e.shape with
+    | Block statements -> List.concat_map (fun (s : statement) -> s.id :: List.concat_map node_ids (statement_parts s)) statements
+    | _ -> List.concat_map node_ids (parts e)
+  in
+  e.id :: inside
 
 (* Every assignment to a `var` inside an expression, by its Roc name. *)
 let rec assignments (e : expression) =
@@ -1046,8 +1108,10 @@ let rec expression environment (e : expression) : string option =
       (match placed pieces read_pieces value_texts with
        | [] -> Some "\"\""
        | texts -> Some (with_lets lets (parenthesized (String.concat " ^ " texts))))
-  | Variable { qualifier = None; base } when List.mem_assoc base environment.current_definition.generated_reads ->
-    Some (List.assoc base environment.current_definition.generated_reads)
+  | Variable { qualifier = None; _ } when List.mem_assoc e.id environment.current_definition.generated_reads ->
+    (* A generated name read through a node of the emitter's own (keyed by
+       its synthetic id, so no Roc read can take its label). *)
+    Some (List.assoc e.id environment.current_definition.generated_reads)
   | Variable { qualifier = None; base } ->
     let provenance = read_provenance environment e base in
     if is_var base then
@@ -1251,15 +1315,19 @@ let rec expression environment (e : expression) : string option =
     let item_name i = fst (Option.get (List.nth item_names i)) in
     let item_binder i = (snd (Option.get (List.nth item_names i))).Provenance.binder in
     let saved_reads = environment.current_definition.generated_reads in
-    environment.current_definition.generated_reads <-
-      List.filter_map (Option.map (fun (spelling, (g : Provenance.generated)) -> (spelling, g.read))) item_names @ saved_reads;
     let named =
       (* The name takes the span of the item inside any parentheses, which
-         the checker gives no type of their own. *)
+         the checker gives no type of their own, and a synthetic id. *)
       let rec unparenthesized (item : expression) = match item.shape with Parenthesized inner -> unparenthesized inner | _ -> item in
       List.mapi
         (fun i (item : expression) ->
-          if List.nth bound i then { (unparenthesized item) with shape = Variable { qualifier = None; base = item_name i } } else item)
+          if List.nth bound i then begin
+            let id = synthetic_node_id () in
+            let g = snd (Option.get (List.nth item_names i)) in
+            environment.current_definition.generated_reads <- (id, g.Provenance.read) :: environment.current_definition.generated_reads;
+            { (unparenthesized item) with id; shape = Variable { qualifier = None; base = item_name i } }
+          end
+          else item)
         items
     in
     let* lets =
@@ -1635,22 +1703,27 @@ and tail_block ?(wrap = false) environment statements =
       environment.current_definition.loop_count <- environment.current_definition.loop_count + 1;
       let name = generated_name environment (Printf.sprintf "loop_%d" environment.current_definition.loop_count) in
       let loop_function = Provenance.generated name in
-      let parameters = List.map (fun v -> Provenance.emit ~provenance:(loop_var_binder environment s v) (var_name environment v)) carried in
-      let arguments = List.map (fun v -> Provenance.emit ~provenance:(loop_var_read environment s v) (var_name environment v)) carried in
+      let parameters = List.map (fun v -> Provenance.emit ~provenance:(loop_var_binder environment s ~body:loop_body v) (var_name environment v)) carried in
+      let arguments = List.map (fun v -> Provenance.emit ~provenance:(loop_var_read_before environment s v) (var_name environment v)) carried in
       let* lets = hoist environment ~within:[ condition ] in
       let condition = expression environment condition in
+      (* The call that goes round again: the emitter's own nodes, each
+         registered by its synthetic id (the loop function's read; each
+         carried var's value at the body's end). *)
+      let callee_id = synthetic_node_id () in
+      let argument_ids = List.map (fun v -> (v, synthetic_node_id ())) carried in
       let again =
         { loop_body with
           span = None;
           shape =
             Call
-              { callee = { loop_body with span = None; shape = Variable { qualifier = None; base = name } };
-                arguments = List.map (fun v -> { loop_body with span = None; shape = Variable { qualifier = None; base = v } }) carried } }
+              { callee = { loop_body with id = callee_id; span = None; shape = Variable { qualifier = None; base = name } };
+                arguments = List.map (fun (v, id) -> { loop_body with id; span = None; shape = Variable { qualifier = None; base = v } }) argument_ids } }
       in
       let state = environment.current_definition in
       let saved_synthetic = state.synthetic_reads and saved_generated = state.generated_reads in
-      state.synthetic_reads <- loop_vars environment s @ saved_synthetic;
-      state.generated_reads <- (name, loop_function.read) :: saved_generated;
+      state.synthetic_reads <- List.map (fun (v, id) -> (id, loop_var_read_at_body_end environment s v)) argument_ids @ saved_synthetic;
+      state.generated_reads <- (callee_id, loop_function.read) :: saved_generated;
       let body = tail_block ~wrap environment (loop_statements @ [ { s with span = None; shape = Expression_statement again } ]) in
       state.synthetic_reads <- saved_synthetic;
       state.generated_reads <- saved_generated;
@@ -1735,11 +1808,22 @@ and statement environment (s : statement) : string option =
     refuse environment s kind
   in
   match s.shape with
-  | Let { pattern = { shape = Binding name; _ } as bound_to; bound } ->
-    let bound = expression environment bound in
+  | Let { pattern = { shape = Binding name; _ } as bound_to; bound = bound_expression } ->
+    let bound = expression environment bound_expression in
     let* ocaml, note = bound_name environment bound_to name in
     let* bound = bound in
-    Some (Printf.sprintf "%slet %s = %s in" note ocaml bound)
+    (* A lambda whose body reads its own binding (Roc's scoping puts it
+       there, `name_resolution`) is a local recursive function. *)
+    let recursive =
+      match bound_expression.shape with
+      | Lambda _ ->
+        let inside = node_ids bound_expression in
+        List.exists
+          (fun ((id, spelling), binder) -> spelling = name && binder = Some bound_to.id && List.mem id inside)
+          environment.current_definition.roc_reads
+      | _ -> false
+    in
+    Some (Printf.sprintf "%slet %s%s = %s in" note (if recursive then "rec " else "") ocaml bound)
   | Let { pattern = bound_to; bound } ->
     let bound_to = pattern environment bound_to and bound = expression environment bound in
     let* bound_to = bound_to in
@@ -1753,7 +1837,9 @@ and statement environment (s : statement) : string option =
       match List.assoc_opt variable environment.current_definition.var_modes with Some (Shadowing | Fold) -> "" | _ -> "ref "
     in
     let reference = if reference = "" then "" else Provenance.library "ref" ^ " " in
-    Some (Printf.sprintf "let %s = %s%s in" (Provenance.emit ~provenance:(Roc_binder s.id) (var_name environment variable)) reference (parenthesized initial))
+    (* A ref holds every version of the var; otherwise this binder holds its first. *)
+    let version = if reference = "" then Some s.id else None in
+    Some (Printf.sprintf "let %s = %s%s in" (Provenance.emit ~provenance:(Roc_var_binder { var = s.id; version }) (var_name environment variable)) reference (parenthesized initial))
   | Assign { variable; assigned } ->
     let* assigned = expression environment assigned in
     if List.mem (List.assoc_opt variable environment.current_definition.var_modes) [ Some Shadowing; Some Fold ] then
@@ -1781,14 +1867,16 @@ and statement environment (s : statement) : string option =
     environment.loop_depth <- environment.loop_depth + 1;
     let state = environment.current_definition in
     let saved_synthetic = state.synthetic_reads in
-    state.synthetic_reads <- loop_vars environment s @ saved_synthetic;
+    (* The body's closing read of the accumulator: the emitter's own node. *)
+    let accumulator_id = synthetic_node_id () in
+    state.synthetic_reads <- (accumulator_id, loop_var_read_at_body_end environment s variable) :: saved_synthetic;
     let accumulated =
       expression environment
         { loop_body with
           shape =
             Block
               (loop_statements
-              @ [ { loop_body with span = None; shape = Expression_statement { loop_body with span = None; shape = Variable { qualifier = None; base = variable } } } ]) }
+              @ [ { loop_body with span = None; shape = Expression_statement { loop_body with id = accumulator_id; span = None; shape = Variable { qualifier = None; base = variable } } } ]) }
     in
     state.synthetic_reads <- saved_synthetic;
     environment.loop_depth <- environment.loop_depth - 1;
@@ -1796,9 +1884,12 @@ and statement environment (s : statement) : string option =
     let* items = items in
     let* accumulated = accumulated in
     let x = var_name environment variable in
-    let bound = Provenance.emit ~provenance:(loop_var_binder environment s variable) x in
-    let read = Provenance.emit ~provenance:(loop_var_read environment s variable) x in
-    Some (Printf.sprintf "let %s = Rlist.fold_left (fun %s %s ->\n%s) %s %s in" bound bound item accumulated read (parenthesized items))
+    (* After the fold, the var's version is the `for`'s; inside, each item
+       starts at the body's entry; the first round reads the version before. *)
+    let result = Provenance.emit ~provenance:(loop_var environment s variable (fun v -> Roc_var_binder { var = v.var_binding; version = Some s.id })) x in
+    let accumulator = Provenance.emit ~provenance:(loop_var_binder environment s ~body:loop_body variable) x in
+    let initial = Provenance.emit ~provenance:(loop_var_read_before environment s variable) x in
+    Some (Printf.sprintf "let %s = Rlist.fold_left (fun %s %s ->\n%s) %s %s in" result accumulator item accumulated initial (parenthesized items))
   | Return returned ->
     let* text = return_text environment s returned in
     Some (text ^ ";")
@@ -2113,18 +2204,10 @@ type name_resolution = {
   collisions : (unit located * Refusal.kind) list;
   ocaml_spellings : string list;
   roc_reads : ((int * string) * int option) list;  (** see [definition_state.roc_reads] *)
-  loop_scopes : (int * (string * int) list) list;  (** see [definition_state.loop_scopes] *)
+  var_versions : ((int * string) * int) list;  (** see [definition_state.var_versions] *)
+  vars_at_loops : (int * (string * loop_var) list) list;  (** see [definition_state.vars_at_loops] *)
 }
 
-(* The names a pattern binds, each with its Binding node: a binding's
-   identity for Provenance. *)
-let rec pattern_bindings (p : pattern) =
-  match p.shape with
-  | Binding name -> [ (name, p) ]
-  | Tag_pattern { payloads; _ } | Tuple_pattern payloads -> List.concat_map pattern_bindings payloads
-  | Alternatives (first :: _) -> pattern_bindings first
-  | Record_pattern fields -> List.concat_map (fun (_, bound) -> pattern_bindings bound) fields
-  | Alternatives [] | String_pattern _ | Wildcard | Character_pattern _ | Unread_pattern _ -> []
 
 (* THE rule for OCaml names (docs/PLAN.md, "One rule for OCaml names"):
    every read of a name, and every assignment to a var, reaches in OCaml
@@ -2144,7 +2227,11 @@ let rec pattern_bindings (p : pattern) =
    set first. *)
 let name_resolution environment (d : definition) : name_resolution =
   let parameters, body = parameters_and_body d in
-  let collisions = ref [] and spellings = ref [] and roc_reads = ref [] and loop_scopes = ref [] in
+  let collisions = ref [] and spellings = ref [] and roc_reads = ref [] and var_versions = ref [] and vars_at_loops = ref [] in
+  (* Each var binding's current version, in Roc's order: the node of its
+     `var` statement, then of each assignment, a loop body's entry, a
+     fold's `for` (see [loop_var]). *)
+  let versions : (int, int) Hashtbl.t = Hashtbl.create 16 in
   let at (node : _ located) : unit located = { id = node.id; roc_kind = node.roc_kind; span = node.span; shape = () } in
   let collide (bound_at : unit located) kind =
     if not (List.exists (fun ((other : unit located), k) -> other.id = bound_at.id && k = kind) !collisions) then
@@ -2180,21 +2267,47 @@ let name_resolution environment (d : definition) : name_resolution =
   let read ?(at_node : _ located option) scope roc_spelling =
     let target = List.find_opt (fun b -> b.in_roc_scope && b.roc_spelling = roc_spelling) scope in
     Option.iter
-      (fun (node : _ located) -> roc_reads := ((node.id, roc_spelling), Option.map (fun b -> b.bound_at.id) target) :: !roc_reads)
+      (fun (node : _ located) ->
+        roc_reads := ((node.id, roc_spelling), Option.map (fun b -> b.bound_at.id) target) :: !roc_reads;
+        match target with
+        | Some b when is_var roc_spelling && Hashtbl.mem versions b.bound_at.id ->
+          var_versions := ((node.id, roc_spelling), Hashtbl.find versions b.bound_at.id) :: !var_versions
+        | _ -> ())
       at_node;
     resolve scope ~hidden:roc_spelling ~ocaml_name:(spelling roc_spelling) target
   in
-  (* The vars Roc's scoping has at a loop statement, for the reads the
-     emitter adds to the loop (Provenance). *)
-  let record_loop_scope scope (s : statement) =
-    let vars =
-      List.fold_left
-        (fun found b ->
-          if b.in_roc_scope && is_var b.roc_spelling && not (List.mem_assoc b.roc_spelling found) then (b.roc_spelling, b.bound_at.id) :: found
-          else found)
-        [] scope
-    in
-    loop_scopes := (s.id, List.rev vars) :: !loop_scopes
+  (* The vars Roc's scoping has at a loop statement, each with its version
+     before the loop, for the reads the emitter adds to the loop. *)
+  let vars_in_scope scope =
+    List.rev
+      (List.fold_left
+         (fun found b ->
+           if b.in_roc_scope && is_var b.roc_spelling && not (List.mem_assoc b.roc_spelling found) then (b.roc_spelling, b.bound_at.id) :: found
+           else found)
+         [] scope)
+  in
+  (* A loop at [s] whose body [body] assigns [assigned]: each such var's
+     version is the body's at its entry (the round's value), and [after]
+     once the loop is done. Gives the vars with their versions before the
+     loop, for [finish_loop]. *)
+  let start_loop scope (body : expression) =
+    let assigned = List.sort_uniq compare (assignments body) in
+    let vars = List.map (fun (name, binding) -> (name, binding, Hashtbl.find_opt versions binding)) (vars_in_scope scope) in
+    List.iter (fun (name, binding, _) -> if List.mem name assigned then Hashtbl.replace versions binding body.id) vars;
+    (assigned, vars)
+  in
+  let finish_loop (s : statement) ~after (assigned, vars) =
+    vars_at_loops :=
+      ( s.id,
+        List.filter_map
+          (fun (name, binding, before) ->
+            Option.map
+              (fun version_before ->
+                (name, { var_binding = binding; version_before; version_at_body_end = Option.value ~default:version_before (Hashtbl.find_opt versions binding) }))
+              before)
+          vars )
+      :: !vars_at_loops;
+    List.iter (fun (name, binding, _) -> if List.mem name assigned then Hashtbl.replace versions binding after) vars
   in
   (* The one branch a match statement goes on in: where every other
      returns, the result position puts the rest of the block inside it
@@ -2249,25 +2362,40 @@ let name_resolution environment (d : definition) : name_resolution =
     | (s : statement) :: rest -> (
       match s.shape with
       | Let { pattern; bound } ->
-        walk scope bound;
-        walk_statements (bind_pattern scope pattern) rest
+        (* Roc's Can puts a declaration's own pattern in scope before its
+           right side (canonicalizeStandaloneBlockDecl, Can.zig:10048 then
+           :10100): a lambda's body calls the local itself (a local
+           recursive function, `let rec`); any other self-read is Roc's
+           self_referential_definition error (Can.zig:8722). *)
+        let inner = bind_pattern scope pattern in
+        walk inner bound;
+        walk_statements inner rest
       | Var { variable; initial } ->
         walk scope initial;
         if List.exists (fun b -> b.in_roc_scope && b.roc_spelling = variable) scope then collide (at s) (Var_shadows_var variable);
+        Hashtbl.replace versions s.id s.id;
         walk_statements (bind scope s variable) rest
       | Assign { variable; assigned } ->
         walk scope assigned;
         read ~at_node:s scope variable;
+        (match List.find_opt (fun b -> b.in_roc_scope && b.roc_spelling = variable) scope with
+         | Some b -> Hashtbl.replace versions b.bound_at.id s.id
+         | None -> ());
         walk_statements scope rest
       | For { item; items; body } ->
-        record_loop_scope scope s;
         walk scope items;
+        let loop = start_loop scope body in
         walk_loop_body (bind_pattern scope item) body;
+        (* After a fold, the var's version is the `for`'s own. *)
+        finish_loop s ~after:s.id loop;
         walk_statements scope rest
       | While { condition; body } ->
-        record_loop_scope scope s;
+        (* The condition reads each round's value: the body's entry. *)
+        let loop = start_loop scope body in
         walk scope condition;
         walk_loop_body scope body;
+        (* After the loop, the last round's: the body's entry too. *)
+        finish_loop s ~after:body.id loop;
         walk_statements scope rest
       | Expression_statement ({ shape = Match { branches; _ }; _ } as matched) ->
         walk scope matched;
@@ -2277,7 +2405,7 @@ let name_resolution environment (d : definition) : name_resolution =
         walk_statements scope rest)
   in
   walk (List.fold_left (fun scope p -> bind_pattern scope p) [] parameters) body;
-  { collisions = List.rev !collisions; ocaml_spellings = !spellings; roc_reads = !roc_reads; loop_scopes = !loop_scopes }
+  { collisions = List.rev !collisions; ocaml_spellings = !spellings; roc_reads = !roc_reads; var_versions = !var_versions; vars_at_loops = !vars_at_loops }
 
 (* A definition's OCaml name at module level, as `definition` writes it:
    a nominal type's function by names.txt (none when it names none, which
@@ -2331,7 +2459,8 @@ let definition environment (d : definition) =
   let resolution = name_resolution environment d in
   environment.current_definition.ocaml_spellings <- resolution.ocaml_spellings;
   environment.current_definition.roc_reads <- resolution.roc_reads;
-  environment.current_definition.loop_scopes <- resolution.loop_scopes;
+  environment.current_definition.var_versions <- resolution.var_versions;
+  environment.current_definition.vars_at_loops <- resolution.vars_at_loops;
   let names_collide = environment.name_collisions_refused && resolution.collisions <> [] in
   if names_collide then List.iter (fun (bound_at, kind) -> Refusal.refuse environment.refusals kind bound_at) resolution.collisions;
   let* name, rename_note =

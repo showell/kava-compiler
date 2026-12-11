@@ -39,6 +39,54 @@ const ENTRIES = "Resolve.program\nAstLines.resolved_lines_of\n"
 -- pass, but this no longer tests the lexer that ships.
 const ROC_SHAPED_LEXER_REVISION = "b0e1244^"
 const TOKEN_LINES = "transpiler/fixtures/token_lines.ml"
+-- The names check's fixtures, each with the outcome it must have: exactly
+-- these, in this order (driver/name_fixtures.ml writes expected.txt; one
+-- missing, added or renamed stops the run).
+const NAME_FIXTURES = [=[
+r7_p1_while_call_caught caught
+r7_p1_while_call_clean clean
+r7_p2_fold_result_caught caught
+r7_p2_fold_result_clean clean
+r7_p3_continuing_branch_in_loop_caught caught
+r7_p3_continuing_branch_in_loop_clean clean
+r7_p4_renamed_var_in_loop_caught caught
+r7_p4_renamed_var_in_loop_clean clean
+r7_p5_module_level_caught caught
+r7_p5_module_level_clean clean
+r7_p6_primed_rename_caught caught
+r7_p6_primed_rename_clean clean
+r7_p7_nominal_function_caught caught
+r7_p7_nominal_function_clean clean
+r7_p8_unqualified_renamed_call_caught caught
+r7_p8_unqualified_renamed_call_clean clean
+r6_two_vars_one_name_caught caught
+r6_two_vars_one_name_clean clean
+r6_var_beside_own_qualified_caught caught
+r6_var_beside_own_qualified_clean clean
+r6_keyword_rename_caught caught
+r6_keyword_rename_clean clean
+r6_bare_rename_caught caught
+r6_bare_rename_clean clean
+r5_rename_onto_var_caught caught
+r5_rename_onto_var_clean clean
+r7_continuing_branch_over_parameter_caught caught
+r7_continuing_branch_over_parameter_clean clean
+r7_guard_under_var_caught caught
+r7_guard_under_var_clean clean
+r7_assigned_under_plain_caught caught
+r7_assigned_under_plain_clean clean
+r7_for_item_over_var_caught caught
+r7_for_item_over_var_clean clean
+r7_branch_over_var_caught caught
+r7_branch_over_var_clean clean
+r7_module_value_onto_ref_clean clean
+review_generated_spelling_clean clean
+review_alternatives_clean clean
+review_stale_version_caught caught
+review_stale_version_clean clean
+review_local_recursion_caught caught
+review_local_recursion_clean clean
+]=]
 const FLAGS = "(flags (:standard -w +a-4-9-30-40-41-42-44-45-70 -warn-error +a))"
 
 function step(what, r)
@@ -67,12 +115,18 @@ function check_fixtures(build, fixtures)
   local wrong = {}
   local caught = 0
   local clean = 0
+  if read(fixtures .. "/expected.txt") ~= NAME_FIXTURES then
+    push(wrong, "the fixtures driver/name_fixtures.ml writes are not NAME_FIXTURES's list")
+  end
   for l in lines(read(fixtures .. "/expected.txt")) do
     local w = words(l)
     local name = w[1]
     local got = get(counts, name, -1)
     if got < 0 then push(wrong, name .. ": not checked")
     elseif w[2] == "caught" and got == 0 then push(wrong, name .. ": not caught")
+    -- Caught for the capture: a read reaching the wrong binder, not a
+    -- name the table lacks.
+    elseif w[2] == "caught" and not contains(first[name], " reaches `") then push(wrong, name .. ": caught for another reason: " .. first[name])
     elseif w[2] == "clean" and got > 0 then push(wrong, name .. ": " .. got .. " mismatches, first: " .. first[name])
     elseif w[2] == "caught" then caught = caught + 1 print("caught " .. first[name])
     else clean = clean + 1 end

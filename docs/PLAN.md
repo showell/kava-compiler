@@ -257,6 +257,41 @@ time; the table carries the Roc binding's node id directly. Qualified
 paths with no provenance (`Rlist.get`) pass unchecked: no local binder can
 capture them.
 
+**After the review (2026-12-11).** Generated reads and the emitter's own
+reads (loop calls, the fold's accumulator) are keyed by synthetic node ids
+(negative, never roc-ast's), so a Roc read can't take their label; names.txt
+targets spelled like a generated name (`loop_1`, `evaluated_2`,
+`tuple_item_1`, `tried_1`) are refused. Var binders and reads carry a
+version (`Roc_var_binder`, `Roc_var_read`). The walk binds a block
+declaration's pattern before its right side, as Roc's Can does
+(Can.zig:10048, then :10100), so a local lambda that reads its own name is
+`let rec`. Alternatives' binders all carry the first alternative's node.
+transpiled_trees.shale pins the exact fixture list, and a caught fixture
+must be caught by a read reaching the wrong binder.
+
+**The walk against Roc's Can (read-only survey of Can.zig).** Where Roc's
+scoping differs from the walk, and why each is safe or fixed:
+- A declaration's own name in its right side: fixed (above). A
+  non-lambda self-read is Roc's error (self_referential_definition,
+  Can.zig:8722), so no accepted program has it.
+- A later sibling read in a block: Roc's error
+  (local_reference_before_definition, Can.zig:8765); block-local mutual
+  recursion is an error too (Can.zig:20806). The walk's module fallback
+  never meets an accepted program.
+- A `var` redeclared over one in scope: Roc warns (Can.zig:21185); the
+  walk refuses (Var_shadows_var), which only refuses more.
+- A var assigned from inside a lambda: Roc's error
+  (var_across_function_boundary, Can.zig:9998); the emitter refuses a
+  lambda that touches a var (Var_capture).
+- Guards see their branch's binders, or-patterns bind the first
+  alternative's (Can.zig:14252), `for` items scope over the body, and a
+  `var`'s initializer is walked before the var: the walk matches.
+- Module definitions are order-free (DeclIndex.zig:324): the walk resolves
+  any name it doesn't find locally to the module.
+Still open: the walk is a model. A roc-ast mode exporting Can's
+`e_lookup_local` (lookup span -> pattern span) would let check_names hold
+the table's Roc ids to Roc's own answer.
+
 
 The rule above checks a *model* of the emitter's scoping. Any read or binder
 the emitter writes on its own (a loop call, a fold's result, `ref`, a
@@ -286,8 +321,14 @@ translation validation.
   neither roc-ast nor roc-types exports it today. Exporting it is a Roc-side
   change, worth asking about upstream.
 - **The check.** Every `Texp_ident` must have a provenance, and a local
-  one with none fails: that is what makes it complete by construction.
-  - A Roc read must reach the binder that Roc's resolution names.
+  one with none fails: every name is labelled, by construction. A label
+  can still be wrong, and the check trusts it; what it proves is
+  relative to the walk's model of Roc's scoping and order (below).
+  - A Roc read must reach the binder that the walk's model of Roc's
+    resolution names. A var's read must reach a binder holding the version
+    Roc's order gives it there (its `var` statement, an assignment, a loop
+    body's entry or a fold's `for`); a ref's binder holds every version,
+    so for a ref var the check is per binding, not per value.
   - A `Module M.x` read must reach M's top-level `x`.
   - A generated read must reach a generated binder or a library path.
   - No Roc-sourced read may reach a generated binder.

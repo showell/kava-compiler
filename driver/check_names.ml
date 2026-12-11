@@ -4,8 +4,10 @@
    typed tree (`parser.cmt`) and holds OCaml's own resolution of every
    identifier to the table:
 
-   - a Roc read reaches the OCaml binder of the Roc binding Roc's scoping
-     names;
+   - a Roc read reaches the OCaml binder of the Roc binding the walk's
+     model of Roc's scoping names (translate.ml, `name_resolution`; its
+     rules cite Roc's Can.zig), and a var's read reaches a binder holding
+     the version Roc's order gives it there (a ref holds every version);
    - a module value (`M.x`, a derived equality) reaches M's top-level binder
      of it;
    - a generated read reaches its own generated binder;
@@ -95,13 +97,17 @@ let check_module ~cmt_path ~names_path =
       match (provenance, reached_provenance) with
       | Roc_read node, Some (Roc_binder bound) when node = bound -> ()
       | Roc_read node, _ -> mismatch (Printf.sprintf "reaches %s, but Roc reads %s" (binder_text reached) (roc_binding_text node))
+      | Roc_var_read { var; _ }, Some (Roc_var_binder { var = bound; version = None }) when var = bound -> ()
+      | Roc_var_read { var; version }, Some (Roc_var_binder { var = bound; version = Some held }) when var = bound && version = held -> ()
+      | Roc_var_read { var; version }, _ ->
+        mismatch (Printf.sprintf "reaches %s, but Roc reads var %d at its version %d" (binder_text reached) var version)
       | Module_value name, Some (Module_value bound) when name = bound && reached.top_level -> ()
       | Module_value name, _ -> mismatch (Printf.sprintf "reaches %s, not the top-level %s" (binder_text reached) name)
       | Generated_read n, Some (Generated_binder bound) when n = bound -> ()
       | Generated_read _, _ -> mismatch (Printf.sprintf "reaches %s, not its generated binder" (binder_text reached))
       | Library name, _ -> mismatch (Printf.sprintf "reaches %s, not %s" (binder_text reached) name)
       | Unresolved _, _ -> mismatch "has no resolution from the transpiler"
-      | (Roc_binder _ | Generated_binder _), _ -> mismatch "is recorded as a binder")
+      | (Roc_binder _ | Roc_var_binder _ | Generated_binder _), _ -> mismatch "is recorded as a binder")
     | _, None -> ()
     | _, Some (Library name) when Path.name path = name -> ()
     | _, Some _ -> mismatch "is qualified, which its provenance never is"

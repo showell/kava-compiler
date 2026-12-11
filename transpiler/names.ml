@@ -16,16 +16,33 @@ let keywords =
 
 let is_keyword name = List.mem name keywords
 
+(* The stems of the names generated code binds, each followed by `_N`
+   (translate.ml's `generated_name`: `loop_1`, `evaluated_2`). *)
+let generated_stems = [ "loop"; "evaluated"; "tuple_item"; "tried" ]
+
+(* Whether [name] is spelled as a generated name: a stem, `_`, digits. *)
+let is_generated_spelling name =
+  List.exists
+    (fun stem ->
+      let prefix = stem ^ "_" in
+      let n = String.length prefix in
+      String.length name > n
+      && String.sub name 0 n = prefix
+      && String.for_all (function '0' .. '9' -> true | _ -> false) (String.sub name n (String.length name - n)))
+    generated_stems
+
 (* Whether [name] may be a names.txt target, which the emitted text spells
    as it is: an OCaml identifier (a letter or `_`, then letters, digits and
-   `_`; `_` alone binds nothing), no keyword, and no prime, which
-   generated names alone take (`loop_1'`, translate.ml's `generated_name`). *)
+   `_`; `_` alone binds nothing), no keyword, no prime, which generated
+   names alone take (`loop_1'`, translate.ml's `generated_name`), and not
+   spelled as a generated name (`loop_1`). *)
 let is_rename_target name =
   let first_ok = function 'a' .. 'z' | 'A' .. 'Z' | '_' -> true | _ -> false in
   let rest_ok = function 'a' .. 'z' | 'A' .. 'Z' | '0' .. '9' | '_' -> true | _ -> false in
   name <> "" && name <> "_" && first_ok name.[0]
   && String.for_all rest_ok name
-  && not (is_keyword name)
+  && (not (is_keyword name))
+  && not (is_generated_spelling name)
 
 let read path =
   let renames = Hashtbl.create 16 in
@@ -36,7 +53,7 @@ let read path =
         match String.split_on_char ' ' line |> List.filter (fun w -> w <> "") with
         | [ roc; ocaml ] when is_rename_target ocaml -> Hashtbl.replace renames roc ocaml
         | [ _; ocaml ] ->
-          Tool_output.malformed "%s:%d: %S renames to %S, which a names.txt target can't be (a keyword, a prime, or not an identifier)" path (index + 1) line ocaml
+          Tool_output.malformed "%s:%d: %S renames to %S, which a names.txt target can't be (a keyword, a prime, a generated name's spelling, or not an identifier)" path (index + 1) line ocaml
         | _ -> Tool_output.malformed "%s:%d: not `RocName ocaml_name`: %S" path (index + 1) line)
     (Tool_output.read_lines path);
   { renames }

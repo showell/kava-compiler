@@ -103,12 +103,17 @@ let environment renames =
     name_collisions_refused = false;
   }
 
-type fixture = { name : string; caught : bool; renames : (string * string) list; definitions : definition list }
+(* [mutation]: a text the emitted OCaml must hold once, and the text of the
+   same length it is replaced with: an emitter bug planted in the output (a
+   dropped binder), which the checker must catch. *)
+type fixture = { name : string; caught : bool; renames : (string * string) list; definitions : definition list; mutation : (string * string) option }
 
 (* A repro and its near miss: [make binder] with the capturing binder, then
    with a harmless one. *)
 let pair ?(renames = fun _ -> []) ?(extra = fun _ -> []) name ~capturing ~harmless make =
-  let one caught choice = { name = name ^ (if caught then "_caught" else "_clean"); caught; renames = renames choice; definitions = stubs @ extra choice @ [ f (make choice) ] } in
+  let one caught choice =
+    { name = name ^ (if caught then "_caught" else "_clean"); caught; renames = renames choice; definitions = stubs @ extra choice @ [ f (make choice) ]; mutation = None }
+  in
   [ one true capturing; one false harmless ]
 
 let while_loop condition statements = node (While { condition; body = block statements })
@@ -213,8 +218,40 @@ let fixtures =
          form: `ref` then names a non-ref, and `:=` and `!` fail to type, so
          the build refuses it before the checker runs. Here the near miss
          only, a ref var beside M.helper renamed onto reference. *)
-      [ { name = "r7_module_value_onto_ref_clean"; caught = false; renames = [ ("M.helper", "reference") ];
-          definitions = stubs @ [ value_definition "helper" (text "a"); f (block [ var "$a" (variable "x"); set_in_if [ set "$a" (call "g" [ variable "$a" ]) ]; value (variable "$a") ]) ] } ] ]
+      [ { name = "r7_module_value_onto_ref_clean"; caught = false; renames = [ ("M.helper", "reference") ]; mutation = None;
+          definitions = stubs @ [ value_definition "helper" (text "a"); f (block [ var "$a" (variable "x"); set_in_if [ set "$a" (call "g" [ variable "$a" ]) ]; value (variable "$a") ]) ] } ];
+      (* The translation-check review, A: a Roc name spelled as a generated
+         one (loop_1, renamed onto first) read in a loop body took the loop
+         function's label. Generated reads are keyed by the emitter's own
+         nodes now: the read is the Roc's, and checks clean. *)
+      [ { name = "review_generated_spelling_clean"; caught = false; renames = [ ("loop_1", "first") ]; mutation = None;
+          definitions =
+            stubs
+            @ [ f (block [ bind "loop_1" (variable "x"); var "$y" (variable "x");
+                           while_loop (variable "c") [ set "$y" (call "h2" [ variable "$y"; variable "loop_1" ]) ]; value (variable "$y") ]) ] } ];
+      (* Review, B: alternatives binding one name; OCaml's or-pattern shares
+         one ident, which the first alternative's node labels. *)
+      [ { name = "review_alternatives_clean"; caught = false; renames = []; mutation = None;
+          definitions =
+            stubs
+            @ [ f (block [ value (node (Match { scrutinee = variable "r"; branches = [
+                  { pattern = node (Alternatives [ node (Tag_pattern { tag = "Ok"; payloads = [ node (Binding "v") ] }); node (Tag_pattern { tag = "Err"; payloads = [ node (Binding "v") ] }) ]);
+                    guard = None; body = call "h" [ variable "v" ] } ] })) ]) ] } ];
+      (* Review, C: versions of a var. The assignment's binder dropped from
+         the output (planted): `h(b)` then reads the stale first version. *)
+      (let stale mutation name =
+         { name; caught = mutation <> None; renames = []; mutation;
+           definitions = stubs @ [ f (block [ var "$b" (variable "x"); set "$b" (call "g" [ variable "$b" ]); value (call "h" [ variable "$b" ]) ]) ] }
+       in
+       [ stale (Some ("let b = (g (b)) in", "let _ = (g (b)) in")) "review_stale_version_caught"; stale None "review_stale_version_clean" ]);
+      (* Review, D: a local recursive lambda named like the module's g. Roc's
+         scoping puts the local in its own body (Can.zig:10048, 10100): `let
+         rec`. Planted: the `rec` dropped, so the call reaches the module's g. *)
+      (let local_recursion mutation name =
+         { name; caught = mutation <> None; renames = []; mutation;
+           definitions = stubs @ [ f (block [ bind "g" (node (Lambda { parameters = [ node (Binding "n") ]; body = call "g" [ variable "n" ] })); value (call "g" [ variable "x" ]) ]) ] }
+       in
+       [ local_recursion (Some ("let rec g = ", "let     g = ")) "review_local_recursion_caught"; local_recursion None "review_local_recursion_clean" ]) ]
 
 let () =
   match Sys.argv with
@@ -228,6 +265,19 @@ let () =
           (match Emit.module_text environment ~roc_name:(fixture.name ^ ".roc") ~fragments:[] m with
            | Some text ->
              let text, entries = Provenance.resolve text in
+             let text =
+               match fixture.mutation with
+               | None -> text
+               | Some (planted, replacement) ->
+                 (* One place, the same length, so every offset holds. *)
+                 let at = ref (-1) and count = ref 0 in
+                 String.iteri (fun i _ -> if i + String.length planted <= String.length text && String.sub text i (String.length planted) = planted then (incr count; at := i)) text;
+                 if !count <> 1 || String.length planted <> String.length replacement then begin
+                   prerr_endline (Printf.sprintf "name_fixtures: %s: %S is in the text %d times (once wanted), or its replacement's length differs" fixture.name planted !count);
+                   exit 1
+                 end;
+                 String.sub text 0 !at ^ replacement ^ String.sub text (!at + String.length planted) (String.length text - !at - String.length planted)
+             in
              let path = Filename.concat out fixture.name in
              Out_channel.with_open_bin (path ^ ".ml") (fun c -> Out_channel.output_string c text);
              Out_channel.with_open_bin (path ^ ".names") (fun c -> Out_channel.output_string c (Provenance.table_text entries))
