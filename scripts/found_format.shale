@@ -42,3 +42,44 @@ function found_oracle_step(text, where)
   if at ~= #ls + 1 then fail(bad .. "lines past its take-calls section") end
   return ""
 end
+
+-- The calls KavaProgram.read makes up to found_in that the printer leaves
+-- out, none of them a step that can refuse there: `search_calls` reads,
+-- `is_judged` asks, and `arity_held`'s answer is checked after found_in.
+const READ_CALLS_NOT_STEPS = {"KavaRules.search_calls", "KavaTyping.is_judged", "KavaRules.arity_held"}
+
+-- The `Kava*.name(` calls of `text` from the line starting `start` to the
+-- first line holding `last`, in order.
+function kava_calls(text, start, last, where)
+  local out = {}
+  local inside = false
+  for l in lines(text) do
+    if not inside and starts_with(trim(l), start) then inside = true end
+    if inside then
+      for m in re_find_all(l, "\\b(Kava[A-Za-z]*\\.[a-z_]+)\\(") do push(out, m.groups[1]) end
+      if contains(l, last) then return out end
+    end
+  end
+  fail(where .. ": no `" .. start .. "` reaching `" .. last .. "`")
+  return nil
+end
+
+-- Where the printer's steps (FoundLines.roc's `found_of`) part from
+-- KavaProgram.read's calls up to found_in (its text `program_text`), but
+-- for READ_CALLS_NOT_STEPS: "" when they are the same calls in the same
+-- order. A dropped, added or swapped step shows here, before any program
+-- runs; the printer's own check against KavaProgram.read (its header)
+-- can't see one whose refusals all fall on programs it reads to the end.
+function printer_steps_drift(printer_text, program_text, where)
+  local read_calls = {}
+  for c in kava_calls(program_text, "read = |", "KavaOwnership.found_in(", where .. " (KavaProgram.read)") do
+    local skipped = false
+    for s in READ_CALLS_NOT_STEPS do
+      if s == c then skipped = true end
+    end
+    if not skipped then push(read_calls, c) end
+  end
+  local steps = kava_calls(printer_text, "found_of = |", "KavaOwnership.found_in(", where .. " (FoundLines.found_of)")
+  if join(steps, " ") == join(read_calls, " ") then return "" end
+  return "the printer's steps are " .. join(steps, ", ") .. "; KavaProgram.read's calls up to found_in are " .. join(read_calls, ", ")
+end

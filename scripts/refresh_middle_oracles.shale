@@ -47,6 +47,8 @@
 --   and crashes when its steps disagree with KavaProgram.read
 --   (FoundLines.roc's header); any other end, or an oracle that doesn't
 --   hold the format (scripts/found_format.shale), stops the refresh.
+--   Before any of it, the printer's steps must be KavaProgram.read's calls
+--   up to found_in, in order (found_format.shale's printer_steps_drift).
 --
 -- And MANIFEST, beside PROGRAMS: the commit, the kava build's key, the
 -- printer's build key and its git hash (which the gate holds the committed
@@ -148,6 +150,8 @@ function main()
   if dirty ~= "" then fail(WHO .. ": roc-js-interpreter has uncommitted changes the oracles would read:\n" .. dirty) end
   local printer_dirty = trim(must(run({"git", "status", "--porcelain", "--", PRINTER}, {timeout_ms = 10000, tail = 5})).out)
   if printer_dirty ~= "" then fail(WHO .. ": " .. PRINTER .. " has uncommitted changes; the MANIFEST names the committed printer, so commit it first") end
+  local drift = printer_steps_drift(read(PRINTER), read(SOURCE .. "/kava/roc/KavaProgram.roc"), WHO)
+  if drift ~= "" then fail(WHO .. ": " .. PRINTER .. "'s steps are not KavaProgram.read's: " .. drift) end
   local commit = git_out({"rev-parse", "HEAD"})
   local branch = git_out({"rev-parse", "--abbrev-ref", "HEAD"})
 

@@ -27,6 +27,10 @@
 -- - found printer: oracles/roc/FoundLines.roc is the printer the MANIFEST's
 --   `printer` line names by its git hash, so the `.found` oracles are its
 --   output, not an older printer's;
+-- - found steps: the printer's steps (FoundLines.roc's `found_of`) are
+--   KavaProgram.read's calls up to found_in at the MANIFEST's commit, in
+--   order, but for the three that can't refuse there
+--   (scripts/found_format.shale); their arguments are not compared;
 -- - found agrees with kava strip: each `.found` refusal, rebuilt as
 --   `kava: <why> (line <n>, column <n>)`, is its program's
 --   `.strip.refusal` byte for byte, and every program kava strips has a
@@ -222,6 +226,20 @@ function check_found_printer()
   return nil
 end
 
+-- The printer's steps are KavaProgram.read's calls up to found_in, at the
+-- MANIFEST's commit (found_format.shale's printer_steps_drift).
+function check_found_steps()
+  if not exists(SOURCE .. "/roc-version") then
+    print("skip 3 middle found steps: no roc-js-interpreter checkout at " .. SOURCE)
+    return nil
+  end
+  local commit = manifest_value("commit")
+  local drift = printer_steps_drift(read(PRINTER), git_show(SOURCE, commit .. ":kava/roc/KavaProgram.roc"), WHO)
+  if drift ~= "" then fail(WHO .. ": 3 middle found steps: " .. drift) end
+  print("ok   3 middle found steps: " .. PRINTER .. "'s steps are KavaProgram.read's calls up to found_in at " .. sub(commit, 1, 8) .. ", in order")
+  return nil
+end
+
 -- Each `.found` refusal is its program's strip refusal, and each program
 -- kava strips has a Found; `steps` is check_counts' answer.
 function check_found_agrees(steps)
@@ -284,5 +302,6 @@ check_digest()
 check_refusals()
 local steps = check_counts()
 check_found_printer()
+check_found_steps()
 check_found_agrees(steps)
 freshness()
