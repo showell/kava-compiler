@@ -8,7 +8,9 @@ exception Fault of Lexer.fault
 (* A result's value, or its Err raised as Fault. *)
 let or_fault = function Ok value -> value | Error error -> raise (Fault error)
 
-(* port-suspect 4 long-function: 45 lines (Roc line 75) *)
+let expect_stop : Kava_reader_syntax.stop = Kava_reader_syntax.At_statement_end
+
+(* port-suspect 4 long-function: 45 lines (Roc line 79) *)
 let expect_statement (reader : Kava_state.state) : Kava_state.state =
 begin
 let next = ((Kava_state.next_token (reader)) : Kava_tokens.spanned).kind in
@@ -24,11 +26,11 @@ let why = ("an `expect` whose expression starts with " ^ (first) ^ " follows a `
 end)
 else (let keyword = (reader : Kava_state.state).at in
 let word = (Kava_state.token (reader)) in
-let read = (or_fault ((Kava_reader_grammar.expression ((Kava_state.advance (reader))) (Kava_reader_syntax.At_statement_end)))) in
+let read = (or_fault ((Kava_reader_grammar.expression ((Kava_state.advance (reader))) (expect_stop)))) in
 let missing = "an `expect` ends with `;`" in
 (match (Kava_reader_expects.joined_line (read) ((U64.plus (keyword) (1)))) with
 | Some (
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 95) *)
+(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 99) *)
 at) -> (begin
 let first = (Kava_state.spelling (read) (at)) in
 let joins = "reads as part of the `expect` above it" in

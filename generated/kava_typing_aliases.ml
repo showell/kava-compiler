@@ -11,7 +11,7 @@ type scanned = { aliases : Kava_types.alias Rlist.t; starts : int Rlist.t }
 type expanding = { written_aliases : written Rlist.t; classes : Rstr.t Rlist.t; owner : Rstr.t; open_names : Rstr.t Rlist.t }
 
 type alias_name_at_result = 
-(* port-suspect 2 anonymous-union-type: named for the union alias_name_at takes as result (Roc line 48) *)
+(* port-suspect 2 anonymous-union-type: named for the union alias_name_at takes as result (Roc line 49) *)
 Named of Rstr.t | Unnamed
 
 let builtins : Rstr.t Rlist.t = (Rlist.of_list [ "number"; "i32"; "i64"; "string"; "boolean"; "bigint" ])
@@ -24,7 +24,7 @@ let kind_at (tokens : Kava_tokens.spanned Rlist.t) (index : int) : Lexer.token_k
 let alias_name_at (tokens : Kava_tokens.spanned Rlist.t) (index : int) : alias_name_at_result =
 begin
 let on_line = (fun 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 50) *)
+(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 51) *)
 at ->
 (match (Rlist.get (tokens) (at)) with
 | Ok (found) -> ((Equality.break_is_eq ((found : Kava_tokens.spanned).before) (Lexer.Same_line)))
@@ -45,7 +45,7 @@ end
 let is_alias_start (tokens : Kava_tokens.spanned Rlist.t) (index : int) : bool =
 (((alias_name_at (tokens) (index))) <> (Unnamed))
 
-(* port-suspect 4 long-function: 60 lines (Roc line 181) *)
+(* port-suspect 4 long-function: 60 lines (Roc line 182) *)
 let rec expansion (shape : Kava_types.shape) (expanding : expanding) : (Kava_types.shape, Rstr.t) result =
 (match shape with
 | Kava_types.Instance (name) -> (begin
@@ -93,7 +93,7 @@ end)
 
 and expanded_fields (fields : (Rstr.t * Kava_types.shape) Rlist.t) (expanding : expanding) : ((Rstr.t * Kava_types.shape) Rlist.t, Rstr.t) result =
 
-(* port-suspect 1 return-exception: early returns raise the function's Early_return (Roc line 249) *)
+(* port-suspect 1 return-exception: early returns raise the function's Early_return (Roc line 250) *)
 let exception Early_return of ((Rstr.t * Kava_types.shape) Rlist.t, Rstr.t) result in
 try
 begin
@@ -102,7 +102,7 @@ Rlist.iter (fields) (fun (field_name, field) ->
 begin
 let found = (match (expansion (field) (expanding)) with Ok value -> value | Error error -> raise (Early_return (Error error))) in
 fields' := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 253) *)
+(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 254) *)
 (Rlist.append (!fields') ((field_name, found)));
 ()
 end);
@@ -110,15 +110,15 @@ Ok (!fields')
 end
 with Early_return value -> value
 
-(* port-suspect 4 long-function: 92 lines (Roc line 75) *)
+(* port-suspect 4 long-function: 92 lines (Roc line 76) *)
 let scanned_in (tokens : Kava_tokens.spanned Rlist.t) : (scanned, Lexer.fault) result =
 
-(* port-suspect 1 return-exception: early returns raise the function's Early_return (Roc line 75) *)
+(* port-suspect 1 return-exception: early returns raise the function's Early_return (Roc line 76) *)
 let exception Early_return of (scanned, Lexer.fault) result in
 try
 begin
 let depth = ref (
-(* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number (Roc line 76) *)
+(* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number (Roc line 77) *)
 0) in
 let at = ref (0) in
 let written = ref (Rlist.empty) in
@@ -130,14 +130,14 @@ let kind = (kind_at (tokens) (!at)) in
 (match (kind, (kind_at (tokens) ((U64.plus (!at) (1))))) with
 | (Lexer.Name ("class"), Lexer.Name (class_name)) -> (begin
 classes := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 85) *)
+(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 86) *)
 (Rlist.append (!classes) (class_name));
 ()
 end)
 | _ -> (()));
 (match (alias_name_at (tokens) (!at)) with
 | Named (name) when (I64.is_eq (!depth) (
-(* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number (Roc line 90) *)
+(* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number (Roc line 91) *)
 0)) -> (begin
 let read = (match (Kava_types.shape_at (tokens) ((U64.plus (!at) (3)))) with Ok value -> value | Error error -> raise (Early_return (Error error))) in
 let refused = (fun index why ->
@@ -153,10 +153,10 @@ end));
 raise (Early_return ((refused ((U64.plus (!at) (1))) ((Rstr.concat (("type: a second alias `" ^ (name) ^ "`: an alias is declared once: ")) ("rename this one, or delete it"))))))
 end));
 written := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 120) *)
+(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 121) *)
 (Rlist.append (!written) (({ name = name; shape = (read : Kava_types.reading).shape; index = (U64.plus (!at) (1)) } : written)));
 starts := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 125) *)
+(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 126) *)
 (Rlist.append (!starts) (!at));
 at := (U64.plus ((read : Kava_types.reading).next) (1));
 ()
@@ -164,36 +164,36 @@ end)
 | _ -> (begin
 depth := (match kind with
 | Lexer.Punct ("(") -> ((I64.plus (!depth) (
-(* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number (Roc line 130) *)
-1)))
-| Lexer.Punct ("[") -> ((I64.plus (!depth) (
 (* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number (Roc line 131) *)
 1)))
-| Lexer.Punct ("{") -> ((I64.plus (!depth) (
+| Lexer.Punct ("[") -> ((I64.plus (!depth) (
 (* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number (Roc line 132) *)
 1)))
-| Lexer.Template_head (_) -> ((I64.plus (!depth) (
+| Lexer.Punct ("{") -> ((I64.plus (!depth) (
 (* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number (Roc line 133) *)
 1)))
-| Lexer.Punct (")") -> (
-(* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number; Roc saturates where this crashes past 63 bits (Roc line 134) *)
-(I64.minus (!depth) (
+| Lexer.Template_head (_) -> ((I64.plus (!depth) (
 (* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number (Roc line 134) *)
 1)))
-| Lexer.Punct ("]") -> (
+| Lexer.Punct (")") -> (
 (* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number; Roc saturates where this crashes past 63 bits (Roc line 135) *)
 (I64.minus (!depth) (
 (* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number (Roc line 135) *)
 1)))
-| Lexer.Punct ("}") -> (
+| Lexer.Punct ("]") -> (
 (* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number; Roc saturates where this crashes past 63 bits (Roc line 136) *)
 (I64.minus (!depth) (
 (* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number (Roc line 136) *)
 1)))
-| Lexer.Template_tail (_) -> (
+| Lexer.Punct ("}") -> (
 (* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number; Roc saturates where this crashes past 63 bits (Roc line 137) *)
 (I64.minus (!depth) (
 (* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number (Roc line 137) *)
+1)))
+| Lexer.Template_tail (_) -> (
+(* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number; Roc saturates where this crashes past 63 bits (Roc line 138) *)
+(I64.minus (!depth) (
+(* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number (Roc line 138) *)
 1)))
 | _ -> (!depth));
 at := (U64.plus (!at) (1));
@@ -213,7 +213,7 @@ let expanding = ({ written_aliases = !written; classes = !classes; owner = (alia
 (match (expansion ((alias).shape) (expanding)) with
 | Ok (found) -> (begin
 aliases := 
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 158) *)
+(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 159) *)
 (Rlist.append (!aliases) (({ name = (alias).name; shape = found } : Kava_types.alias)));
 ()
 end)

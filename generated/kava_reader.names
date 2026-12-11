@@ -4,144 +4,146 @@
 325 error generated-binder 338
 334 raise stdlib Stdlib.raise
 347 error generated-read 338
-418 expect_statement module-value KavaReader.expect_statement
-436 reader roc-binder 120
-494 next roc-binder 124
-503 Kava_state.next_token module-value KavaState.next_token
-526 reader roc-read 120 read 129
-573 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
-597 next roc-read 124 read 134
-630 not stdlib Stdlib.not
-636 Kava_reader_expects.is_expect_start module-value KavaReaderExpects.is_expect_start
-673 next roc-read 124 read 142
-697 raise stdlib Stdlib.raise
-712 Kava_reader_expects.expect_misplaced module-value KavaReaderExpects.expect_misplaced
-750 reader roc-read 120 read 150
-777 follows_semicolon roc-binder 152
-812 reader roc-read 120 read 157
-854 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
-880 Kava_state.previous_token module-value KavaState.previous_token
-907 reader roc-read 120 read 165
-975 is_joining roc-binder 172
-991 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
-1015 next roc-read 124 read 175
-1050 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
-1074 next roc-read 124 read 182
-1107 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
-1131 next roc-read 124 read 188
-1171 is_joining roc-read 172 read 195
-1188 not stdlib Stdlib.not
-1193 follows_semicolon roc-read 152 read 197
-1231 first roc-binder 201
-1240 Kava_state.spelling module-value KavaState.spelling
-1261 reader roc-read 120 read 204
-1282 reader roc-read 120 read 208
-1327 why roc-binder 212
-1381 first roc-read 201 read 215
-1412 raise stdlib Stdlib.raise
-1427 Kava_state.fault_here module-value KavaState.fault_here
-1450 reader roc-read 120 read 222
-1461 why roc-read 212 read 225
-1530 keyword roc-binder 228
-1541 reader roc-read 120 read 231
-1578 word roc-binder 234
-1586 Kava_state.token module-value KavaState.token
-1604 reader roc-read 120 read 237
-1620 read roc-binder 239
-1628 or_fault module-value KavaReader.or_fault
-1639 Kava_reader_grammar.expression module-value KavaReaderGrammar.expression
-1672 Kava_state.advance module-value KavaState.advance
-1692 reader roc-read 120 read 245
-1750 missing roc-binder 248
-1799 Kava_reader_expects.joined_line module-value KavaReaderExpects.joined_line
-1832 read roc-read 239 read 254
-1850 keyword roc-read 228 read 256
-1964 at roc-binder 261
-1982 first roc-binder 265
-1991 Kava_state.spelling module-value KavaState.spelling
-2012 read roc-read 239 read 268
-2019 at roc-read 261 read 269
-2031 joins roc-binder 271
-2087 why roc-binder 275
-2095 missing roc-read 248 read 278
-2137 first roc-read 265 read 280
-2153 joins roc-read 271 read 282
-2165 raise stdlib Stdlib.raise
-2180 Kava_state.fault_here module-value KavaState.fault_here
-2207 read roc-read 239 read 291
-2223 at roc-read 261 read 292
-2250 why roc-read 275 read 293
-2284 not stdlib Stdlib.not
-2290 Kava_state.is_punct module-value KavaState.is_punct
-2311 read roc-read 239 read 302
-2342 found roc-binder 308
-2351 Kava_state.spelling module-value KavaState.spelling
-2372 read roc-read 239 read 311
-2380 read roc-read 239 read 314
-2414 raise stdlib Stdlib.raise
-2429 Kava_state.fault_here module-value KavaState.fault_here
-2452 read roc-read 239 read 321
-2461 missing roc-read 248 read 324
-2484 found roc-read 308 read 326
-2512 ended roc-binder 329
-2521 Kava_state.advance module-value KavaState.advance
-2541 read roc-read 239 read 332
-2555 semicolon roc-binder 334
-2568 Kava_state.token module-value KavaState.token
-2586 read roc-read 239 read 337
-2600 span roc-binder 339
-2619 word roc-read 234 read 344
-2662 semicolon roc-read 334 read 349
-2720 word roc-read 234 read 356
-2764 word roc-read 234 read 361
-2845 semicolon roc-read 334 read 368
-2905 semicolon roc-read 334 read 374
-3013 expected roc-binder 378
-3037 keyword roc-read 228 read 380
-3054 ended roc-read 329 read 384
-3091 span roc-read 339 read 386
-3128 ended roc-read 329 read 391
-3166 ended roc-read 329 read 397
-3202 expected roc-read 378 read 400
-3252 program module-value KavaReader.program
-3261 source roc-binder 27
-3350 scanned roc-binder 31
-3361 or_fault module-value KavaReader.or_fault
-3372 Kava_typing_aliases.scanned_in module-value KavaTypingAliases.scanned_in
-3405 source roc-read 27 read 37
-3451 reader roc-var-binder 39 version 39
-3466 Kava_state.start_of module-value KavaState.start_of
-3487 source roc-read 27 read 44
-3513 scanned roc-read 31 read 48
-3577 scanned roc-read 31 read 53
-3657 loop_1 generated-binder 334
-3664 reader roc-var-binder 39 version 64
-3677 not stdlib Stdlib.not
-3682 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
-3708 Kava_state.token module-value KavaState.token
-3726 reader roc-var-read 39 version 64 read 61
-3794 Kava_state.is_punct module-value KavaState.is_punct
-3815 reader roc-var-read 39 version 64 read 69
-3843 raise stdlib Stdlib.raise
-3858 Kava_state.fault_here module-value KavaState.fault_here
-3881 reader roc-var-read 39 version 64 read 79
-3938 reader roc-var-binder 39 version 82
-3952 Kava_state.is_word module-value KavaState.is_word
-3972 reader roc-var-read 39 version 64 read 87
-4005 expect_statement module-value KavaReader.expect_statement
-4023 reader roc-var-read 39 version 64 read 95
-4050 or_fault module-value KavaReader.or_fault
-4061 Kava_reader_grammar.statement module-value KavaReaderGrammar.statement
-4092 reader roc-var-read 39 version 64 read 101
-4113 loop_1 generated-read 334
-4121 reader roc-var-read 39 version 82
-4144 or_fault module-value KavaReader.or_fault
-4155 Kava_reader_expects.expect_kept_apart module-value KavaReaderExpects.expect_kept_apart
-4194 reader roc-var-read 39 version 64 read 105
-4206 reader roc-var-read 39 version 64 read 108
-4218 loop_1 generated-read 334
-4225 reader roc-var-read 39 version 39
-4242 value generated-binder 335
-4254 value generated-read 335
-4278 error generated-binder 336
-4293 error generated-read 336
+359 expect_stop module-value KavaReader.expect_stop
+499 expect_statement module-value KavaReader.expect_statement
+517 reader roc-binder 125
+575 next roc-binder 129
+584 Kava_state.next_token module-value KavaState.next_token
+607 reader roc-read 125 read 134
+654 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
+678 next roc-read 129 read 139
+711 not stdlib Stdlib.not
+717 Kava_reader_expects.is_expect_start module-value KavaReaderExpects.is_expect_start
+754 next roc-read 129 read 147
+778 raise stdlib Stdlib.raise
+793 Kava_reader_expects.expect_misplaced module-value KavaReaderExpects.expect_misplaced
+831 reader roc-read 125 read 155
+858 follows_semicolon roc-binder 157
+893 reader roc-read 125 read 162
+935 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
+961 Kava_state.previous_token module-value KavaState.previous_token
+988 reader roc-read 125 read 170
+1056 is_joining roc-binder 177
+1072 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
+1096 next roc-read 129 read 180
+1131 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
+1155 next roc-read 129 read 187
+1188 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
+1212 next roc-read 129 read 193
+1252 is_joining roc-read 177 read 200
+1269 not stdlib Stdlib.not
+1274 follows_semicolon roc-read 157 read 202
+1312 first roc-binder 206
+1321 Kava_state.spelling module-value KavaState.spelling
+1342 reader roc-read 125 read 209
+1363 reader roc-read 125 read 213
+1408 why roc-binder 217
+1462 first roc-read 206 read 220
+1493 raise stdlib Stdlib.raise
+1508 Kava_state.fault_here module-value KavaState.fault_here
+1531 reader roc-read 125 read 227
+1542 why roc-read 217 read 230
+1611 keyword roc-binder 233
+1622 reader roc-read 125 read 236
+1659 word roc-binder 239
+1667 Kava_state.token module-value KavaState.token
+1685 reader roc-read 125 read 242
+1701 read roc-binder 244
+1709 or_fault module-value KavaReader.or_fault
+1720 Kava_reader_grammar.expression module-value KavaReaderGrammar.expression
+1753 Kava_state.advance module-value KavaState.advance
+1773 reader roc-read 125 read 250
+1784 expect_stop module-value KavaReader.expect_stop
+1807 missing roc-binder 253
+1856 Kava_reader_expects.joined_line module-value KavaReaderExpects.joined_line
+1889 read roc-read 244 read 259
+1907 keyword roc-read 233 read 261
+2021 at roc-binder 266
+2039 first roc-binder 270
+2048 Kava_state.spelling module-value KavaState.spelling
+2069 read roc-read 244 read 273
+2076 at roc-read 266 read 274
+2088 joins roc-binder 276
+2144 why roc-binder 280
+2152 missing roc-read 253 read 283
+2194 first roc-read 270 read 285
+2210 joins roc-read 276 read 287
+2222 raise stdlib Stdlib.raise
+2237 Kava_state.fault_here module-value KavaState.fault_here
+2264 read roc-read 244 read 296
+2280 at roc-read 266 read 297
+2307 why roc-read 280 read 298
+2341 not stdlib Stdlib.not
+2347 Kava_state.is_punct module-value KavaState.is_punct
+2368 read roc-read 244 read 307
+2399 found roc-binder 313
+2408 Kava_state.spelling module-value KavaState.spelling
+2429 read roc-read 244 read 316
+2437 read roc-read 244 read 319
+2471 raise stdlib Stdlib.raise
+2486 Kava_state.fault_here module-value KavaState.fault_here
+2509 read roc-read 244 read 326
+2518 missing roc-read 253 read 329
+2541 found roc-read 313 read 331
+2569 ended roc-binder 334
+2578 Kava_state.advance module-value KavaState.advance
+2598 read roc-read 244 read 337
+2612 semicolon roc-binder 339
+2625 Kava_state.token module-value KavaState.token
+2643 read roc-read 244 read 342
+2657 span roc-binder 344
+2676 word roc-read 239 read 349
+2719 semicolon roc-read 339 read 354
+2777 word roc-read 239 read 361
+2821 word roc-read 239 read 366
+2902 semicolon roc-read 339 read 373
+2962 semicolon roc-read 339 read 379
+3070 expected roc-binder 383
+3094 keyword roc-read 233 read 385
+3111 ended roc-read 334 read 389
+3148 span roc-read 344 read 391
+3185 ended roc-read 334 read 396
+3223 ended roc-read 334 read 402
+3259 expected roc-read 383 read 405
+3309 program module-value KavaReader.program
+3318 source roc-binder 27
+3407 scanned roc-binder 31
+3418 or_fault module-value KavaReader.or_fault
+3429 Kava_typing_aliases.scanned_in module-value KavaTypingAliases.scanned_in
+3462 source roc-read 27 read 37
+3508 reader roc-var-binder 39 version 39
+3523 Kava_state.start_of module-value KavaState.start_of
+3544 source roc-read 27 read 44
+3570 scanned roc-read 31 read 48
+3634 scanned roc-read 31 read 53
+3714 loop_1 generated-binder 334
+3721 reader roc-var-binder 39 version 64
+3734 not stdlib Stdlib.not
+3739 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
+3765 Kava_state.token module-value KavaState.token
+3783 reader roc-var-read 39 version 64 read 61
+3851 Kava_state.is_punct module-value KavaState.is_punct
+3872 reader roc-var-read 39 version 64 read 69
+3900 raise stdlib Stdlib.raise
+3915 Kava_state.fault_here module-value KavaState.fault_here
+3938 reader roc-var-read 39 version 64 read 79
+3995 reader roc-var-binder 39 version 82
+4009 Kava_state.is_word module-value KavaState.is_word
+4029 reader roc-var-read 39 version 64 read 87
+4062 expect_statement module-value KavaReader.expect_statement
+4080 reader roc-var-read 39 version 64 read 95
+4107 or_fault module-value KavaReader.or_fault
+4118 Kava_reader_grammar.statement module-value KavaReaderGrammar.statement
+4149 reader roc-var-read 39 version 64 read 101
+4170 loop_1 generated-read 334
+4178 reader roc-var-read 39 version 82
+4201 or_fault module-value KavaReader.or_fault
+4212 Kava_reader_expects.expect_kept_apart module-value KavaReaderExpects.expect_kept_apart
+4251 reader roc-var-read 39 version 64 read 105
+4263 reader roc-var-read 39 version 64 read 108
+4275 loop_1 generated-read 334
+4282 reader roc-var-read 39 version 39
+4299 value generated-binder 335
+4311 value generated-read 335
+4335 error generated-binder 336
+4350 error generated-read 336
