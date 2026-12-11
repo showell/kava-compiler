@@ -318,7 +318,7 @@ the fixtures in gate 2 (docs/GATES.md).
 
 Every piece of the model is gone. The Roc side stays: `roc_reads`,
 `var_versions` and `vars_at_loops`, Var_shadows_var (`name_resolution`'s
-`shadowing_vars`, its only refusal), `Names.read`'s target checks, and the
+`var_shadow_refusals`, its only refusal), `Names.read`'s target checks, and the
 spellings `generated_name` primes against.
 
 Still open: the walk is a model. A roc-ast mode exporting Can's

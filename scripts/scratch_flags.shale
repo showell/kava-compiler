@@ -1,0 +1,8 @@
+-- scripts/scratch_flags.shale: a library (use("./scratch_flags.shale")),
+-- not a script to run: the dune flags of every scratch build of generated
+-- code and its drivers (scripts/transpile.shale's names check,
+-- scripts/transpiled_trees.shale's build, scripts/name_fixtures.shale's
+-- checker). One home, so the three builds can't drift apart: every warning
+-- an error, but those the repository's own dune files turn off too.
+
+const STRICT_FLAGS = "(flags (:standard -w +a-4-9-30-40-41-42-44-45-70 -warn-error +a))"

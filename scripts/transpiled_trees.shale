@@ -26,6 +26,7 @@
 -- generated files. It stops if a step fails or no tree matches, and
 -- prints each step's time.
 
+use("./scratch_flags.shale")
 const WHO = "scripts/transpiled_trees.shale"
 const CHECKOUT = "run" .. re_replace(real("."), "[^A-Za-z0-9]+", "-")
 const LATEST = "build:scratch/transpiled-trees/" .. CHECKOUT .. ".latest"
@@ -39,7 +40,6 @@ const ENTRIES = "Resolve.program\nAstLines.resolved_lines_of\n"
 -- pass, but this no longer tests the lexer that ships.
 const ROC_SHAPED_LEXER_REVISION = "b0e1244^"
 const TOKEN_LINES = "transpiler/fixtures/token_lines.ml"
-const FLAGS = "(flags (:standard -w +a-4-9-30-40-41-42-44-45-70 -warn-error +a))"
 
 function step(what, r)
   print(what .. ": " .. r.ms .. " ms")
@@ -73,10 +73,10 @@ function main()
   for p in glob("lib/*") do copy(p, build .. "/roc/" .. basename(p)) end
   for p in glob(generated .. "/*.ml") do copy(p, build .. "/port/" .. basename(p)) end
   for p in glob(context .. "/*.ml") do copy(p, build .. "/port/" .. basename(p)) end
-  replace(build .. "/port/dune", "; Scratch: the transpiler's output (" .. WHO .. ").\n(library\n (name port)\n (wrapped false)\n (libraries roc)\n " .. FLAGS .. ")\n")
+  replace(build .. "/port/dune", "; Scratch: the transpiler's output (" .. WHO .. ").\n(library\n (name port)\n (wrapped false)\n (libraries roc)\n " .. STRICT_FLAGS .. ")\n")
   copy("driver/oracle_compare.ml", build .. "/driver/oracle_compare.ml")
   copy("driver/compare_resolved_trees.ml", build .. "/driver/compare_resolved_trees.ml")
-  replace(build .. "/driver/dune", "(executable\n (name compare_resolved_trees)\n (modules oracle_compare compare_resolved_trees)\n (libraries port roc)\n " .. FLAGS .. ")\n")
+  replace(build .. "/driver/dune", "(executable\n (name compare_resolved_trees)\n (modules oracle_compare compare_resolved_trees)\n (libraries port roc)\n " .. STRICT_FLAGS .. ")\n")
   step("build", run({"dune", "build", "--root", real(build), "./driver/compare_resolved_trees.exe", "@port/check"}, {timeout_ms = 300000, tail = 40, nice = 19}))
   local compared = step("compare", run({"dune", "exec", "--root", real(build), "--no-build", "./driver/compare_resolved_trees.exe", "--",
     real("oracles/inputs")}, {timeout_ms = 300000, tail = 10}))

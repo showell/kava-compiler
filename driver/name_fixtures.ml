@@ -60,7 +60,7 @@ let stubs =
 
 (* Each fixture numbers its own nodes from here, so adding a fixture
    renumbers no other's. *)
-let fixture_ids_after = !next_id
+let ids_after_stubs = !next_id
 
 (* f's parameters: x, c, xs, r and k, each a name the bodies read. *)
 let f body =
@@ -140,7 +140,7 @@ let untyped = ([], [], [])
    with a harmless one. *)
 let pair ?(renames = fun _ -> []) ?(extra = fun _ -> []) name ~capturing ~harmless make =
   let one caught choice =
-    next_id := fixture_ids_after;
+    next_id := ids_after_stubs;
     { name = name ^ (if caught then "_caught" else "_clean"); caught; renames = renames choice; definitions = stubs @ extra choice @ [ f (make choice) ]; mutation = None;
       type_declarations = []; types = []; compared = [] }
   in
@@ -149,7 +149,7 @@ let pair ?(renames = fun _ -> []) ?(extra = fun _ -> []) name ~capturing ~harmle
 (* One fixture, no near miss made beside it: [definitions ()], beside the
    stubs. *)
 let unpaired ?(renames = []) ?mutation ?(typed = untyped) ~caught name definitions =
-  next_id := fixture_ids_after;
+  next_id := ids_after_stubs;
   let type_declarations, types, compared = typed in
   { name; caught; renames; mutation; definitions = stubs @ definitions (); type_declarations; types; compared }
 

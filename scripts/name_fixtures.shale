@@ -14,6 +14,7 @@
 -- export) and find every near miss clean. Needs no Roc tool: gate 2 runs
 -- it, and so does scripts/transpiled_trees.shale.
 
+use("./scratch_flags.shale")
 const WHO = "scripts/name_fixtures.shale"
 const OUT = arg("out", "")
 -- The names check's fixtures, each with the outcome it must have: exactly
@@ -146,7 +147,7 @@ function main()
   replace(build .. "/fixtures/dune", "; Scratch: the names check's fixtures (" .. WHO .. ").\n(library\n (name name_fixtures)\n (wrapped false)\n (libraries roc)\n (flags (-w -a)))\n")
   copy("driver/check_names.ml", build .. "/driver/check_names.ml")
   copy("transpiler/provenance.ml", build .. "/driver/provenance.ml")
-  replace(build .. "/driver/dune", "(executable\n (name check_names)\n (modules provenance check_names)\n (libraries compiler-libs.common)\n (flags (:standard -w +a-4-9-30-40-41-42-44-45-70 -warn-error +a)))\n")
+  replace(build .. "/driver/dune", "(executable\n (name check_names)\n (modules provenance check_names)\n (libraries compiler-libs.common)\n " .. STRICT_FLAGS .. ")\n")
   step("the fixtures' build", run({"dune", "build", "--root", real(build), "./driver/check_names.exe", "@fixtures/check"}, {timeout_ms = 300000, tail = 40, nice = 19}))
   check_fixtures(build, fixtures)
   if OUT == "" then remove_tree(fixtures) end

@@ -37,6 +37,7 @@
 -- (scripts/transpiled_trees.shale passes the Roc-shaped lexer the
 -- generated layers call).
 
+use("./scratch_flags.shale")
 const WHO = "scripts/transpile.shale"
 const SOURCE = "repos:roc-js-interpreter"
 const APP = "kava/roc/Kava.roc"
@@ -61,7 +62,6 @@ const PORT = arg("port", "port")
 const HAND_ONLY = {"compiler/front_end.ml", "compiler/shared_refusal.ml"}
 const OUT_ML = re_replace(re_replace(arg("out", "generated"), "^(\\./)+", ""), "/+$", "")
 const CONTEXT = arg("context", "")
-const CHECK_FLAGS = "(flags (:standard -w +a-4-9-30-40-41-42-44-45-70 -warn-error +a))"
 -- What main.exe writes this run, before the names check passes.
 const STAGED = OUT .. "/staged"
 -- OUT_ML's files with the staged ones over them: what the check holds.
@@ -133,10 +133,10 @@ function build_and_check_names()
     end
   end
   for p in glob(CANDIDATE .. "/*.ml") do copy(p, build .. "/port/" .. basename(p)) end
-  replace(build .. "/port/dune", "; Scratch: the transpiler's output, for the names check (" .. WHO .. ").\n(library\n (name port)\n (wrapped false)\n (libraries roc)\n " .. CHECK_FLAGS .. ")\n")
+  replace(build .. "/port/dune", "; Scratch: the transpiler's output, for the names check (" .. WHO .. ").\n(library\n (name port)\n (wrapped false)\n (libraries roc)\n " .. STRICT_FLAGS .. ")\n")
   copy("driver/check_names.ml", build .. "/driver/check_names.ml")
   copy("transpiler/provenance.ml", build .. "/driver/provenance.ml")
-  replace(build .. "/driver/dune", "(executable\n (name check_names)\n (modules provenance check_names)\n (libraries compiler-libs.common)\n " .. CHECK_FLAGS .. ")\n")
+  replace(build .. "/driver/dune", "(executable\n (name check_names)\n (modules provenance check_names)\n (libraries compiler-libs.common)\n " .. STRICT_FLAGS .. ")\n")
   local built = run({"dune", "build", "--root", real(build), "./driver/check_names.exe", "@port/check"}, {timeout_ms = 300000, tail = 40, nice = 19})
   if built.code ~= 0 then print(built.out) fail(WHO .. ": the generated .ml files don't build, so their names can't be checked (above)") end
   local checked = run({"dune", "exec", "--root", real(build), "--no-build", "./driver/check_names.exe", "--",

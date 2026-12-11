@@ -2212,7 +2212,7 @@ type scoped_binding = { roc_spelling : string; bound_at : unit located }
    or reads (`generated_name` avoids them); and the Roc side the emitter
    labels its names with. *)
 type name_resolution = {
-  shadowing_vars : (unit located * Refusal.kind) list;
+  var_shadow_refusals : (unit located * Refusal.kind) list;
   ocaml_spellings : string list;
   roc_reads : ((int * string) * int option) list;  (** see [definition_state.roc_reads] *)
   var_versions : ((int * string) * int) list;  (** see [definition_state.var_versions] *)
@@ -2237,7 +2237,7 @@ type name_resolution = {
    set first. *)
 let name_resolution environment (d : definition) : name_resolution =
   let parameters, body = parameters_and_body d in
-  let shadowing_vars = ref [] and spellings = ref [] and roc_reads = ref [] and var_versions = ref [] and vars_at_loops = ref [] in
+  let var_shadow_refusals = ref [] and spellings = ref [] and roc_reads = ref [] and var_versions = ref [] and vars_at_loops = ref [] in
   (* Each var binding's current version, in Roc's order: the node of its
      `var` statement, then of each assignment, a loop body's entry, a
      fold's `for` (see [loop_var]). *)
@@ -2343,7 +2343,7 @@ let name_resolution environment (d : definition) : name_resolution =
         walk_statements inner rest
       | Var { variable; initial } ->
         walk scope initial;
-        if List.exists (fun b -> b.roc_spelling = variable) scope then shadowing_vars := (at s, Refusal.Var_shadows_var variable) :: !shadowing_vars;
+        if List.exists (fun b -> b.roc_spelling = variable) scope then var_shadow_refusals := (at s, Refusal.Var_shadows_var variable) :: !var_shadow_refusals;
         Hashtbl.replace versions s.id s.id;
         walk_statements (bind scope s variable) rest
       | Assign { variable; assigned } ->
@@ -2373,7 +2373,7 @@ let name_resolution environment (d : definition) : name_resolution =
         walk_statements scope rest)
   in
   walk (List.fold_left (fun scope p -> bind_pattern scope p) [] parameters) body;
-  { shadowing_vars = List.rev !shadowing_vars; ocaml_spellings = !spellings; roc_reads = !roc_reads; var_versions = !var_versions; vars_at_loops = !vars_at_loops }
+  { var_shadow_refusals = List.rev !var_shadow_refusals; ocaml_spellings = !spellings; roc_reads = !roc_reads; var_versions = !var_versions; vars_at_loops = !vars_at_loops }
 
 (* A definition's OCaml name at module level, as `definition` writes it:
    a nominal type's function by names.txt (none when it names none, which
@@ -2408,8 +2408,8 @@ let definition environment (d : definition) =
   environment.current_definition.roc_reads <- resolution.roc_reads;
   environment.current_definition.var_versions <- resolution.var_versions;
   environment.current_definition.vars_at_loops <- resolution.vars_at_loops;
-  let vars_shadow = resolution.shadowing_vars <> [] in
-  List.iter (fun (bound_at, kind) -> Refusal.refuse environment.refusals kind bound_at) resolution.shadowing_vars;
+  let vars_shadow = resolution.var_shadow_refusals <> [] in
+  List.iter (fun (bound_at, kind) -> Refusal.refuse environment.refusals kind bound_at) resolution.var_shadow_refusals;
   let* name, rename_note =
     match String.rindex_opt d.definition_name '.' with
     | Some _ -> (
