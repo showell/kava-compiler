@@ -147,7 +147,7 @@ let rec to_string = function
 (* A local Result whose error union is one bare tag (`[Err([NotStatic]),
    Ok(Str)]`), which translates as an option. A function's declared Try is
    not one: the checker prints it as `Try(...)`. *)
-let is_optional_result = function
+let is_local_optional_result = function
   | Some (Tag_union { tags; _ }) -> (
     match List.sort compare tags with
     | [ ("Err", [ Tag_union { tags = [ (_, []) ]; _ } ]); ("Ok", [ _ ]) ] -> true

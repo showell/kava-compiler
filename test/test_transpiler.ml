@@ -1787,21 +1787,20 @@ let () =
     (Translate.pattern typed_pattern_environment
        (node (Alternatives [ node ~line:9 (Tag_pattern { tag = "NoStep"; payloads = [] }); node ~line:9 (Tag_pattern { tag = "Stepped"; payloads = [ node Wildcard ] }) ]))
      = Some "(None | Some (_))");
-  (* Pass 3's dead-tag step (Options.prune): which tags no code builds go,
+  (* Pass 3's dead-tag step (Dead_tags.remove): which tags no code builds go,
      each rule beside a near miss. The union [Live, Dead(Str)] in module P. *)
   let reason = anonymous "reason" [ ("Live", []); ("Dead", [ node (Type_name "Str") ]) ] in
   let defined ?annotation name value = { definition_span = None; definition_name = name; annotation; definition_value = value } in
   let builds tag = defined "builder" (node (Tag tag)) in
   let arm tag = { pattern = node (Tag_pattern { tag; payloads = (if tag = "Dead" then [ node (Binding "why") ] else []) }); guard = None; body = variable "x" } in
   let matcher arms = defined "matcher" (node (Match { scrutinee = variable "r"; branches = arms })) in
-  let prune ?(cut_over = []) ?(entries = []) ?(decls = [ reason ]) ?(module_name = "P") reached =
+  let prune ?(cut_over = []) ?(entries = []) ?(decls = [ reason ]) ?(module_name = "P") ?(records = []) reached =
     let m = { module_name; type_declarations = decls; definitions = reached; expects = 0; imports = [] } in
-    Options.prune ~cut_over ~entries ~modules:[ (m, Checked_types.index [], reached) ]
+    Dead_tags.remove ~cut_over ~entries ~modules:[ (m, Checked_types.index records, reached) ]
   in
-  let dead_of ?cut_over ?entries ?decls reached = (snd (prune ?cut_over ?entries ?decls reached)).dead_tags in
+  let dead_of ?cut_over ?entries ?decls ?records reached = (snd (prune ?cut_over ?entries ?decls ?records reached)).dead_tags in
   check "a tag no code builds is dead" (dead_of [ builds "Live" ] = [ "Dead" ]);
   check "near miss: a tag built (bare or called) is live" (dead_of [ builds "Live"; builds "Dead" ] = []);
-  check "a tag passed as a function is built" (dead_of [ builds "Live"; defined "g" (node (Call { callee = variable "map"; arguments = [ node (Tag "Dead") ] })) ] = []);
   check "a union the Roc names (not anonymous): its tags stay"
     (dead_of ~decls:[ anonymous ~named_for:None "reason" [ ("Live", []); ("Dead", []) ] ] [ builds "Live" ] = []);
   check "a tag a named union holds too: it stays"
@@ -1819,7 +1818,7 @@ let () =
   check "an arm that needs the tag goes; the match keeps the rest"
     (match prune [ builds "Live"; matcher [ arm "Live"; arm "Dead" ] ] with
      | [ (m, _, reached) ], { dead_tags = [ "Dead" ]; _ } ->
-       let arms (d : definition) = match d.definition_value.shape with Match { branches; _ } -> List.map (fun (b : branch) -> Options.tags_in b.pattern) branches | _ -> [] in
+       let arms (d : definition) = match d.definition_value.shape with Match { branches; _ } -> List.map (fun (b : branch) -> Dead_tags.pattern_tags b.pattern) branches | _ -> [] in
        List.map arms (List.filter (fun (d : definition) -> d.definition_name = "matcher") reached) = [ [ [ "Live" ] ] ]
        && List.map arms (List.filter (fun (d : definition) -> d.definition_name = "matcher") m.definitions) = [ [ [ "Live" ] ] ]
        && (match m.type_declarations with
@@ -1828,7 +1827,25 @@ let () =
      | _ -> false);
   let alternatives = { pattern = node (Alternatives [ node (Tag_pattern { tag = "Live"; payloads = [] }); node (Tag_pattern { tag = "Dead"; payloads = [ node Wildcard ] }) ]); guard = None; body = variable "x" } in
   check "one alternative of several names it: it stays"
-    (dead_of [ builds "Live"; matcher [ alternatives; { pattern = node Wildcard; guard = None; body = variable "x" } ] ] = []);
+    (dead_of [ builds "Live"; matcher [ alternatives; arm "Live" ] ] = []);
+  check "near miss: an arm that needs it inside a record pattern goes"
+    (dead_of [ builds "Live"; matcher [ { pattern = node (Record_pattern [ ("f", node (Tag_pattern { tag = "Dead"; payloads = [ node Wildcard ] })) ]); guard = None; body = variable "x" }; arm "Live" ] ]
+     = [ "Dead" ]);
+  check "kept in one place, kept where an arm comes to stay (the rules settle)"
+    (let three = anonymous "reason" [ ("Live", []); ("D1", []); ("D2", []) ] in
+     let both = { pattern = node (Alternatives [ node (Tag_pattern { tag = "D1"; payloads = [] }); node (Tag_pattern { tag = "D2"; payloads = [] }) ]); guard = None; body = variable "x" } in
+     let let_d1 = defined "g" (node (Block [ node (Let { pattern = node (Tag_pattern { tag = "D1"; payloads = [] }); bound = variable "r" }) ])) in
+     dead_of ~decls:[ three ] [ builds "Live"; let_d1; matcher [ both; arm "Live" ] ] = []);
+  let typed_matcher catch_all = defined "matcher" (node (Match { scrutinee = node ~line:9 (Variable { qualifier = None; base = "r" }); branches = [ arm "Live"; { pattern = catch_all; guard = None; body = variable "y" } ] })) in
+  let scrutinee_record = { Checked_types.category = Checked_types.Expression; tag = "test"; span = Some { Span.start = { line = 9; column = 1 }; stop = { line = 9; column = 2 } }; type_text = "[Live, Dead(Str)]" } in
+  check "a catch-all arm that stays may stand for it: it stays"
+    (dead_of ~records:[ scrutinee_record ] [ builds "Live"; typed_matcher (node Wildcard) ] = []);
+  check "a catch-all of no known type: it stays" (dead_of [ builds "Live"; typed_matcher (node (Binding "other")) ] = []);
+  check "near miss: a catch-all whose own type holds no dead tag: dead"
+    (dead_of
+       ~records:[ scrutinee_record; { Checked_types.category = Checked_types.Pattern; tag = "test"; span = Some { Span.start = { line = 10; column = 1 }; stop = { line = 10; column = 2 } }; type_text = "U8" } ]
+       [ builds "Live"; typed_matcher (node ~line:10 (Binding "other")) ]
+     = [ "Dead" ]);
   check "near miss: an Err arm whose payload needs it goes"
     (dead_of [ builds "Live"; matcher [ { pattern = node (Tag_pattern { tag = "Err"; payloads = [ node (Tag_pattern { tag = "Dead"; payloads = [ node Wildcard ] }) ] }); guard = None; body = variable "x" }; arm "Live" ] ]
      = [ "Dead" ]);
@@ -1838,7 +1855,7 @@ let () =
   check "the checked types lose the dead tag"
     (let records = [ { Checked_types.category = Checked_types.Expression; tag = "test"; span = Some { Span.start = { line = 3; column = 1 }; stop = { line = 3; column = 2 } }; type_text = "Try(U8, [Live, Dead(Str)])" } ] in
      let m = { module_name = "P"; type_declarations = [ reason ]; definitions = []; expects = 0; imports = [] } in
-     match Options.prune ~cut_over:[] ~entries:[] ~modules:[ (m, Checked_types.index records, [ builds "Live" ]) ] with
+     match Dead_tags.remove ~cut_over:[] ~entries:[] ~modules:[ (m, Checked_types.index records, [ builds "Live" ]) ] with
      | [ (_, index, _) ], _ ->
        Checked_types.expression_type index { Span.start = { line = 3; column = 1 }; stop = { line = 3; column = 2 } }
        = Some (Checked_type.parse "Try(U8, [Live])")
@@ -1851,10 +1868,11 @@ let () =
     List.map (fun (line, type_text) -> { Checked_types.category; tag = "test"; span = at line; type_text }) pairs
   in
   let lone_try = "Try(U8, [Missing])" in
-  let decided ?(compared = []) ?(decls = [ lone ]) ?(records = []) reached =
+  let decided ?(compared = []) ?(cut_over = []) ?(decls = [ lone ]) ?(records = []) reached =
     let m = { module_name = "P"; type_declarations = decls; definitions = reached; expects = 0; imports = [] } in
-    let o = Options.decide ~compared ~cut_over:[] ~modules:[ (m, Checked_types.index records, reached) ] in
-    (o.optional_errors, List.map fst o.errors_declined)
+    let hand = List.map (fun n -> ({ module_name = n; type_declarations = []; definitions = []; expects = 0; imports = [] }, Checked_types.index [], [])) cut_over in
+    let o = Options.decide ~compared ~cut_over ~modules:((m, Checked_types.index records, reached) :: hand) in
+    (o.option_error_tags, List.map fst o.error_tags_declined)
   in
   check "a lone bare error tag of the run's own union: its Try is an option" (decided [] = ([ "Missing" ], []));
   check "near miss: two error tags: no option" (decided ~decls:[ anonymous "f_error" [ ("Missing", []); ("Other", []) ] ] [] = ([], []));
@@ -1866,7 +1884,7 @@ let () =
   let try_of line = node ~line (Call { callee = variable "f"; arguments = [] }) in
   check "a `?` on it: declined"
     (decided ~records:(typed_records [ (4, lone_try) ]) (use (node (Try_or_return (try_of 4)))) = ([], [ "Missing" ]));
-  check "near miss: a `?` on another Try: an option"
+  check "near miss: a `?` on a Try of another tag declines only that tag"
     (decided ~records:(typed_records [ (4, "Try(U8, [Other])") ]) (use (node (Try_or_return (try_of 4)))) = ([ "Missing" ], []));
   check "an Err built from a value: declined"
     (decided ~records:(typed_records [ (5, lone_try) ]) (use (node ~line:5 (Call { callee = node (Tag "Err"); arguments = [ variable "e" ] })))
@@ -1886,6 +1904,14 @@ let () =
   check "a builtin reads it: declined"
     (decided ~records:(typed_records [ (4, lone_try) ])
        (use (node (Call { callee = node (Variable { qualifier = Some "Try"; base = "is_ok" }); arguments = [ try_of 4 ] }))) = ([], [ "Missing" ]));
+  check "an operator reads it: declined"
+    (decided ~records:(typed_records [ (4, lone_try) ]) (use (node (Binary { operator = Equal; left = try_of 4; right = variable "y" })))
+     = ([], [ "Missing" ]));
+  check "Ok passed as a function: declined"
+    (decided ~records:(typed_records [ (4, "U8 -> " ^ lone_try) ]) (use (node (Call { callee = variable "map"; arguments = [ node ~line:4 (Tag "Ok") ] }))) = ([], [ "Missing" ]));
+  check "a cut-over module's function takes it: declined"
+    (decided ~cut_over:[ "Q" ] ~records:(typed_records [ (4, lone_try) ])
+       (use (node (Call { callee = node (Variable { qualifier = Some "Q"; base = "h" }); arguments = [ try_of 4 ] }))) = ([], [ "Missing" ]));
   check "near miss: a function of the run takes it: an option"
     (decided ~records:(typed_records [ (4, lone_try) ])
        (use (node (Call { callee = node (Variable { qualifier = Some "P"; base = "h" }); arguments = [ try_of 4 ] }))) = ([ "Missing" ], []));

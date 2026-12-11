@@ -69,7 +69,7 @@ let name_types names ~types ~declared ~known_shapes ~pairs (m : roc_module) =
         (fun (e : expression) ->
           match e.shape with
           | Call { callee = { shape = Tag "Err"; _ }; arguments = [ payload ] }
-            when Checked_type.is_optional_result (Option.bind e.span (Checked_types.expression_type types)) ->
+            when Checked_type.is_local_optional_result (Option.bind e.span (Checked_types.expression_type types)) ->
             Hashtbl.replace optional_errors payload.id ()
           | _ -> ())
         (Reachability.subexpressions d.definition_value))
