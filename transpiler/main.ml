@@ -229,6 +229,7 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
       totality;
       named_arguments;
       current_definition = Translate.fresh_definition_state ();
+      name_collisions_refused = true;
     }
   in
   (* The functions that never raise (totality.ml), decided once for the run;

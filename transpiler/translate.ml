@@ -76,6 +76,8 @@ type environment = {
   totality : Totality.t;  (** the run's functions that never raise (totality.ml), for the order of evaluation *)
   named_arguments : Named_arguments.t;  (** the record parameters that are labelled arguments (named_arguments.ml) *)
   mutable current_definition : definition_state;  (** what one definition's translation keeps (`definition_state`) *)
+  name_collisions_refused : bool;
+      (** whether `name_resolution`'s collisions and the module-level ones are refused: false only in the names check's fixtures (driver/name_fixtures.ml), so the emitter writes the capture and the checker must catch it *)
 }
 
 (* The weights of port/suspicion.txt: one `kind weight` a line. *)
@@ -2296,6 +2298,7 @@ let top_level_name environment (d : definition) =
    refused at the later definition. (A definition spelled `not` in the Roc
    is bound_name's Reserved_name.) *)
 let refuse_module_name_collisions environment ~derived_names (definitions : definition list) =
+  if environment.name_collisions_refused then
   ignore
     (List.fold_left
        (fun seen (d : definition) ->
@@ -2329,8 +2332,8 @@ let definition environment (d : definition) =
   environment.current_definition.ocaml_spellings <- resolution.ocaml_spellings;
   environment.current_definition.roc_reads <- resolution.roc_reads;
   environment.current_definition.loop_scopes <- resolution.loop_scopes;
-  List.iter (fun (bound_at, kind) -> Refusal.refuse environment.refusals kind bound_at) resolution.collisions;
-  let names_collide = resolution.collisions <> [] in
+  let names_collide = environment.name_collisions_refused && resolution.collisions <> [] in
+  if names_collide then List.iter (fun (bound_at, kind) -> Refusal.refuse environment.refusals kind bound_at) resolution.collisions;
   let* name, rename_note =
     match String.rindex_opt d.definition_name '.' with
     | Some _ -> (

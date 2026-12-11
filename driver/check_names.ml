@@ -16,9 +16,10 @@
    A qualified path with no provenance (`Rlist.get`, `Lexer.scan`) is not
    checked: no local binder can capture it.
 
-     check_names.exe <build folder> <generated folder>
+     check_names.exe <folder of .cmt files> <folder of .names tables>
 
-   It prints each failure, then `names checked: N reads, M mismatches`, and
+   It prints each failure, a line for each module (`checked parser: N
+   reads, M mismatches`), then `names checked: N reads, M mismatches`, and
    exits 1 on any. *)
 
 open Typedtree
@@ -118,7 +119,7 @@ let check_module ~cmt_path ~names_path =
 
 let () =
   match Sys.argv with
-  | [| _; build; generated |] ->
+  | [| _; cmt_folder; generated |] ->
     let modules =
       List.sort compare (List.filter (fun f -> Filename.check_suffix f ".names") (Array.to_list (Sys.readdir generated)))
     in
@@ -127,15 +128,16 @@ let () =
       List.fold_left
         (fun (reads, failures) names ->
           let base = Filename.remove_extension names in
-          let cmt_path = Filename.concat build (Filename.concat "_build/default/port/.port.objs/byte" (base ^ ".cmt")) in
+          let cmt_path = Filename.concat cmt_folder (base ^ ".cmt") in
           if not (Sys.file_exists cmt_path) then (prerr_endline ("check_names: no " ^ cmt_path); exit 1);
           let r, f = check_module ~cmt_path ~names_path:(Filename.concat generated names) in
+          List.iter print_endline f;
+          Printf.printf "checked %s: %d reads, %d mismatches\n" base r (List.length f);
           (reads + r, failures @ f))
         (0, []) modules
     in
-    List.iter print_endline failures;
     Printf.printf "names checked: %d reads, %d mismatches\n" reads (List.length failures);
     if failures <> [] then exit 1
   | _ ->
-    prerr_endline "usage: check_names.exe <build folder> <generated folder>";
+    prerr_endline "usage: check_names.exe <folder of .cmt files> <folder of .names tables>";
     exit 2

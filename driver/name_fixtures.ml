@@ -1,0 +1,244 @@
+(* The names check's fixtures (docs/PLAN.md, "Checking the emitted OCaml"):
+   each name capture a review found, as a Roc tree built by hand the way
+   the reader would give it, translated with the walk's collision refusals
+   off (`name_collisions_refused = false`, here only), so the emitter writes
+   the capturing OCaml and driver/check_names.exe must catch it; and beside
+   each, its near miss, which must check clean.
+
+     name_fixtures.exe <out folder>
+
+   writes each fixture as `<name>.ml` and `<name>.names`, and
+   `expected.txt`: one `<name> caught` or `<name> clean` a line.
+   scripts/transpiled_trees.shale builds them and holds the checker to it. *)
+
+open Syntax
+
+let next_id = ref 0
+
+let node shape =
+  incr next_id;
+  { id = !next_id; roc_kind = "fixture"; span = None; shape }
+
+let variable name = node (Variable { qualifier = None; base = name })
+let own_read name = node (Variable { qualifier = Some "M"; base = name })
+let call f arguments = node (Call { callee = variable f; arguments })
+let set v e = node (Assign { variable = v; assigned = e })
+let var v e = node (Var { variable = v; initial = e })
+let value e = node (Expression_statement e)
+let bind n e = node (Let { pattern = node (Binding n); bound = e })
+let block statements = node (Block statements)
+let text s = node (String_literal [ Text s ])
+
+(* A var assigned inside an `if`, which makes it a ref. *)
+let set_in_if statements =
+  value (node (If { condition = variable "c"; then_branch = block (statements @ [ value (variable "x") ]); else_branch = Some (variable "x") }))
+
+let type_name n = node (Type_name n)
+let type_variable n = node (Type_variable n)
+let function_type parameters result = node (Type_function { parameters; result })
+
+let ok_err_match ~scrutinee ~ok_binder ~ok_body ~err_body =
+  node
+    (Match
+       { scrutinee;
+         branches =
+           [ { pattern = node (Tag_pattern { tag = "Ok"; payloads = [ node (Binding ok_binder) ] }); guard = None; body = ok_body };
+             { pattern = node (Tag_pattern { tag = "Err"; payloads = [ node (Binding "e") ] }); guard = None; body = err_body } ] })
+
+let definition name annotation parameters body =
+  { definition_span = None; definition_name = name; annotation = Some annotation;
+    definition_value = node (Lambda { parameters = List.map (fun p -> node (Binding p)) parameters; body }) }
+
+let value_definition name v = { definition_span = None; definition_name = name; annotation = None; definition_value = v }
+
+(* The module's own functions the bodies call, generic so any body types. *)
+let stubs =
+  let a = type_variable "a" and b = type_variable "b" in
+  [ definition "g" (function_type [ a ] a) [ "v" ] (variable "v");
+    definition "h" (function_type [ a ] a) [ "v" ] (variable "v");
+    definition "h2" (function_type [ a; b ] a) [ "v"; "w" ] (variable "v");
+    definition "apply" (function_type [ function_type [ a ] b; a ] b) [ "fn"; "v" ] (call "fn" [ variable "v" ]) ]
+
+(* f's parameters: x, c, xs, r and k, each a name the bodies read. *)
+let f body =
+  definition "f"
+    (function_type
+       [ type_name "U8"; type_name "Bool"; node (Type_apply { constructor = "List"; arguments = [ type_name "U8" ] });
+         node (Type_apply { constructor = "Try"; arguments = [ type_name "U8"; type_name "U8" ] }); type_name "Bool" ]
+       (type_name "U8"))
+    [ "x"; "c"; "xs"; "r"; "k" ] body
+
+let weights =
+  [ ("keyword-rename", 1); ("long-function", 4); ("deep-nesting", 3); ("return-exception", 1); ("default-on-missing", 3);
+    ("checked-u64-sub", 2); ("append-in-loop", 2); ("fragment", 8); ("unit-as-data", 2); ("bare-preposition-name", 1);
+    ("record-as-named-arguments", 2); ("unread-field", 2); ("dec-as-int", 2); ("duplicate-shape", 2); ("string-builder-declined", 3) ]
+
+let environment renames =
+  let table = Hashtbl.create 4 in
+  List.iter (fun (k, v) -> Hashtbl.replace table k v) renames;
+  {
+    Translate.refusals = Refusal.collector ();
+    types = Checked_types.index [];
+    names = { Names.renames = table };
+    module_name = "M";
+    record_aliases = [];
+    weights;
+    loop_depth = 0;
+    recursion_groups = [];
+    imported_aliases = [];
+    pairs = [];
+    alias_parameters = [];
+    is_printer = false;
+    declared_unions = [];
+    calls_to = [];
+    uses_let_star = false;
+    cut_over = [];
+    cut_over_shapes = Cut_over_shapes.empty;
+    equality_declared = [];
+    equality_wanted = [];
+    builders = String_builders.empty;
+    totality = Totality.empty;
+    named_arguments = Named_arguments.empty;
+    current_definition = Translate.fresh_definition_state ();
+    name_collisions_refused = false;
+  }
+
+type fixture = { name : string; caught : bool; renames : (string * string) list; definitions : definition list }
+
+(* A repro and its near miss: [make binder] with the capturing binder, then
+   with a harmless one. *)
+let pair ?(renames = fun _ -> []) ?(extra = fun _ -> []) name ~capturing ~harmless make =
+  let one caught choice = { name = name ^ (if caught then "_caught" else "_clean"); caught; renames = renames choice; definitions = stubs @ extra choice @ [ f (make choice) ] } in
+  [ one true capturing; one false harmless ]
+
+let while_loop condition statements = node (While { condition; body = block statements })
+let for_loop item items statements = node (For { item = node (Binding item); items; body = block statements })
+
+let fixtures =
+  List.concat
+    [ (* Round 7, P1: a while body binds the var's spelling after its last
+         assignment; the loop call's argument reads it. *)
+      pair "r7_p1_while_call" ~capturing:"y" ~harmless:"z" (fun n ->
+          block [ var "$y" (variable "x"); while_loop (variable "c") [ set "$y" (call "g" [ variable "$y" ]); bind n (variable "x"); value (call "h" [ variable n ]) ]; value (variable "$y") ]);
+      (* P2: the same in a fold; its closing accumulator reads it. *)
+      pair "r7_p2_fold_result" ~capturing:"y" ~harmless:"z" (fun n ->
+          block [ var "$y" (variable "x"); for_loop "item" (variable "xs") [ set "$y" (variable "item"); bind n (variable "x"); value (call "h" [ variable n ]) ]; value (variable "$y") ]);
+      (* P3: a while body ending in a match whose one continuing branch binds y. *)
+      pair "r7_p3_continuing_branch_in_loop" ~capturing:"y" ~harmless:"v" (fun n ->
+          block
+            [ var "$y" (variable "x");
+              while_loop (variable "c")
+                [ set "$y" (call "g" [ variable "$y" ]);
+                  value (ok_err_match ~scrutinee:(variable "r") ~ok_binder:n ~ok_body:(call "h" [ variable n ]) ~err_body:(node (Return_expression (variable "e")))) ];
+              value (variable "$y") ]);
+      (* P4: P1 with $y renamed onto t, and a plain t in the body. *)
+      pair "r7_p4_renamed_var_in_loop" ~renames:(fun _ -> [ ("M.f:$y", "t") ]) ~capturing:"t" ~harmless:"z" (fun n ->
+          block [ var "$y" (variable "x"); while_loop (variable "c") [ set "$y" (call "g" [ variable "$y" ]); bind n (variable "x"); value (call "h" [ variable n ]) ]; value (variable "$y") ]);
+      (* P5: M.max_depth renamed onto limit beside M.limit: M.max_depth's
+         reads reach the later `let limit`. *)
+      pair "r7_p5_module_level" ~renames:(fun target -> [ ("M.max_depth", target) ]) ~capturing:"limit" ~harmless:"depth_limit"
+        ~extra:(fun _ -> [ value_definition "max_depth" (text "a"); value_definition "limit" (text "b") ])
+        (fun _ -> block [ value (call "h2" [ variable "x"; own_read "max_depth" ]) ]);
+      (* P6: a var renamed onto loop_1' beside a plain loop_1: the loop
+         function is primed once, onto the var's spelling. *)
+      pair "r7_p6_primed_rename" ~renames:(fun target -> [ ("M.f:$z", target) ]) ~capturing:"loop_1'" ~harmless:"w" (fun _ ->
+          block
+            [ var "$z" (variable "g"); bind "loop_1" (variable "x"); var "$y" (variable "x");
+              while_loop (variable "c") [ set "$y" (call "apply" [ variable "$z"; variable "$y" ]) ];
+              value (call "h2" [ variable "$y"; variable "loop_1" ]) ]);
+      (* P7: M.Where.is_eq renamed onto where_equal, read under a local where_equal. *)
+      pair "r7_p7_nominal_function" ~renames:(fun _ -> [ ("M.Where.is_eq", "where_equal") ]) ~capturing:"where_equal" ~harmless:"other"
+        ~extra:(fun _ -> [ definition "Where.is_eq" (function_type [ type_variable "a"; type_variable "b" ] (type_variable "a")) [ "v"; "w" ] (variable "v") ])
+        (fun n ->
+          block
+            [ bind n (variable "h2");
+              value (node (Call { callee = node (Variable { qualifier = Some "M.Where"; base = "is_eq" }); arguments = [ variable "x"; variable "x" ] })) ]);
+      (* P8: advance(x) unqualified, M.advance renamed onto next_state and
+         M.other onto advance: the call reaches other. The near miss reads
+         M.advance qualified. *)
+      pair "r7_p8_unqualified_renamed_call"
+        ~renames:(fun _ -> [ ("M.advance", "next_state"); ("M.other", "advance") ])
+        ~capturing:"advance" ~harmless:"M.advance"
+        ~extra:(fun _ ->
+          [ definition "advance" (function_type [ type_variable "a" ] (type_variable "a")) [ "v" ] (call "g" [ variable "v" ]);
+            definition "other" (function_type [ type_variable "a" ] (type_variable "a")) [ "v" ] (variable "v") ])
+        (fun n -> block [ value (node (Call { callee = (if n = "advance" then variable "advance" else own_read "advance"); arguments = [ variable "x" ] })) ]);
+      (* Round 6, 1: two vars renamed onto one name. *)
+      pair "r6_two_vars_one_name" ~renames:(fun target -> [ ("M.f:$a", "t"); ("M.f:$b", target) ]) ~capturing:"t" ~harmless:"u" (fun _ ->
+          block [ var "$a" (variable "x"); var "$b" (variable "x"); set "$b" (call "g" [ variable "$b" ]); value (call "h2" [ variable "$a"; variable "$b" ]) ]);
+      (* Round 6, 2: a shadowing var beside the module's own name read qualified. *)
+      pair "r6_var_beside_own_qualified" ~capturing:"later" ~harmless:"initializer only"
+        ~extra:(fun _ -> [ value_definition "limit" (text "b") ])
+        (fun n ->
+          block
+            ([ var "$limit" (own_read "limit"); set "$limit" (call "g" [ variable "$limit" ]) ]
+            @ (if n = "later" then [ value (call "h2" [ variable "$limit"; own_read "limit" ]) ] else [ value (call "h" [ variable "$limit" ]) ])
+            @ [ value (variable "x") ]));
+      (* Round 6, 3: a plain `type` (OCaml type_) beside $a renamed onto type_. *)
+      pair "r6_keyword_rename" ~renames:(fun target -> [ ("M.f:$a", target) ]) ~capturing:"type_" ~harmless:"kind" (fun _ ->
+          block [ bind "type" (variable "x"); var "$a" (variable "x"); set "$a" (call "g" [ variable "$a" ]); value (call "h2" [ variable "type"; variable "$a" ]) ]);
+      (* Round 6, 3: a bare rename (count -> n) beside a plain n. *)
+      pair "r6_bare_rename" ~renames:(fun _ -> [ ("count", "n") ]) ~capturing:"n" ~harmless:"m" (fun n ->
+          block [ bind n (variable "x"); var "$count" (variable "x"); set "$count" (call "g" [ variable "$count" ]); value (call "h2" [ variable n; variable "$count" ]) ]);
+      (* Round 5, 1: $a renamed onto b beside var $b. *)
+      pair "r5_rename_onto_var" ~renames:(fun target -> [ ("M.f:$a", target) ]) ~capturing:"b" ~harmless:"c2" (fun _ ->
+          block [ var "$a" (variable "x"); var "$b" (variable "x"); set "$b" (call "g" [ variable "$b" ]); value (call "h2" [ variable "$a"; variable "$b" ]) ]);
+      (* Round 7, 6 (M9): a continuing branch binding x, then the parameter x read. *)
+      pair "r7_continuing_branch_over_parameter" ~capturing:"x" ~harmless:"v" (fun n ->
+          block
+            [ value (ok_err_match ~scrutinee:(variable "r") ~ok_binder:n ~ok_body:(call "g" [ variable n ]) ~err_body:(node (Return_expression (variable "e"))));
+              value (call "h" [ variable "x" ]) ]);
+      (* Round 7, 6 (M11): a guard reading the parameter k under var $k. *)
+      pair "r7_guard_under_var" ~capturing:"k" ~harmless:"c" (fun n ->
+          block
+            [ var "$k" (variable "c");
+              set "$k" (call "g" [ variable "$k" ]);
+              value
+                (node
+                   (Match
+                      { scrutinee = variable "x";
+                        branches =
+                          [ { pattern = node (Binding "v"); guard = Some (variable n); body = call "h2" [ variable "v"; variable "$k" ] };
+                            { pattern = node Wildcard; guard = None; body = variable "x" } ] })) ]);
+      (* Round 7, 6 (M6): $y assigned, never read, under a plain y. *)
+      pair "r7_assigned_under_plain" ~capturing:"y" ~harmless:"w" (fun n ->
+          block [ var "$y" (variable "x"); bind n (variable "x"); set "$y" (call "g" [ variable "x" ]); value (call "h" [ variable n ]) ]);
+      (* Round 7, 6 (M13): a for item y, and $y read in the body. *)
+      pair "r7_for_item_over_var" ~capturing:"y" ~harmless:"item" (fun n ->
+          block [ var "$y" (variable "x"); for_loop n (variable "xs") [ value (call "h" [ variable "$y" ]); value (node (Record { base = None; fields = [] })) ]; value (variable "$y") ]);
+      (* Round 7, 6 (M16): a branch binding y, and $y read in it. *)
+      pair "r7_branch_over_var" ~capturing:"y" ~harmless:"v" (fun n ->
+          block [ var "$y" (variable "x"); value (ok_err_match ~scrutinee:(variable "r") ~ok_binder:n ~ok_body:(call "h" [ variable "$y" ]) ~err_body:(variable "$y")) ]);
+      (* Round 7, 2: M.helper renamed onto ref, beside a ref var. No silent
+         form: `ref` then names a non-ref, and `:=` and `!` fail to type, so
+         the build refuses it before the checker runs. Here the near miss
+         only, a ref var beside M.helper renamed onto reference. *)
+      [ { name = "r7_module_value_onto_ref_clean"; caught = false; renames = [ ("M.helper", "reference") ];
+          definitions = stubs @ [ value_definition "helper" (text "a"); f (block [ var "$a" (variable "x"); set_in_if [ set "$a" (call "g" [ variable "$a" ]) ]; value (variable "$a") ]) ] } ] ]
+
+let () =
+  match Sys.argv with
+  | [| _; out |] ->
+    Provenance.record ();
+    let expected =
+      List.map
+        (fun fixture ->
+          let environment = environment fixture.renames in
+          let m = { module_name = "M"; type_declarations = []; definitions = fixture.definitions; expects = 0; imports = [] } in
+          (match Emit.module_text environment ~roc_name:(fixture.name ^ ".roc") ~fragments:[] m with
+           | Some text ->
+             let text, entries = Provenance.resolve text in
+             let path = Filename.concat out fixture.name in
+             Out_channel.with_open_bin (path ^ ".ml") (fun c -> Out_channel.output_string c text);
+             Out_channel.with_open_bin (path ^ ".names") (fun c -> Out_channel.output_string c (Provenance.table_text entries))
+           | None ->
+             List.iter (fun (r : Refusal.t) -> prerr_endline (Refusal.kind_text r.kind)) (Refusal.all environment.refusals);
+             prerr_endline ("name_fixtures: " ^ fixture.name ^ " was refused");
+             exit 1);
+          Printf.sprintf "%s %s\n" fixture.name (if fixture.caught then "caught" else "clean"))
+        fixtures
+    in
+    Out_channel.with_open_bin (Filename.concat out "expected.txt") (fun c -> List.iter (Out_channel.output_string c) expected)
+  | _ ->
+    prerr_endline "usage: name_fixtures.exe <out folder>";
+    exit 2

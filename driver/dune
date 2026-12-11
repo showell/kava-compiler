@@ -13,3 +13,11 @@
  (modules check_names)
  (libraries transpiler compiler-libs.common)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
+
+; The names check's fixtures: the reviews' name captures, written with the
+; collision refusals off, each beside its near miss (scripts/transpiled_trees.shale).
+(executable
+ (name name_fixtures)
+ (modules name_fixtures)
+ (libraries transpiler)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))

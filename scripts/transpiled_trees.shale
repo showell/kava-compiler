@@ -47,6 +47,41 @@ function step(what, r)
   return r
 end
 
+-- The fixtures checked: each `caught` one must have a mismatch, each
+-- `clean` one none (expected.txt, written by driver/name_fixtures.ml). It
+-- prints each caught fixture's first message, and stops on any other outcome.
+function check_fixtures(build, fixtures)
+  local r = run({"dune", "exec", "--root", real(build), "--no-build", "./driver/check_names.exe", "--",
+    real(build .. "/_build/default/fixtures/.name_fixtures.objs/byte"), real(fixtures)}, {timeout_ms = 120000, tail = 100000})
+  print("fixtures: " .. r.ms .. " ms")
+  local first = {}
+  local counts = {}
+  for l in lines(r.out) do
+    local m = re_find(l, "^checked ([a-z0-9_]+): [0-9]+ reads, ([0-9]+) mismatches")
+    if m ~= nil then counts[m.groups[1]] = parse_int(m.groups[2])
+    else
+      local at = re_find(l, "^([a-z0-9_]+)\\.ml:")
+      if at ~= nil and not has_key(first, at.group) then first[at.group] = l end
+    end
+  end
+  local wrong = {}
+  local caught = 0
+  local clean = 0
+  for l in lines(read(fixtures .. "/expected.txt")) do
+    local w = words(l)
+    local name = w[1]
+    local got = get(counts, name, -1)
+    if got < 0 then push(wrong, name .. ": not checked")
+    elseif w[2] == "caught" and got == 0 then push(wrong, name .. ": not caught")
+    elseif w[2] == "clean" and got > 0 then push(wrong, name .. ": " .. got .. " mismatches, first: " .. first[name])
+    elseif w[2] == "caught" then caught = caught + 1 print("caught " .. first[name])
+    else clean = clean + 1 end
+  end
+  print("names fixtures: " .. caught .. " captures caught, " .. clean .. " near misses clean")
+  if #wrong > 0 then print(join(wrong, "\n")) fail(WHO .. ": a names fixture's outcome is wrong (above)") end
+  return nil
+end
+
 function main()
   mkdir("build:scratch/transpiled-trees")
   local SCRATCH = fresh_dir("build:scratch/transpiled-trees", CHECKOUT)
@@ -74,7 +109,18 @@ function main()
   copy("driver/check_names.ml", build .. "/driver/check_names.ml")
   copy("transpiler/provenance.ml", build .. "/driver/provenance.ml")
   replace(build .. "/driver/dune", "(executable\n (name compare_resolved_trees)\n (modules oracle_compare compare_resolved_trees)\n (libraries port roc)\n " .. FLAGS .. ")\n\n(executable\n (name check_names)\n (modules provenance check_names)\n (libraries compiler-libs.common)\n " .. FLAGS .. ")\n")
-  step("build", run({"dune", "build", "--root", real(build), "./driver/compare_resolved_trees.exe", "./driver/check_names.exe", "@port/check"}, {timeout_ms = 300000, tail = 40, nice = 19}))
+  -- The names check's fixtures (driver/name_fixtures.ml): the reviews'
+  -- captures, emitted with the collision refusals off, and their near misses.
+  local fixtures = SCRATCH .. "/fixtures"
+  mkdir(fixtures)
+  step("fixtures", run({"dune", "build", "--root", ".", "./driver/name_fixtures.exe"}, {timeout_ms = 300000, tail = 40, nice = 19}))
+  step("fixtures", run({"dune", "exec", "--root", ".", "--no-build", "./driver/name_fixtures.exe", "--", real(fixtures)}, {timeout_ms = 60000, tail = 40}))
+  mkdir(build .. "/fixtures")
+  for p in glob(fixtures .. "/*.ml") do copy(p, build .. "/fixtures/" .. basename(p)) end
+  -- Warnings off and no strict sequence (dune's :standard has it): a capture
+  -- leaves unused names, and the bodies' statements are calls of `h`.
+  replace(build .. "/fixtures/dune", "; Scratch: the names check's fixtures (" .. WHO .. ").\n(library\n (name name_fixtures)\n (wrapped false)\n (libraries roc)\n (flags (-w -a)))\n")
+  step("build", run({"dune", "build", "--root", real(build), "./driver/compare_resolved_trees.exe", "./driver/check_names.exe", "@port/check", "@fixtures/check"}, {timeout_ms = 300000, tail = 40, nice = 19}))
   local compared = step("compare", run({"dune", "exec", "--root", real(build), "--no-build", "./driver/compare_resolved_trees.exe", "--",
     real("oracles/inputs")}, {timeout_ms = 300000, tail = 10}))
   local oracles_compared = 0
@@ -86,9 +132,10 @@ function main()
     end
   end
   if oracles_compared == 0 then fail(WHO .. ": no resolved-tree oracle was compared") end
-  local checked = step("names", run({"dune", "exec", "--root", real(build), "--no-build", "./driver/check_names.exe", "--", real(build), real(generated)},
-    {timeout_ms = 120000, tail = 40}))
+  local checked = step("names", run({"dune", "exec", "--root", real(build), "--no-build", "./driver/check_names.exe", "--",
+    real(build .. "/_build/default/port/.port.objs/byte"), real(generated)}, {timeout_ms = 120000, tail = 40}))
   for l in lines(checked.out) do if starts_with(l, "names checked:") then print(l) end end
+  check_fixtures(build, fixtures)
   -- The run before this one is pruned once this one has matched.
   local before = trim(read_or(LATEST, ""))
   replace(LATEST, generated .. "\n")
