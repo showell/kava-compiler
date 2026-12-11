@@ -1170,6 +1170,123 @@ let fault_raise_text error = parenthesized (Printf.sprintf "%s (Fault %s)" (Prov
 let fault_or_value environment text =
   Printf.sprintf "(%s %s)" (Provenance.emit ~provenance:(Module_value (environment.module_name ^ ".or_fault")) "or_fault") (parenthesized text)
 
+(* A written union's tags: in place, or its declared union's; none for any
+   other type. *)
+let written_union_tags environment (t : type_expression) =
+  match t.shape with
+  | Type_tag_union tags -> Some tags
+  | Type_name n -> (
+    let qualified = Equality.qualify ~module_name:environment.module_name n in
+    match List.find_opt (fun (d : Equality.declared) -> d.qualified = qualified) environment.equality_declared with
+    | Some d -> Equality.tags_of d
+    | None -> None)
+  | _ -> None
+
+(* An OCaml type for a Roc type annotation. *)
+let rec type_text environment (t : type_expression) : string option =
+  let refuse = refuse environment t in
+  match t.shape with
+  | Type_name ("U8" | "U32" | "U64" | "I64") -> Some "int"
+  | Type_name "F64" -> Some "float"
+  | Type_name "Str" -> Some "Rstr.t"
+  | Type_name "Bool" -> Some "bool"
+  | Type_name name -> (
+    match String.rindex_opt name '.' with
+    | Some at ->
+      let qualifier = String.sub name 0 at and base = String.sub name (at + 1) (String.length name - at - 1) in
+      let local = Names.type_name environment.names base in
+      Some (if qualifier = environment.module_name then local else ocaml_module qualifier ^ "." ^ local)
+    | None -> refuse (Unknown_type name))
+  | Type_variable name -> Some ("'" ^ name)
+  | Type_apply { constructor = "Box"; arguments = [ boxed ] } ->
+    (* Box is nothing in OCaml, whose values are boxed already (docs/PLAN.md). *)
+    type_text environment boxed
+  | Type_apply { constructor = "List"; arguments = [ item ] } ->
+    let* item = type_text environment item in
+    Some (item ^ " Rlist.t")
+  | Type_apply { constructor = "Dict"; arguments = [ key; value ] } when is_compare_key environment key ->
+    (* The library's Dict is ordered by OCaml's compare, so its keys are
+       those compare tells apart as Roc's == does (docs/builtins.md). *)
+    let key = type_text environment key and value = type_text environment value in
+    let* key = key in
+    let* value = value in
+    Some ("(" ^ key ^ ", " ^ value ^ ") Rdict.t")
+  | Type_apply { constructor = "Set"; arguments = [ ({ shape = Type_name ("Str" | "U8" | "U32" | "U64" | "I64"); _ } as item) ] } ->
+    (* The library's Set holds what OCaml's compare tells apart as Roc's == does (docs/builtins.md). *)
+    let* item = type_text environment item in
+    Some (item ^ " Rset.t")
+  | Type_apply { constructor = "Try"; arguments = [ ok; error ] } when Options.is_optional_error environment.options (written_union_tags environment error) ->
+    (* A Try whose error is one bare tag is an option (options.ml). *)
+    let* ok = type_text environment ok in
+    Some (ok ^ " option")
+  | Type_apply { constructor = "Try"; arguments = [ ok; error ] } ->
+    let ok = type_text environment ok and error = type_text environment error in
+    let* ok = ok in
+    let* error = error in
+    Some (Printf.sprintf "(%s, %s) result" ok error)
+  | Type_apply { constructor; arguments } when String.contains constructor '.' -> (
+    (* A generic alias, ours or another module's: `At(Str)` is `Rstr.t at`. *)
+    let at = String.rindex constructor '.' in
+    let qualifier = String.sub constructor 0 at
+    and base = String.sub constructor (at + 1) (String.length constructor - at - 1) in
+    let local = Names.type_name environment.names base in
+    let path = if qualifier = environment.module_name then local else ocaml_module qualifier ^ "." ^ local in
+    let* arguments = all (List.map (type_text environment) arguments) in
+    match arguments with
+    | [ one ] -> Some (one ^ " " ^ path)
+    | many -> Some ("(" ^ String.concat ", " many ^ ") " ^ path))
+  | Type_apply { constructor; _ } -> refuse (Unknown_type constructor)
+  | Type_function { parameters; result } ->
+    let* parameters = all (List.map (type_text environment) parameters) in
+    let* result = type_text environment result in
+    Some (parenthesized (String.concat " -> " (parameters @ [ result ])))
+  | Type_record [] -> Some "unit"
+  | Type_record fields ->
+    let* fields =
+      all
+        (List.map
+           (fun f ->
+             Option.map
+               (fun ty -> fst (Names.value environment.names f.field_name) ^ " : " ^ ty)
+               (type_text environment f.field_type))
+           fields)
+    in
+    Some ("{ " ^ String.concat "; " fields ^ " }")
+  | Type_tag_union tags ->
+    let tags_node = t in
+    let tag (t : tag_type) =
+      (* A declared tag may not be spelled as Try's or as generated code's. *)
+      let name =
+        if List.mem t.tag_name Names.reserved_constructors && not (Names.is_renamed environment.names t.tag_name) then
+          refuse_here environment tags_node (Reserved_name t.tag_name)
+        else Some (Names.constructor environment.names t.tag_name)
+      in
+      match t.payload_types with
+      | [] -> name
+      | payloads ->
+        let payloads = all (List.map (type_text environment) payloads) in
+        let* name = name in
+        let* payloads = payloads in
+        Some (name ^ " of " ^ String.concat " * " payloads)
+    in
+    let* tags = all (List.map tag tags) in
+    Some (String.concat " | " tags)
+  | Type_tuple items ->
+    (* Roc's tuple is OCaml's, parenthesized so it can be an argument
+       (`(Rstr.t * shape) Rlist.t`). A record or union written inside one
+       is named by no pass, and OCaml has no inline form of it there. *)
+    let item (i : type_expression) =
+      match i.shape with
+      | Type_record (_ :: _) | Type_tag_union _ -> refuse_here environment i Anonymous_type_in_tuple
+      | _ -> type_text environment i
+    in
+    let* items = all (List.map item items) in
+    Some ("(" ^ String.concat " * " items ^ ")")
+  | Unread_type _ -> None
+
+(* A type declaration's `name = body`, for one `type ... and ...` group. *)
+(* The module's Fault exception and its `or_fault`, when its functions
+   raise (faults.ml): declared after its types, before its functions. *)
 let rec expression environment (e : expression) : string option =
   let read = expression environment in
   (* A refusal still walks the construct's parts, so every refusal inside
@@ -2188,123 +2305,6 @@ and statement environment (s : statement) : string option =
     Some (text ^ ";")
   | Unread_statement _ -> None
 
-(* A written union's tags: in place, or its declared union's; none for any
-   other type. *)
-let written_union_tags environment (t : type_expression) =
-  match t.shape with
-  | Type_tag_union tags -> Some tags
-  | Type_name n -> (
-    let qualified = Equality.qualify ~module_name:environment.module_name n in
-    match List.find_opt (fun (d : Equality.declared) -> d.qualified = qualified) environment.equality_declared with
-    | Some d -> Equality.tags_of d
-    | None -> None)
-  | _ -> None
-
-(* An OCaml type for a Roc type annotation. *)
-let rec type_text environment (t : type_expression) : string option =
-  let refuse = refuse environment t in
-  match t.shape with
-  | Type_name ("U8" | "U32" | "U64" | "I64") -> Some "int"
-  | Type_name "F64" -> Some "float"
-  | Type_name "Str" -> Some "Rstr.t"
-  | Type_name "Bool" -> Some "bool"
-  | Type_name name -> (
-    match String.rindex_opt name '.' with
-    | Some at ->
-      let qualifier = String.sub name 0 at and base = String.sub name (at + 1) (String.length name - at - 1) in
-      let local = Names.type_name environment.names base in
-      Some (if qualifier = environment.module_name then local else ocaml_module qualifier ^ "." ^ local)
-    | None -> refuse (Unknown_type name))
-  | Type_variable name -> Some ("'" ^ name)
-  | Type_apply { constructor = "Box"; arguments = [ boxed ] } ->
-    (* Box is nothing in OCaml, whose values are boxed already (docs/PLAN.md). *)
-    type_text environment boxed
-  | Type_apply { constructor = "List"; arguments = [ item ] } ->
-    let* item = type_text environment item in
-    Some (item ^ " Rlist.t")
-  | Type_apply { constructor = "Dict"; arguments = [ key; value ] } when is_compare_key environment key ->
-    (* The library's Dict is ordered by OCaml's compare, so its keys are
-       those compare tells apart as Roc's == does (docs/builtins.md). *)
-    let key = type_text environment key and value = type_text environment value in
-    let* key = key in
-    let* value = value in
-    Some ("(" ^ key ^ ", " ^ value ^ ") Rdict.t")
-  | Type_apply { constructor = "Set"; arguments = [ ({ shape = Type_name ("Str" | "U8" | "U32" | "U64" | "I64"); _ } as item) ] } ->
-    (* The library's Set holds what OCaml's compare tells apart as Roc's == does (docs/builtins.md). *)
-    let* item = type_text environment item in
-    Some (item ^ " Rset.t")
-  | Type_apply { constructor = "Try"; arguments = [ ok; error ] } when Options.is_optional_error environment.options (written_union_tags environment error) ->
-    (* A Try whose error is one bare tag is an option (options.ml). *)
-    let* ok = type_text environment ok in
-    Some (ok ^ " option")
-  | Type_apply { constructor = "Try"; arguments = [ ok; error ] } ->
-    let ok = type_text environment ok and error = type_text environment error in
-    let* ok = ok in
-    let* error = error in
-    Some (Printf.sprintf "(%s, %s) result" ok error)
-  | Type_apply { constructor; arguments } when String.contains constructor '.' -> (
-    (* A generic alias, ours or another module's: `At(Str)` is `Rstr.t at`. *)
-    let at = String.rindex constructor '.' in
-    let qualifier = String.sub constructor 0 at
-    and base = String.sub constructor (at + 1) (String.length constructor - at - 1) in
-    let local = Names.type_name environment.names base in
-    let path = if qualifier = environment.module_name then local else ocaml_module qualifier ^ "." ^ local in
-    let* arguments = all (List.map (type_text environment) arguments) in
-    match arguments with
-    | [ one ] -> Some (one ^ " " ^ path)
-    | many -> Some ("(" ^ String.concat ", " many ^ ") " ^ path))
-  | Type_apply { constructor; _ } -> refuse (Unknown_type constructor)
-  | Type_function { parameters; result } ->
-    let* parameters = all (List.map (type_text environment) parameters) in
-    let* result = type_text environment result in
-    Some (parenthesized (String.concat " -> " (parameters @ [ result ])))
-  | Type_record [] -> Some "unit"
-  | Type_record fields ->
-    let* fields =
-      all
-        (List.map
-           (fun f ->
-             Option.map
-               (fun ty -> fst (Names.value environment.names f.field_name) ^ " : " ^ ty)
-               (type_text environment f.field_type))
-           fields)
-    in
-    Some ("{ " ^ String.concat "; " fields ^ " }")
-  | Type_tag_union tags ->
-    let tags_node = t in
-    let tag (t : tag_type) =
-      (* A declared tag may not be spelled as Try's or as generated code's. *)
-      let name =
-        if List.mem t.tag_name Names.reserved_constructors && not (Names.is_renamed environment.names t.tag_name) then
-          refuse_here environment tags_node (Reserved_name t.tag_name)
-        else Some (Names.constructor environment.names t.tag_name)
-      in
-      match t.payload_types with
-      | [] -> name
-      | payloads ->
-        let payloads = all (List.map (type_text environment) payloads) in
-        let* name = name in
-        let* payloads = payloads in
-        Some (name ^ " of " ^ String.concat " * " payloads)
-    in
-    let* tags = all (List.map tag tags) in
-    Some (String.concat " | " tags)
-  | Type_tuple items ->
-    (* Roc's tuple is OCaml's, parenthesized so it can be an argument
-       (`(Rstr.t * shape) Rlist.t`). A record or union written inside one
-       is named by no pass, and OCaml has no inline form of it there. *)
-    let item (i : type_expression) =
-      match i.shape with
-      | Type_record (_ :: _) | Type_tag_union _ -> refuse_here environment i Anonymous_type_in_tuple
-      | _ -> type_text environment i
-    in
-    let* items = all (List.map item items) in
-    Some ("(" ^ String.concat " * " items ^ ")")
-  | Unread_type _ -> None
-
-(* A type declaration's `name = body`, for one `type ... and ...` group. *)
-(* The module's Fault exception and its `or_fault`, when its functions
-   raise (faults.ml): declared after its types, before its functions. *)
 let fault_preamble environment =
   match Faults.fault_type environment.faults environment.module_name with
   | None -> ""
