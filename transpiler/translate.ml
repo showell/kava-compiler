@@ -358,6 +358,31 @@ let rec is_compare_key ?(seen = []) environment (t : type_expression) =
     | _ -> false)
   | _ -> false
 
+(* A checked type as a written one, for [type_text]: each union or record
+   the declared type it resolves to (Equality.resolve), a union none does
+   left as written (a Try's one bare error tag, which type_text makes an
+   option), none for what has no written form (a type variable, an open
+   row). The one converter from checked types to written ones; a lambda's
+   `return` types its Early_return by it. *)
+let rec written_of_checked environment (c : Checked_type.t) : type_expression option =
+  let written shape = Some { id = 0; roc_kind = "checked"; span = None; shape } in
+  let all_written items = let items = List.map (written_of_checked environment) items in if List.mem None items then None else Some (List.filter_map Fun.id items) in
+  match c with
+  | Named n -> written (Type_name n)
+  | Applied { constructor; arguments } -> Option.bind (all_written arguments) (fun arguments -> written (Type_apply { constructor; arguments }))
+  | Tuple items -> Option.bind (all_written items) (fun items -> written (Type_tuple items))
+  | Function { parameters; result } ->
+    Option.bind (all_written parameters) (fun parameters ->
+        Option.bind (written_of_checked environment result) (fun result -> written (Type_function { parameters; result })))
+  | Constrained { constrained; _ } -> written_of_checked environment constrained
+  | (Record { record_is_open = false; _ } | Tag_union { union_is_open = false; _ }) when Equality.resolve environment.equality_declared c <> None ->
+    written (Type_name (Option.get (Equality.resolve environment.equality_declared c)))
+  | Tag_union { tags; union_is_open = false } ->
+    let tag (tag_name, payloads) = Option.map (fun payload_types -> { tag_name; payload_types }) (all_written payloads) in
+    let tags = List.map tag tags in
+    if List.mem None tags then None else written (Type_tag_union (List.filter_map Fun.id tags))
+  | Record _ | Tag_union _ | Type_variable _ -> None
+
 (* The support library module for a builtin Roc module. *)
 let library_module = function
   | "List" -> Some "Rlist"
@@ -1749,9 +1774,35 @@ let rec expression environment (e : expression) : string option =
     let* scrutinee = scrutinee in
     let* branches = branches in
     Some (Printf.sprintf "(match %s with\n%s)" (matched scrutinee) (String.concat "\n" branches))
+  | Lambda { parameters; body } when captured_vars body = [] && needs_return body -> (
+    (* A `return` or `?` in a lambda leaves the lambda: its own Early_return,
+       of the lambda's result type, around its body; every `return` and `?`
+       inside raises it, as a function's do in its exception form. The
+       enclosing function's handler and raising form are put back after. *)
+    let result =
+      match checked_type environment e with
+      | Some (Function { result; _ }) -> Option.bind (written_of_checked environment result) (fun t -> type_text environment t)
+      | _ -> None
+    in
+    let state = environment.current_definition in
+    let outer_return = state.has_return and outer_raising = state.in_raising_form in
+    state.has_return <- true;
+    state.in_raising_form <- false;
+    let parameters = all (List.map (pattern environment) parameters) in
+    let body = read body in
+    state.has_return <- outer_return;
+    state.in_raising_form <- outer_raising;
+    match result with
+    | None -> Refusal.refuse environment.refusals Return_without_handler e; None
+    | Some result ->
+      let* parameters = parameters in
+      let* body = body in
+      let value = Provenance.generated "value" in
+      Some
+        (Printf.sprintf "(fun %s ->\nlet exception Early_return of %s in\ntry\n%s\nwith Early_return %s -> %s)" (String.concat " " parameters) result body
+           value.binder value.read))
   | Lambda { parameters; body } ->
     if captured_vars body <> [] then refuse Var_capture
-    else if needs_return body then refuse Return_without_handler
     else
       let parameters = all (List.map (pattern environment) parameters) in
       let body = read body in
@@ -2861,8 +2912,13 @@ let definition environment (d : definition) =
     in
     let carried_by_tail = probe_refusals = [] in
     (* A `?` the result position can't hoist and keep Roc's order
-       (hoist's Hoist_breaks_order) takes the exception form too, loop or not. *)
-    let reorders = probe_refusals <> [] && List.for_all (fun k -> k = Refusal.Hoist_breaks_order) probe_refusals in
+       (hoist's Hoist_breaks_order), or a `return` outside a result position
+       (`x = match m { Err(_) => return Ok(flow), ... }`, which only the
+       exception form has a handler for), takes the exception form too,
+       loop or not. *)
+    let reorders =
+      probe_refusals <> [] && List.for_all (fun k -> k = Refusal.Hoist_breaks_order || k = Refusal.Return_without_handler) probe_refusals
+    in
     let exception_mode = (not in_raising_form) && ((in_a_loop && not carried_by_tail) || reorders) in
     (* The raising form's `return` outside a result position, of no Err,
        takes the Early_return of the Ok type (faults.ml decides). *)

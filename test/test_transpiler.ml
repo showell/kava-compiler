@@ -3092,5 +3092,32 @@ let () =
   let rest_read, refused = read_pattern (flat "p-list" [ flat ~attributes:[ ("raw", "a") ] "p-ident" []; flat "p-list-rest" [] ]) in
   check "near miss: a list pattern with a `..` rest stays unread"
     (List.length refused = 1 && match rest_read.shape with Unread_pattern _ -> true | _ -> false);
+  (* A `return` in a lambda: the lambda's own Early_return, of its result type. *)
+  let returning_lambda = node ~line:7 (Lambda { parameters = [ node (Binding "y") ]; body = node (Return_expression (variable "y")) }) in
+  let lambda_environment = environment ~types:[ (7, "U64 -> U64") ] () in
+  let lambda_text = Translate.expression lambda_environment returning_lambda in
+  check "a lambda with a `return` gets its own Early_return, of its result type"
+    (match lambda_text with
+     | Some t -> contains_text t "let exception Early_return of int in" && contains_text t "raise (Early_return (y))" && contains_text t "with Early_return value -> value"
+     | None -> false);
+  check "and the enclosing definition's handler state is put back" (not lambda_environment.current_definition.has_return);
+  check "near miss: one with no checked type is refused, its return having no type"
+    (refused_by (node (Lambda { parameters = [ node (Binding "y") ]; body = node (Return_expression (variable "y")) })) = [ Refusal.Return_without_handler ]);
+  check "near miss: a lambda with no return has no handler"
+    (match Translate.expression (environment ~types:[ (7, "U64 -> U64") ] ()) (node ~line:7 (Lambda { parameters = [ node (Binding "y") ]; body = variable "y" })) with
+     | Some t -> not (contains_text t "Early_return")
+     | None -> false);
+  (* A `return` in a let's value (`v = match x { _ => return x }`): the
+     function's exception form, since no result position carries it. *)
+  let value_return result_position =
+    let matched = node (Match { scrutinee = variable "x"; branches = [ { pattern = node Wildcard; guard = None; body = node (Return_expression (variable "x")) } ] }) in
+    let body =
+      if result_position then matched
+      else node (Block [ node (Let { pattern = node (Binding "v"); bound = matched }); node (Expression_statement (variable "v")) ])
+    in
+    match Translate.definition (environment ()) (function_definition "f" "x" body) with Some (_, text) -> text | None -> "refused"
+  in
+  check "a return in a let's value takes the function's Early_return" (contains_text (value_return false) "let exception Early_return of");
+  check "near miss: one in the result position is its value, with no exception" (let t = value_return true in t <> "refused" && not (contains_text t "Early_return"));
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1
