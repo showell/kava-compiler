@@ -1217,6 +1217,22 @@ let () =
   in
   check "a later merge reads the earlier modules' declarations as renamed"
     (run_merges = [ { Duplicate_unions.merged = "S.Hold"; owner = "P.parameter_hold" }; { merged = "R.Wrap"; owner = "S.Wrap" } ]);
+  (* main.ml's second merge, after the local records: only a merge with a
+     local union on either side (`is_allowed`). *)
+  let _, local_merges =
+    merge_into ~declared:earlier hold_user
+  in
+  let local_allowed merge = List.mem merge.Duplicate_unions.owner [ "P.parameter_hold" ] in
+  let _, allowed_merges =
+    Duplicate_unions.merge_module ~is_allowed:local_allowed ~cut_over:[] ~imports_of:(fun _ -> []) ~earlier_modules:[ "P" ] ~declared:earlier
+      ~merges_so_far:[] hold_user
+  in
+  check "the second merge makes a merge whose owner is a local union" (allowed_merges = local_merges && allowed_merges <> []);
+  let _, refused_merges =
+    Duplicate_unions.merge_module ~is_allowed:(fun _ -> false) ~cut_over:[] ~imports_of:(fun _ -> []) ~earlier_modules:[ "P" ] ~declared:earlier
+      ~merges_so_far:[] hold_user
+  in
+  check "near miss: two unions neither of them local stay apart in the second merge" (refused_merges = []);
   (* Generalized lambdas (generalized_lambdas.ml): `is_bound = |met| met.role
      == Bound`, typed from its read's instance `S.Use -> Bool`. *)
   let use_module =

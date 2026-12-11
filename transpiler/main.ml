@@ -166,6 +166,8 @@ let run ~flat_path ~types_path ~port_folder ~hand_folder ~roc_version ~out_folde
   in
   (* The declared list again, each module's fields now naming their unions. *)
   let declared_so_far = ref (Equality.declared_types (List.map (fun (_, _, named_module, _, _, _, _, _, _) -> named_module) annotated)) in
+  (* The types the local records named (qualified), for the second merge below. *)
+  let local_types = ref [] in
   let prepared =
     List.map
       (fun (path, whole, (named_module : Syntax.roc_module), named, ambiguous, reached, unreachable, refusals, index) ->
@@ -182,10 +184,40 @@ let run ~flat_path ~types_path ~port_folder ~hand_folder ~roc_version ~out_folde
                   annotated)
             ~pairs named_module
         in
-        declared_so_far := !declared_so_far @ Equality.declared_types [ { named_module with type_declarations = local_records } ];
+        let named_here = Equality.declared_types [ { named_module with type_declarations = local_records } ] in
+        declared_so_far := !declared_so_far @ named_here;
+        local_types := !local_types @ List.map (fun (d : Equality.declared) -> d.qualified) named_here;
         let final = { named_module with type_declarations = named_module.type_declarations @ local_records } in
         (path, whole, final, named @ local_records, ambiguous, reached, unreachable, refusals, index))
       annotated
+  in
+  (* The duplicate unions again, now that the local records named theirs:
+     a union a module's code builds is named after every module's
+     annotations (above), so an earlier module's local union
+     (Inspect.properties_in_key_order's `[After, Before, Same]`) and a later
+     module's annotated one of the same shape (ValueRules.ordering_of_text's)
+     were both named, and Equality.resolve found two owners for the shape.
+     The same rule as the first merge (duplicate_unions.ml), run on the
+     declarations as they now stand, making only the merges with a local
+     union on either side: two annotations' twins the first merge left
+     (a module's annotation is named after its merge) stay as they were. *)
+  let prepared =
+    let merged, local_merges =
+      Duplicate_unions.merge_run ~cut_over
+        ~is_allowed:(fun (m : Duplicate_unions.merge) -> List.mem m.merged !local_types || List.mem m.owner !local_types)
+        ~name_own:(fun ~declared:_ _ -> ((), []))
+        (List.map (fun (_, _, final, _, _, _, _, _, index) -> (final, index)) prepared)
+    in
+    List.iter
+      (fun (m : Duplicate_unions.merge) -> Printf.printf "merged union: %s is %s (the same tags and payload types, named earlier in the run)\n" m.merged m.owner)
+      local_merges;
+    let is_merged (m : Syntax.roc_module) (d : Syntax.type_declaration) =
+      List.exists (fun (x : Duplicate_unions.merge) -> x.merged = m.module_name ^ "." ^ d.type_name) local_merges
+    in
+    List.map2
+      (fun (path, whole, (final : Syntax.roc_module), named, ambiguous, reached, unreachable, refusals, index) ((merged_final : Syntax.roc_module), ()) ->
+        (path, whole, merged_final, List.filter (fun d -> not (is_merged final d)) named, ambiguous, reached, unreachable, refusals, index))
+      prepared merged
   in
   (* Pass 3's dead-tag step (dead_tags.ml): a tag no code of the run builds
      leaves its union, its match arms and the checked types, before anything
