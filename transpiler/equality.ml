@@ -157,12 +157,16 @@ type place = Module of string | Equality_module
 
 (* How code in [from] refers to a type's derived equality: its declaring
    module's, or equality.ml's for a module past its cutover. *)
+(* A derived equality's provenance (Provenance.Module_value), as its
+   binder and its unqualified reads both carry it. *)
+let provenance qualified = Provenance.Module_value (qualified ^ ".derived_is_eq")
+
 let reference ~cut_over ~from qualified =
   let roc_module = String.sub qualified 0 (String.index qualified '.') in
   match from with
-  | Equality_module -> function_name qualified
+  | Equality_module -> Provenance.emit ~provenance:(provenance qualified) (function_name qualified)
   | Module m when List.mem roc_module cut_over -> ignore m; "Equality." ^ function_name qualified
-  | Module m when m = roc_module -> function_name qualified
+  | Module m when m = roc_module -> Provenance.emit ~provenance:(provenance qualified) (function_name qualified)
   | Module _ -> ocaml_module roc_module ^ "." ^ function_name qualified
 
 (* The equality code in [from] uses for a type written in [module_name]'s
@@ -210,6 +214,7 @@ let function_text ~cut_over ~from names declared d =
     let key = d.qualified ^ ":" ^ tag in
     qualifier ^ if Names.is_renamed names key then fst (Names.value names key) else Names.constructor names tag
   in
+  let a = Provenance.generated "a" and b = Provenance.generated "b" in
   let body =
     match d.declaration.definition.shape with
     | Type_record fields ->
@@ -218,7 +223,7 @@ let function_text ~cut_over ~from names declared d =
           (List.map
              (fun f ->
                let name = field_name f.field_name in
-               Option.map (fun e -> Printf.sprintf "%s a.%s b.%s" e name name) (eq f.field_type))
+               Option.map (fun e -> Printf.sprintf "%s %s.%s %s.%s" e a.read name b.read name) (eq f.field_type))
              fields)
       in
       Some (if parts = [] then "true" else String.concat "\n&& " parts)
@@ -228,24 +233,34 @@ let function_text ~cut_over ~from names declared d =
         match t.payload_types with
         | [] -> Some (Printf.sprintf "| %s, %s -> true" c c)
         | [ { shape = Type_record fields; _ } ] ->
+          let x = Provenance.generated "x" and y = Provenance.generated "y" in
           let* parts =
             all
-              (List.map (fun f -> Option.map (fun e -> Printf.sprintf "%s x.%s y.%s" e f.field_name f.field_name) (eq f.field_type)) fields)
+              (List.map (fun f -> Option.map (fun e -> Printf.sprintf "%s %s.%s %s.%s" e x.read f.field_name y.read f.field_name) (eq f.field_type)) fields)
           in
-          Some (Printf.sprintf "| %s x, %s y -> %s" c c (if parts = [] then "true" else String.concat " && " parts))
+          Some (Printf.sprintf "| %s %s, %s %s -> %s" c x.binder c y.binder (if parts = [] then "true" else String.concat " && " parts))
         | payloads ->
           let* equalities = all (List.map eq payloads) in
-          let tuple prefix = "(" ^ String.concat ", " (List.mapi (fun i _ -> Printf.sprintf "%s%d" prefix (i + 1)) payloads) ^ ")" in
+          let named prefix = List.mapi (fun i _ -> Provenance.generated (Printf.sprintf "%s%d" prefix (i + 1))) payloads in
+          let xs = named "x" and ys = named "y" in
+          let tuple (names : Provenance.generated list) = "(" ^ String.concat ", " (List.map (fun (n : Provenance.generated) -> n.binder) names) ^ ")" in
           Some
-            (Printf.sprintf "| %s %s, %s %s -> %s" c (tuple "x") c (tuple "y")
-               (String.concat " && " (List.mapi (fun i e -> Printf.sprintf "%s x%d y%d" e (i + 1) (i + 1)) equalities)))
+            (Printf.sprintf "| %s %s, %s %s -> %s" c (tuple xs) c (tuple ys)
+               (String.concat " && "
+                  (List.mapi (fun i e -> Printf.sprintf "%s %s %s" e (List.nth xs i).Provenance.read (List.nth ys i).Provenance.read) equalities)))
       in
       let* cases = all (List.map case tags) in
       let catch_all = if List.length tags > 1 then [ "| _ -> false" ] else [] in
-      Some ("match (a, b) with\n" ^ String.concat "\n" (cases @ catch_all))
+      Some (Printf.sprintf "match (%s, %s) with\n" a.read b.read ^ String.concat "\n" (cases @ catch_all))
     | _ -> None
   in
-  Option.map (fun body -> (Printf.sprintf "%s (a : %s) (b : %s) =\n%s" (function_name d.qualified) path path body, !refs)) body
+  Option.map
+    (fun body ->
+      ( Printf.sprintf "%s (%s : %s) (%s : %s) =\n%s"
+          (Provenance.emit ~provenance:(provenance d.qualified) (function_name d.qualified))
+          a.binder path b.binder path body,
+        !refs ))
+    body
 
 (* Every declared type whose derived equality the layer needs: [roots] and
    what their parts need; Error of the types it can't derive (undeclared,

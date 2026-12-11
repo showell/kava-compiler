@@ -62,7 +62,6 @@ let carried ~threaded (s : statement) =
   | _ -> []
 
 (* The rewrite's text: the local function and its first call. *)
-let text ~name ~parameters ~lets ~condition ~body ~continuation =
-  let arguments = String.concat " " parameters in
-  Printf.sprintf "let rec %s %s =\n%s(if %s then %s\nelse %s)\nin\n%s %s" name arguments lets condition
-    ("(" ^ body ^ ")") ("(" ^ continuation ^ ")") name arguments
+let text ~(name : Provenance.generated) ~parameters ~arguments ~lets ~condition ~body ~continuation =
+  Printf.sprintf "let rec %s %s =\n%s(if %s then %s\nelse %s)\nin\n%s %s" name.binder (String.concat " " parameters) lets condition
+    ("(" ^ body ^ ")") ("(" ^ continuation ^ ")") name.read (String.concat " " arguments)

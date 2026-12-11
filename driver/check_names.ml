@@ -1,0 +1,141 @@
+(* The transpiler's output, checked against what it meant (docs/PLAN.md,
+   "Checking the emitted OCaml"). For each generated module with a names
+   table (`parser.names`, transpiler/provenance.ml), this reads the build's
+   typed tree (`parser.cmt`) and holds OCaml's own resolution of every
+   identifier to the table:
+
+   - a Roc read reaches the OCaml binder of the Roc binding Roc's scoping
+     names;
+   - a module value (`M.x`, a derived equality) reaches M's top-level binder
+     of it;
+   - a generated read reaches its own generated binder;
+   - a library name (`not`, `ref`, `raise`) reaches Stdlib;
+   - a local identifier, read or binder, with no provenance fails, and so
+     does an Unresolved one.
+
+   A qualified path with no provenance (`Rlist.get`, `Lexer.scan`) is not
+   checked: no local binder can capture it.
+
+     check_names.exe <build folder> <generated folder>
+
+   It prints each failure, then `names checked: N reads, M mismatches`, and
+   exits 1 on any. *)
+
+open Typedtree
+
+type binder = { spelling : string; location : Location.t; top_level : bool }
+
+let place (l : Location.t) = Printf.sprintf "%s:%d:%d" (Filename.basename l.loc_start.pos_fname) l.loc_start.pos_lnum (l.loc_start.pos_cnum - l.loc_start.pos_bol + 1)
+
+let describe = Provenance.to_line
+
+let check_module ~cmt_path ~names_path =
+  let table = Hashtbl.create 1024 in
+  List.iter (fun (e : Provenance.entry) -> Hashtbl.replace table e.offset e) (Provenance.read_table names_path);
+  let provenance_at (l : Location.t) = Hashtbl.find_opt table l.loc_start.pos_cnum in
+  let structure =
+    match (Cmt_format.read_cmt cmt_path).cmt_annots with
+    | Implementation s -> s
+    | _ -> failwith (cmt_path ^ ": not an implementation")
+  in
+  let failures = ref [] in
+  let fail message = failures := message :: !failures in
+  (* Every binder, by its ident; and the Roc bindings' OCaml binders, by the Roc node. *)
+  let binders = Hashtbl.create 1024 in
+  let roc_binders = Hashtbl.create 1024 in
+  let top_level = Hashtbl.create 64 in
+  List.iter
+    (fun item ->
+      match item.str_desc with
+      | Tstr_value (_, bindings) ->
+        List.iter (fun vb -> match vb.vb_pat.pat_desc with Tpat_var (id, _) -> Hashtbl.replace top_level id () | _ -> ()) bindings
+      | _ -> ())
+    structure.str_items;
+  let add_binder ident (name : string Location.loc) =
+    let b = { spelling = name.txt; location = name.loc; top_level = Hashtbl.mem top_level ident } in
+    Hashtbl.replace binders ident b;
+    match provenance_at name.loc with
+    | Some { provenance = Roc_binder node; _ } -> Hashtbl.add roc_binders node b
+    | Some _ -> ()
+    | None -> fail (Printf.sprintf "%s: the binder `%s` has no provenance" (place name.loc) name.txt)
+  in
+  let pattern_iterator =
+    { Tast_iterator.default_iterator with
+      pat =
+        (fun (type k) sub (p : k general_pattern) ->
+          (match p.pat_desc with
+           | Tpat_var (id, name) -> add_binder id name
+           | Tpat_alias (_, id, name) -> add_binder id name
+           | _ -> ());
+          Tast_iterator.default_iterator.pat sub p) }
+  in
+  pattern_iterator.structure pattern_iterator structure;
+  let reads = ref 0 in
+  let binder_text (b : binder) =
+    Printf.sprintf "`%s` bound at %s (%s)" b.spelling (place b.location)
+      (match provenance_at b.location with Some e -> describe e.provenance | None -> "no provenance")
+  in
+  let roc_binding_text node =
+    match Hashtbl.find_all roc_binders node with
+    | [] -> Printf.sprintf "Roc binding %d, which no OCaml binder carries" node
+    | bs -> Printf.sprintf "Roc binding %d, bound at %s" node (String.concat ", " (List.map (fun b -> place b.location) bs))
+  in
+  let check_read (path : Path.t) (l : Location.t) =
+    incr reads;
+    let provenance = Option.map (fun (e : Provenance.entry) -> e.provenance) (provenance_at l) in
+    let spelling = Path.name path in
+    let mismatch why = fail (Printf.sprintf "%s: the read `%s` (%s) %s" (place l) spelling (match provenance with Some p -> describe p | None -> "no provenance") why) in
+    match (path, provenance) with
+    | Pident id, _ when not (Hashtbl.mem binders id) -> mismatch "reaches no binder of this module"
+    | Pident _, None -> mismatch "is local and has no provenance"
+    | Pident id, Some provenance -> (
+      let reached = Hashtbl.find binders id in
+      let reached_provenance = Option.map (fun (e : Provenance.entry) -> e.provenance) (provenance_at reached.location) in
+      match (provenance, reached_provenance) with
+      | Roc_read node, Some (Roc_binder bound) when node = bound -> ()
+      | Roc_read node, _ -> mismatch (Printf.sprintf "reaches %s, but Roc reads %s" (binder_text reached) (roc_binding_text node))
+      | Module_value name, Some (Module_value bound) when name = bound && reached.top_level -> ()
+      | Module_value name, _ -> mismatch (Printf.sprintf "reaches %s, not the top-level %s" (binder_text reached) name)
+      | Generated_read n, Some (Generated_binder bound) when n = bound -> ()
+      | Generated_read _, _ -> mismatch (Printf.sprintf "reaches %s, not its generated binder" (binder_text reached))
+      | Library name, _ -> mismatch (Printf.sprintf "reaches %s, not %s" (binder_text reached) name)
+      | Unresolved _, _ -> mismatch "has no resolution from the transpiler"
+      | (Roc_binder _ | Generated_binder _), _ -> mismatch "is recorded as a binder")
+    | _, None -> ()
+    | _, Some (Library name) when Path.name path = name -> ()
+    | _, Some _ -> mismatch "is qualified, which its provenance never is"
+  in
+  let read_iterator =
+    { Tast_iterator.default_iterator with
+      expr =
+        (fun sub e ->
+          (* The identifier's own place: a parenthesized read's exp_loc takes in its parentheses. *)
+          (match e.exp_desc with Texp_ident (path, name, _) -> check_read path name.loc | _ -> ());
+          Tast_iterator.default_iterator.expr sub e) }
+  in
+  read_iterator.structure read_iterator structure;
+  (!reads, List.rev !failures)
+
+let () =
+  match Sys.argv with
+  | [| _; build; generated |] ->
+    let modules =
+      List.sort compare (List.filter (fun f -> Filename.check_suffix f ".names") (Array.to_list (Sys.readdir generated)))
+    in
+    if modules = [] then (prerr_endline ("check_names: no .names table in " ^ generated); exit 1);
+    let reads, failures =
+      List.fold_left
+        (fun (reads, failures) names ->
+          let base = Filename.remove_extension names in
+          let cmt_path = Filename.concat build (Filename.concat "_build/default/port/.port.objs/byte" (base ^ ".cmt")) in
+          if not (Sys.file_exists cmt_path) then (prerr_endline ("check_names: no " ^ cmt_path); exit 1);
+          let r, f = check_module ~cmt_path ~names_path:(Filename.concat generated names) in
+          (reads + r, failures @ f))
+        (0, []) modules
+    in
+    List.iter print_endline failures;
+    Printf.printf "names checked: %d reads, %d mismatches\n" reads (List.length failures);
+    if failures <> [] then exit 1
+  | _ ->
+    prerr_endline "usage: check_names.exe <build folder> <generated folder>";
+    exit 2

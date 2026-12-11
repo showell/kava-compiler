@@ -33,10 +33,18 @@ type definition_state = {
   mutable loop_count : int;  (** the loops made local functions so far in the function, for their names *)
   mutable ocaml_spellings : string list;
       (** the OCaml spelling of every value name the definition being translated reads or binds (`name_resolution`), which a generated name never takes (`generated_name`) *)
+  mutable roc_reads : ((int * string) * int option) list;
+      (** each read of a name in the definition (a variable's node, or an assignment's statement, with the Roc name) with the node id of the binding Roc's scoping resolves it to; none for a module-level name (`name_resolution`) *)
+  mutable loop_scopes : (int * (string * int) list) list;
+      (** each loop statement's node id, with the node id of every var Roc's scoping has there, by its Roc name (`name_resolution`) *)
+  mutable synthetic_reads : (string * int) list;
+      (** while a loop's text is made: the binding each var the emitter reads on its own (a loop call's argument, a fold's accumulator) stands for *)
+  mutable generated_reads : (string * string) list;
+      (** each generated name the emitter reads through a Variable node (`tuple_item_1`, `loop_1`), with its read's text (Provenance.generated) *)
 }
 
 let fresh_definition_state () =
-  { var_modes = []; try_names = []; has_return = false; parameter_types = []; var_renames = []; annotation_types = []; loop_count = 0; ocaml_spellings = [] }
+  { var_modes = []; try_names = []; has_return = false; parameter_types = []; var_renames = []; annotation_types = []; loop_count = 0; ocaml_spellings = []; roc_reads = []; loop_scopes = []; synthetic_reads = []; generated_reads = [] }
 
 type environment = {
   refusals : Refusal.collector;
@@ -375,14 +383,51 @@ let preposition_note environment (node : _ located) ocaml =
 
 (* A bound name's OCaml name, with a marker when a keyword forced a rename.
    A pattern can't bind a var's `$` name: OCaml has no such name. *)
-let bound_name environment (node : _ located) name =
+let bound_name ?provenance environment (node : _ located) name =
   if is_var name then refuse environment node (Var_in_pattern name)
   else if List.mem name Names.reserved_values && not (Names.is_renamed environment.names name) then
     refuse environment node (Reserved_name name)
   else
     let ocaml, renamed = Names.value environment.names name in
     let note = if renamed then marker environment "keyword-rename" node (name ^ " is an OCaml keyword") else "" in
-    Some (ocaml, note ^ preposition_note environment node ocaml)
+    let provenance = match provenance with Some p -> p | None -> Provenance.Roc_binder node.id in
+    Some (Provenance.emit ~provenance ocaml, note ^ preposition_note environment node ocaml)
+
+(* What a read of [base] at [e] stands for, by Roc's scoping
+   (`name_resolution`): a read the emitter adds on its own (a node with no
+   span that no Roc read is: a loop call's argument, a fold's accumulator)
+   stands for the var the loop being made names so. *)
+let read_provenance environment (e : _ located) base : Provenance.t =
+  let state = environment.current_definition in
+  match List.assoc_opt (e.id, base) state.roc_reads with
+  | Some (Some binder) -> Roc_read binder
+  | Some None -> Module_value (environment.module_name ^ "." ^ base)
+  | None -> (
+    (* No read of the Roc has this node and name: one the emitter added. *)
+    match List.assoc_opt base state.synthetic_reads with
+    | Some binder when e.span = None -> Roc_read binder
+    | _ -> Unresolved (Printf.sprintf "no-Roc-resolution-for-%s-at-node-%d" base e.id))
+
+(* The binding a var's assignment at [s] reassigns, by Roc's scoping. *)
+let assigned_binder environment (s : _ located) variable : Provenance.t =
+  match List.assoc_opt (s.id, variable) environment.current_definition.roc_reads with
+  | Some (Some binder) -> Roc_binder binder
+  | _ -> Unresolved (Printf.sprintf "no-Roc-binding-for-%s-at-node-%d" variable s.id)
+
+let assigned_read environment (s : _ located) variable : Provenance.t =
+  match assigned_binder environment s variable with Roc_binder binder -> Roc_read binder | other -> other
+
+(* The var bindings Roc's scoping has at a loop statement. *)
+let loop_vars environment (s : _ located) =
+  Option.value ~default:[] (List.assoc_opt s.id environment.current_definition.loop_scopes)
+
+let loop_var_binder environment (s : _ located) variable : Provenance.t =
+  match List.assoc_opt variable (loop_vars environment s) with
+  | Some binder -> Roc_binder binder
+  | None -> Unresolved (Printf.sprintf "no-var-%s-at-loop-%d" variable s.id)
+
+let loop_var_read environment (s : _ located) variable : Provenance.t =
+  match loop_var_binder environment s variable with Roc_binder binder -> Roc_read binder | other -> other
 
 (* A tag's constructor: Roc's `Err` is OCaml's `Error`; a tag spelled as one
    generated code relies on is refused unless names.txt renames it. *)
@@ -571,10 +616,11 @@ let repacked environment ~(value : expression) ~expected text =
       let given_alias = record_alias environment (Named given) in
       let given_roc = match given_alias with Some r -> r.roc_name | None -> given in
       let given_type = match given_alias with Some r -> r.ocaml_type | None -> "_" in
+      let repacked = Provenance.generated "repacked" in
       marker environment "duplicate-shape" value (Printf.sprintf "%s repacked as %s, the same shape" given wanted)
-      ^ Printf.sprintf "(let repacked : %s = %s in ({ %s } : %s))" given_type text
+      ^ Printf.sprintf "(let %s : %s = %s in ({ %s } : %s))" repacked.binder given_type text
           (String.concat "; "
-             (List.map (fun f -> field_name environment ~roc_type:roc_name f ^ " = repacked." ^ field_name environment ~roc_type:given_roc f) a))
+             (List.map (fun f -> field_name environment ~roc_type:roc_name f ^ " = " ^ repacked.read ^ "." ^ field_name environment ~roc_type:given_roc f) a))
           ocaml_type
     | _ -> text)
   | _ -> text
@@ -915,9 +961,15 @@ let in_source_order environment (operands : expression list) texts =
   if not (List.mem true to_bind) then ("", texts)
   else
     let bound =
-      List.mapi (fun i (bind, text) -> if bind then (Some text, generated_name environment (Printf.sprintf "evaluated_%d" (i + 1))) else (None, text)) (List.combine to_bind texts)
+      List.mapi
+        (fun i (bind, text) ->
+          if bind then
+            let name = Provenance.generated (generated_name environment (Printf.sprintf "evaluated_%d" (i + 1))) in
+            (Some (text, name.binder), name.read)
+          else (None, text))
+        (List.combine to_bind texts)
     in
-    let lets = List.filter_map (fun (b, name) -> Option.map (fun text -> Printf.sprintf "let %s = %s in\n" name text) b) bound in
+    let lets = List.filter_map (fun (b, _) -> Option.map (fun (text, binder) -> Printf.sprintf "let %s = %s in\n" binder text) b) bound in
     (String.concat "" lets, List.map snd bound)
 
 (* [body] after the source-order lets, parenthesized when there are any. *)
@@ -992,16 +1044,23 @@ let rec expression environment (e : expression) : string option =
       (match placed pieces read_pieces value_texts with
        | [] -> Some "\"\""
        | texts -> Some (with_lets lets (parenthesized (String.concat " ^ " texts))))
+  | Variable { qualifier = None; base } when List.mem_assoc base environment.current_definition.generated_reads ->
+    Some (List.assoc base environment.current_definition.generated_reads)
   | Variable { qualifier = None; base } ->
+    let provenance = read_provenance environment e base in
     if is_var base then
       Some
         ((match List.assoc_opt base environment.current_definition.var_modes with Some (Shadowing | Fold) -> "" | _ -> "!")
-        ^ var_name environment base)
-    else Some (fst (Names.value environment.names base))
-  | Variable { qualifier = Some q; base } when q = environment.module_name -> Some (function_name environment ~module_name:q base)
+        ^ Provenance.emit ~provenance (var_name environment base))
+    else Some (Provenance.emit ~provenance (fst (Names.value environment.names base)))
+  | Variable { qualifier = Some q; base } when q = environment.module_name ->
+    Some (Provenance.emit ~provenance:(Module_value (q ^ "." ^ base)) (function_name environment ~module_name:q base))
   | Variable { qualifier = Some q; base } when String.contains q '.' -> (
     (* A nominal type's function, `Ast.Expression.is_eq`: its name is in names.txt. *)
-    match nominal_function environment q base with Some text -> Some text | None -> refuse Nominal_function)
+    match nominal_function environment q base with
+    | Some text when String.contains text '.' -> Some text
+    | Some text -> Some (Provenance.emit ~provenance:(Module_value (q ^ "." ^ base)) text)
+    | None -> refuse Nominal_function)
   | Variable { qualifier = Some q; base } -> (
     match library_module q with
     | Some library -> Some (library ^ "." ^ base)
@@ -1178,7 +1237,20 @@ let rec expression environment (e : expression) : string option =
        variable with the item's span, so its type is the item's. *)
     let items = lefts @ rights in
     let bound = Totality.tuple_item_binding_flags environment.totality ~typed:(totality_typed environment) items in
-    let item_name i = generated_name environment (Printf.sprintf "tuple_item_%d" (i + 1)) in
+    let item_names =
+      List.mapi
+        (fun i b ->
+          if b then
+            let spelling = generated_name environment (Printf.sprintf "tuple_item_%d" (i + 1)) in
+            Some (spelling, Provenance.generated spelling)
+          else None)
+        bound
+    in
+    let item_name i = fst (Option.get (List.nth item_names i)) in
+    let item_binder i = (snd (Option.get (List.nth item_names i))).Provenance.binder in
+    let saved_reads = environment.current_definition.generated_reads in
+    environment.current_definition.generated_reads <-
+      List.filter_map (Option.map (fun (spelling, (g : Provenance.generated)) -> (spelling, g.read))) item_names @ saved_reads;
     let named =
       (* The name takes the span of the item inside any parentheses, which
          the checker gives no type of their own. *)
@@ -1189,21 +1261,24 @@ let rec expression environment (e : expression) : string option =
         items
     in
     let* lets =
-      all (List.concat (List.mapi (fun i (b, item) -> if b then [ Option.map (Printf.sprintf "let %s = %s in\n" (item_name i)) (read item) ] else []) (List.combine bound items)))
+      all (List.concat (List.mapi (fun i (b, item) -> if b then [ Option.map (Printf.sprintf "let %s = %s in\n" (item_binder i)) (read item) ] else []) (List.combine bound items)))
     in
     let count = List.length lefts in
     let lefts = List.filteri (fun i _ -> i < count) named and rights = List.filteri (fun i _ -> i >= count) named in
     let pair l r = read { e with span = None; shape = Binary { operator = Equal; left = l; right = r } } in
-    let* pairs = all (List.map2 pair lefts rights) in
+    let pairs = all (List.map2 pair lefts rights) in
+    environment.current_definition.generated_reads <- saved_reads;
+    let* pairs = pairs in
     let all_equal = parenthesized (String.concat " && " pairs) in
-    Some (with_lets (String.concat "" lets) (if operator = Not_equal then parenthesized ("not " ^ all_equal) else all_equal))
+    Some (with_lets (String.concat "" lets) (if operator = Not_equal then parenthesized (Provenance.library "not" ^ " " ^ all_equal) else all_equal))
   | Binary { operator = Default_on_error; left; right } ->
     let left = read left and right = read right in
     let* left = left in
     let* right = right in
+    let value = Provenance.generated "value" in
     Some
       (marker environment "default-on-missing" e "an Err replaced by a default"
-      ^ Printf.sprintf "(match %s with Ok value -> value | Error _ -> %s)" left right)
+      ^ Printf.sprintf "(match %s with Ok %s -> %s | Error _ -> %s)" left value.binder value.read right)
   | Binary { operator; left; right } -> (
     let operand_type = value_type environment left in
     let left_text = read left and right_text = read right in
@@ -1236,9 +1311,14 @@ let rec expression environment (e : expression) : string option =
     | None, Some is_eq -> (
       let* left_text = left_text in
       let* right_text = right_text in
+      let is_eq =
+        match operand_type with
+        | Some (Named t) when not (String.contains is_eq '.') -> Provenance.emit ~provenance:(Module_value (t ^ ".is_eq")) is_eq
+        | _ -> is_eq
+      in
       let lets, texts = in_source_order environment [ left; right ] [ left_text; right_text ] in
       let call = Printf.sprintf "%s %s %s" is_eq (parenthesized (List.nth texts 0)) (parenthesized (List.nth texts 1)) in
-      Some (with_lets lets (if operator = Not_equal then "not (" ^ call ^ ")" else parenthesized call)))
+      Some (with_lets lets (if operator = Not_equal then Provenance.library "not" ^ " (" ^ call ^ ")" else parenthesized call)))
     | None, None -> (
       match (operator, Option.bind operand_type (derived_equality environment)) with
       | (Equal | Not_equal), Some is_eq ->
@@ -1246,7 +1326,7 @@ let rec expression environment (e : expression) : string option =
         let* right_text = right_text in
         let lets, texts = in_source_order environment [ left; right ] [ left_text; right_text ] in
         let call = Printf.sprintf "%s %s %s" is_eq (parenthesized (List.nth texts 0)) (parenthesized (List.nth texts 1)) in
-        Some (with_lets lets (if operator = Not_equal then "not (" ^ call ^ ")" else parenthesized call))
+        Some (with_lets lets (if operator = Not_equal then Provenance.library "not" ^ " (" ^ call ^ ")" else parenthesized call))
       | _ -> refuse_after_parts (Operator_on_type operand_type))
     | Some library, _ ->
       let* left_text = left_text in
@@ -1259,10 +1339,10 @@ let rec expression environment (e : expression) : string option =
       let call =
         Printf.sprintf "%s.%s %s %s" library function_name (parenthesized (List.nth texts 0)) (parenthesized (List.nth texts 1))
       in
-      Some (note ^ with_lets lets (if operator = Not_equal then "not (" ^ call ^ ")" else parenthesized call)))
+      Some (note ^ with_lets lets (if operator = Not_equal then Provenance.library "not" ^ " (" ^ call ^ ")" else parenthesized call)))
   | Not inner ->
     let* inner = read inner in
-    Some (parenthesized ("not " ^ parenthesized inner))
+    Some (parenthesized (Provenance.library "not" ^ " " ^ parenthesized inner))
   | Parenthesized inner -> read inner
   | Negate inner -> (
     (* Unary `-` by the operand's type, through the library's checked negate. *)
@@ -1400,13 +1480,16 @@ let rec expression environment (e : expression) : string option =
     if not environment.current_definition.has_return then refuse Return_without_handler
     else
       let* returned = read returned in
-      Some (parenthesized (Printf.sprintf "raise (Early_return %s)" (parenthesized returned)))
+      Some (parenthesized (Printf.sprintf "%s (Early_return %s)" (Provenance.library "raise") (parenthesized returned)))
   | Try_or_return _ when List.mem_assoc e.id environment.current_definition.try_names -> Some (List.assoc e.id environment.current_definition.try_names)
   | Try_or_return inner ->
     if not environment.current_definition.has_return then refuse Return_without_handler
     else
       let* inner = read inner in
-      Some (Printf.sprintf "(match %s with Ok value -> value | Error error -> raise (Early_return (Error error)))" inner)
+      let value = Provenance.generated "value" and error = Provenance.generated "error" in
+      Some
+        (Printf.sprintf "(match %s with Ok %s -> %s | Error %s -> %s (Early_return (Error %s)))" inner value.binder value.read error.binder
+           (Provenance.library "raise") error.read)
   | Crash message ->
     let* message = read message in
     Some (parenthesized ("Crash.crash " ^ message))
@@ -1474,10 +1557,10 @@ and hoist environment ~within =
       (* `(match ... { ... f()? ... })?`: the operand is itself in a result
          position (its own `?`s let*s, its Err the operand's value). *)
       let* text = if needs_return inner then tail environment inner else expression environment inner in
-      let name = generated_name environment (Printf.sprintf "tried_%d" (List.length environment.current_definition.try_names + 1)) in
-      environment.current_definition.try_names <- (t.id, name) :: environment.current_definition.try_names;
+      let name = Provenance.generated (generated_name environment (Printf.sprintf "tried_%d" (List.length environment.current_definition.try_names + 1))) in
+      environment.current_definition.try_names <- (t.id, name.read) :: environment.current_definition.try_names;
       environment.uses_let_star <- true;
-      Some (Printf.sprintf "let* %s = %s in\n" name text)
+      Some (Printf.sprintf "let* %s = %s in\n" name.binder text)
     | _ -> Some ""
   in
   let* lets = all (List.map bind tries) in
@@ -1549,7 +1632,9 @@ and tail_block ?(wrap = false) environment statements =
       let carried = Loops.carried ~threaded:(fun v -> List.assoc_opt v environment.current_definition.var_modes = Some Fold) s in
       environment.current_definition.loop_count <- environment.current_definition.loop_count + 1;
       let name = generated_name environment (Printf.sprintf "loop_%d" environment.current_definition.loop_count) in
-      let parameters = List.map (var_name environment) carried in
+      let loop_function = Provenance.generated name in
+      let parameters = List.map (fun v -> Provenance.emit ~provenance:(loop_var_binder environment s v) (var_name environment v)) carried in
+      let arguments = List.map (fun v -> Provenance.emit ~provenance:(loop_var_read environment s v) (var_name environment v)) carried in
       let* lets = hoist environment ~within:[ condition ] in
       let condition = expression environment condition in
       let again =
@@ -1560,12 +1645,18 @@ and tail_block ?(wrap = false) environment statements =
               { callee = { loop_body with span = None; shape = Variable { qualifier = None; base = name } };
                 arguments = List.map (fun v -> { loop_body with span = None; shape = Variable { qualifier = None; base = v } }) carried } }
       in
+      let state = environment.current_definition in
+      let saved_synthetic = state.synthetic_reads and saved_generated = state.generated_reads in
+      state.synthetic_reads <- loop_vars environment s @ saved_synthetic;
+      state.generated_reads <- (name, loop_function.read) :: saved_generated;
       let body = tail_block ~wrap environment (loop_statements @ [ { s with span = None; shape = Expression_statement again } ]) in
+      state.synthetic_reads <- saved_synthetic;
+      state.generated_reads <- saved_generated;
       let continuation = go rest in
       let* condition = condition in
       let* body = body in
       let* continuation = continuation in
-      Some (Loops.text ~name ~parameters ~lets ~condition ~body ~continuation)
+      Some (Loops.text ~name:loop_function ~parameters ~arguments ~lets ~condition ~body ~continuation)
     | { shape = Return returned; _ } :: _ -> tail environment returned
     | ({ shape = Let { pattern = { shape = Binding name; _ } as bound_to; bound }; _ } : statement) :: rest
       when Totality.direct_tries bound = [] && needs_return bound ->
@@ -1634,7 +1725,7 @@ and return_text environment (s : statement) returned =
   if not environment.current_definition.has_return then refuse environment s Return_without_handler
   else
     let* returned = expression environment returned in
-    Some (Printf.sprintf "raise (Early_return %s)" (parenthesized returned))
+    Some (Printf.sprintf "%s (Early_return %s)" (Provenance.library "raise") (parenthesized returned))
 
 and statement environment (s : statement) : string option =
   let refuse kind =
@@ -1659,12 +1750,13 @@ and statement environment (s : statement) : string option =
     let reference =
       match List.assoc_opt variable environment.current_definition.var_modes with Some (Shadowing | Fold) -> "" | _ -> "ref "
     in
-    Some (Printf.sprintf "let %s = %s%s in" (var_name environment variable) reference (parenthesized initial))
+    let reference = if reference = "" then "" else Provenance.library "ref" ^ " " in
+    Some (Printf.sprintf "let %s = %s%s in" (Provenance.emit ~provenance:(Roc_binder s.id) (var_name environment variable)) reference (parenthesized initial))
   | Assign { variable; assigned } ->
     let* assigned = expression environment assigned in
     if List.mem (List.assoc_opt variable environment.current_definition.var_modes) [ Some Shadowing; Some Fold ] then
-      Some (Printf.sprintf "let %s = %s in" (var_name environment variable) assigned)
-    else Some (Printf.sprintf "%s := %s;" (var_name environment variable) assigned)
+      Some (Printf.sprintf "let %s = %s in" (Provenance.emit ~provenance:(assigned_binder environment s variable) (var_name environment variable)) assigned)
+    else Some (Printf.sprintf "%s := %s;" (Provenance.emit ~provenance:(assigned_read environment s variable) (var_name environment variable)) assigned)
   | For { item; items; body = { shape = Block loop_statements; _ } as loop_body }
     when List.exists
            (fun (v, mode) -> mode = Fold && List.mem v (List.concat_map statement_assignments loop_statements))
@@ -1685,6 +1777,9 @@ and statement environment (s : statement) : string option =
     in
     let item = pattern ?expected environment item and items = expression environment items in
     environment.loop_depth <- environment.loop_depth + 1;
+    let state = environment.current_definition in
+    let saved_synthetic = state.synthetic_reads in
+    state.synthetic_reads <- loop_vars environment s @ saved_synthetic;
     let accumulated =
       expression environment
         { loop_body with
@@ -1693,12 +1788,15 @@ and statement environment (s : statement) : string option =
               (loop_statements
               @ [ { loop_body with span = None; shape = Expression_statement { loop_body with span = None; shape = Variable { qualifier = None; base = variable } } } ]) }
     in
+    state.synthetic_reads <- saved_synthetic;
     environment.loop_depth <- environment.loop_depth - 1;
     let* item = item in
     let* items = items in
     let* accumulated = accumulated in
     let x = var_name environment variable in
-    Some (Printf.sprintf "let %s = Rlist.fold_left (fun %s %s ->\n%s) %s %s in" x x item accumulated x (parenthesized items))
+    let bound = Provenance.emit ~provenance:(loop_var_binder environment s variable) x in
+    let read = Provenance.emit ~provenance:(loop_var_read environment s variable) x in
+    Some (Printf.sprintf "let %s = Rlist.fold_left (fun %s %s ->\n%s) %s %s in" bound bound item accumulated read (parenthesized items))
   | Return returned ->
     let* text = return_text environment s returned in
     Some (text ^ ";")
@@ -2009,7 +2107,22 @@ type scoped_binding = { roc_spelling : string; ocaml_spelling : string; bound_at
 (* What `name_resolution` gives: the collisions to refuse, each with the
    node of the binding that hides another, and every OCaml spelling the
    definition binds or reads (`generated_name` avoids them). *)
-type name_resolution = { collisions : (unit located * Refusal.kind) list; ocaml_spellings : string list }
+type name_resolution = {
+  collisions : (unit located * Refusal.kind) list;
+  ocaml_spellings : string list;
+  roc_reads : ((int * string) * int option) list;  (** see [definition_state.roc_reads] *)
+  loop_scopes : (int * (string * int) list) list;  (** see [definition_state.loop_scopes] *)
+}
+
+(* The names a pattern binds, each with its Binding node: a binding's
+   identity for Provenance. *)
+let rec pattern_bindings (p : pattern) =
+  match p.shape with
+  | Binding name -> [ (name, p) ]
+  | Tag_pattern { payloads; _ } | Tuple_pattern payloads -> List.concat_map pattern_bindings payloads
+  | Alternatives (first :: _) -> pattern_bindings first
+  | Record_pattern fields -> List.concat_map (fun (_, bound) -> pattern_bindings bound) fields
+  | Alternatives [] | String_pattern _ | Wildcard | Character_pattern _ | Unread_pattern _ -> []
 
 (* THE rule for OCaml names (docs/PLAN.md, "One rule for OCaml names"):
    every read of a name, and every assignment to a var, reaches in OCaml
@@ -2029,7 +2142,7 @@ type name_resolution = { collisions : (unit located * Refusal.kind) list; ocaml_
    set first. *)
 let name_resolution environment (d : definition) : name_resolution =
   let parameters, body = parameters_and_body d in
-  let collisions = ref [] and spellings = ref [] in
+  let collisions = ref [] and spellings = ref [] and roc_reads = ref [] and loop_scopes = ref [] in
   let at (node : _ located) : unit located = { id = node.id; roc_kind = node.roc_kind; span = node.span; shape = () } in
   let collide (bound_at : unit located) kind =
     if not (List.exists (fun ((other : unit located), k) -> other.id = bound_at.id && k = kind) !collisions) then
@@ -2052,7 +2165,7 @@ let name_resolution environment (d : definition) : name_resolution =
   in
   (* A pattern binding a var's `$` name is bound_name's refusal (Var_in_pattern). *)
   let bind_pattern ?in_roc_scope scope (p : pattern) =
-    List.fold_left (fun scope n -> if is_var n then scope else bind ?in_roc_scope scope p n) scope (pattern_binds p)
+    List.fold_left (fun scope (n, node) -> if is_var n then scope else bind ?in_roc_scope scope node n) scope (pattern_bindings p)
   in
   (* A read of [hidden], spelled [ocaml_name], that Roc resolves to
      [roc_target] (none: a module-level name). *)
@@ -2062,8 +2175,24 @@ let name_resolution environment (d : definition) : name_resolution =
       collide reached.bound_at (Name_collision { hidden; hidden_by = reached.roc_spelling; ocaml_name })
     | _ -> ()
   in
-  let read scope roc_spelling =
-    resolve scope ~hidden:roc_spelling ~ocaml_name:(spelling roc_spelling) (List.find_opt (fun b -> b.in_roc_scope && b.roc_spelling = roc_spelling) scope)
+  let read ?(at_node : _ located option) scope roc_spelling =
+    let target = List.find_opt (fun b -> b.in_roc_scope && b.roc_spelling = roc_spelling) scope in
+    Option.iter
+      (fun (node : _ located) -> roc_reads := ((node.id, roc_spelling), Option.map (fun b -> b.bound_at.id) target) :: !roc_reads)
+      at_node;
+    resolve scope ~hidden:roc_spelling ~ocaml_name:(spelling roc_spelling) target
+  in
+  (* The vars Roc's scoping has at a loop statement, for the reads the
+     emitter adds to the loop (Provenance). *)
+  let record_loop_scope scope (s : statement) =
+    let vars =
+      List.fold_left
+        (fun found b ->
+          if b.in_roc_scope && is_var b.roc_spelling && not (List.mem_assoc b.roc_spelling found) then (b.roc_spelling, b.bound_at.id) :: found
+          else found)
+        [] scope
+    in
+    loop_scopes := (s.id, List.rev vars) :: !loop_scopes
   in
   (* The one branch a match statement goes on in: where every other
      returns, the result position puts the rest of the block inside it
@@ -2076,7 +2205,7 @@ let name_resolution environment (d : definition) : name_resolution =
   let rec walk scope (e : expression) =
     match e.shape with
     | Variable { qualifier = None; base } ->
-      read scope base;
+      read ~at_node:e scope base;
       (* The module's own name read unqualified is spelled as a plain name
          (`Names.value`), so a module-keyed rename would be missed. *)
       let key = environment.module_name ^ "." ^ base in
@@ -2126,13 +2255,15 @@ let name_resolution environment (d : definition) : name_resolution =
         walk_statements (bind scope s variable) rest
       | Assign { variable; assigned } ->
         walk scope assigned;
-        read scope variable;
+        read ~at_node:s scope variable;
         walk_statements scope rest
       | For { item; items; body } ->
+        record_loop_scope scope s;
         walk scope items;
         walk_loop_body (bind_pattern scope item) body;
         walk_statements scope rest
       | While { condition; body } ->
+        record_loop_scope scope s;
         walk scope condition;
         walk_loop_body scope body;
         walk_statements scope rest
@@ -2144,7 +2275,7 @@ let name_resolution environment (d : definition) : name_resolution =
         walk_statements scope rest)
   in
   walk (List.fold_left (fun scope p -> bind_pattern scope p) [] parameters) body;
-  { collisions = List.rev !collisions; ocaml_spellings = !spellings }
+  { collisions = List.rev !collisions; ocaml_spellings = !spellings; roc_reads = !roc_reads; loop_scopes = !loop_scopes }
 
 (* A definition's OCaml name at module level, as `definition` writes it:
    a nominal type's function by names.txt (none when it names none, which
@@ -2196,6 +2327,8 @@ let definition environment (d : definition) =
   (* The one place the rule for OCaml names is asked (`name_resolution`). *)
   let resolution = name_resolution environment d in
   environment.current_definition.ocaml_spellings <- resolution.ocaml_spellings;
+  environment.current_definition.roc_reads <- resolution.roc_reads;
+  environment.current_definition.loop_scopes <- resolution.loop_scopes;
   List.iter (fun (bound_at, kind) -> Refusal.refuse environment.refusals kind bound_at) resolution.collisions;
   let names_collide = resolution.collisions <> [] in
   let* name, rename_note =
@@ -2208,8 +2341,10 @@ let definition environment (d : definition) =
     | None ->
       let key = environment.module_name ^ "." ^ d.definition_name in
       if Names.is_renamed environment.names key then Some (fst (Names.value environment.names key), "")
-      else bound_name environment d.definition_value d.definition_name
+      else Option.map (fun (_, note) -> (fst (Names.value environment.names d.definition_name), note)) (bound_name environment d.definition_value d.definition_name)
   in
+  (* The name as the `let` binds it; the notes keep its plain spelling. *)
+  let bound = Provenance.emit ~provenance:(Module_value (environment.module_name ^ "." ^ d.definition_name)) name in
   let lines = match d.definition_span with Some s -> s.stop.line - s.start.line + 1 | None -> 0 in
   let is_function = match d.definition_value.shape with Lambda _ -> true | _ -> false in
   let notes =
@@ -2324,10 +2459,12 @@ let definition environment (d : definition) =
     let body_text =
       if returns then
         marker environment "return-exception" d.definition_value "early returns raise the function's Early_return"
-        ^ Printf.sprintf "let exception Early_return of %s in\ntry\n%s\nwith Early_return value -> value" result body_text
+        ^
+        let value = Provenance.generated "value" in
+        Printf.sprintf "let exception Early_return of %s in\ntry\n%s\nwith Early_return %s -> %s" result body_text value.binder value.read
       else body_text
     in
-    Some (notes ^ triage, Printf.sprintf "%s %s : %s =\n%s" name (String.concat " " parameters) result body_text)
+    Some (notes ^ triage, Printf.sprintf "%s %s : %s =\n%s" bound (String.concat " " parameters) result body_text)
   | Lambda _, _ -> refuse environment d.definition_value Unannotated_function
   | _, annotation ->
     let annotation = Option.map (fun a -> type_text environment { (Option.get d.annotation) with shape = a }) annotation in
@@ -2340,6 +2477,6 @@ let definition environment (d : definition) =
       | None -> Some ""
     in
     let* typed = typed in
-    Some (notes, Printf.sprintf "%s%s = %s" name typed value)
+    Some (notes, Printf.sprintf "%s%s = %s" bound typed value)
   in
   if names_collide then None else translated

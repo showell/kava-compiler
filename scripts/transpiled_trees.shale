@@ -69,8 +69,12 @@ function main()
   replace(build .. "/port/dune", "; Scratch: the transpiler's output (" .. WHO .. ").\n(library\n (name port)\n (wrapped false)\n (libraries roc)\n " .. FLAGS .. ")\n")
   copy("driver/oracle_compare.ml", build .. "/driver/oracle_compare.ml")
   copy("driver/compare_resolved_trees.ml", build .. "/driver/compare_resolved_trees.ml")
-  replace(build .. "/driver/dune", "(executable\n (name compare_resolved_trees)\n (libraries port roc)\n " .. FLAGS .. ")\n")
-  step("build", run({"dune", "build", "--root", real(build), "./driver/compare_resolved_trees.exe"}, {timeout_ms = 300000, tail = 40, nice = 19}))
+  -- The names checker (driver/check_names.ml) reads the build's .cmt files
+  -- (dune's -bin-annot) beside generated/'s .names tables.
+  copy("driver/check_names.ml", build .. "/driver/check_names.ml")
+  copy("transpiler/provenance.ml", build .. "/driver/provenance.ml")
+  replace(build .. "/driver/dune", "(executable\n (name compare_resolved_trees)\n (modules oracle_compare compare_resolved_trees)\n (libraries port roc)\n " .. FLAGS .. ")\n\n(executable\n (name check_names)\n (modules provenance check_names)\n (libraries compiler-libs.common)\n " .. FLAGS .. ")\n")
+  step("build", run({"dune", "build", "--root", real(build), "./driver/compare_resolved_trees.exe", "./driver/check_names.exe", "@port/check"}, {timeout_ms = 300000, tail = 40, nice = 19}))
   local compared = step("compare", run({"dune", "exec", "--root", real(build), "--no-build", "./driver/compare_resolved_trees.exe", "--",
     real("oracles/inputs")}, {timeout_ms = 300000, tail = 10}))
   local oracles_compared = 0
@@ -82,6 +86,9 @@ function main()
     end
   end
   if oracles_compared == 0 then fail(WHO .. ": no resolved-tree oracle was compared") end
+  local checked = step("names", run({"dune", "exec", "--root", real(build), "--no-build", "./driver/check_names.exe", "--", real(build), real(generated)},
+    {timeout_ms = 120000, tail = 40}))
+  for l in lines(checked.out) do if starts_with(l, "names checked:") then print(l) end end
   -- The run before this one is pruned once this one has matched.
   local before = trim(read_or(LATEST, ""))
   replace(LATEST, generated .. "\n")

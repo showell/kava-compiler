@@ -999,9 +999,27 @@ let () =
     in
     words 0 []
   in
+  (* The Stdlib names the templates write through Provenance.library
+     (`Provenance.library "not"`), each a call too. *)
+  let library_names path =
+    let text = In_channel.with_open_bin path In_channel.input_all in
+    let opening = "Provenance.library \"" in
+    let rec from i acc =
+      match String.index_from_opt text i 'P' with
+      | None -> acc
+      | Some at when at + String.length opening <= String.length text && String.sub text at (String.length opening) = opening ->
+        let start = at + String.length opening in
+        let stop = String.index_from text start '"' in
+        from stop (String.sub text start (stop - start) :: acc)
+      | Some at -> from (at + 1) acc
+    in
+    from 0 []
+  in
   let emitted_calls =
     List.sort_uniq compare
-      (List.concat_map (fun file -> List.concat_map called_names (literals ("../transpiler/" ^ file))) [ "translate.ml"; "loops.ml"; "equality.ml" ])
+      (List.concat_map
+         (fun file -> List.concat_map called_names (literals ("../transpiler/" ^ file)) @ library_names ("../transpiler/" ^ file))
+         [ "translate.ml"; "loops.ml"; "equality.ml" ])
   in
   (* Words of marker and report texts: `(Roc line %d)`, `port-suspect %d`,
      `blocks %d deep`, `all but `, `%s only %s`, `reads %s`. *)
