@@ -698,6 +698,19 @@ let () =
      | Some why -> contains_text why "M.Inner has a hand-written is_eq"
      | None -> false);
   check "near miss: the same part, no hand is_eq (above), is `=`" (refusal [ kind_holding (node (Type_name "Inner")); inner ] = None);
+  let own_is_eq =
+    let renames = Hashtbl.create 1 in
+    Hashtbl.replace renames "M.Kind.is_eq" "kind_equal";
+    { Names.renames }
+  in
+  check "the compared type's own hand-written is_eq keeps it derived"
+    (match refusal ~names:own_is_eq [ kind_holding u8 ] with Some why -> contains_text why "M.Kind has a hand-written is_eq" | None -> false);
+  let list_of item = node (Type_apply { constructor = "List"; arguments = [ item ] }) in
+  check "a List of Dict keeps it derived (Dict's shape is its insertion order's)"
+    (refusal [ kind_holding (list_of (node (Type_apply { constructor = "Dict"; arguments = [ u8; u8 ] }))) ] <> None);
+  check "a List of functions keeps it derived"
+    (refusal [ kind_holding (list_of (node (Type_function { parameters = [ u8 ]; result = u8 }))) ] <> None);
+  check "near miss: a List of U8 is `=`" (refusal [ kind_holding (list_of u8) ] = None);
   check "a function part keeps it derived"
     (refusal [ kind_holding (node (Type_function { parameters = [ u8 ]; result = u8 })) ] <> None);
   check "a type variable part keeps it derived" (refusal [ kind_holding (node (Type_variable "a")) ] <> None);
@@ -708,8 +721,8 @@ let () =
   let recursive = declaration "Kind" (node (Type_tag_union [ { tag_name = "Leaf"; payload_types = [] }; { tag_name = "Node"; payload_types = [ node (Type_name "Kind") ] } ])) in
   check "a recursive type is checked once, and is `=`" (refusal [ recursive ] = None);
   let decided = Equality.decide_structural ~cut_over:[] hand_is_eq (in_m [ kind_holding (node (Type_name "Inner")); inner ]) [ "M.Kind"; "M.Inner" ] in
-  check "decide_structural: Inner by `=`, Kind derived with why"
-    (decided.structural_types = [ "M.Inner" ] && List.map fst decided.derived_kept = [ "M.Kind" ]);
+  check "decide_structural: Inner (its own hand is_eq) and Kind (holding it) both keep theirs, with why"
+    (decided.structural_types = [] && List.map fst decided.derived_kept = [ "M.Kind"; "M.Inner" ]);
   (match
      Equality.functions_text ~structural:[ "M.Inner" ] ~cut_over:[] ~from:(Equality.Module "M") plain_names
        (in_m [ kind_holding (node (Type_name "Inner")); inner ])

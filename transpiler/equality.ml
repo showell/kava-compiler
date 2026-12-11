@@ -197,6 +197,9 @@ let rec structural_refusal ~cut_over names declared ?(seen = []) qualified =
   else
     match List.find_opt (fun d -> d.qualified = qualified) declared with
     | None -> Some (qualified ^ " is no declared type of the run")
+    | Some _ when Names.is_renamed names (qualified ^ ".is_eq") ->
+      (* The compared type itself or a part: one rule. *)
+      Some (qualified ^ " has a hand-written is_eq, which `=` would skip")
     | Some d when List.mem d.module_name cut_over ->
       Some (qualified ^ " is a cut-over module's type, whose OCaml is hand-owned: its Roc declaration doesn't prove `=`")
     | Some d ->
@@ -205,10 +208,7 @@ let rec structural_refusal ~cut_over names declared ?(seen = []) qualified =
       let rec part (t : type_expression) =
         match t.shape with
         | Type_name ("U8" | "U32" | "U64" | "I64" | "F64" | "Str" | "Bool") -> None
-        | Type_name n ->
-          let q = qualify ~module_name n in
-          if Names.is_renamed names (q ^ ".is_eq") then Some (q ^ " has a hand-written is_eq, which `=` would skip")
-          else structural_refusal ~cut_over names declared ~seen q
+        | Type_name n -> structural_refusal ~cut_over names declared ~seen (qualify ~module_name n)
         | Type_apply { constructor = "List" | "Box"; arguments = [ item ] } -> part item
         | Type_function _ -> Some ("it holds a function (" ^ type_key ~module_name t ^ "), which `=` raises on")
         | Type_variable v -> Some ("it holds the type variable " ^ v ^ ", whose equality is its use's")
