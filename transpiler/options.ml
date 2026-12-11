@@ -82,7 +82,7 @@ let rec subpatterns (p : pattern) =
   p
   :: (match p.shape with
      | Tag_pattern { payloads; _ } -> List.concat_map subpatterns payloads
-     | Tuple_pattern items | Alternatives items -> List.concat_map subpatterns items
+     | Tuple_pattern items | List_pattern items | Alternatives items -> List.concat_map subpatterns items
      | Record_pattern fields -> List.concat_map (fun (_, q) -> subpatterns q) fields
      | _ -> [])
 

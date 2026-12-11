@@ -586,7 +586,7 @@ let builtin_called environment (e : expression) =
 let rec pattern_bindings (p : pattern) =
   match p.shape with
   | Binding name -> [ (name, p) ]
-  | Tag_pattern { payloads; _ } | Tuple_pattern payloads -> List.concat_map pattern_bindings payloads
+  | Tag_pattern { payloads; _ } | Tuple_pattern payloads | List_pattern payloads -> List.concat_map pattern_bindings payloads
   | Alternatives (first :: _) -> pattern_bindings first
   | Record_pattern fields -> List.concat_map (fun (_, bound) -> pattern_bindings bound) fields
   | Alternatives [] | String_pattern _ | Wildcard | Character_pattern _ | Unread_pattern _ -> []
@@ -888,13 +888,37 @@ let rec pattern ?expected ?builtin environment (p : pattern) : string option =
       | Binding name -> (match List.assoc_opt name first_nodes with Some (first : pattern) -> { p with id = first.id } | None -> p)
       | Tag_pattern { tag; payloads } -> { p with shape = Tag_pattern { tag; payloads = List.map as_first payloads } }
       | Tuple_pattern items -> { p with shape = Tuple_pattern (List.map as_first items) }
+      | List_pattern items -> { p with shape = List_pattern (List.map as_first items) }
       | Record_pattern fields -> { p with shape = Record_pattern (List.map (fun (l, b) -> (l, as_first b)) fields) }
       | Alternatives inner -> { p with shape = Alternatives (List.map as_first inner) }
       | Wildcard | Character_pattern _ | String_pattern _ | Unread_pattern _ -> p
     in
     let* alternatives = all (List.map (fun a -> pattern ?builtin environment (as_first a)) alternatives) in
     Some (parenthesized (String.concat " | " alternatives))
+  | List_pattern _ -> refuse environment p List_pattern_place
   | Unread_pattern _ -> None
+
+(* A match's list patterns, `[word, "length"]`: the one rule. A match whose
+   branches are each a list pattern or `_` matches its scrutinee's items as
+   an OCaml list (`Rlist.to_list`), each list pattern written as OCaml's
+   `[word; "length"]`, which matches a list of exactly those items, as
+   Roc's does. A list pattern anywhere else, inside another pattern or
+   beside a branch of another pattern, is refused (List_pattern_place).
+   Gives the scrutinee's text as matched, and each branch's pattern. *)
+let match_patterns ?builtin environment (branches : branch list) =
+  let is_list (p : pattern) = match p.shape with List_pattern _ -> true | _ -> false in
+  let list_match = List.exists (fun (b : branch) -> is_list b.pattern) branches in
+  let branch_pattern (p : pattern) =
+    match p.shape with
+    | List_pattern items when list_match ->
+      let* items = all (List.map (pattern environment) items) in
+      Some ("[" ^ String.concat "; " items ^ "]")
+    | Wildcard -> Some "_"
+    | _ when list_match -> refuse environment p List_pattern_place
+    | _ -> pattern ?builtin environment p
+  in
+  let scrutinee text = if list_match then "(Rlist.to_list " ^ text ^ ")" else text in
+  (scrutinee, branch_pattern)
 
 (* The node ids of an expression and everything inside it. *)
 let rec node_ids (e : expression) =
@@ -1482,9 +1506,10 @@ let rec expression environment (e : expression) : string option =
       Some (Printf.sprintf "(if %s then %s\nelse %s)" condition (parenthesized then_branch) (parenthesized else_branch)))
   | Match { scrutinee; branches } ->
     let builtin = builtin_called environment scrutinee in
+    let matched, branch_pattern = match_patterns ?builtin environment branches in
     let scrutinee = read scrutinee in
     let branch (b : branch) =
-      let p = pattern ?builtin environment b.pattern and guard = Option.map read b.guard and body = read b.body in
+      let p = branch_pattern b.pattern and guard = Option.map read b.guard and body = read b.body in
       let* p = p in
       let* guard = match guard with None -> Some "" | Some g -> Option.map (fun g -> " when " ^ g) g in
       let* body = body in
@@ -1493,7 +1518,7 @@ let rec expression environment (e : expression) : string option =
     let branches = all (List.map branch branches) in
     let* scrutinee = scrutinee in
     let* branches = branches in
-    Some (Printf.sprintf "(match %s with\n%s)" scrutinee (String.concat "\n" branches))
+    Some (Printf.sprintf "(match %s with\n%s)" (matched scrutinee) (String.concat "\n" branches))
   | Lambda { parameters; body } ->
     if captured_vars body <> [] then refuse Var_capture
     else if needs_return body then refuse Return_without_handler
@@ -1718,10 +1743,11 @@ and tail ?(wrap = false) environment (e : expression) : string option =
     Some (lets ^ Printf.sprintf "(if %s then %s\nelse %s)" condition (parenthesized then_text) (parenthesized else_text))
   | Every_branch { scrutinee; branches } ->
     let builtin = builtin_called environment scrutinee in
+    let matched, branch_pattern = match_patterns ?builtin environment branches in
     let* lets = hoist environment ~within:[ scrutinee ] in
     let scrutinee = expression environment scrutinee in
     let branch (b : branch) =
-      let p = pattern ?builtin environment b.pattern and guard = Option.map (expression environment) b.guard and body = tail environment b.body in
+      let p = branch_pattern b.pattern and guard = Option.map (expression environment) b.guard and body = tail environment b.body in
       let* p = p in
       let* guard = match guard with None -> Some "" | Some g -> Option.map (fun g -> " when " ^ g) g in
       let* body = body in
@@ -1730,7 +1756,7 @@ and tail ?(wrap = false) environment (e : expression) : string option =
     let branches = all (List.map branch branches) in
     let* scrutinee = scrutinee in
     let* branches = branches in
-    Some (lets ^ Printf.sprintf "(match %s with\n%s)" scrutinee (String.concat "\n" branches))
+    Some (lets ^ Printf.sprintf "(match %s with\n%s)" (matched scrutinee) (String.concat "\n" branches))
   | Given when environment.current_definition.in_raising_form -> result_position_value environment e
   | Given ->
     let* lets = hoist environment ~within:[ e ] in
@@ -1807,10 +1833,11 @@ and tail_block ?(wrap = false) environment statements =
     | Continuing_match { scrutinee; branches; rest } ->
       (* A match whose branches return but one: that one goes on with the rest. *)
       let builtin = builtin_called environment scrutinee in
+      let matched, branch_pattern = match_patterns ?builtin environment branches in
       let* lets = hoist environment ~within:[ scrutinee ] in
       let scrutinee = expression environment scrutinee in
       let branch (b : branch) =
-        let p = pattern ?builtin environment b.pattern and guard = Option.map (expression environment) b.guard in
+        let p = branch_pattern b.pattern and guard = Option.map (expression environment) b.guard in
         let body =
           if Faults.always_returns b.body then tail environment b.body
           else
@@ -1827,7 +1854,7 @@ and tail_block ?(wrap = false) environment statements =
       let branches = all (List.map branch branches) in
       let* scrutinee = scrutinee in
       let* branches = branches in
-      Some (lets ^ Printf.sprintf "(match %s with\n%s)" scrutinee (String.concat "\n" branches))
+      Some (lets ^ Printf.sprintf "(match %s with\n%s)" (matched scrutinee) (String.concat "\n" branches))
     | Next_statement (s, rest) ->
       let* lets = hoist environment ~within:(Totality.statement_hoist_scope s) in
       let text = statement environment s in

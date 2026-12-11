@@ -2730,5 +2730,27 @@ let () =
   check "near miss: a `..` before the last field stays unread" (List.length refused = 1);
   let _, refused = read_pattern (flat "p-record" [ named_field "hops"; flat ~attributes:[ ("name", "others"); ("rest", "true") ] "field" [] ]) in
   check "near miss: a named rest (`..others`) stays unread" (List.length refused = 1);
+  (* List patterns (translate.ml's match_patterns): a match of list patterns
+     and `_` matches the items as an OCaml list. *)
+  let arm pattern body = { pattern; guard = None; body } in
+  let none_text = node (String_literal [ Text "none" ]) in
+  let list_match arms = node (Match { scrutinee = variable "parts"; branches = arms }) in
+  let one_word = node (List_pattern [ node (Binding "word") ]) in
+  let word_length = node (List_pattern [ node (Binding "word"); node (String_pattern "length") ]) in
+  let matched = text_of (list_match [ arm one_word (variable "word"); arm word_length (variable "word"); arm (node Wildcard) none_text ]) in
+  check "a match of list patterns matches the items as an OCaml list"
+    (contains_text matched "(match (Rlist.to_list parts) with" && contains_text matched "| [word] ->"
+    && contains_text matched "| [word; \"length\"] ->" && contains_text matched "| _ ->");
+  check "near miss: a match of no list pattern matches the value itself"
+    (let plain = text_of (list_match [ arm (node (Binding "word")) (variable "word") ]) in
+     contains_text plain "(match parts with" && not (contains_text plain "Rlist.to_list"));
+  check "near miss: a list pattern beside a binding is refused"
+    (refused_by (list_match [ arm one_word (variable "word"); arm (node (Binding "rest")) none_text ]) = [ Refusal.List_pattern_place ]);
+  check "near miss: a list pattern inside a tag's is refused"
+    (refused_by (list_match [ arm (node (Tag_pattern { tag = "Ok"; payloads = [ one_word ] })) (variable "word"); arm (node Wildcard) none_text ])
+    = [ Refusal.List_pattern_place ]);
+  let rest_read, refused = read_pattern (flat "p-list" [ flat ~attributes:[ ("raw", "a") ] "p-ident" []; flat "p-list-rest" [] ]) in
+  check "near miss: a list pattern with a `..` rest stays unread"
+    (List.length refused = 1 && match rest_read.shape with Unread_pattern _ -> true | _ -> false);
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

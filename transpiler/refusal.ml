@@ -57,6 +57,7 @@ type kind =
   | Private_name_bound of string  (** a file-level definition's name, which a pattern in the module binds too *)
   | Anonymous_type_in_tuple
   | Generalized_lambda of string  (** why the pass (generalized_lambdas.ml) can't type it *)
+  | List_pattern_place
 
 let place_text = function
   | In_type -> "a type"
@@ -122,6 +123,7 @@ let kind_text = function
   | Private_name_bound name -> "a pattern binding " ^ name ^ ", the name of a file-level definition of its module"
   | Anonymous_type_in_tuple -> "a record or union written inside a tuple type"
   | Generalized_lambda why -> "a lambda bound to a name, which Roc generalizes, with no one instance: " ^ why
+  | List_pattern_place -> "a list pattern inside another pattern, or a match branch beside one that is neither a list pattern nor `_`"
 
 let needed = function
   | Unread _ -> "a reading in transpiler/reader.ml for this node kind or arrangement"
@@ -173,6 +175,7 @@ let needed = function
   | Private_name_bound _ -> "none by design: one of the two renamed in the Roc, so an unqualified read names one definition"
   | Anonymous_type_in_tuple -> "a declared alias for it in the Roc, or the naming passes (anonymous_types.ml, local_records.ml) walking tuple items"
   | Generalized_lambda _ -> "one closed instance type at its reads (generalized_lambdas.ml), or an annotation in the Roc"
+  | List_pattern_place -> "a rule in translate.ml's match_patterns for this place, or a match of list patterns and `_` alone in the Roc"
 
 type t = {
   kind : kind;

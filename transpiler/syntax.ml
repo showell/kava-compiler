@@ -43,6 +43,7 @@ and pattern_shape =
   | Tag_pattern of { tag : string; payloads : pattern list }  (** `Ok(x)` *)
   | Character_pattern of string  (** `'n'`, its source text, quotes and all *)
   | Tuple_pattern of pattern list  (** `(a, b)` *)
+  | List_pattern of pattern list  (** `[a, "length"]`: exactly these items, no `..` rest *)
   | String_pattern of string  (** `"class"`, its source text between the quotes *)
   | Alternatives of pattern list  (** `A | B` *)
   | Record_pattern of (string * pattern) list

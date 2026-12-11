@@ -77,6 +77,8 @@ let rec pattern context (node : Flat_tree.node) : pattern =
   | "p-tag", payloads, Some tag -> located node (Tag_pattern { tag; payloads = List.map (pattern context) payloads })
   | "p-single-quote", [], Some raw -> located node (Character_pattern raw)
   | "p-tuple", (_ :: _ :: _ as items), None -> located node (Tuple_pattern (List.map (pattern context) items))
+  | "p-list", items, None when List.for_all (fun (i : Flat_tree.node) -> i.kind <> "p-list-rest") items ->
+    located node (List_pattern (List.map (pattern context) items))
   | "p-string", [ { kind = "p-string-text"; children = []; attributes = [ ("raw", text) ]; _ } ], _ ->
     located node (String_pattern text)
   | "p-string", [], _ -> located node (String_pattern "")
@@ -257,7 +259,7 @@ let imported_module raw =
 let rec bound_names (p : pattern) =
   match p.shape with
   | Binding name -> [ name ]
-  | Tag_pattern { payloads = items; _ } | Tuple_pattern items | Alternatives items -> List.concat_map bound_names items
+  | Tag_pattern { payloads = items; _ } | Tuple_pattern items | List_pattern items | Alternatives items -> List.concat_map bound_names items
   | Record_pattern fields -> List.concat_map (fun (_, bound) -> bound_names bound) fields
   | Wildcard | Character_pattern _ | String_pattern _ | Unread_pattern _ -> []
 

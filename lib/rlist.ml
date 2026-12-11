@@ -97,6 +97,12 @@ let iter t f =
     f (unsafe_get t i)
   done
 
+(* The items as an OCaml list, in order: what a match of list patterns
+   (`[word, "length"]`) reads, as OCaml's `[word; "length"]`. *)
+let to_list t =
+  let rec from i acc = if i < 0 then acc else from (i - 1) (unsafe_get t i :: acc) in
+  from (t.count - 1) []
+
 let equal ~eq a b =
   a.count = b.count
   &&

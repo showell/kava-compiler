@@ -57,7 +57,7 @@ let rec patterns_in (p : pattern) =
   :: List.concat_map patterns_in
        (match p.shape with
        | Tag_pattern { payloads; _ } -> payloads
-       | Tuple_pattern ps | Alternatives ps -> ps
+       | Tuple_pattern ps | List_pattern ps | Alternatives ps -> ps
        | Record_pattern fields -> List.map snd fields
        | _ -> [])
 

@@ -67,10 +67,13 @@ as it was. The lexer appends once per token and once per byte of a string
 | `List.map` | a new list of the function applied to each item, in order | Resolve.roc:78 | :4599 |
 | `List.is_eq` (`==`) | the same length and equal items at each index | (`==` on lists in records and tags) | :4229 |
 
-The language needs three more things from `Rlist` that are not calls: a list
+The language needs four more things from `Rlist` that are not calls: a list
 literal (`[a, b]`), iteration in order (`for x in list`, Ast.roc:197,
-Lexer.roc:383), and equality (`==`, above). Their homes are `Rlist.of_list`,
-`Rlist.iter` and `Rlist.equal`. Equality is `Rlist.equal ~eq` and nothing
+Lexer.roc:383), equality (`==`, above), and a match of list patterns
+(`[word, "length"] => ...`, KavaCostSize.roc:41). Their homes are
+`Rlist.of_list`, `Rlist.iter`, `Rlist.equal` and `Rlist.to_list` (the
+items as an OCaml list, which the match's `[word; "length"]` patterns
+read; translate.ml's `match_patterns`). Equality is `Rlist.equal ~eq` and nothing
 else: the transpiler supplies each item type's `is_eq`, and so it does for
 `contains` and `starts_with`, which compare in Roc's order.
 
