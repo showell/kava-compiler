@@ -1,0 +1,1 @@
+kava: type: `B.f` is `f(...xs: i32[]): i32`, and the method it overrides is `f(xs: i32[]): i32`: a subclass's member keeps its parent's types (line 10, column 3)

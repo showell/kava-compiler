@@ -1,0 +1,27 @@
+// Index reads of arrays of scalars: each read's type is the item type, and a
+// read outside the array traps (LANGUAGE.md, "Index reads"). The campfire
+// port's `pts[3 * i + k]` motivated them (canvas/campfire/FRICTION.md).
+function scale(items, k) {
+  for (let i = 0; i < items.length; i++) items[i] = items[i] * k;
+  return items;
+}
+function both(flags) {
+  return flags[0] && flags[1];
+}
+function corner(pts, i, k) {
+  return pts[3 * i + k] + 1;
+}
+function word(words, at) {
+  return words[at].toUpperCase();
+}
+const big = [9007199254740990, 2];
+const total = big[0] - big[1] + big[1];
+console.log(scale([1, 2], 3));
+console.log(both([true, false]), both([true, true]));
+console.log(corner([1, 2, 3, 4, 5, 6], 1, 2));
+console.log(word(["a", "bc"], 1), total);
+// A record of fixed fields is read by index too (queens.kava's turns).
+
+const TURNS = [{ name: "same", rot: 0 }, { name: "quarter", rot: 1 }];
+const k = 1;
+console.log(TURNS[k].name, TURNS[k].rot + 1);

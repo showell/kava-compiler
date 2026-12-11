@@ -1,0 +1,5 @@
+// refused: type: `xs` is a built-in's text, a string, but it is number[]: pass a string (line 3, column 25)
+function f(xs: number[]): boolean {
+  return "abc".includes(xs);
+}
+console.log(f([1]));

@@ -1,0 +1,1 @@
+kava: `digit16`'s `requires 0 <= d && d < 16` isn't proved at this call (it passes `small(...)` for `d`): here `d` is known only as -2147483648..2147483647: add an `if` before the call, a `requires` to `outer`, or an `ensures` to what the value comes from (line 18, column 17)

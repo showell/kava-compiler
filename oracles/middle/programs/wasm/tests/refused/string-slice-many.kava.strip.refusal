@@ -1,0 +1,1 @@
+kava: arity: `a string's slice` takes exactly 2 arguments, and is given 3: pass both ends, `slice(start, "hello".length)` (line 2, column 26)

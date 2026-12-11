@@ -1,0 +1,1 @@
+kava: type: `t` starts as an integer literal, which gives it no type, and `t += i` gives it an i32: type `t` where it is declared: `let t: i64 = ...` (line 7, column 3)

@@ -1,0 +1,1 @@
+kava: type: `xs` is boolean[], and it meets `u` at `?:` with no type in common, so untyped code could change it: type `u` where it is declared: `let u: boolean[] = ...` (line 6, column 19)

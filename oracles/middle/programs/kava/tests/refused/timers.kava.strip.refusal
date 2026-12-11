@@ -1,0 +1,1 @@
+kava: type: `setInterval`: timers run only in the playground, not in typed Kava: run the work in order (a loop) instead (line 9, column 26)

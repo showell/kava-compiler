@@ -1,0 +1,1 @@
+kava: type: `"one"` is string, and the Map<string, i32>'s value is i32: type the Map<string, i32>'s value as `string` (line 4, column 6)

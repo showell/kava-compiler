@@ -1,0 +1,1 @@
+kava: type: `show`'s result is `void`, so a `return` gives no value: write `return;`, or give `show` its result's type (line 5, column 10)

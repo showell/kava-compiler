@@ -1,0 +1,1 @@
+kava: type: this object lacks the field `b` of `{ a: number, b: number }`: write `b: ...` (line 2, column 7)

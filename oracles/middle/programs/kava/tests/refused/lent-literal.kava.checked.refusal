@@ -1,0 +1,1 @@
+kava: `lent` lends a variable: a literal has no owner to lend from; name it first (`const xs = [...]`) or pass it bare (line 3, column 19)

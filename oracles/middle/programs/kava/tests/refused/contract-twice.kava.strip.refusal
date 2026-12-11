@@ -1,0 +1,1 @@
+kava: `byte` is declared twice in one scope, so no one declaration is its binding, so its calls can't be found: give it a name no other function in its scope has (line 4, column 28)

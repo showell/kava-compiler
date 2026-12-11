@@ -1,0 +1,1 @@
+kava: type: the alias `Place` names `V3`, which is no type of this program: declare `type V3 = <type>;` or `class V3`, or name a type it declares (line 42, column 6)

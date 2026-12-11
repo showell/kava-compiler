@@ -1,0 +1,1 @@
+kava: type: `B.get` is `get(): number`, and the method it overrides is `get(): i32`: a subclass's member keeps its parent's types (line 10, column 3)

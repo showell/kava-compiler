@@ -1,0 +1,1 @@
+kava: defaults: class `Account`'s constructor's parameter `balance` has a default value, but a function takes exactly the parameters it declares: drop the default and pass the value at the call (line 11, column 22)

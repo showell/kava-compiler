@@ -1,0 +1,1 @@
+kava: builtins: this writes into `Array.prototype`, and kava's builtins are fixed: name your own function instead (line 4, column 1)

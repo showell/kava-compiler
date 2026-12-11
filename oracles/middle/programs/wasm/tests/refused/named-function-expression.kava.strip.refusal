@@ -1,0 +1,1 @@
+kava: type: the named function expression `inner` isn't typed by kava yet: declare `function inner(...)` by name and call it (line 2, column 11)

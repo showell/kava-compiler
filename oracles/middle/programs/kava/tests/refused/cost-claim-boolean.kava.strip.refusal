@@ -1,0 +1,1 @@
+kava: cost: the claim measures `b`, but `b` is boolean, which is no size: a claim measures an array's or a string's length, or a number (line 3, column 33)

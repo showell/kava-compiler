@@ -1,0 +1,1 @@
+kava: type: the alias `Pair` names `Nope`, which is no type of this program: declare `type Nope = <type>;` or `class Nope`, or name a type it declares (line 2, column 6)

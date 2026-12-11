@@ -1,0 +1,1 @@
+kava: type: `"a"` is string, and `count` is number, the type its declaration at line 2 gave it: write the value to a local of its own (line 3, column 1)

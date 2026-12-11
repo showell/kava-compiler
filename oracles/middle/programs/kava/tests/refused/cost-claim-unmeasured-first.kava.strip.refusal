@@ -1,0 +1,1 @@
+kava: a `cost` claim on `inner`, which has no `size` generator, isn't enforced yet, so a program can't use it (line 5, column 27)

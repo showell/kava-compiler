@@ -1,0 +1,1 @@
+kava: `report` reads `base`, which is declared at line 10; JavaScript throws if it's read before then: move the declaration above this call (line 9, column 1)

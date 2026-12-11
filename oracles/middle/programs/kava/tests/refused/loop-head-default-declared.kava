@@ -1,0 +1,8 @@
+// refused: type: `a` has no known type (it is a part of a typed value, taken apart), and `first`'s result is i64: a pattern's names have no type: read the part from the typed value itself, a field `<value>.a` or an item `<array>[i]` (line 6, column 10)
+// A default types an item in a loop's head alone; a declaration's item
+// stays unknown: a near miss of loop-head-default.kava.
+function first(xs: i64[]): i64 {
+  const [a = 0] = xs;
+  return a;
+}
+console.log(first([1]));

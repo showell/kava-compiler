@@ -1,0 +1,1 @@
+kava: arity: `a string's indexOf` takes exactly 1 argument, and is given 2: search from a position with `indexOfFrom(s, t, start)` (line 3, column 22)

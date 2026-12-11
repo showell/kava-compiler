@@ -1,0 +1,1 @@
+kava: builtins: this writes over an array's `slice`, and kava's builtins are fixed: name your own function instead (line 5, column 1)

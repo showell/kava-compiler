@@ -1,0 +1,1 @@
+kava: cost: `g(...)` at line 20 calls a value kava can't resolve to a function, so it has no cost: give `main` no cost claim, or call a function the program declares, by its name (see kava/README.md's cost table) (line 20, column 10)

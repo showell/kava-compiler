@@ -1,0 +1,1 @@
+kava: type: `people[stats.oldestAt].name` has no known type (`stats` is an object written with no type), and `greet`'s parameter `name` is string: give `stats` a record type where it is written: `const stats: { <field>: <type>, ... } = { ... }` (line 13, column 19)

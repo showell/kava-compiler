@@ -1,0 +1,1 @@
+kava: a loop's `cost` isn't enforced yet, so a program can't use it (line 4, column 17)

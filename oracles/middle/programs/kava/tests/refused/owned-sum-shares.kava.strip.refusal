@@ -1,0 +1,1 @@
+kava: `s` is owned, and this use would share it: hand it over (`own s`) or lend it (`lent s`) (line 4, column 11)

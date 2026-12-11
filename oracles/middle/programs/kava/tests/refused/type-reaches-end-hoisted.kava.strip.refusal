@@ -1,0 +1,1 @@
+kava: type: `f` can reach its end, which gives `undefined`, and its result is i32: end each way with a `return` (line 5, column 1)

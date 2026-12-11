@@ -1,0 +1,1 @@
+kava: cost: the loop at line 7 runs log n times and `xs.indexOf` at line 9 costs linear(xs.length) each time, so the loop can be linearithmic, not the declared logarithmic(xs.length): claim `cost linearithmic(xs.length)`, or take `xs.indexOf` out of the loop (line 9, column 12)

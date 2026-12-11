@@ -1,0 +1,1 @@
+kava: `own` hands over a variable: a literal has no owner to hand it over; name it first (`const xs = [...]`) or pass it bare (line 2, column 11)

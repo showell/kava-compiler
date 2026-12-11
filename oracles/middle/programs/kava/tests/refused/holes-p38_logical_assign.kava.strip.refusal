@@ -1,0 +1,1 @@
+kava: type: `xs[3]` is changed from its old value, an item of a i64[], which may be `undefined`: write it a new value: `xs[3] = <a value>` (line 4, column 3)

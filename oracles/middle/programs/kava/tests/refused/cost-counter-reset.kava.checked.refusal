@@ -1,0 +1,1 @@
+kava: cost: the loop at line 5 writes its counter `i` in its body, so kava can't bound its trips by the claim `xs.length`: write the counter in the loop's update alone (line 5, column 3)

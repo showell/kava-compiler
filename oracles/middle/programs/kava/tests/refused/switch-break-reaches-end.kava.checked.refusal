@@ -1,0 +1,1 @@
+kava: type: `sectorOf` can reach its end, which gives `undefined`, and its result is string: end each way with a `return` (line 4, column 1)

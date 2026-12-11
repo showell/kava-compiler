@@ -1,0 +1,1 @@
+kava: type: `h` is joined, which converts each item to text, but its items aren't numbers, booleans or strings: build the text in a loop (line 4, column 21)

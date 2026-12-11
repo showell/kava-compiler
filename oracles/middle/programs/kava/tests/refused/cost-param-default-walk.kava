@@ -1,0 +1,21 @@
+// refused: defaults: `h`'s parameter `k` has a default value, but a function takes exactly the parameters it declares: drop the default and pass the value at the call (line 4, column 15)
+// Adversarial pass 13: a claimed callee's default value `k =
+// a.indexOf("x")` walks a, and main calls it once per index.
+function h(a, k = a.indexOf("x")) cost constant {
+  return k;
+}
+
+size h(n) {
+  return ["w".repeat(n)];
+}
+
+function main(xs: string[]): i64 cost linear(xs.length) {
+  let t: i64 = 0;
+  for (const s of xs) { h(s); t++; }
+  return t;
+}
+
+size main(n) {
+  return [Array.from({ length: n }, () => "w")];
+}
+console.log(main(["a", "b"]));

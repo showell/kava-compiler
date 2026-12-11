@@ -1,0 +1,1 @@
+kava: type: `s.forEach(a function)`: `forEach` on a Set<i64>, with these arguments, isn't among the methods the type rules know: use `add`, `has` or `delete`, or walk it with `for...of` (line 5, column 12)

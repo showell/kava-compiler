@@ -1,0 +1,1 @@
+kava: type: `copyWithin` on a number[] isn't among the methods the type rules know: use `push`, `pop`, `includes`, `indexOf`, `join`, `slice` or `filter`, or a loop (line 3, column 14)

@@ -1,0 +1,1 @@
+kava: type: `xs` is number[], and `show`'s parameters have no type, so untyped code could change it: type that parameter as `number[]` (line 6, column 6)

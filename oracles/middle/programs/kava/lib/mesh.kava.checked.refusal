@@ -1,0 +1,1 @@
+kava: type: the alias `Face` names `V3`, which is no type of this program: declare `type V3 = <type>;` or `class V3`, or name a type it declares (line 7, column 6)

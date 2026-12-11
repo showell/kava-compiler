@@ -1,0 +1,1 @@
+kava: type: `b * 2` multiplies boolean and number: convert one (`toNumber(2)`) (line 3, column 13)

@@ -1,0 +1,1 @@
+kava: type: `globalThis` reaches every builtin by another name: call a builtin by its own name, where the rules hold it (line 6, column 1)

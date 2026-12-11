@@ -1,0 +1,1 @@
+kava: cost: `box.push` at line 5 is priced only on an array, a string, a Set or a Map, and kava can't trace its receiver to one: give `f` no cost claim, or call it on a parameter, a typed local, or a local given an array or a string (see kava/README.md's cost table) (line 5, column 29)

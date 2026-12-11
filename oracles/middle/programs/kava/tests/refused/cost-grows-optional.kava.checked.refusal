@@ -1,0 +1,1 @@
+kava: cost: the loop at line 5 walks `xs`, on which its body calls through `?.` at line 7, so kava can't bound its trips by the claim `xs.length`: grow a fresh array instead, and walk it after the loop (line 5, column 3)

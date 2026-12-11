@@ -13,7 +13,8 @@
 -- checks the oracles' digest, compares the port's resolved trees with every
 -- oracle within a time bound (the token and unresolved-tree oracles
 -- retired), checks every input's tokens against its source, runs the
--- cut fuzz and the fault-text inventory (scripts/fault_texts.shale);
+-- cut fuzz and the fault-text inventory (scripts/fault_texts.shale), and
+-- checks the middle layers' oracles (scripts/middle_oracles_gate.shale);
 -- gate 4 runs the transpiler again and requires generated/ byte
 -- for byte (none is generated now: it says so). Any failing stops the
 -- run. The freshness line
@@ -260,6 +261,15 @@ function main()
     fail(WHO .. ": 3 fault texts failed")
   end
   print(texts_line.text .. " (" .. texts.ms .. " ms)")
+  -- The middle layers' oracles (scripts/middle_oracles_gate.shale): their
+  -- digest, the stated refusals and the counts; no OCaml is compared with
+  -- them yet (docs/MIDDLE.md). Its freshness line warns and never fails.
+  local middle = run({"shale", "scripts/middle_oracles_gate.shale"}, {timeout_ms = 120000, tail = 40, not_re = "^── "})
+  if middle.ended ~= "exit" or middle.code ~= 0 then
+    print(middle.out)
+    fail(WHO .. ": 3 middle oracles failed")
+  end
+  print(trim(middle.out) .. " (" .. middle.ms .. " ms in all)")
   fresh()
   freshness()
   -- The number divergence report's one line (docs/GATES.md): never fails.

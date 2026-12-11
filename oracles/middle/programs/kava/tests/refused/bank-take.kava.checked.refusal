@@ -1,0 +1,1 @@
+kava: type: `take` on a Account[] isn't among the methods the type rules know: use `push`, `pop`, `includes`, `indexOf`, `join`, `slice` or `filter`, or a loop (line 15, column 35)

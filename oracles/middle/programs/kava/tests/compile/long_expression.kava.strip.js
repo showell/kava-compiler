@@ -1,0 +1,33 @@
+// A score summed from many weighted terms, one long expression of typed
+// arithmetic, and a label built by one long chain of concatenations
+// (kava/compile_scaling.shale writes each `//@ repeat` block n times).
+//
+// **IT STRESSES** the walks over one expression: the parser's left-leaning
+// chain of operators, the type rules' type of each operator (each side's
+// type, then the operator's), the integer literals' context (`2`, `1` taking
+// i32 from the other side), the traps found (one an i32 operator), and
+// checked mode's edits, one a trap, nested inside one another. A walk that
+// types a node by typing its whole subtree again (the left side retyped at
+// every operator above it), or that checks each new edit against every edit
+// made so far, is quadratic in the expression's length.
+//
+//@ n 8
+//@ bound 2.15
+//@ known 3.35: still 3.07 at 8n after trap messages stopped quoting the operation (2026-11-29), so another walk is quadratic: not yet found
+function score(a, b) {
+  return a
+//@ repeat
+    + b * 2 - a
+//@ end
+    ;
+}
+
+function label(word, count) {
+  return word
+//@ repeat
+    + "-" + count
+//@ end
+    ;
+}
+
+console.log(score(3, 4), label("kava", 2));

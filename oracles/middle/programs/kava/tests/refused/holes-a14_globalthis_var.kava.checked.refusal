@@ -1,0 +1,1 @@
+kava: the program without its additions is not in the JavaScript subset: unsupported: `var` (use `let` or `const`) (line 2, column 1)

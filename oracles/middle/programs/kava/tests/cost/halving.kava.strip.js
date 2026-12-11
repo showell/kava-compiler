@@ -1,0 +1,21 @@
+// A binary search halves the gap between two integers each trip, so it
+// runs log n times: `cost logarithmic` holds, statically and by its counts,
+// which grow by a constant step a doubling. The cost runner must pass it.
+function first_at_least(xs, x) {
+  let lo = 0;
+  let hi = (xs.length);
+  while (lo < hi) {
+    const mid = Math.trunc((lo + hi) / ( 2));
+    if (xs[mid] < x) lo = mid + 1;
+    else hi = mid - 1;
+  }
+  return lo;
+}
+
+
+
+
+
+
+
+console.log(first_at_least([1, 3, 5, 7], 5));

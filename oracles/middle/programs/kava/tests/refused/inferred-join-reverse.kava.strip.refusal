@@ -1,0 +1,1 @@
+kava: type: `a` is an array written with no type, so a string[] written to it would hide a typed value from the rules: type `a` where it is declared, if every value it holds is a string[] (`let a: string[] = ...`), or write the value to a typed local of its own (line 9, column 3)

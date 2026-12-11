@@ -1,0 +1,10 @@
+class C {
+  xs = [];
+}
+function g() {
+  const c = new C();
+  c.xs[3] = 1;
+  const v = c.xs[0];
+  return v;
+}
+console.log(g());

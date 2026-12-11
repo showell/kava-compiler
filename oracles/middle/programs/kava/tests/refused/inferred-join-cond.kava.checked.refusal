@@ -1,0 +1,1 @@
+kava: type: `ys` is string[], and it meets `tmp` at `?:` with no type in common, so untyped code could change it: type `tmp` where it is declared: `let tmp: string[] = ...` (line 8, column 29)

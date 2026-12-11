@@ -1,0 +1,1 @@
+kava: cost: `sort`'s callback at line 6 runs n log n times and `xs.indexOf` at line 6 costs linear(xs.length) each time, so the callback can be quadratic times log n, not the declared linearithmic(xs.length): no class past quadratic is enforced, so take `xs.indexOf` out of the callback (line 6, column 23)

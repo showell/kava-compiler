@@ -1,0 +1,1 @@
+kava: arity: `an array's slice` takes exactly 2 arguments, and is given 1: pass both ends, `slice(start, xs.length)`, or copy with `[...xs]` (line 4, column 22)

@@ -1,0 +1,1 @@
+kava: type: `a.h` is a method of class `A`, whose `this` is typed: as a value it could be called with any other `this`: call it, `a.h(...)`, or hand on a function that does, `() => a.h()` (line 15, column 11)

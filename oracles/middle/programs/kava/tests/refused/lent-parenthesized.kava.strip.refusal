@@ -1,0 +1,1 @@
+kava: `lent` goes before a variable's bare name, `lent a`: JavaScript reads `lent(...)` as a call of a function `lent`, which KavaScript doesn't allow: drop the parentheses (line 4, column 19)

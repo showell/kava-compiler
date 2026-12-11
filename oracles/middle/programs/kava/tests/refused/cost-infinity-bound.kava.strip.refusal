@@ -1,0 +1,1 @@
+kava: cost: the loop at line 12 walks `Infinity`, and `Infinity` is no array's size, so kava can't trace it to a size the claim `xs.length` names: walk a parameter or a local by name (line 12, column 3)

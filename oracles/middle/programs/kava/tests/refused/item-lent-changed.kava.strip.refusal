@@ -1,0 +1,1 @@
+kava: `row` is an item lent by `rows`, which is lent, and `push` would change it: lend `rows` for change instead (`inout rows`) (line 5, column 27)

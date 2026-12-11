@@ -1,0 +1,1 @@
+kava: arity: `an array's fill` takes exactly 1 argument, and is given 3: fill the whole array with one value, `fill(v)`, or a part with a loop (line 4, column 8)

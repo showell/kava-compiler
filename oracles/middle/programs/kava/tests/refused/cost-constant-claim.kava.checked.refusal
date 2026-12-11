@@ -1,0 +1,1 @@
+kava: cost: `ys.includes` at line 4 costs linear(ys.length), so `firstOf` can be linear, not the declared constant: claim `cost linear(ys.length)`, or take `ys.includes` out (line 4, column 12)

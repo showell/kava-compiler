@@ -1,0 +1,19 @@
+// A sort costs n log n (kava/README.md's cost table), so a function that
+// copies, sorts and walks once is linearithmic, as claimed. The cost runner
+// must pass it.
+function ranked(xs) {
+  const out = [...xs];
+  out.sort((a, b) => a - b);
+  let total = 0;
+  for (const x of out) total += x;
+  return total;
+}
+
+// n numbers, a stride through 0..n-1, so the sort has work to do.
+
+
+
+
+
+
+console.log(ranked([3, 1, 2]));

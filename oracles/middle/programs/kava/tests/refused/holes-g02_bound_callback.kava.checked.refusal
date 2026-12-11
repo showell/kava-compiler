@@ -1,0 +1,1 @@
+kava: type: `forEach`'s callback on a i64[] must be written in place, so its parameters can be held: write `.forEach((item) => ...)` (line 7, column 13)

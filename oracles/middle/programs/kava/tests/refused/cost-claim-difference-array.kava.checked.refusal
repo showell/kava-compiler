@@ -1,0 +1,1 @@
+kava: cost: the claim subtracts `k`, but `k` is i64[]: a difference's smaller side is a number its `requires` bounds: take it as a number parameter, `k: i64` (line 4, column 38)

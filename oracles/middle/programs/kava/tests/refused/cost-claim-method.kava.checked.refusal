@@ -1,0 +1,1 @@
+kava: a `cost` claim on a method isn't enforced yet, so a program can't use it (line 5, column 18)

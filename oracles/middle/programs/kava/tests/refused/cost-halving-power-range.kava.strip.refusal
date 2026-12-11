@@ -1,0 +1,1 @@
+kava: cost: the loop at line 5 walks `toI64(Math.floor(Math.sqrt(toNumber(xs.length))))`, so kava can't trace it to a size the claim `xs.length` names: walk a parameter or a local by name (line 5, column 3)

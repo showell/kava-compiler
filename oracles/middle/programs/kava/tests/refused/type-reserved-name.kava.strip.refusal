@@ -1,0 +1,1 @@
+kava: type: `toI32` is kava's own conversion: a program may not declare it: rename it (line 2, column 10)

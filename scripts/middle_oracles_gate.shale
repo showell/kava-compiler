@@ -1,0 +1,174 @@
+-- budget: steps=800000000 reads=50000 read_bytes=1073741824 arena_bytes=1073741824
+-- scripts/middle_oracles_gate.shale: gate 3's checks of the middle layers'
+-- oracles (oracles/middle/, written by scripts/refresh_middle_oracles.shale),
+-- which no OCaml is compared with yet. gates.shale runs it; from the
+-- repository's root:
+--
+--   shale scripts/middle_oracles_gate.shale
+--
+-- It needs `dune build` first (driver/oracle_digest.exe), and no
+-- roc-js-interpreter checkout but for the freshness line. Each check that
+-- fails stops the run; it prints one `ok   3 middle ...` line a check:
+--
+-- - digest: oracles/middle/programs is what the refresh wrote, its file
+--   count and digest the MANIFEST's, so nothing was edited, added or taken
+--   away by hand;
+-- - refusals: each kava/tests/refused program's oracle, in every mode, is
+--   exactly `kava: ` and the refusal its own first line states
+--   (`// refused: <why> (line <n>, column <n>)`), as kava/programs.shale
+--   holds kava itself to it;
+-- - counts: the programs, and per mode the JavaScript outputs and the
+--   refusals, are the MANIFEST's counts; every program has exactly one
+--   output a mode, and every output its program.
+--
+-- Then the freshness line, which never fails: whether kava/roc, js/roc,
+-- roc-version or a corpus folder differs between the MANIFEST's commit and
+-- roc-js-interpreter's local master.
+
+const WHO = "scripts/middle_oracles_gate.shale"
+const SOURCE = "repos:roc-js-interpreter"
+const PROGRAMS = "oracles/middle/programs"
+const MANIFEST = "oracles/middle/MANIFEST"
+const REFUSED = "kava/tests/refused"
+const MODES = {"strip", "checked"}
+const MARK = "// refused: "
+
+-- The MANIFEST's one-value line [name].
+function manifest_value(name)
+  for l in lines(read(MANIFEST)) do
+    local parts = split(l, "\t")
+    if parts[1] == name and #parts == 2 then return parts[2] end
+  end
+  fail(WHO .. ": " .. MANIFEST .. " has no " .. name .. " line")
+  return nil
+end
+
+-- The MANIFEST's lines [name] with one value each, as a list.
+function manifest_values(name)
+  local out = {}
+  for l in lines(read(MANIFEST)) do
+    local parts = split(l, "\t")
+    if parts[1] == name and #parts == 2 then push(out, parts[2]) end
+  end
+  return out
+end
+
+function check_digest()
+  local r = run({"dune", "exec", "--root", ".", "--no-build", "driver/oracle_digest.exe", "--", PROGRAMS}, {timeout_ms = 120000, tail = 5})
+  local m = re_find(r.out, "files (\\d+) under " .. PROGRAMS .. "; digest ([0-9a-f]+)")
+  if r.code ~= 0 or m == nil then
+    print(r.out)
+    fail(WHO .. ": 3 middle oracle digest failed")
+  end
+  if m.groups[1] ~= manifest_value("files") then
+    fail(WHO .. ": 3 middle oracle digest: " .. m.groups[1] .. " files under " .. PROGRAMS .. ", but " .. MANIFEST .. " says " .. manifest_value("files"))
+  end
+  if m.groups[2] ~= manifest_value("digest") then
+    fail(WHO .. ": 3 middle oracle digest: " .. PROGRAMS .. " differs from the refresh's (" .. MANIFEST .. "'s digest); a file was edited, added or taken away by hand: run scripts/refresh_middle_oracles.shale")
+  end
+  print("ok   3 middle oracle digest: " .. m.groups[1] .. " files as the refresh left them (" .. r.ms .. " ms)")
+  return nil
+end
+
+function check_refusals()
+  local programs = sort(glob(PROGRAMS .. "/" .. REFUSED .. "/*.kava"))
+  if #programs == 0 then fail(WHO .. ": 3 middle refusals: " .. PROGRAMS .. "/" .. REFUSED .. " holds no program") end
+  local wrong = {}
+  for p in programs do
+    local first = lines(read(p))[1]
+    if first == nil or not starts_with(first, MARK) then
+      push(wrong, p .. ": its first line states no refusal (`" .. MARK .. "<why>`)")
+      continue
+    end
+    local want = "kava: " .. sub(first, #MARK + 1) .. "\n"
+    for mode in MODES do
+      local oracle = p .. "." .. mode .. ".refusal"
+      if not exists(oracle) then
+        push(wrong, p .. ": kava " .. mode .. " accepted it (no " .. basename(oracle) .. ")")
+      elseif read(oracle) ~= want then
+        push(wrong, oracle .. ": `" .. trim(read(oracle)) .. "`, not its first line's `" .. trim(want) .. "`")
+      end
+    end
+  end
+  if #wrong > 0 then
+    for w in take(wrong, 10) do print(w) end
+    fail(WHO .. ": 3 middle refusals: " .. #wrong .. " of " .. (#programs * #MODES) .. " oracles of " .. REFUSED .. " are not their program's stated refusal")
+  end
+  print("ok   3 middle refusals: " .. #programs .. " programs of " .. REFUSED .. ", each oracle in " .. join(MODES, " and ") .. " its own first line's refusal")
+  return nil
+end
+
+function check_counts()
+  local programs = {}
+  local outputs = {}
+  for p in glob(PROGRAMS .. "/**/*") do
+    if is_dir(p) then continue end
+    if ends_with(p, ".kava") then programs[p] = true else push(outputs, p) end
+  end
+  local counts = {}
+  for mode in MODES do
+    counts[mode .. "-js"] = 0
+    counts[mode .. "-refusal"] = 0
+  end
+  local seen = {}
+  local orphans = {}
+  for o in outputs do
+    local m = re_find(o, "^(.+\\.kava)\\.([a-z]+)\\.(js|refusal)$")
+    if m == nil or not has_key(programs, m.groups[1]) or not has_key(counts, m.groups[2] .. "-" .. m.groups[3]) then
+      push(orphans, o)
+      continue
+    end
+    counts[m.groups[2] .. "-" .. m.groups[3]] = counts[m.groups[2] .. "-" .. m.groups[3]] + 1
+    local slot = m.groups[1] .. " " .. m.groups[2]
+    seen[slot] = get(seen, slot, 0) + 1
+  end
+  if #orphans > 0 then fail(WHO .. ": 3 middle counts: files that are no program's output: " .. join(take(orphans, 5), ", ")) end
+  local missing = {}
+  for p in keys(programs) do
+    for mode in MODES do
+      if get(seen, p .. " " .. mode, 0) ~= 1 then push(missing, p .. " (" .. mode .. ": " .. get(seen, p .. " " .. mode, 0) .. " outputs)") end
+    end
+  end
+  if #missing > 0 then fail(WHO .. ": 3 middle counts: programs without exactly one output a mode: " .. join(take(sort(missing), 5), ", ")) end
+  local n = #keys(programs)
+  local said = {}
+  if tostring(n) ~= manifest_value("programs") then fail(WHO .. ": 3 middle counts: " .. n .. " programs, but " .. MANIFEST .. " says " .. manifest_value("programs")) end
+  for mode in MODES do
+    for kind in {"js", "refusal"} do
+      local name = mode .. "-" .. kind
+      if tostring(counts[name]) ~= manifest_value(name) then
+        fail(WHO .. ": 3 middle counts: " .. counts[name] .. " " .. name .. " outputs, but " .. MANIFEST .. " says " .. manifest_value(name))
+      end
+    end
+    push(said, mode .. " " .. counts[mode .. "-js"] .. " js, " .. counts[mode .. "-refusal"] .. " refused")
+  end
+  print("ok   3 middle counts: " .. n .. " programs; " .. join(said, "; ") .. ", as " .. MANIFEST .. " says")
+  return nil
+end
+
+function freshness()
+  if not exists(SOURCE .. "/roc-version") then
+    print("skip middle freshness: no roc-js-interpreter checkout at " .. SOURCE)
+    return nil
+  end
+  local commit = manifest_value("commit")
+  local argv = {"git", "diff", "--quiet", commit, "master", "--"}
+  for w in manifest_values("watched") do push(argv, w) end
+  for s in manifest_values("source") do push(argv, s) end
+  local master = run({"git", "rev-parse", "--short=8", "master"}, {cwd = SOURCE, timeout_ms = 30000, tail = 2})
+  local r = run(argv, {cwd = SOURCE, timeout_ms = 30000, tail = 5})
+  local which = "roc-js-interpreter's local master at " .. trim(master.out)
+  if r.code == 0 then
+    print("ok   middle oracles fresh: " .. which .. " has kava's Roc, the front end and the corpus as at " .. sub(commit, 1, 8))
+  elseif r.code == 1 then
+    print("WARN kava's Roc, the front end or the corpus moved: " .. which .. " differs from the middle oracles' " .. sub(commit, 1, 8) .. "; run scripts/refresh_middle_oracles.shale")
+  else
+    print("WARN middle freshness unknown: git diff " .. sub(commit, 1, 8) .. " master failed: " .. trim(r.out))
+  end
+  return nil
+end
+
+check_digest()
+check_refusals()
+check_counts()
+freshness()

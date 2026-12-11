@@ -1,0 +1,1 @@
+kava: type: `from` has no known type (it is a part of a row written in the loop's head and taken apart, which has no type), and the Map<string, string>'s key is string: write the rows as records of a type before the loop, and read their fields: `const rows: { <field>: <type>, ... }[] = [...]; for (const row of rows)` (line 6, column 61)

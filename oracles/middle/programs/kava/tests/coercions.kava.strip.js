@@ -1,0 +1,15 @@
+// Each implicit conversion typed code may make, one a line: the near
+// misses of kava/tests/refused/type-coerce-*.kava (KavaCoercions.roc).
+function f(a, b, s, xs, words, r) {
+  console.log("n=" + a + " b=" + b + " ok=" + true);
+  console.log(`slot ${a} ${s}`);
+  console.log(a < 2, s < "z");
+  console.log(a + (b) - 1, -a, +a);
+  console.log(String(a), Number(s));
+  console.log(Math.floor(a + 0.5));
+  console.log(s.includes("b"), s.indexOf("c"));
+  console.log(xs[b], r["a"]);
+  console.log(xs.join(","), words.slice(0, words.length).sort((p, q) => (p < q ? -1 : p > q ? 1 : 0)).join(","));
+  console.log(xs.slice(0, xs.length).sort((p, q) => p - q).join(","));
+}
+f(1, 1, "abc", [10, 9, 1], ["b", "a"], { a: 4 });

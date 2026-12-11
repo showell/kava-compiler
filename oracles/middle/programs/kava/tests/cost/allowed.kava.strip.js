@@ -1,0 +1,53 @@
+// The near misses of the fourth pass's cost lies: inside a loop, the walked
+// array is only read (its length, an element, a keeping method, a copy, a
+// keeping helper, a nested function that reads it, a Set of a copy of it), fresh arrays and other
+// parameters are only read or grown when they are fresh, a priced method is
+// called on an array, and a local that names itself adds to nothing outside.
+function length_of(vs) {
+  return vs.length;
+}
+
+function reads(xs) {
+  const out = [];
+  let t = 0;
+  for (let i = 0; i < xs.length; i++) {
+    t += xs[i] + length_of(xs) + measured();
+    if (xs.includes(i)) out.push(i);
+    const seen = new Set(xs.slice(0, xs.length));
+    t += seen.size;
+  }
+  return t + out.length;
+  function measured() {
+    return xs.length;
+  }
+}
+
+
+
+
+
+function pair(a, b) {
+  let s = 0;
+  for (const x of a) s += b.length;
+  return s;
+}
+
+
+
+
+
+function collected(xs) {
+  const items = [];
+  let n = 0;
+  for (const x of xs) {
+    items.push(x);
+    n = Math.max(n, 1);
+  }
+  return items.length + n;
+}
+
+
+
+
+
+console.log(reads([1, 2, 3]), pair([4, 5], [6]), collected([7, 8]));

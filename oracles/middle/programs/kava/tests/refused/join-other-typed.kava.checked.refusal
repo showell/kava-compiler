@@ -1,0 +1,1 @@
+kava: type: `xs` is boolean[], and it meets `ns` at `??` with no type in common, so untyped code could change it: `ns` is i64[], another type: keep the two apart, each in a local of its own type (line 6, column 12)

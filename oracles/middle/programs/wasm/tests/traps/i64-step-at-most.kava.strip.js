@@ -1,0 +1,4 @@
+// trap: kava: i64 overflow: `++`
+// A loop's `i64` counter tested by `<=` keeps its step's range trap
+// (wasm/roc/LowerLoops.roc, `bounded_step` takes `<` alone): it passes 2^53 - 1.
+for (let i = 9007199254740989; i <= 9007199254740991; i++) console.log(i);

@@ -1,0 +1,1 @@
+kava: type: `a` has no known type (it is an array written with no type), and `first`'s parameter `xs` is i64[]: annotate where `a` comes from as `i64[]` (line 10, column 16)

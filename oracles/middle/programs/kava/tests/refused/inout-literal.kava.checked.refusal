@@ -1,0 +1,1 @@
+kava: `inout` lends a variable for change: a literal has no owner to lend from; name it first (`const xs = [...]`) (line 3, column 6)

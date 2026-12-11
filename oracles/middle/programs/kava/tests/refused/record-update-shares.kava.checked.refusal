@@ -1,0 +1,1 @@
+kava: type: a record update of `one` would share its field `items`, which can change, between the two records: build the new record's fields out (line 5, column 20)

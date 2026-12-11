@@ -1,0 +1,9 @@
+// An item read at a negative sum traps with the read's message: a negative
+// index is past every length, and the sum is in range.
+function at(cells, i, j) {
+  let count = 0;
+  if (cells[i + j]) count++;
+  return count;
+}
+console.log(at([true, true, false], 1, -1));
+console.log(at([true, true, false], 1, -2));

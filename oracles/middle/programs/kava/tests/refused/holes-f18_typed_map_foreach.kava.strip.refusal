@@ -1,0 +1,1 @@
+kava: type: `m.forEach(a function)`: `forEach` on a Map<string, i64[]>, with these arguments, isn't among the methods the type rules know: use `get`, `take`, `set`, `has` or `delete`, or walk `m.keys()` or `m.values()` with `for...of` (line 5, column 12)

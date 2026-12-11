@@ -1,0 +1,1 @@
+kava: type: `ks` is a computed key, which converts it to a string, but it is number[]: key by a string or an integer (line 6, column 3)

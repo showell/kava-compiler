@@ -1,0 +1,1 @@
+kava: type: `count_squares(cells_of(text), width_of(text))` has no known type (it has no known type: `count_squares` has no known answer), and `squares_in`'s result is i64: convert it to its type where it comes from: `toI64(...)` of a number, or annotate its source as `i64` (line 33, column 10)

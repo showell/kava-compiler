@@ -1,0 +1,1 @@
+kava: `own` hands over a variable it can then poison, and `xs` is a `const`: declare it `own let xs`, or pass it without `own` (line 4, column 10)

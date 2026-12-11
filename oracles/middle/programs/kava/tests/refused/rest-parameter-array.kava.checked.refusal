@@ -1,0 +1,1 @@
+kava: type: `a` is i32[], and an item of `g`'s rest parameter `xs` is i32: each argument there is one item: pass its items one by one (line 10, column 15)

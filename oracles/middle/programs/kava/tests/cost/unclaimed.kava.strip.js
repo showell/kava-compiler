@@ -1,0 +1,19 @@
+// The near miss of an unclaimed helper: `walk` has no claim and walks its
+// parameter, and `main` passes it the array its claim names, so the walk is
+// `xs.length`, which the claim bounds. Passing `ys` is refused
+// (refused/cost-unclaimed-helper-unnamed.kava).
+function walk(g) {
+  let t = 0;
+  for (const x of g) t++;
+  return t;
+}
+
+function main(xs, ys) {
+  return walk(xs) + ys.length;
+}
+
+
+
+
+
+console.log(main([1], [2]));

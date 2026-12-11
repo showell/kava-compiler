@@ -1,0 +1,1 @@
+kava: cost: the loop at line 6 runs n times, so `main` can be linear, not the declared logarithmic(xs.length): claim `cost linear(xs.length)`, or bound the loop by a literal, `for (let i = 0; i < 3; i++)`, or halve a gap in it as a binary search does, in a shape LANGUAGE.md 2.11 names (line 6, column 3)

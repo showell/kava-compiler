@@ -1,0 +1,1 @@
+kava: type: `...xs` holds an array of the arguments from its place on, and `i32` is no array's type: type it `i32[]` (line 3, column 1)

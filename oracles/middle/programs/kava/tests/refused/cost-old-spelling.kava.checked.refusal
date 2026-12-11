@@ -1,0 +1,1 @@
+kava: `cost O(...)` is the old spelling of a claim: write `cost linear(xs.length)` (line 2, column 18)

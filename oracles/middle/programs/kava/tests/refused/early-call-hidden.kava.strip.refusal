@@ -1,0 +1,1 @@
+kava: `f` reads `K`, which is declared at line 12; JavaScript throws if it's read before then: move the declaration above this call (line 11, column 13)

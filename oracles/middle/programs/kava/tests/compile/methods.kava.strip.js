@@ -1,0 +1,35 @@
+// One class of many typed methods, each with several typed parameters and
+// no body to speak of (kava/compile_scaling.shale writes the `//@ repeat`
+// block n times).
+//
+// **IT STRESSES** what the reader records once a typed parameter: each
+// method's signature (KavaReader's `with_signature`) appends its named,
+// typed parameters to KavaState.typed_parameters, a list that grows across
+// the whole program, and the type rules walk it once. `with_signature`
+// takes that list out of the reader while the reader still holds it
+// (quality_assurance/check_roc_reads_no_record_after_a_call_took_it.shale's field_taken shape), so a build that copied
+// the list at its first growth would cost the typed parameters so far a
+// method: quadratic in the program's typed methods. It counts linear
+// (2026-12-05; 1.97, 1.99, 1.99 a doubling): the build copies nothing there.
+//
+// Such a copy is cheap beside a method's own cost (each costs the passes
+// over a million instructions), so its slope shows only past a few hundred
+// methods, and kava under valgrind ran out of memory (valgrind's brk
+// segment) on a program of 320 methods of twelve parameters each.
+// So the bound is tighter than linear's 2.15. Its plant is that copy made
+// real (`var $typed = reader.typed_parameters.map(|p| p)`), which counts
+// 2.01, 2.06, 2.13 a doubling, past the bound.
+//
+// The methods share one class on purpose: a program of many classes is
+// classes.kava's.
+//
+//@ n 20
+//@ bound 2.08
+class Gauge {
+  level = 0;
+//@ repeat
+  moved_K(a, b, c, d, e, f) {}
+  kept_K(a, b, c, d, e, f) {}
+//@ end
+}
+console.log(1);

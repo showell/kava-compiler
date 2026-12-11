@@ -1,0 +1,1 @@
+kava: a `cost` claim on a constructor isn't enforced yet, so a program can't use it (line 4, column 19)

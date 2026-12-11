@@ -1,0 +1,1 @@
+kava: type: `total += count_squares(seeded_cells(size, density, seed + k), size)` has no known type (`count_squares(seeded_cells(size, density, seed + k), size)` has no known type: `count_squares` has no known answer), and `total` is i64: convert it to its type where it comes from: `toI64(...)` of a number, or annotate its source as `i64` (line 28, column 39)

@@ -1,0 +1,1 @@
+kava: type: `c.add` is a method of class `C`, whose `this` is typed: as a value it could be called with any other `this`: call it, `c.add(...)`, or hand on a function that does, `() => c.add()` (line 9, column 11)

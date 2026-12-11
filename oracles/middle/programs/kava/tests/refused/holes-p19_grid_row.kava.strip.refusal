@@ -1,0 +1,1 @@
+kava: type: `grid[0]`: an item read of a i64[][] would share the item, which can change: loop with `for (const item of ...)`, where each item is lent in place (line 4, column 3)

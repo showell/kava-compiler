@@ -1,0 +1,1 @@
+kava: type: `xs[0]` is changed from its old value, an item of a number[], which may be `undefined`: write it a new value: `xs[0] = <a value>` (line 3, column 1)

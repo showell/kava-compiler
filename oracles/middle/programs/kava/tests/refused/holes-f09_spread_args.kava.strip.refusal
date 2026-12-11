@@ -1,0 +1,1 @@
+kava: type: `XS` is i64[], and the array it goes in has no type, so untyped code could change it: write it with a type: `const written: <its type> = ...` (line 7, column 9)

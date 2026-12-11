@@ -1,0 +1,1 @@
+kava: type: `rs` is { a: i64 }[], and it meets `[...]` at `?:` with no type in common, so untyped code could change it: give the place the value goes to the type `{ a: i64 }[]`, so `[...]` takes it: `const <its name>: { a: i64 }[] = ...` (line 6, column 20)

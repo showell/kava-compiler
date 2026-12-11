@@ -1,0 +1,1 @@
+kava: type: `B.n` is `number`, and the field it redeclares is `i32`: a subclass's member keeps its parent's types (line 8, column 3)

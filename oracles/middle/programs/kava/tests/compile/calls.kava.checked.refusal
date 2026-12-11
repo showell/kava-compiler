@@ -1,0 +1,1 @@
+kava: type: `stage_J(x) + stage_0(x)` has no known type (`stage_J(x)` has no known type: `stage_J` has no known answer), and `stage_K`'s result is i32: convert it to its type where it comes from: `toI32(...)` of a number, or annotate its source as `i32` (line 20, column 10)

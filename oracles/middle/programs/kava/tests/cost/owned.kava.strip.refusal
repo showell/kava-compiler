@@ -1,0 +1,1 @@
+kava: cost: the loop at line 17 runs n times and the string `s` grown at line 17 costs linear(s.length) each time, so the loop can be quadratic, not the declared linear(n): claim `cost quadratic(n)`, or take the growing of `s` out of the loop (line 17, column 40)

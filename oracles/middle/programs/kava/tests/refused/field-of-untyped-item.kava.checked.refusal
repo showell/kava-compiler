@@ -1,0 +1,1 @@
+kava: type: `ledgers[0].sum` has no known type (it is a field of an item of `ledgers`, an array with no known type), and `{ sum: i32 }`'s field `sum` is i32: type `ledgers` where it is declared, as an array of its items' type: `const ledgers: <item type>[] = ...` (line 8, column 32)

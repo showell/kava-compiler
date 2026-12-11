@@ -1,0 +1,9 @@
+// refused: type: `c.nope()`: class `C` has no method `nope`: declare it among its members (line 9, column 1)
+class C {
+  n: number = 0;
+  add(k: number): void {
+    this.n += k;
+  }
+}
+const c: C = new C();
+c.nope();

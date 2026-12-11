@@ -1,0 +1,1 @@
+kava: type: `t += j` writes `t + j` to `t`: `t + j` is i64, and `t` is i32: an i64 may be past an i32's range: write `toI32(t + j)`, which traps when it is (line 6, column 3)

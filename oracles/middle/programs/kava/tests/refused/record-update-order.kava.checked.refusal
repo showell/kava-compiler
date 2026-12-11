@@ -1,0 +1,1 @@
+kava: type: a record update spreads one record first, then its new fields: write `{ ...a, f: v }` (line 5, column 22)

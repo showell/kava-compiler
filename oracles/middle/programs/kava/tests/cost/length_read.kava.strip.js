@@ -1,0 +1,24 @@
+// The near misses of refused/cost-length-write-*: the walked array's length
+// read before the loop, through an alias and in a helper, never written.
+function measure(a, k) {
+  return a.length + k;
+}
+
+function main(xs, k) {
+  const zs = xs;
+  const m = measure(xs, k);
+  let c = 0;
+  for (let i = 0; i < xs.length; i++) {
+    c += 1;
+  }
+  for (const x of zs) {
+    c += x;
+  }
+  return c + m;
+}
+
+
+
+
+
+console.log(main([1, 2, 3], 2));

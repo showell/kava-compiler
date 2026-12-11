@@ -1,0 +1,1 @@
+kava: type: the alias `Left` names itself, through `Right`: an alias is exactly its definition, so it can't hold itself: write the inner type out, or declare a class for it (line 2, column 6)

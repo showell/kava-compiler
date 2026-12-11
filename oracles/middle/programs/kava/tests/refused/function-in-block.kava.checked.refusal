@@ -1,0 +1,1 @@
+kava: `small` is a function declared inside a block: declare it at the top of a function or the program, or bind it with `const` (line 16, column 5)

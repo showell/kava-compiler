@@ -1,0 +1,1 @@
+kava: builtins: this writes into `String.prototype`, and kava's builtins are fixed: name your own function instead (line 3, column 1)

@@ -1,0 +1,1 @@
+kava: arity: `an array's reduce` takes exactly 2 arguments, and is given 1: pass the function and the initial value, `reduce(f, initial)` (line 3, column 22)

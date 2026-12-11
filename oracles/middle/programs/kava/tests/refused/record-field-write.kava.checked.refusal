@@ -1,0 +1,1 @@
+kava: type: `"x"` is string, and `r.a` is number: type `r.a` as `string` (line 3, column 1)

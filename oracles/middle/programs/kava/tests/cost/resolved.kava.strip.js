@@ -1,0 +1,32 @@
+// The near misses of the sixth pass's cost lies: an element read but not
+// called, a function called by its name, and, before the loop, a copy of the
+// walked array stored, its length set in a Map, an element written into
+// another array, a helper that stores only a length, and a plain alias.
+function weigh(v) {
+  return v + 1;
+}
+
+function stashed(xs) {
+  const keep = [];
+  const lengths = [];
+  const m = new Map();
+  const firsts = [0];
+  const alias = xs;
+  keep.push([...xs]);
+  m.set(0, xs.length);
+  firsts[0] = xs[0];
+  note(xs);
+  const fs = [1];
+  let s = 0;
+  for (let i = 0; i < alias.length; i++) s += weigh(fs[0]) + keep.length + m.size;
+  return s + firsts[0];
+  function note(a) {
+    lengths.push(a.length);
+  }
+}
+
+
+
+
+
+console.log(stashed([1, 2, 3]));

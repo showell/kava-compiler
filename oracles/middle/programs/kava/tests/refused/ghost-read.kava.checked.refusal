@@ -1,0 +1,1 @@
+kava: ordinary code may not read or write the ghost `total` (line 7, column 15)

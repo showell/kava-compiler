@@ -1,0 +1,1 @@
+kava: type: `arr.indexOf(2)` has no known type (it is a method called on `arr`, which has no known type), and `n` is i32: type `arr` where it comes from, as the type it holds (line 6, column 16)

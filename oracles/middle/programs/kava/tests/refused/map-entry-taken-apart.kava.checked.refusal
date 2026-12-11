@@ -1,0 +1,1 @@
+kava: type: `total += people` has no known type (`people` is a part of a typed Map's entry, taken apart past `[key, value]`), and `total` is i32: name the entry's two parts, `for (const [key, value] of m)`, and read the value's fields (line 11, column 60)

@@ -1,0 +1,1 @@
+kava: search: `indexOfFrom` is kava's own search from a position, written only as a call, `indexOfFrom(s, t, start)`: call it where the search is made (line 6, column 22)

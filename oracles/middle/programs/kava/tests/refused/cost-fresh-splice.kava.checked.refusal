@@ -1,0 +1,1 @@
+kava: cost: `b.unshift` at line 5 walks `b.length`, and `b` is grown by `unshift` at line 5, so its size may pass n, past what the claim `xs.length` bounds: grow `b` only by `b.push(e)` with one argument, `b[b.length] = e`, an index write proved below `b.length`, or a reset to `[]` (line 5, column 25)

@@ -1,0 +1,1 @@
+kava: arity: `an array's fill` takes exactly 1 argument, and a spread passes any number: fill the whole array with one value, `fill(v)`, or a part with a loop (line 5, column 8)

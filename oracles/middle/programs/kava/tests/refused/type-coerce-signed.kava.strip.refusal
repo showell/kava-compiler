@@ -1,0 +1,1 @@
+kava: type: `s` takes a sign, which converts it to a number, but it is a string: write `Number(s)` of it (line 3, column 13)

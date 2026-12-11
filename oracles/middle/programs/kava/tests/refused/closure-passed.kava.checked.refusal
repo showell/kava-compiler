@@ -1,0 +1,1 @@
+kava: type: `people[0]` is { name: string, age: i32 }, and `compare` is a function value, which Kava can't type yet, so untyped code could change it: call the function by its own name, or keep a closure's state in a record and pass it to named functions (line 12, column 15)

@@ -1,0 +1,1 @@
+kava: type: a comparator takes exactly two plain parameters, the two items it compares: write `(a, b) => ...`, and read the items' parts inside it (line 6, column 9)

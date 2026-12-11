@@ -1,0 +1,1 @@
+kava: type: `limit` is declared at line 7; JavaScript throws if it's read before then: move the declaration up (line 6, column 22)

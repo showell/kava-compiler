@@ -1,0 +1,1 @@
+kava: type: `i < o.length` compares i64 and number, and an i64 can exceed 2^53, where a number may round it: convert one (`toNumber(i)`) (line 8, column 37)

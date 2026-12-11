@@ -1,0 +1,1 @@
+kava: type: a pattern takes a { a: number }[] apart, and its untyped names could change the parts: read its parts by their typed name instead (line 3, column 7)

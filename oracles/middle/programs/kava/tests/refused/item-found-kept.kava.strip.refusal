@@ -1,0 +1,1 @@
+kava: `xs.find(...)` is lent by `xs`, and this use would keep it: use it in place, or take each item out (`xs.take(...)`) (line 3, column 15)

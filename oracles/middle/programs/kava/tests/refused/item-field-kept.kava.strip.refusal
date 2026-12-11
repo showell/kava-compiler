@@ -1,0 +1,1 @@
+kava: `o.items` is lent by `o`, and this use would keep it: use it in place, or hand `o` over whole (line 3, column 10)

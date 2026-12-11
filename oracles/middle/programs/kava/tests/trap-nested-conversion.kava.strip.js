@@ -1,0 +1,8 @@
+// One trap: `toI32` of a checked sum, `a + b`, traps at the conversion's
+// own place when the sum leaves the i32's range, its message naming the
+// value; the sum's labels stay the sum's. The near miss before it fits.
+function narrowed(a, b) {
+  return (a + b);
+}
+console.log(narrowed(2147483646, 1));
+console.log(narrowed(2147483647, 1));

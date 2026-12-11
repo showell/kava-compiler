@@ -1,0 +1,1 @@
+kava: type: `v.length` has no known type (`v` is an array of integer literals alone, which agree on no type), and `sized`'s result is i64: integer literals take their type from where they go: type the array where it is written: `const v: i64[] = [...]`, or `i32[]` (line 7, column 10)

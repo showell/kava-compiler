@@ -1,0 +1,1 @@
+kava: type: `math_pow(pace.warm_to, smooth((now - ramps[0]) / pace.warm_seconds))` has no known type (it has no known type: `math_pow` has no known answer), and `speed_of`'s result is number: convert it to its type where it comes from: `toNumber(...)` of a number, or annotate its source as `number` (line 342, column 27)

@@ -1,0 +1,1 @@
+kava: cost: the loop at line 4 counts from `from`, which kava can't prove is at least 0, so it can run more times than its bound: add `0 <= from` to the function's `requires`, `from` a parameter it never writes (line 4, column 3)

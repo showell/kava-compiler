@@ -1,0 +1,1 @@
+kava: cost: the loop at line 16 runs n times and calls `seenBefore` at line 17, which has no cost claim and isn't constant (`xs.indexOf` at line 11 costs linear(xs.length)): give `seenBefore` a cost claim (line 17, column 10)

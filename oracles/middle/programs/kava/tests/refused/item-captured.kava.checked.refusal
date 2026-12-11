@@ -1,0 +1,1 @@
+kava: `row` is an item lent by `rows`, and a closure can't take a loan (line 4, column 42)

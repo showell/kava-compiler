@@ -1,0 +1,34 @@
+// Owned values at run time: an owned string built by its appends, handed
+// over and given a new value; an owned `const` array lent for change, lent,
+// then handed over. The static rules let all of it be, and node prints the
+// same in strip and checked modes.
+function push3(xs) {
+  xs.push(3);
+}
+
+function total(xs) {
+  let t = 0;
+  for (const x of xs) t += x;
+  return t;
+}
+
+function keep(list) {
+  return list.length;
+}
+
+function built(n) {
+  let s = "";
+  for (let i = 0; i < n; i++) s = s + "ab";
+  s += "!";
+  console.log(s.length, s[0], s.indexOf("!"), "s is " + s);
+  const t = s;
+  s = "again";
+  console.log(t.length, t, s);
+  return s;
+}
+
+const items = [1, 2];
+push3(items);
+console.log(total(items), items.length);
+console.log(keep(items));
+console.log(built(3));

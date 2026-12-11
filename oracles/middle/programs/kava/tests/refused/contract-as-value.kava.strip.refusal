@@ -1,0 +1,1 @@
+kava: `half` has a `requires`, so it is only called by name, where each call proves it: call it directly (line 5, column 11)
