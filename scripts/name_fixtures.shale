@@ -80,6 +80,8 @@ names_two_refs_one_name_caught caught
 names_two_refs_one_name_clean clean
 faults_two_operands_clean clean
 faults_two_operands_caught caught
+reader_file_level_reads_clean clean
+reader_file_level_reads_caught caught
 ]=]
 function step(what, r)
   if r.code ~= 0 then print(r.out) fail(WHO .. ": " .. what .. " failed") end

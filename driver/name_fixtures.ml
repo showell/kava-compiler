@@ -159,6 +159,55 @@ let unpaired ?(renames = []) ?mutation ?(typed = untyped) ~caught name definitio
 let while_loop condition statements = node (While { condition; body = block statements })
 let for_loop item items statements = node (For { item = node (Binding item); items; body = block statements })
 
+(* A module's file-level definitions (reader.ml's rewrite of each
+   unqualified read of one to `M.name`), read by the reader itself from a
+   flat tree, so the rewrite is what the check holds: `f` (in the braces)
+   reads the file-level `g` as a callee and as a value it passes to
+   `M.apply` beside a lambda. [lambda_binder] names that lambda's
+   parameter, which it calls: `v` is the near miss; `g` shadows the file-level `g`, which the
+   reader refuses (Private_name_bound). The fixture takes the reader's
+   output anyway, the rewrite planted where the refusal stands: the read
+   it qualified reaches the lambda's `g`, and the check must catch it. *)
+let file_level_reads ~lambda_binder =
+  let flat_id = ref 10000 in
+  let flat ?(attributes = []) kind children =
+    incr flat_id;
+    { Flat_tree.id = !flat_id; kind; span = None; attributes; children }
+  in
+  let ident raw = flat ~attributes:[ ("raw", raw) ] "e-ident" [] in
+  let apply callee arguments = flat "e-apply" (ident callee :: arguments) in
+  let lambda parameter body = flat "e-lambda" [ flat "args" [ flat ~attributes:[ ("raw", parameter) ] "p-ident" [] ]; body ] in
+  let decl name value = flat "s-decl" [ flat ~attributes:[ ("raw", name) ] "p-ident" []; value ] in
+  let ty name = flat ~attributes:[ ("name", name) ] "ty" [] in
+  let ty_var raw = flat ~attributes:[ ("raw", raw) ] "ty-var" [] in
+  let anno name annotation = flat ~attributes:[ ("name", name) ] "s-type-anno" [ annotation ] in
+  let f_body = apply "M.h2" [ apply "g" [ ident "x" ]; apply "M.apply" [ lambda lambda_binder (apply lambda_binder [ ident "x" ]); ident "g" ] ] in
+  let block =
+    flat "s-type-decl"
+      [ flat ~attributes:[ ("name", "M") ] "header" []; flat "ty-tag-union" [ flat "tags" [] ];
+        flat "associated" [ anno "f" (flat "ty-fn" [ ty "U8"; ty "U8" ]); decl "f" (lambda "x" f_body) ] ]
+  in
+  let file =
+    { Flat_tree.path = "M.roc";
+      root =
+        flat "file"
+          [ flat "type-mod" [];
+            flat "statements" [ block; anno "g" (flat "ty-fn" [ ty_var "a"; ty_var "a" ]); decl "g" (lambda "y" (ident "y")) ] ] }
+  in
+  let refusals = Refusal.collector () in
+  match Reader.roc_module refusals file with
+  | Some m ->
+    let refused = List.map (fun (r : Refusal.t) -> r.kind) (Refusal.all refusals) in
+    let expected = if lambda_binder = "g" then [ Refusal.Private_name_bound "g" ] else [] in
+    if refused <> expected then begin
+      prerr_endline ("name_fixtures: the reader's refusals of file_level_reads (" ^ lambda_binder ^ ") are not the expected ones");
+      exit 1
+    end;
+    m.definitions
+  | None ->
+    prerr_endline "name_fixtures: the reader read no module for file_level_reads";
+    exit 1
+
 let fixtures =
   List.concat
     [ (* Round 7, P1: a while body binds the var's spelling after its last
@@ -353,7 +402,10 @@ let fixtures =
              [ definition "fails" (function_type [ type_name "U8" ] fault_try) [ "x" ]
                  (node (Call { callee = node (Tag "Err"); arguments = [ text "no" ] }));
                definition "both" (function_type [ type_name "U8" ] fault_try) [ "x" ]
-                 (node (Call { callee = node (Tag "Ok"); arguments = [ own_call "h2" [ tried (own_call "fails" [ variable "x" ]); text "abcdefghijklmnopqrst" ] ] })) ]) ]) ]
+                 (node (Call { callee = node (Tag "Ok"); arguments = [ own_call "h2" [ tried (own_call "fails" [ variable "x" ]); text "abcdefghijklmnopqrst" ] ] })) ]) ]);
+      (* File-level definitions, through the reader (file_level_reads). *)
+      [ unpaired "reader_file_level_reads_clean" ~caught:false (fun () -> file_level_reads ~lambda_binder:"v");
+        unpaired "reader_file_level_reads_caught" ~caught:true (fun () -> file_level_reads ~lambda_binder:"g") ] ]
 
 let () =
   match Sys.argv with
