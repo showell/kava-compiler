@@ -773,10 +773,20 @@ regenerate the parser layer and Resolve into scratch:
   functions); 1365 of 1365, names checked 0 mismatches.
   **The order proof.** Unit tests (test/test_transpiler.ml): two operands
   `f(a)?` and `f(b)?`, f raising and total by Totality, are bound left
-  first; one beside a plain operand binds nothing; `Faults.unbound_raise_sites`
-  finds no unbound `?` operand, and with Totality's `?` rule planted away
-  finds both. main.exe runs that check on every raising-form function of
-  the run. The corpus: all 130 fault oracles (18 the lexer's) pass through
+  first; one beside a plain operand binds nothing. The output check
+  (after the review; driver/fault_order.ml, run with the names check on
+  every transpile and on the fixtures): no OCaml construct of unspecified
+  order holds two parts that may raise Fault, read from the typed trees
+  alone (the harness: 2655 constructs, 57 functions raising Fault, 0
+  unordered); its fixtures faults_two_operands_clean and _caught, and a
+  Totality `?` rule planted away fails the harness through the clean one.
+  It replaced main.exe's `Faults.unbound_raise_sites`, which saw only `?`
+  operands of six shapes and asked Totality itself. Lost tail calls: a
+  catching host's body sits under its handler and a result position's
+  `or_fault (g x)` is no tail call; in the harness neither recurses on
+  itself (the catching binary levels add a fixed eight frames per
+  expression nesting, which already recursed), so no input grows the stack
+  beyond a constant factor. The corpus: all 130 fault oracles (18 the lexer's) pass through
   the raising Parser.unresolved_program_of and are caught at the catching
   program_of, so every fault input exercises the raising form; no corpus
   operand holds a `?` of a total raising function, so the oracles alone
