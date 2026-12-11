@@ -6,8 +6,11 @@
 
    An `l` record is a local read: its span, and the tag and span of the
    pattern Can binds it to. An `r` record is a var reassignment: the
-   statement's span and the var's pattern span. Joined to roc-ast's tree by
-   span. Desugaring makes lookups of its own (string interpolation binds a
+   reassigned name's span (FORMAT.md says the statement's; roc-types
+   0.1.0_RC1's format 2 writes the `$name` alone, `54.4-54.10` for
+   `$after = $after + 1` at 54.4-54.23) and the var's pattern span. Joined
+   to roc-ast's tree by span, a reassignment by where it starts, which both
+   spans share. Desugaring makes lookups of its own (string interpolation binds a
    pattern at a part's own span and reads it there), so a binding at the
    read's own span is dropped; after that, a read must have exactly one
    binding span, or the answer says how it doesn't. *)
@@ -17,7 +20,7 @@ type binding = { tag : string; span : Span.t }
 type module_bindings = {
   path : string;
   reads : (Span.t, binding) Hashtbl.t;  (** the `l` records, by the read's span (several a span) *)
-  reassignments : (Span.t, Span.t) Hashtbl.t;  (** the `r` records: a statement's span, the var pattern's span *)
+  reassignments : (Span.position, Span.t) Hashtbl.t;  (** the `r` records: where the statement starts, the var pattern's span *)
 }
 
 (* What a roc-types output holds: format 2's records, or why there are none. *)
@@ -57,7 +60,7 @@ let of_lines ~source lines =
             | [ "l"; l; c; el; ec; tag; bl; bc; bel; bec ] ->
               Hashtbl.add (holder ()).reads (span_of ~what:"read" l c el ec) { tag; span = span_of ~what:"binding" bl bc bel bec }
             | [ "r"; l; c; el; ec; bl; bc; bel; bec ] ->
-              Hashtbl.add (holder ()).reassignments (span_of ~what:"reassignment" l c el ec) (span_of ~what:"var" bl bc bel bec)
+              Hashtbl.add (holder ()).reassignments (span_of ~what:"reassignment" l c el ec).start (span_of ~what:"var" bl bc bel bec)
             | ("l" | "r") :: _ -> Tool_output.malformed "%s: not a binding record: %s" source line
             | _ -> ())
         rest;
@@ -78,9 +81,9 @@ let for_module modules path =
    [span]. *)
 type answer = Can_binding of Span.t | Can_none | Can_several of Span.t list
 
-let binding_for m ~assignment span =
+let binding_for m ~assignment (span : Span.t) =
   let candidates =
-    if assignment then Hashtbl.find_all m.reassignments span
+    if assignment then Hashtbl.find_all m.reassignments span.start
     else List.map (fun b -> b.span) (Hashtbl.find_all m.reads span)
   in
   match List.sort_uniq compare (List.filter (fun s -> s <> span) candidates) with

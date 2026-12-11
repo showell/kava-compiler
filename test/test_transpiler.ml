@@ -2645,14 +2645,15 @@ let () =
      a format-2 roc-types is installed. Module M, as its spans say:
        line 3  f = |n| n        the parameter `n` at 3.6-3.7, its read at 3.9-3.10
        line 4  var $t = 1       `$t` at 4.6-4.8, in the statement 4.2-4.12
-       line 5  $t = $t + 1      the statement 5.2-5.13, its read of `$t` at 5.7-5.9
+       line 5  $t = $t + 1      the statement 5.2-5.13 (its `r` record spans `$t`, 5.2-5.4, as
+                                roc-types 0.1.0_RC1 writes it), its read of `$t` at 5.7-5.9
        line 6  "${n}"           a read of `n` at 6.4-6.5, and the interpolation's own binding there
        line 7  echo!            a platform value, bound at no source place (1.1-1.1) *)
   let at line column stop = { Span.start = { line; column }; stop = { line; column = stop } } in
   let sample =
     Can_bindings.of_lines ~source:"sample"
       [ "roc-types 2 0.1.0_RC1"; "== /m/M.roc"; "t\texpr\te_lookup_local\t3\t9\t3\t10\tStr"; "l\t3\t9\t3\t10\tassign\t3\t6\t3\t7";
-        "l\t5\t7\t5\t9\tvar_assign\t4\t6\t4\t8"; "r\t5\t2\t5\t13\t4\t6\t4\t8"; "l\t6\t4\t6\t5\tassign\t3\t6\t3\t7";
+        "l\t5\t7\t5\t9\tvar_assign\t4\t6\t4\t8"; "r\t5\t2\t5\t4\t4\t6\t4\t8"; "l\t6\t4\t6\t5\tassign\t3\t6\t3\t7";
         "l\t6\t4\t6\t5\tassign\t6\t4\t6\t5"; "l\t7\t1\t7\t6\tassign\t1\t1\t1\t1" ]
   in
   let m = match sample with Held modules -> Some (Can_bindings.for_module modules "/m/M.roc") | Absent _ -> None in
@@ -2667,7 +2668,8 @@ let () =
       check "Can binds the read of `n` to the parameter" (Can_bindings.binding_for m ~assignment:false (at 3 9 10) = Can_binding (at 3 6 7));
       check "an interpolation's own binding, at the read's span, is dropped"
         (Can_bindings.binding_for m ~assignment:false (at 6 4 5) = Can_binding (at 3 6 7));
-      check "Can binds the assignment to `$t` to its var" (Can_bindings.binding_for m ~assignment:true (at 5 2 13) = Can_binding (at 4 6 8));
+      check "Can binds the assignment to `$t` to its var, joined by where the statement starts" (Can_bindings.binding_for m ~assignment:true (at 5 2 13) = Can_binding (at 4 6 8));
+      check "near miss: an assignment starting elsewhere has no binding" (Can_bindings.binding_for m ~assignment:true (at 5 3 13) = Can_none);
       check "a read Can never looked up has no binding" (Can_bindings.binding_for m ~assignment:false (at 9 1 2) = Can_none);
       let answer ?(assignment = false) read_span read_name walk = { Can_bindings.read_span = Some read_span; read_name; assignment; walk } in
       check "the walk's var agrees with Can's var pattern (its name, inside the statement)"
