@@ -713,21 +713,52 @@ regenerate the parser layer and Resolve into scratch:
   parser 35 to 42, class_desugaring 7 to 9), every other row unchanged.
 
   Then two more steps (the pass-options-2 branch). *The dead-tag step*
-  (`Options.prune`, run in main.ml before anything reads the
-  declarations): a tag no reached code builds leaves its union, the
-  checked types and every match arm that needs it, when every union
-  holding it is anonymous and translated, no entry point's annotation
-  reaches it, its union keeps a tag and becomes no other's twin, and every
-  pattern naming it is a whole arm that goes; else it stays, with why. In
+  (`transpiler/dead_tags.ml`, `Dead_tags.remove`, its own module, run in
+  main.ml before anything reads the declarations): a tag no reached code
+  builds leaves its union, the checked types and every match arm that
+  needs it, when every union holding it is anonymous and translated, no
+  entry point's annotation reaches it, its union keeps a tag and becomes
+  no other's twin, every pattern naming it is a whole arm that goes, and
+  no arm that stays has a catch-all that may stand for it (OCaml refuses
+  an unused match case); else it stays, with why. In
   the harness Parser's `Unsupported` goes. *The Try rule* (in
   `Options.decide`): a Try whose error is one bare tag is `ok option`, Ok
   x Some x and Err Tag None, in types, expressions and patterns alike; a
-  `?`, a method, an operator or a builtin reading it, an Err built from a
-  value, or an Err arm binding the error keeps it a result (none in the
-  harness). ParserBasics.unsupported_word, ScopeLayout.repeated_name and
+  `?`, a method, an operator, a builtin or a cut-over module's function
+  reading it, Ok or Err passed as a function, an Err built from a value,
+  or an Err arm binding the error keeps it a result (none in the harness).
+  The decision is per tag name for the whole run, so a function's declared
+  type and every use agree. ParserBasics.unsupported_word, ScopeLayout.repeated_name and
   Parser.assignment_operator (Assigning) are options now, as by hand:
   `Ok|Error` 440 to 397, `Some|None` 71 to 109, lines 4033 to 4032;
   1365 of 1365.
+
+## Handoff: pass 3 done (the pass-options-2 branch, 2026-12-11)
+
+**Pass 3 now does three things**, decided once a run and consulted by
+translate.ml:
+- `Dead_tags.remove` (dead_tags.ml): the tags no code builds leave their
+  unions, arms and checked types (Parser's `Unsupported` in the harness).
+  main.exe prints `dead tag:` and `unbuilt tag kept: <tag>: <why>`.
+- `Options.decide` (options.ml): an anonymous two-tag union, one payload
+  and one bare, is `payload option` (nine in the harness); and a Try whose
+  error is one bare tag is `ok option` (ParserBasics.unsupported_word,
+  ScopeLayout.repeated_name, Parser.assignment_operator). main.exe prints
+  `option:`, `option declined:`, `optional error:` and `optional error
+  declined:`.
+- Similarity after all of it: `Some|None` 109 (hand 197), `Ok|Error` 397
+  (hand 41); 1365 of 1365.
+
+**Known limits, all loud (a build error or a kept tag, never a silent
+change):** a `?` anywhere on a Try of a tag declines that tag for the
+whole run; the copy-in's restore is keyed by `out=` as spelled and by
+`scratch=`; a declared union nothing reads after the Try rule
+(`assigning_error`, `unsupported_word_error`, `repeated_name_error`) is
+still written. Inspect support must bring back the printer rule (above).
+
+**Next:** pass 4 (faults.ml) in its own lane: the next item below. Then
+`=` for derived equality, the rename report as one report, and native
+ints.
 
 ## Handoff: the transpiler passes, after pass 2
 
