@@ -8,8 +8,9 @@
    when
 
    - it is anonymous: the transpiler named it (anonymous_types.ml,
-     local_records.ml), so no Roc name and no other module's hand code
-     depends on its constructors;
+     local_records.ml), so no Roc name depends on its constructors (that
+     no hand-owned module reads them is assumed, not checked: the names
+     check's context leaves out compiler/'s modules that read the output);
    - it is declared in a module the run translates, not a cut-over one;
    - it has exactly two tags, one with exactly one payload and one bare;
    - neither tag is ever built or matched with a record literal as its
