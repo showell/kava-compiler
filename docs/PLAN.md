@@ -789,7 +789,7 @@ against the code at 05153a0 first.
 | CQ11 Result folds walk on after an error; the layout triple | will do: a record and a stop at the first fault |
 | CQ12 Roc wrappers (Rstr.t, Rlist in the lexer, linear class lookups) | will do; Number_text's checked I64 won't: GATES.md chose it and the number report counts it (the owner's call) |
 | CQ13 lookahead rescans brackets, O(n·depth) | will do: a bracket-match table built once |
-| CQ14 names with prepositions and negatives | will do, but exported entry points (tokens_of, unresolved_program_of, program_of, lines_of, resolved_lines_of, text_for) are held for the owner |
+| CQ14 names with prepositions and negatives | done; the exported entry points held for the owner were renamed on owner-renames, the owner's defaults (tokens, unresolved_program, resolved_program, program_lines, resolved_lines, number_text) |
 | CQ15 Crash.crash for internal invariants | will do: invalid_arg with the function's name |
 | CQ16 Parser.program_of calls Resolve | will do: a Front_end module composes them |
 | CQ17 "" for no name | will do: a function's name is a string option |
@@ -950,3 +950,37 @@ lexer's place is `piece_end` (a whole's or tail's backquote too).
 number report 13 sites, all unchanged. The name lint 829 -> 824 (five
 comment lines starting with `and` no longer counted) -> 825 (Lexer's
 `let substitution`).
+
+## Handoff: the owner-renames branch (2026-12-11)
+
+**Done** (rename only, gates green and resolved trees byte-identical
+after every commit): the seven names held for the owner, renamed to the
+defaults the owner approved.
+
+| old | new |
+|---|---|
+| Lexer.tokens_of | Lexer.tokens |
+| Parser.unresolved_program_of | Parser.unresolved_program |
+| Front_end.program_of | Front_end.resolved_program |
+| Ast_lines.lines_of | Ast_lines.program_lines |
+| Ast_lines.resolved_lines_of | Ast_lines.resolved_lines |
+| Number_text.text_for | Number_text.number_text |
+| Property_refusal (property_refusal.ml, .mli) | Shared_refusal (shared_refusal.ml, .mli) |
+
+Roc-side names stay the Roc's wherever a doc or comment names the Roc
+(Parser.program_of, AstLines.lines_of, NumberText.text_for), and so do
+the harness's ENTRIES and transpiler/fixtures/token_lines.ml, which
+builds against the lexer pinned at b0e1244^. Past handoffs keep
+Property_refusal as history.
+
+**The transpiler:** port/names.txt gains one line,
+`AstLines.resolved_lines_of resolved_lines`, so the generated ast_lines.ml
+that scripts/transpiled_trees.shale builds names its entry as the hand one
+does, and driver/compare_resolved_trees.ml, which the harness copies,
+builds against it. That binding's name is the one change to the
+generated output; the harness gives 1365 of 1365.
+
+**Held counts:** the name lint 825 bindings, unchanged (renames only);
+held for the owner 6 -> 0, and its line now says "none held for the
+owner". Inputs 1365, tokens 154575, fault texts 113/110/2/1, number
+report 13 sites, all unchanged.
