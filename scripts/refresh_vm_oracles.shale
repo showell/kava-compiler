@@ -53,6 +53,15 @@
 --
 -- Any output holding Roc's crash banner stops the refresh: a crash is a bug
 -- in the Roc, never an oracle.
+--
+-- And the bytecode printer's agreement (docs/VM.md, lane 2): this
+-- repository's oracles/roc/BytecodeDump.roc (with BytecodeLines.roc, the
+-- module the transpiler writes the port's printer from), staged at
+-- roc-js-interpreter's STAGE folder, built there as the middle's refresh
+-- builds FoundLines.roc, and taken away, must print each console input's
+-- `.dump` byte for byte, or the refresh stops. The MANIFEST's
+-- `bytecode-printer <file> <git hash>` lines name the committed printer
+-- files (the refresh refuses uncommitted ones), and the VM gate holds them.
 
 const WHO = "scripts/refresh_vm_oracles.shale"
 const SOURCE = "repos:roc-js-interpreter"
@@ -72,6 +81,13 @@ const WATCHED = {"js/roc", "roc-version"}
 const SOURCES = {"js/tests", "playground_kava_programs", "playground_canvas_goldens", "js/playground.shale"}
 const RUN_MS = 300000
 const COUNTS = "^js-vm: steps [0-9]+ cells [0-9]+ live [0-9]+ collections [0-9]+$"
+-- The bytecode printer: the app and the module it runs, and the folder of
+-- roc-js-interpreter they are staged in for the build (untracked, taken away
+-- however the build ends).
+const PRINTER_APP = "oracles/roc/BytecodeDump.roc"
+const PRINTER_FILES = {"oracles/roc/BytecodeDump.roc", "oracles/roc/BytecodeLines.roc"}
+const STAGE = "kava-compiler-oracles"
+const WANT_PRINTER = "bytecode-dump: this repository's bytecode printer, built by roc-js-interpreter's script"
 
 function git_out(args)
   local argv = {"git"}
@@ -90,6 +106,19 @@ function built(app, name)
   end
   if b.code ~= 0 or exe == nil then fail(WHO .. ": roc-js-interpreter's tools/roc_build.shale could not build " .. name) end
   return {exe = exe, key = basename(dirname(exe))}
+end
+
+-- The bytecode printer, built from its copy in STAGE, which goes however the
+-- build ends.
+function built_printer()
+  local stage = SOURCE .. "/" .. STAGE
+  if exists(stage) then fail(WHO .. ": roc-js-interpreter already has " .. STAGE .. "/, where this script stages its printer: a stopped run left it, or something else made it; look, then take it away") end
+  mkdir(stage)
+  for f in PRINTER_FILES do replace(stage .. "/" .. basename(f), read(f)) end
+  local b = attempt(built, STAGE .. "/" .. basename(PRINTER_APP), "bytecode-dump")
+  remove_tree(stage)
+  if not b.ok then fail(b.error) end
+  return b.value
 end
 
 -- A command's run as an oracle's text: what it printed, then `[exit <n>]`.
@@ -143,6 +172,13 @@ function main()
   local vm = built("js/roc/JsVm.roc", "js-vm")
   local canvas = built("js/roc/JsCanvas.roc", "js-canvas")
   local dump = built("js/roc/JsDump.roc", "js-dump")
+  local printer_dirty = trim(must(run({"git", "status", "--porcelain", "--", PRINTER_FILES[1], PRINTER_FILES[2]}, {timeout_ms = 10000, tail = 5})).out)
+  if printer_dirty ~= "" then fail(WHO .. ": the bytecode printer has uncommitted changes; the MANIFEST names the committed printer, so commit it first:\n" .. printer_dirty) end
+  local printer = built_printer()
+  local printer_lines = {}
+  for f in PRINTER_FILES do
+    push(printer_lines, "bytecode-printer\t" .. f .. "\t" .. trim(must(run({"git", "hash-object", "--no-filters", f}, {timeout_ms = 10000, tail = 2})).out))
+  end
 
   -- The playground's list, in the page's order: `<kind> <file>` a line.
   local listed = must(run({"shale", "--root", ".", "js/playground_list.shale"}, {cwd = SOURCE, timeout_ms = 60000, tail = 200}))
@@ -197,6 +233,10 @@ function main()
     local dumped = ran({dump.exe, i.text}, "js-dump " .. i.path)
     create(at .. ".dump", dumped.text)
     if dumped.code == 0 then c.dumps = c.dumps + 1 else c.dump_refused = c.dump_refused + 1 end
+    local reprinted = run({printer.exe, "core", i.text}, {timeout_ms = RUN_MS, whole = 8000000, want = WANT_PRINTER})
+    if reprinted.ended ~= "exit" or reprinted.out .. "[exit " .. reprinted.code .. "]\n" ~= dumped.text then
+      fail(WHO .. ": " .. PRINTER_APP .. " prints other than js-dump on " .. i.path .. " (ended " .. reprinted.ended .. " " .. get(reprinted, "code", "") .. "): " .. sub(reprinted.out, 1, 2000))
+    end
     c.files = c.files + 4
     yield()
   end
@@ -252,12 +292,13 @@ function main()
     "out-exit-0\t" .. c.exit0, "out-exit-1\t" .. c.exit1, "dump-exit-0\t" .. c.dumps, "dump-exit-1\t" .. c.dump_refused,
     "counts\t" .. c.counted, "counts-none\t" .. c.uncounted, "logs\t" .. c.logs, "rails\t" .. c.rails, "extras\t" .. #extras,
     "playground-kava\t" .. #kava, "playground-console\t" .. #console, "playground-canvas\t" .. #samples,
-    "middle-commit\t" .. middle_commit, "middle-digest\t" .. middle_digest, "strips-watched\tkava/roc"}
+    "middle-commit\t" .. middle_commit, "middle-digest\t" .. middle_digest, "strips-watched\tkava/roc", "bytecode-dump\t" .. printer.key}
+  for l in printer_lines do push(m, l) end
   for l in lines(trim(listed.out)) do push(m, "playground\t" .. join(words(l), "\t")) end
   for w in WATCHED do push(m, "watched\t" .. w) end
   for s in SOURCES do push(m, "source\t" .. s) end
   create(MANIFEST, join(m, "\n") .. "\n")
-  print("refresh_vm_oracles: " .. c.inputs .. " inputs (" .. (c.exit0 + c.exit1) .. " console: " .. c.exit0 .. " exit 0, " .. c.exit1 .. " exit 1; " .. c.dumps .. " dumps, " .. c.dump_refused .. " refused; " .. c.counted .. " counted on both schedules; " .. c.logs .. " canvas logs, each its golden; " .. c.rails .. " rails), " .. c.files .. " files under " .. PROGRAMS .. ", from roc-js-interpreter " .. sub(commit, 1, 8))
+  print("refresh_vm_oracles: " .. c.inputs .. " inputs (" .. (c.exit0 + c.exit1) .. " console: " .. c.exit0 .. " exit 0, " .. c.exit1 .. " exit 1; " .. c.dumps .. " dumps, " .. c.dump_refused .. " refused, each " .. PRINTER_APP .. "'s too; " .. c.counted .. " counted on both schedules; " .. c.logs .. " canvas logs, each its golden; " .. c.rails .. " rails), " .. c.files .. " files under " .. PROGRAMS .. ", from roc-js-interpreter " .. sub(commit, 1, 8))
   return nil
 end
 

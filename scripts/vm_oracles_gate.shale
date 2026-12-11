@@ -33,6 +33,11 @@
 --   `middle-digest`; once the middle has been refreshed alone (the staggered
 --   policy allows it), a strip that differs is a WARN naming the stale copy.
 --
+-- - bytecode printer: oracles/roc/BytecodeDump.roc and BytecodeLines.roc
+--   are the files the MANIFEST's `bytecode-printer <file> <git hash>` lines
+--   name, which the refresh held to js-dump on every console input, so the
+--   printer the port's is transpiled from agrees with the `.dump` oracles.
+--
 -- Then the freshness lines, which never fail: whether a watched file (the
 -- MANIFEST's: js/roc, roc-version) or a source differs between the
 -- MANIFEST's commit and roc-js-interpreter's local master; and whether the
@@ -296,10 +301,30 @@ function freshness()
   return nil
 end
 
+-- The bytecode printer (oracles/roc) is the one the refresh held to js-dump.
+function check_bytecode_printer()
+  local named = {}
+  for l in lines(read(MANIFEST)) do
+    local parts = split(l, "\t")
+    if parts[1] == "bytecode-printer" and #parts == 3 then named[parts[2]] = parts[3] end
+  end
+  for f in {"oracles/roc/BytecodeDump.roc", "oracles/roc/BytecodeLines.roc"} do
+    if not has_key(named, f) then fail(WHO .. ": " .. MANIFEST .. " has no bytecode-printer line for " .. f .. ": run scripts/refresh_vm_oracles.shale") end
+    local r = must(run({"git", "hash-object", "--no-filters", f}, {timeout_ms = 10000, tail = 2}))
+    if trim(r.out) ~= named[f] then
+      fail(WHO .. ": 3 vm bytecode printer: " .. f .. " differs from the one the refresh held to js-dump (" .. MANIFEST .. "'s bytecode-printer line): run scripts/refresh_vm_oracles.shale")
+    end
+  end
+  if #keys(named) ~= 2 then fail(WHO .. ": " .. MANIFEST .. " names " .. #keys(named) .. " bytecode-printer files, not 2") end
+  print("ok   3 vm bytecode printer: oracles/roc/BytecodeDump.roc and BytecodeLines.roc printed every console input's .dump at the refresh")
+  return nil
+end
+
 check_digest()
 check_counts()
 check_refusals()
 check_playground()
 check_extras()
 check_strips()
+check_bytecode_printer()
 freshness()
