@@ -143,3 +143,17 @@ let merge_run ~cut_over ~name_own (modules : (roc_module * Checked_types.index) 
   in
   List.iter (fun (_, index) -> rename_checked merges index) modules;
   (merged, merges)
+
+(* The declared types [m] sees (Equality.visible_to), and with them the
+   owner of each union merged out of a module [m] imports: KavaOwnershipTypes.Hold
+   is KavaChecks.parameter_hold, so KavaOwnershipScopes, which imports
+   KavaOwnershipTypes but not KavaChecks, sees parameter_hold, and its
+   `{ name, hold: Shared }` meets it instead of naming the shape again. *)
+let visible_with_owners merges (m : roc_module) (declared : Equality.declared list) =
+  let seen = Equality.visible_to m declared in
+  let owners =
+    List.filter_map
+      (fun merge -> if List.mem (Cut_over_shapes.module_of merge.merged) m.imports then Some merge.owner else None)
+      merges
+  in
+  seen @ List.filter (fun (d : Equality.declared) -> List.mem d.qualified owners && not (List.memq d seen)) declared

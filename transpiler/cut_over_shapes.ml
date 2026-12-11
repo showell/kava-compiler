@@ -15,7 +15,7 @@
      cut-over module is OCaml's option in the hand code (`catch_clause
      option`), as options.ml would have made it: Options.decide takes it
      as one. Every such line is checked: [unused] names one whose module
-     the run doesn't hold, and main.ml ([option_lines_unmet]) stops a run
+     the Roc source has nowhere, and main.ml ([option_lines_unmet]) stops a run
      where a line names no type its module declares or names, or, in a
      cut-over module, no option-shaped union. A line of a module the run
      translates is inert: that module's options follow options.ml's rule. *)
@@ -63,16 +63,26 @@ let read path =
     empty (Tool_output.read_lines path)
 
 (* The lines that name a type the run doesn't declare, or fields a holder
-   doesn't have: each a no-op, which main.ml stops on. [declared] is each
-   declared record or type of the run, before the renames, with its fields. *)
-let unused t ~modules ~(declared : (string * string list) list) =
+   doesn't have: each a no-op, which main.ml stops on. [modules] are the
+   run's; [source_modules] every Roc module of the source tree the run's
+   files are in. A line of a source module the run doesn't hold (U3's, in a
+   U1+U2 run) is inert, an `is option` line or an identity alike; a line of
+   a module the source has nowhere (`Asst.handler`, a typo) is reported.
+   [declared] is each declared record or type of the run, before the
+   renames, with its fields. *)
+let unused t ~modules ~source_modules ~(declared : (string * string list) list) =
   let has name = List.mem_assoc name declared in
+  let is_in_run q = List.mem (module_of_line q) modules in
+  let is_in_source q = is_in_run q || List.mem (module_of_line q) source_modules in
+  let is_inert q = is_in_source q && not (is_in_run q) in
   List.filter_map
-    (fun q -> if List.mem (module_of_line q) modules then None else Some (q ^ " is option"))
+    (fun q -> if is_in_source q then None else Some (q ^ " is option"))
     t.option_unions
   @
   List.filter_map
-    (fun i -> if has i.roc_type && has i.cut_over_type then None else Some (i.roc_type ^ " is " ^ i.cut_over_type))
+    (fun i ->
+        if is_inert i.roc_type || (has i.roc_type && has i.cut_over_type) then None
+        else Some (i.roc_type ^ " is " ^ i.cut_over_type))
     t.identities
   @ List.filter_map
       (fun g ->
@@ -254,15 +264,47 @@ let declares_type text name =
         match after name rest with Some tail -> String.trim tail = "" || (String.trim tail).[0] = '=' | None -> false))
     (String.split_on_char '\n' text)
 
-(* The cut-over modules whose named types must still be declared (main.ml
-   checks them with [declares_type]): those a target imports, directly or
-   through another module, since generated code can name only those types.
-   [imports_of] gives a module's imports. A cut-over module no target
-   imports (the parser, for Resolve) is free to drop or rename its own. *)
-let checked_modules ~imports_of ~cut_over ~targets =
-  let rec imported_from seen = function
-    | [] -> seen
-    | name :: rest -> if List.mem name seen then imported_from seen rest else imported_from (name :: seen) (imports_of name @ rest)
+(* The types generated code can name, each qualified (`Ast.Program`): those
+   [roots] name, each root a type and the module it is written in, and every
+   type the declaration of one of them names in turn, to a fixed point.
+   [declaration_of] gives a qualified type's module and definition. The
+   roots are the targets' own declarations and annotations and the
+   annotations of the cut-over functions they call (main.ml), so only those
+   of a cut-over module's types must still be declared by its hand OCaml
+   ([declares_type]): a type the run names inside the parser's own functions
+   (Parser.assigning_error), which U3 reaches through `Parser.program_of`,
+   is no type U3's code can write. The roots are top-level annotations
+   only: an inner `x : Ast.Foo` in a target's body is none, so a hand
+   module that lacks Ast.Foo fails as an OCaml build error, not as
+   main.exe's early, named one. *)
+let nameable_types ~declaration_of (roots : (string * type_expression) list) =
+  let seen = Hashtbl.create 64 in
+  let order = ref [] in
+  let rec visit ~module_name (t : type_expression) =
+    let visit_all = List.iter (visit ~module_name) in
+    let name n =
+      let q = Equality.qualify ~module_name n in
+      if String.contains q '.' && not (Hashtbl.mem seen q) then begin
+        Hashtbl.replace seen q ();
+        order := q :: !order;
+        match declaration_of q with Some (m, definition) -> visit ~module_name:m definition | None -> ()
+      end
+    in
+    match t.shape with
+    | Type_name n -> name n
+    | Type_apply { constructor; arguments } ->
+      name constructor;
+      visit_all arguments
+    | Type_function { parameters; result } -> visit_all (parameters @ [ result ])
+    | Type_record fields -> visit_all (List.map (fun (f : record_field_type) -> f.field_type) fields)
+    | Type_tag_union tags -> visit_all (List.concat_map (fun (g : tag_type) -> g.payload_types) tags)
+    | Type_tuple items -> visit_all items
+    | Type_variable _ | Unread_type _ -> ()
   in
-  let imported = imported_from [] (List.concat_map imports_of targets) in
-  List.filter (fun name -> List.mem name imported) cut_over
+  List.iter (fun (module_name, t) -> visit ~module_name t) roots;
+  List.rev !order
+
+(* Whether generated code can name a declared type of [module_name]: any of
+   a module the run translates, and of a cut-over one only those
+   [nameable_types] gives. *)
+let is_nameable ~cut_over ~nameable module_name qualified = (not (List.mem module_name cut_over)) || List.mem qualified nameable

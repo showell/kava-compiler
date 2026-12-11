@@ -54,7 +54,7 @@ else (begin
 let signature = ({ site = (met : written_signature).site; parameters = (Rlist.map ((met : written_signature).parameters) ((fun parameter ->
 ({ name = (match (parameter : Kava_checks.parameter).name with
 | Kava_checks.Named (word) -> (word)
-| Kava_checks.Patterned -> ("")); shape = (parameter : Kava_checks.parameter).shape; rest = (parameter : Kava_checks.parameter).rest } : Kava_state.typed_function_parameters)))); result = (match (met : written_signature).result with
+| Kava_checks.Patterned -> ("")); shape = (parameter : Kava_checks.parameter).shape; rest = (parameter : Kava_checks.parameter).rest } : Kava_state.typed_parameter)))); result = (match (met : written_signature).result with
 | Kava_checks.Typed (shape, text, _) -> (Kava_state.Typed (shape, text))
 | Kava_checks.Void -> (Kava_state.Void)
 | Kava_checks.Untyped -> (Kava_state.Untyped)) } : Kava_state.typed_function) in

@@ -38,6 +38,7 @@
 2	loose-fields	KavaState.Use holds Lexer.TokenPlace's fields (column, line) flat
 2	loose-fields	KavaState.State holds KavaState.Source's fields (contracts, file, src, tokens) flat
 2	loose-fields	KavaState.State holds KavaState.with_edits_argument's fields (checked_edits, strip_edits) flat
+2	loose-fields	KavaState.TypedParameter holds KavaState.contracted_parameters's fields (name, shape) flat
 2	loose-fields	KavaState.LoopBody holds KavaState.Stretch's fields (first, past) flat
 2	loose-fields	KavaState.TypedBody holds KavaState.Stretch's fields (first, past) flat
 2	loose-fields	KavaState.Claim holds Lexer.TokenPlace's fields (column, line) flat
@@ -45,7 +46,6 @@
 2	loose-fields	KavaState.state_typed_names holds KavaState.state_typed_parameters's fields (index, shape) flat
 2	loose-fields	KavaState.state_typed_names holds KavaReaderAnnotations.annotation_result's fields (shape, text) flat
 2	loose-fields	KavaState.state_typed_fields holds KavaState.state_typed_parameters's fields (index, shape) flat
-2	loose-fields	KavaState.typed_function_parameters holds KavaState.contracted_parameters's fields (name, shape) flat
 2	loose-fields	KavaReaderFunctions.Costing holds KavaReaderGrammar.contract_head_result's fields (claims, contract, proves_result) flat
 2	loose-fields	KavaReaderFunctions.ProvedFunction holds KavaReaderFunctions.with_holds_argument's fields (parameters, site) flat
 2	loose-fields	KavaReaderClaims.Carrying holds KavaState.Stretch's fields (first, past) flat

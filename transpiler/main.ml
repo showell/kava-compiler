@@ -82,9 +82,19 @@ let run ~flat_path ~types_path ~port_folder ~hand_folder ~roc_version ~out_folde
              top_level = List.filter_map (fun (d : Syntax.definition) -> Option.map (fun s -> (last_part d.definition_name, s)) d.definition_span) m.definitions;
            })
        as_read);
+  (* Every Roc module of the source tree: each `.roc` file in a folder the
+     run's files are in (js/roc, kava/roc), by its module name. *)
+  let source_modules =
+    List.concat_map
+      (fun folder ->
+        List.filter_map
+          (fun file -> if Filename.check_suffix file ".roc" then Some (Filename.chop_suffix file ".roc") else None)
+          (Array.to_list (Sys.readdir folder)))
+      (List.sort_uniq compare (List.map (fun (f : Flat_tree.file) -> Filename.dirname f.path) tree.files))
+  in
   (* A table line that names no declared type or field is a no-op: stop. *)
   (match
-     Cut_over_shapes.unused shapes
+     Cut_over_shapes.unused shapes ~source_modules
        ~modules:(List.map (fun (_, (m : Syntax.roc_module), _) -> m.module_name) as_read)
        ~declared:
          (List.concat_map
@@ -132,7 +142,9 @@ let run ~flat_path ~types_path ~port_folder ~hand_folder ~roc_version ~out_folde
         in
         (* A module names only its own types and those of modules it imports:
            ownership follows the import order, so no module comes to depend
-           on one that depends on it. *)
+           on one that depends on it. Its local records (below) also see the
+           owners of the merged unions it imports, which are earlier in the
+           run, so they make no cycle either. *)
         let named_module, named, ambiguous =
           Anonymous_types.name_types ~declared:(visible whole declared) names { whole with definitions = reached }
         in
@@ -155,7 +167,7 @@ let run ~flat_path ~types_path ~port_folder ~hand_folder ~roc_version ~out_folde
       (fun (path, whole, (named_module : Syntax.roc_module), named, ambiguous, reached, unreachable, refusals, index) ->
         let own_aliases m = List.map snd (Translate.record_aliases m) in
         let local_records =
-          Local_records.name_types names ~types:index ~declared:(visible named_module !declared_so_far)
+          Local_records.name_types names ~types:index ~declared:(Duplicate_unions.visible_with_owners merges named_module !declared_so_far)
             ~known_shapes:
               (* Every module's records as named so far: declared, and named
                  from fields and annotations (KavaState's
@@ -188,35 +200,94 @@ let run ~flat_path ~types_path ~port_folder ~hand_folder ~roc_version ~out_folde
         prepared pruned,
       dead_tags )
   in
-  (* A type the run names in a cut-over module that a target imports must
-     still be declared by that module's hand-owned OCaml, under the name
-     names.txt gives it (Cut_over_shapes.checked_modules says which). *)
-  let imports_of name =
-    match List.find_opt (fun (_, (m : Syntax.roc_module), _, _) -> m.module_name = name) read with Some (_, m, _, _) -> m.imports | None -> []
+  (* A type the run names in a cut-over module that generated code can name
+     must still be declared by that module's hand-owned OCaml, under the name
+     names.txt gives it (Cut_over_shapes.nameable_types says which: those the
+     targets' types and annotations reach, and the annotations of the
+     cut-over functions they call). *)
+  let nameable =
+    let final_of name =
+      List.find_map (fun (_, _, (final : Syntax.roc_module), _, _, _, _, _, _) -> if final.module_name = name then Some final else None) prepared
+    in
+    let declaration_of qualified =
+      let m = Cut_over_shapes.module_of qualified in
+      let base = String.sub qualified (String.length m + 1) (String.length qualified - String.length m - 1) in
+      Option.bind (final_of m) (fun (final : Syntax.roc_module) ->
+          List.find_map
+            (fun (d : Syntax.type_declaration) -> if d.type_name = base then Some (m, d.definition) else None)
+            final.type_declarations)
+    in
+    let annotation_of (module_name, name) =
+      Option.bind (final_of module_name) (fun (final : Syntax.roc_module) ->
+          List.find_map
+            (fun (d : Syntax.definition) -> if d.definition_name = name then Option.map (fun a -> (module_name, a)) d.annotation else None)
+            final.definitions)
+    in
+    let roots =
+      List.concat_map
+        (fun (l : Reachability.layer_module) ->
+          if not (List.mem l.roc_module.module_name targets) then []
+          else
+            match final_of l.roc_module.module_name with
+            | None -> []
+            | Some final ->
+              List.map (fun (d : Syntax.type_declaration) -> (final.module_name, d.definition)) final.type_declarations
+              @ List.filter_map (fun (d : Syntax.definition) -> Option.map (fun a -> (final.module_name, a)) d.annotation) final.definitions
+              @ List.filter_map annotation_of
+                  (List.concat_map
+                     (fun (d : Syntax.definition) ->
+                       if is_reachable l.roc_module.module_name d.definition_name then
+                         List.filter (fun (m, _) -> List.mem m cut_over) (Reachability.edges layer l d)
+                       else [])
+                     l.roc_module.definitions))
+        layer
+    in
+    Cut_over_shapes.nameable_types ~declaration_of roots
   in
-  let checked = Cut_over_shapes.checked_modules ~imports_of ~cut_over ~targets in
-  List.iter
-    (fun (_, (whole : Syntax.roc_module), _, named, _, _, _, _, _) ->
-      if List.mem whole.module_name checked then begin
-        let path = Filename.concat hand_folder (Names.snake_case whole.module_name ^ ".ml") in
-        if not (Sys.file_exists path) then Tool_output.malformed "%s is a cut-over module with no %s" whole.module_name path;
-        let text = In_channel.with_open_bin path In_channel.input_all in
-        List.iter
-          (fun (d : Syntax.type_declaration) ->
-            let ocaml = Names.type_name names d.type_name in
-            (* An option in the hand code (port/cut_over_shapes.txt) is no declared type. *)
-            if not (List.mem (whole.module_name ^ "." ^ d.type_name) shapes.Cut_over_shapes.option_unions) && not (Cut_over_shapes.declares_type text ocaml) then
-              Tool_output.malformed "%s.%s (named for %s) is named %s, which %s does not declare: rename it there, or give port/names.txt its new name"
-                whole.module_name d.type_name (Option.value d.named_for ~default:"a place") ocaml path)
-          named
-      end)
-    prepared;
+  let undeclared =
+    List.concat_map
+      (fun (_, (whole : Syntax.roc_module), _, named, _, _, _, _, _) ->
+        (* An option in the hand code (port/cut_over_shapes.txt) is no declared type. *)
+        let to_check =
+          List.filter
+            (fun (d : Syntax.type_declaration) ->
+              let qualified = whole.module_name ^ "." ^ d.type_name in
+              List.mem qualified nameable && not (List.mem qualified shapes.Cut_over_shapes.option_unions))
+            named
+        in
+        if not (List.mem whole.module_name cut_over) || to_check = [] then []
+        else begin
+          let path = Filename.concat hand_folder (Names.snake_case whole.module_name ^ ".ml") in
+          if not (Sys.file_exists path) then Tool_output.malformed "%s is a cut-over module with no %s" whole.module_name path;
+          let text = In_channel.with_open_bin path In_channel.input_all in
+          List.filter_map
+            (fun (d : Syntax.type_declaration) ->
+              let ocaml = Names.type_name names d.type_name in
+              if Cut_over_shapes.declares_type text ocaml then None
+              else
+                Some
+                  (Printf.sprintf "%s.%s (named for %s) is named %s, which %s does not declare" whole.module_name d.type_name
+                     (Option.value d.named_for ~default:"a place") ocaml path))
+            to_check
+        end)
+      prepared
+  in
+  if undeclared <> [] then
+    Tool_output.malformed "types the run names in cut-over modules that their hand OCaml no longer declares (rename each there, or give port/names.txt its new name):\n  %s"
+      (String.concat "\n  " undeclared);
   (* The run's declared types, each anonymous one named: one list everywhere. *)
   let declared =
     Equality.declared_types
       (List.map (fun (_, _, (final : Syntax.roc_module), _, _, _, _, _, _) -> final) prepared)
   in
   let finals = List.map (fun (_, _, final, _, _, _, _, _, _) -> final) prepared in
+  (* The declared types translation may choose among (a tag's union, a
+     record literal's type): a type named inside a cut-over module's own
+     code, which no generated code can name (Parser.label_name, met through
+     Parser.program_of), is none of them. *)
+  let nameable_declared =
+    List.filter (fun (d : Equality.declared) -> Cut_over_shapes.is_nameable ~cut_over ~nameable d.module_name d.qualified) declared
+  in
   (* Generalized local lambdas (generalized_lambdas.ml): typed from their
      reads, into each module's checked types, before anything translates;
      then each annotated definition's open unions closed by its annotation
@@ -320,16 +391,17 @@ let run ~flat_path ~types_path ~port_folder ~hand_folder ~roc_version ~out_folde
         List.filter_map
           (fun (d : Equality.declared) ->
             match d.declaration.definition.shape with
-            | Syntax.Type_tag_union tags -> Some (d.qualified, List.sort compare (List.map (fun (t : Syntax.tag_type) -> t.tag_name) tags))
+            | Syntax.Type_tag_union tags ->
+              Some (d.qualified, List.sort compare (List.map (fun (t : Syntax.tag_type) -> t.tag_name) tags))
             | _ -> None)
-          declared;
+          nameable_declared;
       is_printer = List.mem final.module_name printers;
       alias_parameters = List.map (fun (d : Syntax.type_declaration) -> (d.type_name, List.length d.type_parameters)) final.type_declarations;
       pairs;
       uses_let_star = false;
       cut_over;
       cut_over_shapes = shapes;
-      equality_declared = declared;
+      equality_declared = nameable_declared;
       equality_wanted = [];
       structural_types = structural;
       builders;

@@ -223,6 +223,7 @@ let number_tests () =
   check "F64 comparisons" (F64.is_lt (-1.0) 0.0 && F64.is_gt 1.0 0.0 && F64.is_lte 0.0 (-0.0) && F64.is_gte 0.0 0.0);
   check "F64.is_nan" (F64.is_nan Float.nan && not (F64.is_nan 1.0));
   check "F64.is_infinite" (F64.is_infinite Float.infinity && F64.is_infinite Float.neg_infinity && not (F64.is_infinite Float.nan));
+  check "F64.div_trunc_by, toward zero (Builtin.roc's examples)" (F64.div_trunc_by 7.5 2.0 = 3.0 && F64.div_trunc_by (-7.5) 2.0 = -3.0 && F64.div_trunc_by 3.0 1.0 = 3.0);
   check "F64.div_floor_by" (F64.div_floor_by 7.5 2.0 = 3.0 && F64.div_floor_by (-7.5) 2.0 = -4.0 && F64.div_floor_by 3.0 1.0 = 3.0);
   (* F64.to_str, held to the pinned Roc's answers. *)
   List.iter
@@ -319,6 +320,9 @@ let str_tests () =
       ([ 0xED; 0x9F; 0xBF ], Ok "\xed\x9f\xbf");
       ([ 0xF4; 0x8F; 0xBF; 0xBF ], Ok "\xf4\x8f\xbf\xbf");
       ([], Ok "") ];
+  let five = Rlist.of_list [ 1; 2; 3; 4; 5 ] in
+  check "Rlist.first_items: n of them, or all when fewer" (Rlist.first_items five 3 = [ 1; 2; 3 ] && Rlist.first_items five 9 = [ 1; 2; 3; 4; 5 ] && Rlist.first_items Rlist.empty 2 = []);
+  check "Str.is_empty" (Rstr.is_empty "" && not (Rstr.is_empty " "));
   check "Str.count_utf8_bytes" (Rstr.count_utf8_bytes "A\xe2\x82\xac" = 4 && Rstr.count_utf8_bytes "" = 0);
   (* Str.split_first, held to the pinned Roc's answers. *)
   check "Str.split_first" (Rstr.split_first "a.b.c" "." = Ok { Rstr.before = "a"; after = "b.c" });
@@ -347,6 +351,8 @@ let collection_tests () =
   check "Dict.insert replaces" (Rdict.get (Rdict.insert d "x" 9) "x" = Ok 9);
   check "Dict.insert leaves the old dict" (Rdict.get d "x" = Ok 0);
   check "Dict.contains" (Rdict.contains d "y" && not (Rdict.contains d "z"));
+  let keyed = List.fold_left (fun t i -> Rdict.insert t (i mod 7, i) i) Rdict.empty (List.init 100 Fun.id) in
+  check "Dict keyed by a pair of whole numbers, many entries" (List.for_all (fun i -> Rdict.get keyed (i mod 7, i) = Ok i) (List.init 100 Fun.id) && Rdict.get keyed (0, 1) = Error Rdict.Key_not_found);
   let s = Rset.from_list (Rlist.of_list [ "a"; "b"; "a" ]) in
   check "Set.from_list, contains" (Rset.contains s "a" && Rset.contains s "b" && not (Rset.contains s "c"));
   check "Set.empty" (not (Rset.contains Rset.empty "a"));

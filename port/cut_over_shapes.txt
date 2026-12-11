@@ -13,3 +13,5 @@ Ast.handler is option
 Ast.finalizer is option
 Ast.catch_binding is option
 Ast.case_test is option
+# kava's ownership place is the lexer's source position.
+KavaOwnershipTypes.Place is Lexer.TokenPlace

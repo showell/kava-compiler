@@ -99,6 +99,12 @@ let iter t f =
 
 (* The items as an OCaml list, in order: what a match of list patterns
    (`[word, "length"]`) reads, as OCaml's `[word; "length"]`. *)
+(* The first [n] items (all of them when there are fewer), as an OCaml
+   list: [n] reads, whatever the length. A match of list patterns reads
+   one more item than its longest pattern holds (translate.ml's
+   match_patterns), never the whole list. *)
+let first_items t n = List.init (min n t.count) (fun i -> unsafe_get t i)
+
 let to_list t =
   let rec from i acc = if i < 0 then acc else from (i - 1) (unsafe_get t i :: acc) in
   from (t.count - 1) []

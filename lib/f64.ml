@@ -15,6 +15,8 @@ let is_gte (a : t) b = a >= b
 let is_nan (a : t) = Float.is_nan a
 let is_infinite (a : t) = classify_float a = FP_infinite
 let div_floor_by (a : t) b = Float.floor (a /. b)
+(* `trunc(a / b)`: toward zero (Builtin.roc's examples: 7.5 by 2.0 is 3, -7.5 by 2.0 is -3). *)
+let div_trunc_by (a : t) b = Float.trunc (a /. b)
 
 (* The shortest digits that read back as [x] (positive, finite, not 0), with
    no trailing zeros, and the exponent [e] of the first: x is d.ddd x 10^e. *)

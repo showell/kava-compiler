@@ -4,6 +4,7 @@
 -- From the repository's root:
 --
 --   shale scripts/probe_kava.shale            U1+U2, the base and the reader
+--   ... unit=u3                               U3, ownership (with U1+U2 below it)
 --   ... roc_types=P                           with another roc-types (docs/GATES.md, "Another roc-types")
 --   ... source=P                              another roc-js-interpreter checkout (a Roc lift under review)
 --
@@ -19,17 +20,23 @@
 
 const WHO = "scripts/probe_kava.shale"
 const CHECKOUT = "probe" .. re_replace(real("."), "[^A-Za-z0-9]+", "-")
--- One unit for now; the next unit's lane adds its row (its modules, all of
--- the units below it, and its entry points).
+-- One row a unit: its modules with all of the units below it, and its
+-- entry points; the next unit's lane adds its row.
 -- KavaTokens is written by hand (compiler/kava_tokens.ml), context to the run.
-const UNIT_MODULES = "Edits,KavaTypes,KavaChecks,KavaCostSize,KavaCoercions,KavaTypingSyntax,KavaState,KavaReaderSyntax,KavaTypingAliases,KavaReaderAnnotations,KavaReaderClaims,KavaReaderExpects,KavaReaderFunctions,KavaReaderHolds,KavaReaderUses,KavaReaderGrammar,KavaReader"
+const U12_MODULES = "Edits,KavaTypes,KavaChecks,KavaCostSize,KavaCoercions,KavaTypingSyntax,KavaState,KavaReaderSyntax,KavaTypingAliases,KavaReaderAnnotations,KavaReaderClaims,KavaReaderExpects,KavaReaderFunctions,KavaReaderHolds,KavaReaderUses,KavaReaderGrammar,KavaReader"
 -- The reader, and what kava's strip mode applies its edits with
 -- (KavaOutput.output_of): the end-to-end gate's (driver/compare_reader_strips.ml).
-const UNIT_ENTRIES = "KavaReader.program\nEdits.text_with\nKavaState.expect_statements\n"
+const U12_ENTRIES = "KavaReader.program\nEdits.text_with\nKavaState.expect_statements\n"
+const U3_MODULES = U12_MODULES .. ",KavaOwnershipTypes,KavaOwnershipPaths,KavaOwnershipNames,KavaOwnershipHolds,KavaOwnershipHandlings,KavaOwnershipScopes,KavaOwnershipWalk,KavaOwnership,KavaOwnershipExpects"
+const U3_ENTRIES = U12_ENTRIES .. "KavaOwnership.tree_of\nKavaOwnership.found_in\nKavaOwnershipExpects.expects_read_only\n"
+const UNIT = arg("unit", "u12")
+const UNIT_MODULES = (UNIT == "u3" and U3_MODULES) or U12_MODULES
+const UNIT_ENTRIES = (UNIT == "u3" and U3_ENTRIES) or U12_ENTRIES
 const ROC_TYPES = arg("roc_types", "")
 const SOURCE = arg("source", "")
 
 function main()
+  if UNIT ~= "u12" and UNIT ~= "u3" then fail(WHO .. ": unit is u12 or u3, not " .. UNIT) end
   mkdir("build:scratch/probe-kava")
   -- This checkout's earlier probes go first: one report a checkout.
   for name in ls("build:scratch/probe-kava") do

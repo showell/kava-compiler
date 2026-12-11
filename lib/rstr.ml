@@ -79,6 +79,7 @@ let from_utf8 bytes : (t, from_utf8_error) result =
   | Some bad -> Error (Bad_utf8 bad)
 
 let count_utf8_bytes (s : t) = String.length s
+let is_empty (s : t) = s = ""
 
 (* The first place [needle] occurs in [s] at or after [from]. *)
 let rec find s needle from =

@@ -1379,16 +1379,23 @@ let () =
      && Cut_over_shapes.group_of_fields table ~holder:"L.Token" [ "line" ] = None);
   check "a derived equality of a holder is caught" (Cut_over_shapes.holders_among table [ "L.Place"; "L.Fault" ] = [ "L.Fault" ]);
   let declared = [ ("L.Token", [ "kind"; "line"; "column" ]); ("L.Fault", [ "why"; "line"; "column" ]); ("L.Place", [ "line"; "column" ]) ] in
-  check "a table that names only declared types and fields has no unused line" (Cut_over_shapes.unused table ~modules:[ "L" ] ~declared = []);
+  check "a table that names only declared types and fields has no unused line" (Cut_over_shapes.unused table ~modules:[ "L" ] ~source_modules:[ "L" ] ~declared = []);
   check "a group naming a field its holder lacks is unused"
-    (Cut_over_shapes.unused table ~modules:[ "L" ] ~declared:[ ("L.Token", [ "kind"; "line" ]); ("L.Fault", [ "why"; "line"; "column" ]); ("L.Place", [ "line"; "column" ]) ] = [ "L.Token:line,column" ]);
+    (Cut_over_shapes.unused table ~modules:[ "L" ] ~source_modules:[ "L" ] ~declared:[ ("L.Token", [ "kind"; "line" ]); ("L.Fault", [ "why"; "line"; "column" ]); ("L.Place", [ "line"; "column" ]) ] = [ "L.Token:line,column" ]);
   let identity = { Cut_over_shapes.identities = [ { roc_type = "A.Where"; cut_over_type = "L.Place" } ]; groups = []; option_unions = [] } in
-  check "an identity naming an undeclared type is unused" (Cut_over_shapes.unused identity ~modules:[ "A"; "L" ] ~declared = [ "A.Where is L.Place" ]);
+  check "an identity naming an undeclared type is unused" (Cut_over_shapes.unused identity ~modules:[ "A"; "L" ] ~source_modules:[ "A"; "L" ] ~declared = [ "A.Where is L.Place" ]);
+  check "near miss: an identity of a source module the run doesn't hold is inert (U3's line in a U1+U2 run)"
+    (Cut_over_shapes.unused identity ~modules:[ "L" ] ~source_modules:[ "A"; "L" ] ~declared = []);
+  let typo_identity = { identity with identities = [ { roc_type = "Ab.Where"; cut_over_type = "L.Place" } ] } in
+  check "an identity of a module the source has nowhere (a typo) is unused"
+    (Cut_over_shapes.unused typo_identity ~modules:[ "L" ] ~source_modules:[ "A"; "L" ] ~declared = [ "Ab.Where is L.Place" ]);
   (* `is option` lines: each checked, none inert by accident. *)
   let options_table = { Cut_over_shapes.empty with option_unions = [ "Ast.handler" ] } in
   let typo_table = { Cut_over_shapes.empty with option_unions = [ "Asst.handler" ] } in
-  check "an `is option` line of a module the run holds is used" (Cut_over_shapes.unused options_table ~modules:[ "Ast" ] ~declared:[] = []);
-  check "a typo'd module (`Asst.handler is option`) is unused" (Cut_over_shapes.unused typo_table ~modules:[ "Ast" ] ~declared:[] = [ "Asst.handler is option" ]);
+  check "an `is option` line of a module the run holds is used" (Cut_over_shapes.unused options_table ~modules:[ "Ast" ] ~source_modules:[ "Ast" ] ~declared:[] = []);
+  check "near miss: one of a source module the run doesn't hold is inert, as an identity's is"
+    (Cut_over_shapes.unused options_table ~modules:[] ~source_modules:[ "Ast" ] ~declared:[] = []);
+  check "a typo'd module (`Asst.handler is option`) is unused" (Cut_over_shapes.unused typo_table ~modules:[ "Ast" ] ~source_modules:[ "Ast" ] ~declared:[] = [ "Asst.handler is option" ]);
   let unmet ?(named = [ "handler" ]) ?(option = true) ~cut_over table =
     Cut_over_shapes.option_lines_unmet table ~cut_over ~named_in:(fun m -> if m = "Ast" then named else []) ~is_option:(fun _ -> option)
   in
@@ -1496,10 +1503,21 @@ let () =
   check "the census finds loose fields" (List.mem ("loose-fields", "A.Token holds A.Place's fields (column, line) flat") kinds_found);
   check "a record of other types is no duplicate" (not (List.exists (fun (k, d) -> k = "duplicate-shape" && contains_text d "Span") kinds_found));
   (* Milestone 6's rules. *)
-  check "Dict(Str, U64) is int Rdict.t" (type_of (node (Type_apply { constructor = "Dict"; arguments = [ node (Type_name "Str"); u8 ] })) = Some "int Rdict.t");
-  check "Dict keyed by another type is refused"
+  let dict key = node (Type_apply { constructor = "Dict"; arguments = [ key; u8 ] }) in
+  check "Dict(Str, U8) is (Rstr.t, int) Rdict.t" (type_of (dict (node (Type_name "Str"))) = Some "(Rstr.t, int) Rdict.t");
+  check "a Dict keyed by a whole number is an Rdict" (type_of (dict u8) = Some "(int, int) Rdict.t");
+  let keyed_by key =
+    let e = { (environment ()) with equality_declared = census_declared @ Equality.declared_types [ module_with "A" [ record_decl "Ratio" [ ("value", "F64") ] ] ] } in
+    let text = Translate.type_text e (dict key) in
+    (text, kinds e)
+  in
+  check "a Dict keyed by a declared record of whole numbers is an Rdict"
+    (keyed_by (node (Type_name "A.Place")) = (Some "(A.place, int) Rdict.t", []));
+  check "near miss: one keyed by a record holding an F64 is refused"
+    (snd (keyed_by (node (Type_name "A.Ratio"))) = [ Refusal.Unknown_type "Dict" ]);
+  check "near miss: one keyed by an F64 is refused"
     (let e = environment () in
-     ignore (Translate.type_text e (node (Type_apply { constructor = "Dict"; arguments = [ u8; u8 ] })));
+     ignore (Translate.type_text e (dict (node (Type_name "F64"))));
      kinds e = [ Refusal.Unknown_type "Dict" ]);
   check "a written List(Dict(Str, U64)) reads as the checker would print it"
     (Translate.checked_of_written ~module_name:"M" (node (Type_apply { constructor = "List"; arguments = [ node (Type_apply { constructor = "Dict"; arguments = [ node (Type_name "Str"); node (Type_name "U64") ] }) ] }))
@@ -1665,14 +1683,39 @@ let () =
   check "a parameterized type is found" (Cut_over_shapes.declares_type ocaml "parsed");
   check "a type renamed by hand is refused" (not (Cut_over_shapes.declares_type ocaml "case_test"));
   check "a prefix of a declared name is no declaration" (not (Cut_over_shapes.declares_type ocaml "switch_case"));
-  (* Which cut-over modules are checked: those a target imports, directly or
-     through another, never one no target imports. *)
-  let imports_of = function "Resolve" -> [ "Ast"; "ScopeLayout" ] | "ScopeLayout" -> [ "Lexer" ] | "Parser" -> [ "Ast"; "ParserBasics" ] | _ -> [] in
-  let checked = Cut_over_shapes.checked_modules ~imports_of ~cut_over:[ "Ast"; "Lexer"; "Parser"; "ParserBasics" ] ~targets:[ "Resolve" ] in
-  check "a cut-over module a target imports is checked" (List.mem "Ast" checked);
-  check "one it imports through another is checked" (List.mem "Lexer" checked);
-  check "a cut-over module no target imports is not" (not (List.mem "Parser" checked));
-  check "nor one only it imports" (not (List.mem "ParserBasics" checked));
+  (* Which named types generated code can name: those the roots name, and
+     what their declarations name in turn; never a type only a cut-over
+     function's body names (Parser.assigning_error, reached through
+     Parser.program_of). *)
+  let declarations =
+    [ ("Ast.Program", ("Ast", node (Type_name "Block")));
+      ("Ast.Block", ("Ast", node (Type_record [ { field_name = "at"; field_type = node (Type_name "Lexer.TokenPlace") } ])));
+      ("Parser.assigning_error", ("Parser", node (Type_tag_union [ { tag_name = "NotAssignment"; payload_types = [] } ]))) ]
+  in
+  let nameable =
+    Cut_over_shapes.nameable_types ~declaration_of:(fun q -> List.assoc_opt q declarations)
+      [ ("K", node (Type_function { parameters = [ node (Type_name "Str") ]; result = node (Type_apply { constructor = "Try"; arguments = [ node (Type_name "Ast.Program"); node (Type_name "Lexer.Fault") ] }) })) ]
+  in
+  check "a type a root names is nameable" (List.mem "Ast.Program" nameable && List.mem "Lexer.Fault" nameable);
+  check "one its declaration names, through an unqualified own name, is too" (List.mem "Ast.Block" nameable && List.mem "Lexer.TokenPlace" nameable);
+  check "near miss: a type only a cut-over function's body names is not" (not (List.mem "Parser.assigning_error" nameable));
+  check "a builtin is no module's type" (not (List.mem "Str" nameable) && not (List.mem "K.Str" nameable));
+  (* A merged union's owner is seen wherever the merged one was imported. *)
+  let declared_union module_name type_name =
+    { Equality.qualified = module_name ^ "." ^ type_name; module_name;
+      declaration = { type_declaration_span = None; named_for = None; type_kind = Alias; type_name; type_parameters = [];
+                      definition = node (Type_tag_union [ { tag_name = "Shared"; payload_types = [] } ]) } }
+  in
+  let owner = declared_union "C" "parameter_hold" in
+  let importing imports = { module_name = "S"; type_declarations = []; definitions = []; expects = 0; imports } in
+  let merges = [ { Duplicate_unions.merged = "T.Hold"; owner = "C.parameter_hold" } ] in
+  check "a merged union's owner is visible to a module importing the merged one's module"
+    (List.memq owner (Duplicate_unions.visible_with_owners merges (importing [ "T" ]) [ owner ]));
+  check "near miss: not to one that doesn't" (not (List.memq owner (Duplicate_unions.visible_with_owners merges (importing [ "U" ]) [ owner ])));
+  let cut_over = [ "Ast"; "Parser" ] in
+  check "a cut-over union no generated code can name is no candidate" (not (Cut_over_shapes.is_nameable ~cut_over ~nameable "Parser" "Parser.assigning_error"));
+  check "near miss: a nameable cut-over type is one" (Cut_over_shapes.is_nameable ~cut_over ~nameable "Ast" "Ast.Block");
+  check "and any type of a translated module is one" (Cut_over_shapes.is_nameable ~cut_over ~nameable "K" "K.Unnamed");
   (* Totality (totality.ml): which functions never raise, each case beside
      its near miss. *)
   let call ?(qualifier = Some "M") name arguments = node (Call { callee = node (Variable { qualifier; base = name }); arguments }) in
@@ -3013,6 +3056,26 @@ let () =
   check "near miss: `{ .. }` alone stays unread" (List.length refused = 1);
   let _, refused = read_pattern (flat "p-record" [ named_field "hops"; flat ~attributes:[ ("name", "others"); ("rest", "true") ] "field" [] ]) in
   check "near miss: a named rest (`..others`) stays unread" (List.length refused = 1);
+  (* `Ok({})`: the empty record pattern is unit. *)
+  let empty, refused = read_pattern (flat "p-record" []) in
+  check "an empty record pattern is read as one of no field" (refused = [] && match empty.shape with Record_pattern [] -> true | _ -> false);
+  check "and written as unit, with no type to name"
+    (match Translate.pattern (environment ()) (node (Tag_pattern { tag = "Ok"; payloads = [ empty ] })) with Some text -> contains_text text "(())" | None -> false);
+  check "near miss: a record pattern with a field and no type is refused"
+    (let environment = environment () in
+     ignore (Translate.pattern environment (node (Record_pattern [ ("hops", node (Binding "hops")) ])));
+     kinds environment = [ Refusal.Pattern_parameter ]);
+  (* `crash why` as a statement: read as the statement's expression. *)
+  let crash_statement =
+    let refusals = Refusal.collector () in
+    (Reader.statement { Reader.refusals } (flat "s-crash" [ flat ~attributes:[ ("raw", "why") ] "e-ident" [] ]), Refusal.all refusals)
+  in
+  check "a crash statement is read as a crash expression's statement"
+    (match crash_statement with { shape = Expression_statement { shape = Crash { shape = Variable { base = "why"; _ }; _ }; _ }; _ }, [] -> true | _ -> false);
+  check "near miss: a statement of no rule stays unread"
+    (let refusals = Refusal.collector () in
+     ignore (Reader.statement { Reader.refusals } (flat "s-dbg" []));
+     List.length (Refusal.all refusals) = 1);
   (* List patterns (translate.ml's match_patterns): a match of list patterns
      and `_` matches the items as an OCaml list. *)
   let arm pattern body = { pattern; guard = None; body } in
@@ -3021,12 +3084,12 @@ let () =
   let one_word = node (List_pattern [ node (Binding "word") ]) in
   let word_length = node (List_pattern [ node (Binding "word"); node (String_pattern "length") ]) in
   let matched = text_of (list_match [ arm one_word (variable "word"); arm word_length (variable "word"); arm (node Wildcard) none_text ]) in
-  check "a match of list patterns matches the items as an OCaml list"
-    (contains_text matched "(match (Rlist.to_list parts) with" && contains_text matched "| [word] ->"
+  check "a match of list patterns matches the first items, one past the longest pattern, as an OCaml list"
+    (contains_text matched "(match (Rlist.first_items parts 3) with" && contains_text matched "| [word] ->"
     && contains_text matched "| [word; \"length\"] ->" && contains_text matched "| _ ->");
   check "near miss: a match of no list pattern matches the value itself"
     (let plain = text_of (list_match [ arm (node (Binding "word")) (variable "word") ]) in
-     contains_text plain "(match parts with" && not (contains_text plain "Rlist.to_list"));
+     contains_text plain "(match parts with" && not (contains_text plain "Rlist.first_items"));
   check "near miss: a list pattern beside a binding is refused"
     (refused_by (list_match [ arm one_word (variable "word"); arm (node (Binding "rest")) none_text ]) = [ Refusal.List_pattern_place ]);
   check "near miss: a list pattern inside a tag's is refused"
@@ -3035,5 +3098,79 @@ let () =
   let rest_read, refused = read_pattern (flat "p-list" [ flat ~attributes:[ ("raw", "a") ] "p-ident" []; flat "p-list-rest" [] ]) in
   check "near miss: a list pattern with a `..` rest stays unread"
     (List.length refused = 1 && match rest_read.shape with Unread_pattern _ -> true | _ -> false);
+  (* A `return` in a lambda: the lambda's own Early_return, of its result type. *)
+  let returning_lambda = node ~line:7 (Lambda { parameters = [ node (Binding "y") ]; body = node (Return_expression (variable "y")) }) in
+  let lambda_environment = environment ~types:[ (7, "U64 -> U64") ] () in
+  let lambda_text = Translate.expression lambda_environment returning_lambda in
+  check "a lambda with a `return` gets its own Early_return, of its result type"
+    (match lambda_text with
+     | Some t -> contains_text t "let exception Early_return of int in" && contains_text t "raise (Early_return (y))" && contains_text t "with Early_return value -> value"
+     | None -> false);
+  check "and the enclosing definition's handler state is put back" (not lambda_environment.current_definition.has_return);
+  check "near miss: one with no checked type is refused, its return having no type"
+    (refused_by (node (Lambda { parameters = [ node (Binding "y") ]; body = node (Return_expression (variable "y")) })) = [ Refusal.Lambda_result_untyped ]);
+  check "near miss: a lambda with no return has no handler"
+    (match Translate.expression (environment ~types:[ (7, "U64 -> U64") ] ()) (node ~line:7 (Lambda { parameters = [ node (Binding "y") ]; body = variable "y" })) with
+     | Some t -> not (contains_text t "Early_return")
+     | None -> false);
+  (* A `return` in a let's value (`v = match x { _ => return x }`): the
+     function's exception form, since no result position carries it. *)
+  let value_return result_position =
+    let matched = node (Match { scrutinee = variable "x"; branches = [ { pattern = node Wildcard; guard = None; body = node (Return_expression (variable "x")) } ] }) in
+    let body =
+      if result_position then matched
+      else node (Block [ node (Let { pattern = node (Binding "v"); bound = matched }); node (Expression_statement (variable "v")) ])
+    in
+    match Translate.definition (environment ()) (function_definition "f" "x" body) with Some (_, text) -> text | None -> "refused"
+  in
+  check "a return in a let's value takes the function's Early_return" (contains_text (value_return false) "let exception Early_return of");
+  check "near miss: one in the result position is its value, with no exception" (let t = value_return true in t <> "refused" && not (contains_text t "Early_return"));
+  (* A `?` in a lambda (`|x| f(x)?`): it raises the lambda's own
+     Early_return, never the enclosing function's. *)
+  let position_of ?(from = 0) haystack needle =
+    let n = String.length needle in
+    let rec at i = if i + n > String.length haystack then None else if String.sub haystack i n = needle then Some i else at (i + 1) in
+    at from
+  in
+  let occurrences haystack needle =
+    let n = String.length needle in
+    let rec at i count = if i + n > String.length haystack then count else at (i + 1) (if String.sub haystack i n = needle then count + 1 else count) in
+    at 0 0
+  in
+  (* Whether the lambda's `raise (Early_return (Error` sits between its own
+     `let exception` and its own `with Early_return`. *)
+  let raises_its_own text =
+    match position_of text "(fun x ->\nlet exception Early_return of" with
+    | None -> false
+    | Some handler -> (
+      match (position_of ~from:handler text "raise (Early_return (Error", position_of ~from:handler text "with Early_return") with
+      | Some raised, Some handled -> raised < handled
+      | _ -> false)
+  in
+  let f_of_x = node (Call { callee = variable "f"; arguments = [ variable "x" ] }) in
+  let trying_lambda tried = node ~line:8 (Lambda { parameters = [ node (Binding "x") ]; body = (if tried then node (Try_or_return f_of_x) else f_of_x) }) in
+  let lambda_types = [ (8, "U64 -> Try(U64, Str)") ] in
+  let tried_text = text_of ~types:lambda_types (trying_lambda true) in
+  check "a `?` in a lambda raises the lambda's own Early_return, inside its `let exception`" (raises_its_own tried_text);
+  check "near miss: a lambda of no `?` has no handler"
+    (let t = text_of ~types:lambda_types (trying_lambda false) in t <> "" && not (contains_text t "Early_return"));
+  (* The same lambda inside a function with its own Early_return (a
+     `return` in a let's value): two handlers, the lambda's innermost. *)
+  let in_returning_function tried =
+    let matched = node (Match { scrutinee = variable "x"; branches = [ { pattern = node Wildcard; guard = None; body = node (Return_expression (variable "x")) } ] }) in
+    let body =
+      node
+        (Block
+           [ node (Let { pattern = node (Binding "v"); bound = matched });
+             node (Let { pattern = node (Binding "h"); bound = trying_lambda tried });
+             node (Expression_statement (node (Call { callee = variable "h"; arguments = [ variable "v" ] }))) ])
+    in
+    match Translate.definition (environment ~types:lambda_types ()) (function_definition "g" "x" body) with Some (_, text) -> text | None -> "refused"
+  in
+  let nested = in_returning_function true in
+  check "a lambda's `?` inside a function with its own Early_return raises the innermost handler, the lambda's"
+    (occurrences nested "let exception Early_return of" = 2 && raises_its_own nested);
+  check "near miss: with no `?` in the lambda, the function's is the one handler"
+    (let t = in_returning_function false in t <> "refused" && occurrences t "let exception Early_return of" = 1);
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

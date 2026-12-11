@@ -39,6 +39,7 @@ type kind =
   | Interpolation_of_type of Checked_type.t option
   | Var_capture
   | Return_without_handler
+  | Lambda_result_untyped
   | Hoist_breaks_order
   | Unannotated_function
   | Reserved_name of string
@@ -103,6 +104,7 @@ let kind_text = function
   | Interpolation_of_type (Some t) -> "an interpolated value of type " ^ Checked_type.to_string t
   | Var_capture -> "a lambda that reads or assigns a `var` it doesn't declare"
   | Return_without_handler -> "a `return` or `?` outside a function's own body (in a lambda or a value)"
+  | Lambda_result_untyped -> "a lambda with a `return` or `?` whose result type has no written form, so its Early_return has no type"
   | Hoist_breaks_order ->
     "a `?` hoisted into a `let*` ahead of something to its left that may raise, assigns an outer var, or mentions a var the hoisted operands assign"
   | Reserved_name name -> "a Roc name generated code relies on: " ^ name
@@ -158,6 +160,7 @@ let needed = function
   | Interpolation_of_type _ -> "interpolation is of Strs only: a `to_str` in the Roc"
   | Var_capture -> "none: refused by design; rewrite the Roc so the lambda takes the value"
   | Return_without_handler -> "a Return exception for the lambda or value"
+  | Lambda_result_untyped -> "a checked result type for the lambda (an annotation on it or on what takes it)"
   | Hoist_breaks_order -> "the exception form, each `?` in place (the definition takes it by itself)"
   | Reserved_name _ -> "a rename in port/names.txt"
   | Var_in_pattern _ -> "a plain name in the pattern, assigned to the var after"

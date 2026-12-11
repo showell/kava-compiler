@@ -71,7 +71,7 @@ else (begin
 let holds = (Rlist.map ((met : with_holds_argument).parameters) ((fun parameter ->
 ({ name = (match (parameter : Kava_checks.parameter).name with
 | Kava_checks.Named (word) -> (word)
-| Kava_checks.Patterned -> ("")); hold = (parameter : Kava_checks.parameter).hold } : Kava_state.parameter_holds_holds)))) in
+| Kava_checks.Patterned -> ("")); hold = (parameter : Kava_checks.parameter).hold } : Kava_state.parameter_hold)))) in
 ({ (reader) with parameter_holds = (Rlist.append ((reader : Kava_state.state).parameter_holds) (({ site = (met : with_holds_argument).site; holds = holds } : Kava_state.parameter_holds))) } : Kava_state.state)
 end))
 end
