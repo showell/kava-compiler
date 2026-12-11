@@ -5,7 +5,7 @@
    to it.
 
    While recording ([start_recording], which the transpiler's main turns on), [emit]
-   writes a sentinel in place of the name, and [resolve] gives the text with
+   writes a sentinel in place of the name, and [splice_names] gives the text with
    each sentinel replaced by its spelling, beside each name's byte offset
    and provenance: the text is byte for byte what it would be unrecorded.
    Not recording (the unit tests, by default), [emit] gives the spelling. *)
@@ -92,7 +92,7 @@ type entry = { offset : int; spelling : string; provenance : t }
 
 (* The text with every sentinel replaced by its spelling, and the names'
    entries in order. *)
-let resolve text =
+let splice_names text =
   let out = Buffer.create (String.length text) in
   let entries = ref [] in
   let n = String.length text in

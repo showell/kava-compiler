@@ -287,7 +287,7 @@ let () =
           let m = { module_name = "M"; type_declarations = []; definitions = fixture.definitions; expects = 0; imports = [] } in
           (match Emit.module_text environment ~roc_name:(fixture.name ^ ".roc") ~fragments:[] m with
            | Some text ->
-             let text, entries = Provenance.resolve text in
+             let text, entries = Provenance.splice_names text in
              let text =
                match fixture.mutation with
                | None -> text

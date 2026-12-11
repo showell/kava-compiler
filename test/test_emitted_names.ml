@@ -75,7 +75,7 @@ let recorded_text body =
 
 (* The names of [text] in a value's place that the table doesn't record. *)
 let unrecorded text =
-  let text, entries = Provenance.resolve text in
+  let text, entries = Provenance.splice_names text in
   let offsets = List.map (fun (e : Provenance.entry) -> e.offset) entries in
   let missing = ref [] in
   (* Operators (`!`, `:=`, `^`) are Stdlib's, and no Roc name can bind one. *)

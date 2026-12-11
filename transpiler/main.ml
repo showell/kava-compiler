@@ -19,7 +19,7 @@ let words list = List.filter (fun w -> w <> "") (String.split_on_char ',' list)
    beside it the table of what each name stands for (Provenance): parser.ml
    and parser.names. *)
 let write_with_names out_path text =
-  let text, entries = Provenance.resolve text in
+  let text, entries = Provenance.splice_names text in
   Out_channel.with_open_bin out_path (fun channel -> Out_channel.output_string channel text);
   Out_channel.with_open_bin (Filename.remove_extension out_path ^ ".names") (fun channel ->
       Out_channel.output_string channel (Provenance.table_text entries))
