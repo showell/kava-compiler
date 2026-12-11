@@ -18,10 +18,14 @@
 -- for the exact entries of allowed() below, each with its reason: a text
 -- kava can't be given has only its test, and one is never raised. It
 -- fails when the fault makers it finds by what they do differ from
--- FAULT_MAKERS, or a FAULT_TEXTS function is gone (checked_makers). It
--- does not read a literal on the line after its call, nor `what`
--- fragments (name_here's, after_part's), which are parts of one declared
--- text, not texts. It fails
+-- FAULT_MAKERS, or a FAULT_TEXTS function is gone (checked_makers). A
+-- literal on the line after its call, or a `^` joining one from the next
+-- line, is read as on one line (message_pattern says where code between
+-- ends). Its limit: a fragment a function joins into its text (name_here's
+-- and after_part's `what` and after_part's `close`, expression_list's
+-- ~what) is code between, `.*`; each call's fragment literal ("a
+-- parameter's name") is read as no text, and the oracles are not asked
+-- to hold each fragment's whole text, only one of the function's. It fails
 -- on a text with neither, on an allowed entry no declared text matches any
 -- more (or that an oracle now holds), on no text found, and on any stop.
 -- It prints `ok   3 fault texts: ...` with its counts, or each finding and
@@ -43,6 +47,13 @@ const FAULT_MAKERS = {"lexer.ml fault_at", "parser_basics.ml fault_here", "parse
 -- A call's arguments before its text: names, labels, and parenthesized
 -- expressions holding no parenthesis.
 const CALL_ARGUMENTS = "(?: (?:~?[A-Za-z_][\\w.']*|\\([^()]*\\)))*"
+
+-- What follows a call's last argument: a `)`, the text's end, `in` or `;`,
+-- or a line's end when the next line starts with none of an argument's
+-- first characters (it starts with `|`, `]`, `}`, `,`, `then`, `else`,
+-- `with`, `and`, `end`, `done` or `let`), so a call that goes on to its
+-- next line passes no argument at that line's end.
+const ARGUMENTS_END = "(?:\\s*\\)|\\s*$|\\s+in\\b|\\s*;|[ \\t]*\\n\\s*(?:[|\\]},]|(?:then|else|with|and|end|done|let)\\b))"
 
 -- Declared texts with no oracle, by their pattern: "test only" (the test
 -- holds it) or "never" (nothing raises it), each with why. Exact entries.
@@ -70,8 +81,11 @@ function quoted(text)
 end
 
 -- The fault text that starts with the literal at [at] (just past its
--- opening quote) on [l], as a pattern: each literal after it that a `^`
--- joins on, the code between as `.*`.
+-- opening quote) in [l], the literal's line and the lines after it, as a
+-- pattern: each literal after it that a `^` joins on, on its line or a
+-- later one, the code between as `.*`. Code between ends at a `)` closing
+-- more than it opened, a `^`, a `"`, or a line's end outside parentheses
+-- when the next line does not start with `^`.
 function message_pattern(l, at)
   local pieces = {}
   local i = at
@@ -100,6 +114,7 @@ function message_pattern(l, at)
             if depth == 0 then stop = true else depth = depth - 1 end
           elseif c == "^" and depth == 0 then stop = true
           elseif c == "\"" then stop = true
+          elseif c == "\n" and depth == 0 and re_find(sub(l, i + 1), "^[ \\t]*\\^") == nil then stop = true
           end
           if not stop then i = i + 1 end
         end
@@ -195,7 +210,7 @@ function fault_makers(all)
             for n in keys(names) do
               if found == nil then
                 local call = "\\b" .. quoted(n) .. CALL_ARGUMENTS .. " "
-                if re_find(b.body, call .. q .. "(?:\\s*\\)|\\s*$|[ \\t]*\\n|\\s+in\\b|\\s*;)") ~= nil then found = {extends = names[n]} end
+                if re_find(b.body, call .. q .. ARGUMENTS_END) ~= nil then found = {extends = names[n]} end
                 if found == nil and re_find(b.body, call .. "\\(" .. q .. " \\^") ~= nil then found = {extends = true} end
               end
             end
@@ -255,10 +270,12 @@ function declared_faults(triggers)
   local seen = {}
   local files = sort(lines(trim(must(run({"git", "ls-files", "compiler/*.ml"}, {timeout_ms = 10000, whole = 100000})).out)))
   for p in files do
-    local n = 0
+    local ls = lines(without_comments(read(p)))
     local current = ""
-    for l in lines(without_comments(read(p))) do
-      n = n + 1
+    -- The last line before this one that holds more than blanks.
+    local previous = ""
+    for n = 1, #ls do
+      local l = ls[n]
       local top = re_find(l, "^(?:let|and)(?: rec)? ([a-z_][A-Za-z0-9_']*)")
       if top ~= nil then current = top.groups[1] end
       local in_texts = false
@@ -274,6 +291,9 @@ function declared_faults(triggers)
         if c == "\"" then
           local m = re_find(sub(l, i + 1), "^((?:[^\"\\\\]|\\\\.)*)\"")
           local before = sub(l, 1, i - 1)
+          -- A literal that starts its line (after blanks and a `(`)
+          -- continues the line before: its call, `->` or `^` is there.
+          if re_find(before, "^\\s*\\(?\\s*$") ~= nil then before = previous .. " " .. trim(before) end
           local starts = false
           -- refuse_operator's text, say, gets the operator appended where
           -- it is raised: an extending maker's text matches by its start.
@@ -289,7 +309,7 @@ function declared_faults(triggers)
           -- A literal a `^` joins on is part of the one before it.
           if re_find(before, "\\^\\s*\\(?\\s*$") ~= nil then starts = false end
           if starts then
-            local pattern = message_pattern(l, i + 1)
+            local pattern = message_pattern(join(last(ls, #ls - n + 1), "\n"), i + 1)
             if not has_key(seen, pattern) then
               seen[pattern] = true
               push(found, {pattern = pattern, whole = whole, place = basename(p) .. ":" .. n})
@@ -302,6 +322,7 @@ function declared_faults(triggers)
           i = i + 1
         end
       end
+      if trim(l) ~= "" then previous = l end
     end
   end
   return found

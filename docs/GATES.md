@@ -134,9 +134,15 @@ FAULT_MAKERS must be that set exactly, and FAULT_TEXTS' functions (whose
 arms are texts) must each be defined in its file, so a rename or a new
 maker fails the gate instead of shrinking the inventory (planted: every
 `refuse_here` renamed `halt_here`, and a new `stop_here parser text`
-calling it; each failed, naming the function). Not read: a literal on
-the line after its maker's call, and `what` fragments (name_here's,
-after_part's), which are parts of one declared text. Each
+calling it; each failed, naming the function). A literal on the line
+after its maker's call, and a literal a `^` joins on from the next line,
+are read (planted: "a planted text" moved to the line after its
+`refuse_here state` failed as held by no oracle; "unsupported: tagged"
+`^` " templates" split over lines stayed one text). The limit, stated
+in the script: a fragment a function joins into its text (name_here's
+and after_part's `what`, after_part's `close`, expression_list's ~what)
+is `.*`, so each call's fragment literal is no text of its own and the
+oracles need hold only one of the function's whole texts. Each
 oracle line is given to exactly one declared text: the most specific one
 (the most literal characters) whose pattern matches the line whole, from
 its start to its end (refuse_operator's text, which gets the operator
