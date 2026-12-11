@@ -403,6 +403,18 @@ let fixtures =
                  (node (Call { callee = node (Tag "Err"); arguments = [ text "no" ] }));
                definition "both" (function_type [ type_name "U8" ] fault_try) [ "x" ]
                  (node (Call { callee = node (Tag "Ok"); arguments = [ own_call "h2" [ tried (own_call "fails" [ variable "x" ]); text "abcdefghijklmnopqrst" ] ] })) ]) ]);
+      (* A lambda's own vars (Var_capture refuses only vars declared outside
+         it): `step = |v| { var $at = v; while c { $at = g($at) }; $at }`,
+         called. *)
+      [ unpaired "lambda_own_var_clean" ~caught:false (fun () ->
+            [ f
+                (block
+                   [ bind "step"
+                       (node
+                          (Lambda
+                             { parameters = [ node (Binding "v") ];
+                               body = block [ var "$at" (variable "v"); while_loop (variable "c") [ set "$at" (call "g" [ variable "$at" ]) ]; value (variable "$at") ] }));
+                     value (call "step" [ variable "x" ]) ]) ]) ];
       (* File-level definitions, through the reader (file_level_reads). *)
       [ unpaired "reader_file_level_reads_clean" ~caught:false (fun () -> file_level_reads ~lambda_binder:"v");
         unpaired "reader_file_level_reads_caught" ~caught:true (fun () -> file_level_reads ~lambda_binder:"g") ] ]

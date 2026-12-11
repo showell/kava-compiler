@@ -156,6 +156,34 @@ let () =
                node (Expression_statement (variable var)) ]) }
   in
   check "a value: `var $y` beside `x` is not" (refused_definition (value_with_var "$y") = []);
+  (* Vars in a lambda: f = |x| { [var $n = x;] g = |y| <lambda body>; g(x) }. *)
+  let with_lambda ?(outer_var = false) lambda_body =
+    function_definition "f" "x"
+      (node
+         (Block
+            ((if outer_var then [ node (Var { variable = "$n"; initial = variable "x" }) ] else [])
+            @ [ node (Let { pattern = node (Binding "g"); bound = node (Lambda { parameters = [ node (Binding "y") ]; body = lambda_body }) });
+                node (Expression_statement (node (Call { callee = variable "g"; arguments = [ variable "x" ] }))) ])))
+  in
+  let own_var =
+    node
+      (Block
+         [ node (Var { variable = "$m"; initial = variable "y" });
+           node (Expression_statement (node (If { condition = node (Tag "True"); then_branch = node (Block [ node (Assign { variable = "$m"; assigned = variable "y" }) ]); else_branch = None })));
+           node (Expression_statement (variable "$m")) ])
+  in
+  check "a lambda that declares, assigns and reads its own var is translated" (refused_definition (with_lambda own_var) = []);
+  check "a lambda that reads a var declared outside it is refused (Var_capture)"
+    (List.mem Refusal.Var_capture (refused_definition (with_lambda ~outer_var:true (variable "$n"))));
+  check "a lambda that assigns a var declared outside it is refused (Var_capture)"
+    (List.mem Refusal.Var_capture
+       (refused_definition (with_lambda ~outer_var:true (node (Block [ node (Assign { variable = "$n"; assigned = variable "y" }); node (Expression_statement (variable "y")) ])))));
+  check "near miss: a lambda's own var under an outer var's name is refused as shadowing, not captured"
+    (let kinds =
+       refused_definition
+         (with_lambda ~outer_var:true (node (Block [ node (Var { variable = "$n"; initial = variable "y" }); node (Expression_statement (variable "$n")) ])))
+     in
+     List.mem (Refusal.Var_shadows_var "$n") kinds && not (List.mem Refusal.Var_capture kinds));
   (* A var renamed (port/names.txt) onto a name the function uses as a plain
      one: f = |x| { count = x; var $n = x; h($n); $n = g(count); $n }. *)
   let renamed_onto target =

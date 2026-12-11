@@ -12,8 +12,8 @@
    - A *counter* is a `var` whose every declaration in the function starts
      it at an integer literal of at most 2^31, and whose every assignment
      is the counter plus the literal 1. A var is local: no code outside the
-     function writes it, and a lambda can't (Var_capture), so these are all
-     its values.
+     function writes it, and a lambda writes only the vars it declares
+     itself (Var_capture), so these are all its values.
    - A *count addition* is `$x + 1` (or `1 + $x`) of a counter, anywhere
      in the function: its assignments, and reads such as an index's
      `$i + 1`.

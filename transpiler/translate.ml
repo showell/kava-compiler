@@ -765,6 +765,24 @@ let rec var_initials (e : expression) =
       statements
   | _ -> inside
 
+(* Every `var` a body assigns (`$x = e`), with each assignment. *)
+let rec vars_assigned (e : expression) =
+  match e.shape with
+  | Block statements ->
+    List.concat_map
+      (fun (s : statement) -> (match s.shape with Assign { variable; _ } -> [ variable ] | _ -> []) @ List.concat_map vars_assigned (statement_parts s))
+      statements
+  | _ -> List.concat_map vars_assigned (parts e)
+
+(* The `var`s a lambda's body reads or assigns but doesn't declare: what
+   Var_capture refuses. A lambda's own vars are its own (`is_function_in =
+   |first, end| { var $at = first ... }`); one declared under the name of a
+   var in scope outside it is name_resolution's Var_shadows_var. *)
+let captured_vars (body : expression) =
+  let own = List.map fst (var_initials body) in
+  let touched = List.filter_map (fun (n : name) -> if n.qualifier = None && is_var n.base then Some n.base else None) (Module_report.names_read body) @ vars_assigned body in
+  List.filter (fun v -> not (List.mem v own)) (List.sort_uniq compare touched)
+
 (* The type names an annotation mentions, qualified as written (`Ast.Where`). *)
 let rec annotation_type_names (t : type_expression) =
   match t.shape with
@@ -1475,8 +1493,7 @@ let rec expression environment (e : expression) : string option =
     let* branches = branches in
     Some (Printf.sprintf "(match %s with\n%s)" scrutinee (String.concat "\n" branches))
   | Lambda { parameters; body } ->
-    let captured = List.exists (fun (n : name) -> n.qualifier = None && is_var n.base) (Module_report.names_read body) in
-    if captured then refuse Var_capture
+    if captured_vars body <> [] then refuse Var_capture
     else if needs_return body then refuse Return_without_handler
     else
       let parameters = all (List.map (pattern environment) parameters) in

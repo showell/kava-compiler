@@ -289,7 +289,8 @@ scoping differs from the walk, and why each is safe or fixed:
   walk refuses (Var_shadows_var), which only refuses more.
 - A var assigned from inside a lambda: Roc's error
   (var_across_function_boundary, Can.zig:9998); the emitter refuses a
-  lambda that touches a var (Var_capture).
+  lambda that reads or assigns a var it doesn't declare (Var_capture);
+  a lambda's own vars are translated (the owner's call, 2026-12-11).
 - Guards see their branch's binders, or-patterns bind the first
   alternative's (Can.zig:14252), `for` items scope over the body, and a
   `var`'s initializer is walked before the var: the walk matches.

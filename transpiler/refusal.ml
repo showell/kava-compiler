@@ -99,7 +99,7 @@ let kind_text = function
   | Pattern_parameter -> "a parameter that is a pattern"
   | Interpolation_of_type None -> "an interpolated value with no checked type"
   | Interpolation_of_type (Some t) -> "an interpolated value of type " ^ Checked_type.to_string t
-  | Var_capture -> "a lambda that reads a `var` variable"
+  | Var_capture -> "a lambda that reads or assigns a `var` it doesn't declare"
   | Return_without_handler -> "a `return` or `?` outside a function's own body (in a lambda or a value)"
   | Hoist_breaks_order ->
     "a `?` hoisted into a `let*` ahead of something to its left that may raise, assigns an outer var, or mentions a var the hoisted operands assign"
