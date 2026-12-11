@@ -85,9 +85,11 @@ end
 -- pattern: each literal after it that a `^` joins on, on its line or a
 -- later one, the code between as `.*`. Code between ends at a `)` closing
 -- more than it opened, a `^`, a `"`, or a line's end outside parentheses
--- when the next line does not start with `^`.
+-- when the next line does not start with `^`. Gives {pattern, joined}:
+-- joined lists the index in [l] of each joined literal's opening quote.
 function message_pattern(l, at)
   local pieces = {}
+  local joined_quotes = {}
   local i = at
   local more = true
   while more do
@@ -100,6 +102,7 @@ function message_pattern(l, at)
     while joined ~= nil do
       i = i + #joined.text
       if sub(l, i, i) == "\"" then
+        push(joined_quotes, i)
         i = i + 1
         more = true
         joined = nil
@@ -123,7 +126,7 @@ function message_pattern(l, at)
       end
     end
   end
-  return join(pieces, "")
+  return {pattern = join(pieces, ""), joined = joined_quotes}
 end
 
 -- A binding's parameters, from the text after its name: each at depth 0,
@@ -272,6 +275,8 @@ function declared_faults(triggers)
   for p in files do
     local ls = lines(without_comments(read(p)))
     local current = ""
+    -- "line:column" of each literal a read text's `^` joined on.
+    local joined = {}
     -- The last line before this one that holds more than blanks.
     local previous = ""
     for n = 1, #ls do
@@ -309,10 +314,28 @@ function declared_faults(triggers)
           end
           if in_texts and re_find(before, "(?:->|Some|=)\\s*\\(?\\s*$") ~= nil then starts = true end
           if re_find(m.groups[1], "^(?:unsupported|SyntaxError): ") ~= nil then starts = true end
-          -- A literal a `^` joins on is part of the one before it.
-          if re_find(before, "\\^\\s*\\(?\\s*$") ~= nil then starts = false end
+          -- A literal a read text's `^` joined on is part of that text. One
+          -- after a `^` whose left side is code no text read (`f x ^
+          -- "unsupported: ..."`) is read, that code as `.*`.
+          local after_code = false
+          if has_key(joined, n .. ":" .. i) then starts = false
+          elseif re_find(before, "\\^\\s*\\(?\\s*$") ~= nil then after_code = true end
           if starts then
-            local pattern = message_pattern(join(last(ls, #ls - n + 1), "\n"), i + 1)
+            local rest = join(last(ls, #ls - n + 1), "\n")
+            local read_text = message_pattern(rest, i + 1)
+            for q in read_text.joined do
+              local line_start = 0
+              local offset = 0
+              local nl = find(rest, "\n")
+              while nl ~= nil and nl < q do
+                offset = offset + 1
+                line_start = nl
+                nl = find(rest, "\n", nl + 1)
+              end
+              joined[(n + offset) .. ":" .. (q - line_start)] = true
+            end
+            local pattern = read_text.pattern
+            if after_code then pattern = ".*" .. pattern end
             if not has_key(seen, pattern) then
               seen[pattern] = true
               push(found, {pattern = pattern, whole = whole, place = basename(p) .. ":" .. n})
