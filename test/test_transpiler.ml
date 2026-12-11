@@ -434,6 +434,11 @@ let () =
   check "Local({ hops: h }) builds an inline record"
     (text_of (node (Call { callee = node (Tag "Local"); arguments = [ node (Record { base = None; fields = [ { label = "hops"; value = variable "h" } ] }) ] }))
     = "(Local { hops = h })");
+  check "Iteration({ ..walk, next: n }) updates the inline record walk"
+    (text_of (node (Call { callee = node (Tag "Iteration"); arguments = [ node (Record { base = Some (variable "walk"); fields = [ { label = "next"; value = variable "n" } ] }) ] }))
+    = "(Iteration { walk with next = n })");
+  check "near miss: Ok({ ..walk, next: n }) is no inline record (Ok's payload is a record type)"
+    (Options.inline_record_build (node (Call { callee = node (Tag "Ok"); arguments = [ node (Record { base = Some (variable "walk"); fields = [ { label = "next"; value = variable "n" } ] }) ] })) = None);
   (* The second checkpoint's rules. *)
   let empty_record = node (Record { base = None; fields = [] }) in
   check "{} is ()" (text_of empty_record = "()");

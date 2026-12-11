@@ -1402,21 +1402,29 @@ let rec expression environment (e : expression) : string option =
     let roc_type = expression_union environment e in
     let* text = constructor ?roc_type environment e tag in
     Some (ascribed environment ~roc_type tag text)
-  | Call { callee = { shape = Tag tag; _ }; arguments = [ { shape = Record { base = None; fields }; _ } ] }
+  | Call { callee = { shape = Tag tag; _ }; arguments = [ { shape = Record { base; fields }; _ } ] }
     when Options.inline_record_build e <> None ->
-    (* A tag whose one payload is a record is OCaml's inline record. *)
+    (* A tag whose one payload is a record is OCaml's inline record; an
+       update's base (`Iteration({ ..walk, next })`, walk the payload a
+       pattern bound) is `{ walk with ... }`, which OCaml allows inside
+       the constructor. *)
     (* The payload's fields take its alias's names, as matching does. *)
     let roc_type =
       match List.hd (match e.shape with Call { arguments; _ } -> arguments | _ -> []) with
       | payload -> (
         match Option.bind (checked_type environment payload) (record_alias environment) with Some r -> r.roc_name | None -> "")
     in
+    let base_text = Option.map read base in
     let values = all (List.map (fun f -> read f.value) fields) in
     let* constructor = constructor ?roc_type:(expression_union environment e) environment e tag in
     let* values = values in
     let lets, values = in_source_order environment (List.map (fun f -> f.value) fields) values in
     let fields = List.map2 (fun f v -> field_name environment ~roc_type f.label ^ " = " ^ v) fields values in
-    Some (with_lets lets (Printf.sprintf "(%s { %s })" constructor (String.concat "; " fields)))
+    (match base_text with
+     | None -> Some (with_lets lets (Printf.sprintf "(%s { %s })" constructor (String.concat "; " fields)))
+     | Some base_text ->
+       let* base_text = base_text in
+       Some (with_lets lets (Printf.sprintf "(%s { %s with %s })" constructor base_text (String.concat "; " fields))))
   | Call { callee = { shape = Tag ("Ok" | "Err" as tag); _ }; arguments }
     when Options.is_optional_result environment.options (checked_type environment e) ->
     (* A result whose error is one bare tag is an option (options.ml): Ok x

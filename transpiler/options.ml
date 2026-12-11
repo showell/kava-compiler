@@ -102,10 +102,11 @@ let patterns_of (d : definition) =
     (Reachability.subexpressions d.definition_value)
 
 (* A tag built with a record literal as its one payload (`Local({ hops,
-   index })`), which translate.ml writes as OCaml's inline record: the tag. *)
+   index })`), or a record update (`Iteration({ ..walk, next: next })`),
+   which translate.ml writes as OCaml's inline record: the tag. *)
 let inline_record_build (e : expression) =
   match e.shape with
-  | Call { callee = { shape = Tag tag; _ }; arguments = [ { shape = Record { base = None; _ }; _ } ] } when tag <> "Ok" && tag <> "Err" -> Some tag
+  | Call { callee = { shape = Tag tag; _ }; arguments = [ { shape = Record _; _ } ] } when tag <> "Ok" && tag <> "Err" -> Some tag
   | _ -> None
 
 (* A tag matched with a record pattern as its one payload, translate.ml's

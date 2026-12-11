@@ -107,6 +107,9 @@ AstLines.add_catch_clause print_catch_clause
 AstLines.resolved_lines_of resolved_lines
 # A tag two unions of one group share, renamed in one of them (`Module.Type:Tag`).
 Ast.ObjectPart:Spread Object_spread
+# JavaScript's plain `Error`, beside TypeError and the rest: OCaml's result
+# has the constructor `Error`.
+Heap.ErrorName:Error Plain_error
 # Prepositions only within a name, never a name alone: a source position
 # (port/cut_over_shapes.txt) is a `position`, keyed by each record type that holds one;
 # the parser's index into its tokens is a `token_index`.
