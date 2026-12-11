@@ -644,7 +644,7 @@ and primary parser : Ast.expression * state =
   | Number (number, spelling) -> (Ast.Number (number, spelling), after)
   | Text text -> (Ast.Text text, after)
   | Template_whole text -> (Ast.Template ([ text ], [], []), after)
-  | Template_head text -> template_rest after ~head:text ~opens:current.opens
+  | Template_head (text, substitution) -> template_rest after ~head:text ~substitution
   | Name "true" -> (Ast.Boolean true, after)
   | Name "false" -> (Ast.Boolean false, after)
   | Name "null" -> (Ast.Null, after)
@@ -819,18 +819,18 @@ and super_call parser (parent : Class_desugaring.parsed_class) : Ast.expression 
 
 (* A template literal after its head: each `${expression}` and the text
    after it, to the tail. *)
-and template_rest parser ~head ~opens : Ast.expression * state =
+and template_rest parser ~head ~substitution : Ast.expression * state =
   let rec more state ~texts ~parts ~places =
     let part, after = expression state in
     let closing = current_token after in
     match closing.kind with
-    | Template_middle text -> more (next_state after) ~texts:(text :: texts) ~parts:(part :: parts) ~places:(closing.opens :: places)
+    | Template_middle (text, next_substitution) -> more (next_state after) ~texts:(text :: texts) ~parts:(part :: parts) ~places:(next_substitution :: places)
     | Template_tail text ->
       let in_order items = List.rev items in
       (Ast.Template (in_order (text :: texts), in_order (part :: parts), in_order places), next_state after)
     | other -> refuse_here after ("expected `}` to close a template's `${`, found " ^ token_text other)
   in
-  more parser ~texts:[ head ] ~parts:[] ~places:[ opens ]
+  more parser ~texts:[ head ] ~parts:[] ~places:[ substitution ]
 
 (* A binding pattern: an array or object pattern, or a name to declare or
    a target to assign. *)

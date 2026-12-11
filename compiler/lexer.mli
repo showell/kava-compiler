@@ -2,8 +2,6 @@
 
 type spelling = Integer | Decimal
 
-type token_kind = Number of float * spelling | Text of string | Name of string | Punct of string | Template_whole of string | Template_head of string | Template_middle of string | Template_tail of string | End
-
 (* Whether a line break comes before a token. *)
 type break = Same_line | New_line
 
@@ -11,10 +9,12 @@ type break = Same_line | New_line
    each counted from 1. *)
 type source_position = { line : int; column : int }
 
-(* A token: its kind, where it starts, the break before it, and where a
-   template piece's closing backquote or `${` is (any other token's own
-   position). *)
-type token = { kind : token_kind; position : source_position; before : break; opens : source_position }
+(* A template's head or middle holds its text and where its `${` is (the
+   place of the substitution it opens); a whole or a tail, its text. *)
+type token_kind = Number of float * spelling | Text of string | Name of string | Punct of string | Template_whole of string | Template_head of string * source_position | Template_middle of string * source_position | Template_tail of string | End
+
+(* A token: its kind, where it starts, and the break before it. *)
+type token = { kind : token_kind; position : source_position; before : break }
 
 type fault = { why : string; position : source_position }
 

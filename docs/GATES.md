@@ -91,8 +91,9 @@ the source there is the token (a name's spelling; a punctuator's, which
 must be on the check's own list of punctuators and the longest of them the
 source starts with there, so `==` never splits into `=` `=`; a
 number's longest text and its value bit for bit, a string's or a template
-piece's text with the escapes decoded, a template piece's `opens` at the
-first unescaped backquote or `${`); the gap before it holds only blanks and
+piece's text with the escapes decoded, a template piece ending at the
+first unescaped backquote or `${`, and a head's or a middle's substitution
+place at that `${`); the gap before it holds only blanks and
 comments; it is New_line exactly when it is the first or a newline lies in
 that gap; and End is the one last token, at the text's end. That holds for
 every input what the token oracle held, the inputs whose parse faults

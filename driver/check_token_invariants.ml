@@ -23,11 +23,11 @@
      the next quote no backslash escapes, and its value is the text between
      with the escapes decoded.
    - Templates: a piece starts at its backquote (a whole or a head) or at
-     the `}` closing a substitution (a middle or a tail). Its `opens` is the
+     the `}` closing a substitution (a middle or a tail), and ends at the
      first backquote or `${` after that start that no backslash escapes: a
-     backquote for a whole or a tail, `${` for a head or a middle. Its value
-     is the text between, decoded. Every other token's `opens` is its own
-     place.
+     backquote for a whole or a tail, `${` for a head or a middle. A head's
+     or a middle's substitution place is that `${`. Its value is the text
+     between, decoded.
    - Gaps: between one token's last byte and the next token's first, only
      spaces, tabs, carriage returns, newlines and comments (`//` to the
      line's end, `/*` to `*/`).
@@ -159,8 +159,8 @@ let describe (token : Lexer.token) =
     | Name text -> "Name " ^ text
     | Punct text -> "Punct " ^ text
     | Template_whole text -> Printf.sprintf "Whole %S" text
-    | Template_head text -> Printf.sprintf "Head %S" text
-    | Template_middle text -> Printf.sprintf "Middle %S" text
+    | Template_head (text, _) -> Printf.sprintf "Head %S" text
+    | Template_middle (text, _) -> Printf.sprintf "Middle %S" text
     | Template_tail text -> Printf.sprintf "Tail %S" text
     | End -> "End"
   in
@@ -173,26 +173,29 @@ let token_end text starts at (token : Lexer.token) =
       broken "the source there is not %S" s;
     at + String.length s
   in
-  let check_opens_itself () = if token.opens <> token.position then broken "opens %d:%d, not its own place" token.opens.line token.opens.column in
-  let template ~first ~closes =
+  (* A piece's text and the byte past it; [substitution], a head's or a
+     middle's `${` place, must be where the piece ends. *)
+  let template ~first ~substitution =
     if byte text at <> first then broken "the source there is %C, not %C" (byte text at) first;
     let stop = unescaped_stop text (at + 1) (fun i -> text.[i] = '`' || (text.[i] = '$' && byte text (i + 1) = '{')) in
-    let opens = byte_offset starts text token.opens in
-    if opens <> stop then broken "opens at byte %d, but the first backquote or ${ after it is at byte %d" opens stop;
     let is_closing : bool = byte text stop = '`' in
+    let closes : bool = Option.is_none substitution in
     if is_closing <> closes then broken "ends at %s" (if is_closing then "a backquote" else "a ${");
+    (match substitution with
+     | Some place ->
+       let substitution_at = byte_offset starts text place in
+       if substitution_at <> stop then broken "its substitution is at byte %d, but the first backquote or ${ after it is at byte %d" substitution_at stop
+     | None -> ());
     (decoded text ~from:(at + 1) ~stop, if is_closing then stop + 1 else stop + 2)
   in
   let value_is expected got = if expected <> got then broken "its value is %S, but the source decodes to %S" expected got in
   match token.kind with
   | Name s ->
-    check_opens_itself ();
     if not (is_name_start s.[0]) then broken "a name that starts with %C" s.[0];
     let stop = spelled s in
     if is_name_part (byte text stop) then broken "a name's byte follows it";
     stop
   | Punct s ->
-    check_opens_itself ();
     if not (List.mem s punctuators) then broken "%S is no punctuator the check knows" s;
     let stop = spelled s in
     let starts p = at + String.length p <= String.length text && String.sub text at (String.length p) = p in
@@ -201,7 +204,6 @@ let token_end text starts at (token : Lexer.token) =
      | None -> ());
     stop
   | Number (value, spelling) ->
-    check_opens_itself ();
     let stop = number_end text at in
     if stop = at then broken "no number starts there";
     let source = String.sub text at (stop - at) in
@@ -213,18 +215,17 @@ let token_end text starts at (token : Lexer.token) =
     if is_name_part (byte text stop) then broken "a name's byte follows the number %S" source;
     stop
   | Text s ->
-    check_opens_itself ();
     let quote = byte text at in
     if quote <> '"' && quote <> '\'' then broken "the source there is %C, not a quote" quote;
     let close = unescaped_stop text (at + 1) (fun i -> text.[i] = quote) in
     if close >= String.length text then broken "its string never closes";
     value_is s (decoded text ~from:(at + 1) ~stop:close);
     close + 1
-  | Template_whole s -> let got, stop = template ~first:'`' ~closes:true in value_is s got; stop
-  | Template_head s -> let got, stop = template ~first:'`' ~closes:false in value_is s got; stop
-  | Template_middle s -> let got, stop = template ~first:'}' ~closes:false in value_is s got; stop
-  | Template_tail s -> let got, stop = template ~first:'}' ~closes:true in value_is s got; stop
-  | End -> check_opens_itself (); if at <> String.length text then broken "End at byte %d, but the text has %d" at (String.length text); at
+  | Template_whole s -> let got, stop = template ~first:'`' ~substitution:None in value_is s got; stop
+  | Template_head (s, place) -> let got, stop = template ~first:'`' ~substitution:(Some place) in value_is s got; stop
+  | Template_middle (s, place) -> let got, stop = template ~first:'}' ~substitution:(Some place) in value_is s got; stop
+  | Template_tail s -> let got, stop = template ~first:'}' ~substitution:None in value_is s got; stop
+  | End -> if at <> String.length text then broken "End at byte %d, but the text has %d" at (String.length text); at
 
 (* Checks every token of [text]; gives how many there were. *)
 let check_tokens text (tokens : Lexer.token array) =

@@ -283,8 +283,10 @@ let () =
   (* The lexer's tokens, every field: what the token oracle held before it
      retired (docs/GATES.md). A tree shows a token's kind and spelling only
      through the node it builds, and never a token's line break before it
-     or a template piece's opening place. Each beside its near miss. *)
-  let token_text ({ kind; position; before; opens } : Lexer.token) =
+     or a template head's or middle's substitution place. Each beside its
+     near miss. *)
+  let token_text ({ kind; position; before } : Lexer.token) =
+    let place_text (place : Lexer.source_position) = Printf.sprintf "%d:%d" place.line place.column in
     let kind_text =
       match kind with
       (* %.17g reads back exactly, so no two numbers print alike. *)
@@ -294,14 +296,13 @@ let () =
       | Name text -> "Name " ^ text
       | Punct text -> "Punct " ^ text
       | Template_whole text -> "Whole " ^ text
-      | Template_head text -> "Head " ^ text
-      | Template_middle text -> "Middle " ^ text
+      | Template_head (text, substitution) -> "Head " ^ text ^ " substitution " ^ place_text substitution
+      | Template_middle (text, substitution) -> "Middle " ^ text ^ " substitution " ^ place_text substitution
       | Template_tail text -> "Tail " ^ text
       | End -> "End"
     in
     let before_text = match before with Same_line -> "" | New_line -> " newline" in
-    let opens_text = if opens = position then "" else Printf.sprintf " opens %d:%d" opens.line opens.column in
-    Printf.sprintf "%s at %d:%d%s%s" kind_text position.line position.column before_text opens_text
+    Printf.sprintf "%s at %s%s" kind_text (place_text position) before_text
   in
   let tokens_text text =
     match Lexer.tokens_of text with
@@ -323,9 +324,9 @@ let () =
   check_tokens "a string's bytes count in later columns" "'\xc3\xa9' x" "Text \\195\\169 at 1:1 newline, Name x at 1:6, End at 1:7 newline";
   check_tokens "the longest punctuation" "a >>>= b" "Name a at 1:1 newline, Punct >>>= at 1:3, Name b at 1:8, End at 1:9 newline";
   check_tokens "two punctuations, spaced" "a >> >= b" "Name a at 1:1 newline, Punct >> at 1:3, Punct >= at 1:6, Name b at 1:9, End at 1:10 newline";
-  check_tokens "a template without substitutions" "`a`" "Whole a at 1:1 newline opens 1:3, End at 1:4 newline";
-  check_tokens "a template's head and tail" "`a${b}c`" "Head a at 1:1 newline opens 1:3, Name b at 1:5, Tail c at 1:6 opens 1:8, End at 1:9 newline";
-  check_tokens "a template's middle" "`a${b}c${d}e`" "Head a at 1:1 newline opens 1:3, Name b at 1:5, Middle c at 1:6 opens 1:8, Name d at 1:10, Tail e at 1:11 opens 1:13, End at 1:14 newline";
+  check_tokens "a template without substitutions" "`a`" "Whole a at 1:1 newline, End at 1:4 newline";
+  check_tokens "a template's head and tail" "`a${b}c`" "Head a substitution 1:3 at 1:1 newline, Name b at 1:5, Tail c at 1:6, End at 1:9 newline";
+  check_tokens "a template's middle" "`a${b}c${d}e`" "Head a substitution 1:3 at 1:1 newline, Name b at 1:5, Middle c substitution 1:8 at 1:6, Name d at 1:10, Tail e at 1:11, End at 1:14 newline";
   check_tokens "a newline before a token" "a\nb" "Name a at 1:1 newline, Name b at 2:1 newline, End at 2:2 newline";
   check_tokens "a space before a token" "a b" "Name a at 1:1 newline, Name b at 1:3, End at 1:4 newline";
   check_tokens "a line comment ends in a newline" "a // c\nb" "Name a at 1:1 newline, Name b at 2:1 newline, End at 2:2 newline";

@@ -10,15 +10,17 @@ open Roc
 
 type spelling = Integer | Decimal
 
-type token_kind = Number of float * spelling | Text of string | Name of string | Punct of string | Template_whole of string | Template_head of string | Template_middle of string | Template_tail of string | End
-
 type break = Same_line | New_line
 
 (* Where something starts in the source: its line and its column, each
    counted from 1. Ast's Where is this type: port/cut_over_shapes.txt. *)
 type source_position = { line : int; column : int }
 
-type token = { kind : token_kind; position : source_position; before : break; opens : source_position }
+(* A template's head or middle holds its text and where its `${` is (the
+   place of the substitution it opens); a whole or a tail, its text. *)
+type token_kind = Number of float * spelling | Text of string | Name of string | Punct of string | Template_whole of string | Template_head of string * source_position | Template_middle of string * source_position | Template_tail of string | End
+
+type token = { kind : token_kind; position : source_position; before : break }
 
 type fault = { why : string; position : source_position }
 
@@ -99,8 +101,8 @@ let add_escape (out : Buffer.t) (src : string) (scanner : scan) (at : int) : (in
   | '\000' -> Error (fault_at scanner "a string that never ends")
   | c -> add_char c
 
-let with_opening_token (scanner : scan) ~(kind : token_kind) ~(position : source_position) ~(opens : source_position) : scan =
-  let token = { kind; position; before = scanner.before; opens } in
+let with_placed_token (scanner : scan) ~(kind : token_kind) ~(position : source_position) : scan =
+  let token = { kind; position; before = scanner.before } in
   { scanner with tokens = token :: scanner.tokens; before = Same_line }
 
 (* A template's piece, from [scanner.at] (just past its backquote or its
@@ -122,24 +124,21 @@ let scan_template (src : string) (scanner : scan) (start : scan) (piece : piece)
   | Ok (i, line, line_start) ->
     let text = Buffer.contents out in
     let closes = byte_at src i = '`' in
+    let substitution = position_at ~line ~line_start i in
     let kind =
       match (piece, closes) with
       | Head, true -> Template_whole text
-      | Head, false -> Template_head text
+      | Head, false -> Template_head (text, substitution)
       | Middle, true -> Template_tail text
-      | Middle, false -> Template_middle text
+      | Middle, false -> Template_middle (text, substitution)
     in
-    let made =
-      with_opening_token start ~kind
-        ~position:(position_at ~line:start.line ~line_start:start.line_start start.at)
-        ~opens:(position_at ~line ~line_start i)
-    in
+    let made = with_placed_token start ~kind ~position:(position_at ~line:start.line ~line_start:start.line_start start.at) in
     let open_templates = if closes then made.open_templates else made.depth :: made.open_templates in
     Ok { made with at = (if closes then i + 1 else i + 2); line; line_start; open_templates }
 
 let with_token (scanner : scan) (kind : token_kind) (from : int) : scan =
   let position = position_at ~line:scanner.line ~line_start:scanner.line_start from in
-  with_opening_token scanner ~kind ~position ~opens:position
+  with_placed_token scanner ~kind ~position
 
 (* A `}`: the close of the innermost template substitution when it opened
    at this depth (the template's next piece follows), else a punctuator. *)
@@ -253,7 +252,7 @@ let tokens_of (text : string) : (token list, fault) result =
   let rec scan (s : scan) =
     if s.at >= String.length text then
       let end_position = position_at ~line:s.line ~line_start:s.line_start s.at in
-      Ok (List.rev ({ kind = End; position = end_position; before = New_line; opens = end_position } :: s.tokens))
+      Ok (List.rev ({ kind = End; position = end_position; before = New_line } :: s.tokens))
     else match scan_one text s with Ok next -> scan next | Error fault -> Error fault
   in
   (* A source of whole UTF-8 characters, with no NUL (byte_at's end): so
