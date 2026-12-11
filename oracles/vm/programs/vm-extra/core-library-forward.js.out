@@ -1,0 +1,3 @@
+before
+Uncaught ReferenceError: forward is not defined (line 3)
+[exit 1]

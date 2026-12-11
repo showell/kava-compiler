@@ -1,0 +1,12 @@
+code 0 (main): frame 0, arguments Each(0), entry []
+0  LoadBuiltin(0)
+1  MethodLookup("log")
+2  PushText("before")
+3  CallMethod("log", 1)
+4  Pop
+5  MissingName("forward")
+6  PushNumber(10)
+7  Call(1, "forward")
+8  Pop
+9  Finish
+[exit 0]

@@ -34,6 +34,9 @@
 --     whose output but for that line must be `.out` exactly (a root the
 --     collector misses shows as a difference), or the refresh stops;
 --   - `<input>.dump`: js-dump on the text: the bytecode, or the refusal.
+-- - this repository's own console inputs, oracles/vm-extra/*.js (limits the
+--   corpus never reaches; their first lines say what each holds), copied to
+--   `vm-extra/<name>.js` with the same four outputs.
 -- - canvas programs: the playground's `canvas` programs, each recorded as
 --   js/canvas.shale records it (playground_canvas_goldens/goldens.txt's
 --   frames, keys and clicks, copied to GOLDENS), and js/tests/canvas_rails
@@ -42,8 +45,14 @@
 --
 -- And MANIFEST, beside PROGRAMS: the commit, the three builds' keys, the
 -- counts (inputs; outputs by exit code; dumps and their refusals; counts
--- lines and nones; logs), the digest of PROGRAMS (driver/oracle_digest.exe,
--- which the gate checks), the watched files and the source folders.
+-- lines and nones; logs; extras), the digest of PROGRAMS
+-- (driver/oracle_digest.exe, which the gate checks), the playground's list
+-- (`playground <kind> <file>` a program, and its counts by kind), the
+-- middle's commit and digest the strips were copied at, the strips' writer
+-- (`strips-watched`, kava/roc), the watched files and the source folders.
+--
+-- Any output holding Roc's crash banner stops the refresh: a crash is a bug
+-- in the Roc, never an oracle.
 
 const WHO = "scripts/refresh_vm_oracles.shale"
 const SOURCE = "repos:roc-js-interpreter"
@@ -52,6 +61,8 @@ const PROGRAMS = "oracles/vm/programs"
 const MANIFEST = "oracles/vm/MANIFEST"
 const GOLDENS = "oracles/vm/goldens.txt"
 const MIDDLE = "oracles/middle"
+const EXTRA = "oracles/vm-extra"
+const CRASH = "Roc application crashed"
 const WANT = "js-vm, js-canvas, js-dump: roc-js-interpreter's VM commands, built by its own script"
 -- What the oracles are written by: the VM and the front end (js/roc), and
 -- the pinned Roc.
@@ -86,6 +97,7 @@ end
 function ran(argv, label)
   local r = run(argv, {timeout_ms = RUN_MS, whole = 8000000, want = WANT})
   if r.ended ~= "exit" or r.code > 1 then fail(WHO .. ": " .. label .. " ended " .. r.ended .. " " .. get(r, "code", "") .. ": " .. sub(r.out, 1, 2000)) end
+  if contains(r.out, CRASH) then fail(WHO .. ": " .. label .. " crashed the Roc: " .. sub(r.out, 1, 2000)) end
   return {text = r.out .. "[exit " .. r.code .. "]\n", out = r.out, code = r.code}
 end
 
@@ -114,11 +126,19 @@ function main()
   local commit = git_out({"rev-parse", "HEAD"})
   local branch = git_out({"rev-parse", "--abbrev-ref", "HEAD"})
   local middle_commit = nil
+  local middle_digest = nil
   for l in lines(read(MIDDLE .. "/MANIFEST")) do
     local parts = split(l, "\t")
     if parts[1] == "commit" then middle_commit = parts[2] end
+    if parts[1] == "digest" then middle_digest = parts[2] end
   end
   if middle_commit ~= commit then fail(WHO .. ": " .. MIDDLE .. " was written at " .. tostring(middle_commit) .. ", roc-js-interpreter is at " .. commit .. ": refresh the middle's oracles first, whose strips of the playground's kava programs this reads") end
+  -- The middle's programs as its refresh left them, before its strips are
+  -- copied: a hand edit there would come in here.
+  must(run({"dune", "build", "--root", ".", "driver/oracle_digest.exe"}, {timeout_ms = 300000, tail = 20}))
+  local md = must(run({"dune", "exec", "--root", ".", "--no-build", "driver/oracle_digest.exe", "--", MIDDLE .. "/programs"}, {timeout_ms = 120000, tail = 3}))
+  local mdm = re_find(md.out, "; digest ([0-9a-f]+)")
+  if mdm == nil or mdm.group ~= middle_digest then fail(WHO .. ": " .. MIDDLE .. "/programs is not its MANIFEST's digest; run scripts/middle_oracles_gate.shale: " .. md.out) end
 
   local vm = built("js/roc/JsVm.roc", "js-vm")
   local canvas = built("js/roc/JsCanvas.roc", "js-canvas")
@@ -131,7 +151,7 @@ function main()
   local samples = {}
   for l in lines(trim(listed.out)) do
     local w = words(l)
-    if #w ~= 2 then continue end
+    if #w ~= 2 then fail(WHO .. ": js/playground_list.shale printed `" .. l .. "`, not `<kind> <file>`") end
     if w[1] == "console" then push(console, w[2])
     elseif w[1] == "kava" then push(kava, w[2])
     elseif w[1] == "canvas" then push(samples, w[2])
@@ -153,6 +173,9 @@ function main()
     if not exists(strip) then fail(WHO .. ": kava refuses to strip the playground's " .. f .. " (no " .. strip .. ")") end
     push(inputs, {path = f .. ".strip.js", text = read(strip)})
   end
+  local extras = sort(glob(EXTRA .. "/*.js"))
+  if #extras == 0 then fail(WHO .. ": no input under " .. EXTRA) end
+  for p in extras do push(inputs, {path = "vm-extra/" .. basename(p), text = read(p)}) end
   for i in inputs do
     local at = PROGRAMS .. "/" .. i.path
     mkdir(dirname(at))
@@ -220,7 +243,6 @@ function main()
   c.files = c.files + c.inputs
 
   -- The digest the gate checks: every file under PROGRAMS, path and bytes.
-  must(run({"dune", "build", "--root", ".", "driver/oracle_digest.exe"}, {timeout_ms = 300000, tail = 20}))
   local d = must(run({"dune", "exec", "--root", ".", "--no-build", "driver/oracle_digest.exe", "--", PROGRAMS}, {timeout_ms = 120000, tail = 3}))
   local dm = re_find(d.out, "files (\\d+) under " .. PROGRAMS .. "; digest ([0-9a-f]+)")
   if dm == nil or parse_int(dm.groups[1]) ~= c.files then fail(WHO .. ": the digest of " .. PROGRAMS .. " did not count " .. c.files .. " files: " .. d.out) end
@@ -228,7 +250,10 @@ function main()
     "js-vm\t" .. vm.key, "js-canvas\t" .. canvas.key, "js-dump\t" .. dump.key,
     "inputs\t" .. c.inputs, "files\t" .. c.files, "digest\t" .. dm.groups[2],
     "out-exit-0\t" .. c.exit0, "out-exit-1\t" .. c.exit1, "dump-exit-0\t" .. c.dumps, "dump-exit-1\t" .. c.dump_refused,
-    "counts\t" .. c.counted, "counts-none\t" .. c.uncounted, "logs\t" .. c.logs, "rails\t" .. c.rails}
+    "counts\t" .. c.counted, "counts-none\t" .. c.uncounted, "logs\t" .. c.logs, "rails\t" .. c.rails, "extras\t" .. #extras,
+    "playground-kava\t" .. #kava, "playground-console\t" .. #console, "playground-canvas\t" .. #samples,
+    "middle-commit\t" .. middle_commit, "middle-digest\t" .. middle_digest, "strips-watched\tkava/roc"}
+  for l in lines(trim(listed.out)) do push(m, "playground\t" .. join(words(l), "\t")) end
   for w in WATCHED do push(m, "watched\t" .. w) end
   for s in SOURCES do push(m, "source\t" .. s) end
   create(MANIFEST, join(m, "\n") .. "\n")

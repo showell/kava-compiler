@@ -83,8 +83,14 @@ the command printed, then a line `[exit <code>]`.
   `.log`, js-canvas's log at `vm/goldens.txt`'s frames, keys and clicks
   (equal to roc-js-interpreter's golden, which the refresh checks), and
   js/tests/canvas_rails, each with its `.log` at 3 frames.
+- `vm/programs/vm-extra/` holds copies of `vm-extra/*.js`, this
+  repository's own console inputs for limits the corpus never reaches
+  (docs/VM.md, section 3), with the four console outputs each.
 - `vm/MANIFEST` names the commit, the three builds, the counts, the digest
-  of `vm/programs/`, the watched files and the sources.
+  of `vm/programs/`, the playground list it read (`playground <kind>
+  <file>` and the counts by kind), the middle's commit and digest the
+  strips were copied at, the strips' writer (`strips-watched`), the
+  watched files and the sources.
 
 Oracles for later layers come from small Roc apps in this repository
 (`oracles/roc/`) that import roc-js-interpreter's packages by path and

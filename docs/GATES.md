@@ -241,13 +241,16 @@ Then **the VM's oracles** (`scripts/vm_oracles_gate.shale`, about 1 s)
 collection schedules and js-dump's bytecode for each console input (the
 corpus, the refused programs, the playground's console programs and its
 two kava programs as kava strips them), and js-canvas's log for each
-canvas sample and rails program, written by `scripts/refresh_vm_oracles.shale`
+canvas sample and rails program, and for this repository's own inputs
+(`oracles/vm-extra/`, limits the corpus never reaches), written by `scripts/refresh_vm_oracles.shale`
 into `oracles/vm/` (oracles/README.md). No OCaml reads them yet. The
-refresh takes about a minute (201 inputs, 768 runs of the dev builds),
+refresh takes about a minute (203 inputs, 767 runs of the dev builds),
 and itself checks that each run collecting at every allocation prints what
-the doubling run prints, and that each sample's log is its golden; two
-refreshes gave the same bytes. Three checks, each planted by hand when
-written:
+the doubling run prints, that each sample's log is its golden, that no
+output holds Roc's crash banner, that each line of the playground list is
+`<kind> <file>`, and that oracles/middle's programs are its MANIFEST's
+digest before it copies two strips from them; two refreshes gave the same
+bytes. Six checks, each planted by hand when written:
 - *The digest*: as the middle's, over `oracles/vm/programs` (planted: a
   line appended to one `.out`; failed, naming the refresh).
 - *The counts*: every console input has its `.out`, `.counts`,
@@ -261,8 +264,22 @@ written:
   canvas_rails program's `.log` ends `js: ` and its `// stops:` text, exit 1
   (planted: one refusal's line rewritten, the digest made to agree; failed,
   naming both texts).
-Its freshness line warns, never fails, when js/roc, roc-version or a source
-differs between the MANIFEST's commit and roc-js-interpreter's local master.
+- *The playground*: each program the MANIFEST's `playground <kind> <file>`
+  lines name (js/playground_list.shale's, at the refresh) has its oracle,
+  and the names by kind are the MANIFEST's `playground-kava`, `-console`
+  and `-canvas` (planted: a canvas line's file renamed in the MANIFEST;
+  failed, naming the missing `.log`).
+- *The extras*: oracles/vm-extra/*.js are the inputs under
+  `programs/vm-extra/`, byte for byte, as many as the MANIFEST's `extras`
+  (planted: a line appended to one extra; failed, naming the refresh).
+- *The strips*: the 2 kava strips here are oracles/middle's byte for byte
+  while oracles/middle is at the MANIFEST's `middle-commit` and
+  `middle-digest`; once the middle is refreshed alone, a strip that differs
+  is a WARN naming the stale copy (planted: a line appended to one of
+  oracles/middle's strips; failed, naming the copy here).
+Its freshness lines warn, never fail, when js/roc, roc-version or a source
+differs between the MANIFEST's commit and roc-js-interpreter's local
+master, and when kava/roc (`strips-watched`, the strips' writer) does.
 
 Then **the reader strips** (`driver/compare_reader_strips.exe`, about 1 s),
 the middle's end-to-end compare for its one written unit, U1+U2

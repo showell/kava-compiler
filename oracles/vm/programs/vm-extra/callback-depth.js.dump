@@ -1,0 +1,38 @@
+code 0: frame 2, arguments Each(0), entry [CapturedBox(0, 0), CapturedBox(1, 1)]
+0  LoadBoxed(0, "f")
+1  LoadBoxed(1, "n")
+2  PushNumber(1)
+3  Binary(Add)
+4  Call(1, "f")
+5  Return
+6  PushUndefined
+7  Return
+code 1: frame 2, arguments Each(1), entry [FilledBox(0), CapturedBox(1, 0)]
+0  LoadBoxed(0, "n")
+1  PushNumber(50)
+2  Binary(Remainder)
+3  PushNumber(0)
+4  Binary(StrictEqual)
+5  JumpIfFalse(5)
+6  LoadBuiltin(0)
+7  MethodLookup("log")
+8  LoadBoxed(0, "n")
+9  CallMethod("log", 1)
+10  Pop
+11  PushNumber(1)
+12  MakeArray(1)
+13  MethodLookup("forEach")
+14  MakeClosure(0, [1, 0])
+15  CallMethod("forEach", 1)
+16  Pop
+17  PushUndefined
+18  Return
+code 2 (main): frame 1, arguments Each(0), entry [FreshBox(0)]
+0  MakeClosure(1, [0])
+1  SetBoxed(0)
+2  LoadBoxed(0, "f")
+3  PushNumber(0)
+4  Call(1, "f")
+5  Pop
+6  Finish
+[exit 0]

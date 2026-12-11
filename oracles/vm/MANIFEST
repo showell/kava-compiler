@@ -4,17 +4,44 @@ branch	master
 js-vm	ae4b4dc5c08784c5
 js-canvas	0907be295b16cc11
 js-dump	592a339596007315
-inputs	201
-files	960
-digest	b493cf5cf7572d490031c635c36c009c
+inputs	203
+files	970
+digest	afc78f13a216db878598c0fcc7ac8e33
 out-exit-0	80
-out-exit-1	106
-dump-exit-0	142
+out-exit-1	108
+dump-exit-0	144
 dump-exit-1	44
-counts	142
+counts	144
 counts-none	44
 logs	9
 rails	6
+extras	2
+playground-kava	2
+playground-console	9
+playground-canvas	9
+middle-commit	4ed59954a732b38186de23906063896306f14a94
+middle-digest	0bb048619ad294f30aa95333118bd349
+strips-watched	kava/roc
+playground	kava	playground_kava_programs/types_contracts_and_cost_claims.kava
+playground	kava	playground_kava_programs/shopping_cart_ownership.kava
+playground	console	playground_kava_programs/all_features_city_day.kava
+playground	console	playground_kava_programs/garbage_collection.kava
+playground	console	playground_kava_programs/bank_morning_with_classes.kava
+playground	canvas	playground_kava_programs/bouncing_ball.kava
+playground	canvas	playground_kava_programs/turtle_spiral.kava
+playground	canvas	playground_kava_programs/ticking_clock.kava
+playground	canvas	playground_kava_programs/starfield.kava
+playground	canvas	playground_kava_programs/fractal_tree.kava
+playground	canvas	playground_kava_programs/arrow_keys_coin_game.kava
+playground	canvas	playground_kava_programs/click_to_place_dots.kava
+playground	canvas	playground_kava_programs/countdown_on_timers.kava
+playground	canvas	playground_kava_programs/garbage_collection_heard.kava
+playground	console	playground_kava_programs/closures.kava
+playground	console	playground_kava_programs/fib.kava
+playground	console	playground_kava_programs/word_count.kava
+playground	console	playground_kava_programs/quicksort.kava
+playground	console	playground_kava_programs/timers.kava
+playground	console	playground_kava_programs/maps_patterns_and_errors.kava
 watched	js/roc
 watched	roc-version
 source	js/tests

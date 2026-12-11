@@ -21,16 +21,30 @@
 -- - refusals: each js/tests/refused program's `.out` is `js: ` and what its
 --   first line states (`// refused: <text>`) as its last line, exit 1, as
 --   js/oracle.shale holds js-vm to it; each canvas_rails program's `.log`
---   ends `js: ` and its `// stops: <text>`, exit 1.
+--   ends `js: ` and its `// stops: <text>`, exit 1;
+-- - playground: each program the MANIFEST's `playground <kind> <file>` lines
+--   name (js/playground_list.shale's, at the refresh) has its oracle (`.out`,
+--   a kava program's strip's `.out`, a canvas program's `.log`), and the
+--   names by kind are the MANIFEST's playground counts;
+-- - extras: oracles/vm-extra/*.js are the inputs under vm-extra/, byte for
+--   byte, as many as the MANIFEST's `extras`;
+-- - strips: the playground's kava strips here are oracles/middle's, byte for
+--   byte, while oracles/middle is at the MANIFEST's `middle-commit` and
+--   `middle-digest`; once the middle has been refreshed alone (the staggered
+--   policy allows it), a strip that differs is a WARN naming the stale copy.
 --
--- Then the freshness line, which never fails: whether a watched file (the
+-- Then the freshness lines, which never fail: whether a watched file (the
 -- MANIFEST's: js/roc, roc-version) or a source differs between the
--- MANIFEST's commit and roc-js-interpreter's local master.
+-- MANIFEST's commit and roc-js-interpreter's local master; and whether the
+-- strips' writer (`strips-watched`: kava/roc) does.
 
 const WHO = "scripts/vm_oracles_gate.shale"
 const SOURCE = "repos:roc-js-interpreter"
 const PROGRAMS = "oracles/vm/programs"
 const MANIFEST = "oracles/vm/MANIFEST"
+const MIDDLE = "oracles/middle"
+const EXTRA = "oracles/vm-extra"
+const KINDS = {"kava", "console", "canvas"}
 const CONSOLE_OUTPUTS = {".out", ".counts", ".every.counts", ".dump"}
 const COUNTS = "^js-vm: steps [0-9]+ cells [0-9]+ live [0-9]+ collections [0-9]+$"
 
@@ -170,12 +184,102 @@ function check_refusals()
   return nil
 end
 
+-- The MANIFEST's `playground <kind> <file>` lines, as {kind, file}.
+function playground()
+  local out = {}
+  for l in lines(read(MANIFEST)) do
+    local parts = split(l, "\t")
+    if parts[1] == "playground" then
+      if #parts ~= 3 then fail(WHO .. ": 3 vm playground: " .. MANIFEST .. "'s line `" .. l .. "` is not `playground <kind> <file>`") end
+      push(out, {kind = parts[2], file = parts[3]})
+    end
+  end
+  return out
+end
+
+function check_playground()
+  local listed = playground()
+  local by = {kava = 0, console = 0, canvas = 0}
+  local missing = {}
+  for p in listed do
+    if not has_key(by, p.kind) then fail(WHO .. ": 3 vm playground: " .. p.file .. " is of no kind the gate knows, " .. p.kind) end
+    by[p.kind] = by[p.kind] + 1
+    local oracle = PROGRAMS .. "/" .. p.file .. ".out"
+    if p.kind == "kava" then oracle = PROGRAMS .. "/" .. p.file .. ".strip.js.out" end
+    if p.kind == "canvas" then oracle = PROGRAMS .. "/" .. p.file .. ".log" end
+    if not exists(oracle) then push(missing, oracle) end
+  end
+  if #missing > 0 then fail(WHO .. ": 3 vm playground: no oracle for " .. join(missing, ", ")) end
+  for k in KINDS do
+    if tostring(by[k]) ~= manifest_value("playground-" .. k) then fail(WHO .. ": 3 vm playground: " .. by[k] .. " " .. k .. " programs named, but " .. MANIFEST .. " says " .. manifest_value("playground-" .. k)) end
+  end
+  print("ok   3 vm playground: " .. #listed .. " programs (" .. by.kava .. " kava, " .. by.console .. " console, " .. by.canvas .. " canvas), each with its oracle")
+  return nil
+end
+
+function check_extras()
+  local sources = sort(glob(EXTRA .. "/*.js"))
+  local copies = sort(glob(PROGRAMS .. "/vm-extra/*.js"))
+  if #sources == 0 then fail(WHO .. ": 3 vm extras: no input under " .. EXTRA) end
+  if tostring(#sources) ~= manifest_value("extras") or #copies ~= #sources then fail(WHO .. ": 3 vm extras: " .. #sources .. " under " .. EXTRA .. ", " .. #copies .. " under " .. PROGRAMS .. "/vm-extra, but " .. MANIFEST .. " says " .. manifest_value("extras") .. ": run scripts/refresh_vm_oracles.shale") end
+  for p in sources do
+    local copy = PROGRAMS .. "/vm-extra/" .. basename(p)
+    if not exists(copy) or read(copy) ~= read(p) then fail(WHO .. ": 3 vm extras: " .. p .. " is not " .. copy .. " byte for byte: run scripts/refresh_vm_oracles.shale") end
+  end
+  print("ok   3 vm extras: " .. #sources .. " inputs of " .. EXTRA .. ", each its copy byte for byte")
+  return nil
+end
+
+-- The middle's MANIFEST's one-value line [name].
+function middle_value(name)
+  for l in lines(read(MIDDLE .. "/MANIFEST")) do
+    local parts = split(l, "\t")
+    if parts[1] == name and #parts == 2 then return parts[2] end
+  end
+  fail(WHO .. ": " .. MIDDLE .. "/MANIFEST has no " .. name .. " line")
+  return nil
+end
+
+function check_strips()
+  local same = middle_value("commit") == manifest_value("middle-commit") and middle_value("digest") == manifest_value("middle-digest")
+  local differ = {}
+  local n = 0
+  for p in playground() do
+    if p.kind == "kava" then
+      n = n + 1
+      local here = PROGRAMS .. "/" .. p.file .. ".strip.js"
+      local there = MIDDLE .. "/programs/" .. p.file .. ".strip.js"
+      if read_or(here, "") ~= read_or(there, "-") then push(differ, here) end
+    end
+  end
+  if n == 0 then fail(WHO .. ": 3 vm strips: the MANIFEST names no kava program") end
+  if #differ > 0 and same then fail(WHO .. ": 3 vm strips: " .. join(differ, ", ") .. " differ from " .. MIDDLE .. "'s, at the same middle commit and digest: an oracle was edited by hand") end
+  if #differ > 0 then
+    print("WARN vm strips stale: " .. join(differ, ", ") .. " differ from " .. MIDDLE .. "'s, refreshed since (now " .. sub(middle_value("commit"), 1, 8) .. "); run scripts/refresh_vm_oracles.shale")
+  elseif same then
+    print("ok   3 vm strips: " .. n .. " kava strips are " .. MIDDLE .. "'s byte for byte, at its commit " .. sub(middle_value("commit"), 1, 8))
+  else
+    print("ok   3 vm strips: " .. n .. " kava strips are " .. MIDDLE .. "'s byte for byte (the middle refreshed since, its strips unchanged)")
+  end
+  return nil
+end
+
 function freshness()
   if not exists(SOURCE .. "/roc-version") then
     print("skip vm freshness: no roc-js-interpreter checkout at " .. SOURCE)
     return nil
   end
   local commit = manifest_value("commit")
+  local strips = {"git", "diff", "--quiet", commit, "master", "--"}
+  for w in manifest_values("strips-watched") do push(strips, w) end
+  local sr = run(strips, {cwd = SOURCE, timeout_ms = 30000, tail = 5})
+  if sr.code == 0 then
+    print("ok   vm strips fresh: kava/roc as at " .. sub(commit, 1, 8))
+  elseif sr.code > 1 then
+    print("WARN vm strips' freshness unknown: git diff " .. sub(commit, 1, 8) .. " master failed: " .. trim(sr.out))
+  else
+    print("WARN kava/roc moved since the VM oracles' " .. sub(commit, 1, 8) .. ": the kava strips may be stale; refresh the middle's oracles, then the VM's")
+  end
   local argv = {"git", "diff", "--quiet", commit, "master", "--"}
   for w in manifest_values("watched") do push(argv, w) end
   for s in manifest_values("source") do push(argv, s) end
@@ -195,4 +299,7 @@ end
 check_digest()
 check_counts()
 check_refusals()
+check_playground()
+check_extras()
+check_strips()
 freshness()
