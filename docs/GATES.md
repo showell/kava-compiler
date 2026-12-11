@@ -230,7 +230,8 @@ mismatch, on output that doesn't build, and on a generated .ml with no
 .names table. It costs about 3 s a run (the build; the check itself takes
 0.1 s). **This check is the only guard against a name capture**: main.exe
 no longer refuses captures at translate time (the walk's OCaml model was
-deleted on the delete-model branch); it refuses only a var shadowing a var.
+deleted on the delete-model branch); it refuses only a var shadowing a var,
+and a binding or definition spelled as a derived equality the module holds.
 transpiled_trees.shale then holds the pinned list of names fixtures
 (driver/name_fixtures.ml) to their outcomes: each capture caught by a read
 reaching the wrong binder, each near miss clean.

@@ -317,7 +317,12 @@ names check is the only guard (docs/GATES.md).
 Kept: the `*_is_eq` rule (a binding, or a definition, spelled as a derived
 equality the module calls): no fixture yet, since a derived equality needs a
 typed `==` in the fixture (types joined by span, and the module's derived
-functions emitted). The Roc side stays: `roc_reads`, `var_versions` and
+functions emitted). Next: give name_fixtures.ml a module with a declared
+union, an f whose parameter has that type (a span on the `==` operand,
+typed through `Checked_types.index`), and `Emit.module_text ~derived
+~derived_names` as main.ml passes them; caught with a local spelled
+`<type>_is_eq`, clean with another name. Then this rule, Name_collision
+and `name_collisions_refused` (which now gates this rule alone) go. The Roc side stays: `roc_reads`, `var_versions` and
 `vars_at_loops`, Var_shadows_var, `Names.read`'s target checks, and the
 spellings `generated_name` primes against.
 
