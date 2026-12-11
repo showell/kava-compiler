@@ -24,10 +24,12 @@
 -- main.exe writes into OUT/staged, never into OUT_ML directly. Then the
 -- names check (docs/PLAN.md, "Checking the emitted OCaml"; the only guard
 -- against a name capture, docs/GATES.md): OUT_ML's .ml files with the
--- staged ones over them are built in OUT/check with the support library
--- and their context, and driver/check_names.exe holds every identifier in
--- them to the .names table main.exe wrote beside each. Only when the check
--- passes are the staged files copied into OUT_ML; a refusal, a build
+-- staged ones over them (a full run, with no `modules`: the staged ones
+-- alone) are built in OUT/check with the support library and their
+-- context, and driver/check_names.exe holds every identifier in them to
+-- the .names table main.exe wrote beside each. Only when the check passes
+-- are the staged files copied into OUT_ML (a full run replaces its .ml and
+-- .names); a refusal, a build
 -- failure, a mismatch, or an .ml with no table stops the run and leaves
 -- OUT_ML as it was. The context is compiler/'s modules the
 -- output reads, transitively (never one the run wrote), or
@@ -145,7 +147,7 @@ function build_and_check_names()
 end
 
 -- A fresh, empty folder at [p].
-function emptied(p)
+function fresh_folder(p)
   if exists(p) then remove_tree(p) end
   mkdir(p)
   return p
@@ -163,7 +165,7 @@ function main()
   if not exists(roc_types) then fail(WHO .. ": no roc-types for the pinned Roc " .. pin .. " at " .. roc_types) end
   mkdir(OUT)
   mkdir(OUT_ML)
-  emptied(STAGED)
+  fresh_folder(STAGED)
   local built = run({"dune", "build", "--root", ".", "./transpiler/main.exe"}, {timeout_ms = 300000, tail = 40, nice = 19})
   if built.code ~= 0 then print(built.out) fail(WHO .. ": dune build failed") end
   local types = run({real(roc_types), real(SOURCE .. "/" .. APP)}, {timeout_ms = 300000, whole = 200000000, nice = 19})
@@ -215,13 +217,25 @@ function main()
   local census = {}
   for l in lines(r.out) do if starts_with(l, "census: ") then push(census, sub(l, 9)) end end
   replace(STAGED .. "/census.txt", CENSUS_HEADER .. join(census, "\n") .. "\n")
-  emptied(CANDIDATE)
-  for p in glob(OUT_ML .. "/*.ml") do copy(p, CANDIDATE .. "/" .. basename(p)) end
-  for p in glob(OUT_ML .. "/*.names") do copy(p, CANDIDATE .. "/" .. basename(p)) end
+  -- A full run (no `modules`: every module OUT_ML holds) replaces OUT_ML's
+  -- .ml and .names outright, so a file this run no longer writes (an old
+  -- equality.ml) is neither checked nor kept; a run of named modules
+  -- checks them over OUT_ML's other files.
+  local full = MODULES == ""
+  fresh_folder(CANDIDATE)
+  if not full then
+    for p in glob(OUT_ML .. "/*.ml") do copy(p, CANDIDATE .. "/" .. basename(p)) end
+    for p in glob(OUT_ML .. "/*.names") do copy(p, CANDIDATE .. "/" .. basename(p)) end
+  end
   for p in glob(STAGED .. "/*.ml") do copy(p, CANDIDATE .. "/" .. basename(p)) end
   for p in glob(STAGED .. "/*.names") do copy(p, CANDIDATE .. "/" .. basename(p)) end
   build_and_check_names()
-  -- Checked: the staged files join OUT_ML.
+  -- Checked: the staged files join OUT_ML (and, in a full run, replace its
+  -- .ml and .names).
+  if full then
+    for p in glob(OUT_ML .. "/*.ml") do remove(p) end
+    for p in glob(OUT_ML .. "/*.names") do remove(p) end
+  end
   for p in glob(STAGED .. "/*") do copy(p, OUT_ML .. "/" .. basename(p)) end
   print("transpile: the names check passed; " .. STAGED .. "'s files copied into " .. OUT_ML)
   return nil
