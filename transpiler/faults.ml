@@ -137,9 +137,9 @@ let own_function module_name (n : name) = Module_report.own_name module_name n
 (* The calls a host returns unchanged, by node id: those in a result
    position (the body; a block's last expression; an if's or a match's
    branches there; a parenthesized one there) and every `return`'s value,
-   outside lambdas. translate.ml's `tail` reads the same positions; a call
-   this calls one that translate.ml doesn't write in one is a type error,
-   loud, never silent. *)
+   outside lambdas. translate.ml's `tail` writes the same positions; a
+   call this function counts as in a result position that translate.ml
+   writes elsewhere is a type error, loud, never silent. *)
 let returned_calls (body : expression) =
   let found = ref [] in
   let rec result_position (e : expression) =
@@ -168,8 +168,7 @@ let returned_calls (body : expression) =
   returns body;
   !found
 
-(* The `?`s of a body outside its lambdas, and the expressions inside
-   lambdas, by node id. *)
+(* The `?` nodes of a body, outside its lambdas. *)
 let rec tries_outside_lambdas (e : expression) =
   match e.shape with
   | Lambda _ -> []
@@ -206,7 +205,7 @@ let decide ~cut_over ~entries ~fragments ~(modules : (roc_module * definition li
      a tie going to the type whose text sorts first, so adding a function
      can't flip it silently by its place in the source; among the error
      types `unusable` allows. *)
-  let fault_type module_name =
+  let majority_error_type module_name =
     let keys = List.filter_map (fun (m, _, _, error) -> if m = module_name && unusable ~aliases error = None then Some error else None) tried in
     let counted = List.map (fun e -> (List.length (List.filter (fun x -> type_key x = type_key e) keys), e)) keys in
     match List.sort (fun (n, a) (m, b) -> compare (m, type_key a) (n, type_key b)) counted with
@@ -215,7 +214,7 @@ let decide ~cut_over ~entries ~fragments ~(modules : (roc_module * definition li
   in
   let is_host module_name (d : definition) =
     List.exists (fun (m, (h : definition), _, error) -> m = module_name && h.definition_name = d.definition_name
-                  && match fault_type m with Some f -> type_key f = type_key error | None -> false) tried
+                  && match majority_error_type m with Some f -> type_key f = type_key error | None -> false) tried
     && not (List.mem (module_name, d.definition_name) fragments)
   in
   (* Every use of every function in the run: (used module, used function),
@@ -288,7 +287,7 @@ let decide ~cut_over ~entries ~fragments ~(modules : (roc_module * definition li
           else if not (is_host m d) then
             Some
               ("its error type " ^ type_key error ^ " is not the module's fault type "
-              ^ (match fault_type m with Some f -> type_key f | None -> "(none)")
+              ^ (match majority_error_type m with Some f -> type_key f | None -> "(none)")
               ^ " (the error type most of its Try functions share, a tie to the first by name)")
           else
             match Hashtbl.find_all uses (m, d.definition_name) with
@@ -330,7 +329,7 @@ let decide ~cut_over ~entries ~fragments ~(modules : (roc_module * definition li
         let key = m ^ "." ^ d.definition_name in
         if raises key || not (is_host m d) then None
         else
-          let calls_raising =
+          let calls_a_raising_function =
             List.exists
               (fun (e : expression) ->
                 match e.shape with
@@ -339,7 +338,7 @@ let decide ~cut_over ~entries ~fragments ~(modules : (roc_module * definition li
                 | _ -> false)
               (Reachability.subexpressions d.definition_value)
           in
-          if calls_raising then Some (key, ok) else None)
+          if calls_a_raising_function then Some (key, ok) else None)
       tried
   in
   let fault_types =
@@ -347,7 +346,7 @@ let decide ~cut_over ~entries ~fragments ~(modules : (roc_module * definition li
       (List.filter_map
          (fun (key, _) ->
            let m = String.sub key 0 (String.index key '.') in
-           Option.map (fun f -> (m, f)) (fault_type m))
+           Option.map (fun f -> (m, f)) (majority_error_type m))
          raising)
   in
   { fault_types; raising_functions = raising; catching_functions = catching; results_kept = List.rev !declined }
@@ -356,7 +355,7 @@ let decide ~cut_over ~entries ~fragments ~(modules : (roc_module * definition li
 let raising_ok_type t key = List.assoc_opt key t.raising_functions
 
 (* Whether a call's name, read in [module_name], names a raising function. *)
-let calls_raising t ~module_name (n : name) =
+let names_raising_function t ~module_name (n : name) =
   match own_function module_name n with Some f -> List.mem_assoc (module_name ^ "." ^ f) t.raising_functions | None -> false
 
 (* Whether a function, `Module.function`, is written in the raising form:

@@ -88,7 +88,7 @@ let module_text ?derived (environment : Translate.environment) ~roc_name ~fragme
     Some
       ("(* Generated from " ^ roc_name
      ^ " by the transpiler (transpiler/, scripts/transpile.shale). Never edited by hand: fix the\n   transpiler, the support library or the Roc. *)\n\nopen Roc\n" ^ (if environment.uses_let_star then "open Try_syntax\n" else "") ^ "\n" ^ type_group
-      ^ Translate.fault_declaration environment
+      ^ Translate.fault_preamble environment
       ^ (match derived with Some text -> text ^ "\n\n" | None -> "")
       ^ String.concat "\n\n" (List.map group (Module_report.components graph))
       ^ "\n")

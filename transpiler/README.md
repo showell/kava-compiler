@@ -91,12 +91,12 @@ every layer so far is cut over and the transpiler is parked (docs/PLAN.md,
   position: `let*`, a `return` as the value, an if with the rest as its
   else, a value lifted to a Try); `Early_return` only where a trial of the
   result position fails (a `return` in a loop it can't carry). A function
-  faults.ml puts in the raising form takes none of that: `fault_value`
+  faults.ml puts in the raising form takes none of that: `result_position_value`
   writes a result position (Ok is its value, Err a raise of Fault), a
   raising function's `?` is its call and any other's `or_fault`,
   `fault_return` a `return` (an Err raises; anything else outside a result
   position takes `Early_return` of the Ok type), `hoist` lifts nothing, and
-  `definition` wraps a catching host and `fault_declaration` (emit.ml)
+  `definition` wraps a catching host and `fault_preamble` (emit.ml)
   declares the exception and `or_fault`.
 - **Order of evaluation**: every rule lives in totality.ml, one question
   each, and translate.ml only emits the answer: which operands

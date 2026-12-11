@@ -2033,7 +2033,7 @@ let () =
   let faults = decided [ fails; host; fault_function "k" (ok (tried (call_in "f" [ variable "x" ]))) ] in
   let fault_environment ?(totality = Totality.empty) () =
     let environment = { (environment ()) with faults; totality } in
-    environment.current_definition.raises_faults <- true;
+    environment.current_definition.in_raising_form <- true;
     environment
   in
   check "in the raising form, a raising function's `?` is its call"

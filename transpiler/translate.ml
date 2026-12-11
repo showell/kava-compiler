@@ -27,7 +27,7 @@ type loop_var = { var_binding : int; version_before : int; version_at_body_end :
 
 type definition_state = {
   mutable has_return : bool;  (** whether the function being translated has its Return exception *)
-  mutable raises_faults : bool;
+  mutable in_raising_form : bool;
       (** whether the function is written in the raising form (faults.ml): its `?`s in place, its result positions' Err raised as Fault *)
   mutable var_modes : (string * var_mode) list;
       (** the function's `var`s that need no `ref`, by their Roc name (`$lines`) *)
@@ -62,7 +62,7 @@ let synthetic_node_id () =
   !last_synthetic_node_id
 
 let fresh_definition_state () =
-  { var_modes = []; try_names = []; has_return = false; raises_faults = false; parameter_types = []; var_renames = []; annotation_types = []; loop_count = 0; ocaml_spellings = []; roc_reads = []; var_versions = []; vars_at_loops = []; synthetic_reads = []; generated_reads = [] }
+  { var_modes = []; try_names = []; has_return = false; in_raising_form = false; parameter_types = []; var_renames = []; annotation_types = []; loop_count = 0; ocaml_spellings = []; roc_reads = []; var_versions = []; vars_at_loops = []; synthetic_reads = []; generated_reads = [] }
 
 type environment = {
   refusals : Refusal.collector;
@@ -1053,7 +1053,8 @@ let with_lets lets body = if lets = "" then body else "(" ^ lets ^ body ^ ")"
 let fault_raise_text error = parenthesized (Printf.sprintf "%s (Fault %s)" (Provenance.stdlib "raise") (parenthesized error))
 
 (* The raising form's read of a Try that stays a result: its value, or its
-   Err raised as Fault (the hand parser's `or_fault`, inlined). *)
+   Err raised as Fault, through the `or_fault` the module declares beside
+   its exception (`fault_preamble`), as the hand parser does. *)
 let fault_or_value environment text =
   Printf.sprintf "(%s %s)" (Provenance.emit ~provenance:(Module_value (environment.module_name ^ ".or_fault")) "or_fault") (parenthesized text)
 
@@ -1563,7 +1564,7 @@ let rec expression environment (e : expression) : string option =
     let* texts = all (List.map read items) in
     let lets, texts = in_source_order environment items texts in
     Some (note ^ with_lets lets ("(Rlist.of_list [ " ^ String.concat "; " texts ^ " ])"))
-  | Return_expression returned when environment.current_definition.raises_faults -> (
+  | Return_expression returned when environment.current_definition.in_raising_form -> (
     match fault_return environment returned with
     | `Text text -> Some (parenthesized text)
     | `Refused -> None
@@ -1574,10 +1575,10 @@ let rec expression environment (e : expression) : string option =
       let* returned = read returned in
       Some (parenthesized (Printf.sprintf "%s (Early_return %s)" (Provenance.stdlib "raise") (parenthesized returned)))
   | Try_or_return ({ shape = Call { callee = { shape = Variable n; _ }; _ }; _ } as inner)
-    when environment.current_definition.raises_faults && Faults.calls_raising environment.faults ~module_name:environment.module_name n ->
+    when environment.current_definition.in_raising_form && Faults.names_raising_function environment.faults ~module_name:environment.module_name n ->
     (* The raising form (faults.ml): a raising function's `?` is its call. *)
     read inner
-  | Try_or_return inner when environment.current_definition.raises_faults ->
+  | Try_or_return inner when environment.current_definition.in_raising_form ->
     let* inner = read inner in
     Some (fault_or_value environment inner)
   | Try_or_return _ when List.mem_assoc e.id environment.current_definition.try_names -> Some (List.assoc e.id environment.current_definition.try_names)
@@ -1648,7 +1649,7 @@ and block environment statements =
    evaluates each `?` in place. The raising form (faults.ml) hoists
    nothing: its `?`s are evaluated in place. *)
 and hoist environment ~within =
-  if environment.current_definition.raises_faults then Some ""
+  if environment.current_definition.in_raising_form then Some ""
   else
   match Totality.hoistable_tries environment.totality ~typed:(totality_typed environment) ~within with
   | Error first -> refuse environment first Hoist_breaks_order
@@ -1714,7 +1715,7 @@ and tail ?(wrap = false) environment (e : expression) : string option =
     let* scrutinee = scrutinee in
     let* branches = branches in
     Some (lets ^ Printf.sprintf "(match %s with\n%s)" scrutinee (String.concat "\n" branches))
-  | _ when environment.current_definition.raises_faults -> fault_value environment e
+  | _ when environment.current_definition.in_raising_form -> result_position_value environment e
   | _ ->
     let* lets = hoist environment ~within:[ e ] in
     let* text = expression environment e in
@@ -1767,7 +1768,7 @@ and tail_block ?(wrap = false) environment statements =
       Some (Loops.text ~name:loop_function ~parameters ~arguments ~lets ~condition ~body ~continuation)
     | { shape = Return returned; _ } :: _ -> tail environment returned
     | ({ shape = Let { pattern = { shape = Binding name; _ } as bound_to; bound }; _ } : statement) :: rest
-      when Totality.direct_tries bound = [] && needs_return bound && not environment.current_definition.raises_faults ->
+      when Totality.direct_tries bound = [] && needs_return bound && not environment.current_definition.in_raising_form ->
       (* A value whose `?`s sit inside its branches or blocks: lifted to a
          Try (each of its values an Ok), bound with let*, so a `?` inside
          ends the function as Roc's does. *)
@@ -1833,16 +1834,16 @@ and tail_lifted environment e = tail ~wrap:true environment e
    `Ok(x)` is x, `Err(e)` raises Fault, a raising function's call or the
    loop function's (loops.ml) is the call, a crash is itself, and any other
    Try is its value or its Err raised. *)
-and fault_value environment (e : expression) =
+and result_position_value environment (e : expression) =
   match e.shape with
-  | Parenthesized inner -> fault_value environment inner
+  | Parenthesized inner -> result_position_value environment inner
   | Call { callee = { shape = Tag "Ok"; _ }; arguments = [ value ] } -> expression environment value
   | Call { callee = { shape = Tag "Err"; _ }; arguments = [ error ] } ->
     let* error = expression environment error in
     Some (fault_raise_text error)
   | Crash _ -> expression environment e
   | Call { callee = { shape = Variable n; id; _ }; _ }
-    when Faults.calls_raising environment.faults ~module_name:environment.module_name n
+    when Faults.names_raising_function environment.faults ~module_name:environment.module_name n
          || List.mem_assoc id environment.current_definition.generated_reads ->
     expression environment e
   | _ ->
@@ -1859,15 +1860,15 @@ and fault_return environment (returned : expression) =
     | Call { callee = { shape = Tag "Err"; _ }; arguments = [ _ ] } -> true
     | _ -> false
   in
-  if err returned then match fault_value environment returned with Some text -> `Text text | None -> `Refused
+  if err returned then match result_position_value environment returned with Some text -> `Text text | None -> `Refused
   else if not environment.current_definition.has_return then `Needs_handler
   else
-    match fault_value environment returned with
+    match result_position_value environment returned with
     | Some text -> `Text (Printf.sprintf "%s (Early_return %s)" (Provenance.stdlib "raise") (parenthesized text))
     | None -> `Refused
 
 and return_text environment (s : statement) returned =
-  if environment.current_definition.raises_faults then
+  if environment.current_definition.in_raising_form then
     match fault_return environment returned with
     | `Text text -> Some text
     | `Refused -> None
@@ -2096,9 +2097,9 @@ let rec type_text environment (t : type_expression) : string option =
   | Unread_type _ -> None
 
 (* A type declaration's `name = body`, for one `type ... and ...` group. *)
-(* The module's Fault exception, when its functions raise (faults.ml):
-   declared after its types, before its functions. *)
-let fault_declaration environment =
+(* The module's Fault exception and its `or_fault`, when its functions
+   raise (faults.ml): declared after its types, before its functions. *)
+let fault_preamble environment =
   match Faults.fault_type environment.faults environment.module_name with
   | None -> ""
   | Some t -> (
@@ -2595,8 +2596,8 @@ let definition environment (d : definition) =
     (* The raising form (faults.ml): a raising function gives its Try's Ok
        type; a catching one keeps its Try, its body giving the Ok type. *)
     let fault_key = environment.module_name ^ "." ^ d.definition_name in
-    let raises_faults = Faults.is_raising_form environment.faults fault_key in
-    environment.current_definition.raises_faults <- raises_faults;
+    let in_raising_form = Faults.is_raising_form environment.faults fault_key in
+    environment.current_definition.in_raising_form <- in_raising_form;
     let ok_type = Option.map (type_text environment) (Faults.raising_form_ok_type environment.faults fault_key) in
     let result = match Faults.raising_ok_type environment.faults fault_key with Some ok -> type_text environment ok | None -> type_text environment result in
     (* The exception only where a `return` or `?` sits in a loop; elsewhere
@@ -2625,10 +2626,10 @@ let definition environment (d : definition) =
     (* A `?` the result position can't hoist and keep Roc's order
        (hoist's Hoist_breaks_order) takes the exception form too, loop or not. *)
     let reorders = probe_refusals <> [] && List.for_all (fun k -> k = Refusal.Hoist_breaks_order) probe_refusals in
-    let exception_mode = (not raises_faults) && ((in_a_loop && not carried_by_tail) || reorders) in
+    let exception_mode = (not in_raising_form) && ((in_a_loop && not carried_by_tail) || reorders) in
     (* The raising form's `return` outside a result position, of no Err,
        takes the Early_return of the Ok type. *)
-    let fault_handler = raises_faults && List.mem Refusal.Return_without_handler probe_refusals in
+    let fault_handler = in_raising_form && List.mem Refusal.Return_without_handler probe_refusals in
     let tail_recursive =
       List.exists
         (fun (n : name) ->
