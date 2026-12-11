@@ -326,7 +326,34 @@ Still open: the walk is a model. A roc-ast mode exporting Can's
 `e_lookup_local` (lookup span -> pattern span) would let check_names hold
 the table's Roc ids to Roc's own answer.
 
-### Roc's own scoping as the Roc side (design, the roc-scopes branch, for review)
+### Roc's own scoping as the Roc side (built on the roc-scopes branch, waiting for roc-types format 2)
+
+**Built (roc-scopes).** The owner chose roc-types (format 2 is on
+roc-types' can-bindings branch, waiting for its CI build). Here:
+transpiler/can_bindings.ml reads format 2 and holds a walk's answer to it
+(the join and the match rules, one module); checked_types.ml reads format 1
+or 2. Check 1 is in `Translate.definition` (refusal Walk_binding_differs),
+fed by `name_resolution`'s `walk_answers` and the environment's
+`roc_can_scopes`, which main.ml builds per module. Check 2 is in
+driver/check_names.ml, given app.types and run.flat by transpile.shale.
+Until format 2 is installed, each check prints
+`can check: skipped: no format-2 file (...)` (main.exe, check_names, and
+gates.shale's gate 2 line for the fixtures), never silently.
+**Tested** with a hand-written format-2 sample in test/test_transpiler.ml,
+check 1 planted (a walk resolving a read to the module's `g` where Can
+binds the parameter: refused, naming both). **Check 2 planted** once, in
+scratch: a format-2 file made from the corpus run's own .names tables
+gave 2750 reads held, 0 disagreements; one record corrupted gave exactly
+one mismatch, naming the walk's var and Can's pattern.
+**Unverified until the real binary runs:** the spans Can writes against
+roc-ast's (a var's pattern at `var `'s end, a top-level pattern at its
+definition's start), and whether desugarings other than interpolation
+pass the filter. **Found:** roc-ast gives a punned record field
+(`{ under }`) no span, so 186 of the corpus's Roc reads can't be joined;
+check_names counts them in its `can check:` line, and check 1 passes them
+over.
+
+The design, as reviewed:
 
 **The goal.** Today a Roc read's binding comes from the walk
 (`name_resolution`: `roc_reads`, `var_versions`, `vars_at_loops`), and the
@@ -397,10 +424,13 @@ fixture app) only. A roc-types pin move re-checks the CIR tags.
 
 **Names introduced.** roc-types: the `l` and `r` records, format 2.
 kava-compiler: `can_bindings.ml` (Can's binding span for each read span,
-after the join), `Roc_read { read; binder }` and
-`Roc_var_read { read; var; version }` (the read's own node beside the
-walk's answer), and the failure `Walk_binding_differs` (main.exe: the
-walk's binding is not Can's).
+after the join), `Roc_read { binder; read }` and
+`Roc_var_read { var; version; read }` (the read's own node beside the
+walk's answer; none for a read the emitter adds), the failure
+`Walk_binding_differs` (main.exe: the walk's binding is not Can's),
+`walk_answers`, `roc_can_scopes`, and in check_names `roc_can_view`,
+`roc_can_state`, `roc_can_check`, `roc_can_reads` and
+`roc_can_unspanned_reads`.
 
 
 The rule above checks a *model* of the emitter's scoping. Any read or binder

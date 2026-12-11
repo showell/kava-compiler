@@ -1,6 +1,8 @@
-(* roc-types' output (format 1, in roc-types' FORMAT.md): for each module
-   an app reaches, the checker's type of each expression and pattern, by
-   span. Where several nodes share a span the outermost comes first. *)
+(* roc-types' output (format 1 or 2, in roc-types' FORMAT.md): for each
+   module an app reaches, the checker's type of each expression and pattern,
+   by span. Where several nodes share a span the outermost comes first.
+   Format 2's binding records (`l`, `r`) are can_bindings.ml's; here they
+   are passed over. *)
 
 type category = Expression | Pattern
 
@@ -36,7 +38,11 @@ let read path =
   match Tool_output.read_lines path with
   | [] -> Tool_output.malformed "%s is empty" path
   | header :: rest ->
-    let roc_version = Tool_output.header_version ~expected_words:[ "roc-types"; "1" ] header in
+    let roc_version =
+      match String.split_on_char ' ' header with
+      | _ :: "2" :: _ -> Tool_output.header_version ~expected_words:[ "roc-types"; "2" ] header
+      | _ -> Tool_output.header_version ~expected_words:[ "roc-types"; "1" ] header
+    in
     let rec modules current rows lines =
       let finished () =
         match current with
@@ -49,7 +55,10 @@ let read path =
         finished () @ modules (Some (String.sub line 3 (String.length line - 3))) [] more
       | line :: more ->
         if current = None then Tool_output.malformed "%s: a row before any `==` line" path;
-        modules current (String.split_on_char '\t' line :: rows) more
+        let fields = String.split_on_char '\t' line in
+        (match fields with
+         | ("l" | "r") :: _ -> modules current rows more
+         | _ -> modules current (fields :: rows) more)
     in
     { roc_version; modules = modules None [] rest }
 

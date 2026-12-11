@@ -99,6 +99,7 @@ function check_fixtures(build, fixtures)
   local first = {}
   local counts = {}
   for l in lines(r.out) do
+    if starts_with(l, "can check:") then print(l) end
     local m = re_find(l, "^checked ([a-z0-9_]+): [0-9]+ reads, ([0-9]+) mismatches")
     if m ~= nil then counts[m.groups[1]] = parse_int(m.groups[2])
     else
@@ -155,7 +156,9 @@ function main()
   copy("driver/check_names.ml", build .. "/driver/check_names.ml")
   copy("driver/fault_order.ml", build .. "/driver/fault_order.ml")
   copy("transpiler/provenance.ml", build .. "/driver/provenance.ml")
-  replace(build .. "/driver/dune", "(executable\n (name check_names)\n (modules provenance fault_order check_names)\n (libraries compiler-libs.common)\n " .. STRICT_FLAGS .. ")\n")
+  -- The Can check's reader and its dependencies (transpiler/can_bindings.ml).
+  for m in {"span", "tool_output", "flat_tree", "can_bindings"} do copy("transpiler/" .. m .. ".ml", build .. "/driver/" .. m .. ".ml") end
+  replace(build .. "/driver/dune", "(executable\n (name check_names)\n (modules span tool_output flat_tree can_bindings provenance fault_order check_names)\n (libraries compiler-libs.common)\n " .. STRICT_FLAGS .. ")\n")
   step("the fixtures' build", run({"dune", "build", "--root", real(build), "./driver/check_names.exe", "@fixtures/check"}, {timeout_ms = 300000, tail = 40, nice = 19}))
   check_fixtures(build, fixtures)
   if OUT == "" then remove_tree(fixtures) end

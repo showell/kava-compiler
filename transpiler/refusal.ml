@@ -43,6 +43,7 @@ type kind =
   | Unannotated_function
   | Reserved_name of string
   | Var_shadows_var of string  (** the var's name, `$` and all *)
+  | Walk_binding_differs of string  (** the read, the walk's binding and Roc's Can's, as Can_bindings.disagreements says them *)
   | Var_in_pattern of string  (** the name, `$` and all *)
   | Option_tag_ambiguous of { tag : string; candidates : string list }
       (** a tag no one union was found for (its checked type is none, or a narrowing several unions hold) that several declared unions have, one of them an option (options.ml) *)
@@ -106,6 +107,7 @@ let kind_text = function
   | Reserved_name name -> "a Roc name generated code relies on: " ^ name
   | Var_in_pattern name -> "a pattern binding the var name `" ^ name ^ "` (a lambda's parameter, a branch's, a for's or a destructuring reassignment)"
   | Var_shadows_var variable -> "`var " ^ variable ^ "` declared where a `var " ^ variable ^ "` is already in scope"
+  | Walk_binding_differs why -> "the walk's Roc scoping differs from Roc's Can: " ^ why
   | Option_tag_ambiguous { tag; candidates } ->
     "the tag " ^ tag ^ ", whose checked type names no one union (it has none, or it is a narrowing several unions hold), held by " ^ String.concat ", " candidates ^ ", where one is an option and another not, so neither `Some`/`None` nor a constructor can be chosen"
   | Empty_block -> "an empty block"
@@ -158,6 +160,7 @@ let needed = function
   | Reserved_name _ -> "a rename in port/names.txt"
   | Var_in_pattern _ -> "a plain name in the pattern, assigned to the var after"
   | Var_shadows_var _ -> "none by design: one of the two renamed in the Roc (Roc warns of the shadowing)"
+  | Walk_binding_differs _ -> "name_resolution (translate.ml) fixed to Roc's scoping, or the join (can_bindings.ml) fixed if Can's records were misread"
   | Option_tag_ambiguous _ -> "the checker's type at the tag's node, or a pass that tells the unions apart"
   | Empty_block -> "a block with a value"
   | No_item_equality _ -> "the item type's equality in the support library"

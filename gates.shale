@@ -251,6 +251,11 @@ function main()
     fail(WHO .. ": 2 names fixtures failed")
   end
   print("ok   2 " .. fixtures_line.text .. " (" .. fixtures.ms .. " ms)")
+  -- The Can check's line (driver/check_names.ml): the fixtures are built by
+  -- hand, so it says the check was skipped, and why; it must be said.
+  local can_line = re_find(fixtures.out, "can check: [^\n]*")
+  if can_line == nil then print(fixtures.out) fail(WHO .. ": 2 the names fixtures' run says nothing of the Can check") end
+  print("--   2 " .. can_line.text)
   oracle_gate()
   -- The fault-text inventory (scripts/fault_texts.shale): every fault text
   -- compiler/ declares has an oracle, or an excuse it names; a stop fails.

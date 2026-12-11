@@ -29,7 +29,7 @@ let weights =
     ("default-on-missing", 3); ("checked-u64-sub", 2); ("append-in-loop", 2); ("fragment", 8); ("unit-as-data", 2); ("bare-preposition-name", 1); ("record-as-named-arguments", 2); ("unread-field", 2); ("dec-as-int", 2); ("duplicate-shape", 2); ("string-builder-declined", 3); ("anonymous-union-type", 2) ]
 
 (* An environment for module M; [types] are `(line, checked type)` pairs. *)
-let environment ?(types = []) ?(groups = []) () =
+let environment ?(types = []) ?(groups = []) ?roc_can_scopes () =
   let records =
     List.map
       (fun (line, type_text) ->
@@ -73,6 +73,7 @@ let environment ?(types = []) ?(groups = []) () =
     faults = Faults.empty;
     counts = Counts.empty;
     current_definition = Translate.fresh_definition_state ();
+    roc_can_scopes;
   }
 
 let kinds (environment : Translate.environment) =
@@ -2639,5 +2640,76 @@ let () =
   check "so is a record" (let e = environment () in Translate.type_text e record_pair = None && kinds e = [ Refusal.Anonymous_type_in_tuple ]);
   let _, refused = read_type (flat "ty-tuple" [ ty "Str" ]) in
   check "near miss: a one-item ty-tuple is no tuple, and stays unread" (List.length refused = 1);
+  (* Roc's Can as the Roc side (can_bindings.ml), from a hand-written
+     format-2 sample in the form of roc-types' FORMAT.md, "Bindings", until
+     a format-2 roc-types is installed. Module M, as its spans say:
+       line 3  f = |n| n        the parameter `n` at 3.6-3.7, its read at 3.9-3.10
+       line 4  var $t = 1       `$t` at 4.6-4.8, in the statement 4.2-4.12
+       line 5  $t = $t + 1      the statement 5.2-5.13, its read of `$t` at 5.7-5.9
+       line 6  "${n}"           a read of `n` at 6.4-6.5, and the interpolation's own binding there
+       line 7  echo!            a platform value, bound at no source place (1.1-1.1) *)
+  let at line column stop = { Span.start = { line; column }; stop = { line; column = stop } } in
+  let sample =
+    Can_bindings.of_lines ~source:"sample"
+      [ "roc-types 2 0.1.0_RC1"; "== /m/M.roc"; "t\texpr\te_lookup_local\t3\t9\t3\t10\tStr"; "l\t3\t9\t3\t10\tassign\t3\t6\t3\t7";
+        "l\t5\t7\t5\t9\tvar_assign\t4\t6\t4\t8"; "r\t5\t2\t5\t13\t4\t6\t4\t8"; "l\t6\t4\t6\t5\tassign\t3\t6\t3\t7";
+        "l\t6\t4\t6\t5\tassign\t6\t4\t6\t5"; "l\t7\t1\t7\t6\tassign\t1\t1\t1\t1" ]
+  in
+  let m = match sample with Held modules -> Some (Can_bindings.for_module modules "/m/M.roc") | Absent _ -> None in
+  check "a format-2 sample is held, with its module" (Option.is_some m);
+  check "near miss: a format-1 output has no binding records, and says why"
+    (match Can_bindings.of_lines ~source:"old" [ "roc-types 1 0.1.0_RC1"; "== /m/M.roc"; "t\texpr\te_str\t1\t1\t1\t2\tStr" ] with
+     | Absent why -> String.length (Can_bindings.skipped_line why) > 0
+     | Held _ -> false);
+  Option.iter
+    (fun m ->
+      let held = { Can_bindings.bindings = m; top_level = [ ("f", at 3 1 10); ("g", at 2 1 10) ] } in
+      check "Can binds the read of `n` to the parameter" (Can_bindings.binding_for m ~assignment:false (at 3 9 10) = Can_binding (at 3 6 7));
+      check "an interpolation's own binding, at the read's span, is dropped"
+        (Can_bindings.binding_for m ~assignment:false (at 6 4 5) = Can_binding (at 3 6 7));
+      check "Can binds the assignment to `$t` to its var" (Can_bindings.binding_for m ~assignment:true (at 5 2 13) = Can_binding (at 4 6 8));
+      check "a read Can never looked up has no binding" (Can_bindings.binding_for m ~assignment:false (at 9 1 2) = Can_none);
+      let answer ?(assignment = false) read_span read_name walk = { Can_bindings.read_span = Some read_span; read_name; assignment; walk } in
+      check "the walk's var agrees with Can's var pattern (its name, inside the statement)"
+        (Can_bindings.disagreements m ~top_level:held.top_level
+           [ answer (at 5 7 9) "$t" (Walk_var { statement = Some (at 4 2 12); name = "$t" });
+             answer ~assignment:true (at 5 2 13) "$t" (Walk_var { statement = Some (at 4 2 12); name = "$t" }) ]
+         = []);
+      check "near miss: a var of another statement disagrees"
+        (List.length (Can_bindings.disagreements m ~top_level:held.top_level [ answer (at 5 7 9) "$t" (Walk_var { statement = Some (at 8 2 12); name = "$t" }) ]) = 1);
+      check "a module value Can has no local lookup for, and the module doesn't define, agrees (an import's)"
+        (Can_bindings.disagreements m ~top_level:held.top_level [ answer (at 9 1 2) "h" (Walk_module_value "h") ] = []);
+      check "near miss: a module value the module defines, where Can has no local lookup, disagrees"
+        (List.length (Can_bindings.disagreements m ~top_level:held.top_level [ answer (at 9 1 2) "g" (Walk_module_value "g") ]) = 1);
+      (* Check 1 wired: Translate.definition holds the walk to Can. *)
+      let spanned span kind shape =
+        incr next_id;
+        { id = !next_id; roc_kind = kind; span = Some span; shape }
+      in
+      let f_reading name =
+        {
+          definition_span = Some (at 3 1 10);
+          definition_name = "f";
+          annotation = Some (node (Type_function { parameters = [ u8 ]; result = u8 }));
+          definition_value =
+            spanned (at 3 5 10) "e-lambda"
+              (Lambda { parameters = [ spanned (at 3 6 7) "p-ident" (Binding "n") ]; body = spanned (at 3 9 10) "e-ident" (Variable { qualifier = None; base = name }) });
+        }
+      in
+      let differs d =
+        let environment = environment ~roc_can_scopes:held () in
+        ignore (Translate.definition environment d);
+        List.filter (function Refusal.Walk_binding_differs _ -> true | _ -> false) (kinds environment)
+      in
+      check "the walk's parameter is Can's: no refusal" (differs (f_reading "n") = []);
+      (* The plant: the walk resolves the read outward, to the module's `g`,
+         where Roc's Can binds it to the parameter (the review's finding 3,
+         a walk wrong where the emitter and the checker would agree). *)
+      check "planted: a walk that binds the read to the module's `g`, where Can binds the parameter, is refused naming both"
+        (match differs (f_reading "g") with
+         | [ Refusal.Walk_binding_differs why ] ->
+           contains_text why "the module's top-level g" && contains_text why "Roc's Can to the pattern at 3.6-3.7"
+         | _ -> false))
+    m;
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

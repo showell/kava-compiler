@@ -98,6 +98,8 @@ type environment = {
   faults : Faults.t;  (** the run's functions whose Err raises Fault (faults.ml) *)
   counts : Counts.t;  (** the count additions written as OCaml's `+` (counts.ml) *)
   mutable current_definition : definition_state;  (** what one definition's translation keeps (`definition_state`) *)
+  roc_can_scopes : Can_bindings.held_module option;
+      (** Roc's Can's bindings for the module (roc-types format 2), which every definition's walk is held to; none when the run has no format-2 file, which main.ml says *)
 }
 
 (* The weights of port/suspicion.txt: one `kind weight` a line. *)
@@ -426,9 +428,9 @@ let read_provenance environment (e : _ located) base : Provenance.t =
   match List.assoc_opt (e.id, base) state.roc_reads with
   | Some (Some binder) when is_var base -> (
     match List.assoc_opt (e.id, base) state.var_versions with
-    | Some version -> Roc_var_read { var = binder; version }
+    | Some version -> Roc_var_read { var = binder; version; read = Some e.id }
     | None -> Unresolved (Printf.sprintf "no-version-for-%s-at-node-%d" base e.id))
-  | Some (Some binder) -> Roc_read binder
+  | Some (Some binder) -> Roc_read { binder; read = e.id }
   | Some None -> Module_value (environment.module_name ^ "." ^ base)
   | None -> (
     match List.assoc_opt e.id state.synthetic_reads with
@@ -450,7 +452,7 @@ let assigned_binder environment (s : _ located) variable : Provenance.t =
 (* A ref's assignment reads the ref: the version before it. *)
 let assigned_read environment (s : _ located) variable : Provenance.t =
   match (assigned_var environment s variable, List.assoc_opt (s.id, variable) environment.current_definition.var_versions) with
-  | Some var, Some version -> Roc_var_read { var; version }
+  | Some var, Some version -> Roc_var_read { var; version; read = Some s.id }
   | _ -> Unresolved (Printf.sprintf "no-Roc-binding-for-%s-at-node-%d" variable s.id)
 
 (* The vars the walk's Roc scoping has at a loop statement. *)
@@ -468,11 +470,11 @@ let loop_var_binder environment s ~(body : _ located) variable =
 
 (* A read of a var as the loop starts. *)
 let loop_var_read_before environment s variable =
-  loop_var environment s variable (fun v -> Roc_var_read { var = v.var_binding; version = v.version_before })
+  loop_var environment s variable (fun v -> Roc_var_read { var = v.var_binding; version = v.version_before; read = None })
 
 (* A read of a var at the end of the loop's body (the next round's value). *)
 let loop_var_read_at_body_end environment s variable =
-  loop_var environment s variable (fun v -> Roc_var_read { var = v.var_binding; version = v.version_at_body_end })
+  loop_var environment s variable (fun v -> Roc_var_read { var = v.var_binding; version = v.version_at_body_end; read = None })
 
 (* A tag's constructor: Roc's `Err` is OCaml's `Error`; a tag spelled as one
    generated code relies on is refused unless names.txt renames it. *)
@@ -2331,6 +2333,7 @@ type name_resolution = {
   roc_reads : ((int * string) * int option) list;  (** see [definition_state.roc_reads] *)
   var_versions : ((int * string) * int) list;  (** see [definition_state.var_versions] *)
   vars_at_loops : (int * (string * loop_var) list) list;  (** see [definition_state.vars_at_loops] *)
+  walk_answers : Can_bindings.walk_answer list;  (** each read and assignment with the walk's binding, by spans, for the check against Roc's Can *)
 }
 
 
@@ -2351,7 +2354,7 @@ type name_resolution = {
    set first. *)
 let name_resolution environment (d : definition) : name_resolution =
   let parameters, body = parameters_and_body d in
-  let var_shadow_refusals = ref [] and spellings = ref [] and roc_reads = ref [] and var_versions = ref [] and vars_at_loops = ref [] in
+  let var_shadow_refusals = ref [] and spellings = ref [] and roc_reads = ref [] and var_versions = ref [] and vars_at_loops = ref [] and walk_answers = ref [] in
   (* Each var binding's current version, in Roc's order: the node of its
      `var` statement, then of each assignment, a loop body's entry, a
      fold's `for` (see [loop_var]). *)
@@ -2370,11 +2373,18 @@ let name_resolution environment (d : definition) : name_resolution =
   let bind_pattern scope (p : pattern) =
     List.fold_left (fun scope (n, node) -> if is_var n then scope else bind scope node n) scope (pattern_bindings p)
   in
-  let read ?(at_node : _ located option) scope roc_spelling =
+  let read ?(at_node : _ located option) ?(assignment = false) scope roc_spelling =
     let target = List.find_opt (fun b -> b.roc_spelling = roc_spelling) scope in
     Option.iter
       (fun (node : _ located) ->
         roc_reads := ((node.id, roc_spelling), Option.map (fun b -> b.bound_at.id) target) :: !roc_reads;
+        let walk : Can_bindings.walk_binding =
+          match target with
+          | Some { bound_at = { roc_kind = "s-var"; span; _ }; _ } -> Walk_var { statement = span; name = roc_spelling }
+          | Some b -> Walk_pattern b.bound_at.span
+          | None -> Walk_module_value roc_spelling
+        in
+        walk_answers := { Can_bindings.read_span = node.span; read_name = roc_spelling; assignment; walk } :: !walk_answers;
         match target with
         | Some b when is_var roc_spelling && Hashtbl.mem versions b.bound_at.id ->
           var_versions := ((node.id, roc_spelling), Hashtbl.find versions b.bound_at.id) :: !var_versions
@@ -2462,7 +2472,7 @@ let name_resolution environment (d : definition) : name_resolution =
         walk_statements (bind scope s variable) rest
       | Assign { variable; assigned } ->
         walk scope assigned;
-        read ~at_node:s scope variable;
+        read ~at_node:s ~assignment:true scope variable;
         (match List.find_opt (fun b -> b.roc_spelling = variable) scope with
          | Some b -> Hashtbl.replace versions b.bound_at.id s.id
          | None -> ());
@@ -2487,7 +2497,7 @@ let name_resolution environment (d : definition) : name_resolution =
         walk_statements scope rest)
   in
   walk (List.fold_left (fun scope p -> bind_pattern scope p) [] parameters) body;
-  { var_shadow_refusals = List.rev !var_shadow_refusals; ocaml_spellings = !spellings; roc_reads = !roc_reads; var_versions = !var_versions; vars_at_loops = !vars_at_loops }
+  { var_shadow_refusals = List.rev !var_shadow_refusals; ocaml_spellings = !spellings; roc_reads = !roc_reads; var_versions = !var_versions; vars_at_loops = !vars_at_loops; walk_answers = List.rev !walk_answers }
 
 (* A definition's OCaml name at module level, as `definition` writes it:
    a nominal type's function by names.txt (none when it names none, which
@@ -2522,6 +2532,14 @@ let definition environment (d : definition) =
   environment.current_definition.roc_reads <- resolution.roc_reads;
   environment.current_definition.var_versions <- resolution.var_versions;
   environment.current_definition.vars_at_loops <- resolution.vars_at_loops;
+  (* The walk held to Roc's own Can (docs/PLAN.md, "Roc's own scoping as
+     the Roc side"): a read it binds otherwise is refused, naming both. *)
+  Option.iter
+    (fun (held : Can_bindings.held_module) ->
+      List.iter
+        (fun why -> Refusal.refuse environment.refusals (Walk_binding_differs why) d.definition_value)
+        (Can_bindings.disagreements held.bindings ~top_level:held.top_level resolution.walk_answers))
+    environment.roc_can_scopes;
   let vars_shadow = resolution.var_shadow_refusals <> [] in
   List.iter (fun (bound_at, kind) -> Refusal.refuse environment.refusals kind bound_at) resolution.var_shadow_refusals;
   let* name, rename_note =

@@ -38,6 +38,13 @@ let run ~flat_path ~types_path ~port_folder ~hand_folder ~roc_version ~out_folde
   Provenance.start_recording ();
   let tree = Flat_tree.read flat_path in
   let types = Checked_types.read types_path in
+  (* Roc's Can's bindings (roc-types format 2), which every definition's
+     walk is held to; a format-1 file has none, and the run says so. *)
+  let roc_can = Can_bindings.read types_path in
+  print_endline
+    (match roc_can with
+     | Absent why -> Can_bindings.skipped_line why
+     | Held _ -> "can check: on: every read the walk resolves is held to Roc's Can (roc-types format 2)");
   List.iter
     (fun (tool, version) ->
       if version <> roc_version then
@@ -61,6 +68,20 @@ let run ~flat_path ~types_path ~port_folder ~hand_folder ~roc_version ~out_folde
         Option.map (fun m -> (f, m, refusals)) (Reader.roc_module refusals ~source f))
       tree.files
   in
+  (* Each module's Can bindings with its top-level definitions, by name. *)
+  let roc_can_scopes = Hashtbl.create 16 in
+  (match roc_can with
+   | Absent _ -> ()
+   | Held modules ->
+     List.iter
+       (fun ((f : Flat_tree.file), (m : Syntax.roc_module), _) ->
+         let last_part name = match String.rindex_opt name '.' with Some at -> String.sub name (at + 1) (String.length name - at - 1) | None -> name in
+         Hashtbl.replace roc_can_scopes m.module_name
+           {
+             Can_bindings.bindings = Can_bindings.for_module modules f.path;
+             top_level = List.filter_map (fun (d : Syntax.definition) -> Option.map (fun s -> (last_part d.definition_name, s)) d.definition_span) m.definitions;
+           })
+       as_read);
   (* A table line that names no declared type or field is a no-op: stop. *)
   (match
      Cut_over_shapes.unused shapes
@@ -313,6 +334,7 @@ let run ~flat_path ~types_path ~port_folder ~hand_folder ~roc_version ~out_folde
       faults;
       counts;
       current_definition = Translate.fresh_definition_state ();
+      roc_can_scopes = Hashtbl.find_opt roc_can_scopes final.module_name;
     }
   in
   (* The count additions written as OCaml's `+` (counts.ml), decided once

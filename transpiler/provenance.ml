@@ -12,10 +12,12 @@
 
 type t =
   | Roc_binder of int  (** a binding of the Roc (not a var): the node id of its Binding pattern *)
-  | Roc_read of int  (** a read the walk's Roc scoping resolves to the binding of this node id *)
+  | Roc_read of { binder : int; read : int }
+      (** a read, at roc-ast node [read], the walk's Roc scoping resolves to the binding of node [binder] *)
   | Roc_var_binder of { var : int; version : int option }
       (** a binder of the var whose `var` statement has node id [var], holding the value [version] gives it (the node of its `var` statement, an assignment, a loop's body or a fold's `for`); none for a ref, which holds every version *)
-  | Roc_var_read of { var : int; version : int }  (** a read of that var where Roc's order gives it that version *)
+  | Roc_var_read of { var : int; version : int; read : int option }
+      (** a read of that var where Roc's order gives it that version; [read] is the Roc node read (a variable, or an assignment's statement), none for a read the emitter adds (a loop's call) *)
   | Module_value of string
       (** a module's top-level value, bound or read unqualified: `Parser.advance`, or a derived equality `Lexer.TokenKind.derived_is_eq` *)
   | Generated_binder of int  (** a name the emitter binds on its own (`loop_1`, `value`), numbered once per binding *)
@@ -25,10 +27,11 @@ type t =
 
 let to_line = function
   | Roc_binder id -> Printf.sprintf "roc-binder %d" id
-  | Roc_read id -> Printf.sprintf "roc-read %d" id
+  | Roc_read { binder; read } -> Printf.sprintf "roc-read %d read %d" binder read
   | Roc_var_binder { var; version = Some v } -> Printf.sprintf "roc-var-binder %d version %d" var v
   | Roc_var_binder { var; version = None } -> Printf.sprintf "roc-var-binder %d every-version" var
-  | Roc_var_read { var; version } -> Printf.sprintf "roc-var-read %d version %d" var version
+  | Roc_var_read { var; version; read = Some read } -> Printf.sprintf "roc-var-read %d version %d read %d" var version read
+  | Roc_var_read { var; version; read = None } -> Printf.sprintf "roc-var-read %d version %d" var version
   | Module_value name -> "module-value " ^ name
   | Generated_binder n -> Printf.sprintf "generated-binder %d" n
   | Generated_read n -> Printf.sprintf "generated-read %d" n
@@ -38,10 +41,12 @@ let to_line = function
 let of_line words =
   match words with
   | [ "roc-binder"; id ] -> Roc_binder (int_of_string id)
-  | [ "roc-read"; id ] -> Roc_read (int_of_string id)
+  | [ "roc-read"; binder; "read"; read ] -> Roc_read { binder = int_of_string binder; read = int_of_string read }
   | [ "roc-var-binder"; var; "version"; v ] -> Roc_var_binder { var = int_of_string var; version = Some (int_of_string v) }
   | [ "roc-var-binder"; var; "every-version" ] -> Roc_var_binder { var = int_of_string var; version = None }
-  | [ "roc-var-read"; var; "version"; v ] -> Roc_var_read { var = int_of_string var; version = int_of_string v }
+  | [ "roc-var-read"; var; "version"; v; "read"; read ] ->
+    Roc_var_read { var = int_of_string var; version = int_of_string v; read = Some (int_of_string read) }
+  | [ "roc-var-read"; var; "version"; v ] -> Roc_var_read { var = int_of_string var; version = int_of_string v; read = None }
   | [ "module-value"; name ] -> Module_value name
   | [ "generated-binder"; n ] -> Generated_binder (int_of_string n)
   | [ "generated-read"; n ] -> Generated_read (int_of_string n)
