@@ -10,6 +10,8 @@
 --                                                    "Another roc-types"), for a release not yet installed
 --   ... source=build:lanes/kava-lifts-3              another roc-js-interpreter checkout (a Roc lift
 --                                                    under review), in place of repos:roc-js-interpreter
+--   ... app=js/roc/JsCanvas.roc                     another app for roc-types, one that reaches the
+--                                                    run's modules (the VM's: docs/VM.md)
 --
 -- With no `modules`, it runs on the modules generated/ holds (each file's
 -- first line names its Roc module); with none there, it says so. A module
@@ -47,7 +49,10 @@ use("./module_order.shale")
 use("./module_files.shale")
 const WHO = "scripts/transpile.shale"
 const SOURCE = arg("source", "repos:roc-js-interpreter")
-const APP = "kava/roc/Kava.roc"
+-- The app roc-types reads, which must reach every module of the run:
+-- kava's command by default; the VM's modules need an app that runs the VM
+-- (scripts/probe_kava.shale's unit=vm passes js/roc/JsCanvas.roc).
+const APP = arg("app", "kava/roc/Kava.roc")
 const ROC_AST = "tools:roc-ast/bin/roc-ast"
 const ROC_TYPES_DIR = "tools:roc-types-"
 -- Another roc-types than the installed one for the pin (a Shale path), to
@@ -153,6 +158,29 @@ function imports_of(modules)
     imports[m] = mine
   end
   return imports
+end
+
+-- Of the cut-over modules [cut_over], those the run's [modules] import,
+-- directly or through each other: another app (`app=`) types only the
+-- modules it reaches, so a cut-over module the run never reads, which that
+-- app may not reach (AstLines, for the VM), is left out of the context.
+function context_reached(modules, cut_over)
+  local reached = {}
+  local queue = {}
+  for m in modules do push(queue, m) end
+  while #queue > 0 do
+    local m = pop(queue)
+    for h in re_lines(read(roc_path(m)), "^import (?:js\\.)?([A-Za-z]+)") do
+      local i = re_find(h.text, "^import (?:js\\.)?([A-Za-z]+)").groups[1]
+      if has_item(cut_over, i) and not has_key(reached, i) then
+        reached[i] = true
+        push(queue, i)
+      end
+    end
+  end
+  local kept = {}
+  for c in cut_over do if has_key(reached, c) then push(kept, c) end end
+  return kept
 end
 
 -- Builds CANDIDATE with its context and runs the names check on it (see
@@ -314,6 +342,13 @@ function main()
       push(cut_over, c.group)
       push(paths, real(roc_path(c.group)))
     end
+  end
+  if APP ~= "kava/roc/Kava.roc" then
+    local kept = context_reached(modules, cut_over)
+    paths = {}
+    for m in modules do push(paths, real(roc_path(m))) end
+    for c in kept do push(paths, real(roc_path(c))) end
+    cut_over = kept
   end
   local flat = run({real(ROC_AST), "--flat"}, {stdin = join(paths, "\n") .. "\n", timeout_ms = 60000, whole = 200000000})
   if flat.code ~= 0 then print(sub(flat.out, 1, 4000)) fail(WHO .. ": roc-ast refused a module") end

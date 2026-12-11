@@ -5,6 +5,7 @@
 --
 --   shale scripts/probe_kava.shale            U1+U2, the base and the reader
 --   ... unit=u3                               U3, ownership (with U1+U2 below it)
+--   ... unit=vm                               the VM's modules (docs/VM.md), on the Roc-shaped tree
 --   ... roc_types=P                           with another roc-types (docs/GATES.md, "Another roc-types")
 --   ... source=P                              another roc-js-interpreter checkout (a Roc lift under review)
 --
@@ -31,14 +32,22 @@ const U12_MODULES = "Ast,Edits,KavaTypes,KavaChecks,KavaCostSize,KavaCoercions,K
 const U12_ENTRIES = "KavaReader.program\nEdits.text_with\nKavaState.expect_statements\n"
 const U3_MODULES = U12_MODULES .. ",KavaOwnershipTypes,KavaOwnershipPaths,KavaOwnershipNames,KavaOwnershipHolds,KavaOwnershipHandlings,KavaOwnershipScopes,KavaOwnershipWalk,KavaOwnership,KavaOwnershipExpects"
 const U3_ENTRIES = U12_ENTRIES .. "KavaOwnership.tree_of\nKavaOwnership.found_in\nKavaOwnershipExpects.expects_read_only\n"
+-- The VM (docs/VM.md): js/roc's bytecode compiler, machine and value rules,
+-- over the Roc-shaped tree as the middle reads it; the front end below is
+-- the hand OCaml, context to the run. Its entries are what js-vm and
+-- js-canvas call (JsVm.roc, JsCanvas.roc), and roc-types reads JsCanvas.roc,
+-- the app that reaches them all (Kava.roc reaches none of Vm's modules).
+const VM_MODULES = "Ast,Heap,Inspect,ValueRules,Bytecode,Compile,Canvas,Collector,Events,Machine,ArrayRules,CollectionRules,StringRules,BuiltinRules,Instructions,Vm"
+const VM_ENTRIES = "Compile.program\nVm.run!\nVm.start!\nVm.tick!\nVm.with_click\nVm.waits\nVm.standing\nVm.cell_count\nVm.in_use_count\nCanvas.line_of\n"
+const VM_APP = "js/roc/JsCanvas.roc"
 const UNIT = arg("unit", "u12")
-const UNIT_MODULES = (UNIT == "u3" and U3_MODULES) or U12_MODULES
-const UNIT_ENTRIES = (UNIT == "u3" and U3_ENTRIES) or U12_ENTRIES
+const UNIT_MODULES = (UNIT == "u3" and U3_MODULES) or (UNIT == "vm" and VM_MODULES) or U12_MODULES
+const UNIT_ENTRIES = (UNIT == "u3" and U3_ENTRIES) or (UNIT == "vm" and VM_ENTRIES) or U12_ENTRIES
 const ROC_TYPES = arg("roc_types", "")
 const SOURCE = arg("source", "")
 
 function main()
-  if UNIT ~= "u12" and UNIT ~= "u3" then fail(WHO .. ": unit is u12 or u3, not " .. UNIT) end
+  if UNIT ~= "u12" and UNIT ~= "u3" and UNIT ~= "vm" then fail(WHO .. ": unit is u12, u3 or vm, not " .. UNIT) end
   mkdir("build:scratch/probe-kava")
   -- This checkout's earlier probes go first: one report a checkout.
   for name in ls("build:scratch/probe-kava") do
@@ -48,6 +57,15 @@ function main()
   local port = scratch .. "/port"
   mkdir(port)
   for p in glob("port/*") do copy(p, port .. "/" .. basename(p)) end
+  -- The VM's run holds none of kava's middle: port/'s lines that name a
+  -- kava module (its entries, its ownership place) would name nothing there.
+  -- Parser.program_of stays an entry: the Roc-shaped tree keeps every tag.
+  if UNIT == "vm" then
+    local shapes = {}
+    for l in lines(read(port .. "/cut_over_shapes.txt")) do if not starts_with(l, "Kava") then push(shapes, l) end end
+    replace(port .. "/cut_over_shapes.txt", join(shapes, "\n") .. "\n")
+    replace(port .. "/entry_points.txt", "Parser.program_of\n")
+  end
   -- port/entry_points.txt names a written unit's entries already: add the rest.
   local present = set_of(lines(read(port .. "/entry_points.txt")))
   for e in lines(UNIT_ENTRIES) do if e ~= "" and not has_key(present, e) then append(port .. "/entry_points.txt", e .. "\n") end end
@@ -55,6 +73,7 @@ function main()
     "scratch=" .. scratch .. "/tools"}
   if ROC_TYPES ~= "" then push(argv, "roc_types=" .. ROC_TYPES) end
   if SOURCE ~= "" then push(argv, "source=" .. SOURCE) end
+  if UNIT == "vm" then push(argv, "app=" .. VM_APP) end
   local r = run(argv, {timeout_ms = 300000, tail = 100000})
   replace(scratch .. "/transpile.out", r.out)
   local counts = {}
