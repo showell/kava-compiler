@@ -22,8 +22,9 @@
      2^31 + n + 1. Reaching OCaml's max_int (2^62 - 1) takes about 4.6e18
      steps, beyond any run; U64.plus would raise at the same place, never
      earlier. So `+` is exact wherever U64.plus is.
-   - Only U64 and I64 (`native`'s [library]): U8 and U32 crash at their own
-     smaller bound, which a count may reach.
+   - Only U64 and I64 (`decide`'s [library_of]): U8 and U32 crash at their
+     own smaller bound, which a count may reach; a Dec isn't written with
+     a library `+`.
 
    Declined, with why (main.exe prints them): a var with a `+ 1` that
    starts elsewhere (a parameter, a field, a length) or is written any
@@ -33,13 +34,15 @@
 
 open Syntax
 
+(* Node ids number a module's nodes from 1 (flat_tree.ml), so two modules
+   share ids: every node here is keyed by its module too. *)
 type t = {
-  native_additions : int list;  (** the `+` nodes of count additions *)
-  counters : (string * string) list;  (** `Module.function` and each counter, for main.exe's report *)
+  native_additions : (string * int) list;  (** each native `+` node, by (module, id) *)
+  native_counters : (string * string) list;  (** `Module.function` and each counter whose additions are native *)
   declined : (string * string) list;  (** `Module.function $var` with why its `+ 1` keeps the checked form *)
 }
 
-let empty = { native_additions = []; counters = []; declined = [] }
+let empty = { native_additions = []; native_counters = []; declined = [] }
 
 (* The largest start a counter may have. *)
 let start_bound = 1 lsl 31
@@ -70,8 +73,11 @@ let rec statements (e : expression) =
   | Block ss -> List.concat_map (fun s -> s :: List.concat_map statements (statement_parts s)) ss
   | _ -> List.concat_map statements (parts e)
 
-(* [definitions]: each translated module's reached definitions, by module. *)
-let decide ~(definitions : (string * definition) list) =
+(* [definitions]: each translated module's reached definitions, by module;
+   [library_of module_name e]: the number library a `+` node adds with
+   (`U64`, `I64`, `U8`, ...), by its left operand's checked type, as
+   translate.ml writes it; None for a Dec or an unknown type. *)
+let decide ~library_of ~(definitions : (string * definition) list) =
   List.fold_left
     (fun t (module_name, (d : definition)) ->
       let where = module_name ^ "." ^ d.definition_name in
@@ -87,16 +93,23 @@ let decide ~(definitions : (string * definition) list) =
             if initials = [] then Some "it is no var of this function"
             else if not (List.for_all small_literal initials) then Some "it starts at no integer literal of at most 2^31"
             else if not (List.for_all (fun a -> incremented a = Some variable) assigned) then Some "an assignment is not the var plus 1"
-            else None
+            else
+              match
+                List.find_map
+                  (fun (v, e) -> if v <> variable then None else match library_of module_name e with Some ("U64" | "I64") -> None | Some l -> Some l | None -> Some "no U64 or I64 (a Dec, or untyped)")
+                  additions
+              with
+              | Some library -> Some ("it adds with " ^ library ^ ": only U64 and I64 are native (U8 and U32 crash at a smaller bound)")
+              | None -> None
           in
           match why with
           | Some why -> { t with declined = t.declined @ [ (where ^ " " ^ variable, why) ] }
           | None ->
-            let ids = List.filter_map (fun (v, (e : expression)) -> if v = variable then Some e.id else None) additions in
-            { t with native_additions = t.native_additions @ ids; counters = t.counters @ [ (where, variable) ] })
+            let ids = List.filter_map (fun (v, (e : expression)) -> if v = variable then Some (module_name, e.id) else None) additions in
+            { t with native_additions = t.native_additions @ ids; native_counters = t.native_counters @ [ (where, variable) ] })
         t vars)
     empty definitions
 
-(* Whether an addition of [library]'s numbers is a count addition, written
-   as OCaml's `+`. *)
-let native t ~library (e : expression) = (library = "U64" || library = "I64") && List.mem e.id t.native_additions
+(* Whether [e], a node of [module_name], is a count addition written as
+   OCaml's `+` (its library was checked by `decide`). *)
+let native t ~module_name (e : expression) = List.mem (module_name, e.id) t.native_additions

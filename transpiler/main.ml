@@ -208,19 +208,7 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
            fragments)
       ~modules:(List.map (fun (_, _, (final : Syntax.roc_module), _, _, _, _, _, _) -> (final, final.definitions)) prepared)
   in
-  (* The count additions written as OCaml's `+` (counts.ml), decided once
-     for the run over the translated modules' reached definitions. *)
-  let counts =
-    Counts.decide
-      ~definitions:
-        (List.concat_map
-           (fun (_, (whole : Syntax.roc_module), _, _, _, reached, _, _, _) ->
-             if List.mem whole.module_name cut_over then [] else List.map (fun d -> (whole.module_name, d)) reached)
-           prepared)
-  in
-  List.iter (fun (where, variable) -> Printf.printf "native int: %s %s (a counter: a literal start, only `+ 1`)\n" where variable) counts.Counts.counters;
-  List.iter (fun (key, why) -> Printf.printf "native int declined: %s: %s\n" key why) counts.declined;
-  let environment_for ?(builders = builders) ?(options = options) ?(totality = Totality.empty) ?(structural = []) (final : Syntax.roc_module) refusals index =
+  let environment_counted ~counts ?(builders = builders) ?(options = options) ?(totality = Totality.empty) ?(structural = []) (final : Syntax.roc_module) refusals index =
     {
       Translate.refusals;
       types = index;
@@ -285,6 +273,27 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
       counts;
       current_definition = Translate.fresh_definition_state ();
     }
+  in
+  (* The count additions written as OCaml's `+` (counts.ml), decided once
+     for the run over the translated modules' reached definitions, each
+     `+` typed in its own module. *)
+  let counts =
+    let library_of module_name e =
+      match List.find_opt (fun (_, (whole : Syntax.roc_module), _, _, _, _, _, _, _) -> whole.module_name = module_name) prepared with
+      | Some (_, _, final, _, _, _, _, _, index) -> Translate.addition_library (environment_counted ~counts:Counts.empty final (Refusal.collector ()) index) e
+      | None -> None
+    in
+    Counts.decide ~library_of
+      ~definitions:
+        (List.concat_map
+           (fun (_, (whole : Syntax.roc_module), _, _, _, reached, _, _, _) ->
+             if List.mem whole.module_name cut_over then [] else List.map (fun d -> (whole.module_name, d)) reached)
+           prepared)
+  in
+  List.iter (fun (where, variable) -> Printf.printf "native int: %s %s (a U64 or I64 counter: a literal start, only `+ 1`)\n" where variable) counts.Counts.native_counters;
+  List.iter (fun (key, why) -> Printf.printf "native int declined: %s: %s\n" key why) counts.declined;
+  let environment_for ?builders ?options ?totality ?structural final refusals index =
+    environment_counted ~counts ?builders ?options ?totality ?structural final refusals index
   in
   (* The functions that never raise (totality.ml), decided once for the run;
      a method call's builtin is read with each module's environment, made

@@ -1013,15 +1013,16 @@ let method_builtin environment (e : expression) =
     | _ -> None)
   | _ -> None
 
-(* Whether [e] is a count addition counts.ml writes as OCaml's `+`: by its
-   left operand's number type, as the Binary case reads it. *)
-let count_addition environment (e : expression) =
+(* The number library a `+` adds with, by its left operand's type, as the
+   Binary case reads it (counts.ml asks it). *)
+let addition_library environment (e : expression) =
   match e.shape with
   | Binary { operator = Plus; left; _ } -> (
-    match value_type environment left with
-    | Some (Named t) -> ( match number_module t with Some library -> Counts.native environment.counts ~library e | None -> false)
-    | _ -> false)
-  | _ -> false
+    match value_type environment left with Some (Named t) -> number_module t | _ -> None)
+  | _ -> None
+
+(* Whether [e] is a count addition counts.ml writes as OCaml's `+`. *)
+let is_native_count_addition environment (e : expression) = Counts.native environment.counts ~module_name:environment.module_name e
 
 (* What totality.ml needs of the types: a method call's builtin, and the
    equality an `==` on [left]'s type uses (as the Binary case below
@@ -1034,7 +1035,7 @@ let totality_typed environment =
     | Some (Named t) when String.contains t '.' && nominal_function environment t "is_eq" <> None -> Calls { qualifier = Some t; base = "is_eq" }
     | _ -> Unknown
   in
-  { Totality.method_builtin = method_builtin environment; equality; native_addition = count_addition environment }
+  { Totality.method_builtin = method_builtin environment; equality; native_addition = is_native_count_addition environment }
 
 (* Roc evaluates operands left to right, and OCaml's arguments right to
    left: the operands Totality.operand_binding_flags names (two or more that
@@ -1443,7 +1444,7 @@ let rec expression environment (e : expression) : string option =
       in
       let lets, texts = in_source_order environment [ left; right ] [ left_text; right_text ] in
       let call =
-        if count_addition environment e then
+        if is_native_count_addition environment e then
           (* A count addition (counts.ml): OCaml's `+`, exact below 2^62. *)
           Printf.sprintf "%s + %s" (parenthesized (List.nth texts 0)) (parenthesized (List.nth texts 1))
         else Printf.sprintf "%s.%s %s %s" library function_name (parenthesized (List.nth texts 0)) (parenthesized (List.nth texts 1))

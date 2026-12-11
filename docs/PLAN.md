@@ -891,9 +891,15 @@ measure.
   4.6e18 steps) and total. Record fields decline (code the run doesn't
   see can build a record). In the harness: NumberText.leading_zero_count
   `$i`, ParserBasics.label_number `$at`, Resolve.frame `$at`, Resolve.slot
-  `$hops` (and Parser.switch_statement's `$defaults`, a Dec, which only
-  U64 and I64 take); ParserBasics.matching_close's `$i` (starts at a
-  field) and `$depth` (also decremented) declined. `U64.` 48 to 44;
+  `$hops`; declined: ParserBasics.matching_close's `$i` (starts at a
+  field) and `$depth` (also decremented), and Parser.switch_statement's
+  `$defaults` (a Dec: only U64 and I64 are native, `decide` reads each
+  `+`'s type in its own module). Every native `+` is keyed by (module,
+  node id): ids number one module's nodes (flat_tree.ml). The other
+  tables keyed by node id are per definition (Faults' uses, Options'
+  callees, translate.ml's definition state, Totality's operand lists) or
+  already keyed by module (String_builders); Provenance's table is keyed
+  by its own sentinel numbers and written per module. `U64.` 48 to 44;
   Resolve's 64 lets stay, since `frame` subtracts (a subtraction is no
   addition, and below 0 it must crash as Roc does). The number-divergence
   report counts compiler/ only, so it is unchanged (13 sites).
