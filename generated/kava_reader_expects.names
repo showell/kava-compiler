@@ -30,76 +30,76 @@
 1491 joined_line module-value KavaReaderExpects.joined_line
 1504 reader roc-binder 133
 1532 first roc-binder 134
-1570 depth roc-var-binder 137 version 137
-1684 at roc-var-binder 139 version 139
-1690 first roc-read 134 read 140
-1708 loop_1 generated-binder 257
-1715 at roc-var-binder 139 version 148
-1718 depth roc-var-binder 137 version 148
-1742 at roc-var-read 139 version 148 read 143
-1748 reader roc-read 133 read 146
-1796 token roc-binder 151
-1805 Kava_state.token_at module-value KavaState.token_at
-1826 reader roc-read 133 read 154
-1835 at roc-var-read 139 version 148 read 155
-1847 is_joining roc-binder 157
-1868 token roc-read 151 read 161
-2101 at roc-var-read 139 version 148 read 192
-2106 first roc-read 134 read 193
-2133 depth roc-var-read 137 version 148 read 196
-2248 Equality.break_is_eq module-value Lexer.Break.derived_is_eq
-2271 token roc-read 151 read 202
-2331 is_joining roc-read 157 read 205
-2366 at roc-var-read 139 version 148 read 211
-2385 depth roc-var-binder 137 version 212
-2401 token roc-read 151 read 217
-2517 depth roc-var-read 137 version 148 read 232
-2703 depth roc-var-read 137 version 148 read 246
-2819 depth roc-var-read 137 version 148 read 250
-2834 at roc-var-binder 139 version 251
-2850 at roc-var-read 139 version 148 read 254
-2863 loop_1 generated-read 257
-2871 at roc-var-read 139 version 251
-2876 depth roc-var-read 137 version 212
-2907 loop_1 generated-read 257
-2914 at roc-var-read 139 version 139
-2917 depth roc-var-read 137 version 137
-2932 expect_kept_apart module-value KavaReaderExpects.expect_kept_apart
-2951 reader roc-binder 270
-3185 stated roc-binder 274
-3224 reader roc-read 270 read 281
-3266 expected roc-binder 286
-3279 expected roc-read 286 read 289
-3331 at roc-var-binder 291 every-version
-3336 ref stdlib Stdlib.ref
-3351 count roc-binder 294
-3372 reader roc-read 270 read 299
-3430 at roc-var-read 291 version 306 read 304
-3435 count roc-read 294 read 305
-3459 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
-3485 Kava_state.token_at module-value KavaState.token_at
-3506 reader roc-read 270 read 315
-3516 at roc-var-read 291 version 306 read 316
-3581 not stdlib Stdlib.not
-3602 stated roc-read 274 read 325
-3612 at roc-var-read 291 version 306 read 327
-3726 before roc-binder 331
-3752 at roc-var-read 291 version 306 read 334
-3810 Kava_state.token_at module-value KavaState.token_at
-3831 reader roc-read 270 read 348
-3935 at roc-var-read 291 version 306 read 350
-3989 not stdlib Stdlib.not
-3994 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
-4018 before roc-read 331 read 356
-4052 not stdlib Stdlib.not
-4057 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
-4081 before roc-read 331 read 362
-4125 raise stdlib Stdlib.raise
-4154 Kava_state.fault_here module-value KavaState.fault_here
-4181 reader roc-read 270 read 376
-4200 at roc-var-read 291 version 306 read 378
-4227 expect_named module-value KavaReaderExpects.expect_named
-4258 at roc-var-read 291 version 306 read 380
-4267 at roc-var-read 291 version 306 read 383
-4322 value generated-binder 259
-4331 value generated-read 259
+1591 depth roc-var-binder 137 version 137
+1705 at roc-var-binder 139 version 139
+1711 first roc-read 134 read 140
+1729 loop_1 generated-binder 484
+1736 at roc-var-binder 139 version 148
+1739 depth roc-var-binder 137 version 148
+1763 at roc-var-read 139 version 148 read 143
+1769 reader roc-read 133 read 146
+1817 token roc-binder 151
+1826 Kava_state.token_at module-value KavaState.token_at
+1847 reader roc-read 133 read 154
+1856 at roc-var-read 139 version 148 read 155
+1868 is_joining roc-binder 157
+1889 token roc-read 151 read 161
+2122 at roc-var-read 139 version 148 read 192
+2127 first roc-read 134 read 193
+2154 depth roc-var-read 137 version 148 read 196
+2269 Equality.break_is_eq module-value Lexer.Break.derived_is_eq
+2292 token roc-read 151 read 202
+2352 is_joining roc-read 157 read 205
+2385 at roc-var-read 139 version 148 read 211
+2404 depth roc-var-binder 137 version 212
+2420 token roc-read 151 read 217
+2536 depth roc-var-read 137 version 148 read 232
+2722 depth roc-var-read 137 version 148 read 246
+2838 depth roc-var-read 137 version 148 read 250
+2853 at roc-var-binder 139 version 251
+2869 at roc-var-read 139 version 148 read 254
+2882 loop_1 generated-read 484
+2890 at roc-var-read 139 version 251
+2895 depth roc-var-read 137 version 212
+2939 loop_1 generated-read 484
+2946 at roc-var-read 139 version 139
+2949 depth roc-var-read 137 version 137
+2964 expect_kept_apart module-value KavaReaderExpects.expect_kept_apart
+2983 reader roc-binder 270
+3217 stated roc-binder 274
+3256 reader roc-read 270 read 281
+3298 expected roc-binder 286
+3311 expected roc-read 286 read 289
+3363 at roc-var-binder 291 every-version
+3368 ref stdlib Stdlib.ref
+3383 count roc-binder 294
+3404 reader roc-read 270 read 299
+3462 at roc-var-read 291 version 306 read 304
+3467 count roc-read 294 read 305
+3491 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
+3517 Kava_state.token_at module-value KavaState.token_at
+3538 reader roc-read 270 read 315
+3548 at roc-var-read 291 version 306 read 316
+3613 not stdlib Stdlib.not
+3634 stated roc-read 274 read 325
+3644 at roc-var-read 291 version 306 read 327
+3758 before roc-binder 331
+3784 at roc-var-read 291 version 306 read 334
+3842 Kava_state.token_at module-value KavaState.token_at
+3863 reader roc-read 270 read 348
+3967 at roc-var-read 291 version 306 read 350
+4021 not stdlib Stdlib.not
+4026 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
+4050 before roc-read 331 read 356
+4084 not stdlib Stdlib.not
+4089 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
+4113 before roc-read 331 read 362
+4157 raise stdlib Stdlib.raise
+4186 Kava_state.fault_here module-value KavaState.fault_here
+4213 reader roc-read 270 read 376
+4232 at roc-var-read 291 version 306 read 378
+4259 expect_named module-value KavaReaderExpects.expect_named
+4290 at roc-var-read 291 version 306 read 380
+4299 at roc-var-read 291 version 306 read 383
+4354 value generated-binder 486
+4363 value generated-read 486

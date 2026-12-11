@@ -1065,6 +1065,30 @@ let () =
   let unowned_span, unowned_added, _ = Anonymous_types.name_types plain_names span_module in
   check "near miss: an unowned field record gets one name for its shape"
     (List.map (fun d -> d.type_name) unowned_added = [ "span_first" ] && span_fields unowned_span = [ Type_name "C.span_first"; Type_name "C.span_first" ]);
+  (* An annotation's record, and a union's payload record, a declared record
+     of its fields and types owns is that record (Roc's records are
+     structural: KavaOwnershipWalk passes owned_append's `name` on to
+     KavaOwnershipNames.name_assigned). *)
+  let declared_place = Equality.declared_types [ module_with "L" [ record_decl "Place" [ ("column", u8); ("line", u8) ] ] ] in
+  let annotated_with t = { (module_with "C" []) with definitions = [ { definition_span = None; definition_name = "f"; annotation = Some (node (Type_function { parameters = [ t ]; result = u8 })); definition_value = variable "x" } ] } in
+  let parameter_of (m : roc_module) = match m.definitions with [ { annotation = Some { shape = Type_function { parameters = [ p ]; _ }; _ }; _ } ] -> Some p.shape | _ -> None in
+  let owned_argument, owned_argument_added, _ = Anonymous_types.name_types ~declared:declared_place plain_names (annotated_with place) in
+  check "an annotation's record a declared record owns is that record" (owned_argument_added = [] && parameter_of owned_argument = Some (Type_name "L.Place"));
+  let other_types = node (Type_record [ { field_name = "line"; field_type = node (Type_name "Str") }; { field_name = "column"; field_type = u8 } ]) in
+  let unowned_argument, unowned_argument_added, _ = Anonymous_types.name_types ~declared:declared_place plain_names (annotated_with other_types) in
+  check "near miss: one of the same fields, other types, is named for its place"
+    (List.map (fun d -> d.type_name) unowned_argument_added = [ "f_argument" ] && parameter_of unowned_argument = Some (Type_name "C.f_argument"));
+  let visits = node (Type_tag_union [ { tag_name = "Visits"; payload_types = [ place ] }; { tag_name = "NoVisit"; payload_types = [] } ]) in
+  let _, payload_added, _ = Anonymous_types.name_types ~declared:declared_place plain_names (annotated_with visits) in
+  check "a union's payload record a declared record owns is that record, never an inline record"
+    (match payload_added with
+     | [ { definition = { shape = Type_tag_union [ { payload_types = [ { shape = Type_name "L.Place"; _ } ]; _ }; _ ]; _ }; _ } ] -> true
+     | _ -> false);
+  let _, inline_added, _ = Anonymous_types.name_types plain_names (annotated_with visits) in
+  check "near miss: an unowned payload record stays the tag's own"
+    (match inline_added with
+     | [ { definition = { shape = Type_tag_union [ { payload_types = [ { shape = Type_record _; _ } ]; _ }; _ ]; _ }; _ } ] -> true
+     | _ -> false);
   check "near miss: an unowned field union is named record_field"
     (List.map (fun d -> d.type_name) ((fun (_, added, _) -> added) (Anonymous_types.name_types plain_names holder)) = [ "holder_mode" ]);
   (* Two imported records of one field names: the one whose field types are
@@ -2438,6 +2462,28 @@ let () =
     | Some (_, text) -> text
     | None -> "refused: " ^ String.concat "; " (List.map (fun (r : Refusal.t) -> Refusal.kind_text r.kind) (Refusal.all e.refusals))
   in
+  (* A builtin's result given as the function's: its error, the library's
+     own variant (Rlist.find_first_error), becomes the function's tag. *)
+  let given_text body =
+    let e =
+      { (environment ()) with
+        types =
+          Checked_types.index
+            [ { Checked_types.category = Checked_types.Expression; tag = "test"; span = Some { Span.start = { line = 8; column = 1 }; stop = { line = 8; column = 2 } }; type_text = "Try(Str, [NotFound])" };
+              { Checked_types.category = Checked_types.Expression; tag = "test"; span = Some { Span.start = { line = 7; column = 1 }; stop = { line = 7; column = 2 } }; type_text = "List(Str)" } ] }
+    in
+    match Translate.definition e { definition_span = None; definition_name = "f";
+        annotation = Some (node (Type_function { parameters = [ node (Type_apply { constructor = "List"; arguments = [ node (Type_name "Str") ] }); u8 ];
+                                                 result = node (Type_apply { constructor = "Try"; arguments = [ node (Type_name "Str"); node (Type_tag_union [ { tag_name = "NotFound"; payload_types = [] } ]) ] }) }));
+        definition_value = node (Lambda { parameters = [ node (Binding "xs"); node (Binding "p") ]; body }) } with
+    | Some (_, text) -> text
+    | None -> "refused: " ^ String.concat "; " (List.map (fun (r : Refusal.t) -> Refusal.kind_text r.kind) (Refusal.all e.refusals))
+  in
+  check "a builtin's result given as the function's takes the function's tag"
+    (contains_text (given_text (node ~line:8 (Method_call { receiver = node ~line:7 (Variable { qualifier = None; base = "xs" }); method_name = "find_first"; arguments = [ variable "p" ] })))
+       "(Result.map_error (fun _ -> Not_found) ");
+  check "near miss: a function of the run's result is given as it is"
+    (not (contains_text (given_text (node ~line:8 (Call { callee = node (Variable { qualifier = Some "M"; base = "g" }); arguments = [ variable "p" ] }))) "map_error"));
   check "a name bound to a builtin's call: its Ok stays Ok" (contains_text (named_match "named") "| Ok (v) ->");
   check "near miss: a name bound to no builtin's call: the option's Some" (contains_text (named_match "other") "| Some (v) ->");
   (* Pass 3's dead-tag step (Dead_tags.remove): which tags no code builds go,
@@ -2562,6 +2608,25 @@ let () =
      = ([], [ "Missing" ]));
   check "Ok passed as a function: declined"
     (decided ~records:(typed_records [ (4, "U8 -> " ^ lone_try) ]) (use (node (Call { callee = variable "map"; arguments = [ node ~line:4 (Tag "Ok") ] }))) = ([], [ "Missing" ]));
+  (* A method's result given as the function's own result
+     (`tracked_of = |path, v| path.find_first(...)`): the library's result. *)
+  let method_result body = [ defined "g" (node (Lambda { parameters = [ node (Binding "xs") ]; body })) ] in
+  let found_at line = node ~line (Method_call { receiver = variable "xs"; method_name = "find_first"; arguments = [ variable "p" ] }) in
+  check "a method's result given as the function's: declined"
+    (decided ~records:(typed_records [ (4, lone_try) ]) (method_result (found_at 4)) = ([], [ "Missing" ]));
+  check "and in a branch's result position too"
+    (decided ~records:(typed_records [ (4, lone_try) ])
+       (method_result (node (If { condition = variable "c"; then_branch = found_at 4; else_branch = Some (node (Call { callee = node (Tag "Err"); arguments = [ node (Tag "Missing") ] })) })))
+     = ([], [ "Missing" ]));
+  check "near miss: a method's result matched, not given: an option"
+    (decided ~records:(typed_records [ (4, lone_try) ])
+       (method_result
+          (node
+             (Match
+                { scrutinee = found_at 4;
+                  branches = [ { pattern = node (Tag_pattern { tag = "Ok"; payloads = [ node (Binding "v") ] }); guard = None; body = variable "v" };
+                               { pattern = node (Tag_pattern { tag = "Err"; payloads = [ node Wildcard ] }); guard = None; body = variable "d" } ] })))
+     = ([ "Missing" ], []));
   check "a cut-over module's function takes it: declined"
     (decided ~cut_over:[ "Q" ] ~records:(typed_records [ (4, lone_try) ])
        (use (node (Call { callee = node (Variable { qualifier = Some "Q"; base = "h" }); arguments = [ try_of 4 ] }))) = ([], [ "Missing" ]));

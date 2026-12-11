@@ -1,0 +1,21 @@
+3099 append_is_eq module-value KavaOwnershipTypes.Append.derived_is_eq
+3113 a generated-binder 444
+3126 b generated-binder 445
+3140 Equality.token_place_is_eq module-value Lexer.TokenPlace.derived_is_eq
+3167 a generated-read 444
+3174 b generated-read 445
+3184 Equality.token_place_is_eq module-value Lexer.TokenPlace.derived_is_eq
+3211 a generated-read 444
+3222 b generated-read 445
+3242 a generated-read 444
+3249 b generated-read 445
+3261 is_place module-value KavaOwnershipTypes.is_place
+3357 at roc-binder 349
+3386 place roc-binder 350
+3441 at roc-read 349 read 355
+3477 place roc-read 350 read 359
+3533 at roc-read 349 read 364
+3571 place roc-read 350 read 368
+3618 place_of module-value KavaOwnershipTypes.place_of
+3714 at roc-binder 378
+3768 at roc-read 378 read 383

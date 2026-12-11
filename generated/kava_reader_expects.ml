@@ -29,7 +29,7 @@ else (begin
 end))))
 end
 
-let joined_line (reader : Kava_state.state) (first : int) : int option =
+let joined_line (reader : Kava_state.state) (first : int) : (int, joined_line_error) result =
 begin
 let depth = (
 (* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number (Roc line 60) *)
@@ -45,7 +45,7 @@ let is_joining = (match (token : Kava_tokens.spanned).kind with
 (if (((U64.is_gt (at) (first))) && ((((I64.is_eq (depth) (
 (* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number (Roc line 69) *)
 0))) && ((((Equality.break_is_eq ((token : Kava_tokens.spanned).before) (Lexer.New_line))) && (is_joining)))))) then (begin
-Some (at)
+Ok (at)
 end)
 else (let depth = (match (token : Kava_tokens.spanned).kind with
 | (Lexer.Punct ("(") | Lexer.Punct ("[") | Lexer.Punct ("{")) -> ((I64.plus (depth) (
@@ -58,7 +58,7 @@ else (let depth = (match (token : Kava_tokens.spanned).kind with
 let at = (U64.plus (at) (1)) in
 (loop_1 (at) (depth))))
 end)
-else (None))
+else (Error (Not_found)))
 in
 loop_1 at depth
 end

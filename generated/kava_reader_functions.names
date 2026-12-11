@@ -106,12 +106,12 @@
 5459 local roc-read 416 read 432
 5474 Kava_state.one_line module-value KavaState.one_line
 5495 reader roc-read 280 read 436
-5509 evaluated_1 generated-binder 246
+5509 evaluated_1 generated-binder 473
 5535 at roc-var-read 305 version 319 read 440
-5551 evaluated_2 generated-binder 247
+5551 evaluated_2 generated-binder 474
 5660 closing roc-read 403 read 444
-5688 evaluated_1 generated-read 246
-5708 evaluated_2 generated-read 247
+5688 evaluated_1 generated-read 473
+5708 evaluated_2 generated-read 474
 5771 pieces roc-var-read 296 version 319 read 446
 5877 pieces roc-var-read 296 version 319 read 450
 5888 space roc-read 328 read 454
@@ -266,8 +266,8 @@
 11831 costing roc-read 951 read 961
 11866 returns roc-binder 964
 11983 closed roc-read 949 read 970
-12027 value generated-binder 251
-12036 value generated-read 251
+12027 value generated-binder 478
+12036 value generated-read 478
 12075 claimed roc-binder 975
 12086 cost_claims_of module-value KavaReaderFunctions.cost_claims_of
 12102 costing roc-read 951 read 978
@@ -322,19 +322,19 @@
 13827 entry roc-read 1127 read 1162
 13866 exits roc-read 1136 read 1166
 13906 costing roc-read 951 read 1174
-13946 tried_1 generated-binder 252
+13946 tried_1 generated-binder 479
 13957 result_kept_apart module-value KavaReaderFunctions.result_kept_apart
 13976 framed roc-read 1112 read 1181
 13985 stretch roc-read 954 read 1182
-14002 tried_1 generated-read 252
+14002 tried_1 generated-read 479
 14036 Kava_state.with_edits module-value KavaState.with_edits
 14059 framed roc-read 1112 read 1187
 14114 entered roc-read 1145 read 1192
-14183 tried_2 generated-binder 253
+14183 tried_2 generated-binder 480
 14194 result_kept_apart module-value KavaReaderFunctions.result_kept_apart
 14213 framed roc-read 1112 read 1198
 14222 stretch roc-read 954 read 1199
-14235 tried_2 generated-read 253
+14235 tried_2 generated-read 480
 14248 edits roc-binder 1201
 14271 entered roc-read 1145 read 1204
 14282 exit_edits module-value KavaReaderFunctions.exit_edits

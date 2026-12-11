@@ -1,0 +1,161 @@
+628 or_fault module-value KavaOwnership.or_fault
+651 value generated-binder 701
+660 value generated-read 701
+674 error generated-binder 702
+683 raise stdlib Stdlib.raise
+696 error generated-read 702
+708 not_in_subset module-value KavaOwnership.not_in_subset
+806 blanked_text module-value KavaOwnership.blanked_text
+820 reader roc-binder 110
+848 expects roc-binder 111
+897 cuts roc-binder 115
+911 expects roc-read 111 read 117
+959 reader roc-read 110 read 125
+1001 expected roc-binder 130
+1023 word roc-binder 134
+1031 Kava_state.token_at module-value KavaState.token_at
+1052 reader roc-read 110 read 137
+1062 expected roc-read 130 read 140
+1108 Edits.deletion module-value Edits.deletion
+1125 reader roc-read 110 read 146
+1170 word roc-read 134 read 152
+1213 word roc-read 134 read 157
+1317 Kava_state.expect_statements module-value KavaState.expect_statements
+1347 reader roc-read 110 read 165
+1369 Edits.blank_additions module-value Edits.blank_additions
+1393 reader roc-read 110 read 171
+1457 reader roc-read 110 read 178
+1498 reader roc-read 110 read 182
+1536 cuts roc-read 115 read 184
+1559 text roc-binder 189
+1569 text roc-read 189 read 190
+1689 at roc-binder 194
+1708 who roc-binder 198
+1761 who roc-read 198 read 204
+1815 at roc-read 194 read 208
+1855 tree_of module-value KavaOwnership.tree_of
+1864 reader roc-binder 58
+1892 expects roc-binder 59
+1979 blank roc-binder 63
+1988 blanked_text module-value KavaOwnership.blanked_text
+2002 reader roc-read 58 read 66
+2011 expects roc-read 59 read 67
+2032 Roc_shaped_parser.program_of module-value Parser.program_of
+2062 blank roc-read 63 read 71
+2103 parsed roc-binder 76
+2119 parsed roc-read 76 read 79
+2137 fault roc-binder 82
+2159 fault roc-read 82 read 87
+2179 not_in_subset module-value KavaOwnership.not_in_subset
+2205 fault roc-read 82 read 95
+2321 findings module-value KavaOwnership.findings
+2331 tree roc-binder 502
+2363 facts roc-binder 503
+2419 start roc-binder 507
+2713 facts roc-read 503 read 535
+2844 out roc-binder 543
+2851 or_fault module-value KavaOwnership.or_fault
+2862 Kava_ownership_walk.block module-value KavaOwnershipWalk.block
+2895 tree roc-read 502 read 549
+2908 start roc-read 507 read 551
+2934 facts roc-read 503 read 556
+2987 parameters roc-binder 553
+3011 place roc-binder 561
+3030 parameters roc-read 553 read 566
+3098 parameters roc-read 553 read 571
+3192 not stdlib Stdlib.not
+3217 Equality.token_place_is_eq module-value Lexer.TokenPlace.derived_is_eq
+3247 out roc-read 543 read 579
+3331 place roc-read 561 read 583
+3357 line roc-binder 587
+3378 parameters roc-read 553 read 592
+3444 unmatched roc-binder 596
+3493 line roc-read 587 read 599
+3530 why roc-binder 602
+3538 unmatched roc-read 596 read 605
+3582 raise stdlib Stdlib.raise
+3605 why roc-read 602 read 612
+3632 parameters roc-read 553 read 616
+3700 parameters roc-read 553 read 621
+3831 out roc-read 543 read 629
+3924 out roc-read 543 read 635
+4017 out roc-read 543 read 641
+4113 out roc-read 543 read 647
+4218 parameter_typing module-value KavaOwnership.parameter_typing
+4236 parameter roc-binder 461
+4328 typing roc-binder 465
+4345 parameter roc-read 461 read 469
+4417 declared roc-binder 474
+4462 declared roc-read 474 read 478
+4544 parameter roc-read 461 read 486
+4598 typing roc-read 465 read 489
+4717 found_in module-value KavaOwnership.found_in
+4727 reader roc-binder 223
+4755 tree roc-binder 224
+4836 placed roc-binder 228
+4850 index roc-binder 231
+4869 here roc-binder 235
+4877 Kava_state.token_at module-value KavaState.token_at
+4898 reader roc-read 223 read 238
+4907 index roc-read 231 read 239
+4929 here roc-read 235 read 244
+4973 here roc-read 235 read 249
+5047 facts roc-binder 252
+5060 evaluated_1 generated-binder 696
+5087 reader roc-read 223 read 259
+5136 declared roc-binder 264
+5158 here roc-binder 268
+5166 placed roc-read 228 read 270
+5175 declared roc-read 264 read 273
+5234 is_this roc-binder 276
+5249 typed roc-binder 279
+5271 typed roc-read 279 read 283
+5318 declared roc-read 264 read 287
+5378 shape roc-binder 290
+5413 reader roc-read 223 read 296
+5454 is_this roc-read 276 read 299
+5475 typed roc-binder 303
+5515 typed roc-read 303 read 308
+5629 here roc-read 268 read 318
+5675 here roc-read 268 read 323
+5722 declared roc-read 264 read 328
+5781 shape roc-read 290 read 331
+5839 evaluated_2 generated-binder 697
+5866 reader roc-read 223 read 337
+5916 held roc-binder 342
+5934 here roc-binder 346
+5942 placed roc-read 228 read 348
+5951 held roc-read 342 read 351
+6000 typed roc-binder 354
+6035 reader roc-read 223 read 360
+6080 signed roc-binder 365
+6103 signed roc-read 365 read 369
+6147 held roc-read 342 read 373
+6203 signed roc-binder 378
+6216 signed roc-read 378 read 381
+6308 shapes roc-binder 388
+6329 typed roc-read 354 read 391
+6337 parameter_typing module-value KavaOwnership.parameter_typing
+6370 here roc-read 346 read 398
+6416 here roc-read 346 read 403
+6463 held roc-read 342 read 408
+6514 shapes roc-read 388 read 411
+6578 evaluated_3 generated-binder 698
+6605 reader roc-read 223 read 417
+6654 held roc-binder 422
+6672 here roc-binder 426
+6680 placed roc-read 228 read 428
+6689 held roc-read 422 read 431
+6751 here roc-read 426 read 437
+6797 here roc-read 426 read 442
+6843 held roc-read 422 read 447
+6951 evaluated_1 generated-read 696
+6977 evaluated_2 generated-read 697
+7002 evaluated_3 generated-read 698
+7051 findings module-value KavaOwnership.findings
+7061 tree roc-read 224 read 451
+7068 facts roc-read 252 read 452
+7086 value generated-binder 699
+7098 value generated-read 699
+7122 error generated-binder 700
+7137 error generated-read 700

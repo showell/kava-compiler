@@ -1,0 +1,342 @@
+1217 status_join module-value KavaOwnershipPaths.status_join
+1230 one roc-binder 21
+1266 other roc-binder 22
+1343 one roc-read 21 read 25
+1348 other roc-read 22 read 26
+1479 line roc-binder 36
+1550 line roc-read 36 read 41
+1594 line roc-binder 45
+1642 line roc-read 45 read 49
+1689 line roc-binder 54
+1734 line roc-read 54 read 57
+1772 line roc-binder 61
+1844 line roc-read 61 read 65
+1909 line roc-binder 70
+1954 line roc-read 70 read 73
+1967 join module-value KavaOwnershipPaths.join
+1973 one roc-binder 83
+2007 other roc-binder 84
+2082 variables roc-var-binder 87 every-version
+2094 ref stdlib Stdlib.ref
+2127 one roc-read 83 read 91
+2137 mine roc-binder 90
+2155 status roc-binder 95
+2190 other roc-read 84 read 99
+2203 theirs roc-binder 103
+2216 theirs roc-read 103 read 107
+2269 mine roc-read 90 read 111
+2331 theirs roc-binder 116
+2344 status_join module-value KavaOwnershipPaths.status_join
+2358 mine roc-read 90 read 121
+2405 theirs roc-read 116 read 125
+2478 status_join module-value KavaOwnershipPaths.status_join
+2492 mine roc-read 90 read 134
+2571 variables roc-var-read 87 version 92 read 137
+2679 variables roc-var-read 87 version 92 read 141
+2695 mine roc-read 90 read 145
+2715 status roc-read 95 read 147
+2780 other roc-read 84 read 150
+2792 theirs roc-binder 149
+2813 not stdlib Stdlib.not
+2830 one roc-read 83 read 157
+2841 mine roc-binder 161
+2852 mine roc-read 161 read 165
+2903 theirs roc-read 149 read 169
+2974 status roc-binder 174
+2984 status_join module-value KavaOwnershipPaths.status_join
+3026 theirs roc-read 149 read 180
+3077 variables roc-var-read 87 version 151 read 182
+3185 variables roc-var-read 87 version 151 read 186
+3201 theirs roc-read 149 read 190
+3223 status roc-read 174 read 192
+3283 variables roc-var-read 87 version 148 read 193
+3302 join_all module-value KavaOwnershipPaths.join_all
+3312 first roc-binder 205
+3348 others roc-binder 206
+3432 path roc-var-binder 209 version 209
+3440 first roc-read 205 read 210
+3454 path roc-var-binder 209 version 211
+3482 path roc-var-binder 209 version 214
+3487 other roc-binder 212
+3506 path roc-var-binder 209 version 216
+3514 join module-value KavaOwnershipPaths.join
+3520 path roc-var-read 209 version 214 read 220
+3527 other roc-read 212 read 221
+3538 path roc-var-read 209 version 216
+3548 path roc-var-read 209 version 209
+3554 others roc-read 206 read 213
+3565 path roc-var-read 209 version 211 read 222
+3579 join_falls module-value KavaOwnershipPaths.join_falls
+3591 paths roc-binder 238
+3690 paths roc-read 238 read 242
+3709 first roc-binder 247
+3727 join_all module-value KavaOwnershipPaths.join_all
+3737 first roc-read 247 read 252
+3764 paths roc-read 238 read 255
+3821 is_same module-value KavaOwnershipPaths.is_same
+3830 one roc-binder 271
+3864 other roc-binder 272
+3918 is_in_other roc-binder 276
+3937 mine roc-binder 279
+3957 other roc-read 272 read 282
+3970 theirs roc-binder 286
+3985 theirs roc-read 286 read 291
+4038 mine roc-read 279 read 295
+4094 theirs roc-read 286 read 300
+4145 mine roc-read 279 read 304
+4226 one roc-read 271 read 310
+4246 other roc-read 272 read 314
+4273 one roc-read 271 read 318
+4279 is_in_other roc-read 276 read 320
+4304 prune module-value KavaOwnershipPaths.prune
+4311 path roc-binder 330
+4346 serial roc-binder 331
+4406 path roc-read 330 read 334
+4418 tracked roc-binder 338
+4443 tracked roc-read 338 read 342
+4533 serial roc-read 331 read 345
+4550 prune_out module-value KavaOwnershipPaths.prune_out
+4561 out roc-binder 355
+4594 serial roc-binder 356
+4656 out roc-read 355 read 362
+4707 path roc-binder 367
+4724 prune module-value KavaOwnershipPaths.prune
+4731 path roc-read 367 read 372
+4738 serial roc-read 356 read 373
+4789 out roc-read 355 read 382
+4834 jump roc-binder 387
+4846 jump roc-read 387 read 390
+4865 prune module-value KavaOwnershipPaths.prune
+4873 jump roc-read 387 read 396
+4914 serial roc-read 356 read 398
+4970 out roc-read 355 read 402
+5046 falling module-value KavaOwnershipPaths.falling
+5055 flow roc-binder 412
+5136 flow roc-read 412 read 419
+5210 flow roc-read 412 read 426
+5288 next_flow module-value KavaOwnershipPaths.next_flow
+5299 out roc-binder 442
+5332 walk roc-binder 443
+5395 out roc-read 442 read 447
+5446 path roc-binder 452
+5474 path roc-read 452 read 457
+5492 out roc-read 442 read 461
+5541 walk roc-read 443 read 464
+5578 tracked_of module-value KavaOwnershipPaths.tracked_of
+5590 path roc-binder 482
+5625 variable roc-binder 483
+5786 path roc-read 482 read 486
+5798 tracked roc-binder 490
+5812 tracked roc-read 490 read 494
+5865 variable roc-read 483 read 496
+5886 with_tracked module-value KavaOwnershipPaths.with_tracked
+5900 path roc-binder 506
+5935 tracked roc-binder 507
+6036 path roc-read 506 read 512
+6048 other roc-binder 516
+6060 other roc-read 516 read 520
+6112 tracked roc-read 507 read 524
+6168 tracked roc-read 507 read 527
+6183 spend module-value KavaOwnershipPaths.spend
+6190 flow roc-binder 541
+6234 tracked roc-binder 543
+6250 line roc-binder 544
+6296 spent roc-binder 548
+6308 tracked roc-read 543 read 551
+6359 line roc-read 544 read 555
+6406 gathered roc-binder 557
+6418 flow roc-read 541 read 560
+6468 flow roc-read 541 read 564
+6487 with_tracked module-value KavaOwnershipPaths.with_tracked
+6502 flow roc-read 541 read 570
+6543 spent roc-read 548 read 572
+6567 gathered roc-read 557 read 576
+6606 gathered roc-read 557 read 582
+6656 spent roc-read 548 read 585
+6739 renew module-value KavaOwnershipPaths.renew
+6746 path roc-binder 595
+6781 variable roc-binder 596
+6861 tracked_of module-value KavaOwnershipPaths.tracked_of
+6873 path roc-read 595 read 600
+6880 variable roc-read 596 read 601
+6902 tracked roc-binder 605
+6916 with_tracked module-value KavaOwnershipPaths.with_tracked
+6930 path roc-read 595 read 608
+6941 tracked roc-read 605 read 611
+7051 path roc-read 595 read 617
+7063 with_path module-value KavaOwnershipPaths.with_path
+7074 flow roc-binder 627
+7109 path roc-binder 628
+7177 flow roc-read 627 read 631
+7195 path roc-read 628 read 633
+7236 either module-value KavaOwnershipPaths.either
+7244 one roc-binder 643
+7278 other roc-binder 644
+7347 other roc-read 644 read 647
+7367 join module-value KavaOwnershipPaths.join
+7374 one roc-read 643 read 653
+7415 other roc-read 644 read 657
+7493 falls_paths module-value KavaOwnershipPaths.falls_paths
+7506 out roc-binder 669
+7584 out roc-read 669 read 673
+7635 path roc-binder 678
+7662 path roc-read 678 read 680
+7701 is_loop_jump module-value KavaOwnershipPaths.is_loop_jump
+7715 labels roc-binder 695
+7738 jump roc-binder 696
+7789 jump roc-read 696 read 700
+7896 label roc-binder 708
+7938 labels roc-read 695 read 711
+7947 label roc-read 708 read 713
+7962 continue_paths module-value KavaOwnershipPaths.continue_paths
+7978 labels roc-binder 729
+8001 jumps roc-binder 730
+8092 is_mine roc-binder 734
+8107 jump roc-binder 737
+8120 jump roc-read 737 read 742
+8202 is_loop_jump module-value KavaOwnershipPaths.is_loop_jump
+8216 labels roc-read 729 read 747
+8225 jump roc-read 737 read 748
+8266 jumps roc-read 730 read 753
+8274 is_mine roc-read 734 read 755
+8291 jump roc-binder 759
+8300 jump roc-read 759 read 762
+8351 jumps_kept module-value KavaOwnershipPaths.jumps_kept
+8363 labels roc-binder 779
+8386 jumps roc-binder 780
+8477 is_mine roc-binder 784
+8492 jump roc-binder 787
+8505 jump roc-read 787 read 792
+8587 is_loop_jump module-value KavaOwnershipPaths.is_loop_jump
+8601 labels roc-read 779 read 797
+8610 jump roc-read 787 read 798
+8639 jumps roc-read 780 read 801
+8647 is_mine roc-read 784 read 803
+8726 loop_out module-value KavaOwnershipPaths.loop_out
+8748 entry_flow roc-binder 829
+8769 labels roc-binder 830
+8784 pass roc-binder 831
+8851 entry roc-binder 835
+8859 entry_flow roc-read 829 read 836
+8877 head roc-var-binder 837 version 837
+8886 entry roc-read 835 read 840
+8934 gathered roc-var-binder 842 version 842
+8947 entry roc-read 835 read 845
+8999 rounds roc-var-binder 847 version 847
+9115 moves_before roc-binder 850
+9144 entry roc-read 835 read 855
+9236 takes_before roc-binder 860
+9265 entry roc-read 835 read 865
+9357 take_calls_before roc-binder 870
+9391 entry roc-read 835 read 875
+9492 loop_1 generated-binder 451
+9499 gathered roc-var-binder 842 version 883
+9508 head roc-var-binder 837 version 883
+9513 rounds roc-var-binder 847 version 883
+9538 rounds roc-var-read 847 version 883 read 881
+9752 from roc-binder 886
+9759 gathered roc-var-read 842 version 883 read 887
+9775 restarted roc-binder 889
+9792 evaluated_2 generated-binder 452
+9826 from roc-read 886 read 898
+9872 moves_before roc-read 850 read 901
+9894 evaluated_3 generated-binder 453
+9928 from roc-read 886 read 907
+9974 takes_before roc-read 860 read 910
+9996 evaluated_4 generated-binder 454
+10030 from roc-read 886 read 916
+10081 take_calls_before roc-read 870 read 919
+10108 from roc-read 886 read 892
+10127 evaluated_2 generated-read 452
+10148 evaluated_3 generated-read 453
+10174 evaluated_4 generated-read 454
+10230 tried_1 generated-binder 455
+10241 pass roc-read 831 read 924
+10251 entry roc-read 835 read 927
+10270 head roc-var-read 837 version 883 read 929
+10287 restarted roc-read 889 read 931
+10337 walked roc-binder 921
+10346 tried_1 generated-read 455
+10361 gathered roc-var-binder 842 version 932
+10374 walked roc-read 921 read 936
+10458 continues roc-binder 940
+10471 continue_paths module-value KavaOwnershipPaths.continue_paths
+10487 labels roc-read 830 read 943
+10498 walked roc-read 921 read 946
+10581 next roc-binder 950
+10589 join_all module-value KavaOwnershipPaths.join_all
+10600 entry roc-read 835 read 955
+10658 walked roc-read 921 read 961
+10707 continues roc-read 940 read 963
+10729 is_same module-value KavaOwnershipPaths.is_same
+10738 next roc-read 950 read 967
+10745 head roc-var-read 837 version 883 read 968
+10768 is_break roc-binder 972
+10784 jump roc-binder 975
+10797 jump roc-read 975 read 980
+10876 is_loop_jump module-value KavaOwnershipPaths.is_loop_jump
+10890 labels roc-read 830 read 985
+10899 jump roc-read 975 read 986
+10916 breaks roc-binder 988
+10955 walked roc-read 921 read 995
+11031 is_break roc-read 972 read 999
+11049 jump roc-binder 1003
+11058 jump roc-read 1003 read 1006
+11107 outer roc-binder 1009
+11133 walked roc-read 921 read 1014
+11214 jump roc-binder 1020
+11223 is_loop_jump module-value KavaOwnershipPaths.is_loop_jump
+11237 labels roc-read 830 read 1023
+11246 jump roc-read 1020 read 1024
+11263 leaving roc-binder 1026
+11289 walked roc-read 921 read 1031
+11341 breaks roc-read 988 read 1033
+11369 join_falls module-value KavaOwnershipPaths.join_falls
+11381 leaving roc-read 1026 read 1041
+11400 outer roc-read 1009 read 1043
+11418 gathered roc-var-read 842 version 932 read 1045
+11473 head roc-var-binder 837 version 1046
+11480 next roc-read 950 read 1048
+11492 rounds roc-var-binder 847 version 1049
+11512 rounds roc-var-read 847 version 883 read 1052
+11625 loop_1 generated-read 451
+11633 gathered roc-var-read 842 version 932
+11644 head roc-var-read 837 version 1046
+11651 rounds roc-var-read 847 version 1049
+11677 rises roc-binder 1055
+11770 rises roc-read 1055 read 1059
+11782 loop_1 generated-read 451
+11789 gathered roc-var-read 842 version 842
+11798 head roc-var-read 837 version 837
+11803 rounds roc-var-read 847 version 847
+11819 caught_path module-value KavaOwnershipPaths.caught_path
+11839 tried roc-binder 1073
+11853 flow roc-binder 1074
+11899 ways_out roc-binder 1078
+11926 falls_paths module-value KavaOwnershipPaths.falls_paths
+11939 tried roc-read 1073 read 1083
+11962 tried roc-read 1073 read 1089
+12009 jump roc-binder 1094
+12018 jump roc-read 1094 read 1097
+12069 path roc-var-binder 1099 every-version
+12076 ref stdlib Stdlib.ref
+12082 join_all module-value KavaOwnershipPaths.join_all
+12093 flow roc-read 1074 read 1104
+12134 ways_out roc-read 1078 read 1106
+12182 tried roc-read 1073 read 1113
+12280 flow roc-read 1074 read 1121
+12372 spent roc-binder 1108
+12391 line roc-binder 1128
+12406 spent roc-read 1108 read 1132
+12572 at roc-binder 1137
+12580 at roc-read 1137 read 1138
+12706 at roc-binder 1141
+12714 at roc-read 1141 read 1142
+12866 flow roc-read 1074 read 1153
+12945 spent roc-read 1108 read 1159
+13045 path roc-var-read 1099 version 1125 read 1164
+13054 with_tracked module-value KavaOwnershipPaths.with_tracked
+13069 path roc-var-read 1099 version 1125 read 1168
+13080 spent roc-read 1108 read 1171
+13135 line roc-read 1128 read 1175
+13194 path roc-var-read 1099 version 1107 read 1176

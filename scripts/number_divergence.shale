@@ -1,4 +1,4 @@
--- budget: steps=50000000 arena_bytes=268435456
+-- budget: steps=150000000 arena_bytes=268435456
 -- scripts/number_divergence.shale: every place the port's numbers can
 -- diverge from Roc's, found in the code as it is now (docs/GATES.md, "The
 -- number divergence report"). It never fails. From the repository's root:

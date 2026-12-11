@@ -18,12 +18,14 @@
 -- `written` once the whole unit passed. The transpile's own report is kept
 -- in the scratch folder's transpile.out.
 
+use("./module_files.shale")
 const WHO = "scripts/probe_kava.shale"
 const CHECKOUT = "probe" .. re_replace(real("."), "[^A-Za-z0-9]+", "-")
 -- One row a unit: its modules with all of the units below it, and its
 -- entry points; the next unit's lane adds its row.
 -- KavaTokens is written by hand (compiler/kava_tokens.ml), context to the run.
-const U12_MODULES = "Edits,KavaTypes,KavaChecks,KavaCostSize,KavaCoercions,KavaTypingSyntax,KavaState,KavaReaderSyntax,KavaTypingAliases,KavaReaderAnnotations,KavaReaderClaims,KavaReaderExpects,KavaReaderFunctions,KavaReaderHolds,KavaReaderUses,KavaReaderGrammar,KavaReader"
+-- Ast is the Roc-shaped tree beside the hand Ast (port/module_names.txt).
+const U12_MODULES = "Ast,Edits,KavaTypes,KavaChecks,KavaCostSize,KavaCoercions,KavaTypingSyntax,KavaState,KavaReaderSyntax,KavaTypingAliases,KavaReaderAnnotations,KavaReaderClaims,KavaReaderExpects,KavaReaderFunctions,KavaReaderHolds,KavaReaderUses,KavaReaderGrammar,KavaReader"
 -- The reader, and what kava's strip mode applies its edits with
 -- (KavaOutput.output_of): the end-to-end gate's (driver/compare_reader_strips.ml).
 const U12_ENTRIES = "KavaReader.program\nEdits.text_with\nKavaState.expect_statements\n"
@@ -60,16 +62,16 @@ function main()
   for l in lines(r.out) do
     local m = re_find(l, "^wrote nothing for ([A-Za-z]+): (\\d+) refusals")
     if m ~= nil then counts[m.groups[1]] = parse_int(m.groups[2]) end
-    local w = re_find(l, "^wrote .*/([a-z_]+)\\.ml$")
+    local w = re_find(l, "^wrote .*/([a-z_]+\\.ml)$")
     if w ~= nil then written[w.groups[1]] = true end
   end
   local total = 0
   for m in split(UNIT_MODULES, ",") do
-    local snake = lower(re_replace(m, "([a-z0-9])([A-Z])", "\\1_\\2"))
+    local file = module_file(m, "port")
     if has_key(counts, m) then
       print("probe: " .. m .. " " .. counts[m])
       total = total + counts[m]
-    elseif has_key(written, snake) then
+    elseif has_key(written, file) then
       print("probe: " .. m .. " 0")
     else
       print("probe: " .. m .. " not translated (the run stopped first)")

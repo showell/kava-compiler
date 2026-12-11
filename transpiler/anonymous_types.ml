@@ -136,11 +136,19 @@ let name_types ?(declared = []) names (m : roc_module) =
   let rec name_records function_name role (t : type_expression) : type_expression =
     match t.shape with
     | Type_record (_ :: _ as fields) -> (
-      (* `{}` is unit, no record. *)
+      (* `{}` is unit, no record. One owner per shape, as for a field's
+         record: a record the run already declares or named, of these
+         fields and types, is that type (KavaOwnershipWalk's
+         `owned_append`'s `name` is KavaOwnershipNames.name_assigned's
+         argument, which Roc's structural records let it pass on). *)
       let shape = shape_of fields in
-      match Hashtbl.find_opt shapes shape with
-      | Some name -> reference t name
-      | None ->
+      match (Hashtbl.find_opt shapes shape, Equality.record_owner declared ~module_name:m.module_name fields) with
+      | Some name, _ -> reference t name
+      | None, Equality.Owned_by q -> { t with shape = Type_name q }
+      | None, Equality.Ambiguous candidates ->
+        ambiguous := (t, candidates) :: !ambiguous;
+        t
+      | None, Equality.Unowned ->
         let mechanical = snake_join [ function_name; role ] in
         let name = chosen names ~key:(m.module_name ^ "." ^ function_name ^ "." ^ role) ~mechanical in
         Hashtbl.replace shapes shape name;
@@ -153,6 +161,28 @@ let name_types ?(declared = []) names (m : roc_module) =
       (* A Try's error union is `<place>_error` (a named ordinary variant). *)
       { t with shape = Type_apply { constructor = "Try"; arguments = [ name_records function_name role ok; name_records function_name "error" error ] } }
     | Type_tag_union tags -> (
+      (* A payload record the run already declares, of its fields and types,
+         is that type (KavaOwnershipHolds.visiting_of's `Visits({ numbers,
+         container, shape })` is a KavaOwnershipTypes.ItemsCallback, which
+         its caller passes on in `Items(items)`); any other stays the
+         tag's inline record. *)
+      let tags =
+        List.map
+          (fun (g : tag_type) ->
+            { g with
+              payload_types =
+                List.map
+                  (fun (p : type_expression) ->
+                    match p.shape with
+                    | Type_record (_ :: _ as fields) -> (
+                      match Equality.record_owner declared ~module_name:m.module_name fields with
+                      | Equality.Owned_by q -> { p with shape = Type_name q }
+                      | _ -> p)
+                    | _ -> p)
+                  g.payload_types })
+          tags
+      in
+      let t = { t with shape = Type_tag_union tags } in
       (* One owner per shape: a union the run already declares or named (its
          tags and payload types) is that type; two such is refused. *)
       match Equality.union_owner declared ~module_name:m.module_name tags with

@@ -124,8 +124,36 @@ type get_error = Out_of_bounds
 type first_error = List_was_empty
 type last_error = List_was_empty
 type find_first_error = No_match
+type set_error = Out_of_bounds
 
 let get t i : (_, get_error) result = if i < 0 || i >= t.count then Error Out_of_bounds else Ok (unsafe_get t i)
+
+(* Roc's List.set: the list with the item at [i] replaced, `Err(OutOfBounds)`
+   at or past the end (Builtin.roc's `set`). The path to the item is copied,
+   O(log n); the old list stays as it was, and the shape is its length's. *)
+let set t i item : (_, set_error) result =
+  if i < 0 || i >= t.count then Error Out_of_bounds
+  else
+    let offset = tail_offset t.count in
+    if i >= offset then begin
+      let tail = Array.copy t.tail in
+      tail.(i - offset) <- item;
+      Ok { t with tail }
+    end
+    else
+      let rec walk node level =
+        match node with
+        | Branch kids ->
+          let copy = Array.copy kids in
+          let index = (i lsr level) land 31 in
+          copy.(index) <- walk kids.(index) (level - 5);
+          Branch copy
+        | Leaf items ->
+          let copy = Array.copy items in
+          copy.(i land 31) <- item;
+          Leaf copy
+      in
+      Ok { t with root = walk t.root t.shift }
 
 let first t : (_, first_error) result = if t.count = 0 then Error List_was_empty else Ok (unsafe_get t 0)
 
@@ -192,6 +220,17 @@ let drop_if t predicate =
   !out
 
 (* The items the predicate accepts, in order. *)
+(* Roc's List.drop_at: the list without the item at [i]; unchanged when [i]
+   is out of bounds (Builtin.roc's `drop_at`, Zig). *)
+let drop_at t i =
+  if i < 0 || i >= t.count then t
+  else
+    let out = ref empty in
+    for j = 0 to t.count - 1 do
+      if j <> i then out := append !out (unsafe_get t j)
+    done;
+    !out
+
 let keep_if t predicate = drop_if t (fun item -> not (predicate item))
 
 let repeat item n =
@@ -229,3 +268,6 @@ let to_array t =
         items.(!at) <- item;
         incr at);
     items
+
+(* Roc's List.join: each list's items, the lists in order (Builtin.roc's `join`). *)
+let join lists = fold_left concat empty lists

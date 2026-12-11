@@ -15,7 +15,9 @@ Before | Same | After
 
 type fault_at_argument = 
 (* port-suspect 2 anonymous-record-type: named for the record fault_at takes as argument (Roc line 116) *)
-{ index : int; why : Rstr.t }
+{ index : int; 
+(* port-suspect 3 string-builder-declined: its field name is shared with Lexer.Fault; KavaOwnership.tree_of prepends to it (Roc line 116) *)
+why : Rstr.t }
 
 type check_at_depth_argument = 
 (* port-suspect 2 anonymous-record-type: named for the record check_at_depth takes as argument (Roc line 323) *)

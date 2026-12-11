@@ -21,6 +21,10 @@ type text_with_error =
 (* port-suspect 2 anonymous-union-type: named for the union text_with takes as error (Roc line 118) *)
 Overlapping of int
 
+type blank_additions_error = 
+(* port-suspect 2 anonymous-union-type: named for the union blank_additions takes as error (Roc line 149) *)
+Unblankable of int
+
 let insertion (
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 28) *)
 at : int) (text : Rstr.t) : edit =
@@ -147,5 +151,39 @@ out := (Rlist.concat (!out) ((Rlist.sublist (src) ~start:(!at) ~len:(
 Ok (
 (* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 141) *)
 (match (Rstr.from_utf8 (!out)) with Ok value -> value | Error _ -> (Crash.crash "Edits.text_with: edits cut only between characters")))
+end
+with Early_return value -> value
+
+let blank_additions (src : int Rlist.t) (edits : edit Rlist.t) : (Rstr.t, blank_additions_error) result =
+
+(* port-suspect 1 return-exception: early returns raise the function's Early_return (Roc line 150) *)
+let exception Early_return of (Rstr.t, blank_additions_error) result in
+try
+begin
+let out = ref (src) in
+Rlist.iter (edits) (fun each ->
+begin
+(if (not ((Rstr.is_empty ((each).text)))) then (begin
+raise (Early_return (Error (Unblankable ((each : edit).start))))
+end));
+let at = ref ((each : edit).start) in
+while (U64.is_lt (!at) ((each : edit).end_)) do
+begin
+(if (((Rlist.get (!out) (!at))) <> (Ok (10 (* '\n' *)))) then (begin
+out := 
+(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 159) *)
+(match (Rlist.set (!out) (!at) (32 (* ' ' *))) with Ok value -> value | Error _ -> (Crash.crash "Edits.blank_additions: an edit's bytes are the program's"));
+()
+end));
+at := (U64.plus (!at) (1));
+()
+end
+done;
+()
+end);
+let whole = "Edits.blank_additions: a space stands for whole characters" in
+Ok (
+(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 168) *)
+(match (Rstr.from_utf8 (!out)) with Ok value -> value | Error _ -> (Crash.crash whole)))
 end
 with Early_return value -> value

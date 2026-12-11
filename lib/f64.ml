@@ -18,6 +18,21 @@ let div_floor_by (a : t) b = Float.floor (a /. b)
 (* `trunc(a / b)`: toward zero (Builtin.roc's examples: 7.5 by 2.0 is 3, -7.5 by 2.0 is -3). *)
 let div_trunc_by (a : t) b = Float.trunc (a /. b)
 
+type to_u64_try_error = Out_of_range
+
+(* Roc's F64.to_u64_try: truncated toward zero, `Err(OutOfRange)` for NaN,
+   the infinities, and a truncated value below 0 or at or past 2^64
+   (Builtin.roc's `to_u64_try`, numeric_conversions.zig's floatToIntTry: so
+   -0.5 is Ok(0)). The port's U64 is below 2^62 (docs/builtins.md), so a
+   value from 2^62 up to 2^64 is refused, Crash.past_63_bits, not wrapped. *)
+let to_u64_try (a : t) : (int, to_u64_try_error) result =
+  if not (Float.is_finite a) then Error Out_of_range
+  else
+    let truncated = Float.trunc a in
+    if truncated < 0.0 || truncated >= 0x1p64 then Error Out_of_range
+    else if truncated >= 0x1p62 then Crash.past_63_bits "F64.to_u64_try"
+    else Ok (int_of_float truncated)
+
 (* The shortest digits that read back as [x] (positive, finite, not 0), with
    no trailing zeros, and the exponent [e] of the first: x is d.ddd x 10^e. *)
 let shortest x =

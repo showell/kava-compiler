@@ -10,3 +10,8 @@ KavaState.expect_statements
 # (roc_shaped/roc_shaped_parser.ml) is Parser.program_of to the middle, and
 # builds every tag of the tree it gives.
 Parser.program_of
+# kava's middle, U3 (docs/MIDDLE.md): the ownership rules, the tree they
+# judge, and the expects' check; the found driver's (driver/compare_found.ml).
+KavaOwnership.tree_of
+KavaOwnership.found_in
+KavaOwnershipExpects.expects_read_only

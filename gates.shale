@@ -265,7 +265,7 @@ end
 function main()
   gate("1 build", {"dune", "build"})
   print("--   1 warnings off: " .. warnings_off())
-  gate("2 tests (dune test: support library, compiler, transpiler)", {"dune", "test", "--force"})
+  gate("2 tests (dune test: support library, compiler, transpiler, the Roc-shaped bridge)", {"dune", "test", "--force"})
   -- The name lint (scripts/name_lint.shale): a gate, fast; its header
   -- says exactly what it reads and what it leaves out.
   local names = run({"shale", "scripts/name_lint.shale"}, {timeout_ms = 60000, tail = 40})

@@ -2,8 +2,14 @@
    equality for the compared types of modules past their cutover. Never
    edited by hand. *)
 
+open Roc
+
 let break_is_eq (a : Lexer.break) (b : Lexer.break) =
 match (a, b) with
 | Lexer.Same_line, Lexer.Same_line -> true
 | Lexer.New_line, Lexer.New_line -> true
 | _ -> false
+
+and token_place_is_eq (a : Lexer.source_position) (b : Lexer.source_position) =
+U64.is_eq a.line b.line
+&& U64.is_eq a.column b.column

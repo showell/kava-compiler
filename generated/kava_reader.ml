@@ -29,7 +29,7 @@ let word = (Kava_state.token (reader)) in
 let read = (or_fault ((Kava_reader_grammar.expression ((Kava_state.advance (reader))) (expect_stop)))) in
 let missing = "an `expect` ends with `;`" in
 (match (Kava_reader_expects.joined_line (read) ((U64.plus (keyword) (1)))) with
-| Some (
+| Ok (
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 99) *)
 at) -> (begin
 let first = (Kava_state.spelling (read) (at)) in
@@ -37,7 +37,7 @@ let joins = "reads as part of the `expect` above it" in
 let why = ((missing) ^ ": the line starting with " ^ (first) ^ " " ^ (joins)) in
 (raise (Fault ((Kava_state.fault_here (({ (read) with at = at } : Kava_state.state)) (why)))))
 end)
-| None -> (();
+| Error (Not_found) -> (();
 (if (not ((Kava_state.is_punct (read) (";")))) then (begin
 let found = (Kava_state.spelling (read) ((read : Kava_state.state).at)) in
 (raise (Fault ((Kava_state.fault_here (read) (((missing) ^ ", not " ^ (found)))))))

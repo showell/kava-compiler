@@ -167,6 +167,16 @@ let uses_keeping_result ~run_modules (index : Checked_types.index) (definitions 
             List.iter (fun a -> note (typed a) ("a builtin or hand-owned function of " ^ q ^ " reads it")) arguments
           | _ -> ())
         (Reachability.subexpressions d.definition_value);
+      (* A method's result given as the function's own (KavaOwnershipPaths'
+         `tracked_of = |path, variable| path.find_first(...)`): the library's
+         result, which the function would have to give as its option. *)
+      (match d.definition_value.shape with
+       | Lambda { body; _ } ->
+         let positions = Faults.result_positions ~scope:() ~enter:(fun () _ -> ()) ~carries:(fun () _ -> false) body in
+         List.iter
+           (fun (e : expression) -> match e.shape with Method_call _ -> note (typed e) "a method's result is the function's result" | _ -> ())
+           positions.given
+       | _ -> ());
       List.iter
         (fun (p : pattern) ->
           match p.shape with

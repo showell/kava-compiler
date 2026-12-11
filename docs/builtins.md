@@ -63,10 +63,13 @@ as it was. The lexer appends once per token and once per byte of a string
 | `List.take_first` | the first `n` items, all of them when fewer (`sublist({ start: 0, len: n })`) | kava/roc/KavaReaderGrammar.roc | `take_first` |
 | `List.drop_last` | the first `len - n` items; `[]` when `n >= len` | Lexer.roc:613 | :5471 |
 | `List.drop_if` | the items the predicate refuses, in order | ClassDesugaring.roc:481 | :4796 |
+| `List.drop_at` | the list without the item at an index; unchanged when the index is out of bounds | kava/roc/KavaOwnershipHandlings.roc | `drop_at` (the box's Roc checkout, d6312ed7) |
+| `List.join` | each list's items, the lists in order | kava/roc/KavaOwnership.roc (`blanked_text`) | `join` (the box's Roc checkout, d6312ed7) |
 | `List.keep_if` | the items the predicate accepts, in order | kava/roc/Edits.roc:137 | `keep_if` |
 | `List.repeat` | `n` copies of an item | NumberText.roc:80 | :5672 |
 | `List.concat` | the first list's items, then the second's | Ast.roc:200, Lexer.roc:430 | :4007 |
 | `List.append` | the list with one item added at the end | Lexer.roc:229, :433 | :4270 |
+| `List.set` | the list with the item at an index replaced, `Err(OutOfBounds)` at or past the end (`Rlist.set_error`); the path copied, O(log n) | kava/roc/Edits.roc (`blank_additions`) | `set` (read at the box's Roc checkout, d6312ed7) |
 | `List.walk` (as the fold) | the accumulator through every item, first to last: `Rlist.fold_left f init list`, which the transpiler writes for a `var` assigned only in a `for` | AstLines.roc:120 | |
 | `List.map` | a new list of the function applied to each item, in order | Resolve.roc:78 | :4599 |
 | `List.is_eq` (`==`) | the same length and equal items at each index | (`==` on lists in records and tags) | :4229 |
@@ -144,6 +147,7 @@ checked function. Each type's operators include the comparisons
 | `F64.is_nan`, `F64.is_infinite` | | NumberText.roc:11, :13 | :18616, :18627 |
 | `F64.div_floor_by` | `floor(a / b)` | Parser.roc:1572 | :18960 |
 | `F64.div_trunc_by` | `trunc(a / b)`, toward zero (its examples: 7.5 by 2.0 is 3, -7.5 by 2.0 is -3) | kava/roc/KavaTypingSyntax.roc:61 | :18952 |
+| `F64.to_u64_try` | truncated toward zero; `Err(OutOfRange)` (`F64.to_u64_try_error`) for NaN, the infinities, and a truncated value below 0 or at or past 2^64, so -0.5 is `Ok(0)` (numeric_conversions.zig's `floatToIntTry`); from 2^62 the port crashes, past 63 bits | kava/roc/KavaTypingSyntax.roc | `to_u64_try` (read at the box's Roc checkout, d6312ed7) |
 | `F64.to_str` | below | NumberText.roc:33 | :18588 |
 | `F64.from_str` | below | Lexer.roc:301 | :19244 |
 

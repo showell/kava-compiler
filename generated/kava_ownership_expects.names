@@ -1,0 +1,54 @@
+264 expects_read_only module-value KavaOwnershipExpects.expects_read_only
+283 reader roc-binder 24
+517 writing_operators roc-binder 28
+678 changing_methods roc-binder 67
+697 Kava_ownership_holds.changing_methods module-value KavaOwnershipHolds.changing_methods
+751 reader roc-read 24 read 73
+792 expected roc-binder 70
+814 at roc-var-binder 77 every-version
+819 ref stdlib Stdlib.ref
+836 expected roc-read 70 read 81
+905 at roc-var-read 77 version 91 read 86
+911 expected roc-read 70 read 89
+963 is_called roc-binder 94
+976 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
+1002 Kava_state.token_at module-value KavaState.token_at
+1023 reader roc-read 24 read 100
+1044 at roc-var-read 77 version 91 read 102
+1112 is_changing roc-binder 110
+1210 method_ roc-binder 113
+1223 is_called roc-read 94 read 115
+1270 changing_methods roc-read 67 read 118
+1289 method_ roc-read 113 read 120
+1309 written roc-binder 122
+1328 Kava_state.token_at module-value KavaState.token_at
+1349 reader roc-read 24 read 128
+1359 at roc-var-read 77 version 91 read 129
+1412 operator roc-binder 134
+1459 writing_operators roc-read 28 read 138
+1479 operator roc-read 134 read 140
+1508 operator roc-read 134 read 145
+1541 word roc-binder 149
+1567 word roc-read 149 read 153
+1600 word roc-read 149 read 157
+1637 word roc-read 149 read 164
+1708 Kava_state.token_at module-value KavaState.token_at
+1729 reader roc-read 24 read 179
+1750 at roc-var-read 77 version 91 read 181
+1887 method_ roc-binder 187
+1902 is_changing roc-read 110 read 190
+1915 method_ roc-read 187 read 191
+1950 method_ roc-read 187 read 198
+2054 written roc-read 122 read 211
+2075 what roc-binder 215
+2095 why roc-binder 219
+2149 what roc-read 215 read 222
+2159 raise stdlib Stdlib.raise
+2188 Kava_state.fault_here module-value KavaState.fault_here
+2215 reader roc-read 24 read 231
+2234 at roc-var-read 77 version 91 read 233
+2261 why roc-read 219 read 234
+2292 at roc-var-read 77 version 91 read 239
+2310 at roc-var-read 77 version 91 read 242
+2372 value generated-binder 465
+2381 value generated-read 465

@@ -2064,6 +2064,18 @@ and tail ?(wrap = false) environment (e : expression) : string option =
   | Given ->
     let* lets = hoist environment ~within:[ e ] in
     let* text = expression environment e in
+    (* A builtin's result given as the function's own, its error one bare
+       tag (`tracked_of = |path, variable| path.find_first(...)`, a
+       Try(Tracked, [NotFound])): the library's error is its own variant
+       (Rlist.find_first_error, docs/builtins.md), so it becomes the
+       function's tag. *)
+    let* text =
+      match (builtin_called environment e, Options.lone_error_tag (checked_type environment e)) with
+      | Some builtin, Some tag when Names.builtin_error environment.names ~builtin tag <> None && not wrap ->
+        let* written = constructor environment e tag in
+        Some (Printf.sprintf "(Result.map_error (fun _ -> %s) %s)" written (parenthesized text))
+      | _ -> Some text
+    in
     (* Lifted (a value whose `?`s are inside its branches): each value is an Ok. *)
     Some (lets ^ if wrap then "Ok " ^ parenthesized text else text)
 

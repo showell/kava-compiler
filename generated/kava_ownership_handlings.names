@@ -1,0 +1,190 @@
+1520 self_giving_methods module-value KavaOwnershipHandlings.self_giving_methods
+1772 is_lengthening module-value KavaOwnershipHandlings.is_lengthening
+1788 tree roc-binder 63
+1838 tree roc-read 63 read 65
+1871 text roc-binder 69
+1882 not stdlib Stdlib.not
+1903 text roc-read 69 read 73
+1975 is_console_log module-value KavaOwnershipHandlings.is_console_log
+1991 callee roc-binder 91
+2043 callee roc-read 91 read 93
+2188 names_variable module-value KavaOwnershipHandlings.names_variable
+2210 code roc-binder 124
+2227 variable roc-binder 125
+2238 walk roc-binder 126
+2291 inside roc-binder 130
+2305 inner roc-binder 133
+2315 names_variable module-value KavaOwnershipHandlings.names_variable
+2337 inner roc-read 133 read 138
+2355 variable roc-read 125 read 139
+2366 walk roc-read 126 read 140
+2381 element_names roc-binder 142
+2402 items roc-binder 145
+2423 items roc-read 145 read 148
+2436 item roc-binder 152
+2451 item roc-read 152 read 154
+2486 inner roc-binder 158
+2498 inside roc-read 130 read 160
+2506 inner roc-read 158 read 161
+2540 inner roc-binder 164
+2555 inside roc-read 130 read 167
+2563 inner roc-read 164 read 168
+2587 code roc-read 124 read 170
+2623 slot roc-binder 175
+2644 Kava_ownership_names.variable_of module-value KavaOwnershipNames.variable_of
+2678 walk roc-read 126 read 180
+2685 slot roc-read 175 read 181
+2703 named roc-binder 185
+2716 named roc-read 185 read 187
+2726 variable roc-read 125 read 188
+2793 parts roc-binder 196
+2819 parts roc-read 196 read 200
+2827 inside roc-read 130 read 202
+2865 items roc-binder 205
+2880 element_names roc-read 142 read 208
+2895 items roc-read 205 read 209
+2931 operand roc-binder 213
+2948 inside roc-read 130 read 216
+2956 operand roc-read 213 read 217
+2995 left roc-binder 221
+3001 right roc-binder 222
+3018 inside roc-read 130 read 226
+3026 left roc-read 221 read 227
+3039 inside roc-read 130 read 229
+3047 right roc-read 222 read 230
+3087 left roc-binder 234
+3093 right roc-binder 235
+3107 inside roc-read 130 read 238
+3115 left roc-read 234 read 239
+3128 inside roc-read 130 read 241
+3136 right roc-read 235 read 242
+3177 test roc-binder 245
+3183 yes roc-binder 246
+3188 no roc-binder 247
+3199 inside roc-read 130 read 250
+3207 test roc-read 245 read 251
+3222 inside roc-read 130 read 254
+3230 yes roc-read 246 read 255
+3242 inside roc-read 130 read 257
+3250 no roc-read 247 read 258
+3364 object_ roc-binder 261
+3384 inside roc-read 130 read 265
+3392 object_ roc-read 261 read 266
+3506 object_ roc-binder 269
+3515 key roc-binder 270
+3530 inside roc-read 130 read 274
+3538 object_ roc-read 269 read 275
+3554 inside roc-read 130 read 277
+3562 key roc-read 270 read 278
+3594 callee roc-binder 281
+3602 arguments roc-binder 282
+3623 inside roc-read 130 read 286
+3631 callee roc-read 281 read 287
+3646 element_names roc-read 142 read 289
+3661 arguments roc-read 282 read 290
+3700 chain roc-binder 293
+3712 inside roc-read 130 read 295
+3720 chain roc-read 293 read 296
+3754 parameter_of module-value KavaOwnershipHandlings.parameter_of
+3776 callee roc-binder 325
+3793 number roc-binder 326
+3802 flow roc-binder 327
+3874 callee roc-read 325 read 329
+3912 slot roc-binder 334
+3933 Kava_ownership_names.variable_of module-value KavaOwnershipNames.variable_of
+3968 flow roc-read 327 read 341
+4009 slot roc-read 334 read 343
+4027 variable roc-binder 347
+4062 flow roc-read 327 read 353
+4148 variable roc-read 347 read 357
+4170 found roc-binder 361
+4201 found roc-read 361 read 367
+4246 number roc-read 326 read 370
+4266 held roc-binder 374
+4295 found roc-read 361 read 381
+4346 held roc-read 374 read 386
+4394 held roc-read 374 read 391
+4604 is_name module-value KavaOwnershipHandlings.is_name
+4613 tree roc-binder 783
+4663 tree roc-read 783 read 785
+4736 argument_handling module-value KavaOwnershipHandlings.argument_handling
+4761 tree roc-binder 446
+4774 hold roc-binder 447
+4792 parameter roc-binder 448
+4804 is_log roc-binder 449
+4880 written roc-binder 453
+4897 tree roc-read 446 read 455
+4930 name roc-binder 459
+4946 name roc-read 459 read 462
+4988 hold roc-read 447 read 469
+4994 parameter roc-read 448 read 470
+5039 held roc-binder 476
+5054 held roc-read 476 read 481
+5139 held roc-read 476 read 492
+5199 held roc-read 476 read 497
+5251 held roc-binder 504
+5268 held roc-read 504 read 510
+5333 hold roc-read 447 read 514
+5380 lends roc-binder 519
+5397 held roc-read 504 read 524
+5465 held roc-read 504 read 529
+5503 is_name module-value KavaOwnershipHandlings.is_name
+5512 tree roc-read 446 read 535
+5540 lends roc-read 519 read 542
+5570 written roc-read 453 read 544
+5608 argument roc-binder 549
+5620 Kava_typing_syntax.text_of module-value KavaTypingSyntax.text_of
+5648 tree roc-read 446 read 552
+5662 copied roc-binder 554
+5684 argument roc-read 549 read 557
+5756 lends roc-read 519 read 563
+5808 copied roc-read 554 read 565
+5882 held roc-binder 571
+5899 held roc-read 571 read 577
+5962 is_name module-value KavaOwnershipHandlings.is_name
+5971 tree roc-read 446 read 582
+5994 takes roc-binder 586
+6011 held roc-read 571 read 591
+6079 held roc-read 571 read 596
+6110 takes roc-read 586 read 603
+6133 written roc-read 453 read 605
+6163 written roc-read 453 read 607
+6213 held roc-binder 613
+6228 held roc-read 613 read 618
+6299 takes roc-binder 624
+6316 held roc-read 613 read 629
+6384 held roc-read 613 read 634
+6435 takes roc-read 624 read 641
+6458 written roc-read 453 read 643
+6488 written roc-read 453 read 645
+6736 held roc-binder 672
+6751 held roc-read 672 read 677
+6874 is_log roc-read 449 read 688
+6989 is_lent_twice module-value KavaOwnershipHandlings.is_lent_twice
+7016 callee roc-binder 719
+7036 arguments roc-binder 720
+7056 number roc-binder 721
+7075 variable roc-binder 722
+7142 walk roc-binder 723
+7195 names roc-binder 727
+7208 inner roc-binder 730
+7218 names_variable module-value KavaOwnershipHandlings.names_variable
+7240 inner roc-read 730 read 735
+7258 variable roc-read 722 read 736
+7269 walk roc-read 723 read 737
+7284 others roc-binder 739
+7309 arguments roc-read 720 read 742
+7321 number roc-read 721 read 744
+7337 is_named_again roc-binder 746
+7366 others roc-read 739 read 749
+7380 other roc-binder 753
+7396 other roc-read 753 read 755
+7432 inner roc-binder 759
+7444 names roc-read 727 read 761
+7451 inner roc-read 759 read 762
+7485 inner roc-binder 765
+7500 names roc-read 727 read 768
+7507 inner roc-read 765 read 769
+7525 is_named_again roc-read 746 read 771
+7546 names roc-read 727 read 773
+7553 callee roc-read 719 read 774

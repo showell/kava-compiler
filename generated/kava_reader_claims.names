@@ -45,8 +45,8 @@
 2616 start roc-read 226 read 259
 2723 end_ roc-read 235 read 262
 2730 start roc-read 226 read 263
-2750 value generated-binder 255
-2759 value generated-read 255
+2750 value generated-binder 482
+2759 value generated-read 482
 2865 text roc-read 246 read 270
 2899 Kava_state.fault_here module-value KavaState.fault_here
 2926 reader roc-read 203 read 283

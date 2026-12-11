@@ -47,6 +47,33 @@ let rlist_tests () =
   let other = Rlist.append base 77 in
   check "the old list is unchanged" (Rlist.len base = 1056 && Rlist.get base 1055 = Ok 1055);
   check "two appends to one list" (Rlist.get longer 1056 = Ok 99 && Rlist.get other 1056 = Ok 77);
+  (* List.join (Builtin.roc's examples). *)
+  check "join's examples"
+    (Rlist.join (Rlist.of_list [ Rlist.of_list [ 1; 2 ]; Rlist.of_list [ 3 ]; Rlist.empty; Rlist.of_list [ 4; 5 ] ]) = Rlist.of_list [ 1; 2; 3; 4; 5 ]
+     && Rlist.join (Rlist.of_list [ Rlist.of_list [ "a"; "b" ]; Rlist.of_list [ "c" ] ]) = Rlist.of_list [ "a"; "b"; "c" ]
+     && Rlist.join Rlist.empty = (Rlist.empty : int Rlist.t));
+  (* List.drop_at (Builtin.roc's examples: [10, 20, 30, 40].drop_at(1) is [10, 30, 40], [10, 20, 30].drop_at(5) unchanged). *)
+  check "drop_at's examples"
+    (Rlist.drop_at (Rlist.of_list [ 10; 20; 30; 40 ]) 1 = Rlist.of_list [ 10; 30; 40 ] && Rlist.drop_at (Rlist.of_list [ 10; 20; 30 ]) 5 = Rlist.of_list [ 10; 20; 30 ]);
+  check "drop_at the first and the last" (Rlist.drop_at (Rlist.of_list [ 1; 2; 3 ]) 0 = Rlist.of_list [ 2; 3 ] && Rlist.drop_at (Rlist.of_list [ 1; 2; 3 ]) 2 = Rlist.of_list [ 1; 2 ]);
+  (* List.set (Builtin.roc's examples: [10, 20, 30].set(1, 99) is Ok([10, 99, 30]), .set(5, 99) Err(OutOfBounds)). *)
+  check "set's examples"
+    (Rlist.set (Rlist.of_list [ 10; 20; 30 ]) 1 99 = Ok (Rlist.of_list [ 10; 99; 30 ])
+     && Rlist.set (Rlist.of_list [ 10; 20; 30 ]) 5 99 = Error Rlist.Out_of_bounds);
+  check "set at the end and below 0 are out of bounds"
+    (Rlist.set (Rlist.of_list [ 1 ]) 1 0 = Error Rlist.Out_of_bounds && Rlist.set (Rlist.of_list [ 1 ]) (-1) 0 = Error Rlist.Out_of_bounds);
+  List.iter
+    (fun n ->
+      let t = Rlist.of_list (ints n) in
+      check (Printf.sprintf "set at every index of %d, in the trie and the tail" n)
+        (List.for_all
+           (fun i ->
+             match Rlist.set t i (-1) with
+             | Ok changed -> items changed = List.map (fun j -> if j = i then -1 else j) (ints n) && changed = Rlist.of_list (List.map (fun j -> if j = i then -1 else j) (ints n))
+             | Error _ -> false)
+           (ints n));
+      check (Printf.sprintf "set leaves the old list of %d as it was" n) (n = 0 || (ignore (Rlist.set t (n - 1) (-1)); ignore (Rlist.set t 0 (-1)); items t = ints n)))
+    [ 0; 1; 32; 33; 1056; 1057 ];
   (* The canonical shape: equal items, equal structure. *)
   let built = Rlist.concat (Rlist.sublist base ~start:0 ~len:500) (Rlist.drop_first base 500) in
   check "the shape is canonical" (built = base);
@@ -224,6 +251,13 @@ let number_tests () =
   check "F64.is_nan" (F64.is_nan Float.nan && not (F64.is_nan 1.0));
   check "F64.is_infinite" (F64.is_infinite Float.infinity && F64.is_infinite Float.neg_infinity && not (F64.is_infinite Float.nan));
   check "F64.div_trunc_by, toward zero (Builtin.roc's examples)" (F64.div_trunc_by 7.5 2.0 = 3.0 && F64.div_trunc_by (-7.5) 2.0 = -3.0 && F64.div_trunc_by 3.0 1.0 = 3.0);
+  (* F64.to_u64_try (Builtin.roc: 42.5 is Ok(42); numeric_conversions.zig's floatToIntTry for the edges). *)
+  check "F64.to_u64_try's example and truncation" (F64.to_u64_try 42.5 = Ok 42 && F64.to_u64_try 0.0 = Ok 0 && F64.to_u64_try (-0.5) = Ok 0);
+  check "F64.to_u64_try out of range: negative, NaN, the infinities, 2^64"
+    (List.for_all (fun x -> F64.to_u64_try x = Error F64.Out_of_range) [ -1.0; Float.nan; Float.infinity; Float.neg_infinity; 0x1p64 ]);
+  check "near miss: just below 2^62 is read" (F64.to_u64_try (0x1p62 -. 1024.0) = Ok (int_of_float (0x1p62 -. 1024.0)));
+  check "from 2^62 below 2^64 the port refuses, past 63 bits"
+    (match F64.to_u64_try 0x1p63 with exception Crash.Crash _ -> true | _ -> false);
   check "F64.div_floor_by" (F64.div_floor_by 7.5 2.0 = 3.0 && F64.div_floor_by (-7.5) 2.0 = -4.0 && F64.div_floor_by 3.0 1.0 = 3.0);
   (* F64.to_str, held to the pinned Roc's answers. *)
   List.iter

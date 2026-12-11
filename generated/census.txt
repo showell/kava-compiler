@@ -1,6 +1,6 @@
 # The shape census of this run's layers (transpiler/census.ml), ranked;
 # written by scripts/transpile.shale. For the improvement lane.
-63 findings
+80 findings
 3	duplicate-shape	Edits.order_of_result and KavaTypes.byte_order_result: the same union
 3	duplicate-shape	KavaReaderGrammar.jump_named_unlabelled and Parser.label_name: the same union
 2	same-types-other-names	Edits.Edit and KavaState.state_functions
@@ -22,6 +22,7 @@
 2	same-types-other-names	KavaChecks.Clause and KavaChecks.handed_over_argument
 2	same-types-other-names	KavaChecks.Old and Parser.Closing
 2	same-types-other-names	KavaChecks.Failure and KavaChecks.handed_over_argument
+2	same-types-other-names	KavaState.Stretch and KavaOwnershipTypes.Variable
 2	same-types-other-names	KavaState.Stretch and Lexer.TokenPlace
 2	same-types-other-names	KavaState.state_carried and KavaState.state_drafted
 2	same-types-other-names	KavaState.state_carried and KavaReaderGrammar.declared_field_argument
@@ -31,6 +32,9 @@
 2	same-types-other-names	KavaState.state_drafted and KavaReaderGrammar.declared_field_argument
 2	same-types-other-names	KavaState.state_drafted and AstLines.Lines
 2	same-types-other-names	KavaState.state_typed_names and KavaTypingAliases.Written
+2	same-types-other-names	KavaOwnershipTypes.Variable and Lexer.TokenPlace
+2	same-types-other-names	KavaOwnershipHolds.change_met_argument and ClassDesugaring.MemberRead
+2	same-types-other-names	KavaOwnershipHolds.visiting_of_argument and KavaOwnershipHandlings.parameter_of_argument
 2	same-types-other-names	KavaReaderFunctions.exit_edits_argument and Lexer.Fault
 2	same-types-other-names	KavaReaderGrammar.declared_field_argument and AstLines.Lines
 2	loose-fields	Ast.PropertyPattern holds Ast.Parameter's fields (default, pattern) flat
@@ -49,6 +53,16 @@
 2	loose-fields	KavaState.state_typed_names holds KavaState.state_typed_parameters's fields (index, shape) flat
 2	loose-fields	KavaState.state_typed_names holds KavaReaderAnnotations.annotation_result's fields (shape, text) flat
 2	loose-fields	KavaState.state_typed_fields holds KavaState.state_typed_parameters's fields (index, shape) flat
+2	loose-fields	KavaOwnershipTypes.Tracked holds KavaOwnershipTypes.ParameterTyping's fields (name, shape) flat
+2	loose-fields	KavaOwnershipTypes.Tracked holds KavaOwnershipTypes.Container's fields (name, variable) flat
+2	loose-fields	KavaOwnershipTypes.Callee holds KavaOwnershipTypes.Container's fields (name, variable) flat
+2	loose-fields	KavaOwnershipTypes.Gathered holds KavaOwnership.Found's fields (appends, moves, take_calls, takes) flat
+2	loose-fields	KavaOwnershipTypes.facts_owned holds Lexer.TokenPlace's fields (column, line) flat
+2	loose-fields	KavaOwnershipTypes.facts_parameters holds Lexer.TokenPlace's fields (column, line) flat
+2	loose-fields	KavaOwnershipTypes.facts_arguments holds Lexer.TokenPlace's fields (column, line) flat
+2	loose-fields	KavaOwnershipNames.name_used_argument holds KavaOwnershipNames.name_assigned_argument's fields (at, name, slot) flat
+2	loose-fields	KavaOwnershipNames.declared_in_argument holds KavaOwnershipTypes.ParameterTyping's fields (name, shape) flat
+2	loose-fields	KavaOwnershipScopes.owned_declared_argument holds KavaOwnershipNames.name_assigned_argument's fields (at, name, slot) flat
 2	loose-fields	KavaReaderFunctions.Costing holds KavaReaderGrammar.contract_head_result's fields (claims, contract, proves_result) flat
 2	loose-fields	KavaReaderFunctions.ProvedFunction holds KavaReaderFunctions.with_holds_argument's fields (parameters, site) flat
 2	loose-fields	KavaReaderClaims.Carrying holds KavaState.Stretch's fields (first, past) flat
@@ -63,4 +77,7 @@
 2	loose-fields	KavaReaderGrammar.contract_head_argument holds KavaReaderFunctions.with_holds_argument's fields (parameters, site) flat
 2	loose-fields	KavaReaderGrammar.arrow_rest_argument holds KavaReaderFunctions.with_holds_argument's fields (parameters, site) flat
 2	loose-fields	KavaReaderGrammar.class_invariants_result holds KavaState.Stretch's fields (first, past) flat
+2	loose-fields	KavaOwnershipHandlings.parameter_of_result holds KavaState.ParameterHold's fields (hold, name) flat
+2	loose-fields	KavaOwnershipHandlings.is_lent_twice_argument holds KavaOwnershipHandlings.parameter_of_argument's fields (callee, number) flat
 2	loose-fields	KavaTokens.Spanned holds Lexer.TokenPlace's fields (column, line) flat
+1	repack-only	KavaOwnershipTypes.place_of builds a record from at's fields alone
