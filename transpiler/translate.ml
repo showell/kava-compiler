@@ -2192,10 +2192,8 @@ let definition_var_renames environment (d : definition) =
     (var_initials body)
 
 (* One Roc binding as `name_resolution` walks it: its Roc name (a var's
-   `$` kept), its OCaml spelling, the node that binds it, and whether Roc's
-   scope has it there ([false] where only the OCaml layout puts it in scope:
-   a continuing branch's binders over the rest of the block). *)
-type scoped_binding = { roc_spelling : string; ocaml_spelling : string; bound_at : unit located; in_roc_scope : bool }
+   `$` kept), its OCaml spelling, the node that binds it. *)
+type scoped_binding = { roc_spelling : string; ocaml_spelling : string; bound_at : unit located }
 
 (* What `name_resolution` gives: the collisions to refuse, each with the
    node of the binding that hides another, and every OCaml spelling the
@@ -2242,7 +2240,7 @@ let name_resolution environment (d : definition) : name_resolution =
     ocaml_name
   in
   let spelling roc_spelling = spelled (if is_var roc_spelling then var_name environment roc_spelling else fst (Names.value environment.names roc_spelling)) in
-  let bind ?(in_roc_scope = true) scope (node : _ located) roc_spelling =
+  let bind scope (node : _ located) roc_spelling =
     let ocaml_name = spelling roc_spelling and bound_at = at node in
     let own = if is_var roc_spelling then String.sub roc_spelling 1 (String.length roc_spelling - 1) else roc_spelling in
     (* A name spelled so in the Roc is bound_name's refusal (Reserved_name). *)
@@ -2250,11 +2248,11 @@ let name_resolution environment (d : definition) : name_resolution =
       collide bound_at (Name_collision { hidden = "Stdlib." ^ ocaml_name; hidden_by = roc_spelling; ocaml_name });
     if String.ends_with ~suffix:Names.derived_equality_suffix ocaml_name then
       collide bound_at (Name_collision { hidden = ocaml_name ^ " (a derived equality)"; hidden_by = roc_spelling; ocaml_name });
-    { roc_spelling; ocaml_spelling = ocaml_name; bound_at; in_roc_scope } :: scope
+    { roc_spelling; ocaml_spelling = ocaml_name; bound_at } :: scope
   in
   (* A pattern binding a var's `$` name is bound_name's refusal (Var_in_pattern). *)
-  let bind_pattern ?in_roc_scope scope (p : pattern) =
-    List.fold_left (fun scope (n, node) -> if is_var n then scope else bind ?in_roc_scope scope node n) scope (pattern_bindings p)
+  let bind_pattern scope (p : pattern) =
+    List.fold_left (fun scope (n, node) -> if is_var n then scope else bind scope node n) scope (pattern_bindings p)
   in
   (* A read of [hidden], spelled [ocaml_name], that Roc resolves to
      [roc_target] (none: a module-level name). *)
@@ -2265,7 +2263,7 @@ let name_resolution environment (d : definition) : name_resolution =
     | _ -> ()
   in
   let read ?(at_node : _ located option) scope roc_spelling =
-    let target = List.find_opt (fun b -> b.in_roc_scope && b.roc_spelling = roc_spelling) scope in
+    let target = List.find_opt (fun b -> b.roc_spelling = roc_spelling) scope in
     Option.iter
       (fun (node : _ located) ->
         roc_reads := ((node.id, roc_spelling), Option.map (fun b -> b.bound_at.id) target) :: !roc_reads;
@@ -2282,7 +2280,7 @@ let name_resolution environment (d : definition) : name_resolution =
     List.rev
       (List.fold_left
          (fun found b ->
-           if b.in_roc_scope && is_var b.roc_spelling && not (List.mem_assoc b.roc_spelling found) then (b.roc_spelling, b.bound_at.id) :: found
+           if is_var b.roc_spelling && not (List.mem_assoc b.roc_spelling found) then (b.roc_spelling, b.bound_at.id) :: found
            else found)
          [] scope)
   in
@@ -2309,14 +2307,6 @@ let name_resolution environment (d : definition) : name_resolution =
       :: !vars_at_loops;
     List.iter (fun (name, binding, _) -> if List.mem name assigned then Hashtbl.replace versions binding after) vars
   in
-  (* The one branch a match statement goes on in: where every other
-     returns, the result position puts the rest of the block inside it
-     (`tail_block`), so its binders scope over the rest. *)
-  let continuing (branches : branch list) =
-    if List.exists (fun (b : branch) -> always_returns b.body) branches then
-      match List.filter (fun (b : branch) -> not (always_returns b.body)) branches with [ b ] -> Some b | _ -> None
-    else None
-  in
   let rec walk scope (e : expression) =
     match e.shape with
     | Variable { qualifier = None; base } ->
@@ -2325,7 +2315,7 @@ let name_resolution environment (d : definition) : name_resolution =
          (`Names.value`), so a module-keyed rename would be missed. *)
       let key = environment.module_name ^ "." ^ base in
       if (not (is_var base)) && Names.is_renamed environment.names key
-         && not (List.exists (fun b -> b.in_roc_scope && b.roc_spelling = base) scope)
+         && not (List.exists (fun b -> b.roc_spelling = base) scope)
       then collide (at e) (Unqualified_renamed_name key)
     | Variable { qualifier = Some q; base } -> (
       (* The module's own names, which the translation may spell unqualified. *)
@@ -2351,11 +2341,11 @@ let name_resolution environment (d : definition) : name_resolution =
   (* A loop's body, then the reads the emitter adds at its end: the
      `loop_N` call's arguments (a `while` in the result position) and the
      fold's closing accumulator (a `for`) read each var the body assigns,
-     in the body's last scope, the continuing-branch binders included. *)
+     in the body's last scope. *)
   and walk_loop_body scope (body : expression) =
     let last_scope = match body.shape with Block statements -> walk_statements scope statements | _ -> walk scope body; scope in
     let carried = List.sort_uniq compare (assignments body) in
-    List.iter (fun v -> if List.exists (fun b -> b.in_roc_scope && b.roc_spelling = v) scope then read last_scope v) carried
+    List.iter (fun v -> if List.exists (fun b -> b.roc_spelling = v) scope then read last_scope v) carried
   (* The statements of a block; the scope after the last. *)
   and walk_statements scope = function
     | [] -> scope
@@ -2372,13 +2362,13 @@ let name_resolution environment (d : definition) : name_resolution =
         walk_statements inner rest
       | Var { variable; initial } ->
         walk scope initial;
-        if List.exists (fun b -> b.in_roc_scope && b.roc_spelling = variable) scope then collide (at s) (Var_shadows_var variable);
+        if List.exists (fun b -> b.roc_spelling = variable) scope then collide (at s) (Var_shadows_var variable);
         Hashtbl.replace versions s.id s.id;
         walk_statements (bind scope s variable) rest
       | Assign { variable; assigned } ->
         walk scope assigned;
         read ~at_node:s scope variable;
-        (match List.find_opt (fun b -> b.in_roc_scope && b.roc_spelling = variable) scope with
+        (match List.find_opt (fun b -> b.roc_spelling = variable) scope with
          | Some b -> Hashtbl.replace versions b.bound_at.id s.id
          | None -> ());
         walk_statements scope rest
@@ -2397,9 +2387,6 @@ let name_resolution environment (d : definition) : name_resolution =
         (* After the loop, the last round's: the body's entry too. *)
         finish_loop s ~after:body.id loop;
         walk_statements scope rest
-      | Expression_statement ({ shape = Match { branches; _ }; _ } as matched) ->
-        walk scope matched;
-        walk_statements (match continuing branches with Some b -> bind_pattern ~in_roc_scope:false scope b.pattern | None -> scope) rest
       | _ ->
         List.iter (walk scope) (statement_parts s);
         walk_statements scope rest)

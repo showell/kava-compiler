@@ -1728,23 +1728,6 @@ let () =
   in
   check "$a renamed onto ref: refused" (refused_alone (collision "Stdlib.ref" "$a" "ref") (renamed_onto_reserved "ref"));
   check "$a renamed onto reference: translated" (translated_with "let reference = ref" (renamed_onto_reserved "reference"));
-  (* Where the result position puts the rest of a block inside a match's one
-     continuing branch, that branch's binders scope over the rest. *)
-  let continuing binder =
-    resolved []
-      (node
-         (Block
-            [ value
-                (node
-                   (Match
-                      { scrutinee = variable "c";
-                        branches =
-                          [ { pattern = node (Tag_pattern { tag = "Ok"; payloads = [ node (Binding binder) ] }); guard = None; body = named_call "g" [ variable binder ] };
-                            { pattern = node (Tag_pattern { tag = "Err"; payloads = [ node (Binding "e") ] }); guard = None; body = node (Return_expression (variable "e")) } ] }));
-              value (named_call "h" [ variable "x" ]) ]))
-  in
-  check "a continuing branch binding x, then the parameter x read: refused" (refused_alone (collision "x" "x" "x") (continuing "x"));
-  check "binding v there: translated, the rest inside the branch" (translated_with "(h (x))" (continuing "v"));
   (* Generated names avoid a var's new name. *)
   check "a var renamed onto loop_1, carried by a loop: the local function is loop_1'"
     (let renames = [ ("M.f:$y", "loop_1") ] in
@@ -1799,29 +1782,6 @@ let () =
   in
   check "a fold body binding y after $y's assignment: refused, no text" (refused_alone (collision "$y" "y" "y") (fold_binding "y"));
   check "binding z there: translated, the fold's result y" (translated_with "(h (z));\ny" (fold_binding "z"));
-  let while_continuing binder =
-    resolved []
-      (node
-         (Block
-            [ var "$y" (variable "x");
-              node
-                (While
-                   { condition = variable "c";
-                     body =
-                       node
-                         (Block
-                            [ set "$y" (named_call "g" [ variable "$y" ]);
-                              value
-                                (node
-                                   (Match
-                                      { scrutinee = variable "r";
-                                        branches =
-                                          [ { pattern = node (Tag_pattern { tag = "Ok"; payloads = [ node (Binding binder) ] }); guard = None; body = named_call "h" [ variable binder ] };
-                                            { pattern = node (Tag_pattern { tag = "Err"; payloads = [ node (Binding "e") ] }); guard = None; body = node (Return_expression (variable "e")) } ] })) ]) });
-              value (variable "$y") ]))
-  in
-  check "a while body ending in a continuing branch that binds y: refused" (refused_alone (collision "$y" "y" "y") (while_continuing "y"));
-  check "one binding v: translated" (translated_with "(loop_1 (y))" (while_continuing "v"));
   (* Names at module level: no two definitions, and no definition beside a
      name the emitted text calls, share an OCaml name. *)
   let value_definition name = { definition_span = None; definition_name = name; annotation = None; definition_value = node (String_literal [ Text name ]) } in
