@@ -243,11 +243,11 @@ let imported_module raw =
   | _ -> raw
 
 (* Every name a pattern binds, at any depth. *)
-let rec pattern_bindings (p : pattern) =
+let rec bound_names (p : pattern) =
   match p.shape with
   | Binding name -> [ name ]
-  | Tag_pattern { payloads = items; _ } | Tuple_pattern items | Alternatives items -> List.concat_map pattern_bindings items
-  | Record_pattern fields -> List.concat_map (fun (_, bound) -> pattern_bindings bound) fields
+  | Tag_pattern { payloads = items; _ } | Tuple_pattern items | Alternatives items -> List.concat_map bound_names items
+  | Record_pattern fields -> List.concat_map (fun (_, bound) -> bound_names bound) fields
   | Wildcard | Character_pattern _ | String_pattern _ | Unread_pattern _ -> []
 
 (* Every name the expression's patterns bind: lambda parameters, `=`,
@@ -255,13 +255,13 @@ let rec pattern_bindings (p : pattern) =
 let rec expression_bindings (e : expression) =
   let own =
     match e.shape with
-    | Lambda { parameters; _ } -> List.concat_map pattern_bindings parameters
-    | Match { branches; _ } -> List.concat_map (fun (b : branch) -> pattern_bindings b.pattern) branches
+    | Lambda { parameters; _ } -> List.concat_map bound_names parameters
+    | Match { branches; _ } -> List.concat_map (fun (b : branch) -> bound_names b.pattern) branches
     | Block statements ->
       List.concat_map
         (fun (s : statement) ->
           (match s.shape with
-           | Let { pattern; _ } | For { item = pattern; _ } -> pattern_bindings pattern
+           | Let { pattern; _ } | For { item = pattern; _ } -> bound_names pattern
            | _ -> [])
           @ List.concat_map expression_bindings (statement_parts s))
         statements

@@ -2320,6 +2320,41 @@ let () =
          ~file_level:[ decl "g" (lambda "y" (ident "y")) ])
   in
   check "a parameter named for a file-level definition is refused" (refused = [ Refusal.Private_name_bound "g" ]);
+  (* Every binder kind the refusal guards, each beside a near miss binding
+     another name; the body reads the binder's name. *)
+  let p_ident raw = flat ~attributes:[ ("raw", raw) ] "p-ident" [] in
+  let with_binder name =
+    [ ("a match branch", flat "e-match" [ ident "x"; flat "branches" [ flat "branch" [ p_ident name; ident name ] ] ]);
+      ("a `=`", flat "e-block" [ flat "statements" [ decl name (ident "x"); ident name ] ]);
+      ("a `for` item",
+        flat "e-block" [ flat "statements" [ flat "s-for" [ p_ident name; ident "x"; flat "e-block" [ flat "statements" [ ident name ] ] ]; ident "x" ] ]);
+      ("a record pattern's field",
+        flat "e-match" [ ident "x"; flat "branches" [ flat "branch" [ flat "p-record" [ flat ~attributes:[ ("name", name); ("rest", "false") ] "field" [] ]; ident name ] ] ]) ]
+  in
+  List.iter2
+    (fun (kind, binding_g) (_, binding_h) ->
+      let read body = read_module (roc_file ~inside:[ decl "f" (lambda "x" body) ] ~file_level:[ decl "g" (lambda "y" (ident "y")) ]) in
+      let _, refused = read binding_g in
+      check (kind ^ " binding a file-level definition's name is refused") (refused = [ Refusal.Private_name_bound "g" ]);
+      let _, refused = read binding_h in
+      check ("near miss: " ^ kind ^ " binding another name is read") (refused = []))
+    (with_binder "g") (with_binder "h");
+  (* A file-level type, named in an annotation inside the braces. *)
+  let ty_named name = flat ~attributes:[ ("name", name) ] "ty" [] in
+  let m, refused =
+    read_module
+      (roc_file
+         ~inside:[ flat ~attributes:[ ("name", "f") ] "s-type-anno" [ flat "ty-fn" [ ty_named "T"; ty_named "U8" ] ]; decl "f" (lambda "x" (ident "x")) ]
+         ~file_level:[ flat "s-type-decl" [ flat ~attributes:[ ("name", "T") ] "header" []; flat "ty-tag-union" [ flat "tags" [ ty_named "A" ] ] ] ])
+  in
+  check "a file-level type named in an annotation is qualified (`M.T`), other names not"
+    (refused = []
+    && match m with
+       | Some m -> (
+         match (List.find (fun (d : definition) -> d.definition_name = "f") m.definitions).annotation with
+         | Some { shape = Type_function { parameters = [ { shape = Type_name "M.T"; _ } ]; result = { shape = Type_name "U8"; _ } }; _ } -> true
+         | _ -> false)
+       | None -> false);
   check "a package's import (`js.Lexer`) names the module as the code qualifies it" (Reader.imported_module "js.Lexer" = "Lexer");
   check "near miss: a plain import stays as it is" (Reader.imported_module "KavaTokens" = "KavaTokens");
   let typed_int, refused = (let refusals = Refusal.collector () in
