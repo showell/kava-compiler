@@ -454,6 +454,21 @@ let () =
     (match Translate.pattern_bindings (node (Tag_pattern { tag = "MapOf"; payloads = [ node (Binding "cell") ] })) with
      | [ ("cell", { shape = Binding "cell"; _ }) ] -> true
      | _ -> false);
+  (* List patterns: alternatives of them as a branch, and one nested that binds nothing. *)
+  let tag_of name payloads = node (Tag_pattern { tag = name; payloads }) in
+  let branch_of pattern body = { pattern; guard = None; body } in
+  let set_alternatives =
+    node (Alternatives [ node (List_pattern [ tag_of "SetLocal" [ node (Binding "index") ] ]); node (List_pattern [ tag_of "SetBoxed" [ node (Binding "index") ] ]) ])
+  in
+  let alternatives_text = text_of (node (Match { scrutinee = variable "ops"; branches = [ branch_of set_alternatives (variable "index"); branch_of (node Wildcard) (variable "none") ] })) in
+  check "alternatives of list patterns are a list branch, each a list"
+    (contains_text alternatives_text "(Rlist.first_items ops 2)" && contains_text alternatives_text "| ([Set_local (index)] | [Set_boxed (index)]) ->");
+  let nested_text = text_of (node (Match { scrutinee = variable "v"; branches = [ branch_of (tag_of "ObjectLit" [ node (List_pattern []) ]) (variable "a"); branch_of (node Wildcard) (variable "b") ] })) in
+  check "a nested list pattern that binds nothing is a binder the branch's guard matches"
+    (contains_text nested_text "| Object_lit (list_items_1) when (match Rlist.first_items list_items_1 1 with [] -> true | _ -> false) ->");
+  check "near miss: a nested list pattern that binds a name is refused"
+    (refused_by (node (Match { scrutinee = variable "v"; branches = [ branch_of (tag_of "ObjectLit" [ node (List_pattern [ node (Binding "x") ]) ]) (variable "x"); branch_of (node Wildcard) (variable "b") ] }))
+     = [ Refusal.List_pattern_place ]);
   check "Iteration({ ..walk, next: n }) updates the inline record walk"
     (text_of (node (Call { callee = node (Tag "Iteration"); arguments = [ node (Record { base = Some (variable "walk"); fields = [ { label = "next"; value = variable "n" } ] }) ] }))
     = "(Iteration { walk with next = n })");

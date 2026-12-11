@@ -53,6 +53,9 @@ type definition_state = {
       (** the generated names the emitter reads through a Variable node of its own (`tuple_item_1`, `loop_1`), by that node's synthetic id, with the read's text (Provenance.generated) *)
   mutable let_values : (int * expression) list;
       (** each `name = value` of the definition, by its binding's node id (what [roc_reads] resolves a read to), with its value ([builtin_called]) *)
+  mutable nested_list_guards : string list option;
+      (** while a match branch's pattern is written ([match_patterns]), the guards its nested list patterns became; none elsewhere, where a nested list pattern is refused *)
+  mutable nested_list_count : int;  (** the nested list patterns made binders so far in the function, for their names *)
 }
 
 (* An id for a node the emitter makes on its own: negative, so it is never
@@ -64,7 +67,7 @@ let synthetic_node_id () =
   !last_synthetic_node_id
 
 let fresh_definition_state () =
-  { var_modes = []; try_names = []; has_return = false; in_raising_form = false; parameter_types = []; var_renames = []; annotation_types = []; loop_count = 0; ocaml_spellings = []; roc_reads = []; var_versions = []; vars_at_loops = []; synthetic_reads = []; generated_reads = []; let_values = [] }
+  { var_modes = []; try_names = []; has_return = false; in_raising_form = false; parameter_types = []; var_renames = []; annotation_types = []; loop_count = 0; ocaml_spellings = []; roc_reads = []; var_versions = []; vars_at_loops = []; synthetic_reads = []; generated_reads = []; let_values = []; nested_list_guards = None; nested_list_count = 0 }
 
 type environment = {
   refusals : Refusal.collector;
@@ -900,6 +903,26 @@ let rec annotation_type_names (t : type_expression) =
 let binds_grouped_field environment ~roc_type fields =
   List.exists (fun (label, _) -> Cut_over_shapes.group_holding environment.cut_over_shapes ~holder:roc_type label <> None) fields
 
+(* An or-pattern's alternatives, each binder of a name carrying the first
+   alternative's node: OCaml's or-pattern binds one ident per name, and
+   Roc's the first alternative's binders (Can.zig:14252). *)
+let alternatives_as_first (alternatives : pattern list) =
+  let first_nodes = match alternatives with first :: _ -> pattern_bindings first | [] -> [] in
+  let rec as_first (p : pattern) : pattern =
+    match p.shape with
+    | Binding name -> (match List.assoc_opt name first_nodes with Some (first : pattern) -> { p with id = first.id } | None -> p)
+    | Tag_pattern { tag; payloads } -> { p with shape = Tag_pattern { tag; payloads = List.map as_first payloads } }
+    | Tuple_pattern items -> { p with shape = Tuple_pattern (List.map as_first items) }
+    | List_pattern items -> { p with shape = List_pattern (List.map as_first items) }
+    | Record_pattern fields -> { p with shape = Record_pattern (List.map (fun (l, b) -> (l, as_first b)) fields) }
+    | Alternatives inner -> { p with shape = Alternatives (List.map as_first inner) }
+    | As_pattern { inner; name } ->
+      let id = match List.assoc_opt name first_nodes with Some (first : pattern) -> first.id | None -> p.id in
+      { p with id; shape = As_pattern { inner = as_first inner; name } }
+    | Wildcard | Character_pattern _ | String_pattern _ | Integer_pattern _ | Unread_pattern _ -> p
+  in
+  List.map as_first alternatives
+
 let rec pattern ?expected ?builtin environment (p : pattern) : string option =
   match p.shape with
   | Binding name ->
@@ -995,25 +1018,22 @@ let rec pattern ?expected ?builtin environment (p : pattern) : string option =
   | String_pattern raw -> (
     match decode_roc_text raw with Some text -> Some (Printf.sprintf "%S" text) | None -> refuse environment p String_escape)
   | Alternatives alternatives ->
-    (* OCaml's or-pattern binds one ident per name, and Roc's the first
-       alternative's binders (Can.zig:14252): every alternative's binder
-       of a name carries the first's node. *)
-    let first_nodes = match alternatives with first :: _ -> pattern_bindings first | [] -> [] in
-    let rec as_first (p : pattern) : pattern =
-      match p.shape with
-      | Binding name -> (match List.assoc_opt name first_nodes with Some (first : pattern) -> { p with id = first.id } | None -> p)
-      | Tag_pattern { tag; payloads } -> { p with shape = Tag_pattern { tag; payloads = List.map as_first payloads } }
-      | Tuple_pattern items -> { p with shape = Tuple_pattern (List.map as_first items) }
-      | List_pattern items -> { p with shape = List_pattern (List.map as_first items) }
-      | Record_pattern fields -> { p with shape = Record_pattern (List.map (fun (l, b) -> (l, as_first b)) fields) }
-      | Alternatives inner -> { p with shape = Alternatives (List.map as_first inner) }
-      | As_pattern { inner; name } ->
-        let id = match List.assoc_opt name first_nodes with Some (first : pattern) -> first.id | None -> p.id in
-        { p with id; shape = As_pattern { inner = as_first inner; name } }
-      | Wildcard | Character_pattern _ | String_pattern _ | Integer_pattern _ | Unread_pattern _ -> p
-    in
-    let* alternatives = all (List.map (fun a -> pattern ?builtin environment (as_first a)) alternatives) in
+    let* alternatives = all (List.map (pattern ?builtin environment) (alternatives_as_first alternatives)) in
     Some (parenthesized (String.concat " | " alternatives))
+  | List_pattern items when environment.current_definition.nested_list_guards <> None && pattern_bindings p = [] -> (
+    (* A list pattern inside a match branch's pattern that binds nothing
+       (`ObjectLit([])`): OCaml can't match a list value in place, so it is
+       a binder of its own, and the branch's guard matches its first items
+       as match_patterns matches a whole scrutinee's. *)
+    let state = environment.current_definition in
+    state.nested_list_count <- state.nested_list_count + 1;
+    let items_name = Provenance.generated (generated_name environment (Printf.sprintf "list_items_%d" state.nested_list_count)) in
+    let* texts = all (List.map (pattern environment) items) in
+    let guard =
+      Printf.sprintf "(match Rlist.first_items %s %d with [%s] -> true | _ -> false)" items_name.read (List.length items + 1) (String.concat "; " texts)
+    in
+    state.nested_list_guards <- Option.map (fun guards -> guards @ [ guard ]) state.nested_list_guards;
+    Some items_name.binder)
   | List_pattern _ -> refuse environment p List_pattern_place
   | Unread_pattern _ -> None
 
@@ -1024,24 +1044,63 @@ let rec pattern ?expected ?builtin environment (p : pattern) : string option =
    Roc's does. It reads one item more than the longest pattern holds
    (`Rlist.first_items parts 3` for `[word, "length"]`), so a longer list
    matches no list pattern, as in Roc, and a long list costs no more than a
-   short one (never a whole `Rlist.to_list`). A list pattern anywhere else, inside another pattern or
-   beside a branch of another pattern, is refused (List_pattern_place).
-   Gives the scrutinee's text as matched, and each branch's pattern. *)
+   short one (never a whole `Rlist.to_list`). Alternatives of list patterns
+   (`[Do(SetLocal(index))] | [Do(SetBoxed(index))]`) are a list pattern's
+   branch too, each written so. A list pattern inside another pattern that
+   binds nothing (`ObjectLit([])`) is a binder whose items the branch's
+   guard matches the same way (`pattern`'s List_pattern rule). Any other
+   list pattern, beside a branch of another pattern or binding names
+   inside one, is refused (List_pattern_place). Gives the scrutinee's text
+   as matched, and each branch's pattern with the guards its nested lists
+   became. *)
 let match_patterns ?builtin environment (branches : branch list) =
-  let is_list (p : pattern) = match p.shape with List_pattern _ -> true | _ -> false in
-  let list_match = List.exists (fun (b : branch) -> is_list b.pattern) branches in
-  let branch_pattern (p : pattern) =
+  let list_items (p : pattern) =
     match p.shape with
-    | List_pattern items when list_match ->
-      let* items = all (List.map (pattern environment) items) in
-      Some ("[" ^ String.concat "; " items ^ "]")
-    | Wildcard -> Some "_"
-    | _ when list_match -> refuse environment p List_pattern_place
-    | _ -> pattern ?builtin environment p
+    | List_pattern items -> Some [ items ]
+    | Alternatives (_ :: _ as alternatives) ->
+      let each = List.map (fun (a : pattern) -> match a.shape with List_pattern items -> Some items | _ -> None) alternatives in
+      if List.mem None each then None else Some (List.filter_map Fun.id each)
+    | _ -> None
   in
-  let longest = List.fold_left (fun n (b : branch) -> match b.pattern.shape with List_pattern items -> max n (List.length items) | _ -> n) 0 branches in
+  let list_match = List.exists (fun (b : branch) -> list_items b.pattern <> None) branches in
+  let written_list items =
+    let* items = all (List.map (pattern environment) items) in
+    Some ("[" ^ String.concat "; " items ^ "]")
+  in
+  let branch_pattern (p : pattern) =
+    let state = environment.current_definition in
+    state.nested_list_guards <- Some [];
+    let text =
+      match (p.shape, list_items p) with
+      | List_pattern items, _ when list_match -> written_list items
+      | Alternatives alternatives, Some _ when list_match ->
+        let written_alternative (a : pattern) = match a.shape with List_pattern items -> written_list items | _ -> None in
+        let* written = all (List.map written_alternative (alternatives_as_first alternatives)) in
+        Some ("(" ^ String.concat " | " written ^ ")")
+      | Wildcard, _ -> Some "_"
+      | _ when list_match -> refuse environment p List_pattern_place
+      | _ -> pattern ?builtin environment p
+    in
+    let guards = Option.value state.nested_list_guards ~default:[] in
+    state.nested_list_guards <- None;
+    Option.map (fun text -> (text, guards)) text
+  in
+  let longest =
+    List.fold_left
+      (fun n (b : branch) -> match list_items b.pattern with Some lists -> List.fold_left (fun n items -> max n (List.length items)) n lists | None -> n)
+      0 branches
+  in
   let scrutinee text = if list_match then Printf.sprintf "(Rlist.first_items %s %d)" text (longest + 1) else text in
   (scrutinee, branch_pattern)
+
+(* A branch's `when`: its nested lists' guards (match_patterns), then its
+   own guard's text, if it has one; "" for neither. *)
+let branch_guard (_, list_guards) (guard : string option option) =
+  match (list_guards, guard) with
+  | [], None -> Some ""
+  | _, None -> Some (" when " ^ String.concat " && " list_guards)
+  | [], Some g -> Option.map (fun g -> " when " ^ g) g
+  | _, Some g -> Option.map (fun g -> " when " ^ String.concat " && " (list_guards @ [ parenthesized g ])) g
 
 (* The node ids of an expression and everything inside it. *)
 let rec node_ids (e : expression) =
@@ -1791,7 +1850,8 @@ let rec expression environment (e : expression) : string option =
     let branch (b : branch) =
       let p = branch_pattern b.pattern and guard = Option.map read b.guard and body = read b.body in
       let* p = p in
-      let* guard = match guard with None -> Some "" | Some g -> Option.map (fun g -> " when " ^ g) g in
+      let* guard = branch_guard p guard in
+      let p = fst p in
       let* body = body in
       Some (Printf.sprintf "| %s%s -> %s" p guard (parenthesized body))
     in
@@ -2085,7 +2145,8 @@ and tail ?(wrap = false) environment (e : expression) : string option =
     let branch (b : branch) =
       let p = branch_pattern b.pattern and guard = Option.map (expression environment) b.guard and body = tail environment b.body in
       let* p = p in
-      let* guard = match guard with None -> Some "" | Some g -> Option.map (fun g -> " when " ^ g) g in
+      let* guard = branch_guard p guard in
+      let p = fst p in
       let* body = body in
       Some (Printf.sprintf "| %s%s -> %s" p guard (parenthesized body))
     in
@@ -2210,7 +2271,8 @@ and tail_block ?(wrap = false) environment statements =
             Some (first ^ ";\n" ^ rest_text)
         in
         let* p = p in
-        let* guard = match guard with None -> Some "" | Some g -> Option.map (fun g -> " when " ^ g) g in
+        let* guard = branch_guard p guard in
+      let p = fst p in
         let* body = body in
         Some (Printf.sprintf "| %s%s -> %s" p guard (parenthesized body))
       in
