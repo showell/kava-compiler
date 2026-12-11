@@ -307,7 +307,7 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
       let typed = Translate.totality_typed (environment_for final (Refusal.collector ()) index) in
       List.iter
         (fun (d : Syntax.definition) ->
-          if Faults.raising_form faults (whole.module_name ^ "." ^ d.definition_name) then
+          if Faults.is_raising_form faults (whole.module_name ^ "." ^ d.definition_name) then
             match Faults.unbound_raise_sites ~may_raise:(Totality.may_raise totality ~typed) d.definition_value with
             | [] -> ()
             | (site : Syntax.expression) :: _ ->
@@ -315,9 +315,9 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
                 whole.module_name d.definition_name site.id)
         reached)
     prepared;
-  List.iter (fun (key, _) -> Printf.printf "fault raising: %s\n" key) faults.Faults.raising;
-  List.iter (fun (key, _) -> Printf.printf "fault catching: %s\n" key) faults.catching;
-  List.iter (fun (key, why) -> Printf.printf "fault result kept: %s: %s\n" key why) faults.declined;
+  List.iter (fun (key, _) -> Printf.printf "fault raising: %s\n" key) faults.Faults.raising_functions;
+  List.iter (fun (key, _) -> Printf.printf "fault catching: %s\n" key) faults.catching_functions;
+  List.iter (fun (key, why) -> Printf.printf "fault result kept: %s: %s\n" key why) faults.results_kept;
   let translate ?builders ?options ?derived (path, _, final, _, _, _, _, _, index) refusals =
     let environment = environment_for ?builders ?options ~totality final refusals index in
     let text = Emit.module_text ?derived environment ~roc_name:("js/roc/" ^ Filename.basename path) ~fragments final in
@@ -416,7 +416,7 @@ let run ~flat_path ~types_path ~port_folder ~roc_version ~out_folder ~cut_over ~
      write_with_names out_path text;
      Printf.printf "equality: %s\n" out_path);
   Printf.printf "faults: %d raising, %d catching, %d results kept (the `fault` lines above name them)\n"
-    (List.length faults.raising) (List.length faults.catching) (List.length faults.declined);
+    (List.length faults.raising_functions) (List.length faults.catching_functions) (List.length faults.results_kept);
   if stopped <> [] then exit 1
 
 let () =

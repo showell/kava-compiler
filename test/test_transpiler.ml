@@ -1953,10 +1953,10 @@ let () =
   let decided ?(entries = []) ?(others = []) definitions =
     Faults.decide ~cut_over:[] ~entries ~fragments:[] ~modules:((module_of definitions, definitions) :: List.map (fun (m, ds) -> (module_of ~name:m ds, ds)) others)
   in
-  let raising t = List.sort compare (List.map fst t.Faults.raising) in
+  let raising t = List.sort compare (List.map fst t.Faults.raising_functions) in
   check "f called only as `f(x)?` in a host raises; the host catches"
     (let t = decided [ fails; fault_function "h" (ok (tried (call_in "f" [ variable "x" ]))) ] in
-     raising t = [ "M.f" ] && List.map fst t.catching = [ "M.h" ]);
+     raising t = [ "M.f" ] && List.map fst t.catching_functions = [ "M.h" ]);
   check "f returned unchanged in a host's result position raises"
     (raising (decided [ fails; fault_function "h" (call_in "f" [ variable "x" ]) ]) = [ "M.f" ]);
   check "near miss: a caller that binds f's result keeps f a result"

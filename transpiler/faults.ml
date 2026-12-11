@@ -9,7 +9,7 @@
    is the error type most of its functions' Try results share (after
    aliases: `ParserBasics.ParsedExpression` is a Try). Then:
 
-   - A function *raises* (`raising`) when it is a lambda of a module the
+   - A function *raises* (`raising_functions`) when it is a lambda of a module the
      run translates, annotated with a Try of the module's fault type, no
      entry point and no fragment, and every use of it in the run is a call
      in a *host* of the same module (a function annotated with a Try of the
@@ -21,7 +21,7 @@
      called inside a lambda keeps the result form: callers that recover
      from its Err keep it a result, as the hand ParserBasics does.
    - A host that calls a raising function and does not raise itself
-     *catches* (`catching`): its body is written in the raising form, and
+     *catches* (`catching_functions`): its body is written in the raising form, and
      wrapped so a Fault becomes its Error. An entry point such as
      Parser.program_of is one.
 
@@ -51,14 +51,14 @@ open Syntax
 
 type t = {
   fault_types : (string * type_expression) list;  (** each module with raising functions, and its fault type *)
-  raising : (string * type_expression) list;
+  raising_functions : (string * type_expression) list;
       (** `Module.function`, with its Try's Ok type: the functions whose Err raises *)
-  catching : (string * type_expression) list;
+  catching_functions : (string * type_expression) list;
       (** `Module.function`, with its Try's Ok type: hosts that call a raising function and give a result *)
-  declined : (string * string) list;  (** `Module.function` with why it keeps the result form (main.exe prints them) *)
+  results_kept : (string * string) list;  (** `Module.function` with why it keeps the result form (main.exe prints them) *)
 }
 
-let empty = { fault_types = []; raising = []; catching = []; declined = [] }
+let empty = { fault_types = []; raising_functions = []; catching_functions = []; results_kept = [] }
 
 (* A type's text with no spans, to compare two types. *)
 let rec type_key (t : type_expression) =
@@ -314,23 +314,23 @@ let decide ~cut_over ~entries ~fragments ~(modules : (roc_module * definition li
            Option.map (fun f -> (m, f)) (fault_type m))
          raising)
   in
-  { fault_types; raising; catching; declined = List.rev !declined }
+  { fault_types; raising_functions = raising; catching_functions = catching; results_kept = List.rev !declined }
 
 (* The Ok type of a raising function, `Module.function`. *)
-let raising_ok t key = List.assoc_opt key t.raising
+let raising_ok_type t key = List.assoc_opt key t.raising_functions
 
 (* Whether a call's name, read in [module_name], names a raising function. *)
 let calls_raising t ~module_name (n : name) =
-  match own_function module_name n with Some f -> List.mem_assoc (module_name ^ "." ^ f) t.raising | None -> false
+  match own_function module_name n with Some f -> List.mem_assoc (module_name ^ "." ^ f) t.raising_functions | None -> false
 
 (* Whether a function, `Module.function`, is written in the raising form:
    raising, or catching. *)
-let raising_form t key = List.mem_assoc key t.raising || List.mem_assoc key t.catching
+let is_raising_form t key = List.mem_assoc key t.raising_functions || List.mem_assoc key t.catching_functions
 
-let is_catching t key = List.mem_assoc key t.catching
+let is_catching t key = List.mem_assoc key t.catching_functions
 
 (* The Ok type of a function in the raising form, raising or catching. *)
-let form_ok t key = match List.assoc_opt key t.raising with Some ok -> Some ok | None -> List.assoc_opt key t.catching
+let raising_form_ok_type t key = match List.assoc_opt key t.raising_functions with Some ok -> Some ok | None -> List.assoc_opt key t.catching_functions
 
 (* The fault type of a module that raises, if it does. *)
 let fault_type t module_name = List.assoc_opt module_name t.fault_types

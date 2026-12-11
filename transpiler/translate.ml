@@ -1050,7 +1050,7 @@ let in_source_order environment (operands : expression list) texts =
 let with_lets lets body = if lets = "" then body else "(" ^ lets ^ body ^ ")"
 
 (* The raising form's raise of a fault (faults.ml). *)
-let fault_raise error = parenthesized (Printf.sprintf "%s (Fault %s)" (Provenance.stdlib "raise") (parenthesized error))
+let fault_raise_text error = parenthesized (Printf.sprintf "%s (Fault %s)" (Provenance.stdlib "raise") (parenthesized error))
 
 (* The raising form's read of a Try that stays a result: its value, or its
    Err raised as Fault (the hand parser's `or_fault`, inlined). *)
@@ -1839,7 +1839,7 @@ and fault_value environment (e : expression) =
   | Call { callee = { shape = Tag "Ok"; _ }; arguments = [ value ] } -> expression environment value
   | Call { callee = { shape = Tag "Err"; _ }; arguments = [ error ] } ->
     let* error = expression environment error in
-    Some (fault_raise error)
+    Some (fault_raise_text error)
   | Crash _ -> expression environment e
   | Call { callee = { shape = Variable n; id; _ }; _ }
     when Faults.calls_raising environment.faults ~module_name:environment.module_name n
@@ -2595,10 +2595,10 @@ let definition environment (d : definition) =
     (* The raising form (faults.ml): a raising function gives its Try's Ok
        type; a catching one keeps its Try, its body giving the Ok type. *)
     let fault_key = environment.module_name ^ "." ^ d.definition_name in
-    let raises_faults = Faults.raising_form environment.faults fault_key in
+    let raises_faults = Faults.is_raising_form environment.faults fault_key in
     environment.current_definition.raises_faults <- raises_faults;
-    let ok_type = Option.map (type_text environment) (Faults.form_ok environment.faults fault_key) in
-    let result = match Faults.raising_ok environment.faults fault_key with Some ok -> type_text environment ok | None -> type_text environment result in
+    let ok_type = Option.map (type_text environment) (Faults.raising_form_ok_type environment.faults fault_key) in
+    let result = match Faults.raising_ok_type environment.faults fault_key with Some ok -> type_text environment ok | None -> type_text environment result in
     (* The exception only where a `return` or `?` sits in a loop; elsewhere
        the result position carries them (`let*`, and `return` as a value). *)
     let in_a_loop = loop_needs_return body in
