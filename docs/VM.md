@@ -462,6 +462,44 @@ change; port against one pinned commit per unit, as the middle does.
    with a test from Roc's repl; the gate checks the printer header's
    BuiltinRules lines are still BuiltinRules' (section 3). Can run beside
    lane 2.
+   *The table (format `vm-numbers 1`).* Four files under
+   `oracles/vm/numbers/`, one line a call, tab-separated: the function's
+   name, its arguments, `=>`, the answer. A float is `f:` and its 16 hex
+   digits of bits; a whole number `u:<decimal>`; an operator `op:<Tag>`; an
+   answer is `n:<hex>` then a tab and NumberText.text_for of it, `b:true` or
+   `b:false`, `u:<decimal>`, `err:<Tag>` or `t:<text>` (`\` and line breaks
+   escaped). The inputs are the Roc printer's alone: the port's driver reads
+   them back from the lines, so the table has one home.
+   - `arithmetic.txt`: ValueRules.arithmetic for all 18 operators, and
+     is_strictly_equal and is_same_value_zero on two Numbers, over GRID x
+     GRID, GRID's 24: ±0, NaN, ±Infinity, ±1, 0.5, -1.5, 0.1, 0.2, 3,
+     -7.25, 2^31 - 1, ±2^31, 2^32, 2^32 + 1, 2^53, 1e21, 1e-7, the largest
+     double, the smallest subnormal and the smallest normal (11,520 lines).
+   - `values.txt`: over VALUES (GRID, and the text ranges' edges: 0.1 + 0.2,
+     1e16, 1e17, 1e20, 999999999999999900000, 1.2345678901234568e20, 1e-6,
+     5e-7, 1.5e-7, 2^-24, 2^53 + 2, -2^63, 2^64, a large subnormal, -1e-7):
+     ValueRules.text_of (`String(n)`, NumberText) and shown_value
+     (console.log, Inspect.number_text's -0), bit_not, is_truthy,
+     index_of, at_index (length 10), relative_index (10, 7); F64's
+     floor_to_i64_try, floor_to_u64_try and to_u64_try off [2^62, 2^64),
+     where the port refuses past 63 bits by design (docs/builtins.md); and
+     shown_value of arrays of 7, 26 and 101 numbers, Inspect's grouping
+     (its sqrt, js_round's floor_to_u64_try, the column division).
+   - `math.txt`: BuiltinRules' twelve Math lambdas (floor, ceil, round,
+     trunc, abs, sign, sqrt, sin, cos, tan, fround, atan), each written as
+     BuiltinRules writes it, over VALUES, a radian sweep k/16 for k in
+     -160..160, and reductions' edges (1e22, 2^60, 1e300, π's multiples);
+     ValueRules.power over bases x exponents (fractional, negative, ±0,
+     ±Infinity, NaN).
+   - `turtle.txt`: Canvas.normal_heading and direction (its square
+     headings, else `heading * 3.141592653589793 / 180.0`'s sin and cos)
+     at every quarter degree of [0, 360), negative and past-360 headings,
+     and turtle_spiral's 90 headings (`turn(89)` a step).
+   The printer's header names each Roc call it repeats beside the line of
+   BuiltinRules.roc or Canvas.roc it copies, and the VM gate checks each
+   line is still there at the oracles' commit. Heap's numeric path
+   (identity_of's NaN and -0 keys) is not reachable from the js package,
+   which exposes no Heap; it is held end to end in lane 5.
 4. **V3 and V4.** The rest of the kinds but V5's. *Accepted when:* the
    probe shows 0 through V4; built; names check; the library's new pieces
    tested.
