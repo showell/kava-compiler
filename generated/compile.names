@@ -2492,335 +2492,335 @@
 88796 ops roc-binder 4815
 88828 ops roc-read 4815 read 4819
 88866 tests_length roc-binder 4826
-88904 test_lengths roc-read 4802 read 4830
-88932 body_starts roc-binder 4834
-88969 bodies roc-read 4796 read 4837
-88985 index roc-binder 4842
-89037 bodies roc-read 4796 read 4849
-89046 index roc-read 4842 read 4851
-89061 ops roc-binder 4855
-89080 ops roc-read 4855 read 4858
-89101 bodies_length roc-binder 4862
-89141 bodies roc-read 4796 read 4867
-89155 ops roc-binder 4871
-89174 ops roc-read 4871 read 4874
-89192 test_ops' roc-var-binder 4877 every-version
-89204 ref stdlib Stdlib.ref
-89229 at roc-var-binder 4879 every-version
-89234 ref stdlib Stdlib.ref
-89249 default roc-var-binder 4881 every-version
-89259 ref stdlib Stdlib.ref
-89277 index' roc-var-binder 4883 every-version
-89286 ref stdlib Stdlib.ref
-89309 tests roc-read 4799 read 4887
-89321 test roc-binder 4886
-89342 test roc-read 4886 read 4891
-89360 ops roc-binder 4895
-89375 at roc-var-read 4879 version 4888 read 4898
-89404 at roc-var-read 4879 version 4888 read 4902
-89421 ops roc-read 4895 read 4905
-89440 start roc-binder 4909
-89459 tests_length roc-read 4826 read 4911
-89579 body_starts roc-read 4834 read 4916
-89594 index' roc-var-read 4883 version 4888 read 4918
-89611 value generated-binder 1455
-89620 value generated-read 1455
-89706 test_ops' roc-var-read 4877 version 4888 read 4922
-90005 test_ops' roc-var-read 4877 version 4888 read 4930
-90059 held roc-read 4612 read 4936
-90073 ops roc-read 4895 read 4937
-90203 start roc-read 4909 read 4944
-90212 at roc-var-read 4879 version 4898 read 4945
-90247 default roc-var-read 4881 version 4888 read 4950
-90369 body_starts roc-read 4834 read 4957
-90384 index' roc-var-read 4883 version 4888 read 4959
-90401 value generated-binder 1456
-90410 value generated-read 1456
-90503 index' roc-var-read 4883 version 4888 read 4963
-90516 index' roc-var-read 4883 version 4888 read 4966
-90545 otherwise roc-binder 4969
-90565 default roc-var-read 4881 version 4885 read 4971
-90586 start roc-binder 4975
-90597 start roc-read 4975 read 4976
-90615 bodies_length roc-read 4862 read 4979
-90638 test_ops roc-binder 4981
-90665 test_ops' roc-var-read 4877 version 4885 read 4984
-90696 otherwise roc-read 4969 read 4990
-90717 body_ops roc-binder 4992
-90729 resolved module-value Compile.resolved
-90756 bodies roc-read 4796 read 4997
-90770 ops roc-binder 5001
-90777 ops roc-read 5001 read 5002
-90804 bodies_length roc-read 4862 read 5007
-90841 target roc-read 4688 read 5011
-90857 done_state roc-binder 5013
-90871 breakable_left module-value Compile.breakable_left
-90888 state' roc-var-read 4700 version 4761 read 5016
-90904 left roc-binder 5018
-90919 switch roc-read 4594 read 5022
-91012 left_scope module-value Compile.left_scope
-91024 done_state roc-read 5013 read 5030
-91068 done_state roc-read 5013 read 5033
-91088 head roc-binder 5035
-91126 subject roc-read 4598 read 5042
-91193 held roc-read 4612 read 5049
-91223 entered roc-read 4637 read 5054
-91250 hoisted roc-read 4675 read 5058
-91282 compiled module-value Compile.compiled
-91292 left roc-read 5018 read 5062
-91329 head roc-read 5035 read 5067
-91336 test_ops roc-read 4981 read 5068
-91349 body_ops roc-read 4992 read 5069
-91431 try_compiled module-value Compile.try_compiled
-91445 state roc-binder 3987
-91472 tried roc-binder 3990
-91489 handler roc-binder 3991
-91510 finalizer roc-binder 3992
-91612 outer roc-binder 3996
-91621 state roc-read 3987 read 3999
-91649 has_finally roc-binder 4002
-91670 finalizer roc-read 3992 read 4004
-91732 level roc-binder 4014
-91753 state roc-read 3987 read 4019
-91784 tried_done roc-binder 4023
-91798 block module-value Compile.block
-91809 state roc-read 3987 read 4029
-91844 outer roc-read 3996 read 4033
-91884 finalizer roc-read 3992 read 4039
-91904 level roc-read 4014 read 4041
-91941 tried roc-read 3990 read 4042
-91956 after_tried roc-binder 4044
-91975 tried_done roc-read 4023 read 4049
-92018 outer roc-read 3996 read 4052
-92042 caught roc-binder 4054
-92058 handler roc-read 3991 read 4056
-92096 clause roc-binder 4060
-92118 waiting roc-binder 4064
-92132 has_finally roc-read 4002 read 4066
-92277 done_ roc-binder 4074
-92286 catch_compiled module-value Compile.catch_compiled
-92306 after_tried roc-read 4044 read 4080
-92347 outer roc-read 3996 read 4084
-92368 waiting roc-read 4064 read 4088
-92387 finalizer roc-read 3992 read 4090
-92407 level roc-read 4014 read 4092
-92444 clause roc-read 4060 read 4093
-92479 done_ roc-read 4074 read 4102
-92517 outer roc-read 3996 read 4105
-92542 done_ roc-read 4074 read 4109
-92620 after_caught roc-binder 4115
-92642 caught roc-read 4054 read 4117
-92742 done_ roc-binder 4121
-92754 done_ roc-read 4121 read 4124
-92794 after_tried roc-read 4044 read 4128
-92818 finalizer roc-read 3992 read 4130
-92851 caught roc-read 4054 read 4135
-92951 done_ roc-binder 4139
-92972 a roc-binder 4143
-92977 tried_done roc-read 4023 read 4146
-93011 b roc-binder 4149
-93016 done_ roc-read 4139 read 4152
-93045 ops roc-binder 4155
-93187 a roc-read 4143 read 4174
-93232 a roc-read 4143 read 4179
-93297 b roc-read 4149 read 4191
-93307 b roc-read 4149 read 4193
-93315 compiled module-value Compile.compiled
-93325 after_caught roc-read 4115 read 4196
-93340 ops roc-read 4155 read 4197
-93465 final_block roc-binder 4205
-93503 placed roc-binder 4211
-93518 held roc-binder 4213
-93559 with_hidden_slots module-value Compile.with_hidden_slots
-93578 after_caught roc-read 4115 read 4216
-93604 on_throw roc-binder 4219
-93616 block module-value Compile.block
-93623 placed roc-read 4211 read 4223
-93632 final_block roc-read 4205 read 4224
-93653 on_end roc-binder 4226
-93663 block module-value Compile.block
-93671 on_throw roc-read 4219 read 4232
-93700 final_block roc-read 4205 read 4234
-93721 thrown roc-binder 4236
-93750 evaluated_1 generated-binder 1449
-93769 evaluated_1 generated-binder 1447
-93814 ops_of module-value Compile.ops_of
-93827 evaluated_1 generated-binder 1445
-93872 held roc-read 4213 read 4253
-93891 evaluated_2 generated-binder 1446
-93936 held roc-read 4213 read 4258
-93968 evaluated_1 generated-read 1445
-93981 evaluated_2 generated-read 1446
-94014 held roc-read 4213 read 4262
-94029 on_throw roc-read 4219 read 4265
-94083 held roc-read 4213 read 4272
-94099 evaluated_2 generated-binder 1448
-94149 held roc-read 4213 read 4279
-94180 evaluated_1 generated-read 1447
-94194 evaluated_2 generated-read 1448
-94216 evaluated_2 generated-binder 1450
-94266 held roc-read 4213 read 4287
-94297 evaluated_1 generated-read 1449
-94311 evaluated_2 generated-read 1450
-94359 a roc-binder 4294
-94364 tried_done roc-read 4023 read 4297
-94398 caught_ops roc-binder 4300
-94418 caught roc-read 4054 read 4302
-94518 done_ roc-binder 4306
-94539 b roc-binder 4310
-94544 done_ roc-read 4306 read 4313
-94690 b roc-read 4310 read 4331
-94736 b roc-read 4310 read 4336
-94801 thrown roc-read 4236 read 4348
-94855 first_kind roc-binder 4354
-94875 caught roc-read 4054 read 4356
-94966 tried_ops roc-binder 4366
-94983 evaluated_1 generated-binder 1451
-95103 a roc-read 4294 read 4383
-95121 first_kind roc-read 4354 read 4387
-95141 a roc-read 4294 read 4388
-95180 evaluated_2 generated-binder 1452
-95236 caught_ops roc-read 4300 read 4401
-95263 thrown roc-read 4236 read 4405
-95294 evaluated_1 generated-read 1451
-95308 evaluated_2 generated-read 1452
-95330 ops roc-binder 4408
-95381 tried_ops roc-read 4366 read 4415
-95393 caught_ops roc-read 4300 read 4416
-95408 thrown roc-read 4236 read 4417
-95420 on_end roc-read 4226 read 4420
-95449 compiled module-value Compile.compiled
-95460 on_end roc-read 4226 read 4426
-95487 ops roc-read 4408 read 4428
-95508 catch_compiled module-value Compile.catch_compiled
-95524 state roc-binder 4445
-95540 clause roc-binder 4446
-95599 clause roc-read 4446 read 4450
-95679 body roc-binder 4458
-95687 block module-value Compile.block
-95694 state roc-read 4445 read 4462
-95703 clause roc-read 4446 read 4465
-95758 compiled module-value Compile.compiled
-95769 body roc-read 4458 read 4471
-95850 body roc-read 4458 read 4481
-95888 pattern roc-binder 4485
-95911 entered roc-binder 4489
-95922 entered_scope module-value Compile.entered_scope
-95937 state roc-read 4445 read 4492
-95957 clause roc-read 4446 read 4497
-96029 clause roc-read 4446 read 4504
-96139 clause roc-read 4446 read 4516
-96230 bound roc-binder 4521
-96239 pattern_bound module-value Compile.pattern_bound
-96255 entered roc-read 4489 read 4527
-96283 pattern roc-read 4485 read 4529
-96348 clause roc-read 4446 read 4538
-96431 body roc-binder 4541
-96439 block module-value Compile.block
-96447 bound roc-read 4521 read 4547
-96474 clause roc-read 4446 read 4551
-96529 compiled module-value Compile.compiled
-96540 left_scope module-value Compile.left_scope
-96553 body roc-read 4541 read 4559
-96611 entered roc-read 4489 read 4567
-96638 bound roc-read 4521 read 4571
-96665 body roc-read 4541 read 4575
-96701 while_loop module-value Compile.while_loop
-96713 state roc-binder 3150
-96745 test roc-binder 3152
-96764 body roc-binder 3153
-96784 order roc-binder 3154
-96806 labels roc-binder 3155
-96899 tested roc-binder 3159
-96909 expression_compiled module-value Compile.expression_compiled
-96930 state roc-read 3150 read 3163
-96938 test roc-read 3152 read 3164
-96963 inside roc-binder 3168
-96980 target roc-binder 3169
-97023 breakable_entered module-value Compile.breakable_entered
-97043 tested roc-read 3159 read 3174
-97091 labels roc-read 3155 read 3180
-97107 passed roc-binder 3182
-97117 statement_compiled module-value Compile.statement_compiled
-97137 inside roc-read 3168 read 3186
-97146 body roc-read 3153 read 3187
-97160 t roc-binder 3189
-97177 tested roc-read 3159 read 3194
-97209 b roc-binder 3198
-97226 passed roc-read 3182 read 3203
-97258 ops roc-binder 3207
-97271 order roc-read 3154 read 3209
-97324 total roc-binder 3216
-97365 t roc-read 3189 read 3220
-97375 b roc-read 3198 read 3222
-97408 evaluated_1 generated-binder 1429
-97438 tested roc-read 3159 read 3232
-97502 b roc-read 3198 read 3240
-97521 evaluated_2 generated-binder 1430
-97536 resolved module-value Compile.resolved
-97547 passed roc-read 3182 read 3246
-97591 t roc-read 3189 read 3251
-97607 total roc-read 3216 read 3254
-97640 target roc-read 3169 read 3260
-97667 evaluated_1 generated-read 1429
-97681 evaluated_2 generated-read 1430
-97717 total roc-read 3216 read 3266
-97774 total roc-binder 3272
-97804 b roc-read 3198 read 3275
-97808 t roc-read 3189 read 3276
-97867 resolved module-value Compile.resolved
-97878 passed roc-read 3182 read 3288
-97921 total roc-read 3272 read 3294
-97941 b roc-read 3198 read 3298
-97954 target roc-read 3169 read 3300
-97966 tested roc-read 3159 read 3303
-98048 total roc-read 3272 read 3316
-98068 compiled module-value Compile.compiled
-98079 breakable_left module-value Compile.breakable_left
-98096 passed roc-read 3182 read 3323
-98125 ops roc-read 3207 read 3325
-98140 program module-value Compile.program
-98149 tree roc-binder 28
-98243 names roc-binder 32
-98259 tree roc-read 28 read 36
-98330 scope_names roc-binder 41
-98347 scope_names roc-read 41 read 42
-98480 begun roc-binder 49
-98541 no_function_yet module-value Compile.no_function_yet
-98647 entered roc-binder 63
-98658 entered_scope module-value Compile.entered_scope
-98673 begun roc-read 49 read 66
-98692 names roc-read 32 read 69
-98708 kinds_of module-value Compile.kinds_of
-98718 names roc-read 32 read 73
-98727 tree roc-read 28 read 76
-98803 tree roc-read 28 read 83
-98884 frame roc-binder 88
-98924 names roc-read 32 read 92
-98937 name roc-binder 96
-98958 name roc-read 96 read 98
-98989 index roc-binder 104
-99010 scope roc-binder 108
-99125 entered roc-read 63 read 114
-99177 value generated-binder 1379
-99186 value generated-read 1379
-99390 scope roc-read 108 read 128
-99406 index roc-read 104 read 131
-99422 value generated-binder 1380
-99431 value generated-read 1380
-99569 body roc-binder 140
-99577 block_body module-value Compile.block_body
-99590 entered roc-read 63 read 146
-99619 tree roc-read 28 read 150
-99674 code roc-binder 153
-99682 finished_code module-value Compile.finished_code
-99698 body roc-read 140 read 158
-99744 body roc-read 140 read 166
-99886 body roc-read 140 read 186
-99918 code roc-read 153 read 190
-99947 body roc-read 140 read 196
-99988 frame roc-read 88 read 201
-100026 value generated-binder 1381
-100038 value generated-read 1381
-100062 error generated-binder 1382
-100077 error generated-read 1382
+88927 test_lengths roc-read 4802 read 4830
+88955 body_starts roc-binder 4834
+88992 bodies roc-read 4796 read 4837
+89008 index roc-binder 4842
+89083 bodies roc-read 4796 read 4849
+89092 index roc-read 4842 read 4851
+89107 ops roc-binder 4855
+89126 ops roc-read 4855 read 4858
+89147 bodies_length roc-binder 4862
+89210 bodies roc-read 4796 read 4867
+89224 ops roc-binder 4871
+89243 ops roc-read 4871 read 4874
+89261 test_ops' roc-var-binder 4877 every-version
+89273 ref stdlib Stdlib.ref
+89298 at roc-var-binder 4879 every-version
+89303 ref stdlib Stdlib.ref
+89318 default roc-var-binder 4881 every-version
+89328 ref stdlib Stdlib.ref
+89346 index' roc-var-binder 4883 every-version
+89355 ref stdlib Stdlib.ref
+89378 tests roc-read 4799 read 4887
+89390 test roc-binder 4886
+89411 test roc-read 4886 read 4891
+89429 ops roc-binder 4895
+89444 at roc-var-read 4879 version 4888 read 4898
+89473 at roc-var-read 4879 version 4888 read 4902
+89490 ops roc-read 4895 read 4905
+89509 start roc-binder 4909
+89528 tests_length roc-read 4826 read 4911
+89648 body_starts roc-read 4834 read 4916
+89663 index' roc-var-read 4883 version 4888 read 4918
+89680 value generated-binder 1455
+89689 value generated-read 1455
+89775 test_ops' roc-var-read 4877 version 4888 read 4922
+90074 test_ops' roc-var-read 4877 version 4888 read 4930
+90128 held roc-read 4612 read 4936
+90142 ops roc-read 4895 read 4937
+90272 start roc-read 4909 read 4944
+90281 at roc-var-read 4879 version 4898 read 4945
+90316 default roc-var-read 4881 version 4888 read 4950
+90438 body_starts roc-read 4834 read 4957
+90453 index' roc-var-read 4883 version 4888 read 4959
+90470 value generated-binder 1456
+90479 value generated-read 1456
+90572 index' roc-var-read 4883 version 4888 read 4963
+90585 index' roc-var-read 4883 version 4888 read 4966
+90614 otherwise roc-binder 4969
+90634 default roc-var-read 4881 version 4885 read 4971
+90655 start roc-binder 4975
+90666 start roc-read 4975 read 4976
+90684 bodies_length roc-read 4862 read 4979
+90707 test_ops roc-binder 4981
+90734 test_ops' roc-var-read 4877 version 4885 read 4984
+90765 otherwise roc-read 4969 read 4990
+90786 body_ops roc-binder 4992
+90798 resolved module-value Compile.resolved
+90825 bodies roc-read 4796 read 4997
+90839 ops roc-binder 5001
+90846 ops roc-read 5001 read 5002
+90873 bodies_length roc-read 4862 read 5007
+90910 target roc-read 4688 read 5011
+90926 done_state roc-binder 5013
+90940 breakable_left module-value Compile.breakable_left
+90957 state' roc-var-read 4700 version 4761 read 5016
+90973 left roc-binder 5018
+90988 switch roc-read 4594 read 5022
+91081 left_scope module-value Compile.left_scope
+91093 done_state roc-read 5013 read 5030
+91137 done_state roc-read 5013 read 5033
+91157 head roc-binder 5035
+91195 subject roc-read 4598 read 5042
+91262 held roc-read 4612 read 5049
+91292 entered roc-read 4637 read 5054
+91319 hoisted roc-read 4675 read 5058
+91351 compiled module-value Compile.compiled
+91361 left roc-read 5018 read 5062
+91398 head roc-read 5035 read 5067
+91405 test_ops roc-read 4981 read 5068
+91418 body_ops roc-read 4992 read 5069
+91500 try_compiled module-value Compile.try_compiled
+91514 state roc-binder 3987
+91541 tried roc-binder 3990
+91558 handler roc-binder 3991
+91579 finalizer roc-binder 3992
+91681 outer roc-binder 3996
+91690 state roc-read 3987 read 3999
+91718 has_finally roc-binder 4002
+91739 finalizer roc-read 3992 read 4004
+91801 level roc-binder 4014
+91822 state roc-read 3987 read 4019
+91853 tried_done roc-binder 4023
+91867 block module-value Compile.block
+91878 state roc-read 3987 read 4029
+91913 outer roc-read 3996 read 4033
+91953 finalizer roc-read 3992 read 4039
+91973 level roc-read 4014 read 4041
+92010 tried roc-read 3990 read 4042
+92025 after_tried roc-binder 4044
+92044 tried_done roc-read 4023 read 4049
+92087 outer roc-read 3996 read 4052
+92111 caught roc-binder 4054
+92127 handler roc-read 3991 read 4056
+92165 clause roc-binder 4060
+92187 waiting roc-binder 4064
+92201 has_finally roc-read 4002 read 4066
+92346 done_ roc-binder 4074
+92355 catch_compiled module-value Compile.catch_compiled
+92375 after_tried roc-read 4044 read 4080
+92416 outer roc-read 3996 read 4084
+92437 waiting roc-read 4064 read 4088
+92456 finalizer roc-read 3992 read 4090
+92476 level roc-read 4014 read 4092
+92513 clause roc-read 4060 read 4093
+92548 done_ roc-read 4074 read 4102
+92586 outer roc-read 3996 read 4105
+92611 done_ roc-read 4074 read 4109
+92689 after_caught roc-binder 4115
+92711 caught roc-read 4054 read 4117
+92811 done_ roc-binder 4121
+92823 done_ roc-read 4121 read 4124
+92863 after_tried roc-read 4044 read 4128
+92887 finalizer roc-read 3992 read 4130
+92920 caught roc-read 4054 read 4135
+93020 done_ roc-binder 4139
+93041 a roc-binder 4143
+93046 tried_done roc-read 4023 read 4146
+93080 b roc-binder 4149
+93085 done_ roc-read 4139 read 4152
+93114 ops roc-binder 4155
+93256 a roc-read 4143 read 4174
+93301 a roc-read 4143 read 4179
+93366 b roc-read 4149 read 4191
+93376 b roc-read 4149 read 4193
+93384 compiled module-value Compile.compiled
+93394 after_caught roc-read 4115 read 4196
+93409 ops roc-read 4155 read 4197
+93534 final_block roc-binder 4205
+93572 placed roc-binder 4211
+93587 held roc-binder 4213
+93628 with_hidden_slots module-value Compile.with_hidden_slots
+93647 after_caught roc-read 4115 read 4216
+93673 on_throw roc-binder 4219
+93685 block module-value Compile.block
+93692 placed roc-read 4211 read 4223
+93701 final_block roc-read 4205 read 4224
+93722 on_end roc-binder 4226
+93732 block module-value Compile.block
+93740 on_throw roc-read 4219 read 4232
+93769 final_block roc-read 4205 read 4234
+93790 thrown roc-binder 4236
+93819 evaluated_1 generated-binder 1449
+93838 evaluated_1 generated-binder 1447
+93883 ops_of module-value Compile.ops_of
+93896 evaluated_1 generated-binder 1445
+93941 held roc-read 4213 read 4253
+93960 evaluated_2 generated-binder 1446
+94005 held roc-read 4213 read 4258
+94037 evaluated_1 generated-read 1445
+94050 evaluated_2 generated-read 1446
+94083 held roc-read 4213 read 4262
+94098 on_throw roc-read 4219 read 4265
+94152 held roc-read 4213 read 4272
+94168 evaluated_2 generated-binder 1448
+94218 held roc-read 4213 read 4279
+94249 evaluated_1 generated-read 1447
+94263 evaluated_2 generated-read 1448
+94285 evaluated_2 generated-binder 1450
+94335 held roc-read 4213 read 4287
+94366 evaluated_1 generated-read 1449
+94380 evaluated_2 generated-read 1450
+94428 a roc-binder 4294
+94433 tried_done roc-read 4023 read 4297
+94467 caught_ops roc-binder 4300
+94487 caught roc-read 4054 read 4302
+94587 done_ roc-binder 4306
+94608 b roc-binder 4310
+94613 done_ roc-read 4306 read 4313
+94759 b roc-read 4310 read 4331
+94805 b roc-read 4310 read 4336
+94870 thrown roc-read 4236 read 4348
+94924 first_kind roc-binder 4354
+94944 caught roc-read 4054 read 4356
+95035 tried_ops roc-binder 4366
+95052 evaluated_1 generated-binder 1451
+95172 a roc-read 4294 read 4383
+95190 first_kind roc-read 4354 read 4387
+95210 a roc-read 4294 read 4388
+95249 evaluated_2 generated-binder 1452
+95305 caught_ops roc-read 4300 read 4401
+95332 thrown roc-read 4236 read 4405
+95363 evaluated_1 generated-read 1451
+95377 evaluated_2 generated-read 1452
+95399 ops roc-binder 4408
+95450 tried_ops roc-read 4366 read 4415
+95462 caught_ops roc-read 4300 read 4416
+95477 thrown roc-read 4236 read 4417
+95489 on_end roc-read 4226 read 4420
+95518 compiled module-value Compile.compiled
+95529 on_end roc-read 4226 read 4426
+95556 ops roc-read 4408 read 4428
+95577 catch_compiled module-value Compile.catch_compiled
+95593 state roc-binder 4445
+95609 clause roc-binder 4446
+95668 clause roc-read 4446 read 4450
+95748 body roc-binder 4458
+95756 block module-value Compile.block
+95763 state roc-read 4445 read 4462
+95772 clause roc-read 4446 read 4465
+95827 compiled module-value Compile.compiled
+95838 body roc-read 4458 read 4471
+95919 body roc-read 4458 read 4481
+95957 pattern roc-binder 4485
+95980 entered roc-binder 4489
+95991 entered_scope module-value Compile.entered_scope
+96006 state roc-read 4445 read 4492
+96026 clause roc-read 4446 read 4497
+96098 clause roc-read 4446 read 4504
+96208 clause roc-read 4446 read 4516
+96299 bound roc-binder 4521
+96308 pattern_bound module-value Compile.pattern_bound
+96324 entered roc-read 4489 read 4527
+96352 pattern roc-read 4485 read 4529
+96417 clause roc-read 4446 read 4538
+96500 body roc-binder 4541
+96508 block module-value Compile.block
+96516 bound roc-read 4521 read 4547
+96543 clause roc-read 4446 read 4551
+96598 compiled module-value Compile.compiled
+96609 left_scope module-value Compile.left_scope
+96622 body roc-read 4541 read 4559
+96680 entered roc-read 4489 read 4567
+96707 bound roc-read 4521 read 4571
+96734 body roc-read 4541 read 4575
+96770 while_loop module-value Compile.while_loop
+96782 state roc-binder 3150
+96814 test roc-binder 3152
+96833 body roc-binder 3153
+96853 order roc-binder 3154
+96875 labels roc-binder 3155
+96968 tested roc-binder 3159
+96978 expression_compiled module-value Compile.expression_compiled
+96999 state roc-read 3150 read 3163
+97007 test roc-read 3152 read 3164
+97032 inside roc-binder 3168
+97049 target roc-binder 3169
+97092 breakable_entered module-value Compile.breakable_entered
+97112 tested roc-read 3159 read 3174
+97160 labels roc-read 3155 read 3180
+97176 passed roc-binder 3182
+97186 statement_compiled module-value Compile.statement_compiled
+97206 inside roc-read 3168 read 3186
+97215 body roc-read 3153 read 3187
+97229 t roc-binder 3189
+97246 tested roc-read 3159 read 3194
+97278 b roc-binder 3198
+97295 passed roc-read 3182 read 3203
+97327 ops roc-binder 3207
+97340 order roc-read 3154 read 3209
+97393 total roc-binder 3216
+97434 t roc-read 3189 read 3220
+97444 b roc-read 3198 read 3222
+97477 evaluated_1 generated-binder 1429
+97507 tested roc-read 3159 read 3232
+97571 b roc-read 3198 read 3240
+97590 evaluated_2 generated-binder 1430
+97605 resolved module-value Compile.resolved
+97616 passed roc-read 3182 read 3246
+97660 t roc-read 3189 read 3251
+97676 total roc-read 3216 read 3254
+97709 target roc-read 3169 read 3260
+97736 evaluated_1 generated-read 1429
+97750 evaluated_2 generated-read 1430
+97786 total roc-read 3216 read 3266
+97843 total roc-binder 3272
+97873 b roc-read 3198 read 3275
+97877 t roc-read 3189 read 3276
+97936 resolved module-value Compile.resolved
+97947 passed roc-read 3182 read 3288
+97990 total roc-read 3272 read 3294
+98010 b roc-read 3198 read 3298
+98023 target roc-read 3169 read 3300
+98035 tested roc-read 3159 read 3303
+98117 total roc-read 3272 read 3316
+98137 compiled module-value Compile.compiled
+98148 breakable_left module-value Compile.breakable_left
+98165 passed roc-read 3182 read 3323
+98194 ops roc-read 3207 read 3325
+98209 program module-value Compile.program
+98218 tree roc-binder 28
+98312 names roc-binder 32
+98328 tree roc-read 28 read 36
+98399 scope_names roc-binder 41
+98416 scope_names roc-read 41 read 42
+98549 begun roc-binder 49
+98610 no_function_yet module-value Compile.no_function_yet
+98716 entered roc-binder 63
+98727 entered_scope module-value Compile.entered_scope
+98742 begun roc-read 49 read 66
+98761 names roc-read 32 read 69
+98777 kinds_of module-value Compile.kinds_of
+98787 names roc-read 32 read 73
+98796 tree roc-read 28 read 76
+98872 tree roc-read 28 read 83
+98953 frame roc-binder 88
+98993 names roc-read 32 read 92
+99006 name roc-binder 96
+99027 name roc-read 96 read 98
+99058 index roc-binder 104
+99079 scope roc-binder 108
+99194 entered roc-read 63 read 114
+99246 value generated-binder 1379
+99255 value generated-read 1379
+99459 scope roc-read 108 read 128
+99475 index roc-read 104 read 131
+99491 value generated-binder 1380
+99500 value generated-read 1380
+99638 body roc-binder 140
+99646 block_body module-value Compile.block_body
+99659 entered roc-read 63 read 146
+99688 tree roc-read 28 read 150
+99743 code roc-binder 153
+99751 finished_code module-value Compile.finished_code
+99767 body roc-read 140 read 158
+99813 body roc-read 140 read 166
+99955 body roc-read 140 read 186
+99987 code roc-read 153 read 190
+100016 body roc-read 140 read 196
+100057 frame roc-read 88 read 201
+100095 value generated-binder 1381
+100107 value generated-read 1381
+100131 error generated-binder 1382
+100146 error generated-read 1382

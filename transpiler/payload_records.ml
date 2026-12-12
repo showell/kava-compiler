@@ -65,11 +65,17 @@ let held_in ~declared ~(index : Checked_types.index) (d : definition) =
 
 (* The run's modules with each held payload a record type of its own, and
    what was named: (the tag, the new type's qualified name). [modules] are
-   each module with its checked types and reached definitions. *)
-let name names ~cut_over ~(declared : Equality.declared list) (modules : (roc_module * Checked_types.index * definition list) list) =
+   each module with its checked types and reached definitions; [seen_by]
+   the modules each sees (imports.ml), whose declared types alone its
+   code's unions are resolved against, so a twin shape in a module it never
+   imports takes no mark. *)
+let name names ~cut_over ~seen_by ~(declared : Equality.declared list) (modules : (roc_module * Checked_types.index * definition list) list) =
   let held =
     List.sort_uniq compare
-      (List.concat_map (fun (_, index, reached) -> List.concat_map (held_in ~declared ~index) reached) modules)
+      (List.concat_map
+         (fun ((m : roc_module), index, reached) ->
+           List.concat_map (held_in ~declared:(Equality.declared_in ~modules:(seen_by m.module_name) declared) ~index) reached)
+         modules)
   in
   let named = ref [] in
   let rewrite (m : roc_module) =
@@ -85,8 +91,8 @@ let name names ~cut_over ~(declared : Equality.declared list) (modules : (roc_mo
             | [ ({ shape = Type_record (_ :: _ as fields); _ } as record) ] when List.mem { union = q; tag = g.tag_name } held -> (
               match Equality.record_owner (Equality.visible_to m declared) ~module_name:m.module_name fields with
               | Equality.Owned_by owner ->
-                (* A record the run declares already, of these fields and
-                   types (Heap.Held's Standing holds a Heap.Property). *)
+                (* A record the module or one it imports declares
+                   already, of these fields and types. *)
                 named := !named @ [ ({ union = q; tag = g.tag_name }, owner) ];
                 { g with payload_types = [ { record with shape = Type_name owner } ] }
               | Equality.Ambiguous _ | Equality.Unowned ->

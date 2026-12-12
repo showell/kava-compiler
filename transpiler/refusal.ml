@@ -50,6 +50,7 @@ type kind =
       (** a tag no one union was found for (its checked type is none, or a narrowing several unions hold) that several declared unions have, one of them an option (options.ml) *)
   | Empty_block
   | No_item_equality of Checked_type.t option
+  | No_item_sum of Checked_type.t option  (** the list's type, whose items' plus the library lacks *)
   | Self_call_with_return
   | Nominal_function
   | Ambiguous_shape of string list  (** the declared types an anonymous shape could be *)
@@ -116,6 +117,8 @@ let kind_text = function
   | Empty_block -> "an empty block"
   | No_item_equality None -> "`contains` or `starts_with` on an untyped list"
   | No_item_equality (Some t) -> "`contains` or `starts_with` on " ^ Checked_type.to_string t
+  | No_item_sum None -> "`List.sum` on an untyped list"
+  | No_item_sum (Some t) -> "`List.sum` on " ^ Checked_type.to_string t
   | Nominal_function -> "a function inside a nominal type's `.{ }`"
   | Ambiguous_shape candidates -> "an anonymous union two declared types could be: " ^ String.concat ", " candidates
   | Self_call_with_return -> "a recursive call (itself or a mutual partner) from a function with a `return` or `?`"
@@ -169,6 +172,7 @@ let needed = function
   | Option_tag_ambiguous _ -> "the checker's type at the tag's node, or a pass that tells the unions apart"
   | Empty_block -> "a block with a value"
   | No_item_equality _ -> "the item type's equality in the support library"
+  | No_item_sum _ -> "the item type's checked plus in the support library, and a row in translate.ml's summed_items"
   | Ambiguous_shape _ -> "a names.txt line, or one of the declarations merged"
   | Nominal_function -> "a line in port/names.txt naming it (`Ast.Expression.is_eq expression_is_eq`)"
   | Self_call_with_return -> "none by design: the Return handler would cost Roc's tail call and can overflow the stack; a loop in the Roc"

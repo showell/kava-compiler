@@ -34,27 +34,6 @@ type merge = { merged : string; owner : string }
 
 let identities merges = List.map (fun m -> { Cut_over_shapes.roc_type = m.merged; cut_over_type = m.owner }) merges
 
-(* The modules [from] imports, directly or through others, by [imports_of];
-   each answer is kept in [memo], so one merge walks the graph once a module. *)
-let imports_transitively ~memo ~imports_of from =
-  match Hashtbl.find_opt memo from with
-  | Some reached -> reached
-  | None ->
-    let seen = Hashtbl.create 16 in
-    let rec visit m =
-      List.iter
-        (fun i ->
-          if not (Hashtbl.mem seen i) then begin
-            Hashtbl.replace seen i ();
-            visit i
-          end)
-        (imports_of m)
-    in
-    visit from;
-    let reached = Hashtbl.fold (fun m () acc -> m :: acc) seen [] in
-    Hashtbl.replace memo from reached;
-    reached
-
 let is_alias (d : type_declaration) = d.type_kind = Alias
 
 (* [m] with the run's merges so far applied (the earlier modules' merged
@@ -74,8 +53,9 @@ let merge_module ?(is_allowed = fun (_ : merge) -> true) ?(owners_seen_only = fa
         (fun (e : Equality.declared) ->
           List.mem e.module_name earlier_modules
           && is_alias e.declaration
-          && not (List.mem m.module_name (imports_transitively ~memo ~imports_of e.module_name))
-          && ((not owners_seen_only) || List.mem e.module_name (imports_transitively ~memo ~imports_of m.module_name)))
+          (* An earlier module is never [m], so seeing it is importing it, directly or through others (imports.ml). *)
+          && not (List.mem m.module_name (Imports.seen_by ~memo ~imports_of e.module_name))
+          && ((not owners_seen_only) || List.mem e.module_name (Imports.seen_by ~memo ~imports_of m.module_name)))
         declared
     in
     let own =

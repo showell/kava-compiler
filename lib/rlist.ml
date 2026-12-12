@@ -303,8 +303,11 @@ let join_map t f = fold_left (fun out item -> concat out (f item)) empty t
 let keep_oks t f =
   fold_left (fun out item -> match f item with Some value -> append out value | None -> out) empty t
 
-(* Roc's List.sum of U64s: checked, as U64.plus is. *)
-let sum t = fold_left U64.plus 0 t
+(* Roc's List.sum: the items added from the item type's zero with that
+   type's own plus (Builtin.roc's `list.iter().sum()`), so a U8 sum crashes
+   past 255 and an I64 sum is signed. The transpiler passes the item's
+   number module's `plus` and zero (translate.ml's summed_items). *)
+let sum ~plus ~zero t = fold_left plus zero t
 
 (* Roc's List.from_iter: an iterator's items, in order (U64.until's). *)
 let from_iter (items : 'a Seq.t) = Seq.fold_left append empty items

@@ -164,6 +164,14 @@ let run ~flat_path ~types_path ~port_folder ~hand_folder ~roc_version ~out_folde
         (path, whole, named_module, named, ambiguous, reached, unreachable, refusals, index))
       read merged
   in
+  (* The modules [name] sees (imports.ml), the imports as merged (the
+     payload records below add none). *)
+  let merged_imports_of n =
+    match List.find_opt (fun (_, _, (m : Syntax.roc_module), _, _, _, _, _, _) -> m.module_name = n) annotated with
+    | Some (_, _, m, _, _, _, _, _, _) -> m.imports
+    | None -> []
+  in
+  let seen_by name = Imports.seen_by ~imports_of:merged_imports_of name in
   (* Payload records (payload_records.ml): a tag's record payload that
      reached code holds whole gets a record type of its own, before the
      local records are named, so a local record of its shape is it
@@ -171,7 +179,7 @@ let run ~flat_path ~types_path ~port_folder ~hand_folder ~roc_version ~out_folde
      payload once Compile holds that payload whole). *)
   let annotated =
     let rewritten, payloads =
-      Payload_records.name names ~cut_over
+      Payload_records.name names ~cut_over ~seen_by
         ~declared:(Equality.declared_types (List.map (fun (_, _, named_module, _, _, _, _, _, _) -> named_module) annotated))
         (List.map (fun (_, _, named_module, _, _, reached, _, _, index) -> (named_module, index, reached)) annotated)
     in
@@ -182,21 +190,6 @@ let run ~flat_path ~types_path ~port_folder ~hand_folder ~roc_version ~out_folde
       (fun (path, whole, _, named, ambiguous, reached, unreachable, refusals, index) named_module ->
         (path, whole, named_module, named, ambiguous, reached, unreachable, refusals, index))
       annotated rewritten
-  in
-  (* The modules [name] sees: itself, and those it imports, directly or
-     through others (as merged). A module's code holds types of these
-     alone, so a shape only another module declares is no type of its. *)
-  let seen_by name =
-    let imports_of n =
-      match List.find_opt (fun (_, _, (m : Syntax.roc_module), _, _, _, _, _, _) -> m.module_name = n) annotated with
-      | Some (_, _, m, _, _, _, _, _, _) -> m.imports
-      | None -> []
-    in
-    let rec reach seen = function
-      | [] -> seen
-      | m :: rest -> if List.mem m seen then reach seen rest else reach (m :: seen) (imports_of m @ rest)
-    in
-    reach [] [ name ]
   in
   (* The declared list again, each module's fields now naming their unions. *)
   let declared_so_far = ref (Equality.declared_types (List.map (fun (_, _, named_module, _, _, _, _, _, _) -> named_module) annotated)) in
@@ -255,6 +248,20 @@ let run ~flat_path ~types_path ~port_folder ~hand_folder ~roc_version ~out_folde
         (path, whole, merged_final, List.filter (fun d -> not (is_merged final d)) named, ambiguous, reached, unreachable, refusals, index))
       prepared merged
   in
+  (* A module whose imports reach past the run, naming a twin of a type it
+     can't see (Imports.twins_past_the_run): stop, saying why. *)
+  (let finals = List.map (fun (_, _, (final : Syntax.roc_module), _, _, _, _, _, _) -> final) prepared in
+   let imports_of n = match List.find_opt (fun (f : Syntax.roc_module) -> f.module_name = n) finals with Some f -> f.imports | None -> [] in
+   let in_run n = List.exists (fun (f : Syntax.roc_module) -> f.module_name = n) finals in
+   let declared = Equality.declared_types finals in
+   match
+     List.concat_map
+       (fun (_, _, (final : Syntax.roc_module), named, _, _, _, _, _) ->
+         if List.mem final.module_name cut_over then [] else Imports.twins_past_the_run ~in_run ~imports_of ~declared final named)
+       prepared
+   with
+   | [] -> ()
+   | twins -> Tool_output.malformed "types named past the run's imports:\n  %s" (String.concat "\n  " twins));
   (* Pass 3's dead-tag step (dead_tags.ml): a tag no code of the run builds
      leaves its union, its match arms and the checked types, before anything
      reads the declarations. From here on `prepared` holds the pruned trees;
@@ -358,6 +365,9 @@ let run ~flat_path ~types_path ~port_folder ~hand_folder ~roc_version ~out_folde
       (List.map (fun (_, _, (final : Syntax.roc_module), _, _, _, _, _, _) -> final) prepared)
   in
   let finals = List.map (fun (_, _, final, _, _, _, _, _, _) -> final) prepared in
+  let final_imports_of name =
+    match List.find_opt (fun (f : Syntax.roc_module) -> f.module_name = name) finals with Some f -> f.imports | None -> []
+  in
   (* The declared types translation may choose among (a tag's union, a
      record literal's type): a type named inside a cut-over module's own
      code, which no generated code can name (Parser.label_name, met through
@@ -424,18 +434,8 @@ let run ~flat_path ~types_path ~port_folder ~hand_folder ~roc_version ~out_folde
       ~modules:(List.map (fun (_, _, (final : Syntax.roc_module), _, _, _, _, _, _) -> (final, final.definitions)) prepared)
   in
   let environment_counted ~counts ?(builders = builders) ?(options = options) ?(totality = Totality.empty) ?(structural = []) (final : Syntax.roc_module) refusals index =
-    (* The modules [final] sees: itself, and those it imports, directly or
-       through others; its code's types are theirs alone. *)
-    let seen =
-      let imports_of name =
-        match List.find_opt (fun (f : Syntax.roc_module) -> f.module_name = name) finals with Some f -> f.imports | None -> []
-      in
-      let rec reach seen = function
-        | [] -> seen
-        | m :: rest -> if List.mem m seen then reach seen rest else reach (m :: seen) (imports_of m @ rest)
-      in
-      reach [] [ final.module_name ]
-    in
+    (* The modules [final] sees (imports.ml); its code's types are theirs alone. *)
+    let seen = Imports.seen_by ~imports_of:final_imports_of final.module_name in
     let seen_declared = Equality.declared_in ~modules:seen nameable_declared in
     {
       Translate.refusals;

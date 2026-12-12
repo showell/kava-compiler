@@ -303,6 +303,23 @@ let () =
     (refused_with [ (5, "List(Foo)") ] (contains ())
     = [ Refusal.No_item_equality (Some (Checked_type.Applied { constructor = "List"; arguments = [ Checked_type.Named "Foo" ] })) ]);
   check "`contains` on List(U8) is accepted" (refused_with [ (5, "List(U8)") ] (contains ()) = []);
+  (* List.sum by its items' own plus (translate.ml's summed_items), beside
+     an item type the library has no plus for. *)
+  let sum () = node (Method_call { receiver = node ~line:5 (Variable { qualifier = None; base = "xs" }); method_name = "sum"; arguments = [] }) in
+  let sum_call () =
+    node (Call { callee = node (Variable { qualifier = Some "List"; base = "sum" }); arguments = [ node ~line:5 (Variable { qualifier = None; base = "xs" }) ] })
+  in
+  check "xs.sum() of List(I64) adds with I64's plus, signed"
+    (contains_text (text_of ~types:[ (5, "List(I64)") ] (sum ())) "Rlist.sum ~plus:I64.plus ~zero:0 ");
+  check "near miss: of List(U64), U64's" (contains_text (text_of ~types:[ (5, "List(U64)") ] (sum ())) "Rlist.sum ~plus:U64.plus ~zero:0 ");
+  check "of List(U8), U8's, which crashes past 255" (contains_text (text_of ~types:[ (5, "List(U8)") ] (sum ())) "Rlist.sum ~plus:U8.plus ~zero:0 ");
+  check "of List(F64), F64's from 0." (contains_text (text_of ~types:[ (5, "List(F64)") ] (sum ())) "Rlist.sum ~plus:F64.plus ~zero:0. ");
+  check "List.sum(xs) is the same as xs.sum()" (contains_text (text_of ~types:[ (5, "List(I64)") ] (sum_call ())) "Rlist.sum ~plus:I64.plus ~zero:0 ");
+  let list_of item = Some (Checked_type.Applied { constructor = "List"; arguments = [ Checked_type.Named item ] }) in
+  check "near miss: xs.sum() of List(I32) is refused (no I32.plus)" (refused_with [ (5, "List(I32)") ] (sum ()) = [ Refusal.No_item_sum (list_of "I32") ]);
+  check "near miss: nor of List(Dec)" (refused_with [ (5, "List(Dec)") ] (sum ()) = [ Refusal.No_item_sum (list_of "Dec") ]);
+  check "near miss: List.sum(xs) of List(I32) is refused too" (refused_with [ (5, "List(I32)") ] (sum_call ()) = [ Refusal.No_item_sum (list_of "I32") ]);
+  check "near miss: List.sum of an untyped list is refused" (refused_with [] (sum_call ()) = [ Refusal.No_item_sum None ]);
   (* A refused operand is reported once, beside the operator's own refusal. *)
   check "a refused operand is reported once"
     (refused_by (node (Binary { operator = Plus; left = node (Block []); right = variable "y" }))
@@ -448,6 +465,14 @@ let () =
     (let e = pattern_typed 30 "F64" in
      ignore (Translate.pattern e (node ~line:30 (Integer_pattern "0")));
      kinds e = [ Refusal.Literal_of_type (Checked_type.Named "F64") ]);
+  check "a negative integer pattern of an I64 is its literal in parentheses"
+    (Translate.pattern (pattern_typed 30 "I64") (node ~line:30 (Integer_pattern "-1")) = Some "(-1)");
+  check "and of an I32" (Translate.pattern (pattern_typed 30 "I32") (node ~line:30 (Integer_pattern "-5")) = Some "(-5)");
+  check "near miss: a positive one of an I32 is bare" (Translate.pattern (pattern_typed 30 "I32") (node ~line:30 (Integer_pattern "5")) = Some "5");
+  check "near miss: a negative one of a U64 is refused"
+    (let e = pattern_typed 30 "U64" in
+     ignore (Translate.pattern e (node ~line:30 (Integer_pattern "-1")));
+     kinds e = [ Refusal.Literal_of_type (Checked_type.Named "U64") ]);
   let map_of_as_cell = node (As_pattern { inner = node (Tag_pattern { tag = "MapOf"; payloads = [ node Wildcard ] }); name = "cell" }) in
   check "MapOf(_) as cell is OCaml's `as`" (Translate.pattern (environment ()) map_of_as_cell = Some "(Map_of (_) as cell)");
   check "and binds its name, to the whole pattern" (Translate.pattern_bindings map_of_as_cell = [ ("cell", map_of_as_cell) ]);
@@ -1118,20 +1143,32 @@ let () =
       definition = node (Type_tag_union [ { tag_name = "Plain"; payload_types = [] }; { tag_name = "Patterned"; payload_types = [ node (Type_record [ { field_name = "items"; field_type = u8 } ]) ] } ]) }
   in
   let payload_module = module_with "A" [ binding_union ] in
-  let held_by pattern =
+  let held_by ?(type_text = "A.Binding") ?(user_module = payload_module) ?(others = []) ?(seen_by = fun m -> [ m ]) pattern =
     let index =
       Checked_types.index
         [ { Checked_types.category = Checked_types.Pattern; tag = "test"; span = Some { Span.start = { line = 50; column = 1 }; stop = { line = 50; column = 2 } };
-            type_text = "A.Binding" } ]
+            type_text } ]
     in
     let user = { definition_span = None; definition_name = "f"; annotation = None;
                  definition_value = node (Lambda { parameters = [ node ~line:50 pattern ]; body = variable "x" }) } in
-    snd (Payload_records.name plain_names ~cut_over:[] ~declared:(Equality.declared_types [ payload_module ]) [ (payload_module, index, [ user ]) ])
+    let run = (user_module, index, [ user ]) :: List.map (fun m -> (m, (Hashtbl.create 1 : Checked_types.index), [])) others in
+    snd (Payload_records.name plain_names ~cut_over:[] ~seen_by ~declared:(Equality.declared_types (List.map (fun (m, _, _) -> m) run)) run)
   in
   check "a payload a pattern binds whole is a record of its own, union_tag"
     (held_by (Tag_pattern { tag = "Patterned"; payloads = [ node (Binding "p") ] }) = [ ({ Payload_records.union = "A.Binding"; tag = "Patterned" }, "A.binding_patterned") ]);
   check "near miss: a record pattern of it names nothing"
     (held_by (Tag_pattern { tag = "Patterned"; payloads = [ node (Record_pattern [ ("items", node (Binding "i")) ]) ] }) = []);
+  (* A union met by its shape is resolved among the modules its user sees
+     (imports.ml): C imports A, and B, which C doesn't import, declares a
+     twin of A's Binding. *)
+  let twin_module = module_with "B" [ binding_union ] in
+  let by_shape seen =
+    held_by ~type_text:"[Patterned({ items : U8 }), Plain]" ~user_module:(module_with "C" []) ~others:[ payload_module; twin_module ]
+      ~seen_by:(fun _ -> seen) (Tag_pattern { tag = "Patterned"; payloads = [ node (Binding "p") ] })
+  in
+  check "a union met by its shape is the one its module sees, B's twin unseen"
+    (List.map (fun ((h : Payload_records.held), _) -> h.union) (by_shape [ "C"; "A" ]) = [ "A.Binding" ]);
+  check "near miss: seeing both twins, the shape has no one owner and nothing is held" (by_shape [ "C"; "A"; "B" ] = []);
   (* A record alias of another record is that record (record_alias). *)
   let block_decl = { type_declaration_span = None; named_for = None; type_kind = Alias; type_name = "Block"; type_parameters = [];
                      definition = node (Type_record [ { field_name = "scoping"; field_type = u8 } ]) } in
@@ -1359,6 +1396,37 @@ let () =
       ~merges_so_far:[] hold_user
   in
   check "near miss: two unions neither of them local stay apart in the second merge" (refused_merges = []);
+  (* The second merge's owners are only modules the merged one sees
+     (owners_seen_only, by imports.ml's rule): S imports nothing here, so
+     P's union is no owner of S's. *)
+  let second_merge ~owners_seen_only ~imports_of =
+    snd (Duplicate_unions.merge_module ~owners_seen_only ~cut_over:[] ~imports_of ~earlier_modules:[ "P" ] ~declared:earlier ~merges_so_far:[] hold_user)
+  in
+  let s_through_q_to_p m = if m = "S" then [ "Q" ] else if m = "Q" then [ "P" ] else [] in
+  check "owners_seen_only: an owner in a module S doesn't import doesn't merge" (second_merge ~owners_seen_only:true ~imports_of:(fun _ -> []) = []);
+  check "near miss: without owners_seen_only, it merges" (second_merge ~owners_seen_only:false ~imports_of:(fun _ -> []) = local_merges);
+  check "near miss: with it, an owner S imports through Q merges"
+    (second_merge ~owners_seen_only:true ~imports_of:s_through_q_to_p = [ { Duplicate_unions.merged = "S.Hold"; owner = "P.parameter_hold" } ]);
+  (* The rule itself (imports.ml). *)
+  check "Imports.seen_by: the module first, then what it imports, directly or through others"
+    (Imports.seen_by ~imports_of:s_through_q_to_p "S" = [ "S"; "Q"; "P" ]);
+  check "near miss: a cycle ends the walk" (Imports.seen_by ~imports_of:(fun m -> if m = "S" then [ "Q" ] else [ "S" ]) "S" = [ "S"; "Q" ]);
+  check "Imports.outside_run: the seen modules the run doesn't hold"
+    (Imports.outside_run ~in_run:(fun m -> m <> "P") ~imports_of:s_through_q_to_p "S" = [ "P" ]);
+  check "near miss: none when the run holds them all" (Imports.outside_run ~in_run:(fun _ -> true) ~imports_of:s_through_q_to_p "S" = []);
+  (* A twin named past the run's imports: M imports only Parser, outside the
+     run, and names its own record of Ast.Program's shape. *)
+  let program_record name = { type_declaration_span = None; named_for = None; type_kind = Alias; type_name = name; type_parameters = [];
+                              definition = node (Type_record [ { field_name = "body"; field_type = u8 } ]) } in
+  let ast_declared = Equality.declared_types [ module_with "Ast" [ program_record "Program" ] ] in
+  let parser_user imports = { (module_with "M" []) with imports } in
+  let twins ?(in_run = fun m -> m <> "Parser") imports =
+    Imports.twins_past_the_run ~in_run ~imports_of:(fun m -> if m = "M" then imports else []) ~declared:ast_declared (parser_user imports) [ program_record "parsed_program" ]
+  in
+  check "a twin of an unseen type, past a module outside the run, stops the run saying why"
+    (match twins [ "Parser" ] with [ line ] -> contains_text line "the shape of Ast.Program" && contains_text line "reach Parser, outside the run" | _ -> false);
+  check "near miss: none when M imports Ast" (twins [ "Parser"; "Ast" ] = []);
+  check "near miss: none when the run holds Parser (its imports are followed)" (twins ~in_run:(fun _ -> true) [ "Parser" ] = []);
   (* Generalized lambdas (generalized_lambdas.ml): `is_bound = |met| met.role
      == Bound`, typed from its read's instance `S.Use -> Bool`. *)
   let use_module =

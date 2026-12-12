@@ -230,9 +230,15 @@ let number_tests () =
   check "Rlist.update" (Result.map Rlist.to_list (Rlist.update l 1 (fun x -> x + 1)) = Ok [ 10; 21; 30 ] && Rlist.update l 3 Fun.id = Error Rlist.Out_of_bounds);
   check "Rlist.find_first_index" (Rlist.find_first_index l (fun x -> x > 15) = Ok 1 && Rlist.find_first_index l (fun x -> x > 99) = Error Rlist.No_match);
   check "Rlist.fold, sum, map_with_index, join_map"
-    (Rlist.fold l 0 (fun a x -> a - x) = -60 && Rlist.sum l = 60
+    (Rlist.fold l 0 (fun a x -> a - x) = -60 && Rlist.sum ~plus:U64.plus ~zero:0 l = 60
      && Rlist.to_list (Rlist.map_with_index l (fun x i -> x + i)) = [ 10; 21; 32 ]
      && Rlist.to_list (Rlist.join_map l (fun x -> Rlist.of_list [ x; x ])) = [ 10; 10; 20; 20; 30; 30 ]);
+  (* List.sum by its items' own plus (Builtin.roc: List.sum([1.I64, 2, 3, 4]) is 10). *)
+  check "Rlist.sum of I64s is signed: [-1, 2] is 1" (Rlist.sum ~plus:I64.plus ~zero:0 (Rlist.of_list [ -1; 2 ]) = 1);
+  crashes "near miss: Rlist.sum of U64s refuses -1 (a U64 holds none)" (fun () -> Rlist.sum ~plus:U64.plus ~zero:0 (Rlist.of_list [ -1; 2 ]));
+  crashes "Rlist.sum of U8s crashes past 255, as Roc's: [200, 100]" (fun () -> Rlist.sum ~plus:U8.plus ~zero:0 (Rlist.of_list [ 200; 100 ]));
+  check "near miss: [200, 55] of U8s is 255" (Rlist.sum ~plus:U8.plus ~zero:0 (Rlist.of_list [ 200; 55 ]) = 255);
+  check "Rlist.sum of F64s: [0.5, 0.25] is 0.75; [] is 0." (Rlist.sum ~plus:F64.plus ~zero:0. (Rlist.of_list [ 0.5; 0.25 ]) = 0.75 && Rlist.sum ~plus:F64.plus ~zero:0. Rlist.empty = 0.);
   check "Rlist.keep_oks keeps the Somes' values, in order" (Rlist.to_list (Rlist.keep_oks l (fun x -> if x = 20 then None else Some (x / 10))) = [ 1; 3 ]);
   let d = Rdict.insert (Rdict.insert (Rdict.insert Rdict.empty "a" 1) "b" 2) "c" 3 in
   check "Rdict.map and remove"

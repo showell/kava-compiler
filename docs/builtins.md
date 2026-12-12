@@ -263,7 +263,7 @@ above (docs/VM.md, lane 2). "Roc" is read at the box's Roc checkout.
 | `List.map_with_index` | the function of each item and its index | ValueRules.roc |
 | `List.join_map` | the lists the function gives, joined | Compile.roc |
 | `List.keep_oks` | the Ok values the function gives; its function's local Try of one bare tag is an option here (Checked_type.is_local_optional_result), so `Rlist.keep_oks` takes an option, and any other is a build error | Compile.roc |
-| `List.sum` | of U64s, checked | Compile.roc |
+| `List.sum` | the items added with their own type's checked plus, from its zero (`Rlist.sum ~plus ~zero`; translate.ml's summed_items: U8, U32, U64, I64, F64; any other item type is refused) | Compile.roc |
 | `List.from_iter`, `U64.until` | a range's numbers, `a` up to but not `b`, as a list (an iterator is an OCaml `Seq.t`) | Compile.roc |
 | `Dict.map`, `Dict.remove` | each value mapped with its key; the key's entry gone, unchanged when absent | Heap.roc |
 | `Str.repeat` | `n` copies | Inspect.roc |

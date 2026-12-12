@@ -444,6 +444,17 @@ change; port against one pinned commit per unit, as the middle does.
    roc-js-interpreter checkout when there is one, and each canvas input's
    `.canvas-dump`, which the refresh writes with the Roc printer app on the
    canvas library (15, none refused): 204 of 204.
+   What the count holds: the 188 `.dump`s are js-dump's, so on console
+   inputs they hold both the transpiled Compile and the transpiled printer.
+   The 15 `.canvas-dump`s are written by this repository's own
+   BytecodeLines.roc, run by Roc, and the port's printer is transpiled from
+   that same file, so they hold Compile alone, not the printer: a field the
+   printer leaves out would pass on canvas-only ops, which js-dump never
+   prints. Nor is the count V1's proof: Compile reaches V1 only through
+   `ValueRules.line_note`, `ValueRules.source_text` and the type
+   `ValueRules.origin`, so Heap, Inspect and the rest of ValueRules are
+   built, name-checked and unit-tested here, and first run end to end by
+   lane 3's compare.
    The rules it took are docs/PLAN.md's "Handoff: the VM's V1 and V2".
 3. **`vm-numbers 1`**, the printer app and its compare against V1.
    *Accepted when:* every line matches, or each differing function (likely

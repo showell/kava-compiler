@@ -419,6 +419,19 @@ let item_equality = function
     | Some m -> Some (m ^ ".is_eq"))
   | _ -> None
 
+(* The item types List.sum adds, each with its zero's OCaml text: Roc's sum
+   is the item type's own `+` from its default (Builtin.roc's List.sum), so
+   Rlist.sum takes that number module's checked plus. A type with no plus in
+   the library (I32) is none of them, and its sum is refused. *)
+let summed_items = [ ("U8", "0"); ("U32", "0"); ("U64", "0"); ("I64", "0"); ("F64", "0.") ]
+
+(* Rlist.sum's labelled arguments for a list of [list_type], or none when
+   its item type isn't one summed_items holds. *)
+let sum_arguments = function
+  | Some (Applied { constructor = "List"; arguments = [ Named item ] }) ->
+    Option.map (fun zero -> [ "~plus:" ^ item ^ ".plus"; "~zero:" ^ zero ]) (List.assoc_opt item summed_items)
+  | _ -> None
+
 (* The Dec methods a whole-number Dec takes, each with the I64 function it
    is (see the Method_call case): Roc's saturation is at Dec's bounds, past
    63 bits, where I64's checked step crashes instead. *)
@@ -995,9 +1008,12 @@ let rec pattern ?expected ?builtin environment (p : pattern) : string option =
     | None -> refuse environment p Character_escape)
   | Integer_pattern raw -> (
     (* An integer type is an OCaml int (lib/), so its literal is the
-       pattern; any other type (F64, Dec) has no rule. *)
+       pattern, a negative one in parentheses; any other type (F64, Dec)
+       has no rule, nor has a negative literal of an unsigned type, which
+       Roc's checker never passes. *)
     match Option.bind p.span (Checked_types.pattern_type environment.types) with
-    | Some (Named ("U8" | "U32" | "I32" | "U64" | "I64")) -> Some (if String.starts_with ~prefix:"-" raw then "(" ^ raw ^ ")" else raw)
+    | Some (Named ("I32" | "I64")) when String.starts_with ~prefix:"-" raw -> Some ("(" ^ raw ^ ")")
+    | Some (Named ("U8" | "U32" | "I32" | "U64" | "I64")) when not (String.starts_with ~prefix:"-" raw) -> Some raw
     | Some t -> refuse environment p (Literal_of_type t)
     | None -> refuse environment p Untyped_literal)
   | As_pattern { inner; name } ->
@@ -1565,6 +1581,14 @@ let rec expression environment (e : expression) : string option =
         texts
     in
     Some (with_lets lets (parenthesized (String.concat " " (callee :: words))))
+  | Call { callee = { shape = Variable { qualifier = Some "List"; base = "sum" }; _ }; arguments = [ list ] } -> (
+    (* `List.sum(xs)`, as `xs.sum()`: by the items' own plus (summed_items). *)
+    let list_type = method_receiver_type environment list in
+    match sum_arguments list_type with
+    | None -> refuse (No_item_sum list_type)
+    | Some extra ->
+      let* text = read list in
+      Some (parenthesized (String.concat " " (("Rlist.sum" :: extra) @ [ parenthesized text ]))))
   | Call { callee = { shape = Variable name; _ } as callee; arguments } ->
     let note = unit_as_data environment e arguments ^
       if environment.loop_depth > 0 && name.qualifier = Some "List" && name.base = "concat" then
@@ -1660,6 +1684,13 @@ let rec expression environment (e : expression) : string option =
           let* same = constructor ~roc_type environment compare "Same" in
           let* texts = all (List.map read (receiver :: arguments)) in
           call ~operands:(receiver :: arguments) [ "~before:" ^ before; "~same:" ^ same ] texts)
+      | "sum", [] when library = "Rlist" -> (
+        (* By the items' own plus (summed_items). *)
+        match sum_arguments receiver_type with
+        | None -> refuse (No_item_sum receiver_type)
+        | Some extra ->
+          let* texts = all [ read receiver ] in
+          call ~operands:[ receiver ] extra texts)
       | "append", [ item ] -> (
         (* The item takes the list's item type, repacked if Roc let a same-shaped record stand. *)
         let* texts = all (List.map read [ receiver; item ]) in

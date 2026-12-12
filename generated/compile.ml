@@ -1642,11 +1642,11 @@ let test_lengths = (Rlist.map (tests) ((fun test ->
 (match test with
 | Some (ops) -> ((U64.plus ((Rlist.len (ops))) (2)))
 | None -> (0))))) in
-let tests_length = (U64.plus ((Rlist.sum (test_lengths))) (1)) in
+let tests_length = (U64.plus ((Rlist.sum ~plus:U64.plus ~zero:0 (test_lengths))) (1)) in
 let body_starts = (Rlist.map_with_index (bodies) ((fun _ index ->
-(Rlist.sum ((Rlist.map ((Rlist.take_first (bodies) (index))) ((fun ops ->
+(Rlist.sum ~plus:U64.plus ~zero:0 ((Rlist.map ((Rlist.take_first (bodies) (index))) ((fun ops ->
 (Rlist.len (ops)))))))))) in
-let bodies_length = (Rlist.sum ((Rlist.map (bodies) ((fun ops ->
+let bodies_length = (Rlist.sum ~plus:U64.plus ~zero:0 ((Rlist.map (bodies) ((fun ops ->
 (Rlist.len (ops))))))) in
 let test_ops' = ref (Rlist.empty) in
 let at = ref (0) in

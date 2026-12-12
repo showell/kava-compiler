@@ -1473,7 +1473,9 @@ owner". Inputs 1365, tokens 154575, fault texts 113/110/2/1, number
 report 13 sites, all unchanged.
 ## Handoff: the VM's V1 and V2 (the vm-v1v2 branch, 2026-12-11)
 
-**Done**, each rule with tests beside a near miss (docs/VM.md, lane 2):
+**Done**, each rule with tests beside a near miss (docs/VM.md, lane 2;
+the second merge's owner rule got its near miss in the review's
+follow-up, below):
 - Roc's `=>` (an effectful function) reads as `->` (checked_type.ml); a
   name may end in `!`.
 - Division: `/` (`F64.div_by`) and `//` (`U64.div_trunc_by`, crashing on
@@ -1497,6 +1499,19 @@ report 13 sites, all unchanged.
   run of kava's middle and the VM needed it (twin shapes in unrelated
   modules: `[Unsupported(Str)]`, `[After, Before, Same]`, `{ callee,
   arguments, at }`).
+- The review's follow-up: the visibility rule has one home,
+  `Imports.seen_by` (transpiler/imports.ml), used by main.ml's local
+  records and environments, the second merge's owners
+  (`owners_seen_only`) and payload_records.ml, which now resolves a
+  union by its shape among the modules its user sees. A module whose
+  imports reach a module outside the run, naming a twin of a type it
+  can't see, stops the run saying which module's imports weren't followed
+  (`Imports.twins_past_the_run`). `List.sum` adds with the item type's own
+  plus from its zero (`Rlist.sum ~plus ~zero`; translate.ml's
+  summed_items), so an I64 sum is signed and a U8 sum crashes past 255; an
+  item type with no plus in the library (I32, Dec) is refused
+  (`No_item_sum`). A negative integer pattern of an unsigned type is
+  refused (Roc's checker never passes one).
 - record_alias follows an alias of a record (`Program : Ast.Block`); of two
   own aliases of one field-name set, the one whose types agree.
 - port/names.txt: Heap's `Error` tag is `Plain_error`;
