@@ -28,7 +28,7 @@ name its risk doesn't run.
 |---|---|---|---|
 | 1. Build | type errors, and warnings left in (warnings are errors, but for the ones the dune flags turn off, which the gate's line lists) | seconds | always |
 | 2. Tests | a builtin drifting from Roc's meaning; a compiler rule no oracle holds; a transpiler rule | under a second | always |
-| 3. Oracle compare | the port disagreeing with Roc on any corpus input; a hand-edited oracle; a token that disagrees with its source; an exception on a cut text; a fault text no oracle holds; the transpiled reader's strip text or refusal disagreeing with kava's; the transpiled ownership rules' Found or refusal disagreeing with `kava-found 1`; the transpiled bytecode compiler's output disagreeing with js-dump's | about 6 s | always, from the lexer lane on |
+| 3. Oracle compare | the port disagreeing with Roc on any corpus input; a hand-edited oracle; a token that disagrees with its source; an exception on a cut text; a fault text no oracle holds; the transpiled reader's strip text or refusal disagreeing with kava's; the transpiled ownership rules' Found or refusal disagreeing with `kava-found 1`; the transpiled bytecode compiler's output disagreeing with js-dump's; the transpiled VM's output, counts or canvas log disagreeing with js-vm's or js-canvas's | about 20 s | always, from the lexer lane on |
 | 4. Generated code is fresh | a hand edit to generated OCaml, or OCaml left stale after a transpiler change | about 16 s | while a module is generated: kava's middle, U1 to U3, and the VM's V1 and V2, now |
 
 **1. Build.** `dune build`, with warnings as errors in the dune flags. The
@@ -341,6 +341,28 @@ roc-js-interpreter checkout). Planted when written: `floored + 1.0` made
 lane 3): each line's call made again from the line's own inputs, by the
 transpiled ValueRules and the library's F64, and the line written again,
 byte for byte; every one must match, as many as the MANIFEST's lines.
+
+Then **the VM end to end** (`driver/compare_vm.exe`, about 9 to 15 s,
+bound 60 s, lane 5's minute), the VM's V5 and everything under it
+(docs/VM.md, lane 5): the transpiled VM run by the hand drivers' bodies
+(driver/vm_commands.ml: JsVm.roc's and JsCanvas.roc's hosts, options,
+frames, keys and clicks; driver/js_vm.ml and driver/js_canvas.ml are the
+commands). Each console input (an `.out` beside it) runs as js-vm with
+`--counts` on the doubling schedule: what it printed but the counts line,
+with `[exit <code>]`, against `.out`, and the counts line (`none` for a
+program refused before it ran) against `.counts`; then collecting at every
+allocation, its counts line against `.every.counts`, and the rest must be
+`.out` again. Each canvas input (a `.log` beside it) is recorded as
+js-canvas, a sample at goldens.txt's frames, keys and clicks, a rail at 3
+frames, against `.log`. It prints a line a kind (`vm out`, `vm counts`, `vm
+every counts`, `vm logs`: N of M match), each differing input's first
+differing line after them; gates.shale requires each kind N of N, as many
+as the VM MANIFEST's `out-exit-0` and `out-exit-1` (the console kinds) and
+`logs` and `rails`. A run that raises differs. Planted when written, all
+at once in a scratch copy of the oracles: `[exit 0]` made `[exit 1]` in an
+`.out`, a digit added to a `.counts`' steps and to an `.every.counts`' live,
+a frame's number changed in a sample's `.log`; each kind failed, naming the
+file and line.
 
 Then **the reader strips** (`driver/compare_reader_strips.exe`, about 1 s),
 the middle's end-to-end compare for its one written unit, U1+U2
