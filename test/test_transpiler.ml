@@ -1766,6 +1766,20 @@ let () =
   let named_locals known = Local_records.name_types plain_names ~types:local_index ~declared:[] ~known_shapes:known ~pairs:[] local_module in
   check "a local record of an undeclared shape is a named type" (List.map (fun d -> d.type_name) (named_locals []) = [ "f_count_name" ]);
   check "a local record of a declared shape is not" (named_locals [ [ "count"; "name" ] ] = []);
+  (* A record in `Ok(...)`: a Try's payload is a local record (the library's
+     result), known by the call's checked type; a module's own `Ok` tag's
+     payload is that tag's inline record, named nothing here. *)
+  let ok_wrapped call_type =
+    let record = node ~line:40 (Record { base = None; fields = [ { label = "count"; value = variable "c" }; { label = "name"; value = variable "n" } ] }) in
+    let m = { local_module with definitions = [ { definition_span = None; definition_name = "f"; annotation = None;
+                                                  definition_value = node ~line:41 (Call { callee = node (Tag "Ok"); arguments = [ record ] }) } ] } in
+    let index = Checked_types.index
+        [ { Checked_types.category = Checked_types.Expression; tag = "e_record"; span = Some { Span.start = { line = 40; column = 1 }; stop = { line = 40; column = 2 } }; type_text = "{ count: U64, name: Str }" };
+          { Checked_types.category = Checked_types.Expression; tag = "e_call"; span = Some { Span.start = { line = 41; column = 1 }; stop = { line = 41; column = 2 } }; type_text = call_type } ] in
+    List.map (fun d -> d.type_name) (Local_records.name_types plain_names ~types:index ~declared:[] ~known_shapes:[] ~pairs:[] m)
+  in
+  check "a record a Try's Ok holds is a named local record" (ok_wrapped "[Err(Str), Ok({ count: U64, name: Str })]" = [ "f_count_name" ]);
+  check "near miss: a module's own union's Ok tag holds its inline record, named nothing" (ok_wrapped "[Ok({ count: U64, name: Str }), Pending]" = []);
   (* The shape census. *)
   let record_decl name fields =
     { type_declaration_span = None; named_for = None; type_kind = Alias; type_name = name; type_parameters = [];

@@ -75,9 +75,19 @@ let same_field_types ~declared ~module_name (field_types : type_expression list)
 let name_types names ~types ~declared ~known_shapes ~pairs (m : roc_module) =
   let shapes = Hashtbl.create 16 in
   (* A record that is a tag's one payload is that tag's inline record, but
-     Try's `Ok` and `Err`, which are the library's result, never a union of
-     the run's (Vm.array_reduce!'s `Ok({ accumulated, taken })`); the
-     bare tag inside an option's `Err(...)` is no type of its own. *)
+     not a Try's, which is the library's result, never a union of the run's
+     (Vm.array_reduce!'s `Ok({ accumulated, taken })`): known by the call's
+     checked type (Try, or the closed union of `Ok` and `Err` the checker
+     prints for one), so a module's own union's `Ok` tag is a payload like
+     any other; the bare tag inside an option's `Err(...)` is no type of its
+     own. *)
+  let is_try (t : Checked_type.t option) =
+    match t with
+    | Some (Checked_type.Applied { constructor = "Try"; _ }) -> true
+    | Some (Checked_type.Tag_union { tags; union_is_open = false }) ->
+      List.sort compare (List.map fst tags) = [ "Err"; "Ok" ] && List.for_all (fun (_, payloads) -> List.length payloads = 1) tags
+    | _ -> false
+  in
   let payloads = Hashtbl.create 16 in
   let optional_errors = Hashtbl.create 16 in
   List.iter
@@ -96,7 +106,8 @@ let name_types names ~types ~declared ~known_shapes ~pairs (m : roc_module) =
       List.iter
         (fun (e : expression) ->
           match e.shape with
-          | Call { callee = { shape = Tag tag; _ }; arguments = [ payload ] } when tag <> "Ok" && tag <> "Err" -> Hashtbl.replace payloads payload.id ()
+          | Call { callee = { shape = Tag _; _ }; arguments = [ payload ] } when not (is_try (Option.bind e.span (Checked_types.expression_type types))) ->
+            Hashtbl.replace payloads payload.id ()
           | _ -> ())
         (Reachability.subexpressions d.definition_value))
     m.definitions;
