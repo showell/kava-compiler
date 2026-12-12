@@ -274,6 +274,11 @@ above (docs/VM.md, lane 2). "Roc" is read at the box's Roc checkout.
 | `F64.sin`, `F64.cos`, `F64.tan`, `F64.atan`, `F64.pow` | Roc's own binary64 algorithms (src/builtins/float_math/: fdlibm's pow and atan, musl's sin, cos, tan and their argument reduction), ported exactly in lib/float_math.ml; the C library's differ in the last bit on some inputs, and pow(-1, y) for a huge even y is infinity, Roc's answer, where JavaScript's is 1 (docs/VM.md, lane 3) | BuiltinRules.roc, Canvas.roc, ValueRules.roc (`power`) |
 | `F64.abs` | the sign bit cleared (-0 is 0) | BuiltinRules.roc |
 | `F64.to_f32_wrap`, `F32.to_f64` | the nearest single, ties to even, infinity past its range; exact back (Math.fround) | BuiltinRules.roc |
+| `List.count_if`, `List.with_capacity` | how many items the predicate accepts; an empty list (the room is nothing to a persistent vector) | Collector.roc, Machine.roc |
+| `Str.ends_with`, `Str.with_ascii_uppercased`, `_lowercased` | the bytes' suffix (an empty one always); ASCII letters' case changed, every other byte kept | StringRules.roc |
+| `Try.is_ok` | whether it is an Ok (lib/rtry.ml) | CollectionRules.roc |
+| `F64.to_u8_try` | truncated toward zero; `Err(OutOfRange)` for NaN, the infinities and outside 0 to 255 | BuiltinRules.roc (`String.fromCharCode`) |
+| `F32` methods (`to_f64`) | an F32's method dispatches to lib/f32.ml (translate.ml's library_module) | BuiltinRules.roc (Math.fround) |
 | `F64.floor_to_i64_try`, `F64.floor_to_u64_try` | the floor, then `to_i64_try` / `to_u64_try`: `Err(OutOfRange)` for NaN, the infinities and outside the type; from 2^62 out the port crashes past 63 bits | ValueRules.roc, Inspect.roc |
 
 ## Try: `Roc.Rtry`

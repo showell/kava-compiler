@@ -259,6 +259,17 @@ let number_tests () =
   check "F64.to_f32_wrap: 0.1 is 0.10000000149011612, 16777217 is 16777216, 1e39 is infinity (js/tests/64-fround.js)"
     (F32.to_f64 (F64.to_f32_wrap 0.1) = 0.10000000149011612 && F32.to_f64 (F64.to_f32_wrap 16777217.0) = 16777216.0
      && F32.to_f64 (F64.to_f32_wrap 1e39) = Float.infinity);
+  (* V3 and V4's builtins (docs/builtins.md). *)
+  check "List.count_if: the items the predicate accepts" (Rlist.count_if (Rlist.of_list [ 1; 2; 3; 4 ]) (fun x -> x mod 2 = 0) = 2);
+  check "near miss: List.count_if of an empty list is 0" (Rlist.count_if (Rlist.of_list []) (fun _ -> true) = 0);
+  check "List.with_capacity is empty, whatever the room" (Rlist.len (Rlist.with_capacity 10) = 0);
+  check "Str.ends_with (Builtin.roc: \"ABC\" ends with \"C\"); an empty suffix always; a longer one never"
+    (Rstr.ends_with "ABC" "C" && Rstr.ends_with "ABC" "" && not (Rstr.ends_with "C" "ABC") && not (Rstr.ends_with "ABC" "B"));
+  check "Str.with_ascii_uppercased and _lowercased leave non-ASCII bytes" (Rstr.with_ascii_uppercased "abé" = "ABé" && Rstr.with_ascii_lowercased "ABÉ" = "abÉ");
+  check "Try.is_ok" (Rtry.is_ok (Ok 1) && not (Rtry.is_ok (Error ())));
+  check "F64.to_u8_try: 65.9 is 65, -0.5 is 0; 256, -1, NaN out of range"
+    (F64.to_u8_try 65.9 = Ok 65 && F64.to_u8_try (-0.5) = Ok 0 && F64.to_u8_try 256.0 = Error F64.Out_of_range
+     && F64.to_u8_try (-1.0) = Error F64.Out_of_range && F64.to_u8_try Float.nan = Error F64.Out_of_range);
   check "I64.to_u32_wrap: -1 is 2^32 - 1, 2^32 + 5 is 5" (I64.to_u32_wrap (-1) = 0xFFFF_FFFF && I64.to_u32_wrap 0x1_0000_0005 = 5);
   check "U64.times, U64.max" (U64.times 6 7 = 42 && U64.max 3 9 = 9);
   crashes "U64.times past 63 bits" (fun () -> U64.times (1 lsl 40) (1 lsl 40));

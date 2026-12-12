@@ -7,6 +7,7 @@
 --   ... unit=u3                               U3, ownership (with U1+U2 below it)
 --   ... unit=vm                               the VM's modules (docs/VM.md), on the Roc-shaped tree
 --   ... unit=v12                              the VM's V1 and V2 alone (values and the compiler)
+--   ... unit=v34                              V1 to V4 (and the value rules and the machine)
 --   ... roc_types=P                           with another roc-types (docs/GATES.md, "Another roc-types")
 --   ... source=P                              another roc-js-interpreter checkout (a Roc lift under review)
 --
@@ -47,15 +48,20 @@ const VM_APP = "js/roc/JsCanvas.roc"
 -- the whole VM will need of V1, not only what Compile reaches.
 const V12_MODULES = "Ast,Heap,Inspect,ValueRules,Bytecode,Compile"
 const V12_ENTRIES = "Compile.program\nHeap.allocated\nHeap.cell_at\nHeap.cleared\nHeap.empty_table\nHeap.entry_from\nHeap.entry_value\nHeap.error_name_text\nHeap.in_use_count\nHeap.instance_property\nHeap.native_name\nHeap.property_value\nHeap.table_of\nHeap.with_entry\nHeap.with_item\nHeap.with_items\nHeap.with_items_pushed\nHeap.with_iterator_at\nHeap.with_last_dropped\nHeap.with_property\nHeap.without_entry\nInspect.instance_listed\nInspect.line_of\nInspect.properties_in_key_order\nValueRules.added_text\nValueRules.alloc\nValueRules.arithmetic\nValueRules.at_index\nValueRules.binary\nValueRules.bit_not\nValueRules.builtin_constructor\nValueRules.char_at\nValueRules.characters\nValueRules.collection_name\nValueRules.destructure_message\nValueRules.error_got\nValueRules.fault_got\nValueRules.index_of\nValueRules.indexed_value\nValueRules.is_array_cell\nValueRules.is_ascii\nValueRules.is_callable\nValueRules.is_nullish\nValueRules.is_numbered\nValueRules.is_running\nValueRules.is_same_value_zero\nValueRules.is_strictly_equal\nValueRules.is_truthy\nValueRules.items_of\nValueRules.kind_of\nValueRules.line_note\nValueRules.max_depth\nValueRules.missing_name_got\nValueRules.numbered_places\nValueRules.ordering_of_text\nValueRules.power\nValueRules.properties_left\nValueRules.property\nValueRules.relative_index\nValueRules.shown_value\nValueRules.source_text\nValueRules.spread_properties\nValueRules.text_of\nValueRules.type_of\nValueRules.unary\nValueRules.uncaught_ending\nValueRules.unnumbered_why\nValueRules.unready_message\nValueRules.with_error\nValueRules.with_fault\nValueRules.with_not_iterable\nValueRules.with_stored\n"
+-- V3 (the value rules) and V4 (the machine) with V1 and V2 below them
+-- (docs/VM.md, lane 4): their entries are V1+V2's and every V3 and V4
+-- function V5 (Instructions, Vm) and the apps (JsVm, JsCanvas, JsApp) call.
+const V34_MODULES = V12_MODULES .. ",Canvas,Collector,Events,Machine,ArrayRules,CollectionRules,StringRules,BuiltinRules"
+const V34_ENTRIES = V12_ENTRIES .. "ArrayRules.array_method\nBuiltinRules.array_from_values\nBuiltinRules.constructed\nBuiltinRules.globals\nBuiltinRules.is_mapped\nBuiltinRules.native_called\nCanvas.effect_of\nCanvas.frame_limits\nCanvas.frames_per_second\nCanvas.line_of\nCanvas.moved\nCanvas.run_limits\nCanvas.turtle_start\nCollectionRules.collection_method\nCollectionRules.iterated\nCollectionRules.iteration_of\nCollectionRules.step_at\nCollector.least_threshold\nCollector.marked\nCollector.reached_count\nEvents.at_start\nEvents.callback_limit\nEvents.earliest\nEvents.frame_due\nEvents.frame_time\nEvents.timer_named\nEvents.timer_requested\nEvents.with_click_handler\nEvents.with_clock_at\nEvents.with_collect_handler\nEvents.with_event\nEvents.with_event_taken\nEvents.with_firing\nEvents.without_timer\nMachine.allocated\nMachine.arguments_of\nMachine.box_content\nMachine.box_of\nMachine.budgeted_text\nMachine.code_of\nMachine.collected\nMachine.dropped\nMachine.duplicated_pair\nMachine.is_collection_due\nMachine.is_running\nMachine.lent\nMachine.local_set\nMachine.nipped\nMachine.placed\nMachine.pushed\nMachine.replaced\nMachine.roots\nMachine.rotated\nMachine.shell\nMachine.slot_value\nMachine.stepped\nMachine.swapped\nMachine.value_at\nMachine.with_box\nMachine.with_collection_heard\nMachine.with_error\nMachine.with_fault\nMachine.with_got\nMachine.with_result\nMachine.with_rules\nMachine.with_slot\nStringRules.text_method\n"
 const UNIT = arg("unit", "u12")
-const IS_VM_UNIT = UNIT == "vm" or UNIT == "v12"
-const UNIT_MODULES = (UNIT == "u3" and U3_MODULES) or (UNIT == "vm" and VM_MODULES) or (UNIT == "v12" and V12_MODULES) or U12_MODULES
-const UNIT_ENTRIES = (UNIT == "u3" and U3_ENTRIES) or (UNIT == "vm" and VM_ENTRIES) or (UNIT == "v12" and V12_ENTRIES) or U12_ENTRIES
+const IS_VM_UNIT = UNIT == "vm" or UNIT == "v12" or UNIT == "v34"
+const UNIT_MODULES = (UNIT == "u3" and U3_MODULES) or (UNIT == "vm" and VM_MODULES) or (UNIT == "v12" and V12_MODULES) or (UNIT == "v34" and V34_MODULES) or U12_MODULES
+const UNIT_ENTRIES = (UNIT == "u3" and U3_ENTRIES) or (UNIT == "vm" and VM_ENTRIES) or (UNIT == "v12" and V12_ENTRIES) or (UNIT == "v34" and V34_ENTRIES) or U12_ENTRIES
 const ROC_TYPES = arg("roc_types", "")
 const SOURCE = arg("source", "")
 
 function main()
-  if UNIT ~= "u12" and UNIT ~= "u3" and not IS_VM_UNIT then fail(WHO .. ": unit is u12, u3, vm or v12, not " .. UNIT) end
+  if UNIT ~= "u12" and UNIT ~= "u3" and not IS_VM_UNIT then fail(WHO .. ": unit is u12, u3, vm, v12 or v34, not " .. UNIT) end
   mkdir("build:scratch/probe-kava")
   -- This checkout's earlier probes go first: one report a checkout.
   for name in ls("build:scratch/probe-kava") do

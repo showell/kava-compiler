@@ -71,6 +71,16 @@ let to_u64_try (a : t) : (int, to_u64_try_error) result =
     else if truncated >= 0x1p62 then Crash.past_63_bits "F64.to_u64_try"
     else Ok (int_of_float truncated)
 
+(* Builtin.roc's to_u8_try: truncated toward zero, `Err(OutOfRange)` for
+   NaN, the infinities and a truncated value outside 0 to 255. *)
+type to_u8_try_error = to_u64_try_error
+
+let to_u8_try (a : t) : (int, to_u8_try_error) result =
+  if not (Float.is_finite a) then Error Out_of_range
+  else
+    let truncated = Float.trunc a in
+    if truncated < 0.0 || truncated > 255.0 then Error Out_of_range else Ok (int_of_float truncated)
+
 (* Builtin.roc's floor_to_u64_try: to_u64_try of the floor. *)
 let floor_to_u64_try (a : t) = to_u64_try (Float.floor a)
 

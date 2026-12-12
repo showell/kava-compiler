@@ -115,6 +115,16 @@ let contains (s : t) (needle : t) = find s needle 0 <> None
 let starts_with (s : t) (prefix : t) =
   String.length prefix <= String.length s && String.sub s 0 (String.length prefix) = prefix
 
+(* The text with each ASCII letter upper-cased (lower-cased); every other
+   byte as it is (Builtin.roc's with_ascii_uppercased and _lowercased). *)
+let with_ascii_uppercased (s : t) : t = String.uppercase_ascii s
+let with_ascii_lowercased (s : t) : t = String.lowercase_ascii s
+
+(* Whether the bytes end with the suffix's; an empty suffix always. *)
+let ends_with (s : t) (suffix : t) =
+  let n = String.length s and k = String.length suffix in
+  k <= n && String.sub s (n - k) k = suffix
+
 let concat (a : t) (b : t) = a ^ b
 
 let is_eq (a : t) (b : t) = String.equal a b

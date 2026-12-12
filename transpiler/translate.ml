@@ -402,7 +402,8 @@ let library_module = function
   | "Set" -> Some "Rset"
   | "Box" -> Some "Rbox"
   | "Try" -> Some "Rtry"
-  | ("U8" | "U32" | "I32" | "U64" | "I64" | "F64") as number -> Some number
+  (* F32 takes no operator here, only its methods (Math.fround's to_f64). *)
+  | ("U8" | "U32" | "I32" | "U64" | "I64" | "F32" | "F64") as number -> Some number
   | _ -> None
 
 (* The library module a method call's receiver type dispatches to. *)
@@ -1835,6 +1836,9 @@ let rec expression environment (e : expression) : string option =
       let equality =
         match operand_type with
         | Some t when is_plain_try t -> Some Equality.structural_equality
+        (* Two lists of a library type's items (`List(U8)`): Rlist.equal by the
+           items' own is_eq, as a derived equality compares a list field. *)
+        | Some t when item_equality t <> None -> Some ("(Rlist.equal ~eq:" ^ Option.get (item_equality t) ^ ")")
         | _ -> Option.bind operand_type (derived_equality environment)
       in
       match (operator, equality) with

@@ -250,6 +250,14 @@ let fold_left f init t =
   iter t (fun item -> acc := f !acc item);
   !acc
 
+(* An empty list (Builtin.roc's with_capacity: the capacity is room
+   reserved, which a persistent vector has no need of). *)
+let with_capacity (_capacity : int) = empty
+
+(* How many items the predicate accepts, first to last (Builtin.roc's
+   count_if, a U64). *)
+let count_if t predicate = fold_left (fun n item -> if predicate item then n + 1 else n) 0 t
+
 (* Not a Roc builtin: the items as an OCaml array, in order, for hand-owned
    code that reads them by index (docs/builtins.md, "Conversions for
    hand-owned code"). *)
