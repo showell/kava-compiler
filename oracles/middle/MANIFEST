@@ -1,8 +1,8 @@
 kava-middle-oracles 1
-commit	4ed59954a732b38186de23906063896306f14a94
+commit	6f8c457c84ffefd72ebc4377e41f64a2c79c0b14
 branch	master
-kava	a21916c40eb2ec50
-found-lines	17a79d96c2660d0f
+kava	316bd319fb89947b
+found-lines	0ac9c22c781c78da
 printer	oracles/roc/FoundLines.roc	c859b447fff073c23365101644f83349d579ff12
 programs	1534
 files	6136

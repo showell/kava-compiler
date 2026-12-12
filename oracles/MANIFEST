@@ -1,10 +1,10 @@
 kava-oracles 1
-commit	4ed59954a732b38186de23906063896306f14a94
+commit	6f8c457c84ffefd72ebc4377e41f64a2c79c0b14
 branch	master
-kava	a21916c40eb2ec50
-inputs	1365
-files	2730
-digest	3a4a6eba30a65fe06071ea44207532c9
+kava	316bd319fb89947b
+inputs	1366
+files	2732
+digest	4539e2f57b64cd740c9ec3ce5177c6b9
 refused	56
 one-text	1039
 watched	js/roc/Lexer.roc

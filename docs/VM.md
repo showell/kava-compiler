@@ -532,7 +532,7 @@ change; port against one pinned commit per unit, as the middle does.
    call) transpiles with no refusal, builds and passes the names check;
    generated/ holds V3 and V4 (PortTypes.roc imports them, which the js
    package now exposes). The 9 refusals went by: in roc-js-interpreter
-   (vm-v3v4-lifts: 8900b4ee, 40d3df1d, 7b222b6a), one fix, a whole-number
+   (vm-v3v4-lifts: 8900b4ee, 50722b59, 6f8c457c), one fix, a whole-number
    counter typed U64 (Object.keys of an array gave "0.0" where node gives
    "0"; js/tests/76-object-keys-of-arrays.js holds it), and lifts that
    change no behaviour (a nested list pattern matched on its own, a

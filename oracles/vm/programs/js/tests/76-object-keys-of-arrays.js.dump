@@ -1,0 +1,76 @@
+code 0: frame 1, arguments Each(1), entry []
+0  LoadLocal(0)
+1  PushNumber(0)
+2  GetIndex
+3  PushText("-")
+4  Binary(Add)
+5  LoadLocal(0)
+6  PushNumber(1)
+7  GetIndex
+8  Binary(Add)
+9  Return
+10  PushUndefined
+11  Return
+code 1 (main): frame 2, arguments Each(0), entry [FreshBox(0), FreshBox(1)]
+0  PushText("a")
+1  PushText("b")
+2  PushText("c")
+3  MakeArray(3)
+4  SetBoxed(0)
+5  LoadBuiltin(0)
+6  MethodLookup("log")
+7  LoadBuiltin(2)
+8  MethodLookup("keys")
+9  LoadBoxed(0, "items")
+10  CallMethod("keys", 1)
+11  CallMethod("log", 1)
+12  Pop
+13  LoadBuiltin(0)
+14  MethodLookup("log")
+15  LoadBuiltin(2)
+16  MethodLookup("values")
+17  LoadBoxed(0, "items")
+18  CallMethod("values", 1)
+19  CallMethod("log", 1)
+20  Pop
+21  LoadBuiltin(0)
+22  MethodLookup("log")
+23  LoadBuiltin(2)
+24  MethodLookup("entries")
+25  LoadBoxed(0, "items")
+26  CallMethod("entries", 1)
+27  CallMethod("log", 1)
+28  Pop
+29  LoadBuiltin(2)
+30  MethodLookup("entries")
+31  LoadBoxed(0, "items")
+32  CallMethod("entries", 1)
+33  MethodLookup("map")
+34  MakeClosure(0, [])
+35  CallMethod("map", 1)
+36  MethodLookup("join")
+37  PushText("|")
+38  CallMethod("join", 1)
+39  SetBoxed(1)
+40  LoadBuiltin(0)
+41  MethodLookup("log")
+42  LoadBuiltin(2)
+43  MethodLookup("keys")
+44  LoadBoxed(0, "items")
+45  CallMethod("keys", 1)
+46  MethodLookup("join")
+47  PushText(",")
+48  CallMethod("join", 1)
+49  LoadBoxed(1, "joined")
+50  CallMethod("log", 2)
+51  Pop
+52  LoadBuiltin(0)
+53  MethodLookup("log")
+54  LoadBuiltin(2)
+55  MethodLookup("keys")
+56  MakeArray(0)
+57  CallMethod("keys", 1)
+58  CallMethod("log", 1)
+59  Pop
+60  Finish
+[exit 0]

@@ -1,17 +1,17 @@
 kava-vm-oracles 1
-commit	4ed59954a732b38186de23906063896306f14a94
+commit	6f8c457c84ffefd72ebc4377e41f64a2c79c0b14
 branch	master
-js-vm	ae4b4dc5c08784c5
-js-canvas	0907be295b16cc11
-js-dump	592a339596007315
-inputs	203
-files	985
-digest	3e84e9779819b2aaf78451cb34f7be60
-out-exit-0	80
+js-vm	757eb71c8a39eec4
+js-canvas	d855892ad688c040
+js-dump	a254d30c52222541
+inputs	204
+files	990
+digest	0ef28629360bdebaf2aa339a8aff4a1c
+out-exit-0	81
 out-exit-1	108
-dump-exit-0	144
+dump-exit-0	145
 dump-exit-1	44
-counts	144
+counts	145
 counts-none	44
 logs	9
 rails	6
@@ -19,10 +19,10 @@ extras	2
 playground-kava	2
 playground-console	9
 playground-canvas	9
-middle-commit	4ed59954a732b38186de23906063896306f14a94
+middle-commit	6f8c457c84ffefd72ebc4377e41f64a2c79c0b14
 middle-digest	0bb048619ad294f30aa95333118bd349
 strips-watched	kava/roc
-bytecode-dump	537f32564fe7ec82
+bytecode-dump	3b7c477a301039c1
 bytecode-printer	oracles/roc/BytecodeDump.roc	828171d7eccab949150fdebabd69ffbb6c87c83e
 bytecode-printer	oracles/roc/BytecodeLines.roc	99cc8228b0fa4238eb2c1e6ea9bee813a4ff7040
 canvas-dump-exit-0	15
