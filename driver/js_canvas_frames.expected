@@ -1,9 +1,10 @@
 frames 1, accepted:
 frame 0 0
 circle 0 1 2
-frames 0x1, refused:
+frames +1, accepted:
+frame 0 0
+circle 0 1 2
+frames 1.0, refused:
 usage: js-canvas <frames> "<program>" [<keys>] [<clicks>]
-frames 1_000, refused:
-usage: js-canvas <frames> "<program>" [<keys>] [<clicks>]
-frames +1, refused:
+frames -5, refused:
 usage: js-canvas <frames> "<program>" [<keys>] [<clicks>]

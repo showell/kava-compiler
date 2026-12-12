@@ -22,22 +22,21 @@
  (libraries transpiler)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
-; js_canvas reads a frame count as decimal digits alone (vm_commands.ml's
-; whole_number: the library has no U64.from_str, so any other spelling is
-; refused, with the usage message and exit 2, where Roc might take it);
-; held beside its near miss, `1`, which runs one frame. `dune test` diffs
-; the runs against js_canvas_frames.expected.
+; js_canvas reads a frame count with U64.from_str (lib/u64.ml), as the Roc
+; does: `1` and `+1` run one frame; `1.0` and `-5`, which the pinned Roc's
+; U64.from_str refuses too, get the usage message and exit 2. `dune test`
+; diffs the runs against js_canvas_frames.expected.
 (rule
  (with-stdout-to js_canvas_frames.output
   (progn
    (echo "frames 1, accepted:\n")
    (run %{exe:js_canvas.exe} 1 "function frame(t) { circle(t, 1, 2); }")
-   (echo "frames 0x1, refused:\n")
-   (with-accepted-exit-codes 2 (run %{exe:js_canvas.exe} 0x1 "function frame(t) { circle(t, 1, 2); }"))
-   (echo "frames 1_000, refused:\n")
-   (with-accepted-exit-codes 2 (run %{exe:js_canvas.exe} 1_000 "function frame(t) { circle(t, 1, 2); }"))
-   (echo "frames +1, refused:\n")
-   (with-accepted-exit-codes 2 (run %{exe:js_canvas.exe} +1 "function frame(t) { circle(t, 1, 2); }")))))
+   (echo "frames +1, accepted:\n")
+   (run %{exe:js_canvas.exe} +1 "function frame(t) { circle(t, 1, 2); }")
+   (echo "frames 1.0, refused:\n")
+   (with-accepted-exit-codes 2 (run %{exe:js_canvas.exe} 1.0 "function frame(t) { circle(t, 1, 2); }"))
+   (echo "frames -5, refused:\n")
+   (with-accepted-exit-codes 2 (run %{exe:js_canvas.exe} -5 "function frame(t) { circle(t, 1, 2); }")))))
 
 (rule
  (alias runtest)

@@ -355,6 +355,21 @@ let number_tests () =
   List.iter
     (fun text -> check ("I64.from_str " ^ text ^ " is Bad_num_str") (I64.from_str text = Error I64.Bad_num_str))
     [ "hello"; "0x"; "0xg"; "1e"; "1e+"; "e5"; "1e5x"; "0b2"; "1E"; "0x1_" ];
+  (* U64.from_str, held to the pinned Roc's answers (a throwaway probe app,
+     U64.from_str of each text, built by roc-js-interpreter's
+     tools/roc_build.shale at 0.1.0_RC1). *)
+  List.iter
+    (fun (text, expected) -> check ("U64.from_str " ^ text) (U64.from_str text = expected))
+    [ ("21", Ok 21); ("+2", Ok 2); ("1_0", Ok 10); ("007", Ok 7); ("-0", Ok 0); ("0", Ok 0); ("4611686018427387903", Ok max_int);
+      ("-5", Error U64.Bad_num_str); ("18446744073709551616", Error U64.Bad_num_str); ("1.0", Error U64.Bad_num_str);
+      ("", Error U64.Bad_num_str); (" 5", Error U64.Bad_num_str); ("5 ", Error U64.Bad_num_str); ("1__0", Error U64.Bad_num_str);
+      ("_1", Error U64.Bad_num_str); ("1_", Error U64.Bad_num_str); ("+-5", Error U64.Bad_num_str); ("+", Error U64.Bad_num_str);
+      ("0b2", Error U64.Bad_num_str); ("abc", Error U64.Bad_num_str); ("-1e2", Error U64.Bad_num_str) ];
+  (* Roc answers these; the port refuses them by design. *)
+  crashes "U64.from_str 2^62 (past 63 bits; Roc: 4611686018427387904)" (fun () -> U64.from_str "4611686018427387904");
+  crashes "U64.from_str 2^64 - 1 (past 63 bits; Roc: 18446744073709551615)" (fun () -> U64.from_str "18446744073709551615");
+  crashes "U64.from_str 1e2 (unsupported; Roc: 100)" (fun () -> U64.from_str "1e2");
+  crashes "U64.from_str 0x10 (unsupported; Roc: 16)" (fun () -> U64.from_str "0x10");
   (* F64 *)
   check "F64 arithmetic" (F64.plus 0.5 0.25 = 0.75 && F64.times 16.0 3.0 = 48.0 && F64.negate 2.5 = -2.5);
   check "F64.is_eq nan" (not (F64.is_eq Float.nan Float.nan));
