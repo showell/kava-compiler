@@ -8,7 +8,8 @@
    The rules, for a text the parser accepts:
 
    - F2, function numbers: every function in the tree has a number, and
-     the numbers are distinct and run 0 to n-1, n the tree's functions.
+     the numbers are distinct and run 0 to n-1, n the tree's functions;
+     and every function inside another has a lower number.
    - F3, operator positions: the token at each Assign's and Update's
      operator position is its operator, spelled as this check's own table
      spells it (`+=` for Combine Add, `++` for Increment, ...).
@@ -24,8 +25,10 @@ exception Broken of string
 let broken fmt = Printf.ksprintf (fun why -> raise (Broken why)) fmt
 
 (* Every node of a tree, once each, in written order: [on_expression] on
-   each expression, [on_function] on each function's number. *)
-type visitor = { on_expression : Ast.expression -> unit; on_function : Ast.function_number -> unit }
+   each expression, [on_function_start] as each function begins (its
+   parameters' defaults and body come before its [on_function]), and
+   [on_function] on each function's number. *)
+type visitor = { on_expression : Ast.expression -> unit; on_function_start : unit -> unit; on_function : Ast.function_number -> unit }
 
 let rec expression (v : visitor) (e : Ast.expression) =
   v.on_expression e;
@@ -38,8 +41,8 @@ let rec expression (v : visitor) (e : Ast.expression) =
   | Unary (_, operand, _) -> each operand
   | Binary (_, left, right, _) | Logical (_, left, right) | Instance_of (left, right, _, _) -> each left; each right
   | Conditional (test, yes, no) -> each test; each yes; each no
-  | Assign (written, _, value, _, _) -> target v written; each value
-  | Update (written, _, _, _, _) -> target v written
+  | Assign { target = written; value; _ } -> target v written; each value
+  | Update { target = written; _ } -> target v written
   | Member (receiver, _, _) | Optional_member (receiver, _, _) -> each receiver
   | Index (receiver, key, _) | Optional_index (receiver, key, _) -> each receiver; each key
   | Call (callee, arguments, _) | Optional_call (callee, arguments, _) | New (callee, arguments, _) -> each callee; List.iter (element v) arguments
@@ -67,6 +70,7 @@ and defaulted v (d : Ast.defaulted_pattern) = pattern v d.pattern; Option.iter (
 
 and function_shape : 'name. visitor -> 'name Ast.function_shape -> unit =
  fun v f ->
+  v.on_function_start ();
   (match f.parameters.binding with
    | Plain -> ()
    | Patterned { items; rest } -> List.iter (defaulted v) items; Option.iter (pattern v) rest);
@@ -121,18 +125,30 @@ let check_operator_positions (tokens : Lexer.token list) (tree : Ast.program) =
   in
   let on_expression (e : Ast.expression) =
     match e with
-    | Assign (_, operator, _, _, operator_place) -> expect "an Assign" operator_place (assignment_spelling operator)
-    | Update (_, step, _, _, operator_place) -> expect "an Update" operator_place (match step with Increment -> "++" | Decrement -> "--")
+    | Assign { operator; operator_position; _ } -> expect "an Assign" operator_position (assignment_spelling operator)
+    | Update { step; operator_position; _ } -> expect "an Update" operator_position (match step with Increment -> "++" | Decrement -> "--")
     | _ -> ()
   in
-  block { on_expression; on_function = (fun _ -> ()) } tree;
+  block { on_expression; on_function_start = (fun () -> ()); on_function = (fun _ -> ()) } tree;
   !checked
 
 (* F2: the numbers of [tree]'s functions are distinct and run 0 to n-1.
    Gives n. *)
 let check_function_numbers (tree : Ast.program) =
   let numbers = ref [] in
-  block { on_expression = (fun _ -> ()); on_function = (fun n -> numbers := n :: !numbers) } tree;
+  (* Per function begun and not yet ended, innermost first: the numbers of
+     the functions inside it so far. *)
+  let open_functions = ref [] in
+  let on_function_start () = open_functions := [] :: !open_functions in
+  let on_function n =
+    numbers := n :: !numbers;
+    match !open_functions with
+    | inner :: outer ->
+      List.iter (fun i -> if i >= n then broken "F2: function %d lies inside function %d, whose number is not higher" i n) inner;
+      open_functions := (match outer with enclosing :: rest -> ((n :: inner) @ enclosing) :: rest | [] -> [])
+    | [] -> broken "F2: a function ended that never began"
+  in
+  block { on_expression = (fun _ -> ()); on_function_start; on_function } tree;
   let sorted = List.sort compare !numbers in
   List.iteri (fun expected n -> if n <> expected then broken "F2: the function numbers, sorted, hold %d where %d belongs (%d functions)" n expected (List.length sorted)) sorted;
   List.length sorted

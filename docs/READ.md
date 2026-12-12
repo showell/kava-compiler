@@ -3,8 +3,8 @@
 This doc holds the design of what kava's middle gives a backend: the
 OCaml types of `Kava_program.read`'s result, the front-end changes they
 need, and the rules that decide each field. The middle is written by hand,
-types first (docs/MIDDLE.md); this is the types. Of its code, only F6's
-first half is written: `end_offset` on `Lexer.token`.
+types first (docs/MIDDLE.md); this is the types. Of its code, F2, F3 and
+F6's first half (`end_offset` on `Lexer.token`) are written.
 
 Every citation of a `.roc` file is at roc-js-interpreter 6f8c457c (under
 `kava/roc/`, or `js/roc/`, `x86/roc/` and `wasm/roc/` where named); every
@@ -34,12 +34,12 @@ proved and a later layer reads, and both are named.
 | C5 `read` record | PROVISIONAL | `{ file; tree; typing; traps; ownership; output }` from `given`. Only the backends read it, and they are ported last |
 | C6 earning rule | FROZEN | Each field names the layer that earns it and its reader. A field only kava's own modes read goes in `output`. `read` carries facts, not rendered text. Views are functions over `read` |
 | C7 typing walk | FROZEN | Each expression is walked once, in source order. A wanted type known before the walk is passed down. Only a want learned from a sibling is settled afterwards. Tables are insert-only: a site the parent's context drops is never inserted |
-| F1 origins | FROZEN | Every position is `Written` or `Desugared`, stamped where it is made; every parameter name has a position |
+| F1 origins | FROZEN; not written: waits on hand-written U1 to U3: generated U1 to U3 build Lexer.source_position from a bare line and column at about 15 sites, where no offset or origin is known | Every position is `Written` or `Desugared`, stamped where it is made; every parameter name has a position |
 | F2 function numbers | FROZEN; written | A `next_number`, separate from the captures counter |
 | F3 operator positions | FROZEN; written | On `Assign` and `Update` |
 | F4 clause entry | PROVISIONAL | Deferred to U7, which alone needs it |
-| F5 offsets | FROZEN | `offset` on positions now. Dropping `spanned.start` waits until the units that read it are written by hand |
-| F6 spans | FROZEN; part written (the token's end) | `end_offset` on `Lexer.token`; the trap-wrapping nodes take start and end offsets from their first and last tokens |
+| F5 offsets | FROZEN; not written: waits on hand-written U1 to U3: generated U1 to U3 build Lexer.source_position from a bare line and column at about 15 sites, where no offset or origin is known | `offset` on positions now. Dropping `spanned.start` waits until the units that read it are written by hand |
+| F6 spans | FROZEN; part written (the token's end). The nodes' offsets need F5's start offsets, so they land with it | `end_offset` on `Lexer.token`; the trap-wrapping nodes take start and end offsets from their first and last tokens |
 
 **Decided questions:**
 
@@ -48,6 +48,8 @@ proved and a later layer reads, and both are named.
 | F6's whole-node offsets on the ten trap-wrapping nodes only? | Yes | No other node's end is read |
 | Keep Arity's deferred report? | Yes | So the refusal texts match the oracle |
 | `output` keeps the whole reader state until U9? | Yes | U9 is where its readers are written, so U9 narrows it |
+| When do F5, F1 and F6's node offsets land? | Together with hand-written U1 to U3 | Generated U1 to U3 (and generated/roc_shaped_ast_lines.ml) build Lexer.source_position from a bare line and column, through port/cut_over_shapes.txt's `TokenPlace`; a field filled there would be invented. Once U1 to U3 are hand-written, no generated code constructs a position |
+| What span does a node the class desugaring builds take (a `Call` or `Member` with no written text)? | The class keyword token's span | As F1 keeps the class keyword's line and column for its messages |
 
 ---
 
@@ -79,7 +81,12 @@ type origin = Written | Desugared
    wrapper (:697-702), whose inner function has its own. `class_desugared`
    receives fresh numbers for the maker and a default constructor;
    `with_this`'s copy keeps its original's. A function takes its number
-   when it is finished, so one inside it has a lower number.
+   when it is finished, so one inside it has a lower number. Numbers do
+   not follow written order: an outer function is numbered after those
+   inside it, and a class's default constructor and maker are numbered
+   after all its members, its static methods included, though the static
+   methods come after them among the class's declarators.
+   Nothing may rely on their order beyond uniqueness and nesting.
    WRITTEN: Ast.function_number, function_shape's `number`, the parser
    state's `next_number`. *)
 type function_number = int
@@ -88,8 +95,9 @@ type function_number = int
    own position is the target's first token (parser.ml:423-431, :561-573),
    except a prefix Update's, which is its operator (C1's Step), so there
    the two positions are one.
-   WRITTEN: each constructor's last component, after the node's own
-   position (Ast's comment says so). *)
+   WRITTEN: `Assign` and `Update` are inline records whose fields
+   `position` and `operator_position` are named, so the two can't be
+   swapped unseen; a prefix Update's are equal. *)
 
 (* F4 (PROVISIONAL, deferred to U7). One expression from a token index to a
    stop, over the reader's tokens, continuing the function numbering:
@@ -124,12 +132,14 @@ type function_number = int
 ```
 
 **Gates**, one corpus test each. No printed oracle changes. The
-Roc-shaped converter drops F1, F3 and F6's fields.
+Roc-shaped converter drops F1, F2, F3 and F6's fields.
 
 - **F1:** the token at each Written parameter position is that name, and
-  every position the desugaring builds is Desugared.
-- **F2:** on the uncut parse, the numbers are distinct and run 0 to n-1
-  (gate 3's tree invariants, driver/check_tree_invariants.ml).
+  every position the desugaring builds is Desugared; and no Desugared
+  position sits at the offset of a Written token's position in the tree.
+- **F2:** on the uncut parse, the numbers are distinct and run 0 to n-1,
+  and every function inside another has a lower number (gate 3's tree
+  invariants, driver/check_tree_invariants.ml).
 - **F3:** the token at each `operator_position` is the operator (gate 3's
   tree invariants).
 - **F4 (with U7):** the token at each clause node's position is the one
