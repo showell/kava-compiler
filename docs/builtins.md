@@ -281,6 +281,7 @@ above (docs/VM.md, lane 2). "Roc" is read at the box's Roc checkout.
 | `F32` methods (`to_f64`) | an F32's method dispatches to lib/f32.ml (translate.ml's library_module) | BuiltinRules.roc (Math.fround) |
 | `F64.floor_to_i64_try`, `F64.floor_to_u64_try` | the floor, then `to_i64_try` / `to_u64_try`: `Err(OutOfRange)` for NaN, the infinities and outside the type; from 2^62 out the port crashes past 63 bits | ValueRules.roc, Inspect.roc |
 | `List.replace` | the list with the item at an index replaced, and the item it held: `Ok({ list, prev })`, `Err(OutOfBounds)` at or past the end (`Rlist.replace`, a `{ list; prev }` record). Roc takes the item out of a list it holds uniquely, so `prev` can grow in place; the persistent list here is `List.set` and a read, so nothing is taken out and `prev` is shared (the `quadratic-string-build` marker, lane 6) | Instructions.roc (`template_joined`, `local_appended`, V5) |
+| `I64.to_f64` | the nearest double (OCaml's `float_of_int`): exact to 2^53, ties to even past it. A whole-number Dec's `to_f64` is written as I64's (translate.ml's dec_methods), the Dec's value being its integer | Vm.roc (`array_from!`'s index counter, V5) |
 
 ## Try: `Roc.Rtry`
 
