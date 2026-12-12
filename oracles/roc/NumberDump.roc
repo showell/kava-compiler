@@ -23,44 +23,17 @@ app [main!] {
 #
 # **WHAT IT REPEATS.** ValueRules is the js package's, called as it is. The
 # Math functions are BuiltinRules', and the turtle's heading and direction
-# Canvas's, which the package doesn't expose, so the lambdas are copied
-# here; the VM gate (scripts/vm_oracles_gate.shale) checks that each line
-# below is still a line of its file at the oracles' commit, so a change
-# there is seen:
+# Canvas's, which the package doesn't expose, so their code is copied here,
+# each piece between a line `# copy: <File>.roc after: <anchor>` and a line
+# `# end copy`. The VM gate (scripts/vm_oracles_gate.shale) holds each
+# piece to js/roc/<File>.roc at the oracles' commit, in its context: the
+# anchor is a line found once in the file, and within the lines after it the
+# piece's lines come in order, one after the other, comparing lines trimmed,
+# blank and comment lines left out, and `BuiltinRules.` and `Canvas.` taken
+# off the file's names (the copies call this app's own). A change there
+# fails the gate.
 #
-# copies BuiltinRules.roc: if number.is_nan() or number.is_infinite() or number == 0.0 {
-# copies BuiltinRules.roc: number.div_floor_by(1.0)
-# copies BuiltinRules.roc: |x| -BuiltinRules.floor(-x),
-# copies BuiltinRules.roc: floored = BuiltinRules.floor(x)
-# copies BuiltinRules.roc: if x - floored >= 0.5 {
-# copies BuiltinRules.roc: if x < 0.0 and floored == -1.0 {
-# copies BuiltinRules.roc: floored + 1.0
-# copies BuiltinRules.roc: if x.is_nan() or x.is_infinite() {
-# copies BuiltinRules.roc: x.div_trunc_by(1.0)
-# copies BuiltinRules.roc: |x| x.abs(),
-# copies BuiltinRules.roc: if x > 0.0 {
-# copies BuiltinRules.roc: } else if x < 0.0 {
-# copies BuiltinRules.roc: -1.0
-# copies BuiltinRules.roc: if x < 0.0 {
-# copies BuiltinRules.roc: x.sqrt()
-# copies BuiltinRules.roc: |x| x.sin(),
-# copies BuiltinRules.roc: |x| x.cos(),
-# copies BuiltinRules.roc: |x| x.tan(),
-# copies BuiltinRules.roc: |x| x.to_f32_wrap().to_f64(),
-# copies BuiltinRules.roc: |x| x.atan(),
-# copies Canvas.roc: normal_heading = |degrees| degrees - 360.0 * degrees.div_floor_by(360.0)
-# copies Canvas.roc: if heading == 0.0 {
-# copies Canvas.roc: { sin: 0.0, cos: 1.0 }
-# copies Canvas.roc: } else if heading == 90.0 {
-# copies Canvas.roc: { sin: 1.0, cos: 0.0 }
-# copies Canvas.roc: } else if heading == 180.0 {
-# copies Canvas.roc: { sin: 0.0, cos: -1.0 }
-# copies Canvas.roc: } else if heading == 270.0 {
-# copies Canvas.roc: { sin: -1.0, cos: 0.0 }
-# copies Canvas.roc: radians = heading * 3.141592653589793 / 180.0
-# copies Canvas.roc: { sin: radians.sin(), cos: radians.cos() }
-#
-# **IT IS BUILT FROM A COPY AT roc-js-interpreter's `kava-compiler-oracles/`**
+# **IT IS BUILT FROM A COPY AT roc-js-interpreter's `kava-compiler-numbers/`**
 # (scripts/refresh_vm_numbers.shale stages it there, builds it with that
 # repository's tools/roc_build.shale and takes it away), so the header's
 # paths are relative to that folder.
@@ -172,6 +145,7 @@ headings = {
 
 # ---- the copies of BuiltinRules' and Canvas's lambdas -----------------------
 
+# copy: BuiltinRules.roc after: floor : F64 -> F64
 floor : F64 -> F64
 floor = |number|
 	if number.is_nan() or number.is_infinite() or number == 0.0 {
@@ -179,66 +153,125 @@ floor = |number|
 	} else {
 		number.div_floor_by(1.0)
 	}
+# end copy
 
 math_functions : List({ name : Str, function : F64 -> F64 })
 math_functions = [
 	{ name: "floor", function: floor },
-	{ name: "ceil", function: |x| -floor(-x) },
+	{
+		name: "ceil",
+		function:
+			# copy: BuiltinRules.roc after: "ceil",
+			|x| -floor(-x),
+			# end copy
+	},
 	{
 		name: "round",
-		function: |x| {
-			floored = floor(x)
-			if x - floored >= 0.5 {
-				if x < 0.0 and floored == -1.0 {
-					-0.0
+		function:
+			# copy: BuiltinRules.roc after: "round",
+			|x| {
+				floored = floor(x)
+				if x - floored >= 0.5 {
+					# Rounding up from (-0.5, 0) gives -0, as JavaScript's does.
+					if x < 0.0 and floored == -1.0 {
+						-0.0
+					} else {
+						floored + 1.0
+					}
 				} else {
-					floored + 1.0
+					floored
 				}
-			} else {
-				floored
-			}
-		},
+			},
+			# end copy
 	},
 	{
 		name: "trunc",
-		function: |x|
-			if x.is_nan() or x.is_infinite() {
-				x
-			} else {
-				x.div_trunc_by(1.0)
-			},
+		function:
+			# copy: BuiltinRules.roc after: "trunc",
+			|x|
+				if x.is_nan() or x.is_infinite() {
+					x
+				} else {
+					x.div_trunc_by(1.0)
+				},
+			# end copy
 	},
-	{ name: "abs", function: |x| x.abs() },
+	{
+		name: "abs",
+		function:
+			# copy: BuiltinRules.roc after: "abs",
+			|x| x.abs(),
+			# end copy
+	},
 	{
 		name: "sign",
-		function: |x|
-			if x > 0.0 {
-				1.0
-			} else if x < 0.0 {
-				-1.0
-			} else {
-				x
-			},
+		function:
+			# copy: BuiltinRules.roc after: "sign",
+			|x|
+				if x > 0.0 {
+					1.0
+				} else if x < 0.0 {
+					-1.0
+				} else {
+					x
+				},
+			# end copy
 	},
 	{
 		name: "sqrt",
-		function: |x|
-			if x < 0.0 {
-				0.0 / 0.0
-			} else {
-				x.sqrt()
-			},
+		function:
+			# copy: BuiltinRules.roc after: "sqrt",
+			|x|
+				if x < 0.0 {
+					0.0 / 0.0
+				} else {
+					x.sqrt()
+				},
+			# end copy
 	},
-	{ name: "sin", function: |x| x.sin() },
-	{ name: "cos", function: |x| x.cos() },
-	{ name: "tan", function: |x| x.tan() },
-	{ name: "fround", function: |x| x.to_f32_wrap().to_f64() },
-	{ name: "atan", function: |x| x.atan() },
+	{
+		name: "sin",
+		function:
+			# copy: BuiltinRules.roc after: "sin",
+			|x| x.sin(),
+			# end copy
+	},
+	{
+		name: "cos",
+		function:
+			# copy: BuiltinRules.roc after: "cos",
+			|x| x.cos(),
+			# end copy
+	},
+	{
+		name: "tan",
+		function:
+			# copy: BuiltinRules.roc after: "tan",
+			|x| x.tan(),
+			# end copy
+	},
+	{
+		name: "fround",
+		function:
+			# copy: BuiltinRules.roc after: "fround",
+			|x| x.to_f32_wrap().to_f64(),
+			# end copy
+	},
+	{
+		name: "atan",
+		function:
+			# copy: BuiltinRules.roc after: "atan",
+			|x| x.atan(),
+			# end copy
+	},
 ]
 
+# copy: Canvas.roc after: normal_heading : F64 -> F64
 normal_heading : F64 -> F64
 normal_heading = |degrees| degrees - 360.0 * degrees.div_floor_by(360.0)
+# end copy
 
+# copy: Canvas.roc after: direction : F64 -> { sin : F64, cos : F64 }
 direction : F64 -> { sin : F64, cos : F64 }
 direction = |heading|
 	if heading == 0.0 {
@@ -253,6 +286,7 @@ direction = |heading|
 		radians = heading * 3.141592653589793 / 180.0
 		{ sin: radians.sin(), cos: radians.cos() }
 	}
+# end copy
 
 # ---- the groups --------------------------------------------------------------
 
