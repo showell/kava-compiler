@@ -39,6 +39,15 @@
 --   name, which the refresh held to js-dump on every console input, so the
 --   printer the port's is transpiled from agrees with the `.dump` oracles.
 --
+-- - numbers: oracles/vm/numbers/ (scripts/refresh_vm_numbers.shale's,
+--   `vm-numbers 1`) has each group's file with its MANIFEST's line count,
+--   and oracles/roc/NumberDump.roc is the printer the MANIFEST's hash names;
+-- - numbers copies: each `# copies <File>.roc: <line>` of NumberDump.roc's
+--   header is still a line of js/roc/<File>.roc at the numbers MANIFEST's
+--   commit (docs/VM.md, section 3: the printer repeats BuiltinRules' and
+--   Canvas's lambdas, so a change there must be seen); skipped, saying so,
+--   with no roc-js-interpreter checkout.
+--
 -- Then the freshness lines, which never fail: whether a watched file (the
 -- MANIFEST's: js/roc, roc-version) or a source differs between the
 -- MANIFEST's commit and roc-js-interpreter's local master; and whether the
@@ -325,6 +334,74 @@ function check_bytecode_printer()
   return nil
 end
 
+const NUMBERS = "oracles/vm/numbers"
+const NUMBER_PRINTER = "oracles/roc/NumberDump.roc"
+
+-- The numbers MANIFEST's lines named [name], each split at tabs.
+function numbers_manifest(name)
+  local out = {}
+  for l in lines(read(NUMBERS .. "/MANIFEST")) do
+    local parts = split(l, "\t")
+    if parts[1] == name then push(out, parts) end
+  end
+  return out
+end
+
+function check_numbers()
+  if lines(read(NUMBERS .. "/MANIFEST"))[1] ~= "kava-vm-numbers 1" then fail(WHO .. ": 3 vm numbers: " .. NUMBERS .. "/MANIFEST is not `kava-vm-numbers 1`") end
+  local total = 0
+  local groups = numbers_manifest("lines")
+  if #groups == 0 then fail(WHO .. ": 3 vm numbers: " .. NUMBERS .. "/MANIFEST names no group") end
+  local named = {MANIFEST = true}
+  for g in groups do
+    local path = NUMBERS .. "/" .. g[2] .. ".txt"
+    named[g[2] .. ".txt"] = true
+    if not exists(path) then fail(WHO .. ": 3 vm numbers: no " .. path) end
+    if tostring(count_lines(path)) ~= g[3] then fail(WHO .. ": 3 vm numbers: " .. path .. " has " .. count_lines(path) .. " lines, but its MANIFEST says " .. g[3] .. ": run scripts/refresh_vm_numbers.shale") end
+    total = total + parse_int(g[3])
+  end
+  for p in glob(NUMBERS .. "/*") do
+    if not has_key(named, basename(p)) then fail(WHO .. ": 3 vm numbers: " .. p .. " is no group's file") end
+  end
+  local printer = numbers_manifest("printer")
+  local hash = trim(must(run({"git", "hash-object", "--no-filters", NUMBER_PRINTER}, {timeout_ms = 10000, tail = 2})).out)
+  if #printer ~= 1 or printer[1][2] ~= NUMBER_PRINTER or printer[1][3] ~= hash then
+    fail(WHO .. ": 3 vm numbers: " .. NUMBER_PRINTER .. " differs from the printer that wrote " .. NUMBERS .. " (its MANIFEST's printer line): run scripts/refresh_vm_numbers.shale")
+  end
+  print("ok   3 vm numbers oracle: " .. #groups .. " groups, " .. total .. " lines, written by " .. NUMBER_PRINTER .. " as committed")
+  return nil
+end
+
+function check_number_copies()
+  local copies = {}
+  for h in grep(NUMBER_PRINTER, "# copies ") do
+    local m = re_find(h.text, "^# copies ([A-Za-z]+\\.roc): (.+)$")
+    if m == nil then fail(WHO .. ": 3 vm numbers copies: " .. NUMBER_PRINTER .. ":" .. h.line .. " is not `# copies <File>.roc: <line>`") end
+    push(copies, {file = m.groups[1], text = m.groups[2]})
+  end
+  if #copies == 0 then fail(WHO .. ": 3 vm numbers copies: " .. NUMBER_PRINTER .. " names no copied line") end
+  if not exists(SOURCE .. "/roc-version") then
+    print("skip 3 vm numbers copies: no roc-js-interpreter checkout at " .. SOURCE)
+    return nil
+  end
+  local commit = numbers_manifest("commit")[1][2]
+  local held = {}
+  local missing = {}
+  for c in copies do
+    if not has_key(held, c.file) then
+      local r = run({"git", "show", commit .. ":js/roc/" .. c.file}, {cwd = SOURCE, timeout_ms = 30000, whole = 4000000})
+      if r.code ~= 0 then fail(WHO .. ": 3 vm numbers copies: git show " .. sub(commit, 1, 8) .. ":js/roc/" .. c.file .. " failed: " .. trim(r.out)) end
+      local set = {}
+      for l in lines(r.out) do set[trim(l)] = true end
+      held[c.file] = set
+    end
+    if not has_key(held[c.file], c.text) then push(missing, c.file .. ": " .. c.text) end
+  end
+  if #missing > 0 then fail(WHO .. ": 3 vm numbers copies: lines NumberDump.roc copies are no longer in js/roc at " .. sub(commit, 1, 8) .. ":\n  " .. join(missing, "\n  ")) end
+  print("ok   3 vm numbers copies: " .. #copies .. " copied lines, each still in its js/roc file at " .. sub(commit, 1, 8))
+  return nil
+end
+
 check_digest()
 check_counts()
 check_refusals()
@@ -332,4 +409,6 @@ check_playground()
 check_extras()
 check_strips()
 check_bytecode_printer()
+check_numbers()
+check_number_copies()
 freshness()

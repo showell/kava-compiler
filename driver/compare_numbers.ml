@@ -102,7 +102,7 @@ let direction heading =
 
 (* ---- one line's answer, from its name and its arguments *)
 
-let no_cells : Heap.cell Roc.Rlist.t = Roc.Rlist.empty
+let empty_heap : Heap.cell Roc.Rlist.t = Roc.Rlist.empty
 
 let answer name args =
   let f i = float_of_arg (List.nth args i) in
@@ -113,14 +113,14 @@ let answer name args =
   | "is_strictly_equal" -> bool_text (Value_rules.is_strictly_equal (Heap.Number (f 0)) (Heap.Number (f 1)))
   | "is_same_value_zero" -> bool_text (Value_rules.is_same_value_zero (Heap.Number (f 0)) (Heap.Number (f 1)))
   | "text_of" -> (
-    match Value_rules.text_of no_cells (Heap.Number (f 0)) with
+    match Value_rules.text_of empty_heap (Heap.Number (f 0)) with
     | Ok said -> "t:" ^ escaped said
     | Error (Inspect.Unsupported why) -> "err:Unsupported " ^ escaped why)
-  | "shown_value" -> "t:" ^ escaped (Value_rules.shown_value no_cells (Heap.Number (f 0)))
+  | "shown_value" -> "t:" ^ escaped (Value_rules.shown_value empty_heap (Heap.Number (f 0)))
   | "bit_not" -> number_text (Value_rules.bit_not (f 0))
   | "is_truthy" -> bool_text (Value_rules.is_truthy (Heap.Number (f 0)))
   | "index_of" -> (
-    match Value_rules.index_of (Heap.Number (f 0)) with Ok i -> Printf.sprintf "u:%d" i | Error Inspect.Not_index -> "err:NotIndex")
+    match Value_rules.index_of (Heap.Number (f 0)) with Ok i -> Printf.sprintf "u:%d" i | Error _ -> "err:NotIndex")
   | "at_index" -> (
     match Value_rules.at_index (Heap.Number (f 0)) (int_of_arg (List.nth args 1)) with
     | Ok i -> Printf.sprintf "u:%d" i

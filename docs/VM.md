@@ -499,7 +499,31 @@ change; port against one pinned commit per unit, as the middle does.
    BuiltinRules.roc or Canvas.roc it copies, and the VM gate checks each
    line is still there at the oracles' commit. Heap's numeric path
    (identity_of's NaN and -0 keys) is not reachable from the js package,
-   which exposes no Heap; it is held end to end in lane 5.
+   which exposes no Heap; it is held end to end in lane 5. **Not tested:**
+   F64's integer conversions (floor_to_i64_try, floor_to_u64_try,
+   to_u64_try) on magnitudes in [2^62, 2^64), where Roc answers and the
+   port refuses past 63 bits by design (docs/builtins.md); V1 itself never
+   converts a value that large (word_of's and the indices' are below 2^32).
+   *Done (the vm-numbers branch):* oracles/roc/NumberDump.roc and
+   scripts/refresh_vm_numbers.shale write oracles/vm/numbers/ (20,334
+   lines; two refreshes gave the same bytes), and
+   driver/compare_numbers.ml holds the port to them: 20334 of 20334 (gate
+   3's `vm numbers` line), with the copied lines checked by the VM gate.
+   **What it found.** (1) The C library's sin, cos, tan, atan and pow are
+   not Roc's: Roc carries its own binary64 algorithms
+   (src/builtins/float_math/ at the pin: fdlibm's pow and atan, musl's
+   sin, cos, tan and argument reduction), and glibc's differ in the last
+   bit on 166 of the table's lines (sin 2.5 is Roc's ...cab0, glibc's
+   ...cab1; cos -8.6875, tan, atan likewise; 0.5 ** -1.5; 89 of the
+   turtle's directions). lib/float_math.ml now ports Roc's exactly, and
+   F64's five call it. (2) Roc's NaN bits: F64.to_bits gives every NaN as
+   the canonical 7ff8...; x86's own is fff8..., which JavaScript can't see.
+   (3) A semantic difference in Roc, held here as Roc gives it:
+   `(-1) ** 1e21` and `(-1) ** 1.7976931348623157e308` are Infinity in
+   Roc (fdlibm's |y| > 2^64 path takes |x| = 1 as above one), where node
+   gives 1; ValueRules.power guards only an infinite exponent, so js-vm
+   prints Infinity where node prints 1. That is roc-js-interpreter's (or
+   Roc's) to fix.
 4. **V3 and V4.** The rest of the kinds but V5's. *Accepted when:* the
    probe shows 0 through V4; built; names check; the library's new pieces
    tested.

@@ -27,7 +27,8 @@
 -- ownership rules to the `kava-found 1` oracles (driver/compare_found.ml,
 -- FOUND); and checks the VM's oracles (scripts/vm_oracles_gate.shale,
 -- docs/VM.md) and holds the transpiled compiler's bytecode to them
--- (driver/compare_bytecode.ml);
+-- (driver/compare_bytecode.ml) and the transpiled values to the
+-- `vm-numbers 1` oracles (driver/compare_numbers.ml);
 -- gate 4 runs the transpiler again and requires generated/ byte
 -- for byte (none is generated now: it says so). Any failing stops the
 -- run. The freshness line
@@ -304,6 +305,29 @@ function bytecode()
   return nil
 end
 
+-- Gate 3's compare of the VM's V1 against `vm-numbers 1`
+-- (driver/compare_numbers.ml, docs/VM.md lane 3): every line of
+-- oracles/vm/numbers/ made again by the transpiled ValueRules and the
+-- library's F64; every one must match, and they must be as many as the
+-- numbers MANIFEST's lines. About 0.4 s.
+function numbers()
+  local expected = 0
+  for l in lines(read("oracles/vm/numbers/MANIFEST")) do
+    local parts = split(l, "\t")
+    if parts[1] == "lines" then expected = expected + parse_int(parts[3]) end
+  end
+  if expected == 0 then fail(WHO .. ": 3 vm numbers: oracles/vm/numbers/MANIFEST counts no line") end
+  local r = run({"dune", "exec", "--root", ".", "--no-build", "driver/compare_numbers.exe", "--", "oracles/vm/numbers"}, {timeout_ms = 120000, tail = 60})
+  local m = re_find(r.out, "numbers: (\\d+) of (\\d+) match")
+  if r.code ~= 0 or m == nil then
+    print(r.out)
+    fail(WHO .. ": 3 vm numbers failed: the port's V1 differs from Roc's (above)")
+  end
+  if parse_int(m.groups[2]) ~= expected then fail(WHO .. ": 3 vm numbers: " .. m.groups[2] .. " lines compared, where oracles/vm/numbers/MANIFEST has " .. expected) end
+  print("ok   3 vm numbers: " .. m.groups[1] .. " of " .. m.groups[2] .. " match (" .. r.ms .. " ms)")
+  return nil
+end
+
 -- Gate 3's end-to-end compare of the middle's written unit: the transpiled
 -- reader's strip texts and refusals against kava's (READER_STRIPS).
 function reader_strips()
@@ -420,6 +444,7 @@ function main()
   reader_strips()
   found()
   bytecode()
+  numbers()
   fresh()
   freshness()
   -- The number divergence report's one line (docs/GATES.md): never fails.

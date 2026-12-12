@@ -306,6 +306,20 @@ as many as the VM MANIFEST's `dump-exit-0`, `dump-exit-1`,
 `canvas-dump-exit-0` and `canvas-dump-exit-1` (plus the golden). A byte compare naming the first
 differing line needs no plant (above).
 
+The VM gate's last two checks, **the numbers oracle** and **its copies**:
+oracles/vm/numbers/ (`vm-numbers 1`, scripts/refresh_vm_numbers.shale's)
+holds each group its MANIFEST names with its line count, and nothing else;
+oracles/roc/NumberDump.roc is the printer the MANIFEST's `printer` line's
+hash names; and each line its header says it copies (`# copies
+<File>.roc: <line>`, BuiltinRules' Math lambdas and Canvas's heading and
+direction) is still a line of js/roc/<File>.roc at the numbers MANIFEST's
+commit, so a change to the Roc the printer repeats is seen (skipped, saying
+so, with no roc-js-interpreter checkout). Then **the numbers compare**
+(`driver/compare_numbers.exe`, about 0.4 s), the VM's V1 (docs/VM.md,
+lane 3): each line's call made again from the line's own inputs, by the
+transpiled ValueRules and the library's F64, and the line written again,
+byte for byte; every one must match, as many as the MANIFEST's lines.
+
 Then **the reader strips** (`driver/compare_reader_strips.exe`, about 1 s),
 the middle's end-to-end compare for its one written unit, U1+U2
 (docs/MIDDLE.md): every program under `oracles/middle/programs`, read by

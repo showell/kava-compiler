@@ -270,7 +270,10 @@ above (docs/VM.md, lane 2). "Roc" is read at the box's Roc checkout.
 | `U64.times`, `U64.max`, `U64.to_f64` | checked (past 63 bits refused); the larger; the nearest double | Inspect.roc, ValueRules.roc |
 | `U32.to_f64`, `U8.to_u64` | exact | ValueRules.roc, Inspect.roc |
 | `I64.to_u32_wrap` | the low 32 bits | ValueRules.roc |
-| `F64.minus`, `F64.max`, `F64.sqrt`, `F64.pow`, `F64.rem_by` | IEEE; max is `if a > b then a else b` (a NaN gives the second); sqrt of a negative crashes; pow the platform's (vm-numbers 1 holds it); rem_by the dividend's sign (fmod) | Inspect.roc, ValueRules.roc |
+| `F64.minus`, `F64.max`, `F64.sqrt`, `F64.pow`, `F64.rem_by` | IEEE; max is `if a > b then a else b` (a NaN gives the second); sqrt of a negative crashes; pow Roc's own (below); rem_by the dividend's sign (fmod) | Inspect.roc, ValueRules.roc |
+| `F64.sin`, `F64.cos`, `F64.tan`, `F64.atan`, `F64.pow` | Roc's own binary64 algorithms (src/builtins/float_math/: fdlibm's pow and atan, musl's sin, cos, tan and their argument reduction), ported exactly in lib/float_math.ml; the C library's differ in the last bit on some inputs, and pow(-1, y) for a huge even y is infinity, Roc's answer, where JavaScript's is 1 (docs/VM.md, lane 3) | BuiltinRules.roc, Canvas.roc, ValueRules.roc (`power`) |
+| `F64.abs` | the sign bit cleared (-0 is 0) | BuiltinRules.roc |
+| `F64.to_f32_wrap`, `F32.to_f64` | the nearest single, ties to even, infinity past its range; exact back (Math.fround) | BuiltinRules.roc |
 | `F64.floor_to_i64_try`, `F64.floor_to_u64_try` | the floor, then `to_i64_try` / `to_u64_try`: `Err(OutOfRange)` for NaN, the infinities and outside the type; from 2^62 out the port crashes past 63 bits | ValueRules.roc, Inspect.roc |
 
 ## Try: `Roc.Rtry`
