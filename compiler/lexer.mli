@@ -18,8 +18,10 @@ type token_kind = Number of float * spelling | Text of string | Name of string |
    compared, as Roc's kinds hold none; a number by IEEE equality. *)
 val token_kind_is_eq : token_kind -> token_kind -> bool
 
-(* A token: its kind, where it starts, and the break before it. *)
-type token = { kind : token_kind; position : source_position; before : break }
+(* A token: its kind, where it starts, the break before it, and the byte
+   offset just past its last byte (a template head's or middle's `${`
+   included; End's is the text's length). *)
+type token = { kind : token_kind; position : source_position; before : break; end_offset : int }
 
 type fault = { why : string; position : source_position }
 

@@ -36,7 +36,9 @@ let token_kind_is_eq (a : token_kind) (b : token_kind) : bool =
   | End, End -> true
   | (Number _ | Text _ | Name _ | Punct _ | Template_whole _ | Template_head _ | Template_middle _ | Template_tail _ | End), _ -> false
 
-type token = { kind : token_kind; position : source_position; before : break }
+(* [end_offset] is the byte offset just past the token's last byte, where
+   the scan went on from: for a template head or middle, past its `${`. *)
+type token = { kind : token_kind; position : source_position; before : break; end_offset : int }
 
 type fault = { why : string; position : source_position }
 
@@ -117,9 +119,11 @@ let add_escape (out : Buffer.t) (src : string) (scanner : scan) (at : int) : (in
   | '\000' -> Error (fault_at scanner "a string that never ends")
   | c -> add_char c
 
-let with_placed_token (scanner : scan) ~(kind : token_kind) ~(position : source_position) : scan =
-  let token = { kind; position; before = scanner.before } in
-  { scanner with tokens = token :: scanner.tokens; before = Same_line }
+(* The scan with one more token, which ends at byte [stop]: the scan goes
+   on from there, so a token's end and the scan's next byte are one number. *)
+let with_placed_token (scanner : scan) ~(kind : token_kind) ~(position : source_position) ~(stop : int) : scan =
+  let token = { kind; position; before = scanner.before; end_offset = stop } in
+  { scanner with at = stop; tokens = token :: scanner.tokens; before = Same_line }
 
 (* A template's piece, from [scanner.at] (just past its backquote or its
    `}`) to its closing backquote or its next `${`. [start] is where the
@@ -148,13 +152,14 @@ let scan_template (src : string) (scanner : scan) (start : scan) (piece : piece)
       | Middle, true -> Template_tail text
       | Middle, false -> Template_middle (text, piece_end)
     in
-    let made = with_placed_token start ~kind ~position:(position_at ~line:start.line ~line_start:start.line_start start.at) in
+    let stop = if closes then i + 1 else i + 2 in
+    let made = with_placed_token start ~kind ~position:(position_at ~line:start.line ~line_start:start.line_start start.at) ~stop in
     let open_templates = if closes then made.open_templates else made.depth :: made.open_templates in
-    Ok { made with at = (if closes then i + 1 else i + 2); line; line_start; open_templates }
+    Ok { made with line; line_start; open_templates }
 
-let with_token (scanner : scan) (kind : token_kind) (from : int) : scan =
+let with_token (scanner : scan) (kind : token_kind) ~(from : int) ~(stop : int) : scan =
   let position = position_at ~line:scanner.line ~line_start:scanner.line_start from in
-  with_placed_token scanner ~kind ~position
+  with_placed_token scanner ~kind ~position ~stop
 
 (* A `}`: the close of the innermost template substitution when it opened
    at this depth (the template's next piece follows), else a punctuator. *)
@@ -164,8 +169,8 @@ let scan_close_brace (src : string) (scanner : scan) : (scan, fault) result =
     let popped = { scanner with open_templates = outer } in
     scan_template src { popped with at = scanner.at + 1 } popped Middle
   | _ ->
-    let made = with_token scanner (Punct "}") scanner.at in
-    Ok { made with at = scanner.at + 1; depth = max 0 (made.depth - 1) }
+    let made = with_token scanner (Punct "}") ~from:scanner.at ~stop:(scanner.at + 1) in
+    Ok { made with depth = max 0 (made.depth - 1) }
 
 (* The source's text from [from] up to [stop]: names, numbers and single
    ASCII characters, so never a cut inside a character. *)
@@ -174,7 +179,7 @@ let text_between (src : string) (from : int) (stop : int) : string = String.sub 
 let scan_name (src : string) (scanner : scan) : scan =
   let rec past_name i = if is_name_part (byte_at src i) then past_name (i + 1) else i in
   let stop = past_name scanner.at in
-  { (with_token scanner (Name (text_between src scanner.at stop)) scanner.at) with at = stop }
+  with_token scanner (Name (text_between src scanner.at stop)) ~from:scanner.at ~stop
 
 (* A hexadecimal number after its `0x`. *)
 let scan_hex (src : string) (scanner : scan) : (scan, fault) result =
@@ -182,7 +187,7 @@ let scan_hex (src : string) (scanner : scan) : (scan, fault) result =
   let rec read i value = match hex_value (byte_at src i) with Some digit -> read (i + 1) ((value *. 16.0) +. float_of_int digit) | None -> (i, value) in
   let stop, value = read digits_start 0.0 in
   if stop = digits_start then Error (fault_at scanner "a hexadecimal number with no digits")
-  else Ok { (with_token scanner (Number (value, Integer)) scanner.at) with at = stop }
+  else Ok (with_token scanner (Number (value, Integer)) ~from:scanner.at ~stop)
 
 (* A number: digits, then a fraction and an exponent, each if present;
    hexadecimal by scan_hex. Octal and binary numbers, separators, BigInts
@@ -214,7 +219,7 @@ let scan_number (src : string) (scanner : scan) : (scan, fault) result =
         let digits = text_between src scanner.at stop in
         let spelled = if first = '.' then "0" ^ digits else digits in
         match F64.from_str spelled with
-        | Ok number -> Ok { (with_token scanner (Number (number, spelling)) scanner.at) with at = stop }
+        | Ok number -> Ok (with_token scanner (Number (number, spelling)) ~from:scanner.at ~stop)
         | Error _ -> Error (fault_at scanner ("a number that does not read: " ^ digits))))
 
 let punctuators : string list = [ ">>>="; "==="; "!=="; "**="; "..."; "<<="; ">>="; ">>>"; "&&="; "||="; "??="; "=>"; "=="; "!="; "<="; ">="; "&&"; "||"; "??"; "?."; "++"; "--"; "+="; "-="; "*="; "/="; "%="; "**"; "<<"; ">>"; "&="; "|="; "^="; "{"; "("; ")"; "["; "]"; ";"; ","; "<"; ">"; "+"; "-"; "*"; "/"; "%"; "!"; "="; "."; ":"; "?"; "&"; "|"; "^"; "~"; "@"; "#" ]
@@ -228,9 +233,9 @@ let scan_punct (src : string) (scanner : scan) : (scan, fault) result =
   in
   match List.find_opt starts_here punctuators with
   | Some punctuator ->
-    let made = with_token scanner (Punct punctuator) at in
+    let made = with_token scanner (Punct punctuator) ~from:at ~stop:(at + String.length punctuator) in
     let depth = if punctuator = "{" then made.depth + 1 else made.depth in
-    Ok { made with at = at + String.length punctuator; depth }
+    Ok { made with depth }
   | None -> Error (fault_at scanner ("a character the language has no use for: " ^ text_between src at (at + 1)))
 
 let scan_string (src : string) (scanner : scan) (quote : char) : (scan, fault) result =
@@ -244,7 +249,7 @@ let scan_string (src : string) (scanner : scan) (quote : char) : (scan, fault) r
   in
   match scan (scanner.at + 1) with
   | Error fault -> Error fault
-  | Ok i -> Ok { (with_token scanner (Text (Buffer.contents out)) scanner.at) with at = i + 1 }
+  | Ok i -> Ok (with_token scanner (Text (Buffer.contents out)) ~from:scanner.at ~stop:(i + 1))
 
 (* One step of the scan, chosen by the byte at [scanner.at] and the one
    after it: a blank or a comment skipped, or one token. *)
@@ -277,7 +282,7 @@ let tokens (text : string) : (token list, fault) result =
   let rec scan (s : scan) =
     if s.at >= String.length text then
       let end_position = position_at ~line:s.line ~line_start:s.line_start s.at in
-      Ok (List.rev ({ kind = End; position = end_position; before = New_line } :: s.tokens))
+      Ok (List.rev ({ kind = End; position = end_position; before = New_line; end_offset = s.at } :: s.tokens))
     else match scan_one text s with Ok next -> scan next | Error fault -> Error fault
   in
   match source_fault text with Some fault -> Error fault | None -> scan start_scan
@@ -291,7 +296,7 @@ let spanned_tokens (text : string) : ((token * int * int) list, fault) result =
   let rec scan (s : scan) spans =
     if s.at >= String.length text then
       let end_position = position_at ~line:s.line ~line_start:s.line_start s.at in
-      let ended = { kind = End; position = end_position; before = New_line } in
+      let ended = { kind = End; position = end_position; before = New_line; end_offset = s.at } in
       Ok (List.rev ((ended, s.at, s.at) :: spans))
     else
       match scan_one text s with

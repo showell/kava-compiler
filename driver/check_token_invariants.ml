@@ -39,7 +39,7 @@
 
    And for every text, faults included: Lexer.spanned_tokens, the middle's
    tokens, gives what Lexer.tokens gives, each token spanned from its own
-   first byte (check_spans).
+   first byte to its end_offset (check_spans).
 
    It prints one line, `token invariants: <inputs> inputs (<faults> lexer
    faults), <tokens> tokens hold`, or the first token that breaks a rule,
@@ -257,8 +257,8 @@ let check_tokens text (tokens : Lexer.token array) =
 (* The spans rule: Lexer.spanned_tokens, which the middle reads
    (compiler/kava_tokens.ml), gives [tokens]' answer: the same fault, or the
    same tokens, field for field (a kind compared with `compare`, so a NaN
-   number is its own equal), each spanned from the byte it starts at, and
-   End's span the text's length, twice. *)
+   number is its own equal), each spanned from the byte it starts at to its
+   end_offset, and End's span the text's length, twice. *)
 let check_spans text (tokens : (Lexer.token list, Lexer.fault) result) =
   match (tokens, Lexer.spanned_tokens text) with
   | Error fault, Error spanned_fault -> if fault <> spanned_fault then broken "spanned_tokens faults with %S, tokens with %S" spanned_fault.why fault.why
@@ -272,6 +272,7 @@ let check_spans text (tokens : (Lexer.token list, Lexer.fault) result) =
         if compare token spanned <> 0 then broken "token %d: tokens gives %s, spanned_tokens %s" index (describe token) (describe spanned);
         let at = byte_offset starts text token.position in
         if start <> at then broken "token %d (%s): its span starts at byte %d, the token at byte %d" index (describe token) start at;
+        if stop <> token.end_offset then broken "token %d (%s): its span ends at byte %d, its end_offset is %d" index (describe token) stop token.end_offset;
         if token.kind = End && stop <> String.length text then broken "End's span ends at byte %d, not the text's length" stop)
       (List.combine lexed spanned)
 

@@ -3,8 +3,8 @@
 This doc holds the design of what kava's middle gives a backend: the
 OCaml types of `Kava_program.read`'s result, the front-end changes they
 need, and the rules that decide each field. The middle is written by hand,
-types first (docs/MIDDLE.md); this is the types. No code of it is written
-yet.
+types first (docs/MIDDLE.md); this is the types. Of its code, only F6's
+first half is written: `end_offset` on `Lexer.token`.
 
 Every citation of a `.roc` file is at roc-js-interpreter 6f8c457c (under
 `kava/roc/`, or `js/roc/`, `x86/roc/` and `wasm/roc/` where named); every
@@ -108,7 +108,9 @@ type function_number = int
    Binary, Unary, Assign, Update, Call, Index, Member, Optional_call,
    Optional_index, Optional_member. The Roc finds both again by scanning
    (KavaTypingOperands.roc:131-205, :296; KavaTypingPatches.roc:241,
-   :311-346). *)
+   :311-346).
+   WRITTEN: `end_offset` on Lexer.token, with its gate. TO DO: the
+   nodes' offsets. *)
 ```
 
 **Gates**, one corpus test each. No printed oracle changes. The

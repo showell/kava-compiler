@@ -292,8 +292,10 @@ let () =
      retired (docs/GATES.md). A tree shows a token's kind and spelling only
      through the node it builds, and never a token's line break before it
      or a template head's or middle's substitution place. Each beside its
-     near miss. *)
-  let token_text ({ kind; position; before } : Lexer.token) =
+     near miss. A token's end_offset is not printed here: gate 3's token
+     invariants hold it to its span on every input, and the end offsets
+     below hold its cases. *)
+  let token_text ({ kind; position; before; end_offset = _ } : Lexer.token) =
     let place_text (place : Lexer.source_position) = Printf.sprintf "%d:%d" place.line place.column in
     let kind_text =
       match kind with
@@ -344,5 +346,16 @@ let () =
   check_tokens "a keyword is a name" "let" "Name let at 1:1 newline, End at 1:4 newline";
   check_tokens "a fault's position" "a 'b" "fault 1:3 a string that never ends";
   check_tokens "a closed string" "a 'b'" "Name a at 1:1 newline, Text b at 1:3, End at 1:6 newline";
+  (* Each token's end_offset, the byte just past it; a gap's blanks and
+     comments are no token's. *)
+  let check_end_offsets name text expected =
+    let actual = match Lexer.tokens text with Ok tokens -> List.map (fun (token : Lexer.token) -> token.end_offset) tokens | Error _ -> [] in
+    check (Printf.sprintf "end offsets: %s (%S gave %s)" name text (String.concat " " (List.map string_of_int actual))) (actual = expected)
+  in
+  check_end_offsets "a name, a punctuator, a number" "ab >>>= 0x1F" [ 2; 7; 12; 12 ];
+  check_end_offsets "a string's escapes count as written" "'a\\tb' x" [ 6; 8; 8 ];
+  check_end_offsets "a comment after a token is not its" "a /* c */ b // d" [ 1; 11; 16 ];
+  check_end_offsets "a template's head and middle end past their ${" "`a${b}c${d}e`" [ 4; 5; 9; 10; 13; 13 ];
+  check_end_offsets "End's is the text's length, after trailing spaces" "a  " [ 1; 3 ];
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1
