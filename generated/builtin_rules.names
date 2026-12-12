@@ -122,12 +122,12 @@
 5079 length roc-read 424 read 439
 5119 count roc-binder 444
 5237 length roc-read 424 read 448
-5254 value generated-binder 1795
-5263 value generated-read 1795
+5254 value generated-binder 1979
+5263 value generated-read 1979
 5292 values roc-var-binder 451 version 451
 5324 count roc-read 444 read 454
 5340 i roc-var-binder 455 version 455
-5359 loop_1 generated-binder 1796
+5359 loop_1 generated-binder 1980
 5366 i roc-var-binder 455 version 461
 5368 values roc-var-binder 451 version 461
 5393 i roc-var-read 455 version 461 read 459
@@ -139,11 +139,11 @@
 5502 i roc-var-read 455 version 461 read 474
 5517 i roc-var-binder 455 version 476
 5523 i roc-var-read 455 version 461 read 479
-5537 loop_1 generated-read 1796
+5537 loop_1 generated-read 1980
 5545 i roc-var-read 455 version 476
 5549 values roc-var-read 451 version 463
 5573 values roc-var-read 451 version 461 read 483
-5586 loop_1 generated-read 1796
+5586 loop_1 generated-read 1980
 5593 i roc-var-read 455 version 455
 5595 values roc-var-read 451 version 451
 5941 min_max module-value BuiltinRules.min_max
@@ -367,14 +367,14 @@
 11623 x roc-binder 1162
 11639 x roc-read 1162 read 1165
 11646 site roc-read 904 read 1167
-11681 evaluated_1 generated-binder 1802
+11681 evaluated_1 generated-binder 1986
 11696 number_argument module-value BuiltinRules.number_argument
 11713 arguments roc-read 903 read 1174
-11736 evaluated_2 generated-binder 1803
+11736 evaluated_2 generated-binder 1987
 11751 number_argument module-value BuiltinRules.number_argument
 11768 arguments roc-read 903 read 1178
-11788 evaluated_1 generated-read 1802
-11801 evaluated_2 generated-read 1803
+11788 evaluated_1 generated-read 1986
+11801 evaluated_2 generated-read 1987
 11829 x roc-binder 1184
 11839 y roc-binder 1186
 11860 machine roc-read 901 read 1189
@@ -435,14 +435,14 @@
 13262 bytes roc-var-read 1308 version 1315 read 1341
 13367 bytes roc-var-read 1308 version 1315 read 1345
 13484 code roc-read 1322 read 1350
-13499 value generated-binder 1804
-13508 value generated-read 1804
+13499 value generated-binder 1988
+13508 value generated-read 1988
 13555 ok roc-var-read 1310 version 1315 read 1357
 13588 ok roc-var-read 1310 version 1312 read 1361
 13616 machine roc-read 901 read 1366
 13755 bytes roc-var-read 1308 version 1312 read 1373
-13771 value generated-binder 1805
-13780 value generated-read 1805
+13771 value generated-binder 1989
+13780 value generated-read 1989
 13896 Value_rules.fault_got module-value ValueRules.fault_got
 13919 machine roc-read 901 read 1381
 13997 Value_rules.line_note module-value ValueRules.line_note
@@ -480,8 +480,8 @@
 15143 array_from_values module-value BuiltinRules.array_from_values
 15162 machine roc-read 901 read 1515
 15279 arguments roc-read 903 read 1519
-15299 value generated-binder 1806
-15308 value generated-read 1806
+15299 value generated-binder 1990
+15308 value generated-read 1990
 15355 listed roc-read 1512 read 1523
 15373 values roc-binder 1527
 15386 Value_rules.alloc module-value ValueRules.alloc
@@ -603,16 +603,16 @@
 20341 number roc-read 2010 read 2040
 20380 made' roc-var-binder 2042 every-version
 20388 ref stdlib Stdlib.ref
-20398 evaluated_7 generated-binder 1810
-20507 evaluated_8 generated-binder 1811
+20398 evaluated_7 generated-binder 1994
+20507 evaluated_8 generated-binder 1995
 20664 console roc-read 1732 read 2051
 20749 math_object roc-read 1826 read 2060
 20840 object_ roc-read 1883 read 2069
 20927 string roc-read 1914 read 2078
 21012 array roc-read 1979 read 2087
 21097 number roc-read 2010 read 2096
-21154 evaluated_7 generated-read 1810
-21167 evaluated_8 generated-read 1811
+21154 evaluated_7 generated-read 1994
+21167 evaluated_8 generated-read 1995
 21358 native roc-binder 2119
 21378 timer_builtin roc-binder 2136
 21395 Value_rules.alloc module-value ValueRules.alloc
@@ -673,7 +673,7 @@
 23423 g roc-binder 2317
 23442 g roc-read 2317 read 2321
 23452 name roc-read 2306 read 2323
-23470 value generated-binder 1812
-23479 value generated-read 1812
+23470 value generated-binder 1996
+23479 value generated-read 1996
 23599 s roc-var-read 1708 version 2257 read 2332
 23640 values roc-read 2297 read 2335

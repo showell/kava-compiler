@@ -158,6 +158,8 @@ let optional_number (arguments : Heap.value Rlist.t) ~position:(position) ~defau
 | Ok (_) -> ((raise (Fault (Unsupported (("unsupported: " ^ (name) ^ " of anything but a number there")))))))
 
 (* port-suspect 4 long-function: 92 lines (Roc line 133) *)
+
+(* port-suspect 2 record-as-named-arguments: 1 callers, every one a literal; reads every field; suggested: effect_of paint ~arguments ~cells (Roc line 133) *)
 let effect_of (paint : Heap.paint) (({ arguments = arguments; cells = cells; _ } : given) : given) : (effect_, effect_of_error) result =
 (match ((match paint with
 | Heap.Background -> (Background ((color_at (arguments) ~position:(0) ~name:("background"))))
@@ -254,6 +256,7 @@ let evaluated_2 = (F64.minus ((turtle : turtle).y) ((F64.times (distance) (cos))
 ({ x = evaluated_1; y = evaluated_2 } : went_argument))))
 end
 
+(* port-suspect 2 record-as-named-arguments: 1 callers, every one a literal; reads every field; suggested: moved turtle ~move ~arguments (Roc line 344) *)
 let moved (turtle : turtle) (({ move = move; arguments = arguments; _ } : moved_argument) : moved_argument) : (moved, effect_of_error) result =
 (match ((match move with
 | Heap.Forward -> (begin

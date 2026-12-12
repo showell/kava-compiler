@@ -3,6 +3,10 @@
 
 open Roc
 
+type cell_environment = 
+(* port-suspect 2 anonymous-record-type: named for the record Cell's Environment holds (Roc line 167) *)
+{ code : int; boxes : int Rlist.t }
+
 type value = Number of float | Text of Rstr.t | Boolean of bool | Null | Undefined | Reference of int
 
 type held_standing = 
@@ -39,7 +43,7 @@ type entry = { ordinal : int; held : held }
 
 type table = { entries : entry Rlist.t; places : (Rstr.t, int) Rdict.t; size : int; next_ordinal : int }
 
-type cell = Object of property Rlist.t | Instance of class_ * property Rlist.t | Array of value Rlist.t | Fun of closure | Builtin of native * property Rlist.t | Namespace of Rstr.t * property Rlist.t | Timer_handle of int | Failure of error_name * Rstr.t | Map_of of table Rlist.t | Set_of of table Rlist.t | Iteration of iterator_place | Unready_variable | Variable of value | Environment of { code : int; boxes : int Rlist.t } | Freed of free
+type cell = Object of property Rlist.t | Instance of class_ * property Rlist.t | Array of value Rlist.t | Fun of closure | Builtin of native * property Rlist.t | Namespace of Rstr.t * property Rlist.t | Timer_handle of int | Failure of error_name * Rstr.t | Map_of of table Rlist.t | Set_of of table Rlist.t | Iteration of iterator_place | Unready_variable | Variable of value | Environment of cell_environment | Freed of free
 
 type allocated = { cells : cell Rlist.t; free : free; id : int }
 
@@ -362,7 +366,7 @@ let has_property (properties : property Rlist.t) (key : Rstr.t) : bool =
 (Rlist.any (properties) ((fun found ->
 (Rstr.is_eq ((found : property).key) (key)))))
 
-(* port-suspect 2 record-as-named-arguments: 2 callers, not all literals; reads every field; suggested: instance_property cells ~class ~properties ~key (Roc line 543) *)
+(* port-suspect 2 record-as-named-arguments: 3 callers, not all literals; reads every field; suggested: instance_property cells ~class ~properties ~key (Roc line 543) *)
 let instance_property (cells : cell Rlist.t) (({ class_ = 
 (* port-suspect 1 keyword-rename: class is an OCaml keyword (Roc line 543) *)
 class_; properties = properties; key = key; _ } : instance_read) : instance_read) : (value, entry_value_error) result =

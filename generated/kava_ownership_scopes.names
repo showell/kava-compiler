@@ -1,9 +1,9 @@
 2049 or_fault module-value KavaOwnershipScopes.or_fault
-2072 value generated-binder 1398
-2081 value generated-read 1398
-2095 error generated-binder 1399
+2072 value generated-binder 1582
+2081 value generated-read 1582
+2095 error generated-binder 1583
 2104 raise stdlib Stdlib.raise
-2117 error generated-read 1399
+2117 error generated-read 1583
 2129 shared_hold module-value KavaOwnershipScopes.shared_hold
 2142 name roc-binder 24
 2197 name roc-read 24 read 27
@@ -146,10 +146,10 @@
 7860 known roc-read 205 read 225
 7869 flow' roc-var-read 109 version 125 read 226
 7906 flow' roc-var-read 109 version 111 read 232
-7922 value generated-binder 1395
-7934 value generated-read 1395
-7958 error generated-binder 1396
-7973 error generated-read 1396
+7922 value generated-binder 1579
+7934 value generated-read 1579
+7958 error generated-binder 1580
+7973 error generated-read 1580
 7985 parameter_index module-value KavaOwnershipScopes.parameter_index
 8002 definition roc-binder 792
 8052 number roc-binder 793
@@ -175,8 +175,8 @@
 8989 index roc-binder 878
 9022 hops roc-read 877 read 882
 9043 index roc-read 878 read 886
-9090 value generated-binder 1397
-9099 value generated-read 1397
+9090 value generated-binder 1581
+9099 value generated-read 1581
 9170 parameters_tracked module-value KavaOwnershipScopes.parameters_tracked
 9272 function_ roc-binder 567
 9314 path roc-binder 568

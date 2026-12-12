@@ -57,6 +57,16 @@ type timer_named_result =
 (* port-suspect 2 anonymous-union-type: named for the union timer_named takes as result (Roc line 330) *)
 int option
 
+let rec queue_on_click_is_eq (a : queue_on_click) (b : queue_on_click) =
+match (a, b) with
+| Handler (x1), Handler (y1) -> with_click_handler_argument_is_eq x1 y1
+| No_handler, No_handler -> true
+| _ -> false
+
+and with_click_handler_argument_is_eq (a : with_click_handler_argument) (b : with_click_handler_argument) =
+( = ) a.handler b.handler
+&& Equality.token_place_is_eq a.site b.site
+
 let at_start : queue = ({ clock = 0.0; pending_events = Rlist.empty; made = 0; firing = Idle; on_click = No_handler; on_collect = No_handler } : queue)
 
 let callback_limit : int = 100000
@@ -69,7 +79,7 @@ let evaluated_2 = (U64.to_f64 (Canvas.frames_per_second)) in
 let frame_due (number : int) : float =
 (F64.times ((frame_time (number))) (1000.0))
 
-(* port-suspect 2 record-as-named-arguments: 1 callers, every one a literal; reads every field; suggested: with_event events ~due ~site ~happening (Roc line 99) *)
+(* port-suspect 2 record-as-named-arguments: 6 callers, not all literals; reads every field; suggested: with_event events ~due ~site ~happening (Roc line 99) *)
 let with_event (events : queue) (({ due = due; site = site; happening = happening; _ } : with_event_argument) : with_event_argument) : queue =
 begin
 let ({ clock = clock; pending_events = pending_events; made = made; firing = firing; on_click = on_click; on_collect = on_collect; _ } : queue) = events in

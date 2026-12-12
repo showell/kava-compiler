@@ -5,16 +5,16 @@
 454 id roc-binder 323
 492 count roc-read 322 read 326
 512 ids roc-read 321 read 329
-537 evaluated_1 generated-binder 1239
+537 evaluated_1 generated-binder 1423
 656 ids roc-read 321 read 338
 662 count roc-read 322 read 340
 670 id roc-read 323 read 341
-683 value generated-binder 1238
-692 value generated-read 1238
-788 evaluated_2 generated-binder 1240
+683 value generated-binder 1422
+692 value generated-read 1422
+788 evaluated_2 generated-binder 1424
 813 count roc-read 322 read 347
-837 evaluated_1 generated-read 1239
-858 evaluated_2 generated-read 1240
+837 evaluated_1 generated-read 1423
+858 evaluated_2 generated-read 1424
 925 ids roc-read 321 read 355
 931 id roc-read 323 read 357
 956 count roc-read 322 read 360
@@ -161,8 +161,8 @@
 3984 id roc-binder 81
 4095 waiting roc-var-read 62 version 78 read 87
 4206 waiting roc-var-read 62 version 78 read 93
-4237 value generated-binder 1229
-4246 value generated-read 1229
+4237 value generated-binder 1413
+4246 value generated-read 1413
 4334 waiting roc-var-read 62 version 78 read 99
 4350 waiting roc-var-read 62 version 78 read 103
 4468 waiting roc-var-read 62 version 78 read 108
@@ -171,8 +171,8 @@
 4568 marks roc-var-read 54 version 78 read 123
 4682 marks roc-var-read 54 version 78 read 128
 4690 id roc-read 81 read 130
-4713 value generated-binder 1230
-4722 value generated-read 1230
+4713 value generated-binder 1414
+4722 value generated-read 1414
 4799 waiting roc-var-read 62 version 99 read 135
 4811 with_references_of module-value Collector.with_references_of
 4832 waiting roc-var-read 62 version 99 read 139
@@ -194,7 +194,7 @@
 5214 ref stdlib Stdlib.ref
 5229 at roc-var-binder 184 version 184
 5235 count roc-read 173 read 185
-5253 loop_1 generated-binder 1233
+5253 loop_1 generated-binder 1417
 5260 at roc-var-binder 184 version 190
 5281 at roc-var-read 184 version 190 read 188
 5306 at roc-var-binder 184 version 192
@@ -207,16 +207,16 @@
 5654 cells' roc-var-read 178 version 190 read 224
 5663 at roc-var-read 184 version 192 read 226
 5681 free roc-var-read 180 version 190 read 229
-5697 value generated-binder 1234
-5706 value generated-read 1234
+5697 value generated-binder 1418
+5706 value generated-read 1418
 5777 free roc-var-read 180 version 190 read 233
 5799 at roc-var-read 184 version 192 read 237
-5899 loop_1 generated-read 1233
+5899 loop_1 generated-read 1417
 5907 at roc-var-read 184 version 192
 5935 cells' roc-var-read 178 version 190 read 246
 5951 free roc-var-read 180 version 190 read 248
 5965 live roc-var-read 182 version 190 read 250
-5986 loop_1 generated-read 1233
+5986 loop_1 generated-read 1417
 5993 at roc-var-read 184 version 184
 6005 reached_count module-value Collector.reached_count
 6020 marks roc-binder 261

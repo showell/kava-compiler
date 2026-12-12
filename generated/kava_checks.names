@@ -16,8 +16,8 @@
 2445 text roc-read 180 read 190
 2460 why roc-binder 231
 2652 out roc-var-read 183 version 186 read 239
-2683 value generated-binder 1364
-2692 value generated-read 1364
+2683 value generated-binder 1548
+2692 value generated-read 1548
 2724 why roc-read 231 read 243
 2739 handed_over module-value KavaChecks.handed_over
 2752 handing roc-binder 67

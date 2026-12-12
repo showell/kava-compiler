@@ -106,12 +106,12 @@
 5459 local roc-read 416 read 432
 5474 Kava_state.one_line module-value KavaState.one_line
 5495 reader roc-read 280 read 436
-5509 evaluated_1 generated-binder 1402
+5509 evaluated_1 generated-binder 1586
 5535 at roc-var-read 305 version 319 read 440
-5551 evaluated_2 generated-binder 1403
+5551 evaluated_2 generated-binder 1587
 5660 closing roc-read 403 read 444
-5688 evaluated_1 generated-read 1402
-5708 evaluated_2 generated-read 1403
+5688 evaluated_1 generated-read 1586
+5708 evaluated_2 generated-read 1587
 5771 pieces roc-var-read 296 version 319 read 446
 5877 pieces roc-var-read 296 version 319 read 450
 5888 space roc-read 328 read 454
@@ -266,8 +266,8 @@
 11831 costing roc-read 951 read 961
 11866 returns roc-binder 964
 11983 closed roc-read 949 read 970
-12027 value generated-binder 1407
-12036 value generated-read 1407
+12027 value generated-binder 1591
+12036 value generated-read 1591
 12075 claimed roc-binder 975
 12086 cost_claims_of module-value KavaReaderFunctions.cost_claims_of
 12102 costing roc-read 951 read 978
@@ -322,19 +322,19 @@
 13871 entry roc-read 1127 read 1162
 13910 exits roc-read 1136 read 1166
 13950 costing roc-read 951 read 1174
-13990 tried_1 generated-binder 1408
+13990 tried_1 generated-binder 1592
 14001 result_kept_apart module-value KavaReaderFunctions.result_kept_apart
 14020 framed roc-read 1112 read 1181
 14029 stretch roc-read 954 read 1182
-14046 tried_1 generated-read 1408
+14046 tried_1 generated-read 1592
 14080 Kava_state.with_edits module-value KavaState.with_edits
 14103 framed roc-read 1112 read 1187
 14158 entered roc-read 1145 read 1192
-14227 tried_2 generated-binder 1409
+14227 tried_2 generated-binder 1593
 14238 result_kept_apart module-value KavaReaderFunctions.result_kept_apart
 14257 framed roc-read 1112 read 1198
 14266 stretch roc-read 954 read 1199
-14279 tried_2 generated-read 1409
+14279 tried_2 generated-read 1593
 14292 edits roc-binder 1201
 14315 entered roc-read 1145 read 1204
 14326 exit_edits module-value KavaReaderFunctions.exit_edits

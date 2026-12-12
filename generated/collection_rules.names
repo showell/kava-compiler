@@ -80,7 +80,7 @@
 3471 next roc-read 514 read 522
 3484 going roc-var-binder 523 every-version
 3492 ref stdlib Stdlib.ref
-3514 loop_1 generated-binder 1776
+3514 loop_1 generated-binder 1960
 3521 place roc-var-binder 521 version 527
 3534 going roc-var-read 523 version 527 read 526
 3566 step roc-binder 531
@@ -111,11 +111,11 @@
 4111 values roc-var-read 519 version 553 read 587
 4120 pair roc-read 571 read 589
 4169 going roc-var-read 523 version 527 read 597
-4196 loop_1 generated-read 1776
+4196 loop_1 generated-read 1960
 4204 place roc-var-read 521 version 542
 4237 machine' roc-var-read 517 version 527 read 602
 4257 values roc-var-read 519 version 527 read 604
-4298 loop_1 generated-read 1776
+4298 loop_1 generated-read 1960
 4305 place roc-var-read 521 version 521
 4320 walk_length module-value CollectionRules.walk_length
 4333 cells roc-binder 445
@@ -187,16 +187,16 @@
 6365 cells roc-read 834 read 845
 6373 id roc-read 841 read 846
 6397 items roc-binder 850
-6419 evaluated_1 generated-binder 1787
+6419 evaluated_1 generated-binder 1971
 6538 items roc-read 850 read 858
-6558 value generated-binder 1785
-6567 value generated-read 1785
-6609 evaluated_2 generated-binder 1788
+6558 value generated-binder 1969
+6567 value generated-read 1969
+6609 evaluated_2 generated-binder 1972
 6728 items roc-read 850 read 866
-6748 value generated-binder 1786
-6757 value generated-read 1786
-6804 evaluated_1 generated-read 1787
-6825 evaluated_2 generated-read 1788
+6748 value generated-binder 1970
+6757 value generated-read 1970
+6804 evaluated_1 generated-read 1971
+6825 evaluated_2 generated-read 1972
 6880 properties roc-binder 873
 6912 properties roc-binder 873
 6945 Heap.property_value module-value Heap.property_value
@@ -221,8 +221,8 @@
 7827 placed roc-read 655 read 656
 7935 given roc-binder 663
 8050 arguments roc-read 620 read 667
-8070 value generated-binder 1779
-8079 value generated-read 1779
+8070 value generated-binder 1963
+8079 value generated-read 1963
 8122 Value_rules.is_nullish module-value ValueRules.is_nullish
 8146 given roc-read 663 read 673
 8179 made roc-read 627 read 678
@@ -268,8 +268,8 @@
 9280 Value_rules.text_of module-value ValueRules.text_of
 9303 machine' roc-var-read 714 version 719 read 788
 9343 each roc-read 717 read 790
-9358 value generated-binder 1780
-9367 value generated-read 1780
+9358 value generated-binder 1964
+9367 value generated-read 1964
 9387 Value_rules.type_of module-value ValueRules.type_of
 9410 machine' roc-var-read 714 version 719 read 795
 9450 each roc-read 717 read 797
@@ -288,8 +288,8 @@
 9963 site roc-binder 930
 10023 key roc-binder 934
 10136 arguments roc-read 929 read 938
-10156 value generated-binder 1791
-10165 value generated-read 1791
+10156 value generated-binder 1975
+10165 value generated-read 1975
 10211 collection roc-read 927 read 943
 10223 name roc-read 928 read 944
 10278 table roc-binder 954
@@ -307,8 +307,8 @@
 10525 found roc-read 965 read 984
 10601 value roc-binder 993
 10714 arguments roc-read 929 read 997
-10738 value generated-binder 1792
-10747 value generated-read 1792
+10738 value generated-binder 1976
+10747 value generated-read 1976
 10802 machine roc-read 924 read 1005
 10825 Heap.with_entry module-value Heap.with_entry
 10843 machine roc-read 924 read 1011

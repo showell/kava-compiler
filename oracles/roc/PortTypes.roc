@@ -9,7 +9,7 @@ app [main!] {
 # with, so one run types them all: kava's middle (as kava/roc/Kava.roc
 # reaches it), the tree printer, and the VM's values and compiler with this
 # repository's bytecode printer (BytecodeLines.roc), and the VM's value
-# rules and machine (V3, V4). It is never built or
+# rules and machine (V3, V4), and its instructions and loop (V5: Vm). It is never built or
 # run; scripts/transpile.shale copies this folder to its scratch folder,
 # its header's paths made to reach the roc-js-interpreter checkout it reads,
 # and runs roc-types on the copy.
@@ -28,6 +28,7 @@ import js.Parser
 import js.StringRules
 import js.TokenLines
 import js.ValueRules
+import js.Vm
 import kava.KavaOutput
 import kava.KavaOwnership
 import kava.KavaOwnershipExpects

@@ -1,9 +1,9 @@
 2750 or_fault module-value Canvas.or_fault
-2773 value generated-binder 1225
-2782 value generated-read 1225
-2796 error generated-binder 1226
+2773 value generated-binder 1409
+2782 value generated-read 1409
+2796 error generated-binder 1410
 2805 raise stdlib Stdlib.raise
-2818 error generated-read 1226
+2818 error generated-read 1410
 2830 run_limits module-value Canvas.run_limits
 2931 frame_limits module-value Canvas.frame_limits
 3033 frames_per_second module-value Canvas.frames_per_second
@@ -13,8 +13,8 @@
 3272 position roc-binder 656
 3403 given roc-read 655 read 660
 3411 position roc-read 656 read 662
-3430 value generated-binder 1208
-3439 value generated-read 1208
+3430 value generated-binder 1392
+3439 value generated-read 1392
 3547 is_color_byte module-value Canvas.is_color_byte
 3562 byte roc-binder 826
 3599 byte roc-read 826 read 831
@@ -103,7 +103,7 @@
 5996 i roc-var-binder 585 version 585
 6011 ok roc-var-binder 587 every-version
 6016 ref stdlib Stdlib.ref
-6038 loop_1 generated-binder 1206
+6038 loop_1 generated-binder 1390
 6045 i roc-var-binder 585 version 593
 6065 i roc-var-read 585 version 593 read 591
 6069 count roc-read 579 read 592
@@ -116,13 +116,13 @@
 6228 ok roc-var-read 587 version 593 read 619
 6255 i roc-var-binder 585 version 622
 6261 i roc-var-read 585 version 593 read 625
-6275 loop_1 generated-read 1206
+6275 loop_1 generated-read 1390
 6283 i roc-var-read 585 version 622
 6303 ok roc-var-read 587 version 593 read 628
 6319 got roc-var-read 583 version 593 read 633
 6341 raise stdlib Stdlib.raise
 6388 call roc-read 580 read 642
-6439 loop_1 generated-read 1206
+6439 loop_1 generated-read 1390
 6446 i roc-var-read 585 version 585
 6457 optional_number module-value Canvas.optional_number
 6474 arguments roc-binder 690
@@ -136,307 +136,307 @@
 6708 default roc-read 693 read 717
 6731 raise stdlib Stdlib.raise
 6778 name roc-read 694 read 727
-6892 effect_of module-value Canvas.effect_of
-6903 paint roc-binder 224
-6939 arguments roc-binder 226
-6958 cells roc-binder 227
-7040 paint roc-read 224 read 229
-7086 color_at module-value Canvas.color_at
-7096 arguments roc-read 226 read 240
-7168 color_at module-value Canvas.color_at
-7178 arguments roc-read 226 read 256
-7272 evaluated_1 generated-binder 1183
-7287 color_at module-value Canvas.color_at
-7297 arguments roc-read 226 read 279
-7347 evaluated_2 generated-binder 1184
-7362 optional_number module-value Canvas.optional_number
-7379 arguments roc-read 226 read 290
-7458 evaluated_1 generated-read 1183
-7479 evaluated_2 generated-read 1184
-7554 n roc-binder 309
-7559 numbers_given module-value Canvas.numbers_given
-7574 arguments roc-read 226 read 313
-7636 evaluated_1 generated-binder 1185
-7651 at module-value Canvas.at
-7655 n roc-read 309 read 328
-7670 evaluated_2 generated-binder 1186
-7685 at module-value Canvas.at
-7689 n roc-read 309 read 333
-7704 evaluated_3 generated-binder 1187
-7719 at module-value Canvas.at
-7723 n roc-read 309 read 338
-7738 evaluated_4 generated-binder 1188
-7753 at module-value Canvas.at
-7757 n roc-read 309 read 343
-7781 evaluated_1 generated-read 1185
-7799 evaluated_2 generated-read 1186
-7817 evaluated_3 generated-read 1187
-7835 evaluated_4 generated-read 1188
-7882 n roc-binder 350
-7887 numbers_given module-value Canvas.numbers_given
-7902 arguments roc-read 226 read 354
-7960 evaluated_1 generated-binder 1189
-7975 at module-value Canvas.at
-7979 n roc-read 350 read 369
-7994 evaluated_2 generated-binder 1190
-8009 at module-value Canvas.at
-8013 n roc-read 350 read 374
-8028 evaluated_3 generated-binder 1191
-8043 at module-value Canvas.at
-8047 n roc-read 350 read 379
-8062 evaluated_4 generated-binder 1192
-8077 at module-value Canvas.at
-8081 n roc-read 350 read 384
-8104 evaluated_1 generated-read 1189
-8121 evaluated_2 generated-read 1190
-8138 evaluated_3 generated-read 1191
-8155 evaluated_4 generated-read 1192
-8204 n roc-binder 391
-8209 numbers_given module-value Canvas.numbers_given
-8224 arguments roc-read 226 read 395
-8281 evaluated_1 generated-binder 1193
-8296 at module-value Canvas.at
-8300 n roc-read 391 read 410
-8315 evaluated_2 generated-binder 1194
-8330 at module-value Canvas.at
-8334 n roc-read 391 read 415
-8349 evaluated_3 generated-binder 1195
-8364 at module-value Canvas.at
-8368 n roc-read 391 read 420
-8393 evaluated_1 generated-read 1193
-8410 evaluated_2 generated-read 1194
-8427 evaluated_3 generated-read 1195
-8477 n roc-binder 427
-8482 numbers_given module-value Canvas.numbers_given
-8497 arguments roc-read 226 read 431
-8560 evaluated_1 generated-binder 1196
-8575 at module-value Canvas.at
-8579 n roc-read 427 read 446
-8594 evaluated_2 generated-binder 1197
-8609 at module-value Canvas.at
-8613 n roc-read 427 read 451
-8628 evaluated_3 generated-binder 1198
-8643 at module-value Canvas.at
-8647 n roc-read 427 read 456
-8662 evaluated_4 generated-binder 1199
-8677 at module-value Canvas.at
-8681 n roc-read 427 read 461
-8707 evaluated_1 generated-read 1196
-8724 evaluated_2 generated-read 1197
-8742 evaluated_3 generated-read 1198
-8760 evaluated_4 generated-read 1199
-8810 corners module-value Canvas.corners
-8819 cells roc-read 227 read 472
-8827 arguments roc-read 226 read 473
-8868 words roc-binder 479
-8897 arguments roc-read 226 read 483
-8931 text roc-binder 489
-8942 text roc-read 489 read 490
-8967 number roc-binder 494
-8981 Number_text.number_text module-value NumberText.text_for
-9006 number roc-read 494 read 497
-9026 raise stdlib Stdlib.raise
-9149 n roc-binder 508
-9154 numbers_given module-value Canvas.numbers_given
-9188 arguments roc-read 226 read 514
-9259 evaluated_2 generated-binder 1200
-9274 at module-value Canvas.at
-9278 n roc-read 508 read 533
-9293 evaluated_3 generated-binder 1201
-9308 at module-value Canvas.at
-9312 n roc-read 508 read 538
-9327 evaluated_4 generated-binder 1202
-9342 optional_number module-value Canvas.optional_number
-9359 arguments roc-read 226 read 544
-9435 words roc-read 479 read 529
-9446 evaluated_2 generated-read 1200
-9463 evaluated_3 generated-read 1201
-9483 evaluated_4 generated-read 1202
-9511 value generated-binder 1203
-9523 value generated-read 1203
-9547 error generated-binder 1204
-9562 error generated-read 1204
-9574 normal_heading module-value Canvas.normal_heading
-9590 degrees roc-binder 1341
-9629 degrees roc-read 1341 read 1343
-9678 degrees roc-read 1341 read 1348
-9705 direction module-value Canvas.direction
-9716 heading roc-binder 1363
-9770 heading roc-read 1363 read 1366
-9871 heading roc-read 1363 read 1377
-9973 heading roc-read 1363 read 1388
-10077 heading roc-read 1363 read 1399
-10175 radians roc-binder 1411
-10210 heading roc-read 1363 read 1414
-10258 evaluated_1 generated-binder 1221
-10282 radians roc-read 1411 read 1421
-10299 evaluated_2 generated-binder 1222
-10323 radians roc-read 1411 read 1426
-10345 evaluated_1 generated-read 1221
-10364 evaluated_2 generated-read 1222
-10416 went module-value Canvas.went
-10422 turtle roc-binder 1274
-10603 to_ roc-binder 1275
-10644 drawn roc-binder 1279
-10660 turtle roc-read 1274 read 1283
-10708 turtle roc-read 1274 read 1296
-10734 turtle roc-read 1274 read 1301
-10760 to_ roc-read 1275 read 1306
-10790 to_ roc-read 1275 read 1311
-10853 turtle roc-read 1274 read 1320
-10871 to_ roc-read 1275 read 1324
-10900 to_ roc-read 1275 read 1329
-10944 drawn roc-read 1279 read 1332
-10970 walked module-value Canvas.walked
-10978 turtle roc-binder 1225
-10996 distance roc-binder 1226
-11043 sin roc-binder 1231
-11054 cos roc-binder 1232
-11086 direction module-value Canvas.direction
-11098 turtle roc-read 1225 read 1237
-11120 went module-value Canvas.went
-11126 turtle roc-read 1225 read 1241
-11140 evaluated_1 generated-binder 1217
-11166 turtle roc-read 1225 read 1247
-11199 distance roc-read 1226 read 1250
-11210 sin roc-read 1231 read 1251
-11225 evaluated_2 generated-binder 1218
-11252 turtle roc-read 1225 read 1256
-11285 distance roc-read 1226 read 1259
-11296 cos roc-read 1232 read 1260
-11314 evaluated_1 generated-read 1217
-11331 evaluated_2 generated-read 1218
-11374 moved module-value Canvas.moved
-11381 turtle roc-binder 1060
-11409 move roc-binder 1062
-11427 arguments roc-binder 1063
-11529 move roc-read 1062 read 1065
-11568 n roc-binder 1072
-11573 numbers_given module-value Canvas.numbers_given
-11588 arguments roc-read 1063 read 1076
-11643 walked module-value Canvas.walked
-11651 turtle roc-read 1060 read 1087
-11661 at module-value Canvas.at
-11665 n roc-read 1072 read 1090
-11706 n roc-binder 1097
-11711 numbers_given module-value Canvas.numbers_given
-11726 arguments roc-read 1063 read 1101
-11778 walked module-value Canvas.walked
-11786 turtle roc-read 1060 read 1112
-11809 at module-value Canvas.at
-11813 n roc-read 1097 read 1116
-11856 n roc-binder 1123
-11861 numbers_given module-value Canvas.numbers_given
-11876 arguments roc-read 1063 read 1127
-11930 heading roc-binder 1135
-11941 normal_heading module-value Canvas.normal_heading
-11969 turtle roc-read 1060 read 1141
-11988 at module-value Canvas.at
-11992 n roc-read 1123 read 1145
-12023 turtle roc-read 1060 read 1153
-12046 heading roc-read 1135 read 1155
-12130 turtle roc-read 1060 read 1166
-12226 turtle roc-read 1060 read 1179
-12314 n roc-binder 1189
-12319 numbers_given module-value Canvas.numbers_given
-12334 arguments roc-read 1063 read 1193
-12382 went module-value Canvas.went
-12388 turtle roc-read 1060 read 1204
-12402 evaluated_1 generated-binder 1211
-12417 at module-value Canvas.at
-12421 n roc-read 1189 read 1209
-12436 evaluated_2 generated-binder 1212
-12451 at module-value Canvas.at
-12455 n roc-read 1189 read 1214
-12473 evaluated_1 generated-read 1211
-12490 evaluated_2 generated-read 1212
-12536 value generated-binder 1213
-12548 value generated-read 1213
-12572 error generated-binder 1214
-12587 error generated-read 1214
-12599 escaped module-value Canvas.escaped
-12608 text roc-binder 1613
-12644 bytes roc-var-binder 1616 every-version
-12652 ref stdlib Stdlib.ref
-12700 text roc-read 1613 read 1622
-12713 byte roc-binder 1619
-12742 byte roc-read 1619 read 1628
-12777 bytes roc-var-read 1616 version 1624 read 1632
-12977 bytes roc-var-read 1616 version 1624 read 1638
-13049 byte roc-read 1619 read 1645
-13084 bytes roc-var-read 1616 version 1632 read 1649
-13284 bytes roc-var-read 1616 version 1632 read 1655
-13347 bytes roc-var-read 1616 version 1649 read 1662
-13452 bytes roc-var-read 1616 version 1649 read 1666
-13460 byte roc-read 1619 read 1668
-13596 bytes roc-var-read 1616 version 1618 read 1672
-13612 value generated-binder 1224
-13621 value generated-read 1224
-13720 number_words module-value Canvas.number_words
-13734 values roc-binder 1595
-13798 values roc-read 1595 read 1600
-13807 Number_text.number_text module-value NumberText.text_for
-13846 line_of module-value Canvas.line_of
-13935 effect_ roc-binder 1436
-13972 effect_ roc-read 1436 read 1438
-13992 text roc-binder 1442
-14014 escaped module-value Canvas.escaped
-14023 text roc-read 1442 read 1447
-14047 color roc-binder 1451
-14076 color roc-read 1451 read 1454
-14093 color roc-binder 1458
-14116 color roc-read 1458 read 1461
-14168 color roc-binder 1470
-14183 width roc-binder 1471
-14213 number_words module-value Canvas.number_words
-14244 width roc-read 1471 read 1477
-14265 color roc-read 1470 read 1479
-14316 x1 roc-binder 1488
-14325 y1 roc-binder 1489
-14334 x2 roc-binder 1490
-14343 y2 roc-binder 1491
-14368 number_words module-value Canvas.number_words
-14399 x1 roc-read 1488 read 1497
-14403 y1 roc-read 1489 read 1498
-14407 x2 roc-read 1490 read 1499
-14411 y2 roc-read 1491 read 1500
-14435 x roc-binder 1505
-14442 y roc-binder 1506
-14449 w roc-binder 1507
-14456 h roc-binder 1508
-14480 number_words module-value Canvas.number_words
-14511 x roc-read 1505 read 1514
-14514 y roc-read 1506 read 1515
-14517 w roc-read 1507 read 1516
-14520 h roc-read 1508 read 1517
-14545 x roc-binder 1522
-14552 y roc-binder 1523
-14559 r roc-binder 1524
-14585 number_words module-value Canvas.number_words
-14616 x roc-read 1522 read 1530
-14619 y roc-read 1523 read 1531
-14622 r roc-read 1524 read 1532
-14648 x roc-binder 1537
-14655 y roc-binder 1538
-14663 rx roc-binder 1539
-14672 ry roc-binder 1540
-14700 number_words module-value Canvas.number_words
-14731 x roc-read 1537 read 1546
-14734 y roc-read 1538 read 1547
-14737 rx roc-read 1539 read 1548
-14741 ry roc-read 1540 read 1549
-14763 coordinates roc-binder 1553
-14796 number_words module-value Canvas.number_words
-14810 coordinates roc-read 1553 read 1558
-14844 text roc-binder 1563
-14854 x roc-binder 1564
-14861 y roc-binder 1565
-14871 size roc-binder 1566
-14895 place roc-binder 1570
-14904 number_words module-value Canvas.number_words
-14935 x roc-read 1564 read 1574
-14938 y roc-read 1565 read 1575
-14941 size roc-read 1566 read 1576
-14966 place roc-read 1570 read 1579
-14983 escaped module-value Canvas.escaped
-14992 text roc-read 1563 read 1583
+7052 effect_of module-value Canvas.effect_of
+7063 paint roc-binder 224
+7099 arguments roc-binder 226
+7118 cells roc-binder 227
+7200 paint roc-read 224 read 229
+7246 color_at module-value Canvas.color_at
+7256 arguments roc-read 226 read 240
+7328 color_at module-value Canvas.color_at
+7338 arguments roc-read 226 read 256
+7432 evaluated_1 generated-binder 1367
+7447 color_at module-value Canvas.color_at
+7457 arguments roc-read 226 read 279
+7507 evaluated_2 generated-binder 1368
+7522 optional_number module-value Canvas.optional_number
+7539 arguments roc-read 226 read 290
+7618 evaluated_1 generated-read 1367
+7639 evaluated_2 generated-read 1368
+7714 n roc-binder 309
+7719 numbers_given module-value Canvas.numbers_given
+7734 arguments roc-read 226 read 313
+7796 evaluated_1 generated-binder 1369
+7811 at module-value Canvas.at
+7815 n roc-read 309 read 328
+7830 evaluated_2 generated-binder 1370
+7845 at module-value Canvas.at
+7849 n roc-read 309 read 333
+7864 evaluated_3 generated-binder 1371
+7879 at module-value Canvas.at
+7883 n roc-read 309 read 338
+7898 evaluated_4 generated-binder 1372
+7913 at module-value Canvas.at
+7917 n roc-read 309 read 343
+7941 evaluated_1 generated-read 1369
+7959 evaluated_2 generated-read 1370
+7977 evaluated_3 generated-read 1371
+7995 evaluated_4 generated-read 1372
+8042 n roc-binder 350
+8047 numbers_given module-value Canvas.numbers_given
+8062 arguments roc-read 226 read 354
+8120 evaluated_1 generated-binder 1373
+8135 at module-value Canvas.at
+8139 n roc-read 350 read 369
+8154 evaluated_2 generated-binder 1374
+8169 at module-value Canvas.at
+8173 n roc-read 350 read 374
+8188 evaluated_3 generated-binder 1375
+8203 at module-value Canvas.at
+8207 n roc-read 350 read 379
+8222 evaluated_4 generated-binder 1376
+8237 at module-value Canvas.at
+8241 n roc-read 350 read 384
+8264 evaluated_1 generated-read 1373
+8281 evaluated_2 generated-read 1374
+8298 evaluated_3 generated-read 1375
+8315 evaluated_4 generated-read 1376
+8364 n roc-binder 391
+8369 numbers_given module-value Canvas.numbers_given
+8384 arguments roc-read 226 read 395
+8441 evaluated_1 generated-binder 1377
+8456 at module-value Canvas.at
+8460 n roc-read 391 read 410
+8475 evaluated_2 generated-binder 1378
+8490 at module-value Canvas.at
+8494 n roc-read 391 read 415
+8509 evaluated_3 generated-binder 1379
+8524 at module-value Canvas.at
+8528 n roc-read 391 read 420
+8553 evaluated_1 generated-read 1377
+8570 evaluated_2 generated-read 1378
+8587 evaluated_3 generated-read 1379
+8637 n roc-binder 427
+8642 numbers_given module-value Canvas.numbers_given
+8657 arguments roc-read 226 read 431
+8720 evaluated_1 generated-binder 1380
+8735 at module-value Canvas.at
+8739 n roc-read 427 read 446
+8754 evaluated_2 generated-binder 1381
+8769 at module-value Canvas.at
+8773 n roc-read 427 read 451
+8788 evaluated_3 generated-binder 1382
+8803 at module-value Canvas.at
+8807 n roc-read 427 read 456
+8822 evaluated_4 generated-binder 1383
+8837 at module-value Canvas.at
+8841 n roc-read 427 read 461
+8867 evaluated_1 generated-read 1380
+8884 evaluated_2 generated-read 1381
+8902 evaluated_3 generated-read 1382
+8920 evaluated_4 generated-read 1383
+8970 corners module-value Canvas.corners
+8979 cells roc-read 227 read 472
+8987 arguments roc-read 226 read 473
+9028 words roc-binder 479
+9057 arguments roc-read 226 read 483
+9091 text roc-binder 489
+9102 text roc-read 489 read 490
+9127 number roc-binder 494
+9141 Number_text.number_text module-value NumberText.text_for
+9166 number roc-read 494 read 497
+9186 raise stdlib Stdlib.raise
+9309 n roc-binder 508
+9314 numbers_given module-value Canvas.numbers_given
+9348 arguments roc-read 226 read 514
+9419 evaluated_2 generated-binder 1384
+9434 at module-value Canvas.at
+9438 n roc-read 508 read 533
+9453 evaluated_3 generated-binder 1385
+9468 at module-value Canvas.at
+9472 n roc-read 508 read 538
+9487 evaluated_4 generated-binder 1386
+9502 optional_number module-value Canvas.optional_number
+9519 arguments roc-read 226 read 544
+9595 words roc-read 479 read 529
+9606 evaluated_2 generated-read 1384
+9623 evaluated_3 generated-read 1385
+9643 evaluated_4 generated-read 1386
+9671 value generated-binder 1387
+9683 value generated-read 1387
+9707 error generated-binder 1388
+9722 error generated-read 1388
+9734 normal_heading module-value Canvas.normal_heading
+9750 degrees roc-binder 1341
+9789 degrees roc-read 1341 read 1343
+9838 degrees roc-read 1341 read 1348
+9865 direction module-value Canvas.direction
+9876 heading roc-binder 1363
+9930 heading roc-read 1363 read 1366
+10031 heading roc-read 1363 read 1377
+10133 heading roc-read 1363 read 1388
+10237 heading roc-read 1363 read 1399
+10335 radians roc-binder 1411
+10370 heading roc-read 1363 read 1414
+10418 evaluated_1 generated-binder 1405
+10442 radians roc-read 1411 read 1421
+10459 evaluated_2 generated-binder 1406
+10483 radians roc-read 1411 read 1426
+10505 evaluated_1 generated-read 1405
+10524 evaluated_2 generated-read 1406
+10576 went module-value Canvas.went
+10582 turtle roc-binder 1274
+10763 to_ roc-binder 1275
+10804 drawn roc-binder 1279
+10820 turtle roc-read 1274 read 1283
+10868 turtle roc-read 1274 read 1296
+10894 turtle roc-read 1274 read 1301
+10920 to_ roc-read 1275 read 1306
+10950 to_ roc-read 1275 read 1311
+11013 turtle roc-read 1274 read 1320
+11031 to_ roc-read 1275 read 1324
+11060 to_ roc-read 1275 read 1329
+11104 drawn roc-read 1279 read 1332
+11130 walked module-value Canvas.walked
+11138 turtle roc-binder 1225
+11156 distance roc-binder 1226
+11203 sin roc-binder 1231
+11214 cos roc-binder 1232
+11246 direction module-value Canvas.direction
+11258 turtle roc-read 1225 read 1237
+11280 went module-value Canvas.went
+11286 turtle roc-read 1225 read 1241
+11300 evaluated_1 generated-binder 1401
+11326 turtle roc-read 1225 read 1247
+11359 distance roc-read 1226 read 1250
+11370 sin roc-read 1231 read 1251
+11385 evaluated_2 generated-binder 1402
+11412 turtle roc-read 1225 read 1256
+11445 distance roc-read 1226 read 1259
+11456 cos roc-read 1232 read 1260
+11474 evaluated_1 generated-read 1401
+11491 evaluated_2 generated-read 1402
+11689 moved module-value Canvas.moved
+11696 turtle roc-binder 1060
+11724 move roc-binder 1062
+11742 arguments roc-binder 1063
+11844 move roc-read 1062 read 1065
+11883 n roc-binder 1072
+11888 numbers_given module-value Canvas.numbers_given
+11903 arguments roc-read 1063 read 1076
+11958 walked module-value Canvas.walked
+11966 turtle roc-read 1060 read 1087
+11976 at module-value Canvas.at
+11980 n roc-read 1072 read 1090
+12021 n roc-binder 1097
+12026 numbers_given module-value Canvas.numbers_given
+12041 arguments roc-read 1063 read 1101
+12093 walked module-value Canvas.walked
+12101 turtle roc-read 1060 read 1112
+12124 at module-value Canvas.at
+12128 n roc-read 1097 read 1116
+12171 n roc-binder 1123
+12176 numbers_given module-value Canvas.numbers_given
+12191 arguments roc-read 1063 read 1127
+12245 heading roc-binder 1135
+12256 normal_heading module-value Canvas.normal_heading
+12284 turtle roc-read 1060 read 1141
+12303 at module-value Canvas.at
+12307 n roc-read 1123 read 1145
+12338 turtle roc-read 1060 read 1153
+12361 heading roc-read 1135 read 1155
+12445 turtle roc-read 1060 read 1166
+12541 turtle roc-read 1060 read 1179
+12629 n roc-binder 1189
+12634 numbers_given module-value Canvas.numbers_given
+12649 arguments roc-read 1063 read 1193
+12697 went module-value Canvas.went
+12703 turtle roc-read 1060 read 1204
+12717 evaluated_1 generated-binder 1395
+12732 at module-value Canvas.at
+12736 n roc-read 1189 read 1209
+12751 evaluated_2 generated-binder 1396
+12766 at module-value Canvas.at
+12770 n roc-read 1189 read 1214
+12788 evaluated_1 generated-read 1395
+12805 evaluated_2 generated-read 1396
+12851 value generated-binder 1397
+12863 value generated-read 1397
+12887 error generated-binder 1398
+12902 error generated-read 1398
+12914 escaped module-value Canvas.escaped
+12923 text roc-binder 1613
+12959 bytes roc-var-binder 1616 every-version
+12967 ref stdlib Stdlib.ref
+13015 text roc-read 1613 read 1622
+13028 byte roc-binder 1619
+13057 byte roc-read 1619 read 1628
+13092 bytes roc-var-read 1616 version 1624 read 1632
+13292 bytes roc-var-read 1616 version 1624 read 1638
+13364 byte roc-read 1619 read 1645
+13399 bytes roc-var-read 1616 version 1632 read 1649
+13599 bytes roc-var-read 1616 version 1632 read 1655
+13662 bytes roc-var-read 1616 version 1649 read 1662
+13767 bytes roc-var-read 1616 version 1649 read 1666
+13775 byte roc-read 1619 read 1668
+13911 bytes roc-var-read 1616 version 1618 read 1672
+13927 value generated-binder 1408
+13936 value generated-read 1408
+14035 number_words module-value Canvas.number_words
+14049 values roc-binder 1595
+14113 values roc-read 1595 read 1600
+14122 Number_text.number_text module-value NumberText.text_for
+14161 line_of module-value Canvas.line_of
+14250 effect_ roc-binder 1436
+14287 effect_ roc-read 1436 read 1438
+14307 text roc-binder 1442
+14329 escaped module-value Canvas.escaped
+14338 text roc-read 1442 read 1447
+14362 color roc-binder 1451
+14391 color roc-read 1451 read 1454
+14408 color roc-binder 1458
+14431 color roc-read 1458 read 1461
+14483 color roc-binder 1470
+14498 width roc-binder 1471
+14528 number_words module-value Canvas.number_words
+14559 width roc-read 1471 read 1477
+14580 color roc-read 1470 read 1479
+14631 x1 roc-binder 1488
+14640 y1 roc-binder 1489
+14649 x2 roc-binder 1490
+14658 y2 roc-binder 1491
+14683 number_words module-value Canvas.number_words
+14714 x1 roc-read 1488 read 1497
+14718 y1 roc-read 1489 read 1498
+14722 x2 roc-read 1490 read 1499
+14726 y2 roc-read 1491 read 1500
+14750 x roc-binder 1505
+14757 y roc-binder 1506
+14764 w roc-binder 1507
+14771 h roc-binder 1508
+14795 number_words module-value Canvas.number_words
+14826 x roc-read 1505 read 1514
+14829 y roc-read 1506 read 1515
+14832 w roc-read 1507 read 1516
+14835 h roc-read 1508 read 1517
+14860 x roc-binder 1522
+14867 y roc-binder 1523
+14874 r roc-binder 1524
+14900 number_words module-value Canvas.number_words
+14931 x roc-read 1522 read 1530
+14934 y roc-read 1523 read 1531
+14937 r roc-read 1524 read 1532
+14963 x roc-binder 1537
+14970 y roc-binder 1538
+14978 rx roc-binder 1539
+14987 ry roc-binder 1540
+15015 number_words module-value Canvas.number_words
+15046 x roc-read 1537 read 1546
+15049 y roc-read 1538 read 1547
+15052 rx roc-read 1539 read 1548
+15056 ry roc-read 1540 read 1549
+15078 coordinates roc-binder 1553
+15111 number_words module-value Canvas.number_words
+15125 coordinates roc-read 1553 read 1558
+15159 text roc-binder 1563
+15169 x roc-binder 1564
+15176 y roc-binder 1565
+15186 size roc-binder 1566
+15210 place roc-binder 1570
+15219 number_words module-value Canvas.number_words
+15250 x roc-read 1564 read 1574
+15253 y roc-read 1565 read 1575
+15256 size roc-read 1566 read 1576
+15281 place roc-read 1570 read 1579
+15298 escaped module-value Canvas.escaped
+15307 text roc-read 1563 read 1583

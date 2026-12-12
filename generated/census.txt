@@ -1,6 +1,7 @@
 # The shape census of this run's layers (transpiler/census.ml), ranked;
 # written by scripts/transpile.shale. For the improvement lane.
-170 findings
+199 findings
+3	duplicate-shape	Canvas.run_limits_argument and Vm.Limits: the same record
 3	duplicate-shape	KavaOwnershipNames.name_assigned_argument and Compile.name_read_argument: the same record
 3	duplicate-shape	KavaOwnershipWalk.expression_walked_arguments_at_callee and Compile.call_compiled_argument: the same record
 3	duplicate-shape	Edits.order_of_result and Inspect.properties_in_key_order_after_before_same: the same union
@@ -22,6 +23,7 @@
 2	same-types-other-names	Edits.Edit and KavaReaderFunctions.exit_edits_argument
 2	same-types-other-names	Edits.Edit and Lexer.Fault
 2	same-types-other-names	Edits.Cut and KavaReaderClaims.Carrying
+2	same-types-other-names	Heap.cell_environment and Collector.Waiting
 2	same-types-other-names	Heap.Property and ValueRules.ConversionAsked
 2	same-types-other-names	Heap.Property and BuiltinRules.globals_name_value
 2	same-types-other-names	Heap.Allocated and Collector.Swept
@@ -66,6 +68,7 @@
 2	same-types-other-names	KavaChecks.Failure and KavaChecks.handed_over_argument
 2	same-types-other-names	KavaState.Stretch and KavaOwnershipTypes.Variable
 2	same-types-other-names	KavaState.Stretch and StringRules.sliced_text_argument
+2	same-types-other-names	KavaState.Stretch and Vm.Limits
 2	same-types-other-names	KavaState.Stretch and Lexer.TokenPlace
 2	same-types-other-names	KavaState.LoopBody and Compile.capture_slot_argument
 2	same-types-other-names	KavaState.state_carried and KavaState.state_drafted
@@ -75,21 +78,36 @@
 2	same-types-other-names	KavaState.state_drafted and KavaReaderGrammar.declared_field_argument
 2	same-types-other-names	KavaState.state_typed_names and KavaTypingAliases.Written
 2	same-types-other-names	KavaOwnershipTypes.Variable and StringRules.sliced_text_argument
+2	same-types-other-names	KavaOwnershipTypes.Variable and Vm.Limits
 2	same-types-other-names	KavaOwnershipTypes.Variable and Lexer.TokenPlace
 2	same-types-other-names	KavaOwnershipHolds.change_met_argument and ClassDesugaring.MemberRead
 2	same-types-other-names	KavaOwnershipHolds.visiting_of_argument and KavaOwnershipHandlings.parameter_of_argument
 2	same-types-other-names	KavaReaderFunctions.exit_edits_argument and Lexer.Fault
 2	same-types-other-names	KavaOwnershipWalk.expression_walked_at_given_operator_target and Compile.Assignment
 2	same-types-other-names	ValueRules.Throw and Events.with_click_handler_argument
+2	same-types-other-names	ValueRules.Throw and Instructions.stored_argument
 2	same-types-other-names	ValueRules.ConversionAsked and BuiltinRules.globals_name_value
 2	same-types-other-names	ValueRules.missing_property_argument and Compile.name_write_argument
+2	same-types-other-names	ValueRules.missing_property_argument and Instructions.template_joined_argument
+2	same-types-other-names	ValueRules.missing_property_argument and Vm.spread_called!_argument
 2	same-types-other-names	ValueRules.missing_property_argument and Parser.template_rest_argument
 2	same-types-other-names	Bytecode.Named and Bytecode.CallSite
 2	same-types-other-names	Compile.Capture and Machine.Frame
 2	same-types-other-names	Compile.with_hidden_slots_result and Compile.breakable_entered_result
+2	same-types-other-names	Compile.name_write_argument and Instructions.template_joined_argument
+2	same-types-other-names	Compile.name_write_argument and Vm.spread_called!_argument
 2	same-types-other-names	Compile.name_write_argument and Parser.template_rest_argument
+2	same-types-other-names	Events.with_click_handler_argument and Instructions.stored_argument
 2	same-types-other-names	Machine.Placed and Machine.collected_result
+2	same-types-other-names	Machine.Placed and Instructions.Received
+2	same-types-other-names	Machine.collected_result and Instructions.Received
+2	same-types-other-names	Instructions.template_joined_argument and Vm.spread_called!_argument
+2	same-types-other-names	Instructions.template_joined_argument and Parser.template_rest_argument
+2	same-types-other-names	StringRules.sliced_text_argument and Vm.Limits
 2	same-types-other-names	StringRules.sliced_text_argument and Lexer.TokenPlace
+2	same-types-other-names	Vm.Limits and Lexer.TokenPlace
+2	same-types-other-names	Vm.spread_called!_argument and Parser.template_rest_argument
+2	same-types-other-names	Vm.call_function!_argument and Vm.merge_sorted!_argument
 2	loose-fields	Ast.PropertyPattern holds Ast.Parameter's fields (default, pattern) flat
 2	loose-fields	Ast.FunctionDefinition holds Compile.name_write_argument's fields (at, name) flat
 2	loose-fields	Ast.FunctionDefinition holds Parser.Parameters's fields (binding, names) flat
@@ -155,6 +173,7 @@
 2	loose-fields	Bytecode.Assigned holds Bytecode.Named's fields (at, name, slot) flat
 2	loose-fields	Bytecode.Assigned holds Bytecode.Declaration's fields (at, slot) flat
 2	loose-fields	Bytecode.Assigned holds Compile.name_write_argument's fields (at, name) flat
+2	loose-fields	Bytecode.CallSite holds Vm.spread_called!_argument's fields (at, written) flat
 2	loose-fields	Compile.Breakable holds Compile.breakable_entered_argument's fields (kind, labels) flat
 2	loose-fields	Compile.Capture holds KavaOwnershipTypes.Variable's fields (index, scope) flat
 2	loose-fields	Compile.capture_slot_argument holds KavaOwnershipTypes.Variable's fields (index, scope) flat
@@ -167,6 +186,16 @@
 2	loose-fields	Events.Event holds Events.is_sooner_argument's fields (due, order) flat
 2	loose-fields	Events.timer_requested_result holds ValueRules.Got's fields (machine, value) flat
 2	loose-fields	Machine.Machine holds Canvas.run_limits_argument's fields (effects, steps) flat
+2	loose-fields	Machine.Machine holds Vm.Limits's fields (effects, steps) flat
+2	loose-fields	Instructions.constructed_argument holds KavaOwnershipHolds.visiting_of_argument's fields (callee, count) flat
+2	loose-fields	Instructions.timer_set_argument holds Vm.array_from!_argument's fields (arguments, calling) flat
+2	loose-fields	Vm.Settings holds Canvas.run_limits_argument's fields (effects, steps) flat
+2	loose-fields	Vm.Settings holds Vm.Limits's fields (effects, steps) flat
+2	loose-fields	Vm.ArrayCall holds Compile.name_write_argument's fields (at, name) flat
+2	loose-fields	Vm.ArrayCall holds Vm.collection_walk!_argument's fields (at, count, id, result_at) flat
+2	loose-fields	Vm.V8Sort holds Vm.Session's fields (machine, program) flat
+2	loose-fields	Vm.spread_method_called!_argument holds Compile.name_write_argument's fields (at, name) flat
+2	loose-fields	Vm.spread_method_called!_argument holds Vm.spread_called!_argument's fields (at, written) flat
 2	loose-fields	ClassDesugaring.ClassDeclaration holds Compile.name_write_argument's fields (at, name) flat
 2	loose-fields	KavaTokens.Spanned holds Lexer.TokenPlace's fields (column, line) flat
 2	loose-fields	Parser.Signature holds Compile.name_write_argument's fields (at, name) flat

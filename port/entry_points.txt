@@ -171,3 +171,11 @@ Machine.with_slot
 StringRules.text_method
 Canvas.normal_heading
 Canvas.direction
+Vm.run!
+Vm.start!
+Vm.tick!
+Vm.with_click
+Vm.waits
+Vm.standing
+Vm.cell_count
+Vm.in_use_count

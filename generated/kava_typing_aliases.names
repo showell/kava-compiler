@@ -88,29 +88,29 @@
 3518 name roc-read 667 read 809
 3554 name roc-read 667 read 811
 3649 inner roc-binder 819
-3671 tried_1 generated-binder 1430
+3671 tried_1 generated-binder 1614
 3682 expansion module-value KavaTypingAliases.expansion
 3693 inner roc-read 819 read 827
 3701 expanding roc-read 661 read 828
 3720 item roc-binder 823
-3727 tried_1 generated-read 1430
+3727 tried_1 generated-read 1614
 3760 item roc-read 823 read 833
 3793 fields roc-binder 836
-3816 tried_2 generated-binder 1431
+3816 tried_2 generated-binder 1615
 3827 expanded_fields module-value KavaTypingAliases.expanded_fields
 3844 fields roc-read 836 read 844
 3853 expanding roc-read 661 read 845
 3872 expanded roc-binder 840
-3883 tried_2 generated-read 1431
+3883 tried_2 generated-read 1615
 3917 expanded roc-read 840 read 850
 3953 key roc-binder 853
 3958 value roc-binder 854
-3980 tried_3 generated-binder 1432
+3980 tried_3 generated-binder 1616
 3991 expansion module-value KavaTypingAliases.expansion
 4002 value roc-read 854 read 862
 4010 expanding roc-read 661 read 863
 4029 found roc-binder 858
-4037 tried_3 generated-read 1432
+4037 tried_3 generated-read 1616
 4070 key roc-read 853 read 868
 4075 found roc-read 858 read 869
 4100 shape roc-read 660 read 874
@@ -126,18 +126,18 @@
 4566 expansion module-value KavaTypingAliases.expansion
 4577 field roc-read 904 read 913
 4585 expanding roc-read 896 read 914
-4605 value generated-binder 1433
-4614 value generated-read 1433
-4628 error generated-binder 1434
+4605 value generated-binder 1617
+4614 value generated-read 1617
+4628 error generated-binder 1618
 4637 raise stdlib Stdlib.raise
-4664 error generated-read 1434
+4664 error generated-read 1618
 4676 fields' roc-var-read 899 version 906 read 915
 4783 fields' roc-var-read 899 version 906 read 919
 4794 field_name roc-read 903 read 922
 4806 found roc-read 909 read 923
 4830 fields' roc-var-read 899 version 901 read 926
-4861 value generated-binder 1435
-4870 value generated-read 1435
+4861 value generated-binder 1619
+4870 value generated-read 1619
 4940 scanned_in module-value KavaTypingAliases.scanned_in
 4952 tokens roc-binder 233
 5203 depth roc-var-binder 236 every-version
@@ -173,11 +173,11 @@
 6022 Kava_types.shape_at module-value KavaTypes.shape_at
 6043 tokens roc-read 233 read 310
 6064 at roc-var-read 238 version 253 read 312
-6083 value generated-binder 1424
-6092 value generated-read 1424
-6106 error generated-binder 1425
+6083 value generated-binder 1608
+6092 value generated-read 1608
+6106 error generated-binder 1609
 6115 raise stdlib Stdlib.raise
-6142 error generated-read 1425
+6142 error generated-read 1609
 6158 refused roc-binder 315
 6173 index roc-binder 318
 6179 why roc-binder 319
@@ -266,8 +266,8 @@
 10280 why roc-read 616 read 622
 10318 aliases roc-var-read 523 version 525 read 627
 10337 starts roc-var-read 242 version 253 read 629
-10380 value generated-binder 1426
-10389 value generated-read 1426
+10380 value generated-binder 1610
+10389 value generated-read 1610
 10404 resolved_in module-value KavaTypingAliases.resolved_in
 10417 shape roc-binder 938
 10444 aliases roc-binder 939
@@ -308,12 +308,12 @@
 11295 name roc-binder 1045
 11303 Kava_state.one_line module-value KavaState.one_line
 11324 reader roc-read 1041 read 1048
-11338 evaluated_1 generated-binder 1439
+11338 evaluated_1 generated-binder 1623
 11364 reader roc-read 1041 read 1054
-11407 evaluated_2 generated-binder 1440
+11407 evaluated_2 generated-binder 1624
 11433 reader roc-read 1041 read 1061
-11483 evaluated_1 generated-read 1439
-11503 evaluated_2 generated-read 1440
+11483 evaluated_1 generated-read 1623
+11503 evaluated_2 generated-read 1624
 11554 reader roc-read 1041 read 1069
 11619 not stdlib Stdlib.not
 11656 reader roc-read 1041 read 1077
@@ -321,12 +321,12 @@
 11755 Kava_state.fault_here module-value KavaState.fault_here
 11778 reader roc-read 1041 read 1091
 11845 name roc-read 1045 read 1094
-11894 tried_1 generated-binder 1441
+11894 tried_1 generated-binder 1625
 11905 Kava_types.shape_at module-value KavaTypes.shape_at
 11927 reader roc-read 1041 read 1103
 11975 reader roc-read 1041 read 1108
 12020 read roc-binder 1097
-12027 tried_1 generated-read 1441
+12027 tried_1 generated-read 1625
 12042 past roc-binder 1112
 12061 read roc-read 1097 read 1116
 12106 cut roc-binder 1120

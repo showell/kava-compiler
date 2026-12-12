@@ -1,9 +1,9 @@
 2299 or_fault module-value KavaReaderGrammar.or_fault
-2322 value generated-binder 1487
-2331 value generated-read 1487
-2345 error generated-binder 1488
+2322 value generated-binder 1671
+2331 value generated-read 1671
+2345 error generated-binder 1672
 2354 raise stdlib Stdlib.raise
-2367 error generated-read 1488
+2367 error generated-read 1672
 2379 jump module-value KavaReaderGrammar.jump
 2385 reader roc-binder 561
 2443 next roc-binder 565
@@ -54,7 +54,7 @@
 3831 reader roc-binder 35
 3889 reader' roc-var-binder 38 version 38
 3900 reader roc-read 35 read 39
-3919 loop_1 generated-binder 1453
+3919 loop_1 generated-binder 1637
 3926 reader' roc-var-binder 38 version 56
 3943 not stdlib Stdlib.not
 3949 Kava_state.is_punct module-value KavaState.is_punct
@@ -67,10 +67,10 @@
 4123 or_fault module-value KavaReaderGrammar.or_fault
 4134 statement module-value KavaReaderGrammar.statement
 4145 reader' roc-var-read 38 version 56 read 63
-4161 loop_1 generated-read 1453
+4161 loop_1 generated-read 1637
 4169 reader' roc-var-read 38 version 58
 4190 reader' roc-var-read 38 version 56 read 66
-4203 loop_1 generated-read 1453
+4203 loop_1 generated-read 1637
 4210 reader' roc-var-read 38 version 38
 4286 statement module-value KavaReaderGrammar.statement
 4297 reader roc-binder 111
@@ -216,10 +216,10 @@
 8099 or_fault module-value KavaReaderGrammar.or_fault
 8110 Kava_reader_syntax.statement_end module-value KavaReaderSyntax.statement_end
 8144 done_ roc-read 507 read 515
-8170 value generated-binder 1454
-8182 value generated-read 1454
-8206 error generated-binder 1455
-8221 error generated-read 1455
+8170 value generated-binder 1638
+8182 value generated-read 1638
+8206 error generated-binder 1639
+8221 error generated-read 1639
 8233 block module-value KavaReaderGrammar.block
 8240 reader roc-binder 78
 8298 opened roc-binder 82
@@ -455,7 +455,7 @@
 16919 reader roc-read 1607 read 1612
 16934 first roc-var-binder 1613 version 1613
 16944 reader roc-read 1607 read 1616
-16986 loop_1 generated-binder 1461
+16986 loop_1 generated-binder 1645
 16993 reader' roc-var-binder 1611 version 1628
 17008 not stdlib Stdlib.not
 17014 Kava_reader_syntax.is_stopped module-value KavaReaderSyntax.is_stopped
@@ -466,15 +466,15 @@
 17160 term module-value KavaReaderGrammar.term
 17166 reader' roc-var-read 1611 version 1628 read 1635
 17176 stop roc-read 1608 read 1636
-17187 loop_1 generated-read 1461
+17187 loop_1 generated-read 1645
 17195 reader' roc-var-read 1611 version 1630
 17216 reader' roc-var-read 1611 version 1628 read 1639
-17229 loop_1 generated-read 1461
+17229 loop_1 generated-read 1645
 17236 reader' roc-var-read 1611 version 1611
-17254 value generated-binder 1462
-17266 value generated-read 1462
-17290 error generated-binder 1463
-17305 error generated-read 1463
+17254 value generated-binder 1646
+17266 value generated-read 1646
+17290 error generated-binder 1647
+17305 error generated-read 1647
 17377 term module-value KavaReaderGrammar.term
 17383 unrecorded roc-binder 1652
 17415 stop roc-binder 1653
@@ -572,7 +572,7 @@
 20030 reader' roc-var-binder 2191 version 2191
 20042 Kava_state.advance module-value KavaState.advance
 20062 reader roc-read 2188 read 2194
-20083 loop_1 generated-binder 1467
+20083 loop_1 generated-binder 1651
 20090 reader' roc-var-binder 2191 version 2211
 20107 not stdlib Stdlib.not
 20113 Kava_state.is_punct module-value KavaState.is_punct
@@ -597,7 +597,7 @@
 20603 or_fault module-value KavaReaderGrammar.or_fault
 20614 expression module-value KavaReaderGrammar.expression
 20626 reader' roc-var-read 2191 version 2211 read 2249
-20696 loop_1 generated-read 1467
+20696 loop_1 generated-read 1651
 20704 reader' roc-var-read 2191 version 2213
 20729 closed roc-binder 2254
 20739 or_fault module-value KavaReaderGrammar.or_fault
@@ -606,7 +606,7 @@
 20797 Kava_reader_uses.without_pattern_spreads module-value KavaReaderUses.without_pattern_spreads
 20839 closed roc-read 2254 read 2265
 20849 reader roc-read 2188 read 2268
-20886 loop_1 generated-read 1467
+20886 loop_1 generated-read 1651
 20893 reader' roc-var-read 2191 version 2191
 20970 arrow_rest module-value KavaReaderGrammar.arrow_rest
 20982 unheld roc-binder 2983
@@ -969,12 +969,12 @@
 34187 claim roc-binder 4528
 34196 Kava_state.one_line module-value KavaState.one_line
 34217 reader roc-read 4477 read 4531
-34231 evaluated_1 generated-binder 1474
+34231 evaluated_1 generated-binder 1658
 34257 reader roc-read 4477 read 4537
-34300 evaluated_2 generated-binder 1475
+34300 evaluated_2 generated-binder 1659
 34410 past_claim roc-read 4517 read 4542
-34441 evaluated_1 generated-read 1474
-34461 evaluated_2 generated-read 1475
+34441 evaluated_1 generated-read 1658
+34461 evaluated_2 generated-read 1659
 34507 size roc-binder 4545
 34515 old_size module-value KavaReaderGrammar.old_size
 34525 reader roc-read 4477 read 4548
@@ -1020,8 +1020,8 @@
 35816 past roc-read 4627 read 4670
 35871 raise stdlib Stdlib.raise
 35934 raise stdlib Stdlib.raise
-36009 value generated-binder 1476
-36018 value generated-read 1476
+36009 value generated-binder 1660
+36018 value generated-read 1660
 36029 function_body module-value KavaReaderGrammar.function_body
 36044 reader roc-binder 4700
 36072 costing roc-binder 4701
@@ -1103,7 +1103,7 @@
 38983 Kava_state.expect_punct module-value KavaState.expect_punct
 39008 reader roc-read 3250 read 3257
 39033 parameters roc-var-binder 3260 version 3260
-39071 loop_1 generated-binder 1471
+39071 loop_1 generated-binder 1655
 39078 parameters roc-var-binder 3260 version 3278
 39098 not stdlib Stdlib.not
 39104 Kava_state.is_punct module-value KavaState.is_punct
@@ -1212,13 +1212,13 @@
 42185 is_rest roc-read 3416 read 3574
 42201 line roc-read 3487 read 3576
 42215 name_index roc-read 3495 read 3578
-42259 loop_1 generated-read 1471
+42259 loop_1 generated-read 1655
 42267 parameters roc-var-read 3260 version 3560
 42306 or_fault module-value KavaReaderGrammar.or_fault
 42317 Kava_state.expect_punct module-value KavaState.expect_punct
 42343 reader' roc-var-read 3253 version 3278 read 3586
 42371 parameters roc-var-read 3260 version 3278 read 3590
-42420 loop_1 generated-read 1471
+42420 loop_1 generated-read 1655
 42427 parameters roc-var-read 3260 version 3260
 42447 binding module-value KavaReaderGrammar.binding
 42456 reader roc-binder 1288
@@ -1292,7 +1292,7 @@
 44144 reader roc-binder 1455
 44202 reader' roc-var-binder 1458 version 1458
 44213 reader roc-read 1455 read 1459
-44232 loop_1 generated-binder 1459
+44232 loop_1 generated-binder 1643
 44239 reader' roc-var-binder 1458 version 1476
 44256 not stdlib Stdlib.not
 44262 Kava_state.is_punct module-value KavaState.is_punct
@@ -1332,19 +1332,19 @@
 45018 or_fault module-value KavaReaderGrammar.or_fault
 45029 Kava_reader_syntax.skip_comma module-value KavaReaderSyntax.skip_comma
 45060 reader' roc-var-read 1458 version 1545 read 1556
-45082 loop_1 generated-read 1459
+45082 loop_1 generated-read 1643
 45090 reader' roc-var-read 1458 version 1551
 45112 or_fault module-value KavaReaderGrammar.or_fault
 45123 Kava_state.expect_punct module-value KavaState.expect_punct
 45148 reader' roc-var-read 1458 version 1476 read 1561
-45171 loop_1 generated-read 1459
+45171 loop_1 generated-read 1643
 45178 reader' roc-var-read 1458 version 1458
 45255 object_literal module-value KavaReaderGrammar.object_literal
 45271 reader roc-binder 2358
 45329 reader' roc-var-binder 2361 version 2361
 45341 Kava_state.advance module-value KavaState.advance
 45361 reader roc-read 2358 read 2364
-45382 loop_1 generated-binder 1469
+45382 loop_1 generated-binder 1653
 45389 reader' roc-var-binder 2361 version 2381
 45406 not stdlib Stdlib.not
 45412 Kava_state.is_punct module-value KavaState.is_punct
@@ -1416,7 +1416,7 @@
 47329 or_fault module-value KavaReaderGrammar.or_fault
 47340 Kava_reader_syntax.skip_comma module-value KavaReaderSyntax.skip_comma
 47371 reader' roc-var-read 2361 version 2413 read 2560
-47393 loop_1 generated-read 1469
+47393 loop_1 generated-read 1653
 47401 reader' roc-var-read 2361 version 2555
 47426 closed roc-binder 2564
 47436 or_fault module-value KavaReaderGrammar.or_fault
@@ -1425,7 +1425,7 @@
 47494 Kava_reader_uses.without_pattern_spreads module-value KavaReaderUses.without_pattern_spreads
 47536 closed roc-read 2564 read 2575
 47546 reader roc-read 2358 read 2578
-47583 loop_1 generated-read 1469
+47583 loop_1 generated-read 1653
 47590 reader' roc-var-read 2361 version 2361
 47607 parenthesis module-value KavaReaderGrammar.parenthesis
 47620 reader roc-binder 1930
@@ -1459,7 +1459,7 @@
 48527 reader' roc-var-binder 2014 version 2014
 48539 Kava_state.advance module-value KavaState.advance
 48559 reader roc-read 2011 read 2017
-48580 loop_1 generated-binder 1465
+48580 loop_1 generated-binder 1649
 48587 reader' roc-var-binder 2014 version 2034
 48604 not stdlib Stdlib.not
 48610 Kava_state.is_punct module-value KavaState.is_punct
@@ -1492,12 +1492,12 @@
 49374 or_fault module-value KavaReaderGrammar.or_fault
 49385 Kava_reader_syntax.skip_comma module-value KavaReaderSyntax.skip_comma
 49416 reader' roc-var-read 2014 version 2036 read 2090
-49438 loop_1 generated-read 1465
+49438 loop_1 generated-read 1649
 49446 reader' roc-var-read 2014 version 2085
 49468 or_fault module-value KavaReaderGrammar.or_fault
 49479 Kava_state.expect_punct module-value KavaState.expect_punct
 49504 reader' roc-var-read 2014 version 2034 read 2095
-49527 loop_1 generated-read 1465
+49527 loop_1 generated-read 1649
 49534 reader' roc-var-read 2014 version 2014
 49551 lending module-value KavaReaderGrammar.lending
 49560 reader roc-binder 2109
@@ -2162,15 +2162,15 @@
 69515 ended roc-read 4878 read 4908
 69538 ended roc-read 4878 read 4912
 69602 frames roc-binder 4915
-69616 evaluated_1 generated-binder 1481
+69616 evaluated_1 generated-binder 1665
 69649 ended roc-read 4878 read 4922
-69695 evaluated_2 generated-binder 1482
+69695 evaluated_2 generated-binder 1666
 69832 ended roc-read 4878 read 4935
-69875 value generated-binder 1480
-69884 value generated-read 1480
+69875 value generated-binder 1664
+69884 value generated-read 1664
 69918 site roc-read 4884 read 4940
-69943 evaluated_1 generated-read 1481
-69957 evaluated_2 generated-read 1482
+69943 evaluated_1 generated-read 1665
+69957 evaluated_2 generated-read 1666
 69979 ended roc-read 4878 read 4945
 70000 frames roc-read 4915 read 4947
 70103 size_generator module-value KavaReaderGrammar.size_generator
@@ -2184,12 +2184,12 @@
 70270 name roc-binder 6837
 70278 Kava_state.one_line module-value KavaState.one_line
 70299 reader roc-read 6823 read 6840
-70313 evaluated_1 generated-binder 1485
+70313 evaluated_1 generated-binder 1669
 70339 reader roc-read 6823 read 6846
-70382 evaluated_2 generated-binder 1486
+70382 evaluated_2 generated-binder 1670
 70408 reader roc-read 6823 read 6853
-70458 evaluated_1 generated-read 1485
-70478 evaluated_2 generated-read 1486
+70458 evaluated_1 generated-read 1669
+70478 evaluated_2 generated-read 1670
 70529 reader roc-read 6823 read 6861
 70594 not stdlib Stdlib.not
 70617 reader roc-read 6823 read 6869
@@ -2239,7 +2239,7 @@
 72312 or_fault module-value KavaReaderGrammar.or_fault
 72323 Kava_state.expect_punct module-value KavaState.expect_punct
 72348 tested roc-read 775 read 786
-72377 loop_1 generated-binder 1457
+72377 loop_1 generated-binder 1641
 72384 reader' roc-var-binder 782 version 805
 72401 not stdlib Stdlib.not
 72407 Kava_state.is_punct module-value KavaState.is_punct
@@ -2270,12 +2270,12 @@
 73060 or_fault module-value KavaReaderGrammar.or_fault
 73071 statement module-value KavaReaderGrammar.statement
 73082 reader' roc-var-read 782 version 805 read 862
-73106 loop_1 generated-read 1457
+73106 loop_1 generated-read 1641
 73114 reader' roc-var-read 782 version 807
 73136 or_fault module-value KavaReaderGrammar.or_fault
 73147 Kava_state.expect_punct module-value KavaState.expect_punct
 73172 reader' roc-var-read 782 version 805 read 865
-73195 loop_1 generated-read 1457
+73195 loop_1 generated-read 1641
 73202 reader' roc-var-read 782 version 782
 73219 try_statement module-value KavaReaderGrammar.try_statement
 73234 reader roc-binder 682

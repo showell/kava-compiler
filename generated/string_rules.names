@@ -13,8 +13,8 @@
 1680 byte roc-binder 1785
 1792 bytes roc-read 1780 read 1789
 1800 at roc-read 1781 read 1791
-1813 value generated-binder 2054
-1822 value generated-read 2054
+1813 value generated-binder 2340
+1822 value generated-read 2340
 1915 byte roc-read 1785 read 1797
 1955 byte roc-read 1785 read 1801
 1995 byte roc-read 1785 read 1805
@@ -27,7 +27,7 @@
 2225 bytes roc-binder 1645
 2248 text roc-read 1640 read 1648
 2262 from roc-var-binder 1650 version 1650
-2284 loop_1 generated-binder 2048
+2284 loop_1 generated-binder 2334
 2291 from roc-var-binder 1650 version 1668
 2306 ends roc-read 1641 read 1655
 2341 from roc-var-read 1650 version 1668 read 1659
@@ -37,11 +37,11 @@
 2397 from roc-var-read 1650 version 1668 read 1667
 2424 from roc-var-binder 1650 version 1670
 2433 from roc-var-read 1650 version 1668 read 1673
-2450 loop_1 generated-read 2048
+2450 loop_1 generated-read 2334
 2458 from roc-var-read 1650 version 1670
 2480 to_ roc-var-binder 1675 version 1675
 2499 bytes roc-read 1645 read 1678
-2519 loop_2 generated-binder 2049
+2519 loop_2 generated-binder 2335
 2526 to_ roc-var-binder 1675 version 1695
 2540 ends roc-read 1641 read 1683
 2577 to_ roc-var-read 1675 version 1695 read 1687
@@ -51,17 +51,17 @@
 2712 to_ roc-var-read 1675 version 1695 read 1693
 2744 to_ roc-var-binder 1675 version 1697
 2845 to_ roc-var-read 1675 version 1695 read 1700
-2859 loop_2 generated-read 2049
+2859 loop_2 generated-read 2335
 2867 to_ roc-var-read 1675 version 1697
 3010 bytes roc-read 1645 read 1707
 3025 from roc-var-read 1650 version 1668 read 1711
 3132 to_ roc-var-read 1675 version 1695 read 1714
 3138 from roc-var-read 1650 version 1668 read 1715
-3157 value generated-binder 2050
-3166 value generated-read 2050
-3247 loop_2 generated-read 2049
+3157 value generated-binder 2336
+3166 value generated-read 2336
+3247 loop_2 generated-read 2335
 3254 to_ roc-var-read 1675 version 1675
-3263 loop_1 generated-read 2048
+3263 loop_1 generated-read 2334
 3270 from roc-var-read 1650 version 1650
 3284 ascii_trimmed module-value StringRules.ascii_trimmed
 3299 text roc-binder 1622
@@ -78,8 +78,8 @@
 3576 count roc-read 1486 read 1510
 3598 count roc-read 1486 read 1514
 3750 x roc-read 1492 read 1522
-3770 value generated-binder 2040
-3779 value generated-read 2040
+3770 value generated-binder 2326
+3779 value generated-read 2326
 3827 sliced_text module-value StringRules.sliced_text
 3840 bytes roc-binder 1734
 3956 from roc-binder 1736
@@ -90,8 +90,8 @@
 4344 from roc-read 1736 read 1755
 4451 to_ roc-read 1737 read 1758
 4457 from roc-read 1736 read 1759
-4476 value generated-binder 2052
-4485 value generated-read 2052
+4476 value generated-binder 2338
+4485 value generated-read 2338
 4603 text_index_from module-value StringRules.text_index_from
 4620 text roc-binder 1300
 4636 phrase roc-binder 1301
@@ -106,7 +106,7 @@
 4973 from roc-read 1302 read 1333
 4986 found roc-var-binder 1334 every-version
 4994 ref stdlib Stdlib.ref
-5016 loop_1 generated-binder 2036
+5016 loop_1 generated-binder 2322
 5023 i roc-var-binder 1332 version 1352
 5046 found roc-var-read 1334 version 1352 read 1339
 5089 i roc-var-read 1332 version 1352 read 1343
@@ -120,10 +120,10 @@
 5323 i roc-var-read 1332 version 1352 read 1375
 5342 i roc-var-binder 1332 version 1377
 5357 i roc-var-read 1332 version 1352 read 1380
-5369 loop_1 generated-read 2036
+5369 loop_1 generated-read 2322
 5377 i roc-var-read 1332 version 1377
 5393 found roc-var-read 1334 version 1352 read 1382
-5404 loop_1 generated-read 2036
+5404 loop_1 generated-read 2322
 5411 i roc-var-read 1332 version 1332
 5428 text_last_index module-value StringRules.text_last_index
 5445 text roc-binder 1392
@@ -139,7 +139,7 @@
 5842 phrase_bytes roc-read 1403 read 1432
 5873 found roc-var-binder 1435 every-version
 5881 ref stdlib Stdlib.ref
-5903 loop_1 generated-binder 2038
+5903 loop_1 generated-binder 2324
 5910 i roc-var-binder 1423 version 1445
 5933 found roc-var-read 1435 version 1445 read 1440
 5964 i roc-var-read 1423 version 1445 read 1443
@@ -151,10 +151,10 @@
 6209 phrase_bytes roc-read 1403 read 1466
 6236 found roc-var-read 1435 version 1445 read 1469
 6258 i roc-var-read 1423 version 1447 read 1473
-6274 loop_1 generated-read 2038
+6274 loop_1 generated-read 2324
 6282 i roc-var-read 1423 version 1447
 6298 found roc-var-read 1435 version 1445 read 1475
-6309 loop_1 generated-read 2038
+6309 loop_1 generated-read 2324
 6316 i roc-var-read 1423 version 1423
 6333 text_padded module-value StringRules.text_padded
 6346 machine roc-binder 1867
@@ -182,8 +182,8 @@
 7002 target roc-binder 1946
 7027 wanted roc-read 1914 read 1949
 7183 wanted roc-read 1914 read 1959
-7200 value generated-binder 2057
-7209 value generated-read 2057
+7200 value generated-binder 2343
+7209 value generated-read 2343
 7259 target roc-read 1946 read 1965
 7268 count roc-read 1940 read 1966
 7297 pad_text roc-read 1916 read 1969
@@ -201,8 +201,8 @@
 7830 pad_text roc-read 1916 read 2014
 7841 copies roc-read 1994 read 2016
 7870 need roc-read 1983 read 2023
-7887 value generated-binder 2058
-7896 value generated-read 2058
+7887 value generated-binder 2344
+7896 value generated-read 2344
 7980 side roc-read 1870 read 2028
 8019 machine roc-read 1867 read 2034
 8061 pad roc-read 2004 read 2040
@@ -228,8 +228,8 @@
 8626 text roc-read 1540 read 1565
 8726 at roc-binder 1568
 8841 found roc-read 1546 read 1572
-8857 value generated-binder 2043
-8866 value generated-read 2043
+8857 value generated-binder 2329
+8866 value generated-read 2329
 8985 before roc-binder 1576
 9010 bytes roc-read 1562 read 1579
 9034 at roc-read 1568 read 1585
@@ -240,8 +240,8 @@
 9366 before roc-read 1576 read 1605
 9390 replacement roc-read 1542 read 1608
 9408 after roc-read 1587 read 1610
-9426 value generated-binder 2044
-9435 value generated-read 2044
+9426 value generated-binder 2330
+9435 value generated-read 2330
 9617 text_method_of module-value StringRules.text_method_of
 9633 machine roc-binder 208
 9665 text roc-binder 209
@@ -269,14 +269,14 @@
 10237 x roc-read 261 read 287
 10254 count roc-read 246 read 290
 10434 x roc-read 261 read 306
-10454 value generated-binder 2018
-10463 value generated-read 2018
+10454 value generated-binder 2304
+10463 value generated-read 2304
 10482 count roc-read 246 read 310
 10529 name roc-read 210 read 317
 10562 place_of roc-read 252 read 324
 10678 arguments roc-read 211 read 328
-10698 value generated-binder 2019
-10707 value generated-read 2019
+10698 value generated-binder 2305
+10707 value generated-read 2305
 10757 position roc-binder 334
 10781 got roc-binder 338
 10788 Value_rules.char_at module-value ValueRules.char_at
@@ -290,8 +290,8 @@
 11020 machine roc-read 208 read 369
 11103 place_of roc-read 252 read 380
 11220 arguments roc-read 211 read 384
-11240 value generated-binder 2020
-11249 value generated-read 2020
+11240 value generated-binder 2306
+11249 value generated-read 2306
 11299 position roc-binder 390
 11332 bytes roc-read 240 read 394
 11340 position roc-read 390 read 396
@@ -303,14 +303,14 @@
 11794 from roc-binder 441
 11802 Value_rules.relative_index module-value ValueRules.relative_index
 11935 arguments roc-read 211 read 447
-11959 value generated-binder 2021
-11968 value generated-read 2021
+11959 value generated-binder 2307
+11968 value generated-read 2307
 12005 count roc-read 246 read 451
 12187 to_ roc-binder 454
 12194 Value_rules.relative_index module-value ValueRules.relative_index
 12327 arguments roc-read 211 read 460
-12351 value generated-binder 2022
-12360 value generated-read 2022
+12351 value generated-binder 2308
+12360 value generated-read 2308
 12397 count roc-read 246 read 464
 12405 count roc-read 246 read 465
 12429 machine roc-read 208 read 468
@@ -329,38 +329,38 @@
 12733 count roc-read 246 read 510
 12755 count roc-read 246 read 514
 12907 x roc-read 492 read 522
-12927 value generated-binder 2023
-12936 value generated-read 2023
+12927 value generated-binder 2309
+12936 value generated-read 2309
 12975 otherwise roc-read 486 read 529
 12995 one_end roc-binder 531
 13006 clamp roc-read 482 read 533
 13118 arguments roc-read 211 read 537
-13142 value generated-binder 2024
-13151 value generated-read 2024
+13142 value generated-binder 2310
+13151 value generated-read 2310
 13199 other_end roc-binder 543
 13212 clamp roc-read 482 read 545
 13324 arguments roc-read 211 read 549
-13348 value generated-binder 2025
-13357 value generated-read 2025
+13348 value generated-binder 2311
+13357 value generated-read 2311
 13394 count roc-read 246 read 553
 13418 machine roc-read 208 read 556
-13440 evaluated_2 generated-binder 2026
+13440 evaluated_2 generated-binder 2312
 13464 one_end roc-read 531 read 565
 13474 other_end roc-read 543 read 566
-13493 evaluated_3 generated-binder 2027
+13493 evaluated_3 generated-binder 2313
 13517 one_end roc-read 531 read 570
 13527 other_end roc-read 543 read 571
 13543 sliced_text module-value StringRules.sliced_text
 13556 bytes roc-read 240 read 560
-13570 evaluated_2 generated-read 2026
-13589 evaluated_3 generated-read 2027
+13570 evaluated_2 generated-read 2312
+13589 evaluated_3 generated-read 2313
 13654 text_argument roc-read 216 read 577
 13686 phrase roc-binder 582
 13796 from roc-binder 586
 13804 clamped_index module-value StringRules.clamped_index
 13924 arguments roc-read 211 read 592
-13948 value generated-binder 2028
-13957 value generated-read 2028
+13948 value generated-binder 2314
+13957 value generated-read 2314
 13994 count roc-read 246 read 596
 14018 machine roc-read 208 read 599
 14049 text_index_from module-value StringRules.text_index_from
@@ -387,8 +387,8 @@
 14782 from roc-binder 673
 14790 clamped_index module-value StringRules.clamped_index
 14910 arguments roc-read 211 read 679
-14934 value generated-binder 2029
-14943 value generated-read 2029
+14934 value generated-binder 2315
+14943 value generated-read 2315
 14980 count roc-read 246 read 683
 15004 machine roc-read 208 read 686
 15049 text_index_from module-value StringRules.text_index_from
@@ -421,8 +421,8 @@
 15964 site roc-read 212 read 787
 15997 Value_rules.at_index module-value ValueRules.at_index
 16126 arguments roc-read 211 read 798
-16146 value generated-binder 2030
-16155 value generated-read 2030
+16146 value generated-binder 2316
+16155 value generated-read 2316
 16192 count roc-read 246 read 801
 16211 position roc-binder 805
 16238 machine roc-read 208 read 808
@@ -437,12 +437,12 @@
 16602 machine roc-read 208 read 846
 16631 ascii_trimmed_at module-value StringRules.ascii_trimmed_at
 16649 text roc-read 209 read 852
-16730 evaluated_1 generated-binder 2031
+16730 evaluated_1 generated-binder 2317
 16745 text_argument roc-read 216 read 863
-16771 evaluated_2 generated-binder 2032
+16771 evaluated_2 generated-binder 2318
 16786 text_argument roc-read 216 read 866
-16809 evaluated_1 generated-read 2031
-16822 evaluated_2 generated-read 2032
+16809 evaluated_1 generated-read 2317
+16822 evaluated_2 generated-read 2318
 16850 phrase roc-binder 872
 16865 replacement roc-binder 874
 16887 not stdlib Stdlib.not
@@ -482,8 +482,8 @@
 18081 machine roc-read 208 read 1012
 18123 text roc-read 209 read 1018
 18240 times roc-read 991 read 1023
-18256 value generated-binder 2033
-18265 value generated-read 2033
+18256 value generated-binder 2319
+18265 value generated-read 2319
 18325 Value_rules.fault_got module-value ValueRules.fault_got
 18348 machine roc-read 208 read 1030
 18427 Value_rules.line_note module-value ValueRules.line_note
@@ -495,8 +495,8 @@
 18631 most roc-read 1054 read 1063
 18646 most roc-read 1054 read 1066
 18781 most roc-read 1054 read 1074
-18796 value generated-binder 2034
-18805 value generated-read 2034
+18796 value generated-binder 2320
+18805 value generated-read 2320
 18917 pieces roc-binder 1092
 18934 text_argument roc-read 216 read 1095
 18981 Value_rules.characters module-value ValueRules.characters

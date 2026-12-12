@@ -1,265 +1,283 @@
-2763 at_start module-value Events.at_start
-2916 callback_limit module-value Events.callback_limit
-2951 frame_time module-value Events.frame_time
-2963 number roc-binder 132
-2992 evaluated_1 generated-binder 1965
-3019 number roc-read 132 read 136
-3035 evaluated_2 generated-binder 1966
-3062 Canvas.frames_per_second module-value Canvas.frames_per_second
-3105 evaluated_1 generated-read 1965
-3119 evaluated_2 generated-read 1966
-3139 frame_due module-value Events.frame_due
-3150 number roc-binder 150
-3187 frame_time module-value Events.frame_time
-3199 number roc-read 150 read 154
-3388 with_event module-value Events.with_event
-3400 events roc-binder 171
-3426 due roc-binder 173
-3438 site roc-binder 174
-3456 happening roc-binder 175
-3548 clock roc-binder 180
-3572 pending_events roc-binder 181
-3595 made roc-binder 182
-3610 firing roc-binder 183
-3629 on_click roc-binder 184
-3652 on_collect roc-binder 185
-3679 events roc-read 171 read 186
-3700 clock roc-read 180 read 189
-3739 pending_events roc-read 181 read 193
-3765 due roc-read 173 read 197
-3778 made roc-read 182 read 199
-3791 site roc-read 174 read 201
-3809 happening roc-read 175 read 203
-3851 made roc-read 182 read 206
-3872 firing roc-read 183 read 209
-3891 on_click roc-read 184 read 211
-3914 on_collect roc-read 185 read 213
-3945 with_clock_at module-value Events.with_clock_at
-3960 events roc-binder 223
-3977 time roc-binder 224
-4022 clock roc-binder 229
-4046 pending_events roc-binder 230
-4069 made roc-binder 231
-4084 firing roc-binder 232
-4103 on_click roc-binder 233
-4126 on_collect roc-binder 234
-4153 events roc-read 223 read 235
-4190 time roc-read 224 read 240
-4197 clock roc-read 229 read 241
-4217 time roc-read 224 read 244
-4239 clock roc-read 229 read 247
-4269 pending_events roc-read 230 read 249
-4292 made roc-read 231 read 251
-4307 firing roc-read 232 read 253
-4326 on_click roc-read 233 read 255
-4349 on_collect roc-read 234 read 257
-4380 is_sooner module-value Events.is_sooner
-4391 event roc-binder 359
-4412 due roc-binder 361
-4425 order roc-binder 362
-4456 event roc-read 359 read 367
-4477 due roc-read 361 read 369
-4503 event roc-read 359 read 375
-4524 due roc-read 361 read 377
-4548 event roc-read 359 read 381
-4571 order roc-read 362 read 383
-4588 earliest module-value Events.earliest
-4598 pending_events roc-binder 274
-4631 until roc-binder 275
-4676 best roc-var-binder 278 every-version
-4683 ref stdlib Stdlib.ref
-4701 best_due roc-var-binder 280 every-version
-4712 ref stdlib Stdlib.ref
-4729 best_order roc-var-binder 282 every-version
-4742 ref stdlib Stdlib.ref
-4757 i roc-var-binder 284 every-version
-4761 ref stdlib Stdlib.ref
-4784 pending_events roc-read 274 read 288
-4805 event roc-binder 287
-4838 event roc-read 287 read 295
-4859 until roc-read 275 read 297
-4883 better roc-binder 301
-4900 best roc-var-read 278 version 289 read 303
-4943 is_sooner module-value Events.is_sooner
-4954 event roc-read 287 read 313
-4968 best_due roc-var-read 280 version 289 read 316
-4987 best_order roc-var-read 282 version 289 read 318
-5009 better roc-read 301 read 320
-5028 best roc-var-read 278 version 289 read 323
-5043 i roc-var-read 284 version 289 read 327
-5047 best_due roc-var-read 280 version 289 read 328
-5060 event roc-read 287 read 332
-5080 best_order roc-var-read 282 version 289 read 334
-5095 event roc-read 287 read 338
-5133 i roc-var-read 284 version 289 read 340
-5141 i roc-var-read 284 version 289 read 343
-5162 best roc-var-read 278 version 286 read 345
-5176 with_event_taken module-value Events.with_event_taken
-5194 events roc-binder 394
-5211 index roc-binder 395
-5225 due roc-binder 396
-5269 clock roc-binder 401
-5293 pending_events roc-binder 402
-5316 made roc-binder 403
-5331 firing roc-binder 404
-5350 on_click roc-binder 405
-5373 on_collect roc-binder 406
-5400 events roc-read 394 read 407
-5437 due roc-read 396 read 412
-5443 clock roc-read 401 read 413
-5463 due roc-read 396 read 416
-5484 clock roc-read 401 read 419
-5530 pending_events roc-read 402 read 423
-5547 index roc-read 395 read 425
-5563 made roc-read 403 read 427
-5578 firing roc-read 404 read 429
-5597 on_click roc-read 405 read 431
-5620 on_collect roc-read 406 read 433
-5651 with_firing module-value Events.with_firing
-5664 events roc-binder 449
-5681 now_firing roc-binder 450
-5739 clock roc-binder 455
-5763 pending_events roc-binder 456
-5786 made roc-binder 457
-5815 on_click roc-binder 460
-5838 on_collect roc-binder 461
-5865 events roc-read 449 read 462
-5886 clock roc-read 455 read 465
-5910 pending_events roc-read 456 read 467
-5933 made roc-read 457 read 469
-5948 now_firing roc-read 450 read 471
-5971 on_click roc-read 460 read 473
-5994 on_collect roc-read 461 read 475
-6025 without_timer module-value Events.without_timer
-6040 events roc-binder 485
-6057 timer roc-binder 486
-6101 clock roc-binder 491
-6125 pending_events roc-binder 492
-6148 made roc-binder 493
-6163 firing roc-binder 494
-6182 on_click roc-binder 495
-6205 on_collect roc-binder 496
-6232 events roc-read 485 read 497
-6247 evaluated_2 generated-binder 1969
-6277 pending_events roc-read 492 read 504
-6299 event roc-binder 508
-6316 event roc-read 508 read 512
-6364 queued roc-binder 519
-6405 not stdlib Stdlib.not
-6421 queued roc-read 519 read 525
-6430 timer roc-read 486 read 526
-6464 evaluated_4 generated-binder 1970
-6484 firing roc-read 494 read 535
-6503 timer roc-read 486 read 538
-6549 firing roc-read 494 read 544
-6576 clock roc-read 491 read 500
-6600 evaluated_2 generated-read 1969
-6620 made roc-read 493 read 531
-6635 evaluated_4 generated-read 1970
-6659 on_click roc-read 495 read 546
-6682 on_collect roc-read 496 read 548
-6714 with_click_handler module-value Events.with_click_handler
-6734 events roc-binder 562
-6751 handling roc-binder 563
-6822 clock roc-binder 568
-6846 pending_events roc-binder 569
-6869 made roc-binder 570
-6884 firing roc-binder 571
-6919 on_collect roc-binder 574
-6946 events roc-read 562 read 575
-6967 clock roc-read 568 read 578
-6991 pending_events roc-read 569 read 580
-7014 made roc-read 570 read 582
-7029 firing roc-read 571 read 584
-7057 handling roc-read 563 read 588
-7081 on_collect roc-read 574 read 590
-7112 with_collect_handler module-value Events.with_collect_handler
-7134 events roc-binder 604
-7151 handling roc-binder 605
-7222 clock roc-binder 610
-7246 pending_events roc-binder 611
-7269 made roc-binder 612
-7284 firing roc-binder 613
-7303 on_click roc-binder 614
-7344 events roc-read 604 read 617
-7365 clock roc-read 610 read 620
-7389 pending_events roc-read 611 read 622
-7412 made roc-read 612 read 624
-7427 firing roc-read 613 read 626
-7446 on_click roc-read 614 read 628
-7478 handling roc-read 605 read 632
-7508 timer_refused module-value Events.timer_refused
-7523 machine roc-binder 933
-7555 why roc-binder 934
-7656 at roc-binder 935
-7725 Value_rules.with_fault module-value ValueRules.with_fault
-7749 machine roc-read 933 read 940
-7779 why roc-read 934 read 943
-7788 Value_rules.line_note module-value ValueRules.line_note
-7811 at roc-read 935 read 947
-7892 timer_requested module-value Events.timer_requested
-7909 machine roc-binder 674
-7954 repeats roc-binder 676
-7975 arguments roc-binder 677
-8077 at roc-binder 678
-8089 timer roc-binder 679
-8104 clock roc-binder 680
-8208 name roc-binder 684
-8222 repeats roc-read 676 read 686
-8299 callback roc-binder 697
-8417 arguments roc-read 677 read 701
-8437 value generated-binder 1972
-8446 value generated-read 1972
-8488 delay roc-binder 705
-8515 arguments roc-read 677 read 709
-8555 ms roc-binder 716
-8589 ms roc-read 716 read 722
-8618 ms roc-read 716 read 725
-8652 ms roc-read 716 read 729
-8776 not stdlib Stdlib.not
-8782 Value_rules.is_callable module-value ValueRules.is_callable
-8808 machine roc-read 674 read 754
-8847 callback roc-read 697 read 756
-8873 timer_refused module-value Events.timer_refused
-8888 machine roc-read 674 read 761
-8900 name roc-read 684 read 764
-8965 at roc-read 678 read 766
-9009 arguments roc-read 677 read 771
-9040 timer_refused module-value Events.timer_refused
-9055 machine roc-read 674 read 778
-9067 name roc-read 684 read 781
-9109 at roc-read 678 read 783
-9138 delay roc-read 705 read 787
-9157 ms roc-binder 791
-9175 every roc-binder 795
-9190 repeats roc-read 676 read 797
-9254 ms roc-read 791 read 806
-9280 made roc-binder 810
-9294 handle roc-binder 812
-9328 Value_rules.alloc module-value ValueRules.alloc
-9347 machine roc-read 674 read 815
-9376 timer roc-read 679 read 818
-9392 event roc-binder 820
-9420 clock roc-read 680 read 824
-9428 ms roc-read 791 read 825
-9441 at roc-read 678 read 827
-9474 timer roc-read 679 read 833
-9492 callback roc-read 697 read 835
-9510 every roc-read 795 read 837
-9560 made roc-read 810 read 840
-9574 handle roc-read 812 read 842
-9597 event roc-read 820 read 846
-9649 timer_refused module-value Events.timer_refused
-9664 machine roc-read 674 read 852
-9676 name roc-read 684 read 855
-9736 at roc-read 678 read 857
-9760 timer_named module-value Events.timer_named
-9773 cells roc-binder 876
-9801 arguments roc-binder 877
-9877 arguments roc-read 877 read 881
-9916 id roc-binder 887
-9933 Heap.cell_at module-value Heap.cell_at
-9947 cells roc-read 876 read 891
-9955 id roc-read 887 read 892
-9986 number roc-binder 896
-10004 number roc-read 896 read 899
+2767 queue_on_click_is_eq module-value Events.queue_on_click.derived_is_eq
+2789 a generated-binder 2147
+2810 b generated-binder 2148
+2839 a generated-read 2147
+2842 b generated-read 2148
+2861 x1 generated-binder 2149
+2875 y1 generated-binder 2150
+2882 with_click_handler_argument_is_eq module-value Events.with_click_handler_argument.derived_is_eq
+2916 x1 generated-read 2149
+2919 y1 generated-read 2150
+2973 with_click_handler_argument_is_eq module-value Events.with_click_handler_argument.derived_is_eq
+3008 a generated-binder 2151
+3042 b generated-binder 2152
+3083 a generated-read 2151
+3093 b generated-read 2152
+3106 Equality.token_place_is_eq module-value Lexer.TokenPlace.derived_is_eq
+3133 a generated-read 2151
+3140 b generated-read 2152
+3152 at_start module-value Events.at_start
+3305 callback_limit module-value Events.callback_limit
+3340 frame_time module-value Events.frame_time
+3352 number roc-binder 132
+3381 evaluated_1 generated-binder 2155
+3408 number roc-read 132 read 136
+3424 evaluated_2 generated-binder 2156
+3451 Canvas.frames_per_second module-value Canvas.frames_per_second
+3494 evaluated_1 generated-read 2155
+3508 evaluated_2 generated-read 2156
+3528 frame_due module-value Events.frame_due
+3539 number roc-binder 150
+3576 frame_time module-value Events.frame_time
+3588 number roc-read 150 read 154
+3774 with_event module-value Events.with_event
+3786 events roc-binder 171
+3812 due roc-binder 173
+3824 site roc-binder 174
+3842 happening roc-binder 175
+3934 clock roc-binder 180
+3958 pending_events roc-binder 181
+3981 made roc-binder 182
+3996 firing roc-binder 183
+4015 on_click roc-binder 184
+4038 on_collect roc-binder 185
+4065 events roc-read 171 read 186
+4086 clock roc-read 180 read 189
+4125 pending_events roc-read 181 read 193
+4151 due roc-read 173 read 197
+4164 made roc-read 182 read 199
+4177 site roc-read 174 read 201
+4195 happening roc-read 175 read 203
+4237 made roc-read 182 read 206
+4258 firing roc-read 183 read 209
+4277 on_click roc-read 184 read 211
+4300 on_collect roc-read 185 read 213
+4331 with_clock_at module-value Events.with_clock_at
+4346 events roc-binder 223
+4363 time roc-binder 224
+4408 clock roc-binder 229
+4432 pending_events roc-binder 230
+4455 made roc-binder 231
+4470 firing roc-binder 232
+4489 on_click roc-binder 233
+4512 on_collect roc-binder 234
+4539 events roc-read 223 read 235
+4576 time roc-read 224 read 240
+4583 clock roc-read 229 read 241
+4603 time roc-read 224 read 244
+4625 clock roc-read 229 read 247
+4655 pending_events roc-read 230 read 249
+4678 made roc-read 231 read 251
+4693 firing roc-read 232 read 253
+4712 on_click roc-read 233 read 255
+4735 on_collect roc-read 234 read 257
+4766 is_sooner module-value Events.is_sooner
+4777 event roc-binder 359
+4798 due roc-binder 361
+4811 order roc-binder 362
+4842 event roc-read 359 read 367
+4863 due roc-read 361 read 369
+4889 event roc-read 359 read 375
+4910 due roc-read 361 read 377
+4934 event roc-read 359 read 381
+4957 order roc-read 362 read 383
+4974 earliest module-value Events.earliest
+4984 pending_events roc-binder 274
+5017 until roc-binder 275
+5062 best roc-var-binder 278 every-version
+5069 ref stdlib Stdlib.ref
+5087 best_due roc-var-binder 280 every-version
+5098 ref stdlib Stdlib.ref
+5115 best_order roc-var-binder 282 every-version
+5128 ref stdlib Stdlib.ref
+5143 i roc-var-binder 284 every-version
+5147 ref stdlib Stdlib.ref
+5170 pending_events roc-read 274 read 288
+5191 event roc-binder 287
+5224 event roc-read 287 read 295
+5245 until roc-read 275 read 297
+5269 better roc-binder 301
+5286 best roc-var-read 278 version 289 read 303
+5329 is_sooner module-value Events.is_sooner
+5340 event roc-read 287 read 313
+5354 best_due roc-var-read 280 version 289 read 316
+5373 best_order roc-var-read 282 version 289 read 318
+5395 better roc-read 301 read 320
+5414 best roc-var-read 278 version 289 read 323
+5429 i roc-var-read 284 version 289 read 327
+5433 best_due roc-var-read 280 version 289 read 328
+5446 event roc-read 287 read 332
+5466 best_order roc-var-read 282 version 289 read 334
+5481 event roc-read 287 read 338
+5519 i roc-var-read 284 version 289 read 340
+5527 i roc-var-read 284 version 289 read 343
+5548 best roc-var-read 278 version 286 read 345
+5562 with_event_taken module-value Events.with_event_taken
+5580 events roc-binder 394
+5597 index roc-binder 395
+5611 due roc-binder 396
+5655 clock roc-binder 401
+5679 pending_events roc-binder 402
+5702 made roc-binder 403
+5717 firing roc-binder 404
+5736 on_click roc-binder 405
+5759 on_collect roc-binder 406
+5786 events roc-read 394 read 407
+5823 due roc-read 396 read 412
+5829 clock roc-read 401 read 413
+5849 due roc-read 396 read 416
+5870 clock roc-read 401 read 419
+5916 pending_events roc-read 402 read 423
+5933 index roc-read 395 read 425
+5949 made roc-read 403 read 427
+5964 firing roc-read 404 read 429
+5983 on_click roc-read 405 read 431
+6006 on_collect roc-read 406 read 433
+6037 with_firing module-value Events.with_firing
+6050 events roc-binder 449
+6067 now_firing roc-binder 450
+6125 clock roc-binder 455
+6149 pending_events roc-binder 456
+6172 made roc-binder 457
+6201 on_click roc-binder 460
+6224 on_collect roc-binder 461
+6251 events roc-read 449 read 462
+6272 clock roc-read 455 read 465
+6296 pending_events roc-read 456 read 467
+6319 made roc-read 457 read 469
+6334 now_firing roc-read 450 read 471
+6357 on_click roc-read 460 read 473
+6380 on_collect roc-read 461 read 475
+6411 without_timer module-value Events.without_timer
+6426 events roc-binder 485
+6443 timer roc-binder 486
+6487 clock roc-binder 491
+6511 pending_events roc-binder 492
+6534 made roc-binder 493
+6549 firing roc-binder 494
+6568 on_click roc-binder 495
+6591 on_collect roc-binder 496
+6618 events roc-read 485 read 497
+6633 evaluated_2 generated-binder 2159
+6663 pending_events roc-read 492 read 504
+6685 event roc-binder 508
+6702 event roc-read 508 read 512
+6750 queued roc-binder 519
+6791 not stdlib Stdlib.not
+6807 queued roc-read 519 read 525
+6816 timer roc-read 486 read 526
+6850 evaluated_4 generated-binder 2160
+6870 firing roc-read 494 read 535
+6889 timer roc-read 486 read 538
+6935 firing roc-read 494 read 544
+6962 clock roc-read 491 read 500
+6986 evaluated_2 generated-read 2159
+7006 made roc-read 493 read 531
+7021 evaluated_4 generated-read 2160
+7045 on_click roc-read 495 read 546
+7068 on_collect roc-read 496 read 548
+7100 with_click_handler module-value Events.with_click_handler
+7120 events roc-binder 562
+7137 handling roc-binder 563
+7208 clock roc-binder 568
+7232 pending_events roc-binder 569
+7255 made roc-binder 570
+7270 firing roc-binder 571
+7305 on_collect roc-binder 574
+7332 events roc-read 562 read 575
+7353 clock roc-read 568 read 578
+7377 pending_events roc-read 569 read 580
+7400 made roc-read 570 read 582
+7415 firing roc-read 571 read 584
+7443 handling roc-read 563 read 588
+7467 on_collect roc-read 574 read 590
+7498 with_collect_handler module-value Events.with_collect_handler
+7520 events roc-binder 604
+7537 handling roc-binder 605
+7608 clock roc-binder 610
+7632 pending_events roc-binder 611
+7655 made roc-binder 612
+7670 firing roc-binder 613
+7689 on_click roc-binder 614
+7730 events roc-read 604 read 617
+7751 clock roc-read 610 read 620
+7775 pending_events roc-read 611 read 622
+7798 made roc-read 612 read 624
+7813 firing roc-read 613 read 626
+7832 on_click roc-read 614 read 628
+7864 handling roc-read 605 read 632
+7894 timer_refused module-value Events.timer_refused
+7909 machine roc-binder 933
+7941 why roc-binder 934
+8042 at roc-binder 935
+8111 Value_rules.with_fault module-value ValueRules.with_fault
+8135 machine roc-read 933 read 940
+8165 why roc-read 934 read 943
+8174 Value_rules.line_note module-value ValueRules.line_note
+8197 at roc-read 935 read 947
+8278 timer_requested module-value Events.timer_requested
+8295 machine roc-binder 674
+8340 repeats roc-binder 676
+8361 arguments roc-binder 677
+8463 at roc-binder 678
+8475 timer roc-binder 679
+8490 clock roc-binder 680
+8594 name roc-binder 684
+8608 repeats roc-read 676 read 686
+8685 callback roc-binder 697
+8803 arguments roc-read 677 read 701
+8823 value generated-binder 2162
+8832 value generated-read 2162
+8874 delay roc-binder 705
+8901 arguments roc-read 677 read 709
+8941 ms roc-binder 716
+8975 ms roc-read 716 read 722
+9004 ms roc-read 716 read 725
+9038 ms roc-read 716 read 729
+9162 not stdlib Stdlib.not
+9168 Value_rules.is_callable module-value ValueRules.is_callable
+9194 machine roc-read 674 read 754
+9233 callback roc-read 697 read 756
+9259 timer_refused module-value Events.timer_refused
+9274 machine roc-read 674 read 761
+9286 name roc-read 684 read 764
+9351 at roc-read 678 read 766
+9395 arguments roc-read 677 read 771
+9426 timer_refused module-value Events.timer_refused
+9441 machine roc-read 674 read 778
+9453 name roc-read 684 read 781
+9495 at roc-read 678 read 783
+9524 delay roc-read 705 read 787
+9543 ms roc-binder 791
+9561 every roc-binder 795
+9576 repeats roc-read 676 read 797
+9640 ms roc-read 791 read 806
+9666 made roc-binder 810
+9680 handle roc-binder 812
+9714 Value_rules.alloc module-value ValueRules.alloc
+9733 machine roc-read 674 read 815
+9762 timer roc-read 679 read 818
+9778 event roc-binder 820
+9806 clock roc-read 680 read 824
+9814 ms roc-read 791 read 825
+9827 at roc-read 678 read 827
+9860 timer roc-read 679 read 833
+9878 callback roc-read 697 read 835
+9896 every roc-read 795 read 837
+9946 made roc-read 810 read 840
+9960 handle roc-read 812 read 842
+9983 event roc-read 820 read 846
+10035 timer_refused module-value Events.timer_refused
+10050 machine roc-read 674 read 852
+10062 name roc-read 684 read 855
+10122 at roc-read 678 read 857
+10146 timer_named module-value Events.timer_named
+10159 cells roc-binder 876
+10187 arguments roc-binder 877
+10263 arguments roc-read 877 read 881
+10302 id roc-binder 887
+10319 Heap.cell_at module-value Heap.cell_at
+10333 cells roc-read 876 read 891
+10341 id roc-read 887 read 892
+10372 number roc-binder 896
+10390 number roc-read 896 read 899

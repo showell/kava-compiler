@@ -1,489 +1,489 @@
-2617 error_name_text module-value Heap.error_name_text
-2634 name roc-binder 150
-2671 name roc-read 150 read 152
-2850 cell_at module-value Heap.cell_at
-2859 cells roc-binder 1658
-2882 id roc-binder 1659
-3006 cells roc-read 1658 read 1663
-3014 id roc-read 1659 read 1665
-3027 value generated-binder 1148
-3036 value generated-read 1148
-3123 allocated module-value Heap.allocated
-3134 cells roc-binder 299
-3157 free roc-binder 300
-3171 cell roc-binder 301
-3205 free roc-read 300 read 303
-3241 id roc-binder 310
-3258 cells roc-read 299 read 313
-3295 cells roc-read 299 read 319
-3303 cell roc-read 301 read 321
-3334 id roc-read 310 read 325
-3368 id roc-binder 328
-3386 next roc-binder 332
-3401 cell_at module-value Heap.cell_at
-3410 cells roc-read 299 read 336
-3418 id roc-read 328 read 337
-3526 after roc-binder 341
-3537 after roc-read 341 read 342
-3742 cells roc-read 299 read 353
-3750 id roc-read 328 read 355
-3755 cell roc-read 301 read 356
-3770 value generated-binder 1120
-3779 value generated-read 1120
-3864 next roc-read 332 read 361
-3875 id roc-read 328 read 363
-3904 in_use_count module-value Heap.in_use_count
-3918 cells roc-binder 375
-3941 free roc-binder 376
-3972 free_cells roc-var-binder 379 version 379
-3996 at roc-var-binder 381 version 381
-4002 free roc-read 376 read 382
-4019 loop_1 generated-binder 1122
-4026 at roc-var-binder 381 version 387
-4029 free_cells roc-var-binder 379 version 387
-4048 at roc-var-read 381 version 387 read 385
-4084 at roc-var-binder 381 version 389
-4096 at roc-var-read 381 version 387 read 392
-4115 id roc-binder 396
-4131 cell_at module-value Heap.cell_at
-4140 cells roc-read 375 read 400
-4148 id roc-read 396 read 401
-4256 after roc-binder 405
-4267 after roc-read 405 read 406
-4392 free_cells roc-var-binder 379 version 415
-4407 free_cells roc-var-read 379 version 387 read 418
-4430 loop_1 generated-read 1122
-4438 at roc-var-read 381 version 389
-4443 free_cells roc-var-read 379 version 415
-4574 cells roc-read 375 read 423
-4584 free_cells roc-var-read 379 version 387 read 425
-4602 loop_1 generated-read 1122
-4609 at roc-var-read 381 version 381
-4612 free_cells roc-var-read 379 version 379
-4632 empty_table module-value Heap.empty_table
-4747 identity_of module-value Heap.identity_of
-4760 key roc-binder 504
-4791 key roc-read 504 read 506
-4810 number roc-binder 510
-4839 number roc-read 510 read 514
-4894 number roc-read 510 read 522
-4952 Number_text.number_text module-value NumberText.text_for
-4977 number roc-read 510 read 534
-5005 text roc-binder 538
-5023 text roc-read 538 read 541
-5042 truth roc-binder 545
-5057 truth roc-read 545 read 547
-5157 id roc-binder 566
-5186 id roc-read 566 read 571
-5200 table_of module-value Heap.table_of
-5210 cell roc-binder 582
-5240 cell roc-read 582 read 584
-5260 tables roc-binder 588
-5379 tables roc-read 588 read 592
-5396 value generated-binder 1125
-5405 value generated-read 1125
-5489 tables roc-binder 599
-5608 tables roc-read 599 read 603
-5625 value generated-binder 1126
-5634 value generated-read 1126
-5809 entry_value module-value Heap.entry_value
-5822 table roc-binder 627
-5838 key roc-binder 628
-5909 table roc-read 627 read 634
-5926 identity_of module-value Heap.identity_of
-5939 key roc-read 628 read 639
-5958 place roc-binder 643
-5989 table roc-read 627 read 649
-6006 place roc-read 643 read 652
-6058 entry roc-binder 661
-6089 entry roc-read 661 read 666
-6247 entry_with_value module-value Heap.entry_with_value
-6278 ordinal roc-binder 805
-6294 held roc-binder 806
-6323 value roc-binder 807
-6355 held roc-read 806 read 809
-6384 key roc-binder 814
-6421 ordinal roc-read 805 read 819
-6455 key roc-read 814 read 825
-6468 value roc-read 807 read 827
-6577 table_with module-value Heap.table_with
-6602 entries roc-binder 690
-6620 places roc-binder 691
-6635 size roc-binder 692
-6656 next_ordinal roc-binder 693
-6693 key roc-binder 694
-6707 value roc-binder 695
-6742 identity roc-binder 699
-6754 identity_of module-value Heap.identity_of
-6767 key roc-read 694 read 702
-6795 places roc-read 691 read 706
-6804 identity roc-read 699 read 708
-6826 place roc-binder 712
-6958 entries roc-read 690 read 718
-6968 place roc-read 712 read 720
-6981 entry roc-binder 723
-6991 entry_with_value module-value Heap.entry_with_value
-7009 entry roc-read 723 read 726
-7017 value roc-read 695 read 727
-7036 value generated-binder 1130
-7045 value generated-read 1130
-7131 places roc-read 691 read 732
-7146 size roc-read 692 read 734
-7167 next_ordinal roc-read 693 read 736
-7230 kept roc-binder 743
-7244 key roc-read 694 read 745
-7263 number roc-binder 749
-7288 number roc-read 749 read 752
-7329 key roc-read 694 read 759
-7343 evaluated_3 generated-binder 1131
-7368 size roc-read 692 read 789
-7386 evaluated_4 generated-binder 1132
-7411 next_ordinal roc-read 693 read 793
-7461 entries roc-read 690 read 764
-7484 next_ordinal roc-read 693 read 768
-7523 kept roc-read 743 read 774
-7537 value roc-read 695 read 776
-7584 places roc-read 691 read 780
-7593 identity roc-read 699 read 782
-7616 entries roc-read 690 read 785
-7636 evaluated_3 generated-read 1131
-7664 evaluated_4 generated-read 1132
-7703 compacted module-value Heap.compacted
-7723 entries roc-binder 955
-7741 places roc-binder 956
-7756 size roc-binder 957
-7777 next_ordinal roc-binder 958
-7811 kept roc-var-binder 961 every-version
-7818 ref stdlib Stdlib.ref
-7843 moved' roc-var-binder 963 every-version
-7852 ref stdlib Stdlib.ref
-7885 entries roc-read 955 read 967
-7899 entry roc-binder 966
-7914 moved' roc-var-read 963 version 968 read 970
-8020 moved' roc-var-read 963 version 968 read 974
-8042 kept roc-var-read 961 version 968 read 978
-8060 entry roc-read 966 read 983
-8102 kept roc-var-read 961 version 968 read 991
-8206 kept roc-var-read 961 version 968 read 995
-8213 entry roc-read 966 read 997
-8256 moved roc-binder 1002
-8265 moved' roc-var-read 963 version 965 read 1003
-8289 kept roc-var-read 961 version 965 read 1006
-8316 places roc-read 956 read 1010
-8332 place roc-binder 1015
-8446 moved roc-read 1002 read 1019
-8454 place roc-read 1015 read 1021
-8470 value generated-binder 1136
-8479 value generated-read 1136
-8565 size roc-read 957 read 1026
-8586 next_ordinal roc-read 958 read 1028
-8619 table_without module-value Heap.table_without
-8647 entries roc-binder 843
-8665 places roc-binder 844
-8680 size roc-binder 845
-8701 next_ordinal roc-binder 846
-8738 key roc-binder 847
-8771 identity roc-binder 851
-8783 identity_of module-value Heap.identity_of
-8796 key roc-read 847 read 854
-8824 places roc-read 844 read 858
-8833 identity roc-read 851 read 860
-8855 place roc-binder 864
-8876 marked roc-binder 868
-8993 entries roc-read 843 read 872
-9003 place roc-read 864 read 874
-9029 ordinal roc-binder 878
-9077 ordinal roc-read 878 read 883
-9120 value generated-binder 1134
-9129 value generated-read 1134
-9215 left roc-binder 890
-9317 size roc-read 845 read 892
-9335 remaining roc-binder 895
-9362 places roc-read 844 read 898
-9371 identity roc-read 851 read 900
-9508 marked roc-read 868 read 906
-9519 left roc-read 890 read 908
-9528 left roc-read 890 read 909
-9548 compacted module-value Heap.compacted
-9568 marked roc-read 868 read 916
-9585 remaining roc-read 895 read 918
-9603 left roc-read 890 read 920
-9624 next_ordinal roc-read 846 read 922
-9669 marked roc-read 868 read 927
-9686 remaining roc-read 895 read 929
-9704 left roc-read 890 read 931
-9725 next_ordinal roc-read 846 read 933
-9801 entries roc-read 843 read 939
-9819 places roc-read 844 read 941
-9834 size roc-read 845 read 943
-9855 next_ordinal roc-read 846 read 945
-9890 entry_from module-value Heap.entry_from
-9902 table roc-binder 1043
-9918 ordinal roc-binder 1044
-9965 entries roc-binder 1048
-9976 table roc-read 1043 read 1051
-10013 entries roc-read 1048 read 1056
-10023 ordinal roc-read 1044 read 1058
-10044 entry roc-binder 1062
-10069 entry roc-read 1062 read 1067
-10086 ordinal roc-read 1044 read 1069
-10105 entry roc-read 1062 read 1072
-10131 low roc-var-binder 1077 every-version
-10137 ref stdlib Stdlib.ref
-10152 high roc-var-binder 1079 every-version
-10159 ref stdlib Stdlib.ref
-10186 entries roc-read 1048 read 1084
-10209 ordinal roc-read 1044 read 1087
-10248 low roc-var-read 1077 version 1093 read 1091
-10255 high roc-var-read 1079 version 1093 read 1092
-10275 middle roc-binder 1096
-10315 low roc-var-read 1077 version 1093 read 1100
-10322 high roc-var-read 1079 version 1093 read 1101
-10342 below roc-binder 1104
-10369 entries roc-read 1048 read 1108
-10379 middle roc-read 1096 read 1110
-10399 entry roc-binder 1114
-10423 entry roc-read 1114 read 1118
-10440 ordinal roc-read 1044 read 1120
-10557 below roc-read 1104 read 1128
-10575 low roc-var-read 1077 version 1093 read 1131
-10593 middle roc-read 1096 read 1134
-10627 high roc-var-read 1079 version 1093 read 1138
-10635 middle roc-read 1096 read 1140
-10681 entries roc-read 1048 read 1144
-10692 low roc-var-read 1077 version 1093 read 1146
-10709 entry roc-binder 1150
-10725 entry roc-read 1150 read 1153
-10788 tables_with module-value Heap.tables_with
-10801 tables roc-binder 1334
-10826 write roc-binder 1335
-10978 tables roc-read 1334 read 1339
-10991 write roc-read 1335 read 1342
-11007 value generated-binder 1144
-11016 value generated-read 1144
-11106 cell_with_table module-value Heap.cell_with_table
-11123 cell roc-binder 1291
-11137 write roc-binder 1292
-11179 cell roc-read 1291 read 1294
-11199 tables roc-binder 1298
-11220 tables_with module-value Heap.tables_with
-11233 tables roc-read 1298 read 1303
-11242 write roc-read 1292 read 1304
-11262 tables roc-binder 1307
-11283 tables_with module-value Heap.tables_with
-11296 tables roc-read 1307 read 1312
-11305 write roc-read 1292 read 1313
-11422 with_entry module-value Heap.with_entry
-11434 cells roc-binder 1173
-11457 id roc-binder 1174
-11468 key roc-binder 1175
-11482 value roc-binder 1176
-11622 cells roc-read 1173 read 1180
-11630 id roc-read 1174 read 1182
-11640 cell roc-binder 1185
-11649 cell_with_table module-value Heap.cell_with_table
-11666 cell roc-read 1185 read 1188
-11678 table roc-binder 1191
-11688 table_with module-value Heap.table_with
-11700 table roc-read 1191 read 1194
-11708 key roc-read 1175 read 1195
-11714 value roc-read 1176 read 1196
-11736 value generated-binder 1138
-11745 value generated-read 1138
-11835 without_entry module-value Heap.without_entry
-11850 cells roc-binder 1214
-11873 id roc-binder 1215
-11884 key roc-binder 1216
-12022 cells roc-read 1214 read 1220
-12030 id roc-read 1215 read 1222
-12040 cell roc-binder 1225
-12049 cell_with_table module-value Heap.cell_with_table
-12066 cell roc-read 1225 read 1228
-12078 table roc-binder 1231
-12088 table_without module-value Heap.table_without
-12103 table roc-read 1231 read 1234
-12111 key roc-read 1216 read 1235
-12131 value generated-binder 1140
-12140 value generated-read 1140
-12233 cleared module-value Heap.cleared
-12242 cells roc-binder 1252
-12265 id roc-binder 1253
-12400 cells roc-read 1252 read 1257
-12408 id roc-read 1253 read 1259
-12418 cell roc-binder 1262
-12427 cell_with_table module-value Heap.cell_with_table
-12444 cell roc-read 1262 read 1265
-12456 table roc-binder 1268
-12469 empty_table module-value Heap.empty_table
-12503 table roc-read 1268 read 1275
-12548 value generated-binder 1142
-12557 value generated-read 1142
-12644 with_iterator_at module-value Heap.with_iterator_at
-12662 cells roc-binder 1360
-12685 id roc-binder 1361
-12696 next roc-binder 1362
-12833 cells roc-read 1360 read 1366
-12841 id roc-read 1361 read 1368
-12851 cell roc-binder 1371
-12866 cell roc-read 1371 read 1373
-12889 walk roc-binder 1377
-12912 walk roc-read 1377 read 1382
-12929 next roc-read 1362 read 1384
-13040 value generated-binder 1146
-13049 value generated-read 1146
-13205 native_name module-value Heap.native_name
-13218 native roc-binder 1401
-13253 native roc-read 1401 read 1403
-13804 paint roc-binder 1507
-13822 paint roc-read 1507 read 1509
-14099 move roc-binder 1557
-14116 move roc-read 1557 read 1559
-14267 sense roc-binder 1587
-14285 sense roc-read 1587 read 1589
-14387 timing roc-binder 1605
-14406 timing roc-read 1605 read 1607
-14630 name roc-binder 1635
-14641 error_name_text module-value Heap.error_name_text
-14658 name roc-read 1635 read 1638
-14716 property_value module-value Heap.property_value
-14732 properties roc-binder 1680
-14764 key roc-binder 1681
-14814 properties roc-read 1680 read 1685
-14832 found roc-binder 1689
-14855 found roc-read 1689 read 1693
-14879 key roc-read 1681 read 1695
-14899 found roc-binder 1699
-14911 found roc-read 1699 read 1702
-14976 has_property module-value Heap.has_property
-14990 properties roc-binder 1719
-15022 key roc-binder 1720
-15057 properties roc-read 1719 read 1723
-15075 found roc-binder 1727
-15098 found roc-read 1727 read 1731
-15122 key roc-read 1720 read 1733
-15306 instance_property module-value Heap.instance_property
-15325 cells roc-binder 1762
-15439 class_ roc-binder 1764
-15460 properties roc-binder 1765
-15478 key roc-binder 1766
-15585 properties roc-read 1765 read 1770
-15603 found roc-binder 1774
-15626 found roc-read 1774 read 1778
-15650 key roc-read 1766 read 1780
-15670 found roc-binder 1784
-15686 found roc-read 1784 read 1789
-15743 cell_at module-value Heap.cell_at
-15752 cells roc-read 1762 read 1797
-15761 class_ roc-read 1764 read 1800
-15794 methods roc-binder 1805
-15833 methods roc-read 1805 read 1809
-15848 found roc-binder 1813
-15871 found roc-read 1813 read 1817
-15895 key roc-read 1766 read 1819
-15915 found roc-binder 1823
-15931 found roc-read 1823 read 1828
-16085 properties_with module-value Heap.properties_with
-16102 properties roc-binder 1855
-16134 key roc-binder 1856
-16149 value roc-binder 1857
-16217 properties roc-read 1855 read 1861
-16235 found roc-binder 1865
-16258 found roc-read 1865 read 1869
-16282 key roc-read 1856 read 1871
-16302 position roc-binder 1875
-16421 properties roc-read 1855 read 1879
-16434 position roc-read 1875 read 1881
-16454 key roc-read 1856 read 1884
-16467 value roc-read 1857 read 1886
-16497 value generated-binder 1150
-16506 value generated-read 1150
-16628 properties roc-read 1855 read 1895
-16650 key roc-read 1856 read 1899
-16663 value roc-read 1857 read 1901
-16692 with_property module-value Heap.with_property
-16707 cells roc-binder 1917
-16730 id roc-binder 1918
-16741 key roc-binder 1919
-16756 value roc-binder 1920
-16896 cells roc-read 1917 read 1924
-16904 id roc-read 1918 read 1926
-16914 cell roc-binder 1929
-16929 cell roc-read 1929 read 1931
-16949 properties roc-binder 1935
-16974 properties_with module-value Heap.properties_with
-16991 properties roc-read 1935 read 1940
-17004 key roc-read 1919 read 1941
-17010 value roc-read 1920 read 1942
-17111 class_ roc-binder 1945
-17119 properties roc-binder 1946
-17145 written roc-binder 1950
-17156 properties_with module-value Heap.properties_with
-17173 properties roc-read 1946 read 1953
-17186 key roc-read 1919 read 1954
-17192 value roc-read 1920 read 1955
-17213 class_ roc-read 1945 read 1958
-17221 written roc-read 1950 read 1959
-17342 value generated-binder 1152
-17351 value generated-read 1152
-17444 items_with module-value Heap.items_with
-17456 items roc-binder 2031
-17480 position roc-binder 2032
-17497 value roc-binder 2033
-17546 position roc-read 2032 read 2036
-17569 items roc-read 2031 read 2039
-17606 items roc-read 2031 read 2045
-17614 value roc-read 2033 read 2047
-17744 items roc-read 2031 read 2053
-17752 position roc-read 2032 read 2055
-17763 value roc-read 2033 read 2056
-17779 value generated-binder 1156
-17788 value generated-read 1156
-17905 with_item module-value Heap.with_item
-17916 cells roc-binder 1983
-17939 id roc-binder 1984
-17950 position roc-binder 1985
-17967 value roc-binder 1986
-18107 cells roc-read 1983 read 1990
-18115 id roc-read 1984 read 1992
-18125 cell roc-binder 1995
-18140 cell roc-read 1995 read 1997
-18159 items roc-binder 2001
-18178 items_with module-value Heap.items_with
-18190 items roc-read 2001 read 2006
-18198 position roc-read 1985 read 2007
-18209 value roc-read 1986 read 2008
-18316 value generated-binder 1154
-18325 value generated-read 1154
-18414 with_items_pushed module-value Heap.with_items_pushed
-18433 cells roc-binder 2076
-18456 id roc-binder 2077
-18467 values roc-binder 2078
-18616 cells roc-read 2076 read 2082
-18624 id roc-read 2077 read 2084
-18634 cell roc-binder 2087
-18649 cell roc-read 2087 read 2089
-18668 items roc-binder 2093
-18701 items roc-read 2093 read 2098
-18709 values roc-read 2078 read 2099
-18821 value generated-binder 1158
-18830 value generated-read 1158
-18927 with_last_dropped module-value Heap.with_last_dropped
-18946 cells roc-binder 2121
-18969 id roc-binder 2122
-19104 cells roc-read 2121 read 2126
-19112 id roc-read 2122 read 2128
-19122 cell roc-binder 2131
-19137 cell roc-read 2131 read 2133
-19156 items roc-binder 2137
-19192 items roc-read 2137 read 2142
-19300 value generated-binder 1160
-19309 value generated-read 1160
-19406 with_items module-value Heap.with_items
-19418 cells roc-binder 2169
-19441 id roc-binder 2170
-19452 values roc-binder 2171
-19598 cells roc-read 2169 read 2175
-19606 id roc-read 2170 read 2177
-19618 values roc-read 2171 read 2180
-19636 value generated-binder 1162
-19645 value generated-read 1162
+2765 error_name_text module-value Heap.error_name_text
+2782 name roc-binder 150
+2819 name roc-read 150 read 152
+2998 cell_at module-value Heap.cell_at
+3007 cells roc-binder 1658
+3030 id roc-binder 1659
+3154 cells roc-read 1658 read 1663
+3162 id roc-read 1659 read 1665
+3175 value generated-binder 1332
+3184 value generated-read 1332
+3271 allocated module-value Heap.allocated
+3282 cells roc-binder 299
+3305 free roc-binder 300
+3319 cell roc-binder 301
+3353 free roc-read 300 read 303
+3389 id roc-binder 310
+3406 cells roc-read 299 read 313
+3443 cells roc-read 299 read 319
+3451 cell roc-read 301 read 321
+3482 id roc-read 310 read 325
+3516 id roc-binder 328
+3534 next roc-binder 332
+3549 cell_at module-value Heap.cell_at
+3558 cells roc-read 299 read 336
+3566 id roc-read 328 read 337
+3674 after roc-binder 341
+3685 after roc-read 341 read 342
+3890 cells roc-read 299 read 353
+3898 id roc-read 328 read 355
+3903 cell roc-read 301 read 356
+3918 value generated-binder 1304
+3927 value generated-read 1304
+4012 next roc-read 332 read 361
+4023 id roc-read 328 read 363
+4052 in_use_count module-value Heap.in_use_count
+4066 cells roc-binder 375
+4089 free roc-binder 376
+4120 free_cells roc-var-binder 379 version 379
+4144 at roc-var-binder 381 version 381
+4150 free roc-read 376 read 382
+4167 loop_1 generated-binder 1306
+4174 at roc-var-binder 381 version 387
+4177 free_cells roc-var-binder 379 version 387
+4196 at roc-var-read 381 version 387 read 385
+4232 at roc-var-binder 381 version 389
+4244 at roc-var-read 381 version 387 read 392
+4263 id roc-binder 396
+4279 cell_at module-value Heap.cell_at
+4288 cells roc-read 375 read 400
+4296 id roc-read 396 read 401
+4404 after roc-binder 405
+4415 after roc-read 405 read 406
+4540 free_cells roc-var-binder 379 version 415
+4555 free_cells roc-var-read 379 version 387 read 418
+4578 loop_1 generated-read 1306
+4586 at roc-var-read 381 version 389
+4591 free_cells roc-var-read 379 version 415
+4722 cells roc-read 375 read 423
+4732 free_cells roc-var-read 379 version 387 read 425
+4750 loop_1 generated-read 1306
+4757 at roc-var-read 381 version 381
+4760 free_cells roc-var-read 379 version 379
+4780 empty_table module-value Heap.empty_table
+4895 identity_of module-value Heap.identity_of
+4908 key roc-binder 504
+4939 key roc-read 504 read 506
+4958 number roc-binder 510
+4987 number roc-read 510 read 514
+5042 number roc-read 510 read 522
+5100 Number_text.number_text module-value NumberText.text_for
+5125 number roc-read 510 read 534
+5153 text roc-binder 538
+5171 text roc-read 538 read 541
+5190 truth roc-binder 545
+5205 truth roc-read 545 read 547
+5305 id roc-binder 566
+5334 id roc-read 566 read 571
+5348 table_of module-value Heap.table_of
+5358 cell roc-binder 582
+5388 cell roc-read 582 read 584
+5408 tables roc-binder 588
+5527 tables roc-read 588 read 592
+5544 value generated-binder 1309
+5553 value generated-read 1309
+5637 tables roc-binder 599
+5756 tables roc-read 599 read 603
+5773 value generated-binder 1310
+5782 value generated-read 1310
+5957 entry_value module-value Heap.entry_value
+5970 table roc-binder 627
+5986 key roc-binder 628
+6057 table roc-read 627 read 634
+6074 identity_of module-value Heap.identity_of
+6087 key roc-read 628 read 639
+6106 place roc-binder 643
+6137 table roc-read 627 read 649
+6154 place roc-read 643 read 652
+6206 entry roc-binder 661
+6237 entry roc-read 661 read 666
+6395 entry_with_value module-value Heap.entry_with_value
+6426 ordinal roc-binder 805
+6442 held roc-binder 806
+6471 value roc-binder 807
+6503 held roc-read 806 read 809
+6532 key roc-binder 814
+6569 ordinal roc-read 805 read 819
+6603 key roc-read 814 read 825
+6616 value roc-read 807 read 827
+6725 table_with module-value Heap.table_with
+6750 entries roc-binder 690
+6768 places roc-binder 691
+6783 size roc-binder 692
+6804 next_ordinal roc-binder 693
+6841 key roc-binder 694
+6855 value roc-binder 695
+6890 identity roc-binder 699
+6902 identity_of module-value Heap.identity_of
+6915 key roc-read 694 read 702
+6943 places roc-read 691 read 706
+6952 identity roc-read 699 read 708
+6974 place roc-binder 712
+7106 entries roc-read 690 read 718
+7116 place roc-read 712 read 720
+7129 entry roc-binder 723
+7139 entry_with_value module-value Heap.entry_with_value
+7157 entry roc-read 723 read 726
+7165 value roc-read 695 read 727
+7184 value generated-binder 1314
+7193 value generated-read 1314
+7279 places roc-read 691 read 732
+7294 size roc-read 692 read 734
+7315 next_ordinal roc-read 693 read 736
+7378 kept roc-binder 743
+7392 key roc-read 694 read 745
+7411 number roc-binder 749
+7436 number roc-read 749 read 752
+7477 key roc-read 694 read 759
+7491 evaluated_3 generated-binder 1315
+7516 size roc-read 692 read 789
+7534 evaluated_4 generated-binder 1316
+7559 next_ordinal roc-read 693 read 793
+7609 entries roc-read 690 read 764
+7632 next_ordinal roc-read 693 read 768
+7671 kept roc-read 743 read 774
+7685 value roc-read 695 read 776
+7732 places roc-read 691 read 780
+7741 identity roc-read 699 read 782
+7764 entries roc-read 690 read 785
+7784 evaluated_3 generated-read 1315
+7812 evaluated_4 generated-read 1316
+7851 compacted module-value Heap.compacted
+7871 entries roc-binder 955
+7889 places roc-binder 956
+7904 size roc-binder 957
+7925 next_ordinal roc-binder 958
+7959 kept roc-var-binder 961 every-version
+7966 ref stdlib Stdlib.ref
+7991 moved' roc-var-binder 963 every-version
+8000 ref stdlib Stdlib.ref
+8033 entries roc-read 955 read 967
+8047 entry roc-binder 966
+8062 moved' roc-var-read 963 version 968 read 970
+8168 moved' roc-var-read 963 version 968 read 974
+8190 kept roc-var-read 961 version 968 read 978
+8208 entry roc-read 966 read 983
+8250 kept roc-var-read 961 version 968 read 991
+8354 kept roc-var-read 961 version 968 read 995
+8361 entry roc-read 966 read 997
+8404 moved roc-binder 1002
+8413 moved' roc-var-read 963 version 965 read 1003
+8437 kept roc-var-read 961 version 965 read 1006
+8464 places roc-read 956 read 1010
+8480 place roc-binder 1015
+8594 moved roc-read 1002 read 1019
+8602 place roc-read 1015 read 1021
+8618 value generated-binder 1320
+8627 value generated-read 1320
+8713 size roc-read 957 read 1026
+8734 next_ordinal roc-read 958 read 1028
+8767 table_without module-value Heap.table_without
+8795 entries roc-binder 843
+8813 places roc-binder 844
+8828 size roc-binder 845
+8849 next_ordinal roc-binder 846
+8886 key roc-binder 847
+8919 identity roc-binder 851
+8931 identity_of module-value Heap.identity_of
+8944 key roc-read 847 read 854
+8972 places roc-read 844 read 858
+8981 identity roc-read 851 read 860
+9003 place roc-binder 864
+9024 marked roc-binder 868
+9141 entries roc-read 843 read 872
+9151 place roc-read 864 read 874
+9177 ordinal roc-binder 878
+9225 ordinal roc-read 878 read 883
+9268 value generated-binder 1318
+9277 value generated-read 1318
+9363 left roc-binder 890
+9465 size roc-read 845 read 892
+9483 remaining roc-binder 895
+9510 places roc-read 844 read 898
+9519 identity roc-read 851 read 900
+9656 marked roc-read 868 read 906
+9667 left roc-read 890 read 908
+9676 left roc-read 890 read 909
+9696 compacted module-value Heap.compacted
+9716 marked roc-read 868 read 916
+9733 remaining roc-read 895 read 918
+9751 left roc-read 890 read 920
+9772 next_ordinal roc-read 846 read 922
+9817 marked roc-read 868 read 927
+9834 remaining roc-read 895 read 929
+9852 left roc-read 890 read 931
+9873 next_ordinal roc-read 846 read 933
+9949 entries roc-read 843 read 939
+9967 places roc-read 844 read 941
+9982 size roc-read 845 read 943
+10003 next_ordinal roc-read 846 read 945
+10038 entry_from module-value Heap.entry_from
+10050 table roc-binder 1043
+10066 ordinal roc-binder 1044
+10113 entries roc-binder 1048
+10124 table roc-read 1043 read 1051
+10161 entries roc-read 1048 read 1056
+10171 ordinal roc-read 1044 read 1058
+10192 entry roc-binder 1062
+10217 entry roc-read 1062 read 1067
+10234 ordinal roc-read 1044 read 1069
+10253 entry roc-read 1062 read 1072
+10279 low roc-var-binder 1077 every-version
+10285 ref stdlib Stdlib.ref
+10300 high roc-var-binder 1079 every-version
+10307 ref stdlib Stdlib.ref
+10334 entries roc-read 1048 read 1084
+10357 ordinal roc-read 1044 read 1087
+10396 low roc-var-read 1077 version 1093 read 1091
+10403 high roc-var-read 1079 version 1093 read 1092
+10423 middle roc-binder 1096
+10463 low roc-var-read 1077 version 1093 read 1100
+10470 high roc-var-read 1079 version 1093 read 1101
+10490 below roc-binder 1104
+10517 entries roc-read 1048 read 1108
+10527 middle roc-read 1096 read 1110
+10547 entry roc-binder 1114
+10571 entry roc-read 1114 read 1118
+10588 ordinal roc-read 1044 read 1120
+10705 below roc-read 1104 read 1128
+10723 low roc-var-read 1077 version 1093 read 1131
+10741 middle roc-read 1096 read 1134
+10775 high roc-var-read 1079 version 1093 read 1138
+10783 middle roc-read 1096 read 1140
+10829 entries roc-read 1048 read 1144
+10840 low roc-var-read 1077 version 1093 read 1146
+10857 entry roc-binder 1150
+10873 entry roc-read 1150 read 1153
+10936 tables_with module-value Heap.tables_with
+10949 tables roc-binder 1334
+10974 write roc-binder 1335
+11126 tables roc-read 1334 read 1339
+11139 write roc-read 1335 read 1342
+11155 value generated-binder 1328
+11164 value generated-read 1328
+11254 cell_with_table module-value Heap.cell_with_table
+11271 cell roc-binder 1291
+11285 write roc-binder 1292
+11327 cell roc-read 1291 read 1294
+11347 tables roc-binder 1298
+11368 tables_with module-value Heap.tables_with
+11381 tables roc-read 1298 read 1303
+11390 write roc-read 1292 read 1304
+11410 tables roc-binder 1307
+11431 tables_with module-value Heap.tables_with
+11444 tables roc-read 1307 read 1312
+11453 write roc-read 1292 read 1313
+11570 with_entry module-value Heap.with_entry
+11582 cells roc-binder 1173
+11605 id roc-binder 1174
+11616 key roc-binder 1175
+11630 value roc-binder 1176
+11770 cells roc-read 1173 read 1180
+11778 id roc-read 1174 read 1182
+11788 cell roc-binder 1185
+11797 cell_with_table module-value Heap.cell_with_table
+11814 cell roc-read 1185 read 1188
+11826 table roc-binder 1191
+11836 table_with module-value Heap.table_with
+11848 table roc-read 1191 read 1194
+11856 key roc-read 1175 read 1195
+11862 value roc-read 1176 read 1196
+11884 value generated-binder 1322
+11893 value generated-read 1322
+11983 without_entry module-value Heap.without_entry
+11998 cells roc-binder 1214
+12021 id roc-binder 1215
+12032 key roc-binder 1216
+12170 cells roc-read 1214 read 1220
+12178 id roc-read 1215 read 1222
+12188 cell roc-binder 1225
+12197 cell_with_table module-value Heap.cell_with_table
+12214 cell roc-read 1225 read 1228
+12226 table roc-binder 1231
+12236 table_without module-value Heap.table_without
+12251 table roc-read 1231 read 1234
+12259 key roc-read 1216 read 1235
+12279 value generated-binder 1324
+12288 value generated-read 1324
+12381 cleared module-value Heap.cleared
+12390 cells roc-binder 1252
+12413 id roc-binder 1253
+12548 cells roc-read 1252 read 1257
+12556 id roc-read 1253 read 1259
+12566 cell roc-binder 1262
+12575 cell_with_table module-value Heap.cell_with_table
+12592 cell roc-read 1262 read 1265
+12604 table roc-binder 1268
+12617 empty_table module-value Heap.empty_table
+12651 table roc-read 1268 read 1275
+12696 value generated-binder 1326
+12705 value generated-read 1326
+12792 with_iterator_at module-value Heap.with_iterator_at
+12810 cells roc-binder 1360
+12833 id roc-binder 1361
+12844 next roc-binder 1362
+12981 cells roc-read 1360 read 1366
+12989 id roc-read 1361 read 1368
+12999 cell roc-binder 1371
+13014 cell roc-read 1371 read 1373
+13037 walk roc-binder 1377
+13060 walk roc-read 1377 read 1382
+13077 next roc-read 1362 read 1384
+13188 value generated-binder 1330
+13197 value generated-read 1330
+13353 native_name module-value Heap.native_name
+13366 native roc-binder 1401
+13401 native roc-read 1401 read 1403
+13952 paint roc-binder 1507
+13970 paint roc-read 1507 read 1509
+14247 move roc-binder 1557
+14264 move roc-read 1557 read 1559
+14415 sense roc-binder 1587
+14433 sense roc-read 1587 read 1589
+14535 timing roc-binder 1605
+14554 timing roc-read 1605 read 1607
+14778 name roc-binder 1635
+14789 error_name_text module-value Heap.error_name_text
+14806 name roc-read 1635 read 1638
+14864 property_value module-value Heap.property_value
+14880 properties roc-binder 1680
+14912 key roc-binder 1681
+14962 properties roc-read 1680 read 1685
+14980 found roc-binder 1689
+15003 found roc-read 1689 read 1693
+15027 key roc-read 1681 read 1695
+15047 found roc-binder 1699
+15059 found roc-read 1699 read 1702
+15124 has_property module-value Heap.has_property
+15138 properties roc-binder 1719
+15170 key roc-binder 1720
+15205 properties roc-read 1719 read 1723
+15223 found roc-binder 1727
+15246 found roc-read 1727 read 1731
+15270 key roc-read 1720 read 1733
+15454 instance_property module-value Heap.instance_property
+15473 cells roc-binder 1762
+15587 class_ roc-binder 1764
+15608 properties roc-binder 1765
+15626 key roc-binder 1766
+15733 properties roc-read 1765 read 1770
+15751 found roc-binder 1774
+15774 found roc-read 1774 read 1778
+15798 key roc-read 1766 read 1780
+15818 found roc-binder 1784
+15834 found roc-read 1784 read 1789
+15891 cell_at module-value Heap.cell_at
+15900 cells roc-read 1762 read 1797
+15909 class_ roc-read 1764 read 1800
+15942 methods roc-binder 1805
+15981 methods roc-read 1805 read 1809
+15996 found roc-binder 1813
+16019 found roc-read 1813 read 1817
+16043 key roc-read 1766 read 1819
+16063 found roc-binder 1823
+16079 found roc-read 1823 read 1828
+16233 properties_with module-value Heap.properties_with
+16250 properties roc-binder 1855
+16282 key roc-binder 1856
+16297 value roc-binder 1857
+16365 properties roc-read 1855 read 1861
+16383 found roc-binder 1865
+16406 found roc-read 1865 read 1869
+16430 key roc-read 1856 read 1871
+16450 position roc-binder 1875
+16569 properties roc-read 1855 read 1879
+16582 position roc-read 1875 read 1881
+16602 key roc-read 1856 read 1884
+16615 value roc-read 1857 read 1886
+16645 value generated-binder 1334
+16654 value generated-read 1334
+16776 properties roc-read 1855 read 1895
+16798 key roc-read 1856 read 1899
+16811 value roc-read 1857 read 1901
+16840 with_property module-value Heap.with_property
+16855 cells roc-binder 1917
+16878 id roc-binder 1918
+16889 key roc-binder 1919
+16904 value roc-binder 1920
+17044 cells roc-read 1917 read 1924
+17052 id roc-read 1918 read 1926
+17062 cell roc-binder 1929
+17077 cell roc-read 1929 read 1931
+17097 properties roc-binder 1935
+17122 properties_with module-value Heap.properties_with
+17139 properties roc-read 1935 read 1940
+17152 key roc-read 1919 read 1941
+17158 value roc-read 1920 read 1942
+17259 class_ roc-binder 1945
+17267 properties roc-binder 1946
+17293 written roc-binder 1950
+17304 properties_with module-value Heap.properties_with
+17321 properties roc-read 1946 read 1953
+17334 key roc-read 1919 read 1954
+17340 value roc-read 1920 read 1955
+17361 class_ roc-read 1945 read 1958
+17369 written roc-read 1950 read 1959
+17490 value generated-binder 1336
+17499 value generated-read 1336
+17592 items_with module-value Heap.items_with
+17604 items roc-binder 2031
+17628 position roc-binder 2032
+17645 value roc-binder 2033
+17694 position roc-read 2032 read 2036
+17717 items roc-read 2031 read 2039
+17754 items roc-read 2031 read 2045
+17762 value roc-read 2033 read 2047
+17892 items roc-read 2031 read 2053
+17900 position roc-read 2032 read 2055
+17911 value roc-read 2033 read 2056
+17927 value generated-binder 1340
+17936 value generated-read 1340
+18053 with_item module-value Heap.with_item
+18064 cells roc-binder 1983
+18087 id roc-binder 1984
+18098 position roc-binder 1985
+18115 value roc-binder 1986
+18255 cells roc-read 1983 read 1990
+18263 id roc-read 1984 read 1992
+18273 cell roc-binder 1995
+18288 cell roc-read 1995 read 1997
+18307 items roc-binder 2001
+18326 items_with module-value Heap.items_with
+18338 items roc-read 2001 read 2006
+18346 position roc-read 1985 read 2007
+18357 value roc-read 1986 read 2008
+18464 value generated-binder 1338
+18473 value generated-read 1338
+18562 with_items_pushed module-value Heap.with_items_pushed
+18581 cells roc-binder 2076
+18604 id roc-binder 2077
+18615 values roc-binder 2078
+18764 cells roc-read 2076 read 2082
+18772 id roc-read 2077 read 2084
+18782 cell roc-binder 2087
+18797 cell roc-read 2087 read 2089
+18816 items roc-binder 2093
+18849 items roc-read 2093 read 2098
+18857 values roc-read 2078 read 2099
+18969 value generated-binder 1342
+18978 value generated-read 1342
+19075 with_last_dropped module-value Heap.with_last_dropped
+19094 cells roc-binder 2121
+19117 id roc-binder 2122
+19252 cells roc-read 2121 read 2126
+19260 id roc-read 2122 read 2128
+19270 cell roc-binder 2131
+19285 cell roc-read 2131 read 2133
+19304 items roc-binder 2137
+19340 items roc-read 2137 read 2142
+19448 value generated-binder 1344
+19457 value generated-read 1344
+19554 with_items module-value Heap.with_items
+19566 cells roc-binder 2169
+19589 id roc-binder 2170
+19600 values roc-binder 2171
+19746 cells roc-read 2169 read 2175
+19754 id roc-read 2170 read 2177
+19766 values roc-read 2171 read 2180
+19784 value generated-binder 1346
+19793 value generated-read 1346
