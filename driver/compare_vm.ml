@@ -45,7 +45,7 @@ let captured run =
 
 (* Whether [l] is a counts line: the refresh's COUNTS,
    `^js-vm: steps [0-9]+ cells [0-9]+ live [0-9]+ collections [0-9]+$`. *)
-let is_counts_line l =
+let is_counts_line l : bool =
   let number w = w <> "" && String.for_all (fun c -> c >= '0' && c <= '9') w in
   match String.split_on_char ' ' l with
   | [ "js-vm:"; "steps"; a; "cells"; b; "live"; c; "collections"; d ] -> number a && number b && number c && number d
