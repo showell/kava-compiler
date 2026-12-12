@@ -547,15 +547,40 @@ change; port against one pinned commit per unit, as the middle does.
    Canvas.normal_heading and direction (20334 of 20334); the rest of V3
    and V4 first runs end to end in lane 5.
 5. **V5 and the drivers, end to end.** Vm and Instructions transpiled
-   (`ArrayCall` declared, `Walk`'s equality, the Buffer-backed builder
-   rule for `local_appended`'s string), js-vm and js-canvas by hand
-   under driver/. *Accepted when:* every `.out`, `.counts` (both
+   (`ArrayCall` declared, `Walk`'s equality), js-vm and js-canvas by hand
+   under driver/. The Buffer-backed builder for `local_appended`'s string
+   is lane 6's, by decision (12-12): the transpile marks it instead.
+   *Accepted when:* every `.out`, `.counts` (both
    schedules) and `.log` matches: the corpus's 72 and 103, the 6 rails, the
    playground's 20; gate 3 holds it, inside the minute.
+   *Done (the vm-v5 branch, over roc-js-interpreter's rji-v5, whose one
+   change is the js package exposing Vm):* `probe_kava.shale unit=v5`
+   transpiles with no refusal, builds and passes the names check;
+   generated/ holds Instructions and Vm. The transpiler took: a matched
+   call's error union from the run's annotations (error_hint), Try's
+   `Ok`/`Err` payload records named as local records, a value's `!`
+   spelled `_effect` (a type's dropped), an annotation's record twinned by
+   a new payload record made its alias, a closed lambda's open body typed
+   from its own type, bare own type names qualified, and the library's
+   List.replace and I64.to_f64. The `quadratic-string-build` marker sits on
+   `local_appended`'s append (port/suspicion.txt). The drivers are hand
+   OCaml: driver/vm_commands.ml holds JsVm.roc's and JsCanvas.roc's bodies
+   (their hosts, options, frames, keys and clicks), driver/js_vm.ml and
+   driver/js_canvas.ml are the commands, and driver/compare_vm.ml runs
+   every oracle: gate 3's `vm end to end` line, vm out 189 of 189, vm counts
+   189 of 189, vm every counts 189 of 189, vm logs 15 of 15, in 9 to 15 s
+   against a 60 s bound.
+   **What it found.** Nothing differed on the first run: the transpiled V1
+   to V5, run end to end for the first time here, agree with Roc on every
+   output, every allocator and collector count on both schedules, and
+   every canvas log. What holds them is the oracles' breadth (204 inputs),
+   not a trace: a path no input takes is still unheld.
 6. **Speed, measured.** The OCaml VM against js-vm's release build on
    js/bench, js/probes and fib(22). No change in this lane: a report and a
    list of improvements for after the cutover (the 400-callback limit
-   among them); the string append is the transpiler's rule, in lane 5.
+   among them); and the string append's Buffer-backed builder rule, the
+   transpiler's, deferred here from lane 5 (the `quadratic-string-build`
+   marker on `Instructions.local_appended`).
 7. **The cutover** of V1 to V6, as the front end's layers were cut over,
    and the bytecode oracle retires once the end-to-end compare holds
    everything it held. The VM now comes before the middle, so the cutover
@@ -583,8 +608,9 @@ decision:
 5. **Speed: port as is, but the string build is the transpiler's.** The
    director decided (12-10) that a quadratic string build is fixed in the
    transpiler, by a Buffer-backed builder rule, never by hand. So `s += e`
-   (`Instructions.local_appended`) gets that rule when V5 is transpiled;
-   the persistent heap and stack stay as they are, and lane 6 measures.
+   (`Instructions.local_appended`) gets that rule in lane 6 (deferred
+   from V5's transpile on 12-12, a marker on it meanwhile); the
+   persistent heap and stack stay as they are, and lane 6 measures.
 6. **The page stays on the Roc wasm** (JsApp); the OCaml VM is the
    command-line VM and the oracle runner.
 7. **The 400-callback limit stays as is,** marked for the improvement
