@@ -551,25 +551,35 @@ change; port against one pinned commit per unit, as the middle does.
    under driver/. The Buffer-backed builder for `local_appended`'s string
    is lane 6's, by decision (12-12): the transpile marks it instead.
    *Accepted when:* every `.out`, `.counts` (both
-   schedules) and `.log` matches: the corpus's 72 and 103, the 6 rails, the
-   playground's 20; gate 3 holds it, inside the minute.
+   schedules) and `.log` matches: 189 console inputs (the corpus's 73 and
+   103 refused, the 2 extras, the playground's 9 console and 2 stripped
+   kava programs) and 15 canvas ones (the 9 samples and 6 rails); gate 3
+   holds it, inside the minute.
    *Done (the vm-v5 branch, over roc-js-interpreter's rji-v5, whose one
    change is the js package exposing Vm):* `probe_kava.shale unit=v5`
    transpiles with no refusal, builds and passes the names check;
    generated/ holds Instructions and Vm. The transpiler took: a matched
    call's error union from the run's annotations (error_hint), Try's
    `Ok`/`Err` payload records named as local records, a value's `!`
-   spelled `_effect` (a type's dropped), an annotation's record twinned by
-   a new payload record made its alias, a closed lambda's open body typed
+   spelled `_effect` (a type's dropped, and Canvas.Host's fields' by port/names.txt), any record
+   the transpiler named whose fields and types are one new payload
+   record's, in a module that sees it, made its alias (sound: the two
+   types differ only in name), a closed lambda's open body typed
    from its own type, bare own type names qualified, and the library's
-   List.replace and I64.to_f64. The `quadratic-string-build` marker sits on
-   `local_appended`'s append (port/suspicion.txt). The drivers are hand
+   List.replace, I64.to_f64 and U64.from_str (js-canvas's frames). The
+   `quadratic-string-build` marker sits on each Str.concat growing a value
+   List.replace took out, `local_appended`'s and `template_joined`'s
+   (port/suspicion.txt). The drivers are hand
    OCaml: driver/vm_commands.ml holds JsVm.roc's and JsCanvas.roc's bodies
    (their hosts, options, frames, keys and clicks), driver/js_vm.ml and
    driver/js_canvas.ml are the commands, and driver/compare_vm.ml runs
    every oracle: gate 3's `vm end to end` line, vm out 189 of 189, vm counts
-   189 of 189, vm every counts 189 of 189, vm logs 15 of 15, in 9 to 15 s
-   against a 60 s bound.
+   189 of 189, vm every counts 189 of 189, vm logs 15 of 15, in 10 to 18 s
+   against a 60 s bound. The compare runs each command's own argument
+   handling (Vm_commands.js_vm_main, js_canvas_main) with the refresh's
+   arguments: each console input plain, with `--counts`, and collecting at
+   every allocation with `--counts`, the counts line held to the refresh's
+   pattern and to its place (last, or last but one before a fault).
    **What it found.** Nothing differed on the first run: the transpiled V1
    to V5, run end to end for the first time here, agree with Roc on every
    output, every allocator and collector count on both schedules, and

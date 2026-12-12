@@ -29,7 +29,7 @@ name its risk doesn't run.
 | 1. Build | type errors, and warnings left in (warnings are errors, but for the ones the dune flags turn off, which the gate's line lists) | seconds | always |
 | 2. Tests | a builtin drifting from Roc's meaning; a compiler rule no oracle holds; a transpiler rule | under a second | always |
 | 3. Oracle compare | the port disagreeing with Roc on any corpus input; a hand-edited oracle; a token that disagrees with its source; an exception on a cut text; a fault text no oracle holds; the transpiled reader's strip text or refusal disagreeing with kava's; the transpiled ownership rules' Found or refusal disagreeing with `kava-found 1`; the transpiled bytecode compiler's output disagreeing with js-dump's; the transpiled VM's output, counts or canvas log disagreeing with js-vm's or js-canvas's | about 20 s | always, from the lexer lane on |
-| 4. Generated code is fresh | a hand edit to generated OCaml, or OCaml left stale after a transpiler change | about 16 s | while a module is generated: kava's middle, U1 to U3, and the VM's V1 and V2, now |
+| 4. Generated code is fresh | a hand edit to generated OCaml, or OCaml left stale after a transpiler change | about 16 s | while a module is generated: kava's middle, U1 to U3, and the VM's V1 to V5, now |
 
 **1. Build.** `dune build`, with warnings as errors in the dune flags. The
 flags turn some warnings off (4, 9, 40, 41, 42, 44, 45 and 70 everywhere,
@@ -342,17 +342,21 @@ lane 3): each line's call made again from the line's own inputs, by the
 transpiled ValueRules and the library's F64, and the line written again,
 byte for byte; every one must match, as many as the MANIFEST's lines.
 
-Then **the VM end to end** (`driver/compare_vm.exe`, about 9 to 15 s,
+Then **the VM end to end** (`driver/compare_vm.exe`, about 10 to 18 s,
 bound 60 s, lane 5's minute), the VM's V5 and everything under it
 (docs/VM.md, lane 5): the transpiled VM run by the hand drivers' bodies
 (driver/vm_commands.ml: JsVm.roc's and JsCanvas.roc's hosts, options,
 frames, keys and clicks; driver/js_vm.ml and driver/js_canvas.ml are the
-commands). Each console input (an `.out` beside it) runs as js-vm with
-`--counts` on the doubling schedule: what it printed but the counts line,
-with `[exit <code>]`, against `.out`, and the counts line (`none` for a
-program refused before it ran) against `.counts`; then collecting at every
-allocation, its counts line against `.every.counts`, and the rest must be
-`.out` again. Each canvas input (a `.log` beside it) is recorded as
+commands; the compare calls their argument handling, js_vm_main and
+js_canvas_main, with the arguments the refresh passed). Each console input
+(an `.out` beside it) runs as js-vm three times, as the refresh ran it:
+plain, what it printed with `[exit <code>]` against `.out`; with
+`--counts`, its counts line (`none` for a program refused before it ran)
+against `.counts`; and with `--collect-at-every-allocation --counts`
+against `.every.counts`. A counts line must have the refresh's shape
+(COUNTS) and stand where js-vm prints it, last on exit 0 and last but one
+on exit 1, and each counted run without it must be the plain run, with
+its exit code. Each canvas input (a `.log` beside it) is recorded as
 js-canvas, a sample at goldens.txt's frames, keys and clicks, a rail at 3
 frames, against `.log`. It prints a line a kind (`vm out`, `vm counts`, `vm
 every counts`, `vm logs`: N of M match), each differing input's first
@@ -458,7 +462,8 @@ ParserBasics, Parser, ClassDesugaring, ScopeLayout and the printer
 AstLines; Shared_refusal, split out of ParserBasics by hand since) are
 cut over, and so is Resolve. Since the middle-u12c lane, `generated/`
 holds kava's middle (U1 to U3 now, docs/MIDDLE.md), and since the
-vm-v1v2 lane the VM's V1 and V2 with the bytecode printer
+vm-v1v2 lane the VM's V1 and V2 with the bytecode printer (V3 to V5
+since the vm-v3v4 and vm-v5 lanes)
 (oracles/roc/BytecodeLines.roc; docs/VM.md), their entries in
 port/entry_points.txt, all one run: roc-types reads
 oracles/roc/PortTypes.roc, an app that imports them all, from the run's

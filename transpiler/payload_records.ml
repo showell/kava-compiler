@@ -114,11 +114,20 @@ let name names ~cut_over ~seen_by ~(declared : Equality.declared list) (modules 
       { m with type_declarations = !added @ type_declarations }
   in
   let rewritten = List.map (fun (m, _, _) -> rewrite m) modules in
-  (* A record the transpiler named in a module that sees a new payload
-     record of its fields and types (Instructions.boxed_updated_argument,
-     the annotation's `{ ... }` of Bytecode's UpdateBoxed payload, named
-     before the payload was) is that payload record: an alias of it, so a
-     payload passed whole is the argument's type. *)
+  (* The scope, wider than the case that asked for it: every record the
+     transpiler named (any declaration with named_for: an annotation's
+     anonymous record, a local record, an argument record), in every module
+     not cut over, whose fields and field types are those of exactly one new
+     payload record that module sees (Equality.record_owner over the visible
+     ones), becomes an alias of that payload record. The case that asked:
+     Instructions.boxed_updated_argument, the annotation's `{ ... }` of
+     Bytecode's UpdateBoxed payload, named before the payload was, so a
+     payload passed whole is the argument's type. Sound however wide: two
+     OCaml records of the same fields and types are interchangeable but for
+     their names, so an alias changes no value and no code, only which name
+     the type checker accepts; a record the module declared itself (no
+     named_for), and a twin of two payload records (no one owner), are left
+     alone. *)
   let new_payloads = List.filter_map (fun (_, owner) -> if List.exists (fun (d : Equality.declared) -> d.qualified = owner) declared then None else Some owner) !named in
   let payload_declared = List.filter (fun (d : Equality.declared) -> List.mem d.qualified new_payloads) (Equality.declared_types rewritten) in
   let aliased (m : roc_module) =

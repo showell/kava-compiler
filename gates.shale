@@ -32,7 +32,8 @@
 -- run by the hand drivers, to the `.out`, `.counts` (both schedules) and
 -- `.log` oracles end to end (driver/compare_vm.ml);
 -- gate 4 runs the transpiler again and requires generated/ byte
--- for byte (none is generated now: it says so). Any failing stops the
+-- for byte (kava's middle and the VM are generated now; with none it says
+-- so). Any failing stops the
 -- run. The freshness line
 -- warns when the Roc parser has moved since the oracles were written, and
 -- never fails. The numbers line counts the sites where the port's numbers
@@ -349,7 +350,7 @@ end
 -- (driver/vm_commands.ml, JsVm.roc's and JsCanvas.roc's) against every
 -- console input's `.out`, `.counts` and `.every.counts` and every canvas
 -- input's `.log`; each kind N of N, as many as oracles/vm/MANIFEST counts,
--- within VM_COMPARE_BOUND_MS. About 9 to 15 s.
+-- within VM_COMPARE_BOUND_MS. About 10 to 18 s.
 function vm_end_to_end()
   local manifest = read("oracles/vm/MANIFEST")
   local wanted = {}
