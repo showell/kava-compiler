@@ -3553,6 +3553,51 @@ let () =
     (match destructured ~typed:true with Some t, [] -> contains_text t "({ machine = machine; _ } : pair)" | _ -> false);
   check "near miss: with no type for the value either, the pattern is refused"
     (match destructured ~typed:false with None, [ Refusal.Pattern_parameter ] -> true | _ -> false);
+  (* Payload-record aliasing (payload_records.ml): a record the transpiler
+     named (named_for) of a new payload record's fields and types is an
+     alias of it (Instructions.boxed_updated_argument and Bytecode's
+     UpdateBoxed payload). *)
+  let twin_record ?(named_for = Some "g") ?(field_type = u8) name =
+    { type_declaration_span = None; named_for; type_kind = Alias; type_name = name; type_parameters = [];
+      definition = node (Type_record [ { field_name = "items"; field_type } ]) }
+  in
+  let aliased_twins twins =
+    let m = module_with "A" (binding_union :: twins) in
+    let index =
+      Checked_types.index
+        [ { Checked_types.category = Checked_types.Pattern; tag = "test"; span = Some { Span.start = { line = 50; column = 1 }; stop = { line = 50; column = 2 } };
+            type_text = "A.Binding" } ]
+    in
+    let user = { definition_span = None; definition_name = "f"; annotation = None;
+                 definition_value = node (Lambda { parameters = [ node ~line:50 (Tag_pattern { tag = "Patterned"; payloads = [ node (Binding "p") ] }) ]; body = variable "x" }) } in
+    let modules, _ = Payload_records.name (Names.of_renames (Hashtbl.create 1)) ~cut_over:[] ~seen_by:(fun m -> [ m ]) ~declared:(Equality.declared_types [ m ]) [ (m, index, [ user ]) ] in
+    List.concat_map (fun (m : roc_module) -> List.map (fun (d : type_declaration) -> (d.type_name, d.definition.shape)) m.type_declarations) modules
+  in
+  let twins = aliased_twins [ twin_record "Twin"; twin_record ~named_for:None "Own"; twin_record ~field_type:(node (Type_name "Str")) "Other" ] in
+  let shape_of name = List.assoc name twins in
+  check "a named record of a new payload record's fields and types is an alias of it"
+    (match (shape_of "binding_patterned", shape_of "Twin") with Type_record _, Type_name "A.binding_patterned" -> true | _ -> false);
+  check "near miss: a record the module declares itself (no named_for) stays a record"
+    (match shape_of "Own" with Type_record _ -> true | _ -> false);
+  check "near miss: a named record whose field types differ stays a record"
+    (match shape_of "Other" with Type_record _ -> true | _ -> false);
+  (* The closed-lambda rule (generalized_lambdas.ml): a lambda Roc gave a
+     closed type whose body's nodes it left open (Vm.array_sort!'s
+     is_undefined) has its body typed from its own type. *)
+  let closed_retyped binder_type =
+    let index = lambda_index ((1, Checked_types.Pattern, binder_type) :: List.tl (open_types [])) in
+    let refusals = Refusal.collector () in
+    Generalized_lambdas.retype ~index ~declared:(Equality.declared_types [ use_module ]) refusals
+      [ { definition_span = None; definition_name = "f"; annotation = None; definition_value = generalized_block ~reads:[] } ];
+    (index, Refusal.all refusals)
+  in
+  let index, refused = closed_retyped "S.Use -> Bool" in
+  check "a closed lambda's open body is typed from its own type"
+    (refused = [] && Checked_types.expression_type index (line_span 5) = Some (Checked_type.Named "S.Role")
+     && Checked_types.expression_type index (line_span 6) = Some (Checked_type.Named "S.Role"));
+  let index, refused = closed_retyped "S.Use, S.Use -> Bool" in
+  check "near miss: a closed type of another parameter count types nothing"
+    (refused = [] && Generalized_lambdas.is_generalized (Option.get (Checked_types.expression_type index (line_span 6))));
   (* Roc's `!`: a value's spelled `_effect` (Vm.roc's `key! = host.key!` beside a `key`), a type's dropped. *)
   let bang_names = Names.of_renames (Hashtbl.create 1) in
   check "a value's `!` is spelled `_effect`, wherever it falls" (Names.value bang_names "run!" = ("run_effect", false) && Names.value bang_names "key!" = ("key_effect", false));
