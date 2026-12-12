@@ -42,11 +42,15 @@
 -- - numbers: oracles/vm/numbers/ (scripts/refresh_vm_numbers.shale's,
 --   `vm-numbers 1`) has each group's file with its MANIFEST's line count,
 --   and oracles/roc/NumberDump.roc is the printer the MANIFEST's hash names;
--- - numbers copies: each `# copies <File>.roc: <line>` of NumberDump.roc's
---   header is still a line of js/roc/<File>.roc at the numbers MANIFEST's
---   commit (docs/VM.md, section 3: the printer repeats BuiltinRules' and
---   Canvas's lambdas, so a change there must be seen); skipped, saying so,
---   with no roc-js-interpreter checkout.
+--   and its MANIFEST names the same roc-js-interpreter commit as
+--   oracles/vm/MANIFEST, so the freshness lines below cover it too;
+-- - numbers copies: each piece of NumberDump.roc's code it marks as copied
+--   (`# copy: <File>.roc after: <anchor>` to `# end copy`) is
+--   js/roc/<File>.roc's at that commit, in its place: the anchor on one
+--   line, the piece's lines one after the other within 8 lines of it
+--   (docs/VM.md, section 3: the printer repeats BuiltinRules' and Canvas's
+--   code, so a change there must fail here); skipped, saying so, with no
+--   roc-js-interpreter checkout.
 --
 -- Then the freshness lines, which never fail: whether a watched file (the
 -- MANIFEST's: js/roc, roc-version) or a source differs between the
@@ -368,18 +372,75 @@ function check_numbers()
   if #printer ~= 1 or printer[1][2] ~= NUMBER_PRINTER or printer[1][3] ~= hash then
     fail(WHO .. ": 3 vm numbers: " .. NUMBER_PRINTER .. " differs from the printer that wrote " .. NUMBERS .. " (its MANIFEST's printer line): run scripts/refresh_vm_numbers.shale")
   end
-  print("ok   3 vm numbers oracle: " .. #groups .. " groups, " .. total .. " lines, written by " .. NUMBER_PRINTER .. " as committed")
+  -- One roc-js-interpreter commit for all of oracles/vm/, so the VM
+  -- freshness lines (which read oracles/vm/MANIFEST's) speak for these too.
+  local numbers_commit = numbers_manifest("commit")[1][2]
+  if numbers_commit ~= manifest_value("commit") then
+    fail(WHO .. ": 3 vm numbers: " .. NUMBERS .. " was written at roc-js-interpreter " .. sub(numbers_commit, 1, 8) .. ", " .. MANIFEST .. " at " .. sub(manifest_value("commit"), 1, 8) .. ": run scripts/refresh_vm_numbers.shale at the VM oracles' commit (or refresh both)")
+  end
+  print("ok   3 vm numbers oracle: " .. #groups .. " groups, " .. total .. " lines, written by " .. NUMBER_PRINTER .. " as committed, at the VM oracles' commit " .. sub(numbers_commit, 1, 8))
   return nil
 end
 
-function check_number_copies()
-  local copies = {}
-  for h in grep(NUMBER_PRINTER, "# copies ") do
-    local m = re_find(h.text, "^# copies ([A-Za-z]+\\.roc): (.+)$")
-    if m == nil then fail(WHO .. ": 3 vm numbers copies: " .. NUMBER_PRINTER .. ":" .. h.line .. " is not `# copies <File>.roc: <line>`") end
-    push(copies, {file = m.groups[1], text = m.groups[2]})
+-- A file's lines as the copies check compares them: trimmed, blank and
+-- comment lines left out, `BuiltinRules.` and `Canvas.` taken off names.
+function compared_lines(text)
+  local out = {}
+  for l in lines(text) do
+    local t = trim(l)
+    if t ~= "" and not starts_with(t, "#") then push(out, re_replace(re_replace(t, "\\bBuiltinRules\\.", ""), "\\bCanvas\\.", "")) end
   end
-  if #copies == 0 then fail(WHO .. ": 3 vm numbers copies: " .. NUMBER_PRINTER .. " names no copied line") end
+  return out
+end
+
+-- NumberDump.roc's copied pieces: {file, anchor, lines}, each the code
+-- between `# copy: <File>.roc after: <anchor>` and `# end copy`.
+function copied_pieces()
+  local pieces = {}
+  local current = nil
+  for l in lines(read(NUMBER_PRINTER)) do
+    local t = trim(l)
+    local m = re_find(t, "^# copy: ([A-Za-z]+\\.roc) after: (.+)$")
+    if m ~= nil then
+      if current ~= nil then fail(WHO .. ": 3 vm numbers copies: a `# copy:` inside another in " .. NUMBER_PRINTER) end
+      current = {file = m.groups[1], anchor = m.groups[2], text = {}}
+    elseif t == "# end copy" then
+      if current == nil then fail(WHO .. ": 3 vm numbers copies: an `# end copy` with no `# copy:` in " .. NUMBER_PRINTER) end
+      current.lines = compared_lines(join(current.text, "\n"))
+      push(pieces, current)
+      current = nil
+    elseif current ~= nil then
+      push(current.text, l)
+    end
+  end
+  if current ~= nil then fail(WHO .. ": 3 vm numbers copies: a `# copy:` with no `# end copy` in " .. NUMBER_PRINTER) end
+  return pieces
+end
+
+-- Where [piece] stands in [source] (compared lines): nil, or why not.
+function piece_misses(piece, source)
+  local anchors = {}
+  for i = 1, #source do if source[i] == piece.anchor then push(anchors, i) end end
+  if #anchors ~= 1 then return "its anchor `" .. piece.anchor .. "` is on " .. #anchors .. " lines, not one" end
+  local at = anchors[1]
+  for start = at, at + 8 do
+    if start + #piece.lines - 1 <= #source then
+      local same = true
+      for k = 1, #piece.lines do
+        if source[start + k - 1] ~= piece.lines[k] then
+          same = false
+          break
+        end
+      end
+      if same then return nil end
+    end
+  end
+  return "its " .. #piece.lines .. " lines (from `" .. piece.lines[1] .. "`) are not the file's within 8 lines of `" .. piece.anchor .. "`"
+end
+
+function check_number_copies()
+  local pieces = copied_pieces()
+  if #pieces == 0 then fail(WHO .. ": 3 vm numbers copies: " .. NUMBER_PRINTER .. " marks no copied piece") end
   if not exists(SOURCE .. "/roc-version") then
     print("skip 3 vm numbers copies: no roc-js-interpreter checkout at " .. SOURCE)
     return nil
@@ -387,18 +448,19 @@ function check_number_copies()
   local commit = numbers_manifest("commit")[1][2]
   local held = {}
   local missing = {}
-  for c in copies do
+  local count = 0
+  for c in pieces do
     if not has_key(held, c.file) then
       local r = run({"git", "show", commit .. ":js/roc/" .. c.file}, {cwd = SOURCE, timeout_ms = 30000, whole = 4000000})
       if r.code ~= 0 then fail(WHO .. ": 3 vm numbers copies: git show " .. sub(commit, 1, 8) .. ":js/roc/" .. c.file .. " failed: " .. trim(r.out)) end
-      local set = {}
-      for l in lines(r.out) do set[trim(l)] = true end
-      held[c.file] = set
+      held[c.file] = compared_lines(r.out)
     end
-    if not has_key(held[c.file], c.text) then push(missing, c.file .. ": " .. c.text) end
+    local why = piece_misses(c, held[c.file])
+    if why ~= nil then push(missing, c.file .. ": " .. why) end
+    count = count + #c.lines
   end
-  if #missing > 0 then fail(WHO .. ": 3 vm numbers copies: lines NumberDump.roc copies are no longer in js/roc at " .. sub(commit, 1, 8) .. ":\n  " .. join(missing, "\n  ")) end
-  print("ok   3 vm numbers copies: " .. #copies .. " copied lines, each still in its js/roc file at " .. sub(commit, 1, 8))
+  if #missing > 0 then fail(WHO .. ": 3 vm numbers copies: NumberDump.roc's copies are no longer js/roc's at " .. sub(commit, 1, 8) .. ":\n  " .. join(missing, "\n  ")) end
+  print("ok   3 vm numbers copies: " .. #pieces .. " pieces of NumberDump.roc's code (" .. count .. " lines) are js/roc's, each in its place, at " .. sub(commit, 1, 8))
   return nil
 end
 

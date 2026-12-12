@@ -1,6 +1,7 @@
 (* Roc's F64 transcendentals, ported exactly: the pinned Roc's
-   src/builtins/float_math/ (0.1.0_RC1, commit 15177e91): f64.zig's pow and
-   atan, ieee.zig's powFn and scalePowerOfTwo, tan.zig's sin64, cos64 and
+   src/builtins/float_math/ (0.1.0_RC1, commit 15177e91): f64.zig's pow, and
+   its atan, which is the pinned Zig's std.math.atan (fdlibm's s_atan.c) as
+   f64.zig copies it, bit for bit by its own test; ieee.zig's powFn and scalePowerOfTwo, tan.zig's sin64, cos64 and
    tan64, trig.zig's kernels, rem_pio2.zig and rem_pio2_large.zig. Those are
    fdlibm's and musl's algorithms, which Roc carries in its builtins so every
    target gives the same bits; the C library's (glibc's, OCaml's
@@ -236,7 +237,7 @@ let rec pow b e =
         let result = finite_power_magnitude (Float.abs b) e in
         if b < 0.0 && is_odd_integer e then -.result else result
 
-(* ---- f64.zig's atan (fdlibm's s_atan.c) --------------------------------- *)
+(* ---- f64.zig's atan: Zig std's atan (fdlibm's s_atan.c) ---------------- *)
 
 let atan_high = [| 4.63647609000806093515e-01; 7.85398163397448278999e-01; 9.82793723247329054082e-01; 1.57079632679489655800e+00 |]
 let atan_low = [| 2.26987774529616870924e-17; 3.06161699786838301793e-17; 1.39033110312309984516e-17; 6.12323399573676603587e-17 |]

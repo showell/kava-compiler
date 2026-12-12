@@ -238,8 +238,8 @@ let number_tests () =
          (0xc415_af1d_78b5_8c40L, 0x3fe4_a5e6_05fd_6450L, 0x3fe8_7272_0fc6_0d3dL, 0x3feb_06fb_be99_5394L);
          (0x54b2_49ad_2594_c37dL, 0xbfd8_5c5e_5b92_9359L, 0x3fed_9757_4968_41f5L, 0xbfda_5807_d6f7_6f7dL);
          (0x7fef_ffff_ffff_ffffL, 0x3f74_52fc_98b3_4e97L, 0xbfef_ffe6_2ecf_ab75L, 0xbf74_530c_fe72_9484L) ]);
-  check "near miss: F64.sin 2.5 is Roc's ...cab0, where the C library's is ...cab1"
-    (bits_are (F64.sin 2.5) 0x3fe3_26af_0dcf_cab0L && not (bits_are (F64.sin 2.5) (Int64.bits_of_float (Float.sin 2.5))));
+  check "near miss: F64.sin 2.5 is Roc's ...cab0, not ...cab1, glibc's answer (vm-numbers 1's first run)"
+    (bits_are (F64.sin 2.5) 0x3fe3_26af_0dcf_cab0L && not (bits_are (F64.sin 2.5) 0x3fe3_26af_0dcf_cab1L));
   check "F64.atan's branches (f64.zig: 0.6, 1.1875, 2.4375, 2^66)"
     (List.for_all
        (fun (x, a) -> bits_are (F64.atan (Int64.float_of_bits x)) a)

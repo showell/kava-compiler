@@ -310,11 +310,16 @@ The VM gate's last two checks, **the numbers oracle** and **its copies**:
 oracles/vm/numbers/ (`vm-numbers 1`, scripts/refresh_vm_numbers.shale's)
 holds each group its MANIFEST names with its line count, and nothing else;
 oracles/roc/NumberDump.roc is the printer the MANIFEST's `printer` line's
-hash names; and each line its header says it copies (`# copies
-<File>.roc: <line>`, BuiltinRules' Math lambdas and Canvas's heading and
-direction) is still a line of js/roc/<File>.roc at the numbers MANIFEST's
-commit, so a change to the Roc the printer repeats is seen (skipped, saying
-so, with no roc-js-interpreter checkout). Then **the numbers compare**
+hash names, and its MANIFEST names the VM MANIFEST's roc-js-interpreter
+commit (so the VM freshness lines cover it); and each piece of its code
+marked as copied (`# copy: <File>.roc after: <anchor>` to `# end copy`:
+BuiltinRules' Math lambdas, Canvas's heading and direction) is
+js/roc/<File>.roc's at that commit in its place, the anchor on one line and
+the piece's lines one after the other within 8 lines of it (trimmed,
+comments left out, `BuiltinRules.` and `Canvas.` taken off), so a change to
+the Roc the printer repeats fails the gate (skipped, saying so, with no
+roc-js-interpreter checkout). Planted when written: `floored + 1.0` made
+`floored + 2.0` in the round piece failed it, naming the piece. Then **the numbers compare**
 (`driver/compare_numbers.exe`, about 0.4 s), the VM's V1 (docs/VM.md,
 lane 3): each line's call made again from the line's own inputs, by the
 transpiled ValueRules and the library's F64, and the line written again,

@@ -1,4 +1,4 @@
--- budget: steps=300000000 arena_bytes=268435456
+-- budget: steps=150000000 arena_bytes=268435456
 -- scripts/number_divergence.shale: every place the port's numbers can
 -- diverge from Roc's, found in the code as it is now (docs/GATES.md, "The
 -- number divergence report"). It never fails. From the repository's root:
@@ -161,6 +161,8 @@ end
 -- itself is the source.
 function raising(defs, pattern)
   local raisers = {}
+  local by_name = {}
+  for d in defs do by_name[d.name] = d end
   for d in defs do
     if d.module ~= "Crash" and re_find(d.body, pattern) ~= nil then push(raisers, d.name) end
   end
@@ -170,8 +172,7 @@ function raising(defs, pattern)
     for d in defs do
       if d.module ~= "Crash" and not contains_item(raisers, d.name) then
         for r in raisers do
-          local target = nil
-          for x in defs do if x.name == r then target = x end end
+          local target = by_name[r]
           if target.name ~= d.name and re_find(d.body, call_pattern(target, d.module)) ~= nil then
             push(raisers, d.name)
             changed = true
