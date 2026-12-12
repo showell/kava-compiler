@@ -187,6 +187,10 @@ let rec record_alias environment (checked : Checked_type.t) =
     when not (List.exists (fun (_, f) -> f = [ "after"; "before" ]) environment.record_aliases) ->
     (* Str.split_first's record is the library's own. *)
     Some { ocaml_type = "Rstr.split"; own = false; roc_name = "Str.Split" }
+  | Record { fields = [ ("list", _); ("prev", _) ]; record_is_open = false }
+    when not (List.exists (fun (_, f) -> f = [ "list"; "prev" ]) environment.record_aliases) ->
+    (* List.replace's record is the library's own (Rlist.replaced). *)
+    Some { ocaml_type = "_ Rlist.replaced"; own = false; roc_name = "List.Replaced" }
   | Record { fields; record_is_open = false } ->
     let names = List.sort compare (List.map fst fields) in
     (* Whether a declared record's field types are the checked record's
@@ -435,9 +439,11 @@ let sum_arguments = function
   | _ -> None
 
 (* The Dec methods a whole-number Dec takes, each with the I64 function it
-   is (see the Method_call case): Roc's saturation is at Dec's bounds, past
-   63 bits, where I64's checked step crashes instead. *)
-let dec_methods = [ ("minus_saturated", "minus"); ("plus_saturated", "plus") ]
+   is and its count of arguments (see the Method_call case): Roc's
+   saturation is at Dec's bounds, past 63 bits, where I64's checked step
+   crashes instead; a whole Dec's to_f64 is its int's, exact to 2^53
+   (Vm.array_from!'s index counter). *)
+let dec_methods = [ ("minus_saturated", ("minus", 1)); ("plus_saturated", ("plus", 1)); ("to_f64", ("to_f64", 0)) ]
 
 (* The support library module for a number type the checker names. *)
 let number_module = function
@@ -956,7 +962,7 @@ let alternatives_as_first (alternatives : pattern list) =
   in
   List.map as_first alternatives
 
-let rec pattern ?expected ?builtin environment (p : pattern) : string option =
+let rec pattern ?expected ?builtin ?value_alias environment (p : pattern) : string option =
   match p.shape with
   | Binding name ->
     let* ocaml, note = bound_name environment p name in
@@ -1033,7 +1039,11 @@ let rec pattern ?expected ?builtin environment (p : pattern) : string option =
     Some (parenthesized (String.concat ", " items))
   | Record_pattern fields -> (
     let checked = Option.bind p.span (Checked_types.pattern_type environment.types) in
-    let alias = Option.bind checked (record_alias environment) in
+    (* The pattern's own shape names its alias; when it names none (the
+       checker prints the shape, and its field types agree with no one
+       alias), a destructuring let's value names it (value_alias):
+       `{ machine, values } = CollectionRules.iterated(...)` is an Iterated. *)
+    let alias = match Option.bind checked (record_alias environment) with Some a -> Some a | None -> value_alias in
     let declared = Option.map (fun r -> r.ocaml_type) alias in
     let roc_type = match alias with Some r -> r.roc_name | None -> "" in
     (* The annotation's type, when the place gives one, is the precise one
@@ -1607,7 +1617,7 @@ let rec expression environment (e : expression) : string option =
   | Method_call { receiver; method_name; arguments } -> (
     let receiver_type = method_receiver_type environment receiver in
     match Option.bind receiver_type receiver_module with
-    | None when receiver_type = Some (Named "Dec") && List.mem_assoc method_name dec_methods && List.length arguments = 1 ->
+    | None when receiver_type = Some (Named "Dec") && List.mem_assoc method_name dec_methods && List.length arguments = snd (List.assoc method_name dec_methods) ->
       (* A Dec used as a whole number (the `dec-as-int` rule of literals and
          operators): its saturating step is I64's checked one, the same
          for every value both hold, a crash past 63 bits where Dec goes on. *)
@@ -1616,7 +1626,7 @@ let rec expression environment (e : expression) : string option =
       let lets, texts = in_source_order environment operands texts in
       Some
         (marker environment "dec-as-int" e "Roc's Dec default, used only as a whole number; Roc saturates where this crashes past 63 bits"
-        ^ with_lets lets (parenthesized (String.concat " " (("I64." ^ List.assoc method_name dec_methods) :: List.map parenthesized texts))))
+        ^ with_lets lets (parenthesized (String.concat " " (("I64." ^ fst (List.assoc method_name dec_methods)) :: List.map parenthesized texts))))
     | None -> refuse (match receiver_type with Some t -> Method_on_type t | None -> Method_call)
     | Some "Rbox" when (method_name = "box" || method_name = "unbox") && arguments = [] ->
       (* Box is nothing in OCaml (docs/PLAN.md). *)
@@ -2412,7 +2422,8 @@ and statement environment (s : statement) : string option =
     in
     Some (Printf.sprintf "%slet %s%s = %s in" note (if recursive then "rec " else "") ocaml bound)
   | Let { pattern = bound_to; bound } ->
-    let bound_to = pattern environment bound_to and bound = expression environment bound in
+    let value_alias = match checked_type environment bound with Some (Named _ as named) -> record_alias environment named | _ -> None in
+    let bound_to = pattern ?value_alias environment bound_to and bound = expression environment bound in
     let* bound_to = bound_to in
     let* bound = bound in
     Some (Printf.sprintf "let %s = %s in" bound_to bound)

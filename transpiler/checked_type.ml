@@ -159,3 +159,25 @@ let is_local_optional_result = function
     | [ ("Err", [ Tag_union { tags = [ (_, []) ]; _ } ]); ("Ok", [ _ ]) ] -> true
     | _ -> false)
   | _ -> false
+
+(* A type the module declares at its top level, outside its nominal type's
+   block (Vm.roc's `ArrayCall`, `Walk`), is printed by the checker without
+   its module: `ArrayCall`, where a type declared inside the block is
+   `Vm.Settings`. Each such name, among [own] (the module's declared type
+   names), is qualified with [module_name], so every later rule sees one
+   spelling. A name with a dot, or one the module doesn't declare (a
+   builtin, `U64`), is left as it is. *)
+let rec qualified_own ~module_name ~own t =
+  let again = qualified_own ~module_name ~own in
+  match t with
+  | Named name when (not (String.contains name '.')) && List.mem name own -> Named (module_name ^ "." ^ name)
+  | Named _ | Type_variable _ -> t
+  | Applied { constructor; arguments } ->
+    let constructor = if (not (String.contains constructor '.')) && List.mem constructor own then module_name ^ "." ^ constructor else constructor in
+    Applied { constructor; arguments = List.map again arguments }
+  | Function { parameters; result } -> Function { parameters = List.map again parameters; result = again result }
+  | Record { fields; record_is_open } -> Record { fields = List.map (fun (l, f) -> (l, again f)) fields; record_is_open }
+  | Tag_union { tags; union_is_open } -> Tag_union { tags = List.map (fun (n, ps) -> (n, List.map again ps)) tags; union_is_open }
+  | Tuple items -> Tuple (List.map again items)
+  | Constrained { constrained; constraints } ->
+    Constrained { constrained = again constrained; constraints = List.map (fun c -> { c with method_type = again c.method_type }) constraints }

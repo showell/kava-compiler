@@ -114,6 +114,8 @@ Ast.ObjectPart:Spread Object_spread
 # JavaScript's plain `Error`, beside TypeError and the rest: OCaml's result
 # has the constructor `Error`.
 Heap.ErrorName:Error Plain_error
+# Vm.Walk's `Some` (JavaScript's `some` method): OCaml's option has `Some`.
+Vm.Walk:Some Some_method
 # Prepositions only within a name, never a name alone: a source position
 # (port/cut_over_shapes.txt) is a `position`, keyed by each record type that holds one;
 # the parser's index into its tokens is a `token_index`.

@@ -155,6 +155,17 @@ let set t i item : (_, set_error) result =
       in
       Ok { t with root = walk t.root t.shift }
 
+(* Roc's List.replace: the list with the item at [i] replaced, and the item
+   it held, `Err(OutOfBounds)` at or past the end (Builtin.roc's `replace`).
+   Roc takes the item out of a list it holds uniquely, so nothing else
+   shares it; here the list is persistent, so this is List.set and a read. *)
+type 'a replaced = { list : 'a t; prev : 'a }
+
+let replace t i item : (_ replaced, set_error) result =
+  match set t i item with
+  | Error e -> Error e
+  | Ok list -> Ok { list; prev = unsafe_get t i }
+
 let first t : (_, first_error) result = if t.count = 0 then Error List_was_empty else Ok (unsafe_get t 0)
 
 let last t : (_, last_error) result = if t.count = 0 then Error List_was_empty else Ok (unsafe_get t (t.count - 1))

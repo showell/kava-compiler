@@ -3503,5 +3503,14 @@ let () =
      = Checked_type.parse "{ emit!: Str -> {} }");
   check "near miss: `=` alone is no arrow, so a comma list before it stops the parse"
     (match Checked_type.parse "Canvas.Host, Vm.Outcome = Vm.Outcome" with _ -> false | exception Checked_type.Unparsed _ -> true);
+  (* A type declared outside the module's nominal block prints unqualified
+     (Vm.roc's `ArrayCall`, `Walk`): qualified with its module, inside any type. *)
+  let qualified = Checked_type.qualified_own ~module_name:"Vm" ~own:[ "ArrayCall"; "Walk"; "Settings" ] in
+  check "a type the module declares, printed bare, is qualified, inside functions and lists too"
+    (qualified (Checked_type.parse "Machine.Machine, ArrayCall, List(Walk) => Machine.Machine")
+     = Checked_type.parse "Machine.Machine, Vm.ArrayCall, List(Vm.Walk) => Machine.Machine");
+  check "near miss: a bare name the module doesn't declare (a builtin) and a qualified one are left"
+    (qualified (Checked_type.parse "{ a: U64, b: Vm.Settings, c: Machine.Walk }")
+     = Checked_type.parse "{ a: U64, b: Vm.Settings, c: Machine.Walk }");
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

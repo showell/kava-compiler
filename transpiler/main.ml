@@ -118,7 +118,9 @@ let run ~flat_path ~types_path ~port_folder ~hand_folder ~roc_version ~out_folde
         ( f.path,
           Cut_over_shapes.roc_module shapes m,
           refusals,
-          Checked_types.index ~converted:(Cut_over_shapes.checked shapes) (Checked_types.records_for types f.path) ))
+          (let own = List.map (fun (d : Syntax.type_declaration) -> d.type_name) (m : Syntax.roc_module).type_declarations in
+           let converted t = Cut_over_shapes.checked shapes (Checked_type.qualified_own ~module_name:m.module_name ~own t) in
+           Checked_types.index ~converted (Checked_types.records_for types f.path)) ))
       as_read
   in
   let module_names = List.map (fun (_, (m : Syntax.roc_module), _, _) -> m.module_name) read in

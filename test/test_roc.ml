@@ -60,6 +60,12 @@ let rlist_tests () =
   check "set's examples"
     (Rlist.set (Rlist.of_list [ 10; 20; 30 ]) 1 99 = Ok (Rlist.of_list [ 10; 99; 30 ])
      && Rlist.set (Rlist.of_list [ 10; 20; 30 ]) 5 99 = Error Rlist.Out_of_bounds);
+  (* Builtin.roc: [10, 20, 30].replace(1, 99) == Ok({ list: [10, 99, 30], prev: 20 }); at the end, Err(OutOfBounds). *)
+  check "Rlist.replace gives the list and the item it held; Out_of_bounds at the end and below 0"
+    (Rlist.replace (Rlist.of_list [ 10; 20; 30 ]) 1 99 = Ok { Rlist.list = Rlist.of_list [ 10; 99; 30 ]; prev = 20 }
+     && Rlist.replace (Rlist.of_list [ 10; 20; 30 ]) 2 7 = Ok { Rlist.list = Rlist.of_list [ 10; 20; 7 ]; prev = 30 }
+     && Rlist.replace (Rlist.of_list [ 10; 20; 30 ]) 3 99 = Error Rlist.Out_of_bounds
+     && Rlist.replace (Rlist.of_list [ 10 ]) (-1) 99 = Error Rlist.Out_of_bounds);
   check "set at the end and below 0 are out of bounds"
     (Rlist.set (Rlist.of_list [ 1 ]) 1 0 = Error Rlist.Out_of_bounds && Rlist.set (Rlist.of_list [ 1 ]) (-1) 0 = Error Rlist.Out_of_bounds);
   List.iter
@@ -329,6 +335,7 @@ let number_tests () =
   check "I64.to_u64_wrap" (I64.to_u64_wrap 42 = 42 && I64.to_u64_wrap 0 = 0);
   crashes "I64.to_u64_wrap -1" (fun () -> I64.to_u64_wrap (-1));
   check "I64.to_str" (I64.to_str (-42) = "-42" && I64.to_str 21 = "21");
+  check "I64.to_f64: exact to 2^53, and 2^53 + 1 rounds to even" (I64.to_f64 (-7) = -7.0 && I64.to_f64 9007199254740992 = 9007199254740992.0 && I64.to_f64 9007199254740993 = 9007199254740992.0);
   check "I64 comparisons" (I64.is_lt (-6) 0 && I64.is_lte 21 21 && I64.is_gt 0 (-1));
   (* I64.from_str, held to the pinned Roc's answers. *)
   List.iter

@@ -20,6 +20,9 @@ let to_u64_wrap a = if a < 0 then Crash.past_63_bits "I64.to_u64_wrap" else a
 
 let to_str = string_of_int
 
+(* Roc's I64.to_f64: the nearest double, as OCaml's float_of_int rounds. *)
+let to_f64 (a : t) = float_of_int a
+
 let is_eq (a : t) b = a = b
 let is_lt (a : t) b = a < b
 let is_lte (a : t) b = a <= b
