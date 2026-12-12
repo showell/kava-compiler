@@ -3513,5 +3513,11 @@ let () =
   check "near miss: a bare name the module doesn't declare (a builtin) and a qualified one are left"
     (qualified (Checked_type.parse "{ a: U64, b: Vm.Settings, c: Machine.Walk }")
      = Checked_type.parse "{ a: U64, b: Vm.Settings, c: Machine.Walk }");
+  (* Roc's `!`: a value's spelled `_effect` (Vm.roc's `key! = host.key!` beside a `key`), a type's dropped. *)
+  let bang_names = Names.of_renames (Hashtbl.create 1) in
+  check "a value's `!` is spelled `_effect`, wherever it falls" (Names.value bang_names "run!" = ("run_effect", false) && Names.value bang_names "key!" = ("key_effect", false));
+  check "near miss: a value with no `!` keeps its name, so `key` and `key!` stay apart" (Names.value bang_names "key" = ("key", false));
+  check "a type named for an effectful function drops its `!`" (Names.type_name bang_names "SpreadCalled!Argument" = Names.type_name bang_names "SpreadCalledArgument");
+  check "near miss: a type with no `!` is snake-cased alone" (Names.type_name bang_names "SpreadCalledArgument" = "spread_called_argument");
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1
