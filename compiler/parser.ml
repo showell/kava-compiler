@@ -422,13 +422,14 @@ and assignment parser : Ast.expression * state =
   else
     let site = current_position parser in
     let left, after_left = conditional parser in
-    match assignment_operator (current_token after_left).kind with
+    let operator_token = current_token after_left in
+    match assignment_operator operator_token.kind with
     | None -> (left, after_left)
     | Some operator ->
       let target = target_here after_left ~tree:left ~position:site in
       let value, after = assignment (next_state after_left) in
       let value = match target with To_name (text, _, _) -> with_name_given value text | To_member _ | To_index _ -> value in
-      (Ast.Assign (target, operator, value, site), after)
+      (Ast.Assign (target, operator, value, site, operator_token.position), after)
 
 (* `x => body` or `(parameters) => body`, the body a block or an expression. *)
 and arrow parser : Ast.expression * state =
@@ -553,7 +554,7 @@ and unary parser : Ast.expression * state =
   | Some (Prefixed step) ->
     let operand, after = unary (next_state parser) in
     let target = target_here after ~tree:operand ~position:site in
-    (Ast.Update (target, step, Prefix, site), after)
+    (Ast.Update (target, step, Prefix, site, site), after)
   | None -> postfix parser
 
 (* A postfix `++` or `--`, on the same line as its operand. *)
@@ -570,7 +571,7 @@ and postfix parser : Ast.expression * state =
   match step with
   | Some step ->
     let target = target_here after ~tree ~position:site in
-    (Ast.Update (target, step, Postfix, site), next_state after)
+    (Ast.Update (target, step, Postfix, site, current.position), next_state after)
   | None -> (tree, after)
 
 (* A primary and its members, indexes and calls, left to right; a `?.`

@@ -36,7 +36,7 @@ proved and a later layer reads, and both are named.
 | C7 typing walk | FROZEN | Each expression is walked once, in source order. A wanted type known before the walk is passed down. Only a want learned from a sibling is settled afterwards. Tables are insert-only: a site the parent's context drops is never inserted |
 | F1 origins | FROZEN | Every position is `Written` or `Desugared`, stamped where it is made; every parameter name has a position |
 | F2 function numbers | FROZEN; written | A `next_number`, separate from the captures counter |
-| F3 operator positions | FROZEN | On `Assign` and `Update` |
+| F3 operator positions | FROZEN; written | On `Assign` and `Update` |
 | F4 clause entry | PROVISIONAL | Deferred to U7, which alone needs it |
 | F5 offsets | FROZEN | `offset` on positions now. Dropping `spanned.start` waits until the units that read it are written by hand |
 | F6 spans | FROZEN; part written (the token's end) | `end_offset` on `Lexer.token`; the trap-wrapping nodes take start and end offsets from their first and last tokens |
@@ -85,7 +85,11 @@ type origin = Written | Desugared
 type function_number = int
 
 (* F3 (FROZEN). `Assign` and `Update` also carry `operator_position`. Their
-   own position is the target's first token (parser.ml:423-431, :561-573). *)
+   own position is the target's first token (parser.ml:423-431, :561-573),
+   except a prefix Update's, which is its operator (C1's Step), so there
+   the two positions are one.
+   WRITTEN: each constructor's last component, after the node's own
+   position (Ast's comment says so). *)
 
 (* F4 (PROVISIONAL, deferred to U7). One expression from a token index to a
    stop, over the reader's tokens, continuing the function numbering:
@@ -126,7 +130,8 @@ Roc-shaped converter drops F1, F3 and F6's fields.
   every position the desugaring builds is Desugared.
 - **F2:** on the uncut parse, the numbers are distinct and run 0 to n-1
   (gate 3's tree invariants, driver/check_tree_invariants.ml).
-- **F3:** the token at each `operator_position` is the operator.
+- **F3:** the token at each `operator_position` is the operator (gate 3's
+  tree invariants).
 - **F4 (with U7):** the token at each clause node's position is the one
   expected.
 - **F5:** `offset = spanned.start` for every token.

@@ -9,9 +9,12 @@
 
    - F2, function numbers: every function in the tree has a number, and
      the numbers are distinct and run 0 to n-1, n the tree's functions.
+   - F3, operator positions: the token at each Assign's and Update's
+     operator position is its operator, spelled as this check's own table
+     spells it (`+=` for Combine Add, `++` for Increment, ...).
 
    It prints one line, `tree invariants: <inputs> inputs (<faults> parse
-   faults), <functions> functions hold`, or the first input that breaks a
+   faults), <functions> functions, <operators> operators hold`, or the first input that breaks a
    rule, with the rule, and exits 1. *)
 
 let read path = In_channel.with_open_bin path In_channel.input_all
@@ -35,8 +38,8 @@ let rec expression (v : visitor) (e : Ast.expression) =
   | Unary (_, operand, _) -> each operand
   | Binary (_, left, right, _) | Logical (_, left, right) | Instance_of (left, right, _, _) -> each left; each right
   | Conditional (test, yes, no) -> each test; each yes; each no
-  | Assign (written, _, value, _) -> target v written; each value
-  | Update (written, _, _, _) -> target v written
+  | Assign (written, _, value, _, _) -> target v written; each value
+  | Update (written, _, _, _, _) -> target v written
   | Member (receiver, _, _) | Optional_member (receiver, _, _) -> each receiver
   | Index (receiver, key, _) | Optional_index (receiver, key, _) -> each receiver; each key
   | Call (callee, arguments, _) | Optional_call (callee, arguments, _) | New (callee, arguments, _) -> each callee; List.iter (element v) arguments
@@ -91,6 +94,40 @@ and statement v (s : Ast.statement) =
 
 and block v (b : Ast.block) = List.iter (statement v) b.statements
 
+(* This check's own spellings, so a change to the parser's shows here. *)
+let binary_spelling (operator : Ast.binary_operator) =
+  match operator with
+  | Add -> "+" | Subtract -> "-" | Multiply -> "*" | Divide -> "/" | Remainder -> "%" | Power -> "**"
+  | Strict_equal -> "===" | Strict_not_equal -> "!==" | Less -> "<" | Less_or_equal -> "<=" | Greater -> ">" | Greater_or_equal -> ">="
+  | Bit_and -> "&" | Bit_or -> "|" | Bit_exclusive_or -> "^" | Shift_left -> "<<" | Shift_right -> ">>" | Shift_right_unsigned -> ">>>"
+
+let assignment_spelling (operator : Ast.assignment_operator) =
+  match operator with
+  | Set -> "="
+  | Combine binary -> binary_spelling binary ^ "="
+  | Logically And -> "&&=" | Logically Or -> "||=" | Logically Nullish -> "??="
+
+(* F3: the token at each Assign's and Update's operator position is its
+   operator. Gives how many operators were checked. *)
+let check_operator_positions (tokens : Lexer.token list) (tree : Ast.program) =
+  let at = Hashtbl.create 256 in
+  List.iter (fun (token : Lexer.token) -> Hashtbl.replace at (token.position.line, token.position.column) token.kind) tokens;
+  let checked = ref 0 in
+  let expect what (place : Lexer.source_position) spelling =
+    incr checked;
+    match Hashtbl.find_opt at (place.line, place.column) with
+    | Some (Lexer.Punct found) when found = spelling -> ()
+    | _ -> broken "F3: %s's operator position %d:%d holds no `%s` token" what place.line place.column spelling
+  in
+  let on_expression (e : Ast.expression) =
+    match e with
+    | Assign (_, operator, _, _, operator_place) -> expect "an Assign" operator_place (assignment_spelling operator)
+    | Update (_, step, _, _, operator_place) -> expect "an Update" operator_place (match step with Increment -> "++" | Decrement -> "--")
+    | _ -> ()
+  in
+  block { on_expression; on_function = (fun _ -> ()) } tree;
+  !checked
+
 (* F2: the numbers of [tree]'s functions are distinct and run 0 to n-1.
    Gives n. *)
 let check_function_numbers (tree : Ast.program) =
@@ -104,22 +141,24 @@ let () =
   match Array.to_list Sys.argv with
   | _ :: (_ :: _ as folders) ->
     let all = List.concat_map Oracle_compare.inputs folders in
-    let inputs, faults, functions =
+    let inputs, faults, functions, operators =
       List.fold_left
-        (fun (inputs, faults, functions) path ->
-          match Parser.unresolved_program (read path) with
-          | Error _ -> (inputs + 1, faults + 1, functions)
-          | Ok tree -> (
-            match check_function_numbers tree with
-            | held -> (inputs + 1, faults, functions + held)
+        (fun (inputs, faults, functions, operators) path ->
+          let text = read path in
+          match (Parser.unresolved_program text, Lexer.tokens text) with
+          | Error _, _ -> (inputs + 1, faults + 1, functions, operators)
+          | Ok _, Error _ -> (Printf.printf "tree invariants: %s parses, but its tokens fault\n" path; exit 1)
+          | Ok tree, Ok tokens -> (
+            match (check_function_numbers tree, check_operator_positions tokens tree) with
+            | held, operators_held -> (inputs + 1, faults, functions + held, operators + operators_held)
             | exception Broken why ->
               Printf.printf "tree invariants: %d inputs held; %s breaks one: %s\n" inputs path why;
               exit 1))
-        (0, 0, 0) all
+        (0, 0, 0, 0) all
     in
     if inputs = 0 then (print_endline "tree invariants: no inputs"; exit 1);
-    if functions = 0 then (Printf.printf "tree invariants: %d inputs, no function in any: nothing checked\n" inputs; exit 1);
-    Printf.printf "tree invariants: %d inputs (%d parse faults), %d functions hold\n" inputs faults functions
+    if functions = 0 || operators = 0 then (Printf.printf "tree invariants: %d inputs, %d functions, %d operators: a rule checked nothing\n" inputs functions operators; exit 1);
+    Printf.printf "tree invariants: %d inputs (%d parse faults), %d functions, %d operators hold\n" inputs faults functions operators
   | _ ->
     prerr_endline "usage: check_tree_invariants.exe <folder>...";
     exit 2

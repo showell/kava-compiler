@@ -128,7 +128,10 @@ input under `oracles/inputs` the parser accepts must hold the facts the
 front end adds for the middle (docs/READ.md, "The front-end changes").
 F2: its functions' numbers are distinct and run 0 to n-1 (planted: a
 class's maker given the default constructor's number failed it at
-extra/class-method-name-missing-near-miss.js).
+extra/class-method-name-missing-near-miss.js). F3: the token at each Assign's
+and Update's operator position is its operator, spelled by the check's own
+table (planted: a postfix Update's operator position set to its target's
+failed it at benchmark_kava_programs/city.kava.ExpectsAsCode.js).
 
 Then **the cut fuzz** (`driver/fuzz_cuts.exe`): each input is cut short
 at the start of every 101st token (gates.shale's `CUT_EVERY`), or of its

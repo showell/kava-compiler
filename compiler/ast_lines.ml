@@ -357,13 +357,13 @@ and print_expression printer ~parent ~field (expression : Ast.expression) =
     print_expression printer ~parent:id ~field:"1" test;
     print_expression printer ~parent:id ~field:"2" consequent;
     print_expression printer ~parent:id ~field:"3" alternate
-  | Assign (written, operator, assigned, position) ->
+  | Assign (written, operator, assigned, position, _) ->
     let id = print_node printer ~parent ~field "Assign" in
     print_target printer ~parent:id ~field:"1" written;
     print_attribute printer ~parent:id ~field:"2" (assignment_parts operator);
     print_expression printer ~parent:id ~field:"3" assigned;
     print_place printer ~parent:id ~field:"4" position
-  | Update (written, step, fixity, position) ->
+  | Update (written, step, fixity, position, _) ->
     let id = print_node printer ~parent ~field "Update" in
     print_target printer ~parent:id ~field:"1" written;
     print_attribute printer ~parent:id ~field:"2" [ (match step with Increment -> "Increment" | Decrement -> "Decrement") ];
