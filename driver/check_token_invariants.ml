@@ -36,6 +36,8 @@
      counts; one inside a string or a template doesn't). End is always
      New_line.
    - End: exactly one, the last token, at the byte past the text's end.
+   - End offset: a token's end_offset is the byte past its spelling as the
+     rules above find it in the source (End's, the text's length).
 
    And for every text, faults included: Lexer.spanned_tokens, the middle's
    tokens, gives what Lexer.tokens gives, each token spanned from its own
@@ -248,7 +250,9 @@ let check_tokens text (tokens : Lexer.token array) =
           if token.before <> expected then
             broken "it is %s, but %s" (if token.before = New_line then "New_line" else "Same_line")
               (if newline then "a newline lies before it" else "no newline lies between it and the token before");
-          (index + 1, token_end text starts at token)
+          let stop = token_end text starts at token in
+          if token.end_offset <> stop then broken "its end_offset is %d, but the source has it end at byte %d" token.end_offset stop;
+          (index + 1, stop)
         with Broken why -> broken "token %d (%s): %s" index (describe token) why)
       (0, 0) tokens
   in

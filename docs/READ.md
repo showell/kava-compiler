@@ -96,7 +96,10 @@ type function_number = int
    ast_lines.ml:42, :84. TEMPORARY DEBT: Kava_tokens.spanned keeps `start`,
    which holds the same number, until the units reading it (about 40
    sites in generated/, plus driver/compare_reader_strips.ml and
-   test/test_transpiler.ml) are written by hand; then it is dropped. *)
+   test/test_transpiler.ml) are written by hand; then it is dropped. The
+   same debt holds for the ends: Kava_tokens.spanned's `end_` and the int
+   ends Lexer.spanned_tokens gives hold what Lexer.token's `end_offset`
+   (F6) holds, and go with `start` once U1 and U2 are written by hand. *)
 
 (* F6 (FROZEN). Lexer.token gains `end_offset : int`, the byte past the
    token: { kind; position; before; end_offset }. The lexer is where the
@@ -123,9 +126,10 @@ Roc-shaped converter drops F1, F3 and F6's fields.
 - **F4 (with U7):** the token at each clause node's position is the one
   expected.
 - **F5:** `offset = spanned.start` for every token.
-- **F6:** each token's `end_offset` equals its span's end from
-  `Lexer.spanned_tokens` (in gate 3's token invariants,
-  driver/check_token_invariants.ml). On every trap in the corpus, a node's
+- **F6:** each token's `end_offset` is the byte past its spelling as the
+  source shows it, found from the text alone, not from the lexer; and it
+  equals its span's end from `Lexer.spanned_tokens` (both in gate 3's token
+  invariants, driver/check_token_invariants.ml). On every trap in the corpus, a node's
   `start_offset` equals what the Roc's `left_start`, `object_start` or
   `store_parts` finds, and its `end_offset` equals `right_end`'s.
 

@@ -118,7 +118,9 @@ at js/tests/refused/loose-equality.js. And for every input, its faults
 included: `Lexer.spanned_tokens`, the tokens the middle reads, gives what
 `Lexer.tokens` gives, field for field, each span starting at its token's
 byte (planted: one span started a byte late, failed naming the token) and
-ending at its `end_offset` (docs/READ.md, F6; planted: a `(`'s
+ending at its `end_offset`; and each token's `end_offset` is the byte past
+its spelling as the source shows it, found from the text, not the lexer
+(docs/READ.md, F6; planted: a `(`'s
 `end_offset` one byte too far, failed naming the token and both bytes).
 
 Then **the cut fuzz** (`driver/fuzz_cuts.exe`): each input is cut short
