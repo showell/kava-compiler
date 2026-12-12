@@ -65,7 +65,7 @@ let verdict path oracle_path got =
 
 (* goldens.txt's lines: each sample's name, frames, keys and clicks
    (`-` for no keys), as the refresh reads them. *)
-let goldens_of text =
+let parsed_goldens text =
   String.split_on_char '\n' text
   |> List.filter (fun l -> String.trim l <> "")
   |> List.map (fun l ->
@@ -87,7 +87,7 @@ let canvas_run goldens path out =
       | Some golden -> golden
       | None -> failwith (path ^ " is named in no line of goldens.txt")
   in
-  match (Vm_commands.whole_number_of frames_text, Vm_commands.clicks_of clicks_text) with
+  match (Vm_commands.whole_number frames_text, Vm_commands.parsed_clicks clicks_text) with
   | Some frames, Some clicks ->
     Vm_commands.js_canvas ~out ~frames ~keys:(String.split_on_char ',' keys_text) ~clicks (read path)
   | _ -> failwith (path ^ ": goldens.txt's frames or clicks don't parse")
@@ -95,7 +95,7 @@ let canvas_run goldens path out =
 let () =
   match Sys.argv with
   | [| _; folder; goldens_path |] ->
-    let goldens = goldens_of (read goldens_path) in
+    let goldens = parsed_goldens (read goldens_path) in
     let differing = ref [] in
     let note = function None -> 0 | Some detail -> differing := detail :: !differing; 1 in
     let console = inputs ~suffix:".out" folder in
@@ -103,7 +103,7 @@ let () =
     List.iter
       (fun path ->
         let src = read path in
-        let run collecting out = Vm_commands.js_vm ~out src { collecting; counting = Vm_commands.Counts } in
+        let run collecting out = Vm_commands.js_vm ~out src { collecting; counts_line = Vm_commands.Printed } in
         (match captured (run Vm.Doubling) with
          | Ok (printed, code) ->
            let text, line = counts_apart printed in

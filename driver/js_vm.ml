@@ -13,7 +13,7 @@ let () =
   in
   match Array.to_list Sys.argv with
   | _ :: src :: words -> (
-    match Vm_commands.js_vm_options_of words with
+    match Vm_commands.js_vm_options words with
     | Ok options -> exit (Vm_commands.js_vm ~out src options)
     | Error _ ->
       out Vm_commands.js_vm_usage;

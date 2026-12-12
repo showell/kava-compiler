@@ -10,22 +10,23 @@
    runs on the core library) raises Roc.Crash.Crash with the Roc's own
    message. *)
 
-(* js-vm's options (JsVm.roc's `Options`). *)
-type counting = Counts | No_counts
+(* js-vm's options (JsVm.roc's `Options`): the counts line printed
+   (`--counts`) or left out. *)
+type counts_line = Printed | Left_out
 
-type js_vm_options = { collecting : Vm.settings_collecting; counting : counting }
+type js_vm_options = { collecting : Vm.settings_collecting; counts_line : counts_line }
 
 (* The options [words] name, or the first word that is none
    (JsVm.roc's options_of). *)
-let js_vm_options_of words =
+let js_vm_options words =
   List.fold_left
     (fun so_far word ->
       match (so_far, word) with
       | Ok options, "--collect-at-every-allocation" -> Ok { options with collecting = Vm.Every_allocation }
-      | Ok options, "--counts" -> Ok { options with counting = Counts }
+      | Ok options, "--counts" -> Ok { options with counts_line = Printed }
       | Ok _, _ -> Error word
       | (Error _ as unknown), _ -> unknown)
-    (Ok { collecting = Vm.Doubling; counting = No_counts })
+    (Ok { collecting = Vm.Doubling; counts_line = Left_out })
     words
 
 let js_vm_usage = "usage: js-vm \"<program>\" [--collect-at-every-allocation] [--counts]\n"
@@ -67,10 +68,10 @@ let js_vm ~out src options =
       Vm.run_effect (command_host out) program
         { library = Roc_shaped_ast.Core; steps = 200000000; effects = 1000000000000; collecting = options.collecting }
     in
-    (match options.counting with
-     | Counts ->
+    (match options.counts_line with
+     | Printed ->
        out (Printf.sprintf "js-vm: steps %d cells %d live %d collections %d\n" outcome.steps outcome.cells outcome.live outcome.collections)
-     | No_counts -> ());
+     | Left_out -> ());
     match outcome.ending with
     | Vm.Finished -> 0
     | Vm.Faulted why ->
@@ -86,18 +87,18 @@ type click = { frame : int; x : float; y : float }
 (* A frame count or a click's frame: decimal digits, read as the Roc's
    U64.from_str reads them. The library has no U64.from_str, so any other
    spelling is refused here, where Roc might take it. *)
-let whole_number_of text =
+let whole_number text =
   if text <> "" && String.for_all (fun c -> c >= '0' && c <= '9') text then int_of_string_opt text else None
 
 (* The clicks `<frame>:<x>:<y>,...` names, or none when any is malformed
-   (JsCanvas.roc's clicks_of); F64.from_str reads x and y, as the Roc does. *)
-let clicks_of text =
+   (JsCanvas.roc's parsed_clicks); F64.from_str reads x and y, as the Roc does. *)
+let parsed_clicks text =
   if text = "" then Some []
   else
     let click each =
       match String.split_on_char ':' each with
       | [ frame_text; x_text; y_text ] -> (
-        match (whole_number_of frame_text, Roc.F64.from_str x_text, Roc.F64.from_str y_text) with
+        match (whole_number frame_text, Roc.F64.from_str x_text, Roc.F64.from_str y_text) with
         | Some frame, Ok x, Ok y -> Some { frame; x; y }
         | _ -> None)
       | _ -> None
