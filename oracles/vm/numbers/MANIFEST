@@ -1,0 +1,10 @@
+kava-vm-numbers 1
+commit	4ed59954a732b38186de23906063896306f14a94
+number-dump	d30ad2e5ad279b5c
+printer	oracles/roc/NumberDump.roc	66ab751915f288136e1f581ae19d668636c8904d
+lines	arithmetic	11520
+lines	values	550
+lines	math	5022
+lines	turtle	3242
+watched	js/roc
+watched	roc-version
