@@ -18,7 +18,8 @@ type enclosure = Looping | Switching | Loop_label of string | Block_label of str
 type receiver = Outside_class_members | Constructing of Class_desugaring.class_code | In_method of Class_desugaring.class_code | In_static
 
 (* The parser's state (parser_basics.ml says each field): the tokens, the
-   bracket table, the current token's index, the function count, the
+   bracket table, the current token's index, the function count (which
+   sets captures, counting as the Roc does), the next function number, the
    enclosures, every class's name, the classes parsed so far, and the
    receiver. *)
 type state = {
@@ -26,6 +27,7 @@ type state = {
   close_indices : int array;
   token_index : int;
   functions : int;
+  next_number : Ast.function_number;
   enclosing : enclosure list;
   class_names : String_set.t;
   classes : Class_desugaring.parsed_class String_map.t;

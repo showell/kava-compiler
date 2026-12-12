@@ -50,9 +50,10 @@ type class_refusal =
   | Assigns_static
   | Instanceof_other
 
-(* A class desugared: the class as the parser goes on to know it, and the
-   declarators that replace it. *)
-type class_desugared = { parsed_class : parsed_class; declarators : Ast.declarator list }
+(* A class desugared: the class as the parser goes on to know it, the
+   declarators that replace it, and the function number after those its
+   new functions took (a default constructor's and the maker's). *)
+type class_desugared = { parsed_class : parsed_class; declarators : Ast.declarator list; next_number : Ast.function_number }
 
 (* The constructor's desugared name for a class's name. *)
 val constructor_name : string -> string
@@ -80,4 +81,4 @@ val constructor_refusal : definition:Ast.function_definition -> made:class_code 
 val super_member : parent_name:string -> method_name:string -> position:Lexer.source_position -> Ast.expression
 
 (* A class declaration as plain functions. *)
-val class_desugared : name:string -> parent:parent -> body:class_body -> position:Lexer.source_position -> class_desugared
+val class_desugared : name:string -> parent:parent -> body:class_body -> position:Lexer.source_position -> next_number:Ast.function_number -> class_desugared

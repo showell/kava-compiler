@@ -206,6 +206,15 @@ function oracle_gate()
     fail(WHO .. ": 3 token invariants failed")
   end
   print("ok   3 " .. m.text .. " (" .. r.ms .. " ms)")
+  -- The facts the front end adds for the middle (docs/READ.md), held on
+  -- every input's tree (driver/check_tree_invariants.ml).
+  local t = run({"dune", "exec", "--root", ".", "--no-build", "driver/check_tree_invariants.exe", "--", "oracles/inputs"}, {timeout_ms = 120000, tail = 10})
+  local tm = re_find(t.out, "tree invariants: [^\n]*")
+  if t.code ~= 0 or tm == nil then
+    print(t.out)
+    fail(WHO .. ": 3 tree invariants failed")
+  end
+  print("ok   3 " .. tm.text .. " (" .. t.ms .. " ms)")
   local f = run({"dune", "exec", "--root", ".", "--no-build", "driver/fuzz_cuts.exe", "--", tostring(CUT_EVERY), "oracles/inputs"}, {timeout_ms = 120000, tail = 10})
   local fm = re_find(f.out, "cut fuzz: [^\n]*")
   if f.code ~= 0 or fm == nil then

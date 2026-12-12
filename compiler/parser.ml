@@ -313,13 +313,13 @@ and class_declaration parser : Ast.statement * state =
   let parent, after_heading = class_parent (next_state named) in
   let opened = or_fault (expect_punct after_heading "{") in
   let body, after_body = class_body opened parent in
-  let desugared = Class_desugaring.class_desugared ~name ~parent ~body ~position:site in
+  let desugared = Class_desugaring.class_desugared ~name ~parent ~body ~position:site ~next_number:after_body.next_number in
   (* A name is declared once: declared_class_names refused a repeat before
      the parse began, so a class already here is a broken invariant, never
      a later class quietly replacing the first. *)
   if String_map.mem name after_body.classes then invalid_arg "Parser.class_declaration: a class name parsed twice, which declared_class_names refuses first";
   let after =
-    { after_body with functions = after_body.functions + desugared_functions; classes = String_map.add name desugared.parsed_class after_body.classes }
+    { after_body with functions = after_body.functions + desugared_functions; next_number = desugared.next_number; classes = String_map.add name desugared.parsed_class after_body.classes }
   in
   (Ast.Declare (Ast.Let, desugared.declarators), after)
 
@@ -369,9 +369,9 @@ and function_body parser ~name ~parameters ~position ~functions_before : Ast.fun
   let definition : Ast.function_definition =
     { name = name; parameters = parameters; locals;
       statements = body.statements; captures = capture_since after functions_before; form = Ordinary;
-      position = position }
+      position = position; number = after.next_number }
   in
-  (definition, { after with functions = after.functions + 1; enclosing = parser.enclosing })
+  (definition, { after with functions = after.functions + 1; next_number = after.next_number + 1; enclosing = parser.enclosing })
 
 (* `(a, [b, c] = d, ...rest)`: the names in order, each once, and the
    binding, Plain when every parameter is a name with no default. *)
@@ -450,9 +450,9 @@ and arrow parser : Ast.expression * state =
     let definition : Ast.function_definition =
       { name = None; parameters = parameters; locals = parameters.names;
         statements = [ Ast.Return value ]; captures = capture_since after functions_before; form = Ordinary;
-        position = site }
+        position = site; number = after.next_number }
     in
-    (Ast.Function definition, { after with functions = after.functions + 1 })
+    (Ast.Function definition, { after with functions = after.functions + 1; next_number = after.next_number + 1 })
 
 and conditional parser : Ast.expression * state =
   let test, after_test = logical_or parser in
@@ -697,9 +697,9 @@ and function_expression parser site : Ast.expression * state =
     let wrapper : Ast.function_definition =
       { name = None; parameters = { names = []; binding = Plain }; locals = [ name ];
         statements = [ Ast.Declare (Self_name, [ self ]); Ast.Return (Ast.Name (name, Unresolved, site)) ];
-        captures = true; form = Ordinary; position = site }
+        captures = true; form = Ordinary; position = site; number = after.next_number }
     in
-    (Ast.Call (Ast.Function wrapper, [], site), { after with functions = after.functions + 1 })
+    (Ast.Call (Ast.Function wrapper, [], site), { after with functions = after.functions + 1; next_number = after.next_number + 1 })
 
 (* The name after `function`, if one is there, and the state after it; a
    generator (`function*`) is refused. The one home of both checks, for

@@ -89,7 +89,7 @@ let static_name class_name key = class_name ^ "." ^ key
 (* Whether [name] is a static method's ([static_name]'s). *)
 let is_static_name name : bool = String.contains name '.'
 
-type class_desugared = { parsed_class : parsed_class; declarators : Ast.declarator list }
+type class_desugared = { parsed_class : parsed_class; declarators : Ast.declarator list; next_number : Ast.function_number }
 
 let class_refusal refusal =
   match refusal with
@@ -189,7 +189,7 @@ let distinct items =
   List.rev kept
 
 (* A class declaration as plain functions (the module's header says which). *)
-let class_desugared ~name ~(parent : parent) ~(body : class_body) ~position : class_desugared =
+let class_desugared ~name ~(parent : parent) ~(body : class_body) ~position ~(next_number : Ast.function_number) : class_desugared =
   let named text = Ast.Name (text, Unresolved, position) in
   let bound text = Ast.Leaf (To_name (text, Unresolved, position)) in
   let declared text init : Ast.declarator = { pattern = bound text; init = Some init; position = position } in
@@ -205,7 +205,7 @@ let class_desugared ~name ~(parent : parent) ~(body : class_body) ~position : cl
     | Default -> (
       let plain : Ast.function_definition =
         { name = None; parameters = { names = []; binding = Plain }; locals = []; statements = [];
-          captures = false; form = Ordinary; position = position }
+          captures = false; form = Ordinary; position = position; number = next_number }
       in
       match parent with
       | Base -> plain
@@ -251,6 +251,10 @@ let class_desugared ~name ~(parent : parent) ~(body : class_body) ~position : cl
         List.rev (List.fold_left (fun forwarded parameter -> Ast.Single (named parameter) :: forwarded) [] constructor.parameters.names) )
     | Patterned _ -> ([ "#arguments" ], passed_on, [ Ast.Spread (named "#arguments", position) ])
   in
+  (* A default constructor took next_number; the maker takes the one after
+     whatever the constructor took. Copies made by with_this keep their
+     original's number, as the original is not in the tree. *)
+  let maker_number = match body.constructor with Default -> next_number + 1 | Written _ -> next_number in
   let lineage = name :: inherited.lineage in
   let constructs = Ast.Call (named (constructor_name name), (Ast.Single this :: forwarded), position) in
   let own_table = named (methods_name name) in
@@ -262,7 +266,8 @@ let class_desugared ~name ~(parent : parent) ~(body : class_body) ~position : cl
         [ Ast.Declare (Const, [ declared "this" (Instance (lineage, own_table)) ]); Expression constructs; Return this ];
       captures = false;
       form = Makes_instances;
-      position = position }
+      position = position;
+      number = maker_number }
   in
   let static_names = List.map fst body.statics in
   let statics = body.statics |> List.map (fun (method_name, method_definition) -> declared (static_name name method_name) (Function method_definition)) in
@@ -278,5 +283,6 @@ let class_desugared ~name ~(parent : parent) ~(body : class_body) ~position : cl
   in
   let functions = [ declared (methods_name name) methods_table; declared (constructor_name name) (Function construct); declared name (Function maker) ] in
   { parsed_class = { name; lineage; methods; statics = static_names @ kept_statics };
-    declarators = extends @ functions @ statics @ inherited_statics }
+    declarators = extends @ functions @ statics @ inherited_statics;
+    next_number = maker_number + 1 }
 

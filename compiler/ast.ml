@@ -14,6 +14,10 @@ type fixity = Prefix | Postfix
 
 type form = Ordinary | Makes_instances | Method
 
+(* A function's number, unique in its program's parse: the parser's
+   next_number when the function was finished (docs/READ.md, F2). *)
+type function_number = int
+
 type slot = Unresolved | Local of { hops : int; index : int } | Global of int | Undeclared
 
 type binding = Let | Const | Self_name
@@ -31,11 +35,11 @@ and element = Single of expression | Spread of expression * Lexer.source_positio
 
 (* A function: its name, of type ['name]; its parameters; its locals
    (every name its scope declares, its parameters first); its body;
-   whether a function inside it captures its scope; its form; and where it
-   starts. A declaration's name is required and an expression's is not, so
+   whether a function inside it captures its scope; its form; where it
+   starts; and its number, the key of its facts. A declaration's name is required and an expression's is not, so
    each has its own ['name] (function_definition, declared_function) and the
    name is stored once. *)
-and 'name function_shape = { name : 'name; parameters : parameters; locals : Rstr.t list; statements : statement list; captures : bool; form : form; position : Lexer.source_position }
+and 'name function_shape = { name : 'name; parameters : parameters; locals : Rstr.t list; statements : statement list; captures : bool; form : form; position : Lexer.source_position; number : function_number }
 
 (* A function expression's, a method's or a class's function: its name is
    None when it is anonymous. *)

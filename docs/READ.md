@@ -35,11 +35,11 @@ proved and a later layer reads, and both are named.
 | C6 earning rule | FROZEN | Each field names the layer that earns it and its reader. A field only kava's own modes read goes in `output`. `read` carries facts, not rendered text. Views are functions over `read` |
 | C7 typing walk | FROZEN | Each expression is walked once, in source order. A wanted type known before the walk is passed down. Only a want learned from a sibling is settled afterwards. Tables are insert-only: a site the parent's context drops is never inserted |
 | F1 origins | FROZEN | Every position is `Written` or `Desugared`, stamped where it is made; every parameter name has a position |
-| F2 function numbers | FROZEN | A `next_number`, separate from the captures counter |
+| F2 function numbers | FROZEN; written | A `next_number`, separate from the captures counter |
 | F3 operator positions | FROZEN | On `Assign` and `Update` |
 | F4 clause entry | PROVISIONAL | Deferred to U7, which alone needs it |
 | F5 offsets | FROZEN | `offset` on positions now. Dropping `spanned.start` waits until the units that read it are written by hand |
-| F6 spans | FROZEN | `end_offset` on `Lexer.token`; the trap-wrapping nodes take start and end offsets from their first and last tokens |
+| F6 spans | FROZEN; part written (the token's end) | `end_offset` on `Lexer.token`; the trap-wrapping nodes take start and end offsets from their first and last tokens |
 
 **Decided questions:**
 
@@ -78,7 +78,10 @@ type origin = Written | Desugared
    arrow's expression body (:450-455), and a named function expression's
    wrapper (:697-702), whose inner function has its own. `class_desugared`
    receives fresh numbers for the maker and a default constructor;
-   `with_this`'s copy keeps its original's. *)
+   `with_this`'s copy keeps its original's. A function takes its number
+   when it is finished, so one inside it has a lower number.
+   WRITTEN: Ast.function_number, function_shape's `number`, the parser
+   state's `next_number`. *)
 type function_number = int
 
 (* F3 (FROZEN). `Assign` and `Update` also carry `operator_position`. Their
@@ -121,7 +124,8 @@ Roc-shaped converter drops F1, F3 and F6's fields.
 
 - **F1:** the token at each Written parameter position is that name, and
   every position the desugaring builds is Desugared.
-- **F2:** on the uncut parse, the numbers are distinct and run 0 to n-1.
+- **F2:** on the uncut parse, the numbers are distinct and run 0 to n-1
+  (gate 3's tree invariants, driver/check_tree_invariants.ml).
 - **F3:** the token at each `operator_position` is the operator.
 - **F4 (with U7):** the token at each clause node's position is the one
   expected.
