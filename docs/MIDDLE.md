@@ -7,9 +7,20 @@ continuing down"), then the rest of the middle, then wasm, then x86. The
 middle is paused after U3 and resumes after the VM. This doc plans the middle: roc-js-interpreter's
 `kava/roc`, 69 modules and 35,309 lines of Roc (35,602 with the four apps),
 from the resolved tree to what a backend reads. It writes no port code.
-The method is the front end's: transpile, match the oracle byte for byte,
-cut over, improve by hand, and retire a layer's oracle once the layer after
-it matches its own.
+
+**The method: the middle is written by hand, types first** (the
+director's call of 2026-12-11/12, which supersedes the transpile method
+for the middle). The types of what the middle gives a backend, and the
+front-end changes they need, are designed first: docs/READ.md holds that
+design, each core decision marked frozen or provisional. Each layer is
+then written by hand in OCaml against those types. The Roc stays the
+oracle: each layer's output is checked against its Roc oracle (section 3)
+byte for byte, as translation validation, and a layer's oracle retires
+once the layer after it matches its own; kava's end-to-end output stays as
+the final proof. U1 to U3 were transpiled before this call and sit in
+`generated/` (sections 4 and 5 tell that route); each is replaced by its
+hand-written layer once that layer matches the same oracles. The VM is
+still transpiled (docs/VM.md).
 
 Everything below was read at roc-js-interpreter 45396c2 (the oracles'
 MANIFEST commit) and kava-compiler ed8357c.
@@ -535,7 +546,8 @@ OCaml with the hand OCaml in `compiler/`. No middle module has a hand
 version, and no run got far enough to write any. They start to mean
 something at a unit's cutover.
 
-**The call per unit:**
+**The call per unit** (superseded: every unit is now written by hand, as
+the top of this doc says; kept for the reasons each unit's size gives):
 
 | Unit | Call | Why |
 |---|---|---|
@@ -549,6 +561,10 @@ something at a unit's cutover.
 | U8, U9 | by hand | 2,815 lines of composition and text: KavaProgram.read is a sequence of calls, KavaOutput an edit list; the drivers replace the apps |
 
 ## 5. The order
+
+The order of units and the oracle that holds each still stand. The
+transpiler steps (2, and "transpile" in the units' rows above) are
+superseded: each unit is written by hand, after docs/READ.md's types.
 
 1. **The end-to-end oracle** (no transpiler work): `scripts/refresh_middle_oracles.shale`
    writes kava's `strip` and `checked` outputs, or the refusal, for the

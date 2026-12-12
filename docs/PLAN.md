@@ -691,7 +691,10 @@ more, and the port/ tables are not kept in step with hand changes to the
 cut-over layers. The next layer's transpile is a lane of its own that
 starts by teaching the transpiler the hand-shaped layers below it (new
 port/cut_over_shapes.txt kinds for Ast's reshaping, names.txt brought
-up to date), then turns gate 4 back on for what it generates.
+up to date), then turns gate 4 back on for what it generates. For kava's
+middle this is superseded: U1 to U3 were transpiled so, but the middle is
+now written by hand, types first (docs/MIDDLE.md, docs/READ.md); the
+transpiler's next runs are the VM's (docs/VM.md).
 
 ## The transpiler is a one-time tool
 
