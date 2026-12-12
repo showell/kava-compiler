@@ -222,7 +222,7 @@ let dump_of (src : Rstr.t) (library : Roc_shaped_ast.library) : (Rstr.t, Rstr.t)
 (match (Roc_shaped_parser.program_of (src) (library)) with
 | Ok (tree) -> ((match (Compile.program (tree)) with
 | Ok (program) -> (Ok ((program_text (program))))
-| Error (Unsupported (why)) -> (Error (("js: " ^ (why) ^ "\n")))))
+| Error (Compile.Unsupported (why)) -> (Error (("js: " ^ (why) ^ "\n")))))
 | Error (fault) -> (begin
 let place = (let evaluated_1 = ((U64.to_str ((fault : Lexer.fault).position.line))) in
 let evaluated_2 = ((U64.to_str ((fault : Lexer.fault).position.column))) in

@@ -116,6 +116,7 @@ let environment ~types ~declared renames =
     totality = Totality.empty;
     named_arguments = Named_arguments.empty;
     parameter_annotations = [];
+    result_annotations = [];
     options = Options.empty;
     faults = Faults.empty;
     counts = Counts.empty;

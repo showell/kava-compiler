@@ -56,6 +56,10 @@ type definition_state = {
   mutable nested_list_guards : string list option;
       (** while a match branch's pattern is written ([match_patterns]), the guards its nested list patterns became; none elsewhere, where a nested list pattern is refused *)
   mutable nested_list_count : int;  (** the nested list patterns made binders so far in the function, for their names *)
+  mutable field_binders : (int * (string * string)) list;
+      (** each name a record pattern of a declared record binds, by its binding's node id, with the record's Roc name and the field (`error_hint`) *)
+  mutable in_taken_out : bool;
+      (** while a match on a List.replace's `prev` is written: Roc's idiom of taking an item out of its list to grow it in place (`quadratic-string-build`) *)
 }
 
 (* An id for a node the emitter makes on its own: negative, so it is never
@@ -67,7 +71,7 @@ let synthetic_node_id () =
   !last_synthetic_node_id
 
 let fresh_definition_state () =
-  { var_modes = []; try_names = []; has_return = false; in_raising_form = false; parameter_types = []; var_renames = []; annotation_types = []; loop_count = 0; ocaml_spellings = []; roc_reads = []; var_versions = []; vars_at_loops = []; synthetic_reads = []; generated_reads = []; let_values = []; nested_list_guards = None; nested_list_count = 0 }
+  { var_modes = []; try_names = []; has_return = false; in_raising_form = false; parameter_types = []; var_renames = []; annotation_types = []; loop_count = 0; ocaml_spellings = []; roc_reads = []; var_versions = []; vars_at_loops = []; synthetic_reads = []; generated_reads = []; let_values = []; nested_list_guards = None; nested_list_count = 0; field_binders = []; in_taken_out = false }
 
 type environment = {
   refusals : Refusal.collector;
@@ -101,6 +105,8 @@ type environment = {
   named_arguments : Named_arguments.t;  (** the record parameters that are labelled arguments (named_arguments.ml) *)
   parameter_annotations : ((string * string) * type_expression list) list;
       (** each annotated function of the run, by (module, name), with its annotation's parameter types: what settles a call's record argument ([argument]) *)
+  result_annotations : ((string * string) * type_expression) list;
+      (** each annotated function of the run, by (module, name), with its annotation's result type, its unions named: what settles a matched call's error union ([error_hint]) *)
   options : Options.t;  (** the run's unions that are options (options.ml) *)
   faults : Faults.t;  (** the run's functions whose Err raises Fault (faults.ml) *)
   counts : Counts.t;  (** the count additions written as OCaml's `+` (counts.ml) *)
@@ -692,6 +698,49 @@ let let_values (body : expression) =
 
 (* The builtin an expression calls, as Roc names it (`List.find_first`),
    so a match on its result can name its errors. *)
+(* The error union a matched value's Err holds, from the run's annotations,
+   for a tag the checker leaves unnamed: `Err(Unsupported(why))` where the
+   checker prints `[Unsupported(Str)]` and several unions the module sees
+   have that one tag (Inspect.line_of_error, Canvas.effect_of_error). The
+   value is a call of an annotated function of the run whose result is
+   `Try(_, U)` with U named (ValueRules.text_of's is Inspect.line_of_error,
+   once merged), a name a record pattern bound to such a field of a declared
+   record (`{ machine, listed } = BuiltinRules.array_from_values(...)`), or
+   a tuple of those, item by item. *)
+type error_hint = Error_union of string | Hint_items of error_hint option list
+
+let rec error_hint environment (e : expression) =
+  let qualified module_name name = if String.contains name '.' then name else module_name ^ "." ^ name in
+  let of_try module_name (t : type_expression) =
+    match t.shape with
+    | Type_apply { constructor = "Try"; arguments = [ _; { shape = Type_name union; _ } ] } -> Some (Error_union (qualified module_name union))
+    | _ -> None
+  in
+  match e.shape with
+  | Parenthesized inner -> error_hint environment inner
+  | Call { callee = { shape = Variable { qualifier; base }; _ }; _ } -> (
+    let module_name = Option.value qualifier ~default:environment.module_name in
+    match List.assoc_opt (module_name, base) environment.result_annotations with
+    | Some result -> of_try module_name result
+    | None -> None)
+  | Tuple items ->
+    let hints = List.map (error_hint environment) items in
+    if List.for_all Option.is_none hints then None else Some (Hint_items hints)
+  | Variable { qualifier = None; base } -> (
+    match List.assoc_opt (e.id, base) environment.current_definition.roc_reads with
+    | Some (Some binder) -> (
+      match List.assoc_opt binder environment.current_definition.field_binders with
+      | Some (record, field) -> (
+        match List.find_opt (fun (d : Equality.declared) -> d.qualified = record) environment.equality_declared with
+        | Some { declaration = { definition = { shape = Type_record fields; _ }; _ }; module_name; _ } -> (
+          match List.find_opt (fun (f : record_field_type) -> f.field_name = field) fields with
+          | Some f -> of_try module_name f.field_type
+          | None -> None)
+        | _ -> None)
+      | None -> None)
+    | _ -> None)
+  | _ -> None
+
 let rec builtin_called environment (e : expression) =
   match e.shape with
   | Variable { qualifier = None; base } -> (
@@ -962,7 +1011,7 @@ let alternatives_as_first (alternatives : pattern list) =
   in
   List.map as_first alternatives
 
-let rec pattern ?expected ?builtin ?value_alias environment (p : pattern) : string option =
+let rec pattern ?expected ?builtin ?value_alias ?error_hint environment (p : pattern) : string option =
   match p.shape with
   | Binding name ->
     let* ocaml, note = bound_name environment p name in
@@ -1002,9 +1051,17 @@ let rec pattern ?expected ?builtin ?value_alias environment (p : pattern) : stri
   | Tag_pattern { tag; payloads } -> (
     (* Inside `Err(...)` of a builtin's result, the builtin's own error name. *)
     let builtin_error = Option.bind builtin (fun builtin -> Names.builtin_error environment.names ~builtin tag) in
-    let constructor = match builtin_error with Some c -> Some c | None -> constructor ?roc_type:(pattern_union environment p) environment p tag in
+    (* Inside `Err(...)` of a value whose error union the annotations name (error_hint), that union, when the checker names none. *)
+    let roc_type =
+      match (pattern_union environment p, error_hint) with
+      | Some t, _ -> Some t
+      | None, Some (Error_union u) when tag <> "Err" && tag <> "Ok" -> Some u
+      | None, _ -> None
+    in
+    let constructor = match builtin_error with Some c -> Some c | None -> constructor ?roc_type environment p tag in
     let inner = if tag = "Err" then builtin else None in
-    let payloads = all (List.map (pattern ?builtin:inner environment) payloads) in
+    let inner_hint = if tag = "Err" then error_hint else None in
+    let payloads = all (List.map (pattern ?builtin:inner ?error_hint:inner_hint environment) payloads) in
     let* constructor = constructor in
     let* payloads = payloads in
     match payloads with
@@ -1056,10 +1113,21 @@ let rec pattern ?expected ?builtin ?value_alias environment (p : pattern) : stri
         let* bound = pattern environment bound in
         Some (field_name environment ~roc_type label ^ " = " ^ bound)
       in
+      (* The names this pattern binds to a declared record's fields, for error_hint. *)
+      (match alias with
+       | Some r ->
+         List.iter
+           (fun (label, (bound : pattern)) ->
+             match bound.shape with
+             | Binding _ -> environment.current_definition.field_binders <- (bound.id, (r.roc_name, label)) :: environment.current_definition.field_binders
+             | _ -> ())
+           fields
+       | None -> ());
       let* fields = all (List.map field fields) in
       Some (Printf.sprintf "({ %s; _ } : %s)" (String.concat "; " fields) ocaml_type))
   | Tuple_pattern items ->
-    let* items = all (List.map (pattern environment) items) in
+    let hints = match error_hint with Some (Hint_items hints) when List.length hints = List.length items -> hints | _ -> List.map (fun _ -> None) items in
+    let* items = all (List.map2 (fun item error_hint -> pattern ?error_hint environment item) items hints) in
     Some (parenthesized (String.concat ", " items))
   | String_pattern raw -> (
     match decode_roc_text raw with Some text -> Some (Printf.sprintf "%S" text) | None -> refuse environment p String_escape)
@@ -1099,7 +1167,7 @@ let rec pattern ?expected ?builtin ?value_alias environment (p : pattern) : stri
    inside one, is refused (List_pattern_place). Gives the scrutinee's text
    as matched, and each branch's pattern with the guards its nested lists
    became. *)
-let match_patterns ?builtin environment (branches : branch list) =
+let match_patterns ?builtin ?error_hint environment (branches : branch list) =
   let list_items (p : pattern) =
     match p.shape with
     | List_pattern items -> Some [ items ]
@@ -1125,7 +1193,7 @@ let match_patterns ?builtin environment (branches : branch list) =
         Some ("(" ^ String.concat " | " written ^ ")")
       | Wildcard, _ -> Some "_"
       | _ when list_match -> refuse environment p List_pattern_place
-      | _ -> pattern ?builtin environment p
+      | _ -> pattern ?builtin ?error_hint environment p
     in
     let guards = Option.value state.nested_list_guards ~default:[] in
     state.nested_list_guards <- None;
@@ -1605,6 +1673,12 @@ let rec expression environment (e : expression) : string option =
     let note = unit_as_data environment e arguments ^
       if environment.loop_depth > 0 && name.qualifier = Some "List" && name.base = "concat" then
         marker environment "append-in-loop" e "a list grown inside a loop"
+      else if environment.current_definition.in_taken_out && name.qualifier = Some "Str" && name.base = "concat" then
+        (* Roc grows the Str it took out of its list in place; OCaml's `^`
+           copies it whole, so `s += e` a piece at a time is quadratic. The
+           Str is Heap.Value's Text payload, not a record field, so the
+           builder rule (string_builders.ml) can't take it: lane 6 decides. *)
+        marker environment "quadratic-string-build" e "a Str taken out of a list and grown, copied whole here (Heap.Value's Text payload; the builder rule takes record fields only)"
       else ""
     in
     let callee_text = read callee in
@@ -1909,8 +1983,16 @@ let rec expression environment (e : expression) : string option =
       Some (Printf.sprintf "(if %s then %s\nelse %s)" condition (parenthesized then_branch) (parenthesized else_branch)))
   | Match { scrutinee; branches } ->
     let builtin = builtin_called environment scrutinee in
-    let matched, branch_pattern = match_patterns ?builtin environment branches in
+    let error_hint = error_hint environment scrutinee in
+    let matched, branch_pattern = match_patterns ?builtin ?error_hint environment branches in
+    let taken_out =
+      match scrutinee.shape with
+      | Field_access { record; field = "prev" } -> (match value_type environment record with Some (Record { fields = [ ("list", _); ("prev", _) ]; _ }) -> true | _ -> false)
+      | _ -> false
+    in
     let scrutinee = read scrutinee in
+    let outer_taken_out = environment.current_definition.in_taken_out in
+    if taken_out then environment.current_definition.in_taken_out <- true;
     let branch (b : branch) =
       let p = branch_pattern b.pattern and guard = Option.map read b.guard and body = read b.body in
       let* p = p in
@@ -1920,6 +2002,7 @@ let rec expression environment (e : expression) : string option =
       Some (Printf.sprintf "| %s%s -> %s" p guard (parenthesized body))
     in
     let branches = all (List.map branch branches) in
+    environment.current_definition.in_taken_out <- outer_taken_out;
     let* scrutinee = scrutinee in
     let* branches = branches in
     Some (Printf.sprintf "(match %s with\n%s)" (matched scrutinee) (String.concat "\n" branches))
@@ -2203,7 +2286,8 @@ and tail ?(wrap = false) environment (e : expression) : string option =
     Some (lets ^ Printf.sprintf "(if %s then %s\nelse %s)" condition (parenthesized then_text) (parenthesized else_text))
   | Every_branch { scrutinee; branches } ->
     let builtin = builtin_called environment scrutinee in
-    let matched, branch_pattern = match_patterns ?builtin environment branches in
+    let error_hint = error_hint environment scrutinee in
+    let matched, branch_pattern = match_patterns ?builtin ?error_hint environment branches in
     let* lets = hoist environment ~within:[ scrutinee ] in
     let scrutinee = expression environment scrutinee in
     let branch (b : branch) =
@@ -2321,7 +2405,8 @@ and tail_block ?(wrap = false) environment statements =
     | Continuing_match { scrutinee; branches; rest } ->
       (* A match whose branches return but one: that one goes on with the rest. *)
       let builtin = builtin_called environment scrutinee in
-      let matched, branch_pattern = match_patterns ?builtin environment branches in
+      let error_hint = error_hint environment scrutinee in
+      let matched, branch_pattern = match_patterns ?builtin ?error_hint environment branches in
       let* lets = hoist environment ~within:[ scrutinee ] in
       let scrutinee = expression environment scrutinee in
       let branch (b : branch) =

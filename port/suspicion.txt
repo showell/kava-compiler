@@ -18,3 +18,4 @@ unread-field 2
 dec-as-int 2
 duplicate-shape 2
 string-builder-declined 3
+quadratic-string-build 3

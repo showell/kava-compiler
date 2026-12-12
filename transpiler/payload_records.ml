@@ -114,4 +114,25 @@ let name names ~cut_over ~seen_by ~(declared : Equality.declared list) (modules 
       { m with type_declarations = !added @ type_declarations }
   in
   let rewritten = List.map (fun (m, _, _) -> rewrite m) modules in
-  (rewritten, !named)
+  (* A record the transpiler named in a module that sees a new payload
+     record of its fields and types (Instructions.boxed_updated_argument,
+     the annotation's `{ ... }` of Bytecode's UpdateBoxed payload, named
+     before the payload was) is that payload record: an alias of it, so a
+     payload passed whole is the argument's type. *)
+  let new_payloads = List.filter_map (fun (_, owner) -> if List.exists (fun (d : Equality.declared) -> d.qualified = owner) declared then None else Some owner) !named in
+  let payload_declared = List.filter (fun (d : Equality.declared) -> List.mem d.qualified new_payloads) (Equality.declared_types rewritten) in
+  let aliased (m : roc_module) =
+    if List.mem m.module_name cut_over || payload_declared = [] then m
+    else
+      let declaration (d : type_declaration) =
+        match (d.named_for, d.definition.shape) with
+        | Some _, Type_record (_ :: _ as fields) when not (List.mem (m.module_name ^ "." ^ d.type_name) new_payloads) -> (
+          match Equality.record_owner (Equality.visible_to m payload_declared) ~module_name:m.module_name fields with
+          | Equality.Owned_by owner when owner <> m.module_name ^ "." ^ d.type_name ->
+            { d with definition = { d.definition with shape = Type_name owner } }
+          | _ -> d)
+        | _ -> d
+      in
+      { m with type_declarations = List.map declaration m.type_declarations }
+  in
+  (List.map aliased rewritten, !named)

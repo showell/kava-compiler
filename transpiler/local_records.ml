@@ -74,7 +74,9 @@ let same_field_types ~declared ~module_name (field_types : type_expression list)
    already declared (own and imported, by sorted field names). *)
 let name_types names ~types ~declared ~known_shapes ~pairs (m : roc_module) =
   let shapes = Hashtbl.create 16 in
-  (* A record that is a tag's one payload is that tag's inline record; the
+  (* A record that is a tag's one payload is that tag's inline record, but
+     Try's `Ok` and `Err`, which are the library's result, never a union of
+     the run's (Vm.array_reduce!'s `Ok({ accumulated, taken })`); the
      bare tag inside an option's `Err(...)` is no type of its own. *)
   let payloads = Hashtbl.create 16 in
   let optional_errors = Hashtbl.create 16 in
@@ -94,7 +96,7 @@ let name_types names ~types ~declared ~known_shapes ~pairs (m : roc_module) =
       List.iter
         (fun (e : expression) ->
           match e.shape with
-          | Call { callee = { shape = Tag _; _ }; arguments = [ payload ] } -> Hashtbl.replace payloads payload.id ()
+          | Call { callee = { shape = Tag tag; _ }; arguments = [ payload ] } when tag <> "Ok" && tag <> "Err" -> Hashtbl.replace payloads payload.id ()
           | _ -> ())
         (Reachability.subexpressions d.definition_value))
     m.definitions;

@@ -135,16 +135,26 @@ let ocaml_file t roc_module = String.uncapitalize_ascii (ocaml_module t roc_modu
 
 (* A value's OCaml name, and whether it was renamed for a keyword (which
    earns a suspicion marker where it is declared). *)
+(* Roc's `!` (an effectful function's name, `Vm.run!`) is no OCaml
+   identifier byte. A value's `!` is spelled `_effect` (`run_effect`):
+   dropping it would capture, since Roc's `key! = host.key!` sits beside a
+   `key` in Vm.roc. A type named for such a function drops it
+   (`spread_called!_argument` is spread_called_argument). *)
+let without_bangs name = String.concat "" (String.split_on_char '!' name)
+let bangs_spelled name = String.concat "_effect" (String.split_on_char '!' name)
+
 let value t roc_name =
   match Hashtbl.find_opt t.renames roc_name with
   | Some ocaml -> (ocaml, false)
-  | None -> if is_keyword roc_name then (roc_name ^ "_", true) else (roc_name, false)
+  | None ->
+    let roc_name = bangs_spelled roc_name in
+    if is_keyword roc_name then (roc_name ^ "_", true) else (roc_name, false)
 
 let type_name t roc_name =
   match Hashtbl.find_opt t.renames roc_name with
   | Some ocaml -> ocaml
   | None ->
-    let snake = snake_case roc_name in
+    let snake = without_bangs (snake_case roc_name) in
     if is_keyword snake then snake ^ "_" else snake
 (* A Roc tag to an OCaml constructor: split at each capital after the
    first, lowercase the rest, join with `_` (TemplateWhole ->

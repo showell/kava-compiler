@@ -105,7 +105,7 @@ type function_made_result =
 
 type parameters_bound_patterns = 
 (* port-suspect 2 anonymous-record-type: named for the record parameters_bound takes as patterns (Roc line 1158) *)
-{ items : Roc_shaped_ast.parameter Rlist.t; rest : Roc_shaped_ast.rest }
+Roc_shaped_ast.parameter_binding_patterned
 
 type parameters_bound_argument = 
 (* port-suspect 2 anonymous-record-type: named for the record parameters_bound takes as argument (Roc line 1158) *)
@@ -717,7 +717,7 @@ begin
 let state' = ref (state) in
 let ops = ref (Rlist.empty) in
 let i = ref (0) in
-Rlist.iter ((patterns).items) (fun item ->
+Rlist.iter ((patterns : Roc_shaped_ast.parameter_binding_patterned).items) (fun item ->
 begin
 let given = (defaulted (!state') ((item : Roc_shaped_ast.parameter).parameter_default)) in
 let bound = (pattern_bound ((given : compiled).state) ((item : Roc_shaped_ast.parameter).parameter_pattern) (({ how = Declaring; origin = Value_rules.Argument; at = at } : pattern_binding))) in
@@ -732,7 +732,7 @@ ops :=
 i := ((!i) + (1));
 ()
 end);
-(match (patterns).rest with
+(match (patterns : Roc_shaped_ast.parameter_binding_patterned).rest with
 | Roc_shaped_ast.No_rest -> ((compiled (!state') (!ops)))
 | Roc_shaped_ast.Rest_of (inner) -> (begin
 let bound = (pattern_bound (!state') (inner) (({ how = Declaring; origin = Value_rules.Nested; at = at } : pattern_binding))) in

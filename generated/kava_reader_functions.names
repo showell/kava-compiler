@@ -296,52 +296,52 @@
 13055 untyped roc-binder 1090
 13070 parameter roc-binder 1093
 13087 parameter roc-read 1093 read 1096
-13154 contract roc-read 958 read 1101
-13195 contract roc-read 958 read 1107
-13241 untyped roc-read 1090 read 1110
-13290 framed roc-binder 1112
-13304 with_body_closed module-value KavaReaderFunctions.with_body_closed
-13322 closed roc-read 949 read 1117
-13344 stretch roc-read 954 read 1119
-13364 contract roc-read 958 read 1120
-13388 claimed roc-read 975 read 1122
-13447 declared roc-read 987 read 1124
-13471 edge_guards roc-read 1046 read 1125
-13512 entry roc-binder 1127
-13521 Kava_checks.entry_checks module-value KavaChecks.entry_checks
-13548 framed roc-read 1112 read 1132
-13582 entered_contract roc-read 1075 read 1134
-13608 exits roc-binder 1136
-13617 Kava_checks.exit_checks module-value KavaChecks.exit_checks
-13643 framed roc-read 1112 read 1141
-13677 contract roc-read 958 read 1143
-13695 entered roc-binder 1145
-13722 entry roc-read 1127 read 1148
-13794 Edits.insertion module-value Edits.insertion
-13811 open_ roc-read 952 read 1159
-13827 entry roc-read 1127 read 1162
-13866 exits roc-read 1136 read 1166
-13906 costing roc-read 951 read 1174
-13946 tried_1 generated-binder 1408
-13957 result_kept_apart module-value KavaReaderFunctions.result_kept_apart
-13976 framed roc-read 1112 read 1181
-13985 stretch roc-read 954 read 1182
-14002 tried_1 generated-read 1408
-14036 Kava_state.with_edits module-value KavaState.with_edits
-14059 framed roc-read 1112 read 1187
-14114 entered roc-read 1145 read 1192
-14183 tried_2 generated-binder 1409
-14194 result_kept_apart module-value KavaReaderFunctions.result_kept_apart
-14213 framed roc-read 1112 read 1198
-14222 stretch roc-read 954 read 1199
-14235 tried_2 generated-read 1409
-14248 edits roc-binder 1201
-14271 entered roc-read 1145 read 1204
-14282 exit_edits module-value KavaReaderFunctions.exit_edits
-14294 returns roc-read 964 read 1207
-14311 exits roc-read 1136 read 1209
-14328 closing roc-read 953 read 1210
-14345 stretch roc-read 954 read 1214
-14392 Kava_state.with_edits module-value KavaState.with_edits
-14415 framed roc-read 1112 read 1220
-14470 edits roc-read 1201 read 1225
+13198 contract roc-read 958 read 1101
+13239 contract roc-read 958 read 1107
+13285 untyped roc-read 1090 read 1110
+13334 framed roc-binder 1112
+13348 with_body_closed module-value KavaReaderFunctions.with_body_closed
+13366 closed roc-read 949 read 1117
+13388 stretch roc-read 954 read 1119
+13408 contract roc-read 958 read 1120
+13432 claimed roc-read 975 read 1122
+13491 declared roc-read 987 read 1124
+13515 edge_guards roc-read 1046 read 1125
+13556 entry roc-binder 1127
+13565 Kava_checks.entry_checks module-value KavaChecks.entry_checks
+13592 framed roc-read 1112 read 1132
+13626 entered_contract roc-read 1075 read 1134
+13652 exits roc-binder 1136
+13661 Kava_checks.exit_checks module-value KavaChecks.exit_checks
+13687 framed roc-read 1112 read 1141
+13721 contract roc-read 958 read 1143
+13739 entered roc-binder 1145
+13766 entry roc-read 1127 read 1148
+13838 Edits.insertion module-value Edits.insertion
+13855 open_ roc-read 952 read 1159
+13871 entry roc-read 1127 read 1162
+13910 exits roc-read 1136 read 1166
+13950 costing roc-read 951 read 1174
+13990 tried_1 generated-binder 1408
+14001 result_kept_apart module-value KavaReaderFunctions.result_kept_apart
+14020 framed roc-read 1112 read 1181
+14029 stretch roc-read 954 read 1182
+14046 tried_1 generated-read 1408
+14080 Kava_state.with_edits module-value KavaState.with_edits
+14103 framed roc-read 1112 read 1187
+14158 entered roc-read 1145 read 1192
+14227 tried_2 generated-binder 1409
+14238 result_kept_apart module-value KavaReaderFunctions.result_kept_apart
+14257 framed roc-read 1112 read 1198
+14266 stretch roc-read 954 read 1199
+14279 tried_2 generated-read 1409
+14292 edits roc-binder 1201
+14315 entered roc-read 1145 read 1204
+14326 exit_edits module-value KavaReaderFunctions.exit_edits
+14338 returns roc-read 964 read 1207
+14355 exits roc-read 1136 read 1209
+14372 closing roc-read 953 read 1210
+14389 stretch roc-read 954 read 1214
+14436 Kava_state.with_edits module-value KavaState.with_edits
+14459 framed roc-read 1112 read 1220
+14514 edits roc-read 1201 read 1225

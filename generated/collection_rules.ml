@@ -17,7 +17,7 @@ Not_entry
 
 type entry_of_result = 
 (* port-suspect 2 anonymous-record-type: named for the record entry_of takes as result (Roc line 222) *)
-{ key : Heap.value; value : Heap.value }
+Heap.held_standing
 
 type collection_method_argument = 
 (* port-suspect 2 anonymous-record-type: named for the record collection_method takes as argument (Roc line 239) *)
@@ -146,9 +146,9 @@ let entry_of (cells : Heap.cell Rlist.t) (subject : Heap.value) : entry_of_resul
 let evaluated_2 = 
 (* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 226) *)
 (match (Rlist.get (items) (1)) with Ok value -> value | Error _ -> Heap.Undefined) in
-({ key = evaluated_1; value = evaluated_2 } : entry_of_result))))
-| (Heap.Object (properties) | Heap.Instance (_, properties)) -> (Some (({ key = (Heap.property_value (properties) ("0")); value = (Heap.property_value (properties) ("1")) } : entry_of_result)))
-| _ -> (Some (({ key = Heap.Undefined; value = Heap.Undefined } : entry_of_result)))))
+({ key = evaluated_1; value = evaluated_2 } : Heap.held_standing))))
+| (Heap.Object (properties) | Heap.Instance (_, properties)) -> (Some (({ key = (Heap.property_value (properties) ("0")); value = (Heap.property_value (properties) ("1")) } : Heap.held_standing)))
+| _ -> (Some (({ key = Heap.Undefined; value = Heap.Undefined } : Heap.held_standing)))))
 | _ -> (None))
 
 (* port-suspect 4 long-function: 51 lines (Roc line 168) *)
@@ -180,7 +180,7 @@ begin
 machine' := (match collection with
 | Value_rules.Is_set -> (({ (!machine') with cells = (Heap.with_entry ((!machine' : Value_rules.machine).cells) (id) (each) (each)) } : Value_rules.machine))
 | Value_rules.Is_map -> ((match (entry_of ((!machine' : Value_rules.machine).cells) (each)) with
-| Some (({ key = key; value = value; _ } : entry_of_result)) -> (({ (!machine') with cells = (Heap.with_entry ((!machine' : Value_rules.machine).cells) (id) (key) (value)) } : Value_rules.machine))
+| Some (({ key = key; value = value; _ } : Heap.held_standing)) -> (({ (!machine') with cells = (Heap.with_entry ((!machine' : Value_rules.machine).cells) (id) (key) (value)) } : Value_rules.machine))
 | None -> (begin
 let shown = 
 (* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 202) *)

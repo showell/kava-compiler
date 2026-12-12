@@ -101,7 +101,10 @@ let payload_types ctx t tag =
 let node_type ctx category (span : Span.t option) (t : Checked_type.t option) =
   let found = Option.bind span (fun s -> (if category = Checked_types.Expression then Checked_types.expression_type else Checked_types.pattern_type) ctx.index s) in
   match (found, t, span) with
-  | Some f, _, _ when not (is_generalized f) -> Some f
+  (* A closed union the checker printed where the place gives a named type
+     (`[Undefined]` where the scrutinee is a Heap.Value) is a narrowing of
+     it: the named type, which says which union. *)
+  | Some f, _, _ when (not (is_generalized f)) && not (match (f, t) with Checked_type.Tag_union _, Some (Checked_type.Named _) -> true | _ -> false) -> Some f
   | _, Some t, Some span when not (is_generalized t) ->
     let typed = Option.value (Hashtbl.find_opt ctx.index span) ~default:[] in
     let replaced = ref false in
@@ -276,6 +279,14 @@ let retype ~index ~declared refusals (definitions : definition list) =
       (fun (name, (binder : pattern), lambda, parameters, body, rest) ->
         match Option.bind binder.span (Checked_types.pattern_type index) with
         | Some t when is_generalized t -> retype_lambda ctx refusals ~name ~binder ~lambda ~parameters ~body rest
+        | Some (Function { parameters = types; result }) when List.length types = List.length parameters ->
+          (* A lambda Roc gave a closed type whose body's nodes it left open
+             (Vm.array_sort!'s `is_undefined = |value| match value { Undefined
+             => True ... }`, its pattern `[Undefined, ..]`): the body typed
+             from its own type, as from an instance; closed nodes keep theirs. *)
+          let env = Hashtbl.create 8 in
+          List.iter2 (fun t p -> pattern ctx env (Some t) p) types parameters;
+          ignore (expression ctx env (Some result) body)
         | _ -> ())
       (lambdas_of statements)
   in

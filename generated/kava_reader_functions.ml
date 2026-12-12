@@ -243,7 +243,7 @@ contract
 end)
 else (begin
 let untyped = (fun parameter ->
-({ (parameter) with shape = Untyped } : Kava_checks.parameter)) in
+({ (parameter) with shape = (Kava_checks.Untyped : Kava_checks.parameter_shape) } : Kava_checks.parameter)) in
 ({ (contract) with parameters = (Rlist.map ((contract : Kava_checks.contract).parameters) (untyped)) } : Kava_checks.contract)
 end)) in
 let framed = ({ ((with_body_closed (closed) (({ stretch = stretch; contract = contract; cost_claims = claimed } : with_body_closed_argument)))) with functions = declared; edge_guards = edge_guards } : Kava_state.state) in

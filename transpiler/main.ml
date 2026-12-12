@@ -509,6 +509,16 @@ let run ~flat_path ~types_path ~port_folder ~hand_folder ~roc_version ~out_folde
                 | _ -> None)
               other.definitions)
           finals;
+      result_annotations =
+        List.concat_map
+          (fun (other : Syntax.roc_module) ->
+            List.filter_map
+              (fun (d : Syntax.definition) ->
+                match Option.map (fun (a : Syntax.type_expression) -> a.shape) d.annotation with
+                | Some (Syntax.Type_function { result; _ }) -> Some ((other.module_name, d.definition_name), result)
+                | _ -> None)
+              other.definitions)
+          finals;
       options;
       faults;
       counts;

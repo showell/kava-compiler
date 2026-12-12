@@ -1,370 +1,370 @@
-1152 iterated_ok module-value CollectionRules.iterated_ok
-1178 machine roc-binder 203
-1196 values roc-binder 204
-1288 machine roc-read 203 read 207
-1312 values roc-read 204 read 211
-1339 iteration_of module-value CollectionRules.iteration_of
-1353 cells roc-binder 484
-1381 id roc-binder 485
-1423 Heap.cell_at module-value Heap.cell_at
-1437 cells roc-read 484 read 489
-1445 id roc-read 485 read 490
-1473 walk roc-binder 494
-1483 walk roc-read 494 read 495
-1603 entry_step module-value CollectionRules.entry_step
-1615 cell roc-binder 389
-1634 view roc-binder 390
-1653 key roc-binder 391
-1672 value roc-binder 392
-1708 cell roc-read 389 read 394
-1747 view roc-read 390 read 400
-1788 key roc-read 391 read 406
-1793 key roc-read 391 read 407
-1814 key roc-read 391 read 412
-1837 view roc-read 390 read 416
-1870 key roc-read 391 read 422
-1901 value roc-read 392 read 427
-1940 key roc-read 391 read 432
-1945 value roc-read 392 read 433
-1961 step_at module-value CollectionRules.step_at
-1970 cells roc-binder 247
-1998 source roc-binder 248
-2013 view roc-binder 249
-2032 position roc-binder 250
-2070 cell roc-binder 254
-2078 Heap.cell_at module-value Heap.cell_at
-2092 cells roc-read 247 read 257
-2100 source roc-read 248 read 258
-2119 cell roc-read 254 read 260
-2143 items roc-binder 264
-2164 step roc-binder 268
-2190 items roc-read 264 read 272
-2198 position roc-read 250 read 274
-2220 item roc-binder 278
-2237 view roc-read 249 read 280
-2296 position roc-read 250 read 290
-2335 item roc-read 278 read 296
-2399 position roc-read 250 read 305
-2412 item roc-read 278 read 307
-2470 step roc-read 268 read 314
-2495 position roc-read 250 read 317
-2578 Heap.entry_from module-value Heap.entry_from
-2596 Heap.table_of module-value Heap.table_of
-2611 cell roc-read 254 read 330
-2620 position roc-read 250 read 331
-2659 ordinal roc-binder 336
-2675 held roc-binder 337
-2699 step roc-binder 341
-2713 held roc-read 337 read 343
-2747 key roc-binder 348
-2760 value roc-binder 349
-2776 entry_step module-value CollectionRules.entry_step
-2788 cell roc-read 254 read 352
-2795 view roc-read 249 read 353
-2802 key roc-read 348 read 354
-2808 value roc-read 349 read 355
-2853 step roc-read 341 read 361
-2878 ordinal roc-read 336 read 364
-2956 position roc-read 250 read 372
-3243 stepped module-value CollectionRules.stepped
-3252 machine roc-binder 510
-3296 source roc-binder 512
-3311 view roc-binder 513
-3324 next roc-binder 514
-3418 machine' roc-var-binder 517 every-version
-3429 ref stdlib Stdlib.ref
-3434 machine roc-read 510 read 518
-3450 values roc-var-binder 519 every-version
-3459 ref stdlib Stdlib.ref
-3484 place roc-var-binder 521 version 521
-3493 next roc-read 514 read 522
-3506 going roc-var-binder 523 every-version
-3514 ref stdlib Stdlib.ref
-3536 loop_1 generated-binder 1776
-3543 place roc-var-binder 521 version 527
-3556 going roc-var-read 523 version 527 read 526
-3588 step roc-binder 531
-3691 after roc-binder 532
-3716 step_at module-value CollectionRules.step_at
-3727 machine' roc-var-read 517 version 527 read 537
-3767 source roc-read 512 read 539
-3776 view roc-read 513 read 540
-3783 place roc-var-read 521 version 527 read 541
-3798 place roc-var-binder 521 version 542
-3806 after roc-read 532 read 544
-3822 step roc-read 531 read 546
-3841 value roc-binder 550
-3858 values roc-var-read 519 version 527 read 553
-3884 values roc-var-read 519 version 527 read 557
-3893 value roc-read 550 read 559
-3924 key roc-binder 562
-3929 value roc-binder 563
-3963 made roc-binder 569
-3977 pair roc-binder 571
-4009 Value_rules.alloc module-value ValueRules.alloc
-4029 machine' roc-var-read 517 version 527 read 574
-4069 key roc-read 562 read 578
-4074 value roc-read 563 read 579
-4089 machine' roc-var-read 517 version 527 read 580
-4101 made roc-read 569 read 582
-4107 values roc-var-read 519 version 553 read 583
-4133 values roc-var-read 519 version 553 read 587
-4142 pair roc-read 571 read 589
-4191 going roc-var-read 523 version 527 read 597
-4218 loop_1 generated-read 1776
-4226 place roc-var-read 521 version 542
-4259 machine' roc-var-read 517 version 527 read 602
-4279 values roc-var-read 519 version 527 read 604
-4320 loop_1 generated-read 1776
-4327 place roc-var-read 521 version 521
-4342 walk_length module-value CollectionRules.walk_length
-4355 cells roc-binder 445
-4383 source roc-binder 446
-4415 cell roc-binder 450
-4423 Heap.cell_at module-value Heap.cell_at
-4437 cells roc-read 445 read 453
-4445 source roc-read 446 read 454
-4464 cell roc-read 450 read 456
-4488 items roc-binder 460
-4511 items roc-read 460 read 463
-4530 Heap.table_of module-value Heap.table_of
-4545 cell roc-read 450 read 471
-4590 iterated module-value CollectionRules.iterated
-4600 machine roc-binder 22
-4632 subject roc-binder 23
-4674 subject roc-read 23 read 25
-4705 id roc-binder 29
-4721 Value_rules.kind_of module-value ValueRules.kind_of
-4743 machine roc-read 22 read 35
-4782 id roc-read 29 read 37
-4835 items roc-binder 45
-4844 Value_rules.items_of module-value ValueRules.items_of
-4867 machine roc-read 22 read 50
-4906 id roc-read 29 read 52
-4927 machine roc-read 22 read 55
-4951 items roc-read 45 read 59
-5005 iterated_ok module-value CollectionRules.iterated_ok
-5019 stepped module-value CollectionRules.stepped
-5028 machine roc-read 22 read 66
-5050 id roc-read 29 read 69
-5156 iterated_ok module-value CollectionRules.iterated_ok
-5170 stepped module-value CollectionRules.stepped
-5179 machine roc-read 22 read 80
-5201 id roc-read 29 read 83
-5320 walk roc-binder 93
-5328 iteration_of module-value CollectionRules.iteration_of
-5343 machine roc-read 22 read 98
-5382 id roc-read 29 read 100
-5495 after roc-binder 104
-5511 values roc-binder 105
-5553 stepped module-value CollectionRules.stepped
-5562 machine roc-read 22 read 108
-5572 walk roc-read 93 read 109
-5662 end_ roc-binder 111
-5670 walk_length module-value CollectionRules.walk_length
-5684 after roc-read 104 read 116
-5722 walk roc-read 93 read 120
-5779 after roc-read 104 read 126
-5800 Heap.with_iterator_at module-value Heap.with_iterator_at
-5824 after roc-read 104 read 132
-5861 id roc-read 29 read 134
-5866 end_ roc-read 111 read 135
-5914 values roc-read 105 read 139
-5962 machine roc-read 22 read 144
-6015 text roc-binder 151
-6038 machine roc-read 22 read 154
-6075 Value_rules.characters module-value ValueRules.characters
-6099 text roc-read 151 read 162
-6113 character roc-binder 166
-6137 character roc-read 166 read 169
-6188 machine roc-read 22 read 174
-6232 entry_of module-value CollectionRules.entry_of
-6242 cells roc-binder 834
-6270 subject roc-binder 835
-6326 subject roc-read 835 read 837
-6357 id roc-binder 841
-6373 Heap.cell_at module-value Heap.cell_at
-6387 cells roc-read 834 read 845
-6395 id roc-read 841 read 846
-6419 items roc-binder 850
-6441 evaluated_1 generated-binder 1787
-6560 items roc-read 850 read 858
-6580 value generated-binder 1785
-6589 value generated-read 1785
-6631 evaluated_2 generated-binder 1788
-6750 items roc-read 850 read 866
-6770 value generated-binder 1786
-6779 value generated-read 1786
-6826 evaluated_1 generated-read 1787
-6847 evaluated_2 generated-read 1788
-6899 properties roc-binder 873
-6931 properties roc-binder 873
-6964 Heap.property_value module-value Heap.property_value
-6985 properties roc-read 873 read 883
-7014 Heap.property_value module-value Heap.property_value
-7035 properties roc-read 873 read 889
-7309 collection_made module-value CollectionRules.collection_made
-7326 machine roc-binder 618
-7358 collection roc-binder 619
-7396 arguments roc-binder 620
-7429 site roc-binder 621
-7502 made roc-binder 627
-7516 collection_value roc-binder 629
-7560 Value_rules.alloc module-value ValueRules.alloc
-7579 machine roc-read 618 read 632
-7596 collection roc-read 619 read 634
-7667 Heap.empty_table module-value Heap.empty_table
-7744 Heap.empty_table module-value Heap.empty_table
-7776 id roc-binder 649
-7788 collection_value roc-read 629 read 651
-7828 placed roc-binder 655
-7840 placed roc-read 655 read 656
-7948 given roc-binder 663
-8063 arguments roc-read 620 read 667
-8083 value generated-binder 1779
-8092 value generated-read 1779
-8135 Value_rules.is_nullish module-value ValueRules.is_nullish
-8159 given roc-read 663 read 673
-8192 made roc-read 627 read 678
-8206 collection_value roc-read 629 read 680
-8278 walked roc-binder 686
-8295 given_values roc-binder 688
-8328 iterated module-value CollectionRules.iterated
-8338 made roc-read 627 read 691
-8345 given roc-read 663 read 692
-8363 given_values roc-read 688 read 694
-8406 Value_rules.with_not_iterable module-value ValueRules.with_not_iterable
-8437 walked roc-read 686 read 703
-8446 given roc-read 663 read 704
-8477 site roc-read 621 read 706
-8538 values roc-binder 711
-8560 machine' roc-var-binder 714 every-version
-8571 ref stdlib Stdlib.ref
-8576 walked roc-read 686 read 715
-8599 values roc-read 711 read 718
-8612 each roc-binder 717
-8631 Value_rules.is_running module-value ValueRules.is_running
-8656 machine' roc-var-read 714 version 719 read 724
-8679 machine' roc-var-read 714 version 719 read 727
-8698 collection roc-read 619 read 730
-8744 machine' roc-var-read 714 version 719 read 736
-8768 Heap.with_entry module-value Heap.with_entry
-8787 machine' roc-var-read 714 version 719 read 742
-8827 id roc-read 649 read 744
-8832 each roc-read 717 read 745
-8839 each roc-read 717 read 746
-8905 entry_of module-value CollectionRules.entry_of
-8917 machine' roc-var-read 714 version 719 read 754
-8957 each roc-read 717 read 756
-8986 key roc-binder 761
-8999 value roc-binder 762
-9039 machine' roc-var-read 714 version 719 read 765
-9063 Heap.with_entry module-value Heap.with_entry
-9082 machine' roc-var-read 714 version 719 read 771
-9122 id roc-read 649 read 773
-9127 key roc-read 761 read 774
-9133 value roc-read 762 read 775
-9188 shown roc-binder 782
-9290 Value_rules.text_of module-value ValueRules.text_of
-9313 machine' roc-var-read 714 version 719 read 788
-9353 each roc-read 717 read 790
-9368 value generated-binder 1780
-9377 value generated-read 1780
-9397 Value_rules.type_of module-value ValueRules.type_of
-9420 machine' roc-var-read 714 version 719 read 795
-9460 each roc-read 717 read 797
-9472 Value_rules.with_error module-value ValueRules.with_error
-9497 machine' roc-var-read 714 version 719 read 800
-9548 shown roc-read 782 read 804
-9586 site roc-read 621 read 806
-9631 machine' roc-var-read 714 version 716 read 809
-9665 id roc-read 649 read 813
-9771 collection_method module-value CollectionRules.collection_method
-9790 machine roc-binder 924
-9830 id roc-binder 926
-9847 collection roc-binder 927
-9924 name roc-binder 928
-9940 arguments roc-binder 929
-9973 site roc-binder 930
-10033 key roc-binder 934
-10146 arguments roc-read 929 read 938
-10166 value generated-binder 1791
-10175 value generated-read 1791
-10221 collection roc-read 927 read 943
-10233 name roc-read 928 read 944
-10288 table roc-binder 954
-10297 Heap.table_of module-value Heap.table_of
-10313 Heap.cell_at module-value Heap.cell_at
-10328 machine roc-read 924 read 961
-10367 id roc-read 926 read 963
-10381 found roc-binder 965
-10397 Heap.entry_value module-value Heap.entry_value
-10415 table roc-read 954 read 969
-10423 key roc-read 934 read 970
-10440 value roc-binder 974
-10451 value roc-read 974 read 975
-10518 machine roc-read 924 read 982
-10535 found roc-read 965 read 984
-10611 value roc-binder 993
-10724 arguments roc-read 929 read 997
-10748 value generated-binder 1792
-10757 value generated-read 1792
-10812 machine roc-read 924 read 1005
-10835 Heap.with_entry module-value Heap.with_entry
-10853 machine roc-read 924 read 1011
-10892 id roc-read 926 read 1013
-10897 key roc-read 934 read 1014
-10903 value roc-read 993 read 1015
-10961 id roc-read 926 read 1019
-11042 machine roc-read 924 read 1029
-11065 Heap.with_entry module-value Heap.with_entry
-11083 machine roc-read 924 read 1035
-11122 id roc-read 926 read 1037
-11127 key roc-read 934 read 1038
-11133 key roc-read 934 read 1039
-11189 id roc-read 926 read 1043
-11242 table roc-binder 1052
-11251 Heap.table_of module-value Heap.table_of
-11267 Heap.cell_at module-value Heap.cell_at
-11282 machine roc-read 924 read 1059
-11321 id roc-read 926 read 1061
-11344 machine roc-read 924 read 1064
-11389 Heap.entry_value module-value Heap.entry_value
-11407 table roc-read 1052 read 1072
-11415 key roc-read 934 read 1073
-11480 table roc-binder 1083
-11489 Heap.table_of module-value Heap.table_of
-11505 Heap.cell_at module-value Heap.cell_at
-11520 machine roc-read 924 read 1090
-11559 id roc-read 926 read 1092
-11573 stood roc-binder 1094
-11595 Heap.entry_value module-value Heap.entry_value
-11613 table roc-read 1083 read 1099
-11621 key roc-read 934 read 1100
-11636 stood roc-read 1094 read 1103
-11671 machine roc-read 924 read 1110
-11694 Heap.without_entry module-value Heap.without_entry
-11715 machine roc-read 924 read 1116
-11754 id roc-read 926 read 1118
-11759 key roc-read 934 read 1119
-11870 machine roc-read 924 read 1128
-11976 machine roc-read 924 read 1142
-11999 Heap.cleared module-value Heap.cleared
-12014 machine roc-read 924 read 1148
-12053 id roc-read 926 read 1150
-12243 Value_rules.alloc module-value ValueRules.alloc
-12262 machine roc-read 924 read 1168
-12299 id roc-read 926 read 1173
-12371 Value_rules.alloc module-value ValueRules.alloc
-12390 machine roc-read 924 read 1185
-12427 id roc-read 926 read 1190
-12502 Value_rules.alloc module-value ValueRules.alloc
-12521 machine roc-read 924 read 1202
-12558 id roc-read 926 read 1207
-12621 Value_rules.fault_got module-value ValueRules.fault_got
-12644 machine roc-read 924 read 1216
-12679 Value_rules.collection_name module-value ValueRules.collection_name
-12708 collection roc-read 927 read 1221
-12739 name roc-read 928 read 1223
-12755 Value_rules.line_note module-value ValueRules.line_note
-12778 site roc-read 930 read 1227
+1130 iterated_ok module-value CollectionRules.iterated_ok
+1156 machine roc-binder 203
+1174 values roc-binder 204
+1266 machine roc-read 203 read 207
+1290 values roc-read 204 read 211
+1317 iteration_of module-value CollectionRules.iteration_of
+1331 cells roc-binder 484
+1359 id roc-binder 485
+1401 Heap.cell_at module-value Heap.cell_at
+1415 cells roc-read 484 read 489
+1423 id roc-read 485 read 490
+1451 walk roc-binder 494
+1461 walk roc-read 494 read 495
+1581 entry_step module-value CollectionRules.entry_step
+1593 cell roc-binder 389
+1612 view roc-binder 390
+1631 key roc-binder 391
+1650 value roc-binder 392
+1686 cell roc-read 389 read 394
+1725 view roc-read 390 read 400
+1766 key roc-read 391 read 406
+1771 key roc-read 391 read 407
+1792 key roc-read 391 read 412
+1815 view roc-read 390 read 416
+1848 key roc-read 391 read 422
+1879 value roc-read 392 read 427
+1918 key roc-read 391 read 432
+1923 value roc-read 392 read 433
+1939 step_at module-value CollectionRules.step_at
+1948 cells roc-binder 247
+1976 source roc-binder 248
+1991 view roc-binder 249
+2010 position roc-binder 250
+2048 cell roc-binder 254
+2056 Heap.cell_at module-value Heap.cell_at
+2070 cells roc-read 247 read 257
+2078 source roc-read 248 read 258
+2097 cell roc-read 254 read 260
+2121 items roc-binder 264
+2142 step roc-binder 268
+2168 items roc-read 264 read 272
+2176 position roc-read 250 read 274
+2198 item roc-binder 278
+2215 view roc-read 249 read 280
+2274 position roc-read 250 read 290
+2313 item roc-read 278 read 296
+2377 position roc-read 250 read 305
+2390 item roc-read 278 read 307
+2448 step roc-read 268 read 314
+2473 position roc-read 250 read 317
+2556 Heap.entry_from module-value Heap.entry_from
+2574 Heap.table_of module-value Heap.table_of
+2589 cell roc-read 254 read 330
+2598 position roc-read 250 read 331
+2637 ordinal roc-binder 336
+2653 held roc-binder 337
+2677 step roc-binder 341
+2691 held roc-read 337 read 343
+2725 key roc-binder 348
+2738 value roc-binder 349
+2754 entry_step module-value CollectionRules.entry_step
+2766 cell roc-read 254 read 352
+2773 view roc-read 249 read 353
+2780 key roc-read 348 read 354
+2786 value roc-read 349 read 355
+2831 step roc-read 341 read 361
+2856 ordinal roc-read 336 read 364
+2934 position roc-read 250 read 372
+3221 stepped module-value CollectionRules.stepped
+3230 machine roc-binder 510
+3274 source roc-binder 512
+3289 view roc-binder 513
+3302 next roc-binder 514
+3396 machine' roc-var-binder 517 every-version
+3407 ref stdlib Stdlib.ref
+3412 machine roc-read 510 read 518
+3428 values roc-var-binder 519 every-version
+3437 ref stdlib Stdlib.ref
+3462 place roc-var-binder 521 version 521
+3471 next roc-read 514 read 522
+3484 going roc-var-binder 523 every-version
+3492 ref stdlib Stdlib.ref
+3514 loop_1 generated-binder 1776
+3521 place roc-var-binder 521 version 527
+3534 going roc-var-read 523 version 527 read 526
+3566 step roc-binder 531
+3669 after roc-binder 532
+3694 step_at module-value CollectionRules.step_at
+3705 machine' roc-var-read 517 version 527 read 537
+3745 source roc-read 512 read 539
+3754 view roc-read 513 read 540
+3761 place roc-var-read 521 version 527 read 541
+3776 place roc-var-binder 521 version 542
+3784 after roc-read 532 read 544
+3800 step roc-read 531 read 546
+3819 value roc-binder 550
+3836 values roc-var-read 519 version 527 read 553
+3862 values roc-var-read 519 version 527 read 557
+3871 value roc-read 550 read 559
+3902 key roc-binder 562
+3907 value roc-binder 563
+3941 made roc-binder 569
+3955 pair roc-binder 571
+3987 Value_rules.alloc module-value ValueRules.alloc
+4007 machine' roc-var-read 517 version 527 read 574
+4047 key roc-read 562 read 578
+4052 value roc-read 563 read 579
+4067 machine' roc-var-read 517 version 527 read 580
+4079 made roc-read 569 read 582
+4085 values roc-var-read 519 version 553 read 583
+4111 values roc-var-read 519 version 553 read 587
+4120 pair roc-read 571 read 589
+4169 going roc-var-read 523 version 527 read 597
+4196 loop_1 generated-read 1776
+4204 place roc-var-read 521 version 542
+4237 machine' roc-var-read 517 version 527 read 602
+4257 values roc-var-read 519 version 527 read 604
+4298 loop_1 generated-read 1776
+4305 place roc-var-read 521 version 521
+4320 walk_length module-value CollectionRules.walk_length
+4333 cells roc-binder 445
+4361 source roc-binder 446
+4393 cell roc-binder 450
+4401 Heap.cell_at module-value Heap.cell_at
+4415 cells roc-read 445 read 453
+4423 source roc-read 446 read 454
+4442 cell roc-read 450 read 456
+4466 items roc-binder 460
+4489 items roc-read 460 read 463
+4508 Heap.table_of module-value Heap.table_of
+4523 cell roc-read 450 read 471
+4568 iterated module-value CollectionRules.iterated
+4578 machine roc-binder 22
+4610 subject roc-binder 23
+4652 subject roc-read 23 read 25
+4683 id roc-binder 29
+4699 Value_rules.kind_of module-value ValueRules.kind_of
+4721 machine roc-read 22 read 35
+4760 id roc-read 29 read 37
+4813 items roc-binder 45
+4822 Value_rules.items_of module-value ValueRules.items_of
+4845 machine roc-read 22 read 50
+4884 id roc-read 29 read 52
+4905 machine roc-read 22 read 55
+4929 items roc-read 45 read 59
+4983 iterated_ok module-value CollectionRules.iterated_ok
+4997 stepped module-value CollectionRules.stepped
+5006 machine roc-read 22 read 66
+5028 id roc-read 29 read 69
+5134 iterated_ok module-value CollectionRules.iterated_ok
+5148 stepped module-value CollectionRules.stepped
+5157 machine roc-read 22 read 80
+5179 id roc-read 29 read 83
+5298 walk roc-binder 93
+5306 iteration_of module-value CollectionRules.iteration_of
+5321 machine roc-read 22 read 98
+5360 id roc-read 29 read 100
+5473 after roc-binder 104
+5489 values roc-binder 105
+5531 stepped module-value CollectionRules.stepped
+5540 machine roc-read 22 read 108
+5550 walk roc-read 93 read 109
+5640 end_ roc-binder 111
+5648 walk_length module-value CollectionRules.walk_length
+5662 after roc-read 104 read 116
+5700 walk roc-read 93 read 120
+5757 after roc-read 104 read 126
+5778 Heap.with_iterator_at module-value Heap.with_iterator_at
+5802 after roc-read 104 read 132
+5839 id roc-read 29 read 134
+5844 end_ roc-read 111 read 135
+5892 values roc-read 105 read 139
+5940 machine roc-read 22 read 144
+5993 text roc-binder 151
+6016 machine roc-read 22 read 154
+6053 Value_rules.characters module-value ValueRules.characters
+6077 text roc-read 151 read 162
+6091 character roc-binder 166
+6115 character roc-read 166 read 169
+6166 machine roc-read 22 read 174
+6210 entry_of module-value CollectionRules.entry_of
+6220 cells roc-binder 834
+6248 subject roc-binder 835
+6304 subject roc-read 835 read 837
+6335 id roc-binder 841
+6351 Heap.cell_at module-value Heap.cell_at
+6365 cells roc-read 834 read 845
+6373 id roc-read 841 read 846
+6397 items roc-binder 850
+6419 evaluated_1 generated-binder 1787
+6538 items roc-read 850 read 858
+6558 value generated-binder 1785
+6567 value generated-read 1785
+6609 evaluated_2 generated-binder 1788
+6728 items roc-read 850 read 866
+6748 value generated-binder 1786
+6757 value generated-read 1786
+6804 evaluated_1 generated-read 1787
+6825 evaluated_2 generated-read 1788
+6880 properties roc-binder 873
+6912 properties roc-binder 873
+6945 Heap.property_value module-value Heap.property_value
+6966 properties roc-read 873 read 883
+6995 Heap.property_value module-value Heap.property_value
+7016 properties roc-read 873 read 889
+7296 collection_made module-value CollectionRules.collection_made
+7313 machine roc-binder 618
+7345 collection roc-binder 619
+7383 arguments roc-binder 620
+7416 site roc-binder 621
+7489 made roc-binder 627
+7503 collection_value roc-binder 629
+7547 Value_rules.alloc module-value ValueRules.alloc
+7566 machine roc-read 618 read 632
+7583 collection roc-read 619 read 634
+7654 Heap.empty_table module-value Heap.empty_table
+7731 Heap.empty_table module-value Heap.empty_table
+7763 id roc-binder 649
+7775 collection_value roc-read 629 read 651
+7815 placed roc-binder 655
+7827 placed roc-read 655 read 656
+7935 given roc-binder 663
+8050 arguments roc-read 620 read 667
+8070 value generated-binder 1779
+8079 value generated-read 1779
+8122 Value_rules.is_nullish module-value ValueRules.is_nullish
+8146 given roc-read 663 read 673
+8179 made roc-read 627 read 678
+8193 collection_value roc-read 629 read 680
+8265 walked roc-binder 686
+8282 given_values roc-binder 688
+8315 iterated module-value CollectionRules.iterated
+8325 made roc-read 627 read 691
+8332 given roc-read 663 read 692
+8350 given_values roc-read 688 read 694
+8393 Value_rules.with_not_iterable module-value ValueRules.with_not_iterable
+8424 walked roc-read 686 read 703
+8433 given roc-read 663 read 704
+8464 site roc-read 621 read 706
+8525 values roc-binder 711
+8547 machine' roc-var-binder 714 every-version
+8558 ref stdlib Stdlib.ref
+8563 walked roc-read 686 read 715
+8586 values roc-read 711 read 718
+8599 each roc-binder 717
+8618 Value_rules.is_running module-value ValueRules.is_running
+8643 machine' roc-var-read 714 version 719 read 724
+8666 machine' roc-var-read 714 version 719 read 727
+8685 collection roc-read 619 read 730
+8731 machine' roc-var-read 714 version 719 read 736
+8755 Heap.with_entry module-value Heap.with_entry
+8774 machine' roc-var-read 714 version 719 read 742
+8814 id roc-read 649 read 744
+8819 each roc-read 717 read 745
+8826 each roc-read 717 read 746
+8892 entry_of module-value CollectionRules.entry_of
+8904 machine' roc-var-read 714 version 719 read 754
+8944 each roc-read 717 read 756
+8973 key roc-binder 761
+8986 value roc-binder 762
+9029 machine' roc-var-read 714 version 719 read 765
+9053 Heap.with_entry module-value Heap.with_entry
+9072 machine' roc-var-read 714 version 719 read 771
+9112 id roc-read 649 read 773
+9117 key roc-read 761 read 774
+9123 value roc-read 762 read 775
+9178 shown roc-binder 782
+9280 Value_rules.text_of module-value ValueRules.text_of
+9303 machine' roc-var-read 714 version 719 read 788
+9343 each roc-read 717 read 790
+9358 value generated-binder 1780
+9367 value generated-read 1780
+9387 Value_rules.type_of module-value ValueRules.type_of
+9410 machine' roc-var-read 714 version 719 read 795
+9450 each roc-read 717 read 797
+9462 Value_rules.with_error module-value ValueRules.with_error
+9487 machine' roc-var-read 714 version 719 read 800
+9538 shown roc-read 782 read 804
+9576 site roc-read 621 read 806
+9621 machine' roc-var-read 714 version 716 read 809
+9655 id roc-read 649 read 813
+9761 collection_method module-value CollectionRules.collection_method
+9780 machine roc-binder 924
+9820 id roc-binder 926
+9837 collection roc-binder 927
+9914 name roc-binder 928
+9930 arguments roc-binder 929
+9963 site roc-binder 930
+10023 key roc-binder 934
+10136 arguments roc-read 929 read 938
+10156 value generated-binder 1791
+10165 value generated-read 1791
+10211 collection roc-read 927 read 943
+10223 name roc-read 928 read 944
+10278 table roc-binder 954
+10287 Heap.table_of module-value Heap.table_of
+10303 Heap.cell_at module-value Heap.cell_at
+10318 machine roc-read 924 read 961
+10357 id roc-read 926 read 963
+10371 found roc-binder 965
+10387 Heap.entry_value module-value Heap.entry_value
+10405 table roc-read 954 read 969
+10413 key roc-read 934 read 970
+10430 value roc-binder 974
+10441 value roc-read 974 read 975
+10508 machine roc-read 924 read 982
+10525 found roc-read 965 read 984
+10601 value roc-binder 993
+10714 arguments roc-read 929 read 997
+10738 value generated-binder 1792
+10747 value generated-read 1792
+10802 machine roc-read 924 read 1005
+10825 Heap.with_entry module-value Heap.with_entry
+10843 machine roc-read 924 read 1011
+10882 id roc-read 926 read 1013
+10887 key roc-read 934 read 1014
+10893 value roc-read 993 read 1015
+10951 id roc-read 926 read 1019
+11032 machine roc-read 924 read 1029
+11055 Heap.with_entry module-value Heap.with_entry
+11073 machine roc-read 924 read 1035
+11112 id roc-read 926 read 1037
+11117 key roc-read 934 read 1038
+11123 key roc-read 934 read 1039
+11179 id roc-read 926 read 1043
+11232 table roc-binder 1052
+11241 Heap.table_of module-value Heap.table_of
+11257 Heap.cell_at module-value Heap.cell_at
+11272 machine roc-read 924 read 1059
+11311 id roc-read 926 read 1061
+11334 machine roc-read 924 read 1064
+11379 Heap.entry_value module-value Heap.entry_value
+11397 table roc-read 1052 read 1072
+11405 key roc-read 934 read 1073
+11470 table roc-binder 1083
+11479 Heap.table_of module-value Heap.table_of
+11495 Heap.cell_at module-value Heap.cell_at
+11510 machine roc-read 924 read 1090
+11549 id roc-read 926 read 1092
+11563 stood roc-binder 1094
+11585 Heap.entry_value module-value Heap.entry_value
+11603 table roc-read 1083 read 1099
+11611 key roc-read 934 read 1100
+11626 stood roc-read 1094 read 1103
+11661 machine roc-read 924 read 1110
+11684 Heap.without_entry module-value Heap.without_entry
+11705 machine roc-read 924 read 1116
+11744 id roc-read 926 read 1118
+11749 key roc-read 934 read 1119
+11860 machine roc-read 924 read 1128
+11966 machine roc-read 924 read 1142
+11989 Heap.cleared module-value Heap.cleared
+12004 machine roc-read 924 read 1148
+12043 id roc-read 926 read 1150
+12233 Value_rules.alloc module-value ValueRules.alloc
+12252 machine roc-read 924 read 1168
+12289 id roc-read 926 read 1173
+12361 Value_rules.alloc module-value ValueRules.alloc
+12380 machine roc-read 924 read 1185
+12417 id roc-read 926 read 1190
+12492 Value_rules.alloc module-value ValueRules.alloc
+12511 machine roc-read 924 read 1202
+12548 id roc-read 926 read 1207
+12611 Value_rules.fault_got module-value ValueRules.fault_got
+12634 machine roc-read 924 read 1216
+12669 Value_rules.collection_name module-value ValueRules.collection_name
+12698 collection roc-read 927 read 1221
+12729 name roc-read 928 read 1223
+12745 Value_rules.line_note module-value ValueRules.line_note
+12768 site roc-read 930 read 1227

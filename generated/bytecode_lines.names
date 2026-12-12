@@ -323,15 +323,15 @@
 12000 program roc-binder 44
 12018 program_text module-value BytecodeLines.program_text
 12032 program roc-read 44 read 49
-12066 why roc-binder 53
-12094 why roc-read 53 read 58
-12120 fault roc-binder 62
-12141 place roc-binder 66
-12154 evaluated_1 generated-binder 1909
-12183 fault roc-read 62 read 73
-12228 evaluated_2 generated-binder 1910
-12257 fault roc-read 62 read 81
-12311 evaluated_1 generated-read 1909
-12339 evaluated_2 generated-read 1910
-12375 fault roc-read 62 read 91
-12411 place roc-read 66 read 94
+12074 why roc-binder 53
+12102 why roc-read 53 read 58
+12128 fault roc-binder 62
+12149 place roc-binder 66
+12162 evaluated_1 generated-binder 1909
+12191 fault roc-read 62 read 73
+12236 evaluated_2 generated-binder 1910
+12265 fault roc-read 62 read 81
+12319 evaluated_1 generated-read 1909
+12347 evaluated_2 generated-read 1910
+12383 fault roc-read 62 read 91
+12419 place roc-read 66 read 94
