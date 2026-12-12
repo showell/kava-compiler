@@ -26,7 +26,7 @@ let node ?(line = 0) shape =
 
 let weights =
   [ ("keyword-rename", 1); ("long-function", 4); ("deep-nesting", 3); ("return-exception", 1);
-    ("default-on-missing", 3); ("checked-u64-sub", 2); ("append-in-loop", 2); ("fragment", 8); ("unit-as-data", 2); ("bare-preposition-name", 1); ("record-as-named-arguments", 2); ("unread-field", 2); ("dec-as-int", 2); ("duplicate-shape", 2); ("string-builder-declined", 3); ("anonymous-union-type", 2) ]
+    ("default-on-missing", 3); ("checked-u64-sub", 2); ("append-in-loop", 2); ("fragment", 8); ("unit-as-data", 2); ("bare-preposition-name", 1); ("record-as-named-arguments", 2); ("unread-field", 2); ("dec-as-int", 2); ("duplicate-shape", 2); ("string-builder-declined", 3); ("anonymous-union-type", 2); ("quadratic-string-build", 3) ]
 
 (* An environment for module M; [types] are `(line, checked type)` pairs. *)
 let environment ?(types = []) ?(groups = []) ?roc_can_scopes () =
@@ -3598,6 +3598,40 @@ let () =
   let index, refused = closed_retyped "S.Use, S.Use -> Bool" in
   check "near miss: a closed type of another parameter count types nothing"
     (refused = [] && Generalized_lambdas.is_generalized (Option.get (Checked_types.expression_type index (line_span 6))));
+  (* quadratic-string-build: a Str.concat whose first operand was taken out
+     of its list by List.replace (`taken.prev`), which Roc grows in place:
+     bound by the match's pattern (Instructions.local_appended), or the name
+     a let gives that match (template_joined's `so_far`). *)
+  let concat_of first = node (Call { callee = node (Variable { qualifier = Some "Str"; base = "concat" }); arguments = [ first; variable "tail" ] }) in
+  let taken_out ~field ~read_binds =
+    (* `match taken.<field> { Text(text) => <body> }`; [read_binds] says
+       whether the read of `text` resolves to the pattern's binder. *)
+    let binder = node (Binding "text") in
+    let read = variable "text" in
+    let environment = environment ~types:[ (61, "{ list: List(Str), prev: Str }") ] () in
+    if read_binds then environment.current_definition.roc_reads <- [ ((read.id, "text"), Some binder.id) ];
+    let scrutinee = node (Field_access { record = node ~line:61 (Variable { qualifier = None; base = "taken" }); field }) in
+    (environment, node (Match { scrutinee; branches = [ { pattern = node (Tag_pattern { tag = "Text"; payloads = [ binder ] }); guard = None; body = concat_of read } ] }), binder, read)
+  in
+  let marked (environment, e) = match Translate.expression environment e with Some t -> contains_text t "quadratic-string-build" | None -> false in
+  let environment, matched, _, _ = taken_out ~field:"prev" ~read_binds:true in
+  check "a Str.concat of a value a match on List.replace's prev binds is marked" (marked (environment, matched));
+  let environment, matched, _, _ = taken_out ~field:"list" ~read_binds:true in
+  check "near miss: a match on another field of the record marks nothing" (not (marked (environment, matched)));
+  let environment, matched, _, _ = taken_out ~field:"prev" ~read_binds:false in
+  check "near miss: a read that is not the pattern's binder (spelled the same) marks nothing" (not (marked (environment, matched)));
+  (* template_joined: `so_far = match taken.prev { Text(text) => text }`, then `Str.concat(Str.concat(so_far, phrase), piece)`. *)
+  let let_bound ~read_binds =
+    let environment, _, binder, read = taken_out ~field:"prev" ~read_binds:false in
+    let matched = node (Match { scrutinee = node (Field_access { record = node ~line:61 (Variable { qualifier = None; base = "taken" }); field = "prev" }); branches = [ { pattern = node (Tag_pattern { tag = "Text"; payloads = [ binder ] }); guard = None; body = read } ] }) in
+    let so_far = node (Binding "so_far") in
+    let so_far_read = variable "so_far" in
+    environment.current_definition.roc_reads <- ((read.id, "text"), Some binder.id) :: (if read_binds then [ ((so_far_read.id, "so_far"), Some so_far.id) ] else []);
+    let block = node (Block [ node (Let { pattern = so_far; bound = matched }); node (Expression_statement (concat_of (concat_of so_far_read))) ]) in
+    (environment, block)
+  in
+  check "a Str.concat of the name a let gives such a match is marked" (marked (let_bound ~read_binds:true));
+  check "near miss: a `so_far` read bound elsewhere marks nothing" (not (marked (let_bound ~read_binds:false)));
   (* Roc's `!`: a value's spelled `_effect` (Vm.roc's `key! = host.key!` beside a `key`), a type's dropped. *)
   let bang_names = Names.of_renames (Hashtbl.create 1) in
   check "a value's `!` is spelled `_effect`, wherever it falls" (Names.value bang_names "run!" = ("run_effect", false) && Names.value bang_names "key!" = ("key_effect", false));

@@ -200,7 +200,9 @@ let so_far = (match (taken : _ Rlist.replaced).prev with
 | Heap.Text (text) -> (text)
 | _ -> ((Crash.crash "Instructions.template_joined: a template's text so far is text"))) in
 let grown = ({ (machine) with stack = (taken : _ Rlist.replaced).list } : Machine.machine) in
-(Machine.replaced (grown) (2) (Heap.Text ((Rstr.concat ((Rstr.concat (so_far) (phrase))) (piece)))))
+(Machine.replaced (grown) (2) (Heap.Text ((Rstr.concat (
+(* port-suspect 3 quadratic-string-build: a Str taken out of a list and grown, copied whole here (Heap.Value's Text payload; the builder rule takes record fields only) (Roc line 168) *)
+(Rstr.concat (so_far) (phrase))) (piece)))))
 end)
 | Error (Inspect.Unsupported (why)) -> ((Machine.with_fault (machine) (((why) ^ ((Value_rules.line_note (at))))))))
 end

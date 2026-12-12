@@ -58,8 +58,8 @@ type definition_state = {
   mutable nested_list_count : int;  (** the nested list patterns made binders so far in the function, for their names *)
   mutable field_binders : (int * (string * string)) list;
       (** each name a record pattern of a declared record binds, by its binding's node id, with the record's Roc name and the field (`error_hint`) *)
-  mutable in_taken_out : bool;
-      (** while a match on a List.replace's `prev` is written: Roc's idiom of taking an item out of its list to grow it in place (`quadratic-string-build`) *)
+  mutable taken_out_binders : int list;
+      (** the binders of a value taken out of its list by List.replace (`prev`): a match on it binds them, and a let of such a match binds its name; Roc's idiom of growing the item in place (`quadratic-string-build`) *)
 }
 
 (* An id for a node the emitter makes on its own: negative, so it is never
@@ -71,7 +71,7 @@ let synthetic_node_id () =
   !last_synthetic_node_id
 
 let fresh_definition_state () =
-  { var_modes = []; try_names = []; has_return = false; in_raising_form = false; parameter_types = []; var_renames = []; annotation_types = []; loop_count = 0; ocaml_spellings = []; roc_reads = []; var_versions = []; vars_at_loops = []; synthetic_reads = []; generated_reads = []; let_values = []; nested_list_guards = None; nested_list_count = 0; field_binders = []; in_taken_out = false }
+  { var_modes = []; try_names = []; has_return = false; in_raising_form = false; parameter_types = []; var_renames = []; annotation_types = []; loop_count = 0; ocaml_spellings = []; roc_reads = []; var_versions = []; vars_at_loops = []; synthetic_reads = []; generated_reads = []; let_values = []; nested_list_guards = None; nested_list_count = 0; field_binders = []; taken_out_binders = [] }
 
 type environment = {
   refusals : Refusal.collector;
@@ -1496,6 +1496,40 @@ let rec type_text environment (t : type_expression) : string option =
     Some ("(" ^ String.concat " * " items ^ ")")
   | Unread_type _ -> None
 
+(* Whether [scrutinee] is a value List.replace took out of its list, its
+   `prev` (`taken.prev`, `taken` of List.replace's record). *)
+let takes_out environment (scrutinee : expression) =
+  match scrutinee.shape with
+  | Field_access { record; field = "prev" } -> (match value_type environment record with Some (Record { fields = [ ("list", _); ("prev", _) ]; _ }) -> true | _ -> false)
+  | _ -> false
+
+(* Every binder a pattern binds, by node id. *)
+let rec pattern_binders (p : pattern) =
+  match p.shape with
+  | Binding _ -> [ p.id ]
+  | As_pattern { inner; _ } -> p.id :: pattern_binders inner
+  | Tag_pattern { payloads = items; _ } | Tuple_pattern items | List_pattern items | Alternatives items -> List.concat_map pattern_binders items
+  | Record_pattern fields -> List.concat_map (fun (_, bound) -> pattern_binders bound) fields
+  | Wildcard | Character_pattern _ | String_pattern _ | Integer_pattern _ | Unread_pattern _ -> []
+
+(* Whether a Str.concat's first operand is a value taken out of its list
+   (taken_out_binders), read where it was bound: Roc grows it in place. *)
+let grows_taken_out environment (arguments : expression list) =
+  match arguments with
+  | { shape = Variable { qualifier = None; base }; id; _ } :: _ -> (
+    match List.assoc_opt (id, base) environment.current_definition.roc_reads with
+    | Some (Some binder) -> List.mem binder environment.current_definition.taken_out_binders
+    | _ -> false)
+  | _ -> false
+
+(* A let of a match on a taken-out value binds its name to it
+   (`so_far = match taken.prev { Text(text) => text ... }`). *)
+let note_taken_out environment (s : statement) =
+  match s.shape with
+  | Let { pattern = { shape = Binding _; id; _ }; bound = { shape = Match { scrutinee; _ }; _ } } when takes_out environment scrutinee ->
+    environment.current_definition.taken_out_binders <- id :: environment.current_definition.taken_out_binders
+  | _ -> ()
+
 let rec expression environment (e : expression) : string option =
   let read = expression environment in
   (* A refusal still walks the construct's parts, so every refusal inside
@@ -1673,7 +1707,7 @@ let rec expression environment (e : expression) : string option =
     let note = unit_as_data environment e arguments ^
       if environment.loop_depth > 0 && name.qualifier = Some "List" && name.base = "concat" then
         marker environment "append-in-loop" e "a list grown inside a loop"
-      else if environment.current_definition.in_taken_out && name.qualifier = Some "Str" && name.base = "concat" then
+      else if name.qualifier = Some "Str" && name.base = "concat" && grows_taken_out environment arguments then
         (* Roc grows the Str it took out of its list in place; OCaml's `^`
            copies it whole, so `s += e` a piece at a time is quadratic. The
            Str is Heap.Value's Text payload, not a record field, so the
@@ -1985,14 +2019,10 @@ let rec expression environment (e : expression) : string option =
     let builtin = builtin_called environment scrutinee in
     let error_hint = error_hint environment scrutinee in
     let matched, branch_pattern = match_patterns ?builtin ?error_hint environment branches in
-    let taken_out =
-      match scrutinee.shape with
-      | Field_access { record; field = "prev" } -> (match value_type environment record with Some (Record { fields = [ ("list", _); ("prev", _) ]; _ }) -> true | _ -> false)
-      | _ -> false
-    in
+    if takes_out environment scrutinee then
+      environment.current_definition.taken_out_binders <-
+        List.concat_map (fun (b : branch) -> pattern_binders b.pattern) branches @ environment.current_definition.taken_out_binders;
     let scrutinee = read scrutinee in
-    let outer_taken_out = environment.current_definition.in_taken_out in
-    if taken_out then environment.current_definition.in_taken_out <- true;
     let branch (b : branch) =
       let p = branch_pattern b.pattern and guard = Option.map read b.guard and body = read b.body in
       let* p = p in
@@ -2002,7 +2032,6 @@ let rec expression environment (e : expression) : string option =
       Some (Printf.sprintf "| %s%s -> %s" p guard (parenthesized body))
     in
     let branches = all (List.map branch branches) in
-    environment.current_definition.in_taken_out <- outer_taken_out;
     let* scrutinee = scrutinee in
     let* branches = branches in
     Some (Printf.sprintf "(match %s with\n%s)" (matched scrutinee) (String.concat "\n" branches))
@@ -2489,6 +2518,7 @@ and statement environment (s : statement) : string option =
     List.iter (fun part -> ignore (expression environment part)) (statement_parts s);
     refuse environment s kind
   in
+  note_taken_out environment s;
   match s.shape with
   | Let { pattern = { shape = Binding name; _ } as bound_to; bound = bound_expression } ->
     let bound = expression environment bound_expression in
