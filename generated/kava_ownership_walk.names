@@ -1,9 +1,9 @@
 2613 or_fault module-value KavaOwnershipWalk.or_fault
-2636 value generated-binder 1270
-2645 value generated-read 1270
-2659 error generated-binder 1271
+2636 value generated-binder 1622
+2645 value generated-read 1622
+2659 error generated-binder 1623
 2668 raise stdlib Stdlib.raise
-2681 error generated-read 1271
+2681 error generated-read 1623
 2697 block module-value KavaOwnershipWalk.block
 2710 code roc-binder 34
 2723 flow roc-binder 35
@@ -21,10 +21,10 @@
 3231 statements module-value KavaOwnershipWalk.statements
 3251 code roc-read 34 read 85
 3305 flow roc-read 35 read 87
-3320 value generated-binder 1205
-3332 value generated-read 1205
-3356 error generated-binder 1206
-3371 error generated-read 1206
+3320 value generated-binder 1557
+3332 value generated-read 1557
+3356 error generated-binder 1558
+3371 error generated-read 1558
 3383 statements module-value KavaOwnershipWalk.statements
 3402 codes roc-binder 106
 3416 flow roc-binder 107
@@ -60,8 +60,8 @@
 4419 flow' roc-var-read 116 version 125 read 188
 4470 jumps roc-var-read 123 version 125 read 191
 4490 flow' roc-var-read 116 version 125 read 195
-4586 value generated-binder 1207
-4595 value generated-read 1207
+4586 value generated-binder 1559
+4595 value generated-read 1559
 4665 statement module-value KavaOwnershipWalk.statement
 4682 code roc-binder 213
 4695 flow roc-binder 214
@@ -201,23 +201,23 @@
 8643 is_mine roc-read 587 read 617
 8660 jump roc-binder 621
 8669 jump roc-read 621 read 624
-8719 evaluated_1 generated-binder 1210
+8719 evaluated_1 generated-binder 1562
 8734 Kava_ownership_paths.join_falls module-value KavaOwnershipPaths.join_falls
 8783 Kava_ownership_paths.falls_paths module-value KavaOwnershipPaths.falls_paths
 8817 out roc-read 578 read 636
 8825 mine roc-read 607 read 637
-8841 evaluated_2 generated-binder 1211
+8841 evaluated_2 generated-binder 1563
 8872 out roc-read 578 read 643
 8912 is_mine roc-read 587 read 646
-8936 evaluated_1 generated-read 1210
-8957 evaluated_2 generated-read 1211
+8936 evaluated_1 generated-read 1562
+8957 evaluated_2 generated-read 1563
 8982 out roc-read 578 read 650
 9087 Kava_ownership_paths.falling module-value KavaOwnershipPaths.falling
 9117 flow roc-read 214 read 658
-9132 value generated-binder 1212
-9144 value generated-read 1212
-9168 error generated-binder 1213
-9183 error generated-read 1213
+9132 value generated-binder 1564
+9144 value generated-read 1564
+9168 error generated-binder 1565
+9183 error generated-read 1565
 9195 expression module-value KavaOwnershipWalk.expression
 9213 code roc-binder 2811
 9230 handling roc-binder 2812
@@ -246,10 +246,10 @@
 10034 code roc-read 2811 read 2876
 10051 handling roc-read 2812 read 2877
 10068 flow roc-read 2813 read 2878
-10085 value generated-binder 1263
-10097 value generated-read 1263
-10121 error generated-binder 1264
-10136 error generated-read 1264
+10085 value generated-binder 1615
+10097 value generated-read 1615
+10121 error generated-binder 1616
+10136 error generated-read 1616
 10209 expression_walked module-value KavaOwnershipWalk.expression_walked
 10234 code roc-binder 2897
 10251 handling roc-binder 2898
@@ -814,8 +814,8 @@
 26623 place roc-read 4377 read 4378
 26769 Kava_ownership_holds.first_place module-value KavaOwnershipHolds.first_place
 26803 callee roc-read 4158 read 4385
-26820 value generated-binder 1267
-26829 value generated-read 1267
+26820 value generated-binder 1619
+26829 value generated-read 1619
 26848 call_at roc-read 4161 read 4386
 26866 fix roc-binder 4388
 26886 container roc-read 4342 read 4391
@@ -851,8 +851,8 @@
 27907 at roc-read 4479 read 4480
 28017 Kava_ownership_holds.first_place module-value KavaOwnershipHolds.first_place
 28051 callee roc-read 4158 read 4487
-28068 value generated-binder 1268
-28077 value generated-read 1268
+28068 value generated-binder 1620
+28077 value generated-read 1620
 28109 nowhere roc-read 4462 read 4489
 28132 Kava_ownership_names.fault_at module-value KavaOwnershipNames.fault_at
 28163 refused_at roc-read 4473 read 4494
@@ -905,8 +905,8 @@
 29373 number roc-var-read 4240 version 4245 read 4611
 29386 number roc-var-read 4240 version 4245 read 4614
 29412 flow' roc-var-read 4219 version 4242 read 4618
-29440 value generated-binder 1269
-29449 value generated-read 1269
+29440 value generated-binder 1621
+29449 value generated-read 1621
 29520 function_made module-value KavaOwnershipWalk.function_made
 29541 code roc-binder 2242
 29554 flow roc-binder 2243
@@ -1040,10 +1040,10 @@
 33942 walk roc-read 1911 read 1930
 34041 bound roc-read 1917 read 1937
 34060 walk roc-read 1911 read 1939
-34106 value generated-binder 1261
-34118 value generated-read 1261
-34142 error generated-binder 1262
-34157 error generated-read 1262
+34106 value generated-binder 1613
+34118 value generated-read 1613
+34142 error generated-binder 1614
+34157 error generated-read 1614
 34229 pattern_bound module-value KavaOwnershipWalk.pattern_bound
 34250 code roc-binder 1956
 34263 flow roc-binder 1957
@@ -1241,11 +1241,11 @@
 39648 pattern_declared module-value KavaOwnershipWalk.pattern_declared
 39673 code roc-read 1148 read 1239
 39731 head roc-read 1227 read 1242
-39746 value generated-binder 1252
-39755 value generated-read 1252
-39769 error generated-binder 1253
+39746 value generated-binder 1604
+39755 value generated-read 1604
+39769 error generated-binder 1605
 39778 raise stdlib Stdlib.raise
-39805 error generated-read 1253
+39805 error generated-read 1605
 39821 bound roc-binder 1244
 39836 items roc-read 1172 read 1246
 39877 lent roc-binder 1250
@@ -1259,17 +1259,17 @@
 40249 statement module-value KavaOwnershipWalk.statement
 40267 code roc-read 1148 read 1282
 40322 bound roc-read 1244 read 1285
-40338 value generated-binder 1254
-40347 value generated-read 1254
-40361 error generated-binder 1255
+40338 value generated-binder 1606
+40347 value generated-read 1606
+40361 error generated-binder 1607
 40370 raise stdlib Stdlib.raise
-40397 error generated-read 1255
+40397 error generated-read 1607
 40450 head roc-read 1227 read 1293
 40507 Kava_ownership_paths.falls_paths module-value KavaOwnershipPaths.falls_paths
 40541 body roc-read 1274 read 1298
 40555 body roc-read 1274 read 1300
-40614 value generated-binder 1256
-40623 value generated-read 1256
+40614 value generated-binder 1608
+40623 value generated-read 1608
 40637 out roc-binder 1302
 40644 or_fault module-value KavaOwnershipWalk.or_fault
 40655 Kava_ownership_paths.loop_out module-value KavaOwnershipPaths.loop_out
@@ -1310,21 +1310,21 @@
 42146 expression module-value KavaOwnershipWalk.expression
 42164 tree roc-read 957 read 963
 42215 head roc-read 944 read 967
-42230 value generated-binder 1239
-42239 value generated-read 1239
-42253 error generated-binder 1240
+42230 value generated-binder 1591
+42239 value generated-read 1591
+42253 error generated-binder 1592
 42262 raise stdlib Stdlib.raise
-42289 error generated-read 1240
+42289 error generated-read 1592
 42327 head roc-read 944 read 970
 42341 body roc-binder 972
 42356 statement module-value KavaOwnershipWalk.statement
 42374 code roc-read 881 read 980
 42423 tested roc-read 948 read 983
-42440 value generated-binder 1241
-42449 value generated-read 1241
-42463 error generated-binder 1242
+42440 value generated-binder 1593
+42449 value generated-read 1593
+42463 error generated-binder 1594
 42472 raise stdlib Stdlib.raise
-42499 error generated-read 1242
+42499 error generated-read 1594
 42515 reached roc-binder 985
 42541 Kava_ownership_paths.falls_paths module-value KavaOwnershipPaths.falls_paths
 42575 body roc-read 972 read 990
@@ -1351,11 +1351,11 @@
 43319 expression module-value KavaOwnershipWalk.expression
 43337 tree roc-read 1059 read 1065
 43388 before_step roc-read 1038 read 1069
-43410 value generated-binder 1243
-43419 value generated-read 1243
-43433 error generated-binder 1244
+43410 value generated-binder 1595
+43419 value generated-read 1595
+43433 error generated-binder 1596
 43442 raise stdlib Stdlib.raise
-43469 error generated-read 1244
+43469 error generated-read 1596
 43510 before_step roc-read 1038 read 1072
 43531 kept roc-binder 1074
 43542 body roc-read 972 read 1077
@@ -1367,8 +1367,8 @@
 43855 leaving roc-read 1000 read 1104
 43900 body roc-read 972 read 1110
 43919 kept_jumps roc-read 1019 read 1112
-44016 value generated-binder 1245
-44025 value generated-read 1245
+44016 value generated-binder 1597
+44025 value generated-read 1597
 44039 out roc-binder 1114
 44046 or_fault module-value KavaOwnershipWalk.or_fault
 44057 Kava_ownership_paths.loop_out module-value KavaOwnershipPaths.loop_out
@@ -1378,8 +1378,8 @@
 44144 Kava_ownership_paths.prune_out module-value KavaOwnershipPaths.prune_out
 44176 out roc-read 1114 read 1127
 44183 entered roc-read 886 read 1130
-44268 value generated-binder 1246
-44277 value generated-read 1246
+44268 value generated-binder 1598
+44277 value generated-read 1598
 44348 switch_statement module-value KavaOwnershipWalk.switch_statement
 44372 code roc-binder 1620
 44385 flow roc-binder 1621
@@ -1456,14 +1456,14 @@
 46681 leaving roc-read 1814 read 1851
 46693 tests roc-var-read 1676 version 1678 read 1855
 46748 out roc-binder 1858
-46759 evaluated_1 generated-binder 1259
+46759 evaluated_1 generated-binder 1611
 46774 Kava_ownership_paths.join_falls module-value KavaOwnershipPaths.join_falls
 46807 all_leaving roc-read 1834 read 1863
-46828 evaluated_2 generated-binder 1260
+46828 evaluated_2 generated-binder 1612
 46859 jumps roc-var-read 1714 version 1721 read 1867
 46867 is_mine roc-read 1796 read 1869
-46891 evaluated_1 generated-read 1259
-46912 evaluated_2 generated-read 1260
+46891 evaluated_1 generated-read 1611
+46912 evaluated_2 generated-read 1612
 46937 gathered roc-var-read 1716 version 1721 read 1871
 46987 serial roc-read 1641 read 1873
 47007 number roc-binder 1877
@@ -1569,20 +1569,20 @@
 50143 expression module-value KavaOwnershipWalk.expression
 50162 code roc-read 675 read 709
 50253 head roc-read 689 read 714
-50268 value generated-binder 1223
-50277 value generated-read 1223
-50291 error generated-binder 1224
+50268 value generated-binder 1575
+50277 value generated-read 1575
+50291 error generated-binder 1576
 50300 raise stdlib Stdlib.raise
-50327 error generated-read 1224
+50327 error generated-read 1576
 50343 out roc-binder 716
 50357 statement module-value KavaOwnershipWalk.statement
 50375 code roc-read 675 read 724
 50428 tested roc-read 701 read 727
-50445 value generated-binder 1225
-50454 value generated-read 1225
-50468 error generated-binder 1226
+50445 value generated-binder 1577
+50454 value generated-read 1577
+50468 error generated-binder 1578
 50477 raise stdlib Stdlib.raise
-50504 error generated-read 1226
+50504 error generated-read 1578
 50557 tested roc-read 701 read 735
 50616 Kava_ownership_paths.falls_paths module-value KavaOwnershipPaths.falls_paths
 50650 out roc-read 716 read 740
@@ -1591,11 +1591,11 @@
 50760 statement module-value KavaOwnershipWalk.statement
 50778 code roc-read 675 read 756
 50831 head roc-read 689 read 759
-50846 value generated-binder 1227
-50855 value generated-read 1227
-50869 error generated-binder 1228
+50846 value generated-binder 1579
+50855 value generated-read 1579
+50869 error generated-binder 1580
 50878 raise stdlib Stdlib.raise
-50905 error generated-read 1228
+50905 error generated-read 1580
 50921 reached roc-binder 761
 50947 Kava_ownership_paths.falls_paths module-value KavaOwnershipPaths.falls_paths
 50981 out roc-read 748 read 766
@@ -1613,11 +1613,11 @@
 51316 expression module-value KavaOwnershipWalk.expression
 51335 code roc-read 675 read 806
 51426 before_test roc-read 786 read 811
-51448 value generated-binder 1229
-51457 value generated-read 1229
-51471 error generated-binder 1230
+51448 value generated-binder 1581
+51457 value generated-read 1581
+51471 error generated-binder 1582
 51480 raise stdlib Stdlib.raise
-51507 error generated-read 1230
+51507 error generated-read 1582
 51523 kept roc-binder 813
 51534 out roc-read 748 read 816
 51553 Kava_ownership_paths.jumps_kept module-value KavaOwnershipPaths.jumps_kept
@@ -1628,8 +1628,8 @@
 51844 tested roc-read 798 read 843
 51895 kept roc-read 813 read 846
 52016 out roc-read 748 read 857
-52078 value generated-binder 1231
-52087 value generated-read 1231
+52078 value generated-binder 1583
+52087 value generated-read 1583
 52098 or_fault module-value KavaOwnershipWalk.or_fault
 52109 Kava_ownership_paths.loop_out module-value KavaOwnershipPaths.loop_out
 52152 flow roc-read 676 read 862

@@ -13,8 +13,8 @@
 8643 found roc-read 690 read 691
 8688 why roc-binder 698
 8859 reader roc-read 676 read 706
-8892 value generated-binder 1016
-8901 value generated-read 1016
+8892 value generated-binder 1368
+8901 value generated-read 1368
 8933 why roc-read 698 read 710
 8950 token module-value KavaState.token
 8957 reader roc-binder 719
@@ -86,7 +86,7 @@
 10783 ref stdlib Stdlib.ref
 10808 at roc-var-binder 1174 version 1174
 10814 first roc-read 1161 read 1175
-10832 loop_1 generated-binder 1021
+10832 loop_1 generated-binder 1373
 10839 at roc-var-binder 1174 version 1180
 10860 at roc-var-read 1174 version 1180 read 1178
 10865 past roc-read 1167 read 1179
@@ -110,12 +110,12 @@
 11483 here roc-read 1183 read 1242
 11528 at roc-var-binder 1174 version 1244
 11544 at roc-var-read 1174 version 1180 read 1247
-11557 loop_1 generated-read 1021
+11557 loop_1 generated-read 1373
 11565 at roc-var-read 1174 version 1244
 11692 out roc-var-read 1172 version 1180 read 1252
-11706 value generated-binder 1022
-11715 value generated-read 1022
-11805 loop_1 generated-read 1021
+11706 value generated-binder 1374
+11715 value generated-read 1374
+11805 loop_1 generated-read 1373
 11812 at roc-var-read 1174 version 1174
 11824 spelling module-value KavaState.spelling
 11834 reader roc-binder 995
@@ -149,7 +149,7 @@
 12572 index roc-read 1035 read 1041
 12586 done_ roc-var-binder 1042 every-version
 12594 ref stdlib Stdlib.ref
-12617 loop_1 generated-binder 1018
+12617 loop_1 generated-binder 1370
 12624 at roc-var-binder 1040 version 1047
 12627 depth roc-var-binder 1038 version 1047
 12640 not stdlib Stdlib.not
@@ -175,11 +175,11 @@
 14686 Lexer.token_kind_is_eq module-value Lexer.TokenKind.is_eq
 14710 kind roc-read 1050 read 1139
 14743 done_ roc-var-read 1042 version 1047 read 1143
-14769 loop_1 generated-read 1018
+14769 loop_1 generated-read 1370
 14777 at roc-var-read 1040 version 1128
 14782 depth roc-var-read 1038 version 1058
 14801 at roc-var-read 1040 version 1047 read 1146
-14809 loop_1 generated-read 1018
+14809 loop_1 generated-read 1370
 14816 at roc-var-read 1040 version 1040
 14819 depth roc-var-read 1038 version 1038
 14834 with_edits module-value KavaState.with_edits

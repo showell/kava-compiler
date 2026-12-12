@@ -1,0 +1,679 @@
+1530 error_made module-value BuiltinRules.error_made
+1542 machine roc-binder 181
+1574 name roc-binder 182
+1599 arguments roc-binder 183
+1632 site roc-binder 184
+1692 message roc-binder 188
+1723 arguments roc-read 183 read 192
+1808 given roc-binder 207
+1820 Value_rules.text_of module-value ValueRules.text_of
+1842 machine roc-read 181 read 212
+1881 given roc-read 207 read 214
+1901 message roc-read 188 read 216
+1920 text roc-binder 220
+1931 Value_rules.alloc module-value ValueRules.alloc
+1950 machine roc-read 181 read 223
+1974 name roc-read 182 read 226
+1980 text roc-read 220 read 227
+2019 why roc-binder 231
+2030 Value_rules.fault_got module-value ValueRules.fault_got
+2053 machine roc-read 181 read 234
+2065 why roc-read 231 read 237
+2074 Value_rules.line_note module-value ValueRules.line_note
+2097 site roc-read 184 read 241
+2119 constructed module-value BuiltinRules.constructed
+2132 machine roc-binder 29
+2164 maker roc-binder 30
+2185 callee roc-binder 31
+2222 arguments roc-binder 32
+2255 site roc-binder 33
+2310 not stdlib Stdlib.not
+2316 Value_rules.is_running module-value ValueRules.is_running
+2340 machine roc-read 29 read 38
+2377 machine roc-read 29 read 43
+2451 made roc-binder 49
+2465 maker roc-read 30 read 51
+2494 id roc-binder 55
+2510 Heap.cell_at module-value Heap.cell_at
+2525 machine roc-read 29 read 61
+2564 id roc-read 55 read 63
+2607 name roc-binder 68
+2629 name roc-read 68 read 72
+2851 made roc-read 49 read 98
+2871 name roc-binder 102
+2882 error_made module-value BuiltinRules.error_made
+2894 machine roc-read 29 read 105
+2904 name roc-read 102 read 106
+2911 arguments roc-read 32 read 107
+2923 site roc-read 33 read 108
+2944 collection roc-binder 111
+2961 Collection_rules.collection_made module-value CollectionRules.collection_made
+2995 machine roc-read 29 read 114
+3005 collection roc-read 111 read 115
+3018 arguments roc-read 32 read 116
+3030 site roc-read 33 read 117
+3053 Value_rules.fault_got module-value ValueRules.fault_got
+3076 machine roc-read 29 read 122
+3171 Value_rules.line_note module-value ValueRules.line_note
+3194 site roc-read 33 read 127
+3228 Value_rules.builtin_constructor module-value ValueRules.builtin_constructor
+3262 machine roc-read 29 read 136
+3301 maker roc-read 30 read 138
+3322 name roc-binder 142
+3333 Value_rules.fault_got module-value ValueRules.fault_got
+3356 machine roc-read 29 read 145
+3408 name roc-read 142 read 148
+3424 Value_rules.line_note module-value ValueRules.line_note
+3447 site roc-read 33 read 152
+3471 Value_rules.error_got module-value ValueRules.error_got
+3494 machine roc-read 29 read 159
+3525 Value_rules.source_text module-value ValueRules.source_text
+3550 callee roc-read 31 read 165
+3589 site roc-read 33 read 167
+3611 number_argument module-value BuiltinRules.number_argument
+3628 arguments roc-binder 259
+3661 position roc-binder 260
+3713 arguments roc-read 259 read 264
+3725 position roc-read 260 read 266
+3760 number roc-binder 271
+3779 number roc-read 271 read 274
+3808 math module-value BuiltinRules.math
+3814 machine roc-binder 296
+3846 name roc-binder 297
+3862 arguments roc-binder 298
+3976 function_ roc-binder 299
+4007 site roc-binder 300
+4065 number_argument module-value BuiltinRules.number_argument
+4082 arguments roc-read 298 read 304
+4111 number roc-binder 309
+4136 machine roc-read 296 read 312
+4167 function_ roc-read 299 read 317
+4178 number roc-read 309 read 318
+4222 Value_rules.fault_got module-value ValueRules.fault_got
+4245 machine roc-read 296 read 324
+4280 name roc-read 297 read 327
+4320 Value_rules.line_note module-value ValueRules.line_note
+4343 site roc-read 300 read 331
+4361 floor module-value BuiltinRules.floor
+4368 number roc-binder 341
+4413 number roc-read 341 read 346
+4447 number roc-read 341 read 351
+4473 number roc-read 341 read 354
+4504 number roc-read 341 read 358
+4547 number roc-read 341 read 363
+4573 array_like module-value BuiltinRules.array_like
+4585 cells roc-binder 386
+4613 source roc-binder 387
+4696 source roc-read 387 read 389
+4726 id roc-binder 393
+4744 properties roc-binder 397
+4765 Heap.cell_at module-value Heap.cell_at
+4779 cells roc-read 386 read 401
+4787 id roc-read 393 read 402
+4813 held roc-binder 407
+4839 held roc-binder 407
+4850 held roc-read 407 read 411
+4889 Heap.property_value module-value Heap.property_value
+4910 properties roc-read 397 read 418
+4954 length roc-binder 424
+4982 length roc-read 424 read 428
+5035 length roc-read 424 read 434
+5052 length roc-read 424 read 437
+5079 length roc-read 424 read 439
+5119 count roc-binder 444
+5237 length roc-read 424 read 448
+5254 value generated-binder 1797
+5263 value generated-read 1797
+5292 values roc-var-binder 451 version 451
+5324 count roc-read 444 read 454
+5340 i roc-var-binder 455 version 455
+5359 loop_1 generated-binder 1798
+5366 i roc-var-binder 455 version 461
+5368 values roc-var-binder 451 version 461
+5393 i roc-var-read 455 version 461 read 459
+5397 count roc-read 444 read 460
+5421 values roc-var-binder 451 version 463
+5445 values roc-var-read 451 version 461 read 467
+5455 Heap.property_value module-value Heap.property_value
+5476 properties roc-read 397 read 471
+5502 i roc-var-read 455 version 461 read 474
+5517 i roc-var-binder 455 version 476
+5523 i roc-var-read 455 version 461 read 479
+5537 loop_1 generated-read 1798
+5545 i roc-var-read 455 version 476
+5549 values roc-var-read 451 version 463
+5573 values roc-var-read 451 version 461 read 483
+5586 loop_1 generated-read 1798
+5593 i roc-var-read 455 version 455
+5595 values roc-var-read 451 version 451
+5941 min_max module-value BuiltinRules.min_max
+5950 machine roc-binder 530
+5982 arguments roc-binder 531
+6015 which roc-binder 532
+6042 site roc-binder 533
+6102 best roc-var-binder 536 every-version
+6109 ref stdlib Stdlib.ref
+6121 which roc-read 532 read 538
+6214 ok roc-var-binder 550 every-version
+6219 ref stdlib Stdlib.ref
+6245 arguments roc-read 531 read 554
+6261 argument roc-binder 553
+6286 argument roc-read 553 read 558
+6315 x roc-binder 562
+6328 best roc-var-read 536 version 555 read 565
+6355 x roc-read 562 read 571
+6378 best roc-var-read 536 version 555 read 575
+6448 which roc-read 532 read 585
+6487 x roc-read 562 read 592
+6492 best roc-var-read 536 version 555 read 593
+6518 x roc-read 562 read 597
+6564 x roc-read 562 read 602
+6592 x roc-read 562 read 606
+6612 best roc-var-read 536 version 555 read 609
+6652 x roc-read 562 read 615
+6657 best roc-var-read 536 version 555 read 616
+6683 x roc-read 562 read 620
+6731 x roc-read 562 read 626
+6761 best roc-var-read 536 version 555 read 629
+6792 x roc-read 562 read 633
+6812 best roc-var-read 536 version 555 read 636
+6854 ok roc-var-read 550 version 555 read 641
+6887 ok roc-var-read 550 version 552 read 645
+6915 machine roc-read 530 read 650
+6946 best roc-var-read 536 version 552 read 654
+6991 Value_rules.fault_got module-value ValueRules.fault_got
+7014 machine roc-read 530 read 659
+7089 Value_rules.line_note module-value ValueRules.line_note
+7112 site roc-read 533 read 664
+7198 object_listing module-value BuiltinRules.object_listing
+7214 machine roc-binder 687
+7246 arguments roc-binder 688
+7279 which roc-binder 689
+7299 site roc-binder 690
+7359 properties roc-binder 694
+7393 arguments roc-read 688 read 698
+7432 id roc-binder 704
+7449 Heap.cell_at module-value Heap.cell_at
+7464 machine roc-read 687 read 710
+7503 id roc-read 704 read 712
+7528 listed roc-binder 716
+7545 Inspect.properties_in_key_order module-value Inspect.properties_in_key_order
+7578 listed roc-read 716 read 721
+7629 Inspect.instance_listed module-value Inspect.instance_listed
+7670 items roc-binder 733
+7691 listed' roc-var-binder 736 every-version
+7701 ref stdlib Stdlib.ref
+7726 i roc-var-binder 738 every-version
+7730 ref stdlib Stdlib.ref
+7753 items roc-read 733 read 742
+7765 item roc-binder 741
+7779 listed' roc-var-read 736 version 743 read 745
+7886 listed' roc-var-read 736 version 743 read 749
+7919 i roc-var-read 738 version 743 read 755
+7932 item roc-read 741 read 758
+7959 i roc-var-read 738 version 743 read 759
+7967 i roc-var-read 738 version 743 read 762
+7992 listed' roc-var-read 736 version 740 read 766
+8063 properties roc-read 694 read 778
+8085 listed roc-binder 782
+8107 s roc-var-binder 785 every-version
+8111 ref stdlib Stdlib.ref
+8116 machine roc-read 687 read 786
+8132 values roc-var-binder 787 every-version
+8141 ref stdlib Stdlib.ref
+8174 listed roc-read 782 read 791
+8187 parent roc-binder 790
+8207 subject roc-binder 795
+8224 which roc-read 689 read 797
+8263 parent roc-read 790 read 805
+8312 parent roc-read 790 read 811
+8385 made roc-binder 820
+8399 pair roc-binder 822
+8431 Value_rules.alloc module-value ValueRules.alloc
+8451 s roc-var-read 785 version 792 read 825
+8496 parent roc-read 790 read 833
+8527 parent roc-read 790 read 837
+8566 s roc-var-read 785 version 792 read 839
+8571 made roc-read 820 read 841
+8577 pair roc-read 822 read 842
+8591 values roc-var-read 787 version 792 read 843
+8697 values roc-var-read 787 version 792 read 847
+8706 subject roc-read 795 read 849
+8727 Value_rules.alloc module-value ValueRules.alloc
+8747 s roc-var-read 785 version 789 read 852
+8764 values roc-var-read 787 version 789 read 855
+8794 why roc-binder 859
+8814 note roc-binder 863
+8822 Value_rules.line_note module-value ValueRules.line_note
+8845 site roc-read 690 read 866
+8856 Value_rules.fault_got module-value ValueRules.fault_got
+8879 machine roc-read 687 read 869
+8891 why roc-read 859 read 872
+8899 note roc-read 863 read 874
+8933 Value_rules.fault_got module-value ValueRules.fault_got
+8956 machine roc-read 687 read 881
+9055 Value_rules.line_note module-value ValueRules.line_note
+9078 site roc-read 690 read 886
+9100 array_from_values module-value BuiltinRules.array_from_values
+9119 machine roc-binder 1640
+9151 source roc-binder 1641
+9211 iterated roc-binder 1645
+9223 Collection_rules.iterated module-value CollectionRules.iterated
+9250 machine roc-read 1640 read 1648
+9260 source roc-read 1641 read 1649
+9276 walked roc-binder 1651
+9286 iterated roc-read 1645 read 1654
+9339 listed roc-binder 1657
+9356 iterated roc-read 1645 read 1661
+9414 values roc-binder 1666
+9430 values roc-read 1666 read 1669
+9451 array_like module-value BuiltinRules.array_like
+9464 walked roc-read 1651 read 1677
+9502 source roc-read 1641 read 1679
+9529 walked roc-read 1651 read 1682
+9546 listed roc-read 1657 read 1684
+9592 is_mapped module-value BuiltinRules.is_mapped
+9603 arguments roc-binder 1599
+9663 arguments roc-read 1599 read 1603
+9829 native_called module-value BuiltinRules.native_called
+9844 machine roc-binder 901
+9876 native roc-binder 902
+9899 arguments roc-binder 903
+9932 site roc-binder 904
+9989 native roc-read 902 read 906
+10019 math module-value BuiltinRules.math
+10025 machine roc-read 901 read 912
+10045 arguments roc-read 903 read 915
+10057 floor module-value BuiltinRules.floor
+10065 site roc-read 904 read 917
+10090 math module-value BuiltinRules.math
+10096 machine roc-read 901 read 922
+10115 arguments roc-read 903 read 925
+10132 x roc-binder 928
+10151 floor module-value BuiltinRules.floor
+10171 x roc-read 928 read 933
+10182 site roc-read 904 read 934
+10208 math module-value BuiltinRules.math
+10214 machine roc-read 901 read 939
+10234 arguments roc-read 903 read 942
+10251 x roc-binder 945
+10266 floored roc-binder 949
+10277 floor module-value BuiltinRules.floor
+10284 x roc-read 945 read 952
+10320 x roc-read 945 read 956
+10324 floored roc-read 949 read 957
+10372 x roc-read 945 read 964
+10399 floored roc-read 949 read 967
+10463 floored roc-read 949 read 975
+10502 floored roc-read 949 read 979
+10523 site roc-read 904 read 980
+10549 math module-value BuiltinRules.math
+10555 machine roc-read 901 read 985
+10575 arguments roc-read 903 read 988
+10592 x roc-binder 991
+10616 x roc-read 991 read 996
+10643 x roc-read 991 read 1000
+10661 x roc-read 991 read 1004
+10699 x roc-read 991 read 1009
+10718 site roc-read 904 read 1012
+10742 math module-value BuiltinRules.math
+10748 machine roc-read 901 read 1017
+10766 arguments roc-read 903 read 1020
+10783 x roc-binder 1023
+10798 x roc-read 1023 read 1026
+10805 site roc-read 904 read 1028
+10830 math module-value BuiltinRules.math
+10836 machine roc-read 901 read 1033
+10855 arguments roc-read 903 read 1036
+10872 x roc-binder 1039
+10893 x roc-read 1039 read 1042
+10946 x roc-read 1039 read 1049
+10990 x roc-read 1039 read 1056
+11003 site roc-read 904 read 1057
+11028 math module-value BuiltinRules.math
+11034 machine roc-read 901 read 1062
+11053 arguments roc-read 903 read 1065
+11070 x roc-binder 1068
+11091 x roc-read 1068 read 1071
+11166 x roc-read 1068 read 1082
+11179 site roc-read 904 read 1084
+11203 math module-value BuiltinRules.math
+11209 machine roc-read 901 read 1089
+11227 arguments roc-read 903 read 1092
+11244 x roc-binder 1095
+11259 x roc-read 1095 read 1098
+11266 site roc-read 904 read 1100
+11290 math module-value BuiltinRules.math
+11296 machine roc-read 901 read 1105
+11314 arguments roc-read 903 read 1108
+11331 x roc-binder 1111
+11346 x roc-read 1111 read 1114
+11353 site roc-read 904 read 1116
+11377 math module-value BuiltinRules.math
+11383 machine roc-read 901 read 1121
+11401 arguments roc-read 903 read 1124
+11418 x roc-binder 1127
+11433 x roc-read 1127 read 1130
+11440 site roc-read 904 read 1132
+11467 math module-value BuiltinRules.math
+11473 machine roc-read 901 read 1137
+11494 arguments roc-read 903 read 1140
+11511 x roc-binder 1143
+11547 x roc-read 1143 read 1148
+11556 site roc-read 904 read 1151
+11581 math module-value BuiltinRules.math
+11587 machine roc-read 901 read 1156
+11606 arguments roc-read 903 read 1159
+11623 x roc-binder 1162
+11639 x roc-read 1162 read 1165
+11646 site roc-read 904 read 1167
+11681 evaluated_1 generated-binder 1804
+11696 number_argument module-value BuiltinRules.number_argument
+11713 arguments roc-read 903 read 1174
+11736 evaluated_2 generated-binder 1805
+11751 number_argument module-value BuiltinRules.number_argument
+11768 arguments roc-read 903 read 1178
+11788 evaluated_1 generated-read 1804
+11801 evaluated_2 generated-read 1805
+11829 x roc-binder 1184
+11839 y roc-binder 1186
+11860 machine roc-read 901 read 1189
+11891 Value_rules.power module-value ValueRules.power
+11910 x roc-read 1184 read 1195
+11914 y roc-read 1186 read 1196
+11950 Value_rules.fault_got module-value ValueRules.fault_got
+11973 machine roc-read 901 read 1201
+12040 Value_rules.line_note module-value ValueRules.line_note
+12063 site roc-read 904 read 1206
+12093 min_max module-value BuiltinRules.min_max
+12102 machine roc-read 901 read 1212
+12112 arguments roc-read 903 read 1213
+12130 site roc-read 904 read 1215
+12154 min_max module-value BuiltinRules.min_max
+12163 machine roc-read 901 read 1220
+12173 arguments roc-read 903 read 1221
+12191 site roc-read 904 read 1223
+12216 object_listing module-value BuiltinRules.object_listing
+12232 machine roc-read 901 read 1228
+12242 arguments roc-read 903 read 1229
+12280 site roc-read 904 read 1231
+12307 object_listing module-value BuiltinRules.object_listing
+12323 machine roc-read 901 read 1236
+12333 arguments roc-read 903 read 1237
+12373 site roc-read 904 read 1239
+12401 object_listing module-value BuiltinRules.object_listing
+12417 machine roc-read 901 read 1244
+12427 arguments roc-read 903 read 1245
+12468 site roc-read 904 read 1247
+12518 arguments roc-read 903 read 1253
+12541 subject roc-binder 1258
+12562 Value_rules.text_of module-value ValueRules.text_of
+12584 machine roc-read 901 read 1264
+12623 subject roc-read 1258 read 1266
+12644 phrase roc-binder 1270
+12669 machine roc-read 901 read 1273
+12697 phrase roc-read 1270 read 1277
+12757 why roc-binder 1281
+12768 Value_rules.fault_got module-value ValueRules.fault_got
+12791 machine roc-read 901 read 1284
+12803 why roc-read 1281 read 1287
+12812 Value_rules.line_note module-value ValueRules.line_note
+12835 site roc-read 904 read 1291
+12891 machine roc-read 901 read 1298
+12983 bytes roc-var-binder 1308 every-version
+12991 ref stdlib Stdlib.ref
+13016 ok roc-var-binder 1310 every-version
+13021 ref stdlib Stdlib.ref
+13047 arguments roc-read 903 read 1314
+13063 argument roc-binder 1313
+13088 argument roc-read 1313 read 1318
+13117 code roc-binder 1322
+13143 code roc-read 1322 read 1326
+13175 code roc-read 1322 read 1330
+13226 code roc-read 1322 read 1335
+13241 code roc-read 1322 read 1338
+13262 bytes roc-var-read 1308 version 1315 read 1341
+13367 bytes roc-var-read 1308 version 1315 read 1345
+13484 code roc-read 1322 read 1350
+13499 value generated-binder 1806
+13508 value generated-read 1806
+13555 ok roc-var-read 1310 version 1315 read 1357
+13588 ok roc-var-read 1310 version 1312 read 1361
+13616 machine roc-read 901 read 1366
+13755 bytes roc-var-read 1308 version 1312 read 1373
+13771 value generated-binder 1807
+13780 value generated-read 1807
+13896 Value_rules.fault_got module-value ValueRules.fault_got
+13919 machine roc-read 901 read 1381
+13997 Value_rules.line_note module-value ValueRules.line_note
+14020 site roc-read 904 read 1386
+14083 arguments roc-read 903 read 1393
+14122 id roc-binder 1399
+14139 Heap.cell_at module-value Heap.cell_at
+14154 machine roc-read 901 read 1405
+14193 id roc-read 1399 read 1407
+14237 machine roc-read 901 read 1414
+14317 machine roc-read 901 read 1423
+14400 machine roc-read 901 read 1432
+14505 arguments roc-read 903 read 1442
+14541 x roc-binder 1448
+14562 machine roc-read 901 read 1451
+14596 not stdlib Stdlib.not
+14614 x roc-read 1448 read 1459
+14628 not stdlib Stdlib.not
+14651 x roc-read 1448 read 1465
+14693 x roc-read 1448 read 1470
+14705 x roc-read 1448 read 1473
+14757 machine roc-read 901 read 1478
+14838 name roc-binder 1485
+14849 Value_rules.fault_got module-value ValueRules.fault_got
+14872 machine roc-read 901 read 1488
+14912 Heap.error_name_text module-value Heap.error_name_text
+14934 name roc-read 1485 read 1493
+14966 Value_rules.line_note module-value ValueRules.line_note
+14989 site roc-read 904 read 1497
+15025 not stdlib Stdlib.not
+15031 is_mapped module-value BuiltinRules.is_mapped
+15042 arguments roc-read 903 read 1505
+15083 walked roc-binder 1511
+15100 listed roc-binder 1512
+15143 array_from_values module-value BuiltinRules.array_from_values
+15162 machine roc-read 901 read 1515
+15279 arguments roc-read 903 read 1519
+15299 value generated-binder 1808
+15308 value generated-read 1808
+15355 listed roc-read 1512 read 1523
+15373 values roc-binder 1527
+15386 Value_rules.alloc module-value ValueRules.alloc
+15405 walked roc-read 1511 read 1530
+15426 values roc-read 1527 read 1533
+15467 why roc-binder 1537
+15478 Value_rules.fault_got module-value ValueRules.fault_got
+15501 walked roc-read 1511 read 1540
+15512 why roc-read 1537 read 1543
+15521 Value_rules.line_note module-value ValueRules.line_note
+15544 site roc-read 904 read 1547
+15583 Value_rules.alloc module-value ValueRules.alloc
+15602 machine roc-read 901 read 1553
+15624 arguments roc-read 903 read 1556
+15677 Value_rules.error_got module-value ValueRules.error_got
+15700 machine roc-read 901 read 1563
+15748 Heap.native_name module-value Heap.native_name
+15766 native roc-read 902 read 1569
+15799 site roc-read 904 read 1571
+16059 canvas_natives module-value BuiltinRules.canvas_natives
+16736 globals module-value BuiltinRules.globals
+16745 cells roc-binder 1704
+16773 library roc-binder 1705
+16836 s roc-var-binder 1708 every-version
+16840 ref stdlib Stdlib.ref
+16856 cells roc-read 1704 read 1711
+16948 log roc-binder 1717
+16955 Value_rules.alloc module-value ValueRules.alloc
+16975 s roc-var-read 1708 version 1708 read 1720
+17021 s roc-var-read 1708 version 1708 read 1725
+17027 log roc-read 1717 read 1729
+17063 console roc-binder 1732
+17074 Value_rules.alloc module-value ValueRules.alloc
+17094 s roc-var-read 1708 version 1725 read 1735
+17167 log roc-read 1717 read 1748
+17224 s roc-var-read 1708 version 1725 read 1750
+17230 console roc-read 1732 read 1754
+17270 math_properties roc-var-binder 1756 every-version
+17288 ref stdlib Stdlib.ref
+17665 native roc-binder 1775
+17685 made roc-binder 1795
+17693 Value_rules.alloc module-value ValueRules.alloc
+17713 s roc-var-read 1708 version 1792 read 1798
+17731 native roc-read 1775 read 1801
+17757 s roc-var-read 1708 version 1792 read 1803
+17763 made roc-read 1795 read 1807
+17796 math_properties roc-var-read 1756 version 1792 read 1809
+17911 math_properties roc-var-read 1756 version 1792 read 1813
+17939 Heap.native_name module-value Heap.native_name
+17957 native roc-read 1775 read 1819
+17976 made roc-read 1795 read 1823
+18041 math_object roc-binder 1826
+18056 Value_rules.alloc module-value ValueRules.alloc
+18076 s roc-var-read 1708 version 1774 read 1829
+18105 math_properties roc-var-read 1756 version 1774 read 1834
+18127 s roc-var-read 1708 version 1774 read 1835
+18133 math_object roc-read 1826 read 1839
+18177 object_properties roc-var-binder 1841 every-version
+18197 ref stdlib Stdlib.ref
+18341 native roc-binder 1844
+18361 made roc-binder 1852
+18369 Value_rules.alloc module-value ValueRules.alloc
+18389 s roc-var-read 1708 version 1849 read 1855
+18407 native roc-read 1844 read 1858
+18433 s roc-var-read 1708 version 1849 read 1860
+18439 made roc-read 1852 read 1864
+18472 object_properties roc-var-read 1841 version 1849 read 1866
+18589 object_properties roc-var-read 1841 version 1849 read 1870
+18619 Heap.native_name module-value Heap.native_name
+18637 native roc-read 1844 read 1876
+18656 made roc-read 1852 read 1880
+18801 object_ roc-binder 1883
+18812 Value_rules.alloc module-value ValueRules.alloc
+18832 s roc-var-read 1708 version 1843 read 1886
+18863 object_properties roc-var-read 1841 version 1843 read 1891
+18887 s roc-var-read 1708 version 1843 read 1892
+18893 object_ roc-read 1883 read 1896
+18933 from_char_code roc-binder 1899
+18951 Value_rules.alloc module-value ValueRules.alloc
+18971 s roc-var-read 1708 version 1892 read 1902
+19028 s roc-var-read 1708 version 1892 read 1907
+19034 from_char_code roc-read 1899 read 1911
+19081 string roc-binder 1914
+19091 Value_rules.alloc module-value ValueRules.alloc
+19111 s roc-var-read 1708 version 1907 read 1917
+19196 from_char_code roc-read 1899 read 1929
+19264 s roc-var-read 1708 version 1907 read 1931
+19270 string roc-read 1914 read 1935
+19309 array_properties roc-var-binder 1937 every-version
+19328 ref stdlib Stdlib.ref
+19433 native roc-binder 1940
+19453 made roc-binder 1948
+19461 Value_rules.alloc module-value ValueRules.alloc
+19481 s roc-var-read 1708 version 1945 read 1951
+19499 native roc-read 1940 read 1954
+19525 s roc-var-read 1708 version 1945 read 1956
+19531 made roc-read 1948 read 1960
+19564 array_properties roc-var-read 1937 version 1945 read 1962
+19680 array_properties roc-var-read 1937 version 1945 read 1966
+19709 Heap.native_name module-value Heap.native_name
+19727 native roc-read 1940 read 1972
+19746 made roc-read 1948 read 1976
+19811 array roc-binder 1979
+19820 Value_rules.alloc module-value ValueRules.alloc
+19840 s roc-var-read 1708 version 1939 read 1982
+19870 array_properties roc-var-read 1937 version 1939 read 1987
+19893 s roc-var-read 1708 version 1939 read 1988
+19899 array roc-read 1979 read 1992
+19937 is_integer roc-binder 1995
+19951 Value_rules.alloc module-value ValueRules.alloc
+19971 s roc-var-read 1708 version 1988 read 1998
+20024 s roc-var-read 1708 version 1988 read 2003
+20030 is_integer roc-read 1995 read 2007
+20073 number roc-binder 2010
+20083 Value_rules.alloc module-value ValueRules.alloc
+20103 s roc-var-read 1708 version 2003 read 2013
+20181 is_integer roc-read 1995 read 2026
+20335 s roc-var-read 1708 version 2003 read 2036
+20341 number roc-read 2010 read 2040
+20380 made' roc-var-binder 2042 every-version
+20388 ref stdlib Stdlib.ref
+20398 evaluated_7 generated-binder 1812
+20507 evaluated_8 generated-binder 1813
+20664 console roc-read 1732 read 2051
+20749 math_object roc-read 1826 read 2060
+20840 object_ roc-read 1883 read 2069
+20927 string roc-read 1914 read 2078
+21012 array roc-read 1979 read 2087
+21097 number roc-read 2010 read 2096
+21154 evaluated_7 generated-read 1812
+21167 evaluated_8 generated-read 1813
+21358 native roc-binder 2119
+21378 timer_builtin roc-binder 2136
+21395 Value_rules.alloc module-value ValueRules.alloc
+21415 s roc-var-read 1708 version 2133 read 2139
+21433 native roc-read 2119 read 2142
+21459 s roc-var-read 1708 version 2133 read 2144
+21465 timer_builtin roc-read 2136 read 2148
+21507 made' roc-var-read 2042 version 2133 read 2150
+21612 made' roc-var-read 2042 version 2133 read 2154
+21631 Heap.native_name module-value Heap.native_name
+21649 native roc-read 2119 read 2160
+21668 timer_builtin roc-read 2136 read 2164
+21874 name roc-binder 2167
+21892 maker roc-binder 2177
+21901 Value_rules.alloc module-value ValueRules.alloc
+21921 s roc-var-read 1708 version 2174 read 2180
+21956 name roc-read 2167 read 2185
+21981 s roc-var-read 1708 version 2174 read 2187
+21987 maker roc-read 2177 read 2191
+22021 made' roc-var-read 2042 version 2174 read 2193
+22126 made' roc-var-read 2042 version 2174 read 2197
+22145 Heap.error_name_text module-value Heap.error_name_text
+22167 name roc-read 2167 read 2203
+22184 maker roc-read 2177 read 2207
+22318 native roc-binder 2210
+22338 maker roc-binder 2217
+22347 Value_rules.alloc module-value ValueRules.alloc
+22367 s roc-var-read 1708 version 2214 read 2220
+22385 native roc-read 2210 read 2223
+22411 s roc-var-read 1708 version 2214 read 2225
+22417 maker roc-read 2217 read 2229
+22451 made' roc-var-read 2042 version 2214 read 2231
+22556 made' roc-var-read 2042 version 2214 read 2235
+22575 Heap.native_name module-value Heap.native_name
+22593 native roc-read 2210 read 2241
+22612 maker roc-read 2217 read 2245
+22686 library roc-read 1705 read 2248
+22775 canvas_natives module-value BuiltinRules.canvas_natives
+22796 native roc-binder 2258
+22816 canvas_builtin roc-binder 2263
+22834 Value_rules.alloc module-value ValueRules.alloc
+22854 s roc-var-read 1708 version 2260 read 2266
+22872 native roc-read 2258 read 2269
+22898 s roc-var-read 1708 version 2260 read 2271
+22904 canvas_builtin roc-read 2263 read 2275
+22947 made' roc-var-read 2042 version 2260 read 2277
+23052 made' roc-var-read 2042 version 2260 read 2281
+23071 Heap.native_name module-value Heap.native_name
+23089 native roc-read 2258 read 2287
+23108 canvas_builtin roc-read 2263 read 2291
+23198 made roc-binder 2294
+23206 made' roc-var-read 2042 version 2257 read 2295
+23219 values roc-binder 2297
+23241 Roc_shaped_ast.global_names_of module-value Ast.global_names_of
+23273 library roc-read 1705 read 2302
+23290 name roc-binder 2306
+23411 made roc-read 2294 read 2313
+23423 g roc-binder 2317
+23442 g roc-read 2317 read 2321
+23452 name roc-read 2306 read 2323
+23470 value generated-binder 1814
+23479 value generated-read 1814
+23599 s roc-var-read 1708 version 2257 read 2332
+23640 values roc-read 2297 read 2335

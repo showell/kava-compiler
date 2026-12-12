@@ -3,10 +3,10 @@
    which oracles/roc/NumberDump.roc printed (its header says the format),
    has its call made again here, on the inputs read back from the line, and
    its line written again, byte for byte. ValueRules' functions are the
-   transpiled V1's (generated/value_rules.ml); the Math lambdas and the
-   turtle's heading and direction are BuiltinRules' and Canvas's, copied
-   here as NumberDump.roc copies them, over the library's F64, which
-   BuiltinRules and Canvas will call once transpiled (V3, V4).
+   transpiled V1's (generated/value_rules.ml); the Math functions are the
+   transpiled BuiltinRules.native_called's (V3), and the turtle's heading
+   and direction the transpiled Canvas's (V4), the code NumberDump.roc
+   copies from them.
 
      compare_numbers.exe <oracles/vm/numbers>
 
@@ -66,43 +66,34 @@ let operator = function
   | "ShiftRightUnsigned" -> Shift_right_unsigned
   | other -> failwith ("no operator " ^ other)
 
-(* ---- the copies of BuiltinRules' and Canvas's lambdas (NumberDump.roc's) *)
-
-let floor number =
-  if Roc.F64.is_nan number || Roc.F64.is_infinite number || number = 0.0 then number else Roc.F64.div_floor_by number 1.0
-
-let math = function
-  | "floor" -> floor
-  | "ceil" -> fun x -> -.floor (-.x)
-  | "round" ->
-    fun x ->
-      let floored = floor x in
-      if x -. floored >= 0.5 then if x < 0.0 && floored = -1.0 then -0.0 else floored +. 1.0 else floored
-  | "trunc" -> fun x -> if Roc.F64.is_nan x || Roc.F64.is_infinite x then x else Roc.F64.div_trunc_by x 1.0
-  | "abs" -> Roc.F64.abs
-  | "sign" -> fun x -> if x > 0.0 then 1.0 else if x < 0.0 then -1.0 else x
-  | "sqrt" -> fun x -> if x < 0.0 then 0.0 /. 0.0 else Roc.F64.sqrt x
-  | "sin" -> Roc.F64.sin
-  | "cos" -> Roc.F64.cos
-  | "tan" -> Roc.F64.tan
-  | "fround" -> fun x -> Roc.F32.to_f64 (Roc.F64.to_f32_wrap x)
-  | "atan" -> Roc.F64.atan
-  | other -> failwith ("no function " ^ other)
-
-let normal_heading degrees = degrees -. (360.0 *. Roc.F64.div_floor_by degrees 360.0)
-
-let direction heading =
-  if heading = 0.0 then (0.0, 1.0)
-  else if heading = 90.0 then (1.0, 0.0)
-  else if heading = 180.0 then (0.0, -1.0)
-  else if heading = 270.0 then (-1.0, 0.0)
-  else
-    let radians = heading *. 3.141592653589793 /. 180.0 in
-    (Roc.F64.sin radians, Roc.F64.cos radians)
-
-(* ---- one line's answer, from its name and its arguments *)
+(* ---- BuiltinRules' Math natives and Canvas's heading, transpiled (V3, V4) *)
 
 let empty_heap : Heap.cell Roc.Rlist.t = Roc.Rlist.empty
+let machine : Value_rules.machine = { cells = empty_heap; free = Heap.None_free; status = Value_rules.Running }
+let site : Lexer.source_position = { line = 1; column = 1 }
+
+let native = function
+  | "floor" -> Heap.Floor
+  | "ceil" -> Heap.Ceil
+  | "round" -> Heap.Round
+  | "trunc" -> Heap.Trunc
+  | "abs" -> Heap.Abs
+  | "sign" -> Heap.Sign
+  | "sqrt" -> Heap.Sqrt
+  | "sin" -> Heap.Sin
+  | "cos" -> Heap.Cos
+  | "tan" -> Heap.Tan
+  | "fround" -> Heap.Fround
+  | "atan" -> Heap.Atan
+  | other -> failwith ("no function " ^ other)
+
+(* Math.<name>(x) as the transpiled BuiltinRules.native_called answers it. *)
+let math name x =
+  match (Builtin_rules.native_called machine (native name) (Roc.Rlist.of_list [ Heap.Number x ]) site).value with
+  | Heap.Number answer -> answer
+  | _ -> failwith ("Math." ^ name ^ " answered no number")
+
+(* ---- one line's answer, from its name and its arguments *)
 
 let answer name args =
   let f i = float_of_arg (List.nth args i) in
@@ -134,10 +125,10 @@ let answer name args =
     let items = Roc.Rlist.of_list (List.map (fun a -> Heap.Number (float_of_arg a)) args) in
     "t:" ^ escaped (Value_rules.shown_value (Roc.Rlist.of_list [ Heap.Array items ]) (Heap.Reference 0))
   | "power" -> number_text (Value_rules.power (f 0) (f 1))
-  | "normal_heading" -> number_text (normal_heading (f 0))
+  | "normal_heading" -> number_text (Canvas.normal_heading (f 0))
   | "direction" ->
-    let sin, cos = direction (f 0) in
-    number_text sin ^ "\t" ^ number_text cos
+    let d = Canvas.direction (f 0) in
+    number_text d.sin ^ "\t" ^ number_text d.cos
   | name -> number_text (math name (f 0))
 
 (* The line written again from its own name and arguments. *)

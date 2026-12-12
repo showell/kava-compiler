@@ -1,0 +1,233 @@
+350 least_threshold module-value Collector.least_threshold
+384 waiting_with module-value Collector.waiting_with
+407 ids roc-binder 321
+420 count roc-binder 322
+454 id roc-binder 323
+492 count roc-read 322 read 326
+512 ids roc-read 321 read 329
+537 evaluated_1 generated-binder 1241
+656 ids roc-read 321 read 338
+662 count roc-read 322 read 340
+670 id roc-read 323 read 341
+683 value generated-binder 1240
+692 value generated-read 1240
+788 evaluated_2 generated-binder 1242
+813 count roc-read 322 read 347
+837 evaluated_1 generated-read 1241
+858 evaluated_2 generated-read 1242
+925 ids roc-read 321 read 355
+931 id roc-read 323 read 357
+956 count roc-read 322 read 360
+992 with_value module-value Collector.with_value
+1004 waiting roc-binder 371
+1024 value roc-binder 372
+1063 value roc-read 372 read 374
+1092 id roc-binder 378
+1101 waiting_with module-value Collector.waiting_with
+1115 waiting roc-read 371 read 381
+1125 id roc-read 378 read 382
+1139 waiting roc-read 371 read 385
+1154 with_entries module-value Collector.with_entries
+1168 waiting roc-binder 487
+1188 entries roc-binder 488
+1240 waiting' roc-var-binder 491 version 491
+1252 waiting roc-read 487 read 492
+1268 waiting' roc-var-binder 491 version 493
+1300 waiting' roc-var-binder 491 version 496
+1309 entry roc-binder 494
+1328 waiting' roc-var-binder 491 version 498
+1347 entry roc-read 494 read 503
+1401 key roc-binder 509
+1414 value roc-binder 510
+1430 with_value module-value Collector.with_value
+1443 with_value module-value Collector.with_value
+1455 waiting' roc-var-read 491 version 496 read 515
+1466 key roc-read 509 read 516
+1474 value roc-read 510 read 517
+1499 waiting' roc-var-read 491 version 496 read 520
+1513 waiting' roc-var-read 491 version 498
+1527 waiting' roc-var-read 491 version 491
+1537 entries roc-read 488 read 495
+1549 waiting' roc-var-read 491 version 493 read 521
+1567 with_ids module-value Collector.with_ids
+1577 waiting roc-binder 458
+1597 ids roc-binder 459
+1638 waiting' roc-var-binder 462 version 462
+1650 waiting roc-read 458 read 463
+1666 waiting' roc-var-binder 462 version 464
+1698 waiting' roc-var-binder 462 version 467
+1707 id roc-binder 465
+1723 waiting' roc-var-binder 462 version 469
+1735 waiting_with module-value Collector.waiting_with
+1749 waiting' roc-var-read 462 version 467 read 473
+1760 id roc-read 465 read 474
+1768 waiting' roc-var-read 462 version 469
+1782 waiting' roc-var-read 462 version 462
+1792 ids roc-read 459 read 466
+1800 waiting' roc-var-read 462 version 464 read 475
+1818 with_properties module-value Collector.with_properties
+1835 waiting roc-binder 397
+1855 properties roc-binder 398
+1913 waiting' roc-var-binder 401 version 401
+1925 waiting roc-read 397 read 402
+1941 waiting' roc-var-binder 401 version 403
+1973 waiting' roc-var-binder 401 version 406
+1982 property roc-binder 404
+2004 waiting' roc-var-binder 401 version 408
+2016 with_value module-value Collector.with_value
+2028 waiting' roc-var-read 401 version 406 read 412
+2040 property roc-read 404 read 415
+2077 waiting' roc-var-read 401 version 408
+2091 waiting' roc-var-read 401 version 401
+2101 properties roc-read 398 read 405
+2116 waiting' roc-var-read 401 version 403 read 417
+2134 with_values module-value Collector.with_values
+2147 waiting roc-binder 429
+2167 values roc-binder 430
+2218 waiting' roc-var-binder 433 version 433
+2230 waiting roc-read 429 read 434
+2246 waiting' roc-var-binder 433 version 435
+2278 waiting' roc-var-binder 433 version 438
+2287 value roc-binder 436
+2306 waiting' roc-var-binder 433 version 440
+2318 with_value module-value Collector.with_value
+2330 waiting' roc-var-read 433 version 438 read 444
+2341 value roc-read 436 read 445
+2352 waiting' roc-var-read 433 version 440
+2366 waiting' roc-var-read 433 version 433
+2376 values roc-read 430 read 437
+2387 waiting' roc-var-read 433 version 435 read 446
+2405 with_references_of module-value Collector.with_references_of
+2425 waiting roc-binder 531
+2445 cell roc-binder 532
+2482 cell roc-read 532 read 534
+2507 properties roc-binder 538
+2524 with_properties module-value Collector.with_properties
+2541 waiting roc-read 531 read 541
+2551 properties roc-read 538 read 542
+2661 class_ roc-binder 545
+2669 properties roc-binder 546
+2695 fields roc-binder 550
+2705 with_properties module-value Collector.with_properties
+2722 waiting roc-read 531 read 553
+2732 properties roc-read 546 read 554
+2749 with_values module-value Collector.with_values
+2762 fields roc-read 550 read 557
+2805 class_ roc-read 545 read 563
+2865 properties roc-binder 568
+2882 with_properties module-value Collector.with_properties
+2899 waiting roc-read 531 read 571
+2909 properties roc-read 568 read 572
+2944 properties roc-binder 576
+2961 with_properties module-value Collector.with_properties
+2978 waiting roc-read 531 read 579
+2988 properties roc-read 576 read 580
+3016 items roc-binder 583
+3028 with_values module-value Collector.with_values
+3041 waiting roc-read 531 read 586
+3051 items roc-read 583 read 587
+3091 scope roc-binder 593
+3107 waiting_with module-value Collector.waiting_with
+3121 waiting roc-read 531 read 596
+3131 scope roc-read 593 read 597
+3179 boxes roc-binder 603
+3195 with_ids module-value Collector.with_ids
+3205 waiting roc-read 531 read 606
+3215 boxes roc-read 603 read 607
+3241 value roc-binder 610
+3253 with_value module-value Collector.with_value
+3265 waiting roc-read 531 read 613
+3275 value roc-read 610 read 614
+3327 with_entries module-value Collector.with_entries
+3341 waiting roc-read 531 read 623
+3353 Heap.table_of module-value Heap.table_of
+3368 cell roc-read 532 read 628
+3428 source roc-binder 633
+3465 waiting_with module-value Collector.waiting_with
+3479 waiting roc-read 531 read 640
+3489 source roc-read 633 read 641
+3575 waiting roc-read 531 read 650
+3700 marked module-value Collector.marked
+3708 cells roc-binder 50
+3736 roots roc-binder 51
+3784 marks roc-var-binder 54 every-version
+3792 ref stdlib Stdlib.ref
+3836 cells roc-read 50 read 60
+3854 waiting roc-var-binder 62 every-version
+3864 ref stdlib Stdlib.ref
+3878 roots roc-read 51 read 65
+3905 roots roc-read 51 read 69
+3950 waiting roc-var-read 62 version 78 read 75
+3984 id roc-binder 81
+4095 waiting roc-var-read 62 version 78 read 87
+4206 waiting roc-var-read 62 version 78 read 93
+4237 value generated-binder 1231
+4246 value generated-read 1231
+4334 waiting roc-var-read 62 version 78 read 99
+4350 waiting roc-var-read 62 version 78 read 103
+4468 waiting roc-var-read 62 version 78 read 108
+4523 marks roc-var-read 54 version 78 read 114
+4531 id roc-read 81 read 116
+4568 marks roc-var-read 54 version 78 read 123
+4682 marks roc-var-read 54 version 78 read 128
+4690 id roc-read 81 read 130
+4713 value generated-binder 1232
+4722 value generated-read 1232
+4799 waiting roc-var-read 62 version 99 read 135
+4811 with_references_of module-value Collector.with_references_of
+4832 waiting roc-var-read 62 version 99 read 139
+4843 Heap.cell_at module-value Heap.cell_at
+4857 cells roc-read 50 read 142
+4865 id roc-read 81 read 143
+5017 marks roc-var-read 54 version 78 read 154
+5032 swept module-value Collector.swept
+5039 cells roc-binder 168
+5067 marks roc-binder 169
+5109 count roc-binder 173
+5129 cells roc-read 168 read 176
+5144 cells' roc-var-binder 178 every-version
+5153 ref stdlib Stdlib.ref
+5158 cells roc-read 168 read 179
+5172 free roc-var-binder 180 every-version
+5179 ref stdlib Stdlib.ref
+5207 live roc-var-binder 182 every-version
+5214 ref stdlib Stdlib.ref
+5229 at roc-var-binder 184 version 184
+5235 count roc-read 173 read 185
+5253 loop_1 generated-binder 1235
+5260 at roc-var-binder 184 version 190
+5281 at roc-var-read 184 version 190 read 188
+5306 at roc-var-binder 184 version 192
+5405 at roc-var-read 184 version 190 read 195
+5436 marks roc-read 169 read 200
+5444 at roc-var-read 184 version 192 read 202
+5479 live roc-var-read 182 version 190 read 209
+5490 live roc-var-read 182 version 190 read 212
+5539 cells' roc-var-read 178 version 190 read 219
+5654 cells' roc-var-read 178 version 190 read 224
+5663 at roc-var-read 184 version 192 read 226
+5681 free roc-var-read 180 version 190 read 229
+5697 value generated-binder 1236
+5706 value generated-read 1236
+5777 free roc-var-read 180 version 190 read 233
+5799 at roc-var-read 184 version 192 read 237
+5899 loop_1 generated-read 1235
+5907 at roc-var-read 184 version 192
+5935 cells' roc-var-read 178 version 190 read 246
+5951 free roc-var-read 180 version 190 read 248
+5965 live roc-var-read 182 version 190 read 250
+5986 loop_1 generated-read 1235
+5993 at roc-var-read 184 version 184
+6005 reached_count module-value Collector.reached_count
+6020 marks roc-binder 261
+6067 marks roc-read 261 read 264
+6080 mark roc-binder 268
+6090 mark roc-read 268 read 270
+6117 with_value_root module-value Collector.with_value_root
+6134 ids roc-binder 285
+6154 value roc-binder 286
+6197 value roc-read 286 read 288
+6226 id roc-binder 292
+6249 ids roc-read 285 read 295
+6255 id roc-read 292 read 297
+6269 ids roc-read 285 read 300

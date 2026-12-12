@@ -157,3 +157,9 @@ Parser.jump_after_label jump_label
 Parser.jump_label:after state
 Parser.Assigned:at position
 ClassDesugaring.ClassBody.constructor written_constructor
+# The canvas host's effectful functions (Canvas.Host): OCaml has no `!` in a
+# name, and every function may have effects, so each is its plain name.
+Canvas.Host:emit! emit
+Canvas.Host:pointer! pointer
+Canvas.Host:key! key
+Canvas.Host:collected! collected

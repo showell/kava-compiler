@@ -73,20 +73,20 @@ let held = (match subject with
 | Heap.Reference (id) -> ((match (Heap.cell_at (cells) (id)) with
 | Heap.Object (properties) -> ((match (Rlist.find_first (properties) ((fun found ->
 (Rstr.is_eq ((found : Heap.property).key) (key))))) with
-| Ok (found) -> (Some ((found : Heap.property).value))
-| Error (No_match) -> (None)))
+| Ok (found) -> (Ok ((found : Heap.property).value))
+| Error (No_match) -> (Error (Heap.Missing))))
 | Heap.Instance (
 (* port-suspect 1 keyword-rename: class is an OCaml keyword (Roc line 328) *)
 class_, properties) -> (begin
 let read = ({ class_ = class_; properties = properties; key = key } : Heap.instance_read) in
 (Heap.instance_property (cells) (read))
 end)
-| _ -> (None)))
-| _ -> (None)) in
+| _ -> (Error (Heap.Missing))))
+| _ -> (Error (Heap.Missing))) in
 (match held with
-| Some (value) when (Rstr.is_eq ((type_of (cells) (value))) ("function")) -> (Callable)
-| Some (_) -> (Not_callable)
-| None -> (Absent))
+| Ok (value) when (Rstr.is_eq ((type_of (cells) (value))) ("function")) -> (Callable)
+| Ok (_) -> (Not_callable)
+| Error (Heap.Missing) -> (Absent))
 end
 
 let conversion_unsupported (key : Rstr.t) : Rstr.t =
@@ -817,8 +817,8 @@ end)))
 | Heap.Instance (
 (* port-suspect 1 keyword-rename: class is an OCaml keyword (Roc line 916) *)
 class_, properties) -> ((match (Heap.instance_property ((machine).cells) (({ class_ = class_; properties = properties; key = key } : Heap.instance_read))) with
-| Some (found) -> (({ machine = machine; value = found } : got))
-| None -> ((missing_property (machine) ~key:(key) ~site:(site)))))
+| Ok (found) -> (({ machine = machine; value = found } : got))
+| Error (Heap.Missing) -> ((missing_property (machine) ~key:(key) ~site:(site)))))
 | Heap.Array (items) -> (begin
 (if (Rstr.is_eq (key) ("length")) then (begin
 ({ machine = machine; value = Heap.Number ((U64.to_f64 ((Rlist.len (items))))) } : got)

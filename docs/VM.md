@@ -527,6 +527,23 @@ change; port against one pinned commit per unit, as the middle does.
 4. **V3 and V4.** The rest of the kinds but V5's. *Accepted when:* the
    probe shows 0 through V4; built; names check; the library's new pieces
    tested.
+   *Done (the vm-v3v4 branch, over roc-js-interpreter's vm-v3v4-lifts):*
+   `probe_kava.shale unit=v34` (V1 to V4, entries what V5 and the apps
+   call) transpiles with no refusal, builds and passes the names check;
+   generated/ holds V3 and V4 (PortTypes.roc imports them, which the js
+   package now exposes). The 9 refusals went by: in roc-js-interpreter, lifts
+   that change no behaviour (a nested list pattern matched on its own, a
+   destructured record read by field, a U64 counter, StringRules' lambdas
+   as annotated functions, a Try compared by a match, and Heap.Walk,
+   Events.Repeat and Canvas.Collection named where they were written
+   inline); here, `==` on a List of a library type (Rlist.equal by the
+   items' is_eq) and F32's methods; port/names.txt spells Canvas.Host's
+   `emit!` and the rest without `!`; the library took count_if,
+   with_capacity, ends_with, with_ascii_*case, Try.is_ok and F64.to_u8_try.
+   **What holds V3 and V4 now:** driver/compare_numbers.ml calls the
+   transpiled BuiltinRules.native_called for Math's twelve functions and
+   Canvas.normal_heading and direction (20334 of 20334); the rest of V3
+   and V4 first runs end to end in lane 5.
 5. **V5 and the drivers, end to end.** Vm and Instructions transpiled
    (`ArrayCall` declared, `Walk`'s equality, the Buffer-backed builder
    rule for `local_appended`'s string), js-vm and js-canvas by hand

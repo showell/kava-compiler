@@ -1,0 +1,455 @@
+1755 budgeted_text module-value Machine.budgeted_text
+1770 budgeted roc-binder 173
+1809 budgeted roc-read 173 read 175
+2020 code_of module-value Machine.code_of
+2029 program roc-binder 206
+2058 code roc-binder 207
+2194 program roc-read 206 read 213
+2230 code roc-read 207 read 216
+2245 value generated-binder 1976
+2254 value generated-read 1976
+2349 is_running module-value Machine.is_running
+2361 machine roc-binder 228
+2397 machine roc-read 228 read 232
+2459 with_fault module-value Machine.with_fault
+2471 machine roc-binder 250
+2491 why roc-binder 251
+2525 machine roc-read 250 read 255
+2564 machine roc-read 250 read 262
+2596 why roc-read 251 read 266
+2623 machine roc-read 250 read 269
+2638 lent module-value Machine.lent
+2644 machine roc-binder 1460
+2682 cells roc-binder 1464
+2691 machine roc-read 1460 read 1467
+2730 cells roc-read 1464 read 1471
+2751 machine roc-read 1460 read 1475
+2817 placed module-value Machine.placed
+2825 machine roc-binder 906
+2845 cell roc-binder 907
+2895 cells roc-binder 912
+2912 rest roc-binder 914
+2933 lent module-value Machine.lent
+2939 machine roc-read 906 read 917
+2956 made roc-binder 919
+2964 Heap.allocated module-value Heap.allocated
+2980 cells roc-read 912 read 922
+2989 rest roc-read 914 read 925
+3012 cell roc-read 907 read 927
+3039 rest roc-read 914 read 932
+3059 made roc-read 919 read 936
+3097 made roc-read 919 read 941
+3145 made roc-read 919 read 946
+3192 with_error module-value Machine.with_error
+3204 machine roc-binder 281
+3224 name roc-binder 282
+3249 message roc-binder 283
+3354 at roc-binder 284
+3417 made roc-binder 290
+3428 id roc-binder 291
+3449 placed module-value Machine.placed
+3457 machine roc-read 281 read 294
+3481 name roc-read 282 read 297
+3487 message roc-read 283 read 298
+3505 made roc-read 290 read 301
+3560 id roc-read 291 read 311
+3572 at roc-read 284 read 313
+3621 stepped module-value Machine.stepped
+3630 machine roc-binder 322
+3671 budget roc-binder 326
+3681 machine roc-read 322 read 331
+3718 machine roc-read 322 read 337
+3736 budget roc-read 326 read 341
+3770 with_fault module-value Machine.with_fault
+3782 machine roc-read 322 read 347
+3795 budgeted_text module-value Machine.budgeted_text
+3811 budget roc-read 326 read 354
+3877 budget roc-read 326 read 361
+3934 machine roc-read 322 read 369
+3968 machine roc-read 322 read 374
+4017 pushed module-value Machine.pushed
+4025 machine roc-binder 386
+4045 value roc-binder 387
+4094 machine roc-read 386 read 392
+4132 machine roc-read 386 read 398
+4168 evaluated_2 generated-binder 1981
+4288 machine roc-read 386 read 412
+4306 machine roc-read 386 read 417
+4331 value roc-read 387 read 419
+4347 value generated-binder 1980
+4356 value generated-read 1980
+4437 evaluated_3 generated-binder 1982
+4463 machine roc-read 386 read 427
+4499 machine roc-read 386 read 405
+4521 evaluated_2 generated-read 1981
+4540 evaluated_3 generated-read 1982
+4587 machine roc-read 386 read 434
+4625 machine roc-read 386 read 440
+4642 value roc-read 387 read 443
+4669 machine roc-read 386 read 448
+4722 value_at module-value Machine.value_at
+4732 machine roc-binder 460
+4752 depth roc-binder 461
+4886 machine roc-read 460 read 467
+4999 machine roc-read 460 read 473
+5024 depth roc-read 461 read 475
+5042 value generated-binder 1984
+5051 value generated-read 1984
+5156 dropped module-value Machine.dropped
+5165 machine roc-binder 488
+5185 count roc-binder 489
+5220 stack roc-var-binder 492 version 492
+5230 machine roc-read 488 read 495
+5253 at roc-var-binder 497 version 497
+5355 machine roc-read 488 read 501
+5380 count roc-read 489 read 503
+5400 loop_1 generated-binder 1987
+5407 at roc-var-binder 497 version 511
+5410 stack roc-var-binder 492 version 511
+5434 at roc-var-read 497 version 511 read 506
+5440 machine roc-read 488 read 509
+5481 stack roc-var-binder 492 version 513
+5594 stack roc-var-read 492 version 511 read 518
+5602 at roc-var-read 497 version 511 read 520
+5627 value generated-binder 1988
+5636 value generated-read 1988
+5718 at roc-var-binder 497 version 525
+5734 at roc-var-read 497 version 511 read 528
+5747 loop_1 generated-read 1987
+5755 at roc-var-read 497 version 525
+5760 stack roc-var-read 492 version 513
+5783 machine roc-read 488 read 532
+5805 stack roc-var-read 492 version 511 read 534
+5914 machine roc-read 488 read 539
+5939 count roc-read 489 read 541
+5965 loop_1 generated-read 1987
+5972 at roc-var-read 497 version 497
+5975 stack roc-var-read 492 version 492
+5990 with_result module-value Machine.with_result
+6003 machine roc-binder 552
+6023 place roc-binder 553
+6037 value roc-binder 554
+6079 cleared roc-binder 558
+6090 dropped module-value Machine.dropped
+6099 machine roc-read 552 read 561
+6205 machine roc-read 552 read 565
+6230 place roc-read 553 read 567
+6244 pushed module-value Machine.pushed
+6252 cleared roc-read 558 read 570
+6262 value roc-read 554 read 571
+6279 replaced module-value Machine.replaced
+6289 machine roc-binder 582
+6309 count roc-binder 583
+6323 value roc-binder 584
+6356 with_result module-value Machine.with_result
+6369 machine roc-read 582 read 587
+6475 machine roc-read 582 read 591
+6500 count roc-read 583 read 593
+6510 value roc-read 584 read 594
+6523 duplicated_pair module-value Machine.duplicated_pair
+6540 machine roc-binder 603
+6670 under roc-binder 607
+6679 value_at module-value Machine.value_at
+6689 machine roc-read 603 read 610
+6710 over roc-binder 613
+6718 value_at module-value Machine.value_at
+6728 machine roc-read 603 read 616
+6746 pushed module-value Machine.pushed
+6755 pushed module-value Machine.pushed
+6763 machine roc-read 603 read 622
+6773 under roc-read 607 read 623
+6783 over roc-read 613 read 624
+6799 nipped module-value Machine.nipped
+6807 machine roc-binder 633
+6839 replaced module-value Machine.replaced
+6849 machine roc-read 633 read 636
+6864 value_at module-value Machine.value_at
+6874 machine roc-read 633 read 640
+6895 swapped module-value Machine.swapped
+6904 machine roc-binder 650
+7034 under roc-binder 654
+7043 value_at module-value Machine.value_at
+7053 machine roc-read 650 read 657
+7074 over roc-binder 660
+7082 value_at module-value Machine.value_at
+7092 machine roc-read 650 read 663
+7110 pushed module-value Machine.pushed
+7119 pushed module-value Machine.pushed
+7128 dropped module-value Machine.dropped
+7137 machine roc-read 650 read 671
+7153 over roc-read 660 read 673
+7162 under roc-read 654 read 674
+7179 rotated module-value Machine.rotated
+7188 machine roc-binder 683
+7229 first roc-binder 687
+7238 value_at module-value Machine.value_at
+7248 machine roc-read 683 read 690
+7269 second roc-binder 693
+7279 value_at module-value Machine.value_at
+7289 machine roc-read 683 read 696
+7310 third roc-binder 699
+7319 value_at module-value Machine.value_at
+7329 machine roc-read 683 read 702
+7347 pushed module-value Machine.pushed
+7356 pushed module-value Machine.pushed
+7365 pushed module-value Machine.pushed
+7374 dropped module-value Machine.dropped
+7383 machine roc-read 683 read 712
+7399 second roc-read 693 read 714
+7410 third roc-read 699 read 715
+7420 first roc-read 687 read 716
+7437 slot_value module-value Machine.slot_value
+7449 machine roc-binder 726
+7469 slot roc-binder 727
+7602 machine roc-read 726 read 733
+7631 machine roc-read 726 read 739
+7657 slot roc-read 727 read 741
+7674 value generated-binder 1990
+7683 value generated-read 1990
+7764 with_slot module-value Machine.with_slot
+7775 machine roc-binder 755
+7795 slot roc-binder 756
+7808 value roc-binder 757
+7844 machine roc-read 755 read 760
+7972 machine roc-read 755 read 767
+8001 machine roc-read 755 read 773
+8027 slot roc-read 756 read 775
+8036 value roc-read 757 read 776
+8052 value generated-binder 1992
+8061 value generated-read 1992
+8154 local_set module-value Machine.local_set
+8165 machine roc-binder 789
+8185 slot roc-binder 790
+8210 dropped module-value Machine.dropped
+8220 with_slot module-value Machine.with_slot
+8231 machine roc-read 789 read 795
+8241 slot roc-read 790 read 796
+8249 value_at module-value Machine.value_at
+8259 machine roc-read 789 read 799
+8286 arguments_of module-value Machine.arguments_of
+8300 machine roc-binder 813
+8320 count roc-binder 814
+8366 values roc-var-binder 817 version 817
+8398 count roc-read 814 read 820
+8414 at roc-var-binder 821 version 821
+8516 machine roc-read 813 read 825
+8541 count roc-read 814 read 827
+8561 loop_1 generated-binder 1995
+8568 at roc-var-binder 821 version 835
+8571 values roc-var-binder 817 version 835
+8596 at roc-var-read 821 version 835 read 830
+8602 machine roc-read 813 read 833
+8643 values roc-var-binder 817 version 837
+8667 values roc-var-read 817 version 835 read 841
+8782 machine roc-read 813 read 848
+8799 at roc-var-read 821 version 835 read 851
+8812 value generated-binder 1996
+8821 value generated-read 1996
+8910 at roc-var-binder 821 version 855
+8926 at roc-var-read 821 version 835 read 858
+8939 loop_1 generated-read 1995
+8947 at roc-var-read 821 version 855
+8952 values roc-var-read 817 version 837
+8972 values roc-var-read 817 version 835 read 860
+8984 loop_1 generated-read 1995
+8991 at roc-var-read 821 version 821
+8994 values roc-var-read 817 version 817
+9010 allocated module-value Machine.allocated
+9021 machine roc-binder 870
+9041 cell roc-binder 871
+9094 made roc-binder 877
+9105 id roc-binder 878
+9126 placed module-value Machine.placed
+9134 machine roc-read 870 read 881
+9144 cell roc-read 871 read 882
+9155 pushed module-value Machine.pushed
+9163 made roc-read 877 read 885
+9186 id roc-read 878 read 888
+9201 is_collection_due module-value Machine.is_collection_due
+9220 machine roc-binder 956
+9257 machine roc-read 956 read 964
+9390 at roc-binder 970
+9403 machine roc-read 956 read 975
+9479 machine roc-read 956 read 983
+9508 at roc-read 970 read 986
+9536 left roc-binder 989
+9548 not stdlib Stdlib.not
+9577 machine roc-read 956 read 996
+9607 left roc-read 989 read 1001
+9630 machine roc-read 956 read 1006
+9660 left roc-read 989 read 1010
+9710 with_collection_heard module-value Machine.with_collection_heard
+9733 machine roc-binder 1021
+9753 heard roc-binder 1022
+9802 queue roc-binder 1026
+9811 machine roc-read 1021 read 1031
+9838 queue roc-read 1026 read 1036
+9915 site roc-binder 1044
+9939 held roc-binder 1048
+9947 Events.with_event module-value Events.with_event
+9966 queue roc-read 1026 read 1051
+9984 queue roc-read 1026 read 1056
+10020 site roc-read 1044 read 1059
+10056 heard roc-read 1022 read 1063
+10104 machine roc-read 1021 read 1066
+10127 held roc-read 1048 read 1070
+10174 machine roc-read 1021 read 1073
+10193 roots module-value Machine.roots
+10200 machine roc-binder 1196
+10245 builtins roc-binder 1200
+10257 machine roc-read 1196 read 1205
+10282 ids roc-var-binder 1207 every-version
+10288 ref stdlib Stdlib.ref
+10327 machine roc-read 1196 read 1213
+10364 builtins roc-read 1200 read 1217
+10387 at roc-var-binder 1219 version 1219
+10407 loop_1 generated-binder 1999
+10414 at roc-var-binder 1219 version 1228
+10435 at roc-var-read 1219 version 1228 read 1223
+10441 machine roc-read 1196 read 1226
+10478 ids roc-var-read 1207 version 1228 read 1230
+10486 Collector.with_value_root module-value Collector.with_value_root
+10514 ids roc-var-read 1207 version 1228 read 1234
+10626 machine roc-read 1196 read 1240
+10643 at roc-var-read 1219 version 1228 read 1243
+10656 value generated-binder 2000
+10665 value generated-read 2000
+10745 at roc-var-binder 1219 version 1247
+10752 at roc-var-read 1219 version 1228 read 1250
+10767 loop_1 generated-read 1999
+10775 at roc-var-read 1219 version 1247
+10803 builtins roc-read 1200 read 1254
+10818 builtin roc-binder 1253
+10835 ids roc-var-read 1207 version 1255 read 1257
+10843 Collector.with_value_root module-value Collector.with_value_root
+10871 ids roc-var-read 1207 version 1255 read 1261
+10877 builtin roc-read 1253 read 1262
+10905 machine roc-read 1196 read 1266
+10936 boxed roc-binder 1271
+10953 ids roc-var-read 1207 version 1252 read 1274
+10961 Collector.with_value_root module-value Collector.with_value_root
+10989 ids roc-var-read 1207 version 1252 read 1278
+10996 boxed roc-read 1271 read 1283
+11091 events roc-binder 1293
+11101 machine roc-read 1196 read 1298
+11133 events roc-read 1293 read 1304
+11177 event roc-binder 1301
+11192 ids roc-var-read 1207 version 1306 read 1308
+11207 event roc-read 1301 read 1313
+11283 callback roc-binder 1321
+11313 Collector.with_value_root module-value Collector.with_value_root
+11341 ids roc-var-read 1207 version 1306 read 1326
+11347 callback roc-read 1321 read 1327
+11376 closure roc-binder 1330
+11488 ids roc-var-read 1207 version 1306 read 1334
+11495 closure roc-read 1330 read 1338
+11582 ids roc-var-read 1207 version 1306 read 1347
+11606 events roc-read 1293 read 1351
+11672 handler roc-binder 1357
+11705 ids roc-var-read 1207 version 1300 read 1362
+11713 Collector.with_value_root module-value Collector.with_value_root
+11741 ids roc-var-read 1207 version 1300 read 1366
+11747 handler roc-read 1357 read 1367
+11804 events roc-read 1293 read 1374
+11872 handler roc-binder 1380
+11905 ids roc-var-read 1207 version 1362 read 1385
+11913 Collector.with_value_root module-value Collector.with_value_root
+11941 ids roc-var-read 1207 version 1362 read 1389
+11947 handler roc-read 1380 read 1390
+11997 ids roc-var-read 1207 version 1385 read 1394
+12006 loop_1 generated-read 1999
+12013 at roc-var-read 1219 version 1219
+12025 collected module-value Machine.collected
+12036 machine roc-binder 1086
+12086 marks roc-binder 1090
+12095 Collector.marked module-value Collector.marked
+12114 machine roc-read 1086 read 1095
+12142 roots module-value Machine.roots
+12149 machine roc-read 1086 read 1099
+12179 cells roc-binder 1102
+12196 rest roc-binder 1104
+12217 lent module-value Machine.lent
+12223 machine roc-read 1086 read 1107
+12251 swept roc-binder 1111
+12265 free roc-binder 1112
+12278 live roc-binder 1113
+12310 Collector.swept module-value Collector.swept
+12327 cells roc-read 1102 read 1116
+12335 marks roc-read 1090 read 1117
+12440 before roc-binder 1119
+12450 rest roc-read 1104 read 1124
+12474 schedule roc-binder 1127
+12493 before roc-read 1119 read 1131
+12554 Collector.least_threshold module-value Collector.least_threshold
+12598 live roc-read 1113 read 1145
+12677 swept roc-read 1111 read 1155
+12693 free roc-read 1112 read 1158
+12710 collecting roc-binder 1160
+12737 schedule roc-read 1127 read 1165
+12773 before roc-read 1119 read 1170
+12835 rest roc-read 1104 read 1177
+12854 swept roc-read 1111 read 1179
+12868 free roc-read 1112 read 1181
+12887 collecting roc-read 1160 read 1183
+12919 live roc-read 1113 read 1185
+12955 shell module-value Machine.shell
+12962 cells roc-binder 1406
+12990 rest roc-binder 1407
+13041 cells roc-read 1406 read 1410
+13056 rest roc-read 1407 read 1414
+13137 with_rules module-value Machine.with_rules
+13149 machine roc-binder 1427
+13169 rules roc-binder 1428
+13214 machine roc-read 1427 read 1431
+13237 rules roc-read 1428 read 1435
+13281 rules roc-read 1428 read 1440
+13333 with_got module-value Machine.with_got
+13343 machine roc-binder 1488
+13363 got roc-binder 1489
+13387 place roc-binder 1490
+13435 ruled roc-binder 1496
+13450 value roc-binder 1497
+13482 got roc-read 1489 read 1498
+13497 ruled roc-read 1496 read 1502
+13565 with_result module-value Machine.with_result
+13579 with_rules module-value Machine.with_rules
+13591 machine roc-read 1488 read 1511
+13601 ruled roc-read 1496 read 1512
+13611 place roc-read 1490 read 1513
+13619 value roc-read 1497 read 1514
+13651 why roc-binder 1517
+13665 with_rules module-value Machine.with_rules
+13677 machine roc-read 1488 read 1522
+13687 ruled roc-read 1496 read 1523
+13719 why roc-read 1517 read 1527
+13760 boxed roc-binder 1530
+13776 with_rules module-value Machine.with_rules
+13788 machine roc-read 1488 read 1535
+13798 ruled roc-read 1496 read 1536
+13829 boxed roc-read 1530 read 1540
+13860 box_of module-value Machine.box_of
+13868 machine roc-binder 1550
+13888 slot roc-binder 1551
+13916 slot_value module-value Machine.slot_value
+13928 machine roc-read 1550 read 1555
+13938 slot roc-read 1551 read 1556
+13968 id roc-binder 1560
+13976 id roc-read 1560 read 1561
+14091 box_content module-value Machine.box_content
+14104 machine roc-binder 1581
+14124 box roc-binder 1582
+14166 Heap.cell_at module-value Heap.cell_at
+14181 machine roc-read 1581 read 1588
+14208 box roc-read 1582 read 1590
+14236 value roc-binder 1594
+14253 value roc-read 1594 read 1597
+14372 with_box module-value Machine.with_box
+14382 machine roc-binder 1616
+14402 box roc-binder 1617
+14414 value roc-binder 1618
+14450 machine roc-read 1616 read 1621
+14578 machine roc-read 1616 read 1628
+14605 box roc-read 1617 read 1631
+14626 value roc-read 1618 read 1634
+14643 value generated-binder 2002
+14652 value generated-read 2002

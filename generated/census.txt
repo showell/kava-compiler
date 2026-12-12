@@ -1,7 +1,8 @@
 # The shape census of this run's layers (transpiler/census.ml), ranked;
 # written by scripts/transpile.shale. For the improvement lane.
-133 findings
+168 findings
 3	duplicate-shape	Ast.parameter_binding_patterned and Compile.parameters_bound_patterns: the same record
+3	duplicate-shape	Heap.held_standing and CollectionRules.entry_of_result: the same record
 3	duplicate-shape	KavaOwnershipNames.name_assigned_argument and Compile.name_read_argument: the same record
 3	duplicate-shape	KavaOwnershipWalk.expression_walked_arguments_at_callee and Compile.call_compiled_argument: the same record
 3	duplicate-shape	Edits.order_of_result and Inspect.properties_in_key_order_after_before_same: the same union
@@ -10,6 +11,8 @@
 3	duplicate-shape	KavaReaderGrammar.jump_named_unlabelled and Parser.label_name: the same union
 3	duplicate-shape	Compile.pattern_binding_how and Parser.PatternMode: the same union
 3	duplicate-shape	Compile.exit_target_leaving and Parser.Jump: the same union
+2	same-types-other-names	AstLines.Lines and Canvas.numbers_given_argument
+2	same-types-other-names	AstLines.Lines and Canvas.color_at_argument
 2	same-types-other-names	AstLines.Lines and Inspect.Formatted
 2	same-types-other-names	AstLines.Lines and KavaTypes.fault_at_argument
 2	same-types-other-names	AstLines.Lines and KavaTypes.check_at_depth_argument
@@ -22,6 +25,28 @@
 2	same-types-other-names	Edits.Edit and Lexer.Fault
 2	same-types-other-names	Edits.Cut and KavaReaderClaims.Carrying
 2	same-types-other-names	Heap.Property and ValueRules.ConversionAsked
+2	same-types-other-names	Heap.Property and BuiltinRules.globals_name_value
+2	same-types-other-names	Heap.Allocated and Collector.Swept
+2	same-types-other-names	Canvas.Collection and KavaState.LoopBody
+2	same-types-other-names	Canvas.Collection and Compile.capture_slot_argument
+2	same-types-other-names	Canvas.Given and BuiltinRules.globals_result
+2	same-types-other-names	Canvas.run_limits_argument and KavaState.Stretch
+2	same-types-other-names	Canvas.run_limits_argument and KavaOwnershipTypes.Variable
+2	same-types-other-names	Canvas.run_limits_argument and Lexer.TokenPlace
+2	same-types-other-names	Canvas.numbers_given_argument and Canvas.color_at_argument
+2	same-types-other-names	Canvas.numbers_given_argument and Inspect.Formatted
+2	same-types-other-names	Canvas.numbers_given_argument and KavaTypes.fault_at_argument
+2	same-types-other-names	Canvas.numbers_given_argument and KavaTypes.check_at_depth_argument
+2	same-types-other-names	Canvas.numbers_given_argument and KavaState.state_carried
+2	same-types-other-names	Canvas.numbers_given_argument and KavaState.state_drafted
+2	same-types-other-names	Canvas.numbers_given_argument and KavaReaderGrammar.declared_field_argument
+2	same-types-other-names	Canvas.color_at_argument and Inspect.Formatted
+2	same-types-other-names	Canvas.color_at_argument and KavaTypes.fault_at_argument
+2	same-types-other-names	Canvas.color_at_argument and KavaTypes.check_at_depth_argument
+2	same-types-other-names	Canvas.color_at_argument and KavaState.state_carried
+2	same-types-other-names	Canvas.color_at_argument and KavaState.state_drafted
+2	same-types-other-names	Canvas.color_at_argument and KavaReaderGrammar.declared_field_argument
+2	same-types-other-names	Canvas.went_argument and Canvas.direction_result
 2	same-types-other-names	Inspect.Formatted and KavaTypes.fault_at_argument
 2	same-types-other-names	Inspect.Formatted and KavaTypes.check_at_depth_argument
 2	same-types-other-names	Inspect.Formatted and KavaState.state_carried
@@ -54,11 +79,15 @@
 2	same-types-other-names	KavaOwnershipHolds.visiting_of_argument and KavaOwnershipHandlings.parameter_of_argument
 2	same-types-other-names	KavaReaderFunctions.exit_edits_argument and Lexer.Fault
 2	same-types-other-names	KavaOwnershipWalk.expression_walked_at_given_operator_target and Compile.Assignment
+2	same-types-other-names	ValueRules.Throw and Events.with_click_handler_argument
+2	same-types-other-names	ValueRules.ConversionAsked and BuiltinRules.globals_name_value
 2	same-types-other-names	ValueRules.missing_property_argument and Compile.name_write_argument
 2	same-types-other-names	ValueRules.missing_property_argument and Parser.template_rest_argument
 2	same-types-other-names	Bytecode.Named and Bytecode.CallSite
+2	same-types-other-names	Compile.Capture and Machine.Frame
 2	same-types-other-names	Compile.with_hidden_slots_result and Compile.breakable_entered_result
 2	same-types-other-names	Compile.name_write_argument and Parser.template_rest_argument
+2	same-types-other-names	Machine.Placed and Machine.collected_result
 2	loose-fields	Ast.PropertyPattern holds Ast.Parameter's fields (default, pattern) flat
 2	loose-fields	Ast.FunctionDefinition holds Compile.name_write_argument's fields (at, name) flat
 2	loose-fields	Ast.FunctionDefinition holds Parser.Parameters's fields (binding, names) flat
@@ -69,6 +98,8 @@
 2	loose-fields	AstLines.printed_member holds Compile.name_write_argument's fields (at, name) flat
 2	loose-fields	AstLines.printed_call holds KavaOwnershipWalk.expression_walked_arguments_at_callee's fields (arguments, at, callee) flat
 2	loose-fields	AstLines.printed_call holds Compile.call_compiled_argument's fields (arguments, at, callee) flat
+2	loose-fields	Canvas.Turtle holds Canvas.went_argument's fields (x, y) flat
+2	loose-fields	Canvas.optional_number_argument holds Canvas.color_at_argument's fields (name, position) flat
 2	loose-fields	KavaChecks.Clause holds KavaState.state_carried's fields (line, text) flat
 2	loose-fields	KavaChecks.Parameter holds KavaState.state_argument_holds's fields (hold, index) flat
 2	loose-fields	KavaState.Use holds KavaState.with_use_argument's fields (index, name, role) flat
@@ -130,6 +161,10 @@
 2	loose-fields	Compile.chain_call_argument holds KavaOwnershipWalk.expression_walked_arguments_at_callee's fields (arguments, at, callee) flat
 2	loose-fields	Compile.chain_call_argument holds Compile.call_compiled_argument's fields (arguments, at, callee) flat
 2	loose-fields	Compile.function_made_arguments_ops_state holds Compile.Compiled's fields (ops, state) flat
+2	loose-fields	Events.Event holds Events.with_event_argument's fields (due, happening, site) flat
+2	loose-fields	Events.Event holds Events.is_sooner_argument's fields (due, order) flat
+2	loose-fields	Events.timer_requested_result holds ValueRules.Got's fields (machine, value) flat
+2	loose-fields	Machine.Machine holds Canvas.run_limits_argument's fields (effects, steps) flat
 2	loose-fields	ClassDesugaring.ClassDeclaration holds Compile.name_write_argument's fields (at, name) flat
 2	loose-fields	KavaTokens.Spanned holds Lexer.TokenPlace's fields (column, line) flat
 2	loose-fields	Parser.Signature holds Compile.name_write_argument's fields (at, name) flat

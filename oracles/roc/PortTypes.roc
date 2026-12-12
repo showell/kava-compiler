@@ -8,15 +8,24 @@ app [main!] {
 # 4): it imports every module the generated layers are written from or read
 # with, so one run types them all: kava's middle (as kava/roc/Kava.roc
 # reaches it), the tree printer, and the VM's values and compiler with this
-# repository's bytecode printer (BytecodeLines.roc). It is never built or
+# repository's bytecode printer (BytecodeLines.roc), and the VM's value
+# rules and machine (V3, V4). It is never built or
 # run; scripts/transpile.shale copies this folder to its scratch folder,
 # its header's paths made to reach the roc-js-interpreter checkout it reads,
 # and runs roc-types on the copy.
 import pf.Echo
+import js.ArrayRules
 import js.AstLines
+import js.BuiltinRules
+import js.Canvas
+import js.CollectionRules
+import js.Collector
 import js.Compile
+import js.Events
 import js.Lexer
+import js.Machine
 import js.Parser
+import js.StringRules
 import js.TokenLines
 import js.ValueRules
 import kava.KavaOutput

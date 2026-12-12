@@ -1,12 +1,12 @@
 885 annotation module-value KavaReaderAnnotations.annotation
 897 reader roc-binder 46
 925 proved roc-binder 47
-1021 tried_1 generated-binder 1093
+1021 tried_1 generated-binder 1445
 1032 Kava_types.shape_at module-value KavaTypes.shape_at
 1054 reader roc-read 46 read 57
 1102 reader roc-read 46 read 62
 1147 written roc-binder 51
-1157 tried_1 generated-read 1093
+1157 tried_1 generated-read 1445
 1172 read roc-binder 66
 1183 written roc-read 51 read 69
 1206 Kava_typing_aliases.resolved_in module-value KavaTypingAliases.resolved_in
@@ -103,11 +103,11 @@
 5019 line roc-binder 464
 5028 Kava_state.token module-value KavaState.token
 5046 reader roc-read 402 read 469
-5091 tried_1 generated-binder 1095
+5091 tried_1 generated-binder 1447
 5102 annotation module-value KavaReaderAnnotations.annotation
 5114 reader roc-read 402 read 476
 5137 typed roc-binder 472
-5145 tried_1 generated-read 1095
+5145 tried_1 generated-read 1447
 5173 typed roc-read 472 read 484
 5249 typed roc-read 472 read 491
 5323 typed roc-read 472 read 496
@@ -208,21 +208,21 @@
 8070 Kava_state.past_closing module-value KavaState.past_closing
 8095 reader roc-read 703 read 958
 8104 after roc-read 921 read 959
-8144 evaluated_1 generated-binder 1099
+8144 evaluated_1 generated-binder 1451
 8169 after roc-read 921 read 967
-8188 evaluated_2 generated-binder 1100
+8188 evaluated_2 generated-binder 1452
 8203 Kava_state.past_closing module-value KavaState.past_closing
 8228 reader roc-read 703 read 971
 8237 after roc-read 921 read 972
 8249 is_function_in roc-read 739 read 965
-8265 evaluated_1 generated-read 1099
-8279 evaluated_2 generated-read 1100
+8265 evaluated_1 generated-read 1451
+8279 evaluated_2 generated-read 1452
 8318 returned roc-read 926 read 977
 8339 raise stdlib Stdlib.raise
 8380 at roc-var-read 864 version 877 read 982
 8398 at roc-var-read 864 version 877 read 985
-8449 value generated-binder 1101
-8458 value generated-read 1101
+8449 value generated-binder 1453
+8458 value generated-read 1453
 8469 result_said module-value KavaReaderAnnotations.result_said
 8482 reader roc-binder 533
 8510 met roc-binder 534

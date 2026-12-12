@@ -229,7 +229,7 @@
 9265 entry roc-read 835 read 865
 9357 take_calls_before roc-binder 870
 9391 entry roc-read 835 read 875
-9492 loop_1 generated-binder 1030
+9492 loop_1 generated-binder 1382
 9499 gathered roc-var-binder 842 version 883
 9508 head roc-var-binder 837 version 883
 9513 rounds roc-var-binder 847 version 883
@@ -237,26 +237,26 @@
 9752 from roc-binder 886
 9759 gathered roc-var-read 842 version 883 read 887
 9775 restarted roc-binder 889
-9792 evaluated_2 generated-binder 1031
+9792 evaluated_2 generated-binder 1383
 9826 from roc-read 886 read 898
 9872 moves_before roc-read 850 read 901
-9894 evaluated_3 generated-binder 1032
+9894 evaluated_3 generated-binder 1384
 9928 from roc-read 886 read 907
 9974 takes_before roc-read 860 read 910
-9996 evaluated_4 generated-binder 1033
+9996 evaluated_4 generated-binder 1385
 10030 from roc-read 886 read 916
 10081 take_calls_before roc-read 870 read 919
 10108 from roc-read 886 read 892
-10127 evaluated_2 generated-read 1031
-10148 evaluated_3 generated-read 1032
-10174 evaluated_4 generated-read 1033
-10230 tried_1 generated-binder 1034
+10127 evaluated_2 generated-read 1383
+10148 evaluated_3 generated-read 1384
+10174 evaluated_4 generated-read 1385
+10230 tried_1 generated-binder 1386
 10241 pass roc-read 831 read 924
 10251 entry roc-read 835 read 927
 10270 head roc-var-read 837 version 883 read 929
 10287 restarted roc-read 889 read 931
 10337 walked roc-binder 921
-10346 tried_1 generated-read 1034
+10346 tried_1 generated-read 1386
 10361 gathered roc-var-binder 842 version 932
 10374 walked roc-read 921 read 936
 10458 continues roc-binder 940
@@ -299,13 +299,13 @@
 11480 next roc-read 950 read 1048
 11492 rounds roc-var-binder 847 version 1049
 11512 rounds roc-var-read 847 version 883 read 1052
-11625 loop_1 generated-read 1030
+11625 loop_1 generated-read 1382
 11633 gathered roc-var-read 842 version 932
 11644 head roc-var-read 837 version 1046
 11651 rounds roc-var-read 847 version 1049
 11677 rises roc-binder 1055
 11770 rises roc-read 1055 read 1059
-11782 loop_1 generated-read 1030
+11782 loop_1 generated-read 1382
 11789 gathered roc-var-read 842 version 842
 11798 head roc-var-read 837 version 837
 11803 rounds roc-var-read 847 version 847
