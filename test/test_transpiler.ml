@@ -3513,6 +3513,46 @@ let () =
   check "near miss: a bare name the module doesn't declare (a builtin) and a qualified one are left"
     (qualified (Checked_type.parse "{ a: U64, b: Vm.Settings, c: Machine.Walk }")
      = Checked_type.parse "{ a: U64, b: Vm.Settings, c: Machine.Walk }");
+  (* error_hint: a matched call's error union from the run's annotations,
+     where the checker names none and two unions the module sees share the
+     tag (Inspect.line_of_error, Canvas.effect_of_error). *)
+  let hinted_environment () =
+    {
+      (environment ()) with
+      declared_unions = [ ("N.Problem", [ "Unsupported" ]); ("O.Other", [ "Unsupported" ]) ];
+      result_annotations = [ (("N", "f"), node (Type_apply { constructor = "Try"; arguments = [ u8; node (Type_name "Problem") ] })) ];
+    }
+  in
+  let matched_call callee =
+    node
+      (Match
+         {
+           scrutinee = node (Call { callee = node (Variable { qualifier = Some "N"; base = callee }); arguments = [] });
+           branches =
+             [
+               { pattern = node (Tag_pattern { tag = "Err"; payloads = [ node (Tag_pattern { tag = "Unsupported"; payloads = [ node (Binding "why") ] }) ] }); guard = None; body = variable "why" };
+               { pattern = node Wildcard; guard = None; body = node (String_literal [ Text "fine" ]) };
+             ];
+         })
+  in
+  let hinted callee = Option.value (Translate.expression (hinted_environment ()) (matched_call callee)) ~default:"(refused)" in
+  check "a matched call's Err tag takes the union its annotation's Try names, qualified"
+    (contains_text (hinted "f") "| Error (N.Unsupported (why)) ->");
+  check "near miss: a call with no annotation leaves the tag as the checker gives it, unqualified"
+    (contains_text (hinted "g") "| Error (Unsupported (why)) ->");
+  (* value_alias: a destructuring let's value names the record its pattern
+     doesn't (`{ machine, values } = CollectionRules.iterated(...)`). *)
+  let destructured ~typed =
+    let environment = { (environment ~types:[ (41, "M.Pair") ] ()) with record_aliases = [ ("Pair", [ "machine"; "values" ]) ] } in
+    let bound = node ?line:(if typed then Some 41 else None) (Call { callee = variable "paired"; arguments = [] }) in
+    let s = node (Let { pattern = node (Record_pattern [ ("machine", node (Binding "machine")) ]); bound }) in
+    let written = Translate.statement environment s in
+    (written, kinds environment)
+  in
+  check "a record pattern of no checked type takes the record its let's value is"
+    (match destructured ~typed:true with Some t, [] -> contains_text t "({ machine = machine; _ } : pair)" | _ -> false);
+  check "near miss: with no type for the value either, the pattern is refused"
+    (match destructured ~typed:false with None, [ Refusal.Pattern_parameter ] -> true | _ -> false);
   (* Roc's `!`: a value's spelled `_effect` (Vm.roc's `key! = host.key!` beside a `key`), a type's dropped. *)
   let bang_names = Names.of_renames (Hashtbl.create 1) in
   check "a value's `!` is spelled `_effect`, wherever it falls" (Names.value bang_names "run!" = ("run_effect", false) && Names.value bang_names "key!" = ("key_effect", false));
