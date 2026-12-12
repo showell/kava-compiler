@@ -14,12 +14,12 @@
 638 slot roc-read 292 read 297
 687 slot roc-binder 303
 703 capture roc-binder 304
-725 evaluated_1 generated-binder 1925
+725 evaluated_1 generated-binder 1923
 753 slot roc-read 303 read 309
-768 evaluated_2 generated-binder 1926
+768 evaluated_2 generated-binder 1924
 796 capture roc-read 304 read 314
-828 evaluated_1 generated-read 1925
-849 evaluated_2 generated-read 1926
+828 evaluated_1 generated-read 1923
+849 evaluated_2 generated-read 1924
 876 binary_text module-value BytecodeLines.binary_text
 889 operator roc-binder 435
 950 operator roc-read 435 read 437
@@ -74,24 +74,24 @@
 4077 slot roc-binder 605
 4116 slot roc-read 605 read 610
 4155 named roc-binder 615
-4171 evaluated_1 generated-binder 1946
+4171 evaluated_1 generated-binder 1944
 4200 named roc-read 615 read 622
-4239 evaluated_2 generated-binder 1947
+4239 evaluated_2 generated-binder 1945
 4255 quoted module-value BytecodeLines.quoted
 4264 named roc-read 615 read 630
-4315 evaluated_1 generated-read 1946
-4336 evaluated_2 generated-read 1947
+4315 evaluated_1 generated-read 1944
+4336 evaluated_2 generated-read 1945
 4380 slot roc-binder 635
 4420 slot roc-read 635 read 640
 4460 assigned roc-binder 645
 4475 tag_text module-value BytecodeLines.tag_text
-4505 evaluated_1 generated-binder 1948
+4505 evaluated_1 generated-binder 1946
 4533 assigned roc-read 645 read 655
-4577 evaluated_2 generated-binder 1949
+4577 evaluated_2 generated-binder 1947
 4592 quoted module-value BytecodeLines.quoted
 4601 assigned roc-read 645 read 662
-4658 evaluated_1 generated-read 1948
-4671 evaluated_2 generated-read 1949
+4658 evaluated_1 generated-read 1946
+4671 evaluated_2 generated-read 1947
 4685 kind_text module-value BytecodeLines.kind_text
 4697 assigned roc-read 645 read 668
 4763 slot roc-binder 672
@@ -115,41 +115,41 @@
 5455 slot roc-read 751 read 758
 5504 slot roc-binder 764
 5517 step roc-binder 765
-5536 evaluated_1 generated-binder 1950
+5536 evaluated_1 generated-binder 1948
 5564 slot roc-read 764 read 770
-5579 evaluated_2 generated-binder 1951
+5579 evaluated_2 generated-binder 1949
 5595 update_text module-value BytecodeLines.update_text
 5608 step roc-read 765 read 775
-5637 evaluated_1 generated-read 1950
-5658 evaluated_2 generated-read 1951
+5637 evaluated_1 generated-read 1948
+5658 evaluated_2 generated-read 1949
 5712 slot roc-binder 780
 5725 name roc-binder 781
 5738 kind roc-binder 782
 5751 step roc-binder 783
 5766 tag_text module-value BytecodeLines.tag_text
-5797 evaluated_1 generated-binder 1952
+5797 evaluated_1 generated-binder 1950
 5824 slot roc-read 780 read 791
-5838 evaluated_2 generated-binder 1953
+5838 evaluated_2 generated-binder 1951
 5853 quoted module-value BytecodeLines.quoted
 5861 name roc-read 781 read 795
-5875 evaluated_4 generated-binder 1954
+5875 evaluated_4 generated-binder 1952
 5890 update_text module-value BytecodeLines.update_text
 5903 step roc-read 783 read 801
-5930 evaluated_1 generated-read 1952
-5943 evaluated_2 generated-read 1953
+5930 evaluated_1 generated-read 1950
+5943 evaluated_2 generated-read 1951
 5957 kind_text module-value BytecodeLines.kind_text
 5968 kind roc-read 782 read 798
-5976 evaluated_4 generated-read 1954
+5976 evaluated_4 generated-read 1952
 6077 key roc-binder 810
 6089 step roc-binder 811
-6108 evaluated_1 generated-binder 1955
+6108 evaluated_1 generated-binder 1953
 6124 quoted module-value BytecodeLines.quoted
 6132 key roc-read 810 read 816
-6146 evaluated_2 generated-binder 1956
+6146 evaluated_2 generated-binder 1954
 6162 update_text module-value BytecodeLines.update_text
 6175 step roc-read 811 read 820
-6207 evaluated_1 generated-read 1955
-6228 evaluated_2 generated-read 1956
+6207 evaluated_1 generated-read 1953
+6228 evaluated_2 generated-read 1954
 6274 step roc-binder 824
 6304 update_text module-value BytecodeLines.update_text
 6317 step roc-read 824 read 829
@@ -200,22 +200,22 @@
 8175 code roc-binder 1046
 8192 captures roc-binder 1047
 8227 tag_text module-value BytecodeLines.tag_text
-8258 evaluated_1 generated-binder 1957
+8258 evaluated_1 generated-binder 1955
 8285 code roc-read 1046 read 1057
-8299 evaluated_2 generated-binder 1958
+8299 evaluated_2 generated-binder 1956
 8350 captures roc-read 1047 read 1065
 8366 capture roc-binder 1069
 8390 capture roc-read 1069 read 1072
-8440 evaluated_1 generated-read 1957
-8453 evaluated_2 generated-read 1958
+8440 evaluated_1 generated-read 1955
+8453 evaluated_2 generated-read 1956
 8489 site roc-binder 1079
-8504 evaluated_1 generated-binder 1959
+8504 evaluated_1 generated-binder 1957
 8533 site roc-read 1079 read 1086
-8576 evaluated_2 generated-binder 1960
+8576 evaluated_2 generated-binder 1958
 8592 quoted module-value BytecodeLines.quoted
 8601 site roc-read 1079 read 1094
-8653 evaluated_1 generated-read 1959
-8674 evaluated_2 generated-read 1960
+8653 evaluated_1 generated-read 1957
+8674 evaluated_2 generated-read 1958
 8730 written roc-binder 1100
 8774 quoted module-value BytecodeLines.quoted
 8782 written roc-read 1100 read 1107
@@ -224,13 +224,13 @@
 8869 name roc-read 1111 read 1117
 8917 name roc-binder 1122
 8930 site roc-binder 1123
-8949 evaluated_1 generated-binder 1961
+8949 evaluated_1 generated-binder 1959
 8965 quoted module-value BytecodeLines.quoted
 8973 name roc-read 1122 read 1128
-8988 evaluated_2 generated-binder 1962
+8988 evaluated_2 generated-binder 1960
 9017 site roc-read 1123 read 1134
-9073 evaluated_1 generated-read 1961
-9094 evaluated_2 generated-read 1962
+9073 evaluated_1 generated-read 1959
+9094 evaluated_2 generated-read 1960
 9140 site roc-binder 1140
 9183 site roc-read 1140 read 1147
 9266 name roc-binder 1154
@@ -240,12 +240,12 @@
 9446 count roc-read 1168 read 1177
 9536 slot roc-binder 1188
 9549 exit roc-binder 1189
-9568 evaluated_1 generated-binder 1963
+9568 evaluated_1 generated-binder 1961
 9596 slot roc-read 1188 read 1194
-9611 evaluated_2 generated-binder 1964
+9611 evaluated_2 generated-binder 1962
 9639 exit roc-read 1189 read 1199
-9665 evaluated_1 generated-read 1963
-9686 evaluated_2 generated-read 1964
+9665 evaluated_1 generated-read 1961
+9686 evaluated_2 generated-read 1962
 9784 place roc-binder 1209
 9822 place roc-read 1209 read 1214
 9862 place roc-binder 1219
@@ -278,17 +278,17 @@
 10889 index roc-var-read 110 version 118 read 135
 10954 index roc-var-read 110 version 118 read 144
 10977 parts roc-binder 148
-10990 evaluated_1 generated-binder 1918
+10990 evaluated_1 generated-binder 1916
 11031 code roc-read 113 read 156
-11075 evaluated_2 generated-binder 1919
+11075 evaluated_2 generated-binder 1917
 11107 arguments_text module-value BytecodeLines.arguments_text
 11124 code roc-read 113 read 166
-11167 evaluated_3 generated-binder 1920
+11167 evaluated_3 generated-binder 1918
 11225 code roc-read 113 read 177
 11255 entry_step_text module-value BytecodeLines.entry_step_text
-11310 evaluated_1 generated-read 1918
-11323 evaluated_2 generated-read 1919
-11336 evaluated_3 generated-read 1920
+11310 evaluated_1 generated-read 1916
+11323 evaluated_2 generated-read 1917
+11336 evaluated_3 generated-read 1918
 11355 out roc-var-read 107 version 118 read 184
 11377 out roc-var-read 107 version 118 read 188
 11385 name roc-read 121 read 191
@@ -299,13 +299,13 @@
 11513 instruction roc-binder 202
 11534 out roc-var-read 107 version 207 read 209
 11556 out roc-var-read 107 version 207 read 213
-11567 evaluated_1 generated-binder 1921
+11567 evaluated_1 generated-binder 1919
 11596 place roc-var-read 199 version 207 read 218
-11612 evaluated_2 generated-binder 1922
+11612 evaluated_2 generated-binder 1920
 11628 instruction_text module-value BytecodeLines.instruction_text
 11646 instruction roc-read 202 read 223
-11665 evaluated_1 generated-read 1921
-11686 evaluated_2 generated-read 1922
+11665 evaluated_1 generated-read 1919
+11686 evaluated_2 generated-read 1920
 11710 place roc-var-read 199 version 207 read 225
 11722 place roc-var-read 199 version 207 read 228
 11746 index roc-var-read 110 version 118 read 230
@@ -327,11 +327,11 @@
 12094 why roc-read 53 read 58
 12120 fault roc-binder 62
 12141 place roc-binder 66
-12154 evaluated_1 generated-binder 1911
+12154 evaluated_1 generated-binder 1909
 12183 fault roc-read 62 read 73
-12228 evaluated_2 generated-binder 1912
+12228 evaluated_2 generated-binder 1910
 12257 fault roc-read 62 read 81
-12311 evaluated_1 generated-read 1911
-12339 evaluated_2 generated-read 1912
+12311 evaluated_1 generated-read 1909
+12339 evaluated_2 generated-read 1910
 12375 fault roc-read 62 read 91
 12411 place roc-read 66 read 94

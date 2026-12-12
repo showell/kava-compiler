@@ -33,7 +33,7 @@
 1591 depth roc-var-binder 137 version 137
 1705 at roc-var-binder 139 version 139
 1711 first roc-read 134 read 140
-1729 loop_1 generated-binder 1415
+1729 loop_1 generated-binder 1413
 1736 at roc-var-binder 139 version 148
 1739 depth roc-var-binder 137 version 148
 1763 at roc-var-read 139 version 148 read 143
@@ -58,10 +58,10 @@
 2838 depth roc-var-read 137 version 148 read 250
 2853 at roc-var-binder 139 version 251
 2869 at roc-var-read 139 version 148 read 254
-2882 loop_1 generated-read 1415
+2882 loop_1 generated-read 1413
 2890 at roc-var-read 139 version 251
 2895 depth roc-var-read 137 version 212
-2939 loop_1 generated-read 1415
+2939 loop_1 generated-read 1413
 2946 at roc-var-read 139 version 139
 2949 depth roc-var-read 137 version 137
 2964 expect_kept_apart module-value KavaReaderExpects.expect_kept_apart
@@ -101,5 +101,5 @@
 4259 expect_named module-value KavaReaderExpects.expect_named
 4290 at roc-var-read 291 version 306 read 380
 4299 at roc-var-read 291 version 306 read 383
-4354 value generated-binder 1417
-4363 value generated-read 1417
+4354 value generated-binder 1415
+4363 value generated-read 1415

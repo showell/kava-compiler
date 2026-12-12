@@ -6,11 +6,19 @@ open Roc
 type side = Pad_start | Pad_end
 
 type ascii_trimmed_at_argument = 
-(* port-suspect 2 anonymous-union-type: named for the union ascii_trimmed_at takes as argument (Roc line 358) *)
+(* port-suspect 2 anonymous-union-type: named for the union ascii_trimmed_at takes as argument (Roc line 338) *)
 Start | End | Both
 
+type sliced_text_argument = 
+(* port-suspect 2 anonymous-record-type: named for the record sliced_text takes as argument (Roc line 356) *)
+{ 
+(* port-suspect 1 bare-preposition-name: from is a preposition alone (Roc line 356) *)
+from : int; 
+(* port-suspect 1 bare-preposition-name: to_ is a preposition alone (Roc line 356) *)
+to_ : int }
+
 type text_method_of_limited_unlimited = 
-(* port-suspect 2 anonymous-union-type: named for the union text_method_of builds (Roc line 208) *)
+(* port-suspect 2 anonymous-union-type: named for the union text_method_of builds (Roc line 214) *)
 int option
 
 let positional_methods : Rstr.t Rlist.t = (Rlist.of_list [ "charAt"; "charCodeAt"; "slice"; "substring"; "indexOf"; "lastIndexOf"; "at"; "toUpperCase"; "toLowerCase"; "trim"; "trimStart"; "trimEnd" ])
@@ -27,36 +35,39 @@ let numbered_arguments (name : Rstr.t) : int Rlist.t =
 | ("indexOf" | "includes") -> ((Rlist.of_list [ 1 ]))
 | _ -> (Rlist.empty))
 
-let is_ascii_space (byte : int) : bool =
+let is_space_at (bytes : int Rlist.t) (
+(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 372) *)
+at : int) : bool =
+begin
+let byte = 
+(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 373) *)
+(match (Rlist.get (bytes) (at)) with Ok value -> value | Error _ -> (Crash.crash "StringRules.is_space_at: inside the text")) in
 (((U8.is_eq (byte) (32 (* ' ' *)))) || ((((U8.is_eq (byte) (9 (* '\t' *)))) || ((((U8.is_eq (byte) (10 (* '\n' *)))) || ((((U8.is_eq (byte) (13 (* '\r' *)))) || ((((U8.is_eq (byte) (11))) || ((U8.is_eq (byte) (12))))))))))))
+end
 
 let ascii_trimmed_at (text : Rstr.t) (ends : ascii_trimmed_at_argument) : Rstr.t =
 begin
 let bytes = (Rstr.to_utf8 (text)) in
 let from = (0) in
 let rec loop_1 from =
-(if ((((ends) <> (End))) && ((((U64.is_lt (from) ((Rlist.len (bytes))))) && ((is_ascii_space (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 362) *)
-(match (Rlist.get (bytes) (from)) with Ok value -> value | Error _ -> (Crash.crash "StringRules.ascii_trimmed: inside the text")))))))) then (begin
+(if ((((ends) <> (End))) && ((((U64.is_lt (from) ((Rlist.len (bytes))))) && ((is_space_at (bytes) (from)))))) then (begin
 let from = ((from) + (1)) in
 (loop_1 (from))
 end)
 else (let to_ = ((Rlist.len (bytes))) in
 let rec loop_2 to_ =
-(if ((((ends) <> (Start))) && ((((U64.is_gt (to_) (from))) && ((is_ascii_space (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 366) *)
-(match (Rlist.get (bytes) (
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 366) *)
-(U64.minus (to_) (1)))) with Ok value -> value | Error _ -> (Crash.crash "StringRules.ascii_trimmed: inside the text")))))))) then (begin
+(if ((((ends) <> (Start))) && ((((U64.is_gt (to_) (from))) && ((is_space_at (bytes) (
+(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 346) *)
+(U64.minus (to_) (1)))))))) then (begin
 let to_ = 
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 367) *)
+(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 347) *)
 (U64.minus (to_) (1)) in
 (loop_2 (to_))
 end)
 else (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 369) *)
+(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 349) *)
 (match (Rstr.from_utf8 ((Rlist.sublist (bytes) ~start:(from) ~len:(
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 370) *)
+(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 350) *)
 (U64.minus (to_) (from)))))) with Ok value -> value | Error _ -> (Crash.crash "StringRules.ascii_trimmed: an ASCII cut"))))
 in
 loop_2 to_))
@@ -77,31 +88,31 @@ count
 end)
 else (begin
 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 307) *)
+(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 313) *)
 (match (F64.to_u64_try ((F64.div_trunc_by (x) (1.0)))) with Ok value -> value | Error _ -> 0)
 end)))))
 | _ -> (0))
 
-let sliced_text (bytes : int Rlist.t) (
-(* port-suspect 1 bare-preposition-name: from is a preposition alone (Roc line 334) *)
-from : int) (
-(* port-suspect 1 keyword-rename: to is an OCaml keyword (Roc line 334) *)
+let sliced_text (bytes : int Rlist.t) ~from:(
+(* port-suspect 1 bare-preposition-name: from is a preposition alone (Roc line 357) *)
+from) ~to_:(
+(* port-suspect 1 keyword-rename: to is an OCaml keyword (Roc line 357) *)
 
-(* port-suspect 1 bare-preposition-name: to_ is a preposition alone (Roc line 334) *)
-to_ : int) : Heap.value =
+(* port-suspect 1 bare-preposition-name: to_ is a preposition alone (Roc line 357) *)
+to_) : Heap.value =
 (if (U64.is_gt (to_) (from)) then (begin
 Heap.Text (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 337) *)
+(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 360) *)
 (match (Rstr.from_utf8 ((Rlist.sublist (bytes) ~start:(from) ~len:(
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 338) *)
-(U64.minus (to_) (from)))))) with Ok value -> value | Error _ -> (Crash.crash "StringRules.text_method: an ASCII cut")))
+(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 361) *)
+(U64.minus (to_) (from)))))) with Ok value -> value | Error _ -> (Crash.crash "StringRules.sliced_text: an ASCII cut")))
 end)
 else (begin
 Heap.Text ("")
 end))
 
 let text_index_from (text : Rstr.t) (phrase : Rstr.t) (
-(* port-suspect 1 bare-preposition-name: from is a preposition alone (Roc line 260) *)
+(* port-suspect 1 bare-preposition-name: from is a preposition alone (Roc line 266) *)
 from : int) : float =
 begin
 let text_bytes = (Rstr.to_utf8 (text)) in
@@ -136,13 +147,13 @@ let phrase_bytes = (Rstr.to_utf8 (phrase)) in
 end)
 else (begin
 let i = ((U64.plus (
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 286) *)
+(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 292) *)
 (U64.minus ((Rlist.len (text_bytes))) ((Rlist.len (phrase_bytes))))) (1))) in
 let found = ref (-1.0) in
 let rec loop_1 i =
 (if (((F64.is_lt (!found) (0.0))) && ((U64.is_gt (i) (0)))) then (begin
 let i = 
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 289) *)
+(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 295) *)
 (U64.minus (i) (1)) in
 (if ((Rlist.equal ~eq:U8.is_eq) ((Rlist.sublist (text_bytes) ~start:(i) ~len:((Rlist.len (phrase_bytes))))) (phrase_bytes)) then (begin
 found := (U64.to_f64 (i));
@@ -170,7 +181,7 @@ let target = (if (F64.is_lt (wanted) (0.0)) then (begin
 end)
 else (begin
 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 389) *)
+(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 400) *)
 (match (F64.to_u64_try (wanted)) with Ok value -> value | Error _ -> 0)
 end)) in
 (if (((U64.is_lte (target) (count))) || ((Rstr.is_empty (pad_text)))) then (begin
@@ -178,12 +189,12 @@ end)) in
 end)
 else (begin
 let need = 
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 394) *)
+(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 405) *)
 (U64.minus (target) (count)) in
 let fill_bytes = (Rstr.to_utf8 (pad_text)) in
 let copies = (U64.plus ((U64.div_trunc_by (need) ((Rlist.len (fill_bytes))))) (1)) in
 let pad = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 397) *)
+(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 408) *)
 (match (Rstr.from_utf8 ((Rlist.sublist ((Rstr.to_utf8 ((Rstr.repeat (pad_text) (copies))))) ~start:(0) ~len:(need)))) with Ok value -> value | Error _ -> (Crash.crash "StringRules.text_padded: an ASCII cut")) in
 (match side with
 | Pad_start -> (({ machine = machine; value = Heap.Text ((Rstr.concat (pad) (text))) } : Value_rules.got))
@@ -202,23 +213,23 @@ end)
 else (begin
 let bytes = (Rstr.to_utf8 (text)) in
 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 320) *)
+(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 326) *)
 let at = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 320) *)
+(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 326) *)
 (match (F64.to_u64_try (found)) with Ok value -> value | Error _ -> 0) in
 
-(* port-suspect 1 bare-preposition-name: before is a preposition alone (Roc line 321) *)
+(* port-suspect 1 bare-preposition-name: before is a preposition alone (Roc line 327) *)
 let before = (Rlist.sublist (bytes) ~start:(0) ~len:(at)) in
 
-(* port-suspect 1 bare-preposition-name: after is a preposition alone (Roc line 322) *)
+(* port-suspect 1 bare-preposition-name: after is a preposition alone (Roc line 328) *)
 let after = (Rlist.drop_first (bytes) ((U64.plus (at) ((Rstr.count_utf8_bytes (phrase)))))) in
 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 323) *)
+(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 329) *)
 (match (Rstr.from_utf8 ((Rlist.concat ((Rlist.concat (before) ((Rstr.to_utf8 (replacement))))) (after)))) with Ok value -> value | Error _ -> (Crash.crash "StringRules.text_replaced_once: whole characters around a whole phrase"))
 end))
 end
 
-(* port-suspect 4 long-function: 185 lines (Roc line 71) *)
+(* port-suspect 4 long-function: 191 lines (Roc line 71) *)
 let text_method_of (machine : Value_rules.machine) (text : Rstr.t) (name : Rstr.t) (arguments : Heap.value Rlist.t) (site : Lexer.source_position) : Value_rules.got =
 begin
 let text_argument = (fun position ->
@@ -272,7 +283,7 @@ let from = (Value_rules.relative_index (
 let to_ = (Value_rules.relative_index (
 (* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 112) *)
 (match (Rlist.get (arguments) (1)) with Ok value -> value | Error _ -> Heap.Undefined)) (count) (count)) in
-({ machine = machine; value = (sliced_text (bytes) (from) (to_)) } : Value_rules.got)
+({ machine = machine; value = (sliced_text (bytes) ~from:(from) ~to_:(to_)) } : Value_rules.got)
 end)
 | "substring" -> (begin
 let clamp = (fun subject otherwise ->
@@ -297,14 +308,14 @@ let other_end = (clamp (
 (match (Rlist.get (arguments) (1)) with Ok value -> value | Error _ -> Heap.Undefined)) (count)) in
 ({ machine = machine; value = (let evaluated_2 = (U64.min (one_end) (other_end)) in
 let evaluated_3 = (U64.max (one_end) (other_end)) in
-(sliced_text (bytes) (evaluated_2) (evaluated_3))) } : Value_rules.got)
+(sliced_text (bytes) ~from:(evaluated_2) ~to_:(evaluated_3))) } : Value_rules.got)
 end)
 | "indexOf" -> ((match (text_argument (0)) with
 | Some (phrase) -> (begin
 
-(* port-suspect 1 bare-preposition-name: from is a preposition alone (Roc line 135) *)
+(* port-suspect 1 bare-preposition-name: from is a preposition alone (Roc line 138) *)
 let from = (clamped_index (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 135) *)
+(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 138) *)
 (match (Rlist.get (arguments) (1)) with Ok value -> value | Error _ -> Heap.Undefined)) (count)) in
 ({ machine = machine; value = Heap.Number ((text_index_from (text) (phrase) (from))) } : Value_rules.got)
 end)
@@ -315,9 +326,9 @@ end)
 | "includes" -> ((match (text_argument (0)) with
 | Some (phrase) -> (begin
 
-(* port-suspect 1 bare-preposition-name: from is a preposition alone (Roc line 152) *)
+(* port-suspect 1 bare-preposition-name: from is a preposition alone (Roc line 155) *)
 let from = (clamped_index (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 152) *)
+(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 155) *)
 (match (Rlist.get (arguments) (1)) with Ok value -> value | Error _ -> Heap.Undefined)) (count)) in
 ({ machine = machine; value = Heap.Boolean ((F64.is_gte ((text_index_from (text) (phrase) (from))) (0.0))) } : Value_rules.got)
 end)
@@ -329,9 +340,9 @@ end)
 | (Some (phrase), 1) -> (({ machine = machine; value = Heap.Boolean ((Rstr.ends_with (text) (phrase))) } : Value_rules.got))
 | _ -> ((Value_rules.fault_got (machine) (("unsupported: `endsWith` of anything but a string, or to a position" ^ ((Value_rules.line_note (site)))))))))
 | "at" -> ((match (Value_rules.at_index (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 174) *)
+(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 177) *)
 (match (Rlist.first (arguments)) with Ok value -> value | Error _ -> Heap.Undefined)) (count)) with
-| Ok (position) -> (({ machine = machine; value = (sliced_text (bytes) (position) ((U64.plus (position) (1)))) } : Value_rules.got))
+| Ok (position) -> (({ machine = machine; value = (sliced_text (bytes) ~from:(position) ~to_:((U64.plus (position) (1)))) } : Value_rules.got))
 | Error (Value_rules.Out_of_range) -> (({ machine = machine; value = Heap.Undefined } : Value_rules.got))))
 | "trimStart" -> (({ machine = machine; value = Heap.Text ((ascii_trimmed_at (text) (Start))) } : Value_rules.got))
 | "trimEnd" -> (({ machine = machine; value = Heap.Text ((ascii_trimmed_at (text) (End))) } : Value_rules.got))
@@ -354,14 +365,14 @@ end)
 | "repeat" -> ((match (Rlist.first (arguments)) with
 | Ok (Heap.Number (times)) when (((F64.is_gte (times) (0.0))) && ((((F64.is_eq ((F64.div_trunc_by (times) (1.0))) (times))) && ((F64.is_lt (times) (100000000.0)))))) -> (begin
 ({ machine = machine; value = Heap.Text ((Rstr.repeat (text) (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 199) *)
+(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 205) *)
 (match (F64.to_u64_try (times)) with Ok value -> value | Error _ -> 0)))) } : Value_rules.got)
 end)
 | _ -> ((Value_rules.fault_got (machine) (("unsupported: `repeat` of anything but a whole number of times" ^ ((Value_rules.line_note (site)))))))))
 | "split" -> (begin
 let limit = (match (Rlist.get (arguments) (1)) with
 | Ok (Heap.Number (most)) when (((F64.is_gte (most) (0.0))) && ((F64.is_eq ((F64.div_trunc_by (most) (1.0))) (most)))) -> (Some (Some (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 208) *)
+(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 214) *)
 (match (F64.to_u64_try (most)) with Ok value -> value | Error _ -> 0))))
 | (Ok (Heap.Undefined) | Error (Out_of_bounds)) -> (Some (None))
 | _ -> (None)) in

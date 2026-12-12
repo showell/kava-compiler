@@ -1,9 +1,9 @@
 1803 or_fault module-value ValueRules.or_fault
-1826 value generated-binder 1727
-1835 value generated-read 1727
-1849 error generated-binder 1728
+1826 value generated-binder 1725
+1835 value generated-read 1725
+1849 error generated-binder 1726
 1858 raise stdlib Stdlib.raise
-1871 error generated-read 1728
+1871 error generated-read 1726
 1883 max_depth module-value ValueRules.max_depth
 1912 line_note module-value ValueRules.line_note
 1923 site roc-binder 338
@@ -121,10 +121,10 @@
 6045 text_of_seen module-value ValueRules.text_of_seen
 6059 cells roc-read 955 read 959
 6067 subject roc-read 956 read 960
-6097 value generated-binder 1652
-6109 value generated-read 1652
-6133 error generated-binder 1653
-6148 error generated-read 1653
+6097 value generated-binder 1650
+6109 value generated-read 1650
+6133 error generated-binder 1651
+6148 error generated-read 1651
 6160 uncaught_ending module-value ValueRules.uncaught_ending
 6177 cells roc-binder 90
 6205 value roc-binder 91
@@ -148,8 +148,8 @@
 6594 text roc-binder 136
 6614 first roc-binder 140
 6744 text roc-read 136 read 146
-6768 value generated-binder 1635
-6777 value generated-read 1635
+6768 value generated-binder 1633
+6777 value generated-read 1633
 6896 first roc-read 140 read 158
 6907 line_note module-value ValueRules.line_note
 6918 site roc-read 92 read 162
@@ -239,14 +239,14 @@
 8999 key roc-read 438 read 446
 9110 object_ roc-binder 450
 9119 key roc-binder 451
-9136 evaluated_1 generated-binder 1641
+9136 evaluated_1 generated-binder 1639
 9152 source_text module-value ValueRules.source_text
 9165 object_ roc-read 450 read 457
-9183 evaluated_2 generated-binder 1642
+9183 evaluated_2 generated-binder 1640
 9199 source_text module-value ValueRules.source_text
 9212 key roc-read 451 read 461
-9223 evaluated_1 generated-read 1641
-9243 evaluated_2 generated-read 1642
+9223 evaluated_1 generated-read 1639
+9243 evaluated_2 generated-read 1640
 9287 callee roc-binder 465
 9308 source_text module-value ValueRules.source_text
 9321 callee roc-read 465 read 472
@@ -257,14 +257,14 @@
 9515 key roc-read 477 read 485
 9635 object_ roc-binder 489
 9644 key roc-binder 490
-9661 evaluated_1 generated-binder 1643
+9661 evaluated_1 generated-binder 1641
 9677 source_text module-value ValueRules.source_text
 9690 object_ roc-read 489 read 496
-9708 evaluated_2 generated-binder 1644
+9708 evaluated_2 generated-binder 1642
 9724 source_text module-value ValueRules.source_text
 9737 key roc-read 490 read 500
-9748 evaluated_1 generated-read 1643
-9770 evaluated_2 generated-read 1644
+9748 evaluated_1 generated-read 1641
+9770 evaluated_2 generated-read 1642
 9823 callee roc-binder 504
 9844 source_text module-value ValueRules.source_text
 9857 callee roc-read 504 read 511
@@ -278,8 +278,8 @@
 10057 text roc-read 528 read 531
 10098 truth roc-binder 535
 10113 truth roc-read 535 read 537
-10277 list_items_1 generated-binder 1645
-10321 list_items_1 generated-read 1645
+10277 list_items_1 generated-binder 1643
+10321 list_items_1 generated-read 1643
 10466 items roc-binder 566
 10490 shown roc-binder 571
 10510 items roc-read 566 read 574
@@ -295,7 +295,7 @@
 10844 text roc-read 616 read 623
 10858 out roc-var-binder 625 version 625
 10885 i roc-var-binder 627 version 627
-10904 loop_1 generated-binder 1649
+10904 loop_1 generated-binder 1647
 10911 i roc-var-binder 627 version 636
 10913 out roc-var-binder 625 version 636
 10935 i roc-var-read 627 version 636 read 631
@@ -303,8 +303,8 @@
 10977 lead roc-binder 639
 11089 bytes roc-read 620 read 643
 11097 i roc-var-read 627 version 636 read 645
-11109 value generated-binder 1650
-11118 value generated-read 1650
+11109 value generated-binder 1648
+11118 value generated-read 1648
 11200 width roc-binder 650
 11224 lead roc-read 639 read 653
 11279 lead roc-read 639 read 660
@@ -314,16 +314,16 @@
 11551 bytes roc-read 620 read 686
 11566 i roc-var-read 627 version 636 read 690
 11575 width roc-read 650 read 692
-11593 value generated-binder 1651
-11602 value generated-read 1651
+11593 value generated-binder 1649
+11602 value generated-read 1649
 11688 i roc-var-binder 627 version 696
 11703 i roc-var-read 627 version 636 read 699
 11707 width roc-read 650 read 700
-11719 loop_1 generated-read 1649
+11719 loop_1 generated-read 1647
 11727 i roc-var-read 627 version 696
 11731 out roc-var-read 625 version 675
 11748 out roc-var-read 625 version 636 read 701
-11757 loop_1 generated-read 1649
+11757 loop_1 generated-read 1647
 11764 i roc-var-read 627 version 627
 11766 out roc-var-read 625 version 625
 11779 is_truthy module-value ValueRules.is_truthy
@@ -430,14 +430,14 @@
 14761 deciding roc-var-binder 1666 every-version
 14772 ref stdlib Stdlib.ref
 14793 deciding roc-var-read 1666 version 1670 read 1669
-14823 evaluated_1 generated-binder 1656
+14823 evaluated_1 generated-binder 1654
 14849 x roc-read 1651 read 1676
 14854 i roc-var-read 1662 version 1670 read 1678
-14865 evaluated_2 generated-binder 1657
+14865 evaluated_2 generated-binder 1655
 14891 y roc-read 1657 read 1681
 14896 i roc-var-read 1662 version 1670 read 1683
-14904 evaluated_1 generated-read 1656
-14917 evaluated_2 generated-read 1657
+14904 evaluated_1 generated-read 1654
+14917 evaluated_2 generated-read 1655
 14943 left_byte roc-binder 1688
 14959 right_byte roc-binder 1690
 14997 left_byte roc-read 1688 read 1695
@@ -466,8 +466,8 @@
 15753 Inspect.inspect module-value Inspect.inspect
 15770 cells roc-read 1775 read 1791
 15778 subject roc-read 1776 read 1792
-15796 value generated-binder 1659
-15805 value generated-read 1659
+15796 value generated-binder 1657
+15805 value generated-read 1657
 15825 type_of module-value ValueRules.type_of
 15834 cells roc-read 1775 read 1795
 15842 subject roc-read 1776 read 1796
@@ -553,8 +553,8 @@
 18576 place roc-var-read 2045 version 2050 read 2125
 18588 place roc-var-read 2045 version 2050 read 2128
 18619 out roc-var-read 2043 version 2047 read 2132
-18646 value generated-binder 1660
-18655 value generated-read 1660
+18646 value generated-binder 1658
+18655 value generated-read 1658
 18666 unnumbered_why module-value ValueRules.unnumbered_why
 18682 name roc-binder 2142
 18698 site roc-binder 2143
@@ -578,14 +578,14 @@
 19247 truncated roc-read 2182 read 2211
 19278 from_end roc-read 2205 read 2214
 19436 from_end roc-read 2205 read 2224
-19455 value generated-binder 1663
-19464 value generated-read 1663
+19455 value generated-binder 1661
+19464 value generated-read 1661
 19520 truncated roc-read 2182 read 2229
 19545 length roc-read 2171 read 2232
 19568 length roc-read 2171 read 2236
 19702 truncated roc-read 2182 read 2242
-19722 value generated-binder 1664
-19731 value generated-read 1664
+19722 value generated-binder 1662
+19731 value generated-read 1662
 19774 otherwise roc-read 2172 read 2247
 19791 at_index module-value ValueRules.at_index
 19801 subject roc-binder 2262
@@ -668,30 +668,30 @@
 22209 number roc-read 2480 read 2488
 22238 fault_got module-value ValueRules.fault_got
 22249 machine roc-read 2439 read 2493
-22264 evaluated_1 generated-binder 1669
+22264 evaluated_1 generated-binder 1667
 22280 type_of module-value ValueRules.type_of
 22290 machine roc-read 2439 read 2500
 22307 subject roc-read 2441 read 2502
-22325 evaluated_2 generated-binder 1670
+22325 evaluated_2 generated-binder 1668
 22341 line_note module-value ValueRules.line_note
 22352 site roc-read 2442 read 2506
-22391 evaluated_1 generated-read 1669
-22423 evaluated_2 generated-read 1670
+22391 evaluated_1 generated-read 1667
+22423 evaluated_2 generated-read 1668
 22475 subject roc-read 2441 read 2511
 22503 number roc-binder 2515
 22528 machine roc-read 2439 read 2518
 22558 number roc-read 2515 read 2522
 22585 fault_got module-value ValueRules.fault_got
 22596 machine roc-read 2439 read 2527
-22611 evaluated_1 generated-binder 1671
+22611 evaluated_1 generated-binder 1669
 22627 type_of module-value ValueRules.type_of
 22637 machine roc-read 2439 read 2534
 22654 subject roc-read 2441 read 2536
-22672 evaluated_2 generated-binder 1672
+22672 evaluated_2 generated-binder 1670
 22688 line_note module-value ValueRules.line_note
 22699 site roc-read 2442 read 2540
-22738 evaluated_1 generated-read 1671
-22770 evaluated_2 generated-read 1672
+22738 evaluated_1 generated-read 1669
+22770 evaluated_2 generated-read 1670
 22825 subject roc-read 2441 read 2545
 22853 number roc-binder 2549
 22878 machine roc-read 2439 read 2552
@@ -727,16 +727,16 @@
 23540 left roc-read 3179 read 3229
 23553 is_texty roc-read 3207 read 3231
 23563 right roc-read 3180 read 3232
-23597 evaluated_1 generated-binder 1708
+23597 evaluated_1 generated-binder 1706
 23612 added_text module-value ValueRules.added_text
 23625 machine roc-read 3178 read 3241
 23642 left roc-read 3179 read 3243
-23656 evaluated_2 generated-binder 1709
+23656 evaluated_2 generated-binder 1707
 23671 added_text module-value ValueRules.added_text
 23684 machine roc-read 3178 read 3248
 23701 right roc-read 3180 read 3250
-23713 evaluated_1 generated-read 1708
-23726 evaluated_2 generated-read 1709
+23713 evaluated_1 generated-read 1706
+23726 evaluated_2 generated-read 1707
 23752 x roc-binder 3255
 23760 y roc-binder 3257
 23781 machine roc-read 3178 read 3260
@@ -756,20 +756,20 @@
 24032 site roc-read 3181 read 3300
 24063 fault_got module-value ValueRules.fault_got
 24074 machine roc-read 3178 read 3306
-24089 evaluated_1 generated-binder 1710
+24089 evaluated_1 generated-binder 1708
 24105 type_of module-value ValueRules.type_of
 24115 machine roc-read 3178 read 3313
 24132 left roc-read 3179 read 3315
-24147 evaluated_2 generated-binder 1711
+24147 evaluated_2 generated-binder 1709
 24163 type_of module-value ValueRules.type_of
 24173 machine roc-read 3178 read 3321
 24190 right roc-read 3180 read 3323
-24206 evaluated_3 generated-binder 1712
+24206 evaluated_3 generated-binder 1710
 24222 line_note module-value ValueRules.line_note
 24233 site roc-read 3181 read 3327
-24272 evaluated_1 generated-read 1710
-24298 evaluated_2 generated-read 1711
-24330 evaluated_3 generated-read 1712
+24272 evaluated_1 generated-read 1708
+24298 evaluated_2 generated-read 1709
+24330 evaluated_3 generated-read 1710
 24363 power module-value ValueRules.power
 24370 x roc-binder 3133
 24382 y roc-binder 3134
@@ -830,57 +830,57 @@
 26001 x roc-read 2775 read 2864
 26005 y roc-read 2776 read 2865
 26041 signed_word module-value ValueRules.signed_word
-26059 evaluated_1 generated-binder 1691
+26059 evaluated_1 generated-binder 1689
 26074 word_of module-value ValueRules.word_of
 26083 x roc-read 2775 read 2874
-26094 evaluated_2 generated-binder 1692
+26094 evaluated_2 generated-binder 1690
 26109 word_of module-value ValueRules.word_of
 26118 y roc-read 2776 read 2877
-26143 evaluated_1 generated-read 1691
-26157 evaluated_2 generated-read 1692
+26143 evaluated_1 generated-read 1689
+26157 evaluated_2 generated-read 1690
 26204 signed_word module-value ValueRules.signed_word
-26222 evaluated_1 generated-binder 1693
+26222 evaluated_1 generated-binder 1691
 26237 word_of module-value ValueRules.word_of
 26246 x roc-read 2775 read 2886
-26257 evaluated_2 generated-binder 1694
+26257 evaluated_2 generated-binder 1692
 26272 word_of module-value ValueRules.word_of
 26281 y roc-read 2776 read 2889
-26305 evaluated_1 generated-read 1693
-26319 evaluated_2 generated-read 1694
+26305 evaluated_1 generated-read 1691
+26319 evaluated_2 generated-read 1692
 26376 signed_word module-value ValueRules.signed_word
-26394 evaluated_1 generated-binder 1695
+26394 evaluated_1 generated-binder 1693
 26409 word_of module-value ValueRules.word_of
 26418 x roc-read 2775 read 2898
-26429 evaluated_2 generated-binder 1696
+26429 evaluated_2 generated-binder 1694
 26444 word_of module-value ValueRules.word_of
 26453 y roc-read 2776 read 2901
-26478 evaluated_1 generated-read 1695
-26492 evaluated_2 generated-read 1696
+26478 evaluated_1 generated-read 1693
+26492 evaluated_2 generated-read 1694
 26543 signed_word module-value ValueRules.signed_word
-26561 evaluated_1 generated-binder 1697
+26561 evaluated_1 generated-binder 1695
 26576 word_of module-value ValueRules.word_of
 26585 x roc-read 2775 read 2910
-26596 evaluated_2 generated-binder 1698
+26596 evaluated_2 generated-binder 1696
 26611 shift_count module-value ValueRules.shift_count
 26624 y roc-read 2776 read 2914
-26646 evaluated_1 generated-read 1697
-26660 evaluated_2 generated-read 1698
-26742 evaluated_1 generated-binder 1699
+26646 evaluated_1 generated-read 1695
+26660 evaluated_2 generated-read 1696
+26742 evaluated_1 generated-binder 1697
 26775 word_of module-value ValueRules.word_of
 26784 x roc-read 2775 read 2927
-26797 evaluated_2 generated-binder 1700
+26797 evaluated_2 generated-binder 1698
 26812 shift_count module-value ValueRules.shift_count
 26825 y roc-read 2776 read 2932
-26847 evaluated_1 generated-read 1699
-26861 evaluated_2 generated-read 1700
-26953 evaluated_1 generated-binder 1701
+26847 evaluated_1 generated-read 1697
+26861 evaluated_2 generated-read 1698
+26953 evaluated_1 generated-binder 1699
 26968 word_of module-value ValueRules.word_of
 26977 x roc-read 2775 read 2944
-26988 evaluated_2 generated-binder 1702
+26988 evaluated_2 generated-binder 1700
 27003 shift_count module-value ValueRules.shift_count
 27016 y roc-read 2776 read 2948
-27041 evaluated_1 generated-read 1701
-27055 evaluated_2 generated-read 1702
+27041 evaluated_1 generated-read 1699
+27055 evaluated_2 generated-read 1700
 27140 binary module-value ValueRules.binary
 27148 machine roc-binder 2598
 27168 operator roc-binder 2599
@@ -936,20 +936,20 @@
 28485 site roc-read 2602 read 2735
 28508 fault_got module-value ValueRules.fault_got
 28519 machine roc-read 2598 read 2741
-28534 evaluated_1 generated-binder 1676
+28534 evaluated_1 generated-binder 1674
 28550 type_of module-value ValueRules.type_of
 28560 machine roc-read 2598 read 2748
 28577 left roc-read 2600 read 2750
-28592 evaluated_2 generated-binder 1677
+28592 evaluated_2 generated-binder 1675
 28608 type_of module-value ValueRules.type_of
 28618 machine roc-read 2598 read 2756
 28635 right roc-read 2601 read 2758
-28651 evaluated_3 generated-binder 1678
+28651 evaluated_3 generated-binder 1676
 28667 line_note module-value ValueRules.line_note
 28678 site roc-read 2602 read 2762
-28725 evaluated_1 generated-read 1676
-28751 evaluated_2 generated-read 1677
-28783 evaluated_3 generated-read 1678
+28725 evaluated_1 generated-read 1674
+28751 evaluated_2 generated-read 1675
+28783 evaluated_3 generated-read 1676
 28808 kind_of module-value ValueRules.kind_of
 28817 cells roc-binder 4523
 28845 id roc-binder 4524
@@ -1065,8 +1065,8 @@
 32815 byte roc-binder 4351
 32838 machine roc-read 4317 read 4354
 32994 byte roc-read 4351 read 4362
-33012 value generated-binder 1720
-33021 value generated-read 1720
+33012 value generated-binder 1718
+33021 value generated-read 1718
 33143 machine roc-read 4317 read 4371
 33197 collection_name module-value ValueRules.collection_name
 33214 collection roc-binder 4610
@@ -1137,8 +1137,8 @@
 35281 machine roc-read 3694 read 3809
 35403 items roc-read 3774 read 3814
 35411 position roc-read 3806 read 3816
-35430 value generated-binder 1716
-35439 value generated-read 1716
+35430 value generated-binder 1714
+35439 value generated-read 1714
 35517 fault_got module-value ValueRules.fault_got
 35528 machine roc-read 3694 read 3823
 35578 key roc-read 3696 read 3826
@@ -1254,16 +1254,16 @@
 38471 site roc-read 3697 read 4141
 38488 fault_got module-value ValueRules.fault_got
 38499 machine roc-read 3694 read 4146
-38514 evaluated_2 generated-binder 1717
+38514 evaluated_2 generated-binder 1715
 38530 type_of module-value ValueRules.type_of
 38540 machine roc-read 3694 read 4155
 38557 object_ roc-read 3695 read 4157
-38575 evaluated_3 generated-binder 1718
+38575 evaluated_3 generated-binder 1716
 38591 line_note module-value ValueRules.line_note
 38602 site roc-read 3697 read 4161
 38647 key roc-read 3696 read 4149
-38666 evaluated_2 generated-read 1717
-38680 evaluated_3 generated-read 1718
+38666 evaluated_2 generated-read 1715
+38680 evaluated_3 generated-read 1716
 38703 property_by_value module-value ValueRules.property_by_value
 38722 machine roc-binder 4464
 38823 object_ roc-binder 4465
@@ -1300,8 +1300,8 @@
 39471 machine roc-read 4385 read 4416
 39594 items roc-read 4413 read 4421
 39602 position roc-read 4401 read 4423
-39621 value generated-binder 1722
-39630 value generated-read 1722
+39621 value generated-binder 1720
+39630 value generated-read 1720
 39684 property_by_value module-value ValueRules.property_by_value
 39703 machine roc-read 4385 read 4429
 39713 object_ roc-read 4386 read 4430
@@ -1398,12 +1398,12 @@
 41935 site roc-read 4638 read 4852
 41956 fault_got module-value ValueRules.fault_got
 41967 machine roc-read 4634 read 4857
-41982 evaluated_1 generated-binder 1725
+41982 evaluated_1 generated-binder 1723
 41998 type_of module-value ValueRules.type_of
 42008 machine roc-read 4634 read 4864
 42025 object_ roc-read 4635 read 4866
-42043 evaluated_2 generated-binder 1726
+42043 evaluated_2 generated-binder 1724
 42059 line_note module-value ValueRules.line_note
 42070 site roc-read 4638 read 4870
-42124 evaluated_1 generated-read 1725
-42138 evaluated_2 generated-read 1726
+42124 evaluated_1 generated-read 1723
+42138 evaluated_2 generated-read 1724

@@ -22,7 +22,7 @@
 1667 cut roc-read 67 read 80
 1690 before roc-var-binder 82 version 82
 1700 start roc-read 71 read 83
-1718 loop_1 generated-binder 1111
+1718 loop_1 generated-binder 1109
 1725 before roc-var-binder 82 version 95
 1752 before roc-var-read 82 version 95 read 87
 1771 is_space_at module-value Edits.is_space_at
@@ -30,18 +30,18 @@
 1884 before roc-var-read 82 version 95 read 93
 1917 before roc-var-binder 82 version 97
 2020 before roc-var-read 82 version 95 read 100
-2037 loop_1 generated-read 1111
+2037 loop_1 generated-read 1109
 2045 before roc-var-read 82 version 97
 2069 after roc-var-binder 102 version 102
 2078 end_ roc-read 77 read 103
-2095 loop_2 generated-binder 1112
+2095 loop_2 generated-binder 1110
 2102 after roc-var-binder 102 version 109
 2115 is_space_at module-value Edits.is_space_at
 2128 src roc-read 66 read 107
 2134 after roc-var-read 102 version 109 read 108
 2158 after roc-var-binder 102 version 111
 2177 after roc-var-read 102 version 109 read 114
-2193 loop_2 generated-read 1112
+2193 loop_2 generated-read 1110
 2201 after roc-var-read 102 version 111
 2224 starts_line roc-binder 117
 2252 before roc-var-read 82 version 95 read 120
@@ -61,9 +61,9 @@
 2737 end_ roc-read 77 read 179
 2794 start roc-read 71 read 187
 2808 after roc-var-read 102 version 109 read 189
-2848 loop_2 generated-read 1112
+2848 loop_2 generated-read 1110
 2855 after roc-var-read 102 version 102
-2866 loop_1 generated-read 1111
+2866 loop_1 generated-read 1109
 2873 before roc-var-read 82 version 82
 2889 order_of module-value Edits.order_of
 2899 left roc-binder 252
@@ -142,10 +142,10 @@
 5697 src roc-read 389 read 548
 5706 at roc-var-read 427 version 429 read 550
 5831 out roc-var-read 425 version 532 read 556
-5845 value generated-binder 1114
-5854 value generated-read 1114
-5964 value generated-binder 1115
-5973 value generated-read 1115
+5845 value generated-binder 1112
+5854 value generated-read 1112
+5964 value generated-binder 1113
+5973 value generated-read 1113
 5984 blank_additions module-value Edits.blank_additions
 6001 src roc-binder 580
 6021 edits roc-binder 581
@@ -168,14 +168,14 @@
 6619 out roc-var-read 584 version 623 read 637
 6732 out roc-var-read 584 version 623 read 642
 6739 at roc-var-read 611 version 623 read 644
-6767 value generated-binder 1118
-6776 value generated-read 1118
+6767 value generated-binder 1116
+6776 value generated-read 1116
 6880 at roc-var-read 611 version 623 read 649
 6898 at roc-var-read 611 version 623 read 652
 6934 whole roc-binder 655
 7121 out roc-var-read 584 version 586 read 663
-7135 value generated-binder 1119
-7144 value generated-read 1119
+7135 value generated-binder 1117
+7144 value generated-read 1117
 7176 whole roc-read 655 read 665
-7207 value generated-binder 1120
-7216 value generated-read 1120
+7207 value generated-binder 1118
+7216 value generated-read 1118

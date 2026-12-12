@@ -1,9 +1,9 @@
 8305 or_fault module-value Compile.or_fault
-8328 value generated-binder 1907
-8337 value generated-read 1907
-8351 error generated-binder 1908
+8328 value generated-binder 1905
+8337 value generated-read 1905
+8351 error generated-binder 1906
 8360 raise stdlib Stdlib.raise
-8373 error generated-read 1908
+8373 error generated-read 1906
 8385 compiled module-value Compile.compiled
 8395 state roc-binder 458
 8411 ops roc-binder 459
@@ -17,8 +17,8 @@
 8611 declared roc-binder 1339
 8728 state roc-read 1331 read 1345
 8752 scope roc-read 1334 read 1348
-8768 value generated-binder 1851
-8777 value generated-read 1851
+8768 value generated-binder 1849
+8777 value generated-read 1849
 8880 declared roc-read 1339 read 1356
 8906 level roc-read 1333 read 1358
 8946 declared roc-read 1339 read 1366
@@ -29,8 +29,8 @@
 9282 function_ roc-binder 1388
 9400 state roc-read 1331 read 1394
 9419 level roc-read 1333 read 1397
-9435 value generated-binder 1852
-9444 value generated-read 1852
+9435 value generated-binder 1850
+9444 value generated-read 1850
 9558 function_ roc-read 1388 read 1406
 9585 c roc-binder 1411
 9605 c roc-read 1411 read 1416
@@ -50,8 +50,8 @@
 10149 known roc-binder 1461
 10263 outer roc-read 1445 read 1467
 10282 level roc-read 1333 read 1470
-10298 value generated-binder 1853
-10307 value generated-read 1853
+10298 value generated-binder 1851
+10307 value generated-read 1851
 10398 slot roc-binder 1475
 10406 known roc-read 1461 read 1478
 10426 capture roc-binder 1481
@@ -71,8 +71,8 @@
 10911 outer roc-read 1445 read 1541
 10930 level roc-read 1333 read 1544
 10938 grown roc-read 1492 read 1545
-10954 value generated-binder 1854
-10963 value generated-read 1854
+10954 value generated-binder 1852
+10963 value generated-read 1852
 11066 slot roc-read 1475 read 1550
 11122 reached_of module-value Compile.reached_of
 11134 state roc-binder 1147
@@ -86,18 +86,18 @@
 11628 scope roc-binder 1173
 11742 state roc-read 1147 read 1179
 11766 at roc-read 1160 read 1182
-11779 value generated-binder 1843
-11788 value generated-read 1843
+11779 value generated-binder 1841
+11788 value generated-read 1841
 11900 place roc-binder 1187
 12014 scope roc-read 1173 read 1193
 12030 index roc-read 1156 read 1196
-12046 value generated-binder 1844
-12055 value generated-read 1844
+12046 value generated-binder 1842
+12055 value generated-read 1842
 12154 kind roc-binder 1201
 12267 scope roc-read 1173 read 1207
 12290 index roc-read 1156 read 1210
-12306 value generated-binder 1845
-12315 value generated-read 1845
+12306 value generated-binder 1843
+12315 value generated-read 1843
 12414 level roc-binder 1215
 12530 state roc-read 1147 read 1221
 12575 scope roc-read 1173 read 1229
@@ -105,8 +105,8 @@
 12622 ready roc-binder 1235
 12736 scope roc-read 1173 read 1241
 12751 index roc-read 1156 read 1244
-12767 value generated-binder 1846
-12776 value generated-read 1846
+12767 value generated-binder 1844
+12776 value generated-read 1844
 12882 state roc-read 1147 read 1250
 12914 place roc-read 1187 read 1256
 12928 kind roc-read 1201 read 1258
@@ -150,15 +150,15 @@
 14821 state roc-read 709 read 733
 14840 level roc-read 714 read 736
 14848 change roc-read 710 read 737
-14865 value generated-binder 1826
-14874 value generated-read 1826
+14865 value generated-binder 1824
+14874 value generated-read 1824
 15042 entered_scope module-value Compile.entered_scope
 15057 state roc-binder 750
 15073 layout roc-binder 751
 15195 function_ roc-binder 755
 15314 state roc-read 750 read 761
-15341 value generated-binder 1830
-15350 value generated-read 1830
+15341 value generated-binder 1828
+15350 value generated-read 1828
 15445 first roc-binder 768
 15454 function_ roc-read 755 read 771
 15478 count roc-binder 774
@@ -201,17 +201,17 @@
 16405 f roc-read 897 read 913
 16416 entries roc-read 822 read 915
 16451 scope roc-binder 917
-16464 evaluated_1 generated-binder 1831
+16464 evaluated_1 generated-binder 1829
 16586 grown roc-read 891 read 925
-16618 evaluated_4 generated-binder 1832
+16618 evaluated_4 generated-binder 1830
 16678 count roc-read 774 read 944
 16695 index roc-binder 948
 16716 index roc-read 948 read 950
 16725 layout roc-read 751 read 953
-16763 evaluated_1 generated-read 1831
+16763 evaluated_1 generated-read 1829
 16785 places roc-read 801 read 930
 16802 layout roc-read 751 read 934
-16834 evaluated_4 generated-read 1832
+16834 evaluated_4 generated-read 1830
 16876 grown roc-read 891 read 959
 16913 grown roc-read 891 read 965
 16937 scope roc-read 917 read 968
@@ -230,8 +230,8 @@
 17426 form roc-binder 552
 17542 function_ roc-binder 556
 17661 state roc-read 548 read 562
-17688 value generated-binder 1822
-17697 value generated-read 1822
+17688 value generated-binder 1820
+17697 value generated-read 1820
 17798 finished_ops module-value Compile.finished_ops
 17812 ops roc-read 550 read 572
 17833 function_ roc-read 556 read 576
@@ -269,8 +269,8 @@
 18874 name roc-binder 669
 18987 kinds roc-read 661 read 673
 18995 name roc-read 669 read 675
-19010 value generated-binder 1824
-19019 value generated-read 1824
+19010 value generated-binder 1822
+19019 value generated-read 1822
 19068 no_function_yet module-value Compile.no_function_yet
 19204 is_plain_local module-value Compile.is_plain_local
 19220 reached roc-binder 8570
@@ -528,17 +528,17 @@
 28300 scope roc-read 1089 read 1092
 28426 scope roc-read 1089 read 1099
 28441 index roc-read 1059 read 1102
-28464 value generated-binder 1837
-28473 value generated-read 1837
-28587 value generated-binder 1838
-28596 value generated-read 1838
+28464 value generated-binder 1835
+28473 value generated-read 1835
+28587 value generated-binder 1836
+28596 value generated-read 1836
 28688 with_hidden_slots module-value Compile.with_hidden_slots
 28707 state roc-binder 1005
 28723 count roc-binder 1006
 28857 function_ roc-binder 1010
 28976 state roc-read 1005 read 1016
-29003 value generated-binder 1834
-29012 value generated-read 1834
+29003 value generated-binder 1832
+29012 value generated-read 1832
 29119 with_function module-value Compile.with_function
 29134 state roc-read 1005 read 1026
 29147 f roc-binder 1029
@@ -740,16 +740,16 @@
 35800 definition roc-read 5756 read 5958
 35955 function_ roc-binder 5961
 36075 done_ roc-read 5916 read 5967
-36102 value generated-binder 1898
-36111 value generated-read 1898
-36220 evaluated_2 generated-binder 1899
+36102 value generated-binder 1896
+36111 value generated-read 1896
+36220 evaluated_2 generated-binder 1897
 36253 done_ roc-read 5916 read 5992
-36283 evaluated_3 generated-binder 1900
+36283 evaluated_3 generated-binder 1898
 36316 done_ roc-read 5916 read 6001
 36374 done_ roc-read 5916 read 5983
 36389 code roc-read 5922 read 5986
-36409 evaluated_2 generated-read 1899
-36431 evaluated_3 generated-read 1900
+36409 evaluated_2 generated-read 1897
+36431 evaluated_3 generated-read 1898
 36458 state roc-read 5751 read 6008
 36486 state roc-read 5751 read 6013
 36570 done_ roc-read 5916 read 6024
@@ -848,8 +848,8 @@
 39539 places roc-binder 6295
 39561 first roc-binder 6299
 39677 texts roc-read 6293 read 6303
-39693 value generated-binder 1904
-39702 value generated-read 1904
+39693 value generated-binder 1902
+39702 value generated-read 1902
 39832 state' roc-var-binder 6308 every-version
 39841 ref stdlib Stdlib.ref
 39846 state roc-read 6231 read 6309
@@ -869,13 +869,13 @@
 40158 piece roc-binder 6338
 40272 texts roc-read 6293 read 6342
 40281 i roc-var-read 6317 version 6322 read 6344
-40293 value generated-binder 1905
-40302 value generated-read 1905
+40293 value generated-binder 1903
+40302 value generated-read 1903
 40513 at roc-binder 6349
 40624 places roc-read 6295 read 6353
 40730 i roc-var-read 6317 version 6322 read 6356
-40748 value generated-binder 1906
-40757 value generated-read 1906
+40748 value generated-binder 1904
+40757 value generated-read 1904
 40828 ops' roc-var-read 6310 version 6322 read 6361
 41029 ops' roc-var-read 6310 version 6322 read 6367
 41037 done_ roc-read 6325 read 6370
@@ -2177,8 +2177,8 @@
 78572 breakable roc-binder 3082
 78690 state roc-read 3065 read 3088
 78710 target roc-read 3072 read 3091
-78727 value generated-binder 1864
-78736 value generated-read 1864
+78727 value generated-binder 1862
+78736 value generated-read 1862
 78831 left roc-binder 3096
 78839 tries_left module-value Compile.tries_left
 78851 state roc-read 3065 read 3100
@@ -2203,7 +2203,7 @@
 79222 ref stdlib Stdlib.ref
 79247 at roc-var-binder 1911 version 1911
 79265 tries roc-read 1902 read 1914
-79285 loop_1 generated-binder 1859
+79285 loop_1 generated-binder 1857
 79292 at roc-var-binder 1911 version 1920
 79313 at roc-var-read 1911 version 1920 read 1918
 79318 down_to roc-read 1898 read 1919
@@ -2212,8 +2212,8 @@
 79460 region roc-binder 1928
 79574 tries roc-read 1902 read 1932
 79582 at roc-var-read 1911 version 1922 read 1934
-79595 value generated-binder 1860
-79604 value generated-read 1860
+79595 value generated-binder 1858
+79604 value generated-read 1858
 79689 leave roc-binder 1939
 79705 region roc-read 1928 read 1943
 79813 ops roc-var-read 1909 version 1920 read 1955
@@ -2225,15 +2225,15 @@
 79926 state' roc-var-read 1907 version 1920 read 1976
 80034 done_ roc-binder 1979
 80043 block module-value Compile.block
-80055 evaluated_2 generated-binder 1861
+80055 evaluated_2 generated-binder 1859
 80088 tries roc-read 1902 read 1989
 80096 at roc-var-read 1911 version 1922 read 1991
-80108 evaluated_3 generated-binder 1862
+80108 evaluated_3 generated-binder 1860
 80141 scopes roc-read 1973 read 1995
 80151 region roc-read 1928 read 1999
 80189 state' roc-var-read 1907 version 1920 read 1985
-80210 evaluated_2 generated-read 1861
-80232 evaluated_3 generated-read 1862
+80210 evaluated_2 generated-read 1859
+80232 evaluated_3 generated-read 1860
 80258 final_block roc-read 1969 read 2001
 80275 state' roc-var-read 1907 version 1920 read 2002
 80290 done_ roc-read 1979 read 2008
@@ -2242,12 +2242,12 @@
 80363 ops roc-var-read 1909 version 1955 read 2014
 80386 ops roc-var-read 1909 version 1955 read 2018
 80393 done_ roc-read 1979 read 2021
-80444 loop_1 generated-read 1859
+80444 loop_1 generated-read 1857
 80452 at roc-var-read 1911 version 1922
 80469 compiled module-value Compile.compiled
 80480 state' roc-var-read 1907 version 1920 read 2028
 80490 ops roc-var-read 1909 version 1920 read 2029
-80501 loop_1 generated-read 1859
+80501 loop_1 generated-read 1857
 80508 at roc-var-read 1911 version 1911
 80580 for_loop module-value Compile.for_loop
 80590 state roc-binder 3342
@@ -2292,8 +2292,8 @@
 81967 body_done roc-read 3455 read 3474
 82018 scope roc-binder 3477
 82134 passed roc-read 3465 read 3483
-82185 value generated-binder 1870
-82194 value generated-read 1870
+82185 value generated-binder 1868
+82194 value generated-read 1868
 82280 copies roc-binder 3491
 82307 scope roc-read 3477 read 3496
 82328 place roc-binder 3501
@@ -2397,16 +2397,16 @@
 85762 total roc-binder 3907
 85808 pass roc-read 3889 read 3913
 85830 start roc-binder 3917
-85843 evaluated_1 generated-binder 1873
+85843 evaluated_1 generated-binder 1871
 85907 hidden roc-read 3756 read 3927
 85945 pass roc-read 3889 read 3932
-85972 evaluated_2 generated-binder 1874
+85972 evaluated_2 generated-binder 1872
 85987 resolved module-value Compile.resolved
 85997 pass roc-read 3889 read 3937
 86022 total roc-read 3907 read 3942
 86055 target roc-read 3863 read 3948
-86082 evaluated_1 generated-read 1873
-86096 evaluated_2 generated-read 1874
+86082 evaluated_1 generated-read 1871
+86096 evaluated_2 generated-read 1872
 86115 compiled module-value Compile.compiled
 86126 left_scope module-value Compile.left_scope
 86139 breakable_left module-value Compile.breakable_left
@@ -2523,8 +2523,8 @@
 89528 tests_length roc-read 4826 read 4911
 89648 body_starts roc-read 4834 read 4916
 89663 index' roc-var-read 4883 version 4888 read 4918
-89680 value generated-binder 1893
-89689 value generated-read 1893
+89680 value generated-binder 1891
+89689 value generated-read 1891
 89775 test_ops' roc-var-read 4877 version 4888 read 4922
 90074 test_ops' roc-var-read 4877 version 4888 read 4930
 90128 held roc-read 4612 read 4936
@@ -2534,8 +2534,8 @@
 90316 default roc-var-read 4881 version 4888 read 4950
 90438 body_starts roc-read 4834 read 4957
 90453 index' roc-var-read 4883 version 4888 read 4959
-90470 value generated-binder 1894
-90479 value generated-read 1894
+90470 value generated-binder 1892
+90479 value generated-read 1892
 90572 index' roc-var-read 4883 version 4888 read 4963
 90585 index' roc-var-read 4883 version 4888 read 4966
 90614 otherwise roc-binder 4969
@@ -2642,26 +2642,26 @@
 93740 on_throw roc-read 4219 read 4232
 93769 final_block roc-read 4205 read 4234
 93790 thrown roc-binder 4236
-93819 evaluated_1 generated-binder 1887
-93838 evaluated_1 generated-binder 1885
+93819 evaluated_1 generated-binder 1885
+93838 evaluated_1 generated-binder 1883
 93883 ops_of module-value Compile.ops_of
-93896 evaluated_1 generated-binder 1883
+93896 evaluated_1 generated-binder 1881
 93941 held roc-read 4213 read 4253
-93960 evaluated_2 generated-binder 1884
+93960 evaluated_2 generated-binder 1882
 94005 held roc-read 4213 read 4258
-94037 evaluated_1 generated-read 1883
-94050 evaluated_2 generated-read 1884
+94037 evaluated_1 generated-read 1881
+94050 evaluated_2 generated-read 1882
 94083 held roc-read 4213 read 4262
 94098 on_throw roc-read 4219 read 4265
 94152 held roc-read 4213 read 4272
-94168 evaluated_2 generated-binder 1886
+94168 evaluated_2 generated-binder 1884
 94218 held roc-read 4213 read 4279
-94249 evaluated_1 generated-read 1885
-94263 evaluated_2 generated-read 1886
-94285 evaluated_2 generated-binder 1888
+94249 evaluated_1 generated-read 1883
+94263 evaluated_2 generated-read 1884
+94285 evaluated_2 generated-binder 1886
 94335 held roc-read 4213 read 4287
-94366 evaluated_1 generated-read 1887
-94380 evaluated_2 generated-read 1888
+94366 evaluated_1 generated-read 1885
+94380 evaluated_2 generated-read 1886
 94428 a roc-binder 4294
 94433 tried_done roc-read 4023 read 4297
 94467 caught_ops roc-binder 4300
@@ -2675,15 +2675,15 @@
 94924 first_kind roc-binder 4354
 94944 caught roc-read 4054 read 4356
 95035 tried_ops roc-binder 4366
-95052 evaluated_1 generated-binder 1889
+95052 evaluated_1 generated-binder 1887
 95172 a roc-read 4294 read 4383
 95190 first_kind roc-read 4354 read 4387
 95210 a roc-read 4294 read 4388
-95249 evaluated_2 generated-binder 1890
+95249 evaluated_2 generated-binder 1888
 95305 caught_ops roc-read 4300 read 4401
 95332 thrown roc-read 4236 read 4405
-95363 evaluated_1 generated-read 1889
-95377 evaluated_2 generated-read 1890
+95363 evaluated_1 generated-read 1887
+95377 evaluated_2 generated-read 1888
 95399 ops roc-binder 4408
 95450 tried_ops roc-read 4366 read 4415
 95462 caught_ops roc-read 4300 read 4416
@@ -2753,17 +2753,17 @@
 97393 total roc-binder 3216
 97434 t roc-read 3189 read 3220
 97444 b roc-read 3198 read 3222
-97477 evaluated_1 generated-binder 1867
+97477 evaluated_1 generated-binder 1865
 97507 tested roc-read 3159 read 3232
 97571 b roc-read 3198 read 3240
-97590 evaluated_2 generated-binder 1868
+97590 evaluated_2 generated-binder 1866
 97605 resolved module-value Compile.resolved
 97616 passed roc-read 3182 read 3246
 97660 t roc-read 3189 read 3251
 97676 total roc-read 3216 read 3254
 97709 target roc-read 3169 read 3260
-97736 evaluated_1 generated-read 1867
-97750 evaluated_2 generated-read 1868
+97736 evaluated_1 generated-read 1865
+97750 evaluated_2 generated-read 1866
 97786 total roc-read 3216 read 3266
 97843 total roc-binder 3272
 97873 b roc-read 3198 read 3275
@@ -2802,12 +2802,12 @@
 99058 index roc-binder 104
 99079 scope roc-binder 108
 99194 entered roc-read 63 read 114
-99246 value generated-binder 1817
-99255 value generated-read 1817
+99246 value generated-binder 1815
+99255 value generated-read 1815
 99459 scope roc-read 108 read 128
 99475 index roc-read 104 read 131
-99491 value generated-binder 1818
-99500 value generated-read 1818
+99491 value generated-binder 1816
+99500 value generated-read 1816
 99638 body roc-binder 140
 99646 block_body module-value Compile.block_body
 99659 entered roc-read 63 read 146
@@ -2820,7 +2820,7 @@
 99987 code roc-read 153 read 190
 100016 body roc-read 140 read 196
 100057 frame roc-read 88 read 201
-100095 value generated-binder 1819
-100107 value generated-read 1819
-100131 error generated-binder 1820
-100146 error generated-read 1820
+100095 value generated-binder 1817
+100107 value generated-read 1817
+100131 error generated-binder 1818
+100146 error generated-read 1818

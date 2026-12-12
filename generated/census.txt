@@ -1,6 +1,6 @@
 # The shape census of this run's layers (transpiler/census.ml), ranked;
 # written by scripts/transpile.shale. For the improvement lane.
-168 findings
+172 findings
 3	duplicate-shape	Ast.parameter_binding_patterned and Compile.parameters_bound_patterns: the same record
 3	duplicate-shape	Heap.held_standing and CollectionRules.entry_of_result: the same record
 3	duplicate-shape	KavaOwnershipNames.name_assigned_argument and Compile.name_read_argument: the same record
@@ -27,11 +27,12 @@
 2	same-types-other-names	Heap.Property and ValueRules.ConversionAsked
 2	same-types-other-names	Heap.Property and BuiltinRules.globals_name_value
 2	same-types-other-names	Heap.Allocated and Collector.Swept
-2	same-types-other-names	Canvas.Collection and KavaState.LoopBody
-2	same-types-other-names	Canvas.Collection and Compile.capture_slot_argument
+2	same-types-other-names	Canvas.Sweep and KavaState.LoopBody
+2	same-types-other-names	Canvas.Sweep and Compile.capture_slot_argument
 2	same-types-other-names	Canvas.Given and BuiltinRules.globals_result
 2	same-types-other-names	Canvas.run_limits_argument and KavaState.Stretch
 2	same-types-other-names	Canvas.run_limits_argument and KavaOwnershipTypes.Variable
+2	same-types-other-names	Canvas.run_limits_argument and StringRules.sliced_text_argument
 2	same-types-other-names	Canvas.run_limits_argument and Lexer.TokenPlace
 2	same-types-other-names	Canvas.numbers_given_argument and Canvas.color_at_argument
 2	same-types-other-names	Canvas.numbers_given_argument and Inspect.Formatted
@@ -66,6 +67,7 @@
 2	same-types-other-names	KavaChecks.Old and Parser.Closing
 2	same-types-other-names	KavaChecks.Failure and KavaChecks.handed_over_argument
 2	same-types-other-names	KavaState.Stretch and KavaOwnershipTypes.Variable
+2	same-types-other-names	KavaState.Stretch and StringRules.sliced_text_argument
 2	same-types-other-names	KavaState.Stretch and Lexer.TokenPlace
 2	same-types-other-names	KavaState.LoopBody and Compile.capture_slot_argument
 2	same-types-other-names	KavaState.state_carried and KavaState.state_drafted
@@ -74,6 +76,7 @@
 2	same-types-other-names	KavaState.state_functions and Lexer.Fault
 2	same-types-other-names	KavaState.state_drafted and KavaReaderGrammar.declared_field_argument
 2	same-types-other-names	KavaState.state_typed_names and KavaTypingAliases.Written
+2	same-types-other-names	KavaOwnershipTypes.Variable and StringRules.sliced_text_argument
 2	same-types-other-names	KavaOwnershipTypes.Variable and Lexer.TokenPlace
 2	same-types-other-names	KavaOwnershipHolds.change_met_argument and ClassDesugaring.MemberRead
 2	same-types-other-names	KavaOwnershipHolds.visiting_of_argument and KavaOwnershipHandlings.parameter_of_argument
@@ -88,6 +91,7 @@
 2	same-types-other-names	Compile.with_hidden_slots_result and Compile.breakable_entered_result
 2	same-types-other-names	Compile.name_write_argument and Parser.template_rest_argument
 2	same-types-other-names	Machine.Placed and Machine.collected_result
+2	same-types-other-names	StringRules.sliced_text_argument and Lexer.TokenPlace
 2	loose-fields	Ast.PropertyPattern holds Ast.Parameter's fields (default, pattern) flat
 2	loose-fields	Ast.FunctionDefinition holds Compile.name_write_argument's fields (at, name) flat
 2	loose-fields	Ast.FunctionDefinition holds Parser.Parameters's fields (binding, names) flat

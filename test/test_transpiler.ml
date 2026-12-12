@@ -434,6 +434,10 @@ let () =
   check "and a != b on Bool its negation" (divided Not_equal "Bool" = "not (Bool.equal (a) (b))");
   check "a == b on List(U8) is Rlist.equal by U8.is_eq" (divided Equal "List(U8)" = "((Rlist.equal ~eq:U8.is_eq) (a) (b))");
   check "and a != b on List(U8) its negation" (divided Not_equal "List(U8)" = "not ((Rlist.equal ~eq:U8.is_eq) (a) (b))");
+  check "near miss: a == b on List(F32) is refused (F32 has methods, no is_eq)"
+    (let environment = environment ~types:[ (9, "List(F32)"); (10, "List(F32)") ] () in
+     ignore (Translate.expression environment (node (Binary { operator = Equal; left = node ~line:9 (Variable { qualifier = None; base = "a" }); right = node ~line:10 (Variable { qualifier = None; base = "b" }) })));
+     match kinds environment with [ Refusal.Operator_on_type _ ] -> true | _ -> false);
   check "near miss: a == b on a List of a type with no library equality is refused"
     (let environment = environment ~types:[ (9, "List(Thing)"); (10, "List(Thing)") ] () in
      ignore (Translate.expression environment (node (Binary { operator = Equal; left = node ~line:9 (Variable { qualifier = None; base = "a" }); right = node ~line:10 (Variable { qualifier = None; base = "b" }) })));

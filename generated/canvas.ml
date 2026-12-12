@@ -9,11 +9,11 @@ type axis = X | Y
 
 type key_state = Down | Up
 
-type collection = { cells : int; 
+type sweep = { cells : int; 
 (* port-suspect 1 bare-preposition-name: before is a preposition alone (Roc line 75) *)
 before : int; live : int }
 
-type host = { emit : (effect_ -> unit); pointer : (axis -> float); key : (Rstr.t -> key_state); collected : (collection -> unit) }
+type host = { emit : (effect_ -> unit); pointer : (axis -> float); key : (Rstr.t -> key_state); collected : (sweep -> unit) }
 
 type turtle = { x : float; y : float; heading : float; pen : key_state }
 

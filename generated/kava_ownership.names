@@ -1,9 +1,9 @@
 628 or_fault module-value KavaOwnership.or_fault
-651 value generated-binder 1632
-660 value generated-read 1632
-674 error generated-binder 1633
+651 value generated-binder 1630
+660 value generated-read 1630
+674 error generated-binder 1631
 683 raise stdlib Stdlib.raise
-696 error generated-read 1633
+696 error generated-read 1631
 708 not_in_subset module-value KavaOwnership.not_in_subset
 806 blanked_text module-value KavaOwnership.blanked_text
 820 reader roc-binder 110
@@ -101,7 +101,7 @@
 4929 here roc-read 235 read 244
 4973 here roc-read 235 read 249
 5047 facts roc-binder 252
-5060 evaluated_1 generated-binder 1627
+5060 evaluated_1 generated-binder 1625
 5087 reader roc-read 223 read 259
 5136 declared roc-binder 264
 5158 here roc-binder 268
@@ -120,7 +120,7 @@
 5675 here roc-read 268 read 323
 5722 declared roc-read 264 read 328
 5781 shape roc-read 290 read 331
-5839 evaluated_2 generated-binder 1628
+5839 evaluated_2 generated-binder 1626
 5866 reader roc-read 223 read 337
 5916 held roc-binder 342
 5934 here roc-binder 346
@@ -140,7 +140,7 @@
 6416 here roc-read 346 read 403
 6463 held roc-read 342 read 408
 6514 shapes roc-read 388 read 411
-6578 evaluated_3 generated-binder 1629
+6578 evaluated_3 generated-binder 1627
 6605 reader roc-read 223 read 417
 6654 held roc-binder 422
 6672 here roc-binder 426
@@ -149,13 +149,13 @@
 6751 here roc-read 426 read 437
 6797 here roc-read 426 read 442
 6843 held roc-read 422 read 447
-6951 evaluated_1 generated-read 1627
-6977 evaluated_2 generated-read 1628
-7002 evaluated_3 generated-read 1629
+6951 evaluated_1 generated-read 1625
+6977 evaluated_2 generated-read 1626
+7002 evaluated_3 generated-read 1627
 7051 findings module-value KavaOwnership.findings
 7061 tree roc-read 224 read 451
 7068 facts roc-read 252 read 452
-7086 value generated-binder 1630
-7098 value generated-read 1630
-7122 error generated-binder 1631
-7137 error generated-read 1631
+7086 value generated-binder 1628
+7098 value generated-read 1628
+7122 error generated-binder 1629
+7137 error generated-read 1629

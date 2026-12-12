@@ -270,6 +270,8 @@ let number_tests () =
   check "F64.to_u8_try: 65.9 is 65, -0.5 is 0; 256, -1, NaN out of range"
     (F64.to_u8_try 65.9 = Ok 65 && F64.to_u8_try (-0.5) = Ok 0 && F64.to_u8_try 256.0 = Error F64.Out_of_range
      && F64.to_u8_try (-1.0) = Error F64.Out_of_range && F64.to_u8_try Float.nan = Error F64.Out_of_range);
+  check "F64.to_u8_try at the top: 255 and 255.5 are 255; infinity is out of range"
+    (F64.to_u8_try 255.0 = Ok 255 && F64.to_u8_try 255.5 = Ok 255 && F64.to_u8_try Float.infinity = Error F64.Out_of_range);
   check "I64.to_u32_wrap: -1 is 2^32 - 1, 2^32 + 5 is 5" (I64.to_u32_wrap (-1) = 0xFFFF_FFFF && I64.to_u32_wrap 0x1_0000_0005 = 5);
   check "U64.times, U64.max" (U64.times 6 7 = 42 && U64.max 3 9 = 9);
   crashes "U64.times past 63 bits" (fun () -> U64.times (1 lsl 40) (1 lsl 40));

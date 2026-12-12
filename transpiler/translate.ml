@@ -402,7 +402,8 @@ let library_module = function
   | "Set" -> Some "Rset"
   | "Box" -> Some "Rbox"
   | "Try" -> Some "Rtry"
-  (* F32 takes no operator here, only its methods (Math.fround's to_f64). *)
+  (* F32 for its methods alone (Math.fround's to_f64): it is no
+     number_module, so it takes no operator, and item_equality leaves it out. *)
   | ("U8" | "U32" | "I32" | "U64" | "I64" | "F32" | "F64") as number -> Some number
   | _ -> None
 
@@ -416,7 +417,7 @@ let receiver_module = function
 let item_equality = function
   | Applied { constructor = "List"; arguments = [ Named item ] } -> (
     match library_module item with
-    | Some ("Rlist" | "Rdict" | "Rset" | "Rbox" | "Rtry") | None -> None
+    | Some ("Rlist" | "Rdict" | "Rset" | "Rbox" | "Rtry" | "F32") | None -> None
     | Some m -> Some (m ^ ".is_eq"))
   | _ -> None
 

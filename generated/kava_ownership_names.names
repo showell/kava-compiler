@@ -18,8 +18,8 @@
 2129 walk roc-read 52 read 90
 2360 count roc-read 65 read 95
 2374 hops roc-read 60 read 97
-2391 value generated-binder 1388
-2400 value generated-read 1388
+2391 value generated-binder 1386
+2400 value generated-read 1386
 2432 why roc-read 80 read 99
 2456 serial roc-read 84 read 104
 2472 index roc-read 61 read 106
@@ -216,8 +216,8 @@
 9895 tracked roc-read 357 read 788
 9912 at roc-read 257 read 792
 9966 flow roc-read 250 read 800
-10002 value generated-binder 1389
-10011 value generated-read 1389
+10002 value generated-binder 1387
+10011 value generated-read 1387
 10022 name_assigned module-value KavaOwnershipNames.name_assigned
 10037 assigned roc-binder 848
 10073 flow roc-binder 849
@@ -254,8 +254,8 @@
 11347 flow roc-read 849 read 959
 11388 variable roc-read 853 read 961
 11454 flow roc-read 849 read 967
-11484 value generated-binder 1390
-11493 value generated-read 1390
+11484 value generated-binder 1388
+11493 value generated-read 1388
 11504 declared_in module-value KavaOwnershipNames.declared_in
 11517 declaring roc-binder 985
 11552 flow roc-binder 986

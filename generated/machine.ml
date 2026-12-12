@@ -217,7 +217,7 @@ let is_collection_due (machine : machine) : bool =
 at) -> ((((((machine : machine).free) = (Heap.None_free))) && ((U64.is_gte ((Rlist.len ((machine : machine).cells))) (at)))))
 | Every_allocation (left) -> (((not (U64.is_eq ((Rlist.len ((machine : machine).cells))) ((left).length))) || ((((machine : machine).free) <> ((left : schedule_every_allocation).free))))))
 
-let with_collection_heard (machine : machine) (heard : Canvas.collection) : machine =
+let with_collection_heard (machine : machine) (heard : Canvas.sweep) : machine =
 begin
 let queue = (machine).events in
 (match (queue : Events.queue).on_collect with

@@ -1,9 +1,9 @@
 1368 or_fault module-value Inspect.or_fault
-1391 value generated-binder 1334
-1400 value generated-read 1334
-1414 error generated-binder 1335
+1391 value generated-binder 1332
+1400 value generated-read 1332
+1414 error generated-binder 1333
 1423 raise stdlib Stdlib.raise
-1436 error generated-read 1335
+1436 error generated-read 1333
 1448 break_length module-value Inspect.break_length
 1477 has_format_directive module-value Inspect.has_format_directive
 1499 text roc-binder 154
@@ -12,31 +12,31 @@
 1570 i roc-var-binder 163 version 163
 1585 found roc-var-binder 165 every-version
 1593 ref stdlib Stdlib.ref
-1616 loop_1 generated-binder 1249
+1616 loop_1 generated-binder 1247
 1623 i roc-var-binder 163 version 176
 1645 i roc-var-read 163 version 176 read 170
 1669 bytes roc-read 158 read 174
 1812 bytes roc-read 158 read 185
 1820 i roc-var-read 163 version 176 read 187
-1832 value generated-binder 1250
-1841 value generated-read 1250
+1832 value generated-binder 1248
+1841 value generated-read 1248
 2232 bytes roc-read 158 read 208
 2242 i roc-var-read 163 version 176 read 211
-2262 value generated-binder 1251
-2271 value generated-read 1251
+2262 value generated-binder 1249
+2271 value generated-read 1249
 2369 found roc-var-read 165 version 176 read 218
 2398 i roc-var-binder 163 version 221
 2404 i roc-var-read 163 version 176 read 224
-2418 loop_1 generated-read 1249
+2418 loop_1 generated-read 1247
 2426 i roc-var-read 163 version 221
 2442 found roc-var-read 165 version 176 read 226
-2453 loop_1 generated-read 1249
+2453 loop_1 generated-read 1247
 2460 i roc-var-read 163 version 163
 2471 first_table module-value Inspect.first_table
 2484 tables roc-binder 1011
 2635 tables roc-read 1011 read 1015
-2652 value generated-binder 1263
-2661 value generated-read 1263
+2652 value generated-binder 1261
+2661 value generated-read 1261
 2754 width module-value Inspect.width
 2761 text roc-binder 2108
 2812 text roc-read 2108 read 2113
@@ -75,7 +75,7 @@
 3908 data_lengths roc-read 2671 read 2681
 3930 max_line_lengths roc-var-binder 2683 version 2683
 3970 column roc-var-binder 2685 version 2685
-3994 loop_1 generated-binder 1324
+3994 loop_1 generated-binder 1322
 4001 column roc-var-binder 2685 version 2691
 4008 max_line_lengths roc-var-binder 2683 version 2691
 4043 column roc-var-read 2685 version 2691 read 2689
@@ -83,7 +83,7 @@
 4078 longest roc-var-binder 2693 version 2693
 4099 j roc-var-binder 2695 version 2695
 4104 column roc-var-read 2685 version 2691 read 2696
-4123 loop_2 generated-binder 1325
+4123 loop_2 generated-binder 1323
 4130 j roc-var-binder 2695 version 2701
 4132 longest roc-var-binder 2693 version 2701
 4158 j roc-var-read 2695 version 2701 read 2699
@@ -92,12 +92,12 @@
 4214 longest roc-var-read 2693 version 2701 read 2707
 4329 data_lengths roc-read 2671 read 2711
 4344 j roc-var-read 2695 version 2701 read 2713
-4356 value generated-binder 1326
-4365 value generated-read 1326
+4356 value generated-binder 1324
+4365 value generated-read 1324
 4454 j roc-var-binder 2695 version 2717
 4469 j roc-var-read 2695 version 2701 read 2720
 4473 columns roc-read 2673 read 2721
-4487 loop_2 generated-read 1325
+4487 loop_2 generated-read 1323
 4495 j roc-var-read 2695 version 2717
 4499 longest roc-var-read 2693 version 2703
 4524 max_line_lengths roc-var-binder 2683 version 2722
@@ -105,10 +105,10 @@
 4588 longest roc-var-read 2693 version 2701 read 2729
 4611 column roc-var-binder 2685 version 2731
 4622 column roc-var-read 2685 version 2691 read 2734
-4641 loop_1 generated-read 1324
+4641 loop_1 generated-read 1322
 4649 column roc-var-read 2685 version 2731
 4658 max_line_lengths roc-var-read 2683 version 2722
-4682 loop_2 generated-read 1325
+4682 loop_2 generated-read 1323
 4689 j roc-var-read 2695 version 2695
 4691 longest roc-var-read 2693 version 2693
 4714 numbers_only roc-binder 2737
@@ -118,7 +118,7 @@
 4829 subject roc-read 2755 read 2757
 4896 lines roc-var-binder 2766 version 2766
 4925 i roc-var-binder 2768 version 2768
-4944 loop_3 generated-binder 1327
+4944 loop_3 generated-binder 1325
 4951 i roc-var-binder 2768 version 2774
 4953 lines roc-var-binder 2766 version 2774
 4977 i roc-var-read 2768 version 2774 read 2772
@@ -130,7 +130,7 @@
 5080 line roc-var-binder 2784 version 2784
 5099 j roc-var-binder 2787 version 2787
 5104 i roc-var-read 2768 version 2774 read 2788
-5118 loop_4 generated-binder 1328
+5118 loop_4 generated-binder 1326
 5125 j roc-var-binder 2787 version 2795
 5127 line roc-var-binder 2784 version 2795
 5150 j roc-var-read 2787 version 2795 read 2791
@@ -138,14 +138,14 @@
 5278 cell roc-binder 2798
 5392 pieces roc-read 2670 read 2804
 5401 j roc-var-read 2787 version 2795 read 2806
-5413 value generated-binder 1329
-5422 value generated-read 1329
+5413 value generated-binder 1327
+5422 value generated-read 1327
 5518 pad roc-binder 2812
 5629 max_line_lengths roc-var-read 2683 version 2691 read 2816
 5743 j roc-var-read 2787 version 2795 read 2819
 5747 i roc-var-read 2768 version 2774 read 2820
-5761 value generated-binder 1330
-5770 value generated-read 1330
+5761 value generated-binder 1328
+5770 value generated-read 1328
 5860 line roc-var-binder 2784 version 2824
 5881 line roc-var-read 2784 version 2795 read 2828
 5889 padded_text module-value Inspect.padded_text
@@ -154,14 +154,14 @@
 5915 numbers_only roc-read 2737 read 2833
 5939 j roc-var-binder 2787 version 2834
 5954 j roc-var-read 2787 version 2795 read 2837
-5966 loop_4 generated-read 1328
+5966 loop_4 generated-read 1326
 5974 j roc-var-read 2787 version 2834
 5978 line roc-var-read 2784 version 2824
 6000 final roc-binder 2840
 6113 pieces roc-read 2670 read 2844
 6122 j roc-var-read 2787 version 2795 read 2846
-6134 value generated-binder 1331
-6143 value generated-read 1331
+6134 value generated-binder 1329
+6143 value generated-read 1329
 6230 line roc-var-binder 2784 version 2850
 6241 numbers_only roc-read 2737 read 2853
 6280 line roc-var-read 2784 version 2795 read 2858
@@ -170,8 +170,8 @@
 6509 max_line_lengths roc-var-read 2683 version 2691 read 2867
 6623 j roc-var-read 2787 version 2795 read 2870
 6627 i roc-var-read 2768 version 2774 read 2871
-6641 value generated-binder 1332
-6650 value generated-read 1332
+6641 value generated-binder 1330
+6650 value generated-read 1330
 6781 line roc-var-read 2784 version 2795 read 2881
 6788 final roc-read 2840 read 2882
 6809 lines roc-var-binder 2766 version 2883
@@ -180,29 +180,29 @@
 6854 i roc-var-binder 2768 version 2890
 6869 i roc-var-read 2768 version 2774 read 2893
 6873 columns roc-read 2673 read 2894
-6887 loop_3 generated-read 1327
+6887 loop_3 generated-read 1325
 6895 i roc-var-read 2768 version 2890
 6899 lines roc-var-read 2766 version 2883
-6912 loop_4 generated-read 1328
+6912 loop_4 generated-read 1326
 6919 j roc-var-read 2787 version 2787
 6921 line roc-var-read 2784 version 2784
 6941 has_more roc-read 2674 read 2896
 6977 lines roc-var-read 2766 version 2774 read 2901
 7091 pieces roc-read 2670 read 2906
-7108 value generated-binder 1333
-7117 value generated-read 1333
+7108 value generated-binder 1331
+7117 value generated-read 1331
 7226 lines roc-var-read 2766 version 2774 read 2913
-7243 loop_3 generated-read 1327
+7243 loop_3 generated-read 1325
 7250 i roc-var-read 2768 version 2768
 7252 lines roc-var-read 2766 version 2766
-7263 loop_1 generated-read 1324
+7263 loop_1 generated-read 1322
 7270 column roc-var-read 2685 version 2685
 7277 max_line_lengths roc-var-read 2683 version 2683
 7303 js_round module-value Inspect.js_round
 7313 x roc-binder 2640
 7459 x roc-read 2640 read 2646
-7479 value generated-binder 1313
-7488 value generated-read 1313
+7479 value generated-binder 1311
+7488 value generated-read 1311
 7515 group_array_elements module-value Inspect.group_array_elements
 7537 context roc-binder 2415
 7557 pieces roc-binder 2416
@@ -234,36 +234,36 @@
 8322 actual_max roc-read 2493 read 2502
 8342 context roc-read 2415 read 2506
 8362 break_length module-value Inspect.break_length
-8401 evaluated_1 generated-binder 1304
+8401 evaluated_1 generated-binder 1302
 8428 total_length roc-read 2462 read 2515
-8450 evaluated_2 generated-binder 1305
+8450 evaluated_2 generated-binder 1303
 8477 actual_max roc-read 2493 read 2519
-8506 evaluated_1 generated-read 1304
-8520 evaluated_2 generated-read 1305
+8506 evaluated_1 generated-read 1302
+8520 evaluated_2 generated-read 1303
 8561 max_length roc-read 2478 read 2523
 8598 average_bias roc-binder 2528
-8629 evaluated_1 generated-binder 1308
+8629 evaluated_1 generated-binder 1306
 8656 actual_max roc-read 2493 read 2535
-8676 evaluated_2 generated-binder 1309
-8695 evaluated_1 generated-binder 1306
+8676 evaluated_2 generated-binder 1307
+8695 evaluated_1 generated-binder 1304
 8722 total_length roc-read 2462 read 2540
-8744 evaluated_2 generated-binder 1307
+8744 evaluated_2 generated-binder 1305
 8783 pieces roc-read 2416 read 2546
-8810 evaluated_1 generated-read 1306
-8824 evaluated_2 generated-read 1307
-8854 evaluated_1 generated-read 1308
-8868 evaluated_2 generated-read 1309
+8810 evaluated_1 generated-read 1304
+8824 evaluated_2 generated-read 1305
+8854 evaluated_1 generated-read 1306
+8868 evaluated_2 generated-read 1307
 8892 biased_max roc-binder 2551
 8952 actual_max roc-read 2493 read 2558
 8975 average_bias roc-read 2528 read 2561
 9005 by_area roc-binder 2564
 9016 js_round module-value Inspect.js_round
-9055 evaluated_1 generated-binder 1310
+9055 evaluated_1 generated-binder 1308
 9087 biased_max roc-read 2551 read 2574
-9107 evaluated_2 generated-binder 1311
+9107 evaluated_2 generated-binder 1309
 9134 output_length roc-read 2429 read 2577
-9165 evaluated_1 generated-read 1310
-9179 evaluated_2 generated-read 1311
+9165 evaluated_1 generated-read 1308
+9179 evaluated_2 generated-read 1309
 9198 biased_max roc-read 2551 read 2580
 9220 by_width roc-binder 2582
 9345 break_length module-value Inspect.break_length
@@ -353,18 +353,18 @@
 11442 hex_escape module-value Inspect.hex_escape
 11454 byte roc-binder 2055
 11492 digits roc-binder 2059
-11545 evaluated_3 generated-binder 1294
+11545 evaluated_3 generated-binder 1292
 11664 digits roc-read 2059 read 2071
 11703 byte roc-read 2055 read 2077
-11727 value generated-binder 1292
-11736 value generated-read 1292
-11816 evaluated_4 generated-binder 1295
+11727 value generated-binder 1290
+11736 value generated-read 1290
+11816 evaluated_4 generated-binder 1293
 11935 digits roc-read 2059 read 2087
 11968 byte roc-read 2055 read 2093
-11992 value generated-binder 1293
-12001 value generated-read 1293
-12124 evaluated_3 generated-read 1294
-12137 evaluated_4 generated-read 1295
+11992 value generated-binder 1291
+12001 value generated-read 1291
+12124 evaluated_3 generated-read 1292
+12137 evaluated_4 generated-read 1293
 12222 escaped_text module-value Inspect.escaped_text
 12236 text roc-binder 1796
 12272 quote roc-binder 1800
@@ -388,13 +388,13 @@
 12752 byte roc-binder 1866
 12864 bytes roc-read 1846 read 1870
 12873 i roc-var-read 1854 version 1863 read 1872
-12885 value generated-binder 1285
-12894 value generated-read 1285
+12885 value generated-binder 1283
+12894 value generated-read 1283
 12975 next roc-binder 1877
 13087 bytes roc-read 1846 read 1881
 13107 i roc-var-read 1854 version 1863 read 1884
-13125 value generated-binder 1286
-13134 value generated-read 1286
+13125 value generated-binder 1284
+13134 value generated-read 1284
 13176 byte roc-read 1866 read 1890
 13209 next roc-read 1877 read 1894
 13240 next roc-read 1877 read 1897
@@ -432,8 +432,8 @@
 15323 i roc-var-read 1854 version 1909 read 2032
 15477 out roc-var-read 1851 version 1863 read 2039
 15483 quote roc-read 1800 read 2041
-15501 value generated-binder 1287
-15510 value generated-read 1287
+15501 value generated-binder 1285
+15510 value generated-read 1285
 15605 is_key_start module-value Inspect.is_key_start
 15619 byte roc-binder 1631
 15656 byte roc-read 1631 read 1636
@@ -470,8 +470,8 @@
 16491 bytes roc-read 1454 read 1469
 16537 bytes roc-read 1454 read 1477
 16672 bytes roc-read 1454 read 1485
-16692 value generated-binder 1275
-16701 value generated-read 1275
+16692 value generated-binder 1273
+16701 value generated-read 1273
 16866 bytes roc-read 1454 read 1500
 16879 byte roc-binder 1504
 16901 byte roc-read 1504 read 1507
@@ -480,12 +480,12 @@
 17005 bytes roc-read 1454 read 1518
 17022 accumulated roc-binder 1523
 17034 byte roc-binder 1524
-17047 evaluated_1 generated-binder 1276
+17047 evaluated_1 generated-binder 1274
 17073 accumulated roc-read 1523 read 1527
-17099 evaluated_2 generated-binder 1277
+17099 evaluated_2 generated-binder 1275
 17136 byte roc-read 1524 read 1533
-17174 evaluated_1 generated-read 1276
-17188 evaluated_2 generated-read 1277
+17174 evaluated_1 generated-read 1274
+17188 evaluated_2 generated-read 1275
 17225 parsed roc-read 1515 read 1538
 17263 parsed roc-read 1515 read 1544
 17364 properties_in_key_order module-value Inspect.properties_in_key_order
@@ -568,13 +568,13 @@
 19729 pieces roc-binder 1686
 19739 pieces_after_newlines module-value Inspect.pieces_after_newlines
 19762 text roc-read 1662 read 1689
-19777 evaluated_1 generated-binder 1280
+19777 evaluated_1 generated-binder 1278
 19803 pieces roc-read 1686 read 1694
 19812 escaped_text module-value Inspect.escaped_text
-19834 evaluated_2 generated-binder 1281
+19834 evaluated_2 generated-binder 1279
 19890 indent roc-read 1663 read 1705
-19927 evaluated_1 generated-read 1280
-19941 evaluated_2 generated-read 1281
+19927 evaluated_1 generated-read 1278
+19941 evaluated_2 generated-read 1279
 19974 escaped_text module-value Inspect.escaped_text
 19988 text roc-read 1662 read 1712
 20014 format_value module-value Inspect.format_value
@@ -662,17 +662,17 @@
 22589 recurse roc-read 422 read 638
 22616 plain module-value Inspect.plain
 22623 context roc-read 420 read 646
-22667 evaluated_1 generated-binder 1258
+22667 evaluated_1 generated-binder 1256
 22685 context roc-read 420 read 655
 22722 recurse roc-read 422 read 658
 22760 context roc-read 420 read 665
 22776 id roc-read 421 read 668
-22801 evaluated_3 generated-binder 1259
+22801 evaluated_3 generated-binder 1257
 22826 recurse roc-read 422 read 671
 22844 format_array module-value Inspect.format_array
-22858 evaluated_1 generated-read 1258
+22858 evaluated_1 generated-read 1256
 22872 items roc-read 602 read 669
-22880 evaluated_3 generated-read 1259
+22880 evaluated_3 generated-read 1257
 22925 properties roc-binder 675
 22983 context roc-read 420 read 683
 22999 id roc-read 421 read 686
@@ -683,17 +683,17 @@
 23202 recurse roc-read 422 read 711
 23229 plain module-value Inspect.plain
 23236 context roc-read 420 read 719
-23281 evaluated_1 generated-binder 1260
+23281 evaluated_1 generated-binder 1258
 23299 context roc-read 420 read 728
 23336 recurse roc-read 422 read 731
 23374 context roc-read 420 read 738
 23390 id roc-read 421 read 741
-23415 evaluated_3 generated-binder 1261
+23415 evaluated_3 generated-binder 1259
 23440 recurse roc-read 422 read 744
 23458 format_object module-value Inspect.format_object
-23473 evaluated_1 generated-read 1260
+23473 evaluated_1 generated-read 1258
 23487 properties roc-read 675 read 742
-23500 evaluated_3 generated-read 1261
+23500 evaluated_3 generated-read 1259
 23596 format_array module-value Inspect.format_array
 23610 context roc-binder 758
 23630 items roc-binder 759
@@ -788,15 +788,15 @@
 26249 context roc-read 1042 read 1094
 26267 name roc-read 1045 read 1097
 26303 inner roc-binder 1102
-26316 evaluated_2 generated-binder 1268
+26316 evaluated_2 generated-binder 1266
 26341 recurse roc-read 1048 read 1108
-26362 evaluated_4 generated-binder 1269
+26362 evaluated_4 generated-binder 1267
 26388 context roc-read 1042 read 1123
 26417 context roc-read 1042 read 1105
-26443 evaluated_2 generated-read 1268
+26443 evaluated_2 generated-read 1266
 26479 context roc-read 1042 read 1115
 26495 id roc-read 1044 read 1118
-26510 evaluated_4 generated-read 1269
+26510 evaluated_4 generated-read 1267
 26543 depth_now roc-var-binder 1126 every-version
 26555 ref stdlib Stdlib.ref
 26561 inner roc-read 1102 read 1129
@@ -843,17 +843,17 @@
 27879 more roc-read 1239 read 1279
 27905 plural roc-read 1258 read 1282
 27934 out roc-var-read 1131 version 1133 read 1286
-27962 evaluated_2 generated-binder 1270
+27962 evaluated_2 generated-binder 1268
 27988 pieces roc-read 1250 read 1300
 28006 name roc-read 1045 read 1304
 28035 table roc-read 1046 read 1310
-28125 evaluated_3 generated-binder 1271
+28125 evaluated_3 generated-binder 1269
 28150 recurse roc-read 1048 read 1320
 28168 reduce_to_single_string module-value Inspect.reduce_to_single_string
 28197 context roc-read 1042 read 1295
 28224 depth_now roc-var-read 1126 version 1133 read 1297
-28249 evaluated_2 generated-read 1270
-28263 evaluated_3 generated-read 1271
+28249 evaluated_2 generated-read 1268
+28263 evaluated_3 generated-read 1269
 28292 depth_now roc-var-read 1126 version 1133 read 1323
 28332 inspect module-value Inspect.inspect
 28341 cells roc-binder 251
@@ -863,10 +863,10 @@
 28482 cells roc-read 251 read 262
 28550 subject roc-read 252 read 269
 28568 formatted roc-read 256 read 275
-28594 value generated-binder 1252
-28606 value generated-read 1252
-28630 error generated-binder 1253
-28645 error generated-read 1253
+28594 value generated-binder 1250
+28606 value generated-read 1250
+28630 error generated-binder 1251
+28645 error generated-read 1251
 28657 line_of module-value Inspect.line_of
 28666 cells roc-binder 72
 28694 values roc-binder 73
@@ -887,14 +887,14 @@
 29353 inspect module-value Inspect.inspect
 29362 cells roc-read 72 read 130
 29370 subject roc-read 112 read 131
-29388 value generated-binder 1243
-29397 value generated-read 1243
-29411 error generated-binder 1244
+29388 value generated-binder 1241
+29397 value generated-read 1241
+29411 error generated-binder 1242
 29420 raise stdlib Stdlib.raise
-29447 error generated-read 1244
+29447 error generated-read 1242
 29461 parts roc-var-read 109 version 114 read 132
 29565 parts roc-var-read 109 version 114 read 136
 29573 shown roc-read 117 read 138
 29613 parts roc-var-read 109 version 111 read 143
-29650 value generated-binder 1245
-29659 value generated-read 1245
+29650 value generated-binder 1243
+29659 value generated-read 1243

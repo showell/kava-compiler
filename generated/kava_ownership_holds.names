@@ -146,8 +146,8 @@
 8823 held roc-read 699 read 745
 8874 shape roc-read 718 read 748
 8923 reach roc-read 611 read 750
-8978 value generated-binder 1391
-8987 value generated-read 1391
+8978 value generated-binder 1389
+8987 value generated-read 1389
 8998 part_kept module-value KavaOwnershipHolds.part_kept
 9009 root roc-binder 760
 9047 reach roc-binder 761
@@ -188,8 +188,8 @@
 10789 place roc-binder 926
 10891 first_place module-value KavaOwnershipHolds.first_place
 10904 object_ roc-read 919 read 930
-10922 value generated-binder 1393
-10931 value generated-read 1393
+10922 value generated-binder 1391
+10931 value generated-read 1391
 10950 at roc-read 921 read 931
 10961 fix roc-binder 933
 10972 name roc-binder 936
@@ -239,8 +239,8 @@
 12319 Kava_ownership_names.fault_at module-value KavaOwnershipNames.fault_at
 12350 place roc-read 926 read 1081
 12358 why roc-read 1068 read 1082
-12441 value generated-binder 1394
-12450 value generated-read 1394
+12441 value generated-binder 1392
+12450 value generated-read 1392
 12461 method_change_met module-value KavaOwnershipHolds.method_change_met
 12480 callee roc-binder 1105
 12517 flow roc-binder 1106
@@ -291,8 +291,8 @@
 14471 gathered roc-read 1212 read 1249
 14494 takes roc-read 1218 read 1250
 14514 take_calls roc-read 1230 read 1251
-14614 value generated-binder 1395
-14623 value generated-read 1395
+14614 value generated-binder 1393
+14623 value generated-read 1393
 14634 visiting_of module-value KavaOwnershipHolds.visiting_of
 14655 callee roc-binder 1279
 14671 count roc-binder 1280

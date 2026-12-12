@@ -5,24 +5,22 @@ open Roc
 
 type iterated = { machine : Value_rules.machine; values : Heap.value Rlist.t option }
 
-type entry_walk = Heap.walk
-
 type step = Yield of Heap.value | Yield_pair of Heap.value * Heap.value | Skip | Ended
 
 type stepped = { step : step; 
-(* port-suspect 1 bare-preposition-name: after is a preposition alone (Roc line 70) *)
+(* port-suspect 1 bare-preposition-name: after is a preposition alone (Roc line 66) *)
 after : int }
 
 type entry_of_error = 
-(* port-suspect 2 anonymous-union-type: named for the union entry_of takes as error (Roc line 226) *)
+(* port-suspect 2 anonymous-union-type: named for the union entry_of takes as error (Roc line 222) *)
 Not_entry
 
 type entry_of_result = 
-(* port-suspect 2 anonymous-record-type: named for the record entry_of takes as result (Roc line 226) *)
+(* port-suspect 2 anonymous-record-type: named for the record entry_of takes as result (Roc line 222) *)
 { key : Heap.value; value : Heap.value }
 
 type collection_method_argument = 
-(* port-suspect 2 anonymous-record-type: named for the record collection_method takes as argument (Roc line 243) *)
+(* port-suspect 2 anonymous-record-type: named for the record collection_method takes as argument (Roc line 239) *)
 { id : int; collection : Value_rules.collection }
 
 type iterated_not_iterable = 
@@ -32,7 +30,7 @@ Not_iterable
 let iterated_ok (({ machine = machine; values = values; _ } : Value_rules.evaluations) : Value_rules.evaluations) : iterated =
 ({ machine = machine; values = Some (values) } : iterated)
 
-let iteration_of (cells : Heap.cell Rlist.t) (id : int) : entry_walk =
+let iteration_of (cells : Heap.cell Rlist.t) (id : int) : Heap.iterator_place =
 (match (Heap.cell_at (cells) (id)) with
 | Heap.Iteration (walk) -> (walk)
 | _ -> ((Crash.crash "CollectionRules.iteration_of: the interpreter asks only an iterator where it walks")))
@@ -71,8 +69,8 @@ end)
 | _ -> ((Crash.crash "CollectionRules.step_at: a walk's source is an array, a Map or a Set")))
 end
 
-(* port-suspect 2 record-as-named-arguments: 3 callers, not all literals; reads every field; suggested: stepped machine ~source ~view ~next (Roc line 143) *)
-let stepped (machine : Value_rules.machine) (({ source = source; view = view; next = next; _ } : entry_walk) : entry_walk) : Value_rules.evaluations =
+(* port-suspect 2 record-as-named-arguments: 3 callers, not all literals; reads every field; suggested: stepped machine ~source ~view ~next (Roc line 139) *)
+let stepped (machine : Value_rules.machine) (({ source = source; view = view; next = next; _ } : Heap.iterator_place) : Heap.iterator_place) : Value_rules.evaluations =
 begin
 let machine' = ref (machine) in
 let values = ref (Rlist.empty) in
@@ -81,7 +79,7 @@ let going = ref (true) in
 let rec loop_1 place =
 (if !going then (begin
 let ({ step = step; after = 
-(* port-suspect 1 bare-preposition-name: after is a preposition alone (Roc line 149) *)
+(* port-suspect 1 bare-preposition-name: after is a preposition alone (Roc line 145) *)
 after; _ } : stepped) = (step_at ((!machine' : Value_rules.machine).cells) (source) (view) (place)) in
 let place = after in
 (match step with
@@ -122,8 +120,8 @@ let iterated (machine : Value_rules.machine) (subject : Heap.value) : iterated =
 let items = (Value_rules.items_of ((machine : Value_rules.machine).cells) (id)) in
 ({ machine = machine; values = Some (items) } : iterated)
 end)
-| Value_rules.Map_kind -> ((iterated_ok ((stepped (machine) (({ source = id; view = (Heap.Entries : Heap.view); next = 0 } : Heap.walk))))))
-| Value_rules.Set_kind -> ((iterated_ok ((stepped (machine) (({ source = id; view = (Heap.Values : Heap.view); next = 0 } : Heap.walk))))))
+| Value_rules.Map_kind -> ((iterated_ok ((stepped (machine) (({ source = id; view = (Heap.Entries : Heap.view); next = 0 } : Heap.iterator_place))))))
+| Value_rules.Set_kind -> ((iterated_ok ((stepped (machine) (({ source = id; view = (Heap.Values : Heap.view); next = 0 } : Heap.iterator_place))))))
 | Value_rules.Iterator_kind -> (begin
 let walk = (iteration_of ((machine : Value_rules.machine).cells) (id)) in
 let ({ machine = 
@@ -131,7 +129,7 @@ let ({ machine =
 after; values = values; _ } : Value_rules.evaluations) = (stepped (machine) (walk)) in
 
 (* port-suspect 1 keyword-rename: end is an OCaml keyword (Roc line 38) *)
-let end_ = (walk_length ((after : Value_rules.machine).cells) ((walk : Heap.walk).source)) in
+let end_ = (walk_length ((after : Value_rules.machine).cells) ((walk : Heap.iterator_place).source)) in
 ({ machine = ({ (after) with cells = (Heap.with_iterator_at ((after : Value_rules.machine).cells) (id) (end_)) } : Value_rules.machine); values = Some (values) } : iterated)
 end)
 | _ -> (({ machine = machine; values = None } : iterated))))
@@ -143,19 +141,19 @@ let entry_of (cells : Heap.cell Rlist.t) (subject : Heap.value) : entry_of_resul
 (match subject with
 | Heap.Reference (id) -> ((match (Heap.cell_at (cells) (id)) with
 | Heap.Array (items) -> (Some ((let evaluated_1 = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 230) *)
+(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 226) *)
 (match (Rlist.get (items) (0)) with Ok value -> value | Error _ -> Heap.Undefined) in
 let evaluated_2 = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 230) *)
+(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 226) *)
 (match (Rlist.get (items) (1)) with Ok value -> value | Error _ -> Heap.Undefined) in
 ({ key = evaluated_1; value = evaluated_2 } : entry_of_result))))
 | (Heap.Object (properties) | Heap.Instance (_, properties)) -> (Some (({ key = (Heap.property_value (properties) ("0")); value = (Heap.property_value (properties) ("1")) } : entry_of_result)))
 | _ -> (Some (({ key = Heap.Undefined; value = Heap.Undefined } : entry_of_result)))))
 | _ -> (None))
 
-(* port-suspect 4 long-function: 51 lines (Roc line 172) *)
+(* port-suspect 4 long-function: 51 lines (Roc line 168) *)
 
-(* port-suspect 3 deep-nesting: blocks 6 deep (Roc line 172) *)
+(* port-suspect 3 deep-nesting: blocks 6 deep (Roc line 168) *)
 let collection_made (machine : Value_rules.machine) (collection : Value_rules.collection) (arguments : Heap.value Rlist.t) (site : Lexer.source_position) : Value_rules.got =
 begin
 let ({ machine = made; value = collection_value; _ } : Value_rules.got) = (Value_rules.alloc (machine) ((match collection with
@@ -165,7 +163,7 @@ let id = (match collection_value with
 | Heap.Reference (placed) -> (placed)
 | _ -> ((Crash.crash "CollectionRules.collection_made: an allocation answers a reference"))) in
 let given = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 184) *)
+(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 180) *)
 (match (Rlist.first (arguments)) with Ok value -> value | Error _ -> Heap.Undefined) in
 (if (Value_rules.is_nullish (given)) then (begin
 ({ machine = made; value = collection_value } : Value_rules.got)
@@ -185,7 +183,7 @@ machine' := (match collection with
 | Some (({ key = key; value = value; _ } : entry_of_result)) -> (({ (!machine') with cells = (Heap.with_entry ((!machine' : Value_rules.machine).cells) (id) (key) (value)) } : Value_rules.machine))
 | None -> (begin
 let shown = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 206) *)
+(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 202) *)
 (match (Value_rules.text_of ((!machine' : Value_rules.machine).cells) (each)) with Ok value -> value | Error _ -> (Value_rules.type_of ((!machine' : Value_rules.machine).cells) (each))) in
 (Value_rules.with_error (!machine') (Heap.Type_error) (("Iterator value " ^ (shown) ^ " is not an entry object")) (site))
 end))));
@@ -197,11 +195,11 @@ end))
 end))
 end
 
-(* port-suspect 4 long-function: 49 lines (Roc line 244) *)
+(* port-suspect 4 long-function: 49 lines (Roc line 240) *)
 let collection_method (machine : Value_rules.machine) (({ id = id; collection = collection; _ } : collection_method_argument) : collection_method_argument) (name : Rstr.t) (arguments : Heap.value Rlist.t) (site : Lexer.source_position) : Value_rules.got =
 begin
 let key = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 245) *)
+(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 241) *)
 (match (Rlist.first (arguments)) with Ok value -> value | Error _ -> Heap.Undefined) in
 (match (collection, name) with
 | (Value_rules.Is_map, "get") -> (begin
@@ -213,7 +211,7 @@ let found = (match (Heap.entry_value (table) (key)) with
 end)
 | (Value_rules.Is_map, "set") -> (begin
 let value = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 256) *)
+(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 252) *)
 (match (Rlist.get (arguments) (1)) with Ok value -> value | Error _ -> Heap.Undefined) in
 ({ machine = ({ (machine) with cells = (Heap.with_entry ((machine : Value_rules.machine).cells) (id) (key) (value)) } : Value_rules.machine); value = Heap.Reference (id) } : Value_rules.got)
 end)

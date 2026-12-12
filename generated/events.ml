@@ -5,7 +5,7 @@ open Roc
 
 type repeat = Once | Every of float
 
-type happening = Timed of { timer : int; callback : Heap.value; every : repeat } | Framed of Heap.closure * int | Clicked of float * float | Collected of Canvas.collection
+type happening = Timed of { timer : int; callback : Heap.value; every : repeat } | Framed of Heap.closure * int | Clicked of float * float | Collected of Canvas.sweep
 
 type event = { due : float; order : int; site : Lexer.source_position; happening : happening }
 
