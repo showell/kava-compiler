@@ -221,6 +221,44 @@ let number_tests () =
     (F64.floor_to_i64_try 3.8 = Ok 3 && F64.floor_to_i64_try (-3.2) = Ok (-4) && F64.floor_to_i64_try Float.nan = Error F64.Out_of_range
      && F64.floor_to_i64_try 0x1p63 = Error F64.Out_of_range);
   check "F64.floor_to_u64_try (Builtin.roc: 3.8 is Ok(3)); -0.5 is out of range" (F64.floor_to_u64_try 3.8 = Ok 3 && F64.floor_to_u64_try (-0.5) = Error F64.Out_of_range);
+  (* Roc's transcendentals (lib/float_math.ml), held to the bits the pinned
+     Roc's own tests hold its float_math/f64.zig to; the near misses are
+     the C library's answers, which differ in the last bit (docs/VM.md,
+     vm-numbers 1). *)
+  let bits_are x b = Int64.bits_of_float x = b in
+  check "F64.sin, cos, tan, atan of 1 (f64.zig's deterministic trig bits)"
+    (bits_are (F64.sin 1.0) 0x3fea_ed54_8f09_0ceeL && bits_are (F64.cos 1.0) 0x3fe1_4a28_0fb5_068cL
+     && bits_are (F64.tan 1.0) 0x3ff8_eb24_5cbe_e3a6L && bits_are (F64.atan 1.0) 0x3fe9_21fb_5444_2d18L);
+  check "F64.sin, cos, tan through every reduction (f64.zig: 3, 1e20, -1e20, the largest double)"
+    (List.for_all
+       (fun (x, s, c, t) -> bits_are (F64.sin (Int64.float_of_bits x)) s && bits_are (F64.cos (Int64.float_of_bits x)) c && bits_are (F64.tan (Int64.float_of_bits x)) t)
+       [ (0x4008_0000_0000_0000L, 0x3fc2_1038_6db6_d55bL, 0xbfef_ae04_be85_e5d2L, 0xbfc2_3ef7_1254_b86fL);
+         (0x412e_8480_0000_0000L, 0xbfd6_664b_2568_d867L, 0x3fed_f9df_9906_d32cL, 0xbfd7_e976_8ab7_34c0L);
+         (0x4415_af1d_78b5_8c40L, 0xbfe4_a5e6_05fd_6450L, 0x3fe8_7272_0fc6_0d3dL, 0xbfeb_06fb_be99_5394L);
+         (0xc415_af1d_78b5_8c40L, 0x3fe4_a5e6_05fd_6450L, 0x3fe8_7272_0fc6_0d3dL, 0x3feb_06fb_be99_5394L);
+         (0x54b2_49ad_2594_c37dL, 0xbfd8_5c5e_5b92_9359L, 0x3fed_9757_4968_41f5L, 0xbfda_5807_d6f7_6f7dL);
+         (0x7fef_ffff_ffff_ffffL, 0x3f74_52fc_98b3_4e97L, 0xbfef_ffe6_2ecf_ab75L, 0xbf74_530c_fe72_9484L) ]);
+  check "near miss: F64.sin 2.5 is Roc's ...cab0, where the C library's is ...cab1"
+    (bits_are (F64.sin 2.5) 0x3fe3_26af_0dcf_cab0L && not (bits_are (F64.sin 2.5) (Int64.bits_of_float (Float.sin 2.5))));
+  check "F64.atan's branches (f64.zig: 0.6, 1.1875, 2.4375, 2^66)"
+    (List.for_all
+       (fun (x, a) -> bits_are (F64.atan (Int64.float_of_bits x)) a)
+       [ (0x3fe6_0000_0000_0000L, 0x3fe3_45f0_1cce_37bbL); (0x3ff3_0000_0000_0000L, 0x3feb_de70_ed43_9fe7L);
+         (0x4003_8000_0000_0000L, 0x3ff2_e757_2883_3a54L); (0x4410_0000_0000_0000L, 0x3ff9_21fb_5444_2d18L);
+         (0xc003_8000_0000_0000L, 0xbff2_e757_2883_3a54L) ]);
+  check "F64.pow (f64.zig's deterministic bits: 0.2^3.3, 2^-1022, 2^-1074, 2^-1075, -2^-1073, 10^-309)"
+    (bits_are (F64.pow 0.2 3.3) 0x3f74_380e_2165_6684L && bits_are (F64.pow 2.0 (-1022.0)) 0x0010_0000_0000_0000L
+     && bits_are (F64.pow 2.0 (-1074.0)) 1L && bits_are (F64.pow 2.0 (-1075.0)) 0L
+     && bits_are (F64.pow (-2.0) (-1073.0)) 0x8000_0000_0000_0002L && bits_are (F64.pow 10.0 (-309.0)) 0x0000_b815_7268_fdafL);
+  check "F64.pow's special cases (f64.zig): -0 to 3 is -0, -0 to -3 is -inf, -1 to inf is 1, NaN to 0 is 1, -1 to 0.5 is NaN"
+    (bits_are (F64.pow (-0.0) 3.0) 0x8000_0000_0000_0000L && F64.pow (-0.0) (-3.0) = Float.neg_infinity
+     && F64.pow (-1.0) Float.infinity = 1.0 && F64.pow Float.nan 0.0 = 1.0 && Float.is_nan (F64.pow (-1.0) 0.5));
+  check "near miss: F64.pow -1 to 1e21 is Roc's infinity (fdlibm's |y| > 2^64 path), where node says 1"
+    (F64.pow (-1.0) 1e21 = Float.infinity);
+  check "F64.abs clears the sign: -0 is 0, -2.5 is 2.5" (bits_are (F64.abs (-0.0)) 0L && F64.abs (-2.5) = 2.5);
+  check "F64.to_f32_wrap: 0.1 is 0.10000000149011612, 16777217 is 16777216, 1e39 is infinity (js/tests/64-fround.js)"
+    (F32.to_f64 (F64.to_f32_wrap 0.1) = 0.10000000149011612 && F32.to_f64 (F64.to_f32_wrap 16777217.0) = 16777216.0
+     && F32.to_f64 (F64.to_f32_wrap 1e39) = Float.infinity);
   check "I64.to_u32_wrap: -1 is 2^32 - 1, 2^32 + 5 is 5" (I64.to_u32_wrap (-1) = 0xFFFF_FFFF && I64.to_u32_wrap 0x1_0000_0005 = 5);
   check "U64.times, U64.max" (U64.times 6 7 = 42 && U64.max 3 9 = 9);
   crashes "U64.times past 63 bits" (fun () -> U64.times (1 lsl 40) (1 lsl 40));

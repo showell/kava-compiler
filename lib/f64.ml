@@ -30,7 +30,25 @@ let sqrt (a : t) = if a < 0.0 then Crash.crash "F64.sqrt of negative number" els
 
 (* IEEE's pow, the platform's (Roc's f64_pow_unsafe): docs/VM.md's
    vm-numbers 1 holds it to Roc's. *)
-let pow (a : t) b = Float.pow a b
+let pow (a : t) b = Float_math.pow a b
+
+(* Builtin.roc's abs (Zig's @abs): the sign bit cleared, so -0.0 is 0.0 and
+   NaN stays NaN. *)
+let abs (a : t) = Float.abs a
+
+(* Roc's sine, cosine, tangent and arctangent (f64_sin_unsafe and the rest),
+   which BuiltinRules and Canvas call: Roc's own fdlibm and musl ports
+   (lib/float_math.ml), not the C library's, which differ in the last bit
+   on some inputs (docs/VM.md's vm-numbers 1 found them). *)
+let sin (a : t) = Float_math.sin a
+let cos (a : t) = Float_math.cos a
+let tan (a : t) = Float_math.tan a
+let atan (a : t) = Float_math.atan a
+
+(* Builtin.roc's to_f32_wrap (Zig's @floatCast): the nearest single, ties to
+   even, past the singles' range an infinity; held as the double it is
+   (Roc.F32). *)
+let to_f32_wrap (a : t) : F32.t = Int32.float_of_bits (Int32.bits_of_float a)
 
 (* The remainder with the dividend's sign (Builtin.roc: 7.5 by 2.0 is 1.5,
    -7.5 by 2.0 is -1.5), C's fmod. *)
