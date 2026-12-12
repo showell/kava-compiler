@@ -55,6 +55,9 @@
 -- middle's commit and digest the strips were copied at, the strips' writer
 -- (`strips-watched`, kava/roc), the watched files and the source folders.
 --
+-- It leaves oracles/vm/numbers/ alone, which scripts/refresh_vm_numbers.shale
+-- writes.
+--
 -- Any output holding Roc's crash banner stops the refresh: a crash is a bug
 -- in the Roc, never an oracle.
 --
@@ -209,7 +212,9 @@ function main()
   end
   if #console + #kava + #samples == 0 then fail(WHO .. ": js/playground_list.shale listed nothing: " .. listed.out) end
 
-  if is_dir(ROOT) then remove_tree(ROOT) end
+  -- Its own files only: oracles/vm/numbers/ is scripts/refresh_vm_numbers.shale's.
+  if is_dir(PROGRAMS) then remove_tree(PROGRAMS) end
+  for f in {MANIFEST, GOLDENS} do if exists(f) then remove(f) end end
   mkdir(PROGRAMS)
   local c = {inputs = 0, files = 0, exit0 = 0, exit1 = 0, dumps = 0, dump_refused = 0, counted = 0, uncounted = 0, logs = 0, rails = 0, canvas_dumps = 0, canvas_dump_refused = 0}
 

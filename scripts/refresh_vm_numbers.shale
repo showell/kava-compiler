@@ -1,0 +1,95 @@
+-- budget: steps=200000000 arena_bytes=536870912 read_bytes=268435456 change_bytes=268435456 kept_bytes=16777216
+-- scripts/refresh_vm_numbers.shale: writes the `vm-numbers 1` oracles
+-- (docs/VM.md, lane 3) under oracles/vm/numbers/ again: the VM's number and
+-- value functions over a fixed table, printed by this repository's
+-- oracles/roc/NumberDump.roc (its header says the format and what it
+-- copies), built against roc-js-interpreter's js package. From the
+-- repository's root:
+--
+--   shale scripts/refresh_vm_numbers.shale
+--
+-- It runs only when asked: when js/roc or the printer has moved. It reads
+-- roc-js-interpreter at the `repos:` mount as it stands, and refuses one
+-- with uncommitted changes to js/roc or roc-version, since the MANIFEST
+-- names a commit, and a printer with uncommitted changes, since the
+-- MANIFEST names the printer's hash.
+--
+-- The printer is staged at roc-js-interpreter's STAGE folder, built there
+-- by that repository's tools/roc_build.shale (as the VM refresh builds its
+-- bytecode printer), and taken away however the build ends. Each group's
+-- output is written to `<group>.txt`; an exit other than 0, or Roc's crash
+-- banner, stops the refresh. Then MANIFEST: the format, the commit, the
+-- build's key, the printer's hash, each group's line count, the watched
+-- files. scripts/refresh_vm_oracles.shale leaves this folder alone.
+
+const WHO = "scripts/refresh_vm_numbers.shale"
+const SOURCE = "repos:roc-js-interpreter"
+const ROOT = "oracles/vm/numbers"
+const PRINTER = "oracles/roc/NumberDump.roc"
+const STAGE = "kava-compiler-numbers"
+const GROUPS = {"arithmetic", "values", "math", "turtle"}
+const WATCHED = {"js/roc", "roc-version"}
+const CRASH = "Roc application crashed"
+const WANT = "number-dump: this repository's vm-numbers printer, built by roc-js-interpreter's script"
+
+function git_out(args)
+  local argv = {"git"}
+  for a in args do push(argv, a) end
+  return trim(must(run(argv, {cwd = SOURCE, timeout_ms = 30000, whole = 4000000})).out)
+end
+
+-- The printer's executable and build key, built from its copy in STAGE.
+function built()
+  local stage = SOURCE .. "/" .. STAGE
+  local b = run({"shale", "--root", ".", "tools/roc_build.shale", "--args-stdin"}, {cwd = SOURCE, timeout_ms = 3600000, tail = 60, stdin = "app=" .. STAGE .. "/NumberDump.roc\nname=number-dump\nmode=dev\n", nice = 19})
+  local exe = nil
+  for l in lines(b.out) do
+    if starts_with(l, "exe\t") then exe = sub(l, 5) else print(l) end
+  end
+  if b.code ~= 0 or exe == nil then fail(WHO .. ": roc-js-interpreter's tools/roc_build.shale could not build " .. PRINTER) end
+  return {exe = exe, key = basename(dirname(exe))}
+end
+
+function staged_build()
+  local stage = SOURCE .. "/" .. STAGE
+  if exists(stage) then fail(WHO .. ": roc-js-interpreter already has " .. STAGE .. "/, where this script stages its printer: a stopped run left it, or something else made it; look, then take it away") end
+  mkdir(stage)
+  replace(stage .. "/NumberDump.roc", read(PRINTER))
+  local b = attempt(built)
+  remove_tree(stage)
+  if not b.ok then fail(b.error) end
+  return b.value
+end
+
+function main()
+  if not exists(SOURCE .. "/roc-version") then fail(WHO .. ": no roc-js-interpreter checkout at " .. SOURCE) end
+  local dirty_args = {"status", "--porcelain", "--"}
+  for w in WATCHED do push(dirty_args, w) end
+  local dirty = git_out(dirty_args)
+  if dirty ~= "" then fail(WHO .. ": roc-js-interpreter has uncommitted changes the oracles would read:\n" .. dirty) end
+  local printer_dirty = trim(must(run({"git", "status", "--porcelain", "--", PRINTER}, {timeout_ms = 10000, tail = 5})).out)
+  if printer_dirty ~= "" then fail(WHO .. ": " .. PRINTER .. " has uncommitted changes; the MANIFEST names the committed printer, so commit it first:\n" .. printer_dirty) end
+  local commit = git_out({"rev-parse", "HEAD"})
+  local printer = staged_build()
+  local hash = trim(must(run({"git", "hash-object", "--no-filters", PRINTER}, {timeout_ms = 10000, tail = 2})).out)
+  if is_dir(ROOT) then remove_tree(ROOT) end
+  mkdir(ROOT)
+  local m = {"kava-vm-numbers 1", "commit\t" .. commit, "number-dump\t" .. printer.key, "printer\t" .. PRINTER .. "\t" .. hash}
+  local said = {}
+  for g in GROUPS do
+    local r = run({printer.exe, g}, {timeout_ms = 300000, whole = 16000000, want = WANT})
+    if r.ended ~= "exit" or r.code ~= 0 then fail(WHO .. ": number-dump " .. g .. " ended " .. r.ended .. " " .. get(r, "code", "") .. ": " .. sub(r.out, 1, 2000)) end
+    if contains(r.out, CRASH) then fail(WHO .. ": number-dump " .. g .. " crashed the Roc: " .. sub(r.out, 1, 2000)) end
+    create(ROOT .. "/" .. g .. ".txt", r.out)
+    local n = count_lines(ROOT .. "/" .. g .. ".txt")
+    push(m, "lines\t" .. g .. "\t" .. n)
+    push(said, g .. " " .. n)
+    yield()
+  end
+  for w in WATCHED do push(m, "watched\t" .. w) end
+  create(ROOT .. "/MANIFEST", join(m, "\n") .. "\n")
+  print("refresh_vm_numbers: " .. join(said, ", ") .. " lines under " .. ROOT .. ", from roc-js-interpreter " .. sub(commit, 1, 8))
+  return nil
+end
+
+main()
