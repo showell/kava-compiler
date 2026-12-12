@@ -43,15 +43,34 @@ let captured run =
   | code -> Ok (Buffer.contents buffer, code)
   | exception e -> Error (Printexc.to_string e)
 
-let counts_prefix = "js-vm: steps "
+(* Whether [l] is a counts line: the refresh's COUNTS,
+   `^js-vm: steps [0-9]+ cells [0-9]+ live [0-9]+ collections [0-9]+$`. *)
+let is_counts_line l =
+  let number w = w <> "" && String.for_all (fun c -> c >= '0' && c <= '9') w in
+  match String.split_on_char ' ' l with
+  | [ "js-vm:"; "steps"; a; "cells"; b; "live"; c; "collections"; d ] -> number a && number b && number c && number d
+  | _ -> false
 
-(* [printed] without its counts line, and the line (`none` when there is
-   none), as the refresh splits them. *)
-let counts_apart printed =
-  let lines = String.split_on_char '\n' printed in
-  match List.partition (fun l -> String.starts_with ~prefix:counts_prefix l) lines with
-  | [ line ], rest -> (String.concat "\n" rest, line)
-  | _, _ -> (printed, "none")
+(* The counts line of a `--counts` run, `none` when it has none, or why it
+   is out of place: it must stand where JsVm.roc prints it, after the
+   program's lines, the last line of a run that exits 0 and the last but one
+   (the fault or the uncaught throw after it) of one that exits 1, and the
+   run without it must be [plain], the same run without `--counts`. *)
+let counts_apart ~plain printed code =
+  let all = String.split_on_char '\n' printed in
+  let found = List.filteri (fun _ l -> is_counts_line l) all in
+  match found with
+  | [] -> if printed = plain then Ok "none" else Error "printed other than without --counts, and no counts line"
+  | [ line ] ->
+    (* The lines before the final line break's empty piece. *)
+    let count = List.length all - 1 in
+    let at = fst (List.fold_left (fun (found, i) l -> ((if l = line then i else found), i + 1)) (-1, 0) all) in
+    let rest = String.concat "\n" (List.filteri (fun i _ -> i <> at) all) in
+    let wanted = if code = 0 then count - 1 else count - 2 in
+    if at <> wanted then Error (Printf.sprintf "its counts line is line %d of %d, not where js-vm prints it (exit %d)" (at + 1) count code)
+    else if rest <> plain then Error "printed other than without --counts, its counts line aside"
+    else Ok line
+  | _ -> Error "two counts lines"
 
 (* One comparison's verdict: None when equal, or the detail to print. *)
 let verdict path oracle_path got =
@@ -76,21 +95,18 @@ let parsed_goldens text =
            (name, (frames, keys, clicks))
          | _ -> failwith ("goldens.txt: `" ^ l ^ "` is not `<name> <frames> [<keys>|-] [<clicks>]`"))
 
-(* js-canvas's run for a canvas input, its arguments as the refresh gave
-   them: a sample's from goldens.txt, a rail's 3 frames alone. *)
-let canvas_run goldens path out =
+(* js-canvas's arguments for a canvas input, as the refresh gave them: a
+   sample's from goldens.txt (the keys when keys or clicks are given, the
+   clicks when they are), a rail's 3 frames alone. *)
+let canvas_arguments goldens path =
   let name = Filename.remove_extension (Filename.basename path) in
-  let frames_text, keys_text, clicks_text =
-    if Filename.basename (Filename.dirname path) = "canvas_rails" then ("3", "", "")
-    else
-      match List.assoc_opt name goldens with
-      | Some golden -> golden
-      | None -> failwith (path ^ " is named in no line of goldens.txt")
-  in
-  match (Vm_commands.whole_number frames_text, Vm_commands.parsed_clicks clicks_text) with
-  | Some frames, Some clicks ->
-    Vm_commands.js_canvas ~out ~frames ~keys:(String.split_on_char ',' keys_text) ~clicks (read path)
-  | _ -> failwith (path ^ ": goldens.txt's frames or clicks don't parse")
+  let src = read path in
+  if Filename.basename (Filename.dirname path) = "canvas_rails" then [ "3"; src ]
+  else
+    match List.assoc_opt name goldens with
+    | Some (frames, keys, clicks) ->
+      [ frames; src ] @ (if keys <> "" || clicks <> "" then [ keys ] else []) @ if clicks <> "" then [ clicks ] else []
+    | None -> failwith (path ^ " is named in no line of goldens.txt")
 
 let () =
   match Sys.argv with
@@ -103,29 +119,33 @@ let () =
     List.iter
       (fun path ->
         let src = read path in
-        let run collecting out = Vm_commands.js_vm ~out src { collecting; counts_line = Vm_commands.Printed } in
-        (match captured (run Vm.Doubling) with
-         | Ok (printed, code) ->
-           let text, line = counts_apart printed in
-           out_differ := !out_differ + note (verdict path (path ^ ".out") (Printf.sprintf "%s[exit %d]\n" text code));
-           counts_differ := !counts_differ + note (verdict path (path ^ ".counts") (line ^ "\n"))
-         | Error raised ->
-           out_differ := !out_differ + note (Some (path ^ ", the run broke: " ^ raised));
-           incr counts_differ);
-        match captured (run Vm.Every_allocation) with
-        | Ok (printed, code) ->
-          let text, line = counts_apart printed in
-          let same_out = verdict path (path ^ ".out") (Printf.sprintf "%s[exit %d]\n" text code) in
-          let same_out = Option.map (fun d -> "collecting at every allocation, " ^ d) same_out in
-          let counted = verdict path (path ^ ".every.counts") (line ^ "\n") in
-          every_differ := !every_differ + min 1 (note same_out + note counted)
-        | Error raised -> every_differ := !every_differ + note (Some (path ^ ", collecting at every allocation, the run broke: " ^ raised)))
+        (* js-vm's three runs, with the refresh's arguments. *)
+        let run arguments out = Vm_commands.js_vm_main ~out (src :: arguments) in
+        match captured (run []) with
+        | Error raised ->
+          out_differ := !out_differ + note (Some (path ^ ", the run broke: " ^ raised));
+          incr counts_differ;
+          incr every_differ
+        | Ok (plain, plain_code) ->
+          out_differ := !out_differ + note (verdict path (path ^ ".out") (Printf.sprintf "%s[exit %d]\n" plain plain_code));
+          let counted label arguments oracle_suffix =
+            match captured (run arguments) with
+            | Error raised -> note (Some (Printf.sprintf "%s, %s, the run broke: %s" path label raised))
+            | Ok (printed, code) -> (
+              if code <> plain_code then note (Some (Printf.sprintf "%s, %s, exit %d where without it %d" path label code plain_code))
+              else
+                match counts_apart ~plain printed code with
+                | Error why -> note (Some (Printf.sprintf "%s, %s: %s" path label why))
+                | Ok line -> note (verdict path (path ^ oracle_suffix) (line ^ "\n")))
+          in
+          counts_differ := !counts_differ + counted "--counts" [ "--counts" ] ".counts";
+          every_differ := !every_differ + counted "--collect-at-every-allocation --counts" [ "--collect-at-every-allocation"; "--counts" ] ".every.counts")
       console;
     let canvas = inputs ~suffix:".log" folder in
     let logs_differ =
       List.fold_left
         (fun differ path ->
-          match captured (canvas_run goldens path) with
+          match captured (fun out -> Vm_commands.js_canvas_main ~out (canvas_arguments goldens path)) with
           | Ok (printed, code) -> differ + note (verdict path (path ^ ".log") (Printf.sprintf "%s[exit %d]\n" printed code))
           | Error raised -> differ + note (Some (path ^ ", the run broke: " ^ raised)))
         0 canvas

@@ -4,20 +4,11 @@
 
      js_vm.exe "<program>" [--collect-at-every-allocation] [--counts]
 
-   Its body is driver/vm_commands.ml's js_vm. *)
+   Its body is driver/vm_commands.ml's js_vm_main. *)
 
 let () =
   let out text =
     print_string text;
     flush stdout
   in
-  match Array.to_list Sys.argv with
-  | _ :: src :: words -> (
-    match Vm_commands.js_vm_options words with
-    | Ok options -> exit (Vm_commands.js_vm ~out src options)
-    | Error _ ->
-      out Vm_commands.js_vm_usage;
-      exit 2)
-  | _ ->
-    out Vm_commands.js_vm_usage;
-    exit 2
+  exit (Vm_commands.js_vm_main ~out (List.tl (Array.to_list Sys.argv)))

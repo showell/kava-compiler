@@ -84,14 +84,13 @@ let js_vm ~out src options =
 (* A click js-canvas is given: before which frame, and where. *)
 type click = { frame : int; x : float; y : float }
 
-(* A frame count or a click's frame: decimal digits, read as the Roc's
-   U64.from_str reads them. The library has no U64.from_str, so any other
-   spelling is refused here, where Roc might take it. *)
-let whole_number text =
-  if text <> "" && String.for_all (fun c -> c >= '0' && c <= '9') text then int_of_string_opt text else None
+(* A frame count or a click's frame, read by U64.from_str as the Roc reads
+   it (lib/u64.ml: `+2` and `1_0` too; an exponent or radix form, or one
+   past 63 bits, the port refuses with a crash, where Roc answers). *)
+let whole_number text = match Roc.U64.from_str text with Ok n -> Some n | Error _ -> None
 
 (* The clicks `<frame>:<x>:<y>,...` names, or none when any is malformed
-   (JsCanvas.roc's parsed_clicks); F64.from_str reads x and y, as the Roc does. *)
+   (JsCanvas.roc's clicks_of); F64.from_str reads x and y, as the Roc does. *)
 let parsed_clicks text =
   if text = "" then Some []
   else
@@ -166,3 +165,34 @@ let js_canvas ~out ~frames ~keys ~clicks src =
     | Vm.Uncaught line ->
       out (line ^ "\n");
       1)
+
+(* js-vm's command line (JsVm.roc's main!): [arguments] are the program's
+   text, then its options; the exit code, 2 with the usage message for
+   anything else. driver/js_vm.ml passes its argv; the compare passes the
+   refresh's. *)
+let js_vm_main ~out arguments =
+  match arguments with
+  | src :: words -> (
+    match js_vm_options words with
+    | Ok options -> js_vm ~out src options
+    | Error _ ->
+      out js_vm_usage;
+      2)
+  | [] ->
+    out js_vm_usage;
+    2
+
+(* js-canvas's command line (JsCanvas.roc's main!): [arguments] are
+   `<frames> "<program>" [<keys>] [<clicks>]`; the exit code, 2 with the
+   usage message when the frames or the clicks don't parse. *)
+let js_canvas_main ~out arguments =
+  let usage () =
+    out js_canvas_usage;
+    2
+  in
+  match arguments with
+  | count_text :: src :: _ -> (
+    match (whole_number count_text, parsed_clicks (text_or_none arguments 3)) with
+    | Some frames, Some clicks -> js_canvas ~out ~frames ~keys:(String.split_on_char ',' (text_or_none arguments 2)) ~clicks src
+    | _ -> usage ())
+  | _ -> usage ()
