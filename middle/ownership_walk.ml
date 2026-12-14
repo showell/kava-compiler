@@ -1,0 +1,457 @@
+(* The walk of the ownership rules over the program's tree:
+   ownership_walk.mli says what it is. Roc oracle: KavaOwnershipWalk. *)
+
+open Ownership_paths
+open Ownership_names
+
+let entered (flow : flow) scope : flow = { flow with walk = scope_entered flow.walk scope }
+
+let jump_paths jumps = Long_lists.map (fun (jump : jump) -> jump.path) jumps
+
+(* A name declared by a pattern: live again, with no assignment's checks. *)
+let name_renewed ~name:_ ~slot ~at:_ (flow : flow) : flow =
+  match variable slot with Some binding -> { flow with path = renew flow.path binding } | None -> flow
+
+let rec block (code : Ast.block) (flow : flow) : out =
+  match code.scope with
+  | Some names ->
+    let scope = Ownership_scopes.scope code.base names in
+    prune_out (statements code.statements (entered flow scope)) scope
+  | None -> statements code.statements flow
+
+(* The statements in order, the scope's owned names and functions met
+   first (a function declaration is hoisted, and a closure in it may take an
+   owned name declared after it). *)
+and statements codes (flow : flow) : out =
+  let outer_walk = flow.walk in
+  let rec each (flow : flow) jumps_newest_first codes =
+    match codes with
+    | [] -> { falls = Some flow.path; jumps = List.rev jumps_newest_first }
+    | code :: rest -> (
+      let out = statement code flow in
+      let jumps_newest_first = List.rev_append out.jumps jumps_newest_first in
+      match next_flow out outer_walk with
+      | Some next -> each next jumps_newest_first rest
+      | None -> { falls = None; jumps = List.rev jumps_newest_first })
+  in
+  each (Ownership_scopes.hoisted_flow codes flow) [] codes
+
+(* One case for each statement form: long, as a dispatcher is. *)
+and statement (code : Ast.statement) (flow : flow) : out =
+  match code with
+  | Expression tree -> falling (expression tree Lent flow)
+  | Declare (_, declarators) ->
+    falling
+      (List.fold_left
+         (fun flow (declarator : Ast.declarator) ->
+           let flow = match declarator.init with Some tree -> expression tree Moved flow | None -> flow in
+           pattern_declared declarator.pattern flow)
+         flow declarators)
+  | Function_declaration { definition; _ } -> falling (function_made definition flow None)
+  | If (test, yes, no) ->
+    let tested = expression test Test flow in
+    let consequent_out = statement yes tested in
+    let alternate_out = statement no tested in
+    { falls = join_falls (Long_lists.append (falls_paths consequent_out) (falls_paths alternate_out));
+      jumps = Long_lists.append consequent_out.jumps alternate_out.jumps }
+  | While loop -> while_statement loop flow
+  | For loop -> stepped_loop_out loop flow
+  | For_of loop -> item_loop_out loop flow
+  | Block_statement inner -> block inner flow
+  | Return tree | Throw (tree, _) ->
+    let _given : flow = expression tree Moved flow in
+    { falls = None; jumps = [] }
+  | Try tried -> try_statement tried flow
+  | Switch switched -> switch_statement switched flow
+  | Break label -> { falls = None; jumps = [ { kind = Breaks; label; path = flow.path } ] }
+  | Continue label -> { falls = None; jumps = [ { kind = Continues; label; path = flow.path } ] }
+  | Labelled (label, body) ->
+    let out = statement body flow in
+    let is_mine (jump : jump) : bool = jump.kind = Breaks && jump.label = Some label in
+    { falls = join_falls (Long_lists.append (falls_paths out) (jump_paths (List.filter is_mine out.jumps)));
+      jumps = List.filter (fun jump -> not (is_mine jump)) out.jumps }
+  | Empty -> falling flow
+
+and while_statement (loop : Ast.while_loop) (flow : flow) : out =
+  let labels = loop.labels in
+  let pass (head : flow) : pass =
+    match loop.order with
+    | Test_first ->
+      let tested = expression loop.test Test head in
+      let out = statement loop.body tested in
+      { leaving_paths = [ tested.path ]; back_paths = falls_paths out; out }
+    | Test_after -> (
+      let out = statement loop.body head in
+      match join_falls (Long_lists.append (falls_paths out) (continue_paths labels out.jumps)) with
+      | Some path ->
+        let tested = expression loop.test Test { head with path } in
+        { leaving_paths = [ tested.path ]; back_paths = [ tested.path ]; out = { out with jumps = jumps_kept labels out.jumps } }
+      | None -> { leaving_paths = []; back_paths = []; out })
+  in
+  loop_out ~entry:flow ~labels ~pass
+
+and stepped_loop_out (loop : Ast.for_loop) (flow : flow) : out =
+  let scope = Ownership_scopes.scope loop.base loop.names in
+  let inside = entered flow scope in
+  let labels = loop.labels in
+  let started = statement loop.init inside in
+  match next_flow started inside.walk with
+  | None -> prune_out started scope
+  | Some begun ->
+    let pass (head : flow) : pass =
+      let tested = match loop.test with Some tree -> expression tree Test head | None -> head in
+      let body = statement loop.body tested in
+      let reached = Long_lists.append (falls_paths body) (continue_paths labels body.jumps) in
+      let leaving = match loop.test with Some _ -> [ tested.path ] | None -> [] in
+      let kept = { body with jumps = jumps_kept labels body.jumps } in
+      match join_falls reached with
+      | Some path ->
+        let before_step : flow = { head with path } in
+        let stepped = match loop.update with Some tree -> expression tree Lent before_step | None -> before_step in
+        { leaving_paths = leaving; back_paths = [ stepped.path ]; out = kept }
+      | None -> { leaving_paths = leaving; back_paths = []; out = kept }
+    in
+    prune_out (loop_out ~entry:begun ~labels ~pass) scope
+
+and item_loop_out (loop : Ast.for_of_loop) (flow : flow) : out =
+  let walked = expression loop.iterable Lent flow in
+  let scope = Ownership_scopes.scope loop.base loop.names in
+  (* A held container's items are lent to the loop, each name bound. *)
+  let items =
+    match Ownership_holds.held loop.iterable flow with
+    | Some held when not (Ownership_holds.are_items_values held.shape) ->
+      Some ({ name = held.root.name; binding = held.root.binding } : container), Ownership_holds.reached_shape held.shape Item
+    | _ -> (None, None)
+  in
+  let pass (head : flow) : pass =
+    let declared = pattern_declared loop.pattern head in
+    let bound =
+      match items with
+      | Some container, shape -> Ownership_scopes.items_declared loop.pattern ~container ~shape declared
+      | None, _ -> declared
+    in
+    let body = statement loop.body bound in
+    { leaving_paths = [ head.path ]; back_paths = falls_paths body; out = body }
+  in
+  prune_out (loop_out ~entry:(entered walked scope) ~labels:loop.labels ~pass) scope
+
+and try_statement (code : Ast.try_statement) (flow : flow) : out =
+  let spent_before = spent_count flow.walk in
+  let tried = block code.block flow in
+  let caught = caught_path ~tried ~flow ~spent_before in
+  let handled =
+    match code.handler with
+    | Some clause ->
+      let caught_flow : flow = { flow with path = caught } in
+      let out =
+        match clause.parameter with
+        | Some bound ->
+          let scope = Ownership_scopes.scope clause.base clause.names in
+          let given = pattern_declared bound (entered caught_flow scope) in
+          prune_out (block clause.body given) scope
+        | None -> block clause.body caught_flow
+      in
+      { falls = join_falls (Long_lists.append (falls_paths tried) (falls_paths out)); jumps = Long_lists.append tried.jumps out.jumps }
+    | None -> tried
+  in
+  match code.finalizer with
+  | Some final_block ->
+    let every = Long_lists.append (falls_paths handled) (jump_paths handled.jumps) in
+    let final_out = block final_block { flow with path = join_all caught every } in
+    let falls = match (handled.falls, final_out.falls) with Some _, Some path -> Some path | _ -> None in
+    { falls; jumps = Long_lists.append handled.jumps final_out.jumps }
+  | None -> handled
+
+and switch_statement (code : Ast.switch_statement) (flow : flow) : out =
+  let compared = expression code.discriminant Lent flow in
+  let start, scope =
+    match code.scope with
+    | Some names ->
+      let scope = Ownership_scopes.scope code.base names in
+      (entered compared scope, Some scope)
+    | None -> (compared, None)
+  in
+  let tests = List.fold_left (fun tests (case : Ast.case) -> match case.test with Some tree -> expression tree Lent tests | None -> tests) start code.cases in
+  let falling_paths, jumps_newest_first =
+    List.fold_left
+      (fun (falling_paths, jumps_newest_first) (case : Ast.case) ->
+        let out = statements case.statements { tests with path = join_all tests.path falling_paths } in
+        (falls_paths out, List.rev_append out.jumps jumps_newest_first))
+      ([], []) code.cases
+  in
+  let jumps = List.rev jumps_newest_first in
+  let is_mine (jump : jump) : bool = jump.kind = Breaks && jump.label = None in
+  let leaving = Long_lists.append falling_paths (jump_paths (List.filter is_mine jumps)) in
+  let has_default : bool = List.exists (fun (case : Ast.case) -> case.test = None) code.cases in
+  let all_leaving = if has_default then leaving else Long_lists.append leaving [ tests.path ] in
+  let out = { falls = join_falls all_leaving; jumps = List.filter (fun jump -> not (is_mine jump)) jumps } in
+  match scope with Some scope -> prune_out out scope | None -> out
+
+(* A pattern walked: [name_bound] for each name it binds, each default
+   walked as a hand-over, a member's or an index's parts read. *)
+and pattern_walked name_bound (code : Ast.pattern) (flow : flow) : flow =
+  match code with
+  | Leaf (To_name (name, slot, at)) -> name_bound ~name ~slot ~at flow
+  | Leaf (To_member (receiver, _)) -> expression receiver Lent flow
+  | Leaf (To_index (receiver, key)) -> expression key Lent (expression receiver Lent flow)
+  | Array_pattern (items, rest) ->
+    let flow =
+      List.fold_left
+        (fun flow (item : Ast.array_item) ->
+          match item with Item { pattern; default } -> pattern_walked name_bound pattern (default_walked default flow) | Hole -> flow)
+        flow items
+    in
+    (match rest with Some inner -> pattern_walked name_bound inner flow | None -> flow)
+  | Object_pattern (properties, rest) ->
+    let flow =
+      List.fold_left
+        (fun flow (property : Ast.property_pattern) -> pattern_walked name_bound property.value.pattern (default_walked property.value.default flow))
+        flow properties
+    in
+    (match rest with Some inner -> pattern_walked name_bound inner flow | None -> flow)
+
+(* A pattern's names declared: each live, with no assignment's checks. *)
+and pattern_declared code flow = pattern_walked name_renewed code flow
+
+(* A pattern's names given values: each live again, or refused when it
+   can't take one. *)
+and pattern_assigned code flow = pattern_walked name_assigned code flow
+
+and default_walked default flow = match default with Some tree -> expression tree Moved flow | None -> flow
+
+(* A function made here: its body judged in a walk of its own, and each
+   owned variable it captures taken by it, spent here. *)
+and function_made : 'name. 'name Ast.function_shape -> flow -> Ownership_holds.visiting option -> flow =
+ fun definition flow lent_items ->
+  let outer_path = flow.path and outer_walk = flow.walk in
+  let fact = Ownership_facts.parameters_at (facts outer_walk) definition.position.offset in
+  let scope = Ownership_scopes.scope definition.base definition.locals in
+  let walk = in_function (scope_entered outer_walk scope) definition.base in
+  captures_entered walk;
+  if fact <> None then add_matched walk definition.position.offset;
+  let inside = Ownership_scopes.parameters_tracked definition fact lent_items { path = outer_path; walk } in
+  let bound =
+    match definition.parameters.binding with
+    | Plain -> inside
+    | Patterned { items; rest } ->
+      (* A parameter's own default is refused before these rules run
+         (KavaRules.defaults_held); its pattern's defaults are walked with
+         the pattern. *)
+      let flow = List.fold_left (fun flow (item : Ast.defaulted_pattern) -> pattern_declared item.pattern flow) inside items in
+      (match rest with Some inner -> pattern_declared inner flow | None -> flow)
+  in
+  let _body : out = statements definition.statements bound in
+  List.fold_left
+    (fun (after : flow) binding ->
+      match tracked outer_path binding with
+      | Some held when held.owner = outer_walk.function_scope ->
+        (match spent_why held.name held.status with
+         | Some why -> refuse definition.position (why ^ ", and the closure here would take it")
+         | None -> ());
+        spend after held ~line:definition.position.line
+      | _ ->
+        capture outer_walk binding;
+        after)
+    { path = outer_path; walk = outer_walk } (captures_left walk)
+
+(* Two operands read in turn, each in its handling. *)
+and operands left left_handling right right_handling flow = expression right right_handling (expression left left_handling flow)
+
+(* A spread walked: refused when it would copy a held container's items
+   that aren't values. *)
+and spread_walked code (flow : flow) : flow =
+  (match Ownership_holds.held code flow with
+   | Some held when not (Ownership_holds.are_items_values held.shape) ->
+     let name = held.root.name in
+     refuse (Ownership_holds.reach_start code)
+       (Printf.sprintf "`...%s` copies `%s`'s items into another value, which would share them: hand `%s` over whole, or take each item out (`%s.take(...)`)"
+          name name name name)
+   | _ -> ());
+  expression code Lent flow
+
+(* An expression walked, the value it gives in its handling: refused when it
+   would keep what it reaches in a held variable. The left spine (a binary
+   or logical chain's left operands, a member's or an index's receivers, a
+   Chain's inside) is walked as Resolve walks it, by a loop: [down] goes to
+   the spine's foot, keeping what each node above does after its left side
+   as a function of the flow, innermost first, so a chain as long as the
+   program never deepens the stack. Each node is checked on the way down,
+   with the flow given, as the Roc's recursion checks it. *)
+and expression (code : Ast.expression) handling (flow : flow) : flow =
+  let rec down (code : Ast.expression) handling (above : (flow -> flow) list) =
+    (match handling with
+     | Kept | Moved | Handed -> (
+       match Ownership_holds.part code flow with
+       | Some (reached, reach) -> refuse (Ownership_holds.reach_start code) (Ownership_holds.part_kept reached.root reach)
+       | None -> ())
+     | Lent | Lent_for_change | Test -> ());
+    match code with
+    | Binary { operator = Add; left; right; _ } ->
+      (* A sum is never an object, so an item that isn't a value (an array, a
+         record) is only read by it. *)
+      let is_read operand : bool = Ownership_holds.part operand flow <> None in
+      let left_handling = if Ownership_handlings.is_lengthening right || is_read left then Lent else Kept in
+      let right_handling = if Ownership_handlings.is_lengthening left || is_read right then Lent else Kept in
+      down left left_handling ((fun read -> expression right right_handling read) :: above)
+    | Binary { left; right; _ } -> down left Lent ((fun read -> expression right Lent read) :: above)
+    | Logical (_, left, right) ->
+      let side = if handling = Test then Test else Kept in
+      down left side ((fun read -> either read (expression right side read)) :: above)
+    | Member { receiver; _ } | Optional_member { receiver; _ } -> down receiver Lent above
+    | Index { receiver; key; _ } | Optional_index { receiver; key; _ } -> down receiver Lent ((fun read -> expression key Lent read) :: above)
+    | Chain chain -> down chain handling above
+    | foot -> List.fold_left (fun flow after_left -> after_left flow) (expression_walked foot handling flow) above
+  in
+  down code handling []
+
+(* One case for each expression form at a spine's foot: long, as a
+   dispatcher is. *)
+and expression_walked (code : Ast.expression) handling (flow : flow) : flow =
+  match code with
+  | Name (name, slot, at) ->
+    (* `o.k = own v` and `let t = own v` hand `v` over. *)
+    let is_handed : bool = handling = Moved && argument_hold flow.walk at = Owned in
+    name_used ~name ~slot ~at ~handling:(if is_handed then Handed else handling) flow
+  | Template (texts, parts, _) ->
+    let part_handling = if List.exists (fun text -> text <> "") texts then Lent else Kept in
+    List.fold_left (fun flow part -> expression part part_handling flow) flow parts
+  | Array_lit (items, _) -> elements items Moved flow
+  | Object_lit parts ->
+    List.fold_left
+      (fun flow (part : Ast.object_part) ->
+        match part with
+        | Field { key = "take"; value = Function definition } ->
+          refuse definition.position "`take` is kava's: it moves an item out of a Map or an Array, so a method can't be named `take`: name it otherwise"
+        | Field property -> expression property.value Moved flow
+        | Object_spread (spread, _) -> spread_walked spread flow)
+      flow parts
+  | Unary { operand; _ } -> expression operand Lent flow
+  | Conditional (test, yes, no) ->
+    let tested = expression test Test flow in
+    let consequent_flow = expression yes handling tested in
+    let alternate_flow = expression no handling tested in
+    either consequent_flow alternate_flow
+  | Assign { target; operator; value; position; _ } -> assignment target operator value position flow
+  | Update { target; position = updated_at; _ } -> (
+    match target with
+    | To_name (name, slot, at) -> name_assigned ~name ~slot ~at (name_used ~name ~slot ~at ~handling:Lent flow)
+    | To_member (receiver, _) ->
+      Ownership_holds.change_met ~receiver ~change:"this update" ~at:updated_at flow;
+      expression receiver Lent flow
+    | To_index (receiver, key) ->
+      Ownership_holds.change_met ~receiver ~change:"this update" ~at:updated_at flow;
+      operands receiver Lent key Lent flow)
+  | Call { callee; arguments; position; _ } -> call callee arguments position flow
+  | Optional_call { callee = Member { key = "take"; position = at; _ }; _ } -> refuse at "a `take` is called with its arguments at once: write `m.take(k)`"
+  | Optional_call { callee; arguments; position; _ } -> call callee arguments position flow
+  | Function definition -> function_made definition flow None
+  | Destructure (pattern, given, _) -> pattern_assigned pattern (expression given Moved flow)
+  | New (callee, arguments, _) -> elements arguments Kept (expression callee Lent flow)
+  | Instance (_, methods) -> expression methods Moved flow
+  | Instance_of (given, class_expression, _, _) -> operands given Lent class_expression Lent flow
+  | Number _ | Text _ | Boolean _ | Null | Undefined -> flow
+  | Binary _ | Logical _ | Member _ | Optional_member _ | Index _ | Optional_index _ | Chain _ ->
+    invalid_arg "Ownership_walk.expression_walked: a spine's node is walked by expression's loop"
+
+and elements items handling flow =
+  List.fold_left
+    (fun flow (item : Ast.element) -> match item with Single tree -> expression tree handling flow | Spread (tree, _) -> spread_walked tree flow)
+    flow items
+
+(* An owned append (`s = s + piece`, or `s += piece`): the name read as a
+   lend at [appended_at], the piece lent, the name given its new value, and
+   the append recorded. *)
+and owned_append ~name ~slot ~name_at ~appended_at ~piece ~append flow =
+  let read = name_used ~name ~slot ~at:appended_at ~handling:Lent flow in
+  let pieced = expression piece Lent read in
+  with_append (name_assigned ~name ~slot ~at:name_at pieced) append
+
+and assignment (target : Ast.target) (operator : Ast.assignment_operator) given (at : Lexer.source_position) (flow : flow) : flow =
+  let given_handling = match operator with Combine _ -> Lent | Set | Logically _ -> Moved in
+  match target with
+  | To_name (name, slot, name_at) -> (
+    let owned = owned_variable slot flow in
+    let is_self appended : bool = match owned with Some binding -> Ownership_handlings.names_variable appended binding | None -> false in
+    match (operator, (given : Ast.expression)) with
+    | Set, Binary { operator = Add; left = Name (_, _, appended_at) as appended; right = piece; position = operator_at; _ } when is_self appended ->
+      owned_append ~name ~slot ~name_at ~appended_at ~piece ~append:{ name = appended_at; operator = operator_at } flow
+    | Combine Add, _ when owned <> None ->
+      owned_append ~name ~slot ~name_at ~appended_at:name_at ~piece:given ~append:{ name = name_at; operator = at } flow
+    | Set, _ -> name_assigned ~name ~slot ~at:name_at (expression given Moved flow)
+    | Combine _, _ ->
+      let read = name_used ~name ~slot ~at:name_at ~handling:Lent flow in
+      name_assigned ~name ~slot ~at:name_at (expression given Lent read)
+    | Logically _, _ ->
+      let read = name_used ~name ~slot ~at:name_at ~handling:Test flow in
+      let assigned = name_assigned ~name ~slot ~at:name_at (expression given Moved read) in
+      either read assigned)
+  | To_member (receiver, _) ->
+    Ownership_holds.change_met ~receiver ~change:"this assignment" ~at flow;
+    expression given given_handling (expression receiver Lent flow)
+  | To_index (receiver, key) ->
+    Ownership_holds.change_met ~receiver ~change:"this assignment" ~at flow;
+    expression given given_handling (operands receiver Lent key Lent flow)
+
+(* A call: its callee read, and each argument in the handling its hold and
+   the callee's parameter give it. *)
+and call (callee : Ast.expression) arguments (call_at : Lexer.source_position) (flow : flow) : flow =
+  let called =
+    match callee with
+    | Member { receiver; key; _ } -> expression receiver (if Ownership_handlings.is_self_giving_method key then Kept else Lent) flow
+    | _ -> expression callee Lent flow
+  in
+  let is_log : bool = Ownership_handlings.is_console_log callee in
+  Ownership_holds.method_change_met callee called;
+  Ownership_holds.take_met ~callee ~call_at called;
+  let visiting = Ownership_holds.visiting ~callee ~count:(List.length arguments) flow in
+  let _, walked =
+    List.fold_left
+      (fun (number, (walked : flow)) (argument : Ast.element) ->
+        let walked =
+          match (argument, visiting) with
+          | Spread (tree, _), _ when is_log -> expression tree Lent walked
+          | Spread (tree, _), _ -> spread_walked tree walked
+          | Single (Function definition), Some items when number = 0 -> function_made definition walked (Some items)
+          | Single tree, Some items when number = 0 ->
+            let method_name = match callee with Member { key; _ } -> key | _ -> "the method" in
+            let container = items.container.name in
+            let at =
+              match Ownership_holds.first_place tree with
+              | Some place -> place
+              | None -> ( match Ownership_holds.first_place callee with Some place -> place | None -> call_at)
+            in
+            refuse at
+              (Printf.sprintf "`%s.%s`'s callback must be written in place, so its use of each item can be held: write `%s.%s((item) => ...)`" container
+                 method_name container method_name)
+          | Single tree, _ -> (
+            let place = Ownership_holds.first_place tree in
+            let hold : Kava_types.hold = match place with Some at -> argument_hold flow.walk at | None -> Shared in
+            let parameter = Ownership_handlings.parameter ~callee ~number flow in
+            (* A refusal names a callee the program declares, which has a place. *)
+            let refused why =
+              let refused_at =
+                match place with
+                | Some at -> at
+                | None -> (
+                  match Ownership_holds.first_place callee with
+                  | Some at -> at
+                  | None -> invalid_arg "Ownership_walk.call: a refused call's callee is a name")
+              in
+              refuse refused_at why
+            in
+            let handling =
+              match Ownership_handlings.argument_handling ~tree ~hold ~parameter ~is_log with Ok found -> found | Error why -> refused why
+            in
+            (match (hold, tree) with
+             | In_out, Name (written, slot, _) -> (
+               match variable slot with
+               | Some binding when Ownership_handlings.is_lent_twice ~callee ~arguments ~number binding ->
+                 refused (Printf.sprintf "`%s` is lent for change in this call, and used in it again" written)
+               | _ -> ())
+             | _ -> ());
+            expression tree handling walked)
+        in
+        (number + 1, walked))
+      (0, called) arguments
+  in
+  walked
