@@ -209,24 +209,11 @@ let number_tests () =
   check "U8.minus" (U8.minus 5 5 = 0);
   crashes "U8.minus below 0" (fun () -> U8.minus 0 1);
   check "U8 comparisons" (U8.is_lt 1 2 && U8.is_lte 2 2 && U8.is_gt 3 2 && U8.is_gte 2 2 && U8.is_eq 7 7);
-  check "U8.to_u32" (U8.to_u32 255 = 255);
   check "U8.to_f64" (U8.to_f64 15 = 15.0);
   check "U8.div_trunc_by" (U8.div_trunc_by 255 16 = 15 && U8.div_trunc_by 7 1 = 7);
   crashes "U8.div_trunc_by 0" (fun () -> U8.div_trunc_by 7 0);
   check "U8.rem_by" (U8.rem_by 255 16 = 15 && U8.rem_by 16 16 = 0);
   crashes "U8.rem_by 0" (fun () -> U8.rem_by 7 0);
-  (* U32 *)
-  check "U32.plus at the top" (U32.plus 0xFFFF_FFFE 1 = 0xFFFF_FFFF);
-  crashes "U32.plus past the top" (fun () -> U32.plus 0xFFFF_FFFF 1);
-  check "U32.times" (U32.times 0x10000 0xFFFF = 0xFFFF_0000);
-  crashes "U32.times past the top" (fun () -> U32.times 0x10000 0x10000);
-  check "U32.times 0" (U32.times 0 0xFFFF_FFFF = 0);
-  check "U32.div_trunc_by" (U32.div_trunc_by 4095 64 = 63);
-  (* Builtin.roc's examples, each beside a near miss. *)
-  check "I32.shr_wrap (Builtin.roc: 32 by 2 is 8, -32 by 2 is -8, 32 by 32 is 32)"
-    (I32.shr_wrap 32 2 = 8 && I32.shr_wrap (-32) 2 = -8 && I32.shr_wrap 32 32 = 32);
-  check "near miss: I32.shr_wrap of -1 stays -1 (the sign fills)" (I32.shr_wrap (-1) 31 = -1);
-  check "I32.to_f64, exact at the ends" (I32.to_f64 (-0x8000_0000) = -2147483648.0 && I32.to_f64 0x7FFF_FFFF = 2147483647.0);
   (* The VM's V1+V2 builtins (docs/builtins.md); Builtin.roc's examples where it gives one. *)
   check "F64.rem_by (Builtin.roc: 7.5 by 2.0 is 1.5, -7.5 by 2.0 is -1.5)" (F64.rem_by 7.5 2.0 = 1.5 && F64.rem_by (-7.5) 2.0 = -1.5);
   check "F64.max (Builtin.roc: 5 and 3 is 5, -3 and -1 is -1); a NaN first gives the second"
@@ -312,11 +299,6 @@ let number_tests () =
   check "Rstr.repeat" (Rstr.repeat "ab" 3 = "ababab" && Rstr.repeat "x" 0 = "");
   check "Rtry.map_err maps an Err" (Rtry.map_err (Error 1) (fun e -> e + 1) = (Error 2 : (unit, int) result));
   check "near miss: Rtry.map_err leaves an Ok" (Rtry.map_err (Ok "x") (fun e -> e + 1) = (Ok "x" : (string, int) result));
-  crashes "U32.div_trunc_by 0" (fun () -> U32.div_trunc_by 1 0);
-  check "U32.rem_by" (U32.rem_by 4095 64 = 63);
-  crashes "U32.rem_by 0" (fun () -> U32.rem_by 1 0);
-  check "U32.to_u8_wrap" (U32.to_u8_wrap 0x1E2 = 0xE2 && U32.to_u8_wrap 0x7F = 0x7F);
-  check "U32 comparisons" (U32.is_lt 0x7F 0x80 && not (U32.is_lt 0x80 0x80) && U32.is_gte 0xDFFF 0xD800);
   (* U64 *)
   check "U64.plus" (U64.plus 2 3 = 5);
   check "U64.minus to 0" (U64.minus 1 1 = 0);

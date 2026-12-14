@@ -348,9 +348,9 @@ errors and the names check are still to come, as they were for U1+U2.
   only on the square headings", the js README). `vm-numbers 1` settles this
   before anything runs. If they differ, the port needs Roc's own
   implementations in the library.
-- *32-bit operations.* ToInt32 and ToUint32 go through U32 and I32 with
-  wrapping (ValueRules.word_of, `to_i32_wrap`, `shr_wrap`). The library has
-  U32 but no I32; OCaml's 63-bit int must be masked exactly. Library tests
+- *32-bit operations.* ToInt32 and ToUint32 are vm/js_word.ml's, the one
+  home of JavaScript's 32-bit word: an Int32, so the bits are the same
+  under js_of_ocaml's 32-bit int and wasm_of_ocaml's 31-bit one. Tests
   from Roc's repl, as test/test_roc.ml's are, plus `vm-numbers 1`.
 - *Text of floats.* `String(n)` and console.log's numbers are
   NumberText.text_for: the hand front_end/number_text.ml over the library's

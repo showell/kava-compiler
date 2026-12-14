@@ -114,13 +114,16 @@ library keeps a Str as an OCaml string that is valid UTF-8, which only
 | `Str.concat` | the two Strs one after the other; also what `"${a}b"` interpolation builds | Parser.roc:1960, NumberText.roc:100 | :2267 |
 | `Str.is_eq` (`==`) | the same bytes | Lexer.roc:585 | :2931 |
 
-## Numbers: `Roc.U8`, `Roc.U32`, `Roc.U64`, `Roc.I64`, `Roc.F64`
+## Numbers: `Roc.U8`, `Roc.U64`, `Roc.I64`, `Roc.F64`
 
 Roc's integer `plus`, `minus` and `times` crash when the answer does not fit
 the type (the `_wrap` and `_saturated` forms are the ones that don't);
 `div_*_by` and `rem_by` crash on a zero divisor (`src/builtins/num.zig`).
-OCaml's `int` has 63 bits and wraps silently, so every operator here is a
-checked function. Each type's operators include the comparisons
+OCaml's `int` has 63 bits natively (32 under js_of_ocaml, 31 under
+wasm_of_ocaml) and wraps silently, so every operator here is a checked
+function; a float made an int is bounded by the target's int
+(roc_builtins/int_bound.ml), and past it crashes. JavaScript's 32-bit
+words are the VM's, not the library's: vm/js_word.ml, on Int32. Each type's operators include the comparisons
 (`is_eq`, `is_lt`, `is_lte`, `is_gt`, `is_gte`: `==`, `<`, `<=`, `>`, `>=`).
 
 | Builtin | Roc meaning | Use | Roc |
@@ -128,17 +131,7 @@ checked function. Each type's operators include the comparisons
 | `U8.plus`, `U8.minus` | `+`, `-`; crash outside 0..255 (`byte - '0'`) | Lexer.roc:331, :333 | :7377, :7429 |
 | `U8` comparisons | | Lexer.roc:316, :332 | :7271-:7308 |
 | `U8.div_trunc_by`, `U8.rem_by` | quotient and remainder; crash on 0 | TokenLines.roc:136 | |
-| `U8.to_u32` | widening | Lexer.roc:366, :388 | :7917 |
 | `U8.to_f64` | exact | Lexer.roc:317 | :7934 |
-| `U32.plus`, `U32.times` | `+`, `*`; crash outside 0..2^32-1 | Lexer.roc:366, :388, :411 | :10778, :10859 |
-| `U32.div_trunc_by`, `U32.rem_by` | quotient and remainder; crash on 0 | Lexer.roc:411, :415 | :10962, :10968 |
-| `U32.to_u8_wrap` | the low 8 bits | Lexer.roc:409 | :11367 |
-| `U32.to_i32_wrap` | the same 32 bits read as an I32 (3000000000 is -1294967296) | js/roc/ValueRules.roc:718, :748 | `to_i32_wrap` (read at the box's Roc checkout) |
-| `U32.bitwise_and`, `_or`, `_xor`, `_not` | bit by bit, within 32 bits | js/roc/ValueRules.roc:706-:756 | `bitwise_and` and the rest |
-| `U32.shl_wrap`, `U32.shr_zf_wrap` | shifts, the count modulo 32 (`shl_wrap(1, 32)` is 1), bits past 32 lost, zeros filling a right shift | js/roc/ValueRules.roc:715, :721 | `shl_wrap`, `shr_zf_wrap` |
-| `I32.shr_wrap` | the arithmetic right shift, the count modulo 32 (`shr_wrap(-32, 2)` is -8); `Roc.I32`, an OCaml int | js/roc/ValueRules.roc:718 | `shr_wrap` |
-| `I32.to_f64` | exact | js/roc/ValueRules.roc:718, :748 | `to_f64` |
-| `U32` comparisons | | Lexer.roc:398, :408 | :10673-:10709 |
 | `U64.plus`, `U64.minus` | `+`, `-`; crash outside 0..2^64-1 (`tokens.len() - 1` on an empty list crashes) | Lexer.roc:98, ParserBasics.roc:341 | :12579, :12631 |
 | `U64.min` | the smaller | ParserBasics.roc:341 | :12568 |
 | `U64.div_trunc_by` (`//`) | the quotient, toward zero; crashes on 0 (its example: 7 by 2 is 3) | js/roc/Heap.roc:388 | `div_trunc_by` (read at the box's Roc checkout) |
@@ -278,8 +271,7 @@ above (docs/VM.md, lane 2). "Roc" is read at the box's Roc checkout.
 | `Dict.map`, `Dict.remove` | each value mapped with its key; the key's entry gone, unchanged when absent | Heap.roc |
 | `Str.repeat` | `n` copies | Inspect.roc |
 | `U64.times`, `U64.max`, `U64.to_f64` | checked (past 63 bits refused); the larger; the nearest double | Inspect.roc, ValueRules.roc |
-| `U32.to_f64`, `U8.to_u64` | exact | ValueRules.roc, Inspect.roc |
-| `I64.to_u32_wrap` | the low 32 bits | ValueRules.roc |
+| `U8.to_u64` | exact | Inspect.roc |
 | `F64.minus`, `F64.max`, `F64.sqrt`, `F64.pow`, `F64.rem_by` | IEEE; max is `if a > b then a else b` (a NaN gives the second); sqrt of a negative crashes; pow Roc's own (below); rem_by the dividend's sign (fmod) | Inspect.roc, ValueRules.roc |
 | `F64.sin`, `F64.cos`, `F64.tan`, `F64.atan`, `F64.pow` | Roc's own binary64 algorithms (src/builtins/float_math/: fdlibm's pow and atan, musl's sin, cos, tan and their argument reduction), ported exactly in roc_builtins/float_math.ml; the C library's differ in the last bit on some inputs, and pow(-1, y) for a huge even y is infinity, Roc's answer, where JavaScript's is 1 (docs/VM.md, lane 3) | BuiltinRules.roc, Canvas.roc, ValueRules.roc (`power`) |
 | `F64.abs` | the sign bit cleared (-0 is 0) | BuiltinRules.roc |

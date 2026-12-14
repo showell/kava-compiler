@@ -22,7 +22,7 @@ deleted on 2026-12-14 and are in git history (docs/PLAN.md).
   checks the gates run.
 - `roc_builtins/`: the support library `roc`. It gives each Roc builtin that the
   front end and the VM call Roc's exact meaning. Each one is in its own module:
-  `Rlist` (List, a persistent vector), `Rstr` (Str), `U8`, `U32`, `U64`,
+  `Rlist` (List, a persistent vector), `Rstr` (Str), `U8`, `U64`,
   `I64`, `F64`, `Rdict` (Dict), `Rset` (Set) and `Rbox` (Box). When Roc
   crashes, the library raises `Roc.Crash.Crash`.
 - `docs/builtins.md`: the library's allow-list. It lists every builtin the
