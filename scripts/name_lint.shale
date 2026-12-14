@@ -4,7 +4,7 @@
 --
 --   shale scripts/name_lint.shale
 --
--- budget: steps=20000000
+-- budget: steps=40000000
 -- (It spent about 8.8M steps at 824 bindings: re_lines and re_find, and
 -- without_comments over every file; the budget leaves room as the code
 -- grows.)
@@ -38,7 +38,7 @@
 const WHO = "scripts/name_lint.shale"
 -- without_comments, shared with fault_texts.shale.
 use("./ocaml_comments.shale")
-const FOLDERS = {"front_end", "commands", "checks", "transpiler/checks"}
+const FOLDERS = {"front_end", "commands", "checks", "transpiler/checks", "middle"}
 
 -- "<file> <name>" -> why it is allowed. Exact, never patterns.
 function allowed()
