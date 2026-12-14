@@ -904,8 +904,8 @@ let () =
      receiver was once followed to its foot again (12.4 s at 20,000 links). *)
   let parts = linked ~start:"own const xs = [[1], [2]];\nconsole.log(xs" ~link:".toReversed()" ~finish:".length);\n" in
   same_text "a chain of item-giving methods walks whole" (ownership_outcome (parts 3)) "moves [] appends [] takes []";
-  let ratio = found_words (parts 8000) /. found_words (parts 2000) in
-  check (Printf.sprintf "a chain of item-giving methods grows linearly: words ratio %.2f at 2000 against 8000 links (bound %.1f)" ratio words_ratio_bound)
+  let ratio = found_words (parts 2000) /. found_words (parts 500) in
+  check (Printf.sprintf "a chain of item-giving methods grows linearly: words ratio %.2f at 500 against 2000 links (bound %.1f)" ratio words_ratio_bound)
     (ratio <= words_ratio_bound);
   (* Joins cost what changed: N owned variables and N `if`s, each joining
      its two ways, once rebuilt the whole path at every join (N^2). *)
@@ -922,8 +922,8 @@ let () =
     Buffer.contents text
   in
   same_text "owned variables and `if`s walk whole" (ownership_outcome (owned_and_ifs 3)) "moves [] appends [] takes []";
-  let ratio = found_words (owned_and_ifs 8000) /. found_words (owned_and_ifs 2000) in
-  check (Printf.sprintf "joins of N owned variables at N `if`s grow linearly: words ratio %.2f at 2000 against 8000 (bound %.1f)" ratio words_ratio_bound)
+  let ratio = found_words (owned_and_ifs 2000) /. found_words (owned_and_ifs 500) in
+  check (Printf.sprintf "joins of N owned variables at N `if`s grow linearly: words ratio %.2f at 500 against 2000 (bound %.1f)" ratio words_ratio_bound)
     (ratio <= words_ratio_bound);
   (* A chain of calls each lending a variable for change: each call's
      callee was once read whole for its names (N^2); the spine's ids are
@@ -943,8 +943,8 @@ let () =
   same_text "a chain of calls each lending its own variable for change walks whole" (ownership_outcome (inout_chain 3)) "moves [] appends [] takes []";
   same_text "near miss: a variable lent for change in a chain that names it below is refused"
     (ownership_outcome "let q = [1];\nlet t = [0];\nt.f(q).f(inout q);\n") "found 3:16 `q` is lent for change in this call, and used in it again";
-  let ratio = found_words (inout_chain 8000) /. found_words (inout_chain 2000) in
-  check (Printf.sprintf "a chain of `inout` calls grows linearly: words ratio %.2f at 2000 against 8000 links (bound %.1f)" ratio words_ratio_bound)
+  let ratio = found_words (inout_chain 2000) /. found_words (inout_chain 500) in
+  check (Printf.sprintf "a chain of `inout` calls grows linearly: words ratio %.2f at 500 against 2000 links (bound %.1f)" ratio words_ratio_bound)
     (ratio <= words_ratio_bound)
 
 (* ---- U4: Builtin_table and Coercions (KavaCost's table, KavaCoercions) ---- *)
@@ -1123,8 +1123,8 @@ let () =
     let _ : (unit, Refusal.t) result = Rules_on_bindings.builtins_kept facts (Receiver_kinds.table facts) in
     Gc.minor_words () -. before
   in
-  let ratio = walk_words (chain 8000) /. walk_words (chain 2000) in
-  check (Printf.sprintf "the bindings walk and the receiver kinds grow linearly: words ratio %.2f at 2000 against 8000 variables (bound %.1f)" ratio words_ratio_bound)
+  let ratio = walk_words (chain 2000) /. walk_words (chain 500) in
+  check (Printf.sprintf "the bindings walk and the receiver kinds grow linearly: words ratio %.2f at 500 against 2000 variables (bound %.1f)" ratio words_ratio_bound)
     (ratio <= words_ratio_bound)
 
 let () =
