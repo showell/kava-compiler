@@ -100,3 +100,11 @@
  (modules test_wasm_encode)
  (libraries wasm_backend)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
+
+; The machine's number slots (vm/machine.ml): numbers the value stack holds
+; unboxed, a random walk of stack operations held to a model stack.
+(test
+ (name test_number_slots)
+ (modules test_number_slots)
+ (libraries roc compiler vm)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))

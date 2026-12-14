@@ -38,10 +38,6 @@ type boxed_updated_argument =
 (* port-suspect 2 anonymous-record-type: named for the record boxed_updated takes as argument (Roc line 410) *)
 Bytecode.op_update_boxed
 
-type own_property_result = 
-(* port-suspect 2 anonymous-union-type: named for the union own_property takes as result (Roc line 592) *)
-Heap.value option
-
 type stored_argument = 
 (* port-suspect 2 anonymous-record-type: named for the record stored takes as argument (Roc line 622) *)
 { key : Heap.value; 
@@ -174,7 +170,8 @@ end))
 let binary (machine : Machine.machine) (operator : Ast.binary_operator) (
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 133) *)
 at : Lexer.source_position) : Machine.machine =
-begin
+if Machine.numbers_combined machine operator then machine
+else begin
 let right = (Machine.value_at (machine) (1)) in
 let left = (Machine.value_at (machine) (2)) in
 (match (left, right) with
@@ -370,11 +367,8 @@ let evaluated_2 = ((Value_rules.line_note (at))) in
 ("unsupported: `++` or `--` on a " ^ evaluated_1 ^ evaluated_2))))
 
 let local_updated (machine : Machine.machine) (slot : int) (step : Bytecode.update) : Machine.machine =
-(match (Machine.slot_value (machine) (slot)) with
-| Heap.Number (old) -> ((let evaluated_1 = (Machine.with_slot (machine) (slot) (Heap.Number ((F64.plus (old) ((step : Bytecode.update).delta))))) in
-let evaluated_2 = (update_answer (step) (old)) in
-(Machine.pushed (evaluated_1) (evaluated_2))))
-| current -> ((not_a_number_update (machine) (current) ((step : Bytecode.update).at))))
+  if Machine.local_number_stepped machine slot step then machine
+  else not_a_number_update machine (Machine.slot_value machine slot) step.at
 
 let boxed_updated (machine : Machine.machine) (({ slot = slot; name = name; kind = kind; step = step; _ } : boxed_updated_argument) : boxed_updated_argument) : Machine.machine =
 begin
@@ -491,27 +485,27 @@ end)
 end))
 end
 
+(* An index read that is not an array's item at a position: the value
+   rules' answer, over the holder and the key on top. *)
+let index_read_by_rules (machine : Machine.machine) (holder : Heap.value) (at : Lexer.source_position) : Machine.machine =
+  let key = Machine.value_at machine 1 in
+  (* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 614) *)
+  let place = U64.minus (Machine.top machine) 2 in
+  Machine.with_rule_answer machine (Value_rules.indexed_value (Machine.rules_view machine) holder key at) place
+
+(* An array's item at a position the key names, read with no Heap.value
+   built for the key (Machine.index_at); anything else by the rules. *)
 let index_read (machine : Machine.machine) (
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 600) *)
 at : Lexer.source_position) : Machine.machine =
-begin
-let holder = (Machine.value_at (machine) (2)) in
-let key = (Machine.value_at (machine) (1)) in
-let found = (match (holder, (Value_rules.index_of (key))) with
-| (Heap.Reference (id), Ok (position)) -> ((match (Heap_store.cell ((Machine.store machine)) (id)) with
-| Heap.Array (items) -> (Some (Heap.Items.value_at items position))
-| _ -> ((None : own_property_result))))
-| _ -> ((None : own_property_result))) in
-(match found with
-| Some (value) -> ((Machine.replaced (machine) (2) (value)))
-| None -> (begin
-(let evaluated_2 = (Value_rules.indexed_value ((Machine.rules_view machine)) (holder) (key) (at)) in
-let evaluated_3 = 
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 614) *)
-(U64.minus ((Machine.top machine)) (2)) in
-(Machine.with_rule_answer (machine) (evaluated_2) (evaluated_3)))
-end))
-end
+  let holder = Machine.value_at machine 2 in
+  let position = Machine.index_at machine 1 in
+  match holder with
+  | Heap.Reference id when position >= 0 -> (
+    match Heap_store.cell (Machine.store machine) id with
+    | Heap.Array items -> Machine.replaced machine 2 (Heap.Items.value_at items position)
+    | _ -> index_read_by_rules machine holder at)
+  | _ -> index_read_by_rules machine holder at
 
 let index_written (machine : Machine.machine) (
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 654) *)

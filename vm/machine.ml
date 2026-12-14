@@ -32,10 +32,13 @@ type handler = { depth : int; code : int; pc : int; base : int; top : int; kind 
    are four parallel int arrays, [0, depth) in use (a caller's code, pc,
    base and the place its answer goes), so a call allocates nothing; the
    handlers are handlers' [0, handler_count). Both grow as the stack does
-   and stay in this file. *)
+   and stay in this file. A number on the stack may be held unboxed: its
+   slot holds [unboxed_number_mark] and its float is numbers' slot at the
+   same index (see "The number slots" below). *)
 type machine = {
   mutable store : Heap_store.t;
   mutable stack : Heap.value array;
+  mutable numbers : float array;
   mutable top : int;
   mutable frame_codes : int array;
   mutable frame_pcs : int array;
@@ -113,27 +116,78 @@ let stepped (machine : machine) : machine =
     machine
   end
 
-(* The value stack: the array's one home. Every read and write of a slot
-   goes through stack_value and stack_written, which crash outside
-   [0, top), and only pushed grows it. *)
+(* The value stack: the arrays' one home. Every read and write of a slot
+   goes through stack_value, stack_written and the copies below, which
+   crash outside [0, top), and only room_pushed grows them. *)
 
 let stack_start_capacity : int = 256
 
+(* The number slots. A number the stack holds unboxed: its slot in stack
+   holds this mark, and its float is numbers' slot at the same index (a
+   float array, so ocamlopt keeps it unboxed). The VM's number operations
+   below (pushed_number, numbers_combined, local_number_stepped, index_at)
+   read and write numbers' floats with no Heap.value built, and stack_value,
+   the one reader for everything else, boxes a marked slot into a
+   Heap.Number (once: the box replaces the mark). The mark is made here and
+   no reader gives it out, so no other value is it. numbers' slots under an
+   unmarked slot hold nothing anyone reads. *)
+let unboxed_number_mark : Heap.value = Heap.Number (Sys.opaque_identity Float.nan)
+
 let stack_value (machine : machine) (index : int) (crash_text : Rstr.t) : Heap.value =
-  if index >= 0 && index < machine.top then Array.unsafe_get machine.stack index else Crash.crash crash_text
+  if index >= 0 && index < machine.top then begin
+    let value = Array.unsafe_get machine.stack index in
+    if value != unboxed_number_mark then value
+    else begin
+      let boxed = Heap.Number (Array.unsafe_get machine.numbers index) in
+      Array.unsafe_set machine.stack index boxed;
+      boxed
+    end
+  end
+  else Crash.crash crash_text
 
 let stack_written (machine : machine) (index : int) (value : Heap.value) (crash_text : Rstr.t) : unit =
   if index >= 0 && index < machine.top then Array.unsafe_set machine.stack index value else Crash.crash crash_text
 
-let pushed (machine : machine) (value : Heap.value) : machine =
+(* A slot's value, boxed or marked, and its float copied to another slot:
+   both inside [0, top), which the callers check. *)
+let slot_copied (machine : machine) ~(from : int) ~(into : int) : unit =
+  Array.unsafe_set machine.stack into (Array.unsafe_get machine.stack from);
+  Array.unsafe_set machine.numbers into (Array.unsafe_get machine.numbers from)
+
+let is_inside (machine : machine) (index : int) : bool = index >= 0 && index < machine.top
+
+(* One more slot on top, the arrays grown when full; gives its index. The
+   caller writes it. *)
+let room_pushed (machine : machine) : int =
   let top = machine.top in
   if top = Array.length machine.stack then begin
     let grown = Array.make (2 * top) Heap.Undefined in
     Array.blit machine.stack 0 grown 0 top;
-    machine.stack <- grown
+    machine.stack <- grown;
+    let grown_numbers = Array.make (2 * top) 0.0 in
+    Array.blit machine.numbers 0 grown_numbers 0 top;
+    machine.numbers <- grown_numbers
   end;
-  Array.unsafe_set machine.stack top value;
   machine.top <- top + 1;
+  top
+
+let pushed (machine : machine) (value : Heap.value) : machine =
+  let at = room_pushed machine in
+  Array.unsafe_set machine.stack at value;
+  machine
+
+(* A number pushed unboxed. *)
+let pushed_number (machine : machine) (number : float) : machine =
+  let at = room_pushed machine in
+  Array.unsafe_set machine.stack at unboxed_number_mark;
+  Array.unsafe_set machine.numbers at number;
+  machine
+
+(* A copy of the slot at index pushed, unboxed if it is. *)
+let pushed_copy (machine : machine) (index : int) (crash_text : Rstr.t) : machine =
+  if not (is_inside machine index) then Crash.crash crash_text;
+  let at = room_pushed machine in
+  slot_copied machine ~from:index ~into:at;
   machine
 
 let value_at (machine : machine) (depth : int) : Heap.value =
@@ -150,29 +204,51 @@ let dropped (machine : machine) (count : int) : machine =
 let with_result (machine : machine) (place : int) (value : Heap.value) : machine =
   pushed (dropped machine (U64.minus machine.top place)) value
 
+(* with_result with the top value, unboxed if it is. *)
+let with_top_result (machine : machine) (place : int) : machine =
+  let from = machine.top - 1 in
+  if place >= 0 && place < from then begin
+    slot_copied machine ~from ~into:place;
+    dropped machine (from - place)
+  end
+  else if place = from then machine
+  else with_result machine place (stack_value machine from "Machine.with_top_result: a value on the stack")
+
 let replaced (machine : machine) (count : int) (value : Heap.value) : machine =
   let place = U64.minus machine.top count in
   with_result machine place value
 
-let duplicated_pair (machine : machine) : machine =
-  let lower = value_at machine 2 in
-  let upper = value_at machine 1 in
-  pushed (pushed machine lower) upper
+let duplicated (machine : machine) : machine =
+  pushed_copy machine (machine.top - 1) "Machine.duplicated: a value on the stack"
 
-let nipped (machine : machine) : machine =
-  let upper = value_at machine 1 in
-  replaced machine 2 upper
+let duplicated_pair (machine : machine) : machine =
+  let lower = machine.top - 2 in
+  let pushing = pushed_copy machine lower "Machine.duplicated_pair: two values on the stack" in
+  pushed_copy pushing (lower + 1) "Machine.duplicated_pair: two values on the stack"
+
+let nipped (machine : machine) : machine = with_top_result machine (U64.minus machine.top 2)
+
+(* The slots at lower and upper exchanged, unboxed numbers and all. *)
+let exchanged (machine : machine) ~(lower : int) ~(upper : int) (crash_text : Rstr.t) : unit =
+  if not (is_inside machine lower && is_inside machine upper) then Crash.crash crash_text;
+  let value = Array.unsafe_get machine.stack lower in
+  let number = Array.unsafe_get machine.numbers lower in
+  slot_copied machine ~from:upper ~into:lower;
+  Array.unsafe_set machine.stack upper value;
+  Array.unsafe_set machine.numbers upper number
 
 let swapped (machine : machine) : machine =
-  let lower = value_at machine 2 in
-  let upper = value_at machine 1 in
-  pushed (pushed (dropped machine 2) upper) lower
+  let top = machine.top in
+  exchanged machine ~lower:(top - 2) ~upper:(top - 1) "Machine.swapped: two values on the stack";
+  machine
 
+(* first, second, third (third the top) become second, third, first. *)
 let rotated (machine : machine) : machine =
-  let first = value_at machine 3 in
-  let second = value_at machine 2 in
-  let third = value_at machine 1 in
-  pushed (pushed (pushed (dropped machine 3) second) third) first
+  let top = machine.top in
+  let crash_text = "Machine.rotated: three values on the stack" in
+  exchanged machine ~lower:(top - 3) ~upper:(top - 2) crash_text;
+  exchanged machine ~lower:(top - 2) ~upper:(top - 1) crash_text;
+  machine
 
 let slot_value (machine : machine) (slot : int) : Heap.value =
   stack_value machine (machine.base + slot) "Machine.slot_value: a slot of the frame"
@@ -181,9 +257,116 @@ let with_slot (machine : machine) (slot : int) (value : Heap.value) : machine =
   stack_written machine (machine.base + slot) value "Machine.with_slot: a slot of the frame";
   machine
 
-let local_set (machine : machine) (slot : int) : machine =
-  let upper = value_at machine 1 in
-  dropped (with_slot machine slot upper) 1
+let slot_pushed (machine : machine) (slot : int) : machine =
+  pushed_copy machine (machine.base + slot) "Machine.slot_pushed: a slot of the frame"
+
+(* The top value copied to the frame's slot, and kept on top. *)
+let slot_stored (machine : machine) (slot : int) : machine =
+  let into = machine.base + slot in
+  let from = machine.top - 1 in
+  if not (is_inside machine into && is_inside machine from) then
+    Crash.crash "Machine.slot_stored: a slot of the frame and a value on the stack";
+  slot_copied machine ~from ~into;
+  machine
+
+let local_set (machine : machine) (slot : int) : machine = dropped (slot_stored machine slot) 1
+
+(* The number operations. Each reads its operands' floats from numbers and
+   writes its answer there, unboxed, so no float crosses a call (ocamlopt
+   boxes a float passed to or given by a function it does not inline, and
+   the dev build inlines nothing across modules). *)
+
+(* Whether the slot at index (inside [0, top)) holds a number; a boxed one's
+   float is written to numbers' slot there, so either way numbers holds it. *)
+let is_number_ready (machine : machine) (index : int) : bool =
+  let value = Array.unsafe_get machine.stack index in
+  if value == unboxed_number_mark then true
+  else
+    match value with
+    | Heap.Number number ->
+      Array.unsafe_set machine.numbers index number;
+      true
+    | _ -> false
+
+(* The shared Boolean values, so an answer allocates nothing. *)
+let truth_value (truth : bool) : Heap.value = if truth then Heap.Boolean true else Heap.Boolean false
+
+(* The top two values replaced by their answer when both are numbers and
+   the operator is + - * / or a comparison; true when they were. The
+   answers are Value_rules.binary's for two numbers (IEEE's, in OCaml's
+   float operators and comparisons: NaN equals nothing, -0 equals 0); an
+   arithmetic answer is left unboxed. *)
+let numbers_combined (machine : machine) (operator : Ast.binary_operator) : bool =
+  let right = machine.top - 1 in
+  let left = right - 1 in
+  let is_combined_here =
+    match operator with
+    | Ast.Add | Ast.Subtract | Ast.Multiply | Ast.Divide | Ast.Less | Ast.Less_or_equal | Ast.Greater
+    | Ast.Greater_or_equal | Ast.Strict_equal | Ast.Strict_not_equal -> true
+    | Ast.Remainder | Ast.Power | Ast.Bit_and | Ast.Bit_or | Ast.Bit_exclusive_or | Ast.Shift_left
+    | Ast.Shift_right | Ast.Shift_right_unsigned -> false
+  in
+  if not (is_combined_here && left >= 0 && is_number_ready machine left && is_number_ready machine right) then false
+  else begin
+    let numbers = machine.numbers in
+    let stack = machine.stack in
+    let x = Array.unsafe_get numbers left in
+    let y = Array.unsafe_get numbers right in
+    (match operator with
+     | Ast.Add -> Array.unsafe_set numbers left (x +. y); Array.unsafe_set stack left unboxed_number_mark
+     | Ast.Subtract -> Array.unsafe_set numbers left (x -. y); Array.unsafe_set stack left unboxed_number_mark
+     | Ast.Multiply -> Array.unsafe_set numbers left (x *. y); Array.unsafe_set stack left unboxed_number_mark
+     | Ast.Divide -> Array.unsafe_set numbers left (x /. y); Array.unsafe_set stack left unboxed_number_mark
+     | Ast.Less -> Array.unsafe_set stack left (truth_value (x < y))
+     | Ast.Less_or_equal -> Array.unsafe_set stack left (truth_value (x <= y))
+     | Ast.Greater -> Array.unsafe_set stack left (truth_value (x > y))
+     | Ast.Greater_or_equal -> Array.unsafe_set stack left (truth_value (x >= y))
+     | Ast.Strict_equal -> Array.unsafe_set stack left (truth_value (x = y))
+     | Ast.Strict_not_equal -> Array.unsafe_set stack left (truth_value (x <> y))
+     | _ -> Crash.crash "Machine.numbers_combined: only the operators it combines");
+    ignore (dropped machine 1);
+    true
+  end
+
+(* `++` or `--` on the frame's slot when it holds a number: the slot
+   stepped by the update's delta and the answer pushed (the old number for
+   a postfix, the new for a prefix), both unboxed; true when it held a
+   number. *)
+let local_number_stepped (machine : machine) (slot : int) (step : Bytecode.update) : bool =
+  let index = machine.base + slot in
+  if not (is_inside machine index) then Crash.crash "Machine.local_number_stepped: a slot of the frame";
+  if not (is_number_ready machine index) then false
+  else begin
+    let old = Array.unsafe_get machine.numbers index in
+    let stepped = old +. step.delta in
+    Array.unsafe_set machine.numbers index stepped;
+    Array.unsafe_set machine.stack index unboxed_number_mark;
+    let at = room_pushed machine in
+    Array.unsafe_set machine.stack at unboxed_number_mark;
+    (match step.fixity with
+     | Ast.Prefix -> Array.unsafe_set machine.numbers at stepped
+     | Ast.Postfix -> Array.unsafe_set machine.numbers at old);
+    true
+  end
+
+(* The array position the value at depth names, or -1 when it names none:
+   Value_rules.index_of's position. A number names one when it is whole and
+   in [0, 2^32 - 1), read from its float here; its position is
+   Inspect.position_of_index's (the number, or max_int past the target's
+   int). *)
+let index_at (machine : machine) (depth : int) : int =
+  let index = machine.top - depth in
+  if not (is_inside machine index) then Crash.crash "Machine.index_at: the compiler pushes what an instruction takes";
+  if is_number_ready machine index then begin
+    let number = Array.unsafe_get machine.numbers index in
+    if number >= 0.0 && number < 4294967295.0 && Float.trunc number = number then
+      if number < Int_bound.float_past_max then int_of_float number else max_int
+    else -1
+  end
+  else
+    match Value_rules.index_of (Array.unsafe_get machine.stack index) with
+    | Ok position -> position
+    | Error _ -> -1
 
 (* The top count values as a list, for a cell that keeps them. *)
 let top_values (machine : machine) (count : int) : Heap.value Rlist.t =
@@ -222,7 +405,9 @@ let roots (machine : machine) : int Rlist.t =
   let ids = ref (Rlist.with_capacity (U64.plus machine.top (Rlist.len builtins))) in
   let rec from_stack (at : int) : unit =
     if U64.is_lt at machine.top then begin
-      ids := Collector.with_value_root !ids (stack_value machine at "Machine.roots: below the stack's top");
+      (* An unboxed number is no root, and is left unboxed. *)
+      let value = Array.unsafe_get machine.stack at in
+      if value != unboxed_number_mark then ids := Collector.with_value_root !ids value;
       from_stack (at + 1)
     end
   in
@@ -360,12 +545,11 @@ let frame_returned (machine : machine) : machine =
     machine
   end
   else begin
-    let value = value_at machine 1 in
     let caller = machine.depth - 1 in
     let code = Array.unsafe_get machine.frame_codes caller in
     let pc = Array.unsafe_get machine.frame_pcs caller in
     let base = Array.unsafe_get machine.frame_bases caller in
-    let back = with_result machine (Array.unsafe_get machine.frame_results caller) value in
+    let back = with_top_result machine (Array.unsafe_get machine.frame_results caller) in
     back.depth <- caller;
     back.code <- code;
     back.pc <- pc;
@@ -425,7 +609,7 @@ let started ~(store : Heap_store.t) ~(builtins : Heap.value Rlist.t) ~(main : in
     | Every_allocation -> Every_allocation_since (Heap_store.allocation_mark store)
   in
   let no_handler = { depth = 0; code = 0; pc = 0; base = 0; top = 0; kind = Bytecode.Catching } in
-  { store; stack = Array.make stack_start_capacity Heap.Undefined; top = 0;
+  { store; stack = Array.make stack_start_capacity Heap.Undefined; numbers = Array.make stack_start_capacity 0.0; top = 0;
     frame_codes = Array.make frames_start_capacity 0; frame_pcs = Array.make frames_start_capacity 0;
     frame_bases = Array.make frames_start_capacity 0; frame_results = Array.make frames_start_capacity 0; depth = 0;
     handlers = Array.make handlers_start_capacity no_handler; handler_count = 0;

@@ -42,6 +42,9 @@ val builtin_at : machine -> int -> Heap.value
 (* The value stack; depths count from the top, 1 = the top *)
 
 val pushed : machine -> Heap.value -> machine
+val pushed_number : machine -> float -> machine
+(* The number pushed; the stack may hold it unboxed, which no reader sees:
+   value_at and every other read give a Heap.Number. *)
 val pushed_values : machine -> Heap.value Rlist.t -> machine
 val pushed_undefined : machine -> int -> machine
 val value_at : machine -> int -> Heap.value
@@ -51,13 +54,33 @@ val with_result : machine -> int -> Heap.value -> machine
 (* Everything from the place up dropped, then the value pushed there. *)
 val replaced : machine -> int -> Heap.value -> machine
 (* The top count values dropped, then the value pushed. *)
+val duplicated : machine -> machine
 val duplicated_pair : machine -> machine
 val nipped : machine -> machine
 val swapped : machine -> machine
 val rotated : machine -> machine
 val slot_value : machine -> int -> Heap.value
 val with_slot : machine -> int -> Heap.value -> machine
+val slot_pushed : machine -> int -> machine
+(* A copy of the frame's slot pushed. *)
+val slot_stored : machine -> int -> machine
+(* The top value copied to the frame's slot, and kept on top. *)
 val local_set : machine -> int -> machine
+(* The top value moved to the frame's slot. *)
+
+(* The number operations: no Heap.value built for a number they read or
+   write. Each answers false, the machine untouched, when it does not
+   apply, and the caller takes the general path. *)
+
+val numbers_combined : machine -> Ast.binary_operator -> bool
+(* The top two values replaced by their answer when both are numbers and
+   the operator is + - * / or a comparison: Value_rules.binary's answer. *)
+val local_number_stepped : machine -> int -> Bytecode.update -> bool
+(* `++` or `--` on the frame's slot when it holds a number: the slot
+   stepped and the answer pushed, as Instructions.local_updated does. *)
+val index_at : machine -> int -> int
+(* The array position the value at depth names (Value_rules.index_of's),
+   or -1 when it names none. *)
 val top_values : machine -> int -> Heap.value Rlist.t
 (* The top count values as a list, for a cell that keeps them. *)
 val builtin_arguments : machine -> int -> Builtin_arguments.t
