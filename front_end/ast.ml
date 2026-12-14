@@ -2,8 +2,6 @@
    18dec86; owned and improved by hand since (docs/PLAN.md, "The cutover,
    layer by layer"). *)
 
-open Roc
-
 type binary_operator = Add | Subtract | Multiply | Divide | Remainder | Power | Strict_equal | Strict_not_equal | Less | Less_or_equal | Greater | Greater_or_equal | Bit_and | Bit_or | Bit_exclusive_or | Shift_left | Shift_right | Shift_right_unsigned
 
 type logical_operator = And | Or | Nullish
@@ -33,7 +31,7 @@ type unary_operator = Not | Negate | Plus | Type_of | Bit_not
    and a postfix Update's at its target's first token, a prefix Update's at
    its operator. [operator_position] is its operator's (docs/MIDDLE_TYPES.md, F3),
    so for a prefix Update the two are equal. *)
-type expression = Number of float * Lexer.spelling | Text of Rstr.t | Template of Rstr.t list * expression list * Lexer.source_position list | Boolean of bool | Null | Undefined | Name of Rstr.t * slot * Lexer.source_position | Array_lit of element list * Lexer.source_position | Object_lit of object_part list | Unary of unary_operator * expression * Lexer.source_position | Binary of binary_operator * expression * expression * Lexer.source_position | Logical of logical_operator * expression * expression | Conditional of expression * expression * expression | Assign of { target : target; operator : assignment_operator; value : expression; position : Lexer.source_position; operator_position : Lexer.source_position } | Update of { target : target; step : step; fixity : fixity; position : Lexer.source_position; operator_position : Lexer.source_position } | Member of expression * Rstr.t * Lexer.source_position | Index of expression * expression * Lexer.source_position | Call of expression * element list * Lexer.source_position | Optional_member of expression * Rstr.t * Lexer.source_position | Optional_index of expression * expression * Lexer.source_position | Optional_call of expression * element list * Lexer.source_position | Chain of expression | Function of function_definition | Destructure of pattern * expression * Lexer.source_position | New of expression * element list * Lexer.source_position | Instance of Rstr.t list * expression | Instance_of of expression * expression * Rstr.t * Lexer.source_position
+type expression = Number of float * Lexer.spelling | Text of string | Template of string list * expression list * Lexer.source_position list | Boolean of bool | Null | Undefined | Name of string * slot * Lexer.source_position | Array_lit of element list * Lexer.source_position | Object_lit of object_part list | Unary of unary_operator * expression * Lexer.source_position | Binary of binary_operator * expression * expression * Lexer.source_position | Logical of logical_operator * expression * expression | Conditional of expression * expression * expression | Assign of { target : target; operator : assignment_operator; value : expression; position : Lexer.source_position; operator_position : Lexer.source_position } | Update of { target : target; step : step; fixity : fixity; position : Lexer.source_position; operator_position : Lexer.source_position } | Member of expression * string * Lexer.source_position | Index of expression * expression * Lexer.source_position | Call of expression * element list * Lexer.source_position | Optional_member of expression * string * Lexer.source_position | Optional_index of expression * expression * Lexer.source_position | Optional_call of expression * element list * Lexer.source_position | Chain of expression | Function of function_definition | Destructure of pattern * expression * Lexer.source_position | New of expression * element list * Lexer.source_position | Instance of string list * expression | Instance_of of expression * expression * string * Lexer.source_position
 
 and element = Single of expression | Spread of expression * Lexer.source_position
 
@@ -43,17 +41,17 @@ and element = Single of expression | Spread of expression * Lexer.source_positio
    starts; and its number, the key of its facts. A declaration's name is required and an expression's is not, so
    each has its own ['name] (function_definition, declared_function) and the
    name is stored once. *)
-and 'name function_shape = { name : 'name; parameters : parameters; locals : Rstr.t list; statements : statement list; captures : bool; form : form; position : Lexer.source_position; number : function_number }
+and 'name function_shape = { name : 'name; parameters : parameters; locals : string list; statements : statement list; captures : bool; form : form; position : Lexer.source_position; number : function_number }
 
 (* A function expression's, a method's or a class's function: its name is
    None when it is anonymous. *)
-and function_definition = Rstr.t option function_shape
+and function_definition = string option function_shape
 
 (* A function declaration's function: its name is required. *)
-and declared_function = Rstr.t function_shape
+and declared_function = string function_shape
 
 (* A function's parameters: their names in order, and how they bind. *)
-and parameters = { names : Rstr.t list; binding : parameter_binding }
+and parameters = { names : string list; binding : parameter_binding }
 
 and parameter_binding = Plain | Patterned of { items : defaulted_pattern list; rest : pattern option }
 
@@ -65,9 +63,9 @@ and pattern = Leaf of target | Array_pattern of array_item list * pattern option
 
 and array_item = Hole | Item of defaulted_pattern
 
-and property_pattern = { key : Rstr.t; value : defaulted_pattern }
+and property_pattern = { key : string; value : defaulted_pattern }
 
-and target = To_name of Rstr.t * slot * Lexer.source_position | To_member of expression * Rstr.t | To_index of expression * expression
+and target = To_name of string * slot * Lexer.source_position | To_member of expression * string | To_index of expression * expression
 
 and statement = Expression of expression | Declare of binding * declarator list | Function_declaration of function_declaration | If of expression * statement * statement | While of while_loop | For of for_loop | For_of of for_of_loop | Block_statement of block | Return of expression | Throw of expression * Lexer.source_position | Try of try_statement | Switch of switch_statement | Break of label option | Continue of label option | Labelled of label * statement | Empty
 
@@ -81,15 +79,15 @@ and label = int
 (* A block: its statements; its scope, the names it declares, when it
    declares any (a scope may hold no name: `let [] = x;`); and whether a
    function inside it captures that scope. *)
-and block = { statements : statement list; scope : Rstr.t list option; captures : bool }
+and block = { statements : statement list; scope : string list option; captures : bool }
 
 and declarator = { pattern : pattern; init : expression option; position : Lexer.source_position }
 
-and for_loop = { labels : int list; names : Rstr.t list; init : statement; test : expression option; update : expression option; body : statement; captures : bool }
+and for_loop = { labels : int list; names : string list; init : statement; test : expression option; update : expression option; body : statement; captures : bool }
 
-and for_of_loop = { labels : int list; binding : binding; pattern : pattern; names : Rstr.t list; iterable : expression; body : statement; captures : bool; position : Lexer.source_position }
+and for_of_loop = { labels : int list; binding : binding; pattern : pattern; names : string list; iterable : expression; body : statement; captures : bool; position : Lexer.source_position }
 
-and switch_statement = { discriminant : expression; cases : case list; scope : Rstr.t list option; captures : bool }
+and switch_statement = { discriminant : expression; cases : case list; scope : string list option; captures : bool }
 
 (* A switch case: its test, the value of `case value:` (None for
    `default:`), and its statements. *)
@@ -101,20 +99,20 @@ and try_statement = { block : block; handler : catch_clause option; finalizer : 
 
 (* A catch clause: its binding (`catch (pattern)`, or none for `catch`
    alone), the names it binds, and its body. *)
-and catch_clause = { parameter : pattern option; names : Rstr.t list; body : block; captures : bool; position : Lexer.source_position }
+and catch_clause = { parameter : pattern option; names : string list; body : block; captures : bool; position : Lexer.source_position }
 
 and while_loop = { test : expression; body : statement; order : test_placement; labels : int list }
 
 and object_part = Field of property | Object_spread of expression * Lexer.source_position
 
-and property = { key : Rstr.t; value : expression }
+and property = { key : string; value : expression }
 
 type library = Core | Canvas
 
 type program = block
 
 (* The names a pattern binds, in order. *)
-let pattern_names (pattern : pattern) : Rstr.t list =
+let pattern_names (pattern : pattern) : string list =
   let rec add names (pattern : pattern) =
     match pattern with
     | Leaf (To_name (name, _, _)) -> name :: names
@@ -128,7 +126,7 @@ let pattern_names (pattern : pattern) : Rstr.t list =
 
 (* The names a program may use without declaring them: the core's, and in
    a canvas program the canvas's after them. *)
-let global_names (library : library) : Rstr.t list =
+let global_names (library : library) : string list =
   let core =
     [ "console"; "Math"; "Object"; "String"; "Array"; "Number"; "NaN"; "Infinity"; "setTimeout"; "setInterval"; "clearTimeout"; "clearInterval";
       "Error"; "TypeError"; "RangeError"; "ReferenceError"; "SyntaxError"; "Map"; "Set" ]

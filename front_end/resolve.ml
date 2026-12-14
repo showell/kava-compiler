@@ -8,8 +8,6 @@
    gave every scope its names as the parser read them; this pass only looks
    them up. It is pure and total: it raises nothing. *)
 
-open Roc
-
 module Places = Map.Make (String)
 
 (* A tree with every name's slot placed. resolve.mli makes it private, so
@@ -22,7 +20,7 @@ type scopes = { frames : int Places.t list; globals : int Places.t }
 
 (* A scope's names, each with its index; a name listed twice keeps its
    first index. *)
-let frame (names : Rstr.t list) : int Places.t =
+let frame (names : string list) : int Places.t =
   let places, _ =
     List.fold_left
       (fun (places, index) name -> ((if Places.mem name places then places else Places.add name index places), index + 1))
@@ -31,9 +29,9 @@ let frame (names : Rstr.t list) : int Places.t =
   places
 
 (* The scopes inside a new scope of these names. *)
-let enter (scopes : scopes) (names : Rstr.t list) : scopes = { scopes with frames = frame names :: scopes.frames }
+let enter (scopes : scopes) (names : string list) : scopes = { scopes with frames = frame names :: scopes.frames }
 
-let slot (scopes : scopes) (name : Rstr.t) : Ast.slot =
+let slot (scopes : scopes) (name : string) : Ast.slot =
   let rec find hops frames =
     match frames with
     | places :: outer -> (
