@@ -202,7 +202,17 @@ read. Its printing functions go into a printer module beside FoundLines
 transpiled with V2 as AstLines was with the parser; the format stays
 js-dump's, so js/dump/loop.txt holds it too. js-dump leaves out the places
 (`Ast.Where`) an instruction carries for its messages; the end-to-end
-outputs hold those wherever a message prints a line. Decided: js-dump's
+outputs hold only a message's line. So, before the cutover reshaped
+Compile, a second oracle was added for them: **the places oracle**,
+`.places` and `.canvas-places`, written for every input that compiles by
+oracles/roc/BytecodePlaces.roc (the printer app's `places` mode) and held
+by checks/compare_places.ml through the hand printer
+checks/bytecode_places.ml (docs/GATES.md, "The places oracle and its
+compare"). It prints each code's form, its declarations' places, each
+instruction's own place and the program's frame; places nested in a
+payload (Construct's callee, IterStart's and AppendSpread's source, the
+Written origins, CheckDestructurable's property patterns) are not held
+yet. It retires only when the backends' own oracles hold their joins. Decided: js-dump's
 format (choice 2). **Its own agreement check:** the printer reprints
 js-dump's format, so lane 2 adds a gate line, as the middle's found-printer
 check does, that the Roc BytecodeLines app's output on every console input
@@ -683,7 +693,9 @@ decision:
    way, with 0 refusals in Ast; the VM leaves it for the hand Ast at its
    own cutover (lane 7).
 2. **The bytecode oracle: js-dump's format, without source places,**
-   through a printer module in oracles/roc for the port's side.
+   through a printer module in oracles/roc for the port's side. (The
+   places got their own oracle later, `.places`, before the cutover; see
+   "The bytecode printer" above.)
 3. **`vm-numbers 1`: yes,** a printer app calling Roc's F64 methods
    directly, no change to the js package.
 4. **`.counts` on both schedules: yes,** an oracle of the allocator and

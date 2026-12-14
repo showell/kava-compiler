@@ -94,13 +94,18 @@ the command printed, then a line `[exit <code>]`.
   (`<name>.kava.strip.js`, from `middle/`); beside each, `.out` (js-vm),
   `.counts` and `.every.counts` (js-vm's `--counts` line, on the doubling
   schedule and collecting at every allocation; `none` for a program that
-  never runs) and `.dump` (js-dump's bytecode, or the refusal).
+  never runs), `.dump` (js-dump's bytecode, or the refusal) and, for a
+  program that compiles, `.places` (the bytecode's places, which `.dump`
+  leaves out: `roc/BytecodePlaces.roc`, run by the bytecode printer's
+  `places` mode; docs/GATES.md, "The places oracle and its compare").
 - The canvas inputs are the playground's canvas programs, each with
   `.canvas-dump` (its bytecode on the canvas library, or the refusal, from
   this repository's bytecode printer, `roc/BytecodeDump.roc`, since
-  js-dump reads the core library only) and `.log`, js-canvas's log at `vm/goldens.txt`'s frames, keys and clicks
+  js-dump reads the core library only), `.canvas-places` (its places on
+  the canvas library, when it compiles) and `.log`, js-canvas's log at `vm/goldens.txt`'s frames, keys and clicks
   (equal to roc-js-interpreter's golden, which the refresh checks), and
-  js/tests/canvas_rails, each with its `.log` at 3 frames.
+  js/tests/canvas_rails, each with its `.log` at 3 frames (and its
+  `.canvas-dump` and `.canvas-places` likewise).
 - `vm/programs/vm-extra/` holds copies of `vm-extra/*.js`, this
   repository's own console inputs for limits the corpus never reaches
   (docs/VM.md, section 3), with the four console outputs each.

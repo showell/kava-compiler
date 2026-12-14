@@ -292,8 +292,10 @@ bytes. Six checks, each planted by hand when written:
 - *The digest*: as the middle's, over `oracles/vm/programs` (planted: a
   line appended to one `.out`; failed, naming the refresh).
 - *The counts*: every console input has its `.out`, `.counts`,
-  `.every.counts` and `.dump`, every canvas input its `.log`, nothing else
-  is there, each output ends `[exit 0]` or `[exit 1]`, a counts file is a
+  `.every.counts` and `.dump`, every canvas input its `.log` and
+  `.canvas-dump`, and every input that compiles its `.places` or
+  `.canvas-places` (a refused one has none; see the places compare below),
+  nothing else is there, each output ends `[exit 0]` or `[exit 1]`, a counts file is a
   counts line or `none` on both schedules alike, and the counts are the
   MANIFEST's (planted: `logs` misstated in the MANIFEST; failed, naming
   both counts).
@@ -319,9 +321,11 @@ Its freshness lines warn, never fail, when js/roc, roc-version or a source
 differs between the MANIFEST's commit and roc-js-interpreter's local
 master, and when kava/roc (`strips-watched`, the strips' writer) does.
 
-Its seventh check, **the bytecode printer**: oracles/roc/BytecodeDump.roc
-and BytecodeLines.roc (the Roc the port's printer is transpiled from) are
-the files the MANIFEST's `bytecode-printer <file> <git hash>` lines name.
+Its seventh check, **the bytecode printer**: oracles/roc/BytecodeDump.roc,
+BytecodeLines.roc (the Roc the port's printer was transpiled from) and
+BytecodePlaces.roc (the places oracle's printer, run by the same app's
+`places` mode) are the files the MANIFEST's three
+`bytecode-printer <file> <git hash>` lines name.
 The refresh writes those lines only after the built bytecode-dump printed
 every console input's js-dump output byte for byte, and refuses
 uncommitted printer files, so the printer the port's is transpiled from
@@ -332,8 +336,8 @@ had no line to find and failed until the refresh wrote them.
 Then **the bytecode compare** (`checks/compare_bytecode.exe`, about 0.2 s),
 the VM's V2 (docs/VM.md, lane 2): every console input under
 `oracles/vm/programs` (each file with a `.dump` beside it) compiled by the
-transpiled Compile over the Roc-shaped tree, printed by the transpiled
-BytecodeLines on the core library, `[exit <code>]` added as the refresh
+VM's Compile (vm/, cut over from the transpiler's output) over the
+Roc-shaped tree, printed by vm/bytecode_lines.ml on the core library, `[exit <code>]` added as the refresh
 adds it, against its `.dump` byte for byte; a run that raises differs.
 Each canvas input's `.canvas-dump` is compared the same way, compiled on
 the canvas library: the Roc printer app wrote it at the refresh, js-dump
