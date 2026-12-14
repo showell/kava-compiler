@@ -88,7 +88,11 @@ let modules () =
                     globals = [ { mutability = Mutable; initial_value = Initial_i64 (-1L) };
                                 { mutability = Constant; initial_value = Initial_f64 1.5 } ] })
     (String.concat " " [ "06 12 02"; "7e 01 42 7f 0b"; "7c 00 44 00 00 00 00 00 00 f8 3f 0b" ]);
-  check_hex "a body with a block, a loop and an if, each closed by End"
+  (* Wasm.roc wrote one group a local, so its bytes were
+     "28 02 01 7f 01 7f ...": 40 bytes, two groups of one i32. The encoder
+     groups runs of one type, so the two i32s are one group, "01 02 7f",
+     and the entry is 38 bytes. *)
+  check_hex "a body with a block, a loop and an if, each closed by End (its i32s one group)"
     (hex_text (written Encode.write_code_entry
                  (code ~locals:[ I32; I32 ]
                     [ I32_const (i32 3); Local_set (local 0);
@@ -98,7 +102,7 @@ let modules () =
                       Br 0; End; End;
                       Local_get (local 0); Numeric I32_eqz; If Empty;
                       I32_const (i32 1); Local_set (local 1); End ])))
-    ("28 " ^ String.concat " " [ "02 01 7f 01 7f"; "41 03 21 00"; "02 40 03 40 20 00 45 0d 01 20 00 41 01 6b 21 00 0c 00 0b 0b";
+    ("26 " ^ String.concat " " [ "01 02 7f"; "41 03 21 00"; "02 40 03 40 20 00 45 0d 01 20 00 41 01 6b 21 00 0c 00 0b 0b";
                                  "20 00 45 04 40 41 01 21 01 0b 0b" ]);
   check_hex "a code entry: its size, its locals one group each, its body and end"
     (hex_text (written Encode.write_code_entry (code ~locals:[ I32; F64 ] [ Local_get (local 0); Drop ])))
@@ -254,6 +258,14 @@ let own_rules () =
   check "a branch past the body is refused" (is_refused (fun () -> written Encode.write_code_entry (code [ Br 1 ])));
   check "near miss: a branch to the body itself (depth 0, nothing open) is written"
     (hex_text (written Encode.write_code_entry (code [ Br 0 ])) = "04 00 0c 00 0b");
+  (* Locals: each run of one type is a group. *)
+  check_hex "locals i32 i32 f64 i32 are three groups: 2 i32, 1 f64, 1 i32"
+    (hex_text (written Encode.write_code_entry (code ~locals:[ I32; I32; F64; I32 ] [])))
+    "08 03 02 7f 01 7c 01 7f 0b";
+  check_hex "near miss: no locals is zero groups" (hex_text (written Encode.write_code_entry (code []))) "02 00 0b";
+  check_hex "a run of 200 i64s is one group, its length a two-byte LEB128"
+    (hex_text (written Encode.write_code_entry (code ~locals:(List.init 200 (fun _ -> Value_type.I64)) [])))
+    "05 01 c8 01 7e 0b";
   (* Indices are u32s. *)
   check "a negative index is refused" (is_refused (fun () -> Func_index.of_int (-1)));
   check "an index past 2^32 - 1 is refused" (is_refused (fun () -> Func_index.of_int (1 lsl 32)));
@@ -306,7 +318,7 @@ let own_rules () =
   check_hex "Code by labels writes the same body as Wasm.roc's by depths"
     (hex_text (written Encode.write_code_entry
                  { (code ~locals:[ I32; I32 ] []) with body = Code.instructions built }))
-    ("28 02 01 7f 01 7f 41 03 21 00 02 40 03 40 20 00 45 0d 01 20 00 41 01 6b 21 00 0c 00 0b 0b "
+    ("26 01 02 7f 41 03 21 00 02 40 03 40 20 00 45 0d 01 20 00 41 01 6b 21 00 0c 00 0b 0b "
      ^ "20 00 45 04 40 41 01 21 01 0b 0b");
   let closed = Code.create () in
   let gone = Code.block closed Empty in

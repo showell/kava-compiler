@@ -215,15 +215,41 @@ let write_body buffer (body : Wasm_instr.t array) =
   if !depth > 0 then invalid_arg (Printf.sprintf "Encode: a body ends with %d blocks open" !depth);
   Buffer.add_char buffer end_opcode
 
+(* A body's locals as the format groups them: the count of groups, then
+   each run of one type as its length and the type's byte. Two walks of the
+   list, one to count the runs and one to write them. *)
+let write_local_groups buffer (locals : Value_type.t list) =
+  let groups = ref 0 in
+  let previous = ref None in
+  List.iter (fun local ->
+      if !previous <> Some local then incr groups;
+      previous := Some local)
+    locals;
+  Leb.write_u32 buffer !groups;
+  let run_type = ref None in
+  let run_length = ref 0 in
+  let close_run () =
+    match !run_type with
+    | Some value_type ->
+      Leb.write_u32 buffer !run_length;
+      Buffer.add_char buffer (value_type_byte value_type)
+    | None -> ()
+  in
+  List.iter (fun local ->
+      if !run_type = Some local then incr run_length
+      else begin
+        close_run ();
+        run_type := Some local;
+        run_length := 1
+      end)
+    locals;
+  close_run ()
+
 (* [code]'s entry, written into [scratch] (cleared first) and then
    appended to [buffer] after its size. *)
 let write_staged_code_entry scratch buffer (code : code) =
   Buffer.clear scratch;
-  Leb.write_u32 scratch (List.length code.locals);
-  List.iter (fun local ->
-      Leb.write_u32 scratch 1;
-      Buffer.add_char scratch (value_type_byte local))
-    code.locals;
+  write_local_groups scratch code.locals;
   write_body scratch code.body;
   Leb.write_u32 buffer (Buffer.length scratch);
   Buffer.add_buffer buffer scratch

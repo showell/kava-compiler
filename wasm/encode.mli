@@ -20,8 +20,9 @@ val module_bytes : Wasm_module.t -> string
 (* One instruction's bytes, appended: its opcode, then its immediate. *)
 val write_instruction : Buffer.t -> Wasm_instr.t -> unit
 
-(* A code entry, appended: the size of what follows, its locals (a group
-   of one a local), its body and the body's end. *)
+(* A code entry, appended: the size of what follows, its locals (each run
+   of one type a group: its length and the type), its body and the body's
+   end. *)
 val write_code_entry : Buffer.t -> Wasm_module.code -> unit
 
 (* A name, appended: its UTF-8 bytes' count, then the bytes. *)

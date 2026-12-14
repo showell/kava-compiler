@@ -10,7 +10,8 @@
    i32s added; a memory and a data segment; an import and an export; a loop
    with br_if, built by Code's labels; a call through a table; globals; the
    extensions (saturating truncation, memory.copy, memory.grow); every
-   numeric instruction, load and store once; and a name section. *)
+   numeric instruction, load and store once; a name section; locals in
+   groups. *)
 
 open Wasm_backend
 open Wasm_module
@@ -224,6 +225,20 @@ let named_module = {
   exports = [ export "main" 2 ];
 }
 
+(* Locals in groups: i32 i32 f64 i32 past the parameter, three groups,
+   each local used. grouped(x) is trunc(f64(2x + 3)) + 1. *)
+let grouped_locals_module = {
+  empty with
+  types = [ { parameters = [ I32 ]; results = [ I32 ] } ];
+  codes = [ code ~locals:[ I32; I32; F64; I32 ] 0
+              [ Local_get (local 0); I32_const (i32 2); Numeric I32_mul; Local_set (local 1);
+                Local_get (local 1); I32_const (i32 3); Numeric I32_add; Local_set (local 2);
+                Local_get (local 2); Numeric F64_convert_i32_s; Local_set (local 3);
+                Local_get (local 3); Numeric I32_trunc_sat_f64_s; I32_const (i32 1); Numeric I32_add; Local_set (local 4);
+                Local_get (local 4) ] ];
+  exports = [ export "grouped" 0 ];
+}
+
 (* The largest memory, 65536 pages (4 GiB): validated, never instantiated. *)
 let largest_memory_module = { empty with memories = [ Limits.memory ~min_pages:Limits.largest_pages ] }
 
@@ -241,6 +256,7 @@ let modules = [
   [ "saturate", "1e10", "2147483647"; "saturate", "NaN", "0"; "copied", "", "107"; "grown", "", "2" ];
   "every_instruction", every_instruction_module, [];
   "names", named_module, [ "main", "", "7" ];
+  "grouped_locals", grouped_locals_module, [ "grouped", "5", "14" ];
 ]
 
 (* The bad builds, each refused before any byte is written: what each
