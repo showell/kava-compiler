@@ -459,6 +459,16 @@ function main()
     fail(WHO .. ": 2 name lint printed no summary")
   end
   print("ok   2 " .. sub(summary.text, 6))
+  -- The stack-safe lint (scripts/stack_safe_lint.shale): the List forms
+  -- that grow OCaml's stack on input-sized lists stay out of hand-owned
+  -- code, each exception allowed by name; about 0.3 s.
+  local stack = run({"shale", "scripts/stack_safe_lint.shale"}, {timeout_ms = 60000, tail = 40})
+  local stack_line = re_find(stack.out, "ok   [^\n]*")
+  if stack.ended ~= "exit" or stack.code ~= 0 or stack_line == nil then
+    print(stack.out)
+    fail(WHO .. ": 2 stack-safe lint failed")
+  end
+  print("ok   2 " .. sub(stack_line.text, 6))
   -- The names fixtures (scripts/name_fixtures.shale): the emitted OCaml's
   -- one capture guard, held to its pinned outcomes; needs no Roc tool.
   local fixtures = run({"shale", "scripts/name_fixtures.shale"}, {timeout_ms = 300000, tail = 200})
