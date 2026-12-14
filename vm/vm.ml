@@ -531,7 +531,7 @@ at; _ } -> ((Instructions.properties_left (machine) (keys) (at)))
 | Bytecode.Throw (
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 424) *)
 at) -> ((Instructions.thrown (machine) (at)))
-| Bytecode.Finish -> (({ (machine) with status = Run_status.Finished } : Machine.machine)))
+| Bytecode.Finish -> (({ (machine) with status = Run_status.finished (machine : Machine.machine).status } : Machine.machine)))
 
 and method_called_effect (host : Canvas.host) (program : Bytecode.program) (machine : Machine.machine) ~name:(name) ~site:(site) : Machine.machine =
 begin
@@ -1318,7 +1318,7 @@ let entered = (Instructions.frame_filled (begun) (({ code = main; given = 0; box
 let finished = (loop_effect (host) (program) (entered) (0)) in
 let machine = (match (finished : Machine.machine).status with
 | Run_status.Finished -> (begin
-let going = ({ (finished) with status = Run_status.Running } : Machine.machine) in
+let going = ({ (finished) with status = Run_status.resumed_for_events (finished : Machine.machine).status } : Machine.machine) in
 (match (settings).library with
 | Ast.Canvas -> ((first_frame_queued (going) (program)))
 | Ast.Core -> (going))

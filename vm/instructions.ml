@@ -274,7 +274,7 @@ machine
 end)
 else (begin
 let ({ value = value; site = site; _ } : Run_status.throw) = boxed in
-let back = ({ (machine) with status = Run_status.Running; handler_count = 
+let back = ({ (machine) with status = Run_status.caught (machine : Machine.machine).status; handler_count = 
 (* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 246) *)
 (U64.minus ((machine : Machine.machine).handler_count) (1)); depth = (handler : Machine.handler).depth; code = (handler : Machine.handler).code; pc = (handler : Machine.handler).pc; base = (handler : Machine.handler).base } : Machine.machine) in
 let cleared = (Machine.dropped (back) (
@@ -315,7 +315,8 @@ let value = (Machine.value_at (machine) (1)) in
 let site = (let evaluated_1 = (held_place ((Machine.value_at (machine) (3)))) in
 let evaluated_2 = (held_place ((Machine.value_at (machine) (2)))) in
 ({ line = evaluated_1; column = evaluated_2 } : Lexer.source_position)) in
-({ ((Machine.dropped (machine) (3))) with status = Run_status.Thrown (({ value = value; site = site } : Run_status.throw)) } : Machine.machine)
+let dropped = (Machine.dropped (machine) (3)) in
+({ (dropped) with status = Run_status.thrown (dropped : Machine.machine).status (({ value = value; site = site } : Run_status.throw)) } : Machine.machine)
 end
 
 let items_destructured (machine : Machine.machine) (origin : Value_rules.origin) (
@@ -802,7 +803,7 @@ end
 
 let returned (machine : Machine.machine) : Machine.machine =
 (if (U64.is_eq ((machine : Machine.machine).depth) (0)) then (begin
-({ (machine) with status = Run_status.Finished } : Machine.machine)
+({ (machine) with status = Run_status.finished (machine : Machine.machine).status } : Machine.machine)
 end)
 else (begin
 let value = (Machine.value_at (machine) (1)) in
@@ -822,7 +823,7 @@ let thrown (machine : Machine.machine) (
 at : Lexer.source_position) : Machine.machine =
 begin
 let value = (Machine.value_at (machine) (1)) in
-({ (machine) with status = Run_status.Thrown (({ value = value; site = at } : Run_status.throw)) } : Machine.machine)
+({ (machine) with status = Run_status.thrown (machine : Machine.machine).status (({ value = value; site = at } : Run_status.throw)) } : Machine.machine)
 end
 
 let spread_unpacked (machine : Machine.machine) : received =

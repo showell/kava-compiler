@@ -180,9 +180,7 @@ let with_fault (machine : machine) (why : Rstr.t) : machine =
   { machine with status = Run_status.faulted machine.status why }
 
 let with_thrown (machine : machine) (value : Heap.value) (site : Lexer.source_position) : machine =
-(match (machine).status with
-| Run_status.Running -> (({ (machine) with status = Run_status.Thrown (({ value = value; site = site } : Run_status.throw)) } : machine))
-| _ -> (machine))
+  { machine with status = Run_status.thrown machine.status { value; site } }
 
 let fault_got (machine : machine) (why : Rstr.t) : got =
 ({ machine = (with_fault (machine) (why)); value = Heap.Undefined } : got)

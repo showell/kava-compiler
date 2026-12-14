@@ -13,9 +13,22 @@ let running : t = Running
 let is_running (status : t) : bool =
   match status with Running -> true | Finished | Faulted _ | Thrown _ -> false
 
-(* Only from Running; any other status is kept (the first fault wins). *)
 let faulted (status : t) (why : Rstr.t) : t =
   match status with Running -> Faulted why | Finished | Faulted _ | Thrown _ -> status
+
+let thrown (status : t) (throw : throw) : t =
+  match status with Running -> Thrown throw | Finished | Faulted _ | Thrown _ -> status
+
+let finished (status : t) : t =
+  match status with Running -> Finished | Finished | Faulted _ | Thrown _ -> status
+
+let caught (status : t) : t =
+  match status with
+  | Thrown _ -> Running
+  | Running | Finished | Faulted _ -> Crash.crash "Run_status.caught: a handler catches only a throw in flight"
+
+let resumed_for_events (status : t) : t =
+  match status with Finished -> Running | Running | Faulted _ | Thrown _ -> status
 
 (* What the VM refuses to run: the "unsupported: ..." text, to which the
    place that faults adds the line's note. *)

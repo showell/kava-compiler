@@ -59,13 +59,11 @@ let placed (machine : machine) (cell : Heap.cell) : placed =
   let made = Heap_store.placed (store machine) cell in
   { machine = with_store machine made.store; id = made.id }
 
-let with_error (machine : machine) (name : Heap.error_name) (message : Rstr.t) (
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 131) *)
-at : Lexer.source_position) : machine =
-begin
-let ({ machine = made; id = id; _ } : placed) = (placed (machine) (Heap.Failure (name, message))) in
-({ (made) with status = Run_status.Thrown (({ value = Heap.Reference (id); site = at } : Run_status.throw)) } : machine)
-end
+(* An error made and thrown, by the value rules' one rule for it (only
+   while running). *)
+let with_error (machine : machine) (name : Heap.error_name) (message : Rstr.t) (site : Lexer.source_position) : machine =
+  let ruled = Value_rules.with_error { store = machine.store; status = machine.status } name message site in
+  { machine with store = ruled.store; status = ruled.status }
 
 let stepped (machine : machine) : machine =
 begin
