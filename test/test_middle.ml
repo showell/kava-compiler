@@ -721,6 +721,96 @@ let () =
   check "loop_out: two passes settle it" (!passes = 2);
   check "the spends are gathered" (Ownership_paths.spent_count walk = 2)
 
+(* ---- U3's rules, each through a whole program: its found, or its refusal ---- *)
+
+let place (p : Lexer.source_position) = Printf.sprintf "%d:%d" p.line p.column
+
+let ownership_outcome text =
+  match Kava_reader.read ~file:"t.kava" text with
+  | Error refusal -> "reader: " ^ refusal.why
+  | Ok reader -> (
+    let refused (refusal : Refusal.t) = Printf.sprintf "%s %s %s" (Refusal.step_word refusal.rule) (place refusal.position) refusal.why in
+    match Ownership.parse_blanked reader Expects_as_code with
+    | Error refusal -> refused refusal
+    | Ok tree -> (
+      match Expects_read_only.expects_read_only reader with
+      | Error refusal -> refused refusal
+      | Ok () -> (
+        match Ownership.found reader tree with
+        | Error refusal -> refused refusal
+        | Ok found ->
+          let places items = String.concat "," (List.map place items) in
+          Printf.sprintf "moves [%s] appends [%s] takes [%s]" (places found.moves)
+            (String.concat "," (List.map (fun (a : Ownership_facts.append) -> place a.name ^ "+" ^ place a.operator) found.appends))
+            (String.concat "," (List.map (fun (t : Ownership_facts.take) -> place t.dot ^ "/" ^ place t.call) found.takes)))))
+
+let () =
+  (* Ownership_names: a use after a hand-over, and an owned `const` given a value. *)
+  same_text "a use of a variable spent on one way is refused"
+    (ownership_outcome "own let s = \"a\";\nlet t = \"\";\nif (t === \"\") {\n  t = s;\n}\nconsole.log(s, t);\n")
+    "found 6:13 `s` may be spent here: it was handed over at line 4 on a way that reaches here";
+  same_text "near miss: a new value on that way makes it live"
+    (ownership_outcome "own let s = \"a\";\nlet t = \"\";\nif (t === \"\") {\n  t = s;\n  s = \"b\";\n}\nconsole.log(s, t);\n")
+    "moves [4:7] appends [] takes []";
+  same_text "an owned `const` given a value is refused" (ownership_outcome "own const s = \"a\";\ns = \"b\";\nconsole.log(s);\n")
+    "found 2:1 `s` is an owned `const`: it can't be given a new value";
+  same_text "near miss: an owned `let` takes one" (ownership_outcome "own let s = \"a\";\ns = \"b\";\nconsole.log(s);\n") "moves [] appends [] takes []";
+  (* Ownership_holds: a change of a `lent` parameter, and a take placed. *)
+  same_text "a take of a `lent` parameter is refused"
+    (ownership_outcome "function first(lent q) {\n  return q.take(0);\n}\nown const q = [[1], [2]];\nconsole.log(first(lent q).length, q.length);\n")
+    "found 2:10 `q` is lent, and `take` would change it: lend it for change instead (`inout q`)";
+  same_text "near miss: of an `inout` one, placed by its dot and its call"
+    (ownership_outcome "function first(inout q) {\n  return q.take(0);\n}\nown const q = [[1], [2]];\nconsole.log(first(inout q).length, q.length);\n")
+    "moves [] appends [] takes [2:11/2:16]";
+  (* Ownership_handlings: an argument shared where the callee takes it. *)
+  same_text "an owned argument shared with a method is refused"
+    (ownership_outcome "own const queue = [];\nown let first = [\"x\"];\nqueue.push(first);\nconsole.log(queue.length);\n")
+    "found 3:12 `first` is owned, and this use would share it: hand it over (`own first`) or lend it (`lent first`)";
+  same_text "near miss: handed over with `own`, it is spent there"
+    (ownership_outcome "own const queue = [];\nown let first = [\"x\"];\nqueue.push(own first);\nconsole.log(queue.length);\n") "moves [] appends [] takes []";
+  (* Ownership_scopes: an owned declaration declares one name. *)
+  same_text "`own let` of two names is refused" (ownership_outcome "own let a = \"x\", b = \"y\";\nconsole.log(a, b);\n")
+    "found 1:9 `own let` and `own const` declare one name";
+  same_text "near miss: one name each" (ownership_outcome "own let a = \"x\";\nown let b = \"y\";\nconsole.log(a, b);\n") "moves [] appends [] takes []";
+  (* Ownership_walk: an append's two forms, and a move in a loop's body. *)
+  same_text "appends: `s = s + x` at its `s` and `+`; `s += x` at the target"
+    (ownership_outcome "own let s = \"\";\ns = s   +   \"a\";\n  s    +=   \"b\";\nconsole.log(s);\n") "moves [] appends [2:5+2:9,3:3+3:3] takes []";
+  same_text "a hand-over in a loop's body, used on the next pass, is refused"
+    (ownership_outcome "own let s = \"a\";\nlet t = \"\";\nfor (let i = 0; i < 2; i++) {\n  t = s;\n}\nconsole.log(t);\n")
+    "found 4:7 `s` may be spent here: it was handed over at line 4 on a way that reaches here";
+  same_text "near miss: given a new value in the body, it is live again"
+    (ownership_outcome "own let s = \"a\";\nlet t = \"\";\nfor (let i = 0; i < 2; i++) {\n  t = s;\n  s = \"b\";\n}\nconsole.log(t);\n")
+    "moves [4:7] appends [] takes []";
+  (* Expects_read_only: an `expect` only reads. *)
+  same_text "an `expect` holding a take is refused"
+    (ownership_outcome "own const m = new Map([[\"a\", [1]]]);\nexpect m.take(\"a\").length === 1;\nconsole.log(m.size);\n")
+    "expects 2:9 an `expect` only reads, so it can't hold `.take(...)`, which changes what it is called on";
+  same_text "near miss: an `expect` reading the map"
+    (ownership_outcome "own const m = new Map([[\"a\", [1]]]);\nexpect m.get(\"a\").length === 1;\nconsole.log(m.size);\n") "moves [] appends [] takes []";
+  (* Ownership: a text without its additions the subset doesn't parse. *)
+  check "the blanked text keeps every byte's place"
+    (match Kava_reader.read ~file:"t.kava" "own let s = \"a\";\nconsole.log(s);\n" with
+     | Ok reader -> Ownership.blanked_text reader Expects_as_code = "    let s = \"a\";\nconsole.log(s);\n"
+     | Error _ -> false)
+
+let () =
+  (* Chains as long as a big program: the ownership walk follows a left
+     spine by a loop, so a 200,000-link sum or member chain never deepens
+     its stack. *)
+  let chain separator link =
+    let text = Buffer.create (200_000 * 4) in
+    Buffer.add_string text "own const o = { k: 1 };\nlet a = 1;\nlet x = ";
+    Buffer.add_string text link;
+    for _ = 2 to 200_000 do
+      Buffer.add_string text separator
+    done;
+    Buffer.add_string text ";\nconsole.log(x);\n";
+    Buffer.contents text
+  in
+  same_text "a 200,000-term sum walks whole" (ownership_outcome (chain " + a" "a")) "moves [] appends [] takes []";
+  same_text "a 200,000-link member chain of an owned record walks whole, to the refusal at its root"
+    (ownership_outcome (chain ".k" "o")) "found 3:9 `o.k` is lent by `o`, and this use would keep it: use it in place, or hand `o` over whole"
+
 let () =
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

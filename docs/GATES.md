@@ -493,9 +493,9 @@ the port doesn't run), not compared line by line, but only when the
 port's answer agrees with kava having reached that step (a Found, or a
 refusal at a later step); and differs, which fails the driver, naming
 each program's first differing line, or, for a later-layer program the
-port refuses at an earlier step, both steps. Until the hand U3 is
-written (the middle-5-6 lane), compare_found.ml is out of the build: it
-read the generated U1 to U3, deleted with the transpiler's scaffolding.
+port refuses at an earlier step, both steps. It runs the hand middle:
+Middle.Kava_reader, then Middle.Ownership.parse_blanked,
+Middle.Expects_read_only and Middle.Ownership.found (the hand U3).
 The steps' order is
 scripts/found_format.shale's `FOUND_STEPS`, their one home: gates.shale
 passes it to the driver, and the middle oracles gate holds FoundLines.roc's

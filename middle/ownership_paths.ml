@@ -90,7 +90,6 @@ let in_function walk base = { walk with function_scope = Binding.to_int base }
 
 let tracked path binding = Int_map.find_opt (Binding.to_int binding) path
 let with_tracked path (tracked : tracked) = Int_map.add (Binding.to_int tracked.binding) tracked path
-let exists path test = Int_map.exists (fun _ tracked -> test tracked) path
 
 (* KavaOwnershipPaths.status_join, case for case. *)
 let status_join one other =

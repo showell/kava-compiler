@@ -3,8 +3,6 @@
 ; They run the compiler's OCaml as roc-js-interpreter's kava binary runs the
 ; Roc, for the oracles. oracle_compare is their shared reading and
 ; comparing, a library since commands/resolve_corpus.ml reads inputs with it.
-; compare_found.ml is out of the build until the hand U3 lands (the
-; middle-5-6 lane's step 5): it read the generated U1 to U3, now deleted.
 (library
  (name oracle_compare)
  (modules oracle_compare)
@@ -12,7 +10,7 @@
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 (executables
- (names compare_resolved_trees check_token_invariants check_tree_invariants oracle_digest fuzz_cuts compare_reader_strips compare_numbers compare_vm compare_places compare_reader)
- (modules compare_resolved_trees check_token_invariants check_tree_invariants oracle_digest fuzz_cuts compare_reader_strips compare_numbers compare_vm compare_places bytecode_places compare_reader reader_lines)
+ (names compare_resolved_trees check_token_invariants check_tree_invariants oracle_digest fuzz_cuts compare_reader_strips compare_numbers compare_vm compare_places compare_reader compare_found)
+ (modules compare_resolved_trees check_token_invariants check_tree_invariants oracle_digest fuzz_cuts compare_reader_strips compare_numbers compare_vm compare_places bytecode_places compare_reader reader_lines compare_found)
  (libraries compiler vm roc oracle_compare vm_commands middle)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))

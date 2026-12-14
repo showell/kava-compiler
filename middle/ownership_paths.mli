@@ -75,9 +75,6 @@ val in_function : walk -> Binding.t -> walk
 val tracked : path -> Binding.t -> tracked option
 val with_tracked : path -> tracked -> path
 
-(* Whether some variable on the path satisfies [test]. *)
-val exists : path -> (tracked -> bool) -> bool
-
 val status_join : status -> status -> status
 
 (* Two ways met: each variable spent on both is spent, one spent on one of

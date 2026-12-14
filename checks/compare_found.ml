@@ -1,11 +1,12 @@
 (* Hand-written, not generated. The middle's compare for its unit U3, the
    ownership rules (docs/MIDDLE.md): every program under
-   oracles/middle/programs, read by the transpiled steps of
-   KavaProgram.read up to the ownership rules' `found_in` that the port has
-   (U1+U2's reader, U3's tree, expects and found, on
-   front_end/kava_tokens.ml's tokens and the Roc-shaped tree), printed in
-   the `kava-found 1` format (docs/MIDDLE.md, section 3), and compared byte
-   for byte with its `<program>.found` oracle.
+   oracles/middle/programs, read by the hand middle's steps of
+   KavaProgram.read up to the ownership rules' found (the tokens and the
+   reader, Middle.Kava_reader; the tree, Middle.Ownership.parse_blanked;
+   the expects, Middle.Expects_read_only; and the found,
+   Middle.Ownership.found), printed in the `kava-found 1` format
+   (docs/MIDDLE.md, section 3), and compared byte for byte with its
+   `<program>.found` oracle.
 
      compare_found.exe <oracles/middle/programs> <steps>
 
@@ -51,47 +52,46 @@ let rank order step =
   let rec go i = function [] -> None | s :: rest -> if s = step then Some i else go (i + 1) rest in
   go 0 order
 
-let refusal_lines step (fault : Lexer.fault) =
-  Printf.sprintf "kava-found 1\nrefused\t%s\t%d\t%d\t%s\n" step fault.position.line fault.position.column fault.why
+let refusal_lines (refusal : Middle.Refusal.t) =
+  Printf.sprintf "kava-found 1\nrefused\t%s\t%d\t%d\t%s\n" (Middle.Refusal.step_word refusal.rule) refusal.position.line refusal.position.column
+    refusal.why
 
-let place_lines ~heading ~item places =
-  let numbered = Long_lists.mapi (fun i (p : Lexer.source_position) -> Printf.sprintf "%s\t%d\t%d\t%d\n" item i p.line p.column) (Roc.Rlist.to_list places) in
-  Printf.sprintf "%s\t%d\n%s" heading (Roc.Rlist.len places) (String.concat "" numbered)
+let place_lines ~heading ~item (places : Lexer.source_position list) =
+  let numbered = Long_lists.mapi (fun i (p : Lexer.source_position) -> Printf.sprintf "%s\t%d\t%d\t%d\n" item i p.line p.column) places in
+  Printf.sprintf "%s\t%d\n%s" heading (List.length places) (String.concat "" numbered)
 
-(* FoundLines.roc's found_lines. *)
-let found_lines (found : Kava_ownership.found) =
-  let append i (a : Kava_ownership_types.append) =
-    Printf.sprintf "append\t%d\t%d\t%d\t%d\t%d\t%s\n" i a.name.line a.name.column a.operator.line a.operator.column
-      (match a.form with Plus -> "Plus" | Plus_assign -> "PlusAssign")
+(* FoundLines.roc's found_lines. An append's form is the Roc's: `PlusAssign`
+   for `s += e`, whose name and operator share the target's place, and
+   `Plus` for `s = s + e` (Middle.Ownership_facts.append says why). *)
+let found_lines (found : Middle.Ownership_facts.found) =
+  let append i (a : Middle.Ownership_facts.append) =
+    let form = if a.name.line = a.operator.line && a.name.column = a.operator.column then "PlusAssign" else "Plus" in
+    Printf.sprintf "append\t%d\t%d\t%d\t%d\t%d\t%s\n" i a.name.line a.name.column a.operator.line a.operator.column form
   in
   String.concat ""
     [ "kava-found 1\n";
       place_lines ~heading:"moves" ~item:"move" found.moves;
-      Printf.sprintf "appends\t%d\n" (Roc.Rlist.len found.appends);
-      String.concat "" (Long_lists.mapi append (Roc.Rlist.to_list found.appends));
-      place_lines ~heading:"takes" ~item:"take" found.takes;
-      place_lines ~heading:"take-calls" ~item:"take-call" found.take_calls ]
+      Printf.sprintf "appends\t%d\n" (List.length found.appends);
+      String.concat "" (Long_lists.mapi append found.appends);
+      place_lines ~heading:"takes" ~item:"take" (Long_lists.map (fun (t : Middle.Ownership_facts.take) -> t.dot) found.takes);
+      place_lines ~heading:"take-calls" ~item:"take-call" (Long_lists.map (fun (t : Middle.Ownership_facts.take) -> t.call) found.takes) ]
 
-(* The port's `kava-found 1` lines of [text], as FoundLines.roc's found_of
-   runs its steps, U4's left out; or how the run broke. *)
+(* The hand middle's `kava-found 1` lines of [text], as FoundLines.roc's
+   found_of runs its steps, U4's left out; or how the run broke. *)
 let port_found_lines ~file text : (string, string) result =
   try
-    match Kava_tokens.spanned_tokens text with
-    | Error fault -> Ok (refusal_lines "tokens" fault)
-    | Ok tokens -> (
-      let src = Roc.Rlist.of_list (List.init (String.length text) (fun i -> Char.code text.[i])) in
-      match Kava_reader.program { src; tokens; file; contracts = Proved } with
-      | Error fault -> Ok (refusal_lines "reader" fault)
-      | Ok reader -> (
-        match Kava_ownership.tree_of reader Expects_as_code with
-        | Error fault -> Ok (refusal_lines "tree" fault)
-        | Ok tree -> (
-          match Kava_ownership_expects.expects_read_only reader with
-          | Error fault -> Ok (refusal_lines "expects" fault)
-          | Ok () -> (
-            match Kava_ownership.found_in reader tree with
-            | Error fault -> Ok (refusal_lines "found" fault)
-            | Ok found -> Ok (found_lines found)))))
+    match Middle.Kava_reader.read ~file text with
+    | Error refusal -> Ok (refusal_lines refusal)
+    | Ok reader -> (
+      match Middle.Ownership.parse_blanked reader Expects_as_code with
+      | Error refusal -> Ok (refusal_lines refusal)
+      | Ok tree -> (
+        match Middle.Expects_read_only.expects_read_only reader with
+        | Error refusal -> Ok (refusal_lines refusal)
+        | Ok () -> (
+          match Middle.Ownership.found reader tree with
+          | Error refusal -> Ok (refusal_lines refusal)
+          | Ok found -> Ok (found_lines found))))
   with e -> Error (Printexc.to_string e)
 
 (* The step a refusal oracle names, if it is one. *)
