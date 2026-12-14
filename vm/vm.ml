@@ -365,7 +365,7 @@ end));
 let op = 
 (* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 317) *)
 (let pc = Machine.pc !machine' in
- if pc < Array.length !ops then Array.unsafe_get !ops pc else Crash.crash "Vm.loop!: every code ends in a return or a finish") in
+ if pc >= 0 && pc < Array.length !ops then Array.unsafe_get !ops pc else Crash.crash "Vm.loop!: every code ends in a return or a finish") in
 machine' := (dispatch_effect (host) (program) ((Machine.advanced !machine')) (op));
 (match (Machine.status !machine') with
 | Run_status.Thrown (_) -> (begin

@@ -101,6 +101,12 @@ let floor_to_i64_try (a : t) : (int, floor_to_i64_try_error) result =
 
 (* The shortest digits that read back as [x] (positive, finite, not 0), with
    no trailing zeros, and the exponent [e] of the first: x is d.ddd x 10^e. *)
+(* 10^0 to 10^18, made once, for shortest's digit rounding. *)
+let powers_of_ten =
+  let powers = Array.make 19 1L in
+  for n = 1 to 18 do powers.(n) <- Int64.mul 10L powers.(n - 1) done;
+  powers
+
 let shortest x =
   (* The p-digit decimals worth trying: the correctly rounded one, which is
      the closest, then its neighbours a unit apart in the last digit. Beside a
@@ -125,10 +131,7 @@ let shortest x =
      digits are exactly 5 then zeros: x may lie on either side of that tie,
      or on it, so printed answers there. *)
   let digits17, scale17 = printed 17 in
-  (* 10^0 to 10^18, made once per call; a read is free. *)
-  let powers = Array.make 19 1L in
-  for n = 1 to 18 do powers.(n) <- Int64.mul 10L powers.(n - 1) done;
-  let power_of_ten n = powers.(n) in
+  let power_of_ten n = powers_of_ten.(n) in
   let rounded p =
     if p = 17 then (digits17, scale17)
     else
