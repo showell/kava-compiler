@@ -177,8 +177,7 @@ let evaluated_2 = ((U64.to_str (exit))) in
 | Bytecode.Destructure_items (_) -> ("DestructureItems")
 | Bytecode.Item_of (place) -> (("ItemOf(" ^ ((U64.to_str (place))) ^ ")"))
 | Bytecode.Items_from (place) -> (("ItemsFrom(" ^ ((U64.to_str (place))) ^ ")"))
-| Bytecode.Check_destructurable { properties = properties; origin = _; at = _; _ } -> ((tag_text ("CheckDestructurable") ((Rlist.of_list [ (quoted_list ((Rlist.map (properties) ((fun p ->
-(p : Roc_shaped_ast.property_pattern).property_pattern_key))))) ]))))
+| Bytecode.Check_destructurable { properties = properties; origin = _; at = _; _ } -> ((tag_text ("CheckDestructurable") ((Rlist.of_list [ (quoted_list ((Rlist.of_list (List.map (fun (p : Ast.property_pattern) -> p.key) properties)))) ]))))
 | Bytecode.Properties_left { keys = keys; at = _; _ } -> (("PropertiesLeft(" ^ ((quoted_list (keys))) ^ ")"))
 | Bytecode.Enter_try { handler = handler; kind = kind; _ } -> (("EnterTry(" ^ ((U64.to_str (handler))) ^ ", " ^ ((handling_text (kind))) ^ ")"))
 | Bytecode.Leave_try -> ("LeaveTry")

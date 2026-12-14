@@ -62,7 +62,7 @@ type frame_filled_argument =
 
 type constructed_argument = 
 (* port-suspect 2 anonymous-record-type: named for the record constructed takes as argument (Roc line 889) *)
-{ count : int; callee : Roc_shaped_ast.expression; 
+{ count : int; callee : Ast.expression; 
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 889) *)
 at : Lexer.source_position }
 
@@ -617,7 +617,7 @@ let item = (Machine.value_at (machine) (1)) in
 (Machine.dropped (({ (machine) with cells = (Heap.with_items_pushed ((machine : Machine.machine).cells) (id) ((Rlist.of_list [ item ]))) } : Machine.machine)) (1))
 end
 
-let spread_appended (machine : Machine.machine) (source : Roc_shaped_ast.expression) (
+let spread_appended (machine : Machine.machine) (source : Ast.expression) (
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 519) *)
 at : Lexer.source_position) : Machine.machine =
 begin
@@ -908,12 +908,12 @@ let item_at (machine : Machine.machine) (id : int) (position : int) : Heap.value
 (match (Rlist.get (items) (position)) with Ok value -> value | Error _ -> Heap.Undefined))
 | _ -> ((Crash.crash "Instructions.item_at: asked only of an array")))
 
-let not_iterable (machine : Machine.machine) (source : Roc_shaped_ast.expression) (
+let not_iterable (machine : Machine.machine) (source : Ast.expression) (
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 952) *)
 at : Lexer.source_position) : Machine.machine =
 (Machine.with_error (machine) (Heap.Type_error) ((((Value_rules.source_text (source))) ^ " is not iterable")) (at))
 
-let iteration_started (machine : Machine.machine) (source : Roc_shaped_ast.expression) (
+let iteration_started (machine : Machine.machine) (source : Ast.expression) (
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 933) *)
 at : Lexer.source_position) : Machine.machine =
 begin

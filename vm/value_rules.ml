@@ -18,7 +18,7 @@ type conversion_kind = Absent | Callable | Not_callable
 
 type conversion_asked = { subject : Heap.value; key : Rstr.t }
 
-type origin = Written of Roc_shaped_ast.expression | Argument | Nested
+type origin = Written of Ast.expression | Argument | Nested
 
 type kind = Object_kind | Array_kind of int | Function_kind | Builtin_kind | Error_kind | Map_kind | Set_kind | Iterator_kind
 
@@ -205,46 +205,49 @@ end))
 let error_got (machine : machine) (name : Heap.error_name) (message : Rstr.t) (site : Lexer.source_position) : got =
 ({ machine = (with_error (machine) (name) (message) (site)); value = Heap.Undefined } : got)
 
-let rec source_text (expression : Roc_shaped_ast.expression) : Rstr.t =
+(* The callee or value as node's messages write it: the spine of names,
+   members, indexes and calls, a literal, or `(intermediate value)`; a
+   call's arguments and a function's body are never walked. *)
+let rec source_text (expression : Ast.expression) : Rstr.t =
 (match expression with
-| Roc_shaped_ast.Name (name, _, _) -> (name)
-| Roc_shaped_ast.Member (
+| Ast.Name (name, _, _) -> (name)
+| Ast.Member (
 (* port-suspect 1 keyword-rename: object is an OCaml keyword (Roc line 149) *)
 object_, key, _) -> ((((source_text (object_))) ^ "." ^ (key)))
-| Roc_shaped_ast.Index (
+| Ast.Index (
 (* port-suspect 1 keyword-rename: object is an OCaml keyword (Roc line 150) *)
 object_, key, _) -> ((let evaluated_1 = ((source_text (object_))) in
 let evaluated_2 = ((source_text (key))) in
 (evaluated_1 ^ "[" ^ evaluated_2 ^ "]")))
-| Roc_shaped_ast.Call (callee, _, _) -> ((((source_text (callee))) ^ "(...)"))
-| Roc_shaped_ast.Optional_member (
+| Ast.Call (callee, _, _) -> ((((source_text (callee))) ^ "(...)"))
+| Ast.Optional_member (
 (* port-suspect 1 keyword-rename: object is an OCaml keyword (Roc line 152) *)
 object_, key, _) -> ((((source_text (object_))) ^ "?." ^ (key)))
-| Roc_shaped_ast.Optional_index (
+| Ast.Optional_index (
 (* port-suspect 1 keyword-rename: object is an OCaml keyword (Roc line 153) *)
 object_, key, _) -> ((let evaluated_1 = ((source_text (object_))) in
 let evaluated_2 = ((source_text (key))) in
 (evaluated_1 ^ "?.[" ^ evaluated_2 ^ "]")))
-| Roc_shaped_ast.Optional_call (callee, _, _) -> ((((source_text (callee))) ^ "?.(...)"))
-| Roc_shaped_ast.Chain (chain) -> ((source_text (chain)))
-| Roc_shaped_ast.Number (number, _) -> ((Number_text.number_text (number)))
-| Roc_shaped_ast.Text (text) -> (("\"" ^ (text) ^ "\""))
-| Roc_shaped_ast.Boolean (truth) -> ((if truth then (begin
+| Ast.Optional_call (callee, _, _) -> ((((source_text (callee))) ^ "?.(...)"))
+| Ast.Chain (chain) -> ((source_text (chain)))
+| Ast.Number (number, _) -> ((Number_text.number_text (number)))
+| Ast.Text (text) -> (("\"" ^ (text) ^ "\""))
+| Ast.Boolean (truth) -> ((if truth then (begin
 "true"
 end)
 else (begin
 "false"
 end)))
-| Roc_shaped_ast.Null -> ("null")
-| Roc_shaped_ast.Undefined -> ("undefined")
-| Roc_shaped_ast.Object_lit (list_items_1) when (match Rlist.first_items list_items_1 1 with [] -> true | _ -> false) -> ("{}")
-| Roc_shaped_ast.Object_lit (_) -> ("{(intermediate value)}")
-| Roc_shaped_ast.Array_lit (items, _) -> (begin
-let shown = (Rlist.map (items) ((fun item ->
+| Ast.Null -> ("null")
+| Ast.Undefined -> ("undefined")
+| Ast.Object_lit ([]) -> ("{}")
+| Ast.Object_lit (_) -> ("{(intermediate value)}")
+| Ast.Array_lit (items, _) -> (begin
+let shown = (List.map (fun item ->
 (match item with
-| Roc_shaped_ast.Single (single) -> ((source_text (single)))
-| Roc_shaped_ast.Spread (_, _) -> ("(intermediate value)"))))) in
-("[" ^ ((Rstr.join_with (shown) (","))) ^ "]")
+| Ast.Single (single) -> ((source_text (single)))
+| Ast.Spread (_, _) -> ("(intermediate value)"))) items) in
+("[" ^ ((String.concat "," shown)) ^ "]")
 end)
 | _ -> ("(intermediate value)"))
 
@@ -727,7 +730,7 @@ let refused = Error (Inspect.Unsupported ("unsupported: `...rest` of anything bu
 | _ -> (refused))
 end
 
-let destructure_message (subject : Heap.value) (properties : Roc_shaped_ast.property_pattern Rlist.t) (origin : origin) : Rstr.t =
+let destructure_message (subject : Heap.value) (properties : Ast.property_pattern list) (origin : origin) : Rstr.t =
 begin
 let nothing = (match subject with
 | Heap.Null -> ("null")
@@ -738,10 +741,10 @@ let source = (match origin with
 | Heap.Null -> ("object null")
 | _ -> ("undefined")))
 | Nested -> (nothing)) in
-(match (origin, (Rlist.first (properties))) with
-| (Nested, Ok (first)) -> (("Cannot read properties of " ^ (nothing) ^ " (reading '" ^ ((first : Roc_shaped_ast.property_pattern).property_pattern_key) ^ "')"))
-| (_, Ok (first)) -> (("Cannot destructure property '" ^ ((first : Roc_shaped_ast.property_pattern).property_pattern_key) ^ "' of '" ^ (source) ^ "' as it is " ^ (nothing) ^ "."))
-| (_, Error (List_was_empty)) -> (("Cannot destructure '" ^ (source) ^ "' as it is " ^ (nothing) ^ ".")))
+(match (origin, properties) with
+| (Nested, (first : Ast.property_pattern) :: _) -> (("Cannot read properties of " ^ (nothing) ^ " (reading '" ^ (first.key) ^ "')"))
+| (_, (first : Ast.property_pattern) :: _) -> (("Cannot destructure property '" ^ (first.key) ^ "' of '" ^ (source) ^ "' as it is " ^ (nothing) ^ "."))
+| (_, []) -> (("Cannot destructure '" ^ (source) ^ "' as it is " ^ (nothing) ^ ".")))
 end
 
 let with_not_iterable (machine : machine) (subject : Heap.value) (origin : origin) (site : Lexer.source_position) : machine =

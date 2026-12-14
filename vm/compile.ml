@@ -753,7 +753,10 @@ and expression_compiled (state : state) (tree : Ast.expression) : compiled =
 | Ast.Undefined -> ((compiled (state) ((Rlist.of_list [ Do (Bytecode.Push_undefined) ]))))
 | Ast.Template (texts, parts, places) -> (begin
 (* One walk over the three lists together: each substitution, the text
-   piece after it and its place. *)
+   piece after it and its place. The parser gives a template one more text
+   piece than substitutions and one place per substitution, so the two
+   crashes below never fire; which of them would fire first, and whether
+   before or after the substitution compiles, is therefore no behaviour. *)
 let rec pieces state ops (parts : Ast.expression list) (texts : Rstr.t list) (places : Lexer.source_position list) : compiled =
 (match (parts, texts, places) with
 | ([], _, _) -> (compiled state ops)
@@ -873,7 +876,7 @@ end)
 else (begin
 let made = (expression_compiled (state) (callee)) in
 let given = (singles ((made : compiled).state) (arguments)) in
-(compiled ((given : compiled).state) ((Rlist.append ((Rlist.concat ((made : compiled).ops) ((given : compiled).ops))) (Do ((Bytecode.Construct { count = (List.length (arguments)); callee = (Roc_shaped.expression callee); at = site }))))))
+(compiled ((given : compiled).state) ((Rlist.append ((Rlist.concat ((made : compiled).ops) ((given : compiled).ops))) (Do ((Bytecode.Construct { count = (List.length (arguments)); callee = callee; at = site }))))))
 end))
 end)
 | Ast.Instance (classes, methods) -> (begin
@@ -907,7 +910,7 @@ end)
 | (Ast.Optional_member (_, _, _) | Ast.Optional_index (_, _, _) | Ast.Optional_call (_, _, _)) -> ((Crash.crash "Compile.expression_compiled: Parser.call_or_member puts an optional link inside a Chain"))
 | Ast.Destructure (pattern, value, site) -> (begin
 let made = (expression_compiled (state) (value)) in
-let bound = (pattern_bound ((made : compiled).state) (pattern) (({ how = Assigning; origin = Value_rules.Written ((Roc_shaped.expression value)); at = site } : pattern_binding))) in
+let bound = (pattern_bound ((made : compiled).state) (pattern) (({ how = Assigning; origin = Value_rules.Written (value); at = site } : pattern_binding))) in
 (compiled ((bound : compiled).state) ((Rlist.concat ((Rlist.append ((made : compiled).ops) (Do (Bytecode.Duplicate)))) ((bound : compiled).ops))))
 end))
 
@@ -973,7 +976,7 @@ and call_compiled (state : state) (({ callee = callee; arguments = arguments; at
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 1629) *)
 at; _ } : call_compiled_argument) : call_compiled_argument) : compiled =
 begin
-let written = (Value_rules.source_text ((Roc_shaped.expression callee))) in
+let written = (Value_rules.source_text (callee)) in
 let spreads = (List.exists is_spread arguments) in
 (match callee with
 | Ast.Member (
@@ -1067,7 +1070,7 @@ ops :=
 (* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 1379) *)
 (Rlist.append (
 (* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 1379) *)
-(Rlist.concat (!ops) ((done_ : compiled).ops))) (Do ((Bytecode.Append_spread { source = (Roc_shaped.expression tree); at = site }))));
+(Rlist.concat (!ops) ((done_ : compiled).ops))) (Do ((Bytecode.Append_spread { source = tree; at = site }))));
 ()
 end))
 end) elements;
@@ -1123,7 +1126,7 @@ and chain_call (state : state) ~callee:(callee) ~arguments:(arguments) ~optional
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 1745) *)
 at) : compiled =
 begin
-let written = (Value_rules.source_text ((Roc_shaped.expression callee))) in
+let written = (Value_rules.source_text (callee)) in
 let spreads = (List.exists is_spread arguments) in
 let plain_call = (if spreads then (begin
 (Bytecode.Call_spread { written = written; at = at })
@@ -1220,7 +1223,7 @@ end)
 | Ast.Object_pattern (properties, rest) -> (begin
 let ({ state = placed; slot = held; _ } : with_hidden_slots_result) = (with_hidden_slots (state) (1)) in
 let state' = ref (placed) in
-let ops = ref ((ops_of ((Rlist.of_list [ (Bytecode.Check_destructurable { properties = (Rlist.of_list (List.map Roc_shaped.property_pattern properties)); origin = (binding).origin; at = (binding : pattern_binding).at }); Bytecode.Set_local (held) ])))) in
+let ops = ref ((ops_of ((Rlist.of_list [ (Bytecode.Check_destructurable { properties = properties; origin = (binding).origin; at = (binding : pattern_binding).at }); Bytecode.Set_local (held) ])))) in
 List.iter (fun (part : Ast.property_pattern) ->
 begin
 let given = (defaulted (!state') (part.value.default)) in
@@ -1418,7 +1421,7 @@ ops :=
 end)
 | (pattern, Some (tree)) -> (begin
 let value = (expression_compiled (!state') (tree)) in
-let bound = (pattern_bound ((value : compiled).state) (pattern) (({ how = Declaring; origin = Value_rules.Written ((Roc_shaped.expression tree)); at = declarator.position } : pattern_binding))) in
+let bound = (pattern_bound ((value : compiled).state) (pattern) (({ how = Declaring; origin = Value_rules.Written (tree); at = declarator.position } : pattern_binding))) in
 state' := (bound : compiled).state;
 ops := 
 (* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 642) *)
@@ -1549,7 +1552,7 @@ and for_of_loop (state : state) (loop : Ast.for_of_loop) : compiled =
 begin
 let walked = (expression_compiled (state) (loop.iterable)) in
 let ({ state = placed; slot = hidden; _ } : with_hidden_slots_result) = (with_hidden_slots ((walked : compiled).state) (2)) in
-let head = (Rlist.concat ((walked : compiled).ops) ((ops_of ((Rlist.of_list [ (Bytecode.Iter_start { source = (Roc_shaped.expression loop.iterable); at = loop.position }); Bytecode.Set_local (hidden); Bytecode.Push_number (0.0); Bytecode.Set_local ((U64.plus (hidden) (1))) ]))))) in
+let head = (Rlist.concat ((walked : compiled).ops) ((ops_of ((Rlist.of_list [ (Bytecode.Iter_start { source = loop.iterable; at = loop.position }); Bytecode.Set_local (hidden); Bytecode.Push_number (0.0); Bytecode.Set_local ((U64.plus (hidden) (1))) ]))))) in
 let names = Rlist.of_list loop.names in
 let entered = (entered_scope (placed) (({ names = names; kinds = (Rlist.map (names) ((fun _ ->
 (kind_of_binding (loop.binding))))); parameters = 0; capture = loop.captures; boxes = At_entry } : layout))) in
