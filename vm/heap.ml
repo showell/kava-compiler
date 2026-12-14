@@ -50,15 +50,16 @@ end = struct
 
   let created () : t = { keys = [||]; values = [||]; count = 0; index = None }
 
+  (* The key's slot in keys.(at .. count - 1), or -1: a function of its
+     own, not a closure, so a scan allocates nothing. *)
+  let rec scanned (keys : string array) (count : int) (key : string) (at : int) : int =
+    if at = count then -1 else if String.equal keys.(at) key then at else scanned keys count key (at + 1)
+
   (* The key's slot, or -1. *)
   let slot_of (properties : t) (key : string) : int =
     match properties.index with
     | Some index -> (match Slots.find_opt index key with Some slot -> slot | None -> -1)
-    | None ->
-      let rec scan (at : int) : int =
-        if at = properties.count then -1 else if String.equal properties.keys.(at) key then at else scan (at + 1)
-      in
-      scan 0
+    | None -> scanned properties.keys properties.count key 0
 
   let found (properties : t) (key : string) : value option =
     let slot = slot_of properties key in
