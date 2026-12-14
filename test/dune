@@ -64,3 +64,11 @@
  (modules test_long_inputs)
  (libraries compiler)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
+
+; The ops rope Compile emits (vm/emitted_ops.ml): long ropes either way,
+; and every placeholder's resolution beside its near miss.
+(test
+ (name test_emitted_ops)
+ (modules test_emitted_ops)
+ (libraries roc vm)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))

@@ -16,7 +16,13 @@
    4N program is 960 deep, where its ratio is about 5.2 (it was 3200,
    whose ratio OCaml's scan of a deep stack at each minor collection bent
    less, before the limit). A run past a second ends the rounds early, so a regression fails
-   in about a minute at worst, never hangs. *)
+   in about a minute at worst, never hangs.
+
+   Three more shapes are held by the words Compile allocates rather than
+   its time, which are the same on every run: ifs nested, a ternary chain
+   and calls nested, each to 960 of the parser's levels at 4N. Each once
+   copied its ops at every enclosing level (a words ratio near 16); the
+   ops rope (vm/emitted_ops.ml) holds them near 4. *)
 
 let ratio_bound = 8.0
 let rounds = 5
@@ -70,7 +76,42 @@ let held what (make : int -> string) n =
     (String.concat "; " (List.map (Printf.sprintf "%.2f") ratios))
     ratio_bound
 
+let repeated piece n = String.concat "" (List.init n (fun _ -> piece))
+
+(* Ifs nested N deep (each `if {` is two of the parser's levels). *)
+let nested_ifs depth = "let x = 1;\n" ^ repeated "if (x) { " depth ^ "x = x + 1;" ^ repeated " }" depth ^ "\nconsole.log(x);\n"
+
+(* A ternary chain N long, each one the else of the last. *)
+let ternary_chain length = "let x = 1;\nlet y = " ^ repeated "x ? 1 : " length ^ "0;\nconsole.log(y);\n"
+
+(* Calls nested N deep, each the argument of the next. *)
+let nested_calls depth = "function f(a) { return a + 1; }\nconsole.log(" ^ repeated "f(" depth ^ "1" ^ repeated ")" depth ^ ");\n"
+
+(* The words one Compile run on [tree] allocates: the same on every run, so
+   one pair decides. *)
+let compile_words tree =
+  let before = Gc.minor_words () in
+  (match Compile.program tree with
+   | Ok _ -> ()
+   | Error (Compile.Unsupported why) -> failwith ("the compiler refused a growth program: " ^ why));
+  Gc.minor_words () -. before
+
+(* Linear words grow 4 times from N to 4N and quadratic ones 16: the bound
+   of 5 is the linear-time tripwires' (scripts/linear_time_tripwires.shale). *)
+let words_ratio_bound = 5.0
+
+let held_words what (make : int -> string) n =
+  let small = compile_words (resolved_tree (make n)) in
+  let large = compile_words (resolved_tree (make (4 * n))) in
+  let ratio = large /. small in
+  let fits = ratio <= words_ratio_bound in
+  if not fits then incr failures;
+  Printf.printf "%s %s, %d against %d: words ratio %.2f (bound %.1f)\n" (if fits then "ok  " else "FAIL") what n (4 * n) ratio words_ratio_bound
+
 let () =
   held "a chain of .map(function ...) links" chain 1600;
   held "functions nested deep" nested 240;
+  held_words "ifs nested deep" nested_ifs 120;
+  held_words "a ternary chain" ternary_chain 240;
+  held_words "calls nested deep" nested_calls 240;
   if !failures > 0 then exit 1
