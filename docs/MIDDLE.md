@@ -106,8 +106,12 @@ oracle has retired. The OCaml driver prints the same bytes.
 import `kava/roc/main.roc` by path (docs/PLAN.md, "Oracles for later
 layers"). No new mode goes into kava. The package exposes KavaProgram,
 KavaOwnership, KavaTyping, KavaTypingProved, KavaTypes, KavaProved,
-KavaFacts and KavaOutput, and for the printers KavaTokens, KavaReader,
-KavaRules, KavaOwnershipExpects and KavaBindings, but not KavaState. The reader's
+KavaFacts and KavaOutput, and for the printers KavaTokens, KavaReader and
+KavaOwnershipExpects, but not KavaState, KavaRules or KavaBindings (at
+roc-js-interpreter's found-of). Each printer imports what it names:
+FoundLines.roc, KavaOwnership and KavaProgram (it calls
+`KavaProgram.found_of`); PortTypes.roc, KavaOutput, KavaOwnership,
+KavaOwnershipExpects, KavaReader and KavaTokens. The reader's
 state is reached as `KavaProgram.read(...).reader`, a structural record, so
 its printer needs no change to roc-js-interpreter. Each printer is written
 once in Roc and transpiled with its layer, as AstLines was.
