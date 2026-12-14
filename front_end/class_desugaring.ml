@@ -32,8 +32,8 @@ type parent = Base | Extends of parsed_class
    (in a constructor), and each `super.method` called (in a method). *)
 type class_code = { parent : parent; this_used : bool; super_called : bool; supers : string list }
 
-(* A class's constructor: the one written, or the default. *)
-type constructor_kind = Default | Written of Ast.function_definition
+(* A class's constructor: the one the class declares, or the default. *)
+type constructor_kind = Default | Declared of Ast.function_definition
 
 (* A class's members: the constructor, and the methods and static methods,
    each with its name. *)
@@ -209,7 +209,7 @@ let class_desugared ~name ~(parent : parent) ~(body : class_body) ~position ~(sp
   let passed_on = Ast.Patterned { items = []; rest = Some (bound "#arguments") } in
   let constructor : Ast.function_definition =
     match body.constructor with
-    | Written written -> written
+    | Declared declared -> declared
     | Default -> (
       let plain : Ast.function_definition =
         { name = None; parameters = { names = []; binding = Plain }; locals = []; statements = [];
@@ -262,7 +262,7 @@ let class_desugared ~name ~(parent : parent) ~(body : class_body) ~position ~(sp
   (* A default constructor took next_number; the maker takes the one after
      whatever the constructor took. Copies made by with_this keep their
      original's number, as the original is not in the tree. *)
-  let maker_number = match body.constructor with Default -> next_number + 1 | Written _ -> next_number in
+  let maker_number = match body.constructor with Default -> next_number + 1 | Declared _ -> next_number in
   let lineage = name :: inherited.lineage in
   let constructs = Ast.Call { callee = named (constructor_name name); arguments = Ast.Single this :: forwarded; position; span } in
   let own_table = named (methods_name name) in

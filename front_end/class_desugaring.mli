@@ -14,8 +14,8 @@ type parent = Base | Extends of parsed_class
    (in a constructor), and each `super.method` called (in a method). *)
 type class_code = { parent : parent; this_used : bool; super_called : bool; supers : string list }
 
-(* A class's constructor: the one written, or the default. *)
-type constructor_kind = Default | Written of Ast.function_definition
+(* A class's constructor: the one the class declares, or the default. *)
+type constructor_kind = Default | Declared of Ast.function_definition
 
 (* A class's members: the constructor, and the methods and static methods,
    each with its name, and each `super.method` its methods call. *)

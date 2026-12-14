@@ -370,9 +370,9 @@ and class_body parser parent : Class_desugaring.class_body * state =
       let state = { after_member with receiver = parser.receiver } in
       match after_member.receiver with
       | Constructing made ->
-        (match constructor with Class_desugaring.Written _ -> refuse Two_constructors | Class_desugaring.Default -> ());
+        (match constructor with Class_desugaring.Declared _ -> refuse Two_constructors | Class_desugaring.Default -> ());
         Option.iter refuse (Class_desugaring.constructor_refusal ~definition:written ~made);
-        more state ~constructor:(Class_desugaring.Written written) ~methods ~statics ~supers
+        more state ~constructor:(Class_desugaring.Declared written) ~methods ~statics ~supers
       | In_method made -> more state ~constructor ~methods:((key, written) :: methods) ~statics ~supers:(Long_lists.append supers made.supers)
       | In_static ->
         if List.mem_assoc key statics then refuse (Two_statics key);
