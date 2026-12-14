@@ -133,14 +133,14 @@ let swept (store : t) ~(is_reached : int -> bool) : swept =
   in
   walk (cells_issued store) store.slots None 0
 
-(* The linearity guard (until the machine and the store are mutable, P3
-   and P6, which remove it). Each store an operation gives carries a new
-   generation from Linearity's one counter; an operation given a store
-   whose generation is not the newest store's crashes, naming itself: a
-   store some operation already consumed was read or written again. Every
-   exported operation below goes through it; the ones above are the
-   unguarded bodies. *)
+(* The linearity guard (until the store is mutable, P6, which removes
+   it). Each store an operation gives carries a new generation from the
+   one counter below; an operation given a store whose generation is not
+   the newest store's crashes, naming itself: a store some operation
+   already consumed was read or written again. Every exported operation
+   below goes through it; the ones above are the unguarded bodies. *)
 
+let generations = ref 0
 let newest = ref 0
 
 let current (name : string) (store : t) : unit =
@@ -150,7 +150,8 @@ let current (name : string) (store : t) : unit =
          store.generation !newest)
 
 let stamped (store : t) : t =
-  let generation = Linearity.next_generation () in
+  incr generations;
+  let generation = !generations in
   newest := generation;
   { store with generation }
 

@@ -1,7 +1,11 @@
 (* The VM's machine: registers, the value stack, frames and handlers, the
-   heap's store, the events, the budgets and the turtle. Abstract, and
-   used linearly: an operation that gives a machine consumes the one it
-   was given, and nothing reads or writes a consumed machine. *)
+   heap's store, the events, the budgets and the turtle. Abstract and
+   mutable: an operation that gives a machine consumes and mutates the one
+   it was given, and gives that same machine back. Callers use it
+   linearly: after an operation, read only the machine it gave; a value
+   read before it (value_at, store, events, top_values) keeps what it
+   held, but any read through the machine sees the operation's writes.
+   Nothing compares two machines or keeps one to roll back to. *)
 
 open Roc
 

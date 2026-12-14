@@ -137,7 +137,7 @@ let text_method_of (machine : Value_rules.machine) (text : Text_value.t) (name :
     match place_of (argument 0) with
     | Some position -> (
       let found = Value_rules.char_at machine text position site in
-      match found.value with Heap.Undefined -> got (Heap.Text Text_value.empty) | _ -> found)
+      match found.value with Heap.Undefined -> { found with value = Heap.Text Text_value.empty } | _ -> found)
     | None -> got (Heap.Text Text_value.empty))
   | "charCodeAt" -> (
     match place_of (argument 0) with

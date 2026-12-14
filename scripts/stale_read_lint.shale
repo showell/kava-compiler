@@ -1,0 +1,291 @@
+-- budget: steps=200000000 arena_bytes=1500000000
+-- scripts/stale_read_lint.shale: the VM's static "read after consumed"
+-- lint (the speed design's linearity audit, half a). From the repository's
+-- root:
+--
+--   shale scripts/stale_read_lint.shale
+--
+-- It lists each vm/*.ml function in which a name holding a machine
+-- (Machine.machine), the value rules' machine (Value_rules.machine) or a
+-- store (Heap_store.t) is used after it was passed to an operation that
+-- gives a new one. The machine is mutable (P3): an operation writes the
+-- machine it was given and gives it back, so a read through a name bound
+-- before the operation sees the operation's writes, never the old state. A
+-- hit is safe only if that read wants the new state, or runs on another
+-- path than the consume. The store and the value rules' machine are still
+-- persistent and the store keeps its linearity guard (heap_store.ml) until
+-- P6 makes it mutable; their hits are judged as they will read then. There
+-- is no machine guard any more: the oracles hold the paths the corpus runs,
+-- and this lint is the only hold on the rest.
+--
+-- It reads text, not types, so it is a finder: every hit is read by hand
+-- and either fixed or listed in REVIEWED with why it is safe. What it
+-- knows:
+--   - a consuming operation: an exported Machine operation giving a
+--     machine, placed or collected, a Heap_store operation giving a t,
+--     placed or swept (from machine.mli and heap_store.mli), and any vm/
+--     function whose header's result is one of the three types or a record
+--     carrying one (got, evaluations, placed, collected, swept, answered);
+--   - a held name: a function parameter annotated with one of the three
+--     types, a name bound by `let` to a consuming call, or a name taken out
+--     of a record by `machine = <name>` / `store = <name>`;
+--   - consumed: the name is an argument on a line that calls a consuming
+--     operation, and that line does not rebind it (`let <name> =`,
+--     `<name> :=`);
+--   - a stale read: a later line of the same function that names it, with
+--     no rebinding in between. Reads through a ref (`!m`) are not names.
+-- It does not know branches: a consume in one match arm and a read in a
+-- later arm is a hit to read and list.
+--
+-- What it can't see, so each is held by reading or by the oracles only:
+--   - a machine held in a closure or a ref (`!m`) across an operation, as a
+--     callback runner or a sort's comparator holds one;
+--   - a consume whose name and operation sit on different lines of one call;
+--   - a machine passed through a higher-order function (Rlist.fold_left
+--     with Machine.pushed) or kept in a record field it doesn't know;
+--   - inside machine.ml, the order of field reads and writes within one
+--     operation (a field read after its own write).
+--
+-- One line a hit, `file:function: <name> consumed at line A, read at line B`,
+-- then a summary; it fails when a hit is not in REVIEWED.
+
+const WHO = "scripts/stale_read_lint.shale"
+const VM = "vm"
+-- Hits read by hand and found safe, as `file:function:name:consume_line_text`
+-- is too brittle; keyed `file:function:name`, with why.
+-- Each judged under mutation: what the read sees is the state after the
+-- consume.
+const REVIEWED = {
+  ["vm/instructions.ml:properties_left:machine"] = "the consume is inside the Ok arm's let; the read is the Error arm, another path, where nothing was written",
+  ["vm/machine.ml:placed:machine"] = "Heap_store.placed consumes the machine's store field, not the machine; the next line writes the new store into that field",
+  ["vm/machine.ml:with_error:machine"] = "the rules consume the machine's store and status fields; the next lines write both back",
+  ["vm/machine.ml:collected:machine"] = "Heap_store.swept consumes the store field; the read is the collecting field, which nothing has written yet, and the writes come last",
+  ["vm/machine.ml:caught:machine"] = "the consume (dropped) is in the else of the first arm; the read is the next match arm, another path",
+  ["vm/string_rules.ml:text_method_of:machine"] = "a Value_rules.machine: line 132 defines the refused closure (not run there); 139 and 225 are different match arms; charAt's Undefined answer is built from found, char_at's own answer, not the closure's machine",
+}
+
+const RESULT_TYPES = {"Machine.machine", "Value_rules.machine", "Heap_store.t", "Value_rules.got", "Value_rules.evaluations", "Machine.placed", "Machine.collected", "Heap_store.placed", "Heap_store.swept", "answered", "got", "evaluations", "placed", "collected", "swept"}
+
+function module_of(file)
+  local base = re_replace(file, "^.*/", "")
+  base = re_replace(base, "\\.ml$", "")
+  return upper(sub(base, 1, 1)) .. sub(base, 2)
+end
+
+-- The local type names that mean one of the three, in [file].
+function held_types(file)
+  local t = {"Machine.machine", "Value_rules.machine", "Heap_store.t"}
+  if ends_with(file, "/machine.ml") or ends_with(file, "/value_rules.ml") then push(t, "machine") end
+  if ends_with(file, "/heap_store.ml") then push(t, "t") end
+  return t
+end
+
+function result_types(file)
+  local t = {}
+  for r in RESULT_TYPES do push(t, r) end
+  if ends_with(file, "/machine.ml") or ends_with(file, "/value_rules.ml") then push(t, "machine") end
+  if ends_with(file, "/heap_store.ml") then push(t, "t") end
+  return t
+end
+
+function is_in(list, x)
+  for y in list do if y == x then return true end end
+  return false
+end
+
+-- The exported consumers from an interface: `Module.name` for each val whose
+-- result (after the last arrow) is one of [results].
+function interface_consumers(path, module, results, out)
+  for l in re_lines(read(path), "^val ") do
+    local m = re_find(l.text, "^val ([a-z_][A-Za-z0-9_']*) :.*-> ([A-Za-z_.]+)\\s*$")
+    if m ~= nil and is_in(results, m.groups[2]) then push(out, module .. "." .. m.groups[1]) end
+  end
+  return out
+end
+
+-- Each top-level function of [file]: {name, first, last, header_end}.
+function functions_of(text)
+  local ls = lines(text)
+  local starts = {}
+  for i = 1, #ls do
+    if re_find(ls[i], "^(let|and) (rec )?[a-z_][A-Za-z0-9_']*") ~= nil then push(starts, i) end
+  end
+  local fs = {}
+  for k = 1, #starts do
+    local first = starts[k]
+    local last = #ls
+    if k < #starts then last = starts[k + 1] - 1 end
+    local name = re_find(ls[first], "^(let|and) (rec )?([a-z_][A-Za-z0-9_']*)").groups[3]
+    local header_end = first
+    while header_end < last and re_find(ls[header_end], "=\\s*$") == nil and re_find(ls[header_end], "\\) : [^=]*= ") == nil and re_find(ls[header_end], "[a-z_)]\\s+=\\s") == nil do header_end = header_end + 1 end
+    push(fs, {name = name, first = first, last = last, header_end = header_end})
+  end
+  return fs
+end
+
+function header_result(ls, f)
+  local h = ""
+  for i = f.first, f.header_end do h = h .. " " .. ls[i] end
+  local m = re_find(h, "\\) : ([A-Za-z_.]+)( [A-Za-z_.]+)? =")
+  if m == nil then return "" end
+  return m.groups[1]
+end
+
+-- Does [line] name [x] as a value (not a field `.x`, a label `x =`, a ref `x'`)?
+function names(line, x)
+  local at = 1
+  while true do
+    local p = find(line, x, at)
+    if p == nil then return false end
+    local before = ""
+    if p > 1 then before = sub(line, p - 1, p - 1) end
+    local after = sub(line, p + #x, p + #x)
+    local rest = sub(line, p + #x)
+    local is_word = re_find(before, "[A-Za-z0-9_'.!~]") == nil and re_find(after, "[A-Za-z0-9_']") == nil
+    local is_label = re_find(rest, "^\\s*=[^=]") ~= nil and re_find(sub(line, 1, p - 1), "(let|and)\\s+$") == nil
+    local is_annot_type = re_find(sub(line, 1, p - 1), ":\\s*$") ~= nil
+    if is_word and not is_label and not is_annot_type then return true end
+    at = p + 1
+  end
+end
+
+function rebinds(line, x)
+  return re_find(line, "(let|fun|and) (rec )?\\(?" .. x .. "[ :)]") ~= nil or re_find(line, "(^|[^A-Za-z0-9_'.])" .. x .. " :=") ~= nil or re_find(line, "(machine|store) = " .. x .. "[;} ]") ~= nil
+end
+
+-- The position after the first consumer call on [line], or nil.
+function consumer_at(line, consumers, locals)
+  local best = nil
+  for c in consumers do
+    local p = find(line, c)
+    while p ~= nil do
+      local before = ""
+      if p > 1 then before = sub(line, p - 1, p - 1) end
+      local after = sub(line, p + #c, p + #c)
+      if re_find(before, "[A-Za-z0-9_'.]") == nil and re_find(after, "[A-Za-z0-9_']") == nil then
+        if best == nil or p < best then best = p + #c end
+        p = nil
+      else
+        p = find(line, c, p + 1)
+      end
+    end
+  end
+  for c in locals do
+    local p = find(line, c)
+    while p ~= nil do
+      local before = ""
+      if p > 1 then before = sub(line, p - 1, p - 1) end
+      local after = sub(line, p + #c, p + #c)
+      local is_def = re_find(sub(line, 1, p - 1), "^(let|and) (rec )?$") ~= nil
+      if not is_def and re_find(before, "[A-Za-z0-9_'.]") == nil and re_find(after, "[A-Za-z0-9_']") == nil then
+        if best == nil or p < best then best = p + #c end
+        p = nil
+      else
+        p = find(line, c, p + 1)
+      end
+    end
+  end
+  return best
+end
+
+function lint_file(file, consumers, hits, branch_cut)
+  local text = read(file)
+  local ls = {}
+  -- string literals and whole comment lines read as blank
+  for l in lines(text) do
+    local s = re_replace(l, "\"([^\"\\\\]|\\\\.)*\"", "\"\"")
+    if re_find(s, "^\\s*\\(\\*") ~= nil or re_find(s, "^\\s+[a-z].*\\*\\)\\s*$") ~= nil then s = "" end
+    push(ls, s)
+  end
+  local fs = functions_of(text)
+  local module = module_of(file)
+  local held = held_types(file)
+  local results = result_types(file)
+  local locals = {}
+  for f in fs do
+    if is_in(results, header_result(ls, f)) then push(locals, f.name) end
+  end
+  for f in fs do
+    -- the held names: typed parameters in the header, then any line's
+    -- `let x = <consumer>`, `fun (x : T)`, and `machine = x` patterns
+    local names_held = {}
+    for i = f.first, f.last do
+      local l = ls[i]
+      if i <= f.header_end or re_find(l, "fun \\(") ~= nil then
+        for ty in held do
+          local at = 1
+          while true do
+            local m = re_find(sub(l, at), "\\(([a-z_][A-Za-z0-9_']*) : " .. re_replace(ty, "\\.", "\\.") .. "\\)")
+            if m == nil then break end
+            if not is_in(names_held, m.groups[1]) then push(names_held, m.groups[1]) end
+            at = at + m.at + #m.text - 1
+          end
+        end
+      end
+      local lb = re_find(l, "let \\(?([a-z_][A-Za-z0-9_']*)( : [A-Za-z_.]+)?\\)? = ")
+      if lb ~= nil and consumer_at(l, consumers, locals) ~= nil and not is_in(names_held, lb.groups[1]) then push(names_held, lb.groups[1]) end
+      for pat in {"machine = ([a-z_][A-Za-z0-9_']*)[;} ]", "store = ([a-z_][A-Za-z0-9_']*)[;} ]"} do
+        local m = re_find(l, pat)
+        if m ~= nil and m.groups[1] ~= "_" and not is_in(names_held, m.groups[1]) then push(names_held, m.groups[1]) end
+      end
+    end
+    for x in names_held do
+      local consumed = nil
+      for i = f.header_end + 1, f.last do
+        local l = ls[i]
+        if consumed ~= nil then
+          if rebinds(l, x) then
+            consumed = nil
+          elseif re_find(l, "^\\s*(\\||else|\\) else|end\\) else|end\\)\\)? else)") ~= nil and re_find(ls[consumed], "let [a-z_(]") == nil then
+            -- the consume was a branch's result (not bound by a let), and a
+            -- sibling branch (a match arm, an else) starts here: its reads
+            -- are another path
+            consumed = nil
+            push(branch_cut, 1)
+          elseif names(l, x) then
+            push(hits, {file = file, fn = f.name, name = x, at = consumed, read = i, text = trim(l)})
+            consumed = nil
+          end
+        end
+        if consumed == nil then
+          local p = consumer_at(l, consumers, locals)
+          if p ~= nil and names(sub(l, p), x) and not rebinds(l, x) then consumed = i end
+        end
+      end
+    end
+  end
+  return hits
+end
+
+function main()
+  local consumers = {}
+  interface_consumers(VM .. "/machine.mli", "Machine", {"machine", "placed", "collected"}, consumers)
+  interface_consumers(VM .. "/heap_store.mli", "Heap_store", {"t", "placed", "swept"}, consumers)
+  -- every vm/ function giving one of the result types, called from another module
+  local files = sort(glob(VM .. "/*.ml"))
+  for file in files do
+    local ls = lines(read(file))
+    local results = result_types(file)
+    for f in functions_of(read(file)) do
+      if is_in(results, header_result(ls, f)) then
+        local q = module_of(file) .. "." .. f.name
+        if not is_in(consumers, q) then push(consumers, q) end
+      end
+    end
+  end
+  local hits = {}
+  local branch_cut = {}
+  for file in files do lint_file(file, consumers, hits, branch_cut) end
+  local unreviewed = 0
+  for h in hits do
+    local key = h.file .. ":" .. h.fn .. ":" .. h.name
+    local mark = "HIT "
+    if has_key(REVIEWED, key) then mark = "ok  " else unreviewed = unreviewed + 1 end
+    print(mark .. h.file .. ":" .. h.fn .. ": " .. h.name .. " consumed at line " .. h.at .. ", read at line " .. h.read .. ": " .. sub(h.text, 1, 110))
+  end
+  print(WHO .. ": " .. #branch_cut .. " consume(s) ended by a sibling branch; " .. #hits .. " hit(s), " .. unreviewed .. " not reviewed; " .. #consumers .. " consuming operations known")
+  if unreviewed > 0 then fail(WHO .. ": " .. unreviewed .. " hit(s) to read by hand") end
+  return nil
+end
+
+main()
