@@ -676,16 +676,17 @@ source, owned and improved by hand, and the transpiler moves on to the next
 layer. Improving it is expected, not optional: the aim is OCaml better than
 the Roc it came from. For a layer past its cutover, gate 4 no longer
 regenerates its files; the oracle compare stays as its regression test.
-The files move with `git mv` from `generated/` to `front_end/`, so their
-history is kept, and their suspicion markers move with them, as the
+The files move with `git mv` from `generated/` to their own folder
+(`front_end/` for the front end; `vm/` for the VM, its own dune library,
+since `compiler` can't depend on `port`), so their history is kept, and their suspicion markers move with them, as the
 improvement's starting list. `scripts/transpile.shale` never writes a
 module past its cutover into `generated/`; it can still show what the
 transpiler writes for one, into another folder.
 
 **With the front end cut over** (since Resolve's cutover), no front-end
 module is generated. `generated/` holds the layers past it that the
-transpiler writes: kava's middle, U1 to U3, and the VM's V1 to V5 with
-the bytecode printer; `port/entry_points.txt` names their entries, gate 4
+transpiler writes: kava's middle, U1 to U3; `port/entry_points.txt`
+names their entries, gate 4
 writes them again byte for byte, and `dune test` holds the transpiler's
 rules (test/test_transpiler.ml builds its trees by hand, so it needs no
 Roc source). The port/ tables are not kept in step with hand changes to
@@ -694,8 +695,12 @@ starts by teaching the transpiler the hand-shaped layers below it (new
 port/cut_over_shapes.txt kinds for Ast's reshaping, names.txt brought
 up to date), then turns gate 4 back on for what it generates. For kava's
 middle this is superseded: U1 to U3 were transpiled so, but the middle is
-now written by hand, types first (docs/MIDDLE.md, docs/MIDDLE_TYPES.md); the
-transpiler's next runs are the VM's (docs/VM.md).
+now written by hand, types first (docs/MIDDLE.md, docs/MIDDLE_TYPES.md).
+The VM's V1 to V5 were transpiled next and cut over in two phases
+(docs/VM.md, lane 7): first moved whole from generated/ to vm/ with their
+bodies unchanged, still reading the Roc-shaped tree through `port`; then
+moved onto the hand Ast step by step, each step held by the VM's
+compares, until vm/ no longer depended on `port`.
 
 ## The transpiler is a one-time tool
 

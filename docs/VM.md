@@ -17,20 +17,27 @@ stays unchanged. The method is the front end's: transpile, match the
 oracle byte for byte, cut over, improve by hand.
 
 Everything below was read at roc-js-interpreter 4ed59954 (the oracles'
-commit) and kava-compiler a396c5a.
+commit then; they are at f7166ccb now, oracles/vm/MANIFEST) and
+kava-compiler a396c5a, but where a section says otherwise.
 
-**Where the VM lives now.** The 16 modules the transpiler wrote (Heap,
-Inspect, ValueRules, Bytecode, Compile, BytecodeLines, ArrayRules,
-CollectionRules, StringRules, BuiltinRules, Canvas, Collector, Events,
-Machine, Instructions, Vm) were cut over from generated/ to `vm/`, their
-own dune library `vm`, at roc-js-interpreter f7166ccb, their bodies
-unchanged but for what the middle's regenerated tree types required
-(Compile matches `Patterned { items; rest }` by field; Node's global names
-moved to vm/node_globals.ml). They are hand-owned now, and still read the
-Roc-shaped tree until the cutover's later steps make Compile read the hand
-Ast. The places the bytecode carries are held by their own oracle,
-`.places` and `.canvas-places` (docs/GATES.md, "The places oracle and its
-compare"), which the `.dump` format doesn't print.
+**Where the VM lives now.** The modules the transpiler wrote (Heap,
+Inspect, ValueRules, Bytecode, Compile, ArrayRules, CollectionRules,
+StringRules, BuiltinRules, Canvas, Collector, Events, Machine,
+Instructions, Vm; and BytecodeLines, the printer, until S8) were cut over
+from generated/ to `vm/`, their own dune library `vm`, at
+roc-js-interpreter f7166ccb, their bodies unchanged but for what the
+middle's regenerated tree types required (Compile matches
+`Patterned { items; rest }` by field; Node's global names moved to
+vm/node_globals.ml). They are hand-owned now and read the hand Ast alone
+(lane 7, done: Compile reads `Ast.program`, and the VM's data holds the
+hand Ast's operators, forms, function definitions, expressions, property
+patterns and library). vm/dune's library depends on `roc` and `compiler`
+only, and gate 1 fails if any file under vm/ names `Roc_shaped`
+(docs/GATES.md, "1. Build"). The bytecode oracle (`.dump`) retired with
+its printer; what holds the compiler now is the end-to-end compare and the
+places oracle, `.places` and `.canvas-places` (docs/GATES.md, "The
+bytecode oracle retired at the VM cutover's S8" and "The places oracle
+and its compare").
 
 ## 1. The pipeline
 
@@ -152,8 +159,8 @@ exists:
 | Oracle (format) | Written by | Holds | For |
 |---|---|---|---|
 | `vm-numbers 1` | a new printer app in oracles/roc (below) | ValueRules' arithmetic, bit operations and conversions, Math's functions and NumberText.text_for over a fixed table of operands | V1, before anything runs |
-| `.dump` | js-dump on every corpus program | Compile.program's bytecode, js-dump's format, or the compiler's refusal | V2 |
-| `.places`, `.canvas-places` | oracles/roc/BytecodePlaces.roc (the printer app's `places` mode) on every input that compiles | the bytecode's places: each code's form and declarations, every placed instruction's `<line>:<column>`, the program's frame | V2, the backends' joins |
+| `.dump` (retired at the cutover's S8) | js-dump on every corpus program | Compile.program's bytecode, js-dump's format, or the compiler's refusal | V2, until the cutover |
+| `.places`, `.canvas-places` | oracles/roc/BytecodePlaces.roc (run by the places printer app, oracles/roc/PlacesDump.roc) on every input that compiles | the bytecode's places: each code's form and declarations, every placed instruction's `<line>:<column>`, the program's frame | V2, the backends' joins |
 | `.out` | js-vm on every corpus and refused program, console playground program and stripped kava program | stdout and the exit code | V5, end to end |
 | `.counts` | js-vm `--counts`, both schedules (`Doubling`, `--collect-at-every-allocation`) | steps, the heap's cells, live cells, collections: the allocator, the collector's schedule and its roots, exactly | V4, V5 |
 | `.log` | js-canvas, as js/canvas.shale runs it | the canvas samples' logs (a copy of the goldens, checked equal at refresh) and canvas_rails' stops | V4's Canvas, V5, the drivers |
@@ -196,7 +203,9 @@ signal. So the printer's header lists each method it calls beside the
 BuiltinRules line that calls it, and lane 3 adds a gate check that each of
 those lines is still in BuiltinRules at the oracles' commit.
 
-**The bytecode printer.** js-dump is an app, which the transpiler doesn't
+**The bytecode printer** (retired with the `.dump` oracle at the cutover's
+S8; its places mode is now its own app, oracles/roc/PlacesDump.roc; this
+paragraph is its history). js-dump is an app, which the transpiler doesn't
 read. Its printing functions go into a printer module beside FoundLines
 (`oracles/roc/BytecodeLines.roc`, a module, plus the app that calls it),
 transpiled with V2 as AstLines was with the parser; the format stays
@@ -205,7 +214,8 @@ js-dump's, so js/dump/loop.txt holds it too. js-dump leaves out the places
 outputs hold only a message's line. So, before the cutover reshaped
 Compile, a second oracle was added for them: **the places oracle**,
 `.places` and `.canvas-places`, written for every input that compiles by
-oracles/roc/BytecodePlaces.roc (the printer app's `places` mode) and held
+oracles/roc/BytecodePlaces.roc (the printer app's `places` mode then,
+PlacesDump.roc now) and held
 by checks/compare_places.ml through the hand printer
 checks/bytecode_places.ml (docs/GATES.md, "The places oracle and its
 compare"). It prints each code's form, its declarations' places, each
@@ -682,6 +692,21 @@ change; port against one pinned commit per unit, as the middle does.
    docs/MIDDLE.md says the middle will at its own cutover; the VM then
    needs no converter (`Roc_shaped_ast`, `Roc_shaped_parser`), which stays
    only as long as the middle reads it.
+   *Done (the vm-cutover branch, 2026-12-14):* S1 moved the modules to
+   `vm/`; S2 made Compile read `Ast.program`; S3 to S6 moved the
+   operators and form, the function definitions, the expressions and
+   property patterns, and the library and its global names to the hand
+   Ast's; S7 dropped `port` from vm/dune, and gate 1 holds that no file
+   under vm/ names `Roc_shaped`; S8 retired the bytecode oracle and its
+   printer (docs/GATES.md says what only `.dump` held), the places oracle
+   staying. On the way, a call site's callee text became lazy (made only
+   where a message prints it) and Rlist.drop_last pops in O(log n), so
+   Compile is linear on long call chains and deep nesting
+   (test/test_compile_growth.ml). Every VM compare held byte for byte at
+   each step. Left for the improvement pass: the finally's `Place` tag,
+   the linearity audit's remaining items (the text value's byte length,
+   Rlist's start offset, `add` through the text builder, property reads
+   scanning once), and the name lint over vm/.
 
 ## 8. The choices, decided (2026-12-11)
 

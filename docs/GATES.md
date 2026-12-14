@@ -27,10 +27,10 @@ name its risk doesn't run.
 
 | Gate | The risk it covers | Cost | When |
 |---|---|---|---|
-| 1. Build | type errors, and warnings left in (warnings are errors, but for the ones the dune flags turn off, which the gate's line lists) | seconds | always |
+| 1. Build | type errors, and warnings left in (warnings are errors, but for the ones the dune flags turn off, which the gate's line lists); the VM reading the Roc-shaped tree again | seconds | always |
 | 2. Tests | a builtin drifting from Roc's meaning; a compiler rule no oracle holds; a transpiler rule | under a second | always |
 | 3. Oracle compare | the port disagreeing with Roc on any corpus input; a hand-edited oracle; a token that disagrees with its source; an exception on a cut text; a fault text no oracle holds; the transpiled reader's strip text or refusal disagreeing with kava's; the transpiled ownership rules' Found or refusal disagreeing with `kava-found 1`; the bytecode's places disagreeing with BytecodePlaces.roc's; the transpiled VM's output, counts or canvas log disagreeing with js-vm's or js-canvas's | about 25 s | always, from the lexer lane on |
-| 4. Generated code is fresh | a hand edit to generated OCaml, or OCaml left stale after a transpiler change | about 25 s | while a module is generated: kava's middle, U1 to U3, and the VM's V1 to V5, now |
+| 4. Generated code is fresh | a hand edit to generated OCaml, or OCaml left stale after a transpiler change | about 25 s | while a module is generated: kava's middle, U1 to U3, now (the VM was cut over to vm/) |
 
 **1. Build.** `dune build`, with warnings as errors in the dune flags. The
 flags turn some warnings off (4, 9, 40, 41, 42, 44, 45 and 70 everywhere,
@@ -38,10 +38,22 @@ and 30 in front_end/); the gate's line lists each folder's, read from its
 dune file, so the claim can't drift. With 70 off, a module without an
 .mli exports everything, so warning 32 (an unused value) can't fire there.
 No formatter gate: generated code gets its layout from the transpiler.
+Then **the VM reads the hand Ast alone** (`vm_reads_hand_ast_alone` in
+gates.shale): no file under vm/ names `Roc_shaped`. Since the VM cutover's
+S7, vm/dune's library depends on `roc` and `compiler` only, so a VM module
+that reached for the Roc-shaped tree again would fail the build too; the
+line names the file and line, and catches a comment or a dune edit that
+the build would not (planted when written: a comment naming
+`Roc_shaped_ast.Core` appended to vm/heap.ml stopped the run, printing
+that line).
 
 **2. Tests.** `dune test`: the support library's (test/test_roc.ml), the
-hand-owned compiler's (test/test_compiler.ml) and the transpiler's
-(test/test_transpiler.ml). Then the name lint (scripts/name_lint.shale),
+hand-owned compiler's (test/test_compiler.ml), the transpiler's
+(test/test_transpiler.ml), the Roc-shaped bridge's
+(test/test_roc_shaped.ml) and the VM's (test/test_vm_printing.ml, and
+test/test_compile_growth.ml, a tripwire on Compile's time growing faster
+than the program: N against 4N, the median of five interleaved ratios,
+bound 8). Then the name lint (scripts/name_lint.shale),
 over every .ml under front_end/, commands/, checks/ and transpiler/checks/, comments blanked first (the
 stripper scripts/ocaml_comments.shale, which the fault-text inventory
 shares, so a comment line starting with `and` is no binding): a binding at a line's start
