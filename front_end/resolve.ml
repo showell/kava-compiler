@@ -113,38 +113,52 @@ and declarator (scopes : scopes) (given : Ast.declarator) : Ast.declarator =
     pattern = pattern scopes given.pattern;
   }
 
-(* One case for each expression form: long, as a dispatcher is. *)
+(* One case for each expression form: long, as a dispatcher is. The left
+   spine (a binary or logical chain's left operands, a member, index or call
+   chain's receivers, a Chain's inside) is walked as the parser builds it,
+   by a loop: [down] goes to the spine's foot, keeping each node above as
+   the function that rebuilds it around its resolved left side, innermost
+   first, and the foot's resolved tree is rebuilt up through them. So a
+   chain as long as the program (200,000 `+`s) never deepens the stack;
+   every other child is resolved by recursion, its depth the parser's
+   nesting, which the parser bounds. *)
 and expression (scopes : scopes) (tree : Ast.expression) : Ast.expression =
   let each = expression scopes in
-  match tree with
-  | (Number _ | Text _ | Boolean _ | Null | Undefined) as unchanged -> unchanged
-  | Template (texts, parts, places) -> Template (texts, Long_lists.map each parts, places)
-  | Name (name, _, site) -> Name (name, slot scopes name, site)
-  | Array_lit (items, position) -> Array_lit (Long_lists.map (element scopes) items, position)
-  | Object_lit parts ->
-    Object_lit
-      (parts |> Long_lists.map (fun (part : Ast.object_part) : Ast.object_part ->
-           match part with
-           | Field p -> Field { p with value = each p.value }
-           | Object_spread (spread, site) -> Object_spread (each spread, site)))
-  | Unary (operator, left, site) -> Unary (operator, each left, site)
-  | Binary (operator, left, right, site) -> Binary (operator, each left, each right, site)
-  | Logical (operator, left, right) -> Logical (operator, each left, each right)
-  | Conditional (test, yes, no) -> Conditional (each test, each yes, each no)
-  | Assign assign -> Assign { assign with target = target scopes assign.target; value = each assign.value }
-  | Update update -> Update { update with target = target scopes update.target }
-  | Member (receiver, key, site) -> Member (each receiver, key, site)
-  | Index (receiver, key, site) -> Index (each receiver, each key, site)
-  | Call (callee, arguments, site) -> Call (each callee, Long_lists.map (element scopes) arguments, site)
-  | Function definition -> Function (function_definition scopes definition)
-  | Optional_member (receiver, key, site) -> Optional_member (each receiver, key, site)
-  | Optional_index (receiver, key, site) -> Optional_index (each receiver, each key, site)
-  | Optional_call (callee, arguments, site) -> Optional_call (each callee, Long_lists.map (element scopes) arguments, site)
-  | Chain chain -> Chain (each chain)
-  | New (callee, arguments, site) -> New (each callee, Long_lists.map (element scopes) arguments, site)
-  | Instance (classes, methods) -> Instance (classes, each methods)
-  | Instance_of (value, class_expression, name, site) -> Instance_of (each value, each class_expression, name, site)
-  | Destructure (assigned, value, site) -> Destructure (pattern scopes assigned, each value, site)
+  let rec down (tree : Ast.expression) (above : (Ast.expression -> Ast.expression) list) : Ast.expression =
+    let up foot = List.fold_left (fun built rebuild -> rebuild built) foot above in
+    match tree with
+    | Binary (operator, left, right, site) -> down left ((fun left -> Binary (operator, left, each right, site)) :: above)
+    | Logical (operator, left, right) -> down left ((fun left -> Logical (operator, left, each right)) :: above)
+    | Member (receiver, key, site) -> down receiver ((fun receiver -> Member (receiver, key, site)) :: above)
+    | Index (receiver, key, site) -> down receiver ((fun receiver -> Index (receiver, each key, site)) :: above)
+    | Call (callee, arguments, site) -> down callee ((fun callee -> Call (callee, Long_lists.map (element scopes) arguments, site)) :: above)
+    | Optional_member (receiver, key, site) -> down receiver ((fun receiver -> Optional_member (receiver, key, site)) :: above)
+    | Optional_index (receiver, key, site) -> down receiver ((fun receiver -> Optional_index (receiver, each key, site)) :: above)
+    | Optional_call (callee, arguments, site) ->
+      down callee ((fun callee -> Optional_call (callee, Long_lists.map (element scopes) arguments, site)) :: above)
+    | Chain chain -> down chain ((fun chain -> Chain chain) :: above)
+    | (Number _ | Text _ | Boolean _ | Null | Undefined) as unchanged -> up unchanged
+    | Template (texts, parts, places) -> up (Template (texts, Long_lists.map each parts, places))
+    | Name (name, _, site) -> up (Name (name, slot scopes name, site))
+    | Array_lit (items, position) -> up (Array_lit (Long_lists.map (element scopes) items, position))
+    | Object_lit parts ->
+      up
+        (Object_lit
+           (parts |> Long_lists.map (fun (part : Ast.object_part) : Ast.object_part ->
+                match part with
+                | Field p -> Field { p with value = each p.value }
+                | Object_spread (spread, site) -> Object_spread (each spread, site))))
+    | Unary (operator, left, site) -> up (Unary (operator, each left, site))
+    | Conditional (test, yes, no) -> up (Conditional (each test, each yes, each no))
+    | Assign assign -> up (Assign { assign with target = target scopes assign.target; value = each assign.value })
+    | Update update -> up (Update { update with target = target scopes update.target })
+    | Function definition -> up (Function (function_definition scopes definition))
+    | New (callee, arguments, site) -> up (New (each callee, Long_lists.map (element scopes) arguments, site))
+    | Instance (classes, methods) -> up (Instance (classes, each methods))
+    | Instance_of (value, class_expression, name, site) -> up (Instance_of (each value, each class_expression, name, site))
+    | Destructure (assigned, value, site) -> up (Destructure (pattern scopes assigned, each value, site))
+  in
+  down tree []
 
 and element (scopes : scopes) (given : Ast.element) : Ast.element =
   match given with Single tree -> Single (expression scopes tree) | Spread (tree, site) -> Spread (expression scopes tree, site)

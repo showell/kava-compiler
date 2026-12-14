@@ -308,9 +308,50 @@ and print_default printer ~parent ~field (default : Ast.expression option) =
     print_expression printer ~parent:id ~field:"1" expression
   | None -> print_leaf printer ~parent ~field "NoDefault"
 
-(* A workhorse: one case an expression kind, as print_statement. *)
-and print_expression printer ~parent ~field (expression : Ast.expression) =
+and print_expression printer ~parent ~field (expression : Ast.expression) = print_spine printer ~parent ~field expression []
+
+(* The left spine (a binary or logical chain's left operands, a member,
+   index or call chain's receivers, a Chain's inside) printed by a loop, so
+   a chain as long as the program never deepens the stack: each spine
+   node's lines before its left side are printed going down, and the rest
+   of its lines, which come after its left side's, kept in [rests] as a
+   function, innermost first; at the spine's foot, print_form prints the
+   foot, then each rest is printed. The lines come in the order recursion
+   gave them. *)
+and print_spine printer ~parent ~field (expression : Ast.expression) (rests : (unit -> unit) list) =
   match expression with
+  | Binary (operator, left, right, position) ->
+    let id = print_node printer ~parent ~field "Binary" in
+    print_attribute printer ~parent:id ~field:"1" [ binary_text operator ];
+    print_spine printer ~parent:id ~field:"2" left
+      ((fun () ->
+         print_expression printer ~parent:id ~field:"3" right;
+         print_place printer ~parent:id ~field:"4" position)
+      :: rests)
+  | Logical (operator, left, right) ->
+    let id = print_node printer ~parent ~field "Logical" in
+    print_attribute printer ~parent:id ~field:"1" [ logical_text operator ];
+    print_spine printer ~parent:id ~field:"2" left ((fun () -> print_expression printer ~parent:id ~field:"3" right) :: rests)
+  | Member (receiver, name, position) -> print_member printer ~parent ~field ~kind:"Member" ~receiver ~name ~position rests
+  | Index (receiver, index, position) -> print_index printer ~parent ~field ~kind:"Index" ~receiver ~index ~position rests
+  | Call (callee, arguments, position) -> print_call printer ~parent ~field ~kind:"Call" ~callee ~arguments ~position rests
+  | Optional_member (receiver, name, position) -> print_member printer ~parent ~field ~kind:"OptionalMember" ~receiver ~name ~position rests
+  | Optional_index (receiver, index, position) -> print_index printer ~parent ~field ~kind:"OptionalIndex" ~receiver ~index ~position rests
+  | Optional_call (callee, arguments, position) -> print_call printer ~parent ~field ~kind:"OptionalCall" ~callee ~arguments ~position rests
+  | Chain inner ->
+    let id = print_node printer ~parent ~field "Chain" in
+    print_spine printer ~parent:id ~field:"1" inner rests
+  | Number _ | Text _ | Template _ | Boolean _ | Null | Undefined | Name _ | Array_lit _ | Object_lit _ | Unary _ | Conditional _ | Assign _
+  | Update _ | Function _ | Destructure _ | New _ | Instance _ | Instance_of _ ->
+    print_form printer ~parent ~field expression;
+    List.iter (fun rest -> rest ()) rests
+
+(* A workhorse: one case an expression kind, as print_statement; a spine
+   node is print_spine's. *)
+and print_form printer ~parent ~field (expression : Ast.expression) =
+  match expression with
+  | Binary _ | Logical _ | Member _ | Index _ | Call _ | Optional_member _ | Optional_index _ | Optional_call _ | Chain _ ->
+    print_spine printer ~parent ~field expression []
   | Number (number, spelling) ->
     let id = print_node printer ~parent ~field "Number" in
     print_attribute printer ~parent:id ~field:"1" [ f64_bits number ];
@@ -341,17 +382,6 @@ and print_expression printer ~parent ~field (expression : Ast.expression) =
     print_attribute printer ~parent:id ~field:"1" [ unary_text operator ];
     print_expression printer ~parent:id ~field:"2" operand;
     print_place printer ~parent:id ~field:"3" position
-  | Binary (operator, left, right, position) ->
-    let id = print_node printer ~parent ~field "Binary" in
-    print_attribute printer ~parent:id ~field:"1" [ binary_text operator ];
-    print_expression printer ~parent:id ~field:"2" left;
-    print_expression printer ~parent:id ~field:"3" right;
-    print_place printer ~parent:id ~field:"4" position
-  | Logical (operator, left, right) ->
-    let id = print_node printer ~parent ~field "Logical" in
-    print_attribute printer ~parent:id ~field:"1" [ logical_text operator ];
-    print_expression printer ~parent:id ~field:"2" left;
-    print_expression printer ~parent:id ~field:"3" right
   | Conditional (test, consequent, alternate) ->
     let id = print_node printer ~parent ~field "Conditional" in
     print_expression printer ~parent:id ~field:"1" test;
@@ -369,15 +399,6 @@ and print_expression printer ~parent ~field (expression : Ast.expression) =
     print_attribute printer ~parent:id ~field:"2" [ (match step with Increment -> "Increment" | Decrement -> "Decrement") ];
     print_attribute printer ~parent:id ~field:"3" [ (match fixity with Prefix -> "Prefix" | Postfix -> "Postfix") ];
     print_place printer ~parent:id ~field:"4" position
-  | Member (receiver, name, position) -> print_member printer ~parent ~field ~kind:"Member" ~receiver ~name ~position
-  | Index (receiver, index, position) -> print_index printer ~parent ~field ~kind:"Index" ~receiver ~index ~position
-  | Call (callee, arguments, position) -> print_call printer ~parent ~field ~kind:"Call" ~callee ~arguments ~position
-  | Optional_member (receiver, name, position) -> print_member printer ~parent ~field ~kind:"OptionalMember" ~receiver ~name ~position
-  | Optional_index (receiver, index, position) -> print_index printer ~parent ~field ~kind:"OptionalIndex" ~receiver ~index ~position
-  | Optional_call (callee, arguments, position) -> print_call printer ~parent ~field ~kind:"OptionalCall" ~callee ~arguments ~position
-  | Chain inner ->
-    let id = print_node printer ~parent ~field "Chain" in
-    print_expression printer ~parent:id ~field:"1" inner
   | Function definition ->
     let id = print_node printer ~parent ~field "Function" in
     print_function printer ~parent:id ~field:"1" ~name_text:(Option.value ~default:"") definition
@@ -386,7 +407,7 @@ and print_expression printer ~parent ~field (expression : Ast.expression) =
     print_pattern printer ~parent:id ~field:"1" written;
     print_expression printer ~parent:id ~field:"2" assigned;
     print_place printer ~parent:id ~field:"3" position
-  | New (callee, arguments, position) -> print_call printer ~parent ~field ~kind:"New" ~callee ~arguments ~position
+  | New (callee, arguments, position) -> print_call printer ~parent ~field ~kind:"New" ~callee ~arguments ~position []
   | Instance (classes, methods) ->
     let id = print_node printer ~parent ~field "Instance" in
     print_texts printer ~parent:id ~field:"1" classes;
@@ -398,11 +419,15 @@ and print_expression printer ~parent ~field (expression : Ast.expression) =
     print_text printer ~parent:id ~field:"3" name;
     print_place printer ~parent:id ~field:"4" position
 
-and print_call printer ~parent ~field ~kind ~callee ~arguments ~position =
+(* A call's lines (or `new`'s), its callee walked as print_spine walks a
+   spine, [rests] after them. *)
+and print_call printer ~parent ~field ~kind ~callee ~arguments ~position rests =
   let id = print_node printer ~parent ~field kind in
-  print_expression printer ~parent:id ~field:"1" callee;
-  print_elements printer ~parent:id ~field:"2" arguments;
-  print_place printer ~parent:id ~field:"3" position
+  print_spine printer ~parent:id ~field:"1" callee
+    ((fun () ->
+       print_elements printer ~parent:id ~field:"2" arguments;
+       print_place printer ~parent:id ~field:"3" position)
+    :: rests)
 
 and print_elements printer ~parent ~field elements =
   elements |> List.iter (fun (element : Ast.element) ->
@@ -456,17 +481,23 @@ and print_rest printer ~parent ~field (rest : Ast.pattern option) =
     print_pattern printer ~parent:id ~field:"1" inner
   | None -> print_leaf printer ~parent ~field "NoRest"
 
-and print_index printer ~parent ~field ~kind ~receiver ~index ~position =
+(* An index's lines, as print_call's. *)
+and print_index printer ~parent ~field ~kind ~receiver ~index ~position rests =
   let id = print_node printer ~parent ~field kind in
-  print_expression printer ~parent:id ~field:"1" receiver;
-  print_expression printer ~parent:id ~field:"2" index;
-  print_place printer ~parent:id ~field:"3" position
+  print_spine printer ~parent:id ~field:"1" receiver
+    ((fun () ->
+       print_expression printer ~parent:id ~field:"2" index;
+       print_place printer ~parent:id ~field:"3" position)
+    :: rests)
 
-and print_member printer ~parent ~field ~kind ~receiver ~name ~position =
+(* A member's lines, as print_call's. *)
+and print_member printer ~parent ~field ~kind ~receiver ~name ~position rests =
   let id = print_node printer ~parent ~field kind in
-  print_expression printer ~parent:id ~field:"1" receiver;
-  print_text printer ~parent:id ~field:"2" name;
-  print_place printer ~parent:id ~field:"3" position
+  print_spine printer ~parent:id ~field:"1" receiver
+    ((fun () ->
+       print_text printer ~parent:id ~field:"2" name;
+       print_place printer ~parent:id ~field:"3" position)
+    :: rests)
 
 and print_object_parts printer ~parent ~field parts =
   parts |> List.iter (fun (part : Ast.object_part) ->
