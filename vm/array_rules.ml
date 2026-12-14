@@ -50,29 +50,25 @@ let place_number (found : first_place_result) : float =
 | Place (position) -> ((U64.to_f64 (position)))
 | No_place -> (-1.0))
 
-let rec flattened (store : Heap_store.t) (items : Heap.value Rlist.t) (depth : int) : Heap.value Rlist.t =
-begin
-let out = (Rlist.empty) in
-let out = Rlist.fold_left (fun out item ->
+(* [out] with [items] flattened [depth] levels appended: each item lands in
+   [out] once, however deep it sits. *)
+let rec flattened_onto (store : Heap_store.t) (out : Heap.value Rlist.t) (items : Heap.value Rlist.t) (depth : int) : Heap.value Rlist.t =
+Rlist.fold_left (fun out item ->
 begin
 let inner = (match item with
 | Heap.Reference (id) when (U64.is_gt (depth) (0)) -> ((match (Heap_store.cell (store) (id)) with
 | Heap.Array (nested) -> (Some (nested))
 | _ -> (None)))
 | _ -> (None)) in
-let out = (match inner with
-| Some (nested) -> (
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 86) *)
-(Rlist.concat (out) ((flattened (store) (nested) (
+(match inner with
+| Some (nested) -> (flattened_onto (store) (out) (nested) (
 (* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 86) *)
-(U64.minus (depth) (1)))))))
-| None -> (
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 87) *)
-(Rlist.append (out) (item)))) in
-out
-end) out (items) in
-out
-end
+(U64.minus (depth) (1))))
+| None -> (Rlist.append (out) (item)))
+end) out (items)
+
+let flattened (store : Heap_store.t) (items : Heap.value Rlist.t) (depth : int) : Heap.value Rlist.t =
+(flattened_onto (store) (Rlist.empty) (items) (depth))
 
 let numbered_arguments (name : Rstr.t) : int Rlist.t =
 (match name with
