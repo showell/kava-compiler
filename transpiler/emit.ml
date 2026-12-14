@@ -55,8 +55,8 @@ let type_groups (m : roc_module) texts =
          "type " ^ String.concat "\n\nand " (List.map (fun name -> List.assoc name text_of) component) ^ "\n\n")
        (Module_report.components graph))
 
-(* The support library's modules (lib/, the `roc` library, wrapped as
-   `Roc`). test/test_transpiler.ml holds this list to lib/'s files. *)
+(* The support library's modules (roc_builtins/, the `roc` library, wrapped as
+   `Roc`). test/test_transpiler.ml holds this list to roc_builtins/'s files. *)
 let library_modules = [ "Crash"; "F32"; "F64"; "Float_math"; "I32"; "I64"; "Rbox"; "Rbuilder"; "Rdict"; "Rlist"; "Rset"; "Rstr"; "Rtry"; "Rtuple"; "Try_syntax"; "U32"; "U64"; "U8" ]
 
 (* Whether OCaml [text] names a library module: its name then `.`, not

@@ -235,7 +235,7 @@ function build_and_check_names()
   mkdir(build .. "/port")
   mkdir(build .. "/driver")
   replace(build .. "/dune-project", "(lang dune 3.14)\n")
-  for p in glob("lib/*") do copy(p, build .. "/roc/" .. basename(p)) end
+  for p in glob("roc_builtins/*") do copy(p, build .. "/roc/" .. basename(p)) end
   if CONTEXT ~= "" then
     for p in glob(CONTEXT .. "/*.ml") do copy(p, build .. "/port/" .. basename(p)) end
     for p in glob(CONTEXT .. "/*.mli") do copy(p, build .. "/port/" .. basename(p)) end

@@ -11,7 +11,7 @@
    it. Every other read of the place must be a final one: in a definition
    that appends to it nowhere, that no building definition calls, and not in
    a loop of a definition that builds it (final_read_reasons). Such a place becomes the support library's
-   Rbuilder (lib/rbuilder.ml): the field's type is `Rbuilder.t`, a seed is
+   Rbuilder (roc_builtins/rbuilder.ml): the field's type is `Rbuilder.t`, a seed is
    `Rbuilder.of_string`, an append `Rbuilder.append`, a final read
    `Rbuilder.contents`. Rbuilder is a value, so the translation keeps Roc's
    meaning whatever the code does; the shape is what makes it fast.

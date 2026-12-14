@@ -75,7 +75,7 @@ let callee ~defined (n : name) =
 (* The builtins that never raise when their operands don't: Roc's name
    (`List.map`, as a method call resolves by its receiver's type, or as
    written), the positions of the arguments that are functions it calls
-   (the receiver is 0), and why it is total in the support library (lib/).
+   (the receiver is 0), and why it is total in the support library (roc_builtins/).
    A function argument is total only if it is a lambda whose body raises
    nothing, or a total function of the run. docs/builtins.md lists the same
    entries (a test holds the two in step). Off the list, and so raising:

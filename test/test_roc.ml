@@ -227,7 +227,7 @@ let number_tests () =
     (F64.floor_to_i64_try 3.8 = Ok 3 && F64.floor_to_i64_try (-3.2) = Ok (-4) && F64.floor_to_i64_try Float.nan = Error F64.Out_of_range
      && F64.floor_to_i64_try 0x1p63 = Error F64.Out_of_range);
   check "F64.floor_to_u64_try (Builtin.roc: 3.8 is Ok(3)); -0.5 is out of range" (F64.floor_to_u64_try 3.8 = Ok 3 && F64.floor_to_u64_try (-0.5) = Error F64.Out_of_range);
-  (* Roc's transcendentals (lib/float_math.ml), held to the bits the pinned
+  (* Roc's transcendentals (roc_builtins/float_math.ml), held to the bits the pinned
      Roc's own tests hold its float_math/f64.zig to; the near misses are
      the C library's answers, which differ in the last bit (docs/VM.md,
      vm-numbers 1). *)

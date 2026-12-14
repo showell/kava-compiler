@@ -1072,7 +1072,7 @@ let rec pattern ?expected ?builtin ?value_alias ?error_hint environment (p : pat
     | Some code -> Some (Printf.sprintf "%d (* %s *)" code raw)
     | None -> refuse environment p Character_escape)
   | Integer_pattern raw -> (
-    (* An integer type is an OCaml int (lib/), so its literal is the
+    (* An integer type is an OCaml int (roc_builtins/), so its literal is the
        pattern, a negative one in parentheses; any other type (F64, Dec)
        has no rule, nor has a negative literal of an unsigned type, which
        Roc's checker never passes. *)

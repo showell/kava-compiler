@@ -538,7 +538,7 @@ the function, though that lane never touched the module that changed.
 
 ## The support library
 
-`lib/` is Roc's builtins with Roc's meanings, written by hand and tested on
+`roc_builtins/` is Roc's builtins with Roc's meanings, written by hand and tested on
 its own (`test/`), one function for each builtin the parser calls.
 `docs/builtins.md` is its allow-list.
 
@@ -1482,8 +1482,8 @@ follow-up, below):
 - Roc's `=>` (an effectful function) reads as `->` (checked_type.ml); a
   name may end in `!`.
 - Division: `/` (`F64.div_by`) and `//` (`U64.div_trunc_by`, crashing on
-  0); Bool's `==` is Stdlib's `Bool.equal`; I32 (lib/i32.ml) and U32's bit
-  operations; Try's methods (lib/rtry.ml, `map_err`); the builtins V1 and
+  0); Bool's `==` is Stdlib's `Bool.equal`; I32 (roc_builtins/i32.ml) and U32's bit
+  operations; Try's methods (roc_builtins/rtry.ml, `map_err`); the builtins V1 and
   V2 call (docs/builtins.md's V1+V2 section).
 - Patterns: integer literals, `as` (bound to the whole pattern, Roc's
   Can's binding), alternatives of list patterns, and a nested list pattern

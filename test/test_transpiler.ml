@@ -2337,9 +2337,9 @@ let () =
     List.sort compare
       (List.filter_map
          (fun f -> if Filename.check_suffix f ".ml" then Some (String.capitalize_ascii (Filename.chop_suffix f ".ml")) else None)
-         (Array.to_list (Sys.readdir "../lib")))
+         (Array.to_list (Sys.readdir "../roc_builtins")))
   in
-  check "Emit.library_modules is lib/'s modules" (List.sort compare Emit.library_modules = lib_modules);
+  check "Emit.library_modules is roc_builtins/'s modules" (List.sort compare Emit.library_modules = lib_modules);
   check "a text naming Rlist. names the library" (Emit.names_library "let x = Rlist.len xs");
   check "a type of Rstr names the library" (Emit.names_library "type t = { s : Rstr.t }");
   check "near miss: Lexer's fields name no library module" (not (Emit.names_library "type spanned = { kind : Lexer.token_kind; line : int }"));

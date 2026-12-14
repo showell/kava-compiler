@@ -16,7 +16,7 @@ let div_trunc_by a b = if b = 0 then Crash.crash "U32.div_trunc_by: division by 
 let rem_by a b = if b = 0 then Crash.crash "U32.rem_by: remainder by 0" else a mod b
 let to_u8_wrap (a : t) = a land 0xFF
 
-(* The same 32 bits read as an I32 (lib/i32.ml): 2^31 and up count down
+(* The same 32 bits read as an I32 (roc_builtins/i32.ml): 2^31 and up count down
    from -2^31 (Builtin.roc: 3000000000 is -1294967296). *)
 let to_i32_wrap (a : t) = if a > 0x7FFF_FFFF then a - 0x1_0000_0000 else a
 

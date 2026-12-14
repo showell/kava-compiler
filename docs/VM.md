@@ -322,7 +322,7 @@ class B, a value read after a call took it, can't happen in OCaml, which
 never copies a value for want of uniqueness. The VM's own doctrine is the
 js README's "Why the heap is one value": every write in place, by keeping
 each list unique. Ported as is, the heap and the stack are the library's
-persistent vectors (lib/rlist.ml), so a write costs O(log n) and an
+persistent vectors (roc_builtins/rlist.ml), so a write costs O(log n) and an
 allocation instead of Roc's in-place O(1): a constant factor, never a
 quadratic. **One shape does turn quadratic:** `s += e` on a string
 (`Instructions.local_appended`) grows Roc's string in place, but OCaml's
@@ -516,7 +516,7 @@ change; port against one pinned commit per unit, as the middle does.
    sin, cos, tan and argument reduction), and glibc's differ in the last
    bit on 166 of the table's lines (sin 2.5 is Roc's ...cab0, glibc's
    ...cab1; cos -8.6875, tan, atan likewise; 0.5 ** -1.5; 89 of the
-   turtle's directions). lib/float_math.ml now ports Roc's exactly, and
+   turtle's directions). roc_builtins/float_math.ml now ports Roc's exactly, and
    F64's five call it. (2) Roc's NaN bits: F64.to_bits gives every NaN as
    the canonical 7ff8...; x86's own is fff8..., which JavaScript can't see.
    (3) A semantic difference in Roc, held here as Roc gives it:

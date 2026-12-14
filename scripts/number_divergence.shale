@@ -9,7 +9,7 @@
 -- The kinds, and where each is found:
 --   past 63 bits     a call, in generated/ or front_end/, of a support library
 --                    function that raises Crash.past_63_bits, directly or
---                    through another (read from lib/, comments left out: each
+--                    through another (read from roc_builtins/, comments left out: each
 --                    top-level `let`, `let rec` or `and`, to a fixed point),
 --                    where Roc goes on with a 64-bit value
 --   unsupported      the same for Crash.unsupported (I64.from_str's exponent
@@ -113,7 +113,7 @@ end
 -- `and` at the start of a line, to the next.
 function definitions()
   local found = {}
-  for p in sort(glob("lib/*.ml")) do
+  for p in sort(glob("roc_builtins/*.ml")) do
     local module_name = upper(sub(basename(p), 1, 1)) .. sub(basename(p), 2, -4)
     local current = nil
     -- Comments name functions they don't call; they go first.
@@ -133,13 +133,13 @@ function definitions()
 end
 
 -- Each submodule a library file defines with code of its own (`module M =
--- struct`), as `lib/<file>:<line>`: the report reads top-level definitions
+-- struct`), as `roc_builtins/<file>:<line>`: the report reads top-level definitions
 -- only. A functor's application (`module Keys = Map.Make (String)`) defines
 -- none of the library's own.
 function submodules()
   local found = {}
-  for p in sort(glob("lib/*.ml")) do
-    for h in re_lines(code_only(read(p)), "^\\s*module\\s+\\w+.*=\\s*struct\\b") do push(found, "lib/" .. basename(p) .. ":" .. h.line) end
+  for p in sort(glob("roc_builtins/*.ml")) do
+    for h in re_lines(code_only(read(p)), "^\\s*module\\s+\\w+.*=\\s*struct\\b") do push(found, "roc_builtins/" .. basename(p) .. ":" .. h.line) end
   end
   return found
 end

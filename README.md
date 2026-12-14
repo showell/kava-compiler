@@ -10,7 +10,7 @@ cut over, so nothing is generated now.
 
 ## What is here
 
-- `lib/`: the support library `roc`. It gives each Roc builtin that the
+- `roc_builtins/`: the support library `roc`. It gives each Roc builtin that the
   translated code calls Roc's exact meaning. Each one is in its own module:
   `Rlist` (List, a persistent vector), `Rstr` (Str), `U8`, `U32`, `U64`,
   `I64`, `F64`, `Rdict` (Dict), `Rset` (Set) and `Rbox` (Box). When Roc

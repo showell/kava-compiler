@@ -210,11 +210,11 @@ let reference ~cut_over ~from names qualified =
    compared types (main.ml). A declared type is structural when every part
    of it is:
    - U8, U32, U64, I64, Str and Bool: the library's is_eq is `=` on int,
-     string and bool (lib/);
-   - F64: F64.is_eq is IEEE `=` (lib/f64.ml), and `=` on a float inside a
+     string and bool (roc_builtins/);
+   - F64: F64.is_eq is IEEE `=` (roc_builtins/f64.ml), and `=` on a float inside a
      value is IEEE too (nan equals nothing, -0.0 equals 0.0);
    - List(item) and Box(item), item structural: an Rlist's shape is its
-     length's alone (lib/rlist.ml, built by appends from empty; test_roc
+     length's alone (roc_builtins/rlist.ml, built by appends from empty; test_roc
      holds two lists built differently `=`), so `=` is Rlist.equal ~eq:`=`;
    - a record or a union of the run, each field or payload structural
      (a recursive type is checked once).
@@ -302,7 +302,7 @@ let rec equality_of ?(structural = []) ~cut_over ~from names ~module_name ~refs 
   | Type_apply { constructor = "List"; arguments = [ item ] } -> Option.map (fun eq -> "(Rlist.equal ~eq:" ^ eq ^ ")") (equality_of item)
   | Type_apply { constructor = "Box"; arguments = [ boxed ] } -> equality_of boxed
   | Type_tuple [ first; second ] -> (
-    (* A pair: each item by its own equality (lib/rtuple.ml); another arity has none. *)
+    (* A pair: each item by its own equality (roc_builtins/rtuple.ml); another arity has none. *)
     match (equality_of first, equality_of second) with
     | Some eq1, Some eq2 -> Some ("(Rtuple.equal2 ~eq1:" ^ eq1 ^ " ~eq2:" ^ eq2 ^ ")")
     | _ -> None)

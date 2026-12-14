@@ -577,7 +577,7 @@ literal such as '"' starts none), each newline kept so line numbers hold.
 
 - **past 63 bits**: a call, in `generated/` or `front_end/`, of a library
   function that raises `Crash.past_63_bits`, directly or through another
-  library function that does (found by reading `lib/`, its comments left
+  library function that does (found by reading `roc_builtins/`, its comments left
   out, every `let`, `let rec` and `and`, to a fixed point; so a new one is
   counted without editing the script). Roc goes on there; the port stops.
 - **unsupported**: the same for `Crash.unsupported` (`I64.from_str`'s
@@ -605,7 +605,7 @@ and `s.[i]` out of bounds; Rlist indexes its own arrays); a wrap whose name
 doesn't end in `_wrap`, since silent wraps are found by name; and a
 function defined inside a submodule (`module M = struct ... end`), which it
 doesn't read. It names any such submodule, in the full list and as a
-warning on the gates' line, so none goes unseen; lib/ has none now (Rdict's
+warning on the gates' line, so none goes unseen; roc_builtins/ has none now (Rdict's
 and Rset's modules are functor applications, with no code of their own).
 
 **Native int in hand-owned code, not counted.** Where `front_end/` has been

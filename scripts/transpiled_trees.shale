@@ -15,7 +15,7 @@
 -- 1. a copy of port/ with this run's entry points (port/entry_points.txt
 --    itself is never edited), and scripts/transpile.shale on the modules
 --    below, written to <scratch>/generated;
--- 2. a scratch dune project, <scratch>/build: lib/ as the library roc; the
+-- 2. a scratch dune project, <scratch>/build: roc_builtins/ as the library roc; the
 --    generated modules, Ast among them, as the library port, beside the hand
 --    lexer (front_end/lexer.ml as of ROC_SHAPED_LEXER_REVISION, the layer below, which they call) and the
 --    retired token printer (transpiler/fixtures/token_lines.ml, whose
@@ -88,7 +88,7 @@ function main()
   mkdir(build .. "/port")
   mkdir(build .. "/driver")
   replace(build .. "/dune-project", "(lang dune 3.14)\n")
-  for p in glob("lib/*") do copy(p, build .. "/roc/" .. basename(p)) end
+  for p in glob("roc_builtins/*") do copy(p, build .. "/roc/" .. basename(p)) end
   for p in glob(generated .. "/*.ml") do copy(p, build .. "/port/" .. basename(p)) end
   for p in glob(context .. "/*.ml") do copy(p, build .. "/port/" .. basename(p)) end
   replace(build .. "/port/dune", "; Scratch: the transpiler's output (" .. WHO .. ").\n(library\n (name port)\n (wrapped false)\n (libraries roc)\n " .. STRICT_FLAGS .. ")\n")

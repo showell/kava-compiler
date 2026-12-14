@@ -22,7 +22,7 @@
  (libraries transpiler)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
-; js_canvas reads a frame count with U64.from_str (lib/u64.ml), as the Roc
+; js_canvas reads a frame count with U64.from_str (roc_builtins/u64.ml), as the Roc
 ; does: `1` and `+1` run one frame; `1.0` and `-5`, which the pinned Roc's
 ; U64.from_str refuses too, get the usage message and exit 2. `dune test`
 ; diffs the runs against js_canvas_frames.expected.

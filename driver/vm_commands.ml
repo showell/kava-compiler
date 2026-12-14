@@ -85,7 +85,7 @@ let js_vm ~out src options =
 type click = { frame : int; x : float; y : float }
 
 (* A frame count or a click's frame, read by U64.from_str as the Roc reads
-   it (lib/u64.ml: `+2` and `1_0` too; an exponent or radix form, or one
+   it (roc_builtins/u64.ml: `+2` and `1_0` too; an exponent or radix form, or one
    past 63 bits, the port refuses with a crash, where Roc answers). *)
 let whole_number text = match Roc.U64.from_str text with Ok n -> Some n | Error _ -> None
 
