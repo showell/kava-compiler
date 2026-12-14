@@ -4,11 +4,7 @@
 
 open Roc
 
-type throw = { value : Heap.value; site : Lexer.source_position }
-
-type status = Running | Faulted of Rstr.t | Thrown of throw
-
-type machine = { cells : Heap.cell Rlist.t; free : Heap.free; status : status }
+type machine = { cells : Heap.cell Rlist.t; free : Heap.free; status : Run_status.t }
 
 type got = { machine : machine; value : Heap.value }
 
@@ -174,19 +170,14 @@ let made = (Heap.allocated (cells) (free) (cell)) in
 ({ machine = ({ cells = (made : Heap.allocated).cells; free = (made : Heap.allocated).free; status = status } : machine); value = Heap.Reference ((made : Heap.allocated).id) } : got)
 end
 
-let is_running (machine : machine) : bool =
-(match (machine).status with
-| Running -> (true)
-| _ -> (false))
+let is_running (machine : machine) : bool = Run_status.is_running machine.status
 
 let with_fault (machine : machine) (why : Rstr.t) : machine =
-(match (machine).status with
-| Running -> (({ (machine) with status = (Faulted (why) : status) } : machine))
-| _ -> (machine))
+  { machine with status = Run_status.faulted machine.status why }
 
 let with_thrown (machine : machine) (value : Heap.value) (site : Lexer.source_position) : machine =
 (match (machine).status with
-| Running -> (({ (machine) with status = Thrown (({ value = value; site = site } : throw)) } : machine))
+| Run_status.Running -> (({ (machine) with status = Run_status.Thrown (({ value = value; site = site } : Run_status.throw)) } : machine))
 | _ -> (machine))
 
 let fault_got (machine : machine) (why : Rstr.t) : got =

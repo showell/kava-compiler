@@ -69,7 +69,7 @@ let operator = function
 (* ---- BuiltinRules' Math natives and Canvas's heading, transpiled (V3, V4) *)
 
 let empty_heap : Heap.cell Roc.Rlist.t = Roc.Rlist.empty
-let machine : Value_rules.machine = { cells = empty_heap; free = Heap.None_free; status = Value_rules.Running }
+let machine : Value_rules.machine = { cells = empty_heap; free = Heap.None_free; status = Run_status.running }
 let site : Lexer.source_position = { line = 1; column = 1 }
 
 let native = function

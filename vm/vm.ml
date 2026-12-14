@@ -382,7 +382,7 @@ let op =
 (match (Rlist.get (!ops) ((!machine' : Machine.machine).pc)) with Ok value -> value | Error _ -> (Crash.crash "Vm.loop!: every code ends in a return or a finish")) in
 machine' := (dispatch_effect (host) (program) (({ (!machine') with pc = (U64.plus ((!machine' : Machine.machine).pc) (1)) } : Machine.machine)) (op));
 (match (!machine' : Machine.machine).status with
-| Machine.Thrown (boxed) -> (begin
+| Run_status.Thrown (boxed) -> (begin
 machine' := (Instructions.caught (!machine') (boxed) (floor));
 ()
 end)
@@ -531,7 +531,7 @@ at; _ } -> ((Instructions.properties_left (machine) (keys) (at)))
 | Bytecode.Throw (
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 424) *)
 at) -> ((Instructions.thrown (machine) (at)))
-| Bytecode.Finish -> (({ (machine) with status = Machine.Finished } : Machine.machine)))
+| Bytecode.Finish -> (({ (machine) with status = Run_status.Finished } : Machine.machine)))
 
 and method_called_effect (host : Canvas.host) (program : Bytecode.program) (machine : Machine.machine) ~name:(name) ~site:(site) : Machine.machine =
 begin
@@ -1278,10 +1278,10 @@ end
 
 let standing_of (machine : Machine.machine) : standing =
 (match (machine : Machine.machine).status with
-| (Machine.Running | Machine.Finished) -> (Running)
-| Machine.Faulted (why) -> ((Faulted (why) : standing))
-| Machine.Thrown (boxed) -> (begin
-let ({ value = value; site = site; _ } : Value_rules.throw) = boxed in
+| (Run_status.Running | Run_status.Finished) -> (Running)
+| Run_status.Faulted (why) -> ((Faulted (why) : standing))
+| Run_status.Thrown (boxed) -> (begin
+let ({ value = value; site = site; _ } : Run_status.throw) = boxed in
 (match (Value_rules.uncaught_ending ((machine : Machine.machine).cells) (value) (site)) with
 | Value_rules.Uncaught (line) -> ((Uncaught (line) : standing))
 | Value_rules.Faulted (why) -> ((Faulted (why) : standing)))
@@ -1312,13 +1312,13 @@ begin
 let ({ cells = cells; values = builtins; _ } : Builtin_rules.globals_result) = (Builtin_rules.globals (Rlist.empty) ((settings).library)) in
 let begun = ({ cells = cells; stack = Rlist.empty; top = 0; frames = Rlist.empty; depth = 0; handlers = Rlist.empty; handler_count = 0; events = Events.at_start; code = (program : Bytecode.program).main; pc = 0; base = 0; builtins = builtins; free = Heap.None_free; collecting = ({ schedule = (match (settings).collecting with
 | Doubling -> (Machine.Doubling (Collector.least_threshold))
-| Every_allocation -> ((Machine.Every_allocation { length = (Rlist.len (cells)); free = Heap.None_free }))); collections = 0 } : Machine.collecting); status = Machine.Running; steps = 0; effects = 0; budget = ({ step_limit = (settings : settings).steps; effect_limit = (settings : settings).effects; budgeted = Machine.The_program } : Machine.budget); turtle = Canvas.turtle_start } : Machine.machine) in
+| Every_allocation -> ((Machine.Every_allocation { length = (Rlist.len (cells)); free = Heap.None_free }))); collections = 0 } : Machine.collecting); status = Run_status.running; steps = 0; effects = 0; budget = ({ step_limit = (settings : settings).steps; effect_limit = (settings : settings).effects; budgeted = Machine.The_program } : Machine.budget); turtle = Canvas.turtle_start } : Machine.machine) in
 let main = (Machine.code_of (program) ((program : Bytecode.program).main)) in
 let entered = (Instructions.frame_filled (begun) (({ code = main; given = 0; boxes = Rlist.empty } : Instructions.frame_filled_argument))) in
 let finished = (loop_effect (host) (program) (entered) (0)) in
 let machine = (match (finished : Machine.machine).status with
-| Machine.Finished -> (begin
-let going = ({ (finished) with status = Machine.Running } : Machine.machine) in
+| Run_status.Finished -> (begin
+let going = ({ (finished) with status = Run_status.Running } : Machine.machine) in
 (match (settings).library with
 | Ast.Canvas -> ((first_frame_queued (going) (program)))
 | Ast.Core -> (going))

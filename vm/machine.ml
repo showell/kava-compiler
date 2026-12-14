@@ -20,9 +20,7 @@ type frame = { code : int; pc : int; base : int; result_at : int }
 
 type handler = { depth : int; code : int; pc : int; base : int; top : int; kind : Bytecode.handling }
 
-type status = Running | Finished | Faulted of Rstr.t | Thrown of Value_rules.throw
-
-type machine = { cells : Heap.cell Rlist.t; stack : Heap.value Rlist.t; top : int; frames : frame Rlist.t; depth : int; handlers : handler Rlist.t; handler_count : int; events : Events.queue; code : int; pc : int; base : int; builtins : Heap.value Rlist.t; free : Heap.free; collecting : collecting; status : status; steps : int; effects : int; budget : budget; turtle : Canvas.turtle }
+type machine = { cells : Heap.cell Rlist.t; stack : Heap.value Rlist.t; top : int; frames : frame Rlist.t; depth : int; handlers : handler Rlist.t; handler_count : int; events : Events.queue; code : int; pc : int; base : int; builtins : Heap.value Rlist.t; free : Heap.free; collecting : collecting; status : Run_status.t; steps : int; effects : int; budget : budget; turtle : Canvas.turtle }
 
 type placed = { machine : machine; id : int }
 
@@ -49,15 +47,10 @@ let code_of (program : Bytecode.program) (code : int) : Bytecode.code =
 (* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 115) *)
 (match (Rlist.get ((program : Bytecode.program).codes) (code)) with Ok value -> value | Error _ -> (Crash.crash "Machine.code_of: a closure names code the program has"))
 
-let is_running (machine : machine) : bool =
-(match (machine).status with
-| Running -> (true)
-| _ -> (false))
+let is_running (machine : machine) : bool = Run_status.is_running machine.status
 
 let with_fault (machine : machine) (why : Rstr.t) : machine =
-(match (machine).status with
-| Running -> (({ (machine) with status = Faulted (why) } : machine))
-| _ -> (machine))
+  { machine with status = Run_status.faulted machine.status why }
 
 let lent (machine : machine) : lent =
 begin
@@ -77,7 +70,7 @@ let with_error (machine : machine) (name : Heap.error_name) (message : Rstr.t) (
 at : Lexer.source_position) : machine =
 begin
 let ({ machine = made; id = id; _ } : placed) = (placed (machine) (Heap.Failure (name, message))) in
-({ (made) with status = Thrown (({ value = Heap.Reference (id); site = at } : Value_rules.throw)) } : machine)
+({ (made) with status = Run_status.Thrown (({ value = Heap.Reference (id); site = at } : Run_status.throw)) } : machine)
 end
 
 let stepped (machine : machine) : machine =
@@ -248,11 +241,11 @@ ids := (Collector.with_value_root (!ids) (builtin));
 ()
 end);
 (match (machine).status with
-| Thrown (boxed) -> (begin
-ids := (Collector.with_value_root (!ids) ((boxed : Value_rules.throw).value));
+| Run_status.Thrown (boxed) -> (begin
+ids := (Collector.with_value_root (!ids) ((boxed : Run_status.throw).value));
 ()
 end)
-| (Running | Finished | Faulted (_)) -> (()));
+| (Run_status.Running | Run_status.Finished | Run_status.Faulted (_)) -> (()));
 let events = (machine).events in
 Rlist.iter ((events : Events.queue).pending_events) (fun event ->
 begin
@@ -297,7 +290,7 @@ let collecting = ({ schedule = schedule; collections = (U64.plus ((before).colle
 end
 
 let shell (cells : Heap.cell Rlist.t) (rest : machine) : Value_rules.machine =
-({ cells = cells; free = (rest : machine).free; status = Value_rules.Running } : Value_rules.machine)
+({ cells = cells; free = (rest : machine).free; status = Run_status.running } : Value_rules.machine)
 
 let with_rules (machine : machine) (rules : Value_rules.machine) : machine =
 ({ (machine) with cells = (rules : Value_rules.machine).cells; free = (rules : Value_rules.machine).free } : machine)
@@ -306,9 +299,8 @@ let with_got (machine : machine) (got : Value_rules.got) (place : int) : machine
 begin
 let ({ machine = ruled; value = value; _ } : Value_rules.got) = got in
 (match (ruled : Value_rules.machine).status with
-| Value_rules.Running -> ((with_result ((with_rules (machine) (ruled))) (place) (value)))
-| Value_rules.Faulted (why) -> (({ ((with_rules (machine) (ruled))) with status = Faulted (why) } : machine))
-| Value_rules.Thrown (boxed) -> (({ ((with_rules (machine) (ruled))) with status = Thrown (boxed) } : machine)))
+| Run_status.Running -> ((with_result ((with_rules (machine) (ruled))) (place) (value)))
+| stopped -> (({ ((with_rules (machine) (ruled))) with status = stopped } : machine)))
 end
 
 let box_of (machine : machine) (slot : int) : int =

@@ -347,7 +347,7 @@ let canvas_natives : Heap.native Rlist.t = (Rlist.of_list [ Heap.Paint (Heap.Bac
 (* port-suspect 4 long-function: 127 lines (Roc line 450) *)
 let globals (cells : Heap.cell Rlist.t) (library : Ast.library) : globals_result =
 begin
-let s = ref (({ cells = cells; free = Heap.None_free; status = Value_rules.Running } : Value_rules.machine)) in
+let s = ref (({ cells = cells; free = Heap.None_free; status = Run_status.running } : Value_rules.machine)) in
 let log = (Value_rules.alloc (!s) (Heap.Builtin (Heap.Log, Rlist.empty))) in
 s := (log : Value_rules.got).machine;
 let console = (Value_rules.alloc (!s) (Heap.Namespace ("console", (Rlist.of_list [ ({ key = "log"; value = (log : Value_rules.got).value } : Heap.property) ])))) in
