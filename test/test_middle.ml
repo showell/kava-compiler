@@ -240,6 +240,111 @@ let () =
   same_text "no type at a punctuator" (read_type "= x" 0) "fault at 0: expected a type";
   same_text "no type past the end" (read_type "x" 5) "fault at 5: expected a type"
 
+(* ---- Check_texts: KavaChecks.roc's test blocks, then the rest ---- *)
+
+let () =
+  (* A string literal escapes its quotes and backslashes. *)
+  same_text "a string literal escapes quotes and backslashes" (Check_texts.string_literal "a \"b\" \\ c") "\"a \\\"b\\\" \\\\ c\"";
+  same_text "a line break is escaped; a tab, a CR and a byte above 127 are not"
+    (Check_texts.string_literal "a\nb\tc\rd\xc3\xa9") "\"a\\nb\tc\rd\xc3\xa9\"";
+  (* A guard throws its failure's message unless its test holds. *)
+  let failure : Check_texts.failure = { file = "f.kava"; what = "requires x > 0"; line = 3 } in
+  same_text "a guard" (Check_texts.guard "x > 0" failure) "if (!(x > 0)) $kava_fail(\"kava: requires x > 0 failed (f.kava, line 3)\");";
+  (* Each typed parameter is guarded by its place in the list, the untyped one beside it skipped. *)
+  let typed_n : Check_texts.parameter =
+    { name = Named "n"; shape = Typed { shape = Whole Kava_integers.I32; written = "i32" }; hold = Shared; rest = false; line = 3; index = Tokens.first }
+  in
+  let contract : Check_texts.contract =
+    { parameters = [ { typed_n with shape = Untyped }; typed_n ]; result = Void; required = []; ensured = []; invariants = []; olds = [] }
+  in
+  same_text "each typed parameter guarded by its place"
+    (String.concat "; " (List.map (fun (g : Check_texts.edge_guard) -> Printf.sprintf "%d %s" g.argument_index g.test) (Check_texts.edge_guards contract)))
+    "1 $kava_is_i32($kava_a[1])";
+  same_text "near miss: a rest parameter tests the arguments from its place"
+    (String.concat "; "
+       (List.map (fun (g : Check_texts.edge_guard) -> g.test ^ " / " ^ g.what) (Check_texts.edge_guards { contract with parameters = [ { typed_n with rest = true } ] })))
+    "$kava_is_i32($kava_a.slice(0)) / type n: i32";
+  same_text "a pattern is never guarded" (string_of_int (List.length (Check_texts.edge_guards { contract with parameters = [ { typed_n with name = Patterned } ] }))) "0";
+  (* The entry's and the exits' checks, in the Roc's order. *)
+  let lent_xs : Check_texts.parameter = { typed_n with name = Named "xs"; shape = Untyped; hold = Lent; line = 4 } in
+  let full : Check_texts.contract =
+    { parameters = [ lent_xs; typed_n ];
+      result = Typed_result { typed = { shape = Text; written = "string" }; line = 5 };
+      required = [ { text = "n > 0"; code = "n > 0"; line = 6 } ];
+      ensured = [ { text = "result != old(n)"; code = "result != $kava_old_n"; line = 7 } ];
+      invariants = [ { text = "this.k >= 0"; code = "this.k >= 0"; line = 8 } ];
+      olds = [ { local = "$kava_old_n"; code = "n" } ] }
+  in
+  same_text "the entry: types, requires, olds, then lent"
+    (Check_texts.entry_checks "f.kava" full)
+    "if (!($kava_is_i32(n))) $kava_fail(\"kava: type n: i32 failed (f.kava, line 3)\"); if (!(n > 0)) $kava_fail(\"kava: requires n > 0 failed (f.kava, line 6)\"); const $kava_old_n = (n); xs = $kava_lend(xs, \"kava: lent xs failed: it was written (f.kava, line 4)\");";
+  same_text "the exits: the result's type, ensures, then invariants"
+    (Check_texts.exit_checks "f.kava" full)
+    "if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (f.kava, line 5)\"); if (!(result != $kava_old_n)) $kava_fail(\"kava: ensures result != old(n) failed (f.kava, line 7)\"); if (!(this.k >= 0)) $kava_fail(\"kava: invariant this.k >= 0 failed (f.kava, line 8)\");";
+  same_text "near miss: no contract, no checks" (let bare = { contract with parameters = [] } in Check_texts.entry_checks "f.kava" bare ^ Check_texts.exit_checks "f.kava" bare) "";
+  same_text "a hand-over's poison" (Check_texts.handed_over ~file:"f.kava" ~name:"a" ~line:2)
+    "((v) => (a = $kava_poison(\"kava: a is spent: it was handed over (f.kava, line 2)\"), v))($kava_live(a))";
+  let checked = read_file "../oracles/middle/programs/found-extra/reader-escapes.kava.checked.js" in
+  let rec holds text piece at = at + String.length piece <= String.length text && (String.sub text at (String.length piece) = piece || holds text piece (at + 1)) in
+  check "a checked build's helpers, byte for byte as kava writes them" (holds checked ("\n" ^ Check_texts.helpers ^ "function $kava_trap(") 0)
+
+(* ---- Claim_sizes: KavaCostSize.roc's test blocks ---- *)
+
+let () =
+  let roots text = Option.map Claim_sizes.roots (Claim_sizes.parse text) in
+  (* A size's roots are its names, never a field: `length` of `xs.length` is none. *)
+  check "a size's roots are its names" (roots "xs.length + ys.length" = Some [ "xs"; "ys" ]);
+  (* A sum of bounds is each of its names; a parameter called `length` is a
+     name; a call is no sum; and `x` isn't a length because `xx.length` is. *)
+  check "a sum's roots" (roots "n + m" = Some [ "n"; "m" ]);
+  check "a parameter called `length` is a name" (roots "length" = Some [ "length" ]);
+  check "a call is no sum" (Claim_sizes.parse "Math.min(xs.length, ys.length)" = None);
+  check "`x` is no length where `xx.length` is"
+    (Option.map (fun size -> Claim_sizes.is_length size "x") (Claim_sizes.parse "x + xx.length") = Some false);
+  check "near miss: `xx` is" (Option.map (fun size -> Claim_sizes.is_length size "xx") (Claim_sizes.parse "x + xx.length") = Some true);
+  (* A `requires` is read with its spaces out. *)
+  same_text "spaces out" (Claim_sizes.without_spaces "0 <= k && k <= n") "0<=k&&k<=n";
+  check "a difference's roots are both its names" (roots "n - k + xs.length" = Some [ "n"; "k"; "xs" ]);
+  check "near miss: a difference's smaller side is one name" (Claim_sizes.parse "n - xs.length" = None);
+  check "a name starting with a digit is none" (Claim_sizes.parse "1n" = None && Claim_sizes.parse "" = None);
+  check "the text is kept as written" (Option.map (fun (size : Claim_sizes.claim_size) -> size.text) (Claim_sizes.parse "n +  m") = Some "n +  m");
+  same_text "an unread size's message" (Claim_sizes.unread_text "f(n)")
+    "the claim's size `f(n)` isn't a sum of names and `.length`s, `xs.length + k`, or a difference `a - b` only when the function's `requires` proves `0 <= b` and `b <= a`: write the size as one"
+
+(* ---- Expression_text ---- *)
+
+(* The text of the expression statement [source] parses to. *)
+let expression_text source =
+  match Parser.unresolved_program source with
+  | Ok { statements = [ Expression code ]; _ } -> Expression_text.text_of code
+  | Ok _ -> "<not one expression statement>"
+  | Error fault -> "<fault: " ^ fault.why ^ ">"
+
+let () =
+  List.iter
+    (fun (source, expected) -> same_text ("text_of " ^ source) (expression_text source) expected)
+    [ ("a + b * c;", "a + (b * c)");
+      ("(a + b) * c;", "(a + b) * c");
+      ("!(a && b);", "!(a && b)");
+      ("-x.y;", "-x.y");
+      ("typeof a ?? b;", "typeof a ?? b");
+      ("a ? b : c ? d : e;", "a ? b : (c ? d : e)");
+      ("xs[i + 1] = f(a, ...b);", "xs[i + 1] = f(a, ...b)");
+      ("o.k += (a = 1);", "o.k += (a = 1)");
+      ("x ||= y;", "x ??= y");
+      ("++n;", "++n");
+      ("n--;", "n--");
+      ("new Map([[\"a\", [1]]]);", "new Map([...])");
+      ("o?.k?.[0]?.(z);", "o?.k?.[0]?.(z)");
+      ("f(\"q\\\"\\n\", `t`, {}, () => 1, null, undefined, true);", "f(\"q\\\"\\n\", a template, { ... }, a function, null, undefined, true)");
+      ("~a >>> 2;", "~a >>> 2") ];
+  List.iter
+    (fun (value, expected) -> same_text (Printf.sprintf "number_text %h" value) (Expression_text.number_text value) expected)
+    [ (0., "0"); (-0., "0"); (12., "12"); (0.5, "0.5"); (1e-7, "1e-7"); (0.0001, "0.0001"); (1.5e-5, "1.5e-5");
+      (9007199254740993., "9007199254740992"); (9223372036854775808., "9223372036854775808");
+      (18446744073709551616., "1.8446744073709552e19"); (1e21, "1e21"); (123456789012345680000., "1.2345678901234568e20");
+      (-2.5, "-2.5"); (-3., "-3"); (Float.infinity, "inf"); (Float.nan, "nan") ]
+
 let () =
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1
