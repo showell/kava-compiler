@@ -140,7 +140,7 @@ let declared_class_names (tokens : Lexer.token list) : (string list, Lexer.fault
 
 (* A statement that is the constructor's `super(...)` call. *)
 let is_super_statement (listed : Ast.statement) : bool =
-  match listed with Expression (Call (Name (called, _, _), _, _, _)) -> is_constructor_name called | _ -> false
+  match listed with Expression (Call { callee = Name (called, _, _); _ }) -> is_constructor_name called | _ -> false
 
 let rec returns_a_value (statements : Ast.statement list) = List.exists statement_returns_a_value statements
 
@@ -187,7 +187,7 @@ let desugared (position : Lexer.source_position) : Lexer.source_position = { pos
    `this` read at the method's super key. *)
 let super_member ~parent_name ~method_name ~position ~(span : Ast.span) : Ast.expression =
   let position = desugared position in
-  Ast.Member (Ast.Name ("this", Unresolved, position), super_key parent_name method_name, position, span)
+  Ast.Member { receiver = Ast.Name ("this", Unresolved, position); key = super_key parent_name method_name; position; span }
 
 (* The items of [items], in order, each once. *)
 let distinct items =
@@ -218,7 +218,7 @@ let class_desugared ~name ~(parent : parent) ~(body : class_body) ~position ~(sp
       match parent with
       | Base -> plain
       | Extends parent_class ->
-        let forwarded = Ast.Call (named (constructor_name parent_class.name), [ Ast.Single this; Spread (named "#arguments", position) ], position, span) in
+        let forwarded = Ast.Call { callee = named (constructor_name parent_class.name); arguments = [ Ast.Single this; Spread (named "#arguments", position) ]; position; span } in
         { plain with parameters = { names = [ parameter_named "#arguments" ]; binding = passed_on }; locals = [ "#arguments" ];
           statements = [ Ast.Expression forwarded ] })
   in
@@ -239,7 +239,7 @@ let class_desugared ~name ~(parent : parent) ~(body : class_body) ~position ~(sp
     | Extends parent_class ->
       let parents = named (methods_name parent_class.name) in
       ( [ Ast.Object_spread (parents, position) ],
-        Long_lists.map (fun method_name -> Ast.Field { key = super_key parent_class.name method_name; value = Member (parents, method_name, position, span) }) supers )
+        Long_lists.map (fun method_name -> Ast.Field { key = super_key parent_class.name method_name; value = Member { receiver = parents; key = method_name; position; span } }) supers )
     | Base -> ([], [])
   in
   let own_parts =
@@ -264,7 +264,7 @@ let class_desugared ~name ~(parent : parent) ~(body : class_body) ~position ~(sp
      original's number, as the original is not in the tree. *)
   let maker_number = match body.constructor with Default -> next_number + 1 | Written _ -> next_number in
   let lineage = name :: inherited.lineage in
-  let constructs = Ast.Call (named (constructor_name name), (Ast.Single this :: forwarded), position, span) in
+  let constructs = Ast.Call { callee = named (constructor_name name); arguments = Ast.Single this :: forwarded; position; span } in
   let own_table = named (methods_name name) in
   let maker : Ast.function_definition =
     { name = Some name;

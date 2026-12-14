@@ -133,15 +133,15 @@ let () =
     match Parser.unresolved_program text with Ok { statements = [ Ast.Expression e ]; _ } -> Some e | _ -> None
   in
   check "`(a) + b;`: the Binary spans its `(` to `b`"
-    (match expression_of "(a) + b;" with Some (Binary (Add, _, _, _, span)) -> span = { start_offset = 0; end_offset = 7 } | _ -> false);
+    (match expression_of "(a) + b;" with Some (Binary { operator = Add; span; _ }) -> span = { start_offset = 0; end_offset = 7 } | _ -> false);
   check "near miss: in `c * (a + b);` the inner Binary starts at `a`, its own level's first token, not at `(`"
     (match expression_of "c * (a + b);" with
-     | Some (Binary (Multiply, _, Binary (Add, _, _, _, inner), _, outer)) ->
+     | Some (Binary { operator = Multiply; right = Binary { operator = Add; span = inner; _ }; span = outer; _ }) ->
        inner = { start_offset = 5; end_offset = 10 } && outer = { start_offset = 0; end_offset = 11 }
      | _ -> false);
   check "`f(x).y;`: the Member spans the Call and its key"
     (match expression_of "f(x).y;" with
-     | Some (Member (Call (_, _, _, call), "y", _, member)) -> call = { start_offset = 0; end_offset = 4 } && member = { start_offset = 0; end_offset = 6 }
+     | Some (Member { receiver = Call { span = call; _ }; key = "y"; span = member; _ }) -> call = { start_offset = 0; end_offset = 4 } && member = { start_offset = 0; end_offset = 6 }
      | _ -> false);
   check "`x++;`: the postfix Update ends past its `++`"
     (match expression_of "x++;" with Some (Update { span; _ }) -> span = { start_offset = 0; end_offset = 3 } | _ -> false);

@@ -54,15 +54,15 @@ let rec expression (v : visitor) (e : Ast.expression) =
   | Template (_, parts, _) -> List.iter each parts
   | Array_lit (elements, position) -> at position; List.iter (element v) elements
   | Object_lit parts -> List.iter (function Ast.Field { value; _ } -> each value | Object_spread (source, position) -> at position; each source) parts
-  | Unary (_, operand, position, _) -> at position; each operand
-  | Binary (_, left, right, position, _) | Instance_of (left, right, _, position) -> at position; each left; each right
+  | Unary { operand; position; _ } -> at position; each operand
+  | Binary { left; right; position; _ } | Instance_of (left, right, _, position) -> at position; each left; each right
   | Logical (_, left, right) -> each left; each right
   | Conditional (test, yes, no) -> each test; each yes; each no
   | Assign { target = written; value; position; operator_position; _ } -> at position; at operator_position; target v written; each value
   | Update { target = written; position; operator_position; _ } -> at position; at operator_position; target v written
-  | Member (receiver, key, position, _) | Optional_member (receiver, key, position, _) -> v.on_position (Some key) position; each receiver
-  | Index (receiver, key, position, _) | Optional_index (receiver, key, position, _) -> at position; each receiver; each key
-  | Call (callee, arguments, position, _) | Optional_call (callee, arguments, position, _) | New (callee, arguments, position) ->
+  | Member { receiver; key; position; _ } | Optional_member { receiver; key; position; _ } -> v.on_position (Some key) position; each receiver
+  | Index { receiver; key; position; _ } | Optional_index { receiver; key; position; _ } -> at position; each receiver; each key
+  | Call { callee; arguments; position; _ } | Optional_call { callee; arguments; position; _ } | New (callee, arguments, position) ->
     at position; each callee; List.iter (element v) arguments
   | Chain inner -> each inner
   | Function definition -> function_shape v definition
@@ -272,9 +272,9 @@ let check_spans (tokens : Lexer.token list) (tree : Ast.program) =
      or a written name's spelling. *)
   let extent (e : Ast.expression) =
     match e with
-    | Binary (_, _, _, _, span) | Unary (_, _, _, span) | Assign { span; _ } | Update { span; _ }
-    | Call (_, _, _, span) | Optional_call (_, _, _, span) | Index (_, _, _, span) | Optional_index (_, _, _, span)
-    | Member (_, _, _, span) | Optional_member (_, _, _, span) ->
+    | Binary { span; _ } | Unary { span; _ } | Assign { span; _ } | Update { span; _ }
+    | Call { span; _ } | Optional_call { span; _ } | Index { span; _ } | Optional_index { span; _ }
+    | Member { span; _ } | Optional_member { span; _ } ->
       Some (span.start_offset, span.end_offset)
     | Name (name, _, position)
       when position.origin = Written
@@ -295,12 +295,12 @@ let check_spans (tokens : Lexer.token list) (tree : Ast.program) =
   let arguments elements = Long_lists.map (fun (element : Ast.element) -> match element with Single e | Spread (e, _) -> e) elements in
   let on_operands (e : Ast.expression) =
     match e with
-    | Binary (_, left, right, position, span) -> holds "a Binary" position span [ left; right ]
-    | Unary (_, operand, position, span) -> holds "a Unary" position span [ operand ]
+    | Binary { left; right; position; span; _ } -> holds "a Binary" position span [ left; right ]
+    | Unary { operand; position; span; _ } -> holds "a Unary" position span [ operand ]
     | Assign { value; position; span; _ } -> holds "an Assign" position span [ value ]
-    | Call (callee, given, position, span) | Optional_call (callee, given, position, span) -> holds "a Call" position span (callee :: arguments given)
-    | Index (receiver, key, position, span) | Optional_index (receiver, key, position, span) -> holds "an Index" position span [ receiver; key ]
-    | Member (receiver, _, position, span) | Optional_member (receiver, _, position, span) -> holds "a Member" position span [ receiver ]
+    | Call { callee; arguments = given; position; span } | Optional_call { callee; arguments = given; position; span } -> holds "a Call" position span (callee :: arguments given)
+    | Index { receiver; key; position; span } | Optional_index { receiver; key; position; span } -> holds "an Index" position span [ receiver; key ]
+    | Member { receiver; position; span; _ } | Optional_member { receiver; position; span; _ } -> holds "a Member" position span [ receiver ]
     | _ -> ()
   in
   let any _ = true in
@@ -309,19 +309,19 @@ let check_spans (tokens : Lexer.token list) (tree : Ast.program) =
   let on_expression (e : Ast.expression) =
     on_operands e;
     match e with
-    | Binary (_, _, _, position, span) -> check "a Binary" position span any
-    | Unary (_, _, position, span) -> check "a Unary" position span any
+    | Binary { position; span; _ } -> check "a Binary" position span any
+    | Unary { position; span; _ } -> check "a Unary" position span any
     | Assign { position; span; _ } -> check "an Assign" position span any
     | Update { fixity = Prefix; position; span; _ } -> check "an Update" position span any
     | Update { fixity = Postfix; position; span; _ } -> check "an Update" position span (fun kind -> kind = Punct "++" || kind = Punct "--")
     (* A named function expression's wrapper ends at the function's `}`. *)
-    | Call (Function _, [], position, span) -> check "a named function's wrapper" position span (closes "}")
+    | Call { callee = Function _; arguments = []; position; span } -> check "a named function's wrapper" position span (closes "}")
     (* `new C` of a class is a Call at `new`, its `()` optional. *)
-    | Call (_, _, position, span) when (match Hashtbl.find_opt index_starting position.offset with Some i -> tokens.(i).kind = Name "new" | None -> false) ->
+    | Call { position; span; _ } when (match Hashtbl.find_opt index_starting position.offset with Some i -> tokens.(i).kind = Name "new" | None -> false) ->
       check "a class's `new`" position span any
-    | Call (_, _, position, span) | Optional_call (_, _, position, span) -> check "a Call" position span (closes ")")
-    | Index (_, _, position, span) | Optional_index (_, _, position, span) -> check "an Index" position span (closes "]")
-    | Member (_, key, position, span) | Optional_member (_, key, position, span) -> check "a Member" position span (named key)
+    | Call { position; span; _ } | Optional_call { position; span; _ } -> check "a Call" position span (closes ")")
+    | Index { position; span; _ } | Optional_index { position; span; _ } -> check "an Index" position span (closes "]")
+    | Member { key; position; span; _ } | Optional_member { key; position; span; _ } -> check "a Member" position span (named key)
     | _ -> ()
   in
   block { on_expression; on_function_start = (fun () -> ()); on_function = (fun _ -> ()); on_position = (fun _ _ -> ()); on_parameter = ignore } tree;

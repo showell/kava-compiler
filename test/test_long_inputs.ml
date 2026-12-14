@@ -27,8 +27,8 @@ let repeated count ~between piece =
 let spine_length (tree : Ast.expression) =
   let rec down (tree : Ast.expression) links =
     match tree with
-    | Binary (_, left, _, _, _) -> down left (links + 1)
-    | Member (receiver, _, _, _) | Call (receiver, _, _, _) -> down receiver (links + 1)
+    | Binary { left; _ } -> down left (links + 1)
+    | Member { receiver; _ } | Call { callee = receiver; _ } -> down receiver (links + 1)
     | _ -> links
   in
   down tree 0

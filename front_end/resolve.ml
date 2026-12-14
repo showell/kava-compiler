@@ -125,15 +125,15 @@ and expression (scopes : scopes) (tree : Ast.expression) : Ast.expression =
   let rec down (tree : Ast.expression) (above : (Ast.expression -> Ast.expression) list) : Ast.expression =
     let up foot = List.fold_left (fun built rebuild -> rebuild built) foot above in
     match tree with
-    | Binary (operator, left, right, site, span) -> down left ((fun left -> Binary (operator, left, each right, site, span)) :: above)
+    | Binary binary -> down binary.left ((fun left -> Binary { binary with left; right = each binary.right }) :: above)
     | Logical (operator, left, right) -> down left ((fun left -> Logical (operator, left, each right)) :: above)
-    | Member (receiver, key, site, span) -> down receiver ((fun receiver -> Member (receiver, key, site, span)) :: above)
-    | Index (receiver, key, site, span) -> down receiver ((fun receiver -> Index (receiver, each key, site, span)) :: above)
-    | Call (callee, arguments, site, span) -> down callee ((fun callee -> Call (callee, Long_lists.map (element scopes) arguments, site, span)) :: above)
-    | Optional_member (receiver, key, site, span) -> down receiver ((fun receiver -> Optional_member (receiver, key, site, span)) :: above)
-    | Optional_index (receiver, key, site, span) -> down receiver ((fun receiver -> Optional_index (receiver, each key, site, span)) :: above)
-    | Optional_call (callee, arguments, site, span) ->
-      down callee ((fun callee -> Optional_call (callee, Long_lists.map (element scopes) arguments, site, span)) :: above)
+    | Member member -> down member.receiver ((fun receiver -> Member { member with receiver }) :: above)
+    | Index index -> down index.receiver ((fun receiver -> Index { index with receiver; key = each index.key }) :: above)
+    | Call call -> down call.callee ((fun callee -> Call { call with callee; arguments = Long_lists.map (element scopes) call.arguments }) :: above)
+    | Optional_member member -> down member.receiver ((fun receiver -> Optional_member { member with receiver }) :: above)
+    | Optional_index index -> down index.receiver ((fun receiver -> Optional_index { index with receiver; key = each index.key }) :: above)
+    | Optional_call call ->
+      down call.callee ((fun callee -> Optional_call { call with callee; arguments = Long_lists.map (element scopes) call.arguments }) :: above)
     | Chain chain -> down chain ((fun chain -> Chain chain) :: above)
     | (Number _ | Text _ | Boolean _ | Null | Undefined) as unchanged -> up unchanged
     | Template (texts, parts, places) -> up (Template (texts, Long_lists.map each parts, places))
@@ -146,7 +146,7 @@ and expression (scopes : scopes) (tree : Ast.expression) : Ast.expression =
                 match part with
                 | Field p -> Field { p with value = each p.value }
                 | Object_spread (spread, site) -> Object_spread (each spread, site))))
-    | Unary (operator, left, site, span) -> up (Unary (operator, each left, site, span))
+    | Unary unary -> up (Unary { unary with operand = each unary.operand })
     | Conditional (test, yes, no) -> up (Conditional (each test, each yes, each no))
     | Assign assign -> up (Assign { assign with target = target scopes assign.target; value = each assign.value })
     | Update update -> up (Update { update with target = target scopes update.target })
