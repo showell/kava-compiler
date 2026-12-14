@@ -46,88 +46,119 @@ type visitor = {
   on_pattern : Ast.pattern -> unit;
 }
 
-let rec expression (v : visitor) (e : Ast.expression) =
-  v.on_expression e;
-  let each = expression v in
-  let at = v.on_position None in
-  match e with
-  | Number _ | Text _ | Boolean _ | Null | Undefined -> ()
-  | Name (name, _, position) -> v.on_position (Some name) position
-  (* A template's substitution places lie inside its pieces' tokens: the
-     token invariants hold them. *)
-  | Template (_, parts, _) -> List.iter each parts
-  | Array_lit (elements, position) -> at position; List.iter (element v) elements
-  | Object_lit parts -> List.iter (function Ast.Field { value; _ } -> each value | Object_spread (source, position) -> at position; each source) parts
-  | Unary { operand; position; _ } -> at position; each operand
-  | Binary { left; right; position; _ } | Instance_of (left, right, _, position) -> at position; each left; each right
-  | Logical (_, left, right) -> each left; each right
-  | Conditional (test, yes, no) -> each test; each yes; each no
-  | Assign { target = written; value; position; operator_position; _ } -> at position; at operator_position; target v written; each value
-  | Update { target = written; position; operator_position; _ } -> at position; at operator_position; target v written
-  | Member { receiver; key; position; _ } | Optional_member { receiver; key; position; _ } -> v.on_position (Some key) position; each receiver
-  | Index { receiver; key; position; _ } | Optional_index { receiver; key; position; _ } -> at position; each receiver; each key
-  | Call { callee; arguments; position; _ } | Optional_call { callee; arguments; position; _ } | New (callee, arguments, position) ->
-    at position; each callee; List.iter (element v) arguments
-  | Chain inner -> each inner
-  | Function definition -> function_shape v definition
-  | Destructure (bound, value, position) -> at position; pattern v bound; each value
-  | Instance (_, table) -> each table
+(* A visit's work, as steps: each does its node's own callbacks and gives
+   the steps of its parts, in order; [run] does them by a loop, so a chain
+   as long as the program never deepens the stack. *)
+type step = Work of (unit -> step list)
 
-and element v (e : Ast.element) = match e with Single inner -> expression v inner | Spread (inner, position) -> v.on_position None position; expression v inner
+let rec run (steps : step list) = match steps with [] -> () | Work work :: rest -> run (List.rev_append (List.rev (work ())) rest)
+
+let optional_step make value = match value with Some inner -> [ make inner ] | None -> []
+
+let rec expression (v : visitor) (e : Ast.expression) =
+  Work
+    (fun () ->
+      v.on_expression e;
+      let each = expression v in
+      let at = v.on_position None in
+      match e with
+      | Number _ | Text _ | Boolean _ | Null | Undefined -> []
+      | Name (name, _, position) -> v.on_position (Some name) position; []
+      (* A template's substitution places lie inside its pieces' tokens: the
+         token invariants hold them. *)
+      | Template (_, parts, _) -> Long_lists.map each parts
+      | Array_lit (elements, position) -> at position; Long_lists.map (element v) elements
+      | Object_lit parts ->
+        Long_lists.map
+          (fun (part : Ast.object_part) ->
+            match part with Field { value; _ } -> each value | Object_spread (source, position) -> Work (fun () -> at position; [ each source ]))
+          parts
+      | Unary { operand; position; _ } -> at position; [ each operand ]
+      | Binary { left; right; position; _ } | Instance_of (left, right, _, position) -> at position; [ each left; each right ]
+      | Logical (_, left, right) -> [ each left; each right ]
+      | Conditional (test, yes, no) -> [ each test; each yes; each no ]
+      | Assign { target = written; value; position; operator_position; _ } -> at position; at operator_position; [ target v written; each value ]
+      | Update { target = written; position; operator_position; _ } -> at position; at operator_position; [ target v written ]
+      | Member { receiver; key; position; _ } | Optional_member { receiver; key; position; _ } -> v.on_position (Some key) position; [ each receiver ]
+      | Index { receiver; key; position; _ } | Optional_index { receiver; key; position; _ } -> at position; [ each receiver; each key ]
+      | Call { callee; arguments; position; _ } | Optional_call { callee; arguments; position; _ } | New (callee, arguments, position) ->
+        at position; each callee :: Long_lists.map (element v) arguments
+      | Chain inner -> [ each inner ]
+      | Function definition -> [ function_shape v definition ]
+      | Destructure (bound, value, position) -> at position; [ pattern v bound; each value ]
+      | Instance (_, table) -> [ each table ])
+
+and element v (e : Ast.element) =
+  match e with Single inner -> expression v inner | Spread (inner, position) -> Work (fun () -> v.on_position None position; [ expression v inner ])
 
 and target v (t : Ast.target) =
-  match t with
-  | To_name (name, _, position) -> v.on_position (Some name) position
-  | To_member (receiver, _) -> expression v receiver
-  | To_index (receiver, key) -> expression v receiver; expression v key
+  Work
+    (fun () ->
+      match t with
+      | To_name (name, _, position) -> v.on_position (Some name) position; []
+      | To_member (receiver, _) -> [ expression v receiver ]
+      | To_index (receiver, key) -> [ expression v receiver; expression v key ])
 
 and pattern v (p : Ast.pattern) =
-  v.on_pattern p;
-  match p with
-  | Leaf t -> target v t
-  | Array_pattern (items, rest) ->
-    List.iter (function Ast.Hole -> () | Item item -> defaulted v item) items;
-    Option.iter (pattern v) rest
-  | Object_pattern (properties, rest) ->
-    List.iter (fun (property : Ast.property_pattern) -> defaulted v property.value) properties;
-    Option.iter (pattern v) rest
+  Work
+    (fun () ->
+      v.on_pattern p;
+      match p with
+      | Leaf t -> [ target v t ]
+      | Array_pattern (items, rest) ->
+        Long_lists.append
+          (Long_lists.concat_map (fun (item : Ast.array_item) -> match item with Hole -> [] | Item inner -> [ defaulted v inner ]) items)
+          (optional_step (pattern v) rest)
+      | Object_pattern (properties, rest) ->
+        Long_lists.append (Long_lists.map (fun (property : Ast.property_pattern) -> defaulted v property.value) properties) (optional_step (pattern v) rest))
 
-and defaulted v (d : Ast.defaulted_pattern) = pattern v d.pattern; Option.iter (expression v) d.default
+and defaulted v (d : Ast.defaulted_pattern) = Work (fun () -> pattern v d.pattern :: optional_step (expression v) d.default)
 
-and function_shape : 'name. visitor -> 'name Ast.function_shape -> unit =
+and function_shape : 'name. visitor -> 'name Ast.function_shape -> step =
  fun v f ->
-  v.on_function_start ();
-  v.on_position None f.position;
-  List.iter (fun (parameter : Ast.parameter_name) -> v.on_position (Some parameter.name) parameter.position; v.on_parameter parameter) f.parameters.names;
-  (match f.parameters.binding with
-   | Plain -> ()
-   | Patterned { items; rest } -> List.iter (defaulted v) items; Option.iter (pattern v) rest);
-  List.iter (statement v) f.statements;
-  v.on_function f.number
+  Work
+    (fun () ->
+      v.on_function_start ();
+      v.on_position None f.position;
+      List.iter (fun (parameter : Ast.parameter_name) -> v.on_position (Some parameter.name) parameter.position; v.on_parameter parameter) f.parameters.names;
+      let parameters =
+        match f.parameters.binding with
+        | Plain -> []
+        | Patterned { items; rest } -> Long_lists.append (Long_lists.map (defaulted v) items) (optional_step (pattern v) rest)
+      in
+      Long_lists.append parameters (Long_lists.append (Long_lists.map (statement v) f.statements) [ Work (fun () -> v.on_function f.number; []) ]))
 
 and statement v (s : Ast.statement) =
-  let each = expression v in
-  match s with
-  | Expression e | Return e -> each e
-  | Throw (e, position) -> v.on_position None position; each e
-  | Declare (_, declarators) -> List.iter (fun (d : Ast.declarator) -> v.on_position None d.position; pattern v d.pattern; Option.iter each d.init) declarators
-  | Function_declaration { definition; _ } -> function_shape v definition
-  | If (test, yes, no) -> each test; statement v yes; statement v no
-  | While loop -> each loop.test; statement v loop.body
-  | For loop -> statement v loop.init; Option.iter each loop.test; Option.iter each loop.update; statement v loop.body
-  | For_of loop -> v.on_position None loop.position; pattern v loop.pattern; each loop.iterable; statement v loop.body
-  | Block_statement b -> block v b
-  | Try t ->
-    block v t.block;
-    Option.iter
-      (fun (handler : Ast.catch_clause) -> v.on_position None handler.position; Option.iter (pattern v) handler.parameter; block v handler.body)
-      t.handler;
-    Option.iter (block v) t.finalizer
-  | Switch s -> each s.discriminant; List.iter (fun (c : Ast.case) -> Option.iter each c.test; List.iter (statement v) c.statements) s.cases
-  | Labelled (_, inner) -> statement v inner
-  | Break _ | Continue _ | Empty -> ()
+  Work
+    (fun () ->
+      let each = expression v in
+      match s with
+      | Expression e | Return e -> [ each e ]
+      | Throw (e, position) -> v.on_position None position; [ each e ]
+      | Declare (_, declarators) ->
+        Long_lists.map (fun (d : Ast.declarator) -> Work (fun () -> v.on_position None d.position; pattern v d.pattern :: optional_step each d.init)) declarators
+      | Function_declaration { definition; _ } -> [ function_shape v definition ]
+      | If (test, yes, no) -> [ each test; statement v yes; statement v no ]
+      | While loop -> [ each loop.test; statement v loop.body ]
+      | For loop -> Long_lists.append (statement v loop.init :: optional_step each loop.test) (Long_lists.append (optional_step each loop.update) [ statement v loop.body ])
+      | For_of loop -> v.on_position None loop.position; [ pattern v loop.pattern; each loop.iterable; statement v loop.body ]
+      | Block_statement b -> Long_lists.map (statement v) b.statements
+      | Try t ->
+        let handler =
+          optional_step
+            (fun (handler : Ast.catch_clause) ->
+              Work (fun () -> v.on_position None handler.position; Long_lists.append (optional_step (pattern v) handler.parameter) (Long_lists.map (statement v) handler.body.statements)))
+            t.handler
+        in
+        let finalizer = match t.finalizer with Some final_block -> Long_lists.map (statement v) final_block.statements | None -> [] in
+        Long_lists.append (Long_lists.map (statement v) t.block.statements) (Long_lists.append handler finalizer)
+      | Switch s ->
+        each s.discriminant
+        :: Long_lists.concat_map (fun (c : Ast.case) -> Long_lists.append (optional_step each c.test) (Long_lists.map (statement v) c.statements)) s.cases
+      | Labelled (_, inner) -> [ statement v inner ]
+      | Break _ | Continue _ | Empty -> [])
 
-and block v (b : Ast.block) = List.iter (statement v) b.statements
+let block v (b : Ast.block) = run (Long_lists.map (statement v) b.statements)
 
 (* This check's own spellings, so a change to the parser's shows here. *)
 let binary_spelling (operator : Ast.binary_operator) =
@@ -293,6 +324,33 @@ let check_spans (tokens : Lexer.token list) (tree : Ast.program) =
       Hashtbl.replace index_starting token.position.offset i;
       Hashtbl.replace index_ending token.end_offset i)
     tokens;
+  (* The bracket depth after each token, [depths.(i + 1)] after token i
+     ([depths.(0)] is 0), and a table of the shallowest index over each
+     power-of-two run of them, so a span's brackets are checked in
+     constant time, not by a walk of its tokens. *)
+  let count = Array.length tokens in
+  let depths = Array.make (count + 1) 0 in
+  Array.iteri
+    (fun i (token : Lexer.token) ->
+      let step = match token.kind with Punct ("(" | "[" | "{") | Template_head _ -> 1 | Punct (")" | "]" | "}") | Template_tail _ -> -1 | _ -> 0 in
+      depths.(i + 1) <- depths.(i) + step)
+    tokens;
+  let shallower a b = if depths.(b) < depths.(a) then b else a in
+  let levels = ref [ Array.init (count + 1) Fun.id ] and width = ref 1 in
+  while 2 * !width <= count + 1 do
+    let below = List.hd !levels in
+    let half = !width in
+    levels := Array.init (count + 2 - (2 * half)) (fun i -> shallower below.(i) below.(i + half)) :: !levels;
+    width := 2 * half
+  done;
+  let levels = Array.of_list (List.rev !levels) in
+  (* The index of the shallowest depth from [first] to [last], both counted
+     in [depths]. *)
+  let shallowest first last =
+    let rec level k = if 1 lsl (k + 1) <= last - first + 1 then level (k + 1) else k in
+    let k = level 0 in
+    shallower levels.(k).(first) levels.(k).(last + 1 - (1 lsl k))
+  in
   let spans = ref [] in
   let check what (position : Lexer.source_position) (span : Ast.span) (last : Lexer.token_kind -> bool) =
     spans := (span.start_offset, span.end_offset, what) :: !spans;
@@ -309,15 +367,11 @@ let check_spans (tokens : Lexer.token list) (tree : Ast.program) =
         if not (span.start_offset <= position.offset && position.offset < span.end_offset) then
           broken "F6: %s at %d:%d (byte %d) lies outside its span, bytes %d to %d" what position.line position.column position.offset span.start_offset span.end_offset;
         if not (last tokens.(final).kind) then broken "F6: %s at %d:%d ends at a token it can't end at" what position.line position.column;
-        let depth = ref 0 in
-        for i = first to final do
-          (match tokens.(i).kind with
-           | Punct ("(" | "[" | "{") | Template_head _ -> incr depth
-           | Punct (")" | "]" | "}") | Template_tail _ -> decr depth
-           | _ -> ());
-          if !depth < 0 then broken "F6: %s at %d:%d closes a bracket it never opened, at byte %d" what position.line position.column tokens.(i).position.offset
-        done;
-        if !depth <> 0 then broken "F6: %s at %d:%d leaves %d brackets open" what position.line position.column !depth)
+        let entry = depths.(first) in
+        let lowest = shallowest (first + 1) (final + 1) in
+        if depths.(lowest) < entry then
+          broken "F6: %s at %d:%d closes a bracket it never opened, at byte %d" what position.line position.column tokens.(lowest - 1).position.offset;
+        if depths.(final + 1) <> entry then broken "F6: %s at %d:%d leaves %d brackets open" what position.line position.column (depths.(final + 1) - entry))
   in
   (* A direct operand's bytes, where they are known: a spanned node's span,
      or a written name's spelling. *)
@@ -376,13 +430,15 @@ let check_spans (tokens : Lexer.token list) (tree : Ast.program) =
     | _ -> ()
   in
   block { on_expression; on_function_start = (fun () -> ()); on_function = (fun _ -> ()); on_position = (fun _ _ -> ()); on_parameter = ignore; on_pattern = ignore } tree;
-  (* No two cross: by start, the longer first, each must lie inside every
-     span still open at its start. *)
+  (* No two cross: by start, the longer first, each must lie inside the
+     innermost span still open at its start. The open spans are a stack,
+     each inside the one below, so the closed ones leave from its top. *)
   let sorted = List.sort (fun (s1, e1, _) (s2, e2, _) -> if s1 <> s2 then compare s1 s2 else compare e2 e1) !spans in
+  let rec closed_dropped open_spans start = match open_spans with (_, open_stop) :: below when open_stop <= start -> closed_dropped below start | _ -> open_spans in
   let _ =
     List.fold_left
       (fun open_spans (start, stop, what) ->
-        let open_spans = List.filter (fun (_, open_stop) -> open_stop > start) open_spans in
+        let open_spans = closed_dropped open_spans start in
         (match open_spans with
          | (open_start, open_stop) :: _ when stop > open_stop ->
            broken "F6: %s spanning bytes %d to %d crosses a span of bytes %d to %d" what start stop open_start open_stop
@@ -456,87 +512,104 @@ let check_bindings (resolved : Resolve.resolved_program) =
     | Global _ | Undeclared -> ()
   in
   let rec expression stack (e : Ast.expression) =
-    let each = expression stack in
-    match e with
-    | Number _ | Text _ | Boolean _ | Null | Undefined -> ()
-    | Name (name, s, _) -> slot stack name s
-    | Template (_, parts, _) -> List.iter each parts
-    | Array_lit (elements, _) -> List.iter (element stack) elements
-    | Object_lit parts -> List.iter (function Ast.Field { value; _ } -> each value | Object_spread (source, _) -> each source) parts
-    | Unary { operand; _ } -> each operand
-    | Binary { left; right; _ } | Logical (_, left, right) | Instance_of (left, right, _, _) -> each left; each right
-    | Conditional (test, yes, no) -> each test; each yes; each no
-    | Assign { target = written; value; _ } -> target stack written; each value
-    | Update { target = written; _ } -> target stack written
-    | Member { receiver; _ } | Optional_member { receiver; _ } -> each receiver
-    | Index { receiver; key; _ } | Optional_index { receiver; key; _ } -> each receiver; each key
-    | Call { callee; arguments; _ } | Optional_call { callee; arguments; _ } | New (callee, arguments, _) -> each callee; List.iter (element stack) arguments
-    | Chain inner | Instance (_, inner) -> each inner
-    | Function definition -> function_shape stack definition
-    | Destructure (bound, value, _) -> pattern stack bound; each value
+    Work
+      (fun () ->
+        let each = expression stack in
+        match e with
+        | Number _ | Text _ | Boolean _ | Null | Undefined -> []
+        | Name (name, s, _) -> slot stack name s; []
+        | Template (_, parts, _) -> Long_lists.map each parts
+        | Array_lit (elements, _) -> Long_lists.map (element stack) elements
+        | Object_lit parts -> Long_lists.map (fun (part : Ast.object_part) -> match part with Field { value; _ } -> each value | Object_spread (source, _) -> each source) parts
+        | Unary { operand; _ } -> [ each operand ]
+        | Binary { left; right; _ } | Logical (_, left, right) | Instance_of (left, right, _, _) -> [ each left; each right ]
+        | Conditional (test, yes, no) -> [ each test; each yes; each no ]
+        | Assign { target = written; value; _ } -> [ target stack written; each value ]
+        | Update { target = written; _ } -> [ target stack written ]
+        | Member { receiver; _ } | Optional_member { receiver; _ } -> [ each receiver ]
+        | Index { receiver; key; _ } | Optional_index { receiver; key; _ } -> [ each receiver; each key ]
+        | Call { callee; arguments; _ } | Optional_call { callee; arguments; _ } | New (callee, arguments, _) -> each callee :: Long_lists.map (element stack) arguments
+        | Chain inner | Instance (_, inner) -> [ each inner ]
+        | Function definition -> [ function_shape stack definition ]
+        | Destructure (bound, value, _) -> [ pattern stack bound; each value ])
   and element stack (e : Ast.element) = match e with Single inner | Spread (inner, _) -> expression stack inner
   and target stack (t : Ast.target) =
-    match t with
-    | To_name (name, s, _) -> slot stack name s
-    | To_member (receiver, _) -> expression stack receiver
-    | To_index (receiver, key) -> expression stack receiver; expression stack key
+    Work
+      (fun () ->
+        match t with
+        | To_name (name, s, _) -> slot stack name s; []
+        | To_member (receiver, _) -> [ expression stack receiver ]
+        | To_index (receiver, key) -> [ expression stack receiver; expression stack key ])
   and pattern stack (p : Ast.pattern) =
-    match p with
-    | Leaf t -> target stack t
-    | Array_pattern (items, rest) ->
-      List.iter (function Ast.Hole -> () | Item item -> defaulted stack item) items;
-      Option.iter (pattern stack) rest
-    | Object_pattern (properties, rest) ->
-      List.iter (fun (property : Ast.property_pattern) -> defaulted stack property.value) properties;
-      Option.iter (pattern stack) rest
-  and defaulted stack (d : Ast.defaulted_pattern) = pattern stack d.pattern; Option.iter (expression stack) d.default
-  and function_shape : 'name. opened_scope list -> 'name Ast.function_shape -> unit =
+    Work
+      (fun () ->
+        match p with
+        | Leaf t -> [ target stack t ]
+        | Array_pattern (items, rest) ->
+          Long_lists.append
+            (Long_lists.concat_map (fun (item : Ast.array_item) -> match item with Hole -> [] | Item inner -> [ defaulted stack inner ]) items)
+            (optional_step (pattern stack) rest)
+        | Object_pattern (properties, rest) ->
+          Long_lists.append (Long_lists.map (fun (property : Ast.property_pattern) -> defaulted stack property.value) properties) (optional_step (pattern stack) rest))
+  and defaulted stack (d : Ast.defaulted_pattern) = Work (fun () -> pattern stack d.pattern :: optional_step (expression stack) d.default)
+  and function_shape : 'name. opened_scope list -> 'name Ast.function_shape -> step =
    fun stack f ->
-    let inner = open_scope stack f.locals f.base "a function" in
-    (match f.parameters.binding with
-     | Plain -> ()
-     | Patterned { items; rest } -> List.iter (defaulted inner) items; Option.iter (pattern inner) rest);
-    List.iter (statement inner) f.statements
+    Work
+      (fun () ->
+        let inner = open_scope stack f.locals f.base "a function" in
+        let parameters =
+          match f.parameters.binding with
+          | Plain -> []
+          | Patterned { items; rest } -> Long_lists.append (Long_lists.map (defaulted inner) items) (optional_step (pattern inner) rest)
+        in
+        Long_lists.append parameters (Long_lists.map (statement inner) f.statements))
   and statement stack (s : Ast.statement) =
-    let each = expression stack in
-    match s with
-    | Expression e | Return e | Throw (e, _) -> each e
-    | Declare (_, declarators) -> List.iter (fun (d : Ast.declarator) -> pattern stack d.pattern; Option.iter each d.init) declarators
-    | Function_declaration { definition; slot = s } -> slot stack definition.name s; function_shape stack definition
-    | If (test, yes, no) -> each test; statement stack yes; statement stack no
-    | While loop -> each loop.test; statement stack loop.body
-    | For loop ->
-      let inner = open_scope stack loop.names loop.base "a for loop" in
-      statement inner loop.init;
-      Option.iter (expression inner) loop.test;
-      Option.iter (expression inner) loop.update;
-      statement inner loop.body
-    | For_of loop ->
-      let inner = open_scope stack loop.names loop.base "a for-of loop" in
-      pattern inner loop.pattern;
-      each loop.iterable;
-      statement inner loop.body
-    | Block_statement b -> block stack b
-    | Try t ->
-      block stack t.block;
-      Option.iter
-        (fun (handler : Ast.catch_clause) ->
-          let inner = open_if stack (Option.map (fun _ -> handler.names) handler.parameter) handler.base "a catch clause" in
-          Option.iter (pattern inner) handler.parameter;
-          block inner handler.body)
-        t.handler;
-      Option.iter (block stack) t.finalizer
-    | Switch switched ->
-      each switched.discriminant;
-      let inner = open_if stack switched.scope switched.base "a switch" in
-      List.iter (fun (c : Ast.case) -> Option.iter (expression inner) c.test; List.iter (statement inner) c.statements) switched.cases
-    | Labelled (_, inner) -> statement stack inner
-    | Break _ | Continue _ | Empty -> ()
+    Work
+      (fun () ->
+        let each = expression stack in
+        match s with
+        | Expression e | Return e | Throw (e, _) -> [ each e ]
+        | Declare (_, declarators) -> Long_lists.concat_map (fun (d : Ast.declarator) -> pattern stack d.pattern :: optional_step each d.init) declarators
+        | Function_declaration { definition; slot = s } -> slot stack definition.name s; [ function_shape stack definition ]
+        | If (test, yes, no) -> [ each test; statement stack yes; statement stack no ]
+        | While loop -> [ each loop.test; statement stack loop.body ]
+        | For loop ->
+          let inner = open_scope stack loop.names loop.base "a for loop" in
+          Long_lists.append (statement inner loop.init :: optional_step (expression inner) loop.test)
+            (Long_lists.append (optional_step (expression inner) loop.update) [ statement inner loop.body ])
+        | For_of loop ->
+          let inner = open_scope stack loop.names loop.base "a for-of loop" in
+          [ pattern inner loop.pattern; each loop.iterable; statement inner loop.body ]
+        | Block_statement b -> [ block stack b ]
+        | Try t ->
+          let handler =
+            optional_step
+              (fun (handler : Ast.catch_clause) ->
+                Work
+                  (fun () ->
+                    let inner = open_if stack (Option.map (fun _ -> handler.names) handler.parameter) handler.base "a catch clause" in
+                    Long_lists.append (optional_step (pattern inner) handler.parameter) [ block inner handler.body ]))
+              t.handler
+          in
+          block stack t.block :: Long_lists.append handler (optional_step (block stack) t.finalizer)
+        | Switch switched ->
+          let discriminant = each switched.discriminant in
+          let cases =
+            Work
+              (fun () ->
+                let inner = open_if stack switched.scope switched.base "a switch" in
+                Long_lists.concat_map (fun (c : Ast.case) -> Long_lists.append (optional_step (expression inner) c.test) (Long_lists.map (statement inner) c.statements)) switched.cases)
+          in
+          [ discriminant; cases ]
+        | Labelled (_, inner) -> [ statement stack inner ]
+        | Break _ | Continue _ | Empty -> [])
   and block stack (b : Ast.block) =
-    let inner = open_if stack b.scope b.base "a block" in
-    List.iter (statement inner) b.statements
+    Work
+      (fun () ->
+        let inner = open_if stack b.scope b.base "a block" in
+        Long_lists.map (statement inner) b.statements)
   in
-  block [] resolved.tree;
+  run [ block [] resolved.tree ];
   Hashtbl.length place_of_binding
 
 let () =
