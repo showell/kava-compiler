@@ -256,12 +256,17 @@ by `scripts/refresh_middle_oracles.shale` into `oracles/middle/`
   exercise the ownership rules, docs/MIDDLE.md, section 3) must be its copy
   under `programs/found-extra/` byte for byte, as many as the MANIFEST's
   `found-extras`; each Found there must hold an item; each refused one must
-  be refused at a U3 step (`tree`, `expects`, `found`) with its
-  `<name>-near-miss` beside it, a Found, and each near miss its refused
-  program. The `.found` oracles already pin every position, so this holds
-  only the invariants (planted on a scratch copy: a Found emptied, a copy
-  edited, a near miss refused, the count misstated; each failed, naming
-  the file).
+  be refused at exactly the U3 step (`tree`, `expects`, `found`) its first
+  line states (`// Refused at `found`: ...`), and a Found's first line
+  states none; each refused one must have its `<name>-near-miss` beside
+  it, a Found, and each near miss its refused program; and the folder and
+  its copies hold no subfolder, which the gate and the refresh refuse
+  rather than skip (the refresh refuses uncommitted or untracked files
+  there too). The `.found` oracles already pin every position, so this
+  holds only the invariants (planted on a scratch copy: a Found emptied, a
+  copy edited, a near miss refused, the count misstated, a refusal at
+  another step than its first line states, a subfolder in each place;
+  each failed, naming the file).
 Its freshness line warns, never fails, when a watched folder (kava/roc,
 js/roc, native/platform, roc-version) or a corpus folder differs between
 the MANIFEST's commit and roc-js-interpreter's local master. Its read

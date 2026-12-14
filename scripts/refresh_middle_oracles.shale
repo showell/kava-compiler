@@ -55,7 +55,9 @@
 -- EXTRAS folder (`oracles/found-extra/*.kava`, programs written to exercise
 -- the ownership rules on purpose, docs/MIDDLE.md, section 3), under
 -- PROGRAMS/found-extra/<name>.kava, so the digest and the counts hold them
--- as they hold the corpus.
+-- as they hold the corpus. It refuses EXTRAS with uncommitted or untracked
+-- files, as it refuses an uncommitted printer, and an entry there that is
+-- no `.kava` file, a subfolder among them.
 --
 -- And MANIFEST, beside PROGRAMS: the commit, the kava build's key, the
 -- printer's build key and its git hash (which the gate holds the committed
@@ -193,6 +195,9 @@ function main()
   if dirty ~= "" then fail(WHO .. ": roc-js-interpreter has uncommitted changes the oracles would read:\n" .. dirty) end
   local printer_dirty = trim(must(run({"git", "status", "--porcelain", "--", PRINTER}, {timeout_ms = 10000, tail = 5})).out)
   if printer_dirty ~= "" then fail(WHO .. ": " .. PRINTER .. " has uncommitted changes; the MANIFEST names the committed printer, so commit it first") end
+  local extras_dirty = trim(must(run({"git", "status", "--porcelain", "--untracked-files=all", "--", EXTRAS}, {timeout_ms = 10000, tail = 5})).out)
+  if extras_dirty ~= "" then fail(WHO .. ": " .. EXTRAS .. " has uncommitted or untracked files; the oracles are of the committed programs, so commit them first:\n" .. extras_dirty) end
+  found_extras_listed(EXTRAS, WHO)
   local drift = step_words_drift(read(PRINTER), read(SOURCE .. "/kava/roc/KavaProgram.roc"))
   if drift ~= "" then fail(WHO .. ": the steps are not FOUND_STEPS: " .. drift) end
 
@@ -219,7 +224,7 @@ function main()
   end
   if tally.programs == 0 then fail(WHO .. ": the corpus holds no .kava program") end
   local extras = 0
-  for p in sort(glob(EXTRAS .. "/*.kava")) do
+  for p in found_extras_listed(EXTRAS, WHO) do
     oracles_written(tally, p, read(p), PROGRAMS .. "/" .. EXTRAS_COPIED .. "/" .. basename(p))
     extras = extras + 1
   end

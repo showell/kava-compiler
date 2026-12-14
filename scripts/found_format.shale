@@ -125,3 +125,15 @@ function found_oracle_step(text, where)
   if at ~= #ls + 1 then fail(bad .. "lines past its take-calls section") end
   return ""
 end
+
+-- The programs of `folder` (oracles/found-extra), sorted: every entry is a
+-- `.kava` file, or the run stops naming the entry (`where` says who), so a
+-- subfolder is refused, never skipped. The refresh and the gate share it.
+function found_extras_listed(folder, where)
+  local out = {}
+  for e in walk_all(folder) do
+    if e.kind ~= "file" or not ends_with(e.path, ".kava") then fail(where .. ": " .. e.path .. " is no .kava program; " .. folder .. " holds only .kava files, with no subfolder") end
+    push(out, e.path)
+  end
+  return sort(out)
+end

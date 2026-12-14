@@ -40,8 +40,9 @@
 -- - found extras: each program of EXTRAS (oracles/found-extra, written to
 --   exercise the ownership rules) is its copy under PROGRAMS/found-extra
 --   byte for byte, as many as the MANIFEST's `found-extras`; each Found
---   there holds at least one item; and each refused one, refused at a U3
---   step, has its `<name>-near-miss` beside it with a Found, and each near
+--   there holds at least one item; each refused one is refused at the U3
+--   step its first line states (STATED_STEP), and a Found's states none;
+--   and each refused one has its `<name>-near-miss` beside it with a Found, and each near
 --   miss its refused program (docs/MIDDLE.md, section 3).
 --
 -- Then the freshness line, which never fails: whether a watched folder
@@ -67,6 +68,9 @@ const U3_STEPS = {tree = true, expects = true, found = true}
 const EXTRAS = "oracles/found-extra"
 const EXTRAS_COPIED = "found-extra"
 const NEAR_MISS = "-near-miss"
+-- How a program of EXTRAS that kava refuses states the step on its first
+-- line: "// Refused at `found`: ...".
+const STATED_STEP = "^// Refused at `([a-z]+)`:"
 
 -- The MANIFEST's one-value line [name].
 function manifest_value(name)
@@ -259,7 +263,7 @@ function check_found_extras(steps)
   local copied = PROGRAMS .. "/" .. EXTRAS_COPIED
   local wrong = {}
   local names = {}
-  for p in sort(glob(EXTRAS .. "/*.kava")) do
+  for p in found_extras_listed(EXTRAS, WHO .. ": 3 middle found extras") do
     local name = sub(basename(p), 1, -6)
     names[name] = true
     local copy = copied .. "/" .. basename(p)
@@ -268,6 +272,9 @@ function check_found_extras(steps)
     elseif read(copy) ~= read(p) then
       push(wrong, p .. ": differs from its copy at " .. copy)
     end
+  end
+  for e in walk_all(copied) do
+    if e.kind ~= "file" then push(wrong, e.path .. ": a subfolder, which the refresh never writes") end
   end
   for c in sort(glob(copied .. "/*.kava")) do
     if not has_key(names, sub(basename(c), 1, -6)) then push(wrong, c .. ": no program of " .. EXTRAS .. " is its source") end
@@ -285,6 +292,14 @@ function check_found_extras(steps)
     end
     local step = steps[f]
     local is_near_miss = ends_with(name, NEAR_MISS)
+    local stated = re_find(get(lines(read(EXTRAS .. "/" .. name .. ".kava")), 1, ""), STATED_STEP)
+    local stated_step = ""
+    if stated ~= nil then stated_step = stated.group end
+    if step ~= stated_step then
+      local said = stated_step == "" and "states no refusal" or ("states it is refused at " .. stated_step)
+      local got = step == "" and "a Found" or ("refused at " .. step)
+      push(wrong, f .. ": " .. got .. ", but its first line " .. said)
+    end
     if step == "" then
       founds = founds + 1
       if not holds_an_item(read(f)) then push(wrong, f .. ": a Found with no item") end
