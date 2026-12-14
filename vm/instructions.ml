@@ -666,20 +666,25 @@ let ({ machine = packed; id = id; _ } : Machine.placed) = (Machine.placed ((Mach
 let taken = (Machine.pushed_undefined packed (code : Bytecode.code).frame_size) in
 (Machine.with_slot (taken) (slot) (Heap.Reference (id)))
 end))) in
-let machine' = Rlist.fold_left (fun machine' entry ->
-begin
-let machine' = (match entry with
-| Bytecode.Fresh_box (slot) -> ((box_made (machine') (slot)))
-| Bytecode.Filled_box (slot) -> (begin
-let ({ machine = made; id = id; _ } : Machine.placed) = (Machine.placed (machine') (Heap.Variable ((Machine.slot_value (machine') (slot))))) in
-(Machine.with_slot (made) (slot) (Heap.Reference (id)))
-end)
-| Bytecode.Captured_box { slot = slot; capture = capture; _ } -> ((Machine.with_slot (machine') (slot) (Heap.Reference (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 823) *)
-(match (Rlist.get (boxes) (capture)) with Ok value -> value | Error _ -> (Crash.crash "Instructions.frame_filled: an environment holds every box its code captures"))))))) in
-machine'
-end) machine' ((code : Bytecode.code).entry) in
-machine'
+let entry = (code : Bytecode.code).entry in
+let filling = ref machine' in
+for index = 0 to Array.length entry - 1 do
+  let machine' = !filling in
+  filling :=
+    (match Array.unsafe_get entry index with
+     | Bytecode.Fresh_box slot -> box_made machine' slot
+     | Bytecode.Filled_box slot ->
+       let ({ machine = made; id; _ } : Machine.placed) = Machine.placed machine' (Heap.Variable (Machine.slot_value machine' slot)) in
+       Machine.with_slot made slot (Heap.Reference id)
+     | Bytecode.Captured_box { slot; capture; _ } ->
+       let box =
+         match Rlist.get boxes capture with
+         | Ok value -> value
+         | Error _ -> Crash.crash "Instructions.frame_filled: an environment holds every box its code captures"
+       in
+       Machine.with_slot machine' slot (Heap.Reference box))
+done;
+!filling
 end
 
 let closure_entered (program : Bytecode.program) (machine : Machine.machine) ~environment:(environment) ~calling:(calling) : Machine.machine =
