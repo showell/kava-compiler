@@ -15,8 +15,9 @@
 -- They are the same on every run and immune to load on the box, so one
 -- pair of runs at a small N decides a probe: a linear probe's words grow
 -- 4.0 times, and it fails above MAX_WORDS_RATIO_TENTHS / 10. A faster VM
--- changes the words an operation allocates, not their growth, so no N
--- needs retuning as the VM speeds up.
+-- changes the words an operation allocates, not their growth, so a
+-- words-only probe's N needs no retuning as the VM speeds up (a timed
+-- probe's may, once its CPU time at N falls under MIN_NET_MS).
 --
 -- Words miss a quadratic that only reads: a scan inside a builtin that
 -- allocates nothing a step (a text's length counted byte by byte, an
@@ -34,8 +35,10 @@
 -- run stops, naming the probe.
 --
 -- A known cliff (KNOWN_CLIFFS) is a shape the VM is quadratic on by
--- decision: its words ratio is printed, and it fails only when the ratio
--- drops to linear, so the list is updated rather than left stale.
+-- decision. It stays a cliff while either measure it is held by is above
+-- its bar (a timed cliff's CPU ratio is the median of TIMED_ROUNDS rounds
+-- once one round is at or under the bar), and it fails only when every
+-- measure is linear, so the list is updated rather than left stale.
 --
 -- One `ok` line a probe, then one summary line; nothing is written but a
 -- line of output. Every probe must exit 0, so a probe the VM refuses fails
@@ -47,7 +50,10 @@ const JS_VM = "_build/default/commands/js_vm.exe"
 const WANT = "measure: the VM's linear-time tripwires, run on purpose"
 const GC_STATS = {OCAMLRUNPARAM = "v=0x400"}
 -- A linear probe's words grow 4.0 times from N to 4N; a quadratic one's
--- about 16 (the known cliffs show 8.5 and 11.7 at their small N).
+-- about 16 (the known cliffs show 8.5 and 11.7 at their small N). The
+-- appends' 4.0 rests on Text_value growing a store by doubling: N to 4N is
+-- two doublings. Another growth factor moves their ratio (about 2.7 to 6
+-- at 1.5), and this bar with it.
 const MAX_WORDS_RATIO_TENTHS = 50
 const MAX_TIME_RATIO_TENTHS = 80
 const TIMED_ROUNDS = 3
@@ -79,10 +85,12 @@ const PROBES = {
   {file = "array_early_hit.js", n = 5000, timed = true},
 }
 
--- Each known cliff: its file under PROBES_DIR, its N, and why it stays.
+-- Each known cliff: its file under PROBES_DIR, its N, whether it is timed
+-- (object_dictionary's key scan allocates nothing, so its words could fall
+-- to linear while its time stays quadratic), and why it stays.
 const KNOWN_CLIFFS = {
-  {file = "append_with_temporary.js", n = 500, why = "a temporary off the accumulator takes its bytes: decided, ropes are the later option"},
-  {file = "object_dictionary.js", n = 500, why = "every property read and write scans the object's keys: decided, the key index waits for the speed work"},
+  {file = "append_with_temporary.js", n = 500, timed = false, why = "a temporary off the accumulator takes its bytes: decided, ropes are the later option"},
+  {file = "object_dictionary.js", n = 1000, timed = true, why = "every property read and write scans the object's keys: decided, the key index waits for the speed work"},
 }
 
 function median(values)
@@ -122,9 +130,10 @@ function round(probe, texts, empty, growth_bound)
 end
 
 -- A probe's measure: its words ratio from one round and, when [timed], its
--- time ratio (the median of TIMED_ROUNDS rounds once one round is above the
--- bar), in tenths.
-function measure(probe, empty, growth_bound, timed)
+-- time ratio, in tenths. The time ratio is the median of TIMED_ROUNDS rounds
+-- once one round looks wrong: above the bar for a linear probe, at or under
+-- it for a cliff ([is_cliff]).
+function measure(probe, empty, growth_bound, timed, is_cliff)
   local path = PROBES_DIR .. "/" .. probe.file
   local source = read(path)
   if not contains(source, "__N__") then fail(WHO .. ": " .. path .. " holds no __N__") end
@@ -133,7 +142,7 @@ function measure(probe, empty, growth_bound, timed)
   local m = {words_tenths = first.words_tenths, time_tenths = first.time_tenths, n_ms = first.n_ms, n4_ms = first.n4_ms, rounds = 1}
   if not timed then return m end
   if first.n_ms < MIN_NET_MS then fail(WHO .. ": " .. probe.file .. " takes " .. first.n_ms .. " ms at N = " .. probe.n .. ", under " .. MIN_NET_MS .. " ms: raise its N so it takes 50 to 140 ms") end
-  if first.time_tenths <= MAX_TIME_RATIO_TENTHS then return m end
+  if (first.time_tenths > MAX_TIME_RATIO_TENTHS) == is_cliff then return m end
   local ratios = {first.time_tenths}
   for k = 2, TIMED_ROUNDS do push(ratios, round(probe, texts, empty, growth_bound).time_tenths) end
   m.time_tenths = median(ratios)
@@ -150,7 +159,7 @@ function main()
   local empty = {cpu_ms = median(empty_cpus), words = empties[1].words}
   local failed = {}
   for probe in PROBES do
-    local m = measure(probe, empty, LINEAR_GROWTH_BOUND, probe.timed)
+    local m = measure(probe, empty, LINEAR_GROWTH_BOUND, probe.timed, false)
     local said = probe.file .. ": words grow " .. tenths(m.words_tenths) .. " times from N = " .. probe.n .. " to 4N"
     if probe.timed then said = said .. "; CPU " .. m.n_ms .. " ms to " .. m.n4_ms .. " ms, " .. tenths(m.time_tenths) .. " times" .. (m.rounds > 1 and (" (median of " .. m.rounds .. " rounds)") or "") end
     local bad = {}
@@ -164,9 +173,10 @@ function main()
     end
   end
   for cliff in KNOWN_CLIFFS do
-    local m = measure(cliff, empty, CLIFF_GROWTH_BOUND, false)
+    local m = measure(cliff, empty, CLIFF_GROWTH_BOUND, cliff.timed, true)
     local said = cliff.file .. ": words grow " .. tenths(m.words_tenths) .. " times from N = " .. cliff.n .. " to 4N"
-    if m.words_tenths > MAX_WORDS_RATIO_TENTHS then
+    if cliff.timed then said = said .. "; CPU " .. m.n_ms .. " ms to " .. m.n4_ms .. " ms, " .. tenths(m.time_tenths) .. " times" .. (m.rounds > 1 and (" (median of " .. m.rounds .. " rounds)") or "") end
+    if m.words_tenths > MAX_WORDS_RATIO_TENTHS or (cliff.timed and m.time_tenths > MAX_TIME_RATIO_TENTHS) then
       print("ok   known cliff " .. said .. " (" .. cliff.why .. ")")
     else
       print("FAIL known cliff " .. said .. ": linear now; move it to PROBES")
