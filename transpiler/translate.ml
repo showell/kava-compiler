@@ -1572,6 +1572,7 @@ let rec expression environment (e : expression) : string option =
     match checked_type environment e with
     | Some (Named ("U64" | "I64")) when is_past_62_bits raw -> refuse (Literal_past_62_bits raw)
     | Some (Named ("U8" | "U32" | "I32" | "U64" | "I64")) -> Some raw
+    | Some (Named "Dec") when is_past_62_bits raw -> refuse (Literal_past_62_bits raw)
     | Some (Named "Dec") ->
       (* A number Roc defaults to Dec is an int while every use is a whole
          literal, `+`, `-` or a comparison; any other use is refused there. *)

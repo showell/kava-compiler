@@ -73,7 +73,7 @@ let kind_text = function
   | Unread place -> "unread: " ^ place_text place
   | Untyped_literal -> "a literal with no checked type"
   | Literal_of_type t -> "a number literal of type " ^ Checked_type.to_string t
-  | Literal_past_62_bits raw -> "an integer literal of 2^62 or more, which OCaml's int reads wrongly: " ^ raw
+  | Literal_past_62_bits raw -> "an integer literal whose magnitude is 2^62 or more (its sign aside), which OCaml's int does not hold as written: " ^ raw
   | Character_escape -> "a character literal with an escape"
   | String_escape -> "a string with a \\u escape"
   | String_interpolation -> "string interpolation"

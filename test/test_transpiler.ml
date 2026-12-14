@@ -499,6 +499,13 @@ let () =
   check "a U64 literal past 2^64 is refused, not wrapped while read" (wide_refused "U64" "99999999999999999999999");
   check "underscores are digit separators: 2^62 written with them is refused" (wide_refused "U64" "4_611_686_018_427_387_904");
   check "near miss: 2^62 - 1 with them is kept" (narrow_kept "U64" "4_611_686_018_427_387_903");
+  check "an octal literal of 2^62 is refused" (wide_refused "U64" "0o400000000000000000000");
+  check "near miss: an octal literal of 2^62 - 1 is kept" (narrow_kept "U64" "0o377777777777777777777");
+  check "a Dec literal of 2^62 is refused, not wrapped as an int" (wide_refused "Dec" "4611686018427387904");
+  check "a Dec hex literal of 2^62 is refused" (wide_refused "Dec" "0x4000000000000000");
+  check "near miss: a Dec literal of 2^62 - 1 is kept, an int with its marker"
+    (let t = text_of ~types:[ (8, "Dec") ] (node ~line:8 (Integer "4611686018427387903")) in
+     contains_text t "dec-as-int" && contains_text t "4611686018427387903");
   check "a binary literal of 2^62 is refused" (wide_refused "U64" ("0b1" ^ String.make 62 '0'));
   check "near miss: a binary literal of 2^62 - 1 is kept" (narrow_kept "U64" ("0b" ^ String.make 62 '1'));
   check "an integer pattern of a U64 of 2^62 is refused"
