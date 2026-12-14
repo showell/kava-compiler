@@ -4,40 +4,29 @@
 --   shale gates.shale              the gates and the freshness line
 --   shale gates.shale coverage=1   and the coverage report too (about 6 s
 --                                  more; it fails the run only if it stops)
---   shale gates.shale roc_types=P  gate 4's transpile with another roc-types
---                                  (docs/GATES.md, "Another roc-types")
---   shale gates.shale source=P     gate 4's transpile from another
---                                  roc-js-interpreter checkout (a Roc lift
---                                  under review, before its merge)
 --
 -- Gate 1 builds (dune; warnings are errors in the dune flags, but for the
--- ones they turn off, which its line lists) and fails if any file under
--- vm/ names the Roc-shaped tree (`Roc_shaped`; the VM reads the hand Ast
--- alone since the cutover's S7), gate 2 runs dune test (the
--- support library's, the compiler's and the transpiler's tests) and the
--- name lint (scripts/name_lint.shale) and the names fixtures
--- (scripts/name_fixtures.shale) and the module order's test
--- (scripts/test_module_order.shale), gate 3
+-- ones they turn off, which its line lists), gate 2 runs dune test (the
+-- support library's, the compiler's, the middle's and the VM's tests) and
+-- the name lint (scripts/name_lint.shale) and the stack-safe lint
+-- (scripts/stack_safe_lint.shale), gate 3
 -- checks the oracles' digest, compares the port's resolved trees with every
 -- oracle within a time bound (the token and unresolved-tree oracles
--- retired), and the same trees converted to the Roc-shaped tree the
--- middle reads (checks/compare_roc_shaped_trees.ml), checks every input's tokens against its source, runs the
+-- retired), checks every input's tokens and tree against its source, runs the
 -- cut fuzz and the fault-text inventory (scripts/fault_texts.shale), and
 -- checks the middle layers' oracles (scripts/middle_oracles_gate.shale)
 -- and holds the hand reader's facts to the `kava-reader 1` oracles
 -- (checks/compare_reader.ml, READER) and its strip texts to the strip
--- oracles (checks/compare_reader_strips.ml, READER_STRIPS) and the transpiled
+-- oracles (checks/compare_reader_strips.ml, READER_STRIPS) and the hand
 -- ownership rules to the `kava-found 1` oracles (checks/compare_found.ml,
 -- FOUND); and checks the VM's oracles (scripts/vm_oracles_gate.shale,
 -- docs/VM.md) and holds the compiler's bytecode places to the `.places`
--- oracles (checks/compare_places.ml) and the transpiled values to the
--- `vm-numbers 1` oracles (checks/compare_numbers.ml) and the transpiled VM,
--- run by the hand drivers, to the `.out`, `.counts` (both schedules) and
--- `.log` oracles end to end (checks/compare_vm.ml);
--- gate 4 runs the transpiler again and requires generated/ byte
--- for byte (kava's middle and the VM are generated now; with none it says
--- so). Any failing stops the
--- run. The freshness line
+-- oracles (checks/compare_places.ml) and the VM's values to the
+-- `vm-numbers 1` oracles (checks/compare_numbers.ml) and the VM, run by
+-- its drivers, to the `.out`, `.counts` (both schedules) and `.log`
+-- oracles end to end (checks/compare_vm.ml), and runs the linear-time
+-- tripwires. Every line is hand-written OCaml since the middle's step 5
+-- deleted the transpiler and generated/. Any failing stops the run. The freshness line
 -- warns when the Roc parser has moved since the oracles were written, and
 -- never fails. The numbers line counts the sites where the port's numbers
 -- can diverge from Roc's (scripts/number_divergence.shale), and never fails.
@@ -50,8 +39,6 @@ const WHO = "gates.shale"
 const SOURCE = "repos:roc-js-interpreter"
 const MANIFEST = "oracles/front_end/MANIFEST"
 const COVERAGE = arg("coverage", false)
-const ROC_TYPES = arg("roc_types", "")
-const ROC_SOURCE = arg("source", "")
 -- Gate 3's end-to-end compare of the middle's written unit, U1+U2
 -- (checks/compare_reader_strips.ml): its summary line, held exactly. Every
 -- kind is a count of this port against these oracles, so a program that
@@ -81,23 +68,11 @@ const CUT_EVERY = 101
 -- the bound was set (0.55 s, dune exec included), so a change that makes
 -- the parse or the printer quadratic again fails here, not in a timing.
 const COMPARE_BOUND_MS = 6000
--- Gate 3's bound on the Roc-shaped tree compare (the converter's gate,
--- checks/compare_roc_shaped_trees.ml): about 5 times its time when the
--- bound was set (6 s). The generated printer it runs builds each tree's
--- text with a Str append a line, quadratic in a tree's lines, since the
--- transpiler declines a string builder for a field name another module's
--- record shares (KavaOwnershipTypes.Pass' `out`; docs/PLAN.md, "Run-wide
--- decisions"); the bound catches a converter gone quadratic on top.
-const ROC_SHAPED_COMPARE_BOUND_MS = 30000
--- Gate 4's scratch folder, one a checkout (named for its path, as
--- scripts/transpile.shale names its own), so two lanes running their gates
--- at once never write over each other's fresh run.
 -- Gate 3's bound on the VM's end-to-end compare (checks/compare_vm.ml):
 -- lane 5's acceptance, the minute, 4 to 7 times its time when the bound
 -- was set (8.8 s and 14.6 s, dune exec included, on a 2-core box), so a VM
 -- gone quadratic fails here.
 const VM_COMPARE_BOUND_MS = 60000
-const FRESH = "build:scratch/kava-transpile/" .. re_replace(real("."), "[^A-Za-z0-9]+", "-") .. "/fresh"
 
 function gate(name, argv)
   local r = run(argv, {timeout_ms = 300000, tail = 40})
@@ -211,10 +186,6 @@ end
 function oracle_gate()
   check_digest()
   compare_oracle("resolved trees", "checks/compare_resolved_trees.exe", COMPARE_BOUND_MS)
-  -- The converter to the Roc-shaped tree, the middle's view of the tree:
-  -- its every field and tag, printed by the generated AstLines, against
-  -- the same oracles (checks/compare_roc_shaped_trees.ml).
-  compare_oracle("Roc-shaped trees", "checks/compare_roc_shaped_trees.exe", ROC_SHAPED_COMPARE_BOUND_MS)
   local r = run({"dune", "exec", "--root", ".", "--no-build", "checks/check_token_invariants.exe", "--", "oracles/front_end/inputs"}, {timeout_ms = 120000, tail = 10})
   local m = re_find(r.out, "token invariants: [^\n]*")
   if r.code ~= 0 or m == nil then
@@ -241,41 +212,6 @@ function oracle_gate()
   return nil
 end
 
--- Gate 4: the transpiler run again into FRESH must give
--- generated/ byte for byte, file for file.
-function fresh()
-  -- No generated module needs no Roc checkout: say so first.
-  local committed = sort(glob("generated/*.ml"))
-  if #committed == 0 then
-    print("--   4 generated code is fresh: no module is generated now (every layer is cut over to front_end/)")
-    return nil
-  end
-  if not exists(SOURCE .. "/roc-version") then
-    print("skip 4 generated code is fresh: no roc-js-interpreter checkout at " .. SOURCE)
-    return nil
-  end
-  if is_dir(FRESH) then remove_tree(FRESH) end
-  mkdir(FRESH)
-  local argv = {"shale", "scripts/transpile.shale", "out=" .. FRESH}
-  if ROC_TYPES ~= "" then push(argv, "roc_types=" .. ROC_TYPES) end
-  if ROC_SOURCE ~= "" then push(argv, "source=" .. ROC_SOURCE) end
-  local r = run(argv, {timeout_ms = 120000, tail = 40})
-  if r.code ~= 0 then
-    print(r.out)
-    fail(WHO .. ": 4 generated code is fresh: the transpiler failed")
-  end
-  local again = sort(glob(FRESH .. "/*.ml"))
-  if #committed ~= #again then fail(WHO .. ": 4 generated code is fresh: " .. #committed .. " files in generated/, " .. #again .. " written again") end
-  for p in committed do
-    local other = FRESH .. "/" .. basename(p)
-    if not exists(other) or read(other) ~= read(p) then
-      fail(WHO .. ": 4 generated code is fresh: " .. p .. " differs from what the transpiler writes now (a hand edit, or stale after a transpiler change)")
-    end
-  end
-  print("ok   4 generated code is fresh (" .. #committed .. " files, " .. r.ms .. " ms)")
-  return nil
-end
-
 -- Gate 3's compare of U2: the hand reader's facts against the
 -- `kava-reader 1` oracles (READER).
 function reader()
@@ -292,7 +228,7 @@ function reader()
   return nil
 end
 
--- Gate 3's compare of U3: the transpiled ownership rules' `kava-found 1`
+-- Gate 3's compare of U3: the hand ownership rules' `kava-found 1`
 -- lines against the oracles (FOUND).
 function found()
   -- The steps' order from their one home (scripts/found_format.shale).
@@ -334,7 +270,7 @@ end
 
 -- Gate 3's compare of the VM's V1 against `vm-numbers 1`
 -- (checks/compare_numbers.ml, docs/VM.md lane 3): every line of
--- oracles/vm/numbers/ made again by the transpiled ValueRules and the
+-- oracles/vm/numbers/ made again by the VM's value rules and the
 -- library's F64; every one must match, and they must be as many as the
 -- numbers MANIFEST's lines. About 0.4 s.
 function numbers()
@@ -356,7 +292,7 @@ function numbers()
 end
 
 -- Gate 3's end-to-end compare of the VM (checks/compare_vm.ml, docs/VM.md
--- lane 5): the transpiled VM run by the hand drivers' bodies
+-- lane 5): the VM run by the drivers' bodies
 -- (commands/vm_commands.ml, JsVm.roc's and JsCanvas.roc's) against every
 -- console input's `.out`, `.counts` and `.every.counts` and every canvas
 -- input's `.log`; each kind N of N, as many as oracles/vm/MANIFEST counts,
@@ -392,7 +328,7 @@ function vm_end_to_end()
   return nil
 end
 
--- Gate 3's end-to-end compare of the middle's written unit: the transpiled
+-- Gate 3's end-to-end compare of the middle's written unit: the hand
 -- reader's strip texts and refusals against kava's (READER_STRIPS).
 function reader_strips()
   local r = run({"dune", "exec", "--root", ".", "--no-build", "checks/compare_reader_strips.exe", "--", "oracles/middle/programs"}, {timeout_ms = 120000, tail = 40})
@@ -430,22 +366,10 @@ function warnings_off()
   return join(parts, "; ")
 end
 
--- Gate 1's check that the VM reads the hand Ast alone: no file under vm/
--- names `Roc_shaped` (the cutover's S7; vm/dune no longer lists `port`).
-function vm_reads_hand_ast_alone()
-  local found = grep_tree("vm", "Roc_shaped")
-  if #found.hits > 0 then
-    for h in found.hits do print(h.path .. ":" .. h.line .. ": " .. h.text) end
-    fail(WHO .. ": 1 vm reads the hand Ast alone: the lines above, under vm/, name Roc_shaped")
-  end
-  print("ok   1 vm reads the hand Ast alone: no file under vm/ names Roc_shaped (" .. found.files .. " files read)")
-end
-
 function main()
   gate("1 build", {"dune", "build"})
-  vm_reads_hand_ast_alone()
   print("--   1 warnings off: " .. warnings_off())
-  gate("2 tests (dune test: support library, compiler, transpiler, the Roc-shaped bridge)", {"dune", "test", "--force"})
+  gate("2 tests (dune test: support library, compiler, middle, VM)", {"dune", "test", "--force"})
   -- The name lint (scripts/name_lint.shale): a gate, fast; its header
   -- says exactly what it reads and what it leaves out.
   local names = run({"shale", "scripts/name_lint.shale"}, {timeout_ms = 60000, tail = 40})
@@ -469,29 +393,6 @@ function main()
     fail(WHO .. ": 2 stack-safe lint failed")
   end
   print("ok   2 " .. sub(stack_line.text, 6))
-  -- The names fixtures (scripts/name_fixtures.shale): the emitted OCaml's
-  -- one capture guard, held to its pinned outcomes; needs no Roc tool.
-  local fixtures = run({"shale", "scripts/name_fixtures.shale"}, {timeout_ms = 300000, tail = 200})
-  local fixtures_line = re_find(fixtures.out, "names fixtures: [^\n]*")
-  if fixtures.ended ~= "exit" or fixtures.code ~= 0 or fixtures_line == nil then
-    print(fixtures.out)
-    fail(WHO .. ": 2 names fixtures failed")
-  end
-  print("ok   2 " .. fixtures_line.text .. " (" .. fixtures.ms .. " ms)")
-  -- The transpile's canonical module order (scripts/module_order.shale),
-  -- held by scripts/test_module_order.shale; needs no Roc tool.
-  local order = run({"shale", "scripts/test_module_order.shale"}, {timeout_ms = 30000, tail = 20})
-  local order_line = re_find(order.out, "module order: [^\n]*")
-  if order.ended ~= "exit" or order.code ~= 0 or order_line == nil then
-    print(order.out)
-    fail(WHO .. ": 2 module order failed")
-  end
-  print("ok   2 " .. order_line.text)
-  -- The Can check's line (transpiler/checks/check_names.ml): the fixtures are built by
-  -- hand, so it says the check was skipped, and why; it must be said.
-  local can_line = re_find(fixtures.out, "can check: [^\n]*")
-  if can_line == nil then print(fixtures.out) fail(WHO .. ": 2 the names fixtures' run says nothing of the Can check") end
-  print("--   2 " .. can_line.text)
   oracle_gate()
   -- The fault-text inventory (scripts/fault_texts.shale): every fault text
   -- front_end/ declares has an oracle, or an excuse it names; a stop fails.
@@ -553,7 +454,6 @@ function main()
     fail(WHO .. ": 3 linear-time tripwires printed no ok line")
   end
   print(join(trip_said, "\n") .. " (" .. trip.ms .. " ms in all)")
-  fresh()
   freshness()
   -- The number divergence report's one line (docs/GATES.md): never fails.
   local numbers = run({"shale", "scripts/number_divergence.shale", "summary=1"}, {timeout_ms = 60000, tail = 3, not_re = "^── "})
