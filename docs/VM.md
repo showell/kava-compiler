@@ -602,6 +602,50 @@ change; port against one pinned commit per unit, as the middle does.
    (12-08, before the V3 to V5 lifts) took 109 ms and 486 ms, so against
    the release build the OCaml VM is likely about 1.6x behind on calls and
    even on loops.
+   *The report (CPU, median of 3).* The fair fight is js-vm's release
+   build, and the cache's newest is stale: dbb25ca20d18c01d, built 12-08.
+   js/roc's commits since then (8900b4ee, 50722b59, 6f8c457c, fe3f57b8 and
+   the kava lanes' 028dafbd, e9f2616a, ac3c08ad, ad39db39) touch Compile's
+   `indexOfFrom` and number literals' spelling, a Machine annotation, a
+   Vm comment, Object.keys of arrays, StringRules, Canvas and the parse's
+   printers: none is on the path fib.js or loops.js runs, so the stale
+   build stands for this js/roc on them.
+
+   | program | OCaml js_vm | Roc js-vm release (12-08, stale) | ours against it |
+   |---|---|---|---|
+   | js/bench/fib.js (fib(22)) | 172 ms | 109 ms | 1.6x slower |
+   | js/bench/loops.js | 469 ms | 486 ms | even |
+
+   Not a fair fight, the dev build (fe3f57b8): fib.js 1004 ms (5.8x ours),
+   loops.js 3924 ms (8.3x ours).
+   js/probes' string append (`s += "x"` N times, N stated; time alone,
+   since Shale's `run` reports no memory): OCaml 91, 314 and 1370 ms at N =
+   20,000, 40,000 and 80,000, four times the time for twice the N, the
+   quadratic; the stale release build 31, 57 and 122 ms, linear.
+
+   *Improvements after the cutover, ranked by the evidence:*
+   1. **The string append** (the probe: 11x behind at N = 80,000 and
+      growing with N). The builder rule as the transpiler has it takes Str
+      record fields only; this Str is Heap.value's `Text` payload, held in
+      the stack's Rlist, which 68 sites in 9 generated modules build or
+      read (and Rbuilder refuses polymorphic `=`). A design choice, below.
+   2. **Calls** (fib.js, 1.6x behind). Per call, generated/instructions.ml
+      `closure_entered` (779) copies the 19-field Machine.machine record
+      three times (Machine.stepped, the frame's entry, frame_filled's
+      pushes), writes the frame by `frames_with` (769, an Rlist.set or
+      append, O(log n)), and `frame_filled` (717) pushes Undefined into
+      each frame slot one Machine.pushed at a time (730, each a record copy
+      and an Rlist.set or append), then walks the code's box entries;
+      `returned` (809) reads the frame (Rlist.get), writes the result
+      (Machine.with_result, an Rlist.set) and copies the record again.
+      Roc writes each in place. Lean: the stack and frames as mutable
+      arrays owned by the machine, and a frame's slots filled in one blit.
+   3. **Every instruction's record copy.** loops.js is even with Roc, but
+      each step still allocates a 19-field record (`{ machine with pc }`);
+      a mutable machine would drop it.
+   4. **The 400-callback limit** (`Vm.max_callback_depth`, choice 7): no
+      measurement here reaches it; it exists for the Roc dev build's stack
+      and an OCaml VM need not keep it.
 7. **The cutover** of V1 to V6, as the front end's layers were cut over,
    and the bytecode oracle retires once the end-to-end compare holds
    everything it held. The VM now comes before the middle, so the cutover
