@@ -19,7 +19,8 @@ val of_text : string -> (t, Lexer.fault) result
 (* How many tokens there are, End included. *)
 val count : t -> int
 
-(* The first token's index, the one after [index], and [n] after it. *)
+(* The first token's index, the one after [index], and [n] after it ([n]
+   negative is kava's bug: Invalid_argument). *)
 val first : index
 val next : index -> index
 val plus : index -> int -> index

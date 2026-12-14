@@ -15,5 +15,10 @@ val i32_range : bounds
    double holds exactly with both neighbours. *)
 val safe_integer_range : bounds
 
+(* 2^64 as a double: the bound, exclusive, under which the Roc spells a whole
+   number in all its digits (KavaTypingSyntax.number_text's limit,
+   18446744073709551615.0, rounds to it). *)
+val u64_bound_as_float : float
+
 (* An integer type's range. *)
 val range : integer_type -> bounds

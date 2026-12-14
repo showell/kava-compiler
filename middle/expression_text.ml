@@ -2,7 +2,9 @@
 
 (* Roc's F64.to_str: the shortest digits that read back (Number_text's, the
    one home of those), plain when the point falls 16 places in or 3 out at
-   most, else in exponent form; `nan`, `inf` and `-inf`. *)
+   most, else in exponent form; `nan`, `inf` and `-inf`. It is not
+   Number_text.number_text, which lays the digits out as JavaScript does
+   (`1e+21`, `NaN`), and the Roc's messages spell numbers this way. *)
 let roc_float_text value =
   if Float.is_nan value then "nan"
   else if value = Float.infinity then "inf"
@@ -22,11 +24,8 @@ let roc_float_text value =
     in
     sign ^ body
 
-(* 2^64, as the Roc's limit (18446744073709551615.0) rounds to. *)
-let whole_limit = 18446744073709551616.0
-
 let rec number_text value =
-  let is_whole : bool = Float.trunc value = value && value > -.whole_limit && value < whole_limit in
+  let is_whole : bool = Float.trunc value = value && value > -.Kava_integers.u64_bound_as_float && value < Kava_integers.u64_bound_as_float in
   if not is_whole then roc_float_text value
   else if value < 0.0 then "-" ^ number_text (-.value)
   else (* every digit of a whole double; -0 prints as 0, as the Roc's U64 does *)

@@ -24,12 +24,13 @@
 
 ; The hand-written middle's unit tests (middle/): its own stanza, since the
 ; generated middle's modules (port) share its names. The corpus programs are
-; the oracle of Tokens.past_closing at every token; one checked build holds
-; Check_texts.helpers.
+; the oracle of Tokens.past_closing at every token; two checked builds hold
+; Check_texts.helpers and a record's check.
 (test
  (name test_middle)
  (modules test_middle)
- (deps (glob_files_rec ../oracles/middle/programs/*.kava) ../oracles/middle/programs/found-extra/reader-escapes.kava.checked.js)
+ (deps (glob_files_rec ../oracles/middle/programs/*.kava) ../oracles/middle/programs/found-extra/reader-escapes.kava.checked.js
+  ../oracles/middle/programs/benchmark_kava_programs/city.kava.checked.js)
  (libraries compiler middle)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 

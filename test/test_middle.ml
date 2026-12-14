@@ -345,6 +345,57 @@ let () =
       (18446744073709551616., "1.8446744073709552e19"); (1e21, "1e21"); (123456789012345680000., "1.2345678901234568e20");
       (-2.5, "-2.5"); (-3., "-3"); (Float.infinity, "inf"); (Float.nan, "nan") ]
 
+(* ---- The cold review's holes: each case was seen to catch its planted fault ---- *)
+
+let () =
+  (* A record holding arrays, inside a record's check at depth 1: its
+     fields' checks stay at the record's depth. Held against the Roc's own
+     bytes, city.kava.checked.js:433. *)
+  let open Kava_types in
+  let resident =
+    Record
+      [ ("id", Whole Kava_integers.I64); ("name", Text); ("district", Text); ("age", Whole Kava_integers.I32); ("house", Whole Kava_integers.I32);
+        ("job", Text) ]
+  in
+  let day = Record [ ("sums", Array_of (Whole Kava_integers.I32)); ("residents", Array_of resident) ] in
+  let line_433 = List.nth (String.split_on_char '\n' (read_file "../oracles/middle/programs/benchmark_kava_programs/city.kava.checked.js")) 432 in
+  let guarded = "if (!(" ^ Kava_types.check_text day "result" ^ ")) $kava_fail(" in
+  let rec holds at = at + String.length guarded <= String.length line_433 && (String.sub line_433 at (String.length guarded) = guarded || holds (at + 1)) in
+  check "a record holding arrays checks its fields at its own depth, as city.kava.checked.js:433" (holds 0);
+  same_text "a record holding an array" (Kava_types.check_text (Record [ ("a", Array_of Number) ]) "r")
+    "($kava_is_record(r, [\"a\"]) && (Array.isArray(r.a) && r.a.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))"
+
+let () =
+  (* The Roc's spellings, KavaTypingSyntax.roc:138 and :175: a conditional's
+     branches are parenthesized parts; a member target's object is not. *)
+  same_text "spelling a ? (b ? c : d) : e" (expression_text "a ? (b ? c : d) : e;") "a ? (b ? c : d) : e";
+  same_text "spelling (a+b).k = 1, its target's object bare as the Roc's" (expression_text "(a+b).k = 1;") "a + b.k = 1"
+
+let () =
+  (* No oracle runs test mode, so these are the Roc's own text,
+     KavaChecks.roc:376-377 and :386-411, copied here. *)
+  same_text "test mode's call after the program" Check_texts.expects_reported "$kava_expects_reported();\n";
+  same_text "test mode's functions" Check_texts.expect_helpers
+    (String.concat "\n"
+       [ "function $kava_expect(place, text, check) {"; "  let held = false;"; "  let threw = \"\";"; "  try {"; "    held = check() === true;";
+         "  } catch (e) {"; "    const said = e instanceof Error ? e.message : String(e);"; "    threw = \" (it threw: \" + said + \")\";"; "  }";
+         "  if (!held) {"; "    const failure = \"expect failed (\" + place + \"): \" + text + threw;";
+         "    ($kava_expect.failures ??= []).push(failure);"; "  }"; "}"; "function $kava_expects_reported() {";
+         "  const failures = $kava_expect.failures ?? [];"; "  for (const failure of failures) console.log(failure);";
+         "  if (failures.length > 0) process.exit(1);"; "}"; "" ])
+
+let () =
+  (* The unreachable states fail loud. *)
+  check "a span that stops before it starts is refused"
+    (match Edits.replacement (span 3 2) "x" with _ -> false | exception Invalid_argument _ -> true);
+  check "near miss: an empty span is an insertion" (match Edits.replacement (span 3 3) "x" with Edits.Insert _ -> true | _ -> false);
+  check "an index never moves back" (match Tokens.plus (at 3) (-1) with _ -> false | exception Invalid_argument _ -> true);
+  check "near miss: plus 0 stays" ((Tokens.plus (at 3) 0 :> int) = 3);
+  check "2^64's home, exclusive: under it a whole number in all its digits"
+    (Kava_integers.u64_bound_as_float = 18446744073709551616.0
+    && Expression_text.number_text 18446744073709549568.0 = "18446744073709549568"
+    && Expression_text.number_text Kava_integers.u64_bound_as_float = "1.8446744073709552e19")
+
 let () =
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

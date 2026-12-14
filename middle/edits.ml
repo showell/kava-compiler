@@ -8,7 +8,10 @@ type edit =
 
 let insertion at text = Insert { at; text }
 
-let replacement span text = if span.stop > span.start then Replace { span; text } else Insert { at = span.start; text }
+let replacement span text =
+  if span.stop < span.start then invalid_arg (Printf.sprintf "Edits.replacement: a span that stops (%d) before it starts (%d)" span.stop span.start)
+  else if span.stop > span.start then Replace { span; text }
+  else Insert { at = span.start; text }
 
 let cut span = replacement span ""
 
