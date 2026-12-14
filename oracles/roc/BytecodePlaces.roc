@@ -9,8 +9,12 @@
 #   <pc>  <Tag> <line>:<column>
 #   frame Slot <n> | frame Boxed <n> | frame none
 #
-# An instruction without a place is left out; `MakeClosure`'s place is its
-# function's. Run by BytecodeDump.roc's `places` mode; the port's own
+# Each instruction's OWN place is printed (`MakeClosure`'s is its
+# function's), and an instruction without one is left out. Places nested in
+# an instruction's payload are NOT printed: Construct's callee, IterStart's
+# and AppendSpread's source, the `Written(expression)` origins
+# (DestructureItems, CheckDestructurable) and CheckDestructurable's property
+# patterns; those trees' places are unheld here. Run by BytecodeDump.roc's `places` mode; the port's own
 # printer (checks/bytecode_places.ml) is written by hand, and
 # checks/compare_places.ml holds it to the `.places` and `.canvas-places`
 # oracles this writes (scripts/refresh_vm_oracles.shale).

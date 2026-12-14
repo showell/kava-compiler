@@ -1,8 +1,11 @@
 (* Hand-written, not generated. The places the compiler's bytecode carries,
    printed as oracles/roc/BytecodePlaces.roc prints them, for the places
    compare (checks/compare_places.ml): each code's form, its declarations'
-   places, the place of every instruction that carries one (MakeClosure's is
-   its function's), then the program's frame:
+   places, each instruction's OWN place where it carries one (MakeClosure's
+   is its function's), then the program's frame. Places nested in a
+   payload are NOT printed: Construct's callee, Iter_start's and
+   Append_spread's source, the `Written expr` origins (Destructure_items,
+   Check_destructurable) and Check_destructurable's property patterns:
 
      code <n>[ (main)]: form <Ordinary|MakesInstances|Method>
      declaration <slot> <line>:<column>
