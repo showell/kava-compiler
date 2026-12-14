@@ -48,3 +48,11 @@
  (modules test_compile_growth)
  (libraries roc compiler vm)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
+
+; The VM's string value (vm/text_value.ml): its rules, each beside a near
+; miss, and a random walk of appends held to model strings.
+(test
+ (name test_text_value)
+ (modules test_text_value)
+ (libraries roc vm)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
