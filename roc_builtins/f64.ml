@@ -108,18 +108,62 @@ let shortest x =
      miss while a neighbour reads back (2^-24 is 5.960464477539063e-8). Each
      is an integer mantissa times 10 to a scale. The mantissa is an Int64:
      17 digits pass a 31- or 32-bit int (wasm_of_ocaml, js_of_ocaml). *)
-  let reads_back (mantissa, scale) =
-    mantissa > 0L && float_of_string (Printf.sprintf "%Lde%d" mantissa scale) = x
+  let reads_back mantissa scale =
+    mantissa > 0L && float_of_string (Int64.to_string mantissa ^ "e" ^ string_of_int scale) = x
   in
-  let rec try_precision p =
+  (* The correctly rounded p-digit decimal as printf writes it: p digits,
+     or 10^(p-1) a scale up when the rounding carries into a new digit. *)
+  let printed p =
     let text = Printf.sprintf "%.*e" (p - 1) x in
     let at_e = String.index text 'e' in
     let mantissa = Int64.of_string (String.concat "" (String.split_on_char '.' (String.sub text 0 at_e))) in
-    let scale = int_of_string (String.sub text (at_e + 1) (String.length text - at_e - 1)) - (p - 1) in
-    let candidates = [ (mantissa, scale); (Int64.pred mantissa, scale); (Int64.succ mantissa, scale) ] in
-    match List.find_opt reads_back candidates with
-    | Some found -> found
-    | None -> if p < 17 then try_precision (p + 1) else (mantissa, scale)
+    (mantissa, int_of_string (String.sub text (at_e + 1) (String.length text - at_e - 1)) - (p - 1))
+  in
+  (* x printed once to 17 digits, the one Printf on the common path; each
+     shorter p rounds those digits instead. Their rounding is x's own (they
+     are within half a unit of the 17th digit of x) except when the dropped
+     digits are exactly 5 then zeros: x may lie on either side of that tie,
+     or on it, so printed answers there. *)
+  let digits17, scale17 = printed 17 in
+  (* 10^0 to 10^18, made once per call; a read is free. *)
+  let powers = Array.make 19 1L in
+  for n = 1 to 18 do powers.(n) <- Int64.mul 10L powers.(n - 1) done;
+  let power_of_ten n = powers.(n) in
+  let rounded p =
+    if p = 17 then (digits17, scale17)
+    else
+      let unit = power_of_ten (17 - p) in
+      let head = Int64.div digits17 unit in
+      let rest = Int64.rem digits17 unit in
+      let half = Int64.div unit 2L in
+      let scale = scale17 + (17 - p) in
+      if Int64.equal rest half then printed p
+      else if Int64.compare rest half < 0 then (head, scale)
+      else if Int64.equal (Int64.succ head) (power_of_ten p) then (power_of_ten (p - 1), scale + 1)
+      else (Int64.succ head, scale)
+  in
+  (* A candidate more than 100 units of the 17th digit from those digits
+     cannot read back, so strtod runs only near x: for a normal x every
+     double beside it is within 23 units (an ulp is at most 2^-52 of the
+     next power of ten), and the digits are within half a unit of x. A
+     subnormal's ulp can be x itself, so each of its candidates is read
+     back. *)
+  let is_normal = x >= Float.min_float in
+  let is_near mantissa scale =
+    (not is_normal)
+    ||
+    let shift = scale - scale17 in
+    shift >= 0 && shift <= 18
+    && Int64.compare (Int64.abs (Int64.sub (Int64.mul mantissa (power_of_ten shift)) digits17)) 100L <= 0
+  in
+  let found mantissa scale = is_near mantissa scale && reads_back mantissa scale in
+  let rec try_precision p =
+    let mantissa, scale = rounded p in
+    if found mantissa scale then (mantissa, scale)
+    else if found (Int64.pred mantissa) scale then (Int64.pred mantissa, scale)
+    else if found (Int64.succ mantissa) scale then (Int64.succ mantissa, scale)
+    else if p < 17 then try_precision (p + 1)
+    else (mantissa, scale)
   in
   let mantissa, scale = try_precision 1 in
   let digits = Int64.to_string mantissa in

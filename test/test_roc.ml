@@ -28,6 +28,59 @@ let items t =
 
 let ints n = List.init n (fun i -> i)
 
+(* F64.shortest as first ported (a Printf per precision from 1, each with
+   up to three Printf-made read-backs): the reference the rounding rewrite
+   must match on every double. *)
+let reference_shortest x =
+  let reads_back (mantissa, scale) =
+    mantissa > 0L && float_of_string (Printf.sprintf "%Lde%d" mantissa scale) = x
+  in
+  let rec try_precision p =
+    let text = Printf.sprintf "%.*e" (p - 1) x in
+    let at_e = String.index text 'e' in
+    let mantissa = Int64.of_string (String.concat "" (String.split_on_char '.' (String.sub text 0 at_e))) in
+    let scale = int_of_string (String.sub text (at_e + 1) (String.length text - at_e - 1)) - (p - 1) in
+    let candidates = [ (mantissa, scale); (Int64.pred mantissa, scale); (Int64.succ mantissa, scale) ] in
+    match List.find_opt reads_back candidates with
+    | Some found -> found
+    | None -> if p < 17 then try_precision (p + 1) else (mantissa, scale)
+  in
+  let mantissa, scale = try_precision 1 in
+  let digits = Int64.to_string mantissa in
+  let rec trimmed n = if n > 1 && digits.[n - 1] = '0' then trimmed (n - 1) else n in
+  let count = String.length digits in
+  (String.sub digits 0 (trimmed count), scale + count - 1)
+
+(* The doubles F64.shortest is held to the reference on, by class: each a
+   name and its values (positive, finite, not 0; signs and zeros are
+   F64.to_str's, checked apart). A fixed seed, so a failure repeats. *)
+let shortest_cases () =
+  let state = Random.State.make [| 20261214 |] in
+  let positive x = Float.abs x in
+  let usable x = Float.is_finite x && x <> 0.0 in
+  let make n f = List.filter usable (List.init n (fun i -> positive (f i))) in
+  let random_bits () = Int64.logor (Int64.shift_left (Int64.of_int (Random.State.bits state)) 34)
+      (Int64.logor (Int64.shift_left (Int64.of_int (Random.State.bits state)) 4) (Int64.of_int (Random.State.int state 16))) in
+  let subnormal () = Int64.float_of_bits (Int64.add 1L (Random.State.int64 state 0xFFFFFFFFFFFFFL)) in
+  let edges =
+    let around x = [ x; Float.succ x; Float.pred x ] in
+    List.filter usable
+      (List.concat_map around [ max_float; Float.min_float; Float.pred Float.min_float; 5e-324; Float.succ 5e-324; 1.0; 0x1p53; 0x1p52 ]
+       @ List.concat_map (fun e -> around (Float.ldexp 1.0 e)) (List.init 2098 (fun i -> i - 1074)))
+  in
+  [ ("random bit patterns", make 50000 (fun _ -> Int64.float_of_bits (random_bits ())));
+    ("subnormals", make 10000 (fun _ -> subnormal ()));
+    ("the ends of each range and every power of two, with neighbours", edges);
+    ("random decimals", make 20000 (fun _ ->
+         float_of_string (Printf.sprintf "%de%d" (1 + Random.State.int state 99999999) (Random.State.int state 40 - 25))));
+    ("integers near 2^53", make 6000 (fun i -> if i < 3000 then 0x1p53 +. float_of_int (i - 1500) else 0x1p52 +. float_of_int (i - 4500)));
+    ("ties: the dropped digits exactly 5 then zeros", make 20000 (fun i ->
+         let odd = 2 * Random.State.int state 50000 + 1 in
+         let shift = 1 + (i mod 60) in
+         Float.ldexp (float_of_int odd) (-shift)));
+    ("ties scaled by powers of ten", make 5000 (fun _ ->
+         float_of_string (Printf.sprintf "%d5e%d" (Random.State.int state 999999) (Random.State.int state 30 - 15)))) ]
+
 let rlist_tests () =
   let eq = Int.equal in
   (* Sizes around each boundary of the trie: the tail, one level, two. *)
@@ -571,5 +624,17 @@ let () =
   (* F64.to_str's mantissa past 31 bits (an Int64): 17 digits. *)
   check "F64.to_str of 0.1 + 0.2 (17 digits)" (F64.to_str (0.1 +. 0.2) = "0.30000000000000004");
   check "F64.to_str of 2^53 + 2 and of 1/3" (F64.to_str 9007199254740994.0 = "9007199254740994" && F64.to_str (1.0 /. 3.0) = "0.3333333333333333");
+  (* F64.shortest, rounding one 17-digit print, against the first port's
+     Printf per precision, class by class. *)
+  let compared = ref 0 in
+  List.iter
+    (fun (name, values) ->
+      let missed = List.filter (fun x -> incr compared; F64.shortest x <> reference_shortest x) values in
+      let first = match missed with x :: _ -> Printf.sprintf " (first %h)" x | [] -> "" in
+      check (Printf.sprintf "F64.shortest matches the reference on %s: %d of %d missed%s" name (List.length missed) (List.length values) first)
+        (missed = []))
+    (shortest_cases ());
+  check (Printf.sprintf "F64.shortest compared on at least 100000 doubles (%d)" !compared) (!compared >= 100000);
+  check "F64.to_str of the zeros" (F64.to_str 0.0 = "0" && F64.to_str (-0.0) = "-0" && F64.to_str (-1.5) = "-1.5");
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1
