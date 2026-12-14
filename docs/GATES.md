@@ -120,12 +120,12 @@ included: `Lexer.spanned_tokens`, the tokens the middle reads, gives what
 byte (planted: one span started a byte late, failed naming the token) and
 ending at its `end_offset`; and each token's `end_offset` is the byte past
 its spelling as the source shows it, found from the text, not the lexer
-(docs/READ.md, F6; planted: a `(`'s
+(docs/MIDDLE_TYPES.md, F6; planted: a `(`'s
 `end_offset` one byte too far, failed naming the token and both bytes).
 Then **the tree invariants**, which need no oracle either
 (`checks/check_tree_invariants.exe`, its header states each rule): every
 input under `oracles/front_end/inputs` the parser accepts must hold the facts the
-front end adds for the middle (docs/READ.md, "The front-end changes").
+front end adds for the middle (docs/MIDDLE_TYPES.md, "The front-end changes").
 F2: its functions' numbers are distinct and run 0 to n-1 (planted: a
 class's maker given the default constructor's number failed it at
 extra/class-method-name-missing-near-miss.js), and a function inside

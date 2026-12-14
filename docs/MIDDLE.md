@@ -11,7 +11,7 @@ from the resolved tree to what a backend reads. It writes no port code.
 **The method: the middle is written by hand, types first** (the
 director's call of 2026-12-11/12, which supersedes the transpile method
 for the middle). The types of what the middle gives a backend, and the
-front-end changes they need, are designed first: docs/READ.md holds that
+front-end changes they need, are designed first: docs/MIDDLE_TYPES.md holds that
 design, each core decision marked frozen or provisional. Each layer is
 then written by hand in OCaml against those types. The Roc stays the
 oracle: each layer's output is checked against its Roc oracle (section 3)
@@ -580,7 +580,7 @@ the top of this doc says; kept for the reasons each unit's size gives):
 
 The order of units and the oracle that holds each still stand. The
 transpiler steps (2, and "transpile" in the units' rows above) are
-superseded: each unit is written by hand, after docs/READ.md's types.
+superseded: each unit is written by hand, after docs/MIDDLE_TYPES.md's types.
 
 1. **The end-to-end oracle** (no transpiler work): `scripts/refresh_middle_oracles.shale`
    writes kava's `strip` and `checked` outputs, or the refusal, for the

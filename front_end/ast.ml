@@ -15,7 +15,7 @@ type fixity = Prefix | Postfix
 type form = Ordinary | Makes_instances | Method
 
 (* A function's number, unique in its program's parse: the parser's
-   next_number when the function was finished (docs/READ.md, F2). *)
+   next_number when the function was finished (docs/MIDDLE_TYPES.md, F2). *)
 type function_number = int
 
 type slot = Unresolved | Local of { hops : int; index : int } | Global of int | Undeclared
@@ -31,7 +31,7 @@ type unary_operator = Not | Negate | Plus | Type_of | Bit_not
 
 (* An Assign's and an Update's [position] is the node's own: an Assign's
    and a postfix Update's at its target's first token, a prefix Update's at
-   its operator. [operator_position] is its operator's (docs/READ.md, F3),
+   its operator. [operator_position] is its operator's (docs/MIDDLE_TYPES.md, F3),
    so for a prefix Update the two are equal. *)
 type expression = Number of float * Lexer.spelling | Text of Rstr.t | Template of Rstr.t list * expression list * Lexer.source_position list | Boolean of bool | Null | Undefined | Name of Rstr.t * slot * Lexer.source_position | Array_lit of element list * Lexer.source_position | Object_lit of object_part list | Unary of unary_operator * expression * Lexer.source_position | Binary of binary_operator * expression * expression * Lexer.source_position | Logical of logical_operator * expression * expression | Conditional of expression * expression * expression | Assign of { target : target; operator : assignment_operator; value : expression; position : Lexer.source_position; operator_position : Lexer.source_position } | Update of { target : target; step : step; fixity : fixity; position : Lexer.source_position; operator_position : Lexer.source_position } | Member of expression * Rstr.t * Lexer.source_position | Index of expression * expression * Lexer.source_position | Call of expression * element list * Lexer.source_position | Optional_member of expression * Rstr.t * Lexer.source_position | Optional_index of expression * expression * Lexer.source_position | Optional_call of expression * element list * Lexer.source_position | Chain of expression | Function of function_definition | Destructure of pattern * expression * Lexer.source_position | New of expression * element list * Lexer.source_position | Instance of Rstr.t list * expression | Instance_of of expression * expression * Rstr.t * Lexer.source_position
 

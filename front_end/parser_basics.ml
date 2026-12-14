@@ -25,7 +25,7 @@ type receiver = Outside_class_members | Constructing of Class_desugaring.class_c
    closes it (any of `)`, `]` or `}`, as the Roc counts them), or of End
    when none does. [functions] counts functions as the Roc does, for
    captures; [next_number] is the number the next finished function takes,
-   one per function in the tree (docs/READ.md, F2). [class_names] holds every class the program declares
+   one per function in the tree (docs/MIDDLE_TYPES.md, F2). [class_names] holds every class the program declares
    (read before the parse); [classes], each class parsed so far, by name. *)
 type state = {
   tokens : Lexer.token array;
