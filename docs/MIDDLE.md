@@ -164,8 +164,8 @@ and the printer prints that answer, so every Found is `read`'s, a program
 format. Two checks remain:
 
 - *The step words*: the refresh and the gate hold `KavaProgram.Step`'s
-  tags (at the MANIFEST's commit, for the gate) and the printer's
-  `step_word` to `FOUND_STEPS`, in order (scripts/found_format.shale's
+  tags (at the MANIFEST's commit, for the gate), the order of `found_of`'s
+  `at_step` calls, and the printer's `step_word` to `FOUND_STEPS`, in order (scripts/found_format.shale's
   `step_words_drift`), the list gates.shale gives the found compare.
 - *Against kava strip*: the gate holds each `.found` refusal to the
   program's `.strip.refusal`, byte for byte, and gives every stripped

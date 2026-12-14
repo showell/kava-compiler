@@ -238,11 +238,13 @@ by `scripts/refresh_middle_oracles.shale` into `oracles/middle/`
   (planted: a line added to the printer; failed, naming the refresh). Its
   steps are `KavaProgram.found_of`, the prefix `KavaProgram.read` goes on
   from, so they have one home in kava; this check holds
-  `KavaProgram.Step`'s tags at the MANIFEST's commit and the printer's
-  `step_word` to `FOUND_STEPS`, in order (scripts/found_format.shale's
-  `step_words_drift`; planted: two tags swapped, a word misspelled, and
-  KavaProgram.roc before `found_of`, with no `Step`; each failed, naming
-  both lists). With no roc-js-interpreter checkout, that part is skipped
+  `KavaProgram.Step`'s tags at the MANIFEST's commit, the order of
+  `found_of`'s `at_step` calls, and the printer's `step_word` to
+  `FOUND_STEPS`, in order (scripts/found_format.shale's
+  `step_words_drift`; driver/compare_found.ml ranks steps by that order;
+  planted: two tags swapped, two `at_step` calls swapped with the union
+  unmoved, a word misspelled, and KavaProgram.roc before `found_of`, with
+  no `Step`; each failed, naming both lists). With no roc-js-interpreter checkout, that part is skipped
   with a line.
 - *Found agrees with kava strip*: each `.found` refusal, rebuilt as kava's
   line, must be its program's `.strip.refusal` byte for byte, and every

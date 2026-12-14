@@ -7,9 +7,36 @@
 -- The steps a refusal names, in KavaProgram.read's order (KavaProgram.found_of's).
 const FOUND_STEPS = {"tokens", "reader", "claims", "ghosts", "tree", "expects", "defaults", "math", "searches", "builtins", "found"}
 
+-- The Step tags KavaProgram.found_of's body (in `program_text`) names in
+-- its `KavaProgram.at_step(<call>, <Tag>)` calls, in the order it makes
+-- them (`tags`), and `why` they can't be read, "" when they can: a call
+-- whose tag the pattern misses, or no found_of.
+function found_of_steps(program_text)
+  local body = {}
+  local indent = nil
+  for l in lines(program_text) do
+    if indent == nil then
+      local m = re_find(l, "^(\\s*)found_of = \\|")
+      if m ~= nil then indent = m.groups[1] end
+      continue
+    end
+    if l == indent .. "}" then break end
+    push(body, l)
+  end
+  if indent == nil then return {tags = {}, why = "KavaProgram.roc has no `found_of = |`"} end
+  local text = join(body, "\n")
+  local calls = #re_find_all(text, "KavaProgram\\.at_step\\(")
+  local tags = {}
+  for m in re_find_all(text, ",\\s*([A-Z][A-Za-z]*),?\\s*\\)\\?") do push(tags, m.groups[1]) end
+  if #tags ~= calls then return {tags = tags, why = "KavaProgram.found_of makes " .. calls .. " at_step calls, but " .. #tags .. " end `, <Tag>)?`"} end
+  return {tags = tags, why = ""}
+end
+
 -- Where the step lists part from FOUND_STEPS: "" when KavaProgram.roc's
 -- `Step` union (its text `program_text`; the union is indented inside
--- `KavaProgram :: [].{`), in order, is FOUND_STEPS' words capitalized, and
+-- `KavaProgram :: [].{`), in order, is FOUND_STEPS' words capitalized,
+-- found_of calls its steps in that order (driver/compare_found.ml ranks
+-- steps by it, so a reordered call must fail with the union unmoved), and
 -- the printer's `step_word` (FoundLines.roc, its text `printer_text`) gives
 -- each its word. FOUND_STEPS is the steps' one home here; the union is
 -- kava's, the words the format's, and driver/compare_found.ml is given
@@ -31,6 +58,11 @@ function step_words_drift(printer_text, program_text)
     end
   end
   if unions ~= 1 then return "KavaProgram.roc has " .. unions .. " `Step : [` unions, not one" end
+  local called = found_of_steps(program_text)
+  if called.why ~= "" then return called.why end
+  if join(called.tags, " ") ~= join(tags, " ") then
+    return "KavaProgram.found_of calls its steps in the order " .. join(called.tags, ", ") .. "; its Step union is " .. join(tags, ", ")
+  end
   local words_given = {}
   local in_word = false
   for l in lines(printer_text) do
