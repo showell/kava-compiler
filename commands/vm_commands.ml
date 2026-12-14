@@ -57,6 +57,14 @@ let command_host out : Canvas.host =
     collected = (fun _ -> ());
   }
 
+(* js-vm's effects budget: a console program's effects are its console
+   lines, so this is the most lines a run may print. JsVm.roc's is 10^12,
+   past any run; steps do not bound it, since they are counted only at loop
+   back-edges and closure entries (`arr.forEach(console.log)` prints n lines
+   in about one step). 10^9 is under 2^30, so an int holds it under
+   wasm_of_ocaml's 31 bits and js_of_ocaml's 32 too. *)
+let console_line_limit = 1_000_000_000
+
 (* js-vm on [src] (JsVm.roc's run_program!): its exit code. *)
 let js_vm ~out src options =
   match compiled src Ast.Core with
@@ -66,11 +74,7 @@ let js_vm ~out src options =
   | Ok program -> (
     let outcome =
       Vm.run_effect (command_host out) program
-        (* No program reaches the effects budget: every effect takes a step, so
-           any budget past the steps' is never spent. JsVm.roc's is 10^12;
-           this one is under 2^30, so it is an int under wasm_of_ocaml's 31
-           bits and js_of_ocaml's 32 too. *)
-        { library = Ast.Core; steps = 200000000; effects = 1000000000; collecting = options.collecting }
+        { library = Ast.Core; steps = 200000000; effects = console_line_limit; collecting = options.collecting }
     in
     (match options.counts_line with
      | Printed ->
