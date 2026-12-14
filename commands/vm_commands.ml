@@ -102,7 +102,7 @@ let parsed_clicks text =
         | _ -> None)
       | _ -> None
     in
-    let clicks = List.map click (String.split_on_char ',' text) in
+    let clicks = Long_lists.map click (String.split_on_char ',' text) in
     if List.mem None clicks then None else Some (List.filter_map Fun.id clicks)
 
 (* The recording host (JsCanvas.roc's recording_host): every effect and

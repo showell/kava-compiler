@@ -1,0 +1,204 @@
+-- stack_safe_lint.shale: the list functions that grow the stack with the
+-- list, refused in the hand-owned OCaml. From the repository's root:
+--
+--   shale scripts/stack_safe_lint.shale
+--
+-- budget: steps=60000000
+-- (It spent about 35M steps and 0.2 s over 72 files, nearly all of it
+-- blanking comments and strings; the budget leaves room as the code
+-- grows.)
+--
+-- OCaml 4.14's List.map, mapi, map2, concat (flatten), append (@),
+-- fold_right, split and combine recurse once per item, so a list as long as
+-- the program (its statements, an array literal's items, its tokens)
+-- overflows the stack under them: the stack audit's findings 1 and 2.
+-- front_end/long_lists.ml is their one home, walked without the stack;
+-- this lint keeps the List forms out of every .ml under front_end/,
+-- middle/, vm/, checks/ and commands/ (subfolders included), so the class
+-- can't come back one site at a time.
+--
+-- What it reads, exactly: each file with its comments, strings and
+-- character literals blanked first (comments by scripts/ocaml_comments.shale,
+-- as the name lint and the fault-text inventory read them; then strings,
+-- quoted strings and character literals here, newlines kept, so each line
+-- keeps its number). A hit is `List.` followed by one of the names above,
+-- or an `@` that is not part of `@@` or an attribute's `[@`. It does not
+-- read a local open (`List.(map f l)`, `open List`); none is in these
+-- folders.
+--
+-- allowed() lists the sites held, each by its file and the top-level
+-- binding (a line starting `let` or `and`) the hit is in, with its reason:
+-- a list that is short by construction, never as long as the input. A hit
+-- anywhere else fails the run, and so does an allowed entry that no hit
+-- uses any more, a folder that is gone, or a run that reads no file. It
+-- prints `ok   stack-safe lint: ...`, or each hit and fails.
+
+const WHO = "scripts/stack_safe_lint.shale"
+-- without_comments, char_literal_close and quoted_string_close, shared
+-- with name_lint.shale and fault_texts.shale.
+use("./ocaml_comments.shale")
+const FOLDERS = {"front_end", "middle", "vm", "checks", "commands"}
+-- The names after `List.` that are refused, as a pattern for the text
+-- after the dot.
+const REFUSED_NAME = "^(map|mapi|map2|concat|flatten|append|fold_right|fold_right2|split|combine)([^A-Za-z0-9_']|$)"
+
+-- "<file> <binding>" -> why the site's list is short. Exact, never patterns.
+function allowed()
+  return {
+    ["checks/compare_vm.ml canvas_arguments"] = "js-canvas's arguments for one golden: the frames, the program, and the keys and clicks when given, at most four",
+  }
+end
+
+-- [text] (comments already blanked) with each string, quoted string and
+-- character literal blanked to `""` or `' '`, its newlines kept.
+function without_strings(text)
+  local kept = {}
+  local n = #text
+  local i = 1
+  local start = 1
+  -- Each next `"`, `'` or `{` is found once and kept until passed.
+  local next_quote = 0
+  local next_tick = 0
+  local next_brace = 0
+  while i <= n do
+    if next_quote ~= nil and next_quote < i then next_quote = find(text, "\"", i) end
+    if next_tick ~= nil and next_tick < i then next_tick = find(text, "'", i) end
+    if next_brace ~= nil and next_brace < i then next_brace = find(text, "{", i) end
+    local jump = n + 1
+    if next_quote ~= nil and next_quote < jump then jump = next_quote end
+    if next_tick ~= nil and next_tick < jump then jump = next_tick end
+    if next_brace ~= nil and next_brace < jump then jump = next_brace end
+    i = jump
+    if i <= n then
+      local c = sub(text, i, i)
+      local close = nil
+      local blank = ""
+      if c == "\"" then
+        local j = i + 1
+        while j <= n and sub(text, j, j) ~= "\"" do
+          if sub(text, j, j) == "\\" then j = j + 1 end
+          j = j + 1
+        end
+        close = j
+        blank = "\"\""
+      elseif c == "'" then
+        close = char_literal_close(text, i)
+        blank = "' '"
+      else
+        close = quoted_string_close(text, i)
+        blank = "\"\""
+      end
+      if close == nil then
+        i = i + 1
+      else
+        push(kept, sub(text, start, i - 1))
+        push(kept, blank)
+        local nl = find(text, "\n", i)
+        while nl ~= nil and nl <= close do
+          push(kept, "\n")
+          nl = find(text, "\n", nl + 1)
+        end
+        i = close + 1
+        start = i
+      end
+    end
+  end
+  push(kept, sub(text, start))
+  return join(kept, "")
+end
+
+-- The refused sites in [text] (comments and strings blanked), each
+-- {line, text}: each `List.` (not inside a longer name) before a refused
+-- name, and each `@` alone (not `@@`, and not after `[`). Found by jumping
+-- from one `List.` or `@` to the next, not by a regex over every line.
+function refused_sites(text)
+  local sites = {}
+  local places = {}
+  local at = find(text, "List.", 1)
+  while at ~= nil do
+    local before = sub(text, at - 1, at - 1)
+    if (at == 1 or re_find(before, "[A-Za-z0-9_']") == nil) and re_find(sub(text, at + 5, at + 20), REFUSED_NAME) ~= nil then push(places, at) end
+    at = find(text, "List.", at + 5)
+  end
+  at = find(text, "@", 1)
+  while at ~= nil do
+    local before = sub(text, at - 1, at - 1)
+    local after = sub(text, at + 1, at + 1)
+    if before ~= "@" and before ~= "[" and after ~= "@" then push(places, at) end
+    at = find(text, "@", at + 1)
+    while at ~= nil and sub(text, at - 1, at - 1) == "@" do at = find(text, "@", at + 1) end
+  end
+  if #places == 0 then return sites end
+  places = sort(places)
+  -- Each place's line, counting newlines once from the start.
+  local line = 1
+  local line_start = 1
+  local nl = find(text, "\n", 1)
+  for p in places do
+    while nl ~= nil and nl < p do
+      line = line + 1
+      line_start = nl + 1
+      nl = find(text, "\n", nl + 1)
+    end
+    local line_end = #text + 1
+    if nl ~= nil then line_end = nl end
+    push(sites, {line = line, text = sub(text, line_start, line_end - 1)})
+  end
+  return sites
+end
+
+-- The top-level binding each line is in: line number -> name ("" before
+-- the first).
+function bindings_by_line(text)
+  local by_line = {}
+  local current = ""
+  local number = 0
+  for l in lines(text) do
+    number = number + 1
+    local m = re_find(l, "^(?:let|and)(?: rec)? ([a-z_][A-Za-z0-9_']*)")
+    if m ~= nil then current = m.groups[1] end
+    by_line[number] = current
+  end
+  return by_line
+end
+
+function main()
+  local allow = allowed()
+  local found = {}
+  local used = {}
+  local files = 0
+  for folder in FOLDERS do
+    if not is_dir(folder) then fail(WHO .. ": no folder " .. folder .. "/ (moved or renamed? fix FOLDERS)") end
+    local paths = sort(glob(folder .. "/**/*.ml"))
+    if #paths == 0 then fail(WHO .. ": no .ml file under " .. folder .. "/ (moved or renamed? fix FOLDERS)") end
+    for path in paths do
+      files = files + 1
+      local source = read(path)
+      local text = without_strings(without_comments(source))
+      local hits = refused_sites(text)
+      if #hits > 0 then
+        local by_line = bindings_by_line(text)
+        local source_lines = lines(source)
+        for h in hits do
+          local key = path .. " " .. by_line[h.line]
+          if has_key(allow, key) then used[key] = true
+          else push(found, path .. ":" .. h.line .. " (in " .. by_line[h.line] .. "): " .. trim(source_lines[h.line])) end
+        end
+      end
+    end
+  end
+  if files == 0 then fail(WHO .. ": read no file under " .. join(FOLDERS, "/ and ") .. "/: run it from the repository's root") end
+  for k in sort(keys(allow)) do
+    if not has_key(used, k) then push(found, k .. ": allowed, but no refused call is in that binding (gone or renamed: drop the entry)") end
+  end
+  if #found > 0 then
+    for f in found do print(f) end
+    fail(WHO .. ": " .. #found .. " sites grow the stack with the list (use Long_lists, or hold a short list in allowed() with its file, binding and reason)")
+  end
+  local held = "none allowed"
+  if #keys(allow) > 0 then held = #keys(allow) .. " allowed (" .. join(sort(keys(allow)), ", ") .. ")" end
+  print("ok   stack-safe lint: no List.map, mapi, map2, concat, flatten, append, fold_right, split, combine or @ in " .. files .. " files of " .. join(FOLDERS, "/ and ") .. "/; " .. held)
+  return nil
+end
+
+main()

@@ -145,7 +145,7 @@ let check_function_numbers (tree : Ast.program) =
     match !open_functions with
     | inner :: outer ->
       List.iter (fun i -> if i >= n then broken "F2: function %d lies inside function %d, whose number is not higher" i n) inner;
-      open_functions := (match outer with enclosing :: rest -> ((n :: inner) @ enclosing) :: rest | [] -> [])
+      open_functions := (match outer with enclosing :: rest -> (Long_lists.append (n :: inner) enclosing) :: rest | [] -> [])
     | [] -> broken "F2: a function ended that never began"
   in
   block { on_expression = (fun _ -> ()); on_function_start; on_function } tree;

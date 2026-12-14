@@ -278,7 +278,7 @@ let check_spans text (tokens : (Lexer.token list, Lexer.fault) result) =
         if start <> at then broken "token %d (%s): its span starts at byte %d, the token at byte %d" index (describe token) start at;
         if stop <> token.end_offset then broken "token %d (%s): its span ends at byte %d, its end_offset is %d" index (describe token) stop token.end_offset;
         if token.kind = End && stop <> String.length text then broken "End's span ends at byte %d, not the text's length" stop)
-      (List.combine lexed spanned)
+      (Long_lists.combine lexed spanned)
 
 let () =
   match Array.to_list Sys.argv with

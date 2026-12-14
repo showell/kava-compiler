@@ -59,7 +59,7 @@ let refusal_line (refusal : Middle.Refusal.t) = Printf.sprintf "kava: %s (line %
    beside it) dropped, and each `expect` statement deleted whole (KavaState's
    expect_statements). *)
 let erased (facts : Middle.Reader_facts.t) =
-  let spans = List.map (Middle.Reader_facts.expect_span facts) facts.expects in
+  let spans = Long_lists.map (Middle.Reader_facts.expect_span facts) facts.expects in
   let is_inside (cut : Middle.Edits.span) : bool =
     List.exists
       (fun (span : Middle.Edits.span) ->
@@ -69,8 +69,8 @@ let erased (facts : Middle.Reader_facts.t) =
       spans
   in
   let kept = List.filter (fun cut -> not (is_inside cut)) facts.strip_cuts in
-  let expects = List.map (fun span -> Middle.Edits.deletion facts.text span Middle.Edits.Spaces_after) spans in
-  List.map Middle.Edits.cut (kept @ expects)
+  let expects = Long_lists.map (fun span -> Middle.Edits.deletion facts.text span Middle.Edits.Spaces_after) spans in
+  Long_lists.map Middle.Edits.cut (Long_lists.append kept expects)
 
 (* The reader's strip text of [text], its refusal line, or how it broke. *)
 let reader_strip ~file text =

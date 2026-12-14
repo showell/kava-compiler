@@ -87,7 +87,7 @@ let verdict path oracle_path got =
 let parsed_goldens text =
   String.split_on_char '\n' text
   |> List.filter (fun l -> String.trim l <> "")
-  |> List.map (fun l ->
+  |> Long_lists.map (fun l ->
          match List.filter (( <> ) "") (String.split_on_char ' ' l) with
          | name :: frames :: rest ->
            let keys = match rest with k :: _ when k <> "-" -> k | _ -> "" in

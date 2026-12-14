@@ -35,9 +35,9 @@ let port_places library text =
 let () =
   match Sys.argv with
   | [| _; folder |] ->
-    let corpus = List.map (fun path -> (path, path ^ ".places", Ast.Core)) (inputs ~suffix:".places" folder) in
-    let canvas = List.map (fun path -> (path, path ^ ".canvas-places", Ast.Canvas)) (inputs ~suffix:".canvas-places" folder) in
-    let all = corpus @ canvas in
+    let corpus = Long_lists.map (fun path -> (path, path ^ ".places", Ast.Core)) (inputs ~suffix:".places" folder) in
+    let canvas = Long_lists.map (fun path -> (path, path ^ ".canvas-places", Ast.Canvas)) (inputs ~suffix:".canvas-places" folder) in
+    let all = Long_lists.append corpus canvas in
     let differing =
       List.filter_map
         (fun (path, oracle_path, library) ->

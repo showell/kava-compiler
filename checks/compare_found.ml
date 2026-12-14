@@ -55,7 +55,7 @@ let refusal_lines step (fault : Lexer.fault) =
   Printf.sprintf "kava-found 1\nrefused\t%s\t%d\t%d\t%s\n" step fault.position.line fault.position.column fault.why
 
 let place_lines ~heading ~item places =
-  let numbered = List.mapi (fun i (p : Lexer.source_position) -> Printf.sprintf "%s\t%d\t%d\t%d\n" item i p.line p.column) (Roc.Rlist.to_list places) in
+  let numbered = Long_lists.mapi (fun i (p : Lexer.source_position) -> Printf.sprintf "%s\t%d\t%d\t%d\n" item i p.line p.column) (Roc.Rlist.to_list places) in
   Printf.sprintf "%s\t%d\n%s" heading (Roc.Rlist.len places) (String.concat "" numbered)
 
 (* FoundLines.roc's found_lines. *)
@@ -68,7 +68,7 @@ let found_lines (found : Kava_ownership.found) =
     [ "kava-found 1\n";
       place_lines ~heading:"moves" ~item:"move" found.moves;
       Printf.sprintf "appends\t%d\n" (Roc.Rlist.len found.appends);
-      String.concat "" (List.mapi append (Roc.Rlist.to_list found.appends));
+      String.concat "" (Long_lists.mapi append (Roc.Rlist.to_list found.appends));
       place_lines ~heading:"takes" ~item:"take" found.takes;
       place_lines ~heading:"take-calls" ~item:"take-call" found.take_calls ]
 

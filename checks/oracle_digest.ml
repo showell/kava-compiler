@@ -25,11 +25,11 @@ let rec plain folder =
 let () =
   match Array.to_list Sys.argv with
   | _ :: (_ :: _ as folders) ->
-    let folders = List.map plain folders in
+    let folders = Long_lists.map plain folders in
     let each path = Digest.to_hex (Digest.string (path ^ "\000" ^ Oracle_compare.read path)) in
-    let listed = List.map (fun folder -> (folder, files folder)) folders in
-    let digest = Digest.to_hex (Digest.string (String.concat "\n" (List.concat_map (fun (_, paths) -> List.map each paths) listed))) in
-    let counts = List.map (fun (folder, paths) -> Printf.sprintf "%d under %s" (List.length paths) folder) listed in
+    let listed = Long_lists.map (fun folder -> (folder, files folder)) folders in
+    let digest = Digest.to_hex (Digest.string (String.concat "\n" (List.concat_map (fun (_, paths) -> Long_lists.map each paths) listed))) in
+    let counts = Long_lists.map (fun (folder, paths) -> Printf.sprintf "%d under %s" (List.length paths) folder) listed in
     Printf.printf "files %s; digest %s\n" (String.concat ", " counts) digest
   | _ ->
     prerr_endline "usage: oracle_digest.exe <folder>...";

@@ -3,8 +3,8 @@
    edits and facts), each walked without the stack: OCaml 4.14's List.map,
    mapi, combine and (@) recurse once per item, and a long program
    overflows the stack under them. Each keeps the order its List namesake
-   gives. The one home for them: the front end, the middle and the checks
-   call these, and scripts/stack_safe_lint.shale refuses the List forms
+   gives. The one home for them: the front end, the middle, the VM, the
+   checks and the commands call these, and scripts/stack_safe_lint.shale refuses the List forms
    outside the sites it allows by name. *)
 
 val map : ('a -> 'b) -> 'a list -> 'b list

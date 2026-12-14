@@ -1240,7 +1240,7 @@ end) properties;
 | None -> ((compiled (!state') (!ops)))
 | Some (inner) -> (begin
 let bound = (pattern_bound (!state') (inner) (({ (binding) with origin = Value_rules.Nested } : pattern_binding))) in
-let left = (Bytecode.Properties_left { keys = (Rlist.of_list (List.map (fun (part : Ast.property_pattern) -> part.key) properties)); at = (binding : pattern_binding).at }) in
+let left = (Bytecode.Properties_left { keys = (Rlist.of_list (Long_lists.map (fun (part : Ast.property_pattern) -> part.key) properties)); at = (binding : pattern_binding).at }) in
 (compiled ((bound : compiled).state) ((Rlist.concat ((Rlist.concat (!ops) ((ops_of ((Rlist.of_list [ Bytecode.Load_local (held); left ])))))) ((bound : compiled).ops))))
 end))
 end))
