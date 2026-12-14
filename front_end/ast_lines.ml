@@ -152,7 +152,7 @@ let label_parts (label : int option) = match label with None -> [ "Unlabelled" ]
 let rec print_block printer ~parent ~field ({ statements = block_statements; scope = block_scope; captures = block_captures } : Ast.block) =
   let id = print_node printer ~parent ~field "Block" in
   print_statements printer ~parent:id ~field:"statements" block_statements;
-  print_scope printer ~parent:id ~field:"scoping" block_scope;
+  print_scope printer ~parent:id ~field:"scoping" (Option.map (fun (declared : Ast.scope) -> declared.names) block_scope);
   print_attribute printer ~parent:id ~field:"capture" [ capture_text block_captures ]
 
 and print_statements printer ~parent ~field statements =
@@ -251,7 +251,7 @@ and print_statement printer ~parent ~field (statement : Ast.statement) =
            print_expression printer ~parent:id ~field:"1" expression
          | None -> print_leaf printer ~parent:case_id ~field:"test" "Otherwise");
         print_statements printer ~parent:case_id ~field:"statements" case_statements);
-    print_scope printer ~parent:id ~field:"scoping" switch_scope;
+    print_scope printer ~parent:id ~field:"scoping" (Option.map (fun (declared : Ast.scope) -> declared.names) switch_scope);
     print_attribute printer ~parent:id ~field:"capture" [ capture_text switch_captures ]
   | Break label ->
     let id = print_node printer ~parent ~field "Break" in
@@ -265,14 +265,14 @@ and print_statement printer ~parent ~field (statement : Ast.statement) =
     print_statement printer ~parent:id ~field:"2" inner
   | Empty -> print_leaf printer ~parent ~field "Empty"
 
-and print_catch_clause printer ~parent ~field ({ parameter = catch_parameter; names = catch_names; body = catch_body; captures = catch_captures; position = catch_position } : Ast.catch_clause) =
+and print_catch_clause printer ~parent ~field ({ parameter = catch_parameter; scope = catch_scope; body = catch_body; captures = catch_captures; position = catch_position } : Ast.catch_clause) =
   let id = print_node printer ~parent ~field "CatchClause" in
   (match catch_parameter with
    | Some bound ->
      let id = print_node printer ~parent:id ~field:"parameter" "Bound" in
      print_pattern printer ~parent:id ~field:"1" bound
    | None -> print_leaf printer ~parent:id ~field:"parameter" "Unbound");
-  print_texts printer ~parent:id ~field:"names" catch_names;
+  print_texts printer ~parent:id ~field:"names" (match catch_scope with Some declared -> declared.names | None -> []);
   print_block printer ~parent:id ~field:"body" catch_body;
   print_attribute printer ~parent:id ~field:"capture" [ capture_text catch_captures ];
   print_place printer ~parent:id ~field:"at" catch_position

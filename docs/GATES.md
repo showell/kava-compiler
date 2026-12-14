@@ -126,12 +126,17 @@ begin, not as they end, failed it at
 benchmark_kava_programs/city.kava.ExpectsAsCode.js). F3: the token at each Assign's
 and Update's operator position is its operator, spelled by the check's own
 table (planted: a postfix Update's operator position set to its target's
-failed it at benchmark_kava_programs/city.kava.ExpectsAsCode.js). F7: on
+failed it at benchmark_kava_programs/city.kava.ExpectsAsCode.js). F6: each
+Written spanned node's span is the extent its operands, its own positions
+and the tokens give, literals and object literals found from the token
+beside their parent's operator (planted: a Binary's span ending at its
+operator failed it at benchmark_kava_programs/city.kava.ExpectsAsCode.js,
+19:41). F7: on
 each resolved tree, the check's own scope stack names each declaration's
 and each Local slot's place (its scope's serial, its index); places and
 binding ids must pair one to one, each id below the program's
 `binding_count`, each slot's index naming its own name, each scope opened
-with a minted base and each node that opens none with the unminted one
+with a minted base (a node that opens none has no base, by its type)
 (planted: scopes' ranges made to overlap by one failed it, a binding
 shared by two places; a captured name given the innermost scope's base
 failed it, a use's binding not its place's; both at

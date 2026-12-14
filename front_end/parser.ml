@@ -306,8 +306,8 @@ and block parser : Ast.block * state =
   let functions_before = parser.functions in
   let opened = or_fault (expect_punct parser "{") in
   let statements, closing = statements_until opened ~closes:(fun state -> is_punct state "}") ~unended:"a block that never ends (expected `}`)" in
-  let scope = or_fault (Scope_layout.statements_scope statements) in
-  ({ statements = statements; scope; base = Binding.unminted; captures = capture_since closing functions_before }, next_state closing)
+  let scope = Option.map Ast.parsed_scope (or_fault (Scope_layout.statements_scope statements)) in
+  ({ statements = statements; scope; captures = capture_since closing functions_before }, next_state closing)
 
 (* The body of `if`, `while` or `for`: one statement, not a declaration. *)
 and body_statement parser : Ast.statement * state =
@@ -1076,9 +1076,9 @@ and switch_statement parser : Ast.statement * state =
   in
   let cases, closing = more opened ~seen_default:false [] in
   let statements = List.concat_map (fun (case : Ast.case) -> case.statements) cases in
-  let scope = or_fault (Scope_layout.statements_scope statements) in
+  let scope = Option.map Ast.parsed_scope (or_fault (Scope_layout.statements_scope statements)) in
   let switched : Ast.switch_statement =
-    { discriminant = discriminant; cases = cases; scope; base = Binding.unminted; captures = capture_since closing functions_before }
+    { discriminant = discriminant; cases = cases; scope; captures = capture_since closing functions_before }
   in
   (Ast.Switch switched, state_outside ~inner:(next_state closing) ~outer:parser)
 
@@ -1115,17 +1115,17 @@ and catch_clause parser : Ast.catch_clause * state =
     Option.iter redeclared (Scope_layout.repeated_name names);
     let body, after = block closed in
     (match body.scope with
-     | Some declared -> names |> List.iter (fun name -> if List.mem name declared then redeclared name)
+     | Some declared -> names |> List.iter (fun name -> if List.mem name declared.names then redeclared name)
      | None -> ());
     let clause : Ast.catch_clause =
-      { parameter = Some bound; names = names; base = Binding.unminted; body = body; captures = capture_since after functions_before; position = site }
+      { parameter = Some bound; scope = Some (Ast.parsed_scope names); body = body; captures = capture_since after functions_before; position = site }
     in
     (clause, after)
   end
   else
     let body, after = block onward in
     let clause : Ast.catch_clause =
-      { parameter = None; names = []; base = Binding.unminted; body = body; captures = body.captures; position = site }
+      { parameter = None; scope = None; body = body; captures = body.captures; position = site }
     in
     (clause, after)
 
@@ -1134,7 +1134,7 @@ let program parser : Ast.program =
   (* The end closes the program, so its refusal is never made. *)
   let statements, ended = statements_until parser ~closes:is_end ~unended:"a program that never ends" in
   let names = or_fault (Scope_layout.scope_names [] statements) in
-  { statements = statements; scope = Some names; base = Binding.unminted; captures = capture_since ended 0 }
+  { statements = statements; scope = Some (Ast.parsed_scope names); captures = capture_since ended 0 }
 
 (* The text's tree before ScopeLayout's slots are resolved, or the first
    fault: the lexer's, a class named twice, or the parser's. The one place

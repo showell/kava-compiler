@@ -14,8 +14,8 @@ let name_renewed ~name:_ ~slot ~at:_ (flow : flow) : flow =
 
 let rec block (code : Ast.block) (flow : flow) : out =
   match code.scope with
-  | Some names ->
-    let scope = Ownership_scopes.scope code.base names in
+  | Some declared ->
+    let scope = Ownership_scopes.scope declared.base declared.names in
     prune_out (statements code.statements (entered flow scope)) scope
   | None -> statements code.statements flow
 
@@ -144,12 +144,13 @@ and try_statement (code : Ast.try_statement) (flow : flow) : out =
     | Some clause ->
       let caught_flow : flow = { flow with path = caught } in
       let out =
-        match clause.parameter with
-        | Some bound ->
-          let scope = Ownership_scopes.scope clause.base clause.names in
+        match (clause.parameter, clause.scope) with
+        | Some bound, Some declared ->
+          let scope = Ownership_scopes.scope declared.base declared.names in
           let given = pattern_declared bound (entered caught_flow scope) in
           prune_out (block clause.body given) scope
-        | None -> block clause.body caught_flow
+        | None, None -> block clause.body caught_flow
+        | Some _, None | None, Some _ -> invalid_arg "Ownership_walk.try_statement: a catch clause has a scope exactly when it binds"
       in
       { falls = join_falls (Long_lists.append (falls_paths tried) (falls_paths out)); jumps = Long_lists.append tried.jumps out.jumps }
     | None -> tried
@@ -166,8 +167,8 @@ and switch_statement (code : Ast.switch_statement) (flow : flow) : out =
   let compared = expression code.discriminant Lent flow in
   let start, scope =
     match code.scope with
-    | Some names ->
-      let scope = Ownership_scopes.scope code.base names in
+    | Some declared ->
+      let scope = Ownership_scopes.scope declared.base declared.names in
       (entered compared scope, Some scope)
     | None -> (compared, None)
   in

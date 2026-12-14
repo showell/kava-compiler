@@ -42,7 +42,7 @@ let record_write st (slot : Ast.slot) (write : write) =
    a parameter or a declared function is marked so after. *)
 let locals_declared st base (names : string list) = List.iteri (fun index _ -> st.origins.(Binding.to_int (Binding.nth base index)) <- Some Local) names
 
-let scope_declared st base (scope : string list option) = match scope with Some names -> locals_declared st base names | None -> ()
+let scope_declared st (scope : Ast.scope option) = match scope with Some declared -> locals_declared st declared.base declared.names | None -> ()
 
 (* A method call's receiver, by what is written. *)
 let method_receiver (receiver : Ast.expression) =
@@ -288,28 +288,28 @@ let facts (resolved : Resolve.resolved_program) =
         [ Expression loop.iterable;
           Action (fun () -> st.pattern_position <- loop.position; pattern loop.pattern write);
           Statement loop.body ]
-    | Block_statement b -> scope_declared st b.base b.scope; next (statements b.statements)
+    | Block_statement b -> scope_declared st b.scope; next (statements b.statements)
     | Try t ->
       let handler =
         match t.handler with
         | Some clause ->
-          let bound_names = [ Action (fun () -> locals_declared st clause.base clause.names; scope_declared st clause.body.base clause.body.scope) ] in
+          let bound_names = [ Action (fun () -> scope_declared st clause.scope; scope_declared st clause.body.scope) ] in
           let bound = match clause.parameter with Some bound -> [ Action (fun () -> st.pattern_position <- clause.position; pattern bound Bare) ] | None -> [] in
           Long_lists.append bound_names (Long_lists.append bound (statements clause.body.statements))
         | None -> []
       in
-      let blocked (b : Ast.block) = Action (fun () -> scope_declared st b.base b.scope) :: statements b.statements in
+      let blocked (b : Ast.block) = Action (fun () -> scope_declared st b.scope) :: statements b.statements in
       let finalizer = match t.finalizer with Some final_block -> blocked final_block | None -> [] in
       next (Long_lists.append (blocked t.block) (Long_lists.append handler finalizer))
     | Switch s ->
-      scope_declared st s.base s.scope;
+      scope_declared st s.scope;
       next
         (Expression s.discriminant
         :: Long_lists.concat_map (fun (c : Ast.case) -> Long_lists.append (match c.test with Some test -> [ Expression test ] | None -> []) (statements c.statements)) s.cases)
     | Labelled (_, inner) -> next [ Statement inner ]
     | Break _ | Continue _ | Empty -> ()
   in
-  scope_declared st resolved.tree.base resolved.tree.scope;
+  scope_declared st resolved.tree.scope;
   next (statements resolved.tree.statements);
   while not (Stack.is_empty tasks) do
     match Stack.pop tasks with Expression e -> expression e | Statement s -> statement s | Action act -> act ()

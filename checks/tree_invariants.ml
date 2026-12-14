@@ -920,8 +920,9 @@ let check_spans (tokens : Lexer.token list) (tree : Ast.program) =
    (serial, index). The places and the binding ids must partition the
    declarations and slots alike: one binding per place and one place per
    binding. Besides, every id is below the program's binding_count; a
-   scope opened has a minted base, and a node that opens none keeps the
-   parser's unminted one; a slot's index names its own name in the scope
+   scope opened has a minted base (a node that opens none has no base, by
+   its type); a catch clause has a scope exactly when it binds, of its
+   pattern's names; a slot's index names its own name in the scope
    [hops] out; and nothing is left Unresolved. Gives the bindings held.
    The scopes are the language's: a block's or a switch's cases' when they
    declare a name, a function's locals, a for loop's names, a for-of's
@@ -960,11 +961,7 @@ let check_bindings (resolved : Resolve.resolved_program) =
       names;
     { serial; names = Array.of_list names } :: stack
   in
-  let open_if stack names base what =
-    match names with
-    | Some names -> open_scope stack names base what
-    | None -> if is_unminted base then stack else broken "F7: %s opens no scope, but its base is minted" what
-  in
+  let open_if stack (scope : Ast.scope option) what = match scope with Some declared -> open_scope stack declared.names declared.base what | None -> stack in
   let slot stack name (s : Ast.slot) =
     match s with
     | Local { hops; index; binding } -> (
@@ -1053,7 +1050,11 @@ let check_bindings (resolved : Resolve.resolved_program) =
               (fun (handler : Ast.catch_clause) ->
                 Work
                   (fun () ->
-                    let inner = open_if stack (Option.map (fun _ -> handler.names) handler.parameter) handler.base "a catch clause" in
+                    (match (handler.parameter, handler.scope) with
+                     | Some bound, Some declared when Ast.pattern_names bound = declared.names -> ()
+                     | None, None -> ()
+                     | _ -> broken "F7: a catch clause at %d:%d has a scope that is not its binding's names" handler.position.line handler.position.column);
+                    let inner = open_if stack handler.scope "a catch clause" in
                     Long_lists.append (optional_step (pattern inner) handler.parameter) [ block inner handler.body ]))
               t.handler
           in
@@ -1063,7 +1064,7 @@ let check_bindings (resolved : Resolve.resolved_program) =
           let cases =
             Work
               (fun () ->
-                let inner = open_if stack switched.scope switched.base "a switch" in
+                let inner = open_if stack switched.scope "a switch" in
                 Long_lists.concat_map (fun (c : Ast.case) -> Long_lists.append (optional_step (expression inner) c.test) (Long_lists.map (statement inner) c.statements)) switched.cases)
           in
           [ discriminant; cases ]
@@ -1072,7 +1073,7 @@ let check_bindings (resolved : Resolve.resolved_program) =
   and block stack (b : Ast.block) =
     Work
       (fun () ->
-        let inner = open_if stack b.scope b.base "a block" in
+        let inner = open_if stack b.scope "a block" in
         Long_lists.map (statement inner) b.statements)
   in
   run [ block [] resolved.tree ];

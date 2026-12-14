@@ -44,9 +44,14 @@ let enter (scopes : scopes) (names : string list) : scopes * Binding.t =
   ({ scopes with frames = { places = frame names; base } :: scopes.frames }, base)
 
 (* The scopes inside a scope that may be absent (a block's, a switch's,
-   a catch clause's), and its base: the node's own, unminted, when absent. *)
-let enter_if (scopes : scopes) (names : string list option) (unentered : Binding.t) : scopes * Binding.t =
-  match names with Some names -> enter scopes names | None -> (scopes, unentered)
+   a catch clause's), and the scope with its base minted; an absent one
+   has none. *)
+let entered_scope (scopes : scopes) (scope : Ast.scope option) : scopes * Ast.scope option =
+  match scope with
+  | Some declared ->
+    let inner, base = enter scopes declared.names in
+    (inner, Some { declared with base })
+  | None -> (scopes, None)
 
 let slot (scopes : scopes) (name : string) : Ast.slot =
   let rec find hops frames =
@@ -60,8 +65,8 @@ let slot (scopes : scopes) (name : string) : Ast.slot =
   find 0 scopes.frames
 
 let rec block (scopes : scopes) (block : Ast.block) : Ast.block =
-  let inner, base = enter_if scopes block.scope block.base in
-  { block with base; statements = Long_lists.map (statement inner) block.statements }
+  let inner, scope = entered_scope scopes block.scope in
+  { block with scope; statements = Long_lists.map (statement inner) block.statements }
 
 (* One case for each statement form: long, as a dispatcher is. *)
 and statement (scopes : scopes) (source : Ast.statement) : Ast.statement =
@@ -98,7 +103,7 @@ and statement (scopes : scopes) (source : Ast.statement) : Ast.statement =
   | Return tree -> Return (expression scopes tree)
   | Throw (tree, site) -> Throw (expression scopes tree, site)
   | Switch switch ->
-    let inner, base = enter_if scopes switch.scope switch.base in
+    let inner, scope = entered_scope scopes switch.scope in
     let case (each : Ast.case) : Ast.case =
       {
         test = Option.map (expression inner) each.test;
@@ -106,16 +111,16 @@ and statement (scopes : scopes) (source : Ast.statement) : Ast.statement =
       }
     in
     (* The discriminant is read outside the cases' scope. *)
-    Switch { switch with base; discriminant = expression scopes switch.discriminant; cases = Long_lists.map case switch.cases }
+    Switch { switch with scope; discriminant = expression scopes switch.discriminant; cases = Long_lists.map case switch.cases }
   | Try { block = tried; handler; finalizer } ->
     let handler =
       match handler with
       | Some (clause : Ast.catch_clause) ->
-        let inner, base = enter_if scopes (Option.map (fun _ -> clause.names) clause.parameter) clause.base in
+        let inner, scope = entered_scope scopes clause.scope in
         Some
           {
             clause with
-            base;
+            scope;
             parameter = Option.map (pattern inner) clause.parameter;
             body = block inner clause.body;
           }

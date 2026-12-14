@@ -1326,7 +1326,7 @@ end)
 and block (state : state) (tree_block : Ast.block) : compiled =
 (match tree_block.scope with
 | None -> ((statement_list (state) (tree_block.statements)))
-| Some (scope_names) -> (begin
+| Some { Ast.names = scope_names; _ } -> (begin
 let names = Rlist.of_list scope_names in
 let entered = (entered_scope (state) (({ names = names; kinds = (kinds_of (names) (tree_block.statements)); parameters = 0; capture = tree_block.captures; boxes = At_entry } : layout))) in
 let body = (block_body ((entered : compiled).state) (tree_block.statements)) in
@@ -1510,7 +1510,7 @@ let subject = (expression_compiled (state) (switch.discriminant)) in
 let ({ state = placed; slot = held; _ } : with_hidden_slots_result) = (with_hidden_slots ((subject : compiled).state) (1)) in
 let statements = (List.concat_map (fun (each : Ast.case) -> each.statements) switch.cases) in
 let entered = (match switch.scope with
-| Some (scope_names) -> (begin
+| Some { Ast.names = scope_names; _ } -> (begin
 let names = Rlist.of_list scope_names in
 (entered_scope (placed) (({ names = names; kinds = (kinds_of (names) (statements)); parameters = (Rlist.len (names)); capture = true; boxes = At_entry } : layout)))
 end)
@@ -1690,7 +1690,7 @@ let body = (block (state) (clause.body)) in
 (compiled ((body : compiled).state) ((Emitted_ops.concat ((Emitted_ops.of_list [ Do (Bytecode.Pop) ])) ((body : compiled).ops))))
 end)
 | Some (pattern) -> (begin
-let names = Rlist.of_list clause.names in
+let names = Rlist.of_list (Ast.pattern_names pattern) in
 let entered = (entered_scope (state) (({ names = names; kinds = (Rlist.map (names) ((fun _ ->
 Bytecode.Mutable))); parameters = 0; capture = clause.captures; boxes = At_entry } : layout))) in
 let bound = (pattern_bound ((entered : compiled).state) (pattern) (({ how = Declaring; origin = Value_rules.Nested; at = clause.position } : pattern_binding))) in
@@ -1722,7 +1722,7 @@ end
 let program (tree : Ast.program) : (Bytecode.program, program_error) result =
 (match (begin
 let names = (match tree.scope with
-| Some (scope_names) -> (Rlist.of_list scope_names)
+| Some { Ast.names = scope_names; _ } -> (Rlist.of_list scope_names)
 | None -> ((Crash.crash "Compile.program: Parser.program_of gives a program its own scope"))) in
 let begun = ({ codes = Rlist.empty; functions = (Rlist.of_list [ no_function_yet ]); scopes = Rlist.empty; breakables = Rlist.empty; tries = Rlist.empty } : state) in
 let entered = (entered_scope (begun) (({ names = names; kinds = (kinds_of (names) (tree.statements)); parameters = 0; capture = tree.captures; boxes = At_call } : layout))) in

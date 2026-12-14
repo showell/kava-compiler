@@ -94,11 +94,15 @@ and function_declaration = { definition : declared_function; slot : slot }
 (* A label's number: its place among the labels in force where it is used. *)
 and label = int
 
-(* A block: its statements; its scope, the names it declares, when it
-   declares any (a scope may hold no name: `let [] = x;`), and that
-   scope's base (F7; Binding.unminted when it declares none); and whether a
+(* The scope a block, a switch's cases or a catch clause opens: the names
+   it declares (it may hold none: `let [] = x;`) and their base (F7), which
+   Resolve mints (the parser's is Binding.unminted). A node that opens no
+   scope has none, and so no base at all. *)
+and scope = { names : string list; base : Binding.t }
+
+(* A block: its statements; its scope, when it declares any; and whether a
    function inside it captures that scope. *)
-and block = { statements : statement list; scope : string list option; base : Binding.t; captures : bool }
+and block = { statements : statement list; scope : scope option; captures : bool }
 
 and declarator = { pattern : pattern; init : expression option; position : Lexer.source_position }
 
@@ -107,8 +111,8 @@ and for_loop = { labels : int list; names : string list; base : Binding.t; init 
 
 and for_of_loop = { labels : int list; binding : binding; pattern : pattern; names : string list; base : Binding.t; iterable : expression; body : statement; captures : bool; position : Lexer.source_position }
 
-(* A switch's [base] is its [scope]'s, as a block's is (F7). *)
-and switch_statement = { discriminant : expression; cases : case list; scope : string list option; base : Binding.t; captures : bool }
+(* A switch's cases share one scope, as a block's statements do. *)
+and switch_statement = { discriminant : expression; cases : case list; scope : scope option; captures : bool }
 
 (* A switch case: its test, the value of `case value:` (None for
    `default:`), and its statements. *)
@@ -119,15 +123,18 @@ and case = { test : expression option; statements : statement list }
 and try_statement = { block : block; handler : catch_clause option; finalizer : block option }
 
 (* A catch clause: its binding (`catch (pattern)`, or none for `catch`
-   alone), the names it binds and their scope's base (F7; Binding.unminted
-   for `catch` alone), and its body. *)
-and catch_clause = { parameter : pattern option; names : string list; base : Binding.t; body : block; captures : bool; position : Lexer.source_position }
+   alone), the scope of the names it binds (None exactly for `catch`
+   alone), and its body. *)
+and catch_clause = { parameter : pattern option; scope : scope option; body : block; captures : bool; position : Lexer.source_position }
 
 and while_loop = { test : expression; body : statement; order : test_placement; labels : int list }
 
 and object_part = Field of property | Object_spread of expression * Lexer.source_position
 
 and property = { key : string; value : expression }
+
+(* A scope as the parser writes it, its base unminted until Resolve. *)
+let parsed_scope names : scope = { names; base = Binding.unminted }
 
 type library = Core | Canvas
 

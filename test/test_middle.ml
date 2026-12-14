@@ -1254,6 +1254,32 @@ let () =
   same_text "400 nested parentheses around a literal hold" (spans_outcome ("x = 0 + " ^ String.make 400 '(' ^ "1" ^ String.make 400 ')' ^ ";\n")) "holds"
 
 let () =
+  (* F7: a block, a switch or a catch clause that opens no scope has no
+     base at all (Ast.scope option); a catch clause has a scope exactly
+     when it binds. *)
+  let bindings_outcome ?(plant = fun (tree : Ast.program) -> tree) text =
+    match Parser.unresolved_program text with
+    | Ok tree ->
+      (* The plant goes in before Resolve, whose tree is private. *)
+      (match Tree_invariants.check_bindings (Resolve.program (plant tree) Ast.Core) with _ -> "holds" | exception Tree_invariants.Broken why -> why)
+    | Error _ -> "no parse"
+  in
+  let text = "try {\n  f();\n} catch (e) {\n  g(e);\n}\n" in
+  same_text "near miss: a catch clause binding `e`, resolved, holds" (bindings_outcome text) "holds";
+  let unscoped (tree : Ast.program) : Ast.program =
+    match tree.statements with
+    | Try ({ handler = Some clause; _ } as tried) :: rest -> { tree with statements = Try { tried with handler = Some { clause with scope = None } } :: rest }
+    | _ -> invalid_arg "unscoped: no try first"
+  in
+  same_text "a catch clause that binds but has no scope breaks F7" (bindings_outcome ~plant:unscoped text) "F7: a catch clause at 3:3 has a scope that is not its binding's names";
+  (match Parser.unresolved_program "{\n  f();\n}\nswitch (x) {\n  case 1:\n    f();\n}\n" with
+   | Ok tree ->
+     let resolved = Resolve.program tree Ast.Core in
+     check "a block and a switch that declare nothing have no scope, so no base, after Resolve"
+       (match resolved.tree.statements with [ Block_statement { scope = None; _ }; Switch { scope = None; _ } ] -> true | _ -> false)
+   | Error _ -> check "the unscoped block's program parses" false)
+
+let () =
   (* A `for ... of` item over an array written out is given each item. *)
   same_text "an item of numbers written out is no array" (found_of_outcome "for (const n of [1, 2]) {\n  n.join = 0;\n}\n") "found";
   same_text "near miss: an item of arrays written out is an array"
