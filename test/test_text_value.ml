@@ -114,6 +114,16 @@ let () =
   check "polymorphic = on two texts raises" (raises_invalid_argument (fun () -> a = b));
   check "polymorphic <> on two texts raises" (raises_invalid_argument (fun () -> a <> b))
 
+(* of_ascii_byte: every ASCII byte's one-byte text, shared; 128 and -1 are
+   refused. *)
+let () =
+  check "of_ascii_byte gives each ASCII byte's text"
+    (List.for_all (fun byte -> T.to_string (T.of_ascii_byte byte) = String.make 1 (Char.chr byte)) (List.init 128 Fun.id));
+  check "of_ascii_byte shares its texts" (T.of_ascii_byte 97 == T.of_ascii_byte 97);
+  check "of_ascii_byte 128 raises" (raises_invalid_argument (fun () -> T.of_ascii_byte 128));
+  check "of_ascii_byte -1 raises" (raises_invalid_argument (fun () -> T.of_ascii_byte (-1)));
+  check "a one-byte ASCII sub is the shared text" (T.sub (stored "xay") ~start_byte:1 ~length_in_bytes:1 == T.of_ascii_byte 97)
+
 let sign n = if n < 0 then -1 else if n > 0 then 1 else 0
 
 let samples = [ ""; "a"; "ab"; "abc"; "b"; "B"; "\x7f"; "\xc2\x80"; "\xc3\xa9"; "a\xc3\xa9"; "\xf0\x9f\x98\x80"; "\xe2\x82\xac"; "aa"; "a\x00" ]

@@ -630,8 +630,8 @@ change; port against one pinned commit per unit, as the middle does.
    js/bench, js/probes and fib(22). No change in this lane: a report and a
    list of improvements for after the cutover (the 400-callback limit
    among them). The string append's fix moved to lane 7 (choice 5,
-   revised 2026-12-14); the `quadratic-string-build` marker on
-   `Instructions.local_appended` stays until then.
+   revised 2026-12-14); the `quadratic-string-build` markers went with
+   the text value (vm/text_value.ml), which appends in place.
    *The baseline (the vm-speed branch, at d453bbb):* `scripts/speeds.shale`
    (docs/GATES.md, "Speeds") gives, median of 3 in CPU time: OCaml builds
    the compiler clean in 9.4 s of CPU (5.1 s wall on 2 cores); the front

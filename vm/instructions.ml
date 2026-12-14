@@ -185,28 +185,28 @@ let left = (Machine.value_at (machine) (2)) in
 | _ -> ((combined (machine) ~operator:(operator) ~left:(left) ~right:(right) ~at:(at))))
 end
 
+(* A template's next part and the literal text after it, appended to the
+   text so far (the stack's second value), which the part replaces. The text
+   so far is the newest value on its bytes after its first append, so the
+   rest append in place (Text_value.appended). *)
 let template_joined (machine : Machine.machine) ~piece:(piece) ~at:(
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 158) *)
 at) : Machine.machine =
-begin
-let part = (Machine.value_at (machine) (1)) in
-(match (Value_rules.text_of ((machine : Machine.machine).cells) (part)) with
-| Ok (phrase) -> (begin
-let taken = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 162) *)
-(match (Rlist.replace ((machine : Machine.machine).stack) (
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 162) *)
-(U64.minus ((machine : Machine.machine).top) (2))) (Heap.Null)) with Ok value -> value | Error _ -> (Crash.crash "Instructions.template_joined: a template's text so far is on the stack")) in
-let so_far = (match (taken : _ Rlist.replaced).prev with
-| Heap.Text (text) -> ((Text_value.to_string (text)))
-| _ -> ((Crash.crash "Instructions.template_joined: a template's text so far is text"))) in
-let grown = ({ (machine) with stack = (taken : _ Rlist.replaced).list } : Machine.machine) in
-(Machine.replaced (grown) (2) (Heap.Text ((Text_value.of_string ((Rstr.concat (
-(* port-suspect 3 quadratic-string-build: a Str taken out of a list and grown, copied whole here (Heap.Value's Text payload; the builder rule takes record fields only) (Roc line 168) *)
-(Rstr.concat (so_far) (phrase))) (piece)))))))
-end)
-| Error (Inspect.Unsupported (why)) -> ((Machine.with_fault (machine) (((why) ^ ((Value_rules.line_note (at))))))))
-end
+  let part = Machine.value_at machine 1 in
+  let part_text =
+    match part with
+    | Heap.Text text -> Ok text
+    | _ -> Result.map Text_value.of_string (Value_rules.text_of (machine : Machine.machine).cells part)
+  in
+  match part_text with
+  | Ok phrase ->
+    let so_far =
+      match Machine.value_at machine 2 with
+      | Heap.Text text -> text
+      | _ -> Crash.crash "Instructions.template_joined: a template's text so far is text"
+    in
+    Machine.replaced machine 2 (Heap.Text (Text_value.appended (Text_value.appended so_far phrase) (Text_value.of_string piece)))
+  | Error (Inspect.Unsupported why) -> Machine.with_fault machine (why ^ Value_rules.line_note at)
 
 let jumped_if_false (machine : Machine.machine) (count : int) : Machine.machine =
 begin
@@ -384,38 +384,24 @@ let ({ machine = made; id = id; _ } : Machine.placed) = (Machine.placed (machine
 end)
 | Error (Inspect.Unsupported (why)) -> ((Machine.with_fault (machine) (((why) ^ ((Value_rules.line_note (at))))))))
 
+(* `s += piece` on a local slot holding text: the slot's text with the
+   piece appended (in place when the slot's text is the newest on its
+   bytes: Text_value.appended), written back to the slot and left on the
+   stack's top. A slot holding anything else goes through `binary`'s Add. *)
 let local_appended (machine : Machine.machine) (slot : int) (
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 364) *)
 at : Lexer.source_position) : Machine.machine =
-begin
-let piece = (Machine.value_at (machine) (1)) in
-(match (Machine.slot_value (machine) (slot)) with
-| Heap.Text (_) -> ((match (Value_rules.added_text ((machine : Machine.machine).cells) (piece)) with
-| Ok (tail) -> (begin
-let taken = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 369) *)
-(match (Rlist.replace ((machine : Machine.machine).stack) ((U64.plus ((machine : Machine.machine).base) (slot))) (Heap.Null)) with Ok value -> value | Error _ -> (Crash.crash "Instructions.local_appended: a slot of the frame")) in
-let grown = (match (taken : _ Rlist.replaced).prev with
-| Heap.Text (text) -> (
-(* port-suspect 3 quadratic-string-build: a Str taken out of a list and grown, copied whole here (Heap.Value's Text payload; the builder rule takes record fields only) (Roc line 371) *)
-(Rstr.concat ((Text_value.to_string (text))) (tail)))
-| _ -> ((Crash.crash "Instructions.local_appended: the slot held text a moment ago"))) in
-let written = ({ (machine) with stack = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 374) *)
-(match (Rlist.set ((taken : _ Rlist.replaced).list) ((U64.plus ((machine : Machine.machine).base) (slot))) (Heap.Text ((Text_value.of_string (grown))))) with Ok value -> value | Error _ -> (Crash.crash "Instructions.local_appended: a slot of the frame")) } : Machine.machine) in
-(Machine.replaced (written) (1) ((Machine.slot_value (written) (slot))))
-end)
-| Error (Inspect.Unsupported (why)) -> ((Machine.with_fault (machine) (((why) ^ ((Value_rules.line_note (at)))))))))
-| old -> (begin
-let added = (binary ((Machine.pushed ((Machine.replaced (machine) (1) (old))) (piece))) (Ast.Add) (at)) in
-(if (Machine.is_running (added)) then (begin
-(Machine.with_slot (added) (slot) ((Machine.value_at (added) (1))))
-end)
-else (begin
-added
-end))
-end))
-end
+  let piece = Machine.value_at machine 1 in
+  match Machine.slot_value machine slot with
+  | Heap.Text text -> (
+    match Value_rules.added_text_value (machine : Machine.machine).cells piece with
+    | Ok tail ->
+      let grown = Heap.Text (Text_value.appended text tail) in
+      Machine.replaced (Machine.with_slot machine slot grown) 1 grown
+    | Error (Inspect.Unsupported why) -> Machine.with_fault machine (why ^ Value_rules.line_note at))
+  | old ->
+    let added = binary (Machine.pushed (Machine.replaced machine 1 old) piece) Ast.Add at in
+    if Machine.is_running added then Machine.with_slot added slot (Machine.value_at added 1) else added
 
 let update_answer (({ delta = delta; fixity = fixity; at = _; _ } : Bytecode.update) : Bytecode.update) (old : float) : Heap.value =
 (match fixity with

@@ -330,6 +330,14 @@ else (begin
 (text_of (cells) (subject))
 end))
 
+(* An operand of `+` as a text value: a text is itself, so appending to it
+   can write in place (Text_value.appended); anything else is
+   [added_text]'s string, with its faults. *)
+let added_text_value (cells : Heap.cell Rlist.t) (subject : Heap.value) : (Text_value.t, Inspect.line_of_error) result =
+  match subject with
+  | Heap.Text text -> Ok text
+  | _ -> Result.map Text_value.of_string (added_text cells subject)
+
 let builtin_constructor (cells : Heap.cell Rlist.t) (subject : Heap.value) : Rstr.t option =
 (match subject with
 | Heap.Reference (id) -> ((match (Heap.cell_at (cells) (id)) with
@@ -574,10 +582,10 @@ let is_texty = (fun subject ->
 | Heap.Reference (_) -> (true)
 | _ -> (false))) in
 (if (((is_texty (left))) || ((is_texty (right)))) then (begin
-(match (let evaluated_1 = (added_text ((machine).cells) (left)) in
-let evaluated_2 = (added_text ((machine).cells) (right)) in
+(match (let evaluated_1 = (added_text_value ((machine).cells) (left)) in
+let evaluated_2 = (added_text_value ((machine).cells) (right)) in
 (evaluated_1, evaluated_2)) with
-| (Ok (x), Ok (y)) -> (({ machine = machine; value = Heap.Text ((Text_value.of_string ((Rstr.concat (x) (y))))) } : got))
+| (Ok (x), Ok (y)) -> (({ machine = machine; value = Heap.Text ((Text_value.appended (x) (y))) } : got))
 | (Error (Inspect.Unsupported (why)), _) -> ((fault_got (machine) (((why) ^ ((line_note (site)))))))
 | (_, Error (Inspect.Unsupported (why))) -> ((fault_got (machine) (((why) ^ ((line_note (site))))))))
 end)

@@ -36,7 +36,8 @@ const JS_VM = "_build/default/commands/js_vm.exe"
 const WANT = "timing: the VM's linear-time tripwires, run on purpose"
 const RUNS = 3
 const MAX_RATIO_TENTHS = 30
-const N_BOUND_MS = 5000
+-- About ten times the 100 to 300 ms an N run is chosen to take.
+const N_BOUND_MS = 2000
 const SLACK_MS = 500
 const MIN_NET_MS = 50
 -- A known cliff's 2N run may take this many times t(N), plus SLACK_MS:
@@ -50,10 +51,16 @@ const PROBES = {
   {file = "length_walk.js", n = 80000},
   {file = "index_walk.js", n = 40000},
   {file = "char_code_walk.js", n = 80000},
+  {file = "append_local.js", n = 120000},
+  {file = "append_assign.js", n = 120000},
+  {file = "append_captured.js", n = 60000},
+  {file = "append_field.js", n = 80000},
+  {file = "append_template.js", n = 60000},
 }
 
 -- Each known cliff: its file under PROBES_DIR, its N, and why it stays.
 const KNOWN_CLIFFS = {
+  {file = "append_with_temporary.js", n = 2000, why = "a temporary off the accumulator takes its bytes: decided, ropes are the later option"},
 }
 
 function median(values)
