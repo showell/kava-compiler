@@ -27,6 +27,7 @@ type class_body = { constructor : constructor_kind; methods : (string * Ast.func
 type class_refusal =
   | Two_classes_named of string
   | Extends_other
+  | Extends_out_of_scope of string
   | Never_ends
   | Two_constructors
   | Two_statics of string

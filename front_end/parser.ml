@@ -151,7 +151,9 @@ let desugared_functions = 2
    current token. *)
 let class_refusal_here parser refusal = refuse_here parser (Class_desugaring.class_refusal refusal)
 
-(* A class's parent: `extends` a class declared above, or none. *)
+(* A class's parent: `extends` a class declared above in this scope or
+   one around it, or none. A class declared above in a scope that has
+   ended is refused by name. *)
 let class_parent parser : Class_desugaring.parent * state =
   if is_word parser "extends" then
     let onward = next_state parser in
@@ -159,6 +161,7 @@ let class_parent parser : Class_desugaring.parent * state =
     | Name text -> (
       match parsed_class_named parser text with
       | Some parent -> (Extends parent, next_state onward)
+      | None when String_set.mem text parser.parsed_class_names -> class_refusal_here onward (Extends_out_of_scope text)
       | None -> class_refusal_here onward Extends_other)
     | _ -> class_refusal_here onward Extends_other
   else (Base, parser)
@@ -307,7 +310,8 @@ and block parser : Ast.block * state =
   let opened = or_fault (expect_punct parser "{") in
   let statements, closing = statements_until opened ~closes:(fun state -> is_punct state "}") ~unended:"a block that never ends (expected `}`)" in
   let scope = Option.map Ast.parsed_scope (or_fault (Scope_layout.statements_scope statements)) in
-  ({ statements = statements; scope; captures = capture_since closing functions_before }, next_state closing)
+  (* A class declared in the block is in scope only inside it. *)
+  ({ statements = statements; scope; captures = capture_since closing functions_before }, { (next_state closing) with classes = parser.classes })
 
 (* The body of `if`, `while` or `for`: one statement, not a declaration. *)
 and body_statement parser : Ast.statement * state =
@@ -346,6 +350,7 @@ and class_declaration parser : Ast.statement * state =
       functions = after_body.functions + desugared_functions;
       next_number = desugared.next_number;
       classes = String_map.add name desugared.parsed_class after_body.classes;
+      parsed_class_names = String_set.add name after_body.parsed_class_names;
       class_table = Class_desugaring.class_added after_body.class_table ~keyword:site desugared.entry }
   in
   (Ast.Declare (Ast.Let, desugared.declarators), after)
@@ -1084,7 +1089,8 @@ and switch_statement parser : Ast.statement * state =
   let switched : Ast.switch_statement =
     { discriminant = discriminant; cases = cases; scope; captures = capture_since closing functions_before }
   in
-  (Ast.Switch switched, state_outside ~inner:(next_state closing) ~outer:parser)
+  (* A class declared in a case is in scope only inside the switch. *)
+  (Ast.Switch switched, { (state_outside ~inner:(next_state closing) ~outer:parser) with classes = parser.classes })
 
 (* `try` with its block, then `catch`, `finally` or both. *)
 and try_statement parser : Ast.statement * state =

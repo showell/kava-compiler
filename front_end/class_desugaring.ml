@@ -44,6 +44,7 @@ type class_body = { constructor : constructor_kind; methods : (string * Ast.func
 type class_refusal =
   | Two_classes_named of string
   | Extends_other
+  | Extends_out_of_scope of string
   | Never_ends
   | Two_constructors
   | Two_statics of string
@@ -132,6 +133,7 @@ let class_refusal refusal =
   match refusal with
   | Two_classes_named name -> "unsupported: two classes named `" ^ name ^ "`"
   | Extends_other -> "unsupported: `extends` of anything but a class declared above"
+  | Extends_out_of_scope name -> "unsupported: `extends " ^ name ^ "`, a class declared in a block, a switch or a function that has ended (declare it in this scope or one around it)"
   | Never_ends -> "a class that never ends (expected `}`)"
   | Two_constructors -> "SyntaxError: A class may only have one constructor"
   | Two_statics name -> "unsupported: two static methods named `" ^ name ^ "`"

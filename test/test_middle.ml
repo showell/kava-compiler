@@ -1444,6 +1444,25 @@ let () =
   same_text "near miss: a class declaration has its entry"
     (class_table_outcome "class A {}\n")
     "0 A<- constructor 0 maker 1 [] 3 declarators";
+  (* `extends` reads the classes in scope: this one or one around it. *)
+  same_text "`extends` of a class declared in a function that has ended is refused"
+    (class_table_outcome "function f() {\n  class A {}\n}\nclass B extends A {}\n")
+    "fault: unsupported: `extends A`, a class declared in a block, a switch or a function that has ended (declare it in this scope or one around it)";
+  same_text "`extends` of a class declared in a block that has ended is refused"
+    (class_table_outcome "{\n  class A {}\n}\nclass B extends A {}\n")
+    "fault: unsupported: `extends A`, a class declared in a block, a switch or a function that has ended (declare it in this scope or one around it)";
+  same_text "`extends` of a class declared in a switch's case is refused after the switch"
+    (class_table_outcome "switch (1) {\n  case 1:\n    class A {}\n}\nclass B extends A {}\n")
+    "fault: unsupported: `extends A`, a class declared in a block, a switch or a function that has ended (declare it in this scope or one around it)";
+  same_text "near miss: `extends` of a class declared earlier in the same scope"
+    (class_table_outcome "function f() {\n  class A {}\n  class B extends A {}\n}\n")
+    "17 A<- constructor 0 maker 1 [] 3 declarators; 30 B<A constructor 2 maker 3 [] 4 declarators";
+  same_text "near miss: `extends` of a class declared earlier in an enclosing scope"
+    (class_table_outcome "class A {}\nfunction f() {\n  class B extends A {}\n}\n")
+    "0 A<- constructor 0 maker 1 [] 3 declarators; 28 B<A constructor 2 maker 3 [] 4 declarators";
+  same_text "near miss: `extends` of a class declared later keeps its own refusal"
+    (class_table_outcome "class B extends A {}\nclass A {}\n")
+    "fault: unsupported: `extends` of anything but a class declared above";
   same_text "no class: an empty table, which holds" (class_table_outcome "const a = 1;\n") "";
   (* The invariant beside its plants. *)
   let renamed table = Class_desugaring.Offset_map.map (fun (entry : Class_desugaring.class_entry) -> { entry with class_name = "Z" }) table in
