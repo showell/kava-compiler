@@ -1,0 +1,4 @@
+; browser/ is the browser build's own project (browser/dune-project): the
+; js_of_ocaml and wasm_of_ocaml modes need dune 3.17, past the system dune
+; the gates build with, so this build never reads it.
+(dirs (:standard \ browser))

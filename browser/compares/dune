@@ -1,0 +1,11 @@
+; The oracle compares built for the browser's two targets, js_of_ocaml
+; (32-bit int) and wasm_of_ocaml (31-bit int), beside the native one:
+; scripts/browser_targets.shale builds them and fails on any integer
+; overflow the compilers report. The sources are checks/'s own.
+(copy_files# (files ../checks/{compare_numbers,compare_vm,compare_resolved_trees}.ml))
+
+(executables
+ (names compare_numbers compare_vm compare_resolved_trees)
+ (modes exe js wasm)
+ (libraries compiler vm roc oracle_compare vm_commands middle)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
