@@ -25,6 +25,8 @@ open Parser_basics
 
 exception Fault of Lexer.fault
 
+module Name_set = Set.Make (String)
+
 (* A result's value, or its fault raised. *)
 let or_fault = function Ok value -> value | Error fault -> raise (Fault fault)
 
@@ -397,31 +399,32 @@ and function_body parser ~name ~parameters ~position ~functions_before : Ast.fun
 (* `(a, [b, c] = d, ...rest)`: the names in order, each once, and the
    binding, Plain when every parameter is a name with no default. *)
 and parameter_list parser : Ast.parameters * state =
-  let rec more state ~names ~items ~rest ~plain =
+  (* [names] is newest first; [seen] holds their names, so each check is
+     a set lookup and the list is reversed once, at the `)`. *)
+  let rec more state ~names ~seen ~items ~rest ~plain =
     if is_punct state ")" then
       let binding = if plain then Ast.Plain else Ast.Patterned { items = List.rev items; rest } in
-      (({ names; binding } : Ast.parameters), next_state state)
+      (({ names = List.rev names; binding } : Ast.parameters), next_state state)
     else begin
       let rests = is_punct state "..." in
       let bound, after_pattern = pattern (if rests then next_state state else state) Declaring in
-      let add names (bound : Ast.parameter_name) =
-        if List.exists (fun (named : Ast.parameter_name) -> named.name = bound.name) names then
-          refuse_here state ("unsupported: two parameters named `" ^ bound.name ^ "`")
-        else Long_lists.append names [ bound ]
+      let add (names, seen) (bound : Ast.parameter_name) =
+        if Name_set.mem bound.name seen then refuse_here state ("unsupported: two parameters named `" ^ bound.name ^ "`")
+        else (bound :: names, Name_set.add bound.name seen)
       in
-      let names = List.fold_left add names (Ast.pattern_bindings bound) in
+      let names, seen = List.fold_left add (names, seen) (Ast.pattern_bindings bound) in
       if rests then begin
         if not (is_punct after_pattern ")") then refuse_here after_pattern "SyntaxError: Rest parameter must be last formal parameter";
-        more after_pattern ~names ~items ~rest:(Some bound) ~plain:false
+        more after_pattern ~names ~seen ~items ~rest:(Some bound) ~plain:false
       end
       else
         let default, after_default = default_after after_pattern bound in
         let plain = plain && match (bound, default) with Leaf _, None -> true | _ -> false in
         let item : Ast.defaulted_pattern = { pattern = bound; default } in
-        more (or_fault (after_part after_default ")" "the parameters")) ~names ~items:(item :: items) ~rest ~plain
+        more (or_fault (after_part after_default ")" "the parameters")) ~names ~seen ~items:(item :: items) ~rest ~plain
     end
   in
-  more (or_fault (expect_punct parser "(")) ~names:[] ~items:[] ~rest:None ~plain:true
+  more (or_fault (expect_punct parser "(")) ~names:[] ~seen:Name_set.empty ~items:[] ~rest:None ~plain:true
 
 (* `= value` after a pattern, or no default. *)
 and default_after parser bound : Ast.expression option * state =
