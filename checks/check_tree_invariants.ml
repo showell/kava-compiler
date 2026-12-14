@@ -206,14 +206,22 @@ let operation_name operation =
    Written nodes of one operation kind share an offset. Each node's key is
    its own position, as C1 places it: a compound assignment's or a step's
    read of a member or an index target at that Assign's or Update's
-   position, besides its own operation. Gives how many keys were held. *)
+   position, besides its own operation. And a Desugared node is never
+   keyed: no Desugared node of an operation sits at a key a Written node of
+   that operation holds, so a lookup by key never meets a node the parser
+   made with no text of its own (F1). Gives how many keys were held. *)
 let check_operation_keys (tree : Ast.program) =
   let keys = Hashtbl.create 1024 in
+  (* The Desugared nodes' would-be keys, held to [keys] once every Written
+     node is keyed. *)
+  let desugared = ref [] in
   let key operation (position : Lexer.source_position) =
-    if position.origin = Written then
+    match position.origin with
+    | Written ->
       if Hashtbl.mem keys (operation, position.offset) then
         broken "C1: two Written nodes are %s at %d:%d (byte %d)" (operation_name operation) position.line position.column position.offset
       else Hashtbl.replace keys (operation, position.offset) ()
+    | Desugared -> desugared := (operation, position) :: !desugared
   in
   let target_read (aimed : Ast.target) position =
     match aimed with To_member _ -> key Member_read position | To_index _ -> key Index_read position | To_name _ -> ()
@@ -238,6 +246,11 @@ let check_operation_keys (tree : Ast.program) =
     | _ -> ()
   in
   block { on_expression; on_function_start = (fun () -> ()); on_function = (fun _ -> ()); on_position = (fun _ _ -> ()); on_parameter = ignore; on_pattern } tree;
+  List.iter
+    (fun (operation, (position : Lexer.source_position)) ->
+      if Hashtbl.mem keys (operation, position.offset) then
+        broken "F1: a Desugared node at %d:%d is %s at a C1 key, byte %d, a Written node's" position.line position.column (operation_name operation) position.offset)
+    !desugared;
   Hashtbl.length keys
 
 (* F2: the numbers of [tree]'s functions are distinct and run 0 to n-1.
@@ -263,17 +276,15 @@ let check_function_numbers (tree : Ast.program) =
 
 (* F1: where each position comes from. Every Written position starts a
    token (by its offset); a Written parameter's token is its name; a
-   Desugared position sits at a `class` or a `super` token (the class
-   keyword's place, or a `super.m` member's), and at no offset a Written
-   position of the tree holds; and a name or member key only the
-   desugaring spells (one starting with `#` or with `þ`) is Desugared, but
-   for the `#construct` callee of the parser's `super(...)` call, written
-   at `super`. Gives how many positions
-   were checked. *)
+   Desugared position sits at a `class`, a `super` or a `function` token
+   (the class keyword's place, a `super.m` member's or a `super(...)`
+   call's parts, or a named function expression's own name and return);
+   and a name or member key only the desugaring spells (one starting with
+   `#` or with `þ`) is Desugared. That no Desugared node is a C1 key is
+   check_operation_keys'. Gives how many positions were checked. *)
 let check_origins (tokens : Lexer.token list) (tree : Ast.program) =
   let at = Hashtbl.create 1024 in
   List.iter (fun (token : Lexer.token) -> Hashtbl.replace at token.position.offset token.kind) tokens;
-  let written = Hashtbl.create 1024 and desugared = Hashtbl.create 64 in
   let checked = ref 0 in
   let on_position name (place : Lexer.source_position) =
     incr checked;
@@ -281,16 +292,13 @@ let check_origins (tokens : Lexer.token list) (tree : Ast.program) =
     let is_desugared_name : bool = match name with Some n -> String.length n > 0 && (n.[0] = '#' || String.starts_with ~prefix:"\195\190" n) | None -> false in
     match place.origin with
     | Written ->
-      Hashtbl.replace written place.offset ();
       (match token with None -> broken "F1: a Written position at %d:%d (byte %d) starts no token" place.line place.column place.offset | Some _ -> ());
-      let is_super_call : bool = token = Some (Lexer.Name "super") && String.starts_with ~prefix:"#construct " (Option.value name ~default:"") in
-      if is_desugared_name && not is_super_call then
+      if is_desugared_name then
         broken "F1: the desugared name %S has a Written position, %d:%d" (Option.get name) place.line place.column
     | Desugared -> (
-      Hashtbl.replace desugared place.offset (place.line, place.column);
       match token with
-      | Some (Lexer.Name ("class" | "super")) -> ()
-      | _ -> broken "F1: a Desugared position at %d:%d sits at no `class` or `super` token" place.line place.column)
+      | Some (Lexer.Name ("class" | "super" | "function")) -> ()
+      | _ -> broken "F1: a Desugared position at %d:%d sits at no `class`, `super` or `function` token" place.line place.column)
   in
   let on_parameter (parameter : Ast.parameter_name) =
     if parameter.position.origin = Written then
@@ -299,9 +307,6 @@ let check_origins (tokens : Lexer.token list) (tree : Ast.program) =
       | _ -> broken "F1: parameter %S's position %d:%d holds no `%s` token" parameter.name parameter.position.line parameter.position.column parameter.name
   in
   block { on_expression = (fun _ -> ()); on_function_start = (fun () -> ()); on_function = (fun _ -> ()); on_position; on_parameter; on_pattern = ignore } tree;
-  Hashtbl.iter
-    (fun offset (line, column) -> if Hashtbl.mem written offset then broken "F1: a Desugared position at %d:%d shares byte %d with a Written one" line column offset)
-    desugared;
   !checked
 
 (* F6: the spans of the ten nodes a trap may wrap. A Written node's span

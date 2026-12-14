@@ -65,7 +65,10 @@ proved and a later layer reads, and both are named.
    builds (`this`, `#arguments`, the maker, a default constructor, the
    methods table, `#construct` calls, `super.m` members;
    class_desugaring.ml:194-279), keeping the class keyword's line and
-   column for messages. Only Written positions are keys (C1). *)
+   column for messages. The parser stamps Desugared on the four nodes it
+   makes with no text of their own: a named function expression's own name
+   and its return, at `function`, and `super(...)`'s `this` and
+   `#construct` callee, at `super`. Only Written positions are keys (C1). *)
 type origin = Written | Desugared
 (* Lexer.source_position = { line : int; column : int; offset : int; origin : origin } *)
 
@@ -138,7 +141,8 @@ Roc-shaped converter drops F1, F2, F3 and F6's fields.
 
 - **F1:** the token at each Written parameter position is that name, and
   every position the desugaring builds is Desugared; and no Desugared
-  position sits at the offset of a Written token's position in the tree.
+  node is a C1 key: none of an operation sits at a key a Written node of
+  that operation holds (check_operation_keys).
 - **C1:** no two Written nodes of one operation kind share an offset,
   each at its own position as C1 places it (gate 3's tree invariants,
   check_operation_keys in checks/check_tree_invariants.ml).

@@ -719,12 +719,16 @@ and function_expression parser site : Ast.expression * state =
   match name with
   | None -> (Ast.Function definition, after)
   | Some name ->
+    (* The wrapper's own name and its return are the parser's, with no
+       text of their own: Desugared, so no key of C1 is theirs (the wrapper
+       call at `function` is Written and keyed there). *)
+    let desugared_site = { site with origin = Desugared } in
     let self : Ast.declarator =
-      { pattern = Leaf (To_name (name, Unresolved, site)); init = Some (Function definition); position = site }
+      { pattern = Leaf (To_name (name, Unresolved, desugared_site)); init = Some (Function definition); position = site }
     in
     let wrapper : Ast.function_definition =
       { name = None; parameters = { names = []; binding = Plain }; locals = [ name ]; base = Binding.unminted;
-        statements = [ Ast.Declare (Self_name, [ self ]); Ast.Return (Ast.Name (name, Unresolved, site)) ];
+        statements = [ Ast.Declare (Self_name, [ self ]); Ast.Return (Ast.Name (name, Unresolved, desugared_site)) ];
         captures = true; form = Ordinary; position = site; number = after.next_number }
     in
     (Ast.Call { callee = Ast.Function wrapper; arguments = []; position = site; span = { start_offset = site.offset; end_offset = consumed_end after } }, { after with functions = after.functions + 1; next_number = after.next_number + 1 })
@@ -841,8 +845,11 @@ and super_call parser (parent : Class_desugaring.parsed_class) : Ast.expression 
   let made = match after.receiver with Constructing now -> now | _ -> invalid_arg "Parser.super_call: the arguments lost the constructor's receiver" in
   if made.this_used then class_refusal_here parser This_before_super
   else
-    let this = Ast.Name ("this", Unresolved, site) in
-    let construct = Ast.Name (Class_desugaring.constructor_name parent.name, Unresolved, site) in
+    (* `this` and the parent's constructor are the parser's, with no text of
+       their own: Desugared, beside the Written call at `super`. *)
+    let desugared_site = { site with origin = Desugared } in
+    let this = Ast.Name ("this", Unresolved, desugared_site) in
+    let construct = Ast.Name (Class_desugaring.constructor_name parent.name, Unresolved, desugared_site) in
     (Ast.Call { callee = construct; arguments = Ast.Single this :: given; position = site; span = node_span parser after }, { after with receiver = Constructing { made with super_called = true } })
 
 (* A template literal after its head: each `${expression}` and the text
