@@ -1,13 +1,13 @@
 ; The VM (docs/VM.md): the 16 modules the transpiler wrote from js/roc's
 ; VM layers V1 to V5 and the bytecode printer (oracles/roc/BytecodeLines.roc),
 ; cut over at roc-js-interpreter f7166ccb with their bodies unchanged, now
-; owned by hand (docs/PLAN.md, "The cutover, layer by layer"). They still
-; read the Roc-shaped tree, so the library depends on `port` until Compile
-; and the rest read the hand Ast (the cutover's later steps). The name lint
+; owned by hand (docs/PLAN.md, "The cutover, layer by layer"). They read
+; the hand Ast alone, so the library does not depend on `port`, and gate 1
+; (gates.shale) fails if any file here names the Roc-shaped tree. The name lint
 ; (scripts/name_lint.shale) does not read this folder yet: its renames are
 ; the improvement pass's.
 (library
  (name vm)
  (wrapped false)
- (libraries roc compiler port)
+ (libraries roc compiler)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))

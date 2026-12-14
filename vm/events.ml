@@ -66,7 +66,10 @@ match (a, b) with
 
 and with_click_handler_argument_is_eq (a : with_click_handler_argument) (b : with_click_handler_argument) =
 ( = ) a.handler b.handler
-&& Equality.token_place_is_eq a.site b.site
+(* Two sites are equal at the same line and column, as Roc's derived
+   equality on a token place reads them (the offset is not compared). *)
+&& U64.is_eq (a.site : Lexer.source_position).line (b.site : Lexer.source_position).line
+&& U64.is_eq (a.site : Lexer.source_position).column (b.site : Lexer.source_position).column
 
 let at_start : queue = ({ clock = 0.0; pending_events = Rlist.empty; made = 0; firing = Idle; on_click = No_handler; on_collect = No_handler } : queue)
 

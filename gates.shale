@@ -11,7 +11,9 @@
 --                                  under review, before its merge)
 --
 -- Gate 1 builds (dune; warnings are errors in the dune flags, but for the
--- ones they turn off, which its line lists), gate 2 runs dune test (the
+-- ones they turn off, which its line lists) and fails if any file under
+-- vm/ names the Roc-shaped tree (`Roc_shaped`; the VM reads the hand Ast
+-- alone since the cutover's S7), gate 2 runs dune test (the
 -- support library's, the compiler's and the transpiler's tests) and the
 -- name lint (scripts/name_lint.shale) and the names fixtures
 -- (scripts/name_fixtures.shale) and the module order's test
@@ -445,8 +447,20 @@ function warnings_off()
   return join(parts, "; ")
 end
 
+-- Gate 1's check that the VM reads the hand Ast alone: no file under vm/
+-- names `Roc_shaped` (the cutover's S7; vm/dune no longer lists `port`).
+function vm_reads_hand_ast_alone()
+  local found = grep_tree("vm", "Roc_shaped")
+  if #found.hits > 0 then
+    for h in found.hits do print(h.path .. ":" .. h.line .. ": " .. h.text) end
+    fail(WHO .. ": 1 vm reads the hand Ast alone: the lines above, under vm/, name Roc_shaped")
+  end
+  print("ok   1 vm reads the hand Ast alone: no file under vm/ names Roc_shaped (" .. found.files .. " files read)")
+end
+
 function main()
   gate("1 build", {"dune", "build"})
+  vm_reads_hand_ast_alone()
   print("--   1 warnings off: " .. warnings_off())
   gate("2 tests (dune test: support library, compiler, transpiler, the Roc-shaped bridge)", {"dune", "test", "--force"})
   -- The name lint (scripts/name_lint.shale): a gate, fast; its header
