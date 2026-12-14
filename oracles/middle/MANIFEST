@@ -1,28 +1,28 @@
 kava-middle-oracles 1
-commit	fe3f57b8b9a3c9f0efdd80d2cf2862d5afa6514d
+commit	f7166ccb669c8d15b150bb6e95c07771e0ee704b
 branch	master
-kava	52cb790b4bf4f893
-found-lines	588334437cd86de9
-printer	oracles/roc/FoundLines.roc	c859b447fff073c23365101644f83349d579ff12
-programs	1534
-files	6136
-digest	0bb048619ad294f30aa95333118bd349
-strip-js	765
-strip-refusal	769
-checked-js	765
-checked-refusal	769
-found-found	1335
+kava	cad53b461e3461d8
+found-lines	fdc79e4a980acbbb
+printer	oracles/roc/FoundLines.roc	03c9dc85519081d85365df6aaa09a254065ade2f
+programs	1578
+files	6312
+digest	97f29155276fa6eb912a36b863e65410
+strip-js	802
+strip-refusal	776
+checked-js	802
+checked-refusal	776
+found-found	1372
 found-refused	tokens	3
 found-refused	reader	54
 found-refused	claims	18
 found-refused	ghosts	4
-found-refused	tree	20
-found-refused	expects	7
+found-refused	tree	21
+found-refused	expects	8
 found-refused	defaults	39
 found-refused	math	9
 found-refused	searches	2
 found-refused	builtins	3
-found-refused	found	40
+found-refused	found	45
 watched	kava/roc
 watched	js/roc
 watched	native/platform
@@ -35,3 +35,5 @@ source	kava/lib
 source	benchmark_races/squares
 source	x86/tests
 source	wasm/tests
+source-extra	oracles/found-extra
+found-extras	44

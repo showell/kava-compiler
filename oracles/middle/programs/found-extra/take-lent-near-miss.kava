@@ -1,0 +1,6 @@
+// take-lent's near miss: a take of an `inout` parameter, which may change it.
+function first(inout q) {
+  return q.take(0);
+}
+own const q = [[1], [2]];
+console.log(first(inout q).length, q.length);

@@ -1,0 +1,7 @@
+kava-found 1
+moves	0
+appends	2
+append	0	5	1	5	1	PlusAssign
+append	1	7	5	7	7	Plus
+takes	0
+take-calls	0

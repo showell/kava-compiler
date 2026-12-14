@@ -1,0 +1,9 @@
+// A take in a `for` loop's body: walked more than once, listed once.
+function drain(own m, n) {
+  let got = 0;
+  for (let i = 0; i < n; i++) {
+    got += m.take(i).length;
+  }
+  return got;
+}
+console.log(drain(new Map([[0, [1]], [1, [2, 3]]]), 2));

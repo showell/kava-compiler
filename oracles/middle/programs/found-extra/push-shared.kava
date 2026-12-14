@@ -1,0 +1,6 @@
+// Refused at `found`: `queue.push(first)` of an owned array would share it (push-shared-near-miss is its near miss).
+own const queue = [];
+own let first = ["x"];
+queue.push(first);
+const back = queue.take(0);
+console.log(back.length);
