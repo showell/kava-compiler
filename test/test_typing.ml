@@ -91,6 +91,62 @@ let () =
   check "unknown keeps its subject and reason"
     (match Known.unknown (Named "null") Is_undefined with Unknown { subject = Named "null"; why = Is_undefined } -> true | _ -> false)
 
+(* ---- Typing_shapes: KavaTypingShapes.roc's test block, then each rule
+   beside its near miss ---- *)
+
+let () =
+  section "typing_shapes";
+  (* KavaTypingShapes.roc:183, "-0 is told from 0, which compares equal to it". *)
+  check "-0 is told from 0, which compares equal to it" (Typing_shapes.is_negative_zero (-0.0) && not (Typing_shapes.is_negative_zero 0.0));
+  let record = Kava_types.Record [ ("b", Whole I32); ("a", Text) ] in
+  same_text "a record's name keeps its fields' written order" (Typing_shapes.written_name record) "{ b: i32, a: string }";
+  same_text "near miss: its spelling sorts them" (Kava_types.spelling record) "{ a: string, b: i32 }";
+  same_text "a Map's and a Set's names" (Typing_shapes.written_name (Map_of (Text, Array_of (Whole I64))) ^ " " ^ Typing_shapes.written_name (Set_of (Whole I32)))
+    "Map<string, i64[]> Set<i32>";
+  same_text "an integer array takes `an`" (Typing_shapes.articled_name (Array_of (Array_of (Whole I64)))) "an i64[][]";
+  same_text "near miss: a number array takes `a`" (Typing_shapes.articled_name (Array_of Number)) "a number[]";
+  check "i32 and i64 meet at i64, either way" (Typing_shapes.meeting_type (Whole I32) (Whole I64) = Some (Whole I64) && Typing_shapes.meeting_type (Whole I64) (Whole I32) = Some (Whole I64));
+  check "i32 and number meet at number" (Typing_shapes.meeting_type (Whole I32) Number = Some Number && Typing_shapes.meeting_type Number (Whole I32) = Some Number);
+  check "near miss: i64 and number meet nowhere" (Typing_shapes.meeting_type (Whole I64) Number = None && Typing_shapes.meeting_type Number (Whole I64) = None);
+  check "a number type meets itself" (Typing_shapes.meeting_type (Whole I64) (Whole I64) = Some (Whole I64));
+  check "near miss: a string meets nothing, itself included" (Typing_shapes.meeting_type Text Text = None);
+  check "an integer literal is spelled whole and safe" (Typing_shapes.is_integer_literal 9007199254740991.0 Integer);
+  check "near miss: past the safe range it is a number" (not (Typing_shapes.is_integer_literal 9007199254740992.0 Integer));
+  check "near miss: `2.0` is a number" (not (Typing_shapes.is_integer_literal 2.0 Decimal));
+  check "i32 holds 2147483647" (Typing_shapes.is_literal_value 2147483647.0 (Whole I32));
+  check "near miss: i32 doesn't hold 2147483648, i64 does" (not (Typing_shapes.is_literal_value 2147483648.0 (Whole I32)) && Typing_shapes.is_literal_value 2147483648.0 (Whole I64));
+  check "near miss: a string holds no number literal" (not (Typing_shapes.is_literal_value 1.0 Text));
+  let number value spelling : Ast.expression = Number (value, spelling) in
+  check "a number's default may be any number literal" (Typing_shapes.is_literal_default (number 2.5 Decimal) Number);
+  check "near miss: an i32's default may not be `2.0`" (not (Typing_shapes.is_literal_default (number 2.0 Decimal) (Whole I32)));
+  check "a string's and a boolean's defaults" (Typing_shapes.is_literal_default (Text "s") Text && Typing_shapes.is_literal_default (Boolean true) Boolean);
+  check "near miss: a name is no literal default" (not (Typing_shapes.is_literal_default (name "k") Number));
+  check "a record of scalars is read by index" (Typing_shapes.is_read_by_index record);
+  check "near miss: a record holding an array is not" (not (Typing_shapes.is_read_by_index (Record [ ("xs", Array_of Number) ])));
+  check "a declared i32 fits an i64 place" (Typing_shapes.is_fit (Declared (Whole I32)) (Whole I64));
+  check "near miss: a declared i64 doesn't fit a number place" (not (Typing_shapes.is_fit (Declared (Whole I64)) Number));
+  check "a declared array fits its own type" (Typing_shapes.is_fit (Declared (Array_of Number)) (Array_of Number));
+  check "near miss: an inferred array fits no place, its own type's included" (not (Typing_shapes.is_fit (Plain (Array_of Number)) (Array_of Number)));
+  check "an inferred i32 fits its own place" (Typing_shapes.is_fit (Plain (Whole I32)) (Whole I32));
+  check "near miss: a literal fits no place by itself" (not (Typing_shapes.is_fit Literal Number));
+  check "a declared record fits its fields in another order (equal by spelling)"
+    (Typing_shapes.is_fit (Declared (Record [ ("a", Text); ("b", Whole I32) ])) record);
+  check "a function's evidence is a function" (Typing_shapes.evidence (Known.unknown Unnamed Is_function) = A_function);
+  check "near miss: a class is unproved" (Typing_shapes.evidence (Known.unknown Unnamed Is_class) = Unproved);
+  check "an operand's provenance" (Typing_shapes.operand (Declared Text) = Typed_operand (Text, Declared_type) && Typing_shapes.operand (Plain Text) = Typed_operand (Text, Inferred_type));
+  check "split answers a fresh string array" (Typing_shapes.text_method_answer "split" = Some (Array_of Text));
+  check "near miss: `at` has no listed answer" (Typing_shapes.text_method_answer "at" = None);
+  let parameter name shape is_rest : Typing_shapes.parameter_types = { name; shape; is_rest } in
+  let rest_signature : Typing_shapes.function_types =
+    { name = Some "f"; parameters = [ parameter "a" (Some Text) false; parameter "xs" (Some (Array_of (Whole I32))) true ]; result = Void_result }
+  in
+  check "a rest fills every argument from its place on, as its item's type"
+    (Typing_shapes.filled_parameter rest_signature 5 = Some (parameter "xs" (Some (Whole I32)) true));
+  check "near miss: before the rest, the argument's own parameter" (Typing_shapes.filled_parameter rest_signature 0 = Some (parameter "a" (Some Text) false));
+  let plain_signature = { rest_signature with parameters = [ parameter "a" (Some Text) false ] } in
+  check "near miss: with no rest, past the last there is none" (Typing_shapes.filled_parameter plain_signature 1 = None);
+  check "kava's conversions are reserved, `indexOfFrom` last" (List.nth Typing_shapes.reserved_names 7 = "indexOfFrom" && List.length Typing_shapes.reserved_names = 8)
+
 let () =
   List.iter (fun (name, count) -> Printf.printf "%s: %d cases\n" name !count) (List.rev !module_counts);
   Printf.printf "TYPING LEAVES: %d of %d cases\n" (!checks - !failures) !checks;
