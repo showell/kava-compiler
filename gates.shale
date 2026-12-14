@@ -502,6 +502,22 @@ function main()
   places()
   numbers()
   vm_end_to_end()
+  -- The VM's linear-time tripwires (scripts/linear_time_tripwires.shale,
+  -- checks/linear_time/): each probe at N and 2N, the median of paired
+  -- rounds' ratios, fails past 3 (linear 2, quadratic 4); the known cliff
+  -- must stay quadratic until it is fixed. About 23 s, the slowest line here.
+  local trip = run({"shale", "scripts/linear_time_tripwires.shale"}, {timeout_ms = 300000, tail = 60})
+  if trip.ended ~= "exit" or trip.code ~= 0 then
+    print(trip.out)
+    fail(WHO .. ": 3 linear-time tripwires failed")
+  end
+  local trip_said = {}
+  for h in re_lines(trip.out, "^(ok|WARN|skip) ") do push(trip_said, h.text) end
+  if #trip_said == 0 then
+    print(trip.out)
+    fail(WHO .. ": 3 linear-time tripwires printed no ok line")
+  end
+  print(join(trip_said, "\n") .. " (" .. trip.ms .. " ms in all)")
   fresh()
   freshness()
   -- The number divergence report's one line (docs/GATES.md): never fails.
