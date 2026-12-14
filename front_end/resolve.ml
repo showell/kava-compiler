@@ -5,18 +5,26 @@
 (* Resolve: the parsed tree with each name's slot placed. A name is local
    (how many scopes out it was declared, and its index among that scope's
    names), global (one of the library's names) or undeclared. ScopeLayout
-   gave every scope its names as the parser read them; this pass only looks
-   them up. It is pure and total: it raises nothing. *)
+   gave every scope its names as the parser read them; this pass looks
+   them up, and gives each scope it enters a base and each local slot its
+   binding (docs/MIDDLE_TYPES.md, F7). It is pure and total: it raises
+   nothing, and its one counter, the next scope's base, lives in one call
+   of [program]. *)
 
 module Places = Map.Make (String)
 
-(* A tree with every name's slot placed. resolve.mli makes it private, so
-   [program] alone makes one, and the printer takes nothing else. *)
-type resolved_program = { tree : Ast.program }
+(* A tree with every name's slot placed, and the count its binding ids
+   lie below (F7). resolve.mli makes it private, so [program] alone makes
+   one, and the printer takes nothing else. *)
+type resolved_program = { tree : Ast.program; binding_count : int }
+
+(* A scope Resolve entered: its names' indexes, and its base (F7). *)
+type frame = { places : int Places.t; base : Binding.t }
 
 (* The scopes around a node: the frames, innermost first, and outside them
-   all the library's names. *)
-type scopes = { frames : int Places.t list; globals : int Places.t }
+   all the library's names; and the next scope's base, one counter for the
+   program, so each scope's bindings follow the last one's. *)
+type scopes = { frames : frame list; globals : int Places.t; next_base : Binding.t ref }
 
 (* A scope's names, each with its index; a name listed twice keeps its
    first index. *)
@@ -28,21 +36,32 @@ let frame (names : string list) : int Places.t =
   in
   places
 
-(* The scopes inside a new scope of these names. *)
-let enter (scopes : scopes) (names : string list) : scopes = { scopes with frames = frame names :: scopes.frames }
+(* The scopes inside a new scope of these names, and its base: the next
+   one, past which the counter moves by the names' count. *)
+let enter (scopes : scopes) (names : string list) : scopes * Binding.t =
+  let base = !(scopes.next_base) in
+  scopes.next_base := Binding.nth base (List.length names);
+  ({ scopes with frames = { places = frame names; base } :: scopes.frames }, base)
+
+(* The scopes inside a scope that may be absent (a block's, a switch's,
+   a catch clause's), and its base: the node's own, unminted, when absent. *)
+let enter_if (scopes : scopes) (names : string list option) (unentered : Binding.t) : scopes * Binding.t =
+  match names with Some names -> enter scopes names | None -> (scopes, unentered)
 
 let slot (scopes : scopes) (name : string) : Ast.slot =
   let rec find hops frames =
     match frames with
-    | places :: outer -> (
-      match Places.find_opt name places with Some index -> Ast.Local { hops; index } | None -> find (hops + 1) outer)
+    | { places; base } :: outer -> (
+      match Places.find_opt name places with
+      | Some index -> Ast.Local { hops; index; binding = Binding.nth base index }
+      | None -> find (hops + 1) outer)
     | [] -> ( match Places.find_opt name scopes.globals with Some index -> Ast.Global index | None -> Ast.Undeclared)
   in
   find 0 scopes.frames
 
 let rec block (scopes : scopes) (block : Ast.block) : Ast.block =
-  let inner = match block.scope with Some names -> enter scopes names | None -> scopes in
-  { block with statements = Long_lists.map (statement inner) block.statements }
+  let inner, base = enter_if scopes block.scope block.base in
+  { block with base; statements = Long_lists.map (statement inner) block.statements }
 
 (* One case for each statement form: long, as a dispatcher is. *)
 and statement (scopes : scopes) (source : Ast.statement) : Ast.statement =
@@ -54,21 +73,23 @@ and statement (scopes : scopes) (source : Ast.statement) : Ast.statement =
   | If (test, yes, no) -> If (expression scopes test, statement scopes yes, statement scopes no)
   | While loop -> While { loop with test = expression scopes loop.test; body = statement scopes loop.body }
   | For loop ->
-    let inner = enter scopes loop.names in
+    let inner, base = enter scopes loop.names in
     For
       {
         loop with
+        base;
         init = statement inner loop.init;
         test = Option.map (expression inner) loop.test;
         update = Option.map (expression inner) loop.update;
         body = statement inner loop.body;
       }
   | For_of loop ->
-    let inner = enter scopes loop.names in
+    let inner, base = enter scopes loop.names in
     (* The iterable is read outside the loop's scope. *)
     For_of
       {
         loop with
+        base;
         pattern = pattern inner loop.pattern;
         iterable = expression scopes loop.iterable;
         body = statement inner loop.body;
@@ -77,7 +98,7 @@ and statement (scopes : scopes) (source : Ast.statement) : Ast.statement =
   | Return tree -> Return (expression scopes tree)
   | Throw (tree, site) -> Throw (expression scopes tree, site)
   | Switch switch ->
-    let inner = match switch.scope with Some names -> enter scopes names | None -> scopes in
+    let inner, base = enter_if scopes switch.scope switch.base in
     let case (each : Ast.case) : Ast.case =
       {
         test = Option.map (expression inner) each.test;
@@ -85,15 +106,16 @@ and statement (scopes : scopes) (source : Ast.statement) : Ast.statement =
       }
     in
     (* The discriminant is read outside the cases' scope. *)
-    Switch { switch with discriminant = expression scopes switch.discriminant; cases = Long_lists.map case switch.cases }
+    Switch { switch with base; discriminant = expression scopes switch.discriminant; cases = Long_lists.map case switch.cases }
   | Try { block = tried; handler; finalizer } ->
     let handler =
       match handler with
       | Some (clause : Ast.catch_clause) ->
-        let inner = match clause.parameter with Some _ -> enter scopes clause.names | None -> scopes in
+        let inner, base = enter_if scopes (Option.map (fun _ -> clause.names) clause.parameter) clause.base in
         Some
           {
             clause with
+            base;
             parameter = Option.map (pattern inner) clause.parameter;
             body = block inner clause.body;
           }
@@ -164,9 +186,10 @@ and element (scopes : scopes) (given : Ast.element) : Ast.element =
 (* A function's parameters and body are read inside its own scope. *)
 and function_definition : 'name. scopes -> 'name Ast.function_shape -> 'name Ast.function_shape =
  fun scopes definition ->
-  let inner = enter scopes definition.locals in
+  let inner, base = enter scopes definition.locals in
   {
     definition with
+    base;
     parameters =
       {
         definition.parameters with
@@ -202,4 +225,6 @@ and target (scopes : scopes) (assigned : Ast.target) : Ast.target =
   | To_index (receiver, key) -> To_index (expression scopes receiver, expression scopes key)
 
 let program (tree : Ast.program) (library : Ast.library) : resolved_program =
-  { tree = block { frames = []; globals = frame (Ast.global_names library) } tree }
+  let next_base = ref Binding.first in
+  let tree = block { frames = []; globals = frame (Ast.global_names library); next_base } tree in
+  { tree; binding_count = Binding.to_int !next_base }

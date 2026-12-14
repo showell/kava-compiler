@@ -145,6 +145,33 @@ let () =
      | _ -> false);
   check "`x++;`: the postfix Update ends past its `++`"
     (match expression_of "x++;" with Some (Update { span; _ }) -> span = { start_offset = 0; end_offset = 3 } | _ -> false);
+  (* F7: a local slot's binding is its declaration's, the same at every
+     read of it and below the program's count. *)
+  check "F7: `x` read before and after a block that shadows it is one binding; the block's `x` is another"
+    (match Front_end.resolved_program "let x = 1; x; { let x = 2; x; } x;" Ast.Core with
+     | Ok
+         { tree =
+             { statements =
+                 [ _; Expression (Name (_, Local { binding = before; _ }, _));
+                   Block_statement { statements = [ _; Expression (Name (_, Local { binding = inner; _ }, _)) ]; _ };
+                   Expression (Name (_, Local { binding = after; _ }, _)) ];
+               _ };
+           binding_count } ->
+       before = after && inner <> before && Binding.to_int before < binding_count && Binding.to_int inner < binding_count
+     | _ -> false);
+  check "near miss: a function's read of an outer `y` is its declaration's binding; a parameter `y` is its own, its function's base"
+    (match Front_end.resolved_program "let y = 1; function f() { return y; } function g(y) { return y; } y;" Ast.Core with
+     | Ok
+         { tree =
+             { statements =
+                 [ _;
+                   Function_declaration { definition = { statements = [ Return (Name (_, Local { hops = 1; binding = captured; _ }, _)) ]; _ }; _ };
+                   Function_declaration { definition = { statements = [ Return (Name (_, Local { hops = 0; binding = parameter; _ }, _)) ]; base; _ }; _ };
+                   Expression (Name (_, Local { binding = outer; _ }, _)) ];
+               _ };
+           _ } ->
+       captured = outer && parameter <> outer && parameter = Binding.nth base 0
+     | _ -> false);
   check "a fault's position: the second `A` of `class A {} class A {}`"
     (match Parser.unresolved_program "class A {} class A {}" with
      | Error fault -> fault.position = { line = 1; column = 18; offset = 17; origin = Written }

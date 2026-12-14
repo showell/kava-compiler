@@ -212,7 +212,7 @@ let class_desugared ~name ~(parent : parent) ~(body : class_body) ~position ~(sp
     | Declared declared -> declared
     | Default -> (
       let plain : Ast.function_definition =
-        { name = None; parameters = { names = []; binding = Plain }; locals = []; statements = [];
+        { name = None; parameters = { names = []; binding = Plain }; locals = []; base = Binding.unminted; statements = [];
           captures = false; form = Ordinary; position = position; number = next_number }
       in
       match parent with
@@ -270,6 +270,7 @@ let class_desugared ~name ~(parent : parent) ~(body : class_body) ~position ~(sp
     { name = Some name;
       parameters = { names = parameters; binding };
       locals = Long_lists.append (Long_lists.map (fun (parameter : Ast.parameter_name) -> parameter.name) parameters) [ "this" ];
+      base = Binding.unminted;
       statements =
         [ Ast.Declare (Const, [ declared "this" (Instance (lineage, own_table)) ]); Expression constructs; Return this ];
       captures = false;

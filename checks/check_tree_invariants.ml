@@ -15,10 +15,11 @@
      spells it (`+=` for Combine Add, `++` for Increment, ...).
    - F1, origins: as check_origins below says.
    - F6, node spans: as check_spans below says.
+   - F7, binding ids: as check_bindings below says.
 
    It prints one line, `tree invariants: <inputs> inputs (<faults> parse
    faults), <functions> functions, <operators> operators, <positions>
-   positions, <spans> spans hold`, or the first input that breaks a
+   positions, <spans> spans, <bindings> bindings hold`, or the first input that breaks a
    rule, with the rule, and exits 1. *)
 
 let read path = In_channel.with_open_bin path In_channel.input_all
@@ -341,11 +342,158 @@ let check_spans (tokens : Lexer.token list) (tree : Ast.program) =
   in
   List.length sorted
 
+(* F7: binding ids. A scope stack of this check's own, beside Resolve's
+   and sharing nothing with it, walks the resolved tree: each scope it
+   opens gets a serial, and a declaration or a Local slot names a place,
+   (serial, index). The places and the binding ids must partition the
+   declarations and slots alike: one binding per place and one place per
+   binding. Besides, every id is below the program's binding_count; a
+   scope opened has a minted base, and a node that opens none keeps the
+   parser's unminted one; a slot's index names its own name in the scope
+   [hops] out; and nothing is left Unresolved. Gives the bindings held.
+   The scopes are the language's: a block's or a switch's cases' when they
+   declare a name, a function's locals, a for loop's names, a for-of's
+   (its iterable read outside), and a catch clause's when it binds. *)
+type opened_scope = { serial : int; names : string array }
+
+let check_bindings (resolved : Resolve.resolved_program) =
+  let count = resolved.binding_count in
+  let binding_at_place = Hashtbl.create 256 and place_of_binding = Hashtbl.create 256 in
+  let next_serial = ref 0 in
+  let pair ((serial, index) as place) (binding : Binding.t) what =
+    let id = Binding.to_int binding in
+    if id < 0 || id >= count then broken "F7: %s has binding %d, not in 0 to %d, the program's count" what id count;
+    (match Hashtbl.find_opt binding_at_place place with
+     | Some held when held <> id -> broken "F7: %s is scope %d's index %d, whose binding is %d, but it has %d" what serial index held id
+     | Some _ -> ()
+     | None -> Hashtbl.replace binding_at_place place id);
+    match Hashtbl.find_opt place_of_binding id with
+    | Some (other_serial, other_index) when (other_serial, other_index) <> place ->
+      broken "F7: binding %d is scope %d's index %d and %s, scope %d's index %d" id other_serial other_index what serial index
+    | Some _ -> ()
+    | None -> Hashtbl.replace place_of_binding id place
+  in
+  let is_unminted (base : Binding.t) : bool = Binding.compare base Binding.unminted = 0 in
+  let open_scope stack names (base : Binding.t) what =
+    if is_unminted base then broken "F7: %s opens a scope, but its base is unminted" what;
+    let serial = !next_serial in
+    incr next_serial;
+    let seen = Hashtbl.create 8 in
+    List.iteri
+      (fun index name ->
+        if not (Hashtbl.mem seen name) then begin
+          Hashtbl.replace seen name ();
+          pair (serial, index) (Binding.nth base index) (Printf.sprintf "the declaration of `%s`" name)
+        end)
+      names;
+    { serial; names = Array.of_list names } :: stack
+  in
+  let open_if stack names base what =
+    match names with
+    | Some names -> open_scope stack names base what
+    | None -> if is_unminted base then stack else broken "F7: %s opens no scope, but its base is minted" what
+  in
+  let slot stack name (s : Ast.slot) =
+    match s with
+    | Local { hops; index; binding } -> (
+      match List.nth_opt stack hops with
+      | None -> broken "F7: `%s` is %d scopes out, but %d are open" name hops (List.length stack)
+      | Some scope ->
+        if index >= Array.length scope.names || scope.names.(index) <> name then
+          broken "F7: `%s` is index %d of the scope %d out, which holds no `%s` there" name index hops name;
+        pair (scope.serial, index) binding (Printf.sprintf "a use of `%s`" name))
+    | Unresolved -> broken "F7: `%s` is left Unresolved" name
+    | Global _ | Undeclared -> ()
+  in
+  let rec expression stack (e : Ast.expression) =
+    let each = expression stack in
+    match e with
+    | Number _ | Text _ | Boolean _ | Null | Undefined -> ()
+    | Name (name, s, _) -> slot stack name s
+    | Template (_, parts, _) -> List.iter each parts
+    | Array_lit (elements, _) -> List.iter (element stack) elements
+    | Object_lit parts -> List.iter (function Ast.Field { value; _ } -> each value | Object_spread (source, _) -> each source) parts
+    | Unary { operand; _ } -> each operand
+    | Binary { left; right; _ } | Logical (_, left, right) | Instance_of (left, right, _, _) -> each left; each right
+    | Conditional (test, yes, no) -> each test; each yes; each no
+    | Assign { target = written; value; _ } -> target stack written; each value
+    | Update { target = written; _ } -> target stack written
+    | Member { receiver; _ } | Optional_member { receiver; _ } -> each receiver
+    | Index { receiver; key; _ } | Optional_index { receiver; key; _ } -> each receiver; each key
+    | Call { callee; arguments; _ } | Optional_call { callee; arguments; _ } | New (callee, arguments, _) -> each callee; List.iter (element stack) arguments
+    | Chain inner | Instance (_, inner) -> each inner
+    | Function definition -> function_shape stack definition
+    | Destructure (bound, value, _) -> pattern stack bound; each value
+  and element stack (e : Ast.element) = match e with Single inner | Spread (inner, _) -> expression stack inner
+  and target stack (t : Ast.target) =
+    match t with
+    | To_name (name, s, _) -> slot stack name s
+    | To_member (receiver, _) -> expression stack receiver
+    | To_index (receiver, key) -> expression stack receiver; expression stack key
+  and pattern stack (p : Ast.pattern) =
+    match p with
+    | Leaf t -> target stack t
+    | Array_pattern (items, rest) ->
+      List.iter (function Ast.Hole -> () | Item item -> defaulted stack item) items;
+      Option.iter (pattern stack) rest
+    | Object_pattern (properties, rest) ->
+      List.iter (fun (property : Ast.property_pattern) -> defaulted stack property.value) properties;
+      Option.iter (pattern stack) rest
+  and defaulted stack (d : Ast.defaulted_pattern) = pattern stack d.pattern; Option.iter (expression stack) d.default
+  and function_shape : 'name. opened_scope list -> 'name Ast.function_shape -> unit =
+   fun stack f ->
+    let inner = open_scope stack f.locals f.base "a function" in
+    (match f.parameters.binding with
+     | Plain -> ()
+     | Patterned { items; rest } -> List.iter (defaulted inner) items; Option.iter (pattern inner) rest);
+    List.iter (statement inner) f.statements
+  and statement stack (s : Ast.statement) =
+    let each = expression stack in
+    match s with
+    | Expression e | Return e | Throw (e, _) -> each e
+    | Declare (_, declarators) -> List.iter (fun (d : Ast.declarator) -> pattern stack d.pattern; Option.iter each d.init) declarators
+    | Function_declaration { definition; slot = s } -> slot stack definition.name s; function_shape stack definition
+    | If (test, yes, no) -> each test; statement stack yes; statement stack no
+    | While loop -> each loop.test; statement stack loop.body
+    | For loop ->
+      let inner = open_scope stack loop.names loop.base "a for loop" in
+      statement inner loop.init;
+      Option.iter (expression inner) loop.test;
+      Option.iter (expression inner) loop.update;
+      statement inner loop.body
+    | For_of loop ->
+      let inner = open_scope stack loop.names loop.base "a for-of loop" in
+      pattern inner loop.pattern;
+      each loop.iterable;
+      statement inner loop.body
+    | Block_statement b -> block stack b
+    | Try t ->
+      block stack t.block;
+      Option.iter
+        (fun (handler : Ast.catch_clause) ->
+          let inner = open_if stack (Option.map (fun _ -> handler.names) handler.parameter) handler.base "a catch clause" in
+          Option.iter (pattern inner) handler.parameter;
+          block inner handler.body)
+        t.handler;
+      Option.iter (block stack) t.finalizer
+    | Switch switched ->
+      each switched.discriminant;
+      let inner = open_if stack switched.scope switched.base "a switch" in
+      List.iter (fun (c : Ast.case) -> Option.iter (expression inner) c.test; List.iter (statement inner) c.statements) switched.cases
+    | Labelled (_, inner) -> statement stack inner
+    | Break _ | Continue _ | Empty -> ()
+  and block stack (b : Ast.block) =
+    let inner = open_if stack b.scope b.base "a block" in
+    List.iter (statement inner) b.statements
+  in
+  block [] resolved.tree;
+  Hashtbl.length place_of_binding
+
 let () =
   match Array.to_list Sys.argv with
   | _ :: (_ :: _ as folders) ->
     let all = List.concat_map Oracle_compare.inputs folders in
-    let positions = ref 0 and spans = ref 0 in
+    let positions = ref 0 and spans = ref 0 and bindings = ref 0 in
     let inputs, faults, functions, operators =
       List.fold_left
         (fun (inputs, faults, functions, operators) path ->
@@ -354,10 +502,11 @@ let () =
           | Error _, _ -> (inputs + 1, faults + 1, functions, operators)
           | Ok _, Error _ -> (Printf.printf "tree invariants: %s parses, but its tokens fault\n" path; exit 1)
           | Ok tree, Ok tokens -> (
-            match (check_function_numbers tree, check_operator_positions tokens tree, check_origins tokens tree, check_spans tokens tree) with
-            | held, operators_held, positions_held, spans_held ->
+            match (check_function_numbers tree, check_operator_positions tokens tree, check_origins tokens tree, check_spans tokens tree, check_bindings (Resolve.program tree Ast.Core)) with
+            | held, operators_held, positions_held, spans_held, bindings_held ->
               positions := !positions + positions_held;
               spans := !spans + spans_held;
+              bindings := !bindings + bindings_held;
               (inputs + 1, faults, functions + held, operators + operators_held)
             | exception Broken why ->
               Printf.printf "tree invariants: %d inputs held; %s breaks one: %s\n" inputs path why;
@@ -365,9 +514,9 @@ let () =
         (0, 0, 0, 0) all
     in
     if inputs = 0 then (print_endline "tree invariants: no inputs"; exit 1);
-    if functions = 0 || operators = 0 || !positions = 0 || !spans = 0 then
-      (Printf.printf "tree invariants: %d inputs, %d functions, %d operators, %d positions, %d spans: a rule checked nothing\n" inputs functions operators !positions !spans; exit 1);
-    Printf.printf "tree invariants: %d inputs (%d parse faults), %d functions, %d operators, %d positions, %d spans hold\n" inputs faults functions operators !positions !spans
+    if functions = 0 || operators = 0 || !positions = 0 || !spans = 0 || !bindings = 0 then
+      (Printf.printf "tree invariants: %d inputs, %d functions, %d operators, %d positions, %d spans, %d bindings: a rule checked nothing\n" inputs functions operators !positions !spans !bindings; exit 1);
+    Printf.printf "tree invariants: %d inputs (%d parse faults), %d functions, %d operators, %d positions, %d spans, %d bindings hold\n" inputs faults functions operators !positions !spans !bindings
   | _ ->
     prerr_endline "usage: check_tree_invariants.exe <folder>...";
     exit 2

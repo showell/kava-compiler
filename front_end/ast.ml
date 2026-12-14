@@ -16,7 +16,10 @@ type form = Ordinary | Makes_instances | Method
    next_number when the function was finished (docs/MIDDLE_TYPES.md, F2). *)
 type function_number = int
 
-type slot = Unresolved | Local of { hops : int; index : int } | Global of int | Undeclared
+(* A name's slot. A Local's [binding] is its declaration's identity
+   (docs/MIDDLE_TYPES.md, F7): Binding.nth of the base of the scope [hops]
+   out and [index]. *)
+type slot = Unresolved | Local of { hops : int; index : int; binding : Binding.t } | Global of int | Undeclared
 
 type binding = Let | Const | Self_name
 
@@ -44,12 +47,13 @@ type expression = Number of float * Lexer.spelling | Text of string | Template o
 and element = Single of expression | Spread of expression * Lexer.source_position
 
 (* A function: its name, of type ['name]; its parameters; its locals
-   (every name its scope declares, its parameters first); its body;
+   (every name its scope declares, its parameters first) and their scope's
+   base (F7: a local's binding is Binding.nth base index); its body;
    whether a function inside it captures its scope; its form; where it
    starts; and its number, the key of its facts. A declaration's name is required and an expression's is not, so
    each has its own ['name] (function_definition, declared_function) and the
    name is stored once. *)
-and 'name function_shape = { name : 'name; parameters : parameters; locals : string list; statements : statement list; captures : bool; form : form; position : Lexer.source_position; number : function_number }
+and 'name function_shape = { name : 'name; parameters : parameters; locals : string list; base : Binding.t; statements : statement list; captures : bool; form : form; position : Lexer.source_position; number : function_number }
 
 (* A function expression's, a method's or a class's function: its name is
    None when it is anonymous. *)
@@ -91,17 +95,20 @@ and function_declaration = { definition : declared_function; slot : slot }
 and label = int
 
 (* A block: its statements; its scope, the names it declares, when it
-   declares any (a scope may hold no name: `let [] = x;`); and whether a
+   declares any (a scope may hold no name: `let [] = x;`), and that
+   scope's base (F7; Binding.unminted when it declares none); and whether a
    function inside it captures that scope. *)
-and block = { statements : statement list; scope : string list option; captures : bool }
+and block = { statements : statement list; scope : string list option; base : Binding.t; captures : bool }
 
 and declarator = { pattern : pattern; init : expression option; position : Lexer.source_position }
 
-and for_loop = { labels : int list; names : string list; init : statement; test : expression option; update : expression option; body : statement; captures : bool }
+(* A loop's [base] is its [names]' scope's (F7). *)
+and for_loop = { labels : int list; names : string list; base : Binding.t; init : statement; test : expression option; update : expression option; body : statement; captures : bool }
 
-and for_of_loop = { labels : int list; binding : binding; pattern : pattern; names : string list; iterable : expression; body : statement; captures : bool; position : Lexer.source_position }
+and for_of_loop = { labels : int list; binding : binding; pattern : pattern; names : string list; base : Binding.t; iterable : expression; body : statement; captures : bool; position : Lexer.source_position }
 
-and switch_statement = { discriminant : expression; cases : case list; scope : string list option; captures : bool }
+(* A switch's [base] is its [scope]'s, as a block's is (F7). *)
+and switch_statement = { discriminant : expression; cases : case list; scope : string list option; base : Binding.t; captures : bool }
 
 (* A switch case: its test, the value of `case value:` (None for
    `default:`), and its statements. *)
@@ -112,8 +119,9 @@ and case = { test : expression option; statements : statement list }
 and try_statement = { block : block; handler : catch_clause option; finalizer : block option }
 
 (* A catch clause: its binding (`catch (pattern)`, or none for `catch`
-   alone), the names it binds, and its body. *)
-and catch_clause = { parameter : pattern option; names : string list; body : block; captures : bool; position : Lexer.source_position }
+   alone), the names it binds and their scope's base (F7; Binding.unminted
+   for `catch` alone), and its body. *)
+and catch_clause = { parameter : pattern option; names : string list; base : Binding.t; body : block; captures : bool; position : Lexer.source_position }
 
 and while_loop = { test : expression; body : statement; order : test_placement; labels : int list }
 

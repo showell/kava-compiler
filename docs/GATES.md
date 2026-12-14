@@ -127,7 +127,16 @@ begin, not as they end, failed it at
 benchmark_kava_programs/city.kava.ExpectsAsCode.js). F3: the token at each Assign's
 and Update's operator position is its operator, spelled by the check's own
 table (planted: a postfix Update's operator position set to its target's
-failed it at benchmark_kava_programs/city.kava.ExpectsAsCode.js).
+failed it at benchmark_kava_programs/city.kava.ExpectsAsCode.js). F7: on
+each resolved tree, the check's own scope stack names each declaration's
+and each Local slot's place (its scope's serial, its index); places and
+binding ids must pair one to one, each id below the program's
+`binding_count`, each slot's index naming its own name, each scope opened
+with a minted base and each node that opens none with the unminted one
+(planted: scopes' ranges made to overlap by one failed it, a binding
+shared by two places; a captured name given the innermost scope's base
+failed it, a use's binding not its place's; both at
+benchmark_kava_programs/city.kava.ExpectsAsCode.js).
 
 Then **the cut fuzz** (`checks/fuzz_cuts.exe`): each input is cut short
 at the start of every 101st token (gates.shale's `CUT_EVERY`), or of its
