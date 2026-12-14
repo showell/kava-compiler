@@ -1,13 +1,17 @@
 (* The VM's heap: every cell by id, and the free list. One store per
-   machine, used linearly: an operation that gives a store consumes the one
-   it was given, and nothing reads or writes a consumed store. Never compare
-   two stores with `=`. *)
+   machine, mutable: an operation that gives a store writes the one it was
+   given in place and gives that same store back, so a read through any
+   name for it sees every write made so far, and nothing can roll a store
+   back to an earlier state. A cell read before a write keeps the contents
+   it held, except an object's properties (Heap.Properties), which are
+   written in place too. Never compare two stores with `=`. *)
 
 open Roc
 
 type t
-(* Abstract: today each id's slot (a live cell, or a freed one holding the
-   free list's next id) in an Rlist, and the free list's head. *)
+(* Abstract: each id's slot (a live cell, or a freed one holding the free
+   list's next id) in a growable array private to heap_store.ml, the ids
+   issued, and the free list's head. *)
 
 val created : unit -> t
 (* A heap that has issued no id. *)

@@ -6,23 +6,28 @@ open Roc
    id (the next lowest freed id, None at the list's end). *)
 type slot = Live of Heap.cell | Freed of int option
 
-(* free is the free list's head: the lowest freed id, None when no id is
-   free. *)
-type t = { slots : slot Rlist.t; free : int option; generation : int }
+(* slots.(0 .. issued - 1) are the ids issued; past issued is spare
+   capacity, never read. free is the free list's head: the lowest freed id,
+   None when no id is free. The array is private to this module, so no
+   reader can take the capacity for the count, or hold the array across a
+   growth that replaces it. *)
+type t = { mutable slots : slot array; mutable issued : int; mutable free : int option }
 
-let created () : t = { slots = Rlist.empty; free = None; generation = 0 }
+let created () : t = { slots = Array.make 1024 (Freed None); issued = 0; free = None }
+
+let slot_at (store : t) (id : int) (crash_text : Rstr.t) : slot =
+  if id < 0 || id >= store.issued then Crash.crash crash_text else store.slots.(id)
 
 let cell (store : t) (id : int) : Heap.cell =
-  match Rlist.get store.slots id with
-  | Ok (Live found) -> found
-  | Ok (Freed _) -> Crash.crash "Heap_store.cell: a live value names a freed cell, so a root was missed"
-  | Error _ -> Crash.crash "Heap_store.cell: a Ref names a cell the heap has"
+  match slot_at store id "Heap_store.cell: a Ref names a cell the heap has" with
+  | Live found -> found
+  | Freed _ -> Crash.crash "Heap_store.cell: a live value names a freed cell, so a root was missed"
 
-let cells_issued (store : t) : int = Rlist.len store.slots
+let cells_issued (store : t) : int = store.issued
 
 (* The free list's next id after a freed cell's. *)
 let freed_next (store : t) (id : int) (crash_text : Rstr.t) : int option =
-  match Rlist.get store.slots id with Ok (Freed next) -> next | Ok (Live _) | Error _ -> Crash.crash crash_text
+  match slot_at store id crash_text with Freed next -> next | Live _ -> Crash.crash crash_text
 
 let cells_in_use (store : t) : int =
   let rec free_count (at : int option) (count : int) : int =
@@ -35,33 +40,40 @@ let cells_in_use (store : t) : int =
 
 type placed = { store : t; id : int }
 
+(* The id is bound before any write: issued is the new id only until the
+   append moves it. *)
 let placed (store : t) (made : Heap.cell) : placed =
   match store.free with
   | None ->
-    { store = { store with slots = Rlist.append store.slots (Live made); free = None }; id = Rlist.len store.slots }
+    let id = store.issued in
+    if id = Array.length store.slots then begin
+      let grown = Array.make (2 * id) (Freed None) in
+      Array.blit store.slots 0 grown 0 id;
+      store.slots <- grown
+    end;
+    store.slots.(id) <- Live made;
+    store.issued <- id + 1;
+    { store; id }
   | Some id ->
     let next = freed_next store id "Heap_store.placed: the free list names only freed cells" in
-    (match Rlist.set store.slots id (Live made) with
-     | Ok slots -> { store = { store with slots; free = next }; id }
-     | Error _ -> Crash.crash "Heap_store.placed: a free cell the heap has")
+    store.slots.(id) <- Live made;
+    store.free <- next;
+    { store; id }
 
 (* The one write of a cell's contents: every writer below goes through it,
-   so a Ref naming no live cell crashes here and nowhere else. *)
+   so a Ref naming no live cell crashes here and nowhere else. The slot is
+   written in place. *)
 let updated (store : t) (id : int) (write : Heap.cell -> Heap.cell) : t =
-  let written (slot : slot) : slot =
-    match slot with
-    | Live found -> Live (write found)
-    | Freed _ -> Crash.crash "Heap_store.updated: a write to a freed cell, so a value still names it and a root was missed"
-  in
-  match Rlist.update store.slots id written with
-  | Ok slots -> { store with slots }
-  | Error _ -> Crash.crash "Heap_store.updated: a Ref names a cell the heap has"
+  (match slot_at store id "Heap_store.updated: a Ref names a cell the heap has" with
+   | Live found -> store.slots.(id) <- Live (write found)
+   | Freed _ -> Crash.crash "Heap_store.updated: a write to a freed cell, so a value still names it and a root was missed");
+  store
 
 let with_property (store : t) (id : int) (key : Rstr.t) (value : Heap.value) : t =
-  updated store id (fun written ->
-    match written with
-    | Heap.Object properties | Heap.Instance (_, properties) -> Heap.Properties.written properties key value; written
-    | _ -> Crash.crash "Heap_store.with_property: the interpreter writes properties only to objects")
+  match slot_at store id "Heap_store.with_property: a Ref names a cell the heap has" with
+  | Live (Heap.Object properties | Heap.Instance (_, properties)) -> Heap.Properties.written properties key value; store
+  | Live _ -> Crash.crash "Heap_store.with_property: the interpreter writes properties only to objects"
+  | Freed _ -> Crash.crash "Heap_store.with_property: a write to a freed cell, so a value still names it and a root was missed"
 
 let with_item (store : t) (id : int) (position : int) (value : Heap.value) : t =
   updated store id (fun written ->
@@ -103,6 +115,7 @@ let with_iterator_at (store : t) (id : int) (next : int) : t =
 let with_variable (store : t) (id : int) (value : Heap.value) : t =
   updated store id (fun _ -> Heap.Variable value)
 
+(* Two immutable numbers, so a mark never sees the store's later writes. *)
 type allocation_mark = { issued : int; free_head : int option }
 
 let allocation_mark (store : t) : allocation_mark = { issued = cells_issued store; free_head = store.free }
@@ -117,77 +130,21 @@ type swept = { store : t; live : int }
 
 (* From the top id down, each unreached cell is freed (a freed one again
    too, since nothing reaches it), so the free list's head ends as the
-   lowest freed id. *)
+   lowest freed id. is_reached must not read the cells, which the walk
+   writes as it goes: the collector's marks are made in full first. *)
 let swept (store : t) ~(is_reached : int -> bool) : swept =
-  let rec walk (at : int) (slots : slot Rlist.t) (free : int option) (live : int) : swept =
-    if at = 0 then { store = { store with slots; free }; live }
+  let rec walk (at : int) (free : int option) (live : int) : swept =
+    if at = 0 then begin
+      store.free <- free;
+      { store; live }
+    end
     else begin
       let at = at - 1 in
-      if is_reached at then walk at slots free (live + 1)
-      else
-        match Rlist.set slots at (Freed free) with
-        | Ok slots -> walk at slots (Some at) live
-        | Error _ -> Crash.crash "Heap_store.swept: inside the cells"
+      if is_reached at then walk at free (live + 1)
+      else begin
+        store.slots.(at) <- Freed free;
+        walk at (Some at) live
+      end
     end
   in
-  walk (cells_issued store) store.slots None 0
-
-(* The linearity guard (until the store is mutable, P6, which removes
-   it). Each store an operation gives carries a new generation from the
-   one counter below; an operation given a store whose generation is not
-   the newest store's crashes, naming itself: a store some operation
-   already consumed was read or written again. Every exported operation
-   below goes through it; the ones above are the unguarded bodies. *)
-
-let generations = ref 0
-let newest = ref 0
-
-let current (name : string) (store : t) : unit =
-  if store.generation <> !newest then
-    Crash.crash
-      (Printf.sprintf "Heap_store.%s: a consumed store was used (its generation %d, the newest %d)" name
-         store.generation !newest)
-
-let stamped (store : t) : t =
-  incr generations;
-  let generation = !generations in
-  newest := generation;
-  { store with generation }
-
-let read_guarded (name : string) (store : t) : t = current name store; store
-
-let created () : t = stamped (created ())
-let cell (store : t) (id : int) : Heap.cell = cell (read_guarded "cell" store) id
-let cells_issued (store : t) : int = cells_issued (read_guarded "cells_issued" store)
-let cells_in_use (store : t) : int = cells_in_use (read_guarded "cells_in_use" store)
-
-let placed (store : t) (made : Heap.cell) : placed =
-  let given = placed (read_guarded "placed" store) made in
-  { given with store = stamped given.store }
-
-let with_property (store : t) (id : int) (key : Rstr.t) (value : Heap.value) : t =
-  stamped (with_property (read_guarded "with_property" store) id key value)
-let with_item (store : t) (id : int) (position : int) (value : Heap.value) : t =
-  stamped (with_item (read_guarded "with_item" store) id position value)
-let with_items_pushed (store : t) (id : int) (values : Heap.value Rlist.t) : t =
-  stamped (with_items_pushed (read_guarded "with_items_pushed" store) id values)
-let with_last_dropped (store : t) (id : int) : t = stamped (with_last_dropped (read_guarded "with_last_dropped" store) id)
-let with_items (store : t) (id : int) (values : Heap.value Rlist.t) : t =
-  stamped (with_items (read_guarded "with_items" store) id values)
-let with_entry (store : t) (id : int) (key : Heap.value) (value : Heap.value) : t =
-  stamped (with_entry (read_guarded "with_entry" store) id key value)
-let without_entry (store : t) (id : int) (key : Heap.value) : t = stamped (without_entry (read_guarded "without_entry" store) id key)
-let cleared (store : t) (id : int) : t = stamped (cleared (read_guarded "cleared" store) id)
-let with_iterator_at (store : t) (id : int) (next : int) : t =
-  stamped (with_iterator_at (read_guarded "with_iterator_at" store) id next)
-let with_variable (store : t) (id : int) (value : Heap.value) : t =
-  stamped (with_variable (read_guarded "with_variable" store) id value)
-
-let allocation_mark (store : t) : allocation_mark = allocation_mark (read_guarded "allocation_mark" store)
-let is_allocated_since (store : t) (mark : allocation_mark) : bool =
-  is_allocated_since (read_guarded "is_allocated_since" store) mark
-let is_free_list_empty (store : t) : bool = is_free_list_empty (read_guarded "is_free_list_empty" store)
-
-let swept (store : t) ~(is_reached : int -> bool) : swept =
-  let given = swept (read_guarded "swept" store) ~is_reached in
-  { given with store = stamped given.store }
+  walk (cells_issued store) None 0

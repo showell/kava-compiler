@@ -12,11 +12,13 @@
 -- machine it was given and gives it back, so a read through a name bound
 -- before the operation sees the operation's writes, never the old state. A
 -- hit is safe only if that read wants the new state, or runs on another
--- path than the consume. The store and the value rules' machine are still
--- persistent and the store keeps its linearity guard (heap_store.ml) until
--- P6 makes it mutable; their hits are judged as they will read then. There
--- is no machine guard any more: the oracles hold the paths the corpus runs,
--- and this lint is the only hold on the rest.
+-- path than the consume. The store is mutable too (P6): an operation
+-- writes the store it was given in place and gives it back, so a store
+-- name read after a consume sees the writes, and a rule that allocates and
+-- then answers with the value rules' machine it was given keeps the
+-- allocation (no rollback). There is no guard on either any more: the
+-- oracles hold the paths the corpus runs, and this lint is the only hold
+-- on the rest.
 --
 -- It reads text, not types, so it is a finder: every hit is read by hand
 -- and either fixed or listed in REVIEWED with why it is safe. What it
