@@ -3,7 +3,8 @@
    (Crash.past_63_bits), never wrapped: Roc's own crashes are past it. One
    exception is outside this module: a transpiled I64 or U64 literal past
    2^62 - 1 is written raw (transpiler/translate.ml's `Integer` case), and OCaml
-   reads 2^62 as min_int. *)
+   reads a decimal 2^62 as min_int and wraps a hex literal up to 2^63 - 1
+   silently (docs/builtins.md, "Open decision for the backends"). *)
 
 type t = int
 

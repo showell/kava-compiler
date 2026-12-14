@@ -603,8 +603,8 @@ superseded: each unit is written by hand, after docs/MIDDLE_TYPES.md's types.
    This is where the wasm and x86 lanes can start. (The VM no longer waits
    for it: it runs stripped JavaScript and needs only the front end, so
    by the 12-11 call its lanes, docs/VM.md, come first, and this order
-   resumes after them, from U4, each unit written by hand; U1 to U3 are
-   transpiled, in generated/.)
+   resumes after them, every unit written by hand: first U1 to U3, which
+   replace the transpiled ones in generated/, then on from U4.)
 7. **U6 cost check and U9 output**, held to the end-to-end oracle. The
    cost check only refuses, so it can come last. Until it lands, the port
    accepts the cost check's refusals (they start `cost: `), and the
