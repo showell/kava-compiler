@@ -856,11 +856,10 @@ at) -> (
 (match (F64.to_u64_try (at)) with Ok value -> value | Error _ -> (Crash.crash "Instructions.iterated: a `for ... of`'s place is a whole number")))
 | _ -> ((Crash.crash "Instructions.iterated: a `for ... of`'s place is a number"))) in
 (if (U64.is_lt (position) ((item_count (machine) (id)))) then (begin
-(let evaluated_1 = (let evaluated_2 = (U64.plus (slot) (1)) in
-let evaluated_3 = Heap.Number ((U64.to_f64 ((U64.plus (position) (1))))) in
-(Machine.with_slot (machine) (evaluated_2) (evaluated_3))) in
-let evaluated_2 = (item_at (machine) (id) (position)) in
-(Machine.pushed (evaluated_1) (evaluated_2)))
+(* The item read first: writing the place consumes the machine. *)
+let item = (item_at (machine) (id) (position)) in
+let counted = (Machine.with_slot (machine) ((U64.plus (slot) (1))) (Heap.Number ((U64.to_f64 ((U64.plus (position) (1))))))) in
+(Machine.pushed (counted) (item))
 end)
 else (begin
 (Machine.with_pc (machine) ((U64.plus ((Machine.pc machine)) (exit))))
