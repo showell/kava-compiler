@@ -39,9 +39,9 @@ let fault_line (fault : Lexer.fault) =
 (* The program [src] compiled on [library], or the line its refusal ends a
    run with. *)
 let compiled src library =
-  match Roc_shaped_parser.program_of src library with
-  | Ok tree -> (
-    match Compile.program tree with
+  match Front_end.resolved_program src (Roc_shaped.hand_library library) with
+  | Ok resolved -> (
+    match Compile.program resolved.tree with
     | Ok program -> Ok program
     | Error (Compile.Unsupported why) -> Error ("js: " ^ why ^ "\n"))
   | Error fault -> Error (fault_line fault)

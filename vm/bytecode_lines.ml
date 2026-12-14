@@ -220,8 +220,8 @@ end);
 end
 
 let dump_of (src : Rstr.t) (library : Roc_shaped_ast.library) : (Rstr.t, Rstr.t) result =
-(match (Roc_shaped_parser.program_of (src) (library)) with
-| Ok (tree) -> ((match (Compile.program (tree)) with
+(match (Front_end.resolved_program (src) ((Roc_shaped.hand_library library))) with
+| Ok (resolved) -> ((match (Compile.program (resolved.tree)) with
 | Ok (program) -> (Ok ((program_text (program))))
 | Error (Compile.Unsupported (why)) -> (Error (("js: " ^ (why) ^ "\n")))))
 | Error (fault) -> (begin
