@@ -1233,15 +1233,24 @@ let () =
   in
   check "a claim over 30 parameters is measured" (found_of_outcome (claimed 30) = "found");
   (* The hazard is a scan that allocates nothing, so it is held by CPU
-     time, the tripwires' bound for such a probe (8). *)
+     time, the tripwires' bound for such a probe (8). Each size is the
+     least of three rounds, each started on a settled heap, so a collection
+     or a busy core (dune test runs the suites in parallel) can't inflate
+     one side alone. *)
   let claim_seconds n =
     let reader = facts_of (claimed n) in
-    let before = Sys.time () in
-    for _ = 1 to 5 do
-      let _ : (unit, Refusal.t) result = Rules_on_reader.claims_measured reader in
-      ()
-    done;
-    Sys.time () -. before
+    let round () =
+      Gc.full_major ();
+      let before = Sys.time () in
+      for _ = 1 to 20 do
+        let _ : (unit, Refusal.t) result = Rules_on_reader.claims_measured reader in
+        ()
+      done;
+      Sys.time () -. before
+    in
+    let first = round () in
+    let second = round () in
+    Float.min first (Float.min second (round ()))
   in
   let ratio = claim_seconds 16000 /. Float.max 1e-6 (claim_seconds 4000) in
   check (Printf.sprintf "a claim's roots are found by a table: CPU ratio %.2f at 4000 against 16000 roots (bound 8.0)" ratio) (ratio <= 8.0)
