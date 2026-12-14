@@ -205,6 +205,9 @@ function sites()
   by_kind["F64 text"] = {"F64.to_str", "F64.from_str"}
   local found = {}
   for folder in FOLDERS do
+    -- A folder that is gone (moved or renamed) fails loudly: skipped, its
+    -- sites would go uncounted.
+    if not exists(folder) then fail(WHO .. ": no folder " .. folder .. "/ (moved or renamed? fix FOLDERS)") end
     for p in sort(glob(folder .. "/*.ml")) do
       local n = 0
       -- A comment names no call, and a string's text (a crash's message) none
