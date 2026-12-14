@@ -893,6 +893,8 @@ let texts = (match (left, right) with
 | (Heap.Undefined, Heap.Undefined) -> (Ok (Inspect.Same))
 | (Heap.Undefined, _) -> (Ok (Inspect.After))
 | (_, Heap.Undefined) -> (Ok (Inspect.Before))
+(* Two texts compare in place: no flattening of either. *)
+| (Heap.Text (x), Heap.Text (y)) -> (Ok ((Value_rules.ordering_of_sign ((Text_value.compare_bytes (x) (y))))))
 | _ -> ((match (let evaluated_1 = (Value_rules.text_of ((machine : Machine.machine).cells) (left)) in
 let evaluated_2 = (Value_rules.text_of ((machine : Machine.machine).cells) (right)) in
 (evaluated_1, evaluated_2)) with

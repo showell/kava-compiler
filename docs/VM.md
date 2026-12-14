@@ -174,7 +174,10 @@ stops at 10,000 calls: the two limits print the same RangeError, so only
 the depth logged before it tells them apart), and `text-aliasing.js` (a text
 appended to while another name, an array, a Map key, an object field, a
 closure or a template still holds an older version: vm/text_value.ml's
-version rule, against Roc's VM, which copies at every append). Each input's first line says
+version rule, against Roc's VM, which copies at every append) and
+`method_edges.js` (the string methods at their edges: empty texts, negative,
+past-the-end and NaN positions, empty phrases, a text built by appends, and
+multibyte text, ending at Roc's refusal of `toUpperCase` on it). Each input's first line says
 what it holds; the gate checks each is its copy under `vm-extra/`.
 
 **Canvas programs have no `.dump`.** js-dump parses on the core library only
@@ -241,7 +244,7 @@ would be a debugging aid for a mismatch, written then, not an oracle.
 **The end-to-end proof**: the playground's 20 programs (9 console and 2
 stripped kava to `.out`, 9 canvas to `.log`), the corpus (72 programs
 and 103 refusals to `.out`, 6 rails to their stops, and every program's
-`.counts` on both schedules) and the 3 extras, all byte for byte. The gate
+`.counts` on both schedules) and the 4 extras, all byte for byte. The gate
 checks that every program of the playground list the refresh read has its
 oracle.
 
