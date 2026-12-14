@@ -24,8 +24,9 @@
 -- middle reads (checks/compare_roc_shaped_trees.ml), checks every input's tokens against its source, runs the
 -- cut fuzz and the fault-text inventory (scripts/fault_texts.shale), and
 -- checks the middle layers' oracles (scripts/middle_oracles_gate.shale)
--- and holds the transpiled reader's strip texts to them
--- (checks/compare_reader_strips.ml, READER_STRIPS) and the transpiled
+-- and holds the hand reader's facts to the `kava-reader 1` oracles
+-- (checks/compare_reader.ml, READER) and its strip texts to the strip
+-- oracles (checks/compare_reader_strips.ml, READER_STRIPS) and the transpiled
 -- ownership rules to the `kava-found 1` oracles (checks/compare_found.ml,
 -- FOUND); and checks the VM's oracles (scripts/vm_oracles_gate.shale,
 -- docs/VM.md) and holds the compiler's bytecode places to the `.places`
@@ -58,6 +59,11 @@ const ROC_SOURCE = arg("source", "")
 -- layer's) fails here; a refresh of the middle oracles or a new unit moves
 -- it on purpose, in the same commit. Any program that differs fails the
 -- driver itself. About 1 s.
+-- Gate 3's compare of the hand reader, U2 (checks/compare_reader.ml): each
+-- program's facts, printed in the `kava-reader 1` grammar
+-- (checks/reader_lines.ml), against its `.reader` oracle; the summary held
+-- exactly, and any program that differs fails the driver itself. About 1 s.
+const READER = "reader: 1579 of 1579 match (1522 read, 57 refused); 0 differ"
 const READER_STRIPS = "reader strips: 752 of 1579 match (695 strip texts, 57 refusals); 37 match once the conversions the type rules prove are erased; 719 refused by a later layer, not compared; 71 differ only on lines calling another later layer's strip edits; 0 differ"
 -- Gate 3's compare of the middle's unit U3, the ownership rules
 -- (checks/compare_found.ml): its summary line against the `kava-found 1`
@@ -267,6 +273,22 @@ function fresh()
     end
   end
   print("ok   4 generated code is fresh (" .. #committed .. " files, " .. r.ms .. " ms)")
+  return nil
+end
+
+-- Gate 3's compare of U2: the hand reader's facts against the
+-- `kava-reader 1` oracles (READER).
+function reader()
+  local r = run({"dune", "exec", "--root", ".", "--no-build", "checks/compare_reader.exe", "--", "oracles/middle/programs"}, {timeout_ms = 120000, tail = 40})
+  local m = re_find(r.out, "reader: [^\n]*")
+  if r.code ~= 0 or m == nil then
+    print(r.out)
+    fail(WHO .. ": 3 reader failed: a program's reader facts differ from kava's (above)")
+  end
+  if m.text ~= READER then
+    fail(WHO .. ": 3 reader: the port now says\n  " .. m.text .. "\nwhere gates.shale's READER holds\n  " .. READER)
+  end
+  print("ok   3 " .. m.text .. " (" .. r.ms .. " ms)")
   return nil
 end
 
@@ -497,6 +519,7 @@ function main()
   local vm_said = {}
   for h in re_lines(vm.out, "^(ok|WARN|skip) ") do push(vm_said, h.text) end
   print(join(vm_said, "\n") .. " (" .. vm.ms .. " ms in all)")
+  reader()
   reader_strips()
   found()
   places()
