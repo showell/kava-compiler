@@ -10,14 +10,6 @@ type ascii_trimmed_at_argument =
 (* port-suspect 2 anonymous-union-type: named for the union ascii_trimmed_at takes as argument (Roc line 338) *)
 Start | End | Both
 
-type sliced_text_argument = 
-(* port-suspect 2 anonymous-record-type: named for the record sliced_text takes as argument (Roc line 356) *)
-{ 
-(* port-suspect 1 bare-preposition-name: from is a preposition alone (Roc line 356) *)
-from : int; 
-(* port-suspect 1 bare-preposition-name: to_ is a preposition alone (Roc line 356) *)
-to_ : int }
-
 type text_method_of_limited_unlimited = 
 (* port-suspect 2 anonymous-union-type: named for the union text_method_of builds (Roc line 214) *)
 int option
@@ -26,7 +18,7 @@ let positional_methods : Rstr.t Rlist.t = (Rlist.of_list [ "charAt"; "charCodeAt
 
 let is_empty_text_first (arguments : Heap.value Rlist.t) : bool =
 (match (Rlist.first (arguments)) with
-| Ok (Heap.Text (text)) -> ((Rstr.is_empty ((Text_value.to_string (text)))))
+| Ok (Heap.Text (text)) -> ((Text_value.is_empty (text)))
 | _ -> (false))
 
 let numbered_arguments (name : Rstr.t) : int Rlist.t =
@@ -36,48 +28,17 @@ let numbered_arguments (name : Rstr.t) : int Rlist.t =
 | ("indexOf" | "includes") -> ((Rlist.of_list [ 1 ]))
 | _ -> (Rlist.empty))
 
-let is_space_at (bytes : int Rlist.t) (
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 372) *)
-at : int) : bool =
-begin
-let byte = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 373) *)
-(match (Rlist.get (bytes) (at)) with Ok value -> value | Error _ -> (Crash.crash "StringRules.is_space_at: inside the text")) in
-(((U8.is_eq (byte) (32 (* ' ' *)))) || ((((U8.is_eq (byte) (9 (* '\t' *)))) || ((((U8.is_eq (byte) (10 (* '\n' *)))) || ((((U8.is_eq (byte) (13 (* '\r' *)))) || ((((U8.is_eq (byte) (11))) || ((U8.is_eq (byte) (12))))))))))))
-end
+let is_space_byte (byte : int) : bool =
+  byte = 32 (* ' ' *) || byte = 9 (* '\t' *) || byte = 10 (* '\n' *) || byte = 13 (* '\r' *) || byte = 11 || byte = 12
 
-let ascii_trimmed_at (text : Rstr.t) (ends : ascii_trimmed_at_argument) : Rstr.t =
-begin
-let bytes = (Rstr.to_utf8 (text)) in
-let from = (0) in
-let rec loop_1 from =
-(if ((((ends) <> (End))) && ((((U64.is_lt (from) ((Rlist.len (bytes))))) && ((is_space_at (bytes) (from)))))) then (begin
-let from = ((from) + (1)) in
-(loop_1 (from))
-end)
-else (let to_ = ((Rlist.len (bytes))) in
-let rec loop_2 to_ =
-(if ((((ends) <> (Start))) && ((((U64.is_gt (to_) (from))) && ((is_space_at (bytes) (
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 346) *)
-(U64.minus (to_) (1)))))))) then (begin
-let to_ = 
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 347) *)
-(U64.minus (to_) (1)) in
-(loop_2 (to_))
-end)
-else (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 349) *)
-(match (Rstr.from_utf8 ((Rlist.sublist (bytes) ~start:(from) ~len:(
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 350) *)
-(U64.minus (to_) (from)))))) with Ok value -> value | Error _ -> (Crash.crash "StringRules.ascii_trimmed: an ASCII cut"))))
-in
-loop_2 to_))
-in
-loop_1 from
-end
-
-let ascii_trimmed (text : Rstr.t) : Rstr.t =
-(ascii_trimmed_at (text) (Both))
+(* The text with its ASCII spaces taken off the ends asked for. *)
+let ascii_trimmed_at (text : Text_value.t) (ends : ascii_trimmed_at_argument) : Text_value.t =
+  let length = Text_value.length_in_bytes text in
+  let rec first_kept i = if ends <> End && i < length && is_space_byte (Text_value.byte_at text i) then first_kept (i + 1) else i in
+  let start = first_kept 0 in
+  let rec end_kept i = if ends <> Start && i > start && is_space_byte (Text_value.byte_at text (i - 1)) then end_kept (i - 1) else i in
+  let stop = end_kept length in
+  Text_value.sub text ~start_byte:start ~length_in_bytes:(stop - start)
 
 let clamped_index (subject : Heap.value) (count : int) : int =
 (match subject with
@@ -94,79 +55,15 @@ else (begin
 end)))))
 | _ -> (0))
 
-let sliced_text (bytes : int Rlist.t) ~from:(
-(* port-suspect 1 bare-preposition-name: from is a preposition alone (Roc line 357) *)
-from) ~to_:(
-(* port-suspect 1 keyword-rename: to is an OCaml keyword (Roc line 357) *)
+(* The bytes from [start_byte] up to [end_byte], or the empty text when
+   the end is not past the start. *)
+let sliced (text : Text_value.t) ~(start_byte : int) ~(end_byte : int) : Heap.value =
+  if end_byte > start_byte then Heap.Text (Text_value.sub text ~start_byte ~length_in_bytes:(end_byte - start_byte))
+  else Heap.Text Text_value.empty
 
-(* port-suspect 1 bare-preposition-name: to_ is a preposition alone (Roc line 357) *)
-to_) : Heap.value =
-(if (U64.is_gt (to_) (from)) then (begin
-Heap.Text ((Text_value.of_string (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 360) *)
-(match (Rstr.from_utf8 ((Rlist.sublist (bytes) ~start:(from) ~len:(
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 361) *)
-(U64.minus (to_) (from)))))) with Ok value -> value | Error _ -> (Crash.crash "StringRules.sliced_text: an ASCII cut")))))
-end)
-else (begin
-Heap.Text (Text_value.empty)
-end))
-
-let text_index_from (text : Rstr.t) (phrase : Rstr.t) (
-(* port-suspect 1 bare-preposition-name: from is a preposition alone (Roc line 266) *)
-from : int) : float =
-begin
-let text_bytes = (Rstr.to_utf8 (text)) in
-let phrase_bytes = (Rstr.to_utf8 (phrase)) in
-(if (U64.is_gt ((Rlist.len (phrase_bytes))) ((Rlist.len (text_bytes)))) then (begin
--1.0
-end)
-else (begin
-let i = (from) in
-let found = ref (-1.0) in
-let rec loop_1 i =
-(if (((F64.is_lt (!found) (0.0))) && ((U64.is_lte ((U64.plus (i) ((Rlist.len (phrase_bytes))))) ((Rlist.len (text_bytes)))))) then (begin
-(if ((Rlist.equal ~eq:U8.is_eq) ((Rlist.sublist (text_bytes) ~start:(i) ~len:((Rlist.len (phrase_bytes))))) (phrase_bytes)) then (begin
-found := (U64.to_f64 (i));
-()
-end));
-let i = (U64.plus (i) (1)) in
-(loop_1 (i))
-end)
-else (!found))
-in
-loop_1 i
-end))
-end
-
-let text_last_index (text : Rstr.t) (phrase : Rstr.t) : float =
-begin
-let text_bytes = (Rstr.to_utf8 (text)) in
-let phrase_bytes = (Rstr.to_utf8 (phrase)) in
-(if (U64.is_gt ((Rlist.len (phrase_bytes))) ((Rlist.len (text_bytes)))) then (begin
--1.0
-end)
-else (begin
-let i = ((U64.plus (
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 292) *)
-(U64.minus ((Rlist.len (text_bytes))) ((Rlist.len (phrase_bytes))))) (1))) in
-let found = ref (-1.0) in
-let rec loop_1 i =
-(if (((F64.is_lt (!found) (0.0))) && ((U64.is_gt (i) (0)))) then (begin
-let i = 
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 295) *)
-(U64.minus (i) (1)) in
-(if ((Rlist.equal ~eq:U8.is_eq) ((Rlist.sublist (text_bytes) ~start:(i) ~len:((Rlist.len (phrase_bytes))))) (phrase_bytes)) then (begin
-found := (U64.to_f64 (i));
-()
-end));
-(loop_1 (i))
-end)
-else (!found))
-in
-loop_1 i
-end))
-end
+(* A byte index found, as JavaScript's number: the index, or -1. *)
+let index_number (found : int option) : float =
+  match found with Some byte_index -> float_of_int byte_index | None -> -1.0
 
 let text_padded (machine : Value_rules.machine) (text_value : Text_value.t) (arguments : Heap.value Rlist.t) (side : side) (site : Lexer.source_position) : Value_rules.got =
 begin
@@ -207,228 +104,151 @@ end)
 | _ -> ((Value_rules.fault_got (machine) (("unsupported: `padStart` or `padEnd` other than to a whole length with ASCII text" ^ ((Value_rules.line_note (site))))))))
 end
 
+(* The text with the first occurrence of [phrase] replaced. *)
 let text_replaced_once (text : Rstr.t) (phrase : Rstr.t) (replacement : Rstr.t) : Rstr.t =
-begin
-let found = (text_index_from (text) (phrase) (0)) in
-(if (F64.is_lt (found) (0.0)) then (begin
-text
-end)
-else (begin
-let bytes = (Rstr.to_utf8 (text)) in
+  match Rstr.find text phrase 0 with
+  | None -> text
+  | Some at ->
+    let after = at + String.length phrase in
+    String.sub text 0 at ^ replacement ^ String.sub text after (String.length text - after)
 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 326) *)
-let at = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 326) *)
-(match (F64.to_u64_try (found)) with Ok value -> value | Error _ -> 0) in
+(* A string method called on [text]. Reads, slices, searches and trims work
+   on the value's bytes in place (Text_value); the methods that make a new
+   text from the whole (replace, case, repeat, split by a phrase) take its
+   string, the method's own order of cost. *)
+let text_method_of (machine : Value_rules.machine) (text : Text_value.t) (name : Rstr.t) (arguments : Heap.value Rlist.t) (site : Lexer.source_position) : Value_rules.got =
+  let text_argument position =
+    match Rlist.get arguments position with
+    | Ok (Heap.Text phrase) -> Some phrase
+    | _ -> None
+  in
+  let argument position = match Rlist.get arguments position with Ok value -> value | Error _ -> Heap.Undefined in
+  let count = Text_value.length_in_bytes text in
+  let place_of given =
+    match given with
+    | Heap.Number x ->
+      if F64.is_nan x || (F64.is_gt x (-1.0) && F64.is_lt x 1.0) then Some 0
+      else if F64.is_lt x 0.0 || F64.is_gte x (U64.to_f64 count) then None
+      else Some (match F64.to_u64_try (F64.div_trunc_by x 1.0) with Ok value -> value | Error _ -> count)
+    | _ -> Some 0
+  in
+  let got value : Value_rules.got = { machine; value } in
+  let refused why = Value_rules.fault_got machine (why ^ Value_rules.line_note site) in
+  let made (s : Rstr.t) = got (Heap.Text (Text_value.of_string s)) in
+  let flat = Text_value.to_string in
+  match name with
+  | "charAt" -> (
+    match place_of (argument 0) with
+    | Some position -> (
+      let found = Value_rules.char_at machine text position site in
+      match found.value with Heap.Undefined -> got (Heap.Text Text_value.empty) | _ -> found)
+    | None -> got (Heap.Text Text_value.empty))
+  | "charCodeAt" -> (
+    match place_of (argument 0) with
+    | Some position when position < count -> got (Heap.Number (float_of_int (Text_value.byte_at text position)))
+    | _ -> got (Heap.Number (F64.div_by 0.0 0.0)))
+  | "slice" ->
+    let start_byte = Value_rules.relative_index (argument 0) count 0 in
+    let end_byte = Value_rules.relative_index (argument 1) count count in
+    got (sliced text ~start_byte ~end_byte)
+  | "substring" ->
+    let clamp subject otherwise =
+      match subject with
+      | Heap.Number x ->
+        if F64.is_nan x || F64.is_lt x 0.0 then 0
+        else if F64.is_gte x (U64.to_f64 count) then count
+        else (match F64.to_u64_try (F64.div_trunc_by x 1.0) with Ok value -> value | Error _ -> 0)
+      | _ -> otherwise
+    in
+    let one_end = clamp (argument 0) 0 in
+    let other_end = clamp (argument 1) count in
+    got (sliced text ~start_byte:(min one_end other_end) ~end_byte:(max one_end other_end))
+  | "indexOf" -> (
+    match text_argument 0 with
+    | Some phrase ->
+      let from_byte = clamped_index (argument 1) count in
+      got (Heap.Number (index_number (Text_value.byte_index_from text ~phrase ~from_byte)))
+    | None -> refused "unsupported: `indexOf` of anything but a string")
+  | "lastIndexOf" -> (
+    match (text_argument 0, Rlist.len arguments) with
+    | Some phrase, 1 -> got (Heap.Number (index_number (Text_value.last_byte_index text ~phrase)))
+    | _ -> refused "unsupported: `lastIndexOf` of anything but a string, or from a position")
+  | "includes" -> (
+    match text_argument 0 with
+    | Some phrase ->
+      let from_byte = clamped_index (argument 1) count in
+      got (Heap.Boolean (Text_value.byte_index_from text ~phrase ~from_byte <> None))
+    | None -> refused "unsupported: `includes` of anything but a string")
+  | "startsWith" -> (
+    match (text_argument 0, Rlist.len arguments) with
+    | Some prefix, 1 -> got (Heap.Boolean (Text_value.starts_with text ~prefix))
+    | _ -> refused "unsupported: `startsWith` of anything but a string, or from a position")
+  | "endsWith" -> (
+    match (text_argument 0, Rlist.len arguments) with
+    | Some suffix, 1 -> got (Heap.Boolean (Text_value.ends_with text ~suffix))
+    | _ -> refused "unsupported: `endsWith` of anything but a string, or to a position")
+  | "at" -> (
+    match Value_rules.at_index (argument 0) count with
+    | Ok position -> got (sliced text ~start_byte:position ~end_byte:(position + 1))
+    | Error Value_rules.Out_of_range -> got Heap.Undefined)
+  | "trimStart" -> got (Heap.Text (ascii_trimmed_at text Start))
+  | "trimEnd" -> got (Heap.Text (ascii_trimmed_at text End))
+  | "trim" -> got (Heap.Text (ascii_trimmed_at text Both))
+  | "replace" | "replaceAll" -> (
+    match (text_argument 0, text_argument 1) with
+    | Some phrase, Some replacement
+      when (not (Rstr.contains (flat replacement) "$")) && (Rstr.is_eq name "replace" || not (Text_value.is_empty phrase)) ->
+      let phrase = flat phrase and replacement = flat replacement in
+      if Rstr.is_eq name "replaceAll" then made (Rstr.join_with (Rstr.split_on (flat text) phrase) replacement)
+      else made (text_replaced_once (flat text) phrase replacement)
+    | _ -> refused ("unsupported: `" ^ name ^ "` but of a string by a string without `$`, or `replaceAll` of the empty string"))
+  | "toUpperCase" -> made (Rstr.with_ascii_uppercased (flat text))
+  | "toLowerCase" -> made (Rstr.with_ascii_lowercased (flat text))
+  | "repeat" -> (
+    match Rlist.first arguments with
+    | Ok (Heap.Number times)
+      when F64.is_gte times 0.0 && F64.is_eq (F64.div_trunc_by times 1.0) times && F64.is_lt times 100000000.0 ->
+      made (Rstr.repeat (flat text) (match F64.to_u64_try times with Ok value -> value | Error _ -> 0))
+    | _ -> refused "unsupported: `repeat` of anything but a whole number of times")
+  | "split" -> (
+    let limit =
+      match Rlist.get arguments 1 with
+      | Ok (Heap.Number most) when F64.is_gte most 0.0 && F64.is_eq (F64.div_trunc_by most 1.0) most ->
+        Some (Some (match F64.to_u64_try most with Ok value -> value | Error _ -> 0))
+      | Ok Heap.Undefined | Error Out_of_bounds -> Some None
+      | _ -> None
+    in
+    let pieces =
+      match text_argument 0 with
+      | Some phrase when Text_value.is_empty phrase -> Some (Text_value.characters text)
+      | Some phrase -> Some (Rlist.map (Rstr.split_on (flat text) (flat phrase)) Text_value.of_string)
+      | None -> None
+    in
+    let texts all = Heap.Array (Rlist.map all (fun piece -> Heap.Text piece)) in
+    match (pieces, limit) with
+    | Some all, Some None -> Value_rules.alloc machine (texts all)
+    | Some all, Some (Some most) -> Value_rules.alloc machine (texts (Rlist.take_first all most))
+    | _ -> refused "unsupported: `split` by anything but a string, or to a limit that is not a whole number")
+  | "padStart" -> text_padded machine text arguments Pad_start site
+  | "padEnd" -> text_padded machine text arguments Pad_end site
+  | "concat" ->
+    (* Each argument's text appended in turn; the last refusal, if any, is
+       the fault, as the Roc's loop keeps it. *)
+    let out = ref text in
+    let why' = ref "" in
+    Rlist.iter arguments (fun argument ->
+        match Value_rules.text_of (machine : Value_rules.machine).cells argument with
+        | Ok phrase -> out := Text_value.appended !out (Text_value.of_string phrase)
+        | Error (Inspect.Unsupported why) -> why' := why);
+    if Rstr.is_eq !why' "" then got (Heap.Text !out) else Value_rules.fault_got machine (!why' ^ Value_rules.line_note site)
+  | _ -> refused ("unsupported: the string method `" ^ name ^ "`")
 
-(* port-suspect 1 bare-preposition-name: before is a preposition alone (Roc line 327) *)
-let before = (Rlist.sublist (bytes) ~start:(0) ~len:(at)) in
-
-(* port-suspect 1 bare-preposition-name: after is a preposition alone (Roc line 328) *)
-let after = (Rlist.drop_first (bytes) ((U64.plus (at) ((Rstr.count_utf8_bytes (phrase)))))) in
-
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 329) *)
-(match (Rstr.from_utf8 ((Rlist.concat ((Rlist.concat (before) ((Rstr.to_utf8 (replacement))))) (after)))) with Ok value -> value | Error _ -> (Crash.crash "StringRules.text_replaced_once: whole characters around a whole phrase"))
-end))
-end
-
-(* port-suspect 4 long-function: 191 lines (Roc line 71) *)
-let text_method_of (machine : Value_rules.machine) (text_value : Text_value.t) (text : Rstr.t) (name : Rstr.t) (arguments : Heap.value Rlist.t) (site : Lexer.source_position) : Value_rules.got =
-begin
-let text_argument = (fun position ->
-(match (Rlist.get (arguments) (position)) with
-| Ok (Heap.Text (phrase)) -> (Some ((Text_value.to_string (phrase))))
-| _ -> (None))) in
-let count = (Text_value.length_in_bytes (text_value)) in
-let place_of = (fun given ->
-(match given with
-| Heap.Number (x) -> ((if (((F64.is_nan (x))) || ((((F64.is_gt (x) (-1.0))) && ((F64.is_lt (x) (1.0)))))) then (begin
-Some (0)
-end)
-else ((if (((F64.is_lt (x) (0.0))) || ((F64.is_gte (x) ((U64.to_f64 (count)))))) then (begin
-None
-end)
-else (begin
-Some (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 88) *)
-(match (F64.to_u64_try ((F64.div_trunc_by (x) (1.0)))) with Ok value -> value | Error _ -> count))
-end)))))
-| _ -> (Some (0)))) in
-(match name with
-| "charAt" -> ((match (place_of (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 93) *)
-(match (Rlist.first (arguments)) with Ok value -> value | Error _ -> Heap.Undefined))) with
-| Some (position) -> (begin
-let got = (Value_rules.char_at (machine) (text_value) (position) (site)) in
-(match (got : Value_rules.got).value with
-| Heap.Undefined -> (({ machine = machine; value = Heap.Text (Text_value.empty) } : Value_rules.got))
-| _ -> (got))
-end)
-| None -> (({ machine = machine; value = Heap.Text (Text_value.empty) } : Value_rules.got))))
-| "charCodeAt" -> ((match (place_of (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 103) *)
-(match (Rlist.first (arguments)) with Ok value -> value | Error _ -> Heap.Undefined))) with
-| Some (position) when position < count -> (({ machine = machine; value = Heap.Number ((U8.to_f64 ((Text_value.byte_at (text_value) (position))))) } : Value_rules.got))
-| Some (_) -> (({ machine = machine; value = Heap.Number ((F64.div_by (0.0) (0.0))) } : Value_rules.got))
-| None -> (({ machine = machine; value = Heap.Number ((F64.div_by (0.0) (0.0))) } : Value_rules.got))))
-| "slice" -> (begin
-
-(* port-suspect 1 bare-preposition-name: from is a preposition alone (Roc line 111) *)
-let from = (Value_rules.relative_index (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 111) *)
-(match (Rlist.get (arguments) (0)) with Ok value -> value | Error _ -> Heap.Undefined)) (count) (0)) in
-
-(* port-suspect 1 keyword-rename: to is an OCaml keyword (Roc line 112) *)
-
-(* port-suspect 1 bare-preposition-name: to_ is a preposition alone (Roc line 112) *)
-let to_ = (Value_rules.relative_index (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 112) *)
-(match (Rlist.get (arguments) (1)) with Ok value -> value | Error _ -> Heap.Undefined)) (count) (count)) in
-({ machine = machine; value = (sliced_text ((Rstr.to_utf8 (text))) ~from:(from) ~to_:(to_)) } : Value_rules.got)
-end)
-| "substring" -> (begin
-let clamp = (fun subject otherwise ->
-(match subject with
-| Heap.Number (x) -> ((if (((F64.is_nan (x))) || ((F64.is_lt (x) (0.0)))) then (begin
-0
-end)
-else ((if (F64.is_gte (x) ((U64.to_f64 (count)))) then (begin
-count
-end)
-else (begin
-
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 122) *)
-(match (F64.to_u64_try ((F64.div_trunc_by (x) (1.0)))) with Ok value -> value | Error _ -> 0)
-end)))))
-| _ -> (otherwise))) in
-let one_end = (clamp (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 126) *)
-(match (Rlist.get (arguments) (0)) with Ok value -> value | Error _ -> Heap.Undefined)) (0)) in
-let other_end = (clamp (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 127) *)
-(match (Rlist.get (arguments) (1)) with Ok value -> value | Error _ -> Heap.Undefined)) (count)) in
-({ machine = machine; value = (let evaluated_2 = (U64.min (one_end) (other_end)) in
-let evaluated_3 = (U64.max (one_end) (other_end)) in
-(sliced_text ((Rstr.to_utf8 (text))) ~from:(evaluated_2) ~to_:(evaluated_3))) } : Value_rules.got)
-end)
-| "indexOf" -> ((match (text_argument (0)) with
-| Some (phrase) -> (begin
-
-(* port-suspect 1 bare-preposition-name: from is a preposition alone (Roc line 138) *)
-let from = (clamped_index (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 138) *)
-(match (Rlist.get (arguments) (1)) with Ok value -> value | Error _ -> Heap.Undefined)) (count)) in
-({ machine = machine; value = Heap.Number ((text_index_from (text) (phrase) (from))) } : Value_rules.got)
-end)
-| None -> ((Value_rules.fault_got (machine) (("unsupported: `indexOf` of anything but a string" ^ ((Value_rules.line_note (site)))))))))
-| "lastIndexOf" -> ((match ((text_argument (0)), (Rlist.len (arguments))) with
-| (Some (phrase), 1) -> (({ machine = machine; value = Heap.Number ((text_last_index (text) (phrase))) } : Value_rules.got))
-| _ -> ((Value_rules.fault_got (machine) (("unsupported: `lastIndexOf` of anything but a string, or from a position" ^ ((Value_rules.line_note (site)))))))))
-| "includes" -> ((match (text_argument (0)) with
-| Some (phrase) -> (begin
-
-(* port-suspect 1 bare-preposition-name: from is a preposition alone (Roc line 155) *)
-let from = (clamped_index (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 155) *)
-(match (Rlist.get (arguments) (1)) with Ok value -> value | Error _ -> Heap.Undefined)) (count)) in
-({ machine = machine; value = Heap.Boolean ((F64.is_gte ((text_index_from (text) (phrase) (from))) (0.0))) } : Value_rules.got)
-end)
-| None -> ((Value_rules.fault_got (machine) (("unsupported: `includes` of anything but a string" ^ ((Value_rules.line_note (site)))))))))
-| "startsWith" -> ((match ((text_argument (0)), (Rlist.len (arguments))) with
-| (Some (phrase), 1) -> (({ machine = machine; value = Heap.Boolean ((Rstr.starts_with (text) (phrase))) } : Value_rules.got))
-| _ -> ((Value_rules.fault_got (machine) (("unsupported: `startsWith` of anything but a string, or from a position" ^ ((Value_rules.line_note (site)))))))))
-| "endsWith" -> ((match ((text_argument (0)), (Rlist.len (arguments))) with
-| (Some (phrase), 1) -> (({ machine = machine; value = Heap.Boolean ((Rstr.ends_with (text) (phrase))) } : Value_rules.got))
-| _ -> ((Value_rules.fault_got (machine) (("unsupported: `endsWith` of anything but a string, or to a position" ^ ((Value_rules.line_note (site)))))))))
-| "at" -> ((match (Value_rules.at_index (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 177) *)
-(match (Rlist.first (arguments)) with Ok value -> value | Error _ -> Heap.Undefined)) (count)) with
-| Ok (position) -> (({ machine = machine; value = (sliced_text ((Rstr.to_utf8 (text))) ~from:(position) ~to_:((U64.plus (position) (1)))) } : Value_rules.got))
-| Error (Value_rules.Out_of_range) -> (({ machine = machine; value = Heap.Undefined } : Value_rules.got))))
-| "trimStart" -> (({ machine = machine; value = Heap.Text ((Text_value.of_string ((ascii_trimmed_at (text) (Start))))) } : Value_rules.got))
-| "trimEnd" -> (({ machine = machine; value = Heap.Text ((Text_value.of_string ((ascii_trimmed_at (text) (End))))) } : Value_rules.got))
-| ("replace" | "replaceAll") -> ((match (let evaluated_1 = (text_argument (0)) in
-let evaluated_2 = (text_argument (1)) in
-(evaluated_1, evaluated_2)) with
-| (Some (phrase), Some (replacement)) when (((not ((Rstr.contains (replacement) ("$"))))) && ((((Rstr.is_eq (name) ("replace"))) || ((not ((Rstr.is_empty (phrase)))))))) -> (begin
-let replaced = (if (Rstr.is_eq (name) ("replaceAll")) then (begin
-(Rstr.join_with ((Rstr.split_on (text) (phrase))) (replacement))
-end)
-else (begin
-(text_replaced_once (text) (phrase) (replacement))
-end)) in
-({ machine = machine; value = Heap.Text ((Text_value.of_string (replaced))) } : Value_rules.got)
-end)
-| _ -> ((Value_rules.fault_got (machine) (("unsupported: `" ^ (name) ^ "` but of a string by a string without `$`, or `replaceAll` of the empty string" ^ ((Value_rules.line_note (site)))))))))
-| "toUpperCase" -> (({ machine = machine; value = Heap.Text ((Text_value.of_string ((Rstr.with_ascii_uppercased (text))))) } : Value_rules.got))
-| "toLowerCase" -> (({ machine = machine; value = Heap.Text ((Text_value.of_string ((Rstr.with_ascii_lowercased (text))))) } : Value_rules.got))
-| "trim" -> (({ machine = machine; value = Heap.Text ((Text_value.of_string ((ascii_trimmed (text))))) } : Value_rules.got))
-| "repeat" -> ((match (Rlist.first (arguments)) with
-| Ok (Heap.Number (times)) when (((F64.is_gte (times) (0.0))) && ((((F64.is_eq ((F64.div_trunc_by (times) (1.0))) (times))) && ((F64.is_lt (times) (100000000.0)))))) -> (begin
-({ machine = machine; value = Heap.Text ((Text_value.of_string ((Rstr.repeat (text) (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 205) *)
-(match (F64.to_u64_try (times)) with Ok value -> value | Error _ -> 0)))))) } : Value_rules.got)
-end)
-| _ -> ((Value_rules.fault_got (machine) (("unsupported: `repeat` of anything but a whole number of times" ^ ((Value_rules.line_note (site)))))))))
-| "split" -> (begin
-let limit = (match (Rlist.get (arguments) (1)) with
-| Ok (Heap.Number (most)) when (((F64.is_gte (most) (0.0))) && ((F64.is_eq ((F64.div_trunc_by (most) (1.0))) (most)))) -> (Some (Some (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 214) *)
-(match (F64.to_u64_try (most)) with Ok value -> value | Error _ -> 0))))
-| (Ok (Heap.Undefined) | Error (Out_of_bounds)) -> (Some (None))
-| _ -> (None)) in
-let pieces = (match (text_argument (0)) with
-| Some ("") -> (Some ((Value_rules.characters (text))))
-| Some (phrase) -> (Some ((Rstr.split_on (text) (phrase))))
-| None -> (None)) in
-(match (pieces, limit) with
-| (Some (all), Some (None)) -> ((Value_rules.alloc (machine) (Heap.Array ((Rlist.map (all) ((fun piece ->
-Heap.Text ((Text_value.of_string (piece))))))))))
-| (Some (all), Some (Some (most))) -> ((Value_rules.alloc (machine) (Heap.Array ((Rlist.map ((Rlist.take_first (all) (most))) ((fun piece ->
-Heap.Text ((Text_value.of_string (piece))))))))))
-| _ -> ((Value_rules.fault_got (machine) (("unsupported: `split` by anything but a string, or to a limit that is not a whole number" ^ ((Value_rules.line_note (site))))))))
-end)
-| "padStart" -> ((text_padded (machine) (text_value) (arguments) (Pad_start) (site)))
-| "padEnd" -> ((text_padded (machine) (text_value) (arguments) (Pad_end) (site)))
-| "concat" -> (begin
-let out = ref (text) in
-let why' = ref ("") in
-Rlist.iter (arguments) (fun argument ->
-begin
-(match (Value_rules.text_of ((machine : Value_rules.machine).cells) (argument)) with
-| Ok (phrase) -> (begin
-out := (Rstr.concat (!out) (phrase));
-()
-end)
-| Error (Inspect.Unsupported (why)) -> (begin
-why' := why;
-()
-end))
-end);
-(if (Rstr.is_eq (!why') ("")) then (begin
-({ machine = machine; value = Heap.Text ((Text_value.of_string (!out))) } : Value_rules.got)
-end)
-else (begin
-(Value_rules.fault_got (machine) (((!why') ^ ((Value_rules.line_note (site))))))
-end))
-end)
-| _ -> ((Value_rules.fault_got (machine) (("unsupported: the string method `" ^ (name) ^ "`" ^ ((Value_rules.line_note (site))))))))
-end
-
-let text_method (machine : Value_rules.machine) (text_value : Text_value.t) (name : Rstr.t) (arguments : Heap.value Rlist.t) (site : Lexer.source_position) : Value_rules.got =
-let text = (Text_value.to_string (text_value)) in
-(if (((Rlist.contains ~eq:Rstr.is_eq (positional_methods) (name))) && ((not ((Text_value.is_ascii (text_value)))))) then (begin
-(Value_rules.fault_got (machine) (("unsupported: `" ^ (name) ^ "` on a string with non-ASCII text" ^ ((Value_rules.line_note (site))))))
-end)
-else ((if (((Rstr.is_eq (name) ("split"))) && ((((is_empty_text_first (arguments))) && ((not ((Text_value.is_ascii (text_value)))))))) then (begin
-(Value_rules.fault_got (machine) (("unsupported: `split` into characters of a string with non-ASCII text" ^ ((Value_rules.line_note (site))))))
-end)
-else (begin
-let places = (numbered_arguments (name)) in
-(match (Value_rules.numbered_places (arguments) (places)) with
-| Some (numbered) -> ((text_method_of (machine) (text_value) (text) (name) (numbered) (site)))
-| None -> (begin
-let why = (Value_rules.unnumbered_why (name) (site)) in
-(Value_rules.fault_got (machine) (why))
-end))
-end))))
+let text_method (machine : Value_rules.machine) (text : Text_value.t) (name : Rstr.t) (arguments : Heap.value Rlist.t) (site : Lexer.source_position) : Value_rules.got =
+  if Rlist.contains ~eq:Rstr.is_eq positional_methods name && not (Text_value.is_ascii text) then
+    Value_rules.fault_got machine ("unsupported: `" ^ name ^ "` on a string with non-ASCII text" ^ Value_rules.line_note site)
+  else if Rstr.is_eq name "split" && is_empty_text_first arguments && not (Text_value.is_ascii text) then
+    Value_rules.fault_got machine ("unsupported: `split` into characters of a string with non-ASCII text" ^ Value_rules.line_note site)
+  else
+    match Value_rules.numbered_places arguments (numbered_arguments name) with
+    | Some numbered -> text_method_of machine text name numbered site
+    | None -> Value_rules.fault_got machine (Value_rules.unnumbered_why name site)

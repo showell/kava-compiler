@@ -56,6 +56,8 @@ const PROBES = {
   {file = "append_captured.js", n = 60000},
   {file = "append_field.js", n = 80000},
   {file = "append_template.js", n = 60000},
+  {file = "index_of_scan.js", n = 160000},
+  {file = "built_text_method_walk.js", n = 30000},
 }
 
 -- Each known cliff: its file under PROBES_DIR, its N, and why it stays.

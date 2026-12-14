@@ -124,6 +124,8 @@ end)
 else (begin
 ("n" ^ ((Number_text.number_text (number))))
 end)))))
+(* A key's identity is a string the table compares and keeps, so a stored
+   text is copied here: O(the key), the order of the key's own compare. *)
 | Text (text) -> (("s" ^ (Text_value.to_string (text))))
 | Boolean (truth) -> ((if truth then (begin
 "t"

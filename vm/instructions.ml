@@ -911,8 +911,8 @@ let given = (Machine.value_at (machine) (1)) in
 | Value_rules.Set_kind -> ((Machine.allocated ((Machine.dropped (machine) (1))) ((Heap.Iteration { source = id; view = (Heap.Values : Heap.view); next = 0 }))))
 | _ -> ((not_iterable (machine) (source) (at)))))
 | Heap.Text (text) -> (begin
-let characters = (Rlist.map ((Value_rules.characters ((Text_value.to_string (text))))) ((fun character ->
-Heap.Text ((Text_value.of_string (character)))))) in
+let characters = (Rlist.map ((Text_value.characters (text))) ((fun character ->
+Heap.Text (character)))) in
 let ({ machine = made; id = id; _ } : Machine.placed) = (Machine.placed (machine) (Heap.Array (characters))) in
 (Machine.replaced (made) (1) (Heap.Reference (id)))
 end)

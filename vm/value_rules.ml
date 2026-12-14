@@ -265,39 +265,6 @@ let source_text (expression : Ast.expression) : Rstr.t =
   add_source_text buffer expression;
   Buffer.contents buffer
 
-let characters (text : Rstr.t) : Rstr.t Rlist.t =
-begin
-let bytes = (Rstr.to_utf8 (text)) in
-let out = (Rlist.empty) in
-let i = (0) in
-let rec loop_1 i out =
-(if (U64.is_lt (i) ((Rlist.len (bytes)))) then (begin
-let lead = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 188) *)
-(match (Rlist.get (bytes) (i)) with Ok value -> value | Error _ -> (Crash.crash "ValueRules.characters: inside the text")) in
-let width = (if (U8.is_gte (lead) (0xF0)) then (begin
-4
-end)
-else ((if (U8.is_gte (lead) (0xE0)) then (begin
-3
-end)
-else ((if (U8.is_gte (lead) (0xC0)) then (begin
-2
-end)
-else (begin
-1
-end)))))) in
-let out = (Rlist.append (out) (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 199) *)
-(match (Rstr.from_utf8 ((Rlist.sublist (bytes) ~start:(i) ~len:(width)))) with Ok value -> value | Error _ -> (Crash.crash "ValueRules.characters: a whole character")))) in
-let i = (U64.plus (i) (width)) in
-(loop_1 (i) (out))
-end)
-else (out))
-in
-loop_1 i out
-end
-
 let is_truthy (subject : Heap.value) : bool =
 (match subject with
 | Heap.Number (number) -> ((not ((((F64.is_eq (number) (0.0))) || ((F64.is_nan (number)))))))
@@ -401,8 +368,8 @@ let spread_properties (cells : Heap.cell Rlist.t) (subject : Heap.value) : (Heap
 | _ -> (Ok (Rlist.empty))))
 | Heap.Text (text) -> (begin
 (if (Text_value.is_ascii (text)) then (begin
-Ok ((indexed_properties ((Rlist.map ((characters ((Text_value.to_string (text))))) ((fun character ->
-Heap.Text ((Text_value.of_string (character)))))))))
+Ok ((indexed_properties ((Rlist.map ((Text_value.characters (text))) ((fun character ->
+Heap.Text (character)))))))
 end)
 else (begin
 Error (Inspect.Unsupported ("unsupported: spreading a string with non-ASCII text into an object"))
