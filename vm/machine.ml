@@ -393,7 +393,7 @@ let handler_entered (machine : machine) ~(handler_pc : int) (kind : Bytecode.han
    With no such handler the throw goes on. *)
 let caught (machine : machine) ~(floor : int) : machine =
   match machine.status with
-  | Run_status.Thrown { value; site } when machine.handler_count > 0 ->
+  | Run_status.Thrown { value; place } when machine.handler_count > 0 ->
     let handler =
       match Rlist.get machine.handlers (machine.handler_count - 1) with
       | Ok waiting -> waiting
@@ -409,8 +409,8 @@ let caught (machine : machine) ~(floor : int) : machine =
       match handler.kind with
       | Bytecode.Catching -> pushed cleared value
       | Bytecode.Finishing ->
-        let line = pushed cleared (Heap.Number (U64.to_f64 site.line)) in
-        pushed (pushed line (Heap.Number (U64.to_f64 site.column))) value
+        let line = pushed cleared (Heap.Number (U64.to_f64 place.line)) in
+        pushed (pushed line (Heap.Number (U64.to_f64 place.column))) value
     end
   | Run_status.Thrown _ -> machine
   | Run_status.Running | Run_status.Finished | Run_status.Faulted _ ->

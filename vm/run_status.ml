@@ -4,7 +4,11 @@
 
 open Roc
 
-type throw = { value : Heap.value; site : Lexer.source_position }
+type throw_place = { line : int; column : int }
+
+let throw_place (position : Lexer.source_position) : throw_place = { line = position.line; column = position.column }
+
+type throw = { value : Heap.value; place : throw_place }
 
 type t = Running | Finished | Faulted of Rstr.t | Thrown of throw
 

@@ -42,8 +42,10 @@ type missing_property_argument =
 
 let max_depth : int = 10000
 
-let line_note (site : Lexer.source_position) : Rstr.t =
-(" (line " ^ ((U64.to_str ((site : Lexer.source_position).line))) ^ ")")
+(* The note naming line [line], " (line N)": its one home. *)
+let numbered_line_note (line : int) : Rstr.t = " (line " ^ U64.to_str line ^ ")"
+
+let line_note (site : Lexer.source_position) : Rstr.t = numbered_line_note site.line
 
 (* An instance's property: its own, else its class's method. *)
 let instance_property (store : Heap_store.t) (({ class_; properties; key } : Heap.instance_read) : Heap.instance_read) : (Heap.value, Heap.entry_value_error) result =
@@ -164,7 +166,7 @@ end)
 let text_of (store : Heap_store.t) (subject : Heap.value) : (Rstr.t, Run_status.refusal) result =
 (match ((text_of_seen (store) (subject) ({ ids = Hashtbl.create 8; depth = 0 }))) with value -> Ok value | exception Run_status.Refused error -> Error error)
 
-let uncaught_ending (store : Heap_store.t) (value : Heap.value) (site : Lexer.source_position) : uncaught_ending_result =
+let uncaught_ending (store : Heap_store.t) (value : Heap.value) (place : Run_status.throw_place) : uncaught_ending_result =
 begin
 let shown = (match value with
 | Heap.Reference (id) -> ((match (Heap_store.cell (store) (id)) with
@@ -176,9 +178,9 @@ let shown = (match value with
 let first = 
 (* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 79) *)
 (match (Rlist.first ((Rstr.split_on (text) ("\n")))) with Ok value -> value | Error _ -> (Crash.crash "ValueRules.uncaught_ending: a split has a first piece")) in
-Uncaught (("Uncaught " ^ (first) ^ ((line_note (site)))))
+Uncaught (("Uncaught " ^ (first) ^ ((numbered_line_note place.line))))
 end)
-| Error (Run_status.Unsupported (why)) -> ((Faulted (((why) ^ ", thrown and not caught" ^ ((line_note (site))))) : uncaught_ending_result)))
+| Error (Run_status.Unsupported (why)) -> ((Faulted (((why) ^ ", thrown and not caught" ^ ((numbered_line_note place.line)))) : uncaught_ending_result)))
 end
 
 let alloc (machine : machine) (cell : Heap.cell) : got =
@@ -193,7 +195,7 @@ let with_fault (machine : machine) (why : Rstr.t) : machine =
   { machine with status = Run_status.faulted machine.status why }
 
 let with_thrown (machine : machine) (value : Heap.value) (site : Lexer.source_position) : machine =
-  { machine with status = Run_status.thrown machine.status { value; site } }
+  { machine with status = Run_status.thrown machine.status { value; place = Run_status.throw_place site } }
 
 let fault_got (machine : machine) (why : Rstr.t) : got =
 ({ machine = (with_fault (machine) (why)); value = Heap.Undefined } : got)

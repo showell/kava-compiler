@@ -5,7 +5,16 @@
 
 open Roc
 
-type throw = { value : Heap.value; site : Lexer.source_position }
+(* Where a throw in flight was thrown, as the VM keeps it at run time: the
+   line and column its message reports and a finally holds on the stack
+   (Machine.caught). It is never a source position: it has no offset and no
+   origin, since a finally's slots hold the line and column alone. *)
+type throw_place = { line : int; column : int }
+
+(* The throw place of a source position: its line and column. *)
+val throw_place : Lexer.source_position -> throw_place
+
+type throw = { value : Heap.value; place : throw_place }
 
 type t = private
   | Running

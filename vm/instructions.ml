@@ -269,11 +269,9 @@ let held_place (held : Heap.value) : int =
 let rethrown (machine : Machine.machine) : Machine.machine =
 begin
 let value = (Machine.value_at (machine) (1)) in
-let site = (let evaluated_1 = (held_place ((Machine.value_at (machine) (3)))) in
-let evaluated_2 = (held_place ((Machine.value_at (machine) (2)))) in
-({ line = evaluated_1; column = evaluated_2 } : Lexer.source_position)) in
+let place : Run_status.throw_place = { line = held_place (Machine.value_at machine 3); column = held_place (Machine.value_at machine 2) } in
 let dropped = (Machine.dropped (machine) (3)) in
-(Machine.with_thrown dropped (({ value = value; site = site } : Run_status.throw)))
+(Machine.with_thrown dropped (({ value = value; place } : Run_status.throw)))
 end
 
 let items_destructured (machine : Machine.machine) (origin : Value_rules.origin) (
@@ -717,7 +715,7 @@ let thrown (machine : Machine.machine) (
 at : Lexer.source_position) : Machine.machine =
 begin
 let value = (Machine.value_at (machine) (1)) in
-(Machine.with_thrown machine (({ value = value; site = at } : Run_status.throw)))
+(Machine.with_thrown machine (({ value = value; place = Run_status.throw_place at } : Run_status.throw)))
 end
 
 let spread_unpacked (machine : Machine.machine) : received =

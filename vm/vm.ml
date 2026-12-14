@@ -1252,8 +1252,8 @@ let standing_of (machine : Machine.machine) : standing =
 | (Run_status.Running | Run_status.Finished) -> (Running)
 | Run_status.Faulted (why) -> ((Faulted (why) : standing))
 | Run_status.Thrown (boxed) -> (begin
-let ({ value = value; site = site; _ } : Run_status.throw) = boxed in
-(match (Value_rules.uncaught_ending ((Machine.store machine)) (value) (site)) with
+let ({ value = value; place = place } : Run_status.throw) = boxed in
+(match (Value_rules.uncaught_ending ((Machine.store machine)) (value) (place)) with
 | Value_rules.Uncaught (line) -> ((Uncaught (line) : standing))
 | Value_rules.Faulted (why) -> ((Faulted (why) : standing)))
 end))
