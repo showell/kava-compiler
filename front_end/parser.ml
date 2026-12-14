@@ -196,7 +196,7 @@ let this_expression parser : Ast.expression * state =
 let super_method parser ~(code : Class_desugaring.class_code) ~(parent : Class_desugaring.parsed_class) : Ast.expression * state =
   let site = current_position parser in
   let method_name, after = or_fault (property_name (next_state (next_state parser))) in
-  if List.mem method_name parent.methods then
+  if Class_desugaring.String_set.mem method_name parent.methods then
     let named = { code with supers = Long_lists.append code.supers [ method_name ] } in
     let span : Ast.span = { start_offset = site.offset; end_offset = (current_token parser).end_offset } in
     (Class_desugaring.super_member ~parent_name:parent.name ~method_name ~position:site ~span, { after with receiver = In_method named })

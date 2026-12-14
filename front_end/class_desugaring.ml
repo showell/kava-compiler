@@ -21,9 +21,10 @@
 module String_set = Set.Make (String)
 
 (* A class the parser has read: its name, its lineage (its name, then its
-   ancestors', nearest first), its instances' methods and its static
-   methods. *)
-type parsed_class = { name : string; lineage : string list; methods : string list; statics : string list }
+   ancestors', nearest first), its instances' methods (a set, so a child
+   shares its parent's and adds its own, never copying them) and its
+   static methods. *)
+type parsed_class = { name : string; lineage : string list; methods : String_set.t; statics : string list }
 
 type parent = Base | Extends of parsed_class
 
@@ -239,7 +240,7 @@ let class_desugared ~name ~(parent : parent) ~(body : class_body) ~position ~(sp
   let declared text init : Ast.declarator = { pattern = bound text; init = Some init; position = position } in
   let this = named "this" in
   let inherited : parsed_class =
-    match parent with Extends parent_class -> parent_class | Base -> { name = ""; lineage = []; methods = []; statics = [] }
+    match parent with Extends parent_class -> parent_class | Base -> { name = ""; lineage = []; methods = String_set.empty; statics = [] }
   in
   let supers = distinct body.supers in
   let passed_on = Ast.Patterned { items = []; rest = Some (bound "#arguments") } in
@@ -319,13 +320,8 @@ let class_desugared ~name ~(parent : parent) ~(body : class_body) ~position ~(sp
   let kept_statics = List.filter (fun each -> not (List.mem each static_names)) inherited.statics in
   let inherited_statics = kept_statics |> Long_lists.map (fun each -> declared (static_name name each) (named (static_name inherited.name each))) in
   let extends = match parent with Extends parent_class -> [ declared (extends_name name) (named parent_class.name) ] | Base -> [] in
-  (* The methods an instance has: the parent's, then each new own one. *)
-  let methods =
-    List.fold_left
-      (fun methods each -> if List.mem each methods then methods else Long_lists.append methods [ each ])
-      inherited.methods
-      (Long_lists.map fst body.methods)
-  in
+  (* The methods an instance has: the parent's and its own. *)
+  let methods = List.fold_left (fun methods (each, _) -> String_set.add each methods) inherited.methods body.methods in
   let functions = [ declared (methods_name name) methods_table; declared (constructor_name name) (Function construct); declared name (Function maker) ] in
   let declarators = Long_lists.append extends (Long_lists.append functions (Long_lists.append statics inherited_statics)) in
   let own_method ~is_static ((method_name, definition) : string * Ast.function_definition) = { method_name; method_number = definition.number; is_static } in

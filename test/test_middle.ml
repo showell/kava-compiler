@@ -1489,6 +1489,31 @@ let () =
     (found_of_outcome "class A {}\nclass B extends A {\n  m(a = 1) {\n    return a;\n  }\n}\nconsole.log(new B().m(2));\n")
     "defaults 3:5 defaults: `m`'s parameter `a` has a default value, but a function takes exactly the parameters it declares: drop the default and pass the value at the call"
 
+(* A class chain N long, each extending the last and adding a method: each
+   class once copied its parent's method list, and checked each new method
+   against it, so the parse grew quadratically. *)
+let class_chain length =
+  "class C0 {\n  m0() {\n    return 0;\n  }\n}\n"
+  ^ String.concat "" (List.init (length - 1) (fun i -> Printf.sprintf "class C%d extends C%d {\n  m%d() {\n    return super.m0();\n  }\n}\n" (i + 1) i (i + 1)))
+
+(* The words one parse of [text] allocates: the same on every run. *)
+let parse_words text =
+  let before = Gc.minor_words () in
+  (match Parser.parsed_program text with Ok _ -> () | Error (fault : Lexer.fault) -> failwith ("the parser refused a growth program: " ^ fault.why));
+  Gc.minor_words () -. before
+
+let () =
+  same_text "near miss: a three-class chain parses, its last class the second's child"
+    (match Parser.parsed_program (class_chain 3) with
+     | Ok parsed -> (
+       match List.rev (Class_desugaring.Offset_map.bindings parsed.classes) with
+       | (_, last) :: _ -> last.class_name ^ "<" ^ Option.value last.parent_name ~default:"-"
+       | [] -> "no class")
+     | Error (fault : Lexer.fault) -> fault.why)
+    "C2<C1";
+  let ratio = parse_words (class_chain 2000) /. parse_words (class_chain 500) in
+  check (Printf.sprintf "a class chain parses linearly: words ratio %.2f at 500 against 2000 classes (bound %.1f)" ratio words_ratio_bound) (ratio <= words_ratio_bound)
+
 let () =
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

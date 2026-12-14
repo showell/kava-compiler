@@ -2,10 +2,12 @@
    whose header says which). This module builds the desugared trees and
    names and holds every class refusal's text; it reads no parser state. *)
 
+module String_set : Set.S with type elt = string
+
 (* A class the parser has read: its name, its lineage (its name, then its
-   ancestors', nearest first), its instances' methods and its static
-   methods. *)
-type parsed_class = { name : string; lineage : string list; methods : string list; statics : string list }
+   ancestors', nearest first), its instances' methods (a set, shared with
+   its parent's) and its static methods. *)
+type parsed_class = { name : string; lineage : string list; methods : String_set.t; statics : string list }
 
 type parent = Base | Extends of parsed_class
 
