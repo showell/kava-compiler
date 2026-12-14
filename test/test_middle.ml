@@ -396,6 +396,196 @@ let () =
     && Expression_text.number_text 18446744073709549568.0 = "18446744073709549568"
     && Expression_text.number_text Kava_integers.u64_bound_as_float = "1.8446744073709552e19")
 
+(* ---- Type_aliases: KavaTypingAliases' scan, its refusals in order, and the memo ---- *)
+
+let aliases_of text = Type_aliases.scanned (tokens_of text)
+
+let alias_refusal text = match aliases_of text with Ok _ -> "<scanned>" | Error fault -> Printf.sprintf "%d %s" (fault.at :> int) fault.why
+
+let resolved_spelling text name =
+  match aliases_of text with
+  | Ok aliases -> Kava_types.spelling (Type_aliases.resolved aliases (Kava_types.Instance name))
+  | Error fault -> "<refused: " ^ fault.why ^ ">"
+
+let () =
+  (* Hoisted: an alias may name one declared after it. *)
+  same_text "an alias names one declared after it" (resolved_spelling "type P = { at: Q };\ntype Q = i32[];\n" "P") "{ at: i32[] }";
+  same_text "near miss: a name no alias declares is left for the class rules"
+    (match aliases_of "type P = i32;" with Ok a -> Kava_types.spelling (Type_aliases.resolved a (Kava_types.Instance "C")) | Error _ -> "")
+    "C";
+  (* A diamond resolves once per alias, and both arms are the definition. *)
+  same_text "a diamond's shared alias, written out on each arm"
+    (resolved_spelling "type A = { b: B, c: C };\ntype B = { d: D };\ntype C = { d: D };\ntype D = Map<string, number>;\n" "A")
+    "{ b: { d: Map<string, number> }, c: { d: Map<string, number> } }";
+  (* A Map's value is resolved; its key, like a Set's item, is a string or an
+     integer as written (Type_syntax refuses an alias there), so neither is. *)
+  check "a Map's value type is resolved"
+    (match aliases_of "type K = string;\ntype M = Map<string, K>;\n" with
+     | Ok a -> Type_aliases.resolved a (Kava_types.Instance "M") = Kava_types.Map_of (Kava_types.Text, Kava_types.Text)
+     | Error _ -> false);
+  same_text "near miss: an alias as a Set's item is Type_syntax's refusal" (alias_refusal "type K = string;\ntype S = Set<K>;\n")
+    "10 a Map's key or a Set's item is a string, an i32 or an i64, not K: a number may be NaN or -0, and an object is keyed by its identity: key by a string or an integer id";
+  (* The record keeps its written order through resolving. *)
+  check "a record's fields keep their written order"
+    (match aliases_of "type R = { z: number, a: N };\ntype N = i64;\n" with
+     | Ok a -> Type_aliases.resolved a (Kava_types.Instance "R") = Kava_types.Record [ ("z", Kava_types.Number); ("a", Kava_types.Whole I64) ]
+     | Error _ -> false);
+  (* The refusals, each at its token. *)
+  same_text "an alias that names itself, through others"
+    (alias_refusal "type A = { b: B };\ntype B = C[];\ntype C = A;\n")
+    "1 type: the alias `A` names itself, through `B` and `C`: an alias is exactly its definition, so it can't hold itself: write the inner type out, or declare a class for it";
+  same_text "near miss: directly" (alias_refusal "type A = A[];")
+    "1 type: the alias `A` names itself: an alias is exactly its definition, so it can't hold itself: write the inner type out, or declare a class for it";
+  same_text "a name no type of the program, by the outermost alias" (alias_refusal "type A = B;\ntype B = { x: Nope };\n")
+    "1 type: the alias `A` names `Nope`, which is no type of this program: declare `type Nope = <type>;` or `class Nope`, or name a type it declares";
+  same_text "near miss: a class's name is a type" (alias_refusal "class Nope {}\ntype A = B;\ntype B = { x: Nope };\n") "<scanned>";
+  same_text "an alias named as a class" (alias_refusal "type C = number;\nclass C {}\n") "1 type: `C` names both a class and an alias: rename one";
+  same_text "an alias named as a builtin" (alias_refusal "type i32 = number;")
+    "1 type: `i32` is a builtin type, so an alias can't be named it: name the alias otherwise";
+  same_text "a second alias of one name" (alias_refusal "type A = number;\ntype A = string;\n")
+    "6 type: a second alias `A`: an alias is declared once: rename this one, or delete it";
+  same_text "no `;` after the type" (alias_refusal "type A = number\nlet x = 1;\n") "4 expected `;` to end the alias `A`: write `type A = <type>;`";
+  same_text "the first refusal in written order wins over a later alias's" (alias_refusal "type A = Nope;\ntype B = B;\n")
+    "1 type: the alias `A` names `Nope`, which is no type of this program: declare `type Nope = <type>;` or `class Nope`, or name a type it declares";
+  same_text "a type it can't read is Type_syntax's refusal" (alias_refusal "type A = ;") "3 expected a type";
+  (* Only the top level is scanned, and only `type Name =` on one line. *)
+  check "an alias inside a block is not scanned"
+    (match aliases_of "function f() { type A = number; }" with Ok a -> not (Type_aliases.is_declaration_start a (at 5)) | Error _ -> false);
+  check "near miss: at the top level it is, at its `type`"
+    (match aliases_of "let x = 1;\ntype A = number;\n" with
+     | Ok a -> Type_aliases.is_declaration_start a (at 5) && not (Type_aliases.is_declaration_start a (at 6))
+     | Error _ -> false);
+  let tokens = tokens_of "type A = 1;\ntype in = 2;\ntype\nB = 3;\ntype C\n= 4;\n" in
+  check "`type Name =` on one line starts an alias" (Type_aliases.alias_name_at tokens (at 0) = Some "A");
+  check "near miss: an infix word is no alias's name" (Type_aliases.alias_name_at tokens (at 5) = None);
+  check "near miss: the name on the next line" (Type_aliases.alias_name_at tokens (at 10) = None);
+  check "near miss: the `=` on the next line" (Type_aliases.alias_name_at tokens (at 15) = None)
+
+(* ---- Reader_state: KavaState's working half ---- *)
+
+let state_of text =
+  let tokens = tokens_of text in
+  match Type_aliases.scanned tokens with
+  | Ok aliases -> Reader_state.create ~file:"t.kava" ~text tokens aliases
+  | Error _ -> failwith "the aliases refused"
+
+let refused_why outcome = match outcome with Ok _ -> "<read>" | Error (refusal : Refusal.t) -> Printf.sprintf "%d:%d %s" refusal.position.line refusal.position.column refusal.why
+
+let () =
+  (* The place: End stays put; before the first is the first. *)
+  let st = state_of "a  b\n(c)" in
+  same_text "one_line: one space where the source had space or a line" (Reader_state.one_line st { first = at 0; past = at 5 }) "a b (c)";
+  same_text "near miss: no space where the source had none" (Reader_state.one_line st { first = at 2; past = at 5 }) "(c)";
+  same_text "a token's spelling" (Reader_state.spelling st (at 1)) "`b`";
+  same_text "End's spelling" (Reader_state.spelling st (at 9)) "the end of the program";
+  check "before the first token is the first" ((Reader_state.previous_token st).kind = Lexer.Name "a");
+  Reader_state.set_place st (at 5);
+  Reader_state.advance st;
+  Reader_state.advance st;
+  check "End stays where it is" ((Reader_state.at st :> int) = 5 && (Reader_state.token st).kind = Lexer.End);
+  check "is_closer: End, `)`, and a template's middle" (List.for_all Reader_state.is_closer Lexer.[ End; Punct ")"; Template_middle ("", { line = 1; column = 1 }) ]);
+  check "near miss: `(` closes nothing" (not (Reader_state.is_closer (Lexer.Punct "(")))
+
+let () =
+  (* A refusal is at its token, End past the end, and caught at the entry. *)
+  let st = state_of "let x = 1;\nf(x);" in
+  same_text "refuse_at a token" (refused_why (Reader_state.read_whole st (fun () -> Reader_state.refuse_at st (at 6) "no"))) "2:2 no";
+  same_text "refuse_at past the end is End's place" (refused_why (Reader_state.read_whole st (fun () -> Reader_state.refuse_at st (at 99) "no"))) "2:6 no";
+  same_text "expect_punct names what it found" (refused_why (Reader_state.read_whole st (fun () -> Reader_state.expect_punct st "(")))
+    "1:1 expected `(`, found `let`";
+  same_text "near miss: the punctuation it wants" (refused_why (Reader_state.read_whole st (fun () -> Reader_state.set_place st (at 6); Reader_state.expect_punct st "(")))
+    "<read>"
+
+let () =
+  (* The edits' filter: ordinary code both modes, a ghost's checked alone, a clause's neither. *)
+  let st = state_of "a b c d" in
+  let cut n = span n (n + 1) in
+  Reader_state.add_edits st ~strip_cuts:[ cut 0 ] ~checked_edits:[ Edits.insertion 0 "x" ];
+  Reader_state.with_code st Ghostly (fun () -> Reader_state.add_edits st ~strip_cuts:[ cut 2 ] ~checked_edits:[ Edits.insertion 2 "y" ]);
+  Reader_state.with_code st Clausal (fun () -> Reader_state.add_edits st ~strip_cuts:[ cut 4 ] ~checked_edits:[ Edits.insertion 4 "z" ]);
+  Reader_state.add_edits st ~strip_cuts:[ cut 6; cut 4 ] ~checked_edits:[];
+  match Reader_state.read_whole st (fun () -> ()) with
+  | Error _ -> check "the edits read" false
+  | Ok facts ->
+    check "strip cuts: ordinary code's alone, in the order given" (facts.strip_cuts = [ cut 0; cut 6; cut 4 ]);
+    check "checked edits: ordinary code's and a ghost's" (facts.checked_edits = [ Edits.insertion 0 "x"; Edits.insertion 2 "y" ]);
+    check "the code restored after each" (Reader_state.code st = Ordinary)
+
+let () =
+  (* with_code restores the code on a refusal too; speculating restores everything. *)
+  let st = state_of "a b c" in
+  let outcome = Reader_state.read_whole st (fun () -> Reader_state.with_code st Clausal (fun () -> Reader_state.refuse st "no")) in
+  check "with_code restores the code after a refusal" (Result.is_error outcome && Reader_state.code st = Ordinary);
+  Reader_state.add_use st ~index:(at 0) ~name:"a" ~role:Read;
+  let guessed =
+    Reader_state.speculating st (fun () ->
+        Reader_state.set_place st (at 2);
+        Reader_state.add_use st ~index:(at 1) ~name:"result" ~role:Read;
+        Reader_state.open_frame st;
+        Reader_state.set_olds_count st 4;
+        Reader_state.with_code st Clausal (fun () -> Reader_state.refuse st "dropped"))
+  in
+  same_text "speculating gives the refusal" (refused_why guessed) "1:5 dropped";
+  check "and puts the state back as it was"
+    ((Reader_state.at st :> int) = 0 && Reader_state.code st = Ordinary && not (Reader_state.is_in_function st)
+    && Reader_state.olds_count st = 0
+    && List.length (Reader_state.building st).uses = 1
+    && (Reader_state.building st).results_named = []);
+  let read = Reader_state.speculating st (fun () -> Reader_state.set_place st (at 1); Reader_state.add_use st ~index:(at 1) ~name:"b" ~role:Read; 7) in
+  check "near miss: a read that succeeds is put back too" (read = Ok 7 && (Reader_state.at st :> int) = 0 && List.length (Reader_state.building st).uses = 1)
+
+let () =
+  (* Uses named `result` are kept apart too; marks give what was added since, in order. *)
+  let st = state_of "result x result" in
+  Reader_state.add_use st ~index:(at 0) ~name:"result" ~role:Read;
+  let mark = (Reader_state.building st).uses in
+  Reader_state.add_use st ~index:(at 1) ~name:"x" ~role:Assigned;
+  Reader_state.with_code st Ghostly (fun () -> Reader_state.add_use st ~index:(at 2) ~name:"result" ~role:Read);
+  let added = Reader_state.added_since (Reader_state.building st).uses ~mark in
+  check "added_since: the uses after the mark, in order" (List.map (fun (u : Reader_facts.use) -> u.name) added = [ "x"; "result" ]);
+  check "near miss: since the empty list, every one" (List.length (Reader_state.added_since (Reader_state.building st).uses ~mark:[]) = 3);
+  check "a use takes the code it stands in" (match added with [ _; u ] -> u.code = Ghostly | _ -> false);
+  check "the uses named `result`, apart" (List.length (Reader_state.building st).results_named = 2);
+  check "a mark that isn't one fails loud"
+    (match Reader_state.added_since [ 1; 2 ] ~mark:[ 3 ] with _ -> false | exception Invalid_argument _ -> true)
+
+let () =
+  (* Frames: returns in the order read, the innermost closed first. *)
+  let st = state_of "x" in
+  let site n = { Reader_state.keyword = at n; returned = Bare; ending = Inserted_semicolon { end_offset = n }; next_token = at n } in
+  Reader_state.open_frame st;
+  Reader_state.add_return st (site 1);
+  Reader_state.open_frame st;
+  Reader_state.add_return st (site 2);
+  let inner = Reader_state.close_frame st in
+  Reader_state.add_return st (site 3);
+  let outer = Reader_state.close_frame st in
+  let keywords sites = List.map (fun (s : Reader_state.return_site) -> (s.keyword :> int)) sites in
+  check "the inner frame's returns" (keywords inner = [ 2 ]);
+  check "the outer frame's, in the order read" (keywords outer = [ 1; 3 ]);
+  check "no frame open after both close" (not (Reader_state.is_in_function st))
+
+let () =
+  (* Deletions: a clause's with the spaces before; a ghost whole in strip mode, its word in checked. *)
+  let text = "f(a) requires a > 0 {\n  ghost n = 1;\n}" in
+  let st = state_of text in
+  Reader_state.delete_in_both st { first = at 4; past = at 8 };
+  Reader_state.set_place st (at 14);
+  Reader_state.delete_ghost st (at 9);
+  match Reader_state.read_whole st (fun () -> ()) with
+  | Error _ -> check "the deletions read" false
+  | Ok facts ->
+    same_text "strip mode: the clause and the whole ghost" (applied text (List.map Edits.cut facts.strip_cuts)) "f(a) {\n\n}";
+    same_text "checked mode: the clause and the ghost's word" (applied text facts.checked_edits) "f(a) {\n  n = 1;\n}"
+
+let () =
+  (* An expect's span: its keyword's first byte to the byte past its `;`. *)
+  let st = state_of "x;\nexpect  y > 0;\n" in
+  Reader_state.record st (fun b -> { b with expects = { keyword = at 2; semicolon = at 6 } :: b.expects });
+  match Reader_state.read_whole st (fun () -> ()) with
+  | Error _ -> check "the expect read" false
+  | Ok facts -> check "an expect's span" (List.map (Reader_facts.expect_span facts) facts.expects = [ span 3 17 ])
+
 let () =
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1
