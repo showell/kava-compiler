@@ -19,6 +19,7 @@ playground-canvas	9
 middle-commit	f7166ccb669c8d15b150bb6e95c07771e0ee704b
 middle-digest	97f29155276fa6eb912a36b863e65410
 strips-watched	kava/roc
+places-dump	2fffcc41cf3e71c3
 places-printer	oracles/roc/PlacesDump.roc	3b6bae520c83090b22f43cf24b157ec9f6cc6dc8
 places-printer	oracles/roc/BytecodePlaces.roc	fb4bd3ed1e9030061606a03f193eeb0ad7bca5d0
 places	145
