@@ -22,10 +22,10 @@ playground-canvas	9
 middle-commit	f7166ccb669c8d15b150bb6e95c07771e0ee704b
 middle-digest	97f29155276fa6eb912a36b863e65410
 strips-watched	kava/roc
-bytecode-dump	65207cffc7189e6a
+bytecode-dump	559acb373bcddc65
 bytecode-printer	oracles/roc/BytecodeDump.roc	1b66a65fda06690e4e27efb346623e1c689df364
 bytecode-printer	oracles/roc/BytecodeLines.roc	99cc8228b0fa4238eb2c1e6ea9bee813a4ff7040
-bytecode-printer	oracles/roc/BytecodePlaces.roc	983d19f536d6f415bccb1f374b1e77dffe4d82e3
+bytecode-printer	oracles/roc/BytecodePlaces.roc	d0b96acb6a977af857a7afb649f00df2c2ca26eb
 canvas-dump-exit-0	15
 canvas-dump-exit-1	0
 places	145
