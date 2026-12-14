@@ -113,7 +113,7 @@ let target_pieces (target : Ast.target) : piece list =
 
 (* The pieces spelled by a loop over what is left, so a chain as long as
    the program never deepens the stack. *)
-let spelling code =
+let spelled first =
   let out = Buffer.create 64 in
   let rec spell (left : piece list) =
     match left with
@@ -127,5 +127,9 @@ let spelling code =
     | Listed items :: rest -> spell (List.rev_append (List.rev (listed_pieces items)) rest)
     | Target target :: rest -> spell (List.rev_append (List.rev (target_pieces target)) rest)
   in
-  spell [ Whole code ];
+  spell [ first ];
   Buffer.contents out
+
+let spelling code = spelled (Whole code)
+
+let target_spelling target = spelled (Target target)
