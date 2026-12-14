@@ -27,8 +27,8 @@ proved and a later layer reads, and both are named.
 
 | Item | Status | Decision |
 |---|---|---|
-| C1 keys | FROZEN | A written node's fact is keyed by its token's byte offset; an operation's by (operation, offset); a function's by its number; a parameter's by its name's written position. Desugared nodes are marked at the source and never keyed. There is no general node id |
-| C2 front-end changes | FROZEN, except F4 | F1, F2, F3, F5 and F6 are frozen. F4 is provisional, deferred to U7 |
+| C1 keys | FROZEN | A written node's fact is keyed by its token's byte offset; an operation's by (operation, offset); a function's by its number; a parameter's by its name's written position. Desugared nodes are marked at the source and never keyed. There is no general node id; F7's binding ids stay inside the middle |
+| C2 front-end changes | FROZEN, except F4 | F1, F2, F3, F5, F6, F7 and F8 are frozen. F4 is provisional, deferred to U7. F7 and F8 were added by the owner on 2026-12-14, for the hand U4 and U5 |
 | C3 one parse | FROZEN | The compilers' tree is the rules' tree with the top-level `expect`s dropped and the program block's `captures` recomputed |
 | C4 refusal | FROZEN | `{ rule; why; position }`. `rule` is in report order: `Parse` is the parse of the blanked text, and Arity comes last. `why` is byte for byte as today. A kava bug is an assertion |
 | C5 `read` record | PROVISIONAL | `{ file; tree; typing; traps; ownership; output }` from `given`. Only the backends read it, and they are ported last |
@@ -40,6 +40,8 @@ proved and a later layer reads, and both are named.
 | F4 clause entry | PROVISIONAL | Deferred to U7, which alone needs it |
 | F5 offsets | FROZEN; not written: waits on hand-written U1 to U3: generated U1 to U3 build Lexer.source_position from a bare line and column at about 15 sites, where no offset or origin is known | `offset` on positions now. Dropping `spanned.start` waits until the units that read it are written by hand |
 | F6 spans | FROZEN; part written (the token's end). The nodes' offsets need F5's start offsets, so they land with it | `end_offset` on `Lexer.token`; the trap-wrapping nodes take start and end offsets from their first and last tokens |
+| F7 binding ids | FROZEN; not written | Resolve gives each local slot a `binding : Binding.t`, and each scope-opening node its `base`; a declaration's binding is `Binding.nth base index`. Ids are unique per program and below its count, with gaps where a scope lists a name twice. Internal to the middle (C1) |
+| F8 class table | FROZEN; not written | Class_desugaring hands on, beside the tree, each class by its keyword's Written offset: its name, parent, methods (name, function number, static), constructor's number and its declarators' Desugared positions. The middle never decodes a `#` name |
 
 **Decided questions:**
 
@@ -168,8 +170,12 @@ type operation =
   | Call              (* a written call at its `(`; `new C()` at `new`;
                          `super(...)` at `super`; a named function
                          expression's wrapper at `function` *)
-  | Member_read       (* at its `.` *)
-  | Index_read        (* at its `[` *)
+  | Member_read       (* at its `.`; a compound assignment's or a step's read
+                         of a member target at that Assign's or Update's own
+                         position, where the bytecode's GetProperty carries it *)
+  | Index_read        (* at its `[`; a compound assignment's or a step's read
+                         of an index target at that node's own position, where
+                         the bytecode's GetIndex carries it *)
   | Array_literal     (* at its `[`, only where a typed place keeps it *)
   | Rest_copy         (* a destructuring's `...rest`, at the name *)
 
@@ -189,6 +195,10 @@ C1 governs the facts the middle gives a backend. Inside the middle, the
 reader runs on tokens before any function has a number, so its facts reach
 U3 keyed by the function's written offset, and U5 converts to the number at
 the function node, where both are at hand (owner, 2026-12-14).
+
+A binding id (F7) names a declaration inside the middle, Desugared ones
+included, so the middle's walks share one identity. It is never the key of
+a fact the middle gives a backend; those keep the keys above.
 
 **Why these keys.** The Roc names one node five ways (a token index, a line
 and column, a `"line:column"` string, a name, a binding `Variable`) and
@@ -304,7 +314,7 @@ Each item is decided when its layer is written, against its oracle.
 ```ocaml
 type integer_type = I32 | I64
 type bounds = { low : int; high : int }  (* inside ±(2^53 - 1) *)
-type shape =                              (* records' fields sorted by name *)
+type shape =                              (* records' fields in written order *)
   | Number | Whole of integer_type | Text | Boolean | Big
   | Array_of of shape | Record of (string * shape) list | Instance of string
   | Map_of of shape * shape | Set_of of shape
@@ -332,7 +342,8 @@ type Typing.t = {
 
 - Signatures and `RequiredRanges` are one record. Today both backends join
   them (KavaProved.roc:77-97). `Proof` becomes an option. Shape equality is
-  structural over sorted records, not by spelling (KavaTypes.roc:42-43).
+  `Kava_types.equal`: by constructor for scalars, by spelling otherwise
+  (KavaTypes.roc:42-43).
   Expect facts are dropped.
 - wasm's untyped-parameter refusal (JsToWasm.roc:297-345) covers every
   unproved parameter, written or not, as the Roc does
@@ -397,8 +408,8 @@ type trap_messages =
                 which reads the target's text from output) *)
 ```
 
-- **Order:** written order, with each body's findings spliced in where the
-  function is written (`findings_in_order`, KavaTyping.roc:273, :295-323).
+- **Order:** met order: post-order within an expression, each body's
+  findings spliced in where the function is written (`findings_in_order`, KavaTyping.roc:273, :295-323).
 - **Several traps at one position** (`x[i] += 1`). `Traps.at` gives them
   all. x86 (x86/roc/TypedLowering.roc:1667-1673) and wasm
   (wasm/roc/LowerTraps.roc:40, and its `overflow != ""` tests, :229, :253,
