@@ -44,9 +44,22 @@ val cleared : t -> int -> t
 val with_iterator_at : t -> int -> int -> t
 val with_variable : t -> int -> Heap.value -> t
 
-(* Temporary doors for the machine, which still holds the cells and the
-   free list apart; they go when the machine holds a store. *)
+(* The collector's door *)
 
-val of_parts : cells:Heap.cell Rlist.t -> free:Heap.free -> t
-val cells_part : t -> Heap.cell Rlist.t
-val free_part : t -> Heap.free
+type allocation_mark
+(* Abstract: the ids issued and the free list's head at one moment. *)
+
+val allocation_mark : t -> allocation_mark
+
+val is_allocated_since : t -> allocation_mark -> bool
+(* Whether an id was issued since the mark: the ids issued or the free
+   list's head moved. *)
+
+val is_free_list_empty : t -> bool
+
+type swept = { store : t; live : int }
+
+val swept : t -> is_reached:(int -> bool) -> swept
+(* Walks the ids from the top down and frees each unreached one (a freed
+   one again too), so the free list's head is the lowest freed id; live
+   counts the reached ones. *)

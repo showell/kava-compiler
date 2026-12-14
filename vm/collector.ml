@@ -6,8 +6,6 @@ open Roc
 
 type mark = Reached | Unreached
 
-type swept = { cells : Heap.cell Rlist.t; free : Heap.free; live : int }
-
 type waiting = { ids : int Rlist.t; count : int }
 
 let least_threshold : int = 1024
@@ -124,37 +122,11 @@ done;
 !marks
 end
 
-let swept (cells : Heap.cell Rlist.t) (marks : mark Rlist.t) : swept =
-begin
-let count = (Rlist.len (cells)) in
-let cells' = ref (cells) in
-let free = ref (Heap.None_free) in
-let live = ref (0) in
-let at = (count) in
-let rec loop_1 at =
-(if (U64.is_gt (at) (0)) then (begin
-let at = 
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 65) *)
-(U64.minus (at) (1)) in
-(match (Rlist.get (marks) (at)) with
-| Ok (Reached) -> (begin
-live := ((!live) + (1));
-()
-end)
-| Ok (Unreached) -> (begin
-cells' := 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 71) *)
-(match (Rlist.set (!cells') (at) (Heap.Freed (!free))) with Ok value -> value | Error _ -> (Crash.crash "Collector.swept: inside the cells"));
-free := Heap.Free_at (at);
-()
-end)
-| Error (Out_of_bounds) -> ((Crash.crash "Collector.swept: a mark for every cell")));
-(loop_1 (at))
-end)
-else (({ cells = !cells'; free = !free; live = !live } : swept)))
-in
-loop_1 at
-end
+let is_reached (marks : mark Rlist.t) (id : int) : bool =
+(match (Rlist.get (marks) (id)) with
+| Ok (Reached) -> true
+| Ok (Unreached) -> false
+| Error (Out_of_bounds) -> ((Crash.crash "Collector.is_reached: a mark for every cell")))
 
 let reached_count (marks : mark Rlist.t) : int =
 (Rlist.count_if (marks) ((fun mark ->

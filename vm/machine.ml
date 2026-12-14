@@ -4,15 +4,11 @@
 
 open Roc
 
-type schedule_every_allocation = 
-(* port-suspect 2 anonymous-record-type: named for the record Schedule's EveryAllocation holds (Roc line 74) *)
-{ length : int; free : Heap.free }
-
 type budgeted = The_program | Frame_call | Timer_callback | Click_handler | Collect_handler
 
 type budget = { step_limit : int; effect_limit : int; budgeted : budgeted }
 
-type schedule = Doubling of int | Every_allocation of schedule_every_allocation
+type schedule = Doubling of int | Every_allocation of Heap_store.allocation_mark
 
 type collecting = { schedule : schedule; collections : int }
 
@@ -20,11 +16,11 @@ type frame = { code : int; pc : int; base : int; result_at : int }
 
 type handler = { depth : int; code : int; pc : int; base : int; top : int; kind : Bytecode.handling }
 
-type machine = { cells : Heap.cell Rlist.t; stack : Heap.value Rlist.t; top : int; frames : frame Rlist.t; depth : int; handlers : handler Rlist.t; handler_count : int; events : Events.queue; code : int; pc : int; base : int; builtins : Heap.value Rlist.t; free : Heap.free; collecting : collecting; status : Run_status.t; steps : int; effects : int; budget : budget; turtle : Canvas.turtle }
+type machine = { store : Heap_store.t; stack : Heap.value Rlist.t; top : int; frames : frame Rlist.t; depth : int; handlers : handler Rlist.t; handler_count : int; events : Events.queue; code : int; pc : int; base : int; builtins : Heap.value Rlist.t; collecting : collecting; status : Run_status.t; steps : int; effects : int; budget : budget; turtle : Canvas.turtle }
 
 type placed = { machine : machine; id : int }
 
-type lent = { cells : Heap.cell Rlist.t; machine : machine }
+type lent = { store : Heap_store.t; machine : machine }
 
 type collected_result = 
 (* port-suspect 2 anonymous-record-type: named for the record collected takes as result (Roc line 294) *)
@@ -52,18 +48,12 @@ let is_running (machine : machine) : bool = Run_status.is_running machine.status
 let with_fault (machine : machine) (why : Rstr.t) : machine =
   { machine with status = Run_status.faulted machine.status why }
 
-(* The heap as a store. Until the machine holds a store itself, these two
-   doors build one from its cells and free list and take one apart. *)
-let store (machine : machine) : Heap_store.t = Heap_store.of_parts ~cells:machine.cells ~free:machine.free
+let store (machine : machine) : Heap_store.t = machine.store
 
-let with_store (machine : machine) (store : Heap_store.t) : machine =
-  { machine with cells = Heap_store.cells_part store; free = Heap_store.free_part store }
+let with_store (machine : machine) (store : Heap_store.t) : machine = { machine with store }
 
 let lent (machine : machine) : lent =
-begin
-let cells = (machine : machine).cells in
-({ cells = cells; machine = ({ (machine) with cells = Rlist.empty } : machine) } : lent)
-end
+  { store = machine.store; machine = { machine with store = Heap_store.created () } }
 
 let placed (machine : machine) (cell : Heap.cell) : placed =
   let made = Heap_store.placed (store machine) cell in
@@ -212,8 +202,8 @@ let is_collection_due (machine : machine) : bool =
 (match ((machine).collecting).schedule with
 | Doubling (
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 273) *)
-at) -> ((((((machine : machine).free) = (Heap.None_free))) && ((U64.is_gte ((Rlist.len ((machine : machine).cells))) (at)))))
-| Every_allocation (left) -> (((not (U64.is_eq ((Rlist.len ((machine : machine).cells))) ((left).length))) || ((((machine : machine).free) <> ((left : schedule_every_allocation).free))))))
+at) -> ((Heap_store.is_free_list_empty machine.store && U64.is_gte (Heap_store.cells_issued machine.store) at))
+| Every_allocation (mark) -> (Heap_store.is_allocated_since machine.store mark))
 
 let with_collection_heard (machine : machine) (heard : Canvas.sweep) : machine =
 begin
@@ -281,20 +271,20 @@ end
 let collected (machine : machine) : collected_result =
 begin
 let marks = (Collector.marked ((store machine)) ((roots (machine)))) in
-let ({ cells = cells; machine = rest; _ } : lent) = (lent (machine)) in
-let ({ cells = swept; free = free; live = live; _ } : Collector.swept) = (Collector.swept (cells) (marks)) in
+let ({ store = store; machine = rest; _ } : lent) = (lent (machine)) in
+let ({ store = swept; live = live; _ } : Heap_store.swept) = (Heap_store.swept store ~is_reached:(Collector.is_reached marks)) in
 
 (* port-suspect 1 bare-preposition-name: before is a preposition alone (Roc line 299) *)
 let before = (rest).collecting in
 let schedule = (match (before).schedule with
 | Doubling (_) -> (Doubling ((U64.max (Collector.least_threshold) ((U64.times (2) (live))))))
-| Every_allocation (_) -> ((Every_allocation { length = (Rlist.len (swept)); free = free }))) in
+| Every_allocation (_) -> ((Every_allocation (Heap_store.allocation_mark swept)))) in
 let collecting = ({ schedule = schedule; collections = (U64.plus ((before).collections) (1)) } : collecting) in
-({ machine = ({ (rest) with cells = swept; free = free; collecting = collecting } : machine); live = live } : collected_result)
+({ machine = ({ (rest) with store = swept; collecting = collecting } : machine); live = live } : collected_result)
 end
 
-let shell (cells : Heap.cell Rlist.t) (rest : machine) : Value_rules.machine =
-({ store = Heap_store.of_parts ~cells ~free:(rest : machine).free; status = Run_status.running } : Value_rules.machine)
+let shell (store : Heap_store.t) (_ : machine) : Value_rules.machine =
+({ store; status = Run_status.running } : Value_rules.machine)
 
 let with_rules (machine : machine) (rules : Value_rules.machine) : machine =
 (with_store machine (rules : Value_rules.machine).store)
@@ -319,6 +309,4 @@ let box_content (machine : machine) (box : int) : box_content_result =
 | _ -> ((Crash.crash "Machine.box_content: a boxed slot holds a box")))
 
 let with_box (machine : machine) (box : int) (value : Heap.value) : machine =
-({ (machine) with cells = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 410) *)
-(match (Rlist.set ((machine : machine).cells) (box) (Heap.Variable (value))) with Ok value -> value | Error _ -> (Crash.crash "Machine.with_box: a box the heap has")) } : machine)
+  with_store machine (Heap_store.with_variable machine.store box value)

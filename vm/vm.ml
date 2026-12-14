@@ -300,8 +300,8 @@ let cleared = (match (Events.timer_named ((Machine.store machine)) (arguments)) 
 (Machine.with_result (cleared) ((calling : Instructions.calling).result_at) (Heap.Undefined))
 end)
 | _ -> (begin
-let ({ cells = cells; machine = rest; _ } : Machine.lent) = (Machine.lent (machine)) in
-(Machine.with_got (rest) ((Builtin_rules.native_called ((Machine.shell (cells) (rest))) (native) (arguments) (at))) ((calling : Instructions.calling).result_at))
+let ({ store = store; machine = rest; _ } : Machine.lent) = (Machine.lent (machine)) in
+(Machine.with_got (rest) ((Builtin_rules.native_called ((Machine.shell (store) (rest))) (native) (arguments) (at))) ((calling : Instructions.calling).result_at))
 end))
 end
 
@@ -310,8 +310,8 @@ begin
 let mapper = 
 (* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 834) *)
 (match (Rlist.get (arguments) (1)) with Ok value -> value | Error _ -> Heap.Undefined) in
-let ({ cells = cells; machine = rest; _ } : Machine.lent) = (Machine.lent (machine)) in
-let ({ machine = rules; listed = listed; _ } : Builtin_rules.array_from_values_result) = (Builtin_rules.array_from_values ((Machine.shell (cells) (rest))) (
+let ({ store = store; machine = rest; _ } : Machine.lent) = (Machine.lent (machine)) in
+let ({ machine = rules; listed = listed; _ } : Builtin_rules.array_from_values_result) = (Builtin_rules.array_from_values ((Machine.shell (store) (rest))) (
 (* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 836) *)
 (match (Rlist.first (arguments)) with Ok value -> value | Error _ -> Heap.Undefined))) in
 let back = (Machine.with_rules (rest) (rules)) in
@@ -556,14 +556,14 @@ let method_ = (match receiver with
 | Array_method (id) -> ((array_method_effect (host) (program) (machine) (({ id = id; name = name; count = count; result_at = result_at; at = (site : Bytecode.call_site).at } : array_call))))
 | Text_method (text) -> (begin
 let arguments = (Machine.arguments_of (machine) (count)) in
-let ({ cells = cells; machine = rest; _ } : Machine.lent) = (Machine.lent (machine)) in
-(Machine.with_got (rest) ((String_rules.text_method ((Machine.shell (cells) (rest))) (text) (name) (arguments) ((site : Bytecode.call_site).at))) (result_at))
+let ({ store = store; machine = rest; _ } : Machine.lent) = (Machine.lent (machine)) in
+(Machine.with_got (rest) ((String_rules.text_method ((Machine.shell (store) (rest))) (text) (name) (arguments) ((site : Bytecode.call_site).at))) (result_at))
 end)
 | Collection_method (place) when (Rstr.is_eq (name) ("forEach")) -> ((collection_walk_effect (host) (program) (machine) ~id:((place : Collection_rules.collection_method_argument).id) ~count:(count) ~result_at:(result_at) ~at:((site : Bytecode.call_site).at)))
 | Collection_method (place) -> (begin
 let arguments = (Machine.arguments_of (machine) (count)) in
-let ({ cells = cells; machine = rest; _ } : Machine.lent) = (Machine.lent (machine)) in
-(Machine.with_got (rest) ((Collection_rules.collection_method ((Machine.shell (cells) (rest))) (place) (name) (arguments) ((site : Bytecode.call_site).at))) (result_at))
+let ({ store = store; machine = rest; _ } : Machine.lent) = (Machine.lent (machine)) in
+(Machine.with_got (rest) ((Collection_rules.collection_method ((Machine.shell (store) (rest))) (place) (name) (arguments) ((site : Bytecode.call_site).at))) (result_at))
 end)
 | Held -> (begin
 let calling = ({ count = count; result_at = result_at; naming = Instructions.Written ((site : Bytecode.call_site).callee); at = (site : Bytecode.call_site).at; receiving = Instructions.Given (receiver) } : Instructions.calling) in
@@ -588,8 +588,8 @@ and array_method_effect (host : Canvas.host) (program : Bytecode.program) (machi
 | "sort" -> ((array_sort_effect (host) (program) (machine) (call)))
 | _ -> (begin
 let arguments = (Machine.arguments_of (machine) ((call : array_call).count)) in
-let ({ cells = cells; machine = rest; _ } : Machine.lent) = (Machine.lent (machine)) in
-(Machine.with_got (rest) ((Array_rules.array_method ((Machine.shell (cells) (rest))) ((call : array_call).id) ((call : array_call).name) (arguments) ((call : array_call).at))) ((call : array_call).result_at))
+let ({ store = store; machine = rest; _ } : Machine.lent) = (Machine.lent (machine)) in
+(Machine.with_got (rest) ((Array_rules.array_method ((Machine.shell (store) (rest))) ((call : array_call).id) ((call : array_call).name) (arguments) ((call : array_call).at))) ((call : array_call).result_at))
 end))
 
 (* port-suspect 4 long-function: 42 lines (Roc line 1063) *)
@@ -1310,9 +1310,9 @@ end
 let start_effect (host : Canvas.host) (program : Bytecode.program) (settings : settings) : session =
 begin
 let ({ store = store; values = builtins; _ } : Builtin_rules.globals_result) = (Builtin_rules.globals ((Heap_store.created ())) ((settings).library)) in
-let begun = ({ cells = Heap_store.cells_part store; stack = Rlist.empty; top = 0; frames = Rlist.empty; depth = 0; handlers = Rlist.empty; handler_count = 0; events = Events.at_start; code = (program : Bytecode.program).main; pc = 0; base = 0; builtins = builtins; free = Heap_store.free_part store; collecting = ({ schedule = (match (settings).collecting with
+let begun = ({ store = store; stack = Rlist.empty; top = 0; frames = Rlist.empty; depth = 0; handlers = Rlist.empty; handler_count = 0; events = Events.at_start; code = (program : Bytecode.program).main; pc = 0; base = 0; builtins = builtins; collecting = ({ schedule = (match (settings).collecting with
 | Doubling -> (Machine.Doubling (Collector.least_threshold))
-| Every_allocation -> ((Machine.Every_allocation { length = (Heap_store.cells_issued store); free = Heap.None_free }))); collections = 0 } : Machine.collecting); status = Run_status.running; steps = 0; effects = 0; budget = ({ step_limit = (settings : settings).steps; effect_limit = (settings : settings).effects; budgeted = Machine.The_program } : Machine.budget); turtle = Canvas.turtle_start } : Machine.machine) in
+| Every_allocation -> ((Machine.Every_allocation (Heap_store.allocation_mark store)))); collections = 0 } : Machine.collecting); status = Run_status.running; steps = 0; effects = 0; budget = ({ step_limit = (settings : settings).steps; effect_limit = (settings : settings).effects; budgeted = Machine.The_program } : Machine.budget); turtle = Canvas.turtle_start } : Machine.machine) in
 let main = (Machine.code_of (program) ((program : Bytecode.program).main)) in
 let entered = (Instructions.frame_filled (begun) (({ code = main; given = 0; boxes = Rlist.empty } : Instructions.frame_filled_argument))) in
 let finished = (loop_effect (host) (program) (entered) (0)) in

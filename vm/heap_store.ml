@@ -92,8 +92,31 @@ let with_iterator_at (store : t) (id : int) (next : int) : t =
 let with_variable (store : t) (id : int) (value : Heap.value) : t =
   updated store id (fun _ -> Heap.Variable value)
 
-let of_parts ~(cells : Heap.cell Rlist.t) ~(free : Heap.free) : t = { cells; free }
+type allocation_mark = { issued : int; free_head : Heap.free }
 
-let cells_part (store : t) : Heap.cell Rlist.t = store.cells
+let allocation_mark (store : t) : allocation_mark = { issued = cells_issued store; free_head = store.free }
 
-let free_part (store : t) : Heap.free = store.free
+let is_allocated_since (store : t) (mark : allocation_mark) : bool =
+  cells_issued store <> mark.issued || store.free <> mark.free_head
+
+let is_free_list_empty (store : t) : bool =
+  match store.free with Heap.None_free -> true | Heap.Free_at _ -> false
+
+type swept = { store : t; live : int }
+
+(* From the top id down, each unreached cell is freed (a freed one again
+   too, since nothing reaches it), so the free list's head ends as the
+   lowest freed id. *)
+let swept (store : t) ~(is_reached : int -> bool) : swept =
+  let rec walk (at : int) (cells : Heap.cell Rlist.t) (free : Heap.free) (live : int) : swept =
+    if at = 0 then { store = { cells; free }; live }
+    else begin
+      let at = at - 1 in
+      if is_reached at then walk at cells free (live + 1)
+      else
+        match Rlist.set cells at (Heap.Freed free) with
+        | Ok cells -> walk at cells (Heap.Free_at at) live
+        | Error _ -> Crash.crash "Heap_store.swept: inside the cells"
+    end
+  in
+  walk (cells_issued store) store.cells Heap.None_free 0

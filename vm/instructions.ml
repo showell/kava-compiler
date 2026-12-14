@@ -90,8 +90,8 @@ let missing_name (machine : Machine.machine) (name : Rstr.t) (
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 52) *)
 at : Lexer.source_position) : Machine.machine =
 begin
-let ({ cells = cells; machine = rest; _ } : Machine.lent) = (Machine.lent (machine)) in
-(Machine.with_got (rest) ((Value_rules.missing_name_got ((Machine.shell (cells) (rest))) (name) (at))) ((rest : Machine.machine).top))
+let ({ store = store; machine = rest; _ } : Machine.lent) = (Machine.lent (machine)) in
+(Machine.with_got (rest) ((Value_rules.missing_name_got ((Machine.shell (store) (rest))) (name) (at))) ((rest : Machine.machine).top))
 end
 
 let boxed_loaded (machine : Machine.machine) (({ slot = slot; name = name; at = 
@@ -150,8 +150,8 @@ let operand = (Machine.value_at (machine) (1)) in
 | (Ast.Plus, Heap.Number (number)) -> ((Machine.replaced (machine) (1) (Heap.Number (number))))
 | (Ast.Bit_not, Heap.Number (number)) -> ((Machine.replaced (machine) (1) (Heap.Number ((Value_rules.bit_not (number))))))
 | _ -> (begin
-let ({ cells = cells; machine = rest; _ } : Machine.lent) = (Machine.lent (machine)) in
-(let evaluated_2 = (Value_rules.unary ((Machine.shell (cells) (rest))) (operator) (operand) (at)) in
+let ({ store = store; machine = rest; _ } : Machine.lent) = (Machine.lent (machine)) in
+(let evaluated_2 = (Value_rules.unary ((Machine.shell (store) (rest))) (operator) (operand) (at)) in
 let evaluated_3 = 
 (* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 127) *)
 (U64.minus ((rest : Machine.machine).top) (1)) in
@@ -166,8 +166,8 @@ at) : Machine.machine =
 | Ast.Strict_equal -> ((Machine.replaced (machine) (2) (Heap.Boolean ((Value_rules.is_strictly_equal (left) (right))))))
 | Ast.Strict_not_equal -> ((Machine.replaced (machine) (2) (Heap.Boolean ((not ((Value_rules.is_strictly_equal (left) (right))))))))
 | _ -> (begin
-let ({ cells = cells; machine = rest; _ } : Machine.lent) = (Machine.lent (machine)) in
-(let evaluated_2 = (Value_rules.binary ((Machine.shell (cells) (rest))) (operator) (left) (right) (at)) in
+let ({ store = store; machine = rest; _ } : Machine.lent) = (Machine.lent (machine)) in
+(let evaluated_2 = (Value_rules.binary ((Machine.shell (store) (rest))) (operator) (left) (right) (at)) in
 let evaluated_3 = 
 (* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 151) *)
 (U64.minus ((rest : Machine.machine).top) (2)) in
@@ -330,8 +330,8 @@ let is_array = (match given with
 machine
 end)
 else (begin
-let ({ cells = cells; machine = rest; _ } : Machine.lent) = (Machine.lent (machine)) in
-let ({ machine = rules; values = values; _ } : Collection_rules.iterated) = (Collection_rules.iterated ((Machine.shell (cells) (rest))) (given)) in
+let ({ store = store; machine = rest; _ } : Machine.lent) = (Machine.lent (machine)) in
+let ({ machine = rules; values = values; _ } : Collection_rules.iterated) = (Collection_rules.iterated ((Machine.shell (store) (rest))) (given)) in
 let back = (Machine.with_rules (rest) (rules)) in
 (match values with
 | Some (items) -> (begin
@@ -339,7 +339,7 @@ let ({ machine = made; id = id; _ } : Machine.placed) = (Machine.placed (back) (
 (Machine.replaced (made) (1) (Heap.Reference (id)))
 end)
 | None -> (begin
-let ({ cells = held; machine = waiting; _ } : Machine.lent) = (Machine.lent (back)) in
+let ({ store = held; machine = waiting; _ } : Machine.lent) = (Machine.lent (back)) in
 let failed = (Value_rules.with_not_iterable ((Machine.shell (held) (waiting))) (given) (origin) (at)) in
 (Machine.with_got (waiting) (({ machine = failed; value = Heap.Undefined } : Value_rules.got)) (
 (* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 322) *)
@@ -472,14 +472,14 @@ end)
 (match found with
 | Found_own (value) -> ((Machine.replaced (machine) (1) (value)))
 | Missing_own -> (begin
-let ({ cells = cells; machine = rest; _ } : Machine.lent) = (Machine.lent (machine)) in
-(let evaluated_2 = (Value_rules.missing_property ((Machine.shell (cells) (rest))) ~key:(key) ~site:(at)) in
+let ({ store = store; machine = rest; _ } : Machine.lent) = (Machine.lent (machine)) in
+(let evaluated_2 = (Value_rules.missing_property ((Machine.shell (store) (rest))) ~key:(key) ~site:(at)) in
 let evaluated_3 = (U64.minus ((rest : Machine.machine).top) (1)) in
 (Machine.with_got (rest) (evaluated_2) (evaluated_3)))
 end)
 | Other_holder -> (begin
-let ({ cells = cells; machine = rest; _ } : Machine.lent) = (Machine.lent (machine)) in
-(let evaluated_2 = (Value_rules.property ((Machine.shell (cells) (rest))) (holder) (key) (at)) in
+let ({ store = store; machine = rest; _ } : Machine.lent) = (Machine.lent (machine)) in
+(let evaluated_2 = (Value_rules.property ((Machine.shell (store) (rest))) (holder) (key) (at)) in
 let evaluated_3 = 
 (* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 586) *)
 (U64.minus ((rest : Machine.machine).top) (1)) in
@@ -507,8 +507,8 @@ let place = (match holder with
 | Property (id, text) -> ((Machine.replaced (((Machine.with_store machine (Heap_store.with_property ((Machine.store machine)) (id) (text) (value))))) (2) (value)))
 | Item (id, position) -> ((Machine.replaced (((Machine.with_store machine (Heap_store.with_item ((Machine.store machine)) (id) (position) (value))))) (2) (value)))
 | Elsewhere -> (begin
-let ({ cells = cells; machine = rest; _ } : Machine.lent) = (Machine.lent (machine)) in
-(let evaluated_2 = (Value_rules.with_stored ((Machine.shell (cells) (rest))) (holder) (key) (value) (at)) in
+let ({ store = store; machine = rest; _ } : Machine.lent) = (Machine.lent (machine)) in
+(let evaluated_2 = (Value_rules.with_stored ((Machine.shell (store) (rest))) (holder) (key) (value) (at)) in
 let evaluated_3 = 
 (* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 645) *)
 (U64.minus ((rest : Machine.machine).top) (2)) in
@@ -555,8 +555,8 @@ let found = (match (holder, (Value_rules.index_of (key))) with
 (match found with
 | Some (value) -> ((Machine.replaced (machine) (2) (value)))
 | None -> (begin
-let ({ cells = cells; machine = rest; _ } : Machine.lent) = (Machine.lent (machine)) in
-(let evaluated_2 = (Value_rules.indexed_value ((Machine.shell (cells) (rest))) (holder) (key) (at)) in
+let ({ store = store; machine = rest; _ } : Machine.lent) = (Machine.lent (machine)) in
+(let evaluated_2 = (Value_rules.indexed_value ((Machine.shell (store) (rest))) (holder) (key) (at)) in
 let evaluated_3 = 
 (* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 614) *)
 (U64.minus ((rest : Machine.machine).top) (2)) in
@@ -616,8 +616,8 @@ at : Lexer.source_position) : Machine.machine =
 begin
 let id = (reference_id ((Machine.value_at (machine) (2)))) in
 let given = (Machine.value_at (machine) (1)) in
-let ({ cells = cells; machine = rest; _ } : Machine.lent) = (Machine.lent (machine)) in
-let ({ machine = ruled; values = values; _ } : Collection_rules.iterated) = (Collection_rules.iterated ((Machine.shell (cells) (rest))) (given)) in
+let ({ store = store; machine = rest; _ } : Machine.lent) = (Machine.lent (machine)) in
+let ({ machine = ruled; values = values; _ } : Collection_rules.iterated) = (Collection_rules.iterated ((Machine.shell (store) (rest))) (given)) in
 (match values with
 | Some (items) -> ((Machine.dropped (((Machine.with_store rest (Heap_store.with_items_pushed ((ruled : Value_rules.machine).store) (id) (items))))) (1)))
 | None -> (begin
@@ -866,8 +866,8 @@ at) : Machine.machine =
 begin
 let maker = (Machine.value_at (machine) ((U64.plus (count) (1)))) in
 let arguments = (Machine.arguments_of (machine) (count)) in
-let ({ cells = cells; machine = rest; _ } : Machine.lent) = (Machine.lent (machine)) in
-(let evaluated_2 = (Builtin_rules.constructed ((Machine.shell (cells) (rest))) (maker) (callee) (arguments) (at)) in
+let ({ store = store; machine = rest; _ } : Machine.lent) = (Machine.lent (machine)) in
+(let evaluated_2 = (Builtin_rules.constructed ((Machine.shell (store) (rest))) (maker) (callee) (arguments) (at)) in
 let evaluated_3 = 
 (* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 894) *)
 (U64.minus (
@@ -878,11 +878,11 @@ end
 
 let timer_set (machine : Machine.machine) ~repeats:(repeats) ~arguments:(arguments) ~calling:(calling) : Machine.machine =
 begin
-let ({ cells = cells; machine = rest; _ } : Machine.lent) = (Machine.lent (machine)) in
+let ({ store = store; machine = rest; _ } : Machine.lent) = (Machine.lent (machine)) in
 let asked = ({ repeats = repeats; arguments = arguments; at = (calling : calling).at; timer = ((rest : Machine.machine).events : Events.queue).made; clock = ((rest : Machine.machine).events : Events.queue).clock } : Events.timer_requested_argument) in
 let ({ machine = 
 (* port-suspect 1 bare-preposition-name: after is a preposition alone (Roc line 905) *)
-after; value = value; queued = queued; _ } : Events.timer_requested_result) = (Events.timer_requested ((Machine.shell (cells) (rest))) (asked)) in
+after; value = value; queued = queued; _ } : Events.timer_requested_result) = (Events.timer_requested ((Machine.shell (store) (rest))) (asked)) in
 let back = (match queued with
 | Some (event) -> (({ (rest) with events = (Events.with_event ((rest : Machine.machine).events) (event)) } : Machine.machine))
 | None -> (rest)) in
