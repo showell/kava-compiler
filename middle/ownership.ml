@@ -3,8 +3,6 @@
 
 type expects = Expects_as_code | Expects_cut
 
-exception Crashed of string
-
 (* The refusal of a program whose text without its additions the subset's
    parser refuses. *)
 let subset_refusal = "the program without its additions is not in the JavaScript subset"
@@ -46,7 +44,4 @@ let found (reader : Reader_facts.t) (resolved : Resolve.resolved_program) =
           why = Printf.sprintf "the parameters' holds at line %d match no function, a fault of kava's own" position.line;
           position }
     | None -> Ok (Ownership_paths.found walk)
-  with
-  | Ownership_names.Refused refusal -> Error refusal
-  | Stack_overflow -> raise (Crashed "the ownership rules ran out of stack")
-  | Out_of_memory -> raise (Crashed "the ownership rules ran out of memory")
+  with Ownership_names.Refused refusal -> Error refusal

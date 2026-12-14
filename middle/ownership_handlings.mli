@@ -30,6 +30,12 @@ val parameter : callee:Ast.expression -> number:int -> Ownership_paths.flow -> p
 val argument_handling :
   tree:Ast.expression -> hold:Kava_types.hold -> parameter:parameter option -> is_log:bool -> (Ownership_names.handling, string) result
 
+(* The variables a call's callee and each of its arguments name, read once
+   per call, for [is_lent_twice]. *)
+type call_names
+
+val call_names : callee:Ast.expression -> arguments:Ast.element list -> call_names
+
 (* Whether a call names the variable of its `inout` argument numbered
-   [number] anywhere else. *)
-val is_lent_twice : callee:Ast.expression -> arguments:Ast.element list -> number:int -> Binding.t -> bool
+   [number] anywhere else: in another argument, or in its callee. *)
+val is_lent_twice : call_names -> number:int -> Binding.t -> bool

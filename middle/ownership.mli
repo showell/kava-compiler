@@ -17,11 +17,9 @@ val blanked_text : Reader_facts.t -> expects -> string
    [blanked_text], its names resolved; or the parse's refusal. *)
 val parse_blanked : Reader_facts.t -> expects -> (Resolve.resolved_program, Refusal.t) result
 
-(* What [found] raises when the program is past what the machine holds (the
-   stack or the heap ran out): kava's limit, never a refusal, as
-   Kava_reader.Crashed is the reader's. *)
-exception Crashed of string
-
 (* The ownership rules judged on a reader's tree: what they found, or the
-   first refusal. *)
+   first refusal. Every walk over an input-sized list or chain is a loop,
+   and every recursion is bounded by the parser's nesting limit
+   (Parser_basics.nesting_limit), so no program the parser accepts runs it
+   out of stack. *)
 val found : Reader_facts.t -> Resolve.resolved_program -> (Ownership_facts.found, Refusal.t) result

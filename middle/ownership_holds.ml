@@ -73,29 +73,61 @@ let reach_link (tree : Ast.expression) =
   | Call { callee = Member { receiver; key = method_name; _ }; _ } when is_part_method method_name -> Some (receiver, Got method_name)
   | _ -> None
 
+(* The node a call's spine goes down to: a method's receiver (the member
+   itself is read by the call, not walked), or the callee. *)
+let callee_receiver (callee : Ast.expression) =
+  match callee with Member { receiver; _ } | Optional_member { receiver; _ } -> receiver | _ -> callee
+
+let spine_child (tree : Ast.expression) =
+  match tree with
+  | Binary { left; _ } | Logical (_, left, _) -> Some left
+  | Member { receiver; _ } | Optional_member { receiver; _ } | Index { receiver; _ } | Optional_index { receiver; _ } -> Some receiver
+  | Chain inner -> Some inner
+  | Call { callee; _ } | Optional_call { callee; _ } -> Some (callee_receiver callee)
+  | _ -> None
+
+type reaching = { held : reached option; part : (reached * reach) option; place : Lexer.source_position option }
+
 (* The Roc's part_of and held_of call each other down a chain of reaches;
-   here the chain is walked by a loop to its foot, a held name, and its
-   type followed back up, so a chain as long as the program never deepens
-   the stack. A link whose type is a value ends it: no part. *)
+   here each link's part is its receiver's held taken one reach further,
+   so a chain's parts are found from its foot up, each once. A link whose
+   type is a value ends it: no part. *)
+let part_over (tree : Ast.expression) (receiver_held : reached option) =
+  match (reach_link tree, receiver_held) with
+  | Some (_, reach), Some found ->
+    let shape = reached_shape found.shape reach in
+    if is_value shape then None else Some ({ root = found.root; shape }, reach)
+  | _ -> None
+
+let reaching (tree : Ast.expression) ~(below : reaching option) (flow : flow) : reaching =
+  (match (reach_link tree, below) with
+   | Some _, None -> invalid_arg "Ownership_holds.reaching: a link's receiver is below it"
+   | _ -> ());
+  let part = part_over tree (Option.bind below (fun (child : reaching) -> child.held)) in
+  let held = match tree with Name _ -> held_name tree flow | _ -> Option.map fst part in
+  let place =
+    match tree with
+    | Name (_, _, at) | New (_, _, at) -> Some at
+    | Call { callee = Optional_member _; _ } -> None
+    | Member _ | Index _ | Call _ -> Option.bind below (fun (child : reaching) -> child.place)
+    | _ -> None
+  in
+  { held; part; place }
+
+(* One query, by the same steps: the reach links from [tree] to their foot,
+   then each link's reaching from its receiver's, foot first. *)
 let part (tree : Ast.expression) (flow : flow) =
   match reach_link tree with
   | None -> None
-  | Some (receiver, reach) -> (
-    let rec to_foot (tree : Ast.expression) innermost_first =
-      match reach_link tree with Some (receiver, reach) -> to_foot receiver (reach :: innermost_first) | None -> (tree, innermost_first)
+  | Some _ ->
+    let rec to_foot (tree : Ast.expression) links_innermost_first =
+      match reach_link tree with Some (receiver, _) -> to_foot receiver (tree :: links_innermost_first) | None -> (tree, links_innermost_first)
     in
-    let foot, reaches = to_foot receiver [ reach ] in
-    match held_name foot flow with
-    | None -> None
-    | Some found ->
-      let rec climb shape last reaches =
-        match reaches with
-        | [] -> Some ({ root = found.root; shape }, last)
-        | reach :: outer ->
-          let shape = reached_shape shape reach in
-          if is_value shape then None else climb shape reach outer
-      in
-      climb found.shape reach reaches)
+    let foot, links_innermost_first = to_foot tree [] in
+    let top =
+      List.fold_left (fun below link -> reaching link ~below:(Some below) flow) (reaching foot ~below:None flow) links_innermost_first
+    in
+    top.part
 
 let held (tree : Ast.expression) (flow : flow) = match tree with Name _ -> held_name tree flow | _ -> Option.map fst (part tree flow)
 
@@ -116,9 +148,9 @@ let is_changing_method method_name : bool =
   | "push" | "pop" | "shift" | "unshift" | "splice" | "sort" | "reverse" | "fill" | "copyWithin" | "set" | "delete" | "clear" | "add" | "take" -> true
   | _ -> false
 
-let change_met ~receiver ~change ~at (flow : flow) =
-  let place = match first_place receiver with Some place -> place | None -> at in
-  match held receiver flow with
+(* A change in place of a held variable [held] reaches, refused at [place]. *)
+let held_change_met (held : reached option) ~place ~change (flow : flow) =
+  match held with
   | None -> ()
   | Some found -> (
     let name = found.root.name in
@@ -136,10 +168,19 @@ let change_met ~receiver ~change ~at (flow : flow) =
              container.name change container.name container.name)
     | _ -> ())
 
-let method_change_met (callee : Ast.expression) flow =
+let change_met ~receiver ~change ~at (flow : flow) =
+  let place = match first_place receiver with Some place -> place | None -> at in
+  held_change_met (held receiver flow) ~place ~change flow
+
+(* Within one expression a variable's tracked mode and shape never change
+   (Ownership_names.declared makes them, only at statements and at a
+   function's start), so the receiver's reaching found at the expression's
+   entry holds for [flow], after the receiver is walked. *)
+let method_change_met (callee : Ast.expression) ~(receiver : reaching) flow =
   match callee with
-  | (Member { receiver; key; position; _ } | Optional_member { receiver; key; position; _ }) when is_changing_method key ->
-    change_met ~receiver ~change:("`" ^ key ^ "`") ~at:position flow
+  | Member { key; position; _ } | Optional_member { key; position; _ } when is_changing_method key ->
+    let place = match receiver.place with Some place -> place | None -> position in
+    held_change_met receiver.held ~place ~change:("`" ^ key ^ "`") flow
   | _ -> ()
 
 let take_met ~(callee : Ast.expression) ~call_at (flow : flow) =
@@ -147,10 +188,10 @@ let take_met ~(callee : Ast.expression) ~call_at (flow : flow) =
   | Member { key = "take"; position = dot; _ } | Optional_member { key = "take"; position = dot; _ } -> add_take flow.walk { dot; call = call_at }
   | _ -> ()
 
-let visiting ~(callee : Ast.expression) ~count flow =
+let visiting ~(callee : Ast.expression) ~(receiver : reaching) ~count =
   match callee with
-  | Member { receiver; key; _ } -> (
-    match (held receiver flow, visited_parameters key count) with
+  | Member { key; _ } -> (
+    match (receiver.held, visited_parameters key count) with
     | Some found, Some numbers when not (are_items_values found.shape) ->
       Some { numbers; container = { name = found.root.name; binding = found.root.binding }; shape = reached_shape found.shape Item }
     | _ -> None)

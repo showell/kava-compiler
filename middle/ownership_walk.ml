@@ -272,37 +272,72 @@ and spread_walked code (flow : flow) : flow =
 (* An expression walked, the value it gives in its handling: refused when it
    would keep what it reaches in a held variable. The left spine (a binary
    or logical chain's left operands, a member's or an index's receivers, a
-   Chain's inside) is walked as Resolve walks it, by a loop: [down] goes to
-   the spine's foot, keeping what each node above does after its left side
-   as a function of the flow, innermost first, so a chain as long as the
-   program never deepens the stack. Each node is checked on the way down,
-   with the flow given, as the Roc's recursion checks it. *)
+   Chain's inside, a call's receiver or callee: Ownership_holds.spine_child)
+   is walked by loops, so a chain as long as the program never deepens the
+   stack: the spine is listed to its foot; each node's reaching is found
+   from its child's, foot first, so each is found once; then each node,
+   outermost first, is checked in its handling with the flow given, as the
+   Roc's recursion checks it on the way down, and gives its child's
+   handling and what it does after its child, as a function of the flow;
+   last the foot is walked and those functions applied, innermost first. *)
 and expression (code : Ast.expression) handling (flow : flow) : flow =
-  let rec down (code : Ast.expression) handling (above : (flow -> flow) list) =
-    (match handling with
-     | Kept | Moved | Handed -> (
-       match Ownership_holds.part code flow with
-       | Some (reached, reach) -> refuse (Ownership_holds.reach_start code) (Ownership_holds.part_kept reached.root reach)
-       | None -> ())
-     | Lent | Lent_for_change | Test -> ());
-    match code with
-    | Binary { operator = Add; left; right; _ } ->
-      (* A sum is never an object, so an item that isn't a value (an array, a
-         record) is only read by it. *)
-      let is_read operand : bool = Ownership_holds.part operand flow <> None in
-      let left_handling = if Ownership_handlings.is_lengthening right || is_read left then Lent else Kept in
-      let right_handling = if Ownership_handlings.is_lengthening left || is_read right then Lent else Kept in
-      down left left_handling ((fun read -> expression right right_handling read) :: above)
-    | Binary { left; right; _ } -> down left Lent ((fun read -> expression right Lent read) :: above)
-    | Logical (_, left, right) ->
-      let side = if handling = Test then Test else Kept in
-      down left side ((fun read -> either read (expression right side read)) :: above)
-    | Member { receiver; _ } | Optional_member { receiver; _ } -> down receiver Lent above
-    | Index { receiver; key; _ } | Optional_index { receiver; key; _ } -> down receiver Lent ((fun read -> expression key Lent read) :: above)
-    | Chain chain -> down chain handling above
-    | foot -> List.fold_left (fun flow after_left -> after_left flow) (expression_walked foot handling flow) above
+  let rec to_foot (code : Ast.expression) nodes_innermost_first =
+    match Ownership_holds.spine_child code with Some child -> to_foot child (code :: nodes_innermost_first) | None -> (code, nodes_innermost_first)
   in
-  down code handling []
+  let foot, nodes_innermost_first = to_foot code [] in
+  let foot_reaching = Ownership_holds.reaching foot ~below:None flow in
+  let _, nodes_outermost_first =
+    List.fold_left
+      (fun (below, listed) node ->
+        let mine = Ownership_holds.reaching node ~below:(Some below) flow in
+        (mine, (node, mine, below) :: listed))
+      (foot_reaching, []) nodes_innermost_first
+  in
+  let foot_handling, afters_innermost_first =
+    List.fold_left
+      (fun (handling, afters) (node, (mine : Ownership_holds.reaching), below) ->
+        part_checked node mine handling;
+        let child_handling, after = spine_step node handling ~below flow in
+        (child_handling, after :: afters))
+      (handling, []) nodes_outermost_first
+  in
+  part_checked foot foot_reaching foot_handling;
+  List.fold_left (fun flow after -> after flow) (expression_walked foot foot_handling flow) afters_innermost_first
+
+(* A node kept, moved or handed over: refused when it is a part of a held
+   variable. *)
+and part_checked (code : Ast.expression) (mine : Ownership_holds.reaching) handling =
+  match handling with
+  | Kept | Moved | Handed -> (
+    match mine.part with
+    | Some (reached, reach) -> refuse (Ownership_holds.reach_start code) (Ownership_holds.part_kept reached.root reach)
+    | None -> ())
+  | Lent | Lent_for_change | Test -> ()
+
+(* One spine node above its child ([below] is the child's reaching): its
+   child's handling, and what it does after its child is walked. *)
+and spine_step (code : Ast.expression) handling ~(below : Ownership_holds.reaching) (flow : flow) : handling * (flow -> flow) =
+  match code with
+  | Binary { operator = Add; left; right; _ } ->
+    (* A sum is never an object, so an item that isn't a value (an array, a
+       record) is only read by it. *)
+    let is_left_read : bool = below.part <> None in
+    let is_right_read : bool = Ownership_holds.part right flow <> None in
+    let left_handling = if Ownership_handlings.is_lengthening right || is_left_read then Lent else Kept in
+    let right_handling = if Ownership_handlings.is_lengthening left || is_right_read then Lent else Kept in
+    (left_handling, fun read -> expression right right_handling read)
+  | Binary { right; _ } -> (Lent, fun read -> expression right Lent read)
+  | Logical (_, _, right) ->
+    let side = if handling = Test then Test else Kept in
+    (side, fun read -> either read (expression right side read))
+  | Member _ | Optional_member _ -> (Lent, Fun.id)
+  | Index { key; _ } | Optional_index { key; _ } -> (Lent, fun read -> expression key Lent read)
+  | Chain _ -> (handling, Fun.id)
+  | Optional_call { callee = Member { key = "take"; position = at; _ }; _ } -> refuse at "a `take` is called with its arguments at once: write `m.take(k)`"
+  | Call { callee; arguments; position; _ } | Optional_call { callee; arguments; position; _ } ->
+    let receiver_handling = match callee with Member { key; _ } when Ownership_handlings.is_self_giving_method key -> Kept | _ -> Lent in
+    (receiver_handling, fun called -> call callee arguments position ~receiver:below flow called)
+  | _ -> invalid_arg "Ownership_walk.spine_step: a spine's foot has no child"
 
 (* One case for each expression form at a spine's foot: long, as a
    dispatcher is. *)
@@ -341,16 +376,13 @@ and expression_walked (code : Ast.expression) handling (flow : flow) : flow =
     | To_index (receiver, key) ->
       Ownership_holds.change_met ~receiver ~change:"this update" ~at:updated_at flow;
       operands receiver Lent key Lent flow)
-  | Call { callee; arguments; position; _ } -> call callee arguments position flow
-  | Optional_call { callee = Member { key = "take"; position = at; _ }; _ } -> refuse at "a `take` is called with its arguments at once: write `m.take(k)`"
-  | Optional_call { callee; arguments; position; _ } -> call callee arguments position flow
   | Function definition -> function_made definition flow None
   | Destructure (pattern, given, _) -> pattern_assigned pattern (expression given Moved flow)
   | New (callee, arguments, _) -> elements arguments Kept (expression callee Lent flow)
   | Instance (_, methods) -> expression methods Moved flow
   | Instance_of (given, class_expression, _, _) -> operands given Lent class_expression Lent flow
   | Number _ | Text _ | Boolean _ | Null | Undefined -> flow
-  | Binary _ | Logical _ | Member _ | Optional_member _ | Index _ | Optional_index _ | Chain _ ->
+  | Binary _ | Logical _ | Member _ | Optional_member _ | Index _ | Optional_index _ | Chain _ | Call _ | Optional_call _ ->
     invalid_arg "Ownership_walk.expression_walked: a spine's node is walked by expression's loop"
 
 and elements items handling flow =
@@ -392,18 +424,16 @@ and assignment (target : Ast.target) (operator : Ast.assignment_operator) given 
     Ownership_holds.change_met ~receiver ~change:"this assignment" ~at flow;
     expression given given_handling (operands receiver Lent key Lent flow)
 
-(* A call: its callee read, and each argument in the handling its hold and
-   the callee's parameter give it. *)
-and call (callee : Ast.expression) arguments (call_at : Lexer.source_position) (flow : flow) : flow =
-  let called =
-    match callee with
-    | Member { receiver; key; _ } -> expression receiver (if Ownership_handlings.is_self_giving_method key then Kept else Lent) flow
-    | _ -> expression callee Lent flow
-  in
+(* A call after its callee is read ([called]; [receiver] is the reaching
+   of the spine child the callee was walked by, [flow] the expression's
+   entry): each argument in the handling its hold and the callee's
+   parameter give it. *)
+and call (callee : Ast.expression) arguments (call_at : Lexer.source_position) ~(receiver : Ownership_holds.reaching) (flow : flow) (called : flow) : flow =
   let is_log : bool = Ownership_handlings.is_console_log callee in
-  Ownership_holds.method_change_met callee called;
+  Ownership_holds.method_change_met callee ~receiver called;
   Ownership_holds.take_met ~callee ~call_at called;
-  let visiting = Ownership_holds.visiting ~callee ~count:(List.length arguments) flow in
+  let visiting = Ownership_holds.visiting ~callee ~receiver ~count:(List.length arguments) in
+  let names = lazy (Ownership_handlings.call_names ~callee ~arguments) in
   let _, walked =
     List.fold_left
       (fun (number, (walked : flow)) (argument : Ast.element) ->
@@ -445,7 +475,7 @@ and call (callee : Ast.expression) arguments (call_at : Lexer.source_position) (
             (match (hold, tree) with
              | In_out, Name (written, slot, _) -> (
                match variable slot with
-               | Some binding when Ownership_handlings.is_lent_twice ~callee ~arguments ~number binding ->
+               | Some binding when Ownership_handlings.is_lent_twice (Lazy.force names) ~number binding ->
                  refused (Printf.sprintf "`%s` is lent for change in this call, and used in it again" written)
                | _ -> ())
              | _ -> ());

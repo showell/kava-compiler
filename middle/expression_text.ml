@@ -51,114 +51,81 @@ let operator_spelling : Ast.binary_operator -> string = function
   | Shift_right -> ">>"
   | Shift_right_unsigned -> ">>>"
 
-let rec add out (code : Ast.expression) =
-  let text s = Buffer.add_string out s in
+(* What is left to spell, in order: text as written, an expression, an
+   expression inside a larger one (parenthesized when it is a binary,
+   logical, conditional or assignment expression), an argument list, an
+   assignment's target. *)
+type piece = Written of string | Whole of Ast.expression | Inner of Ast.expression | Listed of Ast.element list | Target of Ast.target
+
+(* An expression's pieces, one level down. *)
+let pieces (code : Ast.expression) : piece list =
   match code with
-  | Number (value, _) -> text (number_text value)
-  | Text written -> text (Check_texts.string_literal written)
-  | Template _ -> text "a template"
-  | Boolean true -> text "true"
-  | Boolean false -> text "false"
-  | Null -> text "null"
-  | Undefined -> text "undefined"
-  | Name (name, _, _) -> text name
-  | Array_lit _ -> text "[...]"
-  | Object_lit _ -> text "{ ... }"
+  | Number (value, _) -> [ Written (number_text value) ]
+  | Text written -> [ Written (Check_texts.string_literal written) ]
+  | Template _ -> [ Written "a template" ]
+  | Boolean true -> [ Written "true" ]
+  | Boolean false -> [ Written "false" ]
+  | Null -> [ Written "null" ]
+  | Undefined -> [ Written "undefined" ]
+  | Name (name, _, _) -> [ Written name ]
+  | Array_lit _ -> [ Written "[...]" ]
+  | Object_lit _ -> [ Written "{ ... }" ]
   | Unary { operator; operand; _ } ->
-    text (match operator with Not -> "!" | Negate -> "-" | Plus -> "+" | Type_of -> "typeof " | Bit_not -> "~");
-    add_inner out operand
-  | Binary { operator; left; right; _ } ->
-    add_inner out left;
-    text (" " ^ operator_spelling operator ^ " ");
-    add_inner out right
-  | Logical (operator, left, right) ->
-    add_inner out left;
-    text (match operator with And -> " && " | Or -> " || " | Nullish -> " ?? ");
-    add_inner out right
-  | Conditional (test, yes, no) ->
-    add_inner out test;
-    text " ? ";
-    add_inner out yes;
-    text " : ";
-    add_inner out no
+    [ Written (match operator with Not -> "!" | Negate -> "-" | Plus -> "+" | Type_of -> "typeof " | Bit_not -> "~"); Inner operand ]
+  | Binary { operator; left; right; _ } -> [ Inner left; Written (" " ^ operator_spelling operator ^ " "); Inner right ]
+  | Logical (operator, left, right) -> [ Inner left; Written (match operator with And -> " && " | Or -> " || " | Nullish -> " ?? "); Inner right ]
+  | Conditional (test, yes, no) -> [ Inner test; Written " ? "; Inner yes; Written " : "; Inner no ]
   | Assign { target; operator; value; _ } ->
-    add_target out target;
     (* The Roc spells every logical assignment `??=`, `&&=` and `||=` too. *)
-    text (match operator with Set -> " = " | Combine binary -> " " ^ operator_spelling binary ^ "= " | Logically _ -> " ??= ");
-    add_inner out value
-  | Update { target; step; fixity = Prefix; _ } ->
-    text (match step with Increment -> "++" | Decrement -> "--");
-    add_target out target
-  | Update { target; step; fixity = Postfix; _ } ->
-    add_target out target;
-    text (match step with Increment -> "++" | Decrement -> "--")
-  | Member { receiver; key; _ } ->
-    add_inner out receiver;
-    text ("." ^ key)
-  | Index { receiver; key; _ } ->
-    add_inner out receiver;
-    text "[";
-    add out key;
-    text "]"
-  | Call { callee; arguments; _ } ->
-    add_inner out callee;
-    add_listed out arguments
-  | New (callee, arguments, _) ->
-    text "new ";
-    add_inner out callee;
-    add_listed out arguments
-  | Optional_member { receiver; key; _ } ->
-    add_inner out receiver;
-    text ("?." ^ key)
-  | Optional_index { receiver; key; _ } ->
-    add_inner out receiver;
-    text "?.[";
-    add out key;
-    text "]"
-  | Optional_call { callee; arguments; _ } ->
-    add_inner out callee;
-    text "?.";
-    add_listed out arguments
-  | Chain chain -> add out chain
-  | Function _ -> text "a function"
-  | Destructure _ | Instance _ | Instance_of _ -> text "an expression"
+    [ Target target;
+      Written (match operator with Set -> " = " | Combine binary -> " " ^ operator_spelling binary ^ "= " | Logically _ -> " ??= ");
+      Inner value ]
+  | Update { target; step; fixity = Prefix; _ } -> [ Written (match step with Increment -> "++" | Decrement -> "--"); Target target ]
+  | Update { target; step; fixity = Postfix; _ } -> [ Target target; Written (match step with Increment -> "++" | Decrement -> "--") ]
+  | Member { receiver; key; _ } -> [ Inner receiver; Written ("." ^ key) ]
+  | Index { receiver; key; _ } -> [ Inner receiver; Written "["; Whole key; Written "]" ]
+  | Call { callee; arguments; _ } -> [ Inner callee; Listed arguments ]
+  | New (callee, arguments, _) -> [ Written "new "; Inner callee; Listed arguments ]
+  | Optional_member { receiver; key; _ } -> [ Inner receiver; Written ("?." ^ key) ]
+  | Optional_index { receiver; key; _ } -> [ Inner receiver; Written "?.["; Whole key; Written "]" ]
+  | Optional_call { callee; arguments; _ } -> [ Inner callee; Written "?."; Listed arguments ]
+  | Chain chain -> [ Whole chain ]
+  | Function _ -> [ Written "a function" ]
+  | Destructure _ | Instance _ | Instance_of _ -> [ Written "an expression" ]
 
-(* A part inside a larger expression: parenthesized when it is a binary,
-   logical, conditional or assignment expression. *)
-and add_inner out (part : Ast.expression) =
-  match part with
-  | Binary _ | Logical _ | Conditional _ | Assign _ ->
-    Buffer.add_char out '(';
-    add out part;
-    Buffer.add_char out ')'
-  | _ -> add out part
+(* An argument list's pieces: `(a, ...b)`. *)
+let listed_pieces (items : Ast.element list) : piece list =
+  let _, pieces_newest_first =
+    List.fold_left
+      (fun (number, newest_first) (item : Ast.element) ->
+        let newest_first = if number > 0 then Written ", " :: newest_first else newest_first in
+        let newest_first = match item with Single value -> Whole value :: newest_first | Spread (value, _) -> Whole value :: Written "..." :: newest_first in
+        (number + 1, newest_first))
+      (0, [ Written "(" ]) items
+  in
+  List.rev (Written ")" :: pieces_newest_first)
 
-and add_listed out (items : Ast.element list) =
-  Buffer.add_char out '(';
-  List.iteri
-    (fun i (item : Ast.element) ->
-      if i > 0 then Buffer.add_string out ", ";
-      match item with
-      | Single value -> add out value
-      | Spread (value, _) ->
-        Buffer.add_string out "...";
-        add out value)
-    items;
-  Buffer.add_char out ')'
-
-and add_target out (target : Ast.target) =
+let target_pieces (target : Ast.target) : piece list =
   match target with
-  | To_name (name, _, _) -> Buffer.add_string out name
-  | To_member (value, key) ->
-    add out value;
-    Buffer.add_string out ("." ^ key)
-  | To_index (value, key) ->
-    add out value;
-    Buffer.add_char out '[';
-    add out key;
-    Buffer.add_char out ']'
+  | To_name (name, _, _) -> [ Written name ]
+  | To_member (value, key) -> [ Whole value; Written ("." ^ key) ]
+  | To_index (value, key) -> [ Whole value; Written "["; Whole key; Written "]" ]
 
+(* The pieces spelled by a loop over what is left, so a chain as long as
+   the program never deepens the stack. *)
 let spelling code =
   let out = Buffer.create 64 in
-  add out code;
+  let rec spell (left : piece list) =
+    match left with
+    | [] -> ()
+    | Written text :: rest ->
+      Buffer.add_string out text;
+      spell rest
+    | Whole code :: rest -> spell (List.rev_append (List.rev (pieces code)) rest)
+    | Inner (Binary _ | Logical _ | Conditional _ | Assign _ as part) :: rest -> spell (Written "(" :: Whole part :: Written ")" :: rest)
+    | Inner part :: rest -> spell (Whole part :: rest)
+    | Listed items :: rest -> spell (List.rev_append (List.rev (listed_pieces items)) rest)
+    | Target target :: rest -> spell (List.rev_append (List.rev (target_pieces target)) rest)
+  in
+  spell [ Whole code ];
   Buffer.contents out

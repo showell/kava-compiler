@@ -13,21 +13,31 @@ let is_lengthening (tree : Ast.expression) : bool = match tree with Text text ->
 let is_console_log (callee : Ast.expression) : bool =
   match callee with Member { receiver = Name ("console", Global _, _); key = "log"; _ } -> true | _ -> false
 
-let rec names_variable (code : Ast.expression) binding : bool =
-  let inside inner = names_variable inner binding in
-  let element_names items = List.exists (fun (item : Ast.element) -> match item with Single inner | Spread (inner, _) -> inside inner) items in
-  match code with
-  | Name (_, slot, _) -> (match Ownership_names.variable slot with Some named -> Binding.compare named binding = 0 | None -> false)
-  | Template (_, parts, _) -> List.exists inside parts
-  | Array_lit (items, _) -> element_names items
-  | Unary { operand; _ } -> inside operand
-  | Binary { left; right; _ } | Logical (_, left, right) -> inside left || inside right
-  | Conditional (test, yes, no) -> inside test || inside yes || inside no
-  | Member { receiver; _ } -> inside receiver
-  | Index { receiver; key; _ } -> inside receiver || inside key
-  | Call { callee; arguments; _ } -> inside callee || element_names arguments
-  | Chain chain -> inside chain
-  | _ -> false
+(* The variables an expression names, outside a function written in it, each
+   given to [met] as it is met; [met] answers whether to stop. A worklist,
+   so a chain as long as the program never deepens the stack. *)
+let names_met (code : Ast.expression) (met : Binding.t -> bool) : bool =
+  let elements items pending = List.fold_left (fun pending (item : Ast.element) -> match item with Single inner | Spread (inner, _) -> inner :: pending) pending items in
+  let rec any (pending : Ast.expression list) =
+    match pending with
+    | [] -> false
+    | code :: rest -> (
+      match code with
+      | Name (_, slot, _) -> (match Ownership_names.variable slot with Some named when met named -> true | _ -> any rest)
+      | Template (_, parts, _) -> any (List.rev_append parts rest)
+      | Array_lit (items, _) -> any (elements items rest)
+      | Unary { operand; _ } -> any (operand :: rest)
+      | Binary { left; right; _ } | Logical (_, left, right) -> any (left :: right :: rest)
+      | Conditional (test, yes, no) -> any (test :: yes :: no :: rest)
+      | Member { receiver; _ } -> any (receiver :: rest)
+      | Index { receiver; key; _ } -> any (receiver :: key :: rest)
+      | Call { callee; arguments; _ } -> any (callee :: elements arguments rest)
+      | Chain chain -> any (chain :: rest)
+      | _ -> any rest)
+  in
+  any [ code ]
+
+let names_variable (code : Ast.expression) binding : bool = names_met code (fun named -> Binding.compare named binding = 0)
 
 type parameter = { callee : string; name : string; hold : Kava_types.hold }
 
@@ -66,11 +76,32 @@ let argument_handling ~(tree : Ast.expression) ~(hold : Kava_types.hold) ~parame
   | Shared, _ when is_log -> Ok Lent
   | Shared, _ -> Ok Kept
 
-let is_lent_twice ~callee ~arguments ~number binding : bool =
-  let names inner = names_variable inner binding in
-  let rec is_named_again index (items : Ast.element list) : bool =
-    match items with
-    | [] -> false
-    | (Single inner | Spread (inner, _)) :: rest -> (index <> number && names inner) || is_named_again (index + 1) rest
+type call_names = { callee_names : (int, unit) Hashtbl.t; naming_arguments : (int, int) Hashtbl.t; arguments : Ast.element array }
+
+(* The variables an expression names, by their ids. *)
+let named_ids (code : Ast.expression) =
+  let found = Hashtbl.create 8 in
+  let _ : bool =
+    names_met code (fun named ->
+        Hashtbl.replace found (Binding.to_int named) ();
+        false)
   in
-  is_named_again 0 arguments || names callee
+  found
+
+let call_names ~callee ~arguments =
+  let naming_arguments = Hashtbl.create 8 in
+  List.iter
+    (fun (item : Ast.element) ->
+      match item with
+      | Single inner | Spread (inner, _) ->
+        Hashtbl.iter
+          (fun id () -> Hashtbl.replace naming_arguments id (1 + Option.value (Hashtbl.find_opt naming_arguments id) ~default:0))
+          (named_ids inner))
+    arguments;
+  { callee_names = named_ids callee; naming_arguments; arguments = Array.of_list arguments }
+
+let is_lent_twice (names : call_names) ~number binding : bool =
+  let id = Binding.to_int binding in
+  let own = match names.arguments.(number) with Single inner | Spread (inner, _) -> names_variable inner binding in
+  let naming = Option.value (Hashtbl.find_opt names.naming_arguments id) ~default:0 in
+  naming - (if own then 1 else 0) > 0 || Hashtbl.mem names.callee_names id

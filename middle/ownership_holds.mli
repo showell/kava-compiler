@@ -40,6 +40,21 @@ val held : Ast.expression -> Ownership_paths.flow -> reached option
    value: the variable, and how. *)
 val part : Ast.expression -> Ownership_paths.flow -> (reached * reach) option
 
+(* The node below an expression on its left spine, as the walk goes down
+   it: a binary's or a logical's left operand, a member's or an index's
+   receiver, a chain's inside, a method call's receiver, another call's
+   callee. None at the spine's foot. *)
+val spine_child : Ast.expression -> Ast.expression option
+
+(* What one node of a spine reaches, found from its spine child's, so each
+   of a spine's nodes is found once (linear in the spine): [held] as
+   [held] gives it, [part] as [part] gives it, and [place] as [first_place]
+   gives it. *)
+type reaching = { held : reached option; part : (reached * reach) option; place : Lexer.source_position option }
+
+(* A node's reaching from its spine child's ([below]; None at the foot). *)
+val reaching : Ast.expression -> below:reaching option -> Ownership_paths.flow -> reaching
+
 (* Why a use that would keep what it reached in a held variable is refused. *)
 val part_kept : Ownership_paths.tracked -> reach -> string
 
@@ -50,12 +65,14 @@ val is_changing_method : string -> bool
    `lent` parameter. *)
 val change_met : receiver:Ast.expression -> change:string -> at:Lexer.source_position -> Ownership_paths.flow -> unit
 
-(* A call of a method that changes its receiver, held to [change_met]. *)
-val method_change_met : Ast.expression -> Ownership_paths.flow -> unit
+(* A call of a method that changes its receiver, held to [change_met]; the
+   receiver's reaching found by the walk's spine. *)
+val method_change_met : Ast.expression -> receiver:reaching -> Ownership_paths.flow -> unit
 
 (* A call of `take`: placed for the modes to write. *)
 val take_met : callee:Ast.expression -> call_at:Lexer.source_position -> Ownership_paths.flow -> unit
 
 (* Whether a call visits a held container's items with its first argument,
-   a callback; [count] is the call's arguments. *)
-val visiting : callee:Ast.expression -> count:int -> Ownership_paths.flow -> visiting option
+   a callback; [receiver] is the method's receiver's reaching, [count] the
+   call's arguments. *)
+val visiting : callee:Ast.expression -> receiver:reaching -> count:int -> visiting option

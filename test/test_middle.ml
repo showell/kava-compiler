@@ -811,6 +811,63 @@ let () =
   same_text "a 200,000-link member chain of an owned record walks whole, to the refusal at its root"
     (ownership_outcome (chain ".k" "o")) "found 3:9 `o.k` is lent by `o`, and this use would keep it: use it in place, or hand `o` over whole"
 
+(* A program of [links] links after [start], each [link], ending [finish]. *)
+let linked ~start ~link ~finish links =
+  let text = Buffer.create (links * String.length link + 200) in
+  Buffer.add_string text start;
+  for _ = 1 to links do
+    Buffer.add_string text link
+  done;
+  Buffer.add_string text finish;
+  Buffer.contents text
+
+let ownership_input text =
+  match Kava_reader.read ~file:"t.kava" text with
+  | Error refusal -> failwith ("the reader refused a growth program: " ^ refusal.why)
+  | Ok reader -> (
+    match Ownership.parse_blanked reader Expects_as_code with
+    | Ok tree -> (reader, tree)
+    | Error refusal -> failwith ("the parse refused a growth program: " ^ refusal.why))
+
+(* The words one run of the ownership rules allocates on a program, the
+   reader and the parse outside the measure: the same on every run. *)
+let found_words text =
+  let reader, tree = ownership_input text in
+  let before = Gc.minor_words () in
+  let _ : (Ownership_facts.found, Refusal.t) result = Ownership.found reader tree in
+  Gc.minor_words () -. before
+
+(* Linear words grow 4 times from N to 4N and quadratic ones 16: the bound
+   of 5 is the linear-time tripwires' (scripts/linear_time_tripwires.shale). *)
+let words_ratio_bound = 5.0
+
+let () =
+  (* A chain of methods that give a held container's items: each call's
+     receiver was once followed to its foot again (12.4 s at 20,000 links). *)
+  let parts = linked ~start:"own const xs = [[1], [2]];\nconsole.log(xs" ~link:".toReversed()" ~finish:".length);\n" in
+  same_text "a chain of item-giving methods walks whole" (ownership_outcome (parts 3)) "moves [] appends [] takes []";
+  let ratio = found_words (parts 8000) /. found_words (parts 2000) in
+  check (Printf.sprintf "a chain of item-giving methods grows linearly: words ratio %.2f at 2000 against 8000 links (bound %.1f)" ratio words_ratio_bound)
+    (ratio <= words_ratio_bound);
+  (* Calls and members walked by the spine's loop: a 100,000-link chain
+     never deepens the stack. *)
+  let maps = linked ~start:"function f(x) { return x; }\nlet a = [1];\nlet b = a" ~link:".map(f)" ~finish:";\nconsole.log(b);\n" in
+  same_text "a 100,000-link `.map(f)` chain walks whole" (ownership_outcome (maps 100_000)) "moves [] appends [] takes []";
+  let optional = linked ~start:"let a = [1];\nlet b = a" ~link:"?.at(0)" ~finish:";\nconsole.log(b);\n" in
+  same_text "a 100,000-link optional chain walks whole" (ownership_outcome (optional 100_000)) "moves [] appends [] takes []";
+  let changes = linked ~start:"function f(inout q) {\n  q" ~link:".sort()" ~finish:";\n}\nlet q = [1];\nf(inout q);\n" in
+  same_text "a 100,000-link chain of changes of an `inout` parameter walks whole" (ownership_outcome (changes 100_000)) "moves [] appends [] takes []";
+  let lent = linked ~start:"function f(lent q) {\n  q" ~link:".toReversed()" ~finish:".sort();\n}\nlet q = [[1]];\nf(lent q);\n" in
+  same_text "near miss: a change at the end of a 100,000-link chain of a `lent` parameter is refused at its root"
+    (ownership_outcome (lent 100_000)) "found 2:3 `q` is lent, and `sort` would change it: lend it for change instead (`inout q`)";
+  let inout_names = linked ~start:"function g(inout a, b) { return b; }\nlet s = [1];\nlet t = 0;\ng(inout s, t" ~link:" + t" ~finish:");\nconsole.log(s);\n" in
+  same_text "an `inout` call's other argument, a 100,000-term sum, is read whole" (ownership_outcome (inout_names 100_000)) "moves [] appends [] takes []";
+  let spelled = linked ~start:"function g(inout a) { a.push(1); }\nlet t = [0];\ng(t" ~link:".at(0)" ~finish:");\nconsole.log(t);\n" in
+  let refused = ownership_outcome (spelled 100_000) in
+  let says = "found 3:3 `g` lends its parameter `a` for change, and `inout` lends only a variable: copy `t.at(0).at(0)" in
+  check "a 100,000-link argument that can't be lent for change is spelled whole in its refusal"
+    (String.length refused > 600_000 && String.sub refused 0 (String.length says) = says)
+
 let () =
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1
