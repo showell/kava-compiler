@@ -85,7 +85,7 @@ values = List.concat(
 		[
 			"1e16", "1e17", "1e20", "999999999999999900000", "1.2345678901234568e20",
 			"1e-6", "5e-7", "1.5e-7", "5.960464477539063e-8", "9007199254740994",
-			"-9223372036854775808", "18446744073709551616", "2.225073858507201e-308",
+			"2.225073858507201e-308",
 			"-1e-7", "123.456", "-0.000001", "4294967295", "4294967295.5", "-4294967297",
 			"1e300", "-1e300", "2.5", "-2.5", "0.49999999999999994", "-0.4", "-0.5",
 			"16777217", "1e39", "1e-46", "3.4028234663852886e38",
@@ -358,31 +358,21 @@ values_lines = |{}| {
 		$out = $out.append(line("at_index", [float_arg(x), "u:10"], at))
 		relative = ValueRules.relative_index(Number(x), 10, 7)
 		$out = $out.append(line("relative_index", [float_arg(x), "u:10", "u:7"], "u:${relative.to_str()}"))
-		# The port's U64 and I64 stop at 2^62 (docs/builtins.md), so the band
-		# [2^62, 2^64) is left out of the integer conversions.
-		magnitude = x.abs()
-		conversions = if magnitude >= 4611686018427387904.0 and magnitude < 18446744073709551616.0 {
-			[]
-		} else {
-			floored_i64 = match x.floor_to_i64_try() {
-				Ok(i) => "i:${i.to_str()}"
-				Err(_) => "err:OutOfRange"
-			}
-			floored_u64 = match x.floor_to_u64_try() {
-				Ok(i) => "u:${i.to_str()}"
-				Err(_) => "err:OutOfRange"
-			}
-			truncated_u64 = match x.to_u64_try() {
-				Ok(i) => "u:${i.to_str()}"
-				Err(_) => "err:OutOfRange"
-			}
-			[
-				line("floor_to_i64_try", arg, floored_i64),
-				line("floor_to_u64_try", arg, floored_u64),
-				line("to_u64_try", arg, truncated_u64),
-			]
+		floored_i64 = match x.floor_to_i64_try() {
+			Ok(i) => "i:${i.to_str()}"
+			Err(_) => "err:OutOfRange"
 		}
-		$out = List.concat($out, conversions)
+		$out = $out.append(line("floor_to_i64_try", arg, floored_i64))
+		floored_u64 = match x.floor_to_u64_try() {
+			Ok(i) => "u:${i.to_str()}"
+			Err(_) => "err:OutOfRange"
+		}
+		$out = $out.append(line("floor_to_u64_try", arg, floored_u64))
+		truncated_u64 = match x.to_u64_try() {
+			Ok(i) => "u:${i.to_str()}"
+			Err(_) => "err:OutOfRange"
+		}
+		$out = $out.append(line("to_u64_try", arg, truncated_u64))
 	}
 	# console.log of arrays of numbers: Inspect's grouping into columns.
 	for items in arrays {

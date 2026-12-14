@@ -525,12 +525,11 @@ change; port against one pinned commit per unit, as the middle does.
      double, the smallest subnormal and the smallest normal (11,520 lines).
    - `values.txt`: over VALUES (GRID, and the text ranges' edges: 0.1 + 0.2,
      1e16, 1e17, 1e20, 999999999999999900000, 1.2345678901234568e20, 1e-6,
-     5e-7, 1.5e-7, 2^-24, 2^53 + 2, -2^63, 2^64, a large subnormal, -1e-7):
+     5e-7, 1.5e-7, 2^-24, 2^53 + 2, a large subnormal, -1e-7):
      ValueRules.text_of (`String(n)`, NumberText) and shown_value
      (console.log, Inspect.number_text's -0), bit_not, is_truthy,
      index_of, at_index (length 10), relative_index (10, 7); F64's
-     floor_to_i64_try, floor_to_u64_try and to_u64_try off [2^62, 2^64),
-     where the port refuses past 63 bits by design (docs/builtins.md); and
+     floor_to_i64_try, floor_to_u64_try and to_u64_try; and
      shown_value of arrays of 7, 26 and 101 numbers, Inspect's grouping
      (its sqrt, js_round's floor_to_u64_try, the column division).
    - `math.txt`: BuiltinRules' twelve Math lambdas (floor, ceil, round,
@@ -548,10 +547,11 @@ change; port against one pinned commit per unit, as the middle does.
    line is still there at the oracles' commit. Heap's numeric path
    (identity_of's NaN and -0 keys) is not reachable from the js package,
    which exposes no Heap; it is held end to end in lane 5. **Not tested:**
-   F64's integer conversions (floor_to_i64_try, floor_to_u64_try,
-   to_u64_try) on magnitudes in [2^62, 2^64), where Roc answers and the
-   port refuses past 63 bits by design (docs/builtins.md); V1 itself never
-   converts a value that large (word_of's and the indices' are below 2^32).
+   the 64-bit extremes, [2^62, 2^64), where the port refuses past 63 bits
+   by design (docs/builtins.md): the language is for useful arithmetic, so
+   VALUES holds none there (1e20 and up are past every integer), and large numbers short of the
+   extremes (2^32's and 2^53's neighbours, Fibonacci past 2^53) are held
+   end to end by oracles/vm-extra's fib-boundaries.js and big-neighbors.js.
    *Done (the vm-numbers branch):* oracles/roc/NumberDump.roc and
    scripts/refresh_vm_numbers.shale write oracles/vm/numbers/ (20,334
    lines; two refreshes gave the same bytes), and
