@@ -24,3 +24,12 @@
  (modules compare_resolved_trees check_token_invariants check_tree_invariants oracle_digest fuzz_cuts compare_reader_strips compare_numbers compare_vm compare_places bytecode_places compare_reader reader_lines compare_found)
  (libraries compiler vm roc oracle_compare vm_commands middle tree_invariants)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
+
+; The wasm encoder's modules for node: wasm_validate writes them and a
+; manifest; checks/wasm_validate.mjs validates, instantiates and calls them
+; (scripts/wasm_validate.shale).
+(executable
+ (name wasm_validate)
+ (modules wasm_validate)
+ (libraries wasm_backend)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))

@@ -1,0 +1,28 @@
+-- wasm_validate.shale: the wasm encoder's modules held by node. From the
+-- repository's root:
+--
+--   shale scripts/wasm_validate.shale
+--
+-- It builds checks/wasm_validate.exe, which writes its modules (an empty
+-- one, two i32s added, a memory and a data segment, an import and an
+-- export, a loop with br_if, a call through a table, globals, the
+-- extensions, every instruction once, a name section) and a manifest into
+-- a fresh scratch folder; then node runs checks/wasm_validate.mjs on it:
+-- WebAssembly.validate and instantiate on every module, and each call held
+-- to its answer. node needs no flag. It prints node's line,
+-- `validated V of M modules; ran C of K calls`, or each failure and fails.
+
+const WHO = "scripts/wasm_validate.shale"
+const NODE_WANT = "wasm-validate: node validates and runs the wasm encoder's modules"
+
+function main()
+  must(run({"dune", "build", "--root", ".", "./checks/wasm_validate.exe"}, {timeout_ms = 300000, tail = 30}))
+  local folder = fresh_dir("scratch:", "wasm-validate")
+  must(run({"dune", "exec", "--root", ".", "--no-build", "checks/wasm_validate.exe", "--", real(folder)}, {timeout_ms = 60000, tail = 5}))
+  local r = run({"node", "checks/wasm_validate.mjs", real(folder)}, {timeout_ms = 60000, tail = 40, want = NODE_WANT})
+  print(trim(r.out))
+  if r.code ~= 0 then fail(WHO .. ": node refused a module or a call (above)") end
+  return nil
+end
+
+main()
