@@ -1,0 +1,114 @@
+-- budget: steps=20000000 programs=200
+-- scripts/speeds.shale: the compiler's three speeds, a report, not a gate
+-- (docs/GATES.md, "Speeds"). From the repository's root:
+--
+--   shale scripts/speeds.shale
+--
+-- One line a measure, each the median of RUNS runs, in CPU time (the
+-- process and the children it waited for), with wall time beside it where
+-- the two differ in kind:
+--
+-- - build: OCaml building the compiler, `dune build @install @check` into a
+--   fresh build folder of its own under build:scratch (never _build), wall
+--   and CPU, since dune builds on both cores;
+-- - front end: driver/resolve_corpus.exe parsing and resolving every input
+--   under oracles/inputs in one process, no compare;
+-- - vm: each program of roc-js-interpreter's js/bench (fib.js is fib(22)),
+--   this repository's js_vm against Roc's js-vm, each one's CPU time and
+--   Roc's over ours. Roc's side is js-vm's release build when
+--   roc-js-interpreter's build cache holds one for js/roc as it stands
+--   (tools/roc_build.shale, `cached=1`); a release build costs about half
+--   an hour, so this script never makes one, and falls back to the dev
+--   build, which the line names.
+--
+-- It fails only if a program fails: a build, the front end, or a VM run
+-- that exits other than 0, or the two VMs printing different output.
+
+const WHO = "scripts/speeds.shale"
+const SOURCE = "repos:roc-js-interpreter"
+const SCRATCH = "build:scratch"
+const RUNS = 3
+const WANT = "timing: the compiler's speeds, run on purpose"
+
+function median(values)
+  return sort(values)[(#values + 1) // 2]
+end
+
+-- [n] tenths as `a.b`.
+function tenths(n)
+  return tostring(n // 10) .. "." .. tostring(n % 10)
+end
+
+-- js-vm from roc-js-interpreter's build cache: the release build if it is
+-- there, else the dev build (built when missing; a dev build is cheap).
+function roc_js_vm()
+  local stdin = "app=js/roc/JsVm.roc\nname=js-vm\nmode=speed\ncached=1\n"
+  local b = must(run({"shale", "--root", ".", "tools/roc_build.shale", "--args-stdin"}, {cwd = SOURCE, timeout_ms = 120000, tail = 20, stdin = stdin}))
+  local label = "release build"
+  if contains(b.out, "\nmissing js-vm speed") or starts_with(b.out, "missing js-vm speed") then
+    label = "dev build; no release build for js/roc as it stands"
+    b = run({"shale", "--root", ".", "tools/roc_build.shale", "--args-stdin"}, {cwd = SOURCE, timeout_ms = 1800000, tail = 60, stdin = "app=js/roc/JsVm.roc\nname=js-vm\nmode=dev\n", nice = 19})
+  end
+  local exe = nil
+  for l in lines(b.out) do if starts_with(l, "exe\t") then exe = sub(l, 5) end end
+  if b.code ~= 0 or exe == nil then fail(WHO .. ": roc-js-interpreter's tools/roc_build.shale gave no js-vm: " .. b.out) end
+  return {exe = exe, label = label}
+end
+
+-- A program's run, which must exit 0.
+function timed(argv, label)
+  local r = run(argv, {timeout_ms = 600000, tail = 20, want = WANT})
+  if r.ended ~= "exit" or r.code ~= 0 then fail(WHO .. ": " .. label .. " ended " .. r.ended .. " " .. get(r, "code", "") .. ": " .. r.out) end
+  return r
+end
+
+function main()
+  local dir = fresh_dir(SCRATCH, "kava-compiler-speeds")
+  local walls = {}
+  local cpus = {}
+  local build = nil
+  for k = 1, RUNS do
+    build = real(dir) .. "/build-" .. k
+    local r = timed({"dune", "build", "--root", ".", "--build-dir", build, "@install", "@check"}, "dune build")
+    push(walls, r.ms)
+    push(cpus, r.cpu_ms)
+  end
+  print("build: dune build @install @check, clean, wall " .. median(walls) .. " ms, CPU " .. median(cpus) .. " ms (median of " .. RUNS .. ")")
+
+  timed({"dune", "build", "--root", ".", "--build-dir", build, "./driver/resolve_corpus.exe", "./driver/js_vm.exe"}, "dune build of the drivers")
+  local resolve = build .. "/default/driver/resolve_corpus.exe"
+  local js_vm = build .. "/default/driver/js_vm.exe"
+  walls = {}
+  cpus = {}
+  local said = nil
+  for k = 1, RUNS do
+    local r = timed({resolve, "oracles/inputs"}, "resolve_corpus.exe")
+    said = trim(r.out)
+    push(walls, r.ms)
+    push(cpus, r.cpu_ms)
+  end
+  print(said .. ": CPU " .. median(cpus) .. " ms, wall " .. median(walls) .. " ms (median of " .. RUNS .. ")")
+
+  local roc = roc_js_vm()
+  for p in sort(glob(SOURCE .. "/js/bench/*.js")) do
+    local text = read(p)
+    local ours = {}
+    local theirs = {}
+    for k = 1, RUNS do
+      local o = timed({js_vm, text}, "js_vm " .. basename(p))
+      local t = timed({roc.exe, text}, "js-vm " .. basename(p))
+      if o.out ~= t.out then fail(WHO .. ": js_vm and js-vm print differently on " .. basename(p) .. ":\n" .. o.out .. "\n---\n" .. t.out) end
+      push(ours, o.cpu_ms)
+      push(theirs, t.cpu_ms)
+    end
+    local a = median(ours)
+    local b = median(theirs)
+    local ratio = "n/a"
+    if a > 0 then ratio = tenths((b * 10) // a) .. "x" end
+    print("vm " .. basename(p) .. ": OCaml js_vm CPU " .. a .. " ms, Roc js-vm (" .. roc.label .. ") CPU " .. b .. " ms, Roc over OCaml " .. ratio .. " (median of " .. RUNS .. ")")
+  end
+  remove_tree(dir)
+  return nil
+end
+
+main()
