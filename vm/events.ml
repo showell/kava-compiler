@@ -65,7 +65,7 @@ match (a, b) with
 | _ -> false
 
 and with_click_handler_argument_is_eq (a : with_click_handler_argument) (b : with_click_handler_argument) =
-( = ) a.handler b.handler
+Value_rules.is_strictly_equal a.handler b.handler
 (* Two sites are equal at the same line and column, as Roc's derived
    equality on a token place reads them (the offset is not compared). *)
 && U64.is_eq (a.site : Lexer.source_position).line (b.site : Lexer.source_position).line
