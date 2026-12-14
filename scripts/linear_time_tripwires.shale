@@ -1,0 +1,117 @@
+-- budget: steps=5000000 programs=200
+-- scripts/linear_time_tripwires.shale: the VM's linear-time tripwires, a
+-- pass/fail check that a loop shape the VM runs in linear time has not
+-- turned quadratic. From the repository's root:
+--
+--   shale scripts/linear_time_tripwires.shale
+--
+-- Each probe is a JavaScript program under checks/linear_time/ whose loop
+-- runs `__N__` passes. The script builds commands/js_vm.exe, then runs each
+-- probe through it at N and at 2N, and takes each one's CPU time (the
+-- median of RUNS runs) less the median CPU time of an empty program. A
+-- linear loop's time doubles from N to 2N, a quadratic one's quadruples, so
+-- a probe fails when t(2N) / t(N) is above MAX_RATIO_TENTHS / 10. Two
+-- bounds make a quadratic probe fail in seconds rather than minutes: the N
+-- run may take N_BOUND_MS of CPU, the 2N run 4 t(N) + SLACK_MS (both above
+-- the empty program's time; a known cliff's, CLIFF_GROWTH_BOUND t(N)); past either, the run stops, naming the probe.
+-- Each probe's N is chosen so t(N) is 100 to 300 ms on the 2-core box, since
+-- below that, noise swamps the ratio; a probe whose t(N) falls under
+-- MIN_NET_MS fails, asking for a larger N.
+--
+-- A known cliff (KNOWN_CLIFFS) is a shape the VM is quadratic on by
+-- decision: it is run and its ratio printed, and it fails only when the
+-- ratio drops to linear, so the list is updated rather than left stale.
+--
+-- One `ok` line a probe, then one summary line; nothing is written but a
+-- line of output. Every probe's output must end the way its program says
+-- (exit 0), so a probe the VM refuses fails rather than timing a refusal.
+
+const WHO = "scripts/linear_time_tripwires.shale"
+const PROBES_DIR = "checks/linear_time"
+const JS_VM = "_build/default/commands/js_vm.exe"
+const WANT = "timing: the VM's linear-time tripwires, run on purpose"
+const RUNS = 3
+const MAX_RATIO_TENTHS = 30
+const N_BOUND_MS = 5000
+const SLACK_MS = 500
+const MIN_NET_MS = 50
+-- A known cliff's 2N run may take this many times t(N), plus SLACK_MS:
+-- quadratic is 4, so a cliff is not stopped by the bound that stops a
+-- linear probe gone quadratic.
+const CLIFF_GROWTH_BOUND = 8
+
+-- Each linear probe: its file under PROBES_DIR and its N.
+const PROBES = {
+  {file = "array_walk.js", n = 40000},
+}
+
+-- Each known cliff: its file under PROBES_DIR, its N, and why it stays.
+const KNOWN_CLIFFS = {
+}
+
+function median(values)
+  return sort(values)[(#values + 1) // 2]
+end
+
+-- [n] tenths as `a.b`.
+function tenths(n)
+  return tostring(n // 10) .. "." .. tostring(n % 10)
+end
+
+-- One run of [text], which must exit 0, held to [cpu_budget] ms of CPU.
+function run_once(text, stage, cpu_budget)
+  local r = run({JS_VM, text}, {timeout_ms = 60000, tail = 5, want = WANT, cpu_budget_ms = cpu_budget, stage = stage})
+  if r.ended ~= "exit" or r.code ~= 0 then fail(WHO .. ": " .. stage .. " ended " .. r.ended .. " " .. get(r, "code", "") .. ": " .. r.out) end
+  return r.cpu_ms
+end
+
+-- The median CPU time of RUNS runs of [text].
+function median_cpu(text, stage, cpu_budget)
+  local times = {}
+  for k = 1, RUNS do push(times, run_once(text, stage, cpu_budget)) end
+  return median(times)
+end
+
+-- A probe's net CPU times at N and 2N, as {at_n, at_2n}, and the ratio's
+-- tenths.
+function measure(probe, empty_ms, growth_bound)
+  local path = PROBES_DIR .. "/" .. probe.file
+  local source = read(path)
+  if not contains(source, "__N__") then fail(WHO .. ": " .. path .. " holds no __N__") end
+  local at_n = median_cpu(re_replace(source, "__N__", tostring(probe.n)), probe.file .. " at N = " .. probe.n .. " (bound " .. N_BOUND_MS .. " ms of CPU)", N_BOUND_MS + empty_ms) - empty_ms
+  if at_n < MIN_NET_MS then fail(WHO .. ": " .. probe.file .. " takes " .. at_n .. " ms at N = " .. probe.n .. ", under " .. MIN_NET_MS .. " ms: raise its N so it takes 100 to 300 ms") end
+  local bound_2n = growth_bound * at_n + SLACK_MS
+  local at_2n = median_cpu(re_replace(source, "__N__", tostring(2 * probe.n)), probe.file .. " at 2N = " .. (2 * probe.n) .. " (bound " .. growth_bound .. " t(N) + " .. SLACK_MS .. " ms = " .. bound_2n .. " ms of CPU)", bound_2n + empty_ms) - empty_ms
+  return {at_n = at_n, at_2n = at_2n, ratio_tenths = (at_2n * 10) // at_n}
+end
+
+function main()
+  must(run({"dune", "build", "--root", ".", "./commands/js_vm.exe"}, {timeout_ms = 300000, tail = 20}))
+  local empty_ms = median_cpu("", "the empty program", 2000)
+  local failed = {}
+  for probe in PROBES do
+    local m = measure(probe, empty_ms, 4)
+    local said = probe.file .. ": " .. m.at_n .. " ms at N = " .. probe.n .. ", " .. m.at_2n .. " ms at 2N, ratio " .. tenths(m.ratio_tenths)
+    if m.ratio_tenths > MAX_RATIO_TENTHS then
+      print("FAIL " .. said .. ", above " .. tenths(MAX_RATIO_TENTHS) .. " (linear is 2, quadratic 4)")
+      push(failed, probe.file)
+    else
+      print("ok   " .. said)
+    end
+  end
+  for cliff in KNOWN_CLIFFS do
+    local m = measure(cliff, empty_ms, CLIFF_GROWTH_BOUND)
+    local said = cliff.file .. ": " .. m.at_n .. " ms at N = " .. cliff.n .. ", " .. m.at_2n .. " ms at 2N, ratio " .. tenths(m.ratio_tenths)
+    if m.ratio_tenths > MAX_RATIO_TENTHS then
+      print("ok   known cliff " .. said .. " (" .. cliff.why .. ")")
+    else
+      print("FAIL known cliff " .. said .. ": linear now; move it to PROBES")
+      push(failed, cliff.file)
+    end
+  end
+  if #failed > 0 then fail(WHO .. ": " .. #failed .. " probe(s) failed: " .. join(failed, ", ")) end
+  print("linear-time tripwires: " .. #PROBES .. " linear, " .. #KNOWN_CLIFFS .. " known cliffs, all as expected (empty program " .. empty_ms .. " ms)")
+  return nil
+end
+
+main()
