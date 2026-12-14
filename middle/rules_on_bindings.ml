@@ -57,7 +57,16 @@ let builtins_kept (facts : Bindings_facts.t) kinds =
       | Some (called, owner) when Builtin_table.signature called <> None -> Some (Printf.sprintf "over %s `%s`" owner key)
       | Some _ | None -> None)
   in
-  match List.find_map (fun member_write -> Option.map (fun said -> (member_write, said)) (replaced member_write)) facts.member_writes with
-  | None -> Ok ()
-  | Some ((member_write : member_write), said) ->
-    refused Builtins member_write.position (Printf.sprintf "builtins: this writes %s, and kava's builtins are fixed: name your own function instead" said)
+  let reached_why (reached : reflective) =
+    match reached with
+    | Prototype_key -> "builtins: `__proto__` reaches an object's prototype, where the builtins live, and kava's builtins are fixed: name the property something else"
+    | Global_object -> "builtins: `globalThis` reaches every builtin by another name, past the rules that hold each one: call a builtin by its own name"
+    | Object_assign -> "builtins: `Object.assign` writes properties by a call, past the rules that hold each write: write each property, `o.key = value`"
+  in
+  match facts.reflective_uses with
+  | (first : reflective_use) :: _ -> refused Builtins first.position (reached_why first.reached)
+  | [] -> (
+    match List.find_map (fun member_write -> Option.map (fun said -> (member_write, said)) (replaced member_write)) facts.member_writes with
+    | None -> Ok ()
+    | Some ((member_write : member_write), said) ->
+      refused Builtins member_write.position (Printf.sprintf "builtins: this writes %s, and kava's builtins are fixed: name your own function instead" said))

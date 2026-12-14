@@ -20,6 +20,7 @@ type state = {
   mutable member_writes : member_write list;
   mutable search_names : position list;
   mutable written_methods : Names.t;
+  mutable reflective_uses : reflective_use list;
   (* The place of the pattern the walk is in: a declarator's, a function's,
      a loop's, a `catch`'s or a destructuring's, where a refused default or
      a written member with no place of its own is placed. Set where the
@@ -87,7 +88,7 @@ let facts (resolved : Resolve.resolved_program) =
   let start : position = { line = 1; column = 1; offset = 0; origin = Written } in
   let st =
     { origins = Array.make count None; writes = Array.make count []; defaults = []; math_uses = []; builtin_calls = []; member_writes = []; search_names = [];
-      written_methods = Names.empty; pattern_position = start }
+      written_methods = Names.empty; reflective_uses = []; pattern_position = start }
   in
   let tasks = Stack.create () in
   (* [listed] to be walked next, in order. *)
@@ -103,6 +104,18 @@ let facts (resolved : Resolve.resolved_program) =
     | "indexOfFrom", (Global _ | Undeclared) -> st.search_names <- position :: st.search_names
     | _ -> ()
   in
+  (* The spellings past the builtins' rules: a member key `__proto__` on
+     any receiver, `assign` on the global `Object`, and the name
+     `globalThis`, read, written or declared, global or local alike, since
+     a reader can't tell a local `globalThis.Array` from the global. *)
+  let reflective position reached = st.reflective_uses <- { position; reached } :: st.reflective_uses in
+  let member_key (receiver : Ast.expression) key position =
+    match (receiver, key) with
+    | _, "__proto__" -> reflective position Prototype_key
+    | Name ("Object", slot, _), "assign" when is_global slot -> reflective position Object_assign
+    | _ -> ()
+  in
+  let name_met name position = if name = "globalThis" then reflective position Global_object in
   let builtin_called (callee : Ast.expression) (arguments : Ast.element list) position =
     let named =
       match callee with
@@ -141,9 +154,12 @@ let facts (resolved : Resolve.resolved_program) =
   (* A target an assignment or an update writes, at [position]. *)
   let target (aimed : Ast.target) (write : write) position =
     match aimed with
-    | To_name (_, slot, _) -> record_write st slot write
-    | To_member (receiver, _) -> member_written aimed position; next [ Expression receiver ]
-    | To_index (receiver, key) -> member_written aimed position; next [ Expression receiver; Expression key ]
+    | To_name (name, slot, name_position) -> name_met name name_position; record_write st slot write
+    | To_member (receiver, named) -> member_key receiver named position; member_written aimed position; next [ Expression receiver ]
+    | To_index (receiver, key) ->
+      (match key with Text named -> member_key receiver named position | _ -> ());
+      member_written aimed position;
+      next [ Expression receiver; Expression key ]
   in
   let pattern_default (pattern : Ast.pattern) (default : Ast.expression option) =
     if not (is_literal_default default) then
@@ -153,15 +169,21 @@ let facts (resolved : Resolve.resolved_program) =
   (* A pattern's walk, each name it binds or writes given [write]. *)
   let rec pattern (bound : Ast.pattern) (write : write) =
     match bound with
-    | Leaf (To_name (_, slot, _)) -> record_write st slot write
+    | Leaf (To_name (name, slot, name_position)) -> name_met name name_position; record_write st slot write
     | Leaf ((To_member (receiver, _) | To_index (receiver, _)) as aimed) ->
       let position = st.pattern_position in
+      (match aimed with To_member (_, named) | To_index (_, Text named) -> member_key receiver named position | _ -> ());
       member_written aimed position;
       next (Expression receiver :: (match aimed with To_index (_, key) -> [ Expression key ] | _ -> []))
     | Array_pattern (items, rest) ->
       let parts = Long_lists.concat_map (fun (item : Ast.array_item) -> match item with Hole -> [] | Item inner -> defaulted_tasks inner write) items in
       next (Long_lists.append parts (rest_tasks rest write))
     | Object_pattern (properties, rest) ->
+      List.iter
+        (fun (property : Ast.property_pattern) ->
+          if property.key = "__proto__" then
+            reflective (match first_place property.value.pattern with Some position -> position | None -> st.pattern_position) Prototype_key)
+        properties;
       let parts = Long_lists.concat_map (fun (property : Ast.property_pattern) -> defaulted_tasks property.value write) properties in
       next (Long_lists.append parts (rest_tasks rest write))
   and rest_tasks rest write = match rest with Some inner -> [ Action (fun () -> pattern inner write) ] | None -> []
@@ -174,6 +196,10 @@ let facts (resolved : Resolve.resolved_program) =
      is, so its own parameters' unnamed defaults are the constructor's. *)
   let function_walk ~(name : string option) ?(constructed : string option) (definition : _ Ast.function_shape) =
     let outer_position = st.pattern_position in
+    (match name with Some named -> name_met named definition.position | None -> ());
+    (match definition.parameters.binding with
+     | Plain -> List.iter (fun (bound : Ast.parameter_name) -> name_met bound.name bound.position) definition.parameters.names
+     | Patterned _ -> ());
     locals_declared st definition.base definition.locals;
     List.iteri (fun index _ -> st.origins.(Binding.to_int (Binding.nth definition.base index)) <- Some Parameter) definition.parameters.names;
     let parameters =
@@ -205,14 +231,26 @@ let facts (resolved : Resolve.resolved_program) =
     match e with
     | Number _ | Text _ | Boolean _ | Null | Undefined -> ()
     | Template (_, parts, _) -> next (expressions parts)
-    | Name (name, slot, position) -> globals_met name slot position
+    | Name (name, slot, position) -> name_met name position; globals_met name slot position
     | Array_lit (items, _) -> next (elements items)
     | Object_lit parts ->
       next
         (Long_lists.map
               (fun (part : Ast.object_part) ->
                 match part with
-                | Field { key; value } -> Action (fun () -> (match value with Function _ -> st.written_methods <- Names.add key st.written_methods | _ -> ()); next [ Expression value ])
+                | Field { key; value } ->
+                  Action
+                    (fun () ->
+                      (* A field has no place of its own: a shorthand's is its
+                         name's, a method's its function's (the parser refuses
+                         `__proto__:` itself). *)
+                      (if key = "__proto__" then
+                         match value with
+                         | Name (_, _, position) -> reflective position Prototype_key
+                         | Function definition -> reflective definition.position Prototype_key
+                         | _ -> ());
+                      (match value with Function _ -> st.written_methods <- Names.add key st.written_methods | _ -> ());
+                      next [ Expression value ])
                 | Object_spread (source, _) -> Expression source)
               parts)
     | Unary { operand; _ } -> next [ Expression operand ]
@@ -223,8 +261,10 @@ let facts (resolved : Resolve.resolved_program) =
       next [ Expression value; Action (fun () -> target aimed (Writes write) position) ]
     | Update { target = aimed; step; position; _ } -> target aimed (Writes (Stepped { step; position })) position
     | Member { receiver = Name ("Math", Global _, position); key; _ } -> st.math_uses <- { position; reading = Read key } :: st.math_uses
-    | Member { receiver; _ } | Optional_member { receiver; _ } -> next [ Expression receiver ]
-    | Index { receiver; key; _ } | Optional_index { receiver; key; _ } -> next [ Expression receiver; Expression key ]
+    | Member { receiver; key; position; _ } | Optional_member { receiver; key; position; _ } -> member_key receiver key position; next [ Expression receiver ]
+    | Index { receiver; key; position; _ } | Optional_index { receiver; key; position; _ } ->
+      (match key with Text named -> member_key receiver named position | _ -> ());
+      next [ Expression receiver; Expression key ]
     | Call { callee; arguments; position; _ } -> builtin_called callee arguments position; next (Expression callee :: elements arguments)
     | Optional_call { callee; arguments; _ } | New (callee, arguments, _) -> next (Expression callee :: elements arguments)
     | Chain inner -> next [ Expression inner ]
@@ -316,4 +356,4 @@ let facts (resolved : Resolve.resolved_program) =
   done;
   { variables = variables_copied st.origins (Array.map List.rev st.writes); defaults = List.rev st.defaults; math_uses = List.rev st.math_uses;
     builtin_calls = List.rev st.builtin_calls; member_writes = List.rev st.member_writes; search_names = List.rev st.search_names;
-    written_methods = st.written_methods }
+    written_methods = st.written_methods; reflective_uses = List.rev st.reflective_uses }

@@ -53,6 +53,15 @@ type math_reading = Read of string | Other
 
 type math_use = { position : position; reading : math_reading }
 
+(* A spelling that reaches past the builtins' rules, which kava refuses
+   until a program proves a need for it: a member key `__proto__` (an
+   object's prototype), the name `globalThis` (every builtin by another
+   name), and the global `Object`'s `assign` (properties written by a
+   call). *)
+type reflective = Prototype_key | Global_object | Object_assign
+
+type reflective_use = { position : position; reached : reflective }
+
 module Names = Set.Make (String)
 
 type variables = { origins : origin option array; writes : assigned list array }
@@ -70,4 +79,5 @@ type t = {
   member_writes : member_write list;
   search_names : position list;
   written_methods : Names.t;
+  reflective_uses : reflective_use list;
 }

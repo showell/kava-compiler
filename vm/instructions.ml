@@ -448,7 +448,8 @@ let value = (Machine.value_at (machine) (1)) in
 let place = (match holder with
 | Heap.Reference (id) -> ((match (Value_rules.kind_of ((Machine.store machine)) (id)) with
 | Value_rules.Object_kind -> ((match key with
-| Heap.Text (text) -> (Property (id, (Text_value.to_string (text))))
+(* `__proto__` goes the long way, where Value_rules.with_stored refuses it. *)
+| Heap.Text (text) when Text_value.to_string text <> "__proto__" -> (Property (id, (Text_value.to_string (text))))
 | _ -> ((Elsewhere : stored_elsewhere_item_property))))
 | Value_rules.Array_kind (length) -> ((match (Value_rules.index_of (key)) with
 | Ok (position) when (U64.is_lte (position) (length)) -> (Item (id, position))

@@ -833,6 +833,10 @@ else (begin
 (match object_ with
 | Heap.Reference (id) -> ((match (kind_of ((machine).store) (id)) with
 | Object_kind -> ((match (key_of (key)) with
+(* Written, `__proto__` sets the object's prototype in node; the VM's
+   objects have none to set, so it refuses rather than make a plain
+   property node wouldn't. *)
+| Ok ("__proto__") -> ((fault_got (machine) (("unsupported: writing `__proto__`, which sets an object's prototype" ^ ((line_note (site)))))))
 | Ok (key_value) -> (({ machine = ({ (machine) with store = (Heap_store.with_property ((machine).store) (id) (key_value) (value)) } : machine); value = value } : got))
 | Error (Run_status.Unsupported (why)) -> ((fault_got (machine) (((why) ^ ((line_note (site)))))))))
 | Array_kind (length) -> (begin

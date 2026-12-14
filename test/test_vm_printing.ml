@@ -1,5 +1,6 @@
-(* The VM's printing of values, each program run as js-vm runs it
-   (commands/vm_commands.ml), where no oracle input reaches the case. *)
+(* The VM's printing of values, and its refusal of a `__proto__` write,
+   each program run as js-vm runs it (commands/vm_commands.ml), where no
+   oracle input reaches the case. *)
 
 let failures = ref 0
 let passed = ref 0
@@ -48,5 +49,11 @@ let () =
   check "a `\"\"() {}` method is anonymous" {|console.log({""() {}}[""]);|} "[Function (anonymous)]\n";
   check "a `\"\": () => 1` arrow is anonymous" {|const o = {"": () => 1}; console.log(o[""]);|} "[Function (anonymous)]\n";
   check "near miss: a `\"a\": function` property is named a" {|console.log({"a": function(){}}["a"]);|} "[Function: a]\n";
+  (* A `__proto__` write sets the prototype in node, which the VM's objects
+     lack, so it is refused rather than written as a plain property; the
+     near miss, `proto`, is written. *)
+  check_refused "a `__proto__` write is refused" {|const o = {}; o.__proto__ = { a: 1 }; console.log(o.a);|} "unsupported: writing `__proto__`, which sets an object's prototype";
+  check_refused "a `[\"__proto__\"]` write is refused" {|const o = {}; o["__proto__"] = 1;|} "unsupported: writing `__proto__`, which sets an object's prototype";
+  check "near miss: a `proto` write is a property" {|const o = {}; o.proto = 1; console.log(o.proto);|} "1\n";
   Printf.printf "%d of %d checks passed\n" !passed (!passed + !failures);
   if !failures > 0 then exit 1

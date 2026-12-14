@@ -9,9 +9,9 @@ val defaults_held : Bindings_facts.t -> (unit, Refusal.t) result
 
 (* The first use of the global `Math` other than a member read of one of
    its allow-listed members (Builtin_table.math_members). Refused at
-   [Math]. A known gap, the owner's to decide: `Math` reached as another
-   global's property (`globalThis.Math.pow`) is no use of the global name,
-   and passes. *)
+   [Math]. `Math` reached as another global's property
+   (`globalThis.Math.pow`) is the builtins rule's: `globalThis` is refused
+   there. *)
 val math_held : Bindings_facts.t -> (unit, Refusal.t) result
 
 (* The callee's place of each call of the global `indexOfFrom`, in the
@@ -22,14 +22,18 @@ val search_calls : Bindings_facts.t -> Lexer.source_position list
    Refused at [Searches]. *)
 val searches_held : Bindings_facts.t -> (unit, Refusal.t) result
 
-(* The first write that replaces a builtin: any write to a global's
-   prototype, and a write of a builtin method's name as a property of a
-   known array or string (Receiver_kinds). Refused at [Builtins]. Known
-   gaps, the owner's to decide (the rule reads these spellings alone, and
-   each of these passes, as the Roc's does): a write through a parameter
-   (`xs.push = f` of a parameter `xs`), through `__proto__`
-   (`[].__proto__.push = f`), by a call (`Object.assign(Array.prototype,
-   ...)`), on a member's value (`o.a.push = f`), and to a global's
-   prototype reached another way (`globalThis.Array.prototype.push = f`,
-   `const A = Array; A.prototype.push = f`). *)
+(* The builtins rule, refused at [Builtins]. First, the first spelling that
+   reaches past the builtins' rules (Bindings_facts.reflective): a member
+   key `__proto__`, the name `globalThis` anywhere, declared too, and
+   `Object.assign`, called or as a value. The owner's call: kava refuses
+   them until a program proves a need, where the Roc passes them (its type
+   step refuses some later), a divergence compare_found lists. Then the
+   first write that replaces a builtin: any write to a global's prototype,
+   and a write of a builtin method's name as a property of a known array
+   or string (Receiver_kinds). Known gaps, the owner's to decide (the rule
+   reads spellings alone, and each of these passes, as the Roc's does): a
+   write through a parameter (`xs.push = f` of a parameter `xs`), on a
+   member's value (`o.a.push = f`), through a computed key (`o[k]` with
+   `k` "__proto__"), and through an alias (`const A = Array;
+   A.prototype.push = f`, `const O = Object; O.assign(...)`). *)
 val builtins_kept : Bindings_facts.t -> Receiver_kinds.t -> (unit, Refusal.t) result

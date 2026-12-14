@@ -497,7 +497,11 @@ port has); refused by a later layer (the oracle names one of U4's steps,
 KavaRules' claims, ghosts, defaults, math, searches or builtins, which
 the port doesn't run), not compared line by line, but only when the
 port's answer agrees with kava having reached that step (a Found, or a
-refusal at a later step); and differs, which fails the driver, naming
+refusal at a later step); differs as listed, a program
+`oracles/middle/divergences.txt` names, where the port departs from the
+Roc on purpose (the owner's call, the reason in the list), held to its
+listed refusal line instead of the oracle, and failing when it matches the
+oracle again or gives anything else; and differs, which fails the driver, naming
 each program's first differing line, or, for a later-layer program the
 port refuses at an earlier step, both steps. It runs the hand middle:
 Middle.Kava_reader, then Middle.Ownership.parse_blanked,

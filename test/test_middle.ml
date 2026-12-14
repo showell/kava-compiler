@@ -1239,17 +1239,39 @@ let () =
     "builtins 4:3 builtins: this writes over an array's `push`, and kava's builtins are fixed: name your own function instead";
   same_text "near miss: an inner string shadowing an outer array is a string, whose `push` is no builtin"
     (found_of_outcome "const xs = [1];\nfunction f() {\n  const xs = \"s\";\n  xs.push = 1;\n}\nf();\n") "found";
-  (* The known gaps of the builtins and math rules (the owner's to decide):
-     each passes today. *)
+  (* The known gaps of the builtins rule (the owner's to decide): each
+     passes today. *)
   List.iter
     (fun (said, text) -> same_text ("known gap, passes today: " ^ said) (found_of_outcome text) "found")
     [ ("a write through a parameter", "function f(xs) {\n  xs.push = 1;\n}\nf([1]);\n");
-      ("a write through `__proto__`", "[].__proto__.push = 1;\n");
-      ("Object.assign on a prototype", "Object.assign(Array.prototype, { push: 1 });\n");
       ("a write of a builtin's name on a member's value", "const o = { a: [1] };\no.a.push = 1;\n");
-      ("a global's prototype reached through `globalThis`", "globalThis.Array.prototype.push = 1;\n");
       ("a global's prototype through an alias", "const A = Array;\nA.prototype.push = 1;\n");
-      ("`Math` reached through `globalThis`", "console.log(globalThis.Math.pow(2, 3));\n") ]
+      ("`__proto__` through a computed key", "const k = \"__proto__\";\nconst o = {};\nconsole.log(o[k]);\n") ];
+  (* `__proto__`, `globalThis` and `Object.assign` reach past the builtins'
+     rules: refused in every spelling until a program proves a need, each
+     beside a near miss. *)
+  let proto = "builtins: `__proto__` reaches an object's prototype, where the builtins live, and kava's builtins are fixed: name the property something else" in
+  let global = "builtins: `globalThis` reaches every builtin by another name, past the rules that hold each one: call a builtin by its own name" in
+  let assign = "builtins: `Object.assign` writes properties by a call, past the rules that hold each write: write each property, `o.key = value`" in
+  List.iter
+    (fun (said, text, expected) -> same_text said (found_of_outcome text) expected)
+    [ ("a write through `__proto__`", "[].__proto__.push = 1;\n", "builtins 1:3 " ^ proto);
+      ("`__proto__` read", "const o = {};\nconsole.log(o.__proto__);\n", "builtins 2:14 " ^ proto);
+      ("`__proto__` written", "const o = {};\no.__proto__ = {};\n", "builtins 2:1 " ^ proto);
+      ("`[\"__proto__\"]` written", "const o = {};\no[\"__proto__\"] = 1;\n", "builtins 2:1 " ^ proto);
+      ("`__proto__` destructured", "const { __proto__: p } = {};\nconsole.log(p);\n", "builtins 1:20 " ^ proto);
+      ("`__proto__` as a shorthand key", "const __proto__ = 1;\nconsole.log({ __proto__ });\n", "builtins 2:15 " ^ proto);
+      ("near miss: a property named `proto`", "const o = { proto: 1 };\no.proto = 2;\nconsole.log(o.proto, o[\"proto\"]);\n", "found");
+      ("`Object.assign` on a prototype", "Object.assign(Array.prototype, { push: 1 });\n", "builtins 1:7 " ^ assign);
+      ("`Object.assign` as a value", "const f = Object.assign;\n", "builtins 1:17 " ^ assign);
+      ("`Object[\"assign\"]` called", "Object[\"assign\"]({}, {});\n", "builtins 1:7 " ^ assign);
+      ("near miss: an object with an `assign` method", "const o = { assign: (a) => a };\nconsole.log(o.assign(1), Object.keys(o));\n", "found");
+      ("a global's prototype reached through `globalThis`", "globalThis.Array.prototype.push = 1;\n", "builtins 1:1 " ^ global);
+      ("`Math` reached through `globalThis`", "console.log(globalThis.Math.pow(2, 3));\n", "builtins 1:13 " ^ global);
+      ("`globalThis` declared as a local", "function f() {\n  const globalThis = 1;\n  return globalThis;\n}\nf();\n", "builtins 2:9 " ^ global);
+      ("`globalThis` as a parameter", "function f(globalThis) {\n  return 1;\n}\nf(1);\n", "builtins 1:12 " ^ global);
+      ("near miss: a local named `globalThat`", "const globalThat = 1;\nconsole.log(globalThat);\n", "found");
+      ("near miss: a property named `globalThis`", "const o = { globalThis: 1 };\nconsole.log(o.globalThis);\n", "found") ]
 
 let () =
   (* Item 6's near misses. *)
