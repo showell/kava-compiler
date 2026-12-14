@@ -77,6 +77,20 @@ let () =
   check "near miss: `toNumber`'s kept value and toI64's are two traps" (not (Trap.is_same_trap (trap (Kept Kept_number) 2) (trap (Kept (Kept_integer I64)) 2)));
   check "near miss: an item read and an item store at one offset are two traps" (not (Trap.is_same_trap (trap (Item_trap Indexed) 2) (trap (Item_trap Stored) 2)))
 
+(* ---- Known ---- *)
+
+let name text : Ast.expression = Name (text, Unresolved, written_at 0)
+
+let () =
+  section "known";
+  check "a declared and an inferred value are described by their type"
+    (Known.described (Declared Text) = Described_shape Text && Known.described (Plain (Whole I64)) = Described_shape (Whole I64));
+  check "a literal and nothing are described as such" (Known.described Literal = Described_literal && Known.described Unassigned = Described_unassigned);
+  check "an unknown value is described as untyped, whatever its reason"
+    (Known.described (Known.unknown (Written (name "xs")) Caught) = Described_untyped && Known.described (Known.unknown Unnamed Builtin) = Described_untyped);
+  check "unknown keeps its subject and reason"
+    (match Known.unknown (Named "null") Is_undefined with Unknown { subject = Named "null"; why = Is_undefined } -> true | _ -> false)
+
 let () =
   List.iter (fun (name, count) -> Printf.printf "%s: %d cases\n" name !count) (List.rev !module_counts);
   Printf.printf "TYPING LEAVES: %d of %d cases\n" (!checks - !failures) !checks;
