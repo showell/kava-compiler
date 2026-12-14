@@ -125,8 +125,6 @@ the command printed, then a line `[exit <code>]`.
   `roc/PlacesDump.roc`, the app that runs it; the refresh builds it, and
   the MANIFEST's `places-printer` lines name the files by their git
   hashes.
-  `roc/PortTypes.roc` is no oracle: the app roc-types reads for a transpile
-  of generated/ (scripts/transpile.shale).
 
 Oracles for later layers come from small Roc apps in this repository
 (`oracles/roc/`) that import roc-js-interpreter's packages by path and

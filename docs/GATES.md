@@ -1,6 +1,6 @@
 # The gates
 
-Four gates and two reports, run by one script, `gates.shale` at the
+Three gates and two reports, run by one script, `gates.shale` at the
 repository's root (beside `dune-project`, as the one entry a merge runs;
 `scripts/` holds what runs on demand), in about a minute (61 s on the
 2-core box, 2026-12-14). Every gate names
@@ -27,37 +27,27 @@ name its risk doesn't run.
 
 | Gate | The risk it covers | Cost | When |
 |---|---|---|---|
-| 1. Build | type errors, and warnings left in (warnings are errors, but for the ones the dune flags turn off, which the gate's line lists); the VM reading the Roc-shaped tree again | seconds | always |
-| 2. Tests | a builtin drifting from Roc's meaning; a compiler rule no oracle holds; a transpiler rule | under a second | always |
-| 3. Oracle compare | the port disagreeing with Roc on any corpus input; a hand-edited oracle; a token that disagrees with its source; an exception on a cut text; a fault text no oracle holds; the transpiled reader's strip text or refusal disagreeing with kava's; the transpiled ownership rules' Found or refusal disagreeing with `kava-found 1`; the bytecode's places disagreeing with BytecodePlaces.roc's; the transpiled VM's output, counts or canvas log disagreeing with js-vm's or js-canvas's | about 25 s | always, from the lexer lane on |
-| 4. Generated code is fresh | a hand edit to generated OCaml, or OCaml left stale after a transpiler change | about 25 s | while a module is generated: kava's middle, U1 to U3, now (the VM was cut over to vm/) |
+| 1. Build | type errors, and warnings left in (warnings are errors, but for the ones the dune flags turn off, which the gate's line lists) | seconds | always |
+| 2. Tests | a builtin drifting from Roc's meaning; a compiler rule no oracle holds | under a second | always |
+| 3. Oracle compare | the port disagreeing with Roc on any corpus input; a hand-edited oracle; a token that disagrees with its source; an exception on a cut text; a fault text no oracle holds; the hand reader's facts disagreeing with `kava-reader 1`, or its strip text or refusal with kava's; the hand ownership rules' Found or refusal disagreeing with `kava-found 1`; the bytecode's places disagreeing with BytecodePlaces.roc's; the VM's output, counts or canvas log disagreeing with js-vm's or js-canvas's | about 25 s | always, from the lexer lane on |
 
 **1. Build.** `dune build`, with warnings as errors in the dune flags. The
 flags turn some warnings off (4, 9, 40, 41, 42, 44, 45 and 70 everywhere,
 and 30 in front_end/); the gate's line lists each folder's, read from its
 dune file, so the claim can't drift. With 70 off, a module without an
 .mli exports everything, so warning 32 (an unused value) can't fire there.
-No formatter gate: generated code gets its layout from the transpiler.
-Then **the VM reads the hand Ast alone** (`vm_reads_hand_ast_alone` in
-gates.shale): no file under vm/ names `Roc_shaped`. Since the VM cutover's
-S7, vm/dune's library depends on `roc` and `compiler` only, so a VM module
-that reached for the Roc-shaped tree again would fail the build too; the
-line names the file and line, and catches a comment or a dune edit that
-the build would not (planted when written: a comment naming
-`Roc_shaped_ast.Core` appended to vm/heap.ml stopped the run, printing
-that line).
+No formatter gate.
 
 **2. Tests.** `dune test`: the support library's (test/test_roc.ml), the
-hand-owned compiler's (test/test_compiler.ml), the transpiler's
-(test/test_transpiler.ml), the Roc-shaped bridge's
-(test/test_roc_shaped.ml), the front end's on big flat inputs
+hand-owned compiler's (test/test_compiler.ml), the hand middle's
+(test/test_middle.ml), the front end's on big flat inputs
 (test/test_long_inputs.ml: 400,000 lines, a 300,000-item array, a chain
 of 200,000 `+`s, one of 100,000 `.map(...)` links, never a stack
 overflow; about 8 s, the slowest test) and the VM's (test/test_vm_printing.ml, and
 test/test_compile_growth.ml, a tripwire on Compile's time growing faster
 than the program: N against 4N, the median of five interleaved ratios,
 bound 8). Then the name lint (scripts/name_lint.shale),
-over every .ml under front_end/, commands/, checks/ and transpiler/checks/, comments blanked first (the
+over every .ml under front_end/, commands/, checks/ and middle/, comments blanked first (the
 stripper scripts/ocaml_comments.shale, which the fault-text inventory
 shares, so a comment line starting with `and` is no binding): a binding at a line's start
 (`let`, `let rec`, `and`) named is_/has_/can_ declares `: bool` as its
@@ -97,19 +87,6 @@ a folder holding any file that is neither an input nor an input's oracle
 (an orphan). The gate fails unless the inputs compared are as many as
 `oracles/front_end/MANIFEST`'s `inputs` line says, that is above 0, and every one
 matched.
-
-Then **the Roc-shaped trees** (`checks/compare_roc_shaped_trees.exe`, the
-same compare, about 6 s, its own bound 30 s), the gate of the converter
-to the Roc-shaped tree kava's middle reads (roc_shaped/, docs/MIDDLE.md,
-"The Roc-shaped tree"): Roc's AstLines, transpiled over that tree
-(`generated/roc_shaped_ast_lines.ml`), prints `Parser.program_of`'s tree,
-the hand front end's converted, against the same `.tree` oracles, which
-print the Roc's own tree. AstLines prints every field and tag, so every
-reshaping is held on the corpus but for the Canvas library, which no input
-reads (test/test_roc_shaped.ml holds it). Planted once each: a while's
-Test_first and Test_after swapped, and a block's capture inverted (U3
-reads neither, and the found compare passed both); each failed it,
-naming the first differing line.
 
 Then **the token invariants**, which need no oracle
 (`checks/check_token_invariants.exe`, its header states each rule): every
@@ -469,8 +446,7 @@ naming it.
 Then **the reader strips** (`checks/compare_reader_strips.exe`, about 1 s),
 the middle's end-to-end compare for its one written unit, U1+U2
 (docs/MIDDLE.md): every program under `oracles/middle/programs`, read by
-the transpiled reader (`generated/`, on `front_end/kava_tokens.ml`'s
-tokens), its strip edits applied as kava's strip mode applies them (each
+the hand reader (`middle/`), its strip edits applied as kava's strip mode applies them (each
 `expect` erased), against kava's `strip` output or refusal, byte for byte.
 A reader that breaks (a Crash, an Invalid_argument, two of its edits
 overlapping) differs before any kind is chosen. The reader is the middle's
@@ -498,9 +474,8 @@ failed it, that line named.
 
 Then **the found compare** (`checks/compare_found.exe`, about 1.5 s), U3's
 (docs/MIDDLE.md): every program under `oracles/middle/programs` read by
-the transpiled steps of KavaProgram.read up to `found_in` that the port
-has (tokens, the reader, the tree through the Roc-shaped bridge, the
-expects' check, the ownership rules), printed as `kava-found 1`, against
+the steps of KavaProgram.read up to `found_in` that the port has (tokens,
+the reader, the tree, the expects' check, the ownership rules), printed as `kava-found 1`, against
 its `.found` oracle byte for byte. A run that raises differs first. Then
 three kinds, each counted: a match (a Found, or a refusal by a step the
 port has); refused by a later layer (the oracle names one of U4's steps,
@@ -509,12 +484,16 @@ the port doesn't run), not compared line by line, but only when the
 port's answer agrees with kava having reached that step (a Found, or a
 refusal at a later step); and differs, which fails the driver, naming
 each program's first differing line, or, for a later-layer program the
-port refuses at an earlier step, both steps. The steps' order is
+port refuses at an earlier step, both steps. Until the hand U3 is
+written (the middle-5-6 lane), compare_found.ml is out of the build: it
+read the generated U1 to U3, deleted with the transpiler's scaffolding.
+The steps' order is
 scripts/found_format.shale's `FOUND_STEPS`, their one home: gates.shale
 passes it to the driver, and the middle oracles gate holds FoundLines.roc's
 `Step` to it. gates.shale's `FOUND` holds the summary line exactly.
-Planted once each: the bridge turning every local slot Undeclared
-(failed, programs named with their moves and appends lost); the printer
+Planted once each, on the generated U3: the bridge turning every local
+slot Undeclared (failed, programs named with their moves and appends
+lost); the printer
 writing take-calls for takes (failed, the take programs named); every
 program whose oracle refuses at `defaults` refused by the port at `tree`
 (failed, 39 named with both steps).
@@ -542,85 +521,6 @@ The resolved oracles are written with the `Core` library only
 `Ast.global_names`'s `Canvas` branch has no oracle; test/test_compiler.ml
 checks its slots instead. Covering it would need a new oracle mode in
 roc-js-interpreter, which this repository doesn't change.
-
-**4. Generated code is fresh.** The generated `.ml` files are committed, so
-every translation is reviewed as a diff. The gate runs the transpiler again
-on the modules `generated/` holds, into
-`build:scratch/kava-transpile/<checkout>/fresh` (a folder of the
-checkout's own, named for its path, so two lanes' gates never share one),
-and requires each file byte for byte: that catches a hand edit, which is
-forbidden in `generated/`, and generated code a transpiler change left
-stale. It needs the Roc tools and a
-roc-js-interpreter checkout beside this one; without one it says so and
-skips. The cutover is per layer (docs/PLAN.md): a layer whose oracles pass
-moves to `front_end/`, where it is owned and improved by hand, and gate 4
-stops regenerating it. The lexer layer (`lexer.ml`; `token_lines.ml`
-retired with the token oracle) and the parser layer (Ast, NumberText,
-ParserBasics, Parser, ClassDesugaring, ScopeLayout and the printer
-AstLines; Shared_refusal, split out of ParserBasics by hand since) are
-cut over, and so is Resolve. Since the middle-u12c lane, `generated/`
-holds kava's middle (U1 to U3 now, docs/MIDDLE.md), its entries in
-port/entry_points.txt, all one run: roc-types reads
-oracles/roc/PortTypes.roc, an app that imports them all, from the run's
-scratch copy of oracles/roc/ whose package paths reach the
-roc-js-interpreter checkout (Roc takes only relative ones). The gate
-regenerates it on every run (about 15 s). The VM (V1 to V5 and the
-bytecode printer, 16 modules; the printer retired at the cutover's S8) was transpiled here too, and is cut over to
-`vm/` (its own dune library, `vm`, hand-owned; docs/VM.md): it left the
-run's entry points and PortTypes.roc, and the middle's generated
-Roc_shaped_ast changed with it (the owner accepted it): its type order,
-ParameterBinding's Patterned an inline record, and `node_global_names`
-and `is_node_global` no longer emitted (vm/node_globals.ml holds them by
-hand now). A full run takes its modules from generated/'s first lines and
-transpile.shale orders them canonically (each after the run's modules it
-imports, ties alphabetical), the order a named run (the probe) uses too.
-`shale gates.shale source=<checkout>` regenerates from another
-roc-js-interpreter checkout, for a Roc lift waiting for its merge.
-
-## The transpiler's names check, in every transpile
-
-Every run of `scripts/transpile.shale` (the cutover path, and the one
-`scripts/transpiled_trees.shale` makes) builds what it wrote, with the
-support library and its context, in its scratch folder's `check/`, and runs
-transpiler/checks/check_names.exe on the build's .cmt files: every identifier must
-reach the binder its provenance names (docs/PLAN.md, "Checking the emitted
-OCaml"). It prints `names checked: N reads, M mismatches` and fails on any
-mismatch, on output that doesn't build, and on a generated .ml with no
-.names table. It costs about 3 s a run (the build; the check itself takes
-0.1 s). **This check is the only guard against a name capture**: main.exe
-no longer refuses captures at translate time (the walk's OCaml model was
-deleted on the delete-model branch, its last rule, a name spelled as a
-derived equality, on pass-options); it refuses only a var shadowing a var,
-a Roc-side rule the order rules need. A qualified read of a module of the run carries
-its Module_value and must reach that module's export; an unlabelled
-qualified path must start at `Roc` or `Stdlib`; a later top-level binder
-hiding an earlier module value (a hidden export) fails.
-
-**Gate 2's names fixtures.** `scripts/name_fixtures.shale` (gates.shale runs
-it; so does transpiled_trees.shale) writes transpiler/checks/name_fixtures.ml's
-fixtures, builds them with the support library, runs check_names on them,
-and holds them to the pinned list in its header: each capture caught by a
-read reaching the wrong binder (or a binder hiding an export), each near
-miss clean (29 caught, 33 clean; the seven var-over-binding captures pin
-the var onto the binding's spelling by names.txt, since the transpiler
-primes such a var on its own). It needs no Roc tool and costs about 3 s. With no generated
-module, it is the only gate that exercises the checker and the emitter's
-labels; the ~30 unit checks of the deleted refusals live on as these
-fixtures.
-
-**Another roc-types.** The transpile runs the installed roc-types for the
-pin (`tools:roc-types-<pin>/bin/roc-types`). To try a release before it is
-installed, extract it to scratch and name its binary with `roc_types=` (a
-Shale path), which `gates.shale`, `scripts/transpiled_trees.shale` and
-`scripts/probe_kava.shale` pass on to `scripts/transpile.shale`:
-
-    shale scripts/probe_kava.shale roc_types=build:scratch/kava-scopes-rt2/bin/roc-types
-
-The run says which binary it used, and its header must still name the pin.
-Format 1 and format 2 are both read; with format 2 (Roc's Can bindings)
-main.exe prints `can check: on ...` and holds the walk to Can, and
-check_names prints `can check: N reads held to Roc's Can ...` and holds
-the emitted names to it; with format 1 each prints `can check: skipped`.
 
 ## The freshness line, not a gate
 
@@ -658,7 +558,7 @@ included. Comments and strings name no call: both are taken out as OCaml's
 lexer reads them (a string inside a comment is a string; a character
 literal such as '"' starts none), each newline kept so line numbers hold.
 
-- **past 63 bits**: a call, in `generated/`, `front_end/` or `vm/`, of a library
+- **past 63 bits**: a call, in `front_end/`, `middle/` or `vm/`, of a library
   function that raises `Crash.past_63_bits`, directly or through another
   library function that does (found by reading `roc_builtins/`, its comments left
   out, every `let`, `let rec` and `and`, to a fixed point; so a new one is
@@ -703,11 +603,10 @@ numbers (NumberText's exponents and digit counts) keep the checked I64.
 What the oracles show, and no more: a raising site that an input drove
 past the edge would stop the port where Roc gives a value, and gate 3
 would fail. Gate 3 runs the front end on every oracle input (the resolved
-trees) and every fuzz cut, and the reader unit (`generated/`) on every
-middle program (the reader strips, where a crash differs before any kind
-is chosen), and U3 with it (the found compare, likewise); so while gate 3
-passes, none of those runs makes one raise. Edits.text_with and U1's
-functions U3 reaches are run there too; no other generated code is.
+trees) and every fuzz cut, and the hand reader (`middle/`) on every
+middle program (the reader and its strips, where a crash differs before
+any kind is chosen), and U3 with it (the found compare, likewise); so
+while gate 3 passes, none of those runs makes one raise.
 Whether an input reaches a site at all is not measured (the oracles carry
 no per-site coverage); covering it would take a counting build of the
 library, so ask before adding one. `F64.from_str` reads every number
@@ -717,11 +616,13 @@ NumberText's texts (trees print numbers as bits).
 
 ## Accepted divergences
 
-Where generated code may behave differently from the Roc, by choice:
+Where the code the transpiler wrote (vm/, and front_end/ as it was cut
+over) may behave differently from the Roc, by choice:
 
 - **A program that hangs or overflows the stack may fail differently.**
   The transpiler counts a function that never raises as safe to evaluate
-  out of order (transpiler/totality.ml), and a function that loops forever
+  out of order (transpiler/totality.ml, in git history since the
+  scaffolding's deletion), and a function that loops forever
   or recurses past the stack still counts. In `Pair(M.spin(x),
   M.fail(x))`, Roc hangs and the translation fails first. Counting every
   recursive function as raising would undo most of totality's gain.
@@ -804,8 +705,7 @@ gates.shale coverage=1` failed with "the coverage report stopped".
 
 Nothing here is held, and no finding fails the run. A kind that never appears
 means the oracles are blind there, and the fix is a program that uses it.
-That replaces the plants roc-js-interpreter keeps. When the transpiler
-exists, the report adds its refusals and its suspicion markers by kind.
+That replaces the plants roc-js-interpreter keeps.
 
 ## Speeds, not a gate
 

@@ -714,6 +714,13 @@ under different names, or is a known record's fields laid out loose, and
 where a function only repacks one into another.
 ## The transpiler's scaffolding, parked as a unit
 
+**Done on 2026-12-14 (the middle-5-6 lane):** the list below was deleted
+in one commit, with front_end/kava_tokens.ml, Lexer.token_kind_is_eq and
+Ast_lines' exports for the generated printer, which served it alone. The
+transpiler and its output are in git history from there; gates.shale's
+gate 4 and gate 2's names fixtures, module order and can lines went with
+it, and docs/GATES.md with them.
+
 When the transpiler is parked, every one of these goes with it, so
 nothing it alone uses is left behind:
 
