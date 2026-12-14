@@ -648,21 +648,6 @@ let () =
   same_text "an unclosed class" (reader_refusal "class C {\n m() {\n return 1;\n") "4:1 expected `}`, found the end of the program";
   same_text "near miss: closed, it reads" (reader_refusal "class C {\n m() {\n return 1;\n }\n}\n") "<read>"
 
-let () =
-  (* A program as long as a big one: 60,000 typed declarations, 420,000
-     tokens. Every list as long as the program is walked without the stack. *)
-  let count = 60_000 in
-  let text = Buffer.create (count * 24) in
-  for n = 1 to count do
-    Buffer.add_string text (Printf.sprintf "let a%d: i32 = %d;\n" n n)
-  done;
-  match Kava_reader.read ~file:"long.kava" (Buffer.contents text) with
-  | Ok facts ->
-    check "a program of 420,000 tokens is read whole"
-      (Tokens.count facts.tokens = (7 * count) + 1 && List.length facts.typed_names = count && List.length facts.checked_edits = 2 * count)
-  | Error refusal -> check ("a program of 420,000 tokens is read whole, not refused: " ^ refusal.why) false
-  | exception Kava_reader.Crashed why -> check ("a program of 420,000 tokens is read whole, not crashed: " ^ why) false
-
 (* ---- Ownership_facts ---- *)
 
 let () =
@@ -832,24 +817,6 @@ let () =
      | Error _ -> false)
 
 let () =
-  (* Chains as long as a big program: the ownership walk follows a left
-     spine by a loop, so a 200,000-link sum or member chain never deepens
-     its stack. *)
-  let chain separator link =
-    let text = Buffer.create (200_000 * 4) in
-    Buffer.add_string text "own const o = { k: 1 };\nlet a = 1;\nlet x = ";
-    Buffer.add_string text link;
-    for _ = 2 to 200_000 do
-      Buffer.add_string text separator
-    done;
-    Buffer.add_string text ";\nconsole.log(x);\n";
-    Buffer.contents text
-  in
-  same_text "a 200,000-term sum walks whole" (ownership_outcome (chain " + a" "a")) "moves [] appends [] takes []";
-  same_text "a 200,000-link member chain of an owned record walks whole, to the refusal at its root"
-    (ownership_outcome (chain ".k" "o")) "found 3:9 `o.k` is lent by `o`, and this use would keep it: use it in place, or hand `o` over whole"
-
-let () =
   (* Ownership_walk: a spread of a held container's items. *)
   same_text "a spread of an owned container of arrays is refused"
     (ownership_outcome "own const xs = [[1]];\nconst ys = [...xs];\nconsole.log(ys.length);\n")
@@ -940,12 +907,6 @@ let () =
   let ratio = found_words (parts 8000) /. found_words (parts 2000) in
   check (Printf.sprintf "a chain of item-giving methods grows linearly: words ratio %.2f at 2000 against 8000 links (bound %.1f)" ratio words_ratio_bound)
     (ratio <= words_ratio_bound);
-  (* Calls and members walked by the spine's loop: a 100,000-link chain
-     never deepens the stack. *)
-  let maps = linked ~start:"function f(x) { return x; }\nlet a = [1];\nlet b = a" ~link:".map(f)" ~finish:";\nconsole.log(b);\n" in
-  same_text "a 100,000-link `.map(f)` chain walks whole" (ownership_outcome (maps 100_000)) "moves [] appends [] takes []";
-  let optional = linked ~start:"let a = [1];\nlet b = a" ~link:"?.at(0)" ~finish:";\nconsole.log(b);\n" in
-  same_text "a 100,000-link optional chain walks whole" (ownership_outcome (optional 100_000)) "moves [] appends [] takes []";
   (* Joins cost what changed: N owned variables and N `if`s, each joining
      its two ways, once rebuilt the whole path at every join (N^2). *)
   let owned_and_ifs n =
@@ -984,19 +945,7 @@ let () =
     (ownership_outcome "let q = [1];\nlet t = [0];\nt.f(q).f(inout q);\n") "found 3:16 `q` is lent for change in this call, and used in it again";
   let ratio = found_words (inout_chain 8000) /. found_words (inout_chain 2000) in
   check (Printf.sprintf "a chain of `inout` calls grows linearly: words ratio %.2f at 2000 against 8000 links (bound %.1f)" ratio words_ratio_bound)
-    (ratio <= words_ratio_bound);
-  let changes = linked ~start:"function f(inout q) {\n  q" ~link:".sort()" ~finish:";\n}\nlet q = [1];\nf(inout q);\n" in
-  same_text "a 100,000-link chain of changes of an `inout` parameter walks whole" (ownership_outcome (changes 100_000)) "moves [] appends [] takes []";
-  let lent = linked ~start:"function f(lent q) {\n  q" ~link:".toReversed()" ~finish:".sort();\n}\nlet q = [[1]];\nf(lent q);\n" in
-  same_text "near miss: a change at the end of a 100,000-link chain of a `lent` parameter is refused at its root"
-    (ownership_outcome (lent 100_000)) "found 2:3 `q` is lent, and `sort` would change it: lend it for change instead (`inout q`)";
-  let inout_names = linked ~start:"function g(inout a, b) { return b; }\nlet s = [1];\nlet t = 0;\ng(inout s, t" ~link:" + t" ~finish:");\nconsole.log(s);\n" in
-  same_text "an `inout` call's other argument, a 100,000-term sum, is read whole" (ownership_outcome (inout_names 100_000)) "moves [] appends [] takes []";
-  let spelled = linked ~start:"function g(inout a) { a.push(1); }\nlet t = [0];\ng(t" ~link:".at(0)" ~finish:");\nconsole.log(t);\n" in
-  let refused = ownership_outcome (spelled 100_000) in
-  let says = "found 3:3 `g` lends its parameter `a` for change, and `inout` lends only a variable: copy `t.at(0).at(0)" in
-  check "a 100,000-link argument that can't be lent for change is spelled whole in its refusal"
-    (String.length refused > 600_000 && String.sub refused 0 (String.length says) = says)
+    (ratio <= words_ratio_bound)
 
 (* ---- U4: Builtin_table and Coercions (KavaCost's table, KavaCoercions) ---- *)
 
@@ -1156,11 +1105,8 @@ let () =
   same_text "near miss: a program's own `prototype`" (found_of_outcome "const Thing = { prototype: {} };\nThing.prototype.slice = 1;\nconsole.log(Thing);\n") "found"
 
 let () =
-  (* The bindings walk and the receiver kinds as long as a program: a
-     100,000-term sum and a 100,000-link chain of variables, each walked by
-     a loop; the walk's words grow linearly. *)
-  let sum = linked ~start:"let a = 1;\nlet x = a" ~link:" + a" ~finish:" + Math.pow(a, 2);\nconsole.log(x);\n" in
-  check "a `Math.pow` at the end of a 100,000-term sum is refused" (String.starts_with ~prefix:"math 2:" (found_of_outcome (sum 100_000)));
+  (* The bindings walk and the receiver kinds grow linearly in words (their
+     stack is held in test_long_inputs). *)
   let chain links =
     let text = Buffer.create (links * 32) in
     Buffer.add_string text "let a0 = [];\n";
@@ -1170,8 +1116,6 @@ let () =
     Buffer.add_string text (Printf.sprintf "a%d.push = 1;\n" links);
     Buffer.contents text
   in
-  same_text "a builtin written over at the end of a 100,000-variable chain is refused"
-    (found_of_outcome (chain 100_000)) ("builtins 100002:1 builtins: this writes over an array's `push`, and kava's builtins are fixed: name your own function instead");
   let walk_words text =
     let _, tree = ownership_input text in
     let before = Gc.minor_words () in
@@ -1250,10 +1194,7 @@ let () =
   List.iter
     (fun text -> same_text ("a target's receiver no position places holds: " ^ text) (spans_outcome text) "holds")
     [ "({}).x = 1;\n"; "({})[k] = 1;\n"; "`a`.x = 1;\n"; "(true ? {} : {}).x = 1;\n"; "({}).x++;\n"; "++({}).x;\n"; "(({}).x) = 1;\n" ];
-  (* Stack-safe: 100,000-long chains each way, of literals no position places. *)
-  let chain n piece ~between = String.concat between (List.init n (fun _ -> piece)) in
-  same_text "a 100,000-long `&&` chain of literals inside a Binary holds" (spans_outcome ("x = 0 + (" ^ chain 100_000 "1" ~between:" && " ^ ");\n")) "holds";
-  same_text "a 100,000-long left-deep `+` chain holds" (spans_outcome ("x = " ^ chain 100_000 "1" ~between:" + " ^ ";\n")) "holds";
+  (* Its 100,000-long chains, held stack-safe, are test_long_inputs'. *)
   (* The parser refuses nesting past Parser_basics.nesting_limit, so the
      wrapping is held at a depth it parses. *)
   same_text "400 nested parentheses around a literal hold" (spans_outcome ("x = 0 + " ^ String.make 400 '(' ^ "1" ^ String.make 400 ')' ^ ";\n")) "holds"

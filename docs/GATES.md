@@ -41,9 +41,11 @@ No formatter gate.
 **2. Tests.** `dune test`: the support library's (test/test_roc.ml), the
 hand-owned compiler's (test/test_compiler.ml), the hand middle's
 (test/test_middle.ml), the front end's on big flat inputs
-(test/test_long_inputs.ml: 400,000 lines, a 300,000-item array, a chain
-of 200,000 `+`s, one of 100,000 `.map(...)` links, never a stack
-overflow; about 8 s, the slowest test) and the VM's (test/test_vm_printing.ml, and
+(test/test_long_inputs.ml: lines, an array, chains of `+`s, `.map(...)`
+links and the middle's walks, each 20,000 long, every one with the
+stack's high-water mark held to within 64 kB of its start, so no walk
+recurses once per item; the stack audit's sizes, 100,000 to 400,000, run
+on demand in scripts/long_inputs_full.shale) and the VM's (test/test_vm_printing.ml, and
 test/test_compile_growth.ml, a tripwire on Compile's time growing faster
 than the program: N against 4N, the median of five interleaved ratios,
 bound 8). Then the name lint (scripts/name_lint.shale),

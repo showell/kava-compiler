@@ -40,12 +40,14 @@
  (libraries roc vm)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
-; The front end on big flat inputs (test_long_inputs.ml): a program as long
-; as a generated one can be comes through, never as a stack overflow.
+; The front end and the middle on big flat inputs (test_long_inputs.ml): a
+; program as long as a generated one can be comes through, and no walk's
+; stack grows with it; at 20,000 here, at the stack audit's sizes in
+; scripts/long_inputs_full.shale.
 (test
  (name test_long_inputs)
  (modules test_long_inputs)
- (libraries compiler)
+ (libraries compiler middle tree_invariants)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; The ops rope Compile emits (vm/emitted_ops.ml): long ropes either way,

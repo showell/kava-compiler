@@ -1,0 +1,31 @@
+-- scripts/long_inputs_full.shale: the long-input checks at full size, on
+-- demand. From the repository's root:
+--
+--   shale scripts/long_inputs_full.shale
+--
+-- Run it after any change to a walker in front_end/ or middle/ (the
+-- parser, the resolver, the tree printer, the reader, the ownership,
+-- bindings or span walks, front_end/long_lists.ml), and after any change
+-- to F64.shortest (roc_builtins/f64.ml). The gate's `dune test` runs both
+-- suites smaller; this runs them as the audits sized them:
+--
+--   test_long_inputs.exe full   every long input at the stack audit's first
+--                               failing size (100,000 to 400,000), under the
+--                               system's 8 MB stack, with the stack's
+--                               high-water mark still held to its bound
+--   test_roc.exe full           F64.shortest against the reference on every
+--                               one of the 116,000 doubles, where the gate
+--                               compares a sample that keeps every path
+--
+-- It builds both first and fails unless both pass. About 30 s.
+
+function main()
+  must(run({"dune", "build", "--root", ".", "test/test_long_inputs.exe", "test/test_roc.exe"}, {timeout_ms = 300000, tail = 20}))
+  for suite in {"test_long_inputs", "test_roc"} do
+    local r = run({"dune", "exec", "--root", ".", "--no-build", "test/" .. suite .. ".exe", "--", "full"}, {timeout_ms = 300000, tail = 30})
+    must(r)
+    print("ok   " .. suite .. " full: " .. last(lines(trim(r.out)), 1)[1] .. " (" .. (r.ms // 1000) .. " s)")
+  end
+  return nil
+end
+main()
