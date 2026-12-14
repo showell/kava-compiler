@@ -178,9 +178,15 @@ let constructor_refusal ~(definition : Ast.function_definition) ~(made : class_c
    the parser reads can start with, so no own method meets it. *)
 let super_key parent method_name = "\195\190super " ^ parent ^ " " ^ method_name
 
+(* [position] marked as the desugaring's (docs/MIDDLE_TYPES.md, F1): every
+   position this module builds goes through here, keeping its line and
+   column (the class keyword's, or `super`'s) for messages. *)
+let desugared (position : Lexer.source_position) : Lexer.source_position = { position with origin = Desugared }
+
 (* `super.method` in a method of a class whose parent is [parent_name]:
    `this` read at the method's super key. *)
 let super_member ~parent_name ~method_name ~position : Ast.expression =
+  let position = desugared position in
   Ast.Member (Ast.Name ("this", Unresolved, position), super_key parent_name method_name, position)
 
 (* The items of [items], in order, each once. *)
@@ -190,6 +196,8 @@ let distinct items =
 
 (* A class declaration as plain functions (the module's header says which). *)
 let class_desugared ~name ~(parent : parent) ~(body : class_body) ~position ~(next_number : Ast.function_number) : class_desugared =
+  let position = desugared position in
+  let parameter_named name : Ast.parameter_name = { name; position } in
   let named text = Ast.Name (text, Unresolved, position) in
   let bound text = Ast.Leaf (To_name (text, Unresolved, position)) in
   let declared text init : Ast.declarator = { pattern = bound text; init = Some init; position = position } in
@@ -211,7 +219,7 @@ let class_desugared ~name ~(parent : parent) ~(body : class_body) ~position ~(ne
       | Base -> plain
       | Extends parent_class ->
         let forwarded = Ast.Call (named (constructor_name parent_class.name), [ Ast.Single this; Spread (named "#arguments", position) ], position) in
-        { plain with parameters = { names = [ "#arguments" ]; binding = passed_on }; locals = [ "#arguments" ];
+        { plain with parameters = { names = [ parameter_named "#arguments" ]; binding = passed_on }; locals = [ "#arguments" ];
           statements = [ Ast.Expression forwarded ] })
   in
   (* A function taking `this` first: its parameters, its pattern's items and its locals. *)
@@ -223,7 +231,7 @@ let class_desugared ~name ~(parent : parent) ~(body : class_body) ~position ~(ne
       | Patterned { items; rest } -> Patterned { items = instance_parameter :: items; rest }
     in
     { definition with
-      parameters = { names = "this" :: definition.parameters.names; binding };
+      parameters = { names = parameter_named "this" :: definition.parameters.names; binding };
       locals = "this" :: definition.locals }
   in
   let inherited_parts, super_parts =
@@ -246,10 +254,10 @@ let class_desugared ~name ~(parent : parent) ~(body : class_body) ~position ~(ne
   let parameters, binding, forwarded =
     match constructor.parameters.binding with
     | Plain ->
-      ( constructor.parameters.names,
+      ( Long_lists.map (fun (parameter : Ast.parameter_name) -> parameter_named parameter.name) constructor.parameters.names,
         Ast.Plain,
-        List.rev (List.fold_left (fun forwarded parameter -> Ast.Single (named parameter) :: forwarded) [] constructor.parameters.names) )
-    | Patterned _ -> ([ "#arguments" ], passed_on, [ Ast.Spread (named "#arguments", position) ])
+        List.rev (List.fold_left (fun forwarded (parameter : Ast.parameter_name) -> Ast.Single (named parameter.name) :: forwarded) [] constructor.parameters.names) )
+    | Patterned _ -> ([ parameter_named "#arguments" ], passed_on, [ Ast.Spread (named "#arguments", position) ])
   in
   (* A default constructor took next_number; the maker takes the one after
      whatever the constructor took. Copies made by with_this keep their
@@ -261,7 +269,7 @@ let class_desugared ~name ~(parent : parent) ~(body : class_body) ~position ~(ne
   let maker : Ast.function_definition =
     { name = Some name;
       parameters = { names = parameters; binding };
-      locals = Long_lists.append parameters [ "this" ];
+      locals = Long_lists.append (Long_lists.map (fun (parameter : Ast.parameter_name) -> parameter.name) parameters) [ "this" ];
       statements =
         [ Ast.Declare (Const, [ declared "this" (Instance (lineage, own_table)) ]); Expression constructs; Return this ];
       captures = false;

@@ -5,10 +5,16 @@ type spelling = Integer | Decimal
 (* Whether a line break comes before a token. *)
 type break = Same_line | New_line
 
+(* Where a position comes from (docs/MIDDLE_TYPES.md, F1): the text as
+   written (the lexer's and so the parser's), or the class desugaring, which
+   builds nodes no text spells and gives them its class keyword's place.
+   Only a Written position is ever a key. *)
+type origin = Written | Desugared
+
 (* Where something starts in the source: its line and its column (bytes),
-   each counted from 1, and its byte offset, counted from 0
-   (docs/MIDDLE_TYPES.md, F5). *)
-type source_position = { line : int; column : int; offset : int }
+   each counted from 1, its byte offset, counted from 0 (F5), and its
+   origin (F1). *)
+type source_position = { line : int; column : int; offset : int; origin : origin }
 
 (* A template's head or middle holds its text and where its `${` is (the
    place of the substitution it opens); a whole or a tail, its text. *)

@@ -50,8 +50,14 @@ and function_definition = string option function_shape
 (* A function declaration's function: its name is required. *)
 and declared_function = string function_shape
 
-(* A function's parameters: their names in order, and how they bind. *)
-and parameters = { names : string list; binding : parameter_binding }
+(* A function's parameters: their names in order, each with where it is
+   bound, and how they bind. *)
+and parameters = { names : parameter_name list; binding : parameter_binding }
+
+(* A parameter's name and the position of the name as written (Desugared
+   for a name the class desugaring adds: `this`, `#arguments`;
+   docs/MIDDLE_TYPES.md, F1). *)
+and parameter_name = { name : string; position : Lexer.source_position }
 
 and parameter_binding = Plain | Patterned of { items : defaulted_pattern list; rest : pattern option }
 
@@ -111,11 +117,11 @@ type library = Core | Canvas
 
 type program = block
 
-(* The names a pattern binds, in order. *)
-let pattern_names (pattern : pattern) : string list =
+(* The names a pattern binds, in order, each with its position. *)
+let pattern_bindings (pattern : pattern) : parameter_name list =
   let rec add names (pattern : pattern) =
     match pattern with
-    | Leaf (To_name (name, _, _)) -> name :: names
+    | Leaf (To_name (name, _, position)) -> ({ name; position } : parameter_name) :: names
     | Leaf (To_member _ | To_index _) -> names
     | Array_pattern (items, rest) ->
       add_rest (List.fold_left (fun names item -> match item with Item { pattern = inner; _ } -> add names inner | Hole -> names) names items) rest
@@ -123,6 +129,12 @@ let pattern_names (pattern : pattern) : string list =
       add_rest (List.fold_left (fun names (property : property_pattern) -> add names property.value.pattern) names properties) rest
   and add_rest names rest = match rest with Some inner -> add names inner | None -> names in
   (List.rev (add [] pattern))
+
+(* The names a pattern binds, in order. *)
+let pattern_names (pattern : pattern) : string list = Long_lists.map (fun (bound : parameter_name) -> bound.name) (pattern_bindings pattern)
+
+(* A parameter list's names alone, in order. *)
+let parameter_names (parameters : parameters) : string list = Long_lists.map (fun (bound : parameter_name) -> bound.name) parameters.names
 
 (* The names a program may use without declaring them: the core's, and in
    a canvas program the canvas's after them. *)

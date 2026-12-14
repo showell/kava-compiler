@@ -379,7 +379,7 @@ and class_body parser parent : Class_desugaring.class_body * state =
    the enclosing code's labels or loops, and its names. *)
 and function_body parser ~name ~parameters ~position ~functions_before : Ast.function_definition * state =
   let body, after = block { parser with enclosing = [] } in
-  let locals = or_fault (Scope_layout.scope_names parameters.names body.statements) in
+  let locals = or_fault (Scope_layout.scope_names (Ast.parameter_names parameters) body.statements) in
   let definition : Ast.function_definition =
     { name = name; parameters = parameters; locals;
       statements = body.statements; captures = capture_since after functions_before; form = Ordinary;
@@ -397,11 +397,12 @@ and parameter_list parser : Ast.parameters * state =
     else begin
       let rests = is_punct state "..." in
       let bound, after_pattern = pattern (if rests then next_state state else state) Declaring in
-      let add names name =
-        if List.mem name names then refuse_here state ("unsupported: two parameters named `" ^ name ^ "`")
-        else Long_lists.append names [ name ]
+      let add names (bound : Ast.parameter_name) =
+        if List.exists (fun (named : Ast.parameter_name) -> named.name = bound.name) names then
+          refuse_here state ("unsupported: two parameters named `" ^ bound.name ^ "`")
+        else Long_lists.append names [ bound ]
       in
-      let names = List.fold_left add names (Ast.pattern_names bound) in
+      let names = List.fold_left add names (Ast.pattern_bindings bound) in
       if rests then begin
         if not (is_punct after_pattern ")") then refuse_here after_pattern "SyntaxError: Rest parameter must be last formal parameter";
         more after_pattern ~names ~items ~rest:(Some bound) ~plain:false
@@ -455,7 +456,7 @@ and arrow parser : Ast.expression * state =
     match (current_token parser).kind with
     | Name _ ->
       let name, after = or_fault (name_here parser "a parameter's name") in
-      (({ names = [ name ]; binding = Ast.Plain } : Ast.parameters), after)
+      (({ names = [ { name; position = site } ]; binding = Ast.Plain } : Ast.parameters), after)
     | _ -> parameter_list parser
   in
   let onward = or_fault (expect_punct after_parameters "=>") in
@@ -465,7 +466,7 @@ and arrow parser : Ast.expression * state =
   else
     let value, after = assignment onward in
     let definition : Ast.function_definition =
-      { name = None; parameters = parameters; locals = parameters.names;
+      { name = None; parameters = parameters; locals = Ast.parameter_names parameters;
         statements = [ Ast.Return value ]; captures = capture_since after functions_before; form = Ordinary;
         position = site; number = after.next_number }
     in

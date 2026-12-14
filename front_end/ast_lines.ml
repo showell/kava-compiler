@@ -454,7 +454,7 @@ and print_function : 'name. printer -> parent:int -> field:string -> name_text:(
       _ Ast.function_shape) ->
   let id = print_node printer ~parent ~field "FunctionDefinition" in
   print_text printer ~parent:id ~field:"name" (name_text function_name);
-  print_texts printer ~parent:id ~field:"parameters" parameter_names;
+  print_texts printer ~parent:id ~field:"parameters" (Long_lists.map (fun (parameter : Ast.parameter_name) -> parameter.name) parameter_names);
   print_parameter_binding printer ~parent:id ~field:"binding" binding;
   print_texts printer ~parent:id ~field:"names" function_locals;
   print_statements printer ~parent:id ~field:"statements" function_statements;

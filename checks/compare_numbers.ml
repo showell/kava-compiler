@@ -69,7 +69,7 @@ let operator = function
 
 let empty_heap : Heap_store.t = Heap_store.created ()
 let machine : Value_rules.machine = { store = empty_heap; status = Run_status.running }
-let site : Lexer.source_position = { line = 1; column = 1; offset = 0 }
+let site : Lexer.source_position = { line = 1; column = 1; offset = 0; origin = Written }
 
 let native = function
   | "floor" -> Heap.Floor

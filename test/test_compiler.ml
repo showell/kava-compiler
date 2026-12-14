@@ -85,15 +85,51 @@ let () =
      and column; a fault's too. *)
   check "the offset of `bc` in \"a\\n  bc\" is 4, on line 2, column 3"
     (match Lexer.tokens "a\n  bc" with
-     | Ok [ _; second; _ ] -> second.position = { line = 2; column = 3; offset = 4 }
+     | Ok [ _; second; _ ] -> second.position = { line = 2; column = 3; offset = 4; origin = Written }
      | Ok _ | Error _ -> false);
   check "End's offset is the text's length"
     (match Lexer.tokens "a\n  bc" with Ok [ _; _; ended ] -> ended.position.offset = 6 | Ok _ | Error _ -> false);
   check "a lexer fault's offset is its byte"
-    (match Lexer.tokens "a\n \xc3\xa9" with Ok _ -> false | Error fault -> fault.position = { line = 2; column = 2; offset = 3 });
+    (match Lexer.tokens "a\n \xc3\xa9" with Ok _ -> false | Error fault -> fault.position = { line = 2; column = 2; offset = 3; origin = Written });
+  (* F1: a parameter's written position, and the desugaring's positions
+     Desugared at the class keyword, a written method's own parameter
+     staying Written. *)
+  let functions_of text =
+    match Parser.unresolved_program text with
+    | Ok { statements = [ Ast.Expression (Ast.Function f) ] ; _ } -> Some f
+    | _ -> None
+  in
+  check "an arrow's lone parameter is at its name, Written"
+    (match functions_of "(ab => ab);" with
+     | Some { parameters = { names = [ { name = "ab"; position } ]; _ }; _ } -> position = { line = 1; column = 2; offset = 1; origin = Written }
+     | _ -> false);
+  check "a destructured parameter's names each at its own token"
+    (match functions_of "(function ([a, { k: b }]) {});" with
+     | Some { parameters = { names = [ a; b ]; _ }; _ } -> a.position.offset = 12 && b.position.offset = 20 && a.position.origin = Written
+     | _ -> false);
+  let class_declarators text =
+    match Parser.unresolved_program text with Ok { statements = [ Ast.Declare (_, declarators) ]; _ } -> declarators | _ -> []
+  in
+  check "a class's maker and its `this` parameter are Desugared at `class`"
+    (match class_declarators "class A { m(x) {} }" with
+     | [ table; construct; maker ] ->
+       table.position = { line = 1; column = 1; offset = 0; origin = Desugared }
+       && (match construct.init with
+           | Some (Function { parameters = { names = [ this ]; _ }; position; _ }) -> this.name = "this" && this.position.origin = Desugared && position.origin = Desugared
+           | _ -> false)
+       && (match maker.init with Some (Function { position; _ }) -> position.origin = Desugared | _ -> false)
+     | _ -> false);
+  check "near miss: a written method's own parameter stays Written, after the desugared `this`"
+    (match class_declarators "class A { m(x) {} }" with
+     | [ table; _; _ ] -> (
+       match table.init with
+       | Some (Object_lit [ Field { value = Function { parameters = { names = [ this; x ]; _ }; _ }; _ } ]) ->
+         this.position.origin = Desugared && x.position = { line = 1; column = 13; offset = 12; origin = Written }
+       | _ -> false)
+     | _ -> false);
   check "a fault's position: the second `A` of `class A {} class A {}`"
     (match Parser.unresolved_program "class A {} class A {}" with
-     | Error fault -> fault.position = { line = 1; column = 18; offset = 17 }
+     | Error fault -> fault.position = { line = 1; column = 18; offset = 17; origin = Written }
      | Ok _ -> false);
   check "a parameter's name declared again by `let` is refused"
     (parse_fault "function f(a) { let a = 1; }" = "SyntaxError: Identifier 'a' has already been declared");
