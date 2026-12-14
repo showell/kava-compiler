@@ -1,0 +1,4 @@
+// A move into an array literal, `[s]`.
+own let s = "ab";
+const xs = [s];
+console.log(xs);

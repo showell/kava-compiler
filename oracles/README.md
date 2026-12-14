@@ -49,7 +49,11 @@ section 3): what kava writes for each KavaScript program. Written by
   file git tracks under the corpus folders the MANIFEST's `source` lines
   name (kava/tests with its subfolders, the benchmark, playground and
   canvas programs, kava/lib, the squares race, x86/tests and wasm/tests),
-  copied as `<path>`.
+  copied as `<path>`; and `middle/programs/found-extra/` holds copies of
+  this repository's `found-extra/*.kava`, programs written to exercise the
+  ownership rules on purpose (a refusal at each of U3's steps, named
+  `<refusal>.kava`, beside its accepted `<refusal>-near-miss.kava`, as
+  `extra/` names them), with the same files beside each.
 - Beside each, for each mode, `strip` and `checked`: `<path>.<mode>.js`,
   kava's JavaScript when it exits 0, or `<path>.<mode>.refusal`, its line
   `kava: <why> (line <n>, column <n>)` when it exits 1. kava is given the
@@ -62,7 +66,8 @@ section 3): what kava writes for each KavaScript program. Written by
   the printer's build (`found-lines`) that wrote them, the printer's git
   hash (`printer`), the counts (`programs`, `files`, per mode `-js` and
   `-refusal`, `found-found` and `found-refused` per step), the digest of
-  `middle/programs/`, the watched folders and the sources.
+  `middle/programs/`, the watched folders and the sources, and
+  `found-extra/` (`source-extra`) with its count (`found-extras`).
 
 ## The VM's oracles (`vm/`)
 

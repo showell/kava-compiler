@@ -235,19 +235,31 @@ by `scripts/refresh_middle_oracles.shale` into `oracles/middle/`
 - *The found printer*: `oracles/roc/FoundLines.roc`'s git hash is the
   MANIFEST's `printer` line, so the `.found` oracles are the committed
   printer's output; the refresh refuses a printer with uncommitted changes
-  (planted: a line added to the printer; failed, naming the refresh).
-- *The found steps*: the printer's calls are `KavaProgram.read`'s up to
-  `found_in` at the MANIFEST's commit, in order, but for three that can't
-  refuse there; the arguments are not compared (planted: `ghosts` dropped
-  and committed; the refresh stopped before it built).
+  (planted: a line added to the printer; failed, naming the refresh). Its
+  steps are `KavaProgram.found_of`, the prefix `KavaProgram.read` goes on
+  from, so they have one home in kava; this check holds
+  `KavaProgram.Step`'s tags at the MANIFEST's commit and the printer's
+  `step_word` to `FOUND_STEPS`, in order (scripts/found_format.shale's
+  `step_words_drift`; planted: two tags swapped, a word misspelled, and
+  KavaProgram.roc before `found_of`, with no `Step`; each failed, naming
+  both lists). With no roc-js-interpreter checkout, that part is skipped
+  with a line.
 - *Found agrees with kava strip*: each `.found` refusal, rebuilt as kava's
   line, must be its program's `.strip.refusal` byte for byte, and every
   program kava strips must have a Found (planted: a `kava/tests/refused`
   program's `.found` why rewritten, digest check off; failed, naming both
-  texts). A Found's contents are not held here: the printer holds each
-  against `KavaProgram.read`'s `found` as it runs, for the programs `read`
-  accepts; for one `read` refuses after `found_in`, nothing does
+  texts). A Found's contents are `read`'s own by construction
   (docs/MIDDLE.md, "What holds the printer to kava").
+- *The found extras*: each program of `oracles/found-extra/` (written to
+  exercise the ownership rules, docs/MIDDLE.md, section 3) must be its copy
+  under `programs/found-extra/` byte for byte, as many as the MANIFEST's
+  `found-extras`; each Found there must hold an item; each refused one must
+  be refused at a U3 step (`tree`, `expects`, `found`) with its
+  `<name>-near-miss` beside it, a Found, and each near miss its refused
+  program. The `.found` oracles already pin every position, so this holds
+  only the invariants (planted on a scratch copy: a Found emptied, a copy
+  edited, a near miss refused, the count misstated; each failed, naming
+  the file).
 Its freshness line warns, never fails, when a watched folder (kava/roc,
 js/roc, native/platform, roc-version) or a corpus folder differs between
 the MANIFEST's commit and roc-js-interpreter's local master. Its read

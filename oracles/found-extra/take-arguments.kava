@@ -1,0 +1,6 @@
+// Two takes as one call's arguments, handed to `own` parameters: listed left to right.
+function both(own a, own b) {
+  return a.length + b.length;
+}
+own const xs = [[1], [2]];
+console.log(both(xs.take(0), xs.take(0)));

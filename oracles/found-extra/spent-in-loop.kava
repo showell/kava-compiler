@@ -1,0 +1,10 @@
+// Refused at `found`: a move in a loop's body with no new value after it, so the next pass meets `s` spent (spent-in-loop-near-miss is its near miss).
+function f(n) {
+  own let s = "x";
+  let last = "";
+  for (let i = 0; i < n; i++) {
+    last = s;
+  }
+  return last;
+}
+console.log(f(3));

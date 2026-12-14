@@ -44,18 +44,26 @@
 -- - `<path>.found`, the printer's `kava-found 1` oracle on the program's
 --   text, its file named as kava's is: the ownership rules' Found, or the
 --   first refusal up to them and its step. The printer exits 0 for both,
---   and crashes when its steps disagree with KavaProgram.read
---   (FoundLines.roc's header); any other end, or an oracle that doesn't
---   hold the format (scripts/found_format.shale), stops the refresh.
---   Before any of it, the printer's steps must be KavaProgram.read's calls
---   up to found_in, in order (found_format.shale's printer_steps_drift).
+--   and any other end, or an oracle that doesn't hold the format
+--   (scripts/found_format.shale), stops the refresh. Its steps are
+--   KavaProgram.found_of, the prefix KavaProgram.read goes on from
+--   (FoundLines.roc's header). Before any of it, KavaProgram.roc's `Step`
+--   union and the printer's `step_word` must be FOUND_STEPS, in order
+--   (found_format.shale's step_words_drift).
+--
+-- The same three files and `.found` for each program of this repository's
+-- EXTRAS folder (`oracles/found-extra/*.kava`, programs written to exercise
+-- the ownership rules on purpose, docs/MIDDLE.md, section 3), under
+-- PROGRAMS/found-extra/<name>.kava, so the digest and the counts hold them
+-- as they hold the corpus.
 --
 -- And MANIFEST, beside PROGRAMS: the commit, the kava build's key, the
 -- printer's build key and its git hash (which the gate holds the committed
 -- printer to), the counts (programs; per mode the JavaScript outputs and
 -- the refusals; the Found oracles, and the refused ones per step), the
 -- digest of PROGRAMS (driver/oracle_digest.exe, which the gate checks), the
--- watched files and the source folders.
+-- watched files and the source folders, and EXTRAS (`source-extra`) and
+-- its count of programs (`found-extras`), which the gate holds the copies to.
 
 use("./found_format.shale")
 
@@ -78,6 +86,10 @@ const SOURCES = {
   "canvas", "kava/lib", "benchmark_races/squares", "x86/tests", "wasm/tests",
 }
 const MODES = {"strip", "checked"}
+-- This repository's programs for the ownership rules, and the folder of
+-- PROGRAMS their copies and oracles go in.
+const EXTRAS = "oracles/found-extra"
+const EXTRAS_COPIED = "found-extra"
 -- The `kava-found 1` printer, and the folder of roc-js-interpreter it is
 -- staged in to be built.
 const PRINTER = "oracles/roc/FoundLines.roc"
@@ -140,6 +152,37 @@ function built_printer()
   return b.value
 end
 
+-- Program `p` (its text `text`) copied to `at`, with kava's output in each
+-- mode and the printer's `.found` beside it, each counted in `tally`.
+function oracles_written(tally, p, text, at)
+  mkdir(dirname(at))
+  replace(at, text)
+  tally.programs = tally.programs + 1
+  tally.files = tally.files + 1
+  for mode in MODES do
+    local r = run(program_argv({tally.kava, mode, basename(p)}, p, text), {timeout_ms = 60000, whole = 200000000, want = WANT})
+    if r.ended == "exit" and r.code == 0 then
+      replace(at .. "." .. mode .. ".js", r.out)
+      tally.outputs[mode] = tally.outputs[mode] + 1
+    elseif r.ended == "exit" and r.code == 1 then
+      replace(at .. "." .. mode .. ".refusal", r.out)
+      tally.refusals[mode] = tally.refusals[mode] + 1
+    else
+      fail(WHO .. ": kava " .. mode .. " " .. p .. " ended " .. r.ended .. " " .. get(r, "code", "") .. ": " .. sub(r.out, 1, 2000))
+    end
+    tally.files = tally.files + 1
+  end
+  local f = run(program_argv({tally.printer, basename(p)}, p, text), {timeout_ms = 60000, whole = 200000000, want = WANT_FOUND})
+  if f.ended ~= "exit" or f.code ~= 0 then
+    fail(WHO .. ": found-lines " .. p .. " ended " .. f.ended .. " " .. get(f, "code", "") .. ": " .. sub(f.out, 1, 2000))
+  end
+  local step = found_oracle_step(f.out, WHO .. ": found-lines " .. p)
+  if step == "" then tally.found = tally.found + 1 else tally.refused_at[step] = tally.refused_at[step] + 1 end
+  replace(at .. ".found", f.out)
+  tally.files = tally.files + 1
+  yield()
+  return nil
+end
 
 function main()
   if not exists(SOURCE .. "/roc-version") then fail(WHO .. ": no roc-js-interpreter checkout at " .. SOURCE) end
@@ -150,8 +193,9 @@ function main()
   if dirty ~= "" then fail(WHO .. ": roc-js-interpreter has uncommitted changes the oracles would read:\n" .. dirty) end
   local printer_dirty = trim(must(run({"git", "status", "--porcelain", "--", PRINTER}, {timeout_ms = 10000, tail = 5})).out)
   if printer_dirty ~= "" then fail(WHO .. ": " .. PRINTER .. " has uncommitted changes; the MANIFEST names the committed printer, so commit it first") end
-  local drift = printer_steps_drift(read(PRINTER), read(SOURCE .. "/kava/roc/KavaProgram.roc"), WHO)
-  if drift ~= "" then fail(WHO .. ": " .. PRINTER .. "'s steps are not KavaProgram.read's: " .. drift) end
+  local drift = step_words_drift(read(PRINTER), read(SOURCE .. "/kava/roc/KavaProgram.roc"))
+  if drift ~= "" then fail(WHO .. ": the steps are not FOUND_STEPS: " .. drift) end
+
   local commit = git_out({"rev-parse", "HEAD"})
   local branch = git_out({"rev-parse", "--abbrev-ref", "HEAD"})
 
@@ -161,51 +205,31 @@ function main()
 
   if is_dir(PROGRAMS) then remove_tree(PROGRAMS) end
   mkdir(PROGRAMS)
-  local programs = 0
-  local files = 0
-  local outputs = {}
-  local refusals = {}
+  local tally = {kava = kava.exe, printer = printer.exe, programs = 0, files = 0, outputs = {}, refusals = {}, found = 0, refused_at = {}}
   for mode in MODES do
-    outputs[mode] = 0
-    refusals[mode] = 0
+    tally.outputs[mode] = 0
+    tally.refusals[mode] = 0
   end
-  local found = 0
-  local refused_at = {}
-  for s in FOUND_STEPS do refused_at[s] = 0 end
+  for s in FOUND_STEPS do tally.refused_at[s] = 0 end
   for folder in SOURCES do
     for p in lines(git_out({"ls-files", "--", folder})) do
       if not ends_with(p, ".kava") then continue end
-      local text = read(SOURCE .. "/" .. p)
-      local at = PROGRAMS .. "/" .. p
-      mkdir(dirname(at))
-      replace(at, text)
-      programs = programs + 1
-      files = files + 1
-      for mode in MODES do
-        local r = run(program_argv({kava.exe, mode, basename(p)}, p, text), {timeout_ms = 60000, whole = 200000000, want = WANT})
-        if r.ended == "exit" and r.code == 0 then
-          replace(at .. "." .. mode .. ".js", r.out)
-          outputs[mode] = outputs[mode] + 1
-        elseif r.ended == "exit" and r.code == 1 then
-          replace(at .. "." .. mode .. ".refusal", r.out)
-          refusals[mode] = refusals[mode] + 1
-        else
-          fail(WHO .. ": kava " .. mode .. " " .. p .. " ended " .. r.ended .. " " .. get(r, "code", "") .. ": " .. sub(r.out, 1, 2000))
-        end
-        files = files + 1
-      end
-      local f = run(program_argv({printer.exe, basename(p)}, p, text), {timeout_ms = 60000, whole = 200000000, want = WANT_FOUND})
-      if f.ended ~= "exit" or f.code ~= 0 then
-        fail(WHO .. ": found-lines " .. p .. " ended " .. f.ended .. " " .. get(f, "code", "") .. ": " .. sub(f.out, 1, 2000))
-      end
-      local step = found_oracle_step(f.out, WHO .. ": found-lines " .. p)
-      if step == "" then found = found + 1 else refused_at[step] = refused_at[step] + 1 end
-      replace(at .. ".found", f.out)
-      files = files + 1
-      yield()
+      oracles_written(tally, p, read(SOURCE .. "/" .. p), PROGRAMS .. "/" .. p)
     end
   end
-  if programs == 0 then fail(WHO .. ": the corpus holds no .kava program") end
+  if tally.programs == 0 then fail(WHO .. ": the corpus holds no .kava program") end
+  local extras = 0
+  for p in sort(glob(EXTRAS .. "/*.kava")) do
+    oracles_written(tally, p, read(p), PROGRAMS .. "/" .. EXTRAS_COPIED .. "/" .. basename(p))
+    extras = extras + 1
+  end
+  if extras == 0 then fail(WHO .. ": " .. EXTRAS .. " holds no .kava program") end
+  local programs = tally.programs
+  local files = tally.files
+  local outputs = tally.outputs
+  local refusals = tally.refusals
+  local found = tally.found
+  local refused_at = tally.refused_at
 
   -- The digest the gate checks: every file under PROGRAMS, path and bytes.
   must(run({"dune", "build", "--root", ".", "driver/oracle_digest.exe"}, {timeout_ms = 300000, tail = 20}))
@@ -223,11 +247,13 @@ function main()
   for s in FOUND_STEPS do push(m, "found-refused\t" .. s .. "\t" .. refused_at[s]) end
   for w in WATCHED do push(m, "watched\t" .. w) end
   for s in SOURCES do push(m, "source\t" .. s) end
+  push(m, "source-extra\t" .. EXTRAS)
+  push(m, "found-extras\t" .. extras)
   replace(MANIFEST, join(m, "\n") .. "\n")
   local said = {}
   for mode in MODES do push(said, mode .. " " .. outputs[mode] .. " js, " .. refusals[mode] .. " refused") end
   push(said, "found " .. found .. ", " .. (programs - found) .. " refused")
-  print("refresh_middle_oracles: " .. programs .. " programs (" .. join(said, "; ") .. "), " .. files .. " files under " .. PROGRAMS .. ", from roc-js-interpreter " .. sub(commit, 1, 8) .. ", kava " .. kava.key .. ", found-lines " .. printer.key)
+  print("refresh_middle_oracles: " .. programs .. " programs, " .. extras .. " of them " .. EXTRAS .. "'s (" .. join(said, "; ") .. "), " .. files .. " files under " .. PROGRAMS .. ", from roc-js-interpreter " .. sub(commit, 1, 8) .. ", kava " .. kava.key .. ", found-lines " .. printer.key)
   return nil
 end
 

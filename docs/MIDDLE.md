@@ -106,7 +106,8 @@ oracle has retired. The OCaml driver prints the same bytes.
 import `kava/roc/main.roc` by path (docs/PLAN.md, "Oracles for later
 layers"). No new mode goes into kava. The package exposes KavaProgram,
 KavaOwnership, KavaTyping, KavaTypingProved, KavaTypes, KavaProved,
-KavaFacts and KavaOutput, but not KavaReader or KavaState. The reader's
+KavaFacts and KavaOutput, and for the printers KavaTokens, KavaReader,
+KavaRules, KavaOwnershipExpects and KavaBindings, but not KavaState. The reader's
 state is reached as `KavaProgram.read(...).reader`, a structural record, so
 its printer needs no change to roc-js-interpreter. Each printer is written
 once in Roc and transpiled with its layer, as AstLines was.
@@ -121,10 +122,11 @@ once in Roc and transpiled with its layer, as AstLines was.
 
 Dicts are printed sorted by key, so neither side's hash order shows.
 
-**The `kava-found 1` format.** The printer (`oracles/roc/`) runs the
-prefix of `KavaProgram.read` that ends at `found_in`, as kava's modes
-call it (`additions: EnforcedOnly`; `claims` is read only after it), and
-prints its first refusal, or `Found`. The first line is `kava-found 1`.
+**The `kava-found 1` format.** The printer (`oracles/roc/`) runs
+`KavaProgram.found_of`, the prefix of `KavaProgram.read` that ends at
+`found_in` and that `read` itself goes on from, as kava's modes call it
+(`additions: EnforcedOnly`; `claims` is read only after it), and prints
+its first refusal, or `Found`. The first line is `kava-found 1`.
 Then a refused program has one line, and an accepted one four sections,
 each a count and then its items numbered from 0, in `Found`'s own order
 (lists, never sorted: a backend may read the order):
@@ -137,7 +139,13 @@ takes <TAB> <n>             then n lines   take <TAB> <i> <TAB> <line> <TAB> <co
 take-calls <TAB> <n>        then n lines   take-call <TAB> <i> <TAB> <line> <TAB> <column>
 ```
 
-`<step>` names the call that refused, in `KavaProgram.read`'s order:
+An append's operator place is the `+` for `s = s + x` (its name the
+right side's `s`), but for `s += x` it is the assignment's start, the
+target's place, so both places are the target's; it is never the `+=`
+token (oracles/found-extra/append-places.kava pins both).
+
+`<step>` names the call that refused, `KavaProgram.Step`'s tag, in
+`KavaProgram.read`'s order:
 `tokens` (KavaTokens.spanned_tokens_of), `reader` (KavaReader.program),
 `claims` (KavaRules.claims_measured), `ghosts`, `tree`
 (KavaOwnership.tree_of, `ExpectsAsCode`), `expects`
@@ -149,31 +157,23 @@ take-calls <TAB> <n>        then n lines   take-call <TAB> <i> <TAB> <line> <TAB
 or a line break stops the printer (none in the corpus does). Every line
 ends with `\n`.
 
-**What holds the printer to kava.** Its steps are a copy of
-`KavaProgram.read`'s. Three checks hold the copy, and one case is left
-open:
+**What holds the printer to kava.** Its steps are kava's own:
+`KavaProgram.found_of` is their one home, `read` goes on from its answer,
+and the printer prints that answer, so every Found is `read`'s, a program
+`read` refuses after `found_in` included. The printer holds only the
+format. Two checks remain:
 
-- *The calls*: the refresh and the gate compare the printer's calls with
-  `KavaProgram.read`'s up to `found_in`, in order, from the two texts
-  (scripts/found_format.shale's `printer_steps_drift`). A dropped, added
-  or swapped step fails; the calls' arguments are not compared.
-- *Against `read` itself*: the printer also calls `KavaProgram.read` and
-  crashes, stopping the refresh, unless a program `read` accepts has
-  exactly `read`'s `found`, and a program the steps refuse is refused by
-  `read` with the same fault. Planted, this alone caught a dropped step on
-  few programs (dropping `ghosts`: 0 of the 4 refused there; `defaults`:
-  0 of 39), which is why the calls are compared too.
+- *The step words*: the refresh and the gate hold `KavaProgram.Step`'s
+  tags (at the MANIFEST's commit, for the gate) and the printer's
+  `step_word` to `FOUND_STEPS`, in order (scripts/found_format.shale's
+  `step_words_drift`), the list gates.shale gives the found compare.
 - *Against kava strip*: the gate holds each `.found` refusal to the
   program's `.strip.refusal`, byte for byte, and gives every stripped
   program a Found.
-- *Open*: a program `read` refuses after `found_in` (570 of the 1335
-  Founds) has the steps' Found alone, checked by nothing in kava. The cure
-  is a Roc change: one prefix function in kava (`found_of`, say) that
-  `read` itself calls and the printer calls, so the steps have one home.
 
 **How much of the rules the Found oracles exercise.** Only 19 of the 1335
-Founds hold any item (at roc-js-interpreter 9dd69e88), 8 of them in
-programs kava refuses later, so 11 are checked against `read`:
+corpus Founds hold any item (at roc-js-interpreter fe3f57b8), 7 of them
+in programs kava refuses later:
 
 | Items | Programs |
 |---|---|
@@ -182,8 +182,20 @@ programs kava refuses later, so 11 are checked against `read`:
 | takes and take-calls (always paired) | kava/tests/{containers, loop-take, map-entries, trap-take-missing}; refused later: four of kava/tests/refused |
 
 No benchmark, wasm/tests or squares program has an item, and only one
-x86/tests program does. A U3 compare that says "N of N match" rests mostly
-on four zero counts.
+x86/tests program does. On the corpus alone, a U3 compare that says "N of
+N match" rests mostly on four zero counts.
+
+**So `oracles/found-extra/` adds programs that exercise the rules on
+purpose** (44, each saying what it holds on its first line): moves of
+every form, appends of both forms, takes and their calls, through
+branches, loops, closures, nested scopes and `expect`s, each Found with
+items in a known order (walk order; a function's body where it is
+declared; a chained take's receiver first; arguments left to right; a
+loop's items once). Each refusal at one of U3's steps, `<name>.kava`, is
+beside its accepted near miss, `<name>-near-miss.kava`, as `extra/` names
+them. The refresh writes their oracles under
+`oracles/middle/programs/found-extra/`, and the gate holds the copies to
+the programs, every Found there to at least one item, and the pairs.
 
 **The corpus**: every `.kava` of the folders `oracles/MANIFEST` already
 names (kava/tests, benchmark_kava_programs, canvas, kava/lib,

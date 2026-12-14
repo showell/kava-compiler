@@ -6,7 +6,7 @@ app [main!] {
 
 # The `kava-found 1` oracle (docs/MIDDLE.md, section 3, says the format): a
 # KavaScript program read by KavaProgram.read's steps up to and including
-# the ownership rules' `found_in`, in its order, and printed as their first
+# the ownership rules' `found_in` (KavaProgram.found_of), and printed as their first
 # refusal, named by the step that made it, or as the `Found` they give.
 #
 #   found-lines <file> "<program>"...
@@ -21,41 +21,12 @@ app [main!] {
 # repository's tools/roc_build.shale and takes it away), so the header's
 # paths are relative to that folder.
 #
-# **THE STEPS ARE KavaProgram.read's, WRITTEN AGAIN HERE,** so each run
-# also calls KavaProgram.read itself and crashes unless the two agree
-# (`checked_against_read`): a program read accepts has this Found, exactly
-# read's `found`; a program the steps refuse is refused by read with the
-# same fault. A program read refuses after `found_in` is the one case it
-# can't check: its Found is the steps' alone. The lasting cure is one
-# prefix function in kava that read itself calls (docs/MIDDLE.md, section
-# 3).
+# **THE STEPS ARE KavaProgram.found_of's,** the prefix KavaProgram.read
+# itself goes on from, so every Found printed is read's own, a program read
+# refuses after `found_in` included; this file holds only the format.
 import pf.Echo
-import js.Lexer
-import kava.KavaBindings
 import kava.KavaOwnership
-import kava.KavaOwnershipExpects
 import kava.KavaProgram
-import kava.KavaReader
-import kava.KavaRules
-import kava.KavaTokens
-
-## A step of KavaProgram.read up to `found_in`, in its order.
-Step : [
-	Tokens,
-	Reader,
-	Claims,
-	Ghosts,
-	Tree,
-	Expects,
-	Defaults,
-	Math,
-	Searches,
-	Builtins,
-	Found,
-]
-
-## The first refusal, and the step that made it.
-Refusal : { step : Step, fault : Lexer.Fault }
 
 main! : List(Str) => Try({}, [Exit(I8)])
 main! = |arguments| match arguments.get(0) {
@@ -70,72 +41,20 @@ main! = |arguments| match arguments.get(0) {
 	}
 }
 
-## The oracle of the program `text` from `file`: its header line, then its
-## refusal's line or its `Found`'s sections.
+## The oracle of the program `text` from `file`, read as kava's modes read
+## it (`EnforcedOnly`, so the claims' sizes are held): its header line, then
+## its refusal's line or its `Found`'s sections.
 oracle_lines : Str, Str -> Str
 oracle_lines = |file, text| {
-	body = match checked_against_read(file, text, found_of(file, text)) {
-		Ok(found) => found_lines(found)
+	body = match KavaProgram.found_of({ file, text, additions: EnforcedOnly }) {
+		Ok(owned) => found_lines(owned.found)
 		Err(refusal) => refusal_line(refusal)
 	}
 	"kava-found 1\n${body}"
 }
 
-## What the ownership rules found, or the first refusal of the steps up to
-## them, read as kava's modes read the program (`EnforcedOnly`, so the
-## claims' sizes are held).
-found_of : Str, Str -> Try(KavaOwnership.Found, Refusal)
-found_of = |file, text| {
-	src = text.to_utf8()
-	tokens = at_step(KavaTokens.spanned_tokens_of(src), Tokens)?
-	reader = at_step(KavaReader.program({ src, tokens, file, contracts: Proved }), Reader)?
-	at_step(KavaRules.claims_measured(reader), Claims)?
-	at_step(KavaRules.ghosts_kept_apart(reader), Ghosts)?
-	tree = at_step(KavaOwnership.tree_of(reader, ExpectsAsCode), Tree)?
-	at_step(KavaOwnershipExpects.expects_read_only(reader), Expects)?
-	bindings = KavaBindings.of(tree)
-	at_step(KavaRules.defaults_held(bindings), Defaults)?
-	at_step(KavaRules.math_held(bindings), Math)?
-	at_step(KavaRules.searches_held(bindings), Searches)?
-	at_step(KavaRules.builtins_kept(bindings), Builtins)?
-	at_step(KavaOwnership.found_in(reader, tree), Found)
-}
-
-## The steps' answer, once KavaProgram.read, as kava's strip and checked
-## modes call it, agrees with it; a disagreement crashes, since the steps
-## would no longer be kava's.
-checked_against_read : Str, Str, Try(KavaOwnership.Found, Refusal) -> Try(KavaOwnership.Found, Refusal)
-checked_against_read = |file, text, stepped| {
-	read = KavaProgram.read({ file, text, claims: Checked, additions: EnforcedOnly })
-	match (stepped, read) {
-		(Ok(found), Ok(program)) => {
-			if found != program.found {
-				crash "FoundLines: ${file}: the steps' Found is not KavaProgram.read's"
-			}
-			stepped
-		}
-		(Ok(_), Err(_)) => stepped
-		(Err(refusal), Ok(_)) => {
-			crash "FoundLines: ${file}: the steps refuse at ${step_word(refusal.step)}, but KavaProgram.read accepts it"
-		}
-		(Err(refusal), Err(fault)) => {
-			if refusal.fault != fault {
-				crash "FoundLines: ${file}: the steps refuse at ${step_word(refusal.step)} with another fault than KavaProgram.read's: ${refusal.fault.why} / ${fault.why}"
-			}
-			stepped
-		}
-	}
-}
-
-## A step's answer, its fault named by the step.
-at_step : Try(a, Lexer.Fault), Step -> Try(a, Refusal)
-at_step = |answer, step| match answer {
-	Ok(value) => Ok(value)
-	Err(fault) => Err({ step, fault })
-}
-
 ## The step's word in the format.
-step_word : Step -> Str
+step_word : KavaProgram.Step -> Str
 step_word = |step| match step {
 	Tokens => "tokens"
 	Reader => "reader"
@@ -150,7 +69,7 @@ step_word = |step| match step {
 	Found => "found"
 }
 
-refusal_line : Refusal -> Str
+refusal_line : KavaProgram.Refusal -> Str
 refusal_line = |{ step, fault }| {
 	if fault.why.contains("\t") or fault.why.contains("\n") {
 		crash "FoundLines: a refusal holds a tab or a line break, which the format can't hold: ${fault.why}"

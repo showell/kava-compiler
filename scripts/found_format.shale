@@ -4,26 +4,36 @@
 -- the gate (scripts/middle_oracles_gate.shale, on every oracle written). A
 -- library: `use("./found_format.shale")`.
 
--- The steps a refusal names, in KavaProgram.read's order.
+-- The steps a refusal names, in KavaProgram.read's order (KavaProgram.found_of's).
 const FOUND_STEPS = {"tokens", "reader", "claims", "ghosts", "tree", "expects", "defaults", "math", "searches", "builtins", "found"}
 
--- Where the printer's own list of steps (FoundLines.roc's `Step` union and
--- its `step_word`) parts from FOUND_STEPS: "" when the union's tags, in
--- order, are FOUND_STEPS' words capitalized, and step_word gives each its
--- word. FOUND_STEPS is the steps' one home; the printer is held to it here
--- and driver/compare_found.ml is given it (gates.shale), so a step added or
--- moved in one place shows in the gates, never as a silent change of kind.
-function printer_step_words_drift(printer_text)
+-- Where the step lists part from FOUND_STEPS: "" when KavaProgram.roc's
+-- `Step` union (its text `program_text`; the union is indented inside
+-- `KavaProgram :: [].{`), in order, is FOUND_STEPS' words capitalized, and
+-- the printer's `step_word` (FoundLines.roc, its text `printer_text`) gives
+-- each its word. FOUND_STEPS is the steps' one home here; the union is
+-- kava's, the words the format's, and driver/compare_found.ml is given
+-- FOUND_STEPS (gates.shale), so a step added or moved in one place shows
+-- in the gates, never as a silent change of kind.
+function step_words_drift(printer_text, program_text)
   local tags = {}
-  local words_given = {}
   local in_union = false
-  local in_word = false
-  for l in lines(printer_text) do
-    if starts_with(l, "Step : [") then in_union = true continue end
+  local unions = 0
+  for l in lines(program_text) do
+    if trim(l) == "Step : [" then
+      in_union = true
+      unions = unions + 1
+      continue
+    end
     if in_union then
       if trim(l) == "]" then in_union = false continue end
       push(tags, re_replace(trim(l), ",$", ""))
     end
+  end
+  if unions ~= 1 then return "KavaProgram.roc has " .. unions .. " `Step : [` unions, not one" end
+  local words_given = {}
+  local in_word = false
+  for l in lines(printer_text) do
     if starts_with(l, "step_word = ") then in_word = true continue end
     if in_word then
       if trim(l) == "}" then in_word = false continue end
@@ -40,7 +50,7 @@ function printer_step_words_drift(printer_text)
     push(want_words, tag .. "=" .. s)
   end
   if join(tags, " ") ~= join(want_tags, " ") then
-    return "FoundLines.roc's Step is " .. join(tags, ", ") .. "; FOUND_STEPS (scripts/found_format.shale) is " .. join(FOUND_STEPS, ", ")
+    return "KavaProgram.roc's Step is " .. join(tags, ", ") .. "; FOUND_STEPS (scripts/found_format.shale) is " .. join(FOUND_STEPS, ", ")
   end
   if join(words_given, " ") ~= join(want_words, " ") then
     return "FoundLines.roc's step_word gives " .. join(words_given, ", ") .. "; FOUND_STEPS wants " .. join(want_words, ", ")
@@ -82,45 +92,4 @@ function found_oracle_step(text, where)
   end
   if at ~= #ls + 1 then fail(bad .. "lines past its take-calls section") end
   return ""
-end
-
--- The calls KavaProgram.read makes up to found_in that the printer leaves
--- out, none of them a step that can refuse there: `search_calls` reads,
--- `is_judged` asks, and `arity_held`'s answer is checked after found_in.
-const READ_CALLS_NOT_STEPS = {"KavaRules.search_calls", "KavaTyping.is_judged", "KavaRules.arity_held"}
-
--- The `Kava*.name(` calls of `text` from the line starting `start` to the
--- first line holding `last`, in order.
-function kava_calls(text, start, last, where)
-  local out = {}
-  local inside = false
-  for l in lines(text) do
-    if not inside and starts_with(trim(l), start) then inside = true end
-    if inside then
-      for m in re_find_all(l, "\\b(Kava[A-Za-z]*\\.[a-z_]+)\\(") do push(out, m.groups[1]) end
-      if contains(l, last) then return out end
-    end
-  end
-  fail(where .. ": no `" .. start .. "` reaching `" .. last .. "`")
-  return nil
-end
-
--- Where the printer's steps (FoundLines.roc's `found_of`) part from
--- KavaProgram.read's calls up to found_in (its text `program_text`), but
--- for READ_CALLS_NOT_STEPS: "" when they are the same calls in the same
--- order. A dropped, added or swapped step shows here, before any program
--- runs; the printer's own check against KavaProgram.read (its header)
--- can't see one whose refusals all fall on programs it reads to the end.
-function printer_steps_drift(printer_text, program_text, where)
-  local read_calls = {}
-  for c in kava_calls(program_text, "read = |", "KavaOwnership.found_in(", where .. " (KavaProgram.read)") do
-    local skipped = false
-    for s in READ_CALLS_NOT_STEPS do
-      if s == c then skipped = true end
-    end
-    if not skipped then push(read_calls, c) end
-  end
-  local steps = kava_calls(printer_text, "found_of = |", "KavaOwnership.found_in(", where .. " (FoundLines.found_of)")
-  if join(steps, " ") == join(read_calls, " ") then return "" end
-  return "the printer's steps are " .. join(steps, ", ") .. "; KavaProgram.read's calls up to found_in are " .. join(read_calls, ", ")
 end

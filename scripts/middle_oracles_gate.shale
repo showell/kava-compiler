@@ -26,21 +26,23 @@
 --   four sections in order, each count its numbered items);
 -- - found printer: oracles/roc/FoundLines.roc is the printer the MANIFEST's
 --   `printer` line names by its git hash, so the `.found` oracles are its
---   output, not an older printer's; and its Step union and step_word are
+--   output, not an older printer's; and KavaProgram.roc's Step union at the
+--   MANIFEST's commit, and the printer's step_word, are
 --   scripts/found_format.shale's FOUND_STEPS, in order (their one home,
---   which gates.shale gives driver/compare_found.ml);
--- - found steps: the printer's steps (FoundLines.roc's `found_of`) are
---   KavaProgram.read's calls up to found_in at the MANIFEST's commit, in
---   order, but for the three that can't refuse there
---   (scripts/found_format.shale); their arguments are not compared;
+--   which gates.shale gives driver/compare_found.ml); with no
+--   roc-js-interpreter checkout, the steps are skipped with a line. The
+--   printer's steps are KavaProgram.found_of, the prefix KavaProgram.read
+--   goes on from, so every Found is read's own;
 -- - found agrees with kava strip: each `.found` refusal, rebuilt as
 --   `kava: <why> (line <n>, column <n>)`, is its program's
 --   `.strip.refusal` byte for byte, and every program kava strips has a
---   Found. What this can't see, the printer checks as it runs (its
---   header): a Found of a program KavaProgram.read accepts is read's own
---   `found`, and a refusal is read's. Neither can check the Found of a
---   program kava refuses after found_in: that one is the printer's steps'
---   alone, a copy of read's (docs/MIDDLE.md, section 3).
+--   Found;
+-- - found extras: each program of EXTRAS (oracles/found-extra, written to
+--   exercise the ownership rules) is its copy under PROGRAMS/found-extra
+--   byte for byte, as many as the MANIFEST's `found-extras`; each Found
+--   there holds at least one item; and each refused one, refused at a U3
+--   step, has its `<name>-near-miss` beside it with a Found, and each near
+--   miss its refused program (docs/MIDDLE.md, section 3).
 --
 -- Then the freshness line, which never fails: whether a watched folder
 -- (the MANIFEST's: kava/roc, js/roc, native/platform, roc-version) or a
@@ -60,6 +62,11 @@ const PRINTER = "oracles/roc/FoundLines.roc"
 -- The steps of a `kava-found 1` refusal that are U3's (the format's steps
 -- are scripts/found_format.shale's FOUND_STEPS).
 const U3_STEPS = {tree = true, expects = true, found = true}
+-- This repository's programs for the ownership rules, and the folder of
+-- PROGRAMS their copies and oracles are in (the refresh's EXTRAS).
+const EXTRAS = "oracles/found-extra"
+const EXTRAS_COPIED = "found-extra"
+const NEAR_MISS = "-near-miss"
 
 -- The MANIFEST's one-value line [name].
 function manifest_value(name)
@@ -224,23 +231,86 @@ function check_found_printer()
   if trim(r.out) ~= line[3] then
     fail(WHO .. ": 3 middle found printer: " .. PRINTER .. " differs from the printer that wrote the .found oracles (" .. MANIFEST .. "'s printer line): run scripts/refresh_middle_oracles.shale")
   end
-  local drift = printer_step_words_drift(read(PRINTER))
-  if drift ~= "" then fail(WHO .. ": 3 middle found printer: " .. drift) end
-  print("ok   3 middle found printer: " .. PRINTER .. " wrote the .found oracles; its Step is FOUND_STEPS, in order")
-  return nil
-end
-
--- The printer's steps are KavaProgram.read's calls up to found_in, at the
--- MANIFEST's commit (found_format.shale's printer_steps_drift).
-function check_found_steps()
   if not exists(SOURCE .. "/roc-version") then
+    print("ok   3 middle found printer: " .. PRINTER .. " wrote the .found oracles")
     print("skip 3 middle found steps: no roc-js-interpreter checkout at " .. SOURCE)
     return nil
   end
   local commit = manifest_value("commit")
-  local drift = printer_steps_drift(read(PRINTER), git_show(SOURCE, commit .. ":kava/roc/KavaProgram.roc"), WHO)
-  if drift ~= "" then fail(WHO .. ": 3 middle found steps: " .. drift) end
-  print("ok   3 middle found steps: " .. PRINTER .. "'s steps are KavaProgram.read's calls up to found_in at " .. sub(commit, 1, 8) .. ", in order")
+  local drift = step_words_drift(read(PRINTER), git_show(SOURCE, commit .. ":kava/roc/KavaProgram.roc"))
+  if drift ~= "" then fail(WHO .. ": 3 middle found printer: " .. drift) end
+  print("ok   3 middle found printer: " .. PRINTER .. " wrote the .found oracles; KavaProgram.Step at " .. sub(commit, 1, 8) .. " and its step_word are FOUND_STEPS, in order")
+  return nil
+end
+
+-- Whether the `kava-found 1` Found `text` holds an item: a section whose
+-- count is not 0.
+function holds_an_item(text)
+  for l in lines(text) do
+    local parts = split(l, "\t")
+    if #parts == 2 and parse_int(parts[2]) ~= nil and parse_int(parts[2]) > 0 then return true end
+  end
+  return false
+end
+
+-- EXTRAS' programs, their copies, their Founds' items, and their pairs;
+-- `steps` is check_counts' answer.
+function check_found_extras(steps)
+  local copied = PROGRAMS .. "/" .. EXTRAS_COPIED
+  local wrong = {}
+  local names = {}
+  for p in sort(glob(EXTRAS .. "/*.kava")) do
+    local name = sub(basename(p), 1, -6)
+    names[name] = true
+    local copy = copied .. "/" .. basename(p)
+    if not exists(copy) then
+      push(wrong, p .. ": no copy at " .. copy)
+    elseif read(copy) ~= read(p) then
+      push(wrong, p .. ": differs from its copy at " .. copy)
+    end
+  end
+  for c in sort(glob(copied .. "/*.kava")) do
+    if not has_key(names, sub(basename(c), 1, -6)) then push(wrong, c .. ": no program of " .. EXTRAS .. " is its source") end
+  end
+  local n = #keys(names)
+  if tostring(n) ~= manifest_value("found-extras") then push(wrong, n .. " programs in " .. EXTRAS .. ", but " .. MANIFEST .. " says " .. manifest_value("found-extras")) end
+  local founds = 0
+  local refused = 0
+  local paired = 0
+  for name in sort(keys(names)) do
+    local f = copied .. "/" .. name .. ".kava.found"
+    if not has_key(steps, f) then
+      push(wrong, f .. ": missing")
+      continue
+    end
+    local step = steps[f]
+    local is_near_miss = ends_with(name, NEAR_MISS)
+    if step == "" then
+      founds = founds + 1
+      if not holds_an_item(read(f)) then push(wrong, f .. ": a Found with no item") end
+    else
+      refused = refused + 1
+      if not has_key(U3_STEPS, step) then push(wrong, f .. ": refused at " .. step .. ", which is not a U3 step") end
+      if not has_key(names, name .. NEAR_MISS) then push(wrong, name .. ": refused, with no " .. name .. NEAR_MISS .. " beside it") end
+    end
+    if is_near_miss then
+      local refusal = sub(name, 1, #name - #NEAR_MISS)
+      local partner = copied .. "/" .. refusal .. ".kava.found"
+      if step ~= "" then push(wrong, f .. ": a near miss refused at " .. step) end
+      if not has_key(steps, partner) then
+        push(wrong, name .. ": a near miss of no program (" .. refusal .. ")")
+      elseif steps[partner] == "" then
+        push(wrong, name .. ": a near miss of " .. refusal .. ", which is not refused")
+      elseif step == "" then
+        paired = paired + 1
+      end
+    end
+  end
+  if #wrong > 0 then
+    for w in take(wrong, 10) do print(w) end
+    fail(WHO .. ": 3 middle found extras: " .. #wrong .. " wrong")
+  end
+  print("ok   3 middle found extras: " .. n .. " programs of " .. EXTRAS .. " as copied, as " .. MANIFEST .. " says; " .. founds .. " Founds, each with an item; " .. refused .. " refused at U3's steps, each beside its near miss (" .. paired .. " pairs)")
   return nil
 end
 
@@ -306,6 +376,6 @@ check_digest()
 check_refusals()
 local steps = check_counts()
 check_found_printer()
-check_found_steps()
 check_found_agrees(steps)
+check_found_extras(steps)
 freshness()

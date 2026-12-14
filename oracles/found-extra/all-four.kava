@@ -1,0 +1,8 @@
+// Every kind of item in one program: a move, appends of both forms, and a take with its call.
+own let s = "a";
+s = s + "b";
+s += "c";
+own const xs = [[1], [2]];
+const row = xs.take(1);
+const t = s;
+console.log(t, row.length);
