@@ -127,6 +127,24 @@ let () =
          this.position.origin = Desugared && x.position = { line = 1; column = 13; offset = 12; origin = Written }
        | _ -> false)
      | _ -> false);
+  (* F6: a node's span, its first token to its last; a Binary's starts at
+     its level's first token, a leading `(` included. *)
+  let expression_of text =
+    match Parser.unresolved_program text with Ok { statements = [ Ast.Expression e ]; _ } -> Some e | _ -> None
+  in
+  check "`(a) + b;`: the Binary spans its `(` to `b`"
+    (match expression_of "(a) + b;" with Some (Binary (Add, _, _, _, span)) -> span = { start_offset = 0; end_offset = 7 } | _ -> false);
+  check "near miss: in `c * (a + b);` the inner Binary starts at `a`, its own level's first token, not at `(`"
+    (match expression_of "c * (a + b);" with
+     | Some (Binary (Multiply, _, Binary (Add, _, _, _, inner), _, outer)) ->
+       inner = { start_offset = 5; end_offset = 10 } && outer = { start_offset = 0; end_offset = 11 }
+     | _ -> false);
+  check "`f(x).y;`: the Member spans the Call and its key"
+    (match expression_of "f(x).y;" with
+     | Some (Member (Call (_, _, _, call), "y", _, member)) -> call = { start_offset = 0; end_offset = 4 } && member = { start_offset = 0; end_offset = 6 }
+     | _ -> false);
+  check "`x++;`: the postfix Update ends past its `++`"
+    (match expression_of "x++;" with Some (Update { span; _ }) -> span = { start_offset = 0; end_offset = 3 } | _ -> false);
   check "a fault's position: the second `A` of `class A {} class A {}`"
     (match Parser.unresolved_program "class A {} class A {}" with
      | Error fault -> fault.position = { line = 1; column = 18; offset = 17; origin = Written }

@@ -64,10 +64,10 @@ let rec add out (code : Ast.expression) =
   | Name (name, _, _) -> text name
   | Array_lit _ -> text "[...]"
   | Object_lit _ -> text "{ ... }"
-  | Unary (operator, value, _) ->
+  | Unary (operator, value, _, _) ->
     text (match operator with Not -> "!" | Negate -> "-" | Plus -> "+" | Type_of -> "typeof " | Bit_not -> "~");
     add_inner out value
-  | Binary (operator, left, right, _) ->
+  | Binary (operator, left, right, _, _) ->
     add_inner out left;
     text (" " ^ operator_spelling operator ^ " ");
     add_inner out right
@@ -92,30 +92,30 @@ let rec add out (code : Ast.expression) =
   | Update { target; step; fixity = Postfix; _ } ->
     add_target out target;
     text (match step with Increment -> "++" | Decrement -> "--")
-  | Member (value, key, _) ->
+  | Member (value, key, _, _) ->
     add_inner out value;
     text ("." ^ key)
-  | Index (value, key, _) ->
+  | Index (value, key, _, _) ->
     add_inner out value;
     text "[";
     add out key;
     text "]"
-  | Call (callee, arguments, _) ->
+  | Call (callee, arguments, _, _) ->
     add_inner out callee;
     add_listed out arguments
   | New (callee, arguments, _) ->
     text "new ";
     add_inner out callee;
     add_listed out arguments
-  | Optional_member (value, key, _) ->
+  | Optional_member (value, key, _, _) ->
     add_inner out value;
     text ("?." ^ key)
-  | Optional_index (value, key, _) ->
+  | Optional_index (value, key, _, _) ->
     add_inner out value;
     text "?.[";
     add out key;
     text "]"
-  | Optional_call (callee, arguments, _) ->
+  | Optional_call (callee, arguments, _, _) ->
     add_inner out callee;
     text "?.";
     add_listed out arguments

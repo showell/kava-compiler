@@ -14,10 +14,11 @@
      operator position is its operator, spelled as this check's own table
      spells it (`+=` for Combine Add, `++` for Increment, ...).
    - F1, origins: as check_origins below says.
+   - F6, node spans: as check_spans below says.
 
    It prints one line, `tree invariants: <inputs> inputs (<faults> parse
    faults), <functions> functions, <operators> operators, <positions>
-   positions hold`, or the first input that breaks a
+   positions, <spans> spans hold`, or the first input that breaks a
    rule, with the rule, and exits 1. *)
 
 let read path = In_channel.with_open_bin path In_channel.input_all
@@ -53,15 +54,15 @@ let rec expression (v : visitor) (e : Ast.expression) =
   | Template (_, parts, _) -> List.iter each parts
   | Array_lit (elements, position) -> at position; List.iter (element v) elements
   | Object_lit parts -> List.iter (function Ast.Field { value; _ } -> each value | Object_spread (source, position) -> at position; each source) parts
-  | Unary (_, operand, position) -> at position; each operand
-  | Binary (_, left, right, position) | Instance_of (left, right, _, position) -> at position; each left; each right
+  | Unary (_, operand, position, _) -> at position; each operand
+  | Binary (_, left, right, position, _) | Instance_of (left, right, _, position) -> at position; each left; each right
   | Logical (_, left, right) -> each left; each right
   | Conditional (test, yes, no) -> each test; each yes; each no
   | Assign { target = written; value; position; operator_position; _ } -> at position; at operator_position; target v written; each value
   | Update { target = written; position; operator_position; _ } -> at position; at operator_position; target v written
-  | Member (receiver, key, position) | Optional_member (receiver, key, position) -> v.on_position (Some key) position; each receiver
-  | Index (receiver, key, position) | Optional_index (receiver, key, position) -> at position; each receiver; each key
-  | Call (callee, arguments, position) | Optional_call (callee, arguments, position) | New (callee, arguments, position) ->
+  | Member (receiver, key, position, _) | Optional_member (receiver, key, position, _) -> v.on_position (Some key) position; each receiver
+  | Index (receiver, key, position, _) | Optional_index (receiver, key, position, _) -> at position; each receiver; each key
+  | Call (callee, arguments, position, _) | Optional_call (callee, arguments, position, _) | New (callee, arguments, position) ->
     at position; each callee; List.iter (element v) arguments
   | Chain inner -> each inner
   | Function definition -> function_shape v definition
@@ -195,12 +196,12 @@ let check_origins (tokens : Lexer.token list) (tree : Ast.program) =
   let on_position name (place : Lexer.source_position) =
     incr checked;
     let token = Hashtbl.find_opt at place.offset in
-    let is_desugared_name = match name with Some n -> String.length n > 0 && (n.[0] = '#' || String.starts_with ~prefix:"\195\190" n) | None -> false in
+    let is_desugared_name : bool = match name with Some n -> String.length n > 0 && (n.[0] = '#' || String.starts_with ~prefix:"\195\190" n) | None -> false in
     match place.origin with
     | Written ->
       Hashtbl.replace written place.offset ();
       (match token with None -> broken "F1: a Written position at %d:%d (byte %d) starts no token" place.line place.column place.offset | Some _ -> ());
-      let is_super_call = token = Some (Lexer.Name "super") && String.starts_with ~prefix:"#construct " (Option.value name ~default:"") in
+      let is_super_call : bool = token = Some (Lexer.Name "super") && String.starts_with ~prefix:"#construct " (Option.value name ~default:"") in
       if is_desugared_name && not is_super_call then
         broken "F1: the desugared name %S has a Written position, %d:%d" (Option.get name) place.line place.column
     | Desugared -> (
@@ -221,11 +222,130 @@ let check_origins (tokens : Lexer.token list) (tree : Ast.program) =
     desugared;
   !checked
 
+(* F6: the spans of the ten nodes a trap may wrap. A Written node's span
+   starts at a token's first byte and ends at a token's end, its own
+   position inside it; the tokens between hold their brackets balanced
+   (`(`, `[`, `{` and a template's head against `)`, `]`, `}` and its
+   tail); a call's or an index's last token is its `)` or `]` (a named
+   function expression's wrapper call, its function's `}`; `new C` of a
+   class, any), a member's
+   its key, a postfix update's its `++` or `--`; and no two spans of the
+   tree cross (each pair is nested or apart), and each holds its direct
+   operands (their spans, or a written name's spelling). A Desugared node's span is
+   its position's token (the class keyword, or `super`) exactly. Gives how
+   many spans were checked. *)
+let check_spans (tokens : Lexer.token list) (tree : Ast.program) =
+  let tokens = Array.of_list tokens in
+  let index_starting = Hashtbl.create 1024 and index_ending = Hashtbl.create 1024 in
+  Array.iteri
+    (fun i (token : Lexer.token) ->
+      Hashtbl.replace index_starting token.position.offset i;
+      Hashtbl.replace index_ending token.end_offset i)
+    tokens;
+  let spans = ref [] in
+  let check what (position : Lexer.source_position) (span : Ast.span) (last : Lexer.token_kind -> bool) =
+    spans := (span.start_offset, span.end_offset, what) :: !spans;
+    let first = Hashtbl.find_opt index_starting span.start_offset and final = Hashtbl.find_opt index_ending span.end_offset in
+    match (first, final) with
+    | None, _ -> broken "F6: %s at %d:%d starts at byte %d, which starts no token" what position.line position.column span.start_offset
+    | _, None -> broken "F6: %s at %d:%d ends at byte %d, which ends no token" what position.line position.column span.end_offset
+    | Some first, Some final -> (
+      match position.origin with
+      | Desugared ->
+        if first <> final || tokens.(first).position.offset <> position.offset then
+          broken "F6: the desugared %s at %d:%d spans bytes %d to %d, not its token's" what position.line position.column span.start_offset span.end_offset
+      | Written ->
+        if not (span.start_offset <= position.offset && position.offset < span.end_offset) then
+          broken "F6: %s at %d:%d (byte %d) lies outside its span, bytes %d to %d" what position.line position.column position.offset span.start_offset span.end_offset;
+        if not (last tokens.(final).kind) then broken "F6: %s at %d:%d ends at a token it can't end at" what position.line position.column;
+        let depth = ref 0 in
+        for i = first to final do
+          (match tokens.(i).kind with
+           | Punct ("(" | "[" | "{") | Template_head _ -> incr depth
+           | Punct (")" | "]" | "}") | Template_tail _ -> decr depth
+           | _ -> ());
+          if !depth < 0 then broken "F6: %s at %d:%d closes a bracket it never opened, at byte %d" what position.line position.column tokens.(i).position.offset
+        done;
+        if !depth <> 0 then broken "F6: %s at %d:%d leaves %d brackets open" what position.line position.column !depth)
+  in
+  (* A direct operand's bytes, where they are known: a spanned node's span,
+     or a written name's spelling. *)
+  let extent (e : Ast.expression) =
+    match e with
+    | Binary (_, _, _, _, span) | Unary (_, _, _, span) | Assign { span; _ } | Update { span; _ }
+    | Call (_, _, _, span) | Optional_call (_, _, _, span) | Index (_, _, _, span) | Optional_index (_, _, _, span)
+    | Member (_, _, _, span) | Optional_member (_, _, _, span) ->
+      Some (span.start_offset, span.end_offset)
+    | Name (name, _, position)
+      when position.origin = Written
+           && (match Hashtbl.find_opt index_starting position.offset with Some i -> tokens.(i).kind = Name name | None -> false) ->
+      Some (position.offset, position.offset + String.length name)
+    | _ -> None
+  in
+  let holds what (position : Lexer.source_position) (span : Ast.span) operands =
+    if position.origin = Written then
+      List.iter
+        (fun operand ->
+          match extent operand with
+          | Some (start, stop) when start < span.start_offset || stop > span.end_offset ->
+            broken "F6: %s at %d:%d spans bytes %d to %d, but an operand spans %d to %d" what position.line position.column span.start_offset span.end_offset start stop
+          | _ -> ())
+        operands
+  in
+  let arguments elements = Long_lists.map (fun (element : Ast.element) -> match element with Single e | Spread (e, _) -> e) elements in
+  let on_operands (e : Ast.expression) =
+    match e with
+    | Binary (_, left, right, position, span) -> holds "a Binary" position span [ left; right ]
+    | Unary (_, operand, position, span) -> holds "a Unary" position span [ operand ]
+    | Assign { value; position; span; _ } -> holds "an Assign" position span [ value ]
+    | Call (callee, given, position, span) | Optional_call (callee, given, position, span) -> holds "a Call" position span (callee :: arguments given)
+    | Index (receiver, key, position, span) | Optional_index (receiver, key, position, span) -> holds "an Index" position span [ receiver; key ]
+    | Member (receiver, _, position, span) | Optional_member (receiver, _, position, span) -> holds "a Member" position span [ receiver ]
+    | _ -> ()
+  in
+  let any _ = true in
+  let closes text (kind : Lexer.token_kind) = kind = Punct text in
+  let named key (kind : Lexer.token_kind) = kind = Name key in
+  let on_expression (e : Ast.expression) =
+    on_operands e;
+    match e with
+    | Binary (_, _, _, position, span) -> check "a Binary" position span any
+    | Unary (_, _, position, span) -> check "a Unary" position span any
+    | Assign { position; span; _ } -> check "an Assign" position span any
+    | Update { fixity = Prefix; position; span; _ } -> check "an Update" position span any
+    | Update { fixity = Postfix; position; span; _ } -> check "an Update" position span (fun kind -> kind = Punct "++" || kind = Punct "--")
+    (* A named function expression's wrapper ends at the function's `}`. *)
+    | Call (Function _, [], position, span) -> check "a named function's wrapper" position span (closes "}")
+    (* `new C` of a class is a Call at `new`, its `()` optional. *)
+    | Call (_, _, position, span) when (match Hashtbl.find_opt index_starting position.offset with Some i -> tokens.(i).kind = Name "new" | None -> false) ->
+      check "a class's `new`" position span any
+    | Call (_, _, position, span) | Optional_call (_, _, position, span) -> check "a Call" position span (closes ")")
+    | Index (_, _, position, span) | Optional_index (_, _, position, span) -> check "an Index" position span (closes "]")
+    | Member (_, key, position, span) | Optional_member (_, key, position, span) -> check "a Member" position span (named key)
+    | _ -> ()
+  in
+  block { on_expression; on_function_start = (fun () -> ()); on_function = (fun _ -> ()); on_position = (fun _ _ -> ()); on_parameter = ignore } tree;
+  (* No two cross: by start, the longer first, each must lie inside every
+     span still open at its start. *)
+  let sorted = List.sort (fun (s1, e1, _) (s2, e2, _) -> if s1 <> s2 then compare s1 s2 else compare e2 e1) !spans in
+  let _ =
+    List.fold_left
+      (fun open_spans (start, stop, what) ->
+        let open_spans = List.filter (fun (_, open_stop) -> open_stop > start) open_spans in
+        (match open_spans with
+         | (open_start, open_stop) :: _ when stop > open_stop ->
+           broken "F6: %s spanning bytes %d to %d crosses a span of bytes %d to %d" what start stop open_start open_stop
+         | _ -> ());
+        (start, stop) :: open_spans)
+      [] sorted
+  in
+  List.length sorted
+
 let () =
   match Array.to_list Sys.argv with
   | _ :: (_ :: _ as folders) ->
     let all = List.concat_map Oracle_compare.inputs folders in
-    let positions = ref 0 in
+    let positions = ref 0 and spans = ref 0 in
     let inputs, faults, functions, operators =
       List.fold_left
         (fun (inputs, faults, functions, operators) path ->
@@ -234,9 +354,10 @@ let () =
           | Error _, _ -> (inputs + 1, faults + 1, functions, operators)
           | Ok _, Error _ -> (Printf.printf "tree invariants: %s parses, but its tokens fault\n" path; exit 1)
           | Ok tree, Ok tokens -> (
-            match (check_function_numbers tree, check_operator_positions tokens tree, check_origins tokens tree) with
-            | held, operators_held, positions_held ->
+            match (check_function_numbers tree, check_operator_positions tokens tree, check_origins tokens tree, check_spans tokens tree) with
+            | held, operators_held, positions_held, spans_held ->
               positions := !positions + positions_held;
+              spans := !spans + spans_held;
               (inputs + 1, faults, functions + held, operators + operators_held)
             | exception Broken why ->
               Printf.printf "tree invariants: %d inputs held; %s breaks one: %s\n" inputs path why;
@@ -244,9 +365,9 @@ let () =
         (0, 0, 0, 0) all
     in
     if inputs = 0 then (print_endline "tree invariants: no inputs"; exit 1);
-    if functions = 0 || operators = 0 || !positions = 0 then
-      (Printf.printf "tree invariants: %d inputs, %d functions, %d operators, %d positions: a rule checked nothing\n" inputs functions operators !positions; exit 1);
-    Printf.printf "tree invariants: %d inputs (%d parse faults), %d functions, %d operators, %d positions hold\n" inputs faults functions operators !positions
+    if functions = 0 || operators = 0 || !positions = 0 || !spans = 0 then
+      (Printf.printf "tree invariants: %d inputs, %d functions, %d operators, %d positions, %d spans: a rule checked nothing\n" inputs functions operators !positions !spans; exit 1);
+    Printf.printf "tree invariants: %d inputs (%d parse faults), %d functions, %d operators, %d positions, %d spans hold\n" inputs faults functions operators !positions !spans
   | _ ->
     prerr_endline "usage: check_tree_invariants.exe <folder>...";
     exit 2

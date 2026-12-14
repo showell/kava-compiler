@@ -27,11 +27,19 @@ type step = Increment | Decrement
 
 type unary_operator = Not | Negate | Plus | Type_of | Bit_not
 
+(* The bytes a node spans (docs/MIDDLE_TYPES.md, F6): its first token's
+   offset, and the offset past its last token. Only the ten nodes a trap
+   may wrap carry one: Binary, Unary, Assign, Update, Call, Index, Member
+   and the three optional forms. A Binary starts where its left operand's
+   level began, a leading `(` included; a node the class desugaring builds
+   takes its class keyword's span (or a `super.m` member, its `super`'s). *)
+type span = { start_offset : int; end_offset : int }
+
 (* An Assign's and an Update's [position] is the node's own: an Assign's
    and a postfix Update's at its target's first token, a prefix Update's at
    its operator. [operator_position] is its operator's (docs/MIDDLE_TYPES.md, F3),
    so for a prefix Update the two are equal. *)
-type expression = Number of float * Lexer.spelling | Text of string | Template of string list * expression list * Lexer.source_position list | Boolean of bool | Null | Undefined | Name of string * slot * Lexer.source_position | Array_lit of element list * Lexer.source_position | Object_lit of object_part list | Unary of unary_operator * expression * Lexer.source_position | Binary of binary_operator * expression * expression * Lexer.source_position | Logical of logical_operator * expression * expression | Conditional of expression * expression * expression | Assign of { target : target; operator : assignment_operator; value : expression; position : Lexer.source_position; operator_position : Lexer.source_position } | Update of { target : target; step : step; fixity : fixity; position : Lexer.source_position; operator_position : Lexer.source_position } | Member of expression * string * Lexer.source_position | Index of expression * expression * Lexer.source_position | Call of expression * element list * Lexer.source_position | Optional_member of expression * string * Lexer.source_position | Optional_index of expression * expression * Lexer.source_position | Optional_call of expression * element list * Lexer.source_position | Chain of expression | Function of function_definition | Destructure of pattern * expression * Lexer.source_position | New of expression * element list * Lexer.source_position | Instance of string list * expression | Instance_of of expression * expression * string * Lexer.source_position
+type expression = Number of float * Lexer.spelling | Text of string | Template of string list * expression list * Lexer.source_position list | Boolean of bool | Null | Undefined | Name of string * slot * Lexer.source_position | Array_lit of element list * Lexer.source_position | Object_lit of object_part list | Unary of unary_operator * expression * Lexer.source_position * span | Binary of binary_operator * expression * expression * Lexer.source_position * span | Logical of logical_operator * expression * expression | Conditional of expression * expression * expression | Assign of { target : target; operator : assignment_operator; value : expression; position : Lexer.source_position; operator_position : Lexer.source_position; span : span } | Update of { target : target; step : step; fixity : fixity; position : Lexer.source_position; operator_position : Lexer.source_position; span : span } | Member of expression * string * Lexer.source_position * span | Index of expression * expression * Lexer.source_position * span | Call of expression * element list * Lexer.source_position * span | Optional_member of expression * string * Lexer.source_position * span | Optional_index of expression * expression * Lexer.source_position * span | Optional_call of expression * element list * Lexer.source_position * span | Chain of expression | Function of function_definition | Destructure of pattern * expression * Lexer.source_position | New of expression * element list * Lexer.source_position | Instance of string list * expression | Instance_of of expression * expression * string * Lexer.source_position
 
 and element = Single of expression | Spread of expression * Lexer.source_position
 

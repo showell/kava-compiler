@@ -79,6 +79,10 @@ val is_word : state -> string -> bool
 
 val current_position : state -> Lexer.source_position
 
+(* The offset past the last token consumed: the token before the current
+   one's end_offset, or 0 at the first token (docs/MIDDLE_TYPES.md, F6). *)
+val consumed_end : state -> int
+
 (* A fault at the current token. *)
 val fault_here : state -> string -> Lexer.fault
 

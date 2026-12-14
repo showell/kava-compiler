@@ -125,6 +125,8 @@ let is_word parser text : bool = (current_token parser).kind = Name text
 
 let current_position parser = (current_token parser).position
 
+let consumed_end (parser : state) = if parser.token_index = 0 then 0 else parser.tokens.(parser.token_index - 1).end_offset
+
 let fault_here parser why : Lexer.fault = { why; position = (current_token parser).position }
 
 let fault_at site why : Lexer.fault = { why; position = site }

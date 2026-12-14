@@ -75,15 +75,20 @@ let assignment_operator (kind : Lexer.token_kind) : Ast.assignment_operator opti
   | Punct "??=" -> Some (Logically Nullish)
   | _ -> None
 
+(* The bytes from [first]'s current token to the last token consumed
+   before [after] (F6). *)
+let node_span (first : state) (after : state) : Ast.span = { start_offset = (current_position first).offset; end_offset = consumed_end after }
+
 (* One left-associative level of binary operators: [operand] parses each
-   side, and [operators] are the level's spellings. *)
+   side, and [operators] are the level's spellings. Each Binary spans from
+   the level's first token. *)
 let binary_level parser (operators : operator_spelling list) operand : Ast.expression * state =
   let rec more built state =
     let current = current_token state in
     match List.find_opt (fun spelled -> current.kind = Punct spelled.punct) operators with
     | Some spelled ->
       let right, after = operand (next_state state) in
-      more (Ast.Binary (spelled.operator, built, right, current.position)) after
+      more (Ast.Binary (spelled.operator, built, right, current.position, node_span parser after)) after
     | None -> (built, state)
   in
   let first, after = operand parser in
@@ -94,7 +99,7 @@ let binary_level parser (operators : operator_spelling list) operand : Ast.expre
    decimal point or an exponent is refused, so a whole power is always
    spelled as an integer. *)
 let check_power_operand ~start ~operand =
-  let is_literal : bool = match (operand : Ast.expression) with Number _ | Unary (Negate, Number _, _) -> true | _ -> false in
+  let is_literal : bool = match (operand : Ast.expression) with Number _ | Unary (Negate, Number _, _, _) -> true | _ -> false in
   let rec past_signs state = if is_punct state "(" || is_punct state "-" then past_signs (next_state state) else state in
   let state = past_signs start in
   match (current_token state).kind with
@@ -108,8 +113,8 @@ let assignment_target (tree : Ast.expression) position : Ast.target =
   let refuse why = raise (Fault (fault_at position why)) in
   match tree with
   | Name (text, slot, name_position) -> To_name (text, slot, name_position)
-  | Member (receiver, key, _) -> To_member (receiver, key)
-  | Index (receiver, key, _) -> To_index (receiver, key)
+  | Member (receiver, key, _, _) -> To_member (receiver, key)
+  | Index (receiver, key, _, _) -> To_index (receiver, key)
   | Array_lit _ | Object_lit _ -> refuse "unsupported: destructuring"
   | Chain _ -> refuse "SyntaxError: Invalid left-hand side in assignment"
   | _ -> refuse "this can't be assigned to"
@@ -191,12 +196,13 @@ let super_method parser ~(code : Class_desugaring.class_code) ~(parent : Class_d
   let method_name, after = or_fault (property_name (next_state (next_state parser))) in
   if List.mem method_name parent.methods then
     let named = { code with supers = Long_lists.append code.supers [ method_name ] } in
-    (Class_desugaring.super_member ~parent_name:parent.name ~method_name ~position:site, { after with receiver = In_method named })
+    let span : Ast.span = { start_offset = site.offset; end_offset = (current_token parser).end_offset } in
+    (Class_desugaring.super_member ~parent_name:parent.name ~method_name ~position:site ~span, { after with receiver = In_method named })
   else class_refusal_here parser (Super_method_unknown method_name)
 
 (* A member read: a class's static method by its desugared name, any other
    as a member. *)
-let member_read parser ~receiver ~key ~position : Ast.expression =
+let member_read parser ~receiver ~key ~position ~span : Ast.expression =
   let static_name =
     match receiver with
     | Ast.Name (class_name, _, _) when is_class_name parser class_name -> (
@@ -205,7 +211,7 @@ let member_read parser ~receiver ~key ~position : Ast.expression =
       | _ -> None)
     | _ -> None
   in
-  match static_name with Some name -> Ast.Name (name, Unresolved, position) | None -> Ast.Member (receiver, key, position)
+  match static_name with Some name -> Ast.Name (name, Unresolved, position) | None -> Ast.Member (receiver, key, position, span)
 
 (* `break` or `continue`, with its label if one follows on the same line. *)
 let jump parser jumping : Ast.statement * state =
@@ -327,7 +333,8 @@ and class_declaration parser : Ast.statement * state =
   let parent, after_heading = class_parent (next_state named) in
   let opened = or_fault (expect_punct after_heading "{") in
   let body, after_body = class_body opened parent in
-  let desugared = Class_desugaring.class_desugared ~name ~parent ~body ~position:site ~next_number:after_body.next_number in
+  let keyword_span : Ast.span = { start_offset = site.offset; end_offset = (current_token parser).end_offset } in
+  let desugared = Class_desugaring.class_desugared ~name ~parent ~body ~position:site ~span:keyword_span ~next_number:after_body.next_number in
   (* A name is declared once: declared_class_names refused a repeat before
      the parse began, so a class already here is a broken invariant, never
      a later class quietly replacing the first. *)
@@ -446,7 +453,7 @@ and assignment_form parser : Ast.expression * state =
       let target = target_here after_left ~tree:left ~position:site in
       let value, after = assignment (next_state after_left) in
       let value = match target with To_name (text, _, _) -> with_name_given value text | To_member _ | To_index _ -> value in
-      (Ast.Assign { target; operator; value; position = site; operator_position = operator_token.position }, after)
+      (Ast.Assign { target; operator; value; position = site; operator_position = operator_token.position; span = node_span parser after }, after)
 
 (* `x => body` or `(parameters) => body`, the body a block or an expression. *)
 and arrow parser : Ast.expression * state =
@@ -547,7 +554,7 @@ and exponent parser : Ast.expression * state =
     let power, after = nested raised exponent in
     check_power_operand ~start:parser ~operand:base;
     check_power_operand ~start:raised ~operand:power;
-    (Ast.Binary (Power, base, power, site), after)
+    (Ast.Binary (Power, base, power, site, node_span parser after), after)
   end
   else (base, after_base)
 
@@ -567,11 +574,11 @@ and unary parser : Ast.expression * state =
   match prefix with
   | Some (Operator operator) ->
     let operand, after = nested (next_state parser) unary in
-    (Ast.Unary (operator, operand, site), after)
+    (Ast.Unary (operator, operand, site, node_span parser after), after)
   | Some (Prefixed step) ->
     let operand, after = nested (next_state parser) unary in
     let target = target_here after ~tree:operand ~position:site in
-    (Ast.Update { target; step; fixity = Prefix; position = site; operator_position = site }, after)
+    (Ast.Update { target; step; fixity = Prefix; position = site; operator_position = site; span = node_span parser after }, after)
   | None -> postfix parser
 
 (* A postfix `++` or `--`, on the same line as its operand. *)
@@ -588,7 +595,7 @@ and postfix parser : Ast.expression * state =
   match step with
   | Some step ->
     let target = target_here after ~tree ~position:site in
-    (Ast.Update { target; step; fixity = Postfix; position = site; operator_position = current.position }, next_state after)
+    (Ast.Update { target; step; fixity = Postfix; position = site; operator_position = current.position; span = node_span parser (next_state after) }, next_state after)
   | None -> (tree, after)
 
 (* A primary and its members, indexes and calls, left to right; a `?.`
@@ -600,26 +607,26 @@ and call_or_member parser : Ast.expression * state =
     match current.kind with
     | Punct "." ->
       let key, after = or_fault (property_name (next_state state)) in
-      more (member_read state ~receiver:built ~key ~position:site) after ~optional
+      more (member_read state ~receiver:built ~key ~position:site ~span:(node_span parser after)) after ~optional
     | Punct "?." -> (
       let onward = next_state state in
       match (current_token onward).kind with
-      | Name text -> more (Ast.Optional_member (built, text, site)) (next_state onward) ~optional:true
+      | Name text -> more (Ast.Optional_member (built, text, site, node_span parser (next_state onward))) (next_state onward) ~optional:true
       | Punct "[" ->
         let key, after_key = expression (next_state onward) in
         let closed = or_fault (expect_punct after_key "]") in
-        more (Ast.Optional_index (built, key, site)) closed ~optional:true
+        more (Ast.Optional_index (built, key, site, node_span parser closed)) closed ~optional:true
       | Punct "(" ->
         let given, after = arguments onward in
-        more (Ast.Optional_call (built, given, site)) after ~optional:true
+        more (Ast.Optional_call (built, given, site, node_span parser after)) after ~optional:true
       | other -> refuse_here onward ("expected a property's name, `[` or `(` after `?.`, found " ^ token_text other))
     | Punct "[" ->
       let key, after_key = expression (next_state state) in
       let closed = or_fault (expect_punct after_key "]") in
-      more (Ast.Index (built, key, site)) closed ~optional
+      more (Ast.Index (built, key, site, node_span parser closed)) closed ~optional
     | Punct "(" ->
       let given, after = arguments state in
-      more (Ast.Call (built, given, site)) after ~optional
+      more (Ast.Call (built, given, site, node_span parser after)) after ~optional
     | Template_whole _ | Template_head _ -> refuse_here state "unsupported: tagged templates"
     | _ -> ((if optional then Ast.Chain built else built), state)
   in
@@ -672,7 +679,7 @@ and primary parser : Ast.expression * state =
     let callee, after_callee = nested after new_callee in
     let given, after_given = if is_punct after_callee "(" then arguments after_callee else ([], after_callee) in
     match callee with
-    | Ast.Name (name, _, _) when is_class_name after_callee name -> (Ast.Call (callee, given, site), after_given)
+    | Ast.Name (name, _, _) when is_class_name after_callee name -> (Ast.Call (callee, given, site, node_span parser after_given), after_given)
     | _ -> (Ast.New (callee, given, site), after_given))
   | Name "function" -> function_expression after site
   | Name text -> if is_reserved text then refuse_here parser ("`" ^ text ^ "` can't start an expression") else (Ast.Name (text, Unresolved, site), after)
@@ -717,7 +724,7 @@ and function_expression parser site : Ast.expression * state =
         statements = [ Ast.Declare (Self_name, [ self ]); Ast.Return (Ast.Name (name, Unresolved, site)) ];
         captures = true; form = Ordinary; position = site; number = after.next_number }
     in
-    (Ast.Call (Ast.Function wrapper, [], site), { after with functions = after.functions + 1; next_number = after.next_number + 1 })
+    (Ast.Call (Ast.Function wrapper, [], site, { start_offset = site.offset; end_offset = consumed_end after }), { after with functions = after.functions + 1; next_number = after.next_number + 1 })
 
 (* The name after `function`, if one is there, and the state after it; a
    generator (`function*`) is refused. The one home of both checks, for
@@ -747,11 +754,11 @@ and new_callee parser : Ast.expression * state =
     match current.kind with
     | Punct "." ->
       let key, after = or_fault (property_name (next_state state)) in
-      more (Ast.Member (built, key, site)) after
+      more (Ast.Member (built, key, site, node_span parser after)) after
     | Punct "[" ->
       let key, after_key = expression (next_state state) in
       let closed = or_fault (expect_punct after_key "]") in
-      more (Ast.Index (built, key, site)) closed
+      more (Ast.Index (built, key, site, node_span parser closed)) closed
     | _ -> (built, state)
   in
   let first, after = primary parser in
@@ -833,7 +840,7 @@ and super_call parser (parent : Class_desugaring.parsed_class) : Ast.expression 
   else
     let this = Ast.Name ("this", Unresolved, site) in
     let construct = Ast.Name (Class_desugaring.constructor_name parent.name, Unresolved, site) in
-    (Ast.Call (construct, Ast.Single this :: given, site), { after with receiver = Constructing { made with super_called = true } })
+    (Ast.Call (construct, Ast.Single this :: given, site, node_span parser after), { after with receiver = Constructing { made with super_called = true } })
 
 (* A template literal after its head: each `${expression}` and the text
    after it, to the tail. *)

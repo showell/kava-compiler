@@ -78,7 +78,7 @@ val constructor_refusal : definition:Ast.function_definition -> made:class_code 
 
 (* `super.method`, in a method of a class whose parent is named
    [parent_name], as the tree reads it: `this` at the method's super key. *)
-val super_member : parent_name:string -> method_name:string -> position:Lexer.source_position -> Ast.expression
+val super_member : parent_name:string -> method_name:string -> position:Lexer.source_position -> span:Ast.span -> Ast.expression
 
 (* A class declaration as plain functions. *)
-val class_desugared : name:string -> parent:parent -> body:class_body -> position:Lexer.source_position -> next_number:Ast.function_number -> class_desugared
+val class_desugared : name:string -> parent:parent -> body:class_body -> position:Lexer.source_position -> span:Ast.span -> next_number:Ast.function_number -> class_desugared

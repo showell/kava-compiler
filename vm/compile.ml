@@ -387,23 +387,23 @@ let rec is_pure (expression : Ast.expression) : bool =
 (match part with
 | Ast.Field (p) -> ((is_pure ((p : Ast.property).value)))
 | Ast.Object_spread (spread, _) -> ((is_pure (spread))))) parts))
-| Ast.Unary (_, left, _) -> ((is_pure (left)))
-| Ast.Binary (_, left, right, _) -> ((((is_pure (left))) && ((is_pure (right)))))
+| Ast.Unary (_, left, _, _) -> ((is_pure (left)))
+| Ast.Binary (_, left, right, _, _) -> ((((is_pure (left))) && ((is_pure (right)))))
 | Ast.Logical (_, left, right) -> ((((is_pure (left))) && ((is_pure (right)))))
 | Ast.Conditional (test, yes, no) -> ((((is_pure (test))) && ((((is_pure (yes))) && ((is_pure (no)))))))
-| Ast.Member (left, _, _) -> ((is_pure (left)))
-| Ast.Index (left, right, _) -> ((((is_pure (left))) && ((is_pure (right)))))
+| Ast.Member (left, _, _, _) -> ((is_pure (left)))
+| Ast.Index (left, right, _, _) -> ((((is_pure (left))) && ((is_pure (right)))))
 | Ast.Assign _ -> (false)
 | Ast.Update _ -> (false)
-| Ast.Call (_, _, _) -> (false)
+| Ast.Call (_, _, _, _) -> (false)
 | Ast.Function (_) -> (false)
 | Ast.Destructure (_, _, _) -> (false)
 | Ast.New (_, _, _) -> (false)
 | Ast.Instance (_, _) -> (false)
 | Ast.Instance_of (_, _, _, _) -> (false)
-| Ast.Optional_member (left, _, _) -> ((is_pure (left)))
-| Ast.Optional_index (left, right, _) -> ((((is_pure (left))) && ((is_pure (right)))))
-| Ast.Optional_call (_, _, _) -> (false)
+| Ast.Optional_member (left, _, _, _) -> ((is_pure (left)))
+| Ast.Optional_index (left, right, _, _) -> ((((is_pure (left))) && ((is_pure (right)))))
+| Ast.Optional_call (_, _, _, _) -> (false)
 | Ast.Chain (chain) -> ((is_pure (chain))))
 
 and is_pure_element (element : Ast.element) : bool =
@@ -504,7 +504,7 @@ end)
 
 let is_optional_link (tree : Ast.expression) : bool =
 (match tree with
-| (Ast.Optional_member (_, _, _) | Ast.Optional_index (_, _, _) | Ast.Optional_call (_, _, _)) -> (true)
+| (Ast.Optional_member (_, _, _, _) | Ast.Optional_index (_, _, _, _) | Ast.Optional_call (_, _, _, _)) -> (true)
 | _ -> (false))
 
 let short_if_optional (tree : Ast.expression) : Emitted_ops.t =
@@ -783,14 +783,14 @@ end))
 end) parts;
 (compiled (!state') (!ops'))
 end)
-| Ast.Unary (Ast.Type_of, operand, site) when (is_undeclared_outside_node (state) (operand)) -> ((compiled (state) ((ops_of ((Rlist.of_list [ Bytecode.Push_undefined; Bytecode.Unary (Ast.Type_of, site) ]))))))
-| Ast.Unary (operator, operand, site) -> (begin
+| Ast.Unary (Ast.Type_of, operand, site, _) when (is_undeclared_outside_node (state) (operand)) -> ((compiled (state) ((ops_of ((Rlist.of_list [ Bytecode.Push_undefined; Bytecode.Unary (Ast.Type_of, site) ]))))))
+| Ast.Unary (operator, operand, site, _) -> (begin
 
 (* port-suspect 1 keyword-rename: done is an OCaml keyword (Roc line 1239) *)
 let done_ = (expression_compiled (state) (operand)) in
 (compiled ((done_ : compiled).state) ((Emitted_ops.append ((done_ : compiled).ops) (Do (Bytecode.Unary (operator, site))))))
 end)
-| Ast.Binary (operator, left, right, site) -> (begin
+| Ast.Binary (operator, left, right, site, _) -> (begin
 let first = (expression_compiled (state) (left)) in
 let second = (expression_compiled ((first : compiled).state) (right)) in
 (compiled ((second : compiled).state) ((Emitted_ops.append ((Emitted_ops.concat ((first : compiled).ops) ((second : compiled).ops))) (Do (Bytecode.Binary (operator, site))))))
@@ -817,7 +817,7 @@ let update = ({ delta = (match step with
 end)
 | Ast.Member (
 (* port-suspect 1 keyword-rename: object is an OCaml keyword (Roc line 1279) *)
-object_, key, site) -> (begin
+object_, key, site, _) -> (begin
 
 (* port-suspect 1 keyword-rename: done is an OCaml keyword (Roc line 1280) *)
 let done_ = (expression_compiled (state) (object_)) in
@@ -825,12 +825,12 @@ let done_ = (expression_compiled (state) (object_)) in
 end)
 | Ast.Index (
 (* port-suspect 1 keyword-rename: object is an OCaml keyword (Roc line 1283) *)
-object_, key, site) -> (begin
+object_, key, site, _) -> (begin
 let first = (expression_compiled (state) (object_)) in
 let second = (expression_compiled ((first : compiled).state) (key)) in
 (compiled ((second : compiled).state) ((Emitted_ops.append ((Emitted_ops.concat ((first : compiled).ops) ((second : compiled).ops))) (Do (Bytecode.Get_index (site))))))
 end)
-| Ast.Call (callee, arguments, site) -> ((call_compiled (state) (({ callee = callee; arguments = arguments; at = site } : call_compiled_argument))))
+| Ast.Call (callee, arguments, site, _) -> ((call_compiled (state) (({ callee = callee; arguments = arguments; at = site } : call_compiled_argument))))
 | Ast.Function (definition) -> (begin
 let made = (function_made (state) (definition)) in
 (compiled ((made : function_made_result).state) ((Emitted_ops.of_list [ Do ((made).op) ])))
@@ -864,7 +864,7 @@ let done_ = (link_compiled (state) (chain)) in
    is finished. *)
 (compiled ((done_ : compiled).state) ((Emitted_ops.resolved_chain ((done_ : compiled).ops))))
 end)
-| (Ast.Optional_member (_, _, _) | Ast.Optional_index (_, _, _) | Ast.Optional_call (_, _, _)) -> ((Crash.crash "Compile.expression_compiled: Parser.call_or_member puts an optional link inside a Chain"))
+| (Ast.Optional_member (_, _, _, _) | Ast.Optional_index (_, _, _, _) | Ast.Optional_call (_, _, _, _)) -> ((Crash.crash "Compile.expression_compiled: Parser.call_or_member puts an optional link inside a Chain"))
 | Ast.Destructure (pattern, value, site) -> (begin
 let made = (expression_compiled (state) (value)) in
 let bound = (pattern_bound ((made : compiled).state) (pattern) (({ how = Assigning; origin = Value_rules.Written (value); at = site } : pattern_binding))) in
@@ -937,7 +937,7 @@ let spreads = (List.exists is_spread arguments) in
 (match callee with
 | Ast.Member (
 (* port-suspect 1 keyword-rename: object is an OCaml keyword (Roc line 1633) *)
-object_, name, _) -> (begin
+object_, name, _, _) -> (begin
 let holder = (expression_compiled (state) (object_)) in
 let given = (if spreads then (begin
 (elements_array ((holder : compiled).state) (arguments))
@@ -955,7 +955,7 @@ end)) in
 end)
 | Ast.Index (
 (* port-suspect 1 keyword-rename: object is an OCaml keyword (Roc line 1651) *)
-object_, key, key_at) when (not (spreads)) -> (begin
+object_, key, key_at, _) when (not (spreads)) -> (begin
 let holder = (expression_compiled (state) (object_)) in
 let keyed = (expression_compiled ((holder : compiled).state) (key)) in
 let given = (singles ((keyed : compiled).state) (arguments)) in
@@ -967,14 +967,15 @@ end)
 | [Ast.Single (receiver); target; 
 (* port-suspect 1 bare-preposition-name: from is a preposition alone (Roc line 1668) *)
 from] -> (begin
-let searched = ({ callee = Ast.Member (receiver, "indexOf", name_at); arguments = [ target; from ]; at = at } : call_compiled_argument) in
+(* The Member made here spans the `indexOfFrom` name it stands for. *)
+let searched = ({ callee = Ast.Member (receiver, "indexOf", name_at, { start_offset = name_at.offset; end_offset = name_at.offset + String.length "indexOfFrom" }); arguments = [ target; from ]; at = at } : call_compiled_argument) in
 (call_compiled (state) (searched))
 end)
 | _ -> (begin
 let taken = "`indexOfFrom` takes exactly three arguments" in
 (raise (Fault (Unsupported (("unsupported: " ^ (taken) ^ ((Value_rules.line_note (at))))))))
 end)))
-| Ast.Index (_, _, _) -> (begin
+| Ast.Index (_, _, _, _) -> (begin
 let refused = "unsupported: a call by a computed key with a spread" in
 (raise (Fault (Unsupported (((refused) ^ ((Value_rules.line_note (at))))))))
 end)
@@ -1059,22 +1060,22 @@ and link_compiled (state : state) (tree : Ast.expression) : compiled =
 (match tree with
 | (Ast.Member (
 (* port-suspect 1 keyword-rename: object is an OCaml keyword (Roc line 1710) *)
-object_, key, site) | Ast.Optional_member (
+object_, key, site, _) | Ast.Optional_member (
 (* port-suspect 1 keyword-rename: object is an OCaml keyword (Roc line 1710) *)
-object_, key, site)) -> (begin
+object_, key, site, _)) -> (begin
 let holder = (link_compiled (state) (object_)) in
 (compiled ((holder : compiled).state) ((Emitted_ops.append ((Emitted_ops.concat ((holder : compiled).ops) ((short_if_optional (tree))))) (Do (Bytecode.Get_property (key, site))))))
 end)
 | (Ast.Index (
 (* port-suspect 1 keyword-rename: object is an OCaml keyword (Roc line 1714) *)
-object_, key, site) | Ast.Optional_index (
+object_, key, site, _) | Ast.Optional_index (
 (* port-suspect 1 keyword-rename: object is an OCaml keyword (Roc line 1714) *)
-object_, key, site)) -> (begin
+object_, key, site, _)) -> (begin
 let holder = (link_compiled (state) (object_)) in
 let keyed = (expression_compiled ((holder : compiled).state) (key)) in
 (compiled ((keyed : compiled).state) ((Emitted_ops.append ((Emitted_ops.concat ((Emitted_ops.concat ((holder : compiled).ops) ((short_if_optional (tree))))) ((keyed : compiled).ops))) (Do (Bytecode.Get_index (site))))))
 end)
-| (Ast.Call (callee, arguments, site) | Ast.Optional_call (callee, arguments, site)) -> ((chain_call (state) ~callee:(callee) ~arguments:(arguments) ~optional:((is_optional_link (tree))) ~at:(site)))
+| (Ast.Call (callee, arguments, site, _) | Ast.Optional_call (callee, arguments, site, _)) -> ((chain_call (state) ~callee:(callee) ~arguments:(arguments) ~optional:((is_optional_link (tree))) ~at:(site)))
 | _ -> ((expression_compiled (state) (tree))))
 
 (* port-suspect 4 long-function: 45 lines (Roc line 1745) *)
@@ -1092,9 +1093,9 @@ end)) in
 (match callee with
 | (Ast.Member (
 (* port-suspect 1 keyword-rename: object is an OCaml keyword (Roc line 1754) *)
-object_, name, _) | Ast.Optional_member (
+object_, name, _, _) | Ast.Optional_member (
 (* port-suspect 1 keyword-rename: object is an OCaml keyword (Roc line 1754) *)
-object_, name, _)) -> (begin
+object_, name, _, _)) -> (begin
 let holder = (link_compiled (state) (object_)) in
 let reached = (Emitted_ops.concat ((holder : compiled).ops) ((short_if_optional (callee)))) in
 let given = (if spreads then (begin

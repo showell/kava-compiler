@@ -220,28 +220,28 @@ let rec add_source_text (buffer : Buffer.t) (expression : Ast.expression) : unit
   let add = Buffer.add_string buffer in
   match expression with
   | Ast.Name (name, _, _) -> add name
-  | Ast.Member (object_, key, _) ->
+  | Ast.Member (object_, key, _, _) ->
     add_source_text buffer object_;
     add ".";
     add key
-  | Ast.Index (object_, key, _) ->
+  | Ast.Index (object_, key, _, _) ->
     add_source_text buffer object_;
     add "[";
     add_source_text buffer key;
     add "]"
-  | Ast.Call (callee, _, _) ->
+  | Ast.Call (callee, _, _, _) ->
     add_source_text buffer callee;
     add "(...)"
-  | Ast.Optional_member (object_, key, _) ->
+  | Ast.Optional_member (object_, key, _, _) ->
     add_source_text buffer object_;
     add "?.";
     add key
-  | Ast.Optional_index (object_, key, _) ->
+  | Ast.Optional_index (object_, key, _, _) ->
     add_source_text buffer object_;
     add "?.[";
     add_source_text buffer key;
     add "]"
-  | Ast.Optional_call (callee, _, _) ->
+  | Ast.Optional_call (callee, _, _, _) ->
     add_source_text buffer callee;
     add "?.(...)"
   | Ast.Chain chain -> add_source_text buffer chain

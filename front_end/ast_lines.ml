@@ -320,7 +320,7 @@ and print_expression printer ~parent ~field (expression : Ast.expression) = prin
    gave them. *)
 and print_spine printer ~parent ~field (expression : Ast.expression) (rests : (unit -> unit) list) =
   match expression with
-  | Binary (operator, left, right, position) ->
+  | Binary (operator, left, right, position, _) ->
     let id = print_node printer ~parent ~field "Binary" in
     print_attribute printer ~parent:id ~field:"1" [ binary_text operator ];
     print_spine printer ~parent:id ~field:"2" left
@@ -332,12 +332,12 @@ and print_spine printer ~parent ~field (expression : Ast.expression) (rests : (u
     let id = print_node printer ~parent ~field "Logical" in
     print_attribute printer ~parent:id ~field:"1" [ logical_text operator ];
     print_spine printer ~parent:id ~field:"2" left ((fun () -> print_expression printer ~parent:id ~field:"3" right) :: rests)
-  | Member (receiver, name, position) -> print_member printer ~parent ~field ~kind:"Member" ~receiver ~name ~position rests
-  | Index (receiver, index, position) -> print_index printer ~parent ~field ~kind:"Index" ~receiver ~index ~position rests
-  | Call (callee, arguments, position) -> print_call printer ~parent ~field ~kind:"Call" ~callee ~arguments ~position rests
-  | Optional_member (receiver, name, position) -> print_member printer ~parent ~field ~kind:"OptionalMember" ~receiver ~name ~position rests
-  | Optional_index (receiver, index, position) -> print_index printer ~parent ~field ~kind:"OptionalIndex" ~receiver ~index ~position rests
-  | Optional_call (callee, arguments, position) -> print_call printer ~parent ~field ~kind:"OptionalCall" ~callee ~arguments ~position rests
+  | Member (receiver, name, position, _) -> print_member printer ~parent ~field ~kind:"Member" ~receiver ~name ~position rests
+  | Index (receiver, index, position, _) -> print_index printer ~parent ~field ~kind:"Index" ~receiver ~index ~position rests
+  | Call (callee, arguments, position, _) -> print_call printer ~parent ~field ~kind:"Call" ~callee ~arguments ~position rests
+  | Optional_member (receiver, name, position, _) -> print_member printer ~parent ~field ~kind:"OptionalMember" ~receiver ~name ~position rests
+  | Optional_index (receiver, index, position, _) -> print_index printer ~parent ~field ~kind:"OptionalIndex" ~receiver ~index ~position rests
+  | Optional_call (callee, arguments, position, _) -> print_call printer ~parent ~field ~kind:"OptionalCall" ~callee ~arguments ~position rests
   | Chain inner ->
     let id = print_node printer ~parent ~field "Chain" in
     print_spine printer ~parent:id ~field:"1" inner rests
@@ -377,7 +377,7 @@ and print_form printer ~parent ~field (expression : Ast.expression) =
   | Object_lit parts ->
     let id = print_node printer ~parent ~field "ObjectLit" in
     print_object_parts printer ~parent:id ~field:"1" parts
-  | Unary (operator, operand, position) ->
+  | Unary (operator, operand, position, _) ->
     let id = print_node printer ~parent ~field "Unary" in
     print_attribute printer ~parent:id ~field:"1" [ unary_text operator ];
     print_expression printer ~parent:id ~field:"2" operand;
