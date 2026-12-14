@@ -525,16 +525,13 @@ end)))))
 and format_cell (context : context) (id : int) (recurse : int) : formatted =
 (match (Heap.cell_at ((context).cells) (id)) with
 | Heap.Fun (closure) -> (begin
-let ({ function_name = name; function_form = form; _ } : Roc_shaped_ast.function_definition) = (closure : Heap.closure).fun_ in
-(if ((form) = (Roc_shaped_ast.Makes_instances)) then (begin
+let ({ name; form; _ } : Ast.function_definition) = (closure : Heap.closure).fun_ in
+(if ((form) = (Ast.Makes_instances)) then (begin
 (raise (Fault (Unsupported ("unsupported: printing a class"))))
 end)
-else ((if (Rstr.is_eq (name) ("")) then (begin
-(plain (context) ("[Function (anonymous)]"))
-end)
-else (begin
-(plain (context) (("[Function: " ^ (name) ^ "]")))
-end))))
+else ((match name with
+| None -> (plain (context) ("[Function (anonymous)]"))
+| Some (name) -> (plain (context) (("[Function: " ^ (name) ^ "]"))))))
 end)
 | Heap.Builtin (native, _) -> ((plain (context) (("[Function: " ^ ((Heap.native_name (native))) ^ "]"))))
 | Heap.Namespace (name, _) -> ((raise (Fault (Unsupported (("unsupported: printing the builtin object " ^ (name)))))))

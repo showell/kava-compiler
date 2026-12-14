@@ -55,7 +55,7 @@ let instruction_place (op : Bytecode.op) : (string * Lexer.source_position) opti
   | Get_index at -> Some ("GetIndex", at)
   | Set_property (_, at) -> Some ("SetProperty", at)
   | Set_index at -> Some ("SetIndex", at)
-  | Make_closure { definition; _ } -> Some ("MakeClosure", definition.function_position)
+  | Make_closure { definition; _ } -> Some ("MakeClosure", definition.position)
   | Call site -> Some ("Call", site.at)
   | Call_spread { at; _ } -> Some ("CallSpread", at)
   | Method_lookup (_, at) -> Some ("MethodLookup", at)

@@ -16,7 +16,7 @@ type op_update_boxed =
 
 type op_make_closure = 
 (* port-suspect 2 anonymous-record-type: named for the record Op's MakeClosure holds (Roc line 121) *)
-{ code : int; captures : int Rlist.t; definition : Roc_shaped_ast.function_definition }
+{ code : int; captures : int Rlist.t; definition : Ast.function_definition }
 
 type op_check_destructurable = 
 (* port-suspect 2 anonymous-record-type: named for the record Op's CheckDestructurable holds (Roc line 161) *)

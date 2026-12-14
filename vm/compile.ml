@@ -700,7 +700,7 @@ let function_ =
 ({ state = (let evaluated_2 = (Rlist.drop_last ((done_).functions) (1)) in
 let evaluated_3 = (Rlist.drop_last ((done_ : state).scopes) (1)) in
 ({ codes = (Rlist.append ((done_).codes) (code)); functions = evaluated_2; scopes = evaluated_3; breakables = (state).breakables; tries = (state : state).tries } : state)); op = (Bytecode.Make_closure { code = (Rlist.len ((done_).codes)); captures = (Rlist.map ((function_).captures) ((fun c ->
-(c).from))); definition = (Roc_shaped.function_definition ~name:(Option.value definition.name ~default:"") definition) }) } : function_made_result)
+(c).from))); definition = definition }) } : function_made_result)
 end
 
 and parameters_bound (state : state) ~items:(items : Ast.defaulted_pattern list) ~rest:(rest : Ast.pattern option) ~packed:(packed) ~at:(

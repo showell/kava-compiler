@@ -1298,7 +1298,7 @@ let closure = (match held with
 | _ -> (None)) in
 (match closure with
 | Some (found) -> (begin
-let event = ({ due = (Events.frame_due (0)); site = ((found : Heap.closure).fun_ : Roc_shaped_ast.function_definition).function_position; happening = Events.Framed (found, 0) } : Events.with_event_argument) in
+let event = ({ due = (Events.frame_due (0)); site = ((found : Heap.closure).fun_ : Ast.function_definition).position; happening = Events.Framed (found, 0) } : Events.with_event_argument) in
 ({ (machine) with events = (Events.with_event ((machine : Machine.machine).events) (event)) } : Machine.machine)
 end)
 | None -> (machine))
