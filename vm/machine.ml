@@ -313,3 +313,94 @@ let box_content (machine : machine) (box : int) : box_content_result =
 
 let with_box (machine : machine) (box : int) (value : Heap.value) : machine =
   with_store machine (Heap_store.with_variable machine.store box value)
+
+(* The value stack, more *)
+
+let pushed_values (machine : machine) (values : Heap.value Rlist.t) : machine =
+  Rlist.fold_left (fun pushing value -> pushed pushing value) machine values
+
+let pushed_undefined (machine : machine) (count : int) : machine =
+  let rec loop (pushing : machine) (left : int) : machine =
+    if left <= 0 then pushing else loop (pushed pushing Heap.Undefined) (left - 1)
+  in
+  loop machine count
+
+(* The value at depth (1 = the top) replaced. *)
+let with_value_at (machine : machine) (depth : int) (value : Heap.value) : machine =
+  match Rlist.set machine.stack (U64.minus machine.top depth) value with
+  | Ok stack -> { machine with stack }
+  | Error _ -> Crash.crash "Machine.with_value_at: below the stack's top"
+
+(* Frames *)
+
+(* The caller's code, pc and base kept as a frame, its answer to go to
+   result_at; the callee's code entered at pc 0 with its frame at base. *)
+let frame_entered (machine : machine) ~(code : int) ~(base : int) ~(result_at : int) : machine =
+  let caller = { code = machine.code; pc = machine.pc; base = machine.base; result_at } in
+  let frames =
+    if machine.depth < Rlist.len machine.frames then
+      match Rlist.set machine.frames machine.depth caller with
+      | Ok frames -> frames
+      | Error _ -> Crash.crash "Machine.frame_entered: below the frames' end"
+    else Rlist.append machine.frames caller
+  in
+  { machine with frames; depth = machine.depth + 1; code; pc = 0; base }
+
+(* At depth 0 the run is finished; else the top value goes to the caller's
+   result_at and the caller goes on. *)
+let frame_returned (machine : machine) : machine =
+  if machine.depth = 0 then { machine with status = Run_status.finished machine.status }
+  else begin
+    let value = value_at machine 1 in
+    let caller =
+      match Rlist.get machine.frames (U64.minus machine.depth 1) with
+      | Ok frame -> frame
+      | Error _ -> Crash.crash "Machine.frame_returned: a caller waits"
+    in
+    let back = with_result machine caller.result_at value in
+    { back with depth = U64.minus back.depth 1; code = caller.code; pc = caller.pc; base = caller.base }
+  end
+
+(* Handlers *)
+
+(* A try's handler at handler_pc, kept with the machine's depth, code,
+   base and top. *)
+let handler_entered (machine : machine) ~(handler_pc : int) (kind : Bytecode.handling) : machine =
+  let waiting = { depth = machine.depth; code = machine.code; pc = handler_pc; base = machine.base; top = machine.top; kind } in
+  let handlers =
+    if machine.handler_count < Rlist.len machine.handlers then
+      match Rlist.set machine.handlers machine.handler_count waiting with
+      | Ok handlers -> handlers
+      | Error _ -> Crash.crash "Machine.handler_entered: below the handlers' end"
+    else Rlist.append machine.handlers waiting
+  in
+  { machine with handlers; handler_count = machine.handler_count + 1 }
+
+(* A throw in flight caught by the innermost handler at depth floor or
+   deeper: its frame back, the stack cut to its top, and the thrown value
+   pushed (a finally's handler gets the throw's line and column under it).
+   With no such handler the throw goes on. *)
+let caught (machine : machine) ~(floor : int) : machine =
+  match machine.status with
+  | Run_status.Thrown { value; site } when machine.handler_count > 0 ->
+    let handler =
+      match Rlist.get machine.handlers (machine.handler_count - 1) with
+      | Ok waiting -> waiting
+      | Error _ -> Crash.crash "Machine.caught: a handler waits"
+    in
+    if handler.depth < floor then machine
+    else begin
+      let back =
+        { machine with status = Run_status.caught machine.status; handler_count = machine.handler_count - 1;
+          depth = handler.depth; code = handler.code; pc = handler.pc; base = handler.base }
+      in
+      let cleared = dropped back (U64.minus back.top handler.top) in
+      match handler.kind with
+      | Bytecode.Catching -> pushed cleared value
+      | Bytecode.Finishing ->
+        let line = pushed cleared (Heap.Number (U64.to_f64 site.line)) in
+        pushed (pushed line (Heap.Number (U64.to_f64 site.column))) value
+    end
+  | Run_status.Thrown _ -> machine
+  | Run_status.Running | Run_status.Finished | Run_status.Faulted _ ->
+    Crash.crash "Machine.caught: a handler catches only a throw in flight"

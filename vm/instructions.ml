@@ -256,48 +256,8 @@ else (begin
 machine
 end))
 
-let caught (machine : Machine.machine) (boxed : Run_status.throw) (floor : int) : Machine.machine =
-(if (U64.is_eq ((machine : Machine.machine).handler_count) (0)) then (begin
-machine
-end)
-else (begin
-let handler = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 238) *)
-(match (Rlist.get ((machine : Machine.machine).handlers) (
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 238) *)
-(U64.minus ((machine : Machine.machine).handler_count) (1)))) with Ok value -> value | Error _ -> (Crash.crash "Instructions.caught: a handler waits")) in
-(if (U64.is_lt ((handler : Machine.handler).depth) (floor)) then (begin
-machine
-end)
-else (begin
-let ({ value = value; site = site; _ } : Run_status.throw) = boxed in
-let back = ({ (machine) with status = Run_status.caught (machine : Machine.machine).status; handler_count = 
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 246) *)
-(U64.minus ((machine : Machine.machine).handler_count) (1)); depth = (handler : Machine.handler).depth; code = (handler : Machine.handler).code; pc = (handler : Machine.handler).pc; base = (handler : Machine.handler).base } : Machine.machine) in
-let cleared = (Machine.dropped (back) (
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 252) *)
-(U64.minus ((back : Machine.machine).top) ((handler : Machine.handler).top)))) in
-(match (handler : Machine.handler).kind with
-| Bytecode.Catching -> ((Machine.pushed (cleared) (value)))
-| Bytecode.Finishing -> ((Machine.pushed ((let evaluated_1 = (Machine.pushed (cleared) (Heap.Number ((U64.to_f64 ((site : Lexer.source_position).line))))) in
-let evaluated_2 = Heap.Number ((U64.to_f64 ((site : Lexer.source_position).column))) in
-(Machine.pushed (evaluated_1) (evaluated_2)))) (value))))
-end))
-end))
-
 let try_entered (machine : Machine.machine) (handler : int) (kind : Bytecode.handling) : Machine.machine =
-begin
-let waiting = ({ depth = (machine : Machine.machine).depth; code = (machine : Machine.machine).code; pc = (U64.plus ((machine : Machine.machine).pc) (handler)); base = (machine : Machine.machine).base; top = (machine : Machine.machine).top; kind = kind } : Machine.handler) in
-let handlers = (if (U64.is_lt ((machine : Machine.machine).handler_count) ((Rlist.len ((machine : Machine.machine).handlers)))) then (begin
-
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 271) *)
-(match (Rlist.set ((machine : Machine.machine).handlers) ((machine : Machine.machine).handler_count) (waiting)) with Ok value -> value | Error _ -> (Crash.crash "Instructions.try_entered: below the handlers' end"))
-end)
-else (begin
-(Rlist.append ((machine : Machine.machine).handlers) (waiting))
-end)) in
-({ (machine) with handlers = handlers; handler_count = (U64.plus ((machine : Machine.machine).handler_count) (1)) } : Machine.machine)
-end
+(Machine.handler_entered machine ~handler_pc:(U64.plus ((machine : Machine.machine).pc) (handler)) kind)
 
 let held_place (held : Heap.value) : int =
 (match held with
@@ -675,24 +635,13 @@ at : Lexer.source_position) : Machine.machine =
 let place_receiver (machine : Machine.machine) (calling : calling) : received =
 (match (calling).receiving with
 | Given (receiver) -> (begin
-let callee_place = 
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 717) *)
-(U64.minus (
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 717) *)
-(U64.minus ((machine : Machine.machine).top) ((calling : calling).count))) (1)) in
-let placed = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 718) *)
-(match (Rlist.set ((machine : Machine.machine).stack) (callee_place) (receiver)) with Ok value -> value | Error _ -> (Crash.crash "Instructions: a callee")) in
-({ machine = ({ (machine) with stack = placed } : Machine.machine); count = (U64.plus ((calling : calling).count) (1)) } : received)
+(* The callee's place, under the arguments, takes the receiver. *)
+({ machine = (Machine.with_value_at machine ((calling : calling).count + 1) receiver); count = (U64.plus ((calling : calling).count) (1)) } : received)
 end)
 | Not_given -> (begin
 let arguments = (Machine.top_values (machine) ((calling : calling).count)) in
 let shifted = ((Machine.pushed ((Machine.dropped (machine) ((calling : calling).count))) (Heap.Undefined))) in
-let shifted = Rlist.fold_left (fun shifted argument ->
-begin
-let shifted = (Machine.pushed (shifted) (argument)) in
-shifted
-end) shifted (arguments) in
+let shifted = (Machine.pushed_values shifted arguments) in
 ({ machine = shifted; count = (U64.plus ((calling : calling).count) (1)) } : received)
 end))
 
@@ -711,29 +660,13 @@ end)
 else (begin
 machine
 end))) in
-let count = ref ((U64.min (parameters) (given))) in
-while (U64.is_lt (!count) ((code : Bytecode.code).frame_size)) do
-begin
-taken := (Machine.pushed (!taken) (Heap.Undefined));
-count := (U64.plus (!count) (1));
-()
-end
-done;
-!taken
+(Machine.pushed_undefined !taken ((code : Bytecode.code).frame_size - (U64.min (parameters) (given))))
 end)
 | Bytecode.Packed (slot) -> (begin
 let arguments = (Machine.top_values (machine) (given)) in
 let ({ machine = packed; id = id; _ } : Machine.placed) = (Machine.placed ((Machine.dropped (machine) (given))) (Heap.Array (arguments))) in
-let taken = ref (packed) in
-let count = ref (0) in
-while (U64.is_lt (!count) ((code : Bytecode.code).frame_size)) do
-begin
-taken := (Machine.pushed (!taken) (Heap.Undefined));
-count := (U64.plus (!count) (1));
-()
-end
-done;
-(Machine.with_slot (!taken) (slot) (Heap.Reference (id)))
+let taken = (Machine.pushed_undefined packed (code : Bytecode.code).frame_size) in
+(Machine.with_slot (taken) (slot) (Heap.Reference (id)))
 end))) in
 let machine' = Rlist.fold_left (fun machine' entry ->
 begin
@@ -750,16 +683,6 @@ machine'
 end) machine' ((code : Bytecode.code).entry) in
 machine'
 end
-
-let frames_with (frames : Machine.frame Rlist.t) (depth : int) (caller : Machine.frame) : Machine.frame Rlist.t =
-(if (U64.is_lt (depth) ((Rlist.len (frames)))) then (begin
-
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 771) *)
-(match (Rlist.set (frames) (depth) (caller)) with Ok value -> value | Error _ -> (Crash.crash "Instructions.frames_with: below the frames' end"))
-end)
-else (begin
-(Rlist.append (frames) (caller))
-end))
 
 let closure_entered (program : Bytecode.program) (machine : Machine.machine) ~environment:(environment) ~calling:(calling) : Machine.machine =
 begin
@@ -778,35 +701,16 @@ end)) in
 end)
 else (begin
 let counted = (Machine.stepped (given)) in
-let caller = ({ code = (counted : Machine.machine).code; pc = (counted : Machine.machine).pc; base = (counted : Machine.machine).base; result_at = (calling).result_at } : Machine.frame) in
-let depth = (counted : Machine.machine).depth in
 let base = 
 (* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 750) *)
 (U64.minus ((counted : Machine.machine).top) (count)) in
-let inside = (let evaluated_2 = (frames_with ((counted : Machine.machine).frames) (depth) (caller)) in
-let evaluated_3 = (U64.plus (depth) (1)) in
-({ (counted) with frames = evaluated_2; depth = evaluated_3; code = code; pc = 0; base = base } : Machine.machine)) in
+let inside = (Machine.frame_entered counted ~code ~base ~result_at:(calling).result_at) in
 let filling = ({ code = entered_code; given = count; boxes = boxes } : frame_filled_argument) in
 (frame_filled (inside) (filling))
 end))
 end
 
-let returned (machine : Machine.machine) : Machine.machine =
-(if (U64.is_eq ((machine : Machine.machine).depth) (0)) then (begin
-({ (machine) with status = Run_status.finished (machine : Machine.machine).status } : Machine.machine)
-end)
-else (begin
-let value = (Machine.value_at (machine) (1)) in
-let caller = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 838) *)
-(match (Rlist.get ((machine : Machine.machine).frames) (
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 839) *)
-(U64.minus ((machine : Machine.machine).depth) (1)))) with Ok value -> value | Error _ -> (Crash.crash "Instructions.returned: a caller waits")) in
-let back = (Machine.with_result (machine) ((caller : Machine.frame).result_at) (value)) in
-({ (back) with depth = 
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 842) *)
-(U64.minus ((back : Machine.machine).depth) (1)); code = (caller : Machine.frame).code; pc = (caller : Machine.frame).pc; base = (caller : Machine.frame).base } : Machine.machine)
-end))
+let returned (machine : Machine.machine) : Machine.machine = Machine.frame_returned machine
 
 let thrown (machine : Machine.machine) (
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 846) *)

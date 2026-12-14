@@ -188,12 +188,7 @@ let rec call_function_effect (host : Canvas.host) (program : Bytecode.program) (
 at) : Machine.machine =
 begin
 let result_at = (machine : Machine.machine).top in
-let machine' = ((Machine.pushed (machine) (callee))) in
-let machine' = Rlist.fold_left (fun machine' argument ->
-begin
-let machine' = (Machine.pushed (machine') (argument)) in
-machine'
-end) machine' (arguments) in
+let machine' = (Machine.pushed_values (Machine.pushed (machine) (callee)) arguments) in
 let floor = (U64.plus ((machine' : Machine.machine).depth) (1)) in
 (if (U64.is_gte ((machine' : Machine.machine).depth) (max_callback_depth)) then (begin
 (Instructions.stack_exceeded (machine') (at))
@@ -378,8 +373,8 @@ let op =
 (match (Rlist.get (!ops) ((!machine' : Machine.machine).pc)) with Ok value -> value | Error _ -> (Crash.crash "Vm.loop!: every code ends in a return or a finish")) in
 machine' := (dispatch_effect (host) (program) (({ (!machine') with pc = (U64.plus ((!machine' : Machine.machine).pc) (1)) } : Machine.machine)) (op));
 (match (!machine' : Machine.machine).status with
-| Run_status.Thrown (boxed) -> (begin
-machine' := (Instructions.caught (!machine') (boxed) (floor));
+| Run_status.Thrown (_) -> (begin
+machine' := (Machine.caught (!machine') ~floor);
 ()
 end)
 | _ -> (()))
@@ -1169,12 +1164,7 @@ let closure_called_effect (host : Canvas.host) (program : Bytecode.program) (mac
 at) : Machine.machine =
 begin
 let result_at = (machine : Machine.machine).top in
-let machine' = ((Machine.pushed (machine) (Heap.Reference (environment)))) in
-let machine' = Rlist.fold_left (fun machine' argument ->
-begin
-let machine' = (Machine.pushed (machine') (argument)) in
-machine'
-end) machine' (arguments) in
+let machine' = (Machine.pushed_values (Machine.pushed (machine) (Heap.Reference (environment))) arguments) in
 let floor = (U64.plus ((machine' : Machine.machine).depth) (1)) in
 let calling = ({ count = (Rlist.len (arguments)); result_at = result_at; naming = Instructions.Shown; at = at; receiving = Instructions.Not_given } : Instructions.calling) in
 (if (U64.is_gte ((machine' : Machine.machine).depth) (max_callback_depth)) then (begin
