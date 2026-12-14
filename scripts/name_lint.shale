@@ -4,7 +4,7 @@
 --
 --   shale scripts/name_lint.shale
 --
--- budget: steps=40000000
+-- budget: steps=80000000
 -- (It spent about 8.8M steps at 824 bindings: re_lines and re_find, and
 -- without_comments over every file; the budget leaves room as the code
 -- grows.)

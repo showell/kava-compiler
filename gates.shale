@@ -376,8 +376,46 @@ function warnings_off()
   return join(parts, "; ")
 end
 
+-- Gate 1's check that the wasm backend stands on the hand-written layers
+-- alone (the design's 3.2): every dune file under wasm/ names only libraries
+-- in WASM_LIBRARIES, an allow-list, so `roc` (the Roc support library) and
+-- `vm` can't come in by a dune edit.
+const WASM_LIBRARIES = {"compiler", "middle"}
+function wasm_library_allowed(name)
+  for allowed in WASM_LIBRARIES do if allowed == name then return true end end
+  return false
+end
+function wasm_independent()
+  local files = 0
+  for p in sort(lines(trim(must(run({"git", "ls-files", "wasm/*dune", "wasm/**/dune"}, {timeout_ms = 10000, whole = 100000})).out))) do
+    files = files + 1
+    for m in re_lines(read(p), "\\(libraries [^)]*\\)") do
+      local listed = split(trim(sub(m.text, find(m.text, "(libraries ") + 11, find(m.text, ")") - 1)), " ")
+      for name in listed do
+        if name ~= "" and not wasm_library_allowed(name) then fail(WHO .. ": 1 wasm independent: " .. p .. " names the library `" .. name .. "`, which WASM_LIBRARIES doesn't allow") end
+      end
+    end
+  end
+  if files == 0 then fail(WHO .. ": 1 wasm independent: no dune file under wasm/") end
+  print("ok   1 wasm independent: " .. files .. " dune file(s) under wasm/ name only " .. join(WASM_LIBRARIES, " and ") .. " or nothing")
+end
+
+-- Gate 3's wasm encoder check (scripts/wasm_validate.shale): sample modules
+-- the encoder writes, each validated by node's WebAssembly.validate and the
+-- runnable ones called. About 0.4 s.
+function wasm_validate()
+  local r = run({"shale", "scripts/wasm_validate.shale"}, {timeout_ms = 120000, tail = 20})
+  local m = re_find(r.out, "validated (\\d+) of (\\d+) modules; ran (\\d+) of (\\d+) calls")
+  if r.ended ~= "exit" or r.code ~= 0 or m == nil or m.groups[1] ~= m.groups[2] or m.groups[3] ~= m.groups[4] then
+    print(r.out)
+    fail(WHO .. ": 3 wasm validate failed")
+  end
+  print("ok   3 wasm " .. m.text .. " (" .. r.ms .. " ms)")
+end
+
 function main()
   gate("1 build", {"dune", "build"})
+  wasm_independent()
   print("--   1 warnings off: " .. warnings_off())
   gate("2 tests (dune test: support library, compiler, middle, VM)", {"dune", "test", "--force"})
   -- The name lint (scripts/name_lint.shale): a gate, fast; its header
@@ -457,6 +495,7 @@ function main()
   places()
   numbers()
   vm_end_to_end()
+  wasm_validate()
   -- The VM's linear-time tripwires (scripts/linear_time_tripwires.shale,
   -- checks/linear_time/): each probe at N and 4N, held by the words the
   -- OCaml runtime allocates (linear 4, quadratic 16; fails past 5), and a
