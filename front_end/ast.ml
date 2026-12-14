@@ -122,10 +122,9 @@ and case = { test : expression option; statements : statement list }
    each of the last two if it has one. *)
 and try_statement = { block : block; handler : catch_clause option; finalizer : block option }
 
-(* A catch clause: its binding (`catch (pattern)`, or none for `catch`
-   alone), the scope of the names it binds (None exactly for `catch`
-   alone), and its body. *)
-and catch_clause = { parameter : pattern option; scope : scope option; body : block; captures : bool; position : Lexer.source_position }
+(* A catch clause: its binding, the pattern of `catch (pattern)` with the
+   scope of the names it binds, or none for `catch` alone; and its body. *)
+and catch_clause = { bound : (pattern * scope) option; body : block; captures : bool; position : Lexer.source_position }
 
 and while_loop = { test : expression; body : statement; order : test_placement; labels : int list }
 

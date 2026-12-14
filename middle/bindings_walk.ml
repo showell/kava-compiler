@@ -293,8 +293,8 @@ let facts (resolved : Resolve.resolved_program) =
       let handler =
         match t.handler with
         | Some clause ->
-          let bound_names = [ Action (fun () -> scope_declared st clause.scope; scope_declared st clause.body.scope) ] in
-          let bound = match clause.parameter with Some bound -> [ Action (fun () -> st.pattern_position <- clause.position; pattern bound Bare) ] | None -> [] in
+          let bound_names = [ Action (fun () -> scope_declared st (Option.map snd clause.bound); scope_declared st clause.body.scope) ] in
+          let bound = match clause.bound with Some (bound, _) -> [ Action (fun () -> st.pattern_position <- clause.position; pattern bound Bare) ] | None -> [] in
           Long_lists.append bound_names (Long_lists.append bound (statements clause.body.statements))
         | None -> []
       in

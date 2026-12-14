@@ -1260,8 +1260,8 @@ let () =
 
 let () =
   (* F7: a block, a switch or a catch clause that opens no scope has no
-     base at all (Ast.scope option); a catch clause has a scope exactly
-     when it binds. *)
+     base at all (Ast.scope option); a catch clause's binding is its
+     pattern with its scope, of the pattern's names. *)
   let bindings_outcome ?(plant = fun (tree : Ast.program) -> tree) text =
     match Parser.unresolved_program text with
     | Ok tree ->
@@ -1273,10 +1273,10 @@ let () =
   same_text "near miss: a catch clause binding `e`, resolved, holds" (bindings_outcome text) "holds";
   let unscoped (tree : Ast.program) : Ast.program =
     match tree.statements with
-    | Try ({ handler = Some clause; _ } as tried) :: rest -> { tree with statements = Try { tried with handler = Some { clause with scope = None } } :: rest }
+    | Try ({ handler = Some clause; _ } as tried) :: rest -> { tree with statements = Try { tried with handler = Some { clause with bound = Option.map (fun (bound, (declared : Ast.scope)) -> (bound, { declared with names = [] })) clause.bound } } :: rest }
     | _ -> invalid_arg "unscoped: no try first"
   in
-  same_text "a catch clause that binds but has no scope breaks F7" (bindings_outcome ~plant:unscoped text) "F7: a catch clause at 3:3 has a scope that is not its binding's names";
+  same_text "a catch clause whose scope lacks its binding's names breaks F7" (bindings_outcome ~plant:unscoped text) "F7: a catch clause at 3:3 has a scope that is not its binding's names";
   (match Parser.unresolved_program "{\n  f();\n}\nswitch (x) {\n  case 1:\n    f();\n}\n" with
    | Ok tree ->
      let resolved = Resolve.program tree Ast.Core in

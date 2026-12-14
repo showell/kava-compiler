@@ -1118,14 +1118,14 @@ and catch_clause parser : Ast.catch_clause * state =
      | Some declared -> names |> List.iter (fun name -> if List.mem name declared.names then redeclared name)
      | None -> ());
     let clause : Ast.catch_clause =
-      { parameter = Some bound; scope = Some (Ast.parsed_scope names); body = body; captures = capture_since after functions_before; position = site }
+      { bound = Some (bound, Ast.parsed_scope names); body = body; captures = capture_since after functions_before; position = site }
     in
     (clause, after)
   end
   else
     let body, after = block onward in
     let clause : Ast.catch_clause =
-      { parameter = None; scope = None; body = body; captures = body.captures; position = site }
+      { bound = None; body = body; captures = body.captures; position = site }
     in
     (clause, after)
 

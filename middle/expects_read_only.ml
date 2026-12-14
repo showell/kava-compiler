@@ -109,7 +109,7 @@ let method_calls (program : Ast.program) =
       let rest = statements tried.block.statements rest in
       let rest =
         match tried.handler with
-        | Some clause -> statements clause.body.statements (match clause.parameter with Some bound -> A_pattern bound :: rest | None -> rest)
+        | Some clause -> statements clause.body.statements (match clause.bound with Some (bound, _) -> A_pattern bound :: rest | None -> rest)
         | None -> rest
       in
       (match tried.finalizer with Some final_block -> statements final_block.statements rest | None -> rest)

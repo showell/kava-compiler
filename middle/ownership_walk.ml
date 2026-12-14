@@ -144,13 +144,12 @@ and try_statement (code : Ast.try_statement) (flow : flow) : out =
     | Some clause ->
       let caught_flow : flow = { flow with path = caught } in
       let out =
-        match (clause.parameter, clause.scope) with
-        | Some bound, Some declared ->
+        match clause.bound with
+        | Some (bound, declared) ->
           let scope = Ownership_scopes.scope declared.base declared.names in
           let given = pattern_declared bound (entered caught_flow scope) in
           prune_out (block clause.body given) scope
-        | None, None -> block clause.body caught_flow
-        | Some _, None | None, Some _ -> invalid_arg "Ownership_walk.try_statement: a catch clause has a scope exactly when it binds"
+        | None -> block clause.body caught_flow
       in
       { falls = join_falls (Long_lists.append (falls_paths tried) (falls_paths out)); jumps = Long_lists.append tried.jumps out.jumps }
     | None -> tried

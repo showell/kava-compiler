@@ -116,14 +116,14 @@ and statement (scopes : scopes) (source : Ast.statement) : Ast.statement =
     let handler =
       match handler with
       | Some (clause : Ast.catch_clause) ->
-        let inner, scope = entered_scope scopes clause.scope in
-        Some
-          {
-            clause with
-            scope;
-            parameter = Option.map (pattern inner) clause.parameter;
-            body = block inner clause.body;
-          }
+        let inner, bound =
+          match clause.bound with
+          | Some (bound, declared) ->
+            let inner, base = enter scopes declared.names in
+            (inner, Some (pattern inner bound, { declared with base }))
+          | None -> (scopes, None)
+        in
+        Some { clause with bound; body = block inner clause.body }
       | None -> None
     in
     let finalizer = Option.map (block scopes) finalizer in

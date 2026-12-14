@@ -1684,12 +1684,12 @@ end))
 end
 
 and catch_compiled (state : state) (clause : Ast.catch_clause) : compiled =
-(match clause.parameter with
+(match clause.bound with
 | None -> (begin
 let body = (block (state) (clause.body)) in
 (compiled ((body : compiled).state) ((Emitted_ops.concat ((Emitted_ops.of_list [ Do (Bytecode.Pop) ])) ((body : compiled).ops))))
 end)
-| Some (pattern) -> (begin
+| Some (pattern, _) -> (begin
 let names = Rlist.of_list (Ast.pattern_names pattern) in
 let entered = (entered_scope (state) (({ names = names; kinds = (Rlist.map (names) ((fun _ ->
 Bytecode.Mutable))); parameters = 0; capture = clause.captures; boxes = At_entry } : layout))) in

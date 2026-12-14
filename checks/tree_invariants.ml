@@ -147,7 +147,7 @@ and statement v (s : Ast.statement) =
         let handler =
           optional_step
             (fun (handler : Ast.catch_clause) ->
-              Work (fun () -> v.on_position None handler.position; Long_lists.append (optional_step (pattern v) handler.parameter) (Long_lists.map (statement v) handler.body.statements)))
+              Work (fun () -> v.on_position None handler.position; Long_lists.append (optional_step (fun (bound, _) -> pattern v bound) handler.bound) (Long_lists.map (statement v) handler.body.statements)))
             t.handler
         in
         let finalizer = match t.finalizer with Some final_block -> Long_lists.map (statement v) final_block.statements | None -> [] in
@@ -768,7 +768,7 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
     | Try t ->
       let handler =
         match t.handler with
-        | Some handler -> Long_lists.append (match handler.parameter with Some p -> [ Walk_pattern p ] | None -> []) (Long_lists.map (fun s -> Walk_statement s) handler.body.statements)
+        | Some handler -> Long_lists.append (match handler.bound with Some (p, _) -> [ Walk_pattern p ] | None -> []) (Long_lists.map (fun s -> Walk_statement s) handler.body.statements)
         | None -> []
       in
       let finalizer = match t.finalizer with Some final_block -> Long_lists.map (fun s -> Walk_statement s) final_block.statements | None -> [] in
@@ -936,8 +936,7 @@ let check_spans (tokens : Lexer.token list) (tree : Ast.program) =
    declarations and slots alike: one binding per place and one place per
    binding. Besides, every id is below the program's binding_count; a
    scope opened has a minted base (a node that opens none has no base, by
-   its type); a catch clause has a scope exactly when it binds, of its
-   pattern's names; a slot's index names its own name in the scope
+   its type); a catch clause's scope holds its pattern's names; a slot's index names its own name in the scope
    [hops] out; and nothing is left Unresolved. Gives the bindings held.
    The scopes are the language's: a block's or a switch's cases' when they
    declare a name, a function's locals, a for loop's names, a for-of's
@@ -1065,12 +1064,12 @@ let check_bindings (resolved : Resolve.resolved_program) =
               (fun (handler : Ast.catch_clause) ->
                 Work
                   (fun () ->
-                    (match (handler.parameter, handler.scope) with
-                     | Some bound, Some declared when Ast.pattern_names bound = declared.names -> ()
-                     | None, None -> ()
-                     | _ -> broken "F7: a catch clause at %d:%d has a scope that is not its binding's names" handler.position.line handler.position.column);
-                    let inner = open_if stack handler.scope "a catch clause" in
-                    Long_lists.append (optional_step (pattern inner) handler.parameter) [ block inner handler.body ]))
+                    (match handler.bound with
+                     | Some (bound, declared) when Ast.pattern_names bound <> declared.names ->
+                       broken "F7: a catch clause at %d:%d has a scope that is not its binding's names" handler.position.line handler.position.column
+                     | _ -> ());
+                    let inner = open_if stack (Option.map snd handler.bound) "a catch clause" in
+                    Long_lists.append (optional_step (fun (bound, _) -> pattern inner bound) handler.bound) [ block inner handler.body ]))
               t.handler
           in
           block stack t.block :: Long_lists.append handler (optional_step (block stack) t.finalizer)

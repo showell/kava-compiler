@@ -265,14 +265,14 @@ and print_statement printer ~parent ~field (statement : Ast.statement) =
     print_statement printer ~parent:id ~field:"2" inner
   | Empty -> print_leaf printer ~parent ~field "Empty"
 
-and print_catch_clause printer ~parent ~field ({ parameter = catch_parameter; scope = catch_scope; body = catch_body; captures = catch_captures; position = catch_position } : Ast.catch_clause) =
+and print_catch_clause printer ~parent ~field ({ bound = catch_bound; body = catch_body; captures = catch_captures; position = catch_position } : Ast.catch_clause) =
   let id = print_node printer ~parent ~field "CatchClause" in
-  (match catch_parameter with
-   | Some bound ->
+  (match catch_bound with
+   | Some (bound, _) ->
      let id = print_node printer ~parent:id ~field:"parameter" "Bound" in
      print_pattern printer ~parent:id ~field:"1" bound
    | None -> print_leaf printer ~parent:id ~field:"parameter" "Unbound");
-  print_texts printer ~parent:id ~field:"names" (match catch_scope with Some declared -> declared.names | None -> []);
+  print_texts printer ~parent:id ~field:"names" (match catch_bound with Some (_, declared) -> declared.names | None -> []);
   print_block printer ~parent:id ~field:"body" catch_body;
   print_attribute printer ~parent:id ~field:"capture" [ capture_text catch_captures ];
   print_place printer ~parent:id ~field:"at" catch_position
