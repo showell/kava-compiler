@@ -98,7 +98,18 @@ let class_functions (declarators : Ast.declarator list) positions =
    one per connected lineage (a union-find over names). *)
 let lineage_root roots name =
   let rec root name = match Hashtbl.find_opt roots name with Some parent when parent <> name -> root parent | _ -> name in
-  root name
+  let top = root name in
+  (* Every name on the way points at the root after: each later walk from
+     them is one step (path compression). *)
+  let rec compressed name =
+    match Hashtbl.find_opt roots name with
+    | Some parent when parent <> top && parent <> name ->
+      Hashtbl.replace roots name top;
+      compressed parent
+    | _ -> ()
+  in
+  compressed name;
+  top
 
 let table (tree : Ast.program) (classes : Class_desugaring.class_table) ~fields ~mentioned ~signed =
   (* The top-level classes, in written order, by their keywords' offsets. *)

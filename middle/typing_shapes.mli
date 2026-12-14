@@ -94,7 +94,12 @@ type result_type = Typed_result of Kava_types.shape | Void_result | Untyped_resu
    (KavaTypingTypes.FunctionTypes). *)
 type function_types = { name : string option; parameters : parameter_types list; result : result_type }
 
-(* The parameter the argument at [index] fills: its own, or, from a rest
-   parameter's place on, the rest, whose type there is its item's; None
-   past the last parameter. *)
-val filled_parameter : function_types -> int -> parameter_types option
+(* The parameter each of [count] arguments fills, in order: its own, or,
+   from a rest parameter's place on, the rest, whose type there is its
+   item's; None past the last parameter. One walk of the parameters. *)
+val filled_parameters : function_types -> int -> parameter_types option list
+
+(* Whether two signatures take and give the same types, their parameters'
+   names aside and a rest marked; two absent signatures are the same
+   (KavaTypingClasses.signature_types compared). *)
+val is_same_signature : function_types option -> function_types option -> bool

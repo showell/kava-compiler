@@ -75,6 +75,8 @@ let () =
   check "near miss: one operation on another integer type is another trap"
     (not (Trap.is_same_trap (trap (Integer_trap (Overflow, I32)) 2) (trap (Integer_trap (Overflow, I64)) 2)));
   check "near miss: `toNumber`'s kept value and toI64's are two traps" (not (Trap.is_same_trap (trap (Kept Kept_number) 2) (trap (Kept (Kept_integer I64)) 2)));
+  check "the compound assignments that trap" (List.filter_map Trap.compound_assignment [ Add; Subtract; Multiply; Remainder ] = [ Add_assign; Subtract_assign; Multiply_assign; Remainder_assign ]);
+  check "near miss: a division, a power, a shift and a comparison make none" (List.filter_map Trap.compound_assignment [ Divide; Power; Shift_left; Less ] = []);
   check "near miss: an item read and an item store at one offset are two traps" (not (Trap.is_same_trap (trap (Item_trap Indexed) 2) (trap (Item_trap Stored) 2)))
 
 (* ---- Known ---- *)
@@ -144,11 +146,30 @@ let () =
   let rest_signature : Typing_shapes.function_types =
     { name = Some "f"; parameters = [ parameter "a" (Some Text) false; parameter "xs" (Some (Array_of (Whole I32))) true ]; result = Void_result }
   in
-  check "a rest fills every argument from its place on, as its item's type"
-    (Typing_shapes.filled_parameter rest_signature 5 = Some (parameter "xs" (Some (Whole I32)) true));
-  check "near miss: before the rest, the argument's own parameter" (Typing_shapes.filled_parameter rest_signature 0 = Some (parameter "a" (Some Text) false));
+  let xs_item = Some (parameter "xs" (Some (Whole I32)) true) and a_own = Some (parameter "a" (Some Text) false) in
+  check "a rest fills every argument from its place on, as its item's type; before it, each its own"
+    (Typing_shapes.filled_parameters rest_signature 4 = [ a_own; xs_item; xs_item; xs_item ]);
   let plain_signature = { rest_signature with parameters = [ parameter "a" (Some Text) false ] } in
-  check "near miss: with no rest, past the last there is none" (Typing_shapes.filled_parameter plain_signature 1 = None);
+  check "near miss: with no rest, past the last there is none" (Typing_shapes.filled_parameters plain_signature 2 = [ a_own; None ]);
+  check "no arguments fill nothing" (Typing_shapes.filled_parameters rest_signature 0 = []);
+  let many count : Typing_shapes.function_types = { name = None; parameters = List.init count (fun i -> parameter (string_of_int i) (Some Number) false); result = Void_result } in
+  let words count =
+    let signature = many count in
+    let before = Gc.minor_words () in
+    ignore (Typing_shapes.filled_parameters signature count);
+    Gc.minor_words () -. before
+  in
+  let ratio = words 8000 /. words 2000 in
+  check (Printf.sprintf "the parameters of 2000 against 8000 arguments are filled linearly: words ratio %.2f (bound 5.0)" ratio) (ratio <= 5.0);
+  let signature result parameters : Typing_shapes.function_types option = Some { name = None; parameters; result } in
+  let taking shape = parameter "x" (Some shape) false in
+  check "two signatures of one types are one, their parameters' names aside"
+    (Typing_shapes.is_same_signature (signature (Typed_result Number) [ taking (Whole I32) ]) (signature (Typed_result Number) [ { (taking (Whole I32)) with name = "y" } ]));
+  check "near miss: a rest is not an array parameter"
+    (not (Typing_shapes.is_same_signature (signature (Typed_result Number) [ taking (Array_of (Whole I32)) ]) (signature (Typed_result Number) [ { (taking (Array_of (Whole I32))) with is_rest = true } ])));
+  check "near miss: void is not untyped, and none is not one" (not (Typing_shapes.is_same_signature (signature Void_result []) (signature Untyped_result [])) && not (Typing_shapes.is_same_signature None (signature Void_result [])) && Typing_shapes.is_same_signature None None);
+  check "records in another order are one type in a signature"
+    (Typing_shapes.is_same_signature (signature (Typed_result (Record [ ("a", Text); ("b", Number) ])) []) (signature (Typed_result (Record [ ("b", Number); ("a", Text) ])) []));
   check "kava's conversions are reserved, `indexOfFrom` last" (List.nth Typing_shapes.reserved_names 7 = "indexOfFrom" && List.length Typing_shapes.reserved_names = 8)
 
 (* ---- Typing_texts: each refusal text is a corpus strip refusal's, copied
@@ -254,9 +275,9 @@ let () =
     "`a` is i64, and a pattern gives it a value with no known type: write `a` by itself, `a = ...`, where its value is held to its type, or bind the pattern's values to new names";
   let place_texts =
     Known.
-      [ Function_result "`u`"; Untyped_parameters "keep"; Thrown; Enclosing_array; Enclosing_object; Untyped_code "Box.put"; Untyped_method "call";
+      [ Function_result (Named_function "u"); Untyped_parameters "keep"; Thrown; Enclosing_array; Enclosing_object; Untyped_code "Box.put"; Untyped_method "call";
         Local_method ("set", "m"); Property_target (To_member (name "w", "a")); Accumulated; Function_value "compare";
-        Joined { other = Array_lit ([], written_at 0); operator = "?:"; fix = Type_the_place }; Joined { other = name "ns"; operator = "??"; fix = Other_type (Array_of (Whole I64)) } ]
+        Joined { other = Array_lit ([], written_at 0); operator = Conditional_join; fix = Type_the_place }; Joined { other = name "ns"; operator = Nullish_join; fix = Other_type (Array_of (Whole I64)) } ]
   in
   same_text "the untyped places, as the corpus's refusals say them" (String.concat "|" (List.map Typing_texts.untyped_place_text place_texts))
     (String.concat "|"
@@ -264,6 +285,9 @@ let () =
          "the object it goes in has no type"; "`Box.put` is untyped code"; "`call` is a method of a value with no known type"; "`set` is a method of `m`, which has no type";
          "`w.a` is a property of a value with no known type"; "it would be `reduce`'s accumulator, an untyped parameter";
          "`compare` is a function value, which Kava can't type yet"; "it meets `[...]` at `?:` with no type in common"; "it meets `ns` at `??` with no type in common" ]);
+  same_text "a function as a message names it" (String.concat "|" (List.map Typing_texts.function_name_text Known.[ Named_function "f"; Comparator; Anonymous ]))
+    "`f`|the comparator|the function";
+  same_text "the join operators" (String.concat " " (List.map Typing_texts.join_operator_text Known.[ And_join; Or_join; Nullish_join; Conditional_join ])) "&& || ?? ?:";
   same_text "an item target's text" (Typing_texts.untyped_place_text (Item_target (To_index (name "xs", binary Add (name "i") (integer 1.0)))))
     "`xs[i + 1]` is an item of a value with no known type";
   same_text "the given values a reason names" (Typing_texts.reason (Given_both (Described_shape (Whole I32), Described_literal)) ^ "; " ^ Typing_texts.reason (Given_both (Described_unassigned, Described_untyped)))
@@ -333,7 +357,17 @@ let () =
     ^ "console.log(new C0().m0());\n"
   in
   let long = classes_read (chain 400) in
-  check "a 400-class chain flattens: its last class reaches the first's method" (Class_table.inherited_method long ~class_name:"C399" "m0" <> None)
+  check "a 400-class chain flattens: its last class reaches the first's method" (Class_table.inherited_method long ~class_name:"C399" "m0" <> None);
+  (* The class checks over a chain, the tree read beforehand: their words
+     grow with the chain, not with its square. *)
+  let words length =
+    let owned = owned (chain length) in
+    let before = Gc.minor_words () in
+    ignore (Class_checks.checked_classes owned.reader owned.tree);
+    Gc.minor_words () -. before
+  in
+  let ratio = words 2000 /. words 500 in
+  check (Printf.sprintf "the class checks of a 500- against a 2000-class chain are linear: words ratio %.2f (bound 5.0)" ratio) (ratio <= 5.0)
 
 (* ---- Class_checks: the corpus's refusals, each beside a near miss ---- *)
 
@@ -412,6 +446,16 @@ let () =
   same_text "a method shadowing a field"
     (class_outcome "class A {\n  n: i32 = 1;\n}\nclass B extends A {\n  n(): i32 {\n    return 1;\n  }\n}\nconsole.log(new B().n());\n")
     "kava: type: `B.n` is a method, and `n` above it a field: a subclass's member keeps its parent's types: rename one (line 5, column 3)";
+  (* The front end refuses a subclass before its parent and two classes of
+     one name, so Class_table sees neither: a parent always comes first,
+     and Class_table.indexed's assertion holds. *)
+  let parse_refused = "before typing: the program without its additions is not in the JavaScript subset: unsupported: " in
+  same_text "a subclass before its parent is the front end's refusal" (class_outcome "class B extends A {}\nclass A {}\nconsole.log(new B());\n")
+    (parse_refused ^ "`extends` of anything but a class declared above");
+  same_text "near miss: its parent first" (class_outcome "class A {}\nclass B extends A {}\nconsole.log(new B());\n") "ok";
+  same_text "two top-level classes of one name are the front end's refusal" (class_outcome "class A {}\nclass A {}\nconsole.log(new A());\n")
+    (parse_refused ^ "two classes named `A`");
+  same_text "near miss: two names" (class_outcome "class A {}\nclass B {}\nconsole.log(new A(), new B());\n") "ok";
   (* The corpus: every program whose class checks refuse is refused by the
      Roc with the same text, at the same place. *)
   let compared = ref 0 and differing = ref [] in

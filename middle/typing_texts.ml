@@ -214,8 +214,14 @@ let pattern_write_refusal local shape =
   let by_itself = "write `" ^ local ^ "` by itself, `" ^ local ^ " = ...`, " ^ held in
   typed ^ ", and " ^ given ^ ": " ^ by_itself ^ ", or bind the pattern's values to new names"
 
+let comparator_name = "the comparator"
+
+let function_name_text = function Named_function named -> "`" ^ named ^ "`" | Comparator -> comparator_name | Anonymous -> "the function"
+
+let join_operator_text = function And_join -> "&&" | Or_join -> "||" | Nullish_join -> "??" | Conditional_join -> "?:"
+
 let untyped_place_text = function
-  | Function_result function_name -> function_name ^ " has no result type"
+  | Function_result named -> function_name_text named ^ " has no result type"
   | Enclosing_array -> "the array it goes in has no type"
   | Enclosing_object -> "the object it goes in has no type"
   | Property_target target -> "`" ^ Expression_text.target_spelling target ^ "` is a property of a value with no known type"
@@ -231,12 +237,10 @@ let untyped_place_text = function
   | Accumulated -> "it would be `reduce`'s accumulator, an untyped parameter"
   | Free_name free -> "it is given to `" ^ free ^ "`, a name with no place the type rules see"
   | Function_value holder -> "`" ^ holder ^ "` is a function value, which Kava can't type yet"
-  | Joined { other; operator; fix = _ } -> "it meets `" ^ Expression_text.spelling other ^ "` at `" ^ operator ^ "` with no type in common"
+  | Joined { other; operator; fix = _ } -> "it meets `" ^ Expression_text.spelling other ^ "` at `" ^ join_operator_text operator ^ "` with no type in common"
 
 let power_allowed =
   "`**` takes two i32s or two i64s (an integer literal takes the other side's type); " ^ "any other power needs a function of your own, with no operator"
-
-let comparator_name = "the comparator"
 
 let operator_verb : Ast.binary_operator -> string = function
   | Add -> "adds"
@@ -249,3 +253,62 @@ let operator_verb : Ast.binary_operator -> string = function
   | Bit_and | Bit_or | Bit_exclusive_or | Shift_left | Shift_right | Shift_right_unsigned -> "combines"
 
 let compound_text operator = Expression_text.operator_spelling operator ^ "="
+
+(* A signature's parameter as a refusal writes it, a rest marked. *)
+let rest_mark (parameter : Typing_shapes.parameter_types) = if parameter.is_rest then "..." else ""
+
+let signature_text method_name (found : Typing_shapes.function_types option) =
+  match found with
+  | Some types ->
+    let parameters =
+      Long_lists.map
+        (fun (parameter : Typing_shapes.parameter_types) ->
+          let named = rest_mark parameter ^ parameter.name in
+          match parameter.shape with Some shape -> named ^ ": " ^ Kava_types.spelling shape | None -> named)
+        types.parameters
+    in
+    let result = match types.result with Typed_result shape -> ": " ^ Kava_types.spelling shape | Void_result -> ": void" | Untyped_result -> "" in
+    "`" ^ method_name ^ "(" ^ String.concat ", " parameters ^ ")" ^ result ^ "`"
+  | None -> "untyped"
+
+type class_refusal =
+  | Void_named
+  | Typescript_named of string
+  | Class_missing of string
+  | Field_valueless of { owner : string; field_name : string; shape : Kava_types.shape }
+  | Field_misspelled of { written : string; value : float; is_negated : bool; shape : Kava_types.shape }
+  | Field_unliteral of { owner : string; field_name : string; shape : Kava_types.shape; written : string }
+  | Field_redeclared of { class_name : string; member_name : string; own : Kava_types.shape; inherited : Kava_types.shape }
+  | Field_over_method of { class_name : string; member_name : string }
+  | Method_over_field of { class_name : string; member_name : string }
+  | Method_retyped of { class_name : string; member_name : string; own : Typing_shapes.function_types option; inherited : Typing_shapes.function_types option }
+
+let keeps = "a subclass's member keeps its parent's types"
+
+let class_refusal_text refusal =
+  let member class_name member_name why = "`" ^ class_name ^ "." ^ member_name ^ "` " ^ why in
+  let declared field_name shape = field_name ^ ": " ^ name shape in
+  "type: "
+  ^
+  match refusal with
+  | Void_named -> "`void` is only a function's result, written `): void`; a value has a type: name it"
+  | Typescript_named class_name ->
+    "`" ^ class_name ^ "` is TypeScript's, and KavaScript has no such type: write the value's own type, "
+    ^ "a scalar (`number`, `i64`, `string`, ...), an array, a record or a class"
+  | Class_missing class_name -> "`" ^ class_name ^ "` names no class of this program: declare `class " ^ class_name ^ "`, or name a class it declares"
+  | Field_valueless { owner; field_name; shape } ->
+    "`" ^ owner ^ "`'s field `" ^ field_name ^ "` has no value: write `" ^ declared field_name shape ^ " = <a literal>;`"
+  | Field_misspelled { written; value; is_negated; shape } ->
+    let whole = (if is_negated then "-" else "") ^ Expression_text.number_text value in
+    "`" ^ written ^ "` is spelled with a decimal point or an exponent, and an " ^ name shape ^ " takes an integer literal: write `" ^ whole ^ "`"
+  | Field_unliteral { owner; field_name; shape; written } ->
+    "`" ^ owner ^ "`'s field `" ^ field_name ^ "` is given `" ^ written ^ "`, and a declared field's value is a literal of its type: write `"
+    ^ declared field_name shape ^ " = <a literal>;` and set `this." ^ field_name ^ " = " ^ written ^ "` in the constructor"
+  | Field_redeclared { class_name; member_name; own; inherited } ->
+    member class_name member_name
+      ("is `" ^ Kava_types.spelling own ^ "`, and the field it redeclares is `" ^ Kava_types.spelling inherited ^ "`: " ^ keeps)
+  | Field_over_method { class_name; member_name } -> member class_name member_name ("is a field, and `" ^ member_name ^ "` above it a method: " ^ keeps ^ ": rename one")
+  | Method_over_field { class_name; member_name } -> member class_name member_name ("is a method, and `" ^ member_name ^ "` above it a field: " ^ keeps ^ ": rename one")
+  | Method_retyped { class_name; member_name; own; inherited } ->
+    member class_name member_name
+      ("is " ^ signature_text member_name own ^ ", and the method it overrides is " ^ signature_text member_name inherited ^ ": " ^ keeps)

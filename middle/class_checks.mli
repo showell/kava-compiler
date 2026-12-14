@@ -13,10 +13,6 @@
 (* The program's classes, checked; or the first refusal, at Typing. *)
 val checked_classes : Reader_facts.t -> Resolve.resolved_program -> (Class_table.t, Refusal.t) result
 
-(* A method's signature as a refusal writes it, `` `get(x: i32): number` ``,
-   or `untyped` for none (KavaTypingClasses.signature_text). *)
-val signature_text : string -> Typing_shapes.function_types option -> string
-
 (* The class names a type names, inside arrays, records and a Map's
    values (KavaTypingClasses.classes_named). *)
 val classes_named : Kava_types.shape -> string list

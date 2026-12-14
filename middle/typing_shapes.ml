@@ -98,11 +98,34 @@ type result_type = Typed_result of Kava_types.shape | Void_result | Untyped_resu
 
 type function_types = { name : string option; parameters : parameter_types list; result : result_type }
 
-let filled_parameter (signature : function_types) index =
-  let count = List.length signature.parameters in
-  let found =
-    match List.rev signature.parameters with
-    | last :: _ when last.is_rest && index + 1 >= count -> Some last
-    | _ -> if index < count then Some (List.nth signature.parameters index) else None
+(* A rest parameter as one argument sees it: its item's type. *)
+let argument_parameter (parameter : parameter_types) =
+  match parameter with { is_rest = true; shape = Some (Array_of item); _ } -> { parameter with shape = Some item } | _ -> parameter
+
+let filled_parameters (signature : function_types) count =
+  let rec fill index (left : parameter_types list) filled =
+    if index >= count then List.rev filled
+    else
+      match left with
+      | [ last ] when last.is_rest -> fill (index + 1) left (Some (argument_parameter last) :: filled)
+      | parameter :: rest -> fill (index + 1) rest (Some (argument_parameter parameter) :: filled)
+      | [] -> fill (index + 1) [] (None :: filled)
   in
-  match found with Some ({ is_rest = true; shape = Some (Array_of item); _ } as rest) -> Some { rest with shape = Some item } | other -> other
+  fill 0 signature.parameters []
+
+let is_same_shape one other : bool =
+  match (one, other) with Some one, Some other -> Kava_types.equal one other | None, None -> true | Some _, None | None, Some _ -> false
+
+let is_same_signature (one : function_types option) (other : function_types option) : bool =
+  match (one, other) with
+  | None, None -> true
+  | Some one, Some other ->
+    let is_same_parameter (mine : parameter_types) (theirs : parameter_types) : bool = mine.is_rest = theirs.is_rest && is_same_shape mine.shape theirs.shape in
+    let is_same_result : bool =
+      match (one.result, other.result) with
+      | Typed_result mine, Typed_result theirs -> Kava_types.equal mine theirs
+      | Void_result, Void_result | Untyped_result, Untyped_result -> true
+      | _ -> false
+    in
+    List.compare_lengths one.parameters other.parameters = 0 && List.for_all2 is_same_parameter one.parameters other.parameters && is_same_result
+  | Some _, None | None, Some _ -> false

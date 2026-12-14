@@ -2,7 +2,7 @@
 
 exception Refused of Refusal.t
 
-let refused (position : Lexer.source_position) why = raise (Refused { Refusal.rule = Typing; why = "type: " ^ why; position })
+let refused (position : Lexer.source_position) refusal = raise (Refused { Refusal.rule = Typing; why = Typing_texts.class_refusal_text refusal; position })
 
 let classes_named shape =
   let rec add names (shape : Kava_types.shape) =
@@ -46,36 +46,6 @@ let function_types (signature : Reader_facts.signature) : Typing_shapes.function
         signature.parameters;
     result = (match signature.result with Typed_result typed -> Typed_result typed.shape | Void_result -> Void_result | Untyped_result -> Untyped_result) }
 
-let rest_mark (parameter : Typing_shapes.parameter_types) = if parameter.is_rest then "..." else ""
-
-let signature_text method_name (found : Typing_shapes.function_types option) =
-  match found with
-  | Some types ->
-    let parameters =
-      Long_lists.map
-        (fun (parameter : Typing_shapes.parameter_types) ->
-          let named = rest_mark parameter ^ parameter.name in
-          match parameter.shape with Some shape -> named ^ ": " ^ Kava_types.spelling shape | None -> named)
-        types.parameters
-    in
-    let result = match types.result with Typed_result shape -> ": " ^ Kava_types.spelling shape | Void_result -> ": void" | Untyped_result -> "" in
-    "`" ^ method_name ^ "(" ^ String.concat ", " parameters ^ ")" ^ result ^ "`"
-  | None -> "untyped"
-
-(* A signature's types alone, its parameters' names left out, a rest
-   marked (KavaTypingClasses.signature_types). *)
-let signature_types (found : Typing_shapes.function_types option) =
-  match found with
-  | Some types ->
-    let parameters =
-      Long_lists.map
-        (fun (parameter : Typing_shapes.parameter_types) -> rest_mark parameter ^ match parameter.shape with Some shape -> Kava_types.spelling shape | None -> "?")
-        types.parameters
-    in
-    let result = match types.result with Typed_result shape -> Kava_types.spelling shape | Void_result -> "void" | Untyped_result -> "?" in
-    "(" ^ String.concat ", " parameters ^ "):" ^ result
-  | None -> "untyped"
-
 (* A member a class writes: a field of its type, or a method, by its
    function's position. *)
 type own = Own_field of Kava_types.shape | Own_method of Lexer.source_position
@@ -86,19 +56,15 @@ let override_checked classes signatures ~class_name ~member_name ~own ~(position
   | Some { parent_name = Some parent; _ } -> (
     let field_above = Class_table.field_type classes ~class_name:parent member_name in
     let method_above = Class_table.inherited_method classes ~class_name:parent member_name in
-    let refuse why = refused position ("`" ^ class_name ^ "." ^ member_name ^ "` " ^ why) in
-    let keeps = "a subclass's member keeps its parent's types" in
     let signature_at (at : Lexer.source_position) = Hashtbl.find_opt signatures at.offset in
     match (own, field_above, method_above) with
     | Own_field shape, Some above, _ ->
-      if not (Kava_types.equal shape above) then
-        refuse ("is `" ^ Kava_types.spelling shape ^ "`, and the field it redeclares is `" ^ Kava_types.spelling above ^ "`: " ^ keeps)
-    | Own_field _, None, Some _ -> refuse ("is a field, and `" ^ member_name ^ "` above it a method: " ^ keeps ^ ": rename one")
+      if not (Kava_types.equal shape above) then refused position (Field_redeclared { class_name; member_name; own = shape; inherited = above })
+    | Own_field _, None, Some _ -> refused position (Field_over_method { class_name; member_name })
     | Own_method at, _, Some (above : Class_table.method_place) ->
       let mine = signature_at at and theirs = signature_at above.position in
-      if signature_types mine <> signature_types theirs then
-        refuse ("is " ^ signature_text member_name mine ^ ", and the method it overrides is " ^ signature_text member_name theirs ^ ": " ^ keeps)
-    | Own_method _, Some _, None -> refuse ("is a method, and `" ^ member_name ^ "` above it a field: " ^ keeps ^ ": rename one")
+      if not (Typing_shapes.is_same_signature mine theirs) then refused position (Method_retyped { class_name; member_name; own = mine; inherited = theirs })
+    | Own_method _, Some _, None -> refused position (Method_over_field { class_name; member_name })
     | _ -> ())
   | _ -> ()
 
@@ -107,9 +73,8 @@ let override_checked classes signatures ~class_name ~member_name ~own ~(position
 let field_value_checked (reader : Reader_facts.t) (field : Reader_facts.typed_field) =
   let here = (Tokens.get reader.tokens field.name_index).position in
   let field_name = token_text reader field.name_index in
-  let declared = field_name ^ ": " ^ Typing_shapes.written_name field.shape in
   match field.value with
-  | Uninitialized _ -> refused here ("`" ^ field_owner field ^ "`'s field `" ^ field_name ^ "` has no value: write `" ^ declared ^ " = <a literal>;`")
+  | Uninitialized _ -> refused here (Field_valueless { owner = field_owner field; field_name; shape = field.shape })
   | Initialized stretch -> (
     let kind index = (Tokens.get reader.tokens index).kind in
     let first = kind stretch.first and second = kind (Tokens.next stretch.first) in
@@ -135,18 +100,10 @@ let field_value_checked (reader : Reader_facts.t) (field : Reader_facts.typed_fi
     if not is_fitting then begin
       let is_negated : bool = first = Punct "-" in
       let literal = if is_negated then second else first in
-      let value_text = Tokens.one_line reader.tokens reader.text ~first:stretch.first ~past:stretch.past in
+      let written = Tokens.one_line reader.tokens reader.text ~first:stretch.first ~past:stretch.past in
       match (literal, field.shape) with
-      | Number (value, Decimal), (Whole _ as shape) when Float.trunc value = value ->
-        let whole = (if is_negated then "-" else "") ^ Expression_text.number_text value in
-        let spelled = "is spelled with a decimal point or an exponent" in
-        let takes = "an " ^ Typing_shapes.written_name shape ^ " takes an integer literal" in
-        refused here ("`" ^ value_text ^ "` " ^ spelled ^ ", and " ^ takes ^ ": write `" ^ whole ^ "`")
-      | _ ->
-        let owned = "`" ^ field_owner field ^ "`'s field `" ^ field_name ^ "` is given `" ^ value_text ^ "`" in
-        let rule = "a declared field's value is a literal of its type" in
-        let set_it = "set `this." ^ field_name ^ " = " ^ value_text ^ "` in the constructor" in
-        refused here (owned ^ ", and " ^ rule ^ ": write `" ^ declared ^ " = <a literal>;` and " ^ set_it)
+      | Number (value, Decimal), (Whole _ as shape) when Float.trunc value = value -> refused here (Field_misspelled { written; value; is_negated; shape })
+      | _ -> refused here (Field_unliteral { owner = field_owner field; field_name; shape = field.shape; written })
     end)
 
 let checked (reader : Reader_facts.t) (resolved : Resolve.resolved_program) =
@@ -188,13 +145,9 @@ let checked (reader : Reader_facts.t) (resolved : Resolve.resolved_program) =
   List.iter
     (fun (class_name, at) ->
       let position = position_placed reader at in
-      if class_name = "void" then refused position "`void` is only a function's result, written `): void`; a value has a type: name it";
-      if List.mem class_name typescript_only_names then
-        refused position
-          ("`" ^ class_name ^ "` is TypeScript's, and KavaScript has no such type: write the value's own type, "
-          ^ "a scalar (`number`, `i64`, `string`, ...), an array, a record or a class");
-      if Class_table.class_named classes class_name = None then
-        refused position ("`" ^ class_name ^ "` names no class of this program: declare `class " ^ class_name ^ "`, or name a class it declares"))
+      if class_name = "void" then refused position Void_named;
+      if List.mem class_name typescript_only_names then refused position (Typescript_named class_name);
+      if Class_table.class_named classes class_name = None then refused position (Class_missing class_name))
     places;
   List.iter (field_value_checked reader) reader.typed_fields;
   (* Each function's signature by its written offset, the first given. *)

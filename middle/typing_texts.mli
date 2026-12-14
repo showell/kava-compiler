@@ -35,6 +35,12 @@ val fix : Known.known -> fitting -> string
 (* Why a pattern may not write a local held to its type, and the fixes. *)
 val pattern_write_refusal : string -> Kava_types.shape -> string
 
+(* A function as a message names it: `` `f` ``, `the comparator`, `the function`. *)
+val function_name_text : Known.function_name -> string
+
+(* A join's operator as written. *)
+val join_operator_text : Known.join_operator -> string
+
 (* An untyped place, as a refusal says it. *)
 val untyped_place_text : Known.untyped_place -> string
 
@@ -59,3 +65,27 @@ val operator_verb : Ast.binary_operator -> string
 
 (* A compound assignment's operator, `+=` (KavaTypingSyntax.compound_text). *)
 val compound_text : Ast.binary_operator -> string
+
+(* A method's signature as a refusal writes it, `` `get(x: i32): number` ``,
+   or `untyped` for none (KavaTypingClasses.signature_text). *)
+val signature_text : string -> Typing_shapes.function_types option -> string
+
+(* What the class checks refuse (KavaTypingClasses): a type naming `void`,
+   a TypeScript-only name or no class of the program; a declared field with
+   no value, a whole value spelled `2.0`, or no literal of its type ([written]
+   is the value as the program writes it); a member that doesn't keep its
+   parent's types. *)
+type class_refusal =
+  | Void_named
+  | Typescript_named of string
+  | Class_missing of string
+  | Field_valueless of { owner : string; field_name : string; shape : Kava_types.shape }
+  | Field_misspelled of { written : string; value : float; is_negated : bool; shape : Kava_types.shape }
+  | Field_unliteral of { owner : string; field_name : string; shape : Kava_types.shape; written : string }
+  | Field_redeclared of { class_name : string; member_name : string; own : Kava_types.shape; inherited : Kava_types.shape }
+  | Field_over_method of { class_name : string; member_name : string }
+  | Method_over_field of { class_name : string; member_name : string }
+  | Method_retyped of { class_name : string; member_name : string; own : Typing_shapes.function_types option; inherited : Typing_shapes.function_types option }
+
+(* A class check's refusal text, `type: ` first. *)
+val class_refusal_text : class_refusal -> string

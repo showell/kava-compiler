@@ -77,8 +77,12 @@ type known = Declared of Kava_types.shape | Plain of Kava_types.shape | Literal 
 
 type join_fix = Other_type of Kava_types.shape | Type_the_name of string | Type_the_parameter of string | Type_the_place | Type_the_source
 
+type function_name = Named_function of string | Comparator | Anonymous
+
+type join_operator = And_join | Or_join | Nullish_join | Conditional_join
+
 type untyped_place =
-  | Function_result of string
+  | Function_result of function_name
   | Enclosing_array
   | Enclosing_object
   | Property_target of Ast.target
@@ -94,7 +98,7 @@ type untyped_place =
   | Accumulated
   | Free_name of string
   | Function_value of string
-  | Joined of { other : Ast.expression; operator : string; fix : join_fix }
+  | Joined of { other : Ast.expression; operator : join_operator; fix : join_fix }
 
 type want = Want of Kava_types.shape | Free
 

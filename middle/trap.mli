@@ -17,11 +17,16 @@ type position = Lexer.source_position
 
 (* An operation on an integer type that can leave its range, or a
    conversion to one. A [Converted] trap's integer type is its target. *)
+(* The compound assignments that can trap: an integer's `+=`, `-=`, `*=`
+   and `%=`. A division is refused on integers, a bitwise or a comparing
+   operator gives no trap, and `**=` is refused. *)
+type compound_operator = Add_assign | Subtract_assign | Multiply_assign | Remainder_assign
+
 type integer_operation =
   | Overflow
   | Remainder
   | Negated
-  | Compound of Ast.binary_operator  (* `x += e`, as its operator *)
+  | Compound of compound_operator  (* `x += e`, as its operator *)
   | Stepped of Ast.step * Ast.fixity
   | Divided  (* divTrunc *)
   | Floored  (* divFloor *)
@@ -52,6 +57,9 @@ type anchor = { span : Edits.span; operator : position }
    traps are one when their positions' offsets and operations are equal;
    the anchor is a function of the node at that position. *)
 type t = { position : position; operation : operation; anchor : anchor }
+
+(* The compound assignment of a binary operator that can trap, or None. *)
+val compound_assignment : Ast.binary_operator -> compound_operator option
 
 (* Whether two traps are one: the key, (offset, operation), the anchor left
    out. *)

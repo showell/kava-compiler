@@ -111,10 +111,17 @@ type join_fix =
   | Type_the_place  (* a literal, which takes the type of the place it goes to *)
   | Type_the_source  (* any other value with no type, annotated where it comes from *)
 
+(* A function as a message names it: by its name, or as the comparator,
+   or, with no name, as the function (KavaTypingFunctions.roc:106-112). *)
+type function_name = Named_function of string | Comparator | Anonymous
+
+(* The operator that joins two values: `&&`, `||`, `??`, `?:`. *)
+type join_operator = And_join | Or_join | Nullish_join | Conditional_join
+
 (* An untyped place a typed array or record reaches
    (KavaTypingTypes.UntypedPlace; KavaTypingLocals.kept_typed). *)
 type untyped_place =
-  | Function_result of string  (* the Roc's ResultOf: the function, as the message names it *)
+  | Function_result of function_name  (* the Roc's ResultOf *)
   | Enclosing_array  (* ArrayLiteral: the array it goes in *)
   | Enclosing_object  (* ObjectLiteral *)
   | Property_target of Ast.target  (* PropertyOf: the property written *)
@@ -130,7 +137,7 @@ type untyped_place =
   | Accumulated  (* `reduce`'s initial value, its untyped accumulator *)
   | Free_name of string  (* a name the program declares where Resolve places nothing *)
   | Function_value of string  (* a function value called by the name that holds it *)
-  | Joined of { other : Ast.expression; operator : string; fix : join_fix }
+  | Joined of { other : Ast.expression; operator : join_operator; fix : join_fix }
       (* JoinedWith: the other side of `&&`, `||`, `??` or `?:`, and the operator *)
 
 (* What a place wants of a value walked into it: a type known before the
