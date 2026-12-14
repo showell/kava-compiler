@@ -1,0 +1,115 @@
+kava-reader 1
+file	"contract-offsets-small.kava"
+strip_edits	11
+strip_edits	0	{start=163, end=168, text=""}
+strip_edits	1	{start=169, end=174, text=""}
+strip_edits	2	{start=174, end=205, text=""}
+strip_edits	3	{start=240, end=245, text=""}
+strip_edits	4	{start=246, end=251, text=""}
+strip_edits	5	{start=251, end=282, text=""}
+strip_edits	6	{start=316, end=321, text=""}
+strip_edits	7	{start=322, end=327, text=""}
+strip_edits	8	{start=327, end=359, text=""}
+strip_edits	9	{start=393, end=398, text=""}
+strip_edits	10	{start=399, end=404, text=""}
+checked_edits	19
+checked_edits	0	{start=163, end=168, text=""}
+checked_edits	1	{start=169, end=174, text=""}
+checked_edits	2	{start=174, end=205, text=""}
+checked_edits	3	{start=210, end=216, text="{ const result ="}
+checked_edits	4	{start=219, end=219, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-offsets-small.kava, line 3)\"); return result; }"}
+checked_edits	5	{start=240, end=245, text=""}
+checked_edits	6	{start=246, end=251, text=""}
+checked_edits	7	{start=251, end=282, text=""}
+checked_edits	8	{start=287, end=293, text="{ const result ="}
+checked_edits	9	{start=296, end=296, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-offsets-small.kava, line 6)\"); return result; }"}
+checked_edits	10	{start=316, end=321, text=""}
+checked_edits	11	{start=322, end=327, text=""}
+checked_edits	12	{start=327, end=359, text=""}
+checked_edits	13	{start=364, end=370, text="{ const result ="}
+checked_edits	14	{start=373, end=373, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-offsets-small.kava, line 9)\"); return result; }"}
+checked_edits	15	{start=393, end=398, text=""}
+checked_edits	16	{start=399, end=404, text=""}
+checked_edits	17	{start=409, end=415, text="{ const result ="}
+checked_edits	18	{start=449, end=449, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-offsets-small.kava, line 12)\"); return result; }"}
+body_wraps	0
+uses	26
+uses	0	{name="less", index=1, line=3, column=10, role=Bound, code=Ordinary}
+uses	1	{name="w", index=3, line=3, column=15, role=Bound, code=Ordinary}
+uses	2	{name="w", index=10, line=3, column=37, role=Read, code=Clausal}
+uses	3	{name="w", index=16, line=3, column=49, role=Read, code=Clausal}
+uses	4	{name="w", index=23, line=4, column=10, role=Read, code=Ordinary}
+uses	5	{name="greater", index=27, line=6, column=10, role=Bound, code=Ordinary}
+uses	6	{name="w", index=29, line=6, column=18, role=Bound, code=Ordinary}
+uses	7	{name="w", index=36, line=6, column=40, role=Read, code=Clausal}
+uses	8	{name="w", index=42, line=6, column=52, role=Read, code=Clausal}
+uses	9	{name="w", index=49, line=7, column=10, role=Read, code=Ordinary}
+uses	10	{name="atMost", index=53, line=9, column=10, role=Bound, code=Ordinary}
+uses	11	{name="w", index=55, line=9, column=17, role=Bound, code=Ordinary}
+uses	12	{name="w", index=62, line=9, column=39, role=Read, code=Clausal}
+uses	13	{name="w", index=68, line=9, column=52, role=Read, code=Clausal}
+uses	14	{name="w", index=75, line=10, column=10, role=Read, code=Ordinary}
+uses	15	{name="caller", index=79, line=12, column=10, role=Bound, code=Ordinary}
+uses	16	{name="v", index=81, line=12, column=17, role=Bound, code=Ordinary}
+uses	17	{name="less", index=89, line=13, column=10, role=Read, code=Ordinary}
+uses	18	{name="v", index=91, line=13, column=15, role=Read, code=Ordinary}
+uses	19	{name="greater", index=94, line=13, column=20, role=Read, code=Ordinary}
+uses	20	{name="v", index=96, line=13, column=28, role=Read, code=Ordinary}
+uses	21	{name="atMost", index=99, line=13, column=33, role=Read, code=Ordinary}
+uses	22	{name="v", index=101, line=13, column=40, role=Read, code=Ordinary}
+uses	23	{name="console", index=105, line=15, column=1, role=Read, code=Ordinary}
+uses	24	{name="log", index=107, line=15, column=9, role=Field, code=Ordinary}
+uses	25	{name="caller", index=109, line=15, column=13, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	4
+bodies	0	{first=22, past=25}
+bodies	1	{first=48, past=51}
+bodies	2	{first=74, past=77}
+bodies	3	{first=88, past=104}
+loop_bodies	0
+sites	1
+sites	0	{index=107, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	4
+functions	0	{name="less", first=22, past=25}
+functions	1	{name="greater", first=48, past=51}
+functions	2	{name="atMost", first=74, past=77}
+functions	3	{name="caller", first=88, past=104}
+bodies_typed	4
+bodies_typed	0	{first=22, past=25, typed=true}
+bodies_typed	1	{first=48, past=51, typed=true}
+bodies_typed	2	{first=74, past=77, typed=true}
+bodies_typed	3	{first=88, past=104, typed=true}
+edge_guards	4
+edge_guards	0	{name="less", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type w: i64", line=3}]}
+edge_guards	1	{name="greater", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type w: i64", line=6}]}
+edge_guards	2	{name="atMost", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type w: i64", line=9}]}
+edge_guards	3	{name="caller", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type v: i64", line=12}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	3
+contracted_functions	0	{site=0, name="less", parameters=[{name="w", shape=Typed(i64, "i64")}], clauses=[{word=Requires, text="w + 3 * 3 < w + 4 * 4", at=9}]}
+contracted_functions	1	{site=26, name="greater", parameters=[{name="w", shape=Typed(i64, "i64")}], clauses=[{word=Requires, text="w + 4 * 4 > w + 3 * 3", at=35}]}
+contracted_functions	2	{site=52, name="atMost", parameters=[{name="w", shape=Typed(i64, "i64")}], clauses=[{word=Requires, text="w + 4 * 4 <= w + 5 * 5", at=61}]}
+typed_names	0
+signatures	4
+signatures	0	{site=0, parameters=[{name="w", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
+signatures	1	{site=26, parameters=[{name="w", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
+signatures	2	{site=52, parameters=[{name="w", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
+signatures	3	{site=78, parameters=[{name="v", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
+typed_parameters	4
+typed_parameters	0	{index=3, shape=i64}
+typed_parameters	1	{index=29, shape=i64}
+typed_parameters	2	{index=55, shape=i64}
+typed_parameters	3	{index=81, shape=i64}
+typed_fields	0
+tree_cuts	0
+expects	0

@@ -1,0 +1,8 @@
+// An untyped function's parameter `half` is another variable than the
+// typed `half`, so its call takes no guard (kava once guarded it by its
+// spelling, and the checked run failed where node runs it).
+function half(n) { return Math.trunc((n) / ( 2)); }
+function untyped(half) {
+  return half("x");
+}
+console.log(half(8), untyped((s) => s + "?"));

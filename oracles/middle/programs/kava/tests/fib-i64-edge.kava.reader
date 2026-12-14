@@ -1,0 +1,88 @@
+kava-reader 1
+file	"fib-i64-edge.kava"
+strip_edits	6
+strip_edits	0	{start=275, end=280, text=""}
+strip_edits	1	{start=281, end=286, text=""}
+strip_edits	2	{start=329, end=334, text=""}
+strip_edits	3	{start=347, end=352, text=""}
+strip_edits	4	{start=370, end=375, text=""}
+strip_edits	5	{start=409, end=414, text=""}
+checked_edits	13
+checked_edits	0	{start=275, end=280, text=""}
+checked_edits	1	{start=281, end=286, text=""}
+checked_edits	2	{start=329, end=334, text=""}
+checked_edits	3	{start=339, end=339, text=" if (!($kava_is_i64(a))) $kava_fail(\"kava: type a: i64 failed (fib-i64-edge.kava, line 9)\");"}
+checked_edits	4	{start=347, end=352, text=""}
+checked_edits	5	{start=357, end=357, text=" if (!($kava_is_i64(b))) $kava_fail(\"kava: type b: i64 failed (fib-i64-edge.kava, line 10)\");"}
+checked_edits	6	{start=370, end=375, text=""}
+checked_edits	7	{start=409, end=414, text=""}
+checked_edits	8	{start=423, end=423, text=" if (!($kava_is_i64(next))) $kava_fail(\"kava: type next: i64 failed (fib-i64-edge.kava, line 12)\");"}
+checked_edits	9	{start=308, end=314, text="{ const result ="}
+checked_edits	10	{start=317, end=317, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (fib-i64-edge.kava, line 5)\"); return result; }"}
+checked_edits	11	{start=455, end=461, text="{ const result ="}
+checked_edits	12	{start=464, end=464, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (fib-i64-edge.kava, line 5)\"); return result; }"}
+body_wraps	0
+uses	23
+uses	0	{name="fib", index=1, line=5, column=10, role=Bound, code=Ordinary}
+uses	1	{name="n", index=3, line=5, column=14, role=Bound, code=Ordinary}
+uses	2	{name="n", index=12, line=6, column=7, role=Read, code=Ordinary}
+uses	3	{name="a", index=22, line=9, column=7, role=Bound, code=Ordinary}
+uses	4	{name="b", index=29, line=10, column=7, role=Bound, code=Ordinary}
+uses	5	{name="i", index=38, line=11, column=12, role=Bound, code=Ordinary}
+uses	6	{name="i", index=44, line=11, column=24, role=Read, code=Ordinary}
+uses	7	{name="n", index=46, line=11, column=28, role=Read, code=Ordinary}
+uses	8	{name="i", index=48, line=11, column=31, role=Updated, code=Ordinary}
+uses	9	{name="next", index=53, line=12, column=11, role=Bound, code=Ordinary}
+uses	10	{name="a", index=57, line=12, column=23, role=Read, code=Ordinary}
+uses	11	{name="b", index=59, line=12, column=27, role=Read, code=Ordinary}
+uses	12	{name="a", index=61, line=13, column=5, role=Assigned, code=Ordinary}
+uses	13	{name="b", index=63, line=13, column=9, role=Read, code=Ordinary}
+uses	14	{name="b", index=65, line=14, column=5, role=Assigned, code=Ordinary}
+uses	15	{name="next", index=67, line=14, column=9, role=Read, code=Ordinary}
+uses	16	{name="b", index=71, line=16, column=10, role=Read, code=Ordinary}
+uses	17	{name="console", index=74, line=18, column=1, role=Read, code=Ordinary}
+uses	18	{name="log", index=76, line=18, column=9, role=Field, code=Ordinary}
+uses	19	{name="fib", index=78, line=18, column=13, role=Read, code=Ordinary}
+uses	20	{name="console", index=84, line=19, column=1, role=Read, code=Ordinary}
+uses	21	{name="log", index=86, line=19, column=9, role=Field, code=Ordinary}
+uses	22	{name="fib", index=88, line=19, column=13, role=Read, code=Ordinary}
+constants	1
+constants	0	53
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=35, past=70}
+bodies	1
+bodies	0	{first=10, past=73}
+loop_bodies	1
+loop_bodies	0	{line=11, first=51, past=70}
+sites	2
+sites	0	{index=76, kind=Called("log")}
+sites	1	{index=86, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="fib", first=10, past=73}
+bodies_typed	1
+bodies_typed	0	{first=10, past=73, typed=true}
+edge_guards	1
+edge_guards	0	{name="fib", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=5}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	4
+typed_names	0	{index=22, shape=i64, text="i64"}
+typed_names	1	{index=29, shape=i64, text="i64"}
+typed_names	2	{index=38, shape=i32, text="i32"}
+typed_names	3	{index=53, shape=i64, text="i64"}
+signatures	1
+signatures	0	{site=0, parameters=[{name="n", shape=Typed(i32, "i32"), rest=false}], result=Typed(i64, "i64")}
+typed_parameters	1
+typed_parameters	0	{index=3, shape=i32}
+typed_fields	0
+tree_cuts	0
+expects	0

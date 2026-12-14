@@ -1,0 +1,55 @@
+kava-reader 1
+file	"contract-offsets-overflow-ensures.kava"
+strip_edits	3
+strip_edits	0	{start=592, end=597, text=""}
+strip_edits	1	{start=598, end=603, text=""}
+strip_edits	2	{start=603, end=680, text=""}
+checked_edits	5
+checked_edits	0	{start=592, end=597, text=""}
+checked_edits	1	{start=598, end=603, text=""}
+checked_edits	2	{start=603, end=680, text=""}
+checked_edits	3	{start=685, end=691, text="{ const result ="}
+checked_edits	4	{start=694, end=694, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-offsets-overflow-ensures.kava, line 5)\"); return result; }"}
+body_wraps	0
+uses	8
+uses	0	{name="h", index=1, line=5, column=10, role=Bound, code=Ordinary}
+uses	1	{name="w", index=3, line=5, column=12, role=Bound, code=Ordinary}
+uses	2	{name="result", index=10, line=5, column=33, role=Read, code=Clausal}
+uses	3	{name="result", index=16, line=5, column=69, role=Read, code=Clausal}
+uses	4	{name="w", index=23, line=6, column=10, role=Read, code=Ordinary}
+uses	5	{name="console", index=26, line=8, column=1, role=Read, code=Ordinary}
+uses	6	{name="log", index=28, line=8, column=9, role=Field, code=Ordinary}
+uses	7	{name="h", index=30, line=8, column=13, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=22, past=25}
+loop_bodies	0
+sites	1
+sites	0	{index=28, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="h", first=22, past=25}
+bodies_typed	1
+bodies_typed	0	{first=22, past=25, typed=true}
+edge_guards	1
+edge_guards	0	{name="h", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type w: i64", line=5}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	1
+contracted_functions	0	{site=0, name="h", parameters=[{name="w", shape=Typed(i64, "i64")}], clauses=[{word=Ensures, text="result + 3000000000 * 3000000000 <= result - 3000000000 * 3000000000", at=9}]}
+typed_names	0
+signatures	1
+signatures	0	{site=0, parameters=[{name="w", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
+typed_parameters	1
+typed_parameters	0	{index=3, shape=i64}
+typed_fields	0
+tree_cuts	0
+expects	0

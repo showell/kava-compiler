@@ -1,0 +1,66 @@
+kava-reader 1
+file	"edge-guard-inner-block.kava"
+strip_edits	2
+strip_edits	0	{start=198, end=203, text=""}
+strip_edits	1	{start=204, end=209, text=""}
+checked_edits	4
+checked_edits	0	{start=198, end=203, text=""}
+checked_edits	1	{start=204, end=209, text=""}
+checked_edits	2	{start=212, end=218, text="{ const result ="}
+checked_edits	3	{start=234, end=234, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (edge-guard-inner-block.kava, line 4)\"); return result; }"}
+body_wraps	0
+uses	15
+uses	0	{name="half", index=1, line=4, column=10, role=Bound, code=Ordinary}
+uses	1	{name="n", index=3, line=4, column=15, role=Bound, code=Ordinary}
+uses	2	{name="divTrunc", index=11, line=4, column=37, role=Read, code=Ordinary}
+uses	3	{name="n", index=13, line=4, column=46, role=Read, code=Ordinary}
+uses	4	{name="untyped", index=20, line=5, column=10, role=Bound, code=Ordinary}
+uses	5	{name="half", index=26, line=7, column=11, role=Bound, code=Ordinary}
+uses	6	{name="s", index=29, line=7, column=19, role=Bound, code=Ordinary}
+uses	7	{name="s", index=32, line=7, column=25, role=Read, code=Ordinary}
+uses	8	{name="console", index=36, line=8, column=5, role=Read, code=Ordinary}
+uses	9	{name="log", index=38, line=8, column=13, role=Field, code=Ordinary}
+uses	10	{name="half", index=40, line=8, column=17, role=Read, code=Ordinary}
+uses	11	{name="half", index=48, line=10, column=10, role=Read, code=Ordinary}
+uses	12	{name="console", index=54, line=12, column=1, role=Read, code=Ordinary}
+uses	13	{name="log", index=56, line=12, column=9, role=Field, code=Ordinary}
+uses	14	{name="untyped", index=58, line=12, column=13, role=Read, code=Ordinary}
+constants	1
+constants	0	26
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	3
+bodies	0	{first=10, past=18}
+bodies	1	{first=32, past=35}
+bodies	2	{first=24, past=53}
+loop_bodies	0
+sites	2
+sites	0	{index=38, kind=Called("log")}
+sites	1	{index=56, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	2
+functions	0	{name="half", first=10, past=18}
+functions	1	{name="untyped", first=24, past=53}
+bodies_typed	3
+bodies_typed	0	{first=10, past=18, typed=true}
+bodies_typed	1	{first=32, past=35, typed=false}
+bodies_typed	2	{first=24, past=53, typed=false}
+edge_guards	1
+edge_guards	0	{name="half", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=4}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	1
+signatures	0	{site=0, parameters=[{name="n", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
+typed_parameters	1
+typed_parameters	0	{index=3, shape=i32}
+typed_fields	0
+tree_cuts	0
+expects	0

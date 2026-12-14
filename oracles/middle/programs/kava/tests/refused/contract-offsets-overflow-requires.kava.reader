@@ -1,0 +1,71 @@
+kava-reader 1
+file	"contract-offsets-overflow-requires.kava"
+strip_edits	5
+strip_edits	0	{start=677, end=682, text=""}
+strip_edits	1	{start=683, end=688, text=""}
+strip_edits	2	{start=688, end=756, text=""}
+strip_edits	3	{start=790, end=795, text=""}
+strip_edits	4	{start=796, end=801, text=""}
+checked_edits	9
+checked_edits	0	{start=677, end=682, text=""}
+checked_edits	1	{start=683, end=688, text=""}
+checked_edits	2	{start=688, end=756, text=""}
+checked_edits	3	{start=761, end=767, text="{ const result ="}
+checked_edits	4	{start=770, end=770, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-offsets-overflow-requires.kava, line 6)\"); return result; }"}
+checked_edits	5	{start=790, end=795, text=""}
+checked_edits	6	{start=796, end=801, text=""}
+checked_edits	7	{start=806, end=812, text="{ const result ="}
+checked_edits	8	{start=818, end=818, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-offsets-overflow-requires.kava, line 9)\"); return result; }"}
+body_wraps	0
+uses	12
+uses	0	{name="h", index=1, line=6, column=10, role=Bound, code=Ordinary}
+uses	1	{name="w", index=3, line=6, column=12, role=Bound, code=Ordinary}
+uses	2	{name="w", index=10, line=6, column=34, role=Read, code=Clausal}
+uses	3	{name="w", index=16, line=6, column=65, role=Read, code=Clausal}
+uses	4	{name="w", index=23, line=7, column=10, role=Read, code=Ordinary}
+uses	5	{name="caller", index=27, line=9, column=10, role=Bound, code=Ordinary}
+uses	6	{name="v", index=29, line=9, column=17, role=Bound, code=Ordinary}
+uses	7	{name="h", index=37, line=10, column=10, role=Read, code=Ordinary}
+uses	8	{name="v", index=39, line=10, column=12, role=Read, code=Ordinary}
+uses	9	{name="console", index=43, line=12, column=1, role=Read, code=Ordinary}
+uses	10	{name="log", index=45, line=12, column=9, role=Field, code=Ordinary}
+uses	11	{name="caller", index=47, line=12, column=13, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	2
+bodies	0	{first=22, past=25}
+bodies	1	{first=36, past=42}
+loop_bodies	0
+sites	1
+sites	0	{index=45, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	2
+functions	0	{name="h", first=22, past=25}
+functions	1	{name="caller", first=36, past=42}
+bodies_typed	2
+bodies_typed	0	{first=22, past=25, typed=true}
+bodies_typed	1	{first=36, past=42, typed=true}
+edge_guards	2
+edge_guards	0	{name="h", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type w: i64", line=6}]}
+edge_guards	1	{name="caller", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type v: i64", line=9}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	1
+contracted_functions	0	{site=0, name="h", parameters=[{name="w", shape=Typed(i64, "i64")}], clauses=[{word=Requires, text="w + 3000000000 * 3000000000 <= w - 3000000000 * 3000000000", at=9}]}
+typed_names	0
+signatures	2
+signatures	0	{site=0, parameters=[{name="w", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
+signatures	1	{site=26, parameters=[{name="v", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
+typed_parameters	2
+typed_parameters	0	{index=3, shape=i64}
+typed_parameters	1	{index=29, shape=i64}
+typed_fields	0
+tree_cuts	0
+expects	0

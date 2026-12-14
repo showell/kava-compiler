@@ -1,0 +1,81 @@
+kava-reader 1
+file	"field-compound-item-trap.kava"
+strip_edits	6
+strip_edits	0	{start=226, end=240, text=""}
+strip_edits	1	{start=263, end=270, text=""}
+strip_edits	2	{start=294, end=308, text=""}
+strip_edits	3	{start=311, end=316, text=""}
+strip_edits	4	{start=317, end=329, text=""}
+strip_edits	5	{start=381, end=386, text=""}
+checked_edits	11
+checked_edits	0	{start=226, end=240, text=""}
+checked_edits	1	{start=254, end=254, text=" if (!((Array.isArray(rs) && rs.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"f\"]) && $kava_is_i32($kava_item_1.f)))))) $kava_fail(\"kava: type rs: { f: i32 }[] failed (field-compound-item-trap.kava, line 4)\");"}
+checked_edits	2	{start=263, end=270, text=""}
+checked_edits	3	{start=277, end=277, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type xs: i32[] failed (field-compound-item-trap.kava, line 5)\");"}
+checked_edits	4	{start=294, end=308, text=""}
+checked_edits	5	{start=311, end=316, text=""}
+checked_edits	6	{start=317, end=329, text=""}
+checked_edits	7	{start=360, end=366, text="{ const result ="}
+checked_edits	8	{start=373, end=373, text=" if (!(($kava_is_record(result, [\"f\"]) && $kava_is_i32(result.f)))) $kava_fail(\"kava: type result: { f: i32 } failed (field-compound-item-trap.kava, line 6)\"); return result; }"}
+checked_edits	9	{start=381, end=386, text=""}
+checked_edits	10	{start=391, end=391, text=" if (!($kava_is_i32(i))) $kava_fail(\"kava: type i: i32 failed (field-compound-item-trap.kava, line 10)\");"}
+body_wraps	0
+uses	19
+uses	0	{name="rs", index=1, line=4, column=7, role=Bound, code=Ordinary}
+uses	1	{name="xs", index=20, line=5, column=7, role=Bound, code=Ordinary}
+uses	2	{name="pick", index=31, line=6, column=10, role=Bound, code=Ordinary}
+uses	3	{name="ys", index=33, line=6, column=15, role=Bound, code=Ordinary}
+uses	4	{name="k", index=43, line=6, column=33, role=Bound, code=Ordinary}
+uses	5	{name="console", index=54, line=7, column=3, role=Read, code=Ordinary}
+uses	6	{name="log", index=56, line=7, column=11, role=Field, code=Ordinary}
+uses	7	{name="k", index=60, line=7, column=23, role=Read, code=Ordinary}
+uses	8	{name="ys", index=64, line=8, column=10, role=Read, code=Ordinary}
+uses	9	{name="i", index=71, line=10, column=5, role=Bound, code=Ordinary}
+uses	10	{name="pick", index=77, line=11, column=1, role=Read, code=Ordinary}
+uses	11	{name="rs", index=79, line=11, column=6, role=Read, code=Ordinary}
+uses	12	{name="xs", index=81, line=11, column=10, role=Read, code=Ordinary}
+uses	13	{name="i", index=83, line=11, column=13, role=Read, code=Ordinary}
+uses	14	{name="f", index=87, line=11, column=17, role=FieldWritten, code=Ordinary}
+uses	15	{name="console", index=91, line=12, column=1, role=Read, code=Ordinary}
+uses	16	{name="log", index=93, line=12, column=9, role=Field, code=Ordinary}
+uses	17	{name="rs", index=95, line=12, column=13, role=Read, code=Ordinary}
+uses	18	{name="f", index=100, line=12, column=19, role=Field, code=Ordinary}
+constants	2
+constants	0	1
+constants	1	20
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=54, past=69}
+loop_bodies	0
+sites	2
+sites	0	{index=56, kind=Called("log")}
+sites	1	{index=93, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="pick", first=54, past=69}
+bodies_typed	1
+bodies_typed	0	{first=54, past=69, typed=true}
+edge_guards	1
+edge_guards	0	{name="pick", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"f\"]) && $kava_is_i32($kava_item_1.f))))", what="type ys: { f: i32 }[]", line=6}, {position=1, test="$kava_is_i32($kava_a[1])", what="type k: i32", line=6}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	3
+typed_names	0	{index=1, shape=Items(Record([("f", i32)])), text="{ f: i32 }[]"}
+typed_names	1	{index=20, shape=Items(i32), text="i32[]"}
+typed_names	2	{index=71, shape=i32, text="i32"}
+signatures	1
+signatures	0	{site=30, parameters=[{name="ys", shape=Typed(Items(Record([("f", i32)])), "{ f: i32 }[]"), rest=false}, {name="k", shape=Typed(i32, "i32"), rest=false}], result=Typed(Record([("f", i32)]), "{ f: i32 }")}
+typed_parameters	2
+typed_parameters	0	{index=33, shape=Items(Record([("f", i32)]))}
+typed_parameters	1	{index=43, shape=i32}
+typed_fields	0
+tree_cuts	0
+expects	0

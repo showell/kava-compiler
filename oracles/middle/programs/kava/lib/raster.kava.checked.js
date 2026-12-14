@@ -226,7 +226,7 @@ function span_fill(px, w, h, y, from, to, r, g, b, alpha, add)
 
 // A row of n pixels, the whole row a translucent span: the blend that reads.
 function $kava_size_span_fill(n) {
-	return [$kava_edge_raster_black(raster_black)(n, 1), n, 1, 0, 0, n, 200, 100, 50, 128, 0];
+	return [raster_black(n, 1), n, 1, 0, 0, n, 200, 100, 50, 128, 0];
 }
 
 // One polygon, every row it covers, and the count of pixels it blended.
@@ -509,7 +509,4 @@ function $kava_held(v, what, place) {
 function $kava_to_i64(v, place) {
   if (Number.isSafeInteger(v)) return v + 0;
   $kava_trap("toI64 of " + v + " traps: no i64 holds it", place);
-}
-function $kava_edge_raster_black(f) {
-  return (...$kava_a) => { if (!($kava_is_i64($kava_a[0]))) $kava_fail("kava: type w: i64 failed (raster.kava, line 292)"); if (!($kava_is_i64($kava_a[1]))) $kava_fail("kava: type h: i64 failed (raster.kava, line 292)"); return f(...$kava_a); };
 }
