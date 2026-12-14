@@ -1,0 +1,17 @@
+code 0: form Ordinary
+code 1: form MakesInstances
+declaration 0 2:1
+0  LoadBoxed 2:1
+3  LoadBoxed 2:1
+5  Call 2:1
+code 2 (main): form Ordinary
+declaration 0 2:1
+declaration 1 2:1
+declaration 2 2:1
+2  MakeClosure 2:1
+4  MakeClosure 2:1
+7  MethodLookup 3:12
+8  LoadBoxed 3:13
+9  CallMethod 3:12
+frame none
+[exit 0]

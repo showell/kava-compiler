@@ -1,0 +1,118 @@
+code 0: form Ordinary
+declaration 0 5:7
+declaration 1 6:12
+declaration 2 7:11
+6  Binary 6:21
+13  MakeArray 7:26
+18  GetProperty 8:14
+19  GetProperty 8:19
+20  Binary 8:11
+23  UpdateLocal 6:29
+code 1: form Ordinary
+0  LoadBoxed 16:20
+code 2: form Ordinary
+declaration 0 15:7
+declaration 1 16:7
+4  MakeClosure 16:14
+7  StoreBoxed 17:3
+9  LoadBoxed 18:3
+10  Call 18:8
+12  LoadBoxed 19:10
+13  GetProperty 19:14
+code 3: form Ordinary
+1  GetProperty 26:11
+3  GetProperty 26:17
+4  Binary 26:14
+code 4: form Ordinary
+0  LoadBoxed 29:3
+1  Call 29:8
+code 5: form Ordinary
+declaration 0 49:9
+declaration 3 50:15
+declaration 4 50:18
+0  MakeArray 49:15
+9  MakeArray 50:33
+16  MakeArray 50:57
+17  MakeArray 50:32
+18  Construct 50:24
+19  IterStart 50:14
+24  DestructureItems 50:14
+32  LoadBoxed 51:5
+33  Call 51:10
+36  MethodLookup 52:13
+38  GetProperty 52:15
+40  GetProperty 52:21
+41  Binary 52:18
+42  CallMethod 52:13
+46  MethodLookup 54:18
+48  CallMethod 54:18
+code 6: form Ordinary
+0  LoadBoxed 61:24
+1  GetProperty 61:27
+2  LoadBoxed 61:32
+3  Binary 61:30
+5  Binary 61:34
+code 7: form Ordinary
+0  MakeClosure 61:17
+code 8: form Ordinary
+declaration 1 60:9
+1  LoadBoxed 60:17
+4  MakeClosure 61:10
+code 9 (main): form Ordinary
+declaration 10 42:10
+declaration 6 63:7
+0  MakeClosure 4:1
+2  MakeClosure 14:1
+4  MakeClosure 25:1
+6  MakeClosure 28:1
+8  MakeClosure 48:1
+10  MakeClosure 59:1
+13  MethodLookup 21:12
+14  LoadBoxed 21:13
+15  Call 21:18
+16  CallMethod 21:12
+19  MethodLookup 32:12
+23  LoadBoxed 32:24
+24  Call 32:29
+25  MakeArray 32:13
+27  GetIndex 32:32
+28  GetProperty 32:35
+29  LoadBoxed 32:39
+33  LoadBoxed 32:55
+34  Call 32:60
+35  Call 32:43
+36  CallMethod 32:12
+43  Throw 38:5
+49  LoadBoxed 40:5
+50  Call 40:10
+56  LoadBoxed 40:5
+57  Call 40:10
+63  MethodLookup 43:14
+65  GetProperty 43:16
+66  CallMethod 43:14
+69  MethodLookup 56:12
+70  LoadBoxed 56:13
+71  Call 56:19
+72  CallMethod 56:12
+74  LoadBoxed 63:13
+76  Call 63:18
+78  Call 63:21
+80  LoadBoxed 64:1
+81  Call 64:6
+84  MethodLookup 65:12
+85  LoadBoxed 65:13
+87  Call 65:16
+88  CallMethod 65:12
+90  LoadBoxed 68:1
+91  Call 68:6
+94  MethodLookup 69:12
+96  MethodLookup 69:21
+99  CallMethod 69:21
+103  MakeArray 69:29
+104  MethodLookup 69:43
+105  CallMethod 69:43
+107  MethodLookup 69:58
+113  CallMethod 69:58
+114  CallMethod 69:12
+frame none
+[exit 0]

@@ -1,0 +1,86 @@
+code 0: form Ordinary
+0  LoadBoxed 6:10
+code 1: form Ordinary
+0  LoadBoxed 23:26
+1  LoadBoxed 23:30
+2  Binary 23:28
+4  Binary 23:32
+code 2: form Ordinary
+declaration 1 23:11
+0  MakeClosure 23:19
+2  LoadBoxed 24:12
+4  Call 24:17
+code 3: form Ordinary
+declaration 1 22:9
+0  MakeClosure 22:15
+2  LoadBoxed 26:10
+4  Call 26:13
+code 4: form Ordinary
+code 5: form Ordinary
+0  MakeClosure 29:3
+2  LoadBoxed 32:10
+3  Call 32:11
+code 6: form Ordinary
+1  LoadBoxed 17:26
+2  TemplatePart 17:24
+3  LoadBoxed 17:38
+4  Unary 17:31
+5  TemplatePart 17:29
+code 7: form Ordinary
+code 8 (main): form Ordinary
+declaration 0 4:7
+declaration 6 9:9
+declaration 7 12:9
+declaration 8 16:10
+declaration 9 17:9
+declaration 4 35:5
+declaration 12 36:12
+declaration 13 37:7
+declaration 5 41:7
+declaration 14 43:9
+0  MakeClosure 5:1
+2  MakeClosure 21:1
+4  MakeClosure 28:1
+11  MethodLookup 10:14
+13  LoadBoxed 10:18
+14  Call 10:22
+15  CallMethod 10:14
+19  Binary 12:15
+22  MethodLookup 13:16
+24  CallMethod 13:16
+29  LoadBoxed 16:17
+31  Binary 16:19
+34  MakeClosure 17:17
+37  MethodLookup 18:14
+38  LoadBoxed 18:15
+39  Call 18:20
+40  CallMethod 18:14
+43  UpdateBoxed 16:24
+47  MethodLookup 20:12
+48  LoadBoxed 20:13
+50  Call 20:18
+51  CallMethod 20:12
+54  MethodLookup 34:12
+55  LoadBoxed 34:13
+57  Call 34:14
+58  CallMethod 34:12
+65  MakeArray 36:17
+66  IterStart 36:12
+72  LoadBoxed 37:16
+74  Binary 37:22
+77  StoreBoxed 38:3
+81  MethodLookup 40:12
+82  LoadBoxed 40:13
+83  LoadBoxed 40:20
+84  CallMethod 40:12
+87  MethodLookup 41:23
+90  CallMethod 41:23
+94  MakeClosure 43:23
+98  MethodLookup 44:14
+99  LoadBoxed 44:15
+100  MethodLookup 44:23
+101  CallMethod 44:23
+102  LoadBoxed 44:27
+103  CallMethod 44:14
+frame none
+[exit 0]

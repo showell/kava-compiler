@@ -1,0 +1,26 @@
+code 0 (main): form Ordinary
+declaration 0 1:5
+declaration 2 2:10
+declaration 3 4:10
+declaration 4 4:17
+declaration 1 7:5
+declaration 5 10:10
+6  Binary 2:19
+9  AppendLocal 2:32
+11  UpdateLocal 2:27
+15  MethodLookup 3:12
+17  CallMethod 3:12
+25  Binary 4:27
+28  MethodLookup 5:14
+31  CallMethod 5:14
+34  AppendLocal 4:32
+41  Binary 8:10
+43  UpdateLocal 8:17
+47  MethodLookup 9:12
+49  CallMethod 9:12
+55  Binary 11:9
+58  MethodLookup 11:29
+61  CallMethod 11:29
+64  UpdateLocal 10:19
+frame none
+[exit 0]

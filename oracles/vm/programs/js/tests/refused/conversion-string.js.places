@@ -1,0 +1,26 @@
+code 0: form Method
+2  GetProperty 3:71
+3  TemplatePart 3:65
+code 1: form Ordinary
+2  SetProperty 3:28
+code 2: form MakesInstances
+declaration 1 3:1
+0  LoadBoxed 3:1
+3  LoadBoxed 3:1
+6  Call 3:1
+code 3 (main): form Ordinary
+declaration 0 3:1
+declaration 1 3:1
+declaration 2 3:1
+1  MakeClosure 3:42
+4  MakeClosure 3:11
+6  MakeClosure 3:1
+9  MethodLookup 4:12
+11  CallMethod 4:12
+14  MethodLookup 5:12
+16  LoadBoxed 5:24
+18  Call 5:20
+19  Call 5:19
+20  CallMethod 5:12
+frame none
+[exit 0]

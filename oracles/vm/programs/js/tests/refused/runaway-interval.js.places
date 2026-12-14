@@ -1,0 +1,8 @@
+code 0: form Ordinary
+0  UpdateBoxed 5:3
+code 1 (main): form Ordinary
+declaration 0 3:5
+3  MakeClosure 4:13
+5  Call 4:12
+frame none
+[exit 0]

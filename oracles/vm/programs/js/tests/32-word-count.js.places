@@ -1,0 +1,49 @@
+code 0: form Ordinary
+2  GetIndex 5:25
+5  GetIndex 5:32
+6  Binary 5:29
+10  GetIndex 5:41
+13  GetIndex 5:48
+14  Binary 5:45
+17  Unary 5:54
+code 1: form Ordinary
+2  GetIndex 7:33
+4  Binary 7:37
+7  GetIndex 7:46
+8  Binary 7:43
+code 2 (main): form Ordinary
+declaration 0 1:7
+declaration 1 2:7
+declaration 5 3:12
+declaration 2 4:7
+4  LoadBoxed 3:17
+5  MethodLookup 3:27
+7  CallMethod 3:27
+8  IterStart 3:12
+14  LoadBoxed 3:34
+16  LoadBoxed 3:47
+18  GetIndex 3:53
+22  Binary 3:63
+23  SetIndex 3:34
+27  MethodLookup 4:31
+28  LoadBoxed 4:32
+29  CallMethod 4:31
+31  LoadBoxed 5:1
+32  MethodLookup 5:13
+33  MakeClosure 5:14
+34  CallMethod 5:13
+37  MethodLookup 6:12
+38  LoadBoxed 6:13
+39  MethodLookup 6:26
+42  CallMethod 6:26
+43  CallMethod 6:12
+46  MethodLookup 7:12
+47  LoadBoxed 7:13
+48  MethodLookup 7:24
+49  MakeClosure 7:25
+50  CallMethod 7:24
+51  MethodLookup 7:55
+53  CallMethod 7:55
+54  CallMethod 7:12
+frame none
+[exit 0]

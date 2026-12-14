@@ -1,0 +1,62 @@
+code 0: form Ordinary
+1  LoadBoxed 2:21
+2  Binary 2:19
+code 1: form Ordinary
+0  MakeClosure 2:10
+code 2: form Ordinary
+0  LoadBoxed 9:17
+1  LoadBoxed 9:21
+2  Binary 9:19
+code 3: form Ordinary
+1  Call 11:28
+code 4: form Ordinary
+0  UpdateBoxed 13:21
+2  LoadBoxed 13:38
+code 5 (main): form Ordinary
+declaration 1 4:7
+declaration 2 5:7
+declaration 3 7:7
+declaration 6 8:10
+declaration 4 12:5
+declaration 5 13:7
+0  MakeClosure 1:1
+2  LoadBoxed 4:14
+4  Call 4:23
+6  LoadBoxed 5:15
+8  Call 5:24
+11  MethodLookup 6:12
+12  LoadBoxed 6:13
+14  Call 6:17
+15  LoadBoxed 6:22
+17  Call 6:27
+18  LoadBoxed 6:32
+19  LoadBoxed 6:37
+21  Call 6:42
+22  Call 6:36
+23  CallMethod 6:12
+25  MakeArray 7:12
+30  LoadBoxed 8:17
+32  Binary 8:19
+34  LoadBoxed 9:3
+35  MethodLookup 9:10
+36  MakeClosure 9:11
+37  CallMethod 9:10
+40  UpdateBoxed 8:24
+44  MethodLookup 11:12
+45  LoadBoxed 11:13
+46  MethodLookup 11:19
+47  MakeClosure 11:20
+48  CallMethod 11:19
+49  CallMethod 11:12
+53  MakeClosure 13:13
+55  LoadBoxed 14:1
+56  Call 14:4
+58  LoadBoxed 14:8
+59  Call 14:11
+62  MethodLookup 15:12
+63  LoadBoxed 15:13
+64  LoadBoxed 15:21
+65  Call 15:24
+66  CallMethod 15:12
+frame none
+[exit 0]

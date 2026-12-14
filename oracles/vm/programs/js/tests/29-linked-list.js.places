@@ -1,0 +1,45 @@
+code 0: form Ordinary
+code 1: form Ordinary
+declaration 1 7:9
+0  MakeArray 7:15
+4  Binary 8:12
+7  MethodLookup 9:13
+9  GetProperty 9:15
+10  CallMethod 9:13
+13  GetProperty 10:10
+code 2: form Ordinary
+declaration 1 17:7
+4  Binary 18:12
+6  LoadBoxed 19:11
+8  GetProperty 19:17
+10  Call 19:15
+14  GetProperty 20:10
+code 3 (main): form Ordinary
+declaration 1 4:5
+declaration 4 5:10
+0  MakeClosure 1:1
+2  MakeClosure 6:1
+4  MakeClosure 16:1
+12  Binary 5:19
+14  LoadBoxed 5:36
+16  LoadBoxed 5:44
+17  Call 5:40
+18  StoreBoxed 5:29
+20  UpdateLocal 5:24
+24  MethodLookup 14:12
+25  LoadBoxed 14:13
+26  LoadBoxed 14:21
+27  Call 14:20
+28  CallMethod 14:12
+31  MethodLookup 15:12
+32  LoadBoxed 15:13
+33  CallMethod 15:12
+36  MethodLookup 24:12
+37  LoadBoxed 24:13
+38  LoadBoxed 24:21
+39  LoadBoxed 24:29
+40  Call 24:28
+41  Call 24:20
+42  CallMethod 24:12
+frame none
+[exit 0]

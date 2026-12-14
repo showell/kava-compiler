@@ -1,0 +1,41 @@
+code 0: form Ordinary
+2  TemplatePart 9:35
+code 1 (main): form Ordinary
+declaration 0 1:7
+declaration 1 2:7
+declaration 2 8:7
+5  MethodLookup 3:12
+7  LoadBoxed 3:16
+8  TemplatePart 3:14
+9  LoadBoxed 3:23
+10  TemplatePart 3:21
+11  LoadBoxed 3:30
+12  LoadBoxed 3:34
+13  Binary 3:32
+14  TemplatePart 3:28
+15  CallMethod 3:12
+18  MethodLookup 4:12
+21  LoadBoxed 4:32
+22  LoadBoxed 4:36
+23  Binary 4:34
+24  TemplatePart 4:30
+25  TemplatePart 4:21
+26  CallMethod 4:12
+29  MethodLookup 5:12
+31  CallMethod 5:12
+34  MethodLookup 7:12
+39  GetProperty 7:40
+40  TemplatePart 7:29
+41  CallMethod 7:12
+45  MakeArray 8:15
+48  MethodLookup 9:12
+50  LoadBoxed 9:16
+51  MethodLookup 9:25
+52  MakeClosure 9:26
+53  CallMethod 9:25
+54  MethodLookup 9:47
+56  CallMethod 9:47
+57  TemplatePart 9:14
+58  CallMethod 9:12
+frame none
+[exit 0]

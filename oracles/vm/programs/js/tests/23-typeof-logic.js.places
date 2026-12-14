@@ -1,0 +1,56 @@
+code 0: form Ordinary
+code 1 (main): form Ordinary
+declaration 0 5:7
+declaration 1 6:7
+1  MethodLookup 1:12
+3  Unary 1:13
+5  Unary 1:23
+7  Unary 1:35
+9  Unary 1:48
+11  Unary 1:61
+13  Unary 1:79
+14  MakeArray 1:97
+15  Unary 1:90
+16  MakeClosure 1:109
+17  Unary 1:101
+19  GetProperty 1:130
+20  Unary 1:119
+21  CallMethod 1:12
+24  MethodLookup 2:12
+46  CallMethod 2:12
+49  MethodLookup 3:12
+51  Unary 3:13
+53  Unary 3:17
+55  Unary 3:21
+57  Unary 3:26
+58  MakeArray 3:33
+59  Unary 3:32
+61  Unary 3:37
+63  Unary 3:44
+65  Unary 3:56
+66  CallMethod 3:12
+69  MethodLookup 4:12
+72  Binary 4:15
+75  Binary 4:24
+78  Binary 4:37
+81  Binary 4:51
+82  MakeArray 4:66
+83  MakeArray 4:73
+84  Binary 4:69
+87  Binary 4:81
+88  CallMethod 4:12
+92  LoadBoxed 6:11
+95  MethodLookup 7:12
+96  LoadBoxed 7:13
+97  LoadBoxed 7:19
+98  Binary 7:15
+99  LoadBoxed 7:22
+101  Binary 7:24
+102  CallMethod 7:12
+105  MethodLookup 8:12
+108  Binary 8:15
+115  Binary 8:37
+121  Binary 8:53
+126  CallMethod 8:12
+frame none
+[exit 0]

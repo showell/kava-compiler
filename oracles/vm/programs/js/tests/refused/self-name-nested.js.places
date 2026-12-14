@@ -1,0 +1,22 @@
+code 0: form Ordinary
+code 1: form Ordinary
+declaration 0 2:35
+0  MakeClosure 2:43
+2  LoadBoxed 2:64
+3  Call 2:69
+5  LoadBoxed 2:87
+6  Unary 2:80
+code 2: form Ordinary
+declaration 0 2:11
+0  MakeClosure 2:11
+2  LoadBoxed 2:11
+code 3 (main): form Ordinary
+declaration 0 2:7
+0  MakeClosure 2:11
+1  Call 2:11
+4  MethodLookup 3:12
+5  LoadBoxed 3:13
+6  Call 3:14
+7  CallMethod 3:12
+frame none
+[exit 0]

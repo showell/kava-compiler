@@ -1,0 +1,22 @@
+code 0: form Ordinary
+0  LoadBoxed 6:20
+2  SetProperty 6:20
+6  Binary 6:43
+code 1 (main): form Ordinary
+declaration 0 5:7
+1  MethodLookup 4:12
+3  CallMethod 4:12
+8  MakeArray 5:11
+10  LoadBoxed 6:1
+11  MethodLookup 6:7
+12  MakeClosure 6:8
+13  CallMethod 6:7
+16  MethodLookup 7:12
+17  LoadBoxed 7:13
+18  GetProperty 7:14
+19  LoadBoxed 7:23
+20  MethodLookup 7:29
+22  CallMethod 7:29
+23  CallMethod 7:12
+frame none
+[exit 0]

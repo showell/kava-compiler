@@ -1,0 +1,17 @@
+code 0: form Ordinary
+2  GetIndex 4:15
+3  GetProperty 4:20
+code 1 (main): form Ordinary
+0  MakeClosure 3:1
+3  MethodLookup 6:12
+4  LoadBoxed 6:13
+11  Call 6:19
+12  CallMethod 6:12
+15  MethodLookup 7:12
+16  LoadBoxed 7:13
+19  Call 7:19
+20  CallMethod 7:12
+23  MethodLookup 8:12
+25  CallMethod 8:12
+frame none
+[exit 0]

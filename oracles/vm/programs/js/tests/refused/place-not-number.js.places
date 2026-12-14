@@ -1,0 +1,18 @@
+code 0 (main): form Ordinary
+1  MethodLookup 4:12
+3  MethodLookup 4:25
+5  CallMethod 4:25
+7  Binary 4:36
+8  CallMethod 4:12
+11  MethodLookup 5:12
+13  MethodLookup 5:25
+15  CallMethod 5:25
+17  MethodLookup 5:44
+20  CallMethod 5:44
+21  CallMethod 5:12
+24  MethodLookup 6:12
+26  MethodLookup 6:25
+28  CallMethod 6:25
+29  CallMethod 6:12
+frame none
+[exit 0]

@@ -1,0 +1,8 @@
+code 0: form Ordinary
+1  MethodLookup 2:33
+3  CallMethod 2:33
+code 1 (main): form Ordinary
+1  MakeClosure 2:12
+4  Call 2:11
+frame none
+[exit 0]

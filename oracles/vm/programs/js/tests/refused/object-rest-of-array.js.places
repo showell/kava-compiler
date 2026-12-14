@@ -1,0 +1,7 @@
+code 0 (main): form Ordinary
+declaration 0 2:12
+2  MakeArray 2:18
+3  CheckDestructurable 2:7
+6  PropertiesLeft 2:7
+frame none
+[exit 0]

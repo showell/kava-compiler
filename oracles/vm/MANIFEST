@@ -5,8 +5,8 @@ js-vm	757eb71c8a39eec4
 js-canvas	d855892ad688c040
 js-dump	a254d30c52222541
 inputs	204
-files	990
-digest	0ef28629360bdebaf2aa339a8aff4a1c
+files	1150
+digest	ba93091b34057c541f06b17dab7cb3bf
 out-exit-0	81
 out-exit-1	108
 dump-exit-0	145
@@ -22,11 +22,14 @@ playground-canvas	9
 middle-commit	f7166ccb669c8d15b150bb6e95c07771e0ee704b
 middle-digest	97f29155276fa6eb912a36b863e65410
 strips-watched	kava/roc
-bytecode-dump	7f6850feefd1e6f3
-bytecode-printer	oracles/roc/BytecodeDump.roc	828171d7eccab949150fdebabd69ffbb6c87c83e
+bytecode-dump	65207cffc7189e6a
+bytecode-printer	oracles/roc/BytecodeDump.roc	1b66a65fda06690e4e27efb346623e1c689df364
 bytecode-printer	oracles/roc/BytecodeLines.roc	99cc8228b0fa4238eb2c1e6ea9bee813a4ff7040
+bytecode-printer	oracles/roc/BytecodePlaces.roc	983d19f536d6f415bccb1f374b1e77dffe4d82e3
 canvas-dump-exit-0	15
 canvas-dump-exit-1	0
+places	145
+canvas-places	15
 playground	kava	playground_kava_programs/types_contracts_and_cost_claims.kava
 playground	kava	playground_kava_programs/shopping_cart_ownership.kava
 playground	console	playground_kava_programs/all_features_city_day.kava

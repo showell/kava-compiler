@@ -27,7 +27,8 @@
 -- ownership rules to the `kava-found 1` oracles (checks/compare_found.ml,
 -- FOUND); and checks the VM's oracles (scripts/vm_oracles_gate.shale,
 -- docs/VM.md) and holds the transpiled compiler's bytecode to them
--- (checks/compare_bytecode.ml) and the transpiled values to the
+-- (checks/compare_bytecode.ml) and its places to the `.places` oracles
+-- (checks/compare_places.ml) and the transpiled values to the
 -- `vm-numbers 1` oracles (checks/compare_numbers.ml) and the transpiled VM,
 -- run by the hand drivers, to the `.out`, `.counts` (both schedules) and
 -- `.log` oracles end to end (checks/compare_vm.ml);
@@ -322,6 +323,30 @@ function bytecode()
   return nil
 end
 
+-- Gate 3's compare of the bytecode's places (checks/compare_places.ml,
+-- docs/VM.md): the port's places, printed by the hand printer
+-- (checks/bytecode_places.ml), against every compiled input's `.places` and
+-- `.canvas-places` (oracles/roc/BytecodePlaces.roc's); every one must
+-- match, and they must be as many as oracles/vm/MANIFEST's `places` and
+-- `canvas-places`. The `.dump` holds no place, so this holds them through
+-- the VM's cutover. About 0.2 s.
+function places()
+  local manifest = read("oracles/vm/MANIFEST")
+  local console = re_find(manifest, "\nplaces\t(\\d+)\n")
+  local canvas = re_find(manifest, "\ncanvas-places\t(\\d+)\n")
+  if console == nil or canvas == nil then fail(WHO .. ": 3 vm places: oracles/vm/MANIFEST has no places or canvas-places line") end
+  local expected = parse_int(console.groups[1]) + parse_int(canvas.groups[1])
+  local r = run({"dune", "exec", "--root", ".", "--no-build", "checks/compare_places.exe", "--", "oracles/vm/programs"}, {timeout_ms = 120000, tail = 40})
+  local m = re_find(r.out, "vm places: (\\d+) of (\\d+) match")
+  if r.code ~= 0 or m == nil then
+    print(r.out)
+    fail(WHO .. ": 3 vm places failed: the port's bytecode places differ from BytecodePlaces.roc's (above)")
+  end
+  if parse_int(m.groups[2]) ~= expected then fail(WHO .. ": 3 vm places: " .. m.groups[2] .. " inputs compared, where oracles/vm/MANIFEST has " .. expected) end
+  print("ok   3 vm places " .. m.groups[1] .. " of " .. m.groups[2] .. " match (every compiled input's .places and .canvas-places, as oracles/vm/MANIFEST counts them; " .. r.ms .. " ms)")
+  return nil
+end
+
 -- Gate 3's compare of the VM's V1 against `vm-numbers 1`
 -- (checks/compare_numbers.ml, docs/VM.md lane 3): every line of
 -- oracles/vm/numbers/ made again by the transpiled ValueRules and the
@@ -500,6 +525,7 @@ function main()
   reader_strips()
   found()
   bytecode()
+  places()
   numbers()
   vm_end_to_end()
   fresh()

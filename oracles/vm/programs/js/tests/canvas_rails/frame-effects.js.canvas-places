@@ -1,0 +1,6 @@
+code 0: form Ordinary
+6  Call 3:22
+code 1 (main): form Ordinary
+0  MakeClosure 2:1
+frame Boxed 0
+[exit 0]

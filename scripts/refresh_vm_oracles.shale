@@ -34,6 +34,10 @@
 --     whose output but for that line must be `.out` exactly (a root the
 --     collector misses shows as a difference), or the refresh stops;
 --   - `<input>.dump`: js-dump on the text: the bytecode, or the refusal.
+--   - `<input>.places`, for each input js-dump compiles (exit 0): the
+--     bytecode's places (oracles/roc/BytecodePlaces.roc, run by the
+--     bytecode printer's `places` mode on the core library), which the
+--     `.dump` format leaves out.
 -- - this repository's own console inputs, oracles/vm-extra/*.js (limits the
 --   corpus never reaches; their first lines say what each holds), copied to
 --   `vm-extra/<name>.js` with the same four outputs.
@@ -46,10 +50,12 @@
 --   or the refusal, printed by this repository's bytecode printer
 --   (bytecode-dump, below), since js-dump reads the core library only: an
 --   oracle of the compiler on the canvas programs from the Roc side.
+--   And for each one compiled (exit 0), `<input>.canvas-places`: its places
+--   on the canvas library, as `.places`.
 --
 -- And MANIFEST, beside PROGRAMS: the commit, the three builds' keys, the
 -- counts (inputs; outputs by exit code; dumps and their refusals; counts
--- lines and nones; logs; extras), the digest of PROGRAMS
+-- lines and nones; logs; extras; places and canvas places), the digest of PROGRAMS
 -- (checks/oracle_digest.exe, which the gate checks), the playground's list
 -- (`playground <kind> <file>` a program, and its counts by kind), the
 -- middle's commit and digest the strips were copied at, the strips' writer
@@ -92,7 +98,7 @@ const COUNTS = "^js-vm: steps [0-9]+ cells [0-9]+ live [0-9]+ collections [0-9]+
 -- roc-js-interpreter they are staged in for the build (untracked, taken away
 -- however the build ends).
 const PRINTER_APP = "oracles/roc/BytecodeDump.roc"
-const PRINTER_FILES = {"oracles/roc/BytecodeDump.roc", "oracles/roc/BytecodeLines.roc"}
+const PRINTER_FILES = {"oracles/roc/BytecodeDump.roc", "oracles/roc/BytecodeLines.roc", "oracles/roc/BytecodePlaces.roc"}
 const STAGE = "kava-compiler-oracles"
 const WANT_PRINTER = "bytecode-dump: this repository's bytecode printer, built by roc-js-interpreter's script"
 
@@ -152,13 +158,31 @@ function counts_apart(out, label)
   return {text = sub(out, 1, at - 1) .. sub(out, at + #found + 1), counts = found}
 end
 
--- A canvas input's `.canvas-dump`: the printer [exe] on the canvas library.
+-- A compiled input's places: the printer [exe]'s `places` mode on
+-- [library_name], written to [path]. The program compiled, so it must too.
+function placed(exe, library_name, text, path, label)
+  local r = run({exe, "places", library_name, text}, {timeout_ms = RUN_MS, whole = 8000000, want = WANT_PRINTER})
+  if r.ended ~= "exit" or r.code ~= 0 then fail(WHO .. ": bytecode-dump places " .. library_name .. " " .. label .. " ended " .. r.ended .. " " .. get(r, "code", "") .. ", where its bytecode compiled: " .. sub(r.out, 1, 2000)) end
+  if contains(r.out, CRASH) then fail(WHO .. ": bytecode-dump places " .. library_name .. " " .. label .. " crashed the Roc: " .. sub(r.out, 1, 2000)) end
+  create(path, r.out .. "[exit 0]\n")
+  return nil
+end
+
+-- A canvas input's `.canvas-dump`: the printer [exe] on the canvas library;
+-- and, when it compiles, its `.canvas-places`.
 function canvas_dumped(exe, at, text, label, c)
   local r = run({exe, "canvas", text}, {timeout_ms = RUN_MS, whole = 8000000, want = WANT_PRINTER})
   if r.ended ~= "exit" or r.code > 1 then fail(WHO .. ": bytecode-dump canvas " .. label .. " ended " .. r.ended .. " " .. get(r, "code", "") .. ": " .. sub(r.out, 1, 2000)) end
   if contains(r.out, CRASH) then fail(WHO .. ": bytecode-dump canvas " .. label .. " crashed the Roc: " .. sub(r.out, 1, 2000)) end
   create(at .. ".canvas-dump", r.out .. "[exit " .. r.code .. "]\n")
-  if r.code == 0 then c.canvas_dumps = c.canvas_dumps + 1 else c.canvas_dump_refused = c.canvas_dump_refused + 1 end
+  if r.code == 0 then
+    c.canvas_dumps = c.canvas_dumps + 1
+    placed(exe, "canvas", text, at .. ".canvas-places", label)
+    c.canvas_places = c.canvas_places + 1
+    c.files = c.files + 1
+  else
+    c.canvas_dump_refused = c.canvas_dump_refused + 1
+  end
   return nil
 end
 
@@ -189,7 +213,9 @@ function main()
   local vm = built("js/roc/JsVm.roc", "js-vm")
   local canvas = built("js/roc/JsCanvas.roc", "js-canvas")
   local dump = built("js/roc/JsDump.roc", "js-dump")
-  local printer_dirty = trim(must(run({"git", "status", "--porcelain", "--", PRINTER_FILES[1], PRINTER_FILES[2]}, {timeout_ms = 10000, tail = 5})).out)
+  local printer_status = {"git", "status", "--porcelain", "--"}
+  for f in PRINTER_FILES do push(printer_status, f) end
+  local printer_dirty = trim(must(run(printer_status, {timeout_ms = 10000, tail = 5})).out)
   if printer_dirty ~= "" then fail(WHO .. ": the bytecode printer has uncommitted changes; the MANIFEST names the committed printer, so commit it first:\n" .. printer_dirty) end
   local printer = built_printer()
   local printer_lines = {}
@@ -216,7 +242,7 @@ function main()
   if is_dir(PROGRAMS) then remove_tree(PROGRAMS) end
   for f in {MANIFEST, GOLDENS} do if exists(f) then remove(f) end end
   mkdir(PROGRAMS)
-  local c = {inputs = 0, files = 0, exit0 = 0, exit1 = 0, dumps = 0, dump_refused = 0, counted = 0, uncounted = 0, logs = 0, rails = 0, canvas_dumps = 0, canvas_dump_refused = 0}
+  local c = {inputs = 0, files = 0, exit0 = 0, exit1 = 0, dumps = 0, dump_refused = 0, counted = 0, uncounted = 0, logs = 0, rails = 0, canvas_dumps = 0, canvas_dump_refused = 0, places = 0, canvas_places = 0}
 
   -- The console inputs: each a path under PROGRAMS and its text.
   local inputs = {}
@@ -257,6 +283,11 @@ function main()
       fail(WHO .. ": " .. PRINTER_APP .. " prints other than js-dump on " .. i.path .. " (ended " .. reprinted.ended .. " " .. get(reprinted, "code", "") .. "): " .. sub(reprinted.out, 1, 2000))
     end
     c.files = c.files + 4
+    if dumped.code == 0 then
+      placed(printer.exe, "core", i.text, at .. ".places", i.path)
+      c.places = c.places + 1
+      c.files = c.files + 1
+    end
     yield()
   end
 
@@ -309,6 +340,8 @@ function main()
   if dm == nil or parse_int(dm.groups[1]) ~= c.files then fail(WHO .. ": the digest of " .. PROGRAMS .. " did not count " .. c.files .. " files: " .. d.out) end
   push(printer_lines, "canvas-dump-exit-0\t" .. c.canvas_dumps)
   push(printer_lines, "canvas-dump-exit-1\t" .. c.canvas_dump_refused)
+  push(printer_lines, "places\t" .. c.places)
+  push(printer_lines, "canvas-places\t" .. c.canvas_places)
   local m = {"kava-vm-oracles 1", "commit\t" .. commit, "branch\t" .. branch,
     "js-vm\t" .. vm.key, "js-canvas\t" .. canvas.key, "js-dump\t" .. dump.key,
     "inputs\t" .. c.inputs, "files\t" .. c.files, "digest\t" .. dm.groups[2],
@@ -321,7 +354,7 @@ function main()
   for w in WATCHED do push(m, "watched\t" .. w) end
   for s in SOURCES do push(m, "source\t" .. s) end
   create(MANIFEST, join(m, "\n") .. "\n")
-  print("refresh_vm_oracles: " .. c.inputs .. " inputs (" .. (c.exit0 + c.exit1) .. " console: " .. c.exit0 .. " exit 0, " .. c.exit1 .. " exit 1; " .. c.dumps .. " dumps, " .. c.dump_refused .. " refused, each " .. PRINTER_APP .. "'s too; " .. c.counted .. " counted on both schedules; " .. c.logs .. " canvas logs, each its golden; " .. (c.canvas_dumps + c.canvas_dump_refused) .. " canvas dumps (" .. c.canvas_dump_refused .. " refused); " .. c.rails .. " rails), " .. c.files .. " files under " .. PROGRAMS .. ", from roc-js-interpreter " .. sub(commit, 1, 8))
+  print("refresh_vm_oracles: " .. c.inputs .. " inputs (" .. (c.exit0 + c.exit1) .. " console: " .. c.exit0 .. " exit 0, " .. c.exit1 .. " exit 1; " .. c.dumps .. " dumps, " .. c.dump_refused .. " refused, each " .. PRINTER_APP .. "'s too; " .. c.counted .. " counted on both schedules; " .. c.logs .. " canvas logs, each its golden; " .. (c.canvas_dumps + c.canvas_dump_refused) .. " canvas dumps (" .. c.canvas_dump_refused .. " refused); " .. c.places .. " places and " .. c.canvas_places .. " canvas places; " .. c.rails .. " rails), " .. c.files .. " files under " .. PROGRAMS .. ", from roc-js-interpreter " .. sub(commit, 1, 8))
   return nil
 end
 

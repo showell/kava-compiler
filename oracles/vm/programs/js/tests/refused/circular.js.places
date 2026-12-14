@@ -1,0 +1,9 @@
+code 0 (main): form Ordinary
+declaration 0 2:7
+0  MakeArray 2:11
+3  MethodLookup 3:7
+5  CallMethod 3:7
+8  MethodLookup 4:12
+10  CallMethod 4:12
+frame none
+[exit 0]

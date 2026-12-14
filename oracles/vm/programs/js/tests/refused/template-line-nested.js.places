@@ -1,0 +1,11 @@
+code 0 (main): form Ordinary
+declaration 0 5:7
+declaration 1 6:7
+1  MethodLookup 4:12
+3  CallMethod 4:12
+12  TemplatePart 8:3
+13  TemplatePart 6:14
+16  MethodLookup 10:12
+18  CallMethod 10:12
+frame none
+[exit 0]

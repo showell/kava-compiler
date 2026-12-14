@@ -1,0 +1,64 @@
+code 0: form Ordinary
+2  Call 15:13
+6  Call 16:7
+13  Call 17:7
+code 1: form Ordinary
+0  LoadBoxed 33:9
+2  LoadBoxed 33:35
+4  Call 33:13
+7  StoreBoxed 34:9
+code 2: form Ordinary
+0  UpdateBoxed 25:5
+3  MethodLookup 26:16
+5  LoadBoxed 26:25
+6  CallMethod 26:16
+8  LoadBoxed 27:9
+10  Binary 27:14
+12  LoadBoxed 28:7
+14  LoadBoxed 28:15
+15  TemplatePart 28:13
+16  LoadBoxed 28:26
+18  Call 28:11
+22  LoadBoxed 30:21
+23  Call 30:20
+25  LoadBoxed 31:7
+27  LoadBoxed 31:19
+29  Call 31:11
+32  MakeClosure 32:18
+33  LoadBoxed 35:10
+34  Call 32:17
+code 3: form Ordinary
+declaration 0 24:9
+1  StoreBoxed 21:3
+3  LoadBoxed 22:10
+4  StoreBoxed 22:3
+6  LoadBoxed 23:3
+8  LoadBoxed 23:11
+9  TemplatePart 23:9
+10  LoadBoxed 23:22
+12  Call 23:7
+15  MakeClosure 24:28
+16  LoadBoxed 37:6
+17  Call 24:27
+code 4: form Ordinary
+0  LoadBoxed 42:8
+1  Unary 42:7
+3  LoadBoxed 42:18
+4  Call 42:27
+code 5 (main): form Ordinary
+declaration 0 4:7
+declaration 1 5:7
+declaration 2 6:7
+declaration 3 7:7
+declaration 4 8:7
+declaration 5 9:7
+declaration 6 11:5
+declaration 7 12:5
+0  MakeClosure 14:1
+2  MakeClosure 20:1
+21  MakeClosure 41:9
+22  Call 41:8
+24  LoadBoxed 44:1
+25  Call 44:10
+frame none
+[exit 0]

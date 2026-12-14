@@ -1,0 +1,6 @@
+code 0 (main): form Ordinary
+1  MethodLookup 2:12
+3  GetProperty 2:21
+4  CallMethod 2:12
+frame none
+[exit 0]

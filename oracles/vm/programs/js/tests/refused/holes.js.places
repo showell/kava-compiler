@@ -1,0 +1,6 @@
+code 0 (main): form Ordinary
+declaration 0 2:7
+0  MakeArray 2:11
+5  SetIndex 3:1
+frame none
+[exit 0]

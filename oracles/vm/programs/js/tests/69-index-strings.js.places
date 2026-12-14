@@ -1,0 +1,29 @@
+code 0 (main): form Ordinary
+declaration 0 5:7
+declaration 1 7:7
+declaration 2 8:5
+declaration 6 9:12
+declaration 3 11:7
+3  MakeArray 5:11
+6  MethodLookup 6:12
+9  GetIndex 6:14
+12  GetIndex 6:22
+15  GetIndex 6:30
+18  GetIndex 6:38
+21  GetIndex 6:46
+22  CallMethod 6:12
+27  MakeArray 7:14
+32  IterStart 9:12
+40  GetIndex 9:33
+41  AppendLocal 9:23
+45  MethodLookup 10:12
+49  GetIndex 10:21
+50  CallMethod 10:12
+55  MethodLookup 12:12
+58  GetIndex 12:14
+61  GetIndex 12:22
+64  GetIndex 12:30
+67  GetIndex 12:38
+68  CallMethod 12:12
+frame none
+[exit 0]

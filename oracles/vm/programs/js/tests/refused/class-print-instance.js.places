@@ -1,0 +1,21 @@
+code 0: form Ordinary
+2  SetProperty 4:5
+code 1: form MakesInstances
+declaration 0 2:1
+0  LoadBoxed 2:1
+3  LoadBoxed 2:1
+5  Call 2:1
+code 2 (main): form Ordinary
+declaration 0 2:1
+declaration 1 2:1
+declaration 2 2:1
+2  MakeClosure 3:3
+4  MakeClosure 2:1
+7  MethodLookup 7:12
+9  CallMethod 7:12
+12  MethodLookup 8:12
+13  LoadBoxed 8:17
+14  Call 8:13
+15  CallMethod 8:12
+frame none
+[exit 0]
