@@ -58,12 +58,13 @@ const PROBES = {
   {file = "append_template.js", n = 60000},
   {file = "index_of_scan.js", n = 160000},
   {file = "built_text_method_walk.js", n = 30000},
+  {file = "array_early_hit.js", n = 20000},
 }
 
 -- Each known cliff: its file under PROBES_DIR, its N, and why it stays.
 const KNOWN_CLIFFS = {
   {file = "append_with_temporary.js", n = 2000, why = "a temporary off the accumulator takes its bytes: decided, ropes are the later option"},
-  {file = "object_dictionary.js", n = 2000, why = "every property read and write scans the object's keys: decided, the key index waits for the speed work"},
+  {file = "object_dictionary.js", n = 3000, why = "every property read and write scans the object's keys: decided, the key index waits for the speed work"},
 }
 
 function median(values)

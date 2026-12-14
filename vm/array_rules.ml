@@ -27,36 +27,23 @@ let item_at (cells : Heap.cell Rlist.t) (id : int) (position : int) : Heap.value
 let first_place (items : Heap.value Rlist.t) (
 (* port-suspect 1 bare-preposition-name: from is a preposition alone (Roc line 33) *)
 from : int) (test : (Heap.value -> bool)) : first_place_result =
-begin
-let found = ref (No_place) in
-let position = ref (0) in
-Rlist.iter (items) (fun item ->
-begin
-(if ((((!found) = (No_place))) && ((((U64.is_gte (!position) (from))) && ((test (item)))))) then (begin
-found := Place (!position);
-()
-end));
-position := ((!position) + (1));
-()
-end);
-!found
-end
+(* From [from] forward, stopping at the first item [test] accepts. *)
+let count = Rlist.len items in
+let rec scan position =
+  if position >= count then No_place
+  else if test (Rlist.unsafe_get items position) then Place position
+  else scan (position + 1)
+in
+scan (max from 0)
 
 let last_place (items : Heap.value Rlist.t) (test : (Heap.value -> bool)) : first_place_result =
-begin
-let found = ref (No_place) in
-let position = ref (0) in
-Rlist.iter (items) (fun item ->
-begin
-(if (test (item)) then (begin
-found := Place (!position);
-()
-end));
-position := ((!position) + (1));
-()
-end);
-!found
-end
+(* From the end backward, stopping at the first item [test] accepts. *)
+let rec scan position =
+  if position < 0 then No_place
+  else if test (Rlist.unsafe_get items position) then Place position
+  else scan (position - 1)
+in
+scan (Rlist.len items - 1)
 
 let place_number (found : first_place_result) : float =
 (match found with
