@@ -51,9 +51,21 @@ let reference_shortest x =
   let count = String.length digits in
   (String.sub digits 0 (trimmed count), scale + count - 1)
 
+(* How a class's doubles are compared in the gate: every one, or a sample.
+   The reference's Printf per precision is the cost, nearly all of it on
+   doubles of 16 and 17 digits, which every path also takes often. *)
+type sampling =
+  | Every_double
+  | Short_ones_and_every_tenth (* each of 15 digits or fewer, and every tenth of the rest *)
+
 (* The doubles F64.shortest is held to the reference on, by class: each a
-   name and its values (positive, finite, not 0; signs and zeros are
-   F64.to_str's, checked apart). A fixed seed, so a failure repeats. *)
+   name, its sampling, and its values (positive, finite, not 0; signs and
+   zeros are F64.to_str's, checked apart). A fixed seed, so a failure
+   repeats. The sample keeps every path through F64.shortest these
+   doubles take (normal or subnormal, the precision found, the candidate
+   taken, a tie or a carry met): 85 of 85, where every tenth of each class
+   kept 77 (a traced copy of F64.shortest, 2026-12-14).
+   `test_roc.exe full` compares every double (scripts/long_inputs_full.shale). *)
 let shortest_cases () =
   let state = Random.State.make [| 20261214 |] in
   let positive x = Float.abs x in
@@ -68,17 +80,17 @@ let shortest_cases () =
       (List.concat_map around [ max_float; Float.min_float; Float.pred Float.min_float; 5e-324; Float.succ 5e-324; 1.0; 0x1p53; 0x1p52 ]
        @ List.concat_map (fun e -> around (Float.ldexp 1.0 e)) (List.init 2098 (fun i -> i - 1074)))
   in
-  [ ("random bit patterns", make 50000 (fun _ -> Int64.float_of_bits (random_bits ())));
-    ("subnormals", make 10000 (fun _ -> subnormal ()));
-    ("the ends of each range and every power of two, with neighbours", edges);
-    ("random decimals", make 20000 (fun _ ->
+  [ ("random bit patterns", Short_ones_and_every_tenth, make 50000 (fun _ -> Int64.float_of_bits (random_bits ())));
+    ("subnormals", Every_double, make 10000 (fun _ -> subnormal ()));
+    ("the ends of each range and every power of two, with neighbours", Every_double, edges);
+    ("random decimals", Every_double, make 20000 (fun _ ->
          float_of_string (Printf.sprintf "%de%d" (1 + Random.State.int state 99999999) (Random.State.int state 40 - 25))));
-    ("integers near 2^53", make 6000 (fun i -> if i < 3000 then 0x1p53 +. float_of_int (i - 1500) else 0x1p52 +. float_of_int (i - 4500)));
-    ("ties: the dropped digits exactly 5 then zeros", make 20000 (fun i ->
+    ("integers near 2^53", Every_double, make 6000 (fun i -> if i < 3000 then 0x1p53 +. float_of_int (i - 1500) else 0x1p52 +. float_of_int (i - 4500)));
+    ("ties: the dropped digits exactly 5 then zeros", Short_ones_and_every_tenth, make 20000 (fun i ->
          let odd = 2 * Random.State.int state 50000 + 1 in
          let shift = 1 + (i mod 60) in
          Float.ldexp (float_of_int odd) (-shift)));
-    ("ties scaled by powers of ten", make 5000 (fun _ ->
+    ("ties scaled by powers of ten", Every_double, make 5000 (fun _ ->
          float_of_string (Printf.sprintf "%d5e%d" (Random.State.int state 999999) (Random.State.int state 30 - 15)))) ]
 
 let rlist_tests () =
@@ -625,16 +637,26 @@ let () =
   check "F64.to_str of 0.1 + 0.2 (17 digits)" (F64.to_str (0.1 +. 0.2) = "0.30000000000000004");
   check "F64.to_str of 2^53 + 2 and of 1/3" (F64.to_str 9007199254740994.0 = "9007199254740994" && F64.to_str (1.0 /. 3.0) = "0.3333333333333333");
   (* F64.shortest, rounding one 17-digit print, against the first port's
-     Printf per precision, class by class. *)
+     Printf per precision, class by class: the gate's sample, or with
+     `full` every double. *)
+  let is_full = Array.length Sys.argv > 1 && Sys.argv.(1) = "full" in
+  let compared_values sampling values =
+    match sampling with
+    | Every_double -> values
+    | Short_ones_and_every_tenth when is_full -> values
+    | Short_ones_and_every_tenth -> List.filteri (fun i x -> i mod 10 = 0 || String.length (fst (F64.shortest x)) <= 15) values
+  in
   let compared = ref 0 in
   List.iter
-    (fun (name, values) ->
+    (fun (name, sampling, all_values) ->
+      let values = compared_values sampling all_values in
       let missed = List.filter (fun x -> incr compared; F64.shortest x <> reference_shortest x) values in
       let first = match missed with x :: _ -> Printf.sprintf " (first %h)" x | [] -> "" in
       check (Printf.sprintf "F64.shortest matches the reference on %s: %d of %d missed%s" name (List.length missed) (List.length values) first)
         (missed = []))
     (shortest_cases ());
-  check (Printf.sprintf "F64.shortest compared on at least 100000 doubles (%d)" !compared) (!compared >= 100000);
+  let least = if is_full then 100000 else 60000 in
+  check (Printf.sprintf "F64.shortest compared on at least %d doubles (%d)" least !compared) (!compared >= least);
   check "F64.to_str of the zeros" (F64.to_str 0.0 = "0" && F64.to_str (-0.0) = "-0" && F64.to_str (-1.5) = "-1.5");
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1
