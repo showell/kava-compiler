@@ -131,6 +131,10 @@ let () =
   check "near miss: a literal fits no place by itself" (not (Typing_shapes.is_fit Literal Number));
   check "a declared record fits its fields in another order (equal by spelling)"
     (Typing_shapes.is_fit (Declared (Record [ ("a", Text); ("b", Whole I32) ])) record);
+  check "a class named `number` is a class, not the type `number`"
+    (not (Kava_types.equal (Instance "number") Number) && not (Typing_shapes.is_fit (Declared (Instance "number")) Number) && not (Typing_shapes.is_numeric (Instance "number")));
+  check "near miss: arrays of each differ too, though they spell alike" (Kava_types.spelling (Array_of (Instance "number")) = "number[]" && not (Kava_types.equal (Array_of (Instance "number")) (Array_of Number)));
+  check "near miss: a class is its own type" (Kava_types.equal (Array_of (Instance "number")) (Array_of (Instance "number")));
   check "a function's evidence is a function" (Typing_shapes.evidence (Known.unknown Unnamed Is_function) = A_function);
   check "near miss: a class is unproved" (Typing_shapes.evidence (Known.unknown Unnamed Is_class) = Unproved);
   check "an operand's provenance" (Typing_shapes.operand (Declared Text) = Typed_operand (Text, Declared_type) && Typing_shapes.operand (Plain Text) = Typed_operand (Text, Inferred_type));
@@ -371,8 +375,19 @@ let () =
     "ok";
   same_text "an i32 field past i32's range" (class_outcome "class C {\n  n: i32 = 2147483648;\n}\nconsole.log(new C());\n")
     "kava: type: `C`'s field `n` is given `2147483648`, and a declared field's value is a literal of its type: write `n: i32 = <a literal>;` and set `this.n = 2147483648` in the constructor (line 2, column 3)";
-  (* The Roc tests no range after a `-`: pinned here, and reported. *)
-  same_text "the Roc's gap, pinned: a negative i32 field past i32's range passes" (class_outcome "class C {\n  n: i32 = -3000000000;\n}\nconsole.log(new C());\n") "ok";
+  (* The Roc tested no range after a `-`, and accepted these; kava refuses them. *)
+  let field_outcome written = class_outcome ("class C {\n  n: " ^ written ^ ";\n}\nconsole.log(new C());\n") in
+  same_text "a negative i32 field past i32's range" (field_outcome "i32 = -3000000000")
+    "kava: type: `C`'s field `n` is given `-3000000000`, and a declared field's value is a literal of its type: write `n: i32 = <a literal>;` and set `this.n = -3000000000` in the constructor (line 2, column 3)";
+  same_text "near miss: i32's least value" (field_outcome "i32 = -2147483648") "ok";
+  same_text "one past i32's least value" (field_outcome "i32 = -2147483649")
+    "kava: type: `C`'s field `n` is given `-2147483649`, and a declared field's value is a literal of its type: write `n: i32 = <a literal>;` and set `this.n = -2147483649` in the constructor (line 2, column 3)";
+  same_text "near miss: i32's greatest value" (field_outcome "i32 = 2147483647") "ok";
+  same_text "near miss: i64's least and greatest values" (field_outcome "i64 = -9007199254740991" ^ " " ^ field_outcome "i64 = 9007199254740991") "ok ok";
+  same_text "one past i64's least value" (field_outcome "i64 = -9007199254740992")
+    "kava: type: `C`'s field `n` is given `-9007199254740992`, and a declared field's value is a literal of its type: write `n: i64 = <a literal>;` and set `this.n = -9007199254740992` in the constructor (line 2, column 3)";
+  same_text "one past i64's greatest value" (field_outcome "i64 = 9007199254740992")
+    "kava: type: `C`'s field `n` is given `9007199254740992`, and a declared field's value is a literal of its type: write `n: i64 = <a literal>;` and set `this.n = 9007199254740992` in the constructor (line 2, column 3)";
   same_text "a field redeclared at another type"
     (class_outcome "class A {\n  n: i32 = 1;\n}\nclass B extends A {\n  n: number = 1;\n}\nconsole.log(new B());\n")
     "kava: type: `B.n` is `number`, and the field it redeclares is `i32`: a subclass's member keeps its parent's types (line 5, column 3)";

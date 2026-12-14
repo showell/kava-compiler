@@ -27,7 +27,10 @@ type hold = Shared | Owned | Lent | In_out
    fields spell alike, in whatever order they were written. *)
 val spelling : shape -> string
 
-(* Whether two types are one: the Roc's is_eq, their spellings equal. *)
+(* Whether two types are one: a scalar by its constructor, any other type
+   by its spelling, a record's fields in any order, a class kept apart
+   from a scalar of its name. The Roc's is_eq compares bare spellings, so
+   there a class named `number` is the type `number`; here it is a class. *)
 val equal : shape -> shape -> bool
 
 (* The JavaScript that is true when [subject] holds a value of the type;

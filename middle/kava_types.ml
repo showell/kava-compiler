@@ -31,7 +31,24 @@ let rec spelling = function
   | Map_of (key, value) -> "Map<" ^ spelling key ^ ", " ^ spelling value ^ ">"
   | Set_of item -> "Set<" ^ spelling item ^ ">"
 
-let equal one other = String.equal (spelling one) (spelling other)
+(* A type's spelling with a class's name marked, so no class spells like a
+   scalar: a class a program names `number` is a class. *)
+let rec identity = function
+  | Instance class_name -> "class " ^ class_name
+  | Array_of inner -> identity inner ^ "[]"
+  | Record fields ->
+    let spelled = Long_lists.map (fun (name, field) -> name ^ ": " ^ identity field) fields in
+    "{ " ^ String.concat ", " (List.sort String.compare spelled) ^ " }"
+  | Map_of (key, value) -> "Map<" ^ identity key ^ ", " ^ identity value ^ ">"
+  | Set_of item -> "Set<" ^ identity item ^ ">"
+  | (Number | Whole _ | Text | Boolean | Big) as scalar -> spelling scalar
+
+(* A scalar by its constructor; any other type by its identity, a record's
+   fields in any order. *)
+let equal one other =
+  match (one, other) with
+  | (Number | Whole _ | Text | Boolean | Big), _ | _, (Number | Whole _ | Text | Boolean | Big) -> one = other
+  | _ -> String.equal (identity one) (identity other)
 
 (* The check of a value [depth] arrays deep, its items named apart from
    those of the arrays around it: KavaTypes.check_at_depth. *)

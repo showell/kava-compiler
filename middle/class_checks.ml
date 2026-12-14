@@ -121,8 +121,10 @@ let field_value_checked (reader : Reader_facts.t) (field : Reader_facts.typed_fi
       | Number, Number _ -> count = 1
       | Number, Punct "-" -> count = 2
       | Whole I32, Number (value, _) -> count = 1 && is_integer_token first && value <= Kava_integers.i32_range.high
-      (* The Roc tests no range after a `-` (reported: `-3000000000` passes as an i32's value). *)
-      | Whole I32, Punct "-" -> count = 2 && is_integer_token second
+      (* After a `-`, the negated value is held to i32's range too: the Roc
+         tests none there, and accepted `-3000000000`. *)
+      | Whole I32, Punct "-" -> (
+        count = 2 && is_integer_token second && match second with Number (value, _) -> -.value >= Kava_integers.i32_range.low | _ -> false)
       | Whole I64, Number _ -> count = 1 && is_integer_token first
       | Whole I64, Punct "-" -> count = 2 && is_integer_token second
       | Text, (Text _ | Template_whole _) -> count = 1
