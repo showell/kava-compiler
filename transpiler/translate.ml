@@ -493,6 +493,32 @@ let character_code raw =
   | Some decoded when String.length decoded = 1 -> Some (Char.code decoded.[0])
   | _ -> None
 
+(* Whether an integer literal's magnitude is 2^62 or more, which OCaml's int
+   (63 bits) can't hold as written: OCaml 4.14 reads a decimal 2^62 as
+   min_int and wraps a hex literal up to 2^63 - 1 silently
+   (0x7FF8000000000000 is -2251799813685248). [raw] is Roc's source text: an
+   optional `-`, an optional 0x, 0o or 0b, and digits with `_`s. Text of any
+   other shape stops the transpiler, so no literal goes unchecked. *)
+let is_past_62_bits (raw : string) : bool =
+  let unsigned = if String.starts_with ~prefix:"-" raw then String.sub raw 1 (String.length raw - 1) else raw in
+  let prefix = if String.length unsigned >= 2 then String.lowercase_ascii (String.sub unsigned 0 2) else "" in
+  let base = match prefix with "0x" -> 16 | "0o" -> 8 | "0b" -> 2 | _ -> 10 in
+  let first = if base = 10 then 0 else 2 in
+  let digit c =
+    let d = match c with '0' .. '9' -> Char.code c - Char.code '0' | 'a' .. 'f' -> Char.code c - Char.code 'a' + 10 | 'A' .. 'F' -> Char.code c - Char.code 'A' + 10 | _ -> base in
+    if d >= base then invalid_arg ("Translate.is_past_62_bits: an integer literal of an unknown shape: " ^ raw) else d
+  in
+  (* [value] * base + d passes max_int (2^62 - 1) exactly when [value]
+     passes (max_int - d) / base, so the value never wraps. *)
+  let rec past i value =
+    if i = String.length unsigned then false
+    else if unsigned.[i] = '_' then past (i + 1) value
+    else
+      let d = digit unsigned.[i] in
+      value > (max_int - d) / base || past (i + 1) ((value * base) + d)
+  in
+  if String.length unsigned = first then invalid_arg ("Translate.is_past_62_bits: an integer literal with no digits: " ^ raw) else past first 0
+
 let parenthesized text = "(" ^ text ^ ")"
 
 (* A `var` variable is spelled with its `$`, which OCaml's name drops. *)
@@ -1077,6 +1103,7 @@ let rec pattern ?expected ?builtin ?value_alias ?error_hint environment (p : pat
        has no rule, nor has a negative literal of an unsigned type, which
        Roc's checker never passes. *)
     match Option.bind p.span (Checked_types.pattern_type environment.types) with
+    | Some (Named ("U64" | "I64")) when is_past_62_bits raw -> refuse environment p (Literal_past_62_bits raw)
     | Some (Named ("I32" | "I64")) when String.starts_with ~prefix:"-" raw -> Some ("(" ^ raw ^ ")")
     | Some (Named ("U8" | "U32" | "I32" | "U64" | "I64")) when not (String.starts_with ~prefix:"-" raw) -> Some raw
     | Some t -> refuse environment p (Literal_of_type t)
@@ -1543,6 +1570,7 @@ let rec expression environment (e : expression) : string option =
   match e.shape with
   | Integer raw -> (
     match checked_type environment e with
+    | Some (Named ("U64" | "I64")) when is_past_62_bits raw -> refuse (Literal_past_62_bits raw)
     | Some (Named ("U8" | "U32" | "I32" | "U64" | "I64")) -> Some raw
     | Some (Named "Dec") ->
       (* A number Roc defaults to Dec is an int while every use is a whole

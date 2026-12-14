@@ -8,6 +8,7 @@ type kind =
   | Unread of unread_place
   | Untyped_literal
   | Literal_of_type of Checked_type.t
+  | Literal_past_62_bits of string  (** the literal's source text *)
   | Character_escape
   | String_escape
   | String_interpolation
@@ -72,6 +73,7 @@ let kind_text = function
   | Unread place -> "unread: " ^ place_text place
   | Untyped_literal -> "a literal with no checked type"
   | Literal_of_type t -> "a number literal of type " ^ Checked_type.to_string t
+  | Literal_past_62_bits raw -> "an integer literal of 2^62 or more, which OCaml's int reads wrongly: " ^ raw
   | Character_escape -> "a character literal with an escape"
   | String_escape -> "a string with a \\u escape"
   | String_interpolation -> "string interpolation"
@@ -134,6 +136,7 @@ let needed = function
   | Unread _ -> "a reading in transpiler/reader.ml for this node kind or arrangement"
   | Untyped_literal -> "the checker's type at this span"
   | Literal_of_type _ -> "a rule for this number type"
+  | Literal_past_62_bits _ -> "none by design: OCaml's int holds below 2^62 (it reads a decimal 2^62 as min_int, and a hex literal up to 2^63 - 1 wrapped); a smaller value in the Roc, or the value built by the support library"
   | Character_escape -> "its escape's decoding"
   | String_escape -> "the \\u escape's decoding"
   | String_interpolation -> "`^` over the parts, each interpolated value a Str"

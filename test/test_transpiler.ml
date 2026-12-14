@@ -484,6 +484,31 @@ let () =
     (let e = pattern_typed 30 "U64" in
      ignore (Translate.pattern e (node ~line:30 (Integer_pattern "-1")));
      kinds e = [ Refusal.Literal_of_type (Checked_type.Named "U64") ]);
+  (* OCaml's int holds below 2^62: a U64 or I64 literal of 2^62 or more is
+     refused, decimal or hex, rather than read as min_int or wrapped. *)
+  let wide_refused type_text raw =
+    let environment = environment ~types:[ (8, type_text) ] () in
+    Translate.expression environment (node ~line:8 (Integer raw)) = None && kinds environment = [ Refusal.Literal_past_62_bits raw ]
+  in
+  let narrow_kept type_text raw = text_of ~types:[ (8, type_text) ] (node ~line:8 (Integer raw)) = raw in
+  check "a U64 literal of 2^62 is refused" (wide_refused "U64" "4611686018427387904");
+  check "near miss: a U64 literal of 2^62 - 1 is its literal" (narrow_kept "U64" "4611686018427387903");
+  check "an I64 hex literal of 2^62 is refused" (wide_refused "I64" "0x4000000000000000");
+  check "near miss: an I64 hex literal of 2^62 - 1 is its literal" (narrow_kept "I64" "0x3FFFFFFFFFFFFFFF");
+  check "a U64 hex literal OCaml would wrap is refused" (wide_refused "U64" "0x7FF8000000000000");
+  check "a U64 literal past 2^64 is refused, not wrapped while read" (wide_refused "U64" "99999999999999999999999");
+  check "underscores are digit separators: 2^62 written with them is refused" (wide_refused "U64" "4_611_686_018_427_387_904");
+  check "near miss: 2^62 - 1 with them is kept" (narrow_kept "U64" "4_611_686_018_427_387_903");
+  check "a binary literal of 2^62 is refused" (wide_refused "U64" ("0b1" ^ String.make 62 '0'));
+  check "near miss: a binary literal of 2^62 - 1 is kept" (narrow_kept "U64" ("0b" ^ String.make 62 '1'));
+  check "an integer pattern of a U64 of 2^62 is refused"
+    (let e = pattern_typed 30 "U64" in
+     Translate.pattern e (node ~line:30 (Integer_pattern "4611686018427387904")) = None
+     && kinds e = [ Refusal.Literal_past_62_bits "4611686018427387904" ]);
+  check "near miss: a negative I64 pattern of 2^62 - 1 is its literal in parentheses"
+    (Translate.pattern (pattern_typed 30 "I64") (node ~line:30 (Integer_pattern "-4611686018427387903")) = Some "(-4611686018427387903)");
+  check "a literal of an unknown shape stops the transpiler"
+    (match Translate.is_past_62_bits "12u64" with _ -> false | exception Invalid_argument _ -> true);
   let map_of_as_cell = node (As_pattern { inner = node (Tag_pattern { tag = "MapOf"; payloads = [ node Wildcard ] }); name = "cell" }) in
   check "MapOf(_) as cell is OCaml's `as`" (Translate.pattern (environment ()) map_of_as_cell = Some "(Map_of (_) as cell)");
   check "and binds its name, to the whole pattern" (Translate.pattern_bindings map_of_as_cell = [ ("cell", map_of_as_cell) ]);
