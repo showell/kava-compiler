@@ -17,6 +17,15 @@
  (libraries compiler middle tree_invariants)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
+; The typing leaves' unit cases (test_typing.ml): the Roc test blocks of
+; the modules they answer for, and the Roc's refusal texts byte for byte.
+; It prints each module's count, then `TYPING LEAVES: N of N cases`.
+(test
+ (name test_typing)
+ (modules test_typing)
+ (libraries compiler middle)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
+
 ; The VM's printing of values, run through js-vm's body (vm_commands).
 (test
  (name test_vm_printing)
