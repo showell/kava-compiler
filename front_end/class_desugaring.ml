@@ -231,7 +231,7 @@ let class_desugared ~name ~(parent : parent) ~(body : class_body) ~position ~(ne
     | Extends parent_class ->
       let parents = named (methods_name parent_class.name) in
       ( [ Ast.Object_spread (parents, position) ],
-        List.map (fun method_name -> Ast.Field { key = super_key parent_class.name method_name; value = Member (parents, method_name, position) }) supers )
+        Long_lists.map (fun method_name -> Ast.Field { key = super_key parent_class.name method_name; value = Member (parents, method_name, position) }) supers )
     | Base -> ([], [])
   in
   let own_parts =
@@ -241,7 +241,7 @@ let class_desugared ~name ~(parent : parent) ~(body : class_body) ~position ~(ne
            Ast.Field { key = method_name; value = Function { (with_this method_definition) with form = Method } } :: parts)
          [] body.methods)
   in
-  let methods_table = Ast.Object_lit ((inherited_parts @ own_parts @ super_parts)) in
+  let methods_table = Ast.Object_lit (Long_lists.append inherited_parts (Long_lists.append own_parts super_parts)) in
   let construct = { (with_this constructor) with name = None } in
   let parameters, binding, forwarded =
     match constructor.parameters.binding with
@@ -261,7 +261,7 @@ let class_desugared ~name ~(parent : parent) ~(body : class_body) ~position ~(ne
   let maker : Ast.function_definition =
     { name = Some name;
       parameters = { names = parameters; binding };
-      locals = parameters @ [ "this" ];
+      locals = Long_lists.append parameters [ "this" ];
       statements =
         [ Ast.Declare (Const, [ declared "this" (Instance (lineage, own_table)) ]); Expression constructs; Return this ];
       captures = false;
@@ -269,20 +269,20 @@ let class_desugared ~name ~(parent : parent) ~(body : class_body) ~position ~(ne
       position = position;
       number = maker_number }
   in
-  let static_names = List.map fst body.statics in
-  let statics = body.statics |> List.map (fun (method_name, method_definition) -> declared (static_name name method_name) (Function method_definition)) in
+  let static_names = Long_lists.map fst body.statics in
+  let statics = body.statics |> Long_lists.map (fun (method_name, method_definition) -> declared (static_name name method_name) (Function method_definition)) in
   let kept_statics = List.filter (fun each -> not (List.mem each static_names)) inherited.statics in
-  let inherited_statics = kept_statics |> List.map (fun each -> declared (static_name name each) (named (static_name inherited.name each))) in
+  let inherited_statics = kept_statics |> Long_lists.map (fun each -> declared (static_name name each) (named (static_name inherited.name each))) in
   let extends = match parent with Extends parent_class -> [ declared (extends_name name) (named parent_class.name) ] | Base -> [] in
   (* The methods an instance has: the parent's, then each new own one. *)
   let methods =
     List.fold_left
-      (fun methods each -> if List.mem each methods then methods else methods @ [ each ])
+      (fun methods each -> if List.mem each methods then methods else Long_lists.append methods [ each ])
       inherited.methods
-      (List.map fst body.methods)
+      (Long_lists.map fst body.methods)
   in
   let functions = [ declared (methods_name name) methods_table; declared (constructor_name name) (Function construct); declared name (Function maker) ] in
-  { parsed_class = { name; lineage; methods; statics = static_names @ kept_statics };
-    declarators = extends @ functions @ statics @ inherited_statics;
+  { parsed_class = { name; lineage; methods; statics = Long_lists.append static_names kept_statics };
+    declarators = Long_lists.append extends (Long_lists.append functions (Long_lists.append statics inherited_statics));
     next_number = maker_number + 1 }
 

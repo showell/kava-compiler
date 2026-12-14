@@ -56,3 +56,11 @@
  (modules test_text_value)
  (libraries roc vm)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
+
+; The front end on big flat inputs (test_long_inputs.ml): a program as long
+; as a generated one can be comes through, never as a stack overflow.
+(test
+ (name test_long_inputs)
+ (modules test_long_inputs)
+ (libraries compiler)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))

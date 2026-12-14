@@ -178,7 +178,7 @@ let super_method parser ~(code : Class_desugaring.class_code) ~(parent : Class_d
   let site = current_position parser in
   let method_name, after = or_fault (property_name (next_state (next_state parser))) in
   if List.mem method_name parent.methods then
-    let named = { code with supers = code.supers @ [ method_name ] } in
+    let named = { code with supers = Long_lists.append code.supers [ method_name ] } in
     (Class_desugaring.super_member ~parent_name:parent.name ~method_name ~position:site, { after with receiver = In_method named })
   else class_refusal_here parser (Super_method_unknown method_name)
 
@@ -352,7 +352,7 @@ and class_body parser parent : Class_desugaring.class_body * state =
         (match constructor with Class_desugaring.Written _ -> refuse Two_constructors | Class_desugaring.Default -> ());
         Option.iter refuse (Class_desugaring.constructor_refusal ~definition:written ~made);
         more state ~constructor:(Class_desugaring.Written written) ~methods ~statics ~supers
-      | In_method made -> more state ~constructor ~methods:((key, written) :: methods) ~statics ~supers:(supers @ made.supers)
+      | In_method made -> more state ~constructor ~methods:((key, written) :: methods) ~statics ~supers:(Long_lists.append supers made.supers)
       | In_static ->
         if List.mem_assoc key statics then refuse (Two_statics key);
         more state ~constructor ~methods ~statics:((key, written) :: statics) ~supers
@@ -385,7 +385,7 @@ and parameter_list parser : Ast.parameters * state =
       let bound, after_pattern = pattern (if rests then next_state state else state) Declaring in
       let add names name =
         if List.mem name names then refuse_here state ("unsupported: two parameters named `" ^ name ^ "`")
-        else names @ [ name ]
+        else Long_lists.append names [ name ]
       in
       let names = List.fold_left add names (Ast.pattern_names bound) in
       if rests then begin
@@ -943,9 +943,9 @@ and labelled_statement parser name : Ast.statement * state =
   let body, after = body_statement (state_inside after_colon enclosure) in
   let labelled =
     match body with
-    | Ast.While loop -> Ast.While { loop with labels = loop.labels @ [ number ] }
-    | Ast.For loop -> Ast.For { loop with labels = loop.labels @ [ number ] }
-    | Ast.For_of loop -> Ast.For_of { loop with labels = loop.labels @ [ number ] }
+    | Ast.While loop -> Ast.While { loop with labels = Long_lists.append loop.labels [ number ] }
+    | Ast.For loop -> Ast.For { loop with labels = Long_lists.append loop.labels [ number ] }
+    | Ast.For_of loop -> Ast.For_of { loop with labels = Long_lists.append loop.labels [ number ] }
     | other -> Ast.Labelled (number, other)
   in
   (labelled, state_outside ~inner:after ~outer:parser)

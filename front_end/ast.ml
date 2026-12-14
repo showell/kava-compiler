@@ -137,4 +137,4 @@ let global_names (library : library) : Rstr.t list =
     [ "background"; "fill"; "noFill"; "stroke"; "noStroke"; "line"; "rect"; "circle"; "ellipse"; "polygon"; "text"; "forward"; "back"; "turn";
       "penUp"; "penDown"; "goto"; "mouseX"; "mouseY"; "keyIsDown"; "onClick"; "onCollect" ]
   in
-  match library with Core -> core | Canvas -> (core @ canvas)
+  match library with Core -> core | Canvas -> Long_lists.append core canvas

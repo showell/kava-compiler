@@ -50,7 +50,9 @@ that line).
 **2. Tests.** `dune test`: the support library's (test/test_roc.ml), the
 hand-owned compiler's (test/test_compiler.ml), the transpiler's
 (test/test_transpiler.ml), the Roc-shaped bridge's
-(test/test_roc_shaped.ml) and the VM's (test/test_vm_printing.ml, and
+(test/test_roc_shaped.ml), the front end's on big flat inputs
+(test/test_long_inputs.ml: 400,000 lines, a 300,000-item array, never a
+stack overflow; about 6 s, the slowest test) and the VM's (test/test_vm_printing.ml, and
 test/test_compile_growth.ml, a tripwire on Compile's time growing faster
 than the program: N against 4N, the median of five interleaved ratios,
 bound 8). Then the name lint (scripts/name_lint.shale),

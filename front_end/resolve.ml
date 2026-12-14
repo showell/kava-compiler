@@ -44,13 +44,13 @@ let slot (scopes : scopes) (name : Rstr.t) : Ast.slot =
 
 let rec block (scopes : scopes) (block : Ast.block) : Ast.block =
   let inner = match block.scope with Some names -> enter scopes names | None -> scopes in
-  { block with statements = List.map (statement inner) block.statements }
+  { block with statements = Long_lists.map (statement inner) block.statements }
 
 (* One case for each statement form: long, as a dispatcher is. *)
 and statement (scopes : scopes) (source : Ast.statement) : Ast.statement =
   match source with
   | Expression tree -> Expression (expression scopes tree)
-  | Declare (binding, declarations) -> Declare (binding, List.map (declarator scopes) declarations)
+  | Declare (binding, declarations) -> Declare (binding, Long_lists.map (declarator scopes) declarations)
   | Function_declaration declared ->
     Function_declaration { definition = function_definition scopes declared.definition; slot = slot scopes declared.definition.name }
   | If (test, yes, no) -> If (expression scopes test, statement scopes yes, statement scopes no)
@@ -83,11 +83,11 @@ and statement (scopes : scopes) (source : Ast.statement) : Ast.statement =
     let case (each : Ast.case) : Ast.case =
       {
         test = Option.map (expression inner) each.test;
-        statements = List.map (statement inner) each.statements;
+        statements = Long_lists.map (statement inner) each.statements;
       }
     in
     (* The discriminant is read outside the cases' scope. *)
-    Switch { switch with discriminant = expression scopes switch.discriminant; cases = List.map case switch.cases }
+    Switch { switch with discriminant = expression scopes switch.discriminant; cases = Long_lists.map case switch.cases }
   | Try { block = tried; handler; finalizer } ->
     let handler =
       match handler with
@@ -118,12 +118,12 @@ and expression (scopes : scopes) (tree : Ast.expression) : Ast.expression =
   let each = expression scopes in
   match tree with
   | (Number _ | Text _ | Boolean _ | Null | Undefined) as unchanged -> unchanged
-  | Template (texts, parts, places) -> Template (texts, List.map each parts, places)
+  | Template (texts, parts, places) -> Template (texts, Long_lists.map each parts, places)
   | Name (name, _, site) -> Name (name, slot scopes name, site)
-  | Array_lit (items, position) -> Array_lit (List.map (element scopes) items, position)
+  | Array_lit (items, position) -> Array_lit (Long_lists.map (element scopes) items, position)
   | Object_lit parts ->
     Object_lit
-      (parts |> List.map (fun (part : Ast.object_part) : Ast.object_part ->
+      (parts |> Long_lists.map (fun (part : Ast.object_part) : Ast.object_part ->
            match part with
            | Field p -> Field { p with value = each p.value }
            | Object_spread (spread, site) -> Object_spread (each spread, site)))
@@ -135,13 +135,13 @@ and expression (scopes : scopes) (tree : Ast.expression) : Ast.expression =
   | Update update -> Update { update with target = target scopes update.target }
   | Member (receiver, key, site) -> Member (each receiver, key, site)
   | Index (receiver, key, site) -> Index (each receiver, each key, site)
-  | Call (callee, arguments, site) -> Call (each callee, List.map (element scopes) arguments, site)
+  | Call (callee, arguments, site) -> Call (each callee, Long_lists.map (element scopes) arguments, site)
   | Function definition -> Function (function_definition scopes definition)
   | Optional_member (receiver, key, site) -> Optional_member (each receiver, key, site)
   | Optional_index (receiver, key, site) -> Optional_index (each receiver, each key, site)
-  | Optional_call (callee, arguments, site) -> Optional_call (each callee, List.map (element scopes) arguments, site)
+  | Optional_call (callee, arguments, site) -> Optional_call (each callee, Long_lists.map (element scopes) arguments, site)
   | Chain chain -> Chain (each chain)
-  | New (callee, arguments, site) -> New (each callee, List.map (element scopes) arguments, site)
+  | New (callee, arguments, site) -> New (each callee, Long_lists.map (element scopes) arguments, site)
   | Instance (classes, methods) -> Instance (classes, each methods)
   | Instance_of (value, class_expression, name, site) -> Instance_of (each value, each class_expression, name, site)
   | Destructure (assigned, value, site) -> Destructure (pattern scopes assigned, each value, site)
@@ -161,9 +161,9 @@ and function_definition : 'name. scopes -> 'name Ast.function_shape -> 'name Ast
         binding =
           (match definition.parameters.binding with
            | Plain -> Plain
-           | Patterned { items; rest } -> Ast.Patterned { items = List.map (defaulted_pattern inner) items; rest = Option.map (pattern inner) rest });
+           | Patterned { items; rest } -> Ast.Patterned { items = Long_lists.map (defaulted_pattern inner) items; rest = Option.map (pattern inner) rest });
       };
-    statements = List.map (statement inner) definition.statements;
+    statements = Long_lists.map (statement inner) definition.statements;
   }
 
 and pattern (scopes : scopes) (given : Ast.pattern) : Ast.pattern =
@@ -173,12 +173,12 @@ and pattern (scopes : scopes) (given : Ast.pattern) : Ast.pattern =
     let item (each : Ast.array_item) : Ast.array_item =
       match each with Hole -> Hole | Item item -> Item (defaulted_pattern scopes item)
     in
-    Array_pattern (List.map item items, Option.map (pattern scopes) rest)
+    Array_pattern (Long_lists.map item items, Option.map (pattern scopes) rest)
   | Object_pattern (properties, rest) ->
     let property (each : Ast.property_pattern) : Ast.property_pattern =
       { each with value = defaulted_pattern scopes each.value }
     in
-    Object_pattern (List.map property properties, Option.map (pattern scopes) rest)
+    Object_pattern (Long_lists.map property properties, Option.map (pattern scopes) rest)
 
 and defaulted_pattern (scopes : scopes) ({ pattern = bound; default } : Ast.defaulted_pattern) : Ast.defaulted_pattern =
   { pattern = pattern scopes bound; default = Option.map (expression scopes) default }

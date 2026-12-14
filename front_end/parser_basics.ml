@@ -76,7 +76,7 @@ let is_class_name (parser : state) name : bool = String_set.mem name parser.clas
 (* The class named [name], when one is parsed already. *)
 let parsed_class_named (parser : state) name : Class_desugaring.parsed_class option = String_map.find_opt name parser.classes
 
-let state_inside (parser : state) enclosure = { parser with enclosing = parser.enclosing @ [ enclosure ] }
+let state_inside (parser : state) enclosure = { parser with enclosing = Long_lists.append parser.enclosing [ enclosure ] }
 
 (* The state after a construct ([inner], parsed inside its enclosure) with
    the enclosures of the state before it ([outer]) again. *)
