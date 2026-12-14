@@ -686,7 +686,7 @@ let () =
 
 let () =
   let binding n = Binding.nth Binding.first n in
-  let tracked n status : Ownership_paths.tracked = { binding = binding n; name = Printf.sprintf "v%d" n; mode = Owned; status; owner = 0; shape = None } in
+  let tracked n status : Ownership_paths.tracked = { binding = binding n; name = Printf.sprintf "v%d" n; mode = Owned; status; owner = In_function 0; shape = None } in
   let path_of items = List.fold_left Ownership_paths.with_tracked Ownership_paths.empty_path items in
   let status_of path n = Option.map (fun (t : Ownership_paths.tracked) -> t.status) (Ownership_paths.tracked path (binding n)) in
   check "status_join: Spent and Spent keep the left's line" (Ownership_paths.status_join (Spent 1) (Spent 2) = Spent 1);
@@ -719,7 +719,20 @@ let () =
   check "loop_out: the head settles with the variable maybe spent"
     (match out.falls with Some path -> status_of path 0 = Some (Maybe_spent 3) | None -> false);
   check "loop_out: two passes settle it" (!passes = 2);
-  check "the spends are gathered" (Ownership_paths.spent_count walk = 2)
+  check "the spends are gathered" (Ownership_paths.spent_count walk = 2);
+  (* A scope with no name shares its base with the next scope (F7): open
+     around a `try`, it doesn't make a variable of that next scope, closed
+     at the `try`, the catch's. *)
+  let walk = Ownership_paths.started (Ownership_facts.facts (facts_of "")) ~binding_count:4 in
+  let empty_open = Ownership_paths.scope_entered walk { base = binding 2; count = 0 } in
+  let inner = Ownership_paths.scope_entered empty_open { base = binding 2; count = 1 } in
+  let before = Ownership_paths.spent_count inner in
+  let _spent : Ownership_paths.flow = Ownership_paths.spend { path = path_of [ tracked 2 Live ]; walk = inner } (tracked 2 Live) ~line:5 in
+  let nothing_out : Ownership_paths.out = { falls = None; jumps = [] } in
+  check "caught_path: a variable of a scope closed at the `try` isn't the catch's, though an empty scope there shares its base"
+    (status_of (Ownership_paths.caught_path ~tried:nothing_out ~flow:{ path = Ownership_paths.empty_path; walk = empty_open } ~spent_before:before) 2 = None);
+  check "near miss: with its own scope open at the `try`, it is maybe spent in the catch"
+    (status_of (Ownership_paths.caught_path ~tried:nothing_out ~flow:{ path = Ownership_paths.empty_path; walk = inner } ~spent_before:before) 2 = Some (Maybe_spent 5))
 
 (* ---- U3's rules, each through a whole program: its found, or its refusal ---- *)
 

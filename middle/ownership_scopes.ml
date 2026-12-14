@@ -71,13 +71,13 @@ let parameter_binding (definition : 'name Ast.function_shape) number =
 let parameters_tracked (definition : 'name Ast.function_shape) (fact : Ownership_facts.parameters option) lent_items (flow : flow) : flow =
   let holds, shapes = match fact with Some fact -> (fact.holds, fact.shapes) | None -> ([], []) in
   let holds = if holds = [] then Long_lists.map shared_hold (Ast.parameter_names definition.parameters) else holds in
-  let owner = Binding.to_int definition.base in
-  let _, path =
+  if shapes <> [] && List.compare_lengths shapes holds <> 0 then
+    invalid_arg "Ownership_scopes.parameters_tracked: a function's typed parameters and its holds are one list each, of its parameters";
+  let owner : owner = In_function definition.number in
+  let _, _, path =
     List.fold_left
-      (fun (number, path) (held : Ownership_facts.parameter_hold) ->
-        let declared =
-          match List.find_opt (fun (typed : Ownership_facts.parameter_typing) -> typed.name = held.name) shapes with Some typed -> typed.shape | None -> None
-        in
+      (fun (number, shapes_left, path) (held : Ownership_facts.parameter_hold) ->
+        let declared, shapes_left = match shapes_left with shape :: rest -> (shape, rest) | [] -> (None, []) in
         let mode, shape =
           match (held.hold, (lent_items : Ownership_holds.visiting option)) with
           | Shared, Some visited when List.mem number visited.numbers -> (Part visited.container, visited.shape)
@@ -91,8 +91,8 @@ let parameters_tracked (definition : 'name Ast.function_shape) (fact : Ownership
           | Plain, _ | _, None -> path
           | _, Some binding -> with_tracked path { binding; name = held.name; mode; status = Live; owner; shape }
         in
-        (number + 1, path))
-      (0, flow.path) holds
+        (number + 1, shapes_left, path))
+      (0, shapes, flow.path) holds
   in
   { flow with path }
 

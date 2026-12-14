@@ -5,9 +5,8 @@ type append = { name : Lexer.source_position; operator : Lexer.source_position }
 type take = { dot : Lexer.source_position; call : Lexer.source_position }
 type found = { moves : Lexer.source_position list; appends : append list; takes : take list }
 type parameter_hold = { name : string; hold : Kava_types.hold }
-type parameter_typing = { name : string; shape : Kava_types.shape option }
 type owned = { is_fixed : bool; shape : Kava_types.shape option }
-type parameters = { holds : parameter_hold list; shapes : parameter_typing list }
+type parameters = { holds : parameter_hold list; shapes : Kava_types.shape option list }
 
 type facts = {
   owned : (int, owned) Hashtbl.t;
@@ -41,8 +40,8 @@ let facts (reader : Reader_facts.t) : facts =
         let typed = match Hashtbl.find_opt signatures held.function_offset with Some signed -> signed.parameters | None -> [] in
         let shapes =
           Long_lists.map
-            (fun (parameter : Reader_facts.signed_parameter) : parameter_typing ->
-              { name = parameter_name_text parameter.name; shape = (match parameter.shape with Typed typed -> Some typed.shape | Untyped -> None) })
+            (fun (parameter : Reader_facts.signed_parameter) : Kava_types.shape option ->
+              match parameter.shape with Typed typed -> Some typed.shape | Untyped -> None)
             typed
         in
         let holds =

@@ -22,16 +22,13 @@ type found = { moves : Lexer.source_position list; appends : append list; takes 
    (the Roc's ParameterHold names it so). *)
 type parameter_hold = { name : string; hold : Kava_types.hold }
 
-(* A typed function's parameter's declared type, by its name ("" for a
-   pattern). *)
-type parameter_typing = { name : string; shape : Kava_types.shape option }
-
 (* A name `own let` or `own const` declares: whether it is a `const`, and its
    declared type, if any. *)
 type owned = { is_fixed : bool; shape : Kava_types.shape option }
 
-(* A function's parameters' holds, and their declared types. *)
-type parameters = { holds : parameter_hold list; shapes : parameter_typing list }
+(* A function's parameters' holds, and their declared types, each list in
+   the parameters' order (the types empty for an untyped function). *)
+type parameters = { holds : parameter_hold list; shapes : Kava_types.shape option list }
 
 type facts
 

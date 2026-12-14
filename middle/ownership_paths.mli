@@ -20,9 +20,13 @@ type container = { name : string; binding : Binding.t }
    item or a callback's parameter over its items. *)
 type mode = Plain | Owned | Owned_const | In_out | Lent_parameter | Part of container
 
-(* A variable the path tracks: its binding, name, hold, status, the function
-   it belongs to (by [function_scope]) and its declared type. *)
-type tracked = { binding : Binding.t; name : string; mode : mode; status : status; owner : int; shape : Kava_types.shape option }
+(* The code a variable belongs to: the top level, or a function, by its
+   number (F2), unique in the program. *)
+type owner = Top_level | In_function of Ast.function_number
+
+(* A variable the path tracks: its binding, name, hold, status, the code it
+   belongs to and its declared type. *)
+type tracked = { binding : Binding.t; name : string; mode : mode; status : status; owner : owner; shape : Kava_types.shape option }
 
 type path
 
@@ -39,10 +43,10 @@ type callee = { name : string; holds : Ownership_facts.parameter_hold list }
    walk, never forked, since every branch hands it on to the next. *)
 type gathered
 
-(* Where the walk stands: what it gathers, the function it is in (its
-   scope's base as an int; [top_level] outside every function), and the
-   bases of the scopes open around it. *)
-type walk = private { gathered : gathered; function_scope : int; open_scopes : Set.Make(Int).t }
+(* Where the walk stands: what it gathers, the code it is in, and the bases
+   of the scopes with names open around it (each base its first binding's
+   id, so no two share one). *)
+type walk = private { gathered : gathered; function_scope : owner; open_scopes : Set.Make(Int).t }
 
 (* The walk at a place: its path, and where it stands. *)
 type flow = { path : path; walk : walk }
@@ -58,8 +62,6 @@ type out = { falls : path option; jumps : jump list }
    that come back to its head, and how the pass ended. *)
 type pass = { leaving_paths : path list; back_paths : path list; out : out }
 
-val top_level : int
-
 (* The walk at a program's start: nothing gathered, at the top level, no
    scope open. [binding_count] is the program's (Resolve's). *)
 val started : Ownership_facts.facts -> binding_count:int -> walk
@@ -69,8 +71,8 @@ val facts : walk -> Ownership_facts.facts
 (* The walk inside a scope: the scope open, its bindings known as its. *)
 val scope_entered : walk -> scope -> walk
 
-(* The walk inside a function whose scope has this base. *)
-val in_function : walk -> Binding.t -> walk
+(* The walk inside the function of this number. *)
+val in_function : walk -> Ast.function_number -> walk
 
 val tracked : path -> Binding.t -> tracked option
 val with_tracked : path -> tracked -> path

@@ -8,7 +8,8 @@ module Int_set = Set.Make (Int)
 type status = Live | Spent of int | Maybe_spent of int
 type container = { name : string; binding : Binding.t }
 type mode = Plain | Owned | Owned_const | In_out | Lent_parameter | Part of container
-type tracked = { binding : Binding.t; name : string; mode : mode; status : status; owner : int; shape : Kava_types.shape option }
+type owner = Top_level | In_function of Ast.function_number
+type tracked = { binding : Binding.t; name : string; mode : mode; status : status; owner : owner; shape : Kava_types.shape option }
 
 (* By binding id: a path holds each variable once. *)
 type path = tracked Int_map.t
@@ -55,17 +56,15 @@ type gathered = {
   matched : (int, unit) Hashtbl.t;
   mutable captured_frames : captured_frame list;
   (* Each binding's scope's base, filled as each scope is entered. *)
-  scope_base_of : int array;
+  scope_bases : Binding.t option array;
 }
 
-type walk = { gathered : gathered; function_scope : int; open_scopes : Int_set.t }
+type walk = { gathered : gathered; function_scope : owner; open_scopes : Int_set.t }
 type flow = { path : path; walk : walk }
 type jump_kind = Breaks | Continues
 type jump = { kind : jump_kind; label : Ast.label option; path : path }
 type out = { falls : path option; jumps : jump list }
 type pass = { leaving_paths : path list; back_paths : path list; out : out }
-
-let top_level = -1
 
 let captured_frame () = { used = appender (); seen = Hashtbl.create 8 }
 
@@ -73,20 +72,26 @@ let started facts ~binding_count =
   let gathered =
     { facts; moves = appender (); appends = appender (); appended = Hashtbl.create 16; takes = appender (); spent = appender ();
       callees = Hashtbl.create 16; matched = Hashtbl.create 16; captured_frames = [ captured_frame () ];
-      scope_base_of = Array.make binding_count (-1) }
+      scope_bases = Array.make binding_count None }
   in
-  { gathered; function_scope = top_level; open_scopes = Int_set.empty }
+  { gathered; function_scope = Top_level; open_scopes = Int_set.empty }
 
 let facts walk = walk.gathered.facts
 
+(* A scope that declares no name holds no binding, and its base may be the
+   next scope's (F7), so only a scope with names is noted open: a base is
+   then its first binding's id, which no other scope shares. *)
 let scope_entered walk scope =
-  let base = Binding.to_int scope.base in
-  for id = base to base + scope.count - 1 do
-    walk.gathered.scope_base_of.(id) <- base
-  done;
-  { walk with open_scopes = Int_set.add base walk.open_scopes }
+  if scope.count = 0 then walk
+  else begin
+    let base = Binding.to_int scope.base in
+    for id = base to base + scope.count - 1 do
+      walk.gathered.scope_bases.(id) <- Some scope.base
+    done;
+    { walk with open_scopes = Int_set.add base walk.open_scopes }
+  end
 
-let in_function walk base = { walk with function_scope = Binding.to_int base }
+let in_function walk number = { walk with function_scope = In_function number }
 
 let tracked path binding = Int_map.find_opt (Binding.to_int binding) path
 let with_tracked path (tracked : tracked) = Int_map.add (Binding.to_int tracked.binding) tracked path
@@ -180,7 +185,12 @@ let caught_path ~tried ~(flow : flow) ~spent_before =
   List.fold_left
     (fun path (spent : tracked) ->
       let line = match spent.status with Spent at | Maybe_spent at -> at | Live -> invalid_arg "Ownership_paths.caught_path: a variable spent is live" in
-      if Int_set.mem gathered.scope_base_of.(Binding.to_int spent.binding) flow.walk.open_scopes then
+      let is_open : bool =
+        match gathered.scope_bases.(Binding.to_int spent.binding) with
+        | Some base -> Int_set.mem (Binding.to_int base) flow.walk.open_scopes
+        | None -> false
+      in
+      if is_open then
         with_tracked path { spent with status = Maybe_spent line }
       else path)
     joined (since gathered.spent spent_before)

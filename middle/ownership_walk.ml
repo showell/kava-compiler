@@ -226,7 +226,7 @@ and function_made : 'name. 'name Ast.function_shape -> flow -> Ownership_holds.v
   let outer_path = flow.path and outer_walk = flow.walk in
   let fact = Ownership_facts.parameters_at (facts outer_walk) definition.position.offset in
   let scope = Ownership_scopes.scope definition.base definition.locals in
-  let walk = in_function (scope_entered outer_walk scope) definition.base in
+  let walk = in_function (scope_entered outer_walk scope) definition.number in
   captures_entered walk;
   if fact <> None then add_matched walk definition.position.offset;
   let inside = Ownership_scopes.parameters_tracked definition fact lent_items { path = outer_path; walk } in

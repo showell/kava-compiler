@@ -34,14 +34,8 @@ let found (reader : Reader_facts.t) (resolved : Resolve.resolved_program) =
     let _out : Ownership_paths.out = Ownership_walk.block resolved.tree { path = Ownership_paths.empty_path; walk } in
     match List.find_opt (fun offset -> not (Ownership_paths.is_matched walk offset)) (Ownership_facts.parameter_offsets facts) with
     | Some offset ->
-      let position =
-        match Tokens.index_at_offset reader.tokens offset with
-        | Some index -> (Tokens.get reader.tokens index).position
-        | None -> invalid_arg "Ownership.found_in: a function's holds stand at a token"
-      in
-      Error
-        { Refusal.rule = Ownership;
-          why = Printf.sprintf "the parameters' holds at line %d match no function, a fault of kava's own" position.line;
-          position }
+      (* The reader read a function's holds where the parse finds no
+         function: kava's bug, not the program's (C4). *)
+      invalid_arg (Printf.sprintf "Ownership.found: the parameters' holds at byte %d match no function, a fault of kava's own" offset)
     | None -> Ok (Ownership_paths.found walk)
   with Ownership_names.Refused refusal -> Error refusal
