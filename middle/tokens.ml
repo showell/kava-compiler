@@ -45,7 +45,8 @@ let count t = Array.length t.tokens
 
 let first = 0
 let next index = index + 1
-let previous index = max 0 (index - 1)
+let back index n = max 0 (index - n)
+let previous index = back index 1
 let plus index n = if n < 0 then invalid_arg (Printf.sprintf "Tokens.plus: %d tokens back from %d; an index only moves forward" n index) else index + n
 
 let end_index t = Array.length t.tokens - 1

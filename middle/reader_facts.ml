@@ -58,7 +58,7 @@ type costed = {
   kind : function_kind;
   parameters : Check_texts.parameter list;
   is_result_said : bool;
-  bound_to : string option;
+  binding_name : string option;
 }
 
 (* A `function name(...) { ... }` declared, by its body's tokens. *)
@@ -86,7 +86,13 @@ type argument_hold = { argument_offset : int; hold : Kava_types.hold }
 
 (* An addition read whose enforcement isn't built, by its first token:
    what it is, as KavaRules.enforced_only's refusal names it. *)
-type draft = { what : string; index : Tokens.index }
+type drafted_addition =
+  | Type_annotation of { written : string }  (* any type but a proved one: `: T` *)
+  | Invariant_clause  (* a loop's or a class's `invariant` *)
+  | Cubic_claim  (* `cost cubic(...)` on a function *)
+  | Loop_cost  (* any loop's `cost` *)
+
+type draft = { addition : drafted_addition; index : Tokens.index }
 
 type clause_word = Requires | Ensures
 
@@ -124,7 +130,7 @@ type typed_parameter = { name_offset : int; shape : Kava_types.shape }
 type field_value = Initialized of stretch | Uninitialized of { type_past : Tokens.index }
 
 (* A class's declared field, `balance: number = 0;`, by its name's token. *)
-type typed_field = { class_name : string; name_index : Tokens.index; shape : Kava_types.shape; value : field_value }
+type typed_field = { class_name : string option; name_index : Tokens.index; shape : Kava_types.shape; value : field_value }
 
 (* A top-level `expect e;`: its keyword's token and its `;`'s, the last
    (the token after the `;` is the Roc's `past`). *)
@@ -150,10 +156,10 @@ type t = {
   sites : charged_site list;
   cost_claims : costed list;
   loop_claim_words : Tokens.index list;  (* each loop's `cost` word *)
-  sized_functions : string list;  (* by the `size name(n) { ... }` generators *)
+  sized_functions : string list;  (* by name, as the Roc; see the U6-U9 design's Q3 and Q4 *)
   declared_functions : declared_function list;
   bodies_typed : typed_body list;
-  edge_guards : edge_guarded list;
+  edge_guards : edge_guarded list;  (* by name, as the Roc; see the U6-U9 design's Q3 and Q4 *)
   owned_declared : owned_declaration list;
   parameter_holds : parameter_holds list;
   argument_holds : argument_hold list;
@@ -168,3 +174,8 @@ type t = {
 }
 
 let expect_span t expected = { Edits.start = Tokens.start_offset t.tokens expected.keyword; stop = Tokens.end_offset t.tokens expected.semicolon }
+let drafted_text = function
+  | Type_annotation { written } -> "a type (`: " ^ written ^ "`)"
+  | Invariant_clause -> "`invariant`"
+  | Cubic_claim -> "a `cost cubic(...)` claim"
+  | Loop_cost -> "a loop's `cost`"

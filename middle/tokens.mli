@@ -27,6 +27,9 @@ val next : index -> index
 (* The index before [index], or the first at the first (the Roc's
    saturating step back). *)
 val previous : index -> index
+
+(* The index [n] before [index], or the first (the Roc's minus_saturated). *)
+val back : index -> int -> index
 val plus : index -> int -> index
 
 (* End's index, the last. *)
