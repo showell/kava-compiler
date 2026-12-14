@@ -55,7 +55,7 @@ let twins_past_the_run ~in_run ~imports_of ~(declared : Equality.declared list) 
         else
           Some
             (Printf.sprintf
-               "%s names its own %s.%s, the shape of %s, which %s doesn't see; its imports reach %s, outside the run, whose own imports the run doesn't follow, so if %s holds that type through %s it can't name it: import the type's module in %s's Roc, or put %s in the run (a cut-over module in compiler/, or a target)"
+               "%s names its own %s.%s, the shape of %s, which %s doesn't see; its imports reach %s, outside the run, whose own imports the run doesn't follow, so if %s holds that type through %s it can't name it: import the type's module in %s's Roc, or put %s in the run (a cut-over module in front_end/, or a target)"
                m.module_name m.module_name d.type_name (String.concat " or " twin_of) m.module_name (String.concat ", " outside)
                m.module_name (String.concat ", " outside) m.module_name (String.concat ", " outside)))
       named

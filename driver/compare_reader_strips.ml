@@ -1,7 +1,7 @@
 (* Hand-written, not generated. The middle's end-to-end gate for its first
    written unit, U1+U2 (docs/MIDDLE.md): for every program under
    oracles/middle/programs, the transpiled reader (Kava_reader.program, on
-   compiler/kava_tokens.ml's tokens) and its strip edits applied as kava's
+   front_end/kava_tokens.ml's tokens) and its strip edits applied as kava's
    strip mode applies them (KavaOutput.output_of: the edits inside each
    `expect` dropped, each `expect` deleted whole, Edits.text_with), compared
    byte for byte with kava's own `strip` output, `<program>.strip.js`, or

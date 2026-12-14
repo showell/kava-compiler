@@ -4,7 +4,7 @@
 #     (its declaration dropped, every use the cut-over type's);
 #   `Module.Type:field,field field Module.Type`: a cut-over record holds these
 #     Roc fields inside one field, of that record type.
-# The lexer owns the one source position (compiler/lexer.ml's source_position).
+# The lexer owns the one source position (front_end/lexer.ml's source_position).
 Ast.Where is Lexer.TokenPlace
 Lexer.Token:line,column position Lexer.TokenPlace
 Lexer.Fault:line,column position Lexer.TokenPlace

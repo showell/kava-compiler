@@ -398,7 +398,7 @@ constructs, 0 unordered. The unit is committed in `generated/`, its entries
 in port/entry_points.txt (KavaReader.program, Edits.text_with,
 KavaState.expect_statements), and gate 4 regenerates it byte for byte.
 KavaTokens is written by hand, as section 4's call says
-(`compiler/kava_tokens.ml`, over `Lexer.spanned_tokens`), and the run reads
+(`front_end/kava_tokens.ml`, over `Lexer.spanned_tokens`), and the run reads
 it as context (`Written by hand for kava/roc/KavaTokens.roc`).
 
 The build errors, each fixed once, by a rule with its test, near miss and
@@ -417,7 +417,7 @@ plant (the lane's commits say each):
   KavaReaderFunctions.ProvedFunction): record_alias and Equality.resolve
   choose by field types; local records see every module's named records.
 - *Template_head's payloads*: decided by the Roc's behaviour, at the seam:
-  `compiler/lexer.ml`'s hand-written `token_kind_is_eq` is Roc's `==` on
+  `front_end/lexer.ml`'s hand-written `token_kind_is_eq` is Roc's `==` on
   TokenKind (a template piece's text alone, its substitution place not
   compared), named in port/names.txt; generated code calls it and derives
   no TokenKind equality.
@@ -558,7 +558,7 @@ results, but a match over a long list should take a length check and
 `Rlist.get`s instead.
 
 **The similarity rows** (`scripts/similarity.shale`) compare generated
-OCaml with the hand OCaml in `compiler/`. No middle module has a hand
+OCaml with the hand OCaml in `front_end/`. No middle module has a hand
 version, and no run got far enough to write any. They start to mean
 something at a unit's cutover.
 

@@ -6,7 +6,7 @@
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 ; The one-function rule for emitted names, by OCaml's own parser. Its own
-; stanza: compiler-libs' Lexer and Parser would clash with compiler/'s.
+; stanza: compiler-libs' Lexer and Parser would clash with front_end/'s.
 (test
  (name test_emitted_names)
  (modules test_emitted_names)

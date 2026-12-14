@@ -540,7 +540,7 @@ let () =
   str_tests ();
   collection_tests ();
   (* F64.from_str's Crash.unsupported fallback never fires on what the lexer
-     hands it (compiler/lexer.ml, the number scan): digits, an optional `.`
+     hands it (front_end/lexer.ml, the number scan): digits, an optional `.`
      and digits, an optional e/E, sign and digits, with "0" before a leading
      `.`. Every such spelling reads, except one that rounds past the largest
      finite float (1e999), which is Bad_num_str: the lexer's "a number that

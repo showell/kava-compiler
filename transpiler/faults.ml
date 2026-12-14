@@ -2,7 +2,7 @@
    Roc threads a failure through Try only to stop the parse, the
    translation raises one exception a module, `Fault`, where the Err is
    made, and catches it only where the result form is still wanted. The
-   hand parser's rule (compiler/parser.ml's header): one Fault inside the
+   hand parser's rule (front_end/parser.ml's header): one Fault inside the
    module, caught at its entry, seen by nothing outside it.
 
    `decide` is the one entry, run once for the run. A module's fault type

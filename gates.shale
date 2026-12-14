@@ -239,7 +239,7 @@ function fresh()
   -- No generated module needs no Roc checkout: say so first.
   local committed = sort(glob("generated/*.ml"))
   if #committed == 0 then
-    print("--   4 generated code is fresh: no module is generated now (every layer is cut over to compiler/)")
+    print("--   4 generated code is fresh: no module is generated now (every layer is cut over to front_end/)")
     return nil
   end
   if not exists(SOURCE .. "/roc-version") then
@@ -462,7 +462,7 @@ function main()
   print("--   2 " .. can_line.text)
   oracle_gate()
   -- The fault-text inventory (scripts/fault_texts.shale): every fault text
-  -- compiler/ declares has an oracle, or an excuse it names; a stop fails.
+  -- front_end/ declares has an oracle, or an excuse it names; a stop fails.
   local texts = run({"shale", "scripts/fault_texts.shale"}, {timeout_ms = 60000, tail = 40})
   local texts_line = re_find(texts.out, "ok   3 fault texts: [^\n]*")
   if texts.ended ~= "exit" or texts.code ~= 0 or texts_line == nil then

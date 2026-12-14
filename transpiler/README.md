@@ -2,7 +2,7 @@
 
 A one-time tool (docs/PLAN.md): it translates the kava compiler's Roc to
 OCaml, layer by layer, until each layer's oracles match and the layer moves
-to `compiler/`, where it is owned by hand. It is an OCaml library and an
+to `front_end/`, where it is owned by hand. It is an OCaml library and an
 executable, `main.exe`; `scripts/transpile.shale` runs it.
 
 ## A run, in order
@@ -14,7 +14,7 @@ modules `generated/` holds):
    reaches the layers' modules); roc-ast once, on every module of the run
    (each from `js/roc` or `kava/roc`), into one flat file. Both must name the pinned Roc.
 2. **One `main.exe` run for the whole layer**, given the run's flat file,
-   the types, the cut-over modules (compiler/'s, from their first lines:
+   the types, the cut-over modules (front_end/'s, from their first lines:
    context, never written) and the targets. It:
    1. reads the flat tree (`flat_tree.ml`) and the checked types
       (`checked_types.ml`, each type parsed once by `checked_type.ml`);

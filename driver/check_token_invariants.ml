@@ -259,7 +259,7 @@ let check_tokens text (tokens : Lexer.token array) =
   count
 
 (* The spans rule: Lexer.spanned_tokens, which the middle reads
-   (compiler/kava_tokens.ml), gives [tokens]' answer: the same fault, or the
+   (front_end/kava_tokens.ml), gives [tokens]' answer: the same fault, or the
    same tokens, field for field (a kind compared with `compare`, so a NaN
    number is its own equal), each spanned from the byte it starts at to its
    end_offset, and End's span the text's length, twice. *)

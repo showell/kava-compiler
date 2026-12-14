@@ -27,7 +27,7 @@ const WHO = "scripts/probe_kava.shale"
 const CHECKOUT = "probe" .. re_replace(real("."), "[^A-Za-z0-9]+", "-")
 -- One row a unit: its modules with all of the units below it, and its
 -- entry points; the next unit's lane adds its row.
--- KavaTokens is written by hand (compiler/kava_tokens.ml), context to the run.
+-- KavaTokens is written by hand (front_end/kava_tokens.ml), context to the run.
 -- Ast is the Roc-shaped tree beside the hand Ast (port/module_names.txt).
 const U12_MODULES = "Ast,Edits,KavaTypes,KavaChecks,KavaCostSize,KavaCoercions,KavaTypingSyntax,KavaState,KavaReaderSyntax,KavaTypingAliases,KavaReaderAnnotations,KavaReaderClaims,KavaReaderExpects,KavaReaderFunctions,KavaReaderHolds,KavaReaderUses,KavaReaderGrammar,KavaReader"
 -- The reader, and what kava's strip mode applies its edits with

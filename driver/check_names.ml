@@ -19,7 +19,7 @@
 
    A qualified path to a module of the run carries its Module_value, and
    must reach that module's exported (last) top-level binder of it; one to
-   a module of the build with no table (the context, compiler/'s cut-over
+   a module of the build with no table (the context, front_end/'s cut-over
    modules) is held by OCaml's typing alone. A qualified path with no
    provenance must start at the support library (`Roc`, which the emitted
    text opens) or `Stdlib`: an exact list.

@@ -4,7 +4,7 @@
 List.find_first.NotFound No_match
 List.find_first_index.NotFound No_match
 Str.split_first.NotFound No_delimiter
-# The hand lexer's Roc equality (compiler/lexer.ml): its template pieces hold
+# The hand lexer's Roc equality (front_end/lexer.ml): its template pieces hold
 # a substitution place Roc's kinds lack, which Roc's `==` never compared.
 Lexer.TokenKind.is_eq token_kind_is_eq
 Ast.Expression.is_eq expression_is_eq
@@ -103,10 +103,10 @@ AstLines.add_index print_index
 AstLines.add_call print_call
 AstLines.add_statement print_statement
 AstLines.add_catch_clause print_catch_clause
-# AstLines' entry point as compiler/ast_lines.ml names it, so the drivers
+# AstLines' entry point as front_end/ast_lines.ml names it, so the drivers
 # scripts/transpiled_trees.shale builds against the generated layer call one name.
 AstLines.resolved_lines_of resolved_lines
-# NumberText as compiler/number_text.ml names it since the owner's renames:
+# NumberText as front_end/number_text.ml names it since the owner's renames:
 # the VM's modules call it (Heap, Inspect, ValueRules).
 NumberText.text_for number_text
 # A tag two unions of one group share, renamed in one of them (`Module.Type:Tag`).

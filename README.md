@@ -5,7 +5,7 @@ compiler for KavaScript, a typed sibling of a JavaScript subset. The port
 starts with the parser (its lexer, parser, class desugaring, scope layout and
 name resolution). Each layer was first translated to OCaml mechanically, by a
 transpiler (`transpiler/`), held to the Roc's oracles, then cut over to
-`compiler/`, where it is owned and improved by hand. Every layer so far is
+`front_end/`, where it is owned and improved by hand. Every layer so far is
 cut over, so nothing is generated now.
 
 ## What is here

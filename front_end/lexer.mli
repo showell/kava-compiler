@@ -29,5 +29,5 @@ type fault = { why : string; position : source_position }
 val tokens : string -> (token list, fault) result
 
 (* The same tokens, each with the byte its step began at and the byte
-   after the step ended (KavaTokens' spans: compiler/kava_tokens.ml). *)
+   after the step ended (KavaTokens' spans: front_end/kava_tokens.ml). *)
 val spanned_tokens : string -> ((token * int * int) list, fault) result

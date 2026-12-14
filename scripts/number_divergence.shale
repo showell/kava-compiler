@@ -7,7 +7,7 @@
 --   shale scripts/number_divergence.shale summary=1    one line (gates.shale)
 --
 -- The kinds, and where each is found:
---   past 63 bits     a call, in generated/ or compiler/, of a support library
+--   past 63 bits     a call, in generated/ or front_end/, of a support library
 --                    function that raises Crash.past_63_bits, directly or
 --                    through another (read from lib/, comments left out: each
 --                    top-level `let`, `let rec` or `and`, to a fixed point),
@@ -37,7 +37,7 @@
 
 const WHO = "scripts/number_divergence.shale"
 const SUMMARY = arg("summary", false)
-const FOLDERS = {"generated", "compiler"}
+const FOLDERS = {"generated", "front_end"}
 const KINDS = {"past 63 bits", "unsupported", "silent wrap", "dec-as-int", "checked-u64-sub", "F64 text", "other raise"}
 -- OCaml's own raising functions the library calls (not Crash's).
 const OTHER_RAISES = "\\b(?:invalid_arg|failwith|int_of_string|float_of_string|Char\\.chr)\\b"

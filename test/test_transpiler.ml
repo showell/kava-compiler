@@ -823,7 +823,7 @@ let () =
     (contains_text (sorted_text [ "M"; "N" ] (Some "N")) "~before:N.Before ~same:N.Same");
   check "near miss: no union of the shape is refused" (sorted_text [] None = "refused");
   (* `==` on a type with a hand-written is_eq (names.txt) calls it, and
-     derives nothing (Lexer.TokenKind's, compiler/lexer.ml). *)
+     derives nothing (Lexer.TokenKind's, front_end/lexer.ml). *)
   let kind_module =
     { module_name = "Lexer"; definitions = []; expects = 0; imports = [];
       type_declarations =

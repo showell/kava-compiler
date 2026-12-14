@@ -3,7 +3,7 @@
    oracles/middle/programs, read by the transpiled steps of
    KavaProgram.read up to the ownership rules' `found_in` that the port has
    (U1+U2's reader, U3's tree, expects and found, on
-   compiler/kava_tokens.ml's tokens and the Roc-shaped tree), printed in
+   front_end/kava_tokens.ml's tokens and the Roc-shaped tree), printed in
    the `kava-found 1` format (docs/MIDDLE.md, section 3), and compared byte
    for byte with its `<program>.found` oracle.
 

@@ -4,7 +4,7 @@
    is (scripts/transpile.shale). *)
 
 (* A KavaScript program's tokens: the subset's own lexer's
-   (compiler/lexer.ml), each with the byte where it starts and the byte
+   (front_end/lexer.ml), each with the byte where it starts and the byte
    after it ends, so the program's text can be cut and patched at its
    tokens, every other byte left as it was written. Its fields are the
    Roc's, flat, as the transpiled middle layers read them. *)

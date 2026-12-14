@@ -90,7 +90,7 @@ any language can read, and it is the repository's first real OCaml work.
   committed** in `generated/`, so every translation can be reviewed as a
   diff. (None is now: every layer so far is cut over.)
 - **The generated OCaml is never edited by hand** until its layer's cutover
-  (below), when it moves to `compiler/`.
+  (below), when it moves to `front_end/`.
   A wrong translation is fixed in the transpiler, in the support library,
   or by a fragment (`port/fragments.txt`).
 - **It leaves suspicion markers** where a translation is correct by its
@@ -587,9 +587,9 @@ packages by path (`js/roc/main.roc`, `kava/roc/main.roc`) and prints.
    Done.
 3. **The lexer,** translated, with every token oracle matched. Most of the
    transpiler gets built here, and gates 3 and 4 (docs/GATES.md) arrive
-   with it. Done, and cut over: `compiler/lexer.ml` and
-   `compiler/token_lines.ml`. TokenLines' `f64_bits` was the one fragment;
-   it became plain code, and lives in `compiler/ast_lines.ml` since
+   with it. Done, and cut over: `front_end/lexer.ml` and
+   `front_end/token_lines.ml`. TokenLines' `f64_bits` was the one fragment;
+   it became plain code, and lives in `front_end/ast_lines.ml` since
    token_lines.ml retired with the token oracle.
 4. **Ast, the tree printer and NumberText.** Done, and cut over with the
    parser layer (below).
@@ -597,18 +597,18 @@ packages by path (`js/roc/main.roc`, `kava/roc/main.roc`) and prints.
    trees and the faults. Done: 1264 of 1264 unresolved trees. Cut over
    (2026-12-10): Ast, NumberText, ParserBasics, Parser, ClassDesugaring,
    ScopeLayout (the parser calls it as it parses; Resolve never does) and
-   the printer AstLines are in `compiler/`, owned by hand. Until Resolve's
+   the printer AstLines are in `front_end/`, owned by hand. Until Resolve's
    cutover, Parser.program_of and AstLines.resolved_lines_of lived in
-   `driver/program.ml`, since `compiler/` couldn't call generated code;
+   `driver/program.ml`, since `front_end/` couldn't call generated code;
    they are back in parser.ml and ast_lines.ml now. The
    Lexer equalities the parser compares moved from generated/equality.ml into
-   `compiler/lexer.ml`. Improved by hand since: the printer (one Buffer,
+   `front_end/lexer.ml`. Improved by hand since: the printer (one Buffer,
    labelled arguments), ParserBasics (a token array, plain ints, options),
    ScopeLayout and NumberText (folds, digits as a string), ClassDesugaring
    (labelled arguments, folds). Parser itself followed ("Handoff", below).
 6. **ScopeLayout and Resolve,** held to the resolved trees. Done: 1264 of
    1264 resolved trees. Resolve is cut over too (the resolve-cutover
-   branch, `compiler/resolve.ml`) and improved by hand, so nothing is
+   branch, `front_end/resolve.ml`) and improved by hand, so nothing is
    generated now, and Ast has changed shape since (the ast-reshape
    handoff, below). The transpiler's last end-to-end run:
    gate 4 at 598d741 regenerated resolve.ml byte for byte against the
@@ -676,7 +676,7 @@ source, owned and improved by hand, and the transpiler moves on to the next
 layer. Improving it is expected, not optional: the aim is OCaml better than
 the Roc it came from. For a layer past its cutover, gate 4 no longer
 regenerates its files; the oracle compare stays as its regression test.
-The files move with `git mv` from `generated/` to `compiler/`, so their
+The files move with `git mv` from `generated/` to `front_end/`, so their
 history is kept, and their suspicion markers move with them, as the
 improvement's starting list. `scripts/transpile.shale` never writes a
 module past its cutover into `generated/`; it can still show what the
@@ -810,15 +810,15 @@ regenerate the parser layer and Resolve into scratch:
   beside the hand lexer, and holds them to the resolved-tree oracles
   (1363 today). A pass must leave every one matching.
   *A stopgap:* the hand lexer was reshaped as plain OCaml (b0e1244: token
-  lists, not Rlists), so the build takes compiler/lexer.ml as of
+  lists, not Rlists), so the build takes front_end/lexer.ml as of
   `b0e1244^`, while the transpile step still checks the hand types
-  against the current compiler/lexer.ml (and port/cut_over_shapes.txt
+  against the current front_end/lexer.ml (and port/cut_over_shapes.txt
   names its records). Two lexers in one run: a disagreement is a build
   error, never a silent pass, but the harness no longer tests the lexer
   that ships, and a later lexer change can fail it for lexer reasons. The
   fix is one lexer: the transpiler learns the plain-OCaml lexer's API, or
   the build and the check read the same pinned copy.
-- `scripts/similarity.shale` compares that output with compiler/'s hand
+- `scripts/similarity.shale` compares that output with front_end/'s hand
   versions: an idiom fingerprint per module (Early_return, `let*`,
   evaluated_N lets, refs, U64, Rlist, derived equalities, markers, ...),
   generated against hand, and a line diff after port/names.txt's renames.
@@ -1112,7 +1112,7 @@ measure.
   by its own sentinel numbers and written per module. `U64.` 48 to 44;
   Resolve's 64 lets stay, since `frame` subtracts (a subtraction is no
   addition, and below 0 it must crash as Roc does). The number-divergence
-  report counts compiler/ only, so it is unchanged (13 sites).
+  report counts front_end/ only, so it is unchanged (13 sites).
 
 ## Handoff: the parser layer, step 6 onward (2026-12-10)
 
@@ -1121,7 +1121,7 @@ the printer, ParserBasics, ScopeLayout, NumberText and ClassDesugaring;
 review fixes on top. Equality in hand-owned code is OCaml's `=` (it agrees
 with the derived equalities here, floats included). Gates green; tokens,
 trees and resolved trees 1264 of 1264. Held counts at handoff: markers 91 in
-compiler/ (parser 81, ast 8, lexer 2) and 15 in generated/resolve.ml;
+front_end/ (parser 81, ast 8, lexer 2) and 15 in generated/resolve.ml;
 census 2 findings (Ast's loose fields, deferred until Resolve cuts over);
 number report 51 call sites.
 
@@ -1151,11 +1151,11 @@ parser-polish after it).
 - *Step 7, Ast's anonymous unions:* test_placement, case_test, handler,
   finalizer and catch_binding, each with its port/names.txt line. Such a
   rename needs that line in the same commit, or the transpile run stops:
-  main.ml refuses a named type that compiler/ no longer declares, in a
+  main.ml refuses a named type that front_end/ no longer declares, in a
   cut-over module a generated one imports, directly or through another
   (Cut_over_shapes.checked_modules). Parser's own types are free, since
   Resolve imports no Parser.
-- *Step 8, the sweep:* no markers left in compiler/ (15 in
+- *Step 8, the sweep:* no markers left in front_end/ (15 in
   generated/resolve.ml); their feedback is in "Marker feedback so far"
   above. Held counts: census 2; number report 40.
 - *parser-polish:* 21 more refusals tested beside near misses; the local
@@ -1168,10 +1168,10 @@ parser-polish after it).
   `receiver`, `class_` → `class_expression`.
 
 **Resolve's cutover** (the resolve-cutover branch).
-- *Cutover:* `git mv` of generated/resolve.ml to compiler/; Parser.program_of
+- *Cutover:* `git mv` of generated/resolve.ml to front_end/; Parser.program_of
   and AstLines.resolved_lines_of back in parser.ml and ast_lines.ml;
   driver/program.ml and the generated `port` library gone;
-  port/entry_points.txt empty; scripts/suspects.shale reads compiler/ too.
+  port/entry_points.txt empty; scripts/suspects.shale reads front_end/ too.
 - *Resolve by hand:* scopes is `{ frames; builtin_names }`, the frames a
   list, innermost first, so slot walks them with a hops count: no index
   arithmetic, no invariant crashes, native ints. Resolve is pure and total
@@ -1204,7 +1204,7 @@ at each:
 - *Options:* the eight two-tag unions above are options and Capture is a
   bool (`captures`); the printer keeps the format's tag names.
 - *Fields without prefixes:* `block.statements`, `for_loop.body` and the
-  rest. Records share field names, so compiler/dune turns warning 30 off.
+  rest. Records share field names, so front_end/dune turns warning 30 off.
 - *Resolve's renames:* function_definition, receiver, class_expression,
   position, globals, block; pattern_default and pattern_rest were inlined
   as Option.map instead, being no work once Ast had options.
@@ -1240,7 +1240,7 @@ keep the old prefixed names as locals; Ast's `Rstr.t`, which is `string`.
   a field at a line's end (`statements =` then a newline) escaped a rule
   that wanted `= `. Build after each pass and grep for the old names.
 - Fields shared by records of one recursive type raise warning 30 (off in
-  compiler/dune); the printer binds each to a distinct local name.
+  front_end/dune); the printer binds each to a distinct local name.
 
 ## Handoff: the gates hardened (the gates-harden branch)
 

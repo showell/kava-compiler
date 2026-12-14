@@ -95,7 +95,7 @@ type environment = {
   is_printer : bool;  (** port/printers.txt lists the module: its strings are printed into the oracles *)
   alias_parameters : (string * int) list;  (** each generic alias the module declares, with its parameter count *)
   mutable uses_let_star : bool;  (** whether the module's text needs the `let*` of Try_syntax *)
-  cut_over : string list;  (** the Roc modules past their cutover (compiler/): context, never written *)
+  cut_over : string list;  (** the Roc modules past their cutover (front_end/): context, never written *)
   cut_over_shapes : Cut_over_shapes.t;  (** port/cut_over_shapes.txt: the cut-over records that hold fields in one *)
   equality_declared : Equality.declared list;  (** the run's declared types, for derived equality *)
   mutable equality_wanted : string list;  (** the declared types whose derived equality this module calls *)

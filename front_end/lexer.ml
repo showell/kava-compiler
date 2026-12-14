@@ -290,7 +290,7 @@ let tokens (text : string) : (token list, fault) result =
 (* The text's tokens as [tokens] gives them, each with the byte its step
    began at and the byte after the step ended: a step is one token, or a run
    of space or a comment (which makes none), so a token's start is where its
-   step began (KavaTokens.roc's spans, compiler/kava_tokens.ml). End's span
+   step began (KavaTokens.roc's spans, front_end/kava_tokens.ml). End's span
    is the text's length, twice. *)
 let spanned_tokens (text : string) : ((token * int * int) list, fault) result =
   let rec scan (s : scan) spans =

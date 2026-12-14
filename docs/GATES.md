@@ -33,7 +33,7 @@ name its risk doesn't run.
 
 **1. Build.** `dune build`, with warnings as errors in the dune flags. The
 flags turn some warnings off (4, 9, 40, 41, 42, 44, 45 and 70 everywhere,
-and 30 in compiler/); the gate's line lists each folder's, read from its
+and 30 in front_end/); the gate's line lists each folder's, read from its
 dune file, so the claim can't drift. With 70 off, a module without an
 .mli exports everything, so warning 32 (an unused value) can't fire there.
 No formatter gate: generated code gets its layout from the transpiler.
@@ -41,7 +41,7 @@ No formatter gate: generated code gets its layout from the transpiler.
 **2. Tests.** `dune test`: the support library's (test/test_roc.ml), the
 hand-owned compiler's (test/test_compiler.ml) and the transpiler's
 (test/test_transpiler.ml). Then the name lint (scripts/name_lint.shale),
-over every .ml under compiler/ and driver/, comments blanked first (the
+over every .ml under front_end/ and driver/, comments blanked first (the
 stripper scripts/ocaml_comments.shale, which the fault-text inventory
 shares, so a comment line starting with `and` is no binding): a binding at a line's start
 (`let`, `let rec`, `and`) named is_/has_/can_ declares `: bool` as its
@@ -155,7 +155,7 @@ And **a time bound**: the resolved-tree compare must finish within 6 s
 makes the parse or the printer quadratic again fails the gate.
 
 Last, **the fault-text inventory** (`scripts/fault_texts.shale`, about
-0.4 s): each fault text `compiler/` declares (a literal a fault-making
+0.4 s): each fault text `front_end/` declares (a literal a fault-making
 call takes, a fault record's `why`, one of the refusal-text functions'
 arms, or any literal starting `unsupported: ` or `SyntaxError: `, with
 the literals `^` joins to it; read as OCaml's lexer reads comments,
@@ -390,7 +390,7 @@ file and line.
 Then **the reader strips** (`driver/compare_reader_strips.exe`, about 1 s),
 the middle's end-to-end compare for its one written unit, U1+U2
 (docs/MIDDLE.md): every program under `oracles/middle/programs`, read by
-the transpiled reader (`generated/`, on `compiler/kava_tokens.ml`'s
+the transpiled reader (`generated/`, on `front_end/kava_tokens.ml`'s
 tokens), its strip edits applied as kava's strip mode applies them (each
 `expect` erased), against kava's `strip` output or refusal, byte for byte.
 A reader that breaks (a Crash, an Invalid_argument, two of its edits
@@ -474,7 +474,7 @@ forbidden in `generated/`, and generated code a transpiler change left
 stale. It needs the Roc tools and a
 roc-js-interpreter checkout beside this one; without one it says so and
 skips. The cutover is per layer (docs/PLAN.md): a layer whose oracles pass
-moves to `compiler/`, where it is owned and improved by hand, and gate 4
+moves to `front_end/`, where it is owned and improved by hand, and gate 4
 stops regenerating it. The lexer layer (`lexer.ml`; `token_lines.ml`
 retired with the token oracle) and the parser layer (Ast, NumberText,
 ParserBasics, Parser, ClassDesugaring, ScopeLayout and the printer
@@ -575,7 +575,7 @@ included. Comments and strings name no call: both are taken out as OCaml's
 lexer reads them (a string inside a comment is a string; a character
 literal such as '"' starts none), each newline kept so line numbers hold.
 
-- **past 63 bits**: a call, in `generated/` or `compiler/`, of a library
+- **past 63 bits**: a call, in `generated/` or `front_end/`, of a library
   function that raises `Crash.past_63_bits`, directly or through another
   library function that does (found by reading `lib/`, its comments left
   out, every `let`, `let rec` and `and`, to a fixed point; so a new one is
@@ -608,7 +608,7 @@ doesn't read. It names any such submodule, in the full list and as a
 warning on the gates' line, so none goes unseen; lib/ has none now (Rdict's
 and Rset's modules are functor applications, with no code of their own).
 
-**Native int in hand-owned code, not counted.** Where `compiler/` has been
+**Native int in hand-owned code, not counted.** Where `front_end/` has been
 improved by hand, token indices, node and function counts, bracket depths
 and ids are plain OCaml `int` with `+` and `-`, not the library's checked
 U64 and I64 (a decision of 2026-12-10). They count the tokens and nodes of
@@ -775,7 +775,7 @@ The port matches Roc's lexer here, so the oracles agree with it, but both
 differ from JavaScript:
 
 - **A backslash before a newline, in a string or a template, never
-  counts the line.** add_escape (compiler/lexer.ml) steps past `\` and the
+  counts the line.** add_escape (front_end/lexer.ml) steps past `\` and the
   newline without moving the line or its start; Roc's Lexer.roc does the
   same (its escape reader and scan_template). Every place after it is
   then wrong: lines too few, columns counted from the old line's start,

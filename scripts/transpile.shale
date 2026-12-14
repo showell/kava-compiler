@@ -16,7 +16,7 @@
 --
 -- With no `modules`, it runs on the modules generated/ holds (each file's
 -- first line names its Roc module); with none there, it says so. A module
--- past its cutover (its .ml in compiler/) is never written to generated/:
+-- past its cutover (its .ml in front_end/) is never written to generated/:
 -- name another `out` to see what the transpiler writes for it now.
 --
 -- It runs roc-ast on each module and roc-types once on the app (APP, below), keeps their outputs in
@@ -38,7 +38,7 @@
 -- .names); a refusal, a build
 -- failure, a mismatch, or an .ml with no table stops the run and leaves
 -- OUT_ML as it was; so does a copy-in that stops part-way (undone at once,
--- or by the next run if the run itself stopped). The context is compiler/'s modules the
+-- or by the next run if the run itself stopped). The context is front_end/'s modules the
 -- output reads, and roc_shaped/'s (the bridge to the Roc-shaped tree), transitively (never one the run wrote), or
 -- `context=<folder>`'s .ml and .mli files instead
 -- (scripts/transpiled_trees.shale passes the Roc-shaped lexer the
@@ -74,15 +74,15 @@ const PORT = arg("port", "port")
 -- Spelled plainly (no `./`, no trailing `/`), as Shale's paths must be; the
 -- cutover guard compares resolved paths, so a mount path to generated/
 -- is caught too.
--- compiler/'s modules written by hand, never cut over from a Roc module:
+-- front_end/'s modules written by hand, never cut over from a Roc module:
 -- not context for a run (front_end.ml composes Parser and Resolve;
 -- shared_refusal.ml holds refusal texts several parse sites share).
-const HAND_ONLY = {"compiler/front_end.ml", "compiler/shared_refusal.ml"}
+const HAND_ONLY = {"front_end/front_end.ml", "front_end/shared_refusal.ml"}
 const OUT_ML = re_replace(re_replace(arg("out", "generated"), "^(\\./)+", ""), "/+$", "")
 const CONTEXT = arg("context", "")
 -- The hand OCaml the output is built with, where main.exe looks for the
--- types a cut-over module must still declare: `context`, or compiler/.
-const HAND = (CONTEXT ~= "" and CONTEXT) or "compiler"
+-- types a cut-over module must still declare: `context`, or front_end/.
+const HAND = (CONTEXT ~= "" and CONTEXT) or "front_end"
 -- This `out`'s own folder under OUT, named for OUT_ML as spelled, so runs
 -- into two outs from one checkout (gates.shale's fresh/ and generated/)
 -- never share a tool output, a staging folder or a backup.
@@ -240,7 +240,7 @@ function build_and_check_names()
     for p in glob(CONTEXT .. "/*.ml") do copy(p, build .. "/port/" .. basename(p)) end
     for p in glob(CONTEXT .. "/*.mli") do copy(p, build .. "/port/" .. basename(p)) end
   else
-    -- compiler/'s modules the output reads (`Parser_basics.`), and the
+    -- front_end/'s modules the output reads (`Parser_basics.`), and the
     -- ones those read in turn; never one the run wrote, nor one that
     -- reads it (a cut-over module built over its re-transpiled
     -- dependency would not type).
@@ -249,9 +249,9 @@ function build_and_check_names()
     local written = {}
     for p in glob(CANDIDATE .. "/*.ml") do written[basename(p)] = true end
     local taken = {x = true}
-    -- compiler/, and roc_shaped/: the hand bridge from the hand front end to
+    -- front_end/, and roc_shaped/: the hand bridge from the hand front end to
     -- the Roc-shaped tree the middle reads (port/module_names.txt).
-    local hand_files = sort(glob("compiler/*.ml"))
+    local hand_files = sort(glob("front_end/*.ml"))
     for p in sort(glob("roc_shaped/*.ml")) do push(hand_files, p) end
     local grew = true
     while grew do
@@ -338,7 +338,7 @@ function main()
   local modules = split(MODULES, ",")
   if MODULES == "" then modules = generated_modules() end
   if #modules == 0 then
-    print("transpile: no module to transpile: generated/ holds none (every layer so far is cut over to compiler/)")
+    print("transpile: no module to transpile: generated/ holds none (every layer so far is cut over to front_end/)")
     return nil
   end
   modules = in_import_order(modules, imports_of(modules))
@@ -366,13 +366,13 @@ function main()
   -- follow calls between them from the entry points.
   local paths = {}
   for m in modules do push(paths, real(roc_path(m))) end
-  -- The layers past their cutover (compiler/) join every run as context:
+  -- The layers past their cutover (front_end/) join every run as context:
   -- their types and records are read, never written. Each file's first line
   -- names its Roc module, but HAND_ONLY's: `Cut over from the transpiler's
   -- output for js/roc/<M>.roc`, or `Written by hand for kava/roc/<M>.roc`
   -- for a module never transpiled (KavaTokens, glue to the hand lexer).
   local cut_over = {}
-  for p in sort(glob("compiler/*.ml")) do
+  for p in sort(glob("front_end/*.ml")) do
     local hand_only = false
     for h in HAND_ONLY do if p == h then hand_only = true end end
     if hand_only then continue end
@@ -402,8 +402,8 @@ function main()
     -- The file the run writes m to (port/module_names.txt's, for the
     -- Roc-shaped tree beside the hand Ast).
     local file = module_file(m, PORT)
-    if real(OUT_ML) == real("generated") and exists("compiler/" .. file) then
-      fail(WHO .. ": " .. m .. " is past its cutover (compiler/" .. file .. "); name another out to see what the transpiler writes for it")
+    if real(OUT_ML) == real("generated") and exists("front_end/" .. file) then
+      fail(WHO .. ": " .. m .. " is past its cutover (front_end/" .. file .. "); name another out to see what the transpiler writes for it")
     end
   end
   -- One run of the transpiler over the whole layer: it writes each target

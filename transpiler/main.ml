@@ -8,7 +8,7 @@
      main.exe <run.flat> <app.types> <port folder> <hand folder> <roc-version> <out folder> <cut-over modules> <targets>
 
    <hand folder> holds the cut-over modules' hand OCaml the run's output is
-   built with (compiler/, or transpile.shale's `context=`): where the names
+   built with (front_end/, or transpile.shale's `context=`): where the names
    a cut-over module must still declare are looked for.
 
    <cut-over modules> and <targets> are comma lists of Roc module names

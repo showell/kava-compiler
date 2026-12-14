@@ -1,6 +1,6 @@
 -- budget: steps=200000000
 -- scripts/similarity.shale: how near the transpiler's output is to the hand
--- versions in compiler/. From the repository's root, after
+-- versions in front_end/. From the repository's root, after
 -- scripts/transpiled_trees.shale has written its generated files:
 --
 --   shale scripts/similarity.shale
@@ -81,11 +81,11 @@ function main()
     if exists(g) then
       push(modules, m)
       local generated = read(g)
-      local hand = read("compiler/" .. m .. ".ml")
+      local hand = read("front_end/" .. m .. ".ml")
       texts[m] = {generated = generated, hand = hand, generated_code = without_comments(generated), hand_code = without_comments(hand)}
     end
   end
-  print("Idioms, generated/hand (" .. GENERATED .. " against compiler/):")
+  print("Idioms, generated/hand (" .. GENERATED .. " against front_end/):")
   local header = column("", 20)
   for m in modules do header = header .. column(sub(m, 1, 12), 13) end
   print(header .. "total")
@@ -120,7 +120,7 @@ function main()
   local all = 0
   for m in modules do
     local r = run({"git", "diff", "--no-index", "--numstat", "-w", "--diff-algorithm=histogram",
-      real(GENERATED .. "/" .. m .. ".ml"), real("compiler/" .. m .. ".ml")}, {timeout_ms = 30000, tail = 3})
+      real(GENERATED .. "/" .. m .. ".ml"), real("front_end/" .. m .. ".ml")}, {timeout_ms = 30000, tail = 3})
     -- git diff --no-index exits 0 for identical files and 1 for different
     -- ones; anything else is a failure, never a count.
     if r.code ~= 0 and r.code ~= 1 then print(r.out) fail(WHO .. ": git diff failed on " .. m .. " (exit " .. r.code .. ")") end

@@ -210,7 +210,7 @@ any other (F64's nan). Nothing iterates over either yet, so Roc's
 insertion order is unobservable here; a Set or Dict iterated over needs
 that order first.
 
-No `compiler/` module uses `Rdict` now: the hand-owned Resolve keeps its
+No `front_end/` module uses `Rdict` now: the hand-owned Resolve keeps its
 scopes in a `Map.Make (String)` of its own.
 
 | Builtin | Roc meaning | Use | Roc |
@@ -243,7 +243,7 @@ and any other use costs a copy, never a wrong answer.
 
 ## Conversions for hand-owned code
 
-Not Roc builtins either: what code past its cutover (compiler/) needs to
+Not Roc builtins either: what code past its cutover (front_end/) needs to
 leave the library's types for OCaml's, each named with its user.
 
 | Function | What it gives | Used by |

@@ -10,14 +10,14 @@
 -- The proof for a transpiler pass on real code (docs/PLAN.md, "Passes from
 -- the hand cleanup"). Every layer is cut over, so nothing in the repository
 -- is generated; this regenerates the parser layer and Resolve into scratch
--- and holds them to the oracles, the way gate 3 holds compiler/:
+-- and holds them to the oracles, the way gate 3 holds front_end/:
 --
 -- 1. a copy of port/ with this run's entry points (port/entry_points.txt
 --    itself is never edited), and scripts/transpile.shale on the modules
 --    below, written to <scratch>/generated;
 -- 2. a scratch dune project, <scratch>/build: lib/ as the library roc; the
 --    generated modules, Ast among them, as the library port, beside the hand
---    lexer (compiler/lexer.ml as of ROC_SHAPED_LEXER_REVISION, the layer below, which they call) and the
+--    lexer (front_end/lexer.ml as of ROC_SHAPED_LEXER_REVISION, the layer below, which they call) and the
 --    retired token printer (transpiler/fixtures/token_lines.ml, whose
 --    header says why); the drivers' oracle_compare.ml and
 --    compare_resolved_trees.ml, as they are;
@@ -37,7 +37,7 @@ const ENTRIES = "Resolve.program\nAstLines.resolved_lines_of\n"
 -- The hand lexer as it was before it was reshaped as plain OCaml (b0e1244:
 -- token lists, not Rlists): the generated layers call it as Roc shaped it.
 -- A STOPGAP (docs/PLAN.md, "Proving a pass on real code"): the transpile
--- step checks the hand types against the current compiler/lexer.ml, so one
+-- step checks the hand types against the current front_end/lexer.ml, so one
 -- run reads two lexers. A disagreement is a build error, never a silent
 -- pass, but this no longer tests the lexer that ships.
 const ROC_SHAPED_LEXER_REVISION = "b0e1244^"
@@ -59,7 +59,7 @@ function main()
   mkdir(port)
   for p in glob("port/*") do copy(p, port .. "/" .. basename(p)) end
   append(port .. "/entry_points.txt", ENTRIES)
-  -- The stopgap's lexer predates compiler/lexer.ml's hand-written
+  -- The stopgap's lexer predates front_end/lexer.ml's hand-written
   -- token_kind_is_eq (port/names.txt's `Lexer.TokenKind.is_eq` line), so
   -- this run derives TokenKind's equality as it did before that line.
   edit(port .. "/names.txt", "Lexer.TokenKind.is_eq token_kind_is_eq\n", "")

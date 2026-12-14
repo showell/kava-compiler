@@ -72,7 +72,7 @@ Beside them, apps: JsVm 110, JsCanvas 207, JsDump 221 (the bytecode
 dumper), JsApp 155 (the page), JsMachineSize 36 (a check of the Roc
 machine's inline size). Successors (206) and InstructionSamples (242) are
 in the js package for x86 and wasm, not the VM. NumberText (116) is part of
-the front end and already hand OCaml (compiler/number_text.ml).
+the front end and already hand OCaml (front_end/number_text.ml).
 
 The js package exposes Bytecode, Compile and ValueRules but not Vm, Heap or
 Machine (js/roc/main.roc), and no kava module imports the VM, so
@@ -301,7 +301,7 @@ errors and the names check are still to come, as they were for U1+U2.
   U32 but no I32; OCaml's 63-bit int must be masked exactly. Library tests
   from Roc's repl, as test/test_roc.ml's are, plus `vm-numbers 1`.
 - *Text of floats.* `String(n)` and console.log's numbers are
-  NumberText.text_for: the hand compiler/number_text.ml over the library's
+  NumberText.text_for: the hand front_end/number_text.ml over the library's
   `F64.shortest`. The front end's oracles hold it only on literals; the VM
   prints computed values (`0.1 + 0.2`, `1e21`, `-0`, `5e-7`), a much wider
   domain. `vm-numbers 1` holds it there.

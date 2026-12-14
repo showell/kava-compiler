@@ -5,7 +5,7 @@
    typing, so no .cmi is needed), and every `Pexp_ident` of a bare name and
    every `Ppat_var` must sit at an offset the table records (operators
    aside, as driver/check_names.ml leaves Stdlib's paths). Its own
-   executable: compiler-libs' Lexer and Parser would clash with compiler/'s. *)
+   executable: compiler-libs' Lexer and Parser would clash with front_end/'s. *)
 
 open Syntax
 

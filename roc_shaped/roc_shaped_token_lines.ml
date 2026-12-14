@@ -5,7 +5,7 @@
    Written by hand: Roc's TokenLines as the generated tree printer over the
    Roc-shaped tree (generated/roc_shaped_ast_lines.ml, the converter's gate)
    calls it (port/module_names.txt reads TokenLines as this module). The
-   helpers are the hand printer's own (compiler/ast_lines.ml holds them
+   helpers are the hand printer's own (front_end/ast_lines.ml holds them
    since TokenLines retired), so both printers print texts, numbers and
    faults one way. *)
 

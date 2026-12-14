@@ -7,7 +7,7 @@
 --
 --   shale scripts/fault_texts.shale
 --
--- It finds every fault text compiler/ declares (declared_faults, below,
+-- It finds every fault text front_end/ declares (declared_faults, below,
 -- says how it recognizes one) and gives each oracle fault line (the
 -- `fault` lines of the resolved `.tree` files under oracles/inputs) to
 -- the one declared text that matches it whole most specifically
@@ -165,12 +165,12 @@ function parameters(head)
   return params
 end
 
--- Every binding of compiler/*.ml, comments left out: {file, name, params,
+-- Every binding of front_end/*.ml, comments left out: {file, name, params,
 -- body}, the body being the rest of its line and the lines indented
 -- deeper than it after it.
 function bindings()
   local found = {}
-  local files = sort(lines(trim(must(run({"git", "ls-files", "compiler/*.ml"}, {timeout_ms = 10000, whole = 100000})).out)))
+  local files = sort(lines(trim(must(run({"git", "ls-files", "front_end/*.ml"}, {timeout_ms = 10000, whole = 100000})).out)))
   for p in files do
     local ls = lines(without_comments(read(p)))
     for i = 1, #ls do
@@ -266,14 +266,14 @@ function checked_makers()
   return {findings = findings, triggers = triggers}
 end
 
--- Every fault text compiler/ declares, as {pattern, place}: a literal
+-- Every fault text front_end/ declares, as {pattern, place}: a literal
 -- after a TRIGGER, a literal in one of FAULT_TEXTS' functions, or any
 -- literal starting `unsupported: ` or `SyntaxError: `, each with the
 -- literals a `^` joins to it.
 function declared_faults(triggers)
   local found = {}
   local seen = {}
-  local files = sort(lines(trim(must(run({"git", "ls-files", "compiler/*.ml"}, {timeout_ms = 10000, whole = 100000})).out)))
+  local files = sort(lines(trim(must(run({"git", "ls-files", "front_end/*.ml"}, {timeout_ms = 10000, whole = 100000})).out)))
   for p in files do
     local ls = lines(without_comments(read(p)))
     local current = ""
@@ -436,7 +436,7 @@ function main()
     fail(WHO .. ": " .. #checked.findings .. " findings about the fault makers")
   end
   local declared = declared_faults(checked.triggers)
-  if #declared == 0 then fail(WHO .. ": no fault text found in compiler/") end
+  if #declared == 0 then fail(WHO .. ": no fault text found in front_end/") end
   local faults = oracle_faults()
   if #faults == 0 then fail(WHO .. ": no fault line found under " .. INPUTS) end
   local tests = test_literals()
@@ -478,7 +478,7 @@ function main()
     for f in findings do print("FAIL fault texts: " .. f) end
     fail(WHO .. ": " .. #findings .. " findings")
   end
-  print("ok   3 fault texts: " .. #declared .. " declared in compiler/; " .. in_oracles .. " in an oracle, " .. counts["test only"] .. " test only, " .. counts.never .. " never (each excused in " .. WHO .. ")")
+  print("ok   3 fault texts: " .. #declared .. " declared in front_end/; " .. in_oracles .. " in an oracle, " .. counts["test only"] .. " test only, " .. counts.never .. " never (each excused in " .. WHO .. ")")
   return nil
 end
 
