@@ -1,11 +1,8 @@
 (* A program's tokens as the reader reads them: an array, each token's
    start and end byte, and the table of where each bracket closes. Roc
    oracle: KavaTokens (kava/roc/KavaTokens.roc), with KavaState's token_at
-   and past_closing.
-
-   The start offsets are a parallel array from Lexer.spanned_tokens until
-   the front end's positions carry their offset (docs/MIDDLE_TYPES.md, F5);
-   then they come from the token. *)
+   and past_closing. A token's start offset is its position's (F5), its end
+   its end_offset (F6). *)
 
 (* A token's index: its place in the array, counted from 0. The one home of
    the type: only this module makes one. *)

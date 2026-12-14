@@ -482,7 +482,7 @@ let () =
   Reader_state.advance st;
   Reader_state.advance st;
   check "End stays where it is" ((Reader_state.at st :> int) = 5 && (Reader_state.token st).kind = Lexer.End);
-  check "is_closer: End, `)`, and a template's middle" (List.for_all Reader_state.is_closer Lexer.[ End; Punct ")"; Template_middle ("", { line = 1; column = 1 }) ]);
+  check "is_closer: End, `)`, and a template's middle" (List.for_all Reader_state.is_closer Lexer.[ End; Punct ")"; Template_middle ("", { line = 1; column = 1; offset = 0 }) ]);
   check "near miss: `(` closes nothing" (not (Reader_state.is_closer (Lexer.Punct "(")))
 
 let () =

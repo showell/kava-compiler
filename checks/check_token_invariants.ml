@@ -39,9 +39,9 @@
    - End offset: a token's end_offset is the byte past its spelling as the
      rules above find it in the source (End's, the text's length).
 
-   And for every text, faults included: Lexer.spanned_tokens, the middle's
-   tokens, gives what Lexer.tokens gives, each token spanned from its own
-   first byte to its end_offset (check_spans).
+   - Offset: every place's offset (a token's, a template piece's
+     substitution place's) is the byte its line and column name
+     (docs/MIDDLE_TYPES.md, F5).
 
    It prints one line, `token invariants: <inputs> inputs (<faults> lexer
    faults), <tokens> tokens hold`, or the first token that breaks a rule,
@@ -155,6 +155,7 @@ let byte_offset starts text (place : Lexer.source_position) =
   let line_end = if place.line < Array.length starts then starts.(place.line) - 1 else String.length text in
   let at = start + place.column - 1 in
   if place.column < 1 || at > line_end then broken "column %d, past line %d's %d bytes" place.column place.line (line_end - start);
+  if place.offset <> at then broken "its offset is byte %d, but its line and column name byte %d" place.offset at;
   at
 
 let describe (token : Lexer.token) =
@@ -258,28 +259,6 @@ let check_tokens text (tokens : Lexer.token array) =
   in
   count
 
-(* The spans rule: Lexer.spanned_tokens, which the middle reads
-   (front_end/kava_tokens.ml), gives [tokens]' answer: the same fault, or the
-   same tokens, field for field (a kind compared with `compare`, so a NaN
-   number is its own equal), each spanned from the byte it starts at to its
-   end_offset, and End's span the text's length, twice. *)
-let check_spans text (tokens : (Lexer.token list, Lexer.fault) result) =
-  match (tokens, Lexer.spanned_tokens text) with
-  | Error fault, Error spanned_fault -> if fault <> spanned_fault then broken "spanned_tokens faults with %S, tokens with %S" spanned_fault.why fault.why
-  | Error fault, Ok _ -> broken "tokens faults with %S, but spanned_tokens gives tokens" fault.why
-  | Ok _, Error fault -> broken "spanned_tokens faults with %S, but tokens gives tokens" fault.why
-  | Ok lexed, Ok spanned ->
-    if List.length lexed <> List.length spanned then broken "spanned_tokens gives %d tokens, tokens %d" (List.length spanned) (List.length lexed);
-    let starts = line_starts text in
-    List.iteri
-      (fun index ((token : Lexer.token), (spanned, start, stop)) ->
-        if compare token spanned <> 0 then broken "token %d: tokens gives %s, spanned_tokens %s" index (describe token) (describe spanned);
-        let at = byte_offset starts text token.position in
-        if start <> at then broken "token %d (%s): its span starts at byte %d, the token at byte %d" index (describe token) start at;
-        if stop <> token.end_offset then broken "token %d (%s): its span ends at byte %d, its end_offset is %d" index (describe token) stop token.end_offset;
-        if token.kind = End && stop <> String.length text then broken "End's span ends at byte %d, not the text's length" stop)
-      (Long_lists.combine lexed spanned)
-
 let () =
   match Array.to_list Sys.argv with
   | _ :: (_ :: _ as folders) ->
@@ -289,11 +268,6 @@ let () =
         (fun (inputs, faults, tokens) path ->
           let text = read path in
           let lexed = Lexer.tokens text in
-          (match check_spans text lexed with
-           | () -> ()
-           | exception Broken why ->
-             Printf.printf "token invariants: %d inputs held; %s breaks the spans rule: %s\n" inputs path why;
-             exit 1);
           match lexed with
           | Error _ -> (inputs + 1, faults + 1, tokens)
           | Ok lexed -> (

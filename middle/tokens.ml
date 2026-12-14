@@ -5,7 +5,7 @@ type index = int
 
 (* [past_closing_table.(i)] is the index past the closer of the opener at
    [i]; for a token that opens nothing it is unused ([i + 1] is the answer). *)
-type t = { tokens : Lexer.token array; starts : int array; past_closing_table : index array }
+type t = { tokens : Lexer.token array; past_closing_table : index array }
 
 type bracket = Opens | Closes | Neither
 
@@ -34,18 +34,11 @@ let built_past_closing_table (tokens : Lexer.token array) =
   table
 
 let of_text text =
-  match Lexer.spanned_tokens text with
+  match Lexer.tokens text with
   | Error fault -> Error fault
-  | Ok spanned ->
-    let count = List.length spanned in
-    let tokens = Array.make count (match spanned with (token, _, _) :: _ -> token | [] -> invalid_arg "Tokens.of_text: the lexer gives End at least") in
-    let starts = Array.make count 0 in
-    List.iteri
-      (fun i (token, start, _) ->
-        tokens.(i) <- token;
-        starts.(i) <- start)
-      spanned;
-    Ok { tokens; starts; past_closing_table = built_past_closing_table tokens }
+  | Ok lexed ->
+    let tokens = Array.of_list lexed in
+    Ok { tokens; past_closing_table = built_past_closing_table tokens }
 
 let count t = Array.length t.tokens
 
@@ -61,7 +54,7 @@ let clamped t index = if index < Array.length t.tokens then index else end_index
 
 let get t index = t.tokens.(clamped t index)
 
-let start_offset t index = t.starts.(clamped t index)
+let start_offset t index = (get t index).position.offset
 
 let end_offset t index = (get t index).end_offset
 
@@ -73,7 +66,7 @@ let index_at_offset t offset =
     if low > high then None
     else
       let middle = (low + high) / 2 in
-      let start = t.starts.(middle) in
+      let start = t.tokens.(middle).position.offset in
       if start = offset then Some middle else if start < offset then search (middle + 1) high else search low (middle - 1)
   in
-  search 0 (Array.length t.starts - 1)
+  search 0 (Array.length t.tokens - 1)

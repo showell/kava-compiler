@@ -14,7 +14,7 @@ type break = Same_line | New_line
 
 (* Where something starts in the source: its line and its column, each
    counted from 1. *)
-type source_position = { line : int; column : int }
+type source_position = { line : int; column : int; offset : int }
 
 (* A template's head or middle holds its text and where its `${` is (the
    place of the substitution it opens); a whole or a tail, its text. *)
@@ -40,7 +40,7 @@ let byte_at (src : string) (index : int) : char = if index < String.length src t
 
 (* The position of byte [at] on the line that starts at byte [line_start]:
    the one home of the column rule. *)
-let position_at ~(line : int) ~(line_start : int) (at : int) : source_position = { line; column = at - line_start + 1 }
+let position_at ~(line : int) ~(line_start : int) (at : int) : source_position = { line; column = at - line_start + 1; offset = at }
 
 let fault_at (scanner : scan) (why : string) : fault =
   { why; position = position_at ~line:scanner.line ~line_start:scanner.line_start scanner.at }
@@ -255,8 +255,8 @@ let scan_one (src : string) (scanner : scan) : (scan, fault) result =
 (* A source of whole UTF-8 characters, with no NUL (byte_at's end): so
    every text cut from it, or built by add_escape, is whole characters. *)
 let source_fault (text : string) : fault option =
-  if String.contains text '\000' then Some { why = "a NUL byte in the source"; position = { line = 1; column = 1 } }
-  else if not (String.is_valid_utf_8 text) then Some { why = "a source that is not UTF-8"; position = { line = 1; column = 1 } }
+  if String.contains text '\000' then Some { why = "a NUL byte in the source"; position = { line = 1; column = 1; offset = 0 } }
+  else if not (String.is_valid_utf_8 text) then Some { why = "a source that is not UTF-8"; position = { line = 1; column = 1; offset = 0 } }
   else None
 
 let start_scan : scan = { at = 0; line = 1; line_start = 0; depth = 0; open_templates = []; tokens = []; before = New_line }
@@ -270,25 +270,3 @@ let tokens (text : string) : (token list, fault) result =
     else match scan_one text s with Ok next -> scan next | Error fault -> Error fault
   in
   match source_fault text with Some fault -> Error fault | None -> scan start_scan
-
-(* The text's tokens as [tokens] gives them, each with the byte its step
-   began at and the byte after the step ended: a step is one token, or a run
-   of space or a comment (which makes none), so a token's start is where its
-   step began (KavaTokens.roc's spans). End's span
-   is the text's length, twice. *)
-let spanned_tokens (text : string) : ((token * int * int) list, fault) result =
-  let rec scan (s : scan) spans =
-    if s.at >= String.length text then
-      let end_position = position_at ~line:s.line ~line_start:s.line_start s.at in
-      let ended = { kind = End; position = end_position; before = New_line; end_offset = s.at } in
-      Ok (List.rev ((ended, s.at, s.at) :: spans))
-    else
-      match scan_one text s with
-      | Error fault -> Error fault
-      | Ok next -> (
-        (* A step that made a token put it at the head of the tokens. *)
-        match next.tokens with
-        | made :: older when older == s.tokens -> scan next ((made, s.at, next.at) :: spans)
-        | _ -> scan next spans)
-  in
-  match source_fault text with Some fault -> Error fault | None -> scan start_scan []

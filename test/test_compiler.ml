@@ -81,9 +81,19 @@ let () =
     (parse_fault "class A { m() {} } class B extends A { n() { return super.n(); } }" = "unsupported: `super.n`, which no parent class has");
   check "extends of a class not declared above is refused" (parse_fault "class B extends A {}" = "unsupported: `extends` of anything but a class declared above");
   (* The review's gaps. *)
+  (* F5: a position's offset is its byte, counted from 0, beside its line
+     and column; a fault's too. *)
+  check "the offset of `bc` in \"a\\n  bc\" is 4, on line 2, column 3"
+    (match Lexer.tokens "a\n  bc" with
+     | Ok [ _; second; _ ] -> second.position = { line = 2; column = 3; offset = 4 }
+     | Ok _ | Error _ -> false);
+  check "End's offset is the text's length"
+    (match Lexer.tokens "a\n  bc" with Ok [ _; _; ended ] -> ended.position.offset = 6 | Ok _ | Error _ -> false);
+  check "a lexer fault's offset is its byte"
+    (match Lexer.tokens "a\n \xc3\xa9" with Ok _ -> false | Error fault -> fault.position = { line = 2; column = 2; offset = 3 });
   check "a fault's position: the second `A` of `class A {} class A {}`"
     (match Parser.unresolved_program "class A {} class A {}" with
-     | Error fault -> fault.position = { line = 1; column = 18 }
+     | Error fault -> fault.position = { line = 1; column = 18; offset = 17 }
      | Ok _ -> false);
   check "a parameter's name declared again by `let` is refused"
     (parse_fault "function f(a) { let a = 1; }" = "SyntaxError: Identifier 'a' has already been declared");

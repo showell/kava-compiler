@@ -6,8 +6,9 @@ type spelling = Integer | Decimal
 type break = Same_line | New_line
 
 (* Where something starts in the source: its line and its column (bytes),
-   each counted from 1. *)
-type source_position = { line : int; column : int }
+   each counted from 1, and its byte offset, counted from 0
+   (docs/MIDDLE_TYPES.md, F5). *)
+type source_position = { line : int; column : int; offset : int }
 
 (* A template's head or middle holds its text and where its `${` is (the
    place of the substitution it opens); a whole or a tail, its text. *)
@@ -23,6 +24,3 @@ type fault = { why : string; position : source_position }
 (* The text's tokens, in order, the last always End; or the first fault. *)
 val tokens : string -> (token list, fault) result
 
-(* The same tokens, each with the byte its step began at and the byte
-   after the step ended (KavaTokens' spans). *)
-val spanned_tokens : string -> ((token * int * int) list, fault) result
