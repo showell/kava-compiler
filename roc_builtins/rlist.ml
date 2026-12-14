@@ -253,9 +253,11 @@ let leaf_at t i =
 
 (* The list without its last item, O(log n) (a persistent vector's pop):
    the tail shrinks, or, at its last item, the trie's last leaf becomes the
-   tail; the shape is the one appends to that length give. Not empty. *)
+   tail; the shape is the one appends to that length give. An empty list
+   is refused, by name (drop_last never pops one). *)
 let pop t =
-  if t.count = 1 then empty
+  if t.count = 0 then invalid_arg "Rlist.pop: the list is empty"
+  else if t.count = 1 then empty
   else if t.count - tail_offset t.count > 1 then { t with count = t.count - 1; tail = Array.sub t.tail 0 (Array.length t.tail - 1) }
   else
     let tail = leaf_at t (t.count - 2) in
