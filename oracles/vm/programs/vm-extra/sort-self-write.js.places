@@ -1,0 +1,79 @@
+code 0: form Ordinary
+0  LoadBoxed 9:20
+3  SetIndex 9:20
+7  Binary 9:40
+code 1: form Ordinary
+0  LoadBoxed 13:20
+3  Unary 13:27
+4  SetIndex 13:20
+6  LoadBoxed 13:31
+9  Unary 13:38
+10  SetIndex 13:31
+14  Binary 13:51
+code 2: form Ordinary
+2  SetProperty 19:25
+6  SetProperty 19:40
+9  GetProperty 19:63
+11  GetProperty 19:71
+12  Binary 19:68
+code 3: form Ordinary
+1  GetProperty 20:30
+3  GetProperty 20:39
+4  Binary 20:36
+6  GetProperty 20:48
+11  Binary 20:44
+code 4: form Ordinary
+2  Binary 24:24
+code 5 (main): form Ordinary
+declaration 0 8:7
+declaration 1 12:7
+declaration 2 18:7
+declaration 3 23:7
+4  MakeArray 8:11
+6  LoadBoxed 9:1
+7  MethodLookup 9:7
+8  MakeClosure 9:8
+9  CallMethod 9:7
+12  MethodLookup 10:12
+14  LoadBoxed 10:37
+15  MethodLookup 10:43
+17  CallMethod 10:43
+18  CallMethod 10:12
+23  MakeArray 12:11
+25  LoadBoxed 13:1
+26  MethodLookup 13:7
+27  MakeClosure 13:8
+28  CallMethod 13:7
+31  MethodLookup 14:12
+33  LoadBoxed 14:42
+34  MethodLookup 14:48
+36  CallMethod 14:48
+37  CallMethod 14:12
+60  MakeArray 18:16
+62  LoadBoxed 19:1
+63  MethodLookup 19:12
+64  MakeClosure 19:13
+65  CallMethod 19:12
+68  MethodLookup 20:12
+69  LoadBoxed 20:13
+70  MethodLookup 20:23
+71  MakeClosure 20:24
+72  CallMethod 20:23
+73  MethodLookup 20:72
+75  CallMethod 20:72
+76  CallMethod 20:12
+78  LoadBoxed 23:15
+80  LoadBoxed 24:1
+81  MethodLookup 24:11
+82  MakeClosure 24:12
+83  CallMethod 24:11
+86  MethodLookup 25:12
+88  LoadBoxed 25:22
+89  MethodLookup 25:28
+91  CallMethod 25:28
+92  LoadBoxed 25:35
+93  LoadBoxed 25:45
+94  Binary 25:41
+95  CallMethod 25:12
+frame none
+[exit 0]

@@ -1,0 +1,8 @@
+spread 300 44850
+rec 150 22650
+thrown from 200 deep 3 0 201 200 0
+spread again 44850 10100
+kept written 195,-1,195 194,194,194
+caught callback bottom
+third time 44850 22650
+[exit 0]
