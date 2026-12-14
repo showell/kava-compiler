@@ -19,9 +19,9 @@
 --   neither; and the counts (inputs, outputs by exit code, counts lines,
 --   logs, rails) are the MANIFEST's;
 -- - places: every console input that compiles (its counts line is not
---   `none`) has its `.places` and a refused one none; a canvas input's
---   `.canvas-places`, where there, is one that compiled (the refresh writes
---   it when the places printer exits 0); each ends `[exit 0]`, and the two
+--   `none`) has its `.places` and a refused one none; every canvas input
+--   has its `.canvas-places` (the refresh stops on a canvas input that
+--   doesn't compile); each ends `[exit 0]`, and the two
 --   counts are the MANIFEST's `places` and `canvas-places`
 --   (checks/compare_places.ml holds the port to them);
 -- - refusals: each js/tests/refused program's `.out` is `js: ` and what its
@@ -122,9 +122,8 @@ function last_said(path)
 end
 
 -- Input [i]'s places oracle (`<i><suffix>`): there, ending `[exit 0]`, when
--- it compiles ([compiled] "yes"), not there when it is refused ("no"), and
--- either when the oracles can't say ("unknown", a canvas input); owned when
--- there. 1 when there, else 0.
+-- it compiles ([compiled] "yes"), and not there when it is refused ("no");
+-- owned when there. 1 when there, else 0.
 function owned_places(files, owned, i, compiled, suffix)
   local there = has_key(files, i .. suffix)
   if compiled == "yes" and not there then fail(WHO .. ": 3 vm places: " .. i .. " compiles, but has no " .. suffix) end
@@ -135,8 +134,8 @@ function owned_places(files, owned, i, compiled, suffix)
   return 1
 end
 
--- The inputs, by kind: console ones (with the four outputs) and canvas
--- ones (with a log).
+-- The inputs, by kind: console ones (with their outputs) and canvas ones
+-- (with a log).
 function check_counts()
   local files = {}
   for p in glob(PROGRAMS .. "/**/*") do if not is_dir(p) then files[p] = true end end
@@ -174,9 +173,10 @@ function check_counts()
     owned[i] = true
     owned[i .. ".log"] = true
     exit_of(i .. ".log")
-    -- A canvas log's `js: ` line is a refusal or a rails stop alike, so the
-    -- oracles can't say whether the input compiles; the count holds it.
-    c.canvas_places = c.canvas_places + owned_places(files, owned, i, "unknown", ".canvas-places")
+    -- Every canvas input compiles (the refresh stops on one that doesn't):
+    -- a canvas log's `js: ` line is a refusal or a rails stop alike, so no
+    -- refusal may pass as a missing places oracle.
+    c.canvas_places = c.canvas_places + owned_places(files, owned, i, "yes", ".canvas-places")
     if contains(i, "/canvas_rails/") then c.rails = c.rails + 1 else c.logs = c.logs + 1 end
   end
   local orphans = {}
@@ -190,7 +190,7 @@ function check_counts()
     if tostring(w[2]) ~= manifest_value(w[1]) then fail(WHO .. ": 3 vm counts: " .. w[2] .. " " .. w[1] .. ", but " .. MANIFEST .. " says " .. manifest_value(w[1])) end
   end
   print("ok   3 vm counts: " .. inputs .. " inputs; " .. #console .. " console (" .. c.exit0 .. " exit 0, " .. c.exit1 .. " exit 1; " .. c.counted .. " counted on both schedules, " .. c.uncounted .. " refused), " .. c.logs .. " canvas logs, " .. c.rails .. " rails, as " .. MANIFEST .. " says")
-  print("ok   3 vm places: " .. c.places .. " .places, one for each console input that compiles, and " .. c.canvas_places .. " .canvas-places, as " .. MANIFEST .. " says")
+  print("ok   3 vm places: " .. c.places .. " .places, one for each console input that compiles, and " .. c.canvas_places .. " .canvas-places, one for each canvas input, as " .. MANIFEST .. " says")
   return nil
 end
 

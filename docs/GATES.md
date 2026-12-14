@@ -298,7 +298,8 @@ checks/compare_places.ml, checks/compare_numbers.ml and
 checks/compare_vm.ml (below). The refresh itself checks that each run
 collecting at every allocation prints what the doubling run prints, that
 each sample's log is its golden, that the places printer refuses exactly
-the inputs js-vm refuses (no counts line), that no output holds Roc's
+the console inputs js-vm refuses (no counts line) and no canvas input,
+that no output holds Roc's
 crash banner, that each line of the playground list is `<kind> <file>`,
 and that oracles/middle's programs are its MANIFEST's digest before it
 copies two strips from them. Six checks, each planted by hand when
@@ -308,9 +309,10 @@ written:
 - *The counts*: every console input has its `.out`, `.counts` and
   `.every.counts`, every canvas input its `.log`, every console input that
   compiles (its counts line is not `none`) its `.places` and a refused one
-  none, and a canvas input's `.canvas-places`, where there, ends
-  `[exit 0]` (a canvas log's `js: ` line is a refusal or a rails stop
-  alike, so the count holds the canvas places); nothing else is there,
+  none, and every canvas input its `.canvas-places` (a canvas log's `js: `
+  line is a refusal or a rails stop alike, so every canvas input must
+  compile: the refresh stops on one that doesn't, for the owner to
+  decide); nothing else is there,
   each output ends `[exit 0]` or `[exit 1]`, a counts file is a counts line
   or `none` on both schedules alike, and the counts are the MANIFEST's
   (planted: `logs` misstated in the MANIFEST; failed, naming both counts).
@@ -351,17 +353,22 @@ instruction compare protects. Once the VM read the hand Ast alone (S7),
 the owner retired it, and bytecode_lines.ml, BytecodeDump.roc and
 BytecodeLines.roc went with it. What only `.dump` held, and nothing holds
 now:
-- a choice among the instructions that carry no place (pushes, local
-  loads and stores, boxes, jumps) that changes no output, no step count
-  and no cell count on either collection schedule: two equivalent
-  instructions, another slot or box layout, a jump to an equivalent
-  target, a capture list in another order (the places' `<pc>`s still pin
-  where each placed instruction stands, so a reordering that moves one
-  fails the places compare);
-- a dead instruction on a path no corpus program takes (`.counts`' steps
-  catch an instruction added or missing on any path a program takes);
-- the callee text a call carries (`Call(1, "a.b")`), which only the
-  `is not a function` message prints, and only on that error's path;
+- every operand: the places print each placed instruction's tag and
+  place, never its operands (Binary's operator, GetProperty's key,
+  MethodLookup's name, Call's count, TemplatePart's text), and the
+  instructions that carry no place (pushes, local loads and stores, boxes,
+  jumps) not at all. On a path a program takes, a wrong instruction or
+  operand shows in its output or its counts, unless it changes neither on
+  either collection schedule (two equivalent instructions, another slot or
+  box layout, a jump to an equivalent target, a capture list in another
+  order). The places' `<pc>`s still pin where each placed instruction
+  stands, so a reordering that moves one fails the places compare;
+- any wrong instruction or operand on a path no program takes;
+- the callee text a call carries (`Call(1, "a.b")`, `CallSpread("f")`),
+  which the `is not a function` message prints, for a plain call and a
+  spread call alike, and only on that error's path (Construct's callee,
+  which `is not a constructor` prints, vm/builtin_rules.ml, `.dump` never
+  held);
 - a canvas program's bytecode beyond what its log shows at the recorded
   frames, keys and clicks.
 What holds the compiler now: the end-to-end compare (each console
@@ -375,7 +382,7 @@ change (the speed work's P5 owns it) as long as those hold.
 places the backends join their facts by (a declaration's `at`,
 MakeArray's, GetIndex's), which no output prints; so the refresh writes,
 for every console input that compiles, `<input>.places`, and for every
-canvas input that compiles, `<input>.canvas-places`:
+canvas input (each must compile), `<input>.canvas-places`:
 oracles/roc/BytecodePlaces.roc's text, run by the places printer app,
 oracles/roc/PlacesDump.roc. Its format, per code:
 `code <n>[ (main)]: form <Form>`, then `declaration <slot> <line>:<column>`

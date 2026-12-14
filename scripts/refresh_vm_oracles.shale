@@ -46,8 +46,8 @@
 --   frames, keys and clicks, copied to GOLDENS), and js/tests/canvas_rails
 --   at 3 frames: `<input>.log`, js-canvas's log. A sample's log must equal
 --   its golden in roc-js-interpreter byte for byte, or the refresh stops.
---   And for each one the places printer compiles on the canvas library
---   (exit 0), `<input>.canvas-places`: its places, as `.places`.
+--   And `<input>.canvas-places`: its places on the canvas library, as
+--   `.places`. Every canvas input must compile, or the refresh stops.
 --
 -- And MANIFEST, beside PROGRAMS: the commit, the three builds' keys, the
 -- counts (inputs; outputs by exit code; counts lines and nones; logs;
@@ -163,6 +163,19 @@ function placed(exe, library_name, text, path, label)
   if r.code == 1 then return false end
   create(path, r.out .. "[exit 0]\n")
   return true
+end
+
+-- A canvas input's `.canvas-places`. Every canvas input must compile: a
+-- canvas log can't tell a refusal from a rails stop, so the gate holds
+-- every canvas input to its places oracle, and a refusal stops the refresh
+-- here, for the owner to decide, rather than dropping one silently.
+function canvas_placed(exe, text, at, label, c)
+  if not placed(exe, "canvas", text, at .. ".canvas-places", label) then
+    fail(WHO .. ": " .. PRINTER_APP .. " refuses the canvas input " .. label .. "; every canvas input must compile (the gate holds each to its .canvas-places)")
+  end
+  c.canvas_places = c.canvas_places + 1
+  c.files = c.files + 1
+  return nil
 end
 
 function main()
@@ -290,13 +303,10 @@ function main()
     mkdir(dirname(at))
     create(at, text)
     create(at .. ".log", log.text)
-    if placed(printer.exe, "canvas", text, at .. ".canvas-places", f) then
-      c.canvas_places = c.canvas_places + 1
-      c.files = c.files + 1
-    end
+    canvas_placed(printer.exe, text, at, f, c)
     c.inputs = c.inputs + 1
     c.logs = c.logs + 1
-    c.files = c.files + 2
+    c.files = c.files + 1
   end
   for p in sort(glob(SOURCE .. "/js/tests/canvas_rails/*.js")) do
     local text = read(p)
@@ -305,13 +315,10 @@ function main()
     mkdir(dirname(at))
     create(at, text)
     create(at .. ".log", log.text)
-    if placed(printer.exe, "canvas", text, at .. ".canvas-places", basename(p)) then
-      c.canvas_places = c.canvas_places + 1
-      c.files = c.files + 1
-    end
+    canvas_placed(printer.exe, text, at, basename(p), c)
     c.inputs = c.inputs + 1
     c.rails = c.rails + 1
-    c.files = c.files + 2
+    c.files = c.files + 1
   end
   c.files = c.files + c.inputs
 

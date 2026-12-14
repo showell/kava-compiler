@@ -166,7 +166,7 @@ exists:
 | `.log` | js-canvas, as js/canvas.shale runs it | the canvas samples' logs (a copy of the goldens, checked equal at refresh) and canvas_rails' stops | V4's Canvas, V5, the drivers |
 
 Beside the corpus, **this repository's own inputs**, `oracles/vm-extra/*.js`,
-for limits the corpus never reaches, each run as a console input (all four
+for limits the corpus never reaches, each run as a console input (all its
 outputs): `core-library-forward.js` (`forward(10)` on the core library, a
 ReferenceError) and `callback-depth.js` (the 400-callback limit, which stops
 a recursion through `forEach` at n = 200, where js/tests/56-call-depth.js
@@ -178,9 +178,11 @@ what it holds; the gate checks each is its copy under `vm-extra/`.
 (JsDump.roc:34, `Parser.program_of(src, Core)`), and pointing it at the
 canvas library is a change to roc-js-interpreter, which this repository
 never makes. So the 9 canvas samples' and the 6 rails' compiles are held end
-to end only, by their `.log`s in V5. Lane 2's bytecode printer takes the
-library as an argument (below), and its app then writes a `.dump` for every
-canvas input too, as an oracle from the Roc side.
+to end only, by their `.log`s in V5. Lane 2's bytecode printer took the
+library as an argument (below), and its app wrote a `.canvas-dump` for
+every canvas input too, as an oracle from the Roc side, until both
+retired at the cutover's S8; every canvas input's `.canvas-places`
+stays, and each must compile.
 
 **The `vm-numbers 1` printer** is the one new Roc. A small app importing
 js/roc/main.roc by path, as oracles/roc/FoundLines.roc imports kava's, and
@@ -738,7 +740,9 @@ decision:
    command-line VM and the oracle runner.
 7. **The 400-callback limit stays as is,** marked for the improvement
    pass after the cutover.
-8. **The oracles come from js-vm, js-canvas and js-dump,** which
+8. **The oracles come from js-vm, js-canvas and js-dump** (js-dump's
+   `.dump` until the cutover's S8; js-vm and js-canvas since, with the
+   places from this repository's places printer), which
    roc-js-interpreter holds to node and to the goldens; no node runs here.
 9. **The requirement is the playground list as js/playground_list.shale
    has it:** 2 kava, 9 console and 9 canvas programs, 20 in all.

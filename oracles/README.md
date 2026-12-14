@@ -101,8 +101,8 @@ the command printed, then a line `[exit <code>]`.
   `roc/PlacesDump.roc`; docs/GATES.md, "The places oracle and its
   compare").
 - The canvas inputs are the playground's canvas programs, each with
-  `.canvas-places` (its places on the canvas library, when it compiles)
-  and `.log`, js-canvas's log at `vm/goldens.txt`'s frames, keys and clicks
+  `.canvas-places` (its places on the canvas library; every canvas input
+  must compile) and `.log`, js-canvas's log at `vm/goldens.txt`'s frames, keys and clicks
   (equal to roc-js-interpreter's golden, which the refresh checks), and
   js/tests/canvas_rails, each with its `.log` at 3 frames (and its
   `.canvas-places` likewise).
