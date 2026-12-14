@@ -286,18 +286,34 @@ and expression (code : Ast.expression) handling (flow : flow) : flow =
   in
   let foot, nodes_innermost_first = to_foot code [] in
   let foot_reaching = Ownership_holds.reaching foot ~below:None flow in
-  let _, nodes_outermost_first =
+  (* The ids each spine node names, the foot's at 0, found on demand from
+     the nearest found below, each once (a call's `inout` check reads its
+     callee's). *)
+  let spine = Array.of_list (foot :: nodes_innermost_first) in
+  let spine_ids = Array.make (Array.length spine) None in
+  let ids_at index =
+    let rec lowest_unfound below = if below > 0 && spine_ids.(below - 1) = None then lowest_unfound (below - 1) else below in
+    for at = lowest_unfound index to index do
+      if spine_ids.(at) = None then
+        spine_ids.(at) <-
+          Some
+            (if at = 0 then Ownership_handlings.ids_named foot
+             else Ownership_handlings.spine_node_ids spine.(at) ~child_ids:(fun () -> Option.get spine_ids.(at - 1)))
+    done;
+    Option.get spine_ids.(index)
+  in
+  let _, _, nodes_outermost_first =
     List.fold_left
-      (fun (below, listed) node ->
+      (fun (below, index, listed) node ->
         let mine = Ownership_holds.reaching node ~below:(Some below) flow in
-        (mine, (node, mine, below) :: listed))
-      (foot_reaching, []) nodes_innermost_first
+        (mine, index + 1, (node, mine, below, index) :: listed))
+      (foot_reaching, 1, []) nodes_innermost_first
   in
   let foot_handling, afters_innermost_first =
     List.fold_left
-      (fun (handling, afters) (node, (mine : Ownership_holds.reaching), below) ->
+      (fun (handling, afters) (node, (mine : Ownership_holds.reaching), below, index) ->
         part_checked node mine handling;
-        let child_handling, after = spine_step node handling ~below flow in
+        let child_handling, after = spine_step node handling ~below ~child_ids:(fun () -> ids_at (index - 1)) flow in
         (child_handling, after :: afters))
       (handling, []) nodes_outermost_first
   in
@@ -316,7 +332,7 @@ and part_checked (code : Ast.expression) (mine : Ownership_holds.reaching) handl
 
 (* One spine node above its child ([below] is the child's reaching): its
    child's handling, and what it does after its child is walked. *)
-and spine_step (code : Ast.expression) handling ~(below : Ownership_holds.reaching) (flow : flow) : handling * (flow -> flow) =
+and spine_step (code : Ast.expression) handling ~(below : Ownership_holds.reaching) ~child_ids (flow : flow) : handling * (flow -> flow) =
   match code with
   | Binary { operator = Add; left; right; _ } ->
     (* A sum is never an object, so an item that isn't a value (an array, a
@@ -336,7 +352,7 @@ and spine_step (code : Ast.expression) handling ~(below : Ownership_holds.reachi
   | Optional_call { callee = Member { key = "take"; position = at; _ }; _ } -> refuse at "a `take` is called with its arguments at once: write `m.take(k)`"
   | Call { callee; arguments; position; _ } | Optional_call { callee; arguments; position; _ } ->
     let receiver_handling = match callee with Member { key; _ } when Ownership_handlings.is_self_giving_method key -> Kept | _ -> Lent in
-    (receiver_handling, fun called -> call callee arguments position ~receiver:below flow called)
+    (receiver_handling, fun called -> call callee arguments position ~receiver:below ~callee_ids:(fun () -> Ownership_handlings.callee_ids callee ~child_ids) flow called)
   | _ -> invalid_arg "Ownership_walk.spine_step: a spine's foot has no child"
 
 (* One case for each expression form at a spine's foot: long, as a
@@ -428,12 +444,12 @@ and assignment (target : Ast.target) (operator : Ast.assignment_operator) given 
    of the spine child the callee was walked by, [flow] the expression's
    entry): each argument in the handling its hold and the callee's
    parameter give it. *)
-and call (callee : Ast.expression) arguments (call_at : Lexer.source_position) ~(receiver : Ownership_holds.reaching) (flow : flow) (called : flow) : flow =
+and call (callee : Ast.expression) arguments (call_at : Lexer.source_position) ~(receiver : Ownership_holds.reaching) ~callee_ids (flow : flow) (called : flow) : flow =
   let is_log : bool = Ownership_handlings.is_console_log callee in
   Ownership_holds.method_change_met callee ~receiver called;
   Ownership_holds.take_met ~callee ~call_at called;
   let visiting = Ownership_holds.visiting ~callee ~receiver ~count:(List.length arguments) in
-  let names = lazy (Ownership_handlings.call_names ~callee ~arguments) in
+  let names = lazy (Ownership_handlings.call_names ~callee_ids:(callee_ids ()) ~arguments) in
   let _, walked =
     List.fold_left
       (fun (number, (walked : flow)) (argument : Ast.element) ->

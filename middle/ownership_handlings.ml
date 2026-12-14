@@ -76,7 +76,9 @@ let argument_handling ~(tree : Ast.expression) ~(hold : Kava_types.hold) ~parame
   | Shared, _ when is_log -> Ok Lent
   | Shared, _ -> Ok Kept
 
-type call_names = { callee_names : (int, unit) Hashtbl.t; naming_arguments : (int, int) Hashtbl.t; arguments : Ast.element array }
+module Id_set = Set.Make (Int)
+
+type call_names = { callee_ids : Id_set.t; naming_arguments : (int, int) Hashtbl.t; arguments : Ast.element array }
 
 (* The variables an expression names, by their ids. *)
 let named_ids (code : Ast.expression) =
@@ -88,7 +90,37 @@ let named_ids (code : Ast.expression) =
   in
   found
 
-let call_names ~callee ~arguments =
+(* [ids] and the ids [code] names. *)
+let ids_added ids (code : Ast.expression) =
+  let grown = ref ids in
+  let _ : bool =
+    names_met code (fun named ->
+        grown := Id_set.add (Binding.to_int named) !grown;
+        false)
+  in
+  !grown
+
+let ids_named code = ids_added Id_set.empty code
+
+let arguments_added ids arguments = List.fold_left (fun ids (item : Ast.element) -> match item with Single inner | Spread (inner, _) -> ids_added ids inner) ids arguments
+
+(* names_met's reading of a spine node, from its child's ids: a node it
+   doesn't go into names none. *)
+let spine_node_ids (node : Ast.expression) ~(child_ids : unit -> Id_set.t) =
+  match node with
+  | Binary { right; _ } | Logical (_, _, right) -> ids_added (child_ids ()) right
+  | Member _ | Chain _ -> child_ids ()
+  | Index { key; _ } -> ids_added (child_ids ()) key
+  | Call { callee = Optional_member _; arguments; _ } -> arguments_added Id_set.empty arguments
+  | Call { arguments; _ } -> arguments_added (child_ids ()) arguments
+  | Optional_member _ | Optional_index _ | Optional_call _ -> Id_set.empty
+  | _ -> invalid_arg "Ownership_handlings.spine_node_ids: a spine's node is a call, a member, an index, a chain or an operator"
+
+(* A spine call's callee's ids, from its spine child's: the callee is that
+   child, or a member read of it. *)
+let callee_ids (callee : Ast.expression) ~(child_ids : unit -> Id_set.t) = match callee with Optional_member _ -> Id_set.empty | _ -> child_ids ()
+
+let call_names ~callee_ids ~arguments =
   let naming_arguments = Hashtbl.create 8 in
   List.iter
     (fun (item : Ast.element) ->
@@ -98,10 +130,10 @@ let call_names ~callee ~arguments =
           (fun id () -> Hashtbl.replace naming_arguments id (1 + Option.value (Hashtbl.find_opt naming_arguments id) ~default:0))
           (named_ids inner))
     arguments;
-  { callee_names = named_ids callee; naming_arguments; arguments = Array.of_list arguments }
+  { callee_ids; naming_arguments; arguments = Array.of_list arguments }
 
 let is_lent_twice (names : call_names) ~number binding : bool =
   let id = Binding.to_int binding in
   let own = match names.arguments.(number) with Single inner | Spread (inner, _) -> names_variable inner binding in
   let naming = Option.value (Hashtbl.find_opt names.naming_arguments id) ~default:0 in
-  naming - (if own then 1 else 0) > 0 || Hashtbl.mem names.callee_names id
+  naming - (if own then 1 else 0) > 0 || Id_set.mem id names.callee_ids

@@ -964,6 +964,27 @@ let () =
   let ratio = found_words (owned_and_ifs 8000) /. found_words (owned_and_ifs 2000) in
   check (Printf.sprintf "joins of N owned variables at N `if`s grow linearly: words ratio %.2f at 2000 against 8000 (bound %.1f)" ratio words_ratio_bound)
     (ratio <= words_ratio_bound);
+  (* A chain of calls each lending a variable for change: each call's
+     callee was once read whole for its names (N^2); the spine's ids are
+     found foot first, each node's once. *)
+  let inout_chain n =
+    let text = Buffer.create (n * 48) in
+    for i = 0 to n - 1 do
+      Buffer.add_string text (Printf.sprintf "let q%d = [%d];\n" i i)
+    done;
+    Buffer.add_string text "let t = [0];\nt";
+    for i = 0 to n - 1 do
+      Buffer.add_string text (Printf.sprintf ".f(inout q%d)" i)
+    done;
+    Buffer.add_string text ";\n";
+    Buffer.contents text
+  in
+  same_text "a chain of calls each lending its own variable for change walks whole" (ownership_outcome (inout_chain 3)) "moves [] appends [] takes []";
+  same_text "near miss: a variable lent for change in a chain that names it below is refused"
+    (ownership_outcome "let q = [1];\nlet t = [0];\nt.f(q).f(inout q);\n") "found 3:16 `q` is lent for change in this call, and used in it again";
+  let ratio = found_words (inout_chain 8000) /. found_words (inout_chain 2000) in
+  check (Printf.sprintf "a chain of `inout` calls grows linearly: words ratio %.2f at 2000 against 8000 links (bound %.1f)" ratio words_ratio_bound)
+    (ratio <= words_ratio_bound);
   let changes = linked ~start:"function f(inout q) {\n  q" ~link:".sort()" ~finish:";\n}\nlet q = [1];\nf(inout q);\n" in
   same_text "a 100,000-link chain of changes of an `inout` parameter walks whole" (ownership_outcome (changes 100_000)) "moves [] appends [] takes []";
   let lent = linked ~start:"function f(lent q) {\n  q" ~link:".toReversed()" ~finish:".sort();\n}\nlet q = [[1]];\nf(lent q);\n" in
