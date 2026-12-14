@@ -65,6 +65,51 @@ text -> Lexer, Parser, Resolve (hand OCaml) ---> Ast.Program
           Inspect formats console.log as node's util.inspect does
 ```
 
+**The number slots: numbers on the value stack are unboxed.** A
+`Heap.Number of float` costs 4 words (the constructor's block and the
+float's box), so the machine (vm/machine.ml) keeps a `float array`,
+`numbers`, beside the value stack, the same length and indexed the same.
+A slot holding a number unboxed holds a private mark, `unboxed_number_mark`,
+in the value stack, and its float sits in `numbers` at the same index.
+`numbers`' slot under an unmarked slot holds nothing anyone reads. The
+mark is made in machine.ml and no reader gives it out.
+
+- **Writing unboxed.** `pushed_number` (Push_number), the slot copies
+  (`slot_pushed`, `slot_stored`, `local_set`), the stack moves
+  (`duplicated`, `duplicated_pair`, `swapped`, `rotated`, `nipped`) and a
+  return's value (`frame_returned`) copy a slot's value and float together,
+  so a marked slot stays marked.
+- **The number operations.** `numbers_combined` (`+ - * /`, the four
+  comparisons, `===` and `!==` on two numbers), `local_number_stepped`
+  (`++` and `--` on a local) and `index_at` (an array read's key) read
+  their operands' floats from `numbers` and write their answers there. They
+  build no Heap.value; a comparison's answer is one of two shared Boolean
+  values. Each answers false, with the machine untouched, when it does not
+  apply, and Instructions takes the general path.
+- **Box on first read.** Every other reader goes through `stack_value`
+  (value_at, slot_value, top_values and the rest). It boxes a marked slot
+  into a `Heap.Number` and writes the box back over the mark, so a slot is
+  boxed at most once and no reader outside machine.ml sees the mark. The
+  collector's roots skip marked slots without boxing them.
+
+**Why the fast path lives in machine.ml.** The VM builds in dune's dev
+profile, which compiles every module with `-opaque`, so ocamlopt inlines
+nothing across modules. A float passed to or given by another module's
+function is boxed, F64.plus included. So the float work stays in the
+compilation unit that owns the arrays, and no float crosses a call:
+operands are let-bound from `numbers` and answers are written straight
+back to it, both of which ocamlopt keeps unboxed.
+
+**The value rules stay the one home of every operator's meaning.** The
+fast path computes only what IEEE arithmetic and comparison define the
+same way (OCaml's float operators: NaN equals nothing, -0 equals 0).
+Value_rules.binary and arithmetic, is_strictly_equal and index_of remain
+the definition. `%`, `**`, the bitwise operators and anything that is not
+two numbers take the general path unchanged. compare_numbers, the VM
+oracles and test/test_number_slots.ml (a random walk held to a model stack
+of plain values, floats compared to the bit) hold the two to the same
+answers.
+
 **The host sits outside the machine.** `Canvas.Host` (Canvas.roc:80) is a
 record of four effectful functions, `emit!` (each effect, a log line among
 them, as the program makes it), `pointer!`, `key!` and `collected!`. It is
