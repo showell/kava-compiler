@@ -50,3 +50,8 @@ val past_closing : t -> index -> index
 (* The index of the token that starts at byte [offset], if one does. A
    binary search, for printers and asserts, not for a hot path. *)
 val index_at_offset : t -> int -> index option
+
+(* The tokens [first] up to [past] of [text] as one line: each token's own
+   text, a space between two that had space or a line between them
+   (KavaState.one_line). *)
+val one_line : t -> string -> first:index -> past:index -> string

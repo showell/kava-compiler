@@ -70,3 +70,16 @@ let index_at_offset t offset =
       if start = offset then Some middle else if start < offset then search (middle + 1) high else search low (middle - 1)
   in
   search 0 (Array.length t.tokens - 1)
+
+let one_line t text ~first ~past =
+  let out = Buffer.create 32 in
+  let rec each index =
+    if index < past then begin
+      let start = start_offset t index in
+      if index > first && start > end_offset t (previous index) then Buffer.add_char out ' ';
+      Buffer.add_substring out text start (end_offset t index - start);
+      each (next index)
+    end
+  in
+  each first;
+  Buffer.contents out

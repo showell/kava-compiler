@@ -274,6 +274,158 @@ let () =
   same_text "an operator's verb and compound" (Typing_texts.operator_verb Remainder ^ "|" ^ Typing_texts.operator_verb Less ^ "|" ^ Typing_texts.operator_verb Shift_left ^ "|" ^ Typing_texts.compound_text Shift_right_unsigned)
     "takes the remainder of|compares|combines|>>>="
 
+(* ---- Class_table: KavaClasses.roc's test block, then the table a program
+   gives ---- *)
+
+let owned text = match Kava_program.owned ~file:"t.kava" text with Ok owned -> owned | Error refusal -> failwith ("refused: " ^ refusal.why)
+
+(* The class checks' outcome on [text]: `ok`, or the refusal as kava prints it. *)
+let class_outcome text =
+  match Kava_program.owned ~file:"t.kava" text with
+  | Error refusal -> "before typing: " ^ refusal.why
+  | Ok owned -> (
+    match Class_checks.checked_classes owned.reader owned.tree with
+    | Ok _ -> "ok"
+    | Error refusal -> Printf.sprintf "kava: %s (line %d, column %d)" refusal.why refusal.position.line refusal.position.column)
+
+let classes_read text =
+  let owned = owned text in
+  match Class_checks.checked_classes owned.reader owned.tree with Ok classes -> classes | Error refusal -> failwith ("refused: " ^ refusal.why)
+
+let () =
+  section "class_table";
+  (* KavaClasses.roc:296-314, "A class extends its parent's parent too, and
+     no class extends a stranger". *)
+  let class_named class_name parent_name : Class_table.class_facts =
+    { class_name; parent_name; fields = []; methods = []; constructor_position = written_at 0; is_typed = true }
+  in
+  let classes = Class_table.indexed [ class_named "A" None; class_named "B" (Some "A"); class_named "C" (Some "B"); class_named "D" None ] in
+  check "a class extends its parent's parent too, and no class extends a stranger"
+    (Class_table.descends classes ~child:"C" ~ancestor:"A" && not (Class_table.descends classes ~child:"D" ~ancestor:"A"));
+  refuses "two classes of one name are refused" (fun () -> Class_table.indexed [ class_named "A" None; class_named "A" None ]);
+  let program =
+    "class A {\n  n: i32 = 1;\n  get(): i32 {\n    return this.n;\n  }\n}\nclass B extends A {\n  put(x: i32): void {\n    this.n = x;\n  }\n}\nclass U {\n  m() {\n    return 1;\n  }\n}\nfunction f() {\n  class Inner {}\n  return new Inner();\n}\nconsole.log(new B().get(), new U().m(), f());\n"
+  in
+  let classes = classes_read program in
+  same_text "the top-level classes, in written order, each typed or not; a class inside a function is none of them"
+    (String.concat "; "
+       (List.map
+          (fun (facts : Class_table.class_facts) ->
+            Printf.sprintf "%s<%s typed=%b methods=%s" facts.class_name (Option.value facts.parent_name ~default:"-") facts.is_typed
+              (String.concat "," (List.map (fun (place : Class_table.method_place) -> Printf.sprintf "%s@%d:%d" place.method_name place.position.line place.position.column) facts.methods)))
+          (Class_table.classes_in_order classes)))
+    "A<- typed=true methods=get@3:3; B<A typed=true methods=put@8:3; U<- typed=false methods=m@13:3";
+  check "a field is found through the parent" (Class_table.field_type classes ~class_name:"B" "n" = Some (Whole I32));
+  check "near miss: a parent has no child's member" (Class_table.inherited_method classes ~class_name:"A" "put" = None);
+  check "a typed class's members are typed members" (Class_table.has_typed_member classes "put" && Class_table.has_typed_member classes "n");
+  check "near miss: an untyped class's are not" (not (Class_table.has_typed_member classes "m"));
+  let lineage = classes_read "class A {}\nclass B extends A {}\nclass C extends B {\n  f(x: i32): i32 {\n    return x;\n  }\n}\nclass D {}\nconsole.log(new C().f(1), new D());\n" in
+  same_text "a typed child types its whole lineage, and no stranger"
+    (String.concat " " (List.map (fun (facts : Class_table.class_facts) -> Printf.sprintf "%s=%b" facts.class_name facts.is_typed) (Class_table.classes_in_order lineage)))
+    "A=true B=true C=true D=false";
+  let chain length =
+    "class C0 {\n  m0(): i32 {\n    return 0;\n  }\n}\n"
+    ^ String.concat "" (List.init (length - 1) (fun i -> Printf.sprintf "class C%d extends C%d {\n  m%d(): i32 {\n    return %d;\n  }\n}\n" (i + 1) i (i + 1) (i + 1)))
+    ^ "console.log(new C0().m0());\n"
+  in
+  let long = classes_read (chain 400) in
+  check "a 400-class chain flattens: its last class reaches the first's method" (Class_table.inherited_method long ~class_name:"C399" "m0" <> None)
+
+(* ---- Class_checks: the corpus's refusals, each beside a near miss ---- *)
+
+let rec kava_files folder =
+  Array.fold_left
+    (fun found name ->
+      let path = Filename.concat folder name in
+      if Sys.is_directory path then List.rev_append (kava_files path) found else if Filename.check_suffix name ".kava" then path :: found else found)
+    [] (Sys.readdir folder)
+
+let read_file path = In_channel.with_open_bin path In_channel.input_all
+
+(* Whether [text] holds [word]. *)
+let contains text word =
+  let length = String.length word in
+  let rec from start = start + length <= String.length text && (String.sub text start length = word || from (start + 1)) in
+  from 0
+
+let () =
+  section "class_checks";
+  same_text "a type naming no class" (class_outcome "function f(p: Nope): i32 {\n  return 1;\n}\nconsole.log(f(null));\n")
+    "kava: type: `Nope` names no class of this program: declare `class Nope`, or name a class it declares (line 1, column 1)";
+  same_text "near miss: a class declared later is named" (class_outcome "function f(p: P): i32 {\n  return 1;\n}\nclass P {}\nconsole.log(f(new P()));\n") "ok";
+  same_text "TypeScript's `any`" (class_outcome "let x: any = 1;\nconsole.log(x);\n")
+    "kava: type: `any` is TypeScript's, and KavaScript has no such type: write the value's own type, a scalar (`number`, `i64`, `string`, ...), an array, a record or a class (line 1, column 5)";
+  same_text "`void` as a value's type" (class_outcome "let x: void[] = [];\nconsole.log(x);\n")
+    "kava: type: `void` is only a function's result, written `): void`; a value has a type: name it (line 1, column 5)";
+  same_text "a class inside a record's field and an array"
+    (class_outcome "class P {}\nlet r: { ps: Q[] } = { ps: [] };\nconsole.log(r, new P());\n")
+    "kava: type: `Q` names no class of this program: declare `class Q`, or name a class it declares (line 2, column 5)";
+  same_text "a field with no value" (class_outcome "class C {\n  n: number;\n}\nconsole.log(new C());\n")
+    "kava: type: `C`'s field `n` has no value: write `n: number = <a literal>;` (line 2, column 3)";
+  same_text "a field given no literal" (class_outcome "class C {\n  n: number = 1 + 2;\n}\nconsole.log(new C());\n")
+    "kava: type: `C`'s field `n` is given `1 + 2`, and a declared field's value is a literal of its type: write `n: number = <a literal>;` and set `this.n = 1 + 2` in the constructor (line 2, column 3)";
+  same_text "an i32 field spelled `2.0`" (class_outcome "class C {\n  n: i32 = -2.0;\n}\nconsole.log(new C());\n")
+    "kava: type: `-2.0` is spelled with a decimal point or an exponent, and an i32 takes an integer literal: write `-2` (line 2, column 3)";
+  same_text "near miss: literals of each type pass"
+    (class_outcome "class C {\n  a: i32 = -2;\n  b: i64 = 9007199254740991;\n  c: number = -0.5;\n  d: string = \"s\";\n  e: boolean = false;\n  f: i32[] = [];\n}\nconsole.log(new C());\n")
+    "ok";
+  same_text "an i32 field past i32's range" (class_outcome "class C {\n  n: i32 = 2147483648;\n}\nconsole.log(new C());\n")
+    "kava: type: `C`'s field `n` is given `2147483648`, and a declared field's value is a literal of its type: write `n: i32 = <a literal>;` and set `this.n = 2147483648` in the constructor (line 2, column 3)";
+  (* The Roc tests no range after a `-`: pinned here, and reported. *)
+  same_text "the Roc's gap, pinned: a negative i32 field past i32's range passes" (class_outcome "class C {\n  n: i32 = -3000000000;\n}\nconsole.log(new C());\n") "ok";
+  same_text "a field redeclared at another type"
+    (class_outcome "class A {\n  n: i32 = 1;\n}\nclass B extends A {\n  n: number = 1;\n}\nconsole.log(new B());\n")
+    "kava: type: `B.n` is `number`, and the field it redeclares is `i32`: a subclass's member keeps its parent's types (line 5, column 3)";
+  same_text "near miss: redeclared at its type"
+    (class_outcome "class A {\n  n: i32 = 1;\n}\nclass B extends A {\n  n: i32 = 2;\n}\nconsole.log(new B());\n")
+    "ok";
+  same_text "a method overriding with another result"
+    (class_outcome "class A {\n  get(): i32 {\n    return 1;\n  }\n}\nclass B extends A {\n  get(): number {\n    return 1;\n  }\n}\nconsole.log(new B().get());\n")
+    "kava: type: `B.get` is `get(): number`, and the method it overrides is `get(): i32`: a subclass's member keeps its parent's types (line 7, column 3)";
+  same_text "an untyped override of a typed method"
+    (class_outcome "class A {\n  get(): i32 {\n    return 1;\n  }\n}\nclass B extends A {\n  get() {\n    return 1;\n  }\n}\nconsole.log(new B().get());\n")
+    "kava: type: `B.get` is untyped, and the method it overrides is `get(): i32`: a subclass's member keeps its parent's types (line 7, column 3)";
+  same_text "near miss: an override with its parent's types, a parameter renamed"
+    (class_outcome "class A {\n  put(x: i32): void {}\n}\nclass B extends A {\n  put(y: i32): void {}\n}\nnew B().put(1);\n")
+    "ok";
+  same_text "a rest parameter for an array parameter"
+    (class_outcome "class A {\n  f(xs: i32[]): i32 {\n    return 1;\n  }\n}\nclass B extends A {\n  f(...xs: i32[]): i32 {\n    return 2;\n  }\n}\nconsole.log(new B().f(1));\n")
+    "kava: type: `B.f` is `f(...xs: i32[]): i32`, and the method it overrides is `f(xs: i32[]): i32`: a subclass's member keeps its parent's types (line 7, column 3)";
+  same_text "a field shadowing a method"
+    (class_outcome "class A {\n  n(): i32 {\n    return 1;\n  }\n}\nclass B extends A {\n  n: i32 = 1;\n}\nconsole.log(new B());\n")
+    "kava: type: `B.n` is a field, and `n` above it a method: a subclass's member keeps its parent's types: rename one (line 7, column 3)";
+  same_text "a method shadowing a field"
+    (class_outcome "class A {\n  n: i32 = 1;\n}\nclass B extends A {\n  n(): i32 {\n    return 1;\n  }\n}\nconsole.log(new B().n());\n")
+    "kava: type: `B.n` is a method, and `n` above it a field: a subclass's member keeps its parent's types: rename one (line 5, column 3)";
+  (* The corpus: every program whose class checks refuse is refused by the
+     Roc with the same text, at the same place. *)
+  let compared = ref 0 and differing = ref [] in
+  List.iter
+    (fun path ->
+      match Kava_program.owned ~file:path (read_file path) with
+      | Error _ -> ()
+      | Ok owned -> (
+        match Class_checks.checked_classes owned.reader owned.tree with
+        | Ok _ ->
+          (* A Roc refusal of the class checks' own words is a miss. *)
+          let roc = match read_file (path ^ ".strip.refusal") with text -> String.trim text | exception Sys_error _ -> "" in
+          let words =
+            [ "names no class of this program"; "is TypeScript's, and KavaScript has no such type"; "`void` is only a function's result";
+              "` has no value: write `"; "a declared field's value is a literal of its type"; "a subclass's member keeps its parent's types" ]
+          in
+          if List.exists (fun word -> contains roc word) words then differing := (path ^ ": passed / Roc: " ^ roc) :: !differing
+        | Error refusal ->
+          incr compared;
+          let printed = Printf.sprintf "kava: %s (line %d, column %d)" refusal.why refusal.position.line refusal.position.column in
+          let roc = match read_file (path ^ ".strip.refusal") with text -> String.trim text | exception Sys_error _ -> "(accepted)" in
+          if roc <> printed then differing := (path ^ ": " ^ printed ^ " / Roc: " ^ roc) :: !differing))
+    (kava_files "../oracles/middle/programs");
+  Printf.printf "class checks: %d corpus refusals compared to the Roc's\n" !compared;
+  check
+    (Printf.sprintf "every corpus refusal of the class checks is the Roc's (%d compared; first differing: %s)" !compared
+       (match List.rev !differing with first :: _ -> first | [] -> "none"))
+    (!compared >= 10 && !differing = [])
+
 let () =
   List.iter (fun (name, count) -> Printf.printf "%s: %d cases\n" name !count) (List.rev !module_counts);
   Printf.printf "TYPING LEAVES: %d of %d cases\n" (!checks - !failures) !checks;

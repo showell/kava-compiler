@@ -99,18 +99,7 @@ let refuse st why = refuse_at st st.at why
 
 (* ---- text ---- *)
 
-let one_line st (stretch : Reader_facts.stretch) =
-  let out = Buffer.create 32 in
-  let rec each index =
-    if index < stretch.past then begin
-      let start = Tokens.start_offset st.tokens index in
-      if index > stretch.first && start > Tokens.end_offset st.tokens (Tokens.previous index) then Buffer.add_char out ' ';
-      Buffer.add_substring out st.text start (Tokens.end_offset st.tokens index - start);
-      each (Tokens.next index)
-    end
-  in
-  each stretch.first;
-  Buffer.contents out
+let one_line st (stretch : Reader_facts.stretch) = Tokens.one_line st.tokens st.text ~first:stretch.first ~past:stretch.past
 
 let spelling st index =
   match (token_at st index).kind with
