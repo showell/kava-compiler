@@ -10,7 +10,7 @@
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
 (executables
- (names compare_resolved_trees compare_roc_shaped_trees check_token_invariants check_tree_invariants oracle_digest fuzz_cuts compare_reader_strips compare_found compare_numbers compare_vm compare_places)
- (modules compare_resolved_trees compare_roc_shaped_trees check_token_invariants check_tree_invariants oracle_digest fuzz_cuts compare_reader_strips compare_found compare_numbers compare_vm compare_places bytecode_places)
- (libraries compiler port vm roc oracle_compare vm_commands)
+ (names compare_resolved_trees compare_roc_shaped_trees check_token_invariants check_tree_invariants oracle_digest fuzz_cuts compare_reader_strips compare_found compare_numbers compare_vm compare_places compare_reader)
+ (modules compare_resolved_trees compare_roc_shaped_trees check_token_invariants check_tree_invariants oracle_digest fuzz_cuts compare_reader_strips compare_found compare_numbers compare_vm compare_places bytecode_places compare_reader reader_lines)
+ (libraries compiler port vm roc oracle_compare vm_commands middle)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
