@@ -145,7 +145,7 @@ begin
 let operand = (Machine.value_at (machine) (1)) in
 (match (operator, operand) with
 | (Ast.Not, _) -> ((Machine.replaced (machine) (1) (Heap.Boolean ((not ((Value_rules.is_truthy (operand))))))))
-| (Ast.Type_of, _) -> ((Machine.replaced (machine) (1) (Heap.Text ((Value_rules.type_of ((machine : Machine.machine).cells) (operand))))))
+| (Ast.Type_of, _) -> ((Machine.replaced (machine) (1) (Heap.Text ((Text_value.of_string ((Value_rules.type_of ((machine : Machine.machine).cells) (operand))))))))
 | (Ast.Negate, Heap.Number (number)) -> ((Machine.replaced (machine) (1) (Heap.Number ((F64.negate (number))))))
 | (Ast.Plus, Heap.Number (number)) -> ((Machine.replaced (machine) (1) (Heap.Number (number))))
 | (Ast.Bit_not, Heap.Number (number)) -> ((Machine.replaced (machine) (1) (Heap.Number ((Value_rules.bit_not (number))))))
@@ -198,12 +198,12 @@ let taken =
 (* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 162) *)
 (U64.minus ((machine : Machine.machine).top) (2))) (Heap.Null)) with Ok value -> value | Error _ -> (Crash.crash "Instructions.template_joined: a template's text so far is on the stack")) in
 let so_far = (match (taken : _ Rlist.replaced).prev with
-| Heap.Text (text) -> (text)
+| Heap.Text (text) -> ((Text_value.to_string (text)))
 | _ -> ((Crash.crash "Instructions.template_joined: a template's text so far is text"))) in
 let grown = ({ (machine) with stack = (taken : _ Rlist.replaced).list } : Machine.machine) in
-(Machine.replaced (grown) (2) (Heap.Text ((Rstr.concat (
+(Machine.replaced (grown) (2) (Heap.Text ((Text_value.of_string ((Rstr.concat (
 (* port-suspect 3 quadratic-string-build: a Str taken out of a list and grown, copied whole here (Heap.Value's Text payload; the builder rule takes record fields only) (Roc line 168) *)
-(Rstr.concat (so_far) (phrase))) (piece)))))
+(Rstr.concat (so_far) (phrase))) (piece)))))))
 end)
 | Error (Inspect.Unsupported (why)) -> ((Machine.with_fault (machine) (((why) ^ ((Value_rules.line_note (at))))))))
 end
@@ -398,11 +398,11 @@ let taken =
 let grown = (match (taken : _ Rlist.replaced).prev with
 | Heap.Text (text) -> (
 (* port-suspect 3 quadratic-string-build: a Str taken out of a list and grown, copied whole here (Heap.Value's Text payload; the builder rule takes record fields only) (Roc line 371) *)
-(Rstr.concat (text) (tail)))
+(Rstr.concat ((Text_value.to_string (text))) (tail)))
 | _ -> ((Crash.crash "Instructions.local_appended: the slot held text a moment ago"))) in
 let written = ({ (machine) with stack = 
 (* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 374) *)
-(match (Rlist.set ((taken : _ Rlist.replaced).list) ((U64.plus ((machine : Machine.machine).base) (slot))) (Heap.Text (grown))) with Ok value -> value | Error _ -> (Crash.crash "Instructions.local_appended: a slot of the frame")) } : Machine.machine) in
+(match (Rlist.set ((taken : _ Rlist.replaced).list) ((U64.plus ((machine : Machine.machine).base) (slot))) (Heap.Text ((Text_value.of_string (grown))))) with Ok value -> value | Error _ -> (Crash.crash "Instructions.local_appended: a slot of the frame")) } : Machine.machine) in
 (Machine.replaced (written) (1) ((Machine.slot_value (written) (slot))))
 end)
 | Error (Inspect.Unsupported (why)) -> ((Machine.with_fault (machine) (((why) ^ ((Value_rules.line_note (at)))))))))
@@ -503,7 +503,7 @@ let value = (Machine.value_at (machine) (1)) in
 let place = (match holder with
 | Heap.Reference (id) -> ((match (Value_rules.kind_of ((machine : Machine.machine).cells) (id)) with
 | Value_rules.Object_kind -> ((match key with
-| Heap.Text (text) -> (Property (id, text))
+| Heap.Text (text) -> (Property (id, (Text_value.to_string (text))))
 | _ -> ((Elsewhere : stored_elsewhere_item_property))))
 | Value_rules.Array_kind (length) -> ((match (Value_rules.index_of (key)) with
 | Ok (position) when (U64.is_lte (position) (length)) -> (Item (id, position))
@@ -534,7 +534,7 @@ else (begin
 (match (Machine.value_at (read) (1)) with
 | Heap.Number (old) -> (begin
 let back = (Machine.pushed ((Machine.dropped (read) (1))) (holder)) in
-let written = (stored ((Machine.pushed (back) (Heap.Number ((F64.plus (old) ((step : Bytecode.update).delta)))))) ~key:(Heap.Text (key)) ~at:((step : Bytecode.update).at)) in
+let written = (stored ((Machine.pushed (back) (Heap.Number ((F64.plus (old) ((step : Bytecode.update).delta)))))) ~key:(Heap.Text ((Text_value.of_string (key)))) ~at:((step : Bytecode.update).at)) in
 (if (Machine.is_running (written)) then (begin
 (Machine.replaced (written) (1) ((update_answer (step) (old))))
 end)
@@ -664,7 +664,7 @@ end
 let property_written (machine : Machine.machine) (key : Rstr.t) (
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 651) *)
 at : Lexer.source_position) : Machine.machine =
-(stored (machine) ~key:(Heap.Text (key)) ~at:(at))
+(stored (machine) ~key:(Heap.Text ((Text_value.of_string (key)))) ~at:(at))
 
 let closure_made (machine : Machine.machine) (({ code = code; captures = captures; definition = definition; _ } : closure_made_argument) : closure_made_argument) : Machine.machine =
 begin
@@ -925,8 +925,8 @@ let given = (Machine.value_at (machine) (1)) in
 | Value_rules.Set_kind -> ((Machine.allocated ((Machine.dropped (machine) (1))) ((Heap.Iteration { source = id; view = (Heap.Values : Heap.view); next = 0 }))))
 | _ -> ((not_iterable (machine) (source) (at)))))
 | Heap.Text (text) -> (begin
-let characters = (Rlist.map ((Value_rules.characters (text))) ((fun character ->
-Heap.Text (character)))) in
+let characters = (Rlist.map ((Value_rules.characters ((Text_value.to_string (text))))) ((fun character ->
+Heap.Text ((Text_value.of_string (character)))))) in
 let ({ machine = made; id = id; _ } : Machine.placed) = (Machine.placed (machine) (Heap.Array (characters))) in
 (Machine.replaced (made) (1) (Heap.Reference (id)))
 end)

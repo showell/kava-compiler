@@ -185,10 +185,10 @@ let values = ref (Rlist.empty) in
 Rlist.iter (listed) (fun parent ->
 begin
 let subject = (match which with
-| Heap.Keys -> (Heap.Text ((parent : Heap.property).key))
+| Heap.Keys -> (Heap.Text ((Text_value.of_string ((parent : Heap.property).key))))
 | Heap.Values -> ((parent : Heap.property).value)
 | Heap.Entries -> (begin
-let ({ machine = made; value = pair; _ } : Value_rules.got) = (Value_rules.alloc (!s) (Heap.Array ((Rlist.of_list [ Heap.Text ((parent : Heap.property).key); (parent : Heap.property).value ])))) in
+let ({ machine = made; value = pair; _ } : Value_rules.got) = (Value_rules.alloc (!s) (Heap.Array ((Rlist.of_list [ Heap.Text ((Text_value.of_string ((parent : Heap.property).key))); (parent : Heap.property).value ])))) in
 s := made;
 pair
 end)) in
@@ -290,9 +290,9 @@ let evaluated_2 = (number_argument (arguments) (1)) in
 | Heap.Entries -> ((object_listing (machine) (arguments) ((Heap.Entries : Heap.view)) (site)))
 | Heap.String_of -> ((match (Rlist.first (arguments)) with
 | Ok (subject) -> ((match (Value_rules.text_of ((machine : Value_rules.machine).cells) (subject)) with
-| Ok (phrase) -> (({ machine = machine; value = Heap.Text (phrase) } : Value_rules.got))
+| Ok (phrase) -> (({ machine = machine; value = Heap.Text ((Text_value.of_string (phrase))) } : Value_rules.got))
 | Error (Inspect.Unsupported (why)) -> ((Value_rules.fault_got (machine) (((why) ^ ((Value_rules.line_note (site)))))))))
-| Error (List_was_empty) -> (({ machine = machine; value = Heap.Text ("") } : Value_rules.got))))
+| Error (List_was_empty) -> (({ machine = machine; value = Heap.Text (Text_value.empty) } : Value_rules.got))))
 | Heap.From_char_code -> (begin
 let bytes = ref (Rlist.empty) in
 let ok = ref (true) in
@@ -313,9 +313,9 @@ ok := false;
 end))
 end);
 (if !ok then (begin
-({ machine = machine; value = Heap.Text (
+({ machine = machine; value = Heap.Text ((Text_value.of_string (
 (* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 380) *)
-(match (Rstr.from_utf8 (!bytes)) with Ok value -> value | Error _ -> (Crash.crash "BuiltinRules.native_called: ASCII bytes"))) } : Value_rules.got)
+(match (Rstr.from_utf8 (!bytes)) with Ok value -> value | Error _ -> (Crash.crash "BuiltinRules.native_called: ASCII bytes"))))) } : Value_rules.got)
 end)
 else (begin
 (Value_rules.fault_got (machine) (("unsupported: String.fromCharCode of anything but ASCII codes" ^ ((Value_rules.line_note (site))))))

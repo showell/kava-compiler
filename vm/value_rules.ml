@@ -99,7 +99,7 @@ let primitive_unsupported : Rstr.t = (Rstr.concat ("unsupported: an object whose
 let rec text_of_seen (cells : Heap.cell Rlist.t) (subject : Heap.value) (seen : int Rlist.t) : Rstr.t =
 (match subject with
 | Heap.Number (number) -> ((Number_text.number_text (number)))
-| Heap.Text (text) -> (text)
+| Heap.Text (text) -> ((Text_value.to_string (text)))
 | Heap.Boolean (truth) -> ((if truth then (begin
 "true"
 end)
@@ -301,7 +301,7 @@ end
 let is_truthy (subject : Heap.value) : bool =
 (match subject with
 | Heap.Number (number) -> ((not ((((F64.is_eq (number) (0.0))) || ((F64.is_nan (number)))))))
-| Heap.Text (text) -> ((not ((Rstr.is_empty (text)))))
+| Heap.Text (text) -> ((not ((Rstr.is_empty ((Text_value.to_string (text)))))))
 | Heap.Boolean (truth) -> (truth)
 | Heap.Null -> (false)
 | Heap.Undefined -> (false)
@@ -310,7 +310,7 @@ let is_truthy (subject : Heap.value) : bool =
 let is_strictly_equal (left : Heap.value) (right : Heap.value) : bool =
 (match (left, right) with
 | (Heap.Number (x), Heap.Number (y)) -> ((F64.is_eq (x) (y)))
-| (Heap.Text (x), Heap.Text (y)) -> ((Rstr.is_eq (x) (y)))
+| (Heap.Text (x), Heap.Text (y)) -> ((Rstr.is_eq ((Text_value.to_string (x))) ((Text_value.to_string (y)))))
 | (Heap.Boolean (x), Heap.Boolean (y)) -> ((Bool.equal (x) (y)))
 | (Heap.Null, Heap.Null) -> (true)
 | (Heap.Undefined, Heap.Undefined) -> (true)
@@ -341,7 +341,7 @@ let builtin_constructor (cells : Heap.cell Rlist.t) (subject : Heap.value) : Rst
 let key_of (subject : Heap.value) : (Rstr.t, Inspect.line_of_error) result =
 (match subject with
 | Heap.Number (number) -> (Ok ((Number_text.number_text (number))))
-| Heap.Text (text) -> (Ok (text))
+| Heap.Text (text) -> (Ok ((Text_value.to_string (text))))
 | Heap.Boolean (truth) -> (Ok ((if truth then (begin
 "true"
 end)
@@ -363,7 +363,7 @@ else (begin
 Error (Inspect.Not_index)
 end))
 end)
-| Heap.Text (text) -> ((Inspect.index_of_key (text)))
+| Heap.Text (text) -> ((Inspect.index_of_key ((Text_value.to_string (text)))))
 | _ -> (Error (Inspect.Not_index)))
 
 let ordering_of_text (left : Rstr.t) (right : Rstr.t) : Inspect.properties_in_key_order_after_before_same =
@@ -415,7 +415,7 @@ end
 
 let shown_value (cells : Heap.cell Rlist.t) (subject : Heap.value) : Rstr.t =
 (match subject with
-| Heap.Text (text) -> ((Inspect.escaped_text (text)))
+| Heap.Text (text) -> ((Inspect.escaped_text ((Text_value.to_string (text)))))
 | _ -> (
 (* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 451) *)
 (match (Inspect.inspect (cells) (subject)) with Ok value -> value | Error _ -> (type_of (cells) (subject)))))
@@ -439,9 +439,10 @@ let spread_properties (cells : Heap.cell Rlist.t) (subject : Heap.value) : (Heap
 | Heap.Instance (_, _) -> (Error (Inspect.Unsupported (Inspect.instance_listed)))
 | _ -> (Ok (Rlist.empty))))
 | Heap.Text (text) -> (begin
+let text = (Text_value.to_string (text)) in
 (if (is_ascii (text)) then (begin
 Ok ((indexed_properties ((Rlist.map ((characters (text))) ((fun character ->
-Heap.Text (character)))))))
+Heap.Text ((Text_value.of_string (character)))))))))
 end)
 else (begin
 Error (Inspect.Unsupported ("unsupported: spreading a string with non-ASCII text into an object"))
@@ -474,7 +475,7 @@ let made = (if (Rlist.contains ~eq:U64.is_eq (numbered) (!place)) then (begin
 (match given with
 | (Heap.Null | Heap.Boolean (false)) -> (Heap.Number (0.0))
 | Heap.Boolean (true) -> (Heap.Number (1.0))
-| Heap.Text (text) -> ((match (Inspect.index_of_key (text)) with
+| Heap.Text (text) -> ((match (Inspect.index_of_key ((Text_value.to_string (text)))) with
 | Ok (index) -> (Heap.Number ((U64.to_f64 (index))))
 | Error (_) -> ((raise (Early_return (None))))))
 | (Heap.Number (_) | Heap.Undefined) -> (given)
@@ -592,7 +593,7 @@ let bit_not (number : float) : float =
 let unary (machine : machine) (operator : Ast.unary_operator) (subject : Heap.value) (site : Lexer.source_position) : got =
 (match operator with
 | Ast.Not -> (({ machine = machine; value = Heap.Boolean ((not ((is_truthy (subject))))) } : got))
-| Ast.Type_of -> (({ machine = machine; value = Heap.Text ((type_of ((machine).cells) (subject))) } : got))
+| Ast.Type_of -> (({ machine = machine; value = Heap.Text ((Text_value.of_string ((type_of ((machine).cells) (subject))))) } : got))
 | Ast.Negate -> ((match subject with
 | Heap.Number (number) -> (({ machine = machine; value = Heap.Number ((F64.negate (number))) } : got))
 | _ -> ((fault_got (machine) ((let evaluated_1 = ((type_of ((machine).cells) (subject))) in
@@ -624,7 +625,7 @@ let is_texty = (fun subject ->
 (match (let evaluated_1 = (added_text ((machine).cells) (left)) in
 let evaluated_2 = (added_text ((machine).cells) (right)) in
 (evaluated_1, evaluated_2)) with
-| (Ok (x), Ok (y)) -> (({ machine = machine; value = Heap.Text ((Rstr.concat (x) (y))) } : got))
+| (Ok (x), Ok (y)) -> (({ machine = machine; value = Heap.Text ((Text_value.of_string ((Rstr.concat (x) (y))))) } : got))
 | (Error (Inspect.Unsupported (why)), _) -> ((fault_got (machine) (((why) ^ ((line_note (site)))))))
 | (_, Error (Inspect.Unsupported (why))) -> ((fault_got (machine) (((why) ^ ((line_note (site))))))))
 end)
@@ -702,7 +703,9 @@ let binary (machine : machine) (operator : Ast.binary_operator) (left : Heap.val
 | Ast.Add -> ((add (machine) (left) (right) (site)))
 | _ -> ((match (left, right) with
 | (Heap.Number (x), Heap.Number (y)) -> (({ machine = machine; value = (arithmetic (operator) (x) (y)) } : got))
-| (Heap.Text (x), Heap.Text (y)) -> ((match operator with
+| (Heap.Text (x), Heap.Text (y)) -> (let x = (Text_value.to_string (x)) in
+let y = (Text_value.to_string (y)) in
+(match operator with
 | Ast.Less -> (({ machine = machine; value = Heap.Boolean ((((ordering_of_text (x) (y))) = (Inspect.Before))) } : got))
 | Ast.Less_or_equal -> (({ machine = machine; value = Heap.Boolean ((((ordering_of_text (x) (y))) <> (Inspect.After))) } : got))
 | Ast.Greater -> (({ machine = machine; value = Heap.Boolean ((((ordering_of_text (x) (y))) = (Inspect.After))) } : got))
@@ -798,9 +801,9 @@ let char_at (machine : machine) (text : Rstr.t) (position : int) (site : Lexer.s
 end)
 else (begin
 (match (Rlist.get ((Rstr.to_utf8 (text))) (position)) with
-| Ok (byte) -> (({ machine = machine; value = Heap.Text (
+| Ok (byte) -> (({ machine = machine; value = Heap.Text ((Text_value.of_string (
 (* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 1065) *)
-(match (Rstr.from_utf8 ((Rlist.of_list [ byte ]))) with Ok value -> value | Error _ -> (Crash.crash "ValueRules.char_at: an ASCII byte"))) } : got))
+(match (Rstr.from_utf8 ((Rlist.of_list [ byte ]))) with Ok value -> value | Error _ -> (Crash.crash "ValueRules.char_at: an ASCII byte"))))) } : got))
 | Error (Out_of_bounds) -> (({ machine = machine; value = Heap.Undefined } : got)))
 end))
 
@@ -872,8 +875,8 @@ end)
 | Heap.Iteration (_) -> ((fault_got (machine) (("unsupported: an iterator's properties and methods (`" ^ (key) ^ "`)" ^ ((line_note (site)))))))
 | (Heap.Unready_variable | Heap.Variable (_) | Heap.Environment (_) | Heap.Freed (_)) -> ((Crash.crash "ValueRules.property: no JavaScript value refers to a VM box, an environment or a freed cell"))
 | Heap.Failure (name, message) -> ((match key with
-| "name" -> (({ machine = machine; value = Heap.Text ((Heap.error_name_text (name))) } : got))
-| "message" -> (({ machine = machine; value = Heap.Text (message) } : got))
+| "name" -> (({ machine = machine; value = Heap.Text ((Text_value.of_string ((Heap.error_name_text (name))))) } : got))
+| "message" -> (({ machine = machine; value = Heap.Text ((Text_value.of_string (message))) } : got))
 | _ -> (begin
 (if (((Rstr.is_eq (key) ("stack"))) || ((is_prototype_name (key)))) then (begin
 (fault_got (machine) (("unsupported: an error's `" ^ (key) ^ "`" ^ ((line_note (site))))))
@@ -883,6 +886,7 @@ else (begin
 end))
 end)))))
 | Heap.Text (text) -> (begin
+let text = (Text_value.to_string (text)) in
 (if (Rstr.is_eq (key) ("length")) then (begin
 (if (is_ascii (text)) then (begin
 ({ machine = machine; value = Heap.Number ((U64.to_f64 ((Rstr.count_utf8_bytes (text))))) } : got)
@@ -919,7 +923,7 @@ object_ : Heap.value) (key : Heap.value) (site : Lexer.source_position) : got =
 (* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 1075) *)
 (match (Rlist.get (items) (position)) with Ok value -> value | Error _ -> Heap.Undefined) } : got))
 | _ -> ((property_by_value (machine) (object_) (key) (site)))))
-| (Heap.Text (text), Ok (position)) -> ((char_at (machine) (text) (position) (site)))
+| (Heap.Text (text), Ok (position)) -> ((char_at (machine) ((Text_value.to_string (text))) (position) (site)))
 | _ -> ((property_by_value (machine) (object_) (key) (site))))
 
 (* port-suspect 4 long-function: 74 lines (Roc line 1126) *)

@@ -8,7 +8,7 @@ type cell_environment =
 (* port-suspect 2 anonymous-record-type: named for the record Cell's Environment holds (Roc line 167) *)
 { code : int; boxes : int Rlist.t }
 
-type value = Number of float | Text of Rstr.t | Boolean of bool | Null | Undefined | Reference of int
+type value = Number of float | Text of Text_value.t | Boolean of bool | Null | Undefined | Reference of int
 
 type held_standing = 
 (* port-suspect 2 anonymous-record-type: named for the record Held's Standing holds (Roc line 244) *)
@@ -124,7 +124,7 @@ end)
 else (begin
 ("n" ^ ((Number_text.number_text (number))))
 end)))))
-| Text (text) -> (("s" ^ (text)))
+| Text (text) -> (("s" ^ (Text_value.to_string (text))))
 | Boolean (truth) -> ((if truth then (begin
 "t"
 end)

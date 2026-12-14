@@ -134,8 +134,8 @@ let end_ = (walk_length ((after : Value_rules.machine).cells) ((walk : Heap.iter
 ({ machine = ({ (after) with cells = (Heap.with_iterator_at ((after : Value_rules.machine).cells) (id) (end_)) } : Value_rules.machine); values = Some (values) } : iterated)
 end)
 | _ -> (({ machine = machine; values = None } : iterated))))
-| Heap.Text (text) -> (({ machine = machine; values = Some ((Rlist.map ((Value_rules.characters (text))) ((fun character ->
-Heap.Text (character))))) } : iterated))
+| Heap.Text (text) -> (({ machine = machine; values = Some ((Rlist.map ((Value_rules.characters ((Text_value.to_string (text))))) ((fun character ->
+Heap.Text ((Text_value.of_string (character))))))) } : iterated))
 | _ -> (({ machine = machine; values = None } : iterated)))
 
 let entry_of (cells : Heap.cell Rlist.t) (subject : Heap.value) : entry_of_result option =

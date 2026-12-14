@@ -510,7 +510,7 @@ end
 let rec format_value (context : context) (subject : Heap.value) (recurse : int) : formatted =
 (match subject with
 | Heap.Number (number) -> ((plain (context) ((number_text (number)))))
-| Heap.Text (text) -> ((plain (context) ((string_literal (text) ((context).indent)))))
+| Heap.Text (text) -> ((plain (context) ((string_literal ((Text_value.to_string (text))) ((context).indent)))))
 | Heap.Boolean (truth) -> ((plain (context) ((if truth then (begin
 "true"
 end)
@@ -699,7 +699,7 @@ let exception Early_return of (Rstr.t, line_of_error) result in
 try
 begin
 (match (Rlist.first (values)) with
-| Ok (Heap.Text (text)) when (((U64.is_gt ((Rlist.len (values))) (1))) && ((has_format_directive (text)))) -> (begin
+| Ok (Heap.Text (text)) when (((U64.is_gt ((Rlist.len (values))) (1))) && ((has_format_directive ((Text_value.to_string (text)))))) -> (begin
 raise (Early_return (Error (Unsupported ("unsupported: console.log format directives (`%`)"))))
 end)
 | _ -> (()));
@@ -707,7 +707,7 @@ let parts = ref (Rlist.empty) in
 Rlist.iter (values) (fun subject ->
 begin
 let shown = (match subject with
-| Heap.Text (text) -> (text)
+| Heap.Text (text) -> ((Text_value.to_string (text)))
 | _ -> ((match (inspect (cells) (subject)) with Ok value -> value | Error error -> raise (Early_return (Error error))))) in
 parts := 
 (* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 49) *)

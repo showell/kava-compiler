@@ -120,7 +120,7 @@ Closure of int | Native of Heap.native | No_function
 
 type method_called_array_method_collection_method_held_text_method = 
 (* port-suspect 2 anonymous-union-type: named for the union method_called! builds (Roc line 510) *)
-Array_method of int | Collection_method of Collection_rules.collection_method_argument | Held | Text_method of Rstr.t
+Array_method of int | Collection_method of Collection_rules.collection_method_argument | Held | Text_method of Text_value.t
 
 type array_walk_building_machine = 
 (* port-suspect 2 anonymous-record-type: named for the record array_walk! builds (Roc line 919) *)
@@ -272,7 +272,7 @@ end)
 | Heap.Sense (Heap.Key_is_down) -> ((match (Rlist.first (arguments)) with
 | Ok (Heap.Text (key)) -> (begin
 let key_effect = (host : Canvas.host).key in
-let down = (match (key_effect (key)) with
+let down = (match (key_effect ((Text_value.to_string (key)))) with
 | Canvas.Down -> (true)
 | Canvas.Up -> (false)) in
 (Machine.with_result (machine) ((calling : Instructions.calling).result_at) (Heap.Boolean (down)))
@@ -396,7 +396,7 @@ end
 and dispatch_effect (host : Canvas.host) (program : Bytecode.program) (machine : Machine.machine) (op : Bytecode.op) : Machine.machine =
 (match op with
 | Bytecode.Push_number (number) -> ((Machine.pushed (machine) (Heap.Number (number))))
-| Bytecode.Push_text (text) -> ((Machine.pushed (machine) (Heap.Text (text))))
+| Bytecode.Push_text (text) -> ((Machine.pushed (machine) (Heap.Text ((Text_value.of_string (text))))))
 | Bytecode.Push_boolean (truth) -> ((Machine.pushed (machine) (Heap.Boolean (truth))))
 | Bytecode.Push_null -> ((Machine.pushed (machine) (Heap.Null)))
 | Bytecode.Push_undefined -> ((Machine.pushed (machine) (Heap.Undefined)))

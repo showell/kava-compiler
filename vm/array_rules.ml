@@ -125,7 +125,7 @@ end))
 end)
 | "join" -> (begin
 let separator = (match (Rlist.first (arguments)) with
-| Ok (Heap.Text (text)) -> (Some (text))
+| Ok (Heap.Text (text)) -> (Some ((Text_value.to_string (text))))
 | Ok (Heap.Undefined) -> (Some (","))
 | Error (List_was_empty) -> (Some (","))
 | _ -> (None)) in
@@ -152,7 +152,7 @@ why' := why;
 end))
 end);
 (if (Rstr.is_eq (!why') ("")) then (begin
-({ machine = machine; value = Heap.Text ((Rstr.join_with (!parts) (text))) } : Value_rules.got)
+({ machine = machine; value = Heap.Text ((Text_value.of_string ((Rstr.join_with (!parts) (text))))) } : Value_rules.got)
 end)
 else (begin
 (Value_rules.fault_got (machine) (((!why') ^ ((Value_rules.line_note (site))))))

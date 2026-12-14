@@ -88,7 +88,7 @@ end
 
 let color_at (arguments : Heap.value Rlist.t) ~position:(position) ~name:(name) : Rstr.t =
 (match (Rlist.get (arguments) (position)) with
-| Ok (Heap.Text (color)) when (is_color_text (color)) -> (color)
+| Ok (Heap.Text (color)) when (is_color_text ((Text_value.to_string (color)))) -> ((Text_value.to_string (color)))
 | _ -> ((raise (Fault (Unsupported (("unsupported: " ^ (name) ^ " of anything but a CSS color string")))))))
 
 let corners (cells : Heap.cell Rlist.t) (arguments : Heap.value Rlist.t) : float Rlist.t =
@@ -204,7 +204,7 @@ end)
 | Heap.Polygon -> (Polygon ((corners (cells) (arguments))))
 | Heap.Words -> (begin
 let words = (match (Rlist.first (arguments)) with
-| Ok (Heap.Text (text)) -> (text)
+| Ok (Heap.Text (text)) -> ((Text_value.to_string (text)))
 | Ok (Heap.Number (number)) -> ((Number_text.number_text (number)))
 | _ -> (((raise (Fault (Unsupported ("unsupported: text(words, x, y, size) of words that are not a string or a number"))))))) in
 let n = (numbers_given ((Rlist.drop_first (arguments) (1))) ~count:(2) ~call:("text(words, x, y, size)")) in
