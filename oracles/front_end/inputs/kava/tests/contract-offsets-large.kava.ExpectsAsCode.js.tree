@@ -1,0 +1,91 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	FunctionDeclaration
+n	2	1	FunctionDefinition
+a	3	name	h
+a	3	parameters	w
+n	3	binding	Plain
+a	3	names	w
+n	3	statements	Return
+n	5	1	Name
+a	6	1	w
+a	6	2	Local	0	0
+a	6	3	5	10
+a	3	capture	CapturesNothing
+a	3	form	Ordinary
+a	3	at	4	1
+a	2	2	Local	0	0
+n	1	statements	FunctionDeclaration
+n	7	1	FunctionDefinition
+a	8	name	caller
+a	8	parameters	v
+n	8	binding	Plain
+a	8	names	v
+n	8	statements	Return
+n	10	1	Call
+n	11	1	Name
+a	12	1	h
+a	12	2	Local	1	0
+a	12	3	8	10
+n	11	2	Single
+n	13	1	Name
+a	14	1	v
+a	14	2	Local	0	0
+a	14	3	8	12
+a	11	3	8	11
+a	8	capture	CapturesNothing
+a	8	form	Ordinary
+a	8	at	7	1
+a	7	2	Local	0	1
+n	1	statements	FunctionDeclaration
+n	15	1	FunctionDefinition
+a	16	name	g
+a	16	parameters	w
+n	16	binding	Plain
+a	16	names	w
+n	16	statements	Return
+n	18	1	Name
+a	19	1	w
+a	19	2	Local	0	0
+a	19	3	11	10
+a	16	capture	CapturesNothing
+a	16	form	Ordinary
+a	16	at	10	1
+a	15	2	Local	0	2
+n	1	statements	Expression
+n	20	1	Call
+n	21	1	Member
+n	22	1	Name
+a	23	1	console
+a	23	2	Global	0
+a	23	3	13	1
+a	22	2	log
+a	22	3	13	8
+n	21	2	Single
+n	24	1	Call
+n	25	1	Name
+a	26	1	caller
+a	26	2	Local	0	1
+a	26	3	13	13
+n	25	2	Single
+n	27	1	Number
+a	28	1	3ff0000000000000
+a	28	2	Integer
+a	25	3	13	19
+n	21	2	Single
+n	29	1	Call
+n	30	1	Name
+a	31	1	g
+a	31	2	Local	0	2
+a	31	3	13	24
+n	30	2	Single
+n	32	1	Number
+a	33	1	4000000000000000
+a	33	2	Integer
+a	30	3	13	25
+a	21	3	13	12
+n	1	scoping	Scoped
+a	34	1	h
+a	34	1	caller
+a	34	1	g
+a	1	capture	Captures
