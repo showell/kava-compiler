@@ -5,7 +5,7 @@
    units'. *)
 
 (* A program read up to and including the ownership rules. *)
-type owned = { reader : Reader_facts.t; tree : Resolve.resolved_program; found : Ownership_facts.found }
+type owned = { reader : Reader_facts.t; tree : Resolve.resolved_program; bindings : Bindings_facts.t; found : Ownership_facts.found }
 
 (* The program [text] from [file] read through found_of's steps, in its
    order: the tokens and the reader, the claims, the ghosts, the tree, the

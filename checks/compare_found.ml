@@ -11,9 +11,9 @@
    <steps> is the format's steps in KavaProgram.read's order, comma
    separated: gates.shale passes scripts/found_format.shale's FOUND_STEPS,
    their one home (the middle oracles gate holds FoundLines.roc's Step to
-   it). The steps the port runs are [ported_steps] below; the rest, not
-   ported yet, are U4's (KavaRules: defaults, math, searches,
-   builtins). So, first, a run that breaks (an exception: a
+   it). The steps the port runs are [ported_steps] below: since U4, every
+   step of the format, so no program is a later layer's, and the summary
+   line drops the later layer's step names. So, first, a run that breaks (an exception: a
    Crash, a Fault escaping, an Invalid_argument) differs, whatever the
    oracle says. Then every program falls in one kind, every one counted:
 
@@ -43,7 +43,7 @@ let rec programs folder =
 
 (* The steps port_found_lines runs, each a step of the format; the others,
    U4's, the port doesn't run yet. *)
-let ported_steps = [ "tokens"; "reader"; "claims"; "ghosts"; "tree"; "expects"; "found" ]
+let ported_steps = [ "tokens"; "reader"; "claims"; "ghosts"; "tree"; "expects"; "defaults"; "math"; "searches"; "builtins"; "found" ]
 
 (* [step]'s place in [order], the format's steps in KavaProgram.read's order. *)
 let rank order step =
@@ -124,8 +124,11 @@ let () =
           | None -> differing := (path, "differs, but no line does (a line break)") :: !differing))
       all;
     let differing = List.rev !differing in
-    Printf.printf "found: %d of %d match (%d Founds, %d refusals); %d refused by a later layer (U4's steps), not compared; %d differ\n"
-      (!found_matched + !refusals_matched) (List.length all) !found_matched !refusals_matched !later_layer (List.length differing);
+    (* Every step ported, no oracle can be a later layer's, and the line
+       says so plainly. *)
+    let later_said = if later_steps = [] then "" else " (U4's steps), not compared" in
+    Printf.printf "found: %d of %d match (%d Founds, %d refusals); %d refused by a later layer%s; %d differ\n"
+      (!found_matched + !refusals_matched) (List.length all) !found_matched !refusals_matched !later_layer later_said (List.length differing);
     List.iteri (fun i (path, detail) -> if i < 10 then Printf.printf "  %s, %s\n" path detail) differing;
     if differing <> [] then exit 1
   | _ ->

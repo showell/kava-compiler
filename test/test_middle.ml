@@ -1058,5 +1058,81 @@ let () =
     "ghosts 3:7 `seen` is a ghost's name, and ordinary code may not declare it"
 
 let () =
+  (* Rules_on_bindings.defaults_held *)
+  same_text "a parameter's default is refused" (found_of_outcome "function f(a = 1) {\n  return a;\n}\nconsole.log(f(2));\n")
+    "defaults 1:12 defaults: `f`'s parameter `a` has a default value, but a function takes exactly the parameters it declares: drop the default and pass the value at the call";
+  same_text "near miss: no default" (found_of_outcome "function f(a) {\n  return a;\n}\nconsole.log(f(2));\n") "found";
+  same_text "a constructor's parameter's default names its class"
+    (found_of_outcome "class C {\n  constructor(a = 1) {\n    this.a = a;\n  }\n}\nconsole.log(new C(2).a);\n")
+    "defaults 2:15 defaults: class `C`'s constructor's parameter `a` has a default value, but a function takes exactly the parameters it declares: drop the default and pass the value at the call";
+  same_text "an arrow given a name by its declaration is named so" (found_of_outcome "const g = (a = 1) => a;\nconsole.log(g(2));\n")
+    "defaults 1:12 defaults: `g`'s parameter `a` has a default value, but a function takes exactly the parameters it declares: drop the default and pass the value at the call";
+  same_text "an arrow written in place names no function" (found_of_outcome "console.log([1].map((a = 1) => a));\n")
+    "defaults 1:22 defaults: a function's parameter `a` has a default value, but a function takes exactly the parameters it declares: drop the default and pass the value at the call";
+  same_text "an arrow's default inside a constructor is named for the constructor, as the Roc names it"
+    (found_of_outcome "class C {\n  constructor() {\n    this.a = [2].map((a = 1) => a);\n  }\n}\nconsole.log(new C().a);\n")
+    "defaults 3:23 defaults: class `C`'s constructor's parameter `a` has a default value, but a function takes exactly the parameters it declares: drop the default and pass the value at the call";
+  same_text "a pattern's default that is no literal is refused" (found_of_outcome "function f() {\n  return 1;\n}\nconst [a = f()] = [1];\nconsole.log(a);\n")
+    "defaults 4:8 defaults: this default value is no literal, and a pattern's default is a literal (a number, a string, a boolean, `null` or `undefined`) or nothing: read the item, then test it: `const v = a === undefined ? d : a`";
+  same_text "near miss: a literal default, a negative number" (found_of_outcome "const [a = -1] = [1];\nconsole.log(a);\n") "found";
+  (* Rules_on_bindings.math_held *)
+  let members = "`floor`, `ceil`, `round`, `trunc`, `abs`, `sign`, `sqrt`, `min`, `max`, `random`, `fround`, `imul`, `PI`, `E`" in
+  let math what = Printf.sprintf "math: %s, which are %s: `**` is the integer power, and any other power is a function of your own" what members in
+  same_text "`Math.pow` is refused" (found_of_outcome "console.log(Math.pow(2, 3));\n") ("math 1:13 " ^ math "`Math.pow` isn't one of kava's `Math` members");
+  same_text "near miss: `Math.floor`" (found_of_outcome "console.log(Math.floor(2.5));\n") "found";
+  same_text "`Math` read as a value is refused" (found_of_outcome "const m = Math;\nconsole.log(m.floor(1));\n") ("math 1:11 " ^ math "`Math` is read only as a member, `Math.<name>`");
+  same_text "near miss: a program's own `Math` is no global's" (found_of_outcome "const Math = { pow: 1 };\nconsole.log(Math.pow);\n") "found";
+  (* Rules_on_bindings.searches_held *)
+  same_text "`indexOfFrom` used as a value is refused" (found_of_outcome "const f = indexOfFrom;\nconsole.log(f);\n")
+    "searches 1:11 search: `indexOfFrom` is kava's own search from a position, written only as a call, `indexOfFrom(s, t, start)`: call it where the search is made";
+  same_text "near miss: called" (found_of_outcome "console.log(indexOfFrom(\"ab\", \"b\", 0));\n") "found";
+  same_text "near miss: an object's own `indexOfFrom` property" (found_of_outcome "const o = { indexOfFrom: 1 };\nconsole.log(o.indexOfFrom);\n") "found";
+  same_text "the search calls, by their callee's place"
+    (match Kava_program.owned ~file:"t.kava" "console.log(indexOfFrom(\"ab\", \"b\", 0), indexOfFrom(\"a\", \"a\", 0));\n" with
+     | Ok owned -> String.concat " " (List.map place (Rules_on_bindings.search_calls owned.bindings))
+     | Error refusal -> refusal.why)
+    "1:13 1:40";
+  (* Rules_on_bindings.builtins_kept, with Receiver_kinds *)
+  let over owner key = Printf.sprintf "builtins: this writes over %s `%s`, and kava's builtins are fixed: name your own function instead" owner key in
+  same_text "a known array's builtin method written over is refused" (found_of_outcome "const xs = [1];\nxs.push = 1;\nconsole.log(xs);\n") ("builtins 2:1 " ^ over "an array's" "push");
+  same_text "near miss: a property no builtin has" (found_of_outcome "const xs = [1];\nxs.pushed = 1;\nconsole.log(xs);\n") "found";
+  same_text "near miss: an array's `at`, costed but with no signature" (found_of_outcome "const xs = [1];\nxs.at = 1;\nconsole.log(xs);\n") "found";
+  same_text "a string's, through another variable" (found_of_outcome "const a = \"s\";\nconst b = a;\nb[\"slice\"] = 1;\nconsole.log(b);\n") ("builtins 3:1 " ^ over "a string's" "slice");
+  same_text "near miss: of a parameter, whose kind the rules don't read" (found_of_outcome "function f(xs) {\n  xs.push = 1;\n}\nf([1]);\n") "found";
+  same_text "near miss: of two variables given each other, a cycle" (found_of_outcome "let a = [];\nlet b = a;\na = b;\nb.slice = 1;\nconsole.log(a);\n") "found";
+  same_text "near miss: of a variable given an array and a string" (found_of_outcome "let a = [];\na = \"s\";\na.slice = 1;\nconsole.log(a);\n") "found";
+  same_text "a global's prototype written is refused" (found_of_outcome "Array.prototype.slice = 1;\n")
+    "builtins 1:1 builtins: this writes into `Array.prototype`, and kava's builtins are fixed: name your own function instead";
+  same_text "near miss: a program's own `prototype`" (found_of_outcome "const Thing = { prototype: {} };\nThing.prototype.slice = 1;\nconsole.log(Thing);\n") "found"
+
+let () =
+  (* The bindings walk and the receiver kinds as long as a program: a
+     100,000-term sum and a 100,000-link chain of variables, each walked by
+     a loop; the walk's words grow linearly. *)
+  let sum = linked ~start:"let a = 1;\nlet x = a" ~link:" + a" ~finish:" + Math.pow(a, 2);\nconsole.log(x);\n" in
+  check "a `Math.pow` at the end of a 100,000-term sum is refused" (String.starts_with ~prefix:"math 2:" (found_of_outcome (sum 100_000)));
+  let chain links =
+    let text = Buffer.create (links * 32) in
+    Buffer.add_string text "let a0 = [];\n";
+    for i = 1 to links do
+      Buffer.add_string text (Printf.sprintf "let a%d = a%d;\n" i (i - 1))
+    done;
+    Buffer.add_string text (Printf.sprintf "a%d.push = 1;\n" links);
+    Buffer.contents text
+  in
+  same_text "a builtin written over at the end of a 100,000-variable chain is refused"
+    (found_of_outcome (chain 100_000)) ("builtins 100002:1 builtins: this writes over an array's `push`, and kava's builtins are fixed: name your own function instead");
+  let walk_words text =
+    let _, tree = ownership_input text in
+    let before = Gc.minor_words () in
+    let facts = Bindings_walk.facts tree in
+    let _ : (unit, Refusal.t) result = Rules_on_bindings.builtins_kept facts (Receiver_kinds.table facts) in
+    Gc.minor_words () -. before
+  in
+  let ratio = walk_words (chain 8000) /. walk_words (chain 2000) in
+  check (Printf.sprintf "the bindings walk and the receiver kinds grow linearly: words ratio %.2f at 2000 against 8000 variables (bound %.1f)" ratio words_ratio_bound)
+    (ratio <= words_ratio_bound)
+
+let () =
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

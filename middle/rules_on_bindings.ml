@@ -1,0 +1,63 @@
+(* The static rules on the bindings walk's facts. Roc oracle: KavaRules'
+   defaults_held, math_held, searches_held, builtins_kept and
+   search_calls. *)
+
+open Bindings_facts
+
+let refused rule (position : Lexer.source_position) why : (unit, Refusal.t) result = Error { Refusal.rule; why; position }
+
+let defaults_held (facts : Bindings_facts.t) =
+  match facts.defaults with
+  | [] -> Ok ()
+  | { position; owner = Parameter_default { function_name; parameter } } :: _ ->
+    let function_said = match function_name with Named name -> "`" ^ name ^ "`" | Constructor_of class_name -> "class `" ^ class_name ^ "`'s constructor" | Unnamed -> "a function" in
+    let owner = match parameter with Some name -> Printf.sprintf "%s's parameter `%s`" function_said name | None -> "a parameter of " ^ function_said in
+    refused Defaults position
+      (Printf.sprintf "defaults: %s has a default value, but a function takes exactly the parameters it declares: drop the default and pass the value at the call" owner)
+  | { position; owner = Pattern_default } :: _ ->
+    refused Defaults position
+      "defaults: this default value is no literal, and a pattern's default is a literal (a number, a string, a boolean, `null` or `undefined`) or nothing: read the item, then test it: `const v = a === undefined ? d : a`"
+
+let math_held (facts : Bindings_facts.t) =
+  let allowed = Hashtbl.create 16 in
+  List.iter (fun name -> Hashtbl.replace allowed name ()) Builtin_table.math_members;
+  let is_allowed (found : math_use) : bool = match found.reading with Read name -> Hashtbl.mem allowed name | Other -> false in
+  match List.find_opt (fun found -> not (is_allowed found)) facts.math_uses with
+  | None -> Ok ()
+  | Some found ->
+    let listed = String.concat ", " (Long_lists.map (fun name -> "`" ^ name ^ "`") Builtin_table.math_members) in
+    let what = match found.reading with Read name -> Printf.sprintf "`Math.%s` isn't one of kava's `Math` members" name | Other -> "`Math` is read only as a member, `Math.<name>`" in
+    refused Math found.position
+      (Printf.sprintf "math: %s, which are %s: `**` is the integer power, and any other power is a function of your own" what listed)
+
+let search_calls (facts : Bindings_facts.t) =
+  List.filter_map (fun (site : builtin_call) -> match site.callee with Global_named "indexOfFrom" -> Some site.callee_position | _ -> None) facts.builtin_calls
+
+let searches_held (facts : Bindings_facts.t) =
+  let called = Hashtbl.create 16 in
+  List.iter (fun (position : Lexer.source_position) -> Hashtbl.replace called position.offset ()) (search_calls facts);
+  match List.find_opt (fun (position : Lexer.source_position) -> not (Hashtbl.mem called position.offset)) facts.search_names with
+  | None -> Ok ()
+  | Some position ->
+    refused Searches position
+      "search: `indexOfFrom` is kava's own search from a position, written only as a call, `indexOfFrom(s, t, start)`: call it where the search is made"
+
+let builtins_kept (facts : Bindings_facts.t) kinds =
+  let replaced (member_write : member_write) =
+    match member_write.written with
+    | Of_prototype name -> Some (Printf.sprintf "into `%s.prototype`" name)
+    | Property_of { key; receiver } -> (
+      let builtin =
+        match Receiver_kinds.receiver_kind kinds receiver with
+        | Of_arrays -> Some (Builtin_table.Of_array key, "an array's")
+        | Of_texts -> Some (Builtin_table.Of_text key, "a string's")
+        | Unknown -> None
+      in
+      match builtin with
+      | Some (called, owner) when Builtin_table.signature called <> None -> Some (Printf.sprintf "over %s `%s`" owner key)
+      | Some _ | None -> None)
+  in
+  match List.find_map (fun member_write -> Option.map (fun said -> (member_write, said)) (replaced member_write)) facts.member_writes with
+  | None -> Ok ()
+  | Some ((member_write : member_write), said) ->
+    refused Builtins member_write.position (Printf.sprintf "builtins: this writes %s, and kava's builtins are fixed: name your own function instead" said)

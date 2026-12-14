@@ -57,9 +57,10 @@ const READER_STRIPS = "reader strips: 752 of 1579 match (695 strip texts, 57 ref
 -- oracles, held exactly, as READER_STRIPS is: a program moving between
 -- kinds fails here, and any that differs fails the driver itself. U4's
 -- steps (KavaRules), once written, move its later-layer count on purpose.
--- About 1.5 s. U4-2 ported the claims and ghosts steps: their 22 refusals
--- (18 claims, 4 ghosts) moved from later layer to match.
-const FOUND = "found: 1526 of 1579 match (1373 Founds, 153 refusals); 53 refused by a later layer (U4's steps), not compared; 0 differ"
+-- About 1.5 s. U4-3 ported the last four steps (defaults, math, searches,
+-- builtins): their 53 refusals (39, 9, 2, 3) moved from later layer to match,
+-- so every step is the port's and none is a later layer's.
+const FOUND = "found: 1579 of 1579 match (1373 Founds, 206 refusals); 0 refused by a later layer; 0 differ"
 -- Gate 3's cut fuzz cuts each input at every CUT_EVERY-th token, or at its
 -- middle token when it has fewer: about 2 s (1974 cuts). Every token
 -- (154,201 cuts), the sweep run once when the fuzz was written, took 183 s,
