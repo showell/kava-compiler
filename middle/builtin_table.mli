@@ -32,6 +32,11 @@ val is_costed_method : string -> bool
    allow-list of `Math`'s members (`pow` is none). *)
 val math_members : string list
 
+(* Whether a global's members are builtins: an owner's name (`Math`,
+   `Array`, ...), a global function's (`String`, `parseInt`, ...), or
+   `console`. *)
+val is_builtin_global : string -> bool
+
 (* The names of the global `Object`'s members the table holds, in its
    order: the allow-list of `Object`'s members (`assign` is none). *)
 val object_members : string list

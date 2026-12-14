@@ -1308,6 +1308,24 @@ let () =
       ("`Function` called", "const f = Function(\"return 1\");\n", "builtins 1:11 " ^ maker);
       ("`Function` as a parameter", "function g(Function) {\n  return 1;\n}\ng(1);\n", "builtins 1:12 " ^ maker);
       ("near miss: a property named `Function`", "const o = { Function: 1 };\nconsole.log(o.Function);\n", "found") ];
+  (* A write over a member of a global whose members are builtins, in every
+     form; a local of the global's name is no global. *)
+  let over said = Printf.sprintf "builtins: this writes %s, and kava's builtins are fixed: name your own function instead" said in
+  List.iter
+    (fun (said, text, expected) -> same_text said (found_of_outcome text) expected)
+    [ ("`Object.keys` written", "Object.keys = 1;\n", "builtins 1:1 " ^ over "over `Object.keys`");
+      ("`Array.isArray` written", "Array.isArray = 1;\n", "builtins 1:1 " ^ over "over `Array.isArray`");
+      ("`console.log` written", "console.log = 1;\n", "builtins 1:1 " ^ over "over `console.log`");
+      ("`String.fromCharCode` written by a compound assignment", "String.fromCharCode += 1;\n", "builtins 1:1 " ^ over "over `String.fromCharCode`");
+      ("`Number.x` stepped", "Number.x++;\n", "builtins 1:1 " ^ over "over `Number.x`");
+      ("`console.log` written by a string key", "console[\"log\"] = 1;\n", "builtins 1:1 " ^ over "over `console.log`");
+      ("`console.log` written by a template key", "console[`log`] = 1;\n", "builtins 1:1 " ^ over "over `console.log`");
+      ("a member of `console` written by a computed key", "const k = \"log\";\nconsole[k] = 1;\n", "builtins 2:1 " ^ over "into `console`");
+      ("`console.log` as a destructuring target", "[console.log] = [1];\n", "builtins 1:1 " ^ over "over `console.log`");
+      ("`Math.floor` written, refused as a use of `Math` first", "Math.floor = 1;\n", "math 1:1 math: `Math` is read only as a member, `Math.<name>`, which are `floor`, `ceil`, `round`, `trunc`, `abs`, `sign`, `sqrt`, `min`, `max`, `random`, `fround`, `imul`, `PI`, `E`: `**` is the integer power, and any other power is a function of your own");
+      ("near miss: a local `Math` object's member written", "function f() {\n  const Math = { floor: 1 };\n  Math.floor = 2;\n  return Math.floor;\n}\nconsole.log(f());\n", "found");
+      ("near miss: a local `console` object's member written", "const console = { log: 1 };\nconsole.log = 2;\n", "found");
+      ("near miss: an ordinary object's property written", "const o = { floor: 1 };\no.floor = 2;\no[\"keys\"] = 3;\nconsole.log(o);\n", "found") ];
   (* The rule reports its first refusal written, of either kind. *)
   let write_text = "builtins: this writes over an array's `push`, and kava's builtins are fixed: name your own function instead" in
   same_text "a builtin's write before a `globalThis` is the one reported"

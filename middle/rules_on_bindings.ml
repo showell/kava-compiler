@@ -46,6 +46,8 @@ let builtins_kept (facts : Bindings_facts.t) kinds =
   let replaced (member_write : member_write) =
     match member_write.written with
     | Of_prototype name -> Some (Printf.sprintf "into `%s.prototype`" name)
+    | Of_builtin_global { name; key = Some key } -> Some (Printf.sprintf "over `%s.%s`" name key)
+    | Of_builtin_global { name; key = None } -> Some (Printf.sprintf "into `%s`" name)
     | Property_of { key; receiver } -> (
       let builtin =
         match Receiver_kinds.receiver_kind kinds receiver with

@@ -138,6 +138,21 @@ let is_costed_method method_name : bool = Hashtbl.mem costed_names method_name
 
 let math_members = List.filter_map (fun r -> if r.row_owner = Method_of Math && r.measure <> None then Some r.name else None) rows
 
+let owner_name (owner : owner) = match owner with Array -> "Array" | String -> "String" | Map -> "Map" | Set -> "Set" | Math -> "Math" | Object -> "Object"
+
+(* The globals whose members are builtins, each once: every owner's name,
+   every global function's, and `console`, whose members the table types
+   no further. *)
+let builtin_globals =
+  let table = Hashtbl.create 32 in
+  List.iter
+    (fun r -> match r.row_owner with Method_of owner -> Hashtbl.replace table (owner_name owner) () | Global -> Hashtbl.replace table r.name ())
+    rows;
+  Hashtbl.replace table "console" ();
+  table
+
+let is_builtin_global name : bool = Hashtbl.mem builtin_globals name
+
 let object_members = List.filter_map (fun r -> if r.row_owner = Method_of Object then Some r.name else None) rows
 
 let row_found builtin =

@@ -38,9 +38,10 @@ type callee = Method_named of { method_name : string; receiver : receiver; spell
 type builtin_call = { position : position; callee_position : position; callee : callee; argument_count : int; has_spread : bool }
 
 (* A write to a property, at its assignment's place (a pattern's, for a
-   pattern's target): to a global's prototype, or to a named property of a
-   receiver whose kind may be known. *)
-type written_property = Of_prototype of string | Property_of of { key : string; receiver : receiver }
+   pattern's target): to a global's prototype, to a member of a global
+   whose members are builtins (its key, if a constant names it), or to a
+   named property of a receiver whose kind may be known. *)
+type written_property = Of_prototype of string | Of_builtin_global of { name : string; key : string option } | Property_of of { key : string; receiver : receiver }
 
 type member_write = { position : position; written : written_property }
 

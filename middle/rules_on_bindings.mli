@@ -31,15 +31,17 @@ val searches_held : Bindings_facts.t -> (unit, Refusal.t) result
    written or destructured. The owner's call: kava refuses them until a
    program proves a need, where the Roc passes them (its type step refuses
    some later), divergences compare_found lists. The other is a write that
-   replaces a builtin: any write to a global's prototype, and a write of a
-   builtin method's name as a property of a known array or string
-   (Receiver_kinds). Known gaps, the owner's to decide (the rule reads
+   replaces a builtin: any write to a global's prototype; any write to a
+   member of a global whose members are builtins
+   (Builtin_table.is_builtin_global: `Math.floor = f`, `Object.keys = f`,
+   `console.log = f`, by any key), a local of its name no global; and a
+   write of a builtin method's name as a property of a known array or
+   string (Receiver_kinds). Known gaps, the owner's to decide (the rule reads
    spellings alone, and each of these passes, as the Roc's does): a write
    through a parameter (`xs.push = f` of a parameter `xs`), on a member's
    value (`o.a.push = f`), through a computed key (`o[k]` with `k`
    "__proto__"), through an alias (`const A = Array; A.prototype.push =
-   f`, `const O = Object; O.assign(...)`), through `prototype` or
+   f`, `const O = Object; O.assign(...)`), and through `prototype` or
    `constructor` on a value (`[].constructor.prototype.push = f`,
-   `o.constructor`), and over a global's own member (`Object.keys = f`,
-   `Math.floor = f`). *)
+   `o.constructor`). *)
 val builtins_kept : Bindings_facts.t -> Receiver_kinds.t -> (unit, Refusal.t) result

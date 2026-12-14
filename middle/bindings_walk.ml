@@ -156,20 +156,22 @@ let facts (resolved : Resolve.resolved_program) =
       st.builtin_calls <- { position; callee_position; callee; argument_count = List.length arguments; has_spread } :: st.builtin_calls
     | None -> ()
   in
-  (* A property write recorded, when it is one: to a global's prototype, or
-     to a named property of a receiver whose kind may be known. *)
+  (* A property write recorded, when it is one: to a global's prototype, to
+     a member of a global whose members are builtins (a local of its name
+     is no global), or to a named property of a receiver whose kind may be
+     known. *)
   let member_written (aimed : Ast.target) position =
     let key, receiver =
       match aimed with
       | To_member (receiver, named) -> (Some named, receiver)
-      | To_index (receiver, Text named) -> (Some named, receiver)
-      | To_index (receiver, _) -> (None, receiver)
+      | To_index (receiver, key) -> (constant_key key, receiver)
       | To_name _ -> invalid_arg "Bindings_walk.member_written: a name is no member; the walk records a name's write"
     in
     let written =
       match (receiver, key) with
       | Member { receiver = Name (name, slot, _); key = "prototype"; _ }, _ when is_global slot -> Some (Of_prototype name)
       | Name (name, slot, _), Some "prototype" when is_global slot -> Some (Of_prototype name)
+      | Name (name, slot, _), key when is_global slot && Builtin_table.is_builtin_global name -> Some (Of_builtin_global { name; key })
       | _, Some named -> ( match method_receiver receiver with Unread -> None | receiver -> Some (Property_of { key = named; receiver }))
       | _, None -> None
     in
