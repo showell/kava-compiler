@@ -293,6 +293,12 @@ let () =
   check_outcome "super() in a constructor" "class A {} class B extends A { constructor() { super(); } }" "parsed";
   check_outcome "a class that never ends" "class A {" "1:10 a class that never ends (expected `}`)";
   check_outcome "a class that ends" "class A {}" "parsed";
+  (* `extends` reads the classes in scope (the port's own refusal). *)
+  let out_of_scope = "unsupported: `extends A`, a class declared in a block, a switch or a function that has ended (declare it in this scope or one around it)" in
+  check_outcome "extends of a class declared in a function that has ended" "function f() { class A {} } class B extends A {}" ("1:45 " ^ out_of_scope);
+  check_outcome "extends of a class declared in a block that has ended" "{ class A {} } class B extends A {}" ("1:32 " ^ out_of_scope);
+  check_outcome "extends of a class declared earlier in the same scope" "function f() { class A {} class B extends A {} }" "parsed";
+  check_outcome "extends of a class declared earlier in an enclosing scope" "class A {} function f() { class B extends A {} }" "parsed";
   check_outcome "a function as an if's lone body" "if (x) function f() {}" "1:8 unsupported: a function declared as the lone body of `if`, `while` or `for` (put it in a block)";
   check_outcome "a function in an if's block" "if (x) { function f() {} }" "parsed";
   check_outcome "loose equality" "x == y;" "1:3 unsupported: loose equality, use `===` or `!==` (`==`)";
