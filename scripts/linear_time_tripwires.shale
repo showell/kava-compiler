@@ -87,14 +87,16 @@ const PROBES = {
   -- become text; the old ancestor scan showed in words (7.6). The probe
   -- converts 40 times so the build's first collection is noise.
   {file = "array_text_nesting.js", n = 250, timed = false},
+  -- Linear since P6's key index (a cliff until then); its hazard is the
+  -- key scan, which allocates nothing, so it is timed too.
+  {file = "object_dictionary.js", n = 5000, timed = true},
 }
 
 -- Each known cliff: its file under PROBES_DIR, its N, whether it is timed
--- (object_dictionary's key scan allocates nothing, so its words could fall
--- to linear while its time stays quadratic), and why it stays.
+-- (a cliff whose scan allocates nothing could fall to linear in words while
+-- its time stays quadratic), and why it stays.
 const KNOWN_CLIFFS = {
   {file = "append_with_temporary.js", n = 500, timed = false, why = "a temporary off the accumulator takes its bytes: decided, ropes are the later option"},
-  {file = "object_dictionary.js", n = 1000, timed = true, why = "every property read and write scans the object's keys: decided, the key index waits for the speed work"},
 }
 
 function median(values)

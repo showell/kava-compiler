@@ -446,12 +446,12 @@ linear. Each probe under `checks/linear_time/` runs once at N and once at
 (`OCAMLRUNPARAM=v=0x400`), less the empty program's: they are the same on
 every run, so one pair decides, and a linear probe's grow 4.0 times (it
 fails past 5; quadratic is 16). Words miss a quadratic that only reads, a
-scan inside a builtin that allocates nothing a step, so the five probes
-whose hazard is such a scan (`timed`) are held by CPU time too, failing
-past 8 on the median of three rounds once one round is past it. A known
-cliff is quadratic by decision, and fails when every measure it is held
-by drops to linear; object_dictionary's key scan allocates nothing, so it
-is timed too.
+scan inside a builtin that allocates nothing a step, so the six probes
+whose hazard is such a scan (`timed`, object_dictionary's key lookup
+among them since P6's key index made it linear) are held by CPU time too,
+failing past 8 on the median of three rounds once one round is past it. A
+known cliff is quadratic by decision, and fails when every measure it is
+held by drops to linear.
 Planted when written: a text's length counted byte by byte (no
 allocation, words still 4.0) stopped `length_walk.js` at its 4N bound,
 naming it.
