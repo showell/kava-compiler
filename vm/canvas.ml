@@ -71,11 +71,10 @@ let at (given : float Rlist.t) (position : int) : float =
 let is_color_byte (byte : int) : bool =
 (((((U8.is_gte (byte) (97 (* 'a' *)))) && ((U8.is_lte (byte) (122 (* 'z' *)))))) || ((((((U8.is_gte (byte) (65 (* 'A' *)))) && ((U8.is_lte (byte) (90 (* 'Z' *)))))) || ((((((U8.is_gte (byte) (48 (* '0' *)))) && ((U8.is_lte (byte) (57 (* '9' *)))))) || ((((U8.is_eq (byte) (35 (* '#' *)))) || ((((U8.is_eq (byte) (40 (* '(' *)))) || ((((U8.is_eq (byte) (41 (* ')' *)))) || ((((U8.is_eq (byte) (44 (* ',' *)))) || ((((U8.is_eq (byte) (46 (* '.' *)))) || ((((U8.is_eq (byte) (37 (* '%' *)))) || ((U8.is_eq (byte) (32 (* ' ' *)))))))))))))))))))))
 
+(* A color's text: 1 to 64 bytes, each a color byte, read in place. *)
 let is_color_text (color : Rstr.t) : bool =
-begin
-let bytes = (Rstr.to_utf8 (color)) in
-(((not ((Rlist.is_empty (bytes))))) && ((((U64.is_lte ((Rlist.len (bytes))) (64))) && ((Rlist.all (bytes) (is_color_byte))))))
-end
+  let length = String.length color in
+  length > 0 && length <= 64 && String.for_all (fun byte -> is_color_byte (Char.code byte)) color
 
 let color_at (arguments : Builtin_arguments.t) ~position:(position) ~name:(name) : Rstr.t =
 (match (Builtin_arguments.at arguments position) with
