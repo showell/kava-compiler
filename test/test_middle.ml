@@ -1204,10 +1204,10 @@ let () =
      base at all (Ast.scope option); a catch clause's binding is its
      pattern with its scope, of the pattern's names. *)
   let bindings_outcome ?(plant = fun (tree : Ast.program) -> tree) text =
-    match Parser.unresolved_program text with
-    | Ok tree ->
+    match Parser.parsed_program text with
+    | Ok parsed ->
       (* The plant goes in before Resolve, whose tree is private. *)
-      (match Tree_invariants.check_bindings (Resolve.program (plant tree) Ast.Core) with _ -> "holds" | exception Tree_invariants.Broken why -> why)
+      (match Tree_invariants.check_bindings (Resolve.program { parsed with tree = plant parsed.tree } Ast.Core) with _ -> "holds" | exception Tree_invariants.Broken why -> why)
     | Error _ -> "no parse"
   in
   let text = "try {\n  f();\n} catch (e) {\n  g(e);\n}\n" in
@@ -1218,9 +1218,9 @@ let () =
     | _ -> invalid_arg "unscoped: no try first"
   in
   same_text "a catch clause whose scope lacks its binding's names breaks F7" (bindings_outcome ~plant:unscoped text) "F7: a catch clause at 3:3 has a scope that is not its binding's names";
-  (match Parser.unresolved_program "{\n  f();\n}\nswitch (x) {\n  case 1:\n    f();\n}\n" with
-   | Ok tree ->
-     let resolved = Resolve.program tree Ast.Core in
+  (match Parser.parsed_program "{\n  f();\n}\nswitch (x) {\n  case 1:\n    f();\n}\n" with
+   | Ok parsed ->
+     let resolved = Resolve.program parsed Ast.Core in
      check "a block and a switch that declare nothing have no scope, so no base, after Resolve"
        (match resolved.tree.statements with [ Block_statement { scope = None; _ }; Switch { scope = None; _ } ] -> true | _ -> false)
    | Error _ -> check "the unscoped block's program parses" false)
@@ -1386,6 +1386,88 @@ let () =
   let large = claim_seconds 8000 20 in
   let ratio = large /. Float.max 1e-6 small in
   check (Printf.sprintf "a claim's roots are found by a table: a root's time at 8000 roots over at 500, %.2f (bound 6, linear 1, quadratic 16)" ratio) (ratio <= 6.0)
+
+(* F8: the class table beside the tree. Each class's entry as one line:
+   its keyword's offset, its name and parent, its constructor's and maker's
+   numbers, its own methods (a static one marked), and its declarators'
+   count; every entry is held to the tree by Tree_invariants.check_classes. *)
+let class_table_outcome ?(plant = fun (table : Class_desugaring.class_table) -> table) text =
+  match Parser.parsed_program text with
+  | Error (fault : Lexer.fault) -> "fault: " ^ fault.why
+  | Ok parsed -> (
+    let classes = plant parsed.classes in
+    match Tree_invariants.check_classes parsed.tree classes with
+    | exception Tree_invariants.Broken why -> why
+    | _ ->
+      let method_text (own : Class_desugaring.class_method) = Printf.sprintf "%s%s %d" (if own.is_static then "static " else "") own.method_name own.method_number in
+      let entry_text (key, (entry : Class_desugaring.class_entry)) =
+        Printf.sprintf "%d %s<%s constructor %d maker %d [%s] %d declarators" key entry.class_name
+          (match entry.parent_name with Some parent -> parent | None -> "-")
+          entry.constructor_number entry.maker_number
+          (String.concat ", " (List.map method_text entry.own_methods))
+          (List.length entry.declarator_positions)
+      in
+      String.concat "; " (List.map entry_text (Class_desugaring.Offset_map.bindings classes)))
+
+let () =
+  let base = "class A {\n  constructor(x) {\n    this.x = x;\n  }\n  get() {\n    return this.x;\n  }\n}\n" in
+  same_text "inheritance: the child's entry names its parent"
+    (class_table_outcome (base ^ "class B extends A {\n  constructor(x) {\n    super(x);\n  }\n  more() {\n    return super.get();\n  }\n}\n"))
+    "0 A<- constructor 0 maker 2 [get 1] 3 declarators; 84 B<A constructor 3 maker 5 [more 4] 4 declarators";
+  same_text "near miss: a second class that extends nothing has no parent"
+    (class_table_outcome (base ^ "class B {\n  more() {\n    return 1;\n  }\n}\n"))
+    "0 A<- constructor 0 maker 2 [get 1] 3 declarators; 84 B<- constructor 4 maker 5 [more 3] 3 declarators";
+  same_text "static methods are marked static, after the instance methods"
+    (class_table_outcome "class A {\n  static make() {\n    return new A();\n  }\n  plain() {\n    return 1;\n  }\n}\n")
+    "0 A<- constructor 2 maker 3 [plain 1, static make 0] 4 declarators";
+  same_text "near miss: without `static`, both are instance methods"
+    (class_table_outcome "class A {\n  make() {\n    return new A();\n  }\n  plain() {\n    return 1;\n  }\n}\n")
+    "0 A<- constructor 2 maker 3 [make 0, plain 1] 3 declarators";
+  same_text "a class with no constructor: the default constructor's number"
+    (class_table_outcome "class A {\n  f() {\n    return 1;\n  }\n}\n")
+    "0 A<- constructor 1 maker 2 [f 0] 3 declarators";
+  same_text "near miss: a written constructor's number"
+    (class_table_outcome "class A {\n  constructor() {}\n  f() {\n    return 1;\n  }\n}\n")
+    "0 A<- constructor 0 maker 2 [f 1] 3 declarators";
+  same_text "a derived class with no constructor"
+    (class_table_outcome "class A {}\nclass B extends A {}\n")
+    "0 A<- constructor 0 maker 1 [] 3 declarators; 11 B<A constructor 2 maker 3 [] 4 declarators";
+  same_text "nested classes: in a function and in a method, each keyed at its keyword"
+    (class_table_outcome "function f() {\n  class A {}\n  return new A();\n}\nclass B {\n  m() {\n    class C {}\n    return new C();\n  }\n}\n")
+    "17 A<- constructor 0 maker 1 [] 3 declarators; 48 B<- constructor 6 maker 7 [m 5] 3 declarators; 70 C<- constructor 3 maker 4 [] 3 declarators";
+  same_text "near miss: the same classes at the top level"
+    (class_table_outcome "class A {}\nclass B {\n  m() {\n    return 1;\n  }\n}\nclass C {}\n")
+    "0 A<- constructor 0 maker 1 [] 3 declarators; 11 B<- constructor 3 maker 4 [m 2] 3 declarators; 49 C<- constructor 5 maker 6 [] 3 declarators";
+  same_text "a class expression is refused, so no table"
+    (class_table_outcome "const A = class {};\n")
+    "fault: unsupported: class expressions";
+  same_text "near miss: a class declaration has its entry"
+    (class_table_outcome "class A {}\n")
+    "0 A<- constructor 0 maker 1 [] 3 declarators";
+  same_text "no class: an empty table, which holds" (class_table_outcome "const a = 1;\n") "";
+  (* The invariant beside its plants. *)
+  let renamed table = Class_desugaring.Offset_map.map (fun (entry : Class_desugaring.class_entry) -> { entry with class_name = "Z" }) table in
+  same_text "a planted entry with the wrong name breaks F8" (class_table_outcome ~plant:renamed "class A {}\n") "F8: the class at 1:1 (byte 0)'s entry is named `Z`, not its maker's name";
+  let dropped table = Class_desugaring.Offset_map.remove 0 table in
+  same_text "a class with no entry breaks F8" (class_table_outcome ~plant:dropped "class A {}\n") "F8: the class at 1:1 (byte 0) has no class table entry";
+  let extra table = Class_desugaring.Offset_map.add 99 (Class_desugaring.Offset_map.find 0 table) table in
+  same_text "an entry with no class breaks F8" (class_table_outcome ~plant:extra "class A {}\n") "F8: the entry for `A` at byte 99 is no class in the tree";
+  let static_flipped table =
+    Class_desugaring.Offset_map.map
+      (fun (entry : Class_desugaring.class_entry) -> { entry with own_methods = List.map (fun (own : Class_desugaring.class_method) -> { own with is_static = not own.is_static }) entry.own_methods })
+      table
+  in
+  same_text "a method marked static that is not breaks F8" (class_table_outcome ~plant:static_flipped "class A {\n  f() {\n    return 1;\n  }\n}\n") "F8: the class at 1:1 (byte 0)'s static `f` (function 0) names no Ordinary function of its declarators";
+  let orphaned table = Class_desugaring.Offset_map.map (fun (entry : Class_desugaring.class_entry) -> { entry with parent_name = None }) table in
+  same_text "a child planted with no parent breaks F8" (class_table_outcome ~plant:orphaned "class A {}\nclass B extends A {}\n") "F8: the class at 2:1 (byte 11)'s entry names a parent its instances' lineage does not";
+  (* The middle reads the table, not `#construct C`: a derived class's
+     constructor's default names its class. *)
+  same_text "a derived class's constructor's parameter's default names its class"
+    (found_of_outcome "class A {}\nclass B extends A {\n  constructor(a = 1) {\n    super();\n    this.a = a;\n  }\n}\nconsole.log(new B(2).a);\n")
+    "defaults 3:15 defaults: class `B`'s constructor's parameter `a` has a default value, but a function takes exactly the parameters it declares: drop the default and pass the value at the call";
+  same_text "near miss: a method's parameter's default names the method"
+    (found_of_outcome "class A {}\nclass B extends A {\n  m(a = 1) {\n    return a;\n  }\n}\nconsole.log(new B().m(2));\n")
+    "defaults 3:5 defaults: `m`'s parameter `a` has a default value, but a function takes exactly the parameters it declares: drop the default and pass the value at the call"
 
 let () =
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;

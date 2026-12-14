@@ -50,10 +50,45 @@ type class_refusal =
   | Assigns_static
   | Instanceof_other
 
-(* A class desugared: the class as the parser goes on to know it, the
-   declarators that replace it, and the function number after those its
-   new functions took (a default constructor's and the maker's). *)
-type class_desugared = { parsed_class : parsed_class; declarators : Ast.declarator list; next_number : Ast.function_number }
+(* The class table (docs/MIDDLE_TYPES.md, F8): what the desugaring knows
+   of each class, handed on beside the tree, so no later pass decodes a
+   desugared name. A method the class writes itself: its name, its
+   function's number, and whether it is static. *)
+type class_method = { method_name : string; method_number : Ast.function_number; is_static : bool }
+
+(* A class's entry: its name, its parent's, its own methods (the instance
+   methods in written order, then the static ones), its constructor's
+   function number (the written one, or the default's), its maker's (the
+   function named for the class, which makes an instance), and the
+   positions of the declarators that replace it, in order, each Desugared
+   at the class keyword. *)
+type class_entry = {
+  class_name : string;
+  parent_name : string option;
+  own_methods : class_method list;
+  constructor_number : Ast.function_number;
+  maker_number : Ast.function_number;
+  declarator_positions : Lexer.source_position list;
+}
+
+module Offset_map : Map.S with type key = int
+
+(* Every class of a program, by its `class` keyword's Written offset (C1). *)
+type class_table = class_entry Offset_map.t
+
+(* The table of a program with no class. *)
+val empty_class_table : class_table
+
+(* The table with one more class, whose keyword is at the position given;
+   a Desugared keyword, or a second class at one offset, is refused
+   (Invalid_argument: a broken invariant). *)
+val class_added : class_table -> keyword:Lexer.source_position -> class_entry -> class_table
+
+(* A class desugared: the class as the parser goes on to know it, its
+   class table entry, the declarators that replace it, and the function
+   number after those its new functions took (a default constructor's and
+   the maker's). *)
+type class_desugared = { parsed_class : parsed_class; entry : class_entry; declarators : Ast.declarator list; next_number : Ast.function_number }
 
 (* The constructor's desugared name for a class's name. *)
 val constructor_name : string -> string

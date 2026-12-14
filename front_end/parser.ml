@@ -7,7 +7,7 @@
    value and the state after it, as a pair.
 
    Faults: a parse that fails raises [Fault] where it fails, and the one
-   entry, [unresolved_program], catches it and returns the fault as its
+   entry, [parsed_program], catches it and returns the fault as its
    result. Nothing outside this module sees the exception: parser.mli does
    not export it, and no other module raises or catches it. The modules the
    parser calls (ParserBasics, ScopeLayout) return their faults as results,
@@ -342,7 +342,11 @@ and class_declaration parser : Ast.statement * state =
      a later class quietly replacing the first. *)
   if String_map.mem name after_body.classes then invalid_arg "Parser.class_declaration: a class name parsed twice, which declared_class_names refuses first";
   let after =
-    { after_body with functions = after_body.functions + desugared_functions; next_number = desugared.next_number; classes = String_map.add name desugared.parsed_class after_body.classes }
+    { after_body with
+      functions = after_body.functions + desugared_functions;
+      next_number = desugared.next_number;
+      classes = String_map.add name desugared.parsed_class after_body.classes;
+      class_table = Class_desugaring.class_added after_body.class_table ~keyword:site desugared.entry }
   in
   (Ast.Declare (Ast.Let, desugared.declarators), after)
 
@@ -1129,18 +1133,25 @@ and catch_clause parser : Ast.catch_clause * state =
     in
     (clause, after)
 
-(* The program: statements to the end, scoped as a block's. *)
-let program parser : Ast.program =
+(* A parsed program: its tree, and beside it the class table (F8). *)
+type parsed_program = { tree : Ast.program; classes : Class_desugaring.class_table }
+
+(* The program: statements to the end, scoped as a block's, and the class
+   table its classes filled. *)
+let program parser : parsed_program =
   (* The end closes the program, so its refusal is never made. *)
   let statements, ended = statements_until parser ~closes:is_end ~unended:"a program that never ends" in
   let names = or_fault (Scope_layout.scope_names [] statements) in
-  { statements = statements; scope = Some (Ast.parsed_scope names); captures = capture_since ended 0 }
+  { tree = { statements = statements; scope = Some (Ast.parsed_scope names); captures = capture_since ended 0 }; classes = ended.class_table }
 
-(* The text's tree before ScopeLayout's slots are resolved, or the first
-   fault: the lexer's, a class named twice, or the parser's. The one place
-   [Fault] is caught. *)
-let unresolved_program text : (Ast.program, Lexer.fault) result =
+(* The text's tree before ScopeLayout's slots are resolved, with its class
+   table, or the first fault: the lexer's, a class named twice, or the
+   parser's. The one place [Fault] is caught. *)
+let parsed_program text : (parsed_program, Lexer.fault) result =
   let* tokens = Lexer.tokens text in
   let* class_names = Class_desugaring.declared_class_names tokens in
-  match program (start tokens ~class_names) with tree -> Ok tree | exception Fault fault -> Error fault
+  match program (start tokens ~class_names) with parsed -> Ok parsed | exception Fault fault -> Error fault
+
+(* The tree alone, for the readers that need no class table. *)
+let unresolved_program text : (Ast.program, Lexer.fault) result = Result.map (fun (parsed : parsed_program) -> parsed.tree) (parsed_program text)
 

@@ -142,7 +142,16 @@ with a minted base (a node that opens none has no base, by its type)
 (planted: scopes' ranges made to overlap by one failed it, a binding
 shared by two places; a captured name given the innermost scope's base
 failed it, a use's binding not its place's; both at
-benchmark_kava_programs/city.kava.ExpectsAsCode.js).
+benchmark_kava_programs/city.kava.ExpectsAsCode.js). F8: the class table
+the parser hands on beside the tree has exactly one entry per class in the
+tree (a declaration holding a maker), keyed at its keyword; its name,
+maker, declarator positions (Desugared, at the keyword), constructor,
+own methods (instance ones in a methods table, static ones as
+declarators) and parent (its instances' lineage) all agree with the tree
+(planted: every entry's constructor number set to its maker's failed it at
+extra/class-method-name-missing-near-miss.js; test/test_middle.ml plants
+a wrong name, a dropped entry, an extra entry, a flipped static and a lost
+parent).
 
 Then **the cut fuzz** (`checks/fuzz_cuts.exe`): each input is cut short
 at the start of every 101st token (gates.shale's `CUT_EVERY`), or of its

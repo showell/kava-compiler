@@ -89,7 +89,43 @@ let static_name class_name key = class_name ^ "." ^ key
 (* Whether [name] is a static method's ([static_name]'s). *)
 let is_static_name name : bool = String.contains name '.'
 
-type class_desugared = { parsed_class : parsed_class; declarators : Ast.declarator list; next_number : Ast.function_number }
+(* The class table (docs/MIDDLE_TYPES.md, F8): what the desugaring knows
+   of each class, handed on beside the tree, so no later pass decodes a
+   desugared name. A method the class writes itself: its name, its
+   function's number, and whether it is static. *)
+type class_method = { method_name : string; method_number : Ast.function_number; is_static : bool }
+
+(* A class's entry: its name, its parent's, its own methods (the instance
+   methods in written order, then the static ones), its constructor's
+   function number (the written one, or the default's), its maker's (the
+   function named for the class, which makes an instance), and the
+   positions of the declarators that replace it, in order, each Desugared
+   at the class keyword. *)
+type class_entry = {
+  class_name : string;
+  parent_name : string option;
+  own_methods : class_method list;
+  constructor_number : Ast.function_number;
+  maker_number : Ast.function_number;
+  declarator_positions : Lexer.source_position list;
+}
+
+module Offset_map = Map.Make (Int)
+
+(* Every class of a program, by its `class` keyword's Written offset (C1). *)
+type class_table = class_entry Offset_map.t
+
+let empty_class_table : class_table = Offset_map.empty
+
+(* [table] with [entry], the class whose keyword is at [keyword]. A keyword
+   is Written and holds one class, so a Desugared one or a second entry at
+   one offset is a broken invariant. *)
+let class_added (table : class_table) ~(keyword : Lexer.source_position) (entry : class_entry) : class_table =
+  if keyword.origin <> Written then invalid_arg "Class_desugaring.class_added: a class keyword's position is Written";
+  if Offset_map.mem keyword.offset table then invalid_arg "Class_desugaring.class_added: two classes at one keyword offset";
+  Offset_map.add keyword.offset entry table
+
+type class_desugared = { parsed_class : parsed_class; entry : class_entry; declarators : Ast.declarator list; next_number : Ast.function_number }
 
 let class_refusal refusal =
   match refusal with
@@ -291,7 +327,18 @@ let class_desugared ~name ~(parent : parent) ~(body : class_body) ~position ~(sp
       (Long_lists.map fst body.methods)
   in
   let functions = [ declared (methods_name name) methods_table; declared (constructor_name name) (Function construct); declared name (Function maker) ] in
+  let declarators = Long_lists.append extends (Long_lists.append functions (Long_lists.append statics inherited_statics)) in
+  let own_method ~is_static ((method_name, definition) : string * Ast.function_definition) = { method_name; method_number = definition.number; is_static } in
+  let entry =
+    { class_name = name;
+      parent_name = (match parent with Extends parent_class -> Some parent_class.name | Base -> None);
+      own_methods = Long_lists.append (Long_lists.map (own_method ~is_static:false) body.methods) (Long_lists.map (own_method ~is_static:true) body.statics);
+      constructor_number = construct.number;
+      maker_number;
+      declarator_positions = Long_lists.map (fun (declarator : Ast.declarator) -> declarator.position) declarators }
+  in
   { parsed_class = { name; lineage; methods; statics = Long_lists.append static_names kept_statics };
-    declarators = Long_lists.append extends (Long_lists.append functions (Long_lists.append statics inherited_statics));
+    entry;
+    declarators;
     next_number = maker_number + 1 }
 

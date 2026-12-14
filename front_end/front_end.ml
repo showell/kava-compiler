@@ -3,4 +3,4 @@
    slot; this module only composes them. *)
 
 let resolved_program text (library : Ast.library) : (Resolve.resolved_program, Lexer.fault) result =
-  Result.map (fun unresolved -> Resolve.program unresolved library) (Parser.unresolved_program text)
+  Result.map (fun parsed -> Resolve.program parsed library) (Parser.parsed_program text)

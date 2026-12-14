@@ -26,7 +26,8 @@ type receiver = Outside_class_members | Constructing of Class_desugaring.class_c
    when none does. [functions] counts functions as the Roc does, for
    captures; [next_number] is the number the next finished function takes,
    one per function in the tree (docs/MIDDLE_TYPES.md, F2). [class_names] holds every class the program declares
-   (read before the parse); [classes], each class parsed so far, by name.
+   (read before the parse); [classes], each class parsed so far, by name;
+   [class_table], the same classes' entries, by keyword offset (F8).
    [depth] counts the statements and expressions the parse is inside
    (Parser's nested), which [nesting_limit] bounds. *)
 type state = {
@@ -38,6 +39,7 @@ type state = {
   enclosing : enclosure list;
   class_names : String_set.t;
   classes : Class_desugaring.parsed_class String_map.t;
+  class_table : Class_desugaring.class_table;
   receiver : receiver;
   depth : int;
 }
@@ -76,7 +78,7 @@ let start (tokens : Lexer.token list) ~(class_names : string list) : state =
   let tokens = Array.of_list tokens in
   let count = Array.length tokens in
   if count > 0 && tokens.(count - 1).kind = End then
-    { tokens; close_indices = bracket_close_indices tokens; token_index = 0; functions = 0; next_number = 0; enclosing = []; class_names = String_set.of_list class_names; classes = String_map.empty; receiver = Outside_class_members; depth = 0 }
+    { tokens; close_indices = bracket_close_indices tokens; token_index = 0; functions = 0; next_number = 0; enclosing = []; class_names = String_set.of_list class_names; classes = String_map.empty; class_table = Class_desugaring.empty_class_table; receiver = Outside_class_members; depth = 0 }
   else invalid_arg "Parser_basics.start: the tokens must end with End"
 
 (* Whether [name] is a class's name, declared anywhere in the program. *)

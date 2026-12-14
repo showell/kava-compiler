@@ -80,15 +80,16 @@ let is_literal_default (default : Ast.expression option) : bool =
    substitutions. *)
 let constant_key (key : Ast.expression) : string option = match key with Text named | Template ([ named ], [], _) -> Some named | _ -> None
 
-(* The class a declarator's name constructs, `#construct C`'s C. *)
-let constructed_name (pattern : Ast.pattern) =
-  let prefix = Class_desugaring.constructor_name "" in
-  match pattern with
-  | Leaf (To_name (name, _, _)) when String.starts_with ~prefix name -> Some (String.sub name (String.length prefix) (String.length name - String.length prefix))
-  | _ -> None
+(* Each class's name by its constructor's function number, from the class
+   table (F8), built once. *)
+let class_names_by_constructor (classes : Class_desugaring.class_table) : (Ast.function_number, string) Hashtbl.t =
+  let named = Hashtbl.create (max 1 (Class_desugaring.Offset_map.cardinal classes)) in
+  Class_desugaring.Offset_map.iter (fun _ (entry : Class_desugaring.class_entry) -> Hashtbl.replace named entry.constructor_number entry.class_name) classes;
+  named
 
 let facts (resolved : Resolve.resolved_program) =
   let count = resolved.binding_count in
+  let constructed_classes = class_names_by_constructor resolved.classes in
   let start : position = { line = 1; column = 1; offset = 0; origin = Written } in
   let st =
     { origins = Array.make count None; writes = Array.make count []; defaults = []; math_uses = []; builtin_calls = []; member_writes = []; search_names = [];
@@ -317,14 +318,18 @@ let facts (resolved : Resolve.resolved_program) =
                 Action
                   (fun () ->
                     st.pattern_position <- declarator.position;
-                    (* A class's constructor, `#construct C = function ...`:
-                       its own parameters' defaults are named for the class,
-                       and no function's written inside it (the Roc names
-                       every unnamed default met in the declarator,
-                       KavaBindings.constructor_named, a callback's too). *)
+                    (* A class's constructor, the function the class table
+                       names by its number: its own parameters' defaults are
+                       named for the class, and no function's written inside
+                       it (the Roc names every unnamed default met in the
+                       declarator, KavaBindings.constructor_named, a
+                       callback's too). *)
                     let value_walked value =
-                      match (constructed_name declarator.pattern, value) with
-                      | Some class_name, Ast.Function definition -> Action (fun () -> function_walk ~name:definition.name ~constructed:class_name definition)
+                      match value with
+                      | Ast.Function definition -> (
+                        match Hashtbl.find_opt constructed_classes definition.number with
+                        | Some class_name -> Action (fun () -> function_walk ~name:definition.name ~constructed:class_name definition)
+                        | None -> Expression value)
                       | _ -> Expression value
                     in
                     let bound =

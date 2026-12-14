@@ -20,8 +20,8 @@ type receiver = Outside_class_members | Constructing of Class_desugaring.class_c
 (* The parser's state (parser_basics.ml says each field): the tokens, the
    bracket table, the current token's index, the function count (which
    sets captures, counting as the Roc does), the next function number, the
-   enclosures, every class's name, the classes parsed so far, the
-   receiver, and the nesting depth. *)
+   enclosures, every class's name, the classes parsed so far, their class
+   table entries (F8), the receiver, and the nesting depth. *)
 type state = {
   tokens : Lexer.token array;
   close_indices : int array;
@@ -31,6 +31,7 @@ type state = {
   enclosing : enclosure list;
   class_names : String_set.t;
   classes : Class_desugaring.parsed_class String_map.t;
+  class_table : Class_desugaring.class_table;
   receiver : receiver;
   depth : int;
 }

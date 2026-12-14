@@ -17,10 +17,11 @@
    - C1, operation keys: as check_operation_keys below says.
    - F6, node spans: as check_spans below says.
    - F7, binding ids: as check_bindings below says.
+   - F8, the class table: as check_classes below says.
 
    It prints one line, `tree invariants: <inputs> inputs (<faults> parse
    faults), <functions> functions, <operators> operators, <positions>
-   positions, <keys> operation keys, <spans> spans, <bindings> bindings hold`, or the first input that breaks a
+   positions, <keys> operation keys, <spans> spans, <bindings> bindings, <classes> classes hold`, or the first input that breaks a
    rule, with the rule, and exits 1. *)
 
 let read path = In_channel.with_open_bin path In_channel.input_all
@@ -44,6 +45,8 @@ type visitor = {
   on_parameter : Ast.parameter_name -> unit;
   (* Every pattern, before its parts. *)
   on_pattern : Ast.pattern -> unit;
+  (* Every statement, before its parts. *)
+  on_statement : Ast.statement -> unit;
 }
 
 (* A visit's work, as steps: each does its node's own callbacks and gives
@@ -131,6 +134,7 @@ and function_shape : 'name. visitor -> 'name Ast.function_shape -> step =
 and statement v (s : Ast.statement) =
   Work
     (fun () ->
+      v.on_statement s;
       let each = expression v in
       match s with
       | Expression e | Return e -> [ each e ]
@@ -191,7 +195,7 @@ let check_operator_positions (tokens : Lexer.token list) (tree : Ast.program) =
     | Update { step; operator_position; _ } -> expect "an Update" operator_position (match step with Increment -> "++" | Decrement -> "--")
     | _ -> ()
   in
-  block { on_expression; on_function_start = (fun () -> ()); on_function = (fun _ -> ()); on_position = (fun _ _ -> ()); on_parameter = ignore; on_pattern = ignore } tree;
+  block { on_expression; on_function_start = (fun () -> ()); on_function = (fun _ -> ()); on_position = (fun _ _ -> ()); on_parameter = ignore; on_pattern = ignore; on_statement = ignore } tree;
   !checked
 
 (* C1's operation kinds (docs/MIDDLE_TYPES.md, "The keys"), this check's own. *)
@@ -245,7 +249,7 @@ let check_operation_keys (tree : Ast.program) =
     | Array_pattern (_, Some (Leaf (To_name (_, _, position)))) | Object_pattern (_, Some (Leaf (To_name (_, _, position)))) -> key Rest_copy position
     | _ -> ()
   in
-  block { on_expression; on_function_start = (fun () -> ()); on_function = (fun _ -> ()); on_position = (fun _ _ -> ()); on_parameter = ignore; on_pattern } tree;
+  block { on_expression; on_function_start = (fun () -> ()); on_function = (fun _ -> ()); on_position = (fun _ _ -> ()); on_parameter = ignore; on_pattern; on_statement = ignore } tree;
   List.iter
     (fun (operation, (position : Lexer.source_position)) ->
       if Hashtbl.mem keys (operation, position.offset) then
@@ -269,7 +273,7 @@ let check_function_numbers (tree : Ast.program) =
       open_functions := (match outer with enclosing :: rest -> (Long_lists.append (n :: inner) enclosing) :: rest | [] -> [])
     | [] -> broken "F2: a function ended that never began"
   in
-  block { on_expression = (fun _ -> ()); on_function_start; on_function; on_position = (fun _ _ -> ()); on_parameter = ignore; on_pattern = ignore } tree;
+  block { on_expression = (fun _ -> ()); on_function_start; on_function; on_position = (fun _ _ -> ()); on_parameter = ignore; on_pattern = ignore; on_statement = ignore } tree;
   let sorted = List.sort compare !numbers in
   List.iteri (fun expected n -> if n <> expected then broken "F2: the function numbers, sorted, hold %d where %d belongs (%d functions)" n expected (List.length sorted)) sorted;
   List.length sorted
@@ -306,7 +310,7 @@ let check_origins (tokens : Lexer.token list) (tree : Ast.program) =
       | Some (Lexer.Name found) when found = parameter.name -> ()
       | _ -> broken "F1: parameter %S's position %d:%d holds no `%s` token" parameter.name parameter.position.line parameter.position.column parameter.name
   in
-  block { on_expression = (fun _ -> ()); on_function_start = (fun () -> ()); on_function = (fun _ -> ()); on_position; on_parameter; on_pattern = ignore } tree;
+  block { on_expression = (fun _ -> ()); on_function_start = (fun () -> ()); on_function = (fun _ -> ()); on_position; on_parameter; on_pattern = ignore; on_statement = ignore } tree;
   !checked
 
 (* A run of tokens by their indexes, both ends counted. *)
@@ -909,7 +913,7 @@ let check_spans (tokens : Lexer.token list) (tree : Ast.program) =
     | Member { key; position; span; _ } | Optional_member { key; position; span; _ } -> check "a Member" position span (named key)
     | _ -> ()
   in
-  block { on_expression; on_function_start = (fun () -> ()); on_function = (fun _ -> ()); on_position = (fun _ _ -> ()); on_parameter = ignore; on_pattern = ignore } tree;
+  block { on_expression; on_function_start = (fun () -> ()); on_function = (fun _ -> ()); on_position = (fun _ _ -> ()); on_parameter = ignore; on_pattern = ignore; on_statement = ignore } tree;
   (* No two cross: by start, the longer first, each must lie inside the
      innermost span still open at its start. The open spans are a stack,
      each inside the one below, so the closed ones leave from its top. *)
@@ -1093,3 +1097,93 @@ let check_bindings (resolved : Resolve.resolved_program) =
   run [ block [] resolved.tree ];
   Hashtbl.length place_of_binding
 
+(* F8: the class table beside the tree. A class in the tree is a
+   declaration holding a maker (a Function of form Makes_instances); its
+   key is the maker's position's offset, the class keyword's. Every class
+   has exactly one entry there, and every entry belongs to a class. The
+   entry's name is the maker's; its maker number is the maker's; its
+   declarator positions are the declaration's, in order, each Desugared
+   at the key; its constructor number names a declarator's Ordinary
+   function taking `this` first; each own instance method names a Method
+   function taking `this` first, at its name's key in a methods table the
+   declaration holds; each static names a declarator's Ordinary function
+   not taking `this`; and its parent is the second class of the lineage
+   the maker's instance is made with, an entry keyed before it. Gives the
+   classes held. *)
+let check_classes (tree : Ast.program) (classes : Class_desugaring.class_table) =
+  let met = Hashtbl.create 16 in
+  let key_of_class_name = Hashtbl.create 16 in
+  Class_desugaring.Offset_map.iter (fun key (entry : Class_desugaring.class_entry) -> Hashtbl.replace key_of_class_name entry.class_name key) classes;
+  let takes_this (f : Ast.function_definition) : bool = match f.parameters.names with first :: _ -> first.name = "this" | [] -> false in
+  let class_met (maker : Ast.function_definition) (declarators : Ast.declarator list) =
+    let key = maker.position.offset in
+    let where = Printf.sprintf "the class at %d:%d (byte %d)" maker.position.line maker.position.column key in
+    if Hashtbl.mem met key then broken "F8: two classes in the tree at byte %d" key;
+    Hashtbl.replace met key ();
+    let entry : Class_desugaring.class_entry =
+      match Class_desugaring.Offset_map.find_opt key classes with Some entry -> entry | None -> broken "F8: %s has no class table entry" where
+    in
+    (match maker.name with
+     | Some name when name = entry.class_name -> ()
+     | _ -> broken "F8: %s's entry is named `%s`, not its maker's name" where entry.class_name);
+    if maker.number <> entry.maker_number then broken "F8: %s's entry gives maker %d, but its maker is function %d" where entry.maker_number maker.number;
+    let positions = Long_lists.map (fun (declarator : Ast.declarator) -> declarator.position) declarators in
+    if positions <> entry.declarator_positions then broken "F8: %s's entry holds %d declarator positions, not its %d declarators'" where (List.length entry.declarator_positions) (List.length positions);
+    List.iter
+      (fun (position : Lexer.source_position) ->
+        if position.origin <> Desugared || position.offset <> key then broken "F8: %s has a declarator position at %d:%d that is not Desugared at its keyword" where position.line position.column)
+      entry.declarator_positions;
+    (* The declarators' functions by number, and the methods tables'
+       functions by (key, number). *)
+    let declared_functions = Hashtbl.create 8 and table_methods = Hashtbl.create 8 in
+    List.iter
+      (fun (declarator : Ast.declarator) ->
+        match declarator.init with
+        | Some (Function f) -> Hashtbl.replace declared_functions f.number f
+        | Some (Object_lit parts) ->
+          List.iter (fun (part : Ast.object_part) -> match part with Field { key; value = Function f } -> Hashtbl.replace table_methods (key, f.number) f | _ -> ()) parts
+        | _ -> ())
+      declarators;
+    let declared_numbered number = Hashtbl.find_opt declared_functions number in
+    (match declared_numbered entry.constructor_number with
+     | Some f when f.form = Ordinary && takes_this f -> ()
+     | _ -> broken "F8: %s's constructor number %d names no Ordinary function of its declarators taking `this`" where entry.constructor_number);
+    List.iter
+      (fun (own : Class_desugaring.class_method) ->
+        if own.is_static then
+          match declared_numbered own.method_number with
+          | Some f when f.form = Ordinary && not (takes_this f) -> ()
+          | _ -> broken "F8: %s's static `%s` (function %d) names no Ordinary function of its declarators" where own.method_name own.method_number
+        else
+          match Hashtbl.find_opt table_methods (own.method_name, own.method_number) with
+          | Some f when f.form = Method && takes_this f -> ()
+          | _ -> broken "F8: %s's method `%s` (function %d) names no Method of its methods table" where own.method_name own.method_number)
+      entry.own_methods;
+    let lineage =
+      match maker.statements with
+      | Declare (_, [ { init = Some (Instance (lineage, _)); _ } ]) :: _ -> lineage
+      | _ -> broken "F8: %s's maker makes no instance first" where
+    in
+    let parent_in_lineage = match lineage with _ :: parent :: _ -> Some parent | _ -> None in
+    if parent_in_lineage <> entry.parent_name then broken "F8: %s's entry names a parent its instances' lineage does not" where;
+    match entry.parent_name with
+    | None -> ()
+    | Some parent ->
+      let keyed_before = match Hashtbl.find_opt key_of_class_name parent with Some parent_key -> parent_key < key | None -> false in
+      if not keyed_before then broken "F8: %s's parent `%s` has no entry before it" where parent
+  in
+  let on_statement (s : Ast.statement) =
+    match s with
+    | Declare (_, declarators) -> (
+      let makers =
+        List.filter_map (fun (declarator : Ast.declarator) -> match declarator.init with Some (Function f) when f.form = Makes_instances -> Some f | _ -> None) declarators
+      in
+      match makers with
+      | [] -> ()
+      | [ maker ] -> class_met maker declarators
+      | _ -> broken "F8: one declaration holds %d makers" (List.length makers))
+    | _ -> ()
+  in
+  block { on_expression = (fun _ -> ()); on_function_start = (fun () -> ()); on_function = (fun _ -> ()); on_position = (fun _ _ -> ()); on_parameter = ignore; on_pattern = ignore; on_statement } tree;
+  Class_desugaring.Offset_map.iter (fun key (entry : Class_desugaring.class_entry) -> if not (Hashtbl.mem met key) then broken "F8: the entry for `%s` at byte %d is no class in the tree" entry.class_name key) classes;
+  Hashtbl.length met

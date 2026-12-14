@@ -4,7 +4,7 @@ This doc holds the design of what kava's middle gives a backend: the
 OCaml types of `Kava_program.read`'s result, the front-end changes they
 need, and the rules that decide each field. The middle is written by hand,
 types first (docs/MIDDLE.md); this is the types. Of its code, F1, F2, F3,
-F5, F6 and F7 are written.
+F5, F6, F7 and F8 are written.
 
 Every citation of a `.roc` file is at roc-js-interpreter 6f8c457c (under
 `kava/roc/`, or `js/roc/`, `x86/roc/` and `wasm/roc/` where named); every
@@ -41,7 +41,7 @@ proved and a later layer reads, and both are named.
 | F5 offsets | FROZEN; written (the middle-5-6 lane), with Lexer.spanned_tokens and Tokens' own start array dropped | `offset` on positions |
 | F6 spans | FROZEN; written: the token's end, and the nodes' `Ast.span` (the middle-5-6 lane) | `end_offset` on `Lexer.token`; the trap-wrapping nodes take start and end offsets from their first and last tokens |
 | F7 binding ids | FROZEN; written: front_end/binding.ml, Resolve's bases and slots, `Resolve.resolved_program.binding_count` (the middle-5-6 lane) | Resolve gives each local slot a `binding : Binding.t`, and each scope-opening node its `base`; a declaration's binding is `Binding.nth base index`. Ids are unique per program and below its count, with gaps where a scope lists a name twice. Internal to the middle (C1) |
-| F8 class table | FROZEN; not written | Class_desugaring hands on, beside the tree, each class by its keyword's Written offset: its name, parent, methods (name, function number, static), constructor's number and its declarators' Desugared positions. The middle never decodes a `#` name |
+| F8 class table | FROZEN; written: Class_desugaring.class_table (each `class_entry` also holds the maker's number), filled by the parser, carried as `Parser.parsed_program.classes` and `Resolve.resolved_program.classes`, held by Tree_invariants.check_classes | Class_desugaring hands on, beside the tree, each class by its keyword's Written offset: its name, parent, methods (name, function number, static), constructor's number and its declarators' Desugared positions. The middle never decodes a `#` name |
 
 **Decided questions:**
 
