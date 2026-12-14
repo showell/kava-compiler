@@ -55,10 +55,12 @@ type math_use = { position : position; reading : math_reading }
 
 (* A spelling that reaches past the builtins' rules, which kava refuses
    until a program proves a need for it: a member key `__proto__` (an
-   object's prototype), the name `globalThis` (every builtin by another
-   name), and the global `Object`'s `assign` (properties written by a
-   call). *)
-type reflective = Prototype_key | Global_object | Object_assign
+   object's prototype); the names `globalThis` (every builtin by another
+   name), `Reflect` (properties by a call) and `Function` (functions made
+   from text); and a member of the global `Object` its allow-list
+   (Builtin_table.object_members) doesn't hold, `assign` (properties
+   written by a call) or any other, by its name. *)
+type reflective = Prototype_key | Global_object | Reflect_object | Function_maker | Object_assign | Object_member of string
 
 type reflective_use = { position : position; reached : reflective }
 

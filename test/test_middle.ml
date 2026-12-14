@@ -1271,7 +1271,49 @@ let () =
       ("`globalThis` declared as a local", "function f() {\n  const globalThis = 1;\n  return globalThis;\n}\nf();\n", "builtins 2:9 " ^ global);
       ("`globalThis` as a parameter", "function f(globalThis) {\n  return 1;\n}\nf(1);\n", "builtins 1:12 " ^ global);
       ("near miss: a local named `globalThat`", "const globalThat = 1;\nconsole.log(globalThat);\n", "found");
-      ("near miss: a property named `globalThis`", "const o = { globalThis: 1 };\nconsole.log(o.globalThis);\n", "found") ]
+      ("near miss: a property named `globalThis`", "const o = { globalThis: 1 };\nconsole.log(o.globalThis);\n", "found");
+      (* A method's name is a property key, no binding; a declared
+         function's and a named function expression's are bindings. *)
+      ("near miss: an object's method named `globalThis`", "const o = { globalThis() { return 1; } };\nconsole.log(o.globalThis());\n", "found");
+      ("near miss: a class's method named `globalThis`", "class C {\n  globalThis() {\n    return 1;\n  }\n}\nconsole.log(new C().globalThis());\n", "found");
+      ("a function declared as `globalThis`", "function globalThis() {\n  return 1;\n}\n", "builtins 1:1 " ^ global);
+      ("a function expression named `globalThis`", "const f = function globalThis() {\n  return 1;\n};\n", "builtins 1:11 " ^ global);
+      (* A template with no substitutions is a constant key. *)
+      ("`__proto__` read by a template key", "const o = {};\nconsole.log(o[`__proto__`]);\n", "builtins 2:14 " ^ proto);
+      ("`__proto__` written by a template key", "const o = {};\no[`__proto__`] = 1;\n", "builtins 2:1 " ^ proto);
+      ("`Object.assign` by a template key", "Object[`assign`]({}, {});\n", "builtins 1:7 " ^ assign);
+      (* A destructuring of the global `Object` reads each key it names. *)
+      ("`assign` destructured from `Object`", "const { assign } = Object;\n", "builtins 1:9 " ^ assign);
+      ("`assign` destructured from `Object` and renamed", "const { assign: a } = Object;\n", "builtins 1:17 " ^ assign);
+      ("near miss: `keys` destructured from `Object`", "const { keys } = Object;\nconsole.log(keys({ a: 1 }));\n", "found");
+      ("near miss: `assign` destructured from an object of the program's", "const { assign } = { assign: 1 };\nconsole.log(assign);\n", "found") ];
+  (* The global `Object`'s allow-list: its members the builtin table holds,
+     and no other; `Reflect` and `Function` are refused as names. *)
+  let not_member name = Printf.sprintf "builtins: `Object.%s` isn't one of kava's `Object` members, which are `keys`, `values` and `entries`: anything else reaches past the rules that hold the builtins" name in
+  let reflect = "builtins: `Reflect` reaches every object's properties by a call, past the rules that hold each one: read and write each property by name" in
+  let maker = "builtins: `Function` makes functions from text, past every rule: write the function out" in
+  same_text "`Object`'s allow-list is the table's" (String.concat " " Builtin_table.object_members) "keys values entries";
+  check "an `Object` member takes the object it reads" (Builtin_table.signature (Of_object "keys") = Some [ Passed ] && Builtin_table.signature (Of_object "assign") = None);
+  List.iter
+    (fun (said, text, expected) -> same_text said (found_of_outcome text) expected)
+    [ ("`Object.defineProperty` called", "Object.defineProperty({}, \"a\", { value: 1 });\n", "builtins 1:7 " ^ not_member "defineProperty");
+      ("`Object.setPrototypeOf` called", "Object.setPrototypeOf({}, null);\n", "builtins 1:7 " ^ not_member "setPrototypeOf");
+      ("`Object.create` as a value", "const make = Object.create;\n", "builtins 1:20 " ^ not_member "create");
+      ("`Object.prototype` read", "console.log(Object.prototype);\n", "builtins 1:19 " ^ not_member "prototype");
+      ("`getPrototypeOf` destructured from `Object`", "const { getPrototypeOf } = Object;\n", "builtins 1:9 " ^ not_member "getPrototypeOf");
+      ("near miss: `Object.keys`, `values` and `entries`", "const o = { a: 1 };\nconsole.log(Object.keys(o), Object.values(o), Object.entries(o));\n", "found");
+      ("`Reflect` called", "Reflect.set({}, \"a\", 1);\n", "builtins 1:1 " ^ reflect);
+      ("`Reflect` declared as a local", "const Reflect = 1;\n", "builtins 1:7 " ^ reflect);
+      ("near miss: a local named `Reflection`", "const Reflection = 1;\nconsole.log(Reflection);\n", "found");
+      ("`Function` called", "const f = Function(\"return 1\");\n", "builtins 1:11 " ^ maker);
+      ("`Function` as a parameter", "function g(Function) {\n  return 1;\n}\ng(1);\n", "builtins 1:12 " ^ maker);
+      ("near miss: a property named `Function`", "const o = { Function: 1 };\nconsole.log(o.Function);\n", "found") ];
+  (* The rule reports its first refusal written, of either kind. *)
+  let write_text = "builtins: this writes over an array's `push`, and kava's builtins are fixed: name your own function instead" in
+  same_text "a builtin's write before a `globalThis` is the one reported"
+    (found_of_outcome "const xs = [1];\nxs.push = 1;\nconsole.log(globalThis);\n") ("builtins 2:1 " ^ write_text);
+  same_text "a `globalThis` before a builtin's write is the one reported"
+    (found_of_outcome "console.log(globalThis);\nconst xs = [1];\nxs.push = 1;\n") ("builtins 1:13 " ^ global)
 
 let () =
   (* Item 6's near misses. *)

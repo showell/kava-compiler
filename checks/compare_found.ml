@@ -31,7 +31,7 @@
      the list): the port's lines are the listed outcome, not the oracle's.
      A listed program whose port matches the oracle again, or gives
      anything but its listed outcome, differs, and so does an entry naming
-     no program;
+     no program; a program listed twice stops the compare;
    - differs: anything else, each named with its first differing line; a
      later-layer oracle the port refuses at a step before the oracle's
      (kava passed that step) differs too, named with both steps.
@@ -132,7 +132,12 @@ let () =
     let all = programs folder in
     let listed = divergences listed_path in
     let listed_by_path = Hashtbl.create 16 in
-    List.iter (fun entry -> Hashtbl.replace listed_by_path (Filename.concat folder entry.program) entry) listed;
+    List.iter
+      (fun entry ->
+        let path = Filename.concat folder entry.program in
+        if Hashtbl.mem listed_by_path path then (Printf.printf "found: %s lists %s twice\n" listed_path entry.program; exit 2);
+        Hashtbl.replace listed_by_path path entry)
+      listed;
     let found_matched = ref 0 and refusals_matched = ref 0 and listed_matched = ref 0 and later_layer = ref 0 and differing = ref [] in
     List.iter
       (fun entry -> if not (List.mem (Filename.concat folder entry.program) all) then differing := (entry.program, "listed as a divergence, but no such program") :: !differing)

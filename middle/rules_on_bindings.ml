@@ -61,12 +61,29 @@ let builtins_kept (facts : Bindings_facts.t) kinds =
     match reached with
     | Prototype_key -> "builtins: `__proto__` reaches an object's prototype, where the builtins live, and kava's builtins are fixed: name the property something else"
     | Global_object -> "builtins: `globalThis` reaches every builtin by another name, past the rules that hold each one: call a builtin by its own name"
+    | Reflect_object -> "builtins: `Reflect` reaches every object's properties by a call, past the rules that hold each one: read and write each property by name"
+    | Function_maker -> "builtins: `Function` makes functions from text, past every rule: write the function out"
     | Object_assign -> "builtins: `Object.assign` writes properties by a call, past the rules that hold each write: write each property, `o.key = value`"
+    | Object_member name ->
+      let listed = Long_lists.map (fun member -> "`" ^ member ^ "`") Builtin_table.object_members in
+      let said = match List.rev listed with last :: (_ :: _ as before) -> String.concat ", " (List.rev before) ^ " and " ^ last | _ -> String.concat ", " listed in
+      Printf.sprintf "builtins: `Object.%s` isn't one of kava's `Object` members, which are %s: anything else reaches past the rules that hold the builtins" name said
   in
-  match facts.reflective_uses with
-  | (first : reflective_use) :: _ -> refused Builtins first.position (reached_why first.reached)
-  | [] -> (
-    match List.find_map (fun member_write -> Option.map (fun said -> (member_write, said)) (replaced member_write)) facts.member_writes with
-    | None -> Ok ()
-    | Some ((member_write : member_write), said) ->
-      refused Builtins member_write.position (Printf.sprintf "builtins: this writes %s, and kava's builtins are fixed: name your own function instead" said))
+  (* Every refusal the rule could make, the first written reported: the
+     least place, a tie kept in the walk's order. *)
+  let reached = Long_lists.map (fun (found : reflective_use) -> (found.position, reached_why found.reached)) facts.reflective_uses in
+  let writes =
+    List.filter_map
+      (fun (member_write : member_write) ->
+        Option.map
+          (fun said -> (member_write.position, Printf.sprintf "builtins: this writes %s, and kava's builtins are fixed: name your own function instead" said))
+          (replaced member_write))
+      facts.member_writes
+  in
+  let first =
+    List.fold_left
+      (fun first ((position : Lexer.source_position), why) ->
+        match first with Some ((kept : Lexer.source_position), _) when kept.offset <= position.offset -> first | _ -> Some (position, why))
+      None (Long_lists.append reached writes)
+  in
+  match first with None -> Ok () | Some (position, why) -> refused Builtins position why

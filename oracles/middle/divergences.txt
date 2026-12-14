@@ -8,6 +8,14 @@
 # program the OCaml matches with the oracle again (drop the entry then), or
 # gives anything but its `expect` line.
 
+program	kava/tests/refused/holes-a28_define_property.kava
+expect	refused	builtins	4	9	builtins: `Object.defineProperty` isn't one of kava's `Object` members, which are `keys`, `values` and `entries`: anything else reaches past the rules that hold the builtins
+why	the owner's call: kava allows only the `Object` members its builtin table lists until a program proves a need for another; the Roc passes `Object.defineProperty` here and refuses the program later, at its type step
+
+program	kava/tests/refused/holes-p24_reflect_set.kava
+expect	refused	builtins	4	3	builtins: `Reflect` reaches every object's properties by a call, past the rules that hold each one: read and write each property by name
+why	the owner's call: kava refuses `Reflect` until a program proves a need; the Roc passes it here and refuses the program later, at its type step
+
 program	kava/tests/refused/holes-p30_object_assign.kava
 expect	refused	builtins	4	9	builtins: `Object.assign` writes properties by a call, past the rules that hold each write: write each property, `o.key = value`
 why	the owner's call: kava refuses `Object.assign` until a program proves a need; the Roc passes it here and refuses the program later, at its type step

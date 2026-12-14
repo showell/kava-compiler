@@ -64,10 +64,11 @@ const READER_STRIPS = "reader strips: 759 of 1603 match (702 strip texts, 57 ref
 -- builtins): their 53 refusals (39, 9, 2, 3) moved from later layer to match,
 -- so every step is the port's and none is a later layer's.
 -- FOUND moved with the same refresh (b7b17a31): 1598 of 1598, 0 differ.
--- Then 3 Founds became listed divergences (oracles/middle/divergences.txt):
--- the builtins rule refuses `__proto__`, `globalThis` and `Object.assign`,
--- the owner's call, where the Roc passes them.
-const FOUND = "found: 1600 of 1603 match (1394 Founds, 206 refusals); 3 differ as listed (oracles/middle/divergences.txt); 0 refused by a later layer; 0 differ"
+-- Then 5 Founds became listed divergences (oracles/middle/divergences.txt):
+-- the builtins rule refuses `__proto__`, `globalThis`, `Reflect` and any
+-- `Object` member but `keys`, `values` and `entries`, the owner's call,
+-- where the Roc passes them.
+const FOUND = "found: 1598 of 1603 match (1392 Founds, 206 refusals); 5 differ as listed (oracles/middle/divergences.txt); 0 refused by a later layer; 0 differ"
 -- Gate 3's cut fuzz cuts each input at every CUT_EVERY-th token, or at its
 -- middle token when it has fewer: about 2 s (1974 cuts). Every token
 -- (154,201 cuts), the sweep run once when the fuzz was written, took 183 s,

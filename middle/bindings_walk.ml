@@ -76,6 +76,10 @@ let is_literal_default (default : Ast.expression option) : bool =
   | None | Some (Number _ | Text _ | Boolean _ | Null | Undefined | Unary { operator = Negate; operand = Number _; _ }) -> true
   | Some _ -> false
 
+(* A key known before the run: a string, or a template with no
+   substitutions. *)
+let constant_key (key : Ast.expression) : string option = match key with Text named | Template ([ named ], [], _) -> Some named | _ -> None
+
 (* The class a declarator's name constructs, `#construct C`'s C. *)
 let constructed_name (pattern : Ast.pattern) =
   let prefix = Class_desugaring.constructor_name "" in
@@ -105,17 +109,37 @@ let facts (resolved : Resolve.resolved_program) =
     | _ -> ()
   in
   (* The spellings past the builtins' rules: a member key `__proto__` on
-     any receiver, `assign` on the global `Object`, and the name
-     `globalThis`, read, written or declared, global or local alike, since
-     a reader can't tell a local `globalThis.Array` from the global. *)
+     any receiver; a member of the global `Object` its allow-list doesn't
+     hold, read, written or destructured; and the names `globalThis`,
+     `Reflect` and `Function`, read, written or declared, global or local
+     alike, since a reader can't tell a local `globalThis.Array` from the
+     global. *)
   let reflective position reached = st.reflective_uses <- { position; reached } :: st.reflective_uses in
+  let object_key key position =
+    if key = "assign" then reflective position Object_assign
+    else if not (List.mem key Builtin_table.object_members) then reflective position (Object_member key)
+  in
   let member_key (receiver : Ast.expression) key position =
-    match (receiver, key) with
-    | _, "__proto__" -> reflective position Prototype_key
-    | Name ("Object", slot, _), "assign" when is_global slot -> reflective position Object_assign
+    if key = "__proto__" then reflective position Prototype_key
+    else match receiver with Name ("Object", slot, _) when is_global slot -> object_key key position | _ -> ()
+  in
+  let name_met name position =
+    match name with
+    | "globalThis" -> reflective position Global_object
+    | "Reflect" -> reflective position Reflect_object
+    | "Function" -> reflective position Function_maker
     | _ -> ()
   in
-  let name_met name position = if name = "globalThis" then reflective position Global_object in
+  (* A destructuring of the global `Object` reads each key it names. *)
+  let object_destructured (bound : Ast.pattern) (value : Ast.expression) =
+    match (bound, value) with
+    | Object_pattern (properties, _), Name ("Object", slot, _) when is_global slot ->
+      List.iter
+        (fun (property : Ast.property_pattern) ->
+          object_key property.key (match first_place property.value.pattern with Some position -> position | None -> st.pattern_position))
+        properties
+    | _ -> ()
+  in
   let builtin_called (callee : Ast.expression) (arguments : Ast.element list) position =
     let named =
       match callee with
@@ -157,7 +181,7 @@ let facts (resolved : Resolve.resolved_program) =
     | To_name (name, slot, name_position) -> name_met name name_position; record_write st slot write
     | To_member (receiver, named) -> member_key receiver named position; member_written aimed position; next [ Expression receiver ]
     | To_index (receiver, key) ->
-      (match key with Text named -> member_key receiver named position | _ -> ());
+      (match constant_key key with Some named -> member_key receiver named position | None -> ());
       member_written aimed position;
       next [ Expression receiver; Expression key ]
   in
@@ -172,7 +196,10 @@ let facts (resolved : Resolve.resolved_program) =
     | Leaf (To_name (name, slot, name_position)) -> name_met name name_position; record_write st slot write
     | Leaf ((To_member (receiver, _) | To_index (receiver, _)) as aimed) ->
       let position = st.pattern_position in
-      (match aimed with To_member (_, named) | To_index (_, Text named) -> member_key receiver named position | _ -> ());
+      (match aimed with
+       | To_member (_, named) -> member_key receiver named position
+       | To_index (_, key) -> (match constant_key key with Some named -> member_key receiver named position | None -> ())
+       | To_name _ -> ());
       member_written aimed position;
       next (Expression receiver :: (match aimed with To_index (_, key) -> [ Expression key ] | _ -> []))
     | Array_pattern (items, rest) ->
@@ -196,7 +223,10 @@ let facts (resolved : Resolve.resolved_program) =
      is, so its own parameters' unnamed defaults are the constructor's. *)
   let function_walk ~(name : string option) ?(constructed : string option) (definition : _ Ast.function_shape) =
     let outer_position = st.pattern_position in
-    (match name with Some named -> name_met named definition.position | None -> ());
+    (* A function's own name is no binding here: a method's is a property
+       key, and a named function expression's self-name is declared by the
+       parser's wrapper, walked as a declarator. A declaration's is met at
+       the statement. *)
     (match definition.parameters.binding with
      | Plain -> List.iter (fun (bound : Ast.parameter_name) -> name_met bound.name bound.position) definition.parameters.names
      | Patterned _ -> ());
@@ -263,7 +293,7 @@ let facts (resolved : Resolve.resolved_program) =
     | Member { receiver = Name ("Math", Global _, position); key; _ } -> st.math_uses <- { position; reading = Read key } :: st.math_uses
     | Member { receiver; key; position; _ } | Optional_member { receiver; key; position; _ } -> member_key receiver key position; next [ Expression receiver ]
     | Index { receiver; key; position; _ } | Optional_index { receiver; key; position; _ } ->
-      (match key with Text named -> member_key receiver named position | _ -> ());
+      (match constant_key key with Some named -> member_key receiver named position | None -> ());
       next [ Expression receiver; Expression key ]
     | Call { callee; arguments; position; _ } -> builtin_called callee arguments position; next (Expression callee :: elements arguments)
     | Optional_call { callee; arguments; _ } | New (callee, arguments, _) -> next (Expression callee :: elements arguments)
@@ -271,6 +301,7 @@ let facts (resolved : Resolve.resolved_program) =
     | Function definition -> function_walk ~name:definition.name definition
     | Destructure (bound, value, position) ->
       st.pattern_position <- position;
+      object_destructured bound value;
       next [ Expression value; Action (fun () -> pattern bound (Writes (Destructured position))) ]
     | Instance (_, table) -> next [ Expression table ]
   in
@@ -297,12 +328,15 @@ let facts (resolved : Resolve.resolved_program) =
                     let bound =
                       match (declarator.pattern, declarator.init) with
                       | Leaf _, Some value -> [ value_walked value; Action (fun () -> pattern declarator.pattern (Writes (Given value))) ]
-                      | _, Some value -> [ Expression value; Action (fun () -> pattern declarator.pattern (Writes (Destructured declarator.position))) ]
+                      | _, Some value ->
+                        object_destructured declarator.pattern value;
+                        [ Expression value; Action (fun () -> pattern declarator.pattern (Writes (Destructured declarator.position))) ]
                       | _, None -> [ Action (fun () -> pattern declarator.pattern Bare) ]
                     in
                     next bound))
               declarators)
     | Function_declaration { definition; slot } ->
+      name_met definition.name definition.position;
       (match binding_index slot with Some index -> st.origins.(index) <- Some Declared_function | None -> ());
       function_walk ~name:(Some definition.name) definition
     | If (test, yes, no) -> next [ Expression test; Statement yes; Statement no ]

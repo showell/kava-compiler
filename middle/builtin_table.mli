@@ -8,7 +8,7 @@
    hashed, built once. *)
 
 (* A class a builtin method belongs to (KavaCost.BuiltinClass). *)
-type owner = Array | String | Map | Set | Math
+type owner = Array | String | Map | Set | Math | Object
 
 (* How a builtin's cost is measured at the call (KavaCost.Measure). *)
 type measure = Receiver_length | Receiver_and_argument_lengths | Receiver_and_argument_count | Receiver_sorted | Result_length | One
@@ -19,7 +19,7 @@ type argument_rule = Index | Text | Number | Scalar | Convertible | Passed
 
 (* A built-in typed code calls, by its owner and name
    (KavaCoercions.BuiltinCall). *)
-type builtin = Of_array of string | Of_text of string | Of_global of string | Of_math of string
+type builtin = Of_array of string | Of_text of string | Of_global of string | Of_math of string | Of_object of string
 
 (* The cost table's rows for [owner]'s [method_name]: its measure, if the
    cost table names it. *)
@@ -31,6 +31,10 @@ val is_costed_method : string -> bool
 (* The names of `Math`'s members the cost table holds, in its order: the
    allow-list of `Math`'s members (`pow` is none). *)
 val math_members : string list
+
+(* The names of the global `Object`'s members the table holds, in its
+   order: the allow-list of `Object`'s members (`assign` is none). *)
+val object_members : string list
 
 (* A built-in's parameters in order, a call passing exactly these; None for
    one the table doesn't name, and for a constant. Every member of `Math`

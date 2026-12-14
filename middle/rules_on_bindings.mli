@@ -22,18 +22,24 @@ val search_calls : Bindings_facts.t -> Lexer.source_position list
    Refused at [Searches]. *)
 val searches_held : Bindings_facts.t -> (unit, Refusal.t) result
 
-(* The builtins rule, refused at [Builtins]. First, the first spelling that
-   reaches past the builtins' rules (Bindings_facts.reflective): a member
-   key `__proto__`, the name `globalThis` anywhere, declared too, and
-   `Object.assign`, called or as a value. The owner's call: kava refuses
-   them until a program proves a need, where the Roc passes them (its type
-   step refuses some later), a divergence compare_found lists. Then the
-   first write that replaces a builtin: any write to a global's prototype,
-   and a write of a builtin method's name as a property of a known array
-   or string (Receiver_kinds). Known gaps, the owner's to decide (the rule
-   reads spellings alone, and each of these passes, as the Roc's does): a
-   write through a parameter (`xs.push = f` of a parameter `xs`), on a
-   member's value (`o.a.push = f`), through a computed key (`o[k]` with
-   `k` "__proto__"), and through an alias (`const A = Array;
-   A.prototype.push = f`, `const O = Object; O.assign(...)`). *)
+(* The builtins rule, refused at [Builtins], at the first place written of
+   either kind. One kind is a spelling that reaches past the builtins'
+   rules (Bindings_facts.reflective): a member key `__proto__`, by name or
+   a constant key; the names `globalThis`, `Reflect` and `Function`
+   anywhere, declared too; and a member of the global `Object` its
+   allow-list (Builtin_table.object_members) doesn't hold, called, read,
+   written or destructured. The owner's call: kava refuses them until a
+   program proves a need, where the Roc passes them (its type step refuses
+   some later), divergences compare_found lists. The other is a write that
+   replaces a builtin: any write to a global's prototype, and a write of a
+   builtin method's name as a property of a known array or string
+   (Receiver_kinds). Known gaps, the owner's to decide (the rule reads
+   spellings alone, and each of these passes, as the Roc's does): a write
+   through a parameter (`xs.push = f` of a parameter `xs`), on a member's
+   value (`o.a.push = f`), through a computed key (`o[k]` with `k`
+   "__proto__"), through an alias (`const A = Array; A.prototype.push =
+   f`, `const O = Object; O.assign(...)`), through `prototype` or
+   `constructor` on a value (`[].constructor.prototype.push = f`,
+   `o.constructor`), and over a global's own member (`Object.keys = f`,
+   `Math.floor = f`). *)
 val builtins_kept : Bindings_facts.t -> Receiver_kinds.t -> (unit, Refusal.t) result

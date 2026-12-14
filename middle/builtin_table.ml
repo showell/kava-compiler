@@ -1,13 +1,13 @@
 (* Every builtin kava knows, one row each. Roc oracles: KavaCost's cost
    table and KavaCoercions' `signature`. *)
 
-type owner = Array | String | Map | Set | Math
+type owner = Array | String | Map | Set | Math | Object
 
 type measure = Receiver_length | Receiver_and_argument_lengths | Receiver_and_argument_count | Receiver_sorted | Result_length | One
 
 type argument_rule = Index | Text | Number | Scalar | Convertible | Passed
 
-type builtin = Of_array of string | Of_text of string | Of_global of string | Of_math of string
+type builtin = Of_array of string | Of_text of string | Of_global of string | Of_math of string | Of_object of string
 
 (* Who a row's builtin belongs to: a class's method, or a global function. *)
 type row_owner = Method_of of owner | Global
@@ -108,7 +108,12 @@ let rows =
     row Global "indexOfFrom" None (Some [ Text; Text; Index ]);
     row m "atan2" None (Some [ Number; Number ]);
     row m "hypot" None (Some [ Number; Number ]);
-    row m "pow" None (Some [ Number; Number ]) ]
+    row m "pow" None (Some [ Number; Number ]);
+    (* The global `Object`'s members, its allow-list (the builtins rule
+       refuses any other): each takes the object it reads. *)
+    row (Method_of Object) "keys" None (Some [ Passed ]);
+    row (Method_of Object) "values" None (Some [ Passed ]);
+    row (Method_of Object) "entries" None (Some [ Passed ]) ]
 
 (* The rows by (owner, name), each key inserted once. *)
 let by_key =
@@ -133,8 +138,10 @@ let is_costed_method method_name : bool = Hashtbl.mem costed_names method_name
 
 let math_members = List.filter_map (fun r -> if r.row_owner = Method_of Math && r.measure <> None then Some r.name else None) rows
 
+let object_members = List.filter_map (fun r -> if r.row_owner = Method_of Object then Some r.name else None) rows
+
 let row_found builtin =
-  let key = match builtin with Of_array name -> (Method_of Array, name) | Of_text name -> (Method_of String, name) | Of_global name -> (Global, name) | Of_math name -> (Method_of Math, name) in
+  let key = match builtin with Of_array name -> (Method_of Array, name) | Of_text name -> (Method_of String, name) | Of_global name -> (Global, name) | Of_math name -> (Method_of Math, name) | Of_object name -> (Method_of Object, name) in
   Hashtbl.find_opt by_key key
 
 let signature builtin =
