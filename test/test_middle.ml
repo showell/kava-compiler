@@ -586,6 +586,55 @@ let () =
   | Error _ -> check "the expect read" false
   | Ok facts -> check "an expect's span" (List.map (Reader_facts.expect_span facts) facts.expects = [ span 3 17 ])
 
+(* ---- Kava_reader: the paths the corpus's `.reader` oracles never reach ---- *)
+
+let reader_refusal text =
+  match Kava_reader.read ~file:"t.kava" text with
+  | Ok _ -> "<read>"
+  | Error refusal -> Printf.sprintf "%d:%d %s" refusal.position.line refusal.position.column refusal.why
+
+let facts_of text = match Kava_reader.read ~file:"t.kava" text with Ok facts -> facts | Error refusal -> failwith ("refused: " ^ refusal.why)
+
+let () =
+  (* A claim in the old spelling names the new one, its size from `where n = e` (a speculative read). *)
+  let old = "`cost O(...)` is the old spelling of a claim: write " in
+  same_text "the old spelling, its size from `where n = e`" (reader_refusal "function f(xs) cost O(n) where n = xs.length { return 1; }")
+    ("1:16 " ^ old ^ "`cost linear(xs.length)`");
+  same_text "past another name's `m = e`, to `n`'s" (reader_refusal "function f(xs) cost O(n^2) where m = 2, n = xs.length { return 1; }")
+    ("1:16 " ^ old ^ "`cost quadratic(xs.length)`");
+  same_text "near miss: no `where`, the size is `size`" (reader_refusal "function f(xs) cost O(log n) { return 1; }")
+    ("1:16 " ^ old ^ "`cost logarithmic(size)`");
+  same_text "near miss: no `(` after `O`" (reader_refusal "function f(xs) cost O n { return 1; }") ("1:16 " ^ old ^ Reader_claims.enforced_spellings);
+  (* A carried claim may not hold `*/`, which would end its comment. *)
+  same_text "a claim holding `*/`" (reader_refusal "function f(xs) cost linear(xs.length /* a */) { return 1; }") "1:16 a carried addition can't hold `*/`";
+  same_text "near miss: a claim with none" (reader_refusal "function f(xs) cost linear(xs.length) { return 1; }") "<read>";
+  same_text "a `}` that closes nothing" (reader_refusal "let x = 1;\n}") "2:1 a `}` that closes nothing"
+
+let () =
+  (* A cubic claim is drafted at its class word; a loop's claim once, at its `cost`, whatever its class. *)
+  let drafted text = List.map (fun (draft : Reader_facts.draft) -> (Reader_facts.drafted_text draft.addition, (draft.index :> int))) (facts_of text).drafted in
+  check "a function's cubic claim: one draft, at `cubic`" (drafted "function f(xs) cost cubic(xs.length) { return 1; }" = [ ("a `cost cubic(...)` claim", 6) ]);
+  check "near miss: a quadratic claim is no draft" (drafted "function f(xs) cost quadratic(xs.length) { return 1; }" = []);
+  check "a loop's cubic claim: the loop's draft alone, at `cost`" (drafted "let n = 1;\nwhile (n > 0) cost cubic(n) { n--; }" = [ ("a loop's `cost`", 11) ]);
+  check "a loop's invariant and a typed pattern are drafts"
+    (drafted "let n = 1;\nwhile (n > 0) invariant n >= 0 { n--; }\nlet [a]: number[] = [1];" = [ ("`invariant`", 11); ("a type (`: number[]`)", 24) ]);
+  let facts = facts_of "let n = 1;\nwhile (n > 0) cost cubic(n) { n--; }" in
+  check "a loop's claim by its `cost` word" (List.map (fun (word : Tokens.index) -> (word :> int)) facts.loop_claim_words = [ 11 ])
+
+let () =
+  (* A size generator: deleted whole in strip mode (the cuts inside it dropped), renamed in a checked build. *)
+  let text = "function f(xs) { return 1; }\nsize f(n: i32): i32[] { return [n]; }\n" in
+  let facts = facts_of text in
+  same_text "strip mode deletes the generator whole" (applied text (List.map Edits.cut facts.strip_cuts)) "function f(xs) { return 1; }\n\n";
+  check "its typed parameter's cut is dropped for the whole" (List.length facts.strip_cuts = 1);
+  check "it sizes `f`" (facts.sized_functions = [ "f" ]);
+  check "a checked build renames it"
+    (List.exists (function Edits.Replace { text = "function $kava_size_f"; _ } -> true | _ -> false) facts.checked_edits);
+  same_text "a second generator for one function"
+    (reader_refusal "size f(n) { return [n]; }\nsize f(n) { return [n]; }")
+    "2:1 a second `size` generator for `f`";
+  same_text "a generator inside a function" (reader_refusal "function g() {\n  size f(n) { return [n]; }\n}") "2:3 a `size` generator stands at the top level"
+
 let () =
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1
