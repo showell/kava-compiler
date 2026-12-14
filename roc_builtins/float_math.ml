@@ -10,19 +10,28 @@
    as Roc does, operation for operation, every one binary64 (OCaml's floats
    are, and ocamlopt fuses no multiply-add).
 
-   The 32-bit words are OCaml ints masked to 32 bits; a signed word is
-   [signed32] of its bits. *)
+   The 32-bit words are Int32s, as the Zig's u32 and i32 are, so they hold
+   the same bits on a 31- or 32-bit int (wasm_of_ocaml, js_of_ocaml); a
+   word's comparisons are signed, so an unsigned one compares the word with
+   its sign bit cleared ([abs_high_word]) or tests the sign first. The small
+   fields taken from a word (an exponent, 20 bits of fraction) are ints. *)
 
 let bits = Int64.bits_of_float
 let of_bits = Int64.float_of_bits
-let high_word x = Int64.to_int (Int64.shift_right_logical (bits x) 32) land 0xffff_ffff
-let low_word x = Int64.to_int (Int64.logand (bits x) 0xffff_ffffL)
-let signed32 w = if w land 0x8000_0000 <> 0 then w - 0x1_0000_0000 else w
+let high_word x : int32 = Int64.to_int32 (Int64.shift_right_logical (bits x) 32)
+let low_word x : int32 = Int64.to_int32 (bits x)
 
-let with_high_word x high =
-  of_bits (Int64.logor (Int64.shift_left (Int64.of_int high) 32) (Int64.logand (bits x) 0xffff_ffffL))
+(* The high word of |x|: the sign bit cleared. *)
+let abs_high_word x : int32 = Int32.logand (high_word x) 0x7fff_ffffl
 
-let with_low_word x low = of_bits (Int64.logor (Int64.logand (bits x) 0xffff_ffff_0000_0000L) (Int64.of_int low))
+(* The 11-bit biased exponent in a high word. *)
+let exponent_of_high_word (high : int32) : int = Int32.to_int (Int32.shift_right_logical high 20) land 0x7ff
+
+let with_high_word x (high : int32) =
+  of_bits (Int64.logor (Int64.shift_left (Int64.of_int32 high) 32) (Int64.logand (bits x) 0xffff_ffffL))
+
+(* [x] with its low word 0. *)
+let without_low_word x = of_bits (Int64.logand (bits x) 0xffff_ffff_0000_0000L)
 let positive_infinity = Float.infinity
 let canonical_nan = of_bits 0x7ff8_0000_0000_0000L
 
@@ -102,32 +111,32 @@ let finite_power_magnitude base exponent =
     let abs_base = ref base in
     let base_high = ref (high_word !abs_base) in
     let exponent_high = high_word exponent in
-    let exponent_abs_high = exponent_high land 0x7fff_ffff in
-    let exponent_is_negative = exponent_high lsr 31 <> 0 in
+    let exponent_abs_high = Int32.logand exponent_high 0x7fff_ffffl in
+    let exponent_is_negative = exponent_high < 0l in
     let log2_high_part, log2_low_part =
-      if exponent_abs_high > 0x41e0_0000 then begin
-        if exponent_abs_high > 0x43f0_0000 then begin
-          if !base_high <= 0x3fef_ffff then raise (Return (if exponent_is_negative then positive_infinity else 0.0));
-          if !base_high >= 0x3ff0_0000 then raise (Return (if exponent_is_negative then 0.0 else positive_infinity))
+      if exponent_abs_high > 0x41e0_0000l then begin
+        if exponent_abs_high > 0x43f0_0000l then begin
+          if !base_high <= 0x3fef_ffffl then raise (Return (if exponent_is_negative then positive_infinity else 0.0));
+          if !base_high >= 0x3ff0_0000l then raise (Return (if exponent_is_negative then 0.0 else positive_infinity))
         end;
-        if !base_high < 0x3fef_ffff then raise (Return (if exponent_is_negative then positive_infinity else 0.0));
-        if !base_high > 0x3ff0_0000 then raise (Return (if exponent_is_negative then 0.0 else positive_infinity));
+        if !base_high < 0x3fef_ffffl then raise (Return (if exponent_is_negative then positive_infinity else 0.0));
+        if !base_high > 0x3ff0_0000l then raise (Return (if exponent_is_negative then 0.0 else positive_infinity));
         let difference = !abs_base -. 1.0 in
         let correction = difference *. difference *. (0.5 -. (difference *. (0.3333333333333333333333 -. (difference *. 0.25)))) in
         let high_product = inv_ln2_high *. difference in
         let low_product = (difference *. inv_ln2_low) -. (correction *. inv_ln2) in
-        let high_part = with_low_word (high_product +. low_product) 0 in
+        let high_part = without_low_word (high_product +. low_product) in
         (high_part, low_product -. (high_part -. high_product))
       end
       else begin
         let base_exponent = ref 0 in
-        if !base_high < 0x0010_0000 then begin
+        if !base_high < 0x0010_0000l then begin
           abs_base := !abs_base *. two_to_53;
           base_exponent := !base_exponent - 53;
           base_high := high_word !abs_base
         end;
-        base_exponent := !base_exponent + ((!base_high lsr 20) - 0x3ff);
-        let fraction_high = !base_high land 0x000f_ffff in
+        base_exponent := !base_exponent + (exponent_of_high_word !base_high - 0x3ff);
+        let fraction_high = Int32.to_int (Int32.logand !base_high 0x000f_ffffl) in
         let interval =
           if fraction_high <= 0x3988e then 0
           else if fraction_high < 0xbb67a then 1
@@ -136,14 +145,17 @@ let finite_power_magnitude base exponent =
             0
           end
         in
-        base_high := fraction_high lor 0x3ff0_0000;
-        if fraction_high >= 0xbb67a then base_high := !base_high - 0x0010_0000;
+        base_high := Int32.of_int (fraction_high lor 0x3ff0_0000);
+        if fraction_high >= 0xbb67a then base_high := Int32.sub !base_high 0x0010_0000l;
         abs_base := with_high_word !abs_base !base_high;
         let numerator = !abs_base -. bp.(interval) in
         let reciprocal = 1.0 /. (!abs_base +. bp.(interval)) in
         let s = numerator *. reciprocal in
-        let s_high = with_low_word s 0 in
-        let t_high = with_high_word 0.0 (((!base_high lsr 1) lor 0x2000_0000) + 0x0008_0000 + (interval lsl 18)) in
+        let s_high = without_low_word s in
+        let t_high =
+          with_high_word 0.0
+            (Int32.add (Int32.add (Int32.logor (Int32.shift_right_logical !base_high 1) 0x2000_0000l) 0x0008_0000l) (Int32.of_int (interval lsl 18)))
+        in
         let t_low = !abs_base -. (t_high -. bp.(interval)) in
         let s_low = reciprocal *. ((numerator -. (s_high *. t_high)) -. (s_high *. t_low)) in
         let s_squared = s *. s in
@@ -152,49 +164,47 @@ let finite_power_magnitude base exponent =
         let remainder = ss *. ss *. series in
         let remainder = remainder +. (s_low *. (s_high +. s)) in
         let s_high_squared = s_high *. s_high in
-        let series_high = with_low_word (3.0 +. s_high_squared +. remainder) 0 in
+        let series_high = without_low_word (3.0 +. s_high_squared +. remainder) in
         let series_low = remainder -. ((series_high -. 3.0) -. s_high_squared) in
         let product_high = s_high *. series_high in
         let product_low = (s_low *. series_high) +. (series_low *. s) in
-        let p_high = with_low_word (product_high +. product_low) 0 in
+        let p_high = without_low_word (product_high +. product_low) in
         let p_low = product_low -. (p_high -. product_high) in
         let z_high = cp_high *. p_high in
         let z_low = (cp_low *. p_high) +. (p_low *. cp) +. dp_low.(interval) in
         let float_base_exponent = float_of_int !base_exponent in
-        let high_part = with_low_word (z_high +. z_low +. dp_high.(interval) +. float_base_exponent) 0 in
+        let high_part = without_low_word (z_high +. z_low +. dp_high.(interval) +. float_base_exponent) in
         (high_part, z_low -. (((high_part -. float_base_exponent) -. dp_high.(interval)) -. z_high))
       end
     in
-    let exponent_high_part = with_low_word exponent 0 in
+    let exponent_high_part = without_low_word exponent in
     let product_low = ((exponent -. exponent_high_part) *. log2_high_part) +. (exponent *. log2_low_part) in
     let product_high = ref (exponent_high_part *. log2_high_part) in
     let product = !product_high +. product_low in
     let product_high_word = high_word product in
     let product_low_word = low_word product in
-    if product_high_word lsr 31 = 0 && product_high_word >= 0x4090_0000 then begin
-      if product_high_word <> 0x4090_0000 || product_low_word <> 0 then raise (Return positive_infinity);
+    if product_high_word >= 0x4090_0000l then begin
+      if product_high_word <> 0x4090_0000l || product_low_word <> 0l then raise (Return positive_infinity);
       if product_low +. overflow_tail > product -. !product_high then raise (Return positive_infinity)
     end
-    else if product_high_word lsr 31 <> 0 && product_high_word land 0x7fff_ffff >= 0x4090_cc00 then begin
-      if product_high_word <> 0xc090_cc00 || product_low_word <> 0 then raise (Return 0.0);
+    else if product_high_word < 0l && Int32.logand product_high_word 0x7fff_ffffl >= 0x4090_cc00l then begin
+      if product_high_word <> 0xc090_cc00l || product_low_word <> 0l then raise (Return 0.0);
       if product_low <= product -. !product_high then raise (Return 0.0)
     end;
-    let product_abs_high = product_high_word land 0x7fff_ffff in
-    let reduced_exponent = (product_abs_high lsr 20) - 0x3ff in
+    let product_abs_high = Int32.logand product_high_word 0x7fff_ffffl in
+    let reduced_exponent = exponent_of_high_word product_abs_high - 0x3ff in
     let scale_exponent = ref 0 in
-    if product_abs_high > 0x3fe0_0000 then begin
-      let signed_product_high = signed32 product_high_word in
-      let rounded_high = signed_product_high + (0x0010_0000 asr (reduced_exponent + 1)) in
-      let rounded_bits = rounded_high land 0xffff_ffff in
-      let reduced_exponent = ((rounded_bits land 0x7fff_ffff) lsr 20) - 0x3ff in
-      let truncated_high = rounded_bits land (lnot (0x000f_ffff lsr reduced_exponent) land 0xffff_ffff) in
+    if product_abs_high > 0x3fe0_0000l then begin
+      let rounded_high = Int32.add product_high_word (Int32.of_int (0x0010_0000 asr (reduced_exponent + 1))) in
+      let reduced_exponent = exponent_of_high_word rounded_high - 0x3ff in
+      let truncated_high = Int32.logand rounded_high (Int32.lognot (Int32.of_int (0x000f_ffff lsr reduced_exponent))) in
       let rounded_value = with_high_word 0.0 truncated_high in
-      scale_exponent := ((rounded_bits land 0x000f_ffff) lor 0x0010_0000) lsr (20 - reduced_exponent);
-      if signed_product_high < 0 then scale_exponent := - !scale_exponent;
+      scale_exponent := (Int32.to_int (Int32.logand rounded_high 0x000f_ffffl) lor 0x0010_0000) lsr (20 - reduced_exponent);
+      if product_high_word < 0l then scale_exponent := - !scale_exponent;
       product_high := !product_high -. rounded_value
     end;
     let product_high = !product_high in
-    let residual = with_low_word (product_low +. product_high) 0 in
+    let residual = without_low_word (product_low +. product_high) in
     let residual_high = residual *. ln2_high in
     let residual_low = ((product_low -. (residual -. product_high)) *. ln2) +. (residual *. ln2_low) in
     let exp_argument = residual_high +. residual_low in
@@ -249,23 +259,23 @@ let atan_coefficients =
 
 let atan value =
   let c = atan_coefficients in
-  let high_word = high_word value land 0x7fff_ffff in
+  let high_word = abs_high_word value in
   let negative = Int64.compare (bits value) 0L < 0 in
-  if high_word >= 0x4410_0000 then
+  if high_word >= 0x4410_0000l then
     if Float.is_nan value then value
     else
       let result = atan_high.(3) +. 0x1p-120 in
       if negative then -.result else result
-  else if high_word < 0x3fdc_0000 && high_word < 0x3e40_0000 then value
+  else if high_word < 0x3fdc_0000l && high_word < 0x3e40_0000l then value
   else
     let reduced, identity =
-      if high_word < 0x3fdc_0000 then (value, -1)
+      if high_word < 0x3fdc_0000l then (value, -1)
       else
         let magnitude = Float.abs value in
-        if high_word < 0x3ff3_0000 then
-          if high_word < 0x3fe6_0000 then (((2.0 *. magnitude) -. 1.0) /. (2.0 +. magnitude), 0)
+        if high_word < 0x3ff3_0000l then
+          if high_word < 0x3fe6_0000l then (((2.0 *. magnitude) -. 1.0) /. (2.0 +. magnitude), 0)
           else ((magnitude -. 1.0) /. (magnitude +. 1.0), 1)
-        else if high_word < 0x4003_8000 then ((magnitude -. 1.5) /. (1.0 +. (1.5 *. magnitude)), 2)
+        else if high_word < 0x4003_8000l then ((magnitude -. 1.5) /. (1.0 +. (1.5 *. magnitude)), 2)
         else (-1.0 /. magnitude, 3)
     in
     let z = reduced *. reduced in
@@ -308,8 +318,8 @@ let kernel_tan x y odd =
   let t = tan_t in
   let pio4 = 7.85398163397448278999e-01 and pio4lo = 3.06161699786838301793e-17 in
   let hx = high_word x in
-  let big = hx land 0x7fffffff >= 0x3FE59428 in
-  let sign = hx lsr 31 <> 0 in
+  let big = Int32.logand hx 0x7fffffffl >= 0x3FE59428l in
+  let sign = hx < 0l in
   let x, y =
     if big then
       let x, y = if sign then (-.x, -.y) else (x, y) in
@@ -631,7 +641,7 @@ let pio2_2t = 2.02226624879595063154e-21
 let pio2_3 = 2.02226624871116645580e-21
 let pio2_3t = 8.47842766036889956997e-32
 
-let medium ix x y =
+let medium ex x y =
   let fn = ref ((x *. invpio2) +. toint -. toint) in
   let n = ref (trunc_int !fn) in
   let r = ref (x -. (!fn *. pio2_1)) in
@@ -650,7 +660,6 @@ let medium ix x y =
   end;
   y.(0) <- !r -. !w;
   let exponent_of v = Int64.to_int (Int64.shift_right_logical (bits v) 52) land 0x7ff in
-  let ex = ix lsr 20 in
   if ex - exponent_of y.(0) > 16 then begin
     let t = !r in
     w := !fn *. pio2_2;
@@ -671,7 +680,8 @@ let medium ix x y =
 let rem_pio2 x y =
   let ui = bits x in
   let sign = Int64.compare ui 0L < 0 in
-  let ix = Int64.to_int (Int64.shift_right_logical ui 32) land 0x7fffffff in
+  let ix = abs_high_word x in
+  let ex = exponent_of_high_word ix in
   let near k =
     let kf = float_of_int k in
     if not sign then begin
@@ -687,14 +697,14 @@ let rem_pio2 x y =
       -k
     end
   in
-  if ix <= 0x400f6a7a then
-    if ix land 0xfffff = 0x921fb then medium ix x y else if ix <= 0x4002d97c then near 1 else near 2
-  else if ix <= 0x401c463b then
-    if ix <= 0x4015fdbc then if ix = 0x4012d97c then medium ix x y else near 3
-    else if ix = 0x401921fb then medium ix x y
+  if ix <= 0x400f6a7al then
+    if Int32.logand ix 0xfffffl = 0x921fbl then medium ex x y else if ix <= 0x4002d97cl then near 1 else near 2
+  else if ix <= 0x401c463bl then
+    if ix <= 0x4015fdbcl then if ix = 0x4012d97cl then medium ex x y else near 3
+    else if ix = 0x401921fbl then medium ex x y
     else near 4
-  else if ix < 0x413921fb then medium ix x y
-  else if ix >= 0x7ff00000 then begin
+  else if ix < 0x413921fbl then medium ex x y
+  else if ix >= 0x7ff00000l then begin
     y.(0) <- x -. x;
     y.(1) <- y.(0);
     0
@@ -714,7 +724,7 @@ let rem_pio2 x y =
       decr i
     done;
     let ty = Array.make 2 0.0 in
-    let n = rem_pio2_large tx ty ((ix lsr 20) - (0x3ff + 23)) (!i + 1) in
+    let n = rem_pio2_large tx ty (ex - (0x3ff + 23)) (!i + 1) in
     if sign then begin
       y.(0) <- -.ty.(0);
       y.(1) <- -.ty.(1);
@@ -730,9 +740,9 @@ let rem_pio2 x y =
 (* ---- tan.zig ------------------------------------------------------------- *)
 
 let sin x =
-  let ix = high_word x land 0x7fff_ffff in
-  if ix <= 0x3fe9_21fb then if ix < 0x3e50_0000 then x else kernel_sin x 0.0 0
-  else if ix >= 0x7ff0_0000 then x -. x
+  let ix = abs_high_word x in
+  if ix <= 0x3fe9_21fbl then if ix < 0x3e50_0000l then x else kernel_sin x 0.0 0
+  else if ix >= 0x7ff0_0000l then x -. x
   else
     let y = Array.make 2 0.0 in
     let n = rem_pio2 x y in
@@ -743,9 +753,9 @@ let sin x =
     | _ -> -.kernel_cos y.(0) y.(1)
 
 let cos x =
-  let ix = high_word x land 0x7fff_ffff in
-  if ix <= 0x3fe9_21fb then if ix < 0x3e46_a09e then 1.0 else kernel_cos x 0.0
-  else if ix >= 0x7ff0_0000 then x -. x
+  let ix = abs_high_word x in
+  if ix <= 0x3fe9_21fbl then if ix < 0x3e46_a09el then 1.0 else kernel_cos x 0.0
+  else if ix >= 0x7ff0_0000l then x -. x
   else
     let y = Array.make 2 0.0 in
     let n = rem_pio2 x y in
@@ -756,9 +766,9 @@ let cos x =
     | _ -> kernel_sin y.(0) y.(1) 1
 
 let tan x =
-  let ix = high_word x land 0x7fff_ffff in
-  if ix <= 0x3fe921fb then if ix < 0x3e400000 then x else kernel_tan x 0.0 false
-  else if ix >= 0x7ff00000 then x -. x
+  let ix = abs_high_word x in
+  if ix <= 0x3fe921fbl then if ix < 0x3e400000l then x else kernel_tan x 0.0 false
+  else if ix >= 0x7ff00000l then x -. x
   else
     let y = Array.make 2 0.0 in
     let n = rem_pio2 x y in
