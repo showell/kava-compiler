@@ -22,7 +22,7 @@ Not_index
 
 type properties_in_key_order_index_prop = 
 (* port-suspect 2 anonymous-record-type: named for the record properties_in_key_order builds (Roc line 364) *)
-{ index : int; prop : Heap.property }
+{ index : float; prop : Heap.property }
 
 type properties_in_key_order_after_before_same = 
 (* port-suspect 2 anonymous-union-type: named for the union properties_in_key_order builds (Roc line 373) *)
@@ -378,7 +378,18 @@ else (begin
 end))
 end
 
-let index_of_key (key : Rstr.t) : (int, index_of_key_error) result =
+(* An array index's position in a list: the index itself while the
+   target's int holds it (Int_bound). Past that, only in the browser (2^30
+   under wasm_of_ocaml, 2^31 under js_of_ocaml, where JavaScript's indices
+   go to 2^32 - 2), no list is as long, so max_int stands for it: every
+   length compares with it as with the index itself, and a read, a write or
+   `in` gives native's answer. A caller that needs the index's value reads
+   the float (index_number_of_key). *)
+let position_of_index (index : float) : int = if Int_bound.holds index then int_of_float index else max_int
+
+(* The array index a key spells, exactly, as a float: canonical decimal
+   digits below 2^32 - 1. *)
+let index_number_of_key (key : Rstr.t) : (float, index_of_key_error) result =
 begin
 let bytes = (Rstr.to_utf8 (key)) in
 (if (((Rlist.is_empty (bytes))) || ((((U64.is_gt ((Rlist.len (bytes))) (10))) || ((((U64.is_gt ((Rlist.len (bytes))) (1))) && ((U8.is_eq (
@@ -389,14 +400,13 @@ end)
 else ((if (Rlist.all (bytes) ((fun byte ->
 (((U8.is_gte (byte) (48 (* '0' *)))) && ((U8.is_lte (byte) (57 (* '9' *)))))))) then (begin
 (* Read as a float, exact to ten digits: 2^32 - 1 passes a 31- or 32-bit
-   int (wasm_of_ocaml, js_of_ocaml). An index past the target's int crashes
-   in F64.to_u64_try, never wraps. *)
+   int (wasm_of_ocaml, js_of_ocaml). *)
 let parsed = (Rlist.fold (bytes) (0.0) ((fun accumulated byte ->
 (let evaluated_1 = (F64.times (accumulated) (10.0)) in
 let evaluated_2 = (U8.to_f64 ((U8.minus (byte) (48 (* '0' *))))) in
 (F64.plus (evaluated_1) (evaluated_2)))))) in
 (if (F64.is_lt (parsed) (4294967295.0)) then (begin
-(Rtry.map_err ((F64.to_u64_try (parsed))) ((fun _ -> Not_index)))
+Ok (parsed)
 end)
 else (begin
 Error (Not_index)
@@ -407,17 +417,20 @@ Error (Not_index)
 end))))
 end
 
+(* The position in a list of the index a key spells (position_of_index). *)
+let index_of_key (key : Rstr.t) : (int, index_of_key_error) result = Result.map position_of_index (index_number_of_key key)
+
 let properties_in_key_order (properties : Heap.property Rlist.t) : Heap.property Rlist.t =
 begin
 let indexed = ref (Rlist.empty) in
 let named = ref (Rlist.empty) in
 Rlist.iter (properties) (fun p ->
 begin
-(match (index_of_key ((p : Heap.property).key)) with
-| Ok (position) -> (begin
+(match (index_number_of_key ((p : Heap.property).key)) with
+| Ok (index) -> (begin
 indexed := 
 (* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 364) *)
-(Rlist.append (!indexed) (({ index = position; prop = p } : properties_in_key_order_index_prop)));
+(Rlist.append (!indexed) (({ index = index; prop = p } : properties_in_key_order_index_prop)));
 ()
 end)
 | Error (Not_index) -> (begin
@@ -428,10 +441,10 @@ named :=
 end))
 end);
 let sorted = (Rlist.sort_with ~before:Before ~same:Same (!indexed) ((fun left right ->
-(if (U64.is_lt ((left).index) ((right).index)) then (begin
+(if (F64.is_lt ((left).index) ((right).index)) then (begin
 Before
 end)
-else ((if (U64.is_gt ((left).index) ((right).index)) then (begin
+else ((if (F64.is_gt ((left).index) ((right).index)) then (begin
 After
 end)
 else (begin

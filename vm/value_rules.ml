@@ -338,8 +338,7 @@ let index_of (subject : Heap.value) : (int, Inspect.index_of_key_error) result =
 (match subject with
 | Heap.Number (number) -> (begin
 (if (((F64.is_gte (number) (0.0))) && ((((F64.is_lt (number) (4294967295.0))) && ((F64.is_eq ((F64.div_trunc_by (number) (1.0))) (number)))))) then (begin
-(Rtry.map_err ((F64.to_u64_try (number))) ((fun _ ->
-Inspect.Not_index)))
+Ok ((Inspect.position_of_index (number)))
 end)
 else (begin
 Error (Inspect.Not_index)
@@ -409,8 +408,8 @@ let made = (if (Rlist.contains ~eq:U64.is_eq (numbered) (!place)) then (begin
 (match given with
 | (Heap.Null | Heap.Boolean (false)) -> (Heap.Number (0.0))
 | Heap.Boolean (true) -> (Heap.Number (1.0))
-| Heap.Text (text) -> ((match (Inspect.index_of_key ((Text_value.to_string (text)))) with
-| Ok (index) -> (Heap.Number ((U64.to_f64 (index))))
+| Heap.Text (text) -> ((match (Inspect.index_number_of_key ((Text_value.to_string (text)))) with
+| Ok (index) -> (Heap.Number (index))
 | Error (_) -> ((raise (Early_return (None))))))
 | (Heap.Number (_) | Heap.Undefined) -> (given)
 | _ -> ((raise (Early_return (None)))))

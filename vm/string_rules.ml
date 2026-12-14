@@ -209,8 +209,11 @@ let text_method_of (machine : Value_rules.machine) (text : Text_value.t) (name :
   | "split" -> (
     let limit =
       match Builtin_arguments.at arguments 1 with
-      | Heap.Number most when F64.is_gte most 0.0 && F64.is_eq (F64.div_trunc_by most 1.0) most ->
-        Some (Some (match F64.to_u64_try most with Ok value -> value | Error _ -> 0))
+      | Heap.Number most ->
+        (* JavaScript reads the limit as ToUint32 (2^32 is 0, -1 is 2^32 - 1,
+           1.5 is 1); the count of pieces is under every int, so a limit past
+           the target's int stands for all of them. *)
+        Some (Some (Inspect.position_of_index (Js_word.unsigned_of_word (Js_word.word_of most))))
       | Heap.Undefined -> Some None
       | _ -> None
     in

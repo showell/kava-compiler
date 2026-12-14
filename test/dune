@@ -63,3 +63,11 @@
  (modules test_js_word)
  (libraries vm)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
+
+; Array indices and split's limit past a 31- or 32-bit int, run on the VM
+; (test_big_indices.ml); the browser build runs it too.
+(test
+ (name test_big_indices)
+ (modules test_big_indices)
+ (libraries vm_commands)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
