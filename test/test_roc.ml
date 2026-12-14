@@ -56,7 +56,7 @@ let reference_shortest x =
    doubles of 16 and 17 digits, which every path also takes often. *)
 type sampling =
   | Every_double
-  | Short_ones_and_every_tenth (* each of 15 digits or fewer, and every tenth of the rest *)
+  | Short_ones_and_every_tenth (* each that 15 digits read back, and every tenth of the rest *)
 
 (* The doubles F64.shortest is held to the reference on, by class: each a
    name, its sampling, and its values (positive, finite, not 0; signs and
@@ -64,7 +64,9 @@ type sampling =
    repeats. The sample keeps every path through F64.shortest these
    doubles take (normal or subnormal, the precision found, the candidate
    taken, a tie or a carry met): 85 of 85, where every tenth of each class
-   kept 77 (a traced copy of F64.shortest, 2026-12-14).
+   kept 77 (a traced copy of F64.shortest, 2026-12-14; the sample chosen
+   by `%.15g` reading back is the same 62,000 doubles as by the answer's
+   length).
    `test_roc.exe full` compares every double (scripts/long_inputs_full.shale). *)
 let shortest_cases () =
   let state = Random.State.make [| 20261214 |] in
@@ -644,7 +646,10 @@ let () =
     match sampling with
     | Every_double -> values
     | Short_ones_and_every_tenth when is_full -> values
-    | Short_ones_and_every_tenth -> List.filteri (fun i x -> i mod 10 = 0 || String.length (fst (F64.shortest x)) <= 15) values
+    | Short_ones_and_every_tenth ->
+      (* Chosen by the double alone, never by F64.shortest's answer, so a
+         shortest that fails to shorten can't take a double out. *)
+      List.filteri (fun i x -> i mod 10 = 0 || float_of_string (Printf.sprintf "%.15g" x) = x) values
   in
   let compared = ref 0 in
   List.iter
