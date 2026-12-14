@@ -18,7 +18,7 @@ type host = { emit : (effect_ -> unit); pointer : (axis -> float); key : (Rstr.t
 
 type turtle = { x : float; y : float; heading : float; pen : key_state }
 
-type given = { arguments : Heap.value Rlist.t; store : Heap_store.t }
+type given = { arguments : Builtin_arguments.t; store : Heap_store.t }
 
 type moved_drawn = 
 (* port-suspect 2 anonymous-union-type: named for the union in Moved's field drawn (Roc line 337) *)
@@ -44,7 +44,7 @@ type color_at_argument =
 
 type moved_argument = 
 (* port-suspect 2 anonymous-record-type: named for the record moved takes as argument (Roc line 340) *)
-{ move : Heap.move; arguments : Heap.value Rlist.t }
+{ move : Heap.move; arguments : Builtin_arguments.t }
 
 type went_argument = 
 (* port-suspect 2 anonymous-record-type: named for the record went takes as argument (Roc line 373) *)
@@ -77,16 +77,16 @@ let bytes = (Rstr.to_utf8 (color)) in
 (((not ((Rlist.is_empty (bytes))))) && ((((U64.is_lte ((Rlist.len (bytes))) (64))) && ((Rlist.all (bytes) (is_color_byte))))))
 end
 
-let color_at (arguments : Heap.value Rlist.t) ~position:(position) ~name:(name) : Rstr.t =
-(match (Rlist.get (arguments) (position)) with
-| Ok (Heap.Text (color)) when (is_color_text ((Text_value.to_string (color)))) -> ((Text_value.to_string (color)))
+let color_at (arguments : Builtin_arguments.t) ~position:(position) ~name:(name) : Rstr.t =
+(match (Builtin_arguments.at arguments position) with
+| Heap.Text (color) when (is_color_text ((Text_value.to_string (color)))) -> ((Text_value.to_string (color)))
 | _ -> ((raise (Run_status.Refused (Run_status.Unsupported (("unsupported: " ^ (name) ^ " of anything but a CSS color string")))))))
 
-let corners (store : Heap_store.t) (arguments : Heap.value Rlist.t) : float Rlist.t =
+let corners (store : Heap_store.t) (arguments : Builtin_arguments.t) : float Rlist.t =
 begin
 let refused = Run_status.Unsupported ("unsupported: polygon(points) of anything but an array of three or more [x, y] arrays") in
-let points = (match (Rlist.first (arguments)) with
-| Ok (Heap.Reference (id)) -> ((match (Heap_store.cell (store) (id)) with
+let points = (match (Builtin_arguments.at arguments 0) with
+| Heap.Reference (id) -> ((match (Heap_store.cell (store) (id)) with
 | Heap.Array (items) -> (items)
 | _ -> (((raise (Run_status.Refused (refused)))))))
 | _ -> (((raise (Run_status.Refused (refused)))))) in
@@ -114,15 +114,15 @@ end);
 !coordinates))
 end
 
-let numbers_given (arguments : Heap.value Rlist.t) ~count:(count) ~call:(call) : float Rlist.t =
+let numbers_given (arguments : Builtin_arguments.t) ~count:(count) ~call:(call) : float Rlist.t =
 begin
 let got = ref (Rlist.empty) in
 let i = (0) in
 let ok = ref (true) in
 let rec loop_1 i =
 (if (U64.is_lt (i) (count)) then (begin
-(match (Rlist.get (arguments) (i)) with
-| Ok (Heap.Number (number)) -> (begin
+(match (Builtin_arguments.at arguments i) with
+| Heap.Number (number) -> (begin
 got := (Rlist.append (!got) (number));
 ()
 end)
@@ -143,11 +143,11 @@ in
 loop_1 i
 end
 
-let optional_number (arguments : Heap.value Rlist.t) ~position:(position) ~default:(default) ~name:(name) : float =
-(match (Rlist.get (arguments) (position)) with
-| Ok (Heap.Number (number)) -> (number)
-| (Ok (Heap.Undefined) | Error (Out_of_bounds)) -> (default)
-| Ok (_) -> ((raise (Run_status.Refused (Run_status.Unsupported (("unsupported: " ^ (name) ^ " of anything but a number there")))))))
+let optional_number (arguments : Builtin_arguments.t) ~position:(position) ~default:(default) ~name:(name) : float =
+(match (Builtin_arguments.at arguments position) with
+| Heap.Number (number) -> (number)
+| Heap.Undefined -> (default)
+| _ -> ((raise (Run_status.Refused (Run_status.Unsupported (("unsupported: " ^ (name) ^ " of anything but a number there")))))))
 
 (* port-suspect 4 long-function: 92 lines (Roc line 133) *)
 
@@ -194,11 +194,11 @@ let evaluated_4 = (at (n) (3)) in
 end)
 | Heap.Polygon -> (Polygon ((corners (store) (arguments))))
 | Heap.Words -> (begin
-let words = (match (Rlist.first (arguments)) with
-| Ok (Heap.Text (text)) -> ((Text_value.to_string (text)))
-| Ok (Heap.Number (number)) -> ((Number_text.number_text (number)))
+let words = (match (Builtin_arguments.at arguments 0) with
+| Heap.Text (text) -> ((Text_value.to_string (text)))
+| Heap.Number (number) -> ((Number_text.number_text (number)))
 | _ -> (((raise (Run_status.Refused (Run_status.Unsupported ("unsupported: text(words, x, y, size) of words that are not a string or a number"))))))) in
-let n = (numbers_given ((Rlist.drop_first (arguments) (1))) ~count:(2) ~call:("text(words, x, y, size)")) in
+let n = (numbers_given ((Builtin_arguments.of_values (Builtin_arguments.values_from arguments 1))) ~count:(2) ~call:("text(words, x, y, size)")) in
 (let evaluated_2 = (at (n) (0)) in
 let evaluated_3 = (at (n) (1)) in
 let evaluated_4 = (optional_number (arguments) ~position:(3) ~default:(16.0) ~name:("text")) in

@@ -171,7 +171,8 @@ let with_slot (machine : machine) (slot : int) (value : Heap.value) : machine =
 let local_set (machine : machine) (slot : int) : machine =
 (dropped ((with_slot (machine) (slot) ((value_at (machine) (1))))) (1))
 
-let arguments_of (machine : machine) (count : int) : Heap.value Rlist.t =
+(* The top count values as a list, for a cell that keeps them. *)
+let top_values (machine : machine) (count : int) : Heap.value Rlist.t =
 begin
 let values = ((Rlist.with_capacity (count))) in
 let at = (
@@ -181,7 +182,7 @@ let rec loop_1 at values =
 (if (U64.is_lt (at) ((machine : machine).top)) then (begin
 let values = (Rlist.append (values) (
 (* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 244) *)
-(match (Rlist.get ((machine).stack) (at)) with Ok value -> value | Error _ -> (Crash.crash "Machine.arguments_of: below the stack's end")))) in
+(match (Rlist.get ((machine).stack) (at)) with Ok value -> value | Error _ -> (Crash.crash "Machine.top_values: below the stack's end")))) in
 let at = (U64.plus (at) (1)) in
 (loop_1 (at) (values))
 end)
@@ -189,6 +190,10 @@ else (values))
 in
 loop_1 at values
 end
+
+(* The top count values, a builtin's arguments. *)
+let builtin_arguments (machine : machine) (count : int) : Builtin_arguments.t =
+  Builtin_arguments.of_values (top_values machine count)
 
 let allocated (machine : machine) (cell : Heap.cell) : machine =
 begin

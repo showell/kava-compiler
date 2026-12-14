@@ -50,7 +50,7 @@ Once | Repeating
 
 type timer_requested_argument = 
 (* port-suspect 2 anonymous-record-type: named for the record timer_requested takes as argument (Roc line 279) *)
-{ repeats : timer_requested_repeats; arguments : Heap.value Rlist.t; 
+{ repeats : timer_requested_repeats; arguments : Builtin_arguments.t; 
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 282) *)
 at : Lexer.source_position; timer : int; clock : float }
 
@@ -187,21 +187,20 @@ let name = (match repeats with
 | Once -> ("setTimeout")
 | Repeating -> ("setInterval")) in
 let callback = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 291) *)
-(match (Rlist.first (arguments)) with Ok value -> value | Error _ -> Heap.Undefined) in
-let delay = (match (Rlist.get (arguments) (1)) with
-| Ok (Heap.Number (ms)) -> (Some ((if (((F64.is_gte (ms) (1.0))) && ((F64.is_lte (ms) (2147483647.0)))) then (begin
+(Builtin_arguments.at arguments 0) in
+let delay = (match (Builtin_arguments.at arguments 1) with
+| Heap.Number (ms) -> (Some ((if (((F64.is_gte (ms) (1.0))) && ((F64.is_lte (ms) (2147483647.0)))) then (begin
 ms
 end)
 else (begin
 1.0
 end))))
-| (Ok (Heap.Undefined) | Error (Out_of_bounds)) -> (Some (1.0))
-| Ok (_) -> (None)) in
+| Heap.Undefined -> (Some (1.0))
+| _ -> (None)) in
 (if (not ((Value_rules.is_callable ((machine : Value_rules.machine).store) (callback)))) then (begin
 (timer_refused (machine) (((name) ^ "(callback, ms) of a callback that is not a function")) (at))
 end)
-else ((if (U64.is_gt ((Rlist.len (arguments))) (2)) then (begin
+else ((if (U64.is_gt ((Builtin_arguments.count arguments)) (2)) then (begin
 (timer_refused (machine) (((name) ^ "'s arguments after the delay")) (at))
 end)
 else (begin
@@ -218,9 +217,9 @@ end)
 end))))
 end
 
-let timer_named (store : Heap_store.t) (arguments : Heap.value Rlist.t) : timer_named_result =
-(match (Rlist.first (arguments)) with
-| Ok (Heap.Reference (id)) -> ((match (Heap_store.cell (store) (id)) with
+let timer_named (store : Heap_store.t) (arguments : Builtin_arguments.t) : timer_named_result =
+(match (Builtin_arguments.at arguments 0) with
+| Heap.Reference (id) -> ((match (Heap_store.cell (store) (id)) with
 | Heap.Timer_handle (number) -> (Some (number))
 | _ -> (None)))
 | _ -> (None))

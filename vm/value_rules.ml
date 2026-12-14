@@ -374,21 +374,21 @@ let items_of (store : Heap_store.t) (id : int) : Heap.value Rlist.t =
 | Heap.Array (items) -> (items)
 | _ -> ((Crash.crash "ValueRules.items_of: the interpreter asks only an array for its items")))
 
-let is_numbered (arguments : Heap.value Rlist.t) (numbered : int Rlist.t) : bool =
+let is_numbered (arguments : Builtin_arguments.t) (numbered : int Rlist.t) : bool =
 (Rlist.all (numbered) ((fun place ->
-(match (Rlist.get (arguments) (place)) with
-| (Ok (Heap.Number (_)) | Ok (Heap.Undefined) | Error (Out_of_bounds)) -> (true)
-| Ok (_) -> (false)))))
+(match (Builtin_arguments.at arguments place) with
+| (Heap.Number (_) | Heap.Undefined) -> (true)
+| _ -> (false)))))
 
-let numbered_places (arguments : Heap.value Rlist.t) (numbered : int Rlist.t) : Heap.value Rlist.t option =
+let numbered_places (arguments : Builtin_arguments.t) (numbered : int Rlist.t) : Builtin_arguments.t option =
 
 (* port-suspect 1 return-exception: early returns raise the function's Early_return (Roc line 509) *)
-let exception Early_return of Heap.value Rlist.t option in
+let exception Early_return of Builtin_arguments.t option in
 try
 begin
 let out = ref (Rlist.empty) in
 let place = ref (0) in
-Rlist.iter (arguments) (fun given ->
+Rlist.iter (Builtin_arguments.to_values arguments) (fun given ->
 begin
 let made = (if (Rlist.contains ~eq:U64.is_eq (numbered) (!place)) then (begin
 (match given with
@@ -409,7 +409,7 @@ out :=
 place := ((!place) + (1));
 ()
 end);
-Some (!out)
+Some (Builtin_arguments.of_values !out)
 end
 with Early_return value -> value
 

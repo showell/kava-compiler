@@ -16,10 +16,10 @@ int option
 
 let positional_methods : Rstr.t Rlist.t = (Rlist.of_list [ "charAt"; "charCodeAt"; "slice"; "substring"; "indexOf"; "lastIndexOf"; "at"; "toUpperCase"; "toLowerCase"; "trim"; "trimStart"; "trimEnd" ])
 
-let is_empty_text_first (arguments : Heap.value Rlist.t) : bool =
-(match (Rlist.first (arguments)) with
-| Ok (Heap.Text (text)) -> ((Text_value.is_empty (text)))
-| _ -> (false))
+let is_empty_text_first (arguments : Builtin_arguments.t) : bool =
+(match (Builtin_arguments.text_at arguments 0) with
+| Some (text) -> ((Text_value.is_empty (text)))
+| None -> (false))
 
 let numbered_arguments (name : Rstr.t) : int Rlist.t =
 (match name with
@@ -65,14 +65,14 @@ let sliced (text : Text_value.t) ~(start_byte : int) ~(end_byte : int) : Heap.va
 let index_number (found : int option) : float =
   match found with Some byte_index -> float_of_int byte_index | None -> -1.0
 
-let text_padded (machine : Value_rules.machine) (text_value : Text_value.t) (arguments : Heap.value Rlist.t) (side : side) (site : Lexer.source_position) : Value_rules.got =
+let text_padded (machine : Value_rules.machine) (text_value : Text_value.t) (arguments : Builtin_arguments.t) (side : side) (site : Lexer.source_position) : Value_rules.got =
 begin
-let fill_given = (match (Rlist.get (arguments) (1)) with
-| Ok (Heap.Text (given)) -> (Some (given))
-| Error (Out_of_bounds) -> (Some ((Text_value.of_ascii_byte (32 (* ' ' *)))))
-| _ -> (None)) in
-(match ((Rlist.first (arguments)), fill_given) with
-| (Ok (Heap.Number (wanted)), Some (pad_value)) when (((Text_value.is_ascii (text_value))) && ((((Text_value.is_ascii (pad_value))) && ((((F64.is_eq ((F64.div_trunc_by (wanted) (1.0))) (wanted))) && ((F64.is_lt (wanted) (100000000.0)))))))) -> (begin
+(* A fill left out pads with a space; an undefined one is refused, as
+   the Roc refuses it. *)
+let fill_given = (if not (Builtin_arguments.is_given arguments 1) then Some ((Text_value.of_ascii_byte (32 (* ' ' *))))
+else Builtin_arguments.text_at arguments 1) in
+(match ((Builtin_arguments.at arguments 0), fill_given) with
+| (Heap.Number (wanted), Some (pad_value)) when (((Text_value.is_ascii (text_value))) && ((((Text_value.is_ascii (pad_value))) && ((((F64.is_eq ((F64.div_trunc_by (wanted) (1.0))) (wanted))) && ((F64.is_lt (wanted) (100000000.0)))))))) -> (begin
 let text = (Text_value.to_string (text_value)) in
 let pad_text = (Text_value.to_string (pad_value)) in
 let count = (Rstr.count_utf8_bytes (text)) in
@@ -116,13 +116,9 @@ let text_replaced_once (text : Rstr.t) (phrase : Rstr.t) (replacement : Rstr.t) 
    on the value's bytes in place (Text_value); the methods that make a new
    text from the whole (replace, case, repeat, split by a phrase) take its
    string, the method's own order of cost. *)
-let text_method_of (machine : Value_rules.machine) (text : Text_value.t) (name : Rstr.t) (arguments : Heap.value Rlist.t) (site : Lexer.source_position) : Value_rules.got =
-  let text_argument position =
-    match Rlist.get arguments position with
-    | Ok (Heap.Text phrase) -> Some phrase
-    | _ -> None
-  in
-  let argument position = match Rlist.get arguments position with Ok value -> value | Error _ -> Heap.Undefined in
+let text_method_of (machine : Value_rules.machine) (text : Text_value.t) (name : Rstr.t) (arguments : Builtin_arguments.t) (site : Lexer.source_position) : Value_rules.got =
+  let text_argument position = Builtin_arguments.text_at arguments position in
+  let argument position = Builtin_arguments.at arguments position in
   let count = Text_value.length_in_bytes text in
   let place_of given =
     match given with
@@ -170,7 +166,7 @@ let text_method_of (machine : Value_rules.machine) (text : Text_value.t) (name :
       got (Heap.Number (index_number (Text_value.byte_index_from text ~phrase ~from_byte)))
     | None -> refused "unsupported: `indexOf` of anything but a string")
   | "lastIndexOf" -> (
-    match (text_argument 0, Rlist.len arguments) with
+    match (text_argument 0, Builtin_arguments.count arguments) with
     | Some phrase, 1 -> got (Heap.Number (index_number (Text_value.last_byte_index text ~phrase)))
     | _ -> refused "unsupported: `lastIndexOf` of anything but a string, or from a position")
   | "includes" -> (
@@ -180,11 +176,11 @@ let text_method_of (machine : Value_rules.machine) (text : Text_value.t) (name :
       got (Heap.Boolean (Text_value.byte_index_from text ~phrase ~from_byte <> None))
     | None -> refused "unsupported: `includes` of anything but a string")
   | "startsWith" -> (
-    match (text_argument 0, Rlist.len arguments) with
+    match (text_argument 0, Builtin_arguments.count arguments) with
     | Some prefix, 1 -> got (Heap.Boolean (Text_value.starts_with text ~prefix))
     | _ -> refused "unsupported: `startsWith` of anything but a string, or from a position")
   | "endsWith" -> (
-    match (text_argument 0, Rlist.len arguments) with
+    match (text_argument 0, Builtin_arguments.count arguments) with
     | Some suffix, 1 -> got (Heap.Boolean (Text_value.ends_with text ~suffix))
     | _ -> refused "unsupported: `endsWith` of anything but a string, or to a position")
   | "at" -> (
@@ -205,17 +201,17 @@ let text_method_of (machine : Value_rules.machine) (text : Text_value.t) (name :
   | "toUpperCase" -> made (Rstr.with_ascii_uppercased (flat text))
   | "toLowerCase" -> made (Rstr.with_ascii_lowercased (flat text))
   | "repeat" -> (
-    match Rlist.first arguments with
-    | Ok (Heap.Number times)
+    match Builtin_arguments.at arguments 0 with
+    | Heap.Number times
       when F64.is_gte times 0.0 && F64.is_eq (F64.div_trunc_by times 1.0) times && F64.is_lt times 100000000.0 ->
       made (Rstr.repeat (flat text) (match F64.to_u64_try times with Ok value -> value | Error _ -> 0))
     | _ -> refused "unsupported: `repeat` of anything but a whole number of times")
   | "split" -> (
     let limit =
-      match Rlist.get arguments 1 with
-      | Ok (Heap.Number most) when F64.is_gte most 0.0 && F64.is_eq (F64.div_trunc_by most 1.0) most ->
+      match Builtin_arguments.at arguments 1 with
+      | Heap.Number most when F64.is_gte most 0.0 && F64.is_eq (F64.div_trunc_by most 1.0) most ->
         Some (Some (match F64.to_u64_try most with Ok value -> value | Error _ -> 0))
-      | Ok Heap.Undefined | Error Out_of_bounds -> Some None
+      | Heap.Undefined -> Some None
       | _ -> None
     in
     let pieces =
@@ -236,14 +232,14 @@ let text_method_of (machine : Value_rules.machine) (text : Text_value.t) (name :
        the fault, as the Roc's loop keeps it. *)
     let out = ref text in
     let why' = ref "" in
-    Rlist.iter arguments (fun argument ->
+    Rlist.iter (Builtin_arguments.to_values arguments) (fun argument ->
         match Value_rules.text_of (machine : Value_rules.machine).store argument with
         | Ok phrase -> out := Text_value.appended !out (Text_value.of_string phrase)
         | Error (Run_status.Unsupported why) -> why' := why);
     if Rstr.is_eq !why' "" then got (Heap.Text !out) else Value_rules.fault_got machine (!why' ^ Value_rules.line_note site)
   | _ -> refused ("unsupported: the string method `" ^ name ^ "`")
 
-let text_method (machine : Value_rules.machine) (text : Text_value.t) (name : Rstr.t) (arguments : Heap.value Rlist.t) (site : Lexer.source_position) : Value_rules.got =
+let text_method (machine : Value_rules.machine) (text : Text_value.t) (name : Rstr.t) (arguments : Builtin_arguments.t) (site : Lexer.source_position) : Value_rules.got =
   if Rlist.contains ~eq:Rstr.is_eq positional_methods name && not (Text_value.is_ascii text) then
     Value_rules.fault_got machine ("unsupported: `" ^ name ^ "` on a string with non-ASCII text" ^ Value_rules.line_note site)
   else if Rstr.is_eq name "split" && is_empty_text_first arguments && not (Text_value.is_ascii text) then

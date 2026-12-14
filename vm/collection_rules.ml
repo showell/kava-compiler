@@ -155,7 +155,7 @@ let evaluated_2 =
 (* port-suspect 4 long-function: 51 lines (Roc line 168) *)
 
 (* port-suspect 3 deep-nesting: blocks 6 deep (Roc line 168) *)
-let collection_made (machine : Value_rules.machine) (collection : Value_rules.collection) (arguments : Heap.value Rlist.t) (site : Lexer.source_position) : Value_rules.got =
+let collection_made (machine : Value_rules.machine) (collection : Value_rules.collection) (arguments : Builtin_arguments.t) (site : Lexer.source_position) : Value_rules.got =
 begin
 let ({ machine = made; value = collection_value; _ } : Value_rules.got) = (Value_rules.alloc (machine) ((match collection with
 | Value_rules.Is_map -> (Heap.Map_of (Heap.empty_table))
@@ -164,8 +164,7 @@ let id = (match collection_value with
 | Heap.Reference (placed) -> (placed)
 | _ -> ((Crash.crash "CollectionRules.collection_made: an allocation answers a reference"))) in
 let given = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 180) *)
-(match (Rlist.first (arguments)) with Ok value -> value | Error _ -> Heap.Undefined) in
+(Builtin_arguments.at arguments 0) in
 (if (Value_rules.is_nullish (given)) then (begin
 ({ machine = made; value = collection_value } : Value_rules.got)
 end)
@@ -197,11 +196,10 @@ end))
 end
 
 (* port-suspect 4 long-function: 49 lines (Roc line 240) *)
-let collection_method (machine : Value_rules.machine) (({ id = id; collection = collection; _ } : collection_method_argument) : collection_method_argument) (name : Rstr.t) (arguments : Heap.value Rlist.t) (site : Lexer.source_position) : Value_rules.got =
+let collection_method (machine : Value_rules.machine) (({ id = id; collection = collection; _ } : collection_method_argument) : collection_method_argument) (name : Rstr.t) (arguments : Builtin_arguments.t) (site : Lexer.source_position) : Value_rules.got =
 begin
 let key = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 241) *)
-(match (Rlist.first (arguments)) with Ok value -> value | Error _ -> Heap.Undefined) in
+(Builtin_arguments.at arguments 0) in
 (match (collection, name) with
 | (Value_rules.Is_map, "get") -> (begin
 let table = (Heap.table_of ((Heap_store.cell ((machine : Value_rules.machine).store) (id)))) in
@@ -212,8 +210,7 @@ let found = (match (Heap.entry_value (table) (key)) with
 end)
 | (Value_rules.Is_map, "set") -> (begin
 let value = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 252) *)
-(match (Rlist.get (arguments) (1)) with Ok value -> value | Error _ -> Heap.Undefined) in
+(Builtin_arguments.at arguments 1) in
 ({ machine = ({ (machine) with store = (Heap_store.with_entry ((machine : Value_rules.machine).store) (id) (key) (value)) } : Value_rules.machine); value = Heap.Reference (id) } : Value_rules.got)
 end)
 | (Value_rules.Is_set, "add") -> (({ machine = ({ (machine) with store = (Heap_store.with_entry ((machine : Value_rules.machine).store) (id) (key) (key)) } : Value_rules.machine); value = Heap.Reference (id) } : Value_rules.got))

@@ -68,7 +68,7 @@ at : Lexer.source_position }
 
 type timer_set_argument = 
 (* port-suspect 2 anonymous-record-type: named for the record timer_set takes as argument (Roc line 901) *)
-{ repeats : Events.timer_requested_repeats; arguments : Heap.value Rlist.t; calling : calling }
+{ repeats : Events.timer_requested_repeats; arguments : Builtin_arguments.t; calling : calling }
 
 type stored_elsewhere_item_property = 
 (* port-suspect 2 anonymous-union-type: named for the union stored builds (Roc line 629) *)
@@ -599,7 +599,7 @@ end
 
 let array_made (machine : Machine.machine) (count : int) : Machine.machine =
 begin
-let items = (Machine.arguments_of (machine) (count)) in
+let items = (Machine.top_values (machine) (count)) in
 let ({ machine = made; id = id; _ } : Machine.placed) = (Machine.placed (machine) (Heap.Array (items))) in
 (Machine.replaced (made) (count) (Heap.Reference (id)))
 end
@@ -696,7 +696,7 @@ let placed =
 ({ machine = ({ (machine) with stack = placed } : Machine.machine); count = (U64.plus ((calling : calling).count) (1)) } : received)
 end)
 | Not_given -> (begin
-let arguments = (Machine.arguments_of (machine) ((calling : calling).count)) in
+let arguments = (Machine.top_values (machine) ((calling : calling).count)) in
 let shifted = ((Machine.pushed ((Machine.dropped (machine) ((calling : calling).count))) (Heap.Undefined))) in
 let shifted = Rlist.fold_left (fun shifted argument ->
 begin
@@ -732,7 +732,7 @@ done;
 !taken
 end)
 | Bytecode.Packed (slot) -> (begin
-let arguments = (Machine.arguments_of (machine) (given)) in
+let arguments = (Machine.top_values (machine) (given)) in
 let ({ machine = packed; id = id; _ } : Machine.placed) = (Machine.placed ((Machine.dropped (machine) (given))) (Heap.Array (arguments))) in
 let taken = ref (packed) in
 let count = ref (0) in
@@ -866,7 +866,7 @@ let constructed (machine : Machine.machine) ~count:(count) ~callee:(callee) ~at:
 at) : Machine.machine =
 begin
 let maker = (Machine.value_at (machine) ((U64.plus (count) (1)))) in
-let arguments = (Machine.arguments_of (machine) (count)) in
+let arguments = (Machine.builtin_arguments (machine) (count)) in
 let ({ store = store; machine = rest; _ } : Machine.lent) = (Machine.lent (machine)) in
 (let evaluated_2 = (Builtin_rules.constructed ((Machine.shell (store) (rest))) (maker) (callee) (arguments) (at)) in
 let evaluated_3 = 

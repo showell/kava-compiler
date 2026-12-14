@@ -83,7 +83,7 @@ let numbered_arguments (name : Rstr.t) : int Rlist.t =
 | _ -> (Rlist.empty))
 
 (* port-suspect 4 long-function: 237 lines (Roc line 108) *)
-let rec array_method (machine : Value_rules.machine) (id : int) (name : Rstr.t) (arguments : Heap.value Rlist.t) (site : Lexer.source_position) : Value_rules.got =
+let rec array_method (machine : Value_rules.machine) (id : int) (name : Rstr.t) (arguments : Builtin_arguments.t) (site : Lexer.source_position) : Value_rules.got =
 (match name with
 | _ when (not ((Value_rules.is_numbered (arguments) ((numbered_arguments (name)))))) -> (begin
 let places = (numbered_arguments (name)) in
@@ -95,7 +95,7 @@ let why = (Value_rules.unnumbered_why (name) (site)) in
 end))
 end)
 | "push" -> (begin
-let pushed = ({ (machine) with store = (Heap_store.with_items_pushed ((machine : Value_rules.machine).store) (id) (arguments)) } : Value_rules.machine) in
+let pushed = ({ (machine) with store = (Heap_store.with_items_pushed ((machine : Value_rules.machine).store) (id) ((Builtin_arguments.to_values arguments))) } : Value_rules.machine) in
 ({ machine = pushed; value = Heap.Number ((U64.to_f64 ((item_count ((pushed : Value_rules.machine).store) (id))))) } : Value_rules.got)
 end)
 | "pop" -> (begin
@@ -111,10 +111,9 @@ let last = (item_at ((machine : Value_rules.machine).store) (id) (
 end))
 end)
 | "join" -> (begin
-let separator = (match (Rlist.first (arguments)) with
-| Ok (Heap.Text (text)) -> (Some ((Text_value.to_string (text))))
-| Ok (Heap.Undefined) -> (Some (","))
-| Error (List_was_empty) -> (Some (","))
+let separator = (match (Builtin_arguments.at arguments 0) with
+| Heap.Text (text) -> (Some ((Text_value.to_string (text))))
+| Heap.Undefined -> (Some (","))
 | _ -> (None)) in
 (match separator with
 | Some (text) -> (begin
@@ -149,40 +148,35 @@ end)
 end)
 | "indexOf" -> (begin
 let target = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 183) *)
-(match (Rlist.first (arguments)) with Ok value -> value | Error _ -> Heap.Undefined) in
+(Builtin_arguments.at arguments 0) in
 let items = (Value_rules.items_of ((machine : Value_rules.machine).store) (id)) in
 
 (* port-suspect 1 bare-preposition-name: from is a preposition alone (Roc line 185) *)
 let from = (Value_rules.relative_index (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 185) *)
-(match (Rlist.get (arguments) (1)) with Ok value -> value | Error _ -> Heap.Undefined)) ((Rlist.len (items))) (0)) in
+(Builtin_arguments.at arguments 1)) ((Rlist.len (items))) (0)) in
 let found = (first_place (items) (from) ((fun item ->
 (Value_rules.is_strictly_equal (item) (target))))) in
 ({ machine = machine; value = Heap.Number ((place_number (found))) } : Value_rules.got)
 end)
 | "includes" -> (begin
 let target = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 190) *)
-(match (Rlist.first (arguments)) with Ok value -> value | Error _ -> Heap.Undefined) in
+(Builtin_arguments.at arguments 0) in
 let items = (Value_rules.items_of ((machine : Value_rules.machine).store) (id)) in
 
 (* port-suspect 1 bare-preposition-name: from is a preposition alone (Roc line 192) *)
 let from = (Value_rules.relative_index (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 192) *)
-(match (Rlist.get (arguments) (1)) with Ok value -> value | Error _ -> Heap.Undefined)) ((Rlist.len (items))) (0)) in
+(Builtin_arguments.at arguments 1)) ((Rlist.len (items))) (0)) in
 let found = (first_place (items) (from) ((fun item ->
 (Value_rules.is_same_value_zero (item) (target))))) in
 ({ machine = machine; value = Heap.Boolean (((found) <> (No_place))) } : Value_rules.got)
 end)
 | "lastIndexOf" -> (begin
-(if (U64.is_gt ((Rlist.len (arguments))) (1)) then (begin
+(if (U64.is_gt ((Builtin_arguments.count arguments)) (1)) then (begin
 (Value_rules.fault_got (machine) (("unsupported: `lastIndexOf` from a position" ^ ((Value_rules.line_note (site))))))
 end)
 else (begin
 let target = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 203) *)
-(match (Rlist.first (arguments)) with Ok value -> value | Error _ -> Heap.Undefined) in
+(Builtin_arguments.at arguments 0) in
 let items = (Value_rules.items_of ((machine : Value_rules.machine).store) (id)) in
 let found = (last_place (items) ((fun item ->
 (Value_rules.is_strictly_equal (item) (target))))) in
@@ -192,8 +186,7 @@ end)
 | "at" -> (begin
 let items = (Value_rules.items_of ((machine : Value_rules.machine).store) (id)) in
 let found = (match (Value_rules.at_index (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 214) *)
-(match (Rlist.first (arguments)) with Ok value -> value | Error _ -> Heap.Undefined)) ((Rlist.len (items)))) with
+(Builtin_arguments.at arguments 0)) ((Rlist.len (items)))) with
 | Ok (position) -> (
 (* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 215) *)
 (match (Rlist.get (items) (position)) with Ok value -> value | Error _ -> Heap.Undefined))
@@ -207,7 +200,7 @@ let items = (Value_rules.items_of ((machine : Value_rules.machine).store) (id)) 
 | Error (List_was_empty) -> (({ machine = machine; value = Heap.Undefined } : Value_rules.got)))
 end)
 | "unshift" -> (begin
-let grown = (Rlist.concat (arguments) ((Value_rules.items_of ((machine : Value_rules.machine).store) (id)))) in
+let grown = (Rlist.concat ((Builtin_arguments.to_values arguments)) ((Value_rules.items_of ((machine : Value_rules.machine).store) (id)))) in
 let count = (Rlist.len (grown)) in
 (let evaluated_1 = ({ (machine) with store = (Heap_store.with_items ((machine : Value_rules.machine).store) (id) (grown)) } : Value_rules.machine) in
 let evaluated_2 = Heap.Number ((U64.to_f64 (count))) in
@@ -217,10 +210,9 @@ end)
 let items = (Value_rules.items_of ((machine : Value_rules.machine).store) (id)) in
 let count = (Rlist.len (items)) in
 let start = (Value_rules.relative_index (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 241) *)
-(match (Rlist.get (arguments) (0)) with Ok value -> value | Error _ -> Heap.Undefined)) (count) (0)) in
-let removing = (match (Rlist.get (arguments) (1)) with
-| Error (Out_of_bounds) -> ((if (Rlist.is_empty (arguments)) then (begin
+(Builtin_arguments.at arguments 0)) (count) (0)) in
+let removing = (match (if Builtin_arguments.is_given arguments 1 then Some (Builtin_arguments.at arguments 1) else None) with
+| None -> ((if (Builtin_arguments.count arguments = 0) then (begin
 0
 end)
 else (begin
@@ -228,7 +220,7 @@ else (begin
 (* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 246) *)
 (U64.minus (count) (start))
 end)))
-| Ok (Heap.Number (wanted)) -> (begin
+| Some (Heap.Number (wanted)) -> (begin
 (if (((F64.is_nan (wanted))) || ((F64.is_lte (wanted) (0.0)))) then (begin
 0
 end)
@@ -245,10 +237,10 @@ else (begin
 (match (F64.to_u64_try ((F64.div_trunc_by (wanted) (1.0)))) with Ok value -> value | Error _ -> 0)
 end))))
 end)
-| Ok (_) -> (0)) in
+| Some (_) -> (0)) in
 let removed = (Rlist.sublist (items) ~start:(start) ~len:(removing)) in
 let kept = (let evaluated_1 = (let evaluated_1 = (Rlist.sublist (items) ~start:(0) ~len:(start)) in
-let evaluated_2 = (Rlist.drop_first (arguments) (2)) in
+let evaluated_2 = (Builtin_arguments.values_from arguments 2) in
 (Rlist.concat (evaluated_1) (evaluated_2))) in
 let evaluated_2 = (Rlist.drop_first (items) ((U64.plus (start) (removing)))) in
 (Rlist.concat (evaluated_1) (evaluated_2))) in
@@ -258,20 +250,17 @@ end)
 let items = (Value_rules.items_of ((machine : Value_rules.machine).store) (id)) in
 let count = (Rlist.len (items)) in
 let value = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 269) *)
-(match (Rlist.first (arguments)) with Ok value -> value | Error _ -> Heap.Undefined) in
+(Builtin_arguments.at arguments 0) in
 
 (* port-suspect 1 bare-preposition-name: from is a preposition alone (Roc line 270) *)
 let from = (Value_rules.relative_index (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 270) *)
-(match (Rlist.get (arguments) (1)) with Ok value -> value | Error _ -> Heap.Undefined)) (count) (0)) in
+(Builtin_arguments.at arguments 1)) (count) (0)) in
 
 (* port-suspect 1 keyword-rename: to is an OCaml keyword (Roc line 271) *)
 
 (* port-suspect 1 bare-preposition-name: to_ is a preposition alone (Roc line 271) *)
 let to_ = (Value_rules.relative_index (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 271) *)
-(match (Rlist.get (arguments) (2)) with Ok value -> value | Error _ -> Heap.Undefined)) (count) (count)) in
+(Builtin_arguments.at arguments 2)) (count) (count)) in
 let filled = (Rlist.map_with_index (items) ((fun item position ->
 (if (((U64.is_gte (position) (from))) && ((U64.is_lt (position) (to_)))) then (begin
 value
@@ -282,8 +271,8 @@ end))))) in
 ({ machine = ({ (machine) with store = (Heap_store.with_items ((machine : Value_rules.machine).store) (id) (filled)) } : Value_rules.machine); value = Heap.Reference (id) } : Value_rules.got)
 end)
 | "flat" -> (begin
-let depth = (match (Rlist.first (arguments)) with
-| Ok (Heap.Number (levels)) when (F64.is_gte (levels) (1.0)) -> ((if (((F64.is_infinite (levels))) || ((F64.is_gt (levels) (1000.0)))) then (begin
+let depth = (match (Builtin_arguments.at arguments 0) with
+| Heap.Number (levels) when (F64.is_gte (levels) (1.0)) -> ((if (((F64.is_infinite (levels))) || ((F64.is_gt (levels) (1000.0)))) then (begin
 1000
 end)
 else (begin
@@ -291,7 +280,7 @@ else (begin
 (* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 290) *)
 (match (F64.to_u64_try ((F64.div_trunc_by (levels) (1.0)))) with Ok value -> value | Error _ -> 0)
 end)))
-| Ok (Heap.Number (_)) -> (0)
+| Heap.Number (_) -> (0)
 | _ -> (1)) in
 (Value_rules.alloc (machine) (Heap.Array ((flattened ((machine : Value_rules.machine).store) ((Value_rules.items_of ((machine : Value_rules.machine).store) (id))) (depth)))))
 end)
@@ -301,15 +290,13 @@ let count = (Rlist.len (items)) in
 
 (* port-suspect 1 bare-preposition-name: from is a preposition alone (Roc line 300) *)
 let from = (Value_rules.relative_index (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 300) *)
-(match (Rlist.get (arguments) (0)) with Ok value -> value | Error _ -> Heap.Undefined)) (count) (0)) in
+(Builtin_arguments.at arguments 0)) (count) (0)) in
 
 (* port-suspect 1 keyword-rename: to is an OCaml keyword (Roc line 301) *)
 
 (* port-suspect 1 bare-preposition-name: to_ is a preposition alone (Roc line 301) *)
 let to_ = (Value_rules.relative_index (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 301) *)
-(match (Rlist.get (arguments) (1)) with Ok value -> value | Error _ -> Heap.Undefined)) (count) (count)) in
+(Builtin_arguments.at arguments 1)) (count) (count)) in
 let cut = (if (U64.is_gt (to_) (from)) then (begin
 (Rlist.sublist (items) ~start:(from) ~len:(
 (* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 303) *)
@@ -336,7 +323,7 @@ let out = (match argument with
 (* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 317) *)
 (Rlist.append (out) (argument)))) in
 out
-end) out (arguments) in
+end) out ((Builtin_arguments.to_values arguments)) in
 (Value_rules.alloc (machine) (Heap.Array (out)))
 end)
 | "reverse" -> (begin

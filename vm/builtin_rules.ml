@@ -32,17 +32,17 @@ type globals_name_value =
 (* port-suspect 2 anonymous-record-type: named for the record globals builds; it has the field types of Heap.Property under other names (Roc line 529) *)
 { name : Rstr.t; value : Heap.value }
 
-let error_made (machine : Value_rules.machine) (name : Heap.error_name) (arguments : Heap.value Rlist.t) (site : Lexer.source_position) : Value_rules.got =
+let error_made (machine : Value_rules.machine) (name : Heap.error_name) (arguments : Builtin_arguments.t) (site : Lexer.source_position) : Value_rules.got =
 begin
-let message = (match (Rlist.first (arguments)) with
-| (Ok (Heap.Undefined) | Error (List_was_empty)) -> (Ok (""))
-| Ok (given) -> ((Value_rules.text_of ((machine : Value_rules.machine).store) (given)))) in
+(* A message left out and an undefined one both give "". *)
+let message = (if Builtin_arguments.is_absent arguments 0 then (Ok (""))
+else ((Value_rules.text_of ((machine : Value_rules.machine).store) (Builtin_arguments.at arguments 0)))) in
 (match message with
 | Ok (text) -> ((Value_rules.alloc (machine) (Heap.Failure (name, text))))
 | Error (Run_status.Unsupported (why)) -> ((Value_rules.fault_got (machine) (((why) ^ ((Value_rules.line_note (site))))))))
 end
 
-let constructed (machine : Value_rules.machine) (maker : Heap.value) (callee : Ast.expression) (arguments : Heap.value Rlist.t) (site : Lexer.source_position) : Value_rules.got =
+let constructed (machine : Value_rules.machine) (maker : Heap.value) (callee : Ast.expression) (arguments : Builtin_arguments.t) (site : Lexer.source_position) : Value_rules.got =
 (if (not ((Value_rules.is_running (machine)))) then (begin
 ({ machine = machine; value = Heap.Undefined } : Value_rules.got)
 end)
@@ -64,15 +64,10 @@ let made = (match maker with
 | None -> ((Value_rules.error_got (machine) (Heap.Type_error) ((((Value_rules.source_text (callee))) ^ " is not a constructor")) (site))))))
 end))
 
-let number_argument (arguments : Heap.value Rlist.t) (position : int) : float option =
-(match (Rlist.get (arguments) (position)) with
-| Ok (Heap.Number (number)) -> (Some (number))
-| _ -> (None))
-
-let math (machine : Value_rules.machine) (name : Rstr.t) (arguments : Heap.value Rlist.t) (
+let math (machine : Value_rules.machine) (name : Rstr.t) (arguments : Builtin_arguments.t) (
 (* port-suspect 1 keyword-rename: function is an OCaml keyword (Roc line 80) *)
 function_ : (float -> float)) (site : Lexer.source_position) : Value_rules.got =
-(match (number_argument (arguments) (0)) with
+(match (Builtin_arguments.number_at arguments 0) with
 | Some (number) -> (({ machine = machine; value = Heap.Number ((function_ (number))) } : Value_rules.got))
 | None -> ((Value_rules.fault_got (machine) (("unsupported: Math." ^ (name) ^ " of anything but a number" ^ ((Value_rules.line_note (site))))))))
 
@@ -113,13 +108,13 @@ end)
 | (Heap.Number (_) | Heap.Boolean (_)) -> (Ok (Rlist.empty))
 | _ -> (Error (Run_status.Unsupported ("unsupported: `Array.from` of null or undefined"))))
 
-let min_max (machine : Value_rules.machine) (arguments : Heap.value Rlist.t) (which : min_max_argument) (site : Lexer.source_position) : Value_rules.got =
+let min_max (machine : Value_rules.machine) (arguments : Builtin_arguments.t) (which : min_max_argument) (site : Lexer.source_position) : Value_rules.got =
 begin
 let best = ref ((match which with
 | Min -> ((F64.div_by (1.0) (0.0)))
 | Max -> ((F64.div_by (-1.0) (0.0))))) in
 let ok = ref (true) in
-Rlist.iter (arguments) (fun argument ->
+Rlist.iter (Builtin_arguments.to_values arguments) (fun argument ->
 begin
 (match argument with
 | Heap.Number (x) -> (begin
@@ -157,10 +152,10 @@ end))
 end
 
 (* port-suspect 4 long-function: 49 lines (Roc line 173) *)
-let object_listing (machine : Value_rules.machine) (arguments : Heap.value Rlist.t) (which : Heap.view) (site : Lexer.source_position) : Value_rules.got =
+let object_listing (machine : Value_rules.machine) (arguments : Builtin_arguments.t) (which : Heap.view) (site : Lexer.source_position) : Value_rules.got =
 begin
-let properties = (match (Rlist.first (arguments)) with
-| Ok (Heap.Reference (id)) -> ((match (Heap_store.cell ((machine : Value_rules.machine).store) (id)) with
+let properties = (match (Builtin_arguments.at arguments 0) with
+| Heap.Reference (id) -> ((match (Heap_store.cell ((machine : Value_rules.machine).store) (id)) with
 | Heap.Object (listed) -> (Ok ((Inspect.properties_in_key_order (listed))))
 | Heap.Instance (_, _) -> (Error (Some (Inspect.instance_listed)))
 | Heap.Array (items) -> (begin
@@ -216,13 +211,11 @@ let listed = (match (iterated : Collection_rules.iterated).values with
 ({ machine = walked; listed = listed } : array_from_values_result)
 end
 
-let is_mapped (arguments : Heap.value Rlist.t) : bool =
-(match (Rlist.get (arguments) (1)) with
-| (Ok (Heap.Undefined) | Error (Out_of_bounds)) -> (false)
-| Ok (_) -> (true))
+let is_mapped (arguments : Builtin_arguments.t) : bool =
+(not (Builtin_arguments.is_absent arguments 1))
 
 (* port-suspect 4 long-function: 196 lines (Roc line 227) *)
-let native_called (machine : Value_rules.machine) (native : Heap.native) (arguments : Heap.value Rlist.t) (site : Lexer.source_position) : Value_rules.got =
+let native_called (machine : Value_rules.machine) (native : Heap.native) (arguments : Builtin_arguments.t) (site : Lexer.source_position) : Value_rules.got =
 (match native with
 | Heap.Floor -> ((math (machine) ("floor") (arguments) (floor) (site)))
 | Heap.Ceil -> ((math (machine) ("ceil") (arguments) ((fun x ->
@@ -278,8 +271,8 @@ end)))) (site)))
 (F32.to_f64 ((F64.to_f32_wrap (x)))))) (site)))
 | Heap.Atan -> ((math (machine) ("atan") (arguments) ((fun x ->
 (F64.atan (x)))) (site)))
-| Heap.Pow -> ((match (let evaluated_1 = (number_argument (arguments) (0)) in
-let evaluated_2 = (number_argument (arguments) (1)) in
+| Heap.Pow -> ((match (let evaluated_1 = (Builtin_arguments.number_at arguments 0) in
+let evaluated_2 = (Builtin_arguments.number_at arguments 1) in
 (evaluated_1, evaluated_2)) with
 | (Some (x), Some (y)) -> (({ machine = machine; value = Heap.Number ((Value_rules.power (x) (y))) } : Value_rules.got))
 | _ -> ((Value_rules.fault_got (machine) (("unsupported: Math.pow of anything but two numbers" ^ ((Value_rules.line_note (site)))))))))
@@ -288,15 +281,15 @@ let evaluated_2 = (number_argument (arguments) (1)) in
 | Heap.Keys -> ((object_listing (machine) (arguments) ((Heap.Keys : Heap.view)) (site)))
 | Heap.Values -> ((object_listing (machine) (arguments) ((Heap.Values : Heap.view)) (site)))
 | Heap.Entries -> ((object_listing (machine) (arguments) ((Heap.Entries : Heap.view)) (site)))
-| Heap.String_of -> ((match (Rlist.first (arguments)) with
-| Ok (subject) -> ((match (Value_rules.text_of ((machine : Value_rules.machine).store) (subject)) with
+(* String() is "", String(undefined) is "undefined". *)
+| Heap.String_of when not (Builtin_arguments.is_given arguments 0) -> (({ machine = machine; value = Heap.Text (Text_value.empty) } : Value_rules.got))
+| Heap.String_of -> ((match (Value_rules.text_of ((machine : Value_rules.machine).store) (Builtin_arguments.at arguments 0)) with
 | Ok (phrase) -> (({ machine = machine; value = Heap.Text ((Text_value.of_string (phrase))) } : Value_rules.got))
 | Error (Run_status.Unsupported (why)) -> ((Value_rules.fault_got (machine) (((why) ^ ((Value_rules.line_note (site)))))))))
-| Error (List_was_empty) -> (({ machine = machine; value = Heap.Text (Text_value.empty) } : Value_rules.got))))
 | Heap.From_char_code -> (begin
 let bytes = ref (Rlist.empty) in
 let ok = ref (true) in
-Rlist.iter (arguments) (fun argument ->
+Rlist.iter (Builtin_arguments.to_values arguments) (fun argument ->
 begin
 (match argument with
 | Heap.Number (code) when (((F64.is_gte (code) (0.0))) && ((((F64.is_lt (code) (128.0))) && ((F64.is_eq ((F64.div_trunc_by (code) (1.0))) (code)))))) -> (begin
@@ -321,24 +314,23 @@ else (begin
 (Value_rules.fault_got (machine) (("unsupported: String.fromCharCode of anything but ASCII codes" ^ ((Value_rules.line_note (site))))))
 end))
 end)
-| Heap.Is_array -> ((match (Rlist.first (arguments)) with
-| Ok (Heap.Reference (id)) -> ((match (Heap_store.cell ((machine : Value_rules.machine).store) (id)) with
+| Heap.Is_array -> ((match (Builtin_arguments.at arguments 0) with
+| Heap.Reference (id) -> ((match (Heap_store.cell ((machine : Value_rules.machine).store) (id)) with
 | Heap.Array (_) -> (({ machine = machine; value = Heap.Boolean (true) } : Value_rules.got))
 | _ -> (({ machine = machine; value = Heap.Boolean (false) } : Value_rules.got))))
 | _ -> (({ machine = machine; value = Heap.Boolean (false) } : Value_rules.got))))
-| Heap.Is_integer -> ((match (Rlist.first (arguments)) with
-| Ok (Heap.Number (x)) -> (({ machine = machine; value = Heap.Boolean ((((not ((F64.is_nan (x))))) && ((((not ((F64.is_infinite (x))))) && ((F64.is_eq ((F64.div_trunc_by (x) (1.0))) (x))))))) } : Value_rules.got))
+| Heap.Is_integer -> ((match (Builtin_arguments.number_at arguments 0) with
+| Some (x) -> (({ machine = machine; value = Heap.Boolean ((((not ((F64.is_nan (x))))) && ((((not ((F64.is_infinite (x))))) && ((F64.is_eq ((F64.div_trunc_by (x) (1.0))) (x))))))) } : Value_rules.got))
 | _ -> (({ machine = machine; value = Heap.Boolean (false) } : Value_rules.got))))
 | Heap.Make_error (name) -> ((Value_rules.fault_got (machine) (("unsupported: calling `" ^ ((Heap.error_name_text (name))) ^ "` without `new`" ^ ((Value_rules.line_note (site)))))))
 | Heap.Array_from when (not ((is_mapped (arguments)))) -> (begin
 let ({ machine = walked; listed = listed; _ } : array_from_values_result) = (array_from_values (machine) (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 408) *)
-(match (Rlist.first (arguments)) with Ok value -> value | Error _ -> Heap.Undefined))) in
+(Builtin_arguments.at arguments 0))) in
 (match listed with
 | Ok (values) -> ((Value_rules.alloc (walked) (Heap.Array (values))))
 | Error (Run_status.Unsupported (why)) -> ((Value_rules.fault_got (walked) (((why) ^ ((Value_rules.line_note (site))))))))
 end)
-| Heap.Array_of -> ((Value_rules.alloc (machine) (Heap.Array (arguments))))
+| Heap.Array_of -> ((Value_rules.alloc (machine) (Heap.Array ((Builtin_arguments.to_values arguments)))))
 | (Heap.Make_map | Heap.Make_set) -> ((Value_rules.error_got (machine) (Heap.Type_error) (("Constructor " ^ ((Heap.native_name (native))) ^ " requires 'new'")) (site)))
 | (Heap.Array_from | Heap.Log | Heap.Paint (_) | Heap.Move (_) | Heap.Sense (_) | Heap.Timing (_) | Heap.On_click | Heap.On_collect) -> ((Crash.crash "BuiltinRules.native_called: the VM runs a builtin that makes an effect or calls back itself")))
 

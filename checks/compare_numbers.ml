@@ -89,7 +89,7 @@ let native = function
 
 (* Math.<name>(x) as the transpiled BuiltinRules.native_called answers it. *)
 let math name x =
-  match (Builtin_rules.native_called machine (native name) (Roc.Rlist.of_list [ Heap.Number x ]) site).value with
+  match (Builtin_rules.native_called machine (native name) (Builtin_arguments.of_values (Roc.Rlist.of_list [ Heap.Number x ])) site).value with
   | Heap.Number answer -> answer
   | _ -> failwith ("Math." ^ name ^ " answered no number")
 
