@@ -1357,8 +1357,10 @@ let () =
     let second = round () in
     Float.min first (Float.min second (round ()))
   in
-  let ratio = claim_seconds 16000 /. Float.max 1e-6 (claim_seconds 4000) in
-  check (Printf.sprintf "a claim's roots are found by a table: CPU ratio %.2f at 4000 against 16000 roots (bound 8.0)" ratio) (ratio <= 8.0)
+  (* N against 16N: linear grows 16 times, quadratic 256, so a bound of 48
+     leaves three times linear for a busy box and still catches a scan. *)
+  let ratio = claim_seconds 32000 /. Float.max 1e-6 (claim_seconds 2000) in
+  check (Printf.sprintf "a claim's roots are found by a table: CPU ratio %.2f at 2000 against 32000 roots (bound 48, linear 16, quadratic 256)" ratio) (ratio <= 48.0)
 
 let () =
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
