@@ -1,0 +1,9 @@
+; The JavaScript playground's VM for the browser (playground.ml), built for
+; wasm_of_ocaml (the page's) and js_of_ocaml (the fallback).
+; scripts/build_playground.shale builds it, assembles the page and runs
+; check.mjs.
+(executable
+ (name playground)
+ (modes wasm js)
+ (libraries compiler vm roc js_of_ocaml)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
