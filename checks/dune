@@ -9,6 +9,8 @@
  (libraries roc)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
+; Its libraries are listed again in browser/compares/dune, the browser
+; build of three of these compares; change the two together.
 (executables
  (names compare_resolved_trees check_token_invariants check_tree_invariants oracle_digest fuzz_cuts compare_reader_strips compare_numbers compare_vm compare_places compare_reader compare_found)
  (modules compare_resolved_trees check_token_invariants check_tree_invariants oracle_digest fuzz_cuts compare_reader_strips compare_numbers compare_vm compare_places bytecode_places compare_reader reader_lines compare_found)

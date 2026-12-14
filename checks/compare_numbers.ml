@@ -170,7 +170,10 @@ let () =
     Hashtbl.fold (fun name n acc -> (name, n) :: acc) by_function []
     |> List.sort compare
     |> List.iter (fun (name, n) -> Printf.printf "  %s: %d differ\n" name n);
-    List.iteri (fun i (group, line, got) -> if i < 20 then Printf.printf "  %s:\n    oracle: %s\n    port:   %s\n" group line got) differing;
+    (* At most 50 shown: enough for every line a browser target is known to
+       differ on (browser/numbers_differ.*.txt, which
+       scripts/browser_targets.shale checks line by line). *)
+    List.iteri (fun i (group, line, got) -> if i < 50 then Printf.printf "  %s:\n    oracle: %s\n    port:   %s\n" group line got) differing;
     if differing <> [] || !total = 0 then exit 1
   | _ ->
     Printf.eprintf "usage: %s <oracles/vm/numbers>\n" Sys.argv.(0);

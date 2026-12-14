@@ -3,14 +3,27 @@
 --
 --   shale scripts/browser_targets.shale
 --
--- It builds the three oracle compares (browser/compares/dune: the numbers,
--- the VM end to end, the resolved trees) for js_of_ocaml, whose int has 32
--- bits, and wasm_of_ocaml, whose int has 31, and fails on any warning of
--- either compiler that an integer constant passes its int (`Warning
--- [integer-overflow]: integer 0xffffffff (4294967295) truncated ...`). Such
--- a constant means code that holds a number past 2^30 in an int, which
--- gives other answers in the browser than natively (docs/builtins.md,
--- "Numbers").
+-- It builds, for js_of_ocaml (whose int has 32 bits) and wasm_of_ocaml
+-- (31), the three oracle compares (browser/compares/dune: the numbers, the
+-- VM end to end, the resolved trees) and two unit tests whose answers must
+-- not change with the int's width (test/test_js_word.ml,
+-- test/test_big_indices.ml). It fails:
+--
+-- - on any warning of either compiler that an integer constant passes its
+--   int (`Warning [integer-overflow]: integer 0xffffffff (4294967295)
+--   truncated ...`): code that holds a number past 2^30 in an int gives
+--   other answers in the browser than natively (docs/builtins.md,
+--   "Numbers");
+-- - when either unit test fails on either target;
+-- - when the numbers compare differs on either target from its expected
+--   list, browser/numbers_differ.js.txt or .wasm.txt, line for line: a new
+--   difference fails, and so does one that went away (shorten the list).
+--   Those lines are the oracle's: the two class-F tie lines (0.1 times 2^53,
+--   printed by `%.*e` rounding a tie its own way) and the F64-to-int
+--   conversions and array indices past the target's int, where the library
+--   crashes, never wraps (roc_builtins/int_bound.ml), and an index past it
+--   is a list position of max_int (Inspect.position_of_index). Natively
+--   every line matches (gate 3).
 --
 -- The two modes need dune 3.17, past the system dune the gates build with,
 -- so browser/ is its own dune project (browser/dune-project), which the
@@ -20,36 +33,82 @@
 -- fresh build folder with dune's cache off, so every module is compiled
 -- again and every warning is seen.
 --
--- It prints where the six programs are: run each with node, as gates.shale
--- runs the native ones (the `.bc.js` for js_of_ocaml, the `.bc.wasm.js`
--- for wasm_of_ocaml).
+-- It prints where the compares are: run each with node from the
+-- repository's root, as gates.shale runs the native ones (the `.bc.js` for
+-- js_of_ocaml, the `.bc.wasm.js` for wasm_of_ocaml).
 
 const COMPARES = {"compare_numbers", "compare_vm", "compare_resolved_trees"}
+const TESTS = {"test_js_word", "test_big_indices"}
 const BUILD_BOUND_MS = 580000
+const RUN_BOUND_MS = 120000
+const KINDS = {{name = "js", suffix = ".bc.js"}, {name = "wasm", suffix = ".bc.wasm.js"}}
+
+function node(program, args)
+  local argv = {"node", program}
+  for a in args do push(argv, a) end
+  return run(argv, {timeout_ms = RUN_BOUND_MS, whole = 4000000, want = "check: browser targets"})
+end
 
 local build_dir = fresh_dir("scratch:", "browser-targets")
-local targets = {}
-for name in COMPARES do
-  push(targets, "compares/" .. name .. ".bc.js")
-  push(targets, "compares/" .. name .. ".bc.wasm.js")
-end
+local built = real(build_dir) .. "/default/compares/"
 local argv = {real("opam:bin") .. "/dune", "build", "--root", ".", "--cache=disabled", "--build-dir", real(build_dir)}
-for t in targets do push(argv, t) end
+for name in COMPARES do for k in KINDS do push(argv, "compares/" .. name .. k.suffix) end end
+for name in TESTS do for k in KINDS do push(argv, "compares/" .. name .. k.suffix) end end
 local r = run(argv, {
   cwd = "browser",
   timeout_ms = BUILD_BOUND_MS,
-  tail = 200,
+  tail = 400,
+  re = "integer-overflow|^Error|^File ",
   env = {PATH = real("opam:bin") .. ":/usr/bin:/bin", OPAM_SWITCH_PREFIX = real("opam:.")},
   want = "build: browser targets",
 })
-if r.ended ~= "exit" or r.code ~= 0 then
-  print(r.out)
-  fail("browser targets: the js_of_ocaml and wasm_of_ocaml build failed (above)")
-end
 local overflows = re_lines(r.out, "integer-overflow")
 if #overflows > 0 then
   for o in overflows do print(o.text) end
   fail("browser targets: " .. #overflows .. " integer constants pass a 31- or 32-bit int (above); hold the number as a float, an Int32 or an Int64")
 end
-print("ok   browser targets: " .. #targets .. " programs, no integer overflow (" .. r.ms .. " ms)")
-for t in targets do print("     " .. real(build_dir) .. "/default/" .. t) end
+if r.ended ~= "exit" or r.code ~= 0 then
+  print(r.out)
+  fail("browser targets: the js_of_ocaml and wasm_of_ocaml build failed (above)")
+end
+print("ok   browser targets: built, no integer overflow (" .. r.ms .. " ms)")
+
+for name in TESTS do
+  for k in KINDS do
+    local t = node(built .. name .. k.suffix, {})
+    if t.code ~= 0 then
+      print(t.out)
+      fail("browser targets: " .. name .. " failed under " .. k.name .. " (above)")
+    end
+    print("ok   " .. name .. " (" .. k.name .. "): " .. trim(t.out))
+  end
+end
+
+local total = 0
+for l in lines(read("oracles/vm/numbers/MANIFEST")) do
+  local parts = split(l, "\t")
+  if parts[1] == "lines" then total = total + parse_int(parts[3]) end
+end
+for k in KINDS do
+  local expected = {}
+  for l in lines(read("browser/numbers_differ." .. k.name .. ".txt")) do if l ~= "" then push(expected, l) end end
+  local n = node(built .. "compare_numbers" .. k.suffix, {"oracles/vm/numbers"})
+  local got = {}
+  for h in re_lines(n.out, "^    oracle: ") do push(got, sub(h.text, 13)) end
+  local summary = re_find(n.out, "numbers: (\\d+) of (\\d+) match")
+  if summary == nil then
+    print(n.out)
+    fail("browser targets: the numbers compare (" .. k.name .. ") printed no summary (above)")
+  end
+  local wanted_matching = total - #expected
+  local same = parse_int(summary.groups[2]) == total and parse_int(summary.groups[1]) == wanted_matching
+    and join(sort(got), "\n") == join(sort(expected), "\n")
+  if not same then
+    print(n.out)
+    fail("browser targets: numbers (" .. k.name .. ") " .. summary.text .. ", where " .. wanted_matching .. " of " .. total
+      .. " should, differing on exactly browser/numbers_differ." .. k.name .. ".txt's " .. #expected .. " lines (above)")
+  end
+  print("ok   numbers (" .. k.name .. "): " .. summary.text .. "; the " .. #expected .. " others are browser/numbers_differ." .. k.name .. ".txt's")
+end
+
+for name in COMPARES do for k in KINDS do print("     " .. built .. name .. k.suffix) end end
