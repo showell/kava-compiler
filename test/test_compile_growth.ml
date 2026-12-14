@@ -1,9 +1,9 @@
-(* A tripwire for Compile (vm/compile.ml) time that grows faster than the
-   program, in the two shapes that once did: a chain of `.map(function ...)`
-   links (each call once stored its callee's whole spine as text) and
-   functions nested N deep (Rlist.drop_last once copied the functions and
-   scopes stacks at every pop). Compile alone is timed: the front end runs
-   once per program, outside the clock, and nothing is printed.
+(* A tripwire for Compile (vm/compile.ml) work that grows faster than the
+   program. Compile alone is measured: the front end runs once per program,
+   outside the measure, and nothing is printed.
+
+   A chain of `.map(function ...)` links (each call once stored its
+   callee's whole spine as text) is timed.
 
    Each round times the N program and then the 4N program, back to back,
    each after a full collection, in this process's CPU time (Sys.time),
@@ -11,18 +11,22 @@
    passes [ratio_bound]. Linear work gives about 4 and quadratic about 16,
    so a bound of 8 sits between them; timing the pair inside one round
    means a burst of load slows both sides of a ratio, not one whole side.
-   N is 1600 for the chain and 240 for the nesting: the parser refuses a
-   program nested past Parser_basics.nesting_limit (1000), so the nesting's
-   4N program is 960 deep, where its ratio is about 5.2 (it was 3200,
-   whose ratio OCaml's scan of a deep stack at each minor collection bent
-   less, before the limit). A run past a second ends the rounds early, so a regression fails
-   in about a minute at worst, never hangs.
+   N is 1600. A run past a second ends the rounds early, so a regression
+   fails in about a minute at worst, never hangs.
 
-   Three more shapes are held by the words Compile allocates rather than
-   its time, which are the same on every run: ifs nested, a ternary chain
-   and calls nested, each to 960 of the parser's levels at 4N. Each once
-   copied its ops at every enclosing level (a words ratio near 16); the
-   ops rope (vm/emitted_ops.ml) holds them near 4. *)
+   Four nesting shapes are held by the words Compile allocates, which are
+   the same on every run, each to 960 of the parser's levels at 4N (the
+   parser refuses past Parser_basics.nesting_limit, 1000): functions
+   nested (Rlist.drop_last once copied the functions and scopes stacks at
+   every pop), ifs nested, a ternary chain and calls nested (each once
+   copied its ops at every enclosing level, a words ratio near 16; the ops
+   rope, vm/emitted_ops.ml, holds them near 4). Their time is not held:
+   at these depths the garbage collector's work grows faster than the
+   compiler's (each minor collection scans a stack as deep as the nesting,
+   and there are more of them at 4N), so the time ratio of nested
+   functions sat at 5 to 8 while Compile's own work was linear; with a
+   minor heap large enough that no collection runs (OCAMLRUNPARAM=s=8M)
+   it is about 4. *)
 
 let ratio_bound = 8.0
 let rounds = 5
@@ -110,7 +114,7 @@ let held_words what (make : int -> string) n =
 
 let () =
   held "a chain of .map(function ...) links" chain 1600;
-  held "functions nested deep" nested 240;
+  held_words "functions nested deep" nested 240;
   held_words "ifs nested deep" nested_ifs 120;
   held_words "a ternary chain" ternary_chain 240;
   held_words "calls nested deep" nested_calls 240;
