@@ -1,8 +1,9 @@
 ; The wasm backend (the design's W1 and on). Its first layer writes a valid
 ; wasm binary from a typed module description: Leb (LEB128), the number
 ; kinds (Wasm_i32, Wasm_i64, Wasm_f64), the index spaces (Func_index and its
-; kin, each made by Index_space), Value_type, Block_type, Memory_argument,
-; Numeric_op, Wasm_instr (the binary's instructions), Code (the lowering's
+; kin, each made by Index_space, each a u32), Limits, Value_type,
+; Block_type, Memory_access (a load or store, its alignment at most its
+; natural one), Numeric_op, Wasm_instr (the binary's instructions), Code (the lowering's
 ; builder, its branches by label), Wasm_module (a module's description) and
 ; Encode (the binary). Held by test/test_wasm_encode.ml (roc-js-interpreter
 ; wasm/roc/Wasm.roc's and Names.roc's expects) and by

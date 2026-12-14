@@ -12,6 +12,10 @@ val write_unsigned : Buffer.t -> Int64.t -> unit
 (* [value] in two's complement, appended. *)
 val write_signed : Buffer.t -> Int64.t -> unit
 
-(* A count, a size or an index, appended as an unsigned; invalid_arg on a
-   negative. *)
-val write_unsigned_int : Buffer.t -> int -> unit
+(* A u32 (a count, a size, an index, a limit, an alignment, an offset),
+   appended as an unsigned; invalid_arg outside 0 to 2^32 - 1, so it
+   writes at most five bytes, the most wasm reads for a u32. *)
+val write_u32 : Buffer.t -> int -> unit
+
+(* 2^32 - 1, the largest u32: the one home of that bound. *)
+val largest_u32 : int

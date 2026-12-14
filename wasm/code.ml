@@ -1,12 +1,17 @@
 module Label = struct
-  (* [serial] tells this label from every other this builder made; [level]
-     is how many blocks were open outside it. *)
-  type t = { serial : int; level : int }
+  (* [builder] is its builder's own token, compared physically, so a label
+     is good only in the builder that made it; [serial] tells it from every
+     other label that builder made; [level] is how many blocks were open
+     outside it. *)
+  type t = { builder : unit ref; serial : int; level : int }
 end
 
 type opened = Opened_block | Opened_loop | Opened_if | Opened_else
 
 type t = {
+  (* This builder's token, a fresh allocation each, which its labels
+     carry. *)
+  token : unit ref;
   mutable instructions : Wasm_instr.t array;
   mutable count : int;
   (* The open blocks, outermost first: each one's label serial and kind. *)
@@ -17,6 +22,7 @@ type t = {
 }
 
 let create () = {
+  token = ref ();
   instructions = Array.make 16 Wasm_instr.Nop;
   count = 0;
   serials = Array.make 8 0;
@@ -49,7 +55,7 @@ let open_label code opened instruction =
     code.serials <- serials;
     code.kinds <- kinds
   end;
-  let label = { Label.serial = code.next_serial; level = code.depth } in
+  let label = { Label.builder = code.token; serial = code.next_serial; level = code.depth } in
   code.next_serial <- code.next_serial + 1;
   code.serials.(code.depth) <- label.serial;
   code.kinds.(code.depth) <- opened;
@@ -62,11 +68,12 @@ let loop code block_type = open_label code Opened_loop (Wasm_instr.Loop block_ty
 let if_ code block_type = open_label code Opened_if (Wasm_instr.If block_type)
 
 let is_open code (label : Label.t) : bool =
-  label.level < code.depth && code.serials.(label.level) = label.serial
+  label.builder == code.token && label.level < code.depth && code.serials.(label.level) = label.serial
 
 (* The depth a branch to [label] has now: 0 for the innermost open block. *)
 let branch_depth code what (label : Label.t) =
-  if not (is_open code label) then invalid_arg (Printf.sprintf "Code.%s: the label's block is closed" what);
+  if not (is_open code label) then
+    invalid_arg (Printf.sprintf "Code.%s: the label's block is closed, or the label is another builder's" what);
   code.depth - 1 - label.level
 
 let is_innermost code (label : Label.t) : bool = is_open code label && label.level = code.depth - 1

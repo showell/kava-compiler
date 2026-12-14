@@ -1,7 +1,8 @@
 // node's reading of the wasm encoder's modules (scripts/wasm_validate.shale
 // runs it): the folder checks/wasm_validate.ml wrote, its manifest.txt
 // naming each module and each call. Each module must pass
-// WebAssembly.validate and instantiate; each call's answer, as String()
+// WebAssembly.validate and instantiate (a `validate` line's only
+// validate); each call's answer, as String()
 // prints it, must be the manifest's. The host's imports: env.twice doubles,
 // env.seven answers 7. No flag is needed: every feature the encoder writes
 // (bulk memory's memory.copy, the saturating truncations) is in node's
@@ -21,7 +22,11 @@ let ran = 0;
 for (const line of readFileSync(join(folder, "manifest.txt"), "utf8").split("\n")) {
   if (line === "") continue;
   const [kind, file, exportName, argumentText, expected] = line.split("\t");
-  if (kind === "module") {
+  if (kind === "validate") {
+    modules++;
+    if (WebAssembly.validate(readFileSync(join(folder, file)))) validated++;
+    else console.log(`FAIL ${file}: WebAssembly.validate refused it`);
+  } else if (kind === "module") {
     modules++;
     const bytes = readFileSync(join(folder, file));
     if (!WebAssembly.validate(bytes)) {

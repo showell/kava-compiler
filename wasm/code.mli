@@ -2,7 +2,8 @@
    Wasm_instr.t and the stack of open blocks, loops and ifs. Opening one
    gives a Label.t; a branch names its label, and Code writes the depth the
    label has at that point, so no lowering counts a depth. A label is good
-   while its block is open: a branch to a closed label, closing a label
+   in the builder that made it, while its block is open: a label from
+   another builder, a branch to a closed label, closing a label
    that isn't the innermost, an else outside its if, or a body taken with a
    block still open is an invalid_arg, a bug in the caller. Every operation
    is O(1) amortized. *)

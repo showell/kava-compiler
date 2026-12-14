@@ -49,7 +49,6 @@ let func = Func_index.of_int
 let type_index = Type_index.of_int
 let local = Local_index.of_int
 let i32 value = Wasm_i32.of_int32 (Int32.of_int value)
-let memory ~align ~offset = Memory_argument.make ~align ~offset
 
 let code ?(locals = []) ?name body : Wasm_module.code =
   { code_type_index = type_index 0; locals; body = Array.of_list body; code_name = name }
@@ -70,7 +69,7 @@ let modules () =
     (sections_hex { empty with
                     types = [ { parameters = [ I32 ]; results = [ I64 ] } ];
                     function_imports = [ { module_name = "m"; name = "g"; type_index = type_index 0 } ];
-                    memories = [ { min_pages = 2 } ];
+                    memories = [ Limits.memory ~min_pages:2 ];
                     exports = [ { export_name = "mem"; target = Memory (Memory_index.of_int 0) } ];
                     data_segments = [ { data_offset = i32 16; bytes = "ok" } ] })
     (String.concat " " [ "01 06 01 60 01 7f 01 7e"; "02 07 01 01 6d 01 67 00 00"; "05 03 01 00 02";
@@ -80,7 +79,7 @@ let modules () =
                     types = [ { parameters = []; results = [ I32 ] } ];
                     codes = [ code [ I32_const (i32 7) ];
                               code [ I32_const (i32 0); Call_indirect (type_index 0, Table_index.of_int 0) ] ];
-                    tables = [ { min_size = 1 } ];
+                    tables = [ Limits.table ~min_size:1 ];
                     element_segments = [ { element_offset = i32 0; functions = [ func 0 ] } ] })
     (String.concat " " [ "01 05 01 60 00 01 7f"; "03 03 02 00 00"; "04 04 01 70 00 01"; "09 07 01 00 41 00 0b 01 00";
                          "0a 0e 02 04 00 41 07 0b 07 00 41 00 11 00 00 0b" ]);
@@ -124,14 +123,14 @@ let instructions () =
     Local_get (local 1), "20 01"; Local_set (local 2), "21 02"; Local_tee (local 3), "22 03";
     Global_get (Global_index.of_int 0), "23 00"; Global_set (Global_index.of_int 129), "24 81 01";
     (* Memory, 5.4.6: the alignment's exponent, then the offset. *)
-    Load (I32_load, memory ~align:2 ~offset:200), "28 02 c8 01";
-    Load (I64_load, memory ~align:3 ~offset:8), "29 03 08";
-    Load (F64_load, memory ~align:3 ~offset:0), "2b 03 00";
-    Load (I32_load8_u, memory ~align:0 ~offset:1), "2d 00 01";
-    Store (I32_store, memory ~align:2 ~offset:4), "36 02 04";
-    Store (I64_store, memory ~align:3 ~offset:16), "37 03 10";
-    Store (F64_store, memory ~align:3 ~offset:24), "39 03 18";
-    Store (I32_store8, memory ~align:0 ~offset:0), "3a 00 00";
+    Load (Memory_access.load I32_load ~align:2 ~offset:200), "28 02 c8 01";
+    Load (Memory_access.load I64_load ~align:3 ~offset:8), "29 03 08";
+    Load (Memory_access.load F64_load ~align:3 ~offset:0), "2b 03 00";
+    Load (Memory_access.load I32_load8_u ~align:0 ~offset:1), "2d 00 01";
+    Store (Memory_access.store I32_store ~align:2 ~offset:4), "36 02 04";
+    Store (Memory_access.store I64_store ~align:3 ~offset:16), "37 03 10";
+    Store (Memory_access.store F64_store ~align:3 ~offset:24), "39 03 18";
+    Store (Memory_access.store I32_store8 ~align:0 ~offset:0), "3a 00 00";
     Memory_size, "3f 00"; Memory_grow, "40 00";
     (* Constants, 5.4.7: integers in signed LEB128, a double's bits least
        significant byte first (0.1 is 0x3FB999999999999A). *)
@@ -255,11 +254,33 @@ let own_rules () =
   check "a branch past the body is refused" (is_refused (fun () -> written Encode.write_code_entry (code [ Br 1 ])));
   check "near miss: a branch to the body itself (depth 0, nothing open) is written"
     (hex_text (written Encode.write_code_entry (code [ Br 0 ])) = "04 00 0c 00 0b");
+  (* Indices are u32s. *)
   check "a negative index is refused" (is_refused (fun () -> Func_index.of_int (-1)));
-  check "a memory offset past a u32 is refused" (is_refused (fun () -> memory ~align:0 ~offset:0x1_0000_0000));
-  check "near miss: the largest u32 offset is made" (not (is_refused (fun () -> memory ~align:0 ~offset:0xFFFF_FFFF)));
-  check_hex "Leb.write_unsigned_int writes what write_unsigned does, at 2^35"
-    (hex_text (written Leb.write_unsigned_int (1 lsl 35))) (hex_text (written Leb.write_unsigned (Int64.shift_left 1L 35)));
+  check "an index past 2^32 - 1 is refused" (is_refused (fun () -> Func_index.of_int (1 lsl 32)));
+  check "near miss: the index 2^32 - 1 is made" (not (is_refused (fun () -> Type_index.of_int 0xFFFF_FFFF)));
+  (* A load's or store's alignment is at most its operation's natural one. *)
+  check "an i32.load aligned to 8 bytes (3) is refused"
+    (is_refused (fun () -> Memory_access.load I32_load ~align:3 ~offset:0));
+  check "near miss: an i32.load at its natural 2 is made" (not (is_refused (fun () -> Memory_access.load I32_load ~align:2 ~offset:0)));
+  check "an alignment of 64, multi-memory's flag bit, is refused"
+    (is_refused (fun () -> Memory_access.load I64_load ~align:64 ~offset:0));
+  check "an i32.store8 aligned past a byte is refused" (is_refused (fun () -> Memory_access.store I32_store8 ~align:1 ~offset:0));
+  check "near miss: an f64.store at its natural 3 is made" (not (is_refused (fun () -> Memory_access.store F64_store ~align:3 ~offset:0)));
+  check "a negative alignment is refused" (is_refused (fun () -> Memory_access.load I32_load8_u ~align:(-1) ~offset:0));
+  check "a memory offset past a u32 is refused" (is_refused (fun () -> Memory_access.load I32_load ~align:0 ~offset:0x1_0000_0000));
+  check "near miss: the largest u32 offset is made" (not (is_refused (fun () -> Memory_access.load I32_load ~align:0 ~offset:0xFFFF_FFFF)));
+  (* Limits: a table's entries a u32, a memory's pages at most 65536. *)
+  check "a table of 2^33 entries is refused" (is_refused (fun () -> Limits.table ~min_size:(1 lsl 33)));
+  check "near miss: a table of 2^32 - 1 entries is made" (not (is_refused (fun () -> Limits.table ~min_size:0xFFFF_FFFF)));
+  check "a memory of 65537 pages is refused" (is_refused (fun () -> Limits.memory ~min_pages:65537));
+  check "near miss: a memory of 65536 pages is made" (not (is_refused (fun () -> Limits.memory ~min_pages:65536)));
+  check "a memory of -1 pages is refused" (is_refused (fun () -> Limits.memory ~min_pages:(-1)));
+  (* The u32 writer: five bytes at most. *)
+  check_hex "Leb.write_u32 at 2^32 - 1 is five bytes, as write_unsigned's"
+    (hex_text (written Leb.write_u32 0xFFFF_FFFF)) (hex_text (written Leb.write_unsigned 0xFFFF_FFFFL));
+  check_hex "near miss: Leb.write_u32 at 2^32 - 1 is ff ff ff ff 0f" (hex_text (written Leb.write_u32 0xFFFF_FFFF)) "ff ff ff ff 0f";
+  check "Leb.write_u32 past 2^32 - 1 is refused" (is_refused (fun () -> written Leb.write_u32 (1 lsl 32)));
+  check "Leb.write_u32 of a negative is refused" (is_refused (fun () -> written Leb.write_u32 (-1)));
   (* Code: depths from labels. The Wasm.roc body above, built by label. *)
   let built = Code.create () in
   Code.add built (I32_const (i32 3));
@@ -305,6 +326,18 @@ let own_rules () =
   check_hex "br_table's depths from labels, inner 0 and outer 1"
     (hex_text (String.concat "" (Array.to_list (Array.map (fun i -> written Encode.write_instruction i) (Code.instructions closed)))))
     "02 40 0b 02 40 0c 00 03 40 0e 02 00 01 01 0b 0b";
+  (* A label is good only in the builder that made it: two fresh builders
+     give their first labels the same serial and level. *)
+  let first = Code.create () in
+  let second = Code.create () in
+  let first_label = Code.block first Empty in
+  let second_label = Code.block second Empty in
+  check "a label from another builder is refused" (is_refused (fun () -> Code.br second first_label));
+  check "near miss: the builder's own label at the same serial and level is taken"
+    (not (is_refused (fun () -> Code.br second second_label)));
+  check "closing another builder's label is refused" (is_refused (fun () -> Code.end_ second first_label));
+  Code.end_ first first_label;
+  Code.end_ second second_label;
   let branching = Code.create () in
   let test = Code.if_ branching Empty in
   Code.else_ branching test;

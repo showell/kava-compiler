@@ -6,11 +6,8 @@
    A body is a flat sequence whose block, loop and if are each closed by an
    explicit End; the End that closes the body itself is the encoder's.
    Memory_size, Memory_grow, Memory_copy, the loads and the stores are on
-   memory 0. *)
-
-type load = I32_load | I64_load | F64_load | I32_load8_u
-
-type store = I32_store | I64_store | F64_store | I32_store8
+   memory 0; a load or store is a Memory_access, whose alignment can't
+   pass its operation's natural one. *)
 
 type t =
   (* Control. *)
@@ -39,8 +36,8 @@ type t =
   | Global_set of Global_index.t
   (* Memory 0. Memory_copy (bulk memory) takes the destination, the source
      and the count of bytes, on the stack in that order. *)
-  | Load of load * Memory_argument.t
-  | Store of store * Memory_argument.t
+  | Load of Memory_access.load
+  | Store of Memory_access.store
   | Memory_size
   | Memory_grow
   | Memory_copy

@@ -3,19 +3,13 @@
    active in memory 0 and an element segment in table 0: what a module that
    prints from its memory and calls through a table needs. Function indices
    count the imports first, so a module's first own function is the index
-   after its last import. Limits give a minimum alone, never a maximum. *)
+   after its last import. A table's and a memory's limits are Limits'. *)
 
 (* A function's parameters and results, in order. *)
 type function_type = { parameters : Value_type.t list; results : Value_type.t list }
 
 (* A function the host supplies as [module_name].[name]. *)
 type function_import = { module_name : string; name : string; type_index : Type_index.t }
-
-(* A table of function references of at least [min_size] entries. *)
-type table = { min_size : int }
-
-(* A memory of at least [min_pages] pages of 64 KiB. *)
-type memory = { min_pages : int }
 
 type mutability = Constant | Mutable
 
@@ -52,8 +46,8 @@ type t = {
   types : function_type list;
   function_imports : function_import list;
   codes : code list;
-  tables : table list;
-  memories : memory list;
+  tables : Limits.table list;
+  memories : Limits.memory list;
   globals : global list;
   exports : export list;
   element_segments : element_segment list;

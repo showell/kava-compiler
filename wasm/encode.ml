@@ -53,8 +53,8 @@ let value_type_byte (value_type : Value_type.t) =
   | F32 -> '\x7D'
   | F64 -> '\x7C'
 
-let write_func_index buffer (index : Func_index.t) = Leb.write_unsigned_int buffer (index :> int)
-let write_type_index buffer (index : Type_index.t) = Leb.write_unsigned_int buffer (index :> int)
+let write_func_index buffer (index : Func_index.t) = Leb.write_u32 buffer (index :> int)
+let write_type_index buffer (index : Type_index.t) = Leb.write_u32 buffer (index :> int)
 
 (* A block type: 0x40 for none, a value type's byte, or a type's index as
    a signed 33-bit LEB128, which is never negative. *)
@@ -64,19 +64,19 @@ let write_block_type buffer (block_type : Block_type.t) =
   | Value value_type -> Buffer.add_char buffer (value_type_byte value_type)
   | Type_index index -> Leb.write_signed buffer (Int64.of_int (index :> int))
 
-let write_memory_instruction buffer opcode (argument : Memory_argument.t) =
+let write_memory_instruction buffer opcode ~align ~offset =
   add_byte buffer opcode;
-  Leb.write_unsigned_int buffer argument.align;
-  Leb.write_unsigned_int buffer argument.offset
+  Leb.write_u32 buffer align;
+  Leb.write_u32 buffer offset
 
-let load_opcode (load : Wasm_instr.load) =
+let load_opcode (load : Memory_access.load_op) =
   match load with
   | I32_load -> 0x28
   | I64_load -> 0x29
   | F64_load -> 0x2B
   | I32_load8_u -> 0x2D
 
-let store_opcode (store : Wasm_instr.store) =
+let store_opcode (store : Memory_access.store_op) =
   match store with
   | I32_store -> 0x36
   | I64_store -> 0x37
@@ -137,34 +137,34 @@ let write_instruction buffer (instruction : Wasm_instr.t) =
   | If block_type -> add_byte buffer 0x04; write_block_type buffer block_type
   | Else -> add_byte buffer 0x05
   | End -> Buffer.add_char buffer end_opcode
-  | Br depth -> add_byte buffer 0x0C; Leb.write_unsigned_int buffer depth
-  | Br_if depth -> add_byte buffer 0x0D; Leb.write_unsigned_int buffer depth
+  | Br depth -> add_byte buffer 0x0C; Leb.write_u32 buffer depth
+  | Br_if depth -> add_byte buffer 0x0D; Leb.write_u32 buffer depth
   | Br_table (depths, default) ->
     add_byte buffer 0x0E;
-    Leb.write_unsigned_int buffer (Array.length depths);
-    Array.iter (Leb.write_unsigned_int buffer) depths;
-    Leb.write_unsigned_int buffer default
+    Leb.write_u32 buffer (Array.length depths);
+    Array.iter (Leb.write_u32 buffer) depths;
+    Leb.write_u32 buffer default
   | Return -> add_byte buffer 0x0F
   | Call index -> add_byte buffer 0x10; write_func_index buffer index
   | Call_indirect (type_index, table_index) ->
     add_byte buffer 0x11;
     write_type_index buffer type_index;
-    Leb.write_unsigned_int buffer (table_index :> int)
+    Leb.write_u32 buffer (table_index :> int)
   | Drop -> add_byte buffer 0x1A
   | Select -> add_byte buffer 0x1B
-  | Local_get index -> add_byte buffer 0x20; Leb.write_unsigned_int buffer (index :> int)
-  | Local_set index -> add_byte buffer 0x21; Leb.write_unsigned_int buffer (index :> int)
-  | Local_tee index -> add_byte buffer 0x22; Leb.write_unsigned_int buffer (index :> int)
-  | Global_get index -> add_byte buffer 0x23; Leb.write_unsigned_int buffer (index :> int)
-  | Global_set index -> add_byte buffer 0x24; Leb.write_unsigned_int buffer (index :> int)
-  | Load (load, argument) -> write_memory_instruction buffer (load_opcode load) argument
-  | Store (store, argument) -> write_memory_instruction buffer (store_opcode store) argument
+  | Local_get index -> add_byte buffer 0x20; Leb.write_u32 buffer (index :> int)
+  | Local_set index -> add_byte buffer 0x21; Leb.write_u32 buffer (index :> int)
+  | Local_tee index -> add_byte buffer 0x22; Leb.write_u32 buffer (index :> int)
+  | Global_get index -> add_byte buffer 0x23; Leb.write_u32 buffer (index :> int)
+  | Global_set index -> add_byte buffer 0x24; Leb.write_u32 buffer (index :> int)
+  | Load { load_op; align; offset } -> write_memory_instruction buffer (load_opcode load_op) ~align ~offset
+  | Store { store_op; align; offset } -> write_memory_instruction buffer (store_opcode store_op) ~align ~offset
   (* The memory's index, 0, follows each memory instruction. *)
   | Memory_size -> add_byte buffer 0x3F; add_byte buffer 0x00
   | Memory_grow -> add_byte buffer 0x40; add_byte buffer 0x00
   | Memory_copy ->
     Buffer.add_char buffer extension_prefix;
-    Leb.write_unsigned_int buffer memory_copy_operation;
+    Leb.write_u32 buffer memory_copy_operation;
     add_byte buffer 0x00;
     add_byte buffer 0x00
   | I32_const value -> add_byte buffer 0x41; Wasm_i32.write buffer value
@@ -175,11 +175,11 @@ let write_instruction buffer (instruction : Wasm_instr.t) =
      | Single opcode -> add_byte buffer opcode
      | Extended operation ->
        Buffer.add_char buffer extension_prefix;
-       Leb.write_unsigned_int buffer operation)
+       Leb.write_u32 buffer operation)
 
 let write_name buffer name =
   if not (String.is_valid_utf_8 name) then invalid_arg (Printf.sprintf "Encode.write_name: %S is not UTF-8" name);
-  Leb.write_unsigned_int buffer (String.length name);
+  Leb.write_u32 buffer (String.length name);
   Buffer.add_string buffer name
 
 (* A body's instructions, checked as they are written: each block, loop or
@@ -219,19 +219,19 @@ let write_body buffer (body : Wasm_instr.t array) =
    appended to [buffer] after its size. *)
 let write_staged_code_entry scratch buffer (code : code) =
   Buffer.clear scratch;
-  Leb.write_unsigned_int scratch (List.length code.locals);
+  Leb.write_u32 scratch (List.length code.locals);
   List.iter (fun local ->
-      Leb.write_unsigned_int scratch 1;
+      Leb.write_u32 scratch 1;
       Buffer.add_char scratch (value_type_byte local))
     code.locals;
   write_body scratch code.body;
-  Leb.write_unsigned_int buffer (Buffer.length scratch);
+  Leb.write_u32 buffer (Buffer.length scratch);
   Buffer.add_buffer buffer scratch
 
 let write_code_entry buffer code = write_staged_code_entry (Buffer.create 64) buffer code
 
 let write_value_types buffer value_types =
-  Leb.write_unsigned_int buffer (List.length value_types);
+  Leb.write_u32 buffer (List.length value_types);
   List.iter (fun value_type -> Buffer.add_char buffer (value_type_byte value_type)) value_types
 
 let write_function_type buffer function_type =
@@ -245,14 +245,14 @@ let write_import buffer function_import =
   Buffer.add_char buffer function_kind;
   write_type_index buffer function_import.type_index
 
-let write_table buffer table =
+let write_table buffer (table : Limits.table) =
   Buffer.add_char buffer function_reference_type;
   Buffer.add_char buffer minimum_only_flag;
-  Leb.write_unsigned_int buffer table.min_size
+  Leb.write_u32 buffer table.min_size
 
-let write_memory buffer memory =
+let write_memory buffer (memory : Limits.memory) =
   Buffer.add_char buffer minimum_only_flag;
-  Leb.write_unsigned_int buffer memory.min_pages
+  Leb.write_u32 buffer memory.min_pages
 
 (* A global: its value type, 0x00 for a constant or 0x01 for a mutable
    one, then its initial value as a constant expression. *)
@@ -275,8 +275,8 @@ let write_export buffer export =
   write_name buffer export.export_name;
   match export.target with
   | Function index -> Buffer.add_char buffer function_kind; write_func_index buffer index
-  | Memory index -> Buffer.add_char buffer memory_kind; Leb.write_unsigned_int buffer (index :> int)
-  | Global index -> Buffer.add_char buffer global_kind; Leb.write_unsigned_int buffer (index :> int)
+  | Memory index -> Buffer.add_char buffer memory_kind; Leb.write_u32 buffer (index :> int)
+  | Global index -> Buffer.add_char buffer global_kind; Leb.write_u32 buffer (index :> int)
 
 (* An offset as a constant expression: i32.const, then end. *)
 let write_offset buffer offset =
@@ -286,13 +286,13 @@ let write_offset buffer offset =
 let write_element_segment buffer segment =
   Buffer.add_char buffer active_in_index_zero;
   write_offset buffer segment.element_offset;
-  Leb.write_unsigned_int buffer (List.length segment.functions);
+  Leb.write_u32 buffer (List.length segment.functions);
   List.iter (write_func_index buffer) segment.functions
 
 let write_data_segment buffer segment =
   Buffer.add_char buffer active_in_index_zero;
   write_offset buffer segment.data_offset;
-  Leb.write_unsigned_int buffer (String.length segment.bytes);
+  Leb.write_u32 buffer (String.length segment.bytes);
   Buffer.add_string buffer segment.bytes
 
 (* The buffers a module is written through: the module, a section's
@@ -307,10 +307,10 @@ let write_section buffers id entries write_entry =
   | _ ->
     let section = buffers.section in
     Buffer.clear section;
-    Leb.write_unsigned_int section (List.length entries);
+    Leb.write_u32 section (List.length entries);
     List.iter (write_entry section) entries;
     Buffer.add_char buffers.out id;
-    Leb.write_unsigned_int buffers.out (Buffer.length section);
+    Leb.write_u32 buffers.out (Buffer.length section);
     Buffer.add_buffer buffers.out section
 
 (* The custom section `name`: its name, then the subsection of function
@@ -325,7 +325,7 @@ let write_name_section buffers wasm =
       (match code.code_name with
        | Some name ->
          incr named;
-         Leb.write_unsigned_int entries !index;
+         Leb.write_u32 entries !index;
          write_name entries name
        | None -> ());
       incr index)
@@ -336,12 +336,12 @@ let write_name_section buffers wasm =
     write_name section name_section_name;
     Buffer.add_char section function_names_subsection;
     let count = Buffer.create 5 in
-    Leb.write_unsigned_int count !named;
-    Leb.write_unsigned_int section (Buffer.length count + Buffer.length entries);
+    Leb.write_u32 count !named;
+    Leb.write_u32 section (Buffer.length count + Buffer.length entries);
     Buffer.add_buffer section count;
     Buffer.add_buffer section entries;
     Buffer.add_char buffers.out custom_section_id;
-    Leb.write_unsigned_int buffers.out (Buffer.length section);
+    Leb.write_u32 buffers.out (Buffer.length section);
     Buffer.add_buffer buffers.out section
   end
 

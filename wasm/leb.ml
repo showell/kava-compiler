@@ -26,8 +26,10 @@ let write_signed buffer value =
     end else Buffer.add_char buffer (Char.unsafe_chr (low lor continuation_bit))
   done
 
-let write_unsigned_int buffer value =
-  if value < 0 then invalid_arg (Printf.sprintf "Leb.write_unsigned_int: %d is negative" value);
+let largest_u32 = 0xFFFF_FFFF
+
+let write_u32 buffer value =
+  if value < 0 || value > largest_u32 then invalid_arg (Printf.sprintf "Leb.write_u32: %d is not a u32" value);
   let rest = ref value in
   let more = ref true in
   while !more do

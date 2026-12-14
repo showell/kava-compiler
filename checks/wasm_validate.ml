@@ -4,7 +4,9 @@
    `module NAME.wasm` for each module, which node validates and
    instantiates, and a line `call NAME.wasm EXPORT ARGS EXPECTED` (tab
    separated, ARGS comma separated) for each call node makes and holds to
-   EXPECTED, as String() prints the answer. The modules: an empty one; two
+   EXPECTED, as String() prints the answer; a line `validate NAME.wasm`
+   for a module node only validates (the largest memory, 4 GiB). First it
+   holds the bad builds below refused, before any byte is written. The modules: an empty one; two
    i32s added; a memory and a data segment; an import and an export; a loop
    with br_if, built by Code's labels; a call through a table; globals; the
    extensions (saturating truncation, memory.copy, memory.grow); every
@@ -18,7 +20,7 @@ let type_index = Type_index.of_int
 let local = Local_index.of_int
 let i32 value = Wasm_i32.of_int32 (Int32.of_int value)
 let memory_zero = Memory_index.of_int 0
-let byte_access = Memory_argument.make ~align:0 ~offset:0
+let load_byte = Wasm_instr.Load (Memory_access.load I32_load8_u ~align:0 ~offset:0)
 
 let code ?(locals = []) ?name index body =
   { code_type_index = type_index index; locals; body = Array.of_list body; code_name = name }
@@ -37,8 +39,8 @@ let add_module = {
 let memory_data_module = {
   empty with
   types = [ { parameters = []; results = [ I32 ] } ];
-  codes = [ code 0 [ I32_const (i32 17); Load (I32_load8_u, byte_access) ] ];
-  memories = [ { min_pages = 1 } ];
+  codes = [ code 0 [ I32_const (i32 17); load_byte ] ];
+  memories = [ Limits.memory ~min_pages:1 ];
   exports = [ export "second_byte" 0; { export_name = "memory"; target = Memory memory_zero } ];
   data_segments = [ { data_offset = i32 16; bytes = "ok" } ];
 }
@@ -86,7 +88,7 @@ let table_module = {
   types = [ { parameters = []; results = [ I32 ] } ];
   codes = [ code 0 [ I32_const (i32 7) ];
             code 0 [ I32_const (i32 0); Call_indirect (type_index 0, Table_index.of_int 0) ] ];
-  tables = [ { min_size = 1 } ];
+  tables = [ Limits.table ~min_size:1 ];
   exports = [ export "through_table" 1 ];
   element_segments = [ { element_offset = i32 0; functions = [ func 0 ] } ];
 }
@@ -108,9 +110,9 @@ let extensions_module = {
   types = [ { parameters = [ F64 ]; results = [ I32 ] }; { parameters = []; results = [ I32 ] } ];
   codes = [ code 0 [ Local_get (local 0); Numeric I32_trunc_sat_f64_s ];
             code 1 [ I32_const (i32 32); I32_const (i32 16); I32_const (i32 2); Memory_copy;
-                     I32_const (i32 33); Load (I32_load8_u, byte_access) ];
+                     I32_const (i32 33); load_byte ];
             code 1 [ I32_const (i32 1); Memory_grow; Drop; Memory_size ] ];
-  memories = [ { min_pages = 1 } ];
+  memories = [ Limits.memory ~min_pages:1 ];
   exports = [ export "saturate" 0; export "copied" 1; export "grown" 2 ];
   data_segments = [ { data_offset = i32 16; bytes = "ok" } ];
 }
@@ -181,17 +183,18 @@ let every_instruction_module =
       Queue.add (Wasm_instr.Numeric op) numeric;
       Queue.add Wasm_instr.Drop numeric)
     every_numeric;
-  let word = Memory_argument.make ~align:2 ~offset:4 in
-  let double = Memory_argument.make ~align:3 ~offset:8 in
+  let load op ~align ~offset = Wasm_instr.Load (Memory_access.load op ~align ~offset) in
+  let store op ~align ~offset = Wasm_instr.Store (Memory_access.store op ~align ~offset) in
   let rest : Wasm_instr.t list = [
-    I32_const (i32 0); Load (I32_load, word); Drop;
-    I32_const (i32 0); Load (I64_load, double); Drop;
-    I32_const (i32 0); Load (F64_load, double); Drop;
-    I32_const (i32 0); Load (I32_load8_u, byte_access); Drop;
-    I32_const (i32 0); I32_const (i32 1); Store (I32_store, word);
-    I32_const (i32 0); I64_const 1L; Store (I64_store, double);
-    I32_const (i32 0); F64_const 1.0; Store (F64_store, double);
-    I32_const (i32 0); I32_const (i32 1); Store (I32_store8, byte_access);
+    I32_const (i32 0); load I32_load ~align:2 ~offset:4; Drop;
+    I32_const (i32 0); load I64_load ~align:3 ~offset:8; Drop;
+    I32_const (i32 0); load F64_load ~align:3 ~offset:8; Drop;
+    I32_const (i32 0); load I32_load8_u ~align:0 ~offset:0; Drop;
+    I32_const (i32 0); I32_const (i32 1); store I32_store ~align:2 ~offset:4;
+    I32_const (i32 0); I64_const 1L; store I64_store ~align:3 ~offset:8;
+    I32_const (i32 0); F64_const 1.0; store F64_store ~align:3 ~offset:8;
+    I32_const (i32 0); I32_const (i32 1); store I32_store8 ~align:0 ~offset:0;
+    I32_const (i32 0); load I64_load ~align:0 ~offset:0xFFFF_FFFF; Drop;
     I32_const (i32 5); Block (Type_index (type_index 1)); I32_const (i32 1); Numeric I32_add; End;
     Local_tee (local 0); Local_set (local 0);
     I32_const (i32 1); I32_const (i32 2); Local_get (local 0); Select; Drop;
@@ -208,8 +211,8 @@ let every_instruction_module =
     empty with
     types = [ { parameters = []; results = [] }; { parameters = [ I32 ]; results = [ I32 ] } ];
     codes = [ { (code 0 []) with body = queued numeric }; code ~locals:[ I32 ] 0 rest ];
-    tables = [ { min_size = 1 } ];
-    memories = [ { min_pages = 1 } ];
+    tables = [ Limits.table ~min_size:1 ];
+    memories = [ Limits.memory ~min_pages:1 ];
     globals = [ { mutability = Mutable; initial_value = Initial_i32 (i32 0) } ];
   }
 
@@ -220,6 +223,9 @@ let named_module = {
   codes = [ code ~name:"f" 0 [ Call (func 0) ]; code ~name:"main" 0 [ Call (func 1) ]; code 0 [ I32_const (i32 0) ] ];
   exports = [ export "main" 2 ];
 }
+
+(* The largest memory, 65536 pages (4 GiB): validated, never instantiated. *)
+let largest_memory_module = { empty with memories = [ Limits.memory ~min_pages:Limits.largest_pages ] }
 
 (* Each module, its file's name, and its calls: export, arguments,
    expected answer. *)
@@ -237,7 +243,43 @@ let modules = [
   "names", named_module, [ "main", "", "7" ];
 ]
 
+(* The bad builds, each refused before any byte is written: what each
+   would have made, and the build. *)
+let bad_builds : (string * (unit -> unit)) list = [
+  "an i32.load aligned to 8 bytes, which node refuses",
+  (fun () -> ignore (Memory_access.load I32_load ~align:3 ~offset:0));
+  "an i64.load of alignment 64, multi-memory's flag bit, which corrupts the body",
+  (fun () -> ignore (Memory_access.load I64_load ~align:64 ~offset:0));
+  "an i32.store8 aligned past a byte", (fun () -> ignore (Memory_access.store I32_store8 ~align:1 ~offset:0));
+  "a load's offset past a u32", (fun () -> ignore (Memory_access.load I32_load ~align:0 ~offset:(1 lsl 32)));
+  "a function index of 2^33, extra bits in its varint", (fun () -> ignore (Func_index.of_int (1 lsl 33)));
+  "a table of 2^33 entries", (fun () -> ignore (Limits.table ~min_size:(1 lsl 33)));
+  "a memory of 70000 pages, past 65536", (fun () -> ignore (Limits.memory ~min_pages:70000));
+  "a u32 of 2^32 written", (fun () -> Leb.write_u32 (Buffer.create 8) (1 lsl 32));
+  "a branch to another builder's label",
+  (fun () ->
+     let first = Code.create () in
+     let second = Code.create () in
+     let label = Code.block first Empty in
+     ignore (Code.block second Empty);
+     Code.br second label);
+  "a name that isn't UTF-8", (fun () -> Encode.write_name (Buffer.create 8) "\xff");
+]
+
+(* [build] raises Invalid_argument. *)
+let is_refused build : bool = match build () with () -> false | exception Invalid_argument _ -> true
+
 let () =
+  let missed = ref 0 in
+  List.iter (fun (what, build) ->
+      if not (is_refused build) then begin
+        incr missed;
+        Printf.printf "FAIL built, not refused: %s\n" what
+      end)
+    bad_builds;
+  let count = List.length bad_builds in
+  Printf.printf "refused %d of %d bad builds before encoding\n" (count - !missed) count;
+  if !missed > 0 then exit 1;
   let folder = match Sys.argv with [| _; folder |] -> folder | _ -> prerr_endline "usage: wasm_validate FOLDER"; exit 2 in
   let manifest = open_out_bin (Filename.concat folder "manifest.txt") in
   List.iter (fun (name, wasm, calls) ->
@@ -250,5 +292,9 @@ let () =
           Printf.fprintf manifest "call\t%s\t%s\t%s\t%s\n" file export_name arguments expected)
         calls)
     modules;
+  let out = open_out_bin (Filename.concat folder "largest_memory.wasm") in
+  output_string out (Encode.module_bytes largest_memory_module);
+  close_out out;
+  Printf.fprintf manifest "validate\tlargest_memory.wasm\n";
   close_out manifest;
-  Printf.printf "wrote %d modules\n" (List.length modules)
+  Printf.printf "wrote %d modules\n" (List.length modules + 1)
