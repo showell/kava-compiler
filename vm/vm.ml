@@ -305,8 +305,8 @@ let back = (Machine.with_rules (machine) (rules)) in
 (match listed with
 | Error (Run_status.Unsupported (why)) -> ((Machine.with_fault (back) (((why) ^ ((Value_rules.line_note ((calling : Instructions.calling).at)))))))
 | Ok (values) -> (begin
-let pinned = (Machine.allocated (back) (Heap.Array (values))) in
-let ({ machine = building; id = out; _ } : Machine.placed) = (Machine.placed (pinned) (Heap.Array (Rlist.empty))) in
+let pinned = (Machine.allocated (back) (Heap.array_of (values))) in
+let ({ machine = building; id = out; _ } : Machine.placed) = (Machine.placed (pinned) (Heap.array_of (Rlist.empty))) in
 let machine' = ref ((Machine.pushed (building) (Heap.Reference (out)))) in
 let i = ref (
 (* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number (Roc line 850) *)
@@ -441,7 +441,7 @@ at) -> ((Instructions.template_joined (machine) ~piece:(piece) ~at:(at)))
 | Bytecode.Jump_if_same (count) -> ((Instructions.jumped_if_same (machine) (count)))
 | Bytecode.Short_if_nullish (count) -> ((Instructions.shorted_if_nullish (machine) (count)))
 | Bytecode.Make_array { count = count; at = _; _ } -> ((Instructions.array_made (machine) (count)))
-| Bytecode.New_array -> ((Machine.allocated (machine) (Heap.Array (Rlist.empty))))
+| Bytecode.New_array -> ((Machine.allocated (machine) (Heap.array_of (Rlist.empty))))
 | Bytecode.Append_item -> ((Instructions.item_appended (machine)))
 | Bytecode.Append_spread { source = source; at = 
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 386) *)
@@ -632,10 +632,10 @@ end
 and array_sort_effect (host : Canvas.host) (program : Bytecode.program) (machine : Machine.machine) (call : array_call) : Machine.machine =
 begin
 let items = (match (Heap_store.cell ((Machine.store machine)) ((call : array_call).id)) with
-| Heap.Array (values) -> (values)
+| Heap.Array (values) -> (Heap.Items.listed values)
 | _ -> ((Crash.crash "Vm.array_sort!: asked only of an array"))) in
 let compare = (callback_of (machine) (call)) in
-let pinned = (Machine.allocated (machine) (Heap.Array (items))) in
+let pinned = (Machine.allocated (machine) (Heap.array_of (items))) in
 let is_undefined = (fun value ->
 (match value with
 | Heap.Undefined -> (true)
@@ -655,7 +655,7 @@ all
 end) all ((Rlist.keep_if (items) (is_undefined))) in
 (if (Machine.is_running (after)) then (begin
 let now = (match (Heap_store.cell ((Machine.store after)) ((call : array_call).id)) with
-| Heap.Array (left) -> (left)
+| Heap.Array (left) -> (Heap.Items.listed left)
 | _ -> ((Crash.crash "Vm.array_sort!: an array stays an array"))) in
 let written = (Rlist.concat (all) ((Rlist.drop_first (now) ((Rlist.len (all)))))) in
 (Machine.with_result (((Machine.with_store after (Heap_store.with_items ((Machine.store after)) ((call : array_call).id) (written))))) ((call : array_call).result_at) (Heap.Reference ((call : array_call).id)))
@@ -923,7 +923,7 @@ begin
 let callback = (callback_of (machine) (call)) in
 let count = (Instructions.item_count (machine) ((call : array_call).id)) in
 let ({ machine = started; building = building; _ } : array_walk_building_machine) = (if ((((walk) = (Map))) || (((((walk) = (Filter))) || (((walk) = (Flat_map)))))) then (begin
-let ({ machine = made; id = id; _ } : Machine.placed) = (Machine.placed (machine) (Heap.Array (Rlist.empty))) in
+let ({ machine = made; id = id; _ } : Machine.placed) = (Machine.placed (machine) (Heap.array_of (Rlist.empty))) in
 ({ machine = (Machine.pushed (made) (Heap.Reference (id))); building = Some (id) } : array_walk_building_machine)
 end)
 else (begin
@@ -1001,7 +1001,7 @@ end)
 | Flat_map -> (begin
 let more = (match value with
 | Heap.Reference (made) -> ((match (Heap_store.cell ((Machine.store !machine')) (made)) with
-| Heap.Array (items) -> (items)
+| Heap.Array (items) -> (Heap.Items.listed items)
 | _ -> ((Rlist.of_list [ value ]))))
 | _ -> ((Rlist.of_list [ value ]))) in
 machine' := (with_built (!machine') (building) (more));

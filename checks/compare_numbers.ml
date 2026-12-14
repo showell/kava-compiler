@@ -122,7 +122,7 @@ let answer name args =
   | "to_u64_try" -> ( match Roc.F64.to_u64_try (f 0) with Ok i -> Printf.sprintf "u:%d" i | Error _ -> "err:OutOfRange")
   | "shown_array" ->
     let items = Roc.Rlist.of_list (Long_lists.map (fun a -> Heap.Number (float_of_arg a)) args) in
-    let placed = Heap_store.placed (Heap_store.created ()) (Heap.Array items) in
+    let placed = Heap_store.placed (Heap_store.created ()) (Heap.array_of items) in
     "t:" ^ escaped (Value_rules.shown_value placed.store (Heap.Reference placed.id))
   | "power" -> number_text (Value_rules.power (f 0) (f 1))
   | "normal_heading" -> number_text (Canvas.normal_heading (f 0))

@@ -51,12 +51,12 @@ begin
 let cell = (Heap_store.cell (store) (source)) in
 (match cell with
 | Heap.Array (items) -> (begin
-let step = (match (Rlist.get (items) (position)) with
-| Ok (item) -> ((match view with
+let step = (match (if position < Heap.Items.count items then Some (Heap.Items.value_at items position) else None) with
+| Some (item) -> ((match view with
 | Heap.Keys -> (Yield (Heap.Number ((U64.to_f64 (position)))))
 | Heap.Values -> (Yield (item))
 | Heap.Entries -> (Yield_pair (Heap.Number ((U64.to_f64 (position))), item))))
-| Error (Out_of_bounds) -> (Ended)) in
+| None -> (Ended)) in
 ({ step = step; after = (U64.plus (position) (1)) } : stepped)
 end)
 | (Heap.Map_of (_) | Heap.Set_of (_)) -> ((match (Heap.entry_from ((Heap.table_of (cell))) (position)) with
@@ -89,7 +89,7 @@ values := (Rlist.append (!values) (value));
 ()
 end)
 | Yield_pair (key, value) -> (begin
-let ({ machine = made; value = pair; _ } : Value_rules.got) = (Value_rules.alloc (!machine') (Heap.Array ((Rlist.of_list [ key; value ])))) in
+let ({ machine = made; value = pair; _ } : Value_rules.got) = (Value_rules.alloc (!machine') (Heap.array_of ((Rlist.of_list [ key; value ])))) in
 machine' := made;
 values := (Rlist.append (!values) (pair));
 ()
@@ -110,7 +110,7 @@ let walk_length (store : Heap_store.t) (source : int) : int =
 begin
 let cell = (Heap_store.cell (store) (source)) in
 (match cell with
-| Heap.Array (items) -> ((Rlist.len (items)))
+| Heap.Array (items) -> ((Heap.Items.count items))
 | _ -> (((Heap.table_of (cell)) : Heap.table).next_ordinal))
 end
 
@@ -143,10 +143,10 @@ let entry_of (store : Heap_store.t) (subject : Heap.value) : entry_of_result opt
 | Heap.Reference (id) -> ((match (Heap_store.cell (store) (id)) with
 | Heap.Array (items) -> (Some ((let evaluated_1 = 
 (* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 226) *)
-(match (Rlist.get (items) (0)) with Ok value -> value | Error _ -> Heap.Undefined) in
+(Heap.Items.value_at items 0) in
 let evaluated_2 = 
 (* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 226) *)
-(match (Rlist.get (items) (1)) with Ok value -> value | Error _ -> Heap.Undefined) in
+(Heap.Items.value_at items 1) in
 ({ key = evaluated_1; value = evaluated_2 } : Heap.held_standing))))
 | (Heap.Object (properties) | Heap.Instance (_, properties)) -> (Some (({ key = (Heap.property_value (properties) ("0")); value = (Heap.property_value (properties) ("1")) } : Heap.held_standing)))
 | _ -> (Some (({ key = Heap.Undefined; value = Heap.Undefined } : Heap.held_standing)))))

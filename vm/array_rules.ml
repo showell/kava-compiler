@@ -14,36 +14,41 @@ Heap.value Rlist.t option
 
 let item_count (store : Heap_store.t) (id : int) : int =
 (match (Heap_store.cell (store) (id)) with
-| Heap.Array (items) -> ((Rlist.len (items)))
+| Heap.Array (items) -> ((Heap.Items.count items))
 | _ -> ((Crash.crash "ArrayRules.item_count: the interpreter asks only an array for its length")))
 
 let item_at (store : Heap_store.t) (id : int) (position : int) : Heap.value =
 (match (Heap_store.cell (store) (id)) with
-| Heap.Array (items) -> (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 27) *)
-(match (Rlist.get (items) (position)) with Ok value -> value | Error _ -> Heap.Undefined))
+| Heap.Array (items) -> (Heap.Items.value_at items position)
 | _ -> ((Crash.crash "ArrayRules.item_at: the interpreter asks only an array for an item")))
 
-let first_place (items : Heap.value Rlist.t) (
+(* An array's own items, not a copy: for a rule that reads a few of them
+   and writes nothing before it is done. *)
+let items_in (store : Heap_store.t) (id : int) : Heap.Items.t =
+(match (Heap_store.cell (store) (id)) with
+| Heap.Array (items) -> (items)
+| _ -> ((Crash.crash "ArrayRules.items_in: the interpreter asks only an array for its items")))
+
+let first_place (items : Heap.Items.t) (
 (* port-suspect 1 bare-preposition-name: from is a preposition alone (Roc line 33) *)
 from : int) (test : (Heap.value -> bool)) : first_place_result =
 (* From [from] forward, stopping at the first item [test] accepts. *)
-let count = Rlist.len items in
+let count = Heap.Items.count items in
 let rec scan position =
   if position >= count then No_place
-  else if test (Rlist.unsafe_get items position) then Place position
+  else if test (Heap.Items.value_at items position) then Place position
   else scan (position + 1)
 in
 scan (max from 0)
 
-let last_place (items : Heap.value Rlist.t) (test : (Heap.value -> bool)) : first_place_result =
+let last_place (items : Heap.Items.t) (test : (Heap.value -> bool)) : first_place_result =
 (* From the end backward, stopping at the first item [test] accepts. *)
 let rec scan position =
   if position < 0 then No_place
-  else if test (Rlist.unsafe_get items position) then Place position
+  else if test (Heap.Items.value_at items position) then Place position
   else scan (position - 1)
 in
-scan (Rlist.len items - 1)
+scan (Heap.Items.count items - 1)
 
 let place_number (found : first_place_result) : float =
 (match found with
@@ -57,7 +62,7 @@ Rlist.fold_left (fun out item ->
 begin
 let inner = (match item with
 | Heap.Reference (id) when (U64.is_gt (depth) (0)) -> ((match (Heap_store.cell (store) (id)) with
-| Heap.Array (nested) -> (Some (nested))
+| Heap.Array (nested) -> (Some (Heap.Items.listed nested))
 | _ -> (None)))
 | _ -> (None)) in
 (match inner with
@@ -145,11 +150,11 @@ end)
 | "indexOf" -> (begin
 let target = 
 (Builtin_arguments.at arguments 0) in
-let items = (Value_rules.items_of ((machine : Value_rules.machine).store) (id)) in
+let items = (items_in ((machine : Value_rules.machine).store) (id)) in
 
 (* port-suspect 1 bare-preposition-name: from is a preposition alone (Roc line 185) *)
 let from = (Value_rules.relative_index (
-(Builtin_arguments.at arguments 1)) ((Rlist.len (items))) (0)) in
+(Builtin_arguments.at arguments 1)) ((Heap.Items.count items)) (0)) in
 let found = (first_place (items) (from) ((fun item ->
 (Value_rules.is_strictly_equal (item) (target))))) in
 ({ machine = machine; value = Heap.Number ((place_number (found))) } : Value_rules.got)
@@ -157,11 +162,11 @@ end)
 | "includes" -> (begin
 let target = 
 (Builtin_arguments.at arguments 0) in
-let items = (Value_rules.items_of ((machine : Value_rules.machine).store) (id)) in
+let items = (items_in ((machine : Value_rules.machine).store) (id)) in
 
 (* port-suspect 1 bare-preposition-name: from is a preposition alone (Roc line 192) *)
 let from = (Value_rules.relative_index (
-(Builtin_arguments.at arguments 1)) ((Rlist.len (items))) (0)) in
+(Builtin_arguments.at arguments 1)) ((Heap.Items.count items)) (0)) in
 let found = (first_place (items) (from) ((fun item ->
 (Value_rules.is_same_value_zero (item) (target))))) in
 ({ machine = machine; value = Heap.Boolean (((found) <> (No_place))) } : Value_rules.got)
@@ -173,19 +178,18 @@ end)
 else (begin
 let target = 
 (Builtin_arguments.at arguments 0) in
-let items = (Value_rules.items_of ((machine : Value_rules.machine).store) (id)) in
+let items = (items_in ((machine : Value_rules.machine).store) (id)) in
 let found = (last_place (items) ((fun item ->
 (Value_rules.is_strictly_equal (item) (target))))) in
 ({ machine = machine; value = Heap.Number ((place_number (found))) } : Value_rules.got)
 end))
 end)
 | "at" -> (begin
-let items = (Value_rules.items_of ((machine : Value_rules.machine).store) (id)) in
+let items = (items_in ((machine : Value_rules.machine).store) (id)) in
 let found = (match (Value_rules.at_index (
-(Builtin_arguments.at arguments 0)) ((Rlist.len (items)))) with
+(Builtin_arguments.at arguments 0)) ((Heap.Items.count items))) with
 | Ok (position) -> (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 215) *)
-(match (Rlist.get (items) (position)) with Ok value -> value | Error _ -> Heap.Undefined))
+Heap.Items.value_at items position)
 | Error (Value_rules.Out_of_range) -> (Heap.Undefined)) in
 ({ machine = machine; value = found } : Value_rules.got)
 end)
@@ -240,7 +244,7 @@ let evaluated_2 = (Builtin_arguments.values_from arguments 2) in
 (Rlist.concat (evaluated_1) (evaluated_2))) in
 let evaluated_2 = (Rlist.drop_first (items) ((U64.plus (start) (removing)))) in
 (Rlist.concat (evaluated_1) (evaluated_2))) in
-(Value_rules.alloc (({ (machine) with store = (Heap_store.with_items ((machine : Value_rules.machine).store) (id) (kept)) } : Value_rules.machine)) (Heap.Array (removed)))
+(Value_rules.alloc (({ (machine) with store = (Heap_store.with_items ((machine : Value_rules.machine).store) (id) (kept)) } : Value_rules.machine)) (Heap.array_of (removed)))
 end)
 | "fill" -> (begin
 let items = (Value_rules.items_of ((machine : Value_rules.machine).store) (id)) in
@@ -278,11 +282,11 @@ else (begin
 end)))
 | Heap.Number (_) -> (0)
 | _ -> (1)) in
-(Value_rules.alloc (machine) (Heap.Array ((flattened ((machine : Value_rules.machine).store) ((Value_rules.items_of ((machine : Value_rules.machine).store) (id))) (depth)))))
+(Value_rules.alloc (machine) (Heap.array_of ((flattened ((machine : Value_rules.machine).store) ((Value_rules.items_of ((machine : Value_rules.machine).store) (id))) (depth)))))
 end)
 | "slice" -> (begin
-let items = (Value_rules.items_of ((machine : Value_rules.machine).store) (id)) in
-let count = (Rlist.len (items)) in
+let items = (items_in ((machine : Value_rules.machine).store) (id)) in
+let count = (Heap.Items.count items) in
 
 (* port-suspect 1 bare-preposition-name: from is a preposition alone (Roc line 300) *)
 let from = (Value_rules.relative_index (
@@ -294,14 +298,14 @@ let from = (Value_rules.relative_index (
 let to_ = (Value_rules.relative_index (
 (Builtin_arguments.at arguments 1)) (count) (count)) in
 let cut = (if (U64.is_gt (to_) (from)) then (begin
-(Rlist.sublist (items) ~start:(from) ~len:(
+(Heap.Items.listed_range (items) ~start:(from) ~len:(
 (* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 303) *)
 (U64.minus (to_) (from))))
 end)
 else (begin
 Rlist.empty
 end)) in
-(Value_rules.alloc (machine) (Heap.Array (cut)))
+(Value_rules.alloc (machine) (Heap.array_of (cut)))
 end)
 | "concat" -> (begin
 let out = ((Value_rules.items_of ((machine : Value_rules.machine).store) (id))) in
@@ -311,7 +315,7 @@ let out = (match argument with
 | Heap.Reference (other) -> ((match (Heap_store.cell ((machine : Value_rules.machine).store) (other)) with
 | Heap.Array (more) -> (
 (* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 314) *)
-(Rlist.concat (out) (more)))
+(Rlist.concat (out) (Heap.Items.listed more)))
 | _ -> (
 (* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 315) *)
 (Rlist.append (out) (argument)))))
@@ -320,7 +324,7 @@ let out = (match argument with
 (Rlist.append (out) (argument)))) in
 out
 end) out ((Builtin_arguments.to_values arguments)) in
-(Value_rules.alloc (machine) (Heap.Array (out)))
+(Value_rules.alloc (machine) (Heap.array_of (out)))
 end)
 | "reverse" -> (begin
 let items = (Value_rules.items_of ((machine : Value_rules.machine).store) (id)) in

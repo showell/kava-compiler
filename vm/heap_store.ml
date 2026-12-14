@@ -75,26 +75,28 @@ let with_property (store : t) (id : int) (key : Rstr.t) (value : Heap.value) : t
   | Live _ -> Crash.crash "Heap_store.with_property: the interpreter writes properties only to objects"
   | Freed _ -> Crash.crash "Heap_store.with_property: a write to a freed cell, so a value still names it and a root was missed"
 
+(* An array's items, written in place (Heap.Items). *)
+let items_in (store : t) (id : int) : Heap.Items.t =
+  match slot_at store id "Heap_store.items_in: a Ref names a cell the heap has" with
+  | Live (Heap.Array items) -> items
+  | Live _ -> Crash.crash "Heap_store.items_in: the interpreter writes items only to arrays"
+  | Freed _ -> Crash.crash "Heap_store.items_in: a write to a freed cell, so a value still names it and a root was missed"
+
 let with_item (store : t) (id : int) (position : int) (value : Heap.value) : t =
-  updated store id (fun written ->
-    match written with
-    | Heap.Array items -> Heap.Array (Heap.items_with items position value)
-    | _ -> Crash.crash "Heap_store.with_item: the interpreter writes items only to arrays")
+  Heap.Items.written (items_in store id) position value;
+  store
 
 let with_items_pushed (store : t) (id : int) (values : Heap.value Rlist.t) : t =
-  updated store id (fun written ->
-    match written with
-    | Heap.Array items -> Heap.Array (Rlist.concat items values)
-    | _ -> Crash.crash "Heap_store.with_items_pushed: the interpreter pushes only onto arrays")
+  Heap.Items.pushed (items_in store id) values;
+  store
 
 let with_last_dropped (store : t) (id : int) : t =
-  updated store id (fun written ->
-    match written with
-    | Heap.Array items -> Heap.Array (Rlist.drop_last items 1)
-    | _ -> Crash.crash "Heap_store.with_last_dropped: the interpreter pops only arrays")
+  Heap.Items.last_dropped (items_in store id);
+  store
 
 let with_items (store : t) (id : int) (values : Heap.value Rlist.t) : t =
-  updated store id (fun _ -> Heap.Array values)
+  Heap.Items.replaced (items_in store id) values;
+  store
 
 let with_entry (store : t) (id : int) (key : Heap.value) (value : Heap.value) : t =
   updated store id (fun written -> Heap.cell_with_table written (fun table -> Heap.table_with table key value))

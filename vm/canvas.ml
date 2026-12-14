@@ -86,7 +86,7 @@ begin
 let refused = Run_status.Unsupported ("unsupported: polygon(points) of anything but an array of three or more [x, y] arrays") in
 let points = (match (Builtin_arguments.at arguments 0) with
 | Heap.Reference (id) -> ((match (Heap_store.cell (store) (id)) with
-| Heap.Array (items) -> (items)
+| Heap.Array (items) -> (Heap.Items.listed items)
 | _ -> (((raise (Run_status.Refused (refused)))))))
 | _ -> (((raise (Run_status.Refused (refused)))))) in
 (if (U64.is_lt ((Rlist.len (points))) (3)) then (begin
@@ -97,7 +97,7 @@ Rlist.iter (points) (fun point ->
 begin
 (match point with
 | Heap.Reference (id) -> ((match (Heap_store.cell (store) (id)) with
-| Heap.Array (items) -> ((match (Rlist.first_items items 3) with
+| Heap.Array (items) -> ((match (Rlist.first_items (Heap.Items.listed_range items ~start:0 ~len:3) 3) with
 | [Heap.Number (x); Heap.Number (y)] -> (begin
 coordinates := 
 (* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 322) *)

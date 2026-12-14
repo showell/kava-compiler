@@ -223,7 +223,7 @@ let text_method_of (machine : Value_rules.machine) (text : Text_value.t) (name :
       | Some phrase -> Some (Rlist.map (Rstr.split_on (flat text) (flat phrase)) Text_value.of_string)
       | None -> None
     in
-    let texts all = Heap.Array (Rlist.map all (fun piece -> Heap.Text piece)) in
+    let texts all = Heap.array_of (Rlist.map all (fun piece -> Heap.Text piece)) in
     match (pieces, limit) with
     | Some all, Some None -> Value_rules.alloc machine (texts all)
     | Some all, Some (Some most) -> Value_rules.alloc machine (texts (Rlist.take_first all most))

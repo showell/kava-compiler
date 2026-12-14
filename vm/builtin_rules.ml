@@ -161,7 +161,7 @@ let properties = (match (Builtin_arguments.at arguments 0) with
 | Heap.Array (items) -> (begin
 let listed' = ref (Rlist.empty) in
 let i = ref (0) in
-Rlist.iter (items) (fun item ->
+Heap.Items.iter (items) (fun item ->
 begin
 listed' := 
 (* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 182) *)
@@ -183,7 +183,7 @@ let subject = (match which with
 | Heap.Keys -> (Heap.Text ((Text_value.of_string ((parent : Heap.property).key))))
 | Heap.Values -> ((parent : Heap.property).value)
 | Heap.Entries -> (begin
-let ({ machine = made; value = pair; _ } : Value_rules.got) = (Value_rules.alloc (!s) (Heap.Array ((Rlist.of_list [ Heap.Text ((Text_value.of_string ((parent : Heap.property).key))); (parent : Heap.property).value ])))) in
+let ({ machine = made; value = pair; _ } : Value_rules.got) = (Value_rules.alloc (!s) (Heap.array_of ((Rlist.of_list [ Heap.Text ((Text_value.of_string ((parent : Heap.property).key))); (parent : Heap.property).value ])))) in
 s := made;
 pair
 end)) in
@@ -192,7 +192,7 @@ values :=
 (Rlist.append (!values) (subject));
 ()
 end);
-(Value_rules.alloc (!s) (Heap.Array (!values)))
+(Value_rules.alloc (!s) (Heap.array_of (!values)))
 end)
 | Error (Some (why)) -> (begin
 let note = (Value_rules.line_note (site)) in
@@ -327,10 +327,10 @@ end)
 let ({ machine = walked; listed = listed; _ } : array_from_values_result) = (array_from_values (machine) (
 (Builtin_arguments.at arguments 0))) in
 (match listed with
-| Ok (values) -> ((Value_rules.alloc (walked) (Heap.Array (values))))
+| Ok (values) -> ((Value_rules.alloc (walked) (Heap.array_of (values))))
 | Error (Run_status.Unsupported (why)) -> ((Value_rules.fault_got (walked) (((why) ^ ((Value_rules.line_note (site))))))))
 end)
-| Heap.Array_of -> ((Value_rules.alloc (machine) (Heap.Array ((Builtin_arguments.to_values arguments)))))
+| Heap.Array_of -> ((Value_rules.alloc (machine) (Heap.array_of ((Builtin_arguments.to_values arguments)))))
 | (Heap.Make_map | Heap.Make_set) -> ((Value_rules.error_got (machine) (Heap.Type_error) (("Constructor " ^ ((Heap.native_name (native))) ^ " requires 'new'")) (site)))
 | (Heap.Array_from | Heap.Log | Heap.Paint (_) | Heap.Move (_) | Heap.Sense (_) | Heap.Timing (_) | Heap.On_click | Heap.On_collect) -> ((Crash.crash "BuiltinRules.native_called: the VM runs a builtin that makes an effect or calls back itself")))
 

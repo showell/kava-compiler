@@ -31,7 +31,7 @@ let with_references_of (waiting : waiting) (cell : Heap.cell) : unit =
   | Heap.Instance (class_, properties) ->
     with_properties properties;
     waiting_with waiting class_.methods
-  | Heap.Array items -> Rlist.iter items (with_value waiting)
+  | Heap.Array items -> Heap.Items.iter items (with_value waiting)
   | Heap.Fun { fun_ = _; scope; _ } -> waiting_with waiting scope
   | Heap.Environment { code = _; boxes; _ } -> Rlist.iter boxes (waiting_with waiting)
   | Heap.Variable value -> with_value waiting value

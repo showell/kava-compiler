@@ -130,7 +130,7 @@ else (begin
 Hashtbl.add seen.ids id ();
 seen.depth <- seen.depth + 1;
 let parts = ref (Rlist.empty) in
-Rlist.iter (items) (fun item ->
+Heap.Items.iter (items) (fun item ->
 begin
 let part = (match item with
 | Heap.Null -> ("")
@@ -369,7 +369,7 @@ let spread_properties (store : Heap_store.t) (subject : Heap.value) : (Heap.prop
 (match subject with
 | Heap.Reference (id) -> ((match (Heap_store.cell (store) (id)) with
 | Heap.Object (properties) -> (Ok ((Inspect.properties_in_key_order (properties))))
-| Heap.Array (items) -> (Ok ((indexed_properties (items))))
+| Heap.Array (items) -> (Ok ((indexed_properties (Heap.Items.listed items))))
 | Heap.Instance (_, _) -> (Error (Run_status.Unsupported (Inspect.instance_listed)))
 | _ -> (Ok (Rlist.empty))))
 | Heap.Text (text) -> (begin
@@ -383,9 +383,11 @@ end))
 end)
 | _ -> (Ok (Rlist.empty)))
 
+(* A copy of an array's items, O(its count): for a rule that reads them
+   all; one that reads a few reads the cell's Heap.Items. *)
 let items_of (store : Heap_store.t) (id : int) : Heap.value Rlist.t =
 (match (Heap_store.cell (store) (id)) with
-| Heap.Array (items) -> (items)
+| Heap.Array (items) -> (Heap.Items.listed items)
 | _ -> ((Crash.crash "ValueRules.items_of: the interpreter asks only an array for its items")))
 
 let is_numbered (arguments : Builtin_arguments.t) (numbered : int Rlist.t) : bool =
@@ -614,7 +616,7 @@ let evaluated_3 = ((line_note (site))) in
 let kind_of (store : Heap_store.t) (id : int) : kind =
 (match (Heap_store.cell (store) (id)) with
 | (Heap.Object (_) | Heap.Instance (_, _)) -> (Object_kind)
-| Heap.Array (items) -> (Array_kind ((Rlist.len (items))))
+| Heap.Array (items) -> (Array_kind ((Heap.Items.count items)))
 | Heap.Fun (_) -> (Function_kind)
 | Heap.Builtin (_, _) -> (Builtin_kind)
 | Heap.Namespace (_, _) -> (Builtin_kind)
@@ -731,13 +733,11 @@ class_, properties) -> ((match (instance_property ((machine).store) (({ class_ =
 | Error (Heap.Missing) -> ((missing_property (machine) ~key:(key) ~site:(site)))))
 | Heap.Array (items) -> (begin
 (if (Rstr.is_eq (key) ("length")) then (begin
-({ machine = machine; value = Heap.Number ((U64.to_f64 ((Rlist.len (items))))) } : got)
+({ machine = machine; value = Heap.Number ((U64.to_f64 ((Heap.Items.count items)))) } : got)
 end)
 else (begin
 (match (Inspect.index_of_key (key)) with
-| Ok (position) -> (({ machine = machine; value = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 927) *)
-(match (Rlist.get (items) (position)) with Ok value -> value | Error _ -> Heap.Undefined) } : got))
+| Ok (position) -> (({ machine = machine; value = Heap.Items.value_at items position } : got))
 | Error (Inspect.Not_index) -> ((fault_got (machine) (("unsupported: the array property `" ^ (key) ^ "` outside a call" ^ ((line_note (site))))))))
 end))
 end)
@@ -801,9 +801,7 @@ let indexed_value (machine : machine) (
 object_ : Heap.value) (key : Heap.value) (site : Lexer.source_position) : got =
 (match (object_, (index_of (key))) with
 | (Heap.Reference (id), Ok (position)) -> ((match (Heap_store.cell ((machine).store) (id)) with
-| Heap.Array (items) -> (({ machine = machine; value = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 1075) *)
-(match (Rlist.get (items) (position)) with Ok value -> value | Error _ -> Heap.Undefined) } : got))
+| Heap.Array (items) -> (({ machine = machine; value = Heap.Items.value_at items position } : got))
 | _ -> ((property_by_value (machine) (object_) (key) (site)))))
 | (Heap.Text (text), Ok (position)) -> ((char_at (machine) (text) (position) (site)))
 | _ -> ((property_by_value (machine) (object_) (key) (site))))

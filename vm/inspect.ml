@@ -12,6 +12,8 @@ type shown = (formatted, Run_status.refusal) result
 
 type collection = { id : int; name : Rstr.t; table : Heap.table; pairs : bool }
 
+(* An array's kind carries its first 101 items at most: enough to tell a
+   longer array, and every item a line of entries shows. *)
 type kind = Array_kind of Heap.value Rlist.t | Object_kind
 
 type entries = { pieces : Rstr.t Rlist.t; open_ : Rstr.t; close : Rstr.t; kind : kind }
@@ -550,7 +552,7 @@ end)
 (if (Rlist.contains ~eq:U64.is_eq ((context).seen) (id)) then (begin
 (raise (Run_status.Refused (Run_status.Unsupported ("unsupported: printing a circular structure"))))
 end)
-else ((if (Rlist.is_empty (items)) then (begin
+else ((if (U64.is_eq (Heap.Items.count items) (0)) then (begin
 (plain (context) ("[]"))
 end)
 else ((if (U64.is_gt (recurse) (2)) then (begin
@@ -580,9 +582,9 @@ end))))))
 end))
 
 (* port-suspect 4 long-function: 42 lines (Roc line 207) *)
-and format_array (context : context) (items : Heap.value Rlist.t) (recurse : int) : formatted =
+and format_array (context : context) (items : Heap.Items.t) (recurse : int) : formatted =
 begin
-let shown = (Rlist.sublist (items) ~start:(0) ~len:(100)) in
+let shown = (Heap.Items.listed_range items ~start:(0) ~len:(100)) in
 let depth_now = ref ((context : context).depth_now) in
 let out = ref (Rlist.empty) in
 Rlist.iter (shown) (fun item ->
@@ -596,7 +598,7 @@ out :=
 end);
 let more = 
 (* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 224) *)
-(U64.minus ((Rlist.len (items))) ((Rlist.len (shown)))) in
+(U64.minus ((Heap.Items.count items)) ((Rlist.len (shown)))) in
 let pieces = (if (U64.is_gt (more) (0)) then (begin
 let plural = (if (U64.is_gt (more) (1)) then (begin
 "s"
@@ -609,7 +611,7 @@ end)
 else (begin
 !out
 end)) in
-({ text = (reduce_to_single_string (({ (context) with depth_now = !depth_now } : context)) (({ pieces = pieces; open_ = "["; close = "]"; kind = Array_kind (items) } : entries)) (recurse)); depth_now = !depth_now } : formatted)
+({ text = (reduce_to_single_string (({ (context) with depth_now = !depth_now } : context)) (({ pieces = pieces; open_ = "["; close = "]"; kind = Array_kind (Heap.Items.listed_range items ~start:0 ~len:101) } : entries)) (recurse)); depth_now = !depth_now } : formatted)
 end
 
 and format_object (context : context) (properties : Heap.Properties.t) (recurse : int) : formatted =

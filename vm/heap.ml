@@ -111,6 +111,94 @@ end = struct
     from 0 init
 end
 
+(* An array's items: a growable array written in place, so a write, a
+   push or a pop is O(1) amortized and a read allocates nothing. Owned by
+   one cell and never shared between cells: every maker copies (of_list),
+   and every reader that keeps items past a write or a callback takes a
+   copy (listed), so no one sees another's later writes by accident. *)
+module Items : sig
+  type t
+  val of_list : value Rlist.t -> t
+  (* A copy of the list's values. *)
+  val count : t -> int
+  val value_at : t -> int -> value
+  (* The item at a position, Undefined outside [0, count). *)
+  val listed : t -> value Rlist.t
+  (* A copy of every item, in order: O(the count). *)
+  val listed_range : t -> start:int -> len:int -> value Rlist.t
+  (* A copy of the items from start, at most len of them (Rlist.sublist's
+     clipping): O(what it gives). *)
+  val written : t -> int -> value -> unit
+  (* The item at a position in [0, count] replaced, or appended at count;
+     crashes past count. *)
+  val pushed : t -> value Rlist.t -> unit
+  val last_dropped : t -> unit
+  (* The last item dropped; none on an empty array. *)
+  val replaced : t -> value Rlist.t -> unit
+  (* Every item replaced by the list's, in place. *)
+  val iter : t -> (value -> unit) -> unit
+end = struct
+  type t = { mutable values : value array; mutable count : int }
+
+  let of_list (listed : value Rlist.t) : t =
+    let count = Rlist.len listed in
+    let values = Array.make (max 4 count) Undefined in
+    let at = ref 0 in
+    Rlist.iter listed (fun value -> values.(!at) <- value; incr at);
+    { values; count }
+
+  let count (items : t) : int = items.count
+
+  let value_at (items : t) (position : int) : value =
+    if position < 0 || position >= items.count then Undefined else items.values.(position)
+
+  let listed_range (items : t) ~(start : int) ~(len : int) : value Rlist.t =
+    let start = max 0 start in
+    let stop = if len <= 0 then start else min items.count (start + min len (items.count - start)) in
+    let rec from (at : int) (out : value Rlist.t) : value Rlist.t =
+      if at >= stop then out else from (at + 1) (Rlist.append out items.values.(at))
+    in
+    from start Rlist.empty
+
+  let listed (items : t) : value Rlist.t = listed_range items ~start:0 ~len:items.count
+
+  let room_for (items : t) (wanted : int) : unit =
+    if wanted > Array.length items.values then begin
+      let grown = Array.make (max wanted (2 * Array.length items.values)) Undefined in
+      Array.blit items.values 0 grown 0 items.count;
+      items.values <- grown
+    end
+
+  let written (items : t) (position : int) (value : value) : unit =
+    if position < 0 || position > items.count then
+      Crash.crash "Heap.Items.written: the interpreter writes inside an array or at its end"
+    else begin
+      if position = items.count then begin
+        room_for items (position + 1);
+        items.count <- position + 1
+      end;
+      items.values.(position) <- value
+    end
+
+  let pushed (items : t) (more : value Rlist.t) : unit =
+    room_for items (items.count + Rlist.len more);
+    Rlist.iter more (fun value -> items.values.(items.count) <- value; items.count <- items.count + 1)
+
+  let last_dropped (items : t) : unit =
+    if items.count > 0 then begin
+      items.count <- items.count - 1;
+      items.values.(items.count) <- Undefined
+    end
+
+  let replaced (items : t) (listed : value Rlist.t) : unit =
+    let made = of_list listed in
+    items.values <- made.values;
+    items.count <- made.count
+
+  let iter (items : t) (f : value -> unit) : unit =
+    for at = 0 to items.count - 1 do f items.values.(at) done
+end
+
 type error_name = Plain_error | Type_error | Range_error | Reference_error | Syntax_error
 
 type move = Forward | Back | Turn | Pen_up | Pen_down | Goto
@@ -137,7 +225,10 @@ type entry = { ordinal : int; held : held }
 
 type table = { entries : entry Rlist.t; places : (Rstr.t, int) Rdict.t; size : int; next_ordinal : int }
 
-type cell = Object of Properties.t | Instance of class_ * Properties.t | Array of value Rlist.t | Fun of closure | Builtin of native * Properties.t | Namespace of Rstr.t * Properties.t | Timer_handle of int | Failure of error_name * Rstr.t | Map_of of table | Set_of of table | Iteration of iterator_place | Unready_variable | Variable of value | Environment of cell_environment
+type cell = Object of Properties.t | Instance of class_ * Properties.t | Array of Items.t | Fun of closure | Builtin of native * Properties.t | Namespace of Rstr.t * Properties.t | Timer_handle of int | Failure of error_name * Rstr.t | Map_of of table | Set_of of table | Iteration of iterator_place | Unready_variable | Variable of value | Environment of cell_environment
+
+(* An array cell holding a copy of the values. *)
+let array_of (values : value Rlist.t) : cell = Array (Items.of_list values)
 
 type instance_read = { class_ : class_; properties : Properties.t; key : Rstr.t }
 
@@ -373,13 +464,4 @@ let found_property (properties : Properties.t) (key : Rstr.t) : value option = P
 let property_value (properties : Properties.t) (key : Rstr.t) : value =
 (match (found_property (properties) (key)) with Some value -> value | None -> Undefined)
 
-let items_with (items : value Rlist.t) (position : int) (value : value) : value Rlist.t =
-(if (U64.is_eq (position) ((Rlist.len (items)))) then (begin
-(Rlist.append (items) (value))
-end)
-else (begin
-
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 599) *)
-(match (Rlist.set (items) (position) (value)) with Ok value -> value | Error _ -> (Crash.crash "Heap.items_with: the interpreter writes inside an array or at its end"))
-end))
 

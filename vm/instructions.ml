@@ -290,7 +290,7 @@ let ({ machine = rules; values = values; _ } : Collection_rules.iterated) = (Col
 let back = (Machine.with_rules (machine) (rules)) in
 (match values with
 | Some (items) -> (begin
-let ({ machine = made; id = id; _ } : Machine.placed) = (Machine.placed (back) (Heap.Array (items))) in
+let ({ machine = made; id = id; _ } : Machine.placed) = (Machine.placed (back) (Heap.array_of (items))) in
 (Machine.replaced (made) (1) (Heap.Reference (id)))
 end)
 | None -> (begin
@@ -311,7 +311,7 @@ let items_from (machine : Machine.machine) (position : int) : Machine.machine =
 begin
 let id = (reference_id ((Machine.value_at (machine) (1)))) in
 let left = (Rlist.drop_first ((Value_rules.items_of ((Machine.store machine)) (id))) (position)) in
-let ({ machine = made; id = rest_id; _ } : Machine.placed) = (Machine.placed (machine) (Heap.Array (left))) in
+let ({ machine = made; id = rest_id; _ } : Machine.placed) = (Machine.placed (machine) (Heap.array_of (left))) in
 (Machine.replaced (made) (1) (Heap.Reference (rest_id)))
 end
 
@@ -420,7 +420,7 @@ let read = ({ class_ = class_; properties = properties; key = key } : Heap.insta
 | Ok (value) -> (Found_own (value))
 | Error (Heap.Missing) -> (Missing_own))
 end)
-| Heap.Array (items) when (Rstr.is_eq (key) ("length")) -> (Found_own (Heap.Number ((U64.to_f64 ((Rlist.len (items)))))))
+| Heap.Array (items) when (Rstr.is_eq (key) ("length")) -> (Found_own (Heap.Number ((U64.to_f64 ((Heap.Items.count items))))))
 | _ -> (Other_holder)))
 | _ -> (Other_holder)) in
 (match found with
@@ -498,9 +498,7 @@ let holder = (Machine.value_at (machine) (2)) in
 let key = (Machine.value_at (machine) (1)) in
 let found = (match (holder, (Value_rules.index_of (key))) with
 | (Heap.Reference (id), Ok (position)) -> ((match (Heap_store.cell ((Machine.store machine)) (id)) with
-| Heap.Array (items) -> (Some (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 605) *)
-(match (Rlist.get (items) (position)) with Ok value -> value | Error _ -> Heap.Undefined)))
+| Heap.Array (items) -> (Some (Heap.Items.value_at items position))
 | _ -> ((None : own_property_result))))
 | _ -> ((None : own_property_result))) in
 (match found with
@@ -549,7 +547,7 @@ end
 let array_made (machine : Machine.machine) (count : int) : Machine.machine =
 begin
 let items = (Machine.top_values (machine) (count)) in
-let ({ machine = made; id = id; _ } : Machine.placed) = (Machine.placed (machine) (Heap.Array (items))) in
+let ({ machine = made; id = id; _ } : Machine.placed) = (Machine.placed (machine) (Heap.array_of (items))) in
 (Machine.replaced (made) (count) (Heap.Reference (id)))
 end
 
@@ -662,7 +660,7 @@ end))) in
 end)
 | Bytecode.Packed (slot) -> (begin
 let arguments = (Machine.top_values (machine) (given)) in
-let ({ machine = packed; id = id; _ } : Machine.placed) = (Machine.placed ((Machine.dropped (machine) (given))) (Heap.Array (arguments))) in
+let ({ machine = packed; id = id; _ } : Machine.placed) = (Machine.placed ((Machine.dropped (machine) (given))) (Heap.array_of (arguments))) in
 let taken = (Machine.pushed_undefined packed (code : Bytecode.code).frame_size) in
 (Machine.with_slot (taken) (slot) (Heap.Reference (id)))
 end))) in
@@ -727,7 +725,7 @@ let spread_unpacked (machine : Machine.machine) : received =
 begin
 let items = (match (Machine.value_at (machine) (1)) with
 | Heap.Reference (id) -> ((match (Heap_store.cell ((Machine.store machine)) (id)) with
-| Heap.Array (values) -> (values)
+| Heap.Array (values) -> (Heap.Items.listed values)
 | _ -> ((Crash.crash "Instructions.spread_unpacked: the compiler builds spread arguments as an array"))))
 | _ -> ((Crash.crash "Instructions.spread_unpacked: the compiler builds spread arguments as an array"))) in
 let machine' = ((Machine.dropped (machine) (1))) in
@@ -792,9 +790,7 @@ let item_count (machine : Machine.machine) (id : int) : int =
 
 let item_at (machine : Machine.machine) (id : int) (position : int) : Heap.value =
 (match (Heap_store.cell ((Machine.store machine)) (id)) with
-| Heap.Array (items) -> (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 926) *)
-(match (Rlist.get (items) (position)) with Ok value -> value | Error _ -> Heap.Undefined))
+| Heap.Array (items) -> (Heap.Items.value_at items position)
 | _ -> ((Crash.crash "Instructions.item_at: asked only of an array")))
 
 let not_iterable (machine : Machine.machine) (source : Ast.expression) (
@@ -816,7 +812,7 @@ let given = (Machine.value_at (machine) (1)) in
 | Heap.Text (text) -> (begin
 let characters = (Rlist.map ((Text_value.characters (text))) ((fun character ->
 Heap.Text (character)))) in
-let ({ machine = made; id = id; _ } : Machine.placed) = (Machine.placed (machine) (Heap.Array (characters))) in
+let ({ machine = made; id = id; _ } : Machine.placed) = (Machine.placed (machine) (Heap.array_of (characters))) in
 (Machine.replaced (made) (1) (Heap.Reference (id)))
 end)
 | _ -> ((not_iterable (machine) (source) (at))))
@@ -839,7 +835,7 @@ end)
 else (let moved = ((Machine.with_store machine (Heap_store.with_iterator_at ((Machine.store machine)) (id) (place)))) in
 (match step' with
 | Collection_rules.Yield (value) -> ((Machine.pushed (moved) (value)))
-| Collection_rules.Yield_pair (key, value) -> ((Machine.allocated (moved) (Heap.Array ((Rlist.of_list [ key; value ])))))
+| Collection_rules.Yield_pair (key, value) -> ((Machine.allocated (moved) (Heap.array_of ((Rlist.of_list [ key; value ])))))
 | (Collection_rules.Skip | Collection_rules.Ended) -> ((Machine.with_pc (moved) ((U64.plus ((Machine.pc moved)) (exit))))))))
 in
 loop_1 place step'

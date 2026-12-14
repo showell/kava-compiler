@@ -48,6 +48,16 @@
 --   - inside machine.ml, the order of field reads and writes within one
 --     operation (a field read after its own write).
 --
+-- A second half (lint_contents) does the same for a cell's contents,
+-- which P6 writes in place: an array's items (Heap.Items) and an object's
+-- properties (Heap.Properties). A name bound to them by a `Heap.Array x`
+-- or `Heap.Object x` pattern (or the last field of an Instance, Builtin or
+-- Namespace pattern), or a `let` whose match arm gives one back as it is,
+-- read on a line after one that calls any consuming operation (a callback
+-- runner included) is a hit: the read sees that operation's writes. A
+-- reader that keeps items across a write or a callback takes a copy
+-- (Heap.Items.listed), as sort, the walks' flatMap and Array.from do.
+--
 -- One line a hit, `file:function: <name> consumed at line A, read at line B`,
 -- then a summary; it fails when a hit is not in REVIEWED.
 
@@ -63,6 +73,8 @@ const REVIEWED = {
   ["vm/machine.ml:with_error:machine"] = "the rules consume the machine's store and status fields; the next lines write both back",
   ["vm/machine.ml:collected:machine"] = "Heap_store.swept consumes the store field; the read is the collecting field, which nothing has written yet, and the writes come last",
   ["vm/machine.ml:caught:machine"] = "the consume (dropped) is in the else of the first arm; the read is the next match arm, another path",
+  ["vm/value_rules.ml:property:properties"] = "contents: the consume (missing_property) is in the Object arm; the read is the Instance arm, which binds its own properties on a pattern split over two lines",
+  ["vm/vm.ml:array_sort_effect:values"] = "contents: the Array arm's values is copied at once (Heap.Items.listed); the read is a record pattern binding a new values, sort_as_v8's answer",
   ["vm/string_rules.ml:text_method_of:machine"] = "a Value_rules.machine: line 132 defines the refused closure (not run there); 139 and 225 are different match arms; charAt's Undefined answer is built from found, char_at's own answer, not the closure's machine",
 }
 
@@ -259,6 +271,107 @@ function lint_file(file, consumers, hits, branch_cut)
   return hits
 end
 
+-- The pattern that binds a cell's written-in-place contents: an array's
+-- items (Heap.Items) or an object's, an instance's, a namespace's or a
+-- builtin's properties (Heap.Properties). The name is the last group.
+const CONTENT_PATTERNS = {
+  "Heap\\.(Array|Object) \\(?([a-z][A-Za-z0-9_']*)\\)?",
+  "Heap\\.(Instance|Builtin|Namespace) \\([^,()]*, ([a-z][A-Za-z0-9_']*)\\)",
+}
+
+-- Each top-level function of [text] as {name, first, last}: a function
+-- starts at a column-0 `let` or `and` with a parameter or a type after
+-- its name, since the generated modules write a body's own `let x =`
+-- at column 0 too (functions_of above splits there as well, which cuts
+-- its first half's reach short: one of its limits).
+function function_spans(text)
+  local ls = lines(text)
+  local starts = {}
+  for i = 1, #ls do
+    if re_find(ls[i], "^(let|and) (rec )?[a-z_][A-Za-z0-9_']* *[(~?:]") ~= nil or re_find(ls[i], "^(let|and) (rec )?[a-z_][A-Za-z0-9_']* [a-z_][A-Za-z0-9_']* .*=") ~= nil then push(starts, i) end
+  end
+  local fs = {}
+  for k = 1, #starts do
+    local last = #ls
+    if k < #starts then last = starts[k + 1] - 1 end
+    push(fs, {name = re_find(ls[starts[k]], "^(let|and) (rec )?([a-z_][A-Za-z0-9_']*)").groups[3], first = starts[k], last = last})
+  end
+  return fs
+end
+
+-- Each name [line] binds to a cell's contents, by a pattern above.
+function content_names(line)
+  local out = {}
+  for pat in CONTENT_PATTERNS do
+    local at = 1
+    while true do
+      local m = re_find(sub(line, at), pat)
+      if m == nil then break end
+      push(out, m.groups[2])
+      at = at + m.at + #m.text - 1
+    end
+  end
+  return out
+end
+
+-- The second half: a name holding a cell's contents (bound by a content
+-- pattern, or by `let x =` within 3 lines above an arm that gives such a
+-- name back as it is) read on a line after one that calls any consuming
+-- operation, a callback runner included. Since P6 the items and the
+-- properties are written in place, so that read sees the operation's
+-- writes. A hit's key is `file:function:name`, as above.
+function lint_contents(file, consumers, hits)
+  local text = read(file)
+  local ls = {}
+  for l in lines(text) do
+    local s = re_replace(l, "\"([^\"\\\\]|\\\\.)*\"", "\"\"")
+    if re_find(s, "^\\s*\\(\\*") ~= nil or re_find(s, "^\\s+[a-z].*\\*\\)\\s*$") ~= nil then s = "" end
+    push(ls, s)
+  end
+  local results = result_types(file)
+  local locals = {}
+  for f in functions_of(text) do
+    if is_in(results, header_result(ls, f)) then push(locals, f.name) end
+  end
+  for f in function_spans(text) do
+    local bound = {}
+    for i = f.first, f.last do
+      for x in content_names(ls[i]) do
+        push(bound, {name = x, at = i})
+        if re_find(ls[i], "-> \\(" .. x .. "\\)") ~= nil then
+          local lowest = i - 3
+          if lowest < f.first then lowest = f.first end
+          for back = i - 1, lowest, -1 do
+            local lb = re_find(ls[back], "let \\(?([a-z_][A-Za-z0-9_']*)( : [^=]*)?\\)? = ")
+            if lb ~= nil then
+              push(bound, {name = lb.groups[1], at = i})
+              break
+            end
+          end
+        end
+      end
+    end
+    for b in bound do
+      local consumed = nil
+      local j = b.at + 1
+      while j <= f.last do
+        local l = ls[j]
+        local rebound = rebinds(l, b.name) or is_in(content_names(l), b.name)
+        if consumed ~= nil and not rebound and names(l, b.name) then
+          push(hits, {file = file, fn = f.name, name = b.name, at = consumed, read = j, text = trim(l)})
+          j = f.last
+        elseif rebound then
+          j = f.last
+        elseif consumed == nil and consumer_at(l, consumers, locals) ~= nil then
+          consumed = j
+        end
+        j = j + 1
+      end
+    end
+  end
+  return hits
+end
+
 function main()
   local consumers = {}
   interface_consumers(VM .. "/machine.mli", "Machine", {"machine", "placed", "collected"}, consumers)
@@ -278,6 +391,7 @@ function main()
   local hits = {}
   local branch_cut = {}
   for file in files do lint_file(file, consumers, hits, branch_cut) end
+  for file in files do lint_contents(file, consumers, hits) end
   local unreviewed = 0
   for h in hits do
     local key = h.file .. ":" .. h.fn .. ":" .. h.name
