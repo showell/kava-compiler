@@ -3,8 +3,8 @@
 This doc holds the design of what kava's middle gives a backend: the
 OCaml types of `Kava_program.read`'s result, the front-end changes they
 need, and the rules that decide each field. The middle is written by hand,
-types first (docs/MIDDLE.md); this is the types. Of its code, F2, F3 and
-F6's first half (`end_offset` on `Lexer.token`) are written.
+types first (docs/MIDDLE.md); this is the types. Of its code, F1, F2, F3,
+F5 and F6 are written.
 
 Every citation of a `.roc` file is at roc-js-interpreter 6f8c457c (under
 `kava/roc/`, or `js/roc/`, `x86/roc/` and `wasm/roc/` where named); every
@@ -34,12 +34,12 @@ proved and a later layer reads, and both are named.
 | C5 `read` record | PROVISIONAL | `{ file; tree; typing; traps; ownership; output }` from `given`. Only the backends read it, and they are ported last |
 | C6 earning rule | FROZEN | Each field names the layer that earns it and its reader. A field only kava's own modes read goes in `output`. `read` carries facts, not rendered text. Views are functions over `read` |
 | C7 typing walk | FROZEN | Each expression is walked once, in source order. A wanted type known before the walk is passed down. Only a want learned from a sibling is settled afterwards. Tables are insert-only: a site the parent's context drops is never inserted |
-| F1 origins | FROZEN; not written: waits on hand-written U1 to U3: generated U1 to U3 build Lexer.source_position from a bare line and column at about 15 sites, where no offset or origin is known | Every position is `Written` or `Desugared`, stamped where it is made; every parameter name has a position |
+| F1 origins | FROZEN; written (the middle-5-6 lane) | Every position is `Written` or `Desugared`, stamped where it is made; every parameter name has a position |
 | F2 function numbers | FROZEN; written | A `next_number`, separate from the captures counter |
 | F3 operator positions | FROZEN; written | On `Assign` and `Update` |
 | F4 clause entry | PROVISIONAL | Deferred to U7, which alone needs it |
-| F5 offsets | FROZEN; not written: waits on hand-written U1 to U3: generated U1 to U3 build Lexer.source_position from a bare line and column at about 15 sites, where no offset or origin is known | `offset` on positions now. Dropping `spanned.start` waits until the units that read it are written by hand |
-| F6 spans | FROZEN; part written (the token's end). The nodes' offsets need F5's start offsets, so they land with it | `end_offset` on `Lexer.token`; the trap-wrapping nodes take start and end offsets from their first and last tokens |
+| F5 offsets | FROZEN; written (the middle-5-6 lane), with Lexer.spanned_tokens and Tokens' own start array dropped | `offset` on positions |
+| F6 spans | FROZEN; written: the token's end, and the nodes' `Ast.span` (the middle-5-6 lane) | `end_offset` on `Lexer.token`; the trap-wrapping nodes take start and end offsets from their first and last tokens |
 | F7 binding ids | FROZEN; not written | Resolve gives each local slot a `binding : Binding.t`, and each scope-opening node its `base`; a declaration's binding is `Binding.nth base index`. Ids are unique per program and below its count, with gaps where a scope lists a name twice. Internal to the middle (C1) |
 | F8 class table | FROZEN; not written | Class_desugaring hands on, beside the tree, each class by its keyword's Written offset: its name, parent, methods (name, function number, static), constructor's number and its declarators' Desugared positions. The middle never decodes a `#` name |
 
@@ -109,14 +109,12 @@ type function_number = int
    purpose (KavaContracts.roc:521-532, :567). *)
 
 (* F5 (FROZEN). Lexer.source_position gains `offset : int`, its token's
-   byte offset. Construction sites: lexer.ml:57, :269-270; patterns:
-   ast_lines.ml:42, :84. TEMPORARY DEBT: Kava_tokens.spanned keeps `start`,
-   which holds the same number, until the units reading it (about 40
-   sites in generated/, plus checks/compare_reader_strips.ml and
-   test/test_transpiler.ml) are written by hand; then it is dropped. The
-   same debt holds for the ends: Kava_tokens.spanned's `end_` and the int
-   ends Lexer.spanned_tokens gives hold what Lexer.token's `end_offset`
-   (F6) holds, and go with `start` once U1 and U2 are written by hand. *)
+   byte offset.
+   WRITTEN: stamped in Lexer.position_at; Lexer.spanned_tokens and
+   front_end/kava_tokens.ml are gone, and Tokens reads the token's own
+   offset. The VM's throw place, which a finally holds as a line and a
+   column alone, is its own type (Run_status.throw_place), never a source
+   position. *)
 
 (* F6 (FROZEN). Lexer.token gains `end_offset : int`, the byte past the
    token: { kind; position; before; end_offset }. The lexer is where the
@@ -129,8 +127,10 @@ type function_number = int
    Optional_index, Optional_member. The Roc finds both again by scanning
    (KavaTypingOperands.roc:131-205, :296; KavaTypingPatches.roc:241,
    :311-346).
-   WRITTEN: `end_offset` on Lexer.token, with its gate. TO DO: the
-   nodes' offsets. *)
+   WRITTEN: `end_offset` on Lexer.token, and the nodes' offsets as one
+   `Ast.span = { start_offset; end_offset }` on each of the ten (a node
+   the desugaring builds: its class keyword's span, a `super.m` member its
+   `super`'s), each with its gate. *)
 ```
 
 **Gates**, one corpus test each. No printed oracle changes. The
@@ -152,7 +152,10 @@ Roc-shaped converter drops F1, F2, F3 and F6's fields.
   equals its span's end from `Lexer.spanned_tokens` (both in gate 3's token
   invariants, checks/check_token_invariants.ml). On every trap in the corpus, a node's
   `start_offset` equals what the Roc's `left_start`, `object_start` or
-  `store_parts` finds, and its `end_offset` equals `right_end`'s.
+  `store_parts` finds, and its `end_offset` equals `right_end`'s: that
+  compare needs the traps, so it lands with U5 and U8. Until then gate 3's
+  tree invariants hold the spans from the tokens alone (check_spans in
+  checks/check_tree_invariants.ml).
 
 ## The keys (C1, FROZEN)
 
