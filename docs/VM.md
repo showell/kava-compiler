@@ -328,10 +328,11 @@ quadratic. **One shape does turn quadratic:** `s += e` on a string
 (`Instructions.local_appended`) grows Roc's string in place, but OCaml's
 strings are immutable, so a string built a piece at a time copies every
 piece (js/probes' string append, 160,000 characters, would copy about 13
-GB). **Decided (choice 5): the port is as is, but this one shape is the
-transpiler's to fix,** by the director's rule of 12-10: a quadratic string
-build gets a Buffer-backed builder rule in the transpiler, never a hand
-edit. `local_appended` meets that rule when V5 is transpiled. The rest
+GB). **Decided (choice 5, revised 2026-12-14): the port is as is, and
+this one shape is fixed by hand at the cutover (lane 7).** The
+transpiler's builder rule takes record fields only, and this string is
+Heap.value's `Text` payload (lane 6's report), whose sites the cutover
+rewrites by hand anyway. The rest
 is measured in lane 6 (js/bench, js/probes and fib(22) against js-vm's
 release build).
 
@@ -588,9 +589,9 @@ change; port against one pinned commit per unit, as the middle does.
 6. **Speed, measured.** The OCaml VM against js-vm's release build on
    js/bench, js/probes and fib(22). No change in this lane: a report and a
    list of improvements for after the cutover (the 400-callback limit
-   among them); and the string append's Buffer-backed builder rule, the
-   transpiler's, deferred here from lane 5 (the `quadratic-string-build`
-   marker on `Instructions.local_appended`).
+   among them). The string append's fix moved to lane 7 (choice 5,
+   revised 2026-12-14); the `quadratic-string-build` marker on
+   `Instructions.local_appended` stays until then.
    *The baseline (the vm-speed branch, at d453bbb):* `scripts/speeds.shale`
    (docs/GATES.md, "Speeds") gives, median of 3 in CPU time: OCaml builds
    the compiler clean in 9.4 s of CPU (5.1 s wall on 2 cores); the front
@@ -628,7 +629,8 @@ change; port against one pinned commit per unit, as the middle does.
       growing with N). The builder rule as the transpiler has it takes Str
       record fields only; this Str is Heap.value's `Text` payload, held in
       the stack's Rlist, which 68 sites in 9 generated modules build or
-      read (and Rbuilder refuses polymorphic `=`). A design choice, below.
+      read (and Rbuilder refuses polymorphic `=`). Decided 2026-12-14:
+      fixed by hand at the cutover, lane 7 (choice 5).
    2. **Calls** (fib.js, 1.6x behind). Per call, generated/instructions.ml
       `closure_entered` (779) copies the 19-field Machine.machine record
       three times (Machine.stepped, the frame's entry, frame_filled's
@@ -670,12 +672,15 @@ decision:
    directly, no change to the js package.
 4. **`.counts` on both schedules: yes,** an oracle of the allocator and
    the collector.
-5. **Speed: port as is, but the string build is the transpiler's.** The
-   director decided (12-10) that a quadratic string build is fixed in the
-   transpiler, by a Buffer-backed builder rule, never by hand. So `s += e`
-   (`Instructions.local_appended`) gets that rule in lane 6 (deferred
-   from V5's transpile on 12-12, a marker on it meanwhile); the
-   persistent heap and stack stay as they are, and lane 6 measures.
+5. **Speed: port as is; the string build is fixed by hand at the
+   cutover** (revised 2026-12-14). The director's rule of 12-10, a
+   quadratic string build gets a Buffer-backed builder rule in the
+   transpiler and never a hand edit, holds for generated code. This one is
+   the VM's text value (Heap.value's `Text`, 68 sites), which the
+   transpiler's field-only rule can't reach and the cutover rewrites
+   anyway. So `s += e` (`Instructions.local_appended`) and
+   `template_joined` are fixed by hand in lane 7, with a marker on them
+   meanwhile; the persistent heap and stack stay as they are until then.
 6. **The page stays on the Roc wasm** (JsApp); the OCaml VM is the
    command-line VM and the oracle runner.
 7. **The 400-callback limit stays as is,** marked for the improvement
