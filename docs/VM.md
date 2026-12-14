@@ -550,7 +550,8 @@ change; port against one pinned commit per unit, as the middle does.
 5. **V5 and the drivers, end to end.** Vm and Instructions transpiled
    (`ArrayCall` declared, `Walk`'s equality), js-vm and js-canvas by hand
    under commands/. The Buffer-backed builder for `local_appended`'s string
-   is lane 6's, by decision (12-12): the transpile marks it instead.
+   was lane 6's by the 12-12 decision, and is lane 7's, by hand at the
+   cutover, by choice 5 as revised (12-14); the transpile marks it meanwhile.
    *Accepted when:* every `.out`, `.counts` (both
    schedules) and `.log` matches: 189 console inputs (the corpus's 73 and
    103 refused, the 2 extras, the playground's 9 console and 2 stripped
@@ -650,7 +651,8 @@ change; port against one pinned commit per unit, as the middle does.
       and an OCaml VM need not keep it.
 7. **The cutover** of V1 to V6, as the front end's layers were cut over,
    and the bytecode oracle retires once the end-to-end compare holds
-   everything it held. The VM now comes before the middle, so the cutover
+   everything it held. The string build (`Instructions.local_appended`
+   and `template_joined`) is fixed here, by hand (choice 5). The VM now comes before the middle, so the cutover
    also replaces its reads of the Roc-shaped Ast (Compile's, and wherever
    else a VM module reads the tree) with the hand Ast's, by hand, as
    docs/MIDDLE.md says the middle will at its own cutover; the VM then

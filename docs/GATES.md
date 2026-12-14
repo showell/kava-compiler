@@ -2,7 +2,8 @@
 
 Four gates and two reports, run by one script, `gates.shale` at the
 repository's root (beside `dune-project`, as the one entry a merge runs;
-`scripts/` holds what runs on demand), in under a minute. Every gate names
+`scripts/` holds what runs on demand), in about a minute (61 s on the
+2-core box, 2026-12-14). Every gate names
 the risk it covers, what it costs and when it runs. A check that can't
 name its risk doesn't run.
 
@@ -28,8 +29,8 @@ name its risk doesn't run.
 |---|---|---|---|
 | 1. Build | type errors, and warnings left in (warnings are errors, but for the ones the dune flags turn off, which the gate's line lists) | seconds | always |
 | 2. Tests | a builtin drifting from Roc's meaning; a compiler rule no oracle holds; a transpiler rule | under a second | always |
-| 3. Oracle compare | the port disagreeing with Roc on any corpus input; a hand-edited oracle; a token that disagrees with its source; an exception on a cut text; a fault text no oracle holds; the transpiled reader's strip text or refusal disagreeing with kava's; the transpiled ownership rules' Found or refusal disagreeing with `kava-found 1`; the transpiled bytecode compiler's output disagreeing with js-dump's; the transpiled VM's output, counts or canvas log disagreeing with js-vm's or js-canvas's | about 20 s | always, from the lexer lane on |
-| 4. Generated code is fresh | a hand edit to generated OCaml, or OCaml left stale after a transpiler change | about 16 s | while a module is generated: kava's middle, U1 to U3, and the VM's V1 to V5, now |
+| 3. Oracle compare | the port disagreeing with Roc on any corpus input; a hand-edited oracle; a token that disagrees with its source; an exception on a cut text; a fault text no oracle holds; the transpiled reader's strip text or refusal disagreeing with kava's; the transpiled ownership rules' Found or refusal disagreeing with `kava-found 1`; the transpiled bytecode compiler's output disagreeing with js-dump's; the transpiled VM's output, counts or canvas log disagreeing with js-vm's or js-canvas's | about 25 s | always, from the lexer lane on |
+| 4. Generated code is fresh | a hand edit to generated OCaml, or OCaml left stale after a transpiler change | about 25 s | while a module is generated: kava's middle, U1 to U3, and the VM's V1 to V5, now |
 
 **1. Build.** `dune build`, with warnings as errors in the dune flags. The
 flags turn some warnings off (4, 9, 40, 41, 42, 44, 45 and 70 everywhere,
@@ -279,7 +280,8 @@ corpus, the refused programs, the playground's console programs and its
 two kava programs as kava strips them), and js-canvas's log for each
 canvas sample and rails program, and for this repository's own inputs
 (`oracles/vm-extra/`, limits the corpus never reaches), written by `scripts/refresh_vm_oracles.shale`
-into `oracles/vm/` (oracles/README.md). No OCaml reads them yet. The
+into `oracles/vm/` (oracles/README.md). Three checks read them: checks/compare_bytecode.ml,
+checks/compare_numbers.ml and checks/compare_vm.ml (below). The
 refresh takes about a minute (203 inputs, 767 runs of the dev builds),
 and itself checks that each run collecting at every allocation prints what
 the doubling run prints, that each sample's log is its golden, that no
@@ -488,7 +490,7 @@ port/entry_points.txt, all one run: roc-types reads
 oracles/roc/PortTypes.roc, an app that imports them all, from the run's
 scratch copy of oracles/roc/ whose package paths reach the
 roc-js-interpreter checkout (Roc takes only relative ones). The gate
-regenerates it on every run (about 16 s). A full run takes its modules from generated/'s first lines and
+regenerates it on every run (about 25 s). A full run takes its modules from generated/'s first lines and
 transpile.shale orders them canonically (each after the run's modules it
 imports, ties alphabetical), the order a named run (the probe) uses too.
 `shale gates.shale source=<checkout>` regenerates from another

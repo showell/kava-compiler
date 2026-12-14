@@ -7,7 +7,9 @@ exception Crash of string
 let crash reason = raise (Crash reason)
 
 (* Roc's U64 and I64 are 64 bits wide, but OCaml's int has 63. A value that
-   would not fit in 63 bits is refused, never wrapped. *)
+   would not fit in 63 bits is refused, never wrapped, but for a transpiled
+   U64 or I64 literal past 2^62 - 1, which the transpiler writes raw
+   (transpiler/translate.ml's `Integer` case) and OCaml reads as min_int at 2^62. *)
 let past_63_bits what = crash (what ^ ": past 63 bits: not supported by the port yet")
 
 (* Something Roc accepts that the port does not handle yet. *)

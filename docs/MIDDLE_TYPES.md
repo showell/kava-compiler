@@ -48,7 +48,7 @@ proved and a later layer reads, and both are named.
 | F6's whole-node offsets on the ten trap-wrapping nodes only? | Yes | No other node's end is read |
 | Keep Arity's deferred report? | Yes | So the refusal texts match the oracle |
 | `output` keeps the whole reader state until U9? | Yes | U9 is where its readers are written, so U9 narrows it |
-| When do F5, F1 and F6's node offsets land? | Together with hand-written U1 to U3 | Generated U1 to U3 (and generated/roc_shaped_ast_lines.ml) build Lexer.source_position from a bare line and column, through port/cut_over_shapes.txt's `TokenPlace`; a field filled there would be invented. Once U1 to U3 are hand-written, no generated code constructs a position |
+| When do F5, F1 and F6's node offsets land? | Together with hand-written U1 to U3 | Generated U1 to U3 (and generated/roc_shaped_ast_lines.ml) build Lexer.source_position from a bare line and column, through port/cut_over_shapes.txt's `TokenPlace`; a field filled there would be invented. Once U1 to U3 are hand-written, the middle's generated code constructs no position; the VM's generated runtime still builds one (generated/instructions.ml, `rethrown`'s throw site) until the VM's cutover |
 | What span does a node the class desugaring builds take (a `Call` or `Member` with no written text)? | The class keyword token's span | As F1 keeps the class keyword's line and column for its messages |
 
 ---

@@ -265,8 +265,11 @@ the probes, most frequent first:
   needed is per union, not per tag name.
 - *Unread types* (45): tuples in types, mostly; and some patterns (list
   patterns `[a, b]` with guards, KavaCostSize.roc:26-41).
-- *Dict and Set* (24 and 2): no support-library type yet. Roc's Dict
-  iterates in insertion order, so `Rdict` must too. The oracles print Dicts
+- *Dict and Set* (24 and 2): the support library has them now
+  (roc_builtins/rdict.ml and rset.ml, docs/builtins.md). Roc's Dict
+  iterates in insertion order (until a remove swaps the last entry into
+  the removed one's place), and `Rdict`, a sorted AVL tree, iterates in
+  key order. The oracles print Dicts
   sorted anyway, but a fold over a Dict that writes text would show the
   order.
 - *`==` on structural unions and on Try* (about 25), which needs derived
@@ -600,7 +603,8 @@ superseded: each unit is written by hand, after docs/MIDDLE_TYPES.md's types.
    This is where the wasm and x86 lanes can start. (The VM no longer waits
    for it: it runs stripped JavaScript and needs only the front end, so
    by the 12-11 call its lanes, docs/VM.md, come first, and this order
-   resumes after them, from U3.)
+   resumes after them, from U4, each unit written by hand; U1 to U3 are
+   transpiled, in generated/.)
 7. **U6 cost check and U9 output**, held to the end-to-end oracle. The
    cost check only refuses, so it can come last. Until it lands, the port
    accepts the cost check's refusals (they start `cost: `), and the
@@ -683,8 +687,10 @@ kava/tests program's checked build on js-vm and compare with its
   knows those shapes (cut_over_shapes), every Ast-reading module refuses or
   mistranslates. The `transpiled_trees.shale` stopgap (the lexer pinned at
   `b0e1244^`) is a second risk of the same kind.
-- **Order of Dict iteration.** Roc's Dict keeps insertion order. A port
-  that uses Hashtbl changes any text built by folding a Dict. The oracles
+- **Order of Dict iteration.** Roc's Dict keeps insertion order, until
+  a remove swaps the last entry into the removed one's place. The port's
+  Rdict is a sorted AVL tree, which iterates in key order, so it changes
+  any text built by folding a Dict whose keys were not inserted in order. The oracles
   print sorted, so they would not catch it; the end-to-end oracle would,
   if the corpus reaches such a fold.
 - **The oracle's moving source.** kava/roc changes often (it is the

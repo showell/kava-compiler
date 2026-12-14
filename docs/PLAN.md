@@ -608,8 +608,8 @@ packages by path (`js/roc/main.roc`, `kava/roc/main.roc`) and prints.
    (labelled arguments, folds). Parser itself followed ("Handoff", below).
 6. **ScopeLayout and Resolve,** held to the resolved trees. Done: 1264 of
    1264 resolved trees. Resolve is cut over too (the resolve-cutover
-   branch, `front_end/resolve.ml`) and improved by hand, so nothing is
-   generated now, and Ast has changed shape since (the ast-reshape
+   branch, `front_end/resolve.ml`) and improved by hand, so no front-end
+   module is generated now, and Ast has changed shape since (the ast-reshape
    handoff, below). The transpiler's last end-to-end run:
    gate 4 at 598d741 regenerated resolve.ml byte for byte against the
    pinned Roc.
@@ -682,13 +682,14 @@ improvement's starting list. `scripts/transpile.shale` never writes a
 module past its cutover into `generated/`; it can still show what the
 transpiler writes for one, into another folder.
 
-**With every layer cut over** (since Resolve's cutover), `generated/` is
-gone and the transpiler is parked: gate 4 says no module is generated,
-`port/entry_points.txt` names none, and `dune test` still holds the
-transpiler's rules (test/test_transpiler.ml builds its trees by hand, so
-it needs no Roc source). Nothing runs it end to end against the Roc any
-more, and the port/ tables are not kept in step with hand changes to the
-cut-over layers. The next layer's transpile is a lane of its own that
+**With the front end cut over** (since Resolve's cutover), no front-end
+module is generated. `generated/` holds the layers past it that the
+transpiler writes: kava's middle, U1 to U3, and the VM's V1 to V5 with
+the bytecode printer; `port/entry_points.txt` names their entries, gate 4
+writes them again byte for byte, and `dune test` holds the transpiler's
+rules (test/test_transpiler.ml builds its trees by hand, so it needs no
+Roc source). The port/ tables are not kept in step with hand changes to
+the cut-over layers. The next layer's transpile is a lane of its own that
 starts by teaching the transpiler the hand-shaped layers below it (new
 port/cut_over_shapes.txt kinds for Ast's reshaping, names.txt brought
 up to date), then turns gate 4 back on for what it generates. For kava's

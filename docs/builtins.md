@@ -188,7 +188,9 @@ and radix forms with `Crash.unsupported`.
 **Open decision for the backends: 64-bit integers.** The port holds U64
 and I64 in OCaml's 63-bit `int`. Any answer that would leave that range
 raises `Crash.past_63_bits` ("past 63 bits: not supported by the port
-yet") and is never wrapped. That covers a U64 sum past 2^62 - 1, any I64
+yet") and is never wrapped, but for a transpiled U64 or I64 literal past
+2^62 - 1, which the transpiler writes raw (transpiler/translate.ml's `Integer` case)
+and OCaml reads as min_int at 2^62. That covers a U64 sum past 2^62 - 1, any I64
 overflow, a negative I64's `to_u64_wrap`, and `from_str` of a value past 63
 bits. The parser never comes near these values. The compiler's backends will
 need full 64-bit integers (`Int64`, or a wider representation), and that

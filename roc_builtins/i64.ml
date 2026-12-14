@@ -1,6 +1,9 @@
 (* Roc's I64 as an OCaml int. Roc's limits (-2^63 and 2^63 - 1) lie past
    OCaml's 63 bits, so any answer that would leave the int's range is refused
-   (Crash.past_63_bits), never wrapped: Roc's own crashes are past it. *)
+   (Crash.past_63_bits), never wrapped: Roc's own crashes are past it. One
+   exception is outside this module: a transpiled I64 or U64 literal past
+   2^62 - 1 is written raw (transpiler/translate.ml's `Integer` case), and OCaml
+   reads 2^62 as min_int. *)
 
 type t = int
 
