@@ -83,6 +83,9 @@ const PROBES = {
   {file = "index_of_scan.js", n = 40000, timed = true},
   {file = "built_text_method_walk.js", n = 3750, timed = false},
   {file = "array_early_hit.js", n = 5000, timed = true},
+  -- 4N is exactly the 1000-level limit of nesting an array may have to
+  -- become text; the old ancestor scan showed in words (7.6).
+  {file = "array_text_nesting.js", n = 250, timed = false},
 }
 
 -- Each known cliff: its file under PROBES_DIR, its N, whether it is timed
