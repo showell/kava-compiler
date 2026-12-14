@@ -110,8 +110,10 @@ function main()
   for folder in FOLDERS do
     -- A folder that is gone (moved or renamed) fails loudly: skipped, it
     -- would pass over its files unread.
-    if not exists(folder) then fail(WHO .. ": no folder " .. folder .. "/ (moved or renamed? fix FOLDERS)") end
-    for path in sort(glob(folder .. "/**/*.ml")) do
+    if not is_dir(folder) then fail(WHO .. ": no folder " .. folder .. "/ (moved or renamed? fix FOLDERS)") end
+    local paths = sort(glob(folder .. "/**/*.ml"))
+    if #paths == 0 then fail(WHO .. ": no .ml file under " .. folder .. "/ (moved or renamed? fix FOLDERS)") end
+    for path in paths do
       local r = hits_in(path, allow)
       files = files + 1
       names = names + r.names

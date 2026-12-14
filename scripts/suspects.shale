@@ -15,8 +15,10 @@ function main()
   local found = {}
   local files = sort(glob("generated/*.ml"))
   for folder in {"front_end", "vm"} do
-    if not exists(folder) then fail("scripts/suspects.shale: no folder " .. folder .. "/ (moved or renamed?)") end
-    for p in sort(glob(folder .. "/*.ml")) do push(files, p) end
+    if not is_dir(folder) then fail("scripts/suspects.shale: no folder " .. folder .. "/ (moved or renamed?)") end
+    local paths = sort(glob(folder .. "/*.ml"))
+    if #paths == 0 then fail("scripts/suspects.shale: no .ml file in " .. folder .. "/ (moved or renamed?)") end
+    for p in paths do push(files, p) end
   end
   for p in files do
     for h in re_lines(read(p), MARKER) do

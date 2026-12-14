@@ -207,8 +207,10 @@ function sites()
   for folder in FOLDERS do
     -- A folder that is gone (moved or renamed) fails loudly: skipped, its
     -- sites would go uncounted.
-    if not exists(folder) then fail(WHO .. ": no folder " .. folder .. "/ (moved or renamed? fix FOLDERS)") end
-    for p in sort(glob(folder .. "/*.ml")) do
+    if not is_dir(folder) then fail(WHO .. ": no folder " .. folder .. "/ (moved or renamed? fix FOLDERS)") end
+    local paths = sort(glob(folder .. "/*.ml"))
+    if #paths == 0 then fail(WHO .. ": no .ml file in " .. folder .. "/ (moved or renamed? fix FOLDERS)") end
+    for p in paths do
       local n = 0
       -- A comment names no call, and a string's text (a crash's message) none
       -- either; the markers are comments, read from the raw line.
