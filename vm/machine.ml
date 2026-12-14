@@ -65,9 +65,8 @@ let budgeted_text (budgeted : budgeted) : Rstr.t =
   | Collect_handler -> "the collect handler"
 
 let code_of (program : Bytecode.program) (code : int) : Bytecode.code =
-  match Rlist.get program.codes code with
-  | Ok value -> value
-  | Error _ -> Crash.crash "Machine.code_of: a closure names code the program has"
+  if code >= 0 && code < Array.length program.codes then Array.unsafe_get program.codes code
+  else Crash.crash "Machine.code_of: a closure names code the program has"
 
 let is_running (machine : machine) : bool = Run_status.is_running machine.status
 

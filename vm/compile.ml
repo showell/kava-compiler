@@ -330,7 +330,7 @@ begin
 let function_ = 
 (* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 207) *)
 (match (Rlist.last ((state).functions)) with Ok value -> value | Error _ -> (Crash.crash "Compile.finished_code: a function is being compiled")) in
-({ ops = (Emitted_ops.finished (ops)); frame_size = (function_).slots; arguments = arguments; entry = (function_).entry; form = form; declarations = (function_).declarations } : Bytecode.code)
+({ ops = Rlist.to_array (Emitted_ops.finished (ops)); frame_size = (function_).slots; arguments = arguments; entry = (function_).entry; form = form; declarations = (function_).declarations } : Bytecode.code)
 end
 
 let kind_of_binding (binding : Ast.binding) : Bytecode.kind =
@@ -1739,5 +1739,5 @@ end)
 | Error (No_match) -> (None)) in
 let body = (block_body ((entered : compiled).state) (tree.statements)) in
 let code = (finished_code ((body : compiled).state) ~ops:((Emitted_ops.append ((body : compiled).ops) (Do (Bytecode.Finish)))) ~arguments:(Bytecode.Each (0)) ~form:(Ast.Ordinary)) in
-({ codes = (Rlist.append (((body : compiled).state).codes) (code)); main = (Rlist.len (((body : compiled).state).codes)); frame = frame } : Bytecode.program)
+({ codes = Rlist.to_array (Rlist.append (((body : compiled).state).codes) (code)); main = (Rlist.len (((body : compiled).state).codes)); frame = frame } : Bytecode.program)
 end) with value -> Ok value | exception Fault error -> Error error)

@@ -51,7 +51,9 @@ at : Lexer.source_position }
 
 type arguments = Each of int | Packed of int
 
-type code = { ops : op Rlist.t; frame_size : int; arguments : arguments; entry : entry Rlist.t; form : Ast.form; declarations : declaration Rlist.t }
+(* A code's ops and a program's codes are arrays, written once by Compile
+   and never after: the VM reads an op per step by index. *)
+type code = { ops : op array; frame_size : int; arguments : arguments; entry : entry Rlist.t; form : Ast.form; declarations : declaration Rlist.t }
 
 type program_frame_declared = 
 (* port-suspect 2 anonymous-union-type: named for the union in Declared's payload (Roc line 411) *)
@@ -61,5 +63,5 @@ type program_frame =
 (* port-suspect 2 anonymous-union-type: named for the union in Program's field frame (Roc line 411) *)
 program_frame_declared option
 
-type program = { codes : code Rlist.t; main : int; frame : program_frame }
+type program = { codes : code array; main : int; frame : program_frame }
 

@@ -83,8 +83,8 @@ let program_text (program : Bytecode.program) : string =
           match instruction_place op with
           | Some (tag, at) -> Printf.bprintf out "%d  %s %s\n" pc tag (where_text at)
           | None -> ())
-        (Rlist.to_list code.ops))
-    (Rlist.to_list program.codes);
+        (Array.to_list code.ops))
+    (Array.to_list program.codes);
   (match program.frame with
    | Some (Slot slot) -> Printf.bprintf out "frame Slot %d\n" slot
    | Some (Boxed slot) -> Printf.bprintf out "frame Boxed %d\n" slot
