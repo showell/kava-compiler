@@ -22,22 +22,27 @@ type due = Doubling_at of int | Every_allocation_since of Heap_store.allocation_
 
 type collecting = { due : due; collections : int }
 
-type frame = { code : int; pc : int; base : int; result_at : int }
-
 type handler = { depth : int; code : int; pc : int; base : int; top : int; kind : Bytecode.handling }
 
 (* Every field an operation writes is mutable; builtins never change. The
    cold ones (events, collecting, budget, turtle, status) hold persistent
    values, replaced whole. The value stack is stack's [0, top), written in
    place; the array grows by doubling, so it is replaced, and nothing
-   outside this file ever sees it (no operation gives it out). *)
+   outside this file ever sees it (no operation gives it out). The frames
+   are four parallel int arrays, [0, depth) in use (a caller's code, pc,
+   base and the place its answer goes), so a call allocates nothing; the
+   handlers are handlers' [0, handler_count). Both grow as the stack does
+   and stay in this file. *)
 type machine = {
   mutable store : Heap_store.t;
   mutable stack : Heap.value array;
   mutable top : int;
-  mutable frames : frame Rlist.t;
+  mutable frame_codes : int array;
+  mutable frame_pcs : int array;
+  mutable frame_bases : int array;
+  mutable frame_results : int array;
   mutable depth : int;
-  mutable handlers : handler Rlist.t;
+  mutable handlers : handler array;
   mutable handler_count : int;
   mutable events : Events.queue;
   mutable code : int;
@@ -319,14 +324,29 @@ let with_value_at (machine : machine) (depth : int) (value : Heap.value) : machi
 
 (* The caller's code, pc and base kept as a frame, its answer to go to
    result_at; the callee's code entered at pc 0 with its frame at base. *)
+let frames_start_capacity : int = 64
+
+let handlers_start_capacity : int = 16
+
+let int_array_grown (old : int array) (length : int) : int array =
+  let grown = Array.make length 0 in
+  Array.blit old 0 grown 0 (Array.length old);
+  grown
+
 let frame_entered (machine : machine) ~(code : int) ~(base : int) ~(result_at : int) : machine =
-  let caller = { code = machine.code; pc = machine.pc; base = machine.base; result_at } in
-  (if machine.depth < Rlist.len machine.frames then
-     match Rlist.set machine.frames machine.depth caller with
-     | Ok frames -> machine.frames <- frames
-     | Error _ -> Crash.crash "Machine.frame_entered: below the frames' end"
-   else machine.frames <- Rlist.append machine.frames caller);
-  machine.depth <- machine.depth + 1;
+  let depth = machine.depth in
+  if depth = Array.length machine.frame_codes then begin
+    let length = 2 * depth in
+    machine.frame_codes <- int_array_grown machine.frame_codes length;
+    machine.frame_pcs <- int_array_grown machine.frame_pcs length;
+    machine.frame_bases <- int_array_grown machine.frame_bases length;
+    machine.frame_results <- int_array_grown machine.frame_results length
+  end;
+  Array.unsafe_set machine.frame_codes depth machine.code;
+  Array.unsafe_set machine.frame_pcs depth machine.pc;
+  Array.unsafe_set machine.frame_bases depth machine.base;
+  Array.unsafe_set machine.frame_results depth result_at;
+  machine.depth <- depth + 1;
   machine.code <- code;
   machine.pc <- 0;
   machine.base <- base;
@@ -341,16 +361,15 @@ let frame_returned (machine : machine) : machine =
   end
   else begin
     let value = value_at machine 1 in
-    let caller =
-      match Rlist.get machine.frames (U64.minus machine.depth 1) with
-      | Ok frame -> frame
-      | Error _ -> Crash.crash "Machine.frame_returned: a caller waits"
-    in
-    let back = with_result machine caller.result_at value in
-    back.depth <- U64.minus back.depth 1;
-    back.code <- caller.code;
-    back.pc <- caller.pc;
-    back.base <- caller.base;
+    let caller = machine.depth - 1 in
+    let code = Array.unsafe_get machine.frame_codes caller in
+    let pc = Array.unsafe_get machine.frame_pcs caller in
+    let base = Array.unsafe_get machine.frame_bases caller in
+    let back = with_result machine (Array.unsafe_get machine.frame_results caller) value in
+    back.depth <- caller;
+    back.code <- code;
+    back.pc <- pc;
+    back.base <- base;
     back
   end
 
@@ -360,12 +379,14 @@ let frame_returned (machine : machine) : machine =
    base and top. *)
 let handler_entered (machine : machine) ~(handler_pc : int) (kind : Bytecode.handling) : machine =
   let waiting = { depth = machine.depth; code = machine.code; pc = handler_pc; base = machine.base; top = machine.top; kind } in
-  (if machine.handler_count < Rlist.len machine.handlers then
-     match Rlist.set machine.handlers machine.handler_count waiting with
-     | Ok handlers -> machine.handlers <- handlers
-     | Error _ -> Crash.crash "Machine.handler_entered: below the handlers' end"
-   else machine.handlers <- Rlist.append machine.handlers waiting);
-  machine.handler_count <- machine.handler_count + 1;
+  let count = machine.handler_count in
+  if count = Array.length machine.handlers then begin
+    let grown = Array.make (2 * count) waiting in
+    Array.blit machine.handlers 0 grown 0 count;
+    machine.handlers <- grown
+  end;
+  Array.unsafe_set machine.handlers count waiting;
+  machine.handler_count <- count + 1;
   machine
 
 (* A throw in flight caught by the innermost handler at depth floor or
@@ -375,11 +396,7 @@ let handler_entered (machine : machine) ~(handler_pc : int) (kind : Bytecode.han
 let caught (machine : machine) ~(floor : int) : machine =
   match machine.status with
   | Run_status.Thrown { value; place } when machine.handler_count > 0 ->
-    let handler =
-      match Rlist.get machine.handlers (machine.handler_count - 1) with
-      | Ok waiting -> waiting
-      | Error _ -> Crash.crash "Machine.caught: a handler waits"
-    in
+    let handler = Array.unsafe_get machine.handlers (machine.handler_count - 1) in
     if handler.depth < floor then machine
     else begin
       machine.status <- Run_status.caught machine.status;
@@ -407,7 +424,11 @@ let started ~(store : Heap_store.t) ~(builtins : Heap.value Rlist.t) ~(main : in
     | Doubling -> Doubling_at Collector.least_threshold
     | Every_allocation -> Every_allocation_since (Heap_store.allocation_mark store)
   in
-  { store; stack = Array.make stack_start_capacity Heap.Undefined; top = 0; frames = Rlist.empty; depth = 0; handlers = Rlist.empty; handler_count = 0;
+  let no_handler = { depth = 0; code = 0; pc = 0; base = 0; top = 0; kind = Bytecode.Catching } in
+  { store; stack = Array.make stack_start_capacity Heap.Undefined; top = 0;
+    frame_codes = Array.make frames_start_capacity 0; frame_pcs = Array.make frames_start_capacity 0;
+    frame_bases = Array.make frames_start_capacity 0; frame_results = Array.make frames_start_capacity 0; depth = 0;
+    handlers = Array.make handlers_start_capacity no_handler; handler_count = 0;
     events = Events.at_start; code = main; pc = 0; base = 0; builtins; collecting = { due; collections = 0 };
     status = Run_status.running; steps = 0; effects = 0; budget = { step_limit; effect_limit; budgeted = The_program };
     turtle = Canvas.turtle_start }
