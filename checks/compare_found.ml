@@ -1,10 +1,8 @@
 (* Hand-written, not generated. The middle's compare for its unit U3, the
    ownership rules (docs/MIDDLE.md): every program under
    oracles/middle/programs, read by the hand middle's steps of
-   KavaProgram.read up to the ownership rules' found (the tokens and the
-   reader, Middle.Kava_reader; the tree, Middle.Ownership.parse_blanked;
-   the expects, Middle.Expects_read_only; and the found,
-   Middle.Ownership.found), printed in the `kava-found 1` format
+   KavaProgram.read up to the ownership rules' found (Middle.Kava_program,
+   the one home of their order), printed in the `kava-found 1` format
    (docs/MIDDLE.md, section 3), and compared byte for byte with its
    `<program>.found` oracle.
 
@@ -14,8 +12,8 @@
    separated: gates.shale passes scripts/found_format.shale's FOUND_STEPS,
    their one home (the middle oracles gate holds FoundLines.roc's Step to
    it). The steps the port runs are [ported_steps] below; the rest, not
-   ported yet, are U4's (KavaRules: claims, ghosts, defaults, math,
-   searches, builtins). So, first, a run that breaks (an exception: a
+   ported yet, are U4's (KavaRules: defaults, math, searches,
+   builtins). So, first, a run that breaks (an exception: a
    Crash, a Fault escaping, an Invalid_argument) differs, whatever the
    oracle says. Then every program falls in one kind, every one counted:
 
@@ -45,7 +43,7 @@ let rec programs folder =
 
 (* The steps port_found_lines runs, each a step of the format; the others,
    U4's, the port doesn't run yet. *)
-let ported_steps = [ "tokens"; "reader"; "tree"; "expects"; "found" ]
+let ported_steps = [ "tokens"; "reader"; "claims"; "ghosts"; "tree"; "expects"; "found" ]
 
 (* [step]'s place in [order], the format's steps in KavaProgram.read's order. *)
 let rank order step =
@@ -79,19 +77,7 @@ let found_lines (found : Middle.Ownership_facts.found) =
 (* The hand middle's `kava-found 1` lines of [text], as FoundLines.roc's
    found_of runs its steps, U4's left out; or how the run broke. *)
 let port_found_lines ~file text : (string, string) result =
-  try
-    match Middle.Kava_reader.read ~file text with
-    | Error refusal -> Ok (refusal_lines refusal)
-    | Ok reader -> (
-      match Middle.Ownership.parse_blanked reader Expects_as_code with
-      | Error refusal -> Ok (refusal_lines refusal)
-      | Ok tree -> (
-        match Middle.Expects_read_only.expects_read_only reader tree.tree with
-        | Error refusal -> Ok (refusal_lines refusal)
-        | Ok () -> (
-          match Middle.Ownership.found reader tree with
-          | Error refusal -> Ok (refusal_lines refusal)
-          | Ok found -> Ok (found_lines found))))
+  try match Middle.Kava_program.owned ~file text with Error refusal -> Ok (refusal_lines refusal) | Ok owned -> Ok (found_lines owned.found)
   with e -> Error (Printexc.to_string e)
 
 (* The step a refusal oracle names, if it is one. *)

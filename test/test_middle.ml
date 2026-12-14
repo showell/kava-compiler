@@ -1018,6 +1018,45 @@ let () =
     "`n` is a built-in's index or count, an i32 or an i64, but it is a number, which may hold a fraction: convert it, `toI64(...)`";
   same_text "near miss: an i64 index is taken" (fault_text (Coercions.check_operands (Argument Index) [ operand (Shaped (Whole I64)) "n" ])) "<held>"
 
+(* ---- U4: the steps of Kava_program.found_of, each rule beside a near miss ---- *)
+
+(* A program's found_of: its refusal, `<step> <line>:<column> <why>`, or
+   `found` with no refusal. *)
+let found_of_outcome text =
+  match Kava_program.owned ~file:"t.kava" text with
+  | Ok _ -> "found"
+  | Error refusal -> Printf.sprintf "%s %s %s" (Refusal.step_word refusal.rule) (place refusal.position) refusal.why
+
+let () =
+  let total claim = "function total(n: i64): i64 cost linear(" ^ claim ^ ") {\n  return n;\n}\nsize total(n) {\n  return [n];\n}\nconsole.log(total(2));\n" in
+  same_text "a claim measuring a number's length is refused" (found_of_outcome (total "n.length"))
+    "claims 1:29 cost: the claim measures `n.length`, but `n` is i64, a number, which has no length: claim the number itself, `n`";
+  same_text "near miss: claiming the number itself" (found_of_outcome (total "n")) "found";
+  same_text "a claim naming no parameter is refused" (found_of_outcome (total "m"))
+    "claims 1:29 cost: the claim's size names `m`, which is no parameter of `total`: a claim's size comes from its function's typed parameters alone: pass `m` as a typed parameter, `m: i64`, and claim it there";
+  same_text "a difference's smaller side must be a number"
+    (found_of_outcome "function total(n: i64, k: i64[]): i64 cost linear(n - k) {\n  return n;\n}\nsize total(n) {\n  return [n, [n]];\n}\nconsole.log(total(2, [1]));\n")
+    "claims 1:39 cost: the claim subtracts `k`, but `k` is i64[]: a difference's smaller side is a number its `requires` bounds: take it as a number parameter, `k: i64`";
+  same_text "a claim with no `size` generator is refused" (found_of_outcome "function total(n: i64): i64 cost linear(n) {\n  return n;\n}\nconsole.log(total(2));\n")
+    "claims 1:29 a `cost` claim on `total`, which has no `size` generator, isn't enforced yet, so a program can't use it";
+  let loop = "for (const x of [1]) cost constant {\n}\n" in
+  same_text "an unbuilt addition drafted before the claim is refused first, at the claims step" (found_of_outcome (loop ^ total "n.length"))
+    "claims 1:22 a loop's `cost` isn't enforced yet, so a program can't use it";
+  same_text "near miss: drafted after it, the claim's own fault comes first" (found_of_outcome (total "n.length" ^ loop))
+    "claims 1:29 cost: the claim measures `n.length`, but `n` is i64, a number, which has no length: claim the number itself, `n`";
+  same_text "a claim on an arrow isn't enforced yet" (found_of_outcome "const f = (n: i64): i64 cost linear(n) => n;\nconsole.log(f(1));\n")
+    "claims 1:25 a `cost` claim on an arrow function isn't enforced yet, so a program can't use it"
+
+let () =
+  let ghostly body = "let balance = 10;\nghost let audited = 0;\nghost { " ^ body ^ " }\nconsole.log(balance);\n" in
+  same_text "a ghost writing an ordinary variable is refused" (found_of_outcome (ghostly "balance = 0;")) "ghosts 3:9 a ghost may not write `balance`, which is no ghost";
+  same_text "near miss: a ghost writing a ghost" (found_of_outcome (ghostly "audited = 1;")) "found";
+  same_text "ordinary code reading a ghost is refused" (found_of_outcome "ghost let total = 0;\nconsole.log(total);\n")
+    "ghosts 2:13 ordinary code may not read or write the ghost `total`";
+  same_text "near miss: a ghost reading it" (found_of_outcome "ghost let total = 0;\nghost { total = total + 1; }\nconsole.log(1);\n") "found";
+  same_text "ordinary code declaring a ghost's name is refused" (found_of_outcome "ghost let seen = 0;\nfunction f() {\n  let seen = 1;\n  return seen;\n}\nconsole.log(f());\n")
+    "ghosts 3:7 `seen` is a ghost's name, and ordinary code may not declare it"
+
 let () =
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1
