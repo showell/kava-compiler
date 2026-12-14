@@ -18,6 +18,10 @@ type t
 
 val empty : t
 
+(* The one-byte text of an ASCII byte (0 to 127), shared, so it allocates
+   nothing; Invalid_argument for any other byte. *)
+val of_ascii_byte : int -> t
+
 (* The string itself, no copy: a text read from a literal, a key or a
    method's result. O(the string's length), its ASCII scan. *)
 val of_string : string -> t

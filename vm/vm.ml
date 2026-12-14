@@ -896,7 +896,7 @@ let texts = (match (left, right) with
 | _ -> ((match (let evaluated_1 = (Value_rules.text_of ((machine : Machine.machine).cells) (left)) in
 let evaluated_2 = (Value_rules.text_of ((machine : Machine.machine).cells) (right)) in
 (evaluated_1, evaluated_2)) with
-| (Ok (x), Ok (y)) -> (Ok ((Value_rules.ordering_of_text (x) (y))))
+| (Ok (x), Ok (y)) -> (Ok ((Value_rules.ordering_of_sign ((Text_value.compare_bytes ((Text_value.of_string (x))) ((Text_value.of_string (y))))))))
 | (Error (Inspect.Unsupported (why)), _) -> (Error (why))
 | (_, Error (Inspect.Unsupported (why))) -> (Error (why))))) in
 (match texts with

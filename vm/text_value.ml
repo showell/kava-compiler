@@ -47,6 +47,13 @@ let of_string (s : string) : t =
 
 let empty : t = of_string ""
 
+(* The 128 one-byte ASCII texts, made once and shared: values are
+   immutable, and a Literal is never written. *)
+let ascii_texts : t array = Array.init 128 (fun byte -> of_string (String.make 1 (Char.chr byte)))
+
+let of_ascii_byte (byte : int) : t =
+  if byte < 0 || byte >= 128 then invalid_arg "Text_value.of_ascii_byte: not an ASCII byte" else ascii_texts.(byte)
+
 let to_string (t : t) : string =
   match t.body with
   | Literal s -> s
@@ -133,6 +140,7 @@ let sub (t : t) ~(start_byte : int) ~(length_in_bytes : int) : t =
   else if cuts_a_character t start_byte || cuts_a_character t (start_byte + length_in_bytes) then
     invalid_arg "Text_value.sub: a cut inside a character"
   else if length_in_bytes = t.length then t
+  else if length_in_bytes = 1 && t.is_ascii then ascii_texts.(unsafe_byte t start_byte)
   else
     let s =
       match t.body with

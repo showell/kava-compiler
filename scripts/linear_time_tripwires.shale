@@ -7,16 +7,20 @@
 --
 -- Each probe is a JavaScript program under checks/linear_time/ whose loop
 -- runs `__N__` passes. The script builds commands/js_vm.exe, then runs each
--- probe through it at N and at 2N, and takes each one's CPU time (the
--- median of RUNS runs) less the median CPU time of an empty program. A
--- linear loop's time doubles from N to 2N, a quadratic one's quadruples, so
--- a probe fails when t(2N) / t(N) is above MAX_RATIO_TENTHS / 10. Two
--- bounds make a quadratic probe fail in seconds rather than minutes: the N
--- run may take N_BOUND_MS of CPU, the 2N run 4 t(N) + SLACK_MS (both above
--- the empty program's time; a known cliff's, CLIFF_GROWTH_BOUND t(N)); past either, the run stops, naming the probe.
--- Each probe's N is chosen so t(N) is 100 to 300 ms on the 2-core box, since
--- below that, noise swamps the ratio; a probe whose t(N) falls under
--- MIN_NET_MS fails, asking for a larger N.
+-- probe through it in RUNS rounds; a round runs it at N and then at 2N, back
+-- to back, and takes the ratio of their CPU times, each less the median CPU
+-- time of an empty program. A linear loop's time doubles from N to 2N, a
+-- quadratic one's quadruples, so a probe fails when the median of its
+-- rounds' ratios is above MAX_RATIO_TENTHS / 10. Timing the pair inside one
+-- round means a burst of load on the 2-core box slows both sides of a
+-- ratio, not one whole side (test/test_compile_growth.ml does the same).
+-- Two bounds make a quadratic probe fail in seconds rather than minutes: an
+-- N run may take N_BOUND_MS of CPU, a 2N run 4 t(N) + SLACK_MS, t(N) its
+-- round's (both above the empty program's time; a known cliff's,
+-- CLIFF_GROWTH_BOUND t(N)); past either, the run stops, naming the probe.
+-- Each probe's N is chosen so t(N) is 100 to 300 ms, since below that, noise
+-- swamps the ratio; a probe whose t(N) falls under MIN_NET_MS fails, asking
+-- for a larger N.
 --
 -- A known cliff (KNOWN_CLIFFS) is a shape the VM is quadratic on by
 -- decision: it is run and its ratio printed, and it fails only when the
@@ -43,6 +47,9 @@ const CLIFF_GROWTH_BOUND = 8
 -- Each linear probe: its file under PROBES_DIR and its N.
 const PROBES = {
   {file = "array_walk.js", n = 40000},
+  {file = "length_walk.js", n = 80000},
+  {file = "index_walk.js", n = 40000},
+  {file = "char_code_walk.js", n = 80000},
 }
 
 -- Each known cliff: its file under PROBES_DIR, its N, and why it stays.
@@ -58,31 +65,44 @@ function tenths(n)
   return tostring(n // 10) .. "." .. tostring(n % 10)
 end
 
--- One run of [text], which must exit 0, held to [cpu_budget] ms of CPU.
+-- One run of [text], which must exit 0, held to [cpu_budget] ms of CPU;
+-- its CPU time. `run` judges a CPU budget only once the program ends, so a
+-- wall-time timeout of twice the budget (plus a second) stops a runaway
+-- quadratic run early.
 function run_once(text, stage, cpu_budget)
-  local r = run({JS_VM, text}, {timeout_ms = 60000, tail = 5, want = WANT, cpu_budget_ms = cpu_budget, stage = stage})
+  local r = run({JS_VM, text}, {timeout_ms = 2 * cpu_budget + 1000, tail = 5, want = WANT, cpu_budget_ms = cpu_budget, stage = stage})
+  if r.ended == "timeout" then fail(WHO .. ": " .. stage .. ": stopped after " .. r.ms .. " ms of wall time, past twice its CPU bound") end
   if r.ended ~= "exit" or r.code ~= 0 then fail(WHO .. ": " .. stage .. " ended " .. r.ended .. " " .. get(r, "code", "") .. ": " .. r.out) end
   return r.cpu_ms
 end
 
--- The median CPU time of RUNS runs of [text].
-function median_cpu(text, stage, cpu_budget)
-  local times = {}
-  for k = 1, RUNS do push(times, run_once(text, stage, cpu_budget)) end
-  return median(times)
-end
-
--- A probe's net CPU times at N and 2N, as {at_n, at_2n}, and the ratio's
--- tenths.
+-- A probe's RUNS rounds: the median net CPU times at N and at 2N, and the
+-- median of the rounds' ratios, in tenths.
 function measure(probe, empty_ms, growth_bound)
   local path = PROBES_DIR .. "/" .. probe.file
   local source = read(path)
   if not contains(source, "__N__") then fail(WHO .. ": " .. path .. " holds no __N__") end
-  local at_n = median_cpu(re_replace(source, "__N__", tostring(probe.n)), probe.file .. " at N = " .. probe.n .. " (bound " .. N_BOUND_MS .. " ms of CPU)", N_BOUND_MS + empty_ms) - empty_ms
-  if at_n < MIN_NET_MS then fail(WHO .. ": " .. probe.file .. " takes " .. at_n .. " ms at N = " .. probe.n .. ", under " .. MIN_NET_MS .. " ms: raise its N so it takes 100 to 300 ms") end
-  local bound_2n = growth_bound * at_n + SLACK_MS
-  local at_2n = median_cpu(re_replace(source, "__N__", tostring(2 * probe.n)), probe.file .. " at 2N = " .. (2 * probe.n) .. " (bound " .. growth_bound .. " t(N) + " .. SLACK_MS .. " ms = " .. bound_2n .. " ms of CPU)", bound_2n + empty_ms) - empty_ms
-  return {at_n = at_n, at_2n = at_2n, ratio_tenths = (at_2n * 10) // at_n}
+  local at_n_text = re_replace(source, "__N__", tostring(probe.n))
+  local at_2n_text = re_replace(source, "__N__", tostring(2 * probe.n))
+  local at_ns = {}
+  local at_2ns = {}
+  local ratios = {}
+  for k = 1, RUNS do
+    local at_n = run_once(at_n_text, probe.file .. " at N = " .. probe.n .. " (bound " .. N_BOUND_MS .. " ms of CPU)", N_BOUND_MS + empty_ms) - empty_ms
+    if at_n < MIN_NET_MS then fail(WHO .. ": " .. probe.file .. " takes " .. at_n .. " ms at N = " .. probe.n .. ", under " .. MIN_NET_MS .. " ms: raise its N so it takes 100 to 300 ms") end
+    local bound_2n = growth_bound * at_n + SLACK_MS
+    local at_2n = run_once(at_2n_text, probe.file .. " at 2N = " .. (2 * probe.n) .. " (bound " .. growth_bound .. " t(N) + " .. SLACK_MS .. " ms = " .. bound_2n .. " ms of CPU)", bound_2n + empty_ms) - empty_ms
+    push(at_ns, at_n)
+    push(at_2ns, at_2n)
+    push(ratios, (at_2n * 10) // at_n)
+  end
+  return {at_n = median(at_ns), at_2n = median(at_2ns), ratio_tenths = median(ratios)}
+end
+
+function median_cpu(text, stage, cpu_budget)
+  local times = {}
+  for k = 1, RUNS do push(times, run_once(text, stage, cpu_budget)) end
+  return median(times)
 end
 
 function main()
@@ -91,7 +111,7 @@ function main()
   local failed = {}
   for probe in PROBES do
     local m = measure(probe, empty_ms, 4)
-    local said = probe.file .. ": " .. m.at_n .. " ms at N = " .. probe.n .. ", " .. m.at_2n .. " ms at 2N, ratio " .. tenths(m.ratio_tenths)
+    local said = probe.file .. ": " .. m.at_n .. " ms at N = " .. probe.n .. ", " .. m.at_2n .. " ms at 2N (medians), median ratio " .. tenths(m.ratio_tenths)
     if m.ratio_tenths > MAX_RATIO_TENTHS then
       print("FAIL " .. said .. ", above " .. tenths(MAX_RATIO_TENTHS) .. " (linear is 2, quadratic 4)")
       push(failed, probe.file)
@@ -101,7 +121,7 @@ function main()
   end
   for cliff in KNOWN_CLIFFS do
     local m = measure(cliff, empty_ms, CLIFF_GROWTH_BOUND)
-    local said = cliff.file .. ": " .. m.at_n .. " ms at N = " .. cliff.n .. ", " .. m.at_2n .. " ms at 2N, ratio " .. tenths(m.ratio_tenths)
+    local said = cliff.file .. ": " .. m.at_n .. " ms at N = " .. cliff.n .. ", " .. m.at_2n .. " ms at 2N (medians), median ratio " .. tenths(m.ratio_tenths)
     if m.ratio_tenths > MAX_RATIO_TENTHS then
       print("ok   known cliff " .. said .. " (" .. cliff.why .. ")")
     else
