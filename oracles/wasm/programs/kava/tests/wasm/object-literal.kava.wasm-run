@@ -1,0 +1,10 @@
+3 -0.5 -1.5
+on
+not off
+same not
+ada 3 0 ada!
+3 3 0
+1 2 3
+3 2
+an empty object is truthy
+[exit 0]

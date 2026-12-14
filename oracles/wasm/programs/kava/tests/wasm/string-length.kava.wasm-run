@@ -1,0 +1,7 @@
+5 0
+4 12
+3 2 5
+empty is falsy
+x is truthy
+1
+[exit 0]

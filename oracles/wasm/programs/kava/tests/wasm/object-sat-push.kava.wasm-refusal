@@ -1,0 +1,2 @@
+js-to-wasm: refused: the method `slice` of an array (code 0, instruction 1)
+[exit 1]

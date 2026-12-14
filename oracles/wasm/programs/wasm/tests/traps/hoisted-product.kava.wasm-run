@@ -1,0 +1,4 @@
+0
+25
+kava: i64 overflow: `*` (hoisted-product.kava, line 7, column 50)
+[exit 1]

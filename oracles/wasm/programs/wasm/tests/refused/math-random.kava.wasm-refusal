@@ -1,0 +1,2 @@
+js-to-wasm: refused: the method `Math.random` (code 0, instruction 3)
+[exit 1]

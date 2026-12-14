@@ -1,0 +1,3 @@
+main func () -> ()
+_start func () -> ()
+memory memory

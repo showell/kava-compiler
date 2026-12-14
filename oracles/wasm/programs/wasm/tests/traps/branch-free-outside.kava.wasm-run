@@ -1,0 +1,3 @@
+2
+kava: item read outside the array: `[]` (branch-free-outside.kava, line 9, column 17)
+[exit 1]

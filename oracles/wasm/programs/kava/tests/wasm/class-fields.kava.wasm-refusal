@@ -1,0 +1,2 @@
+js-to-wasm: kava: a class's declared field isn't compiled yet: its value isn't in the tree js-x86 compiles (line 4, column 3)
+[exit 1]

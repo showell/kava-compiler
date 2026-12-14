@@ -1,0 +1,3 @@
+39999
+kava: i64 overflow: `*` (i64-product-later.kava, line 5, column 52)
+[exit 1]

@@ -1,0 +1,2 @@
+js-to-wasm: refused: `flag` has no type kava proves: type it (`flag: number`, or the type it holds) (line 2, column 5)
+[exit 1]

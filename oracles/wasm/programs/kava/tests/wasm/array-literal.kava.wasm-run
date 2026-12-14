@@ -1,0 +1,9 @@
+5 3 5
+6 9 2.5
+0
+1 -0 -0
+0.30000000000000004 Infinity -Infinity NaN 1e+21
+9 2.5
+same other other
+an array is truthy
+[exit 0]

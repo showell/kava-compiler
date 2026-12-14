@@ -1,0 +1,5 @@
+3
+5
+6
+kava: item read outside the array: `[]` (index-difference-below.kava, line 8, column 21)
+[exit 1]

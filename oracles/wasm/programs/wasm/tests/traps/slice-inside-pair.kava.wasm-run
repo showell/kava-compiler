@@ -1,0 +1,3 @@
+a
+wasm: a string's `slice` inside a surrogate pair isn't compiled yet: `slice` compiles cuts on code-point boundaries
+[exit 1]

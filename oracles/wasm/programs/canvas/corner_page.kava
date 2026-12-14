@@ -1,0 +1,3456 @@
+// KavaScript's own math: sin, cos, tan, atan2, exp and pow (with the log it
+// needs), in typed KavaScript of numbers alone, so a scene computes the same
+// digits under node (checked and strip modes) and compiled to wasm, which
+// imports no math from its host (Steve, 2026-11-29). They need not match
+// node's Math to the last digit: each is accurate to a few units in the
+// last place over the ranges the demos use (a spike measured pow on [0, 1]
+// to 5.4e-16 relative, and 4.6e-14 over x in [1e-6, 1e6] and y in [-20,
+// 20], where y log x magnifies log's error).
+//
+// kava has no modules yet: a scene's build puts this text in front of the
+// scene's own (canvas/campfire/kava_check.shale), and strip mode writes it
+// as the classic script canvas/campfire/math.js that campfire.js runs
+// beside (kava/README.md, "A stopgap library").
+//
+// Each function reduces its argument to a small range by an identity, then
+// sums a polynomial: exp by powers of two (x - k ln 2), log by powers of
+// two and 2 atanh(s), sin and cos by multiples of pi/2, tan as sin over cos,
+// atan by 1/x and pi/6 steps, atan2 from atan by quadrant.
+
+const MATH_LN2_HI: number = 0.6931471803691238;
+const MATH_LN2_LO: number = 1.9082149292705877e-10;
+const MATH_LN2: number = 0.6931471805599453;
+const MATH_PIO2_HI: number = 1.5707963267341256;
+const MATH_PIO2_LO: number = 6.077100506506192e-11;
+const MATH_PI: number = 3.141592653589793;
+const MATH_PIO2: number = 1.5707963267948966;
+const MATH_PIO6: number = 0.5235987755982989;
+const MATH_SQRT3: number = 1.7320508075688772;
+
+// 2^k for a whole k, by squaring.
+function math_two_to(k: number): number {
+	let base: number = 2;
+	let n: number = k;
+	if (n < 0) {
+		base = 0.5;
+		n = -n;
+	}
+	let out: number = 1;
+	while (n > 0) {
+		if (n % 2 === 1) out = out * base;
+		base = base * base;
+		n = Math.floor(n / 2);
+	}
+	return out;
+}
+
+// e^x: x = k ln 2 + r with |r| <= ln 2 / 2, e^r by Taylor to r^13 / 13!.
+function math_exp(x: number): number {
+	if (x !== x) return x;
+	if (x > 709.78) return Infinity;
+	if (x < -745.2) return 0;
+	const k: number = Math.round(x / MATH_LN2);
+	const r: number = (x - k * MATH_LN2_HI) - k * MATH_LN2_LO;
+	let term: number = 1;
+	let sum: number = 1;
+	let i: number = 1;
+	while (i <= 13) {
+		term = term * r / i;
+		sum = sum + term;
+		i = i + 1;
+	}
+	return sum * math_two_to(k);
+}
+
+// The natural log: x = m 2^e with m in [sqrt(1/2), sqrt(2)), log m as
+// 2 atanh((m - 1) / (m + 1)) to the 25th power.
+function math_log(x: number): number {
+	if (x !== x) return x;
+	if (x < 0) return NaN;
+	if (x === 0) return -Infinity;
+	if (x === Infinity) return Infinity;
+	let m: number = x;
+	let e: number = 0;
+	while (m >= 4294967296) {
+		m = m / 4294967296;
+		e = e + 32;
+	}
+	while (m < 2.3283064365386963e-10) {
+		m = m * 4294967296;
+		e = e - 32;
+	}
+	while (m >= 1.4142135623730951) {
+		m = m / 2;
+		e = e + 1;
+	}
+	while (m < 0.7071067811865476) {
+		m = m * 2;
+		e = e - 1;
+	}
+	const s: number = (m - 1) / (m + 1);
+	const s2: number = s * s;
+	let power: number = s;
+	let sum: number = s;
+	let n: number = 3;
+	while (n <= 25) {
+		power = power * s2;
+		sum = sum + power / n;
+		n = n + 2;
+	}
+	return 2 * sum + e * MATH_LN2;
+}
+
+// x^y as e^(y log x); a negative x takes a whole y alone.
+function math_pow(x: number, y: number): number {
+	if (y === 0) return 1;
+	if (x !== x || y !== y) return NaN;
+	if (x === 0) {
+		if (y > 0) return 0;
+		return Infinity;
+	}
+	if (x < 0) {
+		if (Math.floor(y) !== y) return NaN;
+		const magnitude: number = math_exp(y * math_log(-x));
+		if (y % 2 === 0) return magnitude;
+		return -magnitude;
+	}
+	return math_exp(y * math_log(x));
+}
+
+// sin r for |r| <= pi/4, Taylor to r^17.
+function math_sin_near(r: number): number {
+	const r2: number = r * r;
+	let term: number = r;
+	let sum: number = r;
+	let n: number = 2;
+	while (n <= 16) {
+		term = -term * r2 / (n * (n + 1));
+		sum = sum + term;
+		n = n + 2;
+	}
+	return sum;
+}
+
+// cos r for |r| <= pi/4, Taylor to r^18.
+function math_cos_near(r: number): number {
+	const r2: number = r * r;
+	let term: number = 1;
+	let sum: number = 1;
+	let n: number = 1;
+	while (n <= 17) {
+		term = -term * r2 / (n * (n + 1));
+		sum = sum + term;
+		n = n + 2;
+	}
+	return sum;
+}
+
+// sin x or cos x (`shift` 0 or 1 quarter turns): x = k pi/2 + r, the
+// quadrant k + shift picking the kernel and the sign.
+function math_turned(x: number, shift: number): number {
+	if (x !== x || x === Infinity || x === -Infinity) return NaN;
+	const k: number = Math.round(x / MATH_PIO2);
+	const r: number = (x - k * MATH_PIO2_HI) - k * MATH_PIO2_LO;
+	const turns: number = k + shift;
+	const quadrant: number = turns - 4 * Math.floor(turns / 4);
+	if (quadrant === 0) return math_sin_near(r);
+	if (quadrant === 1) return math_cos_near(r);
+	if (quadrant === 2) return -math_sin_near(r);
+	return -math_cos_near(r);
+}
+
+function math_sin(x: number): number {
+	return math_turned(x, 0);
+}
+
+function math_cos(x: number): number {
+	return math_turned(x, 1);
+}
+
+function math_tan(x: number): number {
+	return math_sin(x) / math_cos(x);
+}
+
+// atan x: by atan x = pi/2 - atan(1/x) past 1, and atan x = pi/6 +
+// atan((x sqrt 3 - 1) / (x + sqrt 3)) past tan(pi/12), then its series.
+function math_atan(x: number): number {
+	if (x !== x) return x;
+	if (x < 0) return -math_atan(-x);
+	if (x > 1) return MATH_PIO2 - math_atan(1 / x);
+	if (x > 0.2679491924311227) return MATH_PIO6 + math_atan((x * MATH_SQRT3 - 1) / (x + MATH_SQRT3));
+	const x2: number = x * x;
+	let power: number = x;
+	let sum: number = x;
+	let n: number = 3;
+	let sign: number = -1;
+	while (n <= 41) {
+		power = power * x2;
+		sum = sum + sign * power / n;
+		sign = -sign;
+		n = n + 2;
+	}
+	return sum;
+}
+
+// atan2(y, x): atan(y / x), moved by pi into the quadrant of (x, y).
+function math_atan2(y: number, x: number): number {
+	if (x !== x || y !== y) return NaN;
+	if (x > 0) return math_atan(y / x);
+	if (x < 0) {
+		if (y >= 0) return math_atan(y / x) + MATH_PI;
+		return math_atan(y / x) - MATH_PI;
+	}
+	if (y > 0) return MATH_PIO2;
+	if (y < 0) return -MATH_PIO2;
+	return 0;
+}
+// KavaScript's polygon font: the broadcast graphics' letters as polygons
+// the scene's raster fills (canvas/campfire/raster.js, nonzero winding), so
+// the text in the picture is drawn by KavaScript as everything else is, and
+// comes out the same under node and compiled to wasm.
+//
+// kava has no modules yet: a scene's build puts this text in front of the
+// scene's own (canvas/font/kava_check.shale), and strip mode writes it as
+// the classic script canvas/font/font.js (canvas/font/font_js.shale), as
+// kava/lib/math.kava is placed (kava/README.md, "A stopgap library").
+//
+// **The look.** A bold squared sans, as a stadium's scoreboard and a
+// broadcast's score bug draw it: straight stems, 45° chamfers where a
+// letter would round, every stroke a fifth of the cap height. The glyphs
+// are drawn on a grid 20 units tall (y down, 0 the cap line and 20 the
+// baseline), stems 4 units wide, most letters 14 wide, the digits 13 wide
+// each so a clock's and a score's figures line up. A slant shears a glyph
+// about its baseline, which gives the italic of GOAL and REPLAY.
+//
+// **The glyphs.** A to Z, 0 to 9, the space, and `:` `'` `+` `-` `–` `.`
+// `/` `!` `·`; a to z draw as A to Z (no lowercase yet), and any other
+// character draws as the hollow box of a missing glyph, so it shows.
+//
+// **One polygon a glyph's part.** A part is one outline with its counters
+// (the holes in A, B, D, O, P, Q, R, 0, 6, 8 and 9) bridged in, so it is a
+// single list of points: each hole is walked against the outline, joined to
+// it by a cut along a row, there and back. The cut is horizontal, so the
+// raster never sees it (a flat edge crosses no row's center) and canvas
+// fills no area along it. No two polygons of a glyph overlap, so a fading
+// word blends evenly. Only `:`, `!` and the box have two parts.
+//
+// **The API.** `font_draw(text, x, y, style, out)` pushes the text's
+// polygons onto `out`, in the scene's polygon record, with (x, y) the top
+// left of its first capital and `style.size` the cap height in pixels;
+// `font_width(text, size, spacing)` is the width of its ink, so a caller
+// right-aligns or centres it. `style.spacing` adds that fraction of the
+// size between letters, and `style.slant` shifts a point right by that
+// fraction of its height above the baseline (the width leaves it out).
+// `font_codes_draw` and `font_codes_width` take the text as its UTF-16 code
+// units, an `i32[]`, for a target that can't read a string's characters.
+
+type FontStyle = { size: number, slant: number, spacing: number, r: number, g: number, b: number, a: number, add: i32, layer: i32, depth: number };
+type FontPolygon = { pts: number[], r: number, g: number, b: number, a: number, add: i32, layer: i32, depth: number };
+
+// The grid's cap height, and the room after each glyph, in its units.
+const FONT_CAP: number = 20;
+const FONT_GAP: number = 3;
+
+// The glyphs, built at the first use from font_outlines: glyph s's code is
+// FONT_CODES[s], and from FONT_AT[s] on FONT_DATA holds its advance, its
+// part count and each part as a point count and its points, in grid units.
+// Glyph 0 is the missing glyph's box. FONT_FAULTS gets the code of each
+// glyph whose hole found no outline to its left (an outline's mistake).
+const FONT_CODES: i32[] = [];
+const FONT_AT: i64[] = [];
+const FONT_DATA: number[] = [];
+const FONT_FAULTS: i32[] = [];
+
+// Twice the signed area of a closed list of points: its sign says which
+// way round they go.
+function font_area2(pts: number[]): number {
+	const n: i64 = divTrunc(pts.length, 2);
+	let sum: number = 0;
+	for (let i: i64 = 0; i < n; i++) {
+		const j: i64 = i + 1 === n ? 0 : i + 1;
+		sum += pts[2 * i] * pts[2 * j + 1] - pts[2 * j] * pts[2 * i + 1];
+	}
+	return sum;
+}
+
+// Items `from` to `to` (not included) of `spec`, as their own list.
+function font_points(spec: number[], from: i64, to: i64): number[] {
+	const out: number[] = [];
+	for (let k: i64 = from; k < to; k++) out.push(spec[k]);
+	return out;
+}
+
+// The outline with `hole` bridged in: the hole's leftmost point is joined
+// to the nearest edge of the outline to its left along its row, and the
+// hole is walked the other way round from the outline, so nonzero winding
+// leaves it empty. Gives no list when no edge is to its left.
+function font_bridge(outline: number[], hole: number[]): number[] {
+	const n: i64 = divTrunc(outline.length, 2);
+	const m: i64 = divTrunc(hole.length, 2);
+	const flip: boolean = font_area2(outline) > 0 === font_area2(hole) > 0;
+	let lead: i64 = 0;
+	for (let k: i64 = 1; k < m; k++) {
+		if (hole[2 * k] < hole[2 * lead]) lead = k;
+	}
+	const hx: number = hole[2 * lead];
+	const hy: number = hole[2 * lead + 1];
+	let edge: i64 = -1;
+	let cx: number = -Infinity;
+	for (let i: i64 = 0; i < n; i++) {
+		const j: i64 = i + 1 === n ? 0 : i + 1;
+		const ax: number = outline[2 * i];
+		const ay: number = outline[2 * i + 1];
+		const bx: number = outline[2 * j];
+		const by: number = outline[2 * j + 1];
+		const crosses: boolean = (ay <= hy && hy < by) || (by <= hy && hy < ay);
+		if (crosses) {
+			const x: number = ax + (hy - ay) * (bx - ax) / (by - ay);
+			if (x <= hx && x > cx) {
+				cx = x;
+				edge = i;
+			}
+		}
+	}
+	const out: number[] = [];
+	if (edge < 0) return out;
+	for (let i: i64 = 0; i <= edge; i++) { out.push(outline[2 * i]); out.push(outline[2 * i + 1]); }
+	out.push(cx);
+	out.push(hy);
+	for (let s: i64 = 0; s <= m; s++) {
+		const k: i64 = flip ? (lead + m - s % m) % m : (lead + s) % m;
+		out.push(hole[2 * k]);
+		out.push(hole[2 * k + 1]);
+	}
+	out.push(cx);
+	out.push(hy);
+	for (let i: i64 = edge + 1; i < n; i++) { out.push(outline[2 * i]); out.push(outline[2 * i + 1]); }
+	return out;
+}
+
+function font_keep(part: number[]): void {
+	FONT_DATA.push(toNumber(divTrunc(part.length, 2)));
+	for (const v of part) FONT_DATA.push(v);
+}
+
+// The marks in a glyph's outlines: an outline's points follow
+// FONT_OUTLINE, and a hole's, of the outline before it, FONT_HOLE (the
+// grid's coordinates never reach either).
+const FONT_OUTLINE: number = 100;
+const FONT_HOLE: number = -100;
+
+// One glyph from its outlines: `spec` is its width, then each outline and
+// hole as its mark and its points.
+function font_glyph(code: i32, spec: number[]): void {
+	FONT_CODES.push(code);
+	FONT_AT.push(FONT_DATA.length);
+	FONT_DATA.push(spec[0] + FONT_GAP);
+	let parts: number = 0;
+	for (const v of spec) {
+		if (v === FONT_OUTLINE) parts += 1;
+	}
+	FONT_DATA.push(parts);
+	let part: number[] = [];
+	let i: i64 = 1;
+	while (i < spec.length) {
+		let end: i64 = i + 1;
+		while (end < spec.length && spec[end] !== FONT_OUTLINE && spec[end] !== FONT_HOLE) end++;
+		const pts: number[] = font_points(spec, i + 1, end);
+		if ((end - i - 1) % 2 !== 0 || pts.length < 6) FONT_FAULTS.push(code);
+		if (spec[i] === FONT_OUTLINE) {
+			if (part.length > 0) font_keep(part);
+			part = pts;
+		} else {
+			part = font_bridge(part, pts);
+			if (part.length === 0) FONT_FAULTS.push(code);
+		}
+		i = end;
+	}
+	if (part.length > 0) font_keep(part);
+}
+
+// Every glyph's outlines, on the grid (x right, y down from the cap line).
+function font_outlines(): void {
+	const O: number = FONT_OUTLINE;
+	const H: number = FONT_HOLE;
+	// The missing glyph: a hollow box.
+	font_glyph(0, [10, O, 0, 0, 10, 0, 10, 20, 0, 20, H, 2.5, 2.5, 7.5, 2.5, 7.5, 17.5, 2.5, 17.5]);
+	font_glyph(32, [4]);
+	font_glyph(65, [14, O, 0, 5, 5, 0, 9, 0, 14, 5, 14, 20, 10, 20, 10, 13, 4, 13, 4, 20, 0, 20,
+		H, 4, 9, 10, 9, 10, 6.7, 7.3, 4, 6.7, 4, 4, 6.7]);
+	font_glyph(66, [14, O, 0, 0, 10, 0, 13, 3, 13, 7.5, 11.5, 9, 11.5, 10, 14, 12.5, 14, 15, 9, 20, 0, 20,
+		H, 4, 4, 8.5, 4, 9, 4.5, 9, 7.5, 8.5, 8, 4, 8,
+		H, 4, 12, 9, 12, 10, 13, 7.3, 16, 4, 16]);
+	font_glyph(67, [14, O, 5, 0, 14, 0, 14, 4, 6.7, 4, 4, 6.7, 4, 13.3, 6.7, 16, 14, 16, 14, 20, 5, 20, 0, 15, 0, 5]);
+	font_glyph(68, [14, O, 0, 0, 9, 0, 14, 5, 14, 15, 9, 20, 0, 20,
+		H, 4, 4, 7.3, 4, 10, 6.7, 10, 13.3, 7.3, 16, 4, 16]);
+	font_glyph(69, [12, O, 0, 0, 12, 0, 12, 4, 4, 4, 4, 8, 11, 8, 11, 12, 4, 12, 4, 16, 12, 16, 12, 20, 0, 20]);
+	font_glyph(70, [12, O, 0, 0, 12, 0, 12, 4, 4, 4, 4, 8, 11, 8, 11, 12, 4, 12, 4, 20, 0, 20]);
+	font_glyph(71, [14, O, 5, 0, 14, 0, 14, 4, 6.7, 4, 4, 6.7, 4, 13.3, 6.7, 16, 10, 16, 10, 13, 7.5, 13, 7.5, 9,
+		14, 9, 14, 15, 9, 20, 5, 20, 0, 15, 0, 5]);
+	font_glyph(72, [14, O, 0, 0, 4, 0, 4, 8, 10, 8, 10, 0, 14, 0, 14, 20, 10, 20, 10, 12, 4, 12, 4, 20, 0, 20]);
+	font_glyph(73, [4, O, 0, 0, 4, 0, 4, 20, 0, 20]);
+	font_glyph(74, [13, O, 9, 0, 13, 0, 13, 15, 8, 20, 5, 20, 0, 15, 0, 12, 4, 12, 4, 14.5, 5.5, 16, 7.5, 16, 9, 14.5]);
+	font_glyph(75, [14, O, 0, 0, 4, 0, 4, 7.5, 9, 0, 13.8, 0, 7.2, 9.8, 14, 20, 9.2, 20, 4, 12.3, 4, 20, 0, 20]);
+	font_glyph(76, [12, O, 0, 0, 4, 0, 4, 16, 12, 16, 12, 20, 0, 20]);
+	font_glyph(77, [17, O, 0, 0, 4.5, 0, 8.5, 7, 12.5, 0, 17, 0, 17, 20, 13, 20, 13, 8, 10, 13, 7, 13, 4, 8, 4, 20, 0, 20]);
+	font_glyph(78, [14, O, 0, 0, 4, 0, 10, 11, 10, 0, 14, 0, 14, 20, 10, 20, 4, 9, 4, 20, 0, 20]);
+	font_glyph(79, [15, O, 5, 0, 10, 0, 15, 5, 15, 15, 10, 20, 5, 20, 0, 15, 0, 5,
+		H, 6.7, 4, 8.3, 4, 11, 6.7, 11, 13.3, 8.3, 16, 6.7, 16, 4, 13.3, 4, 6.7]);
+	font_glyph(80, [14, O, 0, 0, 10, 0, 14, 4, 14, 9, 11, 12, 4, 12, 4, 20, 0, 20,
+		H, 4, 4, 8.5, 4, 10, 5.5, 10, 8, 4, 8]);
+	font_glyph(81, [15, O, 5, 0, 10, 0, 15, 5, 15, 13, 13, 15, 15.5, 17.5, 13, 20, 11, 18, 9, 20, 5, 20, 0, 15, 0, 5,
+		H, 6.7, 4, 8.3, 4, 11, 6.7, 11, 13.3, 8.3, 16, 6.7, 16, 4, 13.3, 4, 6.7]);
+	font_glyph(82, [14, O, 0, 0, 10, 0, 14, 4, 14, 9, 12.5, 10.5, 14, 12, 14, 20, 10, 20, 10, 13.5, 8.5, 12, 4, 12, 4, 20, 0, 20,
+		H, 4, 4, 8.5, 4, 10, 5.5, 10, 8, 4, 8]);
+	font_glyph(83, [14, O, 5, 0, 14, 0, 14, 4, 5.5, 4, 4, 5.5, 4, 6.5, 5.5, 8, 9, 8, 14, 13, 14, 15, 9, 20, 0, 20,
+		0, 16, 8.5, 16, 10, 14.5, 10, 13.5, 8.5, 12, 5, 12, 0, 7, 0, 5]);
+	font_glyph(84, [14, O, 0, 0, 14, 0, 14, 4, 9, 4, 9, 20, 5, 20, 5, 4, 0, 4]);
+	font_glyph(85, [14, O, 0, 0, 4, 0, 4, 14.5, 5.5, 16, 8.5, 16, 10, 14.5, 10, 0, 14, 0, 14, 14, 8, 20, 6, 20, 0, 14]);
+	font_glyph(86, [14, O, 0, 0, 4, 0, 7, 13, 10, 0, 14, 0, 9.2, 20, 4.8, 20]);
+	font_glyph(87, [20, O, 0, 0, 3.8, 0, 5.6, 12, 8.2, 0, 11.8, 0, 14.4, 12, 16.2, 0, 20, 0, 16.6, 20, 12.6, 20, 10, 9, 7.4, 20, 3.4, 20]);
+	font_glyph(88, [14, O, 0, 0, 4.4, 0, 7, 5.6, 9.6, 0, 14, 0, 9.3, 10, 14, 20, 9.6, 20, 7, 14.4, 4.4, 20, 0, 20, 4.7, 10]);
+	font_glyph(89, [14, O, 0, 0, 4.4, 0, 7, 6, 9.6, 0, 14, 0, 9, 11, 9, 20, 5, 20, 5, 11]);
+	font_glyph(90, [13, O, 0, 0, 13, 0, 13, 4, 5, 16, 13, 16, 13, 20, 0, 20, 0, 16, 8, 4, 0, 4]);
+	// The figures, each 13 wide.
+	font_glyph(48, [13, O, 4.5, 0, 8.5, 0, 13, 4.5, 13, 15.5, 8.5, 20, 4.5, 20, 0, 15.5, 0, 4.5,
+		H, 6.2, 4, 6.8, 4, 9, 6.2, 9, 13.8, 6.8, 16, 6.2, 16, 4, 13.8, 4, 6.2]);
+	font_glyph(49, [13, O, 2.5, 3.5, 6.5, 0, 10, 0, 10, 20, 6, 20, 6, 5.5, 2.5, 7.5]);
+	font_glyph(50, [13, O, 0, 0, 8.5, 0, 13, 4.5, 13, 9, 10, 12, 4, 12, 4, 16, 13, 16, 13, 20, 0, 20, 0, 11, 3, 8, 9, 8,
+		9, 5.5, 7.5, 4, 0, 4]);
+	font_glyph(51, [13, O, 0, 0, 8.5, 0, 13, 4.5, 13, 8.5, 11.5, 10, 13, 11.5, 13, 15.5, 8.5, 20, 0, 20, 0, 16,
+		7.5, 16, 9, 14.5, 9, 13, 8, 12, 3, 12, 3, 8, 8, 8, 9, 7, 9, 5.5, 7.5, 4, 0, 4]);
+	font_glyph(52, [13, O, 0, 0, 4, 0, 4, 12, 8, 12, 8, 6, 12, 6, 12, 12, 13, 12, 13, 16, 12, 16, 12, 20, 8, 20, 8, 16, 0, 16]);
+	font_glyph(53, [13, O, 0, 0, 13, 0, 13, 4, 4, 4, 4, 8, 8.5, 8, 13, 12.5, 13, 15.5, 8.5, 20, 0, 20, 0, 16,
+		7.5, 16, 9, 14.5, 9, 13.5, 7.5, 12, 0, 12]);
+	font_glyph(54, [13, O, 4.5, 0, 13, 0, 13, 4, 6.2, 4, 4, 6.2, 4, 8, 8.5, 8, 13, 12.5, 13, 15.5, 8.5, 20, 4.5, 20, 0, 15.5, 0, 4.5,
+		H, 4, 12, 7.5, 12, 9, 13.5, 9, 14.5, 7.5, 16, 5.5, 16, 4, 14.5]);
+	font_glyph(55, [13, O, 0, 0, 13, 0, 13, 4.5, 7, 20, 2.7, 20, 8.6, 4, 0, 4]);
+	font_glyph(56, [13, O, 4, 0, 9, 0, 12.5, 3.5, 12.5, 8.5, 11, 10, 13, 12, 13, 15.5, 8.5, 20, 4.5, 20, 0, 15.5, 0, 12, 2, 10, 0.5, 8.5, 0.5, 3.5,
+		H, 4.5, 4, 8.5, 4, 8.5, 8, 4.5, 8,
+		H, 4, 14.5, 4, 12, 9, 12, 9, 14.5, 7.5, 16, 5.5, 16]);
+	font_glyph(57, [13, O, 8.5, 20, 0, 20, 0, 16, 6.8, 16, 9, 13.8, 9, 12, 4.5, 12, 0, 7.5, 0, 4.5, 4.5, 0, 8.5, 0, 13, 4.5, 13, 15.5,
+		H, 9, 8, 5.5, 8, 4, 6.5, 4, 5.5, 5.5, 4, 7.5, 4, 9, 5.5]);
+	// The punctuation the graphics print.
+	font_glyph(58, [4, O, 0, 4, 4, 4, 4, 8, 0, 8, O, 0, 12, 4, 12, 4, 16, 0, 16]);
+	font_glyph(39, [4, O, 0, 0, 4, 0, 3, 7, 1, 7]);
+	font_glyph(43, [12, O, 4, 4, 8, 4, 8, 8, 12, 8, 12, 12, 8, 12, 8, 16, 4, 16, 4, 12, 0, 12, 0, 8, 4, 8]);
+	font_glyph(45, [8, O, 0, 8, 8, 8, 8, 12, 0, 12]);
+	font_glyph(8211, [11, O, 0, 8, 11, 8, 11, 12, 0, 12]);
+	font_glyph(46, [4, O, 0, 16, 4, 16, 4, 20, 0, 20]);
+	font_glyph(47, [9, O, 5, 0, 9, 0, 4, 20, 0, 20]);
+	font_glyph(33, [4, O, 0, 0, 4, 0, 3.5, 13, 0.5, 13, O, 0, 16, 4, 16, 4, 20, 0, 20]);
+	font_glyph(183, [4, O, 0, 8, 4, 8, 4, 12, 0, 12]);
+}
+
+function font_ready(): void {
+	if (FONT_CODES.length === 0) font_outlines();
+}
+
+// The glyph for a code unit: a to z as A to Z, else the box.
+function font_slot(code: i32): i64 {
+	font_ready();
+	let c: i32 = code;
+	if (c >= 97 && c <= 122) c = c - 32;
+	for (let s: i64 = 0; s < FONT_CODES.length; s++) {
+		if (FONT_CODES[s] === c) return s;
+	}
+	return 0;
+}
+
+// The codes of glyphs whose holes found no outline: none when the outlines
+// are right.
+function font_faults(): i64 {
+	font_ready();
+	return FONT_FAULTS.length;
+}
+
+// The width of the text's ink in pixels, from its first glyph's left to
+// its last glyph's right, at cap height `size` with `spacing` (a fraction
+// of the size) between letters; a slant adds nothing.
+function font_codes_width(codes: i32[], size: number, spacing: number): number {
+	if (codes.length === 0) return 0;
+	let units: number = 0;
+	for (const c of codes) units += FONT_DATA[FONT_AT[font_slot(c)]];
+	return (units - FONT_GAP) * size / FONT_CAP + spacing * size * toNumber(codes.length - 1);
+}
+
+// The text's polygons onto `out`, its first capital's top left at (x, y).
+function font_codes_draw(codes: i32[], x: number, y: number, style: FontStyle, out: FontPolygon[]): void {
+	const k: number = style.size / FONT_CAP;
+	let pen: number = x;
+	for (const c of codes) {
+		const at: i64 = FONT_AT[font_slot(c)];
+		const parts: i64 = toI64(FONT_DATA[at + 1]);
+		let p: i64 = at + 2;
+		for (let q: i64 = 0; q < parts; q++) {
+			const n: i64 = toI64(FONT_DATA[p]);
+			const pts: number[] = [];
+			for (let v: i64 = 0; v < n; v++) {
+				const gx: number = FONT_DATA[p + 1 + 2 * v];
+				const gy: number = FONT_DATA[p + 2 + 2 * v];
+				pts.push(pen + (gx + style.slant * (FONT_CAP - gy)) * k);
+				pts.push(y + gy * k);
+			}
+			out.push({ pts: pts, r: style.r, g: style.g, b: style.b, a: style.a, add: style.add, layer: style.layer, depth: style.depth });
+			p += 1 + 2 * n;
+		}
+		pen += FONT_DATA[at] * k + style.spacing * style.size;
+	}
+}
+
+// kava/lib/vec.kava: points and turns in 3D, V3 and Quat and their math,
+// as Roc's linalg/Vec3.roc and linalg/Quat.roc have them, with the axes and
+// the zero vector. The scenes' programs put it first after
+// kava/lib/math.kava (each program's manifest, canvas/*/*.program, lists
+// its files in order).
+
+type V3 = { x: number, y: number, z: number };
+type Quat = { x: number, y: number, z: number, w: number };
+
+// ── Vec3 (linalg/Vec3.roc) ──
+
+function vec3(x: number, y: number, z: number): V3 { return { x: x, y: y, z: z }; }
+function vec3_add(a: V3, b: V3): V3 { return { x: a.x + b.x, y: a.y + b.y, z: a.z + b.z }; }
+function vec3_sub(a: V3, b: V3): V3 { return { x: a.x - b.x, y: a.y - b.y, z: a.z - b.z }; }
+function vec3_scale(a: V3, k: number): V3 { return { x: a.x * k, y: a.y * k, z: a.z * k }; }
+function vec3_dot(a: V3, b: V3): number { return a.x * b.x + a.y * b.y + a.z * b.z; }
+function vec3_cross(a: V3, b: V3): V3 {
+	return { x: a.y * b.z - a.z * b.y, y: a.z * b.x - a.x * b.z, z: a.x * b.y - a.y * b.x };
+}
+function vec3_length(a: V3): number { return Math.sqrt(vec3_dot(a, a)); }
+function vec3_normalize(a: V3): V3 {
+	const n: number = vec3_length(a);
+	if (n === 0) return { x: 0, y: 0, z: 0 };
+	return { x: a.x / n, y: a.y / n, z: a.z / n };
+}
+function vec3_lerp(a: V3, b: V3, s: number): V3 {
+	return { x: a.x + (b.x - a.x) * s, y: a.y + (b.y - a.y) * s, z: a.z + (b.z - a.z) * s };
+}
+
+// ── Quat (linalg/Quat.roc): unit quaternions, mul(a, b) applies b first ──
+
+function quat_identity(): Quat { return { x: 0, y: 0, z: 0, w: 1 }; }
+function quat_from_axis_angle(axis: V3, angle: number): Quat {
+	const half: number = angle / 2;
+	const s: number = math_sin(half);
+	const n: V3 = vec3_normalize(axis);
+	return { x: n.x * s, y: n.y * s, z: n.z * s, w: math_cos(half) };
+}
+function quat_from_yaw(yaw: number): Quat { return quat_from_axis_angle(vec3(0, 1, 0), yaw); }
+function quat_mul(a: Quat, b: Quat): Quat {
+	return {
+		x: a.w * b.x + a.x * b.w + a.y * b.z - a.z * b.y,
+		y: a.w * b.y - a.x * b.z + a.y * b.w + a.z * b.x,
+		z: a.w * b.z + a.x * b.y - a.y * b.x + a.z * b.w,
+		w: a.w * b.w - a.x * b.x - a.y * b.y - a.z * b.z,
+	};
+}
+function quat_conjugate(q: Quat): Quat { return { x: -q.x, y: -q.y, z: -q.z, w: q.w }; }
+function quat_between(a: V3, b: V3): Quat {
+	const w: number = 1 + vec3_dot(a, b);
+	if (w < 0.000001) {
+		const side: V3 = Math.abs(a.x) < 0.9 ? vec3(1, 0, 0) : vec3(0, 0, 1);
+		const axis: V3 = vec3_normalize(vec3_cross(a, side));
+		return { x: axis.x, y: axis.y, z: axis.z, w: 0 };
+	}
+	const c: V3 = vec3_cross(a, b);
+	const n: number = Math.sqrt(c.x * c.x + c.y * c.y + c.z * c.z + w * w);
+	return { x: c.x / n, y: c.y / n, z: c.z / n, w: w / n };
+}
+function quat_rotate(v: V3, q: Quat): V3 {
+	const u: V3 = { x: q.x, y: q.y, z: q.z };
+	const t: V3 = vec3_scale(vec3_cross(u, v), 2);
+	return vec3_add(v, vec3_add(vec3_scale(t, q.w), vec3_cross(u, t)));
+}
+
+// ── Axes and the zero vector ──
+
+const X_AXIS: V3 = vec3(1, 0, 0);
+const Z_AXIS: V3 = vec3(0, 0, 1);
+const UP_AXIS: V3 = vec3(0, 1, 0);
+
+// A point no list starts with (a walk's first), and a figure's nudge of
+// nothing; declared here, above the meshes (kava/lib/mesh.kava), whose
+// faces read it as they load.
+const NO_NUDGE: V3 = { x: 0, y: 0, z: 0 };
+// kava/lib/ease.kava: easing curves and timing, the shares of a move that
+// a scene's animation reads: clamp01, smoothstep, smootherstep, a cycle's
+// time and the eased window.
+
+type Window = { from: number, to: number, fade_in: number, fade_out: number };
+
+function clamp01(t: number): number { return Math.max(0, Math.min(1, t)); }
+function smoothstep(t: number): number { const c: number = clamp01(t); return c * c * (3 - 2 * c); }
+function smootherstep(t: number): number { const c: number = clamp01(t); return c * c * c * (c * (c * 6 - 15) + 10); }
+function cycle_time(t: number, every: number): number { return t - every * Math.floor(t / every); }
+
+// ── The eased window ──
+
+// A share rising over `fade_in` from `from` and falling to 0 at `to`.
+function eased_window(into: number, w: Window): number {
+	return Math.min(smoothstep((into - w.from) / w.fade_in), smoothstep((w.to - into) / w.fade_out));
+}
+// kava/lib/hash.kava: the seeded hash, a scene's source of repeatable
+// randomness: Math.imul written out, lowbias32's mixing constants and the
+// golden-ratio seed step.
+
+// Math.imul, written out: an i32 `*` traps past its range, so the 16-bit
+// halves are multiplied in numbers (each product and sum exact below 2^53)
+// and wrapped by `wrapI32`.
+function imul(a: i32, b: i32): i32 {
+	const au: number = toNumber(a >>> 0);
+	const bu: number = toNumber(b >>> 0);
+	const ahi: number = Math.floor(au / 65536);
+	const alo: number = au - ahi * 65536;
+	const bhi: number = Math.floor(bu / 65536);
+	const blo: number = bu - bhi * 65536;
+	return wrapI32((ahi * blo + alo * bhi) * 65536 + alo * blo);
+}
+
+const MIX_FIRST: i32 = 0x7feb352d;
+const MIX_SECOND: i32 = wrapI32(0x846ca68b);
+const SEED_GOLDEN: i32 = wrapI32(0x9e3779b1);
+
+// A 32-bit integer hash (lowbias32), the seeded PRNG: [0, 1).
+function mix32(x: i32): number {
+	let h: i32 = x;
+	h = h ^ toI32(h >>> 16);
+	h = imul(h, MIX_FIRST);
+	h = h ^ toI32(h >>> 15);
+	h = imul(h, MIX_SECOND);
+	h = h ^ toI32(h >>> 16);
+	return toNumber(h >>> 0) / 4294967296;
+}
+// kava/lib/rig.kava: draws, the pieces a scene's figures and props are
+// built from: a primitive set down at a place, size, turn and colour, and
+// the ways a figure moves them as one, faces somewhere, bends a limb and
+// joins its lists. It reads `LAYER_SCENE` (draw_piece), which each scene
+// declares after it: a function may read a name declared later.
+
+type Rgb = { r: number, g: number, b: number };
+type Draw = { shape: i32, pos: V3, scale: V3, rot: Quat, tint: Rgb, glow: Rgb, layer: i32 };
+
+// ── Colours ──
+
+function rgb(r: number, g: number, b: number): Rgb { return { r: r, g: g, b: b }; }
+const BLACK: Rgb = { r: 0, g: 0, b: 0 };
+
+// ── The primitives and draws set down ──
+
+// The primitives, each a unit shape about its middle: a cube of side 1, a
+// sphere of diameter 1, a cylinder and a cone of diameter 1 and height 1
+// along y (kava/lib/mesh.kava has their meshes); a scene may add its own
+// after them.
+const CUBE: i32 = 0;
+const SPHERE: i32 = 1;
+const CYLINDER: i32 = 2;
+const CONE: i32 = 3;
+
+function draw_piece(shape: i32, pos: V3, size: V3, rot: Quat, colour: Rgb): Draw {
+	return { shape: shape, pos: pos, scale: size, rot: rot, tint: colour, glow: BLACK, layer: LAYER_SCENE };
+}
+function draw_block(pos: V3, size: V3, colour: Rgb): Draw { return draw_piece(CUBE, pos, size, quat_identity(), colour); }
+function draw_rod(shape: i32, a: V3, b: V3, width: number, colour: Rgb): Draw {
+	const span: V3 = vec3_sub(b, a);
+	const middle: V3 = vec3_scale(vec3_add(a, b), 0.5);
+	return draw_piece(shape, middle, vec3(width, vec3_length(span), width),
+		quat_between(vec3(0, 1, 0), vec3_normalize(span)), colour);
+}
+function draw_moved(draw: Draw, pos: V3, scale: V3, rot: Quat): Draw {
+	return { shape: draw.shape, pos: pos, scale: scale, rot: rot, tint: draw.tint, glow: draw.glow, layer: draw.layer };
+}
+function draws_placed(root: V3, turn: Quat, draws: Draw[]): Draw[] {
+	const out: Draw[] = [];
+	for (const d of draws) {
+		out.push(draw_moved(d, vec3_add(root, quat_rotate(d.pos, turn)), d.scale, quat_mul(turn, d.rot)));
+	}
+	return out;
+}
+function facing_turn(facing: V3): Quat {
+	return quat_between(vec3(0, 0, 1), vec3_normalize(vec3(facing.x, 0, facing.z)));
+}
+
+// Lists joined, as Roc's List.join.
+function join(lists: Draw[][]): Draw[] {
+	const out: Draw[] = [];
+	for (const list of lists) {
+		for (const d of list) out.push(d);
+	}
+	return out;
+}
+
+// ── The limbs' two-bone IK ──
+
+// A two-bone limb from `from` toward `to`: its joint, bent toward `pole`.
+function limb_bend(from: V3, to: V3, bone: number, pole: V3): { joint: V3, end: V3 } {
+	const span: V3 = vec3_sub(to, from);
+	const reach: number = Math.min(vec3_length(span), 1.98 * bone);
+	const along: V3 = vec3_normalize(span);
+	const pole_along: V3 = vec3_scale(along, vec3_dot(pole, along));
+	const out: V3 = vec3_normalize(vec3_sub(pole, pole_along));
+	const rise: number = Math.sqrt(bone * bone - 0.25 * reach * reach);
+	const middle: V3 = vec3_add(from, vec3_scale(along, 0.5 * reach));
+	return { joint: vec3_add(middle, vec3_scale(out, rise)), end: vec3_add(from, vec3_scale(along, reach)) };
+}
+
+// ── Sides ──
+
+// A figure's two sides, as a sign.
+const LEFT: number = 1;
+const RIGHT: number = -1;
+// kava/lib/mesh.kava: the primitives' meshes, each a list of faces with
+// its outward normal and middle worked out once. The meshes are made as the
+// program loads, so this file comes after everything they read
+// (kava/lib/vec.kava's points and NO_NUDGE); a scene picks one by its
+// draw's shape in its own `mesh_of`.
+
+type Face = { pts: V3[], nx: number, ny: number, nz: number, cx: number, cy: number, cz: number };
+
+// ── Meshes: each primitive's faces, as lists of points ──
+
+function mesh_cube(): V3[][] {
+	const faces: V3[][] = [];
+	const h: number = 0.5;
+	faces.push([vec3(h, -h, -h), vec3(h, h, -h), vec3(h, h, h), vec3(h, -h, h)]);
+	faces.push([vec3(-h, -h, -h), vec3(-h, -h, h), vec3(-h, h, h), vec3(-h, h, -h)]);
+	faces.push([vec3(-h, h, -h), vec3(-h, h, h), vec3(h, h, h), vec3(h, h, -h)]);
+	faces.push([vec3(-h, -h, -h), vec3(h, -h, -h), vec3(h, -h, h), vec3(-h, -h, h)]);
+	faces.push([vec3(-h, -h, h), vec3(h, -h, h), vec3(h, h, h), vec3(-h, h, h)]);
+	faces.push([vec3(-h, -h, -h), vec3(-h, h, -h), vec3(h, h, -h), vec3(h, -h, -h)]);
+	return faces;
+}
+function mesh_sphere(around: number, rings: number): V3[][] {
+	const faces: V3[][] = [];
+	for (let ring: number = 0; ring < rings; ring++) {
+		const a0: number = Math.PI * ring / rings - Math.PI / 2;
+		const a1: number = Math.PI * (ring + 1) / rings - Math.PI / 2;
+		for (let s: number = 0; s < around; s++) {
+			const b0: number = 2 * Math.PI * s / around;
+			const b1: number = 2 * Math.PI * (s + 1) / around;
+			const face: V3[] = [];
+			if (ring > 0) {
+				face.push(mesh_sphere_point(a0, b0));
+				face.push(mesh_sphere_point(a0, b1));
+			} else {
+				face.push(mesh_sphere_point(a0, b0));
+			}
+			if (ring < rings - 1) {
+				face.push(mesh_sphere_point(a1, b1));
+				face.push(mesh_sphere_point(a1, b0));
+			} else {
+				face.push(mesh_sphere_point(a1, b0));
+			}
+			faces.push(face);
+		}
+	}
+	return faces;
+}
+function mesh_sphere_point(lat: number, lon: number): V3 {
+	return vec3(0.5 * math_cos(lat) * math_cos(lon), 0.5 * math_sin(lat), 0.5 * math_cos(lat) * math_sin(lon));
+}
+function mesh_cylinder(around: number, top: number): V3[][] {
+	const faces: V3[][] = [];
+	const cap_top: V3[] = [];
+	const cap_bottom: V3[] = [];
+	for (let s: number = 0; s < around; s++) {
+		const b0: number = 2 * Math.PI * s / around;
+		const b1: number = 2 * Math.PI * (s + 1) / around;
+		const x0: number = 0.5 * math_cos(b0);
+		const z0: number = 0.5 * math_sin(b0);
+		const x1: number = 0.5 * math_cos(b1);
+		const z1: number = 0.5 * math_sin(b1);
+		if (top > 0) faces.push([vec3(x0, -0.5, z0), vec3(x1, -0.5, z1), vec3(x1 * top, 0.5, z1 * top), vec3(x0 * top, 0.5, z0 * top)]);
+		else faces.push([vec3(x0, -0.5, z0), vec3(x1, -0.5, z1), vec3(0, 0.5, 0)]);
+		cap_bottom.push(vec3(x0, -0.5, z0));
+		if (top > 0) cap_top.push(vec3(x0 * top, 0.5, z0 * top));
+	}
+	faces.push(cap_bottom);
+	if (top > 0) faces.push(cap_top);
+	return faces;
+}
+
+// A polygon's unit normal by Newell's method, whatever its winding: the
+// edges (i, i + 1 mod n) walked as kava/lib/view.kava's `clip_near` walks
+// them.
+function newell_normal(world: V3[]): V3 {
+	let nx: number = 0;
+	let ny: number = 0;
+	let nz: number = 0;
+	let first: V3 = NO_NUDGE;
+	let prev: V3 = NO_NUDGE;
+	let started: boolean = false;
+	for (const w of world) {
+		const here: V3 = vec3(w.x, w.y, w.z);
+		if (started) {
+			nx += (prev.y - here.y) * (prev.z + here.z);
+			ny += (prev.z - here.z) * (prev.x + here.x);
+			nz += (prev.x - here.x) * (prev.y + here.y);
+		} else {
+			first = here;
+		}
+		started = true;
+		prev = here;
+	}
+	if (started) {
+		nx += (prev.y - first.y) * (prev.z + first.z);
+		ny += (prev.z - first.z) * (prev.x + first.x);
+		nz += (prev.x - first.x) * (prev.y + first.y);
+	}
+	return vec3_normalize(vec3(nx, ny, nz));
+}
+
+// Each face with its outward normal and its middle, worked out once, so a
+// face turned away from the eye is culled before its corners are moved.
+function mesh_faces(faces: V3[][]): Face[] {
+	const out: Face[] = [];
+	for (const pts of faces) {
+		const n: number = toNumber(pts.length);
+		let cx: number = 0;
+		let cy: number = 0;
+		let cz: number = 0;
+		for (const pt of pts) { cx += pt.x; cy += pt.y; cz += pt.z; }
+		let normal: V3 = newell_normal(pts);
+		if (normal.x * cx + normal.y * cy + normal.z * cz < 0) normal = vec3_scale(normal, -1);
+		out.push({ pts: pts, nx: normal.x, ny: normal.y, nz: normal.z, cx: cx / n, cy: cy / n, cz: cz / n });
+	}
+	return out;
+}
+
+// The four primitives' meshes. `MESHES[draw.shape]`, an item read of an
+// array of arrays, is refused, so each scene's `mesh_of` picks one by an
+// `if` chain.
+const MESH_CUBE: Face[] = mesh_faces(mesh_cube());
+const MESH_SPHERE: Face[] = mesh_faces(mesh_sphere(8, 4));
+const MESH_CYLINDER: Face[] = mesh_faces(mesh_cylinder(10, 1));
+const MESH_CONE: Face[] = mesh_faces(mesh_cylinder(8, 0));
+// kava/lib/view.kava: the camera and the painting, a face to a screen
+// polygon: the camera's frame, tone, the clip against the near plane, the
+// scratch buffers a frame reuses, and the painter's sort. It reads names
+// each scene declares after it (a function may read a name declared
+// later): `EXPOSURE` (tone) and `NEAR` (the clip).
+
+type Polygon = { pts: number[], r: number, g: number, b: number, a: number, add: i32, layer: i32, depth: number };
+type Cam = { eye: V3, forward: V3, right: V3, up: V3, width: number, height: number, focal: number };
+
+// ── The camera's frame ──
+
+// A world point in the camera's frame: x right, y up, z ahead.
+function camera_view(cam: Cam, p: V3): V3 {
+	const d: V3 = vec3_sub(p, cam.eye);
+	return vec3(vec3_dot(d, cam.right), vec3_dot(d, cam.up), vec3_dot(d, cam.forward));
+}
+
+// ── Tone ──
+
+// A linear channel to a 0..255 screen value: exposure, a soft shoulder, gamma.
+function tone(c: number): number {
+	const v: number = math_pow(1 - math_exp(-Math.max(0, c) * EXPOSURE), 1 / 2.2);
+	return Math.round(255 * v);
+}
+
+// ── Painting: a face to a screen polygon ──
+
+// emit_polygon's scratch: a polygon's points in the camera's frame, then
+// clipped, one coordinate a list, written by index each call. They are made
+// once, by the program's own run, below the heap's mark a page resets each
+// frame to (wasm/README.md), so a frame makes no records and no lists for
+// them. A polygon has at most CLIP_MOST points; the clip against one plane
+// keeps at most two for each. An index past them traps in wasm.
+const CLIP_MOST: i64 = 64;
+function scratch(n: i64): number[] {
+	const out: number[] = [];
+	for (let i: i64 = 0; i < n; i++) out.push(0);
+	return out;
+}
+const VIEW_X: number[] = scratch(CLIP_MOST);
+const VIEW_Y: number[] = scratch(CLIP_MOST);
+const VIEW_Z: number[] = scratch(CLIP_MOST);
+const CLIP_X: number[] = scratch(2 * CLIP_MOST);
+const CLIP_Y: number[] = scratch(2 * CLIP_MOST);
+const CLIP_Z: number[] = scratch(2 * CLIP_MOST);
+
+// Clips the `count` points in VIEW_ to z >= NEAR (Sutherland-Hodgman
+// against one plane) into CLIP_, giving how many it wrote. The edges
+// (i, i + 1 mod count) in order, the last closing on the first.
+function clip_near(count: i64): i64 {
+	let m: i64 = 0;
+	for (let i: i64 = 0; i < count; i++) {
+		const j: i64 = i + 1 < count ? i + 1 : 0;
+		const az: number = VIEW_Z[i];
+		const bz: number = VIEW_Z[j];
+		if (az >= NEAR) {
+			CLIP_X[m] = VIEW_X[i];
+			CLIP_Y[m] = VIEW_Y[i];
+			CLIP_Z[m] = az;
+			m++;
+		}
+		if ((az >= NEAR) !== (bz >= NEAR)) {
+			const s: number = (NEAR - az) / (bz - az);
+			CLIP_X[m] = VIEW_X[i] + (VIEW_X[j] - VIEW_X[i]) * s;
+			CLIP_Y[m] = VIEW_Y[i] + (VIEW_Y[j] - VIEW_Y[i]) * s;
+			CLIP_Z[m] = NEAR;
+			m++;
+		}
+	}
+	return m;
+}
+
+// A polygon of world points, painted `colour` (linear), into `out`;
+// dropped when it lies behind the eye or off the screen.
+function emit_polygon(cam: Cam, world: V3[], colour: Rgb, alpha: number, add: i32, layer: i32, out: Polygon[]): void {
+	let count: i64 = 0;
+	for (const w of world) {
+		view_point(cam, count, w.x, w.y, w.z);
+		count++;
+	}
+	emit_view(cam, count, colour, alpha, add, layer, out);
+}
+
+// The world point (x, y, z) in the camera's frame, written into VIEW_ at
+// `k`: camera_view without its records.
+function view_point(cam: Cam, k: i64, x: number, y: number, z: number): void {
+	const r: V3 = cam.right;
+	const u: V3 = cam.up;
+	const f: V3 = cam.forward;
+	const e: V3 = cam.eye;
+	const dx: number = x - e.x;
+	const dy: number = y - e.y;
+	const dz: number = z - e.z;
+	VIEW_X[k] = dx * r.x + dy * r.y + dz * r.z;
+	VIEW_Y[k] = dx * u.x + dy * u.y + dz * u.z;
+	VIEW_Z[k] = dx * f.x + dy * f.y + dz * f.z;
+}
+
+// emit_polygon of the `count` points already in VIEW_ (view_point's), so a
+// scene's hot loop can paint a face with no list of its points.
+function emit_view(cam: Cam, count: i64, colour: Rgb, alpha: number, add: i32, layer: i32, out: Polygon[]): void {
+	let depth: number = 0;
+	for (let k: i64 = 0; k < count; k++) depth += VIEW_Z[k];
+	const n: number = toNumber(count);
+	const clipped: i64 = clip_near(count);
+	if (clipped < 3) return;
+	const pts: number[] = [];
+	let off_left: boolean = true;
+	let off_right: boolean = true;
+	let off_top: boolean = true;
+	let off_bottom: boolean = true;
+	for (let c: i64 = 0; c < clipped; c++) {
+		const sx: number = cam.width / 2 + CLIP_X[c] * cam.focal / CLIP_Z[c];
+		const sy: number = cam.height / 2 - CLIP_Y[c] * cam.focal / CLIP_Z[c];
+		pts.push(sx);
+		pts.push(sy);
+		if (sx >= 0) off_left = false;
+		if (sx <= cam.width) off_right = false;
+		if (sy >= 0) off_top = false;
+		if (sy <= cam.height) off_bottom = false;
+	}
+	if (off_left || off_right || off_top || off_bottom) return;
+	out.push({ pts: pts, r: tone(colour.r), g: tone(colour.g), b: tone(colour.b), a: alpha, add: add, layer: layer, depth: depth / n });
+}
+
+// `rotated`'s point, written into TURNED (made once, as VIEW_ is), so a hot
+// loop turns a point with no record: the same sums, at `at`'s place.
+const TURNED: number[] = scratch(3);
+function rotate_to(x: number, y: number, z: number, q: Quat, atx: number, aty: number, atz: number): void {
+	const tx: number = 2 * (q.y * z - q.z * y);
+	const ty: number = 2 * (q.z * x - q.x * z);
+	const tz: number = 2 * (q.x * y - q.y * x);
+	TURNED[0] = atx + x + q.w * tx + (q.y * tz - q.z * ty);
+	TURNED[1] = aty + y + q.w * ty + (q.z * tx - q.x * tz);
+	TURNED[2] = atz + z + q.w * tz + (q.x * ty - q.y * tx);
+}
+
+// The point (x, y, z) turned by `q` and moved by `at`: Quat.rotate without
+// its records.
+function rotated(x: number, y: number, z: number, q: Quat, at: V3): V3 {
+	const tx: number = 2 * (q.y * z - q.z * y);
+	const ty: number = 2 * (q.z * x - q.x * z);
+	const tz: number = 2 * (q.x * y - q.y * x);
+	return vec3(
+		at.x + x + q.w * tx + (q.y * tz - q.z * ty),
+		at.y + y + q.w * ty + (q.z * tx - q.x * tz),
+		at.z + z + q.w * tz + (q.x * ty - q.y * tx));
+}
+
+// ── Painter's order ──
+
+// Whether polygon number `a` is painted before number `b`, by their keys:
+// lower layers first, within a layer the farther first, and of two the
+// same, the earlier.
+function painted_ahead(layers: i32[], depths: number[], a: i64, b: i64): boolean {
+	if (layers[a] !== layers[b]) return layers[a] < layers[b];
+	if (depths[a] !== depths[b]) return depths[a] > depths[b];
+	return a < b;
+}
+
+// One pass of the merge sort: each pair of runs of `width` in `order`
+// merged into `spare`, in one walk of the n places (a run's bounds move on
+// as the walk reaches them), so it is linear in n, as the static check can
+// see. The same steps, in the same order, as a loop over the pairs with a
+// loop over each pair's places inside.
+function merge_pass(layers: i32[], depths: number[], order: i64[], spare: i64[], width: i64, n: i64): void cost linear(n) {
+	let lo: i64 = 0;
+	let mid: i64 = width < n ? width : n;
+	let hi: i64 = 2 * width < n ? 2 * width : n;
+	let i: i64 = lo;
+	let j: i64 = mid;
+	for (let k: i64 = 0; k < n; k++) {
+		if (k === hi) {
+			lo = hi;
+			mid = lo + width < n ? lo + width : n;
+			hi = lo + 2 * width < n ? lo + 2 * width : n;
+			i = lo;
+			j = mid;
+		}
+		if (j >= hi || (i < mid && painted_ahead(layers, depths, order[i], order[j]))) {
+			spare[k] = order[i];
+			i++;
+		} else {
+			spare[k] = order[j];
+			j++;
+		}
+	}
+}
+
+// A pass at the first width over n polygons' keys, every layer the same
+// and the depths falling, so each merge takes from both runs.
+size merge_pass(n) {
+	const layers = [];
+	const depths = [];
+	const order = [];
+	const spare = [];
+	for (let i = 0; i < n; i++) {
+		layers.push(2);
+		depths.push((i * 7919) % n);
+		order.push(i);
+		spare.push(0);
+	}
+	return [layers, depths, order, spare, 1, n];
+}
+
+// The JS scenes sort by a bottom-up merge sort, which is stable, so the
+// order is the stable order of `painted_ahead`. A merge reads `from[i]`, an
+// item read of an array of records, which is refused; so the merge sort is
+// of the polygons' numbers, by their keys (layer and depth, scalars, read
+// by index), and each polygon is then written at its place by index.
+// O(n log n), as the JS scenes' sort; it was a count of each polygon's place,
+// O(n^2), and over half of a frame's time in wasm.
+function painter_sort(polys: Polygon[]): Polygon[] cost linearithmic(polys.length) {
+	const layers: i32[] = [];
+	const depths: number[] = [];
+	const order: i64[] = [];
+	const spare: i64[] = [];
+	let n: i64 = 0;
+	for (const p of polys) {
+		layers.push(p.layer);
+		depths.push(p.depth);
+		order.push(n);
+		spare.push(n);
+		n++;
+	}
+	// Runs of `width`, merged pairwise from `order` into `spare` and copied
+	// back, the width doubling: log n passes of n steps each.
+	for (let width: i64 = 1; width < n; width = width * 2) {
+		merge_pass(layers, depths, order, spare, width, n);
+		for (let k: i64 = 0; k < n; k++) order[k] = spare[k];
+	}
+	// Each polygon's place: the inverse of `order`.
+	const place: i64[] = [];
+	for (let k: i64 = 0; k < n; k++) place.push(0);
+	for (let k: i64 = 0; k < n; k++) place[order[k]] = k;
+	const out: Polygon[] = [];
+	for (const p of polys) out.push(p);
+	let at: i64 = 0;
+	for (const p of polys) {
+		out[place[at]] = p;
+		at++;
+	}
+	return out;
+}
+
+// n polygons in two layers, their depths a stride through 0..n-1, so the
+// sort has work to do.
+size painter_sort(n) {
+	const polys = [];
+	for (let i = 0; i < n; i++) polys.push({ pts: [], r: 0, g: 0, b: 0, a: 1, add: 0, layer: i % 2, depth: (i * 7919) % n });
+	return [polys];
+}
+// kava/lib/sky.kava: the sky behind a scene, in bands from above the
+// screen's top to the horizon. It reads names each scene declares after it
+// (a function may read a name declared later): `sky_colour_at`, the
+// scene's own gradient, and `LAYER_SKY`.
+
+// The sky as 24 bands, from above the screen's top to just past the
+// horizon straight ahead, each band the scene's `sky_colour_at` of its
+// share of the way down.
+function emit_sky(cam: Cam, out: Polygon[]): void {
+	const ahead: V3 = vec3_normalize(vec3(cam.forward.x, 0, cam.forward.z));
+	const far: V3 = camera_view(cam, vec3_add(cam.eye, vec3_scale(ahead, 1000)));
+	const horizon: number = cam.height / 2 - far.y * cam.focal / far.z;
+	const top: number = Math.min(-1, horizon - 700);
+	const count: number = 24;
+	for (let i: number = 0; i < count; i++) {
+		const y0: number = top + (horizon + 8 - top) * i / count;
+		const y1: number = top + (horizon + 8 - top) * (i + 1) / count;
+		const c: Rgb = sky_colour_at((i + 0.5) / count);
+		out.push({ pts: [0, y0, cam.width, y0, cam.width, y1 + 1, 0, y1 + 1], r: c.r, g: c.g, b: c.b, a: 1, add: 0, layer: LAYER_SKY, depth: -i });
+	}
+}
+// The corner kick's pure core (canvas/corner/corner.js), as typed
+// KavaScript. digest_main.kava's `main`, put after it by the checks,
+// computes `frame(t)` for the times
+// canvas/corner/digest.mjs takes and prints the same digest of each (the
+// polygon count and checksums of the coordinates, the colours and the
+// order); canvas/corner/kava_check.shale holds that, in checked and strip
+// modes, to what digest.mjs prints running corner.js under node. Its sin,
+// cos, tan, atan2, exp, pow and log are kava/lib/math.kava's, whose text the
+// check puts in front of this file's until kava has modules. The
+// primitives it shares with the campfire are the scene libraries in
+// kava/lib/ (vec, ease, hash, rig, mesh, view and sky), put after the math
+// and the font; each program's manifest (digest.program, page.program)
+// lists its files in order. This file keeps what is its own.
+//
+// Everything inside the canvas is here: `frame(t)`'s polygons, the
+// broadcast's graphics (GOAL, the score bug, the stinger's word, the
+// straps) among them, in kava/lib/font.kava's letters, which the check puts
+// after the math.
+//
+// Where the types made it differ from corner.js:
+// - The shapes are type aliases (V3, Quat, Rgb, Draw, Polygon, Cam, Face, ...).
+// - What a player does is a full record built by `kicks`, `heads_it`,
+//   `jumps`, `dives`, `marks` or `nothing`, not an object of the fields he
+//   uses; a path's keys are written as in corner.js and made one flat list.
+// - An item read of an array of arrays or records is refused, so the paths,
+//   the sky's keys, the kick's keys, the stinger's bands, the boxes and the
+//   fans' flags are flat lists of numbers read by index; the meshes are
+//   picked by an `if` chain, colours from a list by a walk, a player by his
+//   name, and the net's points worked out where each line needs them.
+// - The copies of campfire.js's code are canvas/campfire/campfire.kava's
+//   typed text (after wasm-page's d8240ec): faces as lists of points, and
+//   the painter's sort a merge sort of the polygons' numbers by their keys.
+// - A typed function is no value, so corner.js's closures (`hands_both`'s,
+//   `warp`, the stinger's `x_at`, `on_screen`'s `lin`, the hip and the
+//   shoulder) are functions of their own or written out side by side.
+// - The play is worked out once, `THE_PLAY`, and handed to what reads it;
+//   the story's derived times are its last fields.
+// - The broadcast's text is its UTF-16 code units, `i32[]`, built where
+//   corner.js builds a string (wasm reads no string's characters): numbers
+//   by `codes_digits`, the story's words by `spelled`, the fixed words as
+//   code lists; and `banner` and `overlay` are written into
+//   `emit_graphics`, which draws what they give in corner.js.
+
+// ═══ THE STORY OF THE PLAY: edit this part ═══
+//
+// Everything the play does is said here; every primitive is below it. The
+// pitch is in metres: x runs along the goal line (the goal's middle at 0,
+// the corner flag at x = 34), z runs out from the goal line into the
+// pitch, and the net is behind it, at negative z. A path is a list of
+// [seconds, x, z]: a player is at each place at its time and runs smoothly
+// between them. `team` is "home" (purple, attacking), "away" (red) or
+// "keeper". Times are seconds from the start of the loop. What a player
+// does beyond his path is said by a builder: `kicks(places)`,
+// `heads_it(skin, hair)`, `jumps(at)`, `dives()`, `marks(shadow, jumps_at,
+// grab)`, `nothing()`. The shapes it is written in are below the primitives.
+
+const NOWHERE: V3 = { x: 0, y: 0, z: 0 };
+
+function story(): Play {
+	return {
+		start: -7.2, // the taker walks the ball to the flag; the box jostles while he waits
+		loop: 9.6, // the story's last time; the live play is cut before it
+		kick_at: 1.2, // the taker's boot meets the ball at the flag
+		header_at: 2.55, // the scorer's forehead meets it; his jump is timed to this
+		goal_at: 2.9, // the ball is over the line, in the net: it snaps off his head
+		celebrate_at: 3.15,
+		disbelief: { freeze: 0.5, hands: 0.45 },
+		director: [shot(-7.2, "taker"), shot(-3.9, "box"), shot(-1.9, "taker_close"), shot(-0.75, "wide")],
+		straps: { corner: [-6.4, -4.0], goal_after: 0.5, goal_for: 3.2, number: 9, how: "header" },
+		flight_stretch: 2,
+		lineup: { at: 9.8, x: 21.2, z: 1.9, gap: 1.15, face: [0, -1], cut_before: 1.6,
+			order: ["screener", "far_runner", "decoy", "scorer", "taker", "edge_home"] },
+		announce: { pause: 1.6, grow: 3.6, hold: 1.4, fade: 0.6, breathe: 1.6, crowd: 2.8 },
+		jog_back: { speed: 2.3, toward: [0, 52.5], stagger: 0.15 },
+		bug: { home: "ROC", away: "CPP", before: [1, 1], clock: [91, 23], added: 7, score_after: 1.0 },
+		stinger: 1.1,
+		pen: { shot: "far_side", from: 0.9, who: "scorer", lost: "marker" },
+		speed_strap: { shot: "far_side", after: 0.05 },
+		replay: { from: 0.7, slow: 3, linger: 0.3, shots: ["far_side", "behind_net"], to: 0 },
+		ball: { spot: [33.55, 0.45], peak: 4.6, curl: 1.7, drag: 0.8 },
+		aim: [-2.7, 0.55, -0.3], // where in the goal the header goes
+		keeper_late: 0.1, // how long after the header the keeper dives
+		players: [
+			// The attack, in red.
+			who("taker", "home", [[-7.2, 27.6, 7.3], [-5.3, 33.29, 0.75], [-4.4, 33.29, 0.75], [-1.9, 37.3, 4.1], [-0.7, 37.3, 4.1], [0, 36.4, 2.8], [0.5, 35.8, 2.1], [1.2, 33.95, 0.55], [2.0, 32.8, 1.9], [4.5, 28.5, 4.2], [8.2, 24.5, 4.4]], kicks(-5.0)),
+			// The scorer, red hair and beard: the only man on the pitch with
+			// either, so he can be picked out; fair-skinned, of average height.
+			who("scorer", "home", [[-7.2, -0.4, 10.2], [-5.4, -1.2, 11.6], [-3.9, -0.7, 10.8], [-2.6, -1.6, 11.9], [-1.6, -1.9, 11.4], [-0.8, -2.8, 12.2], [0, -3.2, 12.6], [0.9, -4.6, 13.4], [1.55, -3.9, 12.1], [2.2, -1.5, 8.9], [2.55, -0.8, 8.1], [3.2, 2.5, 8.8], [4.4, 10, 9], [6.2, 18.5, 6.4], [8.6, 24, 3.6]],
+				heads_it(rgb(0.8, 0.58, 0.46), rgb(0.58, 0.15, 0.03))),
+			who("decoy", "home", [[-7.2, 2.4, 8.8], [-5.0, 1.6, 9.9], [-3.2, 0.9, 9.2], [-1.6, 1.2, 9.6], [-0.7, 1.9, 10.4], [0, 2.2, 10.2], [0.8, 3.0, 10.6], [1.35, 4.6, 7.6], [2.05, 5.4, 3.0], [2.7, 5.2, 2.2], [3.6, 7.5, 4.0], [5.2, 15, 5.4], [8.6, 23, 2.8]], jumps(1.98)),
+			who("far_runner", "home", [[-7.2, -4.4, 9.6], [-4.6, -5.2, 8.9], [-1.6, -5.6, 8.4], [-0.6, -6.2, 9.0], [0, -6.4, 9.2], [1.4, -6.8, 8.0], [2.35, -5.2, 4.2], [3.1, -4.2, 3.8], [4.8, 3, 6.4], [8.6, 21.5, 4.4]], nothing()),
+			who("screener", "home", [[-7.2, 2.0, 3.6], [-4.8, 1.5, 3.0], [-1.6, 1.1, 2.6], [-0.8, 0.7, 2.0], [0, 0.5, 1.7], [2.1, 0.7, 1.9], [3.3, 1.8, 3.2], [6, 13, 5.4], [8.4, 19, 4.6]], nothing()),
+			who("edge_home", "home", [[-7.2, 4.6, 18.4], [-3, 5.8, 17.6], [0, 6.4, 17.2], [1.6, 7.2, 15.6], [3, 8.4, 14.2], [6, 17, 8.4], [8.4, 21, 6]], nothing()),
+			// The defence, in blue. A shadow follows another player `lag`
+			// seconds behind, offset `side` metres (goal-side), from `from`
+			// to `to`; `slips` is how much later he is by the header.
+			who("marker", "away", [[0, -2.6, 11.7], [3.0, -0.6, 7.6], [4.6, -1.2, 9.4], [9.6, -2.4, 10.4]],
+				marks(shadow("scorer", 0.14, 0.45, 0.75, 0.55, 0, 2.9), 2.5, grab("scorer", -3.5, 1.45))),
+			who("decoy_marker", "away", [[0, 1.7, 9.4], [2.9, 4.6, 2.4], [4.5, 4.2, 4.6], [9.6, 3.0, 6.5]],
+				marks(shadow("decoy", 0.2, 0.1, -0.5, -0.7, 0, 2.9), 1.96, grab("decoy", -0.9, 1.15))),
+			who("post_man", "away", [[0, 3.95, 0.45], [9.6, 3.95, 0.5]], nothing()),
+			who("zonal_a", "away", [[-7.2, 1.9, 6.8], [-4.2, 1.6, 6.4], [-1.6, 1.3, 6.2], [-0.7, 0.8, 5.9], [0, 0.6, 5.6], [1.9, 0.9, 5.2], [2.6, 0.1, 5.8], [5, -1.2, 7.2], [9.6, -1.6, 7.6]], nothing()),
+			who("zonal_b", "away", [[-7.2, -2.4, 6.4], [-3.4, -2.9, 5.9], [0, -3.2, 5.6], [2.3, -2.8, 6.0], [3.2, -3.4, 6.4], [9.6, -4.4, 8.0]], nothing()),
+			who("edge_away", "away", [[-7.2, 3.0, 17.6], [-2.8, 2.2, 17.0], [0, 1.8, 16.8], [2, 0.8, 15.2], [9.6, -0.4, 14.6]], nothing()),
+			// The keeper, who dives (late) toward where the header goes.
+			who("keeper", "keeper", [[-7.2, 0.6, 1.4], [-4.6, -0.2, 1.2], [-1.6, -0.5, 1.1], [-0.6, 0.0, 0.9], [0, 0.2, 0.9], [1.3, 0.9, 0.8], [2.4, 0.3, 0.7], [9.6, 0.3, 0.7]], dives()),
+		],
+		// Shoves in the box: the first leans in, the second is knocked off balance.
+		pushes: [
+			push("marker", "scorer", -3.5), push("scorer", "marker", -3.0), push("decoy_marker", "decoy", -2.75),
+			push("keeper", "screener", -3.3), push("screener", "keeper", -2.5), push("zonal_a", "decoy", -2.2),
+			push("marker", "scorer", -1.25), push("scorer", "marker", -0.75), push("decoy_marker", "decoy", -1.05),
+			push("keeper", "screener", -0.95), push("screener", "keeper", -0.45), push("zonal_b", "far_runner", -0.55),
+			push("marker", "scorer", 0.4), push("marker", "scorer", 0.95), push("scorer", "marker", 1.35),
+			push("decoy_marker", "decoy", 0.6), push("screener", "keeper", 0.7), push("keeper", "screener", 1.1),
+			push("zonal_a", "screener", 1.6),
+		],
+		scorer: "", keeper: "", taker: "",
+		spot: NOWHERE, aim_at: NOWHERE, dive_at: 0, banner_at: 0, goal_off: 0, crowd_at: 0, cut_at: 0,
+		guess_contact: NOWHERE, chord: NOWHERE, contact: NOWHERE, hold: 0, live_length: 0, replay_length: 0, cycle: 0,
+	};
+}
+
+// ═══ The corner's own parts of the drawing (the scene libraries have the rest) ═══
+
+type Light = { sun: V3 };
+
+// Two primitives of the corner's own, after kava/lib/rig.kava's four: a six-sided
+// limb and a rounder head.
+const LIMB: i32 = 4;
+const HEAD_SHAPE: i32 = 5;
+
+// The layers, painted in this order; within a layer, far before near.
+const LAYER_SKY: i32 = 0;
+const LAYER_STAND: i32 = 1;
+const LAYER_CROWD: i32 = 2;
+const LAYER_GROUND: i32 = 3;
+const LAYER_LINES: i32 = 4;
+const LAYER_SHADOW: i32 = 5;
+const LAYER_SCENE: i32 = 6;
+const LAYER_FADE: i32 = 7;
+const LAYER_WIPE: i32 = 8;
+const LAYER_GRAPHICS: i32 = 9;
+
+// The near plane.
+const NEAR: number = 0.1;
+
+// The meshes by shape, kava/lib/mesh.kava's four and the corner's two.
+const MESH_LIMB: Face[] = mesh_faces(mesh_cylinder(6, 1));
+const MESH_HEAD: Face[] = mesh_faces(mesh_sphere(9, 5));
+function mesh_of(shape: i32): Face[] {
+	if (shape === CUBE) return MESH_CUBE;
+	if (shape === SPHERE) return MESH_SPHERE;
+	if (shape === CYLINDER) return MESH_CYLINDER;
+	if (shape === CONE) return MESH_CONE;
+	if (shape === LIMB) return MESH_LIMB;
+	return MESH_HEAD;
+}
+
+// A Draw's faces: the backs culled, the rest turned, lit and painted. A
+// normal goes through the scale's inverse, so a squashed sphere's faces
+// still face out.
+function emit_draw(cam: Cam, draw: Draw, light: Light, out: Polygon[]): void {
+	const faces: Face[] = mesh_of(draw.shape);
+	const s: V3 = draw.scale;
+	if (s.x === 0 || s.y === 0 || s.z === 0) return;
+	const q: Quat = draw.rot;
+	const at: V3 = draw.pos;
+	for (const face of faces) {
+		// Each point turned into view.kava's scratch, TURNED, and read out:
+		// the middle and the normal as scalars, the corners straight into the
+		// camera's frame, so a face culled or painted makes no point records.
+		rotate_to(face.cx * s.x, face.cy * s.y, face.cz * s.z, q, at.x, at.y, at.z);
+		const mx: number = TURNED[0];
+		const my: number = TURNED[1];
+		const mz: number = TURNED[2];
+		rotate_to(face.nx / s.x, face.ny / s.y, face.nz / s.z, q, 0, 0, 0);
+		const nx: number = TURNED[0];
+		const ny: number = TURNED[1];
+		const nz: number = TURNED[2];
+		const toward: number = (mx - cam.eye.x) * nx + (my - cam.eye.y) * ny + (mz - cam.eye.z) * nz;
+		if (toward >= 0) continue;
+		let count: i64 = 0;
+		for (const pt of face.pts) {
+			rotate_to(pt.x * s.x, pt.y * s.y, pt.z * s.z, q, at.x, at.y, at.z);
+			view_point(cam, count, TURNED[0], TURNED[1], TURNED[2]);
+			count++;
+		}
+		const n: V3 = vec3_normalize(vec3(nx, ny, nz));
+		emit_view(cam, count, shade(draw.tint, draw.glow, n, vec3(mx, my, mz), light, cam.eye), 1, 0, draw.layer, out);
+	}
+}
+
+// The afternoon sky's keys, zenith to horizon, three channels (0..255) a
+// key in one flat list: an item read of an array of arrays is refused.
+const SKY_KEYS: number[] = [52, 92, 160, 78, 118, 182, 112, 148, 198, 150, 176, 210, 182, 198, 214];
+const SKY_KEY_COUNT: i64 = 5;
+
+// The sky's colour (0..255) `down` of the way from the zenith to the
+// horizon.
+function sky_colour_at(down: number): Rgb {
+	const at: number = clamp01(down) * toNumber(SKY_KEY_COUNT - 1);
+	const i: i64 = toI64(Math.min(toNumber(SKY_KEY_COUNT - 2), Math.floor(at)));
+	const s: number = at - toNumber(i);
+	const a: i64 = 3 * i;
+	const b: i64 = 3 * (i + 1);
+	return rgb(
+		Math.round(SKY_KEYS[a] + (SKY_KEYS[b] - SKY_KEYS[a]) * s),
+		Math.round(SKY_KEYS[a + 1] + (SKY_KEYS[b + 1] - SKY_KEYS[a + 1]) * s),
+		Math.round(SKY_KEYS[a + 2] + (SKY_KEYS[b + 2] - SKY_KEYS[a + 2]) * s));
+}
+
+// ═══ Ours: the corner kick's own code ═══
+
+const EXPOSURE: number = 0.95;
+
+// An afternoon: a sky light from above and the sun low over the near
+// stand, behind the camera's right shoulder.
+const SUN_DIR: V3 = vec3_normalize(vec3(0.45, 0.8, -0.35));
+const SKY_LIGHT: Rgb = rgb(0.5, 0.55, 0.65);
+const SUNLIGHT: Rgb = rgb(1.25, 1.15, 0.95);
+const HAZE: Rgb = rgb(0.55, 0.62, 0.7);
+const LIGHT: Light = { sun: SUN_DIR };
+
+// The linear colour of a surface of `tint` facing `n` at `p`, plus `glow`:
+// emit_draw's light, for a sunny pitch. `glow` is black for every draw here.
+function shade(tint: Rgb, glow: Rgb, n: V3, p: V3, light: Light, eye: V3): Rgb {
+	const sky: number = 0.45 + 0.25 * n.y;
+	const sun: number = Math.max(0, vec3_dot(n, light.sun));
+	// The lit colour and the distance as scalars, so a call makes one record.
+	const cr: number = tint.r * (SKY_LIGHT.r * sky + SUNLIGHT.r * sun) + glow.r;
+	const cg: number = tint.g * (SKY_LIGHT.g * sky + SUNLIGHT.g * sun) + glow.g;
+	const cb: number = tint.b * (SKY_LIGHT.b * sky + SUNLIGHT.b * sun) + glow.b;
+	const dx: number = p.x - eye.x;
+	const dy: number = p.y - eye.y;
+	const dz: number = p.z - eye.z;
+	const haze: number = 1 - math_exp(-Math.sqrt(dx * dx + dy * dy + dz * dz) / 600);
+	return rgb(cr + (HAZE.r - cr) * haze, cg + (HAZE.g - cg) * haze, cb + (HAZE.b - cb) * haze);
+}
+
+// A fixed pseudo-random number from 0 to 1 for the integer `seed`.
+function hash01(seed: i32): number { return mix32(imul(seed + 1, SEED_GOLDEN)); }
+
+// ═══ The story's shapes ═══
+
+type Shadow = { who: string, lag: number, slips: number, side_x: number, side_z: number, from: number, to: number };
+type Grab = { who: string, from: number, to: number };
+type Does = {
+	kicks: boolean, places: number, has_places: boolean,
+	heads_it: boolean, has_looks: boolean, skin: Rgb, hair: Rgb,
+	jumps: number, has_jumps: boolean, dives: boolean,
+	shadowed: boolean, shadow: Shadow, grabbing: boolean, grabs: Grab,
+};
+type Player = { name: string, team: string, path: number[], does: Does, index: i32, jogs: boolean, jog_from: number, jog: number[], phases: number[] };
+type Push = { from: string, to: string, at: number };
+type Shot = { at: number, name: string };
+type Play = {
+	start: number, loop: number, kick_at: number, header_at: number, goal_at: number, celebrate_at: number,
+	disbelief: { freeze: number, hands: number },
+	director: Shot[],
+	straps: { corner: number[], goal_after: number, goal_for: number, number: number, how: string },
+	flight_stretch: number,
+	lineup: { at: number, x: number, z: number, gap: number, face: number[], cut_before: number, order: string[] },
+	announce: { pause: number, grow: number, hold: number, fade: number, breathe: number, crowd: number },
+	jog_back: { speed: number, toward: number[], stagger: number },
+	bug: { home: string, away: string, before: number[], clock: number[], added: number, score_after: number },
+	stinger: number,
+	pen: { shot: string, from: number, who: string, lost: string },
+	speed_strap: { shot: string, after: number },
+	replay: { from: number, slow: number, linger: number, shots: string[], to: number },
+	ball: { spot: number[], peak: number, curl: number, drag: number },
+	aim: number[],
+	keeper_late: number,
+	players: Player[],
+	pushes: Push[],
+	// Worked out by `play` from the above, not edited here.
+	scorer: string, keeper: string, taker: string,
+	spot: V3, aim_at: V3, dive_at: number, banner_at: number, goal_off: number, crowd_at: number, cut_at: number,
+	guess_contact: V3, chord: V3, contact: V3, hold: number, live_length: number, replay_length: number, cycle: number,
+};
+
+// A player: his path's [seconds, x, z] keys made one flat list, three
+// numbers a key (an item read of an array of arrays is refused).
+function who(name: string, team: string, path: number[][], does: Does): Player {
+	const flat: number[] = [];
+	for (const key of path) { flat.push(key[0]); flat.push(key[1]); flat.push(key[2]); }
+	return { name: name, team: team, path: flat, does: does, index: 0, jogs: false, jog_from: 0, jog: [], phases: [] };
+}
+function push(from: string, to: string, at: number): Push { return { from: from, to: to, at: at }; }
+function shot(at: number, name: string): Shot { return { at: at, name: name }; }
+function shadow(who: string, lag: number, slips: number, side_x: number, side_z: number, from: number, to: number): Shadow {
+	return { who: who, lag: lag, slips: slips, side_x: side_x, side_z: side_z, from: from, to: to };
+}
+function grab(who: string, from: number, to: number): Grab { return { who: who, from: from, to: to }; }
+
+// What a player does beyond his path: nothing, then each builder one thing.
+function nothing(): Does {
+	return {
+		kicks: false, places: 0, has_places: false,
+		heads_it: false, has_looks: false, skin: BLACK, hair: BLACK,
+		jumps: 0, has_jumps: false, dives: false,
+		shadowed: false, shadow: shadow("", 0, 0, 0, 0, 0, 0), grabbing: false, grabs: grab("", 0, 0),
+	};
+}
+function kicks(places: number): Does {
+	const d: Does = nothing();
+	d.kicks = true;
+	d.places = places;
+	d.has_places = true;
+	return d;
+}
+function heads_it(skin: Rgb, hair: Rgb): Does {
+	const d: Does = nothing();
+	d.heads_it = true;
+	d.has_looks = true;
+	d.skin = skin;
+	d.hair = hair;
+	return d;
+}
+function jumps(at: number): Does {
+	const d: Does = nothing();
+	d.jumps = at;
+	d.has_jumps = true;
+	return d;
+}
+function dives(): Does {
+	const d: Does = nothing();
+	d.dives = true;
+	return d;
+}
+function marks(s: Shadow, jumps_at: number, g: Grab): Does {
+	const d: Does = jumps(jumps_at);
+	d.shadowed = true;
+	d.shadow = s;
+	d.grabbing = true;
+	d.grabs = g;
+	return d;
+}
+
+// ═══ The play, read once ═══
+
+const GOAL_HALF: number = 3.66;
+const GOAL_HIGH: number = 2.44;
+const BALL_SIZE: number = 0.24;
+
+type Hands = { left: V3, right: V3 };
+type Reach = { on: boolean, at: V3, w: number };
+type Pose = {
+	pelvis: V3, stoop: number, roll: number, twist: number, tilt: number,
+	head: { yaw: number, pitch: number }, feet: Hands, hands: Hands,
+	reach: { left: Reach, right: Reach }, looks: number,
+};
+type State = { root: V3, facing: V3, turn: Quat, unturn: Quat, speed: number, vl: V3, al: V3, phase: number };
+type Timeline = { story: number, shot: string, replay: boolean, wall: number };
+
+const NOBODY: Player = who("", "", [], nothing());
+
+// The player of a name (the story names them by their names).
+function player_named(S: Play, name: string): Player {
+	for (const p of S.players) {
+		if (p.name === name) return p;
+	}
+	return NOBODY;
+}
+
+function play(): Play {
+	const s: Play = story();
+	stretched(s);
+	let i: i32 = 0;
+	for (const p of s.players) {
+		p.index = i;
+		i++;
+		if (p.does.heads_it) s.scorer = p.name;
+		if (p.does.dives) s.keeper = p.name;
+		if (p.does.kicks) s.taker = p.name;
+	}
+	s.spot = vec3(s.ball.spot[0], BALL_SIZE / 2, s.ball.spot[1]);
+	s.aim_at = vec3(s.aim[0], s.aim[1], s.aim[2]);
+	s.dive_at = s.header_at + s.keeper_late;
+	// The broadcast's clock: the live play from the start to the cut after
+	// GOAL, then each replay slowed, then round again. GOAL waits for the
+	// line-up and the pause after it.
+	s.banner_at = s.lineup.at + s.announce.pause;
+	s.goal_off = s.banner_at + s.announce.grow + s.announce.hold;
+	s.crowd_at = s.goal_off + s.announce.fade + s.announce.breathe;
+	s.cut_at = s.crowd_at + s.announce.crowd;
+	s.loop = Math.max(s.loop, s.cut_at + 0.1);
+	lined_up(s);
+	const guess: V3 = path_at(player_named(s, s.scorer).path, s.header_at);
+	s.guess_contact = vec3(guess.x, 2.45, guess.z);
+	s.chord = flat_dir(vec3_sub(s.guess_contact, s.spot), X_AXIS);
+	for (const p of s.players) p.phases = gait_table(s, p);
+	s.contact = header_contact(s);
+	s.hold = s.disbelief.freeze + s.disbelief.hands;
+	s.live_length = s.cut_at + s.hold - s.start;
+	s.replay.to = s.goal_at + 0.12;
+	s.replay_length = (s.replay.to + s.replay.linger - s.replay.from) * s.replay.slow;
+	s.cycle = s.live_length + s.replay_length * toNumber(s.replay.shots.length);
+	return s;
+}
+
+// The line-up and the jog back for each of the scorer's side: a last key
+// on his path, his place in the line at `lineup.at`, where he stands facing
+// the fans until GOAL (his own `jog_from`, a stagger after the man before
+// him); then a path of its own, `jog`, off toward the halfway line, still
+// going at the cut.
+function lined_up(s: Play): void {
+	const L: { at: number, x: number, z: number, gap: number, face: number[], cut_before: number, order: string[] } = s.lineup;
+	const J: { speed: number, toward: number[], stagger: number } = s.jog_back;
+	let i: number = 0;
+	for (const name of L.order) {
+		const p: Player = player_named(s, name);
+		const x: number = L.x + L.gap * i;
+		const z: number = L.z;
+		const dir: V3 = flat_dir(vec3(J.toward[0] - x, 0, J.toward[1] - z), Z_AXIS);
+		const go: number = s.banner_at + J.stagger * i;
+		const ramp: number = 0.5 * J.speed;
+		p.jog_from = go;
+		p.jogs = true;
+		p.path.push(L.at);
+		p.path.push(x);
+		p.path.push(z);
+		p.jog = [go, x, z];
+		for (let k: number = 1; k <= 17; k += 2) {
+			const run: number = ramp + J.speed * (k - 1);
+			p.jog.push(go + k);
+			p.jog.push(x + dir.x * run);
+			p.jog.push(z + dir.z * run);
+		}
+		i++;
+	}
+}
+
+// The players' clock at story time `b`: the story's own until the ball
+// goes in, then still for the disbelief beat, then behind it by the beat.
+function player_time(S: Play, b: number): number {
+	if (b <= S.goal_at) return b;
+	if (b < S.goal_at + S.hold) return S.goal_at;
+	return b - S.hold;
+}
+
+// Where the broadcast is at wall-clock `t`: the story's time and the shot
+// ("live", or a replay's camera), and how far into its shot it is.
+function timeline(S: Play, t: number): Timeline {
+	const w: number = cycle_time(t, S.cycle);
+	if (w < S.live_length) return { story: S.start + w, shot: "live", replay: false, wall: w };
+	const r: number = w - S.live_length;
+	const n: i64 = toI64(Math.min(toNumber(S.replay.shots.length - 1), Math.floor(r / S.replay_length)));
+	const into: number = r - toNumber(n) * S.replay_length;
+	return { story: S.replay.from + into / S.replay.slow, shot: S.replay.shots[n], replay: true, wall: w };
+}
+
+// How far through a stinger the broadcast is at `wall` seconds into its
+// cycle (0 to 1), or -1 when none is playing.
+function stinger_at(S: Play, wall: number): number {
+	for (let n: number = 0; n < toNumber(S.replay.shots.length); n++) {
+		const cut: number = S.live_length + n * S.replay_length;
+		const u: number = (wall - cut) / S.stinger + 0.5;
+		if (u >= 0 && u <= 1) return u;
+	}
+	return -1;
+}
+
+// The stinger: three slanted bands, red, gold and navy (three channels a
+// band, in one flat list), wipe in from the left one after another until
+// the navy covers the screen, then leave to the right, navy first, and a
+// ball spins in the middle while it is covered.
+const STING_BANDS: number[] = [196, 22, 30, 255, 198, 28, 12, 22, 50];
+// The navy band covers the whole screen from u 0.46 (its front past the
+// right edge) to 0.54 (its back in from the left).
+const STING_COVERED: number = 0.46;
+function sting_x(s: number, k: number, width: number): number { return -k + (width + 2 * k) * smootherstep(s); }
+function emit_stinger(u: number, width: number, height: number, out: Polygon[]): void {
+	const k: number = 0.45 * height;
+	for (let i: i64 = 0; i < 3; i++) {
+		const front: number = sting_x((u - 0.07 * toNumber(i)) / 0.32, k, width);
+		const back: number = sting_x((u - 0.54 - 0.07 * toNumber(3 - 1 - i)) / 0.32, k, width);
+		if (front - back < 0.5) continue;
+		out.push({ pts: [back + k / 2, 0, front + k / 2, 0, front - k / 2, height, back - k / 2, height],
+			r: STING_BANDS[3 * i], g: STING_BANDS[3 * i + 1], b: STING_BANDS[3 * i + 2], a: 1, add: 0, layer: LAYER_WIPE, depth: toNumber(10 - i) });
+	}
+	const show: number = eased_window(u, { from: 0.3, to: 0.7, fade_in: 0.08, fade_out: 0.08 });
+	if (show <= 0) return;
+	const cx: number = width / 2 - 0.16 * height;
+	const cy: number = height / 2;
+	const r: number = 0.09 * height * (0.6 + 0.4 * show);
+	const spin: number = 9 * u;
+	const disc: number[] = [];
+	const patch: number[] = [];
+	for (let j: number = 0; j < 16; j++) {
+		const a: number = spin + 2 * Math.PI * j / 16;
+		disc.push(cx + r * math_cos(a));
+		disc.push(cy + r * math_sin(a));
+	}
+	for (let m: number = 0; m < 5; m++) {
+		const b: number = spin + 2 * Math.PI * m / 5;
+		patch.push(cx + 0.42 * r * math_cos(b));
+		patch.push(cy + 0.42 * r * math_sin(b));
+	}
+	out.push({ pts: disc, r: 240, g: 240, b: 236, a: show, add: 0, layer: LAYER_WIPE, depth: 2 });
+	out.push({ pts: patch, r: 14, g: 14, b: 18, a: show, add: 0, layer: LAYER_WIPE, depth: 1 });
+}
+// ── The broadcast's graphics, drawn in the picture ──
+//
+// GOAL, the score bug (or the replay badge in its place), the stinger's
+// word and the strap, in kava/lib/font.kava's letters, on the top layer in
+// the order pushed: every polygon's depth is 0, and the painter's sort keeps
+// their order. The sizes are the DOM graphics' they replaced, in pixels of
+// the 960 by 540 picture.
+function gfx_box(x: number, y: number, w: number, h: number, r: number, g: number, b: number, a: number, out: Polygon[]): void {
+	out.push({ pts: [x, y, x + w, y, x + w, y + h, x, y + h], r: r, g: g, b: b, a: a, add: 0, layer: LAYER_GRAPHICS, depth: 0 });
+}
+function gfx_text(codes: i32[], x: number, y: number, size: number, slant: number, spacing: number, r: number, g: number, b: number, a: number, out: Polygon[]): void {
+	font_codes_draw(codes, x, y, { size: size, slant: slant, spacing: spacing, r: r, g: g, b: b, a: a, add: 0, layer: LAYER_GRAPHICS, depth: 0 }, out);
+}
+// A round dot, twelve-sided.
+function gfx_dot(cx: number, cy: number, radius: number, r: number, g: number, b: number, a: number, out: Polygon[]): void {
+	const pts: number[] = [];
+	for (let j: number = 0; j < 12; j++) {
+		const angle: number = 2 * Math.PI * j / 12;
+		pts.push(cx + radius * math_cos(angle));
+		pts.push(cy + radius * math_sin(angle));
+	}
+	out.push({ pts: pts, r: r, g: g, b: b, a: a, add: 0, layer: LAYER_GRAPHICS, depth: 0 });
+}
+
+// A whole number's digits onto `out`.
+function codes_digits(out: i32[], n: number): void {
+	if (n >= 10) codes_digits(out, Math.floor(n / 10));
+	out.push(toI32(48 + n % 10));
+}
+function codes_add(out: i32[], more: i32[]): void {
+	for (const c of more) out.push(c);
+}
+// The story's words as the broadcast prints them; any other is the
+// missing glyph's box, so it shows.
+function spelled(s: string): i32[] {
+	if (s === "ROC") return [82, 79, 67];
+	if (s === "CPP") return [67, 80, 80];
+	if (s === "header") return [72, 69, 65, 68, 69, 82];
+	if (s === "far_side") return [70, 65, 82, 32, 83, 73, 68, 69];
+	if (s === "behind_net") return [66, 69, 72, 73, 78, 68, 32, 84, 72, 69, 32, 71, 79, 65, 76];
+	return [0];
+}
+const REPLAY_CODES: i32[] = [82, 69, 80, 76, 65, 89];
+
+// The score bug: 5% from the top, 3.5% from the right, its parts 31 px tall
+// with letters 12 px high, each part at least `least` wide.
+const BUG_TOP: number = 27;
+const BUG_RIGHT: number = 926.4;
+const BUG_HIGH: number = 31;
+const BUG_CAP: number = 12;
+const BUG_PAD: number = 9.2;
+const BUG_SPACING: number = 0.06;
+function bug_width(codes: i32[], least: number): number { return Math.max(least, font_codes_width(codes, BUG_CAP, BUG_SPACING) + 2 * BUG_PAD); }
+// One part of the bug, its text centred in its box, scaled by `k` about
+// its middle (the score's flash).
+function bug_part(codes: i32[], x: number, w: number, k: number, br: number, bg: number, bb: number, tr: number, tg: number, tb: number, out: Polygon[]): void {
+	const cx: number = x + w / 2;
+	const cy: number = BUG_TOP + BUG_HIGH / 2;
+	gfx_box(cx - k * w / 2, cy - k * BUG_HIGH / 2, k * w, k * BUG_HIGH, br, bg, bb, 1, out);
+	const cap: number = k * BUG_CAP;
+	gfx_text(codes, cx - font_codes_width(codes, cap, BUG_SPACING) / 2, cy - cap / 2, cap, 0, BUG_SPACING, tr, tg, tb, 1, out);
+}
+// The replay badge, in the place of the teams and the score.
+const BADGE_GAP: number = 6.9;
+const BADGE_DOT: number = 9.2;
+const BADGE_SMALL: number = 8.3;
+function badge_width(name: i32[]): number {
+	return 2 * BUG_PAD + BADGE_DOT + BADGE_GAP + font_codes_width(REPLAY_CODES, BUG_CAP, BUG_SPACING) + BADGE_GAP + font_codes_width(name, BADGE_SMALL, BUG_SPACING);
+}
+function emit_badge(name: i32[], blink: boolean, x: number, out: Polygon[]): void {
+	gfx_box(x, BUG_TOP, badge_width(name), BUG_HIGH, 179, 18, 27, 1, out);
+	let at: number = x + BUG_PAD;
+	gfx_dot(at + BADGE_DOT / 2, BUG_TOP + BUG_HIGH / 2, BADGE_DOT / 2, 255, 255, 255, blink ? 1 : 0.25, out);
+	at += BADGE_DOT + BADGE_GAP;
+	gfx_text(REPLAY_CODES, at, BUG_TOP + (BUG_HIGH - BUG_CAP) / 2, BUG_CAP, 0, BUG_SPACING, 255, 255, 255, 1, out);
+	at += font_codes_width(REPLAY_CODES, BUG_CAP, BUG_SPACING) + BADGE_GAP;
+	gfx_text(name, at, BUG_TOP + (BUG_HIGH - BADGE_SMALL) / 2, BADGE_SMALL, 0, BUG_SPACING, 255, 255, 255, 0.85, out);
+}
+function emit_bug(clock: i32[], added: i32[], home: i32[], score: i32[], away: i32[], flash: number, replay: i32[], blink: boolean, out: Polygon[]): void {
+	const wc: number = bug_width(clock, 55.3);
+	const wa: number = bug_width(added, 0);
+	let wh: number = 0;
+	let ws: number = 0;
+	let ww: number = 0;
+	let wr: number = 0;
+	if (replay.length === 0) {
+		wh = bug_width(home, 40);
+		ws = bug_width(score, 40);
+		ww = bug_width(away, 40);
+	} else {
+		wr = badge_width(replay);
+	}
+	let x: number = BUG_RIGHT - (wc + wa + wh + ws + ww + wr);
+	gfx_box(x, BUG_TOP + 2, wc + wa + wh + ws + ww + wr, BUG_HIGH + 1, 0, 0, 0, 0.3, out);
+	bug_part(clock, x, wc, 1, 16, 22, 31, 242, 244, 246, out);
+	x += wc;
+	bug_part(added, x, wa, 1, 255, 210, 31, 16, 22, 31, out);
+	x += wa;
+	if (replay.length > 0) {
+		emit_badge(replay, blink, x, out);
+		return;
+	}
+	bug_part(home, x, wh, 1, 97, 43, 222, 255, 255, 255, out);
+	x += wh;
+	bug_part(away, x + ws, ww, 1, 179, 18, 27, 255, 255, 255, out);
+	// The score last, so its flash grows over its neighbours.
+	bug_part(score, x, ws, 1 + 0.12 * flash, 255, Math.round(242 - 32 * flash), Math.round(246 - 200 * flash), 16, 22, 31, out);
+}
+
+// GOAL: 3% from the left, its capitals 63 px high, italic gold with a
+// purple outline, a purple drop and a soft dark shadow.
+const GOAL_LS: number = 20;
+const GOAL_X: number = 28.8;
+const GOAL_Y: number = 40;
+const GOAL_CAP: number = 63;
+const GOAL_SLANT: number = 0.2;
+const GOAL_SPACING: number = 0.025;
+const GOAL_RING: number = 1.9;
+function emit_goal(codes: i32[], alpha: number, out: Polygon[]): void {
+	if (alpha <= 0 || codes.length === 0) return;
+	gfx_text(codes, GOAL_X, GOAL_Y + 7.7, GOAL_CAP, GOAL_SLANT, GOAL_SPACING, 0, 0, 0, 0.3 * alpha, out);
+	gfx_text(codes, GOAL_X, GOAL_Y + 3.8, GOAL_CAP, GOAL_SLANT, GOAL_SPACING, 46, 18, 112, alpha, out);
+	gfx_text(codes, GOAL_X - GOAL_RING, GOAL_Y, GOAL_CAP, GOAL_SLANT, GOAL_SPACING, 46, 18, 112, alpha, out);
+	gfx_text(codes, GOAL_X + GOAL_RING, GOAL_Y, GOAL_CAP, GOAL_SLANT, GOAL_SPACING, 46, 18, 112, alpha, out);
+	gfx_text(codes, GOAL_X, GOAL_Y - GOAL_RING, GOAL_CAP, GOAL_SLANT, GOAL_SPACING, 46, 18, 112, alpha, out);
+	gfx_text(codes, GOAL_X, GOAL_Y, GOAL_CAP, GOAL_SLANT, GOAL_SPACING, 255, 210, 31, alpha, out);
+}
+
+// The stinger's word.
+const STING_CAP: number = 57;
+const STING_SPACING: number = 0.076;
+function emit_sting_word(alpha: number, out: Polygon[]): void {
+	if (alpha <= 0) return;
+	const x: number = SCREEN_WIDTH / 2 - 0.04 * font_codes_width(REPLAY_CODES, STING_CAP, STING_SPACING);
+	const y: number = SCREEN_HEIGHT / 2 - STING_CAP / 2;
+	gfx_text(REPLAY_CODES, x, y + 2.9, STING_CAP, GOAL_SLANT, STING_SPACING, 179, 18, 27, alpha, out);
+	gfx_text(REPLAY_CODES, x, y, STING_CAP, GOAL_SLANT, STING_SPACING, 255, 255, 255, alpha, out);
+}
+
+// The strap.
+const STRAP_X: number = 48;
+const STRAP_Y: number = 438.6;
+const STRAP_HIGH: number = 42;
+const STRAP_CAP: number = 16;
+const STRAP_PAD: number = 15.5;
+const STRAP_SPACING: number = 0.07;
+function emit_strap(title: i32[], line: i32[], alpha: number, out: Polygon[]): void {
+	if (alpha <= 0) return;
+	const x: number = STRAP_X - 24 * (1 - alpha);
+	const wt: number = font_codes_width(title, STRAP_CAP, STRAP_SPACING) + 2 * STRAP_PAD;
+	const wl: number = font_codes_width(line, STRAP_CAP, STRAP_SPACING) + 2 * STRAP_PAD;
+	const ty: number = STRAP_Y + (STRAP_HIGH - STRAP_CAP) / 2;
+	gfx_box(x, STRAP_Y + 3, wt + wl, STRAP_HIGH, 0, 0, 0, 0.35 * alpha, out);
+	gfx_box(x, STRAP_Y, wt, STRAP_HIGH, 97, 43, 222, alpha, out);
+	gfx_text(title, x + STRAP_PAD, ty, STRAP_CAP, 0, STRAP_SPACING, 255, 255, 255, alpha, out);
+	gfx_box(x + wt, STRAP_Y, wl, STRAP_HIGH, 16, 22, 31, 0.92 * alpha, out);
+	gfx_text(line, x + wt + STRAP_PAD, ty, STRAP_CAP, 0, STRAP_SPACING, 242, 244, 246, alpha, out);
+}
+
+// The header's speed in km/h, at a real pace (corner.js's `header_speed`).
+function header_speed(S: Play): number {
+	const crossing: V3 = ball_at(S, S.goal_at);
+	const metres: number = vec3_length(vec3_sub(crossing, S.contact));
+	const seconds: number = (S.goal_at - S.header_at) / S.flight_stretch;
+	return Math.round(metres / seconds * 3.6);
+}
+// The match minute at story time `at`, as "90+N'".
+function codes_minute(S: Play, out: i32[], at: number): void {
+	const m: number = Math.floor((S.bug.clock[0] * 60 + S.bug.clock[1] + Math.floor(at - S.start)) / 60) + 1;
+	codes_add(out, [57, 48, 43]);
+	codes_digits(out, m - 90);
+	out.push(39);
+}
+
+// All of them at wall-clock `t`, in the DOM's order: GOAL, the bug, the
+// stinger's word, the strap; corner.js's `banner` and `overlay`, written in.
+function emit_graphics(S: Play, t: number, out: Polygon[]): void {
+	const tl: Timeline = timeline(S, t);
+	const pt: number = player_time(S, tl.story);
+	const since_banner: number = pt - S.banner_at;
+	if (!tl.replay && since_banner >= 0) {
+		const going: number = smoothstep((pt - S.goal_off) / S.announce.fade);
+		if (going < 1) {
+			const ls: number = 1 + Math.min(GOAL_LS - 1, Math.floor(since_banner / S.announce.grow * (GOAL_LS - 1)));
+			const goal: i32[] = [71, 79, 65];
+			for (let i: number = 0; i < ls; i++) goal.push(76);
+			if (since_banner >= S.announce.grow) goal.push(33);
+			emit_goal(goal, Math.min(1, since_banner / 0.1) * (1 - going), out);
+		}
+	}
+	const secs: number = S.bug.clock[0] * 60 + S.bug.clock[1] + Math.floor(tl.wall);
+	const ss: number = secs % 60;
+	const clock: i32[] = [];
+	codes_digits(clock, Math.floor(secs / 60));
+	clock.push(58);
+	if (ss < 10) clock.push(48);
+	codes_digits(clock, ss);
+	const added: i32[] = [43];
+	codes_digits(added, S.bug.added);
+	const since: number = tl.story - S.goal_at - S.bug.score_after;
+	const up: boolean = tl.replay || since >= 0;
+	const score: i32[] = [];
+	codes_digits(score, S.bug.before[0] + (up ? 1 : 0));
+	score.push(8211);
+	codes_digits(score, S.bug.before[1]);
+	const flash: number = tl.replay ? 0 : eased_window(since, { from: 0, to: 2.4, fade_in: 0.05, fade_out: 1.2 });
+	let replay: i32[] = [];
+	if (tl.replay) replay = spelled(tl.shot);
+	emit_bug(clock, added, spelled(S.bug.home), score, spelled(S.bug.away), flash, replay, tl.replay && tl.wall % 1 < 0.6, out);
+	const u: number = stinger_at(S, tl.wall);
+	emit_sting_word(u < 0 ? 0 : eased_window(u, { from: 0.34, to: 0.74, fade_in: 0.08, fade_out: 0.1 }), out);
+	// The lower-third: the corner as it is taken, the scorer once GOAL has
+	// gone, the header's speed in its replay.
+	let title: i32[] = [];
+	const line: i32[] = [];
+	let alpha: number = 0;
+	if (tl.replay && tl.shot === S.speed_strap.shot && tl.story >= S.header_at + S.speed_strap.after) {
+		alpha = eased_window(tl.story, { from: S.header_at + S.speed_strap.after, to: S.replay.to + S.replay.linger, fade_in: 0.08, fade_out: 0.06 });
+		title = [72, 69, 65, 68, 69, 82];
+		codes_digits(line, header_speed(S));
+		codes_add(line, [32, 75, 77, 47, 72]);
+	}
+	if (!tl.replay) {
+		const corner: number = eased_window(pt, { from: S.straps.corner[0], to: S.straps.corner[1], fade_in: 0.35, fade_out: 0.35 });
+		const goal_from: number = S.goal_off + S.announce.fade + S.straps.goal_after;
+		const scored: number = eased_window(pt, { from: goal_from, to: goal_from + S.straps.goal_for, fade_in: 0.35, fade_out: 0.35 });
+		if (scored > 0) {
+			title = [71, 79, 65, 76];
+			codes_add(line, spelled(S.bug.home));
+			codes_add(line, [32, 183, 32, 78, 79, 46, 32]);
+			codes_digits(line, S.straps.number);
+			codes_add(line, [32, 183, 32]);
+			codes_add(line, spelled(S.straps.how));
+			codes_add(line, [32, 183, 32]);
+			codes_minute(S, line, S.goal_at);
+			alpha = scored;
+		} else if (corner > 0) {
+			title = [67, 79, 82, 78, 69, 82];
+			codes_add(line, spelled(S.bug.home));
+			codes_add(line, [32, 183, 32]);
+			codes_minute(S, line, S.start);
+			alpha = corner;
+		}
+	}
+	emit_strap(title, line, alpha, out);
+}
+
+// The analyst's pen, drawn on the grass in the first replay: the scorer's
+// run since `pen.from` as a dashed yellow trail, a yellow ring under him,
+// a red ring under his marker and a dashed white line between them.
+const PEN_YELLOW: Rgb = rgb(1.0, 0.78, 0.04);
+const PEN_WHITE: Rgb = rgb(0.95, 0.95, 0.95);
+const PEN_RED: Rgb = rgb(1.0, 0.3, 0.25);
+function emit_pen(S: Play, cam: Cam, t: number, out: Polygon[]): void {
+	const P: { shot: string, from: number, who: string, lost: string } = S.pen;
+	const ink: number = smoothstep((t - P.from) / 0.3) * (1 - smoothstep((t - S.header_at - 0.15) / 0.35));
+	if (ink <= 0.004) return;
+	const who: Player = player_named(S, P.who);
+	const step: number = 0.06;
+	let last: V3 = player_pos(S, who, P.from);
+	let n: number = 0;
+	for (let s: number = P.from + step; s <= t; s += step) {
+		const at: V3 = player_pos(S, who, s);
+		if (n % 2 === 0) emit_line(cam, vec3(last.x, 0.03, last.z), vec3(at.x, 0.03, at.z), 4, PEN_YELLOW, 0.9 * ink, LAYER_SHADOW, out);
+		last = at;
+		n++;
+	}
+	const here: V3 = player_pos(S, who, t);
+	const marker: V3 = player_pos(S, player_named(S, P.lost), t);
+	pen_ring(cam, here, 0.75, PEN_YELLOW, ink, out);
+	pen_ring(cam, marker, 0.65, PEN_RED, ink, out);
+	const gap: V3 = vec3_sub(here, marker);
+	for (let g: number = 0; g < 8; g += 2) {
+		const a: V3 = vec3_add(marker, vec3_scale(gap, g / 8));
+		const b: V3 = vec3_add(marker, vec3_scale(gap, (g + 1) / 8));
+		emit_line(cam, vec3(a.x, 0.03, a.z), vec3(b.x, 0.03, b.z), 2.5, PEN_WHITE, 0.8 * ink, LAYER_SHADOW, out);
+	}
+}
+function pen_ring(cam: Cam, at: V3, radius: number, colour: Rgb, alpha: number, out: Polygon[]): void {
+	for (let k: number = 0; k < 20; k++) {
+		const a: number = 2 * Math.PI * k / 20;
+		const b: number = 2 * Math.PI * (k + 1) / 20;
+		emit_line(cam, vec3(at.x + radius * math_cos(a), 0.03, at.z + radius * math_sin(a)),
+			vec3(at.x + radius * math_cos(b), 0.03, at.z + radius * math_sin(b)), 3, colour, alpha, LAYER_SHADOW, out);
+	}
+}
+
+// A story time moved for the ball's slower flight: a time in the flight is
+// stretched, a time after it shifted.
+function warp(t: number, kick: number, goal: number, k: number): number {
+	if (t <= kick) return t;
+	if (t <= goal) return kick + (t - kick) * k;
+	return t + (goal - kick) * (k - 1);
+}
+
+// Every time in the story after the kick, moved for the ball's slower flight.
+function stretched(s: Play): void {
+	const kick: number = s.kick_at;
+	const goal: number = s.goal_at;
+	const k: number = s.flight_stretch;
+	for (const p of s.players) {
+		for (let j: i64 = 0; j < p.path.length; j += 3) p.path[j] = warp(p.path[j], kick, goal, k);
+		const d: Does = p.does;
+		if (d.shadowed) { d.shadow.from = warp(d.shadow.from, kick, goal, k); d.shadow.to = warp(d.shadow.to, kick, goal, k); }
+		if (d.grabbing) { d.grabs.from = warp(d.grabs.from, kick, goal, k); d.grabs.to = warp(d.grabs.to, kick, goal, k); }
+		if (d.has_jumps) d.jumps = warp(d.jumps, kick, goal, k);
+	}
+	for (const e of s.pushes) e.at = warp(e.at, kick, goal, k);
+	s.keeper_late = s.keeper_late * k;
+	s.header_at = warp(s.header_at, kick, goal, k);
+	s.celebrate_at = warp(s.celebrate_at, kick, goal, k);
+	s.lineup.at = warp(s.lineup.at, kick, goal, k);
+	s.loop = warp(s.loop, kick, goal, k);
+	s.goal_at = warp(goal, kick, goal, k);
+}
+
+// ── Paths: where a player is ──
+
+// The point on a path of [seconds, x, z] keys (flat, three numbers a key)
+// at `t`: a cubic Hermite through the keys, its slopes from the
+// neighbours, still at both ends.
+function path_at(keys: number[], t: number): V3 {
+	const n: i64 = divTrunc(keys.length, 3);
+	if (t <= keys[0]) return vec3(keys[1], 0, keys[2]);
+	if (t >= keys[3 * (n - 1)]) return vec3(keys[3 * (n - 1) + 1], 0, keys[3 * (n - 1) + 2]);
+	let i: i64 = 0;
+	while (keys[3 * (i + 1)] < t) i++;
+	const a: i64 = 3 * i;
+	const b: i64 = 3 * (i + 1);
+	const h: number = keys[b] - keys[a];
+	const u: number = (t - keys[a]) / h;
+	const ma: V3 = path_slope(keys, i);
+	const mb: V3 = path_slope(keys, i + 1);
+	const h00: number = 2 * u * u * u - 3 * u * u + 1;
+	const h10: number = u * u * u - 2 * u * u + u;
+	const h01: number = -2 * u * u * u + 3 * u * u;
+	const h11: number = u * u * u - u * u;
+	return vec3(h00 * keys[a + 1] + h10 * h * ma.x + h01 * keys[b + 1] + h11 * h * mb.x, 0,
+		h00 * keys[a + 2] + h10 * h * ma.z + h01 * keys[b + 2] + h11 * h * mb.z);
+}
+function path_slope(keys: number[], i: i64): V3 {
+	if (i === 0 || i === divTrunc(keys.length, 3) - 1) return vec3(0, 0, 0);
+	const a: i64 = 3 * (i - 1);
+	const b: i64 = 3 * (i + 1);
+	const dt: number = keys[b] - keys[a];
+	return vec3((keys[b + 1] - keys[a + 1]) / dt, 0, (keys[b + 2] - keys[a + 2]) / dt);
+}
+
+function flat_dir(v: V3, otherwise: V3): V3 {
+	const n: number = Math.sqrt(v.x * v.x + v.z * v.z);
+	if (n < 0.000001) return otherwise;
+	return vec3(v.x / n, 0, v.z / n);
+}
+
+const KICK_BALL_FROM_ROOT: V3 = vec3(-0.1, 0, 0.56);
+// A keeper's dive, from his push off to full stretch.
+const DIVE_TIME: number = 0.38;
+
+// Where a player stands at `t`, before anyone shoves him: his path, blended
+// into a shadow of another player, a taker's set-up at the ball, a dive.
+function player_base(S: Play, p: Player, t: number): V3 {
+	let at: V3 = p.jogs && t > p.jog[0] ? path_at(p.jog, t) : path_at(p.path, t);
+	if (p.does.shadowed) {
+		const sh: Shadow = p.does.shadow;
+		const w: number = (sh.from <= 0 ? 1 : smoothstep((t - sh.from) / 0.4)) * smoothstep((sh.to - t) / 0.5);
+		const lag: number = sh.lag + sh.slips * smoothstep((t - S.kick_at) / (S.header_at - S.kick_at));
+		const target: V3 = player_base(S, player_named(S, sh.who), t - lag);
+		at = vec3_lerp(at, vec3(target.x + sh.side_x, 0, target.z + sh.side_z), w);
+	}
+	if (p.does.kicks) {
+		const set_up: V3 = vec3_sub(vec3(S.spot.x, 0, S.spot.z), quat_rotate(KICK_BALL_FROM_ROOT, facing_turn(S.chord)));
+		at = vec3_lerp(at, set_up, eased_window(t, { from: S.kick_at - 0.6, to: S.kick_at + 0.12, fade_in: 0.45, fade_out: 0.3 }));
+	}
+	if (p.does.dives) {
+		const side: number = S.aim_at.x < at.x ? -1 : 1;
+		const d: number = smootherstep((t - S.dive_at) / DIVE_TIME);
+		at = vec3_add(at, vec3(side * 1.9 * d, 0, -0.25 * d));
+	}
+	return at;
+}
+
+// Where a player is at `t`: his base, staggered by the shoves he takes.
+function player_pos(S: Play, p: Player, t: number): V3 {
+	let at: V3 = player_base(S, p, t);
+	for (const e of S.pushes) {
+		if (e.to !== p.name) continue;
+		const since: number = t - e.at;
+		if (since < 0 || since > 1) continue;
+		const away: V3 = flat_dir(vec3_sub(at, player_base(S, player_named(S, e.from), t)), X_AXIS);
+		at = vec3_add(at, vec3_scale(away, 0.24 * eased_window(since, { from: 0, to: 0.45, fade_in: 0.12, fade_out: 0.4 })));
+	}
+	return at;
+}
+
+// ── The run: a stride clock, the feet set down on it ──
+
+const GAIT_STEP: number = 0.02;
+
+function gait_stride(speed: number): number { return 0.9 + 0.28 * speed; }
+function gait_table(S: Play, p: Player): number[] {
+	const out: number[] = [0];
+	let last: V3 = player_pos(S, p, S.start);
+	let phase: number = 0;
+	for (let k: number = 1; S.start + k * GAIT_STEP <= S.loop + GAIT_STEP; k++) {
+		const now: V3 = player_pos(S, p, S.start + k * GAIT_STEP);
+		const dist: number = Math.sqrt((now.x - last.x) * (now.x - last.x) + (now.z - last.z) * (now.z - last.z));
+		phase += dist / gait_stride(dist / GAIT_STEP);
+		out.push(phase);
+		last = now;
+	}
+	return out;
+}
+function gait_phase(S: Play, p: Player, t: number): number {
+	const at: number = Math.max(0, t - S.start) / GAIT_STEP;
+	const i: i64 = toI64(Math.min(toNumber(p.phases.length - 2), Math.floor(at)));
+	const s: number = at - toNumber(i);
+	return p.phases[i] + (p.phases[i + 1] - p.phases[i]) * s;
+}
+
+// One foot's ankle in the runner's frame.
+function gait_foot(side: number, phase: number, sigma: number, stride: number, dir: V3, speed: number): V3 {
+	const q: number = cycle_time(phase + (side === LEFT ? 0 : 0.5), 1);
+	const span: number = stride * sigma;
+	let along: number = 0;
+	let lift: number = 0;
+	if (q < sigma) along = span * (0.5 - q / sigma);
+	else {
+		const k: number = (q - sigma) / (1 - sigma);
+		along = span * (smoothstep(k) - 0.5) - 0.1 * clamp01(speed / 7) * math_sin(Math.PI * k);
+		lift = (0.07 + 0.035 * speed) * math_sin(Math.PI * k);
+	}
+	return vec3(0.1 * side + dir.x * along, 0.09 + lift, dir.z * along);
+}
+
+// ── A player's state: where, which way, how fast ──
+
+function player_state(S: Play, p: Player, t: number): State {
+	const root: V3 = player_pos(S, p, t);
+	const vel: V3 = vec3_scale(vec3_sub(player_pos(S, p, t + 0.04), player_pos(S, p, t - 0.04)), 1 / 0.08);
+	const acc: V3 = vec3_scale(vec3_add(vec3_sub(player_pos(S, p, t + 0.12), root), vec3_sub(player_pos(S, p, t - 0.12), root)), 1 / 0.0144);
+	const speed: number = vec3_length(vel);
+	const watch_at: number = p.does.dives ? Math.min(t, S.dive_at) : t;
+	const to_ball: V3 = flat_dir(vec3_sub(ball_guess(S, watch_at), root), Z_AXIS);
+	let runs: number = smoothstep((speed - 1.2) / 2.5);
+	if (p.team === "keeper") runs = 0;
+	if (p.team === "home" && t > S.celebrate_at) runs = smoothstep((speed - 0.3) / 1);
+	let facing: V3 = flat_dir(vec3_lerp(to_ball, flat_dir(vel, to_ball), runs), to_ball);
+	if (p.does.kicks) {
+		const kw: number = eased_window(t, { from: S.kick_at - 0.6, to: S.kick_at + 0.3, fade_in: 0.3, fade_out: 0.3 });
+		facing = flat_dir(vec3_lerp(facing, S.chord, kw), S.chord);
+	}
+	if (p.does.heads_it) {
+		const hw: number = eased_window(t, { from: S.header_at - 0.6, to: S.header_at + 0.25, fade_in: 0.3, fade_out: 0.3 });
+		const to_aim: V3 = flat_dir(vec3_sub(S.aim_at, root), Z_AXIS);
+		facing = flat_dir(vec3_lerp(facing, to_aim, hw), to_aim);
+	}
+	if (p.jogs) {
+		// In the line he faces the fans, from a little before he is in place
+		// until he jogs off.
+		const face: V3 = vec3(S.lineup.face[0], 0, S.lineup.face[1]);
+		const lw: number = eased_window(t, { from: S.lineup.at - 0.5, to: p.jog_from + 0.35, fade_in: 0.6, fade_out: 0.45 });
+		facing = flat_dir(vec3_lerp(facing, face, lw), face);
+	}
+	const turn: Quat = facing_turn(facing);
+	const unturn: Quat = quat_conjugate(turn);
+	return {
+		root: root, facing: facing, turn: turn, unturn: unturn, speed: speed,
+		vl: quat_rotate(vel, unturn), al: quat_rotate(acc, unturn), phase: gait_phase(S, p, t),
+	};
+}
+
+// A world point in a player's own frame.
+function in_frame(st: State, world: V3): V3 { return quat_rotate(vec3_sub(world, st.root), st.unturn); }
+
+// ── A player's pose: the run, then each thing the story makes him do ──
+
+// A jump's time in the air: 0.66 s is a take-off of 3.2 m/s, 0.53 m up.
+const JUMP_AIR: number = 0.66;
+// The kick's keys, [u, x, y, z] four numbers a key in one flat list.
+const KICK_KEYS: number[] = [0, -0.1, 0.09, -0.15, 0.35, -0.08, 0.45, -0.5, 0.615, -0.1, 0.12, 0.38, 0.9, -0.2, 0.62, 0.78, 1, -0.15, 0.3, 0.4];
+
+function keyed(keys: number[], u: number): V3 {
+	const count: i64 = divTrunc(keys.length, 4);
+	if (u <= keys[0]) return vec3(keys[1], keys[2], keys[3]);
+	for (let i: i64 = 0; i < count - 1; i++) {
+		const a: i64 = 4 * i;
+		const b: i64 = 4 * (i + 1);
+		if (u <= keys[b]) {
+			const s: number = smoothstep((u - keys[a]) / (keys[b] - keys[a]));
+			return vec3(keys[a + 1] + (keys[b + 1] - keys[a + 1]) * s, keys[a + 2] + (keys[b + 2] - keys[a + 2]) * s, keys[a + 3] + (keys[b + 3] - keys[a + 3]) * s);
+		}
+	}
+	const z: i64 = 4 * (count - 1);
+	return vec3(keys[z + 1], keys[z + 2], keys[z + 3]);
+}
+
+// Both hands at (side * x, y, z), mirrored: what corner.js's `hands_both`
+// gives of `function (side) { return vec3(side * x, y, z); }`.
+function hands_sym(x: number, y: number, z: number): Hands {
+	return { left: vec3(LEFT * x, y, z), right: vec3(RIGHT * x, y, z) };
+}
+function blend_hands(a: Hands, b: Hands, w: number): Hands { return { left: vec3_lerp(a.left, b.left, w), right: vec3_lerp(a.right, b.right, w) }; }
+const NO_REACH: Reach = { on: false, at: NOWHERE, w: 0 };
+
+// The pose in the player's frame, +z his front. `ball` is where the ball
+// is, for his eyes, when `sees`; `b` is the story's clock.
+function player_pose(S: Play, p: Player, t: number, st: State, sees: boolean, ball: V3, b: number): Pose {
+	const s: number = st.speed;
+	const run: number = smoothstep(s / 1.2);
+	const fast: number = clamp01(s / 7.5);
+	const dir: V3 = flat_dir(st.vl, Z_AXIS);
+	const sigma: number = 0.62 - 0.22 * fast;
+	const stride: number = gait_stride(s);
+	const swing: number = math_cos(2 * Math.PI * st.phase);
+	const amp: number = run * (0.06 + 0.24 * fast);
+	const pose: Pose = {
+		pelvis: vec3(0, 0.9 - 0.03 * run - (0.012 + 0.025 * fast) * run * math_cos(4 * Math.PI * (st.phase - sigma / 2)), 0),
+		stoop: 0.05 + 0.16 * fast + Math.max(-0.1, Math.min(0.12, 0.02 * st.al.z)),
+		roll: Math.max(-0.3, Math.min(0.3, -0.035 * st.al.x)),
+		twist: 0.2 * run * fast * swing,
+		tilt: 0,
+		head: { yaw: 0, pitch: 0 },
+		feet: { left: vec3(0, 0, 0), right: vec3(0, 0, 0) },
+		hands: {
+			left: vec3(LEFT * (0.22 + 0.03 * run), 0.08 + 0.2 * run * fast + 0.08 * Math.max(0, -swing) * run, 0.06 + amp * -swing),
+			right: vec3(RIGHT * (0.22 + 0.03 * run), 0.08 + 0.2 * run * fast + 0.08 * Math.max(0, swing) * run, 0.06 + amp * swing),
+		},
+		reach: { left: NO_REACH, right: NO_REACH },
+		looks: 1,
+	};
+	let stepping: number = run;
+	let idle_feet: Hands = { left: vec3(0.15, 0.09, 0.04), right: vec3(-0.15, 0.09, -0.04) };
+
+	// The keeper's ready crouch, and his dive.
+	if (p.team === "keeper") {
+		pose.pelvis = vec3_add(pose.pelvis, vec3(0, -0.08, 0));
+		pose.stoop += 0.22;
+		pose.hands = hands_sym(0.28, 0.25, 0.32);
+		idle_feet = { left: vec3(0.22, 0.09, 0.02), right: vec3(-0.22, 0.09, 0.02) };
+	}
+	if (p.does.dives) {
+		const tau: number = t - S.dive_at;
+		const d: number = smootherstep(tau / DIVE_TIME);
+		const toward: V3 = in_frame(st, vec3_add(st.root, vec3(S.aim_at.x < st.root.x ? -1 : 1, 0, 0)));
+		const sl: number = toward.x < 0 ? -1 : 1;
+		stepping *= 1 - d;
+		pose.tilt = -sl * 1.4 * d;
+		pose.pelvis = vec3(0, pose.pelvis.y + (0.26 - pose.pelvis.y) * d + (tau > 0 ? 0.45 * math_sin(Math.PI * clamp01(tau / (DIVE_TIME + 0.1))) : 0), 0);
+		pose.stoop = pose.stoop * (1 - d);
+		pose.hands = blend_hands(pose.hands, { left: vec3(sl * 0.1 + LEFT * 0.12, 0.98, 0.12), right: vec3(sl * 0.1 + RIGHT * 0.12, 0.98, 0.12) }, d);
+		idle_feet = {
+			left: vec3_lerp(idle_feet.left, vec3(0.12, pose.pelvis.y - 0.86, 0.05), d),
+			right: vec3_lerp(idle_feet.right, vec3(-0.12, pose.pelvis.y - 0.86, 0.05), d),
+		};
+	}
+
+	const gait: Hands = {
+		left: gait_foot(LEFT, st.phase, sigma, stride, dir, s),
+		right: gait_foot(RIGHT, st.phase, sigma, stride, dir, s),
+	};
+	pose.feet = { left: vec3_lerp(idle_feet.left, gait.left, stepping), right: vec3_lerp(idle_feet.right, gait.right, stepping) };
+
+	// The walk-up: the ball in both hands, then bent over to set it down.
+	if (p.does.has_places && sees) {
+		const hold: number = eased_window(t, { from: S.start - 1, to: p.does.places + 0.5, fade_in: 0.1, fade_out: 0.25 });
+		if (hold > 0) {
+			const on: V3 = in_frame(st, ball);
+			pose.reach.left = { on: true, at: vec3_add(on, vec3(0.13, 0, -0.04)), w: hold };
+			pose.reach.right = { on: true, at: vec3_add(on, vec3(-0.13, 0, -0.04)), w: hold };
+		}
+		pose.stoop += 0.55 * eased_window(t, { from: p.does.places - 0.15, to: p.does.places + 0.6, fade_in: 0.4, fade_out: 0.35 });
+	}
+
+	// The delivery: a plant, a backswing, the strike, the follow-through.
+	if (p.does.kicks) {
+		const kw: number = eased_window(t, { from: S.kick_at - 0.45, to: S.kick_at + 0.4, fade_in: 0.12, fade_out: 0.25 });
+		const u: number = (t - (S.kick_at - 0.4)) / 0.65;
+		pose.feet = {
+			left: vec3_lerp(pose.feet.left, vec3(0.22, 0.09, 0.15), kw),
+			right: vec3_lerp(pose.feet.right, keyed(KICK_KEYS, u), kw),
+		};
+		pose.hands = blend_hands(pose.hands, { left: vec3(0.5, 0.32, 0.15), right: vec3(-0.32, 0.15, -0.2) }, kw);
+		pose.stoop -= 0.14 * kw;
+		pose.roll -= 0.14 * kw;
+	}
+
+	// A jump: a crouch, the take-off, the tuck, the landing. The scorer's
+	// is timed so his head is at the top of it at the header.
+	const jumping: boolean = p.does.heads_it || p.does.has_jumps;
+	const takeoff: number = p.does.heads_it ? S.header_at - JUMP_AIR / 2 : p.does.jumps;
+	if (jumping) {
+		const tj: number = t - takeoff;
+		const crouch: number = eased_window(tj, { from: -0.24, to: 0, fade_in: 0.16, fade_out: 0.08 }) +
+			eased_window(tj, { from: JUMP_AIR, to: JUMP_AIR + 0.25, fade_in: 0.05, fade_out: 0.2 });
+		const aloft_now: boolean = tj > 0 && tj < JUMP_AIR;
+		const air: number = aloft_now ? 4.9 * JUMP_AIR * tj - 4.9 * tj * tj : 0;
+		const tuck: number = aloft_now ? math_sin(Math.PI * tj / JUMP_AIR) : 0;
+		const aloft: number = eased_window(tj, { from: 0, to: JUMP_AIR, fade_in: 0.05, fade_out: 0.05 });
+		const near: number = eased_window(tj, { from: -0.3, to: JUMP_AIR + 0.15, fade_in: 0.12, fade_out: 0.2 });
+		pose.pelvis = vec3_add(pose.pelvis, vec3(0, -0.17 * crouch + air, 0));
+		pose.stoop += 0.25 * crouch;
+		const landing: Hands = { left: vec3(0.14, 0.09, 0.1), right: vec3(-0.14, 0.09, -0.05) };
+		const flying: Hands = {
+			left: vec3(0.13, air + 0.12 + 0.2 * tuck, -0.04 - 0.14 * tuck),
+			right: vec3(-0.13, air + 0.1 + 0.14 * tuck, 0.04 - 0.08 * tuck),
+		};
+		pose.feet = blend_hands(blend_hands(pose.feet, landing, 0.8 * near), flying, aloft);
+		pose.hands = blend_hands(pose.hands, hands_sym(0.4, 0.5, 0.2), near);
+		if (p.does.heads_it) {
+			const arch: number = eased_window(t, { from: S.header_at - 0.3, to: S.header_at - 0.03, fade_in: 0.2, fade_out: 0.05 });
+			const snap: number = eased_window(t, { from: S.header_at - 0.03, to: S.header_at + 0.15, fade_in: 0.05, fade_out: 0.25 });
+			pose.stoop += -0.3 * arch + 0.38 * snap;
+			pose.head = { yaw: 0, pitch: -0.3 * arch + 0.3 * snap };
+			pose.looks = 1 - near;
+		}
+	}
+
+	// A shirt pulled: one hand on the other man's back, leaning on him.
+	if (p.does.grabbing) {
+		const g: Grab = p.does.grabs;
+		const gw: number = eased_window(t, { from: g.from, to: g.to, fade_in: 0.25, fade_out: 0.25 });
+		const held: V3 = in_frame(st, vec3_add(player_pos(S, player_named(S, g.who), t), vec3(0, 1.2, 0)));
+		const lean: V3 = flat_dir(held, Z_AXIS);
+		pose.reach.right = { on: true, at: vec3_sub(held, vec3_scale(lean, 0.14)), w: gw };
+		pose.stoop += 0.08 * gw * lean.z;
+		pose.roll -= 0.12 * gw * lean.x;
+	}
+
+	// The shoves: the pusher leans in, both hands on; the pushed one rocks
+	// away on a torso spring, arms out for balance.
+	for (const e of S.pushes) {
+		const since: number = t - e.at;
+		if (since < -0.3 || since > 1.4) continue;
+		if (e.from === p.name) {
+			const pw: number = eased_window(since, { from: -0.15, to: 0.2, fade_in: 0.12, fade_out: 0.25 });
+			const at: V3 = in_frame(st, vec3_add(player_pos(S, player_named(S, e.to), t), vec3(0, 1.15, 0)));
+			const into: V3 = flat_dir(at, Z_AXIS);
+			pose.stoop += 0.2 * pw * into.z;
+			pose.roll -= 0.22 * pw * into.x;
+			pose.reach.left = { on: true, at: vec3_add(at, vec3(0.12, 0, 0)), w: pw };
+			pose.reach.right = { on: true, at: vec3_add(at, vec3(-0.12, 0, 0)), w: pw };
+		}
+		if (e.to === p.name && since > 0) {
+			const knock: number = math_exp(-4 * since) * math_sin(9 * since);
+			const off: V3 = flat_dir(in_frame(st, vec3_add(st.root, vec3_sub(st.root, player_base(S, player_named(S, e.from), t)))), Z_AXIS);
+			pose.stoop += 0.28 * knock * off.z;
+			pose.roll -= 0.28 * knock * off.x;
+			const flail: number = 0.18 * Math.abs(knock);
+			pose.hands = { left: vec3_add(pose.hands.left, vec3(flail, flail, 0)), right: vec3_add(pose.hands.right, vec3(-flail, flail, 0)) };
+		}
+	}
+
+	// After the goal: the scorer's aeroplane, his team's fists up, the
+	// defence's hands on hips and heads down.
+	const after: number = smoothstep((t - S.celebrate_at) / 0.4);
+	if (p.team === "home" && after > 0) {
+		if (p.name === S.scorer) {
+			pose.hands = blend_hands(pose.hands, hands_sym(0.8, 0.42, -0.05), after);
+			pose.roll += 0.22 * after * math_sin(1.4 * (t - S.celebrate_at));
+			pose.head = { yaw: 0, pitch: -0.25 * after };
+			pose.looks = 1 - after;
+		} else {
+			const up: number = eased_window(t, { from: S.celebrate_at, to: S.celebrate_at + 3, fade_in: 0.3, fade_out: 0.6 });
+			const fists: Hands = {
+				left: vec3(LEFT * 0.2, 0.95 + 0.08 * math_sin(9 * t + p.index + LEFT), 0.12),
+				right: vec3(RIGHT * 0.2, 0.95 + 0.08 * math_sin(9 * t + p.index + RIGHT), 0.12),
+			};
+			pose.hands = blend_hands(pose.hands, fists, up);
+		}
+	}
+	const sad: number = smoothstep((t - S.goal_at - 0.5) / 0.8);
+	if (p.team === "away" && sad > 0) {
+		pose.hands = blend_hands(pose.hands, hands_sym(0.21, 0.04, 0.03), sad);
+		pose.stoop += 0.08 * sad;
+		pose.looks *= 1 - sad;
+		pose.head = { yaw: pose.head.yaw, pitch: pose.head.pitch + 0.45 * sad };
+	}
+
+	// The disbelief beat, on the story's clock `b`: hands up for the
+	// scorer's side, hands on heads for the others, the body frozen as it was.
+	const stun: number = eased_window(b, { from: S.goal_at + S.disbelief.freeze, to: S.goal_at + S.hold + 0.6, fade_in: 0.15, fade_out: 0.5 });
+	if (stun > 0) {
+		const stunned: Hands = p.team === "home" ? hands_sym(0.34, 1.0, 0.1) : hands_sym(0.15, 0.78, 0.04);
+		pose.hands = blend_hands(pose.hands, stunned, stun);
+	}
+
+	// The eyes on the ball, the head turned and tipped on the torso.
+	if (sees && pose.looks > 0) {
+		const seen: V3 = in_frame(st, ball);
+		const from: V3 = vec3(seen.x, seen.y - (pose.pelvis.y + 0.75), seen.z);
+		const yaw: number = Math.max(-1.2, Math.min(1.2, math_atan2(from.x, from.z)));
+		const pitch: number = Math.max(-0.9, Math.min(0.6, -math_atan2(from.y, Math.sqrt(from.x * from.x + from.z * from.z)) - pose.stoop));
+		pose.head = {
+			yaw: pose.head.yaw + (yaw - pose.head.yaw) * pose.looks,
+			pitch: pose.head.pitch + (pitch - pose.head.pitch) * pose.looks,
+		};
+	}
+	return pose;
+}
+
+// ── The players' rig: a skeleton at human proportions ──
+
+const HUMAN_NECK_TOP: V3 = vec3(0, 0.6, 0);
+const HUMAN_HEAD_MID: V3 = vec3(0, 0.12, 0.012);
+const HUMAN_ARM_BONE: number = 0.29;
+const HUMAN_LEG_BONE: number = 0.465;
+const QI: Quat = quat_identity();
+
+function human_torso_turn(pose: Pose): Quat {
+	return quat_mul(quat_mul(quat_from_axis_angle(Z_AXIS, pose.roll), quat_from_axis_angle(X_AXIS, pose.stoop)), quat_from_yaw(pose.twist));
+}
+function human_hips_turn(pose: Pose): Quat { return quat_mul(quat_from_axis_angle(Z_AXIS, pose.roll), quat_from_yaw(-0.4 * pose.twist)); }
+function human_head_turn(pose: Pose): Quat {
+	const look: Quat = quat_mul(quat_from_yaw(pose.head.yaw - pose.twist), quat_from_axis_angle(X_AXIS, pose.head.pitch));
+	return quat_mul(human_torso_turn(pose), look);
+}
+function human_on_torso(pose: Pose, local: V3): V3 { return vec3_add(pose.pelvis, quat_rotate(local, human_torso_turn(pose))); }
+function human_neck(pose: Pose): V3 { return human_on_torso(pose, HUMAN_NECK_TOP); }
+function human_head_mid(pose: Pose): V3 { return vec3_add(human_neck(pose), quat_rotate(HUMAN_HEAD_MID, human_head_turn(pose))); }
+function human_hand(pose: Pose, side: number): V3 {
+	const held: V3 = human_on_torso(pose, side === LEFT ? pose.hands.left : pose.hands.right);
+	const reach: Reach = side === LEFT ? pose.reach.left : pose.reach.right;
+	return reach.on ? vec3_lerp(held, reach.at, reach.w) : held;
+}
+
+// Turns draws by `q` about `pivot`: the keeper's whole body in his dive.
+function draws_turned_about(pivot: V3, q: Quat, draws: Draw[]): Draw[] {
+	const out: Draw[] = [];
+	for (const d of draws) {
+		out.push(draw_moved(d, vec3_add(pivot, quat_rotate(vec3_sub(d.pos, pivot), q)), d.scale, quat_mul(q, d.rot)));
+	}
+	return out;
+}
+function tilted(pose: Pose, local: V3): V3 {
+	if (pose.tilt === 0) return local;
+	return vec3_add(pose.pelvis, quat_rotate(vec3_sub(local, pose.pelvis), quat_from_axis_angle(Z_AXIS, pose.tilt)));
+}
+
+const BOOT: Rgb = rgb(0.03, 0.03, 0.03);
+// One channel shown as `v` (0..255) where a face is lit at 1: `tone`'s
+// curve undone.
+function untoned(v: number): number { return -math_log(1 - math_pow(v / 255, 2.2)) / EXPOSURE; }
+// A colour given as the hex it should show on the screen where a face is
+// lit at 1.
+function on_screen(hex: i32): Rgb {
+	return rgb(untoned((hex >> 16) & 255), untoned((hex >> 8) & 255), untoned(hex & 255));
+}
+// ROC, the scoring side, wear the Roc logo's purple: 0x612BDE, `logo_dark`
+// in roc-apps/canvas_apps/safari/BirdStills.roc. CPP wear red.
+const ROC_HEX: i32 = 0x612BDE;
+const ROC_LIGHT_HEX: i32 = 0x8257E5;
+const ROC_PURPLE: Rgb = on_screen(ROC_HEX);
+const ROC_LIGHT: Rgb = on_screen(ROC_LIGHT_HEX);
+const CPP_RED: Rgb = rgb(0.55, 0.03, 0.03);
+type Kit = { shirt: Rgb, shorts: Rgb, socks: Rgb, gloved: boolean, gloves: Rgb };
+const HOME_KIT: Kit = { shirt: ROC_PURPLE, shorts: rgb(0.8, 0.8, 0.78), socks: ROC_PURPLE, gloved: false, gloves: BLACK };
+const AWAY_KIT: Kit = { shirt: CPP_RED, shorts: rgb(0.03, 0.03, 0.04), socks: CPP_RED, gloved: false, gloves: BLACK };
+const KEEPER_KIT: Kit = { shirt: rgb(0.5, 0.68, 0.03), shorts: rgb(0.04, 0.04, 0.04), socks: rgb(0.5, 0.68, 0.03), gloved: true, gloves: rgb(0.85, 0.85, 0.85) };
+function kit_of(team: string): Kit {
+	if (team === "home") return HOME_KIT;
+	if (team === "away") return AWAY_KIT;
+	return KEEPER_KIT;
+}
+const SKINS: Rgb[] = [rgb(0.62, 0.42, 0.3), rgb(0.4, 0.25, 0.15), rgb(0.22, 0.13, 0.08), rgb(0.7, 0.5, 0.38), rgb(0.5, 0.33, 0.21)];
+
+// Colour `k` of a list: an item read of an array of records is refused, so
+// the list is walked.
+function colour_at(list: Rgb[], k: i64): Rgb {
+	let i: i64 = 0;
+	for (const c of list) {
+		if (i === k) return c;
+		i++;
+	}
+	return BLACK;
+}
+
+function human_arm(kit: Kit, skin: Rgb, from: V3, to: V3, side: number): Draw[] {
+	const limb: { joint: V3, end: V3 } = limb_bend(from, to, HUMAN_ARM_BONE, vec3(0.5 * side, -0.3, -1));
+	const elbow: V3 = limb.joint;
+	const wrist: V3 = limb.end;
+	const sleeve: V3 = vec3_lerp(from, elbow, 0.5);
+	const toward: V3 = vec3_normalize(vec3_sub(wrist, elbow));
+	const hand: Rgb = kit.gloved ? kit.gloves : skin;
+	return [
+		draw_piece(SPHERE, from, vec3(0.12, 0.12, 0.12), QI, kit.shirt),
+		draw_rod(LIMB, from, sleeve, 0.105, kit.shirt),
+		draw_rod(LIMB, sleeve, elbow, 0.075, skin),
+		draw_rod(LIMB, elbow, wrist, 0.065, skin),
+		draw_piece(CUBE, vec3_add(wrist, vec3_scale(toward, 0.05)), kit.gloved ? vec3(0.1, 0.13, 0.06) : vec3(0.06, 0.1, 0.04), quat_between(UP_AXIS, toward), hand),
+	];
+}
+function human_leg(kit: Kit, skin: Rgb, from: V3, to: V3, side: number): Draw[] {
+	const limb: { joint: V3, end: V3 } = limb_bend(from, to, HUMAN_LEG_BONE, vec3(0.1 * side, 0, 1));
+	const knee: V3 = limb.joint;
+	const ankle: V3 = limb.end;
+	const hem: V3 = vec3_lerp(from, knee, 0.4);
+	const sock: V3 = vec3_lerp(knee, ankle, 0.2);
+	const shin: V3 = vec3_normalize(vec3_sub(ankle, knee));
+	const toe: V3 = vec3_normalize(vec3_sub(Z_AXIS, vec3_scale(shin, vec3_dot(shin, Z_AXIS))));
+	return [
+		draw_rod(LIMB, from, hem, 0.17, kit.shorts),
+		draw_rod(LIMB, hem, knee, 0.125, skin),
+		draw_rod(LIMB, knee, sock, 0.095, skin),
+		draw_rod(LIMB, sock, ankle, 0.095, kit.socks),
+		draw_piece(SPHERE, vec3_add(ankle, vec3_add(vec3_scale(toe, 0.06), vec3_scale(shin, 0.03))), vec3(0.1, 0.09, 0.27), quat_between(Z_AXIS, toe), BOOT),
+	];
+}
+function human_hip(pose: Pose, hips: Quat, side: number): V3 { return vec3_add(pose.pelvis, quat_rotate(vec3(0.095 * side, -0.05, 0), hips)); }
+function human_shoulder(pose: Pose, side: number): V3 { return human_on_torso(pose, vec3(0.2 * side, 0.47, 0)); }
+
+// A player built in `pose`, in his own frame. With `haired`, a few faces
+// more on the head: a cap of `hair` over its top and back, and a beard.
+function human_parts(kit: Kit, skin: Rgb, pose: Pose, haired: boolean, hair: Rgb): Draw[] {
+	const head: Draw[] = [draw_piece(HEAD_SHAPE, HUMAN_HEAD_MID, vec3(0.2, 0.245, 0.225), QI, skin)];
+	if (haired) {
+		head.push(draw_piece(SPHERE, vec3_add(HUMAN_HEAD_MID, vec3(0, 0.06, -0.018)), vec3(0.218, 0.17, 0.238), QI, hair));
+		head.push(draw_piece(SPHERE, vec3_add(HUMAN_HEAD_MID, vec3(0, -0.072, 0.038)), vec3(0.172, 0.14, 0.17), QI, hair));
+	}
+	const torso: Quat = human_torso_turn(pose);
+	const hips: Quat = human_hips_turn(pose);
+	return join([
+		draws_placed(pose.pelvis, hips, [draw_piece(SPHERE, vec3(0, 0, 0), vec3(0.33, 0.24, 0.23), QI, kit.shorts)]),
+		draws_placed(pose.pelvis, torso, [
+			draw_piece(SPHERE, vec3(0, 0.17, 0), vec3(0.3, 0.24, 0.2), QI, kit.shirt),
+			draw_piece(SPHERE, vec3(0, 0.37, 0.005), vec3(0.4, 0.32, 0.25), QI, kit.shirt),
+			draw_piece(SPHERE, vec3(0, 0.48, -0.01), vec3(0.45, 0.13, 0.21), QI, kit.shirt),
+			draw_piece(LIMB, vec3(0, 0.575, 0), vec3(0.09, 0.1, 0.09), QI, skin),
+		]),
+		draws_placed(human_neck(pose), human_head_turn(pose), head),
+		human_arm(kit, skin, human_shoulder(pose, LEFT), human_hand(pose, LEFT), LEFT),
+		human_arm(kit, skin, human_shoulder(pose, RIGHT), human_hand(pose, RIGHT), RIGHT),
+		human_leg(kit, skin, human_hip(pose, hips, LEFT), pose.feet.left, LEFT),
+		human_leg(kit, skin, human_hip(pose, hips, RIGHT), pose.feet.right, RIGHT),
+	]);
+}
+
+function player_draws(p: Player, st: State, pose: Pose): Draw[] {
+	const skin: Rgb = p.does.has_looks ? p.does.skin : colour_at(SKINS, toI64(Math.floor(hash01(p.index + 40) * toNumber(SKINS.length))));
+	let draws: Draw[] = human_parts(kit_of(p.team), skin, pose, p.does.has_looks, p.does.hair);
+	if (pose.tilt !== 0) draws = draws_turned_about(pose.pelvis, quat_from_axis_angle(Z_AXIS, pose.tilt), draws);
+	return draws_placed(st.root, st.turn, draws);
+}
+
+// Where the ball meets the scorer's forehead: his head's middle at the
+// header, and a ball's width ahead of it along his gaze.
+function header_contact(S: Play): V3 {
+	const scorer: Player = player_named(S, S.scorer);
+	const st: State = player_state(S, scorer, S.header_at);
+	const pose: Pose = player_pose(S, scorer, S.header_at, st, false, NOWHERE, S.header_at);
+	const mid: V3 = tilted(pose, human_head_mid(pose));
+	const gaze: V3 = quat_rotate(Z_AXIS, human_head_turn(pose));
+	const local: V3 = vec3_add(mid, vec3_scale(gaze, 0.11 + BALL_SIZE / 2));
+	return vec3_add(st.root, quat_rotate(local, st.turn));
+}
+
+// ── The ball ──
+
+// Where the players think the ball is (for which way they face).
+function ball_guess(S: Play, t: number): V3 {
+	if (t <= S.kick_at) return S.spot;
+	if (t <= S.header_at) return vec3_lerp(S.spot, S.guess_contact, (t - S.kick_at) / (S.header_at - S.kick_at));
+	return vec3_lerp(S.guess_contact, S.aim_at, clamp01((t - S.header_at) / (S.goal_at - S.header_at)));
+}
+
+// Before the kick: carried in front of the taker at his chest, set down on
+// the arc at his `places` time, and there until he kicks it.
+function ball_walked_up(S: Play, t: number): V3 {
+	const taker: Player = player_named(S, S.taker);
+	const down: number = taker.does.places;
+	if (t >= down + 0.55) return S.spot;
+	const root: V3 = player_pos(S, taker, Math.min(t, down));
+	const ahead: V3 = flat_dir(vec3_sub(S.spot, root), X_AXIS);
+	const held: V3 = vec3(root.x + 0.4 * ahead.x, 1.02, root.z + 0.4 * ahead.z);
+	return vec3_lerp(held, S.spot, smoothstep((t - down) / 0.55));
+}
+
+// The ball: still at the corner arc, then the delivery, off the forehead
+// into the net, caught by it and dropping to the grass.
+function ball_at(S: Play, t: number): V3 {
+	if (t <= S.kick_at) return ball_walked_up(S, t);
+	const hit: V3 = S.contact;
+	if (t <= S.header_at) {
+		const u: number = (t - S.kick_at) / (S.header_at - S.kick_at);
+		const k: number = S.ball.drag;
+		const s: number = (1 - math_exp(-k * u)) / (1 - math_exp(-k));
+		const chord: V3 = vec3_sub(hit, S.spot);
+		const inward: V3 = flat_dir(vec3(-chord.z, 0, chord.x), Z_AXIS);
+		return vec3_add(vec3_add(S.spot, vec3_scale(chord, s)),
+			vec3_add(vec3_scale(inward, S.ball.curl * math_sin(Math.PI * s)), vec3(0, S.ball.peak * 4 * s * (1 - s), 0)));
+	}
+	if (t <= S.goal_at) {
+		const v: number = (t - S.header_at) / (S.goal_at - S.header_at);
+		return vec3_add(vec3_lerp(hit, S.aim_at, v), vec3(0, -0.12 * 4 * v * (1 - v), 0));
+	}
+	const tau: number = t - S.goal_at;
+	const on: V3 = flat_dir(vec3_sub(S.aim_at, hit), vec3(0, 0, -1));
+	const travel: number = 1.3 * (1 - math_exp(-7 * tau));
+	const fall: number = (S.aim_at.y - hit.y) / (S.goal_at - S.header_at);
+	const y: number = Math.max(BALL_SIZE / 2, S.aim_at.y + fall * 0.14 * (1 - math_exp(-7 * tau)) - 4.9 * tau * tau);
+	const at: V3 = vec3_add(S.aim_at, vec3_scale(on, travel));
+	return vec3(at.x, y, Math.max(-1.85, at.z));
+}
+
+// ── The cameras ──
+
+// A camera at `eye` looking at `aim`, its vertical field `fov` radians.
+function look(eye: V3, aim: V3, fov: number, width: number, height: number): Cam {
+	const forward: V3 = vec3_normalize(vec3_sub(aim, eye));
+	const right: V3 = vec3_normalize(vec3_cross(forward, UP_AXIS));
+	const up: V3 = vec3_cross(right, forward);
+	return { eye: eye, forward: forward, right: right, up: up, width: width, height: height, focal: 0.5 * height / math_tan(fov / 2) };
+}
+
+const LIVE_EYE: V3 = vec3(44, 4.2, -1.6);
+const TIGHT_AIM: V3 = vec3(-0.5, 1.1, 7.5);
+const TIGHT_FIELD: number = 0.13;
+const WIDE_AIM: V3 = vec3(17, 0.2, 5.2);
+const WIDE_FIELD: number = 0.66;
+const FOLLOW_TIGHT: number = 0.15;
+
+function camera_at(S: Play, t: number, width: number, height: number): Cam {
+	if (t >= S.crowd_at) return crowd_camera_at(S, t, width, height);
+	let shot_at: number = 0;
+	let shot_name: string = "";
+	let first: boolean = true;
+	for (const d of S.director) {
+		if (first || t >= d.at) {
+			shot_at = d.at;
+			shot_name = d.name;
+		}
+		first = false;
+	}
+	const into: number = t - shot_at;
+	const taker: Player = player_named(S, S.taker);
+	if (shot_name === "taker") {
+		const him: V3 = player_pos(S, taker, t - 0.25);
+		return look(vec3(42.5, 2.0, -3.2), vec3(him.x, 0.95, him.z), 0.3 - 0.06 * smoothstep(into / 3), width, height);
+	}
+	if (shot_name === "box") {
+		return look(LIVE_EYE, vec3_add(TIGHT_AIM, vec3(0.9 - 0.9 * smoothstep(into / 2.2), 0, 0)), TIGHT_FIELD, width, height);
+	}
+	if (shot_name === "taker_close") {
+		const at: V3 = player_pos(S, taker, t);
+		return look(vec3(at.x + 3.4, 2.0, at.z + 0.45 - 0.15 * into), vec3(at.x - 9, 1.1, at.z + 0.9), 0.36, width, height);
+	}
+	const out: number = smootherstep(into / 1.1);
+	let aim: V3 = vec3_lerp(vec3(29, 0.6, 3.6), WIDE_AIM, out);
+	let fov: number = 0.46 + (WIDE_FIELD - 0.46) * out;
+	if (t > S.kick_at) {
+		let chase: V3 = vec3(0, 0, 0);
+		for (let k: number = 0; k < 5; k++) chase = vec3_add(chase, vec3_scale(ball_at(S, Math.min(t, S.goal_at + 0.3) - 0.07 * k), 0.2));
+		const flight: number = clamp01((t - S.kick_at) / (S.header_at - S.kick_at));
+		const zoom: number = smootherstep(flight);
+		const mouth: V3 = vec3_lerp(S.contact, S.aim_at, 0.45);
+		let target: V3 = vec3_lerp(chase, mouth, 0.45 * zoom);
+		target = vec3(target.x, 0.5 * target.y + 0.45, target.z);
+		const follow: number = smoothstep((t - S.kick_at) / 0.35);
+		aim = vec3_lerp(aim, target, follow);
+		fov = fov + (FOLLOW_TIGHT - fov) * zoom * follow;
+	}
+	let eye: V3 = LIVE_EYE;
+	const party: number = smootherstep((t - S.celebrate_at) / 1.8);
+	if (party > 0) {
+		const scorer: V3 = player_pos(S, player_named(S, S.scorer), t - 0.3);
+		const at: V3 = vec3(scorer.x, 1, scorer.z);
+		aim = vec3_lerp(aim, at, party);
+		eye = vec3_lerp(eye, vec3_add(at, vec3(14, 5, -4)), 0.6 * party);
+		fov = fov + (0.45 - fov) * party;
+	}
+	if (t >= S.lineup.at - S.lineup.cut_before) return front_camera_at(S, t, width, height);
+	return look(eye, aim, fov, width, height);
+}
+
+function crowd_camera_at(S: Play, t: number, width: number, height: number): Cam {
+	const into: number = t - S.crowd_at;
+	const drift: number = smoothstep(into / S.announce.crowd);
+	return look(vec3(34 - 3 * drift, 5.5, 26), vec3(12 - 3 * drift, 2.6, 0), 0.6, width, height);
+}
+
+function front_camera_at(S: Play, t: number, width: number, height: number): Cam {
+	const L: { at: number, x: number, z: number, gap: number, face: number[], cut_before: number, order: string[] } = S.lineup;
+	const middle: number = L.x + L.gap * toNumber(L.order.length - 1) / 2;
+	const settle: number = smootherstep((t - (L.at - L.cut_before)) / (L.cut_before + 0.6));
+	let eye: V3 = vec3(middle + 7.6 - 0.8 * settle, 2.4, -3.9 + 0.3 * settle);
+	let aim: V3 = vec3(middle - 0.6, 1.0, L.z + 1.2);
+	const away: number = smootherstep((t - S.banner_at) / 3.5);
+	if (away > 0) {
+		const lead: V3 = player_pos(S, player_named(S, S.scorer), t);
+		aim = vec3_lerp(aim, vec3(lead.x - 2, 0.9, lead.z), away);
+		eye = vec3_add(eye, vec3(0, 2.4 * away, 0));
+	}
+	return look(eye, aim, 0.56 + 0.04 * away, width, height);
+}
+
+const FAR_EYE: V3 = vec3(-25, 12, 13);
+const FAR_AIM: V3 = vec3(8, -1.2, 4.5);
+function far_side_camera_at(S: Play, t: number, width: number, height: number): Cam {
+	const u: number = smoothstep((t - S.replay.from) / (S.replay.to - S.replay.from));
+	const aim: V3 = vec3_lerp(FAR_AIM, vec3(1, 0.6, 6), u);
+	return look(vec3_add(FAR_EYE, vec3(0, -1.2 * u, -1.5 * u)), aim, 0.62, width, height);
+}
+
+const NET_EYE: V3 = vec3(-2.6, 2.1, -5.8);
+function behind_net_camera_at(S: Play, t: number, width: number, height: number): Cam {
+	const u: number = smoothstep((t - S.replay.from) / (S.replay.to - S.replay.from));
+	const eye: V3 = vec3_add(NET_EYE, vec3(2.2 * u, 0.3 * u, 0));
+	const aim: V3 = vec3_lerp(S.contact, ball_at(S, t), 0.4 * smoothstep((t - S.kick_at) / 0.6));
+	return look(eye, vec3(aim.x, 0.6 * aim.y + 0.5, aim.z), 0.5, width, height);
+}
+
+// ── The pitch: stripes, lines, the goal and its net, the flag, the boards ──
+
+const GRASS_A: Rgb = rgb(0.07, 0.2, 0.045);
+const GRASS_B: Rgb = rgb(0.09, 0.24, 0.055);
+const RUN_OFF: Rgb = rgb(0.065, 0.17, 0.045);
+const CHALK: Rgb = rgb(0.75, 0.75, 0.72);
+
+function flat_quad(cam: Cam, x0: number, z0: number, x1: number, z1: number, y: number, tint: Rgb, layer: i32, out: Polygon[]): void {
+	const world: V3[] = [vec3(x0, y, z0), vec3(x1, y, z0), vec3(x1, y, z1), vec3(x0, y, z1)];
+	emit_polygon(cam, world, shade(tint, BLACK, UP_AXIS, vec3((x0 + x1) / 2, y, (z0 + z1) / 2), LIGHT, cam.eye), 1, 0, layer, out);
+}
+
+// The grass: mown stripes across the pitch, a duller run-off round it.
+function pitch_ground(cam: Cam, out: Polygon[]): void {
+	const xs: number[] = [-40, -34, -17, 0, 17, 34, 60, 300];
+	const zs: number[] = [-7, 0];
+	for (let z: number = 5.5; z < 61; z += 5.5) zs.push(z);
+	zs.push(110);
+	zs.push(300);
+	// Behind the goal line past the end stand, where the camera looks down.
+	flat_quad(cam, 28, -300, 300, -7, 0, RUN_OFF, LAYER_GROUND, out);
+	for (let i: i64 = 0; i < xs.length - 1; i++) {
+		for (let j: i64 = 0; j < zs.length - 1; j++) {
+			const inside: boolean = xs[i] >= -34 && xs[i + 1] <= 34 && zs[j] >= 0;
+			const tint: Rgb = inside ? (j % 2 === 0 ? GRASS_A : GRASS_B) : RUN_OFF;
+			flat_quad(cam, xs[i], zs[j], xs[i + 1], zs[j + 1], 0, tint, LAYER_GROUND, out);
+		}
+	}
+}
+
+function chalk_line(cam: Cam, ax: number, az: number, bx: number, bz: number, out: Polygon[]): void {
+	const dx: number = bx - ax;
+	const dz: number = bz - az;
+	const n: number = Math.sqrt(dx * dx + dz * dz);
+	const px: number = -dz / n * 0.06;
+	const pz: number = dx / n * 0.06;
+	const world: V3[] = [vec3(ax + px, 0.01, az + pz), vec3(bx + px, 0.01, bz + pz), vec3(bx - px, 0.01, bz - pz), vec3(ax - px, 0.01, az - pz)];
+	emit_polygon(cam, world, shade(CHALK, BLACK, UP_AXIS, vec3(ax, 0, az), LIGHT, cam.eye), 1, 0, LAYER_LINES, out);
+}
+function chalk_arc(cam: Cam, cx: number, cz: number, r: number, from: number, to: number, pieces: number, out: Polygon[]): void {
+	for (let i: number = 0; i < pieces; i++) {
+		const a: number = from + (to - from) * i / pieces;
+		const b: number = from + (to - from) * (i + 1) / pieces;
+		chalk_line(cam, cx + r * math_cos(a), cz + r * math_sin(a), cx + r * math_cos(b), cz + r * math_sin(b), out);
+	}
+}
+
+// The penalty area's and the six-yard box's half-widths and depths, two
+// numbers a box in one flat list.
+const BOXES: number[] = [20.16, 16.5, 9.16, 5.5];
+function pitch_lines(cam: Cam, out: Polygon[]): void {
+	chalk_line(cam, -34, 0, 34, 0, out);
+	chalk_line(cam, 34, 0, 34, 60, out);
+	chalk_line(cam, -34, 0, -34, 60, out);
+	for (let i: i64 = 0; i < BOXES.length; i += 2) {
+		const w: number = BOXES[i];
+		const d: number = BOXES[i + 1];
+		chalk_line(cam, -w, 0, -w, d, out);
+		chalk_line(cam, -w, d, w, d, out);
+		chalk_line(cam, w, d, w, 0, out);
+	}
+	flat_quad(cam, -0.13, 10.87, 0.13, 11.13, 0.01, CHALK, LAYER_LINES, out);
+	chalk_arc(cam, 0, 11, 9.15, 0.6435, 3.1416 - 0.6435, 10, out);
+	chalk_arc(cam, 34, 0, 1, Math.PI / 2, Math.PI, 5, out);
+}
+
+const POST_WHITE: Rgb = rgb(0.85, 0.85, 0.85);
+const NET_GREY: Rgb = rgb(0.45, 0.45, 0.45);
+const BOARD_COLOURS: Rgb[] = [rgb(0.7, 0.55, 0.03), rgb(0.03, 0.12, 0.35), rgb(0.6, 0.05, 0.05), rgb(0.8, 0.8, 0.8), rgb(0.05, 0.35, 0.15)];
+
+// The things that never move: the goal's frame, the flag's pole, the boards.
+function still_draws(): Draw[] {
+	const out: Draw[] = [];
+	for (let side: number = -1; side <= 1; side += 2) {
+		const x: number = side * GOAL_HALF;
+		out.push(draw_rod(CYLINDER, vec3(x, 0, 0), vec3(x, GOAL_HIGH + 0.06, 0), 0.12, POST_WHITE));
+		out.push(draw_rod(LIMB, vec3(x, GOAL_HIGH, -0.05), vec3(x, 2.25, -1.0), 0.04, NET_GREY));
+		out.push(draw_rod(LIMB, vec3(x, 2.25, -1.0), vec3(x, 0, -2.0), 0.04, NET_GREY));
+	}
+	out.push(draw_rod(CYLINDER, vec3(-GOAL_HALF - 0.06, GOAL_HIGH, 0), vec3(GOAL_HALF + 0.06, GOAL_HIGH, 0), 0.12, POST_WHITE));
+	out.push(draw_rod(LIMB, vec3(-GOAL_HALF, 0.02, -2.0), vec3(GOAL_HALF, 0.02, -2.0), 0.04, NET_GREY));
+	out.push(draw_rod(LIMB, vec3(34, 0, 0), vec3(34, 1.5, 0), 0.04, rgb(0.8, 0.7, 0.05)));
+	for (let b: i64 = 0; b < 9; b++) {
+		const x0: number = -36 + 8 * toNumber(b);
+		out.push(draw_block(vec3(x0 + 4, 0.45, -4.5), vec3(7.9, 0.9, 0.12), colour_at(BOARD_COLOURS, b % BOARD_COLOURS.length)));
+	}
+	for (let c: i64 = 0; c < 6; c++) {
+		out.push(draw_block(vec3(-37.5, 0.45, 2 + 8 * toNumber(c)), vec3(0.12, 0.9, 7.9), colour_at(BOARD_COLOURS, (c + 2) % BOARD_COLOURS.length)));
+	}
+	return out;
+}
+
+// The corner flag, waving.
+function emit_flag(cam: Cam, t: number, out: Polygon[]): void {
+	const wave: number = 0.12 * math_sin(5 * t);
+	const world: V3[] = [vec3(34, 1.5, 0), vec3(34, 1.18, 0), vec3(34 - 0.36, 1.32 + 0.03 * wave, 0.14 + wave)];
+	emit_polygon(cam, world, shade(rgb(0.85, 0.15, 0.05), BLACK, UP_AXIS, vec3(34, 1.3, 0), LIGHT, cam.eye), 1, 0, LAYER_SCENE, out);
+}
+
+// A thin line between two world points, `px` pixels wide on the screen.
+function emit_line(cam: Cam, a: V3, b: V3, px: number, colour: Rgb, alpha: number, layer: i32, out: Polygon[]): void {
+	const va: V3 = camera_view(cam, a);
+	const vb: V3 = camera_view(cam, b);
+	if (va.z < NEAR || vb.z < NEAR) return;
+	const ax: number = cam.width / 2 + va.x * cam.focal / va.z;
+	const ay: number = cam.height / 2 - va.y * cam.focal / va.z;
+	const bx: number = cam.width / 2 + vb.x * cam.focal / vb.z;
+	const by: number = cam.height / 2 - vb.y * cam.focal / vb.z;
+	const dx: number = bx - ax;
+	const dy: number = by - ay;
+	const n: number = Math.sqrt(dx * dx + dy * dy);
+	if (n < 0.01) return;
+	const nx: number = -dy / n * px / 2;
+	const ny: number = dx / n * px / 2;
+	if (Math.max(ax, bx) < 0 || Math.min(ax, bx) > cam.width || Math.max(ay, by) < 0 || Math.min(ay, by) > cam.height) return;
+	out.push({ pts: [ax + nx, ay + ny, bx + nx, by + ny, bx - nx, by - ny, ax - nx, ay - ny],
+		r: tone(colour.r), g: tone(colour.g), b: tone(colour.b), a: alpha, add: 0, layer: layer, depth: (va.z + vb.z) / 2 });
+}
+
+// The net's profile from the crossbar (v = 0) over the top and down the
+// back to the grass (v = 1), at `u` across the goal, bulged where the
+// ball has struck it.
+function net_point(u: number, v: number, ball: V3, bulge: number): V3 {
+	const x: number = -GOAL_HALF + 2 * GOAL_HALF * u;
+	let y: number = 0;
+	let z: number = 0;
+	if (v < 0.35) { const a: number = v / 0.35; y = GOAL_HIGH + (2.25 - GOAL_HIGH) * a; z = -1.0 * a; }
+	else { const b: number = (v - 0.35) / 0.65; y = 2.25 * (1 - b); z = -1.0 - b; }
+	if (bulge > 0 && v > 0.3) {
+		const d: number = Math.sqrt((x - ball.x) * (x - ball.x) + (y - ball.y) * (y - ball.y));
+		if (d < 1.4) { const k: number = 1 - (d / 1.4) * (d / 1.4); z -= bulge * k * k; }
+	}
+	return vec3(x, y, z);
+}
+
+const NET_ACROSS: number = 12;
+const NET_DOWN: number = 6;
+const NET_WHITE: Rgb = rgb(0.8, 0.8, 0.8);
+
+// The net: each point worked out where a line needs it (a grid of points
+// would be read as an array of arrays, which is refused), the same points.
+function emit_net(S: Play, cam: Cam, t: number, ball: V3, out: Polygon[]): void {
+	const bulge: number = 0.4 * eased_window(t, { from: S.goal_at + 0.05, to: S.goal_at + 0.7, fade_in: 0.12, fade_out: 0.7 });
+	for (let i2: number = 0; i2 <= NET_ACROSS; i2++) {
+		for (let j2: number = 0; j2 <= NET_DOWN; j2++) {
+			const here: V3 = net_point(i2 / NET_ACROSS, j2 / NET_DOWN, ball, bulge);
+			if (i2 < NET_ACROSS) emit_line(cam, here, net_point((i2 + 1) / NET_ACROSS, j2 / NET_DOWN, ball, bulge), 1.1, NET_WHITE, 0.6, LAYER_SCENE, out);
+			if (j2 < NET_DOWN) emit_line(cam, here, net_point(i2 / NET_ACROSS, (j2 + 1) / NET_DOWN, ball, bulge), 1.1, NET_WHITE, 0.6, LAYER_SCENE, out);
+		}
+	}
+	// The side nets: uprights back from the post, rows out to the profile.
+	for (let side: number = -1; side <= 1; side += 2) {
+		const x: number = side * GOAL_HALF;
+		for (let k: number = 1; k <= 3; k++) {
+			const z: number = -0.5 * k;
+			const top: number = z >= -1 ? GOAL_HIGH + (2.25 - GOAL_HIGH) * -z : 2.25 * (z + 2);
+			emit_line(cam, vec3(x, 0, z), vec3(x, top, z), 1.1, NET_WHITE, 0.6, LAYER_SCENE, out);
+			const y: number = 0.6 * k;
+			emit_line(cam, vec3(x, y, 0), vec3(x, y, -2 + y / 2.25), 1.1, NET_WHITE, 0.6, LAYER_SCENE, out);
+		}
+	}
+}
+
+// A soft dark blob on the grass under a body at `height`, cast a little
+// away from the sun.
+function emit_blob(cam: Cam, at: V3, height: number, radius: number, out: Polygon[]): void {
+	const lift: number = Math.max(0, height);
+	const cx: number = at.x - SUN_DIR.x / SUN_DIR.y * 0.5 * lift;
+	const cz: number = at.z - SUN_DIR.z / SUN_DIR.y * 0.5 * lift;
+	const r: number = radius * (1 + 0.15 * lift);
+	const world: V3[] = [];
+	for (let k: number = 0; k < 10; k++) {
+		const a: number = 2 * Math.PI * k / 10;
+		world.push(vec3(cx + r * math_cos(a), 0.015, cz + 0.8 * r * math_sin(a)));
+	}
+	emit_polygon(cam, world, rgb(0, 0, 0), Math.max(0.05, 0.32 - 0.12 * lift), 0, LAYER_SHADOW, out);
+}
+
+// ── The stadium: two stands of tiers and a crowd, kept simple ──
+
+const CONCRETE: Rgb = rgb(0.32, 0.32, 0.34);
+const CONCRETE_TOP: Rgb = rgb(0.4, 0.4, 0.41);
+const ROOF: Rgb = rgb(0.12, 0.13, 0.15);
+// The crowd's colours; the first two and the seventh are ROC's fans, who
+// jump after the goal; the last is CPP's.
+const CROWD_COLOURS: Rgb[] = [ROC_PURPLE, ROC_LIGHT, rgb(0.7, 0.7, 0.7), rgb(0.08, 0.08, 0.1), rgb(0.5, 0.36, 0.25), rgb(0.3, 0.2, 0.12), ROC_PURPLE, rgb(0.5, 0.04, 0.04)];
+const ROC_FANS: boolean[] = [true, true, false, false, false, false, true, false];
+const TIERS: number = 9;
+
+function stand_point(o: V3, along: V3, out_dir: V3, a: number, f: number, y: number): V3 {
+	return vec3(o.x + along.x * a + out_dir.x * f, y, o.z + along.z * a + out_dir.z * f);
+}
+function emit_face(cam: Cam, a: V3, b: V3, c: V3, d: V3, tint: Rgb, n: V3, layer: i32, out: Polygon[]): void {
+	const mid: V3 = vec3((a.x + c.x) / 2, (a.y + c.y) / 2, (a.z + c.z) / 2);
+	emit_polygon(cam, [a, b, c, d], shade(tint, BLACK, n, mid, LIGHT, cam.eye), 1, 0, layer, out);
+}
+
+// A stand starting at `o`, `length` metres along `along`, rising away
+// from the pitch along `out_dir`: a riser and a tread a tier, a person-ish
+// block of crowd on each tread every 2 m, a back wall and a roof. After
+// the goal the red fans jump.
+function emit_stand(S: Play, cam: Cam, t: number, o: V3, along: V3, out_dir: V3, length: number, seed: i32, out: Polygon[]): void {
+	const facing: V3 = vec3_scale(out_dir, -1);
+	const piece: number = 10;
+	for (let a: number = 0; a < length; a += piece) {
+		const b: number = Math.min(length, a + piece);
+		for (let k: number = 0; k < TIERS; k++) {
+			const y0: number = k === 0 ? 0 : 1.3 + 0.7 * (k - 1);
+			const y1: number = 1.3 + 0.7 * k;
+			emit_face(cam, stand_point(o, along, out_dir, a, k, y0), stand_point(o, along, out_dir, b, k, y0),
+				stand_point(o, along, out_dir, b, k, y1), stand_point(o, along, out_dir, a, k, y1), CONCRETE, facing, LAYER_STAND, out);
+			emit_face(cam, stand_point(o, along, out_dir, a, k, y1), stand_point(o, along, out_dir, b, k, y1),
+				stand_point(o, along, out_dir, b, k + 1, y1), stand_point(o, along, out_dir, a, k + 1, y1), CONCRETE_TOP, UP_AXIS, LAYER_STAND, out);
+		}
+		const top: number = 1.3 + 0.7 * TIERS + 2.5;
+		emit_face(cam, stand_point(o, along, out_dir, a, TIERS, 1.3 + 0.7 * (TIERS - 1)), stand_point(o, along, out_dir, b, TIERS, 1.3 + 0.7 * (TIERS - 1)),
+			stand_point(o, along, out_dir, b, TIERS, top), stand_point(o, along, out_dir, a, TIERS, top), CONCRETE, facing, LAYER_STAND, out);
+		emit_face(cam, stand_point(o, along, out_dir, a, TIERS, top), stand_point(o, along, out_dir, b, TIERS, top),
+			stand_point(o, along, out_dir, b, 2, top - 0.6), stand_point(o, along, out_dir, a, 2, top - 0.6), ROOF, vec3(0, -1, 0), LAYER_STAND, out);
+	}
+	// The stand's two ends, closed, so nothing shows through under the tiers.
+	const top_of: number = 1.3 + 0.7 * TIERS + 2.5;
+	emit_face(cam, stand_point(o, along, out_dir, 0, 0, 0), stand_point(o, along, out_dir, 0, TIERS, 0),
+		stand_point(o, along, out_dir, 0, TIERS, top_of), stand_point(o, along, out_dir, 0, 0, 1.3), CONCRETE, vec3_scale(along, -1), LAYER_STAND, out);
+	emit_face(cam, stand_point(o, along, out_dir, length, 0, 0), stand_point(o, along, out_dir, length, TIERS, 0),
+		stand_point(o, along, out_dir, length, TIERS, top_of), stand_point(o, along, out_dir, length, 0, 1.3), CONCRETE, along, LAYER_STAND, out);
+	const cheer: number = smoothstep((t - S.goal_at - 0.2) / 0.3);
+	// The crowd is lit once a colour a stand, from the stand's middle.
+	const middle: V3 = vec3_add(o, vec3_add(vec3_scale(along, length / 2), vec3_scale(out_dir, TIERS / 2)));
+	const lit: Rgb[] = [];
+	for (const colour of CROWD_COLOURS) lit.push(shade(colour, BLACK, facing, middle, LIGHT, cam.eye));
+	let n: i32 = 0;
+	for (let k2: number = 0; k2 < TIERS; k2++) {
+		const y: number = 1.3 + 0.7 * k2;
+		for (let c: number = 0.2; c + 1.7 < length; c += 2) {
+			n++;
+			const h: number = hash01(seed + n);
+			const which: i64 = toI64(Math.floor(h * toNumber(CROWD_COLOURS.length)));
+			const hop: number = ROC_FANS[which] ? cheer * 0.3 * Math.max(0, math_sin(11 * t + 7 * h)) : 0;
+			const tall: number = 0.6 + 0.3 * hash01(seed + n + 5000) + hop;
+			const f: number = k2 + 0.45;
+			const x0: number = o.x + along.x * c + out_dir.x * f;
+			const z0: number = o.z + along.z * c + out_dir.z * f;
+			emit_polygon(cam, [vec3(x0, y + hop, z0), vec3(x0 + along.x * 1.8, y + hop, z0 + along.z * 1.8),
+				vec3(x0 + along.x * 1.8, y + tall, z0 + along.z * 1.8), vec3(x0 + along.x * 0.9, y + tall + 0.15, z0 + along.z * 0.9),
+				vec3(x0, y + tall - 0.1, z0)], colour_at(lit, which), 1, 0, LAYER_CROWD, out);
+		}
+	}
+}
+
+// ROC's fans' flags in the end stand, raised once the ball is in and
+// waved: each flag's x and tier, two numbers a flag in one flat list.
+const FAN_FLAGS: number[] = [12.5, 2, 15.8, 4, 18.4, 1, 20.9, 5, 23.6, 3, 26.2, 6, 9.6, 3];
+const FLAG_PURPLE: Rgb = ROC_PURPLE;
+const FLAG_WHITE: Rgb = rgb(0.85, 0.85, 0.85);
+function emit_fan_flags(S: Play, cam: Cam, t: number, out: Polygon[]): void {
+	const up: number = smoothstep((t - S.goal_at - 0.6) / 0.8);
+	if (up <= 0) return;
+	for (let i: i64 = 0; 2 * i < FAN_FLAGS.length; i++) {
+		const x: number = FAN_FLAGS[2 * i];
+		const tier: number = FAN_FLAGS[2 * i + 1];
+		const z: number = -7 - tier - 0.5;
+		const foot: V3 = vec3(x, 1.3 + 0.7 * tier + 0.6, z);
+		const lean: number = 0.5 * math_sin(2.3 * t + 1.7 * toNumber(i));
+		const top: V3 = vec3_add(foot, vec3(lean * up, 2.4 * up, 0.25 * up));
+		emit_line(cam, foot, top, 1.5, rgb(0.15, 0.15, 0.15), 1, LAYER_CROWD, out);
+		const swing: number = 1.3 * math_cos(2.3 * t + 1.7 * toNumber(i) + 0.6);
+		const tip: V3 = vec3_add(top, vec3(1.5 * up, -0.2 * up + 0.25 * swing * up, 0.5 * swing * up));
+		const low: V3 = vec3_add(top, vec3(0, -0.9 * up, 0));
+		const tip_low: V3 = vec3_add(tip, vec3(0, -0.9 * up, 0));
+		const mid: V3 = vec3_lerp(top, low, 0.5);
+		const tip_mid: V3 = vec3_lerp(tip, tip_low, 0.5);
+		const n: V3 = flat_dir(vec3(-swing, 0, 1), Z_AXIS);
+		emit_polygon(cam, [top, tip, tip_mid, mid], shade(FLAG_PURPLE, BLACK, n, top, LIGHT, cam.eye), 1, 0, LAYER_CROWD, out);
+		emit_polygon(cam, [mid, tip_mid, tip_low, low], shade(i % 2 === 0 ? FLAG_WHITE : ROC_LIGHT, BLACK, n, top, LIGHT, cam.eye), 1, 0, LAYER_CROWD, out);
+	}
+}
+
+// ── The frame ──
+
+// The picture's size, fixed: the page scales it to the window, letterboxed.
+const SCREEN_WIDTH: number = 960;
+const SCREEN_HEIGHT: number = 540;
+const THE_PLAY: Play = play();
+const STILL: Draw[] = still_draws();
+
+// The polygons to paint at `t` seconds on the 960 by 540 picture, in
+// painter's order: the scene, held while a stinger plays (`stinger_hold`),
+// then what lies over it.
+function frame(t: number): Polygon[] {
+	const hold: number = stinger_hold(THE_PLAY, timeline(THE_PLAY, t).wall);
+	const out: Polygon[] = frame_scene(hold < 0 ? t : hold);
+	for (const p of frame_over(t)) out.push(p);
+	return out;
+}
+
+// The wall time (in the cycle) whose scene a stinger holds under its bands
+// at `wall`, or -1 when none plays: the stinger's first moment until the
+// navy band covers the screen, then its last. The switch is hidden under
+// the navy, before the cut, so kava_scene.kava's `draw` refills its held
+// picture there and the frames after the cut only copy it back.
+function stinger_hold(S: Play, wall: number): number {
+	for (let n: number = 0; n < toNumber(S.replay.shots.length); n++) {
+		const cut: number = S.live_length + n * S.replay_length;
+		const u: number = (wall - cut) / S.stinger + 0.5;
+		if (u >= 0 && u <= 1) return u < STING_COVERED ? cut - 0.5 * S.stinger : cut + 0.5 * S.stinger;
+	}
+	return -1;
+}
+
+// What lies over the scene at `t`, in painter's order: the stinger's bands
+// and the graphics.
+function frame_over(t: number): Polygon[] {
+	const out: Polygon[] = [];
+	const sting: number = stinger_at(THE_PLAY, timeline(THE_PLAY, t).wall);
+	if (sting >= 0) emit_stinger(sting, SCREEN_WIDTH, SCREEN_HEIGHT, out);
+	emit_graphics(THE_PLAY, t, out);
+	return painter_sort(out);
+}
+
+// The scene at `t`, in painter's order: every layer below the bands.
+function frame_scene(t: number): Polygon[] {
+	const width: number = SCREEN_WIDTH;
+	const height: number = SCREEN_HEIGHT;
+	const S: Play = THE_PLAY;
+	const tl: Timeline = timeline(S, t);
+	const now: number = tl.story;
+	const pt: number = player_time(S, now);
+	const cam: Cam = tl.shot === "far_side" ? far_side_camera_at(S, now, width, height)
+		: tl.shot === "behind_net" ? behind_net_camera_at(S, now, width, height)
+		: camera_at(S, pt, width, height);
+	// A backdrop of the sky's horizon colour under everything.
+	const out: Polygon[] = [{ pts: [0, 0, width, 0, width, height, 0, height], r: SKY_KEYS[12], g: SKY_KEYS[13], b: SKY_KEYS[14], a: 1, add: 0, layer: LAYER_SKY, depth: 1e9 }];
+	emit_sky(cam, out);
+	emit_stand(S, cam, now, vec3(-46, 0, -7), X_AXIS, vec3(0, 0, -1), 74, 100, out);
+	emit_stand(S, cam, now, vec3(-40, 0, -6), Z_AXIS, vec3(-1, 0, 0), 76, 9000, out);
+	pitch_ground(cam, out);
+	pitch_lines(cam, out);
+	const ball: V3 = ball_at(S, now);
+	let draws: Draw[] = [draw_piece(SPHERE, ball, vec3(BALL_SIZE, BALL_SIZE, BALL_SIZE), quat_from_yaw(9 * now), rgb(0.9, 0.9, 0.88))];
+	emit_blob(cam, ball, ball.y, 0.14, out);
+	for (const p of S.players) {
+		const st: State = player_state(S, p, pt);
+		const pose: Pose = player_pose(S, p, pt, st, true, ball, now);
+		draws = join([draws, player_draws(p, st, pose)]);
+		emit_blob(cam, st.root, pose.pelvis.y - 0.9, 0.42, out);
+	}
+	draws = join([draws, STILL]);
+	for (const d of draws) emit_draw(cam, d, LIGHT, out);
+	emit_net(S, cam, now, ball, out);
+	emit_flag(cam, now, out);
+	emit_fan_flags(S, cam, now, out);
+	if (tl.shot === S.pen.shot) emit_pen(S, cam, now, out);
+	const fade: number = Math.max(1 - smoothstep(tl.wall / 0.35), smoothstep((tl.wall - (S.cycle - 0.45)) / 0.45));
+	if (fade > 0.004) out.push({ pts: [0, 0, width, 0, width, height, 0, height], r: 0, g: 0, b: 0, a: Math.min(1, fade), add: 0, layer: LAYER_FADE, depth: 0 });
+	return painter_sort(out);
+}
+// kava/lib/raster.kava: canvas/campfire/raster.js in typed KavaScript, the scanline fill of campfire's polygons
+// into an RGBA pixel buffer, held to raster.js exactly (the same FNV-1a hash
+// of the buffer for the same polygons). raster.js's header states the rules
+// (nonzero winding at pixel centers, top-left, 28.4 fixed point, integer
+// over and additive blends); this port changes none of them.
+//
+// This file is the kernel alone, with no top-level code: KavaScript has no
+// includes, so each program that uses it is its sources pasted together, as
+// the program's manifest lists them (canvas/campfire/*.program,
+// canvas/corner/page.program). canvas/campfire/raster_kava_check.shale
+// compiles raster_report.program: campfire.kava and its libraries, this
+// file and raster_report.kava, so the frames' polygons come from the typed
+// port's `frame(t, w, h)`; raster_kava_oracle.mjs prints the same report
+// from campfire.js and raster.js. canvas/campfire/raster_wasm.kava, after
+// this file, is the WebAssembly module the campfire's wasm.html loads
+// (wasm/README.md, "The browser's calling convention").
+// canvas/campfire/RASTER_FRICTION.md says where the types made this differ
+// from raster.js:
+//
+// - The buffer is a `Pixel[]`, one i32 a pixel, its bytes R, G, B and A
+//   from the low end (`pack`), so an ImageData's bytes are its items read
+//   as unsigned 32-bit words on a little-endian machine. One item a pixel
+//   is a quarter of the reads and writes of one a byte, and in wasm, where
+//   every item is 8 bytes and its read and write are calls, that is most of
+//   a frame's time. The hash still walks the bytes in raster.js's order.
+// - The buffer is lent `inout` to each helper, which answers the count of
+//   pixels it blended. It was a `Pixels` class holding the array,
+//   handed in and back, since checked mode guards an array by walking every
+//   item: at every call once, and still at every typed result, where a lent
+//   parameter is guarded at untyped callers alone (LANGUAGE.md, section
+//   2.13). wasm doesn't compile a class's declared field.
+// - The scratch arrays and the pixels are read by index, `xs[at - 1]`, each
+//   read trapping outside its array (LANGUAGE.md, "Index reads").
+// - `edge_setup` returns the edges it made instead of filling an array it
+//   was handed; `row_crossings` fills the polygon's two scratch arrays, lent
+//   `inout`, and answers the count, as raster.js's does.
+// - Subpixel coordinates and pixel indices are i64 (the crossing's products
+//   reach 2^50); the bytes and the packed pixels are i32.
+// - A span's source terms (s * A + 127, and the additive (s * A + 127)
+//   div 255) are worked out once a span, not once a pixel.
+// - `fill_polygon` clips each span to the row, where raster.js's
+//   `span_fill` clips it, so `span_fill` can state the clip as a `requires`
+//   that kava proves at its call.
+
+type Sub = i64;
+type Byte = i32;
+type Pixel = i32;
+type Poly = { pts: number[], r: number, g: number, b: number, a: number, add: i32, layer: i32, depth: number };
+
+const RASTER_SUB: Sub = 16;
+const RASTER_HALF: Sub = 8;
+const RASTER_FAR: number = 16777216; // 2^20 pixels, in subpixels
+
+// a div b, rounded down, for b > 0.
+function floor_div(a: i64, b: i64): i64 requires 0 < b {
+	const q: i64 = divTrunc(a, b);
+	if (q * b > a) return q - 1;
+	return q;
+}
+
+function ceil_div(a: i64, b: i64): i64 requires 0 < b {
+	return -floor_div(-a, b);
+}
+
+// A coordinate in subpixels.
+function to_sub(v: number): Sub {
+	const s: number = Math.round(v * 16);
+	if (s > RASTER_FAR) return 16777216;
+	if (s < -RASTER_FAR) return -16777216;
+	return toI64(s);
+}
+
+// The polygon's edges, five numbers each, top end first: x0, y0 (the top),
+// dx, dy (> 0), the winding (+1 down, -1 up), in raster.js's order: edge i
+// runs from point i to point i + 1, the last back to the first. Flat edges
+// are left out.
+function edge_setup(pts: number[]): Sub[] {
+	const subs: Sub[] = [];
+	for (const v of pts) subs.push(to_sub(v));
+	own let made: Sub[] = [];
+	let first_x: Sub = 0;
+	let first_y: Sub = 0;
+	let ax: Sub = 0;
+	let ay: Sub = 0;
+	let bx: Sub = 0;
+	let k: i64 = 0;
+	for (const s of subs) {
+		if (k % 2 === 0) {
+			bx = s;
+		} else {
+			if (k === 1) {
+				first_x = bx;
+				first_y = s;
+			} else {
+				made = edge_push(own made, ax, ay, bx, s);
+			}
+			ax = bx;
+			ay = s;
+		}
+		k++;
+	}
+	if (k >= 2) made = edge_push(own made, ax, ay, first_x, first_y);
+	return made;
+}
+
+// `edges` with the edge from (ax, ay) to (bx, by) pushed on, handed back.
+function edge_push(own edges: Sub[], ax: Sub, ay: Sub, bx: Sub, by: Sub): own Sub[] {
+	if (ay === by) return edges;
+	if (ay < by) {
+		edges.push(ax);
+		edges.push(ay);
+		edges.push(bx - ax);
+		edges.push(by - ay);
+		edges.push(1);
+	} else {
+		edges.push(bx);
+		edges.push(by);
+		edges.push(ax - bx);
+		edges.push(ay - by);
+		edges.push(-1);
+	}
+	return edges;
+}
+
+// The first pixel column whose center is at or right of where the edge
+// crosses the height `yc` (subpixels): the least x with
+// x * 16 + 8 >= x0 + (yc - y0) * dx / dy.
+function edge_column(x0: Sub, y0: Sub, dx: Sub, dy: Sub, yc: Sub): Sub requires 0 < dy {
+	return ceil_div((yc - y0) * dx + (x0 - RASTER_HALF) * dy, RASTER_SUB * dy);
+}
+
+// The row's crossings (column, winding) into the scratch `xs` and `ws`,
+// sorted by column with an insertion sort (a face has a handful), and their
+// count. The scratch arrays are the polygon's, reused row after row, so
+// their items past the count are an earlier row's. Each edge's top and
+// height are read first, as raster.js reads them, and its other three
+// numbers only when it crosses the row: most of a polygon's edges miss it.
+function row_crossings(edges: Sub[], yc: Sub, inout xs: Sub[], inout ws: i32[]): i64 {
+	let m: i64 = 0;
+	for (let k: i64 = 0; k < edges.length; k += 5) {
+		const y0: Sub = edges[k + 1];
+		const dy: Sub = edges[k + 3];
+		if (yc >= y0 && yc - y0 < dy) {
+			const x: Sub = edge_column(edges[k], y0, edges[k + 2], dy, yc);
+			const w: i32 = toI32(edges[k + 4]);
+			let at: i64 = m;
+			while (at > 0 && xs[at - 1] > x) {
+				xs[at] = xs[at - 1];
+				ws[at] = ws[at - 1];
+				at--;
+			}
+			xs[at] = x;
+			ws[at] = w;
+			m++;
+		}
+	}
+	return m;
+}
+
+// A pixel's four bytes as one i32, R in the low byte and A in the high one
+// (`<<` wraps, so an A of 128 or more makes it negative).
+function pack(r: Byte, g: Byte, b: Byte, a: Byte): Pixel {
+	return r | (g << 8) | (b << 16) | (a << 24);
+}
+
+// d + s, at most 255.
+function add_clamped(d: Byte, s: Byte): Byte
+	requires 0 <= d && d <= 255 && 0 <= s && s <= 255
+	ensures 0 <= result && result <= 255
+{
+	const v: Byte = d + s;
+	return v > 255 ? 255 : v;
+}
+
+// v held to 0..255: a polygon's colour and alpha pass through it once, in
+// `fill_polygon`, so every byte the blend computes is proved in range.
+function byte_clamped(v: i32): Byte ensures 0 <= result && result <= 255 {
+	if (v < 0) return 0;
+	if (v > 255) return 255;
+	return v;
+}
+
+// Pixels from..to-1 of row `y`, blended, and their count. The caller clips
+// the span to the buffer, and the `requires` says it did: the span lies in
+// the row and the row in the buffer, so no pixel's index needs a check. Over is d = (s * A + d * (255 - A) + 127) div 255; additive is
+// d = min(255, d + (s * A + 127) div 255). The alpha byte's source is 255,
+// so its additive term is (255 * A + 127) div 255, which is A, as raster.js
+// adds it. An opaque over (A = 255, each source byte in 0..255, as the
+// `requires` says) is
+// (s * 255 + 127) div 255, which is s, whatever d was: the span is one
+// pixel written, none read.
+function span_fill(inout px: Pixel[], w: i64, h: i64, y: i64, from: Sub, to: Sub, r: Byte, g: Byte, b: Byte, alpha: Byte, add: i32): i64
+	requires 0 <= y && y < h && 0 <= from && from <= to && to <= w
+	requires 0 <= r && r <= 255 && 0 <= g && g <= 255 && 0 <= b && b <= 255 && 0 <= alpha && alpha <= 255
+	ensures 0 <= result
+	cost linear(to - from)
+{
+	const keep: Byte = 255 - alpha;
+	const sr: Byte = r * alpha + 127;
+	const sg: Byte = g * alpha + 127;
+	const sb: Byte = b * alpha + 127;
+	const sa: Byte = 255 * alpha + 127;
+	const ar: Byte = divTrunc(sr, 255);
+	const ag: Byte = divTrunc(sg, 255);
+	const ab: Byte = divTrunc(sb, 255);
+	const row: i64 = y * w;
+	if (add !== 1 && alpha === 255) {
+		const solid: Pixel = pack(r, g, b, 255);
+		for (let x: i64 = from; x < to; x++) px[row + x] = solid;
+		return to - from;
+	}
+	for (let x: i64 = from; x < to; x++) {
+		const d: Pixel = px[row + x];
+		const dr: Byte = d & 255;
+		const dg: Byte = (d >> 8) & 255;
+		const db: Byte = (d >> 16) & 255;
+		const da: Byte = (d >> 24) & 255;
+		if (add === 1) {
+			px[row + x] = pack(add_clamped(dr, ar), add_clamped(dg, ag), add_clamped(db, ab), add_clamped(da, alpha));
+		} else {
+			px[row + x] = pack(divTrunc(sr + dr * keep, 255), divTrunc(sg + dg * keep, 255), divTrunc(sb + db * keep, 255), divTrunc(sa + da * keep, 255));
+		}
+	}
+	return to - from;
+}
+
+// A row of n pixels, the whole row a translucent span: the blend that reads.
+size span_fill(n) {
+	return [raster_black(n, 1), n, 1, 0, 0, n, 200, 100, 50, 128, 0];
+}
+
+// One polygon, every row it covers, and the count of pixels it blended.
+function fill_polygon(p: Poly, w: i64, h: i64, inout px: Pixel[]): i64 {
+	const edges: Sub[] = edge_setup(p.pts);
+	if (edges.length === 0) return 0;
+	let top: Sub = edges[1];
+	let bottom: Sub = top + edges[3];
+	let field: i64 = 0;
+	let et: Sub = 0;
+	for (const v of edges) {
+		if (field === 1) et = v;
+		if (field === 3) {
+			if (et < top) top = et;
+			if (et + v > bottom) bottom = et + v;
+		}
+		field = field === 4 ? 0 : field + 1;
+	}
+	// Rows whose center height y * 16 + 8 is in [top, bottom).
+	let y0: i64 = ceil_div(top - RASTER_HALF, RASTER_SUB);
+	let y1: i64 = ceil_div(bottom - RASTER_HALF, RASTER_SUB);
+	if (y0 < 0) y0 = 0;
+	if (y1 > h) y1 = h;
+	const a: number = Math.round(p.a * 255);
+	if (a <= 0) return 0;
+	const alpha: Byte = byte_clamped(a > 255 ? 255 : toI32(a));
+	const r: Byte = byte_clamped(toI32(p.r));
+	const g: Byte = byte_clamped(toI32(p.g));
+	const b: Byte = byte_clamped(toI32(p.b));
+	let filled: i64 = 0;
+	own let xs: Sub[] = [];
+	own let ws: i32[] = [];
+	for (let y: i64 = y0; y < y1; y++) {
+		const m: i64 = row_crossings(edges, y * RASTER_SUB + RASTER_HALF, inout xs, inout ws);
+		let winding: i32 = 0;
+		let from: Sub = 0;
+		for (let c: i64 = 0; c < m; c++) {
+			const x: Sub = xs[c];
+			if (c > 0 && winding !== 0) {
+				// The span clipped to the row: `span_fill` requires it.
+				let x0: Sub = from;
+				if (x0 < 0) x0 = 0;
+				let x1: Sub = x;
+				if (x1 > w) x1 = w;
+				if (x0 < x1) filled += span_fill(inout px, w, h, y, x0, x1, r, g, b, alpha, p.add);
+			}
+			winding += ws[c];
+			from = x;
+		}
+	}
+	return filled;
+}
+
+// Every polygon in order, painter's order being the caller's, and the count
+// of pixels blended.
+function raster(polys: Poly[], w: i64, h: i64, inout px: Pixel[]): i64 {
+	let filled: i64 = 0;
+	for (const p of polys) filled += fill_polygon(p, w, h, inout px);
+	return filled;
+}
+
+// A buffer of w * h opaque black pixels.
+function raster_black(w: i64, h: i64): own Pixel[] {
+	own let px: Pixel[] = [];
+	const black: Pixel = pack(0, 0, 0, 255);
+	for (let i: i64 = 0; i < w * h; i++) px.push(black);
+	return px;
+}
+
+// FNV-1a's step, 32 bits, as raster_check.mjs computes it: xor the byte in,
+// then multiply by 16777619 mod 2^32. The xor touches the low byte alone,
+// and the product is split as 2^24 + 403 so no step passes 2^53.
+function fnv_step(h: i64, d: Byte): i64 requires 0 <= d && d <= 255 {
+	const low: i32 = toI32(h % 256);
+	const x: i64 = h - toI64(low) + toI64(low ^ d);
+	return ((x % 256) * 16777216 + x * 403) % 4294967296;
+}
+
+// FNV-1a over the buffer's bytes, R, G, B, A, pixel by pixel.
+function fnv1a(px: Pixel[]): i64 {
+	let h: i64 = 2166136261;
+	for (const d of px) {
+		h = fnv_step(h, d & 255);
+		h = fnv_step(h, (d >> 8) & 255);
+		h = fnv_step(h, (d >> 16) & 255);
+		h = fnv_step(h, (d >> 24) & 255);
+	}
+	return h;
+}
+
+// One hex digit's text, written out: wasm compiles no string method.
+function hex_digit(d: i64): string {
+	if (d < 10) return "" + d;
+	if (d === 10) return "a";
+	if (d === 11) return "b";
+	if (d === 12) return "c";
+	if (d === 13) return "d";
+	if (d === 14) return "e";
+	return "f";
+}
+
+function hex8(h: i64): string {
+	let s: string = "";
+	let v: i64 = h;
+	for (let k: i32 = 0; k < 8; k++) {
+		s = hex_digit(v % 16) + s;
+		v = divTrunc(v, 16);
+	}
+	return s;
+}
+
+function unit_poly(pts: number[], r: number, g: number, b: number, a: number, add: i32): Poly {
+	return { pts: pts, r: r, g: g, b: b, a: a, add: add, layer: 2, depth: 0 };
+}
+
+function hashed(name: string, polys: Poly[], w: i64, h: i64): string {
+	own let px: Pixel[] = raster_black(w, h);
+	raster(polys, w, h, inout px);
+	return name + " fnv1a " + hex8(fnv1a(lent px));
+}
+
+// raster_check.mjs's hand-worked cases: one line each, the buffer's hash.
+function hand_cases(): string[] {
+	const out: string[] = [];
+	out.push(hashed("triangle", [unit_poly([0, 0, 8, 0, 0, 8], 255, 255, 255, 1, 0)], 16, 16));
+	out.push(hashed("shared edge", [unit_poly([0, 0, 8, 0, 0, 8], 100, 100, 100, 1, 1), unit_poly([8, 0, 8, 8, 0, 8], 100, 100, 100, 1, 1)], 16, 16));
+	const four: Poly[] = [];
+	for (let k: i32 = 0; k < 4; k++) {
+		four.push(unit_poly([0, 0, 4, 0, 4, 4, 0, 4], 200, 100, 50, 0.5, 1));
+		const n: string = k === 0 ? "once" : k === 1 ? "twice" : k === 2 ? "three times" : "four times";
+		out.push(hashed("additive " + n, four, 4, 4));
+	}
+	out.push(hashed("red over blue", [unit_poly([0, 0, 4, 0, 4, 4, 0, 4], 0, 0, 255, 1, 0), unit_poly([0, 0, 4, 0, 4, 4, 0, 4], 255, 0, 0, 0.5, 0)], 4, 4));
+	out.push(hashed("clipped", [unit_poly([-10, 1, 3, 1, 3, 2, -10, 2], 255, 0, 0, 1, 0)], 4, 4));
+	return out;
+}
+// The all-KavaScript corner kick's module: canvas/corner/page.program's
+// files (the math, font and scene libraries, corner.kava and
+// kava/lib/raster.kava), then this file, one program (KavaScript has no includes yet), compiled by js-to-wasm with
+// `exports=buffer,draw`, as canvas/campfire/kava_scene.kava is. kava.html
+// loads it; kava_page_check.shale builds and checks it. wasm/README.md, "The
+// browser's calling convention", is the contract: the page makes its buffer
+// once with `buffer(w, h)`, at 960 by 540, and each frame calls
+// `draw(t, px, w, h)` and blits the buffer, one i32 a pixel (raster.kava's
+// `pack`). No polygon leaves the module.
+
+// The page's buffer, w * h opaque black pixels, made once.
+function buffer(w: i64, h: i64): own Pixel[] {
+	return raster_black(w, h);
+}
+
+// The scene a stinger holds, kept across frames: its picture at 960 by 540
+// and which one it is, the held wall time and the pixel count (-1 for
+// none). Both are made by the program's own run, below the heap's mark the
+// page resets each frame to (wasm/README.md), so they last.
+const HELD: Pixel[] = raster_black(960, 540);
+const HELD_AT: number[] = [-1, -1];
+
+// The scene the stinger holds next, once the navy band covers the screen,
+// filled a slice of its polygons at a time while the first is copied back:
+// its picture, its held wall time, the pixel count and the share of its
+// polygons that is in (-1 for none). raster fills polygons one after
+// another into the buffer, so the slices, in order, make one fill's pixels.
+const NEXT: Pixel[] = raster_black(960, 540);
+const NEXT_AT: number[] = [-1, -1, 0];
+// SLICES slices, spread over the copy-back frames from u 0.05 to 0.4: the
+// first frame past each step fills the slices the stinger's u has reached
+// since the last, so a slow driver's frame catches up the ones it skipped.
+// A slice's frame makes the whole scene's polygons (frame_scene sorts them
+// last) and fills its share, so making them is paid once a slice.
+const SLICE_FROM: number = 0.05;
+const SLICE_TO: number = 0.4;
+const SLICES: number = 3;
+
+// The scene the stinger at `wall` holds once the navy covers the screen,
+// while it still holds its first (corner.kava's `stinger_hold`), or -1.
+function stinger_next(S: Play, wall: number): number {
+	for (let n: number = 0; n < toNumber(S.replay.shots.length); n++) {
+		const cut: number = S.live_length + n * S.replay_length;
+		const u: number = (wall - cut) / S.stinger + 0.5;
+		if (u >= 0 && u < STING_COVERED) return cut + 0.5 * S.stinger;
+	}
+	return -1;
+}
+
+// Fills NEXT with `hold`'s scene up to `share` of its polygons (all at 1),
+// starting it black when it held another scene or size. The share in is
+// kept, not a count, so a frame that has nothing to add makes no polygons.
+function fill_next(hold: number, share: number, n: i64, w: i64, h: i64): void {
+	if (NEXT_AT[0] !== hold || NEXT_AT[1] !== toNumber(n)) {
+		const black: Pixel = pack(0, 0, 0, 255);
+		for (let i: i64 = 0; i < n; i++) NEXT[i] = black;
+		NEXT_AT[0] = hold;
+		NEXT_AT[1] = toNumber(n);
+		NEXT_AT[2] = 0;
+	}
+	if (share <= NEXT_AT[2]) return;
+	const scene: Polygon[] = frame_scene(hold);
+	const total: number = toNumber(scene.length);
+	const from: number = Math.ceil(NEXT_AT[2] * total);
+	const upto: number = share >= 1 ? total : Math.ceil(share * total);
+	const part: Polygon[] = [];
+	let k: number = 0;
+	for (const p of scene) {
+		if (k >= from && k < upto) part.push(p);
+		k++;
+	}
+	NEXT_AT[2] = share;
+	raster(part, w, h, inout NEXT);
+}
+
+// frame(t)'s polygons, on the fixed 960 by 540 picture, filled into the
+// buffer, made black first, and the count of pixels blended into it. While
+// a stinger plays its scene is held (corner.kava's `stinger_hold`): the
+// first frame to show a held scene fills it and keeps its picture, and
+// each frame after copies the picture back and fills only what lies over
+// it, the bands and the graphics. Those frames also fill the next held
+// scene's slices into NEXT, and the first frame under the next hold fills
+// what is left of it and keeps it as the held picture. The pixels are
+// frame(t)'s either way.
+function draw(t: number, inout px: Pixel[], w: i64, h: i64): i64 {
+	const n: i64 = w * h;
+	const wall: number = timeline(THE_PLAY, t).wall;
+	const hold: number = stinger_hold(THE_PLAY, wall);
+	if (hold >= 0 && HELD_AT[0] === hold && HELD_AT[1] === toNumber(n)) {
+		for (let i: i64 = 0; i < n; i++) px[i] = HELD[i];
+		const next: number = stinger_next(THE_PLAY, wall);
+		const reached: number = Math.floor(SLICES * (stinger_at(THE_PLAY, wall) - SLICE_FROM) / (SLICE_TO - SLICE_FROM));
+		const share: number = reached >= SLICES ? 1 : reached / SLICES;
+		if (next >= 0 && share > 0) fill_next(next, share, n, w, h);
+		return raster(frame_over(t), w, h, inout px);
+	}
+	if (hold >= 0 && NEXT_AT[0] === hold && NEXT_AT[1] === toNumber(n)) {
+		fill_next(hold, 1, n, w, h);
+		for (let i: i64 = 0; i < n; i++) {
+			HELD[i] = NEXT[i];
+			px[i] = NEXT[i];
+		}
+		HELD_AT[0] = hold;
+		HELD_AT[1] = toNumber(n);
+		return raster(frame_over(t), w, h, inout px);
+	}
+	const black: Pixel = pack(0, 0, 0, 255);
+	for (let i: i64 = 0; i < n; i++) px[i] = black;
+	if (hold < 0) return raster(frame(t), w, h, inout px);
+	const filled: i64 = raster(frame_scene(hold), w, h, inout px);
+	for (let i: i64 = 0; i < n; i++) HELD[i] = px[i];
+	HELD_AT[0] = hold;
+	HELD_AT[1] = toNumber(n);
+	return filled + raster(frame_over(t), w, h, inout px);
+}
+
+// The program's own calls of its exports, at 1 by 1: js-x86's analysis,
+// which wasm reads, finds a function's kinds from its calls.
+// The later calls are inside the first stinger, so its held paths are
+// called too: filling the held scene, copying it back while filling the
+// next one's slices, filling the rest of the next under the navy, and
+// copying that back.
+own let warm: Pixel[] = buffer(1, 1);
+const warmed: i64 = draw(0, inout warm, 1, 1) + draw(31, inout warm, 1, 1) + draw(31.1, inout warm, 1, 1) + draw(31.22, inout warm, 1, 1) + draw(31.3, inout warm, 1, 1);

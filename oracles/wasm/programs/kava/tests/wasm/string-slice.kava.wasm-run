@@ -1,0 +1,10 @@
+abcdef f   0
+f abcdef abcdef bcdef
+bc   abcdef abcdef abcde
+de  bcde ab  a
+[abcdef|abcdef|][abcdef|abcdef|][abcdef|abcdef|][bcdef|bcde|][cdef|cd|b][def||bc][ef||bcd][f||bcde][abcdef||][bcdef|bcde|][cdef|cd|b][def||bc][ef||bcd][f||bcde][||bcdef][||bcdef][||bcdef]
+a é 日 😀 b 2
+é日 b 😀b 3 aé日😀 5
+aé日😀b  0 aé日😀b 
+ 0 cd true
+[exit 0]

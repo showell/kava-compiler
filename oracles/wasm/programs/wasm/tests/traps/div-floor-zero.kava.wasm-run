@@ -1,0 +1,3 @@
+-4
+kava: i32 division by zero: `divFloor` (div-floor-zero.kava, line 3, column 42)
+[exit 1]

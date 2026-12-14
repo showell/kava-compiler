@@ -1,0 +1,2 @@
+js-to-wasm: kava: unsupported: a \u escape of half a surrogate pair (line 5, column 19)
+[exit 1]

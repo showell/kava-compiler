@@ -1,0 +1,2 @@
+wasm: `Number` of text other than a sign and up to 15 digits is not compiled yet
+[exit 1]

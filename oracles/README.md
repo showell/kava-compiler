@@ -6,6 +6,7 @@ byte for byte, one folder for each part of the compiler:
 - `front_end/`: the front end's (the lexer, parser and resolver);
 - `middle/`, with `found-extra/`: the middle layers';
 - `vm/`, with `vm-extra/`: the bytecode compiler's and the VM's;
+- `wasm/`: the wasm backend's, behaviour rather than bytes;
 - `roc/`: the Roc printers that wrote some of them.
 
 None is edited by hand; each part's refresh script writes it.
@@ -125,6 +126,47 @@ the command printed, then a line `[exit <code>]`.
   `roc/PlacesDump.roc`, the app that runs it; the refresh builds it, and
   the MANIFEST's `places-printer` lines name the files by their git
   hashes.
+
+## The wasm backend's oracles (`wasm/`)
+
+What the OCaml wasm backend is held to (the wasm design's tier P):
+behaviour, not bytes, since the OCaml lowers the typed tree and a module's
+bytes are only the Roc's choices. Written by
+`scripts/refresh_wasm_oracles.shale` from roc-js-interpreter's js-to-wasm at
+the MANIFEST's commit; never edited by hand; checked by
+`scripts/wasm_oracles_gate.shale`.
+
+- `wasm/programs/` mirrors roc-js-interpreter's folders: each typed port
+  (kava/tests/wasm/*.kava, with its `.checked.out` where it has one) beside
+  its untyped original (wasm/tests/*.kava, kept for its `// arguments:`
+  line), the trap programs (wasm/tests/traps/) and the refused ones
+  (wasm/tests/refused/); the races at small sizes (fib and nibble at their
+  paths, the squares race put together from its manifest as
+  `races/squares_race.kava`); and the canvas modules, each put together from
+  its manifest as `canvas/<name>.kava`.
+- Beside each input, by what js-to-wasm does with it:
+  - `.wasm-refusal`: js-to-wasm's refusal, then `[exit 1]`;
+  - `.wasm-run`: what the module printed under wasmtime, then `[exit <n>]`
+    (node through wasm/host.mjs printed the same, which the refresh checks);
+  - `.wasm-counted`, for a run that exits 0: `counted <n>`, the
+    instructions its counted module's blocks ran (Counter.roc's rule, which
+    the OCaml's counted mode ports), and `pages <n>`, the memory's pages
+    once it returned;
+  - `.wasm-exports`, for a canvas module: its export section, one export a
+    line, each function with its type (`draw func (i64 i64) -> (f64)`), no
+    index.
+- Each race's run is also what node prints running the race's strip with
+  the same arguments, which the refresh checks.
+- `wasm/MANIFEST` names the commit, the builds (`js-to-wasm`, `kava`), the
+  counts, the digest of `wasm/programs/`, each race (`race-input <name> <input>
+  <file> <arguments>`) and canvas module (`canvas-module <name> <input>
+  <manifest> <file> <exports>`), the last line of roc-js-interpreter's own
+  wasm/programs.shale at the commit (`programs-verdict`), the watched
+  folders and the sources.
+- The gate holds one recorded golden (fib-recursive's) to node running its
+  original's strip from `middle/`, and the oracles' counts to the
+  `programs-verdict` line, so the goldens stand on a passing
+  wasm/programs.shale at the same commit.
 
 Oracles for later layers come from small Roc apps in this repository
 (`oracles/roc/`) that import roc-js-interpreter's packages by path and

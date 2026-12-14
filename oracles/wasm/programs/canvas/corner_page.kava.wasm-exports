@@ -1,0 +1,6 @@
+main func () -> ()
+_start func () -> ()
+memory memory
+buffer func (i64 i64) -> (i64)
+draw func (f64 i64 i64 i64) -> (f64)
+heap global i32 var

@@ -1,0 +1,9 @@
+n is 42, s is str, ok is true
+0.30000000000000004|0|NaN|Infinity|-Infinity|1e+21|123456789012
+truefalsetrue
+0 plain 0 strstrstr
+ab42cd
+éü😀42 6
+[0:false][1.5:false][3:false][4.5:true][6:true]
+[0:false] 42
+[exit 0]

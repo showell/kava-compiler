@@ -1,0 +1,6 @@
+main func () -> ()
+_start func () -> ()
+memory memory
+state_numbers func (f64) -> (i64)
+plan_numbers func () -> (i64)
+heap global i32 var

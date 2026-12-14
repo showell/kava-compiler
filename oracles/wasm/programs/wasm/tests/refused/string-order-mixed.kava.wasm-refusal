@@ -1,0 +1,2 @@
+js-to-wasm: refused: `<` of a string (code 0, instruction 4)
+[exit 1]
