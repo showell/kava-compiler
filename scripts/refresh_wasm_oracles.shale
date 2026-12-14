@@ -58,10 +58,13 @@
 --
 -- And MANIFEST, beside PROGRAMS: the commit, the builds' keys, the counts,
 -- the digest of PROGRAMS (checks/oracle_digest.exe, which the gate checks),
--- each race's input and arguments, each canvas module's input, file name
--- and exports, the last line of roc-js-interpreter's own wasm/programs.shale
--- run at the same commit (the verdict the goldens were recorded under,
--- which must pass), the watched folders and the sources.
+-- each race's input and arguments, each canvas module's input, file name,
+-- exports and whether it is run, the last line of roc-js-interpreter's own
+-- wasm/programs.shale run at the same commit (the verdict the goldens were
+-- recorded under, which must pass), the watched folders and the sources,
+-- wasmtime's and node's versions (for the reader), and last
+-- `manifest-digest`, git's hash of every line above it, which the gate
+-- checks.
 --
 -- Any output holding Roc's crash banner stops the refresh: a crash is a bug
 -- in the Roc, never an oracle.
@@ -80,9 +83,11 @@ const WASMTIME = "wasmtime:bin/wasmtime"
 const HOST = "repos:roc-js-interpreter/wasm/host.mjs"
 -- What the oracles are written by: js-to-wasm and every package it reads,
 -- the host, and the pinned Roc.
-const WATCHED = {"wasm/roc", "kava/roc", "js/roc", "x86/roc", "native/platform", "wasm/host.mjs", "roc-version"}
--- The inputs.
-const SOURCES = {"kava/tests/wasm", "wasm/tests", "benchmark_kava_programs", "benchmark_races/squares", "canvas"}
+-- wasm/programs.shale is the verdict the goldens stand on; tools/roc_build.shale
+-- and .shale/prelude.shale build js-to-wasm and kava.
+const WATCHED = {"wasm/roc", "kava/roc", "js/roc", "x86/roc", "native/platform", "wasm/host.mjs", "roc-version", "wasm/programs.shale", "tools/roc_build.shale", ".shale/prelude.shale"}
+-- The inputs (kava/lib holds most of the canvas modules' pieces).
+const SOURCES = {"kava/tests/wasm", "wasm/tests", "benchmark_kava_programs", "benchmark_races/squares", "canvas", "kava/lib"}
 const DRIVER_MS = 900000
 const RUN_MS = 120000
 -- The races, each at a small size: name, the input's path under PROGRAMS,
@@ -94,15 +99,18 @@ const RACES = {
   {name = "squares", path = "races/squares_race.kava", file = "squares_race.kava", manifest = "benchmark_races/squares/race.program", args = {"2", "40", "40", "20261203"}},
 }
 -- The canvas modules, as wasm/identity.shale lists them: name, manifest,
--- the file kava names, exports.
+-- the file kava names, exports, and whether it is run: the digests are
+-- WASI commands that print the demo's digest, the canvas demos' strongest
+-- oracle; the pages and the raster are called by a page, so only their
+-- boundaries are held.
 const CANVAS = {
-  {name = "campfire_page", manifest = "canvas/campfire/page.program", file = "kava_scene.kava", exports = "buffer,draw"},
-  {name = "corner_page", manifest = "canvas/corner/page.program", file = "kava_scene.kava", exports = "buffer,draw"},
-  {name = "queens_page", manifest = "canvas/queens/page.program", file = "queens_wasm.kava", exports = "state_numbers,plan_numbers"},
-  {name = "queens_digest", manifest = "canvas/queens/digest.program", file = "queens.kava", exports = ""},
-  {name = "campfire_digest", manifest = "canvas/campfire/digest.program", file = "campfire.kava", exports = ""},
-  {name = "corner_digest", manifest = "canvas/corner/digest_wasm.program", file = "corner.kava", exports = ""},
-  {name = "campfire_raster", manifest = "canvas/campfire/raster_wasm.program", file = "raster_wasm.kava", exports = "input,buffer,render"},
+  {name = "campfire_page", manifest = "canvas/campfire/page.program", file = "kava_scene.kava", exports = "buffer,draw", ran = false},
+  {name = "corner_page", manifest = "canvas/corner/page.program", file = "kava_scene.kava", exports = "buffer,draw", ran = false},
+  {name = "queens_page", manifest = "canvas/queens/page.program", file = "queens_wasm.kava", exports = "state_numbers,plan_numbers", ran = false},
+  {name = "queens_digest", manifest = "canvas/queens/digest.program", file = "queens.kava", exports = "", ran = true},
+  {name = "campfire_digest", manifest = "canvas/campfire/digest.program", file = "campfire.kava", exports = "", ran = true},
+  {name = "corner_digest", manifest = "canvas/corner/digest_wasm.program", file = "corner.kava", exports = "", ran = true},
+  {name = "campfire_raster", manifest = "canvas/campfire/raster_wasm.program", file = "raster_wasm.kava", exports = "input,buffer,render", ran = false},
 }
 const HEX = "0123456789abcdef"
 const PRINTABLE = " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~"
@@ -408,9 +416,9 @@ function exports_of(spaced, label)
 end
 
 -- One input compiled and run: its oracles written beside `at` (its path
--- under PROGRAMS). `counted` is false for a canvas module, which is no WASI
--- command and is only compiled. Tallies go on `c`.
-function oracled(drivers, at, file, exports, text, given, run_it, dir, c)
+-- under PROGRAMS). A canvas module's export boundary is recorded
+-- (`boundary`), and it is run only when `run_it`. Tallies go on `c`.
+function oracled(drivers, at, file, exports, text, given, run_it, boundary, dir, c)
   local made = driven(drivers.exe, file, exports, text, "", at)
   if made.code == 1 then
     -- js-to-wasm ends its refusal with no newline; the line is ended here.
@@ -424,12 +432,12 @@ function oracled(drivers, at, file, exports, text, given, run_it, dir, c)
   local spaced = trim(made.out)
   local module = dir .. "/module.wasm"
   module_written(spaced, module, at)
-  if not run_it then
+  if boundary then
     create(at .. ".wasm-exports", exports_of(spaced, at))
     c.exports = c.exports + 1
     c.files = c.files + 1
-    return "compiled"
   end
+  if not run_it then return "compiled" end
   local w = ran(with_arguments({real(WASMTIME), "run", real(module)}, given), WANT_RUN, {}, "wasmtime " .. at)
   local n = ran(with_arguments({"node", real(HOST), real(module)}, given), WANT_NODE, {WASM_PAGES = "1"}, "node " .. at)
   local said = n.out
@@ -523,7 +531,7 @@ function main()
       c.files = c.files + 1
       tally.checked = tally.checked + 1
     end
-    local how = oracled(drivers, at, name, "", port, program_arguments(original), true, dir, c)
+    local how = oracled(drivers, at, name, "", port, program_arguments(original), true, false, dir, c)
     if how == "refused" then tally.ports_refused = tally.ports_refused + 1 else tally.ports_compiled = tally.ports_compiled + 1 end
     yield()
   end
@@ -536,7 +544,7 @@ function main()
     local text = read(p)
     placed(at, text)
     c.files = c.files + 1
-    if oracled(drivers, at, basename(p), "", text, program_arguments(text), true, dir, c) == "refused" then fail(WHO .. ": js-to-wasm refuses the trap program " .. at) end
+    if oracled(drivers, at, basename(p), "", text, program_arguments(text), true, false, dir, c) == "refused" then fail(WHO .. ": js-to-wasm refuses the trap program " .. at) end
     tally.traps = tally.traps + 1
     yield()
   end
@@ -545,7 +553,7 @@ function main()
     local text = read(p)
     placed(at, text)
     c.files = c.files + 1
-    if oracled(drivers, at, basename(p), "", text, {}, true, dir, c) ~= "refused" then fail(WHO .. ": js-to-wasm compiles the refused program " .. at) end
+    if oracled(drivers, at, basename(p), "", text, {}, true, false, dir, c) ~= "refused" then fail(WHO .. ": js-to-wasm compiles the refused program " .. at) end
     tally.refused = tally.refused + 1
     yield()
   end
@@ -558,7 +566,7 @@ function main()
     local at = PROGRAMS .. "/" .. r.path
     placed(at, text)
     c.files = c.files + 1
-    if oracled(drivers, at, r.file, "", text, r.args, true, dir, c) ~= "ran" then fail(WHO .. ": js-to-wasm refuses the race " .. r.name) end
+    if oracled(drivers, at, r.file, "", text, r.args, true, false, dir, c) ~= "ran" then fail(WHO .. ": js-to-wasm refuses the race " .. r.name) end
     local stripped = run(program_argv({kava.exe, "strip", r.file}, text, ""), {timeout_ms = 120000, whole = 8000000, want = WANT_KAVA})
     if stripped.code ~= 0 then fail(WHO .. ": kava strip " .. r.name .. ": " .. sub(stripped.out, 1, 600)) end
     replace(dir .. "/race.js", stripped.out)
@@ -575,10 +583,14 @@ function main()
     local at = PROGRAMS .. "/canvas/" .. m.name .. ".kava"
     placed(at, text)
     c.files = c.files + 1
-    if oracled(drivers, at, m.file, m.exports, text, {}, false, dir, c) ~= "compiled" then fail(WHO .. ": js-to-wasm refuses the canvas module " .. m.name) end
+    local how = oracled(drivers, at, m.file, m.exports, text, {}, m.ran, true, dir, c)
+    if how == "refused" then fail(WHO .. ": js-to-wasm refuses the canvas module " .. m.name) end
+    if m.ran and not exists(at .. ".wasm-counted") then fail(WHO .. ": the canvas digest " .. m.name .. " did not run to exit 0") end
     local exports = m.exports
     if exports == "" then exports = "-" end
-    push(canvas_lines, "canvas-module\t" .. m.name .. "\tcanvas/" .. m.name .. ".kava\t" .. m.manifest .. "\t" .. m.file .. "\t" .. exports)
+    local ran = "boundary"
+    if m.ran then ran = "run" end
+    push(canvas_lines, "canvas-module\t" .. m.name .. "\tcanvas/" .. m.name .. ".kava\t" .. m.manifest .. "\t" .. m.file .. "\t" .. exports .. "\t" .. ran)
     yield()
   end
   remove_tree(dir)
@@ -598,7 +610,14 @@ function main()
   for l in canvas_lines do push(m, l) end
   for w in WATCHED do push(m, "watched\t" .. w) end
   for s in SOURCES do push(m, "source\t" .. s) end
-  create(MANIFEST, join(m, "\n") .. "\n")
+  -- The runners' versions, for the reader; the gate compares neither.
+  push(m, "wasmtime-version\t" .. trim(must(run({real(WASMTIME), "--version"}, {timeout_ms = 30000, tail = 2, want = WANT_RUN})).out))
+  push(m, "node-version\t" .. trim(must(run({"node", "--version"}, {timeout_ms = 30000, tail = 2, want = WANT_NODE})).out))
+  -- The MANIFEST's own digest, last: git's hash of every line above it,
+  -- so the gate holds the MANIFEST as the digest holds PROGRAMS.
+  local body = join(m, "\n") .. "\n"
+  local own = trim(must(run({"git", "hash-object", "--no-filters", "--stdin"}, {stdin = body, timeout_ms = 30000, tail = 2})).out)
+  create(MANIFEST, body .. "manifest-digest\t" .. own .. "\n")
   print("refresh_wasm_oracles: " .. #originals .. " ports (" .. tally.ports_compiled .. " compiled, " .. tally.ports_refused .. " refused), " .. tally.traps .. " traps, " .. tally.refused .. " refused programs, " .. #RACES .. " races, " .. #CANVAS .. " canvas modules; " .. c.runs .. " runs, " .. c.refusals .. " refusals, " .. c.counted .. " counted with pages, " .. c.exports .. " export boundaries; " .. c.files .. " files under " .. PROGRAMS .. ", from roc-js-interpreter " .. sub(commit, 1, 8))
   return nil
 end

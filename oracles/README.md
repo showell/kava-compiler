@@ -154,15 +154,20 @@ the MANIFEST's commit; never edited by hand; checked by
     once it returned;
   - `.wasm-exports`, for a canvas module: its export section, one export a
     line, each function with its type (`draw func (i64 i64) -> (f64)`), no
-    index.
+    index. The three digests (queens, campfire, corner), WASI commands that
+    print the demo's digest, also have their `.wasm-run` and
+    `.wasm-counted`; the pages and the raster, which a page calls, have
+    their boundary alone.
 - Each race's run is also what node prints running the race's strip with
   the same arguments, which the refresh checks.
 - `wasm/MANIFEST` names the commit, the builds (`js-to-wasm`, `kava`), the
   counts, the digest of `wasm/programs/`, each race (`race-input <name> <input>
   <file> <arguments>`) and canvas module (`canvas-module <name> <input>
-  <manifest> <file> <exports>`), the last line of roc-js-interpreter's own
+  <manifest> <file> <exports> run|boundary`), the last line of roc-js-interpreter's own
   wasm/programs.shale at the commit (`programs-verdict`), the watched
-  folders and the sources.
+  files and folders, the sources, wasmtime's and node's versions (for the
+  reader), and last `manifest-digest`, git's hash of the lines above it,
+  which the gate checks.
 - The gate holds one recorded golden (fib-recursive's) to node running its
   original's strip from `middle/`, and the oracles' counts to the
   `programs-verdict` line, so the goldens stand on a passing

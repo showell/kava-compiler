@@ -3,8 +3,8 @@ commit	cbaa3958ee84d5c3a68af38a6c4abc6156afe291
 branch	master
 js-to-wasm	3926fce8cf605e74
 kava	0a68d8e64cb962cb
-files	503
-digest	e0546c9a699e11c84693e362c5f6b8d0
+files	509
+digest	db33b9b1d74796179cde65cba945ac73
 ports	82
 ports-compiled	79
 ports-refused	3
@@ -13,21 +13,21 @@ traps	39
 refused	37
 races	3
 canvas	7
-runs	121
+runs	124
 refusals	40
-counted	82
+counted	85
 exports	7
 programs-verdict	wasm/programs: 79 typed ports printed under node and under wasmtime what node prints running their originals (3 what their checked builds print, an integer's -0 being 0), 3 ports came to the refusals they wait on, 39 trapped as checked mode traps, exit 1 and its message, under both, and 37 programs came to their refusals
 race-input	fib	benchmark_kava_programs/fibonacci_bignum.kava	fibonacci_bignum.kava	1000
 race-input	nibble	benchmark_kava_programs/nibble_machine.kava	nibble_machine.kava	2
 race-input	squares	races/squares_race.kava	squares_race.kava	2 40 40 20261203
-canvas-module	campfire_page	canvas/campfire_page.kava	canvas/campfire/page.program	kava_scene.kava	buffer,draw
-canvas-module	corner_page	canvas/corner_page.kava	canvas/corner/page.program	kava_scene.kava	buffer,draw
-canvas-module	queens_page	canvas/queens_page.kava	canvas/queens/page.program	queens_wasm.kava	state_numbers,plan_numbers
-canvas-module	queens_digest	canvas/queens_digest.kava	canvas/queens/digest.program	queens.kava	-
-canvas-module	campfire_digest	canvas/campfire_digest.kava	canvas/campfire/digest.program	campfire.kava	-
-canvas-module	corner_digest	canvas/corner_digest.kava	canvas/corner/digest_wasm.program	corner.kava	-
-canvas-module	campfire_raster	canvas/campfire_raster.kava	canvas/campfire/raster_wasm.program	raster_wasm.kava	input,buffer,render
+canvas-module	campfire_page	canvas/campfire_page.kava	canvas/campfire/page.program	kava_scene.kava	buffer,draw	boundary
+canvas-module	corner_page	canvas/corner_page.kava	canvas/corner/page.program	kava_scene.kava	buffer,draw	boundary
+canvas-module	queens_page	canvas/queens_page.kava	canvas/queens/page.program	queens_wasm.kava	state_numbers,plan_numbers	boundary
+canvas-module	queens_digest	canvas/queens_digest.kava	canvas/queens/digest.program	queens.kava	-	run
+canvas-module	campfire_digest	canvas/campfire_digest.kava	canvas/campfire/digest.program	campfire.kava	-	run
+canvas-module	corner_digest	canvas/corner_digest.kava	canvas/corner/digest_wasm.program	corner.kava	-	run
+canvas-module	campfire_raster	canvas/campfire_raster.kava	canvas/campfire/raster_wasm.program	raster_wasm.kava	input,buffer,render	boundary
 watched	wasm/roc
 watched	kava/roc
 watched	js/roc
@@ -35,8 +35,15 @@ watched	x86/roc
 watched	native/platform
 watched	wasm/host.mjs
 watched	roc-version
+watched	wasm/programs.shale
+watched	tools/roc_build.shale
+watched	.shale/prelude.shale
 source	kava/tests/wasm
 source	wasm/tests
 source	benchmark_kava_programs
 source	benchmark_races/squares
 source	canvas
+source	kava/lib
+wasmtime-version	wasmtime 51.0.0 (32656dc48 2026-11-20)
+node-version	v22.23.2
+manifest-digest	b7be1b438e46a36f0cefbc9d6a372d137abf982e
