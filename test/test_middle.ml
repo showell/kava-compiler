@@ -1179,6 +1179,41 @@ let () =
      check "a Desugared call at the Written wrapper call's key breaks F1"
        (match Tree_invariants.check_operation_keys tree with _ -> false | exception Tree_invariants.Broken why -> String.starts_with ~prefix:"F1: a Desugared node at 1:11 is a call at a C1 key" why))
 
+(* F6's spans held to their operands' extents (Tree_invariants.check_spans):
+   the outcome of the check on [text]'s tree after [plant], "holds" or the
+   fault's text. *)
+let spans_outcome ?(plant = fun (tree : Ast.program) -> tree) text =
+  match (Parser.unresolved_program text, Lexer.tokens text) with
+  | Ok tree, Ok tokens -> (match Tree_invariants.check_spans tokens (plant tree) with _ -> "holds" | exception Tree_invariants.Broken why -> why)
+  | _ -> "no parse"
+
+(* [tree]'s first statement's Binary, its span's end moved to [end_offset]. *)
+let binary_end_planted end_offset (tree : Ast.program) : Ast.program =
+  match tree.statements with
+  | Expression (Binary b) :: rest -> { tree with statements = Expression (Binary { b with span = { b.span with end_offset } }) :: rest }
+  | _ -> invalid_arg "binary_end_planted: no Binary first"
+
+let () =
+  (* Literals have no position: their extent is found from the token beside
+     their parent's operator, so a span ending short of one breaks F6. *)
+  same_text "near miss: `a + 1`, as parsed, holds" (spans_outcome "a + 1;\n") "holds";
+  same_text "`a + 1` with its span ending at `+` breaks F6" (spans_outcome ~plant:(binary_end_planted 3) "a + 1;\n")
+    "F6: a Binary at 1:3 spans bytes 0 to 3, but its operands and tokens span 0 to 5";
+  same_text "`(1) + (2 && 3)` with its span ending at `+` breaks F6" (spans_outcome ~plant:(binary_end_planted 5) "(1) + (2 && 3);\n")
+    "F6: a Binary at 1:5 spans bytes 0 to 5, but its operands and tokens span 0 to 14";
+  same_text "near miss: `(1) + (2 && 3)`, as parsed, holds" (spans_outcome "(1) + (2 && 3);\n") "holds";
+  same_text "literal and positionless operands at both ends hold"
+    (spans_outcome
+       "let o = {};\nf(1, 'a',);\nf({ a: 1 });\nx[0] = -1;\ny = true ? null : `t`;\nz = (1 || 2) * f(x => ({}));\nnew C(1);\nw = [1][0];\nv = !(undefined ?? 0);\n")
+    "holds";
+  (* Stack-safe: 100,000-long chains each way, of literals no position places. *)
+  let chain n piece ~between = String.concat between (List.init n (fun _ -> piece)) in
+  same_text "a 100,000-long `&&` chain of literals inside a Binary holds" (spans_outcome ("x = 0 + (" ^ chain 100_000 "1" ~between:" && " ^ ");\n")) "holds";
+  same_text "a 100,000-long left-deep `+` chain holds" (spans_outcome ("x = " ^ chain 100_000 "1" ~between:" + " ^ ";\n")) "holds";
+  (* The parser refuses nesting past Parser_basics.nesting_limit, so the
+     wrapping is held at a depth it parses. *)
+  same_text "400 nested parentheses around a literal hold" (spans_outcome ("x = 0 + " ^ String.make 400 '(' ^ "1" ^ String.make 400 ')' ^ ";\n")) "holds"
+
 let () =
   (* A `for ... of` item over an array written out is given each item. *)
   same_text "an item of numbers written out is no array" (found_of_outcome "for (const n of [1, 2]) {\n  n.join = 0;\n}\n") "found";
