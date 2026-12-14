@@ -129,7 +129,9 @@ val placed : machine -> Heap.cell -> placed
 val allocated : machine -> Heap.cell -> machine
 (* Places the cell and pushes its reference. *)
 val box_of : machine -> int -> int
-val box_content : machine -> int -> Heap.value option
+val box_cell : machine -> int -> Heap.cell
+(* The box's cell: a Heap.Variable or a Heap.Unready_variable; crashes on
+   any other. *)
 val with_box : machine -> int -> Heap.value -> machine
 
 (* The rules' door *)

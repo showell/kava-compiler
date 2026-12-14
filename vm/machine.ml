@@ -480,11 +480,12 @@ let box_of (machine : machine) (slot : int) : int =
   | Heap.Reference id -> id
   | _ -> Crash.crash "Machine.box_of: the compiler names a boxed variable's slot, which holds its box"
 
-let box_content (machine : machine) (box : int) : Heap.value option =
+(* The box's cell, read with no option built: a Heap.Variable or a
+   Heap.Unready_variable. *)
+let box_cell (machine : machine) (box : int) : Heap.cell =
   match Heap_store.cell machine.store box with
-  | Heap.Variable value -> Some value
-  | Heap.Unready_variable -> None
-  | _ -> Crash.crash "Machine.box_content: a boxed slot holds a box"
+  | (Heap.Variable _ | Heap.Unready_variable) as cell -> cell
+  | _ -> Crash.crash "Machine.box_cell: a boxed slot holds a box"
 
 let with_box (machine : machine) (box : int) (value : Heap.value) : machine =
   with_store machine (Heap_store.with_variable machine.store box value)

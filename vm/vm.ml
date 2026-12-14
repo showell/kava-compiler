@@ -1263,7 +1263,7 @@ let first_frame_queued (machine : Machine.machine) (program : Bytecode.program) 
 begin
 let held = (match (program : Bytecode.program).frame with
 | Some (Bytecode.Slot (slot)) -> (Some ((Machine.slot_value (machine) (slot))))
-| Some (Bytecode.Boxed (slot)) -> ((Machine.box_content (machine) ((Machine.box_of (machine) (slot)))))
+| Some (Bytecode.Boxed (slot)) -> (match Machine.box_cell machine (Machine.box_of machine slot) with Heap.Variable value -> Some value | _ -> None)
 | None -> (None)) in
 let closure = (match held with
 | Some (Heap.Reference (id)) -> ((match (Heap_store.cell ((Machine.store machine)) (id)) with

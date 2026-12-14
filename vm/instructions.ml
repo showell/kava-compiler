@@ -92,25 +92,25 @@ end
 let boxed_loaded (machine : Machine.machine) (({ slot = slot; name = name; at = 
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 60) *)
 at; _ } : Bytecode.named) : Bytecode.named) : Machine.machine =
-(match (Machine.box_content (machine) ((Machine.box_of (machine) (slot)))) with
-| Some (value) -> ((Machine.pushed (machine) (value)))
-| None -> ((Machine.with_error (machine) (Heap.Reference_error) ((Value_rules.unready_message (name))) (at))))
+(match (Machine.box_cell (machine) ((Machine.box_of (machine) (slot)))) with
+| Heap.Variable (value) -> ((Machine.pushed (machine) (value)))
+| _ (* unready *) -> ((Machine.with_error (machine) (Heap.Reference_error) ((Value_rules.unready_message (name))) (at))))
 
 let boxed_peeked (machine : Machine.machine) (slot : int) : Machine.machine =
-(match (Machine.box_content (machine) ((Machine.box_of (machine) (slot)))) with
-| Some (value) -> ((Machine.pushed (machine) (value)))
-| None -> ((Machine.pushed (machine) (Heap.Undefined))))
+(match (Machine.box_cell (machine) ((Machine.box_of (machine) (slot)))) with
+| Heap.Variable (value) -> ((Machine.pushed (machine) (value)))
+| _ (* unready *) -> ((Machine.pushed (machine) (Heap.Undefined))))
 
 let boxed_stored (machine : Machine.machine) (({ slot = slot; name = name; kind = kind; at = 
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 79) *)
 at; _ } : Bytecode.assigned) : Bytecode.assigned) : Machine.machine =
 begin
 let box = (Machine.box_of (machine) (slot)) in
-(match ((Machine.box_content (machine) (box)), kind) with
-| (None, _) -> ((Machine.with_error (machine) (Heap.Reference_error) ((Value_rules.unready_message (name))) (at)))
-| (Some (_), Bytecode.Fixed) -> ((Machine.with_error (machine) (Heap.Type_error) ("Assignment to constant variable.") (at)))
-| (Some (_), Bytecode.Mutable) -> ((Machine.with_box (machine) (box) ((Machine.value_at (machine) (1)))))
-| (Some (_), Bytecode.Self_name) -> ((Crash.crash "Instructions: Compile refuses a SelfName's write")))
+(match ((Machine.box_cell (machine) (box)), kind) with
+| (Heap.Variable (_), Bytecode.Fixed) -> ((Machine.with_error (machine) (Heap.Type_error) ("Assignment to constant variable.") (at)))
+| (Heap.Variable (_), Bytecode.Mutable) -> ((Machine.with_box (machine) (box) ((Machine.value_at (machine) (1)))))
+| (Heap.Variable (_), Bytecode.Self_name) -> ((Crash.crash "Instructions: Compile refuses a SelfName's write"))
+| (_ (* unready *), _) -> ((Machine.with_error (machine) (Heap.Reference_error) ((Value_rules.unready_message (name))) (at))))
 end
 
 let boxed_set (machine : Machine.machine) (slot : int) : Machine.machine =
@@ -126,9 +126,9 @@ end
 
 let box_copied (machine : Machine.machine) (slot : int) : Machine.machine =
 begin
-let cell = (match (Machine.box_content (machine) ((Machine.box_of (machine) (slot)))) with
-| Some (value) -> (Heap.Variable (value))
-| None -> (Heap.Unready_variable)) in
+let cell = (match (Machine.box_cell (machine) ((Machine.box_of (machine) (slot)))) with
+| Heap.Variable (value) -> (Heap.Variable (value))
+| _ (* unready *) -> (Heap.Unready_variable)) in
 let ({ machine = made; id = id; _ } : Machine.placed) = (Machine.placed (machine) (cell)) in
 (Machine.with_slot (made) (slot) (Heap.Reference (id)))
 end
@@ -373,15 +373,15 @@ let local_updated (machine : Machine.machine) (slot : int) (step : Bytecode.upda
 let boxed_updated (machine : Machine.machine) (({ slot = slot; name = name; kind = kind; step = step; _ } : boxed_updated_argument) : boxed_updated_argument) : Machine.machine =
 begin
 let box = (Machine.box_of (machine) (slot)) in
-(match (Machine.box_content (machine) (box)) with
-| None -> ((Machine.with_error (machine) (Heap.Reference_error) ((Value_rules.unready_message (name))) ((step : Bytecode.update).at)))
-| Some (Heap.Number (old)) -> ((match kind with
+(match (Machine.box_cell (machine) (box)) with
+| Heap.Variable (Heap.Number (old)) -> ((match kind with
 | Bytecode.Fixed -> ((Machine.with_error (machine) (Heap.Type_error) ("Assignment to constant variable.") ((step : Bytecode.update).at)))
 | Bytecode.Mutable -> ((let evaluated_1 = (Machine.with_box (machine) (box) (Heap.Number ((F64.plus (old) ((step : Bytecode.update).delta))))) in
 let evaluated_2 = (update_answer (step) (old)) in
 (Machine.pushed (evaluated_1) (evaluated_2))))
 | Bytecode.Self_name -> ((Crash.crash "Instructions: Compile refuses every write to a SelfName"))))
-| Some (current) -> ((not_a_number_update (machine) (current) ((step : Bytecode.update).at))))
+| Heap.Variable (current) -> ((not_a_number_update (machine) (current) ((step : Bytecode.update).at)))
+| _ (* unready *) -> ((Machine.with_error (machine) (Heap.Reference_error) ((Value_rules.unready_message (name))) ((step : Bytecode.update).at))))
 end
 
 let fixed_updated (machine : Machine.machine) (
