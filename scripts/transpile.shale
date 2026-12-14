@@ -76,7 +76,7 @@ const PORT = arg("port", "port")
 -- front_end/'s modules written by hand, never cut over from a Roc module:
 -- not context for a run (front_end.ml composes Parser and Resolve;
 -- shared_refusal.ml holds refusal texts several parse sites share).
-const HAND_ONLY = {"front_end/front_end.ml", "front_end/shared_refusal.ml"}
+const HAND_ONLY = {"front_end/front_end.ml", "front_end/shared_refusal.ml", "front_end/long_lists.ml"}
 const OUT_ML = re_replace(re_replace(arg("out", "generated"), "^(\\./)+", ""), "/+$", "")
 const CONTEXT = arg("context", "")
 -- The hand OCaml the output is built with, where main.exe looks for the
