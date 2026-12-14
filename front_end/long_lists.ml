@@ -1,4 +1,4 @@
-(* List functions walked without the stack. *)
+(* List functions walked without the stack (long_lists.mli says why). *)
 
 let map f items = List.rev (List.rev_map f items)
 
@@ -9,3 +9,5 @@ let mapi f items =
 let concat_map f items = List.rev (List.fold_left (fun newest_first item -> List.rev_append (f item) newest_first) [] items)
 
 let append first second = List.rev_append (List.rev first) second
+
+let combine firsts seconds = List.rev (List.rev_map2 (fun first second -> (first, second)) firsts seconds)

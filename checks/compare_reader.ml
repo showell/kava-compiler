@@ -15,7 +15,7 @@ let read path = In_channel.with_open_bin path In_channel.input_all
 
 let rec programs folder =
   Sys.readdir folder |> Array.to_list |> List.sort compare
-  |> Middle.Long_lists.concat_map (fun name ->
+  |> Long_lists.concat_map (fun name ->
          let path = Filename.concat folder name in
          if Sys.is_directory path then programs path else if Filename.check_suffix name ".kava" then [ path ] else [])
 
