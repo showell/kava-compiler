@@ -1,5 +1,6 @@
-(* Generated from js/roc/Compile.roc by the transpiler (transpiler/, scripts/transpile.shale). Never edited by hand: fix the
-   transpiler, the support library or the Roc. *)
+(* Cut over from the transpiler's output for js/roc/Compile.roc at commit
+   f7166ccb; owned and improved by hand since (docs/PLAN.md, "The cutover,
+   layer by layer"). *)
 
 open Roc
 
@@ -102,16 +103,6 @@ at : Lexer.source_position }
 type function_made_result = 
 (* port-suspect 2 anonymous-record-type: named for the record function_made takes as result (Roc line 1104) *)
 { state : state; op : Bytecode.op }
-
-type parameters_bound_patterns = 
-(* port-suspect 2 anonymous-record-type: named for the record parameters_bound takes as patterns (Roc line 1158) *)
-Roc_shaped_ast.parameter_binding_patterned
-
-type parameters_bound_argument = 
-(* port-suspect 2 anonymous-record-type: named for the record parameters_bound takes as argument (Roc line 1158) *)
-{ patterns : parameters_bound_patterns; packed : int; 
-(* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 1158) *)
-at : Lexer.source_position }
 
 type name_read_argument = 
 (* port-suspect 2 anonymous-record-type: named for the record name_read takes as argument (Roc line 1386) *)
@@ -515,7 +506,7 @@ let is_undeclared_outside_node (state : state) (tree : Roc_shaped_ast.expression
 (match tree with
 | Roc_shaped_ast.Name (name, slot, _) -> (begin
 let undeclared = ((((reached_of (state) (slot))).reached) = (Undeclared)) in
-((undeclared) && ((not ((Roc_shaped_ast.is_node_global (name))))))
+((undeclared) && ((not ((Node_globals.is_node_global (name))))))
 end)
 | _ -> (false))
 
@@ -689,9 +680,9 @@ let inner = ({ (state) with functions = (Rlist.append ((state).functions) (no_fu
 let entered = (entered_scope (inner) (({ names = (definition : Roc_shaped_ast.function_definition).function_names; kinds = (kinds_of ((definition : Roc_shaped_ast.function_definition).function_names) ((definition : Roc_shaped_ast.function_definition).function_statements)); parameters = ready; capture = (definition : Roc_shaped_ast.function_definition).function_capture; boxes = At_call } : layout))) in
 let taken = (match (definition : Roc_shaped_ast.function_definition).function_binding with
 | Roc_shaped_ast.Plain -> (({ state = (entered : compiled).state; ops = Rlist.empty; arguments = Bytecode.Each (ready) } : function_made_arguments_ops_state))
-| Roc_shaped_ast.Patterned (patterns) -> (begin
+| Roc_shaped_ast.Patterned { items; rest } -> (begin
 let ({ state = placed; slot = packed; _ } : with_hidden_slots_result) = (with_hidden_slots ((entered : compiled).state) (1)) in
-let bound = (parameters_bound (placed) ~patterns:(patterns) ~packed:(packed) ~at:((definition : Roc_shaped_ast.function_definition).function_position)) in
+let bound = (parameters_bound (placed) ~items:(items) ~rest:(rest) ~packed:(packed) ~at:((definition : Roc_shaped_ast.function_definition).function_position)) in
 ({ state = (bound : compiled).state; ops = (bound : compiled).ops; arguments = Bytecode.Packed (packed) } : function_made_arguments_ops_state)
 end)) in
 let body = (block_body ((taken : function_made_arguments_ops_state).state) ((definition : Roc_shaped_ast.function_definition).function_statements)) in
@@ -710,14 +701,14 @@ let evaluated_3 = (Rlist.drop_last ((done_ : state).scopes) (1)) in
 (c).from))); definition = boxed }) } : function_made_result)
 end
 
-and parameters_bound (state : state) ~patterns:(patterns) ~packed:(packed) ~at:(
+and parameters_bound (state : state) ~items:(items : Roc_shaped_ast.parameter Rlist.t) ~rest:(rest : Roc_shaped_ast.rest) ~packed:(packed) ~at:(
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 1159) *)
 at) : compiled =
 begin
 let state' = ref (state) in
 let ops = ref (Rlist.empty) in
 let i = ref (0) in
-Rlist.iter ((patterns : Roc_shaped_ast.parameter_binding_patterned).items) (fun item ->
+Rlist.iter (items) (fun item ->
 begin
 let given = (defaulted (!state') ((item : Roc_shaped_ast.parameter).parameter_default)) in
 let bound = (pattern_bound ((given : compiled).state) ((item : Roc_shaped_ast.parameter).parameter_pattern) (({ how = Declaring; origin = Value_rules.Argument; at = at } : pattern_binding))) in
@@ -732,7 +723,7 @@ ops :=
 i := ((!i) + (1));
 ()
 end);
-(match (patterns : Roc_shaped_ast.parameter_binding_patterned).rest with
+(match rest with
 | Roc_shaped_ast.No_rest -> ((compiled (!state') (!ops)))
 | Roc_shaped_ast.Rest_of (inner) -> (begin
 let bound = (pattern_bound (!state') (inner) (({ how = Declaring; origin = Value_rules.Nested; at = at } : pattern_binding))) in

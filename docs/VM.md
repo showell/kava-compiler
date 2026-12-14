@@ -19,6 +19,19 @@ oracle byte for byte, cut over, improve by hand.
 Everything below was read at roc-js-interpreter 4ed59954 (the oracles'
 commit) and kava-compiler a396c5a.
 
+**Where the VM lives now.** The 16 modules the transpiler wrote (Heap,
+Inspect, ValueRules, Bytecode, Compile, BytecodeLines, ArrayRules,
+CollectionRules, StringRules, BuiltinRules, Canvas, Collector, Events,
+Machine, Instructions, Vm) were cut over from generated/ to `vm/`, their
+own dune library `vm`, at roc-js-interpreter f7166ccb, their bodies
+unchanged but for what the middle's regenerated tree types required
+(Compile matches `Patterned { items; rest }` by field; Node's global names
+moved to vm/node_globals.ml). They are hand-owned now, and still read the
+Roc-shaped tree until the cutover's later steps make Compile read the hand
+Ast. The places the bytecode carries are held by their own oracle,
+`.places` and `.canvas-places` (docs/GATES.md, "The places oracle and its
+compare"), which the `.dump` format doesn't print.
+
 ## 1. The pipeline
 
 ```
@@ -140,6 +153,7 @@ exists:
 |---|---|---|---|
 | `vm-numbers 1` | a new printer app in oracles/roc (below) | ValueRules' arithmetic, bit operations and conversions, Math's functions and NumberText.text_for over a fixed table of operands | V1, before anything runs |
 | `.dump` | js-dump on every corpus program | Compile.program's bytecode, js-dump's format, or the compiler's refusal | V2 |
+| `.places`, `.canvas-places` | oracles/roc/BytecodePlaces.roc (the printer app's `places` mode) on every input that compiles | the bytecode's places: each code's form and declarations, every placed instruction's `<line>:<column>`, the program's frame | V2, the backends' joins |
 | `.out` | js-vm on every corpus and refused program, console playground program and stripped kava program | stdout and the exit code | V5, end to end |
 | `.counts` | js-vm `--counts`, both schedules (`Doubling`, `--collect-at-every-allocation`) | steps, the heap's cells, live cells, collections: the allocator, the collector's schedule and its roots, exactly | V4, V5 |
 | `.log` | js-canvas, as js/canvas.shale runs it | the canvas samples' logs (a copy of the goldens, checked equal at refresh) and canvas_rails' stops | V4's Canvas, V5, the drivers |

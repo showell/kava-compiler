@@ -1,4 +1,5 @@
--- scripts/suspects.shale: the suspicion markers in generated/ and front_end/, highest score
+-- budget: steps=20000000
+-- scripts/suspects.shale: the suspicion markers in generated/, front_end/ and vm/, highest score
 -- first, then by file and line. From the repository's root:
 --
 --   shale scripts/suspects.shale          every marker
@@ -13,7 +14,10 @@ const MARKER = "\\(\\* port-suspect (\\d+) ([a-z0-9-]+): (.*) \\*\\)"
 function main()
   local found = {}
   local files = sort(glob("generated/*.ml"))
-  for p in sort(glob("front_end/*.ml")) do push(files, p) end
+  for folder in {"front_end", "vm"} do
+    if not exists(folder) then fail("scripts/suspects.shale: no folder " .. folder .. "/ (moved or renamed?)") end
+    for p in sort(glob(folder .. "/*.ml")) do push(files, p) end
+  end
   for p in files do
     for h in re_lines(read(p), MARKER) do
       local m = re_find(h.text, MARKER)
@@ -28,7 +32,7 @@ function main()
   local shown = ranked
   if TOP > 0 then shown = take(ranked, TOP) end
   for f in shown do print(f.score .. "\t" .. f.kind .. "\t" .. f.place .. "\t" .. f.why) end
-  print("suspects: " .. #found .. " markers in generated/ and front_end/")
+  print("suspects: " .. #found .. " markers in generated/, front_end/ and vm/")
   return nil
 end
 

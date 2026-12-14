@@ -1,5 +1,6 @@
-(* Generated from js/roc/ValueRules.roc by the transpiler (transpiler/, scripts/transpile.shale). Never edited by hand: fix the
-   transpiler, the support library or the Roc. *)
+(* Cut over from the transpiler's output for js/roc/ValueRules.roc at commit
+   f7166ccb; owned and improved by hand since (docs/PLAN.md, "The cutover,
+   layer by layer"). *)
 
 open Roc
 
@@ -544,7 +545,7 @@ let unready_message (name : Rstr.t) : Rstr.t =
 ("Cannot access '" ^ (name) ^ "' before initialization")
 
 let missing_name_got (machine : machine) (name : Rstr.t) (site : Lexer.source_position) : got =
-(if (Roc_shaped_ast.is_node_global (name)) then (begin
+(if (Node_globals.is_node_global (name)) then (begin
 (fault_got (machine) (("unsupported: the builtin `" ^ (name) ^ "`" ^ ((line_note (site))))))
 end)
 else (begin

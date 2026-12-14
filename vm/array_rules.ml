@@ -1,5 +1,6 @@
-(* Generated from js/roc/ArrayRules.roc by the transpiler (transpiler/, scripts/transpile.shale). Never edited by hand: fix the
-   transpiler, the support library or the Roc. *)
+(* Cut over from the transpiler's output for js/roc/ArrayRules.roc at commit
+   f7166ccb; owned and improved by hand since (docs/PLAN.md, "The cutover,
+   layer by layer"). *)
 
 open Roc
 

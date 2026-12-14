@@ -1,8 +1,7 @@
 ; The OCaml of the layers not yet cut over, written by the transpiler
 ; (scripts/transpile.shale), one .ml per .roc, never edited by hand. A layer
 ; whose oracles pass moves to front_end/ (docs/PLAN.md). Now kava's middle,
-; U1 to U3 (docs/MIDDLE.md), and the VM's V1 and V2 with the bytecode
-; printer (docs/VM.md, lane 2).
+; U1 to U3 (docs/MIDDLE.md). The VM was cut over to vm/ (docs/VM.md).
 (library
  (name port)
  (wrapped false)

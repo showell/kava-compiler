@@ -280,8 +280,8 @@ corpus, the refused programs, the playground's console programs and its
 two kava programs as kava strips them), and js-canvas's log for each
 canvas sample and rails program, and for this repository's own inputs
 (`oracles/vm-extra/`, limits the corpus never reaches), written by `scripts/refresh_vm_oracles.shale`
-into `oracles/vm/` (oracles/README.md). Three checks read them: checks/compare_bytecode.ml,
-checks/compare_numbers.ml and checks/compare_vm.ml (below). The
+into `oracles/vm/` (oracles/README.md). Four checks read them: checks/compare_bytecode.ml,
+checks/compare_places.ml, checks/compare_numbers.ml and checks/compare_vm.ml (below). The
 refresh takes about a minute (203 inputs, 767 runs of the dev builds),
 and itself checks that each run collecting at every allocation prints what
 the doubling run prints, that each sample's log is its golden, that no
@@ -343,6 +343,30 @@ this one, js/dump/loop.js's bytecode is held to js/dump/loop.txt too
 as many as the VM MANIFEST's `dump-exit-0`, `dump-exit-1`,
 `canvas-dump-exit-0` and `canvas-dump-exit-1` (plus the golden). A byte compare naming the first
 differing line needs no plant (above).
+
+**The places oracle and its compare** (`checks/compare_places.exe`, about
+0.2 s; gate 3's `vm places N of N` line). The `.dump` format prints no
+place, yet the bytecode carries source places the backends join their
+facts by (a declaration's `at`, MakeArray's, GetIndex's), and the VM's
+cutover reshapes Compile; so the refresh also writes, for every console
+input whose dump compiles, `<input>.places`, and for every canvas input
+that compiles, `<input>.canvas-places`: oracles/roc/BytecodePlaces.roc's
+text, run by the printer app's `places` mode. Its format, per code:
+`code <n>[ (main)]: form <Form>`, then `declaration <slot> <line>:<column>`
+for each declaration, then `<pc>  <Tag> <line>:<column>` for every
+instruction that carries a place (MakeClosure's is its function's), and
+last the program's `frame Slot <n>`, `frame Boxed <n>` or `frame none`.
+The trees some instructions carry (Construct's callee, IterStart's and
+AppendSpread's source, a destructure's origin) are not printed. The port's
+places are printed by a hand printer, `checks/bytecode_places.ml`, and
+held byte for byte; their count must be the VM MANIFEST's `places` plus
+`canvas-places`. The VM gate checks that every compiled input has its
+places oracle and a refused one none, each ending `[exit 0]`, and that
+BytecodePlaces.roc is the file the MANIFEST's third `bytecode-printer`
+line names. Planted when written: a column + 1 in one `.places` file
+failed the compare, naming the file and line. This oracle outlives the
+bytecode compare: it retires only when the backends' own oracles hold
+their joins.
 
 The VM gate's last two checks, **the numbers oracle** and **its copies**:
 oracles/vm/numbers/ (`vm-numbers 1`, scripts/refresh_vm_numbers.shale's)
@@ -482,15 +506,19 @@ retired with the token oracle) and the parser layer (Ast, NumberText,
 ParserBasics, Parser, ClassDesugaring, ScopeLayout and the printer
 AstLines; Shared_refusal, split out of ParserBasics by hand since) are
 cut over, and so is Resolve. Since the middle-u12c lane, `generated/`
-holds kava's middle (U1 to U3 now, docs/MIDDLE.md), and since the
-vm-v1v2 lane the VM's V1 and V2 with the bytecode printer (V3 to V5
-since the vm-v3v4 and vm-v5 lanes)
-(oracles/roc/BytecodeLines.roc; docs/VM.md), their entries in
+holds kava's middle (U1 to U3 now, docs/MIDDLE.md), its entries in
 port/entry_points.txt, all one run: roc-types reads
 oracles/roc/PortTypes.roc, an app that imports them all, from the run's
 scratch copy of oracles/roc/ whose package paths reach the
 roc-js-interpreter checkout (Roc takes only relative ones). The gate
-regenerates it on every run (about 25 s). A full run takes its modules from generated/'s first lines and
+regenerates it on every run (about 15 s). The VM (V1 to V5 and the
+bytecode printer, 16 modules) was transpiled here too, and is cut over to
+`vm/` (its own dune library, `vm`, hand-owned; docs/VM.md): it left the
+run's entry points and PortTypes.roc, and the middle's generated
+Roc_shaped_ast changed with it (the owner accepted it): its type order,
+ParameterBinding's Patterned an inline record, and `node_global_names`
+and `is_node_global` no longer emitted (vm/node_globals.ml holds them by
+hand now). A full run takes its modules from generated/'s first lines and
 transpile.shale orders them canonically (each after the run's modules it
 imports, ties alphabetical), the order a named run (the probe) uses too.
 `shale gates.shale source=<checkout>` regenerates from another
@@ -577,7 +605,7 @@ included. Comments and strings name no call: both are taken out as OCaml's
 lexer reads them (a string inside a comment is a string; a character
 literal such as '"' starts none), each newline kept so line numbers hold.
 
-- **past 63 bits**: a call, in `generated/` or `front_end/`, of a library
+- **past 63 bits**: a call, in `generated/`, `front_end/` or `vm/`, of a library
   function that raises `Crash.past_63_bits`, directly or through another
   library function that does (found by reading `roc_builtins/`, its comments left
   out, every `let`, `let rec` and `and`, to a fixed point; so a new one is
