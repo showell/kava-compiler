@@ -30,7 +30,7 @@ let owned_declared ~name ~slot ~(at : Lexer.source_position) ~count ~(init : Ast
    reader's, or shared for each. *)
 let callee_known ~name ~slot ~(definition : 'name Ast.function_shape) (flow : flow) =
   let holds =
-    match Ownership_facts.parameters_at (facts flow.walk) definition.position.offset with
+    match Ownership_facts.parameters_at (facts flow.walk) definition.position with
     | Some fact -> fact.holds
     | None -> Long_lists.map shared_hold (Ast.parameter_names definition.parameters)
   in

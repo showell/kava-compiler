@@ -673,10 +673,17 @@ let () =
   check "a bare argument is shared" (Ownership_facts.argument_hold_at facts 0 = Shared);
   let held = Ownership_facts.facts (facts_of "function f(own a, lent b) { return a; }\nf(own x, lent y);\n") in
   check "a function's holds, by its offset"
-    (match Ownership_facts.parameters_at held 0 with
+    (match Ownership_facts.parameters_at held { line = 1; column = 1; offset = 0; origin = Written } with
      | Some { holds = [ { name = "a"; hold = Owned }; { name = "b"; hold = Lent } ]; _ } -> true
      | _ -> false);
-  check "near miss: no function starts at another offset" (Ownership_facts.parameters_at held 9 = None);
+  check "near miss: no function starts at another offset" (Ownership_facts.parameters_at held { line = 1; column = 10; offset = 9; origin = Written } = None);
+  check "near miss: a Desugared function at that offset has none of its facts"
+    (Ownership_facts.parameters_at held { line = 1; column = 1; offset = 0; origin = Desugared } = None);
+  check "two facts at one offset are kava's fault, never one hiding the other"
+    (let reader = facts_of "function f(own a) { return a; }\n" in
+     match Ownership_facts.facts { reader with parameter_holds = reader.parameter_holds @ reader.parameter_holds } with
+     | _ -> false
+     | exception Invalid_argument _ -> true);
   check "an `own` argument's hold, by its first token after the word" (Ownership_facts.argument_hold_at held 46 = Owned);
   check "a `lent` argument's" (Ownership_facts.argument_hold_at held 54 = Lent);
   check "the functions' offsets, in order" (Ownership_facts.parameter_offsets held = [ 0 ]);
@@ -1069,9 +1076,13 @@ let () =
     "defaults 1:12 defaults: `g`'s parameter `a` has a default value, but a function takes exactly the parameters it declares: drop the default and pass the value at the call";
   same_text "an arrow written in place names no function" (found_of_outcome "console.log([1].map((a = 1) => a));\n")
     "defaults 1:22 defaults: a function's parameter `a` has a default value, but a function takes exactly the parameters it declares: drop the default and pass the value at the call";
-  same_text "an arrow's default inside a constructor is named for the constructor, as the Roc names it"
+  same_text "an arrow's default inside a constructor is the arrow's, not the constructor's (the Roc names it the constructor's)"
     (found_of_outcome "class C {\n  constructor() {\n    this.a = [2].map((a = 1) => a);\n  }\n}\nconsole.log(new C().a);\n")
-    "defaults 3:23 defaults: class `C`'s constructor's parameter `a` has a default value, but a function takes exactly the parameters it declares: drop the default and pass the value at the call";
+    "defaults 3:23 defaults: a function's parameter `a` has a default value, but a function takes exactly the parameters it declares: drop the default and pass the value at the call";
+  same_text "near miss: the constructor's own parameter's default is the constructor's, with a callback in its body"
+    (found_of_outcome "class C {\n  constructor(b = 2) {\n    this.a = [2].map((a) => a);\n  }\n}\nconsole.log(new C().a);\n")
+    "defaults 2:15 defaults: class `C`'s constructor's parameter `b` has a default value, but a function takes exactly the parameters it declares: drop the default and pass the value at the call";
+
   same_text "a pattern's default that is no literal is refused" (found_of_outcome "function f() {\n  return 1;\n}\nconst [a = f()] = [1];\nconsole.log(a);\n")
     "defaults 4:8 defaults: this default value is no literal, and a pattern's default is a literal (a number, a string, a boolean, `null` or `undefined`) or nothing: read the item, then test it: `const v = a === undefined ? d : a`";
   same_text "near miss: a literal default, a negative number" (found_of_outcome "const [a = -1] = [1];\nconsole.log(a);\n") "found";
@@ -1132,6 +1143,108 @@ let () =
   let ratio = walk_words (chain 8000) /. walk_words (chain 2000) in
   check (Printf.sprintf "the bindings walk and the receiver kinds grow linearly: words ratio %.2f at 2000 against 8000 variables (bound %.1f)" ratio words_ratio_bound)
     (ratio <= words_ratio_bound)
+
+let () =
+  (* A named function expression: its wrapper and the function it wraps
+     both start at `function`; the reader's facts there are the wrapped
+     function's, and the wrapper, Desugared, takes none of them. *)
+  same_text "a named function expression's `lent` parameter is held in its own body"
+    (found_of_outcome "const f = function g(lent q) {\n  return q.take(0);\n};\nown const a = [[1]];\nconsole.log(f(lent a));\n")
+    "found 2:10 `q` is lent, and `take` would change it: lend it for change instead (`inout q`)";
+  same_text "near miss: `inout`, placed" (found_of_outcome "const f = function g(inout q) {\n  return q.take(0);\n};\nown const a = [[1]];\nconsole.log(f(inout a));\n")
+    "found";
+  same_text "a named function expression's typed parameter, read once at its offset"
+    (found_of_outcome "const f = function g(own xs: number[]): number {\n  return xs.length;\n};\nown const a = [1];\nconsole.log(f(own a));\n") "found";
+  (match Parser.unresolved_program "const f = function g() { return 1; };\n" with
+   | Error _ -> check "the F1 plant's program parses" false
+   | Ok tree ->
+     check "near miss: the tree as parsed holds no Desugared node at a C1 key"
+       (match Tree_invariants.check_operation_keys tree with _ -> true | exception Tree_invariants.Broken _ -> false);
+     (* The plant: the wrapper's return made a Desugared call at `function`,
+        where the Written wrapper call is keyed. *)
+     let planted_return (s : Ast.statement) : Ast.statement =
+       match s with
+       | Return (Name (_, _, position) as callee) ->
+         Return (Call { callee; arguments = []; position; span = { start_offset = position.offset; end_offset = position.offset + 8 } })
+       | other -> other
+     in
+     let planted (s : Ast.statement) : Ast.statement =
+       match s with
+       | Declare (binding, [ ({ init = Some (Call ({ callee = Function wrapper; _ } as call)); _ } as declarator) ]) ->
+         let wrapper = { wrapper with statements = List.map planted_return wrapper.statements } in
+         Declare (binding, [ { declarator with init = Some (Call { call with callee = Function wrapper }) } ])
+       | other -> other
+     in
+     let tree = { tree with statements = List.map planted tree.statements } in
+     check "a Desugared call at the Written wrapper call's key breaks F1"
+       (match Tree_invariants.check_operation_keys tree with _ -> false | exception Tree_invariants.Broken why -> String.starts_with ~prefix:"F1: a Desugared node at 1:11 is a call at a C1 key" why))
+
+let () =
+  (* A `for ... of` item over an array written out is given each item. *)
+  same_text "an item of numbers written out is no array" (found_of_outcome "for (const n of [1, 2]) {\n  n.join = 0;\n}\n") "found";
+  same_text "near miss: an item of arrays written out is an array"
+    (found_of_outcome "for (const n of [[1], [2]]) {\n  n.join = 0;\n}\n")
+    "builtins 2:3 builtins: this writes over an array's `join`, and kava's builtins are fixed: name your own function instead";
+  same_text "an item of strings and arrays mixed is unknown" (found_of_outcome "for (const n of [\"a\", [2]]) {\n  n.slice = 0;\n}\n") "found";
+  same_text "an item of a spread is unread" (found_of_outcome "const xs = [[1]];\nfor (const n of [...xs]) {\n  n.join = 0;\n}\n") "found";
+  (* Receiver kinds follow bindings, never spellings. *)
+  same_text "an inner array shadowing an outer string is an array"
+    (found_of_outcome "const xs = \"s\";\nfunction f() {\n  const xs = [1];\n  xs.push = 1;\n}\nf();\n")
+    "builtins 4:3 builtins: this writes over an array's `push`, and kava's builtins are fixed: name your own function instead";
+  same_text "near miss: an inner string shadowing an outer array is a string, whose `push` is no builtin"
+    (found_of_outcome "const xs = [1];\nfunction f() {\n  const xs = \"s\";\n  xs.push = 1;\n}\nf();\n") "found";
+  (* The known gaps of the builtins and math rules (the owner's to decide):
+     each passes today. *)
+  List.iter
+    (fun (said, text) -> same_text ("known gap, passes today: " ^ said) (found_of_outcome text) "found")
+    [ ("a write through a parameter", "function f(xs) {\n  xs.push = 1;\n}\nf([1]);\n");
+      ("a write through `__proto__`", "[].__proto__.push = 1;\n");
+      ("Object.assign on a prototype", "Object.assign(Array.prototype, { push: 1 });\n");
+      ("a write of a builtin's name on a member's value", "const o = { a: [1] };\no.a.push = 1;\n");
+      ("a global's prototype reached through `globalThis`", "globalThis.Array.prototype.push = 1;\n");
+      ("a global's prototype through an alias", "const A = Array;\nA.prototype.push = 1;\n");
+      ("`Math` reached through `globalThis`", "console.log(globalThis.Math.pow(2, 3));\n") ]
+
+let () =
+  (* Item 6's near misses. *)
+  same_text "near miss: a claim on a declared function, not an arrow" (found_of_outcome "function f(n: i64): i64 cost linear(n) {\n  return n;\n}\nsize f(n) {\n  return [n];\n}\nconsole.log(f(1));\n") "found";
+  same_text "near miss: ordinary code declaring another name" (found_of_outcome "ghost let seen = 0;\nfunction f() {\n  let unseen = 1;\n  return unseen;\n}\nconsole.log(f());\n") "found";
+  same_text "near miss: a difference's smaller side a number"
+    (found_of_outcome "function total(n: i64, k: i64): i64 cost linear(n - k) {\n  return n;\n}\nsize total(n) {\n  return [n, 0];\n}\nconsole.log(total(2, 1));\n") "found";
+  let given ?(spread = false) count : Coercions.call_given = { argument_count = count; has_spread = spread; receiver = Unspelled } in
+  same_text "near miss: `Math.max` given two plain arguments" (fault_text (Coercions.arity_fault (Of_math "max") (given 2))) "<held>";
+  same_text "near miss: an array's `pop` given none" (fault_text (Coercions.arity_fault (Of_array "pop") (given 0))) "<held>";
+  let parameters_count outcome = match outcome with Ok rules -> string_of_int (List.length rules) | Error why -> why in
+  same_text "near miss: a global the table lists, beside the timers" (parameters_count (Coercions.parameters (Of_global "parseFloat") 1)) "1";
+  same_text "near miss: a string's method the table lists, beside `localeCompare`" (parameters_count (Coercions.parameters (Of_text "toLowerCase") 0)) "0";
+  (* `Math.PI` and `Math.E` are constants: read, never called. *)
+  check "`Math.PI` is a constant with no signature" (Builtin_table.is_constant (Of_math "PI") && Builtin_table.signature (Of_math "PI") = None);
+  check "near miss: `Math.sqrt` is called with one number" (not (Builtin_table.is_constant (Of_math "sqrt")) && Builtin_table.signature (Of_math "sqrt") = Some [ Number ]);
+  same_text "a constant called is refused" (fault_text (Coercions.arity_fault (Of_math "E") (given 0))) "arity: `Math.E` is a number, not a function: read it as `Math.E`, with no call";
+  check "both are still `Math`'s allow-listed members" (List.mem "PI" Builtin_table.math_members && List.mem "E" Builtin_table.math_members)
+
+let () =
+  (* claims_measured: a size of n roots over n parameters, each found by a
+     table, grows linearly. *)
+  let claimed n =
+    let names = List.init n (fun i -> Printf.sprintf "p%d" i) in
+    Printf.sprintf "function f(%s): i64 cost linear(%s) {\n  return 0;\n}\nsize f(%s) {\n  return [%s];\n}\nconsole.log(1);\n"
+      (String.concat ", " (List.map (fun name -> name ^ ": i64") names)) (String.concat " + " names) (String.concat ", " names) (String.concat ", " names)
+  in
+  check "a claim over 30 parameters is measured" (found_of_outcome (claimed 30) = "found");
+  (* The hazard is a scan that allocates nothing, so it is held by CPU
+     time, the tripwires' bound for such a probe (8). *)
+  let claim_seconds n =
+    let reader = facts_of (claimed n) in
+    let before = Sys.time () in
+    for _ = 1 to 5 do
+      let _ : (unit, Refusal.t) result = Rules_on_reader.claims_measured reader in
+      ()
+    done;
+    Sys.time () -. before
+  in
+  let ratio = claim_seconds 16000 /. Float.max 1e-6 (claim_seconds 4000) in
+  check (Printf.sprintf "a claim's roots are found by a table: CPU ratio %.2f at 4000 against 16000 roots (bound 8.0)" ratio) (ratio <= 8.0)
 
 let () =
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;

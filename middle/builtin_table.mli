@@ -33,6 +33,10 @@ val is_costed_method : string -> bool
 val math_members : string list
 
 (* A built-in's parameters in order, a call passing exactly these; None for
-   one the table doesn't name. Every member of `Math` not named otherwise
-   takes one number. *)
+   one the table doesn't name, and for a constant. Every member of `Math`
+   not named otherwise takes one number. *)
 val signature : builtin -> argument_rule list option
+
+(* Whether a builtin is a constant, read and never called: `Math.PI` and
+   `Math.E`. *)
+val is_constant : builtin -> bool

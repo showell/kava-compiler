@@ -224,7 +224,7 @@ and default_walked default flow = match default with Some tree -> expression tre
 and function_made : 'name. 'name Ast.function_shape -> flow -> Ownership_holds.visiting option -> flow =
  fun definition flow lent_items ->
   let outer_path = flow.path and outer_walk = flow.walk in
-  let fact = Ownership_facts.parameters_at (facts outer_walk) definition.position.offset in
+  let fact = Ownership_facts.parameters_at (facts outer_walk) definition.position in
   let scope = Ownership_scopes.scope definition.base definition.locals in
   let walk = in_function (scope_entered outer_walk scope) definition.number in
   captures_entered walk;

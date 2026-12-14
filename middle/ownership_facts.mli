@@ -32,15 +32,19 @@ type parameters = { holds : parameter_hold list; shapes : Kava_types.shape optio
 
 type facts
 
-(* The reader's facts as tables. A table keeps the first fact at an offset,
-   as the Roc's find_first does, and a lookup never consumes one. *)
+(* The reader's facts as tables, each offset taken once: two facts at one
+   offset are two nodes sharing it, kava's fault (Invalid_argument), never
+   one hiding the other. A lookup never consumes a fact. *)
 val facts : Reader_facts.t -> facts
 
 (* The owned declaration whose name starts at byte [offset]. *)
 val owned_at : facts -> int -> owned option
 
-(* The parameters' holds of the function that starts at byte [offset]. *)
-val parameters_at : facts -> int -> parameters option
+(* The parameters' holds of the function written at [position]: none for a
+   Desugared one, which has no text of its own (a named function
+   expression's wrapper shares its `function` with the function it wraps,
+   whose holds these are). *)
+val parameters_at : facts -> Lexer.source_position -> parameters option
 
 (* How the argument whose first token starts at byte [offset] is written:
    `own`, `lent`, `inout`, or Shared when it is written bare. *)

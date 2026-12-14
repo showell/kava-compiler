@@ -53,13 +53,21 @@ type math_reading = Read of string | Other
 
 type math_use = { position : position; reading : math_reading }
 
+module Names = Set.Make (String)
+
+type variables = { origins : origin option array; writes : assigned list array }
+
+let binding_count variables = Array.length variables.origins
+let variable_origin variables binding = variables.origins.(Binding.to_int binding)
+let variable_writes variables binding = variables.writes.(Binding.to_int binding)
+let variables_copied origins writes = { origins = Array.copy origins; writes = Array.copy writes }
+
 type t = {
-  origins : origin array;  (* by Binding.to_int; Local where the walk met no declaration *)
-  writes : assigned list array;  (* by Binding.to_int, each in walk order *)
+  variables : variables;
   defaults : defaulted list;
   math_uses : math_use list;
   builtin_calls : builtin_call list;
   member_writes : member_write list;
-  search_names : position list;  (* each use of the global `indexOfFrom` *)
-  written_methods : (string, unit) Hashtbl.t;  (* each key an object literal gives a function *)
+  search_names : position list;
+  written_methods : Names.t;
 }

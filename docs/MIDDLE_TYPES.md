@@ -145,10 +145,10 @@ Roc-shaped converter drops F1, F2, F3 and F6's fields.
   that operation holds (check_operation_keys).
 - **C1:** no two Written nodes of one operation kind share an offset,
   each at its own position as C1 places it (gate 3's tree invariants,
-  check_operation_keys in checks/check_tree_invariants.ml).
+  check_operation_keys in checks/tree_invariants.ml).
 - **F2:** on the uncut parse, the numbers are distinct and run 0 to n-1,
   and every function inside another has a lower number (gate 3's tree
-  invariants, checks/check_tree_invariants.ml).
+  invariants, checks/tree_invariants.ml).
 - **F3:** the token at each `operator_position` is the operator (gate 3's
   tree invariants).
 - **F4 (with U7):** the token at each clause node's position is the one
@@ -162,7 +162,7 @@ Roc-shaped converter drops F1, F2, F3 and F6's fields.
   `store_parts` finds, and its `end_offset` equals `right_end`'s: that
   compare needs the traps, so it lands with U5 and U8. Until then gate 3's
   tree invariants hold the spans from the tokens alone (check_spans in
-  checks/check_tree_invariants.ml).
+  checks/tree_invariants.ml).
 
 ## The keys (C1, FROZEN)
 

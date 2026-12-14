@@ -12,11 +12,20 @@ type builtin = Of_array of string | Of_text of string | Of_global of string | Of
 (* Who a row's builtin belongs to: a class's method, or a global function. *)
 type row_owner = Method_of of owner | Global
 
-(* A builtin: its owner and name, its cost measure if the cost table names
-   it, and its parameters if the signature table does. *)
-type row = { row_owner : row_owner; name : string; measure : measure option; parameters : argument_rule list option }
+(* How a builtin is used: called with its parameters (the signature
+   table's), read as a constant (`Math.PI`, `Math.E`), or neither listed. *)
+type usage = Called of argument_rule list | Constant | Unlisted
 
-let row row_owner name measure parameters = { row_owner; name; measure; parameters }
+(* A builtin: its owner and name, its cost measure if the cost table names
+   it, and its usage. *)
+type row = { row_owner : row_owner; name : string; measure : measure option; usage : usage }
+
+let row row_owner name measure parameters = { row_owner; name; measure; usage = (match parameters with Some listed -> Called listed | None -> Unlisted) }
+
+(* A member of `Math` read as a number, costing one. The Roc's signature
+   table gives it one Number parameter, as every unnamed `Math` member
+   (KavaCoercions.roc:182); a constant is no function. *)
+let constant name = { row_owner = Method_of Math; name; measure = Some One; usage = Constant }
 
 (* The rows: first the cost table's, in its order, one a method's owner
    (KavaCost.builtins lists `includes` once, for Array and String: two rows
@@ -75,8 +84,8 @@ let rows =
     row m "random" one (Some []);
     row m "fround" one (Some [ Number ]);
     row m "imul" one (Some [ Number; Number ]);
-    row m "PI" one (Some [ Number ]);
-    row m "E" one (Some [ Number ]);
+    constant "PI";
+    constant "E";
     (* Only the signature table's. *)
     row a "flatMap" None (Some [ Passed ]);
     row a "take" None (Some [ Index ]);
@@ -124,10 +133,16 @@ let is_costed_method method_name : bool = Hashtbl.mem costed_names method_name
 
 let math_members = List.filter_map (fun r -> if r.row_owner = Method_of Math && r.measure <> None then Some r.name else None) rows
 
-let signature builtin =
+let row_found builtin =
   let key = match builtin with Of_array name -> (Method_of Array, name) | Of_text name -> (Method_of String, name) | Of_global name -> (Global, name) | Of_math name -> (Method_of Math, name) in
-  match (Hashtbl.find_opt by_key key, builtin) with
-  | Some { parameters = Some parameters; _ }, _ -> Some parameters
+  Hashtbl.find_opt by_key key
+
+let signature builtin =
+  match (row_found builtin, builtin) with
+  | Some { usage = Called parameters; _ }, _ -> Some parameters
+  | Some { usage = Constant; _ }, _ -> None
   (* Every other member of `Math` takes one number. *)
-  | _, Of_math _ -> Some [ Number ]
-  | _ -> None
+  | (Some { usage = Unlisted; _ } | None), Of_math _ -> Some [ Number ]
+  | (Some { usage = Unlisted; _ } | None), _ -> None
+
+let is_constant builtin : bool = match row_found builtin with Some { usage = Constant; _ } -> true | Some { usage = Called _ | Unlisted; _ } | None -> false

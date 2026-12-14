@@ -9,10 +9,18 @@
  (libraries roc)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
+; The tree invariants' rules (tree_invariants.ml), a library so the unit
+; tests (test/test_middle.ml) can plant a fault each rule must catch.
+(library
+ (name tree_invariants)
+ (modules tree_invariants)
+ (libraries compiler)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
+
 ; Its libraries are listed again in browser/compares/dune, the browser
 ; build of three of these compares; change the two together.
 (executables
  (names compare_resolved_trees check_token_invariants check_tree_invariants oracle_digest fuzz_cuts compare_reader_strips compare_numbers compare_vm compare_places compare_reader compare_found)
  (modules compare_resolved_trees check_token_invariants check_tree_invariants oracle_digest fuzz_cuts compare_reader_strips compare_numbers compare_vm compare_places bytecode_places compare_reader reader_lines compare_found)
- (libraries compiler vm roc oracle_compare vm_commands middle)
+ (libraries compiler vm roc oracle_compare vm_commands middle tree_invariants)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))

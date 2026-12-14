@@ -17,26 +17,32 @@ type facts = {
 
 let parameter_name_text (name : Check_texts.parameter_name) = match name with Named text -> text | Patterned -> ""
 
-(* A table of [items] by [key], the first item at a key kept. *)
-let first_by_key key items =
+(* [item] added to [table] at the offset [key], which must be new: two facts
+   at one offset are two nodes sharing it, a fault of kava's own, never
+   one overwriting or hiding the other (what names the table). *)
+let added what table key item =
+  if Hashtbl.mem table key then invalid_arg (Printf.sprintf "Ownership_facts: two %s at byte %d, a fault of kava's own" what key);
+  Hashtbl.add table key item
+
+(* A table of [items] by the offset [key] gives, each key new. *)
+let by_offset what key items =
   let table = Hashtbl.create 64 in
-  List.iter (fun item -> let k = key item in if not (Hashtbl.mem table k) then Hashtbl.add table k item) items;
+  List.iter (fun item -> added what table (key item) item) items;
   table
 
 let facts (reader : Reader_facts.t) : facts =
-  let typed_names = first_by_key (fun (typed : Reader_facts.typed_name) -> typed.name_offset) reader.typed_names in
-  let signatures = first_by_key (fun (signed : Reader_facts.signature) -> signed.function_offset) reader.signatures in
+  let typed_names = by_offset "typed names" (fun (typed : Reader_facts.typed_name) -> typed.name_offset) reader.typed_names in
+  let signatures = by_offset "signatures" (fun (signed : Reader_facts.signature) -> signed.function_offset) reader.signatures in
   let owned = Hashtbl.create 64 in
   List.iter
     (fun (declared : Reader_facts.owned_declaration) ->
-      if not (Hashtbl.mem owned declared.name_offset) then
-        let shape = Option.map (fun (typed : Reader_facts.typed_name) -> typed.shape) (Hashtbl.find_opt typed_names declared.name_offset) in
-        Hashtbl.add owned declared.name_offset { is_fixed = declared.is_fixed; shape })
+      let shape = Option.map (fun (typed : Reader_facts.typed_name) -> typed.shape) (Hashtbl.find_opt typed_names declared.name_offset) in
+      added "owned declarations" owned declared.name_offset { is_fixed = declared.is_fixed; shape })
     reader.owned_declared;
   let parameters = Hashtbl.create 64 in
   List.iter
     (fun (held : Reader_facts.parameter_holds) ->
-      if not (Hashtbl.mem parameters held.function_offset) then begin
+      begin
         let typed = match Hashtbl.find_opt signatures held.function_offset with Some signed -> signed.parameters | None -> [] in
         let shapes =
           Long_lists.map
@@ -47,17 +53,17 @@ let facts (reader : Reader_facts.t) : facts =
         let holds =
           Long_lists.map (fun (each : Reader_facts.parameter_hold) : parameter_hold -> { name = parameter_name_text each.parameter; hold = each.hold }) held.holds
         in
-        Hashtbl.add parameters held.function_offset { holds; shapes }
+        added "functions' parameter holds" parameters held.function_offset { holds; shapes }
       end)
     reader.parameter_holds;
   let arguments = Hashtbl.create 64 in
   List.iter
-    (fun (held : Reader_facts.argument_hold) -> if not (Hashtbl.mem arguments held.argument_offset) then Hashtbl.add arguments held.argument_offset held.hold)
+    (fun (held : Reader_facts.argument_hold) -> added "argument holds" arguments held.argument_offset held.hold)
     reader.argument_holds;
   { owned; parameters; arguments;
     parameter_offsets = Long_lists.map (fun (held : Reader_facts.parameter_holds) -> held.function_offset) reader.parameter_holds }
 
 let owned_at facts offset = Hashtbl.find_opt facts.owned offset
-let parameters_at facts offset = Hashtbl.find_opt facts.parameters offset
+let parameters_at facts (position : Lexer.source_position) = match position.origin with Written -> Hashtbl.find_opt facts.parameters position.offset | Desugared -> None
 let argument_hold_at facts offset : Kava_types.hold = match Hashtbl.find_opt facts.arguments offset with Some hold -> hold | None -> Shared
 let parameter_offsets facts = facts.parameter_offsets

@@ -75,10 +75,10 @@ let destructured_names (reader : Reader_facts.t) (costed : costed) =
 
 (* Why a name of a claim's size is no size of a typed parameter, or "" when
    it is one. *)
-let root_fault (costed : costed) ~named ~(destructured : unit -> (string, unit) Hashtbl.t) ~root use =
+let root_fault (costed : costed) ~named ~(by_name : (string, Check_texts.parameter) Hashtbl.t) ~(destructured : unit -> (string, unit) Hashtbl.t) ~root use =
   let example = match use with Length -> Printf.sprintf "`%s: T[]` for an array of T, or `%s: string`" root root | Value | Subtracted -> Printf.sprintf "`%s: i64`" root in
   let said = if costed.is_result_said then "" else Printf.sprintf "; give %s its result's type too" named in
-  match List.find_opt (fun (parameter : Check_texts.parameter) -> parameter.name = Named root) costed.parameters with
+  match Hashtbl.find_opt by_name root with
   | None when Hashtbl.mem (destructured ()) root ->
     Printf.sprintf
       "the claim's size names `%s`, a field of a destructured parameter of %s: a claim's size comes from its function's typed parameters alone: take `%s` as a parameter of its own, %s, and claim it there%s"
@@ -125,7 +125,15 @@ let claims_measured (reader : Reader_facts.t) =
         | Over { size; _ } -> (
           let gathered = ref None in
           let destructured () = match !gathered with Some names -> names | None -> let names = destructured_names reader costed in gathered := Some names; names in
-          let faults = List.filter_map (fun (root, use) -> match root_fault costed ~named ~destructured ~root use with "" -> None | fault -> Some fault) (measured_roots size) in
+          (* The claimed function's named parameters, the first of a name
+             kept, as the Roc's find_first: a table a claim, so a size of n
+             roots over n parameters costs n lookups, not n². *)
+          let by_name = Hashtbl.create 16 in
+          List.iter
+            (fun (parameter : Check_texts.parameter) ->
+              match parameter.name with Named name when not (Hashtbl.mem by_name name) -> Hashtbl.add by_name name parameter | Named _ | Patterned -> ())
+            costed.parameters;
+          let faults = List.filter_map (fun (root, use) -> match root_fault costed ~named ~by_name ~destructured ~root use with "" -> None | fault -> Some fault) (measured_roots size) in
           match faults with fault :: _ -> refuse ("cost: " ^ fault) | [] -> claims rest)))
   in
   claims reader.cost_claims

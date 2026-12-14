@@ -198,6 +198,9 @@ let caught_path ~tried ~(flow : flow) ~spent_before =
 let add_move walk position = push walk.gathered.moves position
 
 let add_append walk (made : Ownership_facts.append) =
+  (* The key is the whole append, both its places, so a key met again is
+     the same append met again (a loop's body is walked twice), never
+     another node's overwriting it: kept once, as the Roc's dedup. *)
   let key = (made.name.offset, made.operator.offset) in
   if not (Hashtbl.mem walk.gathered.appended key) then begin
     Hashtbl.add walk.gathered.appended key ();

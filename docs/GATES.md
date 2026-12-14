@@ -115,7 +115,7 @@ its spelling as the source shows it, found from the text, not the lexer
 (docs/MIDDLE_TYPES.md, F6; planted: a `(`'s
 `end_offset` one byte too far, failed naming the token and both bytes).
 Then **the tree invariants**, which need no oracle either
-(`checks/check_tree_invariants.exe`, its header states each rule): every
+(`checks/check_tree_invariants.exe`; checks/tree_invariants.ml's header states each rule): every
 input under `oracles/front_end/inputs` the parser accepts must hold the facts the
 front end adds for the middle (docs/MIDDLE_TYPES.md, "The front-end changes").
 F2: its functions' numbers are distinct and run 0 to n-1 (planted: a

@@ -8,9 +8,9 @@
 
 type position = Lexer.source_position
 
-(* Where a variable comes from: a function's parameter, a local, or a
-   `function name(...)` declaration's name (KavaBindings' `origin` and
-   `declarations` folded). *)
+(* Where a variable comes from: a function's parameter, a `function
+   name(...)` declaration's name, or a local, any other name a scope
+   declares (KavaBindings' `origin` and `declarations` folded). *)
 type origin = Parameter | Local | Declared_function
 
 (* How a write gives its value: plainly (`=`, a declaration's, `&&=`,
@@ -59,13 +59,32 @@ type math_reading = Read of string | Other
 
 type math_use = { position : position; reading : math_reading }
 
+(* A set of names, read-only. *)
+module Names : Set.S with type elt = string
+
+(* Each variable's origin and writes, by its binding, read-only: a copy of
+   the walk's working arrays, made once when the walk ends. *)
+type variables
+
+(* How many bindings the program has: every binding is below it. *)
+val binding_count : variables -> int
+
+(* A binding's origin, or None for an id no scope declared (a gap, F7). *)
+val variable_origin : variables -> Binding.t -> origin option
+
+(* A binding's writes, in walk order. *)
+val variable_writes : variables -> Binding.t -> assigned list
+
+(* The variables from the walk's arrays, indexed by Binding.to_int; they
+   are copied, so the walk's own arrays never reach a reader. *)
+val variables_copied : origin option array -> assigned list array -> variables
+
 type t = {
-  origins : origin array;  (* by Binding.to_int; Local where the walk met no declaration *)
-  writes : assigned list array;  (* by Binding.to_int, each in walk order *)
+  variables : variables;
   defaults : defaulted list;
   math_uses : math_use list;
   builtin_calls : builtin_call list;
   member_writes : member_write list;
   search_names : position list;  (* each use of the global `indexOfFrom` *)
-  written_methods : (string, unit) Hashtbl.t;  (* each key an object literal gives a function *)
+  written_methods : Names.t;  (* each key an object literal gives a function *)
 }

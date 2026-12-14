@@ -157,9 +157,13 @@ let is_timer builtin : bool = match builtin with Of_global ("setTimeout" | "setI
 let locale_compare_why =
   "`localeCompare` orders by the locale's collation, which the compiled backends don't have: compare the strings' code units, `a < b ? -1 : a > b ? 1 : 0`"
 
+(* Why a call of a constant is refused: it is a number. *)
+let constant_called builtin = Printf.sprintf "arity: `%s` is a number, not a function: read it as `%s`, with no call" (builtin_text builtin) (builtin_text builtin)
+
 let parameters builtin argument_count =
   let named = builtin_text builtin in
   match signature builtin with
+  | None when is_constant builtin -> Error (constant_called builtin)
   | None when is_timer builtin -> Error (Printf.sprintf "`%s`: timers run only in the playground, not in typed Kava: run the work in order (a loop) instead" named)
   | None when builtin = Of_text "localeCompare" -> Error locale_compare_why
   | None -> Error (Printf.sprintf "kava doesn't know `%s`'s types yet: write what it does with the built-ins it knows, or out of typed code" named)
@@ -226,6 +230,7 @@ let count_fault ~named ~wanted ~instead given =
 
 let arity_fault builtin given =
   match signature builtin with
+  | None when is_constant builtin -> Error (constant_called builtin)
   | None -> Ok ()
   | Some fixed -> count_fault ~named:(builtin_text builtin) ~wanted:(List.length fixed) ~instead:(arity_fix builtin given.receiver) given
 

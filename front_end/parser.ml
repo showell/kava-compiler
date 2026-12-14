@@ -719,9 +719,11 @@ and function_expression parser site : Ast.expression * state =
   match name with
   | None -> (Ast.Function definition, after)
   | Some name ->
-    (* The wrapper's own name and its return are the parser's, with no
-       text of their own: Desugared, so no key of C1 is theirs (the wrapper
-       call at `function` is Written and keyed there). *)
+    (* The wrapper function, its own name and its return are the parser's,
+       with no text of their own: Desugared, so no key of C1 and no reader
+       fact at `function` is theirs (the wrapper call at `function` is
+       Written and keyed there, and the function it wraps holds the
+       reader's facts). *)
     let desugared_site = { site with origin = Desugared } in
     let self : Ast.declarator =
       { pattern = Leaf (To_name (name, Unresolved, desugared_site)); init = Some (Function definition); position = site }
@@ -729,7 +731,7 @@ and function_expression parser site : Ast.expression * state =
     let wrapper : Ast.function_definition =
       { name = None; parameters = { names = []; binding = Plain }; locals = [ name ]; base = Binding.unminted;
         statements = [ Ast.Declare (Self_name, [ self ]); Ast.Return (Ast.Name (name, Unresolved, desugared_site)) ];
-        captures = true; form = Ordinary; position = site; number = after.next_number }
+        captures = true; form = Ordinary; position = desugared_site; number = after.next_number }
     in
     (Ast.Call { callee = Ast.Function wrapper; arguments = []; position = site; span = { start_offset = site.offset; end_offset = consumed_end after } }, { after with functions = after.functions + 1; next_number = after.next_number + 1 })
 
