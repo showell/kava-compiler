@@ -449,6 +449,21 @@ at once in a scratch copy of the oracles: `[exit 0]` made `[exit 1]` in an
 a frame's number changed in a sample's `.log`; each kind failed, naming the
 file and line.
 
+Then **the linear-time tripwires** (`scripts/linear_time_tripwires.shale`,
+about 3 s), which hold that a loop shape the VM runs in linear time stays
+linear. Each probe under `checks/linear_time/` runs once at N and once at
+4N. The main measure is the words the OCaml runtime allocated
+(`OCAMLRUNPARAM=v=0x400`), less the empty program's: they are the same on
+every run, so one pair decides, and a linear probe's grow 4.0 times (it
+fails past 5; quadratic is 16). Words miss a quadratic that only reads, a
+scan inside a builtin that allocates nothing a step, so the five probes
+whose hazard is such a scan (`timed`) are held by CPU time too, failing
+past 8 on the median of three rounds once one round is past it. A known
+cliff is quadratic by decision, and fails when its words drop to linear.
+Planted when written: a text's length counted byte by byte (no
+allocation, words still 4.0) stopped `length_walk.js` at its 4N bound,
+naming it.
+
 Then **the reader strips** (`checks/compare_reader_strips.exe`, about 1 s),
 the middle's end-to-end compare for its one written unit, U1+U2
 (docs/MIDDLE.md): every program under `oracles/middle/programs`, read by

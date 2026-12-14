@@ -536,9 +536,11 @@ function main()
   numbers()
   vm_end_to_end()
   -- The VM's linear-time tripwires (scripts/linear_time_tripwires.shale,
-  -- checks/linear_time/): each probe at N and 2N, the median of paired
-  -- rounds' ratios, fails past 3 (linear 2, quadratic 4); the known cliff
-  -- must stay quadratic until it is fixed. About 23 s, the slowest line here.
+  -- checks/linear_time/): each probe at N and 4N, held by the words the
+  -- OCaml runtime allocates (linear 4, quadratic 16; fails past 5), and a
+  -- probe whose hazard is a scan that allocates nothing by CPU time too
+  -- (fails past 8); a known cliff must stay quadratic until it is fixed.
+  -- About 3 s.
   local trip = run({"shale", "scripts/linear_time_tripwires.shale"}, {timeout_ms = 300000, tail = 60})
   if trip.ended ~= "exit" or trip.code ~= 0 then
     print(trip.out)
