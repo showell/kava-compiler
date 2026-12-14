@@ -42,7 +42,7 @@
 
 ; The front end and the middle on big flat inputs (test_long_inputs.ml): a
 ; program as long as a generated one can be comes through, and no walk's
-; stack grows with it; at 20,000 here, at the stack audit's sizes in
+; stack grows with it; at 40,000 here, at the stack audit's sizes in
 ; scripts/long_inputs_full.shale.
 (test
  (name test_long_inputs)

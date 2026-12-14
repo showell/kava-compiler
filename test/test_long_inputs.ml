@@ -5,16 +5,25 @@
    Stack_overflow or a SIGSEGV.
 
    What is held is that no walk's stack grows with the input. The gate runs
-   every input at 20,000 and holds the stack's high-water mark (VmStk in
+   every input at 40,000 and holds the stack's high-water mark (VmStk in
    /proc/self/status: the kernel grows the stack's mapping as it is touched
-   and never shrinks it) to within [stack_growth_bound] of its mark before
-   the first input. A walk that recursed once per item grows it by about
-   15 bytes a frame at the least: a plain recursion 20,000 deep grew it by
-   180 kB, and the two plants, Long_lists.map and the ownership walk's
-   to_foot each made recursive, by 500 kB, failing every input from the
-   first they reach (2026-12-14); every walk here grows it by 0. The mark
-   is the process's, and it never falls, so these inputs are this suite's
-   only work.
+   and never shrinks it) to its mark before the first input: no growth at
+   all, [stack_growth_bound]. Every walk here grows it by 0, at 40,000 and
+   at the audit's sizes.
+
+   The mark hides some depth: Linux maps about 128 kB of stack below argv
+   and the environment at exec, and VmStk grows only once a recursion
+   leaves that mapping. A recursion of 16-byte frames (OCaml's least, a
+   return address and a saved word) grows it by 0 at 4,000 deep, 68 kB at
+   12,000 and 192 kB at 20,000, so the bound catches one deeper than about
+   8,000: at 40,000 items, a recursion once per 4 items or more often. The
+   plant of a 16-byte recursion once per 4 items in Long_lists.map grew it
+   by 32 kB and failed every input; once per 5 items (8,000 deep) it hid
+   (2026-12-14). The plants of Long_lists.map and the ownership walk's
+   to_foot made recursive per item grew it by 500 kB. Don't touch the stack
+   ahead of the inputs: that would widen the hidden mapping, not shrink it.
+   The mark is the process's, and it never falls, so these inputs are this
+   suite's only work.
 
    `test_long_inputs.exe full` runs each input at the stack audit's first
    failing size instead, under the system's 8 MB stack as well as the bound
@@ -47,14 +56,14 @@ let stack_mark_kb () =
   | Some line -> Scanf.sscanf line "VmStk: %d kB" Fun.id
   | None -> failwith "test_long_inputs: /proc/self/status has no VmStk line, so the stack can't be held"
 
-(* The growth the walks may add, in kB: slack below the 180 kB of a plain
-   recursion 20,000 deep. *)
-let stack_growth_bound = 64
+(* The growth the walks may add, in kB: none; the mark moves a 4 kB page
+   at a time, and no walk here moves it. *)
+let stack_growth_bound = 0
 
 let is_full = Array.length Sys.argv > 1 && Sys.argv.(1) = "full"
 
-(* An input's size: 20,000 in the gate, the audit's size in full. *)
-let size_of audit_size = if is_full then audit_size else 20_000
+(* An input's size: 40,000 in the gate, the audit's size in full. *)
+let size_of audit_size = if is_full then audit_size else 40_000
 
 let start_mark = stack_mark_kb ()
 
