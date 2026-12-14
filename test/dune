@@ -21,3 +21,10 @@
  (modules test_roc_shaped)
  (libraries roc compiler port)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
+
+; The VM's printing of values, run through js-vm's body (vm_commands).
+(test
+ (name test_vm_printing)
+ (modules test_vm_printing)
+ (libraries vm_commands)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))

@@ -530,7 +530,9 @@ let ({ name; form; _ } : Ast.function_definition) = (closure : Heap.closure).fun
 (raise (Fault (Unsupported ("unsupported: printing a class"))))
 end)
 else ((match name with
-| None -> (plain (context) ("[Function (anonymous)]"))
+(* An empty name is anonymous, as node prints it: a `"": function () {}`
+   key or a `""() {}` method names its function "". *)
+| None | Some "" -> (plain (context) ("[Function (anonymous)]"))
 | Some (name) -> (plain (context) (("[Function: " ^ (name) ^ "]"))))))
 end)
 | Heap.Builtin (native, _) -> ((plain (context) (("[Function: " ^ ((Heap.native_name (native))) ^ "]"))))
