@@ -1,0 +1,2 @@
+kava-proved 1
+refused	typing	3	1	type: `"x"` is string, and `r.a` is number: type `r.a` as `string`

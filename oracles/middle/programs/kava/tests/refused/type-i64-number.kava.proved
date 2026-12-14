@@ -1,0 +1,2 @@
+kava-proved 1
+refused	typing	6	19	type: `n` is i64, and `x` is number: an i64 can exceed 2^53, where a number may round it: write `toNumber(n)`

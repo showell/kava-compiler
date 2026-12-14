@@ -1,0 +1,2 @@
+kava-proved 1
+refused	typing	4	1	type: `sectorOf` can reach its end, which gives `undefined`, and its result is string: end each way with a `return`

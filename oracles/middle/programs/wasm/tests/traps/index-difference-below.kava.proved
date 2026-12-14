@@ -1,0 +1,21 @@
+kava-proved 1
+judged	true
+traps	4
+trap	0	7	30	Stepped(Decrement, Postfix)	i64
+trap	1	8	24	Overflow	i64
+trap	2	8	21	Indexed	-
+trap	3	8	17	Overflow	i32
+declared-fields	0
+bindings	3
+binding	0	5	7	Items(i32)
+binding	1	6	5	i32
+binding	2	7	10	i64
+expressions	7
+expression	0	5	19	ArrayLit	Items(i32)
+expression	1	7	24	Binary	boolean
+expression	2	7	26	Unary	i64
+expression	3	7	30	Step	i64
+expression	4	8	17	Binary	i32
+expression	5	8	21	Index	i32
+expression	6	8	24	Binary	i64
+signatures	0

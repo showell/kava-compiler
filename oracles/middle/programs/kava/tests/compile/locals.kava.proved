@@ -1,0 +1,2 @@
+kava-proved 1
+refused	typing	23	9	type: `v_J + 1` has no known type (`v_J` is declared nowhere), and `v_K` is i32: convert it to its type where it comes from: `toI32(...)` of a number, or annotate its source as `i32`

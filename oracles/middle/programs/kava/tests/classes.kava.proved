@@ -1,0 +1,52 @@
+kava-proved 1
+judged	true
+traps	3
+trap	0	13	5	Compound("+=")	i64
+trap	1	27	12	Kept	number
+trap	2	33	35	Compound("+=")	i64
+declared-fields	3
+declared-field	0	6	3
+declared-field	1	7	3
+declared-field	2	22	3
+bindings	11
+binding	0	8	15	string
+binding	1	8	30	i64
+binding	2	12	11	i64
+binding	3	23	15	string
+binding	4	23	30	i64
+binding	5	31	16	Items(Instance("Account"))
+binding	6	32	7	i64
+binding	7	33	14	Instance("Account")
+binding	8	37	7	Instance("Account")
+binding	9	38	7	Instance("Savings")
+binding	10	41	7	Items(Instance("Account"))
+expressions	22
+expression	0	13	5	Binary	i64
+expression	1	13	5	Member	i64
+expression	2	14	16	Member	i64
+expression	3	17	16	Member	string
+expression	4	17	23	Binary	string
+expression	5	17	33	Binary	string
+expression	6	17	39	Member	i64
+expression	7	27	20	Call	number
+expression	8	27	25	Member	i64
+expression	9	27	35	Binary	number
+expression	10	27	41	Member	number
+expression	11	33	35	Binary	i64
+expression	12	33	49	Member	i64
+expression	13	37	22	Call	Instance("Account")
+expression	14	38	22	Call	Instance("Savings")
+expression	15	39	12	Call	i64
+expression	16	40	25	Call	string
+expression	17	40	41	Call	string
+expression	18	40	57	Call	number
+expression	19	41	24	ArrayLit	Items(Instance("Account"))
+expression	20	42	18	Call	i64
+expression	21	43	24	Call	i64
+signatures	6
+signature	0	8	3	""	Unknown	[("this", Proved(Instance("Account"))), ("owner", Proved(string)), ("balance", Proved(i64))]
+signature	1	12	3	"deposit"	Proved(i64)	[("this", Proved(Instance("Account"))), ("amount", Proved(i64))]
+signature	2	16	3	"describe"	Proved(string)	[("this", Proved(Instance("Account")))]
+signature	3	23	3	""	Unknown	[("this", Proved(Instance("Savings"))), ("owner", Proved(string)), ("balance", Proved(i64))]
+signature	4	26	3	"interest"	Proved(number)	[("this", Proved(Instance("Savings")))]
+signature	5	31	1	"total"	Proved(i64)	[("accounts", Proved(Items(Instance("Account"))))]

@@ -1,0 +1,65 @@
+kava-proved 1
+judged	true
+traps	15
+trap	0	5	31	Stepped(Increment, Postfix)	i32
+trap	1	6	26	Overflow	i32
+trap	2	6	35	Stepped(Increment, Postfix)	i32
+trap	3	7	14	Indexed	-
+trap	4	8	27	Overflow	i32
+trap	5	8	45	Overflow	i32
+trap	6	8	50	Stored	-
+trap	7	17	40	Stepped(Increment, Postfix)	i64
+trap	8	18	12	Indexed	-
+trap	9	19	5	Stepped(Increment, Postfix)	i32
+trap	10	25	18	Indexed	-
+trap	11	26	17	Indexed	-
+trap	12	26	38	Indexed	-
+trap	13	26	1	Stored	-
+trap	14	28	18	Indexed	-
+declared-fields	0
+bindings	11
+binding	0	3	16	i32
+binding	1	4	9	Items(boolean)
+binding	2	5	12	i32
+binding	3	6	12	i32
+binding	4	8	16	i32
+binding	5	14	7	Items(boolean)
+binding	6	15	5	i32
+binding	7	16	5	string
+binding	8	17	10	i64
+binding	9	24	7	Items(boolean)
+binding	10	27	12	boolean
+expressions	31
+expression	0	4	28	ArrayLit	Items(boolean)
+expression	1	5	26	Binary	boolean
+expression	2	5	31	Step	i32
+expression	3	5	46	Call	i64
+expression	4	5	49	Binary	boolean
+expression	5	6	26	Binary	i32
+expression	6	6	30	Binary	boolean
+expression	7	6	35	Step	i32
+expression	8	7	14	Index	boolean
+expression	9	8	27	Binary	i32
+expression	10	8	34	Binary	boolean
+expression	11	8	45	Binary	i32
+expression	12	14	31	Call	Items(boolean)
+expression	13	17	24	Binary	boolean
+expression	14	17	31	Member	i64
+expression	15	17	40	Step	i64
+expression	16	18	12	Index	boolean
+expression	17	19	5	Step	i32
+expression	18	20	17	Binary	string
+expression	19	20	21	Binary	string
+expression	20	24	26	ArrayLit	Items(boolean)
+expression	21	25	11	Call	i64
+expression	22	25	12	Unary	boolean
+expression	23	25	18	Index	boolean
+expression	24	26	17	Index	boolean
+expression	25	26	21	Binary	boolean
+expression	26	26	38	Index	boolean
+expression	27	26	42	Binary	boolean
+expression	28	28	18	Index	boolean
+expression	29	28	22	Binary	boolean
+expression	30	28	37	Member	i64
+signatures	1
+signature	0	3	1	"sieve"	Proved(Items(boolean))	[("n", Proved(i32))]

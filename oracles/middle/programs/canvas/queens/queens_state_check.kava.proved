@@ -1,0 +1,2 @@
+kava-proved 1
+refused	typing	9	82	type: kava doesn't know `state_numbers`'s types yet: write what it does with the built-ins it knows, or out of typed code

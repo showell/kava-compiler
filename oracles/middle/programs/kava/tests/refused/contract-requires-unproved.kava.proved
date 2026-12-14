@@ -1,0 +1,2 @@
+kava-proved 1
+refused	contracts	6	14	`half`'s `requires 0 <= n` isn't proved at this call: here `n` is known only as -2147483648..2147483647: add an `if` before the call, a `requires` to `twice`, or an `ensures` to what the value comes from

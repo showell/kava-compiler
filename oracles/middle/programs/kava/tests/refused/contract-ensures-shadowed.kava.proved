@@ -1,0 +1,2 @@
+kava-proved 1
+refused	contracts	7	25	`f` declares its parameter `x` again in its body, so its `ensures` could read the other `x` at a `return`: rename the inner one

@@ -1,0 +1,30 @@
+kava-proved 1
+judged	true
+traps	3
+trap	0	7	20	Overflow	i64
+trap	1	9	14	Indexed	-
+trap	2	17	14	Overflow	i32
+declared-fields	0
+bindings	3
+binding	0	6	19	Items(i64)
+binding	1	13	17	i32
+binding	2	16	18	i32
+expressions	12
+expression	0	7	12	Member	i64
+expression	1	7	20	Binary	i64
+expression	2	7	26	Call	i64
+expression	3	9	14	Index	i64
+expression	4	14	9	Binary	boolean
+expression	5	15	15	Call	i32
+expression	6	17	14	Binary	i32
+expression	7	24	21	Call	i64
+expression	8	24	22	ArrayLit	Items(i64)
+expression	9	24	40	Call	i32
+expression	10	24	51	Call	i32
+expression	11	24	52	Unary	i32
+signatures	5
+signature	0	6	1	"measured"	Proved(i64)	[("xs", Proved(Items(i64)))]
+signature	1	8	3	"peek"	Proved(i64)	[]
+signature	2	13	1	"chosen"	Proved(i32)	[("x", Proved(i32))]
+signature	3	16	3	"twice"	Proved(i32)	[("y", Proved(i32))]
+signature	4	19	3	"unused"	Proved(i32)	[]

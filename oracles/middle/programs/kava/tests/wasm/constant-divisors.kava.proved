@@ -1,0 +1,120 @@
+kava-proved 1
+judged	true
+traps	22
+trap	0	9	12	Remainder	i64
+trap	1	9	26	Remainder	i64
+trap	2	9	40	Remainder	i64
+trap	3	9	54	Remainder	i64
+trap	4	9	68	Remainder	i64
+trap	5	12	10	Divided	i64
+trap	6	12	33	Divided	i64
+trap	7	12	56	Divided	i64
+trap	8	12	80	Floored	i64
+trap	9	12	103	Floored	i64
+trap	10	17	28	Overflow	i64
+trap	11	18	28	Remainder	i64
+trap	12	22	18	Divided	i64
+trap	13	23	29	Remainder	i64
+trap	14	24	47	Divided	i64
+trap	15	24	72	Remainder	i64
+trap	16	32	32	Negated	i64
+trap	17	32	67	Negated	i64
+trap	18	35	38	Stepped(Increment, Postfix)	i64
+trap	19	35	61	Overflow	i64
+trap	20	35	66	Remainder	i64
+trap	21	35	76	Overflow	i64
+declared-fields	0
+bindings	16
+binding	0	8	16	i64
+binding	1	11	20	i64
+binding	2	14	15	i64
+binding	3	14	25	i64
+binding	4	21	18	i64
+binding	5	21	29	Items(i64)
+binding	6	22	7	i64
+binding	7	23	9	i64
+binding	8	24	14	i64
+binding	9	27	7	Items(i64)
+binding	10	28	7	Items(string)
+binding	11	29	12	i64
+binding	12	31	7	i64
+binding	13	33	7	Items(i64)
+binding	14	34	5	i64
+binding	15	35	10	i64
+expressions	71
+expression	0	9	12	Binary	i64
+expression	1	9	16	Binary	string
+expression	2	9	22	Binary	string
+expression	3	9	26	Binary	i64
+expression	4	9	30	Binary	string
+expression	5	9	36	Binary	string
+expression	6	9	40	Binary	i64
+expression	7	9	44	Binary	string
+expression	8	9	50	Binary	string
+expression	9	9	54	Binary	i64
+expression	10	9	58	Binary	string
+expression	11	9	64	Binary	string
+expression	12	9	68	Binary	i64
+expression	13	12	18	Call	i64
+expression	14	12	25	Binary	string
+expression	15	12	31	Binary	string
+expression	16	12	41	Call	i64
+expression	17	12	48	Binary	string
+expression	18	12	54	Binary	string
+expression	19	12	64	Call	i64
+expression	20	12	72	Binary	string
+expression	21	12	78	Binary	string
+expression	22	12	88	Call	i64
+expression	23	12	95	Binary	string
+expression	24	12	101	Binary	string
+expression	25	12	111	Call	i64
+expression	26	15	11	Binary	boolean
+expression	27	16	10	Binary	boolean
+expression	28	16	23	Binary	boolean
+expression	29	17	10	Binary	boolean
+expression	30	17	28	Binary	i64
+expression	31	18	10	Binary	boolean
+expression	32	18	28	Binary	i64
+expression	33	22	26	Call	i64
+expression	34	23	29	Binary	i64
+expression	35	24	41	Call	i64
+expression	36	24	55	Call	i64
+expression	37	24	72	Binary	i64
+expression	38	27	21	ArrayLit	Items(i64)
+expression	39	27	22	Unary	i64
+expression	40	27	29	Unary	i64
+expression	41	27	36	Unary	i64
+expression	42	27	43	Unary	i64
+expression	43	27	47	Unary	i64
+expression	44	27	51	Unary	i64
+expression	45	27	55	Unary	i64
+expression	46	27	59	Unary	i64
+expression	47	27	63	Unary	i64
+expression	48	27	67	Unary	i64
+expression	49	27	71	Unary	i64
+expression	50	28	25	ArrayLit	Items(string)
+expression	51	29	33	Call	i64
+expression	52	29	39	Call	string
+expression	53	29	43	Binary	string
+expression	54	29	49	Binary	string
+expression	55	29	60	Call	string
+expression	56	30	23	Call	string
+expression	57	32	18	Call	string
+expression	58	32	31	Call	string
+expression	59	32	32	Unary	i64
+expression	60	32	49	Call	string
+expression	61	32	66	Call	string
+expression	62	32	67	Unary	i64
+expression	63	33	23	ArrayLit	Items(i64)
+expression	64	35	22	Unary	i64
+expression	65	35	32	Binary	boolean
+expression	66	35	38	Step	i64
+expression	67	35	61	Binary	i64
+expression	68	35	66	Binary	i64
+expression	69	35	76	Binary	i64
+expression	70	35	85	Call	i64
+signatures	4
+signature	0	8	1	"rests"	Proved(string)	[("x", Proved(i64))]
+signature	1	11	1	"quotients"	Proved(string)	[("x", Proved(i64))]
+signature	2	14	1	"step"	Proved(i64)	[("run", Proved(i64)), ("op", Proved(i64))]
+signature	3	21	1	"machine"	Proved(i64)	[("bits", Proved(i64)), ("places", Proved(Items(i64)))]

@@ -1,0 +1,141 @@
+kava-proved 1
+judged	true
+traps	26
+trap	0	9	40	Stepped(Increment, Postfix)	i64
+trap	1	10	25	Remainder	i64
+trap	2	11	32	Overflow	i64
+trap	3	11	52	Stepped(Increment, Postfix)	i64
+trap	4	11	61	Stepped(Increment, Postfix)	i64
+trap	5	25	23	Overflow	i64
+trap	6	25	43	Stepped(Increment, Postfix)	i64
+trap	7	25	48	Stepped(Increment, Postfix)	i64
+trap	8	36	31	Stepped(Increment, Postfix)	i64
+trap	9	38	36	Stepped(Increment, Postfix)	i64
+trap	10	38	41	Stepped(Increment, Postfix)	i64
+trap	11	50	40	Stepped(Increment, Postfix)	i64
+trap	12	51	30	Overflow	i64
+trap	13	51	25	Remainder	i64
+trap	14	52	32	Overflow	i64
+trap	15	52	52	Stepped(Increment, Postfix)	i64
+trap	16	52	61	Stepped(Increment, Postfix)	i64
+trap	17	78	20	Overflow	i64
+trap	18	79	31	Stepped(Increment, Postfix)	i64
+trap	19	79	36	Stepped(Increment, Postfix)	i64
+trap	20	89	31	Compound("+=")	i64
+trap	21	90	33	Stepped(Increment, Postfix)	i64
+trap	22	90	38	Stepped(Increment, Postfix)	i64
+trap	23	101	22	Remainder	i64
+trap	24	102	33	Stepped(Decrement, Postfix)	i64
+trap	25	102	38	Stepped(Increment, Postfix)	i64
+declared-fields	0
+bindings	43
+binding	0	6	20	Items(boolean)
+binding	1	6	38	i64
+binding	2	7	7	i64
+binding	3	8	9	i64
+binding	4	9	12	i64
+binding	5	10	11	i64
+binding	6	11	14	i64
+binding	7	23	19	Items(i64)
+binding	8	23	30	i64
+binding	9	24	7	i64
+binding	10	25	12	i64
+binding	11	33	15	Items(i64)
+binding	12	34	7	i64
+binding	13	35	9	i64
+binding	14	36	12	i64
+binding	15	37	11	i64
+binding	16	38	14	i64
+binding	17	47	18	Items(boolean)
+binding	18	47	36	i64
+binding	19	48	7	i64
+binding	20	49	9	i64
+binding	21	50	12	i64
+binding	22	51	11	i64
+binding	23	52	14	i64
+binding	24	64	19	number
+binding	25	64	30	number
+binding	26	64	41	number
+binding	27	65	7	number
+binding	28	66	9	number
+binding	29	67	12	number
+binding	30	75	18	i64
+binding	31	76	7	i64
+binding	32	77	9	i64
+binding	33	78	9	i64
+binding	34	79	12	i64
+binding	35	87	18	i64
+binding	36	88	7	i64
+binding	37	89	12	i64
+binding	38	90	14	i64
+binding	39	99	15	i64
+binding	40	100	7	i64
+binding	41	101	9	i64
+binding	42	102	12	i64
+expressions	57
+expression	0	8	32	Member	i64
+expression	1	9	26	Binary	boolean
+expression	2	9	40	Step	i64
+expression	3	10	25	Binary	i64
+expression	4	11	32	Binary	i64
+expression	5	11	43	Binary	boolean
+expression	6	11	52	Step	i64
+expression	7	11	61	Step	i64
+expression	8	25	23	Binary	i64
+expression	9	25	30	Binary	boolean
+expression	10	25	34	Member	i64
+expression	11	25	43	Step	i64
+expression	12	25	48	Step	i64
+expression	13	35	20	Member	i64
+expression	14	36	26	Binary	boolean
+expression	15	36	31	Step	i64
+expression	16	38	31	Binary	boolean
+expression	17	38	36	Step	i64
+expression	18	38	41	Step	i64
+expression	19	49	32	Member	i64
+expression	20	50	26	Binary	boolean
+expression	21	50	40	Step	i64
+expression	22	51	25	Binary	i64
+expression	23	51	30	Binary	i64
+expression	24	52	32	Binary	i64
+expression	25	52	43	Binary	boolean
+expression	26	52	52	Step	i64
+expression	27	52	61	Step	i64
+expression	28	66	27	Binary	number
+expression	29	67	33	Binary	boolean
+expression	30	67	38	Step	number
+expression	31	67	43	Step	number
+expression	32	78	20	Binary	i64
+expression	33	79	26	Binary	boolean
+expression	34	79	31	Step	i64
+expression	35	79	36	Step	i64
+expression	36	89	26	Binary	boolean
+expression	37	89	31	Binary	i64
+expression	38	90	28	Binary	boolean
+expression	39	90	33	Step	i64
+expression	40	90	38	Step	i64
+expression	41	101	22	Binary	i64
+expression	42	102	26	Binary	boolean
+expression	43	102	33	Step	i64
+expression	44	102	38	Step	i64
+expression	45	110	22	Call	i64
+expression	46	110	23	ArrayLit	Items(boolean)
+expression	47	110	73	Call	i64
+expression	48	110	74	ArrayLit	Items(i64)
+expression	49	110	93	Call	i64
+expression	50	110	94	ArrayLit	Items(i64)
+expression	51	111	20	Call	i64
+expression	52	111	21	ArrayLit	Items(boolean)
+expression	53	111	71	Call	number
+expression	54	111	91	Call	i64
+expression	55	111	103	Call	i64
+expression	56	111	112	Call	i64
+signatures	8
+signature	0	6	1	"remainder"	Proved(i64)	[("cells", Proved(Items(boolean))), ("width", Proved(i64))]
+signature	1	23	1	"required"	Proved(i64)	[("xs", Proved(Items(i64))), ("k", Proved(i64))]
+signature	2	33	1	"held"	Proved(i64)	[("xs", Proved(Items(i64)))]
+signature	3	47	1	"divisor"	Proved(i64)	[("cells", Proved(Items(boolean))), ("width", Proved(i64))]
+signature	4	64	1	"fraction"	Proved(number)	[("n", Proved(number)), ("x", Proved(number)), ("w", Proved(number))]
+signature	5	75	1	"chained"	Proved(i64)	[("n", Proved(i64))]
+signature	6	87	1	"stepped"	Proved(i64)	[("n", Proved(i64))]
+signature	7	99	1	"down"	Proved(i64)	[("n", Proved(i64))]

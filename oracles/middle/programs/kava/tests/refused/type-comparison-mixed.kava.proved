@@ -1,0 +1,2 @@
+kava-proved 1
+refused	typing	6	13	type: `a < b` compares i64 and number, and an i64 can exceed 2^53, where a number may round it: convert one (`toNumber(a)`)

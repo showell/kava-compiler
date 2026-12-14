@@ -1,0 +1,2 @@
+kava-proved 1
+refused	typing	3	31	type: kava doesn't know `encodeURIComponent`'s types yet: write what it does with the built-ins it knows, or out of typed code

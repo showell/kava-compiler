@@ -1,0 +1,67 @@
+kava-proved 1
+judged	true
+traps	10
+trap	0	6	11	Powered	i32
+trap	1	9	11	Powered	i64
+trap	2	14	75	Powered	i32
+trap	3	23	24	Powered	i32
+trap	4	24	17	Powered	i32
+trap	5	24	25	Powered	i32
+trap	6	24	39	Powered	i64
+trap	7	24	47	Powered	i64
+trap	8	24	73	Powered	i32
+trap	9	24	68	Powered	i32
+declared-fields	0
+bindings	7
+binding	0	5	17	i32
+binding	1	5	25	i32
+binding	2	8	17	i64
+binding	3	8	25	i64
+binding	4	21	7	i32
+binding	5	22	7	i64
+binding	6	23	7	i32
+expressions	41
+expression	0	6	11	Binary	i32
+expression	1	9	11	Binary	i64
+expression	2	13	19	Call	i32
+expression	3	13	34	Call	i32
+expression	4	13	48	Call	i32
+expression	5	13	62	Call	i32
+expression	6	13	76	Call	i32
+expression	7	13	77	Unary	i32
+expression	8	14	19	Call	i32
+expression	9	14	34	Call	i32
+expression	10	14	52	Call	i32
+expression	11	14	53	Unary	i32
+expression	12	14	68	Call	i32
+expression	13	14	75	Binary	i32
+expression	14	16	19	Call	i32
+expression	15	16	23	Unary	i32
+expression	16	16	34	Call	i32
+expression	17	16	35	Unary	i32
+expression	18	16	39	Unary	i32
+expression	19	16	50	Call	i32
+expression	20	16	51	Unary	i32
+expression	21	16	55	Unary	i32
+expression	22	16	66	Call	i64
+expression	23	16	70	Unary	i64
+expression	24	16	81	Call	i64
+expression	25	16	82	Unary	i64
+expression	26	16	86	Unary	i64
+expression	27	18	19	Call	i64
+expression	28	18	34	Call	i64
+expression	29	18	49	Call	i64
+expression	30	18	50	Unary	i64
+expression	31	18	65	Call	i64
+expression	32	18	81	Call	i64
+expression	33	18	82	Unary	i64
+expression	34	23	24	Binary	i32
+expression	35	24	17	Binary	i32
+expression	36	24	25	Binary	i32
+expression	37	24	39	Binary	i64
+expression	38	24	47	Binary	i64
+expression	39	24	68	Binary	i32
+expression	40	24	73	Binary	i32
+signatures	2
+signature	0	5	1	"powI32"	Proved(i32)	[("b", Proved(i32)), ("e", Proved(i32))]
+signature	1	8	1	"powI64"	Proved(i64)	[("b", Proved(i64)), ("e", Proved(i64))]

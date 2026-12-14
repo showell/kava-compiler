@@ -1,0 +1,2 @@
+kava-proved 1
+refused	typing	3	19	type: `xs` is a built-in's number, which it converts to one, but it is an array: name the item you mean, `xs[i]`

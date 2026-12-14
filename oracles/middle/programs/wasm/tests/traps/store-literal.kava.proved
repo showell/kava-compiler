@@ -1,0 +1,11 @@
+kava-proved 1
+judged	true
+traps	1
+trap	0	3	1	Stored	-
+declared-fields	0
+bindings	1
+binding	0	2	7	Items(i64)
+expressions	2
+expression	0	2	19	ArrayLit	Items(i64)
+expression	1	4	15	Member	i64
+signatures	0

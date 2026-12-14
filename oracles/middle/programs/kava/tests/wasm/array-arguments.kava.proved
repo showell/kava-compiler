@@ -1,0 +1,62 @@
+kava-proved 1
+judged	true
+traps	8
+trap	0	9	42	Stepped(Increment, Postfix)	i64
+trap	1	10	14	Indexed	-
+trap	2	15	35	Stepped(Increment, Postfix)	i32
+trap	3	15	51	Kept	number
+trap	4	21	5	Stored	-
+trap	5	22	5	Stepped(Increment, Postfix)	i64
+trap	6	31	41	Indexed	-
+trap	7	31	52	Indexed	-
+declared-fields	0
+bindings	15
+binding	0	3	14	Items(number)
+binding	1	4	7	number
+binding	2	5	14	number
+binding	3	8	14	Items(number)
+binding	4	8	31	number
+binding	5	9	12	i64
+binding	6	14	17	Items(number)
+binding	7	14	34	i32
+binding	8	15	12	i32
+binding	9	18	16	Items(number)
+binding	10	18	33	number
+binding	11	19	7	i64
+binding	12	20	14	number
+binding	13	27	9	Items(number)
+binding	14	29	9	Items(number)
+expressions	27
+expression	0	5	32	Binary	number
+expression	1	9	26	Binary	boolean
+expression	2	9	33	Member	i64
+expression	3	9	42	Step	i64
+expression	4	10	14	Index	number
+expression	5	10	18	Binary	boolean
+expression	6	15	26	Binary	boolean
+expression	7	15	35	Step	i32
+expression	8	15	50	Call	i64
+expression	9	15	59	Call	number
+expression	10	21	18	Binary	number
+expression	11	22	5	Step	i64
+expression	12	24	15	Member	i64
+expression	13	27	28	ArrayLit	Items(number)
+expression	14	28	18	Call	number
+expression	15	28	31	Call	boolean
+expression	16	28	69	Call	boolean
+expression	17	29	32	Call	Items(number)
+expression	18	29	33	ArrayLit	Items(number)
+expression	19	30	19	Member	i64
+expression	20	30	31	Call	number
+expression	21	30	42	Call	number
+expression	22	30	49	Call	Items(number)
+expression	23	31	20	Call	i64
+expression	24	31	41	Index	number
+expression	25	31	52	Index	number
+expression	26	32	10	Call	boolean
+signatures	5
+signature	0	3	1	"sum"	Proved(number)	[("items", Proved(Items(number)))]
+signature	1	8	1	"has"	Proved(boolean)	[("items", Proved(Items(number))), ("wanted", Proved(number))]
+signature	2	14	1	"filled"	Proved(Items(number))	[("items", Proved(Items(number))), ("count", Proved(i32))]
+signature	3	18	1	"scale"	Proved(i64)	[("items", Proved(Items(number))), ("k", Proved(number))]
+signature	4	26	1	"main"	Unknown	[]

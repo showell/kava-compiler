@@ -1,0 +1,65 @@
+kava-proved 1
+judged	true
+traps	20
+trap	0	16	16	Overflow	i64
+trap	1	16	25	Remainder	i64
+trap	2	18	16	Overflow	i64
+trap	3	18	25	Remainder	i64
+trap	4	19	19	Kept	number
+trap	5	19	35	Kept	number
+trap	6	20	16	Overflow	i64
+trap	7	20	25	Remainder	i64
+trap	8	21	26	Remainder	i64
+trap	9	21	32	Overflow	i64
+trap	10	24	5	Stepped(Decrement, Postfix)	i64
+trap	11	28	5	Stepped(Increment, Postfix)	i64
+trap	12	30	16	Overflow	i64
+trap	13	30	25	Remainder	i64
+trap	14	31	29	Remainder	i64
+trap	15	32	16	Overflow	i64
+trap	16	32	25	Remainder	i64
+trap	17	33	50	Remainder	i64
+trap	18	33	36	Kept	number
+trap	19	34	3	Compound("+=")	i32
+declared-fields	0
+bindings	7
+binding	0	12	7	i64
+binding	1	13	5	i64
+binding	2	14	5	i32
+binding	3	17	9	i64
+binding	4	19	7	number
+binding	5	21	7	i64
+binding	6	31	9	number
+expressions	31
+expression	0	15	14	Binary	boolean
+expression	1	16	16	Binary	i64
+expression	2	16	25	Binary	i64
+expression	3	18	16	Binary	i64
+expression	4	18	25	Binary	i64
+expression	5	19	27	Call	number
+expression	6	19	33	Binary	number
+expression	7	19	43	Call	number
+expression	8	20	16	Binary	i64
+expression	9	20	25	Binary	i64
+expression	10	21	26	Binary	i64
+expression	11	21	32	Binary	i64
+expression	12	22	16	Binary	boolean
+expression	13	23	11	Binary	number
+expression	14	24	5	Step	i64
+expression	15	26	16	Binary	boolean
+expression	16	27	11	Binary	number
+expression	17	28	5	Step	i64
+expression	18	30	16	Binary	i64
+expression	19	30	25	Binary	i64
+expression	20	31	29	Binary	i64
+expression	21	31	33	Binary	boolean
+expression	22	31	45	Unary	number
+expression	23	32	16	Binary	i64
+expression	24	32	25	Binary	i64
+expression	25	33	20	Binary	number
+expression	26	33	27	Binary	number
+expression	27	33	34	Binary	number
+expression	28	33	44	Call	number
+expression	29	33	50	Binary	i64
+expression	30	34	3	Binary	i32
+signatures	0

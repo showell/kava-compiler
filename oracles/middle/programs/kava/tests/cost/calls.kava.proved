@@ -1,0 +1,50 @@
+kava-proved 1
+judged	true
+traps	7
+trap	0	14	21	Stepped(Increment, Postfix)	i64
+trap	1	27	31	Stepped(Increment, Postfix)	i64
+trap	2	27	43	Indexed	-
+trap	3	27	36	Compound("+=")	i64
+trap	4	37	23	Compound("+=")	i64
+trap	5	47	34	Overflow	i64
+trap	6	47	23	Compound("+=")	i64
+declared-fields	0
+bindings	13
+binding	0	7	18	string
+binding	1	11	17	string
+binding	2	12	7	i64
+binding	3	13	14	string
+binding	4	25	21	Items(i64)
+binding	5	26	7	i64
+binding	6	27	12	i64
+binding	7	35	14	Items(i64)
+binding	8	36	7	i64
+binding	9	37	14	i64
+binding	10	45	19	Items(i64)
+binding	11	46	7	i64
+binding	12	47	14	i64
+expressions	18
+expression	0	8	26	Call	boolean
+expression	1	14	16	Call	boolean
+expression	2	14	21	Step	i64
+expression	3	27	26	Binary	boolean
+expression	4	27	31	Step	i64
+expression	5	27	36	Binary	i64
+expression	6	27	43	Index	i64
+expression	7	37	23	Binary	i64
+expression	8	47	23	Binary	i64
+expression	9	47	34	Binary	i64
+expression	10	47	39	Call	i64
+expression	11	55	19	Call	i64
+expression	12	55	45	Call	i64
+expression	13	55	46	ArrayLit	Items(i64)
+expression	14	55	64	Call	i64
+expression	15	55	65	ArrayLit	Items(i64)
+expression	16	55	82	Call	i64
+expression	17	55	83	ArrayLit	Items(i64)
+signatures	5
+signature	0	7	1	"isVowel"	Proved(boolean)	[("c", Proved(string))]
+signature	1	11	1	"vowels"	Proved(i64)	[("s", Proved(string))]
+signature	2	25	1	"firstThree"	Proved(i64)	[("xs", Proved(Items(i64)))]
+signature	3	35	1	"sum"	Proved(i64)	[("xs", Proved(Items(i64)))]
+signature	4	45	1	"weighted"	Proved(i64)	[("xs", Proved(Items(i64)))]

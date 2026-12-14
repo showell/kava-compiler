@@ -1,0 +1,29 @@
+kava-proved 1
+judged	true
+traps	2
+trap	0	6	31	Stepped(Increment, Postfix)	i64
+trap	1	6	49	Remainder	i64
+declared-fields	0
+bindings	5
+binding	0	4	16	i64
+binding	1	5	9	Items(boolean)
+binding	2	6	12	i64
+binding	3	10	9	Items(boolean)
+binding	4	11	9	Items(boolean)
+expressions	13
+expression	0	5	28	ArrayLit	Items(boolean)
+expression	1	6	26	Binary	boolean
+expression	2	6	31	Step	i64
+expression	3	6	46	Call	i64
+expression	4	6	49	Binary	i64
+expression	5	6	53	Binary	boolean
+expression	6	10	29	Call	Items(boolean)
+expression	7	11	29	Call	Items(boolean)
+expression	8	12	17	Binary	boolean
+expression	9	12	26	Binary	boolean
+expression	10	12	39	Call	string
+expression	11	12	45	Binary	boolean
+expression	12	12	55	Call	string
+signatures	2
+signature	0	4	1	"grown"	Proved(Items(boolean))	[("n", Proved(i64))]
+signature	1	9	1	"main"	Unknown	[]

@@ -1,0 +1,2 @@
+kava-proved 1
+refused	typing	4	18	type: `R` is { xs: i64[] }, and the object it goes in has no type, so untyped code could change it: write it with a type: `const written: <its type> = ...`

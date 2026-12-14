@@ -1,0 +1,23 @@
+kava-proved 1
+judged	true
+traps	3
+trap	0	12	12	Indexed	-
+trap	1	15	12	Indexed	-
+trap	2	16	15	Indexed	-
+declared-fields	0
+bindings	5
+binding	0	8	7	Items(Record([("f", i32)]))
+binding	1	9	7	Items(i32)
+binding	2	10	15	Items(Record([("f", i32)]))
+binding	3	10	33	i32
+binding	4	14	5	i32
+expressions	7
+expression	0	8	26	ArrayLit	Items(Record([("f", i32)]))
+expression	1	9	19	ArrayLit	Items(i32)
+expression	2	12	12	Index	Record([("f", i32)])
+expression	3	15	5	Call	Record([("f", i32)])
+expression	4	15	12	Index	i32
+expression	5	16	15	Index	Record([("f", i32)])
+expression	6	16	18	Member	i32
+signatures	1
+signature	0	10	1	"pick"	Proved(Record([("f", i32)]))	[("ys", Proved(Items(Record([("f", i32)])))), ("k", Proved(i32))]

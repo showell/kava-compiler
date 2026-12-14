@@ -1,0 +1,2 @@
+kava-proved 1
+refused	typing	4	21	type: `h` is joined, which converts each item to text, but its items aren't numbers, booleans or strings: build the text in a loop

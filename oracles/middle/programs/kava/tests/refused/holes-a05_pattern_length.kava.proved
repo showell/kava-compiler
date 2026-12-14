@@ -1,0 +1,2 @@
+kava-proved 1
+refused	typing	4	4	type: `xs.length` is a place of a i64[], and a pattern can't hold what it writes to a type: make a new array: `xs.slice(0, n)`

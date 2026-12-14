@@ -1,0 +1,31 @@
+kava-proved 1
+judged	true
+traps	1
+trap	0	20	41	Stepped(Increment, Postfix)	i64
+declared-fields	0
+bindings	11
+binding	0	11	20	Items(string)
+binding	1	11	36	string
+binding	2	16	21	Items(string)
+binding	3	16	37	string
+binding	4	17	7	i64
+binding	5	20	14	string
+binding	6	25	23	Items(string)
+binding	7	26	11	string
+binding	8	27	14	string
+binding	9	31	9	Items(string)
+binding	10	39	7	string
+expressions	9
+expression	0	12	12	Call	i64
+expression	1	20	31	Binary	boolean
+expression	2	20	41	Step	i64
+expression	3	27	25	Binary	string
+expression	4	27	38	Binary	string
+expression	5	31	26	ArrayLit	Items(string)
+expression	6	35	29	Call	i64
+expression	7	36	35	Member	i64
+expression	8	39	33	Call	string
+signatures	3
+signature	0	11	1	"add"	Unknown	[("cart", Proved(Items(string))), ("item", Proved(string))]
+signature	1	16	1	"count"	Proved(i64)	[("cart", Proved(Items(string))), ("item", Proved(string))]
+signature	2	25	1	"checkout"	Proved(string)	[("cart", Proved(Items(string)))]

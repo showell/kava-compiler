@@ -1,0 +1,156 @@
+kava-proved 1
+judged	true
+traps	52
+trap	0	16	23	Overflow	i64
+trap	1	16	39	Negated	i64
+trap	2	16	45	Overflow	i64
+trap	3	16	71	Overflow	i64
+trap	4	17	27	Overflow	i32
+trap	5	17	64	Remainder	i32
+trap	6	17	78	Divided	i64
+trap	7	20	27	Negated	i64
+trap	8	21	17	Indexed	-
+trap	9	21	27	Indexed	-
+trap	10	21	21	Overflow	i64
+trap	11	21	36	Indexed	-
+trap	12	21	46	Indexed	-
+trap	13	21	40	Overflow	i64
+trap	14	21	55	Indexed	-
+trap	15	21	65	Indexed	-
+trap	16	21	59	Overflow	i64
+trap	17	21	74	Indexed	-
+trap	18	21	84	Indexed	-
+trap	19	21	78	Remainder	i64
+trap	20	21	102	Indexed	-
+trap	21	21	89	Floored	i64
+trap	22	23	19	Indexed	-
+trap	23	23	31	Indexed	-
+trap	24	23	23	Overflow	i32
+trap	25	23	42	Indexed	-
+trap	26	23	54	Indexed	-
+trap	27	23	46	Overflow	i32
+trap	28	23	74	Indexed	-
+trap	29	23	59	Divided	i32
+trap	30	23	89	Indexed	-
+trap	31	23	93	Remainder	i32
+trap	32	28	24	Remainder	i64
+trap	33	28	17	Overflow	i64
+trap	34	32	19	Floored	i32
+trap	35	32	17	Overflow	i32
+trap	36	38	29	Overflow	i64
+trap	37	40	19	Overflow	i64
+trap	38	43	16	Overflow	i64
+trap	39	43	20	Overflow	i64
+trap	40	51	22	Missing	-
+trap	41	51	30	Overflow	i64
+trap	42	51	44	Missing	-
+trap	43	51	54	Remainder	i64
+trap	44	51	77	Missing	-
+trap	45	51	59	Floored	i64
+trap	46	54	28	Indexed	-
+trap	47	54	37	Indexed	-
+trap	48	54	50	Overflow	i64
+trap	49	55	20	Indexed	-
+trap	50	55	31	Indexed	-
+trap	51	56	34	Indexed	-
+declared-fields	0
+bindings	12
+binding	0	7	15	i64
+binding	1	10	17	i32
+binding	2	13	7	i64
+binding	3	20	7	Items(i64)
+binding	4	22	7	Items(i32)
+binding	5	26	5	i64
+binding	6	27	12	i64
+binding	7	30	5	i32
+binding	8	31	12	i32
+binding	9	38	7	i64
+binding	10	48	7	Keyed(string, i64)
+binding	11	54	7	Items(i64)
+expressions	81
+expression	0	16	17	Call	i64
+expression	1	16	23	Binary	i64
+expression	2	16	29	Call	i64
+expression	3	16	38	Call	i64
+expression	4	16	39	Unary	i64
+expression	5	16	45	Binary	i64
+expression	6	16	51	Call	i64
+expression	7	16	60	Call	i64
+expression	8	16	71	Binary	i64
+expression	9	16	77	Call	i64
+expression	10	17	19	Call	i32
+expression	11	17	27	Binary	i32
+expression	12	17	35	Call	i32
+expression	13	17	50	Call	i32
+expression	14	17	51	Unary	i32
+expression	15	17	64	Binary	i32
+expression	16	17	72	Call	i32
+expression	17	17	73	Unary	i32
+expression	18	17	86	Call	i64
+expression	19	17	91	Call	i64
+expression	20	17	92	Unary	i64
+expression	21	17	101	Call	i64
+expression	22	20	21	ArrayLit	Items(i64)
+expression	23	20	27	Unary	i64
+expression	24	20	39	Unary	i64
+expression	25	21	17	Index	i64
+expression	26	21	21	Binary	i64
+expression	27	21	27	Index	i64
+expression	28	21	36	Index	i64
+expression	29	21	40	Binary	i64
+expression	30	21	46	Index	i64
+expression	31	21	55	Index	i64
+expression	32	21	59	Binary	i64
+expression	33	21	65	Index	i64
+expression	34	21	74	Index	i64
+expression	35	21	78	Binary	i64
+expression	36	21	84	Index	i64
+expression	37	21	97	Call	i64
+expression	38	21	102	Index	i64
+expression	39	22	23	ArrayLit	Items(i32)
+expression	40	22	36	Unary	i32
+expression	41	23	19	Index	i32
+expression	42	23	23	Binary	i32
+expression	43	23	31	Index	i32
+expression	44	23	42	Index	i32
+expression	45	23	46	Binary	i32
+expression	46	23	54	Index	i32
+expression	47	23	67	Call	i32
+expression	48	23	74	Index	i32
+expression	49	23	89	Index	i32
+expression	50	23	93	Binary	i32
+expression	51	28	17	Binary	i64
+expression	52	28	24	Binary	i64
+expression	53	32	17	Binary	i32
+expression	54	32	27	Call	i32
+expression	55	38	24	Call	i64
+expression	56	38	29	Binary	i64
+expression	57	40	19	Binary	i64
+expression	58	43	16	Binary	i64
+expression	59	43	20	Binary	i64
+expression	60	45	20	Call	i64
+expression	61	49	10	Call	Keyed(string, i64)
+expression	62	50	10	Call	Keyed(string, i64)
+expression	63	50	20	Unary	i64
+expression	64	51	22	Call	i64
+expression	65	51	30	Binary	i64
+expression	66	51	44	Call	i64
+expression	67	51	54	Binary	i64
+expression	68	51	67	Call	i64
+expression	69	51	77	Call	i64
+expression	70	54	23	ArrayLit	Items(i64)
+expression	71	54	28	Index	i64
+expression	72	54	37	Index	i64
+expression	73	54	46	Call	i64
+expression	74	54	50	Binary	i64
+expression	75	54	56	Call	i64
+expression	76	54	57	Unary	i64
+expression	77	55	20	Index	i64
+expression	78	55	31	Index	i32
+expression	79	55	40	Call	i64
+expression	80	56	34	Index	i64
+signatures	4
+signature	0	7	1	"kept"	Proved(i64)	[("x", Proved(i64))]
+signature	1	10	1	"kept32"	Proved(i32)	[("x", Proved(i32))]
+signature	2	37	1	"counted"	Proved(i64)	[]
+signature	3	39	16	"bump"	Unknown	[]

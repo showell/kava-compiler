@@ -1,0 +1,2 @@
+kava-proved 1
+refused	typing	2	1	type: `any` is TypeScript's, and KavaScript has no such type: write the value's own type, a scalar (`number`, `i64`, `string`, ...), an array, a record or a class

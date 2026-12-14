@@ -1,0 +1,16 @@
+kava-proved 1
+judged	true
+traps	1
+trap	0	10	16	Overflow	i32
+declared-fields	0
+bindings	1
+binding	0	7	7	Items(Record([("id", i64), ("age", i32)]))
+expressions	6
+expression	0	7	26	ArrayLit	Items(Record([("id", i64), ("age", i32)]))
+expression	1	8	12	Call	Items(Record([("id", i64), ("age", i32)]))
+expression	2	10	11	Member	i32
+expression	3	10	16	Binary	i32
+expression	4	10	19	Member	i32
+expression	5	12	19	Member	i64
+signatures	1
+signature	0	8	13	""	Proved(number)	[("a", Proved(Record([("id", i64), ("age", i32)]))), ("b", Proved(Record([("id", i64), ("age", i32)])))]

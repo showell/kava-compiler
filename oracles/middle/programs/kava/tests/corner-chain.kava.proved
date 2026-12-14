@@ -1,0 +1,107 @@
+kava-proved 1
+judged	true
+traps	26
+trap	0	6	33	Overflow	i64
+trap	1	6	41	Overflow	i64
+trap	2	6	49	Overflow	i64
+trap	3	7	41	Overflow	i64
+trap	4	8	43	Indexed	-
+trap	5	8	65	Indexed	-
+trap	6	12	20	Overflow	i64
+trap	7	12	24	Overflow	i64
+trap	8	13	20	Overflow	i64
+trap	9	19	42	Stepped(Increment, Postfix)	i64
+trap	10	20	14	Indexed	-
+trap	11	21	24	Divided	i64
+trap	12	22	27	Remainder	i64
+trap	13	23	34	Overflow	i64
+trap	14	23	54	Stepped(Increment, Postfix)	i64
+trap	15	24	33	Overflow	i64
+trap	16	25	23	Overflow	i64
+trap	17	25	31	Overflow	i64
+trap	18	25	18	Indexed	-
+trap	19	26	41	Overflow	i64
+trap	20	26	49	Overflow	i64
+trap	21	26	57	Overflow	i64
+trap	22	27	49	Overflow	i64
+trap	23	28	51	Indexed	-
+trap	24	28	73	Indexed	-
+trap	25	28	89	Stepped(Increment, Postfix)	i64
+declared-fields	0
+bindings	25
+binding	0	5	17	Items(boolean)
+binding	1	5	35	i64
+binding	2	5	47	i64
+binding	3	5	57	i64
+binding	4	5	68	i64
+binding	5	6	9	i64
+binding	6	7	9	i64
+binding	7	11	16	Items(boolean)
+binding	8	11	31	i64
+binding	9	11	39	i64
+binding	10	11	47	i64
+binding	11	11	55	i64
+binding	12	12	9	i64
+binding	13	13	9	i64
+binding	14	17	18	Items(boolean)
+binding	15	17	36	i64
+binding	16	18	7	i64
+binding	17	19	12	i64
+binding	18	21	13	i64
+binding	19	22	13	i64
+binding	20	23	16	i64
+binding	21	24	15	i64
+binding	22	26	17	i64
+binding	23	27	17	i64
+binding	24	35	7	Items(boolean)
+expressions	46
+expression	0	6	33	Binary	i64
+expression	1	6	41	Binary	i64
+expression	2	6	49	Binary	i64
+expression	3	7	41	Binary	i64
+expression	4	8	20	Binary	boolean
+expression	5	8	27	Member	i64
+expression	6	8	43	Index	boolean
+expression	7	8	65	Index	boolean
+expression	8	12	20	Binary	i64
+expression	9	12	24	Binary	i64
+expression	10	13	20	Binary	i64
+expression	11	14	9	Binary	boolean
+expression	12	14	13	Member	i64
+expression	13	15	10	Unary	i64
+expression	14	19	26	Binary	boolean
+expression	15	19	33	Member	i64
+expression	16	19	42	Step	i64
+expression	17	20	14	Index	boolean
+expression	18	21	32	Call	i64
+expression	19	22	27	Binary	i64
+expression	20	23	34	Binary	i64
+expression	21	23	45	Binary	boolean
+expression	22	23	54	Step	i64
+expression	23	24	33	Binary	i64
+expression	24	25	18	Index	boolean
+expression	25	25	23	Binary	i64
+expression	26	25	31	Binary	i64
+expression	27	26	41	Binary	i64
+expression	28	26	49	Binary	i64
+expression	29	26	57	Binary	i64
+expression	30	27	49	Binary	i64
+expression	31	28	28	Binary	boolean
+expression	32	28	35	Member	i64
+expression	33	28	51	Index	boolean
+expression	34	28	73	Index	boolean
+expression	35	28	89	Step	i64
+expression	36	35	24	ArrayLit	Items(boolean)
+expression	37	36	19	Call	i64
+expression	38	37	19	Call	i64
+expression	39	38	19	Call	i64
+expression	40	39	18	Call	i64
+expression	41	40	18	Call	i64
+expression	42	41	18	Call	i64
+expression	43	42	20	Call	i64
+expression	44	43	20	Call	i64
+expression	45	43	21	ArrayLit	Items(boolean)
+signatures	3
+signature	0	5	1	"corner"	Proved(i64)	[("cells", Proved(Items(boolean))), ("width", Proved(i64)), ("row", Proved(i64)), ("left", Proved(i64)), ("side", Proved(i64))]
+signature	1	11	1	"below"	Proved(i64)	[("xs", Proved(Items(boolean))), ("n", Proved(i64)), ("w", Proved(i64)), ("a", Proved(i64)), ("b", Proved(i64))]
+signature	2	17	1	"squares"	Proved(i64)	[("cells", Proved(Items(boolean))), ("width", Proved(i64))]

@@ -1,0 +1,18 @@
+kava-proved 1
+judged	true
+traps	1
+trap	0	7	31	Stepped(Increment, Postfix)	i32
+declared-fields	0
+bindings	4
+binding	0	5	17	i32
+binding	1	6	7	string
+binding	2	7	12	i32
+binding	3	12	7	string
+expressions	5
+expression	0	7	26	Binary	boolean
+expression	1	7	31	Step	i32
+expression	2	7	36	Binary	string
+expression	3	8	3	Binary	string
+expression	4	12	29	Call	string
+signatures	1
+signature	0	5	1	"digits"	Proved(string)	[("n", Proved(i32))]

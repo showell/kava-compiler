@@ -1,0 +1,184 @@
+kava-proved 1
+judged	true
+traps	25
+trap	0	14	12	Remainder	i64
+trap	1	17	10	Divided	i64
+trap	2	20	10	Floored	i64
+trap	3	23	12	Remainder	i64
+trap	4	26	10	Divided	i64
+trap	5	29	12	Remainder	i64
+trap	6	32	10	Divided	i64
+trap	7	35	12	Remainder	i64
+trap	8	38	10	Divided	i64
+trap	9	42	31	Stepped(Increment, Postfix)	i64
+trap	10	42	55	Remainder	i64
+trap	11	42	50	Overflow	i64
+trap	12	46	10	Divided	i32
+trap	13	52	31	Stepped(Increment, Postfix)	i64
+trap	14	52	53	Divided	i64
+trap	15	52	68	Remainder	i64
+trap	16	52	50	Overflow	i64
+trap	17	57	31	Stepped(Increment, Postfix)	i64
+trap	18	58	16	Remainder	i64
+trap	19	58	32	Remainder	i64
+trap	20	58	57	Remainder	i64
+trap	21	58	74	Remainder	i64
+trap	22	63	13	Remainder	i64
+trap	23	63	29	Remainder	i64
+trap	24	63	46	Remainder	i64
+declared-fields	0
+bindings	30
+binding	0	13	20	i64
+binding	1	13	28	i64
+binding	2	16	21	i64
+binding	3	16	29	i64
+binding	4	19	22	i64
+binding	5	19	30	i64
+binding	6	22	18	i64
+binding	7	22	26	i64
+binding	8	25	19	i64
+binding	9	25	27	i64
+binding	10	28	20	i64
+binding	11	28	28	i64
+binding	12	31	21	i64
+binding	13	31	29	i64
+binding	14	34	24	i64
+binding	15	34	32	i64
+binding	16	37	22	i64
+binding	17	37	30	i64
+binding	18	40	17	i64
+binding	19	41	7	i64
+binding	20	42	12	i64
+binding	21	45	20	i32
+binding	22	45	28	i32
+binding	23	50	19	i64
+binding	24	51	7	i64
+binding	25	52	12	i64
+binding	26	55	16	i64
+binding	27	56	7	string
+binding	28	57	12	i64
+binding	29	62	22	i64
+expressions	108
+expression	0	14	12	Binary	i64
+expression	1	17	18	Call	i64
+expression	2	20	18	Call	i64
+expression	3	23	12	Binary	i64
+expression	4	26	18	Call	i64
+expression	5	29	12	Binary	i64
+expression	6	32	18	Call	i64
+expression	7	35	12	Binary	i64
+expression	8	38	18	Call	i64
+expression	9	42	26	Binary	boolean
+expression	10	42	31	Step	i64
+expression	11	42	50	Binary	i64
+expression	12	42	55	Binary	i64
+expression	13	46	18	Call	i32
+expression	14	52	26	Binary	boolean
+expression	15	52	31	Step	i64
+expression	16	52	50	Binary	i64
+expression	17	52	61	Call	i64
+expression	18	52	68	Binary	i64
+expression	19	57	26	Binary	boolean
+expression	20	57	31	Step	i64
+expression	21	58	11	Binary	string
+expression	22	58	16	Binary	i64
+expression	23	58	21	Binary	string
+expression	24	58	27	Binary	string
+expression	25	58	32	Binary	i64
+expression	26	58	46	Binary	string
+expression	27	58	52	Binary	string
+expression	28	58	57	Binary	i64
+expression	29	58	59	Unary	i64
+expression	30	58	63	Binary	string
+expression	31	58	69	Binary	string
+expression	32	58	74	Binary	i64
+expression	33	58	88	Binary	string
+expression	34	63	13	Binary	i64
+expression	35	63	18	Binary	string
+expression	36	63	24	Binary	string
+expression	37	63	29	Binary	i64
+expression	38	63	31	Unary	i64
+expression	39	63	35	Binary	string
+expression	40	63	41	Binary	string
+expression	41	63	46	Binary	i64
+expression	42	66	22	Call	i64
+expression	43	66	39	Call	i64
+expression	44	66	56	Call	i64
+expression	45	66	91	Call	i64
+expression	46	66	126	Call	i64
+expression	47	67	23	Call	i64
+expression	48	67	41	Call	i64
+expression	49	67	59	Call	i64
+expression	50	67	86	Call	i64
+expression	51	67	122	Call	i64
+expression	52	68	24	Call	i64
+expression	53	68	43	Call	i64
+expression	54	68	62	Call	i64
+expression	55	68	90	Call	i64
+expression	56	69	20	Call	i64
+expression	57	69	53	Call	i64
+expression	58	69	92	Call	i64
+expression	59	70	21	Call	i64
+expression	60	70	55	Call	i64
+expression	61	70	95	Call	i64
+expression	62	71	22	Call	i64
+expression	63	71	23	Unary	i64
+expression	64	71	40	Call	i64
+expression	65	71	44	Unary	i64
+expression	66	71	58	Call	i64
+expression	67	71	59	Unary	i64
+expression	68	71	63	Unary	i64
+expression	69	71	77	Call	i64
+expression	70	71	78	Unary	i64
+expression	71	71	91	Unary	i64
+expression	72	71	105	Call	i64
+expression	73	71	109	Unary	i64
+expression	74	72	23	Call	i64
+expression	75	72	24	Unary	i64
+expression	76	72	42	Call	i64
+expression	77	72	46	Unary	i64
+expression	78	72	61	Call	i64
+expression	79	72	62	Unary	i64
+expression	80	72	66	Unary	i64
+expression	81	72	81	Call	i64
+expression	82	72	82	Unary	i64
+expression	83	72	95	Unary	i64
+expression	84	72	110	Call	i64
+expression	85	72	114	Unary	i64
+expression	86	73	26	Call	i64
+expression	87	73	30	Unary	i64
+expression	88	73	48	Call	i64
+expression	89	73	67	Call	i64
+expression	90	73	95	Call	i64
+expression	91	73	118	Call	i64
+expression	92	74	22	Call	i32
+expression	93	74	48	Call	i32
+expression	94	74	49	Unary	i32
+expression	95	74	75	Call	i32
+expression	96	75	21	Call	i64
+expression	97	75	34	Call	i64
+expression	98	75	47	Call	i64
+expression	99	76	18	Call	string
+expression	100	77	18	Call	string
+expression	101	78	24	Call	string
+expression	102	78	25	Unary	i64
+expression	103	78	41	Call	string
+expression	104	78	57	Call	string
+expression	105	78	58	Unary	i64
+expression	106	78	83	Call	string
+expression	107	79	22	Call	i64
+signatures	14
+signature	0	13	1	"narrowRem"	Proved(i64)	[("a", Proved(i64)), ("b", Proved(i64))]
+signature	1	16	1	"narrowQuot"	Proved(i64)	[("a", Proved(i64)), ("b", Proved(i64))]
+signature	2	19	1	"narrowFloor"	Proved(i64)	[("a", Proved(i64)), ("b", Proved(i64))]
+signature	3	22	1	"wideRem"	Proved(i64)	[("a", Proved(i64)), ("b", Proved(i64))]
+signature	4	25	1	"wideQuot"	Proved(i64)	[("a", Proved(i64)), ("b", Proved(i64))]
+signature	5	28	1	"signedRem"	Proved(i64)	[("a", Proved(i64)), ("b", Proved(i64))]
+signature	6	31	1	"signedQuot"	Proved(i64)	[("a", Proved(i64)), ("b", Proved(i64))]
+signature	7	34	1	"signedDivisor"	Proved(i64)	[("a", Proved(i64)), ("b", Proved(i64))]
+signature	8	37	1	"wideDivisor"	Proved(i64)	[("a", Proved(i64)), ("b", Proved(i64))]
+signature	9	40	1	"thirds"	Proved(i64)	[("n", Proved(i64))]
+signature	10	45	1	"smallQuot"	Proved(i32)	[("a", Proved(i32)), ("b", Proved(i32))]
+signature	11	50	1	"quarters"	Proved(i64)	[("n", Proved(i64))]
+signature	12	55	1	"masks"	Proved(string)	[("n", Proved(i64))]
+signature	13	62	1	"signedMasks"	Proved(string)	[("a", Proved(i64))]

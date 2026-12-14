@@ -1,0 +1,59 @@
+kava-proved 1
+judged	true
+traps	1
+trap	0	18	39	Stepped(Increment, Postfix)	i64
+declared-fields	0
+bindings	12
+binding	0	5	7	i64
+binding	1	6	7	number
+binding	2	7	7	number
+binding	3	10	7	number
+binding	4	11	7	i64
+binding	5	12	7	i64
+binding	6	14	7	number
+binding	7	15	7	number
+binding	8	17	5	string
+binding	9	18	10	i64
+binding	10	20	14	i64
+binding	11	24	7	number
+expressions	38
+expression	0	7	19	Unary	number
+expression	1	8	23	Call	string
+expression	2	8	37	Call	string
+expression	3	8	53	Call	string
+expression	4	8	69	Call	string
+expression	5	8	84	Call	string
+expression	6	8	100	Call	string
+expression	7	9	23	Call	string
+expression	8	9	37	Call	string
+expression	9	9	53	Call	string
+expression	10	9	67	Call	string
+expression	11	9	82	Call	string
+expression	12	11	23	Unary	i64
+expression	13	13	25	Call	string
+expression	14	13	42	Call	string
+expression	15	13	65	Call	string
+expression	16	13	84	Call	string
+expression	17	13	101	Call	string
+expression	18	14	27	Call	number
+expression	19	15	23	Binary	number
+expression	20	16	25	Call	string
+expression	21	16	43	Call	string
+expression	22	16	49	Unary	number
+expression	23	16	63	Call	string
+expression	24	16	80	Call	string
+expression	25	18	32	Binary	boolean
+expression	26	18	39	Step	i64
+expression	27	18	60	Binary	string
+expression	28	18	72	Call	string
+expression	29	18	80	Binary	string
+expression	30	21	20	Call	string
+expression	31	23	16	Call	string
+expression	32	23	28	Call	string
+expression	33	23	29	Unary	i64
+expression	34	23	37	Call	string
+expression	35	24	22	Unary	number
+expression	36	25	26	Call	string
+expression	37	25	43	Call	string
+signatures	1
+signature	0	20	1	"hex"	Proved(string)	[("x", Proved(i64))]

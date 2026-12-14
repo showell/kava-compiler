@@ -1,0 +1,2 @@
+kava-proved 1
+refused	typing	4	6	type: `"x"` is string, and the Set<i64>'s item is i64: type the Set<i64>'s item as `string`

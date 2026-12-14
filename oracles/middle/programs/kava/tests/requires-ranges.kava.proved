@@ -1,0 +1,85 @@
+kava-proved 1
+judged	true
+traps	13
+trap	0	10	12	Remainder	i64
+trap	1	13	12	Remainder	i64
+trap	2	18	12	Remainder	i64
+trap	3	21	12	Remainder	i64
+trap	4	27	12	Remainder	i64
+trap	5	30	12	Remainder	i64
+trap	6	33	9	Overflow	i64
+trap	7	34	12	Remainder	i64
+trap	8	43	23	Overflow	i64
+trap	9	47	12	Remainder	i64
+trap	10	51	31	Stepped(Increment, Postfix)	i64
+trap	11	51	71	Overflow	i64
+trap	12	51	50	Overflow	i64
+declared-fields	0
+bindings	16
+binding	0	9	18	i64
+binding	1	12	26	i64
+binding	2	17	17	i64
+binding	3	17	25	i64
+binding	4	20	21	i64
+binding	5	20	29	i64
+binding	6	26	17	i64
+binding	7	29	16	i64
+binding	8	29	24	i64
+binding	9	32	20	i64
+binding	10	41	22	i64
+binding	11	42	7	i64
+binding	12	46	15	i64
+binding	13	49	17	i64
+binding	14	50	7	i64
+binding	15	51	12	i64
+expressions	39
+expression	0	10	12	Binary	i64
+expression	1	13	12	Binary	i64
+expression	2	18	12	Binary	i64
+expression	3	21	12	Binary	i64
+expression	4	27	12	Binary	i64
+expression	5	30	12	Binary	i64
+expression	6	33	9	Binary	i64
+expression	7	34	12	Binary	i64
+expression	8	43	12	Binary	boolean
+expression	9	43	23	Binary	i64
+expression	10	47	12	Binary	i64
+expression	11	51	26	Binary	boolean
+expression	12	51	31	Step	i64
+expression	13	51	50	Binary	i64
+expression	14	51	56	Call	i64
+expression	15	51	68	Call	i64
+expression	16	51	71	Binary	i64
+expression	17	55	20	Call	i64
+expression	18	55	32	Call	i64
+expression	19	55	44	Call	i64
+expression	20	56	28	Call	i64
+expression	21	56	29	Unary	i64
+expression	22	56	49	Call	i64
+expression	23	57	19	Call	i64
+expression	24	57	33	Call	i64
+expression	25	57	49	Call	i64
+expression	26	58	23	Call	i64
+expression	27	58	24	Unary	i64
+expression	28	58	42	Call	i64
+expression	29	59	19	Call	i64
+expression	30	59	20	Unary	i64
+expression	31	59	31	Call	i64
+expression	32	60	18	Call	i64
+expression	33	60	19	Unary	i64
+expression	34	60	32	Call	i64
+expression	35	61	22	Call	i64
+expression	36	61	36	Call	i64
+expression	37	62	19	Call	i64
+expression	38	62	28	Call	i64
+signatures	10
+signature	0	9	1	"quarter"	Proved(i64)	[("x", Proved(i64))]
+signature	1	12	1	"quarterUnproved"	Proved(i64)	[("x", Proved(i64))]
+signature	2	17	1	"narrow"	Proved(i64)	[("x", Proved(i64)), ("y", Proved(i64))]
+signature	3	20	1	"narrowHalf"	Proved(i64)	[("x", Proved(i64)), ("y", Proved(i64))]
+signature	4	26	1	"either"	Proved(i64)	[("x", Proved(i64))]
+signature	5	29	1	"below"	Proved(i64)	[("x", Proved(i64)), ("y", Proved(i64))]
+signature	6	32	1	"rewritten"	Proved(i64)	[("x", Proved(i64))]
+signature	7	41	1	"atLeastZero"	Proved(i64)	[("a", Proved(i64))]
+signature	8	46	1	"leaf"	Proved(i64)	[("x", Proved(i64))]
+signature	9	49	1	"leaves"	Proved(i64)	[("n", Proved(i64))]

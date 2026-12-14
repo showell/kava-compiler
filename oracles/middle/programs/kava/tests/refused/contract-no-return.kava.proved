@@ -1,0 +1,2 @@
+kava-proved 1
+refused	contracts	2	20	`settle` can reach its end with no `return`, where `ensures result >= 0` goes unproved: end each way out with a `return`

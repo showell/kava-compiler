@@ -1,0 +1,575 @@
+kava-proved 1
+judged	true
+traps	118
+trap	0	56	17	Divided	i64
+trap	1	57	8	Overflow	i64
+trap	2	57	26	Overflow	i64
+trap	3	62	20	Negated	i64
+trap	4	62	9	Negated	i64
+trap	5	70	9	Converted(i64)	i64
+trap	6	88	9	Remainder	i64
+trap	7	100	3	Stepped(Increment, Postfix)	i64
+trap	8	112	17	Overflow	i64
+trap	9	113	17	Overflow	i64
+trap	10	118	17	Overflow	i64
+trap	11	119	17	Overflow	i64
+trap	12	129	22	Overflow	i64
+trap	13	129	28	Overflow	i64
+trap	14	129	39	Overflow	i64
+trap	15	129	54	Overflow	i64
+trap	16	129	33	Overflow	i64
+trap	17	129	71	Overflow	i64
+trap	18	140	41	Compound("+=")	i64
+trap	19	141	27	Overflow	i64
+trap	20	141	24	Indexed	-
+trap	21	142	27	Overflow	i64
+trap	22	142	24	Indexed	-
+trap	23	143	22	Overflow	i64
+trap	24	144	36	Indexed	-
+trap	25	144	53	Overflow	i64
+trap	26	144	50	Indexed	-
+trap	27	145	33	Overflow	i64
+trap	28	145	30	Indexed	-
+trap	29	145	19	Converted(i32)	i32
+trap	30	147	27	Overflow	i64
+trap	31	147	23	Indexed	-
+trap	32	148	20	Overflow	i64
+trap	33	148	16	Indexed	-
+trap	34	148	5	Stored	-
+trap	35	149	20	Overflow	i64
+trap	36	149	16	Indexed	-
+trap	37	149	5	Stored	-
+trap	38	150	5	Stepped(Decrement, Postfix)	i64
+trap	39	152	4	Stored	-
+trap	40	153	4	Stored	-
+trap	41	154	4	Stepped(Increment, Postfix)	i64
+trap	42	171	20	Overflow	i32
+trap	43	198	25	Overflow	i32
+trap	44	199	21	Overflow	i32
+trap	45	199	29	Overflow	i32
+trap	46	200	21	Overflow	i32
+trap	47	200	29	Overflow	i32
+trap	48	201	21	Overflow	i32
+trap	49	201	29	Overflow	i32
+trap	50	202	23	Overflow	i32
+trap	51	202	31	Overflow	i32
+trap	52	203	19	Divided	i32
+trap	53	204	19	Divided	i32
+trap	54	205	19	Divided	i32
+trap	55	206	21	Overflow	i64
+trap	56	209	35	Stepped(Increment, Postfix)	i64
+trap	57	209	47	Overflow	i64
+trap	58	209	40	Stored	-
+trap	59	210	13	Overflow	i64
+trap	60	212	34	Stepped(Increment, Postfix)	i64
+trap	61	213	27	Overflow	i64
+trap	62	213	22	Indexed	-
+trap	63	219	11	Overflow	i64
+trap	64	219	4	Stored	-
+trap	65	221	11	Overflow	i64
+trap	66	221	40	Overflow	i32
+trap	67	221	35	Overflow	i32
+trap	68	221	23	Divided	i32
+trap	69	221	71	Overflow	i32
+trap	70	221	66	Overflow	i32
+trap	71	221	54	Divided	i32
+trap	72	221	102	Overflow	i32
+trap	73	221	97	Overflow	i32
+trap	74	221	85	Divided	i32
+trap	75	221	133	Overflow	i32
+trap	76	221	128	Overflow	i32
+trap	77	221	116	Divided	i32
+trap	78	221	4	Stored	-
+trap	79	224	12	Overflow	i64
+trap	80	236	22	Indexed	-
+trap	81	237	31	Indexed	-
+trap	82	237	24	Overflow	i64
+trap	83	244	11	Overflow	i64
+trap	84	244	37	Overflow	i64
+trap	85	246	35	Overflow	i64
+trap	86	249	29	Overflow	i64
+trap	87	250	32	Overflow	i64
+trap	88	255	51	Converted(i32)	i32
+trap	89	256	31	Converted(i32)	i32
+trap	90	257	31	Converted(i32)	i32
+trap	91	258	31	Converted(i32)	i32
+trap	92	262	32	Stepped(Increment, Postfix)	i64
+trap	93	263	41	Overflow	i64
+trap	94	263	54	Overflow	i64
+trap	95	266	31	Stepped(Increment, Postfix)	i64
+trap	96	267	21	Indexed	-
+trap	97	274	18	Compound("+=")	i64
+trap	98	276	17	Indexed	-
+trap	99	276	4	Compound("+=")	i32
+trap	100	287	25	Compound("+=")	i64
+trap	101	295	29	Overflow	i64
+trap	102	295	34	Stepped(Increment, Postfix)	i64
+trap	103	303	27	Remainder	i64
+trap	104	303	19	Converted(i32)	i32
+trap	105	304	21	Kept	i64
+trap	106	304	19	Overflow	i64
+trap	107	304	34	Kept	i64
+trap	108	304	32	Overflow	i64
+trap	109	305	13	Remainder	i64
+trap	110	305	20	Overflow	i64
+trap	111	305	35	Overflow	i64
+trap	112	305	31	Overflow	i64
+trap	113	305	42	Remainder	i64
+trap	114	334	30	Stepped(Increment, Postfix)	i32
+trap	115	335	19	Remainder	i64
+trap	116	336	7	Divided	i64
+trap	117	357	30	Stepped(Increment, Postfix)	i32
+declared-fields	0
+bindings	144
+binding	0	50	7	i64
+binding	1	51	7	i64
+binding	2	52	7	number
+binding	3	55	20	i64
+binding	4	55	28	i64
+binding	5	56	8	i64
+binding	6	61	19	i64
+binding	7	61	27	i64
+binding	8	66	17	number
+binding	9	67	8	number
+binding	10	77	21	Items(number)
+binding	11	78	8	Items(i64)
+binding	12	79	13	number
+binding	13	80	10	Items(i64)
+binding	14	81	6	i64
+binding	15	82	6	i64
+binding	16	83	6	i64
+binding	17	84	6	i64
+binding	18	85	6	i64
+binding	19	86	6	i64
+binding	20	87	13	i64
+binding	21	107	24	Items(i64)
+binding	22	107	38	i64
+binding	23	107	47	i64
+binding	24	107	56	i64
+binding	25	107	65	i64
+binding	26	128	22	i64
+binding	27	128	31	i64
+binding	28	128	40	i64
+binding	29	128	49	i64
+binding	30	128	58	i64
+binding	31	138	24	Items(i64)
+binding	32	138	38	i64
+binding	33	138	53	Items(i64)
+binding	34	138	70	Items(i32)
+binding	35	139	6	i64
+binding	36	140	11	i64
+binding	37	141	9	i64
+binding	38	142	9	i64
+binding	39	144	10	i64
+binding	40	145	10	i32
+binding	41	146	8	i64
+binding	42	162	15	i32
+binding	43	162	24	i32
+binding	44	162	33	i32
+binding	45	162	42	i32
+binding	46	167	22	i32
+binding	47	167	31	i32
+binding	48	171	8	i32
+binding	49	177	23	i32
+binding	50	192	26	Items(i32)
+binding	51	192	39	i64
+binding	52	192	47	i64
+binding	53	192	55	i64
+binding	54	192	63	i64
+binding	55	192	74	i64
+binding	56	192	83	i32
+binding	57	192	92	i32
+binding	58	192	101	i32
+binding	59	192	110	i32
+binding	60	192	123	i32
+binding	61	198	8	i32
+binding	62	199	8	i32
+binding	63	200	8	i32
+binding	64	201	8	i32
+binding	65	202	8	i32
+binding	66	203	8	i32
+binding	67	204	8	i32
+binding	68	205	8	i32
+binding	69	206	8	i64
+binding	70	208	9	i32
+binding	71	209	12	i64
+binding	72	212	11	i64
+binding	73	213	9	i32
+binding	74	214	9	i32
+binding	75	215	9	i32
+binding	76	216	9	i32
+binding	77	217	9	i32
+binding	78	233	23	Record([("pts", Items(number)), ("r", number), ("g", number), ("b", number), ("a", number), ("add", i32), ("layer", i32), ("depth", number)])
+binding	79	233	32	i64
+binding	80	233	40	i64
+binding	81	233	54	Items(i32)
+binding	82	234	8	Items(i64)
+binding	83	236	6	i64
+binding	84	237	6	i64
+binding	85	238	6	i64
+binding	86	239	6	i64
+binding	87	240	13	i64
+binding	88	249	6	i64
+binding	89	250	6	i64
+binding	90	253	8	number
+binding	91	255	8	i32
+binding	92	256	8	i32
+binding	93	257	8	i32
+binding	94	258	8	i32
+binding	95	259	6	i64
+binding	96	260	10	Items(i64)
+binding	97	261	10	Items(i32)
+binding	98	262	11	i64
+binding	99	263	9	i64
+binding	100	264	7	i32
+binding	101	265	7	i64
+binding	102	266	12	i64
+binding	103	267	10	i64
+binding	104	270	9	i64
+binding	105	272	9	i64
+binding	106	285	17	Items(Record([("pts", Items(number)), ("r", number), ("g", number), ("b", number), ("a", number), ("add", i32), ("layer", i32), ("depth", number)]))
+binding	107	285	32	i64
+binding	108	285	40	i64
+binding	109	285	54	Items(i32)
+binding	110	286	6	i64
+binding	111	287	13	Record([("pts", Items(number)), ("r", number), ("g", number), ("b", number), ("a", number), ("add", i32), ("layer", i32), ("depth", number)])
+binding	112	292	23	i64
+binding	113	292	31	i64
+binding	114	293	10	Items(i32)
+binding	115	294	8	i32
+binding	116	295	11	i64
+binding	117	302	19	i64
+binding	118	302	27	i32
+binding	119	303	8	i32
+binding	120	304	8	i64
+binding	121	309	16	Items(i32)
+binding	122	310	6	i64
+binding	123	311	13	i32
+binding	124	321	20	i64
+binding	125	331	15	i64
+binding	126	332	6	string
+binding	127	333	6	i64
+binding	128	334	11	i32
+binding	129	341	20	Items(number)
+binding	130	341	35	number
+binding	131	341	46	number
+binding	132	341	57	number
+binding	133	341	68	number
+binding	134	341	79	i32
+binding	135	345	17	string
+binding	136	345	31	Items(Record([("pts", Items(number)), ("r", number), ("g", number), ("b", number), ("a", number), ("add", i32), ("layer", i32), ("depth", number)]))
+binding	137	345	46	i64
+binding	138	345	54	i64
+binding	139	346	10	Items(i32)
+binding	140	353	8	Items(string)
+binding	141	356	8	Items(Record([("pts", Items(number)), ("r", number), ("g", number), ("b", number), ("a", number), ("add", i32), ("layer", i32), ("depth", number)]))
+binding	142	357	11	i32
+binding	143	359	9	string
+expressions	285
+expression	0	56	25	Call	i64
+expression	1	57	8	Binary	i64
+expression	2	57	12	Binary	boolean
+expression	3	57	26	Binary	i64
+expression	4	62	9	Unary	i64
+expression	5	62	19	Call	i64
+expression	6	62	20	Unary	i64
+expression	7	67	30	Call	number
+expression	8	67	33	Binary	number
+expression	9	68	8	Binary	boolean
+expression	10	69	8	Binary	boolean
+expression	11	69	10	Unary	number
+expression	12	69	30	Unary	i64
+expression	13	70	14	Call	i64
+expression	14	78	22	ArrayLit	Items(i64)
+expression	15	79	32	Call	i64
+expression	16	79	39	Call	i64
+expression	17	80	24	ArrayLit	Items(i64)
+expression	18	88	9	Binary	i64
+expression	19	88	13	Binary	boolean
+expression	20	91	10	Binary	boolean
+expression	21	95	21	Call	Items(i64)
+expression	22	100	3	Step	i64
+expression	23	102	8	Binary	boolean
+expression	24	102	30	Call	Items(i64)
+expression	25	108	9	Binary	boolean
+expression	26	109	9	Binary	boolean
+expression	27	110	13	Call	i64
+expression	28	111	13	Call	i64
+expression	29	112	13	Call	i64
+expression	30	112	17	Binary	i64
+expression	31	113	13	Call	i64
+expression	32	113	17	Binary	i64
+expression	33	114	13	Call	i64
+expression	34	116	13	Call	i64
+expression	35	117	13	Call	i64
+expression	36	118	13	Call	i64
+expression	37	118	17	Binary	i64
+expression	38	119	13	Call	i64
+expression	39	119	17	Binary	i64
+expression	40	120	13	Call	i64
+expression	41	120	14	Unary	i64
+expression	42	129	17	Call	i64
+expression	43	129	22	Binary	i64
+expression	44	129	28	Binary	i64
+expression	45	129	33	Binary	i64
+expression	46	129	39	Binary	i64
+expression	47	129	54	Binary	i64
+expression	48	129	71	Binary	i64
+expression	49	140	25	Binary	boolean
+expression	50	140	32	Member	i64
+expression	51	140	41	Binary	i64
+expression	52	141	24	Index	i64
+expression	53	141	27	Binary	i64
+expression	54	142	24	Index	i64
+expression	55	142	27	Binary	i64
+expression	56	143	10	Binary	boolean
+expression	57	143	22	Binary	i64
+expression	58	143	27	Binary	boolean
+expression	59	144	30	Call	i64
+expression	60	144	36	Index	i64
+expression	61	144	50	Index	i64
+expression	62	144	53	Binary	i64
+expression	63	145	24	Call	i32
+expression	64	145	30	Index	i64
+expression	65	145	33	Binary	i64
+expression	66	147	14	Binary	boolean
+expression	67	147	23	Index	i64
+expression	68	147	27	Binary	i64
+expression	69	147	32	Binary	boolean
+expression	70	148	16	Index	i64
+expression	71	148	20	Binary	i64
+expression	72	149	16	Index	i32
+expression	73	149	20	Binary	i64
+expression	74	150	5	Step	i64
+expression	75	154	4	Step	i64
+expression	76	163	11	Binary	i32
+expression	77	163	16	Binary	i32
+expression	78	163	22	Binary	i32
+expression	79	163	27	Binary	i32
+expression	80	163	34	Binary	i32
+expression	81	163	39	Binary	i32
+expression	82	171	20	Binary	i32
+expression	83	172	11	Binary	boolean
+expression	84	178	8	Binary	boolean
+expression	85	179	8	Binary	boolean
+expression	86	198	25	Binary	i32
+expression	87	199	21	Binary	i32
+expression	88	199	29	Binary	i32
+expression	89	200	21	Binary	i32
+expression	90	200	29	Binary	i32
+expression	91	201	21	Binary	i32
+expression	92	201	29	Binary	i32
+expression	93	202	23	Binary	i32
+expression	94	202	31	Binary	i32
+expression	95	203	27	Call	i32
+expression	96	204	27	Call	i32
+expression	97	205	27	Call	i32
+expression	98	206	21	Binary	i64
+expression	99	207	10	Binary	boolean
+expression	100	207	25	Binary	boolean
+expression	101	208	28	Call	i32
+expression	102	209	29	Binary	boolean
+expression	103	209	35	Step	i64
+expression	104	209	47	Binary	i64
+expression	105	210	13	Binary	i64
+expression	106	212	28	Binary	boolean
+expression	107	212	34	Step	i64
+expression	108	213	22	Index	i32
+expression	109	213	27	Binary	i64
+expression	110	214	22	Binary	i32
+expression	111	215	23	Binary	i32
+expression	112	215	29	Binary	i32
+expression	113	216	23	Binary	i32
+expression	114	216	30	Binary	i32
+expression	115	217	23	Binary	i32
+expression	116	217	30	Binary	i32
+expression	117	218	11	Binary	boolean
+expression	118	219	11	Binary	i64
+expression	119	219	22	Call	i32
+expression	120	219	34	Call	i32
+expression	121	219	55	Call	i32
+expression	122	219	76	Call	i32
+expression	123	219	97	Call	i32
+expression	124	221	11	Binary	i64
+expression	125	221	22	Call	i32
+expression	126	221	31	Call	i32
+expression	127	221	35	Binary	i32
+expression	128	221	40	Binary	i32
+expression	129	221	62	Call	i32
+expression	130	221	66	Binary	i32
+expression	131	221	71	Binary	i32
+expression	132	221	93	Call	i32
+expression	133	221	97	Binary	i32
+expression	134	221	102	Binary	i32
+expression	135	221	124	Call	i32
+expression	136	221	128	Binary	i32
+expression	137	221	133	Binary	i32
+expression	138	224	12	Binary	i64
+expression	139	234	33	Call	Items(i64)
+expression	140	234	35	Member	Items(number)
+expression	141	235	11	Member	i64
+expression	142	235	19	Binary	boolean
+expression	143	236	22	Index	i64
+expression	144	237	24	Binary	i64
+expression	145	237	31	Index	i64
+expression	146	241	13	Binary	boolean
+expression	147	242	13	Binary	boolean
+expression	148	243	11	Binary	boolean
+expression	149	244	11	Binary	i64
+expression	150	244	15	Binary	boolean
+expression	151	244	37	Binary	i64
+expression	152	246	17	Binary	boolean
+expression	153	246	35	Binary	i64
+expression	154	249	24	Call	i64
+expression	155	249	29	Binary	i64
+expression	156	250	24	Call	i64
+expression	157	250	32	Binary	i64
+expression	158	251	9	Binary	boolean
+expression	159	252	9	Binary	boolean
+expression	160	253	30	Call	number
+expression	161	253	32	Member	number
+expression	162	253	35	Binary	number
+expression	163	254	8	Binary	boolean
+expression	164	255	34	Call	i32
+expression	165	255	37	Binary	boolean
+expression	166	255	56	Call	i32
+expression	167	256	30	Call	i32
+expression	168	256	36	Call	i32
+expression	169	256	38	Member	number
+expression	170	257	30	Call	i32
+expression	171	257	36	Call	i32
+expression	172	257	38	Member	number
+expression	173	258	30	Call	i32
+expression	174	258	36	Call	i32
+expression	175	258	38	Member	number
+expression	176	260	22	ArrayLit	Items(i64)
+expression	177	261	22	ArrayLit	Items(i32)
+expression	178	262	26	Binary	boolean
+expression	179	262	32	Step	i64
+expression	180	263	31	Call	i64
+expression	181	263	41	Binary	i64
+expression	182	263	54	Binary	i64
+expression	183	266	26	Binary	boolean
+expression	184	266	31	Step	i64
+expression	185	267	21	Index	i64
+expression	186	268	10	Binary	boolean
+expression	187	268	25	Binary	boolean
+expression	188	271	12	Binary	boolean
+expression	189	273	12	Binary	boolean
+expression	190	274	12	Binary	boolean
+expression	191	274	18	Binary	i64
+expression	192	274	37	Call	i64
+expression	193	274	82	Member	i32
+expression	194	276	4	Binary	i32
+expression	195	276	17	Index	i32
+expression	196	287	25	Binary	i64
+expression	197	287	47	Call	i64
+expression	198	293	24	ArrayLit	Items(i32)
+expression	199	294	27	Call	i32
+expression	200	295	25	Binary	boolean
+expression	201	295	29	Binary	i64
+expression	202	295	34	Step	i64
+expression	203	295	46	Call	i64
+expression	204	303	24	Call	i32
+expression	205	303	27	Binary	i64
+expression	206	304	19	Binary	i64
+expression	207	304	26	Call	i64
+expression	208	304	32	Binary	i64
+expression	209	304	39	Call	i64
+expression	210	304	44	Binary	i32
+expression	211	305	13	Binary	i64
+expression	212	305	20	Binary	i64
+expression	213	305	31	Binary	i64
+expression	214	305	35	Binary	i64
+expression	215	305	42	Binary	i64
+expression	216	312	15	Call	i64
+expression	217	312	21	Binary	i32
+expression	218	313	15	Call	i64
+expression	219	313	22	Binary	i32
+expression	220	313	28	Binary	i32
+expression	221	314	15	Call	i64
+expression	222	314	22	Binary	i32
+expression	223	314	29	Binary	i32
+expression	224	315	15	Call	i64
+expression	225	315	22	Binary	i32
+expression	226	315	29	Binary	i32
+expression	227	322	8	Binary	boolean
+expression	228	322	24	Binary	string
+expression	229	323	8	Binary	boolean
+expression	230	324	8	Binary	boolean
+expression	231	325	8	Binary	boolean
+expression	232	326	8	Binary	boolean
+expression	233	327	8	Binary	boolean
+expression	234	334	25	Binary	boolean
+expression	235	334	30	Step	i32
+expression	236	335	16	Call	string
+expression	237	335	19	Binary	i64
+expression	238	335	25	Binary	string
+expression	239	336	15	Call	i64
+expression	240	346	36	Call	Items(i32)
+expression	241	347	8	Call	i64
+expression	242	348	14	Binary	string
+expression	243	348	26	Binary	string
+expression	244	348	32	Call	string
+expression	245	348	38	Call	i64
+expression	246	353	24	ArrayLit	Items(string)
+expression	247	354	10	Call	i64
+expression	248	354	17	Call	string
+expression	249	354	30	ArrayLit	Items(Record([("pts", Items(number)), ("r", number), ("g", number), ("b", number), ("a", number), ("add", i32), ("layer", i32), ("depth", number)]))
+expression	250	354	40	Call	Record([("pts", Items(number)), ("r", number), ("g", number), ("b", number), ("a", number), ("add", i32), ("layer", i32), ("depth", number)])
+expression	251	354	41	ArrayLit	Items(number)
+expression	252	355	10	Call	i64
+expression	253	355	17	Call	string
+expression	254	355	33	ArrayLit	Items(Record([("pts", Items(number)), ("r", number), ("g", number), ("b", number), ("a", number), ("add", i32), ("layer", i32), ("depth", number)]))
+expression	255	355	43	Call	Record([("pts", Items(number)), ("r", number), ("g", number), ("b", number), ("a", number), ("add", i32), ("layer", i32), ("depth", number)])
+expression	256	355	44	ArrayLit	Items(number)
+expression	257	355	95	Call	Record([("pts", Items(number)), ("r", number), ("g", number), ("b", number), ("a", number), ("add", i32), ("layer", i32), ("depth", number)])
+expression	258	355	96	ArrayLit	Items(number)
+expression	259	356	23	ArrayLit	Items(Record([("pts", Items(number)), ("r", number), ("g", number), ("b", number), ("a", number), ("add", i32), ("layer", i32), ("depth", number)]))
+expression	260	357	25	Binary	boolean
+expression	261	357	30	Step	i32
+expression	262	358	12	Call	i64
+expression	263	358	22	Call	Record([("pts", Items(number)), ("r", number), ("g", number), ("b", number), ("a", number), ("add", i32), ("layer", i32), ("depth", number)])
+expression	264	358	23	ArrayLit	Items(number)
+expression	265	359	23	Binary	boolean
+expression	266	359	42	Binary	boolean
+expression	267	359	62	Binary	boolean
+expression	268	360	11	Call	i64
+expression	269	360	18	Call	string
+expression	270	360	31	Binary	string
+expression	271	362	10	Call	i64
+expression	272	362	17	Call	string
+expression	273	362	35	ArrayLit	Items(Record([("pts", Items(number)), ("r", number), ("g", number), ("b", number), ("a", number), ("add", i32), ("layer", i32), ("depth", number)]))
+expression	274	362	45	Call	Record([("pts", Items(number)), ("r", number), ("g", number), ("b", number), ("a", number), ("add", i32), ("layer", i32), ("depth", number)])
+expression	275	362	46	ArrayLit	Items(number)
+expression	276	362	99	Call	Record([("pts", Items(number)), ("r", number), ("g", number), ("b", number), ("a", number), ("add", i32), ("layer", i32), ("depth", number)])
+expression	277	362	100	ArrayLit	Items(number)
+expression	278	363	10	Call	i64
+expression	279	363	17	Call	string
+expression	280	363	29	ArrayLit	Items(Record([("pts", Items(number)), ("r", number), ("g", number), ("b", number), ("a", number), ("add", i32), ("layer", i32), ("depth", number)]))
+expression	281	363	39	Call	Record([("pts", Items(number)), ("r", number), ("g", number), ("b", number), ("a", number), ("add", i32), ("layer", i32), ("depth", number)])
+expression	282	363	40	ArrayLit	Items(number)
+expression	283	363	41	Unary	number
+expression	284	363	61	Unary	number
+signatures	21
+signature	0	55	1	"floor_div"	Proved(i64)	[("a", Proved(i64)), ("b", Proved(i64))]
+signature	1	61	1	"ceil_div"	Proved(i64)	[("a", Proved(i64)), ("b", Proved(i64))]
+signature	2	66	1	"to_sub"	Proved(i64)	[("v", Proved(number))]
+signature	3	77	1	"edge_setup"	Proved(Items(i64))	[("pts", Proved(Items(number)))]
+signature	4	107	1	"edge_push"	Proved(Items(i64))	[("edges", Proved(Items(i64))), ("ax", Proved(i64)), ("ay", Proved(i64)), ("bx", Proved(i64)), ("by", Proved(i64))]
+signature	5	128	1	"edge_column"	Proved(i64)	[("x0", Proved(i64)), ("y0", Proved(i64)), ("dx", Proved(i64)), ("dy", Proved(i64)), ("yc", Proved(i64))]
+signature	6	138	1	"row_crossings"	Proved(i64)	[("edges", Proved(Items(i64))), ("yc", Proved(i64)), ("xs", Proved(Items(i64))), ("ws", Proved(Items(i32)))]
+signature	7	162	1	"pack"	Proved(i32)	[("r", Proved(i32)), ("g", Proved(i32)), ("b", Proved(i32)), ("a", Proved(i32))]
+signature	8	167	1	"add_clamped"	Proved(i32)	[("d", Proved(i32)), ("s", Proved(i32))]
+signature	9	177	1	"byte_clamped"	Proved(i32)	[("v", Proved(i32))]
+signature	10	192	1	"span_fill"	Proved(i64)	[("px", Proved(Items(i32))), ("w", Proved(i64)), ("h", Proved(i64)), ("y", Proved(i64)), ("from", Proved(i64)), ("to", Proved(i64)), ("r", Proved(i32)), ("g", Proved(i32)), ("b", Proved(i32)), ("alpha", Proved(i32)), ("add", Proved(i32))]
+signature	11	233	1	"fill_polygon"	Proved(i64)	[("p", Proved(Record([("pts", Items(number)), ("r", number), ("g", number), ("b", number), ("a", number), ("add", i32), ("layer", i32), ("depth", number)]))), ("w", Proved(i64)), ("h", Proved(i64)), ("px", Proved(Items(i32)))]
+signature	12	285	1	"raster"	Proved(i64)	[("polys", Proved(Items(Record([("pts", Items(number)), ("r", number), ("g", number), ("b", number), ("a", number), ("add", i32), ("layer", i32), ("depth", number)])))), ("w", Proved(i64)), ("h", Proved(i64)), ("px", Proved(Items(i32)))]
+signature	13	292	1	"raster_black"	Proved(Items(i32))	[("w", Proved(i64)), ("h", Proved(i64))]
+signature	14	302	1	"fnv_step"	Proved(i64)	[("h", Proved(i64)), ("d", Proved(i32))]
+signature	15	309	1	"fnv1a"	Proved(i64)	[("px", Proved(Items(i32)))]
+signature	16	321	1	"hex_digit"	Proved(string)	[("d", Proved(i64))]
+signature	17	331	1	"hex8"	Proved(string)	[("h", Proved(i64))]
+signature	18	341	1	"unit_poly"	Proved(Record([("pts", Items(number)), ("r", number), ("g", number), ("b", number), ("a", number), ("add", i32), ("layer", i32), ("depth", number)]))	[("pts", Proved(Items(number))), ("r", Proved(number)), ("g", Proved(number)), ("b", Proved(number)), ("a", Proved(number)), ("add", Proved(i32))]
+signature	19	345	1	"hashed"	Proved(string)	[("name", Proved(string)), ("polys", Proved(Items(Record([("pts", Items(number)), ("r", number), ("g", number), ("b", number), ("a", number), ("add", i32), ("layer", i32), ("depth", number)])))), ("w", Proved(i64)), ("h", Proved(i64))]
+signature	20	352	1	"hand_cases"	Proved(Items(string))	[]

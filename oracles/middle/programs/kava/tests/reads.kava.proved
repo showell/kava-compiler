@@ -1,0 +1,77 @@
+kava-proved 1
+judged	true
+traps	18
+trap	0	5	42	Stepped(Increment, Postfix)	i32
+trap	1	5	63	Indexed	-
+trap	2	5	47	Stored	-
+trap	3	9	15	Indexed	-
+trap	4	9	27	Indexed	-
+trap	5	12	16	Overflow	i32
+trap	6	12	20	Overflow	i32
+trap	7	12	13	Indexed	-
+trap	8	12	25	Overflow	i32
+trap	9	15	15	Indexed	-
+trap	10	18	23	Indexed	-
+trap	11	18	32	Indexed	-
+trap	12	18	27	Overflow	i64
+trap	13	18	41	Indexed	-
+trap	14	18	36	Overflow	i64
+trap	15	27	18	Indexed	-
+trap	16	27	33	Indexed	-
+trap	17	27	41	Overflow	i32
+declared-fields	0
+bindings	13
+binding	0	4	16	Items(number)
+binding	1	4	33	number
+binding	2	5	12	i32
+binding	3	8	15	Items(boolean)
+binding	4	11	17	Items(i32)
+binding	5	11	29	i32
+binding	6	11	37	i32
+binding	7	14	15	Items(string)
+binding	8	14	32	i64
+binding	9	17	7	Items(i64)
+binding	10	18	7	i64
+binding	11	25	7	Items(Record([("name", string), ("rot", i32)]))
+binding	12	26	7	i32
+expressions	35
+expression	0	5	26	Binary	boolean
+expression	1	5	33	Member	i64
+expression	2	5	42	Step	i32
+expression	3	5	63	Index	number
+expression	4	5	67	Binary	number
+expression	5	9	15	Index	boolean
+expression	6	9	27	Index	boolean
+expression	7	12	13	Index	i32
+expression	8	12	16	Binary	i32
+expression	9	12	20	Binary	i32
+expression	10	12	25	Binary	i32
+expression	11	15	15	Index	string
+expression	12	15	31	Call	string
+expression	13	17	20	ArrayLit	Items(i64)
+expression	14	18	23	Index	i64
+expression	15	18	27	Binary	i64
+expression	16	18	32	Index	i64
+expression	17	18	36	Binary	i64
+expression	18	18	41	Index	i64
+expression	19	19	18	Call	Items(number)
+expression	20	19	19	ArrayLit	Items(number)
+expression	21	20	17	Call	boolean
+expression	22	20	18	ArrayLit	Items(boolean)
+expression	23	20	38	Call	boolean
+expression	24	20	39	ArrayLit	Items(boolean)
+expression	25	21	19	Call	i32
+expression	26	21	20	ArrayLit	Items(i32)
+expression	27	22	17	Call	string
+expression	28	22	18	ArrayLit	Items(string)
+expression	29	25	23	ArrayLit	Items(Record([("name", string), ("rot", i32)]))
+expression	30	27	18	Index	Record([("name", string), ("rot", i32)])
+expression	31	27	21	Member	string
+expression	32	27	33	Index	Record([("name", string), ("rot", i32)])
+expression	33	27	36	Member	i32
+expression	34	27	41	Binary	i32
+signatures	4
+signature	0	4	1	"scale"	Proved(Items(number))	[("items", Proved(Items(number))), ("k", Proved(number))]
+signature	1	8	1	"both"	Proved(boolean)	[("flags", Proved(Items(boolean)))]
+signature	2	11	1	"corner"	Proved(i32)	[("pts", Proved(Items(i32))), ("i", Proved(i32)), ("k", Proved(i32))]
+signature	3	14	1	"word"	Proved(string)	[("words", Proved(Items(string))), ("at", Proved(i64))]

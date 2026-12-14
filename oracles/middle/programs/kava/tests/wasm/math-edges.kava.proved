@@ -1,0 +1,76 @@
+kava-proved 1
+judged	true
+traps	0
+declared-fields	0
+bindings	8
+binding	0	5	7	number
+binding	1	6	7	number
+binding	2	7	7	number
+binding	3	8	5	number
+binding	4	9	5	number
+binding	5	12	7	number
+binding	6	13	7	number
+binding	7	14	18	number
+expressions	60
+expression	0	9	29	Unary	number
+expression	1	12	28	Binary	number
+expression	2	13	23	Binary	number
+expression	3	15	25	Call	number
+expression	4	15	39	Call	number
+expression	5	15	54	Call	number
+expression	6	18	9	Unary	number
+expression	7	20	9	Unary	number
+expression	8	24	9	Unary	number
+expression	9	26	13	Binary	number
+expression	10	27	9	Unary	number
+expression	11	27	14	Binary	number
+expression	12	28	13	Binary	number
+expression	13	29	13	Binary	number
+expression	14	29	17	Binary	number
+expression	15	30	13	Binary	number
+expression	16	30	17	Binary	number
+expression	17	32	9	Unary	number
+expression	18	34	9	Unary	number
+expression	19	36	9	Unary	number
+expression	20	37	21	Call	number
+expression	21	37	52	Call	number
+expression	22	38	21	Call	number
+expression	23	38	52	Call	number
+expression	24	39	21	Call	number
+expression	25	39	39	Call	number
+expression	26	39	57	Call	number
+expression	27	39	75	Call	number
+expression	28	40	21	Call	number
+expression	29	40	30	Call	number
+expression	30	40	52	Call	number
+expression	31	40	61	Call	number
+expression	32	40	62	Unary	number
+expression	33	41	21	Call	number
+expression	34	41	22	Unary	number
+expression	35	42	21	Call	number
+expression	36	42	46	Call	number
+expression	37	42	47	Unary	number
+expression	38	42	67	Call	number
+expression	39	42	82	Call	number
+expression	40	42	83	Unary	number
+expression	41	43	22	Call	number
+expression	42	43	48	Call	number
+expression	43	43	63	Call	number
+expression	44	43	77	Call	number
+expression	45	44	24	Call	number
+expression	46	44	42	Call	number
+expression	47	44	60	Call	number
+expression	48	44	83	Call	number
+expression	49	45	24	Call	number
+expression	50	45	60	Call	number
+expression	51	45	79	Call	number
+expression	52	45	80	Unary	number
+expression	53	46	24	Call	number
+expression	54	46	52	Call	number
+expression	55	46	71	Call	number
+expression	56	46	89	Call	number
+expression	57	47	24	Call	number
+expression	58	47	61	Call	number
+expression	59	47	62	Unary	number
+signatures	1
+signature	0	14	1	"rounded"	Unknown	[("x", Proved(number))]

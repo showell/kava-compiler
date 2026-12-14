@@ -1,0 +1,164 @@
+kava-proved 1
+judged	true
+traps	5
+trap	0	15	38	Stepped(Increment, Postfix)	i64
+trap	1	15	52	Indexed	-
+trap	2	15	69	Overflow	i64
+trap	3	15	58	Kept	number
+trap	4	99	11	Indexed	-
+declared-fields	0
+bindings	37
+binding	0	13	18	Items(number)
+binding	1	14	7	number
+binding	2	15	12	i64
+binding	3	19	18	Record([("left", number), ("right", number)])
+binding	4	25	18	number
+binding	5	26	9	Items(number)
+binding	6	27	7	Items(number)
+binding	7	28	7	Items(number)
+binding	8	29	12	number
+binding	9	32	11	Items(number)
+binding	10	40	19	number
+binding	11	41	9	Items(Items(number))
+binding	12	42	9	Items(number)
+binding	13	43	12	number
+binding	14	44	11	Items(number)
+binding	15	46	11	Record([("left", number), ("right", number)])
+binding	16	49	7	number
+binding	17	50	14	Items(number)
+binding	18	55	17	number
+binding	19	56	9	Items(number)
+binding	20	57	7	Items(number)
+binding	21	58	12	number
+binding	22	67	19	number
+binding	23	68	9	Items(number)
+binding	24	69	7	Items(number)
+binding	25	70	12	number
+binding	26	71	11	Items(number)
+binding	27	82	17	number
+binding	28	83	9	Items(number)
+binding	29	84	12	number
+binding	30	85	9	Items(number)
+binding	31	86	14	number
+binding	32	96	16	number
+binding	33	97	9	Items(number)
+binding	34	98	9	Record([("left", number), ("right", number)])
+binding	35	102	5	number
+binding	36	103	10	number
+expressions	107
+expression	0	15	26	Binary	boolean
+expression	1	15	29	Member	i64
+expression	2	15	38	Step	i64
+expression	3	15	49	Binary	number
+expression	4	15	52	Index	number
+expression	5	15	56	Binary	number
+expression	6	15	66	Call	number
+expression	7	15	69	Binary	i64
+expression	8	20	11	Member	number
+expression	9	20	17	Binary	number
+expression	10	20	20	Member	number
+expression	11	20	27	Binary	number
+expression	12	26	26	ArrayLit	Items(number)
+expression	13	27	24	ArrayLit	Items(number)
+expression	14	28	23	ArrayLit	Items(number)
+expression	15	29	29	Binary	boolean
+expression	16	29	34	Step	number
+expression	17	31	11	ArrayLit	Items(number)
+expression	18	31	17	Binary	number
+expression	19	32	31	ArrayLit	Items(number)
+expression	20	33	14	Call	i64
+expression	21	33	22	Call	number
+expression	22	33	29	Binary	number
+expression	23	33	38	Call	number
+expression	24	33	44	Binary	number
+expression	25	33	53	Call	number
+expression	26	35	17	Call	number
+expression	27	35	24	Binary	number
+expression	28	35	33	Call	number
+expression	29	41	27	ArrayLit	Items(Items(number))
+expression	30	42	26	ArrayLit	Items(number)
+expression	31	43	29	Binary	boolean
+expression	32	43	34	Step	number
+expression	33	44	27	ArrayLit	Items(number)
+expression	34	44	33	Binary	number
+expression	35	45	13	Call	i64
+expression	36	46	41	Binary	number
+expression	37	47	14	Call	i64
+expression	38	47	22	Call	number
+expression	39	49	26	Call	number
+expression	40	50	30	Binary	number
+expression	41	50	39	Call	number
+expression	42	56	26	ArrayLit	Items(number)
+expression	43	57	24	ArrayLit	Items(number)
+expression	44	58	29	Binary	boolean
+expression	45	58	37	Step	number
+expression	46	59	12	ArrayLit	Items(number)
+expression	47	59	18	Binary	number
+expression	48	59	25	Binary	number
+expression	49	60	14	Call	i64
+expression	50	60	22	Call	number
+expression	51	61	11	Binary	boolean
+expression	52	63	17	Call	number
+expression	53	63	24	Binary	number
+expression	54	63	33	Call	number
+expression	55	68	26	ArrayLit	Items(number)
+expression	56	69	24	ArrayLit	Items(number)
+expression	57	70	29	Binary	boolean
+expression	58	70	34	Step	number
+expression	59	71	25	ArrayLit	Items(number)
+expression	60	71	31	Binary	number
+expression	61	72	11	Binary	number
+expression	62	72	15	Binary	boolean
+expression	63	76	14	Call	i64
+expression	64	76	22	Call	number
+expression	65	76	26	Binary	number
+expression	66	76	35	Call	number
+expression	67	78	17	Call	number
+expression	68	78	24	Binary	number
+expression	69	78	33	Call	number
+expression	70	83	26	ArrayLit	Items(number)
+expression	71	84	29	Binary	boolean
+expression	72	84	34	Step	number
+expression	73	85	27	ArrayLit	Items(number)
+expression	74	86	31	Binary	boolean
+expression	75	86	36	Step	number
+expression	76	87	15	ArrayLit	Items(number)
+expression	77	87	24	Binary	number
+expression	78	88	16	Call	i64
+expression	79	90	14	Call	i64
+expression	80	90	22	Call	number
+expression	81	92	17	Call	number
+expression	82	97	23	ArrayLit	Items(number)
+expression	83	99	11	Index	number
+expression	84	99	15	Binary	number
+expression	85	99	24	Call	number
+expression	86	103	27	Binary	boolean
+expression	87	103	33	Step	number
+expression	88	104	17	Binary	number
+expression	89	104	26	Call	number
+expression	90	104	30	Binary	number
+expression	91	104	40	Call	number
+expression	92	104	44	Binary	number
+expression	93	104	52	Call	number
+expression	94	104	55	Binary	number
+expression	95	104	60	Binary	number
+expression	96	104	70	Call	number
+expression	97	104	74	Binary	number
+expression	98	104	82	Call	number
+expression	99	104	85	Binary	number
+expression	100	104	90	Binary	number
+expression	101	104	97	Call	number
+expression	102	106	20	Call	number
+expression	103	106	34	Call	number
+expression	104	106	46	Call	number
+expression	105	106	60	Call	number
+expression	106	106	72	Call	number
+signatures	8
+signature	0	13	1	"weighed"	Proved(number)	[("a", Proved(Items(number)))]
+signature	1	19	1	"sumPair"	Proved(number)	[("p", Proved(Record([("left", number), ("right", number)])))]
+signature	2	25	1	"chained"	Proved(number)	[("n", Proved(number))]
+signature	3	40	1	"gathered"	Proved(number)	[("n", Proved(number))]
+signature	4	55	1	"broken"	Proved(number)	[("n", Proved(number))]
+signature	5	67	1	"skipping"	Proved(number)	[("n", Proved(number))]
+signature	6	82	1	"nested"	Proved(number)	[("n", Proved(number))]
+signature	7	96	1	"churn"	Proved(number)	[("n", Proved(number))]

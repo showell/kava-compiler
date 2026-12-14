@@ -1,0 +1,68 @@
+kava-proved 1
+judged	true
+traps	18
+trap	0	11	40	Stepped(Increment, Postfix)	i64
+trap	1	12	14	Indexed	-
+trap	2	13	24	Divided	i64
+trap	3	14	27	Remainder	i64
+trap	4	15	34	Overflow	i64
+trap	5	15	54	Stepped(Increment, Postfix)	i64
+trap	6	16	33	Overflow	i64
+trap	7	17	23	Overflow	i64
+trap	8	17	31	Overflow	i64
+trap	9	17	18	Indexed	-
+trap	10	18	41	Overflow	i64
+trap	11	18	49	Overflow	i64
+trap	12	18	57	Overflow	i64
+trap	13	19	49	Overflow	i64
+trap	14	20	51	Indexed	-
+trap	15	20	73	Indexed	-
+trap	16	20	89	Stepped(Increment, Postfix)	i64
+trap	17	21	32	Overflow	i64
+declared-fields	0
+bindings	13
+binding	0	8	24	Items(boolean)
+binding	1	8	42	i64
+binding	2	8	54	i64
+binding	3	9	7	i64
+binding	4	10	9	i64
+binding	5	11	12	i64
+binding	6	13	13	i64
+binding	7	14	13	i64
+binding	8	15	16	i64
+binding	9	16	15	i64
+binding	10	18	17	i64
+binding	11	19	17	i64
+binding	12	28	7	i64
+expressions	29
+expression	0	10	32	Member	i64
+expression	1	11	26	Binary	boolean
+expression	2	11	40	Step	i64
+expression	3	12	14	Index	boolean
+expression	4	13	32	Call	i64
+expression	5	14	27	Binary	i64
+expression	6	15	34	Binary	i64
+expression	7	15	45	Binary	boolean
+expression	8	15	54	Step	i64
+expression	9	16	33	Binary	i64
+expression	10	17	18	Index	boolean
+expression	11	17	23	Binary	i64
+expression	12	17	31	Binary	i64
+expression	13	18	41	Binary	i64
+expression	14	18	49	Binary	i64
+expression	15	18	57	Binary	i64
+expression	16	19	49	Binary	i64
+expression	17	20	28	Binary	boolean
+expression	18	20	35	Member	i64
+expression	19	20	51	Index	boolean
+expression	20	20	73	Index	boolean
+expression	21	20	89	Step	i64
+expression	22	21	32	Binary	i64
+expression	23	29	26	Call	i64
+expression	24	29	27	ArrayLit	Items(boolean)
+expression	25	30	26	Call	i64
+expression	26	30	27	ArrayLit	Items(boolean)
+expression	27	31	26	Call	i64
+expression	28	31	27	ArrayLit	Items(boolean)
+signatures	1
+signature	0	8	1	"count_squares"	Proved(i64)	[("cells", Proved(Items(boolean))), ("width", Proved(i64)), ("step", Proved(i64))]

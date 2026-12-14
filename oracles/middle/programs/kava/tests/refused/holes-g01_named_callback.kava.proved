@@ -1,0 +1,2 @@
+kava-proved 1
+refused	typing	7	13	type: `forEach`'s callback on a i64[] must be written in place, so its parameters can be held: write `.forEach((item) => ...)`

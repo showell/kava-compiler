@@ -1,0 +1,135 @@
+kava-proved 1
+judged	true
+traps	22
+trap	0	13	23	Compound("+=")	i64
+trap	1	24	23	Compound("+=")	i64
+trap	2	33	16	Divided	i64
+trap	3	35	34	Stepped(Increment, Postfix)	i64
+trap	4	35	46	Indexed	-
+trap	5	35	39	Compound("+=")	i64
+trap	6	45	39	Stepped(Increment, Postfix)	i64
+trap	7	45	44	Stepped(Increment, Postfix)	i64
+trap	8	47	31	Stepped(Increment, Postfix)	i64
+trap	9	47	43	Indexed	-
+trap	10	47	36	Compound("+=")	i64
+trap	11	57	35	Stepped(Increment, Postfix)	i32
+trap	12	57	40	Stepped(Increment, Postfix)	i32
+trap	13	67	10	Converted(i32)	i32
+trap	14	77	24	Compound("+=")	i64
+trap	15	88	33	Stepped(Increment, Postfix)	i64
+trap	16	88	45	Indexed	-
+trap	17	88	38	Compound("+=")	i64
+trap	18	101	29	Overflow	i64
+trap	19	101	34	Overflow	i64
+trap	20	101	17	Divided	i64
+trap	21	102	42	Overflow	i64
+declared-fields	0
+bindings	38
+binding	0	10	17	Items(i64)
+binding	1	11	9	Items(i64)
+binding	2	12	7	i64
+binding	3	13	14	i64
+binding	4	21	17	Items(i64)
+binding	5	21	28	Items(i64)
+binding	6	22	9	Items(i64)
+binding	7	23	7	i64
+binding	8	24	14	i64
+binding	9	32	17	Items(i64)
+binding	10	33	9	i64
+binding	11	34	7	i64
+binding	12	35	12	i64
+binding	13	43	18	Items(i64)
+binding	14	44	7	i64
+binding	15	45	12	i64
+binding	16	46	7	i64
+binding	17	47	12	i64
+binding	18	55	15	i32
+binding	19	55	26	i32
+binding	20	56	7	i32
+binding	21	57	12	i32
+binding	22	65	17	Items(i32)
+binding	23	65	28	i32
+binding	24	65	39	i32
+binding	25	66	9	Items(i32)
+binding	26	74	16	Items(i64)
+binding	27	75	9	Items(i64)
+binding	28	76	7	i64
+binding	29	77	14	i64
+binding	30	85	17	Items(i64)
+binding	31	86	7	i64
+binding	32	87	14	i64
+binding	33	88	14	i64
+binding	34	97	19	Items(i64)
+binding	35	98	7	i64
+binding	36	99	7	i64
+binding	37	101	11	i64
+expressions	59
+expression	0	11	21	ArrayLit	Items(i64)
+expression	1	13	23	Binary	i64
+expression	2	22	16	Member	i64
+expression	3	22	24	Binary	boolean
+expression	4	22	28	Member	i64
+expression	5	24	23	Binary	i64
+expression	6	33	24	Call	i64
+expression	7	33	27	Member	i64
+expression	8	35	26	Binary	boolean
+expression	9	35	34	Step	i64
+expression	10	35	39	Binary	i64
+expression	11	35	46	Index	i64
+expression	12	45	26	Binary	boolean
+expression	13	45	30	Member	i64
+expression	14	45	39	Step	i64
+expression	15	45	44	Step	i64
+expression	16	47	26	Binary	boolean
+expression	17	47	31	Step	i64
+expression	18	47	36	Binary	i64
+expression	19	47	43	Index	i64
+expression	20	57	29	Binary	boolean
+expression	21	57	35	Step	i32
+expression	22	57	40	Step	i32
+expression	23	66	29	Call	Items(i32)
+expression	24	67	15	Call	i32
+expression	25	67	18	Member	i64
+expression	26	75	22	ArrayLit	Items(i64)
+expression	27	75	25	Member	i64
+expression	28	77	24	Binary	i64
+expression	29	87	22	Member	i64
+expression	30	88	28	Binary	boolean
+expression	31	88	33	Step	i64
+expression	32	88	38	Binary	i64
+expression	33	88	45	Index	i64
+expression	34	99	19	Member	i64
+expression	35	100	13	Binary	boolean
+expression	36	101	25	Call	i64
+expression	37	101	29	Binary	i64
+expression	38	101	34	Binary	i64
+expression	39	102	13	Binary	boolean
+expression	40	102	42	Binary	i64
+expression	41	111	21	Call	i64
+expression	42	111	22	ArrayLit	Items(i64)
+expression	43	111	37	Call	i64
+expression	44	111	38	ArrayLit	Items(i64)
+expression	45	111	52	Call	i64
+expression	46	111	53	ArrayLit	Items(i64)
+expression	47	111	68	Call	i64
+expression	48	111	69	ArrayLit	Items(i64)
+expression	49	111	84	Call	i64
+expression	50	111	85	ArrayLit	Items(i64)
+expression	51	111	90	ArrayLit	Items(i64)
+expression	52	111	105	Call	i64
+expression	53	111	106	ArrayLit	Items(i64)
+expression	54	111	125	Call	i64
+expression	55	111	126	ArrayLit	Items(i64)
+expression	56	111	139	Call	i32
+expression	57	111	153	Call	i32
+expression	58	111	154	ArrayLit	Items(i32)
+signatures	9
+signature	0	10	1	"copied"	Proved(i64)	[("xs", Proved(Items(i64)))]
+signature	1	21	1	"chosen"	Proved(i64)	[("xs", Proved(Items(i64))), ("ys", Proved(Items(i64)))]
+signature	2	32	1	"halved"	Proved(i64)	[("xs", Proved(Items(i64)))]
+signature	3	43	1	"counted"	Proved(i64)	[("xs", Proved(Items(i64)))]
+signature	4	55	1	"span"	Proved(i32)	[("from", Proved(i32)), ("to", Proved(i32))]
+signature	5	65	1	"sliced"	Proved(i32)	[("xs", Proved(Items(i32))), ("from", Proved(i32)), ("to", Proved(i32))]
+signature	6	74	1	"boxed"	Proved(i64)	[("xs", Proved(Items(i64)))]
+signature	7	85	1	"listed"	Proved(i64)	[("xs", Proved(Items(i64)))]
+signature	8	97	1	"searched"	Proved(i64)	[("xs", Proved(Items(i64)))]

@@ -1,0 +1,23 @@
+kava-proved 1
+judged	true
+traps	2
+trap	0	8	33	Stepped(Increment, Postfix)	i64
+trap	1	8	51	Indexed	-
+declared-fields	0
+bindings	5
+binding	0	5	22	Items(number)
+binding	1	5	36	Items(number)
+binding	2	6	7	number
+binding	3	7	14	number
+binding	4	8	14	i64
+expressions	8
+expression	0	8	28	Binary	boolean
+expression	1	8	33	Step	i64
+expression	2	8	38	Binary	number
+expression	3	8	51	Index	number
+expression	4	8	55	Binary	number
+expression	5	19	24	Call	number
+expression	6	19	25	ArrayLit	Items(number)
+expression	7	19	36	ArrayLit	Items(number)
+signatures	1
+signature	0	5	1	"window_sums"	Proved(number)	[("xs", Proved(Items(number))), ("runs", Proved(Items(number)))]

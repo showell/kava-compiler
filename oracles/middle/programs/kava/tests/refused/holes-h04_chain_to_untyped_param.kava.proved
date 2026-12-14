@@ -1,0 +1,2 @@
+kava-proved 1
+refused	typing	7	4	type: `R?.xs` is i64[], and `u`'s parameters have no type, so untyped code could change it: type that parameter as `i64[]`

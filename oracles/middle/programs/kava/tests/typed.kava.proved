@@ -1,0 +1,45 @@
+kava-proved 1
+judged	true
+traps	4
+trap	0	8	32	Stepped(Increment, Postfix)	i32
+trap	1	8	37	Compound("+=")	i32
+trap	2	13	10	Divided	i64
+trap	3	17	18	Kept	number
+declared-fields	0
+bindings	12
+binding	0	6	16	i32
+binding	1	7	7	i32
+binding	2	8	12	i32
+binding	3	12	15	i64
+binding	4	16	15	number
+binding	5	16	30	i64
+binding	6	20	16	string
+binding	7	20	30	i32
+binding	8	24	7	i32
+binding	9	25	7	i64
+binding	10	26	7	string
+binding	11	27	7	boolean
+expressions	18
+expression	0	8	26	Binary	boolean
+expression	1	8	32	Step	i32
+expression	2	8	37	Binary	i32
+expression	3	13	18	Call	i64
+expression	4	17	16	Binary	number
+expression	5	17	26	Call	number
+expression	6	21	15	Binary	string
+expression	7	21	22	Binary	string
+expression	8	25	20	Unary	i64
+expression	9	27	27	Call	i32
+expression	10	27	31	Binary	boolean
+expression	11	28	18	Call	i32
+expression	12	28	28	Call	i64
+expression	13	28	37	Call	i64
+expression	14	28	38	Unary	i64
+expression	15	28	47	Call	number
+expression	16	28	61	Call	string
+expression	17	29	18	Call	i32
+signatures	4
+signature	0	6	1	"sumTo"	Proved(i32)	[("n", Proved(i32))]
+signature	1	12	1	"half"	Proved(i64)	[("n", Proved(i64))]
+signature	2	16	1	"mean"	Proved(number)	[("total", Proved(number)), ("count", Proved(i64))]
+signature	3	20	1	"label"	Proved(string)	[("word", Proved(string)), ("times", Proved(i32))]

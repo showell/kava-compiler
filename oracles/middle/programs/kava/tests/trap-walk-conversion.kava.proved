@@ -1,0 +1,18 @@
+kava-proved 1
+judged	true
+traps	2
+trap	0	7	21	Divided	i64
+trap	1	7	19	Overflow	i64
+declared-fields	0
+bindings	4
+binding	0	4	20	Items(i64)
+binding	1	4	35	i64
+binding	2	5	7	i64
+binding	3	6	14	i64
+expressions	4
+expression	0	7	19	Binary	i64
+expression	1	7	29	Call	i64
+expression	2	13	22	Call	i64
+expression	3	13	23	ArrayLit	Items(i64)
+signatures	1
+signature	0	4	1	"quartered"	Proved(i64)	[("places", Proved(Items(i64))), ("program", Proved(i64))]

@@ -1,0 +1,2 @@
+kava-proved 1
+refused	typing	6	16	type: a record update spreads a record of the type it makes: `b` is { x: i64 }, not { x: i64, y: i64 }: spread a { x: i64, y: i64 }, or write each field out

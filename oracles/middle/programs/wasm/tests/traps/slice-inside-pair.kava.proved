@@ -1,0 +1,10 @@
+kava-proved 1
+judged	true
+traps	0
+declared-fields	0
+bindings	1
+binding	0	5	7	string
+expressions	2
+expression	0	6	20	Call	string
+expression	1	7	20	Call	string
+signatures	0

@@ -1,0 +1,21 @@
+kava-proved 1
+judged	true
+traps	3
+trap	0	8	19	Overflow	i64
+trap	1	10	1	Compound("*=")	i64
+trap	2	11	1	Compound("*=")	i64
+declared-fields	0
+bindings	4
+binding	0	3	15	i64
+binding	1	6	7	i64
+binding	2	7	7	i64
+binding	3	9	5	i64
+expressions	6
+expression	0	6	24	Call	i64
+expression	1	7	23	Call	i64
+expression	2	8	19	Binary	i64
+expression	3	9	24	Call	i64
+expression	4	10	1	Binary	i64
+expression	5	11	1	Binary	i64
+signatures	1
+signature	0	3	1	"kept"	Proved(i64)	[("x", Proved(i64))]

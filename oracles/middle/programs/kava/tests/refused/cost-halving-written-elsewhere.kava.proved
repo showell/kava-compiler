@@ -1,0 +1,34 @@
+kava-proved 1
+judged	true
+traps	7
+trap	0	7	29	Overflow	i64
+trap	1	7	17	Divided	i64
+trap	2	8	29	Overflow	i64
+trap	3	8	48	Overflow	i64
+trap	4	11	32	Overflow	i64
+trap	5	11	20	Divided	i64
+trap	6	12	21	Overflow	i64
+declared-fields	0
+bindings	6
+binding	0	2	15	Items(i64)
+binding	1	3	7	i64
+binding	2	4	7	i64
+binding	3	5	9	i64
+binding	4	7	11	i64
+binding	5	11	11	i64
+expressions	12
+expression	0	4	19	Member	i64
+expression	1	5	22	Member	i64
+expression	2	6	13	Binary	boolean
+expression	3	7	25	Call	i64
+expression	4	7	29	Binary	i64
+expression	5	8	16	Call	boolean
+expression	6	8	29	Binary	i64
+expression	7	8	48	Binary	i64
+expression	8	11	28	Call	i64
+expression	9	11	32	Binary	i64
+expression	10	12	18	Call	i64
+expression	11	12	21	Binary	i64
+signatures	2
+signature	0	2	1	"main"	Proved(i64)	[("xs", Proved(Items(i64)))]
+signature	1	10	3	"squeeze"	Proved(boolean)	[]

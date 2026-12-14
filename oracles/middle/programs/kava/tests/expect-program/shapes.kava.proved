@@ -1,0 +1,14 @@
+kava-proved 1
+judged	true
+traps	1
+trap	0	3	12	Overflow	i32
+declared-fields	0
+bindings	2
+binding	0	2	15	i32
+binding	1	2	23	i32
+expressions	3
+expression	0	3	12	Binary	i32
+expression	1	6	12	Call	i32
+expression	2	6	19	Binary	boolean
+signatures	1
+signature	0	2	1	"area"	Proved(i32)	[("w", Proved(i32)), ("h", Proved(i32))]

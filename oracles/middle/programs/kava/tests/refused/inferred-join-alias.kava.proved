@@ -1,0 +1,2 @@
+kava-proved 1
+refused	typing	10	7	type: `tmp` is an array written with no type, which untyped code may change, and `a` is string[], the type its declaration at line 9 gave it: write the value to a local of its own

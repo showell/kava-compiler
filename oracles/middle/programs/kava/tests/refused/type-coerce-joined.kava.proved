@@ -1,0 +1,2 @@
+kava-proved 1
+refused	typing	3	19	type: `grid.join(";")` is joined, which converts each item to text, but its items are arrays: join each row in a loop, then join the rows' texts

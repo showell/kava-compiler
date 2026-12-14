@@ -1,0 +1,46 @@
+kava-proved 1
+judged	true
+traps	8
+trap	0	7	46	Overflow	i32
+trap	1	8	9	Remainder	i32
+trap	2	9	14	Overflow	i32
+trap	3	15	15	Negated	i32
+trap	4	19	30	Stepped(Increment, Postfix)	i32
+trap	5	19	41	Overflow	i32
+trap	6	19	52	Overflow	i32
+trap	7	21	29	Overflow	i32
+declared-fields	0
+bindings	9
+binding	0	4	7	Items(Record([("v", i32), ("w", i32)]))
+binding	1	6	16	i32
+binding	2	7	9	Record([("v", i32), ("w", i32)])
+binding	3	12	17	i32
+binding	4	13	9	Record([("v", i32)])
+binding	5	18	5	i32
+binding	6	19	10	i32
+binding	7	20	5	i32
+binding	8	21	12	Record([("v", i32), ("w", i32)])
+expressions	20
+expression	0	4	36	ArrayLit	Items(Record([("v", i32), ("w", i32)]))
+expression	1	7	46	Binary	i32
+expression	2	8	9	Binary	i32
+expression	3	8	13	Binary	boolean
+expression	4	8	29	Call	i64
+expression	5	9	11	Member	i32
+expression	6	9	14	Binary	i32
+expression	7	9	17	Member	i32
+expression	8	14	9	Binary	boolean
+expression	9	15	15	Unary	i32
+expression	10	19	24	Binary	boolean
+expression	11	19	30	Step	i32
+expression	12	19	41	Binary	i32
+expression	13	19	48	Call	i32
+expression	14	19	52	Binary	i32
+expression	15	19	60	Call	Record([("v", i32)])
+expression	16	19	63	Member	i32
+expression	17	21	29	Binary	i32
+expression	18	21	32	Member	i32
+expression	19	22	20	Member	i64
+signatures	2
+signature	0	6	1	"maybe"	Proved(i32)	[("i", Proved(i32))]
+signature	1	12	1	"chosen"	Proved(Record([("v", i32)]))	[("i", Proved(i32))]

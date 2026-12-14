@@ -1,0 +1,11 @@
+kava-proved 1
+judged	true
+traps	0
+declared-fields	0
+bindings	2
+binding	0	3	7	Items(i32)
+binding	1	4	7	i64
+expressions	2
+expression	0	3	20	ArrayLit	Items(i32)
+expression	1	4	27	Call	i64
+signatures	0

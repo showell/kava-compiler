@@ -1,0 +1,47 @@
+kava-proved 1
+judged	true
+traps	5
+trap	0	4	12	Overflow	i32
+trap	1	7	20	Overflow	i32
+trap	2	11	19	Overflow	i32
+trap	3	15	20	Overflow	i32
+trap	4	25	12	Overflow	i32
+declared-fields	0
+bindings	9
+binding	0	3	17	i32
+binding	1	6	29	i32
+binding	2	6	37	i32
+binding	3	9	18	i32
+binding	4	13	17	i32
+binding	5	17	15	number
+binding	6	17	26	number
+binding	7	17	37	number
+binding	8	24	17	i32
+expressions	20
+expression	0	4	12	Binary	i32
+expression	1	7	16	Call	i32
+expression	2	7	20	Binary	i32
+expression	3	7	28	Call	i32
+expression	4	10	9	Binary	boolean
+expression	5	11	16	Call	i32
+expression	6	11	19	Binary	i32
+expression	7	14	9	Binary	boolean
+expression	8	15	17	Call	i32
+expression	9	15	20	Binary	i32
+expression	10	18	13	Binary	number
+expression	11	18	17	Binary	number
+expression	12	18	22	Binary	number
+expression	13	20	31	Call	i32
+expression	14	21	20	Call	i32
+expression	15	21	32	Call	i32
+expression	16	21	44	Call	i32
+expression	17	22	17	Call	number
+expression	18	23	19	Call	i32
+expression	19	25	12	Binary	i32
+signatures	6
+signature	0	3	1	"square"	Proved(i32)	[("x", Proved(i32))]
+signature	1	6	1	"hypotenuse_squared"	Proved(i32)	[("a", Proved(i32)), ("b", Proved(i32))]
+signature	2	9	1	"is_even"	Proved(i32)	[("n", Proved(i32))]
+signature	3	13	1	"is_odd"	Proved(i32)	[("n", Proved(i32))]
+signature	4	17	1	"mean"	Proved(number)	[("a", Proved(number)), ("b", Proved(number)), ("c", Proved(number))]
+signature	5	24	1	"triple"	Proved(i32)	[("x", Proved(i32))]

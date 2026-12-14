@@ -1,0 +1,17 @@
+kava-proved 1
+judged	true
+traps	1
+trap	0	8	38	Indexed	-
+declared-fields	0
+bindings	1
+binding	0	6	9	Record([("items", Items(i64))])
+expressions	7
+expression	0	6	30	ArrayLit	Items(i64)
+expression	1	7	4	Member	Items(i64)
+expression	2	7	15	Call	i64
+expression	3	8	16	Member	Items(i64)
+expression	4	8	22	Member	i64
+expression	5	8	32	Member	Items(i64)
+expression	6	8	38	Index	i64
+signatures	1
+signature	0	5	1	"main"	Unknown	[]

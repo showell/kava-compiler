@@ -1,0 +1,37 @@
+kava-proved 1
+judged	true
+traps	7
+trap	0	12	19	Overflow	i64
+trap	1	12	23	Overflow	i64
+trap	2	12	16	Indexed	-
+trap	3	12	43	Overflow	i64
+trap	4	13	7	Stepped(Increment, Postfix)	i64
+trap	5	18	19	Overflow	i64
+trap	6	24	32	Stepped(Increment, Postfix)	i64
+declared-fields	0
+bindings	9
+binding	0	4	12	Items(boolean)
+binding	1	4	27	i64
+binding	2	5	7	Items(boolean)
+binding	3	6	7	i64
+binding	4	7	9	i64
+binding	5	8	7	i64
+binding	6	9	7	i64
+binding	7	23	7	Items(boolean)
+binding	8	24	10	i64
+expressions	13
+expression	0	11	14	Binary	boolean
+expression	1	12	16	Index	boolean
+expression	2	12	19	Binary	i64
+expression	3	12	23	Binary	i64
+expression	4	12	43	Binary	i64
+expression	5	13	7	Step	i64
+expression	6	18	19	Binary	i64
+expression	7	19	15	Binary	boolean
+expression	8	23	26	ArrayLit	Items(boolean)
+expression	9	24	24	Binary	boolean
+expression	10	24	32	Step	i64
+expression	11	24	47	Call	i64
+expression	12	25	14	Call	i64
+signatures	1
+signature	0	4	1	"f"	Proved(i64)	[("xs", Proved(Items(boolean))), ("n", Proved(i64))]

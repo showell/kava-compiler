@@ -1,0 +1,32 @@
+kava-proved 1
+judged	true
+traps	4
+trap	0	5	38	Stepped(Increment, Postfix)	i64
+trap	1	6	5	Compound("+=")	i64
+trap	2	7	23	Overflow	i64
+trap	3	7	29	Stepped(Increment, Prefix)	i64
+declared-fields	0
+bindings	6
+binding	0	2	12	Items(i64)
+binding	1	2	22	Record([("length", i64)])
+binding	2	3	9	i64
+binding	3	4	7	i64
+binding	4	5	12	i64
+binding	5	14	12	Items(i64)
+expressions	13
+expression	0	3	15	Member	i64
+expression	1	5	26	Binary	boolean
+expression	2	5	29	Member	i64
+expression	3	5	38	Step	i64
+expression	4	6	5	Binary	i64
+expression	5	7	10	Member	i64
+expression	6	7	18	Binary	boolean
+expression	7	7	23	Binary	i64
+expression	8	7	29	Member	i64
+expression	9	7	29	Step	i64
+expression	10	15	11	Call	i64
+expression	11	20	14	Call	i64
+expression	12	20	15	ArrayLit	Items(i64)
+signatures	2
+signature	0	2	1	"g"	Proved(i64)	[("a", Proved(Items(i64))), ("b", Proved(Record([("length", i64)])))]
+signature	1	14	1	"f"	Proved(i64)	[("xs", Proved(Items(i64)))]

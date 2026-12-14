@@ -1,0 +1,63 @@
+kava-proved 1
+judged	true
+traps	8
+trap	0	17	28	Overflow	i64
+trap	1	18	12	Overflow	i64
+trap	2	26	17	Indexed	-
+trap	3	29	17	Indexed	-
+trap	4	31	17	Indexed	-
+trap	5	33	26	Indexed	-
+trap	6	33	32	Indexed	-
+trap	7	36	16	Indexed	-
+declared-fields	0
+bindings	12
+binding	0	8	13	Items(i64)
+binding	1	12	16	i64
+binding	2	14	11	Items(i64)
+binding	3	17	9	Items(i64)
+binding	4	21	15	boolean
+binding	5	21	27	Items(i64)
+binding	6	21	37	Items(i64)
+binding	7	25	9	Items(i64)
+binding	8	27	9	Items(i64)
+binding	9	30	9	Items(i64)
+binding	10	32	9	Items(i64)
+binding	11	34	9	Items(i64)
+expressions	30
+expression	0	6	10	ArrayLit	Items(i64)
+expression	1	11	27	ArrayLit	Items(i64)
+expression	2	13	9	Binary	boolean
+expression	3	14	22	ArrayLit	Items(i64)
+expression	4	17	25	Call	Items(i64)
+expression	5	17	28	Binary	i64
+expression	6	18	9	Call	i64
+expression	7	18	12	Binary	i64
+expression	8	25	23	Call	Items(i64)
+expression	9	26	17	Index	i64
+expression	10	26	24	Member	i64
+expression	11	27	23	Call	Items(i64)
+expression	12	28	10	Call	i64
+expression	13	29	17	Index	i64
+expression	14	29	24	Member	i64
+expression	15	30	25	Call	Items(i64)
+expression	16	31	17	Index	i64
+expression	17	31	24	Member	i64
+expression	18	32	25	Call	Items(i64)
+expression	19	33	16	Member	i64
+expression	20	33	26	Index	i64
+expression	21	33	32	Index	i64
+expression	22	34	24	Call	Items(i64)
+expression	23	34	26	Member	i64
+expression	24	34	34	Binary	boolean
+expression	25	34	46	Call	Items(i64)
+expression	26	34	47	ArrayLit	Items(i64)
+expression	27	35	9	Call	i64
+expression	28	36	16	Index	i64
+expression	29	36	22	Member	i64
+signatures	6
+signature	0	5	1	"mk"	Proved(Items(i64))	[]
+signature	1	8	1	"id"	Proved(Items(i64))	[("a", Proved(Items(i64)))]
+signature	2	11	14	"made"	Proved(Items(i64))	[]
+signature	3	12	1	"build"	Proved(Items(i64))	[("n", Proved(i64))]
+signature	4	21	1	"pick"	Proved(Items(i64))	[("c", Proved(boolean)), ("a", Proved(Items(i64))), ("b", Proved(Items(i64)))]
+signature	5	24	1	"main"	Unknown	[]

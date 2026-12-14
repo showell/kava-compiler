@@ -1,0 +1,24 @@
+kava-proved 1
+judged	true
+traps	3
+trap	0	9	12	Overflow	i32
+trap	1	12	14	Overflow	i32
+trap	2	12	20	Overflow	i32
+declared-fields	0
+bindings	4
+binding	0	5	7	Record([("a", i32), ("b", i32)])
+binding	1	8	17	i32
+binding	2	11	14	Record([("a", i32), ("b", i32)])
+binding	3	14	7	i32
+expressions	8
+expression	0	6	19	Call	i32
+expression	1	6	25	Member	i32
+expression	2	9	12	Binary	i32
+expression	3	12	11	Member	i32
+expression	4	12	14	Binary	i32
+expression	5	12	17	Member	i32
+expression	6	12	20	Binary	i32
+expression	7	15	16	Call	i32
+signatures	2
+signature	0	8	1	"double"	Proved(i32)	[("x", Proved(i32))]
+signature	1	11	1	"sum"	Proved(i32)	[("p", Proved(Record([("a", i32), ("b", i32)])))]

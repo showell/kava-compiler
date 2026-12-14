@@ -1,0 +1,13 @@
+kava-proved 1
+judged	true
+traps	0
+declared-fields	0
+bindings	1
+binding	0	3	7	Items(Items(number))
+expressions	5
+expression	0	3	26	ArrayLit	Items(Items(number))
+expression	1	3	27	ArrayLit	Items(number)
+expression	2	3	35	ArrayLit	Items(number)
+expression	3	3	43	ArrayLit	Items(number)
+expression	4	3	44	Unary	number
+signatures	0

@@ -1,0 +1,2 @@
+kava-proved 1
+refused	typing	3	19	type: `area(3, 4)` has no known type (it has no known type: `area` has no known answer), and `room` is i32: convert it to its type where it comes from: `toI32(...)` of a number, or annotate its source as `i32`

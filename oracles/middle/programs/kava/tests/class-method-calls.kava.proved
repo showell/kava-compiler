@@ -1,0 +1,20 @@
+kava-proved 1
+judged	true
+traps	1
+trap	0	10	14	Overflow	i32
+declared-fields	0
+bindings	2
+binding	0	9	11	i32
+binding	1	19	7	Instance("A")
+expressions	3
+expression	0	9	28	Call	i32
+expression	1	10	14	Binary	i32
+expression	2	19	11	Call	Instance("A")
+signatures	7
+signature	0	4	1	""	Unknown	[("this", Proved(Instance("A")))]
+signature	1	5	3	"get"	Proved(i32)	[("this", Proved(Instance("A")))]
+signature	2	8	3	"h"	Unknown	[("this", Proved(Instance("A")))]
+signature	3	12	3	"twice"	Unknown	[("this", Proved(Instance("A")))]
+signature	4	16	1	"run"	Unknown	[("f", Unknown)]
+signature	5	20	35	""	Unknown	[]
+signature	6	20	60	""	Unknown	[]

@@ -1,0 +1,2 @@
+kava-proved 1
+refused	typing	5	10	type: `xs.concat(ys)` has no known type (it is a new array with no type), and `joined`'s result is i64[]: annotate where `xs.concat(ys)` comes from as `i64[]`

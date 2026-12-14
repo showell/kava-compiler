@@ -1,0 +1,41 @@
+kava-proved 1
+judged	true
+traps	4
+trap	0	4	30	Stepped(Increment, Postfix)	i32
+trap	1	9	31	Stepped(Increment, Postfix)	i32
+trap	2	16	8	Kept	number
+trap	3	18	3	Stepped(Increment, Postfix)	i32
+declared-fields	0
+bindings	6
+binding	0	3	5	string
+binding	1	4	10	i32
+binding	2	8	5	string
+binding	3	9	10	i32
+binding	4	13	5	string
+binding	5	14	5	i32
+expressions	24
+expression	0	4	24	Binary	boolean
+expression	1	4	30	Step	i32
+expression	2	5	9	Binary	string
+expression	3	9	24	Binary	boolean
+expression	4	9	31	Step	i32
+expression	5	10	3	Binary	string
+expression	6	12	14	Member	i64
+expression	7	15	10	Binary	boolean
+expression	8	16	3	Binary	string
+expression	9	16	16	Call	number
+expression	10	16	20	Binary	number
+expression	11	17	3	Binary	string
+expression	12	18	3	Step	i32
+expression	13	21	15	Binary	string
+expression	14	21	26	Binary	string
+expression	15	21	35	Binary	number
+expression	16	21	41	Binary	string
+expression	17	21	51	Binary	string
+expression	18	21	60	Binary	string
+expression	19	21	71	Binary	string
+expression	20	21	75	Binary	number
+expression	21	22	19	Binary	string
+expression	22	22	25	Binary	string
+expression	23	22	29	Binary	string
+signatures	0

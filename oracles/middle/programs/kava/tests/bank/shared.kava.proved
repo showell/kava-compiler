@@ -1,0 +1,188 @@
+kava-proved 1
+judged	true
+traps	33
+trap	0	30	5	Compound("+=")	i64
+trap	1	31	5	Compound("+=")	i64
+trap	2	38	7	Compound("+=")	i64
+trap	3	41	5	Compound("-=")	i64
+trap	4	42	5	Compound("+=")	i64
+trap	5	55	28	Overflow	i64
+trap	6	55	42	Remainder	i64
+trap	7	63	21	Overflow	i64
+trap	8	63	29	Remainder	i64
+trap	9	63	16	Overflow	i64
+trap	10	68	35	Compound("+=")	i64
+trap	11	75	12	Overflow	i64
+trap	12	75	17	Overflow	i64
+trap	13	75	36	Remainder	i64
+trap	14	76	12	Overflow	i64
+trap	15	76	17	Overflow	i64
+trap	16	76	37	Remainder	i64
+trap	17	77	12	Overflow	i64
+trap	18	77	17	Overflow	i64
+trap	19	77	40	Remainder	i64
+trap	20	78	12	Overflow	i64
+trap	21	78	17	Overflow	i64
+trap	22	78	37	Remainder	i64
+trap	23	89	5	Stepped(Increment, Postfix)	i64
+trap	24	97	55	Remainder	i64
+trap	25	98	55	Remainder	i64
+trap	26	99	39	Remainder	i64
+trap	27	99	52	Overflow	i64
+trap	28	101	17	Overflow	i64
+trap	29	102	14	Remainder	i64
+trap	30	103	7	Compound("+=")	i64
+trap	31	104	45	Compound("+=")	i64
+trap	32	114	11	Overflow	i64
+declared-fields	6
+declared-field	0	18	3
+declared-field	1	19	3
+declared-field	2	20	3
+declared-field	3	21	3
+declared-field	4	22	3
+declared-field	5	48	3
+bindings	40
+binding	0	6	7	i64
+binding	1	7	7	i64
+binding	2	8	7	i64
+binding	3	9	7	i64
+binding	4	10	7	i64
+binding	5	11	7	i64
+binding	6	12	7	i64
+binding	7	13	7	i64
+binding	8	14	7	i64
+binding	9	15	7	i64
+binding	10	24	15	string
+binding	11	24	29	i64
+binding	12	29	11	i64
+binding	13	36	12	i64
+binding	14	50	15	i64
+binding	15	62	18	i64
+binding	16	66	16	Items(Instance("Account"))
+binding	17	67	7	i64
+binding	18	68	14	Instance("Account")
+binding	19	72	19	Items(Instance("Account"))
+binding	20	73	7	i64
+binding	21	74	14	Instance("Account")
+binding	22	85	13	Items(Instance("Account"))
+binding	23	85	34	i64
+binding	24	86	7	i64
+binding	25	87	14	Instance("Account")
+binding	26	94	20	Items(Instance("Account"))
+binding	27	94	41	Record([("total", i64), ("audits", i64), ("unbalanced", i64)])
+binding	28	94	57	Instance("Random")
+binding	29	94	73	i64
+binding	30	94	84	i64
+binding	31	95	7	i64
+binding	32	97	11	Instance("Account")
+binding	33	98	11	Instance("Account")
+binding	34	99	11	i64
+binding	35	110	9	Items(Instance("Account"))
+binding	36	111	7	i64
+binding	37	116	9	Record([("total", i64), ("audits", i64), ("unbalanced", i64)])
+binding	38	117	9	Instance("Random")
+binding	39	119	9	i64
+expressions	91
+expression	0	30	5	Binary	i64
+expression	1	30	5	Member	i64
+expression	2	31	5	Binary	i64
+expression	3	31	5	Member	i64
+expression	4	37	16	Binary	boolean
+expression	5	37	22	Member	i64
+expression	6	38	7	Binary	i64
+expression	7	38	7	Member	i64
+expression	8	41	5	Binary	i64
+expression	9	41	5	Member	i64
+expression	10	42	5	Binary	i64
+expression	11	42	5	Member	i64
+expression	12	55	22	Member	i64
+expression	13	55	28	Binary	i64
+expression	14	55	42	Binary	i64
+expression	15	56	16	Member	i64
+expression	16	63	16	Binary	i64
+expression	17	63	21	Binary	i64
+expression	18	63	29	Binary	i64
+expression	19	68	35	Binary	i64
+expression	20	68	51	Member	i64
+expression	21	75	12	Binary	i64
+expression	22	75	17	Binary	i64
+expression	23	75	26	Member	i64
+expression	24	75	36	Binary	i64
+expression	25	76	12	Binary	i64
+expression	26	76	17	Binary	i64
+expression	27	76	26	Member	i64
+expression	28	76	37	Binary	i64
+expression	29	77	12	Binary	i64
+expression	30	77	17	Binary	i64
+expression	31	77	26	Member	i64
+expression	32	77	40	Binary	i64
+expression	33	78	12	Binary	i64
+expression	34	78	17	Binary	i64
+expression	35	78	26	Member	i64
+expression	36	78	37	Binary	i64
+expression	37	88	11	Binary	boolean
+expression	38	89	5	Step	i64
+expression	39	91	10	Call	Instance("Account")
+expression	40	96	15	Binary	boolean
+expression	41	97	30	Call	Instance("Account")
+expression	42	97	52	Call	i64
+expression	43	97	55	Binary	i64
+expression	44	98	30	Call	Instance("Account")
+expression	45	98	52	Call	i64
+expression	46	98	55	Binary	i64
+expression	47	99	36	Call	i64
+expression	48	99	39	Binary	i64
+expression	49	99	52	Binary	i64
+expression	50	100	15	Binary	boolean
+expression	51	100	42	Call	boolean
+expression	52	101	17	Binary	i64
+expression	53	102	14	Binary	i64
+expression	54	102	28	Binary	boolean
+expression	55	103	7	Binary	i64
+expression	56	103	7	Member	i64
+expression	57	104	16	Call	i64
+expression	58	104	27	Binary	boolean
+expression	59	104	37	Member	i64
+expression	60	104	45	Binary	i64
+expression	61	104	45	Member	i64
+expression	62	110	31	ArrayLit	Items(Instance("Account"))
+expression	63	112	12	Binary	boolean
+expression	64	113	18	Call	i64
+expression	65	113	19	Call	Instance("Account")
+expression	66	113	39	Binary	string
+expression	67	113	51	Call	i64
+expression	68	114	11	Binary	i64
+expression	69	116	40	Call	i64
+expression	70	117	26	Call	Instance("Random")
+expression	71	119	30	Call	i64
+expression	72	122	21	Binary	boolean
+expression	73	122	57	Binary	string
+expression	74	122	68	Binary	string
+expression	75	122	84	Binary	string
+expression	76	122	92	Binary	string
+expression	77	122	130	Binary	string
+expression	78	122	141	Binary	string
+expression	79	122	157	Binary	string
+expression	80	122	165	Binary	string
+expression	81	122	176	Binary	string
+expression	82	123	25	Binary	string
+expression	83	123	33	Member	i64
+expression	84	123	41	Binary	string
+expression	85	123	59	Binary	string
+expression	86	123	67	Member	i64
+expression	87	124	23	Binary	string
+expression	88	124	35	Binary	string
+expression	89	124	67	Binary	string
+expression	90	124	77	Call	i64
+signatures	11
+signature	0	24	3	""	Unknown	[("this", Proved(Instance("Account"))), ("name", Proved(string)), ("balance", Proved(i64))]
+signature	1	29	3	"deposit"	Unknown	[("this", Proved(Instance("Account"))), ("amount", Proved(i64))]
+signature	2	36	3	"withdraw"	Proved(boolean)	[("this", Proved(Instance("Account"))), ("amount", Proved(i64))]
+signature	3	50	3	""	Unknown	[("this", Proved(Instance("Random"))), ("seed", Proved(i64))]
+signature	4	54	3	"next"	Proved(i64)	[("this", Proved(Instance("Random")))]
+signature	5	62	1	"opening"	Proved(i64)	[("i", Proved(i64))]
+signature	6	66	1	"audit"	Proved(i64)	[("accounts", Proved(Items(Instance("Account"))))]
+signature	7	72	1	"checksum"	Proved(i64)	[("accounts", Proved(Items(Instance("Account"))))]
+signature	8	85	1	"at"	Proved(Instance("Account"))	[("accounts", Proved(Items(Instance("Account")))), ("k", Proved(i64))]
+signature	9	94	1	"transfers"	Unknown	[("accounts", Proved(Items(Instance("Account")))), ("ledger", Proved(Record([("total", i64), ("audits", i64), ("unbalanced", i64)]))), ("random", Proved(Instance("Random"))), ("from", Proved(i64)), ("to", Proved(i64))]
+signature	10	109	1	"race"	Unknown	[]

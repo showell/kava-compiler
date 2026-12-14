@@ -1,0 +1,12 @@
+kava-proved 1
+judged	true
+traps	0
+declared-fields	0
+bindings	1
+binding	0	5	19	string
+expressions	3
+expression	0	17	21	Call	string
+expression	1	17	40	Call	string
+expression	2	17	61	Call	string
+signatures	1
+signature	0	5	1	"sectorOf"	Proved(string)	[("job", Proved(string))]

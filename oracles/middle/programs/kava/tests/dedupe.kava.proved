@@ -1,0 +1,34 @@
+kava-proved 1
+judged	true
+traps	0
+declared-fields	0
+bindings	8
+binding	0	9	17	Items(string)
+binding	1	10	9	Members(string)
+binding	2	11	9	Items(string)
+binding	3	12	14	string
+binding	4	18	23	Items(string)
+binding	5	19	9	Items(string)
+binding	6	20	14	string
+binding	7	38	7	Items(string)
+expressions	17
+expression	0	11	25	ArrayLit	Items(string)
+expression	1	13	9	Unary	boolean
+expression	2	13	18	Call	boolean
+expression	3	13	33	Call	Members(string)
+expression	4	13	46	Call	i64
+expression	5	19	25	ArrayLit	Items(string)
+expression	6	21	9	Unary	boolean
+expression	7	21	22	Call	boolean
+expression	8	21	35	Call	i64
+expression	9	38	25	ArrayLit	Items(string)
+expression	10	39	19	Call	Items(string)
+expression	11	40	25	Call	Items(string)
+expression	12	41	19	Call	Items(string)
+expression	13	41	20	ArrayLit	Items(string)
+expression	14	41	23	Member	i64
+expression	15	41	44	Call	Items(string)
+expression	16	41	45	ArrayLit	Items(string)
+signatures	2
+signature	0	9	1	"dedupe"	Proved(Items(string))	[("xs", Proved(Items(string)))]
+signature	1	18	1	"dedupeSlowly"	Proved(Items(string))	[("xs", Proved(Items(string)))]

@@ -1,0 +1,19 @@
+kava-proved 1
+judged	true
+traps	1
+trap	0	7	22	Compound("+=")	i64
+declared-fields	0
+bindings	5
+binding	0	2	12	Items(i64)
+binding	1	4	9	Items(i64)
+binding	2	5	14	i64
+binding	3	6	7	i64
+binding	4	7	14	i64
+expressions	5
+expression	0	4	20	ArrayLit	Items(i64)
+expression	1	5	32	Call	i64
+expression	2	7	22	Binary	i64
+expression	3	13	14	Call	i64
+expression	4	13	15	ArrayLit	Items(i64)
+signatures	1
+signature	0	2	1	"f"	Proved(i64)	[("xs", Proved(Items(i64)))]

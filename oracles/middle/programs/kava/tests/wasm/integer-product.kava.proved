@@ -1,0 +1,73 @@
+kava-proved 1
+judged	true
+traps	8
+trap	0	10	16	Overflow	i32
+trap	1	10	12	Overflow	i32
+trap	2	13	16	Overflow	i32
+trap	3	13	12	Overflow	i32
+trap	4	16	16	Overflow	i64
+trap	5	16	12	Overflow	i64
+trap	6	28	30	Stepped(Increment, Postfix)	i32
+trap	7	28	39	Kept	number
+declared-fields	0
+bindings	15
+binding	0	9	16	i32
+binding	1	9	24	i32
+binding	2	9	32	i32
+binding	3	12	15	i32
+binding	4	12	23	i32
+binding	5	12	31	i32
+binding	6	15	15	i64
+binding	7	15	23	i64
+binding	8	15	31	i64
+binding	9	18	7	Items(i32)
+binding	10	19	5	number
+binding	11	20	12	i32
+binding	12	21	14	i32
+binding	13	27	5	number
+binding	14	28	10	i32
+expressions	40
+expression	0	10	12	Binary	i32
+expression	1	10	16	Binary	i32
+expression	2	13	12	Binary	i32
+expression	3	13	16	Binary	i32
+expression	4	16	12	Binary	i64
+expression	5	16	16	Binary	i64
+expression	6	18	19	ArrayLit	Items(i32)
+expression	7	18	26	Unary	i32
+expression	8	18	35	Unary	i32
+expression	9	18	48	Unary	i32
+expression	10	21	33	Binary	number
+expression	11	21	40	Call	i32
+expression	12	21	52	Binary	number
+expression	13	21	58	Call	i32
+expression	14	23	23	Call	i32
+expression	15	23	27	Unary	i32
+expression	16	23	40	Call	i32
+expression	17	23	47	Unary	i32
+expression	18	23	56	Call	i32
+expression	19	23	60	Unary	i32
+expression	20	23	72	Call	i32
+expression	21	23	79	Unary	i32
+expression	22	24	18	Call	i32
+expression	23	24	42	Call	i32
+expression	24	24	43	Unary	i32
+expression	25	24	54	Unary	i32
+expression	26	24	67	Call	i32
+expression	27	24	68	Unary	i32
+expression	28	25	17	Call	i64
+expression	29	25	54	Call	i64
+expression	30	25	58	Unary	i64
+expression	31	25	84	Call	i64
+expression	32	25	85	Unary	i64
+expression	33	25	92	Unary	i64
+expression	34	28	19	Unary	i32
+expression	35	28	25	Binary	boolean
+expression	36	28	30	Step	i32
+expression	37	28	47	Call	number
+expression	38	28	51	Binary	number
+expression	39	29	18	Binary	number
+signatures	3
+signature	0	9	1	"blend"	Proved(i32)	[("s", Proved(i32)), ("d", Proved(i32)), ("keep", Proved(i32))]
+signature	1	12	1	"less"	Proved(i32)	[("s", Proved(i32)), ("d", Proved(i32)), ("keep", Proved(i32))]
+signature	2	15	1	"wide"	Proved(i64)	[("s", Proved(i64)), ("d", Proved(i64)), ("k", Proved(i64))]

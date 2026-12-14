@@ -1,0 +1,138 @@
+kava-proved 1
+judged	true
+traps	29
+trap	0	10	31	Stepped(Increment, Postfix)	i64
+trap	1	11	28	Indexed	-
+trap	2	11	41	Stepped(Increment, Postfix)	i64
+trap	3	17	32	Stepped(Increment, Postfix)	i64
+trap	4	18	39	Stepped(Decrement, Postfix)	i64
+trap	5	24	39	Stepped(Increment, Postfix)	i64
+trap	6	24	50	Indexed	-
+trap	7	24	55	Stepped(Increment, Postfix)	i32
+trap	8	28	12	Remainder	i64
+trap	9	34	39	Stepped(Increment, Postfix)	i64
+trap	10	35	11	Indexed	-
+trap	11	35	26	Stepped(Increment, Postfix)	i64
+trap	12	36	11	Overflow	i64
+trap	13	36	35	Overflow	i64
+trap	14	36	32	Indexed	-
+trap	15	36	41	Stepped(Increment, Postfix)	i64
+trap	16	37	11	Indexed	-
+trap	17	37	16	Compound("+=")	i64
+trap	18	39	17	Overflow	i64
+trap	19	39	32	Overflow	i64
+trap	20	39	25	Overflow	i64
+trap	21	39	38	Overflow	i64
+trap	22	50	36	Overflow	i64
+trap	23	50	41	Stepped(Increment, Postfix)	i64
+trap	24	51	19	Indexed	-
+trap	25	51	24	Stepped(Increment, Postfix)	i64
+trap	26	57	31	Stepped(Increment, Postfix)	i64
+trap	27	58	19	Indexed	-
+trap	28	58	28	Stepped(Increment, Postfix)	i64
+declared-fields	0
+bindings	32
+binding	0	8	18	Items(boolean)
+binding	1	8	33	boolean
+binding	2	8	48	i64
+binding	3	9	7	i64
+binding	4	10	12	i64
+binding	5	15	18	i64
+binding	6	15	27	i64
+binding	7	16	7	i64
+binding	8	17	12	i64
+binding	9	22	16	Items(boolean)
+binding	10	23	7	i32
+binding	11	24	12	i64
+binding	12	27	14	i64
+binding	13	30	15	Items(boolean)
+binding	14	31	7	i64
+binding	15	32	7	i64
+binding	16	33	7	i64
+binding	17	34	12	i64
+binding	18	41	7	Items(boolean)
+binding	19	48	18	Items(boolean)
+binding	20	48	33	boolean
+binding	21	48	48	i64
+binding	22	48	59	i64
+binding	23	49	7	i64
+binding	24	50	12	i64
+binding	25	55	19	Items(number)
+binding	26	55	33	boolean
+binding	27	55	48	i64
+binding	28	56	7	i64
+binding	29	57	12	i64
+binding	30	62	7	Items(number)
+binding	31	64	7	Items(boolean)
+expressions	63
+expression	0	10	26	Binary	boolean
+expression	1	10	31	Step	i64
+expression	2	11	11	Binary	boolean
+expression	3	11	15	Member	i64
+expression	4	11	28	Index	boolean
+expression	5	11	41	Step	i64
+expression	6	17	26	Binary	boolean
+expression	7	17	32	Step	i64
+expression	8	18	12	Binary	boolean
+expression	9	18	22	Binary	boolean
+expression	10	18	32	Binary	boolean
+expression	11	18	39	Step	i64
+expression	12	24	26	Binary	boolean
+expression	13	24	30	Member	i64
+expression	14	24	39	Step	i64
+expression	15	24	50	Index	boolean
+expression	16	24	55	Step	i32
+expression	17	28	12	Binary	i64
+expression	18	28	16	Binary	boolean
+expression	19	34	26	Binary	boolean
+expression	20	34	30	Member	i64
+expression	21	34	39	Step	i64
+expression	22	35	11	Index	boolean
+expression	23	35	21	Call	boolean
+expression	24	35	26	Step	i64
+expression	25	36	11	Binary	i64
+expression	26	36	15	Binary	boolean
+expression	27	36	19	Member	i64
+expression	28	36	32	Index	boolean
+expression	29	36	35	Binary	i64
+expression	30	36	41	Step	i64
+expression	31	37	11	Index	boolean
+expression	32	37	16	Binary	i64
+expression	33	39	17	Binary	i64
+expression	34	39	25	Binary	i64
+expression	35	39	32	Binary	i64
+expression	36	39	38	Binary	i64
+expression	37	41	23	ArrayLit	Items(boolean)
+expression	38	42	20	Call	i64
+expression	39	42	42	Call	i64
+expression	40	42	65	Call	i64
+expression	41	43	20	Call	i64
+expression	42	43	35	Call	i64
+expression	43	43	50	Call	i64
+expression	44	44	18	Call	i32
+expression	45	44	29	Call	i32
+expression	46	44	30	ArrayLit	Items(boolean)
+expression	47	45	17	Call	i64
+expression	48	50	29	Binary	boolean
+expression	49	50	36	Binary	i64
+expression	50	50	41	Step	i64
+expression	51	51	19	Index	boolean
+expression	52	51	24	Step	i64
+expression	53	57	26	Binary	boolean
+expression	54	57	31	Step	i64
+expression	55	58	19	Index	number
+expression	56	58	23	Binary	boolean
+expression	57	58	28	Step	i64
+expression	58	62	29	ArrayLit	Items(number)
+expression	59	63	21	Call	i64
+expression	60	64	25	ArrayLit	Items(boolean)
+expression	61	65	20	Call	i64
+expression	62	65	48	Call	i64
+signatures	7
+signature	0	8	1	"bounded"	Proved(i64)	[("xs", Proved(Items(boolean))), ("flag", Proved(boolean)), ("n", Proved(i64))]
+signature	1	15	1	"between"	Proved(i64)	[("lo", Proved(i64)), ("hi", Proved(i64))]
+signature	2	22	1	"trees"	Proved(i32)	[("xs", Proved(Items(boolean)))]
+signature	3	27	1	"odd"	Proved(boolean)	[("k", Proved(i64))]
+signature	4	30	1	"kept"	Proved(i64)	[("xs", Proved(Items(boolean)))]
+signature	5	48	1	"guarded"	Proved(i64)	[("xs", Proved(Items(boolean))), ("flag", Proved(boolean)), ("from", Proved(i64)), ("n", Proved(i64))]
+signature	6	55	1	"positive"	Proved(i64)	[("ys", Proved(Items(number))), ("flag", Proved(boolean)), ("n", Proved(i64))]

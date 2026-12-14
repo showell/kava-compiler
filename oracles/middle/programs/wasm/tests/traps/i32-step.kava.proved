@@ -1,0 +1,12 @@
+kava-proved 1
+judged	true
+traps	2
+trap	0	4	1	Stepped(Increment, Postfix)	i32
+trap	1	6	1	Stepped(Increment, Postfix)	i32
+declared-fields	0
+bindings	1
+binding	0	3	5	i32
+expressions	2
+expression	0	4	1	Step	i32
+expression	1	6	1	Step	i32
+signatures	0

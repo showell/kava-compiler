@@ -1,0 +1,78 @@
+kava-proved 1
+judged	true
+traps	11
+trap	0	12	48	Divided	i64
+trap	1	12	73	Remainder	i64
+trap	2	12	45	Overflow	i64
+trap	3	18	47	Kept	i64
+trap	4	18	60	Overflow	i64
+trap	5	18	45	Overflow	i64
+trap	6	24	12	Overflow	i64
+trap	7	28	19	Overflow	i64
+trap	8	33	45	Overflow	i64
+trap	9	39	47	Divided	i64
+trap	10	39	45	Overflow	i64
+declared-fields	0
+bindings	18
+binding	0	10	20	Items(i64)
+binding	1	10	35	i64
+binding	2	11	7	i64
+binding	3	12	14	i64
+binding	4	16	18	Items(i32)
+binding	5	17	7	i64
+binding	6	18	14	i32
+binding	7	23	16	i64
+binding	8	27	16	i64
+binding	9	31	17	Items(i64)
+binding	10	32	7	i64
+binding	11	33	14	i64
+binding	12	37	17	Items(i64)
+binding	13	37	32	i64
+binding	14	38	7	i64
+binding	15	39	14	i64
+binding	16	43	7	Items(i64)
+binding	17	44	7	Items(i64)
+expressions	36
+expression	0	12	45	Binary	i64
+expression	1	12	56	Call	i64
+expression	2	12	73	Binary	i64
+expression	3	18	45	Binary	i64
+expression	4	18	52	Call	i64
+expression	5	18	60	Binary	i64
+expression	6	24	12	Binary	i64
+expression	7	28	15	Call	i64
+expression	8	28	19	Binary	i64
+expression	9	33	45	Binary	i64
+expression	10	33	52	Call	i64
+expression	11	39	45	Binary	i64
+expression	12	39	55	Call	i64
+expression	13	39	65	Binary	boolean
+expression	14	43	23	ArrayLit	Items(i64)
+expression	15	44	22	ArrayLit	Items(i64)
+expression	16	45	22	Call	i64
+expression	17	45	47	Call	i64
+expression	18	45	72	Call	i64
+expression	19	46	22	Call	i64
+expression	20	46	23	ArrayLit	Items(i64)
+expression	21	46	24	Unary	i64
+expression	22	46	31	Unary	i64
+expression	23	46	36	Unary	i64
+expression	24	46	65	Call	i64
+expression	25	46	66	ArrayLit	Items(i64)
+expression	26	47	20	Call	i64
+expression	27	47	21	ArrayLit	Items(i32)
+expression	28	47	34	Unary	i32
+expression	29	47	59	Call	i64
+expression	30	47	60	ArrayLit	Items(i32)
+expression	31	48	19	Call	i64
+expression	32	48	35	Call	i64
+expression	33	48	50	Call	i64
+expression	34	48	69	Call	i64
+expression	35	48	88	Call	i64
+signatures	6
+signature	0	10	1	"quartered"	Proved(i64)	[("places", Proved(Items(i64))), ("program", Proved(i64))]
+signature	1	16	1	"widened"	Proved(i64)	[("places", Proved(Items(i32)))]
+signature	2	23	1	"inner"	Proved(i64)	[("x", Proved(i64))]
+signature	3	27	1	"outer"	Proved(i64)	[("x", Proved(i64))]
+signature	4	31	1	"called"	Proved(i64)	[("places", Proved(Items(i64)))]
+signature	5	37	1	"chosen"	Proved(i64)	[("places", Proved(Items(i64))), ("k", Proved(i64))]

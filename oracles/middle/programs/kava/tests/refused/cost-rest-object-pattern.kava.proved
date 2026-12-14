@@ -1,0 +1,12 @@
+kava-proved 1
+judged	true
+traps	0
+declared-fields	0
+bindings	1
+binding	0	3	15	Items(string)
+expressions	3
+expression	0	5	15	Member	i64
+expression	1	11	17	Call	i64
+expression	2	11	18	ArrayLit	Items(string)
+signatures	1
+signature	0	3	1	"main"	Proved(i64)	[("words", Proved(Items(string)))]

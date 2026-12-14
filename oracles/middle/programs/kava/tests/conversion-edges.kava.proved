@@ -1,0 +1,19 @@
+kava-proved 1
+judged	true
+traps	0
+declared-fields	0
+bindings	3
+binding	0	6	16	string
+binding	1	9	16	string
+binding	2	9	27	i64
+expressions	7
+expression	0	7	19	Binary	string
+expression	1	7	23	Binary	string
+expression	2	7	36	Call	number
+expression	3	7	53	Call	number
+expression	4	10	19	Binary	string
+expression	5	10	23	Binary	string
+expression	6	10	33	Binary	string
+signatures	2
+signature	0	6	1	"whole"	Unknown	[("s", Proved(string))]
+signature	1	9	1	"radix"	Unknown	[("s", Proved(string)), ("r", Proved(i64))]

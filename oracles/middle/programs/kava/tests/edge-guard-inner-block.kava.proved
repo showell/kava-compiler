@@ -1,0 +1,15 @@
+kava-proved 1
+judged	true
+traps	1
+trap	0	4	37	Divided	i32
+declared-fields	0
+bindings	1
+binding	0	4	15	i32
+expressions	3
+expression	0	4	45	Call	i32
+expression	1	7	27	Binary	string
+expression	2	10	14	Call	i32
+signatures	3
+signature	0	4	1	"half"	Proved(i32)	[("n", Proved(i32))]
+signature	1	5	1	"untyped"	Unknown	[]
+signature	2	7	18	"half"	Unknown	[("s", Unknown)]

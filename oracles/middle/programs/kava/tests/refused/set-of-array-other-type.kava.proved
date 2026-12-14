@@ -1,0 +1,2 @@
+kava-proved 1
+refused	typing	5	26	type: `new Set(xs)` has no known type (it is an instance, whose types aren't proved yet), and `seen` is Set<i64>: annotate where `new Set(xs)` comes from as `Set<i64>`

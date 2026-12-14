@@ -1,0 +1,41 @@
+kava-proved 1
+judged	true
+traps	5
+trap	0	9	1	Stored	-
+trap	1	11	1	Stored	-
+trap	2	19	1	Stored	-
+trap	3	21	13	Indexed	-
+trap	4	25	15	Indexed	-
+declared-fields	0
+bindings	13
+binding	0	6	7	Items(boolean)
+binding	1	7	7	Items(boolean)
+binding	2	8	7	Items(boolean)
+binding	3	10	7	Items(boolean)
+binding	4	12	7	Items(boolean)
+binding	5	13	5	Items(boolean)
+binding	6	14	7	Items(boolean)
+binding	7	16	7	Items(Record([("a", i64)]))
+binding	8	17	7	Items(Record([("a", i64)]))
+binding	9	18	7	Items(Record([("a", i64)]))
+binding	10	20	7	i64
+binding	11	21	7	i64
+binding	12	22	12	boolean
+expressions	16
+expression	0	6	23	ArrayLit	Items(boolean)
+expression	1	7	25	ArrayLit	Items(boolean)
+expression	2	10	25	Member	i64
+expression	3	10	33	Binary	boolean
+expression	4	10	44	ArrayLit	Items(boolean)
+expression	5	12	29	ArrayLit	Items(boolean)
+expression	6	13	20	ArrayLit	Items(boolean)
+expression	7	14	14	Member	i64
+expression	8	14	22	Binary	boolean
+expression	9	15	15	Member	i64
+expression	10	15	26	Member	i64
+expression	11	16	26	ArrayLit	Items(Record([("a", i64)]))
+expression	12	17	30	ArrayLit	Items(Record([("a", i64)]))
+expression	13	21	13	Index	boolean
+expression	14	25	15	Index	Record([("a", i64)])
+expression	15	25	18	Member	i64
+signatures	0

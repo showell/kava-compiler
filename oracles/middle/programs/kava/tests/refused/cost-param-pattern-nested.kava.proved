@@ -1,0 +1,16 @@
+kava-proved 1
+judged	true
+traps	1
+trap	0	9	36	Stepped(Increment, Postfix)	i64
+declared-fields	0
+bindings	3
+binding	0	4	15	Items(string)
+binding	1	8	7	i64
+binding	2	9	14	string
+expressions	3
+expression	0	9	36	Step	i64
+expression	1	16	17	Call	i64
+expression	2	16	18	ArrayLit	Items(string)
+signatures	2
+signature	0	4	1	"main"	Proved(i64)	[("words", Proved(Items(string)))]
+signature	1	5	3	"len"	Unknown	[("r", Unknown)]

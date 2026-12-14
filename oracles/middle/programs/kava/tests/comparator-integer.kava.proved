@@ -1,0 +1,25 @@
+kava-proved 1
+judged	true
+traps	2
+trap	0	6	12	Overflow	i64
+trap	1	12	23	Overflow	i32
+declared-fields	0
+bindings	4
+binding	0	5	21	i64
+binding	1	5	29	i64
+binding	2	9	7	Items(i64)
+binding	3	11	7	Items(i32)
+expressions	9
+expression	0	6	12	Binary	i64
+expression	1	9	20	ArrayLit	Items(i64)
+expression	2	10	9	Call	Items(i64)
+expression	3	10	30	Call	i64
+expression	4	11	21	ArrayLit	Items(i32)
+expression	5	12	10	Call	Items(i32)
+expression	6	12	23	Binary	i32
+expression	7	13	21	Call	string
+expression	8	13	37	Call	string
+signatures	3
+signature	0	5	1	"descending"	Proved(i64)	[("a", Proved(i64)), ("b", Proved(i64))]
+signature	1	10	10	""	Proved(i64)	[("a", Proved(i64)), ("b", Proved(i64))]
+signature	2	12	11	""	Proved(i32)	[("a", Proved(i32)), ("b", Proved(i32))]

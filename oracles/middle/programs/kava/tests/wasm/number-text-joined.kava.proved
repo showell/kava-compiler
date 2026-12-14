@@ -1,0 +1,52 @@
+kava-proved 1
+judged	true
+traps	1
+trap	0	38	11	Kept	number
+declared-fields	0
+bindings	10
+binding	0	8	16	number
+binding	1	12	16	number
+binding	2	16	5	number
+binding	3	17	5	number
+binding	4	18	5	number
+binding	5	23	7	string
+binding	6	30	5	string
+binding	7	35	5	number
+binding	8	36	10	number
+binding	9	37	9	string
+expressions	32
+expression	0	13	14	Binary	string
+expression	1	13	18	Binary	string
+expression	2	17	17	Unary	number
+expression	3	21	17	Binary	string
+expression	4	21	21	Binary	string
+expression	5	22	17	Binary	string
+expression	6	22	22	Binary	number
+expression	7	22	27	Binary	string
+expression	8	23	26	Binary	string
+expression	9	24	18	Binary	string
+expression	10	25	15	Binary	string
+expression	11	26	19	Binary	string
+expression	12	26	24	Binary	string
+expression	13	27	26	Call	string
+expression	14	28	21	Call	string
+expression	15	28	32	Call	string
+expression	16	28	41	Binary	number
+expression	17	29	18	Call	string
+expression	18	29	22	Binary	string
+expression	19	29	29	Call	string
+expression	20	29	33	Binary	string
+expression	21	29	40	Call	string
+expression	22	31	1	Binary	string
+expression	23	32	1	Binary	string
+expression	24	33	1	Binary	string
+expression	25	36	27	Binary	boolean
+expression	26	36	34	Step	number
+expression	27	37	31	Binary	number
+expression	28	37	40	Binary	string
+expression	29	38	9	Binary	number
+expression	30	38	19	Call	number
+expression	31	38	21	Member	i64
+signatures	2
+signature	0	8	1	"label"	Proved(string)	[("n", Proved(number))]
+signature	1	12	1	"inner"	Proved(string)	[("k", Proved(number))]

@@ -1,0 +1,21 @@
+kava-proved 1
+judged	true
+traps	1
+trap	0	9	22	Overflow	i64
+declared-fields	0
+bindings	1
+binding	0	6	5	string
+expressions	12
+expression	0	3	20	Member	i64
+expression	1	3	31	Member	i64
+expression	2	4	20	Member	i64
+expression	3	4	45	Member	i64
+expression	4	5	24	Member	i64
+expression	5	5	39	Member	i64
+expression	6	5	58	Binary	string
+expression	7	5	65	Member	i64
+expression	8	7	5	Unary	boolean
+expression	9	8	7	Binary	string
+expression	10	9	14	Member	i64
+expression	11	9	22	Binary	i64
+signatures	0

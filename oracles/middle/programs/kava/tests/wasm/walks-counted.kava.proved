@@ -1,0 +1,83 @@
+kava-proved 1
+judged	true
+traps	8
+trap	0	14	15	Remainder	i64
+trap	1	14	11	Overflow	i64
+trap	2	19	36	Overflow	i64
+trap	3	26	21	Overflow	i64
+trap	4	32	38	Overflow	i64
+trap	5	33	17	Overflow	i64
+trap	6	40	33	Overflow	i64
+trap	7	42	33	Stepped(Increment, Postfix)	i64
+declared-fields	0
+bindings	24
+binding	0	6	16	i64
+binding	1	7	9	Items(i64)
+binding	2	8	9	Items(number)
+binding	3	9	9	Items(boolean)
+binding	4	10	9	Items(string)
+binding	5	11	7	i64
+binding	6	12	14	i64
+binding	7	16	7	number
+binding	8	17	14	number
+binding	9	18	7	i64
+binding	10	19	14	boolean
+binding	11	20	7	string
+binding	12	21	14	string
+binding	13	22	7	i64
+binding	14	23	14	i64
+binding	15	24	16	i64
+binding	16	29	9	Items(i64)
+binding	17	30	7	i64
+binding	18	31	14	i64
+binding	19	38	9	Items(i64)
+binding	20	39	7	i64
+binding	21	40	14	i64
+binding	22	41	7	number
+binding	23	42	12	i64
+expressions	41
+expression	0	7	21	ArrayLit	Items(i64)
+expression	1	7	25	Unary	i64
+expression	2	8	24	ArrayLit	Items(number)
+expression	3	8	30	Unary	number
+expression	4	9	25	ArrayLit	Items(boolean)
+expression	5	10	24	ArrayLit	Items(string)
+expression	6	13	11	Binary	boolean
+expression	7	14	11	Binary	i64
+expression	8	14	15	Binary	i64
+expression	9	17	29	Binary	number
+expression	10	19	36	Binary	i64
+expression	11	21	29	Binary	string
+expression	12	21	33	Binary	string
+expression	13	25	13	Binary	boolean
+expression	14	26	21	Binary	i64
+expression	15	29	23	ArrayLit	Items(i64)
+expression	16	32	13	Member	i64
+expression	17	32	21	Binary	boolean
+expression	18	32	35	Call	i64
+expression	19	32	38	Binary	i64
+expression	20	33	17	Binary	i64
+expression	21	35	12	Binary	string
+expression	22	35	18	Binary	string
+expression	23	35	22	Binary	string
+expression	24	35	28	Binary	string
+expression	25	35	32	Binary	string
+expression	26	35	38	Binary	string
+expression	27	35	42	Binary	string
+expression	28	35	48	Binary	string
+expression	29	35	56	Binary	string
+expression	30	35	62	Binary	string
+expression	31	35	69	Binary	string
+expression	32	35	75	Binary	string
+expression	33	35	81	Member	i64
+expression	34	38	21	ArrayLit	Items(i64)
+expression	35	40	33	Binary	i64
+expression	36	42	26	Binary	boolean
+expression	37	42	33	Step	i64
+expression	38	42	50	Binary	number
+expression	39	46	20	Call	string
+expression	40	47	20	Call	number
+signatures	3
+signature	0	6	1	"walks"	Proved(string)	[("n", Proved(i64))]
+signature	1	37	1	"after"	Proved(number)	[]
+signature	2	45	1	"main"	Unknown	[]

@@ -1,0 +1,60 @@
+kava-proved 1
+judged	true
+traps	4
+trap	0	13	31	Compound("+=")	i32
+trap	1	18	59	Overflow	i64
+trap	2	22	3	Compound("+=")	i64
+trap	3	33	1	Stored	-
+declared-fields	0
+bindings	15
+binding	0	5	16	Items(number)
+binding	1	6	7	number
+binding	2	7	14	number
+binding	3	11	16	i32
+binding	4	12	9	Items(i32)
+binding	5	13	12	i32
+binding	6	17	19	Record([("owner", string), ("balance", i64)])
+binding	7	17	61	i64
+binding	8	21	18	Record([("owner", string), ("balance", i64)])
+binding	9	21	60	i64
+binding	10	25	16	Items(Record([("first", string), ("last", string)]))
+binding	11	26	9	Items(string)
+binding	12	27	14	Record([("first", string), ("last", string)])
+binding	13	31	7	Items(number)
+binding	14	36	7	Record([("owner", string), ("balance", i64)])
+expressions	29
+expression	0	7	23	Binary	number
+expression	1	12	22	ArrayLit	Items(i32)
+expression	2	13	26	Binary	boolean
+expression	3	13	31	Binary	i32
+expression	4	13	47	Call	i64
+expression	5	18	26	Member	string
+expression	6	18	50	Member	i64
+expression	7	18	59	Binary	i64
+expression	8	22	3	Binary	i64
+expression	9	22	3	Member	i64
+expression	10	26	25	ArrayLit	Items(string)
+expression	11	27	37	Call	i64
+expression	12	27	41	Member	string
+expression	13	27	48	Binary	string
+expression	14	27	54	Binary	string
+expression	15	27	59	Member	string
+expression	16	31	22	ArrayLit	Items(number)
+expression	17	32	8	Call	i64
+expression	18	34	18	Call	number
+expression	19	34	26	Member	i64
+expression	20	34	46	Call	boolean
+expression	21	34	61	Call	i64
+expression	22	34	73	Call	string
+expression	23	35	18	Call	Items(i32)
+expression	24	37	21	Call	Record([("owner", string), ("balance", i64)])
+expression	25	39	20	Member	i64
+expression	26	40	18	Call	Items(string)
+expression	27	40	19	ArrayLit	Items(Record([("first", string), ("last", string)]))
+expression	28	42	20	Member	i64
+signatures	5
+signature	0	5	1	"total"	Proved(number)	[("xs", Proved(Items(number)))]
+signature	1	11	1	"evens"	Proved(Items(i32))	[("n", Proved(i32))]
+signature	2	17	1	"withdraw"	Proved(Record([("owner", string), ("balance", i64)]))	[("account", Proved(Record([("owner", string), ("balance", i64)]))), ("amount", Proved(i64))]
+signature	3	21	1	"deposit"	Unknown	[("account", Proved(Record([("owner", string), ("balance", i64)]))), ("amount", Proved(i64))]
+signature	4	25	1	"names"	Proved(Items(string))	[("people", Proved(Items(Record([("first", string), ("last", string)]))))]

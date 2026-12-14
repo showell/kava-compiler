@@ -1,0 +1,15 @@
+kava-proved 1
+judged	true
+traps	2
+trap	0	4	8	Stored	-
+trap	1	4	22	Stored	-
+declared-fields	0
+bindings	2
+binding	0	2	12	boolean
+binding	1	3	9	Items(i64)
+expressions	3
+expression	0	3	21	ArrayLit	Items(i64)
+expression	1	5	12	Member	i64
+expression	2	7	14	Call	i64
+signatures	1
+signature	0	2	1	"g"	Proved(i64)	[("c", Proved(boolean))]

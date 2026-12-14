@@ -1,0 +1,23 @@
+kava-proved 1
+judged	true
+traps	3
+trap	0	20	9	Overflow	i32
+trap	1	20	5	Overflow	i32
+trap	2	20	13	Overflow	i32
+declared-fields	0
+bindings	4
+binding	0	17	16	i32
+binding	1	17	24	i32
+binding	2	25	16	string
+binding	3	25	30	i32
+expressions	7
+expression	0	20	5	Binary	i32
+expression	1	20	9	Binary	i32
+expression	2	20	13	Binary	i32
+expression	3	28	5	Binary	string
+expression	4	28	11	Binary	string
+expression	5	33	18	Call	i32
+expression	6	33	31	Call	string
+signatures	2
+signature	0	17	1	"score"	Proved(i32)	[("a", Proved(i32)), ("b", Proved(i32))]
+signature	1	25	1	"label"	Proved(string)	[("word", Proved(string)), ("count", Proved(i32))]

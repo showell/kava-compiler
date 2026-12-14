@@ -1,0 +1,70 @@
+kava-proved 1
+judged	true
+traps	9
+trap	0	36	24	Missing	-
+trap	1	36	49	Missing	-
+trap	2	36	54	Indexed	-
+trap	3	37	12	Missing	-
+trap	4	38	24	Missing	-
+trap	5	39	27	Missing	-
+trap	6	44	55	Overflow	i64
+trap	7	44	35	Compound("+=")	i64
+trap	8	64	24	Indexed	-
+declared-fields	0
+bindings	15
+binding	0	31	11	Keyed(string, Items(number))
+binding	1	32	9	Items(number)
+binding	2	33	9	Items(number)
+binding	3	39	7	Items(number)
+binding	4	41	9	Items(number)
+binding	5	43	5	i64
+binding	6	44	13	string
+binding	7	44	18	Items(number)
+binding	8	61	11	Record([("x", number), ("y", number)])
+binding	9	62	7	number
+binding	10	63	11	Items(number)
+binding	11	64	7	number
+binding	12	65	5	number
+binding	13	66	12	number
+binding	14	69	9	string
+expressions	28
+expression	0	17	20	Binary	boolean
+expression	1	32	23	ArrayLit	Items(number)
+expression	2	33	23	ArrayLit	Items(number)
+expression	3	34	12	Call	Keyed(string, Items(number))
+expression	4	35	12	Call	Keyed(string, Items(number))
+expression	5	36	24	Call	Items(number)
+expression	6	36	29	Member	i64
+expression	7	36	49	Call	Items(number)
+expression	8	36	54	Index	number
+expression	9	36	70	Call	boolean
+expression	10	37	12	Call	Items(number)
+expression	11	37	22	Call	i64
+expression	12	38	24	Call	Items(number)
+expression	13	38	34	Call	string
+expression	14	39	27	Call	Items(number)
+expression	15	40	23	Call	string
+expression	16	40	41	Call	boolean
+expression	17	40	55	Member	i64
+expression	18	41	23	ArrayLit	Items(number)
+expression	19	42	12	Call	Keyed(string, Items(number))
+expression	20	44	35	Binary	i64
+expression	21	44	47	Member	i64
+expression	22	44	55	Binary	i64
+expression	23	44	60	Member	i64
+expression	24	62	17	Member	number
+expression	25	63	30	ArrayLit	Items(number)
+expression	26	64	24	Index	number
+expression	27	66	25	Binary	number
+signatures	11
+signature	0	6	1	"attempt"	Unknown	[("what", Unknown), ("run", Unknown)]
+signature	1	14	1	"longest"	Unknown	[("rows", Unknown)]
+signature	2	22	1	"drain"	Unknown	[("queue", Unknown)]
+signature	3	27	1	"peek"	Unknown	[("m", Unknown)]
+signature	4	59	32	""	Unknown	[]
+signature	5	73	33	""	Unknown	[]
+signature	6	74	32	""	Unknown	[]
+signature	7	75	32	""	Unknown	[]
+signature	8	78	1	"lengths_joined"	Unknown	[("rows", Unknown)]
+signature	9	79	19	""	Unknown	[("row", Unknown)]
+signature	10	82	1	"first_joined"	Unknown	[("rows", Unknown)]

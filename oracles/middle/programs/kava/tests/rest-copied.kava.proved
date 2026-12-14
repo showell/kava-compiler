@@ -1,0 +1,33 @@
+kava-proved 1
+judged	true
+traps	3
+trap	0	10	25	Compound("+=")	i64
+trap	1	11	12	Overflow	i64
+trap	2	16	32	Compound("+=")	i64
+declared-fields	0
+bindings	7
+binding	0	6	15	Items(i64)
+binding	1	7	20	Items(i64)
+binding	2	9	7	i64
+binding	3	10	14	i64
+binding	4	14	17	Items(Items(i64))
+binding	5	15	7	i64
+binding	6	16	18	Items(i64)
+expressions	14
+expression	0	7	20	Rest	Items(i64)
+expression	1	8	12	Call	i64
+expression	2	10	25	Binary	i64
+expression	3	11	12	Binary	i64
+expression	4	11	16	Member	i64
+expression	5	16	18	Rest	Items(i64)
+expression	6	16	32	Binary	i64
+expression	7	16	40	Member	i64
+expression	8	20	17	Call	i64
+expression	9	20	18	ArrayLit	Items(i64)
+expression	10	20	36	Call	i64
+expression	11	20	37	ArrayLit	Items(Items(i64))
+expression	12	20	38	ArrayLit	Items(i64)
+expression	13	20	46	ArrayLit	Items(i64)
+signatures	2
+signature	0	6	1	"tail"	Proved(i64)	[("xs", Proved(Items(i64)))]
+signature	1	14	1	"widths"	Proved(i64)	[("grid", Proved(Items(Items(i64))))]

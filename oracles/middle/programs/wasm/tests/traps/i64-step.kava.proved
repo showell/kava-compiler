@@ -1,0 +1,14 @@
+kava-proved 1
+judged	true
+traps	2
+trap	0	5	29	Stepped(Increment, Postfix)	i64
+trap	1	6	3	Stepped(Increment, Postfix)	i64
+declared-fields	0
+bindings	2
+binding	0	4	5	i64
+binding	1	5	10	i64
+expressions	3
+expression	0	5	24	Binary	boolean
+expression	1	5	29	Step	i64
+expression	2	6	3	Step	i64
+signatures	0

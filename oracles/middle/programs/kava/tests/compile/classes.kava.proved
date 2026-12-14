@@ -1,0 +1,13 @@
+kava-proved 1
+judged	true
+traps	1
+trap	0	29	42	Overflow	i64
+declared-fields	1
+declared-field	0	28	3
+bindings	0
+expressions	2
+expression	0	29	35	Member	i64
+expression	1	29	42	Binary	i64
+signatures	2
+signature	0	27	1	""	Unknown	[("this", Proved(Instance("Box_K")))]
+signature	1	29	3	"bump"	Unknown	[("this", Proved(Instance("Box_K")))]

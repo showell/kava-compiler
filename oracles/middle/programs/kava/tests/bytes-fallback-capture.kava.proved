@@ -1,0 +1,16 @@
+kava-proved 1
+judged	true
+traps	1
+trap	0	6	29	Indexed	-
+declared-fields	0
+bindings	1
+binding	0	5	12	Items(boolean)
+expressions	4
+expression	0	6	29	Index	boolean
+expression	1	7	11	Call	boolean
+expression	2	10	16	Call	boolean
+expression	3	10	17	ArrayLit	Items(boolean)
+signatures	3
+signature	0	5	1	"f"	Proved(boolean)	[("a", Proved(Items(boolean)))]
+signature	1	6	13	"g"	Proved(boolean)	[]
+signature	2	9	1	"main"	Unknown	[]

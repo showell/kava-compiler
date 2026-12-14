@@ -1,0 +1,16 @@
+kava-proved 1
+judged	true
+traps	1
+trap	0	5	32	Stepped(Increment, Postfix)	i32
+declared-fields	0
+bindings	2
+binding	0	4	5	string
+binding	1	5	10	i32
+expressions	6
+expression	0	5	24	Binary	boolean
+expression	1	5	32	Step	i32
+expression	2	6	3	Binary	string
+expression	3	8	16	Member	i64
+expression	4	8	29	Binary	boolean
+expression	5	8	37	Binary	string
+signatures	0

@@ -1,0 +1,115 @@
+kava-proved 1
+judged	true
+traps	17
+trap	0	12	28	Overflow	i64
+trap	1	13	28	Remainder	i64
+trap	2	19	47	Divided	i64
+trap	3	19	72	Remainder	i64
+trap	4	24	12	Overflow	i32
+trap	5	24	16	Overflow	i32
+trap	6	29	31	Stepped(Increment, Postfix)	i32
+trap	7	29	61	Overflow	i32
+trap	8	34	12	Overflow	i64
+trap	9	39	31	Stepped(Increment, Postfix)	i64
+trap	10	39	52	Overflow	i64
+trap	11	39	64	Negated	i64
+trap	12	39	69	Overflow	i64
+trap	13	39	57	Overflow	i64
+trap	14	50	31	Stepped(Increment, Postfix)	i64
+trap	15	60	31	Stepped(Increment, Postfix)	i64
+trap	16	60	51	Kept	number
+declared-fields	0
+bindings	26
+binding	0	9	15	i64
+binding	1	9	25	i64
+binding	2	17	17	Items(i64)
+binding	3	17	32	i64
+binding	4	17	46	i64
+binding	5	18	7	i64
+binding	6	19	14	i64
+binding	7	23	17	i32
+binding	8	23	25	i32
+binding	9	27	19	i32
+binding	10	28	7	i32
+binding	11	29	12	i32
+binding	12	33	15	i64
+binding	13	37	16	i64
+binding	14	37	24	i64
+binding	15	38	7	i64
+binding	16	39	12	i64
+binding	17	44	15	number
+binding	18	48	17	i64
+binding	19	49	7	number
+binding	20	50	12	i64
+binding	21	54	17	number
+binding	22	58	17	i64
+binding	23	59	7	number
+binding	24	60	12	i64
+binding	25	64	7	Items(i64)
+expressions	55
+expression	0	10	11	Binary	boolean
+expression	1	11	10	Binary	boolean
+expression	2	11	23	Binary	boolean
+expression	3	12	10	Binary	boolean
+expression	4	12	28	Binary	i64
+expression	5	13	10	Binary	boolean
+expression	6	13	28	Binary	i64
+expression	7	19	41	Call	i64
+expression	8	19	55	Call	i64
+expression	9	19	72	Binary	i64
+expression	10	24	12	Binary	i32
+expression	11	24	16	Binary	i32
+expression	12	29	26	Binary	boolean
+expression	13	29	31	Step	i32
+expression	14	29	50	Call	i32
+expression	15	29	61	Binary	i32
+expression	16	29	69	Call	i32
+expression	17	34	12	Binary	i64
+expression	18	39	26	Binary	boolean
+expression	19	39	31	Step	i64
+expression	20	39	47	Call	i64
+expression	21	39	52	Binary	i64
+expression	22	39	57	Binary	i64
+expression	23	39	63	Call	i64
+expression	24	39	64	Unary	i64
+expression	25	39	69	Binary	i64
+expression	26	45	12	Binary	number
+expression	27	50	26	Binary	boolean
+expression	28	50	31	Step	i64
+expression	29	50	48	Call	number
+expression	30	50	56	Binary	number
+expression	31	55	12	Binary	number
+expression	32	60	26	Binary	boolean
+expression	33	60	31	Step	i64
+expression	34	60	50	Call	number
+expression	35	60	59	Call	number
+expression	36	60	64	Binary	number
+expression	37	64	23	ArrayLit	Items(i64)
+expression	38	65	19	Call	i64
+expression	39	65	44	Call	i64
+expression	40	65	69	Call	i64
+expression	41	65	94	Call	i64
+expression	42	65	95	ArrayLit	Items(i64)
+expression	43	65	102	Unary	i64
+expression	44	66	21	Call	i32
+expression	45	66	34	Call	i32
+expression	46	66	47	Call	i32
+expression	47	67	18	Call	i64
+expression	48	67	46	Call	i64
+expression	49	67	74	Call	i64
+expression	50	67	78	Unary	i64
+expression	51	68	19	Call	number
+expression	52	68	30	Call	number
+expression	53	68	41	Call	number
+expression	54	68	52	Call	number
+signatures	10
+signature	0	9	1	"step"	Proved(i64)	[("run", Proved(i64)), ("op", Proved(i64))]
+signature	1	17	1	"walked"	Proved(i64)	[("places", Proved(Items(i64))), ("program", Proved(i64)), ("start", Proved(i64))]
+signature	2	23	1	"narrow"	Proved(i32)	[("x", Proved(i32)), ("y", Proved(i32))]
+signature	3	27	1	"narrowed"	Proved(i32)	[("n", Proved(i32))]
+signature	4	33	1	"edge"	Proved(i64)	[("x", Proved(i64))]
+signature	5	37	1	"edges"	Proved(i64)	[("n", Proved(i64)), ("top", Proved(i64))]
+signature	6	44	1	"half"	Proved(number)	[("x", Proved(number))]
+signature	7	48	1	"halves"	Proved(number)	[("n", Proved(i64))]
+signature	8	54	1	"scaled"	Proved(number)	[("x", Proved(number))]
+signature	9	58	1	"wholes"	Proved(number)	[("n", Proved(i64))]

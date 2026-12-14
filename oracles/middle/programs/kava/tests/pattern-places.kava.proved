@@ -1,0 +1,30 @@
+kava-proved 1
+judged	true
+traps	5
+trap	0	7	3	Stored	-
+trap	1	11	20	Indexed	-
+trap	2	12	13	Indexed	-
+trap	3	12	3	Stored	-
+trap	4	13	3	Stored	-
+declared-fields	0
+bindings	4
+binding	0	5	9	Items(i64)
+binding	1	9	9	Items(i64)
+binding	2	11	9	i64
+binding	3	16	9	Record([("a", i64)])
+expressions	13
+expression	0	5	21	ArrayLit	Items(i64)
+expression	1	9	29	Call	Items(i64)
+expression	2	11	20	Index	i64
+expression	3	12	13	Index	i64
+expression	4	18	17	Call	string
+expression	5	18	23	Binary	string
+expression	6	18	29	Binary	string
+expression	7	18	38	Call	string
+expression	8	18	44	Binary	string
+expression	9	18	50	Binary	string
+expression	10	18	58	Call	string
+expression	11	18	60	Member	i64
+expression	12	20	18	Call	string
+signatures	1
+signature	0	4	1	"fixed"	Proved(string)	[]

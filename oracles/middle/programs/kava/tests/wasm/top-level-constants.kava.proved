@@ -1,0 +1,51 @@
+kava-proved 1
+judged	true
+traps	6
+trap	0	6	26	Overflow	i32
+trap	1	12	12	Overflow	i32
+trap	2	12	20	Overflow	i32
+trap	3	16	16	Overflow	i32
+trap	4	21	45	Overflow	i32
+trap	5	40	42	Indexed	-
+declared-fields	0
+bindings	10
+binding	0	5	7	i32
+binding	1	6	7	i32
+binding	2	7	7	string
+binding	3	8	7	Items(i32)
+binding	4	9	5	i32
+binding	5	11	17	i32
+binding	6	15	19	i32
+binding	7	20	7	i32
+binding	8	21	14	i32
+binding	9	30	16	i32
+expressions	22
+expression	0	6	26	Binary	i32
+expression	1	8	23	ArrayLit	Items(i32)
+expression	2	12	12	Binary	i32
+expression	3	12	20	Binary	i32
+expression	4	16	16	Binary	i32
+expression	5	21	45	Binary	i32
+expression	6	26	14	Call	i64
+expression	7	27	16	Member	i64
+expression	8	31	9	Binary	boolean
+expression	9	31	31	Call	i32
+expression	10	36	20	Binary	string
+expression	11	36	30	Binary	string
+expression	12	36	36	Member	i64
+expression	13	36	44	Binary	string
+expression	14	39	19	Call	i32
+expression	15	39	32	Call	i32
+expression	16	39	48	Call	i32
+expression	17	39	57	Call	i32
+expression	18	39	67	Call	i32
+expression	19	40	18	Call	i64
+expression	20	40	32	Call	i32
+expression	21	40	42	Index	i32
+signatures	6
+signature	0	11	1	"scaled"	Proved(i32)	[("x", Proved(i32))]
+signature	1	15	1	"shadowed"	Proved(i32)	[("LIMIT", Proved(i32))]
+signature	2	19	1	"sum_places"	Proved(i32)	[]
+signature	3	25	1	"grown"	Proved(i64)	[]
+signature	4	30	1	"outer"	Proved(i32)	[("n", Proved(i32))]
+signature	5	35	1	"named"	Unknown	[]

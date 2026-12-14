@@ -1,0 +1,44 @@
+kava-proved 1
+judged	true
+traps	7
+trap	0	7	12	Overflow	i32
+trap	1	14	31	Stepped(Increment, Postfix)	i32
+trap	2	14	48	Kept	number
+trap	3	14	69	Kept	number
+trap	4	19	31	Stepped(Increment, Postfix)	i32
+trap	5	20	18	Overflow	i32
+trap	6	20	29	Overflow	i32
+declared-fields	0
+bindings	10
+binding	0	6	14	i32
+binding	1	6	22	i32
+binding	2	9	15	number
+binding	3	9	26	number
+binding	4	12	18	i32
+binding	5	13	7	number
+binding	6	14	12	i32
+binding	7	17	13	i32
+binding	8	18	7	i32
+binding	9	19	12	i32
+expressions	16
+expression	0	7	12	Binary	i32
+expression	1	10	12	Binary	number
+expression	2	14	26	Binary	boolean
+expression	3	14	31	Step	i32
+expression	4	14	47	Call	number
+expression	5	14	56	Call	number
+expression	6	14	60	Binary	number
+expression	7	14	77	Call	number
+expression	8	14	81	Binary	number
+expression	9	19	26	Binary	boolean
+expression	10	19	31	Step	i32
+expression	11	20	15	Call	i32
+expression	12	20	18	Binary	i32
+expression	13	20	29	Binary	i32
+expression	14	25	20	Call	number
+expression	15	26	15	Call	i32
+signatures	4
+signature	0	6	1	"mul"	Proved(i32)	[("x", Proved(i32)), ("y", Proved(i32))]
+signature	1	9	1	"wide"	Proved(number)	[("x", Proved(number)), ("y", Proved(number))]
+signature	2	12	1	"widened"	Proved(number)	[("n", Proved(i32))]
+signature	3	17	1	"go"	Proved(i32)	[("n", Proved(i32))]

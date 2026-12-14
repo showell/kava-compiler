@@ -1,0 +1,2 @@
+kava-proved 1
+refused	typing	3	5	type: this literal is spelled with a decimal point or an exponent, and an i64 takes an integer literal: write `2`

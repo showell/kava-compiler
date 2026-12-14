@@ -1,0 +1,13 @@
+kava-proved 1
+judged	true
+traps	1
+trap	0	5	5	Stored	-
+declared-fields	0
+bindings	1
+binding	0	1	7	Items(i64)
+expressions	2
+expression	0	1	19	ArrayLit	Items(i64)
+expression	1	9	15	Member	i64
+signatures	2
+signature	0	3	1	"u"	Unknown	[]
+signature	1	4	16	""	Unknown	[("v", Unknown), ("i", Unknown), ("arr", Unknown)]

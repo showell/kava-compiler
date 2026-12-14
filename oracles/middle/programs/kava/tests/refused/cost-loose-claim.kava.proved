@@ -1,0 +1,19 @@
+kava-proved 1
+judged	true
+traps	0
+declared-fields	0
+bindings	4
+binding	0	5	17	Items(string)
+binding	1	6	9	Members(string)
+binding	2	7	9	Items(string)
+binding	3	8	14	string
+expressions	7
+expression	0	7	25	ArrayLit	Items(string)
+expression	1	9	9	Unary	boolean
+expression	2	9	18	Call	boolean
+expression	3	9	33	Call	Members(string)
+expression	4	9	46	Call	i64
+expression	5	21	19	Call	Items(string)
+expression	6	21	20	ArrayLit	Items(string)
+signatures	1
+signature	0	5	1	"dedupe"	Proved(Items(string))	[("xs", Proved(Items(string)))]

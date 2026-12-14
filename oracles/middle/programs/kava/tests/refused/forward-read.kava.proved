@@ -1,0 +1,2 @@
+kava-proved 1
+refused	typing	6	22	type: `limit` is declared at line 7; JavaScript throws if it's read before then: move the declaration up

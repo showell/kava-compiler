@@ -1,0 +1,18 @@
+kava-proved 1
+judged	true
+traps	1
+trap	0	6	23	Stepped(Increment, Postfix)	i64
+declared-fields	0
+bindings	6
+binding	0	2	15	Items(i64)
+binding	1	2	26	i64
+binding	2	2	34	Record([("length", i64)])
+binding	3	3	9	Record([("length", i64)])
+binding	4	5	7	i64
+binding	5	6	14	i64
+expressions	3
+expression	0	6	23	Step	i64
+expression	1	13	17	Call	i64
+expression	2	13	18	ArrayLit	Items(i64)
+signatures	1
+signature	0	2	1	"main"	Proved(i64)	[("xs", Proved(Items(i64))), ("k", Proved(i64)), ("rs", Proved(Record([("length", i64)])))]

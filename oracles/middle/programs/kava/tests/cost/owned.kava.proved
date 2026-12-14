@@ -1,0 +1,27 @@
+kava-proved 1
+judged	true
+traps	2
+trap	0	7	31	Stepped(Increment, Postfix)	i64
+trap	1	17	31	Stepped(Increment, Postfix)	i64
+declared-fields	0
+bindings	6
+binding	0	5	16	i64
+binding	1	6	11	string
+binding	2	7	12	i64
+binding	3	15	17	i64
+binding	4	16	7	string
+binding	5	17	12	i64
+expressions	10
+expression	0	7	26	Binary	boolean
+expression	1	7	31	Step	i64
+expression	2	7	42	Binary	string
+expression	3	8	11	Member	i64
+expression	4	17	26	Binary	boolean
+expression	5	17	31	Step	i64
+expression	6	17	42	Binary	string
+expression	7	18	11	Member	i64
+expression	8	25	18	Call	i64
+expression	9	25	29	Call	i64
+signatures	2
+signature	0	5	1	"owned"	Proved(i64)	[("n", Proved(i64))]
+signature	1	15	1	"copied"	Proved(i64)	[("n", Proved(i64))]

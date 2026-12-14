@@ -1,0 +1,18 @@
+kava-proved 1
+judged	true
+traps	2
+trap	0	4	20	Indexed	-
+trap	1	4	24	Overflow	i64
+declared-fields	0
+bindings	2
+binding	0	2	9	Items(i64)
+binding	1	4	9	i64
+expressions	6
+expression	0	2	21	ArrayLit	Items(i64)
+expression	1	3	10	Call	Items(i64)
+expression	2	4	20	Index	i64
+expression	3	4	24	Binary	i64
+expression	4	4	28	Member	i64
+expression	5	7	14	Call	i64
+signatures	1
+signature	0	1	1	"g"	Proved(i64)	[]

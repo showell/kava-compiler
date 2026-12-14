@@ -1,0 +1,2 @@
+kava-proved 1
+refused	typing	3	6	type: `"one"` is string, and the Map<string, number[]>'s value is number[]: type the Map<string, number[]>'s value as `string`

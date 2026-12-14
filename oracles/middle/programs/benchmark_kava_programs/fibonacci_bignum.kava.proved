@@ -1,0 +1,165 @@
+kava-proved 1
+judged	true
+traps	31
+trap	0	54	21	Indexed	-
+trap	1	54	28	Indexed	-
+trap	2	54	25	Overflow	i64
+trap	3	54	32	Overflow	i64
+trap	4	56	22	Overflow	i64
+trap	5	56	14	Overflow	i64
+trap	6	56	5	Stored	-
+trap	7	57	11	Overflow	i64
+trap	8	60	21	Indexed	-
+trap	9	60	25	Overflow	i64
+trap	10	62	22	Overflow	i64
+trap	11	62	14	Overflow	i64
+trap	12	63	11	Overflow	i64
+trap	13	78	52	Overflow	i64
+trap	14	78	38	Indexed	-
+trap	15	79	29	Overflow	i64
+trap	16	81	27	Indexed	-
+trap	17	82	11	Overflow	i64
+trap	18	88	24	Overflow	i64
+trap	19	88	29	Overflow	i64
+trap	20	88	60	Overflow	i64
+trap	21	88	46	Indexed	-
+trap	22	88	33	Overflow	i64
+trap	23	96	12	Overflow	i64
+trap	24	99	11	Overflow	i64
+trap	25	111	67	Indexed	-
+trap	26	111	42	Converted(i32)	i32
+trap	27	127	23	Overflow	i64
+trap	28	129	12	Remainder	i64
+trap	29	137	58	Overflow	i64
+trap	30	139	101	Overflow	i64
+declared-fields	0
+bindings	30
+binding	0	41	7	i32
+binding	1	42	7	i64
+binding	2	48	18	Items(i64)
+binding	3	48	28	Items(i64)
+binding	4	49	9	i64
+binding	5	50	9	i64
+binding	6	51	7	i64
+binding	7	52	7	i64
+binding	8	54	11	i64
+binding	9	60	11	i64
+binding	10	69	16	i64
+binding	11	70	7	string
+binding	12	77	19	Items(i64)
+binding	13	78	9	Items(string)
+binding	14	79	7	i64
+binding	15	87	21	Items(i64)
+binding	16	94	16	Items(i64)
+binding	17	94	27	Items(i64)
+binding	18	94	38	i64
+binding	19	95	7	i64
+binding	20	106	7	string
+binding	21	111	7	i64
+binding	22	117	15	i64
+binding	23	118	7	Items(i64)
+binding	24	119	7	Items(i64)
+binding	25	121	7	Items(i64)
+binding	26	124	9	string
+binding	27	126	9	string
+binding	28	127	9	i64
+binding	29	135	9	string
+expressions	91
+expression	0	49	25	Member	i64
+expression	1	50	25	Member	i64
+expression	2	53	12	Binary	boolean
+expression	3	54	21	Index	i64
+expression	4	54	25	Binary	i64
+expression	5	54	28	Index	i64
+expression	6	54	32	Binary	i64
+expression	7	55	15	Binary	boolean
+expression	8	56	14	Binary	i64
+expression	9	56	22	Binary	i64
+expression	10	57	11	Binary	i64
+expression	11	59	12	Binary	boolean
+expression	12	60	21	Index	i64
+expression	13	60	25	Binary	i64
+expression	14	61	15	Binary	boolean
+expression	15	62	11	Call	i64
+expression	16	62	14	Binary	i64
+expression	17	62	22	Binary	i64
+expression	18	63	11	Binary	i64
+expression	19	65	13	Binary	boolean
+expression	20	65	24	Call	i64
+expression	21	70	22	Binary	string
+expression	22	71	11	Member	i64
+expression	23	71	19	Binary	boolean
+expression	24	71	32	Binary	string
+expression	25	78	27	ArrayLit	Items(string)
+expression	26	78	31	Binary	string
+expression	27	78	38	Index	i64
+expression	28	78	44	Member	i64
+expression	29	78	52	Binary	i64
+expression	30	79	21	Member	i64
+expression	31	79	29	Binary	i64
+expression	32	80	12	Binary	boolean
+expression	33	81	15	Call	i64
+expression	34	81	21	Call	string
+expression	35	81	27	Index	i64
+expression	36	82	11	Binary	i64
+expression	37	84	20	Call	string
+expression	38	88	16	Member	i64
+expression	39	88	24	Binary	i64
+expression	40	88	29	Binary	i64
+expression	41	88	33	Binary	i64
+expression	42	88	39	Binary	string
+expression	43	88	46	Index	i64
+expression	44	88	52	Member	i64
+expression	45	88	60	Binary	i64
+expression	46	88	65	Member	i64
+expression	47	96	12	Binary	i64
+expression	48	96	16	Binary	boolean
+expression	49	99	11	Binary	i64
+expression	50	101	9	Binary	boolean
+expression	51	111	23	Member	Items(string)
+expression	52	111	28	Member	i64
+expression	53	111	36	Binary	boolean
+expression	54	111	47	Call	i32
+expression	55	111	54	Call	number
+expression	56	111	62	Member	Items(string)
+expression	57	111	67	Index	string
+expression	58	111	73	Binary	i32
+expression	59	118	19	ArrayLit	Items(i64)
+expression	60	119	19	ArrayLit	Items(i64)
+expression	61	124	32	Call	string
+expression	62	126	33	Call	string
+expression	63	127	23	Binary	i64
+expression	64	129	12	Binary	i64
+expression	65	129	16	Binary	boolean
+expression	66	135	34	Call	string
+expression	67	136	20	Binary	boolean
+expression	68	136	44	Binary	string
+expression	69	136	51	Binary	string
+expression	70	136	84	Binary	string
+expression	71	136	91	Binary	string
+expression	72	136	102	Binary	string
+expression	73	137	31	Binary	string
+expression	74	137	44	Call	string
+expression	75	137	50	Member	i64
+expression	76	137	58	Binary	i64
+expression	77	137	69	Member	i64
+expression	78	138	20	Binary	string
+expression	79	138	24	Binary	string
+expression	80	138	32	Binary	string
+expression	81	138	44	Call	i64
+expression	82	138	49	Binary	string
+expression	83	139	31	Binary	string
+expression	84	139	45	Call	string
+expression	85	139	53	Binary	string
+expression	86	139	72	Binary	string
+expression	87	139	86	Call	string
+expression	88	139	93	Member	i64
+expression	89	139	101	Binary	i64
+expression	90	139	113	Member	i64
+signatures	6
+signature	0	48	1	"addInto"	Unknown	[("a", Proved(Items(i64))), ("b", Proved(Items(i64)))]
+signature	1	69	1	"seven"	Proved(string)	[("limb", Proved(i64))]
+signature	2	77	1	"digitsOf"	Proved(string)	[("limbs", Proved(Items(i64)))]
+signature	3	87	1	"digitCount"	Proved(i64)	[("limbs", Proved(Items(i64)))]
+signature	4	94	1	"steps"	Unknown	[("lo", Proved(Items(i64))), ("hi", Proved(Items(i64))), ("k", Proved(i64))]
+signature	5	117	1	"race"	Unknown	[("n", Proved(i64))]

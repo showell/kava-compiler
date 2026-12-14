@@ -1,0 +1,114 @@
+kava-proved 1
+judged	true
+traps	17
+trap	0	9	12	Overflow	i64
+trap	1	12	12	Overflow	i32
+trap	2	15	12	Overflow	i64
+trap	3	15	17	Overflow	i64
+trap	4	18	10	Negated	i64
+trap	5	21	10	Negated	i32
+trap	6	27	8	Negated	i64
+trap	7	30	14	Negated	i32
+trap	8	33	23	Negated	i64
+trap	9	33	14	Kept	number
+trap	10	37	31	Stepped(Increment, Postfix)	i64
+trap	11	37	41	Negated	i64
+trap	12	37	36	Compound("+=")	i64
+trap	13	43	66	Negated	i64
+trap	14	44	58	Negated	i64
+trap	15	44	64	Negated	i64
+trap	16	49	5	Negated	i64
+declared-fields	0
+bindings	17
+binding	0	8	14	i64
+binding	1	11	16	i32
+binding	2	14	15	i64
+binding	3	14	23	i64
+binding	4	17	14	i64
+binding	5	20	16	i32
+binding	6	26	16	i64
+binding	7	29	18	i32
+binding	8	32	20	i64
+binding	9	35	20	i64
+binding	10	36	7	i64
+binding	11	37	12	i64
+binding	12	40	7	i64
+binding	13	41	7	i64
+binding	14	42	7	i32
+binding	15	47	7	i64
+binding	16	48	5	i64
+expressions	63
+expression	0	9	12	Binary	i64
+expression	1	12	12	Binary	i32
+expression	2	15	12	Binary	i64
+expression	3	15	17	Binary	i64
+expression	4	18	10	Unary	i64
+expression	5	21	10	Unary	i32
+expression	6	27	8	Unary	i64
+expression	7	30	12	Binary	number
+expression	8	30	14	Unary	i32
+expression	9	33	12	Binary	number
+expression	10	33	22	Call	number
+expression	11	33	23	Unary	i64
+expression	12	37	26	Binary	boolean
+expression	13	37	31	Step	i64
+expression	14	37	36	Binary	i64
+expression	15	37	41	Unary	i64
+expression	16	40	18	Unary	i64
+expression	17	42	20	Unary	i32
+expression	18	43	16	Call	i64
+expression	19	43	17	Unary	i64
+expression	20	43	25	Call	i64
+expression	21	43	33	Call	i64
+expression	22	43	43	Call	i64
+expression	23	43	56	Call	i32
+expression	24	43	57	Unary	i32
+expression	25	43	65	Call	i64
+expression	26	43	66	Unary	i64
+expression	27	44	17	Call	i64
+expression	28	44	18	Unary	i64
+expression	29	44	22	Unary	i64
+expression	30	44	31	Call	i64
+expression	31	44	35	Unary	i64
+expression	32	44	44	Call	i64
+expression	33	44	45	Unary	i64
+expression	34	44	57	Call	i64
+expression	35	44	58	Unary	i64
+expression	36	44	60	Unary	i64
+expression	37	44	64	Unary	i64
+expression	38	45	16	Call	i64
+expression	39	45	17	Unary	i64
+expression	40	45	40	Call	i64
+expression	41	45	41	Unary	i64
+expression	42	45	64	Call	i64
+expression	43	46	16	Call	i64
+expression	44	46	26	Call	i32
+expression	45	46	34	Call	i64
+expression	46	46	35	Unary	i64
+expression	47	46	45	Call	i32
+expression	48	46	59	Call	i32
+expression	49	46	60	Unary	i32
+expression	50	47	19	Call	i64
+expression	51	49	5	Unary	i64
+expression	52	50	26	Call	number
+expression	53	50	40	Call	number
+expression	54	50	52	Call	number
+expression	55	50	53	Unary	i32
+expression	56	50	67	Call	number
+expression	57	52	7	Unary	i64
+expression	58	54	22	Call	i64
+expression	59	54	36	Call	i64
+expression	60	54	50	Call	i64
+expression	61	55	18	Call	i32
+expression	62	55	19	Unary	i32
+signatures	10
+signature	0	8	1	"inc"	Proved(i64)	[("x", Proved(i64))]
+signature	1	11	1	"inc32"	Proved(i32)	[("x", Proved(i32))]
+signature	2	14	1	"pair"	Proved(i64)	[("a", Proved(i64)), ("b", Proved(i64))]
+signature	3	17	1	"neg"	Proved(i64)	[("x", Proved(i64))]
+signature	4	20	1	"neg32"	Proved(i32)	[("x", Proved(i32))]
+signature	5	23	1	"show"	Unknown	[("v", Unknown)]
+signature	6	26	1	"shown"	Unknown	[("x", Proved(i64))]
+signature	7	29	1	"inverse"	Proved(number)	[("x", Proved(i32))]
+signature	8	32	1	"inverse64"	Proved(number)	[("x", Proved(i64))]
+signature	9	35	1	"negatives"	Proved(i64)	[("n", Proved(i64))]

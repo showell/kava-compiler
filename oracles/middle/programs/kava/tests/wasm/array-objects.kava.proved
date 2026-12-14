@@ -1,0 +1,114 @@
+kava-proved 1
+judged	true
+traps	7
+trap	0	31	5	Stepped(Increment, Postfix)	i64
+trap	1	37	30	Stepped(Increment, Postfix)	i32
+trap	2	37	49	Kept	number
+trap	3	37	73	Overflow	i32
+trap	4	37	62	Kept	number
+trap	5	39	1	Stored	-
+trap	6	40	1	Stored	-
+declared-fields	0
+bindings	22
+binding	0	7	16	number
+binding	1	7	27	number
+binding	2	11	16	Record([("x", number), ("y", number)])
+binding	3	11	45	number
+binding	4	15	16	Items(Record([("x", number), ("y", number)]))
+binding	5	16	7	number
+binding	6	17	14	Record([("x", number), ("y", number)])
+binding	7	21	18	Items(Record([("x", number), ("y", number)]))
+binding	8	21	50	number
+binding	9	22	9	Items(Record([("x", number), ("y", number)]))
+binding	10	23	14	Record([("x", number), ("y", number)])
+binding	11	27	13	Items(Record([("x", number), ("y", number)]))
+binding	12	27	45	i64
+binding	13	28	7	i64
+binding	14	29	14	Record([("x", number), ("y", number)])
+binding	15	36	7	Items(Record([("x", number), ("y", number)]))
+binding	16	37	10	i32
+binding	17	42	7	Items(Record([("x", number), ("y", number)]))
+binding	18	44	7	Items(Record([("x", number), ("y", number)]))
+binding	19	47	7	Record([("name", string), ("points", Items(Record([("x", number), ("y", number)]))), ("count", i32)])
+binding	20	50	5	number
+binding	21	51	12	Record([("x", number), ("y", number)])
+expressions	73
+expression	0	12	16	Member	number
+expression	1	12	19	Binary	number
+expression	2	12	28	Member	number
+expression	3	12	31	Binary	number
+expression	4	17	29	Binary	number
+expression	5	17	32	Member	number
+expression	6	17	35	Binary	number
+expression	7	17	40	Binary	number
+expression	8	17	43	Member	number
+expression	9	22	43	ArrayLit	Items(Record([("x", number), ("y", number)]))
+expression	10	23	31	Call	i64
+expression	11	23	37	Call	Record([("x", number), ("y", number)])
+expression	12	30	11	Binary	boolean
+expression	13	31	5	Step	i64
+expression	14	36	40	ArrayLit	Items(Record([("x", number), ("y", number)]))
+expression	15	37	24	Binary	boolean
+expression	16	37	30	Step	i32
+expression	17	37	42	Call	i64
+expression	18	37	48	Call	Record([("x", number), ("y", number)])
+expression	19	37	57	Call	number
+expression	20	37	70	Call	number
+expression	21	37	73	Binary	i32
+expression	22	38	15	Member	i64
+expression	23	38	26	Call	Record([("x", number), ("y", number)])
+expression	24	38	33	Member	number
+expression	25	38	39	Call	Record([("x", number), ("y", number)])
+expression	26	38	47	Member	number
+expression	27	38	56	Call	number
+expression	28	39	14	Call	Record([("x", number), ("y", number)])
+expression	29	39	15	Unary	number
+expression	30	39	19	Unary	number
+expression	31	40	6	Member	i64
+expression	32	40	22	Call	Record([("x", number), ("y", number)])
+expression	33	41	15	Member	i64
+expression	34	41	26	Call	Record([("x", number), ("y", number)])
+expression	35	41	33	Member	number
+expression	36	41	39	Call	Record([("x", number), ("y", number)])
+expression	37	41	46	Member	number
+expression	38	41	52	Call	Record([("x", number), ("y", number)])
+expression	39	41	60	Member	number
+expression	40	41	69	Call	number
+expression	41	42	47	Call	Items(Record([("x", number), ("y", number)]))
+expression	42	43	15	Member	i64
+expression	43	43	26	Call	Record([("x", number), ("y", number)])
+expression	44	43	34	Member	number
+expression	45	43	40	Call	Record([("x", number), ("y", number)])
+expression	46	43	48	Member	number
+expression	47	43	57	Call	number
+expression	48	44	42	ArrayLit	Items(Record([("x", number), ("y", number)]))
+expression	49	44	48	Call	Record([("x", number), ("y", number)])
+expression	50	44	61	Call	Record([("x", number), ("y", number)])
+expression	51	45	3	Call	Record([("x", number), ("y", number)])
+expression	52	46	15	Call	Record([("x", number), ("y", number)])
+expression	53	46	24	Member	number
+expression	54	46	30	Call	Record([("x", number), ("y", number)])
+expression	55	46	39	Member	number
+expression	56	46	45	Call	Record([("x", number), ("y", number)])
+expression	57	46	55	Binary	boolean
+expression	58	46	61	Call	Record([("x", number), ("y", number)])
+expression	59	46	74	Call	Record([("x", number), ("y", number)])
+expression	60	46	84	Binary	boolean
+expression	61	46	90	Call	Record([("x", number), ("y", number)])
+expression	62	48	6	Member	Items(Record([("x", number), ("y", number)]))
+expression	63	48	18	Call	i64
+expression	64	48	24	Call	Record([("x", number), ("y", number)])
+expression	65	49	18	Member	Items(Record([("x", number), ("y", number)]))
+expression	66	49	25	Member	i64
+expression	67	49	36	Call	Record([("x", number), ("y", number)])
+expression	68	49	42	Member	Items(Record([("x", number), ("y", number)]))
+expression	69	49	53	Member	number
+expression	70	49	61	Member	i64
+expression	71	51	22	Member	Items(Record([("x", number), ("y", number)]))
+expression	72	52	11	Member	number
+signatures	5
+signature	0	7	1	"point"	Proved(Record([("x", number), ("y", number)]))	[("x", Proved(number)), ("y", Proved(number))]
+signature	1	11	1	"moved"	Proved(Record([("x", number), ("y", number)]))	[("p", Proved(Record([("x", number), ("y", number)]))), ("d", Proved(number))]
+signature	2	15	1	"total"	Proved(number)	[("ps", Proved(Items(Record([("x", number), ("y", number)]))))]
+signature	3	21	1	"shifted"	Proved(Items(Record([("x", number), ("y", number)])))	[("ps", Proved(Items(Record([("x", number), ("y", number)])))), ("d", Proved(number))]
+signature	4	27	1	"at"	Proved(Record([("x", number), ("y", number)]))	[("ps", Proved(Items(Record([("x", number), ("y", number)])))), ("k", Proved(i64))]

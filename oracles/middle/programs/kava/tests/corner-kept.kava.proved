@@ -1,0 +1,90 @@
+kava-proved 1
+judged	true
+traps	11
+trap	0	9	20	Overflow	i64
+trap	1	9	24	Overflow	i64
+trap	2	15	20	Overflow	i64
+trap	3	15	24	Overflow	i64
+trap	4	17	31	Overflow	i64
+trap	5	22	9	Overflow	i64
+trap	6	22	13	Overflow	i64
+trap	7	27	20	Overflow	i64
+trap	8	27	24	Overflow	i64
+trap	9	32	20	Overflow	i64
+trap	10	32	24	Overflow	i64
+declared-fields	0
+bindings	27
+binding	0	8	15	Items(boolean)
+binding	1	8	30	i64
+binding	2	8	38	i64
+binding	3	8	46	i64
+binding	4	9	9	i64
+binding	5	13	18	Items(boolean)
+binding	6	13	33	i64
+binding	7	13	41	i64
+binding	8	13	49	i64
+binding	9	14	7	i64
+binding	10	15	9	i64
+binding	11	20	15	Items(boolean)
+binding	12	20	30	i64
+binding	13	20	38	i64
+binding	14	20	46	i64
+binding	15	21	7	i64
+binding	16	26	15	Items(boolean)
+binding	17	26	30	i64
+binding	18	26	38	i64
+binding	19	26	46	i64
+binding	20	27	9	i64
+binding	21	31	15	string
+binding	22	31	26	i64
+binding	23	31	34	i64
+binding	24	31	42	i64
+binding	25	32	9	i64
+binding	26	36	7	Items(boolean)
+expressions	40
+expression	0	9	20	Binary	i64
+expression	1	9	24	Binary	i64
+expression	2	10	9	Binary	boolean
+expression	3	10	13	Member	i64
+expression	4	11	10	Unary	i64
+expression	5	15	20	Binary	i64
+expression	6	15	24	Binary	i64
+expression	7	17	9	Binary	boolean
+expression	8	17	13	Member	i64
+expression	9	17	31	Binary	i64
+expression	10	18	10	Unary	i64
+expression	11	22	9	Binary	i64
+expression	12	22	13	Binary	i64
+expression	13	23	9	Binary	boolean
+expression	14	23	13	Member	i64
+expression	15	24	10	Unary	i64
+expression	16	27	20	Binary	i64
+expression	17	27	24	Binary	i64
+expression	18	28	9	Binary	boolean
+expression	19	28	14	Member	i64
+expression	20	29	10	Unary	i64
+expression	21	32	20	Binary	i64
+expression	22	32	24	Binary	i64
+expression	23	33	9	Binary	boolean
+expression	24	33	12	Member	i64
+expression	25	34	10	Unary	i64
+expression	26	36	23	ArrayLit	Items(boolean)
+expression	27	37	17	Call	i64
+expression	28	38	17	Call	i64
+expression	29	39	20	Call	i64
+expression	30	40	20	Call	i64
+expression	31	40	31	Unary	i64
+expression	32	41	17	Call	i64
+expression	33	42	17	Call	i64
+expression	34	42	28	Unary	i64
+expression	35	43	17	Call	i64
+expression	36	44	17	Call	i64
+expression	37	45	17	Call	i64
+expression	38	46	17	Call	i64
+expression	39	47	17	Call	i64
+signatures	5
+signature	0	8	1	"wide"	Proved(i64)	[("xs", Proved(Items(boolean))), ("n", Proved(i64)), ("w", Proved(i64)), ("a", Proved(i64))]
+signature	1	13	1	"written"	Proved(i64)	[("xs", Proved(Items(boolean))), ("n", Proved(i64)), ("w", Proved(i64)), ("a", Proved(i64))]
+signature	2	20	1	"back"	Proved(i64)	[("xs", Proved(Items(boolean))), ("n", Proved(i64)), ("w", Proved(i64)), ("a", Proved(i64))]
+signature	3	26	1	"most"	Proved(i64)	[("xs", Proved(Items(boolean))), ("n", Proved(i64)), ("w", Proved(i64)), ("a", Proved(i64))]
+signature	4	31	1	"text"	Proved(i64)	[("s", Proved(string)), ("n", Proved(i64)), ("w", Proved(i64)), ("a", Proved(i64))]

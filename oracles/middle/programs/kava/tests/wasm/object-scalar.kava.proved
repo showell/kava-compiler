@@ -1,0 +1,54 @@
+kava-proved 1
+judged	true
+traps	8
+trap	0	8	14	Overflow	i32
+trap	1	17	31	Stepped(Increment, Postfix)	i32
+trap	2	18	44	Overflow	i32
+trap	3	19	72	Overflow	i32
+trap	4	19	80	Kept	number
+trap	5	19	107	Remainder	i32
+trap	6	21	21	Kept	number
+trap	7	26	19	Kept	number
+declared-fields	0
+bindings	10
+binding	0	6	15	i32
+binding	1	6	23	i32
+binding	2	7	9	Record([("w", i32), ("h", i32)])
+binding	3	11	16	i32
+binding	4	11	24	i32
+binding	5	15	5	number
+binding	6	16	5	string
+binding	7	17	10	i32
+binding	8	18	9	Record([("x", i32), ("y", i32)])
+binding	9	19	9	Record([("x", i32), ("y", number), ("on", boolean), ("name", string)])
+expressions	27
+expression	0	8	11	Member	i32
+expression	1	8	14	Binary	i32
+expression	2	8	17	Member	i32
+expression	3	17	24	Binary	boolean
+expression	4	17	31	Step	i32
+expression	5	18	38	Call	Record([("x", i32), ("y", i32)])
+expression	6	18	44	Binary	i32
+expression	7	19	69	Member	i32
+expression	8	19	72	Binary	i32
+expression	9	19	88	Call	number
+expression	10	19	90	Member	i32
+expression	11	19	94	Binary	number
+expression	12	19	107	Binary	i32
+expression	13	19	111	Binary	boolean
+expression	14	20	8	Member	boolean
+expression	15	21	19	Binary	number
+expression	16	21	29	Call	number
+expression	17	21	31	Member	i32
+expression	18	23	19	Binary	number
+expression	19	23	22	Member	number
+expression	20	25	9	Binary	boolean
+expression	21	25	28	Binary	string
+expression	22	25	31	Member	string
+expression	23	25	37	Binary	string
+expression	24	26	17	Binary	number
+expression	25	26	27	Call	number
+expression	26	26	32	Call	i32
+signatures	2
+signature	0	6	1	"area"	Proved(i32)	[("w", Proved(i32)), ("h", Proved(i32))]
+signature	1	11	1	"point"	Proved(Record([("x", i32), ("y", i32)]))	[("x", Proved(i32)), ("y", Proved(i32))]

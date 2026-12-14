@@ -1,0 +1,2 @@
+kava-proved 1
+refused	early-calls	9	1	`report` reads `base`, which is declared at line 10; JavaScript throws if it's read before then: move the declaration above this call

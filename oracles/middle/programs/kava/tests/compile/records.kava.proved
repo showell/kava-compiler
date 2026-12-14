@@ -1,0 +1,34 @@
+kava-proved 1
+judged	true
+traps	5
+trap	0	24	19	Remainder	i32
+trap	1	36	17	Remainder	i32
+trap	2	36	24	Overflow	i32
+trap	3	46	42	Remainder	i32
+trap	4	46	49	Overflow	i32
+declared-fields	0
+bindings	7
+binding	0	17	18	i32
+binding	1	29	17	Record([("field_K", i32), ("count", i32)])
+binding	2	34	7	i32
+binding	3	41	20	i32
+binding	4	42	7	i32
+binding	5	44	9	Items(i32)
+binding	6	46	14	i32
+expressions	12
+expression	0	24	19	Binary	i32
+expression	1	34	21	Member	i32
+expression	2	36	17	Binary	i32
+expression	3	36	24	Binary	i32
+expression	4	36	27	Member	i32
+expression	5	44	28	ArrayLit	Items(i32)
+expression	6	45	17	Call	i64
+expression	7	46	42	Binary	i32
+expression	8	46	49	Binary	i32
+expression	9	51	19	Call	i32
+expression	10	51	27	Call	Record([("field_K", i32), ("count", i32)])
+expression	11	51	42	Call	i32
+signatures	3
+signature	0	17	1	"reading"	Proved(Record([("field_K", i32), ("count", i32)]))	[("seed", Proved(i32))]
+signature	1	29	1	"summed"	Proved(i32)	[("r", Proved(Record([("field_K", i32), ("count", i32)])))]
+signature	2	41	1	"histories"	Proved(i32)	[("seed", Proved(i32))]

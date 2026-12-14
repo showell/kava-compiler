@@ -1,0 +1,22 @@
+kava-proved 1
+judged	true
+traps	0
+declared-fields	0
+bindings	4
+binding	0	6	16	Items(i32)
+binding	1	6	29	i32
+binding	2	10	17	Record([("x", i32), ("y", i32)])
+binding	3	10	23	boolean
+expressions	9
+expression	0	7	16	Binary	boolean
+expression	1	7	33	Call	Items(i32)
+expression	2	7	46	ArrayLit	Items(i32)
+expression	3	14	18	Call	Items(i32)
+expression	4	14	19	ArrayLit	Items(i32)
+expression	5	14	39	Call	Items(i32)
+expression	6	14	40	ArrayLit	Items(i32)
+expression	7	14	51	Unary	i32
+expression	8	14	62	Call	Record([("x", i32), ("y", i32)])
+signatures	2
+signature	0	6	1	"below"	Proved(Items(i32))	[("cols", Proved(Items(i32))), ("focus", Proved(i32))]
+signature	1	10	1	"origin"	Proved(Record([("x", i32), ("y", i32)]))	[("p", Proved(Record([("x", i32), ("y", i32)]))), ("keep", Proved(boolean))]

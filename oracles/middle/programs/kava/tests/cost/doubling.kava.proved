@@ -1,0 +1,19 @@
+kava-proved 1
+judged	true
+traps	1
+trap	0	6	61	Overflow	i64
+declared-fields	0
+bindings	4
+binding	0	4	17	Items(number)
+binding	1	5	7	number
+binding	2	6	12	i64
+binding	3	7	16	number
+expressions	6
+expression	0	6	34	Binary	boolean
+expression	1	6	38	Member	i64
+expression	2	6	61	Binary	i64
+expression	3	7	25	Binary	number
+expression	4	18	19	Call	number
+expression	5	18	20	ArrayLit	Items(number)
+signatures	1
+signature	0	4	1	"passes"	Proved(number)	[("xs", Proved(Items(number)))]

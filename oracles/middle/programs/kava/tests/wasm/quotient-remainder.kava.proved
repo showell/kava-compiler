@@ -1,0 +1,62 @@
+kava-proved 1
+judged	true
+traps	9
+trap	0	10	50	Divided	i64
+trap	1	10	69	Remainder	i64
+trap	2	14	11	Floored	i64
+trap	3	14	26	Remainder	i64
+trap	4	14	47	Divided	i64
+trap	5	14	38	Divided	i64
+trap	6	14	36	Overflow	i64
+trap	7	14	31	Overflow	i64
+trap	8	17	10	Divided	i64
+declared-fields	0
+bindings	10
+binding	0	8	17	i64
+binding	1	8	25	Items(i64)
+binding	2	9	7	string
+binding	3	10	14	i64
+binding	4	13	17	i64
+binding	5	13	25	i64
+binding	6	16	17	i64
+binding	7	16	25	i64
+binding	8	20	9	Items(i64)
+binding	9	24	9	number
+expressions	32
+expression	0	10	41	Binary	string
+expression	1	10	47	Binary	string
+expression	2	10	58	Call	i64
+expression	3	10	69	Binary	i64
+expression	4	14	19	Call	i64
+expression	5	14	26	Binary	i64
+expression	6	14	31	Binary	i64
+expression	7	14	36	Binary	i64
+expression	8	14	46	Call	i64
+expression	9	14	55	Call	i64
+expression	10	17	18	Call	i64
+expression	11	20	25	ArrayLit	Items(i64)
+expression	12	21	21	Call	string
+expression	13	21	43	Call	string
+expression	14	21	44	Unary	i64
+expression	15	21	66	Call	string
+expression	16	22	21	Call	i64
+expression	17	22	36	Call	i64
+expression	18	22	37	Unary	i64
+expression	19	22	52	Call	i64
+expression	20	22	57	Unary	i64
+expression	21	22	68	Call	i64
+expression	22	22	69	Unary	i64
+expression	23	22	74	Unary	i64
+expression	24	22	85	Call	i64
+expression	25	23	21	Call	i64
+expression	26	23	35	Call	i64
+expression	27	23	36	Unary	i64
+expression	28	23	50	Call	i64
+expression	29	25	25	Call	number
+expression	30	25	29	Binary	number
+expression	31	25	34	Binary	number
+signatures	4
+signature	0	8	1	"digits"	Proved(string)	[("n", Proved(i64)), ("places", Proved(Items(i64)))]
+signature	1	13	1	"floors"	Proved(i64)	[("n", Proved(i64)), ("d", Proved(i64))]
+signature	2	16	1	"halves"	Proved(i64)	[("n", Proved(i64)), ("d", Proved(i64))]
+signature	3	19	1	"main"	Unknown	[]

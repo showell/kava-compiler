@@ -1,0 +1,2 @@
+kava-proved 1
+refused	typing	9	6	type: `"x"` is string, and `C.add`'s parameter `k` is number: type `C.add`'s parameter `k` as `string`

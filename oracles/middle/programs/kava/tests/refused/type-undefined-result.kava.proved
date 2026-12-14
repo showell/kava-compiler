@@ -1,0 +1,2 @@
+kava-proved 1
+refused	typing	2	1	type: `undefined` has no known type (it fits no type), and `f`'s result is number: give `f`'s result a number value on every way there

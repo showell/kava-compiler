@@ -1,0 +1,100 @@
+kava-proved 1
+judged	true
+traps	6
+trap	0	14	10	Converted(i32)	i32
+trap	1	44	9	Kept	number
+trap	2	45	9	Kept	number
+trap	3	46	11	Overflow	i32
+trap	4	56	19	Overflow	i32
+trap	5	57	9	Converted(i32)	i32
+declared-fields	0
+bindings	14
+binding	0	10	15	number
+binding	1	12	9	number
+binding	2	13	9	number
+binding	3	17	15	number
+binding	4	17	26	number
+binding	5	18	9	i32
+binding	6	19	9	i32
+binding	7	40	15	i32
+binding	8	41	7	number
+binding	9	42	7	i32
+binding	10	52	15	number
+binding	11	53	7	i32
+binding	12	54	7	i32
+binding	13	62	5	i32
+expressions	69
+expression	0	11	9	Binary	boolean
+expression	1	11	20	Binary	boolean
+expression	2	11	38	Binary	boolean
+expression	3	11	42	Unary	number
+expression	4	12	35	Call	number
+expression	5	13	27	Binary	number
+expression	6	13	39	Call	number
+expression	7	13	46	Binary	number
+expression	8	13	60	Binary	number
+expression	9	14	15	Call	i32
+expression	10	14	18	Binary	boolean
+expression	11	14	36	Binary	number
+expression	12	18	22	Call	i32
+expression	13	19	22	Call	i32
+expression	14	20	17	Binary	i32
+expression	15	20	24	Binary	i32
+expression	16	20	31	Binary	i32
+expression	17	20	38	Binary	i32
+expression	18	20	46	Binary	i32
+expression	19	20	54	Binary	i64
+expression	20	20	61	Unary	i32
+expression	21	20	65	Unary	i32
+expression	22	24	6	Unary	number
+expression	23	25	6	Unary	number
+expression	24	26	11	Unary	number
+expression	25	29	17	Binary	number
+expression	26	30	6	Unary	number
+expression	27	30	19	Unary	number
+expression	28	33	6	Unary	number
+expression	29	34	8	Binary	number
+expression	30	34	15	Binary	number
+expression	31	35	6	Unary	number
+expression	32	35	9	Binary	number
+expression	33	37	6	Unary	number
+expression	34	43	12	Binary	boolean
+expression	35	44	17	Call	number
+expression	36	44	22	Call	i32
+expression	37	44	26	Binary	i32
+expression	38	44	31	Binary	i32
+expression	39	45	17	Call	number
+expression	40	45	22	Call	i32
+expression	41	45	25	Binary	number
+expression	42	45	37	Binary	i64
+expression	43	46	11	Binary	i32
+expression	44	50	17	Call	number
+expression	45	50	27	Call	number
+expression	46	54	20	Call	i32
+expression	47	55	12	Binary	boolean
+expression	48	56	19	Binary	i32
+expression	49	56	24	Binary	i32
+expression	50	57	14	Call	i32
+expression	51	57	17	Binary	i64
+expression	52	61	17	Call	i32
+expression	53	61	26	Call	i32
+expression	54	61	37	Call	i32
+expression	55	61	38	Unary	number
+expression	56	61	47	Call	i32
+expression	57	63	1	Binary	i32
+expression	58	64	1	Binary	i32
+expression	59	65	1	Binary	i32
+expression	60	65	10	Unary	i32
+expression	61	66	1	Binary	i32
+expression	62	67	1	Binary	i32
+expression	63	68	1	Binary	i32
+expression	64	69	26	Binary	i64
+expression	65	69	33	Unary	i32
+expression	66	69	34	Unary	i32
+expression	67	69	39	Call	i32
+expression	68	69	40	Unary	number
+signatures	4
+signature	0	10	1	"wrap"	Proved(i32)	[("x", Proved(number))]
+signature	1	17	1	"show"	Unknown	[("x", Proved(number)), ("y", Proved(number))]
+signature	2	40	1	"hash"	Proved(number)	[("n", Proved(i32))]
+signature	3	52	1	"bits"	Proved(i32)	[("x", Proved(number))]

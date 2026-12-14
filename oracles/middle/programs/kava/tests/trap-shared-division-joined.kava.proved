@@ -1,0 +1,20 @@
+kava-proved 1
+judged	true
+traps	2
+trap	0	6	20	Divided	i64
+trap	1	8	20	Remainder	i64
+declared-fields	0
+bindings	5
+binding	0	4	15	i64
+binding	1	4	23	i64
+binding	2	4	31	boolean
+binding	3	6	11	i64
+binding	4	8	9	i64
+expressions	5
+expression	0	6	28	Call	i64
+expression	1	8	20	Binary	i64
+expression	2	12	17	Call	i64
+expression	3	12	36	Call	i64
+expression	4	13	17	Call	i64
+signatures	1
+signature	0	4	1	"rest"	Proved(i64)	[("a", Proved(i64)), ("b", Proved(i64)), ("both", Proved(boolean))]

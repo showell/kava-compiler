@@ -1,0 +1,53 @@
+kava-proved 1
+judged	true
+traps	3
+trap	0	7	16	Indexed	-
+trap	1	8	3	Stored	-
+trap	2	12	154	Indexed	-
+declared-fields	0
+bindings	6
+binding	0	4	12	Items(number)
+binding	1	4	26	i64
+binding	2	4	34	string
+binding	3	4	45	Items(number)
+binding	4	10	9	Items(number)
+binding	5	11	9	Items(string)
+expressions	32
+expression	0	5	23	Call	Items(number)
+expression	1	5	34	Call	string
+expression	2	5	51	Call	i64
+expression	3	5	64	Call	Items(number)
+expression	4	5	70	Member	i64
+expression	5	5	87	Call	boolean
+expression	6	6	22	Call	string
+expression	7	6	40	Call	string
+expression	8	7	16	Index	number
+expression	9	7	31	Call	Items(number)
+expression	10	7	37	Member	i64
+expression	11	7	50	Call	Items(number)
+expression	12	7	63	Binary	number
+expression	13	7	72	Call	string
+expression	14	9	39	Binary	string
+expression	15	9	48	Call	string
+expression	16	10	23	ArrayLit	Items(number)
+expression	17	11	27	ArrayLit	Items(string)
+expression	18	12	22	Call	Items(number)
+expression	19	12	27	Member	i64
+expression	20	12	40	Call	Items(number)
+expression	21	12	53	Binary	number
+expression	22	12	62	Call	string
+expression	23	12	80	Call	Items(string)
+expression	24	12	89	Member	i64
+expression	25	12	102	Call	Items(string)
+expression	26	12	116	Binary	boolean
+expression	27	12	129	Binary	boolean
+expression	28	12	147	Call	string
+expression	29	12	154	Index	number
+expression	30	14	3	ArrayLit	Items(number)
+expression	31	14	24	ArrayLit	Items(number)
+signatures	5
+signature	0	4	1	"f"	Unknown	[("xs", Proved(Items(number))), ("n", Proved(i64)), ("s", Proved(string)), ("r", Proved(Items(number)))]
+signature	1	7	51	""	Proved(number)	[("a", Proved(number)), ("b", Proved(number))]
+signature	2	9	14	""	Unknown	[]
+signature	3	12	41	""	Proved(number)	[("a", Proved(number)), ("b", Proved(number))]
+signature	4	12	103	""	Proved(number)	[("p", Proved(string)), ("q", Proved(string))]

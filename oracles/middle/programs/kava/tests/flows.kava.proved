@@ -1,0 +1,38 @@
+kava-proved 1
+judged	true
+traps	1
+trap	0	9	12	Indexed	-
+declared-fields	0
+bindings	5
+binding	0	4	7	Items(i64)
+binding	1	8	16	Items(i64)
+binding	2	54	18	Items(i64)
+binding	3	61	7	Items(i64)
+binding	4	63	7	Items(i64)
+expressions	13
+expression	0	4	19	ArrayLit	Items(i64)
+expression	1	9	12	Index	i64
+expression	2	46	27	Binary	string
+expression	3	46	31	Member	i64
+expression	4	55	11	Call	i64
+expression	5	56	12	Member	i64
+expression	6	61	19	ArrayLit	Items(i64)
+expression	7	67	11	Member	i64
+expression	8	70	18	Call	i64
+expression	9	70	19	ArrayLit	Items(i64)
+expression	10	71	30	Call	i64
+expression	11	71	31	ArrayLit	Items(i64)
+expression	12	71	46	Call	i64
+signatures	12
+signature	0	8	1	"first"	Proved(i64)	[("xs", Proved(Items(i64)))]
+signature	1	11	1	"scaled"	Unknown	[("k", Unknown)]
+signature	2	16	1	"unpacked"	Unknown	[]
+signature	3	24	1	"walked"	Unknown	[]
+signature	4	26	14	""	Unknown	[("v", Unknown), ("i", Unknown)]
+signature	5	29	14	""	Unknown	[("v", Unknown)]
+signature	6	32	15	""	Unknown	[("v", Unknown)]
+signature	7	39	1	"summed"	Unknown	[]
+signature	8	40	20	""	Unknown	[("acc", Unknown), ("v", Unknown)]
+signature	9	44	1	"thrown"	Unknown	[]
+signature	10	54	1	"chained"	Proved(i64)	[("xs", Proved(Items(i64)))]
+signature	11	62	1	"joined"	Proved(i64)	[]

@@ -1,0 +1,140 @@
+kava-proved 1
+judged	true
+traps	24
+trap	0	7	39	Divided	i64
+trap	1	7	64	Remainder	i64
+trap	2	8	44	Divided	i64
+trap	3	8	70	Remainder	i64
+trap	4	9	39	Divided	i64
+trap	5	9	64	Remainder	i64
+trap	6	10	39	Divided	i64
+trap	7	10	64	Remainder	i64
+trap	8	11	39	Divided	i64
+trap	9	11	64	Remainder	i64
+trap	10	12	44	Divided	i64
+trap	11	12	70	Remainder	i64
+trap	12	13	40	Divided	i64
+trap	13	13	66	Remainder	i64
+trap	14	14	41	Divided	i64
+trap	15	14	68	Remainder	i64
+trap	16	15	42	Divided	i64
+trap	17	15	70	Remainder	i64
+trap	18	16	47	Divided	i64
+trap	19	16	76	Remainder	i64
+trap	20	17	43	Divided	i64
+trap	21	17	77	Remainder	i64
+trap	22	18	42	Divided	i64
+trap	23	18	82	Remainder	i64
+declared-fields	0
+bindings	14
+binding	0	7	14	i64
+binding	1	8	19	i64
+binding	2	9	14	i64
+binding	3	10	14	i64
+binding	4	11	14	i64
+binding	5	12	19	i64
+binding	6	13	15	i64
+binding	7	14	16	i64
+binding	8	15	17	i64
+binding	9	16	22	i64
+binding	10	17	18	i64
+binding	11	18	17	i64
+binding	12	20	7	Items(i64)
+binding	13	23	12	i64
+expressions	83
+expression	0	7	47	Call	i64
+expression	1	7	54	Binary	string
+expression	2	7	60	Binary	string
+expression	3	7	64	Binary	i64
+expression	4	8	52	Call	i64
+expression	5	8	56	Unary	i64
+expression	6	8	60	Binary	string
+expression	7	8	66	Binary	string
+expression	8	8	70	Binary	i64
+expression	9	8	72	Unary	i64
+expression	10	9	47	Call	i64
+expression	11	9	54	Binary	string
+expression	12	9	60	Binary	string
+expression	13	9	64	Binary	i64
+expression	14	10	47	Call	i64
+expression	15	10	54	Binary	string
+expression	16	10	60	Binary	string
+expression	17	10	64	Binary	i64
+expression	18	11	47	Call	i64
+expression	19	11	54	Binary	string
+expression	20	11	60	Binary	string
+expression	21	11	64	Binary	i64
+expression	22	12	52	Call	i64
+expression	23	12	56	Unary	i64
+expression	24	12	60	Binary	string
+expression	25	12	66	Binary	string
+expression	26	12	70	Binary	i64
+expression	27	12	72	Unary	i64
+expression	28	13	48	Call	i64
+expression	29	13	56	Binary	string
+expression	30	13	62	Binary	string
+expression	31	13	66	Binary	i64
+expression	32	14	49	Call	i64
+expression	33	14	58	Binary	string
+expression	34	14	64	Binary	string
+expression	35	14	68	Binary	i64
+expression	36	15	50	Call	i64
+expression	37	15	60	Binary	string
+expression	38	15	66	Binary	string
+expression	39	15	70	Binary	i64
+expression	40	16	55	Call	i64
+expression	41	16	59	Unary	i64
+expression	42	16	66	Binary	string
+expression	43	16	72	Binary	string
+expression	44	16	76	Binary	i64
+expression	45	16	78	Unary	i64
+expression	46	17	51	Call	i64
+expression	47	17	67	Binary	string
+expression	48	17	73	Binary	string
+expression	49	17	77	Binary	i64
+expression	50	18	50	Call	i64
+expression	51	18	72	Binary	string
+expression	52	18	78	Binary	string
+expression	53	18	82	Binary	i64
+expression	54	20	26	ArrayLit	Items(i64)
+expression	55	20	33	Unary	i64
+expression	56	20	40	Unary	i64
+expression	57	20	47	Unary	i64
+expression	58	20	54	Unary	i64
+expression	59	20	61	Unary	i64
+expression	60	20	69	Unary	i64
+expression	61	20	88	Unary	i64
+expression	62	20	93	Unary	i64
+expression	63	20	99	Unary	i64
+expression	64	21	21	Unary	i64
+expression	65	21	28	Unary	i64
+expression	66	21	35	Unary	i64
+expression	67	21	78	Unary	i64
+expression	68	21	91	Unary	i64
+expression	69	22	39	Unary	i64
+expression	70	22	58	Unary	i64
+expression	71	24	21	Call	string
+expression	72	24	34	Call	string
+expression	73	24	42	Call	string
+expression	74	24	50	Call	string
+expression	75	24	58	Call	string
+expression	76	24	71	Call	string
+expression	77	24	80	Call	string
+expression	78	24	90	Call	string
+expression	79	25	11	Call	string
+expression	80	25	27	Call	string
+expression	81	25	39	Call	string
+expression	82	25	50	Call	string
+signatures	12
+signature	0	7	1	"by1"	Proved(string)	[("n", Proved(i64))]
+signature	1	8	1	"byMinus1"	Proved(string)	[("n", Proved(i64))]
+signature	2	9	1	"by2"	Proved(string)	[("n", Proved(i64))]
+signature	3	10	1	"by3"	Proved(string)	[("n", Proved(i64))]
+signature	4	11	1	"by7"	Proved(string)	[("n", Proved(i64))]
+signature	5	12	1	"byMinus7"	Proved(string)	[("n", Proved(i64))]
+signature	6	13	1	"by10"	Proved(string)	[("n", Proved(i64))]
+signature	7	14	1	"by100"	Proved(string)	[("n", Proved(i64))]
+signature	8	15	1	"by1024"	Proved(string)	[("n", Proved(i64))]
+signature	9	16	1	"byMinus1024"	Proved(string)	[("n", Proved(i64))]
+signature	10	17	1	"byPrime"	Proved(string)	[("n", Proved(i64))]
+signature	11	18	1	"byMost"	Proved(string)	[("n", Proved(i64))]

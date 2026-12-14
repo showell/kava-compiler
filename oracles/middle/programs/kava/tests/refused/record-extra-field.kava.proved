@@ -1,0 +1,2 @@
+kava-proved 1
+refused	typing	2	7	type: this object has a field `b`, which `{ a: number }` lacks: drop it, or add it to the type

@@ -1,0 +1,16 @@
+kava-proved 1
+judged	true
+traps	1
+trap	0	7	15	Overflow	i32
+declared-fields	0
+bindings	3
+binding	0	6	15	i32
+binding	1	9	7	i32
+binding	2	10	7	i32
+expressions	3
+expression	0	7	15	Binary	i32
+expression	1	9	24	Call	i32
+expression	2	14	24	Call	i32
+signatures	2
+signature	0	6	1	"show"	Proved(i32)	[("draw", Proved(i32))]
+signature	1	11	1	"draw"	Proved(i32)	[]

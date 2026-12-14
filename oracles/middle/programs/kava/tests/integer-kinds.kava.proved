@@ -1,0 +1,170 @@
+kava-proved 1
+judged	true
+traps	37
+trap	0	16	17	Overflow	i64
+trap	1	16	29	Overflow	i64
+trap	2	16	35	Overflow	i64
+trap	3	16	55	Overflow	i64
+trap	4	16	47	Overflow	i64
+trap	5	16	63	Negated	i64
+trap	6	16	74	Overflow	i64
+trap	7	18	18	Overflow	i64
+trap	8	18	26	Negated	i64
+trap	9	18	32	Overflow	i64
+trap	10	20	1	Compound("*=")	i64
+trap	11	21	1	Compound("-=")	i64
+trap	12	25	19	Overflow	i32
+trap	13	25	34	Remainder	i32
+trap	14	25	54	Overflow	i32
+trap	15	31	19	Overflow	i64
+trap	16	34	17	Overflow	i64
+trap	17	43	3	Stepped(Increment, Postfix)	i64
+trap	18	44	9	Overflow	i64
+trap	19	46	12	Overflow	i64
+trap	20	55	17	Overflow	i64
+trap	21	55	24	Overflow	i64
+trap	22	65	43	Stepped(Increment, Postfix)	i64
+trap	23	66	23	Indexed	-
+trap	24	66	27	Overflow	i64
+trap	25	66	15	Overflow	i64
+trap	26	67	5	Stepped(Increment, Postfix)	i64
+trap	27	69	14	Overflow	i64
+trap	28	77	12	Overflow	i64
+trap	29	82	11	Overflow	i64
+trap	30	83	5	Stepped(Increment, Postfix)	i64
+trap	31	85	16	Overflow	i64
+trap	32	85	22	Overflow	i64
+trap	33	87	24	Overflow	i64
+trap	34	97	20	Overflow	i64
+trap	35	98	5	Stepped(Increment, Postfix)	i64
+trap	36	94	20	Overflow	i64
+declared-fields	0
+bindings	28
+binding	0	6	15	i64
+binding	1	9	17	i32
+binding	2	12	7	i64
+binding	3	13	7	i64
+binding	4	14	7	i64
+binding	5	15	7	i64
+binding	6	17	7	i64
+binding	7	19	5	i64
+binding	8	23	7	i32
+binding	9	24	7	i32
+binding	10	29	7	i64
+binding	11	42	7	i64
+binding	12	52	7	Items(i64)
+binding	13	53	5	i64
+binding	14	54	12	i64
+binding	15	62	17	Items(i64)
+binding	16	62	32	i64
+binding	17	63	7	i64
+binding	18	64	7	i64
+binding	19	65	12	i64
+binding	20	76	16	i64
+binding	21	79	20	i64
+binding	22	79	28	i64
+binding	23	80	7	i64
+binding	24	93	15	i64
+binding	25	96	9	i64
+binding	26	97	9	i64
+binding	27	102	7	Instance("Scale")
+expressions	87
+expression	0	12	22	Call	i64
+expression	1	13	23	Call	i64
+expression	2	14	22	Call	i64
+expression	3	15	23	Call	i64
+expression	4	16	17	Binary	i64
+expression	5	16	29	Binary	i64
+expression	6	16	35	Binary	i64
+expression	7	16	47	Binary	i64
+expression	8	16	55	Binary	i64
+expression	9	16	63	Unary	i64
+expression	10	16	74	Binary	i64
+expression	11	17	23	Call	i64
+expression	12	18	18	Binary	i64
+expression	13	18	26	Unary	i64
+expression	14	18	32	Binary	i64
+expression	15	19	24	Call	i64
+expression	16	20	1	Binary	i64
+expression	17	21	1	Binary	i64
+expression	18	23	26	Call	i32
+expression	19	24	26	Call	i32
+expression	20	24	27	Unary	i32
+expression	21	25	19	Binary	i32
+expression	22	25	34	Binary	i32
+expression	23	25	42	Call	i32
+expression	24	25	43	Unary	i32
+expression	25	25	54	Binary	i32
+expression	26	25	62	Call	i32
+expression	27	29	24	Call	i64
+expression	28	31	19	Binary	i64
+expression	29	34	17	Binary	i64
+expression	30	37	21	Call	i64
+expression	31	42	20	Call	i64
+expression	32	43	3	Step	i64
+expression	33	44	9	Binary	i64
+expression	34	46	12	Binary	i64
+expression	35	46	15	Call	i64
+expression	36	48	18	Call	i64
+expression	37	52	22	ArrayLit	Items(i64)
+expression	38	52	27	Call	i64
+expression	39	52	36	Call	i64
+expression	40	52	45	Call	i64
+expression	41	55	17	Binary	i64
+expression	42	55	24	Binary	i64
+expression	43	65	26	Binary	boolean
+expression	44	65	34	Member	i64
+expression	45	65	43	Step	i64
+expression	46	66	15	Binary	i64
+expression	47	66	23	Index	i64
+expression	48	66	27	Binary	i64
+expression	49	67	5	Step	i64
+expression	50	69	14	Binary	i64
+expression	51	71	19	Call	i64
+expression	52	71	20	ArrayLit	Items(i64)
+expression	53	71	25	Call	i64
+expression	54	71	34	Call	i64
+expression	55	71	43	Call	i64
+expression	56	71	52	Call	i64
+expression	57	71	61	Call	i64
+expression	58	71	70	Call	i64
+expression	59	71	79	Call	i64
+expression	60	71	88	Call	i64
+expression	61	71	97	Call	i64
+expression	62	71	106	Call	i64
+expression	63	71	117	Call	i64
+expression	64	77	12	Binary	i64
+expression	65	81	12	Binary	boolean
+expression	66	82	11	Binary	i64
+expression	67	83	5	Step	i64
+expression	68	85	16	Binary	i64
+expression	69	85	22	Binary	i64
+expression	70	87	18	Call	i64
+expression	71	87	24	Binary	i64
+expression	72	87	41	Call	i64
+expression	73	87	59	Call	i64
+expression	74	87	69	Call	i64
+expression	75	94	20	Binary	i64
+expression	76	94	26	Call	i64
+expression	77	97	20	Binary	i64
+expression	78	97	26	Call	i64
+expression	79	98	5	Step	i64
+expression	80	102	15	Call	Instance("Scale")
+expression	81	102	29	Call	i64
+expression	82	103	24	Call	i64
+expression	83	103	29	Call	i64
+expression	84	103	46	Call	i64
+expression	85	103	65	Call	i64
+expression	86	103	70	Call	i64
+signatures	11
+signature	0	6	1	"kept"	Proved(i64)	[("x", Proved(i64))]
+signature	1	9	1	"kept32"	Proved(i32)	[("x", Proved(i32))]
+signature	2	28	1	"captured"	Proved(i64)	[]
+signature	3	30	16	"bump"	Unknown	[]
+signature	4	41	1	"boxed"	Proved(i64)	[]
+signature	5	45	13	"f"	Proved(i64)	[]
+signature	6	62	1	"scaled"	Proved(i64)	[("values", Proved(Items(i64))), ("by", Proved(i64))]
+signature	7	76	15	"twice"	Proved(i64)	[("x", Proved(i64))]
+signature	8	79	1	"countdown"	Proved(i64)	[("n", Proved(i64)), ("by", Proved(i64))]
+signature	9	93	3	""	Unknown	[("this", Proved(Instance("Scale"))), ("by", Proved(i64))]
+signature	10	96	3	"times"	Proved(i64)	[("this", Proved(Instance("Scale"))), ("x", Proved(i64))]

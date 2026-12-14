@@ -1,0 +1,62 @@
+kava-proved 1
+judged	true
+traps	15
+trap	0	6	31	Stepped(Increment, Postfix)	i64
+trap	1	7	14	Indexed	-
+trap	2	7	19	Stepped(Increment, Postfix)	i64
+trap	3	8	28	Overflow	i64
+trap	4	8	14	Indexed	-
+trap	5	8	34	Stepped(Increment, Postfix)	i64
+trap	6	10	28	Overflow	i64
+trap	7	10	14	Indexed	-
+trap	8	10	34	Stepped(Increment, Postfix)	i64
+trap	9	11	14	Indexed	-
+trap	10	11	29	Stepped(Increment, Postfix)	i64
+trap	11	16	23	Overflow	i64
+trap	12	20	32	Stepped(Increment, Postfix)	i64
+trap	13	21	14	Indexed	-
+trap	14	21	19	Stepped(Increment, Postfix)	i64
+declared-fields	0
+bindings	9
+binding	0	4	16	Items(boolean)
+binding	1	4	34	i64
+binding	2	5	7	i64
+binding	3	6	12	i64
+binding	4	15	15	Items(boolean)
+binding	5	18	15	Items(boolean)
+binding	6	18	33	i64
+binding	7	19	7	i64
+binding	8	20	12	i64
+expressions	28
+expression	0	6	26	Binary	boolean
+expression	1	6	31	Step	i64
+expression	2	7	14	Index	boolean
+expression	3	7	19	Step	i64
+expression	4	8	14	Index	boolean
+expression	5	8	20	Member	i64
+expression	6	8	28	Binary	i64
+expression	7	8	34	Step	i64
+expression	8	9	15	Call	i64
+expression	9	10	14	Index	boolean
+expression	10	10	20	Member	i64
+expression	11	10	28	Binary	i64
+expression	12	10	34	Step	i64
+expression	13	11	14	Index	boolean
+expression	14	11	19	Call	i64
+expression	15	11	29	Step	i64
+expression	16	16	15	Member	i64
+expression	17	16	23	Binary	i64
+expression	18	20	26	Binary	boolean
+expression	19	20	32	Step	i64
+expression	20	21	14	Index	boolean
+expression	21	21	19	Step	i64
+expression	22	25	18	Call	i64
+expression	23	25	19	ArrayLit	Items(boolean)
+expression	24	26	17	Call	i64
+expression	25	26	18	ArrayLit	Items(boolean)
+expression	26	27	17	Call	i64
+expression	27	27	18	ArrayLit	Items(boolean)
+signatures	3
+signature	0	4	1	"edges"	Proved(i64)	[("cells", Proved(Items(boolean))), ("n", Proved(i64))]
+signature	1	15	1	"last"	Proved(i64)	[("cells", Proved(Items(boolean)))]
+signature	2	18	1	"upto"	Proved(i64)	[("cells", Proved(Items(boolean))), ("n", Proved(i64))]

@@ -1,0 +1,29 @@
+kava-proved 1
+judged	true
+traps	3
+trap	0	4	20	Overflow	i64
+trap	1	4	24	Overflow	i64
+trap	2	5	20	Overflow	i64
+declared-fields	0
+bindings	8
+binding	0	3	16	Items(boolean)
+binding	1	3	31	i64
+binding	2	3	39	i64
+binding	3	3	47	i64
+binding	4	3	55	i64
+binding	5	4	9	i64
+binding	6	5	9	i64
+binding	7	9	7	Items(boolean)
+expressions	10
+expression	0	4	20	Binary	i64
+expression	1	4	24	Binary	i64
+expression	2	5	20	Binary	i64
+expression	3	6	9	Binary	boolean
+expression	4	6	13	Member	i64
+expression	5	7	10	Unary	i64
+expression	6	9	23	ArrayLit	Items(boolean)
+expression	7	10	18	Call	i64
+expression	8	11	18	Call	i64
+expression	9	12	18	Call	i64
+signatures	1
+signature	0	3	1	"below"	Proved(i64)	[("xs", Proved(Items(boolean))), ("n", Proved(i64)), ("w", Proved(i64)), ("a", Proved(i64)), ("b", Proved(i64))]

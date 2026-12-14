@@ -1,0 +1,60 @@
+kava-proved 1
+judged	true
+traps	8
+trap	0	10	41	Wrapped	i32
+trap	1	19	48	Floored	i32
+trap	2	20	5	Stepped(Increment, Postfix)	i64
+trap	3	22	3	Stepped(Increment, Postfix)	i64
+trap	4	26	32	Stepped(Increment, Postfix)	i32
+trap	5	26	49	Kept	number
+trap	6	26	68	Kept	number
+trap	7	26	41	Wrapped	i32
+declared-fields	0
+bindings	12
+binding	0	8	7	Items(number)
+binding	1	9	5	string
+binding	2	10	12	number
+binding	3	12	7	Items(i32)
+binding	4	13	7	Items(i32)
+binding	5	14	5	string
+binding	6	15	5	i64
+binding	7	16	12	i32
+binding	8	17	7	i64
+binding	9	18	14	i32
+binding	10	25	5	i32
+binding	11	26	10	i32
+expressions	33
+expression	0	8	22	ArrayLit	Items(number)
+expression	1	8	26	Unary	number
+expression	2	8	35	Unary	number
+expression	3	8	46	Unary	number
+expression	4	8	76	Unary	number
+expression	5	8	89	Unary	number
+expression	6	8	132	Unary	number
+expression	7	8	172	Unary	number
+expression	8	10	33	Binary	string
+expression	9	10	39	Binary	string
+expression	10	10	48	Call	i32
+expression	11	12	21	ArrayLit	Items(i32)
+expression	12	12	25	Unary	i32
+expression	13	12	32	Unary	i32
+expression	14	12	39	Unary	i32
+expression	15	12	46	Unary	i32
+expression	16	12	62	Unary	i32
+expression	17	13	24	ArrayLit	Items(i32)
+expression	18	13	31	Unary	i32
+expression	19	13	35	Unary	i32
+expression	20	19	11	Binary	boolean
+expression	21	19	40	Binary	string
+expression	22	19	46	Binary	string
+expression	23	19	56	Call	i32
+expression	24	20	5	Step	i64
+expression	25	22	3	Step	i64
+expression	26	26	24	Binary	boolean
+expression	27	26	32	Step	i32
+expression	28	26	48	Call	i32
+expression	29	26	57	Call	number
+expression	30	26	61	Binary	number
+expression	31	26	66	Binary	number
+expression	32	26	76	Call	number
+signatures	0

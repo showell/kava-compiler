@@ -1,0 +1,33 @@
+kava-proved 1
+judged	true
+traps	2
+trap	0	18	29	Stepped(Increment, Postfix)	i32
+trap	1	18	55	Kept	number
+declared-fields	0
+bindings	6
+binding	0	6	7	i32
+binding	1	7	7	string
+binding	2	14	16	number
+binding	3	14	27	boolean
+binding	4	17	5	string
+binding	5	18	10	i32
+expressions	17
+expression	0	8	46	Binary	boolean
+expression	1	9	20	Binary	number
+expression	2	9	37	Binary	number
+expression	3	9	46	Binary	number
+expression	4	9	56	Binary	number
+expression	5	10	33	Binary	boolean
+expression	6	11	15	Member	i64
+expression	7	11	40	Member	i64
+expression	8	13	53	Member	i64
+expression	9	18	24	Binary	boolean
+expression	10	18	29	Step	i32
+expression	11	18	54	Call	string
+expression	12	18	63	Call	number
+expression	13	18	67	Binary	number
+expression	14	18	76	Binary	boolean
+expression	15	20	21	Call	string
+expression	16	20	22	Unary	number
+signatures	1
+signature	0	14	1	"label"	Proved(string)	[("x", Proved(number)), ("big", Proved(boolean))]

@@ -1,0 +1,27 @@
+kava-proved 1
+judged	true
+traps	3
+trap	0	10	42	Stepped(Increment, Postfix)	i64
+trap	1	10	47	Stepped(Increment, Postfix)	i64
+trap	2	16	22	Overflow	i64
+declared-fields	0
+bindings	5
+binding	0	7	18	i64
+binding	1	8	7	i64
+binding	2	10	12	i64
+binding	3	14	16	i32
+binding	4	14	24	i32
+expressions	9
+expression	0	10	26	Member	i64
+expression	1	10	37	Binary	boolean
+expression	2	10	42	Step	i64
+expression	3	10	47	Step	i64
+expression	4	16	14	Member	i64
+expression	5	16	22	Binary	i64
+expression	6	16	34	Member	i64
+expression	7	24	20	Call	i64
+expression	8	24	30	Call	i64
+signatures	3
+signature	0	7	1	"counted"	Proved(i64)	[("n", Proved(i64))]
+signature	1	14	1	"sized"	Proved(i64)	[("a", Proved(i32)), ("b", Proved(i32))]
+signature	2	19	1	"shown"	Unknown	[("xs", Unknown)]

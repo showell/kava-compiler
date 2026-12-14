@@ -1,0 +1,24 @@
+kava-proved 1
+judged	true
+traps	2
+trap	0	5	31	Stepped(Increment, Postfix)	i32
+trap	1	12	32	Compound("+=")	i32
+declared-fields	0
+bindings	6
+binding	0	2	14	i32
+binding	1	3	7	number
+binding	2	4	7	number
+binding	3	5	12	i32
+binding	4	6	11	number
+binding	5	12	10	i32
+expressions	8
+expression	0	5	26	Binary	boolean
+expression	1	5	31	Step	i32
+expression	2	6	28	Binary	number
+expression	3	12	24	Binary	boolean
+expression	4	12	32	Binary	i32
+expression	5	13	21	Call	number
+expression	6	15	16	Call	number
+expression	7	15	27	Call	number
+signatures	1
+signature	0	2	1	"fib"	Proved(number)	[("n", Proved(i32))]

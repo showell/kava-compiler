@@ -1,0 +1,71 @@
+kava-proved 1
+judged	true
+traps	10
+trap	0	9	35	Indexed	-
+trap	1	9	27	Compound("+=")	i64
+trap	2	21	41	Indexed	-
+trap	3	21	33	Compound("+=")	i64
+trap	4	34	29	Indexed	-
+trap	5	34	23	Compound("+=")	i64
+trap	6	37	22	Missing	-
+trap	7	38	26	Compound("+=")	i64
+trap	8	48	28	Indexed	-
+trap	9	48	22	Compound("+=")	i64
+declared-fields	0
+bindings	20
+binding	0	7	17	Items(Items(i64))
+binding	1	8	7	i64
+binding	2	9	14	Items(i64)
+binding	3	17	16	Items(Items(i64))
+binding	4	18	7	i64
+binding	5	19	14	Items(i64)
+binding	6	20	11	i32
+binding	7	21	16	i32
+binding	8	30	18	Items(Items(i64))
+binding	9	31	7	i64
+binding	10	32	9	Items(Items(i64))
+binding	11	33	14	Items(i64)
+binding	12	34	14	Items(i64)
+binding	13	35	9	Keyed(i64, Items(i64))
+binding	14	37	9	Items(i64)
+binding	15	38	14	i64
+binding	16	46	16	Items(Items(i64))
+binding	17	47	7	i64
+binding	18	48	14	Items(i64)
+binding	19	52	18	Items(Items(i64))
+expressions	29
+expression	0	9	27	Binary	i64
+expression	1	9	35	Index	i64
+expression	2	21	33	Binary	i64
+expression	3	21	41	Index	i64
+expression	4	32	23	ArrayLit	Items(Items(i64))
+expression	5	33	34	Call	i64
+expression	6	34	23	Binary	i64
+expression	7	34	29	Index	i64
+expression	8	36	8	Call	Keyed(i64, Items(i64))
+expression	9	36	12	ArrayLit	Items(i64)
+expression	10	37	22	Call	Items(i64)
+expression	11	38	26	Binary	i64
+expression	12	48	22	Binary	i64
+expression	13	48	28	Index	i64
+expression	14	53	15	Call	i64
+expression	15	60	19	Call	i64
+expression	16	60	20	ArrayLit	Items(Items(i64))
+expression	17	60	21	ArrayLit	Items(i64)
+expression	18	60	29	ArrayLit	Items(i64)
+expression	19	60	44	Call	i64
+expression	20	60	45	ArrayLit	Items(Items(i64))
+expression	21	60	46	ArrayLit	Items(i64)
+expression	22	60	54	ArrayLit	Items(i64)
+expression	23	60	71	Call	i64
+expression	24	60	72	ArrayLit	Items(Items(i64))
+expression	25	60	73	ArrayLit	Items(i64)
+expression	26	60	90	Call	i64
+expression	27	60	91	ArrayLit	Items(Items(i64))
+expression	28	60	92	ArrayLit	Items(i64)
+signatures	5
+signature	0	7	1	"firsts"	Proved(i64)	[("grid", Proved(Items(Items(i64))))]
+signature	1	17	1	"pairs"	Proved(i64)	[("grid", Proved(Items(Items(i64))))]
+signature	2	30	1	"stacked"	Proved(i64)	[("grid", Proved(Items(Items(i64))))]
+signature	3	46	1	"count"	Proved(i64)	[("g", Proved(Items(Items(i64))))]
+signature	4	52	1	"counted"	Proved(i64)	[("grid", Proved(Items(Items(i64))))]

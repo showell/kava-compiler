@@ -1,0 +1,86 @@
+kava-proved 1
+judged	true
+traps	13
+trap	0	12	28	Remainder	i64
+trap	1	13	14	Overflow	i64
+trap	2	18	47	Divided	i64
+trap	3	18	72	Remainder	i64
+trap	4	24	31	Stepped(Increment, Postfix)	i32
+trap	5	24	52	Kept	i64
+trap	6	24	61	Remainder	i64
+trap	7	34	31	Stepped(Increment, Postfix)	i64
+trap	8	34	50	Overflow	i64
+trap	9	41	31	Stepped(Increment, Postfix)	i64
+trap	10	57	32	Stepped(Increment, Postfix)	i64
+trap	11	57	53	Divided	i64
+trap	12	57	51	Overflow	i64
+declared-fields	0
+bindings	18
+binding	0	11	15	i64
+binding	1	11	25	i64
+binding	2	16	19	Items(i64)
+binding	3	16	34	i64
+binding	4	17	7	i64
+binding	5	18	14	i64
+binding	6	22	18	i32
+binding	7	23	7	i64
+binding	8	24	12	i32
+binding	9	32	17	i64
+binding	10	33	7	i64
+binding	11	34	12	i64
+binding	12	39	17	i64
+binding	13	40	7	i64
+binding	14	41	12	i64
+binding	15	55	18	i64
+binding	16	56	7	i64
+binding	17	57	12	i64
+expressions	39
+expression	0	12	10	Binary	boolean
+expression	1	12	28	Binary	i64
+expression	2	13	14	Binary	i64
+expression	3	18	41	Call	i64
+expression	4	18	55	Call	i64
+expression	5	18	72	Binary	i64
+expression	6	24	26	Binary	boolean
+expression	7	24	31	Step	i32
+expression	8	24	46	Call	i64
+expression	9	24	57	Call	i64
+expression	10	24	61	Binary	i64
+expression	11	34	26	Binary	boolean
+expression	12	34	31	Step	i64
+expression	13	34	50	Binary	i64
+expression	14	34	57	Call	i64
+expression	15	41	26	Binary	boolean
+expression	16	41	31	Step	i64
+expression	17	41	46	Call	i64
+expression	18	41	54	Binary	boolean
+expression	19	51	21	Binary	boolean
+expression	20	57	26	Binary	boolean
+expression	21	57	32	Step	i64
+expression	22	57	51	Binary	i64
+expression	23	57	61	Call	i64
+expression	24	61	21	Call	i64
+expression	25	61	22	ArrayLit	Items(i64)
+expression	26	61	64	Call	i64
+expression	27	61	65	ArrayLit	Items(i64)
+expression	28	62	20	Call	i64
+expression	29	62	32	Call	i64
+expression	30	62	44	Call	i64
+expression	31	63	19	Call	i64
+expression	32	63	30	Call	i64
+expression	33	63	41	Call	i64
+expression	34	64	19	Call	i64
+expression	35	64	30	Call	i64
+expression	36	64	41	Call	i64
+expression	37	66	20	Call	i64
+expression	38	66	32	Call	i64
+signatures	9
+signature	0	11	1	"step"	Proved(i64)	[("run", Proved(i64)), ("op", Proved(i64))]
+signature	1	16	1	"quarters"	Proved(i64)	[("places", Proved(Items(i64))), ("program", Proved(i64))]
+signature	2	22	1	"widened"	Proved(i64)	[("n", Proved(i32))]
+signature	3	28	1	"three"	Proved(i64)	[]
+signature	4	32	1	"threes"	Proved(i64)	[("n", Proved(i64))]
+signature	5	39	1	"chosen"	Proved(i64)	[("n", Proved(i64))]
+signature	6	45	1	"added"	Unknown	[("a", Unknown), ("b", Unknown)]
+signature	7	49	1	"passed"	Unknown	[("f", Unknown), ("n", Unknown)]
+signature	8	55	1	"divided"	Proved(i64)	[("n", Proved(i64))]

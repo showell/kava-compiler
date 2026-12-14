@@ -1,0 +1,2 @@
+kava-proved 1
+refused	typing	3	53	type: `items[i] * k` has no known type (`items[i]` is an item read at `i`, which has no known type), and the number[]'s item is number: an index is a whole number, and a read outside the array traps: type the index `i32` where it is declared, or convert it: `toI32(...)`

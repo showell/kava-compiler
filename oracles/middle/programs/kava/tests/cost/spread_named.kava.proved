@@ -1,0 +1,24 @@
+kava-proved 1
+judged	true
+traps	2
+trap	0	9	5	Compound("+=")	i64
+trap	1	11	12	Overflow	i64
+declared-fields	0
+bindings	5
+binding	0	3	15	Items(i64)
+binding	1	4	9	Items(i64)
+binding	2	5	20	Items(i64)
+binding	3	7	7	i64
+binding	4	8	14	i64
+expressions	9
+expression	0	4	20	ArrayLit	Items(i64)
+expression	1	5	20	Rest	Items(i64)
+expression	2	6	9	Call	i64
+expression	3	6	12	Member	i64
+expression	4	9	5	Binary	i64
+expression	5	11	12	Binary	i64
+expression	6	11	18	Member	i64
+expression	7	18	17	Call	i64
+expression	8	18	18	ArrayLit	Items(i64)
+signatures	1
+signature	0	3	1	"main"	Proved(i64)	[("xs", Proved(Items(i64)))]

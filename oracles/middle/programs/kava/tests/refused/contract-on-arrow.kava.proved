@@ -1,0 +1,2 @@
+kava-proved 1
+refused	contracts	2	28	a contract is proved on a declared function alone: declare it `function name(...) { ... }`, or take the clause off

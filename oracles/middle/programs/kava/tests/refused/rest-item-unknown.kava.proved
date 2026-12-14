@@ -1,0 +1,2 @@
+kava-proved 1
+refused	typing	7	10	type: `first + rest.length` has no known type (`first` is a part of a typed value, taken apart), and `head`'s result is i64: a pattern's names have no type: read the part from the typed value itself, a field `<value>.first` or an item `<array>[i]`

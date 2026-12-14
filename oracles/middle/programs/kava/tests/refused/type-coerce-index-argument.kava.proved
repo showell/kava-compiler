@@ -1,0 +1,2 @@
+kava-proved 1
+refused	typing	3	19	type: `ks` is a built-in's index or count, an i32 or an i64, but it is number[]: pass an i32 or an i64

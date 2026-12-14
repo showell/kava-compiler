@@ -1,0 +1,68 @@
+kava-proved 1
+judged	true
+traps	14
+trap	0	7	31	Stepped(Increment, Postfix)	i32
+trap	1	8	15	Overflow	i32
+trap	2	9	5	Compound("+=")	i32
+trap	3	10	20	Stepped(Increment, Postfix)	i32
+trap	4	11	5	Stepped(Increment, Prefix)	i32
+trap	5	12	17	Stepped(Decrement, Postfix)	i32
+trap	6	12	15	Overflow	i32
+trap	7	20	29	Stepped(Increment, Postfix)	i32
+trap	8	22	17	Overflow	i32
+trap	9	25	9	Overflow	i32
+trap	10	25	28	Overflow	i32
+trap	11	25	19	Overflow	i32
+trap	12	25	34	Overflow	i32
+trap	13	25	40	Overflow	i32
+declared-fields	0
+bindings	9
+binding	0	5	15	i32
+binding	1	6	9	Record([("x", i32), ("y", i32), ("done", boolean)])
+binding	2	7	12	i32
+binding	3	10	9	i32
+binding	4	19	5	i32
+binding	5	20	10	i32
+binding	6	21	9	Record([("n", i32), ("twice", i32)])
+binding	7	23	9	Record([("a", i32), ("b", i32)])
+binding	8	24	9	Record([("a", i32), ("b", i32)])
+expressions	37
+expression	0	7	26	Binary	boolean
+expression	1	7	31	Step	i32
+expression	2	8	12	Member	i32
+expression	3	8	15	Binary	i32
+expression	4	9	5	Binary	i32
+expression	5	9	5	Member	i32
+expression	6	9	13	Member	i32
+expression	7	10	20	Member	i32
+expression	8	10	20	Step	i32
+expression	9	11	5	Member	i32
+expression	10	11	5	Step	i32
+expression	11	12	12	Member	i32
+expression	12	12	15	Binary	i32
+expression	13	12	17	Step	i32
+expression	14	13	10	Member	i32
+expression	15	13	13	Binary	boolean
+expression	16	15	16	Member	i32
+expression	17	15	21	Member	i32
+expression	18	15	26	Member	boolean
+expression	19	16	11	Member	i32
+expression	20	20	24	Binary	boolean
+expression	21	20	29	Step	i32
+expression	22	22	14	Member	i32
+expression	23	22	17	Binary	i32
+expression	24	23	39	Member	i32
+expression	25	23	51	Member	i32
+expression	26	24	39	Member	i32
+expression	27	24	47	Member	i32
+expression	28	25	9	Binary	i32
+expression	29	25	12	Member	i32
+expression	30	25	19	Binary	i32
+expression	31	25	25	Call	i32
+expression	32	25	28	Binary	i32
+expression	33	25	34	Binary	i32
+expression	34	25	37	Member	i32
+expression	35	25	40	Binary	i32
+expression	36	25	43	Member	i32
+signatures	1
+signature	0	5	1	"walk"	Proved(i32)	[("n", Proved(i32))]

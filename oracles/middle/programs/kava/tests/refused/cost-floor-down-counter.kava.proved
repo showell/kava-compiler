@@ -1,0 +1,32 @@
+kava-proved 1
+judged	true
+traps	6
+trap	0	5	32	Overflow	i64
+trap	1	5	45	Stepped(Decrement, Postfix)	i64
+trap	2	6	25	Remainder	i64
+trap	3	7	32	Overflow	i64
+trap	4	7	52	Stepped(Increment, Postfix)	i64
+trap	5	7	61	Stepped(Increment, Postfix)	i64
+declared-fields	0
+bindings	7
+binding	0	2	16	Items(boolean)
+binding	1	2	34	i64
+binding	2	3	7	i64
+binding	3	4	9	i64
+binding	4	5	12	i64
+binding	5	6	11	i64
+binding	6	7	14	i64
+expressions	11
+expression	0	4	32	Member	i64
+expression	1	5	32	Binary	i64
+expression	2	5	39	Binary	boolean
+expression	3	5	45	Step	i64
+expression	4	6	25	Binary	i64
+expression	5	7	32	Binary	i64
+expression	6	7	43	Binary	boolean
+expression	7	7	52	Step	i64
+expression	8	7	61	Step	i64
+expression	9	19	18	Call	i64
+expression	10	19	19	ArrayLit	Items(boolean)
+signatures	1
+signature	0	2	1	"pairs"	Proved(i64)	[("cells", Proved(Items(boolean))), ("width", Proved(i64))]

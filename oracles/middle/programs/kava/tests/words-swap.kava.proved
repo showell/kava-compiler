@@ -1,0 +1,79 @@
+kava-proved 1
+judged	true
+traps	17
+trap	0	12	21	Indexed	-
+trap	1	12	28	Indexed	-
+trap	2	12	25	Overflow	i64
+trap	3	12	32	Overflow	i64
+trap	4	14	22	Overflow	i64
+trap	5	14	14	Overflow	i64
+trap	6	14	5	Stored	-
+trap	7	15	11	Overflow	i64
+trap	8	18	21	Indexed	-
+trap	9	18	25	Overflow	i64
+trap	10	20	22	Overflow	i64
+trap	11	20	14	Overflow	i64
+trap	12	21	11	Overflow	i64
+trap	13	27	29	Overflow	i64
+trap	14	29	18	Indexed	-
+trap	15	30	11	Overflow	i64
+trap	16	43	11	Overflow	i64
+declared-fields	0
+bindings	16
+binding	0	5	7	i64
+binding	1	6	18	Items(i64)
+binding	2	6	28	Items(i64)
+binding	3	7	9	i64
+binding	4	8	9	i64
+binding	5	9	7	i64
+binding	6	10	7	i64
+binding	7	12	11	i64
+binding	8	18	11	i64
+binding	9	25	17	Items(i64)
+binding	10	26	7	string
+binding	11	27	7	i64
+binding	12	35	7	Items(i64)
+binding	13	36	7	Items(i64)
+binding	14	37	7	i64
+binding	15	40	11	Items(i64)
+expressions	36
+expression	0	7	25	Member	i64
+expression	1	8	25	Member	i64
+expression	2	11	12	Binary	boolean
+expression	3	12	21	Index	i64
+expression	4	12	25	Binary	i64
+expression	5	12	28	Index	i64
+expression	6	12	32	Binary	i64
+expression	7	13	15	Binary	boolean
+expression	8	14	14	Binary	i64
+expression	9	14	22	Binary	i64
+expression	10	15	11	Binary	i64
+expression	11	17	12	Binary	boolean
+expression	12	18	21	Index	i64
+expression	13	18	25	Binary	i64
+expression	14	19	15	Binary	boolean
+expression	15	20	11	Call	i64
+expression	16	20	14	Binary	i64
+expression	17	20	22	Binary	i64
+expression	18	21	11	Binary	i64
+expression	19	23	13	Binary	boolean
+expression	20	23	24	Call	i64
+expression	21	27	21	Member	i64
+expression	22	27	29	Binary	i64
+expression	23	28	12	Binary	boolean
+expression	24	29	11	Binary	string
+expression	25	29	18	Index	i64
+expression	26	30	11	Binary	i64
+expression	27	35	19	ArrayLit	Items(i64)
+expression	28	36	19	ArrayLit	Items(i64)
+expression	29	38	12	Binary	boolean
+expression	30	43	11	Binary	i64
+expression	31	45	27	Binary	string
+expression	32	45	35	Call	string
+expression	33	45	40	Binary	string
+expression	34	45	56	Binary	string
+expression	35	45	64	Call	string
+signatures	3
+signature	0	6	1	"addInto"	Unknown	[("a", Proved(Items(i64))), ("b", Proved(Items(i64)))]
+signature	1	25	1	"digits"	Proved(string)	[("limbs", Proved(Items(i64)))]
+signature	2	34	1	"main"	Unknown	[]

@@ -1,0 +1,2 @@
+kava-proved 1
+refused	typing	29	21	type: `v_N.length` has no known type (it is a property, whose type isn't known), and `i` is i64: convert it to its type where it comes from: `toI64(...)` of a number, or annotate its source as `i64`

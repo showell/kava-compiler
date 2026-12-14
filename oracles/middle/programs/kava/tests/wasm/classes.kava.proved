@@ -1,0 +1,91 @@
+kava-proved 1
+judged	true
+traps	10
+trap	0	25	5	Compound("+=")	i32
+trap	1	26	5	Compound("+=")	i32
+trap	2	31	7	Compound("+=")	i32
+trap	3	34	5	Compound("-=")	i32
+trap	4	35	5	Compound("+=")	i32
+trap	5	52	30	Overflow	i64
+trap	6	52	39	Remainder	i64
+trap	7	74	31	Stepped(Increment, Postfix)	i32
+trap	8	74	51	Overflow	i64
+trap	9	74	63	Remainder	i64
+declared-fields	7
+declared-field	0	8	3
+declared-field	1	9	3
+declared-field	2	10	3
+declared-field	3	11	3
+declared-field	4	12	3
+declared-field	5	13	3
+declared-field	6	45	3
+bindings	13
+binding	0	15	15	string
+binding	1	15	29	i32
+binding	2	24	11	i32
+binding	3	29	12	i32
+binding	4	47	15	i64
+binding	5	57	16	Instance("Account")
+binding	6	57	31	Instance("Account")
+binding	7	57	44	i32
+binding	8	66	9	Instance("Account")
+binding	9	67	9	Instance("Account")
+binding	10	72	9	Instance("Counter")
+binding	11	73	7	i64
+binding	12	74	12	i32
+expressions	46
+expression	0	25	5	Binary	i32
+expression	1	25	5	Member	i32
+expression	2	26	5	Binary	i32
+expression	3	26	5	Member	i32
+expression	4	30	16	Binary	boolean
+expression	5	30	22	Member	i32
+expression	6	31	7	Binary	i32
+expression	7	31	7	Member	i32
+expression	8	34	5	Binary	i32
+expression	9	34	5	Member	i32
+expression	10	35	5	Binary	i32
+expression	11	35	5	Member	i32
+expression	12	40	16	Member	string
+expression	13	40	22	Binary	string
+expression	14	40	29	Binary	string
+expression	15	40	35	Member	i32
+expression	16	52	23	Member	i64
+expression	17	52	30	Binary	i64
+expression	18	52	39	Binary	i64
+expression	19	53	16	Member	i64
+expression	20	58	12	Binary	boolean
+expression	21	58	35	Call	boolean
+expression	22	66	22	Call	Instance("Account")
+expression	23	67	22	Call	Instance("Account")
+expression	24	68	22	Call	string
+expression	25	68	33	Call	string
+expression	26	69	20	Call	boolean
+expression	27	69	37	Call	boolean
+expression	28	69	55	Call	boolean
+expression	29	70	22	Call	string
+expression	30	70	33	Call	string
+expression	31	71	16	Member	i32
+expression	32	71	28	Member	i32
+expression	33	71	43	Member	i32
+expression	34	71	55	Member	i32
+expression	35	71	67	Member	i32
+expression	36	71	79	Member	boolean
+expression	37	72	22	Call	Instance("Counter")
+expression	38	74	26	Binary	boolean
+expression	39	74	31	Step	i32
+expression	40	74	51	Binary	i64
+expression	41	74	59	Call	i64
+expression	42	74	63	Binary	i64
+expression	43	75	16	Member	i64
+expression	44	76	17	Binary	boolean
+expression	45	76	26	Binary	boolean
+signatures	8
+signature	0	15	3	""	Unknown	[("this", Proved(Instance("Account"))), ("name", Proved(string)), ("balance", Proved(i32))]
+signature	1	24	3	"deposit"	Unknown	[("this", Proved(Instance("Account"))), ("amount", Proved(i32))]
+signature	2	29	3	"withdraw"	Proved(boolean)	[("this", Proved(Instance("Account"))), ("amount", Proved(i32))]
+signature	3	39	3	"label"	Proved(string)	[("this", Proved(Instance("Account")))]
+signature	4	47	3	""	Unknown	[("this", Proved(Instance("Counter"))), ("start", Proved(i64))]
+signature	5	51	3	"next"	Proved(i64)	[("this", Proved(Instance("Counter")))]
+signature	6	57	1	"moved"	Proved(boolean)	[("from", Proved(Instance("Account"))), ("to", Proved(Instance("Account"))), ("amount", Proved(i32))]
+signature	7	65	1	"main"	Unknown	[]

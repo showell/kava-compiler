@@ -1,0 +1,41 @@
+kava-proved 1
+judged	true
+traps	10
+trap	0	8	36	Stepped(Increment, Postfix)	i32
+trap	1	9	31	Stepped(Increment, Postfix)	i32
+trap	2	10	12	Overflow	i32
+trap	3	10	17	Remainder	i32
+trap	4	11	11	Overflow	i32
+trap	5	12	16	Overflow	i32
+trap	6	12	5	Compound("+=")	i32
+trap	7	17	29	Stepped(Increment, Postfix)	i32
+trap	8	19	31	Stepped(Increment, Postfix)	i32
+trap	9	26	3	Compound("+=")	i32
+declared-fields	0
+bindings	7
+binding	0	7	5	i32
+binding	1	8	17	i32
+binding	2	9	12	i32
+binding	3	16	5	i32
+binding	4	17	10	i32
+binding	5	18	7	boolean
+binding	6	19	12	i32
+expressions	17
+expression	0	8	31	Binary	boolean
+expression	1	8	36	Step	i32
+expression	2	9	26	Binary	boolean
+expression	3	9	31	Step	i32
+expression	4	10	12	Binary	i32
+expression	5	10	17	Binary	i32
+expression	6	10	21	Binary	boolean
+expression	7	11	11	Binary	i32
+expression	8	11	15	Binary	boolean
+expression	9	12	5	Binary	i32
+expression	10	12	16	Binary	i32
+expression	11	17	24	Binary	boolean
+expression	12	17	29	Step	i32
+expression	13	19	26	Binary	boolean
+expression	14	19	31	Step	i32
+expression	15	20	11	Binary	boolean
+expression	16	26	3	Binary	i32
+signatures	0

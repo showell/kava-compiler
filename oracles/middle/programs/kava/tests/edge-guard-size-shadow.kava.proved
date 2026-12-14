@@ -1,0 +1,22 @@
+kava-proved 1
+judged	true
+traps	3
+trap	0	4	37	Divided	i32
+trap	1	7	31	Stepped(Increment, Postfix)	i64
+trap	2	7	36	Stepped(Increment, Postfix)	i64
+declared-fields	0
+bindings	4
+binding	0	4	15	i32
+binding	1	5	15	i64
+binding	2	6	7	i64
+binding	3	7	12	i64
+expressions	6
+expression	0	4	45	Call	i32
+expression	1	7	26	Binary	boolean
+expression	2	7	31	Step	i64
+expression	3	7	36	Step	i64
+expression	4	14	17	Call	i32
+expression	5	14	26	Call	i64
+signatures	2
+signature	0	4	1	"half"	Proved(i32)	[("n", Proved(i32))]
+signature	1	5	1	"scan"	Proved(i64)	[("k", Proved(i64))]

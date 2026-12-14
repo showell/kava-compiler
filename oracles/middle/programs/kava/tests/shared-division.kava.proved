@@ -1,0 +1,57 @@
+kava-proved 1
+judged	true
+traps	7
+trap	0	6	18	Divided	i64
+trap	1	7	20	Remainder	i64
+trap	2	12	18	Divided	i64
+trap	3	13	9	Overflow	i64
+trap	4	14	20	Remainder	i64
+trap	5	18	18	Divided	i64
+trap	6	19	20	Remainder	i64
+declared-fields	0
+bindings	13
+binding	0	5	16	i64
+binding	1	5	24	i64
+binding	2	6	9	i64
+binding	3	7	9	i64
+binding	4	10	20	i64
+binding	5	10	28	i64
+binding	6	11	7	i64
+binding	7	12	9	i64
+binding	8	14	9	i64
+binding	9	17	18	i64
+binding	10	17	26	i64
+binding	11	18	9	i64
+binding	12	19	9	i64
+expressions	27
+expression	0	6	26	Call	i64
+expression	1	7	20	Binary	i64
+expression	2	8	12	Binary	string
+expression	3	8	18	Binary	string
+expression	4	12	26	Call	i64
+expression	5	13	9	Binary	i64
+expression	6	14	20	Binary	i64
+expression	7	15	12	Binary	string
+expression	8	15	18	Binary	string
+expression	9	18	26	Call	i64
+expression	10	19	20	Binary	i64
+expression	11	20	12	Binary	string
+expression	12	20	18	Binary	string
+expression	13	23	18	Call	string
+expression	14	23	32	Call	string
+expression	15	23	33	Unary	i64
+expression	16	23	47	Call	string
+expression	17	23	52	Unary	i64
+expression	18	23	62	Call	string
+expression	19	23	63	Unary	i64
+expression	20	23	68	Unary	i64
+expression	21	24	18	Call	string
+expression	22	24	47	Call	string
+expression	23	24	48	Unary	i64
+expression	24	24	76	Call	string
+expression	25	25	22	Call	string
+expression	26	25	38	Call	string
+signatures	3
+signature	0	5	1	"split"	Proved(string)	[("a", Proved(i64)), ("b", Proved(i64))]
+signature	1	10	1	"rewritten"	Proved(string)	[("a", Proved(i64)), ("b", Proved(i64))]
+signature	2	17	1	"crossed"	Proved(string)	[("a", Proved(i64)), ("b", Proved(i64))]

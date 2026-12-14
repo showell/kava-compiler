@@ -1,0 +1,2 @@
+kava-proved 1
+refused	typing	2	11	type: the named function expression `inner` isn't typed by kava yet: declare `function inner(...)` by name and call it

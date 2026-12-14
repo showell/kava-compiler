@@ -1,0 +1,2 @@
+kava-proved 1
+refused	typing	3	8	type: an `expect` states a boolean, and `twice(2)` is i32: compare it (`===`)

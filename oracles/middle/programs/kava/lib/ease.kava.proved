@@ -1,0 +1,51 @@
+kava-proved 1
+judged	true
+traps	0
+declared-fields	0
+bindings	9
+binding	0	7	18	number
+binding	1	8	21	number
+binding	2	8	48	number
+binding	3	9	23	number
+binding	4	9	50	number
+binding	5	10	21	number
+binding	6	10	32	number
+binding	7	15	23	number
+binding	8	15	37	Record([("from", number), ("to", number), ("fade_in", number), ("fade_out", number)])
+expressions	30
+expression	0	7	54	Call	number
+expression	1	7	66	Call	number
+expression	2	8	67	Call	number
+expression	3	8	81	Binary	number
+expression	4	8	85	Binary	number
+expression	5	8	90	Binary	number
+expression	6	8	94	Binary	number
+expression	7	9	69	Call	number
+expression	8	9	83	Binary	number
+expression	9	9	87	Binary	number
+expression	10	9	91	Binary	number
+expression	11	9	96	Binary	number
+expression	12	9	101	Binary	number
+expression	13	9	105	Binary	number
+expression	14	9	111	Binary	number
+expression	15	10	66	Binary	number
+expression	16	10	74	Binary	number
+expression	17	10	86	Call	number
+expression	18	10	89	Binary	number
+expression	19	16	17	Call	number
+expression	20	16	28	Call	number
+expression	21	16	35	Binary	number
+expression	22	16	38	Member	number
+expression	23	16	45	Binary	number
+expression	24	16	48	Member	number
+expression	25	16	69	Call	number
+expression	26	16	72	Member	number
+expression	27	16	76	Binary	number
+expression	28	16	84	Binary	number
+expression	29	16	87	Member	number
+signatures	5
+signature	0	7	1	"clamp01"	Proved(number)	[("t", Proved(number))]
+signature	1	8	1	"smoothstep"	Proved(number)	[("t", Proved(number))]
+signature	2	9	1	"smootherstep"	Proved(number)	[("t", Proved(number))]
+signature	3	10	1	"cycle_time"	Proved(number)	[("t", Proved(number)), ("every", Proved(number))]
+signature	4	15	1	"eased_window"	Proved(number)	[("into", Proved(number)), ("w", Proved(Record([("from", number), ("to", number), ("fade_in", number), ("fade_out", number)])))]

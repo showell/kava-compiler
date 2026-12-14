@@ -1,0 +1,18 @@
+kava-proved 1
+judged	true
+traps	0
+declared-fields	0
+bindings	2
+binding	0	4	18	i32
+binding	1	12	16	i32
+expressions	5
+expression	0	13	9	Binary	boolean
+expression	1	15	22	Call	i32
+expression	2	17	17	Call	i32
+expression	3	17	23	Call	i32
+expression	4	20	18	Call	i32
+signatures	4
+signature	0	4	1	"digit16"	Proved(i32)	[("d", Proved(i32))]
+signature	1	8	1	"small"	Proved(i32)	[]
+signature	2	12	1	"outer"	Proved(i32)	[("n", Proved(i32))]
+signature	3	14	19	"small"	Proved(i32)	[]

@@ -1,0 +1,63 @@
+kava-proved 1
+judged	true
+traps	1
+trap	0	10	1	Stored	-
+declared-fields	0
+bindings	16
+binding	0	7	7	Items(i64)
+binding	1	8	7	Items(i64)
+binding	2	12	7	Items(i64)
+binding	3	13	7	Items(i64)
+binding	4	14	7	Items(i64)
+binding	5	15	7	Items(i64)
+binding	6	16	7	Items(i64)
+binding	7	17	7	Items(i64)
+binding	8	19	7	Items(i64)
+binding	9	20	7	Items(i64)
+binding	10	21	7	Items(i64)
+binding	11	22	7	Items(i64)
+binding	12	24	7	Items(Items(i64))
+binding	13	25	7	Items(Items(i64))
+binding	14	28	7	Items(string)
+binding	15	29	7	Items(string)
+expressions	38
+expression	0	7	19	ArrayLit	Items(i64)
+expression	1	8	21	ArrayLit	Items(i64)
+expression	2	9	10	Call	i64
+expression	3	11	20	Call	string
+expression	4	11	36	Call	string
+expression	5	12	18	ArrayLit	Items(i64)
+expression	6	13	18	ArrayLit	Items(i64)
+expression	7	14	21	ArrayLit	Items(i64)
+expression	8	15	21	ArrayLit	Items(i64)
+expression	9	16	22	ArrayLit	Items(i64)
+expression	10	17	23	ArrayLit	Items(i64)
+expression	11	18	22	Call	string
+expression	12	18	39	Call	string
+expression	13	18	57	Call	string
+expression	14	19	22	ArrayLit	Items(i64)
+expression	15	20	23	ArrayLit	Items(i64)
+expression	16	21	22	ArrayLit	Items(i64)
+expression	17	22	22	ArrayLit	Items(i64)
+expression	18	23	18	Member	i64
+expression	19	23	38	Call	string
+expression	20	23	55	Call	string
+expression	21	23	72	Call	string
+expression	22	23	83	Member	i64
+expression	23	24	23	ArrayLit	Items(Items(i64))
+expression	24	24	24	ArrayLit	Items(i64)
+expression	25	24	32	ArrayLit	Items(i64)
+expression	26	25	26	ArrayLit	Items(Items(i64))
+expression	27	26	13	Call	i64
+expression	28	26	14	ArrayLit	Items(i64)
+expression	29	27	17	Member	i64
+expression	30	27	33	Member	i64
+expression	31	28	25	ArrayLit	Items(string)
+expression	32	29	26	ArrayLit	Items(string)
+expression	33	30	12	Call	Items(string)
+expression	34	30	26	Binary	boolean
+expression	35	30	39	Binary	boolean
+expression	36	31	23	Call	string
+expression	37	31	41	Call	string
+signatures	1
+signature	0	30	13	""	Proved(number)	[("p", Proved(string)), ("q", Proved(string))]

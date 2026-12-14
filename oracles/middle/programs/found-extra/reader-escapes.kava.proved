@@ -1,0 +1,11 @@
+kava-proved 1
+judged	true
+traps	0
+declared-fields	0
+bindings	2
+binding	0	2	16	string
+binding	1	8	9	string
+expressions	1
+expression	0	9	1	Binary	string
+signatures	1
+signature	0	2	1	"label"	Proved(string)	[("s", Proved(string))]

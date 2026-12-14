@@ -1,0 +1,2 @@
+kava-proved 1
+refused	found	4	12	`first` is owned, and this use would share it: hand it over (`own first`) or lend it (`lent first`)

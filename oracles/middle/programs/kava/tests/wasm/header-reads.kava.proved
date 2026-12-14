@@ -1,0 +1,157 @@
+kava-proved 1
+judged	true
+traps	35
+trap	0	9	38	Stepped(Increment, Postfix)	i64
+trap	1	9	52	Indexed	-
+trap	2	9	49	Overflow	i64
+trap	3	14	31	Stepped(Increment, Postfix)	i64
+trap	4	16	11	Overflow	i64
+trap	5	16	35	Overflow	i64
+trap	6	16	25	Indexed	-
+trap	7	16	22	Overflow	i64
+trap	8	22	38	Stepped(Increment, Postfix)	i64
+trap	9	23	13	Indexed	-
+trap	10	23	17	Overflow	i64
+trap	11	23	5	Stored	-
+trap	12	24	14	Indexed	-
+trap	13	24	11	Overflow	i64
+trap	14	30	31	Stepped(Increment, Postfix)	i64
+trap	15	31	11	Overflow	i64
+trap	16	31	25	Indexed	-
+trap	17	31	22	Overflow	i64
+trap	18	38	31	Stepped(Increment, Postfix)	i64
+trap	19	38	42	Overflow	i64
+trap	20	38	53	Overflow	i64
+trap	21	43	31	Stepped(Increment, Postfix)	i64
+trap	22	43	42	Overflow	i64
+trap	23	43	56	Indexed	-
+trap	24	43	53	Overflow	i64
+trap	25	45	12	Overflow	i64
+trap	26	49	38	Stepped(Increment, Postfix)	i64
+trap	27	50	14	Indexed	-
+trap	28	50	11	Overflow	i64
+trap	29	53	12	Overflow	i64
+trap	30	58	31	Stepped(Increment, Postfix)	i64
+trap	31	59	11	Overflow	i64
+trap	32	59	25	Indexed	-
+trap	33	59	22	Overflow	i64
+trap	34	62	12	Overflow	i64
+declared-fields	0
+bindings	30
+binding	0	7	16	Items(i64)
+binding	1	8	7	i64
+binding	2	9	12	i64
+binding	3	12	16	Items(i64)
+binding	4	13	7	i64
+binding	5	14	12	i64
+binding	6	20	17	Items(i64)
+binding	7	21	7	i64
+binding	8	22	12	i64
+binding	9	28	18	Items(i64)
+binding	10	28	28	Items(i64)
+binding	11	29	7	i64
+binding	12	30	12	i64
+binding	13	36	17	Items(i64)
+binding	14	37	7	i64
+binding	15	38	12	i64
+binding	16	41	16	Items(i64)
+binding	17	41	26	Items(i64)
+binding	18	42	7	i64
+binding	19	43	12	i64
+binding	20	47	18	Items(i64)
+binding	21	47	28	Items(i64)
+binding	22	48	7	i64
+binding	23	49	12	i64
+binding	24	55	17	Items(i64)
+binding	25	55	27	Items(i64)
+binding	26	56	7	Items(i64)
+binding	27	57	7	i64
+binding	28	58	12	i64
+binding	29	64	7	Items(i64)
+expressions	77
+expression	0	9	26	Binary	boolean
+expression	1	9	29	Member	i64
+expression	2	9	38	Step	i64
+expression	3	9	49	Binary	i64
+expression	4	9	52	Index	i64
+expression	5	14	26	Binary	boolean
+expression	6	14	31	Step	i64
+expression	7	15	11	Call	i64
+expression	8	16	11	Binary	i64
+expression	9	16	14	Member	i64
+expression	10	16	22	Binary	i64
+expression	11	16	25	Index	i64
+expression	12	16	27	Member	i64
+expression	13	16	35	Binary	i64
+expression	14	22	26	Binary	boolean
+expression	15	22	29	Member	i64
+expression	16	22	38	Step	i64
+expression	17	23	13	Index	i64
+expression	18	23	17	Binary	i64
+expression	19	24	11	Binary	i64
+expression	20	24	14	Index	i64
+expression	21	30	26	Binary	boolean
+expression	22	30	31	Step	i64
+expression	23	31	11	Binary	i64
+expression	24	31	14	Member	i64
+expression	25	31	22	Binary	i64
+expression	26	31	25	Index	i64
+expression	27	38	26	Binary	boolean
+expression	28	38	31	Step	i64
+expression	29	38	42	Binary	i64
+expression	30	38	49	Call	i64
+expression	31	38	53	Binary	i64
+expression	32	38	56	Member	i64
+expression	33	43	26	Binary	boolean
+expression	34	43	31	Step	i64
+expression	35	43	42	Binary	i64
+expression	36	43	45	Member	i64
+expression	37	43	53	Binary	i64
+expression	38	43	56	Index	i64
+expression	39	45	12	Binary	i64
+expression	40	45	15	Member	i64
+expression	41	49	26	Binary	boolean
+expression	42	49	29	Member	i64
+expression	43	49	38	Step	i64
+expression	44	50	11	Binary	i64
+expression	45	50	14	Index	i64
+expression	46	51	11	Binary	boolean
+expression	47	53	12	Binary	i64
+expression	48	53	15	Member	i64
+expression	49	58	26	Binary	boolean
+expression	50	58	31	Step	i64
+expression	51	59	11	Binary	i64
+expression	52	59	14	Member	i64
+expression	53	59	22	Binary	i64
+expression	54	59	25	Index	i64
+expression	55	62	12	Binary	i64
+expression	56	62	15	Member	i64
+expression	57	64	19	ArrayLit	Items(i64)
+expression	58	65	18	Call	i64
+expression	59	66	18	Call	i64
+expression	60	66	26	Member	i64
+expression	61	67	19	Call	i64
+expression	62	67	30	Call	i64
+expression	63	68	20	Call	i64
+expression	64	68	21	ArrayLit	Items(i64)
+expression	65	68	29	ArrayLit	Items(i64)
+expression	66	69	19	Call	i64
+expression	67	69	27	Member	i64
+expression	68	70	18	Call	i64
+expression	69	70	19	ArrayLit	Items(i64)
+expression	70	70	27	ArrayLit	Items(i64)
+expression	71	71	20	Call	i64
+expression	72	71	21	ArrayLit	Items(i64)
+expression	73	71	29	ArrayLit	Items(i64)
+expression	74	72	19	Call	i64
+expression	75	72	20	ArrayLit	Items(i64)
+expression	76	72	28	ArrayLit	Items(i64)
+signatures	8
+signature	0	7	1	"total"	Proved(i64)	[("a", Proved(Items(i64)))]
+signature	1	12	1	"grown"	Proved(i64)	[("a", Proved(Items(i64)))]
+signature	2	20	1	"stored"	Proved(i64)	[("a", Proved(Items(i64)))]
+signature	3	28	1	"swapped"	Proved(i64)	[("a", Proved(Items(i64))), ("b", Proved(Items(i64)))]
+signature	4	36	1	"passed"	Proved(i64)	[("a", Proved(Items(i64)))]
+signature	5	41	1	"after"	Proved(i64)	[("a", Proved(Items(i64))), ("b", Proved(Items(i64)))]
+signature	6	47	1	"untaken"	Proved(i64)	[("a", Proved(Items(i64))), ("b", Proved(Items(i64)))]
+signature	7	55	1	"copied"	Proved(i64)	[("a", Proved(Items(i64))), ("b", Proved(Items(i64)))]

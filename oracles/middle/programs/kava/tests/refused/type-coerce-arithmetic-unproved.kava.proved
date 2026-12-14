@@ -1,0 +1,2 @@
+kava-proved 1
+refused	typing	8	15	type: `u` and `v` are arithmetic's operands, but `u` and `v` have no proved type: annotate where each comes from with its type

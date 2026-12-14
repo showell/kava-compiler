@@ -1,0 +1,2 @@
+kava-proved 1
+refused	typing	8	13	type: `"x"` is string, and `C`'s parameter `n` is number: type `C`'s parameter `n` as `string`

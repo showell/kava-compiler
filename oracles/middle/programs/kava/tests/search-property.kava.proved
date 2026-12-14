@@ -1,0 +1,9 @@
+kava-proved 1
+judged	true
+traps	0
+declared-fields	0
+bindings	0
+expressions	1
+expression	0	8	24	Call	i64
+signatures	1
+signature	0	4	26	"indexOfFrom"	Unknown	[("a", Unknown), ("b", Unknown), ("c", Unknown)]

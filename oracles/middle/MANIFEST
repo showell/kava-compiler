@@ -1,14 +1,16 @@
 kava-middle-oracles 1
-commit	cbaa3958ee84d5c3a68af38a6c4abc6156afe291
-branch	master
-kava	0a68d8e64cb962cb
-found-lines	24d8ccc45bd23f03
-reader-lines	e7be512a2b2837f5
+commit	13fc2eb6e5129bdf383930293d0ee8503452a124
+branch	u5-proved
+kava	d1180a42998739e8
+found-lines	a2399814263ef9be
+reader-lines	c935bee9e451de09
+proved-lines	181f0bf975935626
 printer	oracles/roc/FoundLines.roc	03c9dc85519081d85365df6aaa09a254065ade2f
 printer	oracles/roc/ReaderLines.roc	b892f0c7935de9a559d99c50fb4053b31877f993
+printer	oracles/roc/ProvedLines.roc	0a37c368a8fef630722a1f73a4f67d9ad1215ba7
 programs	1603
-files	8015
-digest	191e2d2d19ce094e0b56536afd8c36a7
+files	9618
+digest	af7fa14238d3333fb8c776aabb49829d
 strip-js	821
 strip-refusal	782
 checked-js	821
@@ -28,6 +30,28 @@ found-refused	found	45
 reader-read	1546
 reader-refused	tokens	3
 reader-refused	reader	54
+proved-read	1001
+proved-judged	586
+proved-refused	tokens	3
+proved-refused	reader	54
+proved-refused	claims	18
+proved-refused	ghosts	4
+proved-refused	tree	21
+proved-refused	expects	8
+proved-refused	defaults	39
+proved-refused	math	9
+proved-refused	searches	2
+proved-refused	builtins	3
+proved-refused	found	45
+proved-refused	handovers	2
+proved-refused	block-functions	1
+proved-refused	early-calls	3
+proved-refused	cost	0
+proved-refused	enforced-only	7
+proved-refused	typing	345
+proved-refused	contracts	26
+proved-refused	arity	12
+proved-refused	expects-cut	0
 watched	kava/roc
 watched	js/roc
 watched	native/platform

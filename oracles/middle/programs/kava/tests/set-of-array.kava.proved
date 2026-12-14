@@ -1,0 +1,23 @@
+kava-proved 1
+judged	true
+traps	0
+declared-fields	0
+bindings	5
+binding	0	6	19	Items(i64)
+binding	1	7	9	Members(i64)
+binding	2	12	7	Items(string)
+binding	3	13	7	Members(string)
+binding	4	15	7	Members(i32)
+expressions	10
+expression	0	8	11	Call	Members(i64)
+expression	1	9	14	Member	i64
+expression	2	12	25	ArrayLit	Items(string)
+expression	3	14	11	Call	i64
+expression	4	16	21	Call	i64
+expression	5	16	22	ArrayLit	Items(i64)
+expression	6	16	41	Member	i64
+expression	7	16	56	Call	boolean
+expression	8	16	68	Member	i64
+expression	9	16	80	Member	i64
+signatures	1
+signature	0	6	1	"distinct"	Proved(i64)	[("xs", Proved(Items(i64)))]

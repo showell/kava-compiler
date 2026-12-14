@@ -1,0 +1,34 @@
+kava-proved 1
+judged	true
+traps	2
+trap	0	13	46	Overflow	i64
+trap	1	13	39	Compound("+=")	i64
+declared-fields	0
+bindings	8
+binding	0	11	17	Items(Items(i64))
+binding	1	12	7	i64
+binding	2	13	15	i64
+binding	3	13	22	i64
+binding	4	17	17	Items(Items(string))
+binding	5	18	7	string
+binding	6	19	15	string
+binding	7	19	30	Items(string)
+expressions	15
+expression	0	13	39	Binary	i64
+expression	1	13	46	Binary	i64
+expression	2	19	30	Rest	Items(string)
+expression	3	19	55	Binary	string
+expression	4	19	62	Binary	string
+expression	5	19	68	Member	i64
+expression	6	23	19	Call	i64
+expression	7	23	20	ArrayLit	Items(Items(i64))
+expression	8	23	21	ArrayLit	Items(i64)
+expression	9	23	25	ArrayLit	Items(i64)
+expression	10	23	30	ArrayLit	Items(i64)
+expression	11	23	46	Call	string
+expression	12	23	47	ArrayLit	Items(Items(string))
+expression	13	23	48	ArrayLit	Items(string)
+expression	14	23	60	ArrayLit	Items(string)
+signatures	2
+signature	0	11	1	"firsts"	Proved(i64)	[("grid", Proved(Items(Items(i64))))]
+signature	1	17	1	"labels"	Proved(string)	[("rows", Proved(Items(Items(string))))]

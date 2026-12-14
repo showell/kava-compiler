@@ -1,0 +1,12 @@
+kava-proved 1
+judged	true
+traps	1
+trap	0	6	24	Indexed	-
+declared-fields	0
+bindings	1
+binding	0	5	7	Items(string)
+expressions	3
+expression	0	5	31	Member	Items(string)
+expression	1	6	19	Call	number
+expression	2	6	24	Index	string
+signatures	0

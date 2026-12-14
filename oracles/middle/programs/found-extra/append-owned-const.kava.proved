@@ -1,0 +1,2 @@
+kava-proved 1
+refused	found	3	1	`s` is an owned `const`: it can't be given a new value

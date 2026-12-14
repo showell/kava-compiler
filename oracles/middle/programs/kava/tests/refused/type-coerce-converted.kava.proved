@@ -1,0 +1,2 @@
+kava-proved 1
+refused	typing	3	17	type: `xs` is converted, but it is an array: write `.join(",")` of it, or the one item you mean

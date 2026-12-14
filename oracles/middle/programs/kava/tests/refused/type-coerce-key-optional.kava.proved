@@ -1,0 +1,2 @@
+kava-proved 1
+refused	typing	3	16	type: `ks` is a computed key, which converts it to a string, but it is number[]: key by a string or an integer

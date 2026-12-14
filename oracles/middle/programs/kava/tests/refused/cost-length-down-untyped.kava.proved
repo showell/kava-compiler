@@ -1,0 +1,19 @@
+kava-proved 1
+judged	true
+traps	2
+trap	0	6	38	Stepped(Decrement, Postfix)	i64
+trap	1	6	43	Stepped(Increment, Postfix)	i64
+declared-fields	0
+bindings	4
+binding	0	4	15	i64
+binding	1	4	23	Record([("length", i64)])
+binding	2	5	7	i64
+binding	3	6	12	i64
+expressions	5
+expression	0	6	26	Binary	boolean
+expression	1	6	29	Member	i64
+expression	2	6	38	Step	i64
+expression	3	6	43	Step	i64
+expression	4	14	17	Call	i64
+signatures	1
+signature	0	4	1	"spin"	Proved(i64)	[("n", Proved(i64)), ("o", Proved(Record([("length", i64)])))]

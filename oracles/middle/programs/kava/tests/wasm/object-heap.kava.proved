@@ -1,0 +1,29 @@
+kava-proved 1
+judged	true
+traps	6
+trap	0	7	23	Overflow	i64
+trap	1	7	33	Overflow	i64
+trap	2	12	34	Stepped(Increment, Postfix)	i64
+trap	3	14	13	Overflow	i64
+trap	4	14	19	Overflow	i64
+trap	5	14	25	Overflow	i64
+declared-fields	0
+bindings	4
+binding	0	6	16	i64
+binding	1	11	5	i64
+binding	2	12	10	i64
+binding	3	13	9	Record([("x", i64), ("y", i64), ("z", i64)])
+expressions	11
+expression	0	7	23	Binary	i64
+expression	1	7	33	Binary	i64
+expression	2	12	24	Binary	boolean
+expression	3	12	34	Step	i64
+expression	4	13	46	Call	Record([("x", i64), ("y", i64), ("z", i64)])
+expression	5	14	13	Binary	i64
+expression	6	14	16	Member	i64
+expression	7	14	19	Binary	i64
+expression	8	14	22	Member	i64
+expression	9	14	25	Binary	i64
+expression	10	14	28	Member	i64
+signatures	1
+signature	0	6	1	"point"	Proved(Record([("x", i64), ("y", i64), ("z", i64)]))	[("i", Proved(i64))]

@@ -1,0 +1,41 @@
+kava-proved 1
+judged	true
+traps	5
+trap	0	12	15	Overflow	i64
+trap	1	18	19	Overflow	i32
+trap	2	21	19	Overflow	i64
+trap	3	25	10	Kept	i64
+trap	4	25	25	Overflow	i64
+declared-fields	2
+declared-field	0	7	3
+declared-field	1	16	3
+bindings	3
+binding	0	11	10	i64
+binding	1	20	10	i64
+binding	2	24	12	Instance("A")
+expressions	13
+expression	0	9	16	Member	i32
+expression	1	12	15	Binary	i64
+expression	2	18	16	Member	i32
+expression	3	18	19	Binary	i32
+expression	4	21	19	Binary	i64
+expression	5	25	15	Call	i64
+expression	6	25	21	Call	i32
+expression	7	25	25	Binary	i64
+expression	8	25	35	Call	i64
+expression	9	27	14	Call	i64
+expression	10	27	15	Call	Instance("A")
+expression	11	27	26	Call	i64
+expression	12	27	27	Call	Instance("B")
+signatures	11
+signature	0	6	1	""	Unknown	[("this", Proved(Instance("A")))]
+signature	1	8	3	"get"	Proved(i32)	[("this", Proved(Instance("A")))]
+signature	2	11	3	"scaled"	Proved(i64)	[("this", Proved(Instance("A"))), ("by", Proved(i64))]
+signature	3	15	1	""	Unknown	[("this", Proved(Instance("B"))), ("#arguments", Unknown)]
+signature	4	17	3	"get"	Proved(i32)	[("this", Proved(Instance("B")))]
+signature	5	20	3	"scaled"	Proved(i64)	[("this", Proved(Instance("B"))), ("factor", Proved(i64))]
+signature	6	24	1	"f"	Proved(i64)	[("a", Proved(Instance("A")))]
+signature	7	29	1	""	Unknown	[("this", Unknown)]
+signature	8	30	3	"say"	Unknown	[("this", Unknown)]
+signature	9	34	1	""	Unknown	[("this", Unknown), ("#arguments", Unknown)]
+signature	10	35	3	"say"	Unknown	[("this", Unknown)]

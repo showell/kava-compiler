@@ -1,0 +1,49 @@
+kava-proved 1
+judged	true
+traps	8
+trap	0	12	26	Overflow	i64
+trap	1	20	17	Overflow	i64
+trap	2	21	29	Overflow	i64
+trap	3	23	40	Indexed	-
+trap	4	23	50	Indexed	-
+trap	5	26	41	Overflow	i64
+trap	6	31	20	Overflow	i64
+trap	7	33	38	Indexed	-
+declared-fields	0
+bindings	13
+binding	0	9	22	Items(i64)
+binding	1	9	36	i64
+binding	2	10	7	i64
+binding	3	11	14	i64
+binding	4	17	9	Items(i64)
+binding	5	18	7	i64
+binding	6	19	14	i64
+binding	7	24	9	Items(i64)
+binding	8	25	7	i64
+binding	9	26	14	i64
+binding	10	28	9	Items(boolean)
+binding	11	29	7	i64
+binding	12	30	14	boolean
+expressions	19
+expression	0	12	11	Binary	boolean
+expression	1	12	26	Binary	i64
+expression	2	17	24	ArrayLit	Items(i64)
+expression	3	20	17	Binary	i64
+expression	4	21	11	Binary	boolean
+expression	5	21	26	Call	i64
+expression	6	21	29	Binary	i64
+expression	7	23	26	Member	i64
+expression	8	23	40	Index	i64
+expression	9	23	50	Index	i64
+expression	10	24	25	ArrayLit	Items(i64)
+expression	11	24	29	Unary	i64
+expression	12	26	41	Binary	i64
+expression	13	26	54	Call	i64
+expression	14	27	28	Member	i64
+expression	15	28	28	ArrayLit	Items(boolean)
+expression	16	31	20	Binary	i64
+expression	17	33	24	Member	i64
+expression	18	33	38	Index	boolean
+signatures	2
+signature	0	9	1	"count_below"	Proved(i64)	[("items", Proved(Items(i64))), ("limit", Proved(i64))]
+signature	1	16	1	"main"	Unknown	[]

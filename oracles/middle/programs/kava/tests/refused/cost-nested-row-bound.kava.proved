@@ -1,0 +1,24 @@
+kava-proved 1
+judged	true
+traps	3
+trap	0	5	42	Stepped(Increment, Postfix)	i64
+trap	1	5	55	Indexed	-
+trap	2	5	47	Compound("+=")	i64
+declared-fields	0
+bindings	4
+binding	0	2	16	Items(Items(i64))
+binding	1	3	7	i64
+binding	2	4	14	Items(i64)
+binding	3	5	14	i64
+expressions	9
+expression	0	5	28	Binary	boolean
+expression	1	5	33	Member	i64
+expression	2	5	42	Step	i64
+expression	3	5	47	Binary	i64
+expression	4	5	55	Index	i64
+expression	5	12	18	Call	i64
+expression	6	12	19	ArrayLit	Items(Items(i64))
+expression	7	12	20	ArrayLit	Items(i64)
+expression	8	12	28	ArrayLit	Items(i64)
+signatures	1
+signature	0	2	1	"cells"	Proved(i64)	[("grid", Proved(Items(Items(i64))))]

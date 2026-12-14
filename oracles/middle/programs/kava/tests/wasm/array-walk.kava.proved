@@ -1,0 +1,46 @@
+kava-proved 1
+judged	true
+traps	7
+trap	0	5	36	Stepped(Increment, Postfix)	i64
+trap	1	5	57	Indexed	-
+trap	2	9	24	Overflow	i32
+trap	3	10	9	Overflow	i32
+trap	4	17	9	Overflow	i32
+trap	5	25	59	Overflow	i32
+trap	6	25	55	Overflow	i32
+declared-fields	0
+bindings	14
+binding	0	4	7	Items(i32)
+binding	1	5	10	i64
+binding	2	6	12	i32
+binding	3	7	5	i32
+binding	4	8	12	i32
+binding	5	13	5	i32
+binding	6	14	12	i32
+binding	7	20	7	Items(i32)
+binding	8	21	12	i32
+binding	9	22	5	i32
+binding	10	23	7	Items(i32)
+binding	11	24	7	Items(i32)
+binding	12	25	12	i32
+binding	13	25	32	i32
+expressions	18
+expression	0	4	18	ArrayLit	Items(i32)
+expression	1	5	24	Binary	boolean
+expression	2	5	27	Member	i64
+expression	3	5	36	Step	i64
+expression	4	5	57	Index	i32
+expression	5	9	9	Binary	boolean
+expression	6	9	21	Call	i64
+expression	7	9	24	Binary	i32
+expression	8	10	9	Binary	i32
+expression	9	12	17	Member	i64
+expression	10	15	9	Binary	boolean
+expression	11	16	9	Binary	boolean
+expression	12	17	9	Binary	i32
+expression	13	20	18	ArrayLit	Items(i32)
+expression	14	23	19	ArrayLit	Items(i32)
+expression	15	24	19	ArrayLit	Items(i32)
+expression	16	25	55	Binary	i32
+expression	17	25	59	Binary	i32
+signatures	0

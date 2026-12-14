@@ -1,0 +1,25 @@
+kava-proved 1
+judged	true
+traps	3
+trap	0	5	37	Stepped(Decrement, Postfix)	i64
+trap	1	6	14	Indexed	-
+trap	2	6	19	Stepped(Increment, Postfix)	i64
+declared-fields	0
+bindings	5
+binding	0	3	15	Items(boolean)
+binding	1	3	33	i64
+binding	2	3	44	i64
+binding	3	4	7	i64
+binding	4	5	12	i64
+expressions	9
+expression	0	5	29	Binary	boolean
+expression	1	5	37	Step	i64
+expression	2	6	14	Index	boolean
+expression	3	6	19	Step	i64
+expression	4	10	17	Call	i64
+expression	5	10	18	ArrayLit	Items(boolean)
+expression	6	11	17	Call	i64
+expression	7	11	18	ArrayLit	Items(boolean)
+expression	8	11	42	Unary	i64
+signatures	1
+signature	0	3	1	"down"	Proved(i64)	[("cells", Proved(Items(boolean))), ("from", Proved(i64)), ("low", Proved(i64))]

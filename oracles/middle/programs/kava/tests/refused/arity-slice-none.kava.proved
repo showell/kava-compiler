@@ -1,0 +1,2 @@
+kava-proved 1
+refused	typing	3	18	arity: `an array's slice` takes exactly 2 arguments, and is given 0: pass both ends, `slice(start, xs.length)`, or copy with `[...xs]`

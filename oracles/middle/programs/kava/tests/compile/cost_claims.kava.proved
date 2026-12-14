@@ -1,0 +1,2 @@
+kava-proved 1
+refused	typing	32	20	type: kava doesn't know `count_N`'s types yet: write what it does with the built-ins it knows, or out of typed code

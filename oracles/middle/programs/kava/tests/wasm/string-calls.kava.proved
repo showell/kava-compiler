@@ -1,0 +1,70 @@
+kava-proved 1
+judged	true
+traps	4
+trap	0	12	26	Overflow	i32
+trap	1	16	31	Stepped(Increment, Postfix)	i32
+trap	2	24	32	Overflow	i32
+trap	3	33	29	Stepped(Increment, Postfix)	i32
+declared-fields	0
+bindings	14
+binding	0	4	16	string
+binding	1	7	16	string
+binding	2	10	17	string
+binding	3	10	28	i32
+binding	4	14	16	string
+binding	5	14	27	i32
+binding	6	15	7	string
+binding	7	16	12	i32
+binding	8	19	17	string
+binding	9	19	28	string
+binding	10	22	20	i32
+binding	11	26	5	string
+binding	12	32	5	string
+binding	13	33	10	i32
+expressions	39
+expression	0	5	20	Binary	string
+expression	1	8	12	Binary	string
+expression	2	11	9	Binary	boolean
+expression	3	12	12	Binary	string
+expression	4	12	20	Call	string
+expression	5	12	26	Binary	i32
+expression	6	16	26	Binary	boolean
+expression	7	16	31	Step	i32
+expression	8	16	36	Binary	string
+expression	9	20	11	Member	i64
+expression	10	20	19	Binary	boolean
+expression	11	20	23	Member	i64
+expression	12	23	9	Binary	boolean
+expression	13	24	12	Binary	string
+expression	14	24	18	Binary	string
+expression	15	24	29	Call	string
+expression	16	24	32	Binary	i32
+expression	17	26	22	Call	string
+expression	18	27	17	Member	i64
+expression	19	28	18	Call	string
+expression	20	28	31	Call	string
+expression	21	28	42	Call	string
+expression	22	29	19	Call	string
+expression	23	29	36	Call	string
+expression	24	29	44	Member	i64
+expression	25	30	18	Call	string
+expression	26	30	24	Call	string
+expression	27	31	19	Call	string
+expression	28	31	47	Call	string
+expression	29	31	64	Call	string
+expression	30	33	24	Binary	boolean
+expression	31	33	29	Step	i32
+expression	32	33	45	Call	string
+expression	33	33	50	Binary	string
+expression	34	34	21	Member	i64
+expression	35	35	22	Call	string
+expression	36	35	32	Call	string
+expression	37	35	38	Call	string
+expression	38	35	47	Member	i64
+signatures	6
+signature	0	4	1	"greet"	Proved(string)	[("name", Proved(string))]
+signature	1	7	1	"twice"	Proved(string)	[("s", Proved(string))]
+signature	2	10	1	"repeat"	Proved(string)	[("s", Proved(string)), ("n", Proved(i32))]
+signature	3	14	1	"shout"	Proved(string)	[("s", Proved(string)), ("n", Proved(i32))]
+signature	4	19	1	"longer"	Proved(string)	[("a", Proved(string)), ("b", Proved(string))]
+signature	5	22	1	"countdown"	Proved(string)	[("n", Proved(i32))]

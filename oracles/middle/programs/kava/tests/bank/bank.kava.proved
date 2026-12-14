@@ -1,0 +1,210 @@
+kava-proved 1
+judged	true
+traps	34
+trap	0	46	5	Compound("+=")	i64
+trap	1	47	5	Compound("+=")	i64
+trap	2	54	7	Compound("+=")	i64
+trap	3	57	5	Compound("-=")	i64
+trap	4	58	5	Compound("+=")	i64
+trap	5	71	28	Overflow	i64
+trap	6	71	42	Remainder	i64
+trap	7	80	21	Overflow	i64
+trap	8	80	29	Remainder	i64
+trap	9	80	16	Overflow	i64
+trap	10	85	35	Compound("+=")	i64
+trap	11	92	12	Overflow	i64
+trap	12	92	17	Overflow	i64
+trap	13	92	36	Remainder	i64
+trap	14	93	12	Overflow	i64
+trap	15	93	17	Overflow	i64
+trap	16	93	37	Remainder	i64
+trap	17	94	12	Overflow	i64
+trap	18	94	17	Overflow	i64
+trap	19	94	40	Remainder	i64
+trap	20	95	12	Overflow	i64
+trap	21	95	17	Overflow	i64
+trap	22	95	37	Remainder	i64
+trap	23	105	5	Stepped(Increment, Postfix)	i64
+trap	24	117	5	Stepped(Increment, Postfix)	i64
+trap	25	127	43	Remainder	i64
+trap	26	128	43	Remainder	i64
+trap	27	129	44	Remainder	i64
+trap	28	129	57	Overflow	i64
+trap	29	131	17	Overflow	i64
+trap	30	132	14	Remainder	i64
+trap	31	133	7	Compound("+=")	i64
+trap	32	134	60	Compound("+=")	i64
+trap	33	145	11	Overflow	i64
+declared-fields	6
+declared-field	0	34	3
+declared-field	1	35	3
+declared-field	2	36	3
+declared-field	3	37	3
+declared-field	4	38	3
+declared-field	5	64	3
+bindings	44
+binding	0	22	7	i64
+binding	1	23	7	i64
+binding	2	24	7	i64
+binding	3	25	7	i64
+binding	4	26	7	i64
+binding	5	27	7	i64
+binding	6	28	7	i64
+binding	7	29	7	i64
+binding	8	30	7	i64
+binding	9	31	7	i64
+binding	10	40	15	string
+binding	11	40	29	i64
+binding	12	45	11	i64
+binding	13	52	12	i64
+binding	14	66	15	i64
+binding	15	79	18	i64
+binding	16	83	21	Items(Instance("Account"))
+binding	17	84	7	i64
+binding	18	85	14	Instance("Account")
+binding	19	89	24	Items(Instance("Account"))
+binding	20	90	7	i64
+binding	21	91	14	Instance("Account")
+binding	22	101	26	Record([("accounts", Items(Instance("Account"))), ("ledger", Record([("total", i64), ("audits", i64), ("unbalanced", i64)])), ("random", Instance("Random"))])
+binding	23	101	38	i64
+binding	24	101	50	i64
+binding	25	102	7	i64
+binding	26	103	14	Instance("Account")
+binding	27	110	26	Record([("accounts", Items(Instance("Account"))), ("ledger", Record([("total", i64), ("audits", i64), ("unbalanced", i64)])), ("random", Instance("Random"))])
+binding	28	110	38	i64
+binding	29	110	50	i64
+binding	30	111	7	i64
+binding	31	112	14	Instance("Account")
+binding	32	124	24	Record([("accounts", Items(Instance("Account"))), ("ledger", Record([("total", i64), ("audits", i64), ("unbalanced", i64)])), ("random", Instance("Random"))])
+binding	33	124	36	i64
+binding	34	124	47	i64
+binding	35	125	7	i64
+binding	36	127	11	i64
+binding	37	128	11	i64
+binding	38	129	11	i64
+binding	39	141	11	Items(Instance("Account"))
+binding	40	142	7	i64
+binding	41	147	9	i64
+binding	42	148	11	Record([("accounts", Items(Instance("Account"))), ("ledger", Record([("total", i64), ("audits", i64), ("unbalanced", i64)])), ("random", Instance("Random"))])
+binding	43	150	9	i64
+expressions	107
+expression	0	46	5	Binary	i64
+expression	1	46	5	Member	i64
+expression	2	47	5	Binary	i64
+expression	3	47	5	Member	i64
+expression	4	53	16	Binary	boolean
+expression	5	53	22	Member	i64
+expression	6	54	7	Binary	i64
+expression	7	54	7	Member	i64
+expression	8	57	5	Binary	i64
+expression	9	57	5	Member	i64
+expression	10	58	5	Binary	i64
+expression	11	58	5	Member	i64
+expression	12	71	22	Member	i64
+expression	13	71	28	Binary	i64
+expression	14	71	42	Binary	i64
+expression	15	72	16	Member	i64
+expression	16	80	16	Binary	i64
+expression	17	80	21	Binary	i64
+expression	18	80	29	Binary	i64
+expression	19	85	35	Binary	i64
+expression	20	85	51	Member	i64
+expression	21	92	12	Binary	i64
+expression	22	92	17	Binary	i64
+expression	23	92	26	Member	i64
+expression	24	92	36	Binary	i64
+expression	25	93	12	Binary	i64
+expression	26	93	17	Binary	i64
+expression	27	93	26	Member	i64
+expression	28	93	37	Binary	i64
+expression	29	94	12	Binary	i64
+expression	30	94	17	Binary	i64
+expression	31	94	26	Member	i64
+expression	32	94	40	Binary	i64
+expression	33	95	12	Binary	i64
+expression	34	95	17	Binary	i64
+expression	35	95	26	Member	i64
+expression	36	95	37	Binary	i64
+expression	37	103	29	Member	Items(Instance("Account"))
+expression	38	104	11	Binary	boolean
+expression	39	104	45	Call	boolean
+expression	40	105	5	Step	i64
+expression	41	112	29	Member	Items(Instance("Account"))
+expression	42	113	11	Binary	boolean
+expression	43	117	5	Step	i64
+expression	44	126	15	Binary	boolean
+expression	45	127	28	Member	Instance("Random")
+expression	46	127	40	Call	i64
+expression	47	127	43	Binary	i64
+expression	48	128	28	Member	Instance("Random")
+expression	49	128	40	Call	i64
+expression	50	128	43	Binary	i64
+expression	51	129	29	Member	Instance("Random")
+expression	52	129	41	Call	i64
+expression	53	129	44	Binary	i64
+expression	54	129	57	Binary	i64
+expression	55	130	15	Binary	boolean
+expression	56	130	37	Call	boolean
+expression	57	130	75	Call	boolean
+expression	58	131	17	Binary	i64
+expression	59	132	14	Binary	i64
+expression	60	132	28	Binary	boolean
+expression	61	133	7	Binary	i64
+expression	62	133	7	Member	i64
+expression	63	133	11	Member	Record([("total", i64), ("audits", i64), ("unbalanced", i64)])
+expression	64	134	16	Call	i64
+expression	65	134	26	Member	Items(Instance("Account"))
+expression	66	134	37	Binary	boolean
+expression	67	134	45	Member	Record([("total", i64), ("audits", i64), ("unbalanced", i64)])
+expression	68	134	52	Member	i64
+expression	69	134	60	Binary	i64
+expression	70	134	60	Member	i64
+expression	71	134	64	Member	Record([("total", i64), ("audits", i64), ("unbalanced", i64)])
+expression	72	141	33	ArrayLit	Items(Instance("Account"))
+expression	73	143	12	Binary	boolean
+expression	74	144	18	Call	i64
+expression	75	144	19	Call	Instance("Account")
+expression	76	144	39	Binary	string
+expression	77	144	51	Call	i64
+expression	78	145	11	Binary	i64
+expression	79	147	27	Call	i64
+expression	80	148	106	Call	Instance("Random")
+expression	81	149	19	Call	Record([("accounts", Items(Instance("Account"))), ("ledger", Record([("total", i64), ("audits", i64), ("unbalanced", i64)])), ("random", Instance("Random"))])
+expression	82	150	30	Call	i64
+expression	83	150	40	Member	Items(Instance("Account"))
+expression	84	151	19	Call	Record([("accounts", Items(Instance("Account"))), ("ledger", Record([("total", i64), ("audits", i64), ("unbalanced", i64)])), ("random", Instance("Random"))])
+expression	85	153	21	Binary	boolean
+expression	86	153	57	Binary	string
+expression	87	153	68	Binary	string
+expression	88	153	84	Binary	string
+expression	89	153	92	Binary	string
+expression	90	153	130	Binary	string
+expression	91	153	141	Binary	string
+expression	92	153	157	Binary	string
+expression	93	153	165	Binary	string
+expression	94	153	176	Binary	string
+expression	95	154	25	Binary	string
+expression	96	154	31	Member	Record([("total", i64), ("audits", i64), ("unbalanced", i64)])
+expression	97	154	38	Member	i64
+expression	98	154	46	Binary	string
+expression	99	154	64	Binary	string
+expression	100	154	70	Member	Record([("total", i64), ("audits", i64), ("unbalanced", i64)])
+expression	101	154	77	Member	i64
+expression	102	155	23	Binary	string
+expression	103	155	35	Binary	string
+expression	104	155	67	Binary	string
+expression	105	155	77	Call	i64
+expression	106	155	87	Member	Items(Instance("Account"))
+signatures	12
+signature	0	40	3	""	Unknown	[("this", Proved(Instance("Account"))), ("name", Proved(string)), ("balance", Proved(i64))]
+signature	1	45	3	"deposit"	Unknown	[("this", Proved(Instance("Account"))), ("amount", Proved(i64))]
+signature	2	52	3	"withdraw"	Proved(boolean)	[("this", Proved(Instance("Account"))), ("amount", Proved(i64))]
+signature	3	66	3	""	Unknown	[("this", Proved(Instance("Random"))), ("seed", Proved(i64))]
+signature	4	70	3	"next"	Proved(i64)	[("this", Proved(Instance("Random")))]
+signature	5	79	1	"opening"	Proved(i64)	[("i", Proved(i64))]
+signature	6	83	1	"audit"	Proved(i64)	[("accounts", Proved(Items(Instance("Account"))))]
+signature	7	89	1	"checksum"	Proved(i64)	[("accounts", Proved(Items(Instance("Account"))))]
+signature	8	101	1	"withdrawn"	Proved(boolean)	[("bank", Proved(Record([("accounts", Items(Instance("Account"))), ("ledger", Record([("total", i64), ("audits", i64), ("unbalanced", i64)])), ("random", Instance("Random"))]))), ("payer", Proved(i64)), ("amount", Proved(i64))]
+signature	9	110	1	"deposited"	Proved(boolean)	[("bank", Proved(Record([("accounts", Items(Instance("Account"))), ("ledger", Record([("total", i64), ("audits", i64), ("unbalanced", i64)])), ("random", Instance("Random"))]))), ("payee", Proved(i64)), ("amount", Proved(i64))]
+signature	10	124	1	"transfers"	Proved(Record([("accounts", Items(Instance("Account"))), ("ledger", Record([("total", i64), ("audits", i64), ("unbalanced", i64)])), ("random", Instance("Random"))]))	[("bank", Proved(Record([("accounts", Items(Instance("Account"))), ("ledger", Record([("total", i64), ("audits", i64), ("unbalanced", i64)])), ("random", Instance("Random"))]))), ("from", Proved(i64)), ("to", Proved(i64))]
+signature	11	140	1	"race"	Unknown	[]

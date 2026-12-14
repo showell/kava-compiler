@@ -1,0 +1,2 @@
+kava-proved 1
+refused	typing	7	20	type: `shelf.sort(a function)` has no known type (`shelf` is an object written with no type), and `order` is i32: give `shelf` a record type where it is written: `const shelf: { <field>: <type>, ... } = { ... }`

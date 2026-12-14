@@ -1,0 +1,2 @@
+kava-proved 1
+refused	typing	3	14	type: `xs` is number[], and the array it goes in has no type, so untyped code could change it: write it with a type: `const written: <its type> = ...`

@@ -1,0 +1,97 @@
+kava-proved 1
+judged	true
+traps	9
+trap	0	18	35	Stepped(Increment, Postfix)	i32
+trap	1	18	40	Stepped(Increment, Postfix)	i32
+trap	2	34	22	Overflow	i32
+trap	3	48	12	Overflow	i32
+trap	4	54	31	Stepped(Increment, Postfix)	i32
+trap	5	54	36	Compound("+=")	i32
+trap	6	67	22	Remainder	i32
+trap	7	67	5	Compound("+=")	i32
+trap	8	68	9	Divided	i32
+declared-fields	0
+bindings	29
+binding	0	5	16	i32
+binding	1	5	24	i32
+binding	2	5	33	i32
+binding	3	13	15	i32
+binding	4	13	26	i32
+binding	5	13	35	i32
+binding	6	17	7	i32
+binding	7	18	12	i32
+binding	8	23	15	i32
+binding	9	23	23	i32
+binding	10	23	31	i32
+binding	11	24	7	i32
+binding	12	26	7	i32
+binding	13	33	17	i32
+binding	14	33	26	i32
+binding	15	34	7	i32
+binding	16	40	18	i32
+binding	17	40	26	i32
+binding	18	40	34	i32
+binding	19	41	9	i32
+binding	20	42	9	i32
+binding	21	47	15	i32
+binding	22	52	16	i32
+binding	23	53	7	i32
+binding	24	54	12	i32
+binding	25	60	18	i32
+binding	26	63	20	i32
+binding	27	64	7	i32
+binding	28	65	7	i32
+expressions	43
+expression	0	6	9	Binary	boolean
+expression	1	7	9	Binary	boolean
+expression	2	18	29	Binary	boolean
+expression	3	18	35	Step	i32
+expression	4	18	40	Step	i32
+expression	5	25	12	Binary	boolean
+expression	6	27	10	Binary	boolean
+expression	7	28	12	Binary	boolean
+expression	8	28	30	Call	i32
+expression	9	34	22	Binary	i32
+expression	10	35	12	Binary	boolean
+expression	11	36	14	Call	i32
+expression	12	41	29	Call	i32
+expression	13	41	41	Call	i32
+expression	14	42	27	Call	i32
+expression	15	42	43	Call	i32
+expression	16	43	12	Binary	boolean
+expression	17	43	30	Call	i32
+expression	18	48	12	Binary	i32
+expression	19	54	26	Binary	boolean
+expression	20	54	31	Step	i32
+expression	21	54	36	Binary	i32
+expression	22	54	47	Call	i32
+expression	23	66	12	Binary	boolean
+expression	24	67	5	Binary	i32
+expression	25	67	19	Call	i32
+expression	26	67	22	Binary	i32
+expression	27	68	17	Call	i32
+expression	28	73	18	Call	i32
+expression	29	73	34	Call	i32
+expression	30	73	35	Unary	i32
+expression	31	73	50	Call	i32
+expression	32	73	66	Call	i32
+expression	33	74	19	Call	i32
+expression	34	74	32	Call	i32
+expression	35	74	43	Call	i32
+expression	36	74	53	Call	i32
+expression	37	75	20	Call	i32
+expression	38	75	39	Call	i32
+expression	39	75	40	Unary	i32
+expression	40	75	60	Call	i32
+expression	41	76	22	Call	i32
+expression	42	76	38	Call	i32
+signatures	9
+signature	0	5	1	"clamp"	Proved(i32)	[("x", Proved(i32)), ("lo", Proved(i32)), ("hi", Proved(i32))]
+signature	1	13	1	"fill"	Proved(i32)	[("from", Proved(i32)), ("to", Proved(i32)), ("width", Proved(i32))]
+signature	2	23	1	"span"	Proved(i32)	[("a", Proved(i32)), ("b", Proved(i32)), ("width", Proved(i32))]
+signature	3	33	1	"before"	Proved(i32)	[("to", Proved(i32)), ("width", Proved(i32))]
+signature	4	40	1	"clipped"	Proved(i32)	[("a", Proved(i32)), ("b", Proved(i32)), ("width", Proved(i32))]
+signature	5	47	1	"next"	Proved(i32)	[("n", Proved(i32))]
+signature	6	52	1	"total"	Proved(i32)	[("n", Proved(i32))]
+signature	7	60	1	"digit16"	Proved(i32)	[("d", Proved(i32))]
+signature	8	63	1	"digit_sum"	Proved(i32)	[("n", Proved(i32))]

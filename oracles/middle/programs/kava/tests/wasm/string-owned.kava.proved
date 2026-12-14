@@ -1,0 +1,238 @@
+kava-proved 1
+judged	true
+traps	9
+trap	0	22	34	Kept	number
+trap	1	33	15	Kept	number
+trap	2	45	10	Kept	number
+trap	3	67	18	Kept	number
+trap	4	80	10	Kept	number
+trap	5	92	10	Kept	number
+trap	6	138	15	Kept	number
+trap	7	152	15	Kept	number
+trap	8	162	42	Kept	number
+declared-fields	0
+bindings	66
+binding	0	13	17	Items(string)
+binding	1	14	7	string
+binding	2	15	14	string
+binding	3	20	19	number
+binding	4	21	9	string
+binding	5	22	9	string
+binding	6	27	17	Record([("label", string), ("n", number)])
+binding	7	27	27	Items(string)
+binding	8	27	43	number
+binding	9	28	9	Items(number)
+binding	10	29	12	number
+binding	11	30	11	string
+binding	12	35	7	number
+binding	13	36	14	number
+binding	14	41	15	string
+binding	15	44	16	string
+binding	16	47	17	number
+binding	17	48	9	Items(string)
+binding	18	49	7	number
+binding	19	50	12	number
+binding	20	51	11	string
+binding	21	53	11	string
+binding	22	60	18	number
+binding	23	61	9	Items(string)
+binding	24	62	7	string
+binding	25	63	12	number
+binding	26	64	11	string
+binding	27	66	11	string
+binding	28	75	18	number
+binding	29	76	7	string
+binding	30	77	12	number
+binding	31	79	11	string
+binding	32	87	21	number
+binding	33	88	7	string
+binding	34	89	12	number
+binding	35	91	11	string
+binding	36	96	24	number
+binding	37	97	9	Items(string)
+binding	38	98	7	string
+binding	39	99	12	number
+binding	40	102	11	string
+binding	41	107	24	number
+binding	42	108	9	Items(string)
+binding	43	109	7	string
+binding	44	110	12	number
+binding	45	113	11	string
+binding	46	120	20	number
+binding	47	121	9	Items(string)
+binding	48	122	12	number
+binding	49	123	9	string
+binding	50	125	11	string
+binding	51	133	20	number
+binding	52	134	9	Items(number)
+binding	53	135	7	string
+binding	54	136	12	number
+binding	55	137	11	string
+binding	56	141	7	number
+binding	57	142	14	number
+binding	58	147	17	number
+binding	59	148	9	Items(number)
+binding	60	149	7	string
+binding	61	150	12	number
+binding	62	158	7	Record([("label", string), ("n", number)])
+binding	63	159	7	Items(string)
+binding	64	160	5	number
+binding	65	161	10	number
+expressions	142
+expression	0	15	32	Binary	string
+expression	1	15	36	Binary	string
+expression	2	21	31	Binary	string
+expression	3	22	28	Binary	string
+expression	4	22	32	Binary	string
+expression	5	22	42	Call	number
+expression	6	22	50	Member	i64
+expression	7	28	26	ArrayLit	Items(number)
+expression	8	29	29	Binary	boolean
+expression	9	29	34	Step	number
+expression	10	30	31	Binary	string
+expression	11	31	21	Binary	string
+expression	12	32	14	Call	i64
+expression	13	32	19	Binary	string
+expression	14	33	14	Call	i64
+expression	15	33	23	Call	number
+expression	16	33	29	Member	i64
+expression	17	36	31	Binary	number
+expression	18	45	18	Call	number
+expression	19	45	20	Member	i64
+expression	20	48	25	ArrayLit	Items(string)
+expression	21	50	29	Binary	boolean
+expression	22	50	34	Step	number
+expression	23	51	30	Binary	string
+expression	24	52	11	Binary	number
+expression	25	52	18	Call	number
+expression	26	53	30	Call	string
+expression	27	53	35	Binary	string
+expression	28	54	13	Call	i64
+expression	29	56	16	Call	string
+expression	30	56	22	Binary	string
+expression	31	61	25	ArrayLit	Items(string)
+expression	32	63	29	Binary	boolean
+expression	33	63	34	Step	number
+expression	34	65	5	Binary	string
+expression	35	66	31	Binary	string
+expression	36	67	13	Call	i64
+expression	37	67	16	Binary	string
+expression	38	67	26	Call	number
+expression	39	67	32	Member	i64
+expression	40	69	16	Call	string
+expression	41	69	22	Binary	string
+expression	42	77	29	Binary	boolean
+expression	43	77	34	Step	number
+expression	44	78	5	Binary	string
+expression	45	78	12	Binary	number
+expression	46	78	16	Binary	boolean
+expression	47	79	31	Binary	string
+expression	48	80	5	Binary	string
+expression	49	80	18	Call	number
+expression	50	80	24	Member	i64
+expression	51	80	33	Binary	boolean
+expression	52	82	12	Binary	string
+expression	53	89	29	Binary	boolean
+expression	54	89	34	Step	number
+expression	55	90	5	Binary	string
+expression	56	90	12	Binary	number
+expression	57	90	16	Binary	boolean
+expression	58	91	31	Binary	string
+expression	59	92	5	Binary	string
+expression	60	92	18	Call	number
+expression	61	92	24	Member	i64
+expression	62	92	33	Binary	boolean
+expression	63	97	25	ArrayLit	Items(string)
+expression	64	99	29	Binary	boolean
+expression	65	99	34	Step	number
+expression	66	100	5	Binary	string
+expression	67	101	11	Binary	number
+expression	68	101	15	Binary	boolean
+expression	69	101	30	Call	i64
+expression	70	102	31	Binary	string
+expression	71	103	13	Call	i64
+expression	72	105	16	Call	string
+expression	73	105	22	Binary	string
+expression	74	108	25	ArrayLit	Items(string)
+expression	75	110	29	Binary	boolean
+expression	76	110	34	Step	number
+expression	77	111	5	Binary	string
+expression	78	112	11	Binary	number
+expression	79	112	15	Binary	boolean
+expression	80	112	30	Call	i64
+expression	81	112	35	Call	string
+expression	82	113	31	Binary	string
+expression	83	114	13	Call	i64
+expression	84	116	16	Call	string
+expression	85	121	25	ArrayLit	Items(string)
+expression	86	122	29	Binary	boolean
+expression	87	122	34	Step	number
+expression	88	124	11	Binary	string
+expression	89	125	31	Binary	string
+expression	90	126	13	Call	i64
+expression	91	127	13	Call	i64
+expression	92	127	15	Member	i64
+expression	93	127	23	Binary	boolean
+expression	94	129	16	Call	string
+expression	95	134	26	ArrayLit	Items(number)
+expression	96	136	29	Binary	boolean
+expression	97	136	34	Step	number
+expression	98	137	39	Call	string
+expression	99	137	48	Binary	number
+expression	100	138	14	Call	i64
+expression	101	138	23	Call	number
+expression	102	138	25	Member	i64
+expression	103	142	31	Binary	number
+expression	104	143	15	Binary	string
+expression	105	143	21	Binary	string
+expression	106	148	26	ArrayLit	Items(number)
+expression	107	150	29	Binary	boolean
+expression	108	150	37	Step	number
+expression	109	151	16	Binary	string
+expression	110	151	20	Binary	string
+expression	111	151	26	Binary	string
+expression	112	151	30	Binary	number
+expression	113	152	14	Call	i64
+expression	114	152	23	Call	number
+expression	115	152	28	Member	i64
+expression	116	153	11	Binary	boolean
+expression	117	155	15	Binary	string
+expression	118	155	21	Member	i64
+expression	119	159	24	ArrayLit	Items(string)
+expression	120	161	27	Binary	boolean
+expression	121	161	33	Step	number
+expression	122	162	17	Binary	number
+expression	123	162	25	Call	number
+expression	124	162	40	Binary	number
+expression	125	162	50	Call	number
+expression	126	162	59	Call	string
+expression	127	162	62	Member	i64
+expression	128	164	23	Member	string
+expression	129	164	37	Call	string
+expression	130	164	43	Member	i64
+expression	131	165	21	Call	string
+expression	132	165	32	Call	string
+expression	133	166	20	Call	string
+expression	134	167	22	Call	string
+expression	135	168	22	Call	string
+expression	136	169	19	Call	string
+expression	137	169	30	Call	string
+expression	138	170	20	Call	string
+expression	139	170	36	Call	string
+expression	140	171	26	Call	string
+expression	141	171	45	Call	string
+signatures	14
+signature	0	13	1	"joined"	Proved(string)	[("a", Proved(Items(string)))]
+signature	1	20	1	"returned"	Proved(string)	[("k", Proved(number))]
+signature	2	27	1	"stored"	Proved(number)	[("box", Proved(Record([("label", string), ("n", number)]))), ("into", Proved(Items(string))), ("n", Proved(number))]
+signature	3	41	1	"same"	Proved(string)	[("s", Proved(string))]
+signature	4	44	1	"width"	Proved(number)	[("s", Proved(string))]
+signature	5	47	1	"passed"	Proved(string)	[("n", Proved(number))]
+signature	6	60	1	"aliased"	Proved(string)	[("n", Proved(number))]
+signature	7	75	1	"carried"	Proved(string)	[("n", Proved(number))]
+signature	8	87	1	"carriedOut"	Proved(string)	[("n", Proved(number))]
+signature	9	96	1	"carriedPushed"	Proved(string)	[("n", Proved(number))]
+signature	10	107	1	"carriedHanded"	Proved(string)	[("n", Proved(number))]
+signature	11	120	1	"constants"	Proved(string)	[("n", Proved(number))]
+signature	12	133	1	"templates"	Proved(string)	[("n", Proved(number))]
+signature	13	147	1	"broken"	Proved(string)	[("n", Proved(number))]

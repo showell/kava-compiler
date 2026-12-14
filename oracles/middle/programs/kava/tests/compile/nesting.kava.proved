@@ -1,0 +1,22 @@
+kava-proved 1
+judged	true
+traps	4
+trap	0	20	39	Stepped(Increment, Postfix)	i32
+trap	1	21	13	Remainder	i32
+trap	2	22	21	Overflow	i32
+trap	3	24	21	Overflow	i32
+declared-fields	0
+bindings	3
+binding	0	17	17	i32
+binding	1	18	7	i32
+binding	2	20	12	i32
+expressions	7
+expression	0	20	30	Binary	boolean
+expression	1	20	39	Step	i32
+expression	2	21	13	Binary	i32
+expression	3	21	17	Binary	boolean
+expression	4	22	21	Binary	i32
+expression	5	24	21	Binary	i32
+expression	6	32	19	Call	i32
+signatures	1
+signature	0	17	1	"search"	Proved(i32)	[("limit", Proved(i32))]

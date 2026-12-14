@@ -1,0 +1,41 @@
+kava-proved 1
+judged	true
+traps	5
+trap	0	5	12	Overflow	i32
+trap	1	9	12	Remainder	i32
+trap	2	14	18	Overflow	i32
+trap	3	16	30	Overflow	i32
+trap	4	22	17	Overflow	i32
+declared-fields	0
+bindings	3
+binding	0	4	17	i32
+binding	1	8	16	i32
+binding	2	16	7	i32
+expressions	24
+expression	0	5	12	Binary	i32
+expression	1	9	12	Binary	i32
+expression	2	9	16	Binary	boolean
+expression	3	12	14	Call	i32
+expression	4	12	18	Binary	boolean
+expression	5	13	13	Call	string
+expression	6	13	17	Binary	boolean
+expression	7	14	14	Call	i32
+expression	8	14	18	Binary	i32
+expression	9	14	26	Call	i32
+expression	10	14	30	Binary	boolean
+expression	11	14	39	Unary	boolean
+expression	12	14	46	Call	string
+expression	13	14	50	Binary	boolean
+expression	14	16	26	Call	i32
+expression	15	16	30	Binary	i32
+expression	16	17	25	Call	string
+expression	17	18	14	Binary	boolean
+expression	18	21	14	Call	i32
+expression	19	22	3	Unary	i32
+expression	20	22	7	Binary	boolean
+expression	21	22	17	Binary	i32
+expression	22	23	13	Call	string
+expression	23	24	3	Binary	boolean
+signatures	2
+signature	0	4	1	"square"	Proved(i32)	[("n", Proved(i32))]
+signature	1	8	1	"label"	Proved(string)	[("n", Proved(i32))]

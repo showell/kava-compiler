@@ -1,0 +1,64 @@
+kava-proved 1
+judged	true
+traps	11
+trap	0	10	39	Stepped(Increment, Postfix)	i64
+trap	1	11	5	Compound("+=")	i64
+trap	2	12	16	Stepped(Increment, Postfix)	i64
+trap	3	22	12	Indexed	-
+trap	4	28	39	Stepped(Increment, Postfix)	i64
+trap	5	28	55	Indexed	-
+trap	6	29	23	Compound("+=")	i64
+trap	7	30	21	Overflow	i64
+trap	8	39	29	Overflow	i64
+trap	9	41	31	Stepped(Increment, Postfix)	i64
+trap	10	41	36	Compound("+=")	i64
+declared-fields	0
+bindings	15
+binding	0	7	18	Items(i64)
+binding	1	8	7	i64
+binding	2	9	7	i64
+binding	3	10	12	i64
+binding	4	21	16	Items(i64)
+binding	5	25	17	Items(i64)
+binding	6	26	9	Items(i64)
+binding	7	27	7	i64
+binding	8	28	12	i64
+binding	9	29	14	i64
+binding	10	37	18	Items(i64)
+binding	11	38	7	i64
+binding	12	39	14	i64
+binding	13	40	7	i64
+binding	14	41	12	i64
+expressions	27
+expression	0	10	26	Binary	boolean
+expression	1	10	30	Member	i64
+expression	2	10	39	Step	i64
+expression	3	11	5	Binary	i64
+expression	4	12	11	Binary	boolean
+expression	5	12	16	Step	i64
+expression	6	22	12	Index	i64
+expression	7	26	22	ArrayLit	Items(i64)
+expression	8	28	26	Binary	boolean
+expression	9	28	30	Member	i64
+expression	10	28	39	Step	i64
+expression	11	28	52	Call	i64
+expression	12	28	55	Index	i64
+expression	13	29	23	Binary	i64
+expression	14	29	33	Call	i64
+expression	15	30	13	Member	i64
+expression	16	30	21	Binary	i64
+expression	17	39	29	Binary	i64
+expression	18	41	26	Binary	boolean
+expression	19	41	31	Step	i64
+expression	20	41	36	Binary	i64
+expression	21	49	20	Call	i64
+expression	22	49	21	ArrayLit	Items(i64)
+expression	23	49	39	Call	i64
+expression	24	49	40	ArrayLit	Items(i64)
+expression	25	49	56	Call	i64
+expression	26	49	57	ArrayLit	Items(i64)
+signatures	4
+signature	0	7	1	"counted"	Proved(i64)	[("xs", Proved(Items(i64)))]
+signature	1	21	1	"first"	Proved(i64)	[("vs", Proved(Items(i64)))]
+signature	2	25	1	"copied"	Proved(i64)	[("xs", Proved(Items(i64)))]
+signature	3	37	1	"tallied"	Proved(i64)	[("xs", Proved(Items(i64)))]

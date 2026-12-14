@@ -1,0 +1,198 @@
+kava-proved 1
+judged	true
+traps	52
+trap	0	10	33	Overflow	i32
+trap	1	15	31	Stepped(Increment, Postfix)	i32
+trap	2	24	27	Overflow	i32
+trap	3	24	41	Overflow	i32
+trap	4	25	25	Converted(i32)	i32
+trap	5	28	34	Overflow	i32
+trap	6	28	39	Stepped(Increment, Postfix)	i32
+trap	7	28	72	Overflow	i32
+trap	8	29	44	Overflow	i32
+trap	9	29	34	Overflow	i32
+trap	10	29	50	Stepped(Increment, Postfix)	i32
+trap	11	29	83	Overflow	i32
+trap	12	31	34	Overflow	i32
+trap	13	31	44	Stepped(Increment, Postfix)	i32
+trap	14	33	5	Stored	-
+trap	15	34	5	Stored	-
+trap	16	36	38	Overflow	i32
+trap	17	36	34	Overflow	i32
+trap	18	37	3	Stored	-
+trap	19	38	10	Overflow	i32
+trap	20	38	3	Stored	-
+trap	21	39	20	Overflow	i32
+trap	22	39	3	Stored	-
+trap	23	42	16	Overflow	i32
+trap	24	42	21	Overflow	i32
+trap	25	42	27	Remainder	i32
+trap	26	46	36	Stepped(Increment, Postfix)	i32
+trap	27	46	67	Remainder	i32
+trap	28	46	60	Overflow	i32
+trap	29	46	47	Divided	i32
+trap	30	54	31	Stepped(Increment, Postfix)	i32
+trap	31	56	36	Stepped(Increment, Postfix)	i32
+trap	32	57	7	Stored	-
+trap	33	58	7	Stored	-
+trap	34	59	7	Stored	-
+trap	35	61	36	Stepped(Increment, Postfix)	i32
+trap	36	63	42	Remainder	i32
+trap	37	64	72	Overflow	i32
+trap	38	64	36	Stored	-
+trap	39	65	27	Remainder	i32
+trap	40	65	52	Remainder	i32
+trap	41	65	66	Overflow	i32
+trap	42	65	62	Overflow	i32
+trap	43	68	20	Overflow	i64
+trap	44	68	53	Converted(i32)	i32
+trap	45	68	72	Overflow	i32
+trap	46	68	36	Kept	i64
+trap	47	68	34	Overflow	i64
+trap	48	68	105	Remainder	i32
+trap	49	68	80	Kept	i64
+trap	50	68	78	Overflow	i64
+trap	51	68	115	Remainder	i64
+declared-fields	0
+bindings	36
+binding	0	9	15	Items(i32)
+binding	1	9	26	i32
+binding	2	10	14	i32
+binding	3	13	17	i32
+binding	4	13	25	i32
+binding	5	14	9	Items(i32)
+binding	6	15	12	i32
+binding	7	18	21	Record([("pool", Items(i32)), ("wofs", Items(i32)), ("wlen", Items(i32)), ("wcap", Items(i32))])
+binding	8	18	81	i32
+binding	9	18	91	i32
+binding	10	18	105	i32
+binding	11	19	9	Items(i32)
+binding	12	20	9	Items(i32)
+binding	13	21	9	i32
+binding	14	22	9	i32
+binding	15	24	11	i32
+binding	16	25	11	i32
+binding	17	27	13	i32
+binding	18	28	16	i32
+binding	19	29	16	i32
+binding	20	31	16	i32
+binding	21	36	9	i32
+binding	22	41	20	i32
+binding	23	44	18	i32
+binding	24	44	26	i32
+binding	25	45	7	i32
+binding	26	46	12	i32
+binding	27	50	9	i32
+binding	28	51	9	Record([("pool", Items(i32)), ("wofs", Items(i32)), ("wlen", Items(i32)), ("wcap", Items(i32))])
+binding	29	52	7	i32
+binding	30	53	7	i64
+binding	31	54	12	i32
+binding	32	56	14	i32
+binding	33	61	14	i32
+binding	34	63	13	i32
+binding	35	67	11	Items(i32)
+expressions	97
+expression	0	10	27	Call	Items(i32)
+expression	1	10	33	Binary	i32
+expression	2	14	22	ArrayLit	Items(i32)
+expression	3	15	26	Binary	boolean
+expression	4	15	31	Step	i32
+expression	5	15	44	Call	i64
+expression	6	19	25	Member	Items(i32)
+expression	7	20	25	Member	Items(i32)
+expression	8	21	22	Call	i32
+expression	9	21	25	Member	Items(i32)
+expression	10	22	24	Call	i32
+expression	11	22	27	Member	Items(i32)
+expression	12	23	9	Binary	boolean
+expression	13	24	27	Binary	i32
+expression	14	24	33	Binary	boolean
+expression	15	24	41	Binary	i32
+expression	16	25	30	Call	i32
+expression	17	25	35	Member	i64
+expression	18	26	11	Binary	boolean
+expression	19	27	31	Call	i32
+expression	20	28	30	Binary	boolean
+expression	21	28	34	Binary	i32
+expression	22	28	39	Step	i32
+expression	23	28	53	Call	i64
+expression	24	28	58	Call	i32
+expression	25	28	72	Binary	i32
+expression	26	29	30	Binary	boolean
+expression	27	29	34	Binary	i32
+expression	28	29	44	Binary	i32
+expression	29	29	50	Step	i32
+expression	30	29	64	Call	i64
+expression	31	29	69	Call	i32
+expression	32	29	83	Binary	i32
+expression	33	31	30	Binary	boolean
+expression	34	31	34	Binary	i32
+expression	35	31	44	Step	i32
+expression	36	31	58	Call	i64
+expression	37	31	63	Call	i32
+expression	38	34	7	Member	Items(i32)
+expression	39	36	22	Call	i32
+expression	40	36	34	Binary	i32
+expression	41	36	38	Binary	i32
+expression	42	38	10	Binary	i32
+expression	43	39	5	Member	Items(i32)
+expression	44	39	20	Binary	i32
+expression	45	42	16	Binary	i32
+expression	46	42	21	Binary	i32
+expression	47	42	27	Binary	i32
+expression	48	46	26	Binary	boolean
+expression	49	46	36	Step	i32
+expression	50	46	55	Call	i32
+expression	51	46	60	Binary	i32
+expression	52	46	67	Binary	i32
+expression	53	51	84	Call	Items(i32)
+expression	54	51	104	Call	Items(i32)
+expression	55	51	127	Call	Items(i32)
+expression	56	51	150	Call	Items(i32)
+expression	57	54	26	Binary	boolean
+expression	58	54	31	Step	i32
+expression	59	55	21	Call	Items(i32)
+expression	60	56	28	Binary	boolean
+expression	61	56	36	Step	i32
+expression	62	57	9	Member	Items(i32)
+expression	63	58	9	Member	Items(i32)
+expression	64	59	9	Member	Items(i32)
+expression	65	61	28	Binary	boolean
+expression	66	61	36	Step	i32
+expression	67	62	23	Call	i32
+expression	68	63	32	Call	i32
+expression	69	63	42	Binary	i32
+expression	70	64	15	Call	i32
+expression	71	64	18	Member	Items(i32)
+expression	72	64	31	Binary	boolean
+expression	73	64	38	Member	Items(i32)
+expression	74	64	56	Call	i32
+expression	75	64	59	Member	Items(i32)
+expression	76	64	72	Binary	i32
+expression	77	65	27	Binary	i32
+expression	78	65	42	Call	i32
+expression	79	65	52	Binary	i32
+expression	80	65	62	Binary	i32
+expression	81	65	66	Binary	i32
+expression	82	67	27	Member	Items(i32)
+expression	83	68	20	Binary	i64
+expression	84	68	26	Member	i64
+expression	85	68	34	Binary	i64
+expression	86	68	41	Call	i64
+expression	87	68	46	Call	i32
+expression	88	68	58	Call	i32
+expression	89	68	63	Member	i64
+expression	90	68	72	Binary	i32
+expression	91	68	78	Binary	i64
+expression	92	68	85	Call	i64
+expression	93	68	90	Call	i32
+expression	94	68	93	Member	Items(i32)
+expression	95	68	105	Binary	i32
+expression	96	68	115	Binary	i64
+signatures	6
+signature	0	9	1	"item"	Proved(i32)	[("xs", Proved(Items(i32))), ("k", Proved(i32))]
+signature	1	13	1	"filled"	Proved(Items(i32))	[("n", Proved(i32)), ("x", Proved(i32))]
+signature	2	18	1	"push_watch"	Unknown	[("st", Proved(Record([("pool", Items(i32)), ("wofs", Items(i32)), ("wlen", Items(i32)), ("wcap", Items(i32))]))), ("lit", Proved(i32)), ("blocker", Proved(i32)), ("cref", Proved(i32))]
+signature	3	41	1	"next_seed"	Proved(i32)	[("seed", Proved(i32))]
+signature	4	44	1	"shifted"	Proved(i32)	[("x", Proved(i32)), ("places", Proved(i32))]
+signature	5	49	1	"main"	Unknown	[]
