@@ -28,10 +28,12 @@ type handler = { depth : int; code : int; pc : int; base : int; top : int; kind 
 
 (* Every field an operation writes is mutable; builtins never change. The
    cold ones (events, collecting, budget, turtle, status) hold persistent
-   values, replaced whole. *)
+   values, replaced whole. The value stack is stack's [0, top), written in
+   place; the array grows by doubling, so it is replaced, and nothing
+   outside this file ever sees it (no operation gives it out). *)
 type machine = {
   mutable store : Heap_store.t;
-  mutable stack : Heap.value Rlist.t;
+  mutable stack : Heap.value array;
   mutable top : int;
   mutable frames : frame Rlist.t;
   mutable depth : int;
@@ -107,33 +109,37 @@ let stepped (machine : machine) : machine =
     machine
   end
 
-(* The value stack *)
+(* The value stack: the array's one home. Every read and write of a slot
+   goes through stack_value and stack_written, which crash outside
+   [0, top), and only pushed grows it. *)
+
+let stack_start_capacity : int = 256
+
+let stack_value (machine : machine) (index : int) (crash_text : Rstr.t) : Heap.value =
+  if index >= 0 && index < machine.top then Array.unsafe_get machine.stack index else Crash.crash crash_text
+
+let stack_written (machine : machine) (index : int) (value : Heap.value) (crash_text : Rstr.t) : unit =
+  if index >= 0 && index < machine.top then Array.unsafe_set machine.stack index value else Crash.crash crash_text
 
 let pushed (machine : machine) (value : Heap.value) : machine =
-  (if U64.is_lt machine.top (Rlist.len machine.stack) then
-     match Rlist.set machine.stack machine.top value with
-     | Ok stack -> machine.stack <- stack
-     | Error _ -> Crash.crash "Machine.pushed: below the stack's end"
-   else machine.stack <- Rlist.append machine.stack value);
-  machine.top <- U64.plus machine.top 1;
+  let top = machine.top in
+  if top = Array.length machine.stack then begin
+    let grown = Array.make (2 * top) Heap.Undefined in
+    Array.blit machine.stack 0 grown 0 top;
+    machine.stack <- grown
+  end;
+  Array.unsafe_set machine.stack top value;
+  machine.top <- top + 1;
   machine
 
 let value_at (machine : machine) (depth : int) : Heap.value =
-  match Rlist.get machine.stack (U64.minus machine.top depth) with
-  | Ok value -> value
-  | Error _ -> Crash.crash "Machine.value_at: the compiler pushes what an instruction takes"
+  stack_value machine (machine.top - depth) "Machine.value_at: the compiler pushes what an instruction takes"
 
-(* The top count values dropped; each dropped slot holds Null, as Roc's. *)
+(* The top count values dropped. Their slots are cleared to Null, so the
+   array keeps nothing alive above top. *)
 let dropped (machine : machine) (count : int) : machine =
   let first = U64.minus machine.top count in
-  let rec cleared (at : int) (stack : Heap.value Rlist.t) : Heap.value Rlist.t =
-    if U64.is_lt at machine.top then
-      match Rlist.set stack at Heap.Null with
-      | Ok stack -> cleared (U64.plus at 1) stack
-      | Error _ -> Crash.crash "Machine.dropped: below the stack's end"
-    else stack
-  in
-  machine.stack <- cleared first machine.stack;
+  Array.fill machine.stack first count Heap.Null;
   machine.top <- first;
   machine
 
@@ -165,14 +171,10 @@ let rotated (machine : machine) : machine =
   pushed (pushed (pushed (dropped machine 3) second) third) first
 
 let slot_value (machine : machine) (slot : int) : Heap.value =
-  match Rlist.get machine.stack (U64.plus machine.base slot) with
-  | Ok value -> value
-  | Error _ -> Crash.crash "Machine.slot_value: a slot of the frame"
+  stack_value machine (machine.base + slot) "Machine.slot_value: a slot of the frame"
 
 let with_slot (machine : machine) (slot : int) (value : Heap.value) : machine =
-  (match Rlist.set machine.stack (U64.plus machine.base slot) value with
-   | Ok stack -> machine.stack <- stack
-   | Error _ -> Crash.crash "Machine.with_slot: a slot of the frame");
+  stack_written machine (machine.base + slot) value "Machine.with_slot: a slot of the frame";
   machine
 
 let local_set (machine : machine) (slot : int) : machine =
@@ -183,9 +185,7 @@ let local_set (machine : machine) (slot : int) : machine =
 let top_values (machine : machine) (count : int) : Heap.value Rlist.t =
   let rec collected (at : int) (values : Heap.value Rlist.t) : Heap.value Rlist.t =
     if U64.is_lt at machine.top then
-      match Rlist.get machine.stack at with
-      | Ok value -> collected (U64.plus at 1) (Rlist.append values value)
-      | Error _ -> Crash.crash "Machine.top_values: below the stack's end"
+      collected (at + 1) (Rlist.append values (stack_value machine at "Machine.top_values: below the stack's top"))
     else values
   in
   collected (U64.minus machine.top count) (Rlist.with_capacity count)
@@ -218,9 +218,7 @@ let roots (machine : machine) : int Rlist.t =
   let ids = ref (Rlist.with_capacity (U64.plus machine.top (Rlist.len builtins))) in
   let rec from_stack (at : int) : unit =
     if U64.is_lt at machine.top then begin
-      (match Rlist.get machine.stack at with
-       | Ok value -> ids := Collector.with_value_root !ids value
-       | Error _ -> Crash.crash "Machine.roots: below the stack's top");
+      ids := Collector.with_value_root !ids (stack_value machine at "Machine.roots: below the stack's top");
       from_stack (at + 1)
     end
   in
@@ -315,9 +313,7 @@ let pushed_undefined (machine : machine) (count : int) : machine =
 
 (* The value at depth (1 = the top) replaced. *)
 let with_value_at (machine : machine) (depth : int) (value : Heap.value) : machine =
-  (match Rlist.set machine.stack (U64.minus machine.top depth) value with
-   | Ok stack -> machine.stack <- stack
-   | Error _ -> Crash.crash "Machine.with_value_at: below the stack's top");
+  stack_written machine (machine.top - depth) value "Machine.with_value_at: below the stack's top";
   machine
 
 (* Frames *)
@@ -412,7 +408,7 @@ let started ~(store : Heap_store.t) ~(builtins : Heap.value Rlist.t) ~(main : in
     | Doubling -> Doubling_at Collector.least_threshold
     | Every_allocation -> Every_allocation_since (Heap_store.allocation_mark store)
   in
-  { store; stack = Rlist.empty; top = 0; frames = Rlist.empty; depth = 0; handlers = Rlist.empty; handler_count = 0;
+  { store; stack = Array.make stack_start_capacity Heap.Undefined; top = 0; frames = Rlist.empty; depth = 0; handlers = Rlist.empty; handler_count = 0;
     events = Events.at_start; code = main; pc = 0; base = 0; builtins; collecting = { due; collections = 0 };
     status = Run_status.running; steps = 0; effects = 0; budget = { step_limit; effect_limit; budgeted = The_program };
     turtle = Canvas.turtle_start }
