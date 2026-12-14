@@ -86,7 +86,7 @@ let port_found_lines ~file text : (string, string) result =
       match Middle.Ownership.parse_blanked reader Expects_as_code with
       | Error refusal -> Ok (refusal_lines refusal)
       | Ok tree -> (
-        match Middle.Expects_read_only.expects_read_only reader with
+        match Middle.Expects_read_only.expects_read_only reader tree.tree with
         | Error refusal -> Ok (refusal_lines refusal)
         | Ok () -> (
           match Middle.Ownership.found reader tree with

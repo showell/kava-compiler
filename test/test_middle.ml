@@ -733,7 +733,7 @@ let ownership_outcome text =
     match Ownership.parse_blanked reader Expects_as_code with
     | Error refusal -> refused refusal
     | Ok tree -> (
-      match Expects_read_only.expects_read_only reader with
+      match Expects_read_only.expects_read_only reader tree.tree with
       | Error refusal -> refused refusal
       | Ok () -> (
         match Ownership.found reader tree with
@@ -787,6 +787,24 @@ let () =
     "expects 2:9 an `expect` only reads, so it can't hold `.take(...)`, which changes what it is called on";
   same_text "near miss: an `expect` reading the map"
     (ownership_outcome "own const m = new Map([[\"a\", [1]]]);\nexpect m.get(\"a\").length === 1;\nconsole.log(m.size);\n") "moves [] appends [] takes []";
+  (* Every call form of a changing method, read on the tree; the Roc reads
+     only `.` or `?.`, a name and `(`. *)
+  let expecting claim = ownership_outcome ("const q = [1];\nconst k = \"at\";\nexpect " ^ claim ^ ";\nconsole.log(q.length);\n") in
+  let refused at what = Printf.sprintf "expects 3:%d an `expect` only reads, so it can't hold %s" at what in
+  let push = "`.push(...)`, which changes what it is called on" in
+  same_text "an `expect` holding `q.push?.(2)` is refused" (expecting "q.push?.(2) === 2") (refused 9 push);
+  same_text "an `expect` holding `q[\"push\"](2)` is refused" (expecting "q[\"push\"](2) === 2") (refused 9 push);
+  same_text "an `expect` holding `q?.[\"push\"](2)` is refused" (expecting "q?.[\"push\"](2) === 2") (refused 9 push);
+  same_text "an `expect` holding `(q.push)(2)` is refused" (expecting "(q.push)(2) === 2") (refused 10 push);
+  same_text "an `expect` holding `q.push(2)` is refused, as the Roc refuses it" (expecting "q.push(2) === 2") (refused 9 push);
+  same_text "an `expect` holding a call by a computed key is refused" (expecting "q[k](0) === 1")
+    (refused 9 "a method called by a computed key (`[...](...)`), which may change what it is called on");
+  same_text "near miss: `q.at?.(0)` only reads" (expecting "q.at?.(0) === 1") "moves [] appends [] takes []";
+  same_text "near miss: `q[\"at\"](0)` only reads" (expecting "q[\"at\"](0) === 1") "moves [] appends [] takes []";
+  same_text "near miss: an item by a computed key, not called, only reads" (expecting "q[0] === 1") "moves [] appends [] takes []";
+  same_text "near miss: a changing method read, not called, only reads" (expecting "q.push !== undefined") "moves [] appends [] takes []";
+  same_text "near miss: a changing method called outside the `expect` is the program's own"
+    (ownership_outcome "const q = [1];\nq.push?.(2);\nexpect q[\"at\"](0) === 1;\nconsole.log(q.length);\n") "moves [] appends [] takes []";
   (* Ownership: a text without its additions the subset doesn't parse. *)
   check "the blanked text keeps every byte's place"
     (match Kava_reader.read ~file:"t.kava" "own let s = \"a\";\nconsole.log(s);\n" with
