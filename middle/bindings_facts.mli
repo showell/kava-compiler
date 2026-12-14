@@ -13,6 +13,13 @@ type position = Lexer.source_position
    declares (KavaBindings' `origin` and `declarations` folded). *)
 type origin = Parameter | Local | Declared_function
 
+(* The kind of scope a binding is declared in: the program's own, a
+   function's (its parameters and its body's top level share one scope),
+   or a block's (a block, a loop's head, a switch's cases, a catch
+   clause's binding). Two rules read it: the early calls rule's reads of
+   the program's own variables, and the block functions rule. *)
+type scope_kind = Program_scope | Function_scope | Block_scope
+
 (* How a write gives its value: plainly (`=`, a declaration's, `&&=`,
    `||=`, `??=`), by a compound assignment, by a step (`++`, `--`), by a
    destructuring, or as a `for ... of`'s item. The Roc's Mixed(.., why)
@@ -71,6 +78,10 @@ type reflective = Prototype_key | Global_object | Reflect_object | Function_make
 
 type reflective_use = { position : position; reached : reflective }
 
+(* A `function name(...)` declaration: its name, its function's place, and
+   the binding its name declares (none for a name Resolve leaves global). *)
+type function_declared = { name : string; position : position; binding : Binding.t option }
+
 (* A set of names, read-only. *)
 module Names : Set.S with type elt = string
 
@@ -87,9 +98,25 @@ val variable_origin : variables -> Binding.t -> origin option
 (* A binding's writes, in walk order. *)
 val variable_writes : variables -> Binding.t -> assigned list
 
+(* The kind of scope a binding is declared in, or None for a gap. *)
+val variable_scope : variables -> Binding.t -> scope_kind option
+
 (* The variables from the walk's arrays, indexed by Binding.to_int; they
    are copied, so the walk's own arrays never reach a reader. *)
-val variables_copied : origin option array -> assigned list array -> variables
+val variables_copied : origin option array -> assigned list array -> scope_kind option array -> variables
+
+(* The binding each Written name occurrence the tree reads or writes stands
+   for, by the name's byte offset: a Name, an assignment's target or a
+   pattern's name, as the Roc's `at` places them (KavaBindings.place_name).
+   A global's name has none, nor has a function's declared name or a plain
+   parameter, which the Roc doesn't place either. Read-only. *)
+type names
+
+(* The binding of the name occurrence at a byte offset, if it has one. *)
+val name_binding : names -> int -> Binding.t option
+
+(* The names from the walk's table; it is copied, as the variables are. *)
+val names_copied : (int, Binding.t) Hashtbl.t -> names
 
 type t = {
   variables : variables;
@@ -100,4 +127,6 @@ type t = {
   search_names : position list;  (* each use of the global `indexOfFrom` *)
   written_methods : Names.t;  (* each key an object literal gives a function *)
   reflective_uses : reflective_use list;
+  names : names;
+  declared_functions : function_declared list;  (* in the walk's pre-order *)
 }

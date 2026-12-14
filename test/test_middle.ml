@@ -33,8 +33,9 @@ let () =
   let words = Refusal.[ Tokens; Reader; Claims; Ghosts; Parse; Expects; Defaults; Math; Searches; Builtins; Ownership ] in
   same_text "the eleven found steps' words, in order" (String.concat " " (List.map Refusal.step_word words))
     "tokens reader claims ghosts tree expects defaults math searches builtins found";
-  check "near miss: a rule past the ownership rules has no found word"
-    (match Refusal.step_word Refusal.Handovers with _ -> false | exception Invalid_argument _ -> true)
+  let later = Refusal.[ Handovers; Block_functions; Early_calls; Cost; Enforced_only; Typing; Contracts; Arity ] in
+  same_text "the read steps' words, in order, as `kava-proved 1` prints them" (String.concat " " (List.map Refusal.step_word later))
+    "handovers block-functions early-calls cost enforced-only typing contracts arity"
 
 (* ---- Edits: Edits.roc's test blocks, then each order rule's near miss ---- *)
 
@@ -1103,6 +1104,65 @@ let () =
   same_text "a global's prototype written is refused" (found_of_outcome "Array.prototype.slice = 1;\n")
     "builtins 1:1 builtins: this writes into `Array.prototype`, and kava's builtins are fixed: name your own function instead";
   same_text "near miss: a program's own `prototype`" (found_of_outcome "const Thing = { prototype: {} };\nThing.prototype.slice = 1;\nconsole.log(Thing);\n") "found"
+
+(* ---- U4-4: the rules after the ownership rules, each beside a near miss ---- *)
+
+(* A program's ruled steps and its arity step: its refusal,
+   `<step> <line>:<column> <why>`, or `read`. *)
+let ruled_outcome text =
+  let refused (refusal : Refusal.t) = Printf.sprintf "%s %s %s" (Refusal.step_word refusal.rule) (place refusal.position) refusal.why in
+  match Kava_program.ruled ~file:"t.kava" text with
+  | Error refusal -> refused refusal
+  | Ok ruled -> ( match Kava_program.arity_reported ruled with Error refusal -> refused refusal | Ok () -> "read")
+
+let () =
+  (* Judged.is_judged *)
+  let judged text = match Kava_reader.read ~file:"t.kava" text with Ok reader -> string_of_bool (Judged.is_judged reader) | Error refusal -> refusal.why in
+  same_text "a typed `const` is judged" (judged "const n: i32 = 1;\nconsole.log(n);\n") "true";
+  same_text "a typed parameter is judged" (judged "function f(n: i32): i32 {\n  return n;\n}\nconsole.log(f(1));\n") "true";
+  same_text "a conversion named is judged" (judged "console.log(toI32(1));\n") "true";
+  same_text "near miss: no type and no conversion" (judged "const n = 1;\nconsole.log(n);\n") "false";
+  (* Rules_on_both.handovers_held *)
+  let handover = "function keep(own list) { return list.length; }\n" in
+  same_text "a `const` handed over is refused" (ruled_outcome (handover ^ "const xs = [1, 2];\nkeep(own xs);\n"))
+    "handovers 3:10 `own` hands over a variable it can then poison, and `xs` is a `const`: declare it `own let xs`, or pass it without `own`";
+  same_text "near miss: a `let` handed over" (ruled_outcome (handover ^ "let xs = [1, 2];\nkeep(own xs);\n")) "read";
+  same_text "near miss: a function's own `let` of a `const`'s name"
+    (ruled_outcome (handover ^ "function g() {\n  own let xs = [1];\n  return keep(own xs);\n}\nconst xs = [1, 2];\nconsole.log(g(), xs);\n")) "read";
+  (* Rules_on_bindings.block_functions_held *)
+  let outer body = "function outer(n) {\n  if (n > 0) {\n" ^ body ^ "    console.log(small());\n  }\n  return n;\n}\nconsole.log(outer(1));\n" in
+  same_text "a function declared inside a block is refused" (ruled_outcome (outer "    function small() {\n      return 99;\n    }\n"))
+    "block-functions 3:5 `small` is a function declared inside a block: declare it at the top of a function or the program, or bind it with `const`";
+  same_text "near miss: bound with `const` in the block" (ruled_outcome (outer "    const small = function () {\n      return 99;\n    };\n")) "read";
+  same_text "near miss: declared at a function's top"
+    (ruled_outcome "function outer(n) {\n  function small() {\n    return 99;\n  }\n  return small() + n;\n}\nconsole.log(outer(1));\n") "read";
+  (* Rules_on_both.early_calls_held *)
+  let functions = "function report() {\n  console.log(total());\n}\nfunction total() {\n  return base + 1;\n}\n" in
+  same_text "a top-level call before a `const` its callee's callee reads is refused" (ruled_outcome (functions ^ "report();\nconst base = 2;\n"))
+    "early-calls 7:1 `report` reads `base`, which is declared at line 8; JavaScript throws if it's read before then: move the declaration above this call";
+  same_text "near miss: the `const` above the call" (ruled_outcome (functions ^ "const base = 2;\nreport();\n")) "read";
+  same_text "near miss: a parameter of the `const`'s name hides it"
+    (ruled_outcome "function total(base) {\n  return base + 1;\n}\nconsole.log(total(1));\nconst base = 2;\n") "read";
+  same_text "near miss: a call inside a function body is no top-level call"
+    (ruled_outcome (functions ^ "function later() {\n  report();\n}\nconst base = 2;\nlater();\n")) "read";
+  same_text "a cycle of calls reaches the `const` too"
+    (ruled_outcome "function a() {\n  return b() + K;\n}\nfunction b() {\n  return a();\n}\nconsole.log(b());\nconst K = 1;\n")
+    "early-calls 7:13 `b` reads `K`, which is declared at line 8; JavaScript throws if it's read before then: move the declaration above this call";
+  same_text "the earliest later `const` is named"
+    (ruled_outcome "function f() {\n  return J + K;\n}\nconsole.log(f());\nconst K = 1;\nconst J = 2;\n")
+    "early-calls 4:13 `f` reads `K`, which is declared at line 5; JavaScript throws if it's read before then: move the declaration above this call";
+  (* Rules_on_reader.enforced_only, at its own step *)
+  same_text "an addition whose enforcement isn't built is refused" (ruled_outcome "for (const x of [1]) cost constant {\n  console.log(x);\n}\n")
+    "enforced-only 1:22 a loop's `cost` isn't enforced yet, so a program can't use it";
+  same_text "near miss: the loop with no `cost`" (ruled_outcome "for (const x of [1]) {\n  console.log(x);\n}\n") "read";
+  (* Rules_on_bindings.arity_held, run only where typing doesn't judge *)
+  same_text "a `Math` member given no argument is refused" (ruled_outcome "console.log(Math.floor());\n")
+    "arity 1:23 arity: `Math.floor` takes exactly 1 argument, and is given 0: pass exactly those";
+  same_text "near miss: given one" (ruled_outcome "console.log(Math.floor(1));\n") "read";
+  same_text "an array literal's push given two is refused" (ruled_outcome "[1, 2].push(3, 4);\n")
+    "arity 1:12 arity: `an array's push` takes exactly 1 argument, and is given 2: push one value a call, a loop for many";
+  same_text "near miss: a parameter's push, of a kind the rules don't read" (ruled_outcome "function f(xs) {\n  xs.push(3, 4);\n}\nf([1]);\n") "read";
+  same_text "near miss: a judged program's counts are typing's, not this rule's" (ruled_outcome "const n: i32 = 1;\nconsole.log(Math.floor(), n);\n") "read"
 
 let () =
   (* The bindings walk and the receiver kinds grow linearly in words (their

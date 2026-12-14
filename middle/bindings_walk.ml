@@ -14,6 +14,9 @@ type write = Writes of assigned | Each of assigned list | Bare
 type state = {
   origins : origin option array;
   writes : assigned list array;  (* each newest first, until the end *)
+  scopes : scope_kind option array;
+  names : (int, Binding.t) Hashtbl.t;
+  mutable declared_functions : function_declared list;
   mutable defaults : defaulted list;  (* newest first, as each list below *)
   mutable math_uses : math_use list;
   mutable builtin_calls : builtin_call list;
@@ -33,17 +36,30 @@ type task = Expression of Ast.expression | Statement of Ast.statement | Action o
 
 let binding_index (slot : Ast.slot) = match slot with Local { binding; _ } -> Some (Binding.to_int binding) | Unresolved | Global _ | Undeclared -> None
 
+(* A Written name occurrence placed at its binding, as the Roc's
+   place_name places it; a global's, and a Desugared one, are not. *)
+let name_placed st (slot : Ast.slot) (position : position) =
+  match (slot, position.origin) with
+  | Local { binding; _ }, Written -> Hashtbl.replace st.names position.offset binding
+  | (Unresolved | Global _ | Undeclared), _ | Local _, Desugared -> ()
+
 let record_write st (slot : Ast.slot) (write : write) =
   match (binding_index slot, write) with
   | Some index, Writes assigned -> st.writes.(index) <- assigned :: st.writes.(index)
   | Some index, Each listed -> st.writes.(index) <- List.rev_append listed st.writes.(index)
   | Some _, Bare | None, _ -> ()
 
-(* The names a scope declares are its locals, each at [base] plus its index;
-   a parameter or a declared function is marked so after. *)
-let locals_declared st base (names : string list) = List.iteri (fun index _ -> st.origins.(Binding.to_int (Binding.nth base index)) <- Some Local) names
+(* The names a scope of [kind] declares are its locals, each at [base]
+   plus its index; a parameter or a declared function is marked so after. *)
+let locals_declared st kind base (names : string list) =
+  List.iteri
+    (fun index _ ->
+      let at = Binding.to_int (Binding.nth base index) in
+      st.origins.(at) <- Some Local;
+      st.scopes.(at) <- Some kind)
+    names
 
-let scope_declared st (scope : Ast.scope option) = match scope with Some declared -> locals_declared st declared.base declared.names | None -> ()
+let scope_declared st kind (scope : Ast.scope option) = match scope with Some declared -> locals_declared st kind declared.base declared.names | None -> ()
 
 (* A method call's receiver, by what is written. *)
 let method_receiver (receiver : Ast.expression) =
@@ -92,8 +108,9 @@ let facts (resolved : Resolve.resolved_program) =
   let constructed_classes = class_names_by_constructor resolved.classes in
   let start : position = { line = 1; column = 1; offset = 0; origin = Written } in
   let st =
-    { origins = Array.make count None; writes = Array.make count []; defaults = []; math_uses = []; builtin_calls = []; member_writes = []; search_names = [];
-      written_methods = Names.empty; reflective_uses = []; pattern_position = start }
+    { origins = Array.make count None; writes = Array.make count []; scopes = Array.make count None; names = Hashtbl.create 64; declared_functions = [];
+      defaults = []; math_uses = []; builtin_calls = []; member_writes = []; search_names = []; written_methods = Names.empty; reflective_uses = [];
+      pattern_position = start }
   in
   let tasks = Stack.create () in
   (* [listed] to be walked next, in order. *)
@@ -181,7 +198,7 @@ let facts (resolved : Resolve.resolved_program) =
   (* A target an assignment or an update writes, at [position]. *)
   let target (aimed : Ast.target) (write : write) position =
     match aimed with
-    | To_name (name, slot, name_position) -> name_met name name_position; record_write st slot write
+    | To_name (name, slot, name_position) -> name_met name name_position; name_placed st slot name_position; record_write st slot write
     | To_member (receiver, named) -> member_key receiver named position; member_written aimed position; next [ Expression receiver ]
     | To_index (receiver, key) ->
       (match constant_key key with Some named -> member_key receiver named position | None -> ());
@@ -196,7 +213,7 @@ let facts (resolved : Resolve.resolved_program) =
   (* A pattern's walk, each name it binds or writes given [write]. *)
   let rec pattern (bound : Ast.pattern) (write : write) =
     match bound with
-    | Leaf (To_name (name, slot, name_position)) -> name_met name name_position; record_write st slot write
+    | Leaf (To_name (name, slot, name_position)) -> name_met name name_position; name_placed st slot name_position; record_write st slot write
     | Leaf ((To_member (receiver, _) | To_index (receiver, _)) as aimed) ->
       let position = st.pattern_position in
       (match aimed with
@@ -233,7 +250,7 @@ let facts (resolved : Resolve.resolved_program) =
     (match definition.parameters.binding with
      | Plain -> List.iter (fun (bound : Ast.parameter_name) -> name_met bound.name bound.position) definition.parameters.names
      | Patterned _ -> ());
-    locals_declared st definition.base definition.locals;
+    locals_declared st Function_scope definition.base definition.locals;
     List.iteri (fun index _ -> st.origins.(Binding.to_int (Binding.nth definition.base index)) <- Some Parameter) definition.parameters.names;
     let parameters =
       match definition.parameters.binding with
@@ -264,7 +281,7 @@ let facts (resolved : Resolve.resolved_program) =
     match e with
     | Number _ | Text _ | Boolean _ | Null | Undefined -> ()
     | Template (_, parts, _) -> next (expressions parts)
-    | Name (name, slot, position) -> name_met name position; globals_met name slot position
+    | Name (name, slot, position) -> name_met name position; name_placed st slot position; globals_met name slot position
     | Array_lit (items, _) -> next (elements items)
     | Object_lit parts ->
       next
@@ -345,15 +362,17 @@ let facts (resolved : Resolve.resolved_program) =
     | Function_declaration { definition; slot } ->
       name_met definition.name definition.position;
       (match binding_index slot with Some index -> st.origins.(index) <- Some Declared_function | None -> ());
+      let binding = match slot with Local { binding; _ } -> Some binding | Unresolved | Global _ | Undeclared -> None in
+      st.declared_functions <- { name = definition.name; position = definition.position; binding } :: st.declared_functions;
       function_walk ~name:(Some definition.name) definition
     | If (test, yes, no) -> next [ Expression test; Statement yes; Statement no ]
     | While loop -> next [ Expression loop.test; Statement loop.body ]
     | For loop ->
-      locals_declared st loop.base loop.names;
+      locals_declared st Block_scope loop.base loop.names;
       let optional made = function Some e -> [ made e ] | None -> [] in
       next (Statement loop.init :: Long_lists.append (optional (fun e -> Expression e) loop.test) (Long_lists.append (optional (fun e -> Expression e) loop.update) [ Statement loop.body ]))
     | For_of loop ->
-      locals_declared st loop.base loop.names;
+      locals_declared st Block_scope loop.base loop.names;
       (* An item of an array written out is given each of its items in
          turn, so its kind is theirs, not the array's (the Roc gives it the
          array itself, KavaBindings.roc:1698, so an item of `[1, 2]` was an
@@ -369,32 +388,33 @@ let facts (resolved : Resolve.resolved_program) =
         [ Expression loop.iterable;
           Action (fun () -> st.pattern_position <- loop.position; pattern loop.pattern write);
           Statement loop.body ]
-    | Block_statement b -> scope_declared st b.scope; next (statements b.statements)
+    | Block_statement b -> scope_declared st Block_scope b.scope; next (statements b.statements)
     | Try t ->
       let handler =
         match t.handler with
         | Some clause ->
-          let bound_names = [ Action (fun () -> scope_declared st (Option.map snd clause.bound); scope_declared st clause.body.scope) ] in
+          let bound_names = [ Action (fun () -> scope_declared st Block_scope (Option.map snd clause.bound); scope_declared st Block_scope clause.body.scope) ] in
           let bound = match clause.bound with Some (bound, _) -> [ Action (fun () -> st.pattern_position <- clause.position; pattern bound Bare) ] | None -> [] in
           Long_lists.append bound_names (Long_lists.append bound (statements clause.body.statements))
         | None -> []
       in
-      let blocked (b : Ast.block) = Action (fun () -> scope_declared st b.scope) :: statements b.statements in
+      let blocked (b : Ast.block) = Action (fun () -> scope_declared st Block_scope b.scope) :: statements b.statements in
       let finalizer = match t.finalizer with Some final_block -> blocked final_block | None -> [] in
       next (Long_lists.append (blocked t.block) (Long_lists.append handler finalizer))
     | Switch s ->
-      scope_declared st s.scope;
+      scope_declared st Block_scope s.scope;
       next
         (Expression s.discriminant
         :: Long_lists.concat_map (fun (c : Ast.case) -> Long_lists.append (match c.test with Some test -> [ Expression test ] | None -> []) (statements c.statements)) s.cases)
     | Labelled (_, inner) -> next [ Statement inner ]
     | Break _ | Continue _ | Empty -> ()
   in
-  scope_declared st resolved.tree.scope;
+  scope_declared st Program_scope resolved.tree.scope;
   next (statements resolved.tree.statements);
   while not (Stack.is_empty tasks) do
     match Stack.pop tasks with Expression e -> expression e | Statement s -> statement s | Action act -> act ()
   done;
-  { variables = variables_copied st.origins (Array.map List.rev st.writes); defaults = List.rev st.defaults; math_uses = List.rev st.math_uses;
+  { variables = variables_copied st.origins (Array.map List.rev st.writes) st.scopes; defaults = List.rev st.defaults; math_uses = List.rev st.math_uses;
     builtin_calls = List.rev st.builtin_calls; member_writes = List.rev st.member_writes; search_names = List.rev st.search_names;
-    written_methods = st.written_methods; reflective_uses = List.rev st.reflective_uses }
+    written_methods = st.written_methods; reflective_uses = List.rev st.reflective_uses; names = names_copied st.names;
+    declared_functions = List.rev st.declared_functions }

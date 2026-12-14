@@ -12,7 +12,8 @@ type rule =
 (* [why] is kava's text, byte for byte; [position] is where it points. *)
 type t = { rule : rule; why : string; position : Lexer.source_position }
 
-(* The word `kava-found 1` prints for a rule (FoundLines.roc's step_word):
-   one for each of the eleven rules up to the ownership rules. Asking it of
-   a later rule, which that format never prints, raises Invalid_argument. *)
+(* The word the oracles print for a rule: `kava-found 1`'s for the eleven
+   rules up to the ownership rules (FoundLines.roc's step_word), and
+   `kava-proved 1`'s for every rule (ProvedLines.roc's step_word and
+   read_step_word), which are the same words for those eleven. *)
 val step_word : rule -> string

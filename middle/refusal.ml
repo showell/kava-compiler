@@ -21,5 +21,11 @@ let step_word = function
   | Searches -> "searches"
   | Builtins -> "builtins"
   | Ownership -> "found"
-  | Handovers | Block_functions | Early_calls | Cost | Enforced_only | Typing | Contracts | Arity ->
-    invalid_arg "Refusal.step_word: kava-found 1 prints no rule past the ownership rules"
+  | Handovers -> "handovers"
+  | Block_functions -> "block-functions"
+  | Early_calls -> "early-calls"
+  | Cost -> "cost"
+  | Enforced_only -> "enforced-only"
+  | Typing -> "typing"
+  | Contracts -> "contracts"
+  | Arity -> "arity"

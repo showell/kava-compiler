@@ -1,6 +1,6 @@
 (* The static rules on the bindings walk's facts. Roc oracle: KavaRules'
-   defaults_held, math_held, searches_held, builtins_kept and
-   search_calls. *)
+   defaults_held, math_held, searches_held, builtins_kept, search_calls,
+   arity_held and block_functions_held. *)
 
 open Bindings_facts
 
@@ -33,9 +33,9 @@ let math_held (facts : Bindings_facts.t) =
 let search_calls (facts : Bindings_facts.t) =
   List.filter_map (fun (site : builtin_call) -> match site.callee with Global_named "indexOfFrom" -> Some site.callee_position | _ -> None) facts.builtin_calls
 
-let searches_held (facts : Bindings_facts.t) =
+let searches_held (facts : Bindings_facts.t) calls =
   let called = Hashtbl.create 16 in
-  List.iter (fun (position : Lexer.source_position) -> Hashtbl.replace called position.offset ()) (search_calls facts);
+  List.iter (fun (position : Lexer.source_position) -> Hashtbl.replace called position.offset ()) calls;
   match List.find_opt (fun (position : Lexer.source_position) -> not (Hashtbl.mem called position.offset)) facts.search_names with
   | None -> Ok ()
   | Some position ->
@@ -89,3 +89,31 @@ let builtins_kept (facts : Bindings_facts.t) kinds =
       None (Long_lists.append reached writes)
   in
   match first with None -> Ok () | Some (position, why) -> refused Builtins position why
+
+let arity_held (facts : Bindings_facts.t) kinds =
+  let fault (site : builtin_call) =
+    let given : Coercions.call_given = { argument_count = site.argument_count; has_spread = site.has_spread; receiver = Unspelled } in
+    match site.callee with
+    | Method_named { method_name; receiver; spelled } -> (
+      let called = { given with receiver = spelled } in
+      match Receiver_kinds.receiver_kind kinds receiver with
+      | Of_arrays -> Coercions.arity_fault (Of_array method_name) called
+      | Of_texts -> Coercions.arity_fault (Of_text method_name) called
+      | Unknown -> Ok ())
+    | Math_named member -> Coercions.arity_fault (Of_math member) given
+    | Global_named name -> Coercions.arity_fault (Of_global name) given
+  in
+  let rec sites (listed : builtin_call list) =
+    match listed with [] -> Ok () | site :: rest -> ( match fault site with Ok () -> sites rest | Error why -> refused Arity site.position why)
+  in
+  sites facts.builtin_calls
+
+let block_functions_held (facts : Bindings_facts.t) =
+  let is_block (declared : function_declared) : bool =
+    match declared.binding with Some binding -> variable_scope facts.variables binding = Some Block_scope | None -> false
+  in
+  match List.find_opt is_block facts.declared_functions with
+  | None -> Ok ()
+  | Some declared ->
+    refused Block_functions declared.position
+      (Printf.sprintf "`%s` is a function declared inside a block: declare it at the top of a function or the program, or bind it with `const`" declared.name)

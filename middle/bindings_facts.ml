@@ -7,6 +7,8 @@ type position = Lexer.source_position
    `declarations` folded). *)
 type origin = Parameter | Local | Declared_function
 
+type scope_kind = Program_scope | Function_scope | Block_scope
+
 (* How a write gives its value: plainly (`=`, a declaration's, `&&=`,
    `||=`, `??=`), by a compound assignment, by a step (`++`, `--`), by a
    destructuring, or as a `for ... of`'s item. The Roc's Mixed(.., why)
@@ -64,14 +66,22 @@ type reflective = Prototype_key | Global_object | Reflect_object | Function_make
 
 type reflective_use = { position : position; reached : reflective }
 
+type function_declared = { name : string; position : position; binding : Binding.t option }
+
 module Names = Set.Make (String)
 
-type variables = { origins : origin option array; writes : assigned list array }
+type variables = { origins : origin option array; writes : assigned list array; scopes : scope_kind option array }
 
 let binding_count variables = Array.length variables.origins
 let variable_origin variables binding = variables.origins.(Binding.to_int binding)
 let variable_writes variables binding = variables.writes.(Binding.to_int binding)
-let variables_copied origins writes = { origins = Array.copy origins; writes = Array.copy writes }
+let variable_scope variables binding = variables.scopes.(Binding.to_int binding)
+let variables_copied origins writes scopes = { origins = Array.copy origins; writes = Array.copy writes; scopes = Array.copy scopes }
+
+type names = (int, Binding.t) Hashtbl.t
+
+let name_binding names offset = Hashtbl.find_opt names offset
+let names_copied names = Hashtbl.copy names
 
 type t = {
   variables : variables;
@@ -82,4 +92,6 @@ type t = {
   search_names : position list;
   written_methods : Names.t;
   reflective_uses : reflective_use list;
+  names : names;
+  declared_functions : function_declared list;
 }

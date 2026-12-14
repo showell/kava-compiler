@@ -1,14 +1,40 @@
 (* A KavaScript program read as the compiler reads it, step by step: the one
-   home of the steps' order. Roc oracle: KavaProgram.found_of
-   (kava/roc/KavaProgram.roc:93-132), every mode's (`EnforcedOnly`: the
-   claims are judged). The steps after the ownership rules are later
-   units'. *)
+   home of the steps' order. Roc oracle: KavaProgram.found_of and
+   read_steps (kava/roc/KavaProgram.roc), every mode's (`EnforcedOnly`: the
+   claims are judged), the claims left to be measured, as the `kava-proved
+   1` printer reads them (U6 writes the static cost check). The type rules
+   (U5) and the contracts (U7) come next; U8 finishes `read`. *)
 
-(* A program read up to and including the ownership rules. *)
-type owned = { reader : Reader_facts.t; tree : Resolve.resolved_program; bindings : Bindings_facts.t; found : Ownership_facts.found }
+(* A program read up to and including the ownership rules: the bindings
+   and each method receiver's kind, which the rules after them read again,
+   and the search calls, which the output writes. *)
+type owned = {
+  reader : Reader_facts.t;
+  tree : Resolve.resolved_program;
+  bindings : Bindings_facts.t;
+  kinds : Receiver_kinds.t;
+  searches : Lexer.source_position list;
+  found : Ownership_facts.found;
+}
 
 (* The program [text] from [file] read through found_of's steps, in its
    order: the tokens and the reader, the claims, the ghosts, the tree, the
    expects, the defaults, `Math`, the searches, the builtins, and the
    ownership rules' found; or the first refusal, named by its step. *)
 val owned : file:string -> string -> (owned, Refusal.t) result
+
+(* A program read through the static rules after the ownership rules, up
+   to the type rules, and whether the type rules judge it (Judged). *)
+type ruled = { owned : owned; is_judged : bool }
+
+(* [owned]'s steps, then read_steps' after them up to the type rules, in
+   its order: the handovers, the block functions, the early calls, and the
+   additions enforced (Rules_on_reader.enforced_only); or the first
+   refusal, named by its step. *)
+val ruled : file:string -> string -> (ruled, Refusal.t) result
+
+(* The arity step, read_steps' last rule: it comes after the type rules and
+   the contracts, which [ruled] doesn't run yet, so its caller runs it
+   after them. A judged program's calls are typing's, so this passes it;
+   any other is held to Rules_on_bindings.arity_held. *)
+val arity_reported : ruled -> (unit, Refusal.t) result

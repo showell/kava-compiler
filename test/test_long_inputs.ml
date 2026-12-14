@@ -237,6 +237,33 @@ let () =
   held_text (Printf.sprintf "a builtin written over at the end of a %d-variable chain is refused" links) (found_of_outcome chain)
     (Printf.sprintf "builtins %d:1 builtins: this writes over an array's `push`, and kava's builtins are fixed: name your own function instead" (links + 2))
 
+(* ---- The rules after the ownership rules, up to the type rules ---- *)
+
+(* A program's ruled steps and its arity step: its refusal, or `read`. *)
+let ruled_outcome text =
+  match Kava_program.ruled ~file:"t.kava" text with
+  | Error refusal -> Printf.sprintf "%s %s %s" (Refusal.step_word refusal.rule) (place refusal.position) refusal.why
+  | Ok ruled -> (
+    match Kava_program.arity_reported ruled with
+    | Error refusal -> Printf.sprintf "%s %s %s" (Refusal.step_word refusal.rule) (place refusal.position) refusal.why
+    | Ok () -> "read")
+
+let () =
+  let links = size_of 100_000 in
+  (* A chain of calls, f1 calling f2 ... the last reading a `const` written
+     after the first call: the early calls rule follows it to its end. *)
+  let chain = repeated links ~between:"" (fun i -> if i < links then Printf.sprintf "function f%d() { return f%d(); }\n" i (i + 1) else Printf.sprintf "function f%d() { return K; }\n" i) in
+  held_text (Printf.sprintf "a top-level call reaching a later `const` through a %d-function chain is refused" links)
+    (ruled_outcome (chain ^ "console.log(f1());\nconst K = 1;\n"))
+    (Printf.sprintf "early-calls %d:13 `f1` reads `K`, which is declared at line %d; JavaScript throws if it's read before then: move the declaration above this call"
+       (links + 1) (links + 2));
+  held_text (Printf.sprintf "near miss: the `const` above the call, through the %d-function chain" links)
+    (ruled_outcome (chain ^ "const K = 1;\nconsole.log(f1());\n")) "read";
+  let calls = size_of 100_000 in
+  held_text (Printf.sprintf "%d top-level calls of `Math.floor`, the last with no argument, are held to their arity" calls)
+    (ruled_outcome (repeated calls ~between:"" (fun _ -> "console.log(Math.floor(1));\n") ^ "console.log(Math.floor());\n"))
+    (Printf.sprintf "arity %d:23 arity: `Math.floor` takes exactly 1 argument, and is given 0: pass exactly those" (calls + 1))
+
 (* ---- F6's span check, on chains of literals no position places ---- *)
 
 let () =
