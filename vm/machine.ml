@@ -20,7 +20,6 @@ type machine = { store : Heap_store.t; stack : Heap.value Rlist.t; top : int; fr
 
 type placed = { machine : machine; id : int }
 
-type lent = { store : Heap_store.t; machine : machine }
 
 type collected_result = 
 (* port-suspect 2 anonymous-record-type: named for the record collected takes as result (Roc line 294) *)
@@ -52,16 +51,15 @@ let store (machine : machine) : Heap_store.t = machine.store
 
 let with_store (machine : machine) (store : Heap_store.t) : machine = { machine with store }
 
-let lent (machine : machine) : lent =
-  { store = machine.store; machine = { machine with store = Heap_store.created () } }
-
 let placed (machine : machine) (cell : Heap.cell) : placed =
   let made = Heap_store.placed (store machine) cell in
   { machine = with_store machine made.store; id = made.id }
 
-(* An error made and thrown, by the value rules' one rule for it (only
-   while running). *)
+(* An error made and thrown, by the value rules' one rule for it. Only a
+   running machine throws one. *)
 let with_error (machine : machine) (name : Heap.error_name) (message : Rstr.t) (site : Lexer.source_position) : machine =
+  if not (Run_status.is_running machine.status) then
+    Crash.crash "Machine.with_error: only a running machine makes and throws an error";
   let ruled = Value_rules.with_error { store = machine.store; status = machine.status } name message site in
   { machine with store = ruled.store; status = ruled.status }
 
@@ -274,25 +272,27 @@ end
 let collected (machine : machine) : collected_result =
 begin
 let marks = (Collector.marked ((store machine)) ((roots (machine)))) in
-let ({ store = store; machine = rest; _ } : lent) = (lent (machine)) in
-let ({ store = swept; live = live; _ } : Heap_store.swept) = (Heap_store.swept store ~is_reached:(Collector.is_reached marks)) in
+let ({ store = swept; live = live; _ } : Heap_store.swept) = (Heap_store.swept machine.store ~is_reached:(Collector.is_reached marks)) in
 
 (* port-suspect 1 bare-preposition-name: before is a preposition alone (Roc line 299) *)
-let before = (rest).collecting in
+let before = (machine).collecting in
 let schedule = (match (before).schedule with
 | Doubling (_) -> (Doubling ((U64.max (Collector.least_threshold) ((U64.times (2) (live))))))
 | Every_allocation (_) -> ((Every_allocation (Heap_store.allocation_mark swept)))) in
 let collecting = ({ schedule = schedule; collections = (U64.plus ((before).collections) (1)) } : collecting) in
-({ machine = ({ (rest) with store = swept; collecting = collecting } : machine); live = live } : collected_result)
+({ machine = ({ (machine) with store = swept; collecting = collecting } : machine); live = live } : collected_result)
 end
 
-let shell (store : Heap_store.t) (_ : machine) : Value_rules.machine =
-({ store; status = Run_status.running } : Value_rules.machine)
+(* The rules' door. The value rules see the machine's heap and a running
+   status; with_rules takes their heap back, and with_rule_answer their
+   heap and their answer: the value at place while running, else their
+   fault or throw. *)
+let rules_view (machine : machine) : Value_rules.machine = { store = machine.store; status = Run_status.running }
 
 let with_rules (machine : machine) (rules : Value_rules.machine) : machine =
 (with_store machine (rules : Value_rules.machine).store)
 
-let with_got (machine : machine) (got : Value_rules.got) (place : int) : machine =
+let with_rule_answer (machine : machine) (got : Value_rules.got) (place : int) : machine =
 begin
 let ({ machine = ruled; value = value; _ } : Value_rules.got) = got in
 (match (ruled : Value_rules.machine).status with

@@ -300,8 +300,7 @@ let cleared = (match (Events.timer_named ((Machine.store machine)) (arguments)) 
 (Machine.with_result (cleared) ((calling : Instructions.calling).result_at) (Heap.Undefined))
 end)
 | _ -> (begin
-let ({ store = store; machine = rest; _ } : Machine.lent) = (Machine.lent (machine)) in
-(Machine.with_got (rest) ((Builtin_rules.native_called ((Machine.shell (store) (rest))) (native) (arguments) (at))) ((calling : Instructions.calling).result_at))
+(Machine.with_rule_answer (machine) ((Builtin_rules.native_called ((Machine.rules_view machine)) (native) (arguments) (at))) ((calling : Instructions.calling).result_at))
 end))
 end
 
@@ -309,10 +308,9 @@ and array_from_effect (host : Canvas.host) (program : Bytecode.program) (machine
 begin
 let mapper = 
 (Builtin_arguments.at arguments 1) in
-let ({ store = store; machine = rest; _ } : Machine.lent) = (Machine.lent (machine)) in
-let ({ machine = rules; listed = listed; _ } : Builtin_rules.array_from_values_result) = (Builtin_rules.array_from_values ((Machine.shell (store) (rest))) (
+let ({ machine = rules; listed = listed; _ } : Builtin_rules.array_from_values_result) = (Builtin_rules.array_from_values ((Machine.rules_view machine)) (
 (Builtin_arguments.at arguments 0))) in
-let back = (Machine.with_rules (rest) (rules)) in
+let back = (Machine.with_rules (machine) (rules)) in
 (match listed with
 | Error (Run_status.Unsupported (why)) -> ((Machine.with_fault (back) (((why) ^ ((Value_rules.line_note ((calling : Instructions.calling).at)))))))
 | Ok (values) -> (begin
@@ -554,14 +552,12 @@ let method_ = (match receiver with
 | Array_method (id) -> ((array_method_effect (host) (program) (machine) (({ id = id; name = name; count = count; result_at = result_at; at = (site : Bytecode.call_site).at } : array_call))))
 | Text_method (text) -> (begin
 let arguments = (Machine.builtin_arguments (machine) (count)) in
-let ({ store = store; machine = rest; _ } : Machine.lent) = (Machine.lent (machine)) in
-(Machine.with_got (rest) ((String_rules.text_method ((Machine.shell (store) (rest))) (text) (name) (arguments) ((site : Bytecode.call_site).at))) (result_at))
+(Machine.with_rule_answer (machine) ((String_rules.text_method ((Machine.rules_view machine)) (text) (name) (arguments) ((site : Bytecode.call_site).at))) (result_at))
 end)
 | Collection_method (place) when (Rstr.is_eq (name) ("forEach")) -> ((collection_walk_effect (host) (program) (machine) ~id:((place : Collection_rules.collection_method_argument).id) ~count:(count) ~result_at:(result_at) ~at:((site : Bytecode.call_site).at)))
 | Collection_method (place) -> (begin
 let arguments = (Machine.builtin_arguments (machine) (count)) in
-let ({ store = store; machine = rest; _ } : Machine.lent) = (Machine.lent (machine)) in
-(Machine.with_got (rest) ((Collection_rules.collection_method ((Machine.shell (store) (rest))) (place) (name) (arguments) ((site : Bytecode.call_site).at))) (result_at))
+(Machine.with_rule_answer (machine) ((Collection_rules.collection_method ((Machine.rules_view machine)) (place) (name) (arguments) ((site : Bytecode.call_site).at))) (result_at))
 end)
 | Held -> (begin
 let calling = ({ count = count; result_at = result_at; naming = Instructions.Written ((site : Bytecode.call_site).callee); at = (site : Bytecode.call_site).at; receiving = Instructions.Given (receiver) } : Instructions.calling) in
@@ -586,8 +582,7 @@ and array_method_effect (host : Canvas.host) (program : Bytecode.program) (machi
 | "sort" -> ((array_sort_effect (host) (program) (machine) (call)))
 | _ -> (begin
 let arguments = (Machine.builtin_arguments (machine) ((call : array_call).count)) in
-let ({ store = store; machine = rest; _ } : Machine.lent) = (Machine.lent (machine)) in
-(Machine.with_got (rest) ((Array_rules.array_method ((Machine.shell (store) (rest))) ((call : array_call).id) ((call : array_call).name) (arguments) ((call : array_call).at))) ((call : array_call).result_at))
+(Machine.with_rule_answer (machine) ((Array_rules.array_method ((Machine.rules_view machine)) ((call : array_call).id) ((call : array_call).name) (arguments) ((call : array_call).at))) ((call : array_call).result_at))
 end))
 
 (* port-suspect 4 long-function: 42 lines (Roc line 1063) *)

@@ -51,7 +51,7 @@ let updated (store : t) (id : int) (write : Heap.cell -> Heap.cell) : t =
   let written (slot : slot) : slot =
     match slot with
     | Live found -> Live (write found)
-    | Freed _ -> Crash.crash "Heap_store.updated: a Ref names a live cell, never a freed one"
+    | Freed _ -> Crash.crash "Heap_store.updated: a write to a freed cell, so a value still names it and a root was missed"
   in
   match Rlist.update store.slots id written with
   | Ok slots -> { store with slots }
