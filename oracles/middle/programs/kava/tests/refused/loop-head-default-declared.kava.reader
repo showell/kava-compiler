@@ -1,0 +1,53 @@
+kava-reader 1
+file	"loop-head-default-declared.kava"
+strip_edits	2
+strip_edits	0	{start=400, end=407, text=""}
+strip_edits	1	{start=408, end=413, text=""}
+checked_edits	4
+checked_edits	0	{start=400, end=407, text=""}
+checked_edits	1	{start=408, end=413, text=""}
+checked_edits	2	{start=440, end=446, text="{ const result ="}
+checked_edits	3	{start=449, end=449, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (loop-head-default-declared.kava, line 4)\"); return result; }"}
+body_wraps	0
+uses	8
+uses	0	{name="first", index=1, line=4, column=10, role=Bound, code=Ordinary}
+uses	1	{name="xs", index=3, line=4, column=16, role=Bound, code=Ordinary}
+uses	2	{name="a", index=14, line=5, column=10, role=Bound, code=Ordinary}
+uses	3	{name="xs", index=19, line=5, column=19, role=Read, code=Ordinary}
+uses	4	{name="a", index=22, line=6, column=10, role=Read, code=Ordinary}
+uses	5	{name="console", index=25, line=8, column=1, role=Read, code=Ordinary}
+uses	6	{name="log", index=27, line=8, column=9, role=Field, code=Ordinary}
+uses	7	{name="first", index=29, line=8, column=13, role=Read, code=Ordinary}
+constants	1
+constants	0	14
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=12, past=24}
+loop_bodies	0
+sites	1
+sites	0	{index=27, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="first", first=12, past=24}
+bodies_typed	1
+bodies_typed	0	{first=12, past=24, typed=true}
+edge_guards	1
+edge_guards	0	{name="first", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=4}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	1
+signatures	0	{site=0, parameters=[{name="xs", shape=Typed(Items(i64), "i64[]"), rest=false}], result=Typed(i64, "i64")}
+typed_parameters	1
+typed_parameters	0	{index=3, shape=Items(i64)}
+typed_fields	0
+tree_cuts	0
+expects	0

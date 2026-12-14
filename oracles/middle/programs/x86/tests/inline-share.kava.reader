@@ -1,0 +1,95 @@
+kava-reader 1
+file	"inline-share.kava"
+strip_edits	0
+checked_edits	0
+body_wraps	0
+uses	46
+uses	0	{name="mid", index=1, line=9, column=10, role=Bound, code=Ordinary}
+uses	1	{name="x", index=3, line=9, column=14, role=Bound, code=Ordinary}
+uses	2	{name="y", index=7, line=10, column=7, role=Bound, code=Ordinary}
+uses	3	{name="x", index=9, line=10, column=11, role=Read, code=Ordinary}
+uses	4	{name="y", index=13, line=11, column=7, role=Read, code=Ordinary}
+uses	5	{name="y", index=17, line=11, column=15, role=Assigned, code=Ordinary}
+uses	6	{name="y", index=19, line=11, column=19, role=Read, code=Ordinary}
+uses	7	{name="y", index=25, line=12, column=7, role=Read, code=Ordinary}
+uses	8	{name="y", index=29, line=12, column=15, role=Assigned, code=Ordinary}
+uses	9	{name="y", index=31, line=12, column=19, role=Read, code=Ordinary}
+uses	10	{name="y", index=37, line=13, column=7, role=Read, code=Ordinary}
+uses	11	{name="y", index=41, line=13, column=14, role=Assigned, code=Ordinary}
+uses	12	{name="y", index=43, line=13, column=18, role=Read, code=Ordinary}
+uses	13	{name="y", index=49, line=14, column=7, role=Read, code=Ordinary}
+uses	14	{name="y", index=53, line=14, column=14, role=Assigned, code=Ordinary}
+uses	15	{name="y", index=55, line=14, column=18, role=Read, code=Ordinary}
+uses	16	{name="y", index=60, line=15, column=10, role=Read, code=Ordinary}
+uses	17	{name="spread", index=66, line=18, column=10, role=Bound, code=Ordinary}
+uses	18	{name="digits", index=71, line=19, column=9, role=Bound, code=Ordinary}
+uses	19	{name="total", index=1197, line=35, column=7, role=Bound, code=Ordinary}
+uses	20	{name="d", index=1204, line=36, column=14, role=Bound, code=Ordinary}
+uses	21	{name="digits", index=1206, line=36, column=19, role=Read, code=Ordinary}
+uses	22	{name="total", index=1209, line=37, column=5, role=Assigned, code=Ordinary}
+uses	23	{name="total", index=1211, line=37, column=13, role=Read, code=Ordinary}
+uses	24	{name="mid", index=1213, line=37, column=21, role=Read, code=Ordinary}
+uses	25	{name="d", index=1215, line=37, column=25, role=Read, code=Ordinary}
+uses	26	{name="total", index=1220, line=38, column=5, role=Assigned, code=Ordinary}
+uses	27	{name="total", index=1222, line=38, column=13, role=Read, code=Ordinary}
+uses	28	{name="mid", index=1224, line=38, column=21, role=Read, code=Ordinary}
+uses	29	{name="d", index=1226, line=38, column=25, role=Read, code=Ordinary}
+uses	30	{name="total", index=1231, line=39, column=5, role=Assigned, code=Ordinary}
+uses	31	{name="total", index=1233, line=39, column=13, role=Read, code=Ordinary}
+uses	32	{name="mid", index=1235, line=39, column=21, role=Read, code=Ordinary}
+uses	33	{name="d", index=1237, line=39, column=25, role=Read, code=Ordinary}
+uses	34	{name="total", index=1242, line=40, column=5, role=Assigned, code=Ordinary}
+uses	35	{name="total", index=1244, line=40, column=13, role=Read, code=Ordinary}
+uses	36	{name="mid", index=1246, line=40, column=21, role=Read, code=Ordinary}
+uses	37	{name="d", index=1248, line=40, column=25, role=Read, code=Ordinary}
+uses	38	{name="total", index=1255, line=42, column=10, role=Read, code=Ordinary}
+uses	39	{name="main", index=1259, line=45, column=10, role=Bound, code=Ordinary}
+uses	40	{name="console", index=1263, line=46, column=3, role=Read, code=Ordinary}
+uses	41	{name="log", index=1265, line=46, column=11, role=Field, code=Ordinary}
+uses	42	{name="spread", index=1267, line=46, column=15, role=Read, code=Ordinary}
+uses	43	{name="mid", index=1271, line=46, column=25, role=Read, code=Ordinary}
+uses	44	{name="mid", index=1276, line=46, column=34, role=Read, code=Ordinary}
+uses	45	{name="main", index=1283, line=49, column=1, role=Read, code=Ordinary}
+constants	2
+constants	0	71
+constants	1	1204
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=1201, past=1254}
+bodies	3
+bodies	0	{first=6, past=64}
+bodies	1	{first=70, past=1257}
+bodies	2	{first=1263, past=1282}
+loop_bodies	1
+loop_bodies	0	{line=36, first=1208, past=1254}
+sites	5
+sites	0	{index=1211, kind=GrownBy("total")}
+sites	1	{index=1222, kind=GrownBy("total")}
+sites	2	{index=1233, kind=GrownBy("total")}
+sites	3	{index=1244, kind=GrownBy("total")}
+sites	4	{index=1265, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	3
+functions	0	{name="mid", first=6, past=64}
+functions	1	{name="spread", first=70, past=1257}
+functions	2	{name="main", first=1263, past=1282}
+bodies_typed	3
+bodies_typed	0	{first=6, past=64, typed=false}
+bodies_typed	1	{first=70, past=1257, typed=false}
+bodies_typed	2	{first=1263, past=1282, typed=false}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

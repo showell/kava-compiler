@@ -1,0 +1,190 @@
+kava-reader 1
+file	"classes.kava"
+strip_edits	17
+strip_edits	0	{start=278, end=286, text=""}
+strip_edits	1	{start=302, end=307, text=""}
+strip_edits	2	{start=332, end=340, text=""}
+strip_edits	3	{start=349, end=354, text=""}
+strip_edits	4	{start=430, end=435, text=""}
+strip_edits	5	{start=436, end=441, text=""}
+strip_edits	6	{start=513, end=521, text=""}
+strip_edits	7	{start=617, end=625, text=""}
+strip_edits	8	{start=652, end=660, text=""}
+strip_edits	9	{start=669, end=674, text=""}
+strip_edits	10	{start=721, end=729, text=""}
+strip_edits	11	{start=809, end=820, text=""}
+strip_edits	12	{start=821, end=826, text=""}
+strip_edits	13	{start=838, end=843, text=""}
+strip_edits	14	{start=933, end=942, text=""}
+strip_edits	15	{start=979, end=988, text=""}
+strip_edits	16	{start=1101, end=1112, text=""}
+checked_edits	32
+checked_edits	0	{start=278, end=286, text=""}
+checked_edits	1	{start=302, end=307, text=""}
+checked_edits	2	{start=332, end=340, text=""}
+checked_edits	3	{start=349, end=354, text=""}
+checked_edits	4	{start=357, end=357, text=" if (!(typeof owner === \"string\")) $kava_fail(\"kava: type owner: string failed (classes.kava, line 8)\"); if (!($kava_is_i64(balance))) $kava_fail(\"kava: type balance: i64 failed (classes.kava, line 8)\");"}
+checked_edits	5	{start=430, end=435, text=""}
+checked_edits	6	{start=436, end=441, text=""}
+checked_edits	7	{start=443, end=443, text=" if (!($kava_is_i64(amount))) $kava_fail(\"kava: type amount: i64 failed (classes.kava, line 12)\");"}
+checked_edits	8	{start=476, end=482, text="{ const result ="}
+checked_edits	9	{start=496, end=496, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (classes.kava, line 12)\"); return result; }"}
+checked_edits	10	{start=513, end=521, text=""}
+checked_edits	11	{start=528, end=534, text="{ const result ="}
+checked_edits	12	{start=571, end=571, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (classes.kava, line 16)\"); return result; }"}
+checked_edits	13	{start=617, end=625, text=""}
+checked_edits	14	{start=652, end=660, text=""}
+checked_edits	15	{start=669, end=674, text=""}
+checked_edits	16	{start=677, end=677, text=" if (!(typeof owner === \"string\")) $kava_fail(\"kava: type owner: string failed (classes.kava, line 23)\"); if (!($kava_is_i64(balance))) $kava_fail(\"kava: type balance: i64 failed (classes.kava, line 23)\");"}
+checked_edits	17	{start=721, end=729, text=""}
+checked_edits	18	{start=736, end=742, text="{ const result ="}
+checked_edits	19	{start=778, end=778, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (classes.kava, line 26)\"); return result; }"}
+checked_edits	20	{start=809, end=820, text=""}
+checked_edits	21	{start=821, end=826, text=""}
+checked_edits	22	{start=838, end=843, text=""}
+checked_edits	23	{start=848, end=848, text=" if (!($kava_is_i64(sum))) $kava_fail(\"kava: type sum: i64 failed (classes.kava, line 32)\");"}
+checked_edits	24	{start=909, end=915, text="{ const result ="}
+checked_edits	25	{start=920, end=920, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (classes.kava, line 31)\"); return result; }"}
+checked_edits	26	{start=933, end=942, text=""}
+checked_edits	27	{start=969, end=969, text=" if (!(ada instanceof Account)) $kava_fail(\"kava: type ada: Account failed (classes.kava, line 37)\");"}
+checked_edits	28	{start=979, end=988, text=""}
+checked_edits	29	{start=1014, end=1014, text=" if (!(bob instanceof Savings)) $kava_fail(\"kava: type bob: Savings failed (classes.kava, line 38)\");"}
+checked_edits	30	{start=1101, end=1112, text=""}
+checked_edits	31	{start=1126, end=1126, text=" if (!((Array.isArray(all) && all.every(($kava_item_1) => $kava_item_1 instanceof Account)))) $kava_fail(\"kava: type all: Account[] failed (classes.kava, line 41)\");"}
+body_wraps	0
+uses	56
+uses	0	{name="Account", index=1, line=5, column=7, role=Bound, code=Ordinary}
+uses	1	{name="owner", index=17, line=8, column=15, role=Bound, code=Ordinary}
+uses	2	{name="balance", index=21, line=8, column=30, role=Bound, code=Ordinary}
+uses	3	{name="owner", index=28, line=9, column=10, role=FieldWritten, code=Ordinary}
+uses	4	{name="owner", index=30, line=9, column=18, role=Read, code=Ordinary}
+uses	5	{name="balance", index=34, line=10, column=10, role=FieldWritten, code=Ordinary}
+uses	6	{name="balance", index=36, line=10, column=20, role=Read, code=Ordinary}
+uses	7	{name="amount", index=41, line=12, column=11, role=Bound, code=Ordinary}
+uses	8	{name="balance", index=50, line=13, column=10, role=FieldWritten, code=Ordinary}
+uses	9	{name="amount", index=52, line=13, column=21, role=Read, code=Ordinary}
+uses	10	{name="balance", index=57, line=14, column=17, role=Field, code=Ordinary}
+uses	11	{name="owner", index=69, line=17, column=17, role=Field, code=Ordinary}
+uses	12	{name="balance", index=75, line=17, column=40, role=Field, code=Ordinary}
+uses	13	{name="Savings", index=80, line=21, column=7, role=Bound, code=Ordinary}
+uses	14	{name="Account", index=82, line=21, column=23, role=Read, code=Ordinary}
+uses	15	{name="owner", index=92, line=23, column=15, role=Bound, code=Ordinary}
+uses	16	{name="balance", index=96, line=23, column=30, role=Bound, code=Ordinary}
+uses	17	{name="owner", index=103, line=24, column=11, role=Read, code=Ordinary}
+uses	18	{name="balance", index=105, line=24, column=18, role=Read, code=Ordinary}
+uses	19	{name="toNumber", index=116, line=27, column=12, role=Read, code=Ordinary}
+uses	20	{name="balance", index=120, line=27, column=26, role=Field, code=Ordinary}
+uses	21	{name="rate", index=125, line=27, column=42, role=Field, code=Ordinary}
+uses	22	{name="total", index=130, line=31, column=10, role=Bound, code=Ordinary}
+uses	23	{name="accounts", index=132, line=31, column=16, role=Bound, code=Ordinary}
+uses	24	{name="sum", index=142, line=32, column=7, role=Bound, code=Ordinary}
+uses	25	{name="account", index=151, line=33, column=14, role=Bound, code=Ordinary}
+uses	26	{name="accounts", index=153, line=33, column=25, role=Read, code=Ordinary}
+uses	27	{name="sum", index=155, line=33, column=35, role=Updated, code=Ordinary}
+uses	28	{name="account", index=157, line=33, column=42, role=Read, code=Ordinary}
+uses	29	{name="balance", index=159, line=33, column=50, role=Field, code=Ordinary}
+uses	30	{name="sum", index=162, line=34, column=10, role=Read, code=Ordinary}
+uses	31	{name="ada", index=166, line=37, column=7, role=Bound, code=Ordinary}
+uses	32	{name="Account", index=171, line=37, column=26, role=Read, code=Ordinary}
+uses	33	{name="bob", index=179, line=38, column=7, role=Bound, code=Ordinary}
+uses	34	{name="Savings", index=184, line=38, column=26, role=Read, code=Ordinary}
+uses	35	{name="ada", index=191, line=39, column=1, role=Read, code=Ordinary}
+uses	36	{name="deposit", index=193, line=39, column=5, role=Field, code=Ordinary}
+uses	37	{name="console", index=198, line=40, column=1, role=Read, code=Ordinary}
+uses	38	{name="log", index=200, line=40, column=9, role=Field, code=Ordinary}
+uses	39	{name="ada", index=202, line=40, column=13, role=Read, code=Ordinary}
+uses	40	{name="describe", index=204, line=40, column=17, role=Field, code=Ordinary}
+uses	41	{name="bob", index=208, line=40, column=29, role=Read, code=Ordinary}
+uses	42	{name="describe", index=210, line=40, column=33, role=Field, code=Ordinary}
+uses	43	{name="bob", index=214, line=40, column=45, role=Read, code=Ordinary}
+uses	44	{name="interest", index=216, line=40, column=49, role=Field, code=Ordinary}
+uses	45	{name="all", index=222, line=41, column=7, role=Bound, code=Ordinary}
+uses	46	{name="ada", index=229, line=41, column=25, role=Read, code=Ordinary}
+uses	47	{name="bob", index=231, line=41, column=30, role=Read, code=Ordinary}
+uses	48	{name="console", index=234, line=42, column=1, role=Read, code=Ordinary}
+uses	49	{name="log", index=236, line=42, column=9, role=Field, code=Ordinary}
+uses	50	{name="total", index=238, line=42, column=13, role=Read, code=Ordinary}
+uses	51	{name="all", index=240, line=42, column=19, role=Read, code=Ordinary}
+uses	52	{name="console", index=244, line=43, column=1, role=Read, code=Ordinary}
+uses	53	{name="log", index=246, line=43, column=9, role=Field, code=Ordinary}
+uses	54	{name="ada", index=248, line=43, column=13, role=Read, code=Ordinary}
+uses	55	{name="deposit", index=250, line=43, column=17, role=Field, code=Ordinary}
+constants	4
+constants	0	151
+constants	1	166
+constants	2	179
+constants	3	222
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=148, past=161}
+bodies	6
+bodies	0	{first=26, past=38}
+bodies	1	{first=48, past=59}
+bodies	2	{first=66, past=77}
+bodies	3	{first=101, past=108}
+bodies	4	{first=115, past=127}
+bodies	5	{first=141, past=164}
+loop_bodies	1
+loop_bodies	0	{line=33, first=155, past=161}
+sites	9
+sites	0	{index=155, kind=Grown("sum")}
+sites	1	{index=193, kind=Called("deposit")}
+sites	2	{index=200, kind=Called("log")}
+sites	3	{index=204, kind=Called("describe")}
+sites	4	{index=210, kind=Called("describe")}
+sites	5	{index=216, kind=Called("interest")}
+sites	6	{index=236, kind=Called("log")}
+sites	7	{index=246, kind=Called("log")}
+sites	8	{index=250, kind=Called("deposit")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="total", first=141, past=164}
+bodies_typed	6
+bodies_typed	0	{first=26, past=38, typed=false}
+bodies_typed	1	{first=48, past=59, typed=true}
+bodies_typed	2	{first=66, past=77, typed=true}
+bodies_typed	3	{first=101, past=108, typed=false}
+bodies_typed	4	{first=115, past=127, typed=true}
+bodies_typed	5	{first=141, past=164, typed=true}
+edge_guards	1
+edge_guards	0	{name="total", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_item_1 instanceof Account))", what="type accounts: Account[]", line=31}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	4
+typed_names	0	{index=142, shape=i64, text="i64"}
+typed_names	1	{index=166, shape=Instance("Account"), text="Account"}
+typed_names	2	{index=179, shape=Instance("Savings"), text="Savings"}
+typed_names	3	{index=222, shape=Items(Instance("Account")), text="Account[]"}
+signatures	6
+signatures	0	{site=15, parameters=[{name="owner", shape=Typed(string, "string"), rest=false}, {name="balance", shape=Typed(i64, "i64"), rest=false}], result=Untyped}
+signatures	1	{site=39, parameters=[{name="amount", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
+signatures	2	{site=60, parameters=[], result=Typed(string, "string")}
+signatures	3	{site=90, parameters=[{name="owner", shape=Typed(string, "string"), rest=false}, {name="balance", shape=Typed(i64, "i64"), rest=false}], result=Untyped}
+signatures	4	{site=109, parameters=[], result=Typed(number, "number")}
+signatures	5	{site=129, parameters=[{name="accounts", shape=Typed(Items(Instance("Account")), "Account[]"), rest=false}], result=Typed(i64, "i64")}
+typed_parameters	6
+typed_parameters	0	{index=17, shape=string}
+typed_parameters	1	{index=21, shape=i64}
+typed_parameters	2	{index=41, shape=i64}
+typed_parameters	3	{index=92, shape=string}
+typed_parameters	4	{index=96, shape=i64}
+typed_parameters	5	{index=132, shape=Items(Instance("Account"))}
+typed_fields	3
+typed_fields	0	{class_name="Account", index=3, shape=string, initializer={first=7, past=8}}
+typed_fields	1	{class_name="Account", index=9, shape=i64, initializer={first=13, past=14}}
+typed_fields	2	{class_name="Savings", index=84, shape=number, initializer={first=88, past=89}}
+tree_cuts	6
+tree_cuts	0	{start=273, end=278, text=""}
+tree_cuts	1	{start=287, end=292, text=""}
+tree_cuts	2	{start=295, end=302, text=""}
+tree_cuts	3	{start=308, end=312, text=""}
+tree_cuts	4	{start=613, end=617, text=""}
+tree_cuts	5	{start=626, end=632, text=""}
+expects	0

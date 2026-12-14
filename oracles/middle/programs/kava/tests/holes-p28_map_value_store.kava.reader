@@ -1,0 +1,67 @@
+kava-reader 1
+file	"holes-p28_map_value_store.kava"
+strip_edits	3
+strip_edits	0	{start=12, end=17, text=""}
+strip_edits	1	{start=29, end=49, text=""}
+strip_edits	2	{start=111, end=116, text=""}
+checked_edits	7
+checked_edits	0	{start=12, end=17, text=""}
+checked_edits	1	{start=29, end=49, text=""}
+checked_edits	2	{start=62, end=62, text=" if (!((m instanceof Map && Array.from(m).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && (Array.isArray($kava_value_1) && $kava_value_1.every(($kava_item_2) => $kava_is_i64($kava_item_2))))))) $kava_fail(\"kava: type m: Map<string, i64[]> failed (holes-p28_map_value_store.kava, line 2)\");"}
+checked_edits	3	{start=111, end=116, text=""}
+checked_edits	4	{start=133, end=133, text=" if (!($kava_is_i64(v))) $kava_fail(\"kava: type v: i64 failed (holes-p28_map_value_store.kava, line 5)\");"}
+checked_edits	5	{start=136, end=142, text="{ const result ="}
+checked_edits	6	{start=145, end=145, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-p28_map_value_store.kava, line 1)\"); return result; }"}
+body_wraps	0
+uses	14
+uses	0	{name="g", index=1, line=1, column=10, role=Bound, code=Ordinary}
+uses	1	{name="m", index=8, line=2, column=9, role=Bound, code=Ordinary}
+uses	2	{name="Map", index=20, line=2, column=37, role=Read, code=Ordinary}
+uses	3	{name="m", index=24, line=3, column=3, role=Read, code=Ordinary}
+uses	4	{name="set", index=26, line=3, column=5, role=Field, code=Ordinary}
+uses	5	{name="m", index=34, line=4, column=3, role=Read, code=Ordinary}
+uses	6	{name="get", index=36, line=4, column=5, role=Field, code=Ordinary}
+uses	7	{name="v", index=47, line=5, column=9, role=Bound, code=Ordinary}
+uses	8	{name="m", index=51, line=5, column=18, role=Read, code=Ordinary}
+uses	9	{name="get", index=53, line=5, column=20, role=Field, code=Ordinary}
+uses	10	{name="v", index=62, line=6, column=10, role=Read, code=Ordinary}
+uses	11	{name="console", index=65, line=8, column=1, role=Read, code=Ordinary}
+uses	12	{name="log", index=67, line=8, column=9, role=Field, code=Ordinary}
+uses	13	{name="g", index=69, line=8, column=13, role=Read, code=Ordinary}
+constants	2
+constants	0	8
+constants	1	47
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=7, past=64}
+loop_bodies	0
+sites	4
+sites	0	{index=26, kind=Called("set")}
+sites	1	{index=36, kind=Called("get")}
+sites	2	{index=53, kind=Called("get")}
+sites	3	{index=67, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="g", first=7, past=64}
+bodies_typed	1
+bodies_typed	0	{first=7, past=64, typed=true}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	2
+typed_names	0	{index=8, shape=Keyed(string, Items(i64)), text="Map<string, i64[]>"}
+typed_names	1	{index=47, shape=i64, text="i64"}
+signatures	1
+signatures	0	{site=0, parameters=[], result=Typed(i64, "i64")}
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

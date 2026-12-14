@@ -1,0 +1,2114 @@
+kava-reader 1
+file	"city.kava"
+strip_edits	161
+strip_edits	0	{start=1252, end=1257, text=""}
+strip_edits	1	{start=1276, end=1281, text=""}
+strip_edits	2	{start=1303, end=1308, text=""}
+strip_edits	3	{start=1388, end=1393, text=""}
+strip_edits	4	{start=1728, end=1757, text=""}
+strip_edits	5	{start=1773, end=1779, text=""}
+strip_edits	6	{start=1785, end=1793, text=""}
+strip_edits	7	{start=1796, end=1801, text=""}
+strip_edits	8	{start=1802, end=1807, text=""}
+strip_edits	9	{start=2025, end=2054, text=""}
+strip_edits	10	{start=2069, end=2075, text=""}
+strip_edits	11	{start=2083, end=2093, text=""}
+strip_edits	12	{start=2104, end=2114, text=""}
+strip_edits	13	{start=2115, end=2121, text=""}
+strip_edits	14	{start=2274, end=2284, text=""}
+strip_edits	15	{start=2366, end=2376, text=""}
+strip_edits	16	{start=2439, end=2449, text=""}
+strip_edits	17	{start=2507, end=2517, text=""}
+strip_edits	18	{start=2597, end=2607, text=""}
+strip_edits	19	{start=2832, end=2842, text=""}
+strip_edits	20	{start=2991, end=3001, text=""}
+strip_edits	21	{start=3117, end=3125, text=""}
+strip_edits	22	{start=3126, end=3131, text=""}
+strip_edits	23	{start=3141, end=3146, text=""}
+strip_edits	24	{start=3271, end=3281, text=""}
+strip_edits	25	{start=3284, end=3294, text=""}
+strip_edits	26	{start=3295, end=3300, text=""}
+strip_edits	27	{start=3471, end=3483, text=""}
+strip_edits	28	{start=3484, end=3496, text=""}
+strip_edits	29	{start=3708, end=3720, text=""}
+strip_edits	30	{start=3734, end=3739, text=""}
+strip_edits	31	{start=3752, end=3757, text=""}
+strip_edits	32	{start=4402, end=4412, text=""}
+strip_edits	33	{start=4418, end=4426, text=""}
+strip_edits	34	{start=4433, end=4441, text=""}
+strip_edits	35	{start=4448, end=4453, text=""}
+strip_edits	36	{start=4454, end=4462, text=""}
+strip_edits	37	{start=5016, end=5028, text=""}
+strip_edits	38	{start=5034, end=5039, text=""}
+strip_edits	39	{start=5040, end=5045, text=""}
+strip_edits	40	{start=5057, end=5062, text=""}
+strip_edits	41	{start=5174, end=5182, text=""}
+strip_edits	42	{start=5183, end=5191, text=""}
+strip_edits	43	{start=5493, end=5501, text=""}
+strip_edits	44	{start=5502, end=5507, text=""}
+strip_edits	45	{start=5521, end=5526, text=""}
+strip_edits	46	{start=5768, end=5773, text=""}
+strip_edits	47	{start=5774, end=5782, text=""}
+strip_edits	48	{start=5900, end=5905, text=""}
+strip_edits	49	{start=5908, end=5913, text=""}
+strip_edits	50	{start=5914, end=5922, text=""}
+strip_edits	51	{start=6170, end=6193, text=""}
+strip_edits	52	{start=6201, end=6214, text=""}
+strip_edits	53	{start=6217, end=6225, text=""}
+strip_edits	54	{start=6228, end=6236, text=""}
+strip_edits	55	{start=6244, end=6249, text=""}
+strip_edits	56	{start=6250, end=6256, text=""}
+strip_edits	57	{start=6317, end=6324, text=""}
+strip_edits	58	{start=6694, end=6717, text=""}
+strip_edits	59	{start=6724, end=6732, text=""}
+strip_edits	60	{start=6733, end=6740, text=""}
+strip_edits	61	{start=6759, end=6777, text=""}
+strip_edits	62	{start=6833, end=6854, text=""}
+strip_edits	63	{start=6880, end=6893, text=""}
+strip_edits	64	{start=7809, end=7861, text=""}
+strip_edits	65	{start=7974, end=8049, text=""}
+strip_edits	66	{start=8124, end=8166, text=""}
+strip_edits	67	{start=8221, end=8261, text=""}
+strip_edits	68	{start=8318, end=8360, text=""}
+strip_edits	69	{start=8362, end=8457, text=""}
+strip_edits	70	{start=8516, end=8566, text=""}
+strip_edits	71	{start=8585, end=8590, text=""}
+strip_edits	72	{start=8596, end=8605, text=""}
+strip_edits	73	{start=8606, end=8611, text=""}
+strip_edits	74	{start=8628, end=8636, text=""}
+strip_edits	75	{start=8672, end=8682, text=""}
+strip_edits	76	{start=8709, end=8716, text=""}
+strip_edits	77	{start=8830, end=8835, text=""}
+strip_edits	78	{start=8894, end=8900, text=""}
+strip_edits	79	{start=8936, end=8942, text=""}
+strip_edits	80	{start=9003, end=9009, text=""}
+strip_edits	81	{start=9063, end=9069, text=""}
+strip_edits	82	{start=9165, end=9175, text=""}
+strip_edits	83	{start=9212, end=9218, text=""}
+strip_edits	84	{start=9248, end=9254, text=""}
+strip_edits	85	{start=9388, end=9400, text=""}
+strip_edits	86	{start=9508, end=9518, text=""}
+strip_edits	87	{start=9884, end=9902, text=""}
+strip_edits	88	{start=10098, end=10126, text=""}
+strip_edits	89	{start=10268, end=10278, text=""}
+strip_edits	90	{start=10310, end=10319, text=""}
+strip_edits	91	{start=10344, end=10353, text=""}
+strip_edits	92	{start=10373, end=10378, text=""}
+strip_edits	93	{start=10501, end=10516, text=""}
+strip_edits	94	{start=10900, end=10906, text=""}
+strip_edits	95	{start=11028, end=11034, text=""}
+strip_edits	96	{start=11246, end=11256, text=""}
+strip_edits	97	{start=11471, end=11481, text=""}
+strip_edits	98	{start=11595, end=11605, text=""}
+strip_edits	99	{start=11669, end=11679, text=""}
+strip_edits	100	{start=11986, end=12006, text=""}
+strip_edits	101	{start=12086, end=12091, text=""}
+strip_edits	102	{start=12110, end=12115, text=""}
+strip_edits	103	{start=12132, end=12139, text=""}
+strip_edits	104	{start=12243, end=12249, text=""}
+strip_edits	105	{start=12361, end=12367, text=""}
+strip_edits	106	{start=12701, end=12713, text=""}
+strip_edits	107	{start=12876, end=12885, text=""}
+strip_edits	108	{start=12906, end=12911, text=""}
+strip_edits	109	{start=13008, end=13013, text=""}
+strip_edits	110	{start=13052, end=13058, text=""}
+strip_edits	111	{start=13315, end=13321, text=""}
+strip_edits	112	{start=13640, end=13645, text=""}
+strip_edits	113	{start=13696, end=13719, text=""}
+strip_edits	114	{start=13747, end=13760, text=""}
+strip_edits	115	{start=13786, end=13791, text=""}
+strip_edits	116	{start=13829, end=13834, text=""}
+strip_edits	117	{start=13894, end=13900, text=""}
+strip_edits	118	{start=13998, end=14003, text=""}
+strip_edits	119	{start=14041, end=14046, text=""}
+strip_edits	120	{start=14186, end=14192, text=""}
+strip_edits	121	{start=14288, end=14294, text=""}
+strip_edits	122	{start=14331, end=14338, text=""}
+strip_edits	123	{start=14476, end=14481, text=""}
+strip_edits	124	{start=14519, end=14524, text=""}
+strip_edits	125	{start=14719, end=14729, text=""}
+strip_edits	126	{start=14914, end=14919, text=""}
+strip_edits	127	{start=15046, end=15052, text=""}
+strip_edits	128	{start=15733, end=15744, text=""}
+strip_edits	129	{start=15763, end=15768, text=""}
+strip_edits	130	{start=15825, end=15830, text=""}
+strip_edits	131	{start=15911, end=15916, text=""}
+strip_edits	132	{start=16007, end=16012, text=""}
+strip_edits	133	{start=16030, end=16035, text=""}
+strip_edits	134	{start=16148, end=16153, text=""}
+strip_edits	135	{start=16284, end=16290, text=""}
+strip_edits	136	{start=16621, end=16629, text=""}
+strip_edits	137	{start=16652, end=16657, text=""}
+strip_edits	138	{start=16715, end=16721, text=""}
+strip_edits	139	{start=16898, end=16916, text=""}
+strip_edits	140	{start=17272, end=17281, text=""}
+strip_edits	141	{start=17569, end=17574, text=""}
+strip_edits	142	{start=17622, end=17628, text=""}
+strip_edits	143	{start=17686, end=17692, text=""}
+strip_edits	144	{start=17870, end=17880, text=""}
+strip_edits	145	{start=17901, end=17906, text=""}
+strip_edits	146	{start=18296, end=18301, text=""}
+strip_edits	147	{start=18332, end=18338, text=""}
+strip_edits	148	{start=18547, end=18559, text=""}
+strip_edits	149	{start=18632, end=18644, text=""}
+strip_edits	150	{start=18665, end=18670, text=""}
+strip_edits	151	{start=18716, end=18721, text=""}
+strip_edits	152	{start=18768, end=18773, text=""}
+strip_edits	153	{start=18825, end=18835, text=""}
+strip_edits	154	{start=18871, end=18877, text=""}
+strip_edits	155	{start=19276, end=19281, text=""}
+strip_edits	156	{start=19394, end=19404, text=""}
+strip_edits	157	{start=19453, end=19459, text=""}
+strip_edits	158	{start=19505, end=19515, text=""}
+strip_edits	159	{start=19532, end=19537, text=""}
+strip_edits	160	{start=19678, end=19688, text=""}
+checked_edits	266
+checked_edits	0	{start=1252, end=1257, text=""}
+checked_edits	1	{start=1263, end=1263, text=" if (!($kava_is_i32(SIZE))) $kava_fail(\"kava: type SIZE: i32 failed (city.kava, line 17)\");"}
+checked_edits	2	{start=1276, end=1281, text=""}
+checked_edits	3	{start=1290, end=1290, text=" if (!($kava_is_i32(ROUNDS))) $kava_fail(\"kava: type ROUNDS: i32 failed (city.kava, line 18)\");"}
+checked_edits	4	{start=1303, end=1308, text=""}
+checked_edits	5	{start=1377, end=1377, text=" if (!($kava_is_i32(rounds))) $kava_fail(\"kava: type rounds: i32 failed (city.kava, line 19)\");"}
+checked_edits	6	{start=1388, end=1393, text=""}
+checked_edits	7	{start=1460, end=1460, text=" if (!($kava_is_i32(size))) $kava_fail(\"kava: type size: i32 failed (city.kava, line 20)\");"}
+checked_edits	8	{start=1728, end=1757, text=""}
+checked_edits	9	{start=1773, end=1779, text=""}
+checked_edits	10	{start=1785, end=1793, text=""}
+checked_edits	11	{start=1796, end=1801, text=""}
+checked_edits	12	{start=1802, end=1807, text=""}
+checked_edits	13	{start=1863, end=1869, text="{ const result ="}
+checked_edits	14	{start=1887, end=1887, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (city.kava, line 29)\"); return result; }"}
+checked_edits	15	{start=2025, end=2054, text=""}
+checked_edits	16	{start=2069, end=2075, text=""}
+checked_edits	17	{start=2083, end=2093, text=""}
+checked_edits	18	{start=2104, end=2114, text=""}
+checked_edits	19	{start=2115, end=2121, text=""}
+checked_edits	20	{start=2274, end=2284, text=""}
+checked_edits	21	{start=2355, end=2355, text=" if (!((Array.isArray(FIRST) && FIRST.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type FIRST: string[] failed (city.kava, line 44)\");"}
+checked_edits	22	{start=2366, end=2376, text=""}
+checked_edits	23	{start=2423, end=2423, text=" if (!((Array.isArray(LAST) && LAST.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type LAST: string[] failed (city.kava, line 45)\");"}
+checked_edits	24	{start=2439, end=2449, text=""}
+checked_edits	25	{start=2496, end=2496, text=" if (!((Array.isArray(DISTRICTS) && DISTRICTS.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type DISTRICTS: string[] failed (city.kava, line 46)\");"}
+checked_edits	26	{start=2507, end=2517, text=""}
+checked_edits	27	{start=2586, end=2586, text=" if (!((Array.isArray(JOBS) && JOBS.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type JOBS: string[] failed (city.kava, line 47)\");"}
+checked_edits	28	{start=2597, end=2607, text=""}
+checked_edits	29	{start=2819, end=2819, text=" if (!((Array.isArray(NEWS) && NEWS.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type NEWS: string[] failed (city.kava, line 48)\");"}
+checked_edits	30	{start=2832, end=2842, text=""}
+checked_edits	31	{start=2913, end=2913, text=" if (!((Array.isArray(STAGES) && STAGES.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type STAGES: string[] failed (city.kava, line 53)\");"}
+checked_edits	32	{start=2991, end=3001, text=""}
+checked_edits	33	{start=3025, end=3025, text=" if (!((Array.isArray(MARKS) && MARKS.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type MARKS: string[] failed (city.kava, line 55)\");"}
+checked_edits	34	{start=3117, end=3125, text=""}
+checked_edits	35	{start=3126, end=3131, text=""}
+checked_edits	36	{start=3141, end=3146, text=""}
+checked_edits	37	{start=3151, end=3151, text=" if (!($kava_is_i32(n))) $kava_fail(\"kava: type n: i32 failed (city.kava, line 59)\");"}
+checked_edits	38	{start=3230, end=3236, text="{ const result ="}
+checked_edits	39	{start=3239, end=3239, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (city.kava, line 58)\"); return result; }"}
+checked_edits	40	{start=3271, end=3281, text=""}
+checked_edits	41	{start=3284, end=3294, text=""}
+checked_edits	42	{start=3295, end=3300, text=""}
+checked_edits	43	{start=3336, end=3342, text="{ const result ="}
+checked_edits	44	{start=3376, end=3376, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (city.kava, line 64)\"); return result; }"}
+checked_edits	45	{start=3400, end=3406, text="{ const result ="}
+checked_edits	46	{start=3421, end=3421, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (city.kava, line 64)\"); return result; }"}
+checked_edits	47	{start=3424, end=3430, text="{ const result ="}
+checked_edits	48	{start=3443, end=3443, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (city.kava, line 64)\"); return result; }"}
+checked_edits	49	{start=3471, end=3483, text=""}
+checked_edits	50	{start=3484, end=3496, text=""}
+checked_edits	51	{start=3708, end=3720, text=""}
+checked_edits	52	{start=3726, end=3726, text=" if (!((Array.isArray(merged) && merged.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"id\", \"name\", \"district\", \"age\", \"house\", \"job\"]) && $kava_is_i64($kava_item_1.id) && typeof $kava_item_1.name === \"string\" && typeof $kava_item_1.district === \"string\" && $kava_is_i32($kava_item_1.age) && $kava_is_i32($kava_item_1.house) && typeof $kava_item_1.job === \"string\"))))) $kava_fail(\"kava: type merged: Resident[] failed (city.kava, line 75)\");"}
+checked_edits	53	{start=3734, end=3739, text=""}
+checked_edits	54	{start=3744, end=3744, text=" if (!($kava_is_i64(i))) $kava_fail(\"kava: type i: i64 failed (city.kava, line 76)\");"}
+checked_edits	55	{start=3752, end=3757, text=""}
+checked_edits	56	{start=3762, end=3762, text=" if (!($kava_is_i64(j))) $kava_fail(\"kava: type j: i64 failed (city.kava, line 77)\");"}
+checked_edits	57	{start=3524, end=3530, text="{ const result ="}
+checked_edits	58	{start=3537, end=3537, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"id\", \"name\", \"district\", \"age\", \"house\", \"job\"]) && $kava_is_i64($kava_item_1.id) && typeof $kava_item_1.name === \"string\" && typeof $kava_item_1.district === \"string\" && $kava_is_i32($kava_item_1.age) && $kava_is_i32($kava_item_1.house) && typeof $kava_item_1.job === \"string\"))))) $kava_fail(\"kava: type result: Resident[] failed (city.kava, line 70)\"); return result; }"}
+checked_edits	59	{start=3926, end=3932, text="{ const result ="}
+checked_edits	60	{start=4009, end=4009, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"id\", \"name\", \"district\", \"age\", \"house\", \"job\"]) && $kava_is_i64($kava_item_1.id) && typeof $kava_item_1.name === \"string\" && typeof $kava_item_1.district === \"string\" && $kava_is_i32($kava_item_1.age) && $kava_is_i32($kava_item_1.house) && typeof $kava_item_1.job === \"string\"))))) $kava_fail(\"kava: type result: Resident[] failed (city.kava, line 70)\"); return result; }"}
+checked_edits	61	{start=4402, end=4412, text=""}
+checked_edits	62	{start=4418, end=4426, text=""}
+checked_edits	63	{start=4433, end=4441, text=""}
+checked_edits	64	{start=4448, end=4453, text=""}
+checked_edits	65	{start=4454, end=4462, text=""}
+checked_edits	66	{start=4735, end=4741, text="{ const result ="}
+checked_edits	67	{start=4771, end=4771, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (city.kava, line 90)\"); return result; }"}
+checked_edits	68	{start=4822, end=4828, text="{ const result ="}
+checked_edits	69	{start=4911, end=4911, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (city.kava, line 90)\"); return result; }"}
+checked_edits	70	{start=5016, end=5028, text=""}
+checked_edits	71	{start=5034, end=5039, text=""}
+checked_edits	72	{start=5040, end=5045, text=""}
+checked_edits	73	{start=5057, end=5062, text=""}
+checked_edits	74	{start=5067, end=5067, text=" if (!($kava_is_i32(lit))) $kava_fail(\"kava: type lit: i32 failed (city.kava, line 103)\");"}
+checked_edits	75	{start=5138, end=5144, text="{ const result ="}
+checked_edits	76	{start=5149, end=5149, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (city.kava, line 102)\"); return result; }"}
+checked_edits	77	{start=5174, end=5182, text=""}
+checked_edits	78	{start=5183, end=5191, text=""}
+checked_edits	79	{start=5254, end=5260, text="{ const result ="}
+checked_edits	80	{start=5270, end=5270, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (city.kava, line 108)\"); return result; }"}
+checked_edits	81	{start=5313, end=5319, text="{ const result ="}
+checked_edits	82	{start=5328, end=5328, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (city.kava, line 108)\"); return result; }"}
+checked_edits	83	{start=5348, end=5354, text="{ const result ="}
+checked_edits	84	{start=5363, end=5363, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (city.kava, line 108)\"); return result; }"}
+checked_edits	85	{start=5390, end=5396, text="{ const result ="}
+checked_edits	86	{start=5407, end=5407, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (city.kava, line 108)\"); return result; }"}
+checked_edits	87	{start=5412, end=5412, text="{ const result = undefined; if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (city.kava, line 108)\"); } "}
+checked_edits	88	{start=5493, end=5501, text=""}
+checked_edits	89	{start=5502, end=5507, text=""}
+checked_edits	90	{start=5521, end=5526, text=""}
+checked_edits	91	{start=5531, end=5531, text=" if (!($kava_is_i32(perks))) $kava_fail(\"kava: type perks: i32 failed (city.kava, line 125)\");"}
+checked_edits	92	{start=5676, end=5682, text="{ const result ="}
+checked_edits	93	{start=5689, end=5689, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (city.kava, line 124)\"); return result; }"}
+checked_edits	94	{start=5768, end=5773, text=""}
+checked_edits	95	{start=5774, end=5782, text=""}
+checked_edits	96	{start=5813, end=5819, text="{ const result ="}
+checked_edits	97	{start=5839, end=5839, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (city.kava, line 139)\"); return result; }"}
+checked_edits	98	{start=5842, end=5848, text="{ const result ="}
+checked_edits	99	{start=5852, end=5852, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (city.kava, line 139)\"); return result; }"}
+checked_edits	100	{start=5900, end=5905, text=""}
+checked_edits	101	{start=5908, end=5913, text=""}
+checked_edits	102	{start=5914, end=5922, text=""}
+checked_edits	103	{start=5927, end=5933, text="{ const result ="}
+checked_edits	104	{start=5946, end=5946, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (city.kava, line 145)\"); return result; }"}
+checked_edits	105	{start=6170, end=6193, text=""}
+checked_edits	106	{start=6201, end=6214, text=""}
+checked_edits	107	{start=6217, end=6225, text=""}
+checked_edits	108	{start=6228, end=6236, text=""}
+checked_edits	109	{start=6244, end=6249, text=""}
+checked_edits	110	{start=6250, end=6256, text=""}
+checked_edits	111	{start=6317, end=6324, text=""}
+checked_edits	112	{start=6368, end=6368, text=" if (!((Array.isArray(ways) && ways.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"from\", \"to\"]) && typeof $kava_item_1.from === \"string\" && typeof $kava_item_1.to === \"string\"))))) $kava_fail(\"kava: type ways: Way[] failed (city.kava, line 154)\");"}
+checked_edits	113	{start=6694, end=6717, text=""}
+checked_edits	114	{start=6724, end=6732, text=""}
+checked_edits	115	{start=6733, end=6740, text=""}
+checked_edits	116	{start=6759, end=6777, text=""}
+checked_edits	117	{start=6790, end=6790, text=" if (!((distance instanceof Map && Array.from(distance).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && $kava_is_i64($kava_value_1))))) $kava_fail(\"kava: type distance: Map<string, i64> failed (city.kava, line 164)\");"}
+checked_edits	118	{start=6833, end=6854, text=""}
+checked_edits	119	{start=6867, end=6867, text=" if (!((previous instanceof Map && Array.from(previous).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && typeof $kava_value_1 === \"string\")))) $kava_fail(\"kava: type previous: Map<string, string> failed (city.kava, line 166)\");"}
+checked_edits	120	{start=6880, end=6893, text=""}
+checked_edits	121	{start=6906, end=6906, text=" if (!((done instanceof Set && Array.from(done).every(($kava_member_1) => typeof $kava_member_1 === \"string\")))) $kava_fail(\"kava: type done: Set<string> failed (city.kava, line 167)\");"}
+checked_edits	122	{start=7471, end=7477, text="{ const result ="}
+checked_edits	123	{start=7501, end=7501, text=" if (!(($kava_is_record(result, [\"distance\", \"previous\"]) && (result.distance instanceof Map && Array.from(result.distance).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && $kava_is_i64($kava_value_1))) && (result.previous instanceof Map && Array.from(result.previous).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && typeof $kava_value_1 === \"string\"))))) $kava_fail(\"kava: type result: Walks failed (city.kava, line 163)\"); return result; }"}
+checked_edits	124	{start=7809, end=7861, text=""}
+checked_edits	125	{start=7974, end=8049, text=""}
+checked_edits	126	{start=8124, end=8166, text=""}
+checked_edits	127	{start=8221, end=8261, text=""}
+checked_edits	128	{start=8318, end=8360, text=""}
+checked_edits	129	{start=8362, end=8457, text=""}
+checked_edits	130	{start=8516, end=8566, text=""}
+checked_edits	131	{start=8585, end=8590, text=""}
+checked_edits	132	{start=8596, end=8605, text=""}
+checked_edits	133	{start=8606, end=8611, text=""}
+checked_edits	134	{start=8628, end=8636, text=""}
+checked_edits	135	{start=8655, end=8655, text=" if (!(($kava_is_record(random, [\"state\"]) && $kava_is_i32(random.state)))) $kava_fail(\"kava: type random: Random failed (city.kava, line 213)\");"}
+checked_edits	136	{start=8672, end=8682, text=""}
+checked_edits	137	{start=8696, end=8696, text=" if (!(($kava_is_record(checksum, [\"sum\"]) && $kava_is_i32(checksum.sum)))) $kava_fail(\"kava: type checksum: Checksum failed (city.kava, line 214)\");"}
+checked_edits	138	{start=8709, end=8716, text=""}
+checked_edits	139	{start=8722, end=8722, text=" if (!((Array.isArray(sums) && sums.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type sums: i32[] failed (city.kava, line 215)\");"}
+checked_edits	140	{start=8830, end=8835, text=""}
+checked_edits	141	{start=8894, end=8900, text=""}
+checked_edits	142	{start=8936, end=8942, text=""}
+checked_edits	143	{start=9003, end=9009, text=""}
+checked_edits	144	{start=9063, end=9069, text=""}
+checked_edits	145	{start=9165, end=9175, text=""}
+checked_edits	146	{start=9212, end=9218, text=""}
+checked_edits	147	{start=9248, end=9254, text=""}
+checked_edits	148	{start=9276, end=9276, text=" if (!((Array.isArray(fields) && fields.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type fields: string[] failed (city.kava, line 225)\");"}
+checked_edits	149	{start=9388, end=9400, text=""}
+checked_edits	150	{start=9406, end=9406, text=" if (!((Array.isArray(residents) && residents.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"id\", \"name\", \"district\", \"age\", \"house\", \"job\"]) && $kava_is_i64($kava_item_1.id) && typeof $kava_item_1.name === \"string\" && typeof $kava_item_1.district === \"string\" && $kava_is_i32($kava_item_1.age) && $kava_is_i32($kava_item_1.house) && typeof $kava_item_1.job === \"string\"))))) $kava_fail(\"kava: type residents: Resident[] failed (city.kava, line 230)\");"}
+checked_edits	151	{start=9508, end=9518, text=""}
+checked_edits	152	{start=9524, end=9524, text=" if (!((Array.isArray(fields) && fields.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type fields: string[] failed (city.kava, line 233)\");"}
+checked_edits	153	{start=9884, end=9902, text=""}
+checked_edits	154	{start=9915, end=9915, text=" if (!((sectors instanceof Map && Array.from(sectors).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && $kava_is_i32($kava_value_1))))) $kava_fail(\"kava: type sectors: Map<string, i32> failed (city.kava, line 240)\");"}
+checked_edits	155	{start=10098, end=10126, text=""}
+checked_edits	156	{start=10139, end=10139, text=" if (!((byDistrict instanceof Map && Array.from(byDistrict).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && ($kava_is_record($kava_value_1, [\"people\", \"totalAge\"]) && $kava_is_i32($kava_value_1.people) && $kava_is_i32($kava_value_1.totalAge)))))) $kava_fail(\"kava: type byDistrict: Map<string, DistrictCount> failed (city.kava, line 246)\");"}
+checked_edits	157	{start=10268, end=10278, text=""}
+checked_edits	158	{start=10294, end=10294, text=" if (!(($kava_is_record(oldest, [\"id\", \"name\", \"district\", \"age\", \"house\", \"job\"]) && $kava_is_i64(oldest.id) && typeof oldest.name === \"string\" && typeof oldest.district === \"string\" && $kava_is_i32(oldest.age) && $kava_is_i32(oldest.house) && typeof oldest.job === \"string\"))) $kava_fail(\"kava: type oldest: Resident failed (city.kava, line 249)\");"}
+checked_edits	159	{start=10310, end=10319, text=""}
+checked_edits	160	{start=10328, end=10328, text=" if (!(typeof anyDoctor === \"boolean\")) $kava_fail(\"kava: type anyDoctor: boolean failed (city.kava, line 250)\");"}
+checked_edits	161	{start=10344, end=10353, text=""}
+checked_edits	162	{start=10361, end=10361, text=" if (!(typeof allAdults === \"boolean\")) $kava_fail(\"kava: type allAdults: boolean failed (city.kava, line 251)\");"}
+checked_edits	163	{start=10373, end=10378, text=""}
+checked_edits	164	{start=10383, end=10383, text=" if (!($kava_is_i32(perks))) $kava_fail(\"kava: type perks: i32 failed (city.kava, line 252)\");"}
+checked_edits	165	{start=10501, end=10516, text=""}
+checked_edits	166	{start=10600, end=10600, text=" if (!(($kava_is_record(entry, [\"people\", \"totalAge\"]) && $kava_is_i32(entry.people) && $kava_is_i32(entry.totalAge)))) $kava_fail(\"kava: type entry: DistrictCount failed (city.kava, line 256)\");"}
+checked_edits	167	{start=10900, end=10906, text=""}
+checked_edits	168	{start=11028, end=11034, text=""}
+checked_edits	169	{start=11246, end=11256, text=""}
+checked_edits	170	{start=11449, end=11449, text=" if (!((Array.isArray(oldestParts) && oldestParts.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type oldestParts: string[] failed (city.kava, line 272)\");"}
+checked_edits	171	{start=11471, end=11481, text=""}
+checked_edits	172	{start=11487, end=11487, text=" if (!((Array.isArray(sectorParts) && sectorParts.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type sectorParts: string[] failed (city.kava, line 273)\");"}
+checked_edits	173	{start=11595, end=11605, text=""}
+checked_edits	174	{start=11653, end=11653, text=" if (!((Array.isArray(flagParts) && flagParts.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type flagParts: string[] failed (city.kava, line 275)\");"}
+checked_edits	175	{start=11669, end=11679, text=""}
+checked_edits	176	{start=11846, end=11846, text=" if (!((Array.isArray(shown) && shown.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type shown: string[] failed (city.kava, line 276)\");"}
+checked_edits	177	{start=11986, end=12006, text=""}
+checked_edits	178	{start=12019, end=12019, text=" if (!((registry instanceof Map && Array.from(registry).every(([$kava_key_1, $kava_value_1]) => $kava_is_i64($kava_key_1) && ($kava_is_record($kava_value_1, [\"id\", \"name\", \"district\", \"age\", \"house\", \"job\"]) && $kava_is_i64($kava_value_1.id) && typeof $kava_value_1.name === \"string\" && typeof $kava_value_1.district === \"string\" && $kava_is_i32($kava_value_1.age) && $kava_is_i32($kava_value_1.house) && typeof $kava_value_1.job === \"string\"))))) $kava_fail(\"kava: type registry: Map<i64, Resident> failed (city.kava, line 282)\");"}
+checked_edits	179	{start=12086, end=12091, text=""}
+checked_edits	180	{start=12096, end=12096, text=" if (!($kava_is_i32(lookups))) $kava_fail(\"kava: type lookups: i32 failed (city.kava, line 285)\");"}
+checked_edits	181	{start=12110, end=12115, text=""}
+checked_edits	182	{start=12120, end=12120, text=" if (!($kava_is_i32(missing))) $kava_fail(\"kava: type missing: i32 failed (city.kava, line 286)\");"}
+checked_edits	183	{start=12132, end=12139, text=""}
+checked_edits	184	{start=12171, end=12171, text=" if (!((Array.isArray(ids) && ids.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type ids: i64[] failed (city.kava, line 287)\");"}
+checked_edits	185	{start=12243, end=12249, text=""}
+checked_edits	186	{start=12361, end=12367, text=""}
+checked_edits	187	{start=12701, end=12713, text=""}
+checked_edits	188	{start=12731, end=12731, text=" if (!((Array.isArray(expected) && expected.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"id\", \"name\", \"district\", \"age\", \"house\", \"job\"]) && $kava_is_i64($kava_item_1.id) && typeof $kava_item_1.name === \"string\" && typeof $kava_item_1.district === \"string\" && $kava_is_i32($kava_item_1.age) && $kava_is_i32($kava_item_1.house) && typeof $kava_item_1.job === \"string\"))))) $kava_fail(\"kava: type expected: Resident[] failed (city.kava, line 301)\");"}
+checked_edits	189	{start=12876, end=12885, text=""}
+checked_edits	190	{start=12893, end=12893, text=" if (!(typeof agrees === \"boolean\")) $kava_fail(\"kava: type agrees: boolean failed (city.kava, line 304)\");"}
+checked_edits	191	{start=12906, end=12911, text=""}
+checked_edits	192	{start=13008, end=13013, text=""}
+checked_edits	193	{start=13052, end=13058, text=""}
+checked_edits	194	{start=13315, end=13321, text=""}
+checked_edits	195	{start=13640, end=13645, text=""}
+checked_edits	196	{start=13680, end=13680, text=" if (!($kava_is_i32(WIDTH))) $kava_fail(\"kava: type WIDTH: i32 failed (city.kava, line 327)\");"}
+checked_edits	197	{start=13696, end=13719, text=""}
+checked_edits	198	{start=13732, end=13732, text=" if (!((streets instanceof Map && Array.from(streets).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && (Array.isArray($kava_value_1) && $kava_value_1.every(($kava_item_2) => ($kava_is_record($kava_item_2, [\"to\", \"length\"]) && typeof $kava_item_2.to === \"string\" && $kava_is_i64($kava_item_2.length)))))))) $kava_fail(\"kava: type streets: Map<string, Street[]> failed (city.kava, line 328)\");"}
+checked_edits	199	{start=13747, end=13760, text=""}
+checked_edits	200	{start=13773, end=13773, text=" if (!((closed instanceof Set && Array.from(closed).every(($kava_member_1) => typeof $kava_member_1 === \"string\")))) $kava_fail(\"kava: type closed: Set<string> failed (city.kava, line 329)\");"}
+checked_edits	201	{start=13786, end=13791, text=""}
+checked_edits	202	{start=13829, end=13834, text=""}
+checked_edits	203	{start=13894, end=13900, text=""}
+checked_edits	204	{start=13998, end=14003, text=""}
+checked_edits	205	{start=14041, end=14046, text=""}
+checked_edits	206	{start=14186, end=14192, text=""}
+checked_edits	207	{start=14288, end=14294, text=""}
+checked_edits	208	{start=14331, end=14338, text=""}
+checked_edits	209	{start=14378, end=14378, text=" if (!(($kava_is_record(walks, [\"distance\", \"previous\"]) && (walks.distance instanceof Map && Array.from(walks.distance).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && $kava_is_i64($kava_value_1))) && (walks.previous instanceof Map && Array.from(walks.previous).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && typeof $kava_value_1 === \"string\"))))) $kava_fail(\"kava: type walks: Walks failed (city.kava, line 345)\");"}
+checked_edits	210	{start=14476, end=14481, text=""}
+checked_edits	211	{start=14519, end=14524, text=""}
+checked_edits	212	{start=14719, end=14729, text=""}
+checked_edits	213	{start=14735, end=14735, text=" if (!((Array.isArray(walk) && walk.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type walk: string[] failed (city.kava, line 359)\");"}
+checked_edits	214	{start=14914, end=14919, text=""}
+checked_edits	215	{start=14924, end=14924, text=" if (!($kava_is_i64(totalDistance))) $kava_fail(\"kava: type totalDistance: i64 failed (city.kava, line 366)\");"}
+checked_edits	216	{start=15046, end=15052, text=""}
+checked_edits	217	{start=15733, end=15744, text=""}
+checked_edits	218	{start=15750, end=15750, text=" if (!((Array.isArray(isPrime) && isPrime.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type isPrime: boolean[] failed (city.kava, line 380)\");"}
+checked_edits	219	{start=15763, end=15768, text=""}
+checked_edits	220	{start=15825, end=15830, text=""}
+checked_edits	221	{start=15911, end=15916, text=""}
+checked_edits	222	{start=16007, end=16012, text=""}
+checked_edits	223	{start=16017, end=16017, text=" if (!($kava_is_i32(primeCount))) $kava_fail(\"kava: type primeCount: i32 failed (city.kava, line 386)\");"}
+checked_edits	224	{start=16030, end=16035, text=""}
+checked_edits	225	{start=16148, end=16153, text=""}
+checked_edits	226	{start=16158, end=16158, text=" if (!($kava_is_i32(lucky))) $kava_fail(\"kava: type lucky: i32 failed (city.kava, line 389)\");"}
+checked_edits	227	{start=16284, end=16290, text=""}
+checked_edits	228	{start=16621, end=16629, text=""}
+checked_edits	229	{start=16635, end=16635, text=" if (!(typeof newsletter === \"string\")) $kava_fail(\"kava: type newsletter: string failed (city.kava, line 398)\");"}
+checked_edits	230	{start=16652, end=16657, text=""}
+checked_edits	231	{start=16715, end=16721, text=""}
+checked_edits	232	{start=16898, end=16916, text=""}
+checked_edits	233	{start=16929, end=16929, text=" if (!((counts instanceof Map && Array.from(counts).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && $kava_is_i32($kava_value_1))))) $kava_fail(\"kava: type counts: Map<string, i32> failed (city.kava, line 404)\");"}
+checked_edits	234	{start=17272, end=17281, text=""}
+checked_edits	235	{start=17287, end=17287, text=" if (!((Array.isArray(ranked) && ranked.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"word\", \"count\"]) && typeof $kava_item_1.word === \"string\" && $kava_is_i32($kava_item_1.count)))))) $kava_fail(\"kava: type ranked: Usage[] failed (city.kava, line 412)\");"}
+checked_edits	236	{start=17569, end=17574, text=""}
+checked_edits	237	{start=17622, end=17628, text=""}
+checked_edits	238	{start=17686, end=17692, text=""}
+checked_edits	239	{start=17870, end=17880, text=""}
+checked_edits	240	{start=17886, end=17886, text=" if (!((Array.isArray(most) && most.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type most: string[] failed (city.kava, line 422)\");"}
+checked_edits	241	{start=17901, end=17906, text=""}
+checked_edits	242	{start=18296, end=18301, text=""}
+checked_edits	243	{start=18332, end=18338, text=""}
+checked_edits	244	{start=18425, end=18431, text="{ const result ="}
+checked_edits	245	{start=18452, end=18452, text=" if (!(($kava_is_record(result, [\"sums\", \"residents\"]) && (Array.isArray(result.sums) && result.sums.every(($kava_item_1) => $kava_is_i32($kava_item_1))) && (Array.isArray(result.residents) && result.residents.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"id\", \"name\", \"district\", \"age\", \"house\", \"job\"]) && $kava_is_i64($kava_item_1.id) && typeof $kava_item_1.name === \"string\" && typeof $kava_item_1.district === \"string\" && $kava_is_i32($kava_item_1.age) && $kava_is_i32($kava_item_1.house) && typeof $kava_item_1.job === \"string\")))))) $kava_fail(\"kava: type result: Day failed (city.kava, line 212)\"); return result; }"}
+checked_edits	246	{start=18547, end=18559, text=""}
+checked_edits	247	{start=18565, end=18565, text=" if (!((Array.isArray(ledgers) && ledgers.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"sum\"]) && $kava_is_i32($kava_item_1.sum)))))) $kava_fail(\"kava: type ledgers: Checksum[] failed (city.kava, line 438)\");"}
+checked_edits	248	{start=18632, end=18644, text=""}
+checked_edits	249	{start=18650, end=18650, text=" if (!((Array.isArray(lastCity) && lastCity.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"id\", \"name\", \"district\", \"age\", \"house\", \"job\"]) && $kava_is_i64($kava_item_1.id) && typeof $kava_item_1.name === \"string\" && typeof $kava_item_1.district === \"string\" && $kava_is_i32($kava_item_1.age) && $kava_is_i32($kava_item_1.house) && typeof $kava_item_1.job === \"string\"))))) $kava_fail(\"kava: type lastCity: Resident[] failed (city.kava, line 440)\");"}
+checked_edits	250	{start=18665, end=18670, text=""}
+checked_edits	251	{start=18716, end=18721, text=""}
+checked_edits	252	{start=18755, end=18755, text=" if (!(($kava_is_record(today, [\"sums\", \"residents\"]) && (Array.isArray(today.sums) && today.sums.every(($kava_item_1) => $kava_is_i32($kava_item_1))) && (Array.isArray(today.residents) && today.residents.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"id\", \"name\", \"district\", \"age\", \"house\", \"job\"]) && $kava_is_i64($kava_item_1.id) && typeof $kava_item_1.name === \"string\" && typeof $kava_item_1.district === \"string\" && $kava_is_i32($kava_item_1.age) && $kava_is_i32($kava_item_1.house) && typeof $kava_item_1.job === \"string\")))))) $kava_fail(\"kava: type today: Day failed (city.kava, line 442)\");"}
+checked_edits	253	{start=18768, end=18773, text=""}
+checked_edits	254	{start=18825, end=18835, text=""}
+checked_edits	255	{start=18862, end=18862, text=" if (!(($kava_is_record(ledger, [\"sum\"]) && $kava_is_i32(ledger.sum)))) $kava_fail(\"kava: type ledger: Checksum failed (city.kava, line 444)\");"}
+checked_edits	256	{start=18871, end=18877, text=""}
+checked_edits	257	{start=19276, end=19281, text=""}
+checked_edits	258	{start=19394, end=19404, text=""}
+checked_edits	259	{start=19418, end=19418, text=" if (!(($kava_is_record(combined, [\"sum\"]) && $kava_is_i32(combined.sum)))) $kava_fail(\"kava: type combined: Checksum failed (city.kava, line 457)\");"}
+checked_edits	260	{start=19453, end=19459, text=""}
+checked_edits	261	{start=19505, end=19515, text=""}
+checked_edits	262	{start=19521, end=19521, text=" if (!((Array.isArray(stageSums) && stageSums.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type stageSums: string[] failed (city.kava, line 459)\");"}
+checked_edits	263	{start=19532, end=19537, text=""}
+checked_edits	264	{start=19678, end=19688, text=""}
+checked_edits	265	{start=19773, end=19773, text=" if (!((Array.isArray(report) && report.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type report: string[] failed (city.kava, line 462)\");"}
+body_wraps	0
+uses	1121
+uses	0	{name="SIZE", index=1, line=17, column=7, role=Bound, code=Ordinary}
+uses	1	{name="ROUNDS", index=8, line=18, column=7, role=Bound, code=Ordinary}
+uses	2	{name="rounds", index=15, line=19, column=7, role=Bound, code=Ordinary}
+uses	3	{name="process", index=19, line=19, column=21, role=Read, code=Ordinary}
+uses	4	{name="argv", index=21, line=19, column=29, role=Field, code=Ordinary}
+uses	5	{name="length", index=23, line=19, column=34, role=Field, code=Ordinary}
+uses	6	{name="toI32", index=27, line=19, column=47, role=Read, code=Ordinary}
+uses	7	{name="Number", index=29, line=19, column=53, role=Read, code=Ordinary}
+uses	8	{name="process", index=31, line=19, column=60, role=Read, code=Ordinary}
+uses	9	{name="argv", index=33, line=19, column=68, role=Field, code=Ordinary}
+uses	10	{name="ROUNDS", index=40, line=19, column=80, role=Read, code=Ordinary}
+uses	11	{name="size", index=43, line=20, column=7, role=Bound, code=Ordinary}
+uses	12	{name="process", index=47, line=20, column=19, role=Read, code=Ordinary}
+uses	13	{name="argv", index=49, line=20, column=27, role=Field, code=Ordinary}
+uses	14	{name="length", index=51, line=20, column=32, role=Field, code=Ordinary}
+uses	15	{name="toI32", index=55, line=20, column=45, role=Read, code=Ordinary}
+uses	16	{name="Number", index=57, line=20, column=51, role=Read, code=Ordinary}
+uses	17	{name="process", index=59, line=20, column=58, role=Read, code=Ordinary}
+uses	18	{name="argv", index=61, line=20, column=66, role=Field, code=Ordinary}
+uses	19	{name="SIZE", index=68, line=20, column=78, role=Read, code=Ordinary}
+uses	20	{name="draw", index=80, line=29, column=10, role=Bound, code=Ordinary}
+uses	21	{name="random", index=83, line=29, column=21, role=Bound, code=Ordinary}
+uses	22	{name="n", index=87, line=29, column=37, role=Bound, code=Ordinary}
+uses	23	{name="random", index=94, line=30, column=3, role=Read, code=Ordinary}
+uses	24	{name="state", index=96, line=30, column=10, role=FieldWritten, code=Ordinary}
+uses	25	{name="random", index=99, line=30, column=19, role=Read, code=Ordinary}
+uses	26	{name="state", index=101, line=30, column=26, role=Field, code=Ordinary}
+uses	27	{name="random", index=111, line=31, column=10, role=Read, code=Ordinary}
+uses	28	{name="state", index=113, line=31, column=17, role=Field, code=Ordinary}
+uses	29	{name="n", index=115, line=31, column=25, role=Read, code=Ordinary}
+uses	30	{name="add", index=128, line=38, column=10, role=Bound, code=Ordinary}
+uses	31	{name="checksum", index=131, line=38, column=20, role=Bound, code=Ordinary}
+uses	32	{name="values", index=136, line=38, column=43, role=Bound, code=Ordinary}
+uses	33	{name="value", index=148, line=39, column=14, role=Bound, code=Ordinary}
+uses	34	{name="values", index=150, line=39, column=23, role=Read, code=Ordinary}
+uses	35	{name="ch", index=156, line=40, column=16, role=Bound, code=Ordinary}
+uses	36	{name="value", index=158, line=40, column=22, role=Read, code=Ordinary}
+uses	37	{name="checksum", index=160, line=40, column=29, role=Read, code=Ordinary}
+uses	38	{name="sum", index=162, line=40, column=38, role=FieldWritten, code=Ordinary}
+uses	39	{name="checksum", index=165, line=40, column=45, role=Read, code=Ordinary}
+uses	40	{name="sum", index=167, line=40, column=54, role=Field, code=Ordinary}
+uses	41	{name="toI32", index=171, line=40, column=65, role=Read, code=Ordinary}
+uses	42	{name="ch", index=173, line=40, column=71, role=Read, code=Ordinary}
+uses	43	{name="charCodeAt", index=175, line=40, column=74, role=Field, code=Ordinary}
+uses	44	{name="FIRST", index=187, line=44, column=7, role=Bound, code=Ordinary}
+uses	45	{name="LAST", index=216, line=45, column=7, role=Bound, code=Ordinary}
+uses	46	{name="DISTRICTS", index=235, line=46, column=7, role=Bound, code=Ordinary}
+uses	47	{name="JOBS", index=252, line=47, column=7, role=Bound, code=Ordinary}
+uses	48	{name="NEWS", index=275, line=48, column=7, role=Bound, code=Ordinary}
+uses	49	{name="STAGES", index=291, line=53, column=7, role=Bound, code=Ordinary}
+uses	50	{name="MARKS", index=314, line=55, column=7, role=Bound, code=Ordinary}
+uses	51	{name="parseNumber", index=331, line=58, column=10, role=Bound, code=Ordinary}
+uses	52	{name="text", index=333, line=58, column=22, role=Bound, code=Ordinary}
+uses	53	{name="n", index=341, line=59, column=7, role=Bound, code=Ordinary}
+uses	54	{name="digit", index=350, line=60, column=14, role=Bound, code=Ordinary}
+uses	55	{name="text", index=352, line=60, column=23, role=Read, code=Ordinary}
+uses	56	{name="n", index=354, line=60, column=29, role=Assigned, code=Ordinary}
+uses	57	{name="n", index=356, line=60, column=33, role=Read, code=Ordinary}
+uses	58	{name="toI32", index=361, line=60, column=43, role=Read, code=Ordinary}
+uses	59	{name="digit", index=363, line=60, column=49, role=Read, code=Ordinary}
+uses	60	{name="charCodeAt", index=365, line=60, column=55, role=Field, code=Ordinary}
+uses	61	{name="n", index=375, line=61, column=10, role=Read, code=Ordinary}
+uses	62	{name="byDistrictThenAge", index=379, line=64, column=10, role=Bound, code=Ordinary}
+uses	63	{name="a", index=381, line=64, column=28, role=Bound, code=Ordinary}
+uses	64	{name="b", index=385, line=64, column=41, role=Bound, code=Ordinary}
+uses	65	{name="a", index=394, line=65, column=7, role=Read, code=Ordinary}
+uses	66	{name="district", index=396, line=65, column=9, role=Field, code=Ordinary}
+uses	67	{name="b", index=398, line=65, column=22, role=Read, code=Ordinary}
+uses	68	{name="district", index=400, line=65, column=24, role=Field, code=Ordinary}
+uses	69	{name="a", index=403, line=65, column=41, role=Read, code=Ordinary}
+uses	70	{name="district", index=405, line=65, column=43, role=Field, code=Ordinary}
+uses	71	{name="b", index=407, line=65, column=54, role=Read, code=Ordinary}
+uses	72	{name="district", index=409, line=65, column=56, role=Field, code=Ordinary}
+uses	73	{name="a", index=418, line=66, column=7, role=Read, code=Ordinary}
+uses	74	{name="age", index=420, line=66, column=9, role=Field, code=Ordinary}
+uses	75	{name="b", index=422, line=66, column=17, role=Read, code=Ordinary}
+uses	76	{name="age", index=424, line=66, column=19, role=Field, code=Ordinary}
+uses	77	{name="b", index=427, line=66, column=31, role=Read, code=Ordinary}
+uses	78	{name="age", index=429, line=66, column=33, role=Field, code=Ordinary}
+uses	79	{name="a", index=431, line=66, column=39, role=Read, code=Ordinary}
+uses	80	{name="age", index=433, line=66, column=41, role=Field, code=Ordinary}
+uses	81	{name="a", index=436, line=67, column=10, role=Read, code=Ordinary}
+uses	82	{name="id", index=438, line=67, column=12, role=Field, code=Ordinary}
+uses	83	{name="b", index=440, line=67, column=17, role=Read, code=Ordinary}
+uses	84	{name="id", index=442, line=67, column=19, role=Field, code=Ordinary}
+uses	85	{name="mergeSort", index=446, line=70, column=10, role=Bound, code=Ordinary}
+uses	86	{name="items", index=448, line=70, column=20, role=Bound, code=Ordinary}
+uses	87	{name="items", index=461, line=71, column=7, role=Read, code=Ordinary}
+uses	88	{name="length", index=463, line=71, column=13, role=Field, code=Ordinary}
+uses	89	{name="items", index=468, line=71, column=33, role=Read, code=Ordinary}
+uses	90	{name="middle", index=471, line=72, column=9, role=Bound, code=Ordinary}
+uses	91	{name="divTrunc", index=473, line=72, column=18, role=Read, code=Ordinary}
+uses	92	{name="items", index=475, line=72, column=27, role=Read, code=Ordinary}
+uses	93	{name="length", index=477, line=72, column=33, role=Field, code=Ordinary}
+uses	94	{name="left", index=483, line=73, column=9, role=Bound, code=Ordinary}
+uses	95	{name="mergeSort", index=485, line=73, column=16, role=Read, code=Ordinary}
+uses	96	{name="items", index=487, line=73, column=26, role=Read, code=Ordinary}
+uses	97	{name="slice", index=489, line=73, column=32, role=Field, code=Ordinary}
+uses	98	{name="middle", index=493, line=73, column=41, role=Read, code=Ordinary}
+uses	99	{name="right", index=498, line=74, column=9, role=Bound, code=Ordinary}
+uses	100	{name="mergeSort", index=500, line=74, column=17, role=Read, code=Ordinary}
+uses	101	{name="items", index=502, line=74, column=27, role=Read, code=Ordinary}
+uses	102	{name="slice", index=504, line=74, column=33, role=Field, code=Ordinary}
+uses	103	{name="middle", index=506, line=74, column=39, role=Read, code=Ordinary}
+uses	104	{name="items", index=508, line=74, column=47, role=Read, code=Ordinary}
+uses	105	{name="length", index=510, line=74, column=53, role=Field, code=Ordinary}
+uses	106	{name="merged", index=515, line=75, column=9, role=Bound, code=Ordinary}
+uses	107	{name="i", index=525, line=76, column=7, role=Bound, code=Ordinary}
+uses	108	{name="j", index=532, line=77, column=7, role=Bound, code=Ordinary}
+uses	109	{name="i", index=540, line=78, column=10, role=Read, code=Ordinary}
+uses	110	{name="left", index=542, line=78, column=14, role=Read, code=Ordinary}
+uses	111	{name="length", index=544, line=78, column=19, role=Field, code=Ordinary}
+uses	112	{name="j", index=546, line=78, column=29, role=Read, code=Ordinary}
+uses	113	{name="right", index=548, line=78, column=33, role=Read, code=Ordinary}
+uses	114	{name="length", index=550, line=78, column=39, role=Field, code=Ordinary}
+uses	115	{name="byDistrictThenAge", index=555, line=79, column=9, role=Read, code=Ordinary}
+uses	116	{name="left", index=557, line=79, column=27, role=Read, code=Ordinary}
+uses	117	{name="i", index=559, line=79, column=32, role=Read, code=Ordinary}
+uses	118	{name="right", index=562, line=79, column=36, role=Read, code=Ordinary}
+uses	119	{name="j", index=564, line=79, column=42, role=Read, code=Ordinary}
+uses	120	{name="merged", index=570, line=79, column=52, role=Read, code=Ordinary}
+uses	121	{name="push", index=572, line=79, column=59, role=Field, code=Ordinary}
+uses	122	{name="left", index=574, line=79, column=64, role=Read, code=Ordinary}
+uses	123	{name="i", index=576, line=79, column=69, role=Updated, code=Ordinary}
+uses	124	{name="merged", index=582, line=80, column=10, role=Read, code=Ordinary}
+uses	125	{name="push", index=584, line=80, column=17, role=Field, code=Ordinary}
+uses	126	{name="right", index=586, line=80, column=22, role=Read, code=Ordinary}
+uses	127	{name="j", index=588, line=80, column=28, role=Updated, code=Ordinary}
+uses	128	{name="merged", index=597, line=82, column=14, role=Read, code=Ordinary}
+uses	129	{name="left", index=600, line=82, column=25, role=Read, code=Ordinary}
+uses	130	{name="slice", index=602, line=82, column=30, role=Field, code=Ordinary}
+uses	131	{name="i", index=604, line=82, column=36, role=Read, code=Ordinary}
+uses	132	{name="left", index=606, line=82, column=39, role=Read, code=Ordinary}
+uses	133	{name="length", index=608, line=82, column=44, role=Field, code=Ordinary}
+uses	134	{name="right", index=612, line=82, column=56, role=Read, code=Ordinary}
+uses	135	{name="slice", index=614, line=82, column=62, role=Field, code=Ordinary}
+uses	136	{name="j", index=616, line=82, column=68, role=Read, code=Ordinary}
+uses	137	{name="right", index=618, line=82, column=71, role=Read, code=Ordinary}
+uses	138	{name="length", index=620, line=82, column=77, role=Field, code=Ordinary}
+uses	139	{name="laidOut", index=626, line=90, column=10, role=Bound, code=Ordinary}
+uses	140	{name="parts", index=628, line=90, column=18, role=Bound, code=Ordinary}
+uses	141	{name="open", index=634, line=90, column=35, role=Bound, code=Ordinary}
+uses	142	{name="close", index=638, line=90, column=49, role=Bound, code=Ordinary}
+uses	143	{name="depth", index=642, line=90, column=64, role=Bound, code=Ordinary}
+uses	144	{name="count", index=650, line=91, column=9, role=Bound, code=Ordinary}
+uses	145	{name="parts", index=652, line=91, column=17, role=Read, code=Ordinary}
+uses	146	{name="length", index=654, line=91, column=23, role=Field, code=Ordinary}
+uses	147	{name="start", index=657, line=92, column=9, role=Bound, code=Ordinary}
+uses	148	{name="count", index=659, line=92, column=17, role=Read, code=Ordinary}
+uses	149	{name="depth", index=661, line=92, column=25, role=Read, code=Ordinary}
+uses	150	{name="open", index=663, line=92, column=33, role=Read, code=Ordinary}
+uses	151	{name="length", index=665, line=92, column=38, role=Field, code=Ordinary}
+uses	152	{name="total", index=670, line=93, column=7, role=Bound, code=Ordinary}
+uses	153	{name="count", index=672, line=93, column=15, role=Read, code=Ordinary}
+uses	154	{name="start", index=674, line=93, column=23, role=Read, code=Ordinary}
+uses	155	{name="part", index=679, line=94, column=14, role=Bound, code=Ordinary}
+uses	156	{name="parts", index=681, line=94, column=22, role=Read, code=Ordinary}
+uses	157	{name="total", index=683, line=94, column=29, role=Updated, code=Ordinary}
+uses	158	{name="part", index=685, line=94, column=38, role=Read, code=Ordinary}
+uses	159	{name="length", index=687, line=94, column=43, role=Field, code=Ordinary}
+uses	160	{name="joined", index=690, line=95, column=9, role=Bound, code=Ordinary}
+uses	161	{name="parts", index=692, line=95, column=18, role=Read, code=Ordinary}
+uses	162	{name="join", index=694, line=95, column=24, role=Field, code=Ordinary}
+uses	163	{name="count", index=701, line=96, column=7, role=Read, code=Ordinary}
+uses	164	{name="start", index=703, line=96, column=15, role=Read, code=Ordinary}
+uses	165	{name="count", index=705, line=96, column=23, role=Read, code=Ordinary}
+uses	166	{name="total", index=709, line=96, column=38, role=Read, code=Ordinary}
+uses	167	{name="joined", index=714, line=96, column=54, role=Read, code=Ordinary}
+uses	168	{name="includes", index=716, line=96, column=61, role=Field, code=Ordinary}
+uses	169	{name="open", index=723, line=96, column=87, role=Read, code=Ordinary}
+uses	170	{name="joined", index=725, line=96, column=95, role=Read, code=Ordinary}
+uses	171	{name="close", index=727, line=96, column=105, role=Read, code=Ordinary}
+uses	172	{name="indentation", index=731, line=97, column=9, role=Bound, code=Ordinary}
+uses	173	{name="repeat", index=736, line=97, column=32, role=Field, code=Ordinary}
+uses	174	{name="depth", index=738, line=97, column=39, role=Read, code=Ordinary}
+uses	175	{name="open", index=744, line=98, column=13, role=Read, code=Ordinary}
+uses	176	{name="indentation", index=746, line=98, column=20, role=Read, code=Ordinary}
+uses	177	{name="parts", index=748, line=98, column=36, role=Read, code=Ordinary}
+uses	178	{name="join", index=750, line=98, column=42, role=Field, code=Ordinary}
+uses	179	{name="indentation", index=753, line=98, column=51, role=Read, code=Ordinary}
+uses	180	{name="indentation", index=757, line=98, column=70, role=Read, code=Ordinary}
+uses	181	{name="close", index=759, line=98, column=84, role=Read, code=Ordinary}
+uses	182	{name="litIn", index=764, line=102, column=10, role=Bound, code=Ordinary}
+uses	183	{name="residents", index=766, line=102, column=16, role=Bound, code=Ordinary}
+uses	184	{name="hour", index=772, line=102, column=39, role=Bound, code=Ordinary}
+uses	185	{name="lit", index=780, line=103, column=7, role=Bound, code=Ordinary}
+uses	186	{name="r", index=789, line=104, column=14, role=Bound, code=Ordinary}
+uses	187	{name="residents", index=791, line=104, column=19, role=Read, code=Ordinary}
+uses	188	{name="r", index=798, line=104, column=40, role=Read, code=Ordinary}
+uses	189	{name="house", index=800, line=104, column=42, role=Field, code=Ordinary}
+uses	190	{name="hour", index=805, line=104, column=56, role=Read, code=Ordinary}
+uses	191	{name="lit", index=807, line=104, column=62, role=Updated, code=Ordinary}
+uses	192	{name="lit", index=811, line=105, column=10, role=Read, code=Ordinary}
+uses	193	{name="sectorOf", index=815, line=108, column=10, role=Bound, code=Ordinary}
+uses	194	{name="job", index=817, line=108, column=19, role=Bound, code=Ordinary}
+uses	195	{name="job", index=826, line=109, column=11, role=Read, code=Ordinary}
+uses	196	{name="perksOf", index=861, line=124, column=10, role=Bound, code=Ordinary}
+uses	197	{name="sector", index=863, line=124, column=18, role=Bound, code=Ordinary}
+uses	198	{name="perks", index=871, line=125, column=7, role=Bound, code=Ordinary}
+uses	199	{name="sector", index=879, line=126, column=11, role=Read, code=Ordinary}
+uses	200	{name="perks", index=885, line=128, column=7, role=Updated, code=Ordinary}
+uses	201	{name="perks", index=892, line=130, column=7, role=Updated, code=Ordinary}
+uses	202	{name="perks", index=900, line=133, column=7, role=Assigned, code=Ordinary}
+uses	203	{name="perks", index=906, line=135, column=10, role=Read, code=Ordinary}
+uses	204	{name="ageRefusal", index=910, line=139, column=10, role=Bound, code=Ordinary}
+uses	205	{name="age", index=912, line=139, column=21, role=Bound, code=Ordinary}
+uses	206	{name="age", index=921, line=140, column=7, role=Read, code=Ordinary}
+uses	207	{name="age", index=925, line=140, column=18, role=Read, code=Ordinary}
+uses	208	{name="age", index=931, line=140, column=49, role=Read, code=Ordinary}
+uses	209	{name="corner", index=939, line=145, column=10, role=Bound, code=Ordinary}
+uses	210	{name="x", index=941, line=145, column=17, role=Bound, code=Ordinary}
+uses	211	{name="y", index=945, line=145, column=25, role=Bound, code=Ordinary}
+uses	212	{name="x", index=954, line=146, column=13, role=Read, code=Ordinary}
+uses	213	{name="y", index=956, line=146, column=18, role=Read, code=Ordinary}
+uses	214	{name="connect", index=961, line=152, column=10, role=Bound, code=Ordinary}
+uses	215	{name="streets", index=963, line=152, column=18, role=Bound, code=Ordinary}
+uses	216	{name="closed", index=974, line=152, column=50, role=Bound, code=Ordinary}
+uses	217	{name="a", index=981, line=152, column=71, role=Bound, code=Ordinary}
+uses	218	{name="b", index=985, line=152, column=82, role=Bound, code=Ordinary}
+uses	219	{name="length", index=989, line=152, column=93, role=Bound, code=Ordinary}
+uses	220	{name="closed", index=998, line=153, column=7, role=Read, code=Ordinary}
+uses	221	{name="has", index=1000, line=153, column=14, role=Field, code=Ordinary}
+uses	222	{name="a", index=1002, line=153, column=18, role=Read, code=Ordinary}
+uses	223	{name="closed", index=1005, line=153, column=24, role=Read, code=Ordinary}
+uses	224	{name="has", index=1007, line=153, column=31, role=Field, code=Ordinary}
+uses	225	{name="b", index=1009, line=153, column=35, role=Read, code=Ordinary}
+uses	226	{name="ways", index=1015, line=154, column=9, role=Bound, code=Ordinary}
+uses	227	{name="a", index=1025, line=154, column=32, role=Read, code=Ordinary}
+uses	228	{name="b", index=1029, line=154, column=39, role=Read, code=Ordinary}
+uses	229	{name="b", index=1035, line=154, column=52, role=Read, code=Ordinary}
+uses	230	{name="a", index=1039, line=154, column=59, role=Read, code=Ordinary}
+uses	231	{name="way", index=1046, line=155, column=14, role=Bound, code=Ordinary}
+uses	232	{name="ways", index=1048, line=155, column=21, role=Read, code=Ordinary}
+uses	233	{name="streets", index=1054, line=156, column=10, role=Read, code=Ordinary}
+uses	234	{name="has", index=1056, line=156, column=18, role=Field, code=Ordinary}
+uses	235	{name="way", index=1058, line=156, column=22, role=Read, code=Ordinary}
+uses	236	{name="from", index=1060, line=156, column=26, role=Field, code=Ordinary}
+uses	237	{name="streets", index=1063, line=156, column=33, role=Read, code=Ordinary}
+uses	238	{name="set", index=1065, line=156, column=41, role=Field, code=Ordinary}
+uses	239	{name="way", index=1067, line=156, column=45, role=Read, code=Ordinary}
+uses	240	{name="from", index=1069, line=156, column=49, role=Field, code=Ordinary}
+uses	241	{name="streets", index=1075, line=157, column=5, role=Read, code=Ordinary}
+uses	242	{name="get", index=1077, line=157, column=13, role=Field, code=Ordinary}
+uses	243	{name="way", index=1079, line=157, column=17, role=Read, code=Ordinary}
+uses	244	{name="from", index=1081, line=157, column=21, role=Field, code=Ordinary}
+uses	245	{name="push", index=1084, line=157, column=27, role=Field, code=Ordinary}
+uses	246	{name="way", index=1089, line=157, column=38, role=Read, code=Ordinary}
+uses	247	{name="to", index=1091, line=157, column=42, role=Field, code=Ordinary}
+uses	248	{name="length", index=1093, line=157, column=46, role=Shorthand, code=Ordinary}
+uses	249	{name="shortestWalks", index=1100, line=163, column=10, role=Bound, code=Ordinary}
+uses	250	{name="streets", index=1102, line=163, column=24, role=Bound, code=Ordinary}
+uses	251	{name="start", index=1113, line=163, column=56, role=Bound, code=Ordinary}
+uses	252	{name="distance", index=1121, line=164, column=9, role=Bound, code=Ordinary}
+uses	253	{name="Map", index=1131, line=164, column=42, role=Read, code=Ordinary}
+uses	254	{name="distance", index=1135, line=165, column=3, role=Read, code=Ordinary}
+uses	255	{name="set", index=1137, line=165, column=12, role=Field, code=Ordinary}
+uses	256	{name="start", index=1139, line=165, column=16, role=Read, code=Ordinary}
+uses	257	{name="previous", index=1145, line=166, column=9, role=Bound, code=Ordinary}
+uses	258	{name="Map", index=1155, line=166, column=45, role=Read, code=Ordinary}
+uses	259	{name="done", index=1160, line=167, column=9, role=Bound, code=Ordinary}
+uses	260	{name="Set", index=1168, line=167, column=33, role=Read, code=Ordinary}
+uses	261	{name="nearest", index=1178, line=169, column=9, role=Bound, code=Ordinary}
+uses	262	{name="place", index=1186, line=170, column=17, role=Bound, code=Ordinary}
+uses	263	{name="d", index=1188, line=170, column=24, role=Bound, code=Ordinary}
+uses	264	{name="distance", index=1191, line=170, column=30, role=Read, code=Ordinary}
+uses	265	{name="done", index=1197, line=171, column=12, role=Read, code=Ordinary}
+uses	266	{name="has", index=1199, line=171, column=17, role=Field, code=Ordinary}
+uses	267	{name="place", index=1201, line=171, column=21, role=Read, code=Ordinary}
+uses	268	{name="nearest", index=1205, line=171, column=32, role=Read, code=Ordinary}
+uses	269	{name="d", index=1209, line=171, column=50, role=Read, code=Ordinary}
+uses	270	{name="distance", index=1211, line=171, column=54, role=Read, code=Ordinary}
+uses	271	{name="get", index=1213, line=171, column=63, role=Field, code=Ordinary}
+uses	272	{name="nearest", index=1215, line=171, column=67, role=Read, code=Ordinary}
+uses	273	{name="nearest", index=1219, line=171, column=78, role=Assigned, code=Ordinary}
+uses	274	{name="place", index=1221, line=171, column=88, role=Read, code=Ordinary}
+uses	275	{name="nearest", index=1226, line=173, column=9, role=Read, code=Ordinary}
+uses	276	{name="done", index=1232, line=174, column=5, role=Read, code=Ordinary}
+uses	277	{name="add", index=1234, line=174, column=10, role=Field, code=Ordinary}
+uses	278	{name="nearest", index=1236, line=174, column=14, role=Read, code=Ordinary}
+uses	279	{name="streets", index=1242, line=175, column=10, role=Read, code=Ordinary}
+uses	280	{name="has", index=1244, line=175, column=18, role=Field, code=Ordinary}
+uses	281	{name="nearest", index=1246, line=175, column=22, role=Read, code=Ordinary}
+uses	282	{name="street", index=1254, line=176, column=16, role=Bound, code=Ordinary}
+uses	283	{name="streets", index=1256, line=176, column=26, role=Read, code=Ordinary}
+uses	284	{name="get", index=1258, line=176, column=34, role=Field, code=Ordinary}
+uses	285	{name="nearest", index=1260, line=176, column=38, role=Read, code=Ordinary}
+uses	286	{name="through", index=1265, line=177, column=13, role=Bound, code=Ordinary}
+uses	287	{name="distance", index=1267, line=177, column=23, role=Read, code=Ordinary}
+uses	288	{name="get", index=1269, line=177, column=32, role=Field, code=Ordinary}
+uses	289	{name="nearest", index=1271, line=177, column=36, role=Read, code=Ordinary}
+uses	290	{name="street", index=1274, line=177, column=47, role=Read, code=Ordinary}
+uses	291	{name="length", index=1276, line=177, column=54, role=Field, code=Ordinary}
+uses	292	{name="distance", index=1281, line=178, column=12, role=Read, code=Ordinary}
+uses	293	{name="has", index=1283, line=178, column=21, role=Field, code=Ordinary}
+uses	294	{name="street", index=1285, line=178, column=25, role=Read, code=Ordinary}
+uses	295	{name="to", index=1287, line=178, column=32, role=Field, code=Ordinary}
+uses	296	{name="through", index=1290, line=178, column=39, role=Read, code=Ordinary}
+uses	297	{name="distance", index=1292, line=178, column=49, role=Read, code=Ordinary}
+uses	298	{name="get", index=1294, line=178, column=58, role=Field, code=Ordinary}
+uses	299	{name="street", index=1296, line=178, column=62, role=Read, code=Ordinary}
+uses	300	{name="to", index=1298, line=178, column=69, role=Field, code=Ordinary}
+uses	301	{name="distance", index=1302, line=179, column=9, role=Read, code=Ordinary}
+uses	302	{name="set", index=1304, line=179, column=18, role=Field, code=Ordinary}
+uses	303	{name="street", index=1306, line=179, column=22, role=Read, code=Ordinary}
+uses	304	{name="to", index=1308, line=179, column=29, role=Field, code=Ordinary}
+uses	305	{name="through", index=1310, line=179, column=33, role=Read, code=Ordinary}
+uses	306	{name="previous", index=1313, line=180, column=9, role=Read, code=Ordinary}
+uses	307	{name="set", index=1315, line=180, column=18, role=Field, code=Ordinary}
+uses	308	{name="street", index=1317, line=180, column=22, role=Read, code=Ordinary}
+uses	309	{name="to", index=1319, line=180, column=29, role=Field, code=Ordinary}
+uses	310	{name="nearest", index=1321, line=180, column=33, role=Read, code=Ordinary}
+uses	311	{name="distance", index=1329, line=184, column=12, role=Shorthand, code=Ordinary}
+uses	312	{name="previous", index=1331, line=184, column=22, role=Shorthand, code=Ordinary}
+uses	313	{name="day", index=1457, line=212, column=10, role=Bound, code=Ordinary}
+uses	314	{name="seed", index=1459, line=212, column=14, role=Bound, code=Ordinary}
+uses	315	{name="talk", index=1463, line=212, column=25, role=Bound, code=Ordinary}
+uses	316	{name="random", index=1471, line=213, column=9, role=Bound, code=Ordinary}
+uses	317	{name="seed", index=1478, line=213, column=35, role=Read, code=Ordinary}
+uses	318	{name="checksum", index=1482, line=214, column=9, role=Bound, code=Ordinary}
+uses	319	{name="sums", index=1493, line=215, column=9, role=Bound, code=Ordinary}
+uses	320	{name="censusText", index=1503, line=219, column=7, role=Bound, code=Ordinary}
+uses	321	{name="i", index=1510, line=220, column=12, role=Bound, code=Ordinary}
+uses	322	{name="i", index=1516, line=220, column=24, role=Read, code=Ordinary}
+uses	323	{name="size", index=1518, line=220, column=28, role=Read, code=Ordinary}
+uses	324	{name="i", index=1522, line=220, column=39, role=Updated, code=Ordinary}
+uses	325	{name="name", index=1527, line=221, column=11, role=Bound, code=Ordinary}
+uses	326	{name="FIRST", index=1530, line=221, column=21, role=Read, code=Ordinary}
+uses	327	{name="draw", index=1532, line=221, column=27, role=Read, code=Ordinary}
+uses	328	{name="random", index=1535, line=221, column=38, role=Read, code=Ordinary}
+uses	329	{name="FIRST", index=1537, line=221, column=46, role=Read, code=Ordinary}
+uses	330	{name="length", index=1539, line=221, column=52, role=Field, code=Ordinary}
+uses	331	{name="LAST", index=1543, line=221, column=64, role=Read, code=Ordinary}
+uses	332	{name="draw", index=1545, line=221, column=69, role=Read, code=Ordinary}
+uses	333	{name="random", index=1548, line=221, column=80, role=Read, code=Ordinary}
+uses	334	{name="LAST", index=1550, line=221, column=88, role=Read, code=Ordinary}
+uses	335	{name="length", index=1552, line=221, column=93, role=Field, code=Ordinary}
+uses	336	{name="district", index=1558, line=222, column=11, role=Bound, code=Ordinary}
+uses	337	{name="DISTRICTS", index=1560, line=222, column=22, role=Read, code=Ordinary}
+uses	338	{name="draw", index=1562, line=222, column=32, role=Read, code=Ordinary}
+uses	339	{name="random", index=1565, line=222, column=43, role=Read, code=Ordinary}
+uses	340	{name="DISTRICTS", index=1567, line=222, column=51, role=Read, code=Ordinary}
+uses	341	{name="length", index=1569, line=222, column=61, role=Field, code=Ordinary}
+uses	342	{name="job", index=1574, line=223, column=11, role=Bound, code=Ordinary}
+uses	343	{name="JOBS", index=1576, line=223, column=17, role=Read, code=Ordinary}
+uses	344	{name="draw", index=1578, line=223, column=22, role=Read, code=Ordinary}
+uses	345	{name="random", index=1581, line=223, column=33, role=Read, code=Ordinary}
+uses	346	{name="JOBS", index=1583, line=223, column=41, role=Read, code=Ordinary}
+uses	347	{name="length", index=1585, line=223, column=46, role=Field, code=Ordinary}
+uses	348	{name="fields", index=1590, line=225, column=11, role=Bound, code=Ordinary}
+uses	349	{name="name", index=1597, line=225, column=31, role=Read, code=Ordinary}
+uses	350	{name="district", index=1599, line=225, column=37, role=Read, code=Ordinary}
+uses	351	{name="String", index=1601, line=225, column=47, role=Read, code=Ordinary}
+uses	352	{name="draw", index=1605, line=225, column=59, role=Read, code=Ordinary}
+uses	353	{name="random", index=1608, line=225, column=70, role=Read, code=Ordinary}
+uses	354	{name="String", index=1614, line=225, column=84, role=Read, code=Ordinary}
+uses	355	{name="draw", index=1618, line=225, column=95, role=Read, code=Ordinary}
+uses	356	{name="random", index=1621, line=225, column=106, role=Read, code=Ordinary}
+uses	357	{name="size", index=1623, line=225, column=114, role=Read, code=Ordinary}
+uses	358	{name="job", index=1632, line=226, column=9, role=Read, code=Ordinary}
+uses	359	{name="fields", index=1636, line=226, column=25, role=Read, code=Ordinary}
+uses	360	{name="push", index=1638, line=226, column=32, role=Field, code=Ordinary}
+uses	361	{name="job", index=1640, line=226, column=37, role=Read, code=Ordinary}
+uses	362	{name="censusText", index=1643, line=227, column=5, role=Updated, code=Ordinary}
+uses	363	{name="fields", index=1646, line=227, column=24, role=Read, code=Ordinary}
+uses	364	{name="join", index=1648, line=227, column=31, role=Field, code=Ordinary}
+uses	365	{name="residents", index=1656, line=230, column=9, role=Bound, code=Ordinary}
+uses	366	{name="line", index=1668, line=231, column=14, role=Bound, code=Ordinary}
+uses	367	{name="censusText", index=1670, line=231, column=22, role=Read, code=Ordinary}
+uses	368	{name="split", index=1672, line=231, column=33, role=Field, code=Ordinary}
+uses	369	{name="line", index=1680, line=232, column=9, role=Read, code=Ordinary}
+uses	370	{name="trim", index=1682, line=232, column=14, role=Field, code=Ordinary}
+uses	371	{name="fields", index=1691, line=233, column=11, role=Bound, code=Ordinary}
+uses	372	{name="field", index=1703, line=234, column=16, role=Bound, code=Ordinary}
+uses	373	{name="line", index=1705, line=234, column=25, role=Read, code=Ordinary}
+uses	374	{name="split", index=1707, line=234, column=30, role=Field, code=Ordinary}
+uses	375	{name="fields", index=1712, line=234, column=42, role=Read, code=Ordinary}
+uses	376	{name="push", index=1714, line=234, column=49, role=Field, code=Ordinary}
+uses	377	{name="field", index=1716, line=234, column=54, role=Read, code=Ordinary}
+uses	378	{name="trim", index=1718, line=234, column=60, role=Field, code=Ordinary}
+uses	379	{name="job", index=1724, line=236, column=11, role=Bound, code=Ordinary}
+uses	380	{name="fields", index=1726, line=236, column=17, role=Read, code=Ordinary}
+uses	381	{name="length", index=1728, line=236, column=24, role=Field, code=Ordinary}
+uses	382	{name="fields", index=1732, line=236, column=37, role=Read, code=Ordinary}
+uses	383	{name="residents", index=1739, line=237, column=5, role=Read, code=Ordinary}
+uses	384	{name="push", index=1741, line=237, column=15, role=Field, code=Ordinary}
+uses	385	{name="residents", index=1746, line=237, column=26, role=Read, code=Ordinary}
+uses	386	{name="length", index=1748, line=237, column=36, role=Field, code=Ordinary}
+uses	387	{name="fields", index=1752, line=237, column=50, role=Read, code=Ordinary}
+uses	388	{name="fields", index=1759, line=237, column=71, role=Read, code=Ordinary}
+uses	389	{name="parseNumber", index=1766, line=237, column=87, role=Read, code=Ordinary}
+uses	390	{name="fields", index=1768, line=237, column=99, role=Read, code=Ordinary}
+uses	391	{name="parseNumber", index=1776, line=237, column=118, role=Read, code=Ordinary}
+uses	392	{name="fields", index=1778, line=237, column=130, role=Read, code=Ordinary}
+uses	393	{name="job", index=1784, line=237, column=142, role=Shorthand, code=Ordinary}
+uses	394	{name="sectors", index=1790, line=240, column=9, role=Bound, code=Ordinary}
+uses	395	{name="Map", index=1800, line=240, column=41, role=Read, code=Ordinary}
+uses	396	{name="resident", index=1807, line=241, column=14, role=Bound, code=Ordinary}
+uses	397	{name="residents", index=1809, line=241, column=26, role=Read, code=Ordinary}
+uses	398	{name="sector", index=1813, line=242, column=11, role=Bound, code=Ordinary}
+uses	399	{name="sectorOf", index=1815, line=242, column=20, role=Read, code=Ordinary}
+uses	400	{name="resident", index=1817, line=242, column=29, role=Read, code=Ordinary}
+uses	401	{name="job", index=1819, line=242, column=38, role=Field, code=Ordinary}
+uses	402	{name="sectors", index=1822, line=243, column=5, role=Read, code=Ordinary}
+uses	403	{name="set", index=1824, line=243, column=13, role=Field, code=Ordinary}
+uses	404	{name="sector", index=1826, line=243, column=17, role=Read, code=Ordinary}
+uses	405	{name="sectors", index=1829, line=243, column=26, role=Read, code=Ordinary}
+uses	406	{name="has", index=1831, line=243, column=34, role=Field, code=Ordinary}
+uses	407	{name="sector", index=1833, line=243, column=38, role=Read, code=Ordinary}
+uses	408	{name="sectors", index=1836, line=243, column=48, role=Read, code=Ordinary}
+uses	409	{name="get", index=1838, line=243, column=56, role=Field, code=Ordinary}
+uses	410	{name="sector", index=1840, line=243, column=60, role=Read, code=Ordinary}
+uses	411	{name="byDistrict", index=1851, line=246, column=9, role=Bound, code=Ordinary}
+uses	412	{name="Map", index=1861, line=246, column=54, role=Read, code=Ordinary}
+uses	413	{name="oldest", index=1866, line=249, column=7, role=Bound, code=Ordinary}
+uses	414	{name="residents", index=1870, line=249, column=26, role=Read, code=Ordinary}
+uses	415	{name="anyDoctor", index=1876, line=250, column=7, role=Bound, code=Ordinary}
+uses	416	{name="allAdults", index=1883, line=251, column=7, role=Bound, code=Ordinary}
+uses	417	{name="perks", index=1890, line=252, column=7, role=Bound, code=Ordinary}
+uses	418	{name="person", index=1899, line=253, column=14, role=Bound, code=Ordinary}
+uses	419	{name="residents", index=1901, line=253, column=24, role=Read, code=Ordinary}
+uses	420	{name="district", index=1905, line=254, column=11, role=Bound, code=Ordinary}
+uses	421	{name="person", index=1907, line=254, column=22, role=Read, code=Ordinary}
+uses	422	{name="district", index=1909, line=254, column=29, role=Field, code=Ordinary}
+uses	423	{name="age", index=1912, line=255, column=11, role=Bound, code=Ordinary}
+uses	424	{name="person", index=1914, line=255, column=17, role=Read, code=Ordinary}
+uses	425	{name="age", index=1916, line=255, column=24, role=Field, code=Ordinary}
+uses	426	{name="entry", index=1919, line=256, column=11, role=Bound, code=Ordinary}
+uses	427	{name="byDistrict", index=1923, line=256, column=34, role=Read, code=Ordinary}
+uses	428	{name="has", index=1925, line=256, column=45, role=Field, code=Ordinary}
+uses	429	{name="district", index=1927, line=256, column=49, role=Read, code=Ordinary}
+uses	430	{name="byDistrict", index=1930, line=256, column=61, role=Read, code=Ordinary}
+uses	431	{name="get", index=1932, line=256, column=72, role=Field, code=Ordinary}
+uses	432	{name="district", index=1934, line=256, column=76, role=Read, code=Ordinary}
+uses	433	{name="entry", index=1947, line=257, column=5, role=Read, code=Ordinary}
+uses	434	{name="people", index=1949, line=257, column=11, role=FieldWritten, code=Ordinary}
+uses	435	{name="entry", index=1952, line=258, column=5, role=Read, code=Ordinary}
+uses	436	{name="totalAge", index=1954, line=258, column=11, role=FieldWritten, code=Ordinary}
+uses	437	{name="age", index=1956, line=258, column=23, role=Read, code=Ordinary}
+uses	438	{name="byDistrict", index=1958, line=259, column=5, role=Read, code=Ordinary}
+uses	439	{name="set", index=1960, line=259, column=16, role=Field, code=Ordinary}
+uses	440	{name="district", index=1962, line=259, column=20, role=Read, code=Ordinary}
+uses	441	{name="entry", index=1964, line=259, column=30, role=Read, code=Ordinary}
+uses	442	{name="age", index=1969, line=261, column=9, role=Read, code=Ordinary}
+uses	443	{name="oldest", index=1971, line=261, column=15, role=Read, code=Ordinary}
+uses	444	{name="age", index=1973, line=261, column=22, role=Field, code=Ordinary}
+uses	445	{name="oldest", index=1975, line=261, column=27, role=Assigned, code=Ordinary}
+uses	446	{name="person", index=1977, line=261, column=36, role=Read, code=Ordinary}
+uses	447	{name="anyDoctor", index=1979, line=262, column=5, role=Updated, code=Ordinary}
+uses	448	{name="person", index=1981, line=262, column=19, role=Read, code=Ordinary}
+uses	449	{name="job", index=1983, line=262, column=26, role=Field, code=Ordinary}
+uses	450	{name="allAdults", index=1987, line=263, column=5, role=Updated, code=Ordinary}
+uses	451	{name="age", index=1989, line=263, column=19, role=Read, code=Ordinary}
+uses	452	{name="perks", index=1993, line=264, column=5, role=Updated, code=Ordinary}
+uses	453	{name="perksOf", index=1995, line=264, column=14, role=Read, code=Ordinary}
+uses	454	{name="sectorOf", index=1997, line=264, column=22, role=Read, code=Ordinary}
+uses	455	{name="person", index=1999, line=264, column=31, role=Read, code=Ordinary}
+uses	456	{name="job", index=2001, line=264, column=38, role=Field, code=Ordinary}
+uses	457	{name="district", index=2010, line=267, column=15, role=Bound, code=Ordinary}
+uses	458	{name="count", index=2012, line=267, column=25, role=Bound, code=Ordinary}
+uses	459	{name="byDistrict", index=2015, line=267, column=35, role=Read, code=Ordinary}
+uses	460	{name="add", index=2017, line=267, column=47, role=Read, code=Ordinary}
+uses	461	{name="checksum", index=2020, line=267, column=57, role=Read, code=Ordinary}
+uses	462	{name="district", index=2022, line=267, column=67, role=Read, code=Ordinary}
+uses	463	{name="String", index=2024, line=267, column=77, role=Read, code=Ordinary}
+uses	464	{name="count", index=2026, line=267, column=84, role=Read, code=Ordinary}
+uses	465	{name="people", index=2028, line=267, column=90, role=Field, code=Ordinary}
+uses	466	{name="String", index=2031, line=267, column=99, role=Read, code=Ordinary}
+uses	467	{name="count", index=2033, line=267, column=106, role=Read, code=Ordinary}
+uses	468	{name="totalAge", index=2035, line=267, column=112, role=Field, code=Ordinary}
+uses	469	{name="sector", index=2043, line=268, column=15, role=Bound, code=Ordinary}
+uses	470	{name="count", index=2045, line=268, column=23, role=Bound, code=Ordinary}
+uses	471	{name="sectors", index=2048, line=268, column=33, role=Read, code=Ordinary}
+uses	472	{name="entries", index=2050, line=268, column=41, role=Field, code=Ordinary}
+uses	473	{name="add", index=2054, line=268, column=52, role=Read, code=Ordinary}
+uses	474	{name="checksum", index=2057, line=268, column=62, role=Read, code=Ordinary}
+uses	475	{name="sector", index=2059, line=268, column=72, role=Read, code=Ordinary}
+uses	476	{name="String", index=2061, line=268, column=80, role=Read, code=Ordinary}
+uses	477	{name="count", index=2063, line=268, column=87, role=Read, code=Ordinary}
+uses	478	{name="sums", index=2067, line=269, column=3, role=Read, code=Ordinary}
+uses	479	{name="push", index=2069, line=269, column=8, role=Field, code=Ordinary}
+uses	480	{name="checksum", index=2071, line=269, column=13, role=Read, code=Ordinary}
+uses	481	{name="sum", index=2073, line=269, column=22, role=Field, code=Ordinary}
+uses	482	{name="talk", index=2078, line=270, column=7, role=Read, code=Ordinary}
+uses	483	{name="console", index=2081, line=271, column=5, role=Read, code=Ordinary}
+uses	484	{name="log", index=2083, line=271, column=13, role=Field, code=Ordinary}
+uses	485	{name="residents", index=2086, line=271, column=28, role=Read, code=Ordinary}
+uses	486	{name="length", index=2088, line=271, column=38, role=Field, code=Ordinary}
+uses	487	{name="byDistrict", index=2090, line=271, column=61, role=Read, code=Ordinary}
+uses	488	{name="size", index=2092, line=271, column=72, role=Field, code=Ordinary}
+uses	489	{name="checksum", index=2094, line=271, column=100, role=Read, code=Ordinary}
+uses	490	{name="sum", index=2096, line=271, column=109, role=Field, code=Ordinary}
+uses	491	{name="oldestParts", index=2101, line=272, column=11, role=Bound, code=Ordinary}
+uses	492	{name="oldest", index=2109, line=272, column=43, role=Read, code=Ordinary}
+uses	493	{name="id", index=2111, line=272, column=50, role=Field, code=Ordinary}
+uses	494	{name="oldest", index=2115, line=272, column=66, role=Read, code=Ordinary}
+uses	495	{name="name", index=2117, line=272, column=73, role=Field, code=Ordinary}
+uses	496	{name="oldest", index=2121, line=272, column=96, role=Read, code=Ordinary}
+uses	497	{name="district", index=2123, line=272, column=103, role=Field, code=Ordinary}
+uses	498	{name="oldest", index=2127, line=272, column=124, role=Read, code=Ordinary}
+uses	499	{name="age", index=2129, line=272, column=131, role=Field, code=Ordinary}
+uses	500	{name="oldest", index=2133, line=272, column=148, role=Read, code=Ordinary}
+uses	501	{name="house", index=2135, line=272, column=155, role=Field, code=Ordinary}
+uses	502	{name="oldest", index=2139, line=272, column=173, role=Read, code=Ordinary}
+uses	503	{name="job", index=2141, line=272, column=180, role=Field, code=Ordinary}
+uses	504	{name="sectorOf", index=2145, line=272, column=200, role=Read, code=Ordinary}
+uses	505	{name="oldest", index=2147, line=272, column=209, role=Read, code=Ordinary}
+uses	506	{name="job", index=2149, line=272, column=216, role=Field, code=Ordinary}
+uses	507	{name="sectorParts", index=2155, line=273, column=11, role=Bound, code=Ordinary}
+uses	508	{name="sector", index=2168, line=274, column=17, role=Bound, code=Ordinary}
+uses	509	{name="count", index=2170, line=274, column=25, role=Bound, code=Ordinary}
+uses	510	{name="sectors", index=2173, line=274, column=35, role=Read, code=Ordinary}
+uses	511	{name="sectorParts", index=2175, line=274, column=44, role=Read, code=Ordinary}
+uses	512	{name="push", index=2177, line=274, column=56, role=Field, code=Ordinary}
+uses	513	{name="sector", index=2180, line=274, column=65, role=Read, code=Ordinary}
+uses	514	{name="count", index=2182, line=274, column=79, role=Read, code=Ordinary}
+uses	515	{name="flagParts", index=2187, line=275, column=11, role=Bound, code=Ordinary}
+uses	516	{name="anyDoctor", index=2195, line=275, column=37, role=Read, code=Ordinary}
+uses	517	{name="allAdults", index=2199, line=275, column=53, role=Read, code=Ordinary}
+uses	518	{name="perks", index=2203, line=275, column=69, role=Read, code=Ordinary}
+uses	519	{name="shown", index=2208, line=276, column=11, role=Bound, code=Ordinary}
+uses	520	{name="laidOut", index=2216, line=276, column=41, role=Read, code=Ordinary}
+uses	521	{name="oldestParts", index=2218, line=276, column=49, role=Read, code=Ordinary}
+uses	522	{name="laidOut", index=2229, line=276, column=90, role=Read, code=Ordinary}
+uses	523	{name="sectorParts", index=2231, line=276, column=98, role=Read, code=Ordinary}
+uses	524	{name="sectors", index=2234, line=276, column=118, role=Read, code=Ordinary}
+uses	525	{name="size", index=2236, line=276, column=126, role=Field, code=Ordinary}
+uses	526	{name="laidOut", index=2246, line=276, column=158, role=Read, code=Ordinary}
+uses	527	{name="flagParts", index=2248, line=276, column=166, role=Read, code=Ordinary}
+uses	528	{name="console", index=2259, line=277, column=5, role=Read, code=Ordinary}
+uses	529	{name="log", index=2261, line=277, column=13, role=Field, code=Ordinary}
+uses	530	{name="laidOut", index=2263, line=277, column=17, role=Read, code=Ordinary}
+uses	531	{name="shown", index=2265, line=277, column=25, role=Read, code=Ordinary}
+uses	532	{name="registry", index=2277, line=282, column=9, role=Bound, code=Ordinary}
+uses	533	{name="Map", index=2287, line=282, column=44, role=Read, code=Ordinary}
+uses	534	{name="r", index=2294, line=283, column=14, role=Bound, code=Ordinary}
+uses	535	{name="residents", index=2296, line=283, column=19, role=Read, code=Ordinary}
+uses	536	{name="registry", index=2298, line=283, column=30, role=Read, code=Ordinary}
+uses	537	{name="set", index=2300, line=283, column=39, role=Field, code=Ordinary}
+uses	538	{name="r", index=2302, line=283, column=43, role=Read, code=Ordinary}
+uses	539	{name="id", index=2304, line=283, column=45, role=Field, code=Ordinary}
+uses	540	{name="r", index=2306, line=283, column=49, role=Read, code=Ordinary}
+uses	541	{name="lookups", index=2310, line=285, column=7, role=Bound, code=Ordinary}
+uses	542	{name="missing", index=2317, line=286, column=7, role=Bound, code=Ordinary}
+uses	543	{name="ids", index=2324, line=287, column=9, role=Bound, code=Ordinary}
+uses	544	{name="residents", index=2336, line=287, column=30, role=Read, code=Ordinary}
+uses	545	{name="length", index=2338, line=287, column=40, role=Field, code=Ordinary}
+uses	546	{name="id", index=2346, line=288, column=14, role=Bound, code=Ordinary}
+uses	547	{name="ids", index=2348, line=288, column=20, role=Read, code=Ordinary}
+uses	548	{name="lookups", index=2351, line=289, column=5, role=Updated, code=Ordinary}
+uses	549	{name="registry", index=2356, line=290, column=9, role=Read, code=Ordinary}
+uses	550	{name="has", index=2358, line=290, column=18, role=Field, code=Ordinary}
+uses	551	{name="id", index=2360, line=290, column=22, role=Read, code=Ordinary}
+uses	552	{name="add", index=2363, line=290, column=27, role=Read, code=Ordinary}
+uses	553	{name="checksum", index=2366, line=290, column=37, role=Read, code=Ordinary}
+uses	554	{name="registry", index=2368, line=290, column=47, role=Read, code=Ordinary}
+uses	555	{name="get", index=2370, line=290, column=56, role=Field, code=Ordinary}
+uses	556	{name="id", index=2372, line=290, column=60, role=Read, code=Ordinary}
+uses	557	{name="name", index=2375, line=290, column=64, role=Field, code=Ordinary}
+uses	558	{name="missing", index=2379, line=291, column=10, role=Updated, code=Ordinary}
+uses	559	{name="refused", index=2384, line=293, column=9, role=Bound, code=Ordinary}
+uses	560	{name="ageRefusal", index=2386, line=293, column=19, role=Read, code=Ordinary}
+uses	561	{name="oldest", index=2388, line=293, column=30, role=Read, code=Ordinary}
+uses	562	{name="age", index=2390, line=293, column=37, role=Field, code=Ordinary}
+uses	563	{name="add", index=2395, line=294, column=3, role=Read, code=Ordinary}
+uses	564	{name="checksum", index=2398, line=294, column=13, role=Read, code=Ordinary}
+uses	565	{name="String", index=2400, line=294, column=23, role=Read, code=Ordinary}
+uses	566	{name="lookups", index=2402, line=294, column=30, role=Read, code=Ordinary}
+uses	567	{name="String", index=2405, line=294, column=40, role=Read, code=Ordinary}
+uses	568	{name="missing", index=2407, line=294, column=47, role=Read, code=Ordinary}
+uses	569	{name="refused", index=2410, line=294, column=57, role=Read, code=Ordinary}
+uses	570	{name="sums", index=2413, line=295, column=3, role=Read, code=Ordinary}
+uses	571	{name="push", index=2415, line=295, column=8, role=Field, code=Ordinary}
+uses	572	{name="checksum", index=2417, line=295, column=13, role=Read, code=Ordinary}
+uses	573	{name="sum", index=2419, line=295, column=22, role=Field, code=Ordinary}
+uses	574	{name="talk", index=2424, line=296, column=7, role=Read, code=Ordinary}
+uses	575	{name="console", index=2426, line=296, column=13, role=Read, code=Ordinary}
+uses	576	{name="log", index=2428, line=296, column=21, role=Field, code=Ordinary}
+uses	577	{name="lookups", index=2431, line=296, column=35, role=Read, code=Ordinary}
+uses	578	{name="missing", index=2433, line=296, column=55, role=Read, code=Ordinary}
+uses	579	{name="refused", index=2435, line=296, column=75, role=Read, code=Ordinary}
+uses	580	{name="checksum", index=2437, line=296, column=96, role=Read, code=Ordinary}
+uses	581	{name="sum", index=2439, line=296, column=105, role=Field, code=Ordinary}
+uses	582	{name="ordered", index=2444, line=300, column=9, role=Bound, code=Ordinary}
+uses	583	{name="mergeSort", index=2446, line=300, column=19, role=Read, code=Ordinary}
+uses	584	{name="residents", index=2448, line=300, column=29, role=Read, code=Ordinary}
+uses	585	{name="expected", index=2452, line=301, column=9, role=Bound, code=Ordinary}
+uses	586	{name="residents", index=2460, line=301, column=36, role=Read, code=Ordinary}
+uses	587	{name="expected", index=2463, line=302, column=3, role=Read, code=Ordinary}
+uses	588	{name="sort", index=2465, line=302, column=12, role=Field, code=Ordinary}
+uses	589	{name="a", index=2468, line=302, column=18, role=Bound, code=Ordinary}
+uses	590	{name="b", index=2470, line=302, column=21, role=Bound, code=Ordinary}
+uses	591	{name="byDistrictThenAge", index=2473, line=302, column=27, role=Read, code=Ordinary}
+uses	592	{name="a", index=2475, line=302, column=45, role=Read, code=Ordinary}
+uses	593	{name="b", index=2477, line=302, column=48, role=Read, code=Ordinary}
+uses	594	{name="agrees", index=2482, line=304, column=7, role=Bound, code=Ordinary}
+uses	595	{name="k", index=2491, line=305, column=12, role=Bound, code=Ordinary}
+uses	596	{name="k", index=2497, line=305, column=24, role=Read, code=Ordinary}
+uses	597	{name="ordered", index=2499, line=305, column=28, role=Read, code=Ordinary}
+uses	598	{name="length", index=2501, line=305, column=36, role=Field, code=Ordinary}
+uses	599	{name="k", index=2503, line=305, column=44, role=Updated, code=Ordinary}
+uses	600	{name="ordered", index=2508, line=305, column=53, role=Read, code=Ordinary}
+uses	601	{name="k", index=2510, line=305, column=61, role=Read, code=Ordinary}
+uses	602	{name="id", index=2513, line=305, column=64, role=Field, code=Ordinary}
+uses	603	{name="expected", index=2515, line=305, column=71, role=Read, code=Ordinary}
+uses	604	{name="k", index=2517, line=305, column=80, role=Read, code=Ordinary}
+uses	605	{name="id", index=2520, line=305, column=83, role=Field, code=Ordinary}
+uses	606	{name="agrees", index=2522, line=305, column=87, role=Assigned, code=Ordinary}
+uses	607	{name="k", index=2529, line=306, column=12, role=Bound, code=Ordinary}
+uses	608	{name="k", index=2535, line=306, column=24, role=Read, code=Ordinary}
+uses	609	{name="ordered", index=2537, line=306, column=28, role=Read, code=Ordinary}
+uses	610	{name="length", index=2539, line=306, column=36, role=Field, code=Ordinary}
+uses	611	{name="k", index=2541, line=306, column=44, role=Updated, code=Ordinary}
+uses	612	{name="add", index=2545, line=306, column=53, role=Read, code=Ordinary}
+uses	613	{name="checksum", index=2548, line=306, column=63, role=Read, code=Ordinary}
+uses	614	{name="String", index=2550, line=306, column=73, role=Read, code=Ordinary}
+uses	615	{name="ordered", index=2552, line=306, column=80, role=Read, code=Ordinary}
+uses	616	{name="k", index=2554, line=306, column=88, role=Read, code=Ordinary}
+uses	617	{name="id", index=2557, line=306, column=91, role=Field, code=Ordinary}
+uses	618	{name="eldest", index=2562, line=307, column=9, role=Bound, code=Ordinary}
+uses	619	{name="d", index=2570, line=308, column=14, role=Bound, code=Ordinary}
+uses	620	{name="DISTRICTS", index=2572, line=308, column=19, role=Read, code=Ordinary}
+uses	621	{name="name", index=2576, line=309, column=9, role=Bound, code=Ordinary}
+uses	622	{name="r", index=2583, line=310, column=16, role=Bound, code=Ordinary}
+uses	623	{name="ordered", index=2585, line=310, column=21, role=Read, code=Ordinary}
+uses	624	{name="r", index=2590, line=311, column=11, role=Read, code=Ordinary}
+uses	625	{name="district", index=2592, line=311, column=13, role=Field, code=Ordinary}
+uses	626	{name="d", index=2594, line=311, column=26, role=Read, code=Ordinary}
+uses	627	{name="name", index=2597, line=312, column=9, role=Assigned, code=Ordinary}
+uses	628	{name="r", index=2599, line=312, column=16, role=Read, code=Ordinary}
+uses	629	{name="name", index=2601, line=312, column=18, role=Field, code=Ordinary}
+uses	630	{name="eldest", index=2607, line=316, column=5, role=Read, code=Ordinary}
+uses	631	{name="push", index=2609, line=316, column=12, role=Field, code=Ordinary}
+uses	632	{name="name", index=2611, line=316, column=17, role=Read, code=Ordinary}
+uses	633	{name="add", index=2615, line=318, column=3, role=Read, code=Ordinary}
+uses	634	{name="checksum", index=2618, line=318, column=13, role=Read, code=Ordinary}
+uses	635	{name="String", index=2620, line=318, column=23, role=Read, code=Ordinary}
+uses	636	{name="agrees", index=2622, line=318, column=30, role=Read, code=Ordinary}
+uses	637	{name="sums", index=2626, line=319, column=3, role=Read, code=Ordinary}
+uses	638	{name="push", index=2628, line=319, column=8, role=Field, code=Ordinary}
+uses	639	{name="checksum", index=2630, line=319, column=13, role=Read, code=Ordinary}
+uses	640	{name="sum", index=2632, line=319, column=22, role=Field, code=Ordinary}
+uses	641	{name="talk", index=2637, line=320, column=7, role=Read, code=Ordinary}
+uses	642	{name="console", index=2640, line=321, column=5, role=Read, code=Ordinary}
+uses	643	{name="log", index=2642, line=321, column=13, role=Field, code=Ordinary}
+uses	644	{name="ordered", index=2645, line=321, column=26, role=Read, code=Ordinary}
+uses	645	{name="length", index=2647, line=321, column=34, role=Field, code=Ordinary}
+uses	646	{name="agrees", index=2649, line=321, column=70, role=Read, code=Ordinary}
+uses	647	{name="checksum", index=2651, line=321, column=90, role=Read, code=Ordinary}
+uses	648	{name="sum", index=2653, line=321, column=99, role=Field, code=Ordinary}
+uses	649	{name="console", index=2657, line=322, column=5, role=Read, code=Ordinary}
+uses	650	{name="log", index=2659, line=322, column=13, role=Field, code=Ordinary}
+uses	651	{name="eldest", index=2663, line=322, column=40, role=Read, code=Ordinary}
+uses	652	{name="WIDTH", index=2668, line=327, column=9, role=Bound, code=Ordinary}
+uses	653	{name="toI32", index=2674, line=327, column=26, role=Read, code=Ordinary}
+uses	654	{name="Math", index=2676, line=327, column=32, role=Read, code=Ordinary}
+uses	655	{name="floor", index=2678, line=327, column=37, role=Field, code=Ordinary}
+uses	656	{name="size", index=2680, line=327, column=43, role=Read, code=Ordinary}
+uses	657	{name="streets", index=2687, line=328, column=9, role=Bound, code=Ordinary}
+uses	658	{name="Map", index=2699, line=328, column=46, role=Read, code=Ordinary}
+uses	659	{name="closed", index=2704, line=329, column=9, role=Bound, code=Ordinary}
+uses	660	{name="Set", index=2712, line=329, column=35, role=Read, code=Ordinary}
+uses	661	{name="y", index=2719, line=330, column=12, role=Bound, code=Ordinary}
+uses	662	{name="y", index=2725, line=330, column=24, role=Read, code=Ordinary}
+uses	663	{name="WIDTH", index=2727, line=330, column=28, role=Read, code=Ordinary}
+uses	664	{name="y", index=2729, line=330, column=35, role=Updated, code=Ordinary}
+uses	665	{name="x", index=2736, line=331, column=14, role=Bound, code=Ordinary}
+uses	666	{name="x", index=2742, line=331, column=26, role=Read, code=Ordinary}
+uses	667	{name="WIDTH", index=2744, line=331, column=30, role=Read, code=Ordinary}
+uses	668	{name="x", index=2746, line=331, column=37, role=Updated, code=Ordinary}
+uses	669	{name="x", index=2753, line=332, column=12, role=Read, code=Ordinary}
+uses	670	{name="y", index=2755, line=332, column=16, role=Read, code=Ordinary}
+uses	671	{name="draw", index=2762, line=332, column=32, role=Read, code=Ordinary}
+uses	672	{name="random", index=2765, line=332, column=43, role=Read, code=Ordinary}
+uses	673	{name="closed", index=2772, line=332, column=61, role=Read, code=Ordinary}
+uses	674	{name="add", index=2774, line=332, column=68, role=Field, code=Ordinary}
+uses	675	{name="corner", index=2776, line=332, column=72, role=Read, code=Ordinary}
+uses	676	{name="x", index=2778, line=332, column=79, role=Read, code=Ordinary}
+uses	677	{name="y", index=2780, line=332, column=82, role=Read, code=Ordinary}
+uses	678	{name="closed", index=2786, line=335, column=3, role=Read, code=Ordinary}
+uses	679	{name="corner", index=2790, line=335, column=17, role=Read, code=Ordinary}
+uses	680	{name="y", index=2801, line=337, column=12, role=Bound, code=Ordinary}
+uses	681	{name="y", index=2807, line=337, column=24, role=Read, code=Ordinary}
+uses	682	{name="WIDTH", index=2809, line=337, column=28, role=Read, code=Ordinary}
+uses	683	{name="y", index=2811, line=337, column=35, role=Updated, code=Ordinary}
+uses	684	{name="x", index=2818, line=338, column=14, role=Bound, code=Ordinary}
+uses	685	{name="x", index=2824, line=338, column=26, role=Read, code=Ordinary}
+uses	686	{name="WIDTH", index=2826, line=338, column=30, role=Read, code=Ordinary}
+uses	687	{name="x", index=2828, line=338, column=37, role=Updated, code=Ordinary}
+uses	688	{name="here", index=2833, line=339, column=13, role=Bound, code=Ordinary}
+uses	689	{name="corner", index=2835, line=339, column=20, role=Read, code=Ordinary}
+uses	690	{name="x", index=2837, line=339, column=27, role=Read, code=Ordinary}
+uses	691	{name="y", index=2839, line=339, column=30, role=Read, code=Ordinary}
+uses	692	{name="x", index=2844, line=340, column=11, role=Read, code=Ordinary}
+uses	693	{name="WIDTH", index=2848, line=340, column=19, role=Read, code=Ordinary}
+uses	694	{name="connect", index=2850, line=340, column=26, role=Read, code=Ordinary}
+uses	695	{name="streets", index=2852, line=340, column=34, role=Read, code=Ordinary}
+uses	696	{name="closed", index=2854, line=340, column=43, role=Read, code=Ordinary}
+uses	697	{name="here", index=2856, line=340, column=51, role=Read, code=Ordinary}
+uses	698	{name="corner", index=2858, line=340, column=57, role=Read, code=Ordinary}
+uses	699	{name="x", index=2860, line=340, column=64, role=Read, code=Ordinary}
+uses	700	{name="y", index=2864, line=340, column=71, role=Read, code=Ordinary}
+uses	701	{name="draw", index=2869, line=340, column=79, role=Read, code=Ordinary}
+uses	702	{name="random", index=2872, line=340, column=90, role=Read, code=Ordinary}
+uses	703	{name="y", index=2880, line=341, column=11, role=Read, code=Ordinary}
+uses	704	{name="WIDTH", index=2884, line=341, column=19, role=Read, code=Ordinary}
+uses	705	{name="connect", index=2886, line=341, column=26, role=Read, code=Ordinary}
+uses	706	{name="streets", index=2888, line=341, column=34, role=Read, code=Ordinary}
+uses	707	{name="closed", index=2890, line=341, column=43, role=Read, code=Ordinary}
+uses	708	{name="here", index=2892, line=341, column=51, role=Read, code=Ordinary}
+uses	709	{name="corner", index=2894, line=341, column=57, role=Read, code=Ordinary}
+uses	710	{name="x", index=2896, line=341, column=64, role=Read, code=Ordinary}
+uses	711	{name="y", index=2898, line=341, column=67, role=Read, code=Ordinary}
+uses	712	{name="draw", index=2905, line=341, column=79, role=Read, code=Ordinary}
+uses	713	{name="random", index=2908, line=341, column=90, role=Read, code=Ordinary}
+uses	714	{name="walks", index=2917, line=345, column=9, role=Bound, code=Ordinary}
+uses	715	{name="shortestWalks", index=2921, line=345, column=24, role=Read, code=Ordinary}
+uses	716	{name="streets", index=2923, line=345, column=38, role=Read, code=Ordinary}
+uses	717	{name="corner", index=2925, line=345, column=47, role=Read, code=Ordinary}
+uses	718	{name="firstClosed", index=2934, line=348, column=7, role=Bound, code=Ordinary}
+uses	719	{name="y", index=2943, line=349, column=20, role=Bound, code=Ordinary}
+uses	720	{name="y", index=2949, line=349, column=32, role=Read, code=Ordinary}
+uses	721	{name="WIDTH", index=2951, line=349, column=36, role=Read, code=Ordinary}
+uses	722	{name="y", index=2953, line=349, column=43, role=Updated, code=Ordinary}
+uses	723	{name="x", index=2960, line=350, column=14, role=Bound, code=Ordinary}
+uses	724	{name="x", index=2966, line=350, column=26, role=Read, code=Ordinary}
+uses	725	{name="WIDTH", index=2968, line=350, column=30, role=Read, code=Ordinary}
+uses	726	{name="x", index=2970, line=350, column=37, role=Updated, code=Ordinary}
+uses	727	{name="closed", index=2976, line=351, column=11, role=Read, code=Ordinary}
+uses	728	{name="has", index=2978, line=351, column=18, role=Field, code=Ordinary}
+uses	729	{name="corner", index=2980, line=351, column=22, role=Read, code=Ordinary}
+uses	730	{name="x", index=2982, line=351, column=29, role=Read, code=Ordinary}
+uses	731	{name="y", index=2984, line=351, column=32, role=Read, code=Ordinary}
+uses	732	{name="firstClosed", index=2989, line=352, column=9, role=Assigned, code=Ordinary}
+uses	733	{name="corner", index=2991, line=352, column=23, role=Read, code=Ordinary}
+uses	734	{name="x", index=2993, line=352, column=30, role=Read, code=Ordinary}
+uses	735	{name="y", index=2995, line=352, column=33, role=Read, code=Ordinary}
+uses	736	{name="far", index=3005, line=358, column=9, role=Bound, code=Ordinary}
+uses	737	{name="corner", index=3007, line=358, column=15, role=Read, code=Ordinary}
+uses	738	{name="WIDTH", index=3009, line=358, column=22, role=Read, code=Ordinary}
+uses	739	{name="WIDTH", index=3013, line=358, column=33, role=Read, code=Ordinary}
+uses	740	{name="walk", index=3019, line=359, column=9, role=Bound, code=Ordinary}
+uses	741	{name="at", index=3029, line=360, column=7, role=Bound, code=Ordinary}
+uses	742	{name="walks", index=3031, line=360, column=12, role=Read, code=Ordinary}
+uses	743	{name="distance", index=3033, line=360, column=18, role=Field, code=Ordinary}
+uses	744	{name="has", index=3035, line=360, column=27, role=Field, code=Ordinary}
+uses	745	{name="far", index=3037, line=360, column=31, role=Read, code=Ordinary}
+uses	746	{name="far", index=3040, line=360, column=38, role=Read, code=Ordinary}
+uses	747	{name="at", index=3046, line=361, column=10, role=Read, code=Ordinary}
+uses	748	{name="walk", index=3051, line=362, column=5, role=Read, code=Ordinary}
+uses	749	{name="unshift", index=3053, line=362, column=10, role=Field, code=Ordinary}
+uses	750	{name="at", index=3055, line=362, column=18, role=Read, code=Ordinary}
+uses	751	{name="at", index=3058, line=363, column=5, role=Assigned, code=Ordinary}
+uses	752	{name="walks", index=3060, line=363, column=10, role=Read, code=Ordinary}
+uses	753	{name="previous", index=3062, line=363, column=16, role=Field, code=Ordinary}
+uses	754	{name="has", index=3064, line=363, column=25, role=Field, code=Ordinary}
+uses	755	{name="at", index=3066, line=363, column=29, role=Read, code=Ordinary}
+uses	756	{name="walks", index=3069, line=363, column=35, role=Read, code=Ordinary}
+uses	757	{name="previous", index=3071, line=363, column=41, role=Field, code=Ordinary}
+uses	758	{name="get", index=3073, line=363, column=50, role=Field, code=Ordinary}
+uses	759	{name="at", index=3075, line=363, column=54, role=Read, code=Ordinary}
+uses	760	{name="totalDistance", index=3082, line=366, column=7, role=Bound, code=Ordinary}
+uses	761	{name="d", index=3091, line=367, column=14, role=Bound, code=Ordinary}
+uses	762	{name="walks", index=3093, line=367, column=19, role=Read, code=Ordinary}
+uses	763	{name="distance", index=3095, line=367, column=25, role=Field, code=Ordinary}
+uses	764	{name="values", index=3097, line=367, column=34, role=Field, code=Ordinary}
+uses	765	{name="totalDistance", index=3101, line=367, column=44, role=Updated, code=Ordinary}
+uses	766	{name="d", index=3103, line=367, column=61, role=Read, code=Ordinary}
+uses	767	{name="straight", index=3106, line=368, column=9, role=Bound, code=Ordinary}
+uses	768	{name="Math", index=3108, line=368, column=20, role=Read, code=Ordinary}
+uses	769	{name="sqrt", index=3110, line=368, column=25, role=Field, code=Ordinary}
+uses	770	{name="WIDTH", index=3113, line=368, column=31, role=Read, code=Ordinary}
+uses	771	{name="add", index=3123, line=369, column=3, role=Read, code=Ordinary}
+uses	772	{name="checksum", index=3126, line=369, column=13, role=Read, code=Ordinary}
+uses	773	{name="String", index=3128, line=369, column=23, role=Read, code=Ordinary}
+uses	774	{name="walks", index=3130, line=369, column=30, role=Read, code=Ordinary}
+uses	775	{name="distance", index=3132, line=369, column=36, role=Field, code=Ordinary}
+uses	776	{name="size", index=3134, line=369, column=45, role=Field, code=Ordinary}
+uses	777	{name="String", index=3137, line=369, column=52, role=Read, code=Ordinary}
+uses	778	{name="totalDistance", index=3139, line=369, column=59, role=Read, code=Ordinary}
+uses	779	{name="String", index=3142, line=369, column=75, role=Read, code=Ordinary}
+uses	780	{name="walk", index=3144, line=369, column=82, role=Read, code=Ordinary}
+uses	781	{name="length", index=3146, line=369, column=87, role=Field, code=Ordinary}
+uses	782	{name="firstClosed", index=3149, line=369, column=96, role=Read, code=Ordinary}
+uses	783	{name="sums", index=3152, line=370, column=3, role=Read, code=Ordinary}
+uses	784	{name="push", index=3154, line=370, column=8, role=Field, code=Ordinary}
+uses	785	{name="checksum", index=3156, line=370, column=13, role=Read, code=Ordinary}
+uses	786	{name="sum", index=3158, line=370, column=22, role=Field, code=Ordinary}
+uses	787	{name="talk", index=3163, line=371, column=7, role=Read, code=Ordinary}
+uses	788	{name="console", index=3166, line=372, column=5, role=Read, code=Ordinary}
+uses	789	{name="log", index=3168, line=372, column=13, role=Field, code=Ordinary}
+uses	790	{name="WIDTH", index=3171, line=372, column=29, role=Read, code=Ordinary}
+uses	791	{name="WIDTH", index=3173, line=372, column=38, role=Read, code=Ordinary}
+uses	792	{name="closed", index=3175, line=372, column=56, role=Read, code=Ordinary}
+uses	793	{name="size", index=3177, line=372, column=63, role=Field, code=Ordinary}
+uses	794	{name="firstClosed", index=3179, line=372, column=85, role=Read, code=Ordinary}
+uses	795	{name="walks", index=3181, line=372, column=102, role=Read, code=Ordinary}
+uses	796	{name="distance", index=3183, line=372, column=108, role=Field, code=Ordinary}
+uses	797	{name="size", index=3185, line=372, column=117, role=Field, code=Ordinary}
+uses	798	{name="console", index=3189, line=373, column=5, role=Read, code=Ordinary}
+uses	799	{name="log", index=3191, line=373, column=13, role=Field, code=Ordinary}
+uses	800	{name="walks", index=3194, line=373, column=40, role=Read, code=Ordinary}
+uses	801	{name="distance", index=3196, line=373, column=46, role=Field, code=Ordinary}
+uses	802	{name="has", index=3198, line=373, column=55, role=Field, code=Ordinary}
+uses	803	{name="far", index=3200, line=373, column=59, role=Read, code=Ordinary}
+uses	804	{name="String", index=3203, line=373, column=66, role=Read, code=Ordinary}
+uses	805	{name="walks", index=3205, line=373, column=73, role=Read, code=Ordinary}
+uses	806	{name="distance", index=3207, line=373, column=79, role=Field, code=Ordinary}
+uses	807	{name="get", index=3209, line=373, column=88, role=Field, code=Ordinary}
+uses	808	{name="far", index=3211, line=373, column=92, role=Read, code=Ordinary}
+uses	809	{name="Math", index=3217, line=373, column=130, role=Read, code=Ordinary}
+uses	810	{name="round", index=3219, line=373, column=135, role=Field, code=Ordinary}
+uses	811	{name="straight", index=3221, line=373, column=141, role=Read, code=Ordinary}
+uses	812	{name="walk", index=3226, line=373, column=190, role=Read, code=Ordinary}
+uses	813	{name="length", index=3228, line=373, column=195, role=Field, code=Ordinary}
+uses	814	{name="console", index=3232, line=374, column=5, role=Read, code=Ordinary}
+uses	815	{name="log", index=3234, line=374, column=13, role=Field, code=Ordinary}
+uses	816	{name="checksum", index=3237, line=374, column=31, role=Read, code=Ordinary}
+uses	817	{name="sum", index=3239, line=374, column=40, role=Field, code=Ordinary}
+uses	818	{name="LIMIT", index=3245, line=379, column=9, role=Bound, code=Ordinary}
+uses	819	{name="size", index=3247, line=379, column=17, role=Read, code=Ordinary}
+uses	820	{name="isPrime", index=3252, line=380, column=9, role=Bound, code=Ordinary}
+uses	821	{name="n", index=3264, line=381, column=12, role=Bound, code=Ordinary}
+uses	822	{name="n", index=3270, line=381, column=24, role=Read, code=Ordinary}
+uses	823	{name="LIMIT", index=3272, line=381, column=29, role=Read, code=Ordinary}
+uses	824	{name="n", index=3274, line=381, column=36, role=Updated, code=Ordinary}
+uses	825	{name="isPrime", index=3277, line=381, column=41, role=Read, code=Ordinary}
+uses	826	{name="push", index=3279, line=381, column=49, role=Field, code=Ordinary}
+uses	827	{name="n", index=3281, line=381, column=54, role=Read, code=Ordinary}
+uses	828	{name="p", index=3289, line=382, column=12, role=Bound, code=Ordinary}
+uses	829	{name="p", index=3295, line=382, column=24, role=Read, code=Ordinary}
+uses	830	{name="p", index=3297, line=382, column=28, role=Read, code=Ordinary}
+uses	831	{name="LIMIT", index=3299, line=382, column=33, role=Read, code=Ordinary}
+uses	832	{name="p", index=3301, line=382, column=40, role=Updated, code=Ordinary}
+uses	833	{name="isPrime", index=3308, line=383, column=10, role=Read, code=Ordinary}
+uses	834	{name="p", index=3310, line=383, column=18, role=Read, code=Ordinary}
+uses	835	{name="multiple", index=3318, line=384, column=14, role=Bound, code=Ordinary}
+uses	836	{name="p", index=3322, line=384, column=30, role=Read, code=Ordinary}
+uses	837	{name="p", index=3324, line=384, column=34, role=Read, code=Ordinary}
+uses	838	{name="multiple", index=3326, line=384, column=37, role=Read, code=Ordinary}
+uses	839	{name="LIMIT", index=3328, line=384, column=49, role=Read, code=Ordinary}
+uses	840	{name="multiple", index=3330, line=384, column=56, role=Updated, code=Ordinary}
+uses	841	{name="p", index=3332, line=384, column=68, role=Read, code=Ordinary}
+uses	842	{name="isPrime", index=3334, line=384, column=71, role=Read, code=Ordinary}
+uses	843	{name="multiple", index=3336, line=384, column=79, role=Read, code=Ordinary}
+uses	844	{name="primeCount", index=3343, line=386, column=7, role=Bound, code=Ordinary}
+uses	845	{name="n", index=3352, line=387, column=12, role=Bound, code=Ordinary}
+uses	846	{name="n", index=3358, line=387, column=24, role=Read, code=Ordinary}
+uses	847	{name="LIMIT", index=3360, line=387, column=29, role=Read, code=Ordinary}
+uses	848	{name="n", index=3362, line=387, column=36, role=Updated, code=Ordinary}
+uses	849	{name="isPrime", index=3367, line=387, column=45, role=Read, code=Ordinary}
+uses	850	{name="n", index=3369, line=387, column=53, role=Read, code=Ordinary}
+uses	851	{name="primeCount", index=3372, line=387, column=57, role=Updated, code=Ordinary}
+uses	852	{name="lucky", index=3376, line=389, column=7, role=Bound, code=Ordinary}
+uses	853	{name="resident", index=3385, line=390, column=14, role=Bound, code=Ordinary}
+uses	854	{name="residents", index=3387, line=390, column=26, role=Read, code=Ordinary}
+uses	855	{name="isPrime", index=3391, line=390, column=41, role=Read, code=Ordinary}
+uses	856	{name="resident", index=3393, line=390, column=49, role=Read, code=Ordinary}
+uses	857	{name="house", index=3395, line=390, column=58, role=Field, code=Ordinary}
+uses	858	{name="lucky", index=3398, line=390, column=66, role=Updated, code=Ordinary}
+uses	859	{name="largest", index=3402, line=391, column=9, role=Bound, code=Ordinary}
+uses	860	{name="isPrime", index=3404, line=391, column=19, role=Read, code=Ordinary}
+uses	861	{name="lastIndexOf", index=3406, line=391, column=27, role=Field, code=Ordinary}
+uses	862	{name="add", index=3411, line=392, column=3, role=Read, code=Ordinary}
+uses	863	{name="checksum", index=3414, line=392, column=13, role=Read, code=Ordinary}
+uses	864	{name="String", index=3416, line=392, column=23, role=Read, code=Ordinary}
+uses	865	{name="primeCount", index=3418, line=392, column=30, role=Read, code=Ordinary}
+uses	866	{name="String", index=3421, line=392, column=43, role=Read, code=Ordinary}
+uses	867	{name="lucky", index=3423, line=392, column=50, role=Read, code=Ordinary}
+uses	868	{name="String", index=3426, line=392, column=58, role=Read, code=Ordinary}
+uses	869	{name="largest", index=3428, line=392, column=65, role=Read, code=Ordinary}
+uses	870	{name="sums", index=3432, line=393, column=3, role=Read, code=Ordinary}
+uses	871	{name="push", index=3434, line=393, column=8, role=Field, code=Ordinary}
+uses	872	{name="checksum", index=3436, line=393, column=13, role=Read, code=Ordinary}
+uses	873	{name="sum", index=3438, line=393, column=22, role=Field, code=Ordinary}
+uses	874	{name="talk", index=3443, line=394, column=7, role=Read, code=Ordinary}
+uses	875	{name="console", index=3445, line=394, column=13, role=Read, code=Ordinary}
+uses	876	{name="log", index=3447, line=394, column=21, role=Field, code=Ordinary}
+uses	877	{name="primeCount", index=3450, line=394, column=35, role=Read, code=Ordinary}
+uses	878	{name="LIMIT", index=3452, line=394, column=62, role=Read, code=Ordinary}
+uses	879	{name="largest", index=3454, line=394, column=84, role=Read, code=Ordinary}
+uses	880	{name="lucky", index=3456, line=394, column=96, role=Read, code=Ordinary}
+uses	881	{name="checksum", index=3458, line=394, column=141, role=Read, code=Ordinary}
+uses	882	{name="sum", index=3460, line=394, column=150, role=Field, code=Ordinary}
+uses	883	{name="newsletter", index=3465, line=398, column=7, role=Bound, code=Ordinary}
+uses	884	{name="issue", index=3474, line=399, column=12, role=Bound, code=Ordinary}
+uses	885	{name="issue", index=3480, line=399, column=28, role=Read, code=Ordinary}
+uses	886	{name="size", index=3482, line=399, column=37, role=Read, code=Ordinary}
+uses	887	{name="issue", index=3486, line=399, column=47, role=Updated, code=Ordinary}
+uses	888	{name="pick", index=3491, line=400, column=11, role=Bound, code=Ordinary}
+uses	889	{name="draw", index=3493, line=400, column=18, role=Read, code=Ordinary}
+uses	890	{name="random", index=3496, line=400, column=29, role=Read, code=Ordinary}
+uses	891	{name="residents", index=3498, line=400, column=37, role=Read, code=Ordinary}
+uses	892	{name="length", index=3500, line=400, column=47, role=Field, code=Ordinary}
+uses	893	{name="newsletter", index=3503, line=401, column=5, role=Updated, code=Ordinary}
+uses	894	{name="NEWS", index=3506, line=401, column=22, role=Read, code=Ordinary}
+uses	895	{name="issue", index=3508, line=401, column=27, role=Read, code=Ordinary}
+uses	896	{name="NEWS", index=3510, line=401, column=35, role=Read, code=Ordinary}
+uses	897	{name="length", index=3512, line=401, column=40, role=Field, code=Ordinary}
+uses	898	{name="residents", index=3515, line=401, column=51, role=Read, code=Ordinary}
+uses	899	{name="pick", index=3517, line=401, column=61, role=Read, code=Ordinary}
+uses	900	{name="name", index=3520, line=401, column=67, role=Field, code=Ordinary}
+uses	901	{name="toUpperCase", index=3522, line=401, column=72, role=Field, code=Ordinary}
+uses	902	{name="residents", index=3526, line=401, column=92, role=Read, code=Ordinary}
+uses	903	{name="pick", index=3528, line=401, column=102, role=Read, code=Ordinary}
+uses	904	{name="district", index=3531, line=401, column=108, role=Field, code=Ordinary}
+uses	905	{name="counts", index=3536, line=404, column=9, role=Bound, code=Ordinary}
+uses	906	{name="Map", index=3546, line=404, column=40, role=Read, code=Ordinary}
+uses	907	{name="raw", index=3553, line=405, column=14, role=Bound, code=Ordinary}
+uses	908	{name="newsletter", index=3555, line=405, column=21, role=Read, code=Ordinary}
+uses	909	{name="split", index=3557, line=405, column=32, role=Field, code=Ordinary}
+uses	910	{name="word", index=3564, line=406, column=9, role=Bound, code=Ordinary}
+uses	911	{name="raw", index=3566, line=406, column=16, role=Read, code=Ordinary}
+uses	912	{name="toLowerCase", index=3568, line=406, column=20, role=Field, code=Ordinary}
+uses	913	{name="mark", index=3575, line=407, column=16, role=Bound, code=Ordinary}
+uses	914	{name="MARKS", index=3577, line=407, column=24, role=Read, code=Ordinary}
+uses	915	{name="word", index=3579, line=407, column=31, role=Assigned, code=Ordinary}
+uses	916	{name="word", index=3581, line=407, column=38, role=Read, code=Ordinary}
+uses	917	{name="replaceAll", index=3583, line=407, column=43, role=Field, code=Ordinary}
+uses	918	{name="mark", index=3585, line=407, column=54, role=Read, code=Ordinary}
+uses	919	{name="word", index=3592, line=408, column=9, role=Read, code=Ordinary}
+uses	920	{name="counts", index=3598, line=409, column=5, role=Read, code=Ordinary}
+uses	921	{name="set", index=3600, line=409, column=12, role=Field, code=Ordinary}
+uses	922	{name="word", index=3602, line=409, column=16, role=Read, code=Ordinary}
+uses	923	{name="counts", index=3605, line=409, column=23, role=Read, code=Ordinary}
+uses	924	{name="has", index=3607, line=409, column=30, role=Field, code=Ordinary}
+uses	925	{name="word", index=3609, line=409, column=34, role=Read, code=Ordinary}
+uses	926	{name="counts", index=3612, line=409, column=42, role=Read, code=Ordinary}
+uses	927	{name="get", index=3614, line=409, column=49, role=Field, code=Ordinary}
+uses	928	{name="word", index=3616, line=409, column=53, role=Read, code=Ordinary}
+uses	929	{name="ranked", index=3627, line=412, column=9, role=Bound, code=Ordinary}
+uses	930	{name="word", index=3640, line=413, column=15, role=Bound, code=Ordinary}
+uses	931	{name="count", index=3642, line=413, column=21, role=Bound, code=Ordinary}
+uses	932	{name="counts", index=3645, line=413, column=31, role=Read, code=Ordinary}
+uses	933	{name="ranked", index=3647, line=413, column=39, role=Read, code=Ordinary}
+uses	934	{name="push", index=3649, line=413, column=46, role=Field, code=Ordinary}
+uses	935	{name="word", index=3652, line=413, column=53, role=Shorthand, code=Ordinary}
+uses	936	{name="count", index=3654, line=413, column=59, role=Shorthand, code=Ordinary}
+uses	937	{name="ranked", index=3658, line=414, column=3, role=Read, code=Ordinary}
+uses	938	{name="sort", index=3660, line=414, column=10, role=Field, code=Ordinary}
+uses	939	{name="a", index=3663, line=414, column=16, role=Bound, code=Ordinary}
+uses	940	{name="b", index=3665, line=414, column=19, role=Bound, code=Ordinary}
+uses	941	{name="a", index=3669, line=414, column=26, role=Read, code=Ordinary}
+uses	942	{name="count", index=3671, line=414, column=28, role=Field, code=Ordinary}
+uses	943	{name="b", index=3673, line=414, column=38, role=Read, code=Ordinary}
+uses	944	{name="count", index=3675, line=414, column=40, role=Field, code=Ordinary}
+uses	945	{name="b", index=3677, line=414, column=48, role=Read, code=Ordinary}
+uses	946	{name="count", index=3679, line=414, column=50, role=Field, code=Ordinary}
+uses	947	{name="a", index=3681, line=414, column=58, role=Read, code=Ordinary}
+uses	948	{name="count", index=3683, line=414, column=60, role=Field, code=Ordinary}
+uses	949	{name="a", index=3685, line=414, column=68, role=Read, code=Ordinary}
+uses	950	{name="word", index=3687, line=414, column=70, role=Field, code=Ordinary}
+uses	951	{name="b", index=3689, line=414, column=77, role=Read, code=Ordinary}
+uses	952	{name="word", index=3691, line=414, column=79, role=Field, code=Ordinary}
+uses	953	{name="longest", index=3701, line=415, column=7, role=Bound, code=Ordinary}
+uses	954	{name="word", index=3708, line=416, column=14, role=Bound, code=Ordinary}
+uses	955	{name="counts", index=3710, line=416, column=22, role=Read, code=Ordinary}
+uses	956	{name="keys", index=3712, line=416, column=29, role=Field, code=Ordinary}
+uses	957	{name="word", index=3718, line=416, column=41, role=Read, code=Ordinary}
+uses	958	{name="length", index=3720, line=416, column=46, role=Field, code=Ordinary}
+uses	959	{name="longest", index=3722, line=416, column=55, role=Read, code=Ordinary}
+uses	960	{name="length", index=3724, line=416, column=63, role=Field, code=Ordinary}
+uses	961	{name="longest", index=3726, line=416, column=71, role=Assigned, code=Ordinary}
+uses	962	{name="word", index=3728, line=416, column=81, role=Read, code=Ordinary}
+uses	963	{name="k", index=3733, line=417, column=12, role=Bound, code=Ordinary}
+uses	964	{name="k", index=3739, line=417, column=24, role=Read, code=Ordinary}
+uses	965	{name="Math", index=3741, line=417, column=28, role=Read, code=Ordinary}
+uses	966	{name="min", index=3743, line=417, column=33, role=Field, code=Ordinary}
+uses	967	{name="ranked", index=3747, line=417, column=41, role=Read, code=Ordinary}
+uses	968	{name="length", index=3749, line=417, column=48, role=Field, code=Ordinary}
+uses	969	{name="k", index=3752, line=417, column=57, role=Updated, code=Ordinary}
+uses	970	{name="add", index=3755, line=417, column=62, role=Read, code=Ordinary}
+uses	971	{name="checksum", index=3758, line=417, column=72, role=Read, code=Ordinary}
+uses	972	{name="ranked", index=3760, line=417, column=82, role=Read, code=Ordinary}
+uses	973	{name="k", index=3762, line=417, column=89, role=Read, code=Ordinary}
+uses	974	{name="word", index=3765, line=417, column=92, role=Field, code=Ordinary}
+uses	975	{name="String", index=3767, line=417, column=98, role=Read, code=Ordinary}
+uses	976	{name="ranked", index=3769, line=417, column=105, role=Read, code=Ordinary}
+uses	977	{name="k", index=3771, line=417, column=112, role=Read, code=Ordinary}
+uses	978	{name="count", index=3774, line=417, column=115, role=Field, code=Ordinary}
+uses	979	{name="add", index=3778, line=418, column=3, role=Read, code=Ordinary}
+uses	980	{name="checksum", index=3781, line=418, column=13, role=Read, code=Ordinary}
+uses	981	{name="longest", index=3783, line=418, column=23, role=Read, code=Ordinary}
+uses	982	{name="sums", index=3786, line=419, column=3, role=Read, code=Ordinary}
+uses	983	{name="push", index=3788, line=419, column=8, role=Field, code=Ordinary}
+uses	984	{name="checksum", index=3790, line=419, column=13, role=Read, code=Ordinary}
+uses	985	{name="sum", index=3792, line=419, column=22, role=Field, code=Ordinary}
+uses	986	{name="talk", index=3797, line=420, column=7, role=Read, code=Ordinary}
+uses	987	{name="console", index=3800, line=421, column=5, role=Read, code=Ordinary}
+uses	988	{name="log", index=3802, line=421, column=13, role=Field, code=Ordinary}
+uses	989	{name="counts", index=3805, line=421, column=27, role=Read, code=Ordinary}
+uses	990	{name="size", index=3807, line=421, column=34, role=Field, code=Ordinary}
+uses	991	{name="longest", index=3809, line=421, column=65, role=Read, code=Ordinary}
+uses	992	{name="checksum", index=3811, line=421, column=87, role=Read, code=Ordinary}
+uses	993	{name="sum", index=3813, line=421, column=96, role=Field, code=Ordinary}
+uses	994	{name="most", index=3818, line=422, column=11, role=Bound, code=Ordinary}
+uses	995	{name="k", index=3830, line=423, column=14, role=Bound, code=Ordinary}
+uses	996	{name="k", index=3836, line=423, column=26, role=Read, code=Ordinary}
+uses	997	{name="Math", index=3838, line=423, column=30, role=Read, code=Ordinary}
+uses	998	{name="min", index=3840, line=423, column=35, role=Field, code=Ordinary}
+uses	999	{name="ranked", index=3844, line=423, column=42, role=Read, code=Ordinary}
+uses	1000	{name="length", index=3846, line=423, column=49, role=Field, code=Ordinary}
+uses	1001	{name="k", index=3849, line=423, column=58, role=Updated, code=Ordinary}
+uses	1002	{name="most", index=3852, line=423, column=63, role=Read, code=Ordinary}
+uses	1003	{name="push", index=3854, line=423, column=68, role=Field, code=Ordinary}
+uses	1004	{name="laidOut", index=3856, line=423, column=73, role=Read, code=Ordinary}
+uses	1005	{name="ranked", index=3860, line=423, column=86, role=Read, code=Ordinary}
+uses	1006	{name="k", index=3862, line=423, column=93, role=Read, code=Ordinary}
+uses	1007	{name="word", index=3865, line=423, column=96, role=Field, code=Ordinary}
+uses	1008	{name="ranked", index=3869, line=423, column=108, role=Read, code=Ordinary}
+uses	1009	{name="k", index=3871, line=423, column=115, role=Read, code=Ordinary}
+uses	1010	{name="count", index=3874, line=423, column=118, role=Field, code=Ordinary}
+uses	1011	{name="console", index=3886, line=424, column=5, role=Read, code=Ordinary}
+uses	1012	{name="log", index=3888, line=424, column=13, role=Field, code=Ordinary}
+uses	1013	{name="laidOut", index=3891, line=424, column=31, role=Read, code=Ordinary}
+uses	1014	{name="most", index=3893, line=424, column=39, role=Read, code=Ordinary}
+uses	1015	{name="console", index=3904, line=425, column=5, role=Read, code=Ordinary}
+uses	1016	{name="log", index=3906, line=425, column=13, role=Field, code=Ordinary}
+uses	1017	{name="padEnd", index=3911, line=425, column=32, role=Field, code=Ordinary}
+uses	1018	{name="newsletter", index=3918, line=425, column=50, role=Read, code=Ordinary}
+uses	1019	{name="slice", index=3920, line=425, column=61, role=Field, code=Ordinary}
+uses	1020	{name="newsletter", index=3924, line=425, column=70, role=Read, code=Ordinary}
+uses	1021	{name="indexOf", index=3926, line=425, column=81, role=Field, code=Ordinary}
+uses	1022	{name="hour", index=3940, line=430, column=12, role=Bound, code=Ordinary}
+uses	1023	{name="hour", index=3946, line=430, column=28, role=Read, code=Ordinary}
+uses	1024	{name="hour", index=3950, line=430, column=40, role=Updated, code=Ordinary}
+uses	1025	{name="add", index=3953, line=430, column=48, role=Read, code=Ordinary}
+uses	1026	{name="checksum", index=3956, line=430, column=58, role=Read, code=Ordinary}
+uses	1027	{name="String", index=3958, line=430, column=68, role=Read, code=Ordinary}
+uses	1028	{name="hour", index=3960, line=430, column=75, role=Read, code=Ordinary}
+uses	1029	{name="String", index=3963, line=430, column=82, role=Read, code=Ordinary}
+uses	1030	{name="litIn", index=3965, line=430, column=89, role=Read, code=Ordinary}
+uses	1031	{name="residents", index=3967, line=430, column=95, role=Read, code=Ordinary}
+uses	1032	{name="hour", index=3969, line=430, column=106, role=Read, code=Ordinary}
+uses	1033	{name="sums", index=3974, line=431, column=3, role=Read, code=Ordinary}
+uses	1034	{name="push", index=3976, line=431, column=8, role=Field, code=Ordinary}
+uses	1035	{name="checksum", index=3978, line=431, column=13, role=Read, code=Ordinary}
+uses	1036	{name="sum", index=3980, line=431, column=22, role=Field, code=Ordinary}
+uses	1037	{name="sums", index=3985, line=433, column=12, role=Shorthand, code=Ordinary}
+uses	1038	{name="residents", index=3987, line=433, column=18, role=Shorthand, code=Ordinary}
+uses	1039	{name="ledgers", index=3992, line=438, column=7, role=Bound, code=Ordinary}
+uses	1040	{name="stage", index=4004, line=439, column=12, role=Bound, code=Ordinary}
+uses	1041	{name="STAGES", index=4006, line=439, column=21, role=Read, code=Ordinary}
+uses	1042	{name="ledgers", index=4008, line=439, column=29, role=Read, code=Ordinary}
+uses	1043	{name="push", index=4010, line=439, column=37, role=Field, code=Ordinary}
+uses	1044	{name="lastCity", index=4020, line=440, column=5, role=Bound, code=Ordinary}
+uses	1045	{name="round", index=4032, line=441, column=10, role=Bound, code=Ordinary}
+uses	1046	{name="round", index=4038, line=441, column=26, role=Read, code=Ordinary}
+uses	1047	{name="rounds", index=4040, line=441, column=34, role=Read, code=Ordinary}
+uses	1048	{name="round", index=4042, line=441, column=42, role=Updated, code=Ordinary}
+uses	1049	{name="today", index=4047, line=442, column=9, role=Bound, code=Ordinary}
+uses	1050	{name="day", index=4051, line=442, column=22, role=Read, code=Ordinary}
+uses	1051	{name="round", index=4055, line=442, column=33, role=Read, code=Ordinary}
+uses	1052	{name="round", index=4057, line=442, column=40, role=Read, code=Ordinary}
+uses	1053	{name="k", index=4065, line=443, column=12, role=Bound, code=Ordinary}
+uses	1054	{name="k", index=4071, line=443, column=24, role=Read, code=Ordinary}
+uses	1055	{name="today", index=4073, line=443, column=28, role=Read, code=Ordinary}
+uses	1056	{name="sums", index=4075, line=443, column=34, role=Field, code=Ordinary}
+uses	1057	{name="length", index=4077, line=443, column=39, role=Field, code=Ordinary}
+uses	1058	{name="k", index=4079, line=443, column=47, role=Updated, code=Ordinary}
+uses	1059	{name="ledger", index=4084, line=444, column=11, role=Bound, code=Ordinary}
+uses	1060	{name="ledgers", index=4091, line=444, column=37, role=Read, code=Ordinary}
+uses	1061	{name="k", index=4093, line=444, column=45, role=Read, code=Ordinary}
+uses	1062	{name="sum", index=4096, line=444, column=48, role=Field, code=Ordinary}
+uses	1063	{name="add", index=4099, line=445, column=5, role=Read, code=Ordinary}
+uses	1064	{name="ledger", index=4102, line=445, column=15, role=Read, code=Ordinary}
+uses	1065	{name="String", index=4104, line=445, column=23, role=Read, code=Ordinary}
+uses	1066	{name="today", index=4106, line=445, column=30, role=Read, code=Ordinary}
+uses	1067	{name="sums", index=4108, line=445, column=36, role=Field, code=Ordinary}
+uses	1068	{name="k", index=4110, line=445, column=41, role=Read, code=Ordinary}
+uses	1069	{name="ledgers", index=4115, line=446, column=5, role=Read, code=Ordinary}
+uses	1070	{name="k", index=4117, line=446, column=13, role=Read, code=Ordinary}
+uses	1071	{name="ledger", index=4120, line=446, column=18, role=Read, code=Ordinary}
+uses	1072	{name="lastCity", index=4123, line=448, column=3, role=Assigned, code=Ordinary}
+uses	1073	{name="today", index=4125, line=448, column=14, role=Read, code=Ordinary}
+uses	1074	{name="residents", index=4127, line=448, column=20, role=Field, code=Ordinary}
+uses	1075	{name="console", index=4130, line=455, column=1, role=Read, code=Ordinary}
+uses	1076	{name="log", index=4132, line=455, column=9, role=Field, code=Ordinary}
+uses	1077	{name="rounds", index=4135, line=455, column=16, role=Read, code=Ordinary}
+uses	1078	{name="hour", index=4142, line=456, column=10, role=Bound, code=Ordinary}
+uses	1079	{name="hour", index=4148, line=456, column=26, role=Read, code=Ordinary}
+uses	1080	{name="hour", index=4152, line=456, column=38, role=Updated, code=Ordinary}
+uses	1081	{name="console", index=4155, line=456, column=46, role=Read, code=Ordinary}
+uses	1082	{name="log", index=4157, line=456, column=54, role=Field, code=Ordinary}
+uses	1083	{name="hour", index=4160, line=456, column=61, role=Read, code=Ordinary}
+uses	1084	{name="litIn", index=4162, line=456, column=86, role=Read, code=Ordinary}
+uses	1085	{name="lastCity", index=4164, line=456, column=92, role=Read, code=Ordinary}
+uses	1086	{name="hour", index=4166, line=456, column=102, role=Read, code=Ordinary}
+uses	1087	{name="combined", index=4172, line=457, column=7, role=Bound, code=Ordinary}
+uses	1088	{name="ledger", index=4185, line=458, column=12, role=Bound, code=Ordinary}
+uses	1089	{name="ledgers", index=4187, line=458, column=22, role=Read, code=Ordinary}
+uses	1090	{name="add", index=4189, line=458, column=31, role=Read, code=Ordinary}
+uses	1091	{name="combined", index=4192, line=458, column=41, role=Read, code=Ordinary}
+uses	1092	{name="String", index=4194, line=458, column=51, role=Read, code=Ordinary}
+uses	1093	{name="ledger", index=4196, line=458, column=58, role=Read, code=Ordinary}
+uses	1094	{name="sum", index=4198, line=458, column=65, role=Field, code=Ordinary}
+uses	1095	{name="stageSums", index=4203, line=459, column=7, role=Bound, code=Ordinary}
+uses	1096	{name="k", index=4215, line=460, column=10, role=Bound, code=Ordinary}
+uses	1097	{name="k", index=4221, line=460, column=22, role=Read, code=Ordinary}
+uses	1098	{name="STAGES", index=4223, line=460, column=26, role=Read, code=Ordinary}
+uses	1099	{name="length", index=4225, line=460, column=33, role=Field, code=Ordinary}
+uses	1100	{name="k", index=4227, line=460, column=41, role=Updated, code=Ordinary}
+uses	1101	{name="stageSums", index=4230, line=460, column=46, role=Read, code=Ordinary}
+uses	1102	{name="push", index=4232, line=460, column=56, role=Field, code=Ordinary}
+uses	1103	{name="STAGES", index=4235, line=460, column=64, role=Read, code=Ordinary}
+uses	1104	{name="k", index=4237, line=460, column=71, role=Read, code=Ordinary}
+uses	1105	{name="ledgers", index=4240, line=460, column=77, role=Read, code=Ordinary}
+uses	1106	{name="k", index=4242, line=460, column=85, role=Read, code=Ordinary}
+uses	1107	{name="sum", index=4245, line=460, column=88, role=Field, code=Ordinary}
+uses	1108	{name="console", index=4249, line=461, column=1, role=Read, code=Ordinary}
+uses	1109	{name="log", index=4251, line=461, column=9, role=Field, code=Ordinary}
+uses	1110	{name="stageSums", index=4254, line=461, column=25, role=Read, code=Ordinary}
+uses	1111	{name="join", index=4256, line=461, column=35, role=Field, code=Ordinary}
+uses	1112	{name="report", index=4264, line=462, column=7, role=Bound, code=Ordinary}
+uses	1113	{name="rounds", index=4272, line=462, column=38, role=Read, code=Ordinary}
+uses	1114	{name="size", index=4276, line=462, column=57, role=Read, code=Ordinary}
+uses	1115	{name="combined", index=4282, line=462, column=92, role=Read, code=Ordinary}
+uses	1116	{name="sum", index=4284, line=462, column=101, role=Field, code=Ordinary}
+uses	1117	{name="console", index=4288, line=463, column=1, role=Read, code=Ordinary}
+uses	1118	{name="log", index=4290, line=463, column=9, role=Field, code=Ordinary}
+uses	1119	{name="laidOut", index=4293, line=463, column=26, role=Read, code=Ordinary}
+uses	1120	{name="report", index=4295, line=463, column=34, role=Read, code=Ordinary}
+constants	103
+constants	0	1
+constants	1	8
+constants	2	15
+constants	3	43
+constants	4	148
+constants	5	156
+constants	6	187
+constants	7	216
+constants	8	235
+constants	9	252
+constants	10	275
+constants	11	291
+constants	12	314
+constants	13	350
+constants	14	471
+constants	15	483
+constants	16	498
+constants	17	515
+constants	18	650
+constants	19	657
+constants	20	679
+constants	21	690
+constants	22	731
+constants	23	789
+constants	24	1015
+constants	25	1046
+constants	26	1121
+constants	27	1145
+constants	28	1160
+constants	29	1186
+constants	30	1188
+constants	31	1254
+constants	32	1265
+constants	33	1471
+constants	34	1482
+constants	35	1493
+constants	36	1527
+constants	37	1558
+constants	38	1574
+constants	39	1590
+constants	40	1656
+constants	41	1668
+constants	42	1691
+constants	43	1703
+constants	44	1724
+constants	45	1790
+constants	46	1807
+constants	47	1813
+constants	48	1851
+constants	49	1899
+constants	50	1905
+constants	51	1912
+constants	52	1919
+constants	53	2010
+constants	54	2012
+constants	55	2043
+constants	56	2045
+constants	57	2101
+constants	58	2155
+constants	59	2168
+constants	60	2170
+constants	61	2187
+constants	62	2208
+constants	63	2277
+constants	64	2294
+constants	65	2324
+constants	66	2346
+constants	67	2384
+constants	68	2444
+constants	69	2452
+constants	70	2562
+constants	71	2570
+constants	72	2583
+constants	73	2668
+constants	74	2687
+constants	75	2704
+constants	76	2833
+constants	77	2917
+constants	78	3005
+constants	79	3019
+constants	80	3091
+constants	81	3106
+constants	82	3245
+constants	83	3252
+constants	84	3385
+constants	85	3402
+constants	86	3491
+constants	87	3536
+constants	88	3553
+constants	89	3575
+constants	90	3627
+constants	91	3640
+constants	92	3642
+constants	93	3708
+constants	94	3818
+constants	95	3992
+constants	96	4004
+constants	97	4047
+constants	98	4084
+constants	99	4172
+constants	100	4185
+constants	101	4203
+constants	102	4264
+ghost_names	0
+ghost_fields	0
+loops	51
+loops	0	{first=153, past=184}
+loops	1	{first=145, past=185}
+loops	2	{first=347, past=374}
+loops	3	{first=538, past=594}
+loops	4	{first=676, past=689}
+loops	5	{first=786, past=810}
+loops	6	{first=1043, past=1098}
+loops	7	{first=1182, past=1224}
+loops	8	{first=1251, past=1326}
+loops	9	{first=1172, past=1327}
+loops	10	{first=1507, past=1655}
+loops	11	{first=1700, past=1723}
+loops	12	{first=1665, past=1789}
+loops	13	{first=1804, past=1850}
+loops	14	{first=1896, past=2006}
+loops	15	{first=2006, past=2039}
+loops	16	{first=2039, past=2067}
+loops	17	{first=2164, past=2186}
+loops	18	{first=2291, past=2309}
+loops	19	{first=2343, past=2383}
+loops	20	{first=2488, past=2526}
+loops	21	{first=2526, past=2561}
+loops	22	{first=2580, past=2607}
+loops	23	{first=2567, past=2615}
+loops	24	{first=2733, past=2785}
+loops	25	{first=2716, past=2786}
+loops	26	{first=2815, past=2915}
+loops	27	{first=2798, past=2916}
+loops	28	{first=2957, past=3003}
+loops	29	{first=2940, past=3004}
+loops	30	{first=3044, past=3081}
+loops	31	{first=3088, past=3105}
+loops	32	{first=3261, past=3286}
+loops	33	{first=3315, past=3341}
+loops	34	{first=3286, past=3342}
+loops	35	{first=3349, past=3375}
+loops	36	{first=3382, past=3401}
+loops	37	{first=3471, past=3535}
+loops	38	{first=3572, past=3590}
+loops	39	{first=3550, past=3626}
+loops	40	{first=3636, past=3658}
+loops	41	{first=3705, past=3730}
+loops	42	{first=3730, past=3778}
+loops	43	{first=3827, past=3886}
+loops	44	{first=3937, past=3974}
+loops	45	{first=4001, past=4019}
+loops	46	{first=4062, past=4123}
+loops	47	{first=4029, past=4130}
+loops	48	{first=4139, past=4171}
+loops	49	{first=4182, past=4202}
+loops	50	{first=4212, past=4249}
+bodies	16
+bodies	0	{first=94, past=117}
+bodies	1	{first=145, past=185}
+bodies	2	{first=340, past=377}
+bodies	3	{first=392, past=444}
+bodies	4	{first=459, past=624}
+bodies	5	{first=649, past=762}
+bodies	6	{first=779, past=813}
+bodies	7	{first=824, past=859}
+bodies	8	{first=870, past=908}
+bodies	9	{first=919, past=937}
+bodies	10	{first=952, past=959}
+bodies	11	{first=996, past=1098}
+bodies	12	{first=1120, past=1334}
+bodies	13	{first=2473, past=2479}
+bodies	14	{first=3668, past=3698}
+bodies	15	{first=1470, past=3990}
+loop_bodies	51
+loop_bodies	0	{line=40, first=160, past=184}
+loop_bodies	1	{line=39, first=152, past=185}
+loop_bodies	2	{line=60, first=354, past=374}
+loop_bodies	3	{line=78, first=552, past=594}
+loop_bodies	4	{line=94, first=683, past=689}
+loop_bodies	5	{line=104, first=793, past=810}
+loop_bodies	6	{line=155, first=1050, past=1098}
+loop_bodies	7	{line=170, first=1193, past=1224}
+loop_bodies	8	{line=176, first=1263, past=1326}
+loop_bodies	9	{line=168, first=1176, past=1327}
+loop_bodies	10	{line=220, first=1525, past=1655}
+loop_bodies	11	{line=234, first=1712, past=1723}
+loop_bodies	12	{line=231, first=1677, past=1789}
+loop_bodies	13	{line=241, first=1811, past=1850}
+loop_bodies	14	{line=253, first=1903, past=2006}
+loop_bodies	15	{line=267, first=2017, past=2039}
+loop_bodies	16	{line=268, first=2054, past=2067}
+loop_bodies	17	{line=274, first=2175, past=2186}
+loop_bodies	18	{line=283, first=2298, past=2309}
+loop_bodies	19	{line=288, first=2350, past=2383}
+loop_bodies	20	{line=305, first=2506, past=2526}
+loop_bodies	21	{line=306, first=2545, past=2561}
+loop_bodies	22	{line=310, first=2587, past=2607}
+loop_bodies	23	{line=308, first=2574, past=2615}
+loop_bodies	24	{line=331, first=2749, past=2785}
+loop_bodies	25	{line=330, first=2732, past=2786}
+loop_bodies	26	{line=338, first=2831, past=2915}
+loop_bodies	27	{line=337, first=2814, past=2916}
+loop_bodies	28	{line=350, first=2973, past=3003}
+loop_bodies	29	{line=349, first=2956, past=3004}
+loop_bodies	30	{line=361, first=3050, past=3081}
+loop_bodies	31	{line=367, first=3101, past=3105}
+loop_bodies	32	{line=381, first=3277, past=3286}
+loop_bodies	33	{line=384, first=3334, past=3341}
+loop_bodies	34	{line=382, first=3304, past=3342}
+loop_bodies	35	{line=387, first=3365, past=3375}
+loop_bodies	36	{line=390, first=3389, past=3401}
+loop_bodies	37	{line=399, first=3489, past=3535}
+loop_bodies	38	{line=407, first=3579, past=3590}
+loop_bodies	39	{line=405, first=3562, past=3626}
+loop_bodies	40	{line=413, first=3647, past=3658}
+loop_bodies	41	{line=416, first=3716, past=3730}
+loop_bodies	42	{line=417, first=3755, past=3778}
+loop_bodies	43	{line=423, first=3852, past=3886}
+loop_bodies	44	{line=430, first=3953, past=3974}
+loop_bodies	45	{line=439, first=4008, past=4019}
+loop_bodies	46	{line=443, first=4082, past=4123}
+loop_bodies	47	{line=441, first=4045, past=4130}
+loop_bodies	48	{line=456, first=4155, past=4171}
+loop_bodies	49	{line=458, first=4189, past=4202}
+loop_bodies	50	{line=460, first=4230, past=4249}
+sites	118
+sites	0	{index=175, kind=Called("charCodeAt")}
+sites	1	{index=365, kind=Called("charCodeAt")}
+sites	2	{index=489, kind=Called("slice")}
+sites	3	{index=504, kind=Called("slice")}
+sites	4	{index=572, kind=Called("push")}
+sites	5	{index=584, kind=Called("push")}
+sites	6	{index=596, kind=Spread}
+sites	7	{index=599, kind=Spread}
+sites	8	{index=602, kind=Called("slice")}
+sites	9	{index=611, kind=Spread}
+sites	10	{index=614, kind=Called("slice")}
+sites	11	{index=683, kind=Grown("total")}
+sites	12	{index=694, kind=Called("join")}
+sites	13	{index=716, kind=Called("includes")}
+sites	14	{index=736, kind=Called("repeat")}
+sites	15	{index=750, kind=Called("join")}
+sites	16	{index=1000, kind=Called("has")}
+sites	17	{index=1007, kind=Called("has")}
+sites	18	{index=1056, kind=Called("has")}
+sites	19	{index=1065, kind=Called("set")}
+sites	20	{index=1077, kind=Called("get")}
+sites	21	{index=1084, kind=Called("push")}
+sites	22	{index=1137, kind=Called("set")}
+sites	23	{index=1199, kind=Called("has")}
+sites	24	{index=1213, kind=Called("get")}
+sites	25	{index=1234, kind=Called("add")}
+sites	26	{index=1244, kind=Called("has")}
+sites	27	{index=1258, kind=Called("get")}
+sites	28	{index=1269, kind=Called("get")}
+sites	29	{index=1283, kind=Called("has")}
+sites	30	{index=1294, kind=Called("get")}
+sites	31	{index=1304, kind=Called("set")}
+sites	32	{index=1315, kind=Called("set")}
+sites	33	{index=1638, kind=Called("push")}
+sites	34	{index=1643, kind=Grown("censusText")}
+sites	35	{index=1648, kind=Called("join")}
+sites	36	{index=1672, kind=Called("split")}
+sites	37	{index=1682, kind=Called("trim")}
+sites	38	{index=1707, kind=Called("split")}
+sites	39	{index=1714, kind=Called("push")}
+sites	40	{index=1718, kind=Called("trim")}
+sites	41	{index=1741, kind=Called("push")}
+sites	42	{index=1824, kind=Called("set")}
+sites	43	{index=1831, kind=Called("has")}
+sites	44	{index=1838, kind=Called("get")}
+sites	45	{index=1925, kind=Called("has")}
+sites	46	{index=1932, kind=Called("get")}
+sites	47	{index=1960, kind=Called("set")}
+sites	48	{index=1993, kind=Grown("perks")}
+sites	49	{index=2050, kind=Called("entries")}
+sites	50	{index=2069, kind=Called("push")}
+sites	51	{index=2083, kind=Called("log")}
+sites	52	{index=2177, kind=Called("push")}
+sites	53	{index=2261, kind=Called("log")}
+sites	54	{index=2300, kind=Called("set")}
+sites	55	{index=2358, kind=Called("has")}
+sites	56	{index=2370, kind=Called("get")}
+sites	57	{index=2415, kind=Called("push")}
+sites	58	{index=2428, kind=Called("log")}
+sites	59	{index=2459, kind=Spread}
+sites	60	{index=2465, kind=Called("sort")}
+sites	61	{index=2541, kind=Grown("k")}
+sites	62	{index=2609, kind=Called("push")}
+sites	63	{index=2628, kind=Called("push")}
+sites	64	{index=2642, kind=Called("log")}
+sites	65	{index=2659, kind=Called("log")}
+sites	66	{index=2678, kind=Called("floor")}
+sites	67	{index=2774, kind=Called("add")}
+sites	68	{index=2788, kind=Called("delete")}
+sites	69	{index=2978, kind=Called("has")}
+sites	70	{index=3035, kind=Called("has")}
+sites	71	{index=3053, kind=Called("unshift")}
+sites	72	{index=3064, kind=Called("has")}
+sites	73	{index=3073, kind=Called("get")}
+sites	74	{index=3097, kind=Called("values")}
+sites	75	{index=3101, kind=Grown("totalDistance")}
+sites	76	{index=3110, kind=Called("sqrt")}
+sites	77	{index=3154, kind=Called("push")}
+sites	78	{index=3168, kind=Called("log")}
+sites	79	{index=3191, kind=Called("log")}
+sites	80	{index=3198, kind=Called("has")}
+sites	81	{index=3209, kind=Called("get")}
+sites	82	{index=3219, kind=Called("round")}
+sites	83	{index=3234, kind=Called("log")}
+sites	84	{index=3279, kind=Called("push")}
+sites	85	{index=3330, kind=Grown("multiple")}
+sites	86	{index=3406, kind=Called("lastIndexOf")}
+sites	87	{index=3434, kind=Called("push")}
+sites	88	{index=3447, kind=Called("log")}
+sites	89	{index=3503, kind=Grown("newsletter")}
+sites	90	{index=3522, kind=Called("toUpperCase")}
+sites	91	{index=3557, kind=Called("split")}
+sites	92	{index=3568, kind=Called("toLowerCase")}
+sites	93	{index=3583, kind=Called("replaceAll")}
+sites	94	{index=3600, kind=Called("set")}
+sites	95	{index=3607, kind=Called("has")}
+sites	96	{index=3614, kind=Called("get")}
+sites	97	{index=3649, kind=Called("push")}
+sites	98	{index=3660, kind=Called("sort")}
+sites	99	{index=3712, kind=Called("keys")}
+sites	100	{index=3743, kind=Called("min")}
+sites	101	{index=3788, kind=Called("push")}
+sites	102	{index=3802, kind=Called("log")}
+sites	103	{index=3840, kind=Called("min")}
+sites	104	{index=3854, kind=Called("push")}
+sites	105	{index=3888, kind=Called("log")}
+sites	106	{index=3906, kind=Called("log")}
+sites	107	{index=3911, kind=Called("padEnd")}
+sites	108	{index=3920, kind=Called("slice")}
+sites	109	{index=3926, kind=Called("indexOf")}
+sites	110	{index=3976, kind=Called("push")}
+sites	111	{index=4010, kind=Called("push")}
+sites	112	{index=4132, kind=Called("log")}
+sites	113	{index=4157, kind=Called("log")}
+sites	114	{index=4232, kind=Called("push")}
+sites	115	{index=4251, kind=Called("log")}
+sites	116	{index=4256, kind=Called("join")}
+sites	117	{index=4290, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	14
+functions	0	{name="draw", first=94, past=117}
+functions	1	{name="add", first=145, past=185}
+functions	2	{name="parseNumber", first=340, past=377}
+functions	3	{name="byDistrictThenAge", first=392, past=444}
+functions	4	{name="mergeSort", first=459, past=624}
+functions	5	{name="laidOut", first=649, past=762}
+functions	6	{name="litIn", first=779, past=813}
+functions	7	{name="sectorOf", first=824, past=859}
+functions	8	{name="perksOf", first=870, past=908}
+functions	9	{name="ageRefusal", first=919, past=937}
+functions	10	{name="corner", first=952, past=959}
+functions	11	{name="connect", first=996, past=1098}
+functions	12	{name="shortestWalks", first=1120, past=1334}
+functions	13	{name="day", first=1470, past=3990}
+bodies_typed	16
+bodies_typed	0	{first=94, past=117, typed=true}
+bodies_typed	1	{first=145, past=185, typed=true}
+bodies_typed	2	{first=340, past=377, typed=true}
+bodies_typed	3	{first=392, past=444, typed=true}
+bodies_typed	4	{first=459, past=624, typed=true}
+bodies_typed	5	{first=649, past=762, typed=true}
+bodies_typed	6	{first=779, past=813, typed=true}
+bodies_typed	7	{first=824, past=859, typed=true}
+bodies_typed	8	{first=870, past=908, typed=true}
+bodies_typed	9	{first=919, past=937, typed=true}
+bodies_typed	10	{first=952, past=959, typed=true}
+bodies_typed	11	{first=996, past=1098, typed=true}
+bodies_typed	12	{first=1120, past=1334, typed=true}
+bodies_typed	13	{first=2473, past=2479, typed=false}
+bodies_typed	14	{first=3668, past=3698, typed=false}
+bodies_typed	15	{first=1470, past=3990, typed=true}
+edge_guards	14
+edge_guards	0	{name="draw", guards=[{position=0, test="($kava_is_record($kava_a[0], [\"state\"]) && $kava_is_i32($kava_a[0].state))", what="type random: Random", line=29}, {position=1, test="$kava_is_i64($kava_a[1])", what="type n: i64", line=29}]}
+edge_guards	1	{name="add", guards=[{position=0, test="($kava_is_record($kava_a[0], [\"sum\"]) && $kava_is_i32($kava_a[0].sum))", what="type checksum: Checksum", line=38}, {position=1, test="(Array.isArray($kava_a.slice(1)) && $kava_a.slice(1).every(($kava_item_1) => typeof $kava_item_1 === \"string\"))", what="type values: string[]", line=38}]}
+edge_guards	2	{name="parseNumber", guards=[{position=0, test="typeof $kava_a[0] === \"string\"", what="type text: string", line=58}]}
+edge_guards	3	{name="byDistrictThenAge", guards=[{position=0, test="($kava_is_record($kava_a[0], [\"id\", \"name\", \"district\", \"age\", \"house\", \"job\"]) && $kava_is_i64($kava_a[0].id) && typeof $kava_a[0].name === \"string\" && typeof $kava_a[0].district === \"string\" && $kava_is_i32($kava_a[0].age) && $kava_is_i32($kava_a[0].house) && typeof $kava_a[0].job === \"string\")", what="type a: Resident", line=64}, {position=1, test="($kava_is_record($kava_a[1], [\"id\", \"name\", \"district\", \"age\", \"house\", \"job\"]) && $kava_is_i64($kava_a[1].id) && typeof $kava_a[1].name === \"string\" && typeof $kava_a[1].district === \"string\" && $kava_is_i32($kava_a[1].age) && $kava_is_i32($kava_a[1].house) && typeof $kava_a[1].job === \"string\")", what="type b: Resident", line=64}]}
+edge_guards	4	{name="mergeSort", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"id\", \"name\", \"district\", \"age\", \"house\", \"job\"]) && $kava_is_i64($kava_item_1.id) && typeof $kava_item_1.name === \"string\" && typeof $kava_item_1.district === \"string\" && $kava_is_i32($kava_item_1.age) && $kava_is_i32($kava_item_1.house) && typeof $kava_item_1.job === \"string\")))", what="type items: Resident[]", line=70}]}
+edge_guards	5	{name="laidOut", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"string\"))", what="type parts: string[]", line=90}, {position=1, test="typeof $kava_a[1] === \"string\"", what="type open: string", line=90}, {position=2, test="typeof $kava_a[2] === \"string\"", what="type close: string", line=90}, {position=3, test="$kava_is_i64($kava_a[3])", what="type depth: i64", line=90}]}
+edge_guards	6	{name="litIn", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"id\", \"name\", \"district\", \"age\", \"house\", \"job\"]) && $kava_is_i64($kava_item_1.id) && typeof $kava_item_1.name === \"string\" && typeof $kava_item_1.district === \"string\" && $kava_is_i32($kava_item_1.age) && $kava_is_i32($kava_item_1.house) && typeof $kava_item_1.job === \"string\")))", what="type residents: Resident[]", line=102}, {position=1, test="$kava_is_i32($kava_a[1])", what="type hour: i32", line=102}]}
+edge_guards	7	{name="sectorOf", guards=[{position=0, test="typeof $kava_a[0] === \"string\"", what="type job: string", line=108}]}
+edge_guards	8	{name="perksOf", guards=[{position=0, test="typeof $kava_a[0] === \"string\"", what="type sector: string", line=124}]}
+edge_guards	9	{name="ageRefusal", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type age: i32", line=139}]}
+edge_guards	10	{name="corner", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type x: i32", line=145}, {position=1, test="$kava_is_i32($kava_a[1])", what="type y: i32", line=145}]}
+edge_guards	11	{name="connect", guards=[{position=0, test="($kava_a[0] instanceof Map && Array.from($kava_a[0]).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && (Array.isArray($kava_value_1) && $kava_value_1.every(($kava_item_2) => ($kava_is_record($kava_item_2, [\"to\", \"length\"]) && typeof $kava_item_2.to === \"string\" && $kava_is_i64($kava_item_2.length))))))", what="type streets: Map<string, Street[]>", line=152}, {position=1, test="($kava_a[1] instanceof Set && Array.from($kava_a[1]).every(($kava_member_1) => typeof $kava_member_1 === \"string\"))", what="type closed: Set<string>", line=152}, {position=2, test="typeof $kava_a[2] === \"string\"", what="type a: string", line=152}, {position=3, test="typeof $kava_a[3] === \"string\"", what="type b: string", line=152}, {position=4, test="$kava_is_i64($kava_a[4])", what="type length: i64", line=152}]}
+edge_guards	12	{name="shortestWalks", guards=[{position=0, test="($kava_a[0] instanceof Map && Array.from($kava_a[0]).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && (Array.isArray($kava_value_1) && $kava_value_1.every(($kava_item_2) => ($kava_is_record($kava_item_2, [\"to\", \"length\"]) && typeof $kava_item_2.to === \"string\" && $kava_is_i64($kava_item_2.length))))))", what="type streets: Map<string, Street[]>", line=163}, {position=1, test="typeof $kava_a[1] === \"string\"", what="type start: string", line=163}]}
+edge_guards	13	{name="day", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type seed: i32", line=212}, {position=1, test="typeof $kava_a[1] === \"boolean\"", what="type talk: boolean", line=212}]}
+owned_declared	0
+parameter_holds	2
+parameter_holds	0	{site=79, holds=[{name="random", hold=InOut}, {name="n", hold=Shared}]}
+parameter_holds	1	{site=127, holds=[{name="checksum", hold=InOut}, {name="values", hold=Shared}]}
+argument_holds	23
+argument_holds	0	{index=1535, hold=InOut}
+argument_holds	1	{index=1548, hold=InOut}
+argument_holds	2	{index=1565, hold=InOut}
+argument_holds	3	{index=1581, hold=InOut}
+argument_holds	4	{index=1608, hold=InOut}
+argument_holds	5	{index=1621, hold=InOut}
+argument_holds	6	{index=2020, hold=InOut}
+argument_holds	7	{index=2057, hold=InOut}
+argument_holds	8	{index=2366, hold=InOut}
+argument_holds	9	{index=2398, hold=InOut}
+argument_holds	10	{index=2548, hold=InOut}
+argument_holds	11	{index=2618, hold=InOut}
+argument_holds	12	{index=2765, hold=InOut}
+argument_holds	13	{index=2872, hold=InOut}
+argument_holds	14	{index=2908, hold=InOut}
+argument_holds	15	{index=3126, hold=InOut}
+argument_holds	16	{index=3414, hold=InOut}
+argument_holds	17	{index=3496, hold=InOut}
+argument_holds	18	{index=3758, hold=InOut}
+argument_holds	19	{index=3781, hold=InOut}
+argument_holds	20	{index=3956, hold=InOut}
+argument_holds	21	{index=4102, hold=InOut}
+argument_holds	22	{index=4192, hold=InOut}
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	85
+typed_names	0	{index=1, shape=i32, text="i32"}
+typed_names	1	{index=8, shape=i32, text="i32"}
+typed_names	2	{index=15, shape=i32, text="i32"}
+typed_names	3	{index=43, shape=i32, text="i32"}
+typed_names	4	{index=187, shape=Items(string), text="string[]"}
+typed_names	5	{index=216, shape=Items(string), text="string[]"}
+typed_names	6	{index=235, shape=Items(string), text="string[]"}
+typed_names	7	{index=252, shape=Items(string), text="string[]"}
+typed_names	8	{index=275, shape=Items(string), text="string[]"}
+typed_names	9	{index=291, shape=Items(string), text="string[]"}
+typed_names	10	{index=314, shape=Items(string), text="string[]"}
+typed_names	11	{index=341, shape=i32, text="i32"}
+typed_names	12	{index=515, shape=Items(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])), text="Resident[]"}
+typed_names	13	{index=525, shape=i64, text="i64"}
+typed_names	14	{index=532, shape=i64, text="i64"}
+typed_names	15	{index=780, shape=i32, text="i32"}
+typed_names	16	{index=871, shape=i32, text="i32"}
+typed_names	17	{index=1015, shape=Items(Record([("from", string), ("to", string)])), text="Way[]"}
+typed_names	18	{index=1121, shape=Keyed(string, i64), text="Map<string, i64>"}
+typed_names	19	{index=1145, shape=Keyed(string, string), text="Map<string, string>"}
+typed_names	20	{index=1160, shape=Members(string), text="Set<string>"}
+typed_names	21	{index=1471, shape=Record([("state", i32)]), text="Random"}
+typed_names	22	{index=1482, shape=Record([("sum", i32)]), text="Checksum"}
+typed_names	23	{index=1493, shape=Items(i32), text="i32[]"}
+typed_names	24	{index=1510, shape=i32, text="i32"}
+typed_names	25	{index=1590, shape=Items(string), text="string[]"}
+typed_names	26	{index=1656, shape=Items(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])), text="Resident[]"}
+typed_names	27	{index=1691, shape=Items(string), text="string[]"}
+typed_names	28	{index=1790, shape=Keyed(string, i32), text="Map<string, i32>"}
+typed_names	29	{index=1851, shape=Keyed(string, Record([("people", i32), ("totalAge", i32)])), text="Map<string, DistrictCount>"}
+typed_names	30	{index=1866, shape=Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)]), text="Resident"}
+typed_names	31	{index=1876, shape=boolean, text="boolean"}
+typed_names	32	{index=1883, shape=boolean, text="boolean"}
+typed_names	33	{index=1890, shape=i32, text="i32"}
+typed_names	34	{index=1919, shape=Record([("people", i32), ("totalAge", i32)]), text="DistrictCount"}
+typed_names	35	{index=2101, shape=Items(string), text="string[]"}
+typed_names	36	{index=2155, shape=Items(string), text="string[]"}
+typed_names	37	{index=2187, shape=Items(string), text="string[]"}
+typed_names	38	{index=2208, shape=Items(string), text="string[]"}
+typed_names	39	{index=2277, shape=Keyed(i64, Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])), text="Map<i64, Resident>"}
+typed_names	40	{index=2310, shape=i32, text="i32"}
+typed_names	41	{index=2317, shape=i32, text="i32"}
+typed_names	42	{index=2324, shape=Items(i64), text="i64[]"}
+typed_names	43	{index=2452, shape=Items(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])), text="Resident[]"}
+typed_names	44	{index=2482, shape=boolean, text="boolean"}
+typed_names	45	{index=2491, shape=i64, text="i64"}
+typed_names	46	{index=2529, shape=i64, text="i64"}
+typed_names	47	{index=2668, shape=i32, text="i32"}
+typed_names	48	{index=2687, shape=Keyed(string, Items(Record([("to", string), ("length", i64)]))), text="Map<string, Street[]>"}
+typed_names	49	{index=2704, shape=Members(string), text="Set<string>"}
+typed_names	50	{index=2719, shape=i32, text="i32"}
+typed_names	51	{index=2736, shape=i32, text="i32"}
+typed_names	52	{index=2801, shape=i32, text="i32"}
+typed_names	53	{index=2818, shape=i32, text="i32"}
+typed_names	54	{index=2917, shape=Record([("distance", Keyed(string, i64)), ("previous", Keyed(string, string))]), text="Walks"}
+typed_names	55	{index=2943, shape=i32, text="i32"}
+typed_names	56	{index=2960, shape=i32, text="i32"}
+typed_names	57	{index=3019, shape=Items(string), text="string[]"}
+typed_names	58	{index=3082, shape=i64, text="i64"}
+typed_names	59	{index=3252, shape=Items(boolean), text="boolean[]"}
+typed_names	60	{index=3264, shape=i32, text="i32"}
+typed_names	61	{index=3289, shape=i32, text="i32"}
+typed_names	62	{index=3318, shape=i32, text="i32"}
+typed_names	63	{index=3343, shape=i32, text="i32"}
+typed_names	64	{index=3352, shape=i32, text="i32"}
+typed_names	65	{index=3376, shape=i32, text="i32"}
+typed_names	66	{index=3465, shape=string, text="string"}
+typed_names	67	{index=3474, shape=i32, text="i32"}
+typed_names	68	{index=3536, shape=Keyed(string, i32), text="Map<string, i32>"}
+typed_names	69	{index=3627, shape=Items(Record([("word", string), ("count", i32)])), text="Usage[]"}
+typed_names	70	{index=3733, shape=i64, text="i64"}
+typed_names	71	{index=3818, shape=Items(string), text="string[]"}
+typed_names	72	{index=3830, shape=i64, text="i64"}
+typed_names	73	{index=3940, shape=i32, text="i32"}
+typed_names	74	{index=3992, shape=Items(Record([("sum", i32)])), text="Checksum[]"}
+typed_names	75	{index=4020, shape=Items(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])), text="Resident[]"}
+typed_names	76	{index=4032, shape=i32, text="i32"}
+typed_names	77	{index=4047, shape=Record([("sums", Items(i32)), ("residents", Items(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])))]), text="Day"}
+typed_names	78	{index=4065, shape=i64, text="i64"}
+typed_names	79	{index=4084, shape=Record([("sum", i32)]), text="Checksum"}
+typed_names	80	{index=4142, shape=i32, text="i32"}
+typed_names	81	{index=4172, shape=Record([("sum", i32)]), text="Checksum"}
+typed_names	82	{index=4203, shape=Items(string), text="string[]"}
+typed_names	83	{index=4215, shape=i64, text="i64"}
+typed_names	84	{index=4264, shape=Items(string), text="string[]"}
+signatures	14
+signatures	0	{site=79, parameters=[{name="random", shape=Typed(Record([("state", i32)]), "Random"), rest=false}, {name="n", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
+signatures	1	{site=127, parameters=[{name="checksum", shape=Typed(Record([("sum", i32)]), "Checksum"), rest=false}, {name="values", shape=Typed(Items(string), "string[]"), rest=true}], result=Void}
+signatures	2	{site=330, parameters=[{name="text", shape=Typed(string, "string"), rest=false}], result=Typed(i32, "i32")}
+signatures	3	{site=378, parameters=[{name="a", shape=Typed(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)]), "Resident"), rest=false}, {name="b", shape=Typed(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)]), "Resident"), rest=false}], result=Typed(i64, "i64")}
+signatures	4	{site=445, parameters=[{name="items", shape=Typed(Items(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])), "Resident[]"), rest=false}], result=Typed(Items(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])), "Resident[]")}
+signatures	5	{site=625, parameters=[{name="parts", shape=Typed(Items(string), "string[]"), rest=false}, {name="open", shape=Typed(string, "string"), rest=false}, {name="close", shape=Typed(string, "string"), rest=false}, {name="depth", shape=Typed(i64, "i64"), rest=false}], result=Typed(string, "string")}
+signatures	6	{site=763, parameters=[{name="residents", shape=Typed(Items(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])), "Resident[]"), rest=false}, {name="hour", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
+signatures	7	{site=814, parameters=[{name="job", shape=Typed(string, "string"), rest=false}], result=Typed(string, "string")}
+signatures	8	{site=860, parameters=[{name="sector", shape=Typed(string, "string"), rest=false}], result=Typed(i32, "i32")}
+signatures	9	{site=909, parameters=[{name="age", shape=Typed(i32, "i32"), rest=false}], result=Typed(string, "string")}
+signatures	10	{site=938, parameters=[{name="x", shape=Typed(i32, "i32"), rest=false}, {name="y", shape=Typed(i32, "i32"), rest=false}], result=Typed(string, "string")}
+signatures	11	{site=960, parameters=[{name="streets", shape=Typed(Keyed(string, Items(Record([("to", string), ("length", i64)]))), "Map<string, Street[]>"), rest=false}, {name="closed", shape=Typed(Members(string), "Set<string>"), rest=false}, {name="a", shape=Typed(string, "string"), rest=false}, {name="b", shape=Typed(string, "string"), rest=false}, {name="length", shape=Typed(i64, "i64"), rest=false}], result=Void}
+signatures	12	{site=1099, parameters=[{name="streets", shape=Typed(Keyed(string, Items(Record([("to", string), ("length", i64)]))), "Map<string, Street[]>"), rest=false}, {name="start", shape=Typed(string, "string"), rest=false}], result=Typed(Record([("distance", Keyed(string, i64)), ("previous", Keyed(string, string))]), "Walks")}
+signatures	13	{site=1456, parameters=[{name="seed", shape=Typed(i32, "i32"), rest=false}, {name="talk", shape=Typed(boolean, "boolean"), rest=false}], result=Typed(Record([("sums", Items(i32)), ("residents", Items(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])))]), "Day")}
+typed_parameters	28
+typed_parameters	0	{index=83, shape=Record([("state", i32)])}
+typed_parameters	1	{index=87, shape=i64}
+typed_parameters	2	{index=131, shape=Record([("sum", i32)])}
+typed_parameters	3	{index=136, shape=Items(string)}
+typed_parameters	4	{index=333, shape=string}
+typed_parameters	5	{index=381, shape=Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])}
+typed_parameters	6	{index=385, shape=Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)])}
+typed_parameters	7	{index=448, shape=Items(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)]))}
+typed_parameters	8	{index=628, shape=Items(string)}
+typed_parameters	9	{index=634, shape=string}
+typed_parameters	10	{index=638, shape=string}
+typed_parameters	11	{index=642, shape=i64}
+typed_parameters	12	{index=766, shape=Items(Record([("id", i64), ("name", string), ("district", string), ("age", i32), ("house", i32), ("job", string)]))}
+typed_parameters	13	{index=772, shape=i32}
+typed_parameters	14	{index=817, shape=string}
+typed_parameters	15	{index=863, shape=string}
+typed_parameters	16	{index=912, shape=i32}
+typed_parameters	17	{index=941, shape=i32}
+typed_parameters	18	{index=945, shape=i32}
+typed_parameters	19	{index=963, shape=Keyed(string, Items(Record([("to", string), ("length", i64)])))}
+typed_parameters	20	{index=974, shape=Members(string)}
+typed_parameters	21	{index=981, shape=string}
+typed_parameters	22	{index=985, shape=string}
+typed_parameters	23	{index=989, shape=i64}
+typed_parameters	24	{index=1102, shape=Keyed(string, Items(Record([("to", string), ("length", i64)])))}
+typed_parameters	25	{index=1113, shape=string}
+typed_parameters	26	{index=1459, shape=i32}
+typed_parameters	27	{index=1463, shape=boolean}
+typed_fields	0
+tree_cuts	0
+expects	0

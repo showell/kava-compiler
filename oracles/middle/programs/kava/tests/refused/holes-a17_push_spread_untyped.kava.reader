@@ -1,0 +1,68 @@
+kava-reader 1
+file	"holes-a17_push_spread_untyped.kava"
+strip_edits	3
+strip_edits	0	{start=166, end=171, text=""}
+strip_edits	1	{start=212, end=219, text=""}
+strip_edits	2	{start=252, end=257, text=""}
+checked_edits	7
+checked_edits	0	{start=166, end=171, text=""}
+checked_edits	1	{start=212, end=219, text=""}
+checked_edits	2	{start=225, end=225, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type xs: i64[] failed (holes-a17_push_spread_untyped.kava, line 5)\");"}
+checked_edits	3	{start=252, end=257, text=""}
+checked_edits	4	{start=266, end=266, text=" if (!($kava_is_i64(v))) $kava_fail(\"kava: type v: i64 failed (holes-a17_push_spread_untyped.kava, line 7)\");"}
+checked_edits	5	{start=269, end=275, text="{ const result ="}
+checked_edits	6	{start=290, end=290, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-a17_push_spread_untyped.kava, line 2)\"); return result; }"}
+body_wraps	0
+uses	15
+uses	0	{name="g", index=1, line=2, column=10, role=Bound, code=Ordinary}
+uses	1	{name="u", index=8, line=3, column=9, role=Bound, code=Ordinary}
+uses	2	{name="u", index=13, line=4, column=3, role=Read, code=Ordinary}
+uses	3	{name="xs", index=21, line=5, column=9, role=Bound, code=Ordinary}
+uses	4	{name="xs", index=30, line=6, column=3, role=Read, code=Ordinary}
+uses	5	{name="push", index=32, line=6, column=6, role=Field, code=Ordinary}
+uses	6	{name="u", index=35, line=6, column=14, role=Read, code=Ordinary}
+uses	7	{name="v", index=39, line=7, column=9, role=Bound, code=Ordinary}
+uses	8	{name="xs", index=43, line=7, column=18, role=Read, code=Ordinary}
+uses	9	{name="v", index=49, line=8, column=10, role=Read, code=Ordinary}
+uses	10	{name="xs", index=51, line=8, column=14, role=Read, code=Ordinary}
+uses	11	{name="length", index=53, line=8, column=17, role=Field, code=Ordinary}
+uses	12	{name="console", index=56, line=10, column=1, role=Read, code=Ordinary}
+uses	13	{name="log", index=58, line=10, column=9, role=Field, code=Ordinary}
+uses	14	{name="g", index=60, line=10, column=13, role=Read, code=Ordinary}
+constants	3
+constants	0	8
+constants	1	21
+constants	2	39
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=7, past=55}
+loop_bodies	0
+sites	3
+sites	0	{index=32, kind=Called("push")}
+sites	1	{index=34, kind=Spread}
+sites	2	{index=58, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="g", first=7, past=55}
+bodies_typed	1
+bodies_typed	0	{first=7, past=55, typed=true}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	2
+typed_names	0	{index=21, shape=Items(i64), text="i64[]"}
+typed_names	1	{index=39, shape=i64, text="i64"}
+signatures	1
+signatures	0	{site=0, parameters=[], result=Typed(i64, "i64")}
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

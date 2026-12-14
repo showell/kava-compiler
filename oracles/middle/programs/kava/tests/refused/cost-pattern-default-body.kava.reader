@@ -1,0 +1,84 @@
+kava-reader 1
+file	"cost-pattern-default-body.kava"
+strip_edits	5
+strip_edits	0	{start=437, end=447, text=""}
+strip_edits	1	{start=448, end=453, text=""}
+strip_edits	2	{start=453, end=479, text=""}
+strip_edits	3	{start=489, end=494, text=""}
+strip_edits	4	{start=595, end=660, text=""}
+checked_edits	9
+checked_edits	0	{start=437, end=447, text=""}
+checked_edits	1	{start=448, end=453, text=""}
+checked_edits	2	{start=454, end=454, text="/* "}
+checked_edits	3	{start=479, end=479, text=" */"}
+checked_edits	4	{start=489, end=494, text=""}
+checked_edits	5	{start=499, end=499, text=" if (!($kava_is_i64(t))) $kava_fail(\"kava: type t: i64 failed (cost-pattern-default-body.kava, line 6)\");"}
+checked_edits	6	{start=582, end=588, text="{ const result ="}
+checked_edits	7	{start=591, end=591, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-pattern-default-body.kava, line 5)\"); return result; }"}
+checked_edits	8	{start=595, end=605, text="function $kava_size_heads"}
+body_wraps	0
+uses	20
+uses	0	{name="heads", index=1, line=5, column=10, role=Bound, code=Ordinary}
+uses	1	{name="words", index=3, line=5, column=16, role=Bound, code=Ordinary}
+uses	2	{name="words", index=14, line=5, column=50, role=Read, code=Clausal}
+uses	3	{name="length", index=16, line=5, column=56, role=Field, code=Clausal}
+uses	4	{name="t", index=20, line=6, column=7, role=Bound, code=Ordinary}
+uses	5	{name="w", index=29, line=7, column=14, role=Bound, code=Ordinary}
+uses	6	{name="words", index=31, line=7, column=19, role=Read, code=Ordinary}
+uses	7	{name="b", index=37, line=8, column=13, role=Bound, code=Ordinary}
+uses	8	{name="words", index=41, line=8, column=19, role=Read, code=Ordinary}
+uses	9	{name="length", index=43, line=8, column=25, role=Field, code=Ordinary}
+uses	10	{name="w", index=48, line=8, column=37, role=Read, code=Ordinary}
+uses	11	{name="t", index=51, line=9, column=5, role=Updated, code=Ordinary}
+uses	12	{name="t", index=56, line=11, column=10, role=Read, code=Ordinary}
+uses	13	{name="n", index=62, line=14, column=12, role=Bound, code=Ordinary}
+uses	14	{name="Array", index=67, line=15, column=11, role=Read, code=Ordinary}
+uses	15	{name="from", index=69, line=15, column=17, role=Field, code=Ordinary}
+uses	16	{name="n", index=74, line=15, column=32, role=Read, code=Ordinary}
+uses	17	{name="console", index=85, line=17, column=1, role=Read, code=Ordinary}
+uses	18	{name="log", index=87, line=17, column=9, role=Field, code=Ordinary}
+uses	19	{name="heads", index=89, line=17, column=13, role=Read, code=Ordinary}
+constants	2
+constants	0	29
+constants	1	37
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=26, past=55}
+bodies	3
+bodies	0	{first=19, past=58}
+bodies	1	{first=80, past=81}
+bodies	2	{first=65, past=84}
+loop_bodies	1
+loop_bodies	0	{line=7, first=33, past=55}
+sites	2
+sites	0	{index=69, kind=Called("from")}
+sites	1	{index=87, kind=Called("log")}
+cost_claims	1
+cost_claims	0	{name="heads", claim={over=Over({class=Linear, size={text="words.length", terms=[Plain({root="words", measure=Length})]}}), token=11, line=5, column=38}, body=Framed({open=481, close=592}), kind=Function, parameters=[{name=Named("words"), shape=Typed(Items(string), "string[]"), hold=Shared, rest=false, line=5, index=3}], result_said=true, bound_to=""}
+loop_claims	0
+sizes	1
+sizes	0	"heads"
+functions	1
+functions	0	{name="heads", first=19, past=58}
+bodies_typed	3
+bodies_typed	0	{first=19, past=58, typed=true}
+bodies_typed	1	{first=80, past=81, typed=false}
+bodies_typed	2	{first=65, past=84, typed=false}
+edge_guards	1
+edge_guards	0	{name="heads", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"string\"))", what="type words: string[]", line=5}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	1
+typed_names	0	{index=20, shape=i64, text="i64"}
+signatures	1
+signatures	0	{site=0, parameters=[{name="words", shape=Typed(Items(string), "string[]"), rest=false}], result=Typed(i64, "i64")}
+typed_parameters	1
+typed_parameters	0	{index=3, shape=Items(string)}
+typed_fields	0
+tree_cuts	0
+expects	0

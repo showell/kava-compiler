@@ -1,0 +1,87 @@
+kava-reader 1
+file	"class-method-calls.kava"
+strip_edits	2
+strip_edits	0	{start=232, end=237, text=""}
+strip_edits	1	{start=277, end=282, text=""}
+checked_edits	5
+checked_edits	0	{start=232, end=237, text=""}
+checked_edits	1	{start=244, end=250, text="{ const result ="}
+checked_edits	2	{start=253, end=253, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (class-method-calls.kava, line 5)\"); return result; }"}
+checked_edits	3	{start=277, end=282, text=""}
+checked_edits	4	{start=296, end=296, text=" if (!($kava_is_i32(x))) $kava_fail(\"kava: type x: i32 failed (class-method-calls.kava, line 9)\");"}
+body_wraps	0
+uses	23
+uses	0	{name="A", index=1, line=4, column=7, role=Bound, code=Ordinary}
+uses	1	{name="x", index=18, line=9, column=11, role=Bound, code=Ordinary}
+uses	2	{name="get", index=24, line=9, column=25, role=Field, code=Ordinary}
+uses	3	{name="x", index=29, line=10, column=12, role=Read, code=Ordinary}
+uses	4	{name="h", index=41, line=13, column=17, role=Field, code=Ordinary}
+uses	5	{name="h", index=47, line=13, column=28, role=Field, code=Ordinary}
+uses	6	{name="run", index=54, line=16, column=10, role=Bound, code=Ordinary}
+uses	7	{name="f", index=56, line=16, column=14, role=Bound, code=Ordinary}
+uses	8	{name="f", index=60, line=17, column=10, role=Read, code=Ordinary}
+uses	9	{name="a", index=66, line=19, column=7, role=Bound, code=Ordinary}
+uses	10	{name="A", index=69, line=19, column=15, role=Read, code=Ordinary}
+uses	11	{name="console", index=73, line=20, column=1, role=Read, code=Ordinary}
+uses	12	{name="log", index=75, line=20, column=9, role=Field, code=Ordinary}
+uses	13	{name="a", index=77, line=20, column=13, role=Read, code=Ordinary}
+uses	14	{name="h", index=79, line=20, column=15, role=Field, code=Ordinary}
+uses	15	{name="a", index=83, line=20, column=20, role=Read, code=Ordinary}
+uses	16	{name="twice", index=85, line=20, column=22, role=Field, code=Ordinary}
+uses	17	{name="run", index=89, line=20, column=31, role=Read, code=Ordinary}
+uses	18	{name="a", index=94, line=20, column=41, role=Read, code=Ordinary}
+uses	19	{name="h", index=96, line=20, column=43, role=Field, code=Ordinary}
+uses	20	{name="map", index=107, line=20, column=56, role=Field, code=Ordinary}
+uses	21	{name="a", index=112, line=20, column=66, role=Read, code=Ordinary}
+uses	22	{name="h", index=114, line=20, column=68, role=Field, code=Ordinary}
+constants	2
+constants	0	18
+constants	1	66
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	6
+bodies	0	{first=9, past=12}
+bodies	1	{first=17, past=33}
+bodies	2	{first=38, past=51}
+bodies	3	{first=59, past=64}
+bodies	4	{first=94, past=99}
+bodies	5	{first=112, past=117}
+loop_bodies	0
+sites	9
+sites	0	{index=24, kind=Called("get")}
+sites	1	{index=41, kind=Called("h")}
+sites	2	{index=47, kind=Called("h")}
+sites	3	{index=75, kind=Called("log")}
+sites	4	{index=79, kind=Called("h")}
+sites	5	{index=85, kind=Called("twice")}
+sites	6	{index=96, kind=Called("h")}
+sites	7	{index=107, kind=Called("map")}
+sites	8	{index=114, kind=Called("h")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="run", first=59, past=64}
+bodies_typed	6
+bodies_typed	0	{first=9, past=12, typed=true}
+bodies_typed	1	{first=17, past=33, typed=false}
+bodies_typed	2	{first=38, past=51, typed=false}
+bodies_typed	3	{first=59, past=64, typed=false}
+bodies_typed	4	{first=94, past=99, typed=false}
+bodies_typed	5	{first=112, past=117, typed=false}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	1
+typed_names	0	{index=18, shape=i32, text="i32"}
+signatures	1
+signatures	0	{site=3, parameters=[], result=Typed(i32, "i32")}
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

@@ -1,0 +1,85 @@
+kava-reader 1
+file	"cost-length-record.kava"
+strip_edits	7
+strip_edits	0	{start=613, end=618, text=""}
+strip_edits	1	{start=621, end=638, text=""}
+strip_edits	2	{start=639, end=644, text=""}
+strip_edits	3	{start=644, end=659, text=""}
+strip_edits	4	{start=673, end=678, text=""}
+strip_edits	5	{start=696, end=701, text=""}
+strip_edits	6	{start=754, end=807, text=""}
+checked_edits	11
+checked_edits	0	{start=613, end=618, text=""}
+checked_edits	1	{start=621, end=638, text=""}
+checked_edits	2	{start=639, end=644, text=""}
+checked_edits	3	{start=645, end=645, text="/* "}
+checked_edits	4	{start=659, end=659, text=" */"}
+checked_edits	5	{start=673, end=678, text=""}
+checked_edits	6	{start=683, end=683, text=" if (!($kava_is_i64(count))) $kava_fail(\"kava: type count: i64 failed (cost-length-record.kava, line 5)\");"}
+checked_edits	7	{start=696, end=701, text=""}
+checked_edits	8	{start=737, end=743, text="{ const result ="}
+checked_edits	9	{start=750, end=750, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-length-record.kava, line 4)\"); return result; }"}
+checked_edits	10	{start=754, end=763, text="function $kava_size_spin"}
+body_wraps	0
+uses	20
+uses	0	{name="spin", index=1, line=4, column=10, role=Bound, code=Ordinary}
+uses	1	{name="n", index=3, line=4, column=15, role=Bound, code=Ordinary}
+uses	2	{name="o", index=7, line=4, column=23, role=Bound, code=Ordinary}
+uses	3	{name="n", index=20, line=4, column=60, role=Read, code=Clausal}
+uses	4	{name="count", index=24, line=5, column=7, role=Bound, code=Ordinary}
+uses	5	{name="j", index=33, line=6, column=12, role=Bound, code=Ordinary}
+uses	6	{name="o", index=37, line=6, column=21, role=Read, code=Ordinary}
+uses	7	{name="length", index=39, line=6, column=23, role=Field, code=Ordinary}
+uses	8	{name="j", index=41, line=6, column=31, role=Read, code=Ordinary}
+uses	9	{name="n", index=43, line=6, column=35, role=Read, code=Ordinary}
+uses	10	{name="j", index=45, line=6, column=38, role=Updated, code=Ordinary}
+uses	11	{name="count", index=48, line=6, column=43, role=Updated, code=Ordinary}
+uses	12	{name="count", index=52, line=7, column=10, role=Read, code=Ordinary}
+uses	13	{name="n", index=58, line=10, column=11, role=Bound, code=Ordinary}
+uses	14	{name="n", index=63, line=11, column=11, role=Read, code=Ordinary}
+uses	15	{name="n", index=70, line=11, column=28, role=Read, code=Ordinary}
+uses	16	{name="n", index=72, line=11, column=32, role=Read, code=Ordinary}
+uses	17	{name="console", index=77, line=14, column=1, role=Read, code=Ordinary}
+uses	18	{name="log", index=79, line=14, column=9, role=Field, code=Ordinary}
+uses	19	{name="spin", index=81, line=14, column=13, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=30, past=51}
+bodies	2
+bodies	0	{first=23, past=54}
+bodies	1	{first=61, past=76}
+loop_bodies	1
+loop_bodies	0	{line=6, first=48, past=51}
+sites	1
+sites	0	{index=79, kind=Called("log")}
+cost_claims	1
+cost_claims	0	{name="spin", claim={over=Over({class=Linear, size={text="n", terms=[Plain({root="n", measure=Value})]}}), token=17, line=4, column=48}, body=Framed({open=661, close=751}), kind=Function, parameters=[{name=Named("n"), shape=Typed(i64, "i64"), hold=Shared, rest=false, line=4, index=3}, {name=Named("o"), shape=Typed(Record([("length", i64)]), "{ length: i64 }"), hold=Shared, rest=false, line=4, index=7}], result_said=true, bound_to=""}
+loop_claims	0
+sizes	1
+sizes	0	"spin"
+functions	1
+functions	0	{name="spin", first=23, past=54}
+bodies_typed	2
+bodies_typed	0	{first=23, past=54, typed=true}
+bodies_typed	1	{first=61, past=76, typed=false}
+edge_guards	1
+edge_guards	0	{name="spin", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=4}, {position=1, test="($kava_is_record($kava_a[1], [\"length\"]) && $kava_is_i64($kava_a[1].length))", what="type o: { length: i64 }", line=4}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	2
+typed_names	0	{index=24, shape=i64, text="i64"}
+typed_names	1	{index=33, shape=i64, text="i64"}
+signatures	1
+signatures	0	{site=0, parameters=[{name="n", shape=Typed(i64, "i64"), rest=false}, {name="o", shape=Typed(Record([("length", i64)]), "{ length: i64 }"), rest=false}], result=Typed(i64, "i64")}
+typed_parameters	2
+typed_parameters	0	{index=3, shape=i64}
+typed_parameters	1	{index=7, shape=Record([("length", i64)])}
+typed_fields	0
+tree_cuts	0
+expects	0

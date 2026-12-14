@@ -1,0 +1,85 @@
+kava-reader 1
+file	"bytes-fallback-captured.kava"
+strip_edits	4
+strip_edits	0	{start=271, end=282, text=""}
+strip_edits	1	{start=321, end=326, text=""}
+strip_edits	2	{start=327, end=336, text=""}
+strip_edits	3	{start=387, end=393, text=""}
+checked_edits	7
+checked_edits	0	{start=271, end=282, text=""}
+checked_edits	1	{start=305, end=305, text=" if (!((Array.isArray(t) && t.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type t: boolean[] failed (bytes-fallback-captured.kava, line 5)\");"}
+checked_edits	2	{start=321, end=326, text=""}
+checked_edits	3	{start=327, end=336, text=""}
+checked_edits	4	{start=357, end=363, text="{ const result ="}
+checked_edits	5	{start=369, end=369, text=" if (!(typeof result === \"boolean\")) $kava_fail(\"kava: type result: boolean failed (bytes-fallback-captured.kava, line 6)\"); return result; }"}
+checked_edits	6	{start=387, end=393, text=""}
+body_wraps	0
+uses	27
+uses	0	{name="t", index=1, line=5, column=7, role=Bound, code=Ordinary}
+uses	1	{name="flip", index=16, line=6, column=10, role=Bound, code=Ordinary}
+uses	2	{name="i", index=18, line=6, column=15, role=Bound, code=Ordinary}
+uses	3	{name="t", index=25, line=7, column=3, role=Read, code=Ordinary}
+uses	4	{name="i", index=27, line=7, column=5, role=Read, code=Ordinary}
+uses	5	{name="t", index=31, line=7, column=11, role=Read, code=Ordinary}
+uses	6	{name="i", index=33, line=7, column=13, role=Read, code=Ordinary}
+uses	7	{name="t", index=37, line=8, column=10, role=Read, code=Ordinary}
+uses	8	{name="i", index=39, line=8, column=12, role=Read, code=Ordinary}
+uses	9	{name="main", index=44, line=10, column=10, role=Bound, code=Ordinary}
+uses	10	{name="console", index=50, line=11, column=3, role=Read, code=Ordinary}
+uses	11	{name="log", index=52, line=11, column=11, role=Field, code=Ordinary}
+uses	12	{name="flip", index=54, line=11, column=15, role=Read, code=Ordinary}
+uses	13	{name="flip", index=59, line=11, column=24, role=Read, code=Ordinary}
+uses	14	{name="t", index=64, line=11, column=33, role=Read, code=Ordinary}
+uses	15	{name="length", index=66, line=11, column=35, role=Field, code=Ordinary}
+uses	16	{name="t", index=68, line=11, column=43, role=Read, code=Ordinary}
+uses	17	{name="t", index=71, line=12, column=3, role=Read, code=Ordinary}
+uses	18	{name="push", index=73, line=12, column=5, role=Field, code=Ordinary}
+uses	19	{name="console", index=78, line=13, column=3, role=Read, code=Ordinary}
+uses	20	{name="log", index=80, line=13, column=11, role=Field, code=Ordinary}
+uses	21	{name="t", index=82, line=13, column=15, role=Read, code=Ordinary}
+uses	22	{name="t", index=87, line=13, column=21, role=Read, code=Ordinary}
+uses	23	{name="length", index=89, line=13, column=23, role=Field, code=Ordinary}
+uses	24	{name="t", index=91, line=13, column=31, role=Read, code=Ordinary}
+uses	25	{name="join", index=93, line=13, column=33, role=Field, code=Ordinary}
+uses	26	{name="main", index=100, line=15, column=1, role=Read, code=Ordinary}
+constants	1
+constants	0	1
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	2
+bodies	0	{first=25, past=42}
+bodies	1	{first=50, past=99}
+loop_bodies	0
+sites	4
+sites	0	{index=52, kind=Called("log")}
+sites	1	{index=73, kind=Called("push")}
+sites	2	{index=80, kind=Called("log")}
+sites	3	{index=93, kind=Called("join")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	2
+functions	0	{name="flip", first=25, past=42}
+functions	1	{name="main", first=50, past=99}
+bodies_typed	2
+bodies_typed	0	{first=25, past=42, typed=true}
+bodies_typed	1	{first=50, past=99, typed=true}
+edge_guards	1
+edge_guards	0	{name="flip", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type i: i64", line=6}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	1
+typed_names	0	{index=1, shape=Items(boolean), text="boolean[]"}
+signatures	2
+signatures	0	{site=15, parameters=[{name="i", shape=Typed(i64, "i64"), rest=false}], result=Typed(boolean, "boolean")}
+signatures	1	{site=43, parameters=[], result=Void}
+typed_parameters	1
+typed_parameters	0	{index=18, shape=i64}
+typed_fields	0
+tree_cuts	0
+expects	0

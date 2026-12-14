@@ -1,0 +1,82 @@
+kava-reader 1
+file	"conditional.kava"
+strip_edits	7
+strip_edits	0	{start=224, end=252, text=""}
+strip_edits	1	{start=273, end=280, text=""}
+strip_edits	2	{start=287, end=292, text=""}
+strip_edits	3	{start=293, end=300, text=""}
+strip_edits	4	{start=372, end=375, text=""}
+strip_edits	5	{start=381, end=390, text=""}
+strip_edits	6	{start=391, end=394, text=""}
+checked_edits	11
+checked_edits	0	{start=224, end=252, text=""}
+checked_edits	1	{start=273, end=280, text=""}
+checked_edits	2	{start=287, end=292, text=""}
+checked_edits	3	{start=293, end=300, text=""}
+checked_edits	4	{start=305, end=311, text="{ const result ="}
+checked_edits	5	{start=351, end=351, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type result: i32[] failed (conditional.kava, line 6)\"); return result; }"}
+checked_edits	6	{start=372, end=375, text=""}
+checked_edits	7	{start=381, end=390, text=""}
+checked_edits	8	{start=391, end=394, text=""}
+checked_edits	9	{start=399, end=405, text="{ const result ="}
+checked_edits	10	{start=432, end=432, text=" if (!(($kava_is_record(result, [\"x\", \"y\"]) && $kava_is_i32(result.x) && $kava_is_i32(result.y)))) $kava_fail(\"kava: type result: P failed (conditional.kava, line 10)\"); return result; }"}
+body_wraps	0
+uses	17
+uses	0	{name="below", index=14, line=6, column=10, role=Bound, code=Ordinary}
+uses	1	{name="cols", index=16, line=6, column=16, role=Bound, code=Ordinary}
+uses	2	{name="focus", index=22, line=6, column=29, role=Bound, code=Ordinary}
+uses	3	{name="focus", index=32, line=7, column=10, role=Read, code=Ordinary}
+uses	4	{name="cols", index=36, line=7, column=23, role=Read, code=Ordinary}
+uses	5	{name="slice", index=38, line=7, column=28, role=Field, code=Ordinary}
+uses	6	{name="focus", index=42, line=7, column=37, role=Read, code=Ordinary}
+uses	7	{name="origin", index=50, line=10, column=10, role=Bound, code=Ordinary}
+uses	8	{name="p", index=52, line=10, column=17, role=Bound, code=Ordinary}
+uses	9	{name="keep", index=56, line=10, column=23, role=Bound, code=Ordinary}
+uses	10	{name="keep", index=64, line=11, column=10, role=Read, code=Ordinary}
+uses	11	{name="p", index=66, line=11, column=17, role=Read, code=Ordinary}
+uses	12	{name="console", index=79, line=14, column=1, role=Read, code=Ordinary}
+uses	13	{name="log", index=81, line=14, column=9, role=Field, code=Ordinary}
+uses	14	{name="below", index=83, line=14, column=13, role=Read, code=Ordinary}
+uses	15	{name="below", index=96, line=14, column=34, role=Read, code=Ordinary}
+uses	16	{name="origin", index=110, line=14, column=56, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	2
+bodies	0	{first=31, past=48}
+bodies	1	{first=63, past=78}
+loop_bodies	0
+sites	2
+sites	0	{index=38, kind=Called("slice")}
+sites	1	{index=81, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	2
+functions	0	{name="below", first=31, past=48}
+functions	1	{name="origin", first=63, past=78}
+bodies_typed	2
+bodies_typed	0	{first=31, past=48, typed=true}
+bodies_typed	1	{first=63, past=78, typed=true}
+edge_guards	2
+edge_guards	0	{name="below", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i32($kava_item_1)))", what="type cols: i32[]", line=6}, {position=1, test="$kava_is_i32($kava_a[1])", what="type focus: i32", line=6}]}
+edge_guards	1	{name="origin", guards=[{position=0, test="($kava_is_record($kava_a[0], [\"x\", \"y\"]) && $kava_is_i32($kava_a[0].x) && $kava_is_i32($kava_a[0].y))", what="type p: P", line=10}, {position=1, test="typeof $kava_a[1] === \"boolean\"", what="type keep: boolean", line=10}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	2
+signatures	0	{site=13, parameters=[{name="cols", shape=Typed(Items(i32), "i32[]"), rest=false}, {name="focus", shape=Typed(i32, "i32"), rest=false}], result=Typed(Items(i32), "i32[]")}
+signatures	1	{site=49, parameters=[{name="p", shape=Typed(Record([("x", i32), ("y", i32)]), "P"), rest=false}, {name="keep", shape=Typed(boolean, "boolean"), rest=false}], result=Typed(Record([("x", i32), ("y", i32)]), "P")}
+typed_parameters	4
+typed_parameters	0	{index=16, shape=Items(i32)}
+typed_parameters	1	{index=22, shape=i32}
+typed_parameters	2	{index=52, shape=Record([("x", i32), ("y", i32)])}
+typed_parameters	3	{index=56, shape=boolean}
+typed_fields	0
+tree_cuts	0
+expects	0

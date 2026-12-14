@@ -1,0 +1,96 @@
+kava-reader 1
+file	"string-search.kava"
+strip_edits	0
+checked_edits	0
+body_wraps	0
+uses	47
+uses	0	{name="t", index=1, line=5, column=7, role=Bound, code=Ordinary}
+uses	1	{name="console", index=5, line=6, column=1, role=Read, code=Ordinary}
+uses	2	{name="log", index=7, line=6, column=9, role=Field, code=Ordinary}
+uses	3	{name="t", index=9, line=6, column=13, role=Read, code=Ordinary}
+uses	4	{name="indexOf", index=11, line=6, column=15, role=Field, code=Ordinary}
+uses	5	{name="t", index=16, line=6, column=29, role=Read, code=Ordinary}
+uses	6	{name="indexOf", index=18, line=6, column=31, role=Field, code=Ordinary}
+uses	7	{name="t", index=23, line=6, column=46, role=Read, code=Ordinary}
+uses	8	{name="indexOf", index=25, line=6, column=48, role=Field, code=Ordinary}
+uses	9	{name="t", index=30, line=6, column=64, role=Read, code=Ordinary}
+uses	10	{name="indexOf", index=32, line=6, column=66, role=Field, code=Ordinary}
+uses	11	{name="t", index=37, line=6, column=83, role=Read, code=Ordinary}
+uses	12	{name="indexOf", index=39, line=6, column=85, role=Field, code=Ordinary}
+uses	13	{name="t", index=44, line=6, column=99, role=Read, code=Ordinary}
+uses	14	{name="indexOf", index=46, line=6, column=101, role=Field, code=Ordinary}
+uses	15	{name="console", index=52, line=7, column=1, role=Read, code=Ordinary}
+uses	16	{name="log", index=54, line=7, column=9, role=Field, code=Ordinary}
+uses	17	{name="indexOfFrom", index=56, line=7, column=13, role=Read, code=Ordinary}
+uses	18	{name="t", index=58, line=7, column=25, role=Read, code=Ordinary}
+uses	19	{name="indexOfFrom", index=65, line=7, column=39, role=Read, code=Ordinary}
+uses	20	{name="t", index=67, line=7, column=51, role=Read, code=Ordinary}
+uses	21	{name="indexOfFrom", index=74, line=7, column=65, role=Read, code=Ordinary}
+uses	22	{name="t", index=76, line=7, column=77, role=Read, code=Ordinary}
+uses	23	{name="t", index=83, line=7, column=89, role=Read, code=Ordinary}
+uses	24	{name="indexOf", index=85, line=7, column=91, role=Field, code=Ordinary}
+uses	25	{name="indexOfFrom", index=90, line=7, column=104, role=Read, code=Ordinary}
+uses	26	{name="t", index=92, line=7, column=116, role=Read, code=Ordinary}
+uses	27	{name="indexOfFrom", index=99, line=7, column=127, role=Read, code=Ordinary}
+uses	28	{name="t", index=101, line=7, column=139, role=Read, code=Ordinary}
+uses	29	{name="console", index=109, line=8, column=1, role=Read, code=Ordinary}
+uses	30	{name="log", index=111, line=8, column=9, role=Field, code=Ordinary}
+uses	31	{name="t", index=113, line=8, column=13, role=Read, code=Ordinary}
+uses	32	{name="includes", index=115, line=8, column=15, role=Field, code=Ordinary}
+uses	33	{name="t", index=120, line=8, column=34, role=Read, code=Ordinary}
+uses	34	{name="includes", index=122, line=8, column=36, role=Field, code=Ordinary}
+uses	35	{name="includes", index=129, line=8, column=55, role=Field, code=Ordinary}
+uses	36	{name="indexOf", index=136, line=8, column=72, role=Field, code=Ordinary}
+uses	37	{name="indexOfFrom", index=141, line=8, column=86, role=Read, code=Ordinary}
+uses	38	{name="indexOfFrom", index=150, line=8, column=114, role=Read, code=Ordinary}
+uses	39	{name="console", index=160, line=9, column=1, role=Read, code=Ordinary}
+uses	40	{name="log", index=162, line=9, column=9, role=Field, code=Ordinary}
+uses	41	{name="includes", index=166, line=9, column=22, role=Field, code=Ordinary}
+uses	42	{name="indexOf", index=173, line=9, column=54, role=Field, code=Ordinary}
+uses	43	{name="indexOfFrom", index=180, line=9, column=72, role=Read, code=Ordinary}
+uses	44	{name="t", index=182, line=9, column=84, role=Read, code=Ordinary}
+uses	45	{name="indexOfFrom", index=191, line=9, column=103, role=Read, code=Ordinary}
+uses	46	{name="t", index=193, line=9, column=115, role=Read, code=Ordinary}
+constants	1
+constants	0	1
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	0
+loop_bodies	0
+sites	17
+sites	0	{index=7, kind=Called("log")}
+sites	1	{index=11, kind=Called("indexOf")}
+sites	2	{index=18, kind=Called("indexOf")}
+sites	3	{index=25, kind=Called("indexOf")}
+sites	4	{index=32, kind=Called("indexOf")}
+sites	5	{index=39, kind=Called("indexOf")}
+sites	6	{index=46, kind=Called("indexOf")}
+sites	7	{index=54, kind=Called("log")}
+sites	8	{index=85, kind=Called("indexOf")}
+sites	9	{index=111, kind=Called("log")}
+sites	10	{index=115, kind=Called("includes")}
+sites	11	{index=122, kind=Called("includes")}
+sites	12	{index=129, kind=Called("includes")}
+sites	13	{index=136, kind=Called("indexOf")}
+sites	14	{index=162, kind=Called("log")}
+sites	15	{index=166, kind=Called("includes")}
+sites	16	{index=173, kind=Called("indexOf")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	0
+bodies_typed	0
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

@@ -1,0 +1,74 @@
+kava-reader 1
+file	"words-rest-parameter.kava"
+strip_edits	4
+strip_edits	0	{start=358, end=365, text=""}
+strip_edits	1	{start=366, end=371, text=""}
+strip_edits	2	{start=444, end=450, text=""}
+strip_edits	3	{start=466, end=473, text=""}
+checked_edits	7
+checked_edits	0	{start=358, end=365, text=""}
+checked_edits	1	{start=366, end=371, text=""}
+checked_edits	2	{start=405, end=411, text="{ const result ="}
+checked_edits	3	{start=426, end=426, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (words-rest-parameter.kava, line 6)\"); return result; }"}
+checked_edits	4	{start=444, end=450, text=""}
+checked_edits	5	{start=466, end=473, text=""}
+checked_edits	6	{start=483, end=483, text=" if (!((Array.isArray(items) && items.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type items: i64[] failed (words-rest-parameter.kava, line 12)\");"}
+body_wraps	0
+uses	17
+uses	0	{name="first", index=1, line=6, column=10, role=Bound, code=Ordinary}
+uses	1	{name="xs", index=4, line=6, column=19, role=Bound, code=Ordinary}
+uses	2	{name="xs", index=13, line=7, column=3, role=Read, code=Ordinary}
+uses	3	{name="push", index=15, line=7, column=6, role=Field, code=Ordinary}
+uses	4	{name="xs", index=20, line=8, column=3, role=Read, code=Ordinary}
+uses	5	{name="push", index=22, line=8, column=6, role=Field, code=Ordinary}
+uses	6	{name="xs", index=29, line=9, column=10, role=Read, code=Ordinary}
+uses	7	{name="xs", index=34, line=9, column=18, role=Read, code=Ordinary}
+uses	8	{name="main", index=41, line=11, column=10, role=Bound, code=Ordinary}
+uses	9	{name="items", index=48, line=12, column=9, role=Bound, code=Ordinary}
+uses	10	{name="console", index=60, line=13, column=3, role=Read, code=Ordinary}
+uses	11	{name="log", index=62, line=13, column=11, role=Field, code=Ordinary}
+uses	12	{name="items", index=64, line=13, column=15, role=Read, code=Ordinary}
+uses	13	{name="items", index=69, line=13, column=25, role=Read, code=Ordinary}
+uses	14	{name="length", index=71, line=13, column=31, role=Field, code=Ordinary}
+uses	15	{name="first", index=73, line=13, column=39, role=Read, code=Ordinary}
+uses	16	{name="main", index=79, line=15, column=1, role=Read, code=Ordinary}
+constants	1
+constants	0	48
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	2
+bodies	0	{first=13, past=39}
+bodies	1	{first=47, past=78}
+loop_bodies	0
+sites	3
+sites	0	{index=15, kind=Called("push")}
+sites	1	{index=22, kind=Called("push")}
+sites	2	{index=62, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	2
+functions	0	{name="first", first=13, past=39}
+functions	1	{name="main", first=47, past=78}
+bodies_typed	2
+bodies_typed	0	{first=13, past=39, typed=true}
+bodies_typed	1	{first=47, past=78, typed=true}
+edge_guards	1
+edge_guards	0	{name="first", guards=[{position=0, test="(Array.isArray($kava_a.slice(0)) && $kava_a.slice(0).every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=6}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	1
+typed_names	0	{index=48, shape=Items(i64), text="i64[]"}
+signatures	2
+signatures	0	{site=0, parameters=[{name="xs", shape=Typed(Items(i64), "i64[]"), rest=true}], result=Typed(i64, "i64")}
+signatures	1	{site=40, parameters=[], result=Void}
+typed_parameters	1
+typed_parameters	0	{index=4, shape=Items(i64)}
+typed_fields	0
+tree_cuts	0
+expects	0

@@ -1,0 +1,69 @@
+kava-reader 1
+file	"trap-take-missing.kava"
+strip_edits	6
+strip_edits	0	{start=146, end=150, text=""}
+strip_edits	1	{start=157, end=180, text=""}
+strip_edits	2	{start=194, end=198, text=""}
+strip_edits	3	{start=203, end=213, text=""}
+strip_edits	4	{start=232, end=236, text=""}
+strip_edits	5	{start=249, end=259, text=""}
+checked_edits	10
+checked_edits	0	{start=146, end=150, text=""}
+checked_edits	1	{start=150, end=155, text="let"}
+checked_edits	2	{start=157, end=180, text=""}
+checked_edits	3	{start=193, end=193, text=" if (!((m instanceof Map && Array.from(m).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && (Array.isArray($kava_value_1) && $kava_value_1.every(($kava_item_2) => typeof $kava_item_2 === \"number\")))))) $kava_fail(\"kava: type m: Map<string, number[]> failed (trap-take-missing.kava, line 3)\");"}
+checked_edits	4	{start=194, end=198, text=""}
+checked_edits	5	{start=203, end=213, text=""}
+checked_edits	6	{start=220, end=220, text=" if (!((Array.isArray(a) && a.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type a: number[] failed (trap-take-missing.kava, line 4)\");"}
+checked_edits	7	{start=232, end=237, text="((v) => (a = $kava_poison(\"kava: a is spent: it was handed over (trap-take-missing.kava, line 5)\"), v))($kava_live(a))"}
+checked_edits	8	{start=249, end=259, text=""}
+checked_edits	9	{start=274, end=274, text=" if (!((Array.isArray(row) && row.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type row: number[] failed (trap-take-missing.kava, line 6)\");"}
+body_wraps	0
+uses	12
+uses	0	{name="m", index=2, line=3, column=11, role=Bound, code=Ordinary}
+uses	1	{name="Map", index=14, line=3, column=42, role=Read, code=Ordinary}
+uses	2	{name="a", index=20, line=4, column=9, role=Bound, code=Ordinary}
+uses	3	{name="m", index=30, line=5, column=1, role=Read, code=Ordinary}
+uses	4	{name="set", index=32, line=5, column=3, role=Field, code=Ordinary}
+uses	5	{name="a", index=37, line=5, column=16, role=Handed, code=Ordinary}
+uses	6	{name="row", index=41, line=6, column=7, role=Bound, code=Ordinary}
+uses	7	{name="m", index=47, line=6, column=23, role=Read, code=Ordinary}
+uses	8	{name="take", index=49, line=6, column=25, role=Field, code=Ordinary}
+uses	9	{name="console", index=54, line=7, column=1, role=Read, code=Ordinary}
+uses	10	{name="log", index=56, line=7, column=9, role=Field, code=Ordinary}
+uses	11	{name="row", index=58, line=7, column=13, role=Read, code=Ordinary}
+constants	1
+constants	0	41
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	0
+loop_bodies	0
+sites	3
+sites	0	{index=32, kind=Called("set")}
+sites	1	{index=49, kind=Called("take")}
+sites	2	{index=56, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	0
+bodies_typed	0
+edge_guards	0
+owned_declared	2
+owned_declared	0	{index=2, fixed=true}
+owned_declared	1	{index=20, fixed=false}
+parameter_holds	0
+argument_holds	1
+argument_holds	0	{index=37, hold=Owned}
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	3
+typed_names	0	{index=2, shape=Keyed(string, Items(number)), text="Map<string, number[]>"}
+typed_names	1	{index=20, shape=Items(number), text="number[]"}
+typed_names	2	{index=41, shape=Items(number), text="number[]"}
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

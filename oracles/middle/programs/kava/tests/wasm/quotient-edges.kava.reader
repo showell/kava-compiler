@@ -1,0 +1,92 @@
+kava-reader 1
+file	"quotient-edges.kava"
+strip_edits	6
+strip_edits	0	{start=433, end=438, text=""}
+strip_edits	1	{start=441, end=446, text=""}
+strip_edits	2	{start=447, end=452, text=""}
+strip_edits	3	{start=500, end=505, text=""}
+strip_edits	4	{start=508, end=513, text=""}
+strip_edits	5	{start=514, end=519, text=""}
+checked_edits	10
+checked_edits	0	{start=433, end=438, text=""}
+checked_edits	1	{start=441, end=446, text=""}
+checked_edits	2	{start=447, end=452, text=""}
+checked_edits	3	{start=457, end=463, text="{ const result ="}
+checked_edits	4	{start=479, end=479, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (quotient-edges.kava, line 7)\"); return result; }"}
+checked_edits	5	{start=500, end=505, text=""}
+checked_edits	6	{start=508, end=513, text=""}
+checked_edits	7	{start=514, end=519, text=""}
+checked_edits	8	{start=524, end=530, text="{ const result ="}
+checked_edits	9	{start=546, end=546, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (quotient-edges.kava, line 10)\"); return result; }"}
+body_wraps	0
+uses	28
+uses	0	{name="truncated", index=1, line=7, column=10, role=Bound, code=Ordinary}
+uses	1	{name="a", index=3, line=7, column=20, role=Bound, code=Ordinary}
+uses	2	{name="b", index=7, line=7, column=28, role=Bound, code=Ordinary}
+uses	3	{name="divTrunc", index=15, line=8, column=10, role=Read, code=Ordinary}
+uses	4	{name="a", index=17, line=8, column=19, role=Read, code=Ordinary}
+uses	5	{name="b", index=19, line=8, column=22, role=Read, code=Ordinary}
+uses	6	{name="floored", index=24, line=10, column=10, role=Bound, code=Ordinary}
+uses	7	{name="a", index=26, line=10, column=18, role=Bound, code=Ordinary}
+uses	8	{name="b", index=30, line=10, column=26, role=Bound, code=Ordinary}
+uses	9	{name="divFloor", index=38, line=11, column=10, role=Read, code=Ordinary}
+uses	10	{name="a", index=40, line=11, column=19, role=Read, code=Ordinary}
+uses	11	{name="b", index=42, line=11, column=22, role=Read, code=Ordinary}
+uses	12	{name="console", index=46, line=13, column=1, role=Read, code=Ordinary}
+uses	13	{name="log", index=48, line=13, column=9, role=Field, code=Ordinary}
+uses	14	{name="truncated", index=50, line=13, column=13, role=Read, code=Ordinary}
+uses	15	{name="truncated", index=58, line=13, column=46, role=Read, code=Ordinary}
+uses	16	{name="truncated", index=67, line=13, column=80, role=Read, code=Ordinary}
+uses	17	{name="console", index=76, line=14, column=1, role=Read, code=Ordinary}
+uses	18	{name="log", index=78, line=14, column=9, role=Field, code=Ordinary}
+uses	19	{name="floored", index=80, line=14, column=13, role=Read, code=Ordinary}
+uses	20	{name="floored", index=88, line=14, column=44, role=Read, code=Ordinary}
+uses	21	{name="floored", index=96, line=14, column=75, role=Read, code=Ordinary}
+uses	22	{name="console", index=106, line=15, column=1, role=Read, code=Ordinary}
+uses	23	{name="log", index=108, line=15, column=9, role=Field, code=Ordinary}
+uses	24	{name="floored", index=110, line=15, column=13, role=Read, code=Ordinary}
+uses	25	{name="floored", index=118, line=15, column=29, role=Read, code=Ordinary}
+uses	26	{name="floored", index=126, line=15, column=45, role=Read, code=Ordinary}
+uses	27	{name="truncated", index=133, line=15, column=90, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	2
+bodies	0	{first=14, past=22}
+bodies	1	{first=37, past=45}
+loop_bodies	0
+sites	3
+sites	0	{index=48, kind=Called("log")}
+sites	1	{index=78, kind=Called("log")}
+sites	2	{index=108, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	2
+functions	0	{name="truncated", first=14, past=22}
+functions	1	{name="floored", first=37, past=45}
+bodies_typed	2
+bodies_typed	0	{first=14, past=22, typed=true}
+bodies_typed	1	{first=37, past=45, typed=true}
+edge_guards	2
+edge_guards	0	{name="truncated", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type a: i64", line=7}, {position=1, test="$kava_is_i64($kava_a[1])", what="type b: i64", line=7}]}
+edge_guards	1	{name="floored", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type a: i64", line=10}, {position=1, test="$kava_is_i64($kava_a[1])", what="type b: i64", line=10}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	2
+signatures	0	{site=0, parameters=[{name="a", shape=Typed(i64, "i64"), rest=false}, {name="b", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
+signatures	1	{site=23, parameters=[{name="a", shape=Typed(i64, "i64"), rest=false}, {name="b", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
+typed_parameters	4
+typed_parameters	0	{index=3, shape=i64}
+typed_parameters	1	{index=7, shape=i64}
+typed_parameters	2	{index=26, shape=i64}
+typed_parameters	3	{index=30, shape=i64}
+typed_fields	0
+tree_cuts	0
+expects	0

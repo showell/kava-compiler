@@ -1,0 +1,68 @@
+kava-reader 1
+file	"holes-h08_own_untyped_param.kava"
+strip_edits	5
+strip_edits	0	{start=162, end=166, text=""}
+strip_edits	1	{start=201, end=206, text=""}
+strip_edits	2	{start=211, end=215, text=""}
+strip_edits	3	{start=223, end=230, text=""}
+strip_edits	4	{start=241, end=245, text=""}
+checked_edits	9
+checked_edits	0	{start=162, end=166, text=""}
+checked_edits	1	{start=201, end=206, text=""}
+checked_edits	2	{start=211, end=215, text=""}
+checked_edits	3	{start=215, end=220, text="let"}
+checked_edits	4	{start=223, end=230, text=""}
+checked_edits	5	{start=236, end=236, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type xs: i64[] failed (holes-h08_own_untyped_param.kava, line 6)\");"}
+checked_edits	6	{start=241, end=247, text="((v) => (xs = $kava_poison(\"kava: xs is spent: it was handed over (holes-h08_own_untyped_param.kava, line 7)\"), v))($kava_live(xs))"}
+checked_edits	7	{start=252, end=258, text="{ const result ="}
+checked_edits	8	{start=261, end=261, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-h08_own_untyped_param.kava, line 5)\"); return result; }"}
+body_wraps	0
+uses	11
+uses	0	{name="f", index=1, line=2, column=10, role=Bound, code=Ordinary}
+uses	1	{name="a", index=4, line=2, column=16, role=Bound, code=Ordinary}
+uses	2	{name="a", index=7, line=3, column=3, role=Read, code=Ordinary}
+uses	3	{name="length", index=9, line=3, column=5, role=FieldWritten, code=Ordinary}
+uses	4	{name="g", index=15, line=5, column=10, role=Bound, code=Ordinary}
+uses	5	{name="xs", index=23, line=6, column=13, role=Bound, code=Ordinary}
+uses	6	{name="f", index=32, line=7, column=3, role=Read, code=Ordinary}
+uses	7	{name="xs", index=35, line=7, column=9, role=Handed, code=Ordinary}
+uses	8	{name="console", index=42, line=10, column=1, role=Read, code=Ordinary}
+uses	9	{name="log", index=44, line=10, column=9, role=Field, code=Ordinary}
+uses	10	{name="g", index=46, line=10, column=13, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	2
+bodies	0	{first=7, past=13}
+bodies	1	{first=21, past=41}
+loop_bodies	0
+sites	1
+sites	0	{index=44, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	2
+functions	0	{name="f", first=7, past=13}
+functions	1	{name="g", first=21, past=41}
+bodies_typed	2
+bodies_typed	0	{first=7, past=13, typed=false}
+bodies_typed	1	{first=21, past=41, typed=true}
+edge_guards	0
+owned_declared	1
+owned_declared	0	{index=23, fixed=true}
+parameter_holds	1
+parameter_holds	0	{site=0, holds=[{name="a", hold=Owned}]}
+argument_holds	1
+argument_holds	0	{index=35, hold=Owned}
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	1
+typed_names	0	{index=23, shape=Items(i64), text="i64[]"}
+signatures	1
+signatures	0	{site=14, parameters=[], result=Typed(i64, "i64")}
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

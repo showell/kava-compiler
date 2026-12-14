@@ -1,0 +1,93 @@
+kava-reader 1
+file	"result-to-parameter.kava"
+strip_edits	0
+checked_edits	0
+body_wraps	0
+uses	44
+uses	0	{name="step", index=1, line=6, column=10, role=Bound, code=Ordinary}
+uses	1	{name="run", index=3, line=6, column=15, role=Bound, code=Ordinary}
+uses	2	{name="op", index=5, line=6, column=20, role=Bound, code=Ordinary}
+uses	3	{name="run", index=10, line=7, column=7, role=Read, code=Ordinary}
+uses	4	{name="run", index=15, line=7, column=23, role=Read, code=Ordinary}
+uses	5	{name="op", index=19, line=8, column=7, role=Read, code=Ordinary}
+uses	6	{name="run", index=23, line=8, column=19, role=Read, code=Ordinary}
+uses	7	{name="op", index=32, line=9, column=7, role=Read, code=Ordinary}
+uses	8	{name="run", index=37, line=9, column=24, role=Read, code=Ordinary}
+uses	9	{name="run", index=42, line=10, column=10, role=Read, code=Ordinary}
+uses	10	{name="walk", index=48, line=13, column=10, role=Bound, code=Ordinary}
+uses	11	{name="start", index=50, line=13, column=15, role=Bound, code=Ordinary}
+uses	12	{name="ops", index=52, line=13, column=22, role=Bound, code=Ordinary}
+uses	13	{name="run", index=56, line=14, column=7, role=Bound, code=Ordinary}
+uses	14	{name="start", index=58, line=14, column=13, role=Read, code=Ordinary}
+uses	15	{name="op", index=63, line=15, column=14, role=Bound, code=Ordinary}
+uses	16	{name="ops", index=65, line=15, column=20, role=Read, code=Ordinary}
+uses	17	{name="run", index=67, line=15, column=25, role=Assigned, code=Ordinary}
+uses	18	{name="step", index=69, line=15, column=31, role=Read, code=Ordinary}
+uses	19	{name="run", index=71, line=15, column=36, role=Read, code=Ordinary}
+uses	20	{name="op", index=73, line=15, column=41, role=Read, code=Ordinary}
+uses	21	{name="run", index=77, line=16, column=10, role=Read, code=Ordinary}
+uses	22	{name="shout", index=81, line=19, column=10, role=Bound, code=Ordinary}
+uses	23	{name="text", index=83, line=19, column=16, role=Bound, code=Ordinary}
+uses	24	{name="text", index=87, line=20, column=10, role=Read, code=Ordinary}
+uses	25	{name="never", index=93, line=23, column=10, role=Bound, code=Ordinary}
+uses	26	{name="text", index=95, line=23, column=16, role=Bound, code=Ordinary}
+uses	27	{name="text", index=99, line=24, column=10, role=Read, code=Ordinary}
+uses	28	{name="length", index=101, line=24, column=15, role=Field, code=Ordinary}
+uses	29	{name="total", index=105, line=27, column=5, role=Bound, code=Ordinary}
+uses	30	{name="start", index=112, line=28, column=10, role=Bound, code=Ordinary}
+uses	31	{name="start", index=116, line=28, column=21, role=Read, code=Ordinary}
+uses	32	{name="start", index=120, line=28, column=32, role=Updated, code=Ordinary}
+uses	33	{name="total", index=124, line=29, column=3, role=Assigned, code=Ordinary}
+uses	34	{name="total", index=126, line=29, column=11, role=Read, code=Ordinary}
+uses	35	{name="walk", index=130, line=29, column=23, role=Read, code=Ordinary}
+uses	36	{name="start", index=132, line=29, column=28, role=Read, code=Ordinary}
+uses	37	{name="walk", index=145, line=29, column=51, role=Read, code=Ordinary}
+uses	38	{name="start", index=147, line=29, column=56, role=Read, code=Ordinary}
+uses	39	{name="console", index=161, line=31, column=1, role=Read, code=Ordinary}
+uses	40	{name="log", index=163, line=31, column=9, role=Field, code=Ordinary}
+uses	41	{name="total", index=165, line=31, column=13, role=Read, code=Ordinary}
+uses	42	{name="shout", index=167, line=31, column=20, role=Read, code=Ordinary}
+uses	43	{name="never", index=173, line=31, column=45, role=Read, code=Ordinary}
+constants	1
+constants	0	63
+ghost_names	0
+ghost_fields	0
+loops	2
+loops	0	{first=60, past=76}
+loops	1	{first=109, past=161}
+bodies	4
+bodies	0	{first=8, past=46}
+bodies	1	{first=55, past=79}
+bodies	2	{first=86, past=91}
+bodies	3	{first=98, past=103}
+loop_bodies	2
+loop_bodies	0	{line=15, first=67, past=76}
+loop_bodies	1	{line=28, first=123, past=161}
+sites	1
+sites	0	{index=163, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	4
+functions	0	{name="step", first=8, past=46}
+functions	1	{name="walk", first=55, past=79}
+functions	2	{name="shout", first=86, past=91}
+functions	3	{name="never", first=98, past=103}
+bodies_typed	4
+bodies_typed	0	{first=8, past=46, typed=false}
+bodies_typed	1	{first=55, past=79, typed=false}
+bodies_typed	2	{first=86, past=91, typed=false}
+bodies_typed	3	{first=98, past=103, typed=false}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

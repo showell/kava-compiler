@@ -1,0 +1,58 @@
+kava-reader 1
+file	"contract-requires-too-few.kava"
+strip_edits	4
+strip_edits	0	{start=110, end=115, text=""}
+strip_edits	1	{start=118, end=123, text=""}
+strip_edits	2	{start=124, end=129, text=""}
+strip_edits	3	{start=129, end=145, text=""}
+checked_edits	6
+checked_edits	0	{start=110, end=115, text=""}
+checked_edits	1	{start=118, end=123, text=""}
+checked_edits	2	{start=124, end=129, text=""}
+checked_edits	3	{start=129, end=145, text=""}
+checked_edits	4	{start=150, end=156, text="{ const result ="}
+checked_edits	5	{start=163, end=163, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-requires-too-few.kava, line 2)\"); return result; }"}
+body_wraps	0
+uses	8
+uses	0	{name="q", index=1, line=2, column=10, role=Bound, code=Ordinary}
+uses	1	{name="x", index=3, line=2, column=12, role=Bound, code=Ordinary}
+uses	2	{name="y", index=7, line=2, column=20, role=Bound, code=Ordinary}
+uses	3	{name="x", index=16, line=2, column=47, role=Read, code=Clausal}
+uses	4	{name="x", index=19, line=3, column=10, role=Read, code=Ordinary}
+uses	5	{name="console", index=24, line=5, column=1, role=Read, code=Ordinary}
+uses	6	{name="log", index=26, line=5, column=9, role=Field, code=Ordinary}
+uses	7	{name="q", index=28, line=5, column=13, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=18, past=23}
+loop_bodies	0
+sites	1
+sites	0	{index=26, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="q", first=18, past=23}
+bodies_typed	1
+bodies_typed	0	{first=18, past=23, typed=true}
+edge_guards	1
+edge_guards	0	{name="q", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type x: i64", line=2}, {position=1, test="$kava_is_i64($kava_a[1])", what="type y: i64", line=2}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	1
+contracted_functions	0	{site=0, name="q", parameters=[{name="x", shape=Typed(i64, "i64")}, {name="y", shape=Typed(i64, "i64")}], clauses=[{word=Requires, text="0 <= x", at=13}]}
+typed_names	0
+signatures	1
+signatures	0	{site=0, parameters=[{name="x", shape=Typed(i64, "i64"), rest=false}, {name="y", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
+typed_parameters	2
+typed_parameters	0	{index=3, shape=i64}
+typed_parameters	1	{index=7, shape=i64}
+typed_fields	0
+tree_cuts	0
+expects	0

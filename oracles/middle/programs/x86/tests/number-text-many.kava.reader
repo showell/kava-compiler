@@ -1,0 +1,68 @@
+kava-reader 1
+file	"number-text-many.kava"
+strip_edits	0
+checked_edits	0
+body_wraps	0
+uses	29
+uses	0	{name="scales", index=1, line=5, column=7, role=Bound, code=Ordinary}
+uses	1	{name="seed", index=46, line=6, column=5, role=Bound, code=Ordinary}
+uses	2	{name="round", index=53, line=7, column=10, role=Bound, code=Ordinary}
+uses	3	{name="round", index=57, line=7, column=21, role=Read, code=Ordinary}
+uses	4	{name="round", index=61, line=7, column=33, role=Updated, code=Ordinary}
+uses	5	{name="i", index=68, line=8, column=12, role=Bound, code=Ordinary}
+uses	6	{name="i", index=72, line=8, column=19, role=Read, code=Ordinary}
+uses	7	{name="scales", index=74, line=8, column=23, role=Read, code=Ordinary}
+uses	8	{name="length", index=76, line=8, column=30, role=Field, code=Ordinary}
+uses	9	{name="i", index=78, line=8, column=38, role=Updated, code=Ordinary}
+uses	10	{name="seed", index=82, line=9, column=5, role=Assigned, code=Ordinary}
+uses	11	{name="seed", index=85, line=9, column=13, role=Read, code=Ordinary}
+uses	12	{name="a", index=93, line=10, column=11, role=Bound, code=Ordinary}
+uses	13	{name="seed", index=96, line=10, column=16, role=Read, code=Ordinary}
+uses	14	{name="scales", index=101, line=10, column=31, role=Read, code=Ordinary}
+uses	15	{name="i", index=103, line=10, column=38, role=Read, code=Ordinary}
+uses	16	{name="seed", index=106, line=11, column=5, role=Assigned, code=Ordinary}
+uses	17	{name="seed", index=109, line=11, column=13, role=Read, code=Ordinary}
+uses	18	{name="b", index=117, line=12, column=11, role=Bound, code=Ordinary}
+uses	19	{name="seed", index=120, line=12, column=16, role=Read, code=Ordinary}
+uses	20	{name="scales", index=127, line=12, column=41, role=Read, code=Ordinary}
+uses	21	{name="i", index=129, line=12, column=48, role=Read, code=Ordinary}
+uses	22	{name="console", index=132, line=13, column=5, role=Read, code=Ordinary}
+uses	23	{name="log", index=134, line=13, column=13, role=Field, code=Ordinary}
+uses	24	{name="a", index=136, line=13, column=17, role=Read, code=Ordinary}
+uses	25	{name="b", index=138, line=13, column=20, role=Read, code=Ordinary}
+uses	26	{name="a", index=141, line=13, column=24, role=Read, code=Ordinary}
+uses	27	{name="a", index=145, line=13, column=31, role=Read, code=Ordinary}
+uses	28	{name="b", index=155, line=13, column=63, role=Read, code=Ordinary}
+constants	3
+constants	0	1
+constants	1	93
+constants	2	117
+ghost_names	0
+ghost_fields	0
+loops	2
+loops	0	{first=65, past=161}
+loops	1	{first=50, past=162}
+bodies	0
+loop_bodies	2
+loop_bodies	0	{line=8, first=81, past=161}
+loop_bodies	1	{line=7, first=64, past=162}
+sites	1
+sites	0	{index=134, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	0
+bodies_typed	0
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

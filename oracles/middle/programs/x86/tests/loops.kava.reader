@@ -1,0 +1,107 @@
+kava-reader 1
+file	"loops.kava"
+strip_edits	0
+checked_edits	0
+body_wraps	0
+uses	52
+uses	0	{name="twice", index=1, line=1, column=7, role=Bound, code=Ordinary}
+uses	1	{name="x", index=4, line=1, column=16, role=Bound, code=Ordinary}
+uses	2	{name="x", index=7, line=1, column=22, role=Read, code=Ordinary}
+uses	3	{name="first_over", index=12, line=2, column=10, role=Bound, code=Ordinary}
+uses	4	{name="limit", index=14, line=2, column=21, role=Bound, code=Ordinary}
+uses	5	{name="n", index=18, line=3, column=7, role=Bound, code=Ordinary}
+uses	6	{name="n", index=27, line=5, column=5, role=Assigned, code=Ordinary}
+uses	7	{name="twice", index=29, line=5, column=9, role=Read, code=Ordinary}
+uses	8	{name="n", index=31, line=5, column=15, role=Read, code=Ordinary}
+uses	9	{name="n", index=36, line=6, column=9, role=Read, code=Ordinary}
+uses	10	{name="limit", index=38, line=6, column=13, role=Read, code=Ordinary}
+uses	11	{name="n", index=46, line=10, column=10, role=Read, code=Ordinary}
+uses	12	{name="collatz_steps", index=50, line=12, column=10, role=Bound, code=Ordinary}
+uses	13	{name="start", index=52, line=12, column=24, role=Bound, code=Ordinary}
+uses	14	{name="n", index=56, line=13, column=7, role=Bound, code=Ordinary}
+uses	15	{name="start", index=58, line=13, column=11, role=Read, code=Ordinary}
+uses	16	{name="steps", index=61, line=14, column=7, role=Bound, code=Ordinary}
+uses	17	{name="n", index=67, line=15, column=10, role=Read, code=Ordinary}
+uses	18	{name="half", index=73, line=16, column=11, role=Bound, code=Ordinary}
+uses	19	{name="n", index=75, line=16, column=18, role=Read, code=Ordinary}
+uses	20	{name="half", index=81, line=17, column=9, role=Read, code=Ordinary}
+uses	21	{name="Math_floor", index=83, line=17, column=18, role=Read, code=Ordinary}
+uses	22	{name="half", index=85, line=17, column=29, role=Read, code=Ordinary}
+uses	23	{name="n", index=89, line=18, column=7, role=Assigned, code=Ordinary}
+uses	24	{name="half", index=91, line=18, column=11, role=Read, code=Ordinary}
+uses	25	{name="n", index=96, line=20, column=7, role=Assigned, code=Ordinary}
+uses	26	{name="n", index=100, line=20, column=15, role=Read, code=Ordinary}
+uses	27	{name="steps", index=105, line=22, column=5, role=Updated, code=Ordinary}
+uses	28	{name="steps", index=110, line=24, column=10, role=Read, code=Ordinary}
+uses	29	{name="Math_floor", index=114, line=26, column=10, role=Bound, code=Ordinary}
+uses	30	{name="x", index=116, line=26, column=21, role=Bound, code=Ordinary}
+uses	31	{name="whole", index=120, line=27, column=7, role=Bound, code=Ordinary}
+uses	32	{name="x", index=126, line=28, column=7, role=Read, code=Ordinary}
+uses	33	{name="whole", index=133, line=29, column=12, role=Read, code=Ordinary}
+uses	34	{name="x", index=137, line=29, column=25, role=Read, code=Ordinary}
+uses	35	{name="whole", index=140, line=30, column=7, role=Updated, code=Ordinary}
+uses	36	{name="whole", index=147, line=33, column=10, role=Read, code=Ordinary}
+uses	37	{name="console", index=150, line=35, column=1, role=Read, code=Ordinary}
+uses	38	{name="log", index=152, line=35, column=9, role=Field, code=Ordinary}
+uses	39	{name="first_over", index=154, line=35, column=13, role=Read, code=Ordinary}
+uses	40	{name="twice", index=159, line=35, column=31, role=Read, code=Ordinary}
+uses	41	{name="collatz_steps", index=164, line=35, column=42, role=Read, code=Ordinary}
+uses	42	{name="i", index=173, line=36, column=10, role=Bound, code=Ordinary}
+uses	43	{name="i", index=177, line=36, column=17, role=Read, code=Ordinary}
+uses	44	{name="i", index=181, line=36, column=24, role=Updated, code=Ordinary}
+uses	45	{name="console", index=185, line=37, column=3, role=Read, code=Ordinary}
+uses	46	{name="log", index=187, line=37, column=11, role=Field, code=Ordinary}
+uses	47	{name="i", index=189, line=37, column=15, role=Read, code=Ordinary}
+uses	48	{name="i", index=191, line=37, column=18, role=Read, code=Ordinary}
+uses	49	{name="i", index=193, line=37, column=22, role=Read, code=Ordinary}
+uses	50	{name="i", index=195, line=37, column=25, role=Read, code=Ordinary}
+uses	51	{name="i", index=199, line=37, column=36, role=Read, code=Ordinary}
+constants	2
+constants	0	1
+constants	1	73
+ghost_names	0
+ghost_fields	0
+loops	4
+loops	0	{first=22, past=45}
+loops	1	{first=65, past=109}
+loops	2	{first=131, past=145}
+loops	3	{first=170, past=205}
+bodies	4
+bodies	0	{first=7, past=10}
+bodies	1	{first=17, past=48}
+bodies	2	{first=55, past=112}
+bodies	3	{first=119, past=149}
+loop_bodies	4
+loop_bodies	0	{line=4, first=26, past=45}
+loop_bodies	1	{line=15, first=71, past=109}
+loop_bodies	2	{line=29, first=139, past=145}
+loop_bodies	3	{line=36, first=184, past=205}
+sites	3
+sites	0	{index=140, kind=Grown("whole")}
+sites	1	{index=152, kind=Called("log")}
+sites	2	{index=187, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	3
+functions	0	{name="first_over", first=17, past=48}
+functions	1	{name="collatz_steps", first=55, past=112}
+functions	2	{name="Math_floor", first=119, past=149}
+bodies_typed	4
+bodies_typed	0	{first=7, past=10, typed=false}
+bodies_typed	1	{first=17, past=48, typed=false}
+bodies_typed	2	{first=55, past=112, typed=false}
+bodies_typed	3	{first=119, past=149, typed=false}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

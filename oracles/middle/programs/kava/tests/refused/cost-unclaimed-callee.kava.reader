@@ -1,0 +1,110 @@
+kava-reader 1
+file	"cost-unclaimed-callee.kava"
+strip_edits	9
+strip_edits	0	{start=250, end=257, text=""}
+strip_edits	1	{start=260, end=265, text=""}
+strip_edits	2	{start=266, end=275, text=""}
+strip_edits	3	{start=336, end=343, text=""}
+strip_edits	4	{start=344, end=349, text=""}
+strip_edits	5	{start=349, end=372, text=""}
+strip_edits	6	{start=386, end=391, text=""}
+strip_edits	7	{start=409, end=414, text=""}
+strip_edits	8	{start=502, end=576, text=""}
+checked_edits	15
+checked_edits	0	{start=250, end=257, text=""}
+checked_edits	1	{start=260, end=265, text=""}
+checked_edits	2	{start=266, end=275, text=""}
+checked_edits	3	{start=280, end=286, text="{ const result ="}
+checked_edits	4	{start=309, end=309, text=" if (!(typeof result === \"boolean\")) $kava_fail(\"kava: type result: boolean failed (cost-unclaimed-callee.kava, line 2)\"); return result; }"}
+checked_edits	5	{start=336, end=343, text=""}
+checked_edits	6	{start=344, end=349, text=""}
+checked_edits	7	{start=350, end=350, text="/* "}
+checked_edits	8	{start=372, end=372, text=" */"}
+checked_edits	9	{start=386, end=391, text=""}
+checked_edits	10	{start=396, end=396, text=" if (!($kava_is_i64(count))) $kava_fail(\"kava: type count: i64 failed (cost-unclaimed-callee.kava, line 7)\");"}
+checked_edits	11	{start=409, end=414, text=""}
+checked_edits	12	{start=485, end=491, text="{ const result ="}
+checked_edits	13	{start=498, end=498, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-unclaimed-callee.kava, line 6)\"); return result; }"}
+checked_edits	14	{start=502, end=518, text="function $kava_size_uniqueCount"}
+body_wraps	0
+uses	30
+uses	0	{name="seenBefore", index=1, line=2, column=10, role=Bound, code=Ordinary}
+uses	1	{name="xs", index=3, line=2, column=21, role=Bound, code=Ordinary}
+uses	2	{name="i", index=9, line=2, column=32, role=Bound, code=Ordinary}
+uses	3	{name="xs", index=17, line=3, column=10, role=Read, code=Ordinary}
+uses	4	{name="indexOf", index=19, line=3, column=13, role=Field, code=Ordinary}
+uses	5	{name="xs", index=21, line=3, column=21, role=Read, code=Ordinary}
+uses	6	{name="i", index=23, line=3, column=24, role=Read, code=Ordinary}
+uses	7	{name="i", index=27, line=3, column=30, role=Read, code=Ordinary}
+uses	8	{name="uniqueCount", index=31, line=6, column=10, role=Bound, code=Ordinary}
+uses	9	{name="xs", index=33, line=6, column=22, role=Bound, code=Ordinary}
+uses	10	{name="xs", index=44, line=6, column=50, role=Read, code=Clausal}
+uses	11	{name="length", index=46, line=6, column=53, role=Field, code=Clausal}
+uses	12	{name="count", index=50, line=7, column=7, role=Bound, code=Ordinary}
+uses	13	{name="i", index=59, line=8, column=12, role=Bound, code=Ordinary}
+uses	14	{name="i", index=65, line=8, column=24, role=Read, code=Ordinary}
+uses	15	{name="xs", index=67, line=8, column=28, role=Read, code=Ordinary}
+uses	16	{name="length", index=69, line=8, column=31, role=Field, code=Ordinary}
+uses	17	{name="i", index=71, line=8, column=39, role=Updated, code=Ordinary}
+uses	18	{name="seenBefore", index=78, line=9, column=10, role=Read, code=Ordinary}
+uses	19	{name="xs", index=80, line=9, column=21, role=Read, code=Ordinary}
+uses	20	{name="i", index=82, line=9, column=25, role=Read, code=Ordinary}
+uses	21	{name="count", index=85, line=9, column=29, role=Updated, code=Ordinary}
+uses	22	{name="count", index=90, line=11, column=10, role=Read, code=Ordinary}
+uses	23	{name="n", index=96, line=14, column=18, role=Bound, code=Ordinary}
+uses	24	{name="Array", index=101, line=15, column=11, role=Read, code=Ordinary}
+uses	25	{name="from", index=103, line=15, column=17, role=Field, code=Ordinary}
+uses	26	{name="n", index=108, line=15, column=32, role=Read, code=Ordinary}
+uses	27	{name="_", index=112, line=15, column=38, role=Bound, code=Ordinary}
+uses	28	{name="i", index=114, line=15, column=41, role=Bound, code=Ordinary}
+uses	29	{name="i", index=117, line=15, column=47, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=56, past=89}
+bodies	4
+bodies	0	{first=16, past=29}
+bodies	1	{first=49, past=92}
+bodies	2	{first=117, past=118}
+bodies	3	{first=99, past=121}
+loop_bodies	1
+loop_bodies	0	{line=8, first=74, past=89}
+sites	2
+sites	0	{index=19, kind=Called("indexOf")}
+sites	1	{index=103, kind=Called("from")}
+cost_claims	1
+cost_claims	0	{name="uniqueCount", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=41, line=6, column=38}, body=Framed({open=374, close=499}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=6, index=33}], result_said=true, bound_to=""}
+loop_claims	0
+sizes	1
+sizes	0	"uniqueCount"
+functions	2
+functions	0	{name="seenBefore", first=16, past=29}
+functions	1	{name="uniqueCount", first=49, past=92}
+bodies_typed	4
+bodies_typed	0	{first=16, past=29, typed=true}
+bodies_typed	1	{first=49, past=92, typed=true}
+bodies_typed	2	{first=117, past=118, typed=false}
+bodies_typed	3	{first=99, past=121, typed=false}
+edge_guards	2
+edge_guards	0	{name="seenBefore", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=2}, {position=1, test="$kava_is_i64($kava_a[1])", what="type i: i64", line=2}]}
+edge_guards	1	{name="uniqueCount", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=6}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	2
+typed_names	0	{index=50, shape=i64, text="i64"}
+typed_names	1	{index=59, shape=i64, text="i64"}
+signatures	2
+signatures	0	{site=0, parameters=[{name="xs", shape=Typed(Items(i64), "i64[]"), rest=false}, {name="i", shape=Typed(i64, "i64"), rest=false}], result=Typed(boolean, "boolean")}
+signatures	1	{site=30, parameters=[{name="xs", shape=Typed(Items(i64), "i64[]"), rest=false}], result=Typed(i64, "i64")}
+typed_parameters	3
+typed_parameters	0	{index=3, shape=Items(i64)}
+typed_parameters	1	{index=9, shape=i64}
+typed_parameters	2	{index=33, shape=Items(i64)}
+typed_fields	0
+tree_cuts	0
+expects	0

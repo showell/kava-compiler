@@ -1,0 +1,69 @@
+kava-reader 1
+file	"loop-head-array-mixed.kava"
+strip_edits	4
+strip_edits	0	{start=458, end=463, text=""}
+strip_edits	1	{start=466, end=471, text=""}
+strip_edits	2	{start=472, end=477, text=""}
+strip_edits	3	{start=487, end=492, text=""}
+checked_edits	7
+checked_edits	0	{start=458, end=463, text=""}
+checked_edits	1	{start=466, end=471, text=""}
+checked_edits	2	{start=472, end=477, text=""}
+checked_edits	3	{start=487, end=492, text=""}
+checked_edits	4	{start=497, end=497, text=" if (!($kava_is_i64(t))) $kava_fail(\"kava: type t: i64 failed (loop-head-array-mixed.kava, line 6)\");"}
+checked_edits	5	{start=537, end=543, text="{ const result ="}
+checked_edits	6	{start=546, end=546, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (loop-head-array-mixed.kava, line 5)\"); return result; }"}
+body_wraps	0
+uses	14
+uses	0	{name="total", index=1, line=5, column=10, role=Bound, code=Ordinary}
+uses	1	{name="a", index=3, line=5, column=16, role=Bound, code=Ordinary}
+uses	2	{name="b", index=7, line=5, column=24, role=Bound, code=Ordinary}
+uses	3	{name="t", index=15, line=6, column=7, role=Bound, code=Ordinary}
+uses	4	{name="k", index=24, line=7, column=14, role=Bound, code=Ordinary}
+uses	5	{name="a", index=27, line=7, column=20, role=Read, code=Ordinary}
+uses	6	{name="b", index=29, line=7, column=23, role=Read, code=Ordinary}
+uses	7	{name="t", index=32, line=7, column=27, role=Assigned, code=Ordinary}
+uses	8	{name="t", index=34, line=7, column=31, role=Read, code=Ordinary}
+uses	9	{name="k", index=36, line=7, column=35, role=Read, code=Ordinary}
+uses	10	{name="t", index=39, line=8, column=10, role=Read, code=Ordinary}
+uses	11	{name="console", index=42, line=10, column=1, role=Read, code=Ordinary}
+uses	12	{name="log", index=44, line=10, column=9, role=Field, code=Ordinary}
+uses	13	{name="total", index=46, line=10, column=13, role=Read, code=Ordinary}
+constants	1
+constants	0	24
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=21, past=38}
+bodies	1
+bodies	0	{first=14, past=41}
+loop_bodies	1
+loop_bodies	0	{line=7, first=32, past=38}
+sites	2
+sites	0	{index=34, kind=GrownBy("t")}
+sites	1	{index=44, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="total", first=14, past=41}
+bodies_typed	1
+bodies_typed	0	{first=14, past=41, typed=true}
+edge_guards	1
+edge_guards	0	{name="total", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type a: i32", line=5}, {position=1, test="$kava_is_i64($kava_a[1])", what="type b: i64", line=5}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	1
+typed_names	0	{index=15, shape=i64, text="i64"}
+signatures	1
+signatures	0	{site=0, parameters=[{name="a", shape=Typed(i32, "i32"), rest=false}, {name="b", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
+typed_parameters	2
+typed_parameters	0	{index=3, shape=i32}
+typed_parameters	1	{index=7, shape=i64}
+typed_fields	0
+tree_cuts	0
+expects	0

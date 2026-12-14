@@ -1,0 +1,47 @@
+kava-reader 1
+file	"append-owned-const-near-miss.kava"
+strip_edits	1
+strip_edits	0	{start=126, end=130, text=""}
+checked_edits	1
+checked_edits	0	{start=126, end=130, text=""}
+body_wraps	0
+uses	9
+uses	0	{name="s", index=2, line=2, column=9, role=Bound, code=Ordinary}
+uses	1	{name="s", index=6, line=3, column=1, role=Assigned, code=Ordinary}
+uses	2	{name="s", index=8, line=3, column=5, role=Read, code=Ordinary}
+uses	3	{name="s", index=12, line=4, column=1, role=Updated, code=Ordinary}
+uses	4	{name="s", index=16, line=5, column=1, role=Assigned, code=Ordinary}
+uses	5	{name="s", index=18, line=5, column=5, role=Read, code=Ordinary}
+uses	6	{name="console", index=22, line=6, column=1, role=Read, code=Ordinary}
+uses	7	{name="log", index=24, line=6, column=9, role=Field, code=Ordinary}
+uses	8	{name="s", index=26, line=6, column=13, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	0
+loop_bodies	0
+sites	4
+sites	0	{index=8, kind=GrownBy("s")}
+sites	1	{index=12, kind=Grown("s")}
+sites	2	{index=18, kind=GrownBy("s")}
+sites	3	{index=24, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	0
+bodies_typed	0
+edge_guards	0
+owned_declared	1
+owned_declared	0	{index=2, fixed=false}
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

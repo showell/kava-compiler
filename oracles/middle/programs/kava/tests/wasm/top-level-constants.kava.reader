@@ -1,0 +1,180 @@
+kava-reader 1
+file	"top-level-constants.kava"
+strip_edits	14
+strip_edits	0	{start=291, end=296, text=""}
+strip_edits	1	{start=313, end=318, text=""}
+strip_edits	2	{start=342, end=350, text=""}
+strip_edits	3	{start=377, end=384, text=""}
+strip_edits	4	{start=425, end=430, text=""}
+strip_edits	5	{start=454, end=459, text=""}
+strip_edits	6	{start=460, end=465, text=""}
+strip_edits	7	{start=524, end=529, text=""}
+strip_edits	8	{start=530, end=535, text=""}
+strip_edits	9	{start=582, end=587, text=""}
+strip_edits	10	{start=601, end=606, text=""}
+strip_edits	11	{start=700, end=705, text=""}
+strip_edits	12	{start=773, end=778, text=""}
+strip_edits	13	{start=779, end=784, text=""}
+checked_edits	32
+checked_edits	0	{start=291, end=296, text=""}
+checked_edits	1	{start=301, end=301, text=" if (!($kava_is_i32(LIMIT))) $kava_fail(\"kava: type LIMIT: i32 failed (top-level-constants.kava, line 5)\");"}
+checked_edits	2	{start=313, end=318, text=""}
+checked_edits	3	{start=331, end=331, text=" if (!($kava_is_i32(TWICE))) $kava_fail(\"kava: type TWICE: i32 failed (top-level-constants.kava, line 6)\");"}
+checked_edits	4	{start=342, end=350, text=""}
+checked_edits	5	{start=364, end=364, text=" if (!(typeof NAME === \"string\")) $kava_fail(\"kava: type NAME: string failed (top-level-constants.kava, line 7)\");"}
+checked_edits	6	{start=377, end=384, text=""}
+checked_edits	7	{start=413, end=413, text=" if (!((Array.isArray(PLACES) && PLACES.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type PLACES: i32[] failed (top-level-constants.kava, line 8)\");"}
+checked_edits	8	{start=425, end=430, text=""}
+checked_edits	9	{start=435, end=435, text=" if (!($kava_is_i32(started))) $kava_fail(\"kava: type started: i32 failed (top-level-constants.kava, line 9)\");"}
+checked_edits	10	{start=454, end=459, text=""}
+checked_edits	11	{start=460, end=465, text=""}
+checked_edits	12	{start=470, end=476, text="{ const result ="}
+checked_edits	13	{start=497, end=497, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (top-level-constants.kava, line 11)\"); return result; }"}
+checked_edits	14	{start=524, end=529, text=""}
+checked_edits	15	{start=530, end=535, text=""}
+checked_edits	16	{start=540, end=546, text="{ const result ="}
+checked_edits	17	{start=557, end=557, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (top-level-constants.kava, line 15)\"); return result; }"}
+checked_edits	18	{start=582, end=587, text=""}
+checked_edits	19	{start=601, end=606, text=""}
+checked_edits	20	{start=611, end=611, text=" if (!($kava_is_i32(total))) $kava_fail(\"kava: type total: i32 failed (top-level-constants.kava, line 20)\");"}
+checked_edits	21	{start=667, end=673, text="{ const result ="}
+checked_edits	22	{start=680, end=680, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (top-level-constants.kava, line 19)\"); return result; }"}
+checked_edits	23	{start=700, end=705, text=""}
+checked_edits	24	{start=732, end=738, text="{ const result ="}
+checked_edits	25	{start=753, end=753, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (top-level-constants.kava, line 25)\"); return result; }"}
+checked_edits	26	{start=773, end=778, text=""}
+checked_edits	27	{start=779, end=784, text=""}
+checked_edits	28	{start=804, end=810, text="{ const result ="}
+checked_edits	29	{start=821, end=821, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (top-level-constants.kava, line 30)\"); return result; }"}
+checked_edits	30	{start=824, end=830, text="{ const result ="}
+checked_edits	31	{start=833, end=833, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (top-level-constants.kava, line 30)\"); return result; }"}
+body_wraps	0
+uses	56
+uses	0	{name="LIMIT", index=1, line=5, column=7, role=Bound, code=Ordinary}
+uses	1	{name="TWICE", index=8, line=6, column=7, role=Bound, code=Ordinary}
+uses	2	{name="LIMIT", index=12, line=6, column=20, role=Read, code=Ordinary}
+uses	3	{name="NAME", index=17, line=7, column=7, role=Bound, code=Ordinary}
+uses	4	{name="PLACES", index=24, line=8, column=7, role=Bound, code=Ordinary}
+uses	5	{name="started", index=45, line=9, column=5, role=Bound, code=Ordinary}
+uses	6	{name="scaled", index=52, line=11, column=10, role=Bound, code=Ordinary}
+uses	7	{name="x", index=54, line=11, column=17, role=Bound, code=Ordinary}
+uses	8	{name="x", index=62, line=12, column=10, role=Read, code=Ordinary}
+uses	9	{name="TWICE", index=64, line=12, column=14, role=Read, code=Ordinary}
+uses	10	{name="started", index=66, line=12, column=22, role=Read, code=Ordinary}
+uses	11	{name="shadowed", index=70, line=15, column=10, role=Bound, code=Ordinary}
+uses	12	{name="LIMIT", index=72, line=15, column=19, role=Bound, code=Ordinary}
+uses	13	{name="LIMIT", index=80, line=16, column=10, role=Read, code=Ordinary}
+uses	14	{name="sum_places", index=86, line=19, column=10, role=Bound, code=Ordinary}
+uses	15	{name="total", index=93, line=20, column=7, role=Bound, code=Ordinary}
+uses	16	{name="place", index=102, line=21, column=14, role=Bound, code=Ordinary}
+uses	17	{name="PLACES", index=104, line=21, column=23, role=Read, code=Ordinary}
+uses	18	{name="total", index=106, line=21, column=31, role=Assigned, code=Ordinary}
+uses	19	{name="total", index=108, line=21, column=39, role=Read, code=Ordinary}
+uses	20	{name="place", index=110, line=21, column=47, role=Read, code=Ordinary}
+uses	21	{name="total", index=113, line=22, column=10, role=Read, code=Ordinary}
+uses	22	{name="grown", index=117, line=25, column=10, role=Bound, code=Ordinary}
+uses	23	{name="PLACES", index=123, line=26, column=3, role=Read, code=Ordinary}
+uses	24	{name="push", index=125, line=26, column=10, role=Field, code=Ordinary}
+uses	25	{name="LIMIT", index=127, line=26, column=15, role=Read, code=Ordinary}
+uses	26	{name="PLACES", index=131, line=27, column=10, role=Read, code=Ordinary}
+uses	27	{name="length", index=133, line=27, column=17, role=Field, code=Ordinary}
+uses	28	{name="outer", index=137, line=30, column=10, role=Bound, code=Ordinary}
+uses	29	{name="n", index=139, line=30, column=16, role=Bound, code=Ordinary}
+uses	30	{name="n", index=148, line=31, column=7, role=Read, code=Ordinary}
+uses	31	{name="LIMIT", index=150, line=31, column=11, role=Read, code=Ordinary}
+uses	32	{name="scaled", index=153, line=31, column=25, role=Read, code=Ordinary}
+uses	33	{name="n", index=155, line=31, column=32, role=Read, code=Ordinary}
+uses	34	{name="n", index=159, line=32, column=10, role=Read, code=Ordinary}
+uses	35	{name="named", index=163, line=35, column=10, role=Bound, code=Ordinary}
+uses	36	{name="console", index=167, line=36, column=3, role=Read, code=Ordinary}
+uses	37	{name="log", index=169, line=36, column=11, role=Field, code=Ordinary}
+uses	38	{name="NAME", index=171, line=36, column=15, role=Read, code=Ordinary}
+uses	39	{name="NAME", index=175, line=36, column=32, role=Read, code=Ordinary}
+uses	40	{name="length", index=177, line=36, column=37, role=Field, code=Ordinary}
+uses	41	{name="console", index=183, line=39, column=1, role=Read, code=Ordinary}
+uses	42	{name="log", index=185, line=39, column=9, role=Field, code=Ordinary}
+uses	43	{name="scaled", index=187, line=39, column=13, role=Read, code=Ordinary}
+uses	44	{name="shadowed", index=192, line=39, column=24, role=Read, code=Ordinary}
+uses	45	{name="sum_places", index=197, line=39, column=38, role=Read, code=Ordinary}
+uses	46	{name="outer", index=201, line=39, column=52, role=Read, code=Ordinary}
+uses	47	{name="outer", index=206, line=39, column=62, role=Read, code=Ordinary}
+uses	48	{name="console", index=212, line=40, column=1, role=Read, code=Ordinary}
+uses	49	{name="log", index=214, line=40, column=9, role=Field, code=Ordinary}
+uses	50	{name="grown", index=216, line=40, column=13, role=Read, code=Ordinary}
+uses	51	{name="sum_places", index=220, line=40, column=22, role=Read, code=Ordinary}
+uses	52	{name="PLACES", index=224, line=40, column=36, role=Read, code=Ordinary}
+uses	53	{name="LIMIT", index=229, line=40, column=47, role=Read, code=Ordinary}
+uses	54	{name="TWICE", index=231, line=40, column=54, role=Read, code=Ordinary}
+uses	55	{name="named", index=234, line=41, column=1, role=Read, code=Ordinary}
+constants	5
+constants	0	1
+constants	1	8
+constants	2	17
+constants	3	24
+constants	4	102
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=99, past=112}
+bodies	6
+bodies	0	{first=61, past=68}
+bodies	1	{first=79, past=84}
+bodies	2	{first=92, past=115}
+bodies	3	{first=123, past=135}
+bodies	4	{first=146, past=161}
+bodies	5	{first=167, past=182}
+loop_bodies	1
+loop_bodies	0	{line=21, first=106, past=112}
+sites	5
+sites	0	{index=108, kind=GrownBy("total")}
+sites	1	{index=125, kind=Called("push")}
+sites	2	{index=169, kind=Called("log")}
+sites	3	{index=185, kind=Called("log")}
+sites	4	{index=214, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	6
+functions	0	{name="scaled", first=61, past=68}
+functions	1	{name="shadowed", first=79, past=84}
+functions	2	{name="sum_places", first=92, past=115}
+functions	3	{name="grown", first=123, past=135}
+functions	4	{name="outer", first=146, past=161}
+functions	5	{name="named", first=167, past=182}
+bodies_typed	6
+bodies_typed	0	{first=61, past=68, typed=true}
+bodies_typed	1	{first=79, past=84, typed=true}
+bodies_typed	2	{first=92, past=115, typed=true}
+bodies_typed	3	{first=123, past=135, typed=true}
+bodies_typed	4	{first=146, past=161, typed=true}
+bodies_typed	5	{first=167, past=182, typed=false}
+edge_guards	3
+edge_guards	0	{name="scaled", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type x: i32", line=11}]}
+edge_guards	1	{name="shadowed", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type LIMIT: i32", line=15}]}
+edge_guards	2	{name="outer", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=30}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	6
+typed_names	0	{index=1, shape=i32, text="i32"}
+typed_names	1	{index=8, shape=i32, text="i32"}
+typed_names	2	{index=17, shape=string, text="string"}
+typed_names	3	{index=24, shape=Items(i32), text="i32[]"}
+typed_names	4	{index=45, shape=i32, text="i32"}
+typed_names	5	{index=93, shape=i32, text="i32"}
+signatures	5
+signatures	0	{site=51, parameters=[{name="x", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
+signatures	1	{site=69, parameters=[{name="LIMIT", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
+signatures	2	{site=85, parameters=[], result=Typed(i32, "i32")}
+signatures	3	{site=116, parameters=[], result=Typed(i64, "i64")}
+signatures	4	{site=136, parameters=[{name="n", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
+typed_parameters	3
+typed_parameters	0	{index=54, shape=i32}
+typed_parameters	1	{index=72, shape=i32}
+typed_parameters	2	{index=139, shape=i32}
+typed_fields	0
+tree_cuts	0
+expects	0

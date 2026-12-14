@@ -1,0 +1,62 @@
+kava-reader 1
+file	"queens_state_check.kava"
+strip_edits	2
+strip_edits	0	{start=344, end=350, text=""}
+strip_edits	1	{start=365, end=375, text=""}
+checked_edits	3
+checked_edits	0	{start=344, end=350, text=""}
+checked_edits	1	{start=365, end=375, text=""}
+checked_edits	2	{start=470, end=470, text=" if (!((Array.isArray(times) && times.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type times: number[] failed (queens_state_check.kava, line 8)\");"}
+body_wraps	0
+uses	15
+uses	0	{name="state_main", index=1, line=7, column=10, role=Bound, code=Ordinary}
+uses	1	{name="times", index=8, line=8, column=8, role=Bound, code=Ordinary}
+uses	2	{name="t", index=63, line=9, column=13, role=Bound, code=Ordinary}
+uses	3	{name="times", index=65, line=9, column=18, role=Read, code=Ordinary}
+uses	4	{name="console", index=67, line=9, column=25, role=Read, code=Ordinary}
+uses	5	{name="log", index=69, line=9, column=33, role=Field, code=Ordinary}
+uses	6	{name="t", index=73, line=9, column=44, role=Read, code=Ordinary}
+uses	7	{name="numbers_joined", index=77, line=9, column=54, role=Read, code=Ordinary}
+uses	8	{name="state_numbers", index=79, line=9, column=69, role=Read, code=Ordinary}
+uses	9	{name="t", index=81, line=9, column=83, role=Read, code=Ordinary}
+uses	10	{name="console", index=88, line=10, column=2, role=Read, code=Ordinary}
+uses	11	{name="log", index=90, line=10, column=10, role=Field, code=Ordinary}
+uses	12	{name="numbers_joined", index=94, line=10, column=24, role=Read, code=Ordinary}
+uses	13	{name="plan_numbers", index=96, line=10, column=39, role=Read, code=Ordinary}
+uses	14	{name="state_main", index=105, line=13, column=1, role=Read, code=Ordinary}
+constants	2
+constants	0	8
+constants	1	63
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=60, past=88}
+bodies	1
+bodies	0	{first=7, past=104}
+loop_bodies	1
+loop_bodies	0	{line=9, first=67, past=88}
+sites	2
+sites	0	{index=69, kind=Called("log")}
+sites	1	{index=90, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="state_main", first=7, past=104}
+bodies_typed	1
+bodies_typed	0	{first=7, past=104, typed=true}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	1
+typed_names	0	{index=8, shape=Items(number), text="number[]"}
+signatures	1
+signatures	0	{site=0, parameters=[], result=Void}
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

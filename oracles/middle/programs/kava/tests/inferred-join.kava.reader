@@ -1,0 +1,85 @@
+kava-reader 1
+file	"inferred-join.kava"
+strip_edits	5
+strip_edits	0	{start=223, end=231, text=""}
+strip_edits	1	{start=234, end=243, text=""}
+strip_edits	2	{start=244, end=252, text=""}
+strip_edits	3	{start=287, end=295, text=""}
+strip_edits	4	{start=353, end=361, text=""}
+checked_edits	9
+checked_edits	0	{start=223, end=231, text=""}
+checked_edits	1	{start=234, end=243, text=""}
+checked_edits	2	{start=244, end=252, text=""}
+checked_edits	3	{start=287, end=295, text=""}
+checked_edits	4	{start=313, end=313, text=" if (!(typeof out === \"string\")) $kava_fail(\"kava: type out: string failed (inferred-join.kava, line 6)\");"}
+checked_edits	5	{start=353, end=361, text=""}
+checked_edits	6	{start=366, end=366, text=" if (!(typeof kept === \"string\")) $kava_fail(\"kava: type kept: string failed (inferred-join.kava, line 9)\");"}
+checked_edits	7	{start=411, end=417, text="{ const result ="}
+checked_edits	8	{start=433, end=433, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (inferred-join.kava, line 4)\"); return result; }"}
+body_wraps	0
+uses	26
+uses	0	{name="pick", index=1, line=4, column=10, role=Bound, code=Ordinary}
+uses	1	{name="word", index=3, line=4, column=15, role=Bound, code=Ordinary}
+uses	2	{name="c", index=7, line=4, column=29, role=Bound, code=Ordinary}
+uses	3	{name="tmp", index=15, line=5, column=9, role=Bound, code=Ordinary}
+uses	4	{name="out", index=20, line=6, column=9, role=Bound, code=Ordinary}
+uses	5	{name="c", index=24, line=6, column=23, role=Read, code=Ordinary}
+uses	6	{name="word", index=26, line=6, column=27, role=Read, code=Ordinary}
+uses	7	{name="tmp", index=28, line=6, column=34, role=Read, code=Ordinary}
+uses	8	{name="a", index=31, line=7, column=7, role=Bound, code=Ordinary}
+uses	9	{name="word", index=33, line=7, column=11, role=Read, code=Ordinary}
+uses	10	{name="a", index=35, line=8, column=3, role=Assigned, code=Ordinary}
+uses	11	{name="tmp", index=37, line=8, column=7, role=Read, code=Ordinary}
+uses	12	{name="kept", index=40, line=9, column=9, role=Bound, code=Ordinary}
+uses	13	{name="a", index=44, line=9, column=24, role=Read, code=Ordinary}
+uses	14	{name="b", index=47, line=10, column=9, role=Bound, code=Ordinary}
+uses	15	{name="word", index=49, line=10, column=13, role=Read, code=Ordinary}
+uses	16	{name="length", index=51, line=10, column=18, role=Field, code=Ordinary}
+uses	17	{name="word", index=55, line=10, column=31, role=Read, code=Ordinary}
+uses	18	{name="tmp", index=57, line=10, column=38, role=Read, code=Ordinary}
+uses	19	{name="out", index=60, line=11, column=10, role=Read, code=Ordinary}
+uses	20	{name="kept", index=62, line=11, column=16, role=Read, code=Ordinary}
+uses	21	{name="b", index=64, line=11, column=23, role=Read, code=Ordinary}
+uses	22	{name="console", index=67, line=13, column=1, role=Read, code=Ordinary}
+uses	23	{name="log", index=69, line=13, column=9, role=Field, code=Ordinary}
+uses	24	{name="pick", index=71, line=13, column=13, role=Read, code=Ordinary}
+uses	25	{name="pick", index=78, line=13, column=31, role=Read, code=Ordinary}
+constants	4
+constants	0	15
+constants	1	20
+constants	2	40
+constants	3	47
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=14, past=66}
+loop_bodies	0
+sites	1
+sites	0	{index=69, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="pick", first=14, past=66}
+bodies_typed	1
+bodies_typed	0	{first=14, past=66, typed=true}
+edge_guards	1
+edge_guards	0	{name="pick", guards=[{position=0, test="typeof $kava_a[0] === \"string\"", what="type word: string", line=4}, {position=1, test="typeof $kava_a[1] === \"boolean\"", what="type c: boolean", line=4}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	2
+typed_names	0	{index=20, shape=string, text="string"}
+typed_names	1	{index=40, shape=string, text="string"}
+signatures	1
+signatures	0	{site=0, parameters=[{name="word", shape=Typed(string, "string"), rest=false}, {name="c", shape=Typed(boolean, "boolean"), rest=false}], result=Typed(string, "string")}
+typed_parameters	2
+typed_parameters	0	{index=3, shape=string}
+typed_parameters	1	{index=7, shape=boolean}
+typed_fields	0
+tree_cuts	0
+expects	0

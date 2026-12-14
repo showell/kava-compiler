@@ -1,0 +1,56 @@
+kava-reader 1
+file	"not-in-subset.kava"
+strip_edits	3
+strip_edits	0	{start=152, end=160, text=""}
+strip_edits	1	{start=161, end=169, text=""}
+strip_edits	2	{start=169, end=184, text=""}
+checked_edits	5
+checked_edits	0	{start=152, end=160, text=""}
+checked_edits	1	{start=161, end=169, text=""}
+checked_edits	2	{start=169, end=184, text=""}
+checked_edits	3	{start=202, end=208, text="{ const result ="}
+checked_edits	4	{start=211, end=211, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (not-in-subset.kava, line 2)\"); return result; }"}
+body_wraps	0
+uses	9
+uses	0	{name="f", index=1, line=2, column=10, role=Bound, code=Ordinary}
+uses	1	{name="x", index=3, line=2, column=12, role=Bound, code=Ordinary}
+uses	2	{name="x", index=10, line=2, column=40, role=Read, code=Clausal}
+uses	3	{name="y", index=15, line=3, column=7, role=Assigned, code=Ordinary}
+uses	4	{name="x", index=17, line=3, column=11, role=Read, code=Ordinary}
+uses	5	{name="y", index=20, line=4, column=10, role=Read, code=Ordinary}
+uses	6	{name="console", index=23, line=6, column=1, role=Read, code=Ordinary}
+uses	7	{name="log", index=25, line=6, column=9, role=Field, code=Ordinary}
+uses	8	{name="f", index=27, line=6, column=13, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=14, past=22}
+loop_bodies	0
+sites	1
+sites	0	{index=25, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="f", first=14, past=22}
+bodies_typed	1
+bodies_typed	0	{first=14, past=22, typed=true}
+edge_guards	1
+edge_guards	0	{name="f", guards=[{position=0, test="typeof $kava_a[0] === \"number\"", what="type x: number", line=2}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	1
+contracted_functions	0	{site=0, name="f", parameters=[{name="x", shape=Typed(number, "number")}], clauses=[{word=Requires, text="x > 0", at=9}]}
+typed_names	0
+signatures	1
+signatures	0	{site=0, parameters=[{name="x", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
+typed_parameters	1
+typed_parameters	0	{index=3, shape=number}
+typed_fields	0
+tree_cuts	0
+expects	0

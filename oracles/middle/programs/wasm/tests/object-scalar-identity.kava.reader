@@ -1,0 +1,78 @@
+kava-reader 1
+file	"object-scalar-identity.kava"
+strip_edits	0
+checked_edits	0
+body_wraps	0
+uses	35
+uses	0	{name="same", index=1, line=4, column=10, role=Bound, code=Ordinary}
+uses	1	{name="n", index=3, line=4, column=15, role=Bound, code=Ordinary}
+uses	2	{name="a", index=7, line=5, column=9, role=Bound, code=Ordinary}
+uses	3	{name="n", index=12, line=5, column=18, role=Read, code=Ordinary}
+uses	4	{name="b", index=16, line=6, column=9, role=Bound, code=Ordinary}
+uses	5	{name="a", index=18, line=6, column=13, role=Read, code=Ordinary}
+uses	6	{name="c", index=21, line=7, column=9, role=Bound, code=Ordinary}
+uses	7	{name="n", index=26, line=7, column=18, role=Read, code=Ordinary}
+uses	8	{name="found", index=30, line=8, column=7, role=Bound, code=Ordinary}
+uses	9	{name="a", index=36, line=9, column=7, role=Read, code=Ordinary}
+uses	10	{name="b", index=38, line=9, column=13, role=Read, code=Ordinary}
+uses	11	{name="found", index=40, line=9, column=16, role=Assigned, code=Ordinary}
+uses	12	{name="found", index=42, line=9, column=24, role=Read, code=Ordinary}
+uses	13	{name="a", index=48, line=10, column=7, role=Read, code=Ordinary}
+uses	14	{name="c", index=50, line=10, column=13, role=Read, code=Ordinary}
+uses	15	{name="found", index=52, line=10, column=16, role=Assigned, code=Ordinary}
+uses	16	{name="found", index=54, line=10, column=24, role=Read, code=Ordinary}
+uses	17	{name="a", index=59, line=11, column=10, role=Read, code=Ordinary}
+uses	18	{name="v", index=61, line=11, column=12, role=Field, code=Ordinary}
+uses	19	{name="b", index=63, line=11, column=16, role=Read, code=Ordinary}
+uses	20	{name="v", index=65, line=11, column=18, role=Field, code=Ordinary}
+uses	21	{name="c", index=67, line=11, column=22, role=Read, code=Ordinary}
+uses	22	{name="v", index=69, line=11, column=24, role=Field, code=Ordinary}
+uses	23	{name="found", index=71, line=11, column=28, role=Read, code=Ordinary}
+uses	24	{name="t", index=75, line=14, column=5, role=Bound, code=Ordinary}
+uses	25	{name="i", index=82, line=15, column=10, role=Bound, code=Ordinary}
+uses	26	{name="i", index=86, line=15, column=17, role=Read, code=Ordinary}
+uses	27	{name="i", index=90, line=15, column=24, role=Updated, code=Ordinary}
+uses	28	{name="t", index=93, line=15, column=29, role=Assigned, code=Ordinary}
+uses	29	{name="t", index=95, line=15, column=33, role=Read, code=Ordinary}
+uses	30	{name="same", index=97, line=15, column=37, role=Read, code=Ordinary}
+uses	31	{name="i", index=99, line=15, column=42, role=Read, code=Ordinary}
+uses	32	{name="console", index=102, line=16, column=1, role=Read, code=Ordinary}
+uses	33	{name="log", index=104, line=16, column=9, role=Field, code=Ordinary}
+uses	34	{name="t", index=106, line=16, column=13, role=Read, code=Ordinary}
+constants	3
+constants	0	7
+constants	1	16
+constants	2	21
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=79, past=102}
+bodies	1
+bodies	0	{first=6, past=73}
+loop_bodies	1
+loop_bodies	0	{line=15, first=93, past=102}
+sites	4
+sites	0	{index=42, kind=GrownBy("found")}
+sites	1	{index=54, kind=GrownBy("found")}
+sites	2	{index=95, kind=GrownBy("t")}
+sites	3	{index=104, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="same", first=6, past=73}
+bodies_typed	1
+bodies_typed	0	{first=6, past=73, typed=false}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

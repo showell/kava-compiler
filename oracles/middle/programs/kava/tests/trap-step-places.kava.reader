@@ -1,0 +1,69 @@
+kava-reader 1
+file	"trap-step-places.kava"
+strip_edits	2
+strip_edits	0	{start=294, end=306, text=""}
+strip_edits	1	{start=369, end=374, text=""}
+checked_edits	4
+checked_edits	0	{start=294, end=306, text=""}
+checked_edits	1	{start=327, end=327, text=" if (!(($kava_is_record(c, [\"n\"]) && $kava_is_i32(c.n)))) $kava_fail(\"kava: type c: { n: i32 } failed (trap-step-places.kava, line 5)\");"}
+checked_edits	2	{start=369, end=374, text=""}
+checked_edits	3	{start=389, end=389, text=" if (!($kava_is_i32(count))) $kava_fail(\"kava: type count: i32 failed (trap-step-places.kava, line 9)\");"}
+body_wraps	0
+uses	23
+uses	0	{name="c", index=1, line=5, column=7, role=Bound, code=Ordinary}
+uses	1	{name="c", index=15, line=6, column=1, role=Read, code=Ordinary}
+uses	2	{name="n", index=17, line=6, column=3, role=FieldWritten, code=Ordinary}
+uses	3	{name="c", index=21, line=7, column=3, role=Updated, code=Ordinary}
+uses	4	{name="n", index=23, line=7, column=5, role=Field, code=Ordinary}
+uses	5	{name="console", index=25, line=8, column=1, role=Read, code=Ordinary}
+uses	6	{name="log", index=27, line=8, column=9, role=Field, code=Ordinary}
+uses	7	{name="c", index=29, line=8, column=13, role=Read, code=Ordinary}
+uses	8	{name="n", index=31, line=8, column=15, role=Field, code=Ordinary}
+uses	9	{name="count", index=35, line=9, column=5, role=Bound, code=Ordinary}
+uses	10	{name="down", index=43, line=10, column=7, role=Bound, code=Ordinary}
+uses	11	{name="count", index=49, line=11, column=3, role=Updated, code=Ordinary}
+uses	12	{name="down", index=54, line=13, column=1, role=Read, code=Ordinary}
+uses	13	{name="console", index=58, line=14, column=1, role=Read, code=Ordinary}
+uses	14	{name="log", index=60, line=14, column=9, role=Field, code=Ordinary}
+uses	15	{name="count", index=62, line=14, column=13, role=Read, code=Ordinary}
+uses	16	{name="c", index=65, line=15, column=1, role=Read, code=Ordinary}
+uses	17	{name="n", index=67, line=15, column=3, role=FieldWritten, code=Ordinary}
+uses	18	{name="console", index=70, line=16, column=1, role=Read, code=Ordinary}
+uses	19	{name="log", index=72, line=16, column=9, role=Field, code=Ordinary}
+uses	20	{name="c", index=74, line=16, column=13, role=Read, code=Ordinary}
+uses	21	{name="n", index=76, line=16, column=15, role=Field, code=Ordinary}
+uses	22	{name="down", index=79, line=17, column=1, role=Read, code=Ordinary}
+constants	2
+constants	0	1
+constants	1	43
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=49, past=52}
+loop_bodies	0
+sites	3
+sites	0	{index=27, kind=Called("log")}
+sites	1	{index=60, kind=Called("log")}
+sites	2	{index=72, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	0
+bodies_typed	1
+bodies_typed	0	{first=49, past=52, typed=false}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	2
+typed_names	0	{index=1, shape=Record([("n", i32)]), text="{ n: i32 }"}
+typed_names	1	{index=35, shape=i32, text="i32"}
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

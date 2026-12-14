@@ -1,0 +1,46 @@
+kava-reader 1
+file	"string-grow.kava"
+strip_edits	0
+checked_edits	0
+body_wraps	0
+uses	11
+uses	0	{name="big", index=1, line=4, column=5, role=Bound, code=Ordinary}
+uses	1	{name="i", index=8, line=5, column=10, role=Bound, code=Ordinary}
+uses	2	{name="i", index=12, line=5, column=17, role=Read, code=Ordinary}
+uses	3	{name="i", index=16, line=5, column=27, role=Updated, code=Ordinary}
+uses	4	{name="big", index=20, line=6, column=3, role=Updated, code=Ordinary}
+uses	5	{name="console", index=25, line=8, column=1, role=Read, code=Ordinary}
+uses	6	{name="log", index=27, line=8, column=9, role=Field, code=Ordinary}
+uses	7	{name="big", index=29, line=8, column=13, role=Read, code=Ordinary}
+uses	8	{name="length", index=31, line=8, column=17, role=Field, code=Ordinary}
+uses	9	{name="big", index=33, line=8, column=25, role=Read, code=Ordinary}
+uses	10	{name="big", index=35, line=8, column=33, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=5, past=25}
+bodies	0
+loop_bodies	1
+loop_bodies	0	{line=5, first=19, past=25}
+sites	2
+sites	0	{index=20, kind=Grown("big")}
+sites	1	{index=27, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	0
+bodies_typed	0
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

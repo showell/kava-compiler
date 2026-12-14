@@ -1,0 +1,48 @@
+kava-reader 1
+file	"type-coerce-key-written.kava"
+strip_edits	2
+strip_edits	0	{start=308, end=318, text=""}
+strip_edits	1	{start=319, end=325, text=""}
+checked_edits	2
+checked_edits	0	{start=308, end=318, text=""}
+checked_edits	1	{start=319, end=325, text=""}
+body_wraps	0
+uses	6
+uses	0	{name="f", index=1, line=4, column=10, role=Bound, code=Ordinary}
+uses	1	{name="ks", index=3, line=4, column=12, role=Bound, code=Ordinary}
+uses	2	{name="o", index=13, line=5, column=9, role=Bound, code=Ordinary}
+uses	3	{name="o", index=21, line=6, column=3, role=Read, code=Ordinary}
+uses	4	{name="ks", index=23, line=6, column=5, role=Read, code=Ordinary}
+uses	5	{name="f", index=29, line=8, column=1, role=Read, code=Ordinary}
+constants	1
+constants	0	13
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=12, past=28}
+loop_bodies	0
+sites	0
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="f", first=12, past=28}
+bodies_typed	1
+bodies_typed	0	{first=12, past=28, typed=true}
+edge_guards	1
+edge_guards	0	{name="f", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"number\"))", what="type ks: number[]", line=4}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	1
+signatures	0	{site=0, parameters=[{name="ks", shape=Typed(Items(number), "number[]"), rest=false}], result=Void}
+typed_parameters	1
+typed_parameters	0	{index=3, shape=Items(number)}
+typed_fields	0
+tree_cuts	0
+expects	0

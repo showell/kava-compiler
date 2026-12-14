@@ -1,0 +1,65 @@
+kava-reader 1
+file	"words-for-of-sum.kava"
+strip_edits	3
+strip_edits	0	{start=227, end=233, text=""}
+strip_edits	1	{start=249, end=256, text=""}
+strip_edits	2	{start=279, end=284, text=""}
+checked_edits	5
+checked_edits	0	{start=227, end=233, text=""}
+checked_edits	1	{start=249, end=256, text=""}
+checked_edits	2	{start=269, end=269, text=" if (!((Array.isArray(items) && items.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type items: i64[] failed (words-for-of-sum.kava, line 5)\");"}
+checked_edits	3	{start=279, end=284, text=""}
+checked_edits	4	{start=289, end=289, text=" if (!($kava_is_i64(sum))) $kava_fail(\"kava: type sum: i64 failed (words-for-of-sum.kava, line 6)\");"}
+body_wraps	0
+uses	14
+uses	0	{name="main", index=1, line=4, column=10, role=Bound, code=Ordinary}
+uses	1	{name="items", index=8, line=5, column=9, role=Bound, code=Ordinary}
+uses	2	{name="sum", index=23, line=6, column=7, role=Bound, code=Ordinary}
+uses	3	{name="x", index=32, line=7, column=14, role=Bound, code=Ordinary}
+uses	4	{name="items", index=34, line=7, column=19, role=Read, code=Ordinary}
+uses	5	{name="sum", index=36, line=7, column=26, role=Assigned, code=Ordinary}
+uses	6	{name="sum", index=38, line=7, column=32, role=Read, code=Ordinary}
+uses	7	{name="x", index=40, line=7, column=38, role=Read, code=Ordinary}
+uses	8	{name="console", index=42, line=8, column=3, role=Read, code=Ordinary}
+uses	9	{name="log", index=44, line=8, column=11, role=Field, code=Ordinary}
+uses	10	{name="sum", index=46, line=8, column=15, role=Read, code=Ordinary}
+uses	11	{name="items", index=48, line=8, column=20, role=Read, code=Ordinary}
+uses	12	{name="length", index=50, line=8, column=26, role=Field, code=Ordinary}
+uses	13	{name="main", index=54, line=10, column=1, role=Read, code=Ordinary}
+constants	2
+constants	0	8
+constants	1	32
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=29, past=42}
+bodies	1
+bodies	0	{first=7, past=53}
+loop_bodies	1
+loop_bodies	0	{line=7, first=36, past=42}
+sites	2
+sites	0	{index=38, kind=GrownBy("sum")}
+sites	1	{index=44, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="main", first=7, past=53}
+bodies_typed	1
+bodies_typed	0	{first=7, past=53, typed=true}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	2
+typed_names	0	{index=8, shape=Items(i64), text="i64[]"}
+typed_names	1	{index=23, shape=i64, text="i64"}
+signatures	1
+signatures	0	{site=0, parameters=[], result=Void}
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

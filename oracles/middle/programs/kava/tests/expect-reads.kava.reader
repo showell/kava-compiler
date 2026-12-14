@@ -1,0 +1,112 @@
+kava-reader 1
+file	"expect-reads.kava"
+strip_edits	6
+strip_edits	0	{start=144, end=148, text=""}
+strip_edits	1	{start=227, end=232, text=""}
+strip_edits	2	{start=247, end=252, text=""}
+strip_edits	3	{start=263, end=268, text=""}
+strip_edits	4	{start=274, end=278, text=""}
+strip_edits	5	{start=558, end=562, text=""}
+checked_edits	9
+checked_edits	0	{start=144, end=148, text=""}
+checked_edits	1	{start=227, end=232, text=""}
+checked_edits	2	{start=237, end=237, text=" if (!($kava_is_i32(x))) $kava_fail(\"kava: type x: i32 failed (expect-reads.kava, line 11)\");"}
+checked_edits	3	{start=247, end=252, text=""}
+checked_edits	4	{start=257, end=257, text=" if (!($kava_is_i32(total))) $kava_fail(\"kava: type total: i32 failed (expect-reads.kava, line 12)\");"}
+checked_edits	5	{start=263, end=268, text=""}
+checked_edits	6	{start=273, end=273, text=" if (!($kava_is_i32(n))) $kava_fail(\"kava: type n: i32 failed (expect-reads.kava, line 13)\");"}
+checked_edits	7	{start=274, end=278, text=""}
+checked_edits	8	{start=558, end=563, text="((v) => (s = $kava_poison(\"kava: s is spent: it was handed over (expect-reads.kava, line 26)\"), v))($kava_live(s))"}
+body_wraps	0
+uses	42
+uses	0	{name="kept", index=1, line=3, column=10, role=Bound, code=Ordinary}
+uses	1	{name="t", index=4, line=3, column=19, role=Bound, code=Ordinary}
+uses	2	{name="t", index=8, line=4, column=10, role=Read, code=Ordinary}
+uses	3	{name="length", index=10, line=4, column=12, role=Field, code=Ordinary}
+uses	4	{name="measured", index=14, line=7, column=10, role=Bound, code=Ordinary}
+uses	5	{name="xs", index=16, line=7, column=19, role=Bound, code=Ordinary}
+uses	6	{name="xs", index=20, line=8, column=10, role=Read, code=Ordinary}
+uses	7	{name="length", index=22, line=8, column=13, role=Field, code=Ordinary}
+uses	8	{name="x", index=26, line=11, column=5, role=Bound, code=Ordinary}
+uses	9	{name="total", index=33, line=12, column=5, role=Bound, code=Ordinary}
+uses	10	{name="n", index=40, line=13, column=5, role=Bound, code=Ordinary}
+uses	11	{name="s", index=48, line=14, column=9, role=Bound, code=Ordinary}
+uses	12	{name="xs", index=53, line=15, column=5, role=Bound, code=Ordinary}
+uses	13	{name="m", index=62, line=16, column=7, role=Bound, code=Ordinary}
+uses	14	{name="Map", index=65, line=16, column=15, role=Read, code=Ordinary}
+uses	15	{name="m", index=69, line=17, column=1, role=Read, code=Ordinary}
+uses	16	{name="set", index=71, line=17, column=3, role=Field, code=Ordinary}
+uses	17	{name="x", index=79, line=19, column=8, role=Read, code=Ordinary}
+uses	18	{name="total", index=86, line=20, column=8, role=Read, code=Ordinary}
+uses	19	{name="n", index=93, line=21, column=8, role=Read, code=Ordinary}
+uses	20	{name="s", index=100, line=22, column=8, role=Read, code=Ordinary}
+uses	21	{name="length", index=102, line=22, column=10, role=Field, code=Ordinary}
+uses	22	{name="measured", index=107, line=23, column=8, role=Read, code=Ordinary}
+uses	23	{name="xs", index=109, line=23, column=17, role=Read, code=Ordinary}
+uses	24	{name="xs", index=115, line=24, column=8, role=Read, code=Ordinary}
+uses	25	{name="slice", index=117, line=24, column=11, role=Field, code=Ordinary}
+uses	26	{name="xs", index=121, line=24, column=20, role=Read, code=Ordinary}
+uses	27	{name="length", index=123, line=24, column=23, role=Field, code=Ordinary}
+uses	28	{name="length", index=126, line=24, column=31, role=Field, code=Ordinary}
+uses	29	{name="m", index=131, line=25, column=8, role=Read, code=Ordinary}
+uses	30	{name="get", index=133, line=25, column=10, role=Field, code=Ordinary}
+uses	31	{name="console", index=140, line=26, column=1, role=Read, code=Ordinary}
+uses	32	{name="log", index=142, line=26, column=9, role=Field, code=Ordinary}
+uses	33	{name="x", index=144, line=26, column=13, role=Read, code=Ordinary}
+uses	34	{name="total", index=146, line=26, column=16, role=Read, code=Ordinary}
+uses	35	{name="n", index=148, line=26, column=23, role=Read, code=Ordinary}
+uses	36	{name="kept", index=150, line=26, column=26, role=Read, code=Ordinary}
+uses	37	{name="s", index=153, line=26, column=35, role=Handed, code=Ordinary}
+uses	38	{name="xs", index=156, line=26, column=39, role=Read, code=Ordinary}
+uses	39	{name="length", index=158, line=26, column=42, role=Field, code=Ordinary}
+uses	40	{name="m", index=160, line=26, column=50, role=Read, code=Ordinary}
+uses	41	{name="size", index=162, line=26, column=52, role=Field, code=Ordinary}
+constants	1
+constants	0	62
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	2
+bodies	0	{first=7, past=12}
+bodies	1	{first=19, past=24}
+loop_bodies	0
+sites	4
+sites	0	{index=71, kind=Called("set")}
+sites	1	{index=117, kind=Called("slice")}
+sites	2	{index=133, kind=Called("get")}
+sites	3	{index=142, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	2
+functions	0	{name="kept", first=7, past=12}
+functions	1	{name="measured", first=19, past=24}
+bodies_typed	2
+bodies_typed	0	{first=7, past=12, typed=false}
+bodies_typed	1	{first=19, past=24, typed=false}
+edge_guards	0
+owned_declared	1
+owned_declared	0	{index=48, fixed=false}
+parameter_holds	1
+parameter_holds	0	{site=0, holds=[{name="t", hold=Owned}]}
+argument_holds	1
+argument_holds	0	{index=153, hold=Owned}
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	3
+typed_names	0	{index=26, shape=i32, text="i32"}
+typed_names	1	{index=33, shape=i32, text="i32"}
+typed_names	2	{index=40, shape=i32, text="i32"}
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	7
+expects	0	{keyword=78, past=85, span={start=345, end=364, first={line=19, column=1}, past={line=19, column=20}}}
+expects	1	{keyword=85, past=92, span={start=365, end=388, first={line=20, column=1}, past={line=20, column=24}}}
+expects	2	{keyword=92, past=99, span={start=389, end=408, first={line=21, column=1}, past={line=21, column=20}}}
+expects	3	{keyword=99, past=106, span={start=409, end=431, first={line=22, column=1}, past={line=22, column=23}}}
+expects	4	{keyword=106, past=114, span={start=432, end=458, first={line=23, column=1}, past={line=23, column=27}}}
+expects	5	{keyword=114, past=130, span={start=459, end=502, first={line=24, column=1}, past={line=24, column=44}}}
+expects	6	{keyword=130, past=140, span={start=503, end=527, first={line=25, column=1}, past={line=25, column=25}}}

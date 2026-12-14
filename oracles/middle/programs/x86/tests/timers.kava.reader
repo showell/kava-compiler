@@ -1,0 +1,173 @@
+kava-reader 1
+file	"timers.kava"
+strip_edits	0
+checked_edits	0
+body_wraps	0
+uses	83
+uses	0	{name="setTimeout", index=0, line=4, column=1, role=Read, code=Ordinary}
+uses	1	{name="console", index=5, line=4, column=18, role=Read, code=Ordinary}
+uses	2	{name="log", index=7, line=4, column=26, role=Field, code=Ordinary}
+uses	3	{name="setTimeout", index=15, line=5, column=1, role=Read, code=Ordinary}
+uses	4	{name="console", index=20, line=5, column=18, role=Read, code=Ordinary}
+uses	5	{name="log", index=22, line=5, column=26, role=Field, code=Ordinary}
+uses	6	{name="setTimeout", index=30, line=6, column=1, role=Read, code=Ordinary}
+uses	7	{name="console", index=35, line=6, column=18, role=Read, code=Ordinary}
+uses	8	{name="log", index=37, line=6, column=26, role=Field, code=Ordinary}
+uses	9	{name="setTimeout", index=45, line=7, column=1, role=Read, code=Ordinary}
+uses	10	{name="console", index=50, line=7, column=18, role=Read, code=Ordinary}
+uses	11	{name="log", index=52, line=7, column=26, role=Field, code=Ordinary}
+uses	12	{name="setTimeout", index=60, line=8, column=1, role=Read, code=Ordinary}
+uses	13	{name="console", index=65, line=8, column=18, role=Read, code=Ordinary}
+uses	14	{name="log", index=67, line=8, column=26, role=Field, code=Ordinary}
+uses	15	{name="setTimeout", index=75, line=9, column=1, role=Read, code=Ordinary}
+uses	16	{name="console", index=80, line=9, column=18, role=Read, code=Ordinary}
+uses	17	{name="log", index=82, line=9, column=26, role=Field, code=Ordinary}
+uses	18	{name="setTimeout", index=88, line=10, column=1, role=Read, code=Ordinary}
+uses	19	{name="console", index=93, line=10, column=18, role=Read, code=Ordinary}
+uses	20	{name="log", index=95, line=10, column=26, role=Field, code=Ordinary}
+uses	21	{name="setTimeout", index=104, line=11, column=1, role=Read, code=Ordinary}
+uses	22	{name="console", index=109, line=11, column=18, role=Read, code=Ordinary}
+uses	23	{name="log", index=111, line=11, column=26, role=Field, code=Ordinary}
+uses	24	{name="NaN", index=116, line=11, column=54, role=Read, code=Ordinary}
+uses	25	{name="setTimeout", index=119, line=12, column=1, role=Read, code=Ordinary}
+uses	26	{name="console", index=124, line=12, column=18, role=Read, code=Ordinary}
+uses	27	{name="log", index=126, line=12, column=26, role=Field, code=Ordinary}
+uses	28	{name="never", index=135, line=13, column=7, role=Bound, code=Ordinary}
+uses	29	{name="setTimeout", index=137, line=13, column=15, role=Read, code=Ordinary}
+uses	30	{name="console", index=142, line=13, column=32, role=Read, code=Ordinary}
+uses	31	{name="log", index=144, line=13, column=40, role=Field, code=Ordinary}
+uses	32	{name="clearTimeout", index=152, line=14, column=1, role=Read, code=Ordinary}
+uses	33	{name="never", index=154, line=14, column=14, role=Read, code=Ordinary}
+uses	34	{name="clearTimeout", index=157, line=15, column=1, role=Read, code=Ordinary}
+uses	35	{name="undefined", index=159, line=15, column=14, role=Read, code=Ordinary}
+uses	36	{name="clearInterval", index=162, line=16, column=1, role=Read, code=Ordinary}
+uses	37	{name="console", index=167, line=17, column=1, role=Read, code=Ordinary}
+uses	38	{name="log", index=169, line=17, column=9, role=Field, code=Ordinary}
+uses	39	{name="never", index=174, line=17, column=54, role=Read, code=Ordinary}
+uses	40	{name="setTimeout", index=177, line=17, column=68, role=Read, code=Ordinary}
+uses	41	{name="ticks", index=181, line=19, column=5, role=Bound, code=Ordinary}
+uses	42	{name="id", index=186, line=20, column=7, role=Bound, code=Ordinary}
+uses	43	{name="setInterval", index=188, line=20, column=12, role=Read, code=Ordinary}
+uses	44	{name="ticks", index=194, line=21, column=3, role=Updated, code=Ordinary}
+uses	45	{name="console", index=197, line=22, column=3, role=Read, code=Ordinary}
+uses	46	{name="log", index=199, line=22, column=11, role=Field, code=Ordinary}
+uses	47	{name="ticks", index=203, line=22, column=23, role=Read, code=Ordinary}
+uses	48	{name="ticks", index=208, line=23, column=7, role=Read, code=Ordinary}
+uses	49	{name="clearInterval", index=213, line=24, column=5, role=Read, code=Ordinary}
+uses	50	{name="id", index=215, line=24, column=19, role=Read, code=Ordinary}
+uses	51	{name="console", index=218, line=25, column=5, role=Read, code=Ordinary}
+uses	52	{name="log", index=220, line=25, column=13, role=Field, code=Ordinary}
+uses	53	{name="ticks", index=224, line=25, column=34, role=Read, code=Ordinary}
+uses	54	{name="setTimeout", index=235, line=28, column=1, role=Read, code=Ordinary}
+uses	55	{name="console", index=240, line=28, column=18, role=Read, code=Ordinary}
+uses	56	{name="log", index=242, line=28, column=26, role=Field, code=Ordinary}
+uses	57	{name="setTimeout", index=250, line=29, column=1, role=Read, code=Ordinary}
+uses	58	{name="console", index=255, line=29, column=18, role=Read, code=Ordinary}
+uses	59	{name="log", index=257, line=29, column=26, role=Field, code=Ordinary}
+uses	60	{name="ticks", index=261, line=29, column=59, role=Read, code=Ordinary}
+uses	61	{name="seen", index=268, line=31, column=7, role=Bound, code=Ordinary}
+uses	62	{name="link", index=274, line=32, column=10, role=Bound, code=Ordinary}
+uses	63	{name="depth", index=276, line=32, column=15, role=Bound, code=Ordinary}
+uses	64	{name="seen", index=279, line=33, column=3, role=Read, code=Ordinary}
+uses	65	{name="push", index=281, line=33, column=8, role=Field, code=Ordinary}
+uses	66	{name="depth", index=283, line=33, column=13, role=Read, code=Ordinary}
+uses	67	{name="depth", index=288, line=34, column=7, role=Read, code=Ordinary}
+uses	68	{name="setTimeout", index=292, line=34, column=18, role=Read, code=Ordinary}
+uses	69	{name="link", index=297, line=34, column=35, role=Read, code=Ordinary}
+uses	70	{name="depth", index=299, line=34, column=40, role=Read, code=Ordinary}
+uses	71	{name="console", index=308, line=35, column=8, role=Read, code=Ordinary}
+uses	72	{name="log", index=310, line=35, column=16, role=Field, code=Ordinary}
+uses	73	{name="seen", index=314, line=35, column=34, role=Read, code=Ordinary}
+uses	74	{name="setTimeout", index=318, line=37, column=1, role=Read, code=Ordinary}
+uses	75	{name="link", index=323, line=37, column=18, role=Read, code=Ordinary}
+uses	76	{name="inner", index=332, line=38, column=7, role=Bound, code=Ordinary}
+uses	77	{name="setInterval", index=334, line=38, column=15, role=Read, code=Ordinary}
+uses	78	{name="console", index=340, line=39, column=3, role=Read, code=Ordinary}
+uses	79	{name="log", index=342, line=39, column=11, role=Field, code=Ordinary}
+uses	80	{name="setTimeout", index=347, line=40, column=3, role=Read, code=Ordinary}
+uses	81	{name="clearInterval", index=352, line=40, column=20, role=Read, code=Ordinary}
+uses	82	{name="inner", index=354, line=40, column=34, role=Read, code=Ordinary}
+constants	4
+constants	0	135
+constants	1	186
+constants	2	268
+constants	3	332
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	18
+bodies	0	{first=5, past=11}
+bodies	1	{first=20, past=26}
+bodies	2	{first=35, past=41}
+bodies	3	{first=50, past=56}
+bodies	4	{first=65, past=71}
+bodies	5	{first=80, past=86}
+bodies	6	{first=93, past=99}
+bodies	7	{first=109, past=115}
+bodies	8	{first=124, past=130}
+bodies	9	{first=142, past=148}
+bodies	10	{first=194, past=230}
+bodies	11	{first=240, past=246}
+bodies	12	{first=255, past=263}
+bodies	13	{first=297, past=303}
+bodies	14	{first=279, past=317}
+bodies	15	{first=323, past=327}
+bodies	16	{first=352, past=356}
+bodies	17	{first=340, past=360}
+loop_bodies	0
+sites	18
+sites	0	{index=7, kind=Called("log")}
+sites	1	{index=22, kind=Called("log")}
+sites	2	{index=37, kind=Called("log")}
+sites	3	{index=52, kind=Called("log")}
+sites	4	{index=67, kind=Called("log")}
+sites	5	{index=82, kind=Called("log")}
+sites	6	{index=95, kind=Called("log")}
+sites	7	{index=111, kind=Called("log")}
+sites	8	{index=126, kind=Called("log")}
+sites	9	{index=144, kind=Called("log")}
+sites	10	{index=169, kind=Called("log")}
+sites	11	{index=199, kind=Called("log")}
+sites	12	{index=220, kind=Called("log")}
+sites	13	{index=242, kind=Called("log")}
+sites	14	{index=257, kind=Called("log")}
+sites	15	{index=281, kind=Called("push")}
+sites	16	{index=310, kind=Called("log")}
+sites	17	{index=342, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="link", first=279, past=317}
+bodies_typed	18
+bodies_typed	0	{first=5, past=11, typed=false}
+bodies_typed	1	{first=20, past=26, typed=false}
+bodies_typed	2	{first=35, past=41, typed=false}
+bodies_typed	3	{first=50, past=56, typed=false}
+bodies_typed	4	{first=65, past=71, typed=false}
+bodies_typed	5	{first=80, past=86, typed=false}
+bodies_typed	6	{first=93, past=99, typed=false}
+bodies_typed	7	{first=109, past=115, typed=false}
+bodies_typed	8	{first=124, past=130, typed=false}
+bodies_typed	9	{first=142, past=148, typed=false}
+bodies_typed	10	{first=194, past=230, typed=false}
+bodies_typed	11	{first=240, past=246, typed=false}
+bodies_typed	12	{first=255, past=263, typed=false}
+bodies_typed	13	{first=297, past=303, typed=false}
+bodies_typed	14	{first=279, past=317, typed=false}
+bodies_typed	15	{first=323, past=327, typed=false}
+bodies_typed	16	{first=352, past=356, typed=false}
+bodies_typed	17	{first=340, past=360, typed=false}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

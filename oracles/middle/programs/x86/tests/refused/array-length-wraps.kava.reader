@@ -1,0 +1,44 @@
+kava-reader 1
+file	"array-length-wraps.kava"
+strip_edits	0
+checked_edits	0
+body_wraps	0
+uses	9
+uses	0	{name="console", index=0, line=6, column=1, role=Read, code=Ordinary}
+uses	1	{name="log", index=2, line=6, column=9, role=Field, code=Ordinary}
+uses	2	{name="xs", index=8, line=7, column=7, role=Bound, code=Ordinary}
+uses	3	{name="Array", index=10, line=7, column=12, role=Read, code=Ordinary}
+uses	4	{name="from", index=12, line=7, column=18, role=Field, code=Ordinary}
+uses	5	{name="console", index=21, line=8, column=1, role=Read, code=Ordinary}
+uses	6	{name="log", index=23, line=8, column=9, role=Field, code=Ordinary}
+uses	7	{name="xs", index=25, line=8, column=13, role=Read, code=Ordinary}
+uses	8	{name="length", index=27, line=8, column=16, role=Field, code=Ordinary}
+constants	1
+constants	0	8
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	0
+loop_bodies	0
+sites	3
+sites	0	{index=2, kind=Called("log")}
+sites	1	{index=12, kind=Called("from")}
+sites	2	{index=23, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	0
+bodies_typed	0
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

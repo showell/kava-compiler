@@ -1,0 +1,41 @@
+kava-reader 1
+file	"type-power-point-zero.kava"
+strip_edits	1
+strip_edits	0	{start=347, end=352, text=""}
+checked_edits	2
+checked_edits	0	{start=347, end=352, text=""}
+checked_edits	1	{start=357, end=357, text=" if (!($kava_is_i32(k))) $kava_fail(\"kava: type k: i32 failed (type-power-point-zero.kava, line 4)\");"}
+body_wraps	0
+uses	4
+uses	0	{name="k", index=1, line=4, column=7, role=Bound, code=Ordinary}
+uses	1	{name="console", index=7, line=5, column=1, role=Read, code=Ordinary}
+uses	2	{name="log", index=9, line=5, column=9, role=Field, code=Ordinary}
+uses	3	{name="k", index=11, line=5, column=13, role=Read, code=Ordinary}
+constants	1
+constants	0	1
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	0
+loop_bodies	0
+sites	1
+sites	0	{index=9, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	0
+bodies_typed	0
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	1
+typed_names	0	{index=1, shape=i32, text="i32"}
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

@@ -1,0 +1,63 @@
+kava-reader 1
+file	"holes-p20_take_past.kava"
+strip_edits	4
+strip_edits	0	{start=194, end=199, text=""}
+strip_edits	1	{start=204, end=208, text=""}
+strip_edits	2	{start=216, end=223, text=""}
+strip_edits	3	{start=239, end=244, text=""}
+checked_edits	9
+checked_edits	0	{start=194, end=199, text=""}
+checked_edits	1	{start=204, end=208, text=""}
+checked_edits	2	{start=208, end=213, text="let"}
+checked_edits	3	{start=216, end=223, text=""}
+checked_edits	4	{start=229, end=229, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type xs: i64[] failed (holes-p20_take_past.kava, line 3)\");"}
+checked_edits	5	{start=239, end=244, text=""}
+checked_edits	6	{start=258, end=258, text=" if (!($kava_is_i64(v))) $kava_fail(\"kava: type v: i64 failed (holes-p20_take_past.kava, line 4)\");"}
+checked_edits	7	{start=261, end=267, text="{ const result ="}
+checked_edits	8	{start=270, end=270, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-p20_take_past.kava, line 2)\"); return result; }"}
+body_wraps	0
+uses	9
+uses	0	{name="g", index=1, line=2, column=10, role=Bound, code=Ordinary}
+uses	1	{name="xs", index=9, line=3, column=13, role=Bound, code=Ordinary}
+uses	2	{name="v", index=19, line=4, column=9, role=Bound, code=Ordinary}
+uses	3	{name="xs", index=23, line=4, column=18, role=Read, code=Ordinary}
+uses	4	{name="take", index=25, line=4, column=21, role=Field, code=Ordinary}
+uses	5	{name="v", index=31, line=5, column=10, role=Read, code=Ordinary}
+uses	6	{name="console", index=34, line=7, column=1, role=Read, code=Ordinary}
+uses	7	{name="log", index=36, line=7, column=9, role=Field, code=Ordinary}
+uses	8	{name="g", index=38, line=7, column=13, role=Read, code=Ordinary}
+constants	1
+constants	0	19
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=7, past=33}
+loop_bodies	0
+sites	2
+sites	0	{index=25, kind=Called("take")}
+sites	1	{index=36, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="g", first=7, past=33}
+bodies_typed	1
+bodies_typed	0	{first=7, past=33, typed=true}
+edge_guards	0
+owned_declared	1
+owned_declared	0	{index=9, fixed=true}
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	2
+typed_names	0	{index=9, shape=Items(i64), text="i64[]"}
+typed_names	1	{index=19, shape=i64, text="i64"}
+signatures	1
+signatures	0	{site=0, parameters=[], result=Typed(i64, "i64")}
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

@@ -1,0 +1,84 @@
+kava-reader 1
+file	"inline-result-double.kava"
+strip_edits	0
+checked_edits	0
+body_wraps	0
+uses	36
+uses	0	{name="scaled", index=1, line=7, column=10, role=Bound, code=Ordinary}
+uses	1	{name="n", index=3, line=7, column=17, role=Bound, code=Ordinary}
+uses	2	{name="n", index=8, line=8, column=7, role=Read, code=Ordinary}
+uses	3	{name="n", index=17, line=9, column=7, role=Read, code=Ordinary}
+uses	4	{name="n", index=22, line=9, column=21, role=Read, code=Ordinary}
+uses	5	{name="n", index=27, line=10, column=10, role=Read, code=Ordinary}
+uses	6	{name="label", index=31, line=13, column=10, role=Bound, code=Ordinary}
+uses	7	{name="n", index=33, line=13, column=16, role=Bound, code=Ordinary}
+uses	8	{name="n", index=38, line=14, column=7, role=Read, code=Ordinary}
+uses	9	{name="n", index=48, line=15, column=10, role=Read, code=Ordinary}
+uses	10	{name="main", index=52, line=18, column=10, role=Bound, code=Ordinary}
+uses	11	{name="total", index=57, line=19, column=7, role=Bound, code=Ordinary}
+uses	12	{name="twice", index=62, line=20, column=7, role=Bound, code=Ordinary}
+uses	13	{name="words", index=67, line=21, column=9, role=Bound, code=Ordinary}
+uses	14	{name="i", index=75, line=22, column=12, role=Bound, code=Ordinary}
+uses	15	{name="i", index=79, line=22, column=19, role=Read, code=Ordinary}
+uses	16	{name="i", index=83, line=22, column=27, role=Assigned, code=Ordinary}
+uses	17	{name="i", index=85, line=22, column=31, role=Read, code=Ordinary}
+uses	18	{name="total", index=90, line=23, column=5, role=Assigned, code=Ordinary}
+uses	19	{name="total", index=92, line=23, column=13, role=Read, code=Ordinary}
+uses	20	{name="scaled", index=94, line=23, column=21, role=Read, code=Ordinary}
+uses	21	{name="i", index=96, line=23, column=28, role=Read, code=Ordinary}
+uses	22	{name="twice", index=99, line=24, column=5, role=Assigned, code=Ordinary}
+uses	23	{name="twice", index=101, line=24, column=13, role=Read, code=Ordinary}
+uses	24	{name="scaled", index=103, line=24, column=21, role=Read, code=Ordinary}
+uses	25	{name="i", index=105, line=24, column=28, role=Read, code=Ordinary}
+uses	26	{name="words", index=110, line=25, column=5, role=Read, code=Ordinary}
+uses	27	{name="push", index=112, line=25, column=11, role=Field, code=Ordinary}
+uses	28	{name="label", index=114, line=25, column=16, role=Read, code=Ordinary}
+uses	29	{name="i", index=116, line=25, column=22, role=Read, code=Ordinary}
+uses	30	{name="console", index=121, line=27, column=3, role=Read, code=Ordinary}
+uses	31	{name="log", index=123, line=27, column=11, role=Field, code=Ordinary}
+uses	32	{name="total", index=125, line=27, column=15, role=Read, code=Ordinary}
+uses	33	{name="twice", index=129, line=27, column=28, role=Read, code=Ordinary}
+uses	34	{name="words", index=131, line=27, column=35, role=Read, code=Ordinary}
+uses	35	{name="main", index=135, line=30, column=1, role=Read, code=Ordinary}
+constants	1
+constants	0	67
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=72, past=121}
+bodies	3
+bodies	0	{first=6, past=29}
+bodies	1	{first=36, past=50}
+bodies	2	{first=56, past=134}
+loop_bodies	1
+loop_bodies	0	{line=22, first=89, past=121}
+sites	5
+sites	0	{index=85, kind=GrownBy("i")}
+sites	1	{index=92, kind=GrownBy("total")}
+sites	2	{index=101, kind=GrownBy("twice")}
+sites	3	{index=112, kind=Called("push")}
+sites	4	{index=123, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	3
+functions	0	{name="scaled", first=6, past=29}
+functions	1	{name="label", first=36, past=50}
+functions	2	{name="main", first=56, past=134}
+bodies_typed	3
+bodies_typed	0	{first=6, past=29, typed=false}
+bodies_typed	1	{first=36, past=50, typed=false}
+bodies_typed	2	{first=56, past=134, typed=false}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

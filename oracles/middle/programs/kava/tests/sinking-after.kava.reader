@@ -1,0 +1,151 @@
+kava-reader 1
+file	"sinking-after.kava"
+strip_edits	12
+strip_edits	0	{start=385, end=396, text=""}
+strip_edits	1	{start=403, end=408, text=""}
+strip_edits	2	{start=409, end=414, text=""}
+strip_edits	3	{start=428, end=433, text=""}
+strip_edits	4	{start=457, end=462, text=""}
+strip_edits	5	{start=491, end=496, text=""}
+strip_edits	6	{start=560, end=565, text=""}
+strip_edits	7	{start=604, end=609, text=""}
+strip_edits	8	{start=637, end=642, text=""}
+strip_edits	9	{start=668, end=673, text=""}
+strip_edits	10	{start=810, end=815, text=""}
+strip_edits	11	{start=875, end=880, text=""}
+checked_edits	21
+checked_edits	0	{start=385, end=396, text=""}
+checked_edits	1	{start=403, end=408, text=""}
+checked_edits	2	{start=409, end=414, text=""}
+checked_edits	3	{start=428, end=433, text=""}
+checked_edits	4	{start=438, end=438, text=" if (!($kava_is_i64(count))) $kava_fail(\"kava: type count: i64 failed (sinking-after.kava, line 7)\");"}
+checked_edits	5	{start=457, end=462, text=""}
+checked_edits	6	{start=478, end=478, text=" if (!($kava_is_i64(cell_count))) $kava_fail(\"kava: type cell_count: i64 failed (sinking-after.kava, line 8)\");"}
+checked_edits	7	{start=491, end=496, text=""}
+checked_edits	8	{start=560, end=565, text=""}
+checked_edits	9	{start=587, end=587, text=" if (!($kava_is_i64(row))) $kava_fail(\"kava: type row: i64 failed (sinking-after.kava, line 11)\");"}
+checked_edits	10	{start=604, end=609, text=""}
+checked_edits	11	{start=622, end=622, text=" if (!($kava_is_i64(left))) $kava_fail(\"kava: type left: i64 failed (sinking-after.kava, line 12)\");"}
+checked_edits	12	{start=637, end=642, text=""}
+checked_edits	13	{start=647, end=647, text=" if (!($kava_is_i64(side))) $kava_fail(\"kava: type side: i64 failed (sinking-after.kava, line 13)\");"}
+checked_edits	14	{start=668, end=673, text=""}
+checked_edits	15	{start=810, end=815, text=""}
+checked_edits	16	{start=846, end=846, text=" if (!($kava_is_i64(bottom_left))) $kava_fail(\"kava: type bottom_left: i64 failed (sinking-after.kava, line 17)\");"}
+checked_edits	17	{start=875, end=880, text=""}
+checked_edits	18	{start=902, end=902, text=" if (!($kava_is_i64(bottom_right))) $kava_fail(\"kava: type bottom_right: i64 failed (sinking-after.kava, line 18)\");"}
+checked_edits	19	{start=1030, end=1036, text="{ const result ="}
+checked_edits	20	{start=1043, end=1043, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (sinking-after.kava, line 6)\"); return result; }"}
+body_wraps	0
+uses	59
+uses	0	{name="count_squares", index=1, line=6, column=10, role=Bound, code=Ordinary}
+uses	1	{name="cells", index=3, line=6, column=24, role=Bound, code=Ordinary}
+uses	2	{name="width", index=9, line=6, column=42, role=Bound, code=Ordinary}
+uses	3	{name="count", index=17, line=7, column=7, role=Bound, code=Ordinary}
+uses	4	{name="cell_count", index=24, line=8, column=9, role=Bound, code=Ordinary}
+uses	5	{name="cells", index=28, line=8, column=27, role=Read, code=Ordinary}
+uses	6	{name="length", index=30, line=8, column=33, role=Field, code=Ordinary}
+uses	7	{name="i", index=35, line=9, column=12, role=Bound, code=Ordinary}
+uses	8	{name="i", index=41, line=9, column=24, role=Read, code=Ordinary}
+uses	9	{name="cell_count", index=43, line=9, column=28, role=Read, code=Ordinary}
+uses	10	{name="i", index=45, line=9, column=40, role=Updated, code=Ordinary}
+uses	11	{name="cells", index=51, line=10, column=9, role=Read, code=Ordinary}
+uses	12	{name="i", index=53, line=10, column=15, role=Read, code=Ordinary}
+uses	13	{name="row", index=58, line=11, column=13, role=Bound, code=Ordinary}
+uses	14	{name="divTrunc", index=62, line=11, column=24, role=Read, code=Ordinary}
+uses	15	{name="i", index=64, line=11, column=33, role=Read, code=Ordinary}
+uses	16	{name="width", index=66, line=11, column=36, role=Read, code=Ordinary}
+uses	17	{name="left", index=70, line=12, column=13, role=Bound, code=Ordinary}
+uses	18	{name="i", index=74, line=12, column=25, role=Read, code=Ordinary}
+uses	19	{name="width", index=76, line=12, column=29, role=Read, code=Ordinary}
+uses	20	{name="side", index=79, line=13, column=11, role=Bound, code=Ordinary}
+uses	21	{name="right", index=88, line=14, column=16, role=Bound, code=Ordinary}
+uses	22	{name="left", index=92, line=14, column=29, role=Read, code=Ordinary}
+uses	23	{name="right", index=96, line=14, column=39, role=Read, code=Ordinary}
+uses	24	{name="width", index=98, line=14, column=47, role=Read, code=Ordinary}
+uses	25	{name="right", index=100, line=14, column=54, role=Updated, code=Ordinary}
+uses	26	{name="side", index=104, line=15, column=9, role=Assigned, code=Ordinary}
+uses	27	{name="right", index=106, line=15, column=16, role=Read, code=Ordinary}
+uses	28	{name="left", index=108, line=15, column=24, role=Read, code=Ordinary}
+uses	29	{name="cells", index=112, line=16, column=13, role=Read, code=Ordinary}
+uses	30	{name="row", index=114, line=16, column=19, role=Read, code=Ordinary}
+uses	31	{name="width", index=116, line=16, column=25, role=Read, code=Ordinary}
+uses	32	{name="right", index=118, line=16, column=33, role=Read, code=Ordinary}
+uses	33	{name="bottom_left", index=123, line=17, column=17, role=Bound, code=Ordinary}
+uses	34	{name="row", index=128, line=17, column=37, role=Read, code=Ordinary}
+uses	35	{name="side", index=130, line=17, column=43, role=Read, code=Ordinary}
+uses	36	{name="width", index=133, line=17, column=51, role=Read, code=Ordinary}
+uses	37	{name="left", index=135, line=17, column=59, role=Read, code=Ordinary}
+uses	38	{name="bottom_right", index=138, line=18, column=17, role=Bound, code=Ordinary}
+uses	39	{name="bottom_left", index=142, line=18, column=37, role=Read, code=Ordinary}
+uses	40	{name="side", index=144, line=18, column=51, role=Read, code=Ordinary}
+uses	41	{name="bottom_right", index=148, line=19, column=15, role=Read, code=Ordinary}
+uses	42	{name="cells", index=150, line=19, column=30, role=Read, code=Ordinary}
+uses	43	{name="length", index=152, line=19, column=36, role=Field, code=Ordinary}
+uses	44	{name="cells", index=154, line=19, column=46, role=Read, code=Ordinary}
+uses	45	{name="bottom_left", index=156, line=19, column=52, role=Read, code=Ordinary}
+uses	46	{name="cells", index=159, line=19, column=68, role=Read, code=Ordinary}
+uses	47	{name="bottom_right", index=161, line=19, column=74, role=Read, code=Ordinary}
+uses	48	{name="count", index=164, line=19, column=89, role=Updated, code=Ordinary}
+uses	49	{name="count", index=172, line=24, column=10, role=Read, code=Ordinary}
+uses	50	{name="console", index=175, line=27, column=1, role=Read, code=Ordinary}
+uses	51	{name="log", index=177, line=27, column=9, role=Field, code=Ordinary}
+uses	52	{name="count_squares", index=179, line=27, column=13, role=Read, code=Ordinary}
+uses	53	{name="console", index=205, line=28, column=1, role=Read, code=Ordinary}
+uses	54	{name="log", index=207, line=28, column=9, role=Field, code=Ordinary}
+uses	55	{name="count_squares", index=209, line=28, column=13, role=Read, code=Ordinary}
+uses	56	{name="console", index=235, line=29, column=1, role=Read, code=Ordinary}
+uses	57	{name="log", index=237, line=29, column=9, role=Field, code=Ordinary}
+uses	58	{name="count_squares", index=239, line=29, column=13, role=Read, code=Ordinary}
+constants	5
+constants	0	24
+constants	1	58
+constants	2	70
+constants	3	123
+constants	4	138
+ghost_names	0
+ghost_fields	0
+loops	2
+loops	0	{first=85, past=169}
+loops	1	{first=32, past=171}
+bodies	1
+bodies	0	{first=16, past=174}
+loop_bodies	2
+loop_bodies	0	{line=14, first=103, past=169}
+loop_bodies	1	{line=9, first=48, past=171}
+sites	3
+sites	0	{index=177, kind=Called("log")}
+sites	1	{index=207, kind=Called("log")}
+sites	2	{index=237, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="count_squares", first=16, past=174}
+bodies_typed	1
+bodies_typed	0	{first=16, past=174, typed=true}
+edge_guards	1
+edge_guards	0	{name="count_squares", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"boolean\"))", what="type cells: boolean[]", line=6}, {position=1, test="$kava_is_i64($kava_a[1])", what="type width: i64", line=6}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	9
+typed_names	0	{index=17, shape=i64, text="i64"}
+typed_names	1	{index=24, shape=i64, text="i64"}
+typed_names	2	{index=35, shape=i64, text="i64"}
+typed_names	3	{index=58, shape=i64, text="i64"}
+typed_names	4	{index=70, shape=i64, text="i64"}
+typed_names	5	{index=79, shape=i64, text="i64"}
+typed_names	6	{index=88, shape=i64, text="i64"}
+typed_names	7	{index=123, shape=i64, text="i64"}
+typed_names	8	{index=138, shape=i64, text="i64"}
+signatures	1
+signatures	0	{site=0, parameters=[{name="cells", shape=Typed(Items(boolean), "boolean[]"), rest=false}, {name="width", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
+typed_parameters	2
+typed_parameters	0	{index=3, shape=Items(boolean)}
+typed_parameters	1	{index=9, shape=i64}
+typed_fields	0
+tree_cuts	0
+expects	0

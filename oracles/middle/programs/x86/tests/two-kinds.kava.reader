@@ -1,0 +1,44 @@
+kava-reader 1
+file	"two-kinds.kava"
+strip_edits	0
+checked_edits	0
+body_wraps	0
+uses	9
+uses	0	{name="f", index=1, line=2, column=10, role=Bound, code=Ordinary}
+uses	1	{name="n", index=3, line=2, column=12, role=Bound, code=Ordinary}
+uses	2	{name="n", index=8, line=3, column=7, role=Read, code=Ordinary}
+uses	3	{name="console", index=17, line=6, column=1, role=Read, code=Ordinary}
+uses	4	{name="log", index=19, line=6, column=9, role=Field, code=Ordinary}
+uses	5	{name="f", index=21, line=6, column=13, role=Read, code=Ordinary}
+uses	6	{name="f", index=26, line=6, column=19, role=Read, code=Ordinary}
+uses	7	{name="f", index=31, line=6, column=25, role=Read, code=Ordinary}
+uses	8	{name="f", index=38, line=6, column=37, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=6, past=16}
+loop_bodies	0
+sites	1
+sites	0	{index=19, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="f", first=6, past=16}
+bodies_typed	1
+bodies_typed	0	{first=6, past=16, typed=false}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

@@ -1,0 +1,65 @@
+kava-reader 1
+file	"early-call-closure-param.kava"
+strip_edits	4
+strip_edits	0	{start=239, end=247, text=""}
+strip_edits	1	{start=264, end=272, text=""}
+strip_edits	2	{start=273, end=281, text=""}
+strip_edits	3	{start=339, end=347, text=""}
+checked_edits	7
+checked_edits	0	{start=239, end=247, text=""}
+checked_edits	1	{start=264, end=272, text=""}
+checked_edits	2	{start=273, end=281, text=""}
+checked_edits	3	{start=294, end=300, text="{ const result ="}
+checked_edits	4	{start=310, end=310, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (early-call-closure-param.kava, line 3)\"); return result; }"}
+checked_edits	5	{start=339, end=347, text=""}
+checked_edits	6	{start=352, end=352, text=" if (!(typeof K === \"number\")) $kava_fail(\"kava: type K: number failed (early-call-closure-param.kava, line 9)\");"}
+body_wraps	1
+body_wraps	0	{opened={start=285, end=285, text="{ if (!(typeof K === \"number\")) $kava_fail(\"kava: type K: number failed (early-call-closure-param.kava, line 4)\"); const result = ("}, ended={start=290, end=290, text="); if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (early-call-closure-param.kava, line 4)\"); return result; }"}}
+uses	10
+uses	0	{name="f", index=1, line=3, column=10, role=Bound, code=Ordinary}
+uses	1	{name="g", index=8, line=4, column=9, role=Bound, code=Ordinary}
+uses	2	{name="K", index=11, line=4, column=14, role=Bound, code=Ordinary}
+uses	3	{name="K", index=18, line=4, column=36, role=Read, code=Ordinary}
+uses	4	{name="g", index=23, line=5, column=10, role=Read, code=Ordinary}
+uses	5	{name="K", index=28, line=5, column=17, role=Read, code=Ordinary}
+uses	6	{name="console", index=31, line=8, column=1, role=Read, code=Ordinary}
+uses	7	{name="log", index=33, line=8, column=9, role=Field, code=Ordinary}
+uses	8	{name="f", index=35, line=8, column=13, role=Read, code=Ordinary}
+uses	9	{name="K", index=41, line=9, column=7, role=Bound, code=Ordinary}
+constants	2
+constants	0	8
+constants	1	41
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	2
+bodies	0	{first=18, past=21}
+bodies	1	{first=7, past=30}
+loop_bodies	0
+sites	1
+sites	0	{index=33, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="f", first=7, past=30}
+bodies_typed	2
+bodies_typed	0	{first=18, past=21, typed=true}
+bodies_typed	1	{first=7, past=30, typed=true}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	1
+typed_names	0	{index=41, shape=number, text="number"}
+signatures	2
+signatures	0	{site=0, parameters=[], result=Typed(number, "number")}
+signatures	1	{site=10, parameters=[{name="K", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
+typed_parameters	1
+typed_parameters	0	{index=11, shape=number}
+typed_fields	0
+tree_cuts	0
+expects	0

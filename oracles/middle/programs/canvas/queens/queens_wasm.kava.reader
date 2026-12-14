@@ -1,0 +1,414 @@
+kava-reader 1
+file	"queens_wasm.kava"
+strip_edits	27
+strip_edits	0	{start=1652, end=1662, text=""}
+strip_edits	1	{start=1759, end=1769, text=""}
+strip_edits	2	{start=1775, end=1783, text=""}
+strip_edits	3	{start=1784, end=1792, text=""}
+strip_edits	4	{start=1801, end=1809, text=""}
+strip_edits	5	{start=1919, end=1928, text=""}
+strip_edits	6	{start=1929, end=1937, text=""}
+strip_edits	7	{start=1988, end=1994, text=""}
+strip_edits	8	{start=1997, end=2007, text=""}
+strip_edits	9	{start=2011, end=2018, text=""}
+strip_edits	10	{start=2019, end=2025, text=""}
+strip_edits	11	{start=2121, end=2129, text=""}
+strip_edits	12	{start=2130, end=2144, text=""}
+strip_edits	13	{start=2155, end=2162, text=""}
+strip_edits	14	{start=2187, end=2191, text=""}
+strip_edits	15	{start=2208, end=2215, text=""}
+strip_edits	16	{start=2229, end=2233, text=""}
+strip_edits	17	{start=2240, end=2250, text=""}
+strip_edits	18	{start=2708, end=2714, text=""}
+strip_edits	19	{start=2744, end=2750, text=""}
+strip_edits	20	{start=2779, end=2785, text=""}
+strip_edits	21	{start=3083, end=3097, text=""}
+strip_edits	22	{start=3108, end=3114, text=""}
+strip_edits	23	{start=3126, end=3130, text=""}
+strip_edits	24	{start=3137, end=3147, text=""}
+strip_edits	25	{start=3554, end=3564, text=""}
+strip_edits	26	{start=3600, end=3610, text=""}
+checked_edits	47
+checked_edits	0	{start=1652, end=1662, text=""}
+checked_edits	1	{start=1735, end=1735, text=" if (!((Array.isArray(KINDS) && KINDS.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type KINDS: string[] failed (queens_wasm.kava, line 32)\");"}
+checked_edits	2	{start=1759, end=1769, text=""}
+checked_edits	3	{start=1775, end=1783, text=""}
+checked_edits	4	{start=1784, end=1792, text=""}
+checked_edits	5	{start=1801, end=1809, text=""}
+checked_edits	6	{start=1814, end=1814, text=" if (!(typeof i === \"number\")) $kava_fail(\"kava: type i: number failed (queens_wasm.kava, line 35)\");"}
+checked_edits	7	{start=1863, end=1869, text="{ const result ="}
+checked_edits	8	{start=1872, end=1872, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (queens_wasm.kava, line 34)\"); return result; }"}
+checked_edits	9	{start=1890, end=1896, text="{ const result ="}
+checked_edits	10	{start=1900, end=1900, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (queens_wasm.kava, line 34)\"); return result; }"}
+checked_edits	11	{start=1919, end=1928, text=""}
+checked_edits	12	{start=1929, end=1937, text=""}
+checked_edits	13	{start=1941, end=1947, text="{ const result ="}
+checked_edits	14	{start=1962, end=1962, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (queens_wasm.kava, line 43)\"); return result; }"}
+checked_edits	15	{start=1988, end=1994, text=""}
+checked_edits	16	{start=1997, end=2007, text=""}
+checked_edits	17	{start=2011, end=2018, text=""}
+checked_edits	18	{start=2019, end=2025, text=""}
+checked_edits	19	{start=2121, end=2129, text=""}
+checked_edits	20	{start=2130, end=2144, text=""}
+checked_edits	21	{start=2155, end=2162, text=""}
+checked_edits	22	{start=2177, end=2177, text=" if (!(B instanceof Board)) $kava_fail(\"kava: type B: Board failed (queens_wasm.kava, line 53)\");"}
+checked_edits	23	{start=2187, end=2191, text=""}
+checked_edits	24	{start=2199, end=2199, text=" if (!(at instanceof At)) $kava_fail(\"kava: type at: At failed (queens_wasm.kava, line 54)\");"}
+checked_edits	25	{start=2208, end=2215, text=""}
+checked_edits	26	{start=2227, end=2227, text=" if (!(e instanceof Timed)) $kava_fail(\"kava: type e: Timed failed (queens_wasm.kava, line 55)\");"}
+checked_edits	27	{start=2229, end=2233, text=""}
+checked_edits	28	{start=2240, end=2250, text=""}
+checked_edits	29	{start=2256, end=2256, text=" if (!((Array.isArray(out) && out.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type out: number[] failed (queens_wasm.kava, line 56)\");"}
+checked_edits	30	{start=2708, end=2714, text=""}
+checked_edits	31	{start=2744, end=2750, text=""}
+checked_edits	32	{start=2779, end=2785, text=""}
+checked_edits	33	{start=3045, end=3051, text="{ const result ="}
+checked_edits	34	{start=3056, end=3056, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type result: own number[] failed (queens_wasm.kava, line 52)\"); return result; }"}
+checked_edits	35	{start=3083, end=3097, text=""}
+checked_edits	36	{start=3108, end=3114, text=""}
+checked_edits	37	{start=3124, end=3124, text=" if (!(P instanceof Plan)) $kava_fail(\"kava: type P: Plan failed (queens_wasm.kava, line 94)\");"}
+checked_edits	38	{start=3126, end=3130, text=""}
+checked_edits	39	{start=3137, end=3147, text=""}
+checked_edits	40	{start=3153, end=3153, text=" if (!((Array.isArray(out) && out.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type out: number[] failed (queens_wasm.kava, line 95)\");"}
+checked_edits	41	{start=3298, end=3304, text="{ const result ="}
+checked_edits	42	{start=3309, end=3309, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type result: own number[] failed (queens_wasm.kava, line 93)\"); return result; }"}
+checked_edits	43	{start=3554, end=3564, text=""}
+checked_edits	44	{start=3584, end=3584, text=" if (!((Array.isArray(warm_state) && warm_state.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type warm_state: number[] failed (queens_wasm.kava, line 107)\");"}
+checked_edits	45	{start=3600, end=3610, text=""}
+checked_edits	46	{start=3628, end=3628, text=" if (!((Array.isArray(warm_plan) && warm_plan.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type warm_plan: number[] failed (queens_wasm.kava, line 108)\");"}
+body_wraps	0
+uses	204
+uses	0	{name="KINDS", index=1, line=32, column=7, role=Bound, code=Ordinary}
+uses	1	{name="code_of", index=24, line=34, column=10, role=Bound, code=Ordinary}
+uses	2	{name="names", index=26, line=34, column=18, role=Bound, code=Ordinary}
+uses	3	{name="name", index=32, line=34, column=35, role=Bound, code=Ordinary}
+uses	4	{name="i", index=40, line=35, column=6, role=Bound, code=Ordinary}
+uses	5	{name="one", index=49, line=36, column=13, role=Bound, code=Ordinary}
+uses	6	{name="names", index=51, line=36, column=20, role=Read, code=Ordinary}
+uses	7	{name="one", index=56, line=37, column=7, role=Read, code=Ordinary}
+uses	8	{name="name", index=58, line=37, column=15, role=Read, code=Ordinary}
+uses	9	{name="i", index=61, line=37, column=28, role=Read, code=Ordinary}
+uses	10	{name="i", index=63, line=38, column=3, role=Assigned, code=Ordinary}
+uses	11	{name="i", index=65, line=38, column=7, role=Read, code=Ordinary}
+uses	12	{name="flag", index=76, line=43, column=10, role=Bound, code=Ordinary}
+uses	13	{name="b", index=78, line=43, column=15, role=Bound, code=Ordinary}
+uses	14	{name="b", index=86, line=44, column=9, role=Read, code=Ordinary}
+uses	15	{name="counted_into", index=94, line=47, column=10, role=Bound, code=Ordinary}
+uses	16	{name="out", index=97, line=47, column=29, role=Bound, code=Ordinary}
+uses	17	{name="xs", index=103, line=47, column=44, role=Bound, code=Ordinary}
+uses	18	{name="out", index=112, line=48, column=2, role=Read, code=Ordinary}
+uses	19	{name="push", index=114, line=48, column=6, role=Field, code=Ordinary}
+uses	20	{name="toNumber", index=116, line=48, column=11, role=Read, code=Ordinary}
+uses	21	{name="xs", index=118, line=48, column=20, role=Read, code=Ordinary}
+uses	22	{name="length", index=120, line=48, column=23, role=Field, code=Ordinary}
+uses	23	{name="x", index=127, line=49, column=13, role=Bound, code=Ordinary}
+uses	24	{name="xs", index=129, line=49, column=18, role=Read, code=Ordinary}
+uses	25	{name="out", index=131, line=49, column=22, role=Read, code=Ordinary}
+uses	26	{name="push", index=133, line=49, column=26, role=Field, code=Ordinary}
+uses	27	{name="x", index=135, line=49, column=31, role=Read, code=Ordinary}
+uses	28	{name="state_numbers", index=140, line=52, column=10, role=Bound, code=Ordinary}
+uses	29	{name="t", index=142, line=52, column=24, role=Bound, code=Ordinary}
+uses	30	{name="B", index=153, line=53, column=8, role=Bound, code=Ordinary}
+uses	31	{name="board_at", index=157, line=53, column=19, role=Read, code=Ordinary}
+uses	32	{name="t", index=159, line=53, column=28, role=Read, code=Ordinary}
+uses	33	{name="at", index=163, line=54, column=8, role=Bound, code=Ordinary}
+uses	34	{name="B", index=167, line=54, column=17, role=Read, code=Ordinary}
+uses	35	{name="at", index=169, line=54, column=19, role=Field, code=Ordinary}
+uses	36	{name="e", index=172, line=55, column=8, role=Bound, code=Ordinary}
+uses	37	{name="at", index=176, line=55, column=19, role=Read, code=Ordinary}
+uses	38	{name="event", index=178, line=55, column=22, role=Field, code=Ordinary}
+uses	39	{name="out", index=182, line=56, column=10, role=Bound, code=Ordinary}
+uses	40	{name="out", index=191, line=57, column=2, role=Read, code=Ordinary}
+uses	41	{name="push", index=193, line=57, column=6, role=Field, code=Ordinary}
+uses	42	{name="at", index=195, line=57, column=11, role=Read, code=Ordinary}
+uses	43	{name="index", index=197, line=57, column=14, role=Field, code=Ordinary}
+uses	44	{name="out", index=200, line=58, column=2, role=Read, code=Ordinary}
+uses	45	{name="push", index=202, line=58, column=6, role=Field, code=Ordinary}
+uses	46	{name="at", index=204, line=58, column=11, role=Read, code=Ordinary}
+uses	47	{name="u", index=206, line=58, column=14, role=Field, code=Ordinary}
+uses	48	{name="out", index=209, line=59, column=2, role=Read, code=Ordinary}
+uses	49	{name="push", index=211, line=59, column=6, role=Field, code=Ordinary}
+uses	50	{name="at", index=213, line=59, column=11, role=Read, code=Ordinary}
+uses	51	{name="local", index=215, line=59, column=14, role=Field, code=Ordinary}
+uses	52	{name="out", index=218, line=60, column=2, role=Read, code=Ordinary}
+uses	53	{name="push", index=220, line=60, column=6, role=Field, code=Ordinary}
+uses	54	{name="at", index=222, line=60, column=11, role=Read, code=Ordinary}
+uses	55	{name="looped", index=224, line=60, column=14, role=Field, code=Ordinary}
+uses	56	{name="out", index=227, line=61, column=2, role=Read, code=Ordinary}
+uses	57	{name="push", index=229, line=61, column=6, role=Field, code=Ordinary}
+uses	58	{name="code_of", index=231, line=61, column=11, role=Read, code=Ordinary}
+uses	59	{name="KINDS", index=233, line=61, column=19, role=Read, code=Ordinary}
+uses	60	{name="e", index=235, line=61, column=26, role=Read, code=Ordinary}
+uses	61	{name="kind", index=237, line=61, column=28, role=Field, code=Ordinary}
+uses	62	{name="out", index=241, line=62, column=2, role=Read, code=Ordinary}
+uses	63	{name="push", index=243, line=62, column=6, role=Field, code=Ordinary}
+uses	64	{name="e", index=245, line=62, column=11, role=Read, code=Ordinary}
+uses	65	{name="row", index=247, line=62, column=13, role=Field, code=Ordinary}
+uses	66	{name="out", index=250, line=63, column=2, role=Read, code=Ordinary}
+uses	67	{name="push", index=252, line=63, column=6, role=Field, code=Ordinary}
+uses	68	{name="e", index=254, line=63, column=11, role=Read, code=Ordinary}
+uses	69	{name="from", index=256, line=63, column=13, role=Field, code=Ordinary}
+uses	70	{name="out", index=259, line=64, column=2, role=Read, code=Ordinary}
+uses	71	{name="push", index=261, line=64, column=6, role=Field, code=Ordinary}
+uses	72	{name="e", index=263, line=64, column=11, role=Read, code=Ordinary}
+uses	73	{name="to", index=265, line=64, column=13, role=Field, code=Ordinary}
+uses	74	{name="out", index=268, line=65, column=2, role=Read, code=Ordinary}
+uses	75	{name="push", index=270, line=65, column=6, role=Field, code=Ordinary}
+uses	76	{name="e", index=272, line=65, column=11, role=Read, code=Ordinary}
+uses	77	{name="start", index=274, line=65, column=13, role=Field, code=Ordinary}
+uses	78	{name="out", index=277, line=66, column=2, role=Read, code=Ordinary}
+uses	79	{name="push", index=279, line=66, column=6, role=Field, code=Ordinary}
+uses	80	{name="e", index=281, line=66, column=11, role=Read, code=Ordinary}
+uses	81	{name="dur", index=283, line=66, column=13, role=Field, code=Ordinary}
+uses	82	{name="out", index=286, line=67, column=2, role=Read, code=Ordinary}
+uses	83	{name="push", index=288, line=67, column=6, role=Field, code=Ordinary}
+uses	84	{name="e", index=290, line=67, column=11, role=Read, code=Ordinary}
+uses	85	{name="speed", index=292, line=67, column=13, role=Field, code=Ordinary}
+uses	86	{name="out", index=295, line=68, column=2, role=Read, code=Ordinary}
+uses	87	{name="push", index=297, line=68, column=6, role=Field, code=Ordinary}
+uses	88	{name="flag", index=299, line=68, column=11, role=Read, code=Ordinary}
+uses	89	{name="e", index=301, line=68, column=16, role=Read, code=Ordinary}
+uses	90	{name="snap", index=303, line=68, column=18, role=Field, code=Ordinary}
+uses	91	{name="out", index=307, line=69, column=2, role=Read, code=Ordinary}
+uses	92	{name="push", index=309, line=69, column=6, role=Field, code=Ordinary}
+uses	93	{name="flag", index=311, line=69, column=11, role=Read, code=Ordinary}
+uses	94	{name="e", index=313, line=69, column=16, role=Read, code=Ordinary}
+uses	95	{name="victory", index=315, line=69, column=18, role=Field, code=Ordinary}
+uses	96	{name="out", index=319, line=70, column=2, role=Read, code=Ordinary}
+uses	97	{name="push", index=321, line=70, column=6, role=Field, code=Ordinary}
+uses	98	{name="e", index=323, line=70, column=11, role=Read, code=Ordinary}
+uses	99	{name="solutions", index=325, line=70, column=13, role=Field, code=Ordinary}
+uses	100	{name="out", index=328, line=71, column=2, role=Read, code=Ordinary}
+uses	101	{name="push", index=330, line=71, column=6, role=Field, code=Ordinary}
+uses	102	{name="e", index=332, line=71, column=11, role=Read, code=Ordinary}
+uses	103	{name="backtracks", index=334, line=71, column=13, role=Field, code=Ordinary}
+uses	104	{name="out", index=337, line=72, column=2, role=Read, code=Ordinary}
+uses	105	{name="push", index=339, line=72, column=6, role=Field, code=Ordinary}
+uses	106	{name="e", index=341, line=72, column=11, role=Read, code=Ordinary}
+uses	107	{name="dead_ends", index=343, line=72, column=13, role=Field, code=Ordinary}
+uses	108	{name="out", index=346, line=73, column=2, role=Read, code=Ordinary}
+uses	109	{name="push", index=348, line=73, column=6, role=Field, code=Ordinary}
+uses	110	{name="e", index=350, line=73, column=11, role=Read, code=Ordinary}
+uses	111	{name="number", index=352, line=73, column=13, role=Field, code=Ordinary}
+uses	112	{name="out", index=355, line=74, column=2, role=Read, code=Ordinary}
+uses	113	{name="push", index=357, line=74, column=6, role=Field, code=Ordinary}
+uses	114	{name="e", index=359, line=74, column=11, role=Read, code=Ordinary}
+uses	115	{name="family", index=361, line=74, column=13, role=Field, code=Ordinary}
+uses	116	{name="out", index=364, line=75, column=2, role=Read, code=Ordinary}
+uses	117	{name="push", index=366, line=75, column=6, role=Field, code=Ordinary}
+uses	118	{name="e", index=368, line=75, column=11, role=Read, code=Ordinary}
+uses	119	{name="earlier", index=370, line=75, column=13, role=Field, code=Ordinary}
+uses	120	{name="out", index=373, line=76, column=2, role=Read, code=Ordinary}
+uses	121	{name="push", index=375, line=76, column=6, role=Field, code=Ordinary}
+uses	122	{name="e", index=377, line=76, column=11, role=Read, code=Ordinary}
+uses	123	{name="turn", index=379, line=76, column=13, role=Field, code=Ordinary}
+uses	124	{name="counted_into", index=382, line=77, column=2, role=Read, code=Ordinary}
+uses	125	{name="out", index=385, line=77, column=21, role=Read, code=Ordinary}
+uses	126	{name="e", index=387, line=77, column=26, role=Read, code=Ordinary}
+uses	127	{name="before", index=389, line=77, column=28, role=Field, code=Ordinary}
+uses	128	{name="counted_into", index=392, line=78, column=2, role=Read, code=Ordinary}
+uses	129	{name="out", index=395, line=78, column=21, role=Read, code=Ordinary}
+uses	130	{name="e", index=397, line=78, column=26, role=Read, code=Ordinary}
+uses	131	{name="after", index=399, line=78, column=28, role=Field, code=Ordinary}
+uses	132	{name="counted_into", index=402, line=79, column=2, role=Read, code=Ordinary}
+uses	133	{name="out", index=405, line=79, column=21, role=Read, code=Ordinary}
+uses	134	{name="e", index=407, line=79, column=26, role=Read, code=Ordinary}
+uses	135	{name="earlier_cols", index=409, line=79, column=28, role=Field, code=Ordinary}
+uses	136	{name="c", index=415, line=80, column=13, role=Bound, code=Ordinary}
+uses	137	{name="B", index=417, line=80, column=18, role=Read, code=Ordinary}
+uses	138	{name="columns", index=419, line=80, column=20, role=Field, code=Ordinary}
+uses	139	{name="out", index=421, line=80, column=29, role=Read, code=Ordinary}
+uses	140	{name="push", index=423, line=80, column=33, role=Field, code=Ordinary}
+uses	141	{name="c", index=425, line=80, column=38, role=Read, code=Ordinary}
+uses	142	{name="out", index=428, line=81, column=2, role=Read, code=Ordinary}
+uses	143	{name="push", index=430, line=81, column=6, role=Field, code=Ordinary}
+uses	144	{name="toNumber", index=432, line=81, column=11, role=Read, code=Ordinary}
+uses	145	{name="B", index=434, line=81, column=20, role=Read, code=Ordinary}
+uses	146	{name="queens", index=436, line=81, column=22, role=Field, code=Ordinary}
+uses	147	{name="length", index=438, line=81, column=29, role=Field, code=Ordinary}
+uses	148	{name="q", index=445, line=82, column=13, role=Bound, code=Ordinary}
+uses	149	{name="B", index=447, line=82, column=18, role=Read, code=Ordinary}
+uses	150	{name="queens", index=449, line=82, column=20, role=Field, code=Ordinary}
+uses	151	{name="out", index=452, line=83, column=3, role=Read, code=Ordinary}
+uses	152	{name="push", index=454, line=83, column=7, role=Field, code=Ordinary}
+uses	153	{name="q", index=456, line=83, column=12, role=Read, code=Ordinary}
+uses	154	{name="row", index=458, line=83, column=14, role=Field, code=Ordinary}
+uses	155	{name="out", index=461, line=84, column=3, role=Read, code=Ordinary}
+uses	156	{name="push", index=463, line=84, column=7, role=Field, code=Ordinary}
+uses	157	{name="q", index=465, line=84, column=12, role=Read, code=Ordinary}
+uses	158	{name="x", index=467, line=84, column=14, role=Field, code=Ordinary}
+uses	159	{name="out", index=470, line=85, column=3, role=Read, code=Ordinary}
+uses	160	{name="push", index=472, line=85, column=7, role=Field, code=Ordinary}
+uses	161	{name="q", index=474, line=85, column=12, role=Read, code=Ordinary}
+uses	162	{name="lift", index=476, line=85, column=14, role=Field, code=Ordinary}
+uses	163	{name="out", index=479, line=86, column=3, role=Read, code=Ordinary}
+uses	164	{name="push", index=481, line=86, column=7, role=Field, code=Ordinary}
+uses	165	{name="q", index=483, line=86, column=12, role=Read, code=Ordinary}
+uses	166	{name="alpha", index=485, line=86, column=14, role=Field, code=Ordinary}
+uses	167	{name="out", index=488, line=87, column=3, role=Read, code=Ordinary}
+uses	168	{name="push", index=490, line=87, column=7, role=Field, code=Ordinary}
+uses	169	{name="q", index=492, line=87, column=12, role=Read, code=Ordinary}
+uses	170	{name="scale", index=494, line=87, column=14, role=Field, code=Ordinary}
+uses	171	{name="out", index=497, line=88, column=3, role=Read, code=Ordinary}
+uses	172	{name="push", index=499, line=88, column=7, role=Field, code=Ordinary}
+uses	173	{name="flag", index=501, line=88, column=12, role=Read, code=Ordinary}
+uses	174	{name="q", index=503, line=88, column=17, role=Read, code=Ordinary}
+uses	175	{name="moving", index=505, line=88, column=19, role=Field, code=Ordinary}
+uses	176	{name="out", index=511, line=90, column=9, role=Read, code=Ordinary}
+uses	177	{name="plan_numbers", index=515, line=93, column=10, role=Bound, code=Ordinary}
+uses	178	{name="P", index=525, line=94, column=8, role=Bound, code=Ordinary}
+uses	179	{name="plan", index=529, line=94, column=18, role=Read, code=Ordinary}
+uses	180	{name="out", index=535, line=95, column=10, role=Bound, code=Ordinary}
+uses	181	{name="out", index=544, line=96, column=2, role=Read, code=Ordinary}
+uses	182	{name="push", index=546, line=96, column=6, role=Field, code=Ordinary}
+uses	183	{name="P", index=548, line=96, column=11, role=Read, code=Ordinary}
+uses	184	{name="family_count", index=550, line=96, column=13, role=Field, code=Ordinary}
+uses	185	{name="out", index=553, line=97, column=2, role=Read, code=Ordinary}
+uses	186	{name="push", index=555, line=97, column=6, role=Field, code=Ordinary}
+uses	187	{name="toNumber", index=557, line=97, column=11, role=Read, code=Ordinary}
+uses	188	{name="P", index=559, line=97, column=20, role=Read, code=Ordinary}
+uses	189	{name="solutions", index=561, line=97, column=22, role=Field, code=Ordinary}
+uses	190	{name="length", index=563, line=97, column=32, role=Field, code=Ordinary}
+uses	191	{name="cols", index=570, line=98, column=13, role=Bound, code=Ordinary}
+uses	192	{name="P", index=572, line=98, column=21, role=Read, code=Ordinary}
+uses	193	{name="solutions", index=574, line=98, column=23, role=Field, code=Ordinary}
+uses	194	{name="c", index=580, line=99, column=14, role=Bound, code=Ordinary}
+uses	195	{name="cols", index=582, line=99, column=19, role=Read, code=Ordinary}
+uses	196	{name="out", index=584, line=99, column=25, role=Read, code=Ordinary}
+uses	197	{name="push", index=586, line=99, column=29, role=Field, code=Ordinary}
+uses	198	{name="c", index=588, line=99, column=34, role=Read, code=Ordinary}
+uses	199	{name="out", index=593, line=101, column=9, role=Read, code=Ordinary}
+uses	200	{name="warm_state", index=597, line=107, column=7, role=Bound, code=Ordinary}
+uses	201	{name="state_numbers", index=603, line=107, column=30, role=Read, code=Ordinary}
+uses	202	{name="warm_plan", index=609, line=108, column=7, role=Bound, code=Ordinary}
+uses	203	{name="plan_numbers", index=615, line=108, column=29, role=Read, code=Ordinary}
+constants	13
+constants	0	1
+constants	1	49
+constants	2	127
+constants	3	153
+constants	4	163
+constants	5	172
+constants	6	415
+constants	7	445
+constants	8	525
+constants	9	570
+constants	10	580
+constants	11	597
+constants	12	609
+ghost_names	0
+ghost_fields	0
+loops	6
+loops	0	{first=46, past=70}
+loops	1	{first=124, past=138}
+loops	2	{first=412, past=428}
+loops	3	{first=442, past=510}
+loops	4	{first=577, past=591}
+loops	5	{first=567, past=592}
+bodies	5
+bodies	0	{first=39, past=74}
+bodies	1	{first=85, past=92}
+bodies	2	{first=112, past=138}
+bodies	3	{first=152, past=513}
+bodies	4	{first=524, past=595}
+loop_bodies	6
+loop_bodies	0	{line=36, first=53, past=70}
+loop_bodies	1	{line=49, first=131, past=138}
+loop_bodies	2	{line=80, first=421, past=428}
+loop_bodies	3	{line=82, first=451, past=510}
+loop_bodies	4	{line=99, first=584, past=591}
+loop_bodies	5	{line=98, first=576, past=592}
+sites	34
+sites	0	{index=65, kind=GrownBy("i")}
+sites	1	{index=114, kind=Called("push")}
+sites	2	{index=133, kind=Called("push")}
+sites	3	{index=193, kind=Called("push")}
+sites	4	{index=202, kind=Called("push")}
+sites	5	{index=211, kind=Called("push")}
+sites	6	{index=220, kind=Called("push")}
+sites	7	{index=229, kind=Called("push")}
+sites	8	{index=243, kind=Called("push")}
+sites	9	{index=252, kind=Called("push")}
+sites	10	{index=261, kind=Called("push")}
+sites	11	{index=270, kind=Called("push")}
+sites	12	{index=279, kind=Called("push")}
+sites	13	{index=288, kind=Called("push")}
+sites	14	{index=297, kind=Called("push")}
+sites	15	{index=309, kind=Called("push")}
+sites	16	{index=321, kind=Called("push")}
+sites	17	{index=330, kind=Called("push")}
+sites	18	{index=339, kind=Called("push")}
+sites	19	{index=348, kind=Called("push")}
+sites	20	{index=357, kind=Called("push")}
+sites	21	{index=366, kind=Called("push")}
+sites	22	{index=375, kind=Called("push")}
+sites	23	{index=423, kind=Called("push")}
+sites	24	{index=430, kind=Called("push")}
+sites	25	{index=454, kind=Called("push")}
+sites	26	{index=463, kind=Called("push")}
+sites	27	{index=472, kind=Called("push")}
+sites	28	{index=481, kind=Called("push")}
+sites	29	{index=490, kind=Called("push")}
+sites	30	{index=499, kind=Called("push")}
+sites	31	{index=546, kind=Called("push")}
+sites	32	{index=555, kind=Called("push")}
+sites	33	{index=586, kind=Called("push")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	5
+functions	0	{name="code_of", first=39, past=74}
+functions	1	{name="flag", first=85, past=92}
+functions	2	{name="counted_into", first=112, past=138}
+functions	3	{name="state_numbers", first=152, past=513}
+functions	4	{name="plan_numbers", first=524, past=595}
+bodies_typed	5
+bodies_typed	0	{first=39, past=74, typed=true}
+bodies_typed	1	{first=85, past=92, typed=true}
+bodies_typed	2	{first=112, past=138, typed=true}
+bodies_typed	3	{first=152, past=513, typed=true}
+bodies_typed	4	{first=524, past=595, typed=true}
+edge_guards	4
+edge_guards	0	{name="code_of", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"string\"))", what="type names: string[]", line=34}, {position=1, test="typeof $kava_a[1] === \"string\"", what="type name: string", line=34}]}
+edge_guards	1	{name="flag", guards=[{position=0, test="typeof $kava_a[0] === \"boolean\"", what="type b: boolean", line=43}]}
+edge_guards	2	{name="counted_into", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"number\"))", what="type out: number[]", line=47}, {position=1, test="(Array.isArray($kava_a[1]) && $kava_a[1].every(($kava_item_1) => $kava_is_i32($kava_item_1)))", what="type xs: i32[]", line=47}]}
+edge_guards	3	{name="state_numbers", guards=[{position=0, test="typeof $kava_a[0] === \"number\"", what="type t: number", line=52}]}
+owned_declared	2
+owned_declared	0	{index=182, fixed=false}
+owned_declared	1	{index=535, fixed=false}
+parameter_holds	1
+parameter_holds	0	{site=93, holds=[{name="out", hold=InOut}, {name="xs", hold=Shared}]}
+argument_holds	3
+argument_holds	0	{index=385, hold=InOut}
+argument_holds	1	{index=395, hold=InOut}
+argument_holds	2	{index=405, hold=InOut}
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	10
+typed_names	0	{index=1, shape=Items(string), text="string[]"}
+typed_names	1	{index=40, shape=number, text="number"}
+typed_names	2	{index=153, shape=Instance("Board"), text="Board"}
+typed_names	3	{index=163, shape=Instance("At"), text="At"}
+typed_names	4	{index=172, shape=Instance("Timed"), text="Timed"}
+typed_names	5	{index=182, shape=Items(number), text="number[]"}
+typed_names	6	{index=525, shape=Instance("Plan"), text="Plan"}
+typed_names	7	{index=535, shape=Items(number), text="number[]"}
+typed_names	8	{index=597, shape=Items(number), text="number[]"}
+typed_names	9	{index=609, shape=Items(number), text="number[]"}
+signatures	5
+signatures	0	{site=23, parameters=[{name="names", shape=Typed(Items(string), "string[]"), rest=false}, {name="name", shape=Typed(string, "string"), rest=false}], result=Typed(number, "number")}
+signatures	1	{site=75, parameters=[{name="b", shape=Typed(boolean, "boolean"), rest=false}], result=Typed(number, "number")}
+signatures	2	{site=93, parameters=[{name="out", shape=Typed(Items(number), "number[]"), rest=false}, {name="xs", shape=Typed(Items(i32), "i32[]"), rest=false}], result=Void}
+signatures	3	{site=139, parameters=[{name="t", shape=Typed(number, "number"), rest=false}], result=Typed(Items(number), "own number[]")}
+signatures	4	{site=514, parameters=[], result=Typed(Items(number), "own number[]")}
+typed_parameters	6
+typed_parameters	0	{index=26, shape=Items(string)}
+typed_parameters	1	{index=32, shape=string}
+typed_parameters	2	{index=78, shape=boolean}
+typed_parameters	3	{index=97, shape=Items(number)}
+typed_parameters	4	{index=103, shape=Items(i32)}
+typed_parameters	5	{index=142, shape=number}
+typed_fields	0
+tree_cuts	0
+expects	0

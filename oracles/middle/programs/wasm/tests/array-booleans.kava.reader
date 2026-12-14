@@ -1,0 +1,119 @@
+kava-reader 1
+file	"array-booleans.kava"
+strip_edits	0
+checked_edits	0
+body_wraps	0
+uses	64
+uses	0	{name="sieve", index=1, line=3, column=10, role=Bound, code=Ordinary}
+uses	1	{name="n", index=3, line=3, column=16, role=Bound, code=Ordinary}
+uses	2	{name="prime", index=7, line=4, column=9, role=Bound, code=Ordinary}
+uses	3	{name="i", index=15, line=5, column=12, role=Bound, code=Ordinary}
+uses	4	{name="i", index=19, line=5, column=19, role=Read, code=Ordinary}
+uses	5	{name="n", index=21, line=5, column=23, role=Read, code=Ordinary}
+uses	6	{name="i", index=23, line=5, column=26, role=Updated, code=Ordinary}
+uses	7	{name="prime", index=26, line=5, column=31, role=Read, code=Ordinary}
+uses	8	{name="push", index=28, line=5, column=37, role=Field, code=Ordinary}
+uses	9	{name="i", index=30, line=5, column=42, role=Read, code=Ordinary}
+uses	10	{name="i", index=38, line=6, column=12, role=Bound, code=Ordinary}
+uses	11	{name="i", index=42, line=6, column=19, role=Read, code=Ordinary}
+uses	12	{name="i", index=44, line=6, column=23, role=Read, code=Ordinary}
+uses	13	{name="n", index=46, line=6, column=27, role=Read, code=Ordinary}
+uses	14	{name="i", index=48, line=6, column=30, role=Updated, code=Ordinary}
+uses	15	{name="prime", index=54, line=7, column=9, role=Read, code=Ordinary}
+uses	16	{name="i", index=56, line=7, column=15, role=Read, code=Ordinary}
+uses	17	{name="j", index=63, line=8, column=16, role=Bound, code=Ordinary}
+uses	18	{name="i", index=65, line=8, column=20, role=Read, code=Ordinary}
+uses	19	{name="i", index=67, line=8, column=24, role=Read, code=Ordinary}
+uses	20	{name="j", index=69, line=8, column=27, role=Read, code=Ordinary}
+uses	21	{name="n", index=71, line=8, column=31, role=Read, code=Ordinary}
+uses	22	{name="j", index=73, line=8, column=34, role=Assigned, code=Ordinary}
+uses	23	{name="j", index=75, line=8, column=38, role=Read, code=Ordinary}
+uses	24	{name="i", index=77, line=8, column=42, role=Read, code=Ordinary}
+uses	25	{name="prime", index=79, line=8, column=45, role=Read, code=Ordinary}
+uses	26	{name="j", index=81, line=8, column=51, role=Read, code=Ordinary}
+uses	27	{name="prime", index=89, line=11, column=10, role=Read, code=Ordinary}
+uses	28	{name="prime", index=93, line=14, column=7, role=Bound, code=Ordinary}
+uses	29	{name="sieve", index=95, line=14, column=15, role=Read, code=Ordinary}
+uses	30	{name="count", index=101, line=15, column=5, role=Bound, code=Ordinary}
+uses	31	{name="list", index=106, line=16, column=5, role=Bound, code=Ordinary}
+uses	32	{name="i", index=113, line=17, column=10, role=Bound, code=Ordinary}
+uses	33	{name="i", index=117, line=17, column=17, role=Read, code=Ordinary}
+uses	34	{name="prime", index=119, line=17, column=21, role=Read, code=Ordinary}
+uses	35	{name="length", index=121, line=17, column=27, role=Field, code=Ordinary}
+uses	36	{name="i", index=123, line=17, column=35, role=Updated, code=Ordinary}
+uses	37	{name="prime", index=129, line=18, column=7, role=Read, code=Ordinary}
+uses	38	{name="i", index=131, line=18, column=13, role=Read, code=Ordinary}
+uses	39	{name="count", index=135, line=19, column=5, role=Updated, code=Ordinary}
+uses	40	{name="list", index=138, line=20, column=5, role=Assigned, code=Ordinary}
+uses	41	{name="list", index=140, line=20, column=12, role=Read, code=Ordinary}
+uses	42	{name="i", index=142, line=20, column=19, role=Read, code=Ordinary}
+uses	43	{name="console", index=148, line=23, column=1, role=Read, code=Ordinary}
+uses	44	{name="log", index=150, line=23, column=9, role=Field, code=Ordinary}
+uses	45	{name="count", index=152, line=23, column=13, role=Read, code=Ordinary}
+uses	46	{name="list", index=154, line=23, column=20, role=Read, code=Ordinary}
+uses	47	{name="flags", index=158, line=24, column=7, role=Bound, code=Ordinary}
+uses	48	{name="flags", index=168, line=25, column=1, role=Read, code=Ordinary}
+uses	49	{name="push", index=170, line=25, column=7, role=Field, code=Ordinary}
+uses	50	{name="flags", index=173, line=25, column=13, role=Read, code=Ordinary}
+uses	51	{name="flags", index=179, line=26, column=1, role=Read, code=Ordinary}
+uses	52	{name="flags", index=184, line=26, column=12, role=Read, code=Ordinary}
+uses	53	{name="flags", index=189, line=26, column=24, role=Read, code=Ordinary}
+uses	54	{name="f", index=197, line=27, column=12, role=Bound, code=Ordinary}
+uses	55	{name="flags", index=199, line=27, column=17, role=Read, code=Ordinary}
+uses	56	{name="console", index=201, line=27, column=24, role=Read, code=Ordinary}
+uses	57	{name="log", index=203, line=27, column=32, role=Field, code=Ordinary}
+uses	58	{name="f", index=205, line=27, column=36, role=Read, code=Ordinary}
+uses	59	{name="console", index=208, line=28, column=1, role=Read, code=Ordinary}
+uses	60	{name="log", index=210, line=28, column=9, role=Field, code=Ordinary}
+uses	61	{name="flags", index=212, line=28, column=13, role=Read, code=Ordinary}
+uses	62	{name="flags", index=219, line=28, column=32, role=Read, code=Ordinary}
+uses	63	{name="length", index=221, line=28, column=38, role=Field, code=Ordinary}
+constants	4
+constants	0	7
+constants	1	93
+constants	2	158
+constants	3	197
+ghost_names	0
+ghost_fields	0
+loops	5
+loops	0	{first=12, past=35}
+loops	1	{first=60, past=86}
+loops	2	{first=35, past=88}
+loops	3	{first=110, past=148}
+loops	4	{first=194, past=208}
+bodies	1
+bodies	0	{first=6, past=91}
+loop_bodies	5
+loop_bodies	0	{line=5, first=26, past=35}
+loop_bodies	1	{line=8, first=79, past=86}
+loop_bodies	2	{line=6, first=51, past=88}
+loop_bodies	3	{line=17, first=126, past=148}
+loop_bodies	4	{line=27, first=201, past=208}
+sites	7
+sites	0	{index=28, kind=Called("push")}
+sites	1	{index=75, kind=GrownBy("j")}
+sites	2	{index=140, kind=GrownBy("list")}
+sites	3	{index=150, kind=Called("log")}
+sites	4	{index=170, kind=Called("push")}
+sites	5	{index=203, kind=Called("log")}
+sites	6	{index=210, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="sieve", first=6, past=91}
+bodies_typed	1
+bodies_typed	0	{first=6, past=91, typed=false}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

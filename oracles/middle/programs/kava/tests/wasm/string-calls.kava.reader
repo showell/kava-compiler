@@ -1,0 +1,232 @@
+kava-reader 1
+file	"string-calls.kava"
+strip_edits	20
+strip_edits	0	{start=186, end=194, text=""}
+strip_edits	1	{start=195, end=203, text=""}
+strip_edits	2	{start=251, end=259, text=""}
+strip_edits	3	{start=260, end=268, text=""}
+strip_edits	4	{start=306, end=314, text=""}
+strip_edits	5	{start=317, end=322, text=""}
+strip_edits	6	{start=323, end=331, text=""}
+strip_edits	7	{start=408, end=416, text=""}
+strip_edits	8	{start=419, end=424, text=""}
+strip_edits	9	{start=425, end=433, text=""}
+strip_edits	10	{start=445, end=453, text=""}
+strip_edits	11	{start=471, end=476, text=""}
+strip_edits	12	{start=539, end=547, text=""}
+strip_edits	13	{start=550, end=558, text=""}
+strip_edits	14	{start=559, end=567, text=""}
+strip_edits	15	{start=631, end=636, text=""}
+strip_edits	16	{start=637, end=645, text=""}
+strip_edits	17	{start=720, end=728, text=""}
+strip_edits	18	{start=998, end=1006, text=""}
+strip_edits	19	{start=1023, end=1028, text=""}
+checked_edits	39
+checked_edits	0	{start=186, end=194, text=""}
+checked_edits	1	{start=195, end=203, text=""}
+checked_edits	2	{start=208, end=214, text="{ const result ="}
+checked_edits	3	{start=232, end=232, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (string-calls.kava, line 4)\"); return result; }"}
+checked_edits	4	{start=251, end=259, text=""}
+checked_edits	5	{start=260, end=268, text=""}
+checked_edits	6	{start=273, end=279, text="{ const result ="}
+checked_edits	7	{start=286, end=286, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (string-calls.kava, line 7)\"); return result; }"}
+checked_edits	8	{start=306, end=314, text=""}
+checked_edits	9	{start=317, end=322, text=""}
+checked_edits	10	{start=323, end=331, text=""}
+checked_edits	11	{start=348, end=354, text="{ const result ="}
+checked_edits	12	{start=358, end=358, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (string-calls.kava, line 10)\"); return result; }"}
+checked_edits	13	{start=361, end=367, text="{ const result ="}
+checked_edits	14	{start=389, end=389, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (string-calls.kava, line 10)\"); return result; }"}
+checked_edits	15	{start=408, end=416, text=""}
+checked_edits	16	{start=419, end=424, text=""}
+checked_edits	17	{start=425, end=433, text=""}
+checked_edits	18	{start=445, end=453, text=""}
+checked_edits	19	{start=458, end=458, text=" if (!(typeof out === \"string\")) $kava_fail(\"kava: type out: string failed (string-calls.kava, line 15)\");"}
+checked_edits	20	{start=471, end=476, text=""}
+checked_edits	21	{start=508, end=514, text="{ const result ="}
+checked_edits	22	{start=519, end=519, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (string-calls.kava, line 14)\"); return result; }"}
+checked_edits	23	{start=539, end=547, text=""}
+checked_edits	24	{start=550, end=558, text=""}
+checked_edits	25	{start=559, end=567, text=""}
+checked_edits	26	{start=572, end=578, text="{ const result ="}
+checked_edits	27	{start=608, end=608, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (string-calls.kava, line 19)\"); return result; }"}
+checked_edits	28	{start=631, end=636, text=""}
+checked_edits	29	{start=637, end=645, text=""}
+checked_edits	30	{start=663, end=669, text="{ const result ="}
+checked_edits	31	{start=675, end=675, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (string-calls.kava, line 22)\"); return result; }"}
+checked_edits	32	{start=678, end=684, text="{ const result ="}
+checked_edits	33	{start=712, end=712, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (string-calls.kava, line 22)\"); return result; }"}
+checked_edits	34	{start=720, end=728, text=""}
+checked_edits	35	{start=745, end=745, text=" if (!(typeof w === \"string\")) $kava_fail(\"kava: type w: string failed (string-calls.kava, line 26)\");"}
+checked_edits	36	{start=998, end=1006, text=""}
+checked_edits	37	{start=1012, end=1012, text=" if (!(typeof acc === \"string\")) $kava_fail(\"kava: type acc: string failed (string-calls.kava, line 32)\");"}
+checked_edits	38	{start=1023, end=1028, text=""}
+body_wraps	0
+uses	86
+uses	0	{name="greet", index=1, line=4, column=10, role=Bound, code=Ordinary}
+uses	1	{name="name", index=3, line=4, column=16, role=Bound, code=Ordinary}
+uses	2	{name="name", index=13, line=5, column=22, role=Read, code=Ordinary}
+uses	3	{name="twice", index=17, line=7, column=10, role=Bound, code=Ordinary}
+uses	4	{name="s", index=19, line=7, column=16, role=Bound, code=Ordinary}
+uses	5	{name="s", index=27, line=8, column=10, role=Read, code=Ordinary}
+uses	6	{name="s", index=29, line=8, column=14, role=Read, code=Ordinary}
+uses	7	{name="repeat", index=33, line=10, column=10, role=Bound, code=Ordinary}
+uses	8	{name="s", index=35, line=10, column=17, role=Bound, code=Ordinary}
+uses	9	{name="n", index=39, line=10, column=28, role=Bound, code=Ordinary}
+uses	10	{name="n", index=48, line=11, column=7, role=Read, code=Ordinary}
+uses	11	{name="s", index=56, line=12, column=10, role=Read, code=Ordinary}
+uses	12	{name="repeat", index=58, line=12, column=14, role=Read, code=Ordinary}
+uses	13	{name="s", index=60, line=12, column=21, role=Read, code=Ordinary}
+uses	14	{name="n", index=62, line=12, column=24, role=Read, code=Ordinary}
+uses	15	{name="shout", index=69, line=14, column=10, role=Bound, code=Ordinary}
+uses	16	{name="s", index=71, line=14, column=16, role=Bound, code=Ordinary}
+uses	17	{name="n", index=75, line=14, column=27, role=Bound, code=Ordinary}
+uses	18	{name="out", index=83, line=15, column=7, role=Bound, code=Ordinary}
+uses	19	{name="s", index=87, line=15, column=21, role=Read, code=Ordinary}
+uses	20	{name="i", index=92, line=16, column=12, role=Bound, code=Ordinary}
+uses	21	{name="i", index=98, line=16, column=24, role=Read, code=Ordinary}
+uses	22	{name="n", index=100, line=16, column=28, role=Read, code=Ordinary}
+uses	23	{name="i", index=102, line=16, column=31, role=Updated, code=Ordinary}
+uses	24	{name="out", index=105, line=16, column=36, role=Updated, code=Ordinary}
+uses	25	{name="out", index=110, line=17, column=10, role=Read, code=Ordinary}
+uses	26	{name="longer", index=114, line=19, column=10, role=Bound, code=Ordinary}
+uses	27	{name="a", index=116, line=19, column=17, role=Bound, code=Ordinary}
+uses	28	{name="b", index=120, line=19, column=28, role=Bound, code=Ordinary}
+uses	29	{name="a", index=128, line=20, column=10, role=Read, code=Ordinary}
+uses	30	{name="length", index=130, line=20, column=12, role=Field, code=Ordinary}
+uses	31	{name="b", index=132, line=20, column=22, role=Read, code=Ordinary}
+uses	32	{name="length", index=134, line=20, column=24, role=Field, code=Ordinary}
+uses	33	{name="a", index=136, line=20, column=33, role=Read, code=Ordinary}
+uses	34	{name="b", index=138, line=20, column=37, role=Read, code=Ordinary}
+uses	35	{name="countdown", index=142, line=22, column=10, role=Bound, code=Ordinary}
+uses	36	{name="n", index=144, line=22, column=20, role=Bound, code=Ordinary}
+uses	37	{name="n", index=153, line=23, column=7, role=Read, code=Ordinary}
+uses	38	{name="n", index=161, line=24, column=10, role=Read, code=Ordinary}
+uses	39	{name="countdown", index=165, line=24, column=20, role=Read, code=Ordinary}
+uses	40	{name="n", index=167, line=24, column=30, role=Read, code=Ordinary}
+uses	41	{name="w", index=174, line=26, column=5, role=Bound, code=Ordinary}
+uses	42	{name="greet", index=178, line=26, column=17, role=Read, code=Ordinary}
+uses	43	{name="console", index=183, line=27, column=1, role=Read, code=Ordinary}
+uses	44	{name="log", index=185, line=27, column=9, role=Field, code=Ordinary}
+uses	45	{name="w", index=187, line=27, column=13, role=Read, code=Ordinary}
+uses	46	{name="w", index=189, line=27, column=16, role=Read, code=Ordinary}
+uses	47	{name="length", index=191, line=27, column=18, role=Field, code=Ordinary}
+uses	48	{name="console", index=194, line=28, column=1, role=Read, code=Ordinary}
+uses	49	{name="log", index=196, line=28, column=9, role=Field, code=Ordinary}
+uses	50	{name="twice", index=198, line=28, column=13, role=Read, code=Ordinary}
+uses	51	{name="twice", index=203, line=28, column=26, role=Read, code=Ordinary}
+uses	52	{name="twice", index=208, line=28, column=37, role=Read, code=Ordinary}
+uses	53	{name="console", index=214, line=29, column=1, role=Read, code=Ordinary}
+uses	54	{name="log", index=216, line=29, column=9, role=Field, code=Ordinary}
+uses	55	{name="repeat", index=218, line=29, column=13, role=Read, code=Ordinary}
+uses	56	{name="repeat", index=225, line=29, column=30, role=Read, code=Ordinary}
+uses	57	{name="length", index=232, line=29, column=45, role=Field, code=Ordinary}
+uses	58	{name="console", index=235, line=30, column=1, role=Read, code=Ordinary}
+uses	59	{name="log", index=237, line=30, column=9, role=Field, code=Ordinary}
+uses	60	{name="shout", index=239, line=30, column=13, role=Read, code=Ordinary}
+uses	61	{name="greet", index=241, line=30, column=19, role=Read, code=Ordinary}
+uses	62	{name="console", index=250, line=31, column=1, role=Read, code=Ordinary}
+uses	63	{name="log", index=252, line=31, column=9, role=Field, code=Ordinary}
+uses	64	{name="longer", index=254, line=31, column=13, role=Read, code=Ordinary}
+uses	65	{name="longer", index=261, line=31, column=41, role=Read, code=Ordinary}
+uses	66	{name="longer", index=268, line=31, column=58, role=Read, code=Ordinary}
+uses	67	{name="acc", index=277, line=32, column=5, role=Bound, code=Ordinary}
+uses	68	{name="i", index=286, line=33, column=10, role=Bound, code=Ordinary}
+uses	69	{name="i", index=292, line=33, column=22, role=Read, code=Ordinary}
+uses	70	{name="i", index=296, line=33, column=29, role=Updated, code=Ordinary}
+uses	71	{name="acc", index=299, line=33, column=34, role=Assigned, code=Ordinary}
+uses	72	{name="twice", index=301, line=33, column=40, role=Read, code=Ordinary}
+uses	73	{name="acc", index=303, line=33, column=46, role=Read, code=Ordinary}
+uses	74	{name="i", index=305, line=33, column=52, role=Read, code=Ordinary}
+uses	75	{name="console", index=308, line=34, column=1, role=Read, code=Ordinary}
+uses	76	{name="log", index=310, line=34, column=9, role=Field, code=Ordinary}
+uses	77	{name="acc", index=312, line=34, column=13, role=Read, code=Ordinary}
+uses	78	{name="acc", index=314, line=34, column=18, role=Read, code=Ordinary}
+uses	79	{name="length", index=316, line=34, column=22, role=Field, code=Ordinary}
+uses	80	{name="console", index=319, line=35, column=1, role=Read, code=Ordinary}
+uses	81	{name="log", index=321, line=35, column=9, role=Field, code=Ordinary}
+uses	82	{name="countdown", index=323, line=35, column=13, role=Read, code=Ordinary}
+uses	83	{name="greet", index=328, line=35, column=27, role=Read, code=Ordinary}
+uses	84	{name="twice", index=330, line=35, column=33, role=Read, code=Ordinary}
+uses	85	{name="length", index=336, line=35, column=48, role=Field, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	2
+loops	0	{first=89, past=109}
+loops	1	{first=283, past=308}
+bodies	6
+bodies	0	{first=10, past=15}
+bodies	1	{first=26, past=31}
+bodies	2	{first=46, past=67}
+bodies	3	{first=82, past=112}
+bodies	4	{first=127, past=140}
+bodies	5	{first=151, past=172}
+loop_bodies	2
+loop_bodies	0	{line=16, first=105, past=109}
+loop_bodies	1	{line=33, first=299, past=308}
+sites	8
+sites	0	{index=105, kind=Grown("out")}
+sites	1	{index=185, kind=Called("log")}
+sites	2	{index=196, kind=Called("log")}
+sites	3	{index=216, kind=Called("log")}
+sites	4	{index=237, kind=Called("log")}
+sites	5	{index=252, kind=Called("log")}
+sites	6	{index=310, kind=Called("log")}
+sites	7	{index=321, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	6
+functions	0	{name="greet", first=10, past=15}
+functions	1	{name="twice", first=26, past=31}
+functions	2	{name="repeat", first=46, past=67}
+functions	3	{name="shout", first=82, past=112}
+functions	4	{name="longer", first=127, past=140}
+functions	5	{name="countdown", first=151, past=172}
+bodies_typed	6
+bodies_typed	0	{first=10, past=15, typed=true}
+bodies_typed	1	{first=26, past=31, typed=true}
+bodies_typed	2	{first=46, past=67, typed=true}
+bodies_typed	3	{first=82, past=112, typed=true}
+bodies_typed	4	{first=127, past=140, typed=true}
+bodies_typed	5	{first=151, past=172, typed=true}
+edge_guards	6
+edge_guards	0	{name="greet", guards=[{position=0, test="typeof $kava_a[0] === \"string\"", what="type name: string", line=4}]}
+edge_guards	1	{name="twice", guards=[{position=0, test="typeof $kava_a[0] === \"string\"", what="type s: string", line=7}]}
+edge_guards	2	{name="repeat", guards=[{position=0, test="typeof $kava_a[0] === \"string\"", what="type s: string", line=10}, {position=1, test="$kava_is_i32($kava_a[1])", what="type n: i32", line=10}]}
+edge_guards	3	{name="shout", guards=[{position=0, test="typeof $kava_a[0] === \"string\"", what="type s: string", line=14}, {position=1, test="$kava_is_i32($kava_a[1])", what="type n: i32", line=14}]}
+edge_guards	4	{name="longer", guards=[{position=0, test="typeof $kava_a[0] === \"string\"", what="type a: string", line=19}, {position=1, test="typeof $kava_a[1] === \"string\"", what="type b: string", line=19}]}
+edge_guards	5	{name="countdown", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=22}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	5
+typed_names	0	{index=83, shape=string, text="string"}
+typed_names	1	{index=92, shape=i32, text="i32"}
+typed_names	2	{index=174, shape=string, text="string"}
+typed_names	3	{index=277, shape=string, text="string"}
+typed_names	4	{index=286, shape=i32, text="i32"}
+signatures	6
+signatures	0	{site=0, parameters=[{name="name", shape=Typed(string, "string"), rest=false}], result=Typed(string, "string")}
+signatures	1	{site=16, parameters=[{name="s", shape=Typed(string, "string"), rest=false}], result=Typed(string, "string")}
+signatures	2	{site=32, parameters=[{name="s", shape=Typed(string, "string"), rest=false}, {name="n", shape=Typed(i32, "i32"), rest=false}], result=Typed(string, "string")}
+signatures	3	{site=68, parameters=[{name="s", shape=Typed(string, "string"), rest=false}, {name="n", shape=Typed(i32, "i32"), rest=false}], result=Typed(string, "string")}
+signatures	4	{site=113, parameters=[{name="a", shape=Typed(string, "string"), rest=false}, {name="b", shape=Typed(string, "string"), rest=false}], result=Typed(string, "string")}
+signatures	5	{site=141, parameters=[{name="n", shape=Typed(i32, "i32"), rest=false}], result=Typed(string, "string")}
+typed_parameters	9
+typed_parameters	0	{index=3, shape=string}
+typed_parameters	1	{index=19, shape=string}
+typed_parameters	2	{index=35, shape=string}
+typed_parameters	3	{index=39, shape=i32}
+typed_parameters	4	{index=71, shape=string}
+typed_parameters	5	{index=75, shape=i32}
+typed_parameters	6	{index=116, shape=string}
+typed_parameters	7	{index=120, shape=string}
+typed_parameters	8	{index=144, shape=i32}
+typed_fields	0
+tree_cuts	0
+expects	0

@@ -1,0 +1,677 @@
+kava-reader 1
+file	"vec.kava"
+strip_edits	61
+strip_edits	0	{start=310, end=356, text=""}
+strip_edits	1	{start=357, end=416, text=""}
+strip_edits	2	{start=474, end=482, text=""}
+strip_edits	3	{start=485, end=493, text=""}
+strip_edits	4	{start=496, end=504, text=""}
+strip_edits	5	{start=505, end=509, text=""}
+strip_edits	6	{start=562, end=566, text=""}
+strip_edits	7	{start=569, end=573, text=""}
+strip_edits	8	{start=574, end=578, text=""}
+strip_edits	9	{start=655, end=659, text=""}
+strip_edits	10	{start=662, end=666, text=""}
+strip_edits	11	{start=667, end=671, text=""}
+strip_edits	12	{start=750, end=754, text=""}
+strip_edits	13	{start=757, end=765, text=""}
+strip_edits	14	{start=766, end=770, text=""}
+strip_edits	15	{start=841, end=845, text=""}
+strip_edits	16	{start=848, end=852, text=""}
+strip_edits	17	{start=853, end=861, text=""}
+strip_edits	18	{start=929, end=933, text=""}
+strip_edits	19	{start=936, end=940, text=""}
+strip_edits	20	{start=941, end=945, text=""}
+strip_edits	21	{start=1062, end=1066, text=""}
+strip_edits	22	{start=1067, end=1075, text=""}
+strip_edits	23	{start=1139, end=1143, text=""}
+strip_edits	24	{start=1144, end=1148, text=""}
+strip_edits	25	{start=1159, end=1167, text=""}
+strip_edits	26	{start=1299, end=1303, text=""}
+strip_edits	27	{start=1306, end=1310, text=""}
+strip_edits	28	{start=1313, end=1321, text=""}
+strip_edits	29	{start=1322, end=1326, text=""}
+strip_edits	30	{start=1532, end=1538, text=""}
+strip_edits	31	{start=1612, end=1616, text=""}
+strip_edits	32	{start=1623, end=1631, text=""}
+strip_edits	33	{start=1632, end=1638, text=""}
+strip_edits	34	{start=1652, end=1660, text=""}
+strip_edits	35	{start=1682, end=1690, text=""}
+strip_edits	36	{start=1717, end=1721, text=""}
+strip_edits	37	{start=1841, end=1849, text=""}
+strip_edits	38	{start=1850, end=1856, text=""}
+strip_edits	39	{start=1929, end=1935, text=""}
+strip_edits	40	{start=1938, end=1944, text=""}
+strip_edits	41	{start=1945, end=1951, text=""}
+strip_edits	42	{start=2203, end=2209, text=""}
+strip_edits	43	{start=2210, end=2216, text=""}
+strip_edits	44	{start=2290, end=2294, text=""}
+strip_edits	45	{start=2297, end=2301, text=""}
+strip_edits	46	{start=2302, end=2308, text=""}
+strip_edits	47	{start=2319, end=2327, text=""}
+strip_edits	48	{start=2383, end=2387, text=""}
+strip_edits	49	{start=2455, end=2459, text=""}
+strip_edits	50	{start=2562, end=2566, text=""}
+strip_edits	51	{start=2595, end=2603, text=""}
+strip_edits	52	{start=2742, end=2746, text=""}
+strip_edits	53	{start=2749, end=2755, text=""}
+strip_edits	54	{start=2756, end=2760, text=""}
+strip_edits	55	{start=2771, end=2775, text=""}
+strip_edits	56	{start=2814, end=2818, text=""}
+strip_edits	57	{start=2981, end=2985, text=""}
+strip_edits	58	{start=3015, end=3019, text=""}
+strip_edits	59	{start=3050, end=3054, text=""}
+strip_edits	60	{start=3263, end=3267, text=""}
+checked_edits	112
+checked_edits	0	{start=310, end=356, text=""}
+checked_edits	1	{start=357, end=416, text=""}
+checked_edits	2	{start=474, end=482, text=""}
+checked_edits	3	{start=485, end=493, text=""}
+checked_edits	4	{start=496, end=504, text=""}
+checked_edits	5	{start=505, end=509, text=""}
+checked_edits	6	{start=512, end=518, text="{ const result ="}
+checked_edits	7	{start=540, end=540, text=" if (!(($kava_is_record(result, [\"x\", \"y\", \"z\"]) && typeof result.x === \"number\" && typeof result.y === \"number\" && typeof result.z === \"number\"))) $kava_fail(\"kava: type result: V3 failed (vec.kava, line 12)\"); return result; }"}
+checked_edits	8	{start=562, end=566, text=""}
+checked_edits	9	{start=569, end=573, text=""}
+checked_edits	10	{start=574, end=578, text=""}
+checked_edits	11	{start=581, end=587, text="{ const result ="}
+checked_edits	12	{start=633, end=633, text=" if (!(($kava_is_record(result, [\"x\", \"y\", \"z\"]) && typeof result.x === \"number\" && typeof result.y === \"number\" && typeof result.z === \"number\"))) $kava_fail(\"kava: type result: V3 failed (vec.kava, line 13)\"); return result; }"}
+checked_edits	13	{start=655, end=659, text=""}
+checked_edits	14	{start=662, end=666, text=""}
+checked_edits	15	{start=667, end=671, text=""}
+checked_edits	16	{start=674, end=680, text="{ const result ="}
+checked_edits	17	{start=726, end=726, text=" if (!(($kava_is_record(result, [\"x\", \"y\", \"z\"]) && typeof result.x === \"number\" && typeof result.y === \"number\" && typeof result.z === \"number\"))) $kava_fail(\"kava: type result: V3 failed (vec.kava, line 14)\"); return result; }"}
+checked_edits	18	{start=750, end=754, text=""}
+checked_edits	19	{start=757, end=765, text=""}
+checked_edits	20	{start=766, end=770, text=""}
+checked_edits	21	{start=773, end=779, text="{ const result ="}
+checked_edits	22	{start=819, end=819, text=" if (!(($kava_is_record(result, [\"x\", \"y\", \"z\"]) && typeof result.x === \"number\" && typeof result.y === \"number\" && typeof result.z === \"number\"))) $kava_fail(\"kava: type result: V3 failed (vec.kava, line 15)\"); return result; }"}
+checked_edits	23	{start=841, end=845, text=""}
+checked_edits	24	{start=848, end=852, text=""}
+checked_edits	25	{start=853, end=861, text=""}
+checked_edits	26	{start=864, end=870, text="{ const result ="}
+checked_edits	27	{start=905, end=905, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (vec.kava, line 16)\"); return result; }"}
+checked_edits	28	{start=929, end=933, text=""}
+checked_edits	29	{start=936, end=940, text=""}
+checked_edits	30	{start=941, end=945, text=""}
+checked_edits	31	{start=949, end=955, text="{ const result ="}
+checked_edits	32	{start=1037, end=1037, text=" if (!(($kava_is_record(result, [\"x\", \"y\", \"z\"]) && typeof result.x === \"number\" && typeof result.y === \"number\" && typeof result.z === \"number\"))) $kava_fail(\"kava: type result: V3 failed (vec.kava, line 17)\"); return result; }"}
+checked_edits	33	{start=1062, end=1066, text=""}
+checked_edits	34	{start=1067, end=1075, text=""}
+checked_edits	35	{start=1078, end=1084, text="{ const result ="}
+checked_edits	36	{start=1111, end=1111, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (vec.kava, line 20)\"); return result; }"}
+checked_edits	37	{start=1139, end=1143, text=""}
+checked_edits	38	{start=1144, end=1148, text=""}
+checked_edits	39	{start=1159, end=1167, text=""}
+checked_edits	40	{start=1185, end=1185, text=" if (!(typeof n === \"number\")) $kava_fail(\"kava: type n: number failed (vec.kava, line 22)\");"}
+checked_edits	41	{start=1200, end=1206, text="{ const result ="}
+checked_edits	42	{start=1228, end=1228, text=" if (!(($kava_is_record(result, [\"x\", \"y\", \"z\"]) && typeof result.x === \"number\" && typeof result.y === \"number\" && typeof result.z === \"number\"))) $kava_fail(\"kava: type result: V3 failed (vec.kava, line 21)\"); return result; }"}
+checked_edits	43	{start=1230, end=1236, text="{ const result ="}
+checked_edits	44	{start=1276, end=1276, text=" if (!(($kava_is_record(result, [\"x\", \"y\", \"z\"]) && typeof result.x === \"number\" && typeof result.y === \"number\" && typeof result.z === \"number\"))) $kava_fail(\"kava: type result: V3 failed (vec.kava, line 21)\"); return result; }"}
+checked_edits	45	{start=1299, end=1303, text=""}
+checked_edits	46	{start=1306, end=1310, text=""}
+checked_edits	47	{start=1313, end=1321, text=""}
+checked_edits	48	{start=1322, end=1326, text=""}
+checked_edits	49	{start=1330, end=1336, text="{ const result ="}
+checked_edits	50	{start=1418, end=1418, text=" if (!(($kava_is_record(result, [\"x\", \"y\", \"z\"]) && typeof result.x === \"number\" && typeof result.y === \"number\" && typeof result.z === \"number\"))) $kava_fail(\"kava: type result: V3 failed (vec.kava, line 26)\"); return result; }"}
+checked_edits	51	{start=1532, end=1538, text=""}
+checked_edits	52	{start=1541, end=1547, text="{ const result ="}
+checked_edits	53	{start=1575, end=1575, text=" if (!(($kava_is_record(result, [\"x\", \"y\", \"z\", \"w\"]) && typeof result.x === \"number\" && typeof result.y === \"number\" && typeof result.z === \"number\" && typeof result.w === \"number\"))) $kava_fail(\"kava: type result: Quat failed (vec.kava, line 32)\"); return result; }"}
+checked_edits	54	{start=1612, end=1616, text=""}
+checked_edits	55	{start=1623, end=1631, text=""}
+checked_edits	56	{start=1632, end=1638, text=""}
+checked_edits	57	{start=1652, end=1660, text=""}
+checked_edits	58	{start=1673, end=1673, text=" if (!(typeof half === \"number\")) $kava_fail(\"kava: type half: number failed (vec.kava, line 34)\");"}
+checked_edits	59	{start=1682, end=1690, text=""}
+checked_edits	60	{start=1708, end=1708, text=" if (!(typeof s === \"number\")) $kava_fail(\"kava: type s: number failed (vec.kava, line 35)\");"}
+checked_edits	61	{start=1717, end=1721, text=""}
+checked_edits	62	{start=1745, end=1745, text=" if (!(($kava_is_record(n, [\"x\", \"y\", \"z\"]) && typeof n.x === \"number\" && typeof n.y === \"number\" && typeof n.z === \"number\"))) $kava_fail(\"kava: type n: V3 failed (vec.kava, line 36)\");"}
+checked_edits	63	{start=1747, end=1753, text="{ const result ="}
+checked_edits	64	{start=1812, end=1812, text=" if (!(($kava_is_record(result, [\"x\", \"y\", \"z\", \"w\"]) && typeof result.x === \"number\" && typeof result.y === \"number\" && typeof result.z === \"number\" && typeof result.w === \"number\"))) $kava_fail(\"kava: type result: Quat failed (vec.kava, line 33)\"); return result; }"}
+checked_edits	65	{start=1841, end=1849, text=""}
+checked_edits	66	{start=1850, end=1856, text=""}
+checked_edits	67	{start=1859, end=1865, text="{ const result ="}
+checked_edits	68	{start=1907, end=1907, text=" if (!(($kava_is_record(result, [\"x\", \"y\", \"z\", \"w\"]) && typeof result.x === \"number\" && typeof result.y === \"number\" && typeof result.z === \"number\" && typeof result.w === \"number\"))) $kava_fail(\"kava: type result: Quat failed (vec.kava, line 39)\"); return result; }"}
+checked_edits	69	{start=1929, end=1935, text=""}
+checked_edits	70	{start=1938, end=1944, text=""}
+checked_edits	71	{start=1945, end=1951, text=""}
+checked_edits	72	{start=1955, end=1961, text="{ const result ="}
+checked_edits	73	{start=2175, end=2175, text=" if (!(($kava_is_record(result, [\"x\", \"y\", \"z\", \"w\"]) && typeof result.x === \"number\" && typeof result.y === \"number\" && typeof result.z === \"number\" && typeof result.w === \"number\"))) $kava_fail(\"kava: type result: Quat failed (vec.kava, line 40)\"); return result; }"}
+checked_edits	74	{start=2203, end=2209, text=""}
+checked_edits	75	{start=2210, end=2216, text=""}
+checked_edits	76	{start=2219, end=2225, text="{ const result ="}
+checked_edits	77	{start=2264, end=2264, text=" if (!(($kava_is_record(result, [\"x\", \"y\", \"z\", \"w\"]) && typeof result.x === \"number\" && typeof result.y === \"number\" && typeof result.z === \"number\" && typeof result.w === \"number\"))) $kava_fail(\"kava: type result: Quat failed (vec.kava, line 48)\"); return result; }"}
+checked_edits	78	{start=2290, end=2294, text=""}
+checked_edits	79	{start=2297, end=2301, text=""}
+checked_edits	80	{start=2302, end=2308, text=""}
+checked_edits	81	{start=2319, end=2327, text=""}
+checked_edits	82	{start=2349, end=2349, text=" if (!(typeof w === \"number\")) $kava_fail(\"kava: type w: number failed (vec.kava, line 50)\");"}
+checked_edits	83	{start=2383, end=2387, text=""}
+checked_edits	84	{start=2442, end=2442, text=" if (!(($kava_is_record(side, [\"x\", \"y\", \"z\"]) && typeof side.x === \"number\" && typeof side.y === \"number\" && typeof side.z === \"number\"))) $kava_fail(\"kava: type side: V3 failed (vec.kava, line 52)\");"}
+checked_edits	85	{start=2455, end=2459, text=""}
+checked_edits	86	{start=2498, end=2498, text=" if (!(($kava_is_record(axis, [\"x\", \"y\", \"z\"]) && typeof axis.x === \"number\" && typeof axis.y === \"number\" && typeof axis.z === \"number\"))) $kava_fail(\"kava: type axis: V3 failed (vec.kava, line 53)\");"}
+checked_edits	87	{start=2562, end=2566, text=""}
+checked_edits	88	{start=2586, end=2586, text=" if (!(($kava_is_record(c, [\"x\", \"y\", \"z\"]) && typeof c.x === \"number\" && typeof c.y === \"number\" && typeof c.z === \"number\"))) $kava_fail(\"kava: type c: V3 failed (vec.kava, line 56)\");"}
+checked_edits	89	{start=2595, end=2603, text=""}
+checked_edits	90	{start=2659, end=2659, text=" if (!(typeof n === \"number\")) $kava_fail(\"kava: type n: number failed (vec.kava, line 57)\");"}
+checked_edits	91	{start=2501, end=2507, text="{ const result ="}
+checked_edits	92	{start=2550, end=2550, text=" if (!(($kava_is_record(result, [\"x\", \"y\", \"z\", \"w\"]) && typeof result.x === \"number\" && typeof result.y === \"number\" && typeof result.z === \"number\" && typeof result.w === \"number\"))) $kava_fail(\"kava: type result: Quat failed (vec.kava, line 49)\"); return result; }"}
+checked_edits	93	{start=2661, end=2667, text="{ const result ="}
+checked_edits	94	{start=2717, end=2717, text=" if (!(($kava_is_record(result, [\"x\", \"y\", \"z\", \"w\"]) && typeof result.x === \"number\" && typeof result.y === \"number\" && typeof result.z === \"number\" && typeof result.w === \"number\"))) $kava_fail(\"kava: type result: Quat failed (vec.kava, line 49)\"); return result; }"}
+checked_edits	95	{start=2742, end=2746, text=""}
+checked_edits	96	{start=2749, end=2755, text=""}
+checked_edits	97	{start=2756, end=2760, text=""}
+checked_edits	98	{start=2771, end=2775, text=""}
+checked_edits	99	{start=2805, end=2805, text=" if (!(($kava_is_record(u, [\"x\", \"y\", \"z\"]) && typeof u.x === \"number\" && typeof u.y === \"number\" && typeof u.z === \"number\"))) $kava_fail(\"kava: type u: V3 failed (vec.kava, line 61)\");"}
+checked_edits	100	{start=2814, end=2818, text=""}
+checked_edits	101	{start=2853, end=2853, text=" if (!(($kava_is_record(t, [\"x\", \"y\", \"z\"]) && typeof t.x === \"number\" && typeof t.y === \"number\" && typeof t.z === \"number\"))) $kava_fail(\"kava: type t: V3 failed (vec.kava, line 62)\");"}
+checked_edits	102	{start=2855, end=2861, text="{ const result ="}
+checked_edits	103	{start=2922, end=2922, text=" if (!(($kava_is_record(result, [\"x\", \"y\", \"z\"]) && typeof result.x === \"number\" && typeof result.y === \"number\" && typeof result.z === \"number\"))) $kava_fail(\"kava: type result: V3 failed (vec.kava, line 60)\"); return result; }"}
+checked_edits	104	{start=2981, end=2985, text=""}
+checked_edits	105	{start=3002, end=3002, text=" if (!(($kava_is_record(X_AXIS, [\"x\", \"y\", \"z\"]) && typeof X_AXIS.x === \"number\" && typeof X_AXIS.y === \"number\" && typeof X_AXIS.z === \"number\"))) $kava_fail(\"kava: type X_AXIS: V3 failed (vec.kava, line 68)\");"}
+checked_edits	106	{start=3015, end=3019, text=""}
+checked_edits	107	{start=3036, end=3036, text=" if (!(($kava_is_record(Z_AXIS, [\"x\", \"y\", \"z\"]) && typeof Z_AXIS.x === \"number\" && typeof Z_AXIS.y === \"number\" && typeof Z_AXIS.z === \"number\"))) $kava_fail(\"kava: type Z_AXIS: V3 failed (vec.kava, line 69)\");"}
+checked_edits	108	{start=3050, end=3054, text=""}
+checked_edits	109	{start=3071, end=3071, text=" if (!(($kava_is_record(UP_AXIS, [\"x\", \"y\", \"z\"]) && typeof UP_AXIS.x === \"number\" && typeof UP_AXIS.y === \"number\" && typeof UP_AXIS.z === \"number\"))) $kava_fail(\"kava: type UP_AXIS: V3 failed (vec.kava, line 70)\");"}
+checked_edits	110	{start=3263, end=3267, text=""}
+checked_edits	111	{start=3291, end=3291, text=" if (!(($kava_is_record(NO_NUDGE, [\"x\", \"y\", \"z\"]) && typeof NO_NUDGE.x === \"number\" && typeof NO_NUDGE.y === \"number\" && typeof NO_NUDGE.z === \"number\"))) $kava_fail(\"kava: type NO_NUDGE: V3 failed (vec.kava, line 75)\");"}
+body_wraps	0
+uses	333
+uses	0	{name="vec3", index=39, line=12, column=10, role=Bound, code=Ordinary}
+uses	1	{name="x", index=41, line=12, column=15, role=Bound, code=Ordinary}
+uses	2	{name="y", index=45, line=12, column=26, role=Bound, code=Ordinary}
+uses	3	{name="z", index=49, line=12, column=37, role=Bound, code=Ordinary}
+uses	4	{name="x", index=60, line=12, column=66, role=Read, code=Ordinary}
+uses	5	{name="y", index=64, line=12, column=72, role=Read, code=Ordinary}
+uses	6	{name="z", index=68, line=12, column=78, role=Read, code=Ordinary}
+uses	7	{name="vec3_add", index=73, line=13, column=10, role=Bound, code=Ordinary}
+uses	8	{name="a", index=75, line=13, column=19, role=Bound, code=Ordinary}
+uses	9	{name="b", index=79, line=13, column=26, role=Bound, code=Ordinary}
+uses	10	{name="a", index=90, line=13, column=51, role=Read, code=Ordinary}
+uses	11	{name="x", index=92, line=13, column=53, role=Field, code=Ordinary}
+uses	12	{name="b", index=94, line=13, column=57, role=Read, code=Ordinary}
+uses	13	{name="x", index=96, line=13, column=59, role=Field, code=Ordinary}
+uses	14	{name="a", index=100, line=13, column=65, role=Read, code=Ordinary}
+uses	15	{name="y", index=102, line=13, column=67, role=Field, code=Ordinary}
+uses	16	{name="b", index=104, line=13, column=71, role=Read, code=Ordinary}
+uses	17	{name="y", index=106, line=13, column=73, role=Field, code=Ordinary}
+uses	18	{name="a", index=110, line=13, column=79, role=Read, code=Ordinary}
+uses	19	{name="z", index=112, line=13, column=81, role=Field, code=Ordinary}
+uses	20	{name="b", index=114, line=13, column=85, role=Read, code=Ordinary}
+uses	21	{name="z", index=116, line=13, column=87, role=Field, code=Ordinary}
+uses	22	{name="vec3_sub", index=121, line=14, column=10, role=Bound, code=Ordinary}
+uses	23	{name="a", index=123, line=14, column=19, role=Bound, code=Ordinary}
+uses	24	{name="b", index=127, line=14, column=26, role=Bound, code=Ordinary}
+uses	25	{name="a", index=138, line=14, column=51, role=Read, code=Ordinary}
+uses	26	{name="x", index=140, line=14, column=53, role=Field, code=Ordinary}
+uses	27	{name="b", index=142, line=14, column=57, role=Read, code=Ordinary}
+uses	28	{name="x", index=144, line=14, column=59, role=Field, code=Ordinary}
+uses	29	{name="a", index=148, line=14, column=65, role=Read, code=Ordinary}
+uses	30	{name="y", index=150, line=14, column=67, role=Field, code=Ordinary}
+uses	31	{name="b", index=152, line=14, column=71, role=Read, code=Ordinary}
+uses	32	{name="y", index=154, line=14, column=73, role=Field, code=Ordinary}
+uses	33	{name="a", index=158, line=14, column=79, role=Read, code=Ordinary}
+uses	34	{name="z", index=160, line=14, column=81, role=Field, code=Ordinary}
+uses	35	{name="b", index=162, line=14, column=85, role=Read, code=Ordinary}
+uses	36	{name="z", index=164, line=14, column=87, role=Field, code=Ordinary}
+uses	37	{name="vec3_scale", index=169, line=15, column=10, role=Bound, code=Ordinary}
+uses	38	{name="a", index=171, line=15, column=21, role=Bound, code=Ordinary}
+uses	39	{name="k", index=175, line=15, column=28, role=Bound, code=Ordinary}
+uses	40	{name="a", index=186, line=15, column=57, role=Read, code=Ordinary}
+uses	41	{name="x", index=188, line=15, column=59, role=Field, code=Ordinary}
+uses	42	{name="k", index=190, line=15, column=63, role=Read, code=Ordinary}
+uses	43	{name="a", index=194, line=15, column=69, role=Read, code=Ordinary}
+uses	44	{name="y", index=196, line=15, column=71, role=Field, code=Ordinary}
+uses	45	{name="k", index=198, line=15, column=75, role=Read, code=Ordinary}
+uses	46	{name="a", index=202, line=15, column=81, role=Read, code=Ordinary}
+uses	47	{name="z", index=204, line=15, column=83, role=Field, code=Ordinary}
+uses	48	{name="k", index=206, line=15, column=87, role=Read, code=Ordinary}
+uses	49	{name="vec3_dot", index=211, line=16, column=10, role=Bound, code=Ordinary}
+uses	50	{name="a", index=213, line=16, column=19, role=Bound, code=Ordinary}
+uses	51	{name="b", index=217, line=16, column=26, role=Bound, code=Ordinary}
+uses	52	{name="a", index=225, line=16, column=50, role=Read, code=Ordinary}
+uses	53	{name="x", index=227, line=16, column=52, role=Field, code=Ordinary}
+uses	54	{name="b", index=229, line=16, column=56, role=Read, code=Ordinary}
+uses	55	{name="x", index=231, line=16, column=58, role=Field, code=Ordinary}
+uses	56	{name="a", index=233, line=16, column=62, role=Read, code=Ordinary}
+uses	57	{name="y", index=235, line=16, column=64, role=Field, code=Ordinary}
+uses	58	{name="b", index=237, line=16, column=68, role=Read, code=Ordinary}
+uses	59	{name="y", index=239, line=16, column=70, role=Field, code=Ordinary}
+uses	60	{name="a", index=241, line=16, column=74, role=Read, code=Ordinary}
+uses	61	{name="z", index=243, line=16, column=76, role=Field, code=Ordinary}
+uses	62	{name="b", index=245, line=16, column=80, role=Read, code=Ordinary}
+uses	63	{name="z", index=247, line=16, column=82, role=Field, code=Ordinary}
+uses	64	{name="vec3_cross", index=251, line=17, column=10, role=Bound, code=Ordinary}
+uses	65	{name="a", index=253, line=17, column=21, role=Bound, code=Ordinary}
+uses	66	{name="b", index=257, line=17, column=28, role=Bound, code=Ordinary}
+uses	67	{name="a", index=268, line=18, column=14, role=Read, code=Ordinary}
+uses	68	{name="y", index=270, line=18, column=16, role=Field, code=Ordinary}
+uses	69	{name="b", index=272, line=18, column=20, role=Read, code=Ordinary}
+uses	70	{name="z", index=274, line=18, column=22, role=Field, code=Ordinary}
+uses	71	{name="a", index=276, line=18, column=26, role=Read, code=Ordinary}
+uses	72	{name="z", index=278, line=18, column=28, role=Field, code=Ordinary}
+uses	73	{name="b", index=280, line=18, column=32, role=Read, code=Ordinary}
+uses	74	{name="y", index=282, line=18, column=34, role=Field, code=Ordinary}
+uses	75	{name="a", index=286, line=18, column=40, role=Read, code=Ordinary}
+uses	76	{name="z", index=288, line=18, column=42, role=Field, code=Ordinary}
+uses	77	{name="b", index=290, line=18, column=46, role=Read, code=Ordinary}
+uses	78	{name="x", index=292, line=18, column=48, role=Field, code=Ordinary}
+uses	79	{name="a", index=294, line=18, column=52, role=Read, code=Ordinary}
+uses	80	{name="x", index=296, line=18, column=54, role=Field, code=Ordinary}
+uses	81	{name="b", index=298, line=18, column=58, role=Read, code=Ordinary}
+uses	82	{name="z", index=300, line=18, column=60, role=Field, code=Ordinary}
+uses	83	{name="a", index=304, line=18, column=66, role=Read, code=Ordinary}
+uses	84	{name="x", index=306, line=18, column=68, role=Field, code=Ordinary}
+uses	85	{name="b", index=308, line=18, column=72, role=Read, code=Ordinary}
+uses	86	{name="y", index=310, line=18, column=74, role=Field, code=Ordinary}
+uses	87	{name="a", index=312, line=18, column=78, role=Read, code=Ordinary}
+uses	88	{name="y", index=314, line=18, column=80, role=Field, code=Ordinary}
+uses	89	{name="b", index=316, line=18, column=84, role=Read, code=Ordinary}
+uses	90	{name="x", index=318, line=18, column=86, role=Field, code=Ordinary}
+uses	91	{name="vec3_length", index=323, line=20, column=10, role=Bound, code=Ordinary}
+uses	92	{name="a", index=325, line=20, column=22, role=Bound, code=Ordinary}
+uses	93	{name="Math", index=333, line=20, column=46, role=Read, code=Ordinary}
+uses	94	{name="sqrt", index=335, line=20, column=51, role=Field, code=Ordinary}
+uses	95	{name="vec3_dot", index=337, line=20, column=56, role=Read, code=Ordinary}
+uses	96	{name="a", index=339, line=20, column=65, role=Read, code=Ordinary}
+uses	97	{name="a", index=341, line=20, column=68, role=Read, code=Ordinary}
+uses	98	{name="vec3_normalize", index=347, line=21, column=10, role=Bound, code=Ordinary}
+uses	99	{name="a", index=349, line=21, column=25, role=Bound, code=Ordinary}
+uses	100	{name="n", index=357, line=22, column=8, role=Bound, code=Ordinary}
+uses	101	{name="vec3_length", index=361, line=22, column=20, role=Read, code=Ordinary}
+uses	102	{name="a", index=363, line=22, column=32, role=Read, code=Ordinary}
+uses	103	{name="n", index=368, line=23, column=6, role=Read, code=Ordinary}
+uses	104	{name="a", index=391, line=24, column=14, role=Read, code=Ordinary}
+uses	105	{name="x", index=393, line=24, column=16, role=Field, code=Ordinary}
+uses	106	{name="n", index=395, line=24, column=20, role=Read, code=Ordinary}
+uses	107	{name="a", index=399, line=24, column=26, role=Read, code=Ordinary}
+uses	108	{name="y", index=401, line=24, column=28, role=Field, code=Ordinary}
+uses	109	{name="n", index=403, line=24, column=32, role=Read, code=Ordinary}
+uses	110	{name="a", index=407, line=24, column=38, role=Read, code=Ordinary}
+uses	111	{name="z", index=409, line=24, column=40, role=Field, code=Ordinary}
+uses	112	{name="n", index=411, line=24, column=44, role=Read, code=Ordinary}
+uses	113	{name="vec3_lerp", index=416, line=26, column=10, role=Bound, code=Ordinary}
+uses	114	{name="a", index=418, line=26, column=20, role=Bound, code=Ordinary}
+uses	115	{name="b", index=422, line=26, column=27, role=Bound, code=Ordinary}
+uses	116	{name="s", index=426, line=26, column=34, role=Bound, code=Ordinary}
+uses	117	{name="a", index=437, line=27, column=14, role=Read, code=Ordinary}
+uses	118	{name="x", index=439, line=27, column=16, role=Field, code=Ordinary}
+uses	119	{name="b", index=442, line=27, column=21, role=Read, code=Ordinary}
+uses	120	{name="x", index=444, line=27, column=23, role=Field, code=Ordinary}
+uses	121	{name="a", index=446, line=27, column=27, role=Read, code=Ordinary}
+uses	122	{name="x", index=448, line=27, column=29, role=Field, code=Ordinary}
+uses	123	{name="s", index=451, line=27, column=34, role=Read, code=Ordinary}
+uses	124	{name="a", index=455, line=27, column=40, role=Read, code=Ordinary}
+uses	125	{name="y", index=457, line=27, column=42, role=Field, code=Ordinary}
+uses	126	{name="b", index=460, line=27, column=47, role=Read, code=Ordinary}
+uses	127	{name="y", index=462, line=27, column=49, role=Field, code=Ordinary}
+uses	128	{name="a", index=464, line=27, column=53, role=Read, code=Ordinary}
+uses	129	{name="y", index=466, line=27, column=55, role=Field, code=Ordinary}
+uses	130	{name="s", index=469, line=27, column=60, role=Read, code=Ordinary}
+uses	131	{name="a", index=473, line=27, column=66, role=Read, code=Ordinary}
+uses	132	{name="z", index=475, line=27, column=68, role=Field, code=Ordinary}
+uses	133	{name="b", index=478, line=27, column=73, role=Read, code=Ordinary}
+uses	134	{name="z", index=480, line=27, column=75, role=Field, code=Ordinary}
+uses	135	{name="a", index=482, line=27, column=79, role=Read, code=Ordinary}
+uses	136	{name="z", index=484, line=27, column=81, role=Field, code=Ordinary}
+uses	137	{name="s", index=487, line=27, column=86, role=Read, code=Ordinary}
+uses	138	{name="quat_identity", index=492, line=32, column=10, role=Bound, code=Ordinary}
+uses	139	{name="quat_from_axis_angle", index=519, line=33, column=10, role=Bound, code=Ordinary}
+uses	140	{name="axis", index=521, line=33, column=31, role=Bound, code=Ordinary}
+uses	141	{name="angle", index=525, line=33, column=41, role=Bound, code=Ordinary}
+uses	142	{name="half", index=533, line=34, column=8, role=Bound, code=Ordinary}
+uses	143	{name="angle", index=537, line=34, column=23, role=Read, code=Ordinary}
+uses	144	{name="s", index=542, line=35, column=8, role=Bound, code=Ordinary}
+uses	145	{name="math_sin", index=546, line=35, column=20, role=Read, code=Ordinary}
+uses	146	{name="half", index=548, line=35, column=29, role=Read, code=Ordinary}
+uses	147	{name="n", index=552, line=36, column=8, role=Bound, code=Ordinary}
+uses	148	{name="vec3_normalize", index=556, line=36, column=16, role=Read, code=Ordinary}
+uses	149	{name="axis", index=558, line=36, column=31, role=Read, code=Ordinary}
+uses	150	{name="n", index=565, line=37, column=14, role=Read, code=Ordinary}
+uses	151	{name="x", index=567, line=37, column=16, role=Field, code=Ordinary}
+uses	152	{name="s", index=569, line=37, column=20, role=Read, code=Ordinary}
+uses	153	{name="n", index=573, line=37, column=26, role=Read, code=Ordinary}
+uses	154	{name="y", index=575, line=37, column=28, role=Field, code=Ordinary}
+uses	155	{name="s", index=577, line=37, column=32, role=Read, code=Ordinary}
+uses	156	{name="n", index=581, line=37, column=38, role=Read, code=Ordinary}
+uses	157	{name="z", index=583, line=37, column=40, role=Field, code=Ordinary}
+uses	158	{name="s", index=585, line=37, column=44, role=Read, code=Ordinary}
+uses	159	{name="math_cos", index=589, line=37, column=50, role=Read, code=Ordinary}
+uses	160	{name="half", index=591, line=37, column=59, role=Read, code=Ordinary}
+uses	161	{name="quat_from_yaw", index=597, line=39, column=10, role=Bound, code=Ordinary}
+uses	162	{name="yaw", index=599, line=39, column=24, role=Bound, code=Ordinary}
+uses	163	{name="quat_from_axis_angle", index=607, line=39, column=52, role=Read, code=Ordinary}
+uses	164	{name="vec3", index=609, line=39, column=73, role=Read, code=Ordinary}
+uses	165	{name="yaw", index=618, line=39, column=88, role=Read, code=Ordinary}
+uses	166	{name="quat_mul", index=623, line=40, column=10, role=Bound, code=Ordinary}
+uses	167	{name="a", index=625, line=40, column=19, role=Bound, code=Ordinary}
+uses	168	{name="b", index=629, line=40, column=28, role=Bound, code=Ordinary}
+uses	169	{name="a", index=640, line=42, column=6, role=Read, code=Ordinary}
+uses	170	{name="w", index=642, line=42, column=8, role=Field, code=Ordinary}
+uses	171	{name="b", index=644, line=42, column=12, role=Read, code=Ordinary}
+uses	172	{name="x", index=646, line=42, column=14, role=Field, code=Ordinary}
+uses	173	{name="a", index=648, line=42, column=18, role=Read, code=Ordinary}
+uses	174	{name="x", index=650, line=42, column=20, role=Field, code=Ordinary}
+uses	175	{name="b", index=652, line=42, column=24, role=Read, code=Ordinary}
+uses	176	{name="w", index=654, line=42, column=26, role=Field, code=Ordinary}
+uses	177	{name="a", index=656, line=42, column=30, role=Read, code=Ordinary}
+uses	178	{name="y", index=658, line=42, column=32, role=Field, code=Ordinary}
+uses	179	{name="b", index=660, line=42, column=36, role=Read, code=Ordinary}
+uses	180	{name="z", index=662, line=42, column=38, role=Field, code=Ordinary}
+uses	181	{name="a", index=664, line=42, column=42, role=Read, code=Ordinary}
+uses	182	{name="z", index=666, line=42, column=44, role=Field, code=Ordinary}
+uses	183	{name="b", index=668, line=42, column=48, role=Read, code=Ordinary}
+uses	184	{name="y", index=670, line=42, column=50, role=Field, code=Ordinary}
+uses	185	{name="a", index=674, line=43, column=6, role=Read, code=Ordinary}
+uses	186	{name="w", index=676, line=43, column=8, role=Field, code=Ordinary}
+uses	187	{name="b", index=678, line=43, column=12, role=Read, code=Ordinary}
+uses	188	{name="y", index=680, line=43, column=14, role=Field, code=Ordinary}
+uses	189	{name="a", index=682, line=43, column=18, role=Read, code=Ordinary}
+uses	190	{name="x", index=684, line=43, column=20, role=Field, code=Ordinary}
+uses	191	{name="b", index=686, line=43, column=24, role=Read, code=Ordinary}
+uses	192	{name="z", index=688, line=43, column=26, role=Field, code=Ordinary}
+uses	193	{name="a", index=690, line=43, column=30, role=Read, code=Ordinary}
+uses	194	{name="y", index=692, line=43, column=32, role=Field, code=Ordinary}
+uses	195	{name="b", index=694, line=43, column=36, role=Read, code=Ordinary}
+uses	196	{name="w", index=696, line=43, column=38, role=Field, code=Ordinary}
+uses	197	{name="a", index=698, line=43, column=42, role=Read, code=Ordinary}
+uses	198	{name="z", index=700, line=43, column=44, role=Field, code=Ordinary}
+uses	199	{name="b", index=702, line=43, column=48, role=Read, code=Ordinary}
+uses	200	{name="x", index=704, line=43, column=50, role=Field, code=Ordinary}
+uses	201	{name="a", index=708, line=44, column=6, role=Read, code=Ordinary}
+uses	202	{name="w", index=710, line=44, column=8, role=Field, code=Ordinary}
+uses	203	{name="b", index=712, line=44, column=12, role=Read, code=Ordinary}
+uses	204	{name="z", index=714, line=44, column=14, role=Field, code=Ordinary}
+uses	205	{name="a", index=716, line=44, column=18, role=Read, code=Ordinary}
+uses	206	{name="x", index=718, line=44, column=20, role=Field, code=Ordinary}
+uses	207	{name="b", index=720, line=44, column=24, role=Read, code=Ordinary}
+uses	208	{name="y", index=722, line=44, column=26, role=Field, code=Ordinary}
+uses	209	{name="a", index=724, line=44, column=30, role=Read, code=Ordinary}
+uses	210	{name="y", index=726, line=44, column=32, role=Field, code=Ordinary}
+uses	211	{name="b", index=728, line=44, column=36, role=Read, code=Ordinary}
+uses	212	{name="x", index=730, line=44, column=38, role=Field, code=Ordinary}
+uses	213	{name="a", index=732, line=44, column=42, role=Read, code=Ordinary}
+uses	214	{name="z", index=734, line=44, column=44, role=Field, code=Ordinary}
+uses	215	{name="b", index=736, line=44, column=48, role=Read, code=Ordinary}
+uses	216	{name="w", index=738, line=44, column=50, role=Field, code=Ordinary}
+uses	217	{name="a", index=742, line=45, column=6, role=Read, code=Ordinary}
+uses	218	{name="w", index=744, line=45, column=8, role=Field, code=Ordinary}
+uses	219	{name="b", index=746, line=45, column=12, role=Read, code=Ordinary}
+uses	220	{name="w", index=748, line=45, column=14, role=Field, code=Ordinary}
+uses	221	{name="a", index=750, line=45, column=18, role=Read, code=Ordinary}
+uses	222	{name="x", index=752, line=45, column=20, role=Field, code=Ordinary}
+uses	223	{name="b", index=754, line=45, column=24, role=Read, code=Ordinary}
+uses	224	{name="x", index=756, line=45, column=26, role=Field, code=Ordinary}
+uses	225	{name="a", index=758, line=45, column=30, role=Read, code=Ordinary}
+uses	226	{name="y", index=760, line=45, column=32, role=Field, code=Ordinary}
+uses	227	{name="b", index=762, line=45, column=36, role=Read, code=Ordinary}
+uses	228	{name="y", index=764, line=45, column=38, role=Field, code=Ordinary}
+uses	229	{name="a", index=766, line=45, column=42, role=Read, code=Ordinary}
+uses	230	{name="z", index=768, line=45, column=44, role=Field, code=Ordinary}
+uses	231	{name="b", index=770, line=45, column=48, role=Read, code=Ordinary}
+uses	232	{name="z", index=772, line=45, column=50, role=Field, code=Ordinary}
+uses	233	{name="quat_conjugate", index=778, line=48, column=10, role=Bound, code=Ordinary}
+uses	234	{name="q", index=780, line=48, column=25, role=Bound, code=Ordinary}
+uses	235	{name="q", index=792, line=48, column=55, role=Read, code=Ordinary}
+uses	236	{name="x", index=794, line=48, column=57, role=Field, code=Ordinary}
+uses	237	{name="q", index=799, line=48, column=64, role=Read, code=Ordinary}
+uses	238	{name="y", index=801, line=48, column=66, role=Field, code=Ordinary}
+uses	239	{name="q", index=806, line=48, column=73, role=Read, code=Ordinary}
+uses	240	{name="z", index=808, line=48, column=75, role=Field, code=Ordinary}
+uses	241	{name="q", index=812, line=48, column=81, role=Read, code=Ordinary}
+uses	242	{name="w", index=814, line=48, column=83, role=Field, code=Ordinary}
+uses	243	{name="quat_between", index=819, line=49, column=10, role=Bound, code=Ordinary}
+uses	244	{name="a", index=821, line=49, column=23, role=Bound, code=Ordinary}
+uses	245	{name="b", index=825, line=49, column=30, role=Bound, code=Ordinary}
+uses	246	{name="w", index=833, line=50, column=8, role=Bound, code=Ordinary}
+uses	247	{name="vec3_dot", index=839, line=50, column=24, role=Read, code=Ordinary}
+uses	248	{name="a", index=841, line=50, column=33, role=Read, code=Ordinary}
+uses	249	{name="b", index=843, line=50, column=36, role=Read, code=Ordinary}
+uses	250	{name="w", index=848, line=51, column=6, role=Read, code=Ordinary}
+uses	251	{name="side", index=854, line=52, column=9, role=Bound, code=Ordinary}
+uses	252	{name="Math", index=858, line=52, column=20, role=Read, code=Ordinary}
+uses	253	{name="abs", index=860, line=52, column=25, role=Field, code=Ordinary}
+uses	254	{name="a", index=862, line=52, column=29, role=Read, code=Ordinary}
+uses	255	{name="x", index=864, line=52, column=31, role=Field, code=Ordinary}
+uses	256	{name="vec3", index=869, line=52, column=42, role=Read, code=Ordinary}
+uses	257	{name="vec3", index=878, line=52, column=58, role=Read, code=Ordinary}
+uses	258	{name="axis", index=888, line=53, column=9, role=Bound, code=Ordinary}
+uses	259	{name="vec3_normalize", index=892, line=53, column=20, role=Read, code=Ordinary}
+uses	260	{name="vec3_cross", index=894, line=53, column=35, role=Read, code=Ordinary}
+uses	261	{name="a", index=896, line=53, column=46, role=Read, code=Ordinary}
+uses	262	{name="side", index=898, line=53, column=49, role=Read, code=Ordinary}
+uses	263	{name="axis", index=906, line=54, column=15, role=Read, code=Ordinary}
+uses	264	{name="x", index=908, line=54, column=20, role=Field, code=Ordinary}
+uses	265	{name="axis", index=912, line=54, column=26, role=Read, code=Ordinary}
+uses	266	{name="y", index=914, line=54, column=31, role=Field, code=Ordinary}
+uses	267	{name="axis", index=918, line=54, column=37, role=Read, code=Ordinary}
+uses	268	{name="z", index=920, line=54, column=42, role=Field, code=Ordinary}
+uses	269	{name="c", index=929, line=56, column=8, role=Bound, code=Ordinary}
+uses	270	{name="vec3_cross", index=933, line=56, column=16, role=Read, code=Ordinary}
+uses	271	{name="a", index=935, line=56, column=27, role=Read, code=Ordinary}
+uses	272	{name="b", index=937, line=56, column=30, role=Read, code=Ordinary}
+uses	273	{name="n", index=941, line=57, column=8, role=Bound, code=Ordinary}
+uses	274	{name="Math", index=945, line=57, column=20, role=Read, code=Ordinary}
+uses	275	{name="sqrt", index=947, line=57, column=25, role=Field, code=Ordinary}
+uses	276	{name="c", index=949, line=57, column=30, role=Read, code=Ordinary}
+uses	277	{name="x", index=951, line=57, column=32, role=Field, code=Ordinary}
+uses	278	{name="c", index=953, line=57, column=36, role=Read, code=Ordinary}
+uses	279	{name="x", index=955, line=57, column=38, role=Field, code=Ordinary}
+uses	280	{name="c", index=957, line=57, column=42, role=Read, code=Ordinary}
+uses	281	{name="y", index=959, line=57, column=44, role=Field, code=Ordinary}
+uses	282	{name="c", index=961, line=57, column=48, role=Read, code=Ordinary}
+uses	283	{name="y", index=963, line=57, column=50, role=Field, code=Ordinary}
+uses	284	{name="c", index=965, line=57, column=54, role=Read, code=Ordinary}
+uses	285	{name="z", index=967, line=57, column=56, role=Field, code=Ordinary}
+uses	286	{name="c", index=969, line=57, column=60, role=Read, code=Ordinary}
+uses	287	{name="z", index=971, line=57, column=62, role=Field, code=Ordinary}
+uses	288	{name="w", index=973, line=57, column=66, role=Read, code=Ordinary}
+uses	289	{name="w", index=975, line=57, column=70, role=Read, code=Ordinary}
+uses	290	{name="c", index=982, line=58, column=14, role=Read, code=Ordinary}
+uses	291	{name="x", index=984, line=58, column=16, role=Field, code=Ordinary}
+uses	292	{name="n", index=986, line=58, column=20, role=Read, code=Ordinary}
+uses	293	{name="c", index=990, line=58, column=26, role=Read, code=Ordinary}
+uses	294	{name="y", index=992, line=58, column=28, role=Field, code=Ordinary}
+uses	295	{name="n", index=994, line=58, column=32, role=Read, code=Ordinary}
+uses	296	{name="c", index=998, line=58, column=38, role=Read, code=Ordinary}
+uses	297	{name="z", index=1000, line=58, column=40, role=Field, code=Ordinary}
+uses	298	{name="n", index=1002, line=58, column=44, role=Read, code=Ordinary}
+uses	299	{name="w", index=1006, line=58, column=50, role=Read, code=Ordinary}
+uses	300	{name="n", index=1008, line=58, column=54, role=Read, code=Ordinary}
+uses	301	{name="quat_rotate", index=1013, line=60, column=10, role=Bound, code=Ordinary}
+uses	302	{name="v", index=1015, line=60, column=22, role=Bound, code=Ordinary}
+uses	303	{name="q", index=1019, line=60, column=29, role=Bound, code=Ordinary}
+uses	304	{name="u", index=1027, line=61, column=8, role=Bound, code=Ordinary}
+uses	305	{name="q", index=1034, line=61, column=21, role=Read, code=Ordinary}
+uses	306	{name="x", index=1036, line=61, column=23, role=Field, code=Ordinary}
+uses	307	{name="q", index=1040, line=61, column=29, role=Read, code=Ordinary}
+uses	308	{name="y", index=1042, line=61, column=31, role=Field, code=Ordinary}
+uses	309	{name="q", index=1046, line=61, column=37, role=Read, code=Ordinary}
+uses	310	{name="z", index=1048, line=61, column=39, role=Field, code=Ordinary}
+uses	311	{name="t", index=1052, line=62, column=8, role=Bound, code=Ordinary}
+uses	312	{name="vec3_scale", index=1056, line=62, column=16, role=Read, code=Ordinary}
+uses	313	{name="vec3_cross", index=1058, line=62, column=27, role=Read, code=Ordinary}
+uses	314	{name="u", index=1060, line=62, column=38, role=Read, code=Ordinary}
+uses	315	{name="v", index=1062, line=62, column=41, role=Read, code=Ordinary}
+uses	316	{name="vec3_add", index=1069, line=63, column=9, role=Read, code=Ordinary}
+uses	317	{name="v", index=1071, line=63, column=18, role=Read, code=Ordinary}
+uses	318	{name="vec3_add", index=1073, line=63, column=21, role=Read, code=Ordinary}
+uses	319	{name="vec3_scale", index=1075, line=63, column=30, role=Read, code=Ordinary}
+uses	320	{name="t", index=1077, line=63, column=41, role=Read, code=Ordinary}
+uses	321	{name="q", index=1079, line=63, column=44, role=Read, code=Ordinary}
+uses	322	{name="w", index=1081, line=63, column=46, role=Field, code=Ordinary}
+uses	323	{name="vec3_cross", index=1084, line=63, column=50, role=Read, code=Ordinary}
+uses	324	{name="u", index=1086, line=63, column=61, role=Read, code=Ordinary}
+uses	325	{name="t", index=1088, line=63, column=64, role=Read, code=Ordinary}
+uses	326	{name="X_AXIS", index=1095, line=68, column=7, role=Bound, code=Ordinary}
+uses	327	{name="vec3", index=1099, line=68, column=20, role=Read, code=Ordinary}
+uses	328	{name="Z_AXIS", index=1109, line=69, column=7, role=Bound, code=Ordinary}
+uses	329	{name="vec3", index=1113, line=69, column=20, role=Read, code=Ordinary}
+uses	330	{name="UP_AXIS", index=1123, line=70, column=7, role=Bound, code=Ordinary}
+uses	331	{name="vec3", index=1127, line=70, column=21, role=Read, code=Ordinary}
+uses	332	{name="NO_NUDGE", index=1137, line=75, column=7, role=Bound, code=Ordinary}
+constants	15
+constants	0	357
+constants	1	533
+constants	2	542
+constants	3	552
+constants	4	833
+constants	5	854
+constants	6	888
+constants	7	929
+constants	8	941
+constants	9	1027
+constants	10	1052
+constants	11	1095
+constants	12	1109
+constants	13	1123
+constants	14	1137
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	16
+bodies	0	{first=56, past=71}
+bodies	1	{first=86, past=119}
+bodies	2	{first=134, past=167}
+bodies	3	{first=182, past=209}
+bodies	4	{first=224, past=249}
+bodies	5	{first=264, past=321}
+bodies	6	{first=332, past=345}
+bodies	7	{first=356, past=414}
+bodies	8	{first=433, past=490}
+bodies	9	{first=498, past=517}
+bodies	10	{first=532, past=595}
+bodies	11	{first=606, past=621}
+bodies	12	{first=636, past=776}
+bodies	13	{first=787, past=817}
+bodies	14	{first=832, past=1011}
+bodies	15	{first=1026, past=1093}
+loop_bodies	0
+sites	3
+sites	0	{index=335, kind=Called("sqrt")}
+sites	1	{index=860, kind=Called("abs")}
+sites	2	{index=947, kind=Called("sqrt")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	16
+functions	0	{name="vec3", first=56, past=71}
+functions	1	{name="vec3_add", first=86, past=119}
+functions	2	{name="vec3_sub", first=134, past=167}
+functions	3	{name="vec3_scale", first=182, past=209}
+functions	4	{name="vec3_dot", first=224, past=249}
+functions	5	{name="vec3_cross", first=264, past=321}
+functions	6	{name="vec3_length", first=332, past=345}
+functions	7	{name="vec3_normalize", first=356, past=414}
+functions	8	{name="vec3_lerp", first=433, past=490}
+functions	9	{name="quat_identity", first=498, past=517}
+functions	10	{name="quat_from_axis_angle", first=532, past=595}
+functions	11	{name="quat_from_yaw", first=606, past=621}
+functions	12	{name="quat_mul", first=636, past=776}
+functions	13	{name="quat_conjugate", first=787, past=817}
+functions	14	{name="quat_between", first=832, past=1011}
+functions	15	{name="quat_rotate", first=1026, past=1093}
+bodies_typed	16
+bodies_typed	0	{first=56, past=71, typed=true}
+bodies_typed	1	{first=86, past=119, typed=true}
+bodies_typed	2	{first=134, past=167, typed=true}
+bodies_typed	3	{first=182, past=209, typed=true}
+bodies_typed	4	{first=224, past=249, typed=true}
+bodies_typed	5	{first=264, past=321, typed=true}
+bodies_typed	6	{first=332, past=345, typed=true}
+bodies_typed	7	{first=356, past=414, typed=true}
+bodies_typed	8	{first=433, past=490, typed=true}
+bodies_typed	9	{first=498, past=517, typed=true}
+bodies_typed	10	{first=532, past=595, typed=true}
+bodies_typed	11	{first=606, past=621, typed=true}
+bodies_typed	12	{first=636, past=776, typed=true}
+bodies_typed	13	{first=787, past=817, typed=true}
+bodies_typed	14	{first=832, past=1011, typed=true}
+bodies_typed	15	{first=1026, past=1093, typed=true}
+edge_guards	15
+edge_guards	0	{name="vec3", guards=[{position=0, test="typeof $kava_a[0] === \"number\"", what="type x: number", line=12}, {position=1, test="typeof $kava_a[1] === \"number\"", what="type y: number", line=12}, {position=2, test="typeof $kava_a[2] === \"number\"", what="type z: number", line=12}]}
+edge_guards	1	{name="vec3_add", guards=[{position=0, test="($kava_is_record($kava_a[0], [\"x\", \"y\", \"z\"]) && typeof $kava_a[0].x === \"number\" && typeof $kava_a[0].y === \"number\" && typeof $kava_a[0].z === \"number\")", what="type a: V3", line=13}, {position=1, test="($kava_is_record($kava_a[1], [\"x\", \"y\", \"z\"]) && typeof $kava_a[1].x === \"number\" && typeof $kava_a[1].y === \"number\" && typeof $kava_a[1].z === \"number\")", what="type b: V3", line=13}]}
+edge_guards	2	{name="vec3_sub", guards=[{position=0, test="($kava_is_record($kava_a[0], [\"x\", \"y\", \"z\"]) && typeof $kava_a[0].x === \"number\" && typeof $kava_a[0].y === \"number\" && typeof $kava_a[0].z === \"number\")", what="type a: V3", line=14}, {position=1, test="($kava_is_record($kava_a[1], [\"x\", \"y\", \"z\"]) && typeof $kava_a[1].x === \"number\" && typeof $kava_a[1].y === \"number\" && typeof $kava_a[1].z === \"number\")", what="type b: V3", line=14}]}
+edge_guards	3	{name="vec3_scale", guards=[{position=0, test="($kava_is_record($kava_a[0], [\"x\", \"y\", \"z\"]) && typeof $kava_a[0].x === \"number\" && typeof $kava_a[0].y === \"number\" && typeof $kava_a[0].z === \"number\")", what="type a: V3", line=15}, {position=1, test="typeof $kava_a[1] === \"number\"", what="type k: number", line=15}]}
+edge_guards	4	{name="vec3_dot", guards=[{position=0, test="($kava_is_record($kava_a[0], [\"x\", \"y\", \"z\"]) && typeof $kava_a[0].x === \"number\" && typeof $kava_a[0].y === \"number\" && typeof $kava_a[0].z === \"number\")", what="type a: V3", line=16}, {position=1, test="($kava_is_record($kava_a[1], [\"x\", \"y\", \"z\"]) && typeof $kava_a[1].x === \"number\" && typeof $kava_a[1].y === \"number\" && typeof $kava_a[1].z === \"number\")", what="type b: V3", line=16}]}
+edge_guards	5	{name="vec3_cross", guards=[{position=0, test="($kava_is_record($kava_a[0], [\"x\", \"y\", \"z\"]) && typeof $kava_a[0].x === \"number\" && typeof $kava_a[0].y === \"number\" && typeof $kava_a[0].z === \"number\")", what="type a: V3", line=17}, {position=1, test="($kava_is_record($kava_a[1], [\"x\", \"y\", \"z\"]) && typeof $kava_a[1].x === \"number\" && typeof $kava_a[1].y === \"number\" && typeof $kava_a[1].z === \"number\")", what="type b: V3", line=17}]}
+edge_guards	6	{name="vec3_length", guards=[{position=0, test="($kava_is_record($kava_a[0], [\"x\", \"y\", \"z\"]) && typeof $kava_a[0].x === \"number\" && typeof $kava_a[0].y === \"number\" && typeof $kava_a[0].z === \"number\")", what="type a: V3", line=20}]}
+edge_guards	7	{name="vec3_normalize", guards=[{position=0, test="($kava_is_record($kava_a[0], [\"x\", \"y\", \"z\"]) && typeof $kava_a[0].x === \"number\" && typeof $kava_a[0].y === \"number\" && typeof $kava_a[0].z === \"number\")", what="type a: V3", line=21}]}
+edge_guards	8	{name="vec3_lerp", guards=[{position=0, test="($kava_is_record($kava_a[0], [\"x\", \"y\", \"z\"]) && typeof $kava_a[0].x === \"number\" && typeof $kava_a[0].y === \"number\" && typeof $kava_a[0].z === \"number\")", what="type a: V3", line=26}, {position=1, test="($kava_is_record($kava_a[1], [\"x\", \"y\", \"z\"]) && typeof $kava_a[1].x === \"number\" && typeof $kava_a[1].y === \"number\" && typeof $kava_a[1].z === \"number\")", what="type b: V3", line=26}, {position=2, test="typeof $kava_a[2] === \"number\"", what="type s: number", line=26}]}
+edge_guards	9	{name="quat_from_axis_angle", guards=[{position=0, test="($kava_is_record($kava_a[0], [\"x\", \"y\", \"z\"]) && typeof $kava_a[0].x === \"number\" && typeof $kava_a[0].y === \"number\" && typeof $kava_a[0].z === \"number\")", what="type axis: V3", line=33}, {position=1, test="typeof $kava_a[1] === \"number\"", what="type angle: number", line=33}]}
+edge_guards	10	{name="quat_from_yaw", guards=[{position=0, test="typeof $kava_a[0] === \"number\"", what="type yaw: number", line=39}]}
+edge_guards	11	{name="quat_mul", guards=[{position=0, test="($kava_is_record($kava_a[0], [\"x\", \"y\", \"z\", \"w\"]) && typeof $kava_a[0].x === \"number\" && typeof $kava_a[0].y === \"number\" && typeof $kava_a[0].z === \"number\" && typeof $kava_a[0].w === \"number\")", what="type a: Quat", line=40}, {position=1, test="($kava_is_record($kava_a[1], [\"x\", \"y\", \"z\", \"w\"]) && typeof $kava_a[1].x === \"number\" && typeof $kava_a[1].y === \"number\" && typeof $kava_a[1].z === \"number\" && typeof $kava_a[1].w === \"number\")", what="type b: Quat", line=40}]}
+edge_guards	12	{name="quat_conjugate", guards=[{position=0, test="($kava_is_record($kava_a[0], [\"x\", \"y\", \"z\", \"w\"]) && typeof $kava_a[0].x === \"number\" && typeof $kava_a[0].y === \"number\" && typeof $kava_a[0].z === \"number\" && typeof $kava_a[0].w === \"number\")", what="type q: Quat", line=48}]}
+edge_guards	13	{name="quat_between", guards=[{position=0, test="($kava_is_record($kava_a[0], [\"x\", \"y\", \"z\"]) && typeof $kava_a[0].x === \"number\" && typeof $kava_a[0].y === \"number\" && typeof $kava_a[0].z === \"number\")", what="type a: V3", line=49}, {position=1, test="($kava_is_record($kava_a[1], [\"x\", \"y\", \"z\"]) && typeof $kava_a[1].x === \"number\" && typeof $kava_a[1].y === \"number\" && typeof $kava_a[1].z === \"number\")", what="type b: V3", line=49}]}
+edge_guards	14	{name="quat_rotate", guards=[{position=0, test="($kava_is_record($kava_a[0], [\"x\", \"y\", \"z\"]) && typeof $kava_a[0].x === \"number\" && typeof $kava_a[0].y === \"number\" && typeof $kava_a[0].z === \"number\")", what="type v: V3", line=60}, {position=1, test="($kava_is_record($kava_a[1], [\"x\", \"y\", \"z\", \"w\"]) && typeof $kava_a[1].x === \"number\" && typeof $kava_a[1].y === \"number\" && typeof $kava_a[1].z === \"number\" && typeof $kava_a[1].w === \"number\")", what="type q: Quat", line=60}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	15
+typed_names	0	{index=357, shape=number, text="number"}
+typed_names	1	{index=533, shape=number, text="number"}
+typed_names	2	{index=542, shape=number, text="number"}
+typed_names	3	{index=552, shape=Record([("x", number), ("y", number), ("z", number)]), text="V3"}
+typed_names	4	{index=833, shape=number, text="number"}
+typed_names	5	{index=854, shape=Record([("x", number), ("y", number), ("z", number)]), text="V3"}
+typed_names	6	{index=888, shape=Record([("x", number), ("y", number), ("z", number)]), text="V3"}
+typed_names	7	{index=929, shape=Record([("x", number), ("y", number), ("z", number)]), text="V3"}
+typed_names	8	{index=941, shape=number, text="number"}
+typed_names	9	{index=1027, shape=Record([("x", number), ("y", number), ("z", number)]), text="V3"}
+typed_names	10	{index=1052, shape=Record([("x", number), ("y", number), ("z", number)]), text="V3"}
+typed_names	11	{index=1095, shape=Record([("x", number), ("y", number), ("z", number)]), text="V3"}
+typed_names	12	{index=1109, shape=Record([("x", number), ("y", number), ("z", number)]), text="V3"}
+typed_names	13	{index=1123, shape=Record([("x", number), ("y", number), ("z", number)]), text="V3"}
+typed_names	14	{index=1137, shape=Record([("x", number), ("y", number), ("z", number)]), text="V3"}
+signatures	16
+signatures	0	{site=38, parameters=[{name="x", shape=Typed(number, "number"), rest=false}, {name="y", shape=Typed(number, "number"), rest=false}, {name="z", shape=Typed(number, "number"), rest=false}], result=Typed(Record([("x", number), ("y", number), ("z", number)]), "V3")}
+signatures	1	{site=72, parameters=[{name="a", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "V3"), rest=false}, {name="b", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "V3"), rest=false}], result=Typed(Record([("x", number), ("y", number), ("z", number)]), "V3")}
+signatures	2	{site=120, parameters=[{name="a", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "V3"), rest=false}, {name="b", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "V3"), rest=false}], result=Typed(Record([("x", number), ("y", number), ("z", number)]), "V3")}
+signatures	3	{site=168, parameters=[{name="a", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "V3"), rest=false}, {name="k", shape=Typed(number, "number"), rest=false}], result=Typed(Record([("x", number), ("y", number), ("z", number)]), "V3")}
+signatures	4	{site=210, parameters=[{name="a", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "V3"), rest=false}, {name="b", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "V3"), rest=false}], result=Typed(number, "number")}
+signatures	5	{site=250, parameters=[{name="a", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "V3"), rest=false}, {name="b", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "V3"), rest=false}], result=Typed(Record([("x", number), ("y", number), ("z", number)]), "V3")}
+signatures	6	{site=322, parameters=[{name="a", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "V3"), rest=false}], result=Typed(number, "number")}
+signatures	7	{site=346, parameters=[{name="a", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "V3"), rest=false}], result=Typed(Record([("x", number), ("y", number), ("z", number)]), "V3")}
+signatures	8	{site=415, parameters=[{name="a", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "V3"), rest=false}, {name="b", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "V3"), rest=false}, {name="s", shape=Typed(number, "number"), rest=false}], result=Typed(Record([("x", number), ("y", number), ("z", number)]), "V3")}
+signatures	9	{site=491, parameters=[], result=Typed(Record([("x", number), ("y", number), ("z", number), ("w", number)]), "Quat")}
+signatures	10	{site=518, parameters=[{name="axis", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "V3"), rest=false}, {name="angle", shape=Typed(number, "number"), rest=false}], result=Typed(Record([("x", number), ("y", number), ("z", number), ("w", number)]), "Quat")}
+signatures	11	{site=596, parameters=[{name="yaw", shape=Typed(number, "number"), rest=false}], result=Typed(Record([("x", number), ("y", number), ("z", number), ("w", number)]), "Quat")}
+signatures	12	{site=622, parameters=[{name="a", shape=Typed(Record([("x", number), ("y", number), ("z", number), ("w", number)]), "Quat"), rest=false}, {name="b", shape=Typed(Record([("x", number), ("y", number), ("z", number), ("w", number)]), "Quat"), rest=false}], result=Typed(Record([("x", number), ("y", number), ("z", number), ("w", number)]), "Quat")}
+signatures	13	{site=777, parameters=[{name="q", shape=Typed(Record([("x", number), ("y", number), ("z", number), ("w", number)]), "Quat"), rest=false}], result=Typed(Record([("x", number), ("y", number), ("z", number), ("w", number)]), "Quat")}
+signatures	14	{site=818, parameters=[{name="a", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "V3"), rest=false}, {name="b", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "V3"), rest=false}], result=Typed(Record([("x", number), ("y", number), ("z", number), ("w", number)]), "Quat")}
+signatures	15	{site=1012, parameters=[{name="v", shape=Typed(Record([("x", number), ("y", number), ("z", number)]), "V3"), rest=false}, {name="q", shape=Typed(Record([("x", number), ("y", number), ("z", number), ("w", number)]), "Quat"), rest=false}], result=Typed(Record([("x", number), ("y", number), ("z", number)]), "V3")}
+typed_parameters	28
+typed_parameters	0	{index=41, shape=number}
+typed_parameters	1	{index=45, shape=number}
+typed_parameters	2	{index=49, shape=number}
+typed_parameters	3	{index=75, shape=Record([("x", number), ("y", number), ("z", number)])}
+typed_parameters	4	{index=79, shape=Record([("x", number), ("y", number), ("z", number)])}
+typed_parameters	5	{index=123, shape=Record([("x", number), ("y", number), ("z", number)])}
+typed_parameters	6	{index=127, shape=Record([("x", number), ("y", number), ("z", number)])}
+typed_parameters	7	{index=171, shape=Record([("x", number), ("y", number), ("z", number)])}
+typed_parameters	8	{index=175, shape=number}
+typed_parameters	9	{index=213, shape=Record([("x", number), ("y", number), ("z", number)])}
+typed_parameters	10	{index=217, shape=Record([("x", number), ("y", number), ("z", number)])}
+typed_parameters	11	{index=253, shape=Record([("x", number), ("y", number), ("z", number)])}
+typed_parameters	12	{index=257, shape=Record([("x", number), ("y", number), ("z", number)])}
+typed_parameters	13	{index=325, shape=Record([("x", number), ("y", number), ("z", number)])}
+typed_parameters	14	{index=349, shape=Record([("x", number), ("y", number), ("z", number)])}
+typed_parameters	15	{index=418, shape=Record([("x", number), ("y", number), ("z", number)])}
+typed_parameters	16	{index=422, shape=Record([("x", number), ("y", number), ("z", number)])}
+typed_parameters	17	{index=426, shape=number}
+typed_parameters	18	{index=521, shape=Record([("x", number), ("y", number), ("z", number)])}
+typed_parameters	19	{index=525, shape=number}
+typed_parameters	20	{index=599, shape=number}
+typed_parameters	21	{index=625, shape=Record([("x", number), ("y", number), ("z", number), ("w", number)])}
+typed_parameters	22	{index=629, shape=Record([("x", number), ("y", number), ("z", number), ("w", number)])}
+typed_parameters	23	{index=780, shape=Record([("x", number), ("y", number), ("z", number), ("w", number)])}
+typed_parameters	24	{index=821, shape=Record([("x", number), ("y", number), ("z", number)])}
+typed_parameters	25	{index=825, shape=Record([("x", number), ("y", number), ("z", number)])}
+typed_parameters	26	{index=1015, shape=Record([("x", number), ("y", number), ("z", number)])}
+typed_parameters	27	{index=1019, shape=Record([("x", number), ("y", number), ("z", number), ("w", number)])}
+typed_fields	0
+tree_cuts	0
+expects	0

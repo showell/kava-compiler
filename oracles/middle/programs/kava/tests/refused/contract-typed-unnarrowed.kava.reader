@@ -1,0 +1,65 @@
+kava-reader 1
+file	"contract-typed-unnarrowed.kava"
+strip_edits	4
+strip_edits	0	{start=202, end=209, text=""}
+strip_edits	1	{start=210, end=215, text=""}
+strip_edits	2	{start=215, end=235, text=""}
+strip_edits	3	{start=281, end=286, text=""}
+checked_edits	9
+checked_edits	0	{start=202, end=209, text=""}
+checked_edits	1	{start=210, end=215, text=""}
+checked_edits	2	{start=215, end=235, text=""}
+checked_edits	3	{start=281, end=286, text=""}
+checked_edits	4	{start=295, end=295, text=" if (!($kava_is_i64(x0))) $kava_fail(\"kava: type x0: i64 failed (contract-typed-unnarrowed.kava, line 4)\");"}
+checked_edits	5	{start=261, end=267, text="{ const result ="}
+checked_edits	6	{start=270, end=270, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-typed-unnarrowed.kava, line 2)\"); return result; }"}
+checked_edits	7	{start=298, end=304, text="{ const result ="}
+checked_edits	8	{start=308, end=308, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-typed-unnarrowed.kava, line 2)\"); return result; }"}
+body_wraps	0
+uses	11
+uses	0	{name="first", index=1, line=2, column=10, role=Bound, code=Ordinary}
+uses	1	{name="xs", index=3, line=2, column=16, role=Bound, code=Ordinary}
+uses	2	{name="result", index=14, line=2, column=45, role=Read, code=Clausal}
+uses	3	{name="xs", index=18, line=3, column=7, role=Read, code=Ordinary}
+uses	4	{name="length", index=20, line=3, column=10, role=Field, code=Ordinary}
+uses	5	{name="x0", index=28, line=4, column=9, role=Bound, code=Ordinary}
+uses	6	{name="xs", index=32, line=4, column=19, role=Read, code=Ordinary}
+uses	7	{name="x0", index=38, line=5, column=10, role=Read, code=Ordinary}
+uses	8	{name="console", index=41, line=7, column=1, role=Read, code=Ordinary}
+uses	9	{name="log", index=43, line=7, column=9, role=Field, code=Ordinary}
+uses	10	{name="first", index=45, line=7, column=13, role=Read, code=Ordinary}
+constants	1
+constants	0	28
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=16, past=40}
+loop_bodies	0
+sites	1
+sites	0	{index=43, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="first", first=16, past=40}
+bodies_typed	1
+bodies_typed	0	{first=16, past=40, typed=true}
+edge_guards	1
+edge_guards	0	{name="first", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=2}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	1
+contracted_functions	0	{site=0, name="first", parameters=[{name="xs", shape=Typed(Items(i64), "i64[]")}], clauses=[{word=Ensures, text="0 <= result", at=11}]}
+typed_names	1
+typed_names	0	{index=28, shape=i64, text="i64"}
+signatures	1
+signatures	0	{site=0, parameters=[{name="xs", shape=Typed(Items(i64), "i64[]"), rest=false}], result=Typed(i64, "i64")}
+typed_parameters	1
+typed_parameters	0	{index=3, shape=Items(i64)}
+typed_fields	0
+tree_cuts	0
+expects	0

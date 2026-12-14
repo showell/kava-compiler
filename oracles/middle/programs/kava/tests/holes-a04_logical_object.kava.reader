@@ -1,0 +1,68 @@
+kava-reader 1
+file	"holes-a04_logical_object.kava"
+strip_edits	4
+strip_edits	0	{start=12, end=21, text=""}
+strip_edits	1	{start=22, end=27, text=""}
+strip_edits	2	{start=40, end=47, text=""}
+strip_edits	3	{start=64, end=71, text=""}
+checked_edits	8
+checked_edits	0	{start=12, end=21, text=""}
+checked_edits	1	{start=22, end=27, text=""}
+checked_edits	2	{start=40, end=47, text=""}
+checked_edits	3	{start=53, end=53, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type xs: i64[] failed (holes-a04_logical_object.kava, line 2)\");"}
+checked_edits	4	{start=64, end=71, text=""}
+checked_edits	5	{start=77, end=77, text=" if (!((Array.isArray(ys) && ys.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type ys: i64[] failed (holes-a04_logical_object.kava, line 3)\");"}
+checked_edits	6	{start=125, end=131, text="{ const result ="}
+checked_edits	7	{start=142, end=142, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-a04_logical_object.kava, line 1)\"); return result; }"}
+body_wraps	0
+uses	14
+uses	0	{name="g", index=1, line=1, column=10, role=Bound, code=Ordinary}
+uses	1	{name="c", index=3, line=1, column=12, role=Bound, code=Ordinary}
+uses	2	{name="xs", index=11, line=2, column=9, role=Bound, code=Ordinary}
+uses	3	{name="ys", index=21, line=3, column=9, role=Bound, code=Ordinary}
+uses	4	{name="c", index=31, line=4, column=4, role=Read, code=Ordinary}
+uses	5	{name="xs", index=33, line=4, column=8, role=Read, code=Ordinary}
+uses	6	{name="ys", index=35, line=4, column=13, role=Read, code=Ordinary}
+uses	7	{name="xs", index=44, line=5, column=4, role=Read, code=Ordinary}
+uses	8	{name="ys", index=46, line=5, column=10, role=Read, code=Ordinary}
+uses	9	{name="xs", index=55, line=6, column=10, role=Read, code=Ordinary}
+uses	10	{name="length", index=57, line=6, column=13, role=Field, code=Ordinary}
+uses	11	{name="console", index=60, line=8, column=1, role=Read, code=Ordinary}
+uses	12	{name="log", index=62, line=8, column=9, role=Field, code=Ordinary}
+uses	13	{name="g", index=64, line=8, column=13, role=Read, code=Ordinary}
+constants	2
+constants	0	11
+constants	1	21
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=10, past=59}
+loop_bodies	0
+sites	1
+sites	0	{index=62, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="g", first=10, past=59}
+bodies_typed	1
+bodies_typed	0	{first=10, past=59, typed=true}
+edge_guards	1
+edge_guards	0	{name="g", guards=[{position=0, test="typeof $kava_a[0] === \"boolean\"", what="type c: boolean", line=1}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	2
+typed_names	0	{index=11, shape=Items(i64), text="i64[]"}
+typed_names	1	{index=21, shape=Items(i64), text="i64[]"}
+signatures	1
+signatures	0	{site=0, parameters=[{name="c", shape=Typed(boolean, "boolean"), rest=false}], result=Typed(i64, "i64")}
+typed_parameters	1
+typed_parameters	0	{index=3, shape=boolean}
+typed_fields	0
+tree_cuts	0
+expects	0

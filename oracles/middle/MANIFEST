@@ -3,10 +3,12 @@ commit	f7166ccb669c8d15b150bb6e95c07771e0ee704b
 branch	master
 kava	cad53b461e3461d8
 found-lines	fdc79e4a980acbbb
+reader-lines	917382190d618af4
 printer	oracles/roc/FoundLines.roc	03c9dc85519081d85365df6aaa09a254065ade2f
+printer	oracles/roc/ReaderLines.roc	b892f0c7935de9a559d99c50fb4053b31877f993
 programs	1578
-files	6312
-digest	97f29155276fa6eb912a36b863e65410
+files	7890
+digest	34df2d4d9f2a59bf93a70491ebe1ffe2
 strip-js	802
 strip-refusal	776
 checked-js	802
@@ -23,6 +25,9 @@ found-refused	math	9
 found-refused	searches	2
 found-refused	builtins	3
 found-refused	found	45
+reader-read	1521
+reader-refused	tokens	3
+reader-refused	reader	54
 watched	kava/roc
 watched	js/roc
 watched	native/platform

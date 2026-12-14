@@ -1,0 +1,75 @@
+kava-reader 1
+file	"inferred-join-cond.kava"
+strip_edits	4
+strip_edits	0	{start=394, end=404, text=""}
+strip_edits	1	{start=407, end=416, text=""}
+strip_edits	2	{start=417, end=425, text=""}
+strip_edits	3	{start=477, end=487, text=""}
+checked_edits	7
+checked_edits	0	{start=394, end=404, text=""}
+checked_edits	1	{start=407, end=416, text=""}
+checked_edits	2	{start=417, end=425, text=""}
+checked_edits	3	{start=477, end=487, text=""}
+checked_edits	4	{start=503, end=503, text=" if (!((Array.isArray(out) && out.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type out: string[] failed (inferred-join-cond.kava, line 8)\");"}
+checked_edits	5	{start=506, end=512, text="{ const result ="}
+checked_edits	6	{start=520, end=520, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (inferred-join-cond.kava, line 5)\"); return result; }"}
+body_wraps	0
+uses	18
+uses	0	{name="bad", index=1, line=4, column=10, role=Bound, code=Ordinary}
+uses	1	{name="v", index=3, line=4, column=14, role=Bound, code=Ordinary}
+uses	2	{name="v", index=6, line=4, column=19, role=Read, code=Ordinary}
+uses	3	{name="push", index=8, line=4, column=21, role=Field, code=Ordinary}
+uses	4	{name="g", index=15, line=5, column=10, role=Bound, code=Ordinary}
+uses	5	{name="ys", index=17, line=5, column=12, role=Bound, code=Ordinary}
+uses	6	{name="c", index=23, line=5, column=26, role=Bound, code=Ordinary}
+uses	7	{name="tmp", index=31, line=6, column=9, role=Bound, code=Ordinary}
+uses	8	{name="bad", index=39, line=7, column=3, role=Read, code=Ordinary}
+uses	9	{name="tmp", index=41, line=7, column=7, role=Read, code=Ordinary}
+uses	10	{name="out", index=45, line=8, column=9, role=Bound, code=Ordinary}
+uses	11	{name="c", index=51, line=8, column=25, role=Read, code=Ordinary}
+uses	12	{name="ys", index=53, line=8, column=29, role=Read, code=Ordinary}
+uses	13	{name="tmp", index=55, line=8, column=34, role=Read, code=Ordinary}
+uses	14	{name="out", index=58, line=9, column=10, role=Read, code=Ordinary}
+uses	15	{name="console", index=64, line=11, column=1, role=Read, code=Ordinary}
+uses	16	{name="log", index=66, line=11, column=9, role=Field, code=Ordinary}
+uses	17	{name="g", index=68, line=11, column=13, role=Read, code=Ordinary}
+constants	2
+constants	0	31
+constants	1	45
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	2
+bodies	0	{first=6, past=13}
+bodies	1	{first=30, past=63}
+loop_bodies	0
+sites	2
+sites	0	{index=8, kind=Called("push")}
+sites	1	{index=66, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	2
+functions	0	{name="bad", first=6, past=13}
+functions	1	{name="g", first=30, past=63}
+bodies_typed	2
+bodies_typed	0	{first=6, past=13, typed=false}
+bodies_typed	1	{first=30, past=63, typed=true}
+edge_guards	1
+edge_guards	0	{name="g", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"string\"))", what="type ys: string[]", line=5}, {position=1, test="typeof $kava_a[1] === \"boolean\"", what="type c: boolean", line=5}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	1
+typed_names	0	{index=45, shape=Items(string), text="string[]"}
+signatures	1
+signatures	0	{site=14, parameters=[{name="ys", shape=Typed(Items(string), "string[]"), rest=false}, {name="c", shape=Typed(boolean, "boolean"), rest=false}], result=Typed(string, "string")}
+typed_parameters	2
+typed_parameters	0	{index=17, shape=Items(string)}
+typed_parameters	1	{index=23, shape=boolean}
+typed_fields	0
+tree_cuts	0
+expects	0

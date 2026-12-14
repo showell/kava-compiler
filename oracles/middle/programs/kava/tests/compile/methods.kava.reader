@@ -1,0 +1,100 @@
+kava-reader 1
+file	"methods.kava"
+strip_edits	15
+strip_edits	0	{start=1504, end=1509, text=""}
+strip_edits	1	{start=1537, end=1542, text=""}
+strip_edits	2	{start=1545, end=1550, text=""}
+strip_edits	3	{start=1553, end=1558, text=""}
+strip_edits	4	{start=1561, end=1566, text=""}
+strip_edits	5	{start=1569, end=1574, text=""}
+strip_edits	6	{start=1577, end=1582, text=""}
+strip_edits	7	{start=1583, end=1589, text=""}
+strip_edits	8	{start=1603, end=1608, text=""}
+strip_edits	9	{start=1611, end=1616, text=""}
+strip_edits	10	{start=1619, end=1624, text=""}
+strip_edits	11	{start=1627, end=1632, text=""}
+strip_edits	12	{start=1635, end=1640, text=""}
+strip_edits	13	{start=1643, end=1648, text=""}
+strip_edits	14	{start=1649, end=1655, text=""}
+checked_edits	17
+checked_edits	0	{start=1504, end=1509, text=""}
+checked_edits	1	{start=1537, end=1542, text=""}
+checked_edits	2	{start=1545, end=1550, text=""}
+checked_edits	3	{start=1553, end=1558, text=""}
+checked_edits	4	{start=1561, end=1566, text=""}
+checked_edits	5	{start=1569, end=1574, text=""}
+checked_edits	6	{start=1577, end=1582, text=""}
+checked_edits	7	{start=1583, end=1589, text=""}
+checked_edits	8	{start=1591, end=1591, text=" if (!($kava_is_i64(a))) $kava_fail(\"kava: type a: i64 failed (methods.kava, line 31)\"); if (!($kava_is_i64(b))) $kava_fail(\"kava: type b: i64 failed (methods.kava, line 31)\"); if (!($kava_is_i64(c))) $kava_fail(\"kava: type c: i64 failed (methods.kava, line 31)\"); if (!($kava_is_i64(d))) $kava_fail(\"kava: type d: i64 failed (methods.kava, line 31)\"); if (!($kava_is_i64(e))) $kava_fail(\"kava: type e: i64 failed (methods.kava, line 31)\"); if (!($kava_is_i64(f))) $kava_fail(\"kava: type f: i64 failed (methods.kava, line 31)\");"}
+checked_edits	9	{start=1603, end=1608, text=""}
+checked_edits	10	{start=1611, end=1616, text=""}
+checked_edits	11	{start=1619, end=1624, text=""}
+checked_edits	12	{start=1627, end=1632, text=""}
+checked_edits	13	{start=1635, end=1640, text=""}
+checked_edits	14	{start=1643, end=1648, text=""}
+checked_edits	15	{start=1649, end=1655, text=""}
+checked_edits	16	{start=1657, end=1657, text=" if (!($kava_is_i64(a))) $kava_fail(\"kava: type a: i64 failed (methods.kava, line 32)\"); if (!($kava_is_i64(b))) $kava_fail(\"kava: type b: i64 failed (methods.kava, line 32)\"); if (!($kava_is_i64(c))) $kava_fail(\"kava: type c: i64 failed (methods.kava, line 32)\"); if (!($kava_is_i64(d))) $kava_fail(\"kava: type d: i64 failed (methods.kava, line 32)\"); if (!($kava_is_i64(e))) $kava_fail(\"kava: type e: i64 failed (methods.kava, line 32)\"); if (!($kava_is_i64(f))) $kava_fail(\"kava: type f: i64 failed (methods.kava, line 32)\");"}
+body_wraps	0
+uses	15
+uses	0	{name="Gauge", index=1, line=28, column=7, role=Bound, code=Ordinary}
+uses	1	{name="a", index=11, line=31, column=11, role=Bound, code=Ordinary}
+uses	2	{name="b", index=15, line=31, column=19, role=Bound, code=Ordinary}
+uses	3	{name="c", index=19, line=31, column=27, role=Bound, code=Ordinary}
+uses	4	{name="d", index=23, line=31, column=35, role=Bound, code=Ordinary}
+uses	5	{name="e", index=27, line=31, column=43, role=Bound, code=Ordinary}
+uses	6	{name="f", index=31, line=31, column=51, role=Bound, code=Ordinary}
+uses	7	{name="a", index=41, line=32, column=10, role=Bound, code=Ordinary}
+uses	8	{name="b", index=45, line=32, column=18, role=Bound, code=Ordinary}
+uses	9	{name="c", index=49, line=32, column=26, role=Bound, code=Ordinary}
+uses	10	{name="d", index=53, line=32, column=34, role=Bound, code=Ordinary}
+uses	11	{name="e", index=57, line=32, column=42, role=Bound, code=Ordinary}
+uses	12	{name="f", index=61, line=32, column=50, role=Bound, code=Ordinary}
+uses	13	{name="console", index=70, line=35, column=1, role=Read, code=Ordinary}
+uses	14	{name="log", index=72, line=35, column=9, role=Field, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	2
+bodies	0	{first=38, past=38}
+bodies	1	{first=68, past=68}
+loop_bodies	0
+sites	1
+sites	0	{index=72, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	0
+bodies_typed	2
+bodies_typed	0	{first=38, past=38, typed=true}
+bodies_typed	1	{first=68, past=68, typed=true}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	2
+signatures	0	{site=9, parameters=[{name="a", shape=Typed(i64, "i64"), rest=false}, {name="b", shape=Typed(i64, "i64"), rest=false}, {name="c", shape=Typed(i64, "i64"), rest=false}, {name="d", shape=Typed(i64, "i64"), rest=false}, {name="e", shape=Typed(i64, "i64"), rest=false}, {name="f", shape=Typed(i64, "i64"), rest=false}], result=Void}
+signatures	1	{site=39, parameters=[{name="a", shape=Typed(i64, "i64"), rest=false}, {name="b", shape=Typed(i64, "i64"), rest=false}, {name="c", shape=Typed(i64, "i64"), rest=false}, {name="d", shape=Typed(i64, "i64"), rest=false}, {name="e", shape=Typed(i64, "i64"), rest=false}, {name="f", shape=Typed(i64, "i64"), rest=false}], result=Void}
+typed_parameters	12
+typed_parameters	0	{index=11, shape=i64}
+typed_parameters	1	{index=15, shape=i64}
+typed_parameters	2	{index=19, shape=i64}
+typed_parameters	3	{index=23, shape=i64}
+typed_parameters	4	{index=27, shape=i64}
+typed_parameters	5	{index=31, shape=i64}
+typed_parameters	6	{index=41, shape=i64}
+typed_parameters	7	{index=45, shape=i64}
+typed_parameters	8	{index=49, shape=i64}
+typed_parameters	9	{index=53, shape=i64}
+typed_parameters	10	{index=57, shape=i64}
+typed_parameters	11	{index=61, shape=i64}
+typed_fields	1
+typed_fields	0	{class_name="Gauge", index=3, shape=i64, initializer={first=7, past=8}}
+tree_cuts	2
+tree_cuts	0	{start=1499, end=1504, text=""}
+tree_cuts	1	{start=1510, end=1514, text=""}
+expects	0

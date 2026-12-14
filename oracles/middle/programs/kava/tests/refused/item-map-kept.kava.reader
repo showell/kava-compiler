@@ -1,0 +1,72 @@
+kava-reader 1
+file	"item-map-kept.kava"
+strip_edits	5
+strip_edits	0	{start=150, end=155, text=""}
+strip_edits	1	{start=174, end=178, text=""}
+strip_edits	2	{start=199, end=203, text=""}
+strip_edits	3	{start=229, end=233, text=""}
+strip_edits	4	{start=286, end=291, text=""}
+checked_edits	8
+checked_edits	0	{start=150, end=155, text=""}
+checked_edits	1	{start=159, end=159, text=" m = $kava_lend(m, \"kava: lent m failed: it was written (item-map-kept.kava, line 2)\");"}
+checked_edits	2	{start=174, end=178, text=""}
+checked_edits	3	{start=178, end=183, text="let"}
+checked_edits	4	{start=199, end=203, text=""}
+checked_edits	5	{start=229, end=236, text="((v) => (row = $kava_poison(\"kava: row is spent: it was handed over (item-map-kept.kava, line 7)\"), v))($kava_live(row))"}
+checked_edits	6	{start=286, end=291, text="$kava_lend("}
+checked_edits	7	{start=292, end=292, text=", \"kava: lent m failed: it was written (item-map-kept.kava, line 9)\")"}
+body_wraps	0
+uses	16
+uses	0	{name="first", index=1, line=2, column=10, role=Bound, code=Ordinary}
+uses	1	{name="m", index=4, line=2, column=21, role=Bound, code=Ordinary}
+uses	2	{name="m", index=13, line=5, column=11, role=Bound, code=Ordinary}
+uses	3	{name="Map", index=16, line=5, column=19, role=Read, code=Ordinary}
+uses	4	{name="row", index=22, line=6, column=9, role=Bound, code=Ordinary}
+uses	5	{name="m", index=28, line=7, column=1, role=Read, code=Ordinary}
+uses	6	{name="set", index=30, line=7, column=3, role=Field, code=Ordinary}
+uses	7	{name="row", index=35, line=7, column=16, role=Handed, code=Ordinary}
+uses	8	{name="got", index=39, line=8, column=7, role=Bound, code=Ordinary}
+uses	9	{name="m", index=41, line=8, column=13, role=Read, code=Ordinary}
+uses	10	{name="get", index=43, line=8, column=15, role=Field, code=Ordinary}
+uses	11	{name="console", index=48, line=9, column=1, role=Read, code=Ordinary}
+uses	12	{name="log", index=50, line=9, column=9, role=Field, code=Ordinary}
+uses	13	{name="got", index=52, line=9, column=13, role=Read, code=Ordinary}
+uses	14	{name="first", index=54, line=9, column=18, role=Read, code=Ordinary}
+uses	15	{name="m", index=57, line=9, column=29, role=Read, code=Ordinary}
+constants	1
+constants	0	39
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=7, past=10}
+loop_bodies	0
+sites	3
+sites	0	{index=30, kind=Called("set")}
+sites	1	{index=43, kind=Called("get")}
+sites	2	{index=50, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="first", first=7, past=10}
+bodies_typed	1
+bodies_typed	0	{first=7, past=10, typed=false}
+edge_guards	0
+owned_declared	2
+owned_declared	0	{index=13, fixed=true}
+owned_declared	1	{index=22, fixed=false}
+parameter_holds	1
+parameter_holds	0	{site=0, holds=[{name="m", hold=Lent}]}
+argument_holds	2
+argument_holds	0	{index=35, hold=Owned}
+argument_holds	1	{index=57, hold=Lent}
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

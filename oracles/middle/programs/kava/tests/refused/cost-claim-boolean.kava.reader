@@ -1,0 +1,66 @@
+kava-reader 1
+file	"cost-claim-boolean.kava"
+strip_edits	5
+strip_edits	0	{start=203, end=212, text=""}
+strip_edits	1	{start=213, end=218, text=""}
+strip_edits	2	{start=218, end=233, text=""}
+strip_edits	3	{start=243, end=248, text=""}
+strip_edits	4	{start=269, end=303, text=""}
+checked_edits	9
+checked_edits	0	{start=203, end=212, text=""}
+checked_edits	1	{start=213, end=218, text=""}
+checked_edits	2	{start=219, end=219, text="/* "}
+checked_edits	3	{start=233, end=233, text=" */"}
+checked_edits	4	{start=243, end=248, text=""}
+checked_edits	5	{start=253, end=253, text=" if (!($kava_is_i64(t))) $kava_fail(\"kava: type t: i64 failed (cost-claim-boolean.kava, line 4)\");"}
+checked_edits	6	{start=256, end=262, text="{ const result ="}
+checked_edits	7	{start=265, end=265, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-claim-boolean.kava, line 3)\"); return result; }"}
+checked_edits	8	{start=269, end=279, text="function $kava_size_total"}
+body_wraps	0
+uses	9
+uses	0	{name="total", index=1, line=3, column=10, role=Bound, code=Ordinary}
+uses	1	{name="b", index=3, line=3, column=16, role=Bound, code=Ordinary}
+uses	2	{name="b", index=12, line=3, column=45, role=Read, code=Clausal}
+uses	3	{name="t", index=16, line=4, column=7, role=Bound, code=Ordinary}
+uses	4	{name="t", index=23, line=5, column=10, role=Read, code=Ordinary}
+uses	5	{name="n", index=29, line=8, column=12, role=Bound, code=Ordinary}
+uses	6	{name="console", index=38, line=12, column=1, role=Read, code=Ordinary}
+uses	7	{name="log", index=40, line=12, column=9, role=Field, code=Ordinary}
+uses	8	{name="total", index=42, line=12, column=13, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	2
+bodies	0	{first=15, past=25}
+bodies	1	{first=32, past=37}
+loop_bodies	0
+sites	1
+sites	0	{index=40, kind=Called("log")}
+cost_claims	1
+cost_claims	0	{name="total", claim={over=Over({class=Linear, size={text="b", terms=[Plain({root="b", measure=Value})]}}), token=9, line=3, column=33}, body=Framed({open=235, close=266}), kind=Function, parameters=[{name=Named("b"), shape=Typed(boolean, "boolean"), hold=Shared, rest=false, line=3, index=3}], result_said=true, bound_to=""}
+loop_claims	0
+sizes	1
+sizes	0	"total"
+functions	1
+functions	0	{name="total", first=15, past=25}
+bodies_typed	2
+bodies_typed	0	{first=15, past=25, typed=true}
+bodies_typed	1	{first=32, past=37, typed=false}
+edge_guards	1
+edge_guards	0	{name="total", guards=[{position=0, test="typeof $kava_a[0] === \"boolean\"", what="type b: boolean", line=3}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	1
+typed_names	0	{index=16, shape=i64, text="i64"}
+signatures	1
+signatures	0	{site=0, parameters=[{name="b", shape=Typed(boolean, "boolean"), rest=false}], result=Typed(i64, "i64")}
+typed_parameters	1
+typed_parameters	0	{index=3, shape=boolean}
+typed_fields	0
+tree_cuts	0
+expects	0

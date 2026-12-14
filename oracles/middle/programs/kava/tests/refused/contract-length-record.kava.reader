@@ -1,0 +1,59 @@
+kava-reader 1
+file	"contract-length-record.kava"
+strip_edits	1
+strip_edits	0	{start=426, end=442, text=""}
+checked_edits	1
+checked_edits	0	{start=426, end=442, text=""}
+body_wraps	0
+uses	18
+uses	0	{name="spin", index=1, line=4, column=10, role=Bound, code=Ordinary}
+uses	1	{name="n", index=3, line=4, column=15, role=Bound, code=Ordinary}
+uses	2	{name="k", index=5, line=4, column=18, role=Bound, code=Ordinary}
+uses	3	{name="k", index=10, line=4, column=35, role=Read, code=Clausal}
+uses	4	{name="count", index=13, line=5, column=7, role=Bound, code=Ordinary}
+uses	5	{name="j", index=20, line=6, column=12, role=Bound, code=Ordinary}
+uses	6	{name="k", index=22, line=6, column=16, role=Read, code=Ordinary}
+uses	7	{name="j", index=24, line=6, column=19, role=Read, code=Ordinary}
+uses	8	{name="n", index=26, line=6, column=23, role=Read, code=Ordinary}
+uses	9	{name="j", index=28, line=6, column=26, role=Updated, code=Ordinary}
+uses	10	{name="count", index=31, line=6, column=31, role=Updated, code=Ordinary}
+uses	11	{name="count", index=35, line=7, column=10, role=Read, code=Ordinary}
+uses	12	{name="o", index=39, line=10, column=7, role=Bound, code=Ordinary}
+uses	13	{name="console", index=49, line=11, column=1, role=Read, code=Ordinary}
+uses	14	{name="log", index=51, line=11, column=9, role=Field, code=Ordinary}
+uses	15	{name="spin", index=53, line=11, column=13, role=Read, code=Ordinary}
+uses	16	{name="o", index=57, line=11, column=21, role=Read, code=Ordinary}
+uses	17	{name="length", index=59, line=11, column=23, role=Field, code=Ordinary}
+constants	1
+constants	0	39
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=17, past=34}
+bodies	1
+bodies	0	{first=12, past=37}
+loop_bodies	1
+loop_bodies	0	{line=6, first=31, past=34}
+sites	1
+sites	0	{index=51, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="spin", first=12, past=37}
+bodies_typed	1
+bodies_typed	0	{first=12, past=37, typed=false}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	1
+contracted_functions	0	{site=0, name="spin", parameters=[{name="n", shape=Untyped}, {name="k", shape=Untyped}], clauses=[{word=Requires, text="0 <= k", at=7}]}
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

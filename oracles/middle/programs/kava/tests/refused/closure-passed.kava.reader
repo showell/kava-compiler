@@ -1,0 +1,79 @@
+kava-reader 1
+file	"closure-passed.kava"
+strip_edits	4
+strip_edits	0	{start=459, end=500, text=""}
+strip_edits	1	{start=573, end=583, text=""}
+strip_edits	2	{start=593, end=601, text=""}
+strip_edits	3	{start=709, end=719, text=""}
+checked_edits	9
+checked_edits	0	{start=459, end=500, text=""}
+checked_edits	1	{start=573, end=583, text=""}
+checked_edits	2	{start=593, end=601, text=""}
+checked_edits	3	{start=646, end=652, text="{ const result ="}
+checked_edits	4	{start=668, end=668, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (closure-passed.kava, line 11)\"); return result; }"}
+checked_edits	5	{start=671, end=677, text="{ const result ="}
+checked_edits	6	{start=693, end=693, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (closure-passed.kava, line 11)\"); return result; }"}
+checked_edits	7	{start=709, end=719, text=""}
+checked_edits	8	{start=774, end=774, text=" if (!((Array.isArray(people) && people.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"name\", \"age\"]) && typeof $kava_item_1.name === \"string\" && $kava_is_i32($kava_item_1.age)))))) $kava_fail(\"kava: type people: Person[] failed (closure-passed.kava, line 16)\");"}
+body_wraps	0
+uses	23
+uses	0	{name="byAge", index=14, line=7, column=10, role=Bound, code=Ordinary}
+uses	1	{name="a", index=16, line=7, column=16, role=Bound, code=Ordinary}
+uses	2	{name="b", index=18, line=7, column=19, role=Bound, code=Ordinary}
+uses	3	{name="a", index=22, line=8, column=10, role=Read, code=Ordinary}
+uses	4	{name="age", index=24, line=8, column=12, role=Field, code=Ordinary}
+uses	5	{name="b", index=26, line=8, column=18, role=Read, code=Ordinary}
+uses	6	{name="age", index=28, line=8, column=20, role=Field, code=Ordinary}
+uses	7	{name="first", index=32, line=11, column=10, role=Bound, code=Ordinary}
+uses	8	{name="people", index=34, line=11, column=16, role=Bound, code=Ordinary}
+uses	9	{name="compare", index=40, line=11, column=34, role=Bound, code=Ordinary}
+uses	10	{name="compare", index=47, line=12, column=7, role=Read, code=Ordinary}
+uses	11	{name="people", index=49, line=12, column=15, role=Read, code=Ordinary}
+uses	12	{name="people", index=54, line=12, column=26, role=Read, code=Ordinary}
+uses	13	{name="people", index=63, line=12, column=50, role=Read, code=Ordinary}
+uses	14	{name="name", index=68, line=12, column=60, role=Field, code=Ordinary}
+uses	15	{name="people", index=71, line=13, column=10, role=Read, code=Ordinary}
+uses	16	{name="name", index=76, line=13, column=20, role=Field, code=Ordinary}
+uses	17	{name="people", index=80, line=16, column=7, role=Bound, code=Ordinary}
+uses	18	{name="console", index=108, line=17, column=1, role=Read, code=Ordinary}
+uses	19	{name="log", index=110, line=17, column=9, role=Field, code=Ordinary}
+uses	20	{name="first", index=112, line=17, column=13, role=Read, code=Ordinary}
+uses	21	{name="people", index=114, line=17, column=19, role=Read, code=Ordinary}
+uses	22	{name="byAge", index=116, line=17, column=27, role=Read, code=Ordinary}
+constants	1
+constants	0	80
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	2
+bodies	0	{first=21, past=30}
+bodies	1	{first=45, past=78}
+loop_bodies	0
+sites	1
+sites	0	{index=110, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	2
+functions	0	{name="byAge", first=21, past=30}
+functions	1	{name="first", first=45, past=78}
+bodies_typed	2
+bodies_typed	0	{first=21, past=30, typed=false}
+bodies_typed	1	{first=45, past=78, typed=true}
+edge_guards	1
+edge_guards	0	{name="first", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"name\", \"age\"]) && typeof $kava_item_1.name === \"string\" && $kava_is_i32($kava_item_1.age))))", what="type people: Person[]", line=11}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	1
+typed_names	0	{index=80, shape=Items(Record([("name", string), ("age", i32)])), text="Person[]"}
+signatures	1
+signatures	0	{site=31, parameters=[{name="people", shape=Typed(Items(Record([("name", string), ("age", i32)])), "Person[]"), rest=false}, {name="compare", shape=Untyped, rest=false}], result=Typed(string, "string")}
+typed_parameters	1
+typed_parameters	0	{index=34, shape=Items(Record([("name", string), ("age", i32)]))}
+typed_fields	0
+tree_cuts	0
+expects	0

@@ -1,0 +1,108 @@
+kava-reader 1
+file	"words-ranged.kava"
+strip_edits	8
+strip_edits	0	{start=389, end=396, text=""}
+strip_edits	1	{start=405, end=410, text=""}
+strip_edits	2	{start=411, end=416, text=""}
+strip_edits	3	{start=428, end=433, text=""}
+strip_edits	4	{start=546, end=552, text=""}
+strip_edits	5	{start=569, end=576, text=""}
+strip_edits	6	{start=617, end=622, text=""}
+strip_edits	7	{start=640, end=645, text=""}
+checked_edits	13
+checked_edits	0	{start=389, end=396, text=""}
+checked_edits	1	{start=405, end=410, text=""}
+checked_edits	2	{start=411, end=416, text=""}
+checked_edits	3	{start=428, end=433, text=""}
+checked_edits	4	{start=438, end=438, text=" if (!($kava_is_i64(run))) $kava_fail(\"kava: type run: i64 failed (words-ranged.kava, line 7)\");"}
+checked_edits	5	{start=517, end=523, text="{ const result ="}
+checked_edits	6	{start=528, end=528, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (words-ranged.kava, line 6)\"); return result; }"}
+checked_edits	7	{start=546, end=552, text=""}
+checked_edits	8	{start=569, end=576, text=""}
+checked_edits	9	{start=605, end=605, text=" if (!((Array.isArray(places) && places.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type places: i64[] failed (words-ranged.kava, line 12)\");"}
+checked_edits	10	{start=617, end=622, text=""}
+checked_edits	11	{start=627, end=627, text=" if (!($kava_is_i64(total))) $kava_fail(\"kava: type total: i64 failed (words-ranged.kava, line 13)\");"}
+checked_edits	12	{start=640, end=645, text=""}
+body_wraps	0
+uses	32
+uses	0	{name="quarters", index=1, line=6, column=10, role=Bound, code=Ordinary}
+uses	1	{name="places", index=3, line=6, column=19, role=Bound, code=Ordinary}
+uses	2	{name="program", index=9, line=6, column=34, role=Bound, code=Ordinary}
+uses	3	{name="run", index=17, line=7, column=7, role=Bound, code=Ordinary}
+uses	4	{name="place", index=26, line=8, column=14, role=Bound, code=Ordinary}
+uses	5	{name="places", index=28, line=8, column=23, role=Read, code=Ordinary}
+uses	6	{name="run", index=30, line=8, column=31, role=Assigned, code=Ordinary}
+uses	7	{name="run", index=32, line=8, column=37, role=Read, code=Ordinary}
+uses	8	{name="divTrunc", index=36, line=8, column=47, role=Read, code=Ordinary}
+uses	9	{name="program", index=38, line=8, column=56, role=Read, code=Ordinary}
+uses	10	{name="place", index=40, line=8, column=65, role=Read, code=Ordinary}
+uses	11	{name="run", index=46, line=9, column=10, role=Read, code=Ordinary}
+uses	12	{name="main", index=50, line=11, column=10, role=Bound, code=Ordinary}
+uses	13	{name="places", index=57, line=12, column=9, role=Bound, code=Ordinary}
+uses	14	{name="total", index=78, line=13, column=7, role=Bound, code=Ordinary}
+uses	15	{name="p", index=87, line=14, column=12, role=Bound, code=Ordinary}
+uses	16	{name="p", index=93, line=14, column=24, role=Read, code=Ordinary}
+uses	17	{name="p", index=97, line=14, column=34, role=Assigned, code=Ordinary}
+uses	18	{name="p", index=99, line=14, column=38, role=Read, code=Ordinary}
+uses	19	{name="total", index=103, line=14, column=45, role=Assigned, code=Ordinary}
+uses	20	{name="total", index=105, line=14, column=53, role=Read, code=Ordinary}
+uses	21	{name="quarters", index=107, line=14, column=61, role=Read, code=Ordinary}
+uses	22	{name="places", index=109, line=14, column=70, role=Read, code=Ordinary}
+uses	23	{name="p", index=111, line=14, column=78, role=Read, code=Ordinary}
+uses	24	{name="console", index=114, line=15, column=3, role=Read, code=Ordinary}
+uses	25	{name="log", index=116, line=15, column=11, role=Field, code=Ordinary}
+uses	26	{name="total", index=118, line=15, column=15, role=Read, code=Ordinary}
+uses	27	{name="places", index=120, line=15, column=22, role=Read, code=Ordinary}
+uses	28	{name="places", index=125, line=15, column=33, role=Read, code=Ordinary}
+uses	29	{name="places", index=130, line=15, column=44, role=Read, code=Ordinary}
+uses	30	{name="length", index=132, line=15, column=51, role=Field, code=Ordinary}
+uses	31	{name="main", index=136, line=17, column=1, role=Read, code=Ordinary}
+constants	2
+constants	0	26
+constants	1	57
+ghost_names	0
+ghost_fields	0
+loops	2
+loops	0	{first=23, past=45}
+loops	1	{first=84, past=114}
+bodies	2
+bodies	0	{first=16, past=48}
+bodies	1	{first=56, past=135}
+loop_bodies	2
+loop_bodies	0	{line=8, first=30, past=45}
+loop_bodies	1	{line=14, first=103, past=114}
+sites	3
+sites	0	{index=99, kind=GrownBy("p")}
+sites	1	{index=105, kind=GrownBy("total")}
+sites	2	{index=116, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	2
+functions	0	{name="quarters", first=16, past=48}
+functions	1	{name="main", first=56, past=135}
+bodies_typed	2
+bodies_typed	0	{first=16, past=48, typed=true}
+bodies_typed	1	{first=56, past=135, typed=true}
+edge_guards	1
+edge_guards	0	{name="quarters", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type places: i64[]", line=6}, {position=1, test="$kava_is_i64($kava_a[1])", what="type program: i64", line=6}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	4
+typed_names	0	{index=17, shape=i64, text="i64"}
+typed_names	1	{index=57, shape=Items(i64), text="i64[]"}
+typed_names	2	{index=78, shape=i64, text="i64"}
+typed_names	3	{index=87, shape=i64, text="i64"}
+signatures	2
+signatures	0	{site=0, parameters=[{name="places", shape=Typed(Items(i64), "i64[]"), rest=false}, {name="program", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
+signatures	1	{site=49, parameters=[], result=Void}
+typed_parameters	2
+typed_parameters	0	{index=3, shape=Items(i64)}
+typed_parameters	1	{index=9, shape=i64}
+typed_fields	0
+tree_cuts	0
+expects	0

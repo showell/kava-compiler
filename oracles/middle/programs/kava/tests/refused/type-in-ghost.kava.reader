@@ -1,0 +1,42 @@
+kava-reader 1
+file	"type-in-ghost.kava"
+strip_edits	1
+strip_edits	0	{start=95, end=116, text=""}
+checked_edits	3
+checked_edits	0	{start=106, end=111, text=""}
+checked_edits	1	{start=116, end=116, text=" if (!($kava_is_i32(n))) $kava_fail(\"kava: type n: i32 failed (type-in-ghost.kava, line 2)\");"}
+checked_edits	2	{start=95, end=101, text=""}
+body_wraps	0
+uses	3
+uses	0	{name="n", index=2, line=2, column=11, role=Bound, code=Ghostly}
+uses	1	{name="console", index=8, line=3, column=1, role=Read, code=Ordinary}
+uses	2	{name="log", index=10, line=3, column=9, role=Field, code=Ordinary}
+constants	0
+ghost_names	1
+ghost_names	0	"n"
+ghost_fields	0
+loops	0
+bodies	0
+loop_bodies	0
+sites	1
+sites	0	{index=10, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	0
+bodies_typed	0
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	1
+drafted	0	{what="a type (`: i32`)", index=3}
+contracts	Proved
+contracted_functions	0
+typed_names	1
+typed_names	0	{index=2, shape=i32, text="i32"}
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

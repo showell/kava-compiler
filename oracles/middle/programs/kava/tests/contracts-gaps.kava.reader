@@ -1,0 +1,197 @@
+kava-reader 1
+file	"contracts-gaps.kava"
+strip_edits	21
+strip_edits	0	{start=227, end=232, text=""}
+strip_edits	1	{start=250, end=255, text=""}
+strip_edits	2	{start=331, end=336, text=""}
+strip_edits	3	{start=339, end=344, text=""}
+strip_edits	4	{start=345, end=350, text=""}
+strip_edits	5	{start=350, end=366, text=""}
+strip_edits	6	{start=366, end=386, text=""}
+strip_edits	7	{start=513, end=520, text=""}
+strip_edits	8	{start=521, end=526, text=""}
+strip_edits	9	{start=526, end=546, text=""}
+strip_edits	10	{start=590, end=595, text=""}
+strip_edits	11	{start=738, end=743, text=""}
+strip_edits	12	{start=744, end=749, text=""}
+strip_edits	13	{start=749, end=778, text=""}
+strip_edits	14	{start=864, end=869, text=""}
+strip_edits	15	{start=933, end=938, text=""}
+strip_edits	16	{start=939, end=944, text=""}
+strip_edits	17	{start=944, end=972, text=""}
+strip_edits	18	{start=1114, end=1121, text=""}
+strip_edits	19	{start=1122, end=1127, text=""}
+strip_edits	20	{start=1141, end=1146, text=""}
+checked_edits	39
+checked_edits	0	{start=227, end=232, text=""}
+checked_edits	1	{start=238, end=238, text=" if (!($kava_is_i64(STEP))) $kava_fail(\"kava: type STEP: i64 failed (contracts-gaps.kava, line 4)\");"}
+checked_edits	2	{start=250, end=255, text=""}
+checked_edits	3	{start=267, end=267, text=" if (!($kava_is_i64(TWICE))) $kava_fail(\"kava: type TWICE: i64 failed (contracts-gaps.kava, line 5)\");"}
+checked_edits	4	{start=331, end=336, text=""}
+checked_edits	5	{start=339, end=344, text=""}
+checked_edits	6	{start=345, end=350, text=""}
+checked_edits	7	{start=350, end=366, text=""}
+checked_edits	8	{start=366, end=386, text=""}
+checked_edits	9	{start=391, end=397, text="{ const result ="}
+checked_edits	10	{start=404, end=404, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contracts-gaps.kava, line 8)\"); return result; }"}
+checked_edits	11	{start=513, end=520, text=""}
+checked_edits	12	{start=521, end=526, text=""}
+checked_edits	13	{start=526, end=546, text=""}
+checked_edits	14	{start=590, end=595, text=""}
+checked_edits	15	{start=604, end=604, text=" if (!($kava_is_i64(x0))) $kava_fail(\"kava: type x0: i64 failed (contracts-gaps.kava, line 15)\");"}
+checked_edits	16	{start=572, end=578, text="{ const result ="}
+checked_edits	17	{start=581, end=581, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contracts-gaps.kava, line 13)\"); return result; }"}
+checked_edits	18	{start=629, end=635, text="{ const result ="}
+checked_edits	19	{start=639, end=639, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contracts-gaps.kava, line 13)\"); return result; }"}
+checked_edits	20	{start=738, end=743, text=""}
+checked_edits	21	{start=744, end=749, text=""}
+checked_edits	22	{start=749, end=778, text=""}
+checked_edits	23	{start=783, end=789, text="{ const result ="}
+checked_edits	24	{start=792, end=792, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contracts-gaps.kava, line 21)\"); return result; }"}
+checked_edits	25	{start=864, end=869, text=""}
+checked_edits	26	{start=874, end=880, text="{ const result ="}
+checked_edits	27	{start=914, end=914, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contracts-gaps.kava, line 26)\"); return result; }"}
+checked_edits	28	{start=933, end=938, text=""}
+checked_edits	29	{start=939, end=944, text=""}
+checked_edits	30	{start=944, end=972, text=""}
+checked_edits	31	{start=977, end=983, text="{ const result ="}
+checked_edits	32	{start=986, end=986, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contracts-gaps.kava, line 30)\"); return result; }"}
+checked_edits	33	{start=1114, end=1121, text=""}
+checked_edits	34	{start=1122, end=1127, text=""}
+checked_edits	35	{start=1141, end=1146, text=""}
+checked_edits	36	{start=1151, end=1151, text=" if (!($kava_is_i32(total))) $kava_fail(\"kava: type total: i32 failed (contracts-gaps.kava, line 37)\");"}
+checked_edits	37	{start=1230, end=1236, text="{ const result ="}
+checked_edits	38	{start=1243, end=1243, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contracts-gaps.kava, line 36)\"); return result; }"}
+body_wraps	0
+uses	56
+uses	0	{name="STEP", index=1, line=4, column=7, role=Bound, code=Ordinary}
+uses	1	{name="TWICE", index=8, line=5, column=7, role=Bound, code=Ordinary}
+uses	2	{name="STEP", index=12, line=5, column=20, role=Read, code=Ordinary}
+uses	3	{name="gap", index=17, line=8, column=10, role=Bound, code=Ordinary}
+uses	4	{name="a", index=19, line=8, column=14, role=Bound, code=Ordinary}
+uses	5	{name="b", index=23, line=8, column=22, role=Bound, code=Ordinary}
+uses	6	{name="a", index=30, line=8, column=44, role=Read, code=Clausal}
+uses	7	{name="b", index=32, line=8, column=49, role=Read, code=Clausal}
+uses	8	{name="result", index=36, line=8, column=64, role=Read, code=Clausal}
+uses	9	{name="b", index=39, line=9, column=10, role=Read, code=Ordinary}
+uses	10	{name="a", index=41, line=9, column=14, role=Read, code=Ordinary}
+uses	11	{name="first_clipped", index=45, line=13, column=10, role=Bound, code=Ordinary}
+uses	12	{name="xs", index=47, line=13, column=24, role=Bound, code=Ordinary}
+uses	13	{name="result", index=58, line=13, column=53, role=Read, code=Clausal}
+uses	14	{name="xs", index=62, line=14, column=7, role=Read, code=Ordinary}
+uses	15	{name="length", index=64, line=14, column=10, role=Field, code=Ordinary}
+uses	16	{name="x0", index=72, line=15, column=7, role=Bound, code=Ordinary}
+uses	17	{name="xs", index=76, line=15, column=17, role=Read, code=Ordinary}
+uses	18	{name="x0", index=83, line=16, column=7, role=Read, code=Ordinary}
+uses	19	{name="x0", index=87, line=16, column=15, role=Assigned, code=Ordinary}
+uses	20	{name="x0", index=92, line=17, column=10, role=Read, code=Ordinary}
+uses	21	{name="positive", index=96, line=21, column=10, role=Bound, code=Ordinary}
+uses	22	{name="n", index=98, line=21, column=19, role=Bound, code=Ordinary}
+uses	23	{name="n", index=107, line=21, column=45, role=Read, code=Clausal}
+uses	24	{name="n", index=109, line=21, column=50, role=Read, code=Clausal}
+uses	25	{name="TWICE", index=111, line=21, column=55, role=Read, code=Clausal}
+uses	26	{name="n", index=114, line=22, column=10, role=Read, code=Ordinary}
+uses	27	{name="steps", index=118, line=26, column=10, role=Bound, code=Ordinary}
+uses	28	{name="positive", index=125, line=27, column=10, role=Read, code=Ordinary}
+uses	29	{name="STEP", index=127, line=27, column=19, role=Read, code=Ordinary}
+uses	30	{name="positive", index=130, line=27, column=27, role=Read, code=Ordinary}
+uses	31	{name="TWICE", index=132, line=27, column=36, role=Read, code=Ordinary}
+uses	32	{name="byte", index=137, line=30, column=10, role=Bound, code=Ordinary}
+uses	33	{name="b", index=139, line=30, column=15, role=Bound, code=Ordinary}
+uses	34	{name="b", index=148, line=30, column=42, role=Read, code=Clausal}
+uses	35	{name="b", index=150, line=30, column=47, role=Read, code=Clausal}
+uses	36	{name="b", index=155, line=31, column=10, role=Read, code=Ordinary}
+uses	37	{name="low_bytes", index=159, line=36, column=10, role=Bound, code=Ordinary}
+uses	38	{name="ds", index=161, line=36, column=20, role=Bound, code=Ordinary}
+uses	39	{name="total", index=171, line=37, column=7, role=Bound, code=Ordinary}
+uses	40	{name="d", index=180, line=38, column=14, role=Bound, code=Ordinary}
+uses	41	{name="ds", index=182, line=38, column=19, role=Read, code=Ordinary}
+uses	42	{name="total", index=184, line=38, column=23, role=Updated, code=Ordinary}
+uses	43	{name="byte", index=186, line=38, column=32, role=Read, code=Ordinary}
+uses	44	{name="d", index=188, line=38, column=37, role=Read, code=Ordinary}
+uses	45	{name="byte", index=193, line=38, column=48, role=Read, code=Ordinary}
+uses	46	{name="divTrunc", index=195, line=38, column=53, role=Read, code=Ordinary}
+uses	47	{name="d", index=197, line=38, column=62, role=Read, code=Ordinary}
+uses	48	{name="total", index=206, line=39, column=10, role=Read, code=Ordinary}
+uses	49	{name="console", index=209, line=42, column=1, role=Read, code=Ordinary}
+uses	50	{name="log", index=211, line=42, column=9, role=Field, code=Ordinary}
+uses	51	{name="gap", index=213, line=42, column=13, role=Read, code=Ordinary}
+uses	52	{name="first_clipped", index=220, line=42, column=24, role=Read, code=Ordinary}
+uses	53	{name="first_clipped", index=230, line=42, column=48, role=Read, code=Ordinary}
+uses	54	{name="steps", index=237, line=42, column=68, role=Read, code=Ordinary}
+uses	55	{name="low_bytes", index=241, line=42, column=77, role=Read, code=Ordinary}
+constants	3
+constants	0	1
+constants	1	8
+constants	2	180
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=177, past=205}
+bodies	6
+bodies	0	{first=38, past=43}
+bodies	1	{first=60, past=94}
+bodies	2	{first=113, past=116}
+bodies	3	{first=124, past=135}
+bodies	4	{first=154, past=157}
+bodies	5	{first=170, past=208}
+loop_bodies	1
+loop_bodies	0	{line=38, first=184, past=205}
+sites	2
+sites	0	{index=184, kind=Grown("total")}
+sites	1	{index=211, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	6
+functions	0	{name="gap", first=38, past=43}
+functions	1	{name="first_clipped", first=60, past=94}
+functions	2	{name="positive", first=113, past=116}
+functions	3	{name="steps", first=124, past=135}
+functions	4	{name="byte", first=154, past=157}
+functions	5	{name="low_bytes", first=170, past=208}
+bodies_typed	6
+bodies_typed	0	{first=38, past=43, typed=true}
+bodies_typed	1	{first=60, past=94, typed=true}
+bodies_typed	2	{first=113, past=116, typed=true}
+bodies_typed	3	{first=124, past=135, typed=true}
+bodies_typed	4	{first=154, past=157, typed=true}
+bodies_typed	5	{first=170, past=208, typed=true}
+edge_guards	5
+edge_guards	0	{name="gap", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type a: i32", line=8}, {position=1, test="$kava_is_i32($kava_a[1])", what="type b: i32", line=8}]}
+edge_guards	1	{name="first_clipped", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=13}]}
+edge_guards	2	{name="positive", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=21}]}
+edge_guards	3	{name="byte", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type b: i32", line=30}]}
+edge_guards	4	{name="low_bytes", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i32($kava_item_1)))", what="type ds: i32[]", line=36}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	4
+contracted_functions	0	{site=16, name="gap", parameters=[{name="a", shape=Typed(i32, "i32")}, {name="b", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="a <= b", at=29}, {word=Ensures, text="0 <= result", at=33}]}
+contracted_functions	1	{site=44, name="first_clipped", parameters=[{name="xs", shape=Typed(Items(i64), "i64[]")}], clauses=[{word=Ensures, text="0 <= result", at=55}]}
+contracted_functions	2	{site=95, name="positive", parameters=[{name="n", shape=Typed(i64, "i64")}], clauses=[{word=Requires, text="0 < n && n <= TWICE", at=104}]}
+contracted_functions	3	{site=136, name="byte", parameters=[{name="b", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= b && b <= 255", at=145}]}
+typed_names	4
+typed_names	0	{index=1, shape=i64, text="i64"}
+typed_names	1	{index=8, shape=i64, text="i64"}
+typed_names	2	{index=72, shape=i64, text="i64"}
+typed_names	3	{index=171, shape=i32, text="i32"}
+signatures	6
+signatures	0	{site=16, parameters=[{name="a", shape=Typed(i32, "i32"), rest=false}, {name="b", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
+signatures	1	{site=44, parameters=[{name="xs", shape=Typed(Items(i64), "i64[]"), rest=false}], result=Typed(i64, "i64")}
+signatures	2	{site=95, parameters=[{name="n", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
+signatures	3	{site=117, parameters=[], result=Typed(i64, "i64")}
+signatures	4	{site=136, parameters=[{name="b", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
+signatures	5	{site=158, parameters=[{name="ds", shape=Typed(Items(i32), "i32[]"), rest=false}], result=Typed(i32, "i32")}
+typed_parameters	6
+typed_parameters	0	{index=19, shape=i32}
+typed_parameters	1	{index=23, shape=i32}
+typed_parameters	2	{index=47, shape=Items(i64)}
+typed_parameters	3	{index=98, shape=i64}
+typed_parameters	4	{index=139, shape=i32}
+typed_parameters	5	{index=161, shape=Items(i32)}
+typed_fields	0
+tree_cuts	0
+expects	0

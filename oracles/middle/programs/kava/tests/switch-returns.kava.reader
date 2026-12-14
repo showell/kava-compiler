@@ -1,0 +1,57 @@
+kava-reader 1
+file	"switch-returns.kava"
+strip_edits	2
+strip_edits	0	{start=269, end=277, text=""}
+strip_edits	1	{start=278, end=286, text=""}
+checked_edits	9
+checked_edits	0	{start=269, end=277, text=""}
+checked_edits	1	{start=278, end=286, text=""}
+checked_edits	2	{start=349, end=355, text="{ const result ="}
+checked_edits	3	{start=365, end=365, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (switch-returns.kava, line 5)\"); return result; }"}
+checked_edits	4	{start=385, end=391, text="{ const result ="}
+checked_edits	5	{start=400, end=400, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (switch-returns.kava, line 5)\"); return result; }"}
+checked_edits	6	{start=427, end=433, text="{ const result ="}
+checked_edits	7	{start=444, end=444, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (switch-returns.kava, line 5)\"); return result; }"}
+checked_edits	8	{start=449, end=449, text="{ const result = undefined; if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (switch-returns.kava, line 5)\"); } "}
+body_wraps	0
+uses	8
+uses	0	{name="sectorOf", index=1, line=5, column=10, role=Bound, code=Ordinary}
+uses	1	{name="job", index=3, line=5, column=19, role=Bound, code=Ordinary}
+uses	2	{name="job", index=12, line=6, column=11, role=Read, code=Ordinary}
+uses	3	{name="console", index=37, line=17, column=1, role=Read, code=Ordinary}
+uses	4	{name="log", index=39, line=17, column=9, role=Field, code=Ordinary}
+uses	5	{name="sectorOf", index=41, line=17, column=13, role=Read, code=Ordinary}
+uses	6	{name="sectorOf", index=46, line=17, column=32, role=Read, code=Ordinary}
+uses	7	{name="sectorOf", index=51, line=17, column=53, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=10, past=36}
+loop_bodies	0
+sites	1
+sites	0	{index=39, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="sectorOf", first=10, past=36}
+bodies_typed	1
+bodies_typed	0	{first=10, past=36, typed=true}
+edge_guards	1
+edge_guards	0	{name="sectorOf", guards=[{position=0, test="typeof $kava_a[0] === \"string\"", what="type job: string", line=5}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	1
+signatures	0	{site=0, parameters=[{name="job", shape=Typed(string, "string"), rest=false}], result=Typed(string, "string")}
+typed_parameters	1
+typed_parameters	0	{index=3, shape=string}
+typed_fields	0
+tree_cuts	0
+expects	0

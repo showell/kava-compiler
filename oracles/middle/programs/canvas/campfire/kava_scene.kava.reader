@@ -1,0 +1,134 @@
+kava-reader 1
+file	"kava_scene.kava"
+strip_edits	16
+strip_edits	0	{start=782, end=787, text=""}
+strip_edits	1	{start=790, end=795, text=""}
+strip_edits	2	{start=796, end=809, text=""}
+strip_edits	3	{start=965, end=973, text=""}
+strip_edits	4	{start=975, end=981, text=""}
+strip_edits	5	{start=983, end=992, text=""}
+strip_edits	6	{start=995, end=1000, text=""}
+strip_edits	7	{start=1003, end=1008, text=""}
+strip_edits	8	{start=1009, end=1014, text=""}
+strip_edits	9	{start=1029, end=1036, text=""}
+strip_edits	10	{start=1070, end=1075, text=""}
+strip_edits	11	{start=1169, end=1175, text=""}
+strip_edits	12	{start=1374, end=1378, text=""}
+strip_edits	13	{start=1386, end=1395, text=""}
+strip_edits	14	{start=1424, end=1429, text=""}
+strip_edits	15	{start=1440, end=1446, text=""}
+checked_edits	23
+checked_edits	0	{start=782, end=787, text=""}
+checked_edits	1	{start=790, end=795, text=""}
+checked_edits	2	{start=796, end=809, text=""}
+checked_edits	3	{start=813, end=819, text="{ const result ="}
+checked_edits	4	{start=839, end=839, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => $kava_item_1 instanceof Pixel)))) $kava_fail(\"kava: type result: own Pixel[] failed (kava_scene.kava, line 13)\"); return result; }"}
+checked_edits	5	{start=965, end=973, text=""}
+checked_edits	6	{start=975, end=981, text=""}
+checked_edits	7	{start=983, end=992, text=""}
+checked_edits	8	{start=995, end=1000, text=""}
+checked_edits	9	{start=1003, end=1008, text=""}
+checked_edits	10	{start=1009, end=1014, text=""}
+checked_edits	11	{start=1029, end=1036, text=""}
+checked_edits	12	{start=1058, end=1058, text=" if (!(black instanceof Pixel)) $kava_fail(\"kava: type black: Pixel failed (kava_scene.kava, line 20)\");"}
+checked_edits	13	{start=1070, end=1075, text=""}
+checked_edits	14	{start=1169, end=1175, text=""}
+checked_edits	15	{start=1113, end=1119, text="{ const result ="}
+checked_edits	16	{start=1179, end=1179, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (kava_scene.kava, line 19)\"); return result; }"}
+checked_edits	17	{start=1374, end=1378, text=""}
+checked_edits	18	{start=1386, end=1395, text=""}
+checked_edits	19	{start=1411, end=1411, text=" if (!((Array.isArray(warm) && warm.every(($kava_item_1) => $kava_item_1 instanceof Pixel)))) $kava_fail(\"kava: type warm: Pixel[] failed (kava_scene.kava, line 28)\");"}
+checked_edits	20	{start=1424, end=1429, text=""}
+checked_edits	21	{start=1440, end=1446, text=""}
+checked_edits	22	{start=1458, end=1458, text=" if (!($kava_is_i64(warmed))) $kava_fail(\"kava: type warmed: i64 failed (kava_scene.kava, line 29)\");"}
+body_wraps	0
+uses	36
+uses	0	{name="buffer", index=1, line=13, column=10, role=Bound, code=Ordinary}
+uses	1	{name="w", index=3, line=13, column=17, role=Bound, code=Ordinary}
+uses	2	{name="h", index=7, line=13, column=25, role=Bound, code=Ordinary}
+uses	3	{name="raster_black", index=18, line=14, column=9, role=Read, code=Ordinary}
+uses	4	{name="w", index=20, line=14, column=22, role=Read, code=Ordinary}
+uses	5	{name="h", index=22, line=14, column=25, role=Read, code=Ordinary}
+uses	6	{name="draw", index=27, line=19, column=10, role=Bound, code=Ordinary}
+uses	7	{name="t", index=29, line=19, column=15, role=Bound, code=Ordinary}
+uses	8	{name="px", index=34, line=19, column=32, role=Bound, code=Ordinary}
+uses	9	{name="w", index=40, line=19, column=45, role=Bound, code=Ordinary}
+uses	10	{name="h", index=44, line=19, column=53, role=Bound, code=Ordinary}
+uses	11	{name="black", index=52, line=20, column=8, role=Bound, code=Ordinary}
+uses	12	{name="pack", index=56, line=20, column=23, role=Read, code=Ordinary}
+uses	13	{name="i", index=70, line=21, column=11, role=Bound, code=Ordinary}
+uses	14	{name="i", index=76, line=21, column=23, role=Read, code=Ordinary}
+uses	15	{name="w", index=78, line=21, column=27, role=Read, code=Ordinary}
+uses	16	{name="h", index=80, line=21, column=31, role=Read, code=Ordinary}
+uses	17	{name="i", index=82, line=21, column=34, role=Updated, code=Ordinary}
+uses	18	{name="px", index=85, line=21, column=39, role=Read, code=Ordinary}
+uses	19	{name="i", index=87, line=21, column=42, role=Read, code=Ordinary}
+uses	20	{name="black", index=90, line=21, column=47, role=Read, code=Ordinary}
+uses	21	{name="raster", index=93, line=22, column=9, role=Read, code=Ordinary}
+uses	22	{name="frame", index=95, line=22, column=16, role=Read, code=Ordinary}
+uses	23	{name="t", index=97, line=22, column=22, role=Read, code=Ordinary}
+uses	24	{name="toNumber", index=99, line=22, column=25, role=Read, code=Ordinary}
+uses	25	{name="w", index=101, line=22, column=34, role=Read, code=Ordinary}
+uses	26	{name="toNumber", index=104, line=22, column=38, role=Read, code=Ordinary}
+uses	27	{name="h", index=106, line=22, column=47, role=Read, code=Ordinary}
+uses	28	{name="w", index=110, line=22, column=52, role=Read, code=Ordinary}
+uses	29	{name="h", index=112, line=22, column=55, role=Read, code=Ordinary}
+uses	30	{name="px", index=115, line=22, column=64, role=Read, code=Ordinary}
+uses	31	{name="warm", index=121, line=28, column=9, role=Bound, code=Ordinary}
+uses	32	{name="buffer", index=127, line=28, column=25, role=Read, code=Ordinary}
+uses	33	{name="warmed", index=135, line=29, column=7, role=Bound, code=Ordinary}
+uses	34	{name="draw", index=139, line=29, column=21, role=Read, code=Ordinary}
+uses	35	{name="warm", index=144, line=29, column=35, role=Read, code=Ordinary}
+constants	2
+constants	0	52
+constants	1	135
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=67, past=92}
+bodies	2
+bodies	0	{first=17, past=25}
+bodies	1	{first=51, past=118}
+loop_bodies	1
+loop_bodies	0	{line=21, first=85, past=92}
+sites	0
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	2
+functions	0	{name="buffer", first=17, past=25}
+functions	1	{name="draw", first=51, past=118}
+bodies_typed	2
+bodies_typed	0	{first=17, past=25, typed=true}
+bodies_typed	1	{first=51, past=118, typed=true}
+edge_guards	2
+edge_guards	0	{name="buffer", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type w: i64", line=13}, {position=1, test="$kava_is_i64($kava_a[1])", what="type h: i64", line=13}]}
+edge_guards	1	{name="draw", guards=[{position=0, test="typeof $kava_a[0] === \"number\"", what="type t: number", line=19}, {position=1, test="(Array.isArray($kava_a[1]) && $kava_a[1].every(($kava_item_1) => $kava_item_1 instanceof Pixel))", what="type px: Pixel[]", line=19}, {position=2, test="$kava_is_i64($kava_a[2])", what="type w: i64", line=19}, {position=3, test="$kava_is_i64($kava_a[3])", what="type h: i64", line=19}]}
+owned_declared	1
+owned_declared	0	{index=121, fixed=false}
+parameter_holds	1
+parameter_holds	0	{site=26, holds=[{name="t", hold=Shared}, {name="px", hold=InOut}, {name="w", hold=Shared}, {name="h", hold=Shared}]}
+argument_holds	2
+argument_holds	0	{index=115, hold=InOut}
+argument_holds	1	{index=144, hold=InOut}
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	4
+typed_names	0	{index=52, shape=Instance("Pixel"), text="Pixel"}
+typed_names	1	{index=70, shape=i64, text="i64"}
+typed_names	2	{index=121, shape=Items(Instance("Pixel")), text="Pixel[]"}
+typed_names	3	{index=135, shape=i64, text="i64"}
+signatures	2
+signatures	0	{site=0, parameters=[{name="w", shape=Typed(i64, "i64"), rest=false}, {name="h", shape=Typed(i64, "i64"), rest=false}], result=Typed(Items(Instance("Pixel")), "own Pixel[]")}
+signatures	1	{site=26, parameters=[{name="t", shape=Typed(number, "number"), rest=false}, {name="px", shape=Typed(Items(Instance("Pixel")), "Pixel[]"), rest=false}, {name="w", shape=Typed(i64, "i64"), rest=false}, {name="h", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
+typed_parameters	6
+typed_parameters	0	{index=3, shape=i64}
+typed_parameters	1	{index=7, shape=i64}
+typed_parameters	2	{index=29, shape=number}
+typed_parameters	3	{index=34, shape=Items(Instance("Pixel"))}
+typed_parameters	4	{index=40, shape=i64}
+typed_parameters	5	{index=44, shape=i64}
+typed_fields	0
+tree_cuts	0
+expects	0

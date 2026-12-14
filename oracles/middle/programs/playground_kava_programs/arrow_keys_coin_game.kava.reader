@@ -1,0 +1,131 @@
+kava-reader 1
+file	"arrow_keys_coin_game.kava"
+strip_edits	0
+checked_edits	0
+body_wraps	0
+uses	80
+uses	0	{name="SPEED", index=1, line=2, column=7, role=Bound, code=Ordinary}
+uses	1	{name="PLAYER_COLOR", index=6, line=3, column=7, role=Bound, code=Ordinary}
+uses	2	{name="COIN_COLOR", index=11, line=4, column=7, role=Bound, code=Ordinary}
+uses	3	{name="BACKGROUND", index=16, line=5, column=7, role=Bound, code=Ordinary}
+uses	4	{name="SEED", index=21, line=6, column=7, role=Bound, code=Ordinary}
+uses	5	{name="seed", index=26, line=8, column=5, role=Bound, code=Ordinary}
+uses	6	{name="SEED", index=28, line=8, column=12, role=Read, code=Ordinary}
+uses	7	{name="random", index=31, line=9, column=10, role=Bound, code=Ordinary}
+uses	8	{name="n", index=33, line=9, column=17, role=Bound, code=Ordinary}
+uses	9	{name="seed", index=36, line=10, column=3, role=Assigned, code=Ordinary}
+uses	10	{name="seed", index=39, line=10, column=11, role=Read, code=Ordinary}
+uses	11	{name="seed", index=47, line=11, column=10, role=Read, code=Ordinary}
+uses	12	{name="n", index=49, line=11, column=17, role=Read, code=Ordinary}
+uses	13	{name="px", index=53, line=14, column=5, role=Bound, code=Ordinary}
+uses	14	{name="py", index=57, line=14, column=15, role=Bound, code=Ordinary}
+uses	15	{name="coinX", index=62, line=15, column=5, role=Bound, code=Ordinary}
+uses	16	{name="random", index=66, line=15, column=18, role=Read, code=Ordinary}
+uses	17	{name="coinY", index=71, line=15, column=31, role=Bound, code=Ordinary}
+uses	18	{name="random", index=75, line=15, column=44, role=Read, code=Ordinary}
+uses	19	{name="score", index=81, line=16, column=5, role=Bound, code=Ordinary}
+uses	20	{name="frame", index=86, line=18, column=10, role=Bound, code=Ordinary}
+uses	21	{name="t", index=88, line=18, column=16, role=Bound, code=Ordinary}
+uses	22	{name="keyIsDown", index=93, line=19, column=7, role=Read, code=Ordinary}
+uses	23	{name="px", index=98, line=19, column=31, role=Updated, code=Ordinary}
+uses	24	{name="SPEED", index=100, line=19, column=37, role=Read, code=Ordinary}
+uses	25	{name="keyIsDown", index=104, line=20, column=7, role=Read, code=Ordinary}
+uses	26	{name="px", index=109, line=20, column=32, role=Updated, code=Ordinary}
+uses	27	{name="SPEED", index=111, line=20, column=38, role=Read, code=Ordinary}
+uses	28	{name="keyIsDown", index=115, line=21, column=7, role=Read, code=Ordinary}
+uses	29	{name="py", index=120, line=21, column=29, role=Updated, code=Ordinary}
+uses	30	{name="SPEED", index=122, line=21, column=35, role=Read, code=Ordinary}
+uses	31	{name="keyIsDown", index=126, line=22, column=7, role=Read, code=Ordinary}
+uses	32	{name="py", index=131, line=22, column=31, role=Updated, code=Ordinary}
+uses	33	{name="SPEED", index=133, line=22, column=37, role=Read, code=Ordinary}
+uses	34	{name="px", index=135, line=23, column=3, role=Assigned, code=Ordinary}
+uses	35	{name="Math", index=137, line=23, column=8, role=Read, code=Ordinary}
+uses	36	{name="max", index=139, line=23, column=13, role=Field, code=Ordinary}
+uses	37	{name="Math", index=143, line=23, column=21, role=Read, code=Ordinary}
+uses	38	{name="min", index=145, line=23, column=26, role=Field, code=Ordinary}
+uses	39	{name="px", index=149, line=23, column=35, role=Read, code=Ordinary}
+uses	40	{name="py", index=153, line=24, column=3, role=Assigned, code=Ordinary}
+uses	41	{name="Math", index=155, line=24, column=8, role=Read, code=Ordinary}
+uses	42	{name="max", index=157, line=24, column=13, role=Field, code=Ordinary}
+uses	43	{name="Math", index=161, line=24, column=21, role=Read, code=Ordinary}
+uses	44	{name="min", index=163, line=24, column=26, role=Field, code=Ordinary}
+uses	45	{name="py", index=167, line=24, column=35, role=Read, code=Ordinary}
+uses	46	{name="Math", index=173, line=25, column=7, role=Read, code=Ordinary}
+uses	47	{name="abs", index=175, line=25, column=12, role=Field, code=Ordinary}
+uses	48	{name="px", index=177, line=25, column=16, role=Read, code=Ordinary}
+uses	49	{name="coinX", index=179, line=25, column=21, role=Read, code=Ordinary}
+uses	50	{name="Math", index=184, line=25, column=36, role=Read, code=Ordinary}
+uses	51	{name="abs", index=186, line=25, column=41, role=Field, code=Ordinary}
+uses	52	{name="py", index=188, line=25, column=45, role=Read, code=Ordinary}
+uses	53	{name="coinY", index=190, line=25, column=50, role=Read, code=Ordinary}
+uses	54	{name="score", index=196, line=26, column=5, role=Updated, code=Ordinary}
+uses	55	{name="console", index=199, line=27, column=5, role=Read, code=Ordinary}
+uses	56	{name="log", index=201, line=27, column=13, role=Field, code=Ordinary}
+uses	57	{name="score", index=205, line=27, column=25, role=Read, code=Ordinary}
+uses	58	{name="coinX", index=209, line=27, column=38, role=Read, code=Ordinary}
+uses	59	{name="coinY", index=211, line=27, column=45, role=Read, code=Ordinary}
+uses	60	{name="coinX", index=214, line=28, column=5, role=Assigned, code=Ordinary}
+uses	61	{name="random", index=218, line=28, column=18, role=Read, code=Ordinary}
+uses	62	{name="coinY", index=223, line=29, column=5, role=Assigned, code=Ordinary}
+uses	63	{name="random", index=227, line=29, column=18, role=Read, code=Ordinary}
+uses	64	{name="background", index=233, line=31, column=3, role=Read, code=Ordinary}
+uses	65	{name="BACKGROUND", index=235, line=31, column=14, role=Read, code=Ordinary}
+uses	66	{name="noStroke", index=238, line=32, column=3, role=Read, code=Ordinary}
+uses	67	{name="fill", index=242, line=33, column=3, role=Read, code=Ordinary}
+uses	68	{name="COIN_COLOR", index=244, line=33, column=8, role=Read, code=Ordinary}
+uses	69	{name="circle", index=247, line=34, column=3, role=Read, code=Ordinary}
+uses	70	{name="coinX", index=249, line=34, column=10, role=Read, code=Ordinary}
+uses	71	{name="coinY", index=251, line=34, column=17, role=Read, code=Ordinary}
+uses	72	{name="fill", index=256, line=35, column=3, role=Read, code=Ordinary}
+uses	73	{name="PLAYER_COLOR", index=258, line=35, column=8, role=Read, code=Ordinary}
+uses	74	{name="rect", index=261, line=36, column=3, role=Read, code=Ordinary}
+uses	75	{name="px", index=263, line=36, column=8, role=Read, code=Ordinary}
+uses	76	{name="py", index=267, line=36, column=17, role=Read, code=Ordinary}
+uses	77	{name="fill", index=276, line=37, column=3, role=Read, code=Ordinary}
+uses	78	{name="text", index=281, line=38, column=3, role=Read, code=Ordinary}
+uses	79	{name="score", index=284, line=38, column=17, role=Read, code=Ordinary}
+constants	5
+constants	0	1
+constants	1	6
+constants	2	11
+constants	3	16
+constants	4	21
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	2
+bodies	0	{first=36, past=51}
+bodies	1	{first=91, past=294}
+loop_bodies	0
+sites	9
+sites	0	{index=109, kind=Grown("px")}
+sites	1	{index=131, kind=Grown("py")}
+sites	2	{index=139, kind=Called("max")}
+sites	3	{index=145, kind=Called("min")}
+sites	4	{index=157, kind=Called("max")}
+sites	5	{index=163, kind=Called("min")}
+sites	6	{index=175, kind=Called("abs")}
+sites	7	{index=186, kind=Called("abs")}
+sites	8	{index=201, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	2
+functions	0	{name="random", first=36, past=51}
+functions	1	{name="frame", first=91, past=294}
+bodies_typed	2
+bodies_typed	0	{first=36, past=51, typed=false}
+bodies_typed	1	{first=91, past=294, typed=false}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

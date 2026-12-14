@@ -1,0 +1,87 @@
+kava-reader 1
+file	"words-ranged-parameter.kava"
+strip_edits	6
+strip_edits	0	{start=354, end=361, text=""}
+strip_edits	1	{start=362, end=367, text=""}
+strip_edits	2	{start=379, end=384, text=""}
+strip_edits	3	{start=461, end=467, text=""}
+strip_edits	4	{start=483, end=490, text=""}
+strip_edits	5	{start=517, end=524, text=""}
+checked_edits	11
+checked_edits	0	{start=354, end=361, text=""}
+checked_edits	1	{start=362, end=367, text=""}
+checked_edits	2	{start=379, end=384, text=""}
+checked_edits	3	{start=389, end=389, text=" if (!($kava_is_i64(sum))) $kava_fail(\"kava: type sum: i64 failed (words-ranged-parameter.kava, line 7)\");"}
+checked_edits	4	{start=432, end=438, text="{ const result ="}
+checked_edits	5	{start=443, end=443, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (words-ranged-parameter.kava, line 6)\"); return result; }"}
+checked_edits	6	{start=461, end=467, text=""}
+checked_edits	7	{start=483, end=490, text=""}
+checked_edits	8	{start=503, end=503, text=" if (!((Array.isArray(small) && small.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type small: i64[] failed (words-ranged-parameter.kava, line 12)\");"}
+checked_edits	9	{start=517, end=524, text=""}
+checked_edits	10	{start=547, end=547, text=" if (!((Array.isArray(large) && large.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type large: i64[] failed (words-ranged-parameter.kava, line 13)\");"}
+body_wraps	0
+uses	19
+uses	0	{name="total", index=1, line=6, column=10, role=Bound, code=Ordinary}
+uses	1	{name="items", index=3, line=6, column=16, role=Bound, code=Ordinary}
+uses	2	{name="sum", index=13, line=7, column=7, role=Bound, code=Ordinary}
+uses	3	{name="x", index=22, line=8, column=14, role=Bound, code=Ordinary}
+uses	4	{name="items", index=24, line=8, column=19, role=Read, code=Ordinary}
+uses	5	{name="sum", index=26, line=8, column=26, role=Assigned, code=Ordinary}
+uses	6	{name="sum", index=28, line=8, column=32, role=Read, code=Ordinary}
+uses	7	{name="x", index=30, line=8, column=38, role=Read, code=Ordinary}
+uses	8	{name="sum", index=33, line=9, column=10, role=Read, code=Ordinary}
+uses	9	{name="main", index=37, line=11, column=10, role=Bound, code=Ordinary}
+uses	10	{name="small", index=44, line=12, column=9, role=Bound, code=Ordinary}
+uses	11	{name="large", index=59, line=13, column=9, role=Bound, code=Ordinary}
+uses	12	{name="console", index=72, line=14, column=3, role=Read, code=Ordinary}
+uses	13	{name="log", index=74, line=14, column=11, role=Field, code=Ordinary}
+uses	14	{name="total", index=76, line=14, column=15, role=Read, code=Ordinary}
+uses	15	{name="small", index=78, line=14, column=21, role=Read, code=Ordinary}
+uses	16	{name="total", index=81, line=14, column=29, role=Read, code=Ordinary}
+uses	17	{name="large", index=83, line=14, column=35, role=Read, code=Ordinary}
+uses	18	{name="main", index=88, line=16, column=1, role=Read, code=Ordinary}
+constants	3
+constants	0	22
+constants	1	44
+constants	2	59
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=19, past=32}
+bodies	2
+bodies	0	{first=12, past=35}
+bodies	1	{first=43, past=87}
+loop_bodies	1
+loop_bodies	0	{line=8, first=26, past=32}
+sites	2
+sites	0	{index=28, kind=GrownBy("sum")}
+sites	1	{index=74, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	2
+functions	0	{name="total", first=12, past=35}
+functions	1	{name="main", first=43, past=87}
+bodies_typed	2
+bodies_typed	0	{first=12, past=35, typed=true}
+bodies_typed	1	{first=43, past=87, typed=true}
+edge_guards	1
+edge_guards	0	{name="total", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type items: i64[]", line=6}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	3
+typed_names	0	{index=13, shape=i64, text="i64"}
+typed_names	1	{index=44, shape=Items(i64), text="i64[]"}
+typed_names	2	{index=59, shape=Items(i64), text="i64[]"}
+signatures	2
+signatures	0	{site=0, parameters=[{name="items", shape=Typed(Items(i64), "i64[]"), rest=false}], result=Typed(i64, "i64")}
+signatures	1	{site=36, parameters=[], result=Void}
+typed_parameters	1
+typed_parameters	0	{index=3, shape=Items(i64)}
+typed_fields	0
+tree_cuts	0
+expects	0

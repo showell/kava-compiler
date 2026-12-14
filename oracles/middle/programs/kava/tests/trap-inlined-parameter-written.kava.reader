@@ -1,0 +1,145 @@
+kava-reader 1
+file	"trap-inlined-parameter-written.kava"
+strip_edits	12
+strip_edits	0	{start=314, end=319, text=""}
+strip_edits	1	{start=320, end=325, text=""}
+strip_edits	2	{start=373, end=378, text=""}
+strip_edits	3	{start=379, end=384, text=""}
+strip_edits	4	{start=429, end=434, text=""}
+strip_edits	5	{start=435, end=440, text=""}
+strip_edits	6	{start=453, end=458, text=""}
+strip_edits	7	{start=476, end=481, text=""}
+strip_edits	8	{start=561, end=566, text=""}
+strip_edits	9	{start=567, end=572, text=""}
+strip_edits	10	{start=585, end=590, text=""}
+strip_edits	11	{start=608, end=613, text=""}
+checked_edits	22
+checked_edits	0	{start=314, end=319, text=""}
+checked_edits	1	{start=320, end=325, text=""}
+checked_edits	2	{start=343, end=349, text="{ const result ="}
+checked_edits	3	{start=352, end=352, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (trap-inlined-parameter-written.kava, line 6)\"); return result; }"}
+checked_edits	4	{start=373, end=378, text=""}
+checked_edits	5	{start=379, end=384, text=""}
+checked_edits	6	{start=402, end=408, text="{ const result ="}
+checked_edits	7	{start=411, end=411, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (trap-inlined-parameter-written.kava, line 10)\"); return result; }"}
+checked_edits	8	{start=429, end=434, text=""}
+checked_edits	9	{start=435, end=440, text=""}
+checked_edits	10	{start=453, end=458, text=""}
+checked_edits	11	{start=463, end=463, text=" if (!($kava_is_i64(last))) $kava_fail(\"kava: type last: i64 failed (trap-inlined-parameter-written.kava, line 15)\");"}
+checked_edits	12	{start=476, end=481, text=""}
+checked_edits	13	{start=533, end=539, text="{ const result ="}
+checked_edits	14	{start=545, end=545, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (trap-inlined-parameter-written.kava, line 14)\"); return result; }"}
+checked_edits	15	{start=561, end=566, text=""}
+checked_edits	16	{start=567, end=572, text=""}
+checked_edits	17	{start=585, end=590, text=""}
+checked_edits	18	{start=595, end=595, text=" if (!($kava_is_i32(last))) $kava_fail(\"kava: type last: i32 failed (trap-inlined-parameter-written.kava, line 20)\");"}
+checked_edits	19	{start=608, end=613, text=""}
+checked_edits	20	{start=696, end=702, text="{ const result ="}
+checked_edits	21	{start=708, end=708, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (trap-inlined-parameter-written.kava, line 19)\"); return result; }"}
+body_wraps	0
+uses	43
+uses	0	{name="twice", index=1, line=6, column=10, role=Bound, code=Ordinary}
+uses	1	{name="x", index=3, line=6, column=16, role=Bound, code=Ordinary}
+uses	2	{name="x", index=10, line=7, column=3, role=Assigned, code=Ordinary}
+uses	3	{name="x", index=12, line=7, column=7, role=Read, code=Ordinary}
+uses	4	{name="x", index=14, line=7, column=11, role=Read, code=Ordinary}
+uses	5	{name="x", index=17, line=8, column=10, role=Read, code=Ordinary}
+uses	6	{name="twice64", index=21, line=10, column=10, role=Bound, code=Ordinary}
+uses	7	{name="x", index=23, line=10, column=18, role=Bound, code=Ordinary}
+uses	8	{name="x", index=30, line=11, column=3, role=Assigned, code=Ordinary}
+uses	9	{name="x", index=32, line=11, column=7, role=Read, code=Ordinary}
+uses	10	{name="x", index=34, line=11, column=11, role=Read, code=Ordinary}
+uses	11	{name="x", index=37, line=12, column=10, role=Read, code=Ordinary}
+uses	12	{name="wide", index=41, line=14, column=10, role=Bound, code=Ordinary}
+uses	13	{name="n", index=43, line=14, column=15, role=Bound, code=Ordinary}
+uses	14	{name="last", index=51, line=15, column=7, role=Bound, code=Ordinary}
+uses	15	{name="i", index=60, line=16, column=12, role=Bound, code=Ordinary}
+uses	16	{name="i", index=66, line=16, column=24, role=Read, code=Ordinary}
+uses	17	{name="n", index=68, line=16, column=28, role=Read, code=Ordinary}
+uses	18	{name="i", index=70, line=16, column=31, role=Updated, code=Ordinary}
+uses	19	{name="last", index=73, line=16, column=36, role=Assigned, code=Ordinary}
+uses	20	{name="twice64", index=75, line=16, column=43, role=Read, code=Ordinary}
+uses	21	{name="i", index=79, line=16, column=64, role=Read, code=Ordinary}
+uses	22	{name="last", index=83, line=17, column=10, role=Read, code=Ordinary}
+uses	23	{name="go", index=87, line=19, column=10, role=Bound, code=Ordinary}
+uses	24	{name="n", index=89, line=19, column=13, role=Bound, code=Ordinary}
+uses	25	{name="last", index=97, line=20, column=7, role=Bound, code=Ordinary}
+uses	26	{name="i", index=106, line=21, column=12, role=Bound, code=Ordinary}
+uses	27	{name="i", index=112, line=21, column=24, role=Read, code=Ordinary}
+uses	28	{name="n", index=114, line=21, column=28, role=Read, code=Ordinary}
+uses	29	{name="i", index=116, line=21, column=31, role=Updated, code=Ordinary}
+uses	30	{name="last", index=120, line=22, column=5, role=Assigned, code=Ordinary}
+uses	31	{name="twice", index=122, line=22, column=12, role=Read, code=Ordinary}
+uses	32	{name="i", index=126, line=22, column=31, role=Read, code=Ordinary}
+uses	33	{name="console", index=129, line=23, column=5, role=Read, code=Ordinary}
+uses	34	{name="log", index=131, line=23, column=13, role=Field, code=Ordinary}
+uses	35	{name="last", index=133, line=23, column=17, role=Read, code=Ordinary}
+uses	36	{name="last", index=138, line=25, column=10, role=Read, code=Ordinary}
+uses	37	{name="console", index=141, line=27, column=1, role=Read, code=Ordinary}
+uses	38	{name="log", index=143, line=27, column=9, role=Field, code=Ordinary}
+uses	39	{name="wide", index=145, line=27, column=13, role=Read, code=Ordinary}
+uses	40	{name="console", index=151, line=28, column=1, role=Read, code=Ordinary}
+uses	41	{name="log", index=153, line=28, column=9, role=Field, code=Ordinary}
+uses	42	{name="go", index=155, line=28, column=13, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	2
+loops	0	{first=57, past=82}
+loops	1	{first=103, past=137}
+bodies	4
+bodies	0	{first=10, past=19}
+bodies	1	{first=30, past=39}
+bodies	2	{first=50, past=85}
+bodies	3	{first=96, past=140}
+loop_bodies	2
+loop_bodies	0	{line=16, first=73, past=82}
+loop_bodies	1	{line=21, first=119, past=137}
+sites	5
+sites	0	{index=12, kind=GrownBy("x")}
+sites	1	{index=32, kind=GrownBy("x")}
+sites	2	{index=131, kind=Called("log")}
+sites	3	{index=143, kind=Called("log")}
+sites	4	{index=153, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	4
+functions	0	{name="twice", first=10, past=19}
+functions	1	{name="twice64", first=30, past=39}
+functions	2	{name="wide", first=50, past=85}
+functions	3	{name="go", first=96, past=140}
+bodies_typed	4
+bodies_typed	0	{first=10, past=19, typed=true}
+bodies_typed	1	{first=30, past=39, typed=true}
+bodies_typed	2	{first=50, past=85, typed=true}
+bodies_typed	3	{first=96, past=140, typed=true}
+edge_guards	4
+edge_guards	0	{name="twice", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type x: i32", line=6}]}
+edge_guards	1	{name="twice64", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type x: i64", line=10}]}
+edge_guards	2	{name="wide", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=14}]}
+edge_guards	3	{name="go", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=19}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	4
+typed_names	0	{index=51, shape=i64, text="i64"}
+typed_names	1	{index=60, shape=i64, text="i64"}
+typed_names	2	{index=97, shape=i32, text="i32"}
+typed_names	3	{index=106, shape=i32, text="i32"}
+signatures	4
+signatures	0	{site=0, parameters=[{name="x", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
+signatures	1	{site=20, parameters=[{name="x", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
+signatures	2	{site=40, parameters=[{name="n", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
+signatures	3	{site=86, parameters=[{name="n", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
+typed_parameters	4
+typed_parameters	0	{index=3, shape=i32}
+typed_parameters	1	{index=23, shape=i64}
+typed_parameters	2	{index=43, shape=i64}
+typed_parameters	3	{index=89, shape=i32}
+typed_fields	0
+tree_cuts	0
+expects	0

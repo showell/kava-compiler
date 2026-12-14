@@ -1,0 +1,86 @@
+kava-reader 1
+file	"hoisted-product.kava"
+strip_edits	6
+strip_edits	0	{start=265, end=270, text=""}
+strip_edits	1	{start=273, end=278, text=""}
+strip_edits	2	{start=281, end=286, text=""}
+strip_edits	3	{start=287, end=292, text=""}
+strip_edits	4	{start=304, end=309, text=""}
+strip_edits	5	{start=327, end=332, text=""}
+checked_edits	9
+checked_edits	0	{start=265, end=270, text=""}
+checked_edits	1	{start=273, end=278, text=""}
+checked_edits	2	{start=281, end=286, text=""}
+checked_edits	3	{start=287, end=292, text=""}
+checked_edits	4	{start=304, end=309, text=""}
+checked_edits	5	{start=314, end=314, text=" if (!($kava_is_i64(sum))) $kava_fail(\"kava: type sum: i64 failed (hoisted-product.kava, line 6)\");"}
+checked_edits	6	{start=327, end=332, text=""}
+checked_edits	7	{start=375, end=381, text="{ const result ="}
+checked_edits	8	{start=386, end=386, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (hoisted-product.kava, line 5)\"); return result; }"}
+body_wraps	0
+uses	24
+uses	0	{name="at", index=1, line=5, column=10, role=Bound, code=Ordinary}
+uses	1	{name="a", index=3, line=5, column=13, role=Bound, code=Ordinary}
+uses	2	{name="b", index=7, line=5, column=21, role=Bound, code=Ordinary}
+uses	3	{name="n", index=11, line=5, column=29, role=Bound, code=Ordinary}
+uses	4	{name="sum", index=19, line=6, column=7, role=Bound, code=Ordinary}
+uses	5	{name="i", index=28, line=7, column=12, role=Bound, code=Ordinary}
+uses	6	{name="i", index=34, line=7, column=24, role=Read, code=Ordinary}
+uses	7	{name="n", index=36, line=7, column=28, role=Read, code=Ordinary}
+uses	8	{name="i", index=38, line=7, column=31, role=Updated, code=Ordinary}
+uses	9	{name="sum", index=41, line=7, column=36, role=Assigned, code=Ordinary}
+uses	10	{name="sum", index=43, line=7, column=42, role=Read, code=Ordinary}
+uses	11	{name="a", index=45, line=7, column=48, role=Read, code=Ordinary}
+uses	12	{name="b", index=47, line=7, column=52, role=Read, code=Ordinary}
+uses	13	{name="i", index=49, line=7, column=56, role=Read, code=Ordinary}
+uses	14	{name="sum", index=52, line=8, column=10, role=Read, code=Ordinary}
+uses	15	{name="console", index=55, line=10, column=1, role=Read, code=Ordinary}
+uses	16	{name="log", index=57, line=10, column=9, role=Field, code=Ordinary}
+uses	17	{name="at", index=59, line=10, column=13, role=Read, code=Ordinary}
+uses	18	{name="console", index=69, line=11, column=1, role=Read, code=Ordinary}
+uses	19	{name="log", index=71, line=11, column=9, role=Field, code=Ordinary}
+uses	20	{name="at", index=73, line=11, column=13, role=Read, code=Ordinary}
+uses	21	{name="console", index=83, line=12, column=1, role=Read, code=Ordinary}
+uses	22	{name="log", index=85, line=12, column=9, role=Field, code=Ordinary}
+uses	23	{name="at", index=87, line=12, column=13, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=25, past=51}
+bodies	1
+bodies	0	{first=18, past=54}
+loop_bodies	1
+loop_bodies	0	{line=7, first=41, past=51}
+sites	4
+sites	0	{index=43, kind=GrownBy("sum")}
+sites	1	{index=57, kind=Called("log")}
+sites	2	{index=71, kind=Called("log")}
+sites	3	{index=85, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="at", first=18, past=54}
+bodies_typed	1
+bodies_typed	0	{first=18, past=54, typed=true}
+edge_guards	1
+edge_guards	0	{name="at", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type a: i64", line=5}, {position=1, test="$kava_is_i64($kava_a[1])", what="type b: i64", line=5}, {position=2, test="$kava_is_i64($kava_a[2])", what="type n: i64", line=5}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	2
+typed_names	0	{index=19, shape=i64, text="i64"}
+typed_names	1	{index=28, shape=i64, text="i64"}
+signatures	1
+signatures	0	{site=0, parameters=[{name="a", shape=Typed(i64, "i64"), rest=false}, {name="b", shape=Typed(i64, "i64"), rest=false}, {name="n", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
+typed_parameters	3
+typed_parameters	0	{index=3, shape=i64}
+typed_parameters	1	{index=7, shape=i64}
+typed_parameters	2	{index=11, shape=i64}
+typed_fields	0
+tree_cuts	0
+expects	0

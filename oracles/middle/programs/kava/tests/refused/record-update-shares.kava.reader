@@ -1,0 +1,51 @@
+kava-reader 1
+file	"record-update-shares.kava"
+strip_edits	3
+strip_edits	0	{start=227, end=267, text=""}
+strip_edits	1	{start=277, end=282, text=""}
+strip_edits	2	{start=320, end=325, text=""}
+checked_edits	5
+checked_edits	0	{start=227, end=267, text=""}
+checked_edits	1	{start=277, end=282, text=""}
+checked_edits	2	{start=310, end=310, text=" if (!(($kava_is_record(one, [\"items\", \"count\"]) && (Array.isArray(one.items) && one.items.every(($kava_item_1) => $kava_is_i64($kava_item_1))) && $kava_is_i64(one.count)))) $kava_fail(\"kava: type one: Bag failed (record-update-shares.kava, line 4)\");"}
+checked_edits	3	{start=320, end=325, text=""}
+checked_edits	4	{start=349, end=349, text=" if (!(($kava_is_record(two, [\"items\", \"count\"]) && (Array.isArray(two.items) && two.items.every(($kava_item_1) => $kava_is_i64($kava_item_1))) && $kava_is_i64(two.count)))) $kava_fail(\"kava: type two: Bag failed (record-update-shares.kava, line 5)\");"}
+body_wraps	0
+uses	6
+uses	0	{name="one", index=16, line=4, column=7, role=Bound, code=Ordinary}
+uses	1	{name="two", index=33, line=5, column=7, role=Bound, code=Ordinary}
+uses	2	{name="one", index=39, line=5, column=23, role=Read, code=Ordinary}
+uses	3	{name="console", index=46, line=6, column=1, role=Read, code=Ordinary}
+uses	4	{name="log", index=48, line=6, column=9, role=Field, code=Ordinary}
+uses	5	{name="two", index=50, line=6, column=13, role=Read, code=Ordinary}
+constants	2
+constants	0	16
+constants	1	33
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	0
+loop_bodies	0
+sites	2
+sites	0	{index=38, kind=Spread}
+sites	1	{index=48, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	0
+bodies_typed	0
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	2
+typed_names	0	{index=16, shape=Record([("items", Items(i64)), ("count", i64)]), text="Bag"}
+typed_names	1	{index=33, shape=Record([("items", Items(i64)), ("count", i64)]), text="Bag"}
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

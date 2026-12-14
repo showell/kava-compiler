@@ -1,0 +1,55 @@
+kava-reader 1
+file	"item-captured.kava"
+strip_edits	1
+strip_edits	0	{start=97, end=101, text=""}
+checked_edits	2
+checked_edits	0	{start=97, end=101, text=""}
+checked_edits	1	{start=101, end=106, text="let"}
+body_wraps	0
+uses	12
+uses	0	{name="rows", index=2, line=2, column=11, role=Bound, code=Ordinary}
+uses	1	{name="later", index=15, line=3, column=7, role=Bound, code=Ordinary}
+uses	2	{name="row", index=23, line=4, column=12, role=Bound, code=Ordinary}
+uses	3	{name="rows", index=25, line=4, column=19, role=Read, code=Ordinary}
+uses	4	{name="later", index=27, line=4, column=25, role=Read, code=Ordinary}
+uses	5	{name="push", index=29, line=4, column=31, role=Field, code=Ordinary}
+uses	6	{name="row", index=34, line=4, column=42, role=Read, code=Ordinary}
+uses	7	{name="length", index=36, line=4, column=46, role=Field, code=Ordinary}
+uses	8	{name="console", index=39, line=5, column=1, role=Read, code=Ordinary}
+uses	9	{name="log", index=41, line=5, column=9, role=Field, code=Ordinary}
+uses	10	{name="later", index=43, line=5, column=13, role=Read, code=Ordinary}
+uses	11	{name="length", index=45, line=5, column=19, role=Field, code=Ordinary}
+constants	2
+constants	0	15
+constants	1	23
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=20, past=39}
+bodies	1
+bodies	0	{first=34, past=37}
+loop_bodies	1
+loop_bodies	0	{line=4, first=27, past=39}
+sites	2
+sites	0	{index=29, kind=Called("push")}
+sites	1	{index=41, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	0
+bodies_typed	1
+bodies_typed	0	{first=34, past=37, typed=false}
+edge_guards	0
+owned_declared	1
+owned_declared	0	{index=2, fixed=true}
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

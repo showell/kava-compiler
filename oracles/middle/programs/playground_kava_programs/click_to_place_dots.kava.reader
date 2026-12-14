@@ -1,0 +1,122 @@
+kava-reader 1
+file	"click_to_place_dots.kava"
+strip_edits	0
+checked_edits	0
+body_wraps	0
+uses	72
+uses	0	{name="DOT_COLORS", index=1, line=3, column=7, role=Bound, code=Ordinary}
+uses	1	{name="DOT_RADIUS", index=16, line=4, column=7, role=Bound, code=Ordinary}
+uses	2	{name="LINE_COLOR", index=21, line=5, column=7, role=Bound, code=Ordinary}
+uses	3	{name="BACKGROUND", index=26, line=6, column=7, role=Bound, code=Ordinary}
+uses	4	{name="dots", index=31, line=8, column=5, role=Bound, code=Ordinary}
+uses	5	{name="draw", index=37, line=10, column=10, role=Bound, code=Ordinary}
+uses	6	{name="background", index=41, line=11, column=3, role=Read, code=Ordinary}
+uses	7	{name="BACKGROUND", index=43, line=11, column=14, role=Read, code=Ordinary}
+uses	8	{name="stroke", index=46, line=12, column=3, role=Read, code=Ordinary}
+uses	9	{name="LINE_COLOR", index=48, line=12, column=10, role=Read, code=Ordinary}
+uses	10	{name="i", index=56, line=13, column=12, role=Bound, code=Ordinary}
+uses	11	{name="i", index=60, line=13, column=19, role=Read, code=Ordinary}
+uses	12	{name="dots", index=62, line=13, column=23, role=Read, code=Ordinary}
+uses	13	{name="length", index=64, line=13, column=28, role=Field, code=Ordinary}
+uses	14	{name="i", index=66, line=13, column=36, role=Updated, code=Ordinary}
+uses	15	{name="line", index=70, line=14, column=5, role=Read, code=Ordinary}
+uses	16	{name="dots", index=72, line=14, column=10, role=Read, code=Ordinary}
+uses	17	{name="i", index=74, line=14, column=15, role=Read, code=Ordinary}
+uses	18	{name="dots", index=82, line=14, column=26, role=Read, code=Ordinary}
+uses	19	{name="i", index=84, line=14, column=31, role=Read, code=Ordinary}
+uses	20	{name="dots", index=92, line=14, column=42, role=Read, code=Ordinary}
+uses	21	{name="i", index=94, line=14, column=47, role=Read, code=Ordinary}
+uses	22	{name="dots", index=100, line=14, column=54, role=Read, code=Ordinary}
+uses	23	{name="i", index=102, line=14, column=59, role=Read, code=Ordinary}
+uses	24	{name="noStroke", index=110, line=16, column=3, role=Read, code=Ordinary}
+uses	25	{name="i", index=117, line=17, column=12, role=Bound, code=Ordinary}
+uses	26	{name="i", index=121, line=17, column=19, role=Read, code=Ordinary}
+uses	27	{name="dots", index=123, line=17, column=23, role=Read, code=Ordinary}
+uses	28	{name="length", index=125, line=17, column=28, role=Field, code=Ordinary}
+uses	29	{name="i", index=127, line=17, column=36, role=Updated, code=Ordinary}
+uses	30	{name="fill", index=131, line=18, column=5, role=Read, code=Ordinary}
+uses	31	{name="DOT_COLORS", index=133, line=18, column=10, role=Read, code=Ordinary}
+uses	32	{name="i", index=135, line=18, column=21, role=Read, code=Ordinary}
+uses	33	{name="DOT_COLORS", index=137, line=18, column=25, role=Read, code=Ordinary}
+uses	34	{name="length", index=139, line=18, column=36, role=Field, code=Ordinary}
+uses	35	{name="circle", index=143, line=19, column=5, role=Read, code=Ordinary}
+uses	36	{name="dots", index=145, line=19, column=12, role=Read, code=Ordinary}
+uses	37	{name="i", index=147, line=19, column=17, role=Read, code=Ordinary}
+uses	38	{name="dots", index=153, line=19, column=24, role=Read, code=Ordinary}
+uses	39	{name="i", index=155, line=19, column=29, role=Read, code=Ordinary}
+uses	40	{name="DOT_RADIUS", index=161, line=19, column=36, role=Read, code=Ordinary}
+uses	41	{name="fill", index=165, line=21, column=3, role=Read, code=Ordinary}
+uses	42	{name="text", index=170, line=22, column=3, role=Read, code=Ordinary}
+uses	43	{name="dots", index=172, line=22, column=8, role=Read, code=Ordinary}
+uses	44	{name="length", index=174, line=22, column=13, role=Field, code=Ordinary}
+uses	45	{name="dots", index=181, line=22, column=52, role=Read, code=Ordinary}
+uses	46	{name="length", index=183, line=22, column=57, role=Field, code=Ordinary}
+uses	47	{name="dots", index=185, line=22, column=70, role=Read, code=Ordinary}
+uses	48	{name="length", index=187, line=22, column=75, role=Field, code=Ordinary}
+uses	49	{name="onClick", index=204, line=25, column=1, role=Read, code=Ordinary}
+uses	50	{name="x", index=207, line=25, column=10, role=Bound, code=Ordinary}
+uses	51	{name="y", index=209, line=25, column=13, role=Bound, code=Ordinary}
+uses	52	{name="dots", index=213, line=26, column=3, role=Read, code=Ordinary}
+uses	53	{name="push", index=215, line=26, column=8, role=Field, code=Ordinary}
+uses	54	{name="Math", index=218, line=26, column=14, role=Read, code=Ordinary}
+uses	55	{name="round", index=220, line=26, column=19, role=Field, code=Ordinary}
+uses	56	{name="x", index=222, line=26, column=25, role=Read, code=Ordinary}
+uses	57	{name="Math", index=225, line=26, column=29, role=Read, code=Ordinary}
+uses	58	{name="round", index=227, line=26, column=34, role=Field, code=Ordinary}
+uses	59	{name="y", index=229, line=26, column=40, role=Read, code=Ordinary}
+uses	60	{name="console", index=234, line=27, column=3, role=Read, code=Ordinary}
+uses	61	{name="log", index=236, line=27, column=11, role=Field, code=Ordinary}
+uses	62	{name="dots", index=240, line=27, column=22, role=Read, code=Ordinary}
+uses	63	{name="length", index=242, line=27, column=27, role=Field, code=Ordinary}
+uses	64	{name="Math", index=246, line=27, column=41, role=Read, code=Ordinary}
+uses	65	{name="round", index=248, line=27, column=46, role=Field, code=Ordinary}
+uses	66	{name="x", index=250, line=27, column=52, role=Read, code=Ordinary}
+uses	67	{name="Math", index=253, line=27, column=56, role=Read, code=Ordinary}
+uses	68	{name="round", index=255, line=27, column=61, role=Field, code=Ordinary}
+uses	69	{name="y", index=257, line=27, column=67, role=Read, code=Ordinary}
+uses	70	{name="draw", index=261, line=28, column=3, role=Read, code=Ordinary}
+uses	71	{name="draw", index=268, line=30, column=1, role=Read, code=Ordinary}
+constants	4
+constants	0	1
+constants	1	16
+constants	2	21
+constants	3	26
+ghost_names	0
+ghost_fields	0
+loops	2
+loops	0	{first=53, past=110}
+loops	1	{first=114, past=165}
+bodies	2
+bodies	0	{first=41, past=203}
+bodies	1	{first=213, past=265}
+loop_bodies	2
+loop_bodies	0	{line=13, first=69, past=110}
+loop_bodies	1	{line=17, first=130, past=165}
+sites	6
+sites	0	{index=215, kind=Called("push")}
+sites	1	{index=220, kind=Called("round")}
+sites	2	{index=227, kind=Called("round")}
+sites	3	{index=236, kind=Called("log")}
+sites	4	{index=248, kind=Called("round")}
+sites	5	{index=255, kind=Called("round")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="draw", first=41, past=203}
+bodies_typed	2
+bodies_typed	0	{first=41, past=203, typed=false}
+bodies_typed	1	{first=213, past=265, typed=false}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

@@ -1,0 +1,162 @@
+kava-reader 1
+file	"quotient-remainder.kava"
+strip_edits	13
+strip_edits	0	{start=517, end=522, text=""}
+strip_edits	1	{start=530, end=537, text=""}
+strip_edits	2	{start=538, end=546, text=""}
+strip_edits	3	{start=558, end=566, text=""}
+strip_edits	4	{start=680, end=685, text=""}
+strip_edits	5	{start=688, end=693, text=""}
+strip_edits	6	{start=694, end=699, text=""}
+strip_edits	7	{start=787, end=792, text=""}
+strip_edits	8	{start=795, end=800, text=""}
+strip_edits	9	{start=801, end=806, text=""}
+strip_edits	10	{start=851, end=857, text=""}
+strip_edits	11	{start=874, end=881, text=""}
+strip_edits	12	{start=1168, end=1176, text=""}
+checked_edits	22
+checked_edits	0	{start=517, end=522, text=""}
+checked_edits	1	{start=530, end=537, text=""}
+checked_edits	2	{start=538, end=546, text=""}
+checked_edits	3	{start=558, end=566, text=""}
+checked_edits	4	{start=572, end=572, text=" if (!(typeof out === \"string\")) $kava_fail(\"kava: type out: string failed (quotient-remainder.kava, line 9)\");"}
+checked_edits	5	{start=649, end=655, text="{ const result ="}
+checked_edits	6	{start=660, end=660, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (quotient-remainder.kava, line 8)\"); return result; }"}
+checked_edits	7	{start=680, end=685, text=""}
+checked_edits	8	{start=688, end=693, text=""}
+checked_edits	9	{start=694, end=699, text=""}
+checked_edits	10	{start=704, end=710, text="{ const result ="}
+checked_edits	11	{start=767, end=767, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (quotient-remainder.kava, line 13)\"); return result; }"}
+checked_edits	12	{start=787, end=792, text=""}
+checked_edits	13	{start=795, end=800, text=""}
+checked_edits	14	{start=801, end=806, text=""}
+checked_edits	15	{start=811, end=817, text="{ const result ="}
+checked_edits	16	{start=833, end=833, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (quotient-remainder.kava, line 16)\"); return result; }"}
+checked_edits	17	{start=851, end=857, text=""}
+checked_edits	18	{start=874, end=881, text=""}
+checked_edits	19	{start=910, end=910, text=" if (!((Array.isArray(places) && places.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type places: i64[] failed (quotient-remainder.kava, line 20)\");"}
+checked_edits	20	{start=1168, end=1176, text=""}
+checked_edits	21	{start=1183, end=1183, text=" if (!(typeof d === \"number\")) $kava_fail(\"kava: type d: number failed (quotient-remainder.kava, line 24)\");"}
+body_wraps	0
+uses	57
+uses	0	{name="digits", index=1, line=8, column=10, role=Bound, code=Ordinary}
+uses	1	{name="n", index=3, line=8, column=17, role=Bound, code=Ordinary}
+uses	2	{name="places", index=7, line=8, column=25, role=Bound, code=Ordinary}
+uses	3	{name="out", index=17, line=9, column=7, role=Bound, code=Ordinary}
+uses	4	{name="place", index=26, line=10, column=14, role=Bound, code=Ordinary}
+uses	5	{name="places", index=28, line=10, column=23, role=Read, code=Ordinary}
+uses	6	{name="out", index=30, line=10, column=31, role=Assigned, code=Ordinary}
+uses	7	{name="out", index=32, line=10, column=37, role=Read, code=Ordinary}
+uses	8	{name="divTrunc", index=37, line=10, column=50, role=Read, code=Ordinary}
+uses	9	{name="n", index=39, line=10, column=59, role=Read, code=Ordinary}
+uses	10	{name="place", index=41, line=10, column=62, role=Read, code=Ordinary}
+uses	11	{name="out", index=48, line=11, column=10, role=Read, code=Ordinary}
+uses	12	{name="floors", index=52, line=13, column=10, role=Bound, code=Ordinary}
+uses	13	{name="n", index=54, line=13, column=17, role=Bound, code=Ordinary}
+uses	14	{name="d", index=58, line=13, column=25, role=Bound, code=Ordinary}
+uses	15	{name="divFloor", index=67, line=14, column=11, role=Read, code=Ordinary}
+uses	16	{name="n", index=69, line=14, column=20, role=Read, code=Ordinary}
+uses	17	{name="d", index=71, line=14, column=23, role=Read, code=Ordinary}
+uses	18	{name="divTrunc", index=79, line=14, column=38, role=Read, code=Ordinary}
+uses	19	{name="divTrunc", index=81, line=14, column=47, role=Read, code=Ordinary}
+uses	20	{name="n", index=83, line=14, column=56, role=Read, code=Ordinary}
+uses	21	{name="d", index=85, line=14, column=59, role=Read, code=Ordinary}
+uses	22	{name="halves", index=93, line=16, column=10, role=Bound, code=Ordinary}
+uses	23	{name="n", index=95, line=16, column=17, role=Bound, code=Ordinary}
+uses	24	{name="d", index=99, line=16, column=25, role=Bound, code=Ordinary}
+uses	25	{name="divTrunc", index=107, line=17, column=10, role=Read, code=Ordinary}
+uses	26	{name="n", index=109, line=17, column=19, role=Read, code=Ordinary}
+uses	27	{name="d", index=111, line=17, column=22, role=Read, code=Ordinary}
+uses	28	{name="main", index=116, line=19, column=10, role=Bound, code=Ordinary}
+uses	29	{name="places", index=123, line=20, column=9, role=Bound, code=Ordinary}
+uses	30	{name="console", index=143, line=21, column=3, role=Read, code=Ordinary}
+uses	31	{name="log", index=145, line=21, column=11, role=Field, code=Ordinary}
+uses	32	{name="digits", index=147, line=21, column=15, role=Read, code=Ordinary}
+uses	33	{name="places", index=151, line=21, column=28, role=Read, code=Ordinary}
+uses	34	{name="digits", index=154, line=21, column=37, role=Read, code=Ordinary}
+uses	35	{name="places", index=159, line=21, column=51, role=Read, code=Ordinary}
+uses	36	{name="digits", index=162, line=21, column=60, role=Read, code=Ordinary}
+uses	37	{name="places", index=166, line=21, column=73, role=Read, code=Ordinary}
+uses	38	{name="console", index=170, line=22, column=3, role=Read, code=Ordinary}
+uses	39	{name="log", index=172, line=22, column=11, role=Field, code=Ordinary}
+uses	40	{name="floors", index=174, line=22, column=15, role=Read, code=Ordinary}
+uses	41	{name="floors", index=181, line=22, column=30, role=Read, code=Ordinary}
+uses	42	{name="floors", index=189, line=22, column=46, role=Read, code=Ordinary}
+uses	43	{name="floors", index=197, line=22, column=62, role=Read, code=Ordinary}
+uses	44	{name="floors", index=206, line=22, column=79, role=Read, code=Ordinary}
+uses	45	{name="console", index=214, line=23, column=3, role=Read, code=Ordinary}
+uses	46	{name="log", index=216, line=23, column=11, role=Field, code=Ordinary}
+uses	47	{name="halves", index=218, line=23, column=15, role=Read, code=Ordinary}
+uses	48	{name="halves", index=225, line=23, column=29, role=Read, code=Ordinary}
+uses	49	{name="halves", index=233, line=23, column=44, role=Read, code=Ordinary}
+uses	50	{name="d", index=242, line=24, column=9, role=Bound, code=Ordinary}
+uses	51	{name="console", index=248, line=25, column=3, role=Read, code=Ordinary}
+uses	52	{name="log", index=250, line=25, column=11, role=Field, code=Ordinary}
+uses	53	{name="Math", index=252, line=25, column=15, role=Read, code=Ordinary}
+uses	54	{name="trunc", index=254, line=25, column=20, role=Field, code=Ordinary}
+uses	55	{name="d", index=258, line=25, column=31, role=Read, code=Ordinary}
+uses	56	{name="main", index=265, line=27, column=1, role=Read, code=Ordinary}
+constants	3
+constants	0	26
+constants	1	123
+constants	2	242
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=23, past=47}
+bodies	4
+bodies	0	{first=16, past=50}
+bodies	1	{first=65, past=91}
+bodies	2	{first=106, past=114}
+bodies	3	{first=122, past=264}
+loop_bodies	1
+loop_bodies	0	{line=10, first=30, past=47}
+sites	6
+sites	0	{index=32, kind=GrownBy("out")}
+sites	1	{index=145, kind=Called("log")}
+sites	2	{index=172, kind=Called("log")}
+sites	3	{index=216, kind=Called("log")}
+sites	4	{index=250, kind=Called("log")}
+sites	5	{index=254, kind=Called("trunc")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	4
+functions	0	{name="digits", first=16, past=50}
+functions	1	{name="floors", first=65, past=91}
+functions	2	{name="halves", first=106, past=114}
+functions	3	{name="main", first=122, past=264}
+bodies_typed	4
+bodies_typed	0	{first=16, past=50, typed=true}
+bodies_typed	1	{first=65, past=91, typed=true}
+bodies_typed	2	{first=106, past=114, typed=true}
+bodies_typed	3	{first=122, past=264, typed=true}
+edge_guards	3
+edge_guards	0	{name="digits", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=8}, {position=1, test="(Array.isArray($kava_a[1]) && $kava_a[1].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type places: i64[]", line=8}]}
+edge_guards	1	{name="floors", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=13}, {position=1, test="$kava_is_i64($kava_a[1])", what="type d: i64", line=13}]}
+edge_guards	2	{name="halves", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=16}, {position=1, test="$kava_is_i64($kava_a[1])", what="type d: i64", line=16}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	3
+typed_names	0	{index=17, shape=string, text="string"}
+typed_names	1	{index=123, shape=Items(i64), text="i64[]"}
+typed_names	2	{index=242, shape=number, text="number"}
+signatures	4
+signatures	0	{site=0, parameters=[{name="n", shape=Typed(i64, "i64"), rest=false}, {name="places", shape=Typed(Items(i64), "i64[]"), rest=false}], result=Typed(string, "string")}
+signatures	1	{site=51, parameters=[{name="n", shape=Typed(i64, "i64"), rest=false}, {name="d", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
+signatures	2	{site=92, parameters=[{name="n", shape=Typed(i64, "i64"), rest=false}, {name="d", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
+signatures	3	{site=115, parameters=[], result=Void}
+typed_parameters	6
+typed_parameters	0	{index=3, shape=i64}
+typed_parameters	1	{index=7, shape=Items(i64)}
+typed_parameters	2	{index=54, shape=i64}
+typed_parameters	3	{index=58, shape=i64}
+typed_parameters	4	{index=95, shape=i64}
+typed_parameters	5	{index=99, shape=i64}
+typed_fields	0
+tree_cuts	0
+expects	0

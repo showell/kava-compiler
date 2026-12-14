@@ -1,0 +1,66 @@
+kava-reader 1
+file	"index-sum-past-range.kava"
+strip_edits	4
+strip_edits	0	{start=253, end=260, text=""}
+strip_edits	1	{start=287, end=292, text=""}
+strip_edits	2	{start=295, end=300, text=""}
+strip_edits	3	{start=301, end=306, text=""}
+checked_edits	7
+checked_edits	0	{start=253, end=260, text=""}
+checked_edits	1	{start=273, end=273, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type xs: i32[] failed (index-sum-past-range.kava, line 5)\");"}
+checked_edits	2	{start=287, end=292, text=""}
+checked_edits	3	{start=295, end=300, text=""}
+checked_edits	4	{start=301, end=306, text=""}
+checked_edits	5	{start=309, end=315, text="{ const result ="}
+checked_edits	6	{start=326, end=326, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (index-sum-past-range.kava, line 6)\"); return result; }"}
+body_wraps	0
+uses	13
+uses	0	{name="xs", index=1, line=5, column=7, role=Bound, code=Ordinary}
+uses	1	{name="at", index=16, line=6, column=10, role=Bound, code=Ordinary}
+uses	2	{name="a", index=18, line=6, column=13, role=Bound, code=Ordinary}
+uses	3	{name="b", index=22, line=6, column=21, role=Bound, code=Ordinary}
+uses	4	{name="xs", index=30, line=6, column=43, role=Read, code=Ordinary}
+uses	5	{name="a", index=32, line=6, column=46, role=Read, code=Ordinary}
+uses	6	{name="b", index=34, line=6, column=50, role=Read, code=Ordinary}
+uses	7	{name="console", index=38, line=7, column=1, role=Read, code=Ordinary}
+uses	8	{name="log", index=40, line=7, column=9, role=Field, code=Ordinary}
+uses	9	{name="at", index=42, line=7, column=13, role=Read, code=Ordinary}
+uses	10	{name="console", index=50, line=8, column=1, role=Read, code=Ordinary}
+uses	11	{name="log", index=52, line=8, column=9, role=Field, code=Ordinary}
+uses	12	{name="at", index=54, line=8, column=13, role=Read, code=Ordinary}
+constants	1
+constants	0	1
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=29, past=37}
+loop_bodies	0
+sites	2
+sites	0	{index=40, kind=Called("log")}
+sites	1	{index=52, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="at", first=29, past=37}
+bodies_typed	1
+bodies_typed	0	{first=29, past=37, typed=true}
+edge_guards	1
+edge_guards	0	{name="at", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type a: i64", line=6}, {position=1, test="$kava_is_i64($kava_a[1])", what="type b: i64", line=6}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	1
+typed_names	0	{index=1, shape=Items(i32), text="i32[]"}
+signatures	1
+signatures	0	{site=15, parameters=[{name="a", shape=Typed(i64, "i64"), rest=false}, {name="b", shape=Typed(i64, "i64"), rest=false}], result=Typed(i32, "i32")}
+typed_parameters	2
+typed_parameters	0	{index=18, shape=i64}
+typed_parameters	1	{index=22, shape=i64}
+typed_fields	0
+tree_cuts	0
+expects	0

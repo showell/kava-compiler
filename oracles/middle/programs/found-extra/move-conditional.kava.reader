@@ -1,0 +1,49 @@
+kava-reader 1
+file	"move-conditional.kava"
+strip_edits	1
+strip_edits	0	{start=72, end=76, text=""}
+checked_edits	1
+checked_edits	0	{start=72, end=76, text=""}
+body_wraps	0
+uses	10
+uses	0	{name="f", index=1, line=2, column=10, role=Bound, code=Ordinary}
+uses	1	{name="s", index=4, line=2, column=16, role=Bound, code=Ordinary}
+uses	2	{name="flag", index=6, line=2, column=19, role=Bound, code=Ordinary}
+uses	3	{name="t", index=10, line=3, column=9, role=Bound, code=Ordinary}
+uses	4	{name="flag", index=12, line=3, column=13, role=Read, code=Ordinary}
+uses	5	{name="s", index=14, line=3, column=20, role=Read, code=Ordinary}
+uses	6	{name="t", index=19, line=4, column=10, role=Read, code=Ordinary}
+uses	7	{name="console", index=22, line=6, column=1, role=Read, code=Ordinary}
+uses	8	{name="log", index=24, line=6, column=9, role=Field, code=Ordinary}
+uses	9	{name="f", index=26, line=6, column=13, role=Read, code=Ordinary}
+constants	1
+constants	0	10
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=9, past=21}
+loop_bodies	0
+sites	1
+sites	0	{index=24, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="f", first=9, past=21}
+bodies_typed	1
+bodies_typed	0	{first=9, past=21, typed=false}
+edge_guards	0
+owned_declared	0
+parameter_holds	1
+parameter_holds	0	{site=0, holds=[{name="s", hold=Owned}, {name="flag", hold=Shared}]}
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

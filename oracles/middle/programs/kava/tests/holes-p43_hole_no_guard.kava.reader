@@ -1,0 +1,52 @@
+kava-reader 1
+file	"holes-p43_hole_no_guard.kava"
+strip_edits	2
+strip_edits	0	{start=12, end=17, text=""}
+strip_edits	1	{start=30, end=37, text=""}
+checked_edits	5
+checked_edits	0	{start=12, end=17, text=""}
+checked_edits	1	{start=30, end=37, text=""}
+checked_edits	2	{start=43, end=43, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type xs: i64[] failed (holes-p43_hole_no_guard.kava, line 2)\");"}
+checked_edits	3	{start=59, end=65, text="{ const result ="}
+checked_edits	4	{start=76, end=76, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-p43_hole_no_guard.kava, line 1)\"); return result; }"}
+body_wraps	0
+uses	7
+uses	0	{name="g", index=1, line=1, column=10, role=Bound, code=Ordinary}
+uses	1	{name="xs", index=8, line=2, column=9, role=Bound, code=Ordinary}
+uses	2	{name="xs", index=17, line=3, column=3, role=Read, code=Ordinary}
+uses	3	{name="xs", index=25, line=4, column=10, role=Read, code=Ordinary}
+uses	4	{name="console", index=33, line=6, column=1, role=Read, code=Ordinary}
+uses	5	{name="log", index=35, line=6, column=9, role=Field, code=Ordinary}
+uses	6	{name="g", index=37, line=6, column=13, role=Read, code=Ordinary}
+constants	1
+constants	0	8
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=7, past=32}
+loop_bodies	0
+sites	1
+sites	0	{index=35, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="g", first=7, past=32}
+bodies_typed	1
+bodies_typed	0	{first=7, past=32, typed=true}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	1
+typed_names	0	{index=8, shape=Items(i64), text="i64[]"}
+signatures	1
+signatures	0	{site=0, parameters=[], result=Typed(i64, "i64")}
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

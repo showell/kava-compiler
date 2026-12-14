@@ -1,0 +1,206 @@
+kava-reader 1
+file	"loop-take.kava"
+strip_edits	18
+strip_edits	0	{start=294, end=298, text=""}
+strip_edits	1	{start=346, end=350, text=""}
+strip_edits	2	{start=360, end=364, text=""}
+strip_edits	3	{start=394, end=398, text=""}
+strip_edits	4	{start=530, end=534, text=""}
+strip_edits	5	{start=544, end=548, text=""}
+strip_edits	6	{start=578, end=582, text=""}
+strip_edits	7	{start=708, end=712, text=""}
+strip_edits	8	{start=743, end=747, text=""}
+strip_edits	9	{start=887, end=891, text=""}
+strip_edits	10	{start=901, end=905, text=""}
+strip_edits	11	{start=1042, end=1046, text=""}
+strip_edits	12	{start=1067, end=1071, text=""}
+strip_edits	13	{start=1125, end=1129, text=""}
+strip_edits	14	{start=1183, end=1187, text=""}
+strip_edits	15	{start=1259, end=1263, text=""}
+strip_edits	16	{start=1277, end=1281, text=""}
+strip_edits	17	{start=1296, end=1300, text=""}
+checked_edits	21
+checked_edits	0	{start=294, end=298, text=""}
+checked_edits	1	{start=346, end=350, text=""}
+checked_edits	2	{start=360, end=364, text=""}
+checked_edits	3	{start=394, end=399, text="((v) => (s = $kava_poison(\"kava: s is spent: it was handed over (loop-take.kava, line 11)\"), v))($kava_live(s))"}
+checked_edits	4	{start=530, end=534, text=""}
+checked_edits	5	{start=544, end=548, text=""}
+checked_edits	6	{start=578, end=583, text="((v) => (s = $kava_poison(\"kava: s is spent: it was handed over (loop-take.kava, line 22)\"), v))($kava_live(s))"}
+checked_edits	7	{start=708, end=712, text=""}
+checked_edits	8	{start=743, end=748, text="((v) => (u = $kava_poison(\"kava: u is spent: it was handed over (loop-take.kava, line 28)\"), v))($kava_live(u))"}
+checked_edits	9	{start=887, end=891, text=""}
+checked_edits	10	{start=901, end=905, text=""}
+checked_edits	11	{start=1042, end=1047, text="((v) => (s = $kava_poison(\"kava: s is spent: it was handed over (loop-take.kava, line 44)\"), v))($kava_live(s))"}
+checked_edits	12	{start=1067, end=1071, text=""}
+checked_edits	13	{start=1071, end=1076, text="let"}
+checked_edits	14	{start=1125, end=1129, text=""}
+checked_edits	15	{start=1129, end=1134, text="let"}
+checked_edits	16	{start=1183, end=1187, text=""}
+checked_edits	17	{start=1187, end=1192, text="let"}
+checked_edits	18	{start=1259, end=1264, text="((v) => (a = $kava_poison(\"kava: a is spent: it was handed over (loop-take.kava, line 51)\"), v))($kava_live(a))"}
+checked_edits	19	{start=1277, end=1282, text="((v) => (b = $kava_poison(\"kava: b is spent: it was handed over (loop-take.kava, line 51)\"), v))($kava_live(b))"}
+checked_edits	20	{start=1296, end=1301, text="((v) => (c = $kava_poison(\"kava: c is spent: it was handed over (loop-take.kava, line 51)\"), v))($kava_live(c))"}
+body_wraps	0
+uses	86
+uses	0	{name="keep", index=1, line=5, column=10, role=Bound, code=Ordinary}
+uses	1	{name="text", index=4, line=5, column=19, role=Bound, code=Ordinary}
+uses	2	{name="text", index=8, line=6, column=10, role=Read, code=Ordinary}
+uses	3	{name="length", index=10, line=6, column=15, role=Field, code=Ordinary}
+uses	4	{name="drain", index=14, line=9, column=10, role=Bound, code=Ordinary}
+uses	5	{name="m", index=17, line=9, column=20, role=Bound, code=Ordinary}
+uses	6	{name="n", index=19, line=9, column=23, role=Bound, code=Ordinary}
+uses	7	{name="s", index=24, line=10, column=11, role=Bound, code=Ordinary}
+uses	8	{name="got", index=29, line=11, column=7, role=Bound, code=Ordinary}
+uses	9	{name="keep", index=31, line=11, column=13, role=Read, code=Ordinary}
+uses	10	{name="s", index=34, line=11, column=22, role=Handed, code=Ordinary}
+uses	11	{name="i", index=40, line=12, column=12, role=Bound, code=Ordinary}
+uses	12	{name="i", index=44, line=12, column=19, role=Read, code=Ordinary}
+uses	13	{name="n", index=46, line=12, column=23, role=Read, code=Ordinary}
+uses	14	{name="i", index=48, line=12, column=26, role=Updated, code=Ordinary}
+uses	15	{name="v", index=53, line=13, column=11, role=Bound, code=Ordinary}
+uses	16	{name="m", index=55, line=13, column=15, role=Read, code=Ordinary}
+uses	17	{name="take", index=57, line=13, column=17, role=Field, code=Ordinary}
+uses	18	{name="i", index=59, line=13, column=22, role=Read, code=Ordinary}
+uses	19	{name="got", index=62, line=14, column=5, role=Updated, code=Ordinary}
+uses	20	{name="v", index=64, line=14, column=12, role=Read, code=Ordinary}
+uses	21	{name="length", index=66, line=14, column=14, role=Field, code=Ordinary}
+uses	22	{name="s", index=68, line=15, column=5, role=Assigned, code=Ordinary}
+uses	23	{name="got", index=74, line=17, column=10, role=Read, code=Ordinary}
+uses	24	{name="nested", index=78, line=20, column=10, role=Bound, code=Ordinary}
+uses	25	{name="m", index=81, line=20, column=21, role=Bound, code=Ordinary}
+uses	26	{name="n", index=83, line=20, column=24, role=Bound, code=Ordinary}
+uses	27	{name="s", index=88, line=21, column=11, role=Bound, code=Ordinary}
+uses	28	{name="got", index=93, line=22, column=7, role=Bound, code=Ordinary}
+uses	29	{name="keep", index=95, line=22, column=13, role=Read, code=Ordinary}
+uses	30	{name="s", index=98, line=22, column=22, role=Handed, code=Ordinary}
+uses	31	{name="j", index=104, line=23, column=12, role=Bound, code=Ordinary}
+uses	32	{name="j", index=108, line=23, column=19, role=Read, code=Ordinary}
+uses	33	{name="j", index=112, line=23, column=26, role=Updated, code=Ordinary}
+uses	34	{name="i", index=119, line=24, column=14, role=Bound, code=Ordinary}
+uses	35	{name="i", index=123, line=24, column=21, role=Read, code=Ordinary}
+uses	36	{name="n", index=125, line=24, column=25, role=Read, code=Ordinary}
+uses	37	{name="i", index=127, line=24, column=28, role=Updated, code=Ordinary}
+uses	38	{name="v", index=132, line=25, column=13, role=Bound, code=Ordinary}
+uses	39	{name="m", index=134, line=25, column=17, role=Read, code=Ordinary}
+uses	40	{name="take", index=136, line=25, column=19, role=Field, code=Ordinary}
+uses	41	{name="i", index=138, line=25, column=24, role=Read, code=Ordinary}
+uses	42	{name="got", index=141, line=26, column=7, role=Updated, code=Ordinary}
+uses	43	{name="v", index=143, line=26, column=14, role=Read, code=Ordinary}
+uses	44	{name="length", index=145, line=26, column=16, role=Field, code=Ordinary}
+uses	45	{name="u", index=149, line=27, column=15, role=Bound, code=Ordinary}
+uses	46	{name="got", index=153, line=28, column=7, role=Updated, code=Ordinary}
+uses	47	{name="keep", index=155, line=28, column=14, role=Read, code=Ordinary}
+uses	48	{name="u", index=158, line=28, column=23, role=Handed, code=Ordinary}
+uses	49	{name="s", index=161, line=29, column=7, role=Assigned, code=Ordinary}
+uses	50	{name="got", index=168, line=32, column=10, role=Read, code=Ordinary}
+uses	51	{name="settled", index=172, line=36, column=10, role=Bound, code=Ordinary}
+uses	52	{name="m", index=175, line=36, column=22, role=Bound, code=Ordinary}
+uses	53	{name="n", index=177, line=36, column=25, role=Bound, code=Ordinary}
+uses	54	{name="s", index=182, line=37, column=11, role=Bound, code=Ordinary}
+uses	55	{name="got", index=187, line=38, column=7, role=Bound, code=Ordinary}
+uses	56	{name="i", index=194, line=39, column=12, role=Bound, code=Ordinary}
+uses	57	{name="i", index=198, line=39, column=19, role=Read, code=Ordinary}
+uses	58	{name="n", index=200, line=39, column=23, role=Read, code=Ordinary}
+uses	59	{name="i", index=202, line=39, column=26, role=Updated, code=Ordinary}
+uses	60	{name="v", index=207, line=40, column=11, role=Bound, code=Ordinary}
+uses	61	{name="m", index=209, line=40, column=15, role=Read, code=Ordinary}
+uses	62	{name="take", index=211, line=40, column=17, role=Field, code=Ordinary}
+uses	63	{name="i", index=213, line=40, column=22, role=Read, code=Ordinary}
+uses	64	{name="got", index=216, line=41, column=5, role=Updated, code=Ordinary}
+uses	65	{name="v", index=218, line=41, column=12, role=Read, code=Ordinary}
+uses	66	{name="length", index=220, line=41, column=14, role=Field, code=Ordinary}
+uses	67	{name="s", index=222, line=42, column=5, role=Assigned, code=Ordinary}
+uses	68	{name="got", index=227, line=44, column=3, role=Updated, code=Ordinary}
+uses	69	{name="keep", index=229, line=44, column=10, role=Read, code=Ordinary}
+uses	70	{name="s", index=232, line=44, column=19, role=Handed, code=Ordinary}
+uses	71	{name="got", index=236, line=45, column=10, role=Read, code=Ordinary}
+uses	72	{name="a", index=241, line=48, column=11, role=Bound, code=Ordinary}
+uses	73	{name="Map", index=244, line=48, column=19, role=Read, code=Ordinary}
+uses	74	{name="b", index=277, line=49, column=11, role=Bound, code=Ordinary}
+uses	75	{name="Map", index=280, line=49, column=19, role=Read, code=Ordinary}
+uses	76	{name="c", index=313, line=50, column=11, role=Bound, code=Ordinary}
+uses	77	{name="Map", index=316, line=50, column=19, role=Read, code=Ordinary}
+uses	78	{name="console", index=347, line=51, column=1, role=Read, code=Ordinary}
+uses	79	{name="log", index=349, line=51, column=9, role=Field, code=Ordinary}
+uses	80	{name="drain", index=351, line=51, column=13, role=Read, code=Ordinary}
+uses	81	{name="a", index=354, line=51, column=23, role=Handed, code=Ordinary}
+uses	82	{name="nested", index=359, line=51, column=30, role=Read, code=Ordinary}
+uses	83	{name="b", index=362, line=51, column=41, role=Handed, code=Ordinary}
+uses	84	{name="settled", index=367, line=51, column=48, role=Read, code=Ordinary}
+uses	85	{name="c", index=370, line=51, column=60, role=Handed, code=Ordinary}
+constants	3
+constants	0	53
+constants	1	132
+constants	2	207
+ghost_names	0
+ghost_fields	0
+loops	4
+loops	0	{first=37, past=73}
+loops	1	{first=116, past=166}
+loops	2	{first=101, past=167}
+loops	3	{first=191, past=227}
+bodies	4
+bodies	0	{first=7, past=12}
+bodies	1	{first=22, past=76}
+bodies	2	{first=86, past=170}
+bodies	3	{first=180, past=238}
+loop_bodies	4
+loop_bodies	0	{line=12, first=51, past=73}
+loop_bodies	1	{line=24, first=130, past=166}
+loop_bodies	2	{line=23, first=115, past=167}
+loop_bodies	3	{line=39, first=205, past=227}
+sites	9
+sites	0	{index=57, kind=Called("take")}
+sites	1	{index=62, kind=Grown("got")}
+sites	2	{index=136, kind=Called("take")}
+sites	3	{index=141, kind=Grown("got")}
+sites	4	{index=153, kind=Grown("got")}
+sites	5	{index=211, kind=Called("take")}
+sites	6	{index=216, kind=Grown("got")}
+sites	7	{index=227, kind=Grown("got")}
+sites	8	{index=349, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	4
+functions	0	{name="keep", first=7, past=12}
+functions	1	{name="drain", first=22, past=76}
+functions	2	{name="nested", first=86, past=170}
+functions	3	{name="settled", first=180, past=238}
+bodies_typed	4
+bodies_typed	0	{first=7, past=12, typed=false}
+bodies_typed	1	{first=22, past=76, typed=false}
+bodies_typed	2	{first=86, past=170, typed=false}
+bodies_typed	3	{first=180, past=238, typed=false}
+edge_guards	0
+owned_declared	7
+owned_declared	0	{index=24, fixed=false}
+owned_declared	1	{index=88, fixed=false}
+owned_declared	2	{index=149, fixed=false}
+owned_declared	3	{index=182, fixed=false}
+owned_declared	4	{index=241, fixed=true}
+owned_declared	5	{index=277, fixed=true}
+owned_declared	6	{index=313, fixed=true}
+parameter_holds	4
+parameter_holds	0	{site=0, holds=[{name="text", hold=Owned}]}
+parameter_holds	1	{site=13, holds=[{name="m", hold=Owned}, {name="n", hold=Shared}]}
+parameter_holds	2	{site=77, holds=[{name="m", hold=Owned}, {name="n", hold=Shared}]}
+parameter_holds	3	{site=171, holds=[{name="m", hold=Owned}, {name="n", hold=Shared}]}
+argument_holds	7
+argument_holds	0	{index=34, hold=Owned}
+argument_holds	1	{index=98, hold=Owned}
+argument_holds	2	{index=158, hold=Owned}
+argument_holds	3	{index=232, hold=Owned}
+argument_holds	4	{index=354, hold=Owned}
+argument_holds	5	{index=362, hold=Owned}
+argument_holds	6	{index=370, hold=Owned}
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

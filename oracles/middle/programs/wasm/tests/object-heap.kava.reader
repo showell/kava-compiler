@@ -1,0 +1,65 @@
+kava-reader 1
+file	"object-heap.kava"
+strip_edits	0
+checked_edits	0
+body_wraps	0
+uses	25
+uses	0	{name="point", index=1, line=6, column=10, role=Bound, code=Ordinary}
+uses	1	{name="i", index=3, line=6, column=16, role=Bound, code=Ordinary}
+uses	2	{name="i", index=10, line=7, column=15, role=Read, code=Ordinary}
+uses	3	{name="i", index=14, line=7, column=21, role=Read, code=Ordinary}
+uses	4	{name="i", index=20, line=7, column=31, role=Read, code=Ordinary}
+uses	5	{name="console", index=26, line=10, column=1, role=Read, code=Ordinary}
+uses	6	{name="log", index=28, line=10, column=9, role=Field, code=Ordinary}
+uses	7	{name="sum", index=34, line=11, column=5, role=Bound, code=Ordinary}
+uses	8	{name="i", index=41, line=12, column=10, role=Bound, code=Ordinary}
+uses	9	{name="i", index=45, line=12, column=17, role=Read, code=Ordinary}
+uses	10	{name="i", index=49, line=12, column=29, role=Updated, code=Ordinary}
+uses	11	{name="p", index=54, line=13, column=9, role=Bound, code=Ordinary}
+uses	12	{name="point", index=56, line=13, column=13, role=Read, code=Ordinary}
+uses	13	{name="i", index=58, line=13, column=19, role=Read, code=Ordinary}
+uses	14	{name="sum", index=61, line=14, column=3, role=Assigned, code=Ordinary}
+uses	15	{name="sum", index=63, line=14, column=9, role=Read, code=Ordinary}
+uses	16	{name="p", index=65, line=14, column=15, role=Read, code=Ordinary}
+uses	17	{name="x", index=67, line=14, column=17, role=Field, code=Ordinary}
+uses	18	{name="p", index=69, line=14, column=21, role=Read, code=Ordinary}
+uses	19	{name="y", index=71, line=14, column=23, role=Field, code=Ordinary}
+uses	20	{name="p", index=73, line=14, column=27, role=Read, code=Ordinary}
+uses	21	{name="z", index=75, line=14, column=29, role=Field, code=Ordinary}
+uses	22	{name="console", index=78, line=16, column=1, role=Read, code=Ordinary}
+uses	23	{name="log", index=80, line=16, column=9, role=Field, code=Ordinary}
+uses	24	{name="sum", index=84, line=16, column=22, role=Read, code=Ordinary}
+constants	1
+constants	0	54
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=38, past=78}
+bodies	1
+bodies	0	{first=6, past=25}
+loop_bodies	1
+loop_bodies	0	{line=12, first=52, past=78}
+sites	3
+sites	0	{index=28, kind=Called("log")}
+sites	1	{index=63, kind=GrownBy("sum")}
+sites	2	{index=80, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="point", first=6, past=25}
+bodies_typed	1
+bodies_typed	0	{first=6, past=25, typed=false}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

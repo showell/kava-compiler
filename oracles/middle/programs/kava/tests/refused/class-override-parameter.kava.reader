@@ -1,0 +1,82 @@
+kava-reader 1
+file	"class-override-parameter.kava"
+strip_edits	6
+strip_edits	0	{start=347, end=355, text=""}
+strip_edits	1	{start=356, end=364, text=""}
+strip_edits	2	{start=414, end=419, text=""}
+strip_edits	3	{start=420, end=428, text=""}
+strip_edits	4	{start=467, end=470, text=""}
+strip_edits	5	{start=471, end=479, text=""}
+checked_edits	14
+checked_edits	0	{start=347, end=355, text=""}
+checked_edits	1	{start=356, end=364, text=""}
+checked_edits	2	{start=366, end=366, text=" if (!(typeof x === \"number\")) $kava_fail(\"kava: type x: number failed (class-override-parameter.kava, line 5)\");"}
+checked_edits	3	{start=371, end=377, text="{ const result ="}
+checked_edits	4	{start=380, end=380, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (class-override-parameter.kava, line 5)\"); return result; }"}
+checked_edits	5	{start=414, end=419, text=""}
+checked_edits	6	{start=420, end=428, text=""}
+checked_edits	7	{start=430, end=430, text=" if (!($kava_is_i32(x))) $kava_fail(\"kava: type x: i32 failed (class-override-parameter.kava, line 10)\");"}
+checked_edits	8	{start=435, end=441, text="{ const result ="}
+checked_edits	9	{start=448, end=448, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (class-override-parameter.kava, line 10)\"); return result; }"}
+checked_edits	10	{start=467, end=470, text=""}
+checked_edits	11	{start=471, end=479, text=""}
+checked_edits	12	{start=484, end=490, text="{ const result ="}
+checked_edits	13	{start=502, end=502, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (class-override-parameter.kava, line 14)\"); return result; }"}
+body_wraps	0
+uses	15
+uses	0	{name="A", index=1, line=4, column=7, role=Bound, code=Ordinary}
+uses	1	{name="x", index=5, line=5, column=7, role=Bound, code=Ordinary}
+uses	2	{name="x", index=13, line=6, column=12, role=Read, code=Ordinary}
+uses	3	{name="B", index=18, line=9, column=7, role=Bound, code=Ordinary}
+uses	4	{name="A", index=20, line=9, column=17, role=Read, code=Ordinary}
+uses	5	{name="x", index=24, line=10, column=7, role=Bound, code=Ordinary}
+uses	6	{name="x", index=32, line=11, column=12, role=Read, code=Ordinary}
+uses	7	{name="f", index=39, line=14, column=10, role=Bound, code=Ordinary}
+uses	8	{name="a", index=41, line=14, column=12, role=Bound, code=Ordinary}
+uses	9	{name="a", index=49, line=15, column=10, role=Read, code=Ordinary}
+uses	10	{name="put", index=51, line=15, column=12, role=Field, code=Ordinary}
+uses	11	{name="console", index=57, line=17, column=1, role=Read, code=Ordinary}
+uses	12	{name="log", index=59, line=17, column=9, role=Field, code=Ordinary}
+uses	13	{name="f", index=61, line=17, column=13, role=Read, code=Ordinary}
+uses	14	{name="B", index=64, line=17, column=19, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	3
+bodies	0	{first=12, past=15}
+bodies	1	{first=31, past=36}
+bodies	2	{first=48, past=56}
+loop_bodies	0
+sites	2
+sites	0	{index=51, kind=Called("put")}
+sites	1	{index=59, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="f", first=48, past=56}
+bodies_typed	3
+bodies_typed	0	{first=12, past=15, typed=true}
+bodies_typed	1	{first=31, past=36, typed=true}
+bodies_typed	2	{first=48, past=56, typed=true}
+edge_guards	1
+edge_guards	0	{name="f", guards=[{position=0, test="$kava_a[0] instanceof A", what="type a: A", line=14}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	3
+signatures	0	{site=3, parameters=[{name="x", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
+signatures	1	{site=22, parameters=[{name="x", shape=Typed(i32, "i32"), rest=false}], result=Typed(number, "number")}
+signatures	2	{site=38, parameters=[{name="a", shape=Typed(Instance("A"), "A"), rest=false}], result=Typed(number, "number")}
+typed_parameters	3
+typed_parameters	0	{index=5, shape=number}
+typed_parameters	1	{index=24, shape=i32}
+typed_parameters	2	{index=41, shape=Instance("A")}
+typed_fields	0
+tree_cuts	0
+expects	0

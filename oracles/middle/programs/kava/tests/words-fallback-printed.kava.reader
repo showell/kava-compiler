@@ -1,0 +1,55 @@
+kava-reader 1
+file	"words-fallback-printed.kava"
+strip_edits	2
+strip_edits	0	{start=252, end=258, text=""}
+strip_edits	1	{start=272, end=279, text=""}
+checked_edits	3
+checked_edits	0	{start=252, end=258, text=""}
+checked_edits	1	{start=272, end=279, text=""}
+checked_edits	2	{start=293, end=293, text=" if (!((Array.isArray(few) && few.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type few: i64[] failed (words-fallback-printed.kava, line 6)\");"}
+body_wraps	0
+uses	11
+uses	0	{name="main", index=1, line=5, column=10, role=Bound, code=Ordinary}
+uses	1	{name="few", index=8, line=6, column=9, role=Bound, code=Ordinary}
+uses	2	{name="few", index=23, line=7, column=3, role=Read, code=Ordinary}
+uses	3	{name="push", index=25, line=7, column=7, role=Field, code=Ordinary}
+uses	4	{name="console", index=30, line=8, column=3, role=Read, code=Ordinary}
+uses	5	{name="log", index=32, line=8, column=11, role=Field, code=Ordinary}
+uses	6	{name="few", index=34, line=8, column=15, role=Read, code=Ordinary}
+uses	7	{name="few", index=36, line=8, column=20, role=Read, code=Ordinary}
+uses	8	{name="length", index=38, line=8, column=24, role=Field, code=Ordinary}
+uses	9	{name="few", index=40, line=8, column=32, role=Read, code=Ordinary}
+uses	10	{name="main", index=47, line=10, column=1, role=Read, code=Ordinary}
+constants	1
+constants	0	8
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=7, past=46}
+loop_bodies	0
+sites	2
+sites	0	{index=25, kind=Called("push")}
+sites	1	{index=32, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="main", first=7, past=46}
+bodies_typed	1
+bodies_typed	0	{first=7, past=46, typed=true}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	1
+typed_names	0	{index=8, shape=Items(i64), text="i64[]"}
+signatures	1
+signatures	0	{site=0, parameters=[], result=Void}
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

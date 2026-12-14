@@ -1,0 +1,79 @@
+kava-reader 1
+file	"integer-count-nested.kava"
+strip_edits	5
+strip_edits	0	{start=258, end=263, text=""}
+strip_edits	1	{start=264, end=269, text=""}
+strip_edits	2	{start=287, end=292, text=""}
+strip_edits	3	{start=293, end=298, text=""}
+strip_edits	4	{start=341, end=346, text=""}
+checked_edits	11
+checked_edits	0	{start=258, end=263, text=""}
+checked_edits	1	{start=264, end=269, text=""}
+checked_edits	2	{start=287, end=292, text=""}
+checked_edits	3	{start=293, end=298, text=""}
+checked_edits	4	{start=305, end=311, text="{ const result ="}
+checked_edits	5	{start=318, end=318, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (integer-count-nested.kava, line 6)\"); return result; }"}
+checked_edits	6	{start=341, end=346, text=""}
+checked_edits	7	{start=356, end=362, text="{ const result ="}
+checked_edits	8	{start=380, end=380, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (integer-count-nested.kava, line 9)\"); return result; }"}
+checked_edits	9	{start=388, end=394, text="{ const result ="}
+checked_edits	10	{start=403, end=403, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (integer-count-nested.kava, line 5)\"); return result; }"}
+body_wraps	0
+uses	15
+uses	0	{name="outer", index=1, line=5, column=10, role=Bound, code=Ordinary}
+uses	1	{name="x", index=3, line=5, column=16, role=Bound, code=Ordinary}
+uses	2	{name="sq", index=11, line=6, column=12, role=Bound, code=Ordinary}
+uses	3	{name="n", index=13, line=6, column=15, role=Bound, code=Ordinary}
+uses	4	{name="n", index=21, line=7, column=12, role=Read, code=Ordinary}
+uses	5	{name="n", index=23, line=7, column=16, role=Read, code=Ordinary}
+uses	6	{name="twice", index=27, line=9, column=9, role=Bound, code=Ordinary}
+uses	7	{name="sq", index=36, line=10, column=12, role=Read, code=Ordinary}
+uses	8	{name="x", index=38, line=10, column=15, role=Read, code=Ordinary}
+uses	9	{name="sq", index=43, line=10, column=23, role=Read, code=Ordinary}
+uses	10	{name="x", index=45, line=10, column=26, role=Read, code=Ordinary}
+uses	11	{name="twice", index=51, line=12, column=10, role=Read, code=Ordinary}
+uses	12	{name="console", index=56, line=14, column=1, role=Read, code=Ordinary}
+uses	13	{name="log", index=58, line=14, column=9, role=Field, code=Ordinary}
+uses	14	{name="outer", index=60, line=14, column=13, role=Read, code=Ordinary}
+constants	1
+constants	0	27
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	3
+bodies	0	{first=20, past=25}
+bodies	1	{first=35, past=48}
+bodies	2	{first=10, past=55}
+loop_bodies	0
+sites	1
+sites	0	{index=58, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	2
+functions	0	{name="sq", first=20, past=25}
+functions	1	{name="outer", first=10, past=55}
+bodies_typed	3
+bodies_typed	0	{first=20, past=25, typed=true}
+bodies_typed	1	{first=35, past=48, typed=true}
+bodies_typed	2	{first=10, past=55, typed=true}
+edge_guards	2
+edge_guards	0	{name="sq", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=6}]}
+edge_guards	1	{name="outer", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type x: i32", line=5}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	3
+signatures	0	{site=0, parameters=[{name="x", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
+signatures	1	{site=10, parameters=[{name="n", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
+signatures	2	{site=29, parameters=[], result=Typed(i32, "i32")}
+typed_parameters	2
+typed_parameters	0	{index=3, shape=i32}
+typed_parameters	1	{index=13, shape=i32}
+typed_fields	0
+tree_cuts	0
+expects	0

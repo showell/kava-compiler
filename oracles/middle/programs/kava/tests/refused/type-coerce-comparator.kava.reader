@@ -1,0 +1,64 @@
+kava-reader 1
+file	"type-coerce-comparator.kava"
+strip_edits	2
+strip_edits	0	{start=174, end=184, text=""}
+strip_edits	1	{start=185, end=193, text=""}
+checked_edits	4
+checked_edits	0	{start=174, end=184, text=""}
+checked_edits	1	{start=185, end=193, text=""}
+checked_edits	2	{start=198, end=204, text="{ const result ="}
+checked_edits	3	{start=260, end=260, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (type-coerce-comparator.kava, line 2)\"); return result; }"}
+body_wraps	0
+uses	15
+uses	0	{name="f", index=1, line=2, column=10, role=Bound, code=Ordinary}
+uses	1	{name="xs", index=3, line=2, column=12, role=Bound, code=Ordinary}
+uses	2	{name="xs", index=13, line=3, column=10, role=Read, code=Ordinary}
+uses	3	{name="slice", index=15, line=3, column=13, role=Field, code=Ordinary}
+uses	4	{name="xs", index=19, line=3, column=22, role=Read, code=Ordinary}
+uses	5	{name="length", index=21, line=3, column=25, role=Field, code=Ordinary}
+uses	6	{name="sort", index=24, line=3, column=33, role=Field, code=Ordinary}
+uses	7	{name="p", index=27, line=3, column=39, role=Bound, code=Ordinary}
+uses	8	{name="q", index=29, line=3, column=42, role=Bound, code=Ordinary}
+uses	9	{name="p", index=32, line=3, column=48, role=Read, code=Ordinary}
+uses	10	{name="q", index=34, line=3, column=52, role=Read, code=Ordinary}
+uses	11	{name="join", index=37, line=3, column=55, role=Field, code=Ordinary}
+uses	12	{name="console", index=43, line=5, column=1, role=Read, code=Ordinary}
+uses	13	{name="log", index=45, line=5, column=9, role=Field, code=Ordinary}
+uses	14	{name="f", index=47, line=5, column=13, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	2
+bodies	0	{first=32, past=35}
+bodies	1	{first=12, past=42}
+loop_bodies	0
+sites	4
+sites	0	{index=15, kind=Called("slice")}
+sites	1	{index=24, kind=Called("sort")}
+sites	2	{index=37, kind=Called("join")}
+sites	3	{index=45, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="f", first=12, past=42}
+bodies_typed	2
+bodies_typed	0	{first=32, past=35, typed=false}
+bodies_typed	1	{first=12, past=42, typed=true}
+edge_guards	1
+edge_guards	0	{name="f", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"number\"))", what="type xs: number[]", line=2}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	1
+signatures	0	{site=0, parameters=[{name="xs", shape=Typed(Items(number), "number[]"), rest=false}], result=Typed(string, "string")}
+typed_parameters	1
+typed_parameters	0	{index=3, shape=Items(number)}
+typed_fields	0
+tree_cuts	0
+expects	0

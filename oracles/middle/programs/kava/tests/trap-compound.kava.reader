@@ -1,0 +1,75 @@
+kava-reader 1
+file	"trap-compound.kava"
+strip_edits	5
+strip_edits	0	{start=177, end=182, text=""}
+strip_edits	1	{start=186, end=191, text=""}
+strip_edits	2	{start=192, end=197, text=""}
+strip_edits	3	{start=209, end=214, text=""}
+strip_edits	4	{start=265, end=270, text=""}
+checked_edits	9
+checked_edits	0	{start=177, end=182, text=""}
+checked_edits	1	{start=186, end=191, text=""}
+checked_edits	2	{start=192, end=197, text=""}
+checked_edits	3	{start=209, end=214, text=""}
+checked_edits	4	{start=223, end=223, text=" if (!($kava_is_i32(sum))) $kava_fail(\"kava: type sum: i32 failed (trap-compound.kava, line 4)\");"}
+checked_edits	5	{start=239, end=245, text="{ const result ="}
+checked_edits	6	{start=250, end=250, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (trap-compound.kava, line 3)\"); return result; }"}
+checked_edits	7	{start=265, end=270, text=""}
+checked_edits	8	{start=285, end=285, text=" if (!($kava_is_i32(least))) $kava_fail(\"kava: type least: i32 failed (trap-compound.kava, line 9)\");"}
+body_wraps	0
+uses	17
+uses	0	{name="grow", index=1, line=3, column=10, role=Bound, code=Ordinary}
+uses	1	{name="total", index=3, line=3, column=15, role=Bound, code=Ordinary}
+uses	2	{name="by", index=7, line=3, column=27, role=Bound, code=Ordinary}
+uses	3	{name="sum", index=15, line=4, column=7, role=Bound, code=Ordinary}
+uses	4	{name="total", index=19, line=4, column=18, role=Read, code=Ordinary}
+uses	5	{name="sum", index=21, line=5, column=3, role=Updated, code=Ordinary}
+uses	6	{name="by", index=23, line=5, column=10, role=Read, code=Ordinary}
+uses	7	{name="sum", index=26, line=6, column=10, role=Read, code=Ordinary}
+uses	8	{name="least", index=30, line=9, column=7, role=Bound, code=Ordinary}
+uses	9	{name="console", index=37, line=10, column=1, role=Read, code=Ordinary}
+uses	10	{name="log", index=39, line=10, column=9, role=Field, code=Ordinary}
+uses	11	{name="grow", index=41, line=10, column=13, role=Read, code=Ordinary}
+uses	12	{name="least", index=43, line=10, column=18, role=Read, code=Ordinary}
+uses	13	{name="console", index=49, line=11, column=1, role=Read, code=Ordinary}
+uses	14	{name="log", index=51, line=11, column=9, role=Field, code=Ordinary}
+uses	15	{name="grow", index=53, line=11, column=13, role=Read, code=Ordinary}
+uses	16	{name="least", index=55, line=11, column=18, role=Read, code=Ordinary}
+constants	1
+constants	0	30
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=14, past=28}
+loop_bodies	0
+sites	3
+sites	0	{index=21, kind=Grown("sum")}
+sites	1	{index=39, kind=Called("log")}
+sites	2	{index=51, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="grow", first=14, past=28}
+bodies_typed	1
+bodies_typed	0	{first=14, past=28, typed=true}
+edge_guards	1
+edge_guards	0	{name="grow", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type total: i32", line=3}, {position=1, test="$kava_is_i32($kava_a[1])", what="type by: i32", line=3}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	2
+typed_names	0	{index=15, shape=i32, text="i32"}
+typed_names	1	{index=30, shape=i32, text="i32"}
+signatures	1
+signatures	0	{site=0, parameters=[{name="total", shape=Typed(i32, "i32"), rest=false}, {name="by", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
+typed_parameters	2
+typed_parameters	0	{index=3, shape=i32}
+typed_parameters	1	{index=7, shape=i32}
+typed_fields	0
+tree_cuts	0
+expects	0

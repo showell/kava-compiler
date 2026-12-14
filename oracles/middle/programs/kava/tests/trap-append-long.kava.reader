@@ -1,0 +1,77 @@
+kava-reader 1
+file	"trap-append-long.kava"
+strip_edits	5
+strip_edits	0	{start=179, end=184, text=""}
+strip_edits	1	{start=188, end=193, text=""}
+strip_edits	2	{start=194, end=199, text=""}
+strip_edits	3	{start=211, end=216, text=""}
+strip_edits	4	{start=265, end=270, text=""}
+checked_edits	9
+checked_edits	0	{start=179, end=184, text=""}
+checked_edits	1	{start=188, end=193, text=""}
+checked_edits	2	{start=194, end=199, text=""}
+checked_edits	3	{start=211, end=216, text=""}
+checked_edits	4	{start=225, end=225, text=" if (!($kava_is_i64(sum))) $kava_fail(\"kava: type sum: i64 failed (trap-append-long.kava, line 5)\");"}
+checked_edits	5	{start=241, end=247, text="{ const result ="}
+checked_edits	6	{start=252, end=252, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (trap-append-long.kava, line 4)\"); return result; }"}
+checked_edits	7	{start=265, end=270, text=""}
+checked_edits	8	{start=290, end=290, text=" if (!($kava_is_i64(top))) $kava_fail(\"kava: type top: i64 failed (trap-append-long.kava, line 10)\");"}
+body_wraps	0
+uses	19
+uses	0	{name="grow", index=1, line=4, column=10, role=Bound, code=Ordinary}
+uses	1	{name="total", index=3, line=4, column=15, role=Bound, code=Ordinary}
+uses	2	{name="by", index=7, line=4, column=27, role=Bound, code=Ordinary}
+uses	3	{name="sum", index=15, line=5, column=7, role=Bound, code=Ordinary}
+uses	4	{name="total", index=19, line=5, column=18, role=Read, code=Ordinary}
+uses	5	{name="sum", index=21, line=6, column=3, role=Updated, code=Ordinary}
+uses	6	{name="by", index=23, line=6, column=10, role=Read, code=Ordinary}
+uses	7	{name="sum", index=26, line=7, column=10, role=Read, code=Ordinary}
+uses	8	{name="top", index=30, line=10, column=7, role=Bound, code=Ordinary}
+uses	9	{name="console", index=36, line=11, column=1, role=Read, code=Ordinary}
+uses	10	{name="log", index=38, line=11, column=9, role=Field, code=Ordinary}
+uses	11	{name="grow", index=40, line=11, column=13, role=Read, code=Ordinary}
+uses	12	{name="top", index=42, line=11, column=18, role=Read, code=Ordinary}
+uses	13	{name="grow", index=49, line=11, column=31, role=Read, code=Ordinary}
+uses	14	{name="top", index=52, line=11, column=37, role=Read, code=Ordinary}
+uses	15	{name="console", index=58, line=12, column=1, role=Read, code=Ordinary}
+uses	16	{name="log", index=60, line=12, column=9, role=Field, code=Ordinary}
+uses	17	{name="grow", index=62, line=12, column=13, role=Read, code=Ordinary}
+uses	18	{name="top", index=64, line=12, column=18, role=Read, code=Ordinary}
+constants	1
+constants	0	30
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=14, past=28}
+loop_bodies	0
+sites	3
+sites	0	{index=21, kind=Grown("sum")}
+sites	1	{index=38, kind=Called("log")}
+sites	2	{index=60, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="grow", first=14, past=28}
+bodies_typed	1
+bodies_typed	0	{first=14, past=28, typed=true}
+edge_guards	1
+edge_guards	0	{name="grow", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type total: i64", line=4}, {position=1, test="$kava_is_i64($kava_a[1])", what="type by: i64", line=4}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	2
+typed_names	0	{index=15, shape=i64, text="i64"}
+typed_names	1	{index=30, shape=i64, text="i64"}
+signatures	1
+signatures	0	{site=0, parameters=[{name="total", shape=Typed(i64, "i64"), rest=false}, {name="by", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
+typed_parameters	2
+typed_parameters	0	{index=3, shape=i64}
+typed_parameters	1	{index=7, shape=i64}
+typed_fields	0
+tree_cuts	0
+expects	0

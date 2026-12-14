@@ -1,0 +1,89 @@
+kava-reader 1
+file	"cost-claim-difference-reversed.kava"
+strip_edits	8
+strip_edits	0	{start=248, end=253, text=""}
+strip_edits	1	{start=257, end=262, text=""}
+strip_edits	2	{start=263, end=268, text=""}
+strip_edits	3	{start=268, end=301, text=""}
+strip_edits	4	{start=301, end=324, text=""}
+strip_edits	5	{start=334, end=339, text=""}
+strip_edits	6	{start=357, end=362, text=""}
+strip_edits	7	{start=403, end=433, text=""}
+checked_edits	12
+checked_edits	0	{start=248, end=253, text=""}
+checked_edits	1	{start=257, end=262, text=""}
+checked_edits	2	{start=263, end=268, text=""}
+checked_edits	3	{start=268, end=301, text=""}
+checked_edits	4	{start=302, end=302, text="/* "}
+checked_edits	5	{start=324, end=324, text=" */"}
+checked_edits	6	{start=334, end=339, text=""}
+checked_edits	7	{start=344, end=344, text=" if (!($kava_is_i32(t))) $kava_fail(\"kava: type t: i32 failed (cost-claim-difference-reversed.kava, line 3)\");"}
+checked_edits	8	{start=357, end=362, text=""}
+checked_edits	9	{start=391, end=397, text="{ const result ="}
+checked_edits	10	{start=400, end=400, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (cost-claim-difference-reversed.kava, line 2)\"); return result; }"}
+checked_edits	11	{start=403, end=409, text="function $kava_size_f"}
+body_wraps	0
+uses	21
+uses	0	{name="f", index=1, line=2, column=10, role=Bound, code=Ordinary}
+uses	1	{name="from", index=3, line=2, column=12, role=Bound, code=Ordinary}
+uses	2	{name="to", index=7, line=2, column=23, role=Bound, code=Ordinary}
+uses	3	{name="from", index=16, line=2, column=51, role=Read, code=Clausal}
+uses	4	{name="to", index=18, line=2, column=59, role=Read, code=Clausal}
+uses	5	{name="from", index=20, line=2, column=65, role=Read, code=Clausal}
+uses	6	{name="to", index=24, line=2, column=82, role=Read, code=Clausal}
+uses	7	{name="from", index=26, line=2, column=87, role=Read, code=Clausal}
+uses	8	{name="t", index=30, line=3, column=7, role=Bound, code=Ordinary}
+uses	9	{name="i", index=39, line=4, column=12, role=Bound, code=Ordinary}
+uses	10	{name="from", index=43, line=4, column=21, role=Read, code=Ordinary}
+uses	11	{name="i", index=45, line=4, column=27, role=Read, code=Ordinary}
+uses	12	{name="to", index=47, line=4, column=31, role=Read, code=Ordinary}
+uses	13	{name="i", index=49, line=4, column=35, role=Updated, code=Ordinary}
+uses	14	{name="t", index=52, line=4, column=40, role=Updated, code=Ordinary}
+uses	15	{name="t", index=56, line=5, column=10, role=Read, code=Ordinary}
+uses	16	{name="n", index=62, line=7, column=8, role=Bound, code=Ordinary}
+uses	17	{name="n", index=67, line=8, column=11, role=Read, code=Ordinary}
+uses	18	{name="console", index=73, line=10, column=1, role=Read, code=Ordinary}
+uses	19	{name="log", index=75, line=10, column=9, role=Field, code=Ordinary}
+uses	20	{name="f", index=77, line=10, column=13, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=36, past=55}
+bodies	2
+bodies	0	{first=29, past=58}
+bodies	1	{first=65, past=72}
+loop_bodies	1
+loop_bodies	0	{line=4, first=52, past=55}
+sites	1
+sites	0	{index=75, kind=Called("log")}
+cost_claims	1
+cost_claims	0	{name="f", claim={over=Over({class=Linear, size={text="to - from", terms=[Difference({larger={root="to", measure=Value}, smaller="from"})]}}), token=21, line=2, column=70}, body=Framed({open=326, close=401}), kind=Function, parameters=[{name=Named("from"), shape=Typed(i32, "i32"), hold=Shared, rest=false, line=2, index=3}, {name=Named("to"), shape=Typed(i32, "i32"), hold=Shared, rest=false, line=2, index=7}], result_said=true, bound_to=""}
+loop_claims	0
+sizes	1
+sizes	0	"f"
+functions	1
+functions	0	{name="f", first=29, past=58}
+bodies_typed	2
+bodies_typed	0	{first=29, past=58, typed=true}
+bodies_typed	1	{first=65, past=72, typed=false}
+edge_guards	1
+edge_guards	0	{name="f", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type from: i32", line=2}, {position=1, test="$kava_is_i32($kava_a[1])", what="type to: i32", line=2}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	1
+contracted_functions	0	{site=0, name="f", parameters=[{name="from", shape=Typed(i32, "i32")}, {name="to", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= from && to <= from", at=13}]}
+typed_names	2
+typed_names	0	{index=30, shape=i32, text="i32"}
+typed_names	1	{index=39, shape=i32, text="i32"}
+signatures	1
+signatures	0	{site=0, parameters=[{name="from", shape=Typed(i32, "i32"), rest=false}, {name="to", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
+typed_parameters	2
+typed_parameters	0	{index=3, shape=i32}
+typed_parameters	1	{index=7, shape=i32}
+typed_fields	0
+tree_cuts	0
+expects	0

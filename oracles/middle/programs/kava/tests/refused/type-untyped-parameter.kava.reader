@@ -1,0 +1,55 @@
+kava-reader 1
+file	"type-untyped-parameter.kava"
+strip_edits	2
+strip_edits	0	{start=185, end=190, text=""}
+strip_edits	1	{start=191, end=197, text=""}
+checked_edits	2
+checked_edits	0	{start=185, end=190, text=""}
+checked_edits	1	{start=191, end=197, text=""}
+body_wraps	0
+uses	10
+uses	0	{name="post", index=1, line=2, column=10, role=Bound, code=Ordinary}
+uses	1	{name="amount", index=3, line=2, column=15, role=Bound, code=Ordinary}
+uses	2	{name="console", index=10, line=3, column=3, role=Read, code=Ordinary}
+uses	3	{name="log", index=12, line=3, column=11, role=Field, code=Ordinary}
+uses	4	{name="amount", index=14, line=3, column=15, role=Read, code=Ordinary}
+uses	5	{name="pay", index=19, line=5, column=10, role=Bound, code=Ordinary}
+uses	6	{name="n", index=21, line=5, column=14, role=Bound, code=Ordinary}
+uses	7	{name="post", index=24, line=6, column=3, role=Read, code=Ordinary}
+uses	8	{name="n", index=26, line=6, column=8, role=Read, code=Ordinary}
+uses	9	{name="pay", index=30, line=8, column=1, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	2
+bodies	0	{first=10, past=17}
+bodies	1	{first=24, past=29}
+loop_bodies	0
+sites	1
+sites	0	{index=12, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	2
+functions	0	{name="post", first=10, past=17}
+functions	1	{name="pay", first=24, past=29}
+bodies_typed	2
+bodies_typed	0	{first=10, past=17, typed=true}
+bodies_typed	1	{first=24, past=29, typed=false}
+edge_guards	1
+edge_guards	0	{name="post", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type amount: i32", line=2}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	1
+signatures	0	{site=0, parameters=[{name="amount", shape=Typed(i32, "i32"), rest=false}], result=Void}
+typed_parameters	1
+typed_parameters	0	{index=3, shape=i32}
+typed_fields	0
+tree_cuts	0
+expects	0

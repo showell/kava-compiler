@@ -1,0 +1,55 @@
+kava-reader 1
+file	"inferred-array-place.kava"
+strip_edits	2
+strip_edits	0	{start=351, end=361, text=""}
+strip_edits	1	{start=362, end=370, text=""}
+checked_edits	4
+checked_edits	0	{start=351, end=361, text=""}
+checked_edits	1	{start=362, end=370, text=""}
+checked_edits	2	{start=375, end=381, text="{ const result ="}
+checked_edits	3	{start=394, end=394, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (inferred-array-place.kava, line 4)\"); return result; }"}
+body_wraps	0
+uses	9
+uses	0	{name="first", index=1, line=4, column=10, role=Bound, code=Ordinary}
+uses	1	{name="xs", index=3, line=4, column=16, role=Bound, code=Ordinary}
+uses	2	{name="xs", index=13, line=5, column=10, role=Read, code=Ordinary}
+uses	3	{name="join", index=15, line=5, column=13, role=Field, code=Ordinary}
+uses	4	{name="words", index=22, line=7, column=7, role=Bound, code=Ordinary}
+uses	5	{name="console", index=30, line=8, column=1, role=Read, code=Ordinary}
+uses	6	{name="log", index=32, line=8, column=9, role=Field, code=Ordinary}
+uses	7	{name="first", index=34, line=8, column=13, role=Read, code=Ordinary}
+uses	8	{name="words", index=36, line=8, column=19, role=Read, code=Ordinary}
+constants	1
+constants	0	22
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=12, past=20}
+loop_bodies	0
+sites	2
+sites	0	{index=15, kind=Called("join")}
+sites	1	{index=32, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="first", first=12, past=20}
+bodies_typed	1
+bodies_typed	0	{first=12, past=20, typed=true}
+edge_guards	1
+edge_guards	0	{name="first", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"string\"))", what="type xs: string[]", line=4}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	1
+signatures	0	{site=0, parameters=[{name="xs", shape=Typed(Items(string), "string[]"), rest=false}], result=Typed(string, "string")}
+typed_parameters	1
+typed_parameters	0	{index=3, shape=Items(string)}
+typed_fields	0
+tree_cuts	0
+expects	0

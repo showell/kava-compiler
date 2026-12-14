@@ -1,0 +1,60 @@
+kava-reader 1
+file	"div-trunc-i32.kava"
+strip_edits	3
+strip_edits	0	{start=114, end=119, text=""}
+strip_edits	1	{start=122, end=127, text=""}
+strip_edits	2	{start=128, end=133, text=""}
+checked_edits	5
+checked_edits	0	{start=114, end=119, text=""}
+checked_edits	1	{start=122, end=127, text=""}
+checked_edits	2	{start=128, end=133, text=""}
+checked_edits	3	{start=136, end=142, text="{ const result ="}
+checked_edits	4	{start=158, end=158, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (div-trunc-i32.kava, line 3)\"); return result; }"}
+body_wraps	0
+uses	12
+uses	0	{name="d", index=1, line=3, column=10, role=Bound, code=Ordinary}
+uses	1	{name="a", index=3, line=3, column=12, role=Bound, code=Ordinary}
+uses	2	{name="b", index=7, line=3, column=20, role=Bound, code=Ordinary}
+uses	3	{name="divTrunc", index=15, line=3, column=42, role=Read, code=Ordinary}
+uses	4	{name="a", index=17, line=3, column=51, role=Read, code=Ordinary}
+uses	5	{name="b", index=19, line=3, column=54, role=Read, code=Ordinary}
+uses	6	{name="console", index=23, line=4, column=1, role=Read, code=Ordinary}
+uses	7	{name="log", index=25, line=4, column=9, role=Field, code=Ordinary}
+uses	8	{name="d", index=27, line=4, column=13, role=Read, code=Ordinary}
+uses	9	{name="console", index=37, line=5, column=1, role=Read, code=Ordinary}
+uses	10	{name="log", index=39, line=5, column=9, role=Field, code=Ordinary}
+uses	11	{name="d", index=41, line=5, column=13, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=14, past=22}
+loop_bodies	0
+sites	2
+sites	0	{index=25, kind=Called("log")}
+sites	1	{index=39, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="d", first=14, past=22}
+bodies_typed	1
+bodies_typed	0	{first=14, past=22, typed=true}
+edge_guards	1
+edge_guards	0	{name="d", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type a: i32", line=3}, {position=1, test="$kava_is_i32($kava_a[1])", what="type b: i32", line=3}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	1
+signatures	0	{site=0, parameters=[{name="a", shape=Typed(i32, "i32"), rest=false}, {name="b", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
+typed_parameters	2
+typed_parameters	0	{index=3, shape=i32}
+typed_parameters	1	{index=7, shape=i32}
+typed_fields	0
+tree_cuts	0
+expects	0

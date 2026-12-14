@@ -1,0 +1,50 @@
+kava-reader 1
+file	"type-coerce-concatenated.kava"
+strip_edits	2
+strip_edits	0	{start=184, end=194, text=""}
+strip_edits	1	{start=195, end=203, text=""}
+checked_edits	4
+checked_edits	0	{start=184, end=194, text=""}
+checked_edits	1	{start=195, end=203, text=""}
+checked_edits	2	{start=208, end=214, text="{ const result ="}
+checked_edits	3	{start=230, end=230, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (type-coerce-concatenated.kava, line 2)\"); return result; }"}
+body_wraps	0
+uses	6
+uses	0	{name="f", index=1, line=2, column=10, role=Bound, code=Ordinary}
+uses	1	{name="xs", index=3, line=2, column=12, role=Bound, code=Ordinary}
+uses	2	{name="xs", index=15, line=3, column=22, role=Read, code=Ordinary}
+uses	3	{name="console", index=18, line=5, column=1, role=Read, code=Ordinary}
+uses	4	{name="log", index=20, line=5, column=9, role=Field, code=Ordinary}
+uses	5	{name="f", index=22, line=5, column=13, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=12, past=17}
+loop_bodies	0
+sites	1
+sites	0	{index=20, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="f", first=12, past=17}
+bodies_typed	1
+bodies_typed	0	{first=12, past=17, typed=true}
+edge_guards	1
+edge_guards	0	{name="f", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"number\"))", what="type xs: number[]", line=2}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	1
+signatures	0	{site=0, parameters=[{name="xs", shape=Typed(Items(number), "number[]"), rest=false}], result=Typed(string, "string")}
+typed_parameters	1
+typed_parameters	0	{index=3, shape=Items(number)}
+typed_fields	0
+tree_cuts	0
+expects	0

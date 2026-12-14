@@ -1,0 +1,72 @@
+kava-reader 1
+file	"inout-item.kava"
+strip_edits	6
+strip_edits	0	{start=410, end=439, text=""}
+strip_edits	1	{start=454, end=460, text=""}
+strip_edits	2	{start=468, end=478, text=""}
+strip_edits	3	{start=484, end=492, text=""}
+strip_edits	4	{start=493, end=499, text=""}
+strip_edits	5	{start=570, end=582, text=""}
+checked_edits	7
+checked_edits	0	{start=410, end=439, text=""}
+checked_edits	1	{start=454, end=460, text=""}
+checked_edits	2	{start=468, end=478, text=""}
+checked_edits	3	{start=484, end=492, text=""}
+checked_edits	4	{start=493, end=499, text=""}
+checked_edits	5	{start=570, end=582, text=""}
+checked_edits	6	{start=598, end=598, text=" if (!((Array.isArray(ledgers) && ledgers.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"sum\"]) && $kava_is_i32($kava_item_1.sum)))))) $kava_fail(\"kava: type ledgers: Checksum[] failed (inout-item.kava, line 11)\");"}
+body_wraps	0
+uses	17
+uses	0	{name="add", index=10, line=7, column=10, role=Bound, code=Ordinary}
+uses	1	{name="checksum", index=13, line=7, column=20, role=Bound, code=Ordinary}
+uses	2	{name="text", index=17, line=7, column=40, role=Bound, code=Ordinary}
+uses	3	{name="checksum", index=24, line=8, column=3, role=Read, code=Ordinary}
+uses	4	{name="sum", index=26, line=8, column=12, role=FieldWritten, code=Ordinary}
+uses	5	{name="checksum", index=28, line=8, column=18, role=Read, code=Ordinary}
+uses	6	{name="sum", index=30, line=8, column=27, role=Field, code=Ordinary}
+uses	7	{name="toI32", index=32, line=8, column=33, role=Read, code=Ordinary}
+uses	8	{name="text", index=34, line=8, column=39, role=Read, code=Ordinary}
+uses	9	{name="length", index=36, line=8, column=44, role=Field, code=Ordinary}
+uses	10	{name="ledgers", index=41, line=11, column=7, role=Bound, code=Ordinary}
+uses	11	{name="add", index=55, line=12, column=1, role=Read, code=Ordinary}
+uses	12	{name="ledgers", index=57, line=12, column=5, role=Read, code=Ordinary}
+uses	13	{name="console", index=65, line=13, column=1, role=Read, code=Ordinary}
+uses	14	{name="log", index=67, line=13, column=9, role=Field, code=Ordinary}
+uses	15	{name="ledgers", index=69, line=13, column=13, role=Read, code=Ordinary}
+uses	16	{name="sum", index=74, line=13, column=24, role=Field, code=Ordinary}
+constants	1
+constants	0	41
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=24, past=39}
+loop_bodies	0
+sites	1
+sites	0	{index=67, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="add", first=24, past=39}
+bodies_typed	1
+bodies_typed	0	{first=24, past=39, typed=true}
+edge_guards	1
+edge_guards	0	{name="add", guards=[{position=0, test="($kava_is_record($kava_a[0], [\"sum\"]) && $kava_is_i32($kava_a[0].sum))", what="type checksum: Checksum", line=7}, {position=1, test="typeof $kava_a[1] === \"string\"", what="type text: string", line=7}]}
+owned_declared	0
+parameter_holds	1
+parameter_holds	0	{site=9, holds=[{name="checksum", hold=InOut}, {name="text", hold=Shared}]}
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	1
+typed_names	0	{index=41, shape=Items(Record([("sum", i32)])), text="Checksum[]"}
+signatures	1
+signatures	0	{site=9, parameters=[{name="checksum", shape=Typed(Record([("sum", i32)]), "Checksum"), rest=false}, {name="text", shape=Typed(string, "string"), rest=false}], result=Void}
+typed_parameters	2
+typed_parameters	0	{index=13, shape=Record([("sum", i32)])}
+typed_parameters	1	{index=17, shape=string}
+typed_fields	0
+tree_cuts	0
+expects	0

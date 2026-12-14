@@ -1,0 +1,100 @@
+kava-reader 1
+file	"cost-nested-holder-map.kava"
+strip_edits	6
+strip_edits	0	{start=287, end=296, text=""}
+strip_edits	1	{start=297, end=302, text=""}
+strip_edits	2	{start=302, end=330, text=""}
+strip_edits	3	{start=340, end=345, text=""}
+strip_edits	4	{start=390, end=407, text=""}
+strip_edits	5	{start=510, end=578, text=""}
+checked_edits	11
+checked_edits	0	{start=287, end=296, text=""}
+checked_edits	1	{start=297, end=302, text=""}
+checked_edits	2	{start=303, end=303, text="/* "}
+checked_edits	3	{start=330, end=330, text=" */"}
+checked_edits	4	{start=340, end=345, text=""}
+checked_edits	5	{start=350, end=350, text=" if (!($kava_is_i64(t))) $kava_fail(\"kava: type t: i64 failed (cost-nested-holder-map.kava, line 3)\");"}
+checked_edits	6	{start=390, end=407, text=""}
+checked_edits	7	{start=420, end=420, text=" if (!((m instanceof Map && Array.from(m).every(([$kava_key_1, $kava_value_1]) => $kava_is_i64($kava_key_1) && (Array.isArray($kava_value_1) && $kava_value_1.every(($kava_item_2) => $kava_is_i64($kava_item_2))))))) $kava_fail(\"kava: type m: Map<i64, i64[]> failed (cost-nested-holder-map.kava, line 5)\");"}
+checked_edits	8	{start=498, end=504, text="{ const result ="}
+checked_edits	9	{start=507, end=507, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-nested-holder-map.kava, line 2)\"); return result; }"}
+checked_edits	10	{start=510, end=519, text="function $kava_size_main"}
+body_wraps	0
+uses	26
+uses	0	{name="main", index=1, line=2, column=10, role=Bound, code=Ordinary}
+uses	1	{name="grid", index=3, line=2, column=15, role=Bound, code=Ordinary}
+uses	2	{name="grid", index=16, line=2, column=50, role=Read, code=Clausal}
+uses	3	{name="length", index=18, line=2, column=55, role=Field, code=Clausal}
+uses	4	{name="t", index=22, line=3, column=7, role=Bound, code=Ordinary}
+uses	5	{name="row", index=31, line=4, column=14, role=Bound, code=Ordinary}
+uses	6	{name="grid", index=33, line=4, column=21, role=Read, code=Ordinary}
+uses	7	{name="m", index=37, line=5, column=11, role=Bound, code=Ordinary}
+uses	8	{name="Map", index=49, line=5, column=36, role=Read, code=Ordinary}
+uses	9	{name="m", index=53, line=6, column=5, role=Read, code=Ordinary}
+uses	10	{name="set", index=55, line=6, column=7, role=Field, code=Ordinary}
+uses	11	{name="row", index=59, line=6, column=14, role=Read, code=Ordinary}
+uses	12	{name="r", index=63, line=7, column=11, role=Bound, code=Ordinary}
+uses	13	{name="m", index=65, line=7, column=15, role=Read, code=Ordinary}
+uses	14	{name="get", index=67, line=7, column=17, role=Field, code=Ordinary}
+uses	15	{name="c", index=75, line=8, column=16, role=Bound, code=Ordinary}
+uses	16	{name="r", index=77, line=8, column=21, role=Read, code=Ordinary}
+uses	17	{name="t", index=79, line=8, column=24, role=Updated, code=Ordinary}
+uses	18	{name="t", index=84, line=10, column=10, role=Read, code=Ordinary}
+uses	19	{name="n", index=90, line=12, column=11, role=Bound, code=Ordinary}
+uses	20	{name="Array", index=95, line=13, column=11, role=Read, code=Ordinary}
+uses	21	{name="from", index=97, line=13, column=17, role=Field, code=Ordinary}
+uses	22	{name="n", index=102, line=13, column=32, role=Read, code=Ordinary}
+uses	23	{name="console", index=117, line=15, column=1, role=Read, code=Ordinary}
+uses	24	{name="log", index=119, line=15, column=9, role=Field, code=Ordinary}
+uses	25	{name="main", index=121, line=15, column=13, role=Read, code=Ordinary}
+constants	4
+constants	0	31
+constants	1	37
+constants	2	63
+constants	3	75
+ghost_names	0
+ghost_fields	0
+loops	2
+loops	0	{first=72, past=82}
+loops	1	{first=28, past=83}
+bodies	3
+bodies	0	{first=21, past=86}
+bodies	1	{first=108, past=113}
+bodies	2	{first=93, past=116}
+loop_bodies	2
+loop_bodies	0	{line=8, first=79, past=82}
+loop_bodies	1	{line=4, first=35, past=83}
+sites	4
+sites	0	{index=55, kind=Called("set")}
+sites	1	{index=67, kind=Called("get")}
+sites	2	{index=97, kind=Called("from")}
+sites	3	{index=119, kind=Called("log")}
+cost_claims	1
+cost_claims	0	{name="main", claim={over=Over({class=Quadratic, size={text="grid.length", terms=[Plain({root="grid", measure=Length})]}}), token=13, line=2, column=35}, body=Framed({open=332, close=508}), kind=Function, parameters=[{name=Named("grid"), shape=Typed(Items(Items(i64)), "i64[][]"), hold=Shared, rest=false, line=2, index=3}], result_said=true, bound_to=""}
+loop_claims	0
+sizes	1
+sizes	0	"main"
+functions	1
+functions	0	{name="main", first=21, past=86}
+bodies_typed	3
+bodies_typed	0	{first=21, past=86, typed=true}
+bodies_typed	1	{first=108, past=113, typed=false}
+bodies_typed	2	{first=93, past=116, typed=false}
+edge_guards	1
+edge_guards	0	{name="main", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => (Array.isArray($kava_item_1) && $kava_item_1.every(($kava_item_2) => $kava_is_i64($kava_item_2)))))", what="type grid: i64[][]", line=2}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	2
+typed_names	0	{index=22, shape=i64, text="i64"}
+typed_names	1	{index=37, shape=Keyed(i64, Items(i64)), text="Map<i64, i64[]>"}
+signatures	1
+signatures	0	{site=0, parameters=[{name="grid", shape=Typed(Items(Items(i64)), "i64[][]"), rest=false}], result=Typed(i64, "i64")}
+typed_parameters	1
+typed_parameters	0	{index=3, shape=Items(Items(i64))}
+typed_fields	0
+tree_cuts	0
+expects	0

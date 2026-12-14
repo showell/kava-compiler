@@ -1,0 +1,75 @@
+kava-reader 1
+file	"words-nested.kava"
+strip_edits	0
+checked_edits	0
+body_wraps	0
+uses	30
+uses	0	{name="total", index=1, line=5, column=10, role=Bound, code=Ordinary}
+uses	1	{name="xs", index=3, line=5, column=16, role=Bound, code=Ordinary}
+uses	2	{name="sum", index=7, line=6, column=7, role=Bound, code=Ordinary}
+uses	3	{name="x", index=14, line=7, column=14, role=Bound, code=Ordinary}
+uses	4	{name="xs", index=16, line=7, column=19, role=Read, code=Ordinary}
+uses	5	{name="sum", index=18, line=7, column=23, role=Assigned, code=Ordinary}
+uses	6	{name="sum", index=20, line=7, column=29, role=Read, code=Ordinary}
+uses	7	{name="x", index=22, line=7, column=35, role=Read, code=Ordinary}
+uses	8	{name="sum", index=25, line=8, column=10, role=Read, code=Ordinary}
+uses	9	{name="xs", index=29, line=10, column=7, role=Bound, code=Ordinary}
+uses	10	{name="xs", index=40, line=11, column=1, role=Read, code=Ordinary}
+uses	11	{name="push", index=42, line=11, column=4, role=Field, code=Ordinary}
+uses	12	{name="xs", index=47, line=12, column=1, role=Read, code=Ordinary}
+uses	13	{name="xs", index=52, line=12, column=9, role=Read, code=Ordinary}
+uses	14	{name="rows", index=60, line=13, column=7, role=Bound, code=Ordinary}
+uses	15	{name="xs", index=63, line=13, column=15, role=Read, code=Ordinary}
+uses	16	{name="sums", index=73, line=14, column=5, role=Bound, code=Ordinary}
+uses	17	{name="row", index=80, line=15, column=12, role=Bound, code=Ordinary}
+uses	18	{name="rows", index=82, line=15, column=19, role=Read, code=Ordinary}
+uses	19	{name="sums", index=84, line=15, column=25, role=Assigned, code=Ordinary}
+uses	20	{name="sums", index=86, line=15, column=32, role=Read, code=Ordinary}
+uses	21	{name="total", index=90, line=15, column=45, role=Read, code=Ordinary}
+uses	22	{name="row", index=92, line=15, column=51, role=Read, code=Ordinary}
+uses	23	{name="console", index=95, line=16, column=1, role=Read, code=Ordinary}
+uses	24	{name="log", index=97, line=16, column=9, role=Field, code=Ordinary}
+uses	25	{name="sums", index=99, line=16, column=13, role=Read, code=Ordinary}
+uses	26	{name="xs", index=101, line=16, column=19, role=Read, code=Ordinary}
+uses	27	{name="length", index=103, line=16, column=22, role=Field, code=Ordinary}
+uses	28	{name="rows", index=105, line=16, column=30, role=Read, code=Ordinary}
+uses	29	{name="length", index=107, line=16, column=35, role=Field, code=Ordinary}
+constants	4
+constants	0	14
+constants	1	29
+constants	2	60
+constants	3	80
+ghost_names	0
+ghost_fields	0
+loops	2
+loops	0	{first=11, past=24}
+loops	1	{first=77, past=95}
+bodies	1
+bodies	0	{first=6, past=27}
+loop_bodies	2
+loop_bodies	0	{line=7, first=18, past=24}
+loop_bodies	1	{line=15, first=84, past=95}
+sites	3
+sites	0	{index=20, kind=GrownBy("sum")}
+sites	1	{index=42, kind=Called("push")}
+sites	2	{index=97, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="total", first=6, past=27}
+bodies_typed	1
+bodies_typed	0	{first=6, past=27, typed=false}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

@@ -1,0 +1,63 @@
+kava-reader 1
+file	"loop-head-default-none.kava"
+strip_edits	3
+strip_edits	0	{start=401, end=410, text=""}
+strip_edits	1	{start=411, end=416, text=""}
+strip_edits	2	{start=426, end=431, text=""}
+checked_edits	6
+checked_edits	0	{start=401, end=410, text=""}
+checked_edits	1	{start=411, end=416, text=""}
+checked_edits	2	{start=426, end=431, text=""}
+checked_edits	3	{start=436, end=436, text=" if (!($kava_is_i64(t))) $kava_fail(\"kava: type t: i64 failed (loop-head-default-none.kava, line 5)\");"}
+checked_edits	4	{start=473, end=479, text="{ const result ="}
+checked_edits	5	{start=482, end=482, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (loop-head-default-none.kava, line 4)\"); return result; }"}
+body_wraps	0
+uses	11
+uses	0	{name="firsts", index=1, line=4, column=10, role=Bound, code=Ordinary}
+uses	1	{name="grid", index=3, line=4, column=17, role=Bound, code=Ordinary}
+uses	2	{name="t", index=15, line=5, column=7, role=Bound, code=Ordinary}
+uses	3	{name="a", index=25, line=6, column=15, role=Bound, code=Ordinary}
+uses	4	{name="grid", index=28, line=6, column=21, role=Read, code=Ordinary}
+uses	5	{name="t", index=30, line=6, column=27, role=Updated, code=Ordinary}
+uses	6	{name="a", index=32, line=6, column=32, role=Read, code=Ordinary}
+uses	7	{name="t", index=35, line=7, column=10, role=Read, code=Ordinary}
+uses	8	{name="console", index=38, line=9, column=1, role=Read, code=Ordinary}
+uses	9	{name="log", index=40, line=9, column=9, role=Field, code=Ordinary}
+uses	10	{name="firsts", index=42, line=9, column=13, role=Read, code=Ordinary}
+constants	1
+constants	0	25
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=21, past=34}
+bodies	1
+bodies	0	{first=14, past=37}
+loop_bodies	1
+loop_bodies	0	{line=6, first=30, past=34}
+sites	2
+sites	0	{index=30, kind=Grown("t")}
+sites	1	{index=40, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="firsts", first=14, past=37}
+bodies_typed	1
+bodies_typed	0	{first=14, past=37, typed=true}
+edge_guards	1
+edge_guards	0	{name="firsts", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => (Array.isArray($kava_item_1) && $kava_item_1.every(($kava_item_2) => $kava_is_i64($kava_item_2)))))", what="type grid: i64[][]", line=4}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	1
+typed_names	0	{index=15, shape=i64, text="i64"}
+signatures	1
+signatures	0	{site=0, parameters=[{name="grid", shape=Typed(Items(Items(i64)), "i64[][]"), rest=false}], result=Typed(i64, "i64")}
+typed_parameters	1
+typed_parameters	0	{index=3, shape=Items(Items(i64))}
+typed_fields	0
+tree_cuts	0
+expects	0

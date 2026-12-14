@@ -1,0 +1,49 @@
+kava-reader 1
+file	"pattern-item-read.kava"
+strip_edits	0
+checked_edits	0
+body_wraps	0
+uses	11
+uses	0	{name="rows", index=1, line=3, column=7, role=Bound, code=Ordinary}
+uses	1	{name="item", index=27, line=4, column=12, role=Bound, code=Ordinary}
+uses	2	{name="rows", index=29, line=4, column=20, role=Read, code=Ordinary}
+uses	3	{name="a", index=33, line=5, column=9, role=Bound, code=Ordinary}
+uses	4	{name="item", index=35, line=5, column=13, role=Read, code=Ordinary}
+uses	5	{name="b", index=41, line=6, column=9, role=Bound, code=Ordinary}
+uses	6	{name="item", index=43, line=6, column=13, role=Read, code=Ordinary}
+uses	7	{name="console", index=48, line=7, column=3, role=Read, code=Ordinary}
+uses	8	{name="log", index=50, line=7, column=11, role=Field, code=Ordinary}
+uses	9	{name="a", index=52, line=7, column=15, role=Read, code=Ordinary}
+uses	10	{name="b", index=54, line=7, column=18, role=Read, code=Ordinary}
+constants	4
+constants	0	1
+constants	1	27
+constants	2	33
+constants	3	41
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=24, past=58}
+bodies	0
+loop_bodies	1
+loop_bodies	0	{line=4, first=31, past=58}
+sites	1
+sites	0	{index=50, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	0
+bodies_typed	0
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

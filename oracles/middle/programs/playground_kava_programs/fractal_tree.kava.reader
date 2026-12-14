@@ -1,0 +1,102 @@
+kava-reader 1
+file	"fractal_tree.kava"
+strip_edits	0
+checked_edits	0
+body_wraps	0
+uses	57
+uses	0	{name="DEPTH", index=1, line=2, column=7, role=Bound, code=Ordinary}
+uses	1	{name="TRUNK_LENGTH", index=6, line=3, column=7, role=Bound, code=Ordinary}
+uses	2	{name="SPREAD", index=11, line=4, column=7, role=Bound, code=Ordinary}
+uses	3	{name="SHRINK", index=16, line=5, column=7, role=Bound, code=Ordinary}
+uses	4	{name="BARK_COLOR", index=21, line=6, column=7, role=Bound, code=Ordinary}
+uses	5	{name="LEAF_COLOR", index=26, line=7, column=7, role=Bound, code=Ordinary}
+uses	6	{name="BACKGROUND", index=31, line=8, column=7, role=Bound, code=Ordinary}
+uses	7	{name="branch", index=36, line=10, column=10, role=Bound, code=Ordinary}
+uses	8	{name="x", index=38, line=10, column=17, role=Bound, code=Ordinary}
+uses	9	{name="y", index=40, line=10, column=20, role=Bound, code=Ordinary}
+uses	10	{name="angle", index=42, line=10, column=23, role=Bound, code=Ordinary}
+uses	11	{name="length", index=44, line=10, column=30, role=Bound, code=Ordinary}
+uses	12	{name="depth", index=46, line=10, column=38, role=Bound, code=Ordinary}
+uses	13	{name="depth", index=51, line=11, column=7, role=Read, code=Ordinary}
+uses	14	{name="x2", index=58, line=12, column=9, role=Bound, code=Ordinary}
+uses	15	{name="x", index=60, line=12, column=14, role=Read, code=Ordinary}
+uses	16	{name="length", index=62, line=12, column=18, role=Read, code=Ordinary}
+uses	17	{name="Math", index=64, line=12, column=27, role=Read, code=Ordinary}
+uses	18	{name="sin", index=66, line=12, column=32, role=Field, code=Ordinary}
+uses	19	{name="angle", index=68, line=12, column=36, role=Read, code=Ordinary}
+uses	20	{name="y2", index=72, line=13, column=9, role=Bound, code=Ordinary}
+uses	21	{name="y", index=74, line=13, column=14, role=Read, code=Ordinary}
+uses	22	{name="length", index=76, line=13, column=18, role=Read, code=Ordinary}
+uses	23	{name="Math", index=78, line=13, column=27, role=Read, code=Ordinary}
+uses	24	{name="cos", index=80, line=13, column=32, role=Field, code=Ordinary}
+uses	25	{name="angle", index=82, line=13, column=36, role=Read, code=Ordinary}
+uses	26	{name="stroke", index=85, line=14, column=3, role=Read, code=Ordinary}
+uses	27	{name="depth", index=87, line=14, column=10, role=Read, code=Ordinary}
+uses	28	{name="BARK_COLOR", index=91, line=14, column=22, role=Read, code=Ordinary}
+uses	29	{name="LEAF_COLOR", index=93, line=14, column=35, role=Read, code=Ordinary}
+uses	30	{name="depth", index=95, line=14, column=47, role=Read, code=Ordinary}
+uses	31	{name="line", index=98, line=15, column=3, role=Read, code=Ordinary}
+uses	32	{name="x", index=100, line=15, column=8, role=Read, code=Ordinary}
+uses	33	{name="y", index=102, line=15, column=11, role=Read, code=Ordinary}
+uses	34	{name="x2", index=104, line=15, column=14, role=Read, code=Ordinary}
+uses	35	{name="y2", index=106, line=15, column=18, role=Read, code=Ordinary}
+uses	36	{name="branch", index=109, line=16, column=3, role=Read, code=Ordinary}
+uses	37	{name="x2", index=111, line=16, column=10, role=Read, code=Ordinary}
+uses	38	{name="y2", index=113, line=16, column=14, role=Read, code=Ordinary}
+uses	39	{name="angle", index=115, line=16, column=18, role=Read, code=Ordinary}
+uses	40	{name="SPREAD", index=117, line=16, column=26, role=Read, code=Ordinary}
+uses	41	{name="length", index=119, line=16, column=34, role=Read, code=Ordinary}
+uses	42	{name="SHRINK", index=121, line=16, column=43, role=Read, code=Ordinary}
+uses	43	{name="depth", index=123, line=16, column=51, role=Read, code=Ordinary}
+uses	44	{name="branch", index=128, line=17, column=3, role=Read, code=Ordinary}
+uses	45	{name="x2", index=130, line=17, column=10, role=Read, code=Ordinary}
+uses	46	{name="y2", index=132, line=17, column=14, role=Read, code=Ordinary}
+uses	47	{name="angle", index=134, line=17, column=18, role=Read, code=Ordinary}
+uses	48	{name="SPREAD", index=136, line=17, column=26, role=Read, code=Ordinary}
+uses	49	{name="length", index=138, line=17, column=34, role=Read, code=Ordinary}
+uses	50	{name="SHRINK", index=140, line=17, column=43, role=Read, code=Ordinary}
+uses	51	{name="depth", index=142, line=17, column=51, role=Read, code=Ordinary}
+uses	52	{name="background", index=148, line=20, column=1, role=Read, code=Ordinary}
+uses	53	{name="BACKGROUND", index=150, line=20, column=12, role=Read, code=Ordinary}
+uses	54	{name="branch", index=153, line=21, column=1, role=Read, code=Ordinary}
+uses	55	{name="TRUNK_LENGTH", index=161, line=21, column=21, role=Read, code=Ordinary}
+uses	56	{name="DEPTH", index=163, line=21, column=35, role=Read, code=Ordinary}
+constants	9
+constants	0	1
+constants	1	6
+constants	2	11
+constants	3	16
+constants	4	21
+constants	5	26
+constants	6	31
+constants	7	58
+constants	8	72
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=49, past=147}
+loop_bodies	0
+sites	2
+sites	0	{index=66, kind=Called("sin")}
+sites	1	{index=80, kind=Called("cos")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="branch", first=49, past=147}
+bodies_typed	1
+bodies_typed	0	{first=49, past=147, typed=false}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

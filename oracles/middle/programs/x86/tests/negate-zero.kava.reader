@@ -1,0 +1,58 @@
+kava-reader 1
+file	"negate-zero.kava"
+strip_edits	0
+checked_edits	0
+body_wraps	0
+uses	20
+uses	0	{name="neg", index=1, line=4, column=10, role=Bound, code=Ordinary}
+uses	1	{name="x", index=3, line=4, column=14, role=Bound, code=Ordinary}
+uses	2	{name="x", index=8, line=5, column=11, role=Read, code=Ordinary}
+uses	3	{name="a", index=12, line=7, column=5, role=Bound, code=Ordinary}
+uses	4	{name="i", index=19, line=8, column=10, role=Bound, code=Ordinary}
+uses	5	{name="i", index=23, line=8, column=17, role=Read, code=Ordinary}
+uses	6	{name="i", index=27, line=8, column=24, role=Updated, code=Ordinary}
+uses	7	{name="console", index=31, line=9, column=3, role=Read, code=Ordinary}
+uses	8	{name="log", index=33, line=9, column=11, role=Field, code=Ordinary}
+uses	9	{name="i", index=36, line=9, column=16, role=Read, code=Ordinary}
+uses	10	{name="i", index=41, line=9, column=24, role=Read, code=Ordinary}
+uses	11	{name="neg", index=43, line=9, column=27, role=Read, code=Ordinary}
+uses	12	{name="i", index=45, line=9, column=31, role=Read, code=Ordinary}
+uses	13	{name="neg", index=50, line=9, column=39, role=Read, code=Ordinary}
+uses	14	{name="i", index=52, line=9, column=43, role=Read, code=Ordinary}
+uses	15	{name="i", index=57, line=9, column=49, role=Read, code=Ordinary}
+uses	16	{name="console", index=64, line=11, column=1, role=Read, code=Ordinary}
+uses	17	{name="log", index=66, line=11, column=9, role=Field, code=Ordinary}
+uses	18	{name="a", index=69, line=11, column=14, role=Read, code=Ordinary}
+uses	19	{name="a", index=74, line=11, column=22, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=16, past=64}
+bodies	1
+bodies	0	{first=6, past=10}
+loop_bodies	1
+loop_bodies	0	{line=8, first=30, past=64}
+sites	2
+sites	0	{index=33, kind=Called("log")}
+sites	1	{index=66, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="neg", first=6, past=10}
+bodies_typed	1
+bodies_typed	0	{first=6, past=10, typed=false}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

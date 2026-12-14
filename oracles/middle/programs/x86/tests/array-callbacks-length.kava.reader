@@ -1,0 +1,351 @@
+kava-reader 1
+file	"array-callbacks-length.kava"
+strip_edits	0
+checked_edits	0
+body_wraps	0
+uses	210
+uses	0	{name="g", index=1, line=7, column=7, role=Bound, code=Ordinary}
+uses	1	{name="console", index=11, line=8, column=1, role=Read, code=Ordinary}
+uses	2	{name="log", index=13, line=8, column=9, role=Field, code=Ordinary}
+uses	3	{name="g", index=15, line=8, column=13, role=Read, code=Ordinary}
+uses	4	{name="map", index=17, line=8, column=15, role=Field, code=Ordinary}
+uses	5	{name="x", index=20, line=8, column=20, role=Bound, code=Ordinary}
+uses	6	{name="g", index=24, line=8, column=28, role=Read, code=Ordinary}
+uses	7	{name="push", index=26, line=8, column=30, role=Field, code=Ordinary}
+uses	8	{name="x", index=28, line=8, column=35, role=Read, code=Ordinary}
+uses	9	{name="x", index=34, line=8, column=51, role=Read, code=Ordinary}
+uses	10	{name="g", index=41, line=8, column=62, role=Read, code=Ordinary}
+uses	11	{name="u", index=45, line=9, column=7, role=Bound, code=Ordinary}
+uses	12	{name="console", index=55, line=10, column=1, role=Read, code=Ordinary}
+uses	13	{name="log", index=57, line=10, column=9, role=Field, code=Ordinary}
+uses	14	{name="u", index=59, line=10, column=13, role=Read, code=Ordinary}
+uses	15	{name="map", index=61, line=10, column=15, role=Field, code=Ordinary}
+uses	16	{name="x", index=64, line=10, column=20, role=Bound, code=Ordinary}
+uses	17	{name="i", index=66, line=10, column=23, role=Bound, code=Ordinary}
+uses	18	{name="a", index=68, line=10, column=26, role=Bound, code=Ordinary}
+uses	19	{name="x", index=71, line=10, column=32, role=Read, code=Ordinary}
+uses	20	{name="i", index=73, line=10, column=36, role=Read, code=Ordinary}
+uses	21	{name="a", index=75, line=10, column=40, role=Read, code=Ordinary}
+uses	22	{name="length", index=77, line=10, column=42, role=Field, code=Ordinary}
+uses	23	{name="fg", index=82, line=13, column=7, role=Bound, code=Ordinary}
+uses	24	{name="console", index=92, line=14, column=1, role=Read, code=Ordinary}
+uses	25	{name="log", index=94, line=14, column=9, role=Field, code=Ordinary}
+uses	26	{name="fg", index=96, line=14, column=13, role=Read, code=Ordinary}
+uses	27	{name="filter", index=98, line=14, column=16, role=Field, code=Ordinary}
+uses	28	{name="x", index=101, line=14, column=24, role=Bound, code=Ordinary}
+uses	29	{name="fg", index=107, line=14, column=36, role=Read, code=Ordinary}
+uses	30	{name="length", index=109, line=14, column=39, role=Field, code=Ordinary}
+uses	31	{name="fg", index=113, line=14, column=51, role=Read, code=Ordinary}
+uses	32	{name="push", index=115, line=14, column=54, role=Field, code=Ordinary}
+uses	33	{name="x", index=117, line=14, column=59, role=Read, code=Ordinary}
+uses	34	{name="fg", index=126, line=14, column=80, role=Read, code=Ordinary}
+uses	35	{name="length", index=128, line=14, column=83, role=Field, code=Ordinary}
+uses	36	{name="fs", index=132, line=15, column=7, role=Bound, code=Ordinary}
+uses	37	{name="console", index=146, line=16, column=1, role=Read, code=Ordinary}
+uses	38	{name="log", index=148, line=16, column=9, role=Field, code=Ordinary}
+uses	39	{name="fs", index=150, line=16, column=13, role=Read, code=Ordinary}
+uses	40	{name="filter", index=152, line=16, column=16, role=Field, code=Ordinary}
+uses	41	{name="x", index=155, line=16, column=24, role=Bound, code=Ordinary}
+uses	42	{name="fs", index=159, line=16, column=32, role=Read, code=Ordinary}
+uses	43	{name="pop", index=161, line=16, column=35, role=Field, code=Ordinary}
+uses	44	{name="fs", index=171, line=16, column=59, role=Read, code=Ordinary}
+uses	45	{name="console", index=174, line=17, column=1, role=Read, code=Ordinary}
+uses	46	{name="log", index=176, line=17, column=9, role=Field, code=Ordinary}
+uses	47	{name="filter", index=188, line=17, column=26, role=Field, code=Ordinary}
+uses	48	{name="x", index=191, line=17, column=34, role=Bound, code=Ordinary}
+uses	49	{name="x", index=194, line=17, column=40, role=Read, code=Ordinary}
+uses	50	{name="eg", index=203, line=20, column=7, role=Bound, code=Ordinary}
+uses	51	{name="calls", index=214, line=21, column=5, role=Bound, code=Ordinary}
+uses	52	{name="eg", index=218, line=22, column=1, role=Read, code=Ordinary}
+uses	53	{name="forEach", index=220, line=22, column=4, role=Field, code=Ordinary}
+uses	54	{name="x", index=223, line=22, column=13, role=Bound, code=Ordinary}
+uses	55	{name="calls", index=227, line=22, column=21, role=Updated, code=Ordinary}
+uses	56	{name="eg", index=232, line=22, column=34, role=Read, code=Ordinary}
+uses	57	{name="length", index=234, line=22, column=37, role=Field, code=Ordinary}
+uses	58	{name="eg", index=238, line=22, column=50, role=Read, code=Ordinary}
+uses	59	{name="push", index=240, line=22, column=53, role=Field, code=Ordinary}
+uses	60	{name="x", index=242, line=22, column=58, role=Read, code=Ordinary}
+uses	61	{name="console", index=248, line=23, column=1, role=Read, code=Ordinary}
+uses	62	{name="log", index=250, line=23, column=9, role=Field, code=Ordinary}
+uses	63	{name="calls", index=252, line=23, column=13, role=Read, code=Ordinary}
+uses	64	{name="eg", index=254, line=23, column=20, role=Read, code=Ordinary}
+uses	65	{name="length", index=256, line=23, column=23, role=Field, code=Ordinary}
+uses	66	{name="es", index=260, line=24, column=7, role=Bound, code=Ordinary}
+uses	67	{name="seen", index=275, line=25, column=7, role=Bound, code=Ordinary}
+uses	68	{name="es", index=280, line=26, column=1, role=Read, code=Ordinary}
+uses	69	{name="forEach", index=282, line=26, column=4, role=Field, code=Ordinary}
+uses	70	{name="x", index=285, line=26, column=13, role=Bound, code=Ordinary}
+uses	71	{name="seen", index=289, line=26, column=21, role=Read, code=Ordinary}
+uses	72	{name="push", index=291, line=26, column=26, role=Field, code=Ordinary}
+uses	73	{name="x", index=293, line=26, column=31, role=Read, code=Ordinary}
+uses	74	{name="es", index=296, line=26, column=35, role=Read, code=Ordinary}
+uses	75	{name="pop", index=298, line=26, column=38, role=Field, code=Ordinary}
+uses	76	{name="console", index=305, line=27, column=1, role=Read, code=Ordinary}
+uses	77	{name="log", index=307, line=27, column=9, role=Field, code=Ordinary}
+uses	78	{name="seen", index=309, line=27, column=13, role=Read, code=Ordinary}
+uses	79	{name="es", index=311, line=27, column=19, role=Read, code=Ordinary}
+uses	80	{name="ez", index=315, line=28, column=7, role=Bound, code=Ordinary}
+uses	81	{name="ez", index=323, line=29, column=1, role=Read, code=Ordinary}
+uses	82	{name="forEach", index=325, line=29, column=4, role=Field, code=Ordinary}
+uses	83	{name="x", index=328, line=29, column=13, role=Bound, code=Ordinary}
+uses	84	{name="ez", index=332, line=29, column=21, role=Read, code=Ordinary}
+uses	85	{name="splice", index=334, line=29, column=24, role=Field, code=Ordinary}
+uses	86	{name="seen", index=341, line=29, column=38, role=Read, code=Ordinary}
+uses	87	{name="push", index=343, line=29, column=43, role=Field, code=Ordinary}
+uses	88	{name="x", index=345, line=29, column=48, role=Read, code=Ordinary}
+uses	89	{name="console", index=351, line=30, column=1, role=Read, code=Ordinary}
+uses	90	{name="log", index=353, line=30, column=9, role=Field, code=Ordinary}
+uses	91	{name="seen", index=355, line=30, column=13, role=Read, code=Ordinary}
+uses	92	{name="ez", index=357, line=30, column=19, role=Read, code=Ordinary}
+uses	93	{name="rg", index=361, line=33, column=7, role=Bound, code=Ordinary}
+uses	94	{name="console", index=371, line=34, column=1, role=Read, code=Ordinary}
+uses	95	{name="log", index=373, line=34, column=9, role=Field, code=Ordinary}
+uses	96	{name="rg", index=375, line=34, column=13, role=Read, code=Ordinary}
+uses	97	{name="reduce", index=377, line=34, column=16, role=Field, code=Ordinary}
+uses	98	{name="s", index=380, line=34, column=24, role=Bound, code=Ordinary}
+uses	99	{name="x", index=382, line=34, column=27, role=Bound, code=Ordinary}
+uses	100	{name="rg", index=388, line=34, column=39, role=Read, code=Ordinary}
+uses	101	{name="length", index=390, line=34, column=42, role=Field, code=Ordinary}
+uses	102	{name="rg", index=394, line=34, column=55, role=Read, code=Ordinary}
+uses	103	{name="push", index=396, line=34, column=58, role=Field, code=Ordinary}
+uses	104	{name="x", index=398, line=34, column=63, role=Read, code=Ordinary}
+uses	105	{name="s", index=402, line=34, column=74, role=Read, code=Ordinary}
+uses	106	{name="x", index=404, line=34, column=78, role=Read, code=Ordinary}
+uses	107	{name="rg", index=411, line=34, column=88, role=Read, code=Ordinary}
+uses	108	{name="length", index=413, line=34, column=91, role=Field, code=Ordinary}
+uses	109	{name="rs", index=417, line=35, column=7, role=Bound, code=Ordinary}
+uses	110	{name="console", index=431, line=36, column=1, role=Read, code=Ordinary}
+uses	111	{name="log", index=433, line=36, column=9, role=Field, code=Ordinary}
+uses	112	{name="rs", index=435, line=36, column=13, role=Read, code=Ordinary}
+uses	113	{name="reduce", index=437, line=36, column=16, role=Field, code=Ordinary}
+uses	114	{name="s", index=440, line=36, column=24, role=Bound, code=Ordinary}
+uses	115	{name="x", index=442, line=36, column=27, role=Bound, code=Ordinary}
+uses	116	{name="rs", index=446, line=36, column=35, role=Read, code=Ordinary}
+uses	117	{name="pop", index=448, line=36, column=38, role=Field, code=Ordinary}
+uses	118	{name="s", index=453, line=36, column=52, role=Read, code=Ordinary}
+uses	119	{name="x", index=455, line=36, column=56, role=Read, code=Ordinary}
+uses	120	{name="rs", index=462, line=36, column=66, role=Read, code=Ordinary}
+uses	121	{name="rn", index=466, line=37, column=7, role=Bound, code=Ordinary}
+uses	122	{name="console", index=478, line=38, column=1, role=Read, code=Ordinary}
+uses	123	{name="log", index=480, line=38, column=9, role=Field, code=Ordinary}
+uses	124	{name="rn", index=482, line=38, column=13, role=Read, code=Ordinary}
+uses	125	{name="reduce", index=484, line=38, column=16, role=Field, code=Ordinary}
+uses	126	{name="s", index=487, line=38, column=24, role=Bound, code=Ordinary}
+uses	127	{name="x", index=489, line=38, column=27, role=Bound, code=Ordinary}
+uses	128	{name="rn", index=493, line=38, column=35, role=Read, code=Ordinary}
+uses	129	{name="pop", index=495, line=38, column=38, role=Field, code=Ordinary}
+uses	130	{name="s", index=500, line=38, column=52, role=Read, code=Ordinary}
+uses	131	{name="x", index=502, line=38, column=56, role=Read, code=Ordinary}
+uses	132	{name="rn", index=509, line=38, column=66, role=Read, code=Ordinary}
+uses	133	{name="console", index=512, line=39, column=1, role=Read, code=Ordinary}
+uses	134	{name="log", index=514, line=39, column=9, role=Field, code=Ordinary}
+uses	135	{name="reduce", index=524, line=39, column=23, role=Field, code=Ordinary}
+uses	136	{name="s", index=527, line=39, column=31, role=Bound, code=Ordinary}
+uses	137	{name="x", index=529, line=39, column=34, role=Bound, code=Ordinary}
+uses	138	{name="s", index=532, line=39, column=40, role=Read, code=Ordinary}
+uses	139	{name="x", index=534, line=39, column=44, role=Read, code=Ordinary}
+uses	140	{name="sg", index=541, line=42, column=7, role=Bound, code=Ordinary}
+uses	141	{name="console", index=551, line=43, column=1, role=Read, code=Ordinary}
+uses	142	{name="log", index=553, line=43, column=9, role=Field, code=Ordinary}
+uses	143	{name="sg", index=555, line=43, column=13, role=Read, code=Ordinary}
+uses	144	{name="some", index=557, line=43, column=16, role=Field, code=Ordinary}
+uses	145	{name="x", index=560, line=43, column=22, role=Bound, code=Ordinary}
+uses	146	{name="sg", index=564, line=43, column=30, role=Read, code=Ordinary}
+uses	147	{name="push", index=566, line=43, column=33, role=Field, code=Ordinary}
+uses	148	{name="x", index=572, line=43, column=49, role=Read, code=Ordinary}
+uses	149	{name="sg", index=579, line=43, column=60, role=Read, code=Ordinary}
+uses	150	{name="length", index=581, line=43, column=63, role=Field, code=Ordinary}
+uses	151	{name="ss", index=585, line=44, column=7, role=Bound, code=Ordinary}
+uses	152	{name="someSeen", index=598, line=45, column=7, role=Bound, code=Ordinary}
+uses	153	{name="console", index=603, line=46, column=1, role=Read, code=Ordinary}
+uses	154	{name="log", index=605, line=46, column=9, role=Field, code=Ordinary}
+uses	155	{name="ss", index=607, line=46, column=13, role=Read, code=Ordinary}
+uses	156	{name="some", index=609, line=46, column=16, role=Field, code=Ordinary}
+uses	157	{name="x", index=612, line=46, column=22, role=Bound, code=Ordinary}
+uses	158	{name="someSeen", index=616, line=46, column=30, role=Read, code=Ordinary}
+uses	159	{name="push", index=618, line=46, column=39, role=Field, code=Ordinary}
+uses	160	{name="x", index=620, line=46, column=44, role=Read, code=Ordinary}
+uses	161	{name="ss", index=623, line=46, column=48, role=Read, code=Ordinary}
+uses	162	{name="pop", index=625, line=46, column=51, role=Field, code=Ordinary}
+uses	163	{name="x", index=630, line=46, column=65, role=Read, code=Ordinary}
+uses	164	{name="someSeen", index=637, line=46, column=76, role=Read, code=Ordinary}
+uses	165	{name="vg", index=641, line=47, column=7, role=Bound, code=Ordinary}
+uses	166	{name="console", index=651, line=48, column=1, role=Read, code=Ordinary}
+uses	167	{name="log", index=653, line=48, column=9, role=Field, code=Ordinary}
+uses	168	{name="vg", index=655, line=48, column=13, role=Read, code=Ordinary}
+uses	169	{name="every", index=657, line=48, column=16, role=Field, code=Ordinary}
+uses	170	{name="x", index=660, line=48, column=23, role=Bound, code=Ordinary}
+uses	171	{name="vg", index=664, line=48, column=31, role=Read, code=Ordinary}
+uses	172	{name="push", index=666, line=48, column=34, role=Field, code=Ordinary}
+uses	173	{name="x", index=672, line=48, column=50, role=Read, code=Ordinary}
+uses	174	{name="vg", index=679, line=48, column=61, role=Read, code=Ordinary}
+uses	175	{name="length", index=681, line=48, column=64, role=Field, code=Ordinary}
+uses	176	{name="vs", index=685, line=49, column=7, role=Bound, code=Ordinary}
+uses	177	{name="console", index=697, line=50, column=1, role=Read, code=Ordinary}
+uses	178	{name="log", index=699, line=50, column=9, role=Field, code=Ordinary}
+uses	179	{name="vs", index=701, line=50, column=13, role=Read, code=Ordinary}
+uses	180	{name="every", index=703, line=50, column=16, role=Field, code=Ordinary}
+uses	181	{name="x", index=706, line=50, column=23, role=Bound, code=Ordinary}
+uses	182	{name="vs", index=710, line=50, column=31, role=Read, code=Ordinary}
+uses	183	{name="pop", index=712, line=50, column=34, role=Field, code=Ordinary}
+uses	184	{name="x", index=717, line=50, column=48, role=Read, code=Ordinary}
+uses	185	{name="vs", index=724, line=50, column=59, role=Read, code=Ordinary}
+uses	186	{name="ff", index=728, line=53, column=7, role=Bound, code=Ordinary}
+uses	187	{name="findSeen", index=741, line=54, column=7, role=Bound, code=Ordinary}
+uses	188	{name="console", index=746, line=55, column=1, role=Read, code=Ordinary}
+uses	189	{name="log", index=748, line=55, column=9, role=Field, code=Ordinary}
+uses	190	{name="ff", index=750, line=55, column=13, role=Read, code=Ordinary}
+uses	191	{name="find", index=752, line=55, column=16, role=Field, code=Ordinary}
+uses	192	{name="x", index=755, line=55, column=22, role=Bound, code=Ordinary}
+uses	193	{name="findSeen", index=759, line=55, column=30, role=Read, code=Ordinary}
+uses	194	{name="push", index=761, line=55, column=39, role=Field, code=Ordinary}
+uses	195	{name="x", index=763, line=55, column=44, role=Read, code=Ordinary}
+uses	196	{name="ff", index=766, line=55, column=48, role=Read, code=Ordinary}
+uses	197	{name="pop", index=768, line=55, column=51, role=Field, code=Ordinary}
+uses	198	{name="findSeen", index=778, line=55, column=76, role=Read, code=Ordinary}
+uses	199	{name="fig", index=782, line=56, column=7, role=Bound, code=Ordinary}
+uses	200	{name="console", index=790, line=57, column=1, role=Read, code=Ordinary}
+uses	201	{name="log", index=792, line=57, column=9, role=Field, code=Ordinary}
+uses	202	{name="fig", index=794, line=57, column=13, role=Read, code=Ordinary}
+uses	203	{name="findIndex", index=796, line=57, column=17, role=Field, code=Ordinary}
+uses	204	{name="x", index=799, line=57, column=28, role=Bound, code=Ordinary}
+uses	205	{name="fig", index=803, line=57, column=36, role=Read, code=Ordinary}
+uses	206	{name="push", index=805, line=57, column=40, role=Field, code=Ordinary}
+uses	207	{name="x", index=811, line=57, column=56, role=Read, code=Ordinary}
+uses	208	{name="fig", index=818, line=57, column=69, role=Read, code=Ordinary}
+uses	209	{name="length", index=820, line=57, column=73, role=Field, code=Ordinary}
+constants	19
+constants	0	1
+constants	1	45
+constants	2	82
+constants	3	132
+constants	4	203
+constants	5	260
+constants	6	275
+constants	7	315
+constants	8	361
+constants	9	417
+constants	10	466
+constants	11	541
+constants	12	585
+constants	13	598
+constants	14	641
+constants	15	685
+constants	16	728
+constants	17	741
+constants	18	782
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	18
+bodies	0	{first=24, past=38}
+bodies	1	{first=71, past=78}
+bodies	2	{first=105, past=123}
+bodies	3	{first=159, past=168}
+bodies	4	{first=194, past=199}
+bodies	5	{first=227, past=245}
+bodies	6	{first=289, past=302}
+bodies	7	{first=332, past=348}
+bodies	8	{first=386, past=406}
+bodies	9	{first=446, past=457}
+bodies	10	{first=493, past=504}
+bodies	11	{first=532, past=535}
+bodies	12	{first=564, past=576}
+bodies	13	{first=616, past=634}
+bodies	14	{first=664, past=676}
+bodies	15	{first=710, past=721}
+bodies	16	{first=759, past=775}
+bodies	17	{first=803, past=815}
+loop_bodies	0
+sites	55
+sites	0	{index=13, kind=Called("log")}
+sites	1	{index=17, kind=Called("map")}
+sites	2	{index=26, kind=Called("push")}
+sites	3	{index=57, kind=Called("log")}
+sites	4	{index=61, kind=Called("map")}
+sites	5	{index=94, kind=Called("log")}
+sites	6	{index=98, kind=Called("filter")}
+sites	7	{index=115, kind=Called("push")}
+sites	8	{index=148, kind=Called("log")}
+sites	9	{index=152, kind=Called("filter")}
+sites	10	{index=161, kind=Called("pop")}
+sites	11	{index=176, kind=Called("log")}
+sites	12	{index=188, kind=Called("filter")}
+sites	13	{index=220, kind=Called("forEach")}
+sites	14	{index=240, kind=Called("push")}
+sites	15	{index=250, kind=Called("log")}
+sites	16	{index=282, kind=Called("forEach")}
+sites	17	{index=291, kind=Called("push")}
+sites	18	{index=298, kind=Called("pop")}
+sites	19	{index=307, kind=Called("log")}
+sites	20	{index=325, kind=Called("forEach")}
+sites	21	{index=334, kind=Called("splice")}
+sites	22	{index=343, kind=Called("push")}
+sites	23	{index=353, kind=Called("log")}
+sites	24	{index=373, kind=Called("log")}
+sites	25	{index=377, kind=Called("reduce")}
+sites	26	{index=396, kind=Called("push")}
+sites	27	{index=433, kind=Called("log")}
+sites	28	{index=437, kind=Called("reduce")}
+sites	29	{index=448, kind=Called("pop")}
+sites	30	{index=480, kind=Called("log")}
+sites	31	{index=484, kind=Called("reduce")}
+sites	32	{index=495, kind=Called("pop")}
+sites	33	{index=514, kind=Called("log")}
+sites	34	{index=524, kind=Called("reduce")}
+sites	35	{index=553, kind=Called("log")}
+sites	36	{index=557, kind=Called("some")}
+sites	37	{index=566, kind=Called("push")}
+sites	38	{index=605, kind=Called("log")}
+sites	39	{index=609, kind=Called("some")}
+sites	40	{index=618, kind=Called("push")}
+sites	41	{index=625, kind=Called("pop")}
+sites	42	{index=653, kind=Called("log")}
+sites	43	{index=657, kind=Called("every")}
+sites	44	{index=666, kind=Called("push")}
+sites	45	{index=699, kind=Called("log")}
+sites	46	{index=703, kind=Called("every")}
+sites	47	{index=712, kind=Called("pop")}
+sites	48	{index=748, kind=Called("log")}
+sites	49	{index=752, kind=Called("find")}
+sites	50	{index=761, kind=Called("push")}
+sites	51	{index=768, kind=Called("pop")}
+sites	52	{index=792, kind=Called("log")}
+sites	53	{index=796, kind=Called("findIndex")}
+sites	54	{index=805, kind=Called("push")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	0
+bodies_typed	18
+bodies_typed	0	{first=24, past=38, typed=false}
+bodies_typed	1	{first=71, past=78, typed=false}
+bodies_typed	2	{first=105, past=123, typed=false}
+bodies_typed	3	{first=159, past=168, typed=false}
+bodies_typed	4	{first=194, past=199, typed=false}
+bodies_typed	5	{first=227, past=245, typed=false}
+bodies_typed	6	{first=289, past=302, typed=false}
+bodies_typed	7	{first=332, past=348, typed=false}
+bodies_typed	8	{first=386, past=406, typed=false}
+bodies_typed	9	{first=446, past=457, typed=false}
+bodies_typed	10	{first=493, past=504, typed=false}
+bodies_typed	11	{first=532, past=535, typed=false}
+bodies_typed	12	{first=564, past=576, typed=false}
+bodies_typed	13	{first=616, past=634, typed=false}
+bodies_typed	14	{first=664, past=676, typed=false}
+bodies_typed	15	{first=710, past=721, typed=false}
+bodies_typed	16	{first=759, past=775, typed=false}
+bodies_typed	17	{first=803, past=815, typed=false}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

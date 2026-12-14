@@ -1,0 +1,59 @@
+kava-reader 1
+file	"set-of-array-other-type.kava"
+strip_edits	3
+strip_edits	0	{start=345, end=352, text=""}
+strip_edits	1	{start=353, end=358, text=""}
+strip_edits	2	{start=373, end=383, text=""}
+checked_edits	6
+checked_edits	0	{start=345, end=352, text=""}
+checked_edits	1	{start=353, end=358, text=""}
+checked_edits	2	{start=373, end=383, text=""}
+checked_edits	3	{start=398, end=398, text=" if (!((seen instanceof Set && Array.from(seen).every(($kava_member_1) => $kava_is_i64($kava_member_1))))) $kava_fail(\"kava: type seen: Set<i64> failed (set-of-array-other-type.kava, line 5)\");"}
+checked_edits	4	{start=401, end=407, text="{ const result ="}
+checked_edits	5	{start=418, end=418, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (set-of-array-other-type.kava, line 4)\"); return result; }"}
+body_wraps	0
+uses	10
+uses	0	{name="distinct", index=1, line=4, column=10, role=Bound, code=Ordinary}
+uses	1	{name="xs", index=3, line=4, column=19, role=Bound, code=Ordinary}
+uses	2	{name="seen", index=13, line=5, column=9, role=Bound, code=Ordinary}
+uses	3	{name="Set", index=21, line=5, column=30, role=Read, code=Ordinary}
+uses	4	{name="xs", index=23, line=5, column=34, role=Read, code=Ordinary}
+uses	5	{name="seen", index=27, line=6, column=10, role=Read, code=Ordinary}
+uses	6	{name="size", index=29, line=6, column=15, role=Field, code=Ordinary}
+uses	7	{name="console", index=32, line=8, column=1, role=Read, code=Ordinary}
+uses	8	{name="log", index=34, line=8, column=9, role=Field, code=Ordinary}
+uses	9	{name="distinct", index=36, line=8, column=13, role=Read, code=Ordinary}
+constants	1
+constants	0	13
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=12, past=31}
+loop_bodies	0
+sites	1
+sites	0	{index=34, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="distinct", first=12, past=31}
+bodies_typed	1
+bodies_typed	0	{first=12, past=31, typed=true}
+edge_guards	1
+edge_guards	0	{name="distinct", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i32($kava_item_1)))", what="type xs: i32[]", line=4}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	1
+typed_names	0	{index=13, shape=Members(i64), text="Set<i64>"}
+signatures	1
+signatures	0	{site=0, parameters=[{name="xs", shape=Typed(Items(i32), "i32[]"), rest=false}], result=Typed(i64, "i64")}
+typed_parameters	1
+typed_parameters	0	{index=3, shape=Items(i32)}
+typed_fields	0
+tree_cuts	0
+expects	0

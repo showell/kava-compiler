@@ -1,0 +1,168 @@
+kava-reader 1
+file	"sinking-trap.kava"
+strip_edits	14
+strip_edits	0	{start=497, end=508, text=""}
+strip_edits	1	{start=515, end=520, text=""}
+strip_edits	2	{start=526, end=531, text=""}
+strip_edits	3	{start=532, end=537, text=""}
+strip_edits	4	{start=551, end=556, text=""}
+strip_edits	5	{start=580, end=585, text=""}
+strip_edits	6	{start=614, end=619, text=""}
+strip_edits	7	{start=683, end=688, text=""}
+strip_edits	8	{start=727, end=732, text=""}
+strip_edits	9	{start=766, end=771, text=""}
+strip_edits	10	{start=828, end=833, text=""}
+strip_edits	11	{start=919, end=924, text=""}
+strip_edits	12	{start=984, end=989, text=""}
+strip_edits	13	{start=1197, end=1202, text=""}
+checked_edits	24
+checked_edits	0	{start=497, end=508, text=""}
+checked_edits	1	{start=515, end=520, text=""}
+checked_edits	2	{start=526, end=531, text=""}
+checked_edits	3	{start=532, end=537, text=""}
+checked_edits	4	{start=551, end=556, text=""}
+checked_edits	5	{start=561, end=561, text=" if (!($kava_is_i64(count))) $kava_fail(\"kava: type count: i64 failed (sinking-trap.kava, line 9)\");"}
+checked_edits	6	{start=580, end=585, text=""}
+checked_edits	7	{start=601, end=601, text=" if (!($kava_is_i64(cell_count))) $kava_fail(\"kava: type cell_count: i64 failed (sinking-trap.kava, line 10)\");"}
+checked_edits	8	{start=614, end=619, text=""}
+checked_edits	9	{start=683, end=688, text=""}
+checked_edits	10	{start=710, end=710, text=" if (!($kava_is_i64(row))) $kava_fail(\"kava: type row: i64 failed (sinking-trap.kava, line 13)\");"}
+checked_edits	11	{start=727, end=732, text=""}
+checked_edits	12	{start=745, end=745, text=" if (!($kava_is_i64(left))) $kava_fail(\"kava: type left: i64 failed (sinking-trap.kava, line 14)\");"}
+checked_edits	13	{start=766, end=771, text=""}
+checked_edits	14	{start=828, end=833, text=""}
+checked_edits	15	{start=849, end=849, text=" if (!($kava_is_i64(side))) $kava_fail(\"kava: type side: i64 failed (sinking-trap.kava, line 16)\");"}
+checked_edits	16	{start=919, end=924, text=""}
+checked_edits	17	{start=955, end=955, text=" if (!($kava_is_i64(bottom_left))) $kava_fail(\"kava: type bottom_left: i64 failed (sinking-trap.kava, line 18)\");"}
+checked_edits	18	{start=984, end=989, text=""}
+checked_edits	19	{start=1011, end=1011, text=" if (!($kava_is_i64(bottom_right))) $kava_fail(\"kava: type bottom_right: i64 failed (sinking-trap.kava, line 19)\");"}
+checked_edits	20	{start=1170, end=1176, text="{ const result ="}
+checked_edits	21	{start=1183, end=1183, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (sinking-trap.kava, line 8)\"); return result; }"}
+checked_edits	22	{start=1197, end=1202, text=""}
+checked_edits	23	{start=1222, end=1222, text=" if (!($kava_is_i64(step))) $kava_fail(\"kava: type step: i64 failed (sinking-trap.kava, line 28)\");"}
+body_wraps	0
+uses	66
+uses	0	{name="count_squares", index=1, line=8, column=10, role=Bound, code=Ordinary}
+uses	1	{name="cells", index=3, line=8, column=24, role=Bound, code=Ordinary}
+uses	2	{name="width", index=9, line=8, column=42, role=Bound, code=Ordinary}
+uses	3	{name="step", index=13, line=8, column=54, role=Bound, code=Ordinary}
+uses	4	{name="count", index=21, line=9, column=7, role=Bound, code=Ordinary}
+uses	5	{name="cell_count", index=28, line=10, column=9, role=Bound, code=Ordinary}
+uses	6	{name="cells", index=32, line=10, column=27, role=Read, code=Ordinary}
+uses	7	{name="length", index=34, line=10, column=33, role=Field, code=Ordinary}
+uses	8	{name="i", index=39, line=11, column=12, role=Bound, code=Ordinary}
+uses	9	{name="i", index=45, line=11, column=24, role=Read, code=Ordinary}
+uses	10	{name="cell_count", index=47, line=11, column=28, role=Read, code=Ordinary}
+uses	11	{name="i", index=49, line=11, column=40, role=Updated, code=Ordinary}
+uses	12	{name="cells", index=55, line=12, column=9, role=Read, code=Ordinary}
+uses	13	{name="i", index=57, line=12, column=15, role=Read, code=Ordinary}
+uses	14	{name="row", index=62, line=13, column=13, role=Bound, code=Ordinary}
+uses	15	{name="divTrunc", index=66, line=13, column=24, role=Read, code=Ordinary}
+uses	16	{name="i", index=68, line=13, column=33, role=Read, code=Ordinary}
+uses	17	{name="width", index=70, line=13, column=36, role=Read, code=Ordinary}
+uses	18	{name="left", index=74, line=14, column=13, role=Bound, code=Ordinary}
+uses	19	{name="i", index=78, line=14, column=25, role=Read, code=Ordinary}
+uses	20	{name="width", index=80, line=14, column=29, role=Read, code=Ordinary}
+uses	21	{name="right", index=85, line=15, column=16, role=Bound, code=Ordinary}
+uses	22	{name="left", index=89, line=15, column=29, role=Read, code=Ordinary}
+uses	23	{name="right", index=93, line=15, column=39, role=Read, code=Ordinary}
+uses	24	{name="width", index=95, line=15, column=47, role=Read, code=Ordinary}
+uses	25	{name="right", index=97, line=15, column=54, role=Updated, code=Ordinary}
+uses	26	{name="side", index=102, line=16, column=15, role=Bound, code=Ordinary}
+uses	27	{name="right", index=106, line=16, column=27, role=Read, code=Ordinary}
+uses	28	{name="left", index=108, line=16, column=35, role=Read, code=Ordinary}
+uses	29	{name="cells", index=112, line=17, column=13, role=Read, code=Ordinary}
+uses	30	{name="row", index=114, line=17, column=19, role=Read, code=Ordinary}
+uses	31	{name="width", index=116, line=17, column=25, role=Read, code=Ordinary}
+uses	32	{name="right", index=118, line=17, column=33, role=Read, code=Ordinary}
+uses	33	{name="bottom_left", index=123, line=18, column=17, role=Bound, code=Ordinary}
+uses	34	{name="row", index=128, line=18, column=37, role=Read, code=Ordinary}
+uses	35	{name="side", index=130, line=18, column=43, role=Read, code=Ordinary}
+uses	36	{name="width", index=133, line=18, column=51, role=Read, code=Ordinary}
+uses	37	{name="left", index=135, line=18, column=59, role=Read, code=Ordinary}
+uses	38	{name="bottom_right", index=138, line=19, column=17, role=Bound, code=Ordinary}
+uses	39	{name="bottom_left", index=142, line=19, column=37, role=Read, code=Ordinary}
+uses	40	{name="side", index=144, line=19, column=51, role=Read, code=Ordinary}
+uses	41	{name="bottom_right", index=148, line=20, column=15, role=Read, code=Ordinary}
+uses	42	{name="cells", index=150, line=20, column=30, role=Read, code=Ordinary}
+uses	43	{name="length", index=152, line=20, column=36, role=Field, code=Ordinary}
+uses	44	{name="cells", index=154, line=20, column=46, role=Read, code=Ordinary}
+uses	45	{name="bottom_left", index=156, line=20, column=52, role=Read, code=Ordinary}
+uses	46	{name="cells", index=159, line=20, column=68, role=Read, code=Ordinary}
+uses	47	{name="bottom_right", index=161, line=20, column=74, role=Read, code=Ordinary}
+uses	48	{name="count", index=164, line=20, column=89, role=Updated, code=Ordinary}
+uses	49	{name="count", index=170, line=21, column=18, role=Assigned, code=Ordinary}
+uses	50	{name="count", index=172, line=21, column=26, role=Read, code=Ordinary}
+uses	51	{name="step", index=174, line=21, column=34, role=Read, code=Ordinary}
+uses	52	{name="count", index=181, line=25, column=10, role=Read, code=Ordinary}
+uses	53	{name="step", index=185, line=28, column=7, role=Bound, code=Ordinary}
+uses	54	{name="console", index=191, line=29, column=1, role=Read, code=Ordinary}
+uses	55	{name="log", index=193, line=29, column=9, role=Field, code=Ordinary}
+uses	56	{name="count_squares", index=195, line=29, column=13, role=Read, code=Ordinary}
+uses	57	{name="step", index=219, line=29, column=86, role=Read, code=Ordinary}
+uses	58	{name="console", index=223, line=30, column=1, role=Read, code=Ordinary}
+uses	59	{name="log", index=225, line=30, column=9, role=Field, code=Ordinary}
+uses	60	{name="count_squares", index=227, line=30, column=13, role=Read, code=Ordinary}
+uses	61	{name="step", index=245, line=30, column=68, role=Read, code=Ordinary}
+uses	62	{name="console", index=249, line=31, column=1, role=Read, code=Ordinary}
+uses	63	{name="log", index=251, line=31, column=9, role=Field, code=Ordinary}
+uses	64	{name="count_squares", index=253, line=31, column=13, role=Read, code=Ordinary}
+uses	65	{name="step", index=283, line=31, column=116, role=Read, code=Ordinary}
+constants	7
+constants	0	28
+constants	1	62
+constants	2	74
+constants	3	102
+constants	4	123
+constants	5	138
+constants	6	185
+ghost_names	0
+ghost_fields	0
+loops	2
+loops	0	{first=82, past=178}
+loops	1	{first=36, past=180}
+bodies	1
+bodies	0	{first=20, past=183}
+loop_bodies	2
+loop_bodies	0	{line=15, first=100, past=178}
+loop_bodies	1	{line=11, first=52, past=180}
+sites	4
+sites	0	{index=172, kind=GrownBy("count")}
+sites	1	{index=193, kind=Called("log")}
+sites	2	{index=225, kind=Called("log")}
+sites	3	{index=251, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="count_squares", first=20, past=183}
+bodies_typed	1
+bodies_typed	0	{first=20, past=183, typed=true}
+edge_guards	1
+edge_guards	0	{name="count_squares", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"boolean\"))", what="type cells: boolean[]", line=8}, {position=1, test="$kava_is_i64($kava_a[1])", what="type width: i64", line=8}, {position=2, test="$kava_is_i64($kava_a[2])", what="type step: i64", line=8}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	10
+typed_names	0	{index=21, shape=i64, text="i64"}
+typed_names	1	{index=28, shape=i64, text="i64"}
+typed_names	2	{index=39, shape=i64, text="i64"}
+typed_names	3	{index=62, shape=i64, text="i64"}
+typed_names	4	{index=74, shape=i64, text="i64"}
+typed_names	5	{index=85, shape=i64, text="i64"}
+typed_names	6	{index=102, shape=i64, text="i64"}
+typed_names	7	{index=123, shape=i64, text="i64"}
+typed_names	8	{index=138, shape=i64, text="i64"}
+typed_names	9	{index=185, shape=i64, text="i64"}
+signatures	1
+signatures	0	{site=0, parameters=[{name="cells", shape=Typed(Items(boolean), "boolean[]"), rest=false}, {name="width", shape=Typed(i64, "i64"), rest=false}, {name="step", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
+typed_parameters	3
+typed_parameters	0	{index=3, shape=Items(boolean)}
+typed_parameters	1	{index=9, shape=i64}
+typed_parameters	2	{index=13, shape=i64}
+typed_fields	0
+tree_cuts	0
+expects	0

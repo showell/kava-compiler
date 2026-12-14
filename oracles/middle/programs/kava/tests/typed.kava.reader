@@ -1,0 +1,159 @@
+kava-reader 1
+file	"typed.kava"
+strip_edits	16
+strip_edits	0	{start=413, end=418, text=""}
+strip_edits	1	{start=419, end=424, text=""}
+strip_edits	2	{start=438, end=443, text=""}
+strip_edits	3	{start=461, end=466, text=""}
+strip_edits	4	{start=531, end=536, text=""}
+strip_edits	5	{start=537, end=542, text=""}
+strip_edits	6	{start=592, end=600, text=""}
+strip_edits	7	{start=607, end=612, text=""}
+strip_edits	8	{start=613, end=621, text=""}
+strip_edits	9	{start=680, end=688, text=""}
+strip_edits	10	{start=695, end=700, text=""}
+strip_edits	11	{start=701, end=709, text=""}
+strip_edits	12	{start=754, end=759, text=""}
+strip_edits	13	{start=785, end=790, text=""}
+strip_edits	14	{start=822, end=830, text=""}
+strip_edits	15	{start=850, end=859, text=""}
+checked_edits	29
+checked_edits	0	{start=413, end=418, text=""}
+checked_edits	1	{start=419, end=424, text=""}
+checked_edits	2	{start=438, end=443, text=""}
+checked_edits	3	{start=448, end=448, text=" if (!($kava_is_i32(total))) $kava_fail(\"kava: type total: i32 failed (typed.kava, line 7)\");"}
+checked_edits	4	{start=461, end=466, text=""}
+checked_edits	5	{start=499, end=505, text="{ const result ="}
+checked_edits	6	{start=512, end=512, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (typed.kava, line 6)\"); return result; }"}
+checked_edits	7	{start=531, end=536, text=""}
+checked_edits	8	{start=537, end=542, text=""}
+checked_edits	9	{start=547, end=553, text="{ const result ="}
+checked_edits	10	{start=569, end=569, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (typed.kava, line 12)\"); return result; }"}
+checked_edits	11	{start=592, end=600, text=""}
+checked_edits	12	{start=607, end=612, text=""}
+checked_edits	13	{start=613, end=621, text=""}
+checked_edits	14	{start=626, end=632, text="{ const result ="}
+checked_edits	15	{start=657, end=657, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (typed.kava, line 16)\"); return result; }"}
+checked_edits	16	{start=680, end=688, text=""}
+checked_edits	17	{start=695, end=700, text=""}
+checked_edits	18	{start=701, end=709, text=""}
+checked_edits	19	{start=714, end=720, text="{ const result ="}
+checked_edits	20	{start=741, end=741, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (typed.kava, line 20)\"); return result; }"}
+checked_edits	21	{start=754, end=759, text=""}
+checked_edits	22	{start=773, end=773, text=" if (!($kava_is_i32(big))) $kava_fail(\"kava: type big: i32 failed (typed.kava, line 24)\");"}
+checked_edits	23	{start=785, end=790, text=""}
+checked_edits	24	{start=811, end=811, text=" if (!($kava_is_i64(small))) $kava_fail(\"kava: type small: i64 failed (typed.kava, line 25)\");"}
+checked_edits	25	{start=822, end=830, text=""}
+checked_edits	26	{start=840, end=840, text=" if (!(typeof word === \"string\")) $kava_fail(\"kava: type word: string failed (typed.kava, line 26)\");"}
+checked_edits	27	{start=850, end=859, text=""}
+checked_edits	28	{start=877, end=877, text=" if (!(typeof yes === \"boolean\")) $kava_fail(\"kava: type yes: boolean failed (typed.kava, line 27)\");"}
+body_wraps	0
+uses	42
+uses	0	{name="sumTo", index=1, line=6, column=10, role=Bound, code=Ordinary}
+uses	1	{name="n", index=3, line=6, column=16, role=Bound, code=Ordinary}
+uses	2	{name="total", index=11, line=7, column=7, role=Bound, code=Ordinary}
+uses	3	{name="i", index=20, line=8, column=12, role=Bound, code=Ordinary}
+uses	4	{name="i", index=26, line=8, column=24, role=Read, code=Ordinary}
+uses	5	{name="n", index=28, line=8, column=29, role=Read, code=Ordinary}
+uses	6	{name="i", index=30, line=8, column=32, role=Updated, code=Ordinary}
+uses	7	{name="total", index=33, line=8, column=37, role=Updated, code=Ordinary}
+uses	8	{name="i", index=35, line=8, column=46, role=Read, code=Ordinary}
+uses	9	{name="total", index=38, line=9, column=10, role=Read, code=Ordinary}
+uses	10	{name="half", index=42, line=12, column=10, role=Bound, code=Ordinary}
+uses	11	{name="n", index=44, line=12, column=15, role=Bound, code=Ordinary}
+uses	12	{name="divTrunc", index=52, line=13, column=10, role=Read, code=Ordinary}
+uses	13	{name="n", index=54, line=13, column=19, role=Read, code=Ordinary}
+uses	14	{name="mean", index=61, line=16, column=10, role=Bound, code=Ordinary}
+uses	15	{name="total", index=63, line=16, column=15, role=Bound, code=Ordinary}
+uses	16	{name="count", index=67, line=16, column=30, role=Bound, code=Ordinary}
+uses	17	{name="total", index=75, line=17, column=10, role=Read, code=Ordinary}
+uses	18	{name="toNumber", index=77, line=17, column=18, role=Read, code=Ordinary}
+uses	19	{name="count", index=79, line=17, column=27, role=Read, code=Ordinary}
+uses	20	{name="label", index=84, line=20, column=10, role=Bound, code=Ordinary}
+uses	21	{name="word", index=86, line=20, column=16, role=Bound, code=Ordinary}
+uses	22	{name="times", index=90, line=20, column=30, role=Bound, code=Ordinary}
+uses	23	{name="word", index=98, line=21, column=10, role=Read, code=Ordinary}
+uses	24	{name="times", index=102, line=21, column=24, role=Read, code=Ordinary}
+uses	25	{name="big", index=106, line=24, column=7, role=Bound, code=Ordinary}
+uses	26	{name="small", index=113, line=25, column=7, role=Bound, code=Ordinary}
+uses	27	{name="word", index=121, line=26, column=7, role=Bound, code=Ordinary}
+uses	28	{name="yes", index=128, line=27, column=7, role=Bound, code=Ordinary}
+uses	29	{name="sumTo", index=132, line=27, column=22, role=Read, code=Ordinary}
+uses	30	{name="console", index=139, line=28, column=1, role=Read, code=Ordinary}
+uses	31	{name="log", index=141, line=28, column=9, role=Field, code=Ordinary}
+uses	32	{name="sumTo", index=143, line=28, column=13, role=Read, code=Ordinary}
+uses	33	{name="half", index=148, line=28, column=24, role=Read, code=Ordinary}
+uses	34	{name="half", index=153, line=28, column=33, role=Read, code=Ordinary}
+uses	35	{name="mean", index=159, line=28, column=43, role=Read, code=Ordinary}
+uses	36	{name="label", index=166, line=28, column=56, role=Read, code=Ordinary}
+uses	37	{name="word", index=168, line=28, column=62, role=Read, code=Ordinary}
+uses	38	{name="yes", index=173, line=28, column=72, role=Read, code=Ordinary}
+uses	39	{name="console", index=176, line=29, column=1, role=Read, code=Ordinary}
+uses	40	{name="log", index=178, line=29, column=9, role=Field, code=Ordinary}
+uses	41	{name="sumTo", index=180, line=29, column=13, role=Read, code=Ordinary}
+constants	4
+constants	0	106
+constants	1	113
+constants	2	121
+constants	3	128
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=17, past=37}
+bodies	4
+bodies	0	{first=10, past=40}
+bodies	1	{first=51, past=59}
+bodies	2	{first=74, past=82}
+bodies	3	{first=97, past=104}
+loop_bodies	1
+loop_bodies	0	{line=8, first=33, past=37}
+sites	3
+sites	0	{index=33, kind=Grown("total")}
+sites	1	{index=141, kind=Called("log")}
+sites	2	{index=178, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	4
+functions	0	{name="sumTo", first=10, past=40}
+functions	1	{name="half", first=51, past=59}
+functions	2	{name="mean", first=74, past=82}
+functions	3	{name="label", first=97, past=104}
+bodies_typed	4
+bodies_typed	0	{first=10, past=40, typed=true}
+bodies_typed	1	{first=51, past=59, typed=true}
+bodies_typed	2	{first=74, past=82, typed=true}
+bodies_typed	3	{first=97, past=104, typed=true}
+edge_guards	4
+edge_guards	0	{name="sumTo", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=6}]}
+edge_guards	1	{name="half", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=12}]}
+edge_guards	2	{name="mean", guards=[{position=0, test="typeof $kava_a[0] === \"number\"", what="type total: number", line=16}, {position=1, test="$kava_is_i64($kava_a[1])", what="type count: i64", line=16}]}
+edge_guards	3	{name="label", guards=[{position=0, test="typeof $kava_a[0] === \"string\"", what="type word: string", line=20}, {position=1, test="$kava_is_i32($kava_a[1])", what="type times: i32", line=20}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	6
+typed_names	0	{index=11, shape=i32, text="i32"}
+typed_names	1	{index=20, shape=i32, text="i32"}
+typed_names	2	{index=106, shape=i32, text="i32"}
+typed_names	3	{index=113, shape=i64, text="i64"}
+typed_names	4	{index=121, shape=string, text="string"}
+typed_names	5	{index=128, shape=boolean, text="boolean"}
+signatures	4
+signatures	0	{site=0, parameters=[{name="n", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
+signatures	1	{site=41, parameters=[{name="n", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
+signatures	2	{site=60, parameters=[{name="total", shape=Typed(number, "number"), rest=false}, {name="count", shape=Typed(i64, "i64"), rest=false}], result=Typed(number, "number")}
+signatures	3	{site=83, parameters=[{name="word", shape=Typed(string, "string"), rest=false}, {name="times", shape=Typed(i32, "i32"), rest=false}], result=Typed(string, "string")}
+typed_parameters	6
+typed_parameters	0	{index=3, shape=i32}
+typed_parameters	1	{index=44, shape=i64}
+typed_parameters	2	{index=63, shape=number}
+typed_parameters	3	{index=67, shape=i64}
+typed_parameters	4	{index=86, shape=string}
+typed_parameters	5	{index=90, shape=i32}
+typed_fields	0
+tree_cuts	0
+expects	0

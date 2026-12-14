@@ -1,0 +1,58 @@
+kava-reader 1
+file	"contract-ensures-unproved.kava"
+strip_edits	3
+strip_edits	0	{start=208, end=213, text=""}
+strip_edits	1	{start=214, end=219, text=""}
+strip_edits	2	{start=219, end=238, text=""}
+checked_edits	7
+checked_edits	0	{start=208, end=213, text=""}
+checked_edits	1	{start=214, end=219, text=""}
+checked_edits	2	{start=219, end=238, text=""}
+checked_edits	3	{start=254, end=260, text="{ const result ="}
+checked_edits	4	{start=264, end=264, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-ensures-unproved.kava, line 2)\"); return result; }"}
+checked_edits	5	{start=267, end=273, text="{ const result ="}
+checked_edits	6	{start=276, end=276, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-ensures-unproved.kava, line 2)\"); return result; }"}
+body_wraps	0
+uses	9
+uses	0	{name="positive", index=1, line=2, column=10, role=Bound, code=Ordinary}
+uses	1	{name="x", index=3, line=2, column=19, role=Bound, code=Ordinary}
+uses	2	{name="result", index=10, line=2, column=40, role=Read, code=Clausal}
+uses	3	{name="x", index=16, line=3, column=7, role=Read, code=Ordinary}
+uses	4	{name="x", index=22, line=3, column=22, role=Read, code=Ordinary}
+uses	5	{name="x", index=25, line=4, column=10, role=Read, code=Ordinary}
+uses	6	{name="console", index=28, line=6, column=1, role=Read, code=Ordinary}
+uses	7	{name="log", index=30, line=6, column=9, role=Field, code=Ordinary}
+uses	8	{name="positive", index=32, line=6, column=13, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=14, past=27}
+loop_bodies	0
+sites	1
+sites	0	{index=30, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="positive", first=14, past=27}
+bodies_typed	1
+bodies_typed	0	{first=14, past=27, typed=true}
+edge_guards	1
+edge_guards	0	{name="positive", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type x: i32", line=2}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	1
+contracted_functions	0	{site=0, name="positive", parameters=[{name="x", shape=Typed(i32, "i32")}], clauses=[{word=Ensures, text="result > 0", at=9}]}
+typed_names	0
+signatures	1
+signatures	0	{site=0, parameters=[{name="x", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
+typed_parameters	1
+typed_parameters	0	{index=3, shape=i32}
+typed_fields	0
+tree_cuts	0
+expects	0

@@ -1,0 +1,99 @@
+kava-reader 1
+file	"contract-length-holder.kava"
+strip_edits	9
+strip_edits	0	{start=263, end=290, text=""}
+strip_edits	1	{start=310, end=315, text=""}
+strip_edits	2	{start=316, end=321, text=""}
+strip_edits	3	{start=321, end=337, text=""}
+strip_edits	4	{start=369, end=377, text=""}
+strip_edits	5	{start=378, end=384, text=""}
+strip_edits	6	{start=418, end=425, text=""}
+strip_edits	7	{start=426, end=432, text=""}
+strip_edits	8	{start=449, end=457, text=""}
+checked_edits	12
+checked_edits	0	{start=263, end=290, text=""}
+checked_edits	1	{start=310, end=315, text=""}
+checked_edits	2	{start=316, end=321, text=""}
+checked_edits	3	{start=321, end=337, text=""}
+checked_edits	4	{start=342, end=348, text="{ const result ="}
+checked_edits	5	{start=351, end=351, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-length-holder.kava, line 3)\"); return result; }"}
+checked_edits	6	{start=369, end=377, text=""}
+checked_edits	7	{start=378, end=384, text=""}
+checked_edits	8	{start=418, end=425, text=""}
+checked_edits	9	{start=426, end=432, text=""}
+checked_edits	10	{start=449, end=457, text=""}
+checked_edits	11	{start=470, end=470, text=" if (!(($kava_is_record(holder, [\"a\"]) && (Array.isArray(holder.a) && holder.a.every(($kava_item_1) => $kava_is_i32($kava_item_1)))))) $kava_fail(\"kava: type holder: Holder failed (contract-length-holder.kava, line 10)\");"}
+body_wraps	0
+uses	24
+uses	0	{name="positive", index=12, line=3, column=10, role=Bound, code=Ordinary}
+uses	1	{name="n", index=14, line=3, column=19, role=Bound, code=Ordinary}
+uses	2	{name="n", index=21, line=3, column=41, role=Read, code=Clausal}
+uses	3	{name="n", index=26, line=4, column=10, role=Read, code=Ordinary}
+uses	4	{name="drop", index=30, line=6, column=10, role=Bound, code=Ordinary}
+uses	5	{name="h", index=32, line=6, column=15, role=Bound, code=Ordinary}
+uses	6	{name="h", index=39, line=7, column=3, role=Read, code=Ordinary}
+uses	7	{name="a", index=41, line=7, column=5, role=Field, code=Ordinary}
+uses	8	{name="pop", index=43, line=7, column=7, role=Field, code=Ordinary}
+uses	9	{name="main", index=49, line=9, column=10, role=Bound, code=Ordinary}
+uses	10	{name="xs", index=51, line=9, column=15, role=Bound, code=Ordinary}
+uses	11	{name="holder", index=61, line=10, column=9, role=Bound, code=Ordinary}
+uses	12	{name="xs", index=68, line=10, column=31, role=Read, code=Ordinary}
+uses	13	{name="xs", index=73, line=11, column=7, role=Read, code=Ordinary}
+uses	14	{name="length", index=75, line=11, column=10, role=Field, code=Ordinary}
+uses	15	{name="drop", index=80, line=12, column=5, role=Read, code=Ordinary}
+uses	16	{name="holder", index=82, line=12, column=10, role=Read, code=Ordinary}
+uses	17	{name="console", index=85, line=13, column=5, role=Read, code=Ordinary}
+uses	18	{name="log", index=87, line=13, column=13, role=Field, code=Ordinary}
+uses	19	{name="positive", index=89, line=13, column=17, role=Read, code=Ordinary}
+uses	20	{name="toI32", index=91, line=13, column=26, role=Read, code=Ordinary}
+uses	21	{name="xs", index=93, line=13, column=32, role=Read, code=Ordinary}
+uses	22	{name="length", index=95, line=13, column=35, role=Field, code=Ordinary}
+uses	23	{name="main", index=102, line=16, column=1, role=Read, code=Ordinary}
+constants	1
+constants	0	61
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	3
+bodies	0	{first=25, past=28}
+bodies	1	{first=39, past=47}
+bodies	2	{first=60, past=101}
+loop_bodies	0
+sites	2
+sites	0	{index=43, kind=Called("pop")}
+sites	1	{index=87, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	3
+functions	0	{name="positive", first=25, past=28}
+functions	1	{name="drop", first=39, past=47}
+functions	2	{name="main", first=60, past=101}
+bodies_typed	3
+bodies_typed	0	{first=25, past=28, typed=true}
+bodies_typed	1	{first=39, past=47, typed=true}
+bodies_typed	2	{first=60, past=101, typed=true}
+edge_guards	3
+edge_guards	0	{name="positive", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=3}]}
+edge_guards	1	{name="drop", guards=[{position=0, test="($kava_is_record($kava_a[0], [\"a\"]) && (Array.isArray($kava_a[0].a) && $kava_a[0].a.every(($kava_item_1) => $kava_is_i32($kava_item_1))))", what="type h: Holder", line=6}]}
+edge_guards	2	{name="main", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i32($kava_item_1)))", what="type xs: i32[]", line=9}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	1
+contracted_functions	0	{site=11, name="positive", parameters=[{name="n", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="n >= 1", at=20}]}
+typed_names	1
+typed_names	0	{index=61, shape=Record([("a", Items(i32))]), text="Holder"}
+signatures	3
+signatures	0	{site=11, parameters=[{name="n", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
+signatures	1	{site=29, parameters=[{name="h", shape=Typed(Record([("a", Items(i32))]), "Holder"), rest=false}], result=Void}
+signatures	2	{site=48, parameters=[{name="xs", shape=Typed(Items(i32), "i32[]"), rest=false}], result=Void}
+typed_parameters	3
+typed_parameters	0	{index=14, shape=i32}
+typed_parameters	1	{index=32, shape=Record([("a", Items(i32))])}
+typed_parameters	2	{index=51, shape=Items(i32)}
+typed_fields	0
+tree_cuts	0
+expects	0

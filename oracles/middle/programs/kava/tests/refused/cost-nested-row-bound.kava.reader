@@ -1,0 +1,92 @@
+kava-reader 1
+file	"cost-nested-row-bound.kava"
+strip_edits	6
+strip_edits	0	{start=290, end=299, text=""}
+strip_edits	1	{start=300, end=305, text=""}
+strip_edits	2	{start=305, end=333, text=""}
+strip_edits	3	{start=343, end=348, text=""}
+strip_edits	4	{start=396, end=401, text=""}
+strip_edits	5	{start=459, end=528, text=""}
+checked_edits	10
+checked_edits	0	{start=290, end=299, text=""}
+checked_edits	1	{start=300, end=305, text=""}
+checked_edits	2	{start=306, end=306, text="/* "}
+checked_edits	3	{start=333, end=333, text=" */"}
+checked_edits	4	{start=343, end=348, text=""}
+checked_edits	5	{start=353, end=353, text=" if (!($kava_is_i64(t))) $kava_fail(\"kava: type t: i64 failed (cost-nested-row-bound.kava, line 3)\");"}
+checked_edits	6	{start=396, end=401, text=""}
+checked_edits	7	{start=447, end=453, text="{ const result ="}
+checked_edits	8	{start=456, end=456, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-nested-row-bound.kava, line 2)\"); return result; }"}
+checked_edits	9	{start=459, end=469, text="function $kava_size_cells"}
+body_wraps	0
+uses	23
+uses	0	{name="cells", index=1, line=2, column=10, role=Bound, code=Ordinary}
+uses	1	{name="grid", index=3, line=2, column=16, role=Bound, code=Ordinary}
+uses	2	{name="grid", index=16, line=2, column=51, role=Read, code=Clausal}
+uses	3	{name="length", index=18, line=2, column=56, role=Field, code=Clausal}
+uses	4	{name="t", index=22, line=3, column=7, role=Bound, code=Ordinary}
+uses	5	{name="row", index=31, line=4, column=14, role=Bound, code=Ordinary}
+uses	6	{name="grid", index=33, line=4, column=21, role=Read, code=Ordinary}
+uses	7	{name="j", index=39, line=5, column=14, role=Bound, code=Ordinary}
+uses	8	{name="j", index=45, line=5, column=26, role=Read, code=Ordinary}
+uses	9	{name="row", index=47, line=5, column=30, role=Read, code=Ordinary}
+uses	10	{name="length", index=49, line=5, column=34, role=Field, code=Ordinary}
+uses	11	{name="j", index=51, line=5, column=42, role=Updated, code=Ordinary}
+uses	12	{name="t", index=54, line=5, column=47, role=Updated, code=Ordinary}
+uses	13	{name="row", index=56, line=5, column=52, role=Read, code=Ordinary}
+uses	14	{name="j", index=58, line=5, column=56, role=Read, code=Ordinary}
+uses	15	{name="t", index=63, line=7, column=10, role=Read, code=Ordinary}
+uses	16	{name="n", index=69, line=9, column=12, role=Bound, code=Ordinary}
+uses	17	{name="Array", index=74, line=10, column=11, role=Read, code=Ordinary}
+uses	18	{name="from", index=76, line=10, column=17, role=Field, code=Ordinary}
+uses	19	{name="n", index=81, line=10, column=32, role=Read, code=Ordinary}
+uses	20	{name="console", index=96, line=12, column=1, role=Read, code=Ordinary}
+uses	21	{name="log", index=98, line=12, column=9, role=Field, code=Ordinary}
+uses	22	{name="cells", index=100, line=12, column=13, role=Read, code=Ordinary}
+constants	1
+constants	0	31
+ghost_names	0
+ghost_fields	0
+loops	2
+loops	0	{first=36, past=61}
+loops	1	{first=28, past=62}
+bodies	3
+bodies	0	{first=21, past=65}
+bodies	1	{first=87, past=92}
+bodies	2	{first=72, past=95}
+loop_bodies	2
+loop_bodies	0	{line=5, first=54, past=61}
+loop_bodies	1	{line=4, first=35, past=62}
+sites	3
+sites	0	{index=54, kind=Grown("t")}
+sites	1	{index=76, kind=Called("from")}
+sites	2	{index=98, kind=Called("log")}
+cost_claims	1
+cost_claims	0	{name="cells", claim={over=Over({class=Quadratic, size={text="grid.length", terms=[Plain({root="grid", measure=Length})]}}), token=13, line=2, column=36}, body=Framed({open=335, close=457}), kind=Function, parameters=[{name=Named("grid"), shape=Typed(Items(Items(i64)), "i64[][]"), hold=Shared, rest=false, line=2, index=3}], result_said=true, bound_to=""}
+loop_claims	0
+sizes	1
+sizes	0	"cells"
+functions	1
+functions	0	{name="cells", first=21, past=65}
+bodies_typed	3
+bodies_typed	0	{first=21, past=65, typed=true}
+bodies_typed	1	{first=87, past=92, typed=false}
+bodies_typed	2	{first=72, past=95, typed=false}
+edge_guards	1
+edge_guards	0	{name="cells", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => (Array.isArray($kava_item_1) && $kava_item_1.every(($kava_item_2) => $kava_is_i64($kava_item_2)))))", what="type grid: i64[][]", line=2}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	2
+typed_names	0	{index=22, shape=i64, text="i64"}
+typed_names	1	{index=39, shape=i64, text="i64"}
+signatures	1
+signatures	0	{site=0, parameters=[{name="grid", shape=Typed(Items(Items(i64)), "i64[][]"), rest=false}], result=Typed(i64, "i64")}
+typed_parameters	1
+typed_parameters	0	{index=3, shape=Items(Items(i64))}
+typed_fields	0
+tree_cuts	0
+expects	0

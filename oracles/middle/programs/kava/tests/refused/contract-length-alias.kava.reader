@@ -1,0 +1,82 @@
+kava-reader 1
+file	"contract-length-alias.kava"
+strip_edits	6
+strip_edits	0	{start=281, end=286, text=""}
+strip_edits	1	{start=287, end=292, text=""}
+strip_edits	2	{start=292, end=308, text=""}
+strip_edits	3	{start=341, end=348, text=""}
+strip_edits	4	{start=349, end=355, text=""}
+strip_edits	5	{start=368, end=375, text=""}
+checked_edits	9
+checked_edits	0	{start=281, end=286, text=""}
+checked_edits	1	{start=287, end=292, text=""}
+checked_edits	2	{start=292, end=308, text=""}
+checked_edits	3	{start=313, end=319, text="{ const result ="}
+checked_edits	4	{start=322, end=322, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-length-alias.kava, line 2)\"); return result; }"}
+checked_edits	5	{start=341, end=348, text=""}
+checked_edits	6	{start=349, end=355, text=""}
+checked_edits	7	{start=368, end=375, text=""}
+checked_edits	8	{start=381, end=381, text=" if (!((Array.isArray(ys) && ys.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type ys: i32[] failed (contract-length-alias.kava, line 6)\");"}
+body_wraps	0
+uses	19
+uses	0	{name="positive", index=1, line=2, column=10, role=Bound, code=Ordinary}
+uses	1	{name="n", index=3, line=2, column=19, role=Bound, code=Ordinary}
+uses	2	{name="n", index=10, line=2, column=41, role=Read, code=Clausal}
+uses	3	{name="n", index=15, line=3, column=10, role=Read, code=Ordinary}
+uses	4	{name="main", index=19, line=5, column=10, role=Bound, code=Ordinary}
+uses	5	{name="xs", index=21, line=5, column=15, role=Bound, code=Ordinary}
+uses	6	{name="ys", index=31, line=6, column=9, role=Bound, code=Ordinary}
+uses	7	{name="xs", index=37, line=6, column=21, role=Read, code=Ordinary}
+uses	8	{name="xs", index=41, line=7, column=7, role=Read, code=Ordinary}
+uses	9	{name="length", index=43, line=7, column=10, role=Field, code=Ordinary}
+uses	10	{name="ys", index=48, line=8, column=5, role=Read, code=Ordinary}
+uses	11	{name="pop", index=50, line=8, column=8, role=Field, code=Ordinary}
+uses	12	{name="console", index=54, line=9, column=5, role=Read, code=Ordinary}
+uses	13	{name="log", index=56, line=9, column=13, role=Field, code=Ordinary}
+uses	14	{name="positive", index=58, line=9, column=17, role=Read, code=Ordinary}
+uses	15	{name="toI32", index=60, line=9, column=26, role=Read, code=Ordinary}
+uses	16	{name="xs", index=62, line=9, column=32, role=Read, code=Ordinary}
+uses	17	{name="length", index=64, line=9, column=35, role=Field, code=Ordinary}
+uses	18	{name="main", index=71, line=12, column=1, role=Read, code=Ordinary}
+constants	1
+constants	0	31
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	2
+bodies	0	{first=14, past=17}
+bodies	1	{first=30, past=70}
+loop_bodies	0
+sites	2
+sites	0	{index=50, kind=Called("pop")}
+sites	1	{index=56, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	2
+functions	0	{name="positive", first=14, past=17}
+functions	1	{name="main", first=30, past=70}
+bodies_typed	2
+bodies_typed	0	{first=14, past=17, typed=true}
+bodies_typed	1	{first=30, past=70, typed=true}
+edge_guards	2
+edge_guards	0	{name="positive", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=2}]}
+edge_guards	1	{name="main", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i32($kava_item_1)))", what="type xs: i32[]", line=5}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	1
+contracted_functions	0	{site=0, name="positive", parameters=[{name="n", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="n >= 1", at=9}]}
+typed_names	1
+typed_names	0	{index=31, shape=Items(i32), text="i32[]"}
+signatures	2
+signatures	0	{site=0, parameters=[{name="n", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
+signatures	1	{site=18, parameters=[{name="xs", shape=Typed(Items(i32), "i32[]"), rest=false}], result=Void}
+typed_parameters	2
+typed_parameters	0	{index=3, shape=i32}
+typed_parameters	1	{index=21, shape=Items(i32)}
+typed_fields	0
+tree_cuts	0
+expects	0

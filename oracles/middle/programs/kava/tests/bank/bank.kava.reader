@@ -1,0 +1,605 @@
+kava-reader 1
+file	"bank.kava"
+strip_edits	72
+strip_edits	0	{start=1202, end=1207, text=""}
+strip_edits	1	{start=1232, end=1237, text=""}
+strip_edits	2	{start=1255, end=1260, text=""}
+strip_edits	3	{start=1289, end=1294, text=""}
+strip_edits	4	{start=1317, end=1322, text=""}
+strip_edits	5	{start=1353, end=1358, text=""}
+strip_edits	6	{start=1385, end=1390, text=""}
+strip_edits	7	{start=1414, end=1419, text=""}
+strip_edits	8	{start=1447, end=1452, text=""}
+strip_edits	9	{start=1477, end=1482, text=""}
+strip_edits	10	{start=1520, end=1528, text=""}
+strip_edits	11	{start=1544, end=1549, text=""}
+strip_edits	12	{start=1565, end=1570, text=""}
+strip_edits	13	{start=1589, end=1594, text=""}
+strip_edits	14	{start=1610, end=1615, text=""}
+strip_edits	15	{start=1640, end=1648, text=""}
+strip_edits	16	{start=1657, end=1662, text=""}
+strip_edits	17	{start=1737, end=1742, text=""}
+strip_edits	18	{start=1743, end=1749, text=""}
+strip_edits	19	{start=1917, end=1922, text=""}
+strip_edits	20	{start=1923, end=1932, text=""}
+strip_edits	21	{start=2120, end=2125, text=""}
+strip_edits	22	{start=2150, end=2155, text=""}
+strip_edits	23	{start=2194, end=2199, text=""}
+strip_edits	24	{start=2283, end=2342, text=""}
+strip_edits	25	{start=2343, end=2411, text=""}
+strip_edits	26	{start=2431, end=2436, text=""}
+strip_edits	27	{start=2437, end=2442, text=""}
+strip_edits	28	{start=2500, end=2505, text=""}
+strip_edits	29	{start=2513, end=2524, text=""}
+strip_edits	30	{start=2525, end=2530, text=""}
+strip_edits	31	{start=2544, end=2549, text=""}
+strip_edits	32	{start=2652, end=2657, text=""}
+strip_edits	33	{start=2665, end=2676, text=""}
+strip_edits	34	{start=2677, end=2682, text=""}
+strip_edits	35	{start=2692, end=2697, text=""}
+strip_edits	36	{start=3039, end=3045, text=""}
+strip_edits	37	{start=3049, end=3055, text=""}
+strip_edits	38	{start=3062, end=3067, text=""}
+strip_edits	39	{start=3075, end=3080, text=""}
+strip_edits	40	{start=3081, end=3090, text=""}
+strip_edits	41	{start=3100, end=3105, text=""}
+strip_edits	42	{start=3257, end=3263, text=""}
+strip_edits	43	{start=3267, end=3273, text=""}
+strip_edits	44	{start=3280, end=3285, text=""}
+strip_edits	45	{start=3293, end=3298, text=""}
+strip_edits	46	{start=3299, end=3308, text=""}
+strip_edits	47	{start=3318, end=3323, text=""}
+strip_edits	48	{start=3610, end=3614, text=""}
+strip_edits	49	{start=3618, end=3624, text=""}
+strip_edits	50	{start=3630, end=3635, text=""}
+strip_edits	51	{start=3639, end=3644, text=""}
+strip_edits	52	{start=3645, end=3651, text=""}
+strip_edits	53	{start=3664, end=3669, text=""}
+strip_edits	54	{start=3715, end=3720, text=""}
+strip_edits	55	{start=3766, end=3771, text=""}
+strip_edits	56	{start=3818, end=3823, text=""}
+strip_edits	57	{start=3900, end=3906, text=""}
+strip_edits	58	{start=3938, end=3944, text=""}
+strip_edits	59	{start=4070, end=4075, text=""}
+strip_edits	60	{start=4190, end=4194, text=""}
+strip_edits	61	{start=4206, end=4217, text=""}
+strip_edits	62	{start=4231, end=4236, text=""}
+strip_edits	63	{start=4353, end=4358, text=""}
+strip_edits	64	{start=4367, end=4372, text=""}
+strip_edits	65	{start=4385, end=4389, text=""}
+strip_edits	66	{start=4397, end=4403, text=""}
+strip_edits	67	{start=4527, end=4531, text=""}
+strip_edits	68	{start=4564, end=4569, text=""}
+strip_edits	69	{start=4581, end=4586, text=""}
+strip_edits	70	{start=4621, end=4625, text=""}
+strip_edits	71	{start=5012, end=5017, text=""}
+checked_edits	127
+checked_edits	0	{start=1202, end=1207, text=""}
+checked_edits	1	{start=1220, end=1220, text=" if (!($kava_is_i64(TRANSFERS))) $kava_fail(\"kava: type TRANSFERS: i64 failed (bank.kava, line 22)\");"}
+checked_edits	2	{start=1232, end=1237, text=""}
+checked_edits	3	{start=1244, end=1244, text=" if (!($kava_is_i64(COUNT))) $kava_fail(\"kava: type COUNT: i64 failed (bank.kava, line 23)\");"}
+checked_edits	4	{start=1255, end=1260, text=""}
+checked_edits	5	{start=1272, end=1272, text=" if (!($kava_is_i64(SEED))) $kava_fail(\"kava: type SEED: i64 failed (bank.kava, line 24)\");"}
+checked_edits	6	{start=1289, end=1294, text=""}
+checked_edits	7	{start=1303, end=1303, text=" if (!($kava_is_i64(MULTIPLIER))) $kava_fail(\"kava: type MULTIPLIER: i64 failed (bank.kava, line 25)\");"}
+checked_edits	8	{start=1317, end=1322, text=""}
+checked_edits	9	{start=1336, end=1336, text=" if (!($kava_is_i64(MODULUS))) $kava_fail(\"kava: type MODULUS: i64 failed (bank.kava, line 26)\");"}
+checked_edits	10	{start=1353, end=1358, text=""}
+checked_edits	11	{start=1367, end=1367, text=" if (!($kava_is_i64(MAX_AMOUNT))) $kava_fail(\"kava: type MAX_AMOUNT: i64 failed (bank.kava, line 27)\");"}
+checked_edits	12	{start=1385, end=1390, text=""}
+checked_edits	13	{start=1399, end=1399, text=" if (!($kava_is_i64(AUDIT_EVERY))) $kava_fail(\"kava: type AUDIT_EVERY: i64 failed (bank.kava, line 28)\");"}
+checked_edits	14	{start=1414, end=1419, text=""}
+checked_edits	15	{start=1429, end=1429, text=" if (!($kava_is_i64(CHECK_AT))) $kava_fail(\"kava: type CHECK_AT: i64 failed (bank.kava, line 29)\");"}
+checked_edits	16	{start=1447, end=1452, text=""}
+checked_edits	17	{start=1465, end=1465, text=" if (!($kava_is_i64(CHECKSUM_AT))) $kava_fail(\"kava: type CHECKSUM_AT: i64 failed (bank.kava, line 30)\");"}
+checked_edits	18	{start=1477, end=1482, text=""}
+checked_edits	19	{start=1496, end=1496, text=" if (!($kava_is_i64(PRIME))) $kava_fail(\"kava: type PRIME: i64 failed (bank.kava, line 31)\");"}
+checked_edits	20	{start=1520, end=1528, text=""}
+checked_edits	21	{start=1544, end=1549, text=""}
+checked_edits	22	{start=1565, end=1570, text=""}
+checked_edits	23	{start=1589, end=1594, text=""}
+checked_edits	24	{start=1610, end=1615, text=""}
+checked_edits	25	{start=1640, end=1648, text=""}
+checked_edits	26	{start=1657, end=1662, text=""}
+checked_edits	27	{start=1665, end=1665, text=" if (!(typeof name === \"string\")) $kava_fail(\"kava: type name: string failed (bank.kava, line 40)\"); if (!($kava_is_i64(balance))) $kava_fail(\"kava: type balance: i64 failed (bank.kava, line 40)\");"}
+checked_edits	28	{start=1737, end=1742, text=""}
+checked_edits	29	{start=1743, end=1749, text=""}
+checked_edits	30	{start=1751, end=1751, text=" if (!($kava_is_i64(amount))) $kava_fail(\"kava: type amount: i64 failed (bank.kava, line 45)\");"}
+checked_edits	31	{start=1917, end=1922, text=""}
+checked_edits	32	{start=1923, end=1932, text=""}
+checked_edits	33	{start=1934, end=1934, text=" if (!($kava_is_i64(amount))) $kava_fail(\"kava: type amount: i64 failed (bank.kava, line 52)\");"}
+checked_edits	34	{start=2000, end=2006, text="{ const result ="}
+checked_edits	35	{start=2013, end=2013, text=" if (!(typeof result === \"boolean\")) $kava_fail(\"kava: type result: boolean failed (bank.kava, line 52)\"); return result; }"}
+checked_edits	36	{start=2079, end=2085, text="{ const result ="}
+checked_edits	37	{start=2091, end=2091, text=" if (!(typeof result === \"boolean\")) $kava_fail(\"kava: type result: boolean failed (bank.kava, line 52)\"); return result; }"}
+checked_edits	38	{start=2120, end=2125, text=""}
+checked_edits	39	{start=2150, end=2155, text=""}
+checked_edits	40	{start=2158, end=2158, text=" if (!($kava_is_i64(seed))) $kava_fail(\"kava: type seed: i64 failed (bank.kava, line 66)\");"}
+checked_edits	41	{start=2194, end=2199, text=""}
+checked_edits	42	{start=2258, end=2264, text="{ const result ="}
+checked_edits	43	{start=2275, end=2275, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (bank.kava, line 70)\"); return result; }"}
+checked_edits	44	{start=2283, end=2342, text=""}
+checked_edits	45	{start=2343, end=2411, text=""}
+checked_edits	46	{start=2431, end=2436, text=""}
+checked_edits	47	{start=2437, end=2442, text=""}
+checked_edits	48	{start=2447, end=2453, text="{ const result ="}
+checked_edits	49	{start=2481, end=2481, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (bank.kava, line 79)\"); return result; }"}
+checked_edits	50	{start=2500, end=2505, text=""}
+checked_edits	51	{start=2513, end=2524, text=""}
+checked_edits	52	{start=2525, end=2530, text=""}
+checked_edits	53	{start=2544, end=2549, text=""}
+checked_edits	54	{start=2554, end=2554, text=" if (!($kava_is_i64(total))) $kava_fail(\"kava: type total: i64 failed (bank.kava, line 84)\");"}
+checked_edits	55	{start=2532, end=2532, text=" accounts = $kava_lend(accounts, \"kava: lent accounts failed: it was written (bank.kava, line 83)\");"}
+checked_edits	56	{start=2617, end=2623, text="{ const result ="}
+checked_edits	57	{start=2630, end=2630, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (bank.kava, line 83)\"); return result; }"}
+checked_edits	58	{start=2652, end=2657, text=""}
+checked_edits	59	{start=2665, end=2676, text=""}
+checked_edits	60	{start=2677, end=2682, text=""}
+checked_edits	61	{start=2692, end=2697, text=""}
+checked_edits	62	{start=2702, end=2702, text=" if (!($kava_is_i64(h))) $kava_fail(\"kava: type h: i64 failed (bank.kava, line 90)\");"}
+checked_edits	63	{start=2684, end=2684, text=" accounts = $kava_lend(accounts, \"kava: lent accounts failed: it was written (bank.kava, line 89)\");"}
+checked_edits	64	{start=2927, end=2933, text="{ const result ="}
+checked_edits	65	{start=2936, end=2936, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (bank.kava, line 89)\"); return result; }"}
+checked_edits	66	{start=3039, end=3045, text=""}
+checked_edits	67	{start=3049, end=3055, text=""}
+checked_edits	68	{start=3062, end=3067, text=""}
+checked_edits	69	{start=3075, end=3080, text=""}
+checked_edits	70	{start=3081, end=3090, text=""}
+checked_edits	71	{start=3100, end=3105, text=""}
+checked_edits	72	{start=3110, end=3110, text=" if (!($kava_is_i64(k))) $kava_fail(\"kava: type k: i64 failed (bank.kava, line 102)\");"}
+checked_edits	73	{start=3173, end=3179, text="{ const result ="}
+checked_edits	74	{start=3205, end=3205, text=" if (!(typeof result === \"boolean\")) $kava_fail(\"kava: type result: boolean failed (bank.kava, line 101)\"); return result; }"}
+checked_edits	75	{start=3221, end=3227, text="{ const result ="}
+checked_edits	76	{start=3234, end=3234, text=" if (!(typeof result === \"boolean\")) $kava_fail(\"kava: type result: boolean failed (bank.kava, line 101)\"); return result; }"}
+checked_edits	77	{start=3257, end=3263, text=""}
+checked_edits	78	{start=3267, end=3273, text=""}
+checked_edits	79	{start=3280, end=3285, text=""}
+checked_edits	80	{start=3293, end=3298, text=""}
+checked_edits	81	{start=3299, end=3308, text=""}
+checked_edits	82	{start=3318, end=3323, text=""}
+checked_edits	83	{start=3328, end=3328, text=" if (!($kava_is_i64(k))) $kava_fail(\"kava: type k: i64 failed (bank.kava, line 111)\");"}
+checked_edits	84	{start=3430, end=3436, text="{ const result ="}
+checked_edits	85	{start=3442, end=3442, text=" if (!(typeof result === \"boolean\")) $kava_fail(\"kava: type result: boolean failed (bank.kava, line 110)\"); return result; }"}
+checked_edits	86	{start=3464, end=3470, text="{ const result ="}
+checked_edits	87	{start=3477, end=3477, text=" if (!(typeof result === \"boolean\")) $kava_fail(\"kava: type result: boolean failed (bank.kava, line 110)\"); return result; }"}
+checked_edits	88	{start=3610, end=3614, text=""}
+checked_edits	89	{start=3618, end=3624, text=""}
+checked_edits	90	{start=3630, end=3635, text=""}
+checked_edits	91	{start=3639, end=3644, text=""}
+checked_edits	92	{start=3645, end=3651, text=""}
+checked_edits	93	{start=3664, end=3669, text=""}
+checked_edits	94	{start=3677, end=3677, text=" if (!($kava_is_i64(step))) $kava_fail(\"kava: type step: i64 failed (bank.kava, line 125)\");"}
+checked_edits	95	{start=3715, end=3720, text=""}
+checked_edits	96	{start=3750, end=3750, text=" if (!($kava_is_i64(payer))) $kava_fail(\"kava: type payer: i64 failed (bank.kava, line 127)\");"}
+checked_edits	97	{start=3766, end=3771, text=""}
+checked_edits	98	{start=3801, end=3801, text=" if (!($kava_is_i64(payee))) $kava_fail(\"kava: type payee: i64 failed (bank.kava, line 128)\");"}
+checked_edits	99	{start=3818, end=3823, text=""}
+checked_edits	100	{start=3862, end=3862, text=" if (!($kava_is_i64(amount))) $kava_fail(\"kava: type amount: i64 failed (bank.kava, line 129)\");"}
+checked_edits	101	{start=3900, end=3906, text=""}
+checked_edits	102	{start=3938, end=3944, text=""}
+checked_edits	103	{start=4070, end=4075, text="$kava_lend("}
+checked_edits	104	{start=4088, end=4088, text=", \"kava: lent bank.accounts failed: it was written (bank.kava, line 134)\")"}
+checked_edits	105	{start=4154, end=4160, text="{ const result ="}
+checked_edits	106	{start=4166, end=4166, text=" if (!(($kava_is_record(result, [\"accounts\", \"ledger\", \"random\"]) && (Array.isArray(result.accounts) && result.accounts.every(($kava_item_1) => $kava_item_1 instanceof Account)) && ($kava_is_record(result.ledger, [\"total\", \"audits\", \"unbalanced\"]) && $kava_is_i64(result.ledger.total) && $kava_is_i64(result.ledger.audits) && $kava_is_i64(result.ledger.unbalanced)) && result.random instanceof Random))) $kava_fail(\"kava: type result: Bank failed (bank.kava, line 124)\"); return result; }"}
+checked_edits	107	{start=4190, end=4194, text=""}
+checked_edits	108	{start=4206, end=4217, text=""}
+checked_edits	109	{start=4223, end=4223, text=" if (!((Array.isArray(accounts) && accounts.every(($kava_item_1) => $kava_item_1 instanceof Account)))) $kava_fail(\"kava: type accounts: Account[] failed (bank.kava, line 141)\");"}
+checked_edits	110	{start=4231, end=4236, text=""}
+checked_edits	111	{start=4241, end=4241, text=" if (!($kava_is_i64(i))) $kava_fail(\"kava: type i: i64 failed (bank.kava, line 142)\");"}
+checked_edits	112	{start=4353, end=4358, text=""}
+checked_edits	113	{start=4367, end=4372, text="$kava_lend("}
+checked_edits	114	{start=4380, end=4380, text=", \"kava: lent accounts failed: it was written (bank.kava, line 147)\")"}
+checked_edits	115	{start=4382, end=4382, text=" if (!($kava_is_i64(total))) $kava_fail(\"kava: type total: i64 failed (bank.kava, line 147)\");"}
+checked_edits	116	{start=4385, end=4389, text=""}
+checked_edits	117	{start=4397, end=4403, text=""}
+checked_edits	118	{start=4507, end=4507, text=" if (!(($kava_is_record(bank, [\"accounts\", \"ledger\", \"random\"]) && (Array.isArray(bank.accounts) && bank.accounts.every(($kava_item_1) => $kava_item_1 instanceof Account)) && ($kava_is_record(bank.ledger, [\"total\", \"audits\", \"unbalanced\"]) && $kava_is_i64(bank.ledger.total) && $kava_is_i64(bank.ledger.audits) && $kava_is_i64(bank.ledger.unbalanced)) && bank.random instanceof Random))) $kava_fail(\"kava: type bank: Bank failed (bank.kava, line 148)\");"}
+checked_edits	119	{start=4527, end=4535, text="((v) => (bank = $kava_poison(\"kava: bank is spent: it was handed over (bank.kava, line 149)\"), v))($kava_live(bank))"}
+checked_edits	120	{start=4564, end=4569, text=""}
+checked_edits	121	{start=4581, end=4586, text="$kava_lend("}
+checked_edits	122	{start=4599, end=4599, text=", \"kava: lent bank.accounts failed: it was written (bank.kava, line 150)\")"}
+checked_edits	123	{start=4601, end=4601, text=" if (!($kava_is_i64(early))) $kava_fail(\"kava: type early: i64 failed (bank.kava, line 150)\");"}
+checked_edits	124	{start=4621, end=4629, text="((v) => (bank = $kava_poison(\"kava: bank is spent: it was handed over (bank.kava, line 151)\"), v))($kava_live(bank))"}
+checked_edits	125	{start=5012, end=5017, text="$kava_lend("}
+checked_edits	126	{start=5030, end=5030, text=", \"kava: lent bank.accounts failed: it was written (bank.kava, line 155)\")"}
+body_wraps	0
+uses	211
+uses	0	{name="TRANSFERS", index=1, line=22, column=7, role=Bound, code=Ordinary}
+uses	1	{name="COUNT", index=8, line=23, column=7, role=Bound, code=Ordinary}
+uses	2	{name="SEED", index=15, line=24, column=7, role=Bound, code=Ordinary}
+uses	3	{name="MULTIPLIER", index=22, line=25, column=7, role=Bound, code=Ordinary}
+uses	4	{name="MODULUS", index=29, line=26, column=7, role=Bound, code=Ordinary}
+uses	5	{name="MAX_AMOUNT", index=36, line=27, column=7, role=Bound, code=Ordinary}
+uses	6	{name="AUDIT_EVERY", index=43, line=28, column=7, role=Bound, code=Ordinary}
+uses	7	{name="CHECK_AT", index=50, line=29, column=7, role=Bound, code=Ordinary}
+uses	8	{name="CHECKSUM_AT", index=57, line=30, column=7, role=Bound, code=Ordinary}
+uses	9	{name="PRIME", index=64, line=31, column=7, role=Bound, code=Ordinary}
+uses	10	{name="Account", index=71, line=33, column=7, role=Bound, code=Ordinary}
+uses	11	{name="name", index=105, line=40, column=15, role=Bound, code=Ordinary}
+uses	12	{name="balance", index=109, line=40, column=29, role=Bound, code=Ordinary}
+uses	13	{name="name", index=116, line=41, column=10, role=FieldWritten, code=Ordinary}
+uses	14	{name="name", index=118, line=41, column=17, role=Read, code=Ordinary}
+uses	15	{name="balance", index=122, line=42, column=10, role=FieldWritten, code=Ordinary}
+uses	16	{name="balance", index=124, line=42, column=20, role=Read, code=Ordinary}
+uses	17	{name="amount", index=129, line=45, column=11, role=Bound, code=Ordinary}
+uses	18	{name="balance", index=138, line=46, column=10, role=FieldWritten, code=Ordinary}
+uses	19	{name="amount", index=140, line=46, column=21, role=Read, code=Ordinary}
+uses	20	{name="deposits", index=144, line=47, column=10, role=FieldWritten, code=Ordinary}
+uses	21	{name="amount", index=151, line=52, column=12, role=Bound, code=Ordinary}
+uses	22	{name="amount", index=160, line=53, column=9, role=Read, code=Ordinary}
+uses	23	{name="balance", index=164, line=53, column=23, role=Field, code=Ordinary}
+uses	24	{name="declined", index=169, line=54, column=12, role=FieldWritten, code=Ordinary}
+uses	25	{name="balance", index=179, line=57, column=10, role=FieldWritten, code=Ordinary}
+uses	26	{name="amount", index=181, line=57, column=21, role=Read, code=Ordinary}
+uses	27	{name="withdrawals", index=185, line=58, column=10, role=FieldWritten, code=Ordinary}
+uses	28	{name="Random", index=195, line=63, column=7, role=Bound, code=Ordinary}
+uses	29	{name="seed", index=205, line=66, column=15, role=Bound, code=Ordinary}
+uses	30	{name="seed", index=212, line=67, column=10, role=FieldWritten, code=Ordinary}
+uses	31	{name="seed", index=214, line=67, column=17, role=Read, code=Ordinary}
+uses	32	{name="seed", index=225, line=71, column=10, role=FieldWritten, code=Ordinary}
+uses	33	{name="seed", index=230, line=71, column=23, role=Field, code=Ordinary}
+uses	34	{name="MULTIPLIER", index=232, line=71, column=30, role=Read, code=Ordinary}
+uses	35	{name="MODULUS", index=235, line=71, column=44, role=Read, code=Ordinary}
+uses	36	{name="seed", index=240, line=72, column=17, role=Field, code=Ordinary}
+uses	37	{name="opening", index=281, line=79, column=10, role=Bound, code=Ordinary}
+uses	38	{name="i", index=283, line=79, column=18, role=Bound, code=Ordinary}
+uses	39	{name="i", index=294, line=80, column=19, role=Read, code=Ordinary}
+uses	40	{name="audit", index=303, line=83, column=10, role=Bound, code=Ordinary}
+uses	41	{name="accounts", index=306, line=83, column=21, role=Bound, code=Ordinary}
+uses	42	{name="total", index=316, line=84, column=7, role=Bound, code=Ordinary}
+uses	43	{name="account", index=325, line=85, column=14, role=Bound, code=Ordinary}
+uses	44	{name="accounts", index=327, line=85, column=25, role=Read, code=Ordinary}
+uses	45	{name="total", index=329, line=85, column=35, role=Updated, code=Ordinary}
+uses	46	{name="account", index=331, line=85, column=44, role=Read, code=Ordinary}
+uses	47	{name="balance", index=333, line=85, column=52, role=Field, code=Ordinary}
+uses	48	{name="total", index=336, line=86, column=10, role=Read, code=Ordinary}
+uses	49	{name="checksum", index=340, line=89, column=10, role=Bound, code=Ordinary}
+uses	50	{name="accounts", index=343, line=89, column=24, role=Bound, code=Ordinary}
+uses	51	{name="h", index=353, line=90, column=7, role=Bound, code=Ordinary}
+uses	52	{name="account", index=362, line=91, column=14, role=Bound, code=Ordinary}
+uses	53	{name="accounts", index=364, line=91, column=25, role=Read, code=Ordinary}
+uses	54	{name="h", index=367, line=92, column=5, role=Assigned, code=Ordinary}
+uses	55	{name="h", index=370, line=92, column=10, role=Read, code=Ordinary}
+uses	56	{name="account", index=374, line=92, column=19, role=Read, code=Ordinary}
+uses	57	{name="balance", index=376, line=92, column=27, role=Field, code=Ordinary}
+uses	58	{name="PRIME", index=379, line=92, column=38, role=Read, code=Ordinary}
+uses	59	{name="h", index=381, line=93, column=5, role=Assigned, code=Ordinary}
+uses	60	{name="h", index=384, line=93, column=10, role=Read, code=Ordinary}
+uses	61	{name="account", index=388, line=93, column=19, role=Read, code=Ordinary}
+uses	62	{name="deposits", index=390, line=93, column=27, role=Field, code=Ordinary}
+uses	63	{name="PRIME", index=393, line=93, column=39, role=Read, code=Ordinary}
+uses	64	{name="h", index=395, line=94, column=5, role=Assigned, code=Ordinary}
+uses	65	{name="h", index=398, line=94, column=10, role=Read, code=Ordinary}
+uses	66	{name="account", index=402, line=94, column=19, role=Read, code=Ordinary}
+uses	67	{name="withdrawals", index=404, line=94, column=27, role=Field, code=Ordinary}
+uses	68	{name="PRIME", index=407, line=94, column=42, role=Read, code=Ordinary}
+uses	69	{name="h", index=409, line=95, column=5, role=Assigned, code=Ordinary}
+uses	70	{name="h", index=412, line=95, column=10, role=Read, code=Ordinary}
+uses	71	{name="account", index=416, line=95, column=19, role=Read, code=Ordinary}
+uses	72	{name="declined", index=418, line=95, column=27, role=Field, code=Ordinary}
+uses	73	{name="PRIME", index=421, line=95, column=39, role=Read, code=Ordinary}
+uses	74	{name="h", index=425, line=97, column=10, role=Read, code=Ordinary}
+uses	75	{name="withdrawn", index=429, line=101, column=10, role=Bound, code=Ordinary}
+uses	76	{name="bank", index=432, line=101, column=26, role=Bound, code=Ordinary}
+uses	77	{name="payer", index=436, line=101, column=38, role=Bound, code=Ordinary}
+uses	78	{name="amount", index=440, line=101, column=50, role=Bound, code=Ordinary}
+uses	79	{name="k", index=448, line=102, column=7, role=Bound, code=Ordinary}
+uses	80	{name="account", index=457, line=103, column=14, role=Bound, code=Ordinary}
+uses	81	{name="bank", index=459, line=103, column=25, role=Read, code=Ordinary}
+uses	82	{name="accounts", index=461, line=103, column=30, role=Field, code=Ordinary}
+uses	83	{name="k", index=466, line=104, column=9, role=Read, code=Ordinary}
+uses	84	{name="payer", index=468, line=104, column=15, role=Read, code=Ordinary}
+uses	85	{name="account", index=471, line=104, column=29, role=Read, code=Ordinary}
+uses	86	{name="withdraw", index=473, line=104, column=37, role=Field, code=Ordinary}
+uses	87	{name="amount", index=475, line=104, column=46, role=Read, code=Ordinary}
+uses	88	{name="k", index=478, line=105, column=5, role=Updated, code=Ordinary}
+uses	89	{name="deposited", index=487, line=110, column=10, role=Bound, code=Ordinary}
+uses	90	{name="bank", index=490, line=110, column=26, role=Bound, code=Ordinary}
+uses	91	{name="payee", index=494, line=110, column=38, role=Bound, code=Ordinary}
+uses	92	{name="amount", index=498, line=110, column=50, role=Bound, code=Ordinary}
+uses	93	{name="k", index=506, line=111, column=7, role=Bound, code=Ordinary}
+uses	94	{name="account", index=515, line=112, column=14, role=Bound, code=Ordinary}
+uses	95	{name="bank", index=517, line=112, column=25, role=Read, code=Ordinary}
+uses	96	{name="accounts", index=519, line=112, column=30, role=Field, code=Ordinary}
+uses	97	{name="k", index=524, line=113, column=9, role=Read, code=Ordinary}
+uses	98	{name="payee", index=526, line=113, column=15, role=Read, code=Ordinary}
+uses	99	{name="account", index=529, line=114, column=7, role=Read, code=Ordinary}
+uses	100	{name="deposit", index=531, line=114, column=15, role=Field, code=Ordinary}
+uses	101	{name="amount", index=533, line=114, column=23, role=Read, code=Ordinary}
+uses	102	{name="k", index=540, line=117, column=5, role=Updated, code=Ordinary}
+uses	103	{name="transfers", index=549, line=124, column=10, role=Bound, code=Ordinary}
+uses	104	{name="bank", index=552, line=124, column=24, role=Bound, code=Ordinary}
+uses	105	{name="from", index=556, line=124, column=36, role=Bound, code=Ordinary}
+uses	106	{name="to", index=560, line=124, column=47, role=Bound, code=Ordinary}
+uses	107	{name="step", index=568, line=125, column=7, role=Bound, code=Ordinary}
+uses	108	{name="from", index=572, line=125, column=19, role=Read, code=Ordinary}
+uses	109	{name="step", index=576, line=126, column=10, role=Read, code=Ordinary}
+uses	110	{name="to", index=578, line=126, column=17, role=Read, code=Ordinary}
+uses	111	{name="payer", index=582, line=127, column=11, role=Bound, code=Ordinary}
+uses	112	{name="bank", index=586, line=127, column=24, role=Read, code=Ordinary}
+uses	113	{name="random", index=588, line=127, column=29, role=Field, code=Ordinary}
+uses	114	{name="next", index=590, line=127, column=36, role=Field, code=Ordinary}
+uses	115	{name="COUNT", index=594, line=127, column=45, role=Read, code=Ordinary}
+uses	116	{name="payee", index=597, line=128, column=11, role=Bound, code=Ordinary}
+uses	117	{name="bank", index=601, line=128, column=24, role=Read, code=Ordinary}
+uses	118	{name="random", index=603, line=128, column=29, role=Field, code=Ordinary}
+uses	119	{name="next", index=605, line=128, column=36, role=Field, code=Ordinary}
+uses	120	{name="COUNT", index=609, line=128, column=45, role=Read, code=Ordinary}
+uses	121	{name="amount", index=612, line=129, column=11, role=Bound, code=Ordinary}
+uses	122	{name="bank", index=616, line=129, column=25, role=Read, code=Ordinary}
+uses	123	{name="random", index=618, line=129, column=30, role=Field, code=Ordinary}
+uses	124	{name="next", index=620, line=129, column=37, role=Field, code=Ordinary}
+uses	125	{name="MAX_AMOUNT", index=624, line=129, column=46, role=Read, code=Ordinary}
+uses	126	{name="payer", index=630, line=130, column=9, role=Read, code=Ordinary}
+uses	127	{name="payee", index=632, line=130, column=19, role=Read, code=Ordinary}
+uses	128	{name="withdrawn", index=634, line=130, column=28, role=Read, code=Ordinary}
+uses	129	{name="bank", index=637, line=130, column=44, role=Read, code=Ordinary}
+uses	130	{name="payer", index=639, line=130, column=50, role=Read, code=Ordinary}
+uses	131	{name="amount", index=641, line=130, column=57, role=Read, code=Ordinary}
+uses	132	{name="deposited", index=644, line=130, column=66, role=Read, code=Ordinary}
+uses	133	{name="bank", index=647, line=130, column=82, role=Read, code=Ordinary}
+uses	134	{name="payee", index=649, line=130, column=88, role=Read, code=Ordinary}
+uses	135	{name="amount", index=651, line=130, column=95, role=Read, code=Ordinary}
+uses	136	{name="step", index=654, line=131, column=5, role=Assigned, code=Ordinary}
+uses	137	{name="step", index=656, line=131, column=12, role=Read, code=Ordinary}
+uses	138	{name="step", index=662, line=132, column=9, role=Read, code=Ordinary}
+uses	139	{name="AUDIT_EVERY", index=664, line=132, column=16, role=Read, code=Ordinary}
+uses	140	{name="bank", index=669, line=133, column=7, role=Read, code=Ordinary}
+uses	141	{name="ledger", index=671, line=133, column=12, role=Field, code=Ordinary}
+uses	142	{name="audits", index=673, line=133, column=19, role=FieldWritten, code=Ordinary}
+uses	143	{name="audit", index=679, line=134, column=11, role=Read, code=Ordinary}
+uses	144	{name="bank", index=682, line=134, column=22, role=Read, code=Ordinary}
+uses	145	{name="accounts", index=684, line=134, column=27, role=Field, code=Ordinary}
+uses	146	{name="bank", index=687, line=134, column=41, role=Read, code=Ordinary}
+uses	147	{name="ledger", index=689, line=134, column=46, role=Field, code=Ordinary}
+uses	148	{name="total", index=691, line=134, column=53, role=Field, code=Ordinary}
+uses	149	{name="bank", index=693, line=134, column=60, role=Read, code=Ordinary}
+uses	150	{name="ledger", index=695, line=134, column=65, role=Field, code=Ordinary}
+uses	151	{name="unbalanced", index=697, line=134, column=72, role=FieldWritten, code=Ordinary}
+uses	152	{name="bank", index=704, line=137, column=10, role=Read, code=Ordinary}
+uses	153	{name="race", index=708, line=140, column=10, role=Bound, code=Ordinary}
+uses	154	{name="accounts", index=714, line=141, column=11, role=Bound, code=Ordinary}
+uses	155	{name="i", index=724, line=142, column=7, role=Bound, code=Ordinary}
+uses	156	{name="i", index=732, line=143, column=10, role=Read, code=Ordinary}
+uses	157	{name="COUNT", index=734, line=143, column=14, role=Read, code=Ordinary}
+uses	158	{name="accounts", index=737, line=144, column=5, role=Read, code=Ordinary}
+uses	159	{name="push", index=739, line=144, column=14, role=Field, code=Ordinary}
+uses	160	{name="Account", index=742, line=144, column=23, role=Read, code=Ordinary}
+uses	161	{name="i", index=746, line=144, column=41, role=Read, code=Ordinary}
+uses	162	{name="opening", index=748, line=144, column=44, role=Read, code=Ordinary}
+uses	163	{name="i", index=750, line=144, column=52, role=Read, code=Ordinary}
+uses	164	{name="i", index=755, line=145, column=5, role=Assigned, code=Ordinary}
+uses	165	{name="i", index=757, line=145, column=9, role=Read, code=Ordinary}
+uses	166	{name="total", index=763, line=147, column=9, role=Bound, code=Ordinary}
+uses	167	{name="audit", index=767, line=147, column=22, role=Read, code=Ordinary}
+uses	168	{name="accounts", index=770, line=147, column=33, role=Read, code=Ordinary}
+uses	169	{name="bank", index=775, line=148, column=11, role=Bound, code=Ordinary}
+uses	170	{name="accounts", index=782, line=148, column=36, role=Read, code=Ordinary}
+uses	171	{name="total", index=789, line=148, column=63, role=Read, code=Ordinary}
+uses	172	{name="Random", index=803, line=148, column=110, role=Read, code=Ordinary}
+uses	173	{name="SEED", index=805, line=148, column=117, role=Read, code=Ordinary}
+uses	174	{name="bank", index=809, line=149, column=3, role=Assigned, code=Ordinary}
+uses	175	{name="transfers", index=811, line=149, column=10, role=Read, code=Ordinary}
+uses	176	{name="bank", index=814, line=149, column=24, role=Handed, code=Ordinary}
+uses	177	{name="CHECK_AT", index=818, line=149, column=33, role=Read, code=Ordinary}
+uses	178	{name="early", index=822, line=150, column=9, role=Bound, code=Ordinary}
+uses	179	{name="checksum", index=826, line=150, column=22, role=Read, code=Ordinary}
+uses	180	{name="bank", index=829, line=150, column=36, role=Read, code=Ordinary}
+uses	181	{name="accounts", index=831, line=150, column=41, role=Field, code=Ordinary}
+uses	182	{name="bank", index=834, line=151, column=3, role=Assigned, code=Ordinary}
+uses	183	{name="transfers", index=836, line=151, column=10, role=Read, code=Ordinary}
+uses	184	{name="bank", index=839, line=151, column=24, role=Handed, code=Ordinary}
+uses	185	{name="CHECK_AT", index=841, line=151, column=30, role=Read, code=Ordinary}
+uses	186	{name="TRANSFERS", index=843, line=151, column=40, role=Read, code=Ordinary}
+uses	187	{name="console", index=846, line=153, column=3, role=Read, code=Ordinary}
+uses	188	{name="log", index=848, line=153, column=11, role=Field, code=Ordinary}
+uses	189	{name="early", index=850, line=153, column=15, role=Read, code=Ordinary}
+uses	190	{name="CHECKSUM_AT", index=852, line=153, column=25, role=Read, code=Ordinary}
+uses	191	{name="CHECK_AT", index=856, line=153, column=59, role=Read, code=Ordinary}
+uses	192	{name="early", index=860, line=153, column=86, role=Read, code=Ordinary}
+uses	193	{name="CHECK_AT", index=866, line=153, column=132, role=Read, code=Ordinary}
+uses	194	{name="early", index=870, line=153, column=159, role=Read, code=Ordinary}
+uses	195	{name="CHECKSUM_AT", index=874, line=153, column=178, role=Read, code=Ordinary}
+uses	196	{name="console", index=877, line=154, column=3, role=Read, code=Ordinary}
+uses	197	{name="log", index=879, line=154, column=11, role=Field, code=Ordinary}
+uses	198	{name="bank", index=883, line=154, column=27, role=Read, code=Ordinary}
+uses	199	{name="ledger", index=885, line=154, column=32, role=Field, code=Ordinary}
+uses	200	{name="audits", index=887, line=154, column=39, role=Field, code=Ordinary}
+uses	201	{name="bank", index=891, line=154, column=66, role=Read, code=Ordinary}
+uses	202	{name="ledger", index=893, line=154, column=71, role=Field, code=Ordinary}
+uses	203	{name="unbalanced", index=895, line=154, column=78, role=Field, code=Ordinary}
+uses	204	{name="console", index=898, line=155, column=3, role=Read, code=Ordinary}
+uses	205	{name="log", index=900, line=155, column=11, role=Field, code=Ordinary}
+uses	206	{name="TRANSFERS", index=904, line=155, column=25, role=Read, code=Ordinary}
+uses	207	{name="checksum", index=908, line=155, column=69, role=Read, code=Ordinary}
+uses	208	{name="bank", index=911, line=155, column=83, role=Read, code=Ordinary}
+uses	209	{name="accounts", index=913, line=155, column=88, role=Field, code=Ordinary}
+uses	210	{name="race", index=918, line=158, column=1, role=Read, code=Ordinary}
+constants	19
+constants	0	1
+constants	1	8
+constants	2	15
+constants	3	22
+constants	4	29
+constants	5	36
+constants	6	43
+constants	7	50
+constants	8	57
+constants	9	64
+constants	10	325
+constants	11	362
+constants	12	457
+constants	13	515
+constants	14	582
+constants	15	597
+constants	16	612
+constants	17	763
+constants	18	822
+ghost_names	0
+ghost_fields	0
+loops	6
+loops	0	{first=322, past=335}
+loops	1	{first=359, past=424}
+loops	2	{first=454, past=482}
+loops	3	{first=512, past=544}
+loops	4	{first=574, past=703}
+loops	5	{first=730, past=762}
+bodies	12
+bodies	0	{first=114, past=126}
+bodies	1	{first=136, past=148}
+bodies	2	{first=158, past=192}
+bodies	3	{first=210, past=216}
+bodies	4	{first=223, past=242}
+bodies	5	{first=290, past=301}
+bodies	6	{first=315, past=338}
+bodies	7	{first=352, past=427}
+bodies	8	{first=447, past=485}
+bodies	9	{first=505, past=547}
+bodies	10	{first=567, past=706}
+bodies	11	{first=712, past=917}
+loop_bodies	6
+loop_bodies	0	{line=85, first=329, past=335}
+loop_bodies	1	{line=91, first=366, past=424}
+loop_bodies	2	{line=103, first=463, past=482}
+loop_bodies	3	{line=112, first=521, past=544}
+loop_bodies	4	{line=126, first=580, past=703}
+loop_bodies	5	{line=143, first=736, past=762}
+sites	12
+sites	0	{index=329, kind=Grown("total")}
+sites	1	{index=473, kind=Called("withdraw")}
+sites	2	{index=531, kind=Called("deposit")}
+sites	3	{index=590, kind=Called("next")}
+sites	4	{index=605, kind=Called("next")}
+sites	5	{index=620, kind=Called("next")}
+sites	6	{index=656, kind=GrownBy("step")}
+sites	7	{index=739, kind=Called("push")}
+sites	8	{index=757, kind=GrownBy("i")}
+sites	9	{index=848, kind=Called("log")}
+sites	10	{index=879, kind=Called("log")}
+sites	11	{index=900, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	7
+functions	0	{name="opening", first=290, past=301}
+functions	1	{name="audit", first=315, past=338}
+functions	2	{name="checksum", first=352, past=427}
+functions	3	{name="withdrawn", first=447, past=485}
+functions	4	{name="deposited", first=505, past=547}
+functions	5	{name="transfers", first=567, past=706}
+functions	6	{name="race", first=712, past=917}
+bodies_typed	12
+bodies_typed	0	{first=114, past=126, typed=false}
+bodies_typed	1	{first=136, past=148, typed=true}
+bodies_typed	2	{first=158, past=192, typed=true}
+bodies_typed	3	{first=210, past=216, typed=false}
+bodies_typed	4	{first=223, past=242, typed=true}
+bodies_typed	5	{first=290, past=301, typed=true}
+bodies_typed	6	{first=315, past=338, typed=true}
+bodies_typed	7	{first=352, past=427, typed=true}
+bodies_typed	8	{first=447, past=485, typed=true}
+bodies_typed	9	{first=505, past=547, typed=true}
+bodies_typed	10	{first=567, past=706, typed=true}
+bodies_typed	11	{first=712, past=917, typed=false}
+edge_guards	6
+edge_guards	0	{name="opening", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type i: i64", line=79}]}
+edge_guards	1	{name="audit", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_item_1 instanceof Account))", what="type accounts: Account[]", line=83}]}
+edge_guards	2	{name="checksum", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_item_1 instanceof Account))", what="type accounts: Account[]", line=89}]}
+edge_guards	3	{name="withdrawn", guards=[{position=0, test="($kava_is_record($kava_a[0], [\"accounts\", \"ledger\", \"random\"]) && (Array.isArray($kava_a[0].accounts) && $kava_a[0].accounts.every(($kava_item_1) => $kava_item_1 instanceof Account)) && ($kava_is_record($kava_a[0].ledger, [\"total\", \"audits\", \"unbalanced\"]) && $kava_is_i64($kava_a[0].ledger.total) && $kava_is_i64($kava_a[0].ledger.audits) && $kava_is_i64($kava_a[0].ledger.unbalanced)) && $kava_a[0].random instanceof Random)", what="type bank: Bank", line=101}, {position=1, test="$kava_is_i64($kava_a[1])", what="type payer: i64", line=101}, {position=2, test="$kava_is_i64($kava_a[2])", what="type amount: i64", line=101}]}
+edge_guards	4	{name="deposited", guards=[{position=0, test="($kava_is_record($kava_a[0], [\"accounts\", \"ledger\", \"random\"]) && (Array.isArray($kava_a[0].accounts) && $kava_a[0].accounts.every(($kava_item_1) => $kava_item_1 instanceof Account)) && ($kava_is_record($kava_a[0].ledger, [\"total\", \"audits\", \"unbalanced\"]) && $kava_is_i64($kava_a[0].ledger.total) && $kava_is_i64($kava_a[0].ledger.audits) && $kava_is_i64($kava_a[0].ledger.unbalanced)) && $kava_a[0].random instanceof Random)", what="type bank: Bank", line=110}, {position=1, test="$kava_is_i64($kava_a[1])", what="type payee: i64", line=110}, {position=2, test="$kava_is_i64($kava_a[2])", what="type amount: i64", line=110}]}
+edge_guards	5	{name="transfers", guards=[{position=0, test="($kava_is_record($kava_a[0], [\"accounts\", \"ledger\", \"random\"]) && (Array.isArray($kava_a[0].accounts) && $kava_a[0].accounts.every(($kava_item_1) => $kava_item_1 instanceof Account)) && ($kava_is_record($kava_a[0].ledger, [\"total\", \"audits\", \"unbalanced\"]) && $kava_is_i64($kava_a[0].ledger.total) && $kava_is_i64($kava_a[0].ledger.audits) && $kava_is_i64($kava_a[0].ledger.unbalanced)) && $kava_a[0].random instanceof Random)", what="type bank: Bank", line=124}, {position=1, test="$kava_is_i64($kava_a[1])", what="type from: i64", line=124}, {position=2, test="$kava_is_i64($kava_a[2])", what="type to: i64", line=124}]}
+owned_declared	2
+owned_declared	0	{index=714, fixed=false}
+owned_declared	1	{index=775, fixed=false}
+parameter_holds	5
+parameter_holds	0	{site=302, holds=[{name="accounts", hold=Lent}]}
+parameter_holds	1	{site=339, holds=[{name="accounts", hold=Lent}]}
+parameter_holds	2	{site=428, holds=[{name="bank", hold=InOut}, {name="payer", hold=Shared}, {name="amount", hold=Shared}]}
+parameter_holds	3	{site=486, holds=[{name="bank", hold=InOut}, {name="payee", hold=Shared}, {name="amount", hold=Shared}]}
+parameter_holds	4	{site=548, holds=[{name="bank", hold=Owned}, {name="from", hold=Shared}, {name="to", hold=Shared}]}
+argument_holds	8
+argument_holds	0	{index=637, hold=InOut}
+argument_holds	1	{index=647, hold=InOut}
+argument_holds	2	{index=682, hold=Lent}
+argument_holds	3	{index=770, hold=Lent}
+argument_holds	4	{index=814, hold=Owned}
+argument_holds	5	{index=829, hold=Lent}
+argument_holds	6	{index=839, hold=Owned}
+argument_holds	7	{index=911, hold=Lent}
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	23
+typed_names	0	{index=1, shape=i64, text="i64"}
+typed_names	1	{index=8, shape=i64, text="i64"}
+typed_names	2	{index=15, shape=i64, text="i64"}
+typed_names	3	{index=22, shape=i64, text="i64"}
+typed_names	4	{index=29, shape=i64, text="i64"}
+typed_names	5	{index=36, shape=i64, text="i64"}
+typed_names	6	{index=43, shape=i64, text="i64"}
+typed_names	7	{index=50, shape=i64, text="i64"}
+typed_names	8	{index=57, shape=i64, text="i64"}
+typed_names	9	{index=64, shape=i64, text="i64"}
+typed_names	10	{index=316, shape=i64, text="i64"}
+typed_names	11	{index=353, shape=i64, text="i64"}
+typed_names	12	{index=448, shape=i64, text="i64"}
+typed_names	13	{index=506, shape=i64, text="i64"}
+typed_names	14	{index=568, shape=i64, text="i64"}
+typed_names	15	{index=582, shape=i64, text="i64"}
+typed_names	16	{index=597, shape=i64, text="i64"}
+typed_names	17	{index=612, shape=i64, text="i64"}
+typed_names	18	{index=714, shape=Items(Instance("Account")), text="Account[]"}
+typed_names	19	{index=724, shape=i64, text="i64"}
+typed_names	20	{index=763, shape=i64, text="i64"}
+typed_names	21	{index=775, shape=Record([("accounts", Items(Instance("Account"))), ("ledger", Record([("total", i64), ("audits", i64), ("unbalanced", i64)])), ("random", Instance("Random"))]), text="Bank"}
+typed_names	22	{index=822, shape=i64, text="i64"}
+signatures	11
+signatures	0	{site=103, parameters=[{name="name", shape=Typed(string, "string"), rest=false}, {name="balance", shape=Typed(i64, "i64"), rest=false}], result=Untyped}
+signatures	1	{site=127, parameters=[{name="amount", shape=Typed(i64, "i64"), rest=false}], result=Void}
+signatures	2	{site=149, parameters=[{name="amount", shape=Typed(i64, "i64"), rest=false}], result=Typed(boolean, "boolean")}
+signatures	3	{site=203, parameters=[{name="seed", shape=Typed(i64, "i64"), rest=false}], result=Untyped}
+signatures	4	{site=217, parameters=[], result=Typed(i64, "i64")}
+signatures	5	{site=280, parameters=[{name="i", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
+signatures	6	{site=302, parameters=[{name="accounts", shape=Typed(Items(Instance("Account")), "Account[]"), rest=false}], result=Typed(i64, "i64")}
+signatures	7	{site=339, parameters=[{name="accounts", shape=Typed(Items(Instance("Account")), "Account[]"), rest=false}], result=Typed(i64, "i64")}
+signatures	8	{site=428, parameters=[{name="bank", shape=Typed(Record([("accounts", Items(Instance("Account"))), ("ledger", Record([("total", i64), ("audits", i64), ("unbalanced", i64)])), ("random", Instance("Random"))]), "Bank"), rest=false}, {name="payer", shape=Typed(i64, "i64"), rest=false}, {name="amount", shape=Typed(i64, "i64"), rest=false}], result=Typed(boolean, "boolean")}
+signatures	9	{site=486, parameters=[{name="bank", shape=Typed(Record([("accounts", Items(Instance("Account"))), ("ledger", Record([("total", i64), ("audits", i64), ("unbalanced", i64)])), ("random", Instance("Random"))]), "Bank"), rest=false}, {name="payee", shape=Typed(i64, "i64"), rest=false}, {name="amount", shape=Typed(i64, "i64"), rest=false}], result=Typed(boolean, "boolean")}
+signatures	10	{site=548, parameters=[{name="bank", shape=Typed(Record([("accounts", Items(Instance("Account"))), ("ledger", Record([("total", i64), ("audits", i64), ("unbalanced", i64)])), ("random", Instance("Random"))]), "Bank"), rest=false}, {name="from", shape=Typed(i64, "i64"), rest=false}, {name="to", shape=Typed(i64, "i64"), rest=false}], result=Typed(Record([("accounts", Items(Instance("Account"))), ("ledger", Record([("total", i64), ("audits", i64), ("unbalanced", i64)])), ("random", Instance("Random"))]), "Bank")}
+typed_parameters	17
+typed_parameters	0	{index=105, shape=string}
+typed_parameters	1	{index=109, shape=i64}
+typed_parameters	2	{index=129, shape=i64}
+typed_parameters	3	{index=151, shape=i64}
+typed_parameters	4	{index=205, shape=i64}
+typed_parameters	5	{index=283, shape=i64}
+typed_parameters	6	{index=306, shape=Items(Instance("Account"))}
+typed_parameters	7	{index=343, shape=Items(Instance("Account"))}
+typed_parameters	8	{index=432, shape=Record([("accounts", Items(Instance("Account"))), ("ledger", Record([("total", i64), ("audits", i64), ("unbalanced", i64)])), ("random", Instance("Random"))])}
+typed_parameters	9	{index=436, shape=i64}
+typed_parameters	10	{index=440, shape=i64}
+typed_parameters	11	{index=490, shape=Record([("accounts", Items(Instance("Account"))), ("ledger", Record([("total", i64), ("audits", i64), ("unbalanced", i64)])), ("random", Instance("Random"))])}
+typed_parameters	12	{index=494, shape=i64}
+typed_parameters	13	{index=498, shape=i64}
+typed_parameters	14	{index=552, shape=Record([("accounts", Items(Instance("Account"))), ("ledger", Record([("total", i64), ("audits", i64), ("unbalanced", i64)])), ("random", Instance("Random"))])}
+typed_parameters	15	{index=556, shape=i64}
+typed_parameters	16	{index=560, shape=i64}
+typed_fields	6
+typed_fields	0	{class_name="Account", index=73, shape=string, initializer={first=77, past=78}}
+typed_fields	1	{class_name="Account", index=79, shape=i64, initializer={first=83, past=84}}
+typed_fields	2	{class_name="Account", index=85, shape=i64, initializer={first=89, past=90}}
+typed_fields	3	{class_name="Account", index=91, shape=i64, initializer={first=95, past=96}}
+typed_fields	4	{class_name="Account", index=97, shape=i64, initializer={first=101, past=102}}
+typed_fields	5	{class_name="Random", index=197, shape=i64, initializer={first=201, past=202}}
+tree_cuts	12
+tree_cuts	0	{start=1516, end=1520, text=""}
+tree_cuts	1	{start=1529, end=1534, text=""}
+tree_cuts	2	{start=1537, end=1544, text=""}
+tree_cuts	3	{start=1550, end=1554, text=""}
+tree_cuts	4	{start=1557, end=1565, text=""}
+tree_cuts	5	{start=1571, end=1575, text=""}
+tree_cuts	6	{start=1578, end=1589, text=""}
+tree_cuts	7	{start=1595, end=1599, text=""}
+tree_cuts	8	{start=1602, end=1610, text=""}
+tree_cuts	9	{start=1616, end=1620, text=""}
+tree_cuts	10	{start=2116, end=2120, text=""}
+tree_cuts	11	{start=2126, end=2130, text=""}
+expects	0

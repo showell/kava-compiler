@@ -1,0 +1,81 @@
+kava-reader 1
+file	"cost-claim-record-length.kava"
+strip_edits	6
+strip_edits	0	{start=309, end=326, text=""}
+strip_edits	1	{start=327, end=332, text=""}
+strip_edits	2	{start=332, end=354, text=""}
+strip_edits	3	{start=364, end=369, text=""}
+strip_edits	4	{start=387, end=392, text=""}
+strip_edits	5	{start=440, end=483, text=""}
+checked_edits	10
+checked_edits	0	{start=309, end=326, text=""}
+checked_edits	1	{start=327, end=332, text=""}
+checked_edits	2	{start=333, end=333, text="/* "}
+checked_edits	3	{start=354, end=354, text=" */"}
+checked_edits	4	{start=364, end=369, text=""}
+checked_edits	5	{start=374, end=374, text=" if (!($kava_is_i64(s))) $kava_fail(\"kava: type s: i64 failed (cost-claim-record-length.kava, line 5)\");"}
+checked_edits	6	{start=387, end=392, text=""}
+checked_edits	7	{start=427, end=433, text="{ const result ="}
+checked_edits	8	{start=436, end=436, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-claim-record-length.kava, line 4)\"); return result; }"}
+checked_edits	9	{start=440, end=450, text="function $kava_size_total"}
+body_wraps	0
+uses	18
+uses	0	{name="total", index=1, line=4, column=10, role=Bound, code=Ordinary}
+uses	1	{name="r", index=3, line=4, column=16, role=Bound, code=Ordinary}
+uses	2	{name="r", index=16, line=4, column=53, role=Read, code=Clausal}
+uses	3	{name="length", index=18, line=4, column=55, role=Field, code=Clausal}
+uses	4	{name="s", index=22, line=5, column=7, role=Bound, code=Ordinary}
+uses	5	{name="i", index=31, line=6, column=12, role=Bound, code=Ordinary}
+uses	6	{name="i", index=37, line=6, column=24, role=Read, code=Ordinary}
+uses	7	{name="r", index=39, line=6, column=28, role=Read, code=Ordinary}
+uses	8	{name="length", index=41, line=6, column=30, role=Field, code=Ordinary}
+uses	9	{name="i", index=43, line=6, column=38, role=Updated, code=Ordinary}
+uses	10	{name="s", index=46, line=6, column=43, role=Updated, code=Ordinary}
+uses	11	{name="i", index=48, line=6, column=48, role=Read, code=Ordinary}
+uses	12	{name="s", index=51, line=7, column=10, role=Read, code=Ordinary}
+uses	13	{name="n", index=57, line=10, column=12, role=Bound, code=Ordinary}
+uses	14	{name="n", index=65, line=11, column=21, role=Read, code=Ordinary}
+uses	15	{name="console", index=70, line=14, column=1, role=Read, code=Ordinary}
+uses	16	{name="log", index=72, line=14, column=9, role=Field, code=Ordinary}
+uses	17	{name="total", index=74, line=14, column=13, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=28, past=50}
+bodies	2
+bodies	0	{first=21, past=53}
+bodies	1	{first=60, past=69}
+loop_bodies	1
+loop_bodies	0	{line=6, first=46, past=50}
+sites	2
+sites	0	{index=46, kind=Grown("s")}
+sites	1	{index=72, kind=Called("log")}
+cost_claims	1
+cost_claims	0	{name="total", claim={over=Over({class=Linear, size={text="r.length", terms=[Plain({root="r", measure=Length})]}}), token=13, line=4, column=41}, body=Framed({open=356, close=437}), kind=Function, parameters=[{name=Named("r"), shape=Typed(Record([("length", i64)]), "{ length: i64 }"), hold=Shared, rest=false, line=4, index=3}], result_said=true, bound_to=""}
+loop_claims	0
+sizes	1
+sizes	0	"total"
+functions	1
+functions	0	{name="total", first=21, past=53}
+bodies_typed	2
+bodies_typed	0	{first=21, past=53, typed=true}
+bodies_typed	1	{first=60, past=69, typed=false}
+edge_guards	1
+edge_guards	0	{name="total", guards=[{position=0, test="($kava_is_record($kava_a[0], [\"length\"]) && $kava_is_i64($kava_a[0].length))", what="type r: { length: i64 }", line=4}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	2
+typed_names	0	{index=22, shape=i64, text="i64"}
+typed_names	1	{index=31, shape=i64, text="i64"}
+signatures	1
+signatures	0	{site=0, parameters=[{name="r", shape=Typed(Record([("length", i64)]), "{ length: i64 }"), rest=false}], result=Typed(i64, "i64")}
+typed_parameters	1
+typed_parameters	0	{index=3, shape=Record([("length", i64)])}
+typed_fields	0
+tree_cuts	0
+expects	0

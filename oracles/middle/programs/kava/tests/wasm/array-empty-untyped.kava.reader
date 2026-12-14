@@ -1,0 +1,69 @@
+kava-reader 1
+file	"array-empty-untyped.kava"
+strip_edits	2
+strip_edits	0	{start=119, end=129, text=""}
+strip_edits	1	{start=263, end=268, text=""}
+checked_edits	3
+checked_edits	0	{start=119, end=129, text=""}
+checked_edits	1	{start=165, end=165, text=" if (!((Array.isArray(DISTRICTS) && DISTRICTS.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type DISTRICTS: string[] failed (array-empty-untyped.kava, line 3)\");"}
+checked_edits	2	{start=263, end=268, text=""}
+body_wraps	0
+uses	20
+uses	0	{name="DISTRICTS", index=1, line=3, column=7, role=Bound, code=Ordinary}
+uses	1	{name="eldest", index=16, line=4, column=7, role=Bound, code=Ordinary}
+uses	2	{name="d", index=24, line=5, column=12, role=Bound, code=Ordinary}
+uses	3	{name="DISTRICTS", index=26, line=5, column=17, role=Read, code=Ordinary}
+uses	4	{name="eldest", index=28, line=5, column=28, role=Read, code=Ordinary}
+uses	5	{name="push", index=30, line=5, column=35, role=Field, code=Ordinary}
+uses	6	{name="d", index=32, line=5, column=40, role=Read, code=Ordinary}
+uses	7	{name="counts", index=38, line=6, column=7, role=Bound, code=Ordinary}
+uses	8	{name="i", index=46, line=7, column=10, role=Bound, code=Ordinary}
+uses	9	{name="i", index=52, line=7, column=22, role=Read, code=Ordinary}
+uses	10	{name="i", index=56, line=7, column=29, role=Updated, code=Ordinary}
+uses	11	{name="counts", index=59, line=7, column=34, role=Read, code=Ordinary}
+uses	12	{name="push", index=61, line=7, column=41, role=Field, code=Ordinary}
+uses	13	{name="i", index=63, line=7, column=46, role=Read, code=Ordinary}
+uses	14	{name="console", index=68, line=8, column=1, role=Read, code=Ordinary}
+uses	15	{name="log", index=70, line=8, column=9, role=Field, code=Ordinary}
+uses	16	{name="eldest", index=72, line=8, column=13, role=Read, code=Ordinary}
+uses	17	{name="length", index=74, line=8, column=20, role=Field, code=Ordinary}
+uses	18	{name="eldest", index=76, line=8, column=28, role=Read, code=Ordinary}
+uses	19	{name="counts", index=81, line=8, column=39, role=Read, code=Ordinary}
+constants	4
+constants	0	1
+constants	1	16
+constants	2	24
+constants	3	38
+ghost_names	0
+ghost_fields	0
+loops	2
+loops	0	{first=21, past=37}
+loops	1	{first=43, past=68}
+bodies	0
+loop_bodies	2
+loop_bodies	0	{line=5, first=28, past=37}
+loop_bodies	1	{line=7, first=59, past=68}
+sites	3
+sites	0	{index=30, kind=Called("push")}
+sites	1	{index=61, kind=Called("push")}
+sites	2	{index=70, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	0
+bodies_typed	0
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	2
+typed_names	0	{index=1, shape=Items(string), text="string[]"}
+typed_names	1	{index=46, shape=i32, text="i32"}
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

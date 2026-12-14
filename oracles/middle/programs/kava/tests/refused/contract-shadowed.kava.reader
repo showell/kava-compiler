@@ -1,0 +1,90 @@
+kava-reader 1
+file	"contract-shadowed.kava"
+strip_edits	7
+strip_edits	0	{start=592, end=597, text=""}
+strip_edits	1	{start=597, end=633, text=""}
+strip_edits	2	{start=669, end=674, text=""}
+strip_edits	3	{start=675, end=680, text=""}
+strip_edits	4	{start=680, end=706, text=""}
+strip_edits	5	{start=740, end=745, text=""}
+strip_edits	6	{start=766, end=771, text=""}
+checked_edits	15
+checked_edits	0	{start=592, end=597, text=""}
+checked_edits	1	{start=597, end=633, text=""}
+checked_edits	2	{start=638, end=644, text="{ const result ="}
+checked_edits	3	{start=647, end=647, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-shadowed.kava, line 6)\"); return result; }"}
+checked_edits	4	{start=669, end=674, text=""}
+checked_edits	5	{start=675, end=680, text=""}
+checked_edits	6	{start=680, end=706, text=""}
+checked_edits	7	{start=711, end=717, text="{ const result ="}
+checked_edits	8	{start=720, end=720, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-shadowed.kava, line 10)\"); return result; }"}
+checked_edits	9	{start=740, end=745, text=""}
+checked_edits	10	{start=766, end=771, text=""}
+checked_edits	11	{start=778, end=784, text="{ const result ="}
+checked_edits	12	{start=789, end=789, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-shadowed.kava, line 15)\"); return result; }"}
+checked_edits	13	{start=796, end=802, text="{ const result ="}
+checked_edits	14	{start=820, end=820, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (contract-shadowed.kava, line 14)\"); return result; }"}
+body_wraps	0
+uses	16
+uses	0	{name="small", index=1, line=6, column=10, role=Bound, code=Ordinary}
+uses	1	{name="result", index=9, line=6, column=36, role=Read, code=Clausal}
+uses	2	{name="result", index=11, line=6, column=46, role=Read, code=Clausal}
+uses	3	{name="digit16", index=20, line=10, column=10, role=Bound, code=Ordinary}
+uses	4	{name="d", index=22, line=10, column=18, role=Bound, code=Ordinary}
+uses	5	{name="d", index=31, line=10, column=45, role=Read, code=Clausal}
+uses	6	{name="d", index=33, line=10, column=50, role=Read, code=Clausal}
+uses	7	{name="d", index=38, line=11, column=10, role=Read, code=Ordinary}
+uses	8	{name="outer", index=42, line=14, column=10, role=Bound, code=Ordinary}
+uses	9	{name="small", index=49, line=15, column=12, role=Bound, code=Ordinary}
+uses	10	{name="digit16", index=60, line=18, column=10, role=Read, code=Ordinary}
+uses	11	{name="small", index=62, line=18, column=18, role=Read, code=Ordinary}
+uses	12	{name="console", index=68, line=21, column=1, role=Read, code=Ordinary}
+uses	13	{name="log", index=70, line=21, column=9, role=Field, code=Ordinary}
+uses	14	{name="outer", index=72, line=21, column=13, role=Read, code=Ordinary}
+uses	15	{name="small", index=76, line=21, column=22, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	4
+bodies	0	{first=15, past=18}
+bodies	1	{first=37, past=40}
+bodies	2	{first=55, past=58}
+bodies	3	{first=48, past=67}
+loop_bodies	0
+sites	1
+sites	0	{index=70, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	4
+functions	0	{name="small", first=15, past=18}
+functions	1	{name="digit16", first=37, past=40}
+functions	2	{name="small", first=55, past=58}
+functions	3	{name="outer", first=48, past=67}
+bodies_typed	4
+bodies_typed	0	{first=15, past=18, typed=true}
+bodies_typed	1	{first=37, past=40, typed=true}
+bodies_typed	2	{first=55, past=58, typed=true}
+bodies_typed	3	{first=48, past=67, typed=true}
+edge_guards	1
+edge_guards	0	{name="digit16", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type d: i32", line=10}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	2
+contracted_functions	0	{site=0, name="small", parameters=[], clauses=[{word=Ensures, text="0 <= result && result <= 10", at=6}]}
+contracted_functions	1	{site=19, name="digit16", parameters=[{name="d", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= d && d < 16", at=28}]}
+typed_names	0
+signatures	4
+signatures	0	{site=0, parameters=[], result=Typed(i32, "i32")}
+signatures	1	{site=19, parameters=[{name="d", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
+signatures	2	{site=41, parameters=[], result=Typed(i32, "i32")}
+signatures	3	{site=48, parameters=[], result=Typed(i32, "i32")}
+typed_parameters	1
+typed_parameters	0	{index=22, shape=i32}
+typed_fields	0
+tree_cuts	0
+expects	0

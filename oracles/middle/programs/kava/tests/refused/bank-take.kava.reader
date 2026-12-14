@@ -1,0 +1,91 @@
+kava-reader 1
+file	"bank-take.kava"
+strip_edits	8
+strip_edits	0	{start=510, end=515, text=""}
+strip_edits	1	{start=542, end=547, text=""}
+strip_edits	2	{start=586, end=590, text=""}
+strip_edits	3	{start=602, end=613, text=""}
+strip_edits	4	{start=659, end=668, text=""}
+strip_edits	5	{start=698, end=707, text=""}
+strip_edits	6	{start=782, end=786, text=""}
+strip_edits	7	{start=808, end=812, text=""}
+checked_edits	12
+checked_edits	0	{start=510, end=515, text=""}
+checked_edits	1	{start=542, end=547, text=""}
+checked_edits	2	{start=550, end=550, text=" if (!($kava_is_i64(balance))) $kava_fail(\"kava: type balance: i64 failed (bank-take.kava, line 9)\");"}
+checked_edits	3	{start=586, end=590, text=""}
+checked_edits	4	{start=602, end=613, text=""}
+checked_edits	5	{start=649, end=649, text=" if (!((Array.isArray(accounts) && accounts.every(($kava_item_1) => $kava_item_1 instanceof Account)))) $kava_fail(\"kava: type accounts: Account[] failed (bank-take.kava, line 14)\");"}
+checked_edits	6	{start=659, end=668, text=""}
+checked_edits	7	{start=688, end=688, text=" if (!(payee instanceof Account)) $kava_fail(\"kava: type payee: Account failed (bank-take.kava, line 15)\");"}
+checked_edits	8	{start=698, end=707, text=""}
+checked_edits	9	{start=727, end=727, text=" if (!(payer instanceof Account)) $kava_fail(\"kava: type payer: Account failed (bank-take.kava, line 16)\");"}
+checked_edits	10	{start=782, end=791, text="((v) => (payer = $kava_poison(\"kava: payer is spent: it was handed over (bank-take.kava, line 19)\"), v))($kava_live(payer))"}
+checked_edits	11	{start=808, end=817, text="((v) => (payee = $kava_poison(\"kava: payee is spent: it was handed over (bank-take.kava, line 20)\"), v))($kava_live(payee))"}
+body_wraps	0
+uses	23
+uses	0	{name="Account", index=1, line=7, column=7, role=Bound, code=Ordinary}
+uses	1	{name="balance", index=11, line=9, column=15, role=Bound, code=Ordinary}
+uses	2	{name="balance", index=18, line=10, column=10, role=FieldWritten, code=Ordinary}
+uses	3	{name="balance", index=20, line=10, column=20, role=Read, code=Ordinary}
+uses	4	{name="accounts", index=26, line=14, column=9, role=Bound, code=Ordinary}
+uses	5	{name="Account", index=34, line=14, column=36, role=Read, code=Ordinary}
+uses	6	{name="Account", index=40, line=14, column=52, role=Read, code=Ordinary}
+uses	7	{name="payee", index=47, line=15, column=5, role=Bound, code=Ordinary}
+uses	8	{name="accounts", index=51, line=15, column=22, role=Read, code=Ordinary}
+uses	9	{name="take", index=53, line=15, column=31, role=Field, code=Ordinary}
+uses	10	{name="payer", index=59, line=16, column=5, role=Bound, code=Ordinary}
+uses	11	{name="accounts", index=63, line=16, column=22, role=Read, code=Ordinary}
+uses	12	{name="take", index=65, line=16, column=31, role=Field, code=Ordinary}
+uses	13	{name="payer", index=70, line=17, column=1, role=Read, code=Ordinary}
+uses	14	{name="balance", index=72, line=17, column=7, role=FieldWritten, code=Ordinary}
+uses	15	{name="payee", index=76, line=18, column=1, role=Read, code=Ordinary}
+uses	16	{name="balance", index=78, line=18, column=7, role=FieldWritten, code=Ordinary}
+uses	17	{name="accounts", index=82, line=19, column=1, role=Read, code=Ordinary}
+uses	18	{name="push", index=84, line=19, column=10, role=Field, code=Ordinary}
+uses	19	{name="payer", index=87, line=19, column=19, role=Handed, code=Ordinary}
+uses	20	{name="accounts", index=90, line=20, column=1, role=Read, code=Ordinary}
+uses	21	{name="push", index=92, line=20, column=10, role=Field, code=Ordinary}
+uses	22	{name="payee", index=95, line=20, column=19, role=Handed, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=16, past=22}
+loop_bodies	0
+sites	4
+sites	0	{index=53, kind=Called("take")}
+sites	1	{index=65, kind=Called("take")}
+sites	2	{index=84, kind=Called("push")}
+sites	3	{index=92, kind=Called("push")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	0
+bodies_typed	1
+bodies_typed	0	{first=16, past=22, typed=false}
+edge_guards	0
+owned_declared	1
+owned_declared	0	{index=26, fixed=false}
+parameter_holds	0
+argument_holds	2
+argument_holds	0	{index=87, hold=Owned}
+argument_holds	1	{index=95, hold=Owned}
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	3
+typed_names	0	{index=26, shape=Items(Instance("Account")), text="Account[]"}
+typed_names	1	{index=47, shape=Instance("Account"), text="Account"}
+typed_names	2	{index=59, shape=Instance("Account"), text="Account"}
+signatures	1
+signatures	0	{site=9, parameters=[{name="balance", shape=Typed(i64, "i64"), rest=false}], result=Untyped}
+typed_parameters	1
+typed_parameters	0	{index=11, shape=i64}
+typed_fields	1
+typed_fields	0	{class_name="Account", index=3, shape=i64, initializer={first=7, past=8}}
+tree_cuts	2
+tree_cuts	0	{start=503, end=510, text=""}
+tree_cuts	1	{start=516, end=520, text=""}
+expects	0

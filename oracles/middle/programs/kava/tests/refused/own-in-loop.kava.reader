@@ -1,0 +1,52 @@
+kava-reader 1
+file	"own-in-loop.kava"
+strip_edits	2
+strip_edits	0	{start=126, end=130, text=""}
+strip_edits	1	{start=214, end=218, text=""}
+checked_edits	2
+checked_edits	0	{start=126, end=130, text=""}
+checked_edits	1	{start=214, end=220, text="((v) => (xs = $kava_poison(\"kava: xs is spent: it was handed over (own-in-loop.kava, line 5)\"), v))($kava_live(xs))"}
+body_wraps	0
+uses	10
+uses	0	{name="keep", index=1, line=2, column=10, role=Bound, code=Ordinary}
+uses	1	{name="list", index=4, line=2, column=19, role=Bound, code=Ordinary}
+uses	2	{name="list", index=8, line=2, column=34, role=Read, code=Ordinary}
+uses	3	{name="length", index=10, line=2, column=39, role=Field, code=Ordinary}
+uses	4	{name="xs", index=14, line=3, column=5, role=Bound, code=Ordinary}
+uses	5	{name="i", index=25, line=4, column=10, role=Bound, code=Ordinary}
+uses	6	{name="i", index=29, line=4, column=17, role=Read, code=Ordinary}
+uses	7	{name="i", index=33, line=4, column=24, role=Updated, code=Ordinary}
+uses	8	{name="keep", index=37, line=5, column=3, role=Read, code=Ordinary}
+uses	9	{name="xs", index=40, line=5, column=12, role=Handed, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=22, past=44}
+bodies	1
+bodies	0	{first=7, past=12}
+loop_bodies	1
+loop_bodies	0	{line=4, first=36, past=44}
+sites	0
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="keep", first=7, past=12}
+bodies_typed	1
+bodies_typed	0	{first=7, past=12, typed=false}
+edge_guards	0
+owned_declared	0
+parameter_holds	1
+parameter_holds	0	{site=0, holds=[{name="list", hold=Owned}]}
+argument_holds	1
+argument_holds	0	{index=40, hold=Owned}
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

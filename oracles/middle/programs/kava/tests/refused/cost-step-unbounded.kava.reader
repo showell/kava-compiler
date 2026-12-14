@@ -1,0 +1,88 @@
+kava-reader 1
+file	"cost-step-unbounded.kava"
+strip_edits	8
+strip_edits	0	{start=258, end=263, text=""}
+strip_edits	1	{start=269, end=274, text=""}
+strip_edits	2	{start=275, end=280, text=""}
+strip_edits	3	{start=280, end=309, text=""}
+strip_edits	4	{start=309, end=324, text=""}
+strip_edits	5	{start=334, end=339, text=""}
+strip_edits	6	{start=357, end=362, text=""}
+strip_edits	7	{start=406, end=442, text=""}
+checked_edits	12
+checked_edits	0	{start=258, end=263, text=""}
+checked_edits	1	{start=269, end=274, text=""}
+checked_edits	2	{start=275, end=280, text=""}
+checked_edits	3	{start=280, end=309, text=""}
+checked_edits	4	{start=310, end=310, text="/* "}
+checked_edits	5	{start=324, end=324, text=" */"}
+checked_edits	6	{start=334, end=339, text=""}
+checked_edits	7	{start=344, end=344, text=" if (!($kava_is_i32(t))) $kava_fail(\"kava: type t: i32 failed (cost-step-unbounded.kava, line 3)\");"}
+checked_edits	8	{start=357, end=362, text=""}
+checked_edits	9	{start=393, end=399, text="{ const result ="}
+checked_edits	10	{start=402, end=402, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (cost-step-unbounded.kava, line 2)\"); return result; }"}
+checked_edits	11	{start=406, end=418, text="function $kava_size_strided"}
+body_wraps	0
+uses	19
+uses	0	{name="strided", index=1, line=2, column=10, role=Bound, code=Ordinary}
+uses	1	{name="n", index=3, line=2, column=18, role=Bound, code=Ordinary}
+uses	2	{name="step", index=7, line=2, column=26, role=Bound, code=Ordinary}
+uses	3	{name="n", index=16, line=2, column=56, role=Read, code=Clausal}
+uses	4	{name="step", index=18, line=2, column=61, role=Read, code=Clausal}
+uses	5	{name="n", index=24, line=2, column=83, role=Read, code=Clausal}
+uses	6	{name="t", index=28, line=3, column=7, role=Bound, code=Ordinary}
+uses	7	{name="i", index=37, line=4, column=12, role=Bound, code=Ordinary}
+uses	8	{name="i", index=43, line=4, column=24, role=Read, code=Ordinary}
+uses	9	{name="n", index=45, line=4, column=28, role=Read, code=Ordinary}
+uses	10	{name="i", index=47, line=4, column=31, role=Updated, code=Ordinary}
+uses	11	{name="step", index=49, line=4, column=36, role=Read, code=Ordinary}
+uses	12	{name="t", index=51, line=4, column=42, role=Updated, code=Ordinary}
+uses	13	{name="t", index=55, line=5, column=10, role=Read, code=Ordinary}
+uses	14	{name="n", index=61, line=8, column=14, role=Bound, code=Ordinary}
+uses	15	{name="n", index=66, line=9, column=11, role=Read, code=Ordinary}
+uses	16	{name="console", index=72, line=12, column=1, role=Read, code=Ordinary}
+uses	17	{name="log", index=74, line=12, column=9, role=Field, code=Ordinary}
+uses	18	{name="strided", index=76, line=12, column=13, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=34, past=54}
+bodies	2
+bodies	0	{first=27, past=57}
+bodies	1	{first=64, past=71}
+loop_bodies	1
+loop_bodies	0	{line=4, first=51, past=54}
+sites	2
+sites	0	{index=47, kind=Grown("i")}
+sites	1	{index=74, kind=Called("log")}
+cost_claims	1
+cost_claims	0	{name="strided", claim={over=Over({class=Linear, size={text="n", terms=[Plain({root="n", measure=Value})]}}), token=21, line=2, column=71}, body=Framed({open=326, close=403}), kind=Function, parameters=[{name=Named("n"), shape=Typed(i32, "i32"), hold=Shared, rest=false, line=2, index=3}, {name=Named("step"), shape=Typed(i32, "i32"), hold=Shared, rest=false, line=2, index=7}], result_said=true, bound_to=""}
+loop_claims	0
+sizes	1
+sizes	0	"strided"
+functions	1
+functions	0	{name="strided", first=27, past=57}
+bodies_typed	2
+bodies_typed	0	{first=27, past=57, typed=true}
+bodies_typed	1	{first=64, past=71, typed=false}
+edge_guards	1
+edge_guards	0	{name="strided", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=2}, {position=1, test="$kava_is_i32($kava_a[1])", what="type step: i32", line=2}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	1
+contracted_functions	0	{site=0, name="strided", parameters=[{name="n", shape=Typed(i32, "i32")}, {name="step", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= n && step >= 0", at=13}]}
+typed_names	2
+typed_names	0	{index=28, shape=i32, text="i32"}
+typed_names	1	{index=37, shape=i32, text="i32"}
+signatures	1
+signatures	0	{site=0, parameters=[{name="n", shape=Typed(i32, "i32"), rest=false}, {name="step", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
+typed_parameters	2
+typed_parameters	0	{index=3, shape=i32}
+typed_parameters	1	{index=7, shape=i32}
+typed_fields	0
+tree_cuts	0
+expects	0

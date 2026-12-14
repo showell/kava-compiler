@@ -1,0 +1,56 @@
+kava-reader 1
+file	"argv-constants-call.kava"
+strip_edits	0
+checked_edits	0
+body_wraps	0
+uses	16
+uses	0	{name="first", index=1, line=6, column=10, role=Bound, code=Ordinary}
+uses	1	{name="Number", index=6, line=7, column=10, role=Read, code=Ordinary}
+uses	2	{name="process", index=8, line=7, column=17, role=Read, code=Ordinary}
+uses	3	{name="argv", index=10, line=7, column=25, role=Field, code=Ordinary}
+uses	4	{name="rounds", index=20, line=9, column=7, role=Bound, code=Ordinary}
+uses	5	{name="first", index=22, line=9, column=16, role=Read, code=Ordinary}
+uses	6	{name="BASE", index=27, line=10, column=7, role=Bound, code=Ordinary}
+uses	7	{name="plusBase", index=32, line=11, column=10, role=Bound, code=Ordinary}
+uses	8	{name="x", index=34, line=11, column=19, role=Bound, code=Ordinary}
+uses	9	{name="x", index=38, line=12, column=10, role=Read, code=Ordinary}
+uses	10	{name="BASE", index=40, line=12, column=14, role=Read, code=Ordinary}
+uses	11	{name="console", index=43, line=14, column=1, role=Read, code=Ordinary}
+uses	12	{name="log", index=45, line=14, column=9, role=Field, code=Ordinary}
+uses	13	{name="rounds", index=47, line=14, column=13, role=Read, code=Ordinary}
+uses	14	{name="plusBase", index=49, line=14, column=21, role=Read, code=Ordinary}
+uses	15	{name="rounds", index=51, line=14, column=30, role=Read, code=Ordinary}
+constants	2
+constants	0	20
+constants	1	27
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	2
+bodies	0	{first=5, past=18}
+bodies	1	{first=37, past=42}
+loop_bodies	0
+sites	1
+sites	0	{index=45, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	2
+functions	0	{name="first", first=5, past=18}
+functions	1	{name="plusBase", first=37, past=42}
+bodies_typed	2
+bodies_typed	0	{first=5, past=18, typed=false}
+bodies_typed	1	{first=37, past=42, typed=false}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

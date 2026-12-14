@@ -1,0 +1,143 @@
+kava-reader 1
+file	"boolean-locals.kava"
+strip_edits	9
+strip_edits	0	{start=145, end=154, text=""}
+strip_edits	1	{start=169, end=174, text=""}
+strip_edits	2	{start=266, end=275, text=""}
+strip_edits	3	{start=295, end=300, text=""}
+strip_edits	4	{start=394, end=403, text=""}
+strip_edits	5	{start=421, end=430, text=""}
+strip_edits	6	{start=570, end=579, text=""}
+strip_edits	7	{start=598, end=603, text=""}
+strip_edits	8	{start=668, end=677, text=""}
+checked_edits	16
+checked_edits	0	{start=145, end=154, text=""}
+checked_edits	1	{start=163, end=163, text=" if (!(typeof done === \"boolean\")) $kava_fail(\"kava: type done: boolean failed (boolean-locals.kava, line 3)\");"}
+checked_edits	2	{start=169, end=174, text=""}
+checked_edits	3	{start=179, end=179, text=" if (!($kava_is_i32(n))) $kava_fail(\"kava: type n: i32 failed (boolean-locals.kava, line 4)\");"}
+checked_edits	4	{start=266, end=275, text=""}
+checked_edits	5	{start=284, end=284, text=" if (!(typeof seen === \"boolean\")) $kava_fail(\"kava: type seen: boolean failed (boolean-locals.kava, line 10)\");"}
+checked_edits	6	{start=295, end=300, text=""}
+checked_edits	7	{start=394, end=403, text=""}
+checked_edits	8	{start=412, end=412, text=" if (!(typeof yes === \"boolean\")) $kava_fail(\"kava: type yes: boolean failed (boolean-locals.kava, line 15)\");"}
+checked_edits	9	{start=421, end=430, text=""}
+checked_edits	10	{start=439, end=439, text=" if (!(typeof no === \"boolean\")) $kava_fail(\"kava: type no: boolean failed (boolean-locals.kava, line 16)\");"}
+checked_edits	11	{start=570, end=579, text=""}
+checked_edits	12	{start=587, end=587, text=" if (!(typeof flip === \"boolean\")) $kava_fail(\"kava: type flip: boolean failed (boolean-locals.kava, line 19)\");"}
+checked_edits	13	{start=598, end=603, text=""}
+checked_edits	14	{start=668, end=677, text=""}
+checked_edits	15	{start=684, end=684, text=" if (!(typeof both === \"boolean\")) $kava_fail(\"kava: type both: boolean failed (boolean-locals.kava, line 24)\");"}
+body_wraps	0
+uses	63
+uses	0	{name="done", index=1, line=3, column=5, role=Bound, code=Ordinary}
+uses	1	{name="n", index=8, line=4, column=5, role=Bound, code=Ordinary}
+uses	2	{name="done", index=17, line=5, column=9, role=Read, code=Ordinary}
+uses	3	{name="n", index=20, line=6, column=3, role=Updated, code=Ordinary}
+uses	4	{name="n", index=25, line=7, column=7, role=Read, code=Ordinary}
+uses	5	{name="n", index=27, line=7, column=11, role=Read, code=Ordinary}
+uses	6	{name="done", index=31, line=7, column=19, role=Assigned, code=Ordinary}
+uses	7	{name="console", index=36, line=9, column=1, role=Read, code=Ordinary}
+uses	8	{name="log", index=38, line=9, column=9, role=Field, code=Ordinary}
+uses	9	{name="done", index=40, line=9, column=13, role=Read, code=Ordinary}
+uses	10	{name="n", index=42, line=9, column=19, role=Read, code=Ordinary}
+uses	11	{name="seen", index=46, line=10, column=5, role=Bound, code=Ordinary}
+uses	12	{name="i", index=55, line=11, column=10, role=Bound, code=Ordinary}
+uses	13	{name="i", index=61, line=11, column=22, role=Read, code=Ordinary}
+uses	14	{name="i", index=65, line=11, column=30, role=Updated, code=Ordinary}
+uses	15	{name="i", index=71, line=12, column=7, role=Read, code=Ordinary}
+uses	16	{name="seen", index=75, line=12, column=16, role=Assigned, code=Ordinary}
+uses	17	{name="console", index=80, line=14, column=1, role=Read, code=Ordinary}
+uses	18	{name="log", index=82, line=14, column=9, role=Field, code=Ordinary}
+uses	19	{name="seen", index=84, line=14, column=13, role=Read, code=Ordinary}
+uses	20	{name="seen", index=87, line=14, column=20, role=Read, code=Ordinary}
+uses	21	{name="seen", index=91, line=14, column=28, role=Read, code=Ordinary}
+uses	22	{name="yes", index=95, line=15, column=7, role=Bound, code=Ordinary}
+uses	23	{name="no", index=104, line=16, column=7, role=Bound, code=Ordinary}
+uses	24	{name="console", index=112, line=17, column=1, role=Read, code=Ordinary}
+uses	25	{name="log", index=114, line=17, column=9, role=Field, code=Ordinary}
+uses	26	{name="yes", index=116, line=17, column=13, role=Read, code=Ordinary}
+uses	27	{name="no", index=118, line=17, column=20, role=Read, code=Ordinary}
+uses	28	{name="yes", index=120, line=17, column=24, role=Read, code=Ordinary}
+uses	29	{name="no", index=122, line=17, column=31, role=Read, code=Ordinary}
+uses	30	{name="no", index=124, line=17, column=35, role=Read, code=Ordinary}
+uses	31	{name="no", index=126, line=17, column=41, role=Read, code=Ordinary}
+uses	32	{name="yes", index=128, line=17, column=45, role=Read, code=Ordinary}
+uses	33	{name="yes", index=130, line=17, column=52, role=Read, code=Ordinary}
+uses	34	{name="console", index=133, line=18, column=1, role=Read, code=Ordinary}
+uses	35	{name="log", index=135, line=18, column=9, role=Field, code=Ordinary}
+uses	36	{name="yes", index=137, line=18, column=13, role=Read, code=Ordinary}
+uses	37	{name="no", index=139, line=18, column=21, role=Read, code=Ordinary}
+uses	38	{name="yes", index=141, line=18, column=25, role=Read, code=Ordinary}
+uses	39	{name="no", index=143, line=18, column=33, role=Read, code=Ordinary}
+uses	40	{name="yes", index=145, line=18, column=37, role=Read, code=Ordinary}
+uses	41	{name="no", index=149, line=18, column=51, role=Read, code=Ordinary}
+uses	42	{name="flip", index=155, line=19, column=5, role=Bound, code=Ordinary}
+uses	43	{name="i", index=164, line=20, column=10, role=Bound, code=Ordinary}
+uses	44	{name="i", index=170, line=20, column=22, role=Read, code=Ordinary}
+uses	45	{name="i", index=174, line=20, column=29, role=Updated, code=Ordinary}
+uses	46	{name="flip", index=178, line=21, column=3, role=Assigned, code=Ordinary}
+uses	47	{name="flip", index=181, line=21, column=11, role=Read, code=Ordinary}
+uses	48	{name="console", index=184, line=23, column=1, role=Read, code=Ordinary}
+uses	49	{name="log", index=186, line=23, column=9, role=Field, code=Ordinary}
+uses	50	{name="flip", index=188, line=23, column=13, role=Read, code=Ordinary}
+uses	51	{name="both", index=192, line=24, column=5, role=Bound, code=Ordinary}
+uses	52	{name="yes", index=196, line=24, column=21, role=Read, code=Ordinary}
+uses	53	{name="both", index=198, line=25, column=1, role=Assigned, code=Ordinary}
+uses	54	{name="both", index=200, line=25, column=8, role=Read, code=Ordinary}
+uses	55	{name="no", index=203, line=25, column=17, role=Read, code=Ordinary}
+uses	56	{name="console", index=205, line=26, column=1, role=Read, code=Ordinary}
+uses	57	{name="log", index=207, line=26, column=9, role=Field, code=Ordinary}
+uses	58	{name="both", index=209, line=26, column=13, role=Read, code=Ordinary}
+uses	59	{name="seen", index=214, line=27, column=5, role=Read, code=Ordinary}
+uses	60	{name="done", index=216, line=27, column=13, role=Read, code=Ordinary}
+uses	61	{name="console", index=218, line=27, column=19, role=Read, code=Ordinary}
+uses	62	{name="log", index=220, line=27, column=27, role=Field, code=Ordinary}
+constants	2
+constants	0	95
+constants	1	104
+ghost_names	0
+ghost_fields	0
+loops	3
+loops	0	{first=14, past=36}
+loops	1	{first=52, past=80}
+loops	2	{first=161, past=184}
+bodies	0
+loop_bodies	3
+loop_bodies	0	{line=5, first=19, past=36}
+loop_bodies	1	{line=11, first=68, past=80}
+loop_bodies	2	{line=20, first=177, past=184}
+sites	7
+sites	0	{index=38, kind=Called("log")}
+sites	1	{index=82, kind=Called("log")}
+sites	2	{index=114, kind=Called("log")}
+sites	3	{index=135, kind=Called("log")}
+sites	4	{index=186, kind=Called("log")}
+sites	5	{index=207, kind=Called("log")}
+sites	6	{index=220, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	0
+bodies_typed	0
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	9
+typed_names	0	{index=1, shape=boolean, text="boolean"}
+typed_names	1	{index=8, shape=i32, text="i32"}
+typed_names	2	{index=46, shape=boolean, text="boolean"}
+typed_names	3	{index=55, shape=i32, text="i32"}
+typed_names	4	{index=95, shape=boolean, text="boolean"}
+typed_names	5	{index=104, shape=boolean, text="boolean"}
+typed_names	6	{index=155, shape=boolean, text="boolean"}
+typed_names	7	{index=164, shape=i32, text="i32"}
+typed_names	8	{index=192, shape=boolean, text="boolean"}
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

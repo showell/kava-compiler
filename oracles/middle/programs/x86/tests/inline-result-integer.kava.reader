@@ -1,0 +1,99 @@
+kava-reader 1
+file	"inline-result-integer.kava"
+strip_edits	0
+checked_edits	0
+body_wraps	0
+uses	48
+uses	0	{name="bucket", index=1, line=6, column=10, role=Bound, code=Ordinary}
+uses	1	{name="n", index=3, line=6, column=17, role=Bound, code=Ordinary}
+uses	2	{name="n", index=8, line=7, column=7, role=Read, code=Ordinary}
+uses	3	{name="n", index=17, line=8, column=7, role=Read, code=Ordinary}
+uses	4	{name="n", index=26, line=9, column=7, role=Read, code=Ordinary}
+uses	5	{name="clamp", index=38, line=13, column=10, role=Bound, code=Ordinary}
+uses	6	{name="x", index=40, line=13, column=16, role=Bound, code=Ordinary}
+uses	7	{name="x", index=45, line=14, column=7, role=Read, code=Ordinary}
+uses	8	{name="x", index=54, line=15, column=7, role=Read, code=Ordinary}
+uses	9	{name="x", index=62, line=16, column=10, role=Read, code=Ordinary}
+uses	10	{name="main", index=66, line=19, column=10, role=Bound, code=Ordinary}
+uses	11	{name="counts", index=71, line=20, column=9, role=Bound, code=Ordinary}
+uses	12	{name="names", index=84, line=21, column=9, role=Bound, code=Ordinary}
+uses	13	{name="odd", index=97, line=22, column=7, role=Bound, code=Ordinary}
+uses	14	{name="total", index=102, line=23, column=7, role=Bound, code=Ordinary}
+uses	15	{name="i", index=109, line=24, column=12, role=Bound, code=Ordinary}
+uses	16	{name="i", index=113, line=24, column=19, role=Read, code=Ordinary}
+uses	17	{name="i", index=117, line=24, column=29, role=Assigned, code=Ordinary}
+uses	18	{name="i", index=119, line=24, column=33, role=Read, code=Ordinary}
+uses	19	{name="b", index=125, line=25, column=11, role=Bound, code=Ordinary}
+uses	20	{name="bucket", index=127, line=25, column=15, role=Read, code=Ordinary}
+uses	21	{name="i", index=129, line=25, column=22, role=Read, code=Ordinary}
+uses	22	{name="counts", index=132, line=26, column=5, role=Read, code=Ordinary}
+uses	23	{name="b", index=134, line=26, column=12, role=Read, code=Ordinary}
+uses	24	{name="counts", index=137, line=26, column=17, role=Read, code=Ordinary}
+uses	25	{name="b", index=139, line=26, column=24, role=Read, code=Ordinary}
+uses	26	{name="odd", index=144, line=27, column=5, role=Assigned, code=Ordinary}
+uses	27	{name="odd", index=146, line=27, column=11, role=Read, code=Ordinary}
+uses	28	{name="b", index=149, line=27, column=18, role=Read, code=Ordinary}
+uses	29	{name="c", index=155, line=28, column=11, role=Bound, code=Ordinary}
+uses	30	{name="clamp", index=157, line=28, column=15, role=Read, code=Ordinary}
+uses	31	{name="i", index=159, line=28, column=21, role=Read, code=Ordinary}
+uses	32	{name="total", index=164, line=29, column=5, role=Assigned, code=Ordinary}
+uses	33	{name="total", index=166, line=29, column=13, role=Read, code=Ordinary}
+uses	34	{name="c", index=168, line=29, column=21, role=Read, code=Ordinary}
+uses	35	{name="c", index=176, line=30, column=9, role=Read, code=Ordinary}
+uses	36	{name="total", index=180, line=30, column=19, role=Assigned, code=Ordinary}
+uses	37	{name="total", index=182, line=30, column=27, role=Read, code=Ordinary}
+uses	38	{name="console", index=187, line=32, column=3, role=Read, code=Ordinary}
+uses	39	{name="log", index=189, line=32, column=11, role=Field, code=Ordinary}
+uses	40	{name="counts", index=191, line=32, column=15, role=Read, code=Ordinary}
+uses	41	{name="odd", index=193, line=32, column=23, role=Read, code=Ordinary}
+uses	42	{name="total", index=195, line=32, column=28, role=Read, code=Ordinary}
+uses	43	{name="names", index=197, line=32, column=35, role=Read, code=Ordinary}
+uses	44	{name="bucket", index=199, line=32, column=41, role=Read, code=Ordinary}
+uses	45	{name="names", index=205, line=32, column=53, role=Read, code=Ordinary}
+uses	46	{name="bucket", index=207, line=32, column=59, role=Read, code=Ordinary}
+uses	47	{name="main", index=215, line=35, column=1, role=Read, code=Ordinary}
+constants	4
+constants	0	71
+constants	1	84
+constants	2	125
+constants	3	155
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=106, past=187}
+bodies	3
+bodies	0	{first=6, past=36}
+bodies	1	{first=43, past=64}
+bodies	2	{first=70, past=214}
+loop_bodies	1
+loop_bodies	0	{line=24, first=123, past=187}
+sites	5
+sites	0	{index=119, kind=GrownBy("i")}
+sites	1	{index=146, kind=GrownBy("odd")}
+sites	2	{index=166, kind=GrownBy("total")}
+sites	3	{index=182, kind=GrownBy("total")}
+sites	4	{index=189, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	3
+functions	0	{name="bucket", first=6, past=36}
+functions	1	{name="clamp", first=43, past=64}
+functions	2	{name="main", first=70, past=214}
+bodies_typed	3
+bodies_typed	0	{first=6, past=36, typed=false}
+bodies_typed	1	{first=43, past=64, typed=false}
+bodies_typed	2	{first=70, past=214, typed=false}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

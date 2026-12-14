@@ -1,0 +1,87 @@
+kava-reader 1
+file	"cost-claim-difference-unrequired.kava"
+strip_edits	8
+strip_edits	0	{start=248, end=253, text=""}
+strip_edits	1	{start=257, end=262, text=""}
+strip_edits	2	{start=263, end=268, text=""}
+strip_edits	3	{start=268, end=287, text=""}
+strip_edits	4	{start=287, end=310, text=""}
+strip_edits	5	{start=320, end=325, text=""}
+strip_edits	6	{start=343, end=348, text=""}
+strip_edits	7	{start=389, end=419, text=""}
+checked_edits	12
+checked_edits	0	{start=248, end=253, text=""}
+checked_edits	1	{start=257, end=262, text=""}
+checked_edits	2	{start=263, end=268, text=""}
+checked_edits	3	{start=268, end=287, text=""}
+checked_edits	4	{start=288, end=288, text="/* "}
+checked_edits	5	{start=310, end=310, text=" */"}
+checked_edits	6	{start=320, end=325, text=""}
+checked_edits	7	{start=330, end=330, text=" if (!($kava_is_i32(t))) $kava_fail(\"kava: type t: i32 failed (cost-claim-difference-unrequired.kava, line 3)\");"}
+checked_edits	8	{start=343, end=348, text=""}
+checked_edits	9	{start=377, end=383, text="{ const result ="}
+checked_edits	10	{start=386, end=386, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (cost-claim-difference-unrequired.kava, line 2)\"); return result; }"}
+checked_edits	11	{start=389, end=395, text="function $kava_size_f"}
+body_wraps	0
+uses	19
+uses	0	{name="f", index=1, line=2, column=10, role=Bound, code=Ordinary}
+uses	1	{name="from", index=3, line=2, column=12, role=Bound, code=Ordinary}
+uses	2	{name="to", index=7, line=2, column=23, role=Bound, code=Ordinary}
+uses	3	{name="from", index=16, line=2, column=51, role=Read, code=Clausal}
+uses	4	{name="to", index=20, line=2, column=68, role=Read, code=Clausal}
+uses	5	{name="from", index=22, line=2, column=73, role=Read, code=Clausal}
+uses	6	{name="t", index=26, line=3, column=7, role=Bound, code=Ordinary}
+uses	7	{name="i", index=35, line=4, column=12, role=Bound, code=Ordinary}
+uses	8	{name="from", index=39, line=4, column=21, role=Read, code=Ordinary}
+uses	9	{name="i", index=41, line=4, column=27, role=Read, code=Ordinary}
+uses	10	{name="to", index=43, line=4, column=31, role=Read, code=Ordinary}
+uses	11	{name="i", index=45, line=4, column=35, role=Updated, code=Ordinary}
+uses	12	{name="t", index=48, line=4, column=40, role=Updated, code=Ordinary}
+uses	13	{name="t", index=52, line=5, column=10, role=Read, code=Ordinary}
+uses	14	{name="n", index=58, line=7, column=8, role=Bound, code=Ordinary}
+uses	15	{name="n", index=65, line=8, column=14, role=Read, code=Ordinary}
+uses	16	{name="console", index=69, line=10, column=1, role=Read, code=Ordinary}
+uses	17	{name="log", index=71, line=10, column=9, role=Field, code=Ordinary}
+uses	18	{name="f", index=73, line=10, column=13, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=32, past=51}
+bodies	2
+bodies	0	{first=25, past=54}
+bodies	1	{first=61, past=68}
+loop_bodies	1
+loop_bodies	0	{line=4, first=48, past=51}
+sites	1
+sites	0	{index=71, kind=Called("log")}
+cost_claims	1
+cost_claims	0	{name="f", claim={over=Over({class=Linear, size={text="to - from", terms=[Difference({larger={root="to", measure=Value}, smaller="from"})]}}), token=17, line=2, column=56}, body=Framed({open=312, close=387}), kind=Function, parameters=[{name=Named("from"), shape=Typed(i32, "i32"), hold=Shared, rest=false, line=2, index=3}, {name=Named("to"), shape=Typed(i32, "i32"), hold=Shared, rest=false, line=2, index=7}], result_said=true, bound_to=""}
+loop_claims	0
+sizes	1
+sizes	0	"f"
+functions	1
+functions	0	{name="f", first=25, past=54}
+bodies_typed	2
+bodies_typed	0	{first=25, past=54, typed=true}
+bodies_typed	1	{first=61, past=68, typed=false}
+edge_guards	1
+edge_guards	0	{name="f", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type from: i32", line=2}, {position=1, test="$kava_is_i32($kava_a[1])", what="type to: i32", line=2}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	1
+contracted_functions	0	{site=0, name="f", parameters=[{name="from", shape=Typed(i32, "i32")}, {name="to", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= from", at=13}]}
+typed_names	2
+typed_names	0	{index=26, shape=i32, text="i32"}
+typed_names	1	{index=35, shape=i32, text="i32"}
+signatures	1
+signatures	0	{site=0, parameters=[{name="from", shape=Typed(i32, "i32"), rest=false}, {name="to", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
+typed_parameters	2
+typed_parameters	0	{index=3, shape=i32}
+typed_parameters	1	{index=7, shape=i32}
+typed_fields	0
+tree_cuts	0
+expects	0

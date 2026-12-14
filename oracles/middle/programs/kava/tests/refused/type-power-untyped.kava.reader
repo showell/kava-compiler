@@ -1,0 +1,44 @@
+kava-reader 1
+file	"type-power-untyped.kava"
+strip_edits	1
+strip_edits	0	{start=284, end=289, text=""}
+checked_edits	2
+checked_edits	0	{start=284, end=289, text=""}
+checked_edits	1	{start=294, end=294, text=" if (!($kava_is_i32(k))) $kava_fail(\"kava: type k: i32 failed (type-power-untyped.kava, line 3)\");"}
+body_wraps	0
+uses	6
+uses	0	{name="k", index=1, line=3, column=7, role=Bound, code=Ordinary}
+uses	1	{name="xs", index=8, line=4, column=7, role=Bound, code=Ordinary}
+uses	2	{name="console", index=16, line=5, column=1, role=Read, code=Ordinary}
+uses	3	{name="log", index=18, line=5, column=9, role=Field, code=Ordinary}
+uses	4	{name="k", index=20, line=5, column=13, role=Read, code=Ordinary}
+uses	5	{name="xs", index=22, line=5, column=16, role=Read, code=Ordinary}
+constants	2
+constants	0	1
+constants	1	8
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	0
+loop_bodies	0
+sites	1
+sites	0	{index=18, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	0
+bodies_typed	0
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	1
+typed_names	0	{index=1, shape=i32, text="i32"}
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

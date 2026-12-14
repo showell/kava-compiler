@@ -1,0 +1,56 @@
+kava-reader 1
+file	"number-to-string-radix.kava"
+strip_edits	2
+strip_edits	0	{start=214, end=219, text=""}
+strip_edits	1	{start=238, end=243, text=""}
+checked_edits	4
+checked_edits	0	{start=214, end=219, text=""}
+checked_edits	1	{start=226, end=226, text=" if (!($kava_is_i64(n))) $kava_fail(\"kava: type n: i64 failed (number-to-string-radix.kava, line 4)\");"}
+checked_edits	2	{start=238, end=243, text=""}
+checked_edits	3	{start=249, end=249, text=" if (!($kava_is_i64(radix))) $kava_fail(\"kava: type radix: i64 failed (number-to-string-radix.kava, line 5)\");"}
+body_wraps	0
+uses	11
+uses	0	{name="n", index=1, line=4, column=7, role=Bound, code=Ordinary}
+uses	1	{name="radix", index=8, line=5, column=7, role=Bound, code=Ordinary}
+uses	2	{name="console", index=14, line=6, column=1, role=Read, code=Ordinary}
+uses	3	{name="log", index=16, line=6, column=9, role=Field, code=Ordinary}
+uses	4	{name="n", index=18, line=6, column=13, role=Read, code=Ordinary}
+uses	5	{name="toString", index=20, line=6, column=15, role=Field, code=Ordinary}
+uses	6	{name="console", index=26, line=7, column=1, role=Read, code=Ordinary}
+uses	7	{name="log", index=28, line=7, column=9, role=Field, code=Ordinary}
+uses	8	{name="n", index=30, line=7, column=13, role=Read, code=Ordinary}
+uses	9	{name="toString", index=32, line=7, column=15, role=Field, code=Ordinary}
+uses	10	{name="radix", index=34, line=7, column=24, role=Read, code=Ordinary}
+constants	2
+constants	0	1
+constants	1	8
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	0
+loop_bodies	0
+sites	4
+sites	0	{index=16, kind=Called("log")}
+sites	1	{index=20, kind=Called("toString")}
+sites	2	{index=28, kind=Called("log")}
+sites	3	{index=32, kind=Called("toString")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	0
+bodies_typed	0
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	2
+typed_names	0	{index=1, shape=i64, text="i64"}
+typed_names	1	{index=8, shape=i64, text="i64"}
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

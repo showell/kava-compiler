@@ -1,0 +1,103 @@
+kava-reader 1
+file	"sort-records.kava"
+strip_edits	6
+strip_edits	0	{start=436, end=472, text=""}
+strip_edits	1	{start=496, end=504, text=""}
+strip_edits	2	{start=507, end=515, text=""}
+strip_edits	3	{start=516, end=521, text=""}
+strip_edits	4	{start=606, end=616, text=""}
+strip_edits	5	{start=732, end=739, text=""}
+checked_edits	12
+checked_edits	0	{start=436, end=472, text=""}
+checked_edits	1	{start=496, end=504, text=""}
+checked_edits	2	{start=507, end=515, text=""}
+checked_edits	3	{start=516, end=521, text=""}
+checked_edits	4	{start=547, end=553, text="{ const result ="}
+checked_edits	5	{start=568, end=568, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (sort-records.kava, line 9)\"); return result; }"}
+checked_edits	6	{start=571, end=577, text="{ const result ="}
+checked_edits	7	{start=590, end=590, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (sort-records.kava, line 9)\"); return result; }"}
+checked_edits	8	{start=606, end=616, text=""}
+checked_edits	9	{start=680, end=680, text=" if (!((Array.isArray(people) && people.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"id\", \"age\"]) && $kava_is_i64($kava_item_1.id) && $kava_is_i32($kava_item_1.age)))))) $kava_fail(\"kava: type people: Person[] failed (sort-records.kava, line 14)\");"}
+checked_edits	10	{start=732, end=739, text=""}
+checked_edits	11	{start=745, end=745, text=" if (!((Array.isArray(ids) && ids.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type ids: i64[] failed (sort-records.kava, line 16)\");"}
+body_wraps	0
+uses	34
+uses	0	{name="byAgeThenId", index=14, line=9, column=10, role=Bound, code=Ordinary}
+uses	1	{name="a", index=16, line=9, column=22, role=Bound, code=Ordinary}
+uses	2	{name="b", index=20, line=9, column=33, role=Bound, code=Ordinary}
+uses	3	{name="a", index=29, line=10, column=7, role=Read, code=Ordinary}
+uses	4	{name="age", index=31, line=10, column=9, role=Field, code=Ordinary}
+uses	5	{name="b", index=33, line=10, column=17, role=Read, code=Ordinary}
+uses	6	{name="age", index=35, line=10, column=19, role=Field, code=Ordinary}
+uses	7	{name="b", index=38, line=10, column=31, role=Read, code=Ordinary}
+uses	8	{name="age", index=40, line=10, column=33, role=Field, code=Ordinary}
+uses	9	{name="a", index=42, line=10, column=39, role=Read, code=Ordinary}
+uses	10	{name="age", index=44, line=10, column=41, role=Field, code=Ordinary}
+uses	11	{name="a", index=47, line=11, column=10, role=Read, code=Ordinary}
+uses	12	{name="id", index=49, line=11, column=12, role=Field, code=Ordinary}
+uses	13	{name="b", index=51, line=11, column=17, role=Read, code=Ordinary}
+uses	14	{name="id", index=53, line=11, column=19, role=Field, code=Ordinary}
+uses	15	{name="people", index=57, line=14, column=7, role=Bound, code=Ordinary}
+uses	16	{name="people", index=95, line=15, column=1, role=Read, code=Ordinary}
+uses	17	{name="sort", index=97, line=15, column=8, role=Field, code=Ordinary}
+uses	18	{name="a", index=100, line=15, column=14, role=Bound, code=Ordinary}
+uses	19	{name="b", index=102, line=15, column=17, role=Bound, code=Ordinary}
+uses	20	{name="byAgeThenId", index=105, line=15, column=23, role=Read, code=Ordinary}
+uses	21	{name="a", index=107, line=15, column=35, role=Read, code=Ordinary}
+uses	22	{name="b", index=109, line=15, column=38, role=Read, code=Ordinary}
+uses	23	{name="ids", index=114, line=16, column=7, role=Bound, code=Ordinary}
+uses	24	{name="p", index=126, line=17, column=12, role=Bound, code=Ordinary}
+uses	25	{name="people", index=128, line=17, column=17, role=Read, code=Ordinary}
+uses	26	{name="ids", index=130, line=17, column=25, role=Read, code=Ordinary}
+uses	27	{name="push", index=132, line=17, column=29, role=Field, code=Ordinary}
+uses	28	{name="p", index=134, line=17, column=34, role=Read, code=Ordinary}
+uses	29	{name="id", index=136, line=17, column=36, role=Field, code=Ordinary}
+uses	30	{name="console", index=139, line=18, column=1, role=Read, code=Ordinary}
+uses	31	{name="log", index=141, line=18, column=9, role=Field, code=Ordinary}
+uses	32	{name="ids", index=143, line=18, column=13, role=Read, code=Ordinary}
+uses	33	{name="join", index=145, line=18, column=17, role=Field, code=Ordinary}
+constants	3
+constants	0	57
+constants	1	114
+constants	2	126
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=123, past=139}
+bodies	2
+bodies	0	{first=27, past=55}
+bodies	1	{first=105, past=111}
+loop_bodies	1
+loop_bodies	0	{line=17, first=130, past=139}
+sites	4
+sites	0	{index=97, kind=Called("sort")}
+sites	1	{index=132, kind=Called("push")}
+sites	2	{index=141, kind=Called("log")}
+sites	3	{index=145, kind=Called("join")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="byAgeThenId", first=27, past=55}
+bodies_typed	2
+bodies_typed	0	{first=27, past=55, typed=true}
+bodies_typed	1	{first=105, past=111, typed=false}
+edge_guards	1
+edge_guards	0	{name="byAgeThenId", guards=[{position=0, test="($kava_is_record($kava_a[0], [\"id\", \"age\"]) && $kava_is_i64($kava_a[0].id) && $kava_is_i32($kava_a[0].age))", what="type a: Person", line=9}, {position=1, test="($kava_is_record($kava_a[1], [\"id\", \"age\"]) && $kava_is_i64($kava_a[1].id) && $kava_is_i32($kava_a[1].age))", what="type b: Person", line=9}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	2
+typed_names	0	{index=57, shape=Items(Record([("id", i64), ("age", i32)])), text="Person[]"}
+typed_names	1	{index=114, shape=Items(i64), text="i64[]"}
+signatures	1
+signatures	0	{site=13, parameters=[{name="a", shape=Typed(Record([("id", i64), ("age", i32)]), "Person"), rest=false}, {name="b", shape=Typed(Record([("id", i64), ("age", i32)]), "Person"), rest=false}], result=Typed(i64, "i64")}
+typed_parameters	2
+typed_parameters	0	{index=16, shape=Record([("id", i64), ("age", i32)])}
+typed_parameters	1	{index=20, shape=Record([("id", i64), ("age", i32)])}
+typed_fields	0
+tree_cuts	0
+expects	0

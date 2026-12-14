@@ -1,0 +1,212 @@
+kava-reader 1
+file	"squares_race.kava"
+strip_edits	21
+strip_edits	0	{start=606, end=611, text=""}
+strip_edits	1	{start=620, end=625, text=""}
+strip_edits	2	{start=631, end=636, text=""}
+strip_edits	3	{start=637, end=648, text=""}
+strip_edits	4	{start=648, end=667, text=""}
+strip_edits	5	{start=683, end=694, text=""}
+strip_edits	6	{start=711, end=716, text=""}
+strip_edits	7	{start=743, end=748, text=""}
+strip_edits	8	{start=776, end=781, text=""}
+strip_edits	9	{start=1162, end=1167, text=""}
+strip_edits	10	{start=1173, end=1178, text=""}
+strip_edits	11	{start=1187, end=1192, text=""}
+strip_edits	12	{start=1198, end=1203, text=""}
+strip_edits	13	{start=1204, end=1212, text=""}
+strip_edits	14	{start=1212, end=1231, text=""}
+strip_edits	15	{start=1245, end=1250, text=""}
+strip_edits	16	{start=1268, end=1273, text=""}
+strip_edits	17	{start=2285, end=2290, text=""}
+strip_edits	18	{start=2339, end=2344, text=""}
+strip_edits	19	{start=2396, end=2401, text=""}
+strip_edits	20	{start=2450, end=2455, text=""}
+checked_edits	33
+checked_edits	0	{start=606, end=611, text=""}
+checked_edits	1	{start=620, end=625, text=""}
+checked_edits	2	{start=631, end=636, text=""}
+checked_edits	3	{start=637, end=648, text=""}
+checked_edits	4	{start=648, end=667, text=""}
+checked_edits	5	{start=683, end=694, text=""}
+checked_edits	6	{start=700, end=700, text=" if (!((Array.isArray(cells) && cells.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type cells: boolean[] failed (squares_race.kava, line 11)\");"}
+checked_edits	7	{start=711, end=716, text=""}
+checked_edits	8	{start=724, end=724, text=" if (!($kava_is_i64(draw))) $kava_fail(\"kava: type draw: i64 failed (squares_race.kava, line 12)\");"}
+checked_edits	9	{start=743, end=748, text=""}
+checked_edits	10	{start=763, end=763, text=" if (!($kava_is_i64(cell_count))) $kava_fail(\"kava: type cell_count: i64 failed (squares_race.kava, line 13)\");"}
+checked_edits	11	{start=776, end=781, text=""}
+checked_edits	12	{start=894, end=900, text="{ const result ="}
+checked_edits	13	{start=907, end=907, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type result: boolean[] failed (squares_race.kava, line 10)\"); return result; }"}
+checked_edits	14	{start=1162, end=1167, text=""}
+checked_edits	15	{start=1173, end=1178, text=""}
+checked_edits	16	{start=1187, end=1192, text=""}
+checked_edits	17	{start=1198, end=1203, text=""}
+checked_edits	18	{start=1204, end=1212, text=""}
+checked_edits	19	{start=1212, end=1231, text=""}
+checked_edits	20	{start=1245, end=1250, text=""}
+checked_edits	21	{start=1255, end=1255, text=" if (!($kava_is_i64(total))) $kava_fail(\"kava: type total: i64 failed (squares_race.kava, line 27)\");"}
+checked_edits	22	{start=1268, end=1273, text=""}
+checked_edits	23	{start=1365, end=1371, text="{ const result ="}
+checked_edits	24	{start=1468, end=1468, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (squares_race.kava, line 26)\"); return result; }"}
+checked_edits	25	{start=2285, end=2290, text=""}
+checked_edits	26	{start=2328, end=2328, text=" if (!($kava_is_i64(maps))) $kava_fail(\"kava: type maps: i64 failed (squares_race.kava, line 44)\");"}
+checked_edits	27	{start=2339, end=2344, text=""}
+checked_edits	28	{start=2382, end=2382, text=" if (!($kava_is_i64(size))) $kava_fail(\"kava: type size: i64 failed (squares_race.kava, line 45)\");"}
+checked_edits	29	{start=2396, end=2401, text=""}
+checked_edits	30	{start=2439, end=2439, text=" if (!($kava_is_i64(density))) $kava_fail(\"kava: type density: i64 failed (squares_race.kava, line 46)\");"}
+checked_edits	31	{start=2450, end=2455, text=""}
+checked_edits	32	{start=2493, end=2493, text=" if (!($kava_is_i64(seed))) $kava_fail(\"kava: type seed: i64 failed (squares_race.kava, line 47)\");"}
+body_wraps	0
+uses	82
+uses	0	{name="seeded_cells", index=1, line=10, column=10, role=Bound, code=Ordinary}
+uses	1	{name="size", index=3, line=10, column=23, role=Bound, code=Ordinary}
+uses	2	{name="density", index=7, line=10, column=34, role=Bound, code=Ordinary}
+uses	3	{name="seed", index=11, line=10, column=48, role=Bound, code=Ordinary}
+uses	4	{name="seed", index=22, line=10, column=84, role=Read, code=Clausal}
+uses	5	{name="cells", index=25, line=11, column=9, role=Bound, code=Ordinary}
+uses	6	{name="draw", index=35, line=12, column=7, role=Bound, code=Ordinary}
+uses	7	{name="seed", index=39, line=12, column=19, role=Read, code=Ordinary}
+uses	8	{name="cell_count", index=42, line=13, column=9, role=Bound, code=Ordinary}
+uses	9	{name="size", index=46, line=13, column=27, role=Read, code=Ordinary}
+uses	10	{name="size", index=48, line=13, column=34, role=Read, code=Ordinary}
+uses	11	{name="i", index=53, line=14, column=12, role=Bound, code=Ordinary}
+uses	12	{name="i", index=59, line=14, column=24, role=Read, code=Ordinary}
+uses	13	{name="cell_count", index=61, line=14, column=28, role=Read, code=Ordinary}
+uses	14	{name="i", index=63, line=14, column=40, role=Updated, code=Ordinary}
+uses	15	{name="draw", index=67, line=15, column=5, role=Assigned, code=Ordinary}
+uses	16	{name="draw", index=70, line=15, column=13, role=Read, code=Ordinary}
+uses	17	{name="cells", index=77, line=16, column=5, role=Read, code=Ordinary}
+uses	18	{name="push", index=79, line=16, column=11, role=Field, code=Ordinary}
+uses	19	{name="draw", index=81, line=16, column=16, role=Read, code=Ordinary}
+uses	20	{name="density", index=85, line=16, column=29, role=Read, code=Ordinary}
+uses	21	{name="cells", index=90, line=18, column=10, role=Read, code=Ordinary}
+uses	22	{name="count_squares", index=94, line=22, column=8, role=Read, code=Ordinary}
+uses	23	{name="seeded_cells", index=96, line=22, column=22, role=Read, code=Ordinary}
+uses	24	{name="race_line", index=111, line=26, column=10, role=Bound, code=Ordinary}
+uses	25	{name="maps", index=113, line=26, column=20, role=Bound, code=Ordinary}
+uses	26	{name="size", index=117, line=26, column=31, role=Bound, code=Ordinary}
+uses	27	{name="density", index=121, line=26, column=42, role=Bound, code=Ordinary}
+uses	28	{name="seed", index=125, line=26, column=56, role=Bound, code=Ordinary}
+uses	29	{name="seed", index=134, line=26, column=89, role=Read, code=Clausal}
+uses	30	{name="total", index=137, line=27, column=7, role=Bound, code=Ordinary}
+uses	31	{name="k", index=146, line=28, column=12, role=Bound, code=Ordinary}
+uses	32	{name="k", index=152, line=28, column=24, role=Read, code=Ordinary}
+uses	33	{name="maps", index=154, line=28, column=28, role=Read, code=Ordinary}
+uses	34	{name="k", index=156, line=28, column=34, role=Updated, code=Ordinary}
+uses	35	{name="total", index=159, line=28, column=39, role=Updated, code=Ordinary}
+uses	36	{name="count_squares", index=161, line=28, column=48, role=Read, code=Ordinary}
+uses	37	{name="seeded_cells", index=163, line=28, column=62, role=Read, code=Ordinary}
+uses	38	{name="size", index=165, line=28, column=75, role=Read, code=Ordinary}
+uses	39	{name="density", index=167, line=28, column=81, role=Read, code=Ordinary}
+uses	40	{name="seed", index=169, line=28, column=90, role=Read, code=Ordinary}
+uses	41	{name="k", index=171, line=28, column=97, role=Read, code=Ordinary}
+uses	42	{name="size", index=174, line=28, column=101, role=Read, code=Ordinary}
+uses	43	{name="maps", index=178, line=29, column=10, role=Read, code=Ordinary}
+uses	44	{name="size", index=182, line=29, column=31, role=Read, code=Ordinary}
+uses	45	{name="size", index=186, line=29, column=47, role=Read, code=Ordinary}
+uses	46	{name="density", index=190, line=29, column=63, role=Read, code=Ordinary}
+uses	47	{name="total", index=194, line=29, column=87, role=Read, code=Ordinary}
+uses	48	{name="race_line", index=200, line=33, column=8, role=Read, code=Ordinary}
+uses	49	{name="maps", index=214, line=44, column=7, role=Bound, code=Ordinary}
+uses	50	{name="toI32", index=218, line=44, column=19, role=Read, code=Ordinary}
+uses	51	{name="Number", index=220, line=44, column=25, role=Read, code=Ordinary}
+uses	52	{name="process", index=222, line=44, column=32, role=Read, code=Ordinary}
+uses	53	{name="argv", index=224, line=44, column=40, role=Field, code=Ordinary}
+uses	54	{name="size", index=234, line=45, column=7, role=Bound, code=Ordinary}
+uses	55	{name="toI32", index=238, line=45, column=19, role=Read, code=Ordinary}
+uses	56	{name="Number", index=240, line=45, column=25, role=Read, code=Ordinary}
+uses	57	{name="process", index=242, line=45, column=32, role=Read, code=Ordinary}
+uses	58	{name="argv", index=244, line=45, column=40, role=Field, code=Ordinary}
+uses	59	{name="density", index=254, line=46, column=7, role=Bound, code=Ordinary}
+uses	60	{name="toI32", index=258, line=46, column=22, role=Read, code=Ordinary}
+uses	61	{name="Number", index=260, line=46, column=28, role=Read, code=Ordinary}
+uses	62	{name="process", index=262, line=46, column=35, role=Read, code=Ordinary}
+uses	63	{name="argv", index=264, line=46, column=43, role=Field, code=Ordinary}
+uses	64	{name="seed", index=274, line=47, column=7, role=Bound, code=Ordinary}
+uses	65	{name="toI32", index=278, line=47, column=19, role=Read, code=Ordinary}
+uses	66	{name="Number", index=280, line=47, column=25, role=Read, code=Ordinary}
+uses	67	{name="process", index=282, line=47, column=32, role=Read, code=Ordinary}
+uses	68	{name="argv", index=284, line=47, column=40, role=Field, code=Ordinary}
+uses	69	{name="maps", index=297, line=48, column=10, role=Read, code=Ordinary}
+uses	70	{name="size", index=301, line=48, column=23, role=Read, code=Ordinary}
+uses	71	{name="density", index=305, line=48, column=36, role=Read, code=Ordinary}
+uses	72	{name="seed", index=309, line=48, column=52, role=Read, code=Ordinary}
+uses	73	{name="console", index=311, line=48, column=58, role=Read, code=Ordinary}
+uses	74	{name="log", index=313, line=48, column=66, role=Field, code=Ordinary}
+uses	75	{name="race_line", index=315, line=48, column=70, role=Read, code=Ordinary}
+uses	76	{name="maps", index=317, line=48, column=80, role=Read, code=Ordinary}
+uses	77	{name="size", index=319, line=48, column=86, role=Read, code=Ordinary}
+uses	78	{name="density", index=321, line=48, column=92, role=Read, code=Ordinary}
+uses	79	{name="seed", index=323, line=48, column=101, role=Read, code=Ordinary}
+uses	80	{name="console", index=328, line=49, column=6, role=Read, code=Ordinary}
+uses	81	{name="log", index=330, line=49, column=14, role=Field, code=Ordinary}
+constants	6
+constants	0	25
+constants	1	42
+constants	2	214
+constants	3	234
+constants	4	254
+constants	5	274
+ghost_names	0
+ghost_fields	0
+loops	2
+loops	0	{first=50, past=89}
+loops	1	{first=143, past=177}
+bodies	2
+bodies	0	{first=24, past=92}
+bodies	1	{first=136, past=198}
+loop_bodies	2
+loop_bodies	0	{line=14, first=66, past=89}
+loop_bodies	1	{line=28, first=159, past=177}
+sites	4
+sites	0	{index=79, kind=Called("push")}
+sites	1	{index=159, kind=Grown("total")}
+sites	2	{index=313, kind=Called("log")}
+sites	3	{index=330, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	2
+functions	0	{name="seeded_cells", first=24, past=92}
+functions	1	{name="race_line", first=136, past=198}
+bodies_typed	2
+bodies_typed	0	{first=24, past=92, typed=true}
+bodies_typed	1	{first=136, past=198, typed=true}
+edge_guards	2
+edge_guards	0	{name="seeded_cells", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type size: i64", line=10}, {position=1, test="$kava_is_i64($kava_a[1])", what="type density: i64", line=10}, {position=2, test="$kava_is_i64($kava_a[2])", what="type seed: i64", line=10}]}
+edge_guards	1	{name="race_line", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type maps: i64", line=26}, {position=1, test="$kava_is_i64($kava_a[1])", what="type size: i64", line=26}, {position=2, test="$kava_is_i64($kava_a[2])", what="type density: i64", line=26}, {position=3, test="$kava_is_i64($kava_a[3])", what="type seed: i64", line=26}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	2
+contracted_functions	0	{site=0, name="seeded_cells", parameters=[{name="size", shape=Typed(i64, "i64")}, {name="density", shape=Typed(i64, "i64")}, {name="seed", shape=Typed(i64, "i64")}], clauses=[{word=Requires, text="0 <= seed", at=19}]}
+contracted_functions	1	{site=110, name="race_line", parameters=[{name="maps", shape=Typed(i64, "i64")}, {name="size", shape=Typed(i64, "i64")}, {name="density", shape=Typed(i64, "i64")}, {name="seed", shape=Typed(i64, "i64")}], clauses=[{word=Requires, text="0 <= seed", at=131}]}
+typed_names	10
+typed_names	0	{index=25, shape=Items(boolean), text="boolean[]"}
+typed_names	1	{index=35, shape=i64, text="i64"}
+typed_names	2	{index=42, shape=i64, text="i64"}
+typed_names	3	{index=53, shape=i64, text="i64"}
+typed_names	4	{index=137, shape=i64, text="i64"}
+typed_names	5	{index=146, shape=i64, text="i64"}
+typed_names	6	{index=214, shape=i64, text="i64"}
+typed_names	7	{index=234, shape=i64, text="i64"}
+typed_names	8	{index=254, shape=i64, text="i64"}
+typed_names	9	{index=274, shape=i64, text="i64"}
+signatures	2
+signatures	0	{site=0, parameters=[{name="size", shape=Typed(i64, "i64"), rest=false}, {name="density", shape=Typed(i64, "i64"), rest=false}, {name="seed", shape=Typed(i64, "i64"), rest=false}], result=Typed(Items(boolean), "boolean[]")}
+signatures	1	{site=110, parameters=[{name="maps", shape=Typed(i64, "i64"), rest=false}, {name="size", shape=Typed(i64, "i64"), rest=false}, {name="density", shape=Typed(i64, "i64"), rest=false}, {name="seed", shape=Typed(i64, "i64"), rest=false}], result=Typed(string, "string")}
+typed_parameters	7
+typed_parameters	0	{index=3, shape=i64}
+typed_parameters	1	{index=7, shape=i64}
+typed_parameters	2	{index=11, shape=i64}
+typed_parameters	3	{index=113, shape=i64}
+typed_parameters	4	{index=117, shape=i64}
+typed_parameters	5	{index=121, shape=i64}
+typed_parameters	6	{index=125, shape=i64}
+typed_fields	0
+tree_cuts	0
+expects	2
+expects	0	{keyword=93, past=110, span={start=988, end=1044, first={line=22, column=1}, past={line=22, column=57}}}
+expects	1	{keyword=199, past=213, span={start=1518, end=1598, first={line=33, column=1}, past={line=33, column=81}}}

@@ -1,0 +1,96 @@
+kava-reader 1
+file	"set-of-array.kava"
+strip_edits	6
+strip_edits	0	{start=329, end=336, text=""}
+strip_edits	1	{start=337, end=342, text=""}
+strip_edits	2	{start=357, end=367, text=""}
+strip_edits	3	{start=439, end=449, text=""}
+strip_edits	4	{start=479, end=492, text=""}
+strip_edits	5	{start=539, end=549, text=""}
+checked_edits	12
+checked_edits	0	{start=329, end=336, text=""}
+checked_edits	1	{start=337, end=342, text=""}
+checked_edits	2	{start=357, end=367, text=""}
+checked_edits	3	{start=387, end=387, text=" if (!((seen instanceof Set && Array.from(seen).every(($kava_member_1) => $kava_is_i64($kava_member_1))))) $kava_fail(\"kava: type seen: Set<i64> failed (set-of-array.kava, line 7)\");"}
+checked_edits	4	{start=407, end=413, text="{ const result ="}
+checked_edits	5	{start=424, end=424, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (set-of-array.kava, line 6)\"); return result; }"}
+checked_edits	6	{start=439, end=449, text=""}
+checked_edits	7	{start=468, end=468, text=" if (!((Array.isArray(words) && words.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type words: string[] failed (set-of-array.kava, line 12)\");"}
+checked_edits	8	{start=479, end=492, text=""}
+checked_edits	9	{start=510, end=510, text=" if (!((kept instanceof Set && Array.from(kept).every(($kava_member_1) => typeof $kava_member_1 === \"string\")))) $kava_fail(\"kava: type kept: Set<string> failed (set-of-array.kava, line 13)\");"}
+checked_edits	10	{start=539, end=549, text=""}
+checked_edits	11	{start=571, end=571, text=" if (!((small instanceof Set && Array.from(small).every(($kava_member_1) => $kava_is_i32($kava_member_1))))) $kava_fail(\"kava: type small: Set<i32> failed (set-of-array.kava, line 15)\");"}
+body_wraps	0
+uses	28
+uses	0	{name="distinct", index=1, line=6, column=10, role=Bound, code=Ordinary}
+uses	1	{name="xs", index=3, line=6, column=19, role=Bound, code=Ordinary}
+uses	2	{name="seen", index=13, line=7, column=9, role=Bound, code=Ordinary}
+uses	3	{name="Set", index=21, line=7, column=30, role=Read, code=Ordinary}
+uses	4	{name="xs", index=25, line=7, column=38, role=Read, code=Ordinary}
+uses	5	{name="seen", index=29, line=8, column=3, role=Read, code=Ordinary}
+uses	6	{name="add", index=31, line=8, column=8, role=Field, code=Ordinary}
+uses	7	{name="seen", index=37, line=9, column=10, role=Read, code=Ordinary}
+uses	8	{name="size", index=39, line=9, column=15, role=Field, code=Ordinary}
+uses	9	{name="words", index=43, line=12, column=7, role=Bound, code=Ordinary}
+uses	10	{name="kept", index=58, line=13, column=7, role=Bound, code=Ordinary}
+uses	11	{name="Set", index=66, line=13, column=31, role=Read, code=Ordinary}
+uses	12	{name="words", index=68, line=13, column=35, role=Read, code=Ordinary}
+uses	13	{name="words", index=71, line=14, column=1, role=Read, code=Ordinary}
+uses	14	{name="push", index=73, line=14, column=7, role=Field, code=Ordinary}
+uses	15	{name="small", index=79, line=15, column=7, role=Bound, code=Ordinary}
+uses	16	{name="Set", index=87, line=15, column=29, role=Read, code=Ordinary}
+uses	17	{name="console", index=98, line=16, column=1, role=Read, code=Ordinary}
+uses	18	{name="log", index=100, line=16, column=9, role=Field, code=Ordinary}
+uses	19	{name="distinct", index=102, line=16, column=13, role=Read, code=Ordinary}
+uses	20	{name="kept", index=115, line=16, column=37, role=Read, code=Ordinary}
+uses	21	{name="size", index=117, line=16, column=42, role=Field, code=Ordinary}
+uses	22	{name="kept", index=119, line=16, column=48, role=Read, code=Ordinary}
+uses	23	{name="has", index=121, line=16, column=53, role=Field, code=Ordinary}
+uses	24	{name="small", index=126, line=16, column=63, role=Read, code=Ordinary}
+uses	25	{name="size", index=128, line=16, column=69, role=Field, code=Ordinary}
+uses	26	{name="words", index=130, line=16, column=75, role=Read, code=Ordinary}
+uses	27	{name="length", index=132, line=16, column=81, role=Field, code=Ordinary}
+constants	4
+constants	0	13
+constants	1	43
+constants	2	58
+constants	3	79
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=12, past=41}
+loop_bodies	0
+sites	5
+sites	0	{index=24, kind=Spread}
+sites	1	{index=31, kind=Called("add")}
+sites	2	{index=73, kind=Called("push")}
+sites	3	{index=100, kind=Called("log")}
+sites	4	{index=121, kind=Called("has")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="distinct", first=12, past=41}
+bodies_typed	1
+bodies_typed	0	{first=12, past=41, typed=true}
+edge_guards	1
+edge_guards	0	{name="distinct", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=6}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	4
+typed_names	0	{index=13, shape=Members(i64), text="Set<i64>"}
+typed_names	1	{index=43, shape=Items(string), text="string[]"}
+typed_names	2	{index=58, shape=Members(string), text="Set<string>"}
+typed_names	3	{index=79, shape=Members(i32), text="Set<i32>"}
+signatures	1
+signatures	0	{site=0, parameters=[{name="xs", shape=Typed(Items(i64), "i64[]"), rest=false}], result=Typed(i64, "i64")}
+typed_parameters	1
+typed_parameters	0	{index=3, shape=Items(i64)}
+typed_fields	0
+tree_cuts	0
+expects	0

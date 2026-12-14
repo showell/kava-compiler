@@ -1,0 +1,98 @@
+kava-reader 1
+file	"block-const-function.kava"
+strip_edits	8
+strip_edits	0	{start=241, end=246, text=""}
+strip_edits	1	{start=247, end=252, text=""}
+strip_edits	2	{start=252, end=278, text=""}
+strip_edits	3	{start=312, end=317, text=""}
+strip_edits	4	{start=317, end=353, text=""}
+strip_edits	5	{start=387, end=392, text=""}
+strip_edits	6	{start=393, end=398, text=""}
+strip_edits	7	{start=436, end=441, text=""}
+checked_edits	14
+checked_edits	0	{start=241, end=246, text=""}
+checked_edits	1	{start=247, end=252, text=""}
+checked_edits	2	{start=252, end=278, text=""}
+checked_edits	3	{start=283, end=289, text="{ const result ="}
+checked_edits	4	{start=292, end=292, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (block-const-function.kava, line 4)\"); return result; }"}
+checked_edits	5	{start=312, end=317, text=""}
+checked_edits	6	{start=317, end=353, text=""}
+checked_edits	7	{start=358, end=364, text="{ const result ="}
+checked_edits	8	{start=367, end=367, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (block-const-function.kava, line 8)\"); return result; }"}
+checked_edits	9	{start=387, end=392, text=""}
+checked_edits	10	{start=393, end=398, text=""}
+checked_edits	11	{start=436, end=441, text=""}
+checked_edits	12	{start=481, end=487, text="{ const result ="}
+checked_edits	13	{start=505, end=505, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (block-const-function.kava, line 12)\"); return result; }"}
+body_wraps	1
+body_wraps	0	{opened={start=445, end=445, text="{  const result = ("}, ended={start=447, end=447, text="); if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (block-const-function.kava, line 14)\"); return result; }"}}
+uses	20
+uses	0	{name="digit16", index=1, line=4, column=10, role=Bound, code=Ordinary}
+uses	1	{name="d", index=3, line=4, column=18, role=Bound, code=Ordinary}
+uses	2	{name="d", index=12, line=4, column=45, role=Read, code=Clausal}
+uses	3	{name="d", index=14, line=4, column=50, role=Read, code=Clausal}
+uses	4	{name="d", index=19, line=5, column=10, role=Read, code=Ordinary}
+uses	5	{name="small", index=23, line=8, column=10, role=Bound, code=Ordinary}
+uses	6	{name="result", index=31, line=8, column=36, role=Read, code=Clausal}
+uses	7	{name="result", index=33, line=8, column=46, role=Read, code=Clausal}
+uses	8	{name="outer", index=42, line=12, column=10, role=Bound, code=Ordinary}
+uses	9	{name="n", index=44, line=12, column=16, role=Bound, code=Ordinary}
+uses	10	{name="n", index=53, line=13, column=7, role=Read, code=Ordinary}
+uses	11	{name="small", index=59, line=14, column=11, role=Bound, code=Ordinary}
+uses	12	{name="console", index=68, line=15, column=5, role=Read, code=Ordinary}
+uses	13	{name="log", index=70, line=15, column=13, role=Field, code=Ordinary}
+uses	14	{name="small", index=72, line=15, column=17, role=Read, code=Ordinary}
+uses	15	{name="digit16", index=79, line=17, column=10, role=Read, code=Ordinary}
+uses	16	{name="small", index=81, line=17, column=18, role=Read, code=Ordinary}
+uses	17	{name="console", index=87, line=20, column=1, role=Read, code=Ordinary}
+uses	18	{name="log", index=89, line=20, column=9, role=Field, code=Ordinary}
+uses	19	{name="outer", index=91, line=20, column=13, role=Read, code=Ordinary}
+constants	1
+constants	0	59
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	4
+bodies	0	{first=18, past=21}
+bodies	1	{first=37, past=40}
+bodies	2	{first=66, past=67}
+bodies	3	{first=51, past=86}
+loop_bodies	0
+sites	2
+sites	0	{index=70, kind=Called("log")}
+sites	1	{index=89, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	3
+functions	0	{name="digit16", first=18, past=21}
+functions	1	{name="small", first=37, past=40}
+functions	2	{name="outer", first=51, past=86}
+bodies_typed	4
+bodies_typed	0	{first=18, past=21, typed=true}
+bodies_typed	1	{first=37, past=40, typed=true}
+bodies_typed	2	{first=66, past=67, typed=true}
+bodies_typed	3	{first=51, past=86, typed=true}
+edge_guards	2
+edge_guards	0	{name="digit16", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type d: i32", line=4}]}
+edge_guards	1	{name="outer", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=12}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	2
+contracted_functions	0	{site=0, name="digit16", parameters=[{name="d", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= d && d < 16", at=9}]}
+contracted_functions	1	{site=22, name="small", parameters=[], clauses=[{word=Ensures, text="0 <= result && result <= 10", at=28}]}
+typed_names	0
+signatures	4
+signatures	0	{site=0, parameters=[{name="d", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
+signatures	1	{site=22, parameters=[], result=Typed(i32, "i32")}
+signatures	2	{site=41, parameters=[{name="n", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
+signatures	3	{site=61, parameters=[], result=Typed(i32, "i32")}
+typed_parameters	2
+typed_parameters	0	{index=3, shape=i32}
+typed_parameters	1	{index=44, shape=i32}
+typed_fields	0
+tree_cuts	0
+expects	0

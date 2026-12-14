@@ -1,0 +1,61 @@
+kava-reader 1
+file	"locals.kava"
+strip_edits	3
+strip_edits	0	{start=864, end=869, text=""}
+strip_edits	1	{start=870, end=875, text=""}
+strip_edits	2	{start=889, end=894, text=""}
+checked_edits	6
+checked_edits	0	{start=864, end=869, text=""}
+checked_edits	1	{start=870, end=875, text=""}
+checked_edits	2	{start=889, end=894, text=""}
+checked_edits	3	{start=902, end=902, text=" if (!($kava_is_i32(v_0))) $kava_fail(\"kava: type v_0: i32 failed (locals.kava, line 18)\");"}
+checked_edits	4	{start=986, end=992, text="{ const result ="}
+checked_edits	5	{start=997, end=997, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (locals.kava, line 17)\"); return result; }"}
+body_wraps	0
+uses	12
+uses	0	{name="tally", index=1, line=17, column=10, role=Bound, code=Ordinary}
+uses	1	{name="seed", index=3, line=17, column=16, role=Bound, code=Ordinary}
+uses	2	{name="v_0", index=11, line=18, column=9, role=Bound, code=Ordinary}
+uses	3	{name="seed", index=15, line=18, column=20, role=Read, code=Ordinary}
+uses	4	{name="v_K", index=18, line=20, column=7, role=Bound, code=Ordinary}
+uses	5	{name="seed", index=20, line=20, column=13, role=Read, code=Ordinary}
+uses	6	{name="v_K", index=22, line=23, column=3, role=Assigned, code=Ordinary}
+uses	7	{name="v_J", index=24, line=23, column=9, role=Read, code=Ordinary}
+uses	8	{name="v_N", index=29, line=25, column=10, role=Read, code=Ordinary}
+uses	9	{name="console", index=32, line=28, column=1, role=Read, code=Ordinary}
+uses	10	{name="log", index=34, line=28, column=9, role=Field, code=Ordinary}
+uses	11	{name="tally", index=36, line=28, column=13, role=Read, code=Ordinary}
+constants	1
+constants	0	11
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=10, past=31}
+loop_bodies	0
+sites	1
+sites	0	{index=34, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="tally", first=10, past=31}
+bodies_typed	1
+bodies_typed	0	{first=10, past=31, typed=true}
+edge_guards	1
+edge_guards	0	{name="tally", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type seed: i32", line=17}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	1
+typed_names	0	{index=11, shape=i32, text="i32"}
+signatures	1
+signatures	0	{site=0, parameters=[{name="seed", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
+typed_parameters	1
+typed_parameters	0	{index=3, shape=i32}
+typed_fields	0
+tree_cuts	0
+expects	0

@@ -1,0 +1,51 @@
+kava-reader 1
+file	"append-plain-beside-owned.kava"
+strip_edits	1
+strip_edits	0	{start=99, end=103, text=""}
+checked_edits	1
+checked_edits	0	{start=99, end=103, text=""}
+body_wraps	0
+uses	12
+uses	0	{name="p", index=1, line=2, column=5, role=Bound, code=Ordinary}
+uses	1	{name="s", index=7, line=3, column=9, role=Bound, code=Ordinary}
+uses	2	{name="p", index=11, line=4, column=1, role=Updated, code=Ordinary}
+uses	3	{name="s", index=15, line=5, column=1, role=Updated, code=Ordinary}
+uses	4	{name="p", index=19, line=6, column=1, role=Assigned, code=Ordinary}
+uses	5	{name="p", index=21, line=6, column=5, role=Read, code=Ordinary}
+uses	6	{name="s", index=25, line=7, column=1, role=Assigned, code=Ordinary}
+uses	7	{name="s", index=27, line=7, column=5, role=Read, code=Ordinary}
+uses	8	{name="console", index=31, line=8, column=1, role=Read, code=Ordinary}
+uses	9	{name="log", index=33, line=8, column=9, role=Field, code=Ordinary}
+uses	10	{name="p", index=35, line=8, column=13, role=Read, code=Ordinary}
+uses	11	{name="s", index=37, line=8, column=16, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	0
+loop_bodies	0
+sites	5
+sites	0	{index=11, kind=Grown("p")}
+sites	1	{index=15, kind=Grown("s")}
+sites	2	{index=21, kind=GrownBy("p")}
+sites	3	{index=27, kind=GrownBy("s")}
+sites	4	{index=33, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	0
+bodies_typed	0
+edge_guards	0
+owned_declared	1
+owned_declared	0	{index=7, fixed=false}
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

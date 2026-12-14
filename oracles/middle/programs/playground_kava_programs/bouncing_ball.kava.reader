@@ -1,0 +1,79 @@
+kava-reader 1
+file	"bouncing_ball.kava"
+strip_edits	0
+checked_edits	0
+body_wraps	0
+uses	38
+uses	0	{name="BALL_RADIUS", index=1, line=3, column=7, role=Bound, code=Ordinary}
+uses	1	{name="BALL_COLOR", index=6, line=4, column=7, role=Bound, code=Ordinary}
+uses	2	{name="SPEED_X", index=11, line=5, column=7, role=Bound, code=Ordinary}
+uses	3	{name="SPEED_Y", index=16, line=6, column=7, role=Bound, code=Ordinary}
+uses	4	{name="BACKGROUND", index=21, line=7, column=7, role=Bound, code=Ordinary}
+uses	5	{name="x", index=26, line=9, column=5, role=Bound, code=Ordinary}
+uses	6	{name="y", index=30, line=9, column=13, role=Bound, code=Ordinary}
+uses	7	{name="dx", index=35, line=10, column=5, role=Bound, code=Ordinary}
+uses	8	{name="SPEED_X", index=37, line=10, column=10, role=Read, code=Ordinary}
+uses	9	{name="dy", index=39, line=10, column=19, role=Bound, code=Ordinary}
+uses	10	{name="SPEED_Y", index=41, line=10, column=24, role=Read, code=Ordinary}
+uses	11	{name="frame", index=44, line=12, column=10, role=Bound, code=Ordinary}
+uses	12	{name="t", index=46, line=12, column=16, role=Bound, code=Ordinary}
+uses	13	{name="background", index=49, line=13, column=3, role=Read, code=Ordinary}
+uses	14	{name="BACKGROUND", index=51, line=13, column=14, role=Read, code=Ordinary}
+uses	15	{name="noStroke", index=54, line=14, column=3, role=Read, code=Ordinary}
+uses	16	{name="fill", index=58, line=15, column=3, role=Read, code=Ordinary}
+uses	17	{name="BALL_COLOR", index=60, line=15, column=8, role=Read, code=Ordinary}
+uses	18	{name="circle", index=63, line=16, column=3, role=Read, code=Ordinary}
+uses	19	{name="x", index=65, line=16, column=10, role=Read, code=Ordinary}
+uses	20	{name="y", index=67, line=16, column=13, role=Read, code=Ordinary}
+uses	21	{name="BALL_RADIUS", index=69, line=16, column=16, role=Read, code=Ordinary}
+uses	22	{name="x", index=72, line=17, column=3, role=Updated, code=Ordinary}
+uses	23	{name="dx", index=74, line=17, column=8, role=Read, code=Ordinary}
+uses	24	{name="y", index=76, line=18, column=3, role=Updated, code=Ordinary}
+uses	25	{name="dy", index=78, line=18, column=8, role=Read, code=Ordinary}
+uses	26	{name="x", index=82, line=19, column=7, role=Read, code=Ordinary}
+uses	27	{name="BALL_RADIUS", index=84, line=19, column=11, role=Read, code=Ordinary}
+uses	28	{name="x", index=86, line=19, column=26, role=Read, code=Ordinary}
+uses	29	{name="BALL_RADIUS", index=90, line=19, column=36, role=Read, code=Ordinary}
+uses	30	{name="dx", index=92, line=19, column=49, role=Assigned, code=Ordinary}
+uses	31	{name="dx", index=95, line=19, column=55, role=Read, code=Ordinary}
+uses	32	{name="y", index=99, line=20, column=7, role=Read, code=Ordinary}
+uses	33	{name="BALL_RADIUS", index=101, line=20, column=11, role=Read, code=Ordinary}
+uses	34	{name="y", index=103, line=20, column=26, role=Read, code=Ordinary}
+uses	35	{name="BALL_RADIUS", index=107, line=20, column=36, role=Read, code=Ordinary}
+uses	36	{name="dy", index=109, line=20, column=49, role=Assigned, code=Ordinary}
+uses	37	{name="dy", index=112, line=20, column=55, role=Read, code=Ordinary}
+constants	5
+constants	0	1
+constants	1	6
+constants	2	11
+constants	3	16
+constants	4	21
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=49, past=114}
+loop_bodies	0
+sites	2
+sites	0	{index=72, kind=Grown("x")}
+sites	1	{index=76, kind=Grown("y")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="frame", first=49, past=114}
+bodies_typed	1
+bodies_typed	0	{first=49, past=114, typed=false}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

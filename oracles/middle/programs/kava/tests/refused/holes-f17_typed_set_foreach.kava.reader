@@ -1,0 +1,67 @@
+kava-reader 1
+file	"holes-f17_typed_set_foreach.kava"
+strip_edits	2
+strip_edits	0	{start=224, end=229, text=""}
+strip_edits	1	{start=241, end=251, text=""}
+checked_edits	5
+checked_edits	0	{start=224, end=229, text=""}
+checked_edits	1	{start=241, end=251, text=""}
+checked_edits	2	{start=264, end=264, text=" if (!((s instanceof Set && Array.from(s).every(($kava_member_1) => $kava_is_i64($kava_member_1))))) $kava_fail(\"kava: type s: Set<i64> failed (holes-f17_typed_set_foreach.kava, line 3)\");"}
+checked_edits	3	{start=332, end=338, text="{ const result ="}
+checked_edits	4	{start=346, end=346, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-f17_typed_set_foreach.kava, line 2)\"); return result; }"}
+body_wraps	0
+uses	17
+uses	0	{name="g", index=1, line=2, column=10, role=Bound, code=Ordinary}
+uses	1	{name="s", index=8, line=3, column=9, role=Bound, code=Ordinary}
+uses	2	{name="Set", index=16, line=3, column=27, role=Read, code=Ordinary}
+uses	3	{name="s", index=20, line=4, column=3, role=Read, code=Ordinary}
+uses	4	{name="add", index=22, line=4, column=5, role=Field, code=Ordinary}
+uses	5	{name="s", index=27, line=5, column=3, role=Read, code=Ordinary}
+uses	6	{name="forEach", index=29, line=5, column=5, role=Field, code=Ordinary}
+uses	7	{name="v", index=32, line=5, column=14, role=Bound, code=Ordinary}
+uses	8	{name="w", index=34, line=5, column=17, role=Bound, code=Ordinary}
+uses	9	{name="set", index=36, line=5, column=20, role=Bound, code=Ordinary}
+uses	10	{name="set", index=40, line=6, column=5, role=Read, code=Ordinary}
+uses	11	{name="add", index=42, line=6, column=9, role=Field, code=Ordinary}
+uses	12	{name="s", index=51, line=8, column=10, role=Read, code=Ordinary}
+uses	13	{name="size", index=53, line=8, column=12, role=Field, code=Ordinary}
+uses	14	{name="console", index=56, line=10, column=1, role=Read, code=Ordinary}
+uses	15	{name="log", index=58, line=10, column=9, role=Field, code=Ordinary}
+uses	16	{name="g", index=60, line=10, column=13, role=Read, code=Ordinary}
+constants	1
+constants	0	8
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	2
+bodies	0	{first=40, past=47}
+bodies	1	{first=7, past=55}
+loop_bodies	0
+sites	4
+sites	0	{index=22, kind=Called("add")}
+sites	1	{index=29, kind=Called("forEach")}
+sites	2	{index=42, kind=Called("add")}
+sites	3	{index=58, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="g", first=7, past=55}
+bodies_typed	2
+bodies_typed	0	{first=40, past=47, typed=false}
+bodies_typed	1	{first=7, past=55, typed=true}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	1
+typed_names	0	{index=8, shape=Members(i64), text="Set<i64>"}
+signatures	1
+signatures	0	{site=0, parameters=[], result=Typed(i64, "i64")}
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

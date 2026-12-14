@@ -1,0 +1,53 @@
+kava-reader 1
+file	"type-coerce-unproved-sort.kava"
+strip_edits	2
+strip_edits	0	{start=163, end=171, text=""}
+strip_edits	1	{start=172, end=178, text=""}
+checked_edits	2
+checked_edits	0	{start=163, end=171, text=""}
+checked_edits	1	{start=172, end=178, text=""}
+body_wraps	0
+uses	9
+uses	0	{name="f", index=1, line=2, column=10, role=Bound, code=Ordinary}
+uses	1	{name="n", index=3, line=2, column=12, role=Bound, code=Ordinary}
+uses	2	{name="g", index=11, line=3, column=9, role=Bound, code=Ordinary}
+uses	3	{name="n", index=16, line=3, column=18, role=Read, code=Ordinary}
+uses	4	{name="console", index=21, line=4, column=3, role=Read, code=Ordinary}
+uses	5	{name="log", index=23, line=4, column=11, role=Field, code=Ordinary}
+uses	6	{name="g", index=25, line=4, column=15, role=Read, code=Ordinary}
+uses	7	{name="sort", index=27, line=4, column=17, role=Field, code=Ordinary}
+uses	8	{name="f", index=33, line=6, column=1, role=Read, code=Ordinary}
+constants	1
+constants	0	11
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=10, past=32}
+loop_bodies	0
+sites	2
+sites	0	{index=23, kind=Called("log")}
+sites	1	{index=27, kind=Called("sort")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="f", first=10, past=32}
+bodies_typed	1
+bodies_typed	0	{first=10, past=32, typed=true}
+edge_guards	1
+edge_guards	0	{name="f", guards=[{position=0, test="typeof $kava_a[0] === \"number\"", what="type n: number", line=2}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	1
+signatures	0	{site=0, parameters=[{name="n", shape=Typed(number, "number"), rest=false}], result=Void}
+typed_parameters	1
+typed_parameters	0	{index=3, shape=number}
+typed_fields	0
+tree_cuts	0
+expects	0

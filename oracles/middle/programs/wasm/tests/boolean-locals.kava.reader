@@ -1,0 +1,109 @@
+kava-reader 1
+file	"boolean-locals.kava"
+strip_edits	0
+checked_edits	0
+body_wraps	0
+uses	63
+uses	0	{name="done", index=1, line=3, column=5, role=Bound, code=Ordinary}
+uses	1	{name="n", index=6, line=4, column=5, role=Bound, code=Ordinary}
+uses	2	{name="done", index=13, line=5, column=9, role=Read, code=Ordinary}
+uses	3	{name="n", index=16, line=6, column=3, role=Updated, code=Ordinary}
+uses	4	{name="n", index=21, line=7, column=7, role=Read, code=Ordinary}
+uses	5	{name="n", index=23, line=7, column=11, role=Read, code=Ordinary}
+uses	6	{name="done", index=27, line=7, column=19, role=Assigned, code=Ordinary}
+uses	7	{name="console", index=32, line=9, column=1, role=Read, code=Ordinary}
+uses	8	{name="log", index=34, line=9, column=9, role=Field, code=Ordinary}
+uses	9	{name="done", index=36, line=9, column=13, role=Read, code=Ordinary}
+uses	10	{name="n", index=38, line=9, column=19, role=Read, code=Ordinary}
+uses	11	{name="seen", index=42, line=10, column=5, role=Bound, code=Ordinary}
+uses	12	{name="i", index=49, line=11, column=10, role=Bound, code=Ordinary}
+uses	13	{name="i", index=53, line=11, column=17, role=Read, code=Ordinary}
+uses	14	{name="i", index=57, line=11, column=25, role=Updated, code=Ordinary}
+uses	15	{name="i", index=63, line=12, column=7, role=Read, code=Ordinary}
+uses	16	{name="seen", index=67, line=12, column=16, role=Assigned, code=Ordinary}
+uses	17	{name="console", index=72, line=14, column=1, role=Read, code=Ordinary}
+uses	18	{name="log", index=74, line=14, column=9, role=Field, code=Ordinary}
+uses	19	{name="seen", index=76, line=14, column=13, role=Read, code=Ordinary}
+uses	20	{name="seen", index=79, line=14, column=20, role=Read, code=Ordinary}
+uses	21	{name="seen", index=83, line=14, column=28, role=Read, code=Ordinary}
+uses	22	{name="yes", index=87, line=15, column=7, role=Bound, code=Ordinary}
+uses	23	{name="no", index=94, line=16, column=7, role=Bound, code=Ordinary}
+uses	24	{name="console", index=100, line=17, column=1, role=Read, code=Ordinary}
+uses	25	{name="log", index=102, line=17, column=9, role=Field, code=Ordinary}
+uses	26	{name="yes", index=104, line=17, column=13, role=Read, code=Ordinary}
+uses	27	{name="no", index=106, line=17, column=20, role=Read, code=Ordinary}
+uses	28	{name="yes", index=108, line=17, column=24, role=Read, code=Ordinary}
+uses	29	{name="no", index=110, line=17, column=31, role=Read, code=Ordinary}
+uses	30	{name="no", index=112, line=17, column=35, role=Read, code=Ordinary}
+uses	31	{name="no", index=114, line=17, column=41, role=Read, code=Ordinary}
+uses	32	{name="yes", index=116, line=17, column=45, role=Read, code=Ordinary}
+uses	33	{name="yes", index=118, line=17, column=52, role=Read, code=Ordinary}
+uses	34	{name="console", index=121, line=18, column=1, role=Read, code=Ordinary}
+uses	35	{name="log", index=123, line=18, column=9, role=Field, code=Ordinary}
+uses	36	{name="yes", index=125, line=18, column=13, role=Read, code=Ordinary}
+uses	37	{name="no", index=127, line=18, column=21, role=Read, code=Ordinary}
+uses	38	{name="yes", index=129, line=18, column=25, role=Read, code=Ordinary}
+uses	39	{name="no", index=131, line=18, column=33, role=Read, code=Ordinary}
+uses	40	{name="yes", index=133, line=18, column=37, role=Read, code=Ordinary}
+uses	41	{name="no", index=137, line=18, column=51, role=Read, code=Ordinary}
+uses	42	{name="flip", index=143, line=19, column=5, role=Bound, code=Ordinary}
+uses	43	{name="i", index=150, line=20, column=10, role=Bound, code=Ordinary}
+uses	44	{name="i", index=154, line=20, column=17, role=Read, code=Ordinary}
+uses	45	{name="i", index=158, line=20, column=24, role=Updated, code=Ordinary}
+uses	46	{name="flip", index=162, line=21, column=3, role=Assigned, code=Ordinary}
+uses	47	{name="flip", index=165, line=21, column=11, role=Read, code=Ordinary}
+uses	48	{name="console", index=168, line=23, column=1, role=Read, code=Ordinary}
+uses	49	{name="log", index=170, line=23, column=9, role=Field, code=Ordinary}
+uses	50	{name="flip", index=172, line=23, column=13, role=Read, code=Ordinary}
+uses	51	{name="both", index=176, line=24, column=5, role=Bound, code=Ordinary}
+uses	52	{name="yes", index=178, line=24, column=12, role=Read, code=Ordinary}
+uses	53	{name="both", index=180, line=25, column=1, role=Assigned, code=Ordinary}
+uses	54	{name="both", index=182, line=25, column=8, role=Read, code=Ordinary}
+uses	55	{name="no", index=185, line=25, column=17, role=Read, code=Ordinary}
+uses	56	{name="console", index=187, line=26, column=1, role=Read, code=Ordinary}
+uses	57	{name="log", index=189, line=26, column=9, role=Field, code=Ordinary}
+uses	58	{name="both", index=191, line=26, column=13, role=Read, code=Ordinary}
+uses	59	{name="seen", index=196, line=27, column=5, role=Read, code=Ordinary}
+uses	60	{name="done", index=198, line=27, column=13, role=Read, code=Ordinary}
+uses	61	{name="console", index=200, line=27, column=19, role=Read, code=Ordinary}
+uses	62	{name="log", index=202, line=27, column=27, role=Field, code=Ordinary}
+constants	2
+constants	0	87
+constants	1	94
+ghost_names	0
+ghost_fields	0
+loops	3
+loops	0	{first=10, past=32}
+loops	1	{first=46, past=72}
+loops	2	{first=147, past=168}
+bodies	0
+loop_bodies	3
+loop_bodies	0	{line=5, first=15, past=32}
+loop_bodies	1	{line=11, first=60, past=72}
+loop_bodies	2	{line=20, first=161, past=168}
+sites	7
+sites	0	{index=34, kind=Called("log")}
+sites	1	{index=74, kind=Called("log")}
+sites	2	{index=102, kind=Called("log")}
+sites	3	{index=123, kind=Called("log")}
+sites	4	{index=170, kind=Called("log")}
+sites	5	{index=189, kind=Called("log")}
+sites	6	{index=202, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	0
+bodies_typed	0
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

@@ -1,0 +1,58 @@
+kava-reader 1
+file	"type-loop-literal.kava"
+strip_edits	2
+strip_edits	0	{start=293, end=298, text=""}
+strip_edits	1	{start=308, end=313, text=""}
+checked_edits	5
+checked_edits	0	{start=293, end=298, text=""}
+checked_edits	1	{start=308, end=313, text=""}
+checked_edits	2	{start=318, end=318, text=" if (!($kava_is_i32(t))) $kava_fail(\"kava: type t: i32 failed (type-loop-literal.kava, line 3)\");"}
+checked_edits	3	{start=361, end=367, text="{ const result ="}
+checked_edits	4	{start=370, end=370, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (type-loop-literal.kava, line 2)\"); return result; }"}
+body_wraps	0
+uses	10
+uses	0	{name="total", index=1, line=2, column=10, role=Bound, code=Ordinary}
+uses	1	{name="t", index=8, line=3, column=7, role=Bound, code=Ordinary}
+uses	2	{name="x", index=17, line=4, column=14, role=Bound, code=Ordinary}
+uses	3	{name="t", index=27, line=4, column=30, role=Assigned, code=Ordinary}
+uses	4	{name="t", index=29, line=4, column=34, role=Read, code=Ordinary}
+uses	5	{name="x", index=31, line=4, column=38, role=Read, code=Ordinary}
+uses	6	{name="t", index=34, line=5, column=10, role=Read, code=Ordinary}
+uses	7	{name="console", index=37, line=7, column=1, role=Read, code=Ordinary}
+uses	8	{name="log", index=39, line=7, column=9, role=Field, code=Ordinary}
+uses	9	{name="total", index=41, line=7, column=13, role=Read, code=Ordinary}
+constants	1
+constants	0	17
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=14, past=33}
+bodies	1
+bodies	0	{first=7, past=36}
+loop_bodies	1
+loop_bodies	0	{line=4, first=27, past=33}
+sites	2
+sites	0	{index=29, kind=GrownBy("t")}
+sites	1	{index=39, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="total", first=7, past=36}
+bodies_typed	1
+bodies_typed	0	{first=7, past=36, typed=true}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	1
+typed_names	0	{index=8, shape=i32, text="i32"}
+signatures	1
+signatures	0	{site=0, parameters=[], result=Typed(i32, "i32")}
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

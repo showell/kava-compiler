@@ -1,0 +1,82 @@
+kava-reader 1
+file	"cost-join-separator.kava"
+strip_edits	5
+strip_edits	0	{start=239, end=246, text=""}
+strip_edits	1	{start=249, end=257, text=""}
+strip_edits	2	{start=258, end=263, text=""}
+strip_edits	3	{start=263, end=286, text=""}
+strip_edits	4	{start=320, end=403, text=""}
+checked_edits	8
+checked_edits	0	{start=239, end=246, text=""}
+checked_edits	1	{start=249, end=257, text=""}
+checked_edits	2	{start=258, end=263, text=""}
+checked_edits	3	{start=264, end=264, text="/* "}
+checked_edits	4	{start=286, end=286, text=" */"}
+checked_edits	5	{start=291, end=297, text="{ const result ="}
+checked_edits	6	{start=316, end=316, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-join-separator.kava, line 2)\"); return result; }"}
+checked_edits	7	{start=320, end=329, text="function $kava_size_main"}
+body_wraps	0
+uses	21
+uses	0	{name="main", index=1, line=2, column=10, role=Bound, code=Ordinary}
+uses	1	{name="xs", index=3, line=2, column=15, role=Bound, code=Ordinary}
+uses	2	{name="s", index=9, line=2, column=26, role=Bound, code=Ordinary}
+uses	3	{name="xs", index=18, line=2, column=54, role=Read, code=Clausal}
+uses	4	{name="length", index=20, line=2, column=57, role=Field, code=Clausal}
+uses	5	{name="xs", index=24, line=3, column=10, role=Read, code=Ordinary}
+uses	6	{name="join", index=26, line=3, column=13, role=Field, code=Ordinary}
+uses	7	{name="s", index=28, line=3, column=18, role=Read, code=Ordinary}
+uses	8	{name="length", index=31, line=3, column=21, role=Field, code=Ordinary}
+uses	9	{name="n", index=37, line=6, column=11, role=Bound, code=Ordinary}
+uses	10	{name="Array", index=42, line=7, column=11, role=Read, code=Ordinary}
+uses	11	{name="from", index=44, line=7, column=17, role=Field, code=Ordinary}
+uses	12	{name="n", index=49, line=7, column=32, role=Read, code=Ordinary}
+uses	13	{name="_", index=53, line=7, column=38, role=Bound, code=Ordinary}
+uses	14	{name="i", index=55, line=7, column=41, role=Bound, code=Ordinary}
+uses	15	{name="i", index=58, line=7, column=47, role=Read, code=Ordinary}
+uses	16	{name="repeat", index=63, line=7, column=56, role=Field, code=Ordinary}
+uses	17	{name="n", index=65, line=7, column=63, role=Read, code=Ordinary}
+uses	18	{name="console", index=70, line=9, column=1, role=Read, code=Ordinary}
+uses	19	{name="log", index=72, line=9, column=9, role=Field, code=Ordinary}
+uses	20	{name="main", index=74, line=9, column=13, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	3
+bodies	0	{first=23, past=33}
+bodies	1	{first=58, past=59}
+bodies	2	{first=40, past=69}
+loop_bodies	0
+sites	4
+sites	0	{index=26, kind=Called("join")}
+sites	1	{index=44, kind=Called("from")}
+sites	2	{index=63, kind=Called("repeat")}
+sites	3	{index=72, kind=Called("log")}
+cost_claims	1
+cost_claims	0	{name="main", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=15, line=2, column=42}, body=Framed({open=288, close=317}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=2, index=3}, {name=Named("s"), shape=Typed(string, "string"), hold=Shared, rest=false, line=2, index=9}], result_said=true, bound_to=""}
+loop_claims	0
+sizes	1
+sizes	0	"main"
+functions	1
+functions	0	{name="main", first=23, past=33}
+bodies_typed	3
+bodies_typed	0	{first=23, past=33, typed=true}
+bodies_typed	1	{first=58, past=59, typed=false}
+bodies_typed	2	{first=40, past=69, typed=false}
+edge_guards	1
+edge_guards	0	{name="main", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=2}, {position=1, test="typeof $kava_a[1] === \"string\"", what="type s: string", line=2}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	1
+signatures	0	{site=0, parameters=[{name="xs", shape=Typed(Items(i64), "i64[]"), rest=false}, {name="s", shape=Typed(string, "string"), rest=false}], result=Typed(i64, "i64")}
+typed_parameters	2
+typed_parameters	0	{index=3, shape=Items(i64)}
+typed_parameters	1	{index=9, shape=string}
+typed_fields	0
+tree_cuts	0
+expects	0

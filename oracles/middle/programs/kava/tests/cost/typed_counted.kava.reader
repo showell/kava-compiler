@@ -1,0 +1,101 @@
+kava-reader 1
+file	"typed_counted.kava"
+strip_edits	7
+strip_edits	0	{start=295, end=305, text=""}
+strip_edits	1	{start=311, end=321, text=""}
+strip_edits	2	{start=322, end=330, text=""}
+strip_edits	3	{start=330, end=353, text=""}
+strip_edits	4	{start=367, end=375, text=""}
+strip_edits	5	{start=419, end=424, text=""}
+strip_edits	6	{start=487, end=610, text=""}
+checked_edits	11
+checked_edits	0	{start=295, end=305, text=""}
+checked_edits	1	{start=311, end=321, text=""}
+checked_edits	2	{start=322, end=330, text=""}
+checked_edits	3	{start=331, end=331, text="/* "}
+checked_edits	4	{start=353, end=353, text=" */"}
+checked_edits	5	{start=367, end=375, text=""}
+checked_edits	6	{start=380, end=380, text=" if (!(typeof total === \"number\")) $kava_fail(\"kava: type total: number failed (typed_counted.kava, line 6)\");"}
+checked_edits	7	{start=419, end=424, text=""}
+checked_edits	8	{start=470, end=476, text="{ const result ="}
+checked_edits	9	{start=483, end=483, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (typed_counted.kava, line 5)\"); return result; }"}
+checked_edits	10	{start=487, end=503, text="function $kava_size_window_sums"}
+body_wraps	0
+uses	28
+uses	0	{name="window_sums", index=1, line=5, column=10, role=Bound, code=Ordinary}
+uses	1	{name="xs", index=3, line=5, column=22, role=Bound, code=Ordinary}
+uses	2	{name="runs", index=9, line=5, column=36, role=Bound, code=Ordinary}
+uses	3	{name="xs", index=20, line=5, column=72, role=Read, code=Clausal}
+uses	4	{name="length", index=22, line=5, column=75, role=Field, code=Clausal}
+uses	5	{name="total", index=26, line=6, column=7, role=Bound, code=Ordinary}
+uses	6	{name="x", index=35, line=7, column=14, role=Bound, code=Ordinary}
+uses	7	{name="xs", index=37, line=7, column=19, role=Read, code=Ordinary}
+uses	8	{name="j", index=43, line=8, column=14, role=Bound, code=Ordinary}
+uses	9	{name="j", index=49, line=8, column=26, role=Read, code=Ordinary}
+uses	10	{name="j", index=53, line=8, column=33, role=Updated, code=Ordinary}
+uses	11	{name="total", index=56, line=8, column=38, role=Updated, code=Ordinary}
+uses	12	{name="runs", index=58, line=8, column=47, role=Read, code=Ordinary}
+uses	13	{name="j", index=60, line=8, column=52, role=Read, code=Ordinary}
+uses	14	{name="x", index=63, line=8, column=57, role=Read, code=Ordinary}
+uses	15	{name="total", index=67, line=10, column=10, role=Read, code=Ordinary}
+uses	16	{name="n", index=73, line=13, column=18, role=Bound, code=Ordinary}
+uses	17	{name="xs", index=77, line=14, column=9, role=Bound, code=Ordinary}
+uses	18	{name="i", index=85, line=15, column=12, role=Bound, code=Ordinary}
+uses	19	{name="i", index=89, line=15, column=19, role=Read, code=Ordinary}
+uses	20	{name="n", index=91, line=15, column=23, role=Read, code=Ordinary}
+uses	21	{name="i", index=93, line=15, column=26, role=Updated, code=Ordinary}
+uses	22	{name="xs", index=96, line=15, column=31, role=Read, code=Ordinary}
+uses	23	{name="push", index=98, line=15, column=34, role=Field, code=Ordinary}
+uses	24	{name="xs", index=105, line=16, column=11, role=Read, code=Ordinary}
+uses	25	{name="console", index=127, line=19, column=1, role=Read, code=Ordinary}
+uses	26	{name="log", index=129, line=19, column=9, role=Field, code=Ordinary}
+uses	27	{name="window_sums", index=131, line=19, column=13, role=Read, code=Ordinary}
+constants	2
+constants	0	35
+constants	1	77
+ghost_names	0
+ghost_fields	0
+loops	3
+loops	0	{first=40, past=65}
+loops	1	{first=32, past=66}
+loops	2	{first=82, past=103}
+bodies	2
+bodies	0	{first=25, past=69}
+bodies	1	{first=76, past=126}
+loop_bodies	3
+loop_bodies	0	{line=8, first=56, past=65}
+loop_bodies	1	{line=7, first=39, past=66}
+loop_bodies	2	{line=15, first=96, past=103}
+sites	3
+sites	0	{index=56, kind=Grown("total")}
+sites	1	{index=98, kind=Called("push")}
+sites	2	{index=129, kind=Called("log")}
+cost_claims	1
+cost_claims	0	{name="window_sums", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=17, line=5, column=60}, body=Framed({open=355, close=484}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(number), "number[]"), hold=Shared, rest=false, line=5, index=3}, {name=Named("runs"), shape=Typed(Items(number), "number[]"), hold=Shared, rest=false, line=5, index=9}], result_said=true, bound_to=""}
+loop_claims	0
+sizes	1
+sizes	0	"window_sums"
+functions	1
+functions	0	{name="window_sums", first=25, past=69}
+bodies_typed	2
+bodies_typed	0	{first=25, past=69, typed=true}
+bodies_typed	1	{first=76, past=126, typed=false}
+edge_guards	1
+edge_guards	0	{name="window_sums", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"number\"))", what="type xs: number[]", line=5}, {position=1, test="(Array.isArray($kava_a[1]) && $kava_a[1].every(($kava_item_1) => typeof $kava_item_1 === \"number\"))", what="type runs: number[]", line=5}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	2
+typed_names	0	{index=26, shape=number, text="number"}
+typed_names	1	{index=43, shape=i64, text="i64"}
+signatures	1
+signatures	0	{site=0, parameters=[{name="xs", shape=Typed(Items(number), "number[]"), rest=false}, {name="runs", shape=Typed(Items(number), "number[]"), rest=false}], result=Typed(number, "number")}
+typed_parameters	2
+typed_parameters	0	{index=3, shape=Items(number)}
+typed_parameters	1	{index=9, shape=Items(number)}
+typed_fields	0
+tree_cuts	0
+expects	0

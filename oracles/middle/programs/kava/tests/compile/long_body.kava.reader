@@ -1,0 +1,81 @@
+kava-reader 1
+file	"long_body.kava"
+strip_edits	6
+strip_edits	0	{start=703, end=711, text=""}
+strip_edits	1	{start=718, end=726, text=""}
+strip_edits	2	{start=734, end=742, text=""}
+strip_edits	3	{start=743, end=751, text=""}
+strip_edits	4	{start=765, end=773, text=""}
+strip_edits	5	{start=804, end=812, text=""}
+checked_edits	10
+checked_edits	0	{start=703, end=711, text=""}
+checked_edits	1	{start=718, end=726, text=""}
+checked_edits	2	{start=734, end=742, text=""}
+checked_edits	3	{start=743, end=751, text=""}
+checked_edits	4	{start=765, end=773, text=""}
+checked_edits	5	{start=778, end=778, text=" if (!(typeof total === \"number\")) $kava_fail(\"kava: type total: number failed (long_body.kava, line 16)\");"}
+checked_edits	6	{start=804, end=812, text=""}
+checked_edits	7	{start=838, end=838, text=" if (!(typeof step_K === \"number\")) $kava_fail(\"kava: type step_K: number failed (long_body.kava, line 18)\");"}
+checked_edits	8	{start=935, end=941, text="{ const result ="}
+checked_edits	9	{start=948, end=948, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (long_body.kava, line 15)\"); return result; }"}
+body_wraps	0
+uses	21
+uses	0	{name="blend", index=1, line=15, column=10, role=Bound, code=Ordinary}
+uses	1	{name="scale", index=3, line=15, column=16, role=Bound, code=Ordinary}
+uses	2	{name="limit", index=7, line=15, column=31, role=Bound, code=Ordinary}
+uses	3	{name="weight", index=11, line=15, column=46, role=Bound, code=Ordinary}
+uses	4	{name="total", index=19, line=16, column=7, role=Bound, code=Ordinary}
+uses	5	{name="step_K", index=26, line=18, column=9, role=Bound, code=Ordinary}
+uses	6	{name="weight", index=30, line=18, column=26, role=Read, code=Ordinary}
+uses	7	{name="scale", index=32, line=18, column=35, role=Read, code=Ordinary}
+uses	8	{name="total", index=34, line=18, column=43, role=Read, code=Ordinary}
+uses	9	{name="total", index=36, line=19, column=3, role=Assigned, code=Ordinary}
+uses	10	{name="total", index=38, line=19, column=11, role=Read, code=Ordinary}
+uses	11	{name="step_K", index=40, line=19, column=19, role=Read, code=Ordinary}
+uses	12	{name="total", index=46, line=20, column=7, role=Read, code=Ordinary}
+uses	13	{name="limit", index=48, line=20, column=15, role=Read, code=Ordinary}
+uses	14	{name="total", index=51, line=21, column=5, role=Assigned, code=Ordinary}
+uses	15	{name="total", index=53, line=21, column=13, role=Read, code=Ordinary}
+uses	16	{name="limit", index=55, line=21, column=21, role=Read, code=Ordinary}
+uses	17	{name="total", index=59, line=24, column=10, role=Read, code=Ordinary}
+uses	18	{name="console", index=62, line=27, column=1, role=Read, code=Ordinary}
+uses	19	{name="log", index=64, line=27, column=9, role=Field, code=Ordinary}
+uses	20	{name="blend", index=66, line=27, column=13, role=Read, code=Ordinary}
+constants	1
+constants	0	26
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=18, past=61}
+loop_bodies	0
+sites	2
+sites	0	{index=38, kind=GrownBy("total")}
+sites	1	{index=64, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="blend", first=18, past=61}
+bodies_typed	1
+bodies_typed	0	{first=18, past=61, typed=true}
+edge_guards	1
+edge_guards	0	{name="blend", guards=[{position=0, test="typeof $kava_a[0] === \"number\"", what="type scale: number", line=15}, {position=1, test="typeof $kava_a[1] === \"number\"", what="type limit: number", line=15}, {position=2, test="typeof $kava_a[2] === \"number\"", what="type weight: number", line=15}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	2
+typed_names	0	{index=19, shape=number, text="number"}
+typed_names	1	{index=26, shape=number, text="number"}
+signatures	1
+signatures	0	{site=0, parameters=[{name="scale", shape=Typed(number, "number"), rest=false}, {name="limit", shape=Typed(number, "number"), rest=false}, {name="weight", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
+typed_parameters	3
+typed_parameters	0	{index=3, shape=number}
+typed_parameters	1	{index=7, shape=number}
+typed_parameters	2	{index=11, shape=number}
+typed_fields	0
+tree_cuts	0
+expects	0

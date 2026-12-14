@@ -1,0 +1,222 @@
+kava-reader 1
+file	"aliases.kava"
+strip_edits	24
+strip_edits	0	{start=413, end=420, text=""}
+strip_edits	1	{start=424, end=430, text=""}
+strip_edits	2	{start=431, end=438, text=""}
+strip_edits	3	{start=489, end=527, text=""}
+strip_edits	4	{start=528, end=567, text=""}
+strip_edits	5	{start=568, end=588, text=""}
+strip_edits	6	{start=589, end=631, text=""}
+strip_edits	7	{start=632, end=649, text=""}
+strip_edits	8	{start=670, end=677, text=""}
+strip_edits	9	{start=684, end=692, text=""}
+strip_edits	10	{start=693, end=699, text=""}
+strip_edits	11	{start=713, end=719, text=""}
+strip_edits	12	{start=741, end=748, text=""}
+strip_edits	13	{start=877, end=883, text=""}
+strip_edits	14	{start=884, end=893, text=""}
+strip_edits	15	{start=907, end=933, text=""}
+strip_edits	16	{start=962, end=969, text=""}
+strip_edits	17	{start=989, end=996, text=""}
+strip_edits	18	{start=1149, end=1155, text=""}
+strip_edits	19	{start=1156, end=1163, text=""}
+strip_edits	20	{start=1173, end=1180, text=""}
+strip_edits	21	{start=1241, end=1249, text=""}
+strip_edits	22	{start=1319, end=1325, text=""}
+strip_edits	23	{start=1368, end=1377, text=""}
+checked_edits	41
+checked_edits	0	{start=413, end=420, text=""}
+checked_edits	1	{start=424, end=430, text=""}
+checked_edits	2	{start=431, end=438, text=""}
+checked_edits	3	{start=443, end=449, text="{ const result ="}
+checked_edits	4	{start=485, end=485, text=" if (!(($kava_is_record(result, [\"x\", \"y\"]) && typeof result.x === \"number\" && typeof result.y === \"number\"))) $kava_fail(\"kava: type result: Point failed (aliases.kava, line 7)\"); return result; }"}
+checked_edits	5	{start=489, end=527, text=""}
+checked_edits	6	{start=528, end=567, text=""}
+checked_edits	7	{start=568, end=588, text=""}
+checked_edits	8	{start=589, end=631, text=""}
+checked_edits	9	{start=632, end=649, text=""}
+checked_edits	10	{start=670, end=677, text=""}
+checked_edits	11	{start=684, end=692, text=""}
+checked_edits	12	{start=693, end=699, text=""}
+checked_edits	13	{start=713, end=719, text=""}
+checked_edits	14	{start=730, end=730, text=" if (!((Array.isArray(out) && out.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"x\", \"y\"]) && typeof $kava_item_1.x === \"number\" && typeof $kava_item_1.y === \"number\"))))) $kava_fail(\"kava: type out: Path failed (aliases.kava, line 18)\");"}
+checked_edits	15	{start=741, end=748, text=""}
+checked_edits	16	{start=757, end=757, text=" if (!(($kava_is_record(here, [\"x\", \"y\"]) && typeof here.x === \"number\" && typeof here.y === \"number\"))) $kava_fail(\"kava: type here: Point failed (aliases.kava, line 19)\");"}
+checked_edits	17	{start=844, end=850, text="{ const result ="}
+checked_edits	18	{start=855, end=855, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"x\", \"y\"]) && typeof $kava_item_1.x === \"number\" && typeof $kava_item_1.y === \"number\"))))) $kava_fail(\"kava: type result: Path failed (aliases.kava, line 17)\"); return result; }"}
+checked_edits	19	{start=877, end=883, text=""}
+checked_edits	20	{start=884, end=893, text=""}
+checked_edits	21	{start=907, end=933, text=""}
+checked_edits	22	{start=951, end=951, text=" if (!(($kava_is_record(first, [\"x\", \"y\"]) && typeof first.x === \"number\" && typeof first.y === \"number\"))) $kava_fail(\"kava: type first: { x: number, y: number } failed (aliases.kava, line 28)\");"}
+checked_edits	23	{start=962, end=969, text=""}
+checked_edits	24	{start=978, end=978, text=" if (!(($kava_is_record(last, [\"x\", \"y\"]) && typeof last.x === \"number\" && typeof last.y === \"number\"))) $kava_fail(\"kava: type last: Point failed (aliases.kava, line 29)\");"}
+checked_edits	25	{start=989, end=996, text=""}
+checked_edits	26	{start=1001, end=1001, text=" if (!($kava_is_i32(seen))) $kava_fail(\"kava: type seen: Count failed (aliases.kava, line 30)\");"}
+checked_edits	27	{start=1091, end=1097, text="{ const result ="}
+checked_edits	28	{start=1124, end=1124, text=" if (!(($kava_is_record(result, [\"from\", \"to\"]) && ($kava_is_record(result.from, [\"x\", \"y\"]) && typeof result.from.x === \"number\" && typeof result.from.y === \"number\") && ($kava_is_record(result.to, [\"x\", \"y\"]) && typeof result.to.x === \"number\" && typeof result.to.y === \"number\")))) $kava_fail(\"kava: type result: Segment failed (aliases.kava, line 27)\"); return result; }"}
+checked_edits	29	{start=1149, end=1155, text=""}
+checked_edits	30	{start=1156, end=1163, text=""}
+checked_edits	31	{start=1173, end=1180, text=""}
+checked_edits	32	{start=1185, end=1185, text=" if (!($kava_is_i32(n))) $kava_fail(\"kava: type n: Count failed (aliases.kava, line 40)\");"}
+checked_edits	33	{start=1217, end=1223, text="{ const result ="}
+checked_edits	34	{start=1226, end=1226, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: Count failed (aliases.kava, line 39)\"); return result; }"}
+checked_edits	35	{start=1241, end=1249, text=""}
+checked_edits	36	{start=1308, end=1308, text=" if (!((Array.isArray(steps) && steps.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"dx\", \"dy\"]) && typeof $kava_item_1.dx === \"number\" && typeof $kava_item_1.dy === \"number\"))))) $kava_fail(\"kava: type steps: Step[] failed (aliases.kava, line 45)\");"}
+checked_edits	37	{start=1319, end=1325, text=""}
+checked_edits	38	{start=1356, end=1356, text=" if (!((Array.isArray(path) && path.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"x\", \"y\"]) && typeof $kava_item_1.x === \"number\" && typeof $kava_item_1.y === \"number\"))))) $kava_fail(\"kava: type path: Path failed (aliases.kava, line 46)\");"}
+checked_edits	39	{start=1368, end=1377, text=""}
+checked_edits	40	{start=1391, end=1391, text=" if (!(($kava_is_record(whole, [\"from\", \"to\"]) && ($kava_is_record(whole.from, [\"x\", \"y\"]) && typeof whole.from.x === \"number\" && typeof whole.from.y === \"number\") && ($kava_is_record(whole.to, [\"x\", \"y\"]) && typeof whole.to.x === \"number\" && typeof whole.to.y === \"number\")))) $kava_fail(\"kava: type whole: Segment failed (aliases.kava, line 47)\");"}
+body_wraps	0
+uses	76
+uses	0	{name="moved", index=1, line=7, column=10, role=Bound, code=Ordinary}
+uses	1	{name="p", index=3, line=7, column=16, role=Bound, code=Ordinary}
+uses	2	{name="by", index=7, line=7, column=26, role=Bound, code=Ordinary}
+uses	3	{name="p", index=18, line=8, column=15, role=Read, code=Ordinary}
+uses	4	{name="x", index=20, line=8, column=17, role=Field, code=Ordinary}
+uses	5	{name="by", index=22, line=8, column=21, role=Read, code=Ordinary}
+uses	6	{name="dx", index=24, line=8, column=24, role=Field, code=Ordinary}
+uses	7	{name="p", index=28, line=8, column=31, role=Read, code=Ordinary}
+uses	8	{name="y", index=30, line=8, column=33, role=Field, code=Ordinary}
+uses	9	{name="by", index=32, line=8, column=37, role=Read, code=Ordinary}
+uses	10	{name="dy", index=34, line=8, column=40, role=Field, code=Ordinary}
+uses	11	{name="walk", index=90, line=17, column=10, role=Bound, code=Ordinary}
+uses	12	{name="start", index=92, line=17, column=15, role=Bound, code=Ordinary}
+uses	13	{name="steps", index=96, line=17, column=29, role=Bound, code=Ordinary}
+uses	14	{name="out", index=106, line=18, column=9, role=Bound, code=Ordinary}
+uses	15	{name="start", index=111, line=18, column=22, role=Read, code=Ordinary}
+uses	16	{name="here", index=115, line=19, column=7, role=Bound, code=Ordinary}
+uses	17	{name="start", index=119, line=19, column=21, role=Read, code=Ordinary}
+uses	18	{name="step", index=124, line=20, column=14, role=Bound, code=Ordinary}
+uses	19	{name="steps", index=126, line=20, column=22, role=Read, code=Ordinary}
+uses	20	{name="here", index=129, line=21, column=5, role=Assigned, code=Ordinary}
+uses	21	{name="moved", index=131, line=21, column=12, role=Read, code=Ordinary}
+uses	22	{name="here", index=133, line=21, column=18, role=Read, code=Ordinary}
+uses	23	{name="step", index=135, line=21, column=24, role=Read, code=Ordinary}
+uses	24	{name="out", index=138, line=22, column=5, role=Read, code=Ordinary}
+uses	25	{name="push", index=140, line=22, column=9, role=Field, code=Ordinary}
+uses	26	{name="here", index=142, line=22, column=14, role=Read, code=Ordinary}
+uses	27	{name="out", index=147, line=24, column=10, role=Read, code=Ordinary}
+uses	28	{name="span", index=151, line=27, column=10, role=Bound, code=Ordinary}
+uses	29	{name="path", index=153, line=27, column=15, role=Bound, code=Ordinary}
+uses	30	{name="first", index=161, line=28, column=7, role=Bound, code=Ordinary}
+uses	31	{name="last", index=184, line=29, column=7, role=Bound, code=Ordinary}
+uses	32	{name="first", index=188, line=29, column=21, role=Read, code=Ordinary}
+uses	33	{name="seen", index=191, line=30, column=7, role=Bound, code=Ordinary}
+uses	34	{name="p", index=200, line=31, column=14, role=Bound, code=Ordinary}
+uses	35	{name="path", index=202, line=31, column=19, role=Read, code=Ordinary}
+uses	36	{name="seen", index=207, line=32, column=9, role=Read, code=Ordinary}
+uses	37	{name="first", index=211, line=32, column=21, role=Assigned, code=Ordinary}
+uses	38	{name="p", index=213, line=32, column=29, role=Read, code=Ordinary}
+uses	39	{name="last", index=215, line=33, column=5, role=Assigned, code=Ordinary}
+uses	40	{name="p", index=217, line=33, column=12, role=Read, code=Ordinary}
+uses	41	{name="seen", index=219, line=34, column=5, role=Updated, code=Ordinary}
+uses	42	{name="first", index=227, line=36, column=18, role=Read, code=Ordinary}
+uses	43	{name="last", index=231, line=36, column=29, role=Read, code=Ordinary}
+uses	44	{name="counted", index=236, line=39, column=10, role=Bound, code=Ordinary}
+uses	45	{name="path", index=238, line=39, column=18, role=Bound, code=Ordinary}
+uses	46	{name="n", index=246, line=40, column=7, role=Bound, code=Ordinary}
+uses	47	{name="p", index=255, line=41, column=14, role=Bound, code=Ordinary}
+uses	48	{name="path", index=257, line=41, column=19, role=Read, code=Ordinary}
+uses	49	{name="n", index=259, line=41, column=25, role=Updated, code=Ordinary}
+uses	50	{name="n", index=263, line=42, column=10, role=Read, code=Ordinary}
+uses	51	{name="steps", index=267, line=45, column=7, role=Bound, code=Ordinary}
+uses	52	{name="path", index=307, line=46, column=7, role=Bound, code=Ordinary}
+uses	53	{name="walk", index=311, line=46, column=20, role=Read, code=Ordinary}
+uses	54	{name="steps", index=323, line=46, column=41, role=Read, code=Ordinary}
+uses	55	{name="whole", index=327, line=47, column=7, role=Bound, code=Ordinary}
+uses	56	{name="span", index=331, line=47, column=24, role=Read, code=Ordinary}
+uses	57	{name="path", index=333, line=47, column=29, role=Read, code=Ordinary}
+uses	58	{name="console", index=336, line=48, column=1, role=Read, code=Ordinary}
+uses	59	{name="log", index=338, line=48, column=9, role=Field, code=Ordinary}
+uses	60	{name="path", index=340, line=48, column=13, role=Read, code=Ordinary}
+uses	61	{name="length", index=342, line=48, column=18, role=Field, code=Ordinary}
+uses	62	{name="whole", index=344, line=48, column=26, role=Read, code=Ordinary}
+uses	63	{name="from", index=346, line=48, column=32, role=Field, code=Ordinary}
+uses	64	{name="x", index=348, line=48, column=37, role=Field, code=Ordinary}
+uses	65	{name="whole", index=350, line=48, column=40, role=Read, code=Ordinary}
+uses	66	{name="from", index=352, line=48, column=46, role=Field, code=Ordinary}
+uses	67	{name="y", index=354, line=48, column=51, role=Field, code=Ordinary}
+uses	68	{name="whole", index=356, line=48, column=54, role=Read, code=Ordinary}
+uses	69	{name="to", index=358, line=48, column=60, role=Field, code=Ordinary}
+uses	70	{name="x", index=360, line=48, column=63, role=Field, code=Ordinary}
+uses	71	{name="whole", index=362, line=48, column=66, role=Read, code=Ordinary}
+uses	72	{name="to", index=364, line=48, column=72, role=Field, code=Ordinary}
+uses	73	{name="y", index=366, line=48, column=75, role=Field, code=Ordinary}
+uses	74	{name="counted", index=368, line=48, column=78, role=Read, code=Ordinary}
+uses	75	{name="path", index=370, line=48, column=86, role=Read, code=Ordinary}
+constants	7
+constants	0	106
+constants	1	124
+constants	2	200
+constants	3	255
+constants	4	267
+constants	5	307
+constants	6	327
+ghost_names	0
+ghost_fields	0
+loops	3
+loops	0	{first=121, past=146}
+loops	1	{first=197, past=223}
+loops	2	{first=252, past=262}
+bodies	4
+bodies	0	{first=14, past=37}
+bodies	1	{first=105, past=149}
+bodies	2	{first=160, past=234}
+bodies	3	{first=245, past=265}
+loop_bodies	3
+loop_bodies	0	{line=20, first=128, past=146}
+loop_bodies	1	{line=31, first=204, past=223}
+loop_bodies	2	{line=41, first=259, past=262}
+sites	2
+sites	0	{index=140, kind=Called("push")}
+sites	1	{index=338, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	4
+functions	0	{name="moved", first=14, past=37}
+functions	1	{name="walk", first=105, past=149}
+functions	2	{name="span", first=160, past=234}
+functions	3	{name="counted", first=245, past=265}
+bodies_typed	4
+bodies_typed	0	{first=14, past=37, typed=true}
+bodies_typed	1	{first=105, past=149, typed=true}
+bodies_typed	2	{first=160, past=234, typed=true}
+bodies_typed	3	{first=245, past=265, typed=true}
+edge_guards	4
+edge_guards	0	{name="moved", guards=[{position=0, test="($kava_is_record($kava_a[0], [\"x\", \"y\"]) && typeof $kava_a[0].x === \"number\" && typeof $kava_a[0].y === \"number\")", what="type p: Point", line=7}, {position=1, test="($kava_is_record($kava_a[1], [\"dx\", \"dy\"]) && typeof $kava_a[1].dx === \"number\" && typeof $kava_a[1].dy === \"number\")", what="type by: Step", line=7}]}
+edge_guards	1	{name="walk", guards=[{position=0, test="($kava_is_record($kava_a[0], [\"x\", \"y\"]) && typeof $kava_a[0].x === \"number\" && typeof $kava_a[0].y === \"number\")", what="type start: Point", line=17}, {position=1, test="(Array.isArray($kava_a[1]) && $kava_a[1].every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"dx\", \"dy\"]) && typeof $kava_item_1.dx === \"number\" && typeof $kava_item_1.dy === \"number\")))", what="type steps: Step[]", line=17}]}
+edge_guards	2	{name="span", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"x\", \"y\"]) && typeof $kava_item_1.x === \"number\" && typeof $kava_item_1.y === \"number\")))", what="type path: Path", line=27}]}
+edge_guards	3	{name="counted", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"x\", \"y\"]) && typeof $kava_item_1.x === \"number\" && typeof $kava_item_1.y === \"number\")))", what="type path: Path", line=39}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	9
+typed_names	0	{index=106, shape=Items(Record([("x", number), ("y", number)])), text="Path"}
+typed_names	1	{index=115, shape=Record([("x", number), ("y", number)]), text="Point"}
+typed_names	2	{index=161, shape=Record([("x", number), ("y", number)]), text="{ x: number, y: number }"}
+typed_names	3	{index=184, shape=Record([("x", number), ("y", number)]), text="Point"}
+typed_names	4	{index=191, shape=i32, text="Count"}
+typed_names	5	{index=246, shape=i32, text="Count"}
+typed_names	6	{index=267, shape=Items(Record([("dx", number), ("dy", number)])), text="Step[]"}
+typed_names	7	{index=307, shape=Items(Record([("x", number), ("y", number)])), text="Path"}
+typed_names	8	{index=327, shape=Record([("from", Record([("x", number), ("y", number)])), ("to", Record([("x", number), ("y", number)]))]), text="Segment"}
+signatures	4
+signatures	0	{site=0, parameters=[{name="p", shape=Typed(Record([("x", number), ("y", number)]), "Point"), rest=false}, {name="by", shape=Typed(Record([("dx", number), ("dy", number)]), "Step"), rest=false}], result=Typed(Record([("x", number), ("y", number)]), "Point")}
+signatures	1	{site=89, parameters=[{name="start", shape=Typed(Record([("x", number), ("y", number)]), "Point"), rest=false}, {name="steps", shape=Typed(Items(Record([("dx", number), ("dy", number)])), "Step[]"), rest=false}], result=Typed(Items(Record([("x", number), ("y", number)])), "Path")}
+signatures	2	{site=150, parameters=[{name="path", shape=Typed(Items(Record([("x", number), ("y", number)])), "Path"), rest=false}], result=Typed(Record([("from", Record([("x", number), ("y", number)])), ("to", Record([("x", number), ("y", number)]))]), "Segment")}
+signatures	3	{site=235, parameters=[{name="path", shape=Typed(Items(Record([("x", number), ("y", number)])), "Path"), rest=false}], result=Typed(i32, "Count")}
+typed_parameters	6
+typed_parameters	0	{index=3, shape=Record([("x", number), ("y", number)])}
+typed_parameters	1	{index=7, shape=Record([("dx", number), ("dy", number)])}
+typed_parameters	2	{index=92, shape=Record([("x", number), ("y", number)])}
+typed_parameters	3	{index=96, shape=Items(Record([("dx", number), ("dy", number)]))}
+typed_parameters	4	{index=153, shape=Items(Record([("x", number), ("y", number)]))}
+typed_parameters	5	{index=238, shape=Items(Record([("x", number), ("y", number)]))}
+typed_fields	0
+tree_cuts	0
+expects	0

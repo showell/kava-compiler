@@ -1,0 +1,49 @@
+kava-reader 1
+file	"try-move.kava"
+strip_edits	1
+strip_edits	0	{start=75, end=79, text=""}
+checked_edits	1
+checked_edits	0	{start=75, end=79, text=""}
+body_wraps	0
+uses	11
+uses	0	{name="f", index=1, line=2, column=10, role=Bound, code=Ordinary}
+uses	1	{name="s", index=4, line=2, column=16, role=Bound, code=Ordinary}
+uses	2	{name="t", index=8, line=3, column=7, role=Bound, code=Ordinary}
+uses	3	{name="t", index=14, line=5, column=5, role=Assigned, code=Ordinary}
+uses	4	{name="s", index=16, line=5, column=9, role=Read, code=Ordinary}
+uses	5	{name="e", index=21, line=6, column=12, role=Bound, code=Ordinary}
+uses	6	{name="s", index=24, line=7, column=5, role=Assigned, code=Ordinary}
+uses	7	{name="t", index=30, line=9, column=10, role=Read, code=Ordinary}
+uses	8	{name="console", index=33, line=11, column=1, role=Read, code=Ordinary}
+uses	9	{name="log", index=35, line=11, column=9, role=Field, code=Ordinary}
+uses	10	{name="f", index=37, line=11, column=13, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=7, past=32}
+loop_bodies	0
+sites	1
+sites	0	{index=35, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="f", first=7, past=32}
+bodies_typed	1
+bodies_typed	0	{first=7, past=32, typed=false}
+edge_guards	0
+owned_declared	0
+parameter_holds	1
+parameter_holds	0	{site=0, holds=[{name="s", hold=Owned}]}
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

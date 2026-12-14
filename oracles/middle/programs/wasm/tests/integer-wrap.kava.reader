@@ -1,0 +1,83 @@
+kava-reader 1
+file	"integer-wrap.kava"
+strip_edits	0
+checked_edits	0
+body_wraps	0
+uses	36
+uses	0	{name="xs", index=1, line=4, column=7, role=Bound, code=Ordinary}
+uses	1	{name="NaN", index=40, line=4, column=147, role=Read, code=Ordinary}
+uses	2	{name="Infinity", index=42, line=4, column=152, role=Read, code=Ordinary}
+uses	3	{name="Infinity", index=45, line=4, column=163, role=Read, code=Ordinary}
+uses	4	{name="line", index=49, line=5, column=5, role=Bound, code=Ordinary}
+uses	5	{name="x", index=56, line=6, column=12, role=Bound, code=Ordinary}
+uses	6	{name="xs", index=58, line=6, column=17, role=Read, code=Ordinary}
+uses	7	{name="line", index=60, line=6, column=21, role=Assigned, code=Ordinary}
+uses	8	{name="line", index=62, line=6, column=28, role=Read, code=Ordinary}
+uses	9	{name="x", index=67, line=6, column=42, role=Read, code=Ordinary}
+uses	10	{name="console", index=72, line=7, column=1, role=Read, code=Ordinary}
+uses	11	{name="log", index=74, line=7, column=9, role=Field, code=Ordinary}
+uses	12	{name="line", index=76, line=7, column=13, role=Read, code=Ordinary}
+uses	13	{name="pairs", index=80, line=8, column=7, role=Bound, code=Ordinary}
+uses	14	{name="quotients", index=152, line=9, column=5, role=Bound, code=Ordinary}
+uses	15	{name="p", index=159, line=10, column=12, role=Bound, code=Ordinary}
+uses	16	{name="pairs", index=161, line=10, column=17, role=Read, code=Ordinary}
+uses	17	{name="quotients", index=163, line=10, column=24, role=Assigned, code=Ordinary}
+uses	18	{name="quotients", index=165, line=10, column=36, role=Read, code=Ordinary}
+uses	19	{name="Math", index=169, line=10, column=54, role=Read, code=Ordinary}
+uses	20	{name="floor", index=171, line=10, column=59, role=Field, code=Ordinary}
+uses	21	{name="p", index=173, line=10, column=65, role=Read, code=Ordinary}
+uses	22	{name="p", index=178, line=10, column=72, role=Read, code=Ordinary}
+uses	23	{name="console", index=184, line=11, column=1, role=Read, code=Ordinary}
+uses	24	{name="log", index=186, line=11, column=9, role=Field, code=Ordinary}
+uses	25	{name="quotients", index=188, line=11, column=13, role=Read, code=Ordinary}
+uses	26	{name="h", index=192, line=12, column=5, role=Bound, code=Ordinary}
+uses	27	{name="i", index=199, line=13, column=10, role=Bound, code=Ordinary}
+uses	28	{name="i", index=203, line=13, column=17, role=Read, code=Ordinary}
+uses	29	{name="i", index=207, line=13, column=27, role=Updated, code=Ordinary}
+uses	30	{name="h", index=210, line=13, column=32, role=Assigned, code=Ordinary}
+uses	31	{name="h", index=213, line=13, column=37, role=Read, code=Ordinary}
+uses	32	{name="i", index=217, line=13, column=46, role=Read, code=Ordinary}
+uses	33	{name="console", index=222, line=14, column=1, role=Read, code=Ordinary}
+uses	34	{name="log", index=224, line=14, column=9, role=Field, code=Ordinary}
+uses	35	{name="h", index=226, line=14, column=13, role=Read, code=Ordinary}
+constants	4
+constants	0	1
+constants	1	56
+constants	2	80
+constants	3	159
+ghost_names	0
+ghost_fields	0
+loops	3
+loops	0	{first=53, past=72}
+loops	1	{first=156, past=184}
+loops	2	{first=196, past=222}
+bodies	0
+loop_bodies	3
+loop_bodies	0	{line=6, first=60, past=72}
+loop_bodies	1	{line=10, first=163, past=184}
+loop_bodies	2	{line=13, first=210, past=222}
+sites	6
+sites	0	{index=62, kind=GrownBy("line")}
+sites	1	{index=74, kind=Called("log")}
+sites	2	{index=165, kind=GrownBy("quotients")}
+sites	3	{index=171, kind=Called("floor")}
+sites	4	{index=186, kind=Called("log")}
+sites	5	{index=224, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	0
+bodies_typed	0
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

@@ -1,0 +1,42 @@
+kava-reader 1
+file	"defaults-constructor.kava"
+strip_edits	0
+checked_edits	0
+body_wraps	0
+uses	8
+uses	0	{name="Counter", index=1, line=2, column=7, role=Bound, code=Ordinary}
+uses	1	{name="start", index=5, line=3, column=15, role=Bound, code=Ordinary}
+uses	2	{name="count", index=12, line=4, column=10, role=FieldWritten, code=Ordinary}
+uses	3	{name="start", index=14, line=4, column=18, role=Read, code=Ordinary}
+uses	4	{name="console", index=18, line=7, column=1, role=Read, code=Ordinary}
+uses	5	{name="log", index=20, line=7, column=9, role=Field, code=Ordinary}
+uses	6	{name="Counter", index=23, line=7, column=17, role=Read, code=Ordinary}
+uses	7	{name="count", index=28, line=7, column=28, role=Field, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=10, past=16}
+loop_bodies	0
+sites	1
+sites	0	{index=20, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	0
+bodies_typed	1
+bodies_typed	0	{first=10, past=16, typed=false}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

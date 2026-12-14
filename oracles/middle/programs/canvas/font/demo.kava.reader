@@ -1,0 +1,875 @@
+kava-reader 1
+file	"demo.kava"
+strip_edits	94
+strip_edits	0	{start=709, end=717, text=""}
+strip_edits	1	{start=812, end=866, text=""}
+strip_edits	2	{start=883, end=895, text=""}
+strip_edits	3	{start=942, end=954, text=""}
+strip_edits	4	{start=1000, end=1012, text=""}
+strip_edits	5	{start=1054, end=1066, text=""}
+strip_edits	6	{start=1112, end=1124, text=""}
+strip_edits	7	{start=1168, end=1180, text=""}
+strip_edits	8	{start=1354, end=1362, text=""}
+strip_edits	9	{start=1387, end=1395, text=""}
+strip_edits	10	{start=1422, end=1430, text=""}
+strip_edits	11	{start=1453, end=1461, text=""}
+strip_edits	12	{start=1534, end=1544, text=""}
+strip_edits	13	{start=1661, end=1671, text=""}
+strip_edits	14	{start=1796, end=1804, text=""}
+strip_edits	15	{start=1811, end=1819, text=""}
+strip_edits	16	{start=1828, end=1836, text=""}
+strip_edits	17	{start=1839, end=1851, text=""}
+strip_edits	18	{start=1858, end=1863, text=""}
+strip_edits	19	{start=1864, end=1875, text=""}
+strip_edits	20	{start=2018, end=2026, text=""}
+strip_edits	21	{start=2029, end=2037, text=""}
+strip_edits	22	{start=2040, end=2048, text=""}
+strip_edits	23	{start=2051, end=2059, text=""}
+strip_edits	24	{start=2062, end=2074, text=""}
+strip_edits	25	{start=2077, end=2085, text=""}
+strip_edits	26	{start=2090, end=2105, text=""}
+strip_edits	27	{start=2106, end=2112, text=""}
+strip_edits	28	{start=2451, end=2459, text=""}
+strip_edits	29	{start=2466, end=2474, text=""}
+strip_edits	30	{start=2477, end=2485, text=""}
+strip_edits	31	{start=2492, end=2500, text=""}
+strip_edits	32	{start=2506, end=2518, text=""}
+strip_edits	33	{start=2523, end=2535, text=""}
+strip_edits	34	{start=2540, end=2555, text=""}
+strip_edits	35	{start=2556, end=2564, text=""}
+strip_edits	36	{start=2576, end=2584, text=""}
+strip_edits	37	{start=2637, end=2645, text=""}
+strip_edits	38	{start=2692, end=2700, text=""}
+strip_edits	39	{start=2926, end=2934, text=""}
+strip_edits	40	{start=2935, end=2943, text=""}
+strip_edits	41	{start=3147, end=3162, text=""}
+strip_edits	42	{start=3163, end=3169, text=""}
+strip_edits	43	{start=3182, end=3190, text=""}
+strip_edits	44	{start=3207, end=3215, text=""}
+strip_edits	45	{start=3281, end=3289, text=""}
+strip_edits	46	{start=4089, end=4097, text=""}
+strip_edits	47	{start=4102, end=4110, text=""}
+strip_edits	48	{start=4115, end=4130, text=""}
+strip_edits	49	{start=4131, end=4137, text=""}
+strip_edits	50	{start=4152, end=4160, text=""}
+strip_edits	51	{start=4179, end=4187, text=""}
+strip_edits	52	{start=4208, end=4216, text=""}
+strip_edits	53	{start=4242, end=4250, text=""}
+strip_edits	54	{start=4268, end=4276, text=""}
+strip_edits	55	{start=4295, end=4303, text=""}
+strip_edits	56	{start=4344, end=4352, text=""}
+strip_edits	57	{start=4408, end=4416, text=""}
+strip_edits	58	{start=4470, end=4478, text=""}
+strip_edits	59	{start=4544, end=4552, text=""}
+strip_edits	60	{start=4583, end=4591, text=""}
+strip_edits	61	{start=4618, end=4628, text=""}
+strip_edits	62	{start=4646, end=4651, text=""}
+strip_edits	63	{start=4981, end=4992, text=""}
+strip_edits	64	{start=5333, end=5341, text=""}
+strip_edits	65	{start=5347, end=5355, text=""}
+strip_edits	66	{start=5360, end=5375, text=""}
+strip_edits	67	{start=5376, end=5382, text=""}
+strip_edits	68	{start=5396, end=5404, text=""}
+strip_edits	69	{start=5427, end=5435, text=""}
+strip_edits	70	{start=5452, end=5460, text=""}
+strip_edits	71	{start=5479, end=5487, text=""}
+strip_edits	72	{start=5506, end=5514, text=""}
+strip_edits	73	{start=5539, end=5547, text=""}
+strip_edits	74	{start=5563, end=5571, text=""}
+strip_edits	75	{start=5617, end=5625, text=""}
+strip_edits	76	{start=6224, end=6232, text=""}
+strip_edits	77	{start=6235, end=6243, text=""}
+strip_edits	78	{start=6246, end=6254, text=""}
+strip_edits	79	{start=6260, end=6271, text=""}
+strip_edits	80	{start=6277, end=6288, text=""}
+strip_edits	81	{start=6296, end=6304, text=""}
+strip_edits	82	{start=6310, end=6318, text=""}
+strip_edits	83	{start=6323, end=6338, text=""}
+strip_edits	84	{start=6339, end=6345, text=""}
+strip_edits	85	{start=6401, end=6406, text=""}
+strip_edits	86	{start=6568, end=6583, text=""}
+strip_edits	87	{start=6596, end=6611, text=""}
+strip_edits	88	{start=6751, end=6762, text=""}
+strip_edits	89	{start=7337, end=7348, text=""}
+strip_edits	90	{start=7406, end=7417, text=""}
+strip_edits	91	{start=7630, end=7641, text=""}
+strip_edits	92	{start=7697, end=7708, text=""}
+strip_edits	93	{start=7945, end=7956, text=""}
+checked_edits	149
+checked_edits	0	{start=709, end=717, text=""}
+checked_edits	1	{start=773, end=773, text=" if (!(typeof DEMO_GLYPHS === \"string\")) $kava_fail(\"kava: type DEMO_GLYPHS: string failed (demo.kava, line 13)\");"}
+checked_edits	2	{start=812, end=866, text=""}
+checked_edits	3	{start=883, end=895, text=""}
+checked_edits	4	{start=925, end=925, text=" if (!(($kava_is_record(DEMO_WHITE, [\"r\", \"g\", \"b\"]) && typeof DEMO_WHITE.r === \"number\" && typeof DEMO_WHITE.g === \"number\" && typeof DEMO_WHITE.b === \"number\"))) $kava_fail(\"kava: type DEMO_WHITE: DemoColour failed (demo.kava, line 17)\");"}
+checked_edits	5	{start=942, end=954, text=""}
+checked_edits	6	{start=984, end=984, text=" if (!(($kava_is_record(DEMO_LIGHT, [\"r\", \"g\", \"b\"]) && typeof DEMO_LIGHT.r === \"number\" && typeof DEMO_LIGHT.g === \"number\" && typeof DEMO_LIGHT.b === \"number\"))) $kava_fail(\"kava: type DEMO_LIGHT: DemoColour failed (demo.kava, line 18)\");"}
+checked_edits	7	{start=1000, end=1012, text=""}
+checked_edits	8	{start=1039, end=1039, text=" if (!(($kava_is_record(DEMO_DARK, [\"r\", \"g\", \"b\"]) && typeof DEMO_DARK.r === \"number\" && typeof DEMO_DARK.g === \"number\" && typeof DEMO_DARK.b === \"number\"))) $kava_fail(\"kava: type DEMO_DARK: DemoColour failed (demo.kava, line 19)\");"}
+checked_edits	9	{start=1054, end=1066, text=""}
+checked_edits	10	{start=1094, end=1094, text=" if (!(($kava_is_record(DEMO_RED, [\"r\", \"g\", \"b\"]) && typeof DEMO_RED.r === \"number\" && typeof DEMO_RED.g === \"number\" && typeof DEMO_RED.b === \"number\"))) $kava_fail(\"kava: type DEMO_RED: DemoColour failed (demo.kava, line 20)\");"}
+checked_edits	11	{start=1112, end=1124, text=""}
+checked_edits	12	{start=1152, end=1152, text=" if (!(($kava_is_record(DEMO_PURPLE, [\"r\", \"g\", \"b\"]) && typeof DEMO_PURPLE.r === \"number\" && typeof DEMO_PURPLE.g === \"number\" && typeof DEMO_PURPLE.b === \"number\"))) $kava_fail(\"kava: type DEMO_PURPLE: DemoColour failed (demo.kava, line 21)\");"}
+checked_edits	13	{start=1168, end=1180, text=""}
+checked_edits	14	{start=1209, end=1209, text=" if (!(($kava_is_record(DEMO_GOLD, [\"r\", \"g\", \"b\"]) && typeof DEMO_GOLD.r === \"number\" && typeof DEMO_GOLD.g === \"number\" && typeof DEMO_GOLD.b === \"number\"))) $kava_fail(\"kava: type DEMO_GOLD: DemoColour failed (demo.kava, line 22)\");"}
+checked_edits	15	{start=1354, end=1362, text=""}
+checked_edits	16	{start=1368, end=1368, text=" if (!(typeof CELL_CAP === \"number\")) $kava_fail(\"kava: type CELL_CAP: number failed (demo.kava, line 26)\");"}
+checked_edits	17	{start=1387, end=1395, text=""}
+checked_edits	18	{start=1404, end=1404, text=" if (!(typeof CELL_SPACING === \"number\")) $kava_fail(\"kava: type CELL_SPACING: number failed (demo.kava, line 27)\");"}
+checked_edits	19	{start=1422, end=1430, text=""}
+checked_edits	20	{start=1438, end=1438, text=" if (!(typeof CELL_HEIGHT === \"number\")) $kava_fail(\"kava: type CELL_HEIGHT: number failed (demo.kava, line 28)\");"}
+checked_edits	21	{start=1453, end=1461, text=""}
+checked_edits	22	{start=1468, end=1468, text=" if (!(typeof CELL_PAD === \"number\")) $kava_fail(\"kava: type CELL_PAD: number failed (demo.kava, line 29)\");"}
+checked_edits	23	{start=1534, end=1544, text=""}
+checked_edits	24	{start=1643, end=1643, text=" if (!((Array.isArray(DEMO_RING_X) && DEMO_RING_X.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type DEMO_RING_X: number[] failed (demo.kava, line 31)\");"}
+checked_edits	25	{start=1661, end=1671, text=""}
+checked_edits	26	{start=1770, end=1770, text=" if (!((Array.isArray(DEMO_RING_Y) && DEMO_RING_Y.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type DEMO_RING_Y: number[] failed (demo.kava, line 32)\");"}
+checked_edits	27	{start=1796, end=1804, text=""}
+checked_edits	28	{start=1811, end=1819, text=""}
+checked_edits	29	{start=1828, end=1836, text=""}
+checked_edits	30	{start=1839, end=1851, text=""}
+checked_edits	31	{start=1858, end=1863, text=""}
+checked_edits	32	{start=1864, end=1875, text=""}
+checked_edits	33	{start=1879, end=1885, text="{ const result ="}
+checked_edits	34	{start=1995, end=1995, text=" if (!(result instanceof FontStyle)) $kava_fail(\"kava: type result: FontStyle failed (demo.kava, line 34)\"); return result; }"}
+checked_edits	35	{start=2018, end=2026, text=""}
+checked_edits	36	{start=2029, end=2037, text=""}
+checked_edits	37	{start=2040, end=2048, text=""}
+checked_edits	38	{start=2051, end=2059, text=""}
+checked_edits	39	{start=2062, end=2074, text=""}
+checked_edits	40	{start=2077, end=2085, text=""}
+checked_edits	41	{start=2090, end=2105, text=""}
+checked_edits	42	{start=2106, end=2112, text=""}
+checked_edits	43	{start=2451, end=2459, text=""}
+checked_edits	44	{start=2466, end=2474, text=""}
+checked_edits	45	{start=2477, end=2485, text=""}
+checked_edits	46	{start=2492, end=2500, text=""}
+checked_edits	47	{start=2506, end=2518, text=""}
+checked_edits	48	{start=2523, end=2535, text=""}
+checked_edits	49	{start=2540, end=2555, text=""}
+checked_edits	50	{start=2556, end=2564, text=""}
+checked_edits	51	{start=2576, end=2584, text=""}
+checked_edits	52	{start=2628, end=2628, text=" if (!(typeof tw === \"number\")) $kava_fail(\"kava: type tw: number failed (demo.kava, line 46)\");"}
+checked_edits	53	{start=2637, end=2645, text=""}
+checked_edits	54	{start=2683, end=2683, text=" if (!(typeof w === \"number\")) $kava_fail(\"kava: type w: number failed (demo.kava, line 47)\");"}
+checked_edits	55	{start=2692, end=2700, text=""}
+checked_edits	56	{start=2713, end=2713, text=" if (!(typeof x === \"number\")) $kava_fail(\"kava: type x: number failed (demo.kava, line 48)\");"}
+checked_edits	57	{start=2884, end=2890, text="{ const result ="}
+checked_edits	58	{start=2893, end=2893, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (demo.kava, line 45)\"); return result; }"}
+checked_edits	59	{start=2926, end=2934, text=""}
+checked_edits	60	{start=2935, end=2943, text=""}
+checked_edits	61	{start=2947, end=2953, text="{ const result ="}
+checked_edits	62	{start=2995, end=2995, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (demo.kava, line 54)\"); return result; }"}
+checked_edits	63	{start=3147, end=3162, text=""}
+checked_edits	64	{start=3163, end=3169, text=""}
+checked_edits	65	{start=3182, end=3190, text=""}
+checked_edits	66	{start=3196, end=3196, text=" if (!(typeof top === \"number\")) $kava_fail(\"kava: type top: number failed (demo.kava, line 61)\");"}
+checked_edits	67	{start=3207, end=3215, text=""}
+checked_edits	68	{start=3224, end=3224, text=" if (!(typeof right === \"number\")) $kava_fail(\"kava: type right: number failed (demo.kava, line 62)\");"}
+checked_edits	69	{start=3281, end=3289, text=""}
+checked_edits	70	{start=3418, end=3418, text=" if (!(typeof parts === \"number\")) $kava_fail(\"kava: type parts: number failed (demo.kava, line 64)\");"}
+checked_edits	71	{start=4089, end=4097, text=""}
+checked_edits	72	{start=4102, end=4110, text=""}
+checked_edits	73	{start=4115, end=4130, text=""}
+checked_edits	74	{start=4131, end=4137, text=""}
+checked_edits	75	{start=4152, end=4160, text=""}
+checked_edits	76	{start=4168, end=4168, text=" if (!(typeof small === \"number\")) $kava_fail(\"kava: type small: number failed (demo.kava, line 76)\");"}
+checked_edits	77	{start=4179, end=4187, text=""}
+checked_edits	78	{start=4199, end=4199, text=" if (!(typeof pad === \"number\")) $kava_fail(\"kava: type pad: number failed (demo.kava, line 77)\");"}
+checked_edits	79	{start=4208, end=4216, text=""}
+checked_edits	80	{start=4231, end=4231, text=" if (!(typeof h === \"number\")) $kava_fail(\"kava: type h: number failed (demo.kava, line 78)\");"}
+checked_edits	81	{start=4242, end=4250, text=""}
+checked_edits	82	{start=4257, end=4257, text=" if (!(typeof gap === \"number\")) $kava_fail(\"kava: type gap: number failed (demo.kava, line 79)\");"}
+checked_edits	83	{start=4268, end=4276, text=""}
+checked_edits	84	{start=4283, end=4283, text=" if (!(typeof dot === \"number\")) $kava_fail(\"kava: type dot: number failed (demo.kava, line 80)\");"}
+checked_edits	85	{start=4295, end=4303, text=""}
+checked_edits	86	{start=4332, end=4332, text=" if (!(typeof word === \"number\")) $kava_fail(\"kava: type word: number failed (demo.kava, line 81)\");"}
+checked_edits	87	{start=4344, end=4352, text=""}
+checked_edits	88	{start=4399, end=4399, text=" if (!(typeof name === \"number\")) $kava_fail(\"kava: type name: number failed (demo.kava, line 82)\");"}
+checked_edits	89	{start=4408, end=4416, text=""}
+checked_edits	90	{start=4461, end=4461, text=" if (!(typeof w === \"number\")) $kava_fail(\"kava: type w: number failed (demo.kava, line 83)\");"}
+checked_edits	91	{start=4470, end=4478, text=""}
+checked_edits	92	{start=4491, end=4491, text=" if (!(typeof x === \"number\")) $kava_fail(\"kava: type x: number failed (demo.kava, line 84)\");"}
+checked_edits	93	{start=4544, end=4552, text=""}
+checked_edits	94	{start=4573, end=4573, text=" if (!(typeof cx === \"number\")) $kava_fail(\"kava: type cx: number failed (demo.kava, line 86)\");"}
+checked_edits	95	{start=4583, end=4591, text=""}
+checked_edits	96	{start=4606, end=4606, text=" if (!(typeof cy === \"number\")) $kava_fail(\"kava: type cy: number failed (demo.kava, line 87)\");"}
+checked_edits	97	{start=4618, end=4628, text=""}
+checked_edits	98	{start=4634, end=4634, text=" if (!((Array.isArray(disc) && disc.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type disc: number[] failed (demo.kava, line 88)\");"}
+checked_edits	99	{start=4646, end=4651, text=""}
+checked_edits	100	{start=4981, end=4992, text=""}
+checked_edits	101	{start=5045, end=5045, text=" if (!(faint instanceof FontStyle)) $kava_fail(\"kava: type faint: FontStyle failed (demo.kava, line 92)\");"}
+checked_edits	102	{start=5333, end=5341, text=""}
+checked_edits	103	{start=5347, end=5355, text=""}
+checked_edits	104	{start=5360, end=5375, text=""}
+checked_edits	105	{start=5376, end=5382, text=""}
+checked_edits	106	{start=5396, end=5404, text=""}
+checked_edits	107	{start=5412, end=5412, text=" if (!(typeof size === \"number\")) $kava_fail(\"kava: type size: number failed (demo.kava, line 100)\");"}
+checked_edits	108	{start=5427, end=5435, text=""}
+checked_edits	109	{start=5443, end=5443, text=" if (!(typeof spacing === \"number\")) $kava_fail(\"kava: type spacing: number failed (demo.kava, line 101)\");"}
+checked_edits	110	{start=5452, end=5460, text=""}
+checked_edits	111	{start=5468, end=5468, text=" if (!(typeof h === \"number\")) $kava_fail(\"kava: type h: number failed (demo.kava, line 102)\");"}
+checked_edits	112	{start=5479, end=5487, text=""}
+checked_edits	113	{start=5495, end=5495, text=" if (!(typeof pad === \"number\")) $kava_fail(\"kava: type pad: number failed (demo.kava, line 103)\");"}
+checked_edits	114	{start=5506, end=5514, text=""}
+checked_edits	115	{start=5527, end=5527, text=" if (!(typeof top === \"number\")) $kava_fail(\"kava: type top: number failed (demo.kava, line 104)\");"}
+checked_edits	116	{start=5539, end=5547, text=""}
+checked_edits	117	{start=5553, end=5553, text=" if (!(typeof left === \"number\")) $kava_fail(\"kava: type left: number failed (demo.kava, line 105)\");"}
+checked_edits	118	{start=5563, end=5571, text=""}
+checked_edits	119	{start=5607, end=5607, text=" if (!(typeof tw === \"number\")) $kava_fail(\"kava: type tw: number failed (demo.kava, line 106)\");"}
+checked_edits	120	{start=5617, end=5625, text=""}
+checked_edits	121	{start=5660, end=5660, text=" if (!(typeof lw === \"number\")) $kava_fail(\"kava: type lw: number failed (demo.kava, line 107)\");"}
+checked_edits	122	{start=6224, end=6232, text=""}
+checked_edits	123	{start=6235, end=6243, text=""}
+checked_edits	124	{start=6246, end=6254, text=""}
+checked_edits	125	{start=6260, end=6271, text=""}
+checked_edits	126	{start=6277, end=6288, text=""}
+checked_edits	127	{start=6296, end=6304, text=""}
+checked_edits	128	{start=6310, end=6318, text=""}
+checked_edits	129	{start=6323, end=6338, text=""}
+checked_edits	130	{start=6339, end=6345, text=""}
+checked_edits	131	{start=6401, end=6406, text=""}
+checked_edits	132	{start=6568, end=6583, text=""}
+checked_edits	133	{start=6596, end=6611, text=""}
+checked_edits	134	{start=6617, end=6617, text=" if (!((Array.isArray(out) && out.every(($kava_item_1) => $kava_item_1 instanceof FontPolygon)))) $kava_fail(\"kava: type out: FontPolygon[] failed (demo.kava, line 124)\");"}
+checked_edits	135	{start=6751, end=6762, text=""}
+checked_edits	136	{start=6820, end=6820, text=" if (!(note instanceof FontStyle)) $kava_fail(\"kava: type note: FontStyle failed (demo.kava, line 127)\");"}
+checked_edits	137	{start=7337, end=7348, text=""}
+checked_edits	138	{start=7392, end=7392, text=" if (!(gold instanceof FontStyle)) $kava_fail(\"kava: type gold: FontStyle failed (demo.kava, line 135)\");"}
+checked_edits	139	{start=7406, end=7417, text=""}
+checked_edits	140	{start=7476, end=7476, text=" if (!(purple instanceof FontStyle)) $kava_fail(\"kava: type purple: FontStyle failed (demo.kava, line 136)\");"}
+checked_edits	141	{start=7630, end=7641, text=""}
+checked_edits	142	{start=7686, end=7686, text=" if (!(white instanceof FontStyle)) $kava_fail(\"kava: type white: FontStyle failed (demo.kava, line 139)\");"}
+checked_edits	143	{start=7697, end=7708, text=""}
+checked_edits	144	{start=7751, end=7751, text=" if (!(red instanceof FontStyle)) $kava_fail(\"kava: type red: FontStyle failed (demo.kava, line 140)\");"}
+checked_edits	145	{start=7945, end=7956, text=""}
+checked_edits	146	{start=7995, end=7995, text=" if (!(big instanceof FontStyle)) $kava_fail(\"kava: type big: FontStyle failed (demo.kava, line 145)\");"}
+checked_edits	147	{start=8130, end=8136, text="{ const result ="}
+checked_edits	148	{start=8141, end=8141, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => $kava_item_1 instanceof FontPolygon)))) $kava_fail(\"kava: type result: FontPolygon[] failed (demo.kava, line 123)\"); return result; }"}
+body_wraps	0
+uses	418
+uses	0	{name="DEMO_GLYPHS", index=1, line=13, column=7, role=Bound, code=Ordinary}
+uses	1	{name="DEMO_WHITE", index=25, line=17, column=7, role=Bound, code=Ordinary}
+uses	2	{name="DEMO_LIGHT", index=44, line=18, column=7, role=Bound, code=Ordinary}
+uses	3	{name="DEMO_DARK", index=63, line=19, column=7, role=Bound, code=Ordinary}
+uses	4	{name="DEMO_RED", index=82, line=20, column=7, role=Bound, code=Ordinary}
+uses	5	{name="DEMO_PURPLE", index=101, line=21, column=7, role=Bound, code=Ordinary}
+uses	6	{name="DEMO_GOLD", index=120, line=22, column=7, role=Bound, code=Ordinary}
+uses	7	{name="CELL_CAP", index=139, line=26, column=7, role=Bound, code=Ordinary}
+uses	8	{name="CELL_SPACING", index=146, line=27, column=7, role=Bound, code=Ordinary}
+uses	9	{name="CELL_HEIGHT", index=153, line=28, column=7, role=Bound, code=Ordinary}
+uses	10	{name="CELL_PAD", index=160, line=29, column=7, role=Bound, code=Ordinary}
+uses	11	{name="DEMO_RING_X", index=167, line=31, column=7, role=Bound, code=Ordinary}
+uses	12	{name="DEMO_RING_Y", index=195, line=32, column=7, role=Bound, code=Ordinary}
+uses	13	{name="demo_style", index=223, line=34, column=10, role=Bound, code=Ordinary}
+uses	14	{name="size", index=225, line=34, column=21, role=Bound, code=Ordinary}
+uses	15	{name="slant", index=229, line=34, column=35, role=Bound, code=Ordinary}
+uses	16	{name="spacing", index=233, line=34, column=50, role=Bound, code=Ordinary}
+uses	17	{name="c", index=237, line=34, column=67, role=Bound, code=Ordinary}
+uses	18	{name="layer", index=241, line=34, column=82, role=Bound, code=Ordinary}
+uses	19	{name="size", index=252, line=35, column=17, role=Read, code=Ordinary}
+uses	20	{name="slant", index=256, line=35, column=30, role=Read, code=Ordinary}
+uses	21	{name="spacing", index=260, line=35, column=46, role=Read, code=Ordinary}
+uses	22	{name="c", index=264, line=35, column=58, role=Read, code=Ordinary}
+uses	23	{name="r", index=266, line=35, column=60, role=Field, code=Ordinary}
+uses	24	{name="c", index=270, line=35, column=66, role=Read, code=Ordinary}
+uses	25	{name="g", index=272, line=35, column=68, role=Field, code=Ordinary}
+uses	26	{name="c", index=276, line=35, column=74, role=Read, code=Ordinary}
+uses	27	{name="b", index=278, line=35, column=76, role=Field, code=Ordinary}
+uses	28	{name="layer", index=290, line=35, column=100, role=Read, code=Ordinary}
+uses	29	{name="demo_box", index=299, line=38, column=10, role=Bound, code=Ordinary}
+uses	30	{name="x", index=301, line=38, column=19, role=Bound, code=Ordinary}
+uses	31	{name="y", index=305, line=38, column=30, role=Bound, code=Ordinary}
+uses	32	{name="w", index=309, line=38, column=41, role=Bound, code=Ordinary}
+uses	33	{name="h", index=313, line=38, column=52, role=Bound, code=Ordinary}
+uses	34	{name="c", index=317, line=38, column=63, role=Bound, code=Ordinary}
+uses	35	{name="a", index=321, line=38, column=78, role=Bound, code=Ordinary}
+uses	36	{name="out", index=325, line=38, column=89, role=Bound, code=Ordinary}
+uses	37	{name="out", index=334, line=39, column=2, role=Read, code=Ordinary}
+uses	38	{name="push", index=336, line=39, column=6, role=Field, code=Ordinary}
+uses	39	{name="x", index=342, line=39, column=19, role=Read, code=Ordinary}
+uses	40	{name="y", index=344, line=39, column=22, role=Read, code=Ordinary}
+uses	41	{name="x", index=346, line=39, column=25, role=Read, code=Ordinary}
+uses	42	{name="w", index=348, line=39, column=29, role=Read, code=Ordinary}
+uses	43	{name="y", index=350, line=39, column=32, role=Read, code=Ordinary}
+uses	44	{name="x", index=352, line=39, column=35, role=Read, code=Ordinary}
+uses	45	{name="w", index=354, line=39, column=39, role=Read, code=Ordinary}
+uses	46	{name="y", index=356, line=39, column=42, role=Read, code=Ordinary}
+uses	47	{name="h", index=358, line=39, column=46, role=Read, code=Ordinary}
+uses	48	{name="x", index=360, line=39, column=49, role=Read, code=Ordinary}
+uses	49	{name="y", index=362, line=39, column=52, role=Read, code=Ordinary}
+uses	50	{name="h", index=364, line=39, column=56, role=Read, code=Ordinary}
+uses	51	{name="c", index=369, line=39, column=63, role=Read, code=Ordinary}
+uses	52	{name="r", index=371, line=39, column=65, role=Field, code=Ordinary}
+uses	53	{name="c", index=375, line=39, column=71, role=Read, code=Ordinary}
+uses	54	{name="g", index=377, line=39, column=73, role=Field, code=Ordinary}
+uses	55	{name="c", index=381, line=39, column=79, role=Read, code=Ordinary}
+uses	56	{name="b", index=383, line=39, column=81, role=Field, code=Ordinary}
+uses	57	{name="a", index=387, line=39, column=87, role=Read, code=Ordinary}
+uses	58	{name="demo_cell", index=405, line=45, column=10, role=Bound, code=Ordinary}
+uses	59	{name="text", index=407, line=45, column=20, role=Bound, code=Ordinary}
+uses	60	{name="right", index=411, line=45, column=34, role=Bound, code=Ordinary}
+uses	61	{name="y", index=415, line=45, column=49, role=Bound, code=Ordinary}
+uses	62	{name="least", index=419, line=45, column=60, role=Bound, code=Ordinary}
+uses	63	{name="back", index=423, line=45, column=75, role=Bound, code=Ordinary}
+uses	64	{name="ink", index=427, line=45, column=93, role=Bound, code=Ordinary}
+uses	65	{name="out", index=431, line=45, column=110, role=Bound, code=Ordinary}
+uses	66	{name="tw", index=441, line=46, column=8, role=Bound, code=Ordinary}
+uses	67	{name="font_width", index=445, line=46, column=21, role=Read, code=Ordinary}
+uses	68	{name="text", index=447, line=46, column=32, role=Read, code=Ordinary}
+uses	69	{name="CELL_CAP", index=449, line=46, column=38, role=Read, code=Ordinary}
+uses	70	{name="CELL_SPACING", index=451, line=46, column=48, role=Read, code=Ordinary}
+uses	71	{name="w", index=455, line=47, column=8, role=Bound, code=Ordinary}
+uses	72	{name="Math", index=459, line=47, column=20, role=Read, code=Ordinary}
+uses	73	{name="max", index=461, line=47, column=25, role=Field, code=Ordinary}
+uses	74	{name="least", index=463, line=47, column=29, role=Read, code=Ordinary}
+uses	75	{name="tw", index=465, line=47, column=36, role=Read, code=Ordinary}
+uses	76	{name="CELL_PAD", index=469, line=47, column=45, role=Read, code=Ordinary}
+uses	77	{name="x", index=473, line=48, column=8, role=Bound, code=Ordinary}
+uses	78	{name="right", index=477, line=48, column=20, role=Read, code=Ordinary}
+uses	79	{name="w", index=479, line=48, column=28, role=Read, code=Ordinary}
+uses	80	{name="demo_box", index=481, line=49, column=2, role=Read, code=Ordinary}
+uses	81	{name="x", index=483, line=49, column=11, role=Read, code=Ordinary}
+uses	82	{name="y", index=485, line=49, column=14, role=Read, code=Ordinary}
+uses	83	{name="w", index=487, line=49, column=17, role=Read, code=Ordinary}
+uses	84	{name="CELL_HEIGHT", index=489, line=49, column=20, role=Read, code=Ordinary}
+uses	85	{name="back", index=491, line=49, column=33, role=Read, code=Ordinary}
+uses	86	{name="out", index=495, line=49, column=42, role=Read, code=Ordinary}
+uses	87	{name="font_draw", index=498, line=50, column=2, role=Read, code=Ordinary}
+uses	88	{name="text", index=500, line=50, column=12, role=Read, code=Ordinary}
+uses	89	{name="x", index=502, line=50, column=18, role=Read, code=Ordinary}
+uses	90	{name="w", index=505, line=50, column=23, role=Read, code=Ordinary}
+uses	91	{name="tw", index=507, line=50, column=27, role=Read, code=Ordinary}
+uses	92	{name="y", index=512, line=50, column=36, role=Read, code=Ordinary}
+uses	93	{name="CELL_HEIGHT", index=515, line=50, column=41, role=Read, code=Ordinary}
+uses	94	{name="CELL_CAP", index=517, line=50, column=55, role=Read, code=Ordinary}
+uses	95	{name="demo_style", index=522, line=50, column=70, role=Read, code=Ordinary}
+uses	96	{name="CELL_CAP", index=524, line=50, column=81, role=Read, code=Ordinary}
+uses	97	{name="CELL_SPACING", index=528, line=50, column=94, role=Read, code=Ordinary}
+uses	98	{name="ink", index=530, line=50, column=108, role=Read, code=Ordinary}
+uses	99	{name="out", index=535, line=50, column=117, role=Read, code=Ordinary}
+uses	100	{name="w", index=539, line=51, column=9, role=Read, code=Ordinary}
+uses	101	{name="cell_text_width", index=543, line=54, column=10, role=Bound, code=Ordinary}
+uses	102	{name="text", index=545, line=54, column=26, role=Bound, code=Ordinary}
+uses	103	{name="font_width", index=553, line=55, column=9, role=Read, code=Ordinary}
+uses	104	{name="text", index=555, line=55, column=20, role=Read, code=Ordinary}
+uses	105	{name="CELL_CAP", index=557, line=55, column=26, role=Read, code=Ordinary}
+uses	106	{name="CELL_SPACING", index=559, line=55, column=36, role=Read, code=Ordinary}
+uses	107	{name="demo_bug", index=564, line=60, column=10, role=Bound, code=Ordinary}
+uses	108	{name="out", index=566, line=60, column=19, role=Bound, code=Ordinary}
+uses	109	{name="top", index=576, line=61, column=8, role=Bound, code=Ordinary}
+uses	110	{name="right", index=583, line=62, column=6, role=Bound, code=Ordinary}
+uses	111	{name="parts", index=590, line=64, column=8, role=Bound, code=Ordinary}
+uses	112	{name="cell_text_width", index=594, line=64, column=24, role=Read, code=Ordinary}
+uses	113	{name="cell_text_width", index=599, line=64, column=51, role=Read, code=Ordinary}
+uses	114	{name="cell_text_width", index=604, line=64, column=75, role=Read, code=Ordinary}
+uses	115	{name="cell_text_width", index=609, line=64, column=100, role=Read, code=Ordinary}
+uses	116	{name="cell_text_width", index=614, line=64, column=127, role=Read, code=Ordinary}
+uses	117	{name="demo_box", index=619, line=65, column=2, role=Read, code=Ordinary}
+uses	118	{name="right", index=621, line=65, column=11, role=Read, code=Ordinary}
+uses	119	{name="parts", index=623, line=65, column=19, role=Read, code=Ordinary}
+uses	120	{name="CELL_PAD", index=627, line=65, column=32, role=Read, code=Ordinary}
+uses	121	{name="top", index=631, line=65, column=46, role=Read, code=Ordinary}
+uses	122	{name="parts", index=635, line=65, column=55, role=Read, code=Ordinary}
+uses	123	{name="CELL_PAD", index=639, line=65, column=68, role=Read, code=Ordinary}
+uses	124	{name="CELL_HEIGHT", index=643, line=65, column=82, role=Read, code=Ordinary}
+uses	125	{name="out", index=661, line=65, column=122, role=Read, code=Ordinary}
+uses	126	{name="right", index=664, line=66, column=2, role=Updated, code=Ordinary}
+uses	127	{name="demo_cell", index=666, line=66, column=11, role=Read, code=Ordinary}
+uses	128	{name="right", index=670, line=66, column=28, role=Read, code=Ordinary}
+uses	129	{name="top", index=672, line=66, column=35, role=Read, code=Ordinary}
+uses	130	{name="DEMO_RED", index=676, line=66, column=44, role=Read, code=Ordinary}
+uses	131	{name="DEMO_WHITE", index=678, line=66, column=54, role=Read, code=Ordinary}
+uses	132	{name="out", index=680, line=66, column=66, role=Read, code=Ordinary}
+uses	133	{name="right", index=683, line=67, column=2, role=Updated, code=Ordinary}
+uses	134	{name="demo_cell", index=685, line=67, column=11, role=Read, code=Ordinary}
+uses	135	{name="right", index=689, line=67, column=30, role=Read, code=Ordinary}
+uses	136	{name="top", index=691, line=67, column=37, role=Read, code=Ordinary}
+uses	137	{name="DEMO_LIGHT", index=695, line=67, column=46, role=Read, code=Ordinary}
+uses	138	{name="DEMO_DARK", index=697, line=67, column=58, role=Read, code=Ordinary}
+uses	139	{name="out", index=699, line=67, column=69, role=Read, code=Ordinary}
+uses	140	{name="right", index=702, line=68, column=2, role=Updated, code=Ordinary}
+uses	141	{name="demo_cell", index=704, line=68, column=11, role=Read, code=Ordinary}
+uses	142	{name="right", index=708, line=68, column=28, role=Read, code=Ordinary}
+uses	143	{name="top", index=710, line=68, column=35, role=Read, code=Ordinary}
+uses	144	{name="DEMO_PURPLE", index=714, line=68, column=44, role=Read, code=Ordinary}
+uses	145	{name="DEMO_WHITE", index=716, line=68, column=57, role=Read, code=Ordinary}
+uses	146	{name="out", index=718, line=68, column=69, role=Read, code=Ordinary}
+uses	147	{name="right", index=721, line=69, column=2, role=Updated, code=Ordinary}
+uses	148	{name="demo_cell", index=723, line=69, column=11, role=Read, code=Ordinary}
+uses	149	{name="right", index=727, line=69, column=27, role=Read, code=Ordinary}
+uses	150	{name="top", index=729, line=69, column=34, role=Read, code=Ordinary}
+uses	151	{name="DEMO_GOLD", index=733, line=69, column=42, role=Read, code=Ordinary}
+uses	152	{name="DEMO_DARK", index=735, line=69, column=53, role=Read, code=Ordinary}
+uses	153	{name="out", index=737, line=69, column=64, role=Read, code=Ordinary}
+uses	154	{name="demo_cell", index=740, line=70, column=2, role=Read, code=Ordinary}
+uses	155	{name="right", index=744, line=70, column=21, role=Read, code=Ordinary}
+uses	156	{name="top", index=746, line=70, column=28, role=Read, code=Ordinary}
+uses	157	{name="DEMO_DARK", index=750, line=70, column=39, role=Read, code=Ordinary}
+uses	158	{name="DEMO_LIGHT", index=752, line=70, column=50, role=Read, code=Ordinary}
+uses	159	{name="out", index=754, line=70, column=62, role=Read, code=Ordinary}
+uses	160	{name="demo_badge", index=759, line=75, column=10, role=Bound, code=Ordinary}
+uses	161	{name="right", index=761, line=75, column=21, role=Bound, code=Ordinary}
+uses	162	{name="top", index=765, line=75, column=36, role=Bound, code=Ordinary}
+uses	163	{name="out", index=769, line=75, column=49, role=Bound, code=Ordinary}
+uses	164	{name="small", index=779, line=76, column=8, role=Bound, code=Ordinary}
+uses	165	{name="pad", index=786, line=77, column=8, role=Bound, code=Ordinary}
+uses	166	{name="CELL_PAD", index=790, line=77, column=22, role=Read, code=Ordinary}
+uses	167	{name="h", index=793, line=78, column=8, role=Bound, code=Ordinary}
+uses	168	{name="CELL_HEIGHT", index=797, line=78, column=20, role=Read, code=Ordinary}
+uses	169	{name="gap", index=800, line=79, column=8, role=Bound, code=Ordinary}
+uses	170	{name="dot", index=807, line=80, column=8, role=Bound, code=Ordinary}
+uses	171	{name="word", index=814, line=81, column=8, role=Bound, code=Ordinary}
+uses	172	{name="cell_text_width", index=818, line=81, column=23, role=Read, code=Ordinary}
+uses	173	{name="name", index=824, line=82, column=8, role=Bound, code=Ordinary}
+uses	174	{name="font_width", index=828, line=82, column=23, role=Read, code=Ordinary}
+uses	175	{name="small", index=832, line=82, column=46, role=Read, code=Ordinary}
+uses	176	{name="CELL_SPACING", index=834, line=82, column=53, role=Read, code=Ordinary}
+uses	177	{name="w", index=838, line=83, column=8, role=Bound, code=Ordinary}
+uses	178	{name="pad", index=842, line=83, column=20, role=Read, code=Ordinary}
+uses	179	{name="dot", index=844, line=83, column=26, role=Read, code=Ordinary}
+uses	180	{name="gap", index=846, line=83, column=32, role=Read, code=Ordinary}
+uses	181	{name="word", index=848, line=83, column=38, role=Read, code=Ordinary}
+uses	182	{name="gap", index=850, line=83, column=45, role=Read, code=Ordinary}
+uses	183	{name="name", index=852, line=83, column=51, role=Read, code=Ordinary}
+uses	184	{name="pad", index=854, line=83, column=58, role=Read, code=Ordinary}
+uses	185	{name="x", index=857, line=84, column=8, role=Bound, code=Ordinary}
+uses	186	{name="right", index=861, line=84, column=20, role=Read, code=Ordinary}
+uses	187	{name="w", index=863, line=84, column=28, role=Read, code=Ordinary}
+uses	188	{name="demo_box", index=865, line=85, column=2, role=Read, code=Ordinary}
+uses	189	{name="x", index=867, line=85, column=11, role=Read, code=Ordinary}
+uses	190	{name="top", index=869, line=85, column=14, role=Read, code=Ordinary}
+uses	191	{name="w", index=871, line=85, column=19, role=Read, code=Ordinary}
+uses	192	{name="h", index=873, line=85, column=22, role=Read, code=Ordinary}
+uses	193	{name="DEMO_RED", index=875, line=85, column=25, role=Read, code=Ordinary}
+uses	194	{name="out", index=879, line=85, column=38, role=Read, code=Ordinary}
+uses	195	{name="cx", index=883, line=86, column=8, role=Bound, code=Ordinary}
+uses	196	{name="x", index=887, line=86, column=21, role=Read, code=Ordinary}
+uses	197	{name="pad", index=889, line=86, column=25, role=Read, code=Ordinary}
+uses	198	{name="dot", index=891, line=86, column=31, role=Read, code=Ordinary}
+uses	199	{name="cy", index=896, line=87, column=8, role=Bound, code=Ordinary}
+uses	200	{name="top", index=900, line=87, column=21, role=Read, code=Ordinary}
+uses	201	{name="h", index=902, line=87, column=27, role=Read, code=Ordinary}
+uses	202	{name="disc", index=907, line=88, column=8, role=Bound, code=Ordinary}
+uses	203	{name="i", index=919, line=89, column=11, role=Bound, code=Ordinary}
+uses	204	{name="i", index=925, line=89, column=23, role=Read, code=Ordinary}
+uses	205	{name="i", index=929, line=89, column=30, role=Updated, code=Ordinary}
+uses	206	{name="disc", index=933, line=89, column=37, role=Read, code=Ordinary}
+uses	207	{name="push", index=935, line=89, column=42, role=Field, code=Ordinary}
+uses	208	{name="cx", index=937, line=89, column=47, role=Read, code=Ordinary}
+uses	209	{name="dot", index=939, line=89, column=52, role=Read, code=Ordinary}
+uses	210	{name="DEMO_RING_X", index=943, line=89, column=62, role=Read, code=Ordinary}
+uses	211	{name="i", index=945, line=89, column=74, role=Read, code=Ordinary}
+uses	212	{name="disc", index=949, line=89, column=79, role=Read, code=Ordinary}
+uses	213	{name="push", index=951, line=89, column=84, role=Field, code=Ordinary}
+uses	214	{name="cy", index=953, line=89, column=89, role=Read, code=Ordinary}
+uses	215	{name="dot", index=955, line=89, column=94, role=Read, code=Ordinary}
+uses	216	{name="DEMO_RING_Y", index=959, line=89, column=104, role=Read, code=Ordinary}
+uses	217	{name="i", index=961, line=89, column=116, role=Read, code=Ordinary}
+uses	218	{name="out", index=966, line=90, column=2, role=Read, code=Ordinary}
+uses	219	{name="push", index=968, line=90, column=6, role=Field, code=Ordinary}
+uses	220	{name="disc", index=973, line=90, column=18, role=Read, code=Ordinary}
+uses	221	{name="font_draw", index=1005, line=91, column=2, role=Read, code=Ordinary}
+uses	222	{name="x", index=1009, line=91, column=22, role=Read, code=Ordinary}
+uses	223	{name="pad", index=1011, line=91, column=26, role=Read, code=Ordinary}
+uses	224	{name="dot", index=1013, line=91, column=32, role=Read, code=Ordinary}
+uses	225	{name="gap", index=1015, line=91, column=38, role=Read, code=Ordinary}
+uses	226	{name="top", index=1017, line=91, column=43, role=Read, code=Ordinary}
+uses	227	{name="h", index=1020, line=91, column=50, role=Read, code=Ordinary}
+uses	228	{name="CELL_CAP", index=1022, line=91, column=54, role=Read, code=Ordinary}
+uses	229	{name="demo_style", index=1027, line=91, column=69, role=Read, code=Ordinary}
+uses	230	{name="CELL_CAP", index=1029, line=91, column=80, role=Read, code=Ordinary}
+uses	231	{name="CELL_SPACING", index=1033, line=91, column=93, role=Read, code=Ordinary}
+uses	232	{name="DEMO_WHITE", index=1035, line=91, column=107, role=Read, code=Ordinary}
+uses	233	{name="out", index=1040, line=91, column=123, role=Read, code=Ordinary}
+uses	234	{name="faint", index=1044, line=92, column=8, role=Bound, code=Ordinary}
+uses	235	{name="demo_style", index=1048, line=92, column=27, role=Read, code=Ordinary}
+uses	236	{name="small", index=1050, line=92, column=38, role=Read, code=Ordinary}
+uses	237	{name="CELL_SPACING", index=1054, line=92, column=48, role=Read, code=Ordinary}
+uses	238	{name="DEMO_WHITE", index=1056, line=92, column=62, role=Read, code=Ordinary}
+uses	239	{name="faint", index=1061, line=93, column=2, role=Read, code=Ordinary}
+uses	240	{name="a", index=1063, line=93, column=8, role=FieldWritten, code=Ordinary}
+uses	241	{name="font_draw", index=1067, line=94, column=2, role=Read, code=Ordinary}
+uses	242	{name="x", index=1071, line=94, column=24, role=Read, code=Ordinary}
+uses	243	{name="pad", index=1073, line=94, column=28, role=Read, code=Ordinary}
+uses	244	{name="dot", index=1075, line=94, column=34, role=Read, code=Ordinary}
+uses	245	{name="gap", index=1077, line=94, column=40, role=Read, code=Ordinary}
+uses	246	{name="word", index=1079, line=94, column=46, role=Read, code=Ordinary}
+uses	247	{name="gap", index=1081, line=94, column=53, role=Read, code=Ordinary}
+uses	248	{name="top", index=1083, line=94, column=58, role=Read, code=Ordinary}
+uses	249	{name="h", index=1086, line=94, column=65, role=Read, code=Ordinary}
+uses	250	{name="small", index=1088, line=94, column=69, role=Read, code=Ordinary}
+uses	251	{name="faint", index=1093, line=94, column=81, role=Read, code=Ordinary}
+uses	252	{name="out", index=1095, line=94, column=88, role=Read, code=Ordinary}
+uses	253	{name="demo_strap", index=1100, line=99, column=10, role=Bound, code=Ordinary}
+uses	254	{name="title", index=1102, line=99, column=21, role=Bound, code=Ordinary}
+uses	255	{name="line", index=1106, line=99, column=36, role=Bound, code=Ordinary}
+uses	256	{name="out", index=1110, line=99, column=50, role=Bound, code=Ordinary}
+uses	257	{name="size", index=1120, line=100, column=8, role=Bound, code=Ordinary}
+uses	258	{name="spacing", index=1127, line=101, column=8, role=Bound, code=Ordinary}
+uses	259	{name="h", index=1134, line=102, column=8, role=Bound, code=Ordinary}
+uses	260	{name="pad", index=1141, line=103, column=8, role=Bound, code=Ordinary}
+uses	261	{name="top", index=1148, line=104, column=8, role=Bound, code=Ordinary}
+uses	262	{name="h", index=1154, line=104, column=30, role=Read, code=Ordinary}
+uses	263	{name="left", index=1157, line=105, column=8, role=Bound, code=Ordinary}
+uses	264	{name="tw", index=1164, line=106, column=8, role=Bound, code=Ordinary}
+uses	265	{name="font_width", index=1168, line=106, column=21, role=Read, code=Ordinary}
+uses	266	{name="title", index=1170, line=106, column=32, role=Read, code=Ordinary}
+uses	267	{name="size", index=1172, line=106, column=39, role=Read, code=Ordinary}
+uses	268	{name="spacing", index=1174, line=106, column=45, role=Read, code=Ordinary}
+uses	269	{name="lw", index=1178, line=107, column=8, role=Bound, code=Ordinary}
+uses	270	{name="font_width", index=1182, line=107, column=21, role=Read, code=Ordinary}
+uses	271	{name="line", index=1184, line=107, column=32, role=Read, code=Ordinary}
+uses	272	{name="size", index=1186, line=107, column=38, role=Read, code=Ordinary}
+uses	273	{name="spacing", index=1188, line=107, column=44, role=Read, code=Ordinary}
+uses	274	{name="demo_box", index=1191, line=108, column=2, role=Read, code=Ordinary}
+uses	275	{name="left", index=1193, line=108, column=11, role=Read, code=Ordinary}
+uses	276	{name="top", index=1195, line=108, column=17, role=Read, code=Ordinary}
+uses	277	{name="tw", index=1197, line=108, column=22, role=Read, code=Ordinary}
+uses	278	{name="pad", index=1201, line=108, column=31, role=Read, code=Ordinary}
+uses	279	{name="h", index=1203, line=108, column=36, role=Read, code=Ordinary}
+uses	280	{name="DEMO_PURPLE", index=1205, line=108, column=39, role=Read, code=Ordinary}
+uses	281	{name="out", index=1209, line=108, column=55, role=Read, code=Ordinary}
+uses	282	{name="font_draw", index=1212, line=109, column=2, role=Read, code=Ordinary}
+uses	283	{name="title", index=1214, line=109, column=12, role=Read, code=Ordinary}
+uses	284	{name="left", index=1216, line=109, column=19, role=Read, code=Ordinary}
+uses	285	{name="pad", index=1218, line=109, column=26, role=Read, code=Ordinary}
+uses	286	{name="top", index=1220, line=109, column=31, role=Read, code=Ordinary}
+uses	287	{name="h", index=1223, line=109, column=38, role=Read, code=Ordinary}
+uses	288	{name="size", index=1225, line=109, column=42, role=Read, code=Ordinary}
+uses	289	{name="demo_style", index=1230, line=109, column=53, role=Read, code=Ordinary}
+uses	290	{name="size", index=1232, line=109, column=64, role=Read, code=Ordinary}
+uses	291	{name="spacing", index=1236, line=109, column=73, role=Read, code=Ordinary}
+uses	292	{name="DEMO_WHITE", index=1238, line=109, column=82, role=Read, code=Ordinary}
+uses	293	{name="out", index=1243, line=109, column=98, role=Read, code=Ordinary}
+uses	294	{name="demo_box", index=1246, line=110, column=2, role=Read, code=Ordinary}
+uses	295	{name="left", index=1248, line=110, column=11, role=Read, code=Ordinary}
+uses	296	{name="tw", index=1250, line=110, column=18, role=Read, code=Ordinary}
+uses	297	{name="pad", index=1254, line=110, column=27, role=Read, code=Ordinary}
+uses	298	{name="top", index=1256, line=110, column=32, role=Read, code=Ordinary}
+uses	299	{name="lw", index=1258, line=110, column=37, role=Read, code=Ordinary}
+uses	300	{name="pad", index=1262, line=110, column=46, role=Read, code=Ordinary}
+uses	301	{name="h", index=1264, line=110, column=51, role=Read, code=Ordinary}
+uses	302	{name="DEMO_DARK", index=1266, line=110, column=54, role=Read, code=Ordinary}
+uses	303	{name="out", index=1270, line=110, column=71, role=Read, code=Ordinary}
+uses	304	{name="font_draw", index=1273, line=111, column=2, role=Read, code=Ordinary}
+uses	305	{name="line", index=1275, line=111, column=12, role=Read, code=Ordinary}
+uses	306	{name="left", index=1277, line=111, column=18, role=Read, code=Ordinary}
+uses	307	{name="tw", index=1279, line=111, column=25, role=Read, code=Ordinary}
+uses	308	{name="pad", index=1283, line=111, column=34, role=Read, code=Ordinary}
+uses	309	{name="top", index=1285, line=111, column=39, role=Read, code=Ordinary}
+uses	310	{name="h", index=1288, line=111, column=46, role=Read, code=Ordinary}
+uses	311	{name="size", index=1290, line=111, column=50, role=Read, code=Ordinary}
+uses	312	{name="demo_style", index=1295, line=111, column=61, role=Read, code=Ordinary}
+uses	313	{name="size", index=1297, line=111, column=72, role=Read, code=Ordinary}
+uses	314	{name="spacing", index=1301, line=111, column=81, role=Read, code=Ordinary}
+uses	315	{name="DEMO_LIGHT", index=1303, line=111, column=90, role=Read, code=Ordinary}
+uses	316	{name="out", index=1308, line=111, column=106, role=Read, code=Ordinary}
+uses	317	{name="demo_heavy", index=1313, line=117, column=10, role=Bound, code=Ordinary}
+uses	318	{name="text", index=1315, line=117, column=21, role=Bound, code=Ordinary}
+uses	319	{name="x", index=1319, line=117, column=35, role=Bound, code=Ordinary}
+uses	320	{name="y", index=1323, line=117, column=46, role=Bound, code=Ordinary}
+uses	321	{name="fill", index=1327, line=117, column=57, role=Bound, code=Ordinary}
+uses	322	{name="edge", index=1331, line=117, column=74, role=Bound, code=Ordinary}
+uses	323	{name="stroke", index=1335, line=117, column=91, role=Bound, code=Ordinary}
+uses	324	{name="drop", index=1339, line=117, column=107, role=Bound, code=Ordinary}
+uses	325	{name="out", index=1343, line=117, column=121, role=Bound, code=Ordinary}
+uses	326	{name="font_draw", index=1352, line=118, column=2, role=Read, code=Ordinary}
+uses	327	{name="text", index=1354, line=118, column=12, role=Read, code=Ordinary}
+uses	328	{name="x", index=1356, line=118, column=18, role=Read, code=Ordinary}
+uses	329	{name="y", index=1358, line=118, column=21, role=Read, code=Ordinary}
+uses	330	{name="drop", index=1360, line=118, column=25, role=Read, code=Ordinary}
+uses	331	{name="edge", index=1362, line=118, column=31, role=Read, code=Ordinary}
+uses	332	{name="out", index=1364, line=118, column=37, role=Read, code=Ordinary}
+uses	333	{name="i", index=1370, line=119, column=11, role=Bound, code=Ordinary}
+uses	334	{name="i", index=1376, line=119, column=23, role=Read, code=Ordinary}
+uses	335	{name="i", index=1380, line=119, column=30, role=Updated, code=Ordinary}
+uses	336	{name="font_draw", index=1383, line=119, column=35, role=Read, code=Ordinary}
+uses	337	{name="text", index=1385, line=119, column=45, role=Read, code=Ordinary}
+uses	338	{name="x", index=1387, line=119, column=51, role=Read, code=Ordinary}
+uses	339	{name="stroke", index=1389, line=119, column=55, role=Read, code=Ordinary}
+uses	340	{name="DEMO_RING_X", index=1391, line=119, column=64, role=Read, code=Ordinary}
+uses	341	{name="i", index=1393, line=119, column=76, role=Read, code=Ordinary}
+uses	342	{name="y", index=1396, line=119, column=80, role=Read, code=Ordinary}
+uses	343	{name="stroke", index=1398, line=119, column=84, role=Read, code=Ordinary}
+uses	344	{name="DEMO_RING_Y", index=1400, line=119, column=93, role=Read, code=Ordinary}
+uses	345	{name="i", index=1402, line=119, column=105, role=Read, code=Ordinary}
+uses	346	{name="edge", index=1405, line=119, column=109, role=Read, code=Ordinary}
+uses	347	{name="out", index=1407, line=119, column=115, role=Read, code=Ordinary}
+uses	348	{name="font_draw", index=1410, line=120, column=2, role=Read, code=Ordinary}
+uses	349	{name="text", index=1412, line=120, column=12, role=Read, code=Ordinary}
+uses	350	{name="x", index=1414, line=120, column=18, role=Read, code=Ordinary}
+uses	351	{name="y", index=1416, line=120, column=21, role=Read, code=Ordinary}
+uses	352	{name="fill", index=1418, line=120, column=24, role=Read, code=Ordinary}
+uses	353	{name="out", index=1420, line=120, column=30, role=Read, code=Ordinary}
+uses	354	{name="font_demo", index=1425, line=123, column=10, role=Bound, code=Ordinary}
+uses	355	{name="out", index=1434, line=124, column=8, role=Bound, code=Ordinary}
+uses	356	{name="demo_box", index=1443, line=125, column=2, role=Read, code=Ordinary}
+uses	357	{name="out", index=1469, line=125, column=55, role=Read, code=Ordinary}
+uses	358	{name="demo_box", index=1472, line=126, column=2, role=Read, code=Ordinary}
+uses	359	{name="out", index=1498, line=126, column=57, role=Read, code=Ordinary}
+uses	360	{name="note", index=1502, line=127, column=8, role=Bound, code=Ordinary}
+uses	361	{name="demo_style", index=1506, line=127, column=26, role=Read, code=Ordinary}
+uses	362	{name="font_draw", index=1531, line=128, column=2, role=Read, code=Ordinary}
+uses	363	{name="note", index=1539, line=128, column=58, role=Read, code=Ordinary}
+uses	364	{name="out", index=1541, line=128, column=64, role=Read, code=Ordinary}
+uses	365	{name="font_draw", index=1544, line=129, column=2, role=Read, code=Ordinary}
+uses	366	{name="DEMO_GLYPHS", index=1546, line=129, column=12, role=Read, code=Ordinary}
+uses	367	{name="demo_style", index=1552, line=129, column=33, role=Read, code=Ordinary}
+uses	368	{name="DEMO_LIGHT", index=1560, line=129, column=57, role=Read, code=Ordinary}
+uses	369	{name="out", index=1565, line=129, column=73, role=Read, code=Ordinary}
+uses	370	{name="font_draw", index=1568, line=130, column=2, role=Read, code=Ordinary}
+uses	371	{name="DEMO_GLYPHS", index=1570, line=130, column=12, role=Read, code=Ordinary}
+uses	372	{name="demo_style", index=1576, line=130, column=33, role=Read, code=Ordinary}
+uses	373	{name="DEMO_LIGHT", index=1584, line=130, column=57, role=Read, code=Ordinary}
+uses	374	{name="out", index=1589, line=130, column=73, role=Read, code=Ordinary}
+uses	375	{name="font_draw", index=1592, line=131, column=2, role=Read, code=Ordinary}
+uses	376	{name="demo_style", index=1600, line=131, column=51, role=Read, code=Ordinary}
+uses	377	{name="DEMO_LIGHT", index=1608, line=131, column=75, role=Read, code=Ordinary}
+uses	378	{name="out", index=1613, line=131, column=91, role=Read, code=Ordinary}
+uses	379	{name="font_draw", index=1616, line=132, column=2, role=Read, code=Ordinary}
+uses	380	{name="demo_style", index=1624, line=132, column=48, role=Read, code=Ordinary}
+uses	381	{name="DEMO_LIGHT", index=1632, line=132, column=72, role=Read, code=Ordinary}
+uses	382	{name="out", index=1637, line=132, column=88, role=Read, code=Ordinary}
+uses	383	{name="demo_bug", index=1640, line=133, column=2, role=Read, code=Ordinary}
+uses	384	{name="out", index=1642, line=133, column=11, role=Read, code=Ordinary}
+uses	385	{name="gold", index=1646, line=135, column=8, role=Bound, code=Ordinary}
+uses	386	{name="demo_style", index=1650, line=135, column=26, role=Read, code=Ordinary}
+uses	387	{name="DEMO_GOLD", index=1658, line=135, column=53, role=Read, code=Ordinary}
+uses	388	{name="purple", index=1664, line=136, column=8, role=Bound, code=Ordinary}
+uses	389	{name="demo_style", index=1668, line=136, column=28, role=Read, code=Ordinary}
+uses	390	{name="demo_heavy", index=1693, line=137, column=2, role=Read, code=Ordinary}
+uses	391	{name="gold", index=1701, line=137, column=38, role=Read, code=Ordinary}
+uses	392	{name="purple", index=1703, line=137, column=44, role=Read, code=Ordinary}
+uses	393	{name="out", index=1709, line=137, column=62, role=Read, code=Ordinary}
+uses	394	{name="white", index=1713, line=139, column=8, role=Bound, code=Ordinary}
+uses	395	{name="demo_style", index=1717, line=139, column=27, role=Read, code=Ordinary}
+uses	396	{name="DEMO_WHITE", index=1725, line=139, column=54, role=Read, code=Ordinary}
+uses	397	{name="red", index=1731, line=140, column=8, role=Bound, code=Ordinary}
+uses	398	{name="demo_style", index=1735, line=140, column=25, role=Read, code=Ordinary}
+uses	399	{name="DEMO_RED", index=1743, line=140, column=52, role=Read, code=Ordinary}
+uses	400	{name="font_draw", index=1748, line=141, column=2, role=Read, code=Ordinary}
+uses	401	{name="red", index=1758, line=141, column=37, role=Read, code=Ordinary}
+uses	402	{name="out", index=1760, line=141, column=42, role=Read, code=Ordinary}
+uses	403	{name="font_draw", index=1763, line=142, column=2, role=Read, code=Ordinary}
+uses	404	{name="white", index=1771, line=142, column=31, role=Read, code=Ordinary}
+uses	405	{name="out", index=1773, line=142, column=38, role=Read, code=Ordinary}
+uses	406	{name="demo_badge", index=1776, line=143, column=2, role=Read, code=Ordinary}
+uses	407	{name="out", index=1782, line=143, column=25, role=Read, code=Ordinary}
+uses	408	{name="big", index=1786, line=145, column=8, role=Bound, code=Ordinary}
+uses	409	{name="demo_style", index=1790, line=145, column=25, role=Read, code=Ordinary}
+uses	410	{name="DEMO_LIGHT", index=1798, line=145, column=46, role=Read, code=Ordinary}
+uses	411	{name="font_draw", index=1803, line=146, column=2, role=Read, code=Ordinary}
+uses	412	{name="font_width", index=1809, line=146, column=29, role=Read, code=Ordinary}
+uses	413	{name="big", index=1820, line=146, column=62, role=Read, code=Ordinary}
+uses	414	{name="out", index=1822, line=146, column=67, role=Read, code=Ordinary}
+uses	415	{name="demo_strap", index=1825, line=147, column=2, role=Read, code=Ordinary}
+uses	416	{name="out", index=1831, line=147, column=56, role=Read, code=Ordinary}
+uses	417	{name="out", index=1835, line=148, column=9, role=Read, code=Ordinary}
+constants	46
+constants	0	1
+constants	1	25
+constants	2	44
+constants	3	63
+constants	4	82
+constants	5	101
+constants	6	120
+constants	7	139
+constants	8	146
+constants	9	153
+constants	10	160
+constants	11	167
+constants	12	195
+constants	13	441
+constants	14	455
+constants	15	473
+constants	16	576
+constants	17	590
+constants	18	779
+constants	19	786
+constants	20	793
+constants	21	800
+constants	22	807
+constants	23	814
+constants	24	824
+constants	25	838
+constants	26	857
+constants	27	883
+constants	28	896
+constants	29	907
+constants	30	1044
+constants	31	1120
+constants	32	1127
+constants	33	1134
+constants	34	1141
+constants	35	1148
+constants	36	1157
+constants	37	1164
+constants	38	1178
+constants	39	1434
+constants	40	1502
+constants	41	1646
+constants	42	1664
+constants	43	1713
+constants	44	1731
+constants	45	1786
+ghost_names	0
+ghost_fields	0
+loops	2
+loops	0	{first=916, past=966}
+loops	1	{first=1367, past=1410}
+bodies	9
+bodies	0	{first=248, past=297}
+bodies	1	{first=334, past=403}
+bodies	2	{first=440, past=541}
+bodies	3	{first=552, past=562}
+bodies	4	{first=575, past=757}
+bodies	5	{first=778, past=1098}
+bodies	6	{first=1119, past=1311}
+bodies	7	{first=1352, past=1423}
+bodies	8	{first=1433, past=1837}
+loop_bodies	2
+loop_bodies	0	{line=89, first=932, past=966}
+loop_bodies	1	{line=119, first=1383, past=1410}
+sites	5
+sites	0	{index=336, kind=Called("push")}
+sites	1	{index=461, kind=Called("max")}
+sites	2	{index=935, kind=Called("push")}
+sites	3	{index=951, kind=Called("push")}
+sites	4	{index=968, kind=Called("push")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	9
+functions	0	{name="demo_style", first=248, past=297}
+functions	1	{name="demo_box", first=334, past=403}
+functions	2	{name="demo_cell", first=440, past=541}
+functions	3	{name="cell_text_width", first=552, past=562}
+functions	4	{name="demo_bug", first=575, past=757}
+functions	5	{name="demo_badge", first=778, past=1098}
+functions	6	{name="demo_strap", first=1119, past=1311}
+functions	7	{name="demo_heavy", first=1352, past=1423}
+functions	8	{name="font_demo", first=1433, past=1837}
+bodies_typed	9
+bodies_typed	0	{first=248, past=297, typed=true}
+bodies_typed	1	{first=334, past=403, typed=true}
+bodies_typed	2	{first=440, past=541, typed=true}
+bodies_typed	3	{first=552, past=562, typed=true}
+bodies_typed	4	{first=575, past=757, typed=true}
+bodies_typed	5	{first=778, past=1098, typed=true}
+bodies_typed	6	{first=1119, past=1311, typed=true}
+bodies_typed	7	{first=1352, past=1423, typed=true}
+bodies_typed	8	{first=1433, past=1837, typed=true}
+edge_guards	8
+edge_guards	0	{name="demo_style", guards=[{position=0, test="typeof $kava_a[0] === \"number\"", what="type size: number", line=34}, {position=1, test="typeof $kava_a[1] === \"number\"", what="type slant: number", line=34}, {position=2, test="typeof $kava_a[2] === \"number\"", what="type spacing: number", line=34}, {position=3, test="($kava_is_record($kava_a[3], [\"r\", \"g\", \"b\"]) && typeof $kava_a[3].r === \"number\" && typeof $kava_a[3].g === \"number\" && typeof $kava_a[3].b === \"number\")", what="type c: DemoColour", line=34}, {position=4, test="$kava_is_i32($kava_a[4])", what="type layer: i32", line=34}]}
+edge_guards	1	{name="demo_box", guards=[{position=0, test="typeof $kava_a[0] === \"number\"", what="type x: number", line=38}, {position=1, test="typeof $kava_a[1] === \"number\"", what="type y: number", line=38}, {position=2, test="typeof $kava_a[2] === \"number\"", what="type w: number", line=38}, {position=3, test="typeof $kava_a[3] === \"number\"", what="type h: number", line=38}, {position=4, test="($kava_is_record($kava_a[4], [\"r\", \"g\", \"b\"]) && typeof $kava_a[4].r === \"number\" && typeof $kava_a[4].g === \"number\" && typeof $kava_a[4].b === \"number\")", what="type c: DemoColour", line=38}, {position=5, test="typeof $kava_a[5] === \"number\"", what="type a: number", line=38}, {position=6, test="(Array.isArray($kava_a[6]) && $kava_a[6].every(($kava_item_1) => $kava_item_1 instanceof FontPolygon))", what="type out: FontPolygon[]", line=38}]}
+edge_guards	2	{name="demo_cell", guards=[{position=0, test="typeof $kava_a[0] === \"string\"", what="type text: string", line=45}, {position=1, test="typeof $kava_a[1] === \"number\"", what="type right: number", line=45}, {position=2, test="typeof $kava_a[2] === \"number\"", what="type y: number", line=45}, {position=3, test="typeof $kava_a[3] === \"number\"", what="type least: number", line=45}, {position=4, test="($kava_is_record($kava_a[4], [\"r\", \"g\", \"b\"]) && typeof $kava_a[4].r === \"number\" && typeof $kava_a[4].g === \"number\" && typeof $kava_a[4].b === \"number\")", what="type back: DemoColour", line=45}, {position=5, test="($kava_is_record($kava_a[5], [\"r\", \"g\", \"b\"]) && typeof $kava_a[5].r === \"number\" && typeof $kava_a[5].g === \"number\" && typeof $kava_a[5].b === \"number\")", what="type ink: DemoColour", line=45}, {position=6, test="(Array.isArray($kava_a[6]) && $kava_a[6].every(($kava_item_1) => $kava_item_1 instanceof FontPolygon))", what="type out: FontPolygon[]", line=45}]}
+edge_guards	3	{name="cell_text_width", guards=[{position=0, test="typeof $kava_a[0] === \"string\"", what="type text: string", line=54}]}
+edge_guards	4	{name="demo_bug", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_item_1 instanceof FontPolygon))", what="type out: FontPolygon[]", line=60}]}
+edge_guards	5	{name="demo_badge", guards=[{position=0, test="typeof $kava_a[0] === \"number\"", what="type right: number", line=75}, {position=1, test="typeof $kava_a[1] === \"number\"", what="type top: number", line=75}, {position=2, test="(Array.isArray($kava_a[2]) && $kava_a[2].every(($kava_item_1) => $kava_item_1 instanceof FontPolygon))", what="type out: FontPolygon[]", line=75}]}
+edge_guards	6	{name="demo_strap", guards=[{position=0, test="typeof $kava_a[0] === \"string\"", what="type title: string", line=99}, {position=1, test="typeof $kava_a[1] === \"string\"", what="type line: string", line=99}, {position=2, test="(Array.isArray($kava_a[2]) && $kava_a[2].every(($kava_item_1) => $kava_item_1 instanceof FontPolygon))", what="type out: FontPolygon[]", line=99}]}
+edge_guards	7	{name="demo_heavy", guards=[{position=0, test="typeof $kava_a[0] === \"string\"", what="type text: string", line=117}, {position=1, test="typeof $kava_a[1] === \"number\"", what="type x: number", line=117}, {position=2, test="typeof $kava_a[2] === \"number\"", what="type y: number", line=117}, {position=3, test="$kava_a[3] instanceof FontStyle", what="type fill: FontStyle", line=117}, {position=4, test="$kava_a[4] instanceof FontStyle", what="type edge: FontStyle", line=117}, {position=5, test="typeof $kava_a[5] === \"number\"", what="type stroke: number", line=117}, {position=6, test="typeof $kava_a[6] === \"number\"", what="type drop: number", line=117}, {position=7, test="(Array.isArray($kava_a[7]) && $kava_a[7].every(($kava_item_1) => $kava_item_1 instanceof FontPolygon))", what="type out: FontPolygon[]", line=117}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	49
+typed_names	0	{index=1, shape=string, text="string"}
+typed_names	1	{index=25, shape=Record([("r", number), ("g", number), ("b", number)]), text="DemoColour"}
+typed_names	2	{index=44, shape=Record([("r", number), ("g", number), ("b", number)]), text="DemoColour"}
+typed_names	3	{index=63, shape=Record([("r", number), ("g", number), ("b", number)]), text="DemoColour"}
+typed_names	4	{index=82, shape=Record([("r", number), ("g", number), ("b", number)]), text="DemoColour"}
+typed_names	5	{index=101, shape=Record([("r", number), ("g", number), ("b", number)]), text="DemoColour"}
+typed_names	6	{index=120, shape=Record([("r", number), ("g", number), ("b", number)]), text="DemoColour"}
+typed_names	7	{index=139, shape=number, text="number"}
+typed_names	8	{index=146, shape=number, text="number"}
+typed_names	9	{index=153, shape=number, text="number"}
+typed_names	10	{index=160, shape=number, text="number"}
+typed_names	11	{index=167, shape=Items(number), text="number[]"}
+typed_names	12	{index=195, shape=Items(number), text="number[]"}
+typed_names	13	{index=441, shape=number, text="number"}
+typed_names	14	{index=455, shape=number, text="number"}
+typed_names	15	{index=473, shape=number, text="number"}
+typed_names	16	{index=576, shape=number, text="number"}
+typed_names	17	{index=583, shape=number, text="number"}
+typed_names	18	{index=590, shape=number, text="number"}
+typed_names	19	{index=779, shape=number, text="number"}
+typed_names	20	{index=786, shape=number, text="number"}
+typed_names	21	{index=793, shape=number, text="number"}
+typed_names	22	{index=800, shape=number, text="number"}
+typed_names	23	{index=807, shape=number, text="number"}
+typed_names	24	{index=814, shape=number, text="number"}
+typed_names	25	{index=824, shape=number, text="number"}
+typed_names	26	{index=838, shape=number, text="number"}
+typed_names	27	{index=857, shape=number, text="number"}
+typed_names	28	{index=883, shape=number, text="number"}
+typed_names	29	{index=896, shape=number, text="number"}
+typed_names	30	{index=907, shape=Items(number), text="number[]"}
+typed_names	31	{index=919, shape=i32, text="i32"}
+typed_names	32	{index=1044, shape=Instance("FontStyle"), text="FontStyle"}
+typed_names	33	{index=1120, shape=number, text="number"}
+typed_names	34	{index=1127, shape=number, text="number"}
+typed_names	35	{index=1134, shape=number, text="number"}
+typed_names	36	{index=1141, shape=number, text="number"}
+typed_names	37	{index=1148, shape=number, text="number"}
+typed_names	38	{index=1157, shape=number, text="number"}
+typed_names	39	{index=1164, shape=number, text="number"}
+typed_names	40	{index=1178, shape=number, text="number"}
+typed_names	41	{index=1370, shape=i32, text="i32"}
+typed_names	42	{index=1434, shape=Items(Instance("FontPolygon")), text="FontPolygon[]"}
+typed_names	43	{index=1502, shape=Instance("FontStyle"), text="FontStyle"}
+typed_names	44	{index=1646, shape=Instance("FontStyle"), text="FontStyle"}
+typed_names	45	{index=1664, shape=Instance("FontStyle"), text="FontStyle"}
+typed_names	46	{index=1713, shape=Instance("FontStyle"), text="FontStyle"}
+typed_names	47	{index=1731, shape=Instance("FontStyle"), text="FontStyle"}
+typed_names	48	{index=1786, shape=Instance("FontStyle"), text="FontStyle"}
+signatures	9
+signatures	0	{site=222, parameters=[{name="size", shape=Typed(number, "number"), rest=false}, {name="slant", shape=Typed(number, "number"), rest=false}, {name="spacing", shape=Typed(number, "number"), rest=false}, {name="c", shape=Typed(Record([("r", number), ("g", number), ("b", number)]), "DemoColour"), rest=false}, {name="layer", shape=Typed(i32, "i32"), rest=false}], result=Typed(Instance("FontStyle"), "FontStyle")}
+signatures	1	{site=298, parameters=[{name="x", shape=Typed(number, "number"), rest=false}, {name="y", shape=Typed(number, "number"), rest=false}, {name="w", shape=Typed(number, "number"), rest=false}, {name="h", shape=Typed(number, "number"), rest=false}, {name="c", shape=Typed(Record([("r", number), ("g", number), ("b", number)]), "DemoColour"), rest=false}, {name="a", shape=Typed(number, "number"), rest=false}, {name="out", shape=Typed(Items(Instance("FontPolygon")), "FontPolygon[]"), rest=false}], result=Void}
+signatures	2	{site=404, parameters=[{name="text", shape=Typed(string, "string"), rest=false}, {name="right", shape=Typed(number, "number"), rest=false}, {name="y", shape=Typed(number, "number"), rest=false}, {name="least", shape=Typed(number, "number"), rest=false}, {name="back", shape=Typed(Record([("r", number), ("g", number), ("b", number)]), "DemoColour"), rest=false}, {name="ink", shape=Typed(Record([("r", number), ("g", number), ("b", number)]), "DemoColour"), rest=false}, {name="out", shape=Typed(Items(Instance("FontPolygon")), "FontPolygon[]"), rest=false}], result=Typed(number, "number")}
+signatures	3	{site=542, parameters=[{name="text", shape=Typed(string, "string"), rest=false}], result=Typed(number, "number")}
+signatures	4	{site=563, parameters=[{name="out", shape=Typed(Items(Instance("FontPolygon")), "FontPolygon[]"), rest=false}], result=Void}
+signatures	5	{site=758, parameters=[{name="right", shape=Typed(number, "number"), rest=false}, {name="top", shape=Typed(number, "number"), rest=false}, {name="out", shape=Typed(Items(Instance("FontPolygon")), "FontPolygon[]"), rest=false}], result=Void}
+signatures	6	{site=1099, parameters=[{name="title", shape=Typed(string, "string"), rest=false}, {name="line", shape=Typed(string, "string"), rest=false}, {name="out", shape=Typed(Items(Instance("FontPolygon")), "FontPolygon[]"), rest=false}], result=Void}
+signatures	7	{site=1312, parameters=[{name="text", shape=Typed(string, "string"), rest=false}, {name="x", shape=Typed(number, "number"), rest=false}, {name="y", shape=Typed(number, "number"), rest=false}, {name="fill", shape=Typed(Instance("FontStyle"), "FontStyle"), rest=false}, {name="edge", shape=Typed(Instance("FontStyle"), "FontStyle"), rest=false}, {name="stroke", shape=Typed(number, "number"), rest=false}, {name="drop", shape=Typed(number, "number"), rest=false}, {name="out", shape=Typed(Items(Instance("FontPolygon")), "FontPolygon[]"), rest=false}], result=Void}
+signatures	8	{site=1424, parameters=[], result=Typed(Items(Instance("FontPolygon")), "FontPolygon[]")}
+typed_parameters	35
+typed_parameters	0	{index=225, shape=number}
+typed_parameters	1	{index=229, shape=number}
+typed_parameters	2	{index=233, shape=number}
+typed_parameters	3	{index=237, shape=Record([("r", number), ("g", number), ("b", number)])}
+typed_parameters	4	{index=241, shape=i32}
+typed_parameters	5	{index=301, shape=number}
+typed_parameters	6	{index=305, shape=number}
+typed_parameters	7	{index=309, shape=number}
+typed_parameters	8	{index=313, shape=number}
+typed_parameters	9	{index=317, shape=Record([("r", number), ("g", number), ("b", number)])}
+typed_parameters	10	{index=321, shape=number}
+typed_parameters	11	{index=325, shape=Items(Instance("FontPolygon"))}
+typed_parameters	12	{index=407, shape=string}
+typed_parameters	13	{index=411, shape=number}
+typed_parameters	14	{index=415, shape=number}
+typed_parameters	15	{index=419, shape=number}
+typed_parameters	16	{index=423, shape=Record([("r", number), ("g", number), ("b", number)])}
+typed_parameters	17	{index=427, shape=Record([("r", number), ("g", number), ("b", number)])}
+typed_parameters	18	{index=431, shape=Items(Instance("FontPolygon"))}
+typed_parameters	19	{index=545, shape=string}
+typed_parameters	20	{index=566, shape=Items(Instance("FontPolygon"))}
+typed_parameters	21	{index=761, shape=number}
+typed_parameters	22	{index=765, shape=number}
+typed_parameters	23	{index=769, shape=Items(Instance("FontPolygon"))}
+typed_parameters	24	{index=1102, shape=string}
+typed_parameters	25	{index=1106, shape=string}
+typed_parameters	26	{index=1110, shape=Items(Instance("FontPolygon"))}
+typed_parameters	27	{index=1315, shape=string}
+typed_parameters	28	{index=1319, shape=number}
+typed_parameters	29	{index=1323, shape=number}
+typed_parameters	30	{index=1327, shape=Instance("FontStyle")}
+typed_parameters	31	{index=1331, shape=Instance("FontStyle")}
+typed_parameters	32	{index=1335, shape=number}
+typed_parameters	33	{index=1339, shape=number}
+typed_parameters	34	{index=1343, shape=Items(Instance("FontPolygon"))}
+typed_fields	0
+tree_cuts	0
+expects	0

@@ -1,0 +1,46 @@
+kava-reader 1
+file	"value-arithmetic.kava"
+strip_edits	0
+checked_edits	0
+body_wraps	0
+uses	10
+uses	0	{name="f", index=1, line=4, column=10, role=Bound, code=Ordinary}
+uses	1	{name="n", index=3, line=4, column=12, role=Bound, code=Ordinary}
+uses	2	{name="n", index=8, line=5, column=7, role=Read, code=Ordinary}
+uses	3	{name="n", index=16, line=6, column=10, role=Read, code=Ordinary}
+uses	4	{name="console", index=19, line=8, column=1, role=Read, code=Ordinary}
+uses	5	{name="log", index=21, line=8, column=9, role=Field, code=Ordinary}
+uses	6	{name="f", index=23, line=8, column=13, role=Read, code=Ordinary}
+uses	7	{name="console", index=31, line=9, column=1, role=Read, code=Ordinary}
+uses	8	{name="log", index=33, line=9, column=9, role=Field, code=Ordinary}
+uses	9	{name="f", index=35, line=9, column=13, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=6, past=18}
+loop_bodies	0
+sites	2
+sites	0	{index=21, kind=Called("log")}
+sites	1	{index=33, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="f", first=6, past=18}
+bodies_typed	1
+bodies_typed	0	{first=6, past=18, typed=false}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

@@ -1,0 +1,67 @@
+kava-reader 1
+file	"words-fallback-spread.kava"
+strip_edits	3
+strip_edits	0	{start=336, end=342, text=""}
+strip_edits	1	{start=354, end=361, text=""}
+strip_edits	2	{start=382, end=389, text=""}
+checked_edits	5
+checked_edits	0	{start=336, end=342, text=""}
+checked_edits	1	{start=354, end=361, text=""}
+checked_edits	2	{start=372, end=372, text=" if (!((Array.isArray(a) && a.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type a: i64[] failed (words-fallback-spread.kava, line 7)\");"}
+checked_edits	3	{start=382, end=389, text=""}
+checked_edits	4	{start=403, end=403, text=" if (!((Array.isArray(b) && b.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type b: i64[] failed (words-fallback-spread.kava, line 8)\");"}
+body_wraps	0
+uses	17
+uses	0	{name="main", index=1, line=6, column=10, role=Bound, code=Ordinary}
+uses	1	{name="a", index=8, line=7, column=9, role=Bound, code=Ordinary}
+uses	2	{name="b", index=22, line=8, column=9, role=Bound, code=Ordinary}
+uses	3	{name="a", index=30, line=8, column=24, role=Read, code=Ordinary}
+uses	4	{name="b", index=35, line=9, column=3, role=Read, code=Ordinary}
+uses	5	{name="push", index=37, line=9, column=5, role=Field, code=Ordinary}
+uses	6	{name="console", index=42, line=10, column=3, role=Read, code=Ordinary}
+uses	7	{name="log", index=44, line=10, column=11, role=Field, code=Ordinary}
+uses	8	{name="b", index=46, line=10, column=15, role=Read, code=Ordinary}
+uses	9	{name="b", index=51, line=10, column=21, role=Read, code=Ordinary}
+uses	10	{name="b", index=56, line=10, column=27, role=Read, code=Ordinary}
+uses	11	{name="b", index=61, line=10, column=33, role=Read, code=Ordinary}
+uses	12	{name="b", index=66, line=10, column=39, role=Read, code=Ordinary}
+uses	13	{name="length", index=68, line=10, column=41, role=Field, code=Ordinary}
+uses	14	{name="a", index=70, line=10, column=49, role=Read, code=Ordinary}
+uses	15	{name="length", index=72, line=10, column=51, role=Field, code=Ordinary}
+uses	16	{name="main", index=76, line=12, column=1, role=Read, code=Ordinary}
+constants	2
+constants	0	8
+constants	1	22
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=7, past=75}
+loop_bodies	0
+sites	3
+sites	0	{index=29, kind=Spread}
+sites	1	{index=37, kind=Called("push")}
+sites	2	{index=44, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="main", first=7, past=75}
+bodies_typed	1
+bodies_typed	0	{first=7, past=75, typed=true}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	2
+typed_names	0	{index=8, shape=Items(i64), text="i64[]"}
+typed_names	1	{index=22, shape=Items(i64), text="i64[]"}
+signatures	1
+signatures	0	{site=0, parameters=[], result=Void}
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

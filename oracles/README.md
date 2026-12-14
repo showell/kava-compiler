@@ -73,10 +73,16 @@ section 3): what kava writes for each Kava program. Written by
 - Beside each too, `<path>.found`: the `kava-found 1` oracle (docs/MIDDLE.md,
   section 3), the ownership rules' Found or the first refusal up to them,
   printed by `roc/FoundLines.roc` given the same file name.
+- Beside each too, `<path>.reader`: the `kava-reader 1` oracle, the
+  reader's state (KavaState.State) field by field, or the `tokens` or
+  `reader` refusal before it (the `.found` oracle's own), printed by
+  `roc/ReaderLines.roc`, whose header says the format; it holds the
+  hand-written reader.
 - `middle/MANIFEST` names the roc-js-interpreter commit, the kava build and
-  the printer's build (`found-lines`) that wrote them, the printer's git
-  hash (`printer`), the counts (`programs`, `files`, per mode `-js` and
-  `-refusal`, `found-found` and `found-refused` per step), the digest of
+  the printers' builds (`found-lines`, `reader-lines`) that wrote them, each
+  printer's git hash (a `printer` line each), the counts (`programs`,
+  `files`, per mode `-js` and `-refusal`, `found-found` and `found-refused`
+  per step, `reader-read` and `reader-refused` per step), the digest of
   `middle/programs/`, the watched folders and the sources, and
   `found-extra/` (`source-extra`) with its count (`found-extras`).
 

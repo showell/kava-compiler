@@ -1,0 +1,54 @@
+kava-reader 1
+file	"process-argv.kava"
+strip_edits	0
+checked_edits	0
+body_wraps	0
+uses	19
+uses	0	{name="console", index=0, line=4, column=1, role=Read, code=Ordinary}
+uses	1	{name="log", index=2, line=4, column=9, role=Field, code=Ordinary}
+uses	2	{name="process", index=4, line=4, column=13, role=Read, code=Ordinary}
+uses	3	{name="argv", index=6, line=4, column=21, role=Field, code=Ordinary}
+uses	4	{name="length", index=8, line=4, column=26, role=Field, code=Ordinary}
+uses	5	{name="console", index=11, line=5, column=1, role=Read, code=Ordinary}
+uses	6	{name="log", index=13, line=5, column=9, role=Field, code=Ordinary}
+uses	7	{name="process", index=16, line=5, column=20, role=Read, code=Ordinary}
+uses	8	{name="argv", index=18, line=5, column=28, role=Field, code=Ordinary}
+uses	9	{name="process", index=24, line=5, column=44, role=Read, code=Ordinary}
+uses	10	{name="argv", index=26, line=5, column=52, role=Field, code=Ordinary}
+uses	11	{name="console", index=32, line=6, column=1, role=Read, code=Ordinary}
+uses	12	{name="log", index=34, line=6, column=9, role=Field, code=Ordinary}
+uses	13	{name="process", index=36, line=6, column=13, role=Read, code=Ordinary}
+uses	14	{name="argv", index=38, line=6, column=21, role=Field, code=Ordinary}
+uses	15	{name="slice", index=40, line=6, column=26, role=Field, code=Ordinary}
+uses	16	{name="process", index=44, line=6, column=35, role=Read, code=Ordinary}
+uses	17	{name="argv", index=46, line=6, column=43, role=Field, code=Ordinary}
+uses	18	{name="length", index=48, line=6, column=48, role=Field, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	0
+loop_bodies	0
+sites	4
+sites	0	{index=2, kind=Called("log")}
+sites	1	{index=13, kind=Called("log")}
+sites	2	{index=34, kind=Called("log")}
+sites	3	{index=40, kind=Called("slice")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	0
+bodies_typed	0
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

@@ -1,0 +1,163 @@
+kava-reader 1
+file	"sky.kava"
+strip_edits	12
+strip_edits	0	{start=446, end=451, text=""}
+strip_edits	1	{start=456, end=467, text=""}
+strip_edits	2	{start=468, end=474, text=""}
+strip_edits	3	{start=489, end=493, text=""}
+strip_edits	4	{start=561, end=565, text=""}
+strip_edits	5	{start=644, end=652, text=""}
+strip_edits	6	{start=709, end=717, text=""}
+strip_edits	7	{start=761, end=769, text=""}
+strip_edits	8	{start=787, end=795, text=""}
+strip_edits	9	{start=829, end=837, text=""}
+strip_edits	10	{start=889, end=897, text=""}
+strip_edits	11	{start=954, end=959, text=""}
+checked_edits	20
+checked_edits	0	{start=446, end=451, text=""}
+checked_edits	1	{start=456, end=467, text=""}
+checked_edits	2	{start=468, end=474, text=""}
+checked_edits	3	{start=489, end=493, text=""}
+checked_edits	4	{start=550, end=550, text=" if (!(ahead instanceof V3)) $kava_fail(\"kava: type ahead: V3 failed (sky.kava, line 10)\");"}
+checked_edits	5	{start=561, end=565, text=""}
+checked_edits	6	{start=629, end=629, text=" if (!(far instanceof V3)) $kava_fail(\"kava: type far: V3 failed (sky.kava, line 11)\");"}
+checked_edits	7	{start=644, end=652, text=""}
+checked_edits	8	{start=698, end=698, text=" if (!(typeof horizon === \"number\")) $kava_fail(\"kava: type horizon: number failed (sky.kava, line 12)\");"}
+checked_edits	9	{start=709, end=717, text=""}
+checked_edits	10	{start=748, end=748, text=" if (!(typeof top === \"number\")) $kava_fail(\"kava: type top: number failed (sky.kava, line 13)\");"}
+checked_edits	11	{start=761, end=769, text=""}
+checked_edits	12	{start=775, end=775, text=" if (!(typeof count === \"number\")) $kava_fail(\"kava: type count: number failed (sky.kava, line 14)\");"}
+checked_edits	13	{start=787, end=795, text=""}
+checked_edits	14	{start=829, end=837, text=""}
+checked_edits	15	{start=878, end=878, text=" if (!(typeof y0 === \"number\")) $kava_fail(\"kava: type y0: number failed (sky.kava, line 16)\");"}
+checked_edits	16	{start=889, end=897, text=""}
+checked_edits	17	{start=944, end=944, text=" if (!(typeof y1 === \"number\")) $kava_fail(\"kava: type y1: number failed (sky.kava, line 17)\");"}
+checked_edits	18	{start=954, end=959, text=""}
+checked_edits	19	{start=995, end=995, text=" if (!(c instanceof Rgb)) $kava_fail(\"kava: type c: Rgb failed (sky.kava, line 18)\");"}
+body_wraps	0
+uses	72
+uses	0	{name="emit_sky", index=1, line=9, column=10, role=Bound, code=Ordinary}
+uses	1	{name="cam", index=3, line=9, column=19, role=Bound, code=Ordinary}
+uses	2	{name="out", index=7, line=9, column=29, role=Bound, code=Ordinary}
+uses	3	{name="ahead", index=17, line=10, column=8, role=Bound, code=Ordinary}
+uses	4	{name="vec3_normalize", index=21, line=10, column=20, role=Read, code=Ordinary}
+uses	5	{name="vec3", index=23, line=10, column=35, role=Read, code=Ordinary}
+uses	6	{name="cam", index=25, line=10, column=40, role=Read, code=Ordinary}
+uses	7	{name="forward", index=27, line=10, column=44, role=Field, code=Ordinary}
+uses	8	{name="x", index=29, line=10, column=52, role=Field, code=Ordinary}
+uses	9	{name="cam", index=33, line=10, column=58, role=Read, code=Ordinary}
+uses	10	{name="forward", index=35, line=10, column=62, role=Field, code=Ordinary}
+uses	11	{name="z", index=37, line=10, column=70, role=Field, code=Ordinary}
+uses	12	{name="far", index=42, line=11, column=8, role=Bound, code=Ordinary}
+uses	13	{name="camera_view", index=46, line=11, column=18, role=Read, code=Ordinary}
+uses	14	{name="cam", index=48, line=11, column=30, role=Read, code=Ordinary}
+uses	15	{name="vec3_add", index=50, line=11, column=35, role=Read, code=Ordinary}
+uses	16	{name="cam", index=52, line=11, column=44, role=Read, code=Ordinary}
+uses	17	{name="eye", index=54, line=11, column=48, role=Field, code=Ordinary}
+uses	18	{name="vec3_scale", index=56, line=11, column=53, role=Read, code=Ordinary}
+uses	19	{name="ahead", index=58, line=11, column=64, role=Read, code=Ordinary}
+uses	20	{name="horizon", index=66, line=12, column=8, role=Bound, code=Ordinary}
+uses	21	{name="cam", index=70, line=12, column=26, role=Read, code=Ordinary}
+uses	22	{name="height", index=72, line=12, column=30, role=Field, code=Ordinary}
+uses	23	{name="far", index=76, line=12, column=43, role=Read, code=Ordinary}
+uses	24	{name="y", index=78, line=12, column=47, role=Field, code=Ordinary}
+uses	25	{name="cam", index=80, line=12, column=51, role=Read, code=Ordinary}
+uses	26	{name="focal", index=82, line=12, column=55, role=Field, code=Ordinary}
+uses	27	{name="far", index=84, line=12, column=63, role=Read, code=Ordinary}
+uses	28	{name="z", index=86, line=12, column=67, role=Field, code=Ordinary}
+uses	29	{name="top", index=89, line=13, column=8, role=Bound, code=Ordinary}
+uses	30	{name="Math", index=93, line=13, column=22, role=Read, code=Ordinary}
+uses	31	{name="min", index=95, line=13, column=27, role=Field, code=Ordinary}
+uses	32	{name="horizon", index=100, line=13, column=35, role=Read, code=Ordinary}
+uses	33	{name="count", index=106, line=14, column=8, role=Bound, code=Ordinary}
+uses	34	{name="i", index=115, line=15, column=11, role=Bound, code=Ordinary}
+uses	35	{name="i", index=121, line=15, column=26, role=Read, code=Ordinary}
+uses	36	{name="count", index=123, line=15, column=30, role=Read, code=Ordinary}
+uses	37	{name="i", index=125, line=15, column=37, role=Updated, code=Ordinary}
+uses	38	{name="y0", index=130, line=16, column=9, role=Bound, code=Ordinary}
+uses	39	{name="top", index=134, line=16, column=22, role=Read, code=Ordinary}
+uses	40	{name="horizon", index=137, line=16, column=29, role=Read, code=Ordinary}
+uses	41	{name="top", index=141, line=16, column=43, role=Read, code=Ordinary}
+uses	42	{name="i", index=144, line=16, column=50, role=Read, code=Ordinary}
+uses	43	{name="count", index=146, line=16, column=54, role=Read, code=Ordinary}
+uses	44	{name="y1", index=149, line=17, column=9, role=Bound, code=Ordinary}
+uses	45	{name="top", index=153, line=17, column=22, role=Read, code=Ordinary}
+uses	46	{name="horizon", index=156, line=17, column=29, role=Read, code=Ordinary}
+uses	47	{name="top", index=160, line=17, column=43, role=Read, code=Ordinary}
+uses	48	{name="i", index=164, line=17, column=51, role=Read, code=Ordinary}
+uses	49	{name="count", index=169, line=17, column=60, role=Read, code=Ordinary}
+uses	50	{name="c", index=172, line=18, column=9, role=Bound, code=Ordinary}
+uses	51	{name="sky_colour_at", index=176, line=18, column=18, role=Read, code=Ordinary}
+uses	52	{name="i", index=179, line=18, column=33, role=Read, code=Ordinary}
+uses	53	{name="count", index=184, line=18, column=44, role=Read, code=Ordinary}
+uses	54	{name="out", index=187, line=19, column=3, role=Read, code=Ordinary}
+uses	55	{name="push", index=189, line=19, column=7, role=Field, code=Ordinary}
+uses	56	{name="y0", index=197, line=19, column=23, role=Read, code=Ordinary}
+uses	57	{name="cam", index=199, line=19, column=27, role=Read, code=Ordinary}
+uses	58	{name="width", index=201, line=19, column=31, role=Field, code=Ordinary}
+uses	59	{name="y0", index=203, line=19, column=38, role=Read, code=Ordinary}
+uses	60	{name="cam", index=205, line=19, column=42, role=Read, code=Ordinary}
+uses	61	{name="width", index=207, line=19, column=46, role=Field, code=Ordinary}
+uses	62	{name="y1", index=209, line=19, column=53, role=Read, code=Ordinary}
+uses	63	{name="y1", index=215, line=19, column=64, role=Read, code=Ordinary}
+uses	64	{name="c", index=222, line=19, column=76, role=Read, code=Ordinary}
+uses	65	{name="r", index=224, line=19, column=78, role=Field, code=Ordinary}
+uses	66	{name="c", index=228, line=19, column=84, role=Read, code=Ordinary}
+uses	67	{name="g", index=230, line=19, column=86, role=Field, code=Ordinary}
+uses	68	{name="c", index=234, line=19, column=92, role=Read, code=Ordinary}
+uses	69	{name="b", index=236, line=19, column=94, role=Field, code=Ordinary}
+uses	70	{name="LAYER_SKY", index=248, line=19, column=118, role=Read, code=Ordinary}
+uses	71	{name="i", index=253, line=19, column=137, role=Read, code=Ordinary}
+constants	8
+constants	0	17
+constants	1	42
+constants	2	66
+constants	3	89
+constants	4	106
+constants	5	130
+constants	6	149
+constants	7	172
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=112, past=258}
+bodies	1
+bodies	0	{first=16, past=258}
+loop_bodies	1
+loop_bodies	0	{line=15, first=128, past=258}
+sites	2
+sites	0	{index=95, kind=Called("min")}
+sites	1	{index=189, kind=Called("push")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="emit_sky", first=16, past=258}
+bodies_typed	1
+bodies_typed	0	{first=16, past=258, typed=true}
+edge_guards	1
+edge_guards	0	{name="emit_sky", guards=[{position=0, test="$kava_a[0] instanceof Cam", what="type cam: Cam", line=9}, {position=1, test="(Array.isArray($kava_a[1]) && $kava_a[1].every(($kava_item_1) => $kava_item_1 instanceof Polygon))", what="type out: Polygon[]", line=9}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	9
+typed_names	0	{index=17, shape=Instance("V3"), text="V3"}
+typed_names	1	{index=42, shape=Instance("V3"), text="V3"}
+typed_names	2	{index=66, shape=number, text="number"}
+typed_names	3	{index=89, shape=number, text="number"}
+typed_names	4	{index=106, shape=number, text="number"}
+typed_names	5	{index=115, shape=number, text="number"}
+typed_names	6	{index=130, shape=number, text="number"}
+typed_names	7	{index=149, shape=number, text="number"}
+typed_names	8	{index=172, shape=Instance("Rgb"), text="Rgb"}
+signatures	1
+signatures	0	{site=0, parameters=[{name="cam", shape=Typed(Instance("Cam"), "Cam"), rest=false}, {name="out", shape=Typed(Items(Instance("Polygon")), "Polygon[]"), rest=false}], result=Void}
+typed_parameters	2
+typed_parameters	0	{index=3, shape=Instance("Cam")}
+typed_parameters	1	{index=7, shape=Items(Instance("Polygon"))}
+typed_fields	0
+tree_cuts	0
+expects	0

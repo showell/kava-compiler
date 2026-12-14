@@ -1,0 +1,62 @@
+kava-reader 1
+file	"expect-takes-near-miss.kava"
+strip_edits	2
+strip_edits	0	{start=145, end=149, text=""}
+strip_edits	1	{start=182, end=186, text=""}
+checked_edits	3
+checked_edits	0	{start=145, end=149, text=""}
+checked_edits	1	{start=149, end=154, text="let"}
+checked_edits	2	{start=182, end=186, text=""}
+body_wraps	0
+uses	17
+uses	0	{name="m", index=2, line=2, column=11, role=Bound, code=Ordinary}
+uses	1	{name="Map", index=5, line=2, column=19, role=Read, code=Ordinary}
+uses	2	{name="s", index=20, line=3, column=9, role=Bound, code=Ordinary}
+uses	3	{name="m", index=25, line=4, column=8, role=Read, code=Ordinary}
+uses	4	{name="get", index=27, line=4, column=10, role=Field, code=Ordinary}
+uses	5	{name="length", index=32, line=4, column=19, role=Field, code=Ordinary}
+uses	6	{name="s", index=37, line=5, column=8, role=Read, code=Ordinary}
+uses	7	{name="length", index=39, line=5, column=10, role=Field, code=Ordinary}
+uses	8	{name="s", index=43, line=6, column=1, role=Updated, code=Ordinary}
+uses	9	{name="row", index=48, line=7, column=7, role=Bound, code=Ordinary}
+uses	10	{name="m", index=50, line=7, column=13, role=Read, code=Ordinary}
+uses	11	{name="take", index=52, line=7, column=15, role=Field, code=Ordinary}
+uses	12	{name="console", index=57, line=8, column=1, role=Read, code=Ordinary}
+uses	13	{name="log", index=59, line=8, column=9, role=Field, code=Ordinary}
+uses	14	{name="row", index=61, line=8, column=13, role=Read, code=Ordinary}
+uses	15	{name="length", index=63, line=8, column=17, role=Field, code=Ordinary}
+uses	16	{name="s", index=65, line=8, column=25, role=Read, code=Ordinary}
+constants	1
+constants	0	48
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	0
+loop_bodies	0
+sites	4
+sites	0	{index=27, kind=Called("get")}
+sites	1	{index=43, kind=Grown("s")}
+sites	2	{index=52, kind=Called("take")}
+sites	3	{index=59, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	0
+bodies_typed	0
+edge_guards	0
+owned_declared	2
+owned_declared	0	{index=2, fixed=true}
+owned_declared	1	{index=20, fixed=false}
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	2
+expects	0	{keyword=24, past=36, span={start=199, end=230, first={line=4, column=1}, past={line=4, column=32}}}
+expects	1	{keyword=36, past=43, span={start=231, end=253, first={line=5, column=1}, past={line=5, column=23}}}

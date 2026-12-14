@@ -1,0 +1,79 @@
+kava-reader 1
+file	"quicksort.kava"
+strip_edits	0
+checked_edits	0
+body_wraps	0
+uses	32
+uses	0	{name="NUMBERS", index=1, line=2, column=7, role=Bound, code=Ordinary}
+uses	1	{name="quicksort", index=26, line=4, column=10, role=Bound, code=Ordinary}
+uses	2	{name="xs", index=28, line=4, column=20, role=Bound, code=Ordinary}
+uses	3	{name="xs", index=33, line=5, column=7, role=Read, code=Ordinary}
+uses	4	{name="length", index=35, line=5, column=10, role=Field, code=Ordinary}
+uses	5	{name="xs", index=40, line=5, column=30, role=Read, code=Ordinary}
+uses	6	{name="pivot", index=43, line=6, column=9, role=Bound, code=Ordinary}
+uses	7	{name="xs", index=45, line=6, column=17, role=Read, code=Ordinary}
+uses	8	{name="rest", index=51, line=7, column=9, role=Bound, code=Ordinary}
+uses	9	{name="xs", index=53, line=7, column=16, role=Read, code=Ordinary}
+uses	10	{name="slice", index=55, line=7, column=19, role=Field, code=Ordinary}
+uses	11	{name="xs", index=59, line=7, column=28, role=Read, code=Ordinary}
+uses	12	{name="length", index=61, line=7, column=31, role=Field, code=Ordinary}
+uses	13	{name="quicksort", index=65, line=8, column=10, role=Read, code=Ordinary}
+uses	14	{name="rest", index=67, line=8, column=20, role=Read, code=Ordinary}
+uses	15	{name="filter", index=69, line=8, column=25, role=Field, code=Ordinary}
+uses	16	{name="x", index=72, line=8, column=33, role=Bound, code=Ordinary}
+uses	17	{name="x", index=75, line=8, column=39, role=Read, code=Ordinary}
+uses	18	{name="pivot", index=77, line=8, column=43, role=Read, code=Ordinary}
+uses	19	{name="concat", index=81, line=9, column=6, role=Field, code=Ordinary}
+uses	20	{name="pivot", index=84, line=9, column=14, role=Read, code=Ordinary}
+uses	21	{name="concat", index=88, line=10, column=6, role=Field, code=Ordinary}
+uses	22	{name="quicksort", index=90, line=10, column=13, role=Read, code=Ordinary}
+uses	23	{name="rest", index=92, line=10, column=23, role=Read, code=Ordinary}
+uses	24	{name="filter", index=94, line=10, column=28, role=Field, code=Ordinary}
+uses	25	{name="x", index=97, line=10, column=36, role=Bound, code=Ordinary}
+uses	26	{name="x", index=100, line=10, column=42, role=Read, code=Ordinary}
+uses	27	{name="pivot", index=102, line=10, column=47, role=Read, code=Ordinary}
+uses	28	{name="console", index=108, line=12, column=1, role=Read, code=Ordinary}
+uses	29	{name="log", index=110, line=12, column=9, role=Field, code=Ordinary}
+uses	30	{name="quicksort", index=112, line=12, column=13, role=Read, code=Ordinary}
+uses	31	{name="NUMBERS", index=114, line=12, column=23, role=Read, code=Ordinary}
+constants	3
+constants	0	1
+constants	1	43
+constants	2	51
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	3
+bodies	0	{first=75, past=78}
+bodies	1	{first=100, past=103}
+bodies	2	{first=31, past=107}
+loop_bodies	0
+sites	6
+sites	0	{index=55, kind=Called("slice")}
+sites	1	{index=69, kind=Called("filter")}
+sites	2	{index=81, kind=Called("concat")}
+sites	3	{index=88, kind=Called("concat")}
+sites	4	{index=94, kind=Called("filter")}
+sites	5	{index=110, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="quicksort", first=31, past=107}
+bodies_typed	3
+bodies_typed	0	{first=75, past=78, typed=false}
+bodies_typed	1	{first=100, past=103, typed=false}
+bodies_typed	2	{first=31, past=107, typed=false}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

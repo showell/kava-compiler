@@ -1,0 +1,310 @@
+kava-reader 1
+file	"requires-ranges.kava"
+strip_edits	34
+strip_edits	0	{start=484, end=489, text=""}
+strip_edits	1	{start=490, end=495, text=""}
+strip_edits	2	{start=495, end=511, text=""}
+strip_edits	3	{start=558, end=563, text=""}
+strip_edits	4	{start=564, end=569, text=""}
+strip_edits	5	{start=722, end=727, text=""}
+strip_edits	6	{start=730, end=735, text=""}
+strip_edits	7	{start=736, end=741, text=""}
+strip_edits	8	{start=741, end=790, text=""}
+strip_edits	9	{start=832, end=837, text=""}
+strip_edits	10	{start=840, end=845, text=""}
+strip_edits	11	{start=846, end=851, text=""}
+strip_edits	12	{start=851, end=890, text=""}
+strip_edits	13	{start=1147, end=1152, text=""}
+strip_edits	14	{start=1153, end=1158, text=""}
+strip_edits	15	{start=1158, end=1184, text=""}
+strip_edits	16	{start=1221, end=1226, text=""}
+strip_edits	17	{start=1229, end=1234, text=""}
+strip_edits	18	{start=1235, end=1240, text=""}
+strip_edits	19	{start=1240, end=1255, text=""}
+strip_edits	20	{start=1296, end=1301, text=""}
+strip_edits	21	{start=1302, end=1307, text=""}
+strip_edits	22	{start=1307, end=1323, text=""}
+strip_edits	23	{start=1736, end=1741, text=""}
+strip_edits	24	{start=1742, end=1747, text=""}
+strip_edits	25	{start=1747, end=1767, text=""}
+strip_edits	26	{start=1777, end=1782, text=""}
+strip_edits	27	{start=1844, end=1849, text=""}
+strip_edits	28	{start=1850, end=1855, text=""}
+strip_edits	29	{start=1855, end=1871, text=""}
+strip_edits	30	{start=1909, end=1914, text=""}
+strip_edits	31	{start=1915, end=1920, text=""}
+strip_edits	32	{start=1934, end=1939, text=""}
+strip_edits	33	{start=1957, end=1962, text=""}
+checked_edits	56
+checked_edits	0	{start=484, end=489, text=""}
+checked_edits	1	{start=490, end=495, text=""}
+checked_edits	2	{start=495, end=511, text=""}
+checked_edits	3	{start=516, end=522, text="{ const result ="}
+checked_edits	4	{start=529, end=529, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (requires-ranges.kava, line 9)\"); return result; }"}
+checked_edits	5	{start=558, end=563, text=""}
+checked_edits	6	{start=564, end=569, text=""}
+checked_edits	7	{start=574, end=580, text="{ const result ="}
+checked_edits	8	{start=587, end=587, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (requires-ranges.kava, line 12)\"); return result; }"}
+checked_edits	9	{start=722, end=727, text=""}
+checked_edits	10	{start=730, end=735, text=""}
+checked_edits	11	{start=736, end=741, text=""}
+checked_edits	12	{start=741, end=790, text=""}
+checked_edits	13	{start=795, end=801, text="{ const result ="}
+checked_edits	14	{start=808, end=808, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (requires-ranges.kava, line 17)\"); return result; }"}
+checked_edits	15	{start=832, end=837, text=""}
+checked_edits	16	{start=840, end=845, text=""}
+checked_edits	17	{start=846, end=851, text=""}
+checked_edits	18	{start=851, end=890, text=""}
+checked_edits	19	{start=895, end=901, text="{ const result ="}
+checked_edits	20	{start=908, end=908, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (requires-ranges.kava, line 20)\"); return result; }"}
+checked_edits	21	{start=1147, end=1152, text=""}
+checked_edits	22	{start=1153, end=1158, text=""}
+checked_edits	23	{start=1158, end=1184, text=""}
+checked_edits	24	{start=1189, end=1195, text="{ const result ="}
+checked_edits	25	{start=1202, end=1202, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (requires-ranges.kava, line 26)\"); return result; }"}
+checked_edits	26	{start=1221, end=1226, text=""}
+checked_edits	27	{start=1229, end=1234, text=""}
+checked_edits	28	{start=1235, end=1240, text=""}
+checked_edits	29	{start=1240, end=1255, text=""}
+checked_edits	30	{start=1260, end=1266, text="{ const result ="}
+checked_edits	31	{start=1273, end=1273, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (requires-ranges.kava, line 29)\"); return result; }"}
+checked_edits	32	{start=1296, end=1301, text=""}
+checked_edits	33	{start=1302, end=1307, text=""}
+checked_edits	34	{start=1307, end=1323, text=""}
+checked_edits	35	{start=1342, end=1348, text="{ const result ="}
+checked_edits	36	{start=1355, end=1355, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (requires-ranges.kava, line 32)\"); return result; }"}
+checked_edits	37	{start=1736, end=1741, text=""}
+checked_edits	38	{start=1742, end=1747, text=""}
+checked_edits	39	{start=1747, end=1767, text=""}
+checked_edits	40	{start=1777, end=1782, text=""}
+checked_edits	41	{start=1787, end=1787, text=" if (!($kava_is_i64(b))) $kava_fail(\"kava: type b: i64 failed (requires-ranges.kava, line 42)\");"}
+checked_edits	42	{start=1817, end=1823, text="{ const result ="}
+checked_edits	43	{start=1826, end=1826, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (requires-ranges.kava, line 41)\"); return result; }"}
+checked_edits	44	{start=1844, end=1849, text=""}
+checked_edits	45	{start=1850, end=1855, text=""}
+checked_edits	46	{start=1855, end=1871, text=""}
+checked_edits	47	{start=1876, end=1882, text="{ const result ="}
+checked_edits	48	{start=1889, end=1889, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (requires-ranges.kava, line 46)\"); return result; }"}
+checked_edits	49	{start=1909, end=1914, text=""}
+checked_edits	50	{start=1915, end=1920, text=""}
+checked_edits	51	{start=1934, end=1939, text=""}
+checked_edits	52	{start=1944, end=1944, text=" if (!($kava_is_i64(total))) $kava_fail(\"kava: type total: i64 failed (requires-ranges.kava, line 50)\");"}
+checked_edits	53	{start=1957, end=1962, text=""}
+checked_edits	54	{start=2024, end=2030, text="{ const result ="}
+checked_edits	55	{start=2037, end=2037, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (requires-ranges.kava, line 49)\"); return result; }"}
+body_wraps	0
+uses	101
+uses	0	{name="quarter", index=1, line=9, column=10, role=Bound, code=Ordinary}
+uses	1	{name="x", index=3, line=9, column=18, role=Bound, code=Ordinary}
+uses	2	{name="x", index=12, line=9, column=45, role=Read, code=Clausal}
+uses	3	{name="x", index=15, line=10, column=10, role=Read, code=Ordinary}
+uses	4	{name="quarterUnproved", index=21, line=12, column=10, role=Bound, code=Ordinary}
+uses	5	{name="x", index=23, line=12, column=26, role=Bound, code=Ordinary}
+uses	6	{name="x", index=31, line=13, column=10, role=Read, code=Ordinary}
+uses	7	{name="narrow", index=37, line=17, column=10, role=Bound, code=Ordinary}
+uses	8	{name="x", index=39, line=17, column=17, role=Bound, code=Ordinary}
+uses	9	{name="y", index=43, line=17, column=25, role=Bound, code=Ordinary}
+uses	10	{name="x", index=52, line=17, column=52, role=Read, code=Clausal}
+uses	11	{name="x", index=54, line=17, column=57, role=Read, code=Clausal}
+uses	12	{name="y", index=60, line=17, column=73, role=Read, code=Clausal}
+uses	13	{name="y", index=62, line=17, column=78, role=Read, code=Clausal}
+uses	14	{name="x", index=67, line=18, column=10, role=Read, code=Ordinary}
+uses	15	{name="y", index=69, line=18, column=14, role=Read, code=Ordinary}
+uses	16	{name="narrowHalf", index=73, line=20, column=10, role=Bound, code=Ordinary}
+uses	17	{name="x", index=75, line=20, column=21, role=Bound, code=Ordinary}
+uses	18	{name="y", index=79, line=20, column=29, role=Bound, code=Ordinary}
+uses	19	{name="x", index=86, line=20, column=51, role=Read, code=Clausal}
+uses	20	{name="y", index=92, line=20, column=67, role=Read, code=Clausal}
+uses	21	{name="y", index=94, line=20, column=72, role=Read, code=Clausal}
+uses	22	{name="x", index=99, line=21, column=10, role=Read, code=Ordinary}
+uses	23	{name="y", index=101, line=21, column=14, role=Read, code=Ordinary}
+uses	24	{name="either", index=105, line=26, column=10, role=Bound, code=Ordinary}
+uses	25	{name="x", index=107, line=26, column=17, role=Bound, code=Ordinary}
+uses	26	{name="x", index=116, line=26, column=44, role=Read, code=Clausal}
+uses	27	{name="x", index=118, line=26, column=49, role=Read, code=Clausal}
+uses	28	{name="x", index=124, line=27, column=10, role=Read, code=Ordinary}
+uses	29	{name="below", index=130, line=29, column=10, role=Bound, code=Ordinary}
+uses	30	{name="x", index=132, line=29, column=16, role=Bound, code=Ordinary}
+uses	31	{name="y", index=136, line=29, column=24, role=Bound, code=Ordinary}
+uses	32	{name="x", index=143, line=29, column=46, role=Read, code=Clausal}
+uses	33	{name="y", index=145, line=29, column=50, role=Read, code=Clausal}
+uses	34	{name="x", index=148, line=30, column=10, role=Read, code=Ordinary}
+uses	35	{name="rewritten", index=154, line=32, column=10, role=Bound, code=Ordinary}
+uses	36	{name="x", index=156, line=32, column=20, role=Bound, code=Ordinary}
+uses	37	{name="x", index=165, line=32, column=47, role=Read, code=Clausal}
+uses	38	{name="x", index=167, line=33, column=3, role=Assigned, code=Ordinary}
+uses	39	{name="x", index=169, line=33, column=7, role=Read, code=Ordinary}
+uses	40	{name="x", index=174, line=34, column=10, role=Read, code=Ordinary}
+uses	41	{name="atLeastZero", index=180, line=41, column=10, role=Bound, code=Ordinary}
+uses	42	{name="a", index=182, line=41, column=22, role=Bound, code=Ordinary}
+uses	43	{name="result", index=189, line=41, column=43, role=Read, code=Clausal}
+uses	44	{name="b", index=194, line=42, column=7, role=Bound, code=Ordinary}
+uses	45	{name="a", index=198, line=42, column=16, role=Read, code=Ordinary}
+uses	46	{name="b", index=202, line=43, column=10, role=Read, code=Ordinary}
+uses	47	{name="b", index=206, line=43, column=17, role=Assigned, code=Ordinary}
+uses	48	{name="b", index=208, line=43, column=21, role=Read, code=Ordinary}
+uses	49	{name="b", index=213, line=44, column=10, role=Read, code=Ordinary}
+uses	50	{name="leaf", index=217, line=46, column=10, role=Bound, code=Ordinary}
+uses	51	{name="x", index=219, line=46, column=15, role=Bound, code=Ordinary}
+uses	52	{name="x", index=228, line=46, column=42, role=Read, code=Clausal}
+uses	53	{name="x", index=231, line=47, column=10, role=Read, code=Ordinary}
+uses	54	{name="leaves", index=237, line=49, column=10, role=Bound, code=Ordinary}
+uses	55	{name="n", index=239, line=49, column=17, role=Bound, code=Ordinary}
+uses	56	{name="total", index=247, line=50, column=7, role=Bound, code=Ordinary}
+uses	57	{name="i", index=256, line=51, column=12, role=Bound, code=Ordinary}
+uses	58	{name="i", index=262, line=51, column=24, role=Read, code=Ordinary}
+uses	59	{name="n", index=264, line=51, column=28, role=Read, code=Ordinary}
+uses	60	{name="i", index=266, line=51, column=31, role=Updated, code=Ordinary}
+uses	61	{name="total", index=269, line=51, column=36, role=Assigned, code=Ordinary}
+uses	62	{name="total", index=271, line=51, column=44, role=Read, code=Ordinary}
+uses	63	{name="leaf", index=273, line=51, column=52, role=Read, code=Ordinary}
+uses	64	{name="atLeastZero", index=275, line=51, column=57, role=Read, code=Ordinary}
+uses	65	{name="i", index=277, line=51, column=69, role=Read, code=Ordinary}
+uses	66	{name="total", index=284, line=52, column=10, role=Read, code=Ordinary}
+uses	67	{name="console", index=287, line=55, column=1, role=Read, code=Ordinary}
+uses	68	{name="log", index=289, line=55, column=9, role=Field, code=Ordinary}
+uses	69	{name="quarter", index=291, line=55, column=13, role=Read, code=Ordinary}
+uses	70	{name="quarter", index=296, line=55, column=25, role=Read, code=Ordinary}
+uses	71	{name="quarter", index=301, line=55, column=37, role=Read, code=Ordinary}
+uses	72	{name="console", index=307, line=56, column=1, role=Read, code=Ordinary}
+uses	73	{name="log", index=309, line=56, column=9, role=Field, code=Ordinary}
+uses	74	{name="quarterUnproved", index=311, line=56, column=13, role=Read, code=Ordinary}
+uses	75	{name="quarterUnproved", index=317, line=56, column=34, role=Read, code=Ordinary}
+uses	76	{name="console", index=323, line=57, column=1, role=Read, code=Ordinary}
+uses	77	{name="log", index=325, line=57, column=9, role=Field, code=Ordinary}
+uses	78	{name="narrow", index=327, line=57, column=13, role=Read, code=Ordinary}
+uses	79	{name="narrow", index=334, line=57, column=27, role=Read, code=Ordinary}
+uses	80	{name="narrow", index=341, line=57, column=43, role=Read, code=Ordinary}
+uses	81	{name="console", index=349, line=58, column=1, role=Read, code=Ordinary}
+uses	82	{name="log", index=351, line=58, column=9, role=Field, code=Ordinary}
+uses	83	{name="narrowHalf", index=353, line=58, column=13, role=Read, code=Ordinary}
+uses	84	{name="narrowHalf", index=361, line=58, column=32, role=Read, code=Ordinary}
+uses	85	{name="console", index=369, line=59, column=1, role=Read, code=Ordinary}
+uses	86	{name="log", index=371, line=59, column=9, role=Field, code=Ordinary}
+uses	87	{name="either", index=373, line=59, column=13, role=Read, code=Ordinary}
+uses	88	{name="either", index=379, line=59, column=25, role=Read, code=Ordinary}
+uses	89	{name="console", index=385, line=60, column=1, role=Read, code=Ordinary}
+uses	90	{name="log", index=387, line=60, column=9, role=Field, code=Ordinary}
+uses	91	{name="below", index=389, line=60, column=13, role=Read, code=Ordinary}
+uses	92	{name="below", index=397, line=60, column=27, role=Read, code=Ordinary}
+uses	93	{name="console", index=405, line=61, column=1, role=Read, code=Ordinary}
+uses	94	{name="log", index=407, line=61, column=9, role=Field, code=Ordinary}
+uses	95	{name="rewritten", index=409, line=61, column=13, role=Read, code=Ordinary}
+uses	96	{name="rewritten", index=414, line=61, column=27, role=Read, code=Ordinary}
+uses	97	{name="console", index=420, line=62, column=1, role=Read, code=Ordinary}
+uses	98	{name="log", index=422, line=62, column=9, role=Field, code=Ordinary}
+uses	99	{name="leaves", index=424, line=62, column=13, role=Read, code=Ordinary}
+uses	100	{name="leaf", index=429, line=62, column=24, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	2
+loops	0	{first=200, past=212}
+loops	1	{first=253, past=283}
+bodies	10
+bodies	0	{first=14, past=19}
+bodies	1	{first=30, past=35}
+bodies	2	{first=66, past=71}
+bodies	3	{first=98, past=103}
+bodies	4	{first=123, past=128}
+bodies	5	{first=147, past=152}
+bodies	6	{first=167, past=178}
+bodies	7	{first=193, past=215}
+bodies	8	{first=230, past=235}
+bodies	9	{first=246, past=286}
+loop_bodies	2
+loop_bodies	0	{line=43, first=206, past=212}
+loop_bodies	1	{line=51, first=269, past=283}
+sites	10
+sites	0	{index=208, kind=GrownBy("b")}
+sites	1	{index=271, kind=GrownBy("total")}
+sites	2	{index=289, kind=Called("log")}
+sites	3	{index=309, kind=Called("log")}
+sites	4	{index=325, kind=Called("log")}
+sites	5	{index=351, kind=Called("log")}
+sites	6	{index=371, kind=Called("log")}
+sites	7	{index=387, kind=Called("log")}
+sites	8	{index=407, kind=Called("log")}
+sites	9	{index=422, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	10
+functions	0	{name="quarter", first=14, past=19}
+functions	1	{name="quarterUnproved", first=30, past=35}
+functions	2	{name="narrow", first=66, past=71}
+functions	3	{name="narrowHalf", first=98, past=103}
+functions	4	{name="either", first=123, past=128}
+functions	5	{name="below", first=147, past=152}
+functions	6	{name="rewritten", first=167, past=178}
+functions	7	{name="atLeastZero", first=193, past=215}
+functions	8	{name="leaf", first=230, past=235}
+functions	9	{name="leaves", first=246, past=286}
+bodies_typed	10
+bodies_typed	0	{first=14, past=19, typed=true}
+bodies_typed	1	{first=30, past=35, typed=true}
+bodies_typed	2	{first=66, past=71, typed=true}
+bodies_typed	3	{first=98, past=103, typed=true}
+bodies_typed	4	{first=123, past=128, typed=true}
+bodies_typed	5	{first=147, past=152, typed=true}
+bodies_typed	6	{first=167, past=178, typed=true}
+bodies_typed	7	{first=193, past=215, typed=true}
+bodies_typed	8	{first=230, past=235, typed=true}
+bodies_typed	9	{first=246, past=286, typed=true}
+edge_guards	10
+edge_guards	0	{name="quarter", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type x: i64", line=9}]}
+edge_guards	1	{name="quarterUnproved", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type x: i64", line=12}]}
+edge_guards	2	{name="narrow", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type x: i64", line=17}, {position=1, test="$kava_is_i64($kava_a[1])", what="type y: i64", line=17}]}
+edge_guards	3	{name="narrowHalf", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type x: i64", line=20}, {position=1, test="$kava_is_i64($kava_a[1])", what="type y: i64", line=20}]}
+edge_guards	4	{name="either", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type x: i64", line=26}]}
+edge_guards	5	{name="below", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type x: i64", line=29}, {position=1, test="$kava_is_i64($kava_a[1])", what="type y: i64", line=29}]}
+edge_guards	6	{name="rewritten", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type x: i64", line=32}]}
+edge_guards	7	{name="atLeastZero", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type a: i64", line=41}]}
+edge_guards	8	{name="leaf", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type x: i64", line=46}]}
+edge_guards	9	{name="leaves", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=49}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	8
+contracted_functions	0	{site=0, name="quarter", parameters=[{name="x", shape=Typed(i64, "i64")}], clauses=[{word=Requires, text="0 <= x", at=9}]}
+contracted_functions	1	{site=36, name="narrow", parameters=[{name="x", shape=Typed(i64, "i64")}, {name="y", shape=Typed(i64, "i64")}], clauses=[{word=Requires, text="0 <= x && x < 1000 && 0 < y && y < 1000", at=49}]}
+contracted_functions	2	{site=72, name="narrowHalf", parameters=[{name="x", shape=Typed(i64, "i64")}, {name="y", shape=Typed(i64, "i64")}], clauses=[{word=Requires, text="x < 1000 && 0 < y && y < 1000", at=85}]}
+contracted_functions	3	{site=104, name="either", parameters=[{name="x", shape=Typed(i64, "i64")}], clauses=[{word=Requires, text="0 <= x || x < -5", at=113}]}
+contracted_functions	4	{site=129, name="below", parameters=[{name="x", shape=Typed(i64, "i64")}, {name="y", shape=Typed(i64, "i64")}], clauses=[{word=Requires, text="x < y", at=142}]}
+contracted_functions	5	{site=153, name="rewritten", parameters=[{name="x", shape=Typed(i64, "i64")}], clauses=[{word=Requires, text="0 <= x", at=162}]}
+contracted_functions	6	{site=179, name="atLeastZero", parameters=[{name="a", shape=Typed(i64, "i64")}], clauses=[{word=Ensures, text="result >= 0", at=188}]}
+contracted_functions	7	{site=216, name="leaf", parameters=[{name="x", shape=Typed(i64, "i64")}], clauses=[{word=Requires, text="0 <= x", at=225}]}
+typed_names	3
+typed_names	0	{index=194, shape=i64, text="i64"}
+typed_names	1	{index=247, shape=i64, text="i64"}
+typed_names	2	{index=256, shape=i64, text="i64"}
+signatures	10
+signatures	0	{site=0, parameters=[{name="x", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
+signatures	1	{site=20, parameters=[{name="x", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
+signatures	2	{site=36, parameters=[{name="x", shape=Typed(i64, "i64"), rest=false}, {name="y", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
+signatures	3	{site=72, parameters=[{name="x", shape=Typed(i64, "i64"), rest=false}, {name="y", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
+signatures	4	{site=104, parameters=[{name="x", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
+signatures	5	{site=129, parameters=[{name="x", shape=Typed(i64, "i64"), rest=false}, {name="y", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
+signatures	6	{site=153, parameters=[{name="x", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
+signatures	7	{site=179, parameters=[{name="a", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
+signatures	8	{site=216, parameters=[{name="x", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
+signatures	9	{site=236, parameters=[{name="n", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
+typed_parameters	13
+typed_parameters	0	{index=3, shape=i64}
+typed_parameters	1	{index=23, shape=i64}
+typed_parameters	2	{index=39, shape=i64}
+typed_parameters	3	{index=43, shape=i64}
+typed_parameters	4	{index=75, shape=i64}
+typed_parameters	5	{index=79, shape=i64}
+typed_parameters	6	{index=107, shape=i64}
+typed_parameters	7	{index=132, shape=i64}
+typed_parameters	8	{index=136, shape=i64}
+typed_parameters	9	{index=156, shape=i64}
+typed_parameters	10	{index=182, shape=i64}
+typed_parameters	11	{index=219, shape=i64}
+typed_parameters	12	{index=239, shape=i64}
+typed_fields	0
+tree_cuts	0
+expects	0

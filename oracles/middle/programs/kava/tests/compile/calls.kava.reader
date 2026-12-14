@@ -1,0 +1,92 @@
+kava-reader 1
+file	"calls.kava"
+strip_edits	7
+strip_edits	0	{start=683, end=688, text=""}
+strip_edits	1	{start=689, end=694, text=""}
+strip_edits	2	{start=745, end=750, text=""}
+strip_edits	3	{start=751, end=756, text=""}
+strip_edits	4	{start=821, end=826, text=""}
+strip_edits	5	{start=827, end=832, text=""}
+strip_edits	6	{start=846, end=851, text=""}
+checked_edits	14
+checked_edits	0	{start=683, end=688, text=""}
+checked_edits	1	{start=689, end=694, text=""}
+checked_edits	2	{start=699, end=705, text="{ const result ="}
+checked_edits	3	{start=712, end=712, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (calls.kava, line 14)\"); return result; }"}
+checked_edits	4	{start=745, end=750, text=""}
+checked_edits	5	{start=751, end=756, text=""}
+checked_edits	6	{start=761, end=767, text="{ const result ="}
+checked_edits	7	{start=792, end=792, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (calls.kava, line 19)\"); return result; }"}
+checked_edits	8	{start=821, end=826, text=""}
+checked_edits	9	{start=827, end=832, text=""}
+checked_edits	10	{start=846, end=851, text=""}
+checked_edits	11	{start=856, end=856, text=" if (!($kava_is_i32(total))) $kava_fail(\"kava: type total: i32 failed (calls.kava, line 25)\");"}
+checked_edits	12	{start=915, end=921, text="{ const result ="}
+checked_edits	13	{start=928, end=928, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (calls.kava, line 24)\"); return result; }"}
+body_wraps	0
+uses	20
+uses	0	{name="stage_0", index=1, line=14, column=10, role=Bound, code=Ordinary}
+uses	1	{name="x", index=3, line=14, column=18, role=Bound, code=Ordinary}
+uses	2	{name="x", index=11, line=15, column=10, role=Read, code=Ordinary}
+uses	3	{name="stage_K", index=17, line=19, column=10, role=Bound, code=Ordinary}
+uses	4	{name="x", index=19, line=19, column=18, role=Bound, code=Ordinary}
+uses	5	{name="stage_J", index=27, line=20, column=10, role=Read, code=Ordinary}
+uses	6	{name="x", index=29, line=20, column=18, role=Read, code=Ordinary}
+uses	7	{name="stage_0", index=32, line=20, column=23, role=Read, code=Ordinary}
+uses	8	{name="x", index=34, line=20, column=31, role=Read, code=Ordinary}
+uses	9	{name="driver", index=39, line=24, column=10, role=Bound, code=Ordinary}
+uses	10	{name="x", index=41, line=24, column=17, role=Bound, code=Ordinary}
+uses	11	{name="total", index=49, line=25, column=7, role=Bound, code=Ordinary}
+uses	12	{name="total", index=55, line=27, column=3, role=Assigned, code=Ordinary}
+uses	13	{name="total", index=57, line=27, column=11, role=Read, code=Ordinary}
+uses	14	{name="stage_K", index=61, line=27, column=26, role=Read, code=Ordinary}
+uses	15	{name="x", index=63, line=27, column=34, role=Read, code=Ordinary}
+uses	16	{name="total", index=67, line=29, column=10, role=Read, code=Ordinary}
+uses	17	{name="console", index=70, line=32, column=1, role=Read, code=Ordinary}
+uses	18	{name="log", index=72, line=32, column=9, role=Field, code=Ordinary}
+uses	19	{name="driver", index=74, line=32, column=13, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	3
+bodies	0	{first=10, past=15}
+bodies	1	{first=26, past=37}
+bodies	2	{first=48, past=69}
+loop_bodies	0
+sites	1
+sites	0	{index=72, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	3
+functions	0	{name="stage_0", first=10, past=15}
+functions	1	{name="stage_K", first=26, past=37}
+functions	2	{name="driver", first=48, past=69}
+bodies_typed	3
+bodies_typed	0	{first=10, past=15, typed=true}
+bodies_typed	1	{first=26, past=37, typed=true}
+bodies_typed	2	{first=48, past=69, typed=true}
+edge_guards	3
+edge_guards	0	{name="stage_0", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type x: i32", line=14}]}
+edge_guards	1	{name="stage_K", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type x: i32", line=19}]}
+edge_guards	2	{name="driver", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type x: i32", line=24}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	1
+typed_names	0	{index=49, shape=i32, text="i32"}
+signatures	3
+signatures	0	{site=0, parameters=[{name="x", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
+signatures	1	{site=16, parameters=[{name="x", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
+signatures	2	{site=38, parameters=[{name="x", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
+typed_parameters	3
+typed_parameters	0	{index=3, shape=i32}
+typed_parameters	1	{index=19, shape=i32}
+typed_parameters	2	{index=41, shape=i32}
+typed_fields	0
+tree_cuts	0
+expects	0

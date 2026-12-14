@@ -1,0 +1,55 @@
+kava-reader 1
+file	"type-map-take-wrong-type.kava"
+strip_edits	3
+strip_edits	0	{start=111, end=115, text=""}
+strip_edits	1	{start=122, end=145, text=""}
+strip_edits	2	{start=168, end=176, text=""}
+checked_edits	6
+checked_edits	0	{start=111, end=115, text=""}
+checked_edits	1	{start=115, end=120, text="let"}
+checked_edits	2	{start=122, end=145, text=""}
+checked_edits	3	{start=158, end=158, text=" if (!((m instanceof Map && Array.from(m).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && (Array.isArray($kava_value_1) && $kava_value_1.every(($kava_item_2) => typeof $kava_item_2 === \"number\")))))) $kava_fail(\"kava: type m: Map<string, number[]> failed (type-map-take-wrong-type.kava, line 2)\");"}
+checked_edits	4	{start=168, end=176, text=""}
+checked_edits	5	{start=191, end=191, text=" if (!(typeof row === \"string\")) $kava_fail(\"kava: type row: string failed (type-map-take-wrong-type.kava, line 3)\");"}
+body_wraps	0
+uses	9
+uses	0	{name="m", index=2, line=2, column=11, role=Bound, code=Ordinary}
+uses	1	{name="Map", index=14, line=2, column=42, role=Read, code=Ordinary}
+uses	2	{name="row", index=19, line=3, column=7, role=Bound, code=Ordinary}
+uses	3	{name="m", index=23, line=3, column=21, role=Read, code=Ordinary}
+uses	4	{name="take", index=25, line=3, column=23, role=Field, code=Ordinary}
+uses	5	{name="console", index=30, line=4, column=1, role=Read, code=Ordinary}
+uses	6	{name="log", index=32, line=4, column=9, role=Field, code=Ordinary}
+uses	7	{name="row", index=34, line=4, column=13, role=Read, code=Ordinary}
+uses	8	{name="length", index=36, line=4, column=17, role=Field, code=Ordinary}
+constants	1
+constants	0	19
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	0
+loop_bodies	0
+sites	2
+sites	0	{index=25, kind=Called("take")}
+sites	1	{index=32, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	0
+bodies_typed	0
+edge_guards	0
+owned_declared	1
+owned_declared	0	{index=2, fixed=true}
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	2
+typed_names	0	{index=2, shape=Keyed(string, Items(number)), text="Map<string, number[]>"}
+typed_names	1	{index=19, shape=string, text="string"}
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

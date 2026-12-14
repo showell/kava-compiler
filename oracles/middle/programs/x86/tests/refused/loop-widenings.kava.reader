@@ -1,0 +1,99 @@
+kava-reader 1
+file	"loop-widenings.kava"
+strip_edits	0
+checked_edits	0
+body_wraps	0
+uses	65
+uses	0	{name="a1", index=1, line=6, column=5, role=Bound, code=Ordinary}
+uses	1	{name="a2", index=5, line=6, column=13, role=Bound, code=Ordinary}
+uses	2	{name="a3", index=9, line=6, column=21, role=Bound, code=Ordinary}
+uses	3	{name="a4", index=13, line=6, column=29, role=Bound, code=Ordinary}
+uses	4	{name="a5", index=17, line=6, column=37, role=Bound, code=Ordinary}
+uses	5	{name="a6", index=21, line=6, column=45, role=Bound, code=Ordinary}
+uses	6	{name="a7", index=25, line=6, column=53, role=Bound, code=Ordinary}
+uses	7	{name="a8", index=29, line=6, column=61, role=Bound, code=Ordinary}
+uses	8	{name="a9", index=33, line=6, column=69, role=Bound, code=Ordinary}
+uses	9	{name="a10", index=37, line=6, column=77, role=Bound, code=Ordinary}
+uses	10	{name="a11", index=42, line=7, column=5, role=Bound, code=Ordinary}
+uses	11	{name="a12", index=46, line=7, column=14, role=Bound, code=Ordinary}
+uses	12	{name="a13", index=50, line=7, column=23, role=Bound, code=Ordinary}
+uses	13	{name="a14", index=54, line=7, column=32, role=Bound, code=Ordinary}
+uses	14	{name="a15", index=58, line=7, column=41, role=Bound, code=Ordinary}
+uses	15	{name="a16", index=62, line=7, column=50, role=Bound, code=Ordinary}
+uses	16	{name="a17", index=66, line=7, column=59, role=Bound, code=Ordinary}
+uses	17	{name="a18", index=70, line=7, column=68, role=Bound, code=Ordinary}
+uses	18	{name="a19", index=74, line=7, column=77, role=Bound, code=Ordinary}
+uses	19	{name="a20", index=78, line=7, column=86, role=Bound, code=Ordinary}
+uses	20	{name="i", index=85, line=8, column=10, role=Bound, code=Ordinary}
+uses	21	{name="i", index=89, line=8, column=17, role=Read, code=Ordinary}
+uses	22	{name="i", index=93, line=8, column=25, role=Updated, code=Ordinary}
+uses	23	{name="a1", index=97, line=9, column=3, role=Assigned, code=Ordinary}
+uses	24	{name="a2", index=99, line=9, column=8, role=Read, code=Ordinary}
+uses	25	{name="a2", index=101, line=9, column=12, role=Assigned, code=Ordinary}
+uses	26	{name="a3", index=103, line=9, column=17, role=Read, code=Ordinary}
+uses	27	{name="a3", index=105, line=9, column=21, role=Assigned, code=Ordinary}
+uses	28	{name="a4", index=107, line=9, column=26, role=Read, code=Ordinary}
+uses	29	{name="a4", index=109, line=9, column=30, role=Assigned, code=Ordinary}
+uses	30	{name="a5", index=111, line=9, column=35, role=Read, code=Ordinary}
+uses	31	{name="a5", index=113, line=9, column=39, role=Assigned, code=Ordinary}
+uses	32	{name="a6", index=115, line=9, column=44, role=Read, code=Ordinary}
+uses	33	{name="a6", index=117, line=9, column=48, role=Assigned, code=Ordinary}
+uses	34	{name="a7", index=119, line=9, column=53, role=Read, code=Ordinary}
+uses	35	{name="a7", index=121, line=9, column=57, role=Assigned, code=Ordinary}
+uses	36	{name="a8", index=123, line=9, column=62, role=Read, code=Ordinary}
+uses	37	{name="a8", index=125, line=9, column=66, role=Assigned, code=Ordinary}
+uses	38	{name="a9", index=127, line=9, column=71, role=Read, code=Ordinary}
+uses	39	{name="a9", index=129, line=9, column=75, role=Assigned, code=Ordinary}
+uses	40	{name="a10", index=131, line=9, column=80, role=Read, code=Ordinary}
+uses	41	{name="a10", index=133, line=9, column=85, role=Assigned, code=Ordinary}
+uses	42	{name="a11", index=135, line=9, column=91, role=Read, code=Ordinary}
+uses	43	{name="a11", index=137, line=10, column=3, role=Assigned, code=Ordinary}
+uses	44	{name="a12", index=139, line=10, column=9, role=Read, code=Ordinary}
+uses	45	{name="a12", index=141, line=10, column=14, role=Assigned, code=Ordinary}
+uses	46	{name="a13", index=143, line=10, column=20, role=Read, code=Ordinary}
+uses	47	{name="a13", index=145, line=10, column=25, role=Assigned, code=Ordinary}
+uses	48	{name="a14", index=147, line=10, column=31, role=Read, code=Ordinary}
+uses	49	{name="a14", index=149, line=10, column=36, role=Assigned, code=Ordinary}
+uses	50	{name="a15", index=151, line=10, column=42, role=Read, code=Ordinary}
+uses	51	{name="a15", index=153, line=10, column=47, role=Assigned, code=Ordinary}
+uses	52	{name="a16", index=155, line=10, column=53, role=Read, code=Ordinary}
+uses	53	{name="a16", index=157, line=10, column=58, role=Assigned, code=Ordinary}
+uses	54	{name="a17", index=159, line=10, column=64, role=Read, code=Ordinary}
+uses	55	{name="a17", index=161, line=10, column=69, role=Assigned, code=Ordinary}
+uses	56	{name="a18", index=163, line=10, column=75, role=Read, code=Ordinary}
+uses	57	{name="a18", index=165, line=10, column=80, role=Assigned, code=Ordinary}
+uses	58	{name="a19", index=167, line=10, column=86, role=Read, code=Ordinary}
+uses	59	{name="a19", index=169, line=10, column=91, role=Assigned, code=Ordinary}
+uses	60	{name="a20", index=171, line=10, column=97, role=Read, code=Ordinary}
+uses	61	{name="a20", index=173, line=11, column=3, role=Assigned, code=Ordinary}
+uses	62	{name="console", index=178, line=13, column=1, role=Read, code=Ordinary}
+uses	63	{name="log", index=180, line=13, column=9, role=Field, code=Ordinary}
+uses	64	{name="a1", index=182, line=13, column=13, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=82, past=178}
+bodies	0
+loop_bodies	1
+loop_bodies	0	{line=8, first=96, past=178}
+sites	1
+sites	0	{index=180, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	0
+bodies_typed	0
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

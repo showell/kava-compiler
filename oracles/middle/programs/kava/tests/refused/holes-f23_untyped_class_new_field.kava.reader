@@ -1,0 +1,60 @@
+kava-reader 1
+file	"holes-f23_untyped_class_new_field.kava"
+strip_edits	1
+strip_edits	0	{start=261, end=268, text=""}
+checked_edits	2
+checked_edits	0	{start=261, end=268, text=""}
+checked_edits	1	{start=274, end=274, text=" if (!((Array.isArray(XS) && XS.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type XS: i64[] failed (holes-f23_untyped_class_new_field.kava, line 7)\");"}
+body_wraps	0
+uses	17
+uses	0	{name="U", index=1, line=2, column=7, role=Bound, code=Ordinary}
+uses	1	{name="a", index=9, line=4, column=10, role=FieldWritten, code=Ordinary}
+uses	2	{name="XS", index=16, line=7, column=7, role=Bound, code=Ordinary}
+uses	3	{name="u", index=26, line=8, column=10, role=Bound, code=Ordinary}
+uses	4	{name="w", index=31, line=9, column=9, role=Bound, code=Ordinary}
+uses	5	{name="U", index=34, line=9, column=17, role=Read, code=Ordinary}
+uses	6	{name="w", index=38, line=10, column=3, role=Read, code=Ordinary}
+uses	7	{name="a", index=40, line=10, column=5, role=FieldWritten, code=Ordinary}
+uses	8	{name="XS", index=42, line=10, column=9, role=Read, code=Ordinary}
+uses	9	{name="w", index=44, line=11, column=3, role=Read, code=Ordinary}
+uses	10	{name="a", index=46, line=11, column=5, role=Field, code=Ordinary}
+uses	11	{name="length", index=48, line=11, column=7, role=FieldWritten, code=Ordinary}
+uses	12	{name="u", index=53, line=13, column=1, role=Read, code=Ordinary}
+uses	13	{name="console", index=57, line=14, column=1, role=Read, code=Ordinary}
+uses	14	{name="log", index=59, line=14, column=9, role=Field, code=Ordinary}
+uses	15	{name="XS", index=61, line=14, column=13, role=Read, code=Ordinary}
+uses	16	{name="length", index=63, line=14, column=16, role=Field, code=Ordinary}
+constants	2
+constants	0	16
+constants	1	31
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	2
+bodies	0	{first=7, past=13}
+bodies	1	{first=30, past=52}
+loop_bodies	0
+sites	1
+sites	0	{index=59, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="u", first=30, past=52}
+bodies_typed	2
+bodies_typed	0	{first=7, past=13, typed=false}
+bodies_typed	1	{first=30, past=52, typed=false}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	1
+typed_names	0	{index=16, shape=Items(i64), text="i64[]"}
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

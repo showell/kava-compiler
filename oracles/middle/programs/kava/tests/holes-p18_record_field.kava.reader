@@ -1,0 +1,61 @@
+kava-reader 1
+file	"holes-p18_record_field.kava"
+strip_edits	3
+strip_edits	0	{start=12, end=17, text=""}
+strip_edits	1	{start=29, end=44, text=""}
+strip_edits	2	{start=83, end=88, text=""}
+checked_edits	7
+checked_edits	0	{start=12, end=17, text=""}
+checked_edits	1	{start=29, end=44, text=""}
+checked_edits	2	{start=58, end=58, text=" if (!(($kava_is_record(r, [\"xs\"]) && (Array.isArray(r.xs) && r.xs.every(($kava_item_1) => $kava_is_i64($kava_item_1)))))) $kava_fail(\"kava: type r: { xs: i64[] } failed (holes-p18_record_field.kava, line 2)\");"}
+checked_edits	3	{start=83, end=88, text=""}
+checked_edits	4	{start=99, end=99, text=" if (!($kava_is_i64(v))) $kava_fail(\"kava: type v: i64 failed (holes-p18_record_field.kava, line 4)\");"}
+checked_edits	5	{start=102, end=108, text="{ const result ="}
+checked_edits	6	{start=111, end=111, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (holes-p18_record_field.kava, line 1)\"); return result; }"}
+body_wraps	0
+uses	11
+uses	0	{name="g", index=1, line=1, column=10, role=Bound, code=Ordinary}
+uses	1	{name="r", index=8, line=2, column=9, role=Bound, code=Ordinary}
+uses	2	{name="r", index=25, line=3, column=3, role=Read, code=Ordinary}
+uses	3	{name="xs", index=27, line=3, column=5, role=Field, code=Ordinary}
+uses	4	{name="v", index=35, line=4, column=9, role=Bound, code=Ordinary}
+uses	5	{name="r", index=39, line=4, column=18, role=Read, code=Ordinary}
+uses	6	{name="xs", index=41, line=4, column=20, role=Field, code=Ordinary}
+uses	7	{name="v", index=47, line=5, column=10, role=Read, code=Ordinary}
+uses	8	{name="console", index=50, line=7, column=1, role=Read, code=Ordinary}
+uses	9	{name="log", index=52, line=7, column=9, role=Field, code=Ordinary}
+uses	10	{name="g", index=54, line=7, column=13, role=Read, code=Ordinary}
+constants	2
+constants	0	8
+constants	1	35
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=7, past=49}
+loop_bodies	0
+sites	1
+sites	0	{index=52, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="g", first=7, past=49}
+bodies_typed	1
+bodies_typed	0	{first=7, past=49, typed=true}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	2
+typed_names	0	{index=8, shape=Record([("xs", Items(i64))]), text="{ xs: i64[] }"}
+typed_names	1	{index=35, shape=i64, text="i64"}
+signatures	1
+signatures	0	{site=0, parameters=[], result=Typed(i64, "i64")}
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

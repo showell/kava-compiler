@@ -1,0 +1,62 @@
+kava-reader 1
+file	"char-code-past-2-63.kava"
+strip_edits	0
+checked_edits	0
+body_wraps	0
+uses	22
+uses	0	{name="odd", index=1, line=4, column=7, role=Bound, code=Ordinary}
+uses	1	{name="String", index=3, line=4, column=13, role=Read, code=Ordinary}
+uses	2	{name="fromCharCode", index=5, line=4, column=20, role=Field, code=Ordinary}
+uses	3	{name="Infinity", index=7, line=4, column=33, role=Read, code=Ordinary}
+uses	4	{name="NaN", index=9, line=4, column=43, role=Read, code=Ordinary}
+uses	5	{name="Infinity", index=12, line=4, column=49, role=Read, code=Ordinary}
+uses	6	{name="i", index=26, line=5, column=10, role=Bound, code=Ordinary}
+uses	7	{name="i", index=30, line=5, column=17, role=Read, code=Ordinary}
+uses	8	{name="odd", index=32, line=5, column=21, role=Read, code=Ordinary}
+uses	9	{name="length", index=34, line=5, column=25, role=Field, code=Ordinary}
+uses	10	{name="i", index=36, line=5, column=33, role=Updated, code=Ordinary}
+uses	11	{name="console", index=39, line=5, column=38, role=Read, code=Ordinary}
+uses	12	{name="log", index=41, line=5, column=46, role=Field, code=Ordinary}
+uses	13	{name="i", index=43, line=5, column=50, role=Read, code=Ordinary}
+uses	14	{name="odd", index=45, line=5, column=53, role=Read, code=Ordinary}
+uses	15	{name="charCodeAt", index=47, line=5, column=57, role=Field, code=Ordinary}
+uses	16	{name="i", index=49, line=5, column=68, role=Read, code=Ordinary}
+uses	17	{name="console", index=53, line=6, column=1, role=Read, code=Ordinary}
+uses	18	{name="log", index=55, line=6, column=9, role=Field, code=Ordinary}
+uses	19	{name="String", index=57, line=6, column=13, role=Read, code=Ordinary}
+uses	20	{name="fromCharCode", index=59, line=6, column=20, role=Field, code=Ordinary}
+uses	21	{name="charCodeAt", index=64, line=6, column=54, role=Field, code=Ordinary}
+constants	1
+constants	0	1
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=23, past=53}
+bodies	0
+loop_bodies	1
+loop_bodies	0	{line=5, first=39, past=53}
+sites	6
+sites	0	{index=5, kind=Called("fromCharCode")}
+sites	1	{index=41, kind=Called("log")}
+sites	2	{index=47, kind=Called("charCodeAt")}
+sites	3	{index=55, kind=Called("log")}
+sites	4	{index=59, kind=Called("fromCharCode")}
+sites	5	{index=64, kind=Called("charCodeAt")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	0
+bodies_typed	0
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

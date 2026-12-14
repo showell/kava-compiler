@@ -1,0 +1,81 @@
+kava-reader 1
+file	"number-text.kava"
+strip_edits	0
+checked_edits	0
+body_wraps	0
+uses	38
+uses	0	{name="tiny", index=1, line=6, column=7, role=Bound, code=Ordinary}
+uses	1	{name="console", index=5, line=7, column=1, role=Read, code=Ordinary}
+uses	2	{name="log", index=7, line=7, column=9, role=Field, code=Ordinary}
+uses	3	{name="tiny", index=9, line=7, column=13, role=Read, code=Ordinary}
+uses	4	{name="tiny", index=13, line=7, column=23, role=Read, code=Ordinary}
+uses	5	{name="tiny", index=17, line=7, column=33, role=Read, code=Ordinary}
+uses	6	{name="console", index=26, line=8, column=1, role=Read, code=Ordinary}
+uses	7	{name="log", index=28, line=8, column=9, role=Field, code=Ordinary}
+uses	8	{name="console", index=37, line=9, column=1, role=Read, code=Ordinary}
+uses	9	{name="log", index=39, line=9, column=9, role=Field, code=Ordinary}
+uses	10	{name="big", index=65, line=10, column=7, role=Bound, code=Ordinary}
+uses	11	{name="console", index=69, line=11, column=1, role=Read, code=Ordinary}
+uses	12	{name="log", index=71, line=11, column=9, role=Field, code=Ordinary}
+uses	13	{name="big", index=73, line=11, column=13, role=Read, code=Ordinary}
+uses	14	{name="big", index=75, line=11, column=18, role=Read, code=Ordinary}
+uses	15	{name="big", index=79, line=11, column=31, role=Read, code=Ordinary}
+uses	16	{name="console", index=90, line=12, column=1, role=Read, code=Ordinary}
+uses	17	{name="log", index=92, line=12, column=9, role=Field, code=Ordinary}
+uses	18	{name="two53", index=116, line=13, column=7, role=Bound, code=Ordinary}
+uses	19	{name="console", index=120, line=14, column=1, role=Read, code=Ordinary}
+uses	20	{name="log", index=122, line=14, column=9, role=Field, code=Ordinary}
+uses	21	{name="two53", index=124, line=14, column=13, role=Read, code=Ordinary}
+uses	22	{name="two53", index=126, line=14, column=20, role=Read, code=Ordinary}
+uses	23	{name="two53", index=130, line=14, column=31, role=Read, code=Ordinary}
+uses	24	{name="two53", index=134, line=14, column=42, role=Read, code=Ordinary}
+uses	25	{name="two53", index=139, line=14, column=54, role=Read, code=Ordinary}
+uses	26	{name="two53", index=142, line=14, column=62, role=Read, code=Ordinary}
+uses	27	{name="two53", index=147, line=14, column=74, role=Read, code=Ordinary}
+uses	28	{name="console", index=152, line=15, column=1, role=Read, code=Ordinary}
+uses	29	{name="log", index=154, line=15, column=9, role=Field, code=Ordinary}
+uses	30	{name="console", index=167, line=16, column=1, role=Read, code=Ordinary}
+uses	31	{name="log", index=169, line=16, column=9, role=Field, code=Ordinary}
+uses	32	{name="NaN", index=176, line=16, column=20, role=Read, code=Ordinary}
+uses	33	{name="Infinity", index=178, line=16, column=25, role=Read, code=Ordinary}
+uses	34	{name="Infinity", index=181, line=16, column=36, role=Read, code=Ordinary}
+uses	35	{name="console", index=190, line=17, column=1, role=Read, code=Ordinary}
+uses	36	{name="log", index=192, line=17, column=9, role=Field, code=Ordinary}
+uses	37	{name="Infinity", index=222, line=17, column=86, role=Read, code=Ordinary}
+constants	3
+constants	0	1
+constants	1	65
+constants	2	116
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	0
+loop_bodies	0
+sites	9
+sites	0	{index=7, kind=Called("log")}
+sites	1	{index=28, kind=Called("log")}
+sites	2	{index=39, kind=Called("log")}
+sites	3	{index=71, kind=Called("log")}
+sites	4	{index=92, kind=Called("log")}
+sites	5	{index=122, kind=Called("log")}
+sites	6	{index=154, kind=Called("log")}
+sites	7	{index=169, kind=Called("log")}
+sites	8	{index=192, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	0
+bodies_typed	0
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

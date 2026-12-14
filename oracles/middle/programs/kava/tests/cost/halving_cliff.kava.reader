@@ -1,0 +1,114 @@
+kava-reader 1
+file	"halving_cliff.kava"
+strip_edits	8
+strip_edits	0	{start=208, end=218, text=""}
+strip_edits	1	{start=221, end=229, text=""}
+strip_edits	2	{start=230, end=235, text=""}
+strip_edits	3	{start=235, end=263, text=""}
+strip_edits	4	{start=274, end=279, text=""}
+strip_edits	5	{start=293, end=298, text=""}
+strip_edits	6	{start=352, end=357, text=""}
+strip_edits	7	{start=458, end=567, text=""}
+checked_edits	14
+checked_edits	0	{start=208, end=218, text=""}
+checked_edits	1	{start=221, end=229, text=""}
+checked_edits	2	{start=230, end=235, text=""}
+checked_edits	3	{start=236, end=236, text="/* "}
+checked_edits	4	{start=263, end=263, text=" */"}
+checked_edits	5	{start=274, end=279, text=""}
+checked_edits	6	{start=284, end=284, text=" if (!($kava_is_i32(lo))) $kava_fail(\"kava: type lo: i32 failed (halving_cliff.kava, line 5)\");"}
+checked_edits	7	{start=293, end=298, text=""}
+checked_edits	8	{start=318, end=318, text=" if (!($kava_is_i32(hi))) $kava_fail(\"kava: type hi: i32 failed (halving_cliff.kava, line 6)\");"}
+checked_edits	9	{start=352, end=357, text=""}
+checked_edits	10	{start=381, end=381, text=" if (!($kava_is_i32(mid))) $kava_fail(\"kava: type mid: i32 failed (halving_cliff.kava, line 8)\");"}
+checked_edits	11	{start=444, end=450, text="{ const result ="}
+checked_edits	12	{start=454, end=454, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (halving_cliff.kava, line 4)\"); return result; }"}
+checked_edits	13	{start=458, end=477, text="function $kava_size_first_at_least"}
+body_wraps	0
+uses	38
+uses	0	{name="first_at_least", index=1, line=4, column=10, role=Bound, code=Ordinary}
+uses	1	{name="xs", index=3, line=4, column=25, role=Bound, code=Ordinary}
+uses	2	{name="x", index=9, line=4, column=39, role=Bound, code=Ordinary}
+uses	3	{name="xs", index=18, line=4, column=72, role=Read, code=Clausal}
+uses	4	{name="length", index=20, line=4, column=75, role=Field, code=Clausal}
+uses	5	{name="lo", index=24, line=5, column=7, role=Bound, code=Ordinary}
+uses	6	{name="hi", index=31, line=6, column=7, role=Bound, code=Ordinary}
+uses	7	{name="toI32", index=35, line=6, column=17, role=Read, code=Ordinary}
+uses	8	{name="xs", index=37, line=6, column=23, role=Read, code=Ordinary}
+uses	9	{name="length", index=39, line=6, column=26, role=Field, code=Ordinary}
+uses	10	{name="lo", index=44, line=7, column=10, role=Read, code=Ordinary}
+uses	11	{name="hi", index=46, line=7, column=15, role=Read, code=Ordinary}
+uses	12	{name="mid", index=50, line=8, column=11, role=Bound, code=Ordinary}
+uses	13	{name="divTrunc", index=54, line=8, column=22, role=Read, code=Ordinary}
+uses	14	{name="lo", index=56, line=8, column=31, role=Read, code=Ordinary}
+uses	15	{name="hi", index=58, line=8, column=36, role=Read, code=Ordinary}
+uses	16	{name="xs", index=65, line=9, column=9, role=Read, code=Ordinary}
+uses	17	{name="lo", index=67, line=9, column=12, role=Read, code=Ordinary}
+uses	18	{name="x", index=70, line=9, column=18, role=Read, code=Ordinary}
+uses	19	{name="lo", index=72, line=9, column=21, role=Assigned, code=Ordinary}
+uses	20	{name="lo", index=74, line=9, column=26, role=Read, code=Ordinary}
+uses	21	{name="hi", index=79, line=10, column=10, role=Assigned, code=Ordinary}
+uses	22	{name="mid", index=81, line=10, column=15, role=Read, code=Ordinary}
+uses	23	{name="lo", index=87, line=12, column=10, role=Read, code=Ordinary}
+uses	24	{name="n", index=93, line=15, column=21, role=Bound, code=Ordinary}
+uses	25	{name="xs", index=97, line=16, column=9, role=Bound, code=Ordinary}
+uses	26	{name="i", index=105, line=17, column=12, role=Bound, code=Ordinary}
+uses	27	{name="i", index=109, line=17, column=19, role=Read, code=Ordinary}
+uses	28	{name="n", index=111, line=17, column=23, role=Read, code=Ordinary}
+uses	29	{name="i", index=113, line=17, column=26, role=Updated, code=Ordinary}
+uses	30	{name="xs", index=116, line=17, column=31, role=Read, code=Ordinary}
+uses	31	{name="push", index=118, line=17, column=34, role=Field, code=Ordinary}
+uses	32	{name="i", index=120, line=17, column=39, role=Read, code=Ordinary}
+uses	33	{name="xs", index=125, line=18, column=11, role=Read, code=Ordinary}
+uses	34	{name="n", index=127, line=18, column=15, role=Read, code=Ordinary}
+uses	35	{name="console", index=133, line=21, column=1, role=Read, code=Ordinary}
+uses	36	{name="log", index=135, line=21, column=9, role=Field, code=Ordinary}
+uses	37	{name="first_at_least", index=137, line=21, column=13, role=Read, code=Ordinary}
+constants	2
+constants	0	50
+constants	1	97
+ghost_names	0
+ghost_fields	0
+loops	2
+loops	0	{first=42, past=86}
+loops	1	{first=102, past=123}
+bodies	2
+bodies	0	{first=23, past=89}
+bodies	1	{first=96, past=132}
+loop_bodies	2
+loop_bodies	0	{line=7, first=48, past=86}
+loop_bodies	1	{line=17, first=116, past=123}
+sites	3
+sites	0	{index=74, kind=GrownBy("lo")}
+sites	1	{index=118, kind=Called("push")}
+sites	2	{index=135, kind=Called("log")}
+cost_claims	1
+cost_claims	0	{name="first_at_least", claim={over=Over({class=Logarithmic, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=15, line=4, column=55}, body=Framed({open=265, close=455}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(number), "number[]"), hold=Shared, rest=false, line=4, index=3}, {name=Named("x"), shape=Typed(number, "number"), hold=Shared, rest=false, line=4, index=9}], result_said=true, bound_to=""}
+loop_claims	0
+sizes	1
+sizes	0	"first_at_least"
+functions	1
+functions	0	{name="first_at_least", first=23, past=89}
+bodies_typed	2
+bodies_typed	0	{first=23, past=89, typed=true}
+bodies_typed	1	{first=96, past=132, typed=false}
+edge_guards	1
+edge_guards	0	{name="first_at_least", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"number\"))", what="type xs: number[]", line=4}, {position=1, test="typeof $kava_a[1] === \"number\"", what="type x: number", line=4}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	3
+typed_names	0	{index=24, shape=i32, text="i32"}
+typed_names	1	{index=31, shape=i32, text="i32"}
+typed_names	2	{index=50, shape=i32, text="i32"}
+signatures	1
+signatures	0	{site=0, parameters=[{name="xs", shape=Typed(Items(number), "number[]"), rest=false}, {name="x", shape=Typed(number, "number"), rest=false}], result=Typed(i32, "i32")}
+typed_parameters	2
+typed_parameters	0	{index=3, shape=Items(number)}
+typed_parameters	1	{index=9, shape=number}
+typed_fields	0
+tree_cuts	0
+expects	0

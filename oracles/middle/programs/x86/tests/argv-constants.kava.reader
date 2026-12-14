@@ -1,0 +1,70 @@
+kava-reader 1
+file	"argv-constants.kava"
+strip_edits	0
+checked_edits	0
+body_wraps	0
+uses	29
+uses	0	{name="ROUNDS", index=1, line=6, column=7, role=Bound, code=Ordinary}
+uses	1	{name="rounds", index=6, line=7, column=7, role=Bound, code=Ordinary}
+uses	2	{name="process", index=8, line=7, column=16, role=Read, code=Ordinary}
+uses	3	{name="argv", index=10, line=7, column=24, role=Field, code=Ordinary}
+uses	4	{name="length", index=12, line=7, column=29, role=Field, code=Ordinary}
+uses	5	{name="Number", index=16, line=7, column=42, role=Read, code=Ordinary}
+uses	6	{name="process", index=18, line=7, column=49, role=Read, code=Ordinary}
+uses	7	{name="argv", index=20, line=7, column=57, role=Field, code=Ordinary}
+uses	8	{name="ROUNDS", index=28, line=7, column=72, role=Read, code=Ordinary}
+uses	9	{name="half", index=31, line=8, column=7, role=Bound, code=Ordinary}
+uses	10	{name="Math", index=33, line=8, column=14, role=Read, code=Ordinary}
+uses	11	{name="floor", index=35, line=8, column=19, role=Field, code=Ordinary}
+uses	12	{name="rounds", index=37, line=8, column=25, role=Read, code=Ordinary}
+uses	13	{name="Math", index=42, line=8, column=39, role=Read, code=Ordinary}
+uses	14	{name="max", index=44, line=8, column=44, role=Field, code=Ordinary}
+uses	15	{name="Number", index=46, line=8, column=48, role=Read, code=Ordinary}
+uses	16	{name="BASE", index=56, line=9, column=7, role=Bound, code=Ordinary}
+uses	17	{name="plusBase", index=61, line=10, column=10, role=Bound, code=Ordinary}
+uses	18	{name="x", index=63, line=10, column=19, role=Bound, code=Ordinary}
+uses	19	{name="x", index=67, line=11, column=10, role=Read, code=Ordinary}
+uses	20	{name="BASE", index=69, line=11, column=14, role=Read, code=Ordinary}
+uses	21	{name="console", index=72, line=13, column=1, role=Read, code=Ordinary}
+uses	22	{name="log", index=74, line=13, column=9, role=Field, code=Ordinary}
+uses	23	{name="rounds", index=76, line=13, column=13, role=Read, code=Ordinary}
+uses	24	{name="half", index=78, line=13, column=21, role=Read, code=Ordinary}
+uses	25	{name="plusBase", index=80, line=13, column=27, role=Read, code=Ordinary}
+uses	26	{name="rounds", index=82, line=13, column=36, role=Read, code=Ordinary}
+uses	27	{name="plusBase", index=85, line=13, column=45, role=Read, code=Ordinary}
+uses	28	{name="half", index=87, line=13, column=54, role=Read, code=Ordinary}
+constants	4
+constants	0	1
+constants	1	6
+constants	2	31
+constants	3	56
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=66, past=71}
+loop_bodies	0
+sites	3
+sites	0	{index=35, kind=Called("floor")}
+sites	1	{index=44, kind=Called("max")}
+sites	2	{index=74, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="plusBase", first=66, past=71}
+bodies_typed	1
+bodies_typed	0	{first=66, past=71, typed=false}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

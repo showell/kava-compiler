@@ -1,0 +1,274 @@
+kava-reader 1
+file	"integer-constant-divisions.kava"
+strip_edits	25
+strip_edits	0	{start=434, end=439, text=""}
+strip_edits	1	{start=440, end=448, text=""}
+strip_edits	2	{start=509, end=514, text=""}
+strip_edits	3	{start=515, end=523, text=""}
+strip_edits	4	{start=581, end=586, text=""}
+strip_edits	5	{start=587, end=595, text=""}
+strip_edits	6	{start=651, end=656, text=""}
+strip_edits	7	{start=657, end=665, text=""}
+strip_edits	8	{start=721, end=726, text=""}
+strip_edits	9	{start=727, end=735, text=""}
+strip_edits	10	{start=796, end=801, text=""}
+strip_edits	11	{start=802, end=810, text=""}
+strip_edits	12	{start=869, end=874, text=""}
+strip_edits	13	{start=875, end=883, text=""}
+strip_edits	14	{start=943, end=948, text=""}
+strip_edits	15	{start=949, end=957, text=""}
+strip_edits	16	{start=1020, end=1025, text=""}
+strip_edits	17	{start=1026, end=1034, text=""}
+strip_edits	18	{start=1104, end=1109, text=""}
+strip_edits	19	{start=1110, end=1118, text=""}
+strip_edits	20	{start=1186, end=1191, text=""}
+strip_edits	21	{start=1192, end=1200, text=""}
+strip_edits	22	{start=1277, end=1282, text=""}
+strip_edits	23	{start=1283, end=1291, text=""}
+strip_edits	24	{start=1379, end=1386, text=""}
+checked_edits	50
+checked_edits	0	{start=434, end=439, text=""}
+checked_edits	1	{start=440, end=448, text=""}
+checked_edits	2	{start=451, end=457, text="{ const result ="}
+checked_edits	3	{start=487, end=487, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (integer-constant-divisions.kava, line 7)\"); return result; }"}
+checked_edits	4	{start=509, end=514, text=""}
+checked_edits	5	{start=515, end=523, text=""}
+checked_edits	6	{start=526, end=532, text="{ const result ="}
+checked_edits	7	{start=564, end=564, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (integer-constant-divisions.kava, line 8)\"); return result; }"}
+checked_edits	8	{start=581, end=586, text=""}
+checked_edits	9	{start=587, end=595, text=""}
+checked_edits	10	{start=598, end=604, text="{ const result ="}
+checked_edits	11	{start=634, end=634, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (integer-constant-divisions.kava, line 9)\"); return result; }"}
+checked_edits	12	{start=651, end=656, text=""}
+checked_edits	13	{start=657, end=665, text=""}
+checked_edits	14	{start=668, end=674, text="{ const result ="}
+checked_edits	15	{start=704, end=704, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (integer-constant-divisions.kava, line 10)\"); return result; }"}
+checked_edits	16	{start=721, end=726, text=""}
+checked_edits	17	{start=727, end=735, text=""}
+checked_edits	18	{start=738, end=744, text="{ const result ="}
+checked_edits	19	{start=774, end=774, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (integer-constant-divisions.kava, line 11)\"); return result; }"}
+checked_edits	20	{start=796, end=801, text=""}
+checked_edits	21	{start=802, end=810, text=""}
+checked_edits	22	{start=813, end=819, text="{ const result ="}
+checked_edits	23	{start=851, end=851, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (integer-constant-divisions.kava, line 12)\"); return result; }"}
+checked_edits	24	{start=869, end=874, text=""}
+checked_edits	25	{start=875, end=883, text=""}
+checked_edits	26	{start=886, end=892, text="{ const result ="}
+checked_edits	27	{start=924, end=924, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (integer-constant-divisions.kava, line 13)\"); return result; }"}
+checked_edits	28	{start=943, end=948, text=""}
+checked_edits	29	{start=949, end=957, text=""}
+checked_edits	30	{start=960, end=966, text="{ const result ="}
+checked_edits	31	{start=1000, end=1000, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (integer-constant-divisions.kava, line 14)\"); return result; }"}
+checked_edits	32	{start=1020, end=1025, text=""}
+checked_edits	33	{start=1026, end=1034, text=""}
+checked_edits	34	{start=1037, end=1043, text="{ const result ="}
+checked_edits	35	{start=1079, end=1079, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (integer-constant-divisions.kava, line 15)\"); return result; }"}
+checked_edits	36	{start=1104, end=1109, text=""}
+checked_edits	37	{start=1110, end=1118, text=""}
+checked_edits	38	{start=1121, end=1127, text="{ const result ="}
+checked_edits	39	{start=1165, end=1165, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (integer-constant-divisions.kava, line 16)\"); return result; }"}
+checked_edits	40	{start=1186, end=1191, text=""}
+checked_edits	41	{start=1192, end=1200, text=""}
+checked_edits	42	{start=1203, end=1209, text="{ const result ="}
+checked_edits	43	{start=1257, end=1257, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (integer-constant-divisions.kava, line 17)\"); return result; }"}
+checked_edits	44	{start=1277, end=1282, text=""}
+checked_edits	45	{start=1283, end=1291, text=""}
+checked_edits	46	{start=1294, end=1300, text="{ const result ="}
+checked_edits	47	{start=1360, end=1360, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (integer-constant-divisions.kava, line 18)\"); return result; }"}
+checked_edits	48	{start=1379, end=1386, text=""}
+checked_edits	49	{start=1647, end=1647, text=" if (!((Array.isArray(dividends) && dividends.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type dividends: i64[] failed (integer-constant-divisions.kava, line 20)\");"}
+body_wraps	0
+uses	90
+uses	0	{name="by1", index=1, line=7, column=10, role=Bound, code=Ordinary}
+uses	1	{name="n", index=3, line=7, column=14, role=Bound, code=Ordinary}
+uses	2	{name="divTrunc", index=11, line=7, column=39, role=Read, code=Ordinary}
+uses	3	{name="n", index=13, line=7, column=48, role=Read, code=Ordinary}
+uses	4	{name="n", index=20, line=7, column=62, role=Read, code=Ordinary}
+uses	5	{name="byMinus1", index=26, line=8, column=10, role=Bound, code=Ordinary}
+uses	6	{name="n", index=28, line=8, column=19, role=Bound, code=Ordinary}
+uses	7	{name="divTrunc", index=36, line=8, column=44, role=Read, code=Ordinary}
+uses	8	{name="n", index=38, line=8, column=53, role=Read, code=Ordinary}
+uses	9	{name="n", index=46, line=8, column=68, role=Read, code=Ordinary}
+uses	10	{name="by2", index=53, line=9, column=10, role=Bound, code=Ordinary}
+uses	11	{name="n", index=55, line=9, column=14, role=Bound, code=Ordinary}
+uses	12	{name="divTrunc", index=63, line=9, column=39, role=Read, code=Ordinary}
+uses	13	{name="n", index=65, line=9, column=48, role=Read, code=Ordinary}
+uses	14	{name="n", index=72, line=9, column=62, role=Read, code=Ordinary}
+uses	15	{name="by3", index=78, line=10, column=10, role=Bound, code=Ordinary}
+uses	16	{name="n", index=80, line=10, column=14, role=Bound, code=Ordinary}
+uses	17	{name="divTrunc", index=88, line=10, column=39, role=Read, code=Ordinary}
+uses	18	{name="n", index=90, line=10, column=48, role=Read, code=Ordinary}
+uses	19	{name="n", index=97, line=10, column=62, role=Read, code=Ordinary}
+uses	20	{name="by7", index=103, line=11, column=10, role=Bound, code=Ordinary}
+uses	21	{name="n", index=105, line=11, column=14, role=Bound, code=Ordinary}
+uses	22	{name="divTrunc", index=113, line=11, column=39, role=Read, code=Ordinary}
+uses	23	{name="n", index=115, line=11, column=48, role=Read, code=Ordinary}
+uses	24	{name="n", index=122, line=11, column=62, role=Read, code=Ordinary}
+uses	25	{name="byMinus7", index=128, line=12, column=10, role=Bound, code=Ordinary}
+uses	26	{name="n", index=130, line=12, column=19, role=Bound, code=Ordinary}
+uses	27	{name="divTrunc", index=138, line=12, column=44, role=Read, code=Ordinary}
+uses	28	{name="n", index=140, line=12, column=53, role=Read, code=Ordinary}
+uses	29	{name="n", index=148, line=12, column=68, role=Read, code=Ordinary}
+uses	30	{name="by10", index=155, line=13, column=10, role=Bound, code=Ordinary}
+uses	31	{name="n", index=157, line=13, column=15, role=Bound, code=Ordinary}
+uses	32	{name="divTrunc", index=165, line=13, column=40, role=Read, code=Ordinary}
+uses	33	{name="n", index=167, line=13, column=49, role=Read, code=Ordinary}
+uses	34	{name="n", index=174, line=13, column=64, role=Read, code=Ordinary}
+uses	35	{name="by100", index=180, line=14, column=10, role=Bound, code=Ordinary}
+uses	36	{name="n", index=182, line=14, column=16, role=Bound, code=Ordinary}
+uses	37	{name="divTrunc", index=190, line=14, column=41, role=Read, code=Ordinary}
+uses	38	{name="n", index=192, line=14, column=50, role=Read, code=Ordinary}
+uses	39	{name="n", index=199, line=14, column=66, role=Read, code=Ordinary}
+uses	40	{name="by1024", index=205, line=15, column=10, role=Bound, code=Ordinary}
+uses	41	{name="n", index=207, line=15, column=17, role=Bound, code=Ordinary}
+uses	42	{name="divTrunc", index=215, line=15, column=42, role=Read, code=Ordinary}
+uses	43	{name="n", index=217, line=15, column=51, role=Read, code=Ordinary}
+uses	44	{name="n", index=224, line=15, column=68, role=Read, code=Ordinary}
+uses	45	{name="byMinus1024", index=230, line=16, column=10, role=Bound, code=Ordinary}
+uses	46	{name="n", index=232, line=16, column=22, role=Bound, code=Ordinary}
+uses	47	{name="divTrunc", index=240, line=16, column=47, role=Read, code=Ordinary}
+uses	48	{name="n", index=242, line=16, column=56, role=Read, code=Ordinary}
+uses	49	{name="n", index=250, line=16, column=74, role=Read, code=Ordinary}
+uses	50	{name="byPrime", index=257, line=17, column=10, role=Bound, code=Ordinary}
+uses	51	{name="n", index=259, line=17, column=18, role=Bound, code=Ordinary}
+uses	52	{name="divTrunc", index=267, line=17, column=43, role=Read, code=Ordinary}
+uses	53	{name="n", index=269, line=17, column=52, role=Read, code=Ordinary}
+uses	54	{name="n", index=276, line=17, column=75, role=Read, code=Ordinary}
+uses	55	{name="byMost", index=282, line=18, column=10, role=Bound, code=Ordinary}
+uses	56	{name="n", index=284, line=18, column=17, role=Bound, code=Ordinary}
+uses	57	{name="divTrunc", index=292, line=18, column=42, role=Read, code=Ordinary}
+uses	58	{name="n", index=294, line=18, column=51, role=Read, code=Ordinary}
+uses	59	{name="n", index=301, line=18, column=80, role=Read, code=Ordinary}
+uses	60	{name="dividends", index=307, line=20, column=7, role=Bound, code=Ordinary}
+uses	61	{name="n", index=402, line=23, column=12, role=Bound, code=Ordinary}
+uses	62	{name="dividends", index=404, line=23, column=17, role=Read, code=Ordinary}
+uses	63	{name="console", index=407, line=24, column=3, role=Read, code=Ordinary}
+uses	64	{name="log", index=409, line=24, column=11, role=Field, code=Ordinary}
+uses	65	{name="n", index=411, line=24, column=15, role=Read, code=Ordinary}
+uses	66	{name="by1", index=413, line=24, column=18, role=Read, code=Ordinary}
+uses	67	{name="n", index=415, line=24, column=22, role=Read, code=Ordinary}
+uses	68	{name="byMinus1", index=418, line=24, column=26, role=Read, code=Ordinary}
+uses	69	{name="n", index=420, line=24, column=35, role=Read, code=Ordinary}
+uses	70	{name="by2", index=423, line=24, column=39, role=Read, code=Ordinary}
+uses	71	{name="n", index=425, line=24, column=43, role=Read, code=Ordinary}
+uses	72	{name="by3", index=428, line=24, column=47, role=Read, code=Ordinary}
+uses	73	{name="n", index=430, line=24, column=51, role=Read, code=Ordinary}
+uses	74	{name="by7", index=433, line=24, column=55, role=Read, code=Ordinary}
+uses	75	{name="n", index=435, line=24, column=59, role=Read, code=Ordinary}
+uses	76	{name="byMinus7", index=438, line=24, column=63, role=Read, code=Ordinary}
+uses	77	{name="n", index=440, line=24, column=72, role=Read, code=Ordinary}
+uses	78	{name="by10", index=443, line=24, column=76, role=Read, code=Ordinary}
+uses	79	{name="n", index=445, line=24, column=81, role=Read, code=Ordinary}
+uses	80	{name="by100", index=448, line=24, column=85, role=Read, code=Ordinary}
+uses	81	{name="n", index=450, line=24, column=91, role=Read, code=Ordinary}
+uses	82	{name="by1024", index=453, line=25, column=5, role=Read, code=Ordinary}
+uses	83	{name="n", index=455, line=25, column=12, role=Read, code=Ordinary}
+uses	84	{name="byMinus1024", index=458, line=25, column=16, role=Read, code=Ordinary}
+uses	85	{name="n", index=460, line=25, column=28, role=Read, code=Ordinary}
+uses	86	{name="byPrime", index=463, line=25, column=32, role=Read, code=Ordinary}
+uses	87	{name="n", index=465, line=25, column=40, role=Read, code=Ordinary}
+uses	88	{name="byMost", index=468, line=25, column=44, role=Read, code=Ordinary}
+uses	89	{name="n", index=470, line=25, column=51, role=Read, code=Ordinary}
+constants	2
+constants	0	307
+constants	1	402
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=399, past=475}
+bodies	12
+bodies	0	{first=10, past=24}
+bodies	1	{first=35, past=51}
+bodies	2	{first=62, past=76}
+bodies	3	{first=87, past=101}
+bodies	4	{first=112, past=126}
+bodies	5	{first=137, past=153}
+bodies	6	{first=164, past=178}
+bodies	7	{first=189, past=203}
+bodies	8	{first=214, past=228}
+bodies	9	{first=239, past=255}
+bodies	10	{first=266, past=280}
+bodies	11	{first=291, past=305}
+loop_bodies	1
+loop_bodies	0	{line=23, first=406, past=475}
+sites	1
+sites	0	{index=409, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	12
+functions	0	{name="by1", first=10, past=24}
+functions	1	{name="byMinus1", first=35, past=51}
+functions	2	{name="by2", first=62, past=76}
+functions	3	{name="by3", first=87, past=101}
+functions	4	{name="by7", first=112, past=126}
+functions	5	{name="byMinus7", first=137, past=153}
+functions	6	{name="by10", first=164, past=178}
+functions	7	{name="by100", first=189, past=203}
+functions	8	{name="by1024", first=214, past=228}
+functions	9	{name="byMinus1024", first=239, past=255}
+functions	10	{name="byPrime", first=266, past=280}
+functions	11	{name="byMost", first=291, past=305}
+bodies_typed	12
+bodies_typed	0	{first=10, past=24, typed=true}
+bodies_typed	1	{first=35, past=51, typed=true}
+bodies_typed	2	{first=62, past=76, typed=true}
+bodies_typed	3	{first=87, past=101, typed=true}
+bodies_typed	4	{first=112, past=126, typed=true}
+bodies_typed	5	{first=137, past=153, typed=true}
+bodies_typed	6	{first=164, past=178, typed=true}
+bodies_typed	7	{first=189, past=203, typed=true}
+bodies_typed	8	{first=214, past=228, typed=true}
+bodies_typed	9	{first=239, past=255, typed=true}
+bodies_typed	10	{first=266, past=280, typed=true}
+bodies_typed	11	{first=291, past=305, typed=true}
+edge_guards	12
+edge_guards	0	{name="by1", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=7}]}
+edge_guards	1	{name="byMinus1", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=8}]}
+edge_guards	2	{name="by2", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=9}]}
+edge_guards	3	{name="by3", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=10}]}
+edge_guards	4	{name="by7", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=11}]}
+edge_guards	5	{name="byMinus7", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=12}]}
+edge_guards	6	{name="by10", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=13}]}
+edge_guards	7	{name="by100", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=14}]}
+edge_guards	8	{name="by1024", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=15}]}
+edge_guards	9	{name="byMinus1024", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=16}]}
+edge_guards	10	{name="byPrime", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=17}]}
+edge_guards	11	{name="byMost", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=18}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	1
+typed_names	0	{index=307, shape=Items(i64), text="i64[]"}
+signatures	12
+signatures	0	{site=0, parameters=[{name="n", shape=Typed(i64, "i64"), rest=false}], result=Typed(string, "string")}
+signatures	1	{site=25, parameters=[{name="n", shape=Typed(i64, "i64"), rest=false}], result=Typed(string, "string")}
+signatures	2	{site=52, parameters=[{name="n", shape=Typed(i64, "i64"), rest=false}], result=Typed(string, "string")}
+signatures	3	{site=77, parameters=[{name="n", shape=Typed(i64, "i64"), rest=false}], result=Typed(string, "string")}
+signatures	4	{site=102, parameters=[{name="n", shape=Typed(i64, "i64"), rest=false}], result=Typed(string, "string")}
+signatures	5	{site=127, parameters=[{name="n", shape=Typed(i64, "i64"), rest=false}], result=Typed(string, "string")}
+signatures	6	{site=154, parameters=[{name="n", shape=Typed(i64, "i64"), rest=false}], result=Typed(string, "string")}
+signatures	7	{site=179, parameters=[{name="n", shape=Typed(i64, "i64"), rest=false}], result=Typed(string, "string")}
+signatures	8	{site=204, parameters=[{name="n", shape=Typed(i64, "i64"), rest=false}], result=Typed(string, "string")}
+signatures	9	{site=229, parameters=[{name="n", shape=Typed(i64, "i64"), rest=false}], result=Typed(string, "string")}
+signatures	10	{site=256, parameters=[{name="n", shape=Typed(i64, "i64"), rest=false}], result=Typed(string, "string")}
+signatures	11	{site=281, parameters=[{name="n", shape=Typed(i64, "i64"), rest=false}], result=Typed(string, "string")}
+typed_parameters	12
+typed_parameters	0	{index=3, shape=i64}
+typed_parameters	1	{index=28, shape=i64}
+typed_parameters	2	{index=55, shape=i64}
+typed_parameters	3	{index=80, shape=i64}
+typed_parameters	4	{index=105, shape=i64}
+typed_parameters	5	{index=130, shape=i64}
+typed_parameters	6	{index=157, shape=i64}
+typed_parameters	7	{index=182, shape=i64}
+typed_parameters	8	{index=207, shape=i64}
+typed_parameters	9	{index=232, shape=i64}
+typed_parameters	10	{index=259, shape=i64}
+typed_parameters	11	{index=284, shape=i64}
+typed_fields	0
+tree_cuts	0
+expects	0

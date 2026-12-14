@@ -1,0 +1,59 @@
+kava-reader 1
+file	"trap-index.kava"
+strip_edits	3
+strip_edits	0	{start=138, end=145, text=""}
+strip_edits	1	{start=148, end=153, text=""}
+strip_edits	2	{start=154, end=159, text=""}
+checked_edits	5
+checked_edits	0	{start=138, end=145, text=""}
+checked_edits	1	{start=148, end=153, text=""}
+checked_edits	2	{start=154, end=159, text=""}
+checked_edits	3	{start=164, end=170, text="{ const result ="}
+checked_edits	4	{start=177, end=177, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (trap-index.kava, line 3)\"); return result; }"}
+body_wraps	0
+uses	11
+uses	0	{name="at", index=1, line=3, column=10, role=Bound, code=Ordinary}
+uses	1	{name="xs", index=3, line=3, column=13, role=Bound, code=Ordinary}
+uses	2	{name="i", index=9, line=3, column=24, role=Bound, code=Ordinary}
+uses	3	{name="xs", index=17, line=4, column=10, role=Read, code=Ordinary}
+uses	4	{name="i", index=19, line=4, column=13, role=Read, code=Ordinary}
+uses	5	{name="console", index=23, line=6, column=1, role=Read, code=Ordinary}
+uses	6	{name="log", index=25, line=6, column=9, role=Field, code=Ordinary}
+uses	7	{name="at", index=27, line=6, column=13, role=Read, code=Ordinary}
+uses	8	{name="console", index=41, line=7, column=1, role=Read, code=Ordinary}
+uses	9	{name="log", index=43, line=7, column=9, role=Field, code=Ordinary}
+uses	10	{name="at", index=45, line=7, column=13, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=16, past=22}
+loop_bodies	0
+sites	2
+sites	0	{index=25, kind=Called("log")}
+sites	1	{index=43, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="at", first=16, past=22}
+bodies_typed	1
+bodies_typed	0	{first=16, past=22, typed=true}
+edge_guards	1
+edge_guards	0	{name="at", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i32($kava_item_1)))", what="type xs: i32[]", line=3}, {position=1, test="$kava_is_i32($kava_a[1])", what="type i: i32", line=3}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	1
+signatures	0	{site=0, parameters=[{name="xs", shape=Typed(Items(i32), "i32[]"), rest=false}, {name="i", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
+typed_parameters	2
+typed_parameters	0	{index=3, shape=Items(i32)}
+typed_parameters	1	{index=9, shape=i32}
+typed_fields	0
+tree_cuts	0
+expects	0

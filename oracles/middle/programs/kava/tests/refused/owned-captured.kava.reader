@@ -1,0 +1,52 @@
+kava-reader 1
+file	"owned-captured.kava"
+strip_edits	1
+strip_edits	0	{start=95, end=99, text=""}
+checked_edits	1
+checked_edits	0	{start=95, end=99, text=""}
+body_wraps	0
+uses	11
+uses	0	{name="main", index=1, line=2, column=10, role=Bound, code=Ordinary}
+uses	1	{name="s", index=7, line=3, column=11, role=Bound, code=Ordinary}
+uses	2	{name="f", index=12, line=4, column=9, role=Bound, code=Ordinary}
+uses	3	{name="s", index=17, line=4, column=19, role=Read, code=Ordinary}
+uses	4	{name="length", index=19, line=4, column=21, role=Field, code=Ordinary}
+uses	5	{name="console", index=21, line=5, column=3, role=Read, code=Ordinary}
+uses	6	{name="log", index=23, line=5, column=11, role=Field, code=Ordinary}
+uses	7	{name="s", index=25, line=5, column=15, role=Read, code=Ordinary}
+uses	8	{name="length", index=27, line=5, column=17, role=Field, code=Ordinary}
+uses	9	{name="f", index=29, line=5, column=25, role=Read, code=Ordinary}
+uses	10	{name="main", index=35, line=7, column=1, role=Read, code=Ordinary}
+constants	1
+constants	0	12
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	2
+bodies	0	{first=17, past=20}
+bodies	1	{first=5, past=34}
+loop_bodies	0
+sites	1
+sites	0	{index=23, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="main", first=5, past=34}
+bodies_typed	2
+bodies_typed	0	{first=17, past=20, typed=false}
+bodies_typed	1	{first=5, past=34, typed=false}
+edge_guards	0
+owned_declared	1
+owned_declared	0	{index=7, fixed=false}
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

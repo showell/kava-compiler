@@ -1,0 +1,91 @@
+kava-reader 1
+file	"raster_report.kava"
+strip_edits	5
+strip_edits	0	{start=353, end=363, text=""}
+strip_edits	1	{start=376, end=386, text=""}
+strip_edits	2	{start=415, end=425, text=""}
+strip_edits	3	{start=478, end=486, text=""}
+strip_edits	4	{start=624, end=634, text=""}
+checked_edits	11
+checked_edits	0	{start=353, end=363, text=""}
+checked_edits	1	{start=376, end=386, text=""}
+checked_edits	2	{start=402, end=402, text=" if (!((Array.isArray(out) && out.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type out: string[] failed (raster_report.kava, line 8)\");"}
+checked_edits	3	{start=415, end=425, text=""}
+checked_edits	4	{start=438, end=438, text=" if (!((Array.isArray(times) && times.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type times: number[] failed (raster_report.kava, line 9)\");"}
+checked_edits	5	{start=478, end=486, text=""}
+checked_edits	6	{start=508, end=508, text=" if (!((Array.isArray(polys) && polys.every(($kava_item_1) => $kava_item_1 instanceof Poly)))) $kava_fail(\"kava: type polys: Poly[] failed (raster_report.kava, line 11)\");"}
+checked_edits	7	{start=598, end=604, text="{ const result ="}
+checked_edits	8	{start=609, end=609, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type result: string[] failed (raster_report.kava, line 7)\"); return result; }"}
+checked_edits	9	{start=624, end=634, text=""}
+checked_edits	10	{start=646, end=646, text=" if (!((Array.isArray(lines) && lines.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type lines: string[] failed (raster_report.kava, line 17)\");"}
+body_wraps	0
+uses	24
+uses	0	{name="report", index=1, line=7, column=10, role=Bound, code=Ordinary}
+uses	1	{name="out", index=10, line=8, column=8, role=Bound, code=Ordinary}
+uses	2	{name="hand_cases", index=16, line=8, column=24, role=Read, code=Ordinary}
+uses	3	{name="times", index=21, line=9, column=8, role=Bound, code=Ordinary}
+uses	4	{name="t", index=36, line=10, column=13, role=Bound, code=Ordinary}
+uses	5	{name="times", index=38, line=10, column=18, role=Read, code=Ordinary}
+uses	6	{name="polys", index=42, line=11, column=9, role=Bound, code=Ordinary}
+uses	7	{name="frame", index=48, line=11, column=25, role=Read, code=Ordinary}
+uses	8	{name="t", index=50, line=11, column=31, role=Read, code=Ordinary}
+uses	9	{name="out", index=57, line=12, column=3, role=Read, code=Ordinary}
+uses	10	{name="push", index=59, line=12, column=7, role=Field, code=Ordinary}
+uses	11	{name="hashed", index=61, line=12, column=12, role=Read, code=Ordinary}
+uses	12	{name="t", index=65, line=12, column=26, role=Read, code=Ordinary}
+uses	13	{name="polys", index=69, line=12, column=53, role=Read, code=Ordinary}
+uses	14	{name="length", index=71, line=12, column=59, role=Field, code=Ordinary}
+uses	15	{name="polys", index=73, line=12, column=67, role=Read, code=Ordinary}
+uses	16	{name="out", index=83, line=14, column=9, role=Read, code=Ordinary}
+uses	17	{name="lines", index=87, line=17, column=7, role=Bound, code=Ordinary}
+uses	18	{name="report", index=93, line=17, column=25, role=Read, code=Ordinary}
+uses	19	{name="l", index=100, line=18, column=12, role=Bound, code=Ordinary}
+uses	20	{name="lines", index=102, line=18, column=17, role=Read, code=Ordinary}
+uses	21	{name="console", index=104, line=18, column=24, role=Read, code=Ordinary}
+uses	22	{name="log", index=106, line=18, column=32, role=Field, code=Ordinary}
+uses	23	{name="l", index=108, line=18, column=36, role=Read, code=Ordinary}
+constants	6
+constants	0	10
+constants	1	21
+constants	2	36
+constants	3	42
+constants	4	87
+constants	5	100
+ghost_names	0
+ghost_fields	0
+loops	2
+loops	0	{first=33, past=82}
+loops	1	{first=97, past=111}
+bodies	1
+bodies	0	{first=9, past=85}
+loop_bodies	2
+loop_bodies	0	{line=10, first=40, past=82}
+loop_bodies	1	{line=18, first=104, past=111}
+sites	2
+sites	0	{index=59, kind=Called("push")}
+sites	1	{index=106, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="report", first=9, past=85}
+bodies_typed	1
+bodies_typed	0	{first=9, past=85, typed=true}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	4
+typed_names	0	{index=10, shape=Items(string), text="string[]"}
+typed_names	1	{index=21, shape=Items(number), text="number[]"}
+typed_names	2	{index=42, shape=Items(Instance("Poly")), text="Poly[]"}
+typed_names	3	{index=87, shape=Items(string), text="string[]"}
+signatures	1
+signatures	0	{site=0, parameters=[], result=Typed(Items(string), "string[]")}
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

@@ -1,0 +1,66 @@
+kava-reader 1
+file	"type-item-write-back.kava"
+strip_edits	3
+strip_edits	0	{start=323, end=333, text=""}
+strip_edits	1	{start=336, end=344, text=""}
+strip_edits	2	{start=345, end=355, text=""}
+checked_edits	5
+checked_edits	0	{start=323, end=333, text=""}
+checked_edits	1	{start=336, end=344, text=""}
+checked_edits	2	{start=345, end=355, text=""}
+checked_edits	3	{start=426, end=432, text="{ const result ="}
+checked_edits	4	{start=439, end=439, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type result: number[] failed (type-item-write-back.kava, line 2)\"); return result; }"}
+body_wraps	0
+uses	17
+uses	0	{name="scale", index=1, line=2, column=10, role=Bound, code=Ordinary}
+uses	1	{name="items", index=3, line=2, column=16, role=Bound, code=Ordinary}
+uses	2	{name="k", index=9, line=2, column=33, role=Bound, code=Ordinary}
+uses	3	{name="i", index=21, line=3, column=12, role=Bound, code=Ordinary}
+uses	4	{name="i", index=25, line=3, column=19, role=Read, code=Ordinary}
+uses	5	{name="items", index=27, line=3, column=23, role=Read, code=Ordinary}
+uses	6	{name="length", index=29, line=3, column=29, role=Field, code=Ordinary}
+uses	7	{name="i", index=31, line=3, column=37, role=Updated, code=Ordinary}
+uses	8	{name="items", index=34, line=3, column=42, role=Read, code=Ordinary}
+uses	9	{name="i", index=36, line=3, column=48, role=Read, code=Ordinary}
+uses	10	{name="items", index=39, line=3, column=53, role=Read, code=Ordinary}
+uses	11	{name="i", index=41, line=3, column=59, role=Read, code=Ordinary}
+uses	12	{name="k", index=44, line=3, column=64, role=Read, code=Ordinary}
+uses	13	{name="items", index=47, line=4, column=10, role=Read, code=Ordinary}
+uses	14	{name="console", index=50, line=6, column=1, role=Read, code=Ordinary}
+uses	15	{name="log", index=52, line=6, column=9, role=Field, code=Ordinary}
+uses	16	{name="scale", index=54, line=6, column=13, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=18, past=46}
+bodies	1
+bodies	0	{first=18, past=49}
+loop_bodies	1
+loop_bodies	0	{line=3, first=34, past=46}
+sites	1
+sites	0	{index=52, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="scale", first=18, past=49}
+bodies_typed	1
+bodies_typed	0	{first=18, past=49, typed=true}
+edge_guards	1
+edge_guards	0	{name="scale", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"number\"))", what="type items: number[]", line=2}, {position=1, test="typeof $kava_a[1] === \"number\"", what="type k: number", line=2}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	1
+signatures	0	{site=0, parameters=[{name="items", shape=Typed(Items(number), "number[]"), rest=false}, {name="k", shape=Typed(number, "number"), rest=false}], result=Typed(Items(number), "number[]")}
+typed_parameters	2
+typed_parameters	0	{index=3, shape=Items(number)}
+typed_parameters	1	{index=9, shape=number}
+typed_fields	0
+tree_cuts	0
+expects	0

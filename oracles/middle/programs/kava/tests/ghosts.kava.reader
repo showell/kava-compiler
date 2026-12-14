@@ -1,0 +1,130 @@
+kava-reader 1
+file	"ghosts.kava"
+strip_edits	10
+strip_edits	0	{start=225, end=246, text=""}
+strip_edits	1	{start=247, end=265, text=""}
+strip_edits	2	{start=357, end=388, text=""}
+strip_edits	3	{start=389, end=415, text=""}
+strip_edits	4	{start=416, end=507, text=""}
+strip_edits	5	{start=617, end=648, text=""}
+strip_edits	6	{start=649, end=740, text=""}
+strip_edits	7	{start=798, end=822, text=""}
+strip_edits	8	{start=876, end=899, text=""}
+strip_edits	9	{start=904, end=983, text=""}
+checked_edits	10
+checked_edits	0	{start=227, end=233, text=""}
+checked_edits	1	{start=249, end=255, text=""}
+checked_edits	2	{start=361, end=367, text=""}
+checked_edits	3	{start=393, end=399, text=""}
+checked_edits	4	{start=420, end=426, text=""}
+checked_edits	5	{start=621, end=627, text=""}
+checked_edits	6	{start=653, end=659, text=""}
+checked_edits	7	{start=800, end=806, text=""}
+checked_edits	8	{start=880, end=886, text=""}
+checked_edits	9	{start=906, end=912, text=""}
+body_wraps	0
+uses	57
+uses	0	{name="Ledger", index=1, line=4, column=7, role=Bound, code=Ordinary}
+uses	1	{name="balance", index=19, line=9, column=10, role=FieldWritten, code=Ordinary}
+uses	2	{name="amount", index=26, line=12, column=8, role=Bound, code=Ordinary}
+uses	3	{name="balance", index=31, line=13, column=10, role=FieldWritten, code=Ordinary}
+uses	4	{name="amount", index=33, line=13, column=21, role=Read, code=Ordinary}
+uses	5	{name="total", index=38, line=14, column=16, role=FieldWritten, code=Ghostly}
+uses	6	{name="amount", index=40, line=14, column=25, role=Read, code=Ghostly}
+uses	7	{name="postings", index=45, line=15, column=16, role=FieldWritten, code=Ghostly}
+uses	8	{name="balance", index=53, line=16, column=20, role=Field, code=Ghostly}
+uses	9	{name="total", index=57, line=16, column=37, role=Field, code=Ghostly}
+uses	10	{name="Error", index=61, line=16, column=54, role=Read, code=Ghostly}
+uses	11	{name="amount", index=69, line=20, column=13, role=Bound, code=Ordinary}
+uses	12	{name="balance", index=74, line=21, column=10, role=FieldWritten, code=Ordinary}
+uses	13	{name="amount", index=78, line=21, column=25, role=Read, code=Ordinary}
+uses	14	{name="total", index=83, line=22, column=16, role=FieldWritten, code=Ghostly}
+uses	15	{name="amount", index=85, line=22, column=25, role=Read, code=Ghostly}
+uses	16	{name="balance", index=92, line=23, column=20, role=Field, code=Ghostly}
+uses	17	{name="total", index=96, line=23, column=37, role=Field, code=Ghostly}
+uses	18	{name="Error", index=100, line=23, column=54, role=Read, code=Ghostly}
+uses	19	{name="fill", index=108, line=27, column=10, role=Bound, code=Ordinary}
+uses	20	{name="n", index=110, line=27, column=15, role=Bound, code=Ordinary}
+uses	21	{name="ledger", index=114, line=28, column=9, role=Bound, code=Ordinary}
+uses	22	{name="Ledger", index=117, line=28, column=22, role=Read, code=Ordinary}
+uses	23	{name="checked", index=123, line=29, column=13, role=Bound, code=Ghostly}
+uses	24	{name="i", index=130, line=30, column=12, role=Bound, code=Ordinary}
+uses	25	{name="i", index=134, line=30, column=19, role=Read, code=Ordinary}
+uses	26	{name="n", index=136, line=30, column=24, role=Read, code=Ordinary}
+uses	27	{name="i", index=138, line=30, column=27, role=Updated, code=Ordinary}
+uses	28	{name="ledger", index=142, line=31, column=5, role=Read, code=Ordinary}
+uses	29	{name="post", index=144, line=31, column=12, role=Field, code=Ordinary}
+uses	30	{name="i", index=146, line=31, column=17, role=Read, code=Ordinary}
+uses	31	{name="checked", index=150, line=32, column=11, role=Updated, code=Ghostly}
+uses	32	{name="i", index=152, line=32, column=22, role=Read, code=Ghostly}
+uses	33	{name="checked", index=158, line=34, column=13, role=Read, code=Ghostly}
+uses	34	{name="ledger", index=160, line=34, column=25, role=Read, code=Ghostly}
+uses	35	{name="balance", index=162, line=34, column=32, role=Field, code=Ghostly}
+uses	36	{name="Error", index=166, line=34, column=51, role=Read, code=Ghostly}
+uses	37	{name="ledger", index=172, line=35, column=10, role=Read, code=Ordinary}
+uses	38	{name="balance", index=174, line=35, column=17, role=Field, code=Ordinary}
+uses	39	{name="console", index=177, line=38, column=1, role=Read, code=Ordinary}
+uses	40	{name="log", index=179, line=38, column=9, role=Field, code=Ordinary}
+uses	41	{name="fill", index=181, line=38, column=13, role=Read, code=Ordinary}
+uses	42	{name="ledger", index=188, line=39, column=7, role=Bound, code=Ordinary}
+uses	43	{name="Ledger", index=191, line=39, column=20, role=Read, code=Ordinary}
+uses	44	{name="ledger", index=195, line=40, column=1, role=Read, code=Ordinary}
+uses	45	{name="post", index=197, line=40, column=8, role=Field, code=Ordinary}
+uses	46	{name="ledger", index=204, line=42, column=3, role=Read, code=Ordinary}
+uses	47	{name="postTwice", index=206, line=42, column=10, role=Field, code=Ordinary}
+uses	48	{name="console", index=211, line=43, column=3, role=Read, code=Ordinary}
+uses	49	{name="log", index=213, line=43, column=11, role=Field, code=Ordinary}
+uses	50	{name="ledger", index=217, line=43, column=36, role=Read, code=Ordinary}
+uses	51	{name="balance", index=219, line=43, column=43, role=Field, code=Ordinary}
+uses	52	{name="e", index=225, line=44, column=10, role=Bound, code=Ordinary}
+uses	53	{name="console", index=228, line=45, column=3, role=Read, code=Ordinary}
+uses	54	{name="log", index=230, line=45, column=11, role=Field, code=Ordinary}
+uses	55	{name="e", index=234, line=45, column=35, role=Read, code=Ordinary}
+uses	56	{name="message", index=236, line=45, column=37, role=Field, code=Ordinary}
+constants	2
+constants	0	114
+constants	1	188
+ghost_names	1
+ghost_names	0	"checked"
+ghost_fields	2
+ghost_fields	0	"postings"
+ghost_fields	1	"total"
+loops	1
+loops	0	{first=127, past=155}
+bodies	4
+bodies	0	{first=17, past=23}
+bodies	1	{first=29, past=66}
+bodies	2	{first=72, past=105}
+bodies	3	{first=113, past=176}
+loop_bodies	1
+loop_bodies	0	{line=30, first=141, past=155}
+sites	6
+sites	0	{index=144, kind=Called("post")}
+sites	1	{index=179, kind=Called("log")}
+sites	2	{index=197, kind=Called("post")}
+sites	3	{index=206, kind=Called("postTwice")}
+sites	4	{index=213, kind=Called("log")}
+sites	5	{index=230, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="fill", first=113, past=176}
+bodies_typed	4
+bodies_typed	0	{first=17, past=23, typed=false}
+bodies_typed	1	{first=29, past=66, typed=false}
+bodies_typed	2	{first=72, past=105, typed=false}
+bodies_typed	3	{first=113, past=176, typed=false}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

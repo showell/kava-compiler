@@ -1,0 +1,100 @@
+kava-reader 1
+file	"places-made-numbers.kava"
+strip_edits	0
+checked_edits	0
+body_wraps	0
+uses	44
+uses	0	{name="p", index=3, line=7, column=12, role=Bound, code=Ordinary}
+uses	1	{name="undefined", index=16, line=7, column=48, role=Read, code=Ordinary}
+uses	2	{name="d", index=25, line=8, column=9, role=Bound, code=Ordinary}
+uses	3	{name="gone", index=38, line=9, column=9, role=Bound, code=Ordinary}
+uses	4	{name="d", index=40, line=9, column=16, role=Read, code=Ordinary}
+uses	5	{name="splice", index=42, line=9, column=18, role=Field, code=Ordinary}
+uses	6	{name="p", index=44, line=9, column=25, role=Read, code=Ordinary}
+uses	7	{name="console", index=49, line=10, column=3, role=Read, code=Ordinary}
+uses	8	{name="log", index=51, line=10, column=11, role=Field, code=Ordinary}
+uses	9	{name="p", index=55, line=10, column=21, role=Read, code=Ordinary}
+uses	10	{name="substring", index=61, line=10, column=37, role=Field, code=Ordinary}
+uses	11	{name="p", index=63, line=10, column=47, role=Read, code=Ordinary}
+uses	12	{name="substring", index=70, line=10, column=61, role=Field, code=Ordinary}
+uses	13	{name="p", index=74, line=10, column=74, role=Read, code=Ordinary}
+uses	14	{name="gone", index=77, line=10, column=78, role=Read, code=Ordinary}
+uses	15	{name="d", index=79, line=10, column=84, role=Read, code=Ordinary}
+uses	16	{name="console", index=83, line=12, column=1, role=Read, code=Ordinary}
+uses	17	{name="log", index=85, line=12, column=9, role=Field, code=Ordinary}
+uses	18	{name="NaN", index=88, line=12, column=14, role=Read, code=Ordinary}
+uses	19	{name="includes", index=93, line=12, column=22, role=Field, code=Ordinary}
+uses	20	{name="NaN", index=95, line=12, column=31, role=Read, code=Ordinary}
+uses	21	{name="substring", index=100, line=12, column=43, role=Field, code=Ordinary}
+uses	22	{name="Infinity", index=102, line=12, column=53, role=Read, code=Ordinary}
+uses	23	{name="e", index=109, line=13, column=7, role=Bound, code=Ordinary}
+uses	24	{name="console", index=119, line=14, column=1, role=Read, code=Ordinary}
+uses	25	{name="log", index=121, line=14, column=9, role=Field, code=Ordinary}
+uses	26	{name="e", index=123, line=14, column=13, role=Read, code=Ordinary}
+uses	27	{name="splice", index=125, line=14, column=15, role=Field, code=Ordinary}
+uses	28	{name="e", index=129, line=14, column=27, role=Read, code=Ordinary}
+uses	29	{name="length", index=131, line=14, column=29, role=Field, code=Ordinary}
+uses	30	{name="e", index=134, line=14, column=38, role=Read, code=Ordinary}
+uses	31	{name="splice", index=144, line=14, column=51, role=Field, code=Ordinary}
+uses	32	{name="splice", index=159, line=14, column=78, role=Field, code=Ordinary}
+uses	33	{name="d", index=168, line=18, column=7, role=Bound, code=Ordinary}
+uses	34	{name="console", index=180, line=19, column=1, role=Read, code=Ordinary}
+uses	35	{name="log", index=182, line=19, column=9, role=Field, code=Ordinary}
+uses	36	{name="substring", index=186, line=19, column=20, role=Field, code=Ordinary}
+uses	37	{name="substring", index=195, line=19, column=48, role=Field, code=Ordinary}
+uses	38	{name="d", index=202, line=19, column=67, role=Read, code=Ordinary}
+uses	39	{name="splice", index=204, line=19, column=69, role=Field, code=Ordinary}
+uses	40	{name="d", index=211, line=19, column=89, role=Read, code=Ordinary}
+uses	41	{name="slice", index=221, line=19, column=102, role=Field, code=Ordinary}
+uses	42	{name="charAt", index=230, line=19, column=123, role=Field, code=Ordinary}
+uses	43	{name="charCodeAt", index=237, line=19, column=142, role=Field, code=Ordinary}
+constants	5
+constants	0	3
+constants	1	25
+constants	2	38
+constants	3	109
+constants	4	168
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=0, past=83}
+bodies	0
+loop_bodies	1
+loop_bodies	0	{line=7, first=23, past=83}
+sites	18
+sites	0	{index=42, kind=Called("splice")}
+sites	1	{index=51, kind=Called("log")}
+sites	2	{index=61, kind=Called("substring")}
+sites	3	{index=70, kind=Called("substring")}
+sites	4	{index=85, kind=Called("log")}
+sites	5	{index=93, kind=Called("includes")}
+sites	6	{index=100, kind=Called("substring")}
+sites	7	{index=121, kind=Called("log")}
+sites	8	{index=125, kind=Called("splice")}
+sites	9	{index=144, kind=Called("splice")}
+sites	10	{index=159, kind=Called("splice")}
+sites	11	{index=182, kind=Called("log")}
+sites	12	{index=186, kind=Called("substring")}
+sites	13	{index=195, kind=Called("substring")}
+sites	14	{index=204, kind=Called("splice")}
+sites	15	{index=221, kind=Called("slice")}
+sites	16	{index=230, kind=Called("charAt")}
+sites	17	{index=237, kind=Called("charCodeAt")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	0
+bodies_typed	0
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

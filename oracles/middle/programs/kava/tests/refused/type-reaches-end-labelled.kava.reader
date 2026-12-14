@@ -1,0 +1,51 @@
+kava-reader 1
+file	"type-reaches-end-labelled.kava"
+strip_edits	2
+strip_edits	0	{start=346, end=355, text=""}
+strip_edits	1	{start=356, end=361, text=""}
+checked_edits	5
+checked_edits	0	{start=346, end=355, text=""}
+checked_edits	1	{start=356, end=361, text=""}
+checked_edits	2	{start=399, end=405, text="{ const result ="}
+checked_edits	3	{start=408, end=408, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (type-reaches-end-labelled.kava, line 5)\"); return result; }"}
+checked_edits	4	{start=413, end=413, text="{ const result = undefined; if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (type-reaches-end-labelled.kava, line 5)\"); } "}
+body_wraps	0
+uses	6
+uses	0	{name="f", index=1, line=5, column=10, role=Bound, code=Ordinary}
+uses	1	{name="c", index=3, line=5, column=12, role=Bound, code=Ordinary}
+uses	2	{name="c", index=15, line=7, column=9, role=Read, code=Ordinary}
+uses	3	{name="console", index=25, line=11, column=1, role=Read, code=Ordinary}
+uses	4	{name="log", index=27, line=11, column=9, role=Field, code=Ordinary}
+uses	5	{name="f", index=29, line=11, column=13, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=10, past=24}
+loop_bodies	0
+sites	1
+sites	0	{index=27, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="f", first=10, past=24}
+bodies_typed	1
+bodies_typed	0	{first=10, past=24, typed=true}
+edge_guards	1
+edge_guards	0	{name="f", guards=[{position=0, test="typeof $kava_a[0] === \"boolean\"", what="type c: boolean", line=5}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	1
+signatures	0	{site=0, parameters=[{name="c", shape=Typed(boolean, "boolean"), rest=false}], result=Typed(i64, "i64")}
+typed_parameters	1
+typed_parameters	0	{index=3, shape=boolean}
+typed_fields	0
+tree_cuts	0
+expects	0

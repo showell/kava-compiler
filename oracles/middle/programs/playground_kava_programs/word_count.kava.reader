@@ -1,0 +1,73 @@
+kava-reader 1
+file	"word_count.kava"
+strip_edits	0
+checked_edits	0
+body_wraps	0
+uses	27
+uses	0	{name="TEXT", index=1, line=2, column=7, role=Bound, code=Ordinary}
+uses	1	{name="TOP", index=6, line=3, column=7, role=Bound, code=Ordinary}
+uses	2	{name="counts", index=11, line=5, column=7, role=Bound, code=Ordinary}
+uses	3	{name="w", index=19, line=6, column=12, role=Bound, code=Ordinary}
+uses	4	{name="TEXT", index=21, line=6, column=17, role=Read, code=Ordinary}
+uses	5	{name="split", index=23, line=6, column=22, role=Field, code=Ordinary}
+uses	6	{name="counts", index=28, line=6, column=34, role=Read, code=Ordinary}
+uses	7	{name="w", index=30, line=6, column=41, role=Read, code=Ordinary}
+uses	8	{name="counts", index=34, line=6, column=47, role=Read, code=Ordinary}
+uses	9	{name="w", index=36, line=6, column=54, role=Read, code=Ordinary}
+uses	10	{name="console", index=44, line=7, column=1, role=Read, code=Ordinary}
+uses	11	{name="log", index=46, line=7, column=9, role=Field, code=Ordinary}
+uses	12	{name="counts", index=48, line=7, column=13, role=Read, code=Ordinary}
+uses	13	{name="top", index=52, line=8, column=7, role=Bound, code=Ordinary}
+uses	14	{name="Object", index=54, line=8, column=13, role=Read, code=Ordinary}
+uses	15	{name="entries", index=56, line=8, column=20, role=Field, code=Ordinary}
+uses	16	{name="counts", index=58, line=8, column=28, role=Read, code=Ordinary}
+uses	17	{name="sort", index=61, line=8, column=36, role=Field, code=Ordinary}
+uses	18	{name="a", index=64, line=8, column=42, role=Bound, code=Ordinary}
+uses	19	{name="b", index=66, line=8, column=45, role=Bound, code=Ordinary}
+uses	20	{name="b", index=69, line=8, column=51, role=Read, code=Ordinary}
+uses	21	{name="a", index=74, line=8, column=58, role=Read, code=Ordinary}
+uses	22	{name="console", index=80, line=9, column=1, role=Read, code=Ordinary}
+uses	23	{name="log", index=82, line=9, column=9, role=Field, code=Ordinary}
+uses	24	{name="top", index=84, line=9, column=13, role=Read, code=Ordinary}
+uses	25	{name="slice", index=86, line=9, column=17, role=Field, code=Ordinary}
+uses	26	{name="TOP", index=90, line=9, column=26, role=Read, code=Ordinary}
+constants	5
+constants	0	1
+constants	1	6
+constants	2	11
+constants	3	19
+constants	4	52
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=16, past=44}
+bodies	1
+bodies	0	{first=69, past=78}
+loop_bodies	1
+loop_bodies	0	{line=6, first=28, past=44}
+sites	6
+sites	0	{index=23, kind=Called("split")}
+sites	1	{index=46, kind=Called("log")}
+sites	2	{index=56, kind=Called("entries")}
+sites	3	{index=61, kind=Called("sort")}
+sites	4	{index=82, kind=Called("log")}
+sites	5	{index=86, kind=Called("slice")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	0
+bodies_typed	1
+bodies_typed	0	{first=69, past=78, typed=false}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

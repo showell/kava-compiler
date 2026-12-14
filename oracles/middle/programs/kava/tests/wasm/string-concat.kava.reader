@@ -1,0 +1,102 @@
+kava-reader 1
+file	"string-concat.kava"
+strip_edits	6
+strip_edits	0	{start=139, end=147, text=""}
+strip_edits	1	{start=164, end=169, text=""}
+strip_edits	2	{start=226, end=234, text=""}
+strip_edits	3	{start=252, end=257, text=""}
+strip_edits	4	{start=322, end=330, text=""}
+strip_edits	5	{start=342, end=347, text=""}
+checked_edits	10
+checked_edits	0	{start=139, end=147, text=""}
+checked_edits	1	{start=153, end=153, text=" if (!(typeof s === \"string\")) $kava_fail(\"kava: type s: string failed (string-concat.kava, line 3)\");"}
+checked_edits	2	{start=164, end=169, text=""}
+checked_edits	3	{start=226, end=234, text=""}
+checked_edits	4	{start=241, end=241, text=" if (!(typeof t === \"string\")) $kava_fail(\"kava: type t: string failed (string-concat.kava, line 8)\");"}
+checked_edits	5	{start=252, end=257, text=""}
+checked_edits	6	{start=322, end=330, text=""}
+checked_edits	7	{start=336, end=336, text=" if (!(typeof u === \"string\")) $kava_fail(\"kava: type u: string failed (string-concat.kava, line 13)\");"}
+checked_edits	8	{start=342, end=347, text=""}
+checked_edits	9	{start=352, end=352, text=" if (!($kava_is_i32(n))) $kava_fail(\"kava: type n: i32 failed (string-concat.kava, line 14)\");"}
+body_wraps	0
+uses	34
+uses	0	{name="s", index=1, line=3, column=5, role=Bound, code=Ordinary}
+uses	1	{name="i", index=10, line=4, column=10, role=Bound, code=Ordinary}
+uses	2	{name="i", index=16, line=4, column=22, role=Read, code=Ordinary}
+uses	3	{name="i", index=20, line=4, column=30, role=Updated, code=Ordinary}
+uses	4	{name="s", index=24, line=5, column=3, role=Assigned, code=Ordinary}
+uses	5	{name="s", index=26, line=5, column=7, role=Read, code=Ordinary}
+uses	6	{name="i", index=28, line=5, column=11, role=Read, code=Ordinary}
+uses	7	{name="console", index=31, line=7, column=1, role=Read, code=Ordinary}
+uses	8	{name="log", index=33, line=7, column=9, role=Field, code=Ordinary}
+uses	9	{name="s", index=35, line=7, column=13, role=Read, code=Ordinary}
+uses	10	{name="t", index=39, line=8, column=5, role=Bound, code=Ordinary}
+uses	11	{name="i", index=48, line=9, column=10, role=Bound, code=Ordinary}
+uses	12	{name="i", index=54, line=9, column=22, role=Read, code=Ordinary}
+uses	13	{name="i", index=58, line=9, column=31, role=Updated, code=Ordinary}
+uses	14	{name="t", index=62, line=10, column=3, role=Updated, code=Ordinary}
+uses	15	{name="console", index=67, line=12, column=1, role=Read, code=Ordinary}
+uses	16	{name="log", index=69, line=12, column=9, role=Field, code=Ordinary}
+uses	17	{name="t", index=71, line=12, column=13, role=Read, code=Ordinary}
+uses	18	{name="length", index=73, line=12, column=15, role=Field, code=Ordinary}
+uses	19	{name="u", index=77, line=13, column=5, role=Bound, code=Ordinary}
+uses	20	{name="n", index=84, line=14, column=5, role=Bound, code=Ordinary}
+uses	21	{name="n", index=92, line=15, column=8, role=Read, code=Ordinary}
+uses	22	{name="u", index=97, line=16, column=3, role=Updated, code=Ordinary}
+uses	23	{name="toNumber", index=99, line=16, column=8, role=Read, code=Ordinary}
+uses	24	{name="n", index=101, line=16, column=17, role=Read, code=Ordinary}
+uses	25	{name="u", index=106, line=17, column=3, role=Updated, code=Ordinary}
+uses	26	{name="n", index=110, line=18, column=3, role=Updated, code=Ordinary}
+uses	27	{name="console", index=114, line=20, column=1, role=Read, code=Ordinary}
+uses	28	{name="log", index=116, line=20, column=9, role=Field, code=Ordinary}
+uses	29	{name="u", index=118, line=20, column=13, role=Read, code=Ordinary}
+uses	30	{name="console", index=121, line=21, column=1, role=Read, code=Ordinary}
+uses	31	{name="log", index=123, line=21, column=9, role=Field, code=Ordinary}
+uses	32	{name="console", index=155, line=22, column=1, role=Read, code=Ordinary}
+uses	33	{name="log", index=157, line=22, column=9, role=Field, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	3
+loops	0	{first=7, past=31}
+loops	1	{first=45, past=67}
+loops	2	{first=90, past=114}
+bodies	0
+loop_bodies	3
+loop_bodies	0	{line=4, first=23, past=31}
+loop_bodies	1	{line=9, first=61, past=67}
+loop_bodies	2	{line=15, first=96, past=114}
+sites	9
+sites	0	{index=26, kind=GrownBy("s")}
+sites	1	{index=33, kind=Called("log")}
+sites	2	{index=62, kind=Grown("t")}
+sites	3	{index=69, kind=Called("log")}
+sites	4	{index=97, kind=Grown("u")}
+sites	5	{index=106, kind=Grown("u")}
+sites	6	{index=116, kind=Called("log")}
+sites	7	{index=123, kind=Called("log")}
+sites	8	{index=157, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	0
+bodies_typed	0
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	6
+typed_names	0	{index=1, shape=string, text="string"}
+typed_names	1	{index=10, shape=i32, text="i32"}
+typed_names	2	{index=39, shape=string, text="string"}
+typed_names	3	{index=48, shape=i32, text="i32"}
+typed_names	4	{index=77, shape=string, text="string"}
+typed_names	5	{index=84, shape=i32, text="i32"}
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

@@ -1,0 +1,106 @@
+kava-reader 1
+file	"boolean-functions.kava"
+strip_edits	0
+checked_edits	0
+body_wraps	0
+uses	52
+uses	0	{name="is_even", index=1, line=3, column=10, role=Bound, code=Ordinary}
+uses	1	{name="n", index=3, line=3, column=18, role=Bound, code=Ordinary}
+uses	2	{name="n", index=7, line=4, column=10, role=Read, code=Ordinary}
+uses	3	{name="choose", index=15, line=6, column=10, role=Bound, code=Ordinary}
+uses	4	{name="flag", index=17, line=6, column=17, role=Bound, code=Ordinary}
+uses	5	{name="a", index=19, line=6, column=23, role=Bound, code=Ordinary}
+uses	6	{name="b", index=21, line=6, column=26, role=Bound, code=Ordinary}
+uses	7	{name="flag", index=26, line=7, column=7, role=Read, code=Ordinary}
+uses	8	{name="a", index=29, line=7, column=20, role=Read, code=Ordinary}
+uses	9	{name="b", index=32, line=8, column=10, role=Read, code=Ordinary}
+uses	10	{name="both", index=36, line=10, column=10, role=Bound, code=Ordinary}
+uses	11	{name="x", index=38, line=10, column=15, role=Bound, code=Ordinary}
+uses	12	{name="y", index=40, line=10, column=18, role=Bound, code=Ordinary}
+uses	13	{name="x", index=44, line=11, column=10, role=Read, code=Ordinary}
+uses	14	{name="y", index=46, line=11, column=15, role=Read, code=Ordinary}
+uses	15	{name="negate", index=50, line=13, column=10, role=Bound, code=Ordinary}
+uses	16	{name="b", index=52, line=13, column=17, role=Bound, code=Ordinary}
+uses	17	{name="b", index=57, line=14, column=11, role=Read, code=Ordinary}
+uses	18	{name="DEBUG", index=61, line=16, column=7, role=Bound, code=Ordinary}
+uses	19	{name="debugging", index=68, line=17, column=10, role=Bound, code=Ordinary}
+uses	20	{name="DEBUG", index=73, line=18, column=10, role=Read, code=Ordinary}
+uses	21	{name="evens", index=77, line=20, column=5, role=Bound, code=Ordinary}
+uses	22	{name="i", index=84, line=21, column=10, role=Bound, code=Ordinary}
+uses	23	{name="i", index=88, line=21, column=17, role=Read, code=Ordinary}
+uses	24	{name="i", index=92, line=21, column=25, role=Updated, code=Ordinary}
+uses	25	{name="even", index=97, line=22, column=9, role=Bound, code=Ordinary}
+uses	26	{name="is_even", index=99, line=22, column=16, role=Read, code=Ordinary}
+uses	27	{name="i", index=101, line=22, column=24, role=Read, code=Ordinary}
+uses	28	{name="even", index=106, line=23, column=7, role=Read, code=Ordinary}
+uses	29	{name="evens", index=108, line=23, column=13, role=Updated, code=Ordinary}
+uses	30	{name="console", index=112, line=25, column=1, role=Read, code=Ordinary}
+uses	31	{name="log", index=114, line=25, column=9, role=Field, code=Ordinary}
+uses	32	{name="evens", index=116, line=25, column=13, role=Read, code=Ordinary}
+uses	33	{name="is_even", index=118, line=25, column=20, role=Read, code=Ordinary}
+uses	34	{name="is_even", index=123, line=25, column=32, role=Read, code=Ordinary}
+uses	35	{name="console", index=129, line=26, column=1, role=Read, code=Ordinary}
+uses	36	{name="log", index=131, line=26, column=9, role=Field, code=Ordinary}
+uses	37	{name="choose", index=133, line=26, column=13, role=Read, code=Ordinary}
+uses	38	{name="choose", index=142, line=26, column=33, role=Read, code=Ordinary}
+uses	39	{name="choose", index=151, line=26, column=54, role=Read, code=Ordinary}
+uses	40	{name="is_even", index=153, line=26, column=61, role=Read, code=Ordinary}
+uses	41	{name="console", index=164, line=27, column=1, role=Read, code=Ordinary}
+uses	42	{name="log", index=166, line=27, column=9, role=Field, code=Ordinary}
+uses	43	{name="both", index=168, line=27, column=13, role=Read, code=Ordinary}
+uses	44	{name="both", index=175, line=27, column=31, role=Read, code=Ordinary}
+uses	45	{name="negate", index=182, line=27, column=50, role=Read, code=Ordinary}
+uses	46	{name="negate", index=187, line=27, column=65, role=Read, code=Ordinary}
+uses	47	{name="negate", index=189, line=27, column=72, role=Read, code=Ordinary}
+uses	48	{name="console", index=196, line=28, column=1, role=Read, code=Ordinary}
+uses	49	{name="log", index=198, line=28, column=9, role=Field, code=Ordinary}
+uses	50	{name="debugging", index=200, line=28, column=13, role=Read, code=Ordinary}
+uses	51	{name="debugging", index=205, line=28, column=27, role=Read, code=Ordinary}
+constants	2
+constants	0	61
+constants	1	97
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=81, past=112}
+bodies	5
+bodies	0	{first=6, past=13}
+bodies	1	{first=24, past=34}
+bodies	2	{first=43, past=48}
+bodies	3	{first=55, past=59}
+bodies	4	{first=72, past=75}
+loop_bodies	1
+loop_bodies	0	{line=21, first=95, past=112}
+sites	4
+sites	0	{index=114, kind=Called("log")}
+sites	1	{index=131, kind=Called("log")}
+sites	2	{index=166, kind=Called("log")}
+sites	3	{index=198, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	5
+functions	0	{name="is_even", first=6, past=13}
+functions	1	{name="choose", first=24, past=34}
+functions	2	{name="both", first=43, past=48}
+functions	3	{name="negate", first=55, past=59}
+functions	4	{name="debugging", first=72, past=75}
+bodies_typed	5
+bodies_typed	0	{first=6, past=13, typed=false}
+bodies_typed	1	{first=24, past=34, typed=false}
+bodies_typed	2	{first=43, past=48, typed=false}
+bodies_typed	3	{first=55, past=59, typed=false}
+bodies_typed	4	{first=72, past=75, typed=false}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

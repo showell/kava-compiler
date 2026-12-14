@@ -1,0 +1,58 @@
+kava-reader 1
+file	"sort-records-named.kava"
+strip_edits	2
+strip_edits	0	{start=396, end=432, text=""}
+strip_edits	1	{start=496, end=506, text=""}
+checked_edits	3
+checked_edits	0	{start=396, end=432, text=""}
+checked_edits	1	{start=496, end=506, text=""}
+checked_edits	2	{start=550, end=550, text=" if (!((Array.isArray(people) && people.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"id\", \"age\"]) && $kava_is_i64($kava_item_1.id) && $kava_is_i32($kava_item_1.age)))))) $kava_fail(\"kava: type people: Person[] failed (sort-records-named.kava, line 10)\");"}
+body_wraps	0
+uses	15
+uses	0	{name="byAge", index=14, line=6, column=10, role=Bound, code=Ordinary}
+uses	1	{name="a", index=16, line=6, column=16, role=Bound, code=Ordinary}
+uses	2	{name="b", index=18, line=6, column=19, role=Bound, code=Ordinary}
+uses	3	{name="a", index=22, line=7, column=10, role=Read, code=Ordinary}
+uses	4	{name="age", index=24, line=7, column=12, role=Field, code=Ordinary}
+uses	5	{name="b", index=26, line=7, column=18, role=Read, code=Ordinary}
+uses	6	{name="age", index=28, line=7, column=20, role=Field, code=Ordinary}
+uses	7	{name="people", index=32, line=10, column=7, role=Bound, code=Ordinary}
+uses	8	{name="people", index=60, line=11, column=1, role=Read, code=Ordinary}
+uses	9	{name="sort", index=62, line=11, column=8, role=Field, code=Ordinary}
+uses	10	{name="byAge", index=64, line=11, column=13, role=Read, code=Ordinary}
+uses	11	{name="console", index=67, line=12, column=1, role=Read, code=Ordinary}
+uses	12	{name="log", index=69, line=12, column=9, role=Field, code=Ordinary}
+uses	13	{name="people", index=71, line=12, column=13, role=Read, code=Ordinary}
+uses	14	{name="length", index=73, line=12, column=20, role=Field, code=Ordinary}
+constants	1
+constants	0	32
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=21, past=30}
+loop_bodies	0
+sites	2
+sites	0	{index=62, kind=Called("sort")}
+sites	1	{index=69, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="byAge", first=21, past=30}
+bodies_typed	1
+bodies_typed	0	{first=21, past=30, typed=false}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	1
+typed_names	0	{index=32, shape=Items(Record([("id", i64), ("age", i32)])), text="Person[]"}
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

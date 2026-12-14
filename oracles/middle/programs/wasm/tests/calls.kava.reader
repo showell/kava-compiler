@@ -1,0 +1,98 @@
+kava-reader 1
+file	"calls.kava"
+strip_edits	0
+checked_edits	0
+body_wraps	0
+uses	45
+uses	0	{name="square", index=1, line=3, column=10, role=Bound, code=Ordinary}
+uses	1	{name="x", index=3, line=3, column=17, role=Bound, code=Ordinary}
+uses	2	{name="x", index=7, line=4, column=10, role=Read, code=Ordinary}
+uses	3	{name="x", index=9, line=4, column=14, role=Read, code=Ordinary}
+uses	4	{name="hypotenuse_squared", index=13, line=6, column=10, role=Bound, code=Ordinary}
+uses	5	{name="a", index=15, line=6, column=29, role=Bound, code=Ordinary}
+uses	6	{name="b", index=17, line=6, column=32, role=Bound, code=Ordinary}
+uses	7	{name="square", index=21, line=7, column=10, role=Read, code=Ordinary}
+uses	8	{name="a", index=23, line=7, column=17, role=Read, code=Ordinary}
+uses	9	{name="square", index=26, line=7, column=22, role=Read, code=Ordinary}
+uses	10	{name="b", index=28, line=7, column=29, role=Read, code=Ordinary}
+uses	11	{name="is_even", index=33, line=9, column=10, role=Bound, code=Ordinary}
+uses	12	{name="n", index=35, line=9, column=18, role=Bound, code=Ordinary}
+uses	13	{name="n", index=40, line=10, column=7, role=Read, code=Ordinary}
+uses	14	{name="is_odd", index=48, line=11, column=10, role=Read, code=Ordinary}
+uses	15	{name="n", index=50, line=11, column=17, role=Read, code=Ordinary}
+uses	16	{name="is_odd", index=57, line=13, column=10, role=Bound, code=Ordinary}
+uses	17	{name="n", index=59, line=13, column=17, role=Bound, code=Ordinary}
+uses	18	{name="n", index=64, line=14, column=7, role=Read, code=Ordinary}
+uses	19	{name="is_even", index=72, line=15, column=10, role=Read, code=Ordinary}
+uses	20	{name="n", index=74, line=15, column=18, role=Read, code=Ordinary}
+uses	21	{name="mean", index=81, line=17, column=10, role=Bound, code=Ordinary}
+uses	22	{name="a", index=83, line=17, column=15, role=Bound, code=Ordinary}
+uses	23	{name="b", index=85, line=17, column=18, role=Bound, code=Ordinary}
+uses	24	{name="c", index=87, line=17, column=21, role=Bound, code=Ordinary}
+uses	25	{name="a", index=92, line=18, column=11, role=Read, code=Ordinary}
+uses	26	{name="b", index=94, line=18, column=15, role=Read, code=Ordinary}
+uses	27	{name="c", index=96, line=18, column=19, role=Read, code=Ordinary}
+uses	28	{name="console", index=102, line=20, column=1, role=Read, code=Ordinary}
+uses	29	{name="log", index=104, line=20, column=9, role=Field, code=Ordinary}
+uses	30	{name="hypotenuse_squared", index=106, line=20, column=13, role=Read, code=Ordinary}
+uses	31	{name="console", index=114, line=21, column=1, role=Read, code=Ordinary}
+uses	32	{name="log", index=116, line=21, column=9, role=Field, code=Ordinary}
+uses	33	{name="is_even", index=118, line=21, column=13, role=Read, code=Ordinary}
+uses	34	{name="is_odd", index=123, line=21, column=26, role=Read, code=Ordinary}
+uses	35	{name="is_even", index=128, line=21, column=37, role=Read, code=Ordinary}
+uses	36	{name="console", index=134, line=22, column=1, role=Read, code=Ordinary}
+uses	37	{name="log", index=136, line=22, column=9, role=Field, code=Ordinary}
+uses	38	{name="mean", index=138, line=22, column=13, role=Read, code=Ordinary}
+uses	39	{name="console", index=148, line=23, column=1, role=Read, code=Ordinary}
+uses	40	{name="log", index=150, line=23, column=9, role=Field, code=Ordinary}
+uses	41	{name="triple", index=152, line=23, column=13, role=Read, code=Ordinary}
+uses	42	{name="triple", index=159, line=24, column=10, role=Bound, code=Ordinary}
+uses	43	{name="x", index=161, line=24, column=17, role=Bound, code=Ordinary}
+uses	44	{name="x", index=167, line=25, column=14, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	6
+bodies	0	{first=6, past=11}
+bodies	1	{first=20, past=31}
+bodies	2	{first=38, past=55}
+bodies	3	{first=62, past=79}
+bodies	4	{first=90, past=101}
+bodies	5	{first=164, past=169}
+loop_bodies	0
+sites	4
+sites	0	{index=104, kind=Called("log")}
+sites	1	{index=116, kind=Called("log")}
+sites	2	{index=136, kind=Called("log")}
+sites	3	{index=150, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	6
+functions	0	{name="square", first=6, past=11}
+functions	1	{name="hypotenuse_squared", first=20, past=31}
+functions	2	{name="is_even", first=38, past=55}
+functions	3	{name="is_odd", first=62, past=79}
+functions	4	{name="mean", first=90, past=101}
+functions	5	{name="triple", first=164, past=169}
+bodies_typed	6
+bodies_typed	0	{first=6, past=11, typed=false}
+bodies_typed	1	{first=20, past=31, typed=false}
+bodies_typed	2	{first=38, past=55, typed=false}
+bodies_typed	3	{first=62, past=79, typed=false}
+bodies_typed	4	{first=90, past=101, typed=false}
+bodies_typed	5	{first=164, past=169, typed=false}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

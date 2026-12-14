@@ -1,0 +1,81 @@
+kava-reader 1
+file	"contract-divisor-unknown.kava"
+strip_edits	7
+strip_edits	0	{start=327, end=332, text=""}
+strip_edits	1	{start=333, end=338, text=""}
+strip_edits	2	{start=338, end=356, text=""}
+strip_edits	3	{start=389, end=394, text=""}
+strip_edits	4	{start=397, end=402, text=""}
+strip_edits	5	{start=403, end=408, text=""}
+strip_edits	6	{start=408, end=436, text=""}
+checked_edits	11
+checked_edits	0	{start=327, end=332, text=""}
+checked_edits	1	{start=333, end=338, text=""}
+checked_edits	2	{start=338, end=356, text=""}
+checked_edits	3	{start=361, end=367, text="{ const result ="}
+checked_edits	4	{start=370, end=370, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-divisor-unknown.kava, line 2)\"); return result; }"}
+checked_edits	5	{start=389, end=394, text=""}
+checked_edits	6	{start=397, end=402, text=""}
+checked_edits	7	{start=403, end=408, text=""}
+checked_edits	8	{start=408, end=436, text=""}
+checked_edits	9	{start=441, end=447, text="{ const result ="}
+checked_edits	10	{start=470, end=470, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (contract-divisor-unknown.kava, line 5)\"); return result; }"}
+body_wraps	0
+uses	16
+uses	0	{name="small", index=1, line=2, column=10, role=Bound, code=Ordinary}
+uses	1	{name="q", index=3, line=2, column=16, role=Bound, code=Ordinary}
+uses	2	{name="q", index=10, line=2, column=38, role=Read, code=Clausal}
+uses	3	{name="q", index=15, line=3, column=10, role=Read, code=Ordinary}
+uses	4	{name="share", index=19, line=5, column=10, role=Bound, code=Ordinary}
+uses	5	{name="a", index=21, line=5, column=16, role=Bound, code=Ordinary}
+uses	6	{name="b", index=25, line=5, column=24, role=Bound, code=Ordinary}
+uses	7	{name="a", index=34, line=5, column=51, role=Read, code=Clausal}
+uses	8	{name="a", index=36, line=5, column=56, role=Read, code=Clausal}
+uses	9	{name="small", index=41, line=6, column=10, role=Read, code=Ordinary}
+uses	10	{name="divTrunc", index=43, line=6, column=16, role=Read, code=Ordinary}
+uses	11	{name="a", index=45, line=6, column=25, role=Read, code=Ordinary}
+uses	12	{name="b", index=47, line=6, column=28, role=Read, code=Ordinary}
+uses	13	{name="console", index=52, line=8, column=1, role=Read, code=Ordinary}
+uses	14	{name="log", index=54, line=8, column=9, role=Field, code=Ordinary}
+uses	15	{name="share", index=56, line=8, column=13, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	2
+bodies	0	{first=14, past=17}
+bodies	1	{first=40, past=51}
+loop_bodies	0
+sites	1
+sites	0	{index=54, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	2
+functions	0	{name="small", first=14, past=17}
+functions	1	{name="share", first=40, past=51}
+bodies_typed	2
+bodies_typed	0	{first=14, past=17, typed=true}
+bodies_typed	1	{first=40, past=51, typed=true}
+edge_guards	2
+edge_guards	0	{name="small", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type q: i64", line=2}]}
+edge_guards	1	{name="share", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type a: i64", line=5}, {position=1, test="$kava_is_i64($kava_a[1])", what="type b: i64", line=5}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	2
+contracted_functions	0	{site=0, name="small", parameters=[{name="q", shape=Typed(i64, "i64")}], clauses=[{word=Requires, text="q <= 100", at=9}]}
+contracted_functions	1	{site=18, name="share", parameters=[{name="a", shape=Typed(i64, "i64")}, {name="b", shape=Typed(i64, "i64")}], clauses=[{word=Requires, text="0 <= a && a <= 100", at=31}]}
+typed_names	0
+signatures	2
+signatures	0	{site=0, parameters=[{name="q", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
+signatures	1	{site=18, parameters=[{name="a", shape=Typed(i64, "i64"), rest=false}, {name="b", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
+typed_parameters	3
+typed_parameters	0	{index=3, shape=i64}
+typed_parameters	1	{index=21, shape=i64}
+typed_parameters	2	{index=25, shape=i64}
+typed_fields	0
+tree_cuts	0
+expects	0

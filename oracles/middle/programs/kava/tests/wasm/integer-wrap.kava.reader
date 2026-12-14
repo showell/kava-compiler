@@ -1,0 +1,133 @@
+kava-reader 1
+file	"integer-wrap.kava"
+strip_edits	9
+strip_edits	0	{start=433, end=443, text=""}
+strip_edits	1	{start=616, end=624, text=""}
+strip_edits	2	{start=712, end=719, text=""}
+strip_edits	3	{start=790, end=797, text=""}
+strip_edits	4	{start=847, end=855, text=""}
+strip_edits	5	{start=867, end=872, text=""}
+strip_edits	6	{start=909, end=914, text=""}
+strip_edits	7	{start=1063, end=1068, text=""}
+strip_edits	8	{start=1084, end=1089, text=""}
+checked_edits	17
+checked_edits	0	{start=433, end=443, text=""}
+checked_edits	1	{start=607, end=607, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type xs: number[] failed (integer-wrap.kava, line 8)\");"}
+checked_edits	2	{start=616, end=624, text=""}
+checked_edits	3	{start=630, end=630, text=" if (!(typeof line === \"string\")) $kava_fail(\"kava: type line: string failed (integer-wrap.kava, line 9)\");"}
+checked_edits	4	{start=712, end=719, text=""}
+checked_edits	5	{start=776, end=776, text=" if (!((Array.isArray(tops) && tops.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type tops: i32[] failed (integer-wrap.kava, line 12)\");"}
+checked_edits	6	{start=790, end=797, text=""}
+checked_edits	7	{start=833, end=833, text=" if (!((Array.isArray(bottoms) && bottoms.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type bottoms: i32[] failed (integer-wrap.kava, line 13)\");"}
+checked_edits	8	{start=847, end=855, text=""}
+checked_edits	9	{start=861, end=861, text=" if (!(typeof quotients === \"string\")) $kava_fail(\"kava: type quotients: string failed (integer-wrap.kava, line 14)\");"}
+checked_edits	10	{start=867, end=872, text=""}
+checked_edits	11	{start=877, end=877, text=" if (!($kava_is_i64(k))) $kava_fail(\"kava: type k: i64 failed (integer-wrap.kava, line 15)\");"}
+checked_edits	12	{start=909, end=914, text=""}
+checked_edits	13	{start=919, end=919, text=" if (!($kava_is_i64(j))) $kava_fail(\"kava: type j: i64 failed (integer-wrap.kava, line 17)\");"}
+checked_edits	14	{start=1063, end=1068, text=""}
+checked_edits	15	{start=1073, end=1073, text=" if (!($kava_is_i32(h))) $kava_fail(\"kava: type h: i32 failed (integer-wrap.kava, line 25)\");"}
+checked_edits	16	{start=1084, end=1089, text=""}
+body_wraps	0
+uses	48
+uses	0	{name="xs", index=1, line=8, column=7, role=Bound, code=Ordinary}
+uses	1	{name="NaN", index=44, line=8, column=157, role=Read, code=Ordinary}
+uses	2	{name="Infinity", index=46, line=8, column=162, role=Read, code=Ordinary}
+uses	3	{name="Infinity", index=49, line=8, column=173, role=Read, code=Ordinary}
+uses	4	{name="line", index=53, line=9, column=5, role=Bound, code=Ordinary}
+uses	5	{name="x", index=62, line=10, column=12, role=Bound, code=Ordinary}
+uses	6	{name="xs", index=64, line=10, column=17, role=Read, code=Ordinary}
+uses	7	{name="line", index=66, line=10, column=21, role=Assigned, code=Ordinary}
+uses	8	{name="line", index=68, line=10, column=28, role=Read, code=Ordinary}
+uses	9	{name="wrapI32", index=72, line=10, column=41, role=Read, code=Ordinary}
+uses	10	{name="x", index=74, line=10, column=49, role=Read, code=Ordinary}
+uses	11	{name="console", index=77, line=11, column=1, role=Read, code=Ordinary}
+uses	12	{name="log", index=79, line=11, column=9, role=Field, code=Ordinary}
+uses	13	{name="line", index=81, line=11, column=13, role=Read, code=Ordinary}
+uses	14	{name="tops", index=85, line=12, column=7, role=Bound, code=Ordinary}
+uses	15	{name="bottoms", index=119, line=13, column=7, role=Bound, code=Ordinary}
+uses	16	{name="quotients", index=150, line=14, column=5, role=Bound, code=Ordinary}
+uses	17	{name="k", index=157, line=15, column=5, role=Bound, code=Ordinary}
+uses	18	{name="a", index=166, line=16, column=12, role=Bound, code=Ordinary}
+uses	19	{name="tops", index=168, line=16, column=17, role=Read, code=Ordinary}
+uses	20	{name="j", index=172, line=17, column=7, role=Bound, code=Ordinary}
+uses	21	{name="b", index=181, line=18, column=14, role=Bound, code=Ordinary}
+uses	22	{name="bottoms", index=183, line=18, column=19, role=Read, code=Ordinary}
+uses	23	{name="j", index=188, line=19, column=9, role=Read, code=Ordinary}
+uses	24	{name="k", index=190, line=19, column=15, role=Read, code=Ordinary}
+uses	25	{name="quotients", index=192, line=19, column=18, role=Assigned, code=Ordinary}
+uses	26	{name="quotients", index=194, line=19, column=30, role=Read, code=Ordinary}
+uses	27	{name="divFloor", index=198, line=19, column=48, role=Read, code=Ordinary}
+uses	28	{name="a", index=200, line=19, column=57, role=Read, code=Ordinary}
+uses	29	{name="b", index=202, line=19, column=60, role=Read, code=Ordinary}
+uses	30	{name="j", index=205, line=20, column=5, role=Updated, code=Ordinary}
+uses	31	{name="k", index=209, line=22, column=3, role=Updated, code=Ordinary}
+uses	32	{name="console", index=213, line=24, column=1, role=Read, code=Ordinary}
+uses	33	{name="log", index=215, line=24, column=9, role=Field, code=Ordinary}
+uses	34	{name="quotients", index=217, line=24, column=13, role=Read, code=Ordinary}
+uses	35	{name="h", index=221, line=25, column=5, role=Bound, code=Ordinary}
+uses	36	{name="i", index=230, line=26, column=10, role=Bound, code=Ordinary}
+uses	37	{name="i", index=236, line=26, column=22, role=Read, code=Ordinary}
+uses	38	{name="i", index=240, line=26, column=32, role=Updated, code=Ordinary}
+uses	39	{name="h", index=243, line=26, column=37, role=Assigned, code=Ordinary}
+uses	40	{name="wrapI32", index=245, line=26, column=41, role=Read, code=Ordinary}
+uses	41	{name="toNumber", index=247, line=26, column=49, role=Read, code=Ordinary}
+uses	42	{name="h", index=249, line=26, column=58, role=Read, code=Ordinary}
+uses	43	{name="toNumber", index=254, line=26, column=68, role=Read, code=Ordinary}
+uses	44	{name="i", index=256, line=26, column=77, role=Read, code=Ordinary}
+uses	45	{name="console", index=260, line=27, column=1, role=Read, code=Ordinary}
+uses	46	{name="log", index=262, line=27, column=9, role=Field, code=Ordinary}
+uses	47	{name="h", index=264, line=27, column=13, role=Read, code=Ordinary}
+constants	6
+constants	0	1
+constants	1	62
+constants	2	85
+constants	3	119
+constants	4	166
+constants	5	181
+ghost_names	0
+ghost_fields	0
+loops	4
+loops	0	{first=59, past=77}
+loops	1	{first=178, past=209}
+loops	2	{first=163, past=213}
+loops	3	{first=227, past=260}
+bodies	0
+loop_bodies	4
+loop_bodies	0	{line=10, first=66, past=77}
+loop_bodies	1	{line=18, first=185, past=209}
+loop_bodies	2	{line=16, first=170, past=213}
+loop_bodies	3	{line=26, first=243, past=260}
+sites	5
+sites	0	{index=68, kind=GrownBy("line")}
+sites	1	{index=79, kind=Called("log")}
+sites	2	{index=194, kind=GrownBy("quotients")}
+sites	3	{index=215, kind=Called("log")}
+sites	4	{index=262, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	0
+bodies_typed	0
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	9
+typed_names	0	{index=1, shape=Items(number), text="number[]"}
+typed_names	1	{index=53, shape=string, text="string"}
+typed_names	2	{index=85, shape=Items(i32), text="i32[]"}
+typed_names	3	{index=119, shape=Items(i32), text="i32[]"}
+typed_names	4	{index=150, shape=string, text="string"}
+typed_names	5	{index=157, shape=i64, text="i64"}
+typed_names	6	{index=172, shape=i64, text="i64"}
+typed_names	7	{index=221, shape=i32, text="i32"}
+typed_names	8	{index=230, shape=i32, text="i32"}
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

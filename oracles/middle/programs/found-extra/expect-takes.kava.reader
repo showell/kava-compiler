@@ -1,0 +1,54 @@
+kava-reader 1
+file	"expect-takes.kava"
+strip_edits	2
+strip_edits	0	{start=95, end=99, text=""}
+strip_edits	1	{start=132, end=136, text=""}
+checked_edits	3
+checked_edits	0	{start=95, end=99, text=""}
+checked_edits	1	{start=99, end=104, text="let"}
+checked_edits	2	{start=132, end=136, text=""}
+body_wraps	0
+uses	12
+uses	0	{name="m", index=2, line=2, column=11, role=Bound, code=Ordinary}
+uses	1	{name="Map", index=5, line=2, column=19, role=Read, code=Ordinary}
+uses	2	{name="s", index=20, line=3, column=9, role=Bound, code=Ordinary}
+uses	3	{name="m", index=25, line=4, column=8, role=Read, code=Ordinary}
+uses	4	{name="take", index=27, line=4, column=10, role=Field, code=Ordinary}
+uses	5	{name="length", index=32, line=4, column=20, role=Field, code=Ordinary}
+uses	6	{name="s", index=36, line=5, column=1, role=Updated, code=Ordinary}
+uses	7	{name="console", index=40, line=6, column=1, role=Read, code=Ordinary}
+uses	8	{name="log", index=42, line=6, column=9, role=Field, code=Ordinary}
+uses	9	{name="m", index=44, line=6, column=13, role=Read, code=Ordinary}
+uses	10	{name="size", index=46, line=6, column=15, role=Field, code=Ordinary}
+uses	11	{name="s", index=48, line=6, column=21, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	0
+loop_bodies	0
+sites	3
+sites	0	{index=27, kind=Called("take")}
+sites	1	{index=36, kind=Grown("s")}
+sites	2	{index=42, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	0
+bodies_typed	0
+edge_guards	0
+owned_declared	2
+owned_declared	0	{index=2, fixed=true}
+owned_declared	1	{index=20, fixed=false}
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	1
+expects	0	{keyword=24, past=36, span={start=149, end=181, first={line=4, column=1}, past={line=4, column=33}}}

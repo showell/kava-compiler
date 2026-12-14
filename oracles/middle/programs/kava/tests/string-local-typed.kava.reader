@@ -1,0 +1,62 @@
+kava-reader 1
+file	"string-local-typed.kava"
+strip_edits	3
+strip_edits	0	{start=156, end=161, text=""}
+strip_edits	1	{start=175, end=183, text=""}
+strip_edits	2	{start=200, end=205, text=""}
+checked_edits	5
+checked_edits	0	{start=156, end=161, text=""}
+checked_edits	1	{start=166, end=166, text=" if (!($kava_is_i32(SIZE))) $kava_fail(\"kava: type SIZE: i32 failed (string-local-typed.kava, line 3)\");"}
+checked_edits	2	{start=175, end=183, text=""}
+checked_edits	3	{start=189, end=189, text=" if (!(typeof text === \"string\")) $kava_fail(\"kava: type text: string failed (string-local-typed.kava, line 4)\");"}
+checked_edits	4	{start=200, end=205, text=""}
+body_wraps	0
+uses	13
+uses	0	{name="SIZE", index=1, line=3, column=7, role=Bound, code=Ordinary}
+uses	1	{name="text", index=8, line=4, column=5, role=Bound, code=Ordinary}
+uses	2	{name="i", index=17, line=5, column=10, role=Bound, code=Ordinary}
+uses	3	{name="i", index=23, line=5, column=22, role=Read, code=Ordinary}
+uses	4	{name="SIZE", index=25, line=5, column=26, role=Read, code=Ordinary}
+uses	5	{name="i", index=27, line=5, column=32, role=Updated, code=Ordinary}
+uses	6	{name="text", index=30, line=5, column=37, role=Updated, code=Ordinary}
+uses	7	{name="console", index=34, line=6, column=1, role=Read, code=Ordinary}
+uses	8	{name="log", index=36, line=6, column=9, role=Field, code=Ordinary}
+uses	9	{name="text", index=38, line=6, column=13, role=Read, code=Ordinary}
+uses	10	{name="slice", index=40, line=6, column=18, role=Field, code=Ordinary}
+uses	11	{name="text", index=44, line=6, column=27, role=Read, code=Ordinary}
+uses	12	{name="indexOf", index=46, line=6, column=32, role=Field, code=Ordinary}
+constants	1
+constants	0	1
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=14, past=34}
+bodies	0
+loop_bodies	1
+loop_bodies	0	{line=5, first=30, past=34}
+sites	4
+sites	0	{index=30, kind=Grown("text")}
+sites	1	{index=36, kind=Called("log")}
+sites	2	{index=40, kind=Called("slice")}
+sites	3	{index=46, kind=Called("indexOf")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	0
+bodies_typed	0
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	3
+typed_names	0	{index=1, shape=i32, text="i32"}
+typed_names	1	{index=8, shape=string, text="string"}
+typed_names	2	{index=17, shape=i32, text="i32"}
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

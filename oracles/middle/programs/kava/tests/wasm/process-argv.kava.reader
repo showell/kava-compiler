@@ -1,0 +1,89 @@
+kava-reader 1
+file	"process-argv.kava"
+strip_edits	4
+strip_edits	0	{start=171, end=181, text=""}
+strip_edits	1	{start=234, end=239, text=""}
+strip_edits	2	{start=298, end=306, text=""}
+strip_edits	3	{start=322, end=327, text=""}
+checked_edits	6
+checked_edits	0	{start=171, end=181, text=""}
+checked_edits	1	{start=197, end=197, text=" if (!((Array.isArray(args) && args.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type args: string[] failed (process-argv.kava, line 4)\");"}
+checked_edits	2	{start=234, end=239, text=""}
+checked_edits	3	{start=298, end=306, text=""}
+checked_edits	4	{start=311, end=311, text=" if (!(typeof total === \"number\")) $kava_fail(\"kava: type total: number failed (process-argv.kava, line 7)\");"}
+checked_edits	5	{start=322, end=327, text=""}
+body_wraps	0
+uses	34
+uses	0	{name="args", index=1, line=4, column=7, role=Bound, code=Ordinary}
+uses	1	{name="process", index=7, line=4, column=24, role=Read, code=Ordinary}
+uses	2	{name="argv", index=9, line=4, column=32, role=Field, code=Ordinary}
+uses	3	{name="console", index=11, line=5, column=1, role=Read, code=Ordinary}
+uses	4	{name="log", index=13, line=5, column=9, role=Field, code=Ordinary}
+uses	5	{name="args", index=15, line=5, column=13, role=Read, code=Ordinary}
+uses	6	{name="length", index=17, line=5, column=18, role=Field, code=Ordinary}
+uses	7	{name="i", index=23, line=6, column=10, role=Bound, code=Ordinary}
+uses	8	{name="i", index=29, line=6, column=22, role=Read, code=Ordinary}
+uses	9	{name="args", index=31, line=6, column=26, role=Read, code=Ordinary}
+uses	10	{name="length", index=33, line=6, column=31, role=Field, code=Ordinary}
+uses	11	{name="i", index=35, line=6, column=39, role=Updated, code=Ordinary}
+uses	12	{name="console", index=38, line=6, column=44, role=Read, code=Ordinary}
+uses	13	{name="log", index=40, line=6, column=52, role=Field, code=Ordinary}
+uses	14	{name="args", index=42, line=6, column=56, role=Read, code=Ordinary}
+uses	15	{name="i", index=44, line=6, column=61, role=Read, code=Ordinary}
+uses	16	{name="total", index=49, line=7, column=5, role=Bound, code=Ordinary}
+uses	17	{name="i", index=58, line=8, column=10, role=Bound, code=Ordinary}
+uses	18	{name="i", index=64, line=8, column=22, role=Read, code=Ordinary}
+uses	19	{name="args", index=66, line=8, column=26, role=Read, code=Ordinary}
+uses	20	{name="length", index=68, line=8, column=31, role=Field, code=Ordinary}
+uses	21	{name="i", index=70, line=8, column=39, role=Updated, code=Ordinary}
+uses	22	{name="total", index=73, line=8, column=44, role=Updated, code=Ordinary}
+uses	23	{name="Number", index=75, line=8, column=53, role=Read, code=Ordinary}
+uses	24	{name="args", index=77, line=8, column=60, role=Read, code=Ordinary}
+uses	25	{name="i", index=79, line=8, column=65, role=Read, code=Ordinary}
+uses	26	{name="console", index=83, line=9, column=1, role=Read, code=Ordinary}
+uses	27	{name="log", index=85, line=9, column=9, role=Field, code=Ordinary}
+uses	28	{name="total", index=87, line=9, column=13, role=Read, code=Ordinary}
+uses	29	{name="console", index=90, line=10, column=1, role=Read, code=Ordinary}
+uses	30	{name="log", index=92, line=10, column=9, role=Field, code=Ordinary}
+uses	31	{name="Number", index=94, line=10, column=13, role=Read, code=Ordinary}
+uses	32	{name="Number", index=99, line=10, column=30, role=Read, code=Ordinary}
+uses	33	{name="Number", index=104, line=10, column=43, role=Read, code=Ordinary}
+constants	1
+constants	0	1
+ghost_names	0
+ghost_fields	0
+loops	2
+loops	0	{first=20, past=48}
+loops	1	{first=55, past=83}
+bodies	0
+loop_bodies	2
+loop_bodies	0	{line=6, first=38, past=48}
+loop_bodies	1	{line=8, first=73, past=83}
+sites	5
+sites	0	{index=13, kind=Called("log")}
+sites	1	{index=40, kind=Called("log")}
+sites	2	{index=73, kind=Grown("total")}
+sites	3	{index=85, kind=Called("log")}
+sites	4	{index=92, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	0
+bodies_typed	0
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	4
+typed_names	0	{index=1, shape=Items(string), text="string[]"}
+typed_names	1	{index=23, shape=i64, text="i64"}
+typed_names	2	{index=49, shape=number, text="number"}
+typed_names	3	{index=58, shape=i64, text="i64"}
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

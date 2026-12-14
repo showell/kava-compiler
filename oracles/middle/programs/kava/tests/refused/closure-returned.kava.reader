@@ -1,0 +1,76 @@
+kava-reader 1
+file	"closure-returned.kava"
+strip_edits	1
+strip_edits	0	{start=741, end=748, text=""}
+checked_edits	2
+checked_edits	0	{start=741, end=748, text=""}
+checked_edits	1	{start=754, end=754, text=" if (!((Array.isArray(sums) && sums.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type sums: i32[] failed (closure-returned.kava, line 16)\");"}
+body_wraps	0
+uses	23
+uses	0	{name="makeChecksum", index=1, line=4, column=10, role=Bound, code=Ordinary}
+uses	1	{name="sum", index=6, line=5, column=7, role=Bound, code=Ordinary}
+uses	2	{name="text", index=14, line=7, column=9, role=Bound, code=Ordinary}
+uses	3	{name="ch", index=20, line=8, column=18, role=Bound, code=Ordinary}
+uses	4	{name="text", index=22, line=8, column=24, role=Read, code=Ordinary}
+uses	5	{name="sum", index=24, line=8, column=30, role=Assigned, code=Ordinary}
+uses	6	{name="sum", index=27, line=8, column=37, role=Read, code=Ordinary}
+uses	7	{name="ch", index=31, line=8, column=48, role=Read, code=Ordinary}
+uses	8	{name="charCodeAt", index=33, line=8, column=51, role=Field, code=Ordinary}
+uses	9	{name="sum", index=48, line=10, column=18, role=Read, code=Ordinary}
+uses	10	{name="checksum", index=54, line=14, column=7, role=Bound, code=Ordinary}
+uses	11	{name="makeChecksum", index=56, line=14, column=18, role=Read, code=Ordinary}
+uses	12	{name="checksum", index=60, line=15, column=1, role=Read, code=Ordinary}
+uses	13	{name="add", index=62, line=15, column=10, role=Field, code=Ordinary}
+uses	14	{name="sums", index=68, line=16, column=7, role=Bound, code=Ordinary}
+uses	15	{name="sums", index=77, line=17, column=1, role=Read, code=Ordinary}
+uses	16	{name="push", index=79, line=17, column=6, role=Field, code=Ordinary}
+uses	17	{name="checksum", index=81, line=17, column=11, role=Read, code=Ordinary}
+uses	18	{name="value", index=83, line=17, column=20, role=Field, code=Ordinary}
+uses	19	{name="console", index=88, line=18, column=1, role=Read, code=Ordinary}
+uses	20	{name="log", index=90, line=18, column=9, role=Field, code=Ordinary}
+uses	21	{name="sums", index=92, line=18, column=13, role=Read, code=Ordinary}
+uses	22	{name="join", index=94, line=18, column=18, role=Field, code=Ordinary}
+constants	3
+constants	0	20
+constants	1	54
+constants	2	68
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=17, past=41}
+bodies	3
+bodies	0	{first=17, past=41}
+bodies	1	{first=48, past=49}
+bodies	2	{first=5, past=52}
+loop_bodies	1
+loop_bodies	0	{line=8, first=24, past=41}
+sites	6
+sites	0	{index=33, kind=Called("charCodeAt")}
+sites	1	{index=62, kind=Called("add")}
+sites	2	{index=79, kind=Called("push")}
+sites	3	{index=83, kind=Called("value")}
+sites	4	{index=90, kind=Called("log")}
+sites	5	{index=94, kind=Called("join")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="makeChecksum", first=5, past=52}
+bodies_typed	3
+bodies_typed	0	{first=17, past=41, typed=false}
+bodies_typed	1	{first=48, past=49, typed=false}
+bodies_typed	2	{first=5, past=52, typed=false}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	1
+typed_names	0	{index=68, shape=Items(i32), text="i32[]"}
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

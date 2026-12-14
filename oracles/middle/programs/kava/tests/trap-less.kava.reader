@@ -1,0 +1,67 @@
+kava-reader 1
+file	"trap-less.kava"
+strip_edits	4
+strip_edits	0	{start=179, end=184, text=""}
+strip_edits	1	{start=187, end=192, text=""}
+strip_edits	2	{start=193, end=198, text=""}
+strip_edits	3	{start=232, end=237, text=""}
+checked_edits	7
+checked_edits	0	{start=179, end=184, text=""}
+checked_edits	1	{start=187, end=192, text=""}
+checked_edits	2	{start=193, end=198, text=""}
+checked_edits	3	{start=203, end=209, text="{ const result ="}
+checked_edits	4	{start=216, end=216, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (trap-less.kava, line 3)\"); return result; }"}
+checked_edits	5	{start=232, end=237, text=""}
+checked_edits	6	{start=257, end=257, text=" if (!($kava_is_i64(safest))) $kava_fail(\"kava: type safest: i64 failed (trap-less.kava, line 7)\");"}
+body_wraps	0
+uses	14
+uses	0	{name="less", index=1, line=3, column=10, role=Bound, code=Ordinary}
+uses	1	{name="a", index=3, line=3, column=15, role=Bound, code=Ordinary}
+uses	2	{name="b", index=7, line=3, column=23, role=Bound, code=Ordinary}
+uses	3	{name="a", index=15, line=4, column=10, role=Read, code=Ordinary}
+uses	4	{name="b", index=17, line=4, column=14, role=Read, code=Ordinary}
+uses	5	{name="safest", index=21, line=7, column=7, role=Bound, code=Ordinary}
+uses	6	{name="console", index=27, line=8, column=1, role=Read, code=Ordinary}
+uses	7	{name="log", index=29, line=8, column=9, role=Field, code=Ordinary}
+uses	8	{name="less", index=31, line=8, column=13, role=Read, code=Ordinary}
+uses	9	{name="safest", index=34, line=8, column=19, role=Read, code=Ordinary}
+uses	10	{name="console", index=42, line=9, column=1, role=Read, code=Ordinary}
+uses	11	{name="log", index=44, line=9, column=9, role=Field, code=Ordinary}
+uses	12	{name="less", index=46, line=9, column=13, role=Read, code=Ordinary}
+uses	13	{name="safest", index=49, line=9, column=19, role=Read, code=Ordinary}
+constants	1
+constants	0	21
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=14, past=19}
+loop_bodies	0
+sites	2
+sites	0	{index=29, kind=Called("log")}
+sites	1	{index=44, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="less", first=14, past=19}
+bodies_typed	1
+bodies_typed	0	{first=14, past=19, typed=true}
+edge_guards	1
+edge_guards	0	{name="less", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type a: i64", line=3}, {position=1, test="$kava_is_i64($kava_a[1])", what="type b: i64", line=3}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	1
+typed_names	0	{index=21, shape=i64, text="i64"}
+signatures	1
+signatures	0	{site=0, parameters=[{name="a", shape=Typed(i64, "i64"), rest=false}, {name="b", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
+typed_parameters	2
+typed_parameters	0	{index=3, shape=i64}
+typed_parameters	1	{index=7, shape=i64}
+typed_fields	0
+tree_cuts	0
+expects	0

@@ -1,0 +1,58 @@
+kava-reader 1
+file	"versioning-refused.kava"
+strip_edits	0
+checked_edits	0
+body_wraps	0
+uses	19
+uses	0	{name="f", index=1, line=6, column=10, role=Bound, code=Ordinary}
+uses	1	{name="a", index=3, line=6, column=12, role=Bound, code=Ordinary}
+uses	2	{name="s", index=7, line=7, column=7, role=Bound, code=Ordinary}
+uses	3	{name="i", index=14, line=8, column=12, role=Bound, code=Ordinary}
+uses	4	{name="i", index=18, line=8, column=19, role=Read, code=Ordinary}
+uses	5	{name="a", index=20, line=8, column=23, role=Read, code=Ordinary}
+uses	6	{name="length", index=22, line=8, column=25, role=Field, code=Ordinary}
+uses	7	{name="i", index=24, line=8, column=33, role=Updated, code=Ordinary}
+uses	8	{name="p", index=29, line=9, column=11, role=Bound, code=Ordinary}
+uses	9	{name="a", index=32, line=9, column=16, role=Read, code=Ordinary}
+uses	10	{name="i", index=34, line=9, column=18, role=Read, code=Ordinary}
+uses	11	{name="s", index=38, line=10, column=5, role=Assigned, code=Ordinary}
+uses	12	{name="s", index=40, line=10, column=9, role=Read, code=Ordinary}
+uses	13	{name="p", index=42, line=10, column=13, role=Read, code=Ordinary}
+uses	14	{name="x", index=47, line=10, column=18, role=Field, code=Ordinary}
+uses	15	{name="s", index=51, line=12, column=10, role=Read, code=Ordinary}
+uses	16	{name="console", index=54, line=14, column=1, role=Read, code=Ordinary}
+uses	17	{name="log", index=56, line=14, column=9, role=Field, code=Ordinary}
+uses	18	{name="f", index=58, line=14, column=13, role=Read, code=Ordinary}
+constants	1
+constants	0	29
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=11, past=50}
+bodies	1
+bodies	0	{first=6, past=53}
+loop_bodies	1
+loop_bodies	0	{line=8, first=27, past=50}
+sites	2
+sites	0	{index=40, kind=GrownBy("s")}
+sites	1	{index=56, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="f", first=6, past=53}
+bodies_typed	1
+bodies_typed	0	{first=6, past=53, typed=false}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

@@ -1,0 +1,57 @@
+kava-reader 1
+file	"concat-other-type.kava"
+strip_edits	3
+strip_edits	0	{start=319, end=326, text=""}
+strip_edits	1	{start=330, end=337, text=""}
+strip_edits	2	{start=338, end=345, text=""}
+checked_edits	5
+checked_edits	0	{start=319, end=326, text=""}
+checked_edits	1	{start=330, end=337, text=""}
+checked_edits	2	{start=338, end=345, text=""}
+checked_edits	3	{start=350, end=356, text="{ const result ="}
+checked_edits	4	{start=371, end=371, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type result: i64[] failed (concat-other-type.kava, line 4)\"); return result; }"}
+body_wraps	0
+uses	9
+uses	0	{name="joined", index=1, line=4, column=10, role=Bound, code=Ordinary}
+uses	1	{name="xs", index=3, line=4, column=17, role=Bound, code=Ordinary}
+uses	2	{name="ys", index=9, line=4, column=28, role=Bound, code=Ordinary}
+uses	3	{name="xs", index=21, line=5, column=10, role=Read, code=Ordinary}
+uses	4	{name="concat", index=23, line=5, column=13, role=Field, code=Ordinary}
+uses	5	{name="ys", index=25, line=5, column=20, role=Read, code=Ordinary}
+uses	6	{name="console", index=29, line=7, column=1, role=Read, code=Ordinary}
+uses	7	{name="log", index=31, line=7, column=9, role=Field, code=Ordinary}
+uses	8	{name="joined", index=33, line=7, column=13, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=20, past=28}
+loop_bodies	0
+sites	2
+sites	0	{index=23, kind=Called("concat")}
+sites	1	{index=31, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="joined", first=20, past=28}
+bodies_typed	1
+bodies_typed	0	{first=20, past=28, typed=true}
+edge_guards	1
+edge_guards	0	{name="joined", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=4}, {position=1, test="(Array.isArray($kava_a[1]) && $kava_a[1].every(($kava_item_1) => $kava_is_i32($kava_item_1)))", what="type ys: i32[]", line=4}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	1
+signatures	0	{site=0, parameters=[{name="xs", shape=Typed(Items(i64), "i64[]"), rest=false}, {name="ys", shape=Typed(Items(i32), "i32[]"), rest=false}], result=Typed(Items(i64), "i64[]")}
+typed_parameters	2
+typed_parameters	0	{index=3, shape=Items(i64)}
+typed_parameters	1	{index=9, shape=Items(i32)}
+typed_fields	0
+tree_cuts	0
+expects	0

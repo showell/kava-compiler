@@ -1,0 +1,62 @@
+kava-reader 1
+file	"turtle_spiral.kava"
+strip_edits	0
+checked_edits	0
+body_wraps	0
+uses	23
+uses	0	{name="STEPS", index=1, line=2, column=7, role=Bound, code=Ordinary}
+uses	1	{name="GROWTH", index=6, line=3, column=7, role=Bound, code=Ordinary}
+uses	2	{name="TURN", index=11, line=4, column=7, role=Bound, code=Ordinary}
+uses	3	{name="HUE_STEP", index=16, line=5, column=7, role=Bound, code=Ordinary}
+uses	4	{name="LINE_WIDTH", index=21, line=6, column=7, role=Bound, code=Ordinary}
+uses	5	{name="background", index=25, line=8, column=1, role=Read, code=Ordinary}
+uses	6	{name="i", index=33, line=9, column=10, role=Bound, code=Ordinary}
+uses	7	{name="i", index=37, line=9, column=17, role=Read, code=Ordinary}
+uses	8	{name="STEPS", index=39, line=9, column=21, role=Read, code=Ordinary}
+uses	9	{name="i", index=41, line=9, column=28, role=Updated, code=Ordinary}
+uses	10	{name="stroke", index=45, line=10, column=3, role=Read, code=Ordinary}
+uses	11	{name="i", index=48, line=10, column=17, role=Read, code=Ordinary}
+uses	12	{name="HUE_STEP", index=50, line=10, column=21, role=Read, code=Ordinary}
+uses	13	{name="LINE_WIDTH", index=53, line=10, column=44, role=Read, code=Ordinary}
+uses	14	{name="forward", index=56, line=11, column=3, role=Read, code=Ordinary}
+uses	15	{name="i", index=58, line=11, column=11, role=Read, code=Ordinary}
+uses	16	{name="GROWTH", index=60, line=11, column=15, role=Read, code=Ordinary}
+uses	17	{name="turn", index=63, line=12, column=3, role=Read, code=Ordinary}
+uses	18	{name="TURN", index=65, line=12, column=8, role=Read, code=Ordinary}
+uses	19	{name="console", index=69, line=14, column=1, role=Read, code=Ordinary}
+uses	20	{name="log", index=71, line=14, column=9, role=Field, code=Ordinary}
+uses	21	{name="STEPS", index=76, line=14, column=44, role=Read, code=Ordinary}
+uses	22	{name="TURN", index=78, line=14, column=52, role=Read, code=Ordinary}
+constants	5
+constants	0	1
+constants	1	6
+constants	2	11
+constants	3	16
+constants	4	21
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=30, past=69}
+bodies	0
+loop_bodies	1
+loop_bodies	0	{line=9, first=44, past=69}
+sites	1
+sites	0	{index=71, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	0
+bodies_typed	0
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

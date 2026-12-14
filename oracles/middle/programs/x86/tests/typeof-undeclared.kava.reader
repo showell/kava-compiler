@@ -1,0 +1,64 @@
+kava-reader 1
+file	"typeof-undeclared.kava"
+strip_edits	0
+checked_edits	0
+body_wraps	0
+uses	24
+uses	0	{name="console", index=0, line=3, column=1, role=Read, code=Ordinary}
+uses	1	{name="log", index=2, line=3, column=9, role=Field, code=Ordinary}
+uses	2	{name="nothingHere", index=5, line=3, column=20, role=Read, code=Ordinary}
+uses	3	{name="console", index=8, line=4, column=1, role=Read, code=Ordinary}
+uses	4	{name="log", index=10, line=4, column=9, role=Field, code=Ordinary}
+uses	5	{name="nothingHere", index=13, line=4, column=20, role=Read, code=Ordinary}
+uses	6	{name="t", index=23, line=5, column=7, role=Bound, code=Ordinary}
+uses	7	{name="alsoNothing", index=26, line=5, column=18, role=Read, code=Ordinary}
+uses	8	{name="console", index=28, line=6, column=1, role=Read, code=Ordinary}
+uses	9	{name="log", index=30, line=6, column=9, role=Field, code=Ordinary}
+uses	10	{name="t", index=32, line=6, column=13, role=Read, code=Ordinary}
+uses	11	{name="t", index=34, line=6, column=16, role=Read, code=Ordinary}
+uses	12	{name="length", index=36, line=6, column=18, role=Field, code=Ordinary}
+uses	13	{name="f", index=40, line=7, column=10, role=Bound, code=Ordinary}
+uses	14	{name="missingInside", index=46, line=7, column=30, role=Read, code=Ordinary}
+uses	15	{name="console", index=49, line=8, column=1, role=Read, code=Ordinary}
+uses	16	{name="log", index=51, line=8, column=9, role=Field, code=Ordinary}
+uses	17	{name="f", index=53, line=8, column=13, role=Read, code=Ordinary}
+uses	18	{name="f", index=58, line=8, column=25, role=Read, code=Ordinary}
+uses	19	{name="console", index=61, line=11, column=1, role=Read, code=Ordinary}
+uses	20	{name="log", index=63, line=11, column=9, role=Field, code=Ordinary}
+uses	21	{name="parseInt", index=66, line=11, column=20, role=Read, code=Ordinary}
+uses	22	{name="isNaN", index=69, line=11, column=37, role=Read, code=Ordinary}
+uses	23	{name="window", index=72, line=11, column=51, role=Read, code=Ordinary}
+constants	1
+constants	0	23
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=44, past=48}
+loop_bodies	0
+sites	5
+sites	0	{index=2, kind=Called("log")}
+sites	1	{index=10, kind=Called("log")}
+sites	2	{index=30, kind=Called("log")}
+sites	3	{index=51, kind=Called("log")}
+sites	4	{index=63, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="f", first=44, past=48}
+bodies_typed	1
+bodies_typed	0	{first=44, past=48, typed=false}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

@@ -1,0 +1,57 @@
+kava-reader 1
+file	"holes-e07_tagged_template.kava"
+strip_edits	1
+strip_edits	0	{start=137, end=144, text=""}
+checked_edits	2
+checked_edits	0	{start=137, end=144, text=""}
+checked_edits	1	{start=150, end=150, text=" if (!((Array.isArray(XS) && XS.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type XS: i64[] failed (holes-e07_tagged_template.kava, line 2)\");"}
+body_wraps	0
+uses	14
+uses	0	{name="XS", index=1, line=2, column=7, role=Bound, code=Ordinary}
+uses	1	{name="tag", index=11, line=3, column=10, role=Bound, code=Ordinary}
+uses	2	{name="strings", index=13, line=3, column=14, role=Bound, code=Ordinary}
+uses	3	{name="a", index=15, line=3, column=23, role=Bound, code=Ordinary}
+uses	4	{name="a", index=18, line=4, column=3, role=Read, code=Ordinary}
+uses	5	{name="length", index=20, line=4, column=5, role=FieldWritten, code=Ordinary}
+uses	6	{name="u", index=29, line=7, column=10, role=Bound, code=Ordinary}
+uses	7	{name="tag", index=34, line=8, column=10, role=Read, code=Ordinary}
+uses	8	{name="XS", index=36, line=8, column=16, role=Read, code=Ordinary}
+uses	9	{name="u", index=40, line=10, column=1, role=Read, code=Ordinary}
+uses	10	{name="console", index=44, line=11, column=1, role=Read, code=Ordinary}
+uses	11	{name="log", index=46, line=11, column=9, role=Field, code=Ordinary}
+uses	12	{name="XS", index=48, line=11, column=13, role=Read, code=Ordinary}
+uses	13	{name="length", index=50, line=11, column=16, role=Field, code=Ordinary}
+constants	1
+constants	0	1
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	2
+bodies	0	{first=18, past=27}
+bodies	1	{first=33, past=39}
+loop_bodies	0
+sites	1
+sites	0	{index=46, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	2
+functions	0	{name="tag", first=18, past=27}
+functions	1	{name="u", first=33, past=39}
+bodies_typed	2
+bodies_typed	0	{first=18, past=27, typed=false}
+bodies_typed	1	{first=33, past=39, typed=false}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	1
+typed_names	0	{index=1, shape=Items(i64), text="i64[]"}
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

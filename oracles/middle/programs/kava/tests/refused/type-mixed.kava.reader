@@ -1,0 +1,48 @@
+kava-reader 1
+file	"type-mixed.kava"
+strip_edits	2
+strip_edits	0	{start=302, end=307, text=""}
+strip_edits	1	{start=320, end=328, text=""}
+checked_edits	4
+checked_edits	0	{start=302, end=307, text=""}
+checked_edits	1	{start=312, end=312, text=" if (!($kava_is_i64(a))) $kava_fail(\"kava: type a: i64 failed (type-mixed.kava, line 4)\");"}
+checked_edits	2	{start=320, end=328, text=""}
+checked_edits	3	{start=335, end=335, text=" if (!(typeof b === \"number\")) $kava_fail(\"kava: type b: number failed (type-mixed.kava, line 5)\");"}
+body_wraps	0
+uses	6
+uses	0	{name="a", index=1, line=4, column=7, role=Bound, code=Ordinary}
+uses	1	{name="b", index=8, line=5, column=7, role=Bound, code=Ordinary}
+uses	2	{name="console", index=14, line=6, column=1, role=Read, code=Ordinary}
+uses	3	{name="log", index=16, line=6, column=9, role=Field, code=Ordinary}
+uses	4	{name="a", index=18, line=6, column=13, role=Read, code=Ordinary}
+uses	5	{name="b", index=20, line=6, column=17, role=Read, code=Ordinary}
+constants	2
+constants	0	1
+constants	1	8
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	0
+loop_bodies	0
+sites	1
+sites	0	{index=16, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	0
+bodies_typed	0
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	2
+typed_names	0	{index=1, shape=i64, text="i64"}
+typed_names	1	{index=8, shape=number, text="number"}
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

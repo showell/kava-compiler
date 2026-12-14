@@ -1,0 +1,91 @@
+kava-reader 1
+file	"comparator-integer.kava"
+strip_edits	5
+strip_edits	0	{start=337, end=342, text=""}
+strip_edits	1	{start=345, end=350, text=""}
+strip_edits	2	{start=351, end=356, text=""}
+strip_edits	3	{start=387, end=394, text=""}
+strip_edits	4	{start=456, end=463, text=""}
+checked_edits	9
+checked_edits	0	{start=337, end=342, text=""}
+checked_edits	1	{start=345, end=350, text=""}
+checked_edits	2	{start=351, end=356, text=""}
+checked_edits	3	{start=361, end=367, text="{ const result ="}
+checked_edits	4	{start=374, end=374, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (comparator-integer.kava, line 5)\"); return result; }"}
+checked_edits	5	{start=387, end=394, text=""}
+checked_edits	6	{start=407, end=407, text=" if (!((Array.isArray(ids) && ids.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type ids: i64[] failed (comparator-integer.kava, line 9)\");"}
+checked_edits	7	{start=456, end=463, text=""}
+checked_edits	8	{start=479, end=479, text=" if (!((Array.isArray(ages) && ages.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type ages: i32[] failed (comparator-integer.kava, line 11)\");"}
+body_wraps	0
+uses	26
+uses	0	{name="descending", index=1, line=5, column=10, role=Bound, code=Ordinary}
+uses	1	{name="a", index=3, line=5, column=21, role=Bound, code=Ordinary}
+uses	2	{name="b", index=7, line=5, column=29, role=Bound, code=Ordinary}
+uses	3	{name="b", index=15, line=6, column=10, role=Read, code=Ordinary}
+uses	4	{name="a", index=17, line=6, column=14, role=Read, code=Ordinary}
+uses	5	{name="ids", index=21, line=9, column=7, role=Bound, code=Ordinary}
+uses	6	{name="ids", index=35, line=10, column=1, role=Read, code=Ordinary}
+uses	7	{name="sort", index=37, line=10, column=5, role=Field, code=Ordinary}
+uses	8	{name="a", index=40, line=10, column=11, role=Bound, code=Ordinary}
+uses	9	{name="b", index=42, line=10, column=14, role=Bound, code=Ordinary}
+uses	10	{name="descending", index=45, line=10, column=20, role=Read, code=Ordinary}
+uses	11	{name="a", index=47, line=10, column=31, role=Read, code=Ordinary}
+uses	12	{name="b", index=49, line=10, column=34, role=Read, code=Ordinary}
+uses	13	{name="ages", index=54, line=11, column=7, role=Bound, code=Ordinary}
+uses	14	{name="ages", index=68, line=12, column=1, role=Read, code=Ordinary}
+uses	15	{name="sort", index=70, line=12, column=6, role=Field, code=Ordinary}
+uses	16	{name="a", index=73, line=12, column=12, role=Bound, code=Ordinary}
+uses	17	{name="b", index=75, line=12, column=15, role=Bound, code=Ordinary}
+uses	18	{name="a", index=78, line=12, column=21, role=Read, code=Ordinary}
+uses	19	{name="b", index=80, line=12, column=25, role=Read, code=Ordinary}
+uses	20	{name="console", index=83, line=13, column=1, role=Read, code=Ordinary}
+uses	21	{name="log", index=85, line=13, column=9, role=Field, code=Ordinary}
+uses	22	{name="ids", index=87, line=13, column=13, role=Read, code=Ordinary}
+uses	23	{name="join", index=89, line=13, column=17, role=Field, code=Ordinary}
+uses	24	{name="ages", index=94, line=13, column=28, role=Read, code=Ordinary}
+uses	25	{name="join", index=96, line=13, column=33, role=Field, code=Ordinary}
+constants	2
+constants	0	21
+constants	1	54
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	3
+bodies	0	{first=14, past=19}
+bodies	1	{first=45, past=51}
+bodies	2	{first=78, past=81}
+loop_bodies	0
+sites	5
+sites	0	{index=37, kind=Called("sort")}
+sites	1	{index=70, kind=Called("sort")}
+sites	2	{index=85, kind=Called("log")}
+sites	3	{index=89, kind=Called("join")}
+sites	4	{index=96, kind=Called("join")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="descending", first=14, past=19}
+bodies_typed	3
+bodies_typed	0	{first=14, past=19, typed=true}
+bodies_typed	1	{first=45, past=51, typed=false}
+bodies_typed	2	{first=78, past=81, typed=false}
+edge_guards	1
+edge_guards	0	{name="descending", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type a: i64", line=5}, {position=1, test="$kava_is_i64($kava_a[1])", what="type b: i64", line=5}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	2
+typed_names	0	{index=21, shape=Items(i64), text="i64[]"}
+typed_names	1	{index=54, shape=Items(i32), text="i32[]"}
+signatures	1
+signatures	0	{site=0, parameters=[{name="a", shape=Typed(i64, "i64"), rest=false}, {name="b", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
+typed_parameters	2
+typed_parameters	0	{index=3, shape=i64}
+typed_parameters	1	{index=7, shape=i64}
+typed_fields	0
+tree_cuts	0
+expects	0

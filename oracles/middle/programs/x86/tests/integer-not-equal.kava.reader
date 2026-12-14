@@ -1,0 +1,105 @@
+kava-reader 1
+file	"integer-not-equal.kava"
+strip_edits	0
+checked_edits	0
+body_wraps	0
+uses	54
+uses	0	{name="main", index=1, line=8, column=10, role=Bound, code=Ordinary}
+uses	1	{name="seen", index=6, line=9, column=9, role=Bound, code=Ordinary}
+uses	2	{name="low", index=12, line=10, column=7, role=Bound, code=Ordinary}
+uses	3	{name="high", index=17, line=11, column=7, role=Bound, code=Ordinary}
+uses	4	{name="inside", index=22, line=12, column=7, role=Bound, code=Ordinary}
+uses	5	{name="apart", index=27, line=13, column=7, role=Bound, code=Ordinary}
+uses	6	{name="i", index=34, line=14, column=12, role=Bound, code=Ordinary}
+uses	7	{name="i", index=38, line=14, column=19, role=Read, code=Ordinary}
+uses	8	{name="i", index=42, line=14, column=26, role=Updated, code=Ordinary}
+uses	9	{name="i", index=48, line=15, column=9, role=Read, code=Ordinary}
+uses	10	{name="low", index=52, line=15, column=18, role=Assigned, code=Ordinary}
+uses	11	{name="low", index=54, line=15, column=24, role=Read, code=Ordinary}
+uses	12	{name="low", index=60, line=17, column=7, role=Assigned, code=Ordinary}
+uses	13	{name="low", index=62, line=17, column=13, role=Read, code=Ordinary}
+uses	14	{name="i", index=65, line=17, column=20, role=Read, code=Ordinary}
+uses	15	{name="seen", index=72, line=18, column=7, role=Read, code=Ordinary}
+uses	16	{name="push", index=74, line=18, column=12, role=Field, code=Ordinary}
+uses	17	{name="i", index=76, line=18, column=17, role=Read, code=Ordinary}
+uses	18	{name="i", index=84, line=20, column=9, role=Read, code=Ordinary}
+uses	19	{name="high", index=88, line=20, column=18, role=Assigned, code=Ordinary}
+uses	20	{name="high", index=90, line=20, column=25, role=Read, code=Ordinary}
+uses	21	{name="high", index=95, line=21, column=10, role=Assigned, code=Ordinary}
+uses	22	{name="high", index=97, line=21, column=17, role=Read, code=Ordinary}
+uses	23	{name="i", index=102, line=21, column=29, role=Read, code=Ordinary}
+uses	24	{name="i", index=109, line=22, column=9, role=Read, code=Ordinary}
+uses	25	{name="inside", index=113, line=22, column=18, role=Assigned, code=Ordinary}
+uses	26	{name="inside", index=115, line=22, column=27, role=Read, code=Ordinary}
+uses	27	{name="inside", index=120, line=23, column=10, role=Assigned, code=Ordinary}
+uses	28	{name="inside", index=122, line=23, column=19, role=Read, code=Ordinary}
+uses	29	{name="i", index=126, line=23, column=30, role=Read, code=Ordinary}
+uses	30	{name="i", index=136, line=23, column=49, role=Read, code=Ordinary}
+uses	31	{name="i", index=140, line=24, column=9, role=Read, code=Ordinary}
+uses	32	{name="apart", index=144, line=24, column=18, role=Assigned, code=Ordinary}
+uses	33	{name="apart", index=146, line=24, column=26, role=Read, code=Ordinary}
+uses	34	{name="i", index=149, line=24, column=35, role=Read, code=Ordinary}
+uses	35	{name="apart", index=157, line=25, column=10, role=Assigned, code=Ordinary}
+uses	36	{name="apart", index=159, line=25, column=18, role=Read, code=Ordinary}
+uses	37	{name="negative", index=165, line=27, column=9, role=Bound, code=Ordinary}
+uses	38	{name="j", index=173, line=28, column=12, role=Bound, code=Ordinary}
+uses	39	{name="j", index=178, line=28, column=20, role=Read, code=Ordinary}
+uses	40	{name="j", index=182, line=28, column=27, role=Updated, code=Ordinary}
+uses	41	{name="j", index=188, line=29, column=9, role=Read, code=Ordinary}
+uses	42	{name="negative", index=195, line=30, column=5, role=Read, code=Ordinary}
+uses	43	{name="push", index=197, line=30, column=14, role=Field, code=Ordinary}
+uses	44	{name="j", index=200, line=30, column=20, role=Read, code=Ordinary}
+uses	45	{name="console", index=209, line=32, column=3, role=Read, code=Ordinary}
+uses	46	{name="log", index=211, line=32, column=11, role=Field, code=Ordinary}
+uses	47	{name="low", index=213, line=32, column=15, role=Read, code=Ordinary}
+uses	48	{name="high", index=215, line=32, column=20, role=Read, code=Ordinary}
+uses	49	{name="inside", index=217, line=32, column=26, role=Read, code=Ordinary}
+uses	50	{name="apart", index=219, line=32, column=34, role=Read, code=Ordinary}
+uses	51	{name="seen", index=221, line=32, column=41, role=Read, code=Ordinary}
+uses	52	{name="negative", index=223, line=32, column=47, role=Read, code=Ordinary}
+uses	53	{name="main", index=227, line=35, column=1, role=Read, code=Ordinary}
+constants	2
+constants	0	6
+constants	1	165
+ghost_names	0
+ghost_fields	0
+loops	2
+loops	0	{first=31, past=164}
+loops	1	{first=170, past=209}
+bodies	1
+bodies	0	{first=5, past=226}
+loop_bodies	2
+loop_bodies	0	{line=14, first=45, past=164}
+loop_bodies	1	{line=28, first=185, past=209}
+sites	11
+sites	0	{index=54, kind=GrownBy("low")}
+sites	1	{index=62, kind=GrownBy("low")}
+sites	2	{index=74, kind=Called("push")}
+sites	3	{index=90, kind=GrownBy("high")}
+sites	4	{index=97, kind=GrownBy("high")}
+sites	5	{index=115, kind=GrownBy("inside")}
+sites	6	{index=122, kind=GrownBy("inside")}
+sites	7	{index=146, kind=GrownBy("apart")}
+sites	8	{index=159, kind=GrownBy("apart")}
+sites	9	{index=197, kind=Called("push")}
+sites	10	{index=211, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="main", first=5, past=226}
+bodies_typed	1
+bodies_typed	0	{first=5, past=226, typed=false}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

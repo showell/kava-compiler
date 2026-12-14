@@ -1,0 +1,171 @@
+kava-reader 1
+file	"examples.kava"
+strip_edits	10
+strip_edits	0	{start=312, end=322, text=""}
+strip_edits	1	{start=449, end=457, text=""}
+strip_edits	2	{start=458, end=469, text=""}
+strip_edits	3	{start=485, end=496, text=""}
+strip_edits	4	{start=515, end=520, text=""}
+strip_edits	5	{start=873, end=881, text=""}
+strip_edits	6	{start=882, end=887, text=""}
+strip_edits	7	{start=901, end=906, text=""}
+strip_edits	8	{start=1115, end=1123, text=""}
+strip_edits	9	{start=1124, end=1129, text=""}
+checked_edits	19
+checked_edits	0	{start=312, end=322, text=""}
+checked_edits	1	{start=368, end=368, text=" if (!((Array.isArray(MAPS) && MAPS.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type MAPS: string[] failed (examples.kava, line 6)\");"}
+checked_edits	2	{start=449, end=457, text=""}
+checked_edits	3	{start=458, end=469, text=""}
+checked_edits	4	{start=485, end=496, text=""}
+checked_edits	5	{start=502, end=502, text=" if (!((Array.isArray(cells) && cells.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type cells: boolean[] failed (examples.kava, line 10)\");"}
+checked_edits	6	{start=515, end=520, text=""}
+checked_edits	7	{start=666, end=672, text="{ const result ="}
+checked_edits	8	{start=679, end=679, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type result: boolean[] failed (examples.kava, line 9)\"); return result; }"}
+checked_edits	9	{start=873, end=881, text=""}
+checked_edits	10	{start=882, end=887, text=""}
+checked_edits	11	{start=901, end=906, text=""}
+checked_edits	12	{start=928, end=928, text=" if (!($kava_is_i64(end))) $kava_fail(\"kava: type end: i64 failed (examples.kava, line 24)\");"}
+checked_edits	13	{start=931, end=937, text="{ const result ="}
+checked_edits	14	{start=966, end=966, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (examples.kava, line 23)\"); return result; }"}
+checked_edits	15	{start=1115, end=1123, text=""}
+checked_edits	16	{start=1124, end=1129, text=""}
+checked_edits	17	{start=1134, end=1140, text="{ const result ="}
+checked_edits	18	{start=1187, end=1187, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (examples.kava, line 32)\"); return result; }"}
+body_wraps	0
+uses	61
+uses	0	{name="MAPS", index=1, line=6, column=7, role=Bound, code=Ordinary}
+uses	1	{name="process", index=7, line=6, column=24, role=Read, code=Ordinary}
+uses	2	{name="argv", index=9, line=6, column=32, role=Field, code=Ordinary}
+uses	3	{name="slice", index=11, line=6, column=37, role=Field, code=Ordinary}
+uses	4	{name="process", index=15, line=6, column=46, role=Read, code=Ordinary}
+uses	5	{name="argv", index=17, line=6, column=54, role=Field, code=Ordinary}
+uses	6	{name="length", index=19, line=6, column=59, role=Field, code=Ordinary}
+uses	7	{name="cells_of", index=23, line=9, column=10, role=Bound, code=Ordinary}
+uses	8	{name="text", index=25, line=9, column=19, role=Bound, code=Ordinary}
+uses	9	{name="cells", index=35, line=10, column=9, role=Bound, code=Ordinary}
+uses	10	{name="i", index=47, line=11, column=12, role=Bound, code=Ordinary}
+uses	11	{name="i", index=53, line=11, column=24, role=Read, code=Ordinary}
+uses	12	{name="text", index=55, line=11, column=28, role=Read, code=Ordinary}
+uses	13	{name="length", index=57, line=11, column=33, role=Field, code=Ordinary}
+uses	14	{name="i", index=59, line=11, column=41, role=Updated, code=Ordinary}
+uses	15	{name="c", index=64, line=12, column=11, role=Bound, code=Ordinary}
+uses	16	{name="text", index=66, line=12, column=15, role=Read, code=Ordinary}
+uses	17	{name="charAt", index=68, line=12, column=20, role=Field, code=Ordinary}
+uses	18	{name="i", index=70, line=12, column=27, role=Read, code=Ordinary}
+uses	19	{name="c", index=75, line=13, column=9, role=Read, code=Ordinary}
+uses	20	{name="cells", index=79, line=13, column=20, role=Read, code=Ordinary}
+uses	21	{name="push", index=81, line=13, column=26, role=Field, code=Ordinary}
+uses	22	{name="c", index=89, line=14, column=14, role=Read, code=Ordinary}
+uses	23	{name="cells", index=93, line=14, column=25, role=Read, code=Ordinary}
+uses	24	{name="push", index=95, line=14, column=31, role=Field, code=Ordinary}
+uses	25	{name="cells", index=102, line=16, column=10, role=Read, code=Ordinary}
+uses	26	{name="cells_of", index=106, line=20, column=8, role=Read, code=Ordinary}
+uses	27	{name="join", index=111, line=20, column=27, role=Field, code=Ordinary}
+uses	28	{name="width_of", index=119, line=23, column=10, role=Bound, code=Ordinary}
+uses	29	{name="text", index=121, line=23, column=19, role=Bound, code=Ordinary}
+uses	30	{name="end", index=129, line=24, column=9, role=Bound, code=Ordinary}
+uses	31	{name="text", index=133, line=24, column=20, role=Read, code=Ordinary}
+uses	32	{name="indexOf", index=135, line=24, column=25, role=Field, code=Ordinary}
+uses	33	{name="end", index=141, line=25, column=10, role=Read, code=Ordinary}
+uses	34	{name="text", index=145, line=25, column=20, role=Read, code=Ordinary}
+uses	35	{name="length", index=147, line=25, column=25, role=Field, code=Ordinary}
+uses	36	{name="end", index=149, line=25, column=34, role=Read, code=Ordinary}
+uses	37	{name="width_of", index=153, line=29, column=8, role=Read, code=Ordinary}
+uses	38	{name="squares_in", index=161, line=32, column=10, role=Bound, code=Ordinary}
+uses	39	{name="text", index=163, line=32, column=21, role=Bound, code=Ordinary}
+uses	40	{name="count_squares", index=171, line=33, column=10, role=Read, code=Ordinary}
+uses	41	{name="cells_of", index=173, line=33, column=24, role=Read, code=Ordinary}
+uses	42	{name="text", index=175, line=33, column=33, role=Read, code=Ordinary}
+uses	43	{name="width_of", index=178, line=33, column=40, role=Read, code=Ordinary}
+uses	44	{name="text", index=180, line=33, column=49, role=Read, code=Ordinary}
+uses	45	{name="squares_in", index=186, line=37, column=8, role=Read, code=Ordinary}
+uses	46	{name="squares_in", index=194, line=40, column=8, role=Read, code=Ordinary}
+uses	47	{name="squares_in", index=202, line=43, column=8, role=Read, code=Ordinary}
+uses	48	{name="squares_in", index=210, line=46, column=8, role=Read, code=Ordinary}
+uses	49	{name="squares_in", index=218, line=49, column=8, role=Read, code=Ordinary}
+uses	50	{name="squares_in", index=226, line=52, column=8, role=Read, code=Ordinary}
+uses	51	{name="squares_in", index=234, line=55, column=8, role=Read, code=Ordinary}
+uses	52	{name="squares_in", index=242, line=58, column=8, role=Read, code=Ordinary}
+uses	53	{name="squares_in", index=250, line=62, column=8, role=Read, code=Ordinary}
+uses	54	{name="squares_in", index=258, line=65, column=8, role=Read, code=Ordinary}
+uses	55	{name="map", index=268, line=67, column=12, role=Bound, code=Ordinary}
+uses	56	{name="MAPS", index=270, line=67, column=19, role=Read, code=Ordinary}
+uses	57	{name="console", index=272, line=67, column=25, role=Read, code=Ordinary}
+uses	58	{name="log", index=274, line=67, column=33, role=Field, code=Ordinary}
+uses	59	{name="squares_in", index=276, line=67, column=37, role=Read, code=Ordinary}
+uses	60	{name="map", index=278, line=67, column=48, role=Read, code=Ordinary}
+constants	5
+constants	0	1
+constants	1	35
+constants	2	64
+constants	3	129
+constants	4	268
+ghost_names	0
+ghost_fields	0
+loops	2
+loops	0	{first=44, past=101}
+loops	1	{first=265, past=282}
+bodies	3
+bodies	0	{first=34, past=104}
+bodies	1	{first=128, past=151}
+bodies	2	{first=170, past=184}
+loop_bodies	2
+loop_bodies	0	{line=11, first=62, past=101}
+loop_bodies	1	{line=67, first=272, past=282}
+sites	7
+sites	0	{index=11, kind=Called("slice")}
+sites	1	{index=68, kind=Called("charAt")}
+sites	2	{index=81, kind=Called("push")}
+sites	3	{index=95, kind=Called("push")}
+sites	4	{index=111, kind=Called("join")}
+sites	5	{index=135, kind=Called("indexOf")}
+sites	6	{index=274, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	3
+functions	0	{name="cells_of", first=34, past=104}
+functions	1	{name="width_of", first=128, past=151}
+functions	2	{name="squares_in", first=170, past=184}
+bodies_typed	3
+bodies_typed	0	{first=34, past=104, typed=true}
+bodies_typed	1	{first=128, past=151, typed=true}
+bodies_typed	2	{first=170, past=184, typed=true}
+edge_guards	3
+edge_guards	0	{name="cells_of", guards=[{position=0, test="typeof $kava_a[0] === \"string\"", what="type text: string", line=9}]}
+edge_guards	1	{name="width_of", guards=[{position=0, test="typeof $kava_a[0] === \"string\"", what="type text: string", line=23}]}
+edge_guards	2	{name="squares_in", guards=[{position=0, test="typeof $kava_a[0] === \"string\"", what="type text: string", line=32}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	4
+typed_names	0	{index=1, shape=Items(string), text="string[]"}
+typed_names	1	{index=35, shape=Items(boolean), text="boolean[]"}
+typed_names	2	{index=47, shape=i64, text="i64"}
+typed_names	3	{index=129, shape=i64, text="i64"}
+signatures	3
+signatures	0	{site=22, parameters=[{name="text", shape=Typed(string, "string"), rest=false}], result=Typed(Items(boolean), "boolean[]")}
+signatures	1	{site=118, parameters=[{name="text", shape=Typed(string, "string"), rest=false}], result=Typed(i64, "i64")}
+signatures	2	{site=160, parameters=[{name="text", shape=Typed(string, "string"), rest=false}], result=Typed(i64, "i64")}
+typed_parameters	3
+typed_parameters	0	{index=25, shape=string}
+typed_parameters	1	{index=121, shape=string}
+typed_parameters	2	{index=163, shape=string}
+typed_fields	0
+tree_cuts	0
+expects	12
+expects	0	{keyword=105, past=118, span={start=738, end=802, first={line=20, column=1}, past={line=20, column=65}}}
+expects	1	{keyword=152, past=160, span={start=1025, end=1057, first={line=29, column=1}, past={line=29, column=33}}}
+expects	2	{keyword=185, past=193, span={start=1251, end=1312, first={line=37, column=1}, past={line=37, column=62}}}
+expects	3	{keyword=193, past=201, span={start=1365, end=1426, first={line=40, column=1}, past={line=40, column=62}}}
+expects	4	{keyword=201, past=209, span={start=1464, end=1525, first={line=43, column=1}, past={line=43, column=62}}}
+expects	5	{keyword=209, past=217, span={start=1583, end=1644, first={line=46, column=1}, past={line=46, column=62}}}
+expects	6	{keyword=217, past=225, span={start=1707, end=1757, first={line=49, column=1}, past={line=49, column=51}}}
+expects	7	{keyword=225, past=233, span={start=1825, end=1886, first={line=52, column=1}, past={line=52, column=62}}}
+expects	8	{keyword=233, past=241, span={start=1956, end=2045, first={line=55, column=1}, past={line=55, column=90}}}
+expects	9	{keyword=241, past=249, span={start=2084, end=2145, first={line=58, column=1}, past={line=58, column=62}}}
+expects	10	{keyword=249, past=257, span={start=2273, end=2334, first={line=62, column=1}, past={line=62, column=62}}}
+expects	11	{keyword=257, past=265, span={start=2410, end=2472, first={line=65, column=1}, past={line=65, column=63}}}

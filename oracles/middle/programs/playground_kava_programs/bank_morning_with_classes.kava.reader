@@ -1,0 +1,222 @@
+kava-reader 1
+file	"bank_morning_with_classes.kava"
+strip_edits	0
+checked_edits	0
+body_wraps	0
+uses	132
+uses	0	{name="opened", index=1, line=7, column=7, role=Bound, code=Ordinary}
+uses	1	{name="Account", index=7, line=10, column=7, role=Bound, code=Ordinary}
+uses	2	{name="owner", index=11, line=11, column=15, role=Bound, code=Ordinary}
+uses	3	{name="balance", index=13, line=11, column=22, role=Bound, code=Ordinary}
+uses	4	{name="owner", index=20, line=13, column=10, role=FieldWritten, code=Ordinary}
+uses	5	{name="owner", index=22, line=13, column=18, role=Read, code=Ordinary}
+uses	6	{name="balance", index=26, line=14, column=10, role=FieldWritten, code=Ordinary}
+uses	7	{name="balance", index=28, line=14, column=20, role=Read, code=Ordinary}
+uses	8	{name="history", index=32, line=15, column=10, role=FieldWritten, code=Ordinary}
+uses	9	{name="opened", index=37, line=16, column=5, role=Read, code=Ordinary}
+uses	10	{name="push", index=39, line=16, column=12, role=Field, code=Ordinary}
+uses	11	{name="owner", index=41, line=16, column=17, role=Read, code=Ordinary}
+uses	12	{name="amount", index=47, line=18, column=11, role=Bound, code=Ordinary}
+uses	13	{name="balance", index=52, line=19, column=10, role=FieldWritten, code=Ordinary}
+uses	14	{name="amount", index=54, line=19, column=21, role=Read, code=Ordinary}
+uses	15	{name="history", index=58, line=20, column=10, role=Field, code=Ordinary}
+uses	16	{name="push", index=60, line=20, column=18, role=Field, code=Ordinary}
+uses	17	{name="amount", index=63, line=20, column=27, role=Read, code=Ordinary}
+uses	18	{name="amount", index=73, line=24, column=12, role=Bound, code=Ordinary}
+uses	19	{name="amount", index=78, line=25, column=9, role=Read, code=Ordinary}
+uses	20	{name="balance", index=82, line=25, column=23, role=Field, code=Ordinary}
+uses	21	{name="RangeError", index=87, line=26, column=17, role=Read, code=Ordinary}
+uses	22	{name="owner", index=92, line=26, column=36, role=Field, code=Ordinary}
+uses	23	{name="balance", index=96, line=26, column=59, role=Field, code=Ordinary}
+uses	24	{name="balance", index=103, line=28, column=10, role=FieldWritten, code=Ordinary}
+uses	25	{name="amount", index=105, line=28, column=21, role=Read, code=Ordinary}
+uses	26	{name="history", index=109, line=29, column=10, role=Field, code=Ordinary}
+uses	27	{name="push", index=111, line=29, column=18, role=Field, code=Ordinary}
+uses	28	{name="amount", index=114, line=29, column=27, role=Read, code=Ordinary}
+uses	29	{name="lines", index=127, line=34, column=11, role=Bound, code=Ordinary}
+uses	30	{name="history", index=131, line=34, column=24, role=Field, code=Ordinary}
+uses	31	{name="map", index=133, line=34, column=32, role=Field, code=Ordinary}
+uses	32	{name="entry", index=136, line=34, column=37, role=Bound, code=Ordinary}
+uses	33	{name="owner", index=142, line=34, column=55, role=Field, code=Ordinary}
+uses	34	{name="entry", index=144, line=34, column=65, role=Read, code=Ordinary}
+uses	35	{name="lines", index=149, line=35, column=12, role=Read, code=Ordinary}
+uses	36	{name="join", index=151, line=35, column=18, role=Field, code=Ordinary}
+uses	37	{name="from", index=160, line=38, column=18, role=Bound, code=Ordinary}
+uses	38	{name="to", index=162, line=38, column=24, role=Bound, code=Ordinary}
+uses	39	{name="amount", index=164, line=38, column=28, role=Bound, code=Ordinary}
+uses	40	{name="from", index=167, line=39, column=5, role=Read, code=Ordinary}
+uses	41	{name="withdraw", index=169, line=39, column=10, role=Field, code=Ordinary}
+uses	42	{name="amount", index=171, line=39, column=19, role=Read, code=Ordinary}
+uses	43	{name="to", index=174, line=40, column=5, role=Read, code=Ordinary}
+uses	44	{name="deposit", index=176, line=40, column=8, role=Field, code=Ordinary}
+uses	45	{name="amount", index=178, line=40, column=16, role=Read, code=Ordinary}
+uses	46	{name="Savings", index=184, line=45, column=7, role=Bound, code=Ordinary}
+uses	47	{name="Account", index=186, line=45, column=23, role=Read, code=Ordinary}
+uses	48	{name="owner", index=190, line=46, column=15, role=Bound, code=Ordinary}
+uses	49	{name="balance", index=192, line=46, column=22, role=Bound, code=Ordinary}
+uses	50	{name="rate", index=194, line=46, column=31, role=Bound, code=Ordinary}
+uses	51	{name="owner", index=199, line=47, column=11, role=Read, code=Ordinary}
+uses	52	{name="balance", index=201, line=47, column=18, role=Read, code=Ordinary}
+uses	53	{name="rate", index=206, line=48, column=10, role=FieldWritten, code=Ordinary}
+uses	54	{name="rate", index=208, line=48, column=17, role=Read, code=Ordinary}
+uses	55	{name="deposit", index=218, line=51, column=17, role=Field, code=Ordinary}
+uses	56	{name="Math", index=220, line=51, column=25, role=Read, code=Ordinary}
+uses	57	{name="round", index=222, line=51, column=30, role=Field, code=Ordinary}
+uses	58	{name="balance", index=226, line=51, column=41, role=Field, code=Ordinary}
+uses	59	{name="rate", index=230, line=51, column=56, role=Field, code=Ordinary}
+uses	60	{name="statement", index=243, line=54, column=21, role=Field, code=Ordinary}
+uses	61	{name="rate", index=249, line=54, column=53, role=Field, code=Ordinary}
+uses	62	{name="ada", index=257, line=59, column=7, role=Bound, code=Ordinary}
+uses	63	{name="Account", index=260, line=59, column=17, role=Read, code=Ordinary}
+uses	64	{name="bob", index=268, line=60, column=7, role=Bound, code=Ordinary}
+uses	65	{name="Savings", index=271, line=60, column=17, role=Read, code=Ordinary}
+uses	66	{name="ada", index=280, line=62, column=1, role=Read, code=Ordinary}
+uses	67	{name="deposit", index=282, line=62, column=5, role=Field, code=Ordinary}
+uses	68	{name="withdraw", index=287, line=62, column=17, role=Field, code=Ordinary}
+uses	69	{name="bob", index=292, line=63, column=1, role=Read, code=Ordinary}
+uses	70	{name="addInterest", index=294, line=63, column=5, role=Field, code=Ordinary}
+uses	71	{name="Savings", index=298, line=65, column=1, role=Read, code=Ordinary}
+uses	72	{name="between", index=300, line=65, column=9, role=Field, code=Ordinary}
+uses	73	{name="bob", index=302, line=65, column=17, role=Read, code=Ordinary}
+uses	74	{name="ada", index=304, line=65, column=22, role=Read, code=Ordinary}
+uses	75	{name="ada", index=311, line=68, column=3, role=Read, code=Ordinary}
+uses	76	{name="withdraw", index=313, line=68, column=7, role=Field, code=Ordinary}
+uses	77	{name="err", index=321, line=69, column=10, role=Bound, code=Ordinary}
+uses	78	{name="console", index=324, line=70, column=3, role=Read, code=Ordinary}
+uses	79	{name="log", index=326, line=70, column=11, role=Field, code=Ordinary}
+uses	80	{name="err", index=328, line=70, column=15, role=Read, code=Ordinary}
+uses	81	{name="name", index=330, line=70, column=19, role=Field, code=Ordinary}
+uses	82	{name="err", index=332, line=70, column=25, role=Read, code=Ordinary}
+uses	83	{name="message", index=334, line=70, column=29, role=Field, code=Ordinary}
+uses	84	{name="console", index=338, line=73, column=1, role=Read, code=Ordinary}
+uses	85	{name="log", index=340, line=73, column=9, role=Field, code=Ordinary}
+uses	86	{name="ada", index=342, line=73, column=13, role=Read, code=Ordinary}
+uses	87	{name="statement", index=344, line=73, column=17, role=Field, code=Ordinary}
+uses	88	{name="console", index=349, line=74, column=1, role=Read, code=Ordinary}
+uses	89	{name="log", index=351, line=74, column=9, role=Field, code=Ordinary}
+uses	90	{name="bob", index=353, line=74, column=13, role=Read, code=Ordinary}
+uses	91	{name="statement", index=355, line=74, column=17, role=Field, code=Ordinary}
+uses	92	{name="console", index=360, line=75, column=1, role=Read, code=Ordinary}
+uses	93	{name="log", index=362, line=75, column=9, role=Field, code=Ordinary}
+uses	94	{name="ada", index=366, line=75, column=26, role=Read, code=Ordinary}
+uses	95	{name="balance", index=368, line=75, column=30, role=Field, code=Ordinary}
+uses	96	{name="bob", index=370, line=75, column=39, role=Read, code=Ordinary}
+uses	97	{name="balance", index=372, line=75, column=43, role=Field, code=Ordinary}
+uses	98	{name="who", index=378, line=78, column=12, role=Bound, code=Ordinary}
+uses	99	{name="ada", index=381, line=78, column=20, role=Read, code=Ordinary}
+uses	100	{name="bob", index=383, line=78, column=25, role=Read, code=Ordinary}
+uses	101	{name="console", index=387, line=79, column=3, role=Read, code=Ordinary}
+uses	102	{name="log", index=389, line=79, column=11, role=Field, code=Ordinary}
+uses	103	{name="who", index=391, line=79, column=15, role=Read, code=Ordinary}
+uses	104	{name="owner", index=393, line=79, column=19, role=Field, code=Ordinary}
+uses	105	{name="who", index=395, line=79, column=26, role=Read, code=Ordinary}
+uses	106	{name="Account", index=397, line=79, column=41, role=Read, code=Ordinary}
+uses	107	{name="who", index=399, line=79, column=50, role=Read, code=Ordinary}
+uses	108	{name="Savings", index=401, line=79, column=65, role=Read, code=Ordinary}
+uses	109	{name="town", index=406, line=83, column=7, role=Bound, code=Ordinary}
+uses	110	{name="Array", index=408, line=83, column=14, role=Read, code=Ordinary}
+uses	111	{name="from", index=410, line=83, column=20, role=Field, code=Ordinary}
+uses	112	{name="_", index=419, line=83, column=41, role=Bound, code=Ordinary}
+uses	113	{name="i", index=421, line=83, column=44, role=Bound, code=Ordinary}
+uses	114	{name="Savings", index=425, line=83, column=54, role=Read, code=Ordinary}
+uses	115	{name="i", index=428, line=83, column=70, role=Read, code=Ordinary}
+uses	116	{name="i", index=434, line=83, column=82, role=Read, code=Ordinary}
+uses	117	{name="town", index=443, line=84, column=1, role=Read, code=Ordinary}
+uses	118	{name="forEach", index=445, line=84, column=6, role=Field, code=Ordinary}
+uses	119	{name="s", index=448, line=84, column=15, role=Bound, code=Ordinary}
+uses	120	{name="s", index=451, line=84, column=21, role=Read, code=Ordinary}
+uses	121	{name="addInterest", index=453, line=84, column=23, role=Field, code=Ordinary}
+uses	122	{name="console", index=458, line=85, column=1, role=Read, code=Ordinary}
+uses	123	{name="log", index=460, line=85, column=9, role=Field, code=Ordinary}
+uses	124	{name="town", index=462, line=85, column=13, role=Read, code=Ordinary}
+uses	125	{name="map", index=464, line=85, column=18, role=Field, code=Ordinary}
+uses	126	{name="s", index=467, line=85, column=23, role=Bound, code=Ordinary}
+uses	127	{name="s", index=470, line=85, column=29, role=Read, code=Ordinary}
+uses	128	{name="balance", index=472, line=85, column=31, role=Field, code=Ordinary}
+uses	129	{name="join", index=475, line=85, column=40, role=Field, code=Ordinary}
+uses	130	{name="opened", index=480, line=85, column=51, role=Read, code=Ordinary}
+uses	131	{name="length", index=482, line=85, column=58, role=Field, code=Ordinary}
+constants	6
+constants	0	1
+constants	1	127
+constants	2	257
+constants	3	268
+constants	4	378
+constants	5	406
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=375, past=405}
+bodies	12
+bodies	0	{first=18, past=44}
+bodies	1	{first=50, past=70}
+bodies	2	{first=76, past=121}
+bodies	3	{first=139, past=146}
+bodies	4	{first=126, past=156}
+bodies	5	{first=167, past=181}
+bodies	6	{first=197, past=210}
+bodies	7	{first=215, past=234}
+bodies	8	{first=239, past=254}
+bodies	9	{first=424, past=441}
+bodies	10	{first=451, past=456}
+bodies	11	{first=470, past=473}
+loop_bodies	1
+loop_bodies	0	{line=78, first=386, past=405}
+sites	27
+sites	0	{index=39, kind=Called("push")}
+sites	1	{index=60, kind=Called("push")}
+sites	2	{index=111, kind=Called("push")}
+sites	3	{index=133, kind=Called("map")}
+sites	4	{index=151, kind=Called("join")}
+sites	5	{index=169, kind=Called("withdraw")}
+sites	6	{index=176, kind=Called("deposit")}
+sites	7	{index=218, kind=Called("deposit")}
+sites	8	{index=222, kind=Called("round")}
+sites	9	{index=282, kind=Called("deposit")}
+sites	10	{index=287, kind=Called("withdraw")}
+sites	11	{index=294, kind=Called("addInterest")}
+sites	12	{index=300, kind=Called("between")}
+sites	13	{index=313, kind=Called("withdraw")}
+sites	14	{index=326, kind=Called("log")}
+sites	15	{index=340, kind=Called("log")}
+sites	16	{index=344, kind=Called("statement")}
+sites	17	{index=351, kind=Called("log")}
+sites	18	{index=355, kind=Called("statement")}
+sites	19	{index=362, kind=Called("log")}
+sites	20	{index=389, kind=Called("log")}
+sites	21	{index=410, kind=Called("from")}
+sites	22	{index=445, kind=Called("forEach")}
+sites	23	{index=453, kind=Called("addInterest")}
+sites	24	{index=460, kind=Called("log")}
+sites	25	{index=464, kind=Called("map")}
+sites	26	{index=475, kind=Called("join")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	0
+bodies_typed	12
+bodies_typed	0	{first=18, past=44, typed=false}
+bodies_typed	1	{first=50, past=70, typed=false}
+bodies_typed	2	{first=76, past=121, typed=false}
+bodies_typed	3	{first=139, past=146, typed=false}
+bodies_typed	4	{first=126, past=156, typed=false}
+bodies_typed	5	{first=167, past=181, typed=false}
+bodies_typed	6	{first=197, past=210, typed=false}
+bodies_typed	7	{first=215, past=234, typed=false}
+bodies_typed	8	{first=239, past=254, typed=false}
+bodies_typed	9	{first=424, past=441, typed=false}
+bodies_typed	10	{first=451, past=456, typed=false}
+bodies_typed	11	{first=470, past=473, typed=false}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

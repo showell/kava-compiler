@@ -1,0 +1,133 @@
+kava-reader 1
+file	"cost-required-reversed.kava"
+strip_edits	15
+strip_edits	0	{start=266, end=271, text=""}
+strip_edits	1	{start=272, end=277, text=""}
+strip_edits	2	{start=277, end=293, text=""}
+strip_edits	3	{start=293, end=308, text=""}
+strip_edits	4	{start=318, end=323, text=""}
+strip_edits	5	{start=341, end=346, text=""}
+strip_edits	6	{start=384, end=414, text=""}
+strip_edits	7	{start=431, end=436, text=""}
+strip_edits	8	{start=439, end=444, text=""}
+strip_edits	9	{start=445, end=450, text=""}
+strip_edits	10	{start=450, end=476, text=""}
+strip_edits	11	{start=476, end=494, text=""}
+strip_edits	12	{start=504, end=509, text=""}
+strip_edits	13	{start=527, end=532, text=""}
+strip_edits	14	{start=579, end=612, text=""}
+checked_edits	23
+checked_edits	0	{start=266, end=271, text=""}
+checked_edits	1	{start=272, end=277, text=""}
+checked_edits	2	{start=277, end=293, text=""}
+checked_edits	3	{start=294, end=294, text="/* "}
+checked_edits	4	{start=308, end=308, text=" */"}
+checked_edits	5	{start=318, end=323, text=""}
+checked_edits	6	{start=328, end=328, text=" if (!($kava_is_i32(t))) $kava_fail(\"kava: type t: i32 failed (cost-required-reversed.kava, line 3)\");"}
+checked_edits	7	{start=341, end=346, text=""}
+checked_edits	8	{start=371, end=377, text="{ const result ="}
+checked_edits	9	{start=380, end=380, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (cost-required-reversed.kava, line 2)\"); return result; }"}
+checked_edits	10	{start=384, end=393, text="function $kava_size_scan"}
+checked_edits	11	{start=431, end=436, text=""}
+checked_edits	12	{start=439, end=444, text=""}
+checked_edits	13	{start=445, end=450, text=""}
+checked_edits	14	{start=450, end=476, text=""}
+checked_edits	15	{start=477, end=477, text="/* "}
+checked_edits	16	{start=494, end=494, text=" */"}
+checked_edits	17	{start=504, end=509, text=""}
+checked_edits	18	{start=514, end=514, text=" if (!($kava_is_i32(t))) $kava_fail(\"kava: type t: i32 failed (cost-required-reversed.kava, line 13)\");"}
+checked_edits	19	{start=527, end=532, text=""}
+checked_edits	20	{start=566, end=572, text="{ const result ="}
+checked_edits	21	{start=575, end=575, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (cost-required-reversed.kava, line 12)\"); return result; }"}
+checked_edits	22	{start=579, end=588, text="function $kava_size_rows"}
+body_wraps	0
+uses	32
+uses	0	{name="scan", index=1, line=2, column=10, role=Bound, code=Ordinary}
+uses	1	{name="k", index=3, line=2, column=15, role=Bound, code=Ordinary}
+uses	2	{name="k", index=12, line=2, column=42, role=Read, code=Clausal}
+uses	3	{name="k", index=16, line=2, column=56, role=Read, code=Clausal}
+uses	4	{name="t", index=20, line=3, column=7, role=Bound, code=Ordinary}
+uses	5	{name="i", index=29, line=4, column=12, role=Bound, code=Ordinary}
+uses	6	{name="i", index=35, line=4, column=24, role=Read, code=Ordinary}
+uses	7	{name="k", index=37, line=4, column=28, role=Read, code=Ordinary}
+uses	8	{name="i", index=39, line=4, column=31, role=Updated, code=Ordinary}
+uses	9	{name="t", index=42, line=4, column=36, role=Updated, code=Ordinary}
+uses	10	{name="t", index=46, line=5, column=10, role=Read, code=Ordinary}
+uses	11	{name="n", index=52, line=8, column=11, role=Bound, code=Ordinary}
+uses	12	{name="n", index=57, line=9, column=11, role=Read, code=Ordinary}
+uses	13	{name="rows", index=62, line=12, column=10, role=Bound, code=Ordinary}
+uses	14	{name="k", index=64, line=12, column=15, role=Bound, code=Ordinary}
+uses	15	{name="n", index=68, line=12, column=23, role=Bound, code=Ordinary}
+uses	16	{name="k", index=77, line=12, column=50, role=Read, code=Clausal}
+uses	17	{name="n", index=79, line=12, column=55, role=Read, code=Clausal}
+uses	18	{name="k", index=81, line=12, column=60, role=Read, code=Clausal}
+uses	19	{name="n", index=85, line=12, column=77, role=Read, code=Clausal}
+uses	20	{name="t", index=89, line=13, column=7, role=Bound, code=Ordinary}
+uses	21	{name="j", index=98, line=14, column=12, role=Bound, code=Ordinary}
+uses	22	{name="j", index=104, line=14, column=24, role=Read, code=Ordinary}
+uses	23	{name="n", index=106, line=14, column=28, role=Read, code=Ordinary}
+uses	24	{name="j", index=108, line=14, column=31, role=Updated, code=Ordinary}
+uses	25	{name="t", index=111, line=14, column=36, role=Updated, code=Ordinary}
+uses	26	{name="scan", index=113, line=14, column=41, role=Read, code=Ordinary}
+uses	27	{name="k", index=115, line=14, column=46, role=Read, code=Ordinary}
+uses	28	{name="t", index=119, line=15, column=10, role=Read, code=Ordinary}
+uses	29	{name="n", index=125, line=18, column=11, role=Bound, code=Ordinary}
+uses	30	{name="n", index=130, line=19, column=11, role=Read, code=Ordinary}
+uses	31	{name="n", index=132, line=19, column=14, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	2
+loops	0	{first=26, past=45}
+loops	1	{first=95, past=118}
+bodies	4
+bodies	0	{first=19, past=48}
+bodies	1	{first=55, past=60}
+bodies	2	{first=88, past=121}
+bodies	3	{first=128, past=135}
+loop_bodies	2
+loop_bodies	0	{line=4, first=42, past=45}
+loop_bodies	1	{line=14, first=111, past=118}
+sites	1
+sites	0	{index=111, kind=Grown("t")}
+cost_claims	2
+cost_claims	0	{name="scan", claim={over=Over({class=Linear, size={text="k", terms=[Plain({root="k", measure=Value})]}}), token=13, line=2, column=44}, body=Framed({open=310, close=381}), kind=Function, parameters=[{name=Named("k"), shape=Typed(i32, "i32"), hold=Shared, rest=false, line=2, index=3}], result_said=true, bound_to=""}
+cost_claims	1	{name="rows", claim={over=Over({class=Quadratic, size={text="n", terms=[Plain({root="n", measure=Value})]}}), token=82, line=12, column=62}, body=Framed({open=496, close=576}), kind=Function, parameters=[{name=Named("k"), shape=Typed(i32, "i32"), hold=Shared, rest=false, line=12, index=64}, {name=Named("n"), shape=Typed(i32, "i32"), hold=Shared, rest=false, line=12, index=68}], result_said=true, bound_to=""}
+loop_claims	0
+sizes	2
+sizes	0	"scan"
+sizes	1	"rows"
+functions	2
+functions	0	{name="scan", first=19, past=48}
+functions	1	{name="rows", first=88, past=121}
+bodies_typed	4
+bodies_typed	0	{first=19, past=48, typed=true}
+bodies_typed	1	{first=55, past=60, typed=false}
+bodies_typed	2	{first=88, past=121, typed=true}
+bodies_typed	3	{first=128, past=135, typed=false}
+edge_guards	2
+edge_guards	0	{name="scan", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type k: i32", line=2}]}
+edge_guards	1	{name="rows", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type k: i32", line=12}, {position=1, test="$kava_is_i32($kava_a[1])", what="type n: i32", line=12}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	2
+contracted_functions	0	{site=0, name="scan", parameters=[{name="k", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= k", at=9}]}
+contracted_functions	1	{site=61, name="rows", parameters=[{name="k", shape=Typed(i32, "i32")}, {name="n", shape=Typed(i32, "i32")}], clauses=[{word=Requires, text="0 <= k && n <= k", at=74}]}
+typed_names	4
+typed_names	0	{index=20, shape=i32, text="i32"}
+typed_names	1	{index=29, shape=i32, text="i32"}
+typed_names	2	{index=89, shape=i32, text="i32"}
+typed_names	3	{index=98, shape=i32, text="i32"}
+signatures	2
+signatures	0	{site=0, parameters=[{name="k", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
+signatures	1	{site=61, parameters=[{name="k", shape=Typed(i32, "i32"), rest=false}, {name="n", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
+typed_parameters	3
+typed_parameters	0	{index=3, shape=i32}
+typed_parameters	1	{index=64, shape=i32}
+typed_parameters	2	{index=68, shape=i32}
+typed_fields	0
+tree_cuts	0
+expects	0

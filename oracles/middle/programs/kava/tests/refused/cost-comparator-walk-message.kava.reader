@@ -1,0 +1,95 @@
+kava-reader 1
+file	"cost-comparator-walk-message.kava"
+strip_edits	5
+strip_edits	0	{start=457, end=464, text=""}
+strip_edits	1	{start=465, end=470, text=""}
+strip_edits	2	{start=470, end=499, text=""}
+strip_edits	3	{start=511, end=518, text=""}
+strip_edits	4	{start=603, end=683, text=""}
+checked_edits	9
+checked_edits	0	{start=457, end=464, text=""}
+checked_edits	1	{start=465, end=470, text=""}
+checked_edits	2	{start=471, end=471, text="/* "}
+checked_edits	3	{start=499, end=499, text=" */"}
+checked_edits	4	{start=511, end=518, text=""}
+checked_edits	5	{start=529, end=529, text=" if (!((Array.isArray(g) && g.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type g: i64[] failed (cost-comparator-walk-message.kava, line 5)\");"}
+checked_edits	6	{start=583, end=589, text="{ const result ="}
+checked_edits	7	{start=599, end=599, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-comparator-walk-message.kava, line 4)\"); return result; }"}
+checked_edits	8	{start=603, end=614, text="function $kava_size_ranked"}
+body_wraps	0
+uses	28
+uses	0	{name="ranked", index=1, line=4, column=10, role=Bound, code=Ordinary}
+uses	1	{name="xs", index=3, line=4, column=17, role=Bound, code=Ordinary}
+uses	2	{name="xs", index=14, line=4, column=51, role=Read, code=Clausal}
+uses	3	{name="length", index=16, line=4, column=54, role=Field, code=Clausal}
+uses	4	{name="g", index=20, line=5, column=9, role=Bound, code=Ordinary}
+uses	5	{name="xs", index=28, line=5, column=24, role=Read, code=Ordinary}
+uses	6	{name="g", index=31, line=6, column=3, role=Read, code=Ordinary}
+uses	7	{name="sort", index=33, line=6, column=5, role=Field, code=Ordinary}
+uses	8	{name="a", index=36, line=6, column=11, role=Bound, code=Ordinary}
+uses	9	{name="b", index=38, line=6, column=14, role=Bound, code=Ordinary}
+uses	10	{name="xs", index=41, line=6, column=20, role=Read, code=Ordinary}
+uses	11	{name="indexOf", index=43, line=6, column=23, role=Field, code=Ordinary}
+uses	12	{name="a", index=45, line=6, column=31, role=Read, code=Ordinary}
+uses	13	{name="xs", index=48, line=6, column=36, role=Read, code=Ordinary}
+uses	14	{name="indexOf", index=50, line=6, column=39, role=Field, code=Ordinary}
+uses	15	{name="b", index=52, line=6, column=47, role=Read, code=Ordinary}
+uses	16	{name="g", index=57, line=7, column=10, role=Read, code=Ordinary}
+uses	17	{name="length", index=59, line=7, column=12, role=Field, code=Ordinary}
+uses	18	{name="n", index=65, line=10, column=13, role=Bound, code=Ordinary}
+uses	19	{name="Array", index=70, line=11, column=11, role=Read, code=Ordinary}
+uses	20	{name="from", index=72, line=11, column=17, role=Field, code=Ordinary}
+uses	21	{name="n", index=77, line=11, column=32, role=Read, code=Ordinary}
+uses	22	{name="_", index=81, line=11, column=38, role=Bound, code=Ordinary}
+uses	23	{name="i", index=83, line=11, column=41, role=Bound, code=Ordinary}
+uses	24	{name="i", index=87, line=11, column=48, role=Read, code=Ordinary}
+uses	25	{name="console", index=97, line=13, column=1, role=Read, code=Ordinary}
+uses	26	{name="log", index=99, line=13, column=9, role=Field, code=Ordinary}
+uses	27	{name="ranked", index=101, line=13, column=13, role=Read, code=Ordinary}
+constants	1
+constants	0	20
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	4
+bodies	0	{first=41, past=54}
+bodies	1	{first=19, past=61}
+bodies	2	{first=86, past=93}
+bodies	3	{first=68, past=96}
+loop_bodies	0
+sites	6
+sites	0	{index=27, kind=Spread}
+sites	1	{index=33, kind=Called("sort")}
+sites	2	{index=43, kind=Called("indexOf")}
+sites	3	{index=50, kind=Called("indexOf")}
+sites	4	{index=72, kind=Called("from")}
+sites	5	{index=99, kind=Called("log")}
+cost_claims	1
+cost_claims	0	{name="ranked", claim={over=Over({class=Linearithmic, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=11, line=4, column=33}, body=Framed({open=501, close=600}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=4, index=3}], result_said=true, bound_to=""}
+loop_claims	0
+sizes	1
+sizes	0	"ranked"
+functions	1
+functions	0	{name="ranked", first=19, past=61}
+bodies_typed	4
+bodies_typed	0	{first=41, past=54, typed=false}
+bodies_typed	1	{first=19, past=61, typed=true}
+bodies_typed	2	{first=86, past=93, typed=false}
+bodies_typed	3	{first=68, past=96, typed=false}
+edge_guards	1
+edge_guards	0	{name="ranked", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=4}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	1
+typed_names	0	{index=20, shape=Items(i64), text="i64[]"}
+signatures	1
+signatures	0	{site=0, parameters=[{name="xs", shape=Typed(Items(i64), "i64[]"), rest=false}], result=Typed(i64, "i64")}
+typed_parameters	1
+typed_parameters	0	{index=3, shape=Items(i64)}
+typed_fields	0
+tree_cuts	0
+expects	0

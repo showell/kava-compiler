@@ -1,0 +1,117 @@
+kava-reader 1
+file	"heap-large-blocks.kava"
+strip_edits	0
+checked_edits	0
+body_wraps	0
+uses	60
+uses	0	{name="small", index=1, line=6, column=7, role=Bound, code=Ordinary}
+uses	1	{name="i", index=9, line=7, column=10, role=Bound, code=Ordinary}
+uses	2	{name="i", index=13, line=7, column=17, role=Read, code=Ordinary}
+uses	3	{name="i", index=17, line=7, column=26, role=Updated, code=Ordinary}
+uses	4	{name="small", index=20, line=7, column=31, role=Read, code=Ordinary}
+uses	5	{name="push", index=22, line=7, column=37, role=Field, code=Ordinary}
+uses	6	{name="i", index=26, line=7, column=48, role=Read, code=Ordinary}
+uses	7	{name="big", index=30, line=8, column=7, role=Bound, code=Ordinary}
+uses	8	{name="i", index=38, line=9, column=10, role=Bound, code=Ordinary}
+uses	9	{name="i", index=42, line=9, column=17, role=Read, code=Ordinary}
+uses	10	{name="i", index=46, line=9, column=28, role=Updated, code=Ordinary}
+uses	11	{name="big", index=49, line=9, column=33, role=Read, code=Ordinary}
+uses	12	{name="push", index=51, line=9, column=37, role=Field, code=Ordinary}
+uses	13	{name="i", index=53, line=9, column=42, role=Read, code=Ordinary}
+uses	14	{name="text", index=59, line=10, column=7, role=Bound, code=Ordinary}
+uses	15	{name="repeat", index=63, line=10, column=25, role=Field, code=Ordinary}
+uses	16	{name="huge", index=69, line=11, column=7, role=Bound, code=Ordinary}
+uses	17	{name="repeat", index=73, line=11, column=18, role=Field, code=Ordinary}
+uses	18	{name="after", index=79, line=12, column=7, role=Bound, code=Ordinary}
+uses	19	{name="i", index=87, line=13, column=10, role=Bound, code=Ordinary}
+uses	20	{name="i", index=91, line=13, column=17, role=Read, code=Ordinary}
+uses	21	{name="i", index=95, line=13, column=26, role=Updated, code=Ordinary}
+uses	22	{name="after", index=98, line=13, column=31, role=Read, code=Ordinary}
+uses	23	{name="push", index=100, line=13, column=37, role=Field, code=Ordinary}
+uses	24	{name="i", index=103, line=13, column=44, role=Shorthand, code=Ordinary}
+uses	25	{name="i", index=109, line=13, column=59, role=Read, code=Ordinary}
+uses	26	{name="sum", index=114, line=14, column=5, role=Bound, code=Ordinary}
+uses	27	{name="n", index=121, line=15, column=12, role=Bound, code=Ordinary}
+uses	28	{name="big", index=123, line=15, column=17, role=Read, code=Ordinary}
+uses	29	{name="sum", index=125, line=15, column=22, role=Updated, code=Ordinary}
+uses	30	{name="n", index=127, line=15, column=29, role=Read, code=Ordinary}
+uses	31	{name="console", index=129, line=16, column=1, role=Read, code=Ordinary}
+uses	32	{name="log", index=131, line=16, column=9, role=Field, code=Ordinary}
+uses	33	{name="small", index=133, line=16, column=13, role=Read, code=Ordinary}
+uses	34	{name="length", index=135, line=16, column=19, role=Field, code=Ordinary}
+uses	35	{name="small", index=137, line=16, column=27, role=Read, code=Ordinary}
+uses	36	{name="big", index=142, line=16, column=38, role=Read, code=Ordinary}
+uses	37	{name="length", index=144, line=16, column=42, role=Field, code=Ordinary}
+uses	38	{name="sum", index=146, line=16, column=50, role=Read, code=Ordinary}
+uses	39	{name="console", index=149, line=17, column=1, role=Read, code=Ordinary}
+uses	40	{name="log", index=151, line=17, column=9, role=Field, code=Ordinary}
+uses	41	{name="text", index=153, line=17, column=13, role=Read, code=Ordinary}
+uses	42	{name="length", index=155, line=17, column=18, role=Field, code=Ordinary}
+uses	43	{name="text", index=157, line=17, column=26, role=Read, code=Ordinary}
+uses	44	{name="slice", index=159, line=17, column=31, role=Field, code=Ordinary}
+uses	45	{name="text", index=163, line=17, column=44, role=Read, code=Ordinary}
+uses	46	{name="length", index=165, line=17, column=49, role=Field, code=Ordinary}
+uses	47	{name="huge", index=168, line=17, column=58, role=Read, code=Ordinary}
+uses	48	{name="length", index=170, line=17, column=63, role=Field, code=Ordinary}
+uses	49	{name="console", index=173, line=18, column=1, role=Read, code=Ordinary}
+uses	50	{name="log", index=175, line=18, column=9, role=Field, code=Ordinary}
+uses	51	{name="after", index=177, line=18, column=13, role=Read, code=Ordinary}
+uses	52	{name="length", index=179, line=18, column=19, role=Field, code=Ordinary}
+uses	53	{name="after", index=181, line=18, column=27, role=Read, code=Ordinary}
+uses	54	{name="name", index=186, line=18, column=37, role=Field, code=Ordinary}
+uses	55	{name="big", index=188, line=18, column=43, role=Read, code=Ordinary}
+uses	56	{name="slice", index=190, line=18, column=47, role=Field, code=Ordinary}
+uses	57	{name="big", index=194, line=18, column=59, role=Read, code=Ordinary}
+uses	58	{name="length", index=196, line=18, column=63, role=Field, code=Ordinary}
+uses	59	{name="join", index=199, line=18, column=71, role=Field, code=Ordinary}
+constants	6
+constants	0	1
+constants	1	30
+constants	2	59
+constants	3	69
+constants	4	79
+constants	5	121
+ghost_names	0
+ghost_fields	0
+loops	4
+loops	0	{first=6, past=29}
+loops	1	{first=35, past=58}
+loops	2	{first=84, past=113}
+loops	3	{first=118, past=129}
+bodies	0
+loop_bodies	4
+loop_bodies	0	{line=7, first=20, past=29}
+loop_bodies	1	{line=9, first=49, past=58}
+loop_bodies	2	{line=13, first=98, past=113}
+loop_bodies	3	{line=15, first=125, past=129}
+sites	12
+sites	0	{index=22, kind=Called("push")}
+sites	1	{index=51, kind=Called("push")}
+sites	2	{index=63, kind=Called("repeat")}
+sites	3	{index=73, kind=Called("repeat")}
+sites	4	{index=100, kind=Called("push")}
+sites	5	{index=125, kind=Grown("sum")}
+sites	6	{index=131, kind=Called("log")}
+sites	7	{index=151, kind=Called("log")}
+sites	8	{index=159, kind=Called("slice")}
+sites	9	{index=175, kind=Called("log")}
+sites	10	{index=190, kind=Called("slice")}
+sites	11	{index=199, kind=Called("join")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	0
+bodies_typed	0
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

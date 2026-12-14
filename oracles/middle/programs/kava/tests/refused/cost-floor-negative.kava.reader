@@ -1,0 +1,77 @@
+kava-reader 1
+file	"cost-floor-negative.kava"
+strip_edits	6
+strip_edits	0	{start=464, end=469, text=""}
+strip_edits	1	{start=470, end=475, text=""}
+strip_edits	2	{start=475, end=490, text=""}
+strip_edits	3	{start=504, end=509, text=""}
+strip_edits	4	{start=527, end=532, text=""}
+strip_edits	5	{start=579, end=609, text=""}
+checked_edits	10
+checked_edits	0	{start=464, end=469, text=""}
+checked_edits	1	{start=470, end=475, text=""}
+checked_edits	2	{start=476, end=476, text="/* "}
+checked_edits	3	{start=490, end=490, text=" */"}
+checked_edits	4	{start=504, end=509, text=""}
+checked_edits	5	{start=514, end=514, text=" if (!($kava_is_i64(count))) $kava_fail(\"kava: type count: i64 failed (cost-floor-negative.kava, line 3)\");"}
+checked_edits	6	{start=527, end=532, text=""}
+checked_edits	7	{start=562, end=568, text="{ const result ="}
+checked_edits	8	{start=575, end=575, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-floor-negative.kava, line 2)\"); return result; }"}
+checked_edits	9	{start=579, end=588, text="function $kava_size_scan"}
+body_wraps	0
+uses	15
+uses	0	{name="scan", index=1, line=2, column=10, role=Bound, code=Ordinary}
+uses	1	{name="n", index=3, line=2, column=15, role=Bound, code=Ordinary}
+uses	2	{name="n", index=12, line=2, column=40, role=Read, code=Clausal}
+uses	3	{name="count", index=16, line=3, column=7, role=Bound, code=Ordinary}
+uses	4	{name="j", index=25, line=4, column=12, role=Bound, code=Ordinary}
+uses	5	{name="j", index=32, line=4, column=25, role=Read, code=Ordinary}
+uses	6	{name="n", index=34, line=4, column=29, role=Read, code=Ordinary}
+uses	7	{name="j", index=36, line=4, column=32, role=Updated, code=Ordinary}
+uses	8	{name="count", index=39, line=4, column=37, role=Updated, code=Ordinary}
+uses	9	{name="count", index=43, line=5, column=10, role=Read, code=Ordinary}
+uses	10	{name="n", index=49, line=8, column=11, role=Bound, code=Ordinary}
+uses	11	{name="n", index=54, line=9, column=11, role=Read, code=Ordinary}
+uses	12	{name="console", index=58, line=12, column=1, role=Read, code=Ordinary}
+uses	13	{name="log", index=60, line=12, column=9, role=Field, code=Ordinary}
+uses	14	{name="scan", index=62, line=12, column=13, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=22, past=42}
+bodies	2
+bodies	0	{first=15, past=45}
+bodies	1	{first=52, past=57}
+loop_bodies	1
+loop_bodies	0	{line=4, first=39, past=42}
+sites	1
+sites	0	{index=60, kind=Called("log")}
+cost_claims	1
+cost_claims	0	{name="scan", claim={over=Over({class=Linear, size={text="n", terms=[Plain({root="n", measure=Value})]}}), token=9, line=2, column=28}, body=Framed({open=492, close=576}), kind=Function, parameters=[{name=Named("n"), shape=Typed(i64, "i64"), hold=Shared, rest=false, line=2, index=3}], result_said=true, bound_to=""}
+loop_claims	0
+sizes	1
+sizes	0	"scan"
+functions	1
+functions	0	{name="scan", first=15, past=45}
+bodies_typed	2
+bodies_typed	0	{first=15, past=45, typed=true}
+bodies_typed	1	{first=52, past=57, typed=false}
+edge_guards	1
+edge_guards	0	{name="scan", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=2}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	2
+typed_names	0	{index=16, shape=i64, text="i64"}
+typed_names	1	{index=25, shape=i64, text="i64"}
+signatures	1
+signatures	0	{site=0, parameters=[{name="n", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
+typed_parameters	1
+typed_parameters	0	{index=3, shape=i64}
+typed_fields	0
+tree_cuts	0
+expects	0

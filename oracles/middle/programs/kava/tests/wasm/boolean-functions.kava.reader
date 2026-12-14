@@ -1,0 +1,173 @@
+kava-reader 1
+file	"boolean-functions.kava"
+strip_edits	16
+strip_edits	0	{start=128, end=133, text=""}
+strip_edits	1	{start=134, end=143, text=""}
+strip_edits	2	{start=190, end=199, text=""}
+strip_edits	3	{start=202, end=207, text=""}
+strip_edits	4	{start=210, end=215, text=""}
+strip_edits	5	{start=216, end=221, text=""}
+strip_edits	6	{start=275, end=284, text=""}
+strip_edits	7	{start=287, end=296, text=""}
+strip_edits	8	{start=297, end=306, text=""}
+strip_edits	9	{start=345, end=354, text=""}
+strip_edits	10	{start=355, end=364, text=""}
+strip_edits	11	{start=393, end=402, text=""}
+strip_edits	12	{start=432, end=441, text=""}
+strip_edits	13	{start=471, end=476, text=""}
+strip_edits	14	{start=492, end=497, text=""}
+strip_edits	15	{start=530, end=539, text=""}
+checked_edits	31
+checked_edits	0	{start=128, end=133, text=""}
+checked_edits	1	{start=134, end=143, text=""}
+checked_edits	2	{start=148, end=154, text="{ const result ="}
+checked_edits	3	{start=167, end=167, text=" if (!(typeof result === \"boolean\")) $kava_fail(\"kava: type result: boolean failed (boolean-functions.kava, line 3)\"); return result; }"}
+checked_edits	4	{start=190, end=199, text=""}
+checked_edits	5	{start=202, end=207, text=""}
+checked_edits	6	{start=210, end=215, text=""}
+checked_edits	7	{start=216, end=221, text=""}
+checked_edits	8	{start=236, end=242, text="{ const result ="}
+checked_edits	9	{start=245, end=245, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (boolean-functions.kava, line 6)\"); return result; }"}
+checked_edits	10	{start=248, end=254, text="{ const result ="}
+checked_edits	11	{start=257, end=257, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (boolean-functions.kava, line 6)\"); return result; }"}
+checked_edits	12	{start=275, end=284, text=""}
+checked_edits	13	{start=287, end=296, text=""}
+checked_edits	14	{start=297, end=306, text=""}
+checked_edits	15	{start=311, end=317, text="{ const result ="}
+checked_edits	16	{start=325, end=325, text=" if (!(typeof result === \"boolean\")) $kava_fail(\"kava: type result: boolean failed (boolean-functions.kava, line 10)\"); return result; }"}
+checked_edits	17	{start=345, end=354, text=""}
+checked_edits	18	{start=355, end=364, text=""}
+checked_edits	19	{start=369, end=375, text="{ const result ="}
+checked_edits	20	{start=379, end=379, text=" if (!(typeof result === \"boolean\")) $kava_fail(\"kava: type result: boolean failed (boolean-functions.kava, line 13)\"); return result; }"}
+checked_edits	21	{start=393, end=402, text=""}
+checked_edits	22	{start=411, end=411, text=" if (!(typeof DEBUG === \"boolean\")) $kava_fail(\"kava: type DEBUG: boolean failed (boolean-functions.kava, line 16)\");"}
+checked_edits	23	{start=432, end=441, text=""}
+checked_edits	24	{start=446, end=452, text="{ const result ="}
+checked_edits	25	{start=459, end=459, text=" if (!(typeof result === \"boolean\")) $kava_fail(\"kava: type result: boolean failed (boolean-functions.kava, line 17)\"); return result; }"}
+checked_edits	26	{start=471, end=476, text=""}
+checked_edits	27	{start=481, end=481, text=" if (!($kava_is_i32(evens))) $kava_fail(\"kava: type evens: i32 failed (boolean-functions.kava, line 20)\");"}
+checked_edits	28	{start=492, end=497, text=""}
+checked_edits	29	{start=530, end=539, text=""}
+checked_edits	30	{start=553, end=553, text=" if (!(typeof even === \"boolean\")) $kava_fail(\"kava: type even: boolean failed (boolean-functions.kava, line 22)\");"}
+body_wraps	0
+uses	52
+uses	0	{name="is_even", index=1, line=3, column=10, role=Bound, code=Ordinary}
+uses	1	{name="n", index=3, line=3, column=18, role=Bound, code=Ordinary}
+uses	2	{name="n", index=11, line=4, column=10, role=Read, code=Ordinary}
+uses	3	{name="choose", index=19, line=6, column=10, role=Bound, code=Ordinary}
+uses	4	{name="flag", index=21, line=6, column=17, role=Bound, code=Ordinary}
+uses	5	{name="a", index=25, line=6, column=32, role=Bound, code=Ordinary}
+uses	6	{name="b", index=29, line=6, column=40, role=Bound, code=Ordinary}
+uses	7	{name="flag", index=38, line=7, column=7, role=Read, code=Ordinary}
+uses	8	{name="a", index=41, line=7, column=20, role=Read, code=Ordinary}
+uses	9	{name="b", index=44, line=8, column=10, role=Read, code=Ordinary}
+uses	10	{name="both", index=48, line=10, column=10, role=Bound, code=Ordinary}
+uses	11	{name="x", index=50, line=10, column=15, role=Bound, code=Ordinary}
+uses	12	{name="y", index=54, line=10, column=27, role=Bound, code=Ordinary}
+uses	13	{name="x", index=62, line=11, column=10, role=Read, code=Ordinary}
+uses	14	{name="y", index=64, line=11, column=15, role=Read, code=Ordinary}
+uses	15	{name="negate", index=68, line=13, column=10, role=Bound, code=Ordinary}
+uses	16	{name="b", index=70, line=13, column=17, role=Bound, code=Ordinary}
+uses	17	{name="b", index=79, line=14, column=11, role=Read, code=Ordinary}
+uses	18	{name="DEBUG", index=83, line=16, column=7, role=Bound, code=Ordinary}
+uses	19	{name="debugging", index=92, line=17, column=10, role=Bound, code=Ordinary}
+uses	20	{name="DEBUG", index=99, line=18, column=10, role=Read, code=Ordinary}
+uses	21	{name="evens", index=103, line=20, column=5, role=Bound, code=Ordinary}
+uses	22	{name="i", index=112, line=21, column=10, role=Bound, code=Ordinary}
+uses	23	{name="i", index=118, line=21, column=22, role=Read, code=Ordinary}
+uses	24	{name="i", index=122, line=21, column=30, role=Updated, code=Ordinary}
+uses	25	{name="even", index=127, line=22, column=9, role=Bound, code=Ordinary}
+uses	26	{name="is_even", index=131, line=22, column=25, role=Read, code=Ordinary}
+uses	27	{name="i", index=133, line=22, column=33, role=Read, code=Ordinary}
+uses	28	{name="even", index=138, line=23, column=7, role=Read, code=Ordinary}
+uses	29	{name="evens", index=140, line=23, column=13, role=Updated, code=Ordinary}
+uses	30	{name="console", index=144, line=25, column=1, role=Read, code=Ordinary}
+uses	31	{name="log", index=146, line=25, column=9, role=Field, code=Ordinary}
+uses	32	{name="evens", index=148, line=25, column=13, role=Read, code=Ordinary}
+uses	33	{name="is_even", index=150, line=25, column=20, role=Read, code=Ordinary}
+uses	34	{name="is_even", index=155, line=25, column=32, role=Read, code=Ordinary}
+uses	35	{name="console", index=161, line=26, column=1, role=Read, code=Ordinary}
+uses	36	{name="log", index=163, line=26, column=9, role=Field, code=Ordinary}
+uses	37	{name="choose", index=165, line=26, column=13, role=Read, code=Ordinary}
+uses	38	{name="choose", index=174, line=26, column=33, role=Read, code=Ordinary}
+uses	39	{name="choose", index=183, line=26, column=54, role=Read, code=Ordinary}
+uses	40	{name="is_even", index=185, line=26, column=61, role=Read, code=Ordinary}
+uses	41	{name="console", index=196, line=27, column=1, role=Read, code=Ordinary}
+uses	42	{name="log", index=198, line=27, column=9, role=Field, code=Ordinary}
+uses	43	{name="both", index=200, line=27, column=13, role=Read, code=Ordinary}
+uses	44	{name="both", index=207, line=27, column=31, role=Read, code=Ordinary}
+uses	45	{name="negate", index=214, line=27, column=50, role=Read, code=Ordinary}
+uses	46	{name="negate", index=219, line=27, column=65, role=Read, code=Ordinary}
+uses	47	{name="negate", index=221, line=27, column=72, role=Read, code=Ordinary}
+uses	48	{name="console", index=228, line=28, column=1, role=Read, code=Ordinary}
+uses	49	{name="log", index=230, line=28, column=9, role=Field, code=Ordinary}
+uses	50	{name="debugging", index=232, line=28, column=13, role=Read, code=Ordinary}
+uses	51	{name="debugging", index=237, line=28, column=27, role=Read, code=Ordinary}
+constants	2
+constants	0	83
+constants	1	127
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=109, past=144}
+bodies	5
+bodies	0	{first=10, past=17}
+bodies	1	{first=36, past=46}
+bodies	2	{first=61, past=66}
+bodies	3	{first=77, past=81}
+bodies	4	{first=98, past=101}
+loop_bodies	1
+loop_bodies	0	{line=21, first=125, past=144}
+sites	4
+sites	0	{index=146, kind=Called("log")}
+sites	1	{index=163, kind=Called("log")}
+sites	2	{index=198, kind=Called("log")}
+sites	3	{index=230, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	5
+functions	0	{name="is_even", first=10, past=17}
+functions	1	{name="choose", first=36, past=46}
+functions	2	{name="both", first=61, past=66}
+functions	3	{name="negate", first=77, past=81}
+functions	4	{name="debugging", first=98, past=101}
+bodies_typed	5
+bodies_typed	0	{first=10, past=17, typed=true}
+bodies_typed	1	{first=36, past=46, typed=true}
+bodies_typed	2	{first=61, past=66, typed=true}
+bodies_typed	3	{first=77, past=81, typed=true}
+bodies_typed	4	{first=98, past=101, typed=true}
+edge_guards	4
+edge_guards	0	{name="is_even", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=3}]}
+edge_guards	1	{name="choose", guards=[{position=0, test="typeof $kava_a[0] === \"boolean\"", what="type flag: boolean", line=6}, {position=1, test="$kava_is_i32($kava_a[1])", what="type a: i32", line=6}, {position=2, test="$kava_is_i32($kava_a[2])", what="type b: i32", line=6}]}
+edge_guards	2	{name="both", guards=[{position=0, test="typeof $kava_a[0] === \"boolean\"", what="type x: boolean", line=10}, {position=1, test="typeof $kava_a[1] === \"boolean\"", what="type y: boolean", line=10}]}
+edge_guards	3	{name="negate", guards=[{position=0, test="typeof $kava_a[0] === \"boolean\"", what="type b: boolean", line=13}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	4
+typed_names	0	{index=83, shape=boolean, text="boolean"}
+typed_names	1	{index=103, shape=i32, text="i32"}
+typed_names	2	{index=112, shape=i32, text="i32"}
+typed_names	3	{index=127, shape=boolean, text="boolean"}
+signatures	5
+signatures	0	{site=0, parameters=[{name="n", shape=Typed(i32, "i32"), rest=false}], result=Typed(boolean, "boolean")}
+signatures	1	{site=18, parameters=[{name="flag", shape=Typed(boolean, "boolean"), rest=false}, {name="a", shape=Typed(i32, "i32"), rest=false}, {name="b", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
+signatures	2	{site=47, parameters=[{name="x", shape=Typed(boolean, "boolean"), rest=false}, {name="y", shape=Typed(boolean, "boolean"), rest=false}], result=Typed(boolean, "boolean")}
+signatures	3	{site=67, parameters=[{name="b", shape=Typed(boolean, "boolean"), rest=false}], result=Typed(boolean, "boolean")}
+signatures	4	{site=91, parameters=[], result=Typed(boolean, "boolean")}
+typed_parameters	7
+typed_parameters	0	{index=3, shape=i32}
+typed_parameters	1	{index=21, shape=boolean}
+typed_parameters	2	{index=25, shape=i32}
+typed_parameters	3	{index=29, shape=i32}
+typed_parameters	4	{index=50, shape=boolean}
+typed_parameters	5	{index=54, shape=boolean}
+typed_parameters	6	{index=70, shape=boolean}
+typed_fields	0
+tree_cuts	0
+expects	0

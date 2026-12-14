@@ -1,0 +1,61 @@
+kava-reader 1
+file	"type-reaches-end-hoisted.kava"
+strip_edits	3
+strip_edits	0	{start=319, end=324, text=""}
+strip_edits	1	{start=325, end=330, text=""}
+strip_edits	2	{start=370, end=375, text=""}
+checked_edits	8
+checked_edits	0	{start=319, end=324, text=""}
+checked_edits	1	{start=325, end=330, text=""}
+checked_edits	2	{start=370, end=375, text=""}
+checked_edits	3	{start=382, end=388, text="{ const result ="}
+checked_edits	4	{start=391, end=391, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (type-reaches-end-hoisted.kava, line 7)\"); return result; }"}
+checked_edits	5	{start=346, end=352, text="{ const result ="}
+checked_edits	6	{start=355, end=355, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (type-reaches-end-hoisted.kava, line 5)\"); return result; }"}
+checked_edits	7	{start=396, end=396, text="{ const result = undefined; if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (type-reaches-end-hoisted.kava, line 5)\"); } "}
+body_wraps	0
+uses	8
+uses	0	{name="f", index=1, line=5, column=10, role=Bound, code=Ordinary}
+uses	1	{name="x", index=3, line=5, column=12, role=Bound, code=Ordinary}
+uses	2	{name="x", index=12, line=6, column=7, role=Read, code=Ordinary}
+uses	3	{name="x", index=17, line=6, column=21, role=Read, code=Ordinary}
+uses	4	{name="g", index=20, line=7, column=12, role=Bound, code=Ordinary}
+uses	5	{name="console", index=31, line=11, column=1, role=Read, code=Ordinary}
+uses	6	{name="log", index=33, line=11, column=9, role=Field, code=Ordinary}
+uses	7	{name="f", index=35, line=11, column=13, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	2
+bodies	0	{first=26, past=29}
+bodies	1	{first=10, past=30}
+loop_bodies	0
+sites	1
+sites	0	{index=33, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	2
+functions	0	{name="g", first=26, past=29}
+functions	1	{name="f", first=10, past=30}
+bodies_typed	2
+bodies_typed	0	{first=26, past=29, typed=true}
+bodies_typed	1	{first=10, past=30, typed=true}
+edge_guards	1
+edge_guards	0	{name="f", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type x: i32", line=5}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	2
+signatures	0	{site=0, parameters=[{name="x", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
+signatures	1	{site=19, parameters=[], result=Typed(i32, "i32")}
+typed_parameters	1
+typed_parameters	0	{index=3, shape=i32}
+typed_fields	0
+tree_cuts	0
+expects	0

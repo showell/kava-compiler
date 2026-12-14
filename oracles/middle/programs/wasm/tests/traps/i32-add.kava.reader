@@ -1,0 +1,79 @@
+kava-reader 1
+file	"i32-add.kava"
+strip_edits	6
+strip_edits	0	{start=139, end=144, text=""}
+strip_edits	1	{start=147, end=152, text=""}
+strip_edits	2	{start=153, end=158, text=""}
+strip_edits	3	{start=211, end=216, text=""}
+strip_edits	4	{start=219, end=224, text=""}
+strip_edits	5	{start=225, end=230, text=""}
+checked_edits	10
+checked_edits	0	{start=139, end=144, text=""}
+checked_edits	1	{start=147, end=152, text=""}
+checked_edits	2	{start=153, end=158, text=""}
+checked_edits	3	{start=161, end=167, text="{ const result ="}
+checked_edits	4	{start=174, end=174, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (i32-add.kava, line 3)\"); return result; }"}
+checked_edits	5	{start=211, end=216, text=""}
+checked_edits	6	{start=219, end=224, text=""}
+checked_edits	7	{start=225, end=230, text=""}
+checked_edits	8	{start=233, end=239, text="{ const result ="}
+checked_edits	9	{start=246, end=246, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (i32-add.kava, line 5)\"); return result; }"}
+body_wraps	0
+uses	16
+uses	0	{name="f", index=1, line=3, column=10, role=Bound, code=Ordinary}
+uses	1	{name="a", index=3, line=3, column=12, role=Bound, code=Ordinary}
+uses	2	{name="b", index=7, line=3, column=20, role=Bound, code=Ordinary}
+uses	3	{name="a", index=15, line=3, column=42, role=Read, code=Ordinary}
+uses	4	{name="b", index=17, line=3, column=46, role=Read, code=Ordinary}
+uses	5	{name="console", index=20, line=4, column=1, role=Read, code=Ordinary}
+uses	6	{name="log", index=22, line=4, column=9, role=Field, code=Ordinary}
+uses	7	{name="f", index=24, line=4, column=13, role=Read, code=Ordinary}
+uses	8	{name="g", index=33, line=5, column=10, role=Bound, code=Ordinary}
+uses	9	{name="a", index=35, line=5, column=12, role=Bound, code=Ordinary}
+uses	10	{name="b", index=39, line=5, column=20, role=Bound, code=Ordinary}
+uses	11	{name="a", index=47, line=5, column=42, role=Read, code=Ordinary}
+uses	12	{name="b", index=49, line=5, column=46, role=Read, code=Ordinary}
+uses	13	{name="console", index=52, line=6, column=1, role=Read, code=Ordinary}
+uses	14	{name="log", index=54, line=6, column=9, role=Field, code=Ordinary}
+uses	15	{name="g", index=56, line=6, column=13, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	2
+bodies	0	{first=14, past=19}
+bodies	1	{first=46, past=51}
+loop_bodies	0
+sites	2
+sites	0	{index=22, kind=Called("log")}
+sites	1	{index=54, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	2
+functions	0	{name="f", first=14, past=19}
+functions	1	{name="g", first=46, past=51}
+bodies_typed	2
+bodies_typed	0	{first=14, past=19, typed=true}
+bodies_typed	1	{first=46, past=51, typed=true}
+edge_guards	2
+edge_guards	0	{name="f", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type a: i32", line=3}, {position=1, test="$kava_is_i32($kava_a[1])", what="type b: i32", line=3}]}
+edge_guards	1	{name="g", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type a: i32", line=5}, {position=1, test="$kava_is_i32($kava_a[1])", what="type b: i32", line=5}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	2
+signatures	0	{site=0, parameters=[{name="a", shape=Typed(i32, "i32"), rest=false}, {name="b", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
+signatures	1	{site=32, parameters=[{name="a", shape=Typed(i32, "i32"), rest=false}, {name="b", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
+typed_parameters	4
+typed_parameters	0	{index=3, shape=i32}
+typed_parameters	1	{index=7, shape=i32}
+typed_parameters	2	{index=35, shape=i32}
+typed_parameters	3	{index=39, shape=i32}
+typed_fields	0
+tree_cuts	0
+expects	0

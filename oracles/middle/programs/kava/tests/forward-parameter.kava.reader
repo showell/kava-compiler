@@ -1,0 +1,74 @@
+kava-reader 1
+file	"forward-parameter.kava"
+strip_edits	5
+strip_edits	0	{start=374, end=379, text=""}
+strip_edits	1	{start=380, end=385, text=""}
+strip_edits	2	{start=420, end=425, text=""}
+strip_edits	3	{start=448, end=453, text=""}
+strip_edits	4	{start=474, end=479, text=""}
+checked_edits	11
+checked_edits	0	{start=374, end=379, text=""}
+checked_edits	1	{start=380, end=385, text=""}
+checked_edits	2	{start=390, end=396, text="{ const result ="}
+checked_edits	3	{start=406, end=406, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (forward-parameter.kava, line 6)\"); return result; }"}
+checked_edits	4	{start=420, end=425, text=""}
+checked_edits	5	{start=436, end=436, text=" if (!($kava_is_i32(SHOWN))) $kava_fail(\"kava: type SHOWN: i32 failed (forward-parameter.kava, line 9)\");"}
+checked_edits	6	{start=448, end=453, text=""}
+checked_edits	7	{start=458, end=458, text=" if (!($kava_is_i32(LIMIT))) $kava_fail(\"kava: type LIMIT: i32 failed (forward-parameter.kava, line 10)\");"}
+checked_edits	8	{start=474, end=479, text=""}
+checked_edits	9	{start=484, end=490, text="{ const result ="}
+checked_edits	10	{start=497, end=497, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (forward-parameter.kava, line 11)\"); return result; }"}
+body_wraps	0
+uses	12
+uses	0	{name="show", index=1, line=6, column=10, role=Bound, code=Ordinary}
+uses	1	{name="draw", index=3, line=6, column=15, role=Bound, code=Ordinary}
+uses	2	{name="draw", index=11, line=7, column=10, role=Read, code=Ordinary}
+uses	3	{name="SHOWN", index=17, line=9, column=7, role=Bound, code=Ordinary}
+uses	4	{name="show", index=21, line=9, column=20, role=Read, code=Ordinary}
+uses	5	{name="LIMIT", index=27, line=10, column=7, role=Bound, code=Ordinary}
+uses	6	{name="draw", index=34, line=11, column=10, role=Bound, code=Ordinary}
+uses	7	{name="LIMIT", index=41, line=12, column=10, role=Read, code=Ordinary}
+uses	8	{name="console", index=44, line=14, column=1, role=Read, code=Ordinary}
+uses	9	{name="log", index=46, line=14, column=9, role=Field, code=Ordinary}
+uses	10	{name="SHOWN", index=48, line=14, column=13, role=Read, code=Ordinary}
+uses	11	{name="draw", index=50, line=14, column=20, role=Read, code=Ordinary}
+constants	2
+constants	0	17
+constants	1	27
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	2
+bodies	0	{first=10, past=15}
+bodies	1	{first=40, past=43}
+loop_bodies	0
+sites	1
+sites	0	{index=46, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	2
+functions	0	{name="show", first=10, past=15}
+functions	1	{name="draw", first=40, past=43}
+bodies_typed	2
+bodies_typed	0	{first=10, past=15, typed=true}
+bodies_typed	1	{first=40, past=43, typed=true}
+edge_guards	1
+edge_guards	0	{name="show", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type draw: i32", line=6}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	2
+typed_names	0	{index=17, shape=i32, text="i32"}
+typed_names	1	{index=27, shape=i32, text="i32"}
+signatures	2
+signatures	0	{site=0, parameters=[{name="draw", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
+signatures	1	{site=33, parameters=[], result=Typed(i32, "i32")}
+typed_parameters	1
+typed_parameters	0	{index=3, shape=i32}
+typed_fields	0
+tree_cuts	0
+expects	0

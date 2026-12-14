@@ -1,0 +1,91 @@
+kava-reader 1
+file	"date-now.kava"
+strip_edits	0
+checked_edits	0
+body_wraps	0
+uses	44
+uses	0	{name="start", index=1, line=4, column=7, role=Bound, code=Ordinary}
+uses	1	{name="Date", index=3, line=4, column=15, role=Read, code=Ordinary}
+uses	2	{name="now", index=5, line=4, column=20, role=Field, code=Ordinary}
+uses	3	{name="console", index=9, line=5, column=1, role=Read, code=Ordinary}
+uses	4	{name="log", index=11, line=5, column=9, role=Field, code=Ordinary}
+uses	5	{name="start", index=14, line=5, column=20, role=Read, code=Ordinary}
+uses	6	{name="Date", index=17, line=5, column=34, role=Read, code=Ordinary}
+uses	7	{name="now", index=19, line=5, column=39, role=Field, code=Ordinary}
+uses	8	{name="Math", index=21, line=5, column=44, role=Read, code=Ordinary}
+uses	9	{name="floor", index=23, line=5, column=49, role=Field, code=Ordinary}
+uses	10	{name="start", index=25, line=5, column=55, role=Read, code=Ordinary}
+uses	11	{name="start", index=28, line=5, column=66, role=Read, code=Ordinary}
+uses	12	{name="console", index=31, line=6, column=1, role=Read, code=Ordinary}
+uses	13	{name="log", index=33, line=6, column=9, role=Field, code=Ordinary}
+uses	14	{name="start", index=37, line=6, column=28, role=Read, code=Ordinary}
+uses	15	{name="last", index=43, line=7, column=5, role=Bound, code=Ordinary}
+uses	16	{name="start", index=45, line=7, column=12, role=Read, code=Ordinary}
+uses	17	{name="backwards", index=48, line=8, column=5, role=Bound, code=Ordinary}
+uses	18	{name="i", index=53, line=9, column=5, role=Bound, code=Ordinary}
+uses	19	{name="i", index=59, line=10, column=8, role=Read, code=Ordinary}
+uses	20	{name="t", index=65, line=11, column=9, role=Bound, code=Ordinary}
+uses	21	{name="Date", index=67, line=11, column=13, role=Read, code=Ordinary}
+uses	22	{name="now", index=69, line=11, column=18, role=Field, code=Ordinary}
+uses	23	{name="t", index=75, line=12, column=7, role=Read, code=Ordinary}
+uses	24	{name="last", index=77, line=12, column=11, role=Read, code=Ordinary}
+uses	25	{name="backwards", index=79, line=12, column=17, role=Assigned, code=Ordinary}
+uses	26	{name="backwards", index=81, line=12, column=29, role=Read, code=Ordinary}
+uses	27	{name="last", index=85, line=13, column=3, role=Assigned, code=Ordinary}
+uses	28	{name="t", index=87, line=13, column=10, role=Read, code=Ordinary}
+uses	29	{name="i", index=89, line=14, column=3, role=Assigned, code=Ordinary}
+uses	30	{name="i", index=91, line=14, column=7, role=Read, code=Ordinary}
+uses	31	{name="elapsed", index=97, line=16, column=7, role=Bound, code=Ordinary}
+uses	32	{name="Date", index=99, line=16, column=17, role=Read, code=Ordinary}
+uses	33	{name="now", index=101, line=16, column=22, role=Field, code=Ordinary}
+uses	34	{name="start", index=105, line=16, column=30, role=Read, code=Ordinary}
+uses	35	{name="console", index=107, line=17, column=1, role=Read, code=Ordinary}
+uses	36	{name="log", index=109, line=17, column=9, role=Field, code=Ordinary}
+uses	37	{name="elapsed", index=113, line=17, column=30, role=Read, code=Ordinary}
+uses	38	{name="backwards", index=119, line=17, column=58, role=Read, code=Ordinary}
+uses	39	{name="console", index=122, line=18, column=1, role=Read, code=Ordinary}
+uses	40	{name="log", index=124, line=18, column=9, role=Field, code=Ordinary}
+uses	41	{name="Date", index=128, line=18, column=39, role=Read, code=Ordinary}
+uses	42	{name="now", index=130, line=18, column=44, role=Field, code=Ordinary}
+uses	43	{name="start", index=135, line=18, column=54, role=Read, code=Ordinary}
+constants	3
+constants	0	1
+constants	1	65
+constants	2	97
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=57, past=96}
+bodies	0
+loop_bodies	1
+loop_bodies	0	{line=10, first=63, past=96}
+sites	11
+sites	0	{index=5, kind=Called("now")}
+sites	1	{index=11, kind=Called("log")}
+sites	2	{index=23, kind=Called("floor")}
+sites	3	{index=33, kind=Called("log")}
+sites	4	{index=69, kind=Called("now")}
+sites	5	{index=81, kind=GrownBy("backwards")}
+sites	6	{index=91, kind=GrownBy("i")}
+sites	7	{index=101, kind=Called("now")}
+sites	8	{index=109, kind=Called("log")}
+sites	9	{index=124, kind=Called("log")}
+sites	10	{index=130, kind=Called("now")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	0
+bodies_typed	0
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

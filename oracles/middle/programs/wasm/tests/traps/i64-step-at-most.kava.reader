@@ -1,0 +1,43 @@
+kava-reader 1
+file	"i64-step-at-most.kava"
+strip_edits	1
+strip_edits	0	{start=195, end=200, text=""}
+checked_edits	1
+checked_edits	0	{start=195, end=200, text=""}
+body_wraps	0
+uses	6
+uses	0	{name="i", index=3, line=4, column=10, role=Bound, code=Ordinary}
+uses	1	{name="i", index=9, line=4, column=37, role=Read, code=Ordinary}
+uses	2	{name="i", index=13, line=4, column=60, role=Updated, code=Ordinary}
+uses	3	{name="console", index=16, line=4, column=65, role=Read, code=Ordinary}
+uses	4	{name="log", index=18, line=4, column=73, role=Field, code=Ordinary}
+uses	5	{name="i", index=20, line=4, column=77, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=0, past=23}
+bodies	0
+loop_bodies	1
+loop_bodies	0	{line=4, first=16, past=23}
+sites	1
+sites	0	{index=18, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	0
+bodies_typed	0
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	1
+typed_names	0	{index=3, shape=i64, text="i64"}
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

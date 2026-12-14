@@ -1,0 +1,72 @@
+kava-reader 1
+file	"own-used-after.kava"
+strip_edits	5
+strip_edits	0	{start=89, end=93, text=""}
+strip_edits	1	{start=95, end=105, text=""}
+strip_edits	2	{start=108, end=116, text=""}
+strip_edits	3	{start=117, end=131, text=""}
+strip_edits	4	{start=196, end=200, text=""}
+checked_edits	7
+checked_edits	0	{start=89, end=93, text=""}
+checked_edits	1	{start=95, end=105, text=""}
+checked_edits	2	{start=108, end=116, text=""}
+checked_edits	3	{start=117, end=131, text=""}
+checked_edits	4	{start=150, end=156, text="{ const result ="}
+checked_edits	5	{start=160, end=160, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => typeof $kava_item_1 === \"number\")))) $kava_fail(\"kava: type result: own number[] failed (own-used-after.kava, line 2)\"); return result; }"}
+checked_edits	6	{start=196, end=201, text="((v) => (a = $kava_poison(\"kava: a is spent: it was handed over (own-used-after.kava, line 8)\"), v))($kava_live(a))"}
+body_wraps	0
+uses	17
+uses	0	{name="push", index=1, line=2, column=10, role=Bound, code=Ordinary}
+uses	1	{name="xs", index=4, line=2, column=19, role=Bound, code=Ordinary}
+uses	2	{name="x", index=10, line=2, column=33, role=Bound, code=Ordinary}
+uses	3	{name="xs", index=20, line=3, column=3, role=Read, code=Ordinary}
+uses	4	{name="push", index=22, line=3, column=6, role=Field, code=Ordinary}
+uses	5	{name="x", index=24, line=3, column=11, role=Read, code=Ordinary}
+uses	6	{name="xs", index=28, line=4, column=10, role=Read, code=Ordinary}
+uses	7	{name="a", index=32, line=7, column=5, role=Bound, code=Ordinary}
+uses	8	{name="b", index=43, line=8, column=5, role=Bound, code=Ordinary}
+uses	9	{name="push", index=45, line=8, column=9, role=Read, code=Ordinary}
+uses	10	{name="a", index=48, line=8, column=18, role=Handed, code=Ordinary}
+uses	11	{name="console", index=53, line=9, column=1, role=Read, code=Ordinary}
+uses	12	{name="log", index=55, line=9, column=9, role=Field, code=Ordinary}
+uses	13	{name="a", index=57, line=9, column=13, role=Read, code=Ordinary}
+uses	14	{name="console", index=60, line=10, column=1, role=Read, code=Ordinary}
+uses	15	{name="log", index=62, line=10, column=9, role=Field, code=Ordinary}
+uses	16	{name="b", index=64, line=10, column=13, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=20, past=30}
+loop_bodies	0
+sites	3
+sites	0	{index=22, kind=Called("push")}
+sites	1	{index=55, kind=Called("log")}
+sites	2	{index=62, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="push", first=20, past=30}
+bodies_typed	1
+bodies_typed	0	{first=20, past=30, typed=true}
+edge_guards	1
+edge_guards	0	{name="push", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"number\"))", what="type xs: number[]", line=2}, {position=1, test="typeof $kava_a[1] === \"number\"", what="type x: number", line=2}]}
+owned_declared	0
+parameter_holds	1
+parameter_holds	0	{site=0, holds=[{name="xs", hold=Owned}, {name="x", hold=Shared}]}
+argument_holds	1
+argument_holds	0	{index=48, hold=Owned}
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	1
+signatures	0	{site=0, parameters=[{name="xs", shape=Typed(Items(number), "number[]"), rest=false}, {name="x", shape=Typed(number, "number"), rest=false}], result=Typed(Items(number), "own number[]")}
+typed_parameters	2
+typed_parameters	0	{index=4, shape=Items(number)}
+typed_parameters	1	{index=10, shape=number}
+typed_fields	0
+tree_cuts	0
+expects	0

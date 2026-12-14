@@ -1,0 +1,48 @@
+kava-reader 1
+file	"take-lent.kava"
+strip_edits	1
+strip_edits	0	{start=126, end=131, text=""}
+checked_edits	2
+checked_edits	0	{start=126, end=131, text=""}
+checked_edits	1	{start=135, end=135, text=" m = $kava_lend(m, \"kava: lent m failed: it was written (take-lent.kava, line 2)\");"}
+body_wraps	0
+uses	8
+uses	0	{name="peek", index=1, line=2, column=10, role=Bound, code=Ordinary}
+uses	1	{name="m", index=4, line=2, column=20, role=Bound, code=Ordinary}
+uses	2	{name="m", index=8, line=3, column=10, role=Read, code=Ordinary}
+uses	3	{name="take", index=10, line=3, column=12, role=Field, code=Ordinary}
+uses	4	{name="console", index=16, line=5, column=1, role=Read, code=Ordinary}
+uses	5	{name="log", index=18, line=5, column=9, role=Field, code=Ordinary}
+uses	6	{name="peek", index=20, line=5, column=13, role=Read, code=Ordinary}
+uses	7	{name="Map", index=23, line=5, column=22, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=7, past=15}
+loop_bodies	0
+sites	2
+sites	0	{index=10, kind=Called("take")}
+sites	1	{index=18, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="peek", first=7, past=15}
+bodies_typed	1
+bodies_typed	0	{first=7, past=15, typed=false}
+edge_guards	0
+owned_declared	0
+parameter_holds	1
+parameter_holds	0	{site=0, holds=[{name="m", hold=Lent}]}
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

@@ -1,0 +1,59 @@
+kava-reader 1
+file	"words-fallback-field.kava"
+strip_edits	3
+strip_edits	0	{start=168, end=199, text=""}
+strip_edits	1	{start=215, end=221, text=""}
+strip_edits	2	{start=233, end=241, text=""}
+checked_edits	4
+checked_edits	0	{start=168, end=199, text=""}
+checked_edits	1	{start=215, end=221, text=""}
+checked_edits	2	{start=233, end=241, text=""}
+checked_edits	3	{start=262, end=262, text=" if (!(($kava_is_record(h, [\"items\"]) && (Array.isArray(h.items) && h.items.every(($kava_item_1) => $kava_is_i64($kava_item_1)))))) $kava_fail(\"kava: type h: Holder failed (words-fallback-field.kava, line 6)\");"}
+body_wraps	0
+uses	13
+uses	0	{name="main", index=12, line=5, column=10, role=Bound, code=Ordinary}
+uses	1	{name="h", index=19, line=6, column=9, role=Bound, code=Ordinary}
+uses	2	{name="h", index=33, line=7, column=3, role=Read, code=Ordinary}
+uses	3	{name="items", index=35, line=7, column=5, role=Field, code=Ordinary}
+uses	4	{name="push", index=37, line=7, column=11, role=Field, code=Ordinary}
+uses	5	{name="console", index=42, line=8, column=3, role=Read, code=Ordinary}
+uses	6	{name="log", index=44, line=8, column=11, role=Field, code=Ordinary}
+uses	7	{name="h", index=46, line=8, column=15, role=Read, code=Ordinary}
+uses	8	{name="items", index=48, line=8, column=17, role=Field, code=Ordinary}
+uses	9	{name="length", index=50, line=8, column=23, role=Field, code=Ordinary}
+uses	10	{name="h", index=52, line=8, column=31, role=Read, code=Ordinary}
+uses	11	{name="items", index=54, line=8, column=33, role=Field, code=Ordinary}
+uses	12	{name="main", index=61, line=10, column=1, role=Read, code=Ordinary}
+constants	1
+constants	0	19
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=18, past=60}
+loop_bodies	0
+sites	2
+sites	0	{index=37, kind=Called("push")}
+sites	1	{index=44, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="main", first=18, past=60}
+bodies_typed	1
+bodies_typed	0	{first=18, past=60, typed=true}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	1
+typed_names	0	{index=19, shape=Record([("items", Items(i64))]), text="Holder"}
+signatures	1
+signatures	0	{site=11, parameters=[], result=Void}
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

@@ -1,0 +1,50 @@
+kava-reader 1
+file	"rest-parameter-scalar.kava"
+strip_edits	2
+strip_edits	0	{start=218, end=223, text=""}
+strip_edits	1	{start=224, end=229, text=""}
+checked_edits	4
+checked_edits	0	{start=218, end=223, text=""}
+checked_edits	1	{start=224, end=229, text=""}
+checked_edits	2	{start=234, end=240, text="{ const result ="}
+checked_edits	3	{start=244, end=244, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (rest-parameter-scalar.kava, line 3)\"); return result; }"}
+body_wraps	0
+uses	6
+uses	0	{name="g", index=1, line=3, column=10, role=Bound, code=Ordinary}
+uses	1	{name="xs", index=4, line=3, column=15, role=Bound, code=Ordinary}
+uses	2	{name="xs", index=12, line=4, column=10, role=Read, code=Ordinary}
+uses	3	{name="console", index=15, line=6, column=1, role=Read, code=Ordinary}
+uses	4	{name="log", index=17, line=6, column=9, role=Field, code=Ordinary}
+uses	5	{name="g", index=19, line=6, column=13, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=11, past=14}
+loop_bodies	0
+sites	1
+sites	0	{index=17, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="g", first=11, past=14}
+bodies_typed	1
+bodies_typed	0	{first=11, past=14, typed=true}
+edge_guards	1
+edge_guards	0	{name="g", guards=[{position=0, test="$kava_is_i32($kava_a.slice(0))", what="type xs: i32", line=3}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	1
+signatures	0	{site=0, parameters=[{name="xs", shape=Typed(i32, "i32"), rest=true}], result=Typed(i32, "i32")}
+typed_parameters	1
+typed_parameters	0	{index=4, shape=i32}
+typed_fields	0
+tree_cuts	0
+expects	0

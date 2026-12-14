@@ -1,0 +1,52 @@
+kava-reader 1
+file	"type-coerce-joined.kava"
+strip_edits	2
+strip_edits	0	{start=192, end=204, text=""}
+strip_edits	1	{start=205, end=213, text=""}
+checked_edits	4
+checked_edits	0	{start=192, end=204, text=""}
+checked_edits	1	{start=205, end=213, text=""}
+checked_edits	2	{start=218, end=224, text="{ const result ="}
+checked_edits	3	{start=240, end=240, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (type-coerce-joined.kava, line 2)\"); return result; }"}
+body_wraps	0
+uses	7
+uses	0	{name="f", index=1, line=2, column=10, role=Bound, code=Ordinary}
+uses	1	{name="grid", index=3, line=2, column=12, role=Bound, code=Ordinary}
+uses	2	{name="grid", index=15, line=3, column=10, role=Read, code=Ordinary}
+uses	3	{name="join", index=17, line=3, column=15, role=Field, code=Ordinary}
+uses	4	{name="console", index=23, line=5, column=1, role=Read, code=Ordinary}
+uses	5	{name="log", index=25, line=5, column=9, role=Field, code=Ordinary}
+uses	6	{name="f", index=27, line=5, column=13, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=14, past=22}
+loop_bodies	0
+sites	2
+sites	0	{index=17, kind=Called("join")}
+sites	1	{index=25, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="f", first=14, past=22}
+bodies_typed	1
+bodies_typed	0	{first=14, past=22, typed=true}
+edge_guards	1
+edge_guards	0	{name="f", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => (Array.isArray($kava_item_1) && $kava_item_1.every(($kava_item_2) => typeof $kava_item_2 === \"number\"))))", what="type grid: number[][]", line=2}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	1
+signatures	0	{site=0, parameters=[{name="grid", shape=Typed(Items(Items(number)), "number[][]"), rest=false}], result=Typed(string, "string")}
+typed_parameters	1
+typed_parameters	0	{index=3, shape=Items(Items(number))}
+typed_fields	0
+tree_cuts	0
+expects	0

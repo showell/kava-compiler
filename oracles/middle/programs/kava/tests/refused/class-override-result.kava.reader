@@ -1,0 +1,70 @@
+kava-reader 1
+file	"class-override-result.kava"
+strip_edits	4
+strip_edits	0	{start=287, end=292, text=""}
+strip_edits	1	{start=342, end=350, text=""}
+strip_edits	2	{start=387, end=390, text=""}
+strip_edits	3	{start=391, end=396, text=""}
+checked_edits	10
+checked_edits	0	{start=287, end=292, text=""}
+checked_edits	1	{start=299, end=305, text="{ const result ="}
+checked_edits	2	{start=308, end=308, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (class-override-result.kava, line 5)\"); return result; }"}
+checked_edits	3	{start=342, end=350, text=""}
+checked_edits	4	{start=357, end=363, text="{ const result ="}
+checked_edits	5	{start=368, end=368, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (class-override-result.kava, line 10)\"); return result; }"}
+checked_edits	6	{start=387, end=390, text=""}
+checked_edits	7	{start=391, end=396, text=""}
+checked_edits	8	{start=401, end=407, text="{ const result ="}
+checked_edits	9	{start=416, end=416, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (class-override-result.kava, line 14)\"); return result; }"}
+body_wraps	0
+uses	11
+uses	0	{name="A", index=1, line=4, column=7, role=Bound, code=Ordinary}
+uses	1	{name="B", index=15, line=9, column=7, role=Bound, code=Ordinary}
+uses	2	{name="A", index=17, line=9, column=17, role=Read, code=Ordinary}
+uses	3	{name="f", index=31, line=14, column=10, role=Bound, code=Ordinary}
+uses	4	{name="a", index=33, line=14, column=12, role=Bound, code=Ordinary}
+uses	5	{name="a", index=41, line=15, column=10, role=Read, code=Ordinary}
+uses	6	{name="get", index=43, line=15, column=12, role=Field, code=Ordinary}
+uses	7	{name="console", index=48, line=17, column=1, role=Read, code=Ordinary}
+uses	8	{name="log", index=50, line=17, column=9, role=Field, code=Ordinary}
+uses	9	{name="f", index=52, line=17, column=13, role=Read, code=Ordinary}
+uses	10	{name="B", index=55, line=17, column=19, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	3
+bodies	0	{first=9, past=12}
+bodies	1	{first=25, past=28}
+bodies	2	{first=40, past=47}
+loop_bodies	0
+sites	2
+sites	0	{index=43, kind=Called("get")}
+sites	1	{index=50, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="f", first=40, past=47}
+bodies_typed	3
+bodies_typed	0	{first=9, past=12, typed=true}
+bodies_typed	1	{first=25, past=28, typed=true}
+bodies_typed	2	{first=40, past=47, typed=true}
+edge_guards	1
+edge_guards	0	{name="f", guards=[{position=0, test="$kava_a[0] instanceof A", what="type a: A", line=14}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	3
+signatures	0	{site=3, parameters=[], result=Typed(i32, "i32")}
+signatures	1	{site=19, parameters=[], result=Typed(number, "number")}
+signatures	2	{site=30, parameters=[{name="a", shape=Typed(Instance("A"), "A"), rest=false}], result=Typed(i32, "i32")}
+typed_parameters	1
+typed_parameters	0	{index=33, shape=Instance("A")}
+typed_fields	0
+tree_cuts	0
+expects	0

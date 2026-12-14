@@ -1,0 +1,151 @@
+kava-reader 1
+file	"digest.kava"
+strip_edits	8
+strip_edits	0	{start=429, end=435, text=""}
+strip_edits	1	{start=450, end=465, text=""}
+strip_edits	2	{start=492, end=500, text=""}
+strip_edits	3	{start=517, end=525, text=""}
+strip_edits	4	{start=543, end=551, text=""}
+strip_edits	5	{start=567, end=575, text=""}
+strip_edits	6	{start=588, end=596, text=""}
+strip_edits	7	{start=1261, end=1267, text=""}
+checked_edits	14
+checked_edits	0	{start=429, end=435, text=""}
+checked_edits	1	{start=450, end=465, text=""}
+checked_edits	2	{start=480, end=480, text=" if (!((Array.isArray(polys) && polys.every(($kava_item_1) => $kava_item_1 instanceof FontPolygon)))) $kava_fail(\"kava: type polys: FontPolygon[] failed (digest.kava, line 9)\");"}
+checked_edits	3	{start=492, end=500, text=""}
+checked_edits	4	{start=505, end=505, text=" if (!(typeof coords === \"number\")) $kava_fail(\"kava: type coords: number failed (digest.kava, line 10)\");"}
+checked_edits	5	{start=517, end=525, text=""}
+checked_edits	6	{start=530, end=530, text=" if (!(typeof points === \"number\")) $kava_fail(\"kava: type points: number failed (digest.kava, line 11)\");"}
+checked_edits	7	{start=543, end=551, text=""}
+checked_edits	8	{start=556, end=556, text=" if (!(typeof colours === \"number\")) $kava_fail(\"kava: type colours: number failed (digest.kava, line 12)\");"}
+checked_edits	9	{start=567, end=575, text=""}
+checked_edits	10	{start=580, end=580, text=" if (!(typeof order === \"number\")) $kava_fail(\"kava: type order: number failed (digest.kava, line 13)\");"}
+checked_edits	11	{start=588, end=596, text=""}
+checked_edits	12	{start=601, end=601, text=" if (!(typeof at === \"number\")) $kava_fail(\"kava: type at: number failed (digest.kava, line 14)\");"}
+checked_edits	13	{start=1261, end=1267, text=""}
+body_wraps	0
+uses	65
+uses	0	{name="digest_demo", index=1, line=8, column=10, role=Bound, code=Ordinary}
+uses	1	{name="polys", index=8, line=9, column=8, role=Bound, code=Ordinary}
+uses	2	{name="font_demo", index=14, line=9, column=31, role=Read, code=Ordinary}
+uses	3	{name="coords", index=19, line=10, column=6, role=Bound, code=Ordinary}
+uses	4	{name="points", index=26, line=11, column=6, role=Bound, code=Ordinary}
+uses	5	{name="colours", index=33, line=12, column=6, role=Bound, code=Ordinary}
+uses	6	{name="order", index=40, line=13, column=6, role=Bound, code=Ordinary}
+uses	7	{name="at", index=47, line=14, column=6, role=Bound, code=Ordinary}
+uses	8	{name="p", index=56, line=15, column=13, role=Bound, code=Ordinary}
+uses	9	{name="polys", index=58, line=15, column=18, role=Read, code=Ordinary}
+uses	10	{name="v", index=64, line=16, column=14, role=Bound, code=Ordinary}
+uses	11	{name="p", index=66, line=16, column=19, role=Read, code=Ordinary}
+uses	12	{name="pts", index=68, line=16, column=21, role=Field, code=Ordinary}
+uses	13	{name="coords", index=71, line=17, column=4, role=Updated, code=Ordinary}
+uses	14	{name="v", index=73, line=17, column=14, role=Read, code=Ordinary}
+uses	15	{name="points", index=75, line=18, column=4, role=Updated, code=Ordinary}
+uses	16	{name="colours", index=80, line=20, column=3, role=Updated, code=Ordinary}
+uses	17	{name="p", index=82, line=20, column=14, role=Read, code=Ordinary}
+uses	18	{name="r", index=84, line=20, column=16, role=Field, code=Ordinary}
+uses	19	{name="p", index=88, line=20, column=24, role=Read, code=Ordinary}
+uses	20	{name="g", index=90, line=20, column=26, role=Field, code=Ordinary}
+uses	21	{name="p", index=94, line=20, column=34, role=Read, code=Ordinary}
+uses	22	{name="b", index=96, line=20, column=36, role=Field, code=Ordinary}
+uses	23	{name="p", index=100, line=20, column=45, role=Read, code=Ordinary}
+uses	24	{name="a", index=102, line=20, column=47, role=Field, code=Ordinary}
+uses	25	{name="toNumber", index=106, line=20, column=56, role=Read, code=Ordinary}
+uses	26	{name="p", index=108, line=20, column=65, role=Read, code=Ordinary}
+uses	27	{name="add", index=110, line=20, column=67, role=Field, code=Ordinary}
+uses	28	{name="at", index=113, line=21, column=3, role=Updated, code=Ordinary}
+uses	29	{name="order", index=116, line=22, column=3, role=Updated, code=Ordinary}
+uses	30	{name="at", index=118, line=22, column=12, role=Read, code=Ordinary}
+uses	31	{name="toNumber", index=121, line=22, column=18, role=Read, code=Ordinary}
+uses	32	{name="p", index=123, line=22, column=27, role=Read, code=Ordinary}
+uses	33	{name="layer", index=125, line=22, column=29, role=Field, code=Ordinary}
+uses	34	{name="p", index=128, line=22, column=38, role=Read, code=Ordinary}
+uses	35	{name="depth", index=130, line=22, column=40, role=Field, code=Ordinary}
+uses	36	{name="console", index=134, line=24, column=2, role=Read, code=Ordinary}
+uses	37	{name="log", index=136, line=24, column=10, role=Field, code=Ordinary}
+uses	38	{name="polys", index=140, line=24, column=28, role=Read, code=Ordinary}
+uses	39	{name="length", index=142, line=24, column=34, role=Field, code=Ordinary}
+uses	40	{name="points", index=146, line=24, column=56, role=Read, code=Ordinary}
+uses	41	{name="Math", index=152, line=24, column=82, role=Read, code=Ordinary}
+uses	42	{name="round", index=154, line=24, column=87, role=Field, code=Ordinary}
+uses	43	{name="coords", index=156, line=24, column=93, role=Read, code=Ordinary}
+uses	44	{name="Math", index=163, line=24, column=124, role=Read, code=Ordinary}
+uses	45	{name="round", index=165, line=24, column=129, role=Field, code=Ordinary}
+uses	46	{name="colours", index=167, line=24, column=135, role=Read, code=Ordinary}
+uses	47	{name="Math", index=174, line=24, column=165, role=Read, code=Ordinary}
+uses	48	{name="round", index=176, line=24, column=170, role=Field, code=Ordinary}
+uses	49	{name="order", index=178, line=24, column=176, role=Read, code=Ordinary}
+uses	50	{name="font_faults", index=183, line=24, column=198, role=Read, code=Ordinary}
+uses	51	{name="console", index=188, line=25, column=2, role=Read, code=Ordinary}
+uses	52	{name="log", index=190, line=25, column=10, role=Field, code=Ordinary}
+uses	53	{name="Math", index=194, line=25, column=29, role=Read, code=Ordinary}
+uses	54	{name="round", index=196, line=25, column=34, role=Field, code=Ordinary}
+uses	55	{name="font_width", index=198, line=25, column=40, role=Read, code=Ordinary}
+uses	56	{name="Math", index=212, line=25, column=91, role=Read, code=Ordinary}
+uses	57	{name="round", index=214, line=25, column=96, role=Field, code=Ordinary}
+uses	58	{name="font_width", index=216, line=25, column=102, role=Read, code=Ordinary}
+uses	59	{name="Math", index=230, line=25, column=154, role=Read, code=Ordinary}
+uses	60	{name="round", index=232, line=25, column=159, role=Field, code=Ordinary}
+uses	61	{name="font_width", index=234, line=25, column=165, role=Read, code=Ordinary}
+uses	62	{name="main", index=249, line=28, column=10, role=Bound, code=Ordinary}
+uses	63	{name="digest_demo", index=255, line=29, column=2, role=Read, code=Ordinary}
+uses	64	{name="main", index=260, line=32, column=1, role=Read, code=Ordinary}
+constants	3
+constants	0	8
+constants	1	56
+constants	2	64
+ghost_names	0
+ghost_fields	0
+loops	2
+loops	0	{first=61, past=80}
+loops	1	{first=53, past=134}
+bodies	2
+bodies	0	{first=7, past=247}
+bodies	1	{first=255, past=259}
+loop_bodies	2
+loop_bodies	0	{line=16, first=70, past=80}
+loop_bodies	1	{line=15, first=60, past=134}
+sites	12
+sites	0	{index=71, kind=Grown("coords")}
+sites	1	{index=75, kind=Grown("points")}
+sites	2	{index=80, kind=Grown("colours")}
+sites	3	{index=116, kind=Grown("order")}
+sites	4	{index=136, kind=Called("log")}
+sites	5	{index=154, kind=Called("round")}
+sites	6	{index=165, kind=Called("round")}
+sites	7	{index=176, kind=Called("round")}
+sites	8	{index=190, kind=Called("log")}
+sites	9	{index=196, kind=Called("round")}
+sites	10	{index=214, kind=Called("round")}
+sites	11	{index=232, kind=Called("round")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	2
+functions	0	{name="digest_demo", first=7, past=247}
+functions	1	{name="main", first=255, past=259}
+bodies_typed	2
+bodies_typed	0	{first=7, past=247, typed=true}
+bodies_typed	1	{first=255, past=259, typed=true}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	6
+typed_names	0	{index=8, shape=Items(Instance("FontPolygon")), text="FontPolygon[]"}
+typed_names	1	{index=19, shape=number, text="number"}
+typed_names	2	{index=26, shape=number, text="number"}
+typed_names	3	{index=33, shape=number, text="number"}
+typed_names	4	{index=40, shape=number, text="number"}
+typed_names	5	{index=47, shape=number, text="number"}
+signatures	2
+signatures	0	{site=0, parameters=[], result=Void}
+signatures	1	{site=248, parameters=[], result=Void}
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

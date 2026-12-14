@@ -1,0 +1,64 @@
+kava-reader 1
+file	"class-method-value.kava"
+strip_edits	4
+strip_edits	0	{start=233, end=241, text=""}
+strip_edits	1	{start=254, end=262, text=""}
+strip_edits	2	{start=263, end=269, text=""}
+strip_edits	3	{start=302, end=305, text=""}
+checked_edits	6
+checked_edits	0	{start=233, end=241, text=""}
+checked_edits	1	{start=254, end=262, text=""}
+checked_edits	2	{start=263, end=269, text=""}
+checked_edits	3	{start=271, end=271, text=" if (!(typeof k === \"number\")) $kava_fail(\"kava: type k: number failed (class-method-value.kava, line 4)\");"}
+checked_edits	4	{start=302, end=305, text=""}
+checked_edits	5	{start=316, end=316, text=" if (!(c instanceof C)) $kava_fail(\"kava: type c: C failed (class-method-value.kava, line 8)\");"}
+body_wraps	0
+uses	12
+uses	0	{name="C", index=1, line=2, column=7, role=Bound, code=Ordinary}
+uses	1	{name="k", index=11, line=4, column=7, role=Bound, code=Ordinary}
+uses	2	{name="n", index=20, line=5, column=10, role=FieldWritten, code=Ordinary}
+uses	3	{name="k", index=22, line=5, column=15, role=Read, code=Ordinary}
+uses	4	{name="c", index=27, line=8, column=7, role=Bound, code=Ordinary}
+uses	5	{name="C", index=32, line=8, column=18, role=Read, code=Ordinary}
+uses	6	{name="f", index=37, line=9, column=7, role=Bound, code=Ordinary}
+uses	7	{name="c", index=39, line=9, column=11, role=Read, code=Ordinary}
+uses	8	{name="add", index=41, line=9, column=13, role=Field, code=Ordinary}
+uses	9	{name="console", index=43, line=10, column=1, role=Read, code=Ordinary}
+uses	10	{name="log", index=45, line=10, column=9, role=Field, code=Ordinary}
+uses	11	{name="f", index=47, line=10, column=13, role=Read, code=Ordinary}
+constants	2
+constants	0	27
+constants	1	37
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=18, past=24}
+loop_bodies	0
+sites	1
+sites	0	{index=45, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	0
+bodies_typed	1
+bodies_typed	0	{first=18, past=24, typed=true}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	1
+typed_names	0	{index=27, shape=Instance("C"), text="C"}
+signatures	1
+signatures	0	{site=9, parameters=[{name="k", shape=Typed(number, "number"), rest=false}], result=Void}
+typed_parameters	1
+typed_parameters	0	{index=11, shape=number}
+typed_fields	1
+typed_fields	0	{class_name="C", index=3, shape=number, initializer={first=7, past=8}}
+tree_cuts	2
+tree_cuts	0	{start=232, end=233, text=""}
+tree_cuts	1	{start=242, end=246, text=""}
+expects	0

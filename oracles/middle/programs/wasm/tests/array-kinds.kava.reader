@@ -1,0 +1,86 @@
+kava-reader 1
+file	"array-kinds.kava"
+strip_edits	0
+checked_edits	0
+body_wraps	0
+uses	40
+uses	0	{name="whole", index=1, line=4, column=7, role=Bound, code=Ordinary}
+uses	1	{name="whole", index=11, line=5, column=1, role=Read, code=Ordinary}
+uses	2	{name="push", index=13, line=5, column=7, role=Field, code=Ordinary}
+uses	3	{name="console", index=18, line=6, column=1, role=Read, code=Ordinary}
+uses	4	{name="log", index=20, line=6, column=9, role=Field, code=Ordinary}
+uses	5	{name="whole", index=22, line=6, column=13, role=Read, code=Ordinary}
+uses	6	{name="length", index=24, line=6, column=19, role=Field, code=Ordinary}
+uses	7	{name="whole", index=26, line=6, column=27, role=Read, code=Ordinary}
+uses	8	{name="fresh", index=33, line=7, column=7, role=Bound, code=Ordinary}
+uses	9	{name="console", index=38, line=8, column=1, role=Read, code=Ordinary}
+uses	10	{name="log", index=40, line=8, column=9, role=Field, code=Ordinary}
+uses	11	{name="fresh", index=42, line=8, column=13, role=Read, code=Ordinary}
+uses	12	{name="length", index=44, line=8, column=19, role=Field, code=Ordinary}
+uses	13	{name="texts", index=48, line=9, column=7, role=Bound, code=Ordinary}
+uses	14	{name="console", index=53, line=10, column=1, role=Read, code=Ordinary}
+uses	15	{name="log", index=55, line=10, column=9, role=Field, code=Ordinary}
+uses	16	{name="texts", index=57, line=10, column=13, role=Read, code=Ordinary}
+uses	17	{name="length", index=59, line=10, column=19, role=Field, code=Ordinary}
+uses	18	{name="texts", index=62, line=11, column=1, role=Read, code=Ordinary}
+uses	19	{name="push", index=64, line=11, column=7, role=Field, code=Ordinary}
+uses	20	{name="texts", index=69, line=12, column=1, role=Read, code=Ordinary}
+uses	21	{name="push", index=71, line=12, column=7, role=Field, code=Ordinary}
+uses	22	{name="texts", index=75, line=12, column=18, role=Read, code=Ordinary}
+uses	23	{name="console", index=81, line=13, column=1, role=Read, code=Ordinary}
+uses	24	{name="log", index=83, line=13, column=9, role=Field, code=Ordinary}
+uses	25	{name="texts", index=85, line=13, column=13, role=Read, code=Ordinary}
+uses	26	{name="length", index=87, line=13, column=19, role=Field, code=Ordinary}
+uses	27	{name="texts", index=89, line=13, column=27, role=Read, code=Ordinary}
+uses	28	{name="numbers", index=96, line=14, column=7, role=Bound, code=Ordinary}
+uses	29	{name="i", index=104, line=15, column=10, role=Bound, code=Ordinary}
+uses	30	{name="i", index=108, line=15, column=17, role=Read, code=Ordinary}
+uses	31	{name="i", index=112, line=15, column=24, role=Updated, code=Ordinary}
+uses	32	{name="numbers", index=115, line=15, column=29, role=Read, code=Ordinary}
+uses	33	{name="push", index=117, line=15, column=37, role=Field, code=Ordinary}
+uses	34	{name="i", index=119, line=15, column=42, role=Read, code=Ordinary}
+uses	35	{name="console", index=124, line=16, column=1, role=Read, code=Ordinary}
+uses	36	{name="log", index=126, line=16, column=9, role=Field, code=Ordinary}
+uses	37	{name="numbers", index=128, line=16, column=13, role=Read, code=Ordinary}
+uses	38	{name="length", index=130, line=16, column=21, role=Field, code=Ordinary}
+uses	39	{name="numbers", index=132, line=16, column=29, role=Read, code=Ordinary}
+constants	4
+constants	0	1
+constants	1	33
+constants	2	48
+constants	3	96
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=101, past=124}
+bodies	0
+loop_bodies	1
+loop_bodies	0	{line=15, first=115, past=124}
+sites	9
+sites	0	{index=13, kind=Called("push")}
+sites	1	{index=20, kind=Called("log")}
+sites	2	{index=40, kind=Called("log")}
+sites	3	{index=55, kind=Called("log")}
+sites	4	{index=64, kind=Called("push")}
+sites	5	{index=71, kind=Called("push")}
+sites	6	{index=83, kind=Called("log")}
+sites	7	{index=117, kind=Called("push")}
+sites	8	{index=126, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	0
+bodies_typed	0
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

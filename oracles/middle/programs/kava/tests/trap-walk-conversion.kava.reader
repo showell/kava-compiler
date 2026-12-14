@@ -1,0 +1,74 @@
+kava-reader 1
+file	"trap-walk-conversion.kava"
+strip_edits	4
+strip_edits	0	{start=246, end=253, text=""}
+strip_edits	1	{start=262, end=267, text=""}
+strip_edits	2	{start=268, end=273, text=""}
+strip_edits	3	{start=287, end=292, text=""}
+checked_edits	7
+checked_edits	0	{start=246, end=253, text=""}
+checked_edits	1	{start=262, end=267, text=""}
+checked_edits	2	{start=268, end=273, text=""}
+checked_edits	3	{start=287, end=292, text=""}
+checked_edits	4	{start=297, end=297, text=" if (!($kava_is_i64(total))) $kava_fail(\"kava: type total: i64 failed (trap-walk-conversion.kava, line 5)\");"}
+checked_edits	5	{start=406, end=412, text="{ const result ="}
+checked_edits	6	{start=419, end=419, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (trap-walk-conversion.kava, line 4)\"); return result; }"}
+body_wraps	0
+uses	18
+uses	0	{name="quartered", index=1, line=4, column=10, role=Bound, code=Ordinary}
+uses	1	{name="places", index=3, line=4, column=20, role=Bound, code=Ordinary}
+uses	2	{name="program", index=9, line=4, column=35, role=Bound, code=Ordinary}
+uses	3	{name="total", index=17, line=5, column=7, role=Bound, code=Ordinary}
+uses	4	{name="place", index=26, line=6, column=14, role=Bound, code=Ordinary}
+uses	5	{name="places", index=28, line=6, column=23, role=Read, code=Ordinary}
+uses	6	{name="total", index=31, line=7, column=5, role=Assigned, code=Ordinary}
+uses	7	{name="total", index=33, line=7, column=13, role=Read, code=Ordinary}
+uses	8	{name="divTrunc", index=35, line=7, column=21, role=Read, code=Ordinary}
+uses	9	{name="program", index=37, line=7, column=30, role=Read, code=Ordinary}
+uses	10	{name="place", index=39, line=7, column=39, role=Read, code=Ordinary}
+uses	11	{name="console", index=42, line=8, column=5, role=Read, code=Ordinary}
+uses	12	{name="log", index=44, line=8, column=13, role=Field, code=Ordinary}
+uses	13	{name="total", index=46, line=8, column=17, role=Read, code=Ordinary}
+uses	14	{name="total", index=51, line=10, column=10, role=Read, code=Ordinary}
+uses	15	{name="console", index=54, line=13, column=1, role=Read, code=Ordinary}
+uses	16	{name="log", index=56, line=13, column=9, role=Field, code=Ordinary}
+uses	17	{name="quartered", index=58, line=13, column=13, role=Read, code=Ordinary}
+constants	1
+constants	0	26
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=23, past=50}
+bodies	1
+bodies	0	{first=16, past=53}
+loop_bodies	1
+loop_bodies	0	{line=6, first=30, past=50}
+sites	3
+sites	0	{index=33, kind=GrownBy("total")}
+sites	1	{index=44, kind=Called("log")}
+sites	2	{index=56, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="quartered", first=16, past=53}
+bodies_typed	1
+bodies_typed	0	{first=16, past=53, typed=true}
+edge_guards	1
+edge_guards	0	{name="quartered", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type places: i64[]", line=4}, {position=1, test="$kava_is_i64($kava_a[1])", what="type program: i64", line=4}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	1
+typed_names	0	{index=17, shape=i64, text="i64"}
+signatures	1
+signatures	0	{site=0, parameters=[{name="places", shape=Typed(Items(i64), "i64[]"), rest=false}, {name="program", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
+typed_parameters	2
+typed_parameters	0	{index=3, shape=Items(i64)}
+typed_parameters	1	{index=9, shape=i64}
+typed_fields	0
+tree_cuts	0
+expects	0

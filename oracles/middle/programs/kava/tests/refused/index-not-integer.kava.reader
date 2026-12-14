@@ -1,0 +1,55 @@
+kava-reader 1
+file	"index-not-integer.kava"
+strip_edits	3
+strip_edits	0	{start=378, end=388, text=""}
+strip_edits	1	{start=391, end=399, text=""}
+strip_edits	2	{start=400, end=408, text=""}
+checked_edits	5
+checked_edits	0	{start=378, end=388, text=""}
+checked_edits	1	{start=391, end=399, text=""}
+checked_edits	2	{start=400, end=408, text=""}
+checked_edits	3	{start=413, end=419, text="{ const result ="}
+checked_edits	4	{start=426, end=426, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (index-not-integer.kava, line 3)\"); return result; }"}
+body_wraps	0
+uses	8
+uses	0	{name="pick", index=1, line=3, column=10, role=Bound, code=Ordinary}
+uses	1	{name="xs", index=3, line=3, column=15, role=Bound, code=Ordinary}
+uses	2	{name="k", index=9, line=3, column=29, role=Bound, code=Ordinary}
+uses	3	{name="xs", index=17, line=4, column=10, role=Read, code=Ordinary}
+uses	4	{name="k", index=19, line=4, column=13, role=Read, code=Ordinary}
+uses	5	{name="console", index=23, line=6, column=1, role=Read, code=Ordinary}
+uses	6	{name="log", index=25, line=6, column=9, role=Field, code=Ordinary}
+uses	7	{name="pick", index=27, line=6, column=13, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=16, past=22}
+loop_bodies	0
+sites	1
+sites	0	{index=25, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="pick", first=16, past=22}
+bodies_typed	1
+bodies_typed	0	{first=16, past=22, typed=true}
+edge_guards	1
+edge_guards	0	{name="pick", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"number\"))", what="type xs: number[]", line=3}, {position=1, test="typeof $kava_a[1] === \"number\"", what="type k: number", line=3}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	1
+signatures	0	{site=0, parameters=[{name="xs", shape=Typed(Items(number), "number[]"), rest=false}, {name="k", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
+typed_parameters	2
+typed_parameters	0	{index=3, shape=Items(number)}
+typed_parameters	1	{index=9, shape=number}
+typed_fields	0
+tree_cuts	0
+expects	0

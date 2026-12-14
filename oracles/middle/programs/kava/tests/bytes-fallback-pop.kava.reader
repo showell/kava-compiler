@@ -1,0 +1,106 @@
+kava-reader 1
+file	"bytes-fallback-pop.kava"
+strip_edits	7
+strip_edits	0	{start=242, end=247, text=""}
+strip_edits	1	{start=248, end=259, text=""}
+strip_edits	2	{start=275, end=286, text=""}
+strip_edits	3	{start=309, end=314, text=""}
+strip_edits	4	{start=390, end=396, text=""}
+strip_edits	5	{start=408, end=419, text=""}
+strip_edits	6	{start=487, end=498, text=""}
+checked_edits	12
+checked_edits	0	{start=242, end=247, text=""}
+checked_edits	1	{start=248, end=259, text=""}
+checked_edits	2	{start=275, end=286, text=""}
+checked_edits	3	{start=296, end=296, text=" if (!((Array.isArray(flags) && flags.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type flags: boolean[] failed (bytes-fallback-pop.kava, line 5)\");"}
+checked_edits	4	{start=309, end=314, text=""}
+checked_edits	5	{start=359, end=365, text="{ const result ="}
+checked_edits	6	{start=372, end=372, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type result: boolean[] failed (bytes-fallback-pop.kava, line 4)\"); return result; }"}
+checked_edits	7	{start=390, end=396, text=""}
+checked_edits	8	{start=408, end=419, text=""}
+checked_edits	9	{start=431, end=431, text=" if (!((Array.isArray(a) && a.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type a: boolean[] failed (bytes-fallback-pop.kava, line 10)\");"}
+checked_edits	10	{start=487, end=498, text=""}
+checked_edits	11	{start=504, end=504, text=" if (!((Array.isArray(e) && e.every(($kava_item_1) => typeof $kava_item_1 === \"boolean\")))) $kava_fail(\"kava: type e: boolean[] failed (bytes-fallback-pop.kava, line 12)\");"}
+body_wraps	0
+uses	31
+uses	0	{name="grown", index=1, line=4, column=10, role=Bound, code=Ordinary}
+uses	1	{name="n", index=3, line=4, column=16, role=Bound, code=Ordinary}
+uses	2	{name="flags", index=13, line=5, column=9, role=Bound, code=Ordinary}
+uses	3	{name="i", index=26, line=6, column=12, role=Bound, code=Ordinary}
+uses	4	{name="i", index=32, line=6, column=24, role=Read, code=Ordinary}
+uses	5	{name="n", index=34, line=6, column=28, role=Read, code=Ordinary}
+uses	6	{name="i", index=36, line=6, column=31, role=Updated, code=Ordinary}
+uses	7	{name="flags", index=39, line=6, column=36, role=Read, code=Ordinary}
+uses	8	{name="push", index=41, line=6, column=42, role=Field, code=Ordinary}
+uses	9	{name="i", index=43, line=6, column=47, role=Read, code=Ordinary}
+uses	10	{name="flags", index=51, line=7, column=10, role=Read, code=Ordinary}
+uses	11	{name="main", index=55, line=9, column=10, role=Bound, code=Ordinary}
+uses	12	{name="a", index=62, line=10, column=9, role=Bound, code=Ordinary}
+uses	13	{name="grown", index=68, line=10, column=24, role=Read, code=Ordinary}
+uses	14	{name="console", index=73, line=11, column=3, role=Read, code=Ordinary}
+uses	15	{name="log", index=75, line=11, column=11, role=Field, code=Ordinary}
+uses	16	{name="a", index=77, line=11, column=15, role=Read, code=Ordinary}
+uses	17	{name="pop", index=79, line=11, column=17, role=Field, code=Ordinary}
+uses	18	{name="a", index=83, line=11, column=24, role=Read, code=Ordinary}
+uses	19	{name="pop", index=85, line=11, column=26, role=Field, code=Ordinary}
+uses	20	{name="a", index=89, line=11, column=33, role=Read, code=Ordinary}
+uses	21	{name="length", index=91, line=11, column=35, role=Field, code=Ordinary}
+uses	22	{name="a", index=93, line=11, column=43, role=Read, code=Ordinary}
+uses	23	{name="e", index=97, line=12, column=9, role=Bound, code=Ordinary}
+uses	24	{name="console", index=106, line=13, column=3, role=Read, code=Ordinary}
+uses	25	{name="log", index=108, line=13, column=11, role=Field, code=Ordinary}
+uses	26	{name="e", index=110, line=13, column=15, role=Read, code=Ordinary}
+uses	27	{name="pop", index=112, line=13, column=17, role=Field, code=Ordinary}
+uses	28	{name="e", index=116, line=13, column=24, role=Read, code=Ordinary}
+uses	29	{name="length", index=118, line=13, column=26, role=Field, code=Ordinary}
+uses	30	{name="main", index=122, line=15, column=1, role=Read, code=Ordinary}
+constants	3
+constants	0	13
+constants	1	62
+constants	2	97
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=23, past=50}
+bodies	2
+bodies	0	{first=12, past=53}
+bodies	1	{first=61, past=121}
+loop_bodies	1
+loop_bodies	0	{line=6, first=39, past=50}
+sites	6
+sites	0	{index=41, kind=Called("push")}
+sites	1	{index=75, kind=Called("log")}
+sites	2	{index=79, kind=Called("pop")}
+sites	3	{index=85, kind=Called("pop")}
+sites	4	{index=108, kind=Called("log")}
+sites	5	{index=112, kind=Called("pop")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	2
+functions	0	{name="grown", first=12, past=53}
+functions	1	{name="main", first=61, past=121}
+bodies_typed	2
+bodies_typed	0	{first=12, past=53, typed=true}
+bodies_typed	1	{first=61, past=121, typed=true}
+edge_guards	1
+edge_guards	0	{name="grown", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=4}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	4
+typed_names	0	{index=13, shape=Items(boolean), text="boolean[]"}
+typed_names	1	{index=26, shape=i64, text="i64"}
+typed_names	2	{index=62, shape=Items(boolean), text="boolean[]"}
+typed_names	3	{index=97, shape=Items(boolean), text="boolean[]"}
+signatures	2
+signatures	0	{site=0, parameters=[{name="n", shape=Typed(i64, "i64"), rest=false}], result=Typed(Items(boolean), "boolean[]")}
+signatures	1	{site=54, parameters=[], result=Void}
+typed_parameters	1
+typed_parameters	0	{index=3, shape=i64}
+typed_fields	0
+tree_cuts	0
+expects	0

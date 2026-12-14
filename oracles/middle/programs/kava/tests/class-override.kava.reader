@@ -1,0 +1,130 @@
+kava-reader 1
+file	"class-override.kava"
+strip_edits	10
+strip_edits	0	{start=329, end=334, text=""}
+strip_edits	1	{start=347, end=352, text=""}
+strip_edits	2	{start=389, end=394, text=""}
+strip_edits	3	{start=395, end=400, text=""}
+strip_edits	4	{start=451, end=456, text=""}
+strip_edits	5	{start=469, end=474, text=""}
+strip_edits	6	{start=519, end=524, text=""}
+strip_edits	7	{start=525, end=530, text=""}
+strip_edits	8	{start=574, end=577, text=""}
+strip_edits	9	{start=578, end=583, text=""}
+checked_edits	22
+checked_edits	0	{start=329, end=334, text=""}
+checked_edits	1	{start=347, end=352, text=""}
+checked_edits	2	{start=359, end=365, text="{ const result ="}
+checked_edits	3	{start=373, end=373, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (class-override.kava, line 8)\"); return result; }"}
+checked_edits	4	{start=389, end=394, text=""}
+checked_edits	5	{start=395, end=400, text=""}
+checked_edits	6	{start=402, end=402, text=" if (!($kava_is_i64(by))) $kava_fail(\"kava: type by: i64 failed (class-override.kava, line 11)\");"}
+checked_edits	7	{start=407, end=413, text="{ const result ="}
+checked_edits	8	{start=421, end=421, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (class-override.kava, line 11)\"); return result; }"}
+checked_edits	9	{start=451, end=456, text=""}
+checked_edits	10	{start=469, end=474, text=""}
+checked_edits	11	{start=481, end=487, text="{ const result ="}
+checked_edits	12	{start=499, end=499, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (class-override.kava, line 17)\"); return result; }"}
+checked_edits	13	{start=519, end=524, text=""}
+checked_edits	14	{start=525, end=530, text=""}
+checked_edits	15	{start=532, end=532, text=" if (!($kava_is_i64(factor))) $kava_fail(\"kava: type factor: i64 failed (class-override.kava, line 20)\");"}
+checked_edits	16	{start=537, end=543, text="{ const result ="}
+checked_edits	17	{start=555, end=555, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (class-override.kava, line 20)\"); return result; }"}
+checked_edits	18	{start=574, end=577, text=""}
+checked_edits	19	{start=578, end=583, text=""}
+checked_edits	20	{start=588, end=594, text="{ const result ="}
+checked_edits	21	{start=624, end=624, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (class-override.kava, line 24)\"); return result; }"}
+body_wraps	0
+uses	31
+uses	0	{name="A", index=1, line=6, column=7, role=Bound, code=Ordinary}
+uses	1	{name="n", index=18, line=9, column=17, role=Field, code=Ordinary}
+uses	2	{name="by", index=23, line=11, column=10, role=Bound, code=Ordinary}
+uses	3	{name="by", index=31, line=12, column=12, role=Read, code=Ordinary}
+uses	4	{name="B", index=38, line=15, column=7, role=Bound, code=Ordinary}
+uses	5	{name="A", index=40, line=15, column=17, role=Read, code=Ordinary}
+uses	6	{name="n", index=57, line=18, column=17, role=Field, code=Ordinary}
+uses	7	{name="factor", index=64, line=20, column=10, role=Bound, code=Ordinary}
+uses	8	{name="factor", index=72, line=21, column=12, role=Read, code=Ordinary}
+uses	9	{name="f", index=79, line=24, column=10, role=Bound, code=Ordinary}
+uses	10	{name="a", index=81, line=24, column=12, role=Bound, code=Ordinary}
+uses	11	{name="toI64", index=89, line=25, column=10, role=Read, code=Ordinary}
+uses	12	{name="a", index=91, line=25, column=16, role=Read, code=Ordinary}
+uses	13	{name="get", index=93, line=25, column=18, role=Field, code=Ordinary}
+uses	14	{name="a", index=98, line=25, column=27, role=Read, code=Ordinary}
+uses	15	{name="scaled", index=100, line=25, column=29, role=Field, code=Ordinary}
+uses	16	{name="console", index=106, line=27, column=1, role=Read, code=Ordinary}
+uses	17	{name="log", index=108, line=27, column=9, role=Field, code=Ordinary}
+uses	18	{name="f", index=110, line=27, column=13, role=Read, code=Ordinary}
+uses	19	{name="A", index=113, line=27, column=19, role=Read, code=Ordinary}
+uses	20	{name="f", index=118, line=27, column=25, role=Read, code=Ordinary}
+uses	21	{name="B", index=121, line=27, column=31, role=Read, code=Ordinary}
+uses	22	{name="Plain", index=128, line=29, column=7, role=Bound, code=Ordinary}
+uses	23	{name="Loud", index=140, line=34, column=7, role=Bound, code=Ordinary}
+uses	24	{name="Plain", index=142, line=34, column=20, role=Read, code=Ordinary}
+uses	25	{name="console", index=153, line=39, column=1, role=Read, code=Ordinary}
+uses	26	{name="log", index=155, line=39, column=9, role=Field, code=Ordinary}
+uses	27	{name="Plain", index=158, line=39, column=17, role=Read, code=Ordinary}
+uses	28	{name="say", index=162, line=39, column=25, role=Field, code=Ordinary}
+uses	29	{name="Loud", index=167, line=39, column=36, role=Read, code=Ordinary}
+uses	30	{name="say", index=171, line=39, column=43, role=Field, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	7
+bodies	0	{first=15, past=20}
+bodies	1	{first=30, past=35}
+bodies	2	{first=54, past=61}
+bodies	3	{first=71, past=76}
+bodies	4	{first=88, past=105}
+bodies	5	{first=134, past=137}
+bodies	6	{first=148, past=151}
+loop_bodies	0
+sites	6
+sites	0	{index=93, kind=Called("get")}
+sites	1	{index=100, kind=Called("scaled")}
+sites	2	{index=108, kind=Called("log")}
+sites	3	{index=155, kind=Called("log")}
+sites	4	{index=162, kind=Called("say")}
+sites	5	{index=171, kind=Called("say")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="f", first=88, past=105}
+bodies_typed	7
+bodies_typed	0	{first=15, past=20, typed=true}
+bodies_typed	1	{first=30, past=35, typed=true}
+bodies_typed	2	{first=54, past=61, typed=true}
+bodies_typed	3	{first=71, past=76, typed=true}
+bodies_typed	4	{first=88, past=105, typed=true}
+bodies_typed	5	{first=134, past=137, typed=false}
+bodies_typed	6	{first=148, past=151, typed=false}
+edge_guards	1
+edge_guards	0	{name="f", guards=[{position=0, test="$kava_a[0] instanceof A", what="type a: A", line=24}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	5
+signatures	0	{site=9, parameters=[], result=Typed(i32, "i32")}
+signatures	1	{site=21, parameters=[{name="by", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
+signatures	2	{site=48, parameters=[], result=Typed(i32, "i32")}
+signatures	3	{site=62, parameters=[{name="factor", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
+signatures	4	{site=78, parameters=[{name="a", shape=Typed(Instance("A"), "A"), rest=false}], result=Typed(i64, "i64")}
+typed_parameters	3
+typed_parameters	0	{index=23, shape=i64}
+typed_parameters	1	{index=64, shape=i64}
+typed_parameters	2	{index=81, shape=Instance("A")}
+typed_fields	2
+typed_fields	0	{class_name="A", index=3, shape=i32, initializer={first=7, past=8}}
+typed_fields	1	{class_name="B", index=42, shape=i32, initializer={first=46, past=47}}
+tree_cuts	4
+tree_cuts	0	{start=328, end=329, text=""}
+tree_cuts	1	{start=335, end=339, text=""}
+tree_cuts	2	{start=450, end=451, text=""}
+tree_cuts	3	{start=457, end=461, text=""}
+expects	0

@@ -1,24 +1,24 @@
 -- budget: steps=4000000000 arena_bytes=1073741824 reads=50000 read_bytes=1073741824 changes=50000 change_bytes=1073741824 programs=20000 kept_bytes=16777216
 -- scripts/refresh_middle_oracles.shale: writes the middle layers' oracles
 -- (docs/MIDDLE.md, section 3) under oracles/middle/ again: the end-to-end
--- ones from roc-js-interpreter's `kava` binary, and `kava-found 1` from this
--- repository's printer, oracles/roc/FoundLines.roc. From the repository's
--- root:
+-- ones from roc-js-interpreter's `kava` binary, and `kava-found 1` and
+-- `kava-reader 1` from this repository's printers, oracles/roc/FoundLines.roc
+-- and oracles/roc/ReaderLines.roc. From the repository's root:
 --
 --   shale scripts/refresh_middle_oracles.shale
 --
 -- It runs only when asked: when kava/roc, the front end, the corpus or the
 -- printer has moved and the oracles should follow (gates.shale's middle
 -- freshness line says when; the gate fails on a printer committed since).
--- It takes a few minutes: a Roc build of kava and of the printer when the
--- shared build cache holds none of these sources, then three runs for each
+-- It takes a few minutes: a Roc build of kava and of the printers when the
+-- shared build cache holds none of these sources, then four runs for each
 -- program of the corpus.
 --
 -- It reads roc-js-interpreter's checkout at the `repos:` mount, as it
 -- stands, and refuses one with uncommitted changes to anything the oracles
 -- depend on (WATCHED and SOURCES below), since the manifest names a commit;
 -- it refuses a printer with uncommitted changes too, since the manifest
--- names the committed printer by its hash.
+-- names each committed printer by its hash.
 -- kava is built by that repository's own tools/roc_build.shale, as
 -- scripts/refresh_oracles.shale builds it. The printer imports kava's
 -- package by path (docs/PLAN.md, "Oracles for later layers"); since
@@ -49,9 +49,16 @@
 --   KavaProgram.found_of, the prefix KavaProgram.read goes on from
 --   (FoundLines.roc's header). Before any of it, KavaProgram.roc's `Step`
 --   union and the printer's `step_word` must be FOUND_STEPS, in order
---   (found_format.shale's step_words_drift).
+--   (found_format.shale's step_words_drift);
+-- - `<path>.reader`, the `kava-reader 1` oracle from READER_PRINTER on the
+--   same text and file name: the reader's state, field by field, or the
+--   `tokens` or `reader` refusal before it (ReaderLines.roc's header says
+--   the format). The printer exits 0 for both; any other end, an oracle that
+--   doesn't hold the format (scripts/reader_format.shale), or a refusal that
+--   is not the `.found` oracle's own `tokens` or `reader` refusal, line for
+--   line, stops the refresh.
 --
--- The same three files and `.found` for each program of this repository's
+-- The same three files, `.found` and `.reader` for each program of this repository's
 -- EXTRAS folder (`oracles/found-extra/*.kava`, programs written to exercise
 -- the ownership rules on purpose, docs/MIDDLE.md, section 3), under
 -- PROGRAMS/found-extra/<name>.kava, so the digest and the counts hold them
@@ -59,15 +66,18 @@
 -- files, as it refuses an uncommitted printer, and an entry there that is
 -- no `.kava` file, a subfolder among them.
 --
--- And MANIFEST, beside PROGRAMS: the commit, the kava build's key, the
--- printer's build key and its git hash (which the gate holds the committed
--- printer to), the counts (programs; per mode the JavaScript outputs and
--- the refusals; the Found oracles, and the refused ones per step), the
+-- And MANIFEST, beside PROGRAMS: the commit, the kava build's key, each
+-- printer's build key (`found-lines`, `reader-lines`) and its git hash (a
+-- `printer` line each, which the gate holds the committed printer to), the
+-- counts (programs; per mode the JavaScript outputs and the refusals; the
+-- Found oracles, and the refused ones per step; the `.reader` oracles read,
+-- `reader-read`, and refused per step, `reader-refused`), the
 -- digest of PROGRAMS (checks/oracle_digest.exe, which the gate checks), the
 -- watched files and the source folders, and EXTRAS (`source-extra`) and
 -- its count of programs (`found-extras`), which the gate holds the copies to.
 
 use("./found_format.shale")
+use("./reader_format.shale")
 
 const WHO = "scripts/refresh_middle_oracles.shale"
 const SOURCE = "repos:roc-js-interpreter"
@@ -75,6 +85,7 @@ const PROGRAMS = "oracles/middle/programs"
 const MANIFEST = "oracles/middle/MANIFEST"
 const WANT = "kava: roc-js-interpreter's Kava front end, built by its own script"
 const WANT_FOUND = "found-lines: the kava-found 1 printer, built by roc-js-interpreter's script"
+const WANT_READER = "reader-lines: the kava-reader 1 printer, built by roc-js-interpreter's script"
 -- The files the oracles are written by: all of kava's Roc, the front end
 -- it reads through, the platform kava and the printer run on, and the
 -- pinned Roc. A change to any of them may move an
@@ -92,9 +103,10 @@ const MODES = {"strip", "checked"}
 -- PROGRAMS their copies and oracles go in.
 const EXTRAS = "oracles/found-extra"
 const EXTRAS_COPIED = "found-extra"
--- The `kava-found 1` printer, and the folder of roc-js-interpreter it is
--- staged in to be built.
+-- The `kava-found 1` and `kava-reader 1` printers, and the folder of
+-- roc-js-interpreter each is staged in to be built.
 const PRINTER = "oracles/roc/FoundLines.roc"
+const READER_PRINTER = "oracles/roc/ReaderLines.roc"
 const STAGE = "kava-compiler-oracles"
 -- A piece of a program passed as one argument: under the 131,072 bytes
 -- Linux allows one (kava joins the pieces back).
@@ -141,14 +153,14 @@ function built(app, name)
   return {exe = exe, key = basename(dirname(exe))}
 end
 
--- The printer, built from its copy in STAGE, which goes however the build
--- ends.
-function built_printer()
+-- The printer `printer` (a path here), built as `name` from its copy in
+-- STAGE, which goes however the build ends.
+function built_printer(printer, name)
   local stage = SOURCE .. "/" .. STAGE
   if exists(stage) then fail(WHO .. ": roc-js-interpreter already has " .. STAGE .. "/, where this script stages its printer: a stopped run left it, or something else made it; look, then take it away") end
   mkdir(stage)
-  replace(stage .. "/" .. basename(PRINTER), read(PRINTER))
-  local b = attempt(built, STAGE .. "/" .. basename(PRINTER), "found-lines")
+  replace(stage .. "/" .. basename(printer), read(printer))
+  local b = attempt(built, STAGE .. "/" .. basename(printer), name)
   remove_tree(stage)
   if not b.ok then fail(b.error) end
   return b.value
@@ -182,6 +194,21 @@ function oracles_written(tally, p, text, at)
   if step == "" then tally.found = tally.found + 1 else tally.refused_at[step] = tally.refused_at[step] + 1 end
   replace(at .. ".found", f.out)
   tally.files = tally.files + 1
+  local r = run(program_argv({tally.reader_printer, basename(p)}, p, text), {timeout_ms = 60000, whole = 200000000, want = WANT_READER})
+  if r.ended ~= "exit" or r.code ~= 0 then
+    fail(WHO .. ": reader-lines " .. p .. " ended " .. r.ended .. " " .. get(r, "code", "") .. ": " .. sub(r.out, 1, 2000))
+  end
+  local reader_step = reader_oracle_step(r.out, WHO .. ": reader-lines " .. p)
+  local found_refusal = ""
+  if step == "tokens" or step == "reader" then found_refusal = lines(f.out)[2] end
+  local reader_refusal = ""
+  if reader_step ~= "" then reader_refusal = lines(r.out)[2] end
+  if reader_refusal ~= found_refusal then
+    fail(WHO .. ": " .. p .. ": the .reader refusal `" .. reader_refusal .. "` is not the .found oracle's tokens or reader refusal `" .. found_refusal .. "`")
+  end
+  if reader_step == "" then tally.reader_read = tally.reader_read + 1 else tally.reader_refused_at[reader_step] = tally.reader_refused_at[reader_step] + 1 end
+  replace(at .. ".reader", r.out)
+  tally.files = tally.files + 1
   yield()
   return nil
 end
@@ -192,6 +219,8 @@ function main()
   for w in WATCHED do push(dirty_args, w) end
   for f in SOURCES do push(dirty_args, f) end
   local dirty = git_out(dirty_args)
+  local reader_printer_dirty = trim(must(run({"git", "status", "--porcelain", "--", READER_PRINTER}, {timeout_ms = 10000, tail = 5})).out)
+  if reader_printer_dirty ~= "" then fail(WHO .. ": " .. READER_PRINTER .. " has uncommitted changes; the MANIFEST names the committed printer, so commit it first") end
   if dirty ~= "" then fail(WHO .. ": roc-js-interpreter has uncommitted changes the oracles would read:\n" .. dirty) end
   local printer_dirty = trim(must(run({"git", "status", "--porcelain", "--", PRINTER}, {timeout_ms = 10000, tail = 5})).out)
   if printer_dirty ~= "" then fail(WHO .. ": " .. PRINTER .. " has uncommitted changes; the MANIFEST names the committed printer, so commit it first") end
@@ -205,12 +234,15 @@ function main()
   local branch = git_out({"rev-parse", "--abbrev-ref", "HEAD"})
 
   local kava = built("kava/roc/Kava.roc", "kava")
-  local printer = built_printer()
+  local printer = built_printer(PRINTER, "found-lines")
   local printer_hash = trim(must(run({"git", "hash-object", "--no-filters", PRINTER}, {timeout_ms = 10000, tail = 2})).out)
+  local reader_printer = built_printer(READER_PRINTER, "reader-lines")
+  local reader_printer_hash = trim(must(run({"git", "hash-object", "--no-filters", READER_PRINTER}, {timeout_ms = 10000, tail = 2})).out)
 
   if is_dir(PROGRAMS) then remove_tree(PROGRAMS) end
   mkdir(PROGRAMS)
-  local tally = {kava = kava.exe, printer = printer.exe, programs = 0, files = 0, outputs = {}, refusals = {}, found = 0, refused_at = {}}
+  local tally = {kava = kava.exe, printer = printer.exe, reader_printer = reader_printer.exe, programs = 0, files = 0, outputs = {}, refusals = {}, found = 0, refused_at = {}, reader_read = 0, reader_refused_at = {}}
+  for s in READER_STEPS do tally.reader_refused_at[s] = 0 end
   for mode in MODES do
     tally.outputs[mode] = 0
     tally.refusals[mode] = 0
@@ -242,7 +274,8 @@ function main()
   local dm = re_find(d.out, "files (\\d+) under " .. PROGRAMS .. "; digest ([0-9a-f]+)")
   if dm == nil or parse_int(dm.groups[1]) ~= files then fail(WHO .. ": the digest of " .. PROGRAMS .. " did not count " .. files .. " files: " .. d.out) end
   local m = {"kava-middle-oracles 1", "commit\t" .. commit, "branch\t" .. branch, "kava\t" .. kava.key,
-    "found-lines\t" .. printer.key, "printer\t" .. PRINTER .. "\t" .. printer_hash,
+    "found-lines\t" .. printer.key, "reader-lines\t" .. reader_printer.key,
+    "printer\t" .. PRINTER .. "\t" .. printer_hash, "printer\t" .. READER_PRINTER .. "\t" .. reader_printer_hash,
     "programs\t" .. programs, "files\t" .. files, "digest\t" .. dm.groups[2]}
   for mode in MODES do
     push(m, mode .. "-js\t" .. outputs[mode])
@@ -250,6 +283,8 @@ function main()
   end
   push(m, "found-found\t" .. found)
   for s in FOUND_STEPS do push(m, "found-refused\t" .. s .. "\t" .. refused_at[s]) end
+  push(m, "reader-read\t" .. tally.reader_read)
+  for s in READER_STEPS do push(m, "reader-refused\t" .. s .. "\t" .. tally.reader_refused_at[s]) end
   for w in WATCHED do push(m, "watched\t" .. w) end
   for s in SOURCES do push(m, "source\t" .. s) end
   push(m, "source-extra\t" .. EXTRAS)
@@ -258,7 +293,8 @@ function main()
   local said = {}
   for mode in MODES do push(said, mode .. " " .. outputs[mode] .. " js, " .. refusals[mode] .. " refused") end
   push(said, "found " .. found .. ", " .. (programs - found) .. " refused")
-  print("refresh_middle_oracles: " .. programs .. " programs, " .. extras .. " of them " .. EXTRAS .. "'s (" .. join(said, "; ") .. "), " .. files .. " files under " .. PROGRAMS .. ", from roc-js-interpreter " .. sub(commit, 1, 8) .. ", kava " .. kava.key .. ", found-lines " .. printer.key)
+  push(said, "reader " .. tally.reader_read .. ", " .. (programs - tally.reader_read) .. " refused")
+  print("refresh_middle_oracles: " .. programs .. " programs, " .. extras .. " of them " .. EXTRAS .. "'s (" .. join(said, "; ") .. "), " .. files .. " files under " .. PROGRAMS .. ", from roc-js-interpreter " .. sub(commit, 1, 8) .. ", kava " .. kava.key .. ", found-lines " .. printer.key .. ", reader-lines " .. reader_printer.key)
   return nil
 end
 

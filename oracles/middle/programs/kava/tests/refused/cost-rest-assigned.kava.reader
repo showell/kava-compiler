@@ -1,0 +1,86 @@
+kava-reader 1
+file	"cost-rest-assigned.kava"
+strip_edits	5
+strip_edits	0	{start=481, end=491, text=""}
+strip_edits	1	{start=492, end=497, text=""}
+strip_edits	2	{start=497, end=523, text=""}
+strip_edits	3	{start=533, end=538, text=""}
+strip_edits	4	{start=638, end=713, text=""}
+checked_edits	9
+checked_edits	0	{start=481, end=491, text=""}
+checked_edits	1	{start=492, end=497, text=""}
+checked_edits	2	{start=498, end=498, text="/* "}
+checked_edits	3	{start=523, end=523, text=" */"}
+checked_edits	4	{start=533, end=538, text=""}
+checked_edits	5	{start=543, end=543, text=" if (!($kava_is_i64(t))) $kava_fail(\"kava: type t: i64 failed (cost-rest-assigned.kava, line 5)\");"}
+checked_edits	6	{start=625, end=631, text="{ const result ="}
+checked_edits	7	{start=634, end=634, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-rest-assigned.kava, line 4)\"); return result; }"}
+checked_edits	8	{start=638, end=647, text="function $kava_size_main"}
+body_wraps	0
+uses	21
+uses	0	{name="main", index=1, line=4, column=10, role=Bound, code=Ordinary}
+uses	1	{name="words", index=3, line=4, column=15, role=Bound, code=Ordinary}
+uses	2	{name="words", index=14, line=4, column=49, role=Read, code=Clausal}
+uses	3	{name="length", index=16, line=4, column=55, role=Field, code=Clausal}
+uses	4	{name="t", index=20, line=5, column=7, role=Bound, code=Ordinary}
+uses	5	{name="r", index=27, line=6, column=7, role=Bound, code=Ordinary}
+uses	6	{name="x", index=35, line=7, column=14, role=Bound, code=Ordinary}
+uses	7	{name="words", index=37, line=7, column=19, role=Read, code=Ordinary}
+uses	8	{name="r", index=43, line=8, column=10, role=Read, code=Ordinary}
+uses	9	{name="words", index=47, line=8, column=16, role=Read, code=Ordinary}
+uses	10	{name="t", index=49, line=9, column=5, role=Updated, code=Ordinary}
+uses	11	{name="t", index=55, line=11, column=10, role=Read, code=Ordinary}
+uses	12	{name="n", index=61, line=14, column=11, role=Bound, code=Ordinary}
+uses	13	{name="Array", index=66, line=15, column=11, role=Read, code=Ordinary}
+uses	14	{name="from", index=68, line=15, column=17, role=Field, code=Ordinary}
+uses	15	{name="n", index=73, line=15, column=32, role=Read, code=Ordinary}
+uses	16	{name="repeat", index=81, line=15, column=47, role=Field, code=Ordinary}
+uses	17	{name="n", index=83, line=15, column=54, role=Read, code=Ordinary}
+uses	18	{name="console", index=89, line=17, column=1, role=Read, code=Ordinary}
+uses	19	{name="log", index=91, line=17, column=9, role=Field, code=Ordinary}
+uses	20	{name="main", index=93, line=17, column=13, role=Read, code=Ordinary}
+constants	1
+constants	0	35
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=32, past=54}
+bodies	3
+bodies	0	{first=19, past=57}
+bodies	1	{first=79, past=85}
+bodies	2	{first=64, past=88}
+loop_bodies	1
+loop_bodies	0	{line=7, first=39, past=54}
+sites	4
+sites	0	{index=49, kind=Grown("t")}
+sites	1	{index=68, kind=Called("from")}
+sites	2	{index=81, kind=Called("repeat")}
+sites	3	{index=91, kind=Called("log")}
+cost_claims	1
+cost_claims	0	{name="main", claim={over=Over({class=Linear, size={text="words.length", terms=[Plain({root="words", measure=Length})]}}), token=11, line=4, column=37}, body=Framed({open=525, close=635}), kind=Function, parameters=[{name=Named("words"), shape=Typed(Items(string), "string[]"), hold=Shared, rest=false, line=4, index=3}], result_said=true, bound_to=""}
+loop_claims	0
+sizes	1
+sizes	0	"main"
+functions	1
+functions	0	{name="main", first=19, past=57}
+bodies_typed	3
+bodies_typed	0	{first=19, past=57, typed=true}
+bodies_typed	1	{first=79, past=85, typed=false}
+bodies_typed	2	{first=64, past=88, typed=false}
+edge_guards	1
+edge_guards	0	{name="main", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"string\"))", what="type words: string[]", line=4}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	1
+typed_names	0	{index=20, shape=i64, text="i64"}
+signatures	1
+signatures	0	{site=0, parameters=[{name="words", shape=Typed(Items(string), "string[]"), rest=false}], result=Typed(i64, "i64")}
+typed_parameters	1
+typed_parameters	0	{index=3, shape=Items(string)}
+typed_fields	0
+tree_cuts	0
+expects	0

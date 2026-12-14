@@ -1,0 +1,68 @@
+kava-reader 1
+file	"math-members.kava"
+strip_edits	0
+checked_edits	0
+body_wraps	0
+uses	24
+uses	0	{name="x", index=1, line=4, column=7, role=Bound, code=Ordinary}
+uses	1	{name="console", index=5, line=5, column=1, role=Read, code=Ordinary}
+uses	2	{name="log", index=7, line=5, column=9, role=Field, code=Ordinary}
+uses	3	{name="Math", index=9, line=5, column=13, role=Read, code=Ordinary}
+uses	4	{name="sqrt", index=11, line=5, column=18, role=Field, code=Ordinary}
+uses	5	{name="x", index=13, line=5, column=23, role=Read, code=Ordinary}
+uses	6	{name="Math", index=16, line=5, column=27, role=Read, code=Ordinary}
+uses	7	{name="floor", index=18, line=5, column=32, role=Field, code=Ordinary}
+uses	8	{name="Math", index=20, line=5, column=38, role=Read, code=Ordinary}
+uses	9	{name="PI", index=22, line=5, column=43, role=Field, code=Ordinary}
+uses	10	{name="Math", index=25, line=5, column=48, role=Read, code=Ordinary}
+uses	11	{name="max", index=27, line=5, column=53, role=Field, code=Ordinary}
+uses	12	{name="x", index=31, line=5, column=60, role=Read, code=Ordinary}
+uses	13	{name="ownMath", index=36, line=6, column=10, role=Bound, code=Ordinary}
+uses	14	{name="Math", index=41, line=7, column=9, role=Bound, code=Ordinary}
+uses	15	{name="a", index=47, line=7, column=24, role=Bound, code=Ordinary}
+uses	16	{name="b", index=49, line=7, column=27, role=Bound, code=Ordinary}
+uses	17	{name="a", index=52, line=7, column=33, role=Read, code=Ordinary}
+uses	18	{name="b", index=54, line=7, column=37, role=Read, code=Ordinary}
+uses	19	{name="Math", index=58, line=8, column=10, role=Read, code=Ordinary}
+uses	20	{name="pow", index=60, line=8, column=15, role=Field, code=Ordinary}
+uses	21	{name="console", index=68, line=10, column=1, role=Read, code=Ordinary}
+uses	22	{name="log", index=70, line=10, column=9, role=Field, code=Ordinary}
+uses	23	{name="ownMath", index=72, line=10, column=13, role=Read, code=Ordinary}
+constants	2
+constants	0	1
+constants	1	41
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	2
+bodies	0	{first=52, past=55}
+bodies	1	{first=40, past=67}
+loop_bodies	0
+sites	6
+sites	0	{index=7, kind=Called("log")}
+sites	1	{index=11, kind=Called("sqrt")}
+sites	2	{index=18, kind=Called("floor")}
+sites	3	{index=27, kind=Called("max")}
+sites	4	{index=60, kind=Called("pow")}
+sites	5	{index=70, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="ownMath", first=40, past=67}
+bodies_typed	2
+bodies_typed	0	{first=52, past=55, typed=false}
+bodies_typed	1	{first=40, past=67, typed=false}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

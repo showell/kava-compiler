@@ -1,0 +1,60 @@
+kava-reader 1
+file	"timers-as-loop.kava"
+strip_edits	3
+strip_edits	0	{start=166, end=171, text=""}
+strip_edits	1	{start=172, end=177, text=""}
+strip_edits	2	{start=216, end=221, text=""}
+checked_edits	5
+checked_edits	0	{start=166, end=171, text=""}
+checked_edits	1	{start=172, end=177, text=""}
+checked_edits	2	{start=182, end=188, text="{ const result ="}
+checked_edits	3	{start=199, end=199, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (timers-as-loop.kava, line 3)\"); return result; }"}
+checked_edits	4	{start=216, end=221, text=""}
+body_wraps	0
+uses	11
+uses	0	{name="lit", index=1, line=3, column=10, role=Bound, code=Ordinary}
+uses	1	{name="hour", index=3, line=3, column=14, role=Bound, code=Ordinary}
+uses	2	{name="hour", index=11, line=4, column=10, role=Read, code=Ordinary}
+uses	3	{name="hour", index=19, line=7, column=10, role=Bound, code=Ordinary}
+uses	4	{name="hour", index=25, line=7, column=26, role=Read, code=Ordinary}
+uses	5	{name="hour", index=29, line=7, column=38, role=Updated, code=Ordinary}
+uses	6	{name="console", index=32, line=7, column=46, role=Read, code=Ordinary}
+uses	7	{name="log", index=34, line=7, column=54, role=Field, code=Ordinary}
+uses	8	{name="hour", index=37, line=7, column=61, role=Read, code=Ordinary}
+uses	9	{name="lit", index=39, line=7, column=73, role=Read, code=Ordinary}
+uses	10	{name="hour", index=41, line=7, column=77, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=16, past=46}
+bodies	1
+bodies	0	{first=10, past=15}
+loop_bodies	1
+loop_bodies	0	{line=7, first=32, past=46}
+sites	1
+sites	0	{index=34, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="lit", first=10, past=15}
+bodies_typed	1
+bodies_typed	0	{first=10, past=15, typed=true}
+edge_guards	1
+edge_guards	0	{name="lit", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type hour: i32", line=3}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	1
+typed_names	0	{index=19, shape=i32, text="i32"}
+signatures	1
+signatures	0	{site=0, parameters=[{name="hour", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
+typed_parameters	1
+typed_parameters	0	{index=3, shape=i32}
+typed_fields	0
+tree_cuts	0
+expects	0

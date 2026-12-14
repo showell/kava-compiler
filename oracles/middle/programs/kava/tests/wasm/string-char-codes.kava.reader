@@ -1,0 +1,73 @@
+kava-reader 1
+file	"string-char-codes.kava"
+strip_edits	1
+strip_edits	0	{start=221, end=229, text=""}
+checked_edits	2
+checked_edits	0	{start=221, end=229, text=""}
+checked_edits	1	{start=246, end=246, text=" if (!(typeof t === \"string\")) $kava_fail(\"kava: type t: string failed (string-char-codes.kava, line 4)\");"}
+body_wraps	0
+uses	24
+uses	0	{name="t", index=1, line=4, column=7, role=Bound, code=Ordinary}
+uses	1	{name="console", index=7, line=5, column=1, role=Read, code=Ordinary}
+uses	2	{name="log", index=9, line=5, column=9, role=Field, code=Ordinary}
+uses	3	{name="t", index=11, line=5, column=13, role=Read, code=Ordinary}
+uses	4	{name="charCodeAt", index=13, line=5, column=15, role=Field, code=Ordinary}
+uses	5	{name="t", index=18, line=5, column=30, role=Read, code=Ordinary}
+uses	6	{name="charCodeAt", index=20, line=5, column=32, role=Field, code=Ordinary}
+uses	7	{name="t", index=25, line=5, column=47, role=Read, code=Ordinary}
+uses	8	{name="charCodeAt", index=27, line=5, column=49, role=Field, code=Ordinary}
+uses	9	{name="t", index=32, line=5, column=64, role=Read, code=Ordinary}
+uses	10	{name="charCodeAt", index=34, line=5, column=66, role=Field, code=Ordinary}
+uses	11	{name="t", index=39, line=5, column=81, role=Read, code=Ordinary}
+uses	12	{name="charCodeAt", index=41, line=5, column=83, role=Field, code=Ordinary}
+uses	13	{name="t", index=46, line=5, column=98, role=Read, code=Ordinary}
+uses	14	{name="charCodeAt", index=48, line=5, column=100, role=Field, code=Ordinary}
+uses	15	{name="console", index=54, line=6, column=1, role=Read, code=Ordinary}
+uses	16	{name="log", index=56, line=6, column=9, role=Field, code=Ordinary}
+uses	17	{name="t", index=58, line=6, column=13, role=Read, code=Ordinary}
+uses	18	{name="charCodeAt", index=60, line=6, column=15, role=Field, code=Ordinary}
+uses	19	{name="t", index=65, line=6, column=30, role=Read, code=Ordinary}
+uses	20	{name="charCodeAt", index=67, line=6, column=32, role=Field, code=Ordinary}
+uses	21	{name="charCodeAt", index=75, line=6, column=51, role=Field, code=Ordinary}
+uses	22	{name="charCodeAt", index=82, line=6, column=72, role=Field, code=Ordinary}
+uses	23	{name="charCodeAt", index=89, line=6, column=93, role=Field, code=Ordinary}
+constants	1
+constants	0	1
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	0
+loop_bodies	0
+sites	13
+sites	0	{index=9, kind=Called("log")}
+sites	1	{index=13, kind=Called("charCodeAt")}
+sites	2	{index=20, kind=Called("charCodeAt")}
+sites	3	{index=27, kind=Called("charCodeAt")}
+sites	4	{index=34, kind=Called("charCodeAt")}
+sites	5	{index=41, kind=Called("charCodeAt")}
+sites	6	{index=48, kind=Called("charCodeAt")}
+sites	7	{index=56, kind=Called("log")}
+sites	8	{index=60, kind=Called("charCodeAt")}
+sites	9	{index=67, kind=Called("charCodeAt")}
+sites	10	{index=75, kind=Called("charCodeAt")}
+sites	11	{index=82, kind=Called("charCodeAt")}
+sites	12	{index=89, kind=Called("charCodeAt")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	0
+bodies_typed	0
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	1
+typed_names	0	{index=1, shape=string, text="string"}
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

@@ -1,0 +1,70 @@
+kava-reader 1
+file	"trap-floor-past.kava"
+strip_edits	4
+strip_edits	0	{start=229, end=234, text=""}
+strip_edits	1	{start=237, end=242, text=""}
+strip_edits	2	{start=243, end=248, text=""}
+strip_edits	3	{start=290, end=295, text=""}
+checked_edits	7
+checked_edits	0	{start=229, end=234, text=""}
+checked_edits	1	{start=237, end=242, text=""}
+checked_edits	2	{start=243, end=248, text=""}
+checked_edits	3	{start=253, end=259, text="{ const result ="}
+checked_edits	4	{start=275, end=275, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (trap-floor-past.kava, line 4)\"); return result; }"}
+checked_edits	5	{start=290, end=295, text=""}
+checked_edits	6	{start=310, end=310, text=" if (!($kava_is_i32(least))) $kava_fail(\"kava: type least: i32 failed (trap-floor-past.kava, line 8)\");"}
+body_wraps	0
+uses	17
+uses	0	{name="floor32", index=1, line=4, column=10, role=Bound, code=Ordinary}
+uses	1	{name="a", index=3, line=4, column=18, role=Bound, code=Ordinary}
+uses	2	{name="b", index=7, line=4, column=26, role=Bound, code=Ordinary}
+uses	3	{name="divFloor", index=15, line=5, column=10, role=Read, code=Ordinary}
+uses	4	{name="a", index=17, line=5, column=19, role=Read, code=Ordinary}
+uses	5	{name="b", index=19, line=5, column=22, role=Read, code=Ordinary}
+uses	6	{name="least", index=24, line=8, column=7, role=Bound, code=Ordinary}
+uses	7	{name="console", index=31, line=9, column=1, role=Read, code=Ordinary}
+uses	8	{name="log", index=33, line=9, column=9, role=Field, code=Ordinary}
+uses	9	{name="floor32", index=35, line=9, column=13, role=Read, code=Ordinary}
+uses	10	{name="least", index=37, line=9, column=21, role=Read, code=Ordinary}
+uses	11	{name="floor32", index=45, line=9, column=37, role=Read, code=Ordinary}
+uses	12	{name="least", index=47, line=9, column=45, role=Read, code=Ordinary}
+uses	13	{name="console", index=53, line=10, column=1, role=Read, code=Ordinary}
+uses	14	{name="log", index=55, line=10, column=9, role=Field, code=Ordinary}
+uses	15	{name="floor32", index=57, line=10, column=13, role=Read, code=Ordinary}
+uses	16	{name="least", index=59, line=10, column=21, role=Read, code=Ordinary}
+constants	1
+constants	0	24
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=14, past=22}
+loop_bodies	0
+sites	2
+sites	0	{index=33, kind=Called("log")}
+sites	1	{index=55, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="floor32", first=14, past=22}
+bodies_typed	1
+bodies_typed	0	{first=14, past=22, typed=true}
+edge_guards	1
+edge_guards	0	{name="floor32", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type a: i32", line=4}, {position=1, test="$kava_is_i32($kava_a[1])", what="type b: i32", line=4}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	1
+typed_names	0	{index=24, shape=i32, text="i32"}
+signatures	1
+signatures	0	{site=0, parameters=[{name="a", shape=Typed(i32, "i32"), rest=false}, {name="b", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
+typed_parameters	2
+typed_parameters	0	{index=3, shape=i32}
+typed_parameters	1	{index=7, shape=i32}
+typed_fields	0
+tree_cuts	0
+expects	0

@@ -1,0 +1,81 @@
+kava-reader 1
+file	"cost-claim-unmeasured-first.kava"
+strip_edits	5
+strip_edits	0	{start=285, end=292, text=""}
+strip_edits	1	{start=293, end=298, text=""}
+strip_edits	2	{start=321, end=326, text=""}
+strip_edits	3	{start=326, end=349, text=""}
+strip_edits	4	{start=361, end=366, text=""}
+checked_edits	11
+checked_edits	0	{start=285, end=292, text=""}
+checked_edits	1	{start=293, end=298, text=""}
+checked_edits	2	{start=321, end=326, text=""}
+checked_edits	3	{start=327, end=327, text="/* "}
+checked_edits	4	{start=349, end=349, text=" */"}
+checked_edits	5	{start=361, end=366, text=""}
+checked_edits	6	{start=371, end=371, text=" if (!($kava_is_i64(s))) $kava_fail(\"kava: type s: i64 failed (cost-claim-unmeasured-first.kava, line 6)\");"}
+checked_edits	7	{start=408, end=414, text="{ const result ="}
+checked_edits	8	{start=417, end=417, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-claim-unmeasured-first.kava, line 5)\"); return result; }"}
+checked_edits	9	{start=424, end=430, text="{ const result ="}
+checked_edits	10	{start=441, end=441, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-claim-unmeasured-first.kava, line 4)\"); return result; }"}
+body_wraps	0
+uses	17
+uses	0	{name="outer", index=1, line=4, column=10, role=Bound, code=Ordinary}
+uses	1	{name="ys", index=3, line=4, column=16, role=Bound, code=Ordinary}
+uses	2	{name="inner", index=13, line=5, column=12, role=Bound, code=Ordinary}
+uses	3	{name="xs", index=15, line=5, column=18, role=Bound, code=Ordinary}
+uses	4	{name="xs", index=22, line=5, column=39, role=Read, code=Clausal}
+uses	5	{name="length", index=24, line=5, column=42, role=Field, code=Clausal}
+uses	6	{name="s", index=28, line=6, column=9, role=Bound, code=Ordinary}
+uses	7	{name="x", index=37, line=7, column=16, role=Bound, code=Ordinary}
+uses	8	{name="xs", index=39, line=7, column=21, role=Read, code=Ordinary}
+uses	9	{name="s", index=41, line=7, column=25, role=Updated, code=Ordinary}
+uses	10	{name="x", index=43, line=7, column=30, role=Read, code=Ordinary}
+uses	11	{name="s", index=46, line=8, column=12, role=Read, code=Ordinary}
+uses	12	{name="inner", index=50, line=10, column=10, role=Read, code=Ordinary}
+uses	13	{name="ys", index=52, line=10, column=16, role=Read, code=Ordinary}
+uses	14	{name="console", index=56, line=13, column=1, role=Read, code=Ordinary}
+uses	15	{name="log", index=58, line=13, column=9, role=Field, code=Ordinary}
+uses	16	{name="outer", index=60, line=13, column=13, role=Read, code=Ordinary}
+constants	1
+constants	0	37
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=34, past=45}
+bodies	2
+bodies	0	{first=27, past=48}
+bodies	1	{first=12, past=55}
+loop_bodies	1
+loop_bodies	0	{line=7, first=41, past=45}
+sites	2
+sites	0	{index=41, kind=Grown("s")}
+sites	1	{index=58, kind=Called("log")}
+cost_claims	1
+cost_claims	0	{name="inner", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=19, line=5, column=27}, body=Framed({open=351, close=420}), kind=Function, parameters=[{name=Named("xs"), shape=Untyped, hold=Shared, rest=false, line=5, index=15}], result_said=true, bound_to=""}
+loop_claims	0
+sizes	0
+functions	2
+functions	0	{name="inner", first=27, past=48}
+functions	1	{name="outer", first=12, past=55}
+bodies_typed	2
+bodies_typed	0	{first=27, past=48, typed=true}
+bodies_typed	1	{first=12, past=55, typed=true}
+edge_guards	1
+edge_guards	0	{name="outer", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type ys: i64[]", line=4}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	1
+typed_names	0	{index=28, shape=i64, text="i64"}
+signatures	2
+signatures	0	{site=0, parameters=[{name="ys", shape=Typed(Items(i64), "i64[]"), rest=false}], result=Typed(i64, "i64")}
+signatures	1	{site=12, parameters=[{name="xs", shape=Untyped, rest=false}], result=Typed(i64, "i64")}
+typed_parameters	1
+typed_parameters	0	{index=3, shape=Items(i64)}
+typed_fields	0
+tree_cuts	0
+expects	0

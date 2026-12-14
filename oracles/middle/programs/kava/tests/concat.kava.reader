@@ -1,0 +1,134 @@
+kava-reader 1
+file	"concat.kava"
+strip_edits	11
+strip_edits	0	{start=365, end=372, text=""}
+strip_edits	1	{start=376, end=383, text=""}
+strip_edits	2	{start=384, end=391, text=""}
+strip_edits	3	{start=454, end=464, text=""}
+strip_edits	4	{start=465, end=470, text=""}
+strip_edits	5	{start=485, end=495, text=""}
+strip_edits	6	{start=561, end=568, text=""}
+strip_edits	7	{start=569, end=576, text=""}
+strip_edits	8	{start=591, end=598, text=""}
+strip_edits	9	{start=652, end=659, text=""}
+strip_edits	10	{start=678, end=685, text=""}
+checked_edits	21
+checked_edits	0	{start=365, end=372, text=""}
+checked_edits	1	{start=376, end=383, text=""}
+checked_edits	2	{start=384, end=391, text=""}
+checked_edits	3	{start=396, end=402, text="{ const result ="}
+checked_edits	4	{start=428, end=428, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type result: i64[] failed (concat.kava, line 6)\"); return result; }"}
+checked_edits	5	{start=454, end=464, text=""}
+checked_edits	6	{start=465, end=470, text=""}
+checked_edits	7	{start=485, end=495, text=""}
+checked_edits	8	{start=518, end=518, text=" if (!((Array.isArray(both) && both.every(($kava_item_1) => typeof $kava_item_1 === \"string\")))) $kava_fail(\"kava: type both: string[] failed (concat.kava, line 11)\");"}
+checked_edits	9	{start=521, end=527, text="{ const result ="}
+checked_edits	10	{start=540, end=540, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (concat.kava, line 10)\"); return result; }"}
+checked_edits	11	{start=561, end=568, text=""}
+checked_edits	12	{start=569, end=576, text=""}
+checked_edits	13	{start=591, end=598, text=""}
+checked_edits	14	{start=609, end=609, text=" if (!((Array.isArray(copy) && copy.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type copy: i32[] failed (concat.kava, line 16)\");"}
+checked_edits	15	{start=628, end=634, text="{ const result ="}
+checked_edits	16	{start=640, end=640, text=" if (!((Array.isArray(result) && result.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type result: i32[] failed (concat.kava, line 15)\"); return result; }"}
+checked_edits	17	{start=652, end=659, text=""}
+checked_edits	18	{start=669, end=669, text=" if (!((Array.isArray(xs) && xs.every(($kava_item_1) => $kava_is_i64($kava_item_1))))) $kava_fail(\"kava: type xs: i64[] failed (concat.kava, line 21)\");"}
+checked_edits	19	{start=678, end=685, text=""}
+checked_edits	20	{start=692, end=692, text=" if (!((Array.isArray(ns) && ns.every(($kava_item_1) => $kava_is_i32($kava_item_1))))) $kava_fail(\"kava: type ns: i32[] failed (concat.kava, line 22)\");"}
+body_wraps	0
+uses	36
+uses	0	{name="joined", index=1, line=6, column=10, role=Bound, code=Ordinary}
+uses	1	{name="xs", index=3, line=6, column=17, role=Bound, code=Ordinary}
+uses	2	{name="ys", index=9, line=6, column=28, role=Bound, code=Ordinary}
+uses	3	{name="xs", index=21, line=7, column=10, role=Read, code=Ordinary}
+uses	4	{name="concat", index=23, line=7, column=13, role=Field, code=Ordinary}
+uses	5	{name="ys", index=25, line=7, column=20, role=Read, code=Ordinary}
+uses	6	{name="concat", index=28, line=7, column=24, role=Field, code=Ordinary}
+uses	7	{name="xs", index=30, line=7, column=31, role=Read, code=Ordinary}
+uses	8	{name="counted", index=35, line=10, column=10, role=Bound, code=Ordinary}
+uses	9	{name="words", index=37, line=10, column=18, role=Bound, code=Ordinary}
+uses	10	{name="both", index=47, line=11, column=9, role=Bound, code=Ordinary}
+uses	11	{name="words", index=53, line=11, column=26, role=Read, code=Ordinary}
+uses	12	{name="concat", index=55, line=11, column=32, role=Field, code=Ordinary}
+uses	13	{name="words", index=57, line=11, column=39, role=Read, code=Ordinary}
+uses	14	{name="both", index=61, line=12, column=10, role=Read, code=Ordinary}
+uses	15	{name="length", index=63, line=12, column=15, role=Field, code=Ordinary}
+uses	16	{name="grown", index=67, line=15, column=10, role=Bound, code=Ordinary}
+uses	17	{name="xs", index=69, line=15, column=16, role=Bound, code=Ordinary}
+uses	18	{name="copy", index=81, line=16, column=9, role=Bound, code=Ordinary}
+uses	19	{name="xs", index=89, line=16, column=27, role=Read, code=Ordinary}
+uses	20	{name="copy", index=92, line=17, column=3, role=Read, code=Ordinary}
+uses	21	{name="push", index=94, line=17, column=8, role=Field, code=Ordinary}
+uses	22	{name="copy", index=100, line=18, column=10, role=Read, code=Ordinary}
+uses	23	{name="xs", index=104, line=21, column=7, role=Bound, code=Ordinary}
+uses	24	{name="ns", index=117, line=22, column=7, role=Bound, code=Ordinary}
+uses	25	{name="console", index=127, line=23, column=1, role=Read, code=Ordinary}
+uses	26	{name="log", index=129, line=23, column=9, role=Field, code=Ordinary}
+uses	27	{name="joined", index=131, line=23, column=13, role=Read, code=Ordinary}
+uses	28	{name="xs", index=133, line=23, column=20, role=Read, code=Ordinary}
+uses	29	{name="join", index=140, line=23, column=29, role=Field, code=Ordinary}
+uses	30	{name="counted", index=145, line=23, column=40, role=Read, code=Ordinary}
+uses	31	{name="grown", index=154, line=23, column=61, role=Read, code=Ordinary}
+uses	32	{name="ns", index=156, line=23, column=67, role=Read, code=Ordinary}
+uses	33	{name="join", index=159, line=23, column=71, role=Field, code=Ordinary}
+uses	34	{name="ns", index=164, line=23, column=82, role=Read, code=Ordinary}
+uses	35	{name="length", index=166, line=23, column=85, role=Field, code=Ordinary}
+constants	4
+constants	0	47
+constants	1	81
+constants	2	104
+constants	3	117
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	3
+bodies	0	{first=20, past=33}
+bodies	1	{first=46, past=65}
+bodies	2	{first=80, past=102}
+loop_bodies	0
+sites	8
+sites	0	{index=23, kind=Called("concat")}
+sites	1	{index=28, kind=Called("concat")}
+sites	2	{index=55, kind=Called("concat")}
+sites	3	{index=88, kind=Spread}
+sites	4	{index=94, kind=Called("push")}
+sites	5	{index=129, kind=Called("log")}
+sites	6	{index=140, kind=Called("join")}
+sites	7	{index=159, kind=Called("join")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	3
+functions	0	{name="joined", first=20, past=33}
+functions	1	{name="counted", first=46, past=65}
+functions	2	{name="grown", first=80, past=102}
+bodies_typed	3
+bodies_typed	0	{first=20, past=33, typed=true}
+bodies_typed	1	{first=46, past=65, typed=true}
+bodies_typed	2	{first=80, past=102, typed=true}
+edge_guards	3
+edge_guards	0	{name="joined", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=6}, {position=1, test="(Array.isArray($kava_a[1]) && $kava_a[1].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type ys: i64[]", line=6}]}
+edge_guards	1	{name="counted", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => typeof $kava_item_1 === \"string\"))", what="type words: string[]", line=10}]}
+edge_guards	2	{name="grown", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i32($kava_item_1)))", what="type xs: i32[]", line=15}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	4
+typed_names	0	{index=47, shape=Items(string), text="string[]"}
+typed_names	1	{index=81, shape=Items(i32), text="i32[]"}
+typed_names	2	{index=104, shape=Items(i64), text="i64[]"}
+typed_names	3	{index=117, shape=Items(i32), text="i32[]"}
+signatures	3
+signatures	0	{site=0, parameters=[{name="xs", shape=Typed(Items(i64), "i64[]"), rest=false}, {name="ys", shape=Typed(Items(i64), "i64[]"), rest=false}], result=Typed(Items(i64), "i64[]")}
+signatures	1	{site=34, parameters=[{name="words", shape=Typed(Items(string), "string[]"), rest=false}], result=Typed(i64, "i64")}
+signatures	2	{site=66, parameters=[{name="xs", shape=Typed(Items(i32), "i32[]"), rest=false}], result=Typed(Items(i32), "i32[]")}
+typed_parameters	4
+typed_parameters	0	{index=3, shape=Items(i64)}
+typed_parameters	1	{index=9, shape=Items(i64)}
+typed_parameters	2	{index=37, shape=Items(string)}
+typed_parameters	3	{index=69, shape=Items(i32)}
+typed_fields	0
+tree_cuts	0
+expects	0

@@ -1,0 +1,79 @@
+kava-reader 1
+file	"updates.kava"
+strip_edits	6
+strip_edits	0	{start=229, end=285, text=""}
+strip_edits	1	{start=307, end=316, text=""}
+strip_edits	2	{start=324, end=329, text=""}
+strip_edits	3	{start=330, end=339, text=""}
+strip_edits	4	{start=431, end=440, text=""}
+strip_edits	5	{start=492, end=501, text=""}
+checked_edits	10
+checked_edits	0	{start=229, end=285, text=""}
+checked_edits	1	{start=307, end=316, text=""}
+checked_edits	2	{start=324, end=329, text=""}
+checked_edits	3	{start=330, end=339, text=""}
+checked_edits	4	{start=344, end=350, text="{ const result ="}
+checked_edits	5	{start=415, end=415, text=" if (!(($kava_is_record(result, [\"id\", \"balance\", \"deposits\"]) && $kava_is_i64(result.id) && $kava_is_i64(result.balance) && $kava_is_i64(result.deposits)))) $kava_fail(\"kava: type result: Account failed (updates.kava, line 6)\"); return result; }"}
+checked_edits	6	{start=431, end=440, text=""}
+checked_edits	7	{start=480, end=480, text=" if (!(($kava_is_record(opened, [\"id\", \"balance\", \"deposits\"]) && $kava_is_i64(opened.id) && $kava_is_i64(opened.balance) && $kava_is_i64(opened.deposits)))) $kava_fail(\"kava: type opened: Account failed (updates.kava, line 10)\");"}
+checked_edits	8	{start=492, end=501, text=""}
+checked_edits	9	{start=540, end=540, text=" if (!(($kava_is_record(later, [\"id\", \"balance\", \"deposits\"]) && $kava_is_i64(later.id) && $kava_is_i64(later.balance) && $kava_is_i64(later.deposits)))) $kava_fail(\"kava: type later: Account failed (updates.kava, line 11)\");"}
+body_wraps	0
+uses	19
+uses	0	{name="deposited", index=18, line=6, column=10, role=Bound, code=Ordinary}
+uses	1	{name="a", index=20, line=6, column=20, role=Bound, code=Ordinary}
+uses	2	{name="amount", index=24, line=6, column=32, role=Bound, code=Ordinary}
+uses	3	{name="a", index=34, line=7, column=15, role=Read, code=Ordinary}
+uses	4	{name="a", index=38, line=7, column=27, role=Read, code=Ordinary}
+uses	5	{name="balance", index=40, line=7, column=29, role=Field, code=Ordinary}
+uses	6	{name="amount", index=42, line=7, column=39, role=Read, code=Ordinary}
+uses	7	{name="a", index=46, line=7, column=57, role=Read, code=Ordinary}
+uses	8	{name="deposits", index=48, line=7, column=59, role=Field, code=Ordinary}
+uses	9	{name="opened", index=55, line=10, column=7, role=Bound, code=Ordinary}
+uses	10	{name="later", index=74, line=11, column=7, role=Bound, code=Ordinary}
+uses	11	{name="deposited", index=78, line=11, column=24, role=Read, code=Ordinary}
+uses	12	{name="deposited", index=80, line=11, column=34, role=Read, code=Ordinary}
+uses	13	{name="opened", index=82, line=11, column=44, role=Read, code=Ordinary}
+uses	14	{name="console", index=90, line=12, column=1, role=Read, code=Ordinary}
+uses	15	{name="log", index=92, line=12, column=9, role=Field, code=Ordinary}
+uses	16	{name="later", index=94, line=12, column=13, role=Read, code=Ordinary}
+uses	17	{name="opened", index=96, line=12, column=20, role=Read, code=Ordinary}
+uses	18	{name="balance", index=98, line=12, column=27, role=Field, code=Ordinary}
+constants	2
+constants	0	55
+constants	1	74
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=31, past=53}
+loop_bodies	0
+sites	2
+sites	0	{index=33, kind=Spread}
+sites	1	{index=92, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="deposited", first=31, past=53}
+bodies_typed	1
+bodies_typed	0	{first=31, past=53, typed=true}
+edge_guards	1
+edge_guards	0	{name="deposited", guards=[{position=0, test="($kava_is_record($kava_a[0], [\"id\", \"balance\", \"deposits\"]) && $kava_is_i64($kava_a[0].id) && $kava_is_i64($kava_a[0].balance) && $kava_is_i64($kava_a[0].deposits))", what="type a: Account", line=6}, {position=1, test="$kava_is_i64($kava_a[1])", what="type amount: i64", line=6}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	2
+typed_names	0	{index=55, shape=Record([("id", i64), ("balance", i64), ("deposits", i64)]), text="Account"}
+typed_names	1	{index=74, shape=Record([("id", i64), ("balance", i64), ("deposits", i64)]), text="Account"}
+signatures	1
+signatures	0	{site=17, parameters=[{name="a", shape=Typed(Record([("id", i64), ("balance", i64), ("deposits", i64)]), "Account"), rest=false}, {name="amount", shape=Typed(i64, "i64"), rest=false}], result=Typed(Record([("id", i64), ("balance", i64), ("deposits", i64)]), "Account")}
+typed_parameters	2
+typed_parameters	0	{index=20, shape=Record([("id", i64), ("balance", i64), ("deposits", i64)])}
+typed_parameters	1	{index=24, shape=i64}
+typed_fields	0
+tree_cuts	0
+expects	0

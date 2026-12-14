@@ -1,0 +1,115 @@
+kava-reader 1
+file	"closure-state.kava"
+strip_edits	10
+strip_edits	0	{start=461, end=490, text=""}
+strip_edits	1	{start=505, end=511, text=""}
+strip_edits	2	{start=519, end=529, text=""}
+strip_edits	3	{start=535, end=543, text=""}
+strip_edits	4	{start=544, end=550, text=""}
+strip_edits	5	{start=669, end=674, text=""}
+strip_edits	6	{start=677, end=682, text=""}
+strip_edits	7	{start=683, end=688, text=""}
+strip_edits	8	{start=789, end=799, text=""}
+strip_edits	9	{start=818, end=824, text=""}
+checked_edits	13
+checked_edits	0	{start=461, end=490, text=""}
+checked_edits	1	{start=505, end=511, text=""}
+checked_edits	2	{start=519, end=529, text=""}
+checked_edits	3	{start=535, end=543, text=""}
+checked_edits	4	{start=544, end=550, text=""}
+checked_edits	5	{start=669, end=674, text=""}
+checked_edits	6	{start=677, end=682, text=""}
+checked_edits	7	{start=683, end=688, text=""}
+checked_edits	8	{start=693, end=699, text="{ const result ="}
+checked_edits	9	{start=706, end=706, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (closure-state.kava, line 14)\"); return result; }"}
+checked_edits	10	{start=789, end=799, text=""}
+checked_edits	11	{start=813, end=813, text=" if (!(($kava_is_record(checksum, [\"sum\"]) && $kava_is_i32(checksum.sum)))) $kava_fail(\"kava: type checksum: Checksum failed (closure-state.kava, line 23)\");"}
+checked_edits	12	{start=818, end=824, text=""}
+body_wraps	0
+uses	32
+uses	0	{name="add", index=10, line=10, column=10, role=Bound, code=Ordinary}
+uses	1	{name="checksum", index=13, line=10, column=20, role=Bound, code=Ordinary}
+uses	2	{name="text", index=17, line=10, column=40, role=Bound, code=Ordinary}
+uses	3	{name="ch", index=27, line=11, column=14, role=Bound, code=Ordinary}
+uses	4	{name="text", index=29, line=11, column=20, role=Read, code=Ordinary}
+uses	5	{name="checksum", index=31, line=11, column=26, role=Read, code=Ordinary}
+uses	6	{name="sum", index=33, line=11, column=35, role=FieldWritten, code=Ordinary}
+uses	7	{name="checksum", index=36, line=11, column=42, role=Read, code=Ordinary}
+uses	8	{name="sum", index=38, line=11, column=51, role=Field, code=Ordinary}
+uses	9	{name="toI32", index=42, line=11, column=62, role=Read, code=Ordinary}
+uses	10	{name="ch", index=44, line=11, column=68, role=Read, code=Ordinary}
+uses	11	{name="charCodeAt", index=46, line=11, column=71, role=Field, code=Ordinary}
+uses	12	{name="byAge", index=57, line=14, column=10, role=Bound, code=Ordinary}
+uses	13	{name="a", index=59, line=14, column=16, role=Bound, code=Ordinary}
+uses	14	{name="b", index=63, line=14, column=24, role=Bound, code=Ordinary}
+uses	15	{name="a", index=71, line=15, column=10, role=Read, code=Ordinary}
+uses	16	{name="b", index=73, line=15, column=14, role=Read, code=Ordinary}
+uses	17	{name="counter", index=77, line=18, column=10, role=Bound, code=Ordinary}
+uses	18	{name="count", index=82, line=19, column=7, role=Bound, code=Ordinary}
+uses	19	{name="count", index=91, line=20, column=18, role=Updated, code=Ordinary}
+uses	20	{name="checksum", index=95, line=23, column=7, role=Bound, code=Ordinary}
+uses	21	{name="add", index=105, line=24, column=1, role=Read, code=Ordinary}
+uses	22	{name="checksum", index=108, line=24, column=11, role=Read, code=Ordinary}
+uses	23	{name="ticks", index=114, line=25, column=7, role=Bound, code=Ordinary}
+uses	24	{name="counter", index=116, line=25, column=15, role=Read, code=Ordinary}
+uses	25	{name="ticks", index=120, line=26, column=1, role=Read, code=Ordinary}
+uses	26	{name="console", index=124, line=27, column=1, role=Read, code=Ordinary}
+uses	27	{name="log", index=126, line=27, column=9, role=Field, code=Ordinary}
+uses	28	{name="checksum", index=128, line=27, column=13, role=Read, code=Ordinary}
+uses	29	{name="sum", index=130, line=27, column=22, role=Field, code=Ordinary}
+uses	30	{name="ticks", index=132, line=27, column=27, role=Read, code=Ordinary}
+uses	31	{name="byAge", index=136, line=27, column=36, role=Read, code=Ordinary}
+constants	3
+constants	0	27
+constants	1	95
+constants	2	114
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=24, past=55}
+bodies	4
+bodies	0	{first=24, past=55}
+bodies	1	{first=70, past=75}
+bodies	2	{first=90, past=92}
+bodies	3	{first=81, past=93}
+loop_bodies	1
+loop_bodies	0	{line=11, first=31, past=55}
+sites	2
+sites	0	{index=46, kind=Called("charCodeAt")}
+sites	1	{index=126, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	3
+functions	0	{name="add", first=24, past=55}
+functions	1	{name="byAge", first=70, past=75}
+functions	2	{name="counter", first=81, past=93}
+bodies_typed	4
+bodies_typed	0	{first=24, past=55, typed=true}
+bodies_typed	1	{first=70, past=75, typed=true}
+bodies_typed	2	{first=90, past=92, typed=false}
+bodies_typed	3	{first=81, past=93, typed=false}
+edge_guards	2
+edge_guards	0	{name="add", guards=[{position=0, test="($kava_is_record($kava_a[0], [\"sum\"]) && $kava_is_i32($kava_a[0].sum))", what="type checksum: Checksum", line=10}, {position=1, test="typeof $kava_a[1] === \"string\"", what="type text: string", line=10}]}
+edge_guards	1	{name="byAge", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type a: i32", line=14}, {position=1, test="$kava_is_i32($kava_a[1])", what="type b: i32", line=14}]}
+owned_declared	0
+parameter_holds	1
+parameter_holds	0	{site=9, holds=[{name="checksum", hold=InOut}, {name="text", hold=Shared}]}
+argument_holds	1
+argument_holds	0	{index=108, hold=InOut}
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	1
+typed_names	0	{index=95, shape=Record([("sum", i32)]), text="Checksum"}
+signatures	2
+signatures	0	{site=9, parameters=[{name="checksum", shape=Typed(Record([("sum", i32)]), "Checksum"), rest=false}, {name="text", shape=Typed(string, "string"), rest=false}], result=Void}
+signatures	1	{site=56, parameters=[{name="a", shape=Typed(i32, "i32"), rest=false}, {name="b", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
+typed_parameters	4
+typed_parameters	0	{index=13, shape=Record([("sum", i32)])}
+typed_parameters	1	{index=17, shape=string}
+typed_parameters	2	{index=59, shape=i32}
+typed_parameters	3	{index=63, shape=i32}
+typed_fields	0
+tree_cuts	0
+expects	0

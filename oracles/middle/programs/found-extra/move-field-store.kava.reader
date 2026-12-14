@@ -1,0 +1,45 @@
+kava-reader 1
+file	"move-field-store.kava"
+strip_edits	1
+strip_edits	0	{start=39, end=43, text=""}
+checked_edits	1
+checked_edits	0	{start=39, end=43, text=""}
+body_wraps	0
+uses	9
+uses	0	{name="s", index=2, line=2, column=9, role=Bound, code=Ordinary}
+uses	1	{name="o", index=7, line=3, column=7, role=Bound, code=Ordinary}
+uses	2	{name="o", index=15, line=4, column=1, role=Read, code=Ordinary}
+uses	3	{name="k", index=17, line=4, column=3, role=FieldWritten, code=Ordinary}
+uses	4	{name="s", index=19, line=4, column=7, role=Read, code=Ordinary}
+uses	5	{name="console", index=21, line=5, column=1, role=Read, code=Ordinary}
+uses	6	{name="log", index=23, line=5, column=9, role=Field, code=Ordinary}
+uses	7	{name="o", index=25, line=5, column=13, role=Read, code=Ordinary}
+uses	8	{name="k", index=27, line=5, column=15, role=Field, code=Ordinary}
+constants	1
+constants	0	7
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	0
+loop_bodies	0
+sites	1
+sites	0	{index=23, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	0
+bodies_typed	0
+edge_guards	0
+owned_declared	1
+owned_declared	0	{index=2, fixed=false}
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

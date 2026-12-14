@@ -1,0 +1,61 @@
+kava-reader 1
+file	"early-call-hidden.kava"
+strip_edits	3
+strip_edits	0	{start=284, end=292, text=""}
+strip_edits	1	{start=310, end=318, text=""}
+strip_edits	2	{start=388, end=396, text=""}
+checked_edits	7
+checked_edits	0	{start=284, end=292, text=""}
+checked_edits	1	{start=310, end=318, text=""}
+checked_edits	2	{start=323, end=323, text=" if (!(typeof K === \"number\")) $kava_fail(\"kava: type K: number failed (early-call-hidden.kava, line 5)\");"}
+checked_edits	3	{start=350, end=356, text="{ const result ="}
+checked_edits	4	{start=359, end=359, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (early-call-hidden.kava, line 3)\"); return result; }"}
+checked_edits	5	{start=388, end=396, text=""}
+checked_edits	6	{start=401, end=401, text=" if (!(typeof K === \"number\")) $kava_fail(\"kava: type K: number failed (early-call-hidden.kava, line 12)\");"}
+body_wraps	0
+uses	10
+uses	0	{name="f", index=1, line=3, column=10, role=Bound, code=Ordinary}
+uses	1	{name="K", index=9, line=5, column=11, role=Bound, code=Ordinary}
+uses	2	{name="console", index=15, line=6, column=5, role=Read, code=Ordinary}
+uses	3	{name="log", index=17, line=6, column=13, role=Field, code=Ordinary}
+uses	4	{name="K", index=19, line=6, column=17, role=Read, code=Ordinary}
+uses	5	{name="K", index=24, line=8, column=10, role=Read, code=Ordinary}
+uses	6	{name="console", index=27, line=11, column=1, role=Read, code=Ordinary}
+uses	7	{name="log", index=29, line=11, column=9, role=Field, code=Ordinary}
+uses	8	{name="f", index=31, line=11, column=13, role=Read, code=Ordinary}
+uses	9	{name="K", index=37, line=12, column=7, role=Bound, code=Ordinary}
+constants	2
+constants	0	9
+constants	1	37
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=7, past=26}
+loop_bodies	0
+sites	2
+sites	0	{index=17, kind=Called("log")}
+sites	1	{index=29, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="f", first=7, past=26}
+bodies_typed	1
+bodies_typed	0	{first=7, past=26, typed=true}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	2
+typed_names	0	{index=9, shape=number, text="number"}
+typed_names	1	{index=37, shape=number, text="number"}
+signatures	1
+signatures	0	{site=0, parameters=[], result=Typed(number, "number")}
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

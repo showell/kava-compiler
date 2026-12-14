@@ -1,0 +1,131 @@
+kava-reader 1
+file	"length_read.kava"
+strip_edits	10
+strip_edits	0	{start=169, end=176, text=""}
+strip_edits	1	{start=179, end=184, text=""}
+strip_edits	2	{start=185, end=190, text=""}
+strip_edits	3	{start=235, end=242, text=""}
+strip_edits	4	{start=245, end=250, text=""}
+strip_edits	5	{start=251, end=256, text=""}
+strip_edits	6	{start=256, end=279, text=""}
+strip_edits	7	{start=334, end=339, text=""}
+strip_edits	8	{start=357, end=362, text=""}
+strip_edits	9	{start=465, end=535, text=""}
+checked_edits	16
+checked_edits	0	{start=169, end=176, text=""}
+checked_edits	1	{start=179, end=184, text=""}
+checked_edits	2	{start=185, end=190, text=""}
+checked_edits	3	{start=195, end=201, text="{ const result ="}
+checked_edits	4	{start=215, end=215, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (length_read.kava, line 3)\"); return result; }"}
+checked_edits	5	{start=235, end=242, text=""}
+checked_edits	6	{start=245, end=250, text=""}
+checked_edits	7	{start=251, end=256, text=""}
+checked_edits	8	{start=257, end=257, text="/* "}
+checked_edits	9	{start=279, end=279, text=" */"}
+checked_edits	10	{start=334, end=339, text=""}
+checked_edits	11	{start=344, end=344, text=" if (!($kava_is_i64(c))) $kava_fail(\"kava: type c: i64 failed (length_read.kava, line 10)\");"}
+checked_edits	12	{start=357, end=362, text=""}
+checked_edits	13	{start=448, end=454, text="{ const result ="}
+checked_edits	14	{start=461, end=461, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (length_read.kava, line 7)\"); return result; }"}
+checked_edits	15	{start=465, end=474, text="function $kava_size_main"}
+body_wraps	0
+uses	41
+uses	0	{name="measure", index=1, line=3, column=10, role=Bound, code=Ordinary}
+uses	1	{name="a", index=3, line=3, column=18, role=Bound, code=Ordinary}
+uses	2	{name="k", index=9, line=3, column=28, role=Bound, code=Ordinary}
+uses	3	{name="a", index=17, line=4, column=10, role=Read, code=Ordinary}
+uses	4	{name="length", index=19, line=4, column=12, role=Field, code=Ordinary}
+uses	5	{name="k", index=21, line=4, column=21, role=Read, code=Ordinary}
+uses	6	{name="main", index=25, line=7, column=10, role=Bound, code=Ordinary}
+uses	7	{name="xs", index=27, line=7, column=15, role=Bound, code=Ordinary}
+uses	8	{name="k", index=33, line=7, column=26, role=Bound, code=Ordinary}
+uses	9	{name="xs", index=42, line=7, column=51, role=Read, code=Clausal}
+uses	10	{name="length", index=44, line=7, column=54, role=Field, code=Clausal}
+uses	11	{name="zs", index=48, line=8, column=9, role=Bound, code=Ordinary}
+uses	12	{name="xs", index=50, line=8, column=14, role=Read, code=Ordinary}
+uses	13	{name="m", index=53, line=9, column=9, role=Bound, code=Ordinary}
+uses	14	{name="measure", index=55, line=9, column=13, role=Read, code=Ordinary}
+uses	15	{name="xs", index=57, line=9, column=21, role=Read, code=Ordinary}
+uses	16	{name="k", index=59, line=9, column=25, role=Read, code=Ordinary}
+uses	17	{name="c", index=63, line=10, column=7, role=Bound, code=Ordinary}
+uses	18	{name="i", index=72, line=11, column=12, role=Bound, code=Ordinary}
+uses	19	{name="i", index=78, line=11, column=24, role=Read, code=Ordinary}
+uses	20	{name="xs", index=80, line=11, column=28, role=Read, code=Ordinary}
+uses	21	{name="length", index=82, line=11, column=31, role=Field, code=Ordinary}
+uses	22	{name="i", index=84, line=11, column=39, role=Updated, code=Ordinary}
+uses	23	{name="c", index=88, line=12, column=5, role=Updated, code=Ordinary}
+uses	24	{name="x", index=96, line=14, column=14, role=Bound, code=Ordinary}
+uses	25	{name="zs", index=98, line=14, column=19, role=Read, code=Ordinary}
+uses	26	{name="c", index=101, line=15, column=5, role=Updated, code=Ordinary}
+uses	27	{name="x", index=103, line=15, column=10, role=Read, code=Ordinary}
+uses	28	{name="c", index=107, line=17, column=10, role=Read, code=Ordinary}
+uses	29	{name="m", index=109, line=17, column=14, role=Read, code=Ordinary}
+uses	30	{name="n", index=115, line=20, column=11, role=Bound, code=Ordinary}
+uses	31	{name="Array", index=120, line=21, column=11, role=Read, code=Ordinary}
+uses	32	{name="from", index=122, line=21, column=17, role=Field, code=Ordinary}
+uses	33	{name="n", index=127, line=21, column=32, role=Read, code=Ordinary}
+uses	34	{name="_", index=131, line=21, column=38, role=Bound, code=Ordinary}
+uses	35	{name="i", index=133, line=21, column=41, role=Bound, code=Ordinary}
+uses	36	{name="i", index=136, line=21, column=47, role=Read, code=Ordinary}
+uses	37	{name="n", index=139, line=21, column=51, role=Read, code=Ordinary}
+uses	38	{name="console", index=143, line=24, column=1, role=Read, code=Ordinary}
+uses	39	{name="log", index=145, line=24, column=9, role=Field, code=Ordinary}
+uses	40	{name="main", index=147, line=24, column=13, role=Read, code=Ordinary}
+constants	3
+constants	0	48
+constants	1	53
+constants	2	96
+ghost_names	0
+ghost_fields	0
+loops	2
+loops	0	{first=69, past=93}
+loops	1	{first=93, past=106}
+bodies	4
+bodies	0	{first=16, past=23}
+bodies	1	{first=47, past=111}
+bodies	2	{first=136, past=137}
+bodies	3	{first=118, past=142}
+loop_bodies	2
+loop_bodies	0	{line=11, first=87, past=93}
+loop_bodies	1	{line=14, first=100, past=106}
+sites	4
+sites	0	{index=88, kind=Grown("c")}
+sites	1	{index=101, kind=Grown("c")}
+sites	2	{index=122, kind=Called("from")}
+sites	3	{index=145, kind=Called("log")}
+cost_claims	1
+cost_claims	0	{name="main", claim={over=Over({class=Linear, size={text="xs.length", terms=[Plain({root="xs", measure=Length})]}}), token=39, line=7, column=39}, body=Framed({open=281, close=462}), kind=Function, parameters=[{name=Named("xs"), shape=Typed(Items(i64), "i64[]"), hold=Shared, rest=false, line=7, index=27}, {name=Named("k"), shape=Typed(i64, "i64"), hold=Shared, rest=false, line=7, index=33}], result_said=true, bound_to=""}
+loop_claims	0
+sizes	1
+sizes	0	"main"
+functions	2
+functions	0	{name="measure", first=16, past=23}
+functions	1	{name="main", first=47, past=111}
+bodies_typed	4
+bodies_typed	0	{first=16, past=23, typed=true}
+bodies_typed	1	{first=47, past=111, typed=true}
+bodies_typed	2	{first=136, past=137, typed=false}
+bodies_typed	3	{first=118, past=142, typed=false}
+edge_guards	2
+edge_guards	0	{name="measure", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type a: i64[]", line=3}, {position=1, test="$kava_is_i64($kava_a[1])", what="type k: i64", line=3}]}
+edge_guards	1	{name="main", guards=[{position=0, test="(Array.isArray($kava_a[0]) && $kava_a[0].every(($kava_item_1) => $kava_is_i64($kava_item_1)))", what="type xs: i64[]", line=7}, {position=1, test="$kava_is_i64($kava_a[1])", what="type k: i64", line=7}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	2
+typed_names	0	{index=63, shape=i64, text="i64"}
+typed_names	1	{index=72, shape=i64, text="i64"}
+signatures	2
+signatures	0	{site=0, parameters=[{name="a", shape=Typed(Items(i64), "i64[]"), rest=false}, {name="k", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
+signatures	1	{site=24, parameters=[{name="xs", shape=Typed(Items(i64), "i64[]"), rest=false}, {name="k", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
+typed_parameters	4
+typed_parameters	0	{index=3, shape=Items(i64)}
+typed_parameters	1	{index=9, shape=i64}
+typed_parameters	2	{index=27, shape=Items(i64)}
+typed_parameters	3	{index=33, shape=i64}
+typed_fields	0
+tree_cuts	0
+expects	0

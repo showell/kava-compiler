@@ -1,0 +1,64 @@
+kava-reader 1
+file	"type-infinity-number.kava"
+strip_edits	3
+strip_edits	0	{start=308, end=316, text=""}
+strip_edits	1	{start=317, end=325, text=""}
+strip_edits	2	{start=387, end=392, text=""}
+checked_edits	6
+checked_edits	0	{start=308, end=316, text=""}
+checked_edits	1	{start=317, end=325, text=""}
+checked_edits	2	{start=330, end=336, text="{ const result ="}
+checked_edits	3	{start=339, end=339, text=" if (!(typeof result === \"number\")) $kava_fail(\"kava: type result: number failed (type-infinity-number.kava, line 4)\"); return result; }"}
+checked_edits	4	{start=387, end=392, text=""}
+checked_edits	5	{start=404, end=404, text=" if (!($kava_is_i32(n))) $kava_fail(\"kava: type n: i32 failed (type-infinity-number.kava, line 8)\");"}
+body_wraps	0
+uses	14
+uses	0	{name="low", index=1, line=4, column=10, role=Bound, code=Ordinary}
+uses	1	{name="x", index=3, line=4, column=14, role=Bound, code=Ordinary}
+uses	2	{name="x", index=11, line=5, column=10, role=Read, code=Ordinary}
+uses	3	{name="console", index=14, line=7, column=1, role=Read, code=Ordinary}
+uses	4	{name="log", index=16, line=7, column=9, role=Field, code=Ordinary}
+uses	5	{name="low", index=18, line=7, column=13, role=Read, code=Ordinary}
+uses	6	{name="Infinity", index=20, line=7, column=17, role=Read, code=Ordinary}
+uses	7	{name="low", index=23, line=7, column=28, role=Read, code=Ordinary}
+uses	8	{name="NaN", index=25, line=7, column=32, role=Read, code=Ordinary}
+uses	9	{name="n", index=30, line=8, column=7, role=Bound, code=Ordinary}
+uses	10	{name="Infinity", index=34, line=8, column=16, role=Read, code=Ordinary}
+uses	11	{name="console", index=36, line=9, column=1, role=Read, code=Ordinary}
+uses	12	{name="log", index=38, line=9, column=9, role=Field, code=Ordinary}
+uses	13	{name="n", index=40, line=9, column=13, role=Read, code=Ordinary}
+constants	1
+constants	0	30
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=10, past=13}
+loop_bodies	0
+sites	2
+sites	0	{index=16, kind=Called("log")}
+sites	1	{index=38, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="low", first=10, past=13}
+bodies_typed	1
+bodies_typed	0	{first=10, past=13, typed=true}
+edge_guards	1
+edge_guards	0	{name="low", guards=[{position=0, test="typeof $kava_a[0] === \"number\"", what="type x: number", line=4}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	1
+typed_names	0	{index=30, shape=i32, text="i32"}
+signatures	1
+signatures	0	{site=0, parameters=[{name="x", shape=Typed(number, "number"), rest=false}], result=Typed(number, "number")}
+typed_parameters	1
+typed_parameters	0	{index=3, shape=number}
+typed_fields	0
+tree_cuts	0
+expects	0

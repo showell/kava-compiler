@@ -1,0 +1,65 @@
+kava-reader 1
+file	"class-field-redeclared.kava"
+strip_edits	4
+strip_edits	0	{start=257, end=262, text=""}
+strip_edits	1	{start=293, end=301, text=""}
+strip_edits	2	{start=323, end=326, text=""}
+strip_edits	3	{start=327, end=332, text=""}
+checked_edits	6
+checked_edits	0	{start=257, end=262, text=""}
+checked_edits	1	{start=293, end=301, text=""}
+checked_edits	2	{start=323, end=326, text=""}
+checked_edits	3	{start=327, end=332, text=""}
+checked_edits	4	{start=337, end=343, text="{ const result ="}
+checked_edits	5	{start=348, end=348, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (class-field-redeclared.kava, line 10)\"); return result; }"}
+body_wraps	0
+uses	11
+uses	0	{name="A", index=1, line=4, column=7, role=Bound, code=Ordinary}
+uses	1	{name="B", index=11, line=7, column=7, role=Bound, code=Ordinary}
+uses	2	{name="A", index=13, line=7, column=17, role=Read, code=Ordinary}
+uses	3	{name="f", index=23, line=10, column=10, role=Bound, code=Ordinary}
+uses	4	{name="a", index=25, line=10, column=12, role=Bound, code=Ordinary}
+uses	5	{name="a", index=33, line=11, column=10, role=Read, code=Ordinary}
+uses	6	{name="n", index=35, line=11, column=12, role=Field, code=Ordinary}
+uses	7	{name="console", index=38, line=13, column=1, role=Read, code=Ordinary}
+uses	8	{name="log", index=40, line=13, column=9, role=Field, code=Ordinary}
+uses	9	{name="f", index=42, line=13, column=13, role=Read, code=Ordinary}
+uses	10	{name="B", index=45, line=13, column=19, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=32, past=37}
+loop_bodies	0
+sites	1
+sites	0	{index=40, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="f", first=32, past=37}
+bodies_typed	1
+bodies_typed	0	{first=32, past=37, typed=true}
+edge_guards	1
+edge_guards	0	{name="f", guards=[{position=0, test="$kava_a[0] instanceof A", what="type a: A", line=10}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	1
+signatures	0	{site=22, parameters=[{name="a", shape=Typed(Instance("A"), "A"), rest=false}], result=Typed(i32, "i32")}
+typed_parameters	1
+typed_parameters	0	{index=25, shape=Instance("A")}
+typed_fields	2
+typed_fields	0	{class_name="A", index=3, shape=i32, initializer={first=7, past=8}}
+typed_fields	1	{class_name="B", index=15, shape=number, initializer={first=19, past=20}}
+tree_cuts	4
+tree_cuts	0	{start=256, end=257, text=""}
+tree_cuts	1	{start=263, end=267, text=""}
+tree_cuts	2	{start=292, end=293, text=""}
+tree_cuts	3	{start=302, end=308, text=""}
+expects	0

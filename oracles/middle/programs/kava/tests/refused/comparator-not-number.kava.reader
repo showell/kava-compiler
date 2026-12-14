@@ -1,0 +1,69 @@
+kava-reader 1
+file	"comparator-not-number.kava"
+strip_edits	4
+strip_edits	0	{start=254, end=294, text=""}
+strip_edits	1	{start=313, end=321, text=""}
+strip_edits	2	{start=322, end=330, text=""}
+strip_edits	3	{start=365, end=375, text=""}
+checked_edits	7
+checked_edits	0	{start=254, end=294, text=""}
+checked_edits	1	{start=313, end=321, text=""}
+checked_edits	2	{start=322, end=330, text=""}
+checked_edits	3	{start=335, end=341, text="{ const result ="}
+checked_edits	4	{start=349, end=349, text=" if (!(typeof result === \"string\")) $kava_fail(\"kava: type result: string failed (comparator-not-number.kava, line 6)\"); return result; }"}
+checked_edits	5	{start=365, end=375, text=""}
+checked_edits	6	{start=426, end=426, text=" if (!((Array.isArray(people) && people.every(($kava_item_1) => ($kava_is_record($kava_item_1, [\"id\", \"name\"]) && $kava_is_i64($kava_item_1.id) && typeof $kava_item_1.name === \"string\"))))) $kava_fail(\"kava: type people: Person[] failed (comparator-not-number.kava, line 10)\");"}
+body_wraps	0
+uses	15
+uses	0	{name="nameOf", index=14, line=6, column=10, role=Bound, code=Ordinary}
+uses	1	{name="a", index=16, line=6, column=17, role=Bound, code=Ordinary}
+uses	2	{name="a", index=24, line=7, column=10, role=Read, code=Ordinary}
+uses	3	{name="name", index=26, line=7, column=12, role=Field, code=Ordinary}
+uses	4	{name="people", index=30, line=10, column=7, role=Bound, code=Ordinary}
+uses	5	{name="people", index=58, line=11, column=1, role=Read, code=Ordinary}
+uses	6	{name="sort", index=60, line=11, column=8, role=Field, code=Ordinary}
+uses	7	{name="a", index=63, line=11, column=14, role=Bound, code=Ordinary}
+uses	8	{name="b", index=65, line=11, column=17, role=Bound, code=Ordinary}
+uses	9	{name="nameOf", index=68, line=11, column=23, role=Read, code=Ordinary}
+uses	10	{name="a", index=70, line=11, column=30, role=Read, code=Ordinary}
+uses	11	{name="console", index=74, line=12, column=1, role=Read, code=Ordinary}
+uses	12	{name="log", index=76, line=12, column=9, role=Field, code=Ordinary}
+uses	13	{name="people", index=78, line=12, column=13, role=Read, code=Ordinary}
+uses	14	{name="length", index=80, line=12, column=20, role=Field, code=Ordinary}
+constants	1
+constants	0	30
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	2
+bodies	0	{first=23, past=28}
+bodies	1	{first=68, past=72}
+loop_bodies	0
+sites	2
+sites	0	{index=60, kind=Called("sort")}
+sites	1	{index=76, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="nameOf", first=23, past=28}
+bodies_typed	2
+bodies_typed	0	{first=23, past=28, typed=true}
+bodies_typed	1	{first=68, past=72, typed=false}
+edge_guards	1
+edge_guards	0	{name="nameOf", guards=[{position=0, test="($kava_is_record($kava_a[0], [\"id\", \"name\"]) && $kava_is_i64($kava_a[0].id) && typeof $kava_a[0].name === \"string\")", what="type a: Person", line=6}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	1
+typed_names	0	{index=30, shape=Items(Record([("id", i64), ("name", string)])), text="Person[]"}
+signatures	1
+signatures	0	{site=13, parameters=[{name="a", shape=Typed(Record([("id", i64), ("name", string)]), "Person"), rest=false}], result=Typed(string, "string")}
+typed_parameters	1
+typed_parameters	0	{index=16, shape=Record([("id", i64), ("name", string)])}
+typed_fields	0
+tree_cuts	0
+expects	0

@@ -1,0 +1,53 @@
+kava-reader 1
+file	"record-update-other.kava"
+strip_edits	4
+strip_edits	0	{start=247, end=275, text=""}
+strip_edits	1	{start=276, end=296, text=""}
+strip_edits	2	{start=304, end=307, text=""}
+strip_edits	3	{start=327, end=330, text=""}
+checked_edits	6
+checked_edits	0	{start=247, end=275, text=""}
+checked_edits	1	{start=276, end=296, text=""}
+checked_edits	2	{start=304, end=307, text=""}
+checked_edits	3	{start=319, end=319, text=" if (!(($kava_is_record(b, [\"x\"]) && $kava_is_i64(b.x)))) $kava_fail(\"kava: type b: B failed (record-update-other.kava, line 5)\");"}
+checked_edits	4	{start=327, end=330, text=""}
+checked_edits	5	{start=348, end=348, text=" if (!(($kava_is_record(a, [\"x\", \"y\"]) && $kava_is_i64(a.x) && $kava_is_i64(a.y)))) $kava_fail(\"kava: type a: A failed (record-update-other.kava, line 6)\");"}
+body_wraps	0
+uses	6
+uses	0	{name="b", index=23, line=5, column=7, role=Bound, code=Ordinary}
+uses	1	{name="a", index=34, line=6, column=7, role=Bound, code=Ordinary}
+uses	2	{name="b", index=40, line=6, column=19, role=Read, code=Ordinary}
+uses	3	{name="console", index=47, line=7, column=1, role=Read, code=Ordinary}
+uses	4	{name="log", index=49, line=7, column=9, role=Field, code=Ordinary}
+uses	5	{name="a", index=51, line=7, column=13, role=Read, code=Ordinary}
+constants	2
+constants	0	23
+constants	1	34
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	0
+loop_bodies	0
+sites	2
+sites	0	{index=39, kind=Spread}
+sites	1	{index=49, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	0
+bodies_typed	0
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	2
+typed_names	0	{index=23, shape=Record([("x", i64)]), text="B"}
+typed_names	1	{index=34, shape=Record([("x", i64), ("y", i64)]), text="A"}
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

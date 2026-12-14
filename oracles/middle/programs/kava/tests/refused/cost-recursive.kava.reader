@@ -1,0 +1,62 @@
+kava-reader 1
+file	"cost-recursive.kava"
+strip_edits	4
+strip_edits	0	{start=215, end=220, text=""}
+strip_edits	1	{start=221, end=226, text=""}
+strip_edits	2	{start=226, end=241, text=""}
+strip_edits	3	{start=303, end=338, text=""}
+checked_edits	9
+checked_edits	0	{start=215, end=220, text=""}
+checked_edits	1	{start=221, end=226, text=""}
+checked_edits	2	{start=227, end=227, text="/* "}
+checked_edits	3	{start=241, end=241, text=" */"}
+checked_edits	4	{start=259, end=265, text="{ const result ="}
+checked_edits	5	{start=268, end=268, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-recursive.kava, line 2)\"); return result; }"}
+checked_edits	6	{start=271, end=277, text="{ const result ="}
+checked_edits	7	{start=299, end=299, text=" if (!($kava_is_i64(result))) $kava_fail(\"kava: type result: i64 failed (cost-recursive.kava, line 2)\"); return result; }"}
+checked_edits	8	{start=303, end=317, text="function $kava_size_countDown"}
+body_wraps	0
+uses	8
+uses	0	{name="countDown", index=1, line=2, column=10, role=Bound, code=Ordinary}
+uses	1	{name="n", index=3, line=2, column=20, role=Bound, code=Ordinary}
+uses	2	{name="n", index=12, line=2, column=45, role=Read, code=Clausal}
+uses	3	{name="n", index=17, line=3, column=7, role=Read, code=Ordinary}
+uses	4	{name="countDown", index=27, line=4, column=14, role=Read, code=Ordinary}
+uses	5	{name="n", index=29, line=4, column=24, role=Read, code=Ordinary}
+uses	6	{name="n", index=38, line=7, column=16, role=Bound, code=Ordinary}
+uses	7	{name="n", index=43, line=8, column=11, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	2
+bodies	0	{first=15, past=34}
+bodies	1	{first=41, past=46}
+loop_bodies	0
+sites	0
+cost_claims	1
+cost_claims	0	{name="countDown", claim={over=Over({class=Linear, size={text="n", terms=[Plain({root="n", measure=Value})]}}), token=9, line=2, column=33}, body=Framed({open=243, close=300}), kind=Function, parameters=[{name=Named("n"), shape=Typed(i64, "i64"), hold=Shared, rest=false, line=2, index=3}], result_said=true, bound_to=""}
+loop_claims	0
+sizes	1
+sizes	0	"countDown"
+functions	1
+functions	0	{name="countDown", first=15, past=34}
+bodies_typed	2
+bodies_typed	0	{first=15, past=34, typed=true}
+bodies_typed	1	{first=41, past=46, typed=false}
+edge_guards	1
+edge_guards	0	{name="countDown", guards=[{position=0, test="$kava_is_i64($kava_a[0])", what="type n: i64", line=2}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	1
+signatures	0	{site=0, parameters=[{name="n", shape=Typed(i64, "i64"), rest=false}], result=Typed(i64, "i64")}
+typed_parameters	1
+typed_parameters	0	{index=3, shape=i64}
+typed_fields	0
+tree_cuts	0
+expects	0

@@ -1,0 +1,53 @@
+kava-reader 1
+file	"console-percent.kava"
+strip_edits	0
+checked_edits	0
+body_wraps	0
+uses	15
+uses	0	{name="console", index=0, line=5, column=1, role=Read, code=Ordinary}
+uses	1	{name="log", index=2, line=5, column=9, role=Field, code=Ordinary}
+uses	2	{name="console", index=7, line=6, column=1, role=Read, code=Ordinary}
+uses	3	{name="log", index=9, line=6, column=9, role=Field, code=Ordinary}
+uses	4	{name="console", index=16, line=7, column=1, role=Read, code=Ordinary}
+uses	5	{name="log", index=18, line=7, column=9, role=Field, code=Ordinary}
+uses	6	{name="console", index=25, line=8, column=1, role=Read, code=Ordinary}
+uses	7	{name="log", index=27, line=8, column=9, role=Field, code=Ordinary}
+uses	8	{name="console", index=34, line=9, column=1, role=Read, code=Ordinary}
+uses	9	{name="log", index=36, line=9, column=9, role=Field, code=Ordinary}
+uses	10	{name="p", index=46, line=10, column=7, role=Bound, code=Ordinary}
+uses	11	{name="console", index=50, line=11, column=1, role=Read, code=Ordinary}
+uses	12	{name="log", index=52, line=11, column=9, role=Field, code=Ordinary}
+uses	13	{name="p", index=54, line=11, column=13, role=Read, code=Ordinary}
+uses	14	{name="p", index=58, line=11, column=22, role=Read, code=Ordinary}
+constants	1
+constants	0	46
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	0
+loop_bodies	0
+sites	6
+sites	0	{index=2, kind=Called("log")}
+sites	1	{index=9, kind=Called("log")}
+sites	2	{index=18, kind=Called("log")}
+sites	3	{index=27, kind=Called("log")}
+sites	4	{index=36, kind=Called("log")}
+sites	5	{index=52, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	0
+bodies_typed	0
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

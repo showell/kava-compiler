@@ -1,0 +1,136 @@
+kava-reader 1
+file	"object-fields.kava"
+strip_edits	0
+checked_edits	0
+body_wraps	0
+uses	93
+uses	0	{name="o", index=1, line=3, column=7, role=Bound, code=Ordinary}
+uses	1	{name="o", index=31, line=4, column=1, role=Read, code=Ordinary}
+uses	2	{name="n", index=33, line=4, column=3, role=FieldWritten, code=Ordinary}
+uses	3	{name="o", index=35, line=4, column=7, role=Read, code=Ordinary}
+uses	4	{name="n", index=37, line=4, column=9, role=Field, code=Ordinary}
+uses	5	{name="o", index=41, line=5, column=1, role=Read, code=Ordinary}
+uses	6	{name="ok", index=43, line=5, column=3, role=FieldWritten, code=Ordinary}
+uses	7	{name="o", index=46, line=5, column=9, role=Read, code=Ordinary}
+uses	8	{name="ok", index=48, line=5, column=11, role=Field, code=Ordinary}
+uses	9	{name="o", index=50, line=6, column=1, role=Read, code=Ordinary}
+uses	10	{name="s", index=52, line=6, column=3, role=FieldWritten, code=Ordinary}
+uses	11	{name="o", index=54, line=6, column=7, role=Read, code=Ordinary}
+uses	12	{name="s", index=56, line=6, column=9, role=Field, code=Ordinary}
+uses	13	{name="o", index=60, line=7, column=1, role=Read, code=Ordinary}
+uses	14	{name="s", index=62, line=7, column=3, role=FieldWritten, code=Ordinary}
+uses	15	{name="o", index=66, line=8, column=1, role=Read, code=Ordinary}
+uses	16	{name="a", index=68, line=8, column=3, role=FieldWritten, code=Ordinary}
+uses	17	{name="o", index=76, line=9, column=1, role=Read, code=Ordinary}
+uses	18	{name="a", index=78, line=9, column=3, role=Field, code=Ordinary}
+uses	19	{name="push", index=80, line=9, column=5, role=Field, code=Ordinary}
+uses	20	{name="o", index=85, line=10, column=1, role=Read, code=Ordinary}
+uses	21	{name="a", index=87, line=10, column=3, role=Field, code=Ordinary}
+uses	22	{name="o", index=94, line=11, column=1, role=Read, code=Ordinary}
+uses	23	{name="p", index=96, line=11, column=3, role=FieldWritten, code=Ordinary}
+uses	24	{name="o", index=104, line=12, column=1, role=Read, code=Ordinary}
+uses	25	{name="p", index=106, line=12, column=3, role=Field, code=Ordinary}
+uses	26	{name="q", index=108, line=12, column=5, role=FieldWritten, code=Ordinary}
+uses	27	{name="console", index=112, line=13, column=1, role=Read, code=Ordinary}
+uses	28	{name="log", index=114, line=13, column=9, role=Field, code=Ordinary}
+uses	29	{name="o", index=116, line=13, column=13, role=Read, code=Ordinary}
+uses	30	{name="n", index=118, line=13, column=15, role=Field, code=Ordinary}
+uses	31	{name="o", index=120, line=13, column=18, role=Read, code=Ordinary}
+uses	32	{name="ok", index=122, line=13, column=20, role=Field, code=Ordinary}
+uses	33	{name="o", index=128, line=13, column=42, role=Read, code=Ordinary}
+uses	34	{name="s", index=130, line=13, column=44, role=Field, code=Ordinary}
+uses	35	{name="o", index=132, line=13, column=47, role=Read, code=Ordinary}
+uses	36	{name="a", index=134, line=13, column=49, role=Field, code=Ordinary}
+uses	37	{name="length", index=136, line=13, column=51, role=Field, code=Ordinary}
+uses	38	{name="o", index=138, line=13, column=59, role=Read, code=Ordinary}
+uses	39	{name="a", index=140, line=13, column=61, role=Field, code=Ordinary}
+uses	40	{name="o", index=145, line=13, column=67, role=Read, code=Ordinary}
+uses	41	{name="a", index=147, line=13, column=69, role=Field, code=Ordinary}
+uses	42	{name="o", index=152, line=13, column=75, role=Read, code=Ordinary}
+uses	43	{name="p", index=154, line=13, column=77, role=Field, code=Ordinary}
+uses	44	{name="q", index=156, line=13, column=79, role=Field, code=Ordinary}
+uses	45	{name="console", index=159, line=14, column=1, role=Read, code=Ordinary}
+uses	46	{name="log", index=161, line=14, column=9, role=Field, code=Ordinary}
+uses	47	{name="o", index=163, line=14, column=13, role=Read, code=Ordinary}
+uses	48	{name="n", index=165, line=14, column=15, role=FieldWritten, code=Ordinary}
+uses	49	{name="o", index=168, line=14, column=20, role=Read, code=Ordinary}
+uses	50	{name="n", index=170, line=14, column=22, role=Field, code=Ordinary}
+uses	51	{name="o", index=173, line=14, column=27, role=Updated, code=Ordinary}
+uses	52	{name="n", index=175, line=14, column=29, role=Field, code=Ordinary}
+uses	53	{name="o", index=177, line=14, column=32, role=Read, code=Ordinary}
+uses	54	{name="n", index=179, line=14, column=34, role=FieldWritten, code=Ordinary}
+uses	55	{name="o", index=183, line=14, column=41, role=Updated, code=Ordinary}
+uses	56	{name="n", index=185, line=14, column=43, role=Field, code=Ordinary}
+uses	57	{name="total", index=189, line=15, column=5, role=Bound, code=Ordinary}
+uses	58	{name="i", index=196, line=16, column=10, role=Bound, code=Ordinary}
+uses	59	{name="i", index=200, line=16, column=17, role=Read, code=Ordinary}
+uses	60	{name="i", index=204, line=16, column=25, role=Updated, code=Ordinary}
+uses	61	{name="o", index=208, line=17, column=3, role=Read, code=Ordinary}
+uses	62	{name="n", index=210, line=17, column=5, role=FieldWritten, code=Ordinary}
+uses	63	{name="i", index=212, line=17, column=10, role=Read, code=Ordinary}
+uses	64	{name="total", index=214, line=18, column=3, role=Assigned, code=Ordinary}
+uses	65	{name="total", index=216, line=18, column=11, role=Read, code=Ordinary}
+uses	66	{name="o", index=219, line=18, column=20, role=Read, code=Ordinary}
+uses	67	{name="p", index=221, line=18, column=22, role=Field, code=Ordinary}
+uses	68	{name="q", index=223, line=18, column=24, role=FieldWritten, code=Ordinary}
+uses	69	{name="i", index=225, line=18, column=28, role=Read, code=Ordinary}
+uses	70	{name="console", index=231, line=20, column=1, role=Read, code=Ordinary}
+uses	71	{name="log", index=233, line=20, column=9, role=Field, code=Ordinary}
+uses	72	{name="o", index=235, line=20, column=13, role=Read, code=Ordinary}
+uses	73	{name="n", index=237, line=20, column=15, role=Field, code=Ordinary}
+uses	74	{name="total", index=239, line=20, column=18, role=Read, code=Ordinary}
+uses	75	{name="o", index=241, line=20, column=25, role=Read, code=Ordinary}
+uses	76	{name="p", index=243, line=20, column=27, role=Field, code=Ordinary}
+uses	77	{name="q", index=245, line=20, column=29, role=Field, code=Ordinary}
+uses	78	{name="counts", index=249, line=21, column=7, role=Bound, code=Ordinary}
+uses	79	{name="i", index=264, line=22, column=10, role=Bound, code=Ordinary}
+uses	80	{name="i", index=268, line=22, column=17, role=Read, code=Ordinary}
+uses	81	{name="i", index=272, line=22, column=26, role=Updated, code=Ordinary}
+uses	82	{name="i", index=278, line=23, column=7, role=Read, code=Ordinary}
+uses	83	{name="counts", index=284, line=23, column=20, role=Read, code=Ordinary}
+uses	84	{name="hits", index=286, line=23, column=27, role=FieldWritten, code=Ordinary}
+uses	85	{name="counts", index=290, line=24, column=8, role=Read, code=Ordinary}
+uses	86	{name="misses", index=292, line=24, column=15, role=FieldWritten, code=Ordinary}
+uses	87	{name="console", index=297, line=26, column=1, role=Read, code=Ordinary}
+uses	88	{name="log", index=299, line=26, column=9, role=Field, code=Ordinary}
+uses	89	{name="counts", index=301, line=26, column=13, role=Read, code=Ordinary}
+uses	90	{name="hits", index=303, line=26, column=20, role=Field, code=Ordinary}
+uses	91	{name="counts", index=305, line=26, column=26, role=Read, code=Ordinary}
+uses	92	{name="misses", index=307, line=26, column=33, role=Field, code=Ordinary}
+constants	2
+constants	0	1
+constants	1	249
+ghost_names	0
+ghost_fields	0
+loops	2
+loops	0	{first=193, past=231}
+loops	1	{first=261, past=297}
+bodies	0
+loop_bodies	2
+loop_bodies	0	{line=16, first=207, past=231}
+loop_bodies	1	{line=22, first=275, past=297}
+sites	6
+sites	0	{index=80, kind=Called("push")}
+sites	1	{index=114, kind=Called("log")}
+sites	2	{index=161, kind=Called("log")}
+sites	3	{index=216, kind=GrownBy("total")}
+sites	4	{index=233, kind=Called("log")}
+sites	5	{index=299, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	0
+bodies_typed	0
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

@@ -1,0 +1,93 @@
+kava-reader 1
+file	"number-text.kava"
+strip_edits	3
+strip_edits	0	{start=369, end=377, text=""}
+strip_edits	1	{start=637, end=645, text=""}
+strip_edits	2	{start=843, end=851, text=""}
+checked_edits	6
+checked_edits	0	{start=369, end=377, text=""}
+checked_edits	1	{start=387, end=387, text=" if (!(typeof tiny === \"number\")) $kava_fail(\"kava: type tiny: number failed (number-text.kava, line 6)\");"}
+checked_edits	2	{start=637, end=645, text=""}
+checked_edits	3	{start=653, end=653, text=" if (!(typeof big === \"number\")) $kava_fail(\"kava: type big: number failed (number-text.kava, line 10)\");"}
+checked_edits	4	{start=843, end=851, text=""}
+checked_edits	5	{start=871, end=871, text=" if (!(typeof two53 === \"number\")) $kava_fail(\"kava: type two53: number failed (number-text.kava, line 13)\");"}
+body_wraps	0
+uses	38
+uses	0	{name="tiny", index=1, line=6, column=7, role=Bound, code=Ordinary}
+uses	1	{name="console", index=7, line=7, column=1, role=Read, code=Ordinary}
+uses	2	{name="log", index=9, line=7, column=9, role=Field, code=Ordinary}
+uses	3	{name="tiny", index=11, line=7, column=13, role=Read, code=Ordinary}
+uses	4	{name="tiny", index=15, line=7, column=23, role=Read, code=Ordinary}
+uses	5	{name="tiny", index=19, line=7, column=33, role=Read, code=Ordinary}
+uses	6	{name="console", index=28, line=8, column=1, role=Read, code=Ordinary}
+uses	7	{name="log", index=30, line=8, column=9, role=Field, code=Ordinary}
+uses	8	{name="console", index=39, line=9, column=1, role=Read, code=Ordinary}
+uses	9	{name="log", index=41, line=9, column=9, role=Field, code=Ordinary}
+uses	10	{name="big", index=67, line=10, column=7, role=Bound, code=Ordinary}
+uses	11	{name="console", index=73, line=11, column=1, role=Read, code=Ordinary}
+uses	12	{name="log", index=75, line=11, column=9, role=Field, code=Ordinary}
+uses	13	{name="big", index=77, line=11, column=13, role=Read, code=Ordinary}
+uses	14	{name="big", index=79, line=11, column=18, role=Read, code=Ordinary}
+uses	15	{name="big", index=83, line=11, column=31, role=Read, code=Ordinary}
+uses	16	{name="console", index=94, line=12, column=1, role=Read, code=Ordinary}
+uses	17	{name="log", index=96, line=12, column=9, role=Field, code=Ordinary}
+uses	18	{name="two53", index=120, line=13, column=7, role=Bound, code=Ordinary}
+uses	19	{name="console", index=126, line=14, column=1, role=Read, code=Ordinary}
+uses	20	{name="log", index=128, line=14, column=9, role=Field, code=Ordinary}
+uses	21	{name="two53", index=130, line=14, column=13, role=Read, code=Ordinary}
+uses	22	{name="two53", index=132, line=14, column=20, role=Read, code=Ordinary}
+uses	23	{name="two53", index=136, line=14, column=31, role=Read, code=Ordinary}
+uses	24	{name="two53", index=140, line=14, column=42, role=Read, code=Ordinary}
+uses	25	{name="two53", index=145, line=14, column=54, role=Read, code=Ordinary}
+uses	26	{name="two53", index=148, line=14, column=62, role=Read, code=Ordinary}
+uses	27	{name="two53", index=153, line=14, column=74, role=Read, code=Ordinary}
+uses	28	{name="console", index=158, line=15, column=1, role=Read, code=Ordinary}
+uses	29	{name="log", index=160, line=15, column=9, role=Field, code=Ordinary}
+uses	30	{name="console", index=173, line=16, column=1, role=Read, code=Ordinary}
+uses	31	{name="log", index=175, line=16, column=9, role=Field, code=Ordinary}
+uses	32	{name="NaN", index=182, line=16, column=20, role=Read, code=Ordinary}
+uses	33	{name="Infinity", index=184, line=16, column=25, role=Read, code=Ordinary}
+uses	34	{name="Infinity", index=187, line=16, column=36, role=Read, code=Ordinary}
+uses	35	{name="console", index=196, line=17, column=1, role=Read, code=Ordinary}
+uses	36	{name="log", index=198, line=17, column=9, role=Field, code=Ordinary}
+uses	37	{name="Infinity", index=228, line=17, column=86, role=Read, code=Ordinary}
+constants	3
+constants	0	1
+constants	1	67
+constants	2	120
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	0
+loop_bodies	0
+sites	9
+sites	0	{index=9, kind=Called("log")}
+sites	1	{index=30, kind=Called("log")}
+sites	2	{index=41, kind=Called("log")}
+sites	3	{index=75, kind=Called("log")}
+sites	4	{index=96, kind=Called("log")}
+sites	5	{index=128, kind=Called("log")}
+sites	6	{index=160, kind=Called("log")}
+sites	7	{index=175, kind=Called("log")}
+sites	8	{index=198, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	0
+bodies_typed	0
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	3
+typed_names	0	{index=1, shape=number, text="number"}
+typed_names	1	{index=67, shape=number, text="number"}
+typed_names	2	{index=120, shape=number, text="number"}
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

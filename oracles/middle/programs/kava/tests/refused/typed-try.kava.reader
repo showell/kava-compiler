@@ -1,0 +1,59 @@
+kava-reader 1
+file	"typed-try.kava"
+strip_edits	3
+strip_edits	0	{start=303, end=308, text=""}
+strip_edits	1	{start=311, end=316, text=""}
+strip_edits	2	{start=317, end=322, text=""}
+checked_edits	8
+checked_edits	0	{start=303, end=308, text=""}
+checked_edits	1	{start=311, end=316, text=""}
+checked_edits	2	{start=317, end=322, text=""}
+checked_edits	3	{start=337, end=343, text="{ const result ="}
+checked_edits	4	{start=350, end=350, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (typed-try.kava, line 3)\"); return result; }"}
+checked_edits	5	{start=371, end=377, text="{ const result ="}
+checked_edits	6	{start=380, end=380, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (typed-try.kava, line 3)\"); return result; }"}
+checked_edits	7	{start=385, end=385, text="{ const result = undefined; if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (typed-try.kava, line 3)\"); } "}
+body_wraps	0
+uses	9
+uses	0	{name="add", index=1, line=3, column=10, role=Bound, code=Ordinary}
+uses	1	{name="a", index=3, line=3, column=14, role=Bound, code=Ordinary}
+uses	2	{name="b", index=7, line=3, column=22, role=Bound, code=Ordinary}
+uses	3	{name="a", index=17, line=5, column=12, role=Read, code=Ordinary}
+uses	4	{name="b", index=19, line=5, column=16, role=Read, code=Ordinary}
+uses	5	{name="e", index=24, line=6, column=12, role=Bound, code=Ordinary}
+uses	6	{name="console", index=32, line=10, column=1, role=Read, code=Ordinary}
+uses	7	{name="log", index=34, line=10, column=9, role=Field, code=Ordinary}
+uses	8	{name="add", index=36, line=10, column=13, role=Read, code=Ordinary}
+constants	0
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=14, past=31}
+loop_bodies	0
+sites	1
+sites	0	{index=34, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="add", first=14, past=31}
+bodies_typed	1
+bodies_typed	0	{first=14, past=31, typed=true}
+edge_guards	1
+edge_guards	0	{name="add", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type a: i32", line=3}, {position=1, test="$kava_is_i32($kava_a[1])", what="type b: i32", line=3}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	1
+signatures	0	{site=0, parameters=[{name="a", shape=Typed(i32, "i32"), rest=false}, {name="b", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
+typed_parameters	2
+typed_parameters	0	{index=3, shape=i32}
+typed_parameters	1	{index=7, shape=i32}
+typed_fields	0
+tree_cuts	0
+expects	0

@@ -1,0 +1,54 @@
+kava-reader 1
+file	"holes-c01_record_spread_shares.kava"
+strip_edits	1
+strip_edits	0	{start=195, end=210, text=""}
+checked_edits	2
+checked_edits	0	{start=195, end=210, text=""}
+checked_edits	1	{start=224, end=224, text=" if (!(($kava_is_record(R, [\"xs\"]) && (Array.isArray(R.xs) && R.xs.every(($kava_item_1) => $kava_is_i64($kava_item_1)))))) $kava_fail(\"kava: type R: { xs: i64[] } failed (holes-c01_record_spread_shares.kava, line 2)\");"}
+body_wraps	0
+uses	12
+uses	0	{name="R", index=1, line=2, column=7, role=Bound, code=Ordinary}
+uses	1	{name="u", index=19, line=3, column=10, role=Bound, code=Ordinary}
+uses	2	{name="o", index=24, line=4, column=9, role=Bound, code=Ordinary}
+uses	3	{name="R", index=28, line=4, column=18, role=Read, code=Ordinary}
+uses	4	{name="o", index=31, line=5, column=3, role=Read, code=Ordinary}
+uses	5	{name="xs", index=33, line=5, column=5, role=Field, code=Ordinary}
+uses	6	{name="u", index=41, line=7, column=1, role=Read, code=Ordinary}
+uses	7	{name="console", index=45, line=8, column=1, role=Read, code=Ordinary}
+uses	8	{name="log", index=47, line=8, column=9, role=Field, code=Ordinary}
+uses	9	{name="R", index=49, line=8, column=13, role=Read, code=Ordinary}
+uses	10	{name="xs", index=51, line=8, column=15, role=Field, code=Ordinary}
+uses	11	{name="length", index=53, line=8, column=18, role=Field, code=Ordinary}
+constants	2
+constants	0	1
+constants	1	24
+ghost_names	0
+ghost_fields	0
+loops	0
+bodies	1
+bodies	0	{first=23, past=40}
+loop_bodies	0
+sites	2
+sites	0	{index=27, kind=Spread}
+sites	1	{index=47, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="u", first=23, past=40}
+bodies_typed	1
+bodies_typed	0	{first=23, past=40, typed=false}
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	1
+typed_names	0	{index=1, shape=Record([("xs", Items(i64))]), text="{ xs: i64[] }"}
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

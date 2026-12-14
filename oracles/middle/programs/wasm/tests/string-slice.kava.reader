@@ -1,0 +1,258 @@
+kava-reader 1
+file	"string-slice.kava"
+strip_edits	0
+checked_edits	0
+body_wraps	0
+uses	167
+uses	0	{name="s", index=1, line=5, column=7, role=Bound, code=Ordinary}
+uses	1	{name="t", index=6, line=6, column=7, role=Bound, code=Ordinary}
+uses	2	{name="console", index=10, line=7, column=1, role=Read, code=Ordinary}
+uses	3	{name="log", index=12, line=7, column=9, role=Field, code=Ordinary}
+uses	4	{name="s", index=14, line=7, column=13, role=Read, code=Ordinary}
+uses	5	{name="slice", index=16, line=7, column=15, role=Field, code=Ordinary}
+uses	6	{name="s", index=20, line=7, column=24, role=Read, code=Ordinary}
+uses	7	{name="length", index=22, line=7, column=26, role=Field, code=Ordinary}
+uses	8	{name="s", index=25, line=7, column=35, role=Read, code=Ordinary}
+uses	9	{name="slice", index=27, line=7, column=37, role=Field, code=Ordinary}
+uses	10	{name="s", index=31, line=7, column=46, role=Read, code=Ordinary}
+uses	11	{name="length", index=33, line=7, column=48, role=Field, code=Ordinary}
+uses	12	{name="s", index=36, line=7, column=57, role=Read, code=Ordinary}
+uses	13	{name="slice", index=38, line=7, column=59, role=Field, code=Ordinary}
+uses	14	{name="s", index=42, line=7, column=68, role=Read, code=Ordinary}
+uses	15	{name="length", index=44, line=7, column=70, role=Field, code=Ordinary}
+uses	16	{name="s", index=47, line=7, column=79, role=Read, code=Ordinary}
+uses	17	{name="slice", index=49, line=7, column=81, role=Field, code=Ordinary}
+uses	18	{name="s", index=53, line=7, column=90, role=Read, code=Ordinary}
+uses	19	{name="length", index=55, line=7, column=92, role=Field, code=Ordinary}
+uses	20	{name="s", index=58, line=7, column=101, role=Read, code=Ordinary}
+uses	21	{name="slice", index=60, line=7, column=103, role=Field, code=Ordinary}
+uses	22	{name="s", index=64, line=7, column=112, role=Read, code=Ordinary}
+uses	23	{name="length", index=66, line=7, column=114, role=Field, code=Ordinary}
+uses	24	{name="length", index=69, line=7, column=122, role=Field, code=Ordinary}
+uses	25	{name="console", index=72, line=8, column=1, role=Read, code=Ordinary}
+uses	26	{name="log", index=74, line=8, column=9, role=Field, code=Ordinary}
+uses	27	{name="s", index=76, line=8, column=13, role=Read, code=Ordinary}
+uses	28	{name="slice", index=78, line=8, column=15, role=Field, code=Ordinary}
+uses	29	{name="s", index=83, line=8, column=25, role=Read, code=Ordinary}
+uses	30	{name="length", index=85, line=8, column=27, role=Field, code=Ordinary}
+uses	31	{name="s", index=88, line=8, column=36, role=Read, code=Ordinary}
+uses	32	{name="slice", index=90, line=8, column=38, role=Field, code=Ordinary}
+uses	33	{name="s", index=95, line=8, column=48, role=Read, code=Ordinary}
+uses	34	{name="length", index=97, line=8, column=50, role=Field, code=Ordinary}
+uses	35	{name="s", index=100, line=8, column=59, role=Read, code=Ordinary}
+uses	36	{name="slice", index=102, line=8, column=61, role=Field, code=Ordinary}
+uses	37	{name="s", index=107, line=8, column=71, role=Read, code=Ordinary}
+uses	38	{name="length", index=109, line=8, column=73, role=Field, code=Ordinary}
+uses	39	{name="s", index=112, line=8, column=82, role=Read, code=Ordinary}
+uses	40	{name="slice", index=114, line=8, column=84, role=Field, code=Ordinary}
+uses	41	{name="s", index=119, line=8, column=94, role=Read, code=Ordinary}
+uses	42	{name="length", index=121, line=8, column=96, role=Field, code=Ordinary}
+uses	43	{name="console", index=125, line=9, column=1, role=Read, code=Ordinary}
+uses	44	{name="log", index=127, line=9, column=9, role=Field, code=Ordinary}
+uses	45	{name="s", index=129, line=9, column=13, role=Read, code=Ordinary}
+uses	46	{name="slice", index=131, line=9, column=15, role=Field, code=Ordinary}
+uses	47	{name="s", index=138, line=9, column=28, role=Read, code=Ordinary}
+uses	48	{name="slice", index=140, line=9, column=30, role=Field, code=Ordinary}
+uses	49	{name="s", index=147, line=9, column=43, role=Read, code=Ordinary}
+uses	50	{name="slice", index=149, line=9, column=45, role=Field, code=Ordinary}
+uses	51	{name="s", index=156, line=9, column=58, role=Read, code=Ordinary}
+uses	52	{name="slice", index=158, line=9, column=60, role=Field, code=Ordinary}
+uses	53	{name="s", index=165, line=9, column=73, role=Read, code=Ordinary}
+uses	54	{name="slice", index=167, line=9, column=75, role=Field, code=Ordinary}
+uses	55	{name="s", index=174, line=9, column=88, role=Read, code=Ordinary}
+uses	56	{name="slice", index=176, line=9, column=90, role=Field, code=Ordinary}
+uses	57	{name="console", index=184, line=10, column=1, role=Read, code=Ordinary}
+uses	58	{name="log", index=186, line=10, column=9, role=Field, code=Ordinary}
+uses	59	{name="s", index=188, line=10, column=13, role=Read, code=Ordinary}
+uses	60	{name="slice", index=190, line=10, column=15, role=Field, code=Ordinary}
+uses	61	{name="s", index=199, line=10, column=30, role=Read, code=Ordinary}
+uses	62	{name="slice", index=201, line=10, column=32, role=Field, code=Ordinary}
+uses	63	{name="s", index=210, line=10, column=47, role=Read, code=Ordinary}
+uses	64	{name="slice", index=212, line=10, column=49, role=Field, code=Ordinary}
+uses	65	{name="s", index=220, line=10, column=63, role=Read, code=Ordinary}
+uses	66	{name="slice", index=222, line=10, column=65, role=Field, code=Ordinary}
+uses	67	{name="s", index=230, line=10, column=79, role=Read, code=Ordinary}
+uses	68	{name="slice", index=232, line=10, column=81, role=Field, code=Ordinary}
+uses	69	{name="s", index=240, line=10, column=95, role=Read, code=Ordinary}
+uses	70	{name="slice", index=242, line=10, column=97, role=Field, code=Ordinary}
+uses	71	{name="line", index=252, line=11, column=5, role=Bound, code=Ordinary}
+uses	72	{name="i", index=259, line=12, column=10, role=Bound, code=Ordinary}
+uses	73	{name="i", index=264, line=12, column=18, role=Read, code=Ordinary}
+uses	74	{name="i", index=268, line=12, column=26, role=Updated, code=Ordinary}
+uses	75	{name="line", index=271, line=12, column=31, role=Assigned, code=Ordinary}
+uses	76	{name="line", index=273, line=12, column=38, role=Read, code=Ordinary}
+uses	77	{name="s", index=277, line=12, column=51, role=Read, code=Ordinary}
+uses	78	{name="slice", index=279, line=12, column=53, role=Field, code=Ordinary}
+uses	79	{name="i", index=281, line=12, column=59, role=Read, code=Ordinary}
+uses	80	{name="s", index=283, line=12, column=62, role=Read, code=Ordinary}
+uses	81	{name="length", index=285, line=12, column=64, role=Field, code=Ordinary}
+uses	82	{name="s", index=290, line=12, column=80, role=Read, code=Ordinary}
+uses	83	{name="slice", index=292, line=12, column=82, role=Field, code=Ordinary}
+uses	84	{name="i", index=294, line=12, column=88, role=Read, code=Ordinary}
+uses	85	{name="i", index=297, line=12, column=92, role=Read, code=Ordinary}
+uses	86	{name="s", index=302, line=12, column=103, role=Read, code=Ordinary}
+uses	87	{name="slice", index=304, line=12, column=105, role=Field, code=Ordinary}
+uses	88	{name="i", index=308, line=12, column=114, role=Read, code=Ordinary}
+uses	89	{name="console", index=313, line=13, column=1, role=Read, code=Ordinary}
+uses	90	{name="log", index=315, line=13, column=9, role=Field, code=Ordinary}
+uses	91	{name="line", index=317, line=13, column=13, role=Read, code=Ordinary}
+uses	92	{name="console", index=320, line=14, column=1, role=Read, code=Ordinary}
+uses	93	{name="log", index=322, line=14, column=9, role=Field, code=Ordinary}
+uses	94	{name="t", index=324, line=14, column=13, role=Read, code=Ordinary}
+uses	95	{name="slice", index=326, line=14, column=15, role=Field, code=Ordinary}
+uses	96	{name="t", index=333, line=14, column=28, role=Read, code=Ordinary}
+uses	97	{name="slice", index=335, line=14, column=30, role=Field, code=Ordinary}
+uses	98	{name="t", index=342, line=14, column=43, role=Read, code=Ordinary}
+uses	99	{name="slice", index=344, line=14, column=45, role=Field, code=Ordinary}
+uses	100	{name="t", index=351, line=14, column=58, role=Read, code=Ordinary}
+uses	101	{name="slice", index=353, line=14, column=60, role=Field, code=Ordinary}
+uses	102	{name="t", index=360, line=14, column=73, role=Read, code=Ordinary}
+uses	103	{name="slice", index=362, line=14, column=75, role=Field, code=Ordinary}
+uses	104	{name="t", index=366, line=14, column=84, role=Read, code=Ordinary}
+uses	105	{name="length", index=368, line=14, column=86, role=Field, code=Ordinary}
+uses	106	{name="t", index=371, line=14, column=95, role=Read, code=Ordinary}
+uses	107	{name="slice", index=373, line=14, column=97, role=Field, code=Ordinary}
+uses	108	{name="length", index=380, line=14, column=109, role=Field, code=Ordinary}
+uses	109	{name="console", index=383, line=15, column=1, role=Read, code=Ordinary}
+uses	110	{name="log", index=385, line=15, column=9, role=Field, code=Ordinary}
+uses	111	{name="t", index=387, line=15, column=13, role=Read, code=Ordinary}
+uses	112	{name="slice", index=389, line=15, column=15, role=Field, code=Ordinary}
+uses	113	{name="t", index=396, line=15, column=28, role=Read, code=Ordinary}
+uses	114	{name="slice", index=398, line=15, column=30, role=Field, code=Ordinary}
+uses	115	{name="t", index=403, line=15, column=40, role=Read, code=Ordinary}
+uses	116	{name="length", index=405, line=15, column=42, role=Field, code=Ordinary}
+uses	117	{name="t", index=408, line=15, column=51, role=Read, code=Ordinary}
+uses	118	{name="slice", index=410, line=15, column=53, role=Field, code=Ordinary}
+uses	119	{name="t", index=415, line=15, column=63, role=Read, code=Ordinary}
+uses	120	{name="length", index=417, line=15, column=65, role=Field, code=Ordinary}
+uses	121	{name="t", index=420, line=15, column=74, role=Read, code=Ordinary}
+uses	122	{name="slice", index=422, line=15, column=76, role=Field, code=Ordinary}
+uses	123	{name="t", index=427, line=15, column=86, role=Read, code=Ordinary}
+uses	124	{name="length", index=429, line=15, column=88, role=Field, code=Ordinary}
+uses	125	{name="length", index=432, line=15, column=96, role=Field, code=Ordinary}
+uses	126	{name="t", index=434, line=15, column=104, role=Read, code=Ordinary}
+uses	127	{name="slice", index=436, line=15, column=106, role=Field, code=Ordinary}
+uses	128	{name="t", index=444, line=15, column=120, role=Read, code=Ordinary}
+uses	129	{name="slice", index=446, line=15, column=122, role=Field, code=Ordinary}
+uses	130	{name="t", index=450, line=15, column=131, role=Read, code=Ordinary}
+uses	131	{name="length", index=452, line=15, column=133, role=Field, code=Ordinary}
+uses	132	{name="length", index=455, line=15, column=141, role=Field, code=Ordinary}
+uses	133	{name="console", index=458, line=16, column=1, role=Read, code=Ordinary}
+uses	134	{name="log", index=460, line=16, column=9, role=Field, code=Ordinary}
+uses	135	{name="t", index=462, line=16, column=13, role=Read, code=Ordinary}
+uses	136	{name="slice", index=464, line=16, column=15, role=Field, code=Ordinary}
+uses	137	{name="t", index=468, line=16, column=24, role=Read, code=Ordinary}
+uses	138	{name="length", index=470, line=16, column=26, role=Field, code=Ordinary}
+uses	139	{name="t", index=473, line=16, column=35, role=Read, code=Ordinary}
+uses	140	{name="slice", index=475, line=16, column=37, role=Field, code=Ordinary}
+uses	141	{name="t", index=479, line=16, column=46, role=Read, code=Ordinary}
+uses	142	{name="length", index=481, line=16, column=48, role=Field, code=Ordinary}
+uses	143	{name="t", index=484, line=16, column=57, role=Read, code=Ordinary}
+uses	144	{name="slice", index=486, line=16, column=59, role=Field, code=Ordinary}
+uses	145	{name="t", index=490, line=16, column=68, role=Read, code=Ordinary}
+uses	146	{name="length", index=492, line=16, column=70, role=Field, code=Ordinary}
+uses	147	{name="length", index=495, line=16, column=78, role=Field, code=Ordinary}
+uses	148	{name="t", index=497, line=16, column=86, role=Read, code=Ordinary}
+uses	149	{name="slice", index=499, line=16, column=88, role=Field, code=Ordinary}
+uses	150	{name="t", index=504, line=16, column=98, role=Read, code=Ordinary}
+uses	151	{name="length", index=506, line=16, column=100, role=Field, code=Ordinary}
+uses	152	{name="t", index=509, line=16, column=109, role=Read, code=Ordinary}
+uses	153	{name="slice", index=511, line=16, column=111, role=Field, code=Ordinary}
+uses	154	{name="console", index=519, line=17, column=1, role=Read, code=Ordinary}
+uses	155	{name="log", index=521, line=17, column=9, role=Field, code=Ordinary}
+uses	156	{name="slice", index=525, line=17, column=16, role=Field, code=Ordinary}
+uses	157	{name="length", index=531, line=17, column=28, role=Field, code=Ordinary}
+uses	158	{name="slice", index=536, line=17, column=40, role=Field, code=Ordinary}
+uses	159	{name="length", index=544, line=17, column=53, role=Field, code=Ordinary}
+uses	160	{name="s", index=546, line=17, column=61, role=Read, code=Ordinary}
+uses	161	{name="slice", index=548, line=17, column=63, role=Field, code=Ordinary}
+uses	162	{name="slice", index=555, line=17, column=75, role=Field, code=Ordinary}
+uses	163	{name="s", index=563, line=17, column=89, role=Read, code=Ordinary}
+uses	164	{name="slice", index=565, line=17, column=91, role=Field, code=Ordinary}
+uses	165	{name="s", index=569, line=17, column=100, role=Read, code=Ordinary}
+uses	166	{name="length", index=571, line=17, column=102, role=Field, code=Ordinary}
+constants	2
+constants	0	1
+constants	1	6
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=256, past=313}
+bodies	0
+loop_bodies	1
+loop_bodies	0	{line=12, first=271, past=313}
+sites	56
+sites	0	{index=12, kind=Called("log")}
+sites	1	{index=16, kind=Called("slice")}
+sites	2	{index=27, kind=Called("slice")}
+sites	3	{index=38, kind=Called("slice")}
+sites	4	{index=49, kind=Called("slice")}
+sites	5	{index=60, kind=Called("slice")}
+sites	6	{index=74, kind=Called("log")}
+sites	7	{index=78, kind=Called("slice")}
+sites	8	{index=90, kind=Called("slice")}
+sites	9	{index=102, kind=Called("slice")}
+sites	10	{index=114, kind=Called("slice")}
+sites	11	{index=127, kind=Called("log")}
+sites	12	{index=131, kind=Called("slice")}
+sites	13	{index=140, kind=Called("slice")}
+sites	14	{index=149, kind=Called("slice")}
+sites	15	{index=158, kind=Called("slice")}
+sites	16	{index=167, kind=Called("slice")}
+sites	17	{index=176, kind=Called("slice")}
+sites	18	{index=186, kind=Called("log")}
+sites	19	{index=190, kind=Called("slice")}
+sites	20	{index=201, kind=Called("slice")}
+sites	21	{index=212, kind=Called("slice")}
+sites	22	{index=222, kind=Called("slice")}
+sites	23	{index=232, kind=Called("slice")}
+sites	24	{index=242, kind=Called("slice")}
+sites	25	{index=273, kind=GrownBy("line")}
+sites	26	{index=279, kind=Called("slice")}
+sites	27	{index=292, kind=Called("slice")}
+sites	28	{index=304, kind=Called("slice")}
+sites	29	{index=315, kind=Called("log")}
+sites	30	{index=322, kind=Called("log")}
+sites	31	{index=326, kind=Called("slice")}
+sites	32	{index=335, kind=Called("slice")}
+sites	33	{index=344, kind=Called("slice")}
+sites	34	{index=353, kind=Called("slice")}
+sites	35	{index=362, kind=Called("slice")}
+sites	36	{index=373, kind=Called("slice")}
+sites	37	{index=385, kind=Called("log")}
+sites	38	{index=389, kind=Called("slice")}
+sites	39	{index=398, kind=Called("slice")}
+sites	40	{index=410, kind=Called("slice")}
+sites	41	{index=422, kind=Called("slice")}
+sites	42	{index=436, kind=Called("slice")}
+sites	43	{index=446, kind=Called("slice")}
+sites	44	{index=460, kind=Called("log")}
+sites	45	{index=464, kind=Called("slice")}
+sites	46	{index=475, kind=Called("slice")}
+sites	47	{index=486, kind=Called("slice")}
+sites	48	{index=499, kind=Called("slice")}
+sites	49	{index=511, kind=Called("slice")}
+sites	50	{index=521, kind=Called("log")}
+sites	51	{index=525, kind=Called("slice")}
+sites	52	{index=536, kind=Called("slice")}
+sites	53	{index=548, kind=Called("slice")}
+sites	54	{index=555, kind=Called("slice")}
+sites	55	{index=565, kind=Called("slice")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	0
+bodies_typed	0
+edge_guards	0
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	0
+signatures	0
+typed_parameters	0
+typed_fields	0
+tree_cuts	0
+expects	0

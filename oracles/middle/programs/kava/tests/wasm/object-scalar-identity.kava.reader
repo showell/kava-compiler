@@ -1,0 +1,110 @@
+kava-reader 1
+file	"object-scalar-identity.kava"
+strip_edits	8
+strip_edits	0	{start=231, end=236, text=""}
+strip_edits	1	{start=237, end=242, text=""}
+strip_edits	2	{start=254, end=266, text=""}
+strip_edits	3	{start=288, end=300, text=""}
+strip_edits	4	{start=315, end=327, text=""}
+strip_edits	5	{start=351, end=356, text=""}
+strip_edits	6	{start=473, end=478, text=""}
+strip_edits	7	{start=494, end=499, text=""}
+checked_edits	15
+checked_edits	0	{start=231, end=236, text=""}
+checked_edits	1	{start=237, end=242, text=""}
+checked_edits	2	{start=254, end=266, text=""}
+checked_edits	3	{start=278, end=278, text=" if (!(($kava_is_record(a, [\"v\"]) && $kava_is_i32(a.v)))) $kava_fail(\"kava: type a: { v: i32 } failed (object-scalar-identity.kava, line 5)\");"}
+checked_edits	4	{start=288, end=300, text=""}
+checked_edits	5	{start=305, end=305, text=" if (!(($kava_is_record(b, [\"v\"]) && $kava_is_i32(b.v)))) $kava_fail(\"kava: type b: { v: i32 } failed (object-scalar-identity.kava, line 6)\");"}
+checked_edits	6	{start=315, end=327, text=""}
+checked_edits	7	{start=339, end=339, text=" if (!(($kava_is_record(c, [\"v\"]) && $kava_is_i32(c.v)))) $kava_fail(\"kava: type c: { v: i32 } failed (object-scalar-identity.kava, line 7)\");"}
+checked_edits	8	{start=351, end=356, text=""}
+checked_edits	9	{start=361, end=361, text=" if (!($kava_is_i32(found))) $kava_fail(\"kava: type found: i32 failed (object-scalar-identity.kava, line 8)\");"}
+checked_edits	10	{start=433, end=439, text="{ const result ="}
+checked_edits	11	{start=464, end=464, text=" if (!($kava_is_i32(result))) $kava_fail(\"kava: type result: i32 failed (object-scalar-identity.kava, line 4)\"); return result; }"}
+checked_edits	12	{start=473, end=478, text=""}
+checked_edits	13	{start=483, end=483, text=" if (!($kava_is_i32(t))) $kava_fail(\"kava: type t: i32 failed (object-scalar-identity.kava, line 14)\");"}
+checked_edits	14	{start=494, end=499, text=""}
+body_wraps	0
+uses	35
+uses	0	{name="same", index=1, line=4, column=10, role=Bound, code=Ordinary}
+uses	1	{name="n", index=3, line=4, column=15, role=Bound, code=Ordinary}
+uses	2	{name="a", index=11, line=5, column=9, role=Bound, code=Ordinary}
+uses	3	{name="n", index=22, line=5, column=30, role=Read, code=Ordinary}
+uses	4	{name="b", index=26, line=6, column=9, role=Bound, code=Ordinary}
+uses	5	{name="a", index=34, line=6, column=25, role=Read, code=Ordinary}
+uses	6	{name="c", index=37, line=7, column=9, role=Bound, code=Ordinary}
+uses	7	{name="n", index=48, line=7, column=30, role=Read, code=Ordinary}
+uses	8	{name="found", index=52, line=8, column=7, role=Bound, code=Ordinary}
+uses	9	{name="a", index=60, line=9, column=7, role=Read, code=Ordinary}
+uses	10	{name="b", index=62, line=9, column=13, role=Read, code=Ordinary}
+uses	11	{name="found", index=64, line=9, column=16, role=Assigned, code=Ordinary}
+uses	12	{name="found", index=66, line=9, column=24, role=Read, code=Ordinary}
+uses	13	{name="a", index=72, line=10, column=7, role=Read, code=Ordinary}
+uses	14	{name="c", index=74, line=10, column=13, role=Read, code=Ordinary}
+uses	15	{name="found", index=76, line=10, column=16, role=Assigned, code=Ordinary}
+uses	16	{name="found", index=78, line=10, column=24, role=Read, code=Ordinary}
+uses	17	{name="a", index=83, line=11, column=10, role=Read, code=Ordinary}
+uses	18	{name="v", index=85, line=11, column=12, role=Field, code=Ordinary}
+uses	19	{name="b", index=87, line=11, column=16, role=Read, code=Ordinary}
+uses	20	{name="v", index=89, line=11, column=18, role=Field, code=Ordinary}
+uses	21	{name="c", index=91, line=11, column=22, role=Read, code=Ordinary}
+uses	22	{name="v", index=93, line=11, column=24, role=Field, code=Ordinary}
+uses	23	{name="found", index=95, line=11, column=28, role=Read, code=Ordinary}
+uses	24	{name="t", index=99, line=14, column=5, role=Bound, code=Ordinary}
+uses	25	{name="i", index=108, line=15, column=10, role=Bound, code=Ordinary}
+uses	26	{name="i", index=114, line=15, column=22, role=Read, code=Ordinary}
+uses	27	{name="i", index=118, line=15, column=29, role=Updated, code=Ordinary}
+uses	28	{name="t", index=121, line=15, column=34, role=Assigned, code=Ordinary}
+uses	29	{name="t", index=123, line=15, column=38, role=Read, code=Ordinary}
+uses	30	{name="same", index=125, line=15, column=42, role=Read, code=Ordinary}
+uses	31	{name="i", index=127, line=15, column=47, role=Read, code=Ordinary}
+uses	32	{name="console", index=130, line=16, column=1, role=Read, code=Ordinary}
+uses	33	{name="log", index=132, line=16, column=9, role=Field, code=Ordinary}
+uses	34	{name="t", index=134, line=16, column=13, role=Read, code=Ordinary}
+constants	3
+constants	0	11
+constants	1	26
+constants	2	37
+ghost_names	0
+ghost_fields	0
+loops	1
+loops	0	{first=105, past=130}
+bodies	1
+bodies	0	{first=10, past=97}
+loop_bodies	1
+loop_bodies	0	{line=15, first=121, past=130}
+sites	4
+sites	0	{index=66, kind=GrownBy("found")}
+sites	1	{index=78, kind=GrownBy("found")}
+sites	2	{index=123, kind=GrownBy("t")}
+sites	3	{index=132, kind=Called("log")}
+cost_claims	0
+loop_claims	0
+sizes	0
+functions	1
+functions	0	{name="same", first=10, past=97}
+bodies_typed	1
+bodies_typed	0	{first=10, past=97, typed=true}
+edge_guards	1
+edge_guards	0	{name="same", guards=[{position=0, test="$kava_is_i32($kava_a[0])", what="type n: i32", line=4}]}
+owned_declared	0
+parameter_holds	0
+argument_holds	0
+drafted	0
+contracts	Proved
+contracted_functions	0
+typed_names	6
+typed_names	0	{index=11, shape=Record([("v", i32)]), text="{ v: i32 }"}
+typed_names	1	{index=26, shape=Record([("v", i32)]), text="{ v: i32 }"}
+typed_names	2	{index=37, shape=Record([("v", i32)]), text="{ v: i32 }"}
+typed_names	3	{index=52, shape=i32, text="i32"}
+typed_names	4	{index=99, shape=i32, text="i32"}
+typed_names	5	{index=108, shape=i32, text="i32"}
+signatures	1
+signatures	0	{site=0, parameters=[{name="n", shape=Typed(i32, "i32"), rest=false}], result=Typed(i32, "i32")}
+typed_parameters	1
+typed_parameters	0	{index=3, shape=i32}
+typed_fields	0
+tree_cuts	0
+expects	0
