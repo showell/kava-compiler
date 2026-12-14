@@ -139,6 +139,9 @@ Roc-shaped converter drops F1, F2, F3 and F6's fields.
 - **F1:** the token at each Written parameter position is that name, and
   every position the desugaring builds is Desugared; and no Desugared
   position sits at the offset of a Written token's position in the tree.
+- **C1:** no two Written nodes of one operation kind share an offset,
+  each at its own position as C1 places it (gate 3's tree invariants,
+  check_operation_keys in checks/check_tree_invariants.ml).
 - **F2:** on the uncut parse, the numbers are distinct and run 0 to n-1,
   and every function inside another has a lower number (gate 3's tree
   invariants, checks/check_tree_invariants.ml).

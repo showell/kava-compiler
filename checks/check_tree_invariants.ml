@@ -14,12 +14,13 @@
      operator position is its operator, spelled as this check's own table
      spells it (`+=` for Combine Add, `++` for Increment, ...).
    - F1, origins: as check_origins below says.
+   - C1, operation keys: as check_operation_keys below says.
    - F6, node spans: as check_spans below says.
    - F7, binding ids: as check_bindings below says.
 
    It prints one line, `tree invariants: <inputs> inputs (<faults> parse
    faults), <functions> functions, <operators> operators, <positions>
-   positions, <spans> spans, <bindings> bindings hold`, or the first input that breaks a
+   positions, <keys> operation keys, <spans> spans, <bindings> bindings hold`, or the first input that breaks a
    rule, with the rule, and exits 1. *)
 
 let read path = In_channel.with_open_bin path In_channel.input_all
@@ -41,6 +42,8 @@ type visitor = {
   on_position : string option -> Lexer.source_position -> unit;
   (* Every parameter name, beside its position given to [on_position]. *)
   on_parameter : Ast.parameter_name -> unit;
+  (* Every pattern, before its parts. *)
+  on_pattern : Ast.pattern -> unit;
 }
 
 let rec expression (v : visitor) (e : Ast.expression) =
@@ -79,6 +82,7 @@ and target v (t : Ast.target) =
   | To_index (receiver, key) -> expression v receiver; expression v key
 
 and pattern v (p : Ast.pattern) =
+  v.on_pattern p;
   match p with
   | Leaf t -> target v t
   | Array_pattern (items, rest) ->
@@ -156,8 +160,54 @@ let check_operator_positions (tokens : Lexer.token list) (tree : Ast.program) =
     | Update { step; operator_position; _ } -> expect "an Update" operator_position (match step with Increment -> "++" | Decrement -> "--")
     | _ -> ()
   in
-  block { on_expression; on_function_start = (fun () -> ()); on_function = (fun _ -> ()); on_position = (fun _ _ -> ()); on_parameter = ignore } tree;
+  block { on_expression; on_function_start = (fun () -> ()); on_function = (fun _ -> ()); on_position = (fun _ _ -> ()); on_parameter = ignore; on_pattern = ignore } tree;
   !checked
+
+(* C1's operation kinds (docs/MIDDLE_TYPES.md, "The keys"), this check's own. *)
+type operation = Binary_operation | Unary_operation | Step | Call | Member_read | Index_read | Array_literal | Rest_copy
+
+let operation_name operation =
+  match operation with
+  | Binary_operation -> "a binary operation" | Unary_operation -> "a unary operation" | Step -> "a step" | Call -> "a call"
+  | Member_read -> "a member read" | Index_read -> "an index read" | Array_literal -> "an array literal" | Rest_copy -> "a rest copy"
+
+(* C1: an operation's fact is keyed by (operation, offset), so no two
+   Written nodes of one operation kind share an offset. Each node's key is
+   its own position, as C1 places it: a compound assignment's or a step's
+   read of a member or an index target at that Assign's or Update's
+   position, besides its own operation. Gives how many keys were held. *)
+let check_operation_keys (tree : Ast.program) =
+  let keys = Hashtbl.create 1024 in
+  let key operation (position : Lexer.source_position) =
+    if position.origin = Written then
+      if Hashtbl.mem keys (operation, position.offset) then
+        broken "C1: two Written nodes are %s at %d:%d (byte %d)" (operation_name operation) position.line position.column position.offset
+      else Hashtbl.replace keys (operation, position.offset) ()
+  in
+  let target_read (aimed : Ast.target) position =
+    match aimed with To_member _ -> key Member_read position | To_index _ -> key Index_read position | To_name _ -> ()
+  in
+  let on_expression (e : Ast.expression) =
+    match e with
+    | Binary { position; _ } -> key Binary_operation position
+    | Unary { position; _ } -> key Unary_operation position
+    | Assign { operator = Combine _; target = aimed; position; _ } -> key Binary_operation position; target_read aimed position
+    | Assign { operator = Logically _; target = aimed; position; _ } -> target_read aimed position
+    | Assign { operator = Set; _ } -> ()
+    | Update { target = aimed; position; _ } -> key Step position; target_read aimed position
+    | Call { position; _ } | Optional_call { position; _ } | New (_, _, position) -> key Call position
+    | Member { position; _ } | Optional_member { position; _ } -> key Member_read position
+    | Index { position; _ } | Optional_index { position; _ } -> key Index_read position
+    | Array_lit (_, position) -> key Array_literal position
+    | _ -> ()
+  in
+  let on_pattern (p : Ast.pattern) =
+    match p with
+    | Array_pattern (_, Some (Leaf (To_name (_, _, position)))) | Object_pattern (_, Some (Leaf (To_name (_, _, position)))) -> key Rest_copy position
+    | _ -> ()
+  in
+  block { on_expression; on_function_start = (fun () -> ()); on_function = (fun _ -> ()); on_position = (fun _ _ -> ()); on_parameter = ignore; on_pattern } tree;
+  Hashtbl.length keys
 
 (* F2: the numbers of [tree]'s functions are distinct and run 0 to n-1.
    Gives n. *)
@@ -175,7 +225,7 @@ let check_function_numbers (tree : Ast.program) =
       open_functions := (match outer with enclosing :: rest -> (Long_lists.append (n :: inner) enclosing) :: rest | [] -> [])
     | [] -> broken "F2: a function ended that never began"
   in
-  block { on_expression = (fun _ -> ()); on_function_start; on_function; on_position = (fun _ _ -> ()); on_parameter = ignore } tree;
+  block { on_expression = (fun _ -> ()); on_function_start; on_function; on_position = (fun _ _ -> ()); on_parameter = ignore; on_pattern = ignore } tree;
   let sorted = List.sort compare !numbers in
   List.iteri (fun expected n -> if n <> expected then broken "F2: the function numbers, sorted, hold %d where %d belongs (%d functions)" n expected (List.length sorted)) sorted;
   List.length sorted
@@ -217,7 +267,7 @@ let check_origins (tokens : Lexer.token list) (tree : Ast.program) =
       | Some (Lexer.Name found) when found = parameter.name -> ()
       | _ -> broken "F1: parameter %S's position %d:%d holds no `%s` token" parameter.name parameter.position.line parameter.position.column parameter.name
   in
-  block { on_expression = (fun _ -> ()); on_function_start = (fun () -> ()); on_function = (fun _ -> ()); on_position; on_parameter } tree;
+  block { on_expression = (fun _ -> ()); on_function_start = (fun () -> ()); on_function = (fun _ -> ()); on_position; on_parameter; on_pattern = ignore } tree;
   Hashtbl.iter
     (fun offset (line, column) -> if Hashtbl.mem written offset then broken "F1: a Desugared position at %d:%d shares byte %d with a Written one" line column offset)
     desugared;
@@ -325,7 +375,7 @@ let check_spans (tokens : Lexer.token list) (tree : Ast.program) =
     | Member { key; position; span; _ } | Optional_member { key; position; span; _ } -> check "a Member" position span (named key)
     | _ -> ()
   in
-  block { on_expression; on_function_start = (fun () -> ()); on_function = (fun _ -> ()); on_position = (fun _ _ -> ()); on_parameter = ignore } tree;
+  block { on_expression; on_function_start = (fun () -> ()); on_function = (fun _ -> ()); on_position = (fun _ _ -> ()); on_parameter = ignore; on_pattern = ignore } tree;
   (* No two cross: by start, the longer first, each must lie inside every
      span still open at its start. *)
   let sorted = List.sort (fun (s1, e1, _) (s2, e2, _) -> if s1 <> s2 then compare s1 s2 else compare e2 e1) !spans in
@@ -493,7 +543,7 @@ let () =
   match Array.to_list Sys.argv with
   | _ :: (_ :: _ as folders) ->
     let all = List.concat_map Oracle_compare.inputs folders in
-    let positions = ref 0 and spans = ref 0 and bindings = ref 0 in
+    let positions = ref 0 and keys = ref 0 and spans = ref 0 and bindings = ref 0 in
     let inputs, faults, functions, operators =
       List.fold_left
         (fun (inputs, faults, functions, operators) path ->
@@ -502,9 +552,10 @@ let () =
           | Error _, _ -> (inputs + 1, faults + 1, functions, operators)
           | Ok _, Error _ -> (Printf.printf "tree invariants: %s parses, but its tokens fault\n" path; exit 1)
           | Ok tree, Ok tokens -> (
-            match (check_function_numbers tree, check_operator_positions tokens tree, check_origins tokens tree, check_spans tokens tree, check_bindings (Resolve.program tree Ast.Core)) with
-            | held, operators_held, positions_held, spans_held, bindings_held ->
+            match (check_function_numbers tree, check_operator_positions tokens tree, check_origins tokens tree, check_operation_keys tree, check_spans tokens tree, check_bindings (Resolve.program tree Ast.Core)) with
+            | held, operators_held, positions_held, keys_held, spans_held, bindings_held ->
               positions := !positions + positions_held;
+              keys := !keys + keys_held;
               spans := !spans + spans_held;
               bindings := !bindings + bindings_held;
               (inputs + 1, faults, functions + held, operators + operators_held)
@@ -514,9 +565,9 @@ let () =
         (0, 0, 0, 0) all
     in
     if inputs = 0 then (print_endline "tree invariants: no inputs"; exit 1);
-    if functions = 0 || operators = 0 || !positions = 0 || !spans = 0 || !bindings = 0 then
-      (Printf.printf "tree invariants: %d inputs, %d functions, %d operators, %d positions, %d spans, %d bindings: a rule checked nothing\n" inputs functions operators !positions !spans !bindings; exit 1);
-    Printf.printf "tree invariants: %d inputs (%d parse faults), %d functions, %d operators, %d positions, %d spans, %d bindings hold\n" inputs faults functions operators !positions !spans !bindings
+    if functions = 0 || operators = 0 || !positions = 0 || !keys = 0 || !spans = 0 || !bindings = 0 then
+      (Printf.printf "tree invariants: %d inputs, %d functions, %d operators, %d positions, %d operation keys, %d spans, %d bindings: a rule checked nothing\n" inputs functions operators !positions !keys !spans !bindings; exit 1);
+    Printf.printf "tree invariants: %d inputs (%d parse faults), %d functions, %d operators, %d positions, %d operation keys, %d spans, %d bindings hold\n" inputs faults functions operators !positions !keys !spans !bindings
   | _ ->
     prerr_endline "usage: check_tree_invariants.exe <folder>...";
     exit 2
