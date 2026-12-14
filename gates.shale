@@ -53,8 +53,8 @@ const COVERAGE = arg("coverage", false)
 -- READER and READER_STRIPS moved with the middle oracles' refresh at
 -- roc-js-interpreter b7b17a31: 20 programs added, one taken away
 -- (1579 to 1598), every one compared and 0 differ.
-const READER = "reader: 1598 of 1598 match (1541 read, 57 refused); 0 differ"
-const READER_STRIPS = "reader strips: 759 of 1598 match (702 strip texts, 57 refusals); 37 match once the conversions the type rules prove are erased; 725 refused by a later layer, not compared; 77 differ only on lines calling another later layer's strip edits; 0 differ"
+const READER = "reader: 1603 of 1603 match (1546 read, 57 refused); 0 differ"
+const READER_STRIPS = "reader strips: 759 of 1603 match (702 strip texts, 57 refusals); 37 match once the conversions the type rules prove are erased; 725 refused by a later layer, not compared; 82 differ only on lines calling another later layer's strip edits; 0 differ"
 -- Gate 3's compare of the middle's unit U3, the ownership rules
 -- (checks/compare_found.ml): its summary line against the `kava-found 1`
 -- oracles, held exactly, as READER_STRIPS is: a program moving between
@@ -64,7 +64,7 @@ const READER_STRIPS = "reader strips: 759 of 1598 match (702 strip texts, 57 ref
 -- builtins): their 53 refusals (39, 9, 2, 3) moved from later layer to match,
 -- so every step is the port's and none is a later layer's.
 -- FOUND moved with the same refresh (b7b17a31): 1598 of 1598, 0 differ.
-const FOUND = "found: 1598 of 1598 match (1392 Founds, 206 refusals); 0 refused by a later layer; 0 differ"
+const FOUND = "found: 1603 of 1603 match (1397 Founds, 206 refusals); 0 refused by a later layer; 0 differ"
 -- Gate 3's cut fuzz cuts each input at every CUT_EVERY-th token, or at its
 -- middle token when it has fewer: about 2 s (1974 cuts). Every token
 -- (154,201 cuts), the sweep run once when the fuzz was written, took 183 s,

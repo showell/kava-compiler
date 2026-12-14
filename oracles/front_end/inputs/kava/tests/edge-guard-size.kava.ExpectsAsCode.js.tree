@@ -1,0 +1,140 @@
+kava-tree 1
+n	0	program	Block
+n	1	statements	FunctionDeclaration
+n	2	1	FunctionDefinition
+a	3	name	half
+a	3	parameters	n
+n	3	binding	Plain
+a	3	names	n
+n	3	statements	Return
+n	5	1	Call
+n	6	1	Name
+a	7	1	divTrunc
+a	7	2	Undeclared
+a	7	3	7	37
+n	6	2	Single
+n	8	1	Name
+a	9	1	n
+a	9	2	Local	0	0
+a	9	3	7	46
+n	6	2	Single
+n	10	1	Number
+a	11	1	4000000000000000
+a	11	2	Integer
+a	6	3	7	45
+a	3	capture	CapturesNothing
+a	3	form	Ordinary
+a	3	at	7	1
+a	2	2	Local	0	0
+n	1	statements	FunctionDeclaration
+n	12	1	FunctionDefinition
+a	13	name	scan
+a	13	parameters	k
+n	13	binding	Plain
+a	13	names	k
+a	13	names	count
+n	13	statements	Declare
+a	15	1	Let
+n	15	2	Declarator
+n	16	pattern	Leaf
+n	17	1	ToName
+a	18	1	count
+a	18	2	Local	0	1
+a	18	3	9	7
+n	16	init	Initialized
+n	19	1	Number
+a	20	1	0000000000000000
+a	20	2	Integer
+a	16	at	9	7
+n	13	statements	For
+n	21	1	ForLoop
+a	22	names	j
+n	22	init	Declare
+a	23	1	Let
+n	23	2	Declarator
+n	24	pattern	Leaf
+n	25	1	ToName
+a	26	1	j
+a	26	2	Local	0	0
+a	26	3	10	12
+n	24	init	Initialized
+n	27	1	Number
+a	28	1	0000000000000000
+a	28	2	Integer
+a	24	at	10	12
+n	22	test	Tested
+n	29	1	Binary
+a	30	1	Less
+n	30	2	Name
+a	31	1	j
+a	31	2	Local	0	0
+a	31	3	10	24
+n	30	3	Name
+a	32	1	k
+a	32	2	Local	1	0
+a	32	3	10	28
+a	30	4	10	26
+n	22	update	Updated
+n	33	1	Update
+n	34	1	ToName
+a	35	1	j
+a	35	2	Local	0	0
+a	35	3	10	31
+a	34	2	Increment
+a	34	3	Postfix
+a	34	4	10	31
+n	22	body	Expression
+n	36	1	Update
+n	37	1	ToName
+a	38	1	count
+a	38	2	Local	1	1
+a	38	3	10	36
+a	37	2	Increment
+a	37	3	Postfix
+a	37	4	10	36
+a	22	capture	CapturesNothing
+n	13	statements	Return
+n	39	1	Name
+a	40	1	count
+a	40	2	Local	0	1
+a	40	3	11	10
+a	13	capture	CapturesNothing
+a	13	form	Ordinary
+a	13	at	8	1
+a	12	2	Local	0	1
+n	1	statements	Expression
+n	41	1	Call
+n	42	1	Member
+n	43	1	Name
+a	44	1	console
+a	44	2	Global	0
+a	44	3	16	1
+a	43	2	log
+a	43	3	16	8
+n	42	2	Single
+n	45	1	Call
+n	46	1	Name
+a	47	1	half
+a	47	2	Local	0	0
+a	47	3	16	13
+n	46	2	Single
+n	48	1	Number
+a	49	1	4020000000000000
+a	49	2	Integer
+a	46	3	16	17
+n	42	2	Single
+n	50	1	Call
+n	51	1	Name
+a	52	1	scan
+a	52	2	Local	0	1
+a	52	3	16	22
+n	51	2	Single
+n	53	1	Number
+a	54	1	4008000000000000
+a	54	2	Integer
+a	51	3	16	26
+a	42	3	16	12
+n	1	scoping	Scoped
+a	55	1	half
+a	55	1	scan
+a	1	capture	Captures

@@ -1,0 +1,16 @@
+// An untyped call of the typed `half` in a `size` generator, a body a
+// checked build keeps as the function `$kava_size_scan`, stays guarded.
+// kava once bound the names on a tree with every generator blanked out, as
+// strip mode deletes it, so the call had no binding and lost its guard
+// (kava/lib/raster.kava's `span_fill`). The near miss:
+// edge-guard-size-shadow.kava.
+function half(n) { return Math.trunc((n) / ( 2)); }
+function scan(k) {
+  let count = 0;
+  for (let j = 0; j < k; j++) count++;
+  return count;
+}
+
+
+
+console.log(half(8), scan(3));

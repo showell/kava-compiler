@@ -1,19 +1,19 @@
 kava-middle-oracles 1
-commit	b7b17a314cf8e21f215e7d33129f548c9e3a7b80
+commit	cbaa3958ee84d5c3a68af38a6c4abc6156afe291
 branch	master
-kava	04c71f02dce5f4a2
-found-lines	c6a6b8e407a5af38
-reader-lines	dc522b1b13eea9f1
+kava	0a68d8e64cb962cb
+found-lines	24d8ccc45bd23f03
+reader-lines	e7be512a2b2837f5
 printer	oracles/roc/FoundLines.roc	03c9dc85519081d85365df6aaa09a254065ade2f
 printer	oracles/roc/ReaderLines.roc	b892f0c7935de9a559d99c50fb4053b31877f993
-programs	1598
-files	7990
-digest	a1a4a863a529d25c736d64955dfedb21
-strip-js	816
+programs	1603
+files	8015
+digest	191e2d2d19ce094e0b56536afd8c36a7
+strip-js	821
 strip-refusal	782
-checked-js	816
+checked-js	821
 checked-refusal	782
-found-found	1392
+found-found	1397
 found-refused	tokens	3
 found-refused	reader	54
 found-refused	claims	18
@@ -25,7 +25,7 @@ found-refused	math	9
 found-refused	searches	2
 found-refused	builtins	3
 found-refused	found	45
-reader-read	1541
+reader-read	1546
 reader-refused	tokens	3
 reader-refused	reader	54
 watched	kava/roc
