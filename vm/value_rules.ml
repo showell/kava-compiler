@@ -95,8 +95,16 @@ let conversion_unsupported (key : Rstr.t) : Rstr.t =
 
 let primitive_unsupported : Rstr.t = (Rstr.concat ("unsupported: an object whose `toString` and `valueOf` give no primitive,") (" where node throws \"TypeError: Cannot convert object to primitive value\""))
 
+(* The deepest an array nests inside arrays that text_of turns into text:
+   one past it is refused, not recursed into. *)
+let text_nesting_limit : int = 1000
+
+(* The arrays text_of_seen is inside of, outermost to innermost: their ids,
+   for a cycle check in O(1), and how many there are. *)
+type arrays_open = { ids : (int, unit) Hashtbl.t; mutable depth : int }
+
 (* port-suspect 4 long-function: 49 lines (Roc line 259) *)
-let rec text_of_seen (store : Heap_store.t) (subject : Heap.value) (seen : int Rlist.t) : Rstr.t =
+let rec text_of_seen (store : Heap_store.t) (subject : Heap.value) (seen : arrays_open) : Rstr.t =
 (match subject with
 | Heap.Number (number) -> ((Number_text.number_text (number)))
 | Heap.Text (text) -> ((Text_value.to_string (text)))
@@ -110,24 +118,29 @@ end)))
 | Heap.Undefined -> ("undefined")
 | Heap.Reference (id) -> ((match (Heap_store.cell (store) (id)) with
 | Heap.Array (items) -> (begin
-(if (Rlist.contains ~eq:U64.is_eq (seen) (id)) then (begin
+(if (Hashtbl.mem seen.ids id) then (begin
 (raise (Run_status.Refused (Run_status.Unsupported ("unsupported: turning a circular array into text"))))
 end)
+else if seen.depth >= text_nesting_limit then (begin
+(raise (Run_status.Refused (Run_status.Unsupported ("unsupported: turning an array nested deeper than " ^ string_of_int text_nesting_limit ^ " levels into text"))))
+end)
 else (begin
+Hashtbl.add seen.ids id ();
+seen.depth <- seen.depth + 1;
 let parts = ref (Rlist.empty) in
 Rlist.iter (items) (fun item ->
 begin
 let part = (match item with
 | Heap.Null -> ("")
 | Heap.Undefined -> ("")
-| _ -> ((text_of_seen (store) (item) (
-(* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 281) *)
-(Rlist.append (seen) (id)))))) in
+| _ -> ((text_of_seen (store) (item) (seen)))) in
 parts := 
 (* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 283) *)
 (Rlist.append (!parts) (part));
 ()
 end);
+Hashtbl.remove seen.ids id;
+seen.depth <- seen.depth - 1;
 (Rstr.join_with (!parts) (","))
 end))
 end)
@@ -149,7 +162,7 @@ end)
 | _ -> ((raise (Run_status.Refused (Run_status.Unsupported ("unsupported: turning a function or a builtin object into text"))))))))
 
 let text_of (store : Heap_store.t) (subject : Heap.value) : (Rstr.t, Run_status.refusal) result =
-(match ((text_of_seen (store) (subject) (Rlist.empty))) with value -> Ok value | exception Run_status.Refused error -> Error error)
+(match ((text_of_seen (store) (subject) ({ ids = Hashtbl.create 8; depth = 0 }))) with value -> Ok value | exception Run_status.Refused error -> Error error)
 
 let uncaught_ending (store : Heap_store.t) (value : Heap.value) (site : Lexer.source_position) : uncaught_ending_result =
 begin

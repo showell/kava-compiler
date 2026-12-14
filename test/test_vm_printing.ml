@@ -18,7 +18,30 @@ let check what program expected =
     Printf.printf "FAIL %s: exit %d, printed %S, wanted %S\n" what code out expected
   end
 
+let contains text piece =
+  let n = String.length piece in
+  let rec from i = i + n <= String.length text && (String.sub text i n = piece || from (i + 1)) in
+  from 0
+
+let check_refused what program refusal =
+  let code, out = printed program in
+  if code <> 0 && contains out refusal then incr passed
+  else begin
+    incr failures;
+    Printf.printf "FAIL %s: exit %d, printed %S, wanted a refusal holding %S\n" what code out refusal
+  end
+
+(* An array nested [depth] deep, each a one-item array holding the last,
+   turned into text. *)
+let nested_array_text depth = Printf.sprintf {|let a = [1]; for (let i = 1; i < %d; i++) { a = [a]; } console.log("" + a);|} depth
+
 let () =
+  (* Turning an array into text refuses one nested past 1000; the near miss,
+     1000 deep, turns. *)
+  check_refused "an array nested 1001 deep is refused as text" (nested_array_text 1001) "unsupported: turning an array nested deeper than 1000 levels into text";
+  check "near miss: an array nested 1000 deep turns into text" (nested_array_text 1000) "1\n";
+  check_refused "a circular array is refused as text" {|let a = [1]; a.push(a); console.log("" + a);|} "unsupported: turning a circular array into text";
+  check "near miss: one array twice side by side is no cycle" {|let b = [1]; let a = [b, b]; console.log("" + a);|} "1,1\n";
   (* A function named by an empty string key is anonymous, as node prints
      it; the near miss, a key "a", names it. *)
   check "a `\"\": function` property is anonymous" {|console.log({"": function(){}}[""]);|} "[Function (anonymous)]\n";
