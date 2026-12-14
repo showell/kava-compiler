@@ -946,6 +946,24 @@ let () =
   same_text "a 100,000-link `.map(f)` chain walks whole" (ownership_outcome (maps 100_000)) "moves [] appends [] takes []";
   let optional = linked ~start:"let a = [1];\nlet b = a" ~link:"?.at(0)" ~finish:";\nconsole.log(b);\n" in
   same_text "a 100,000-link optional chain walks whole" (ownership_outcome (optional 100_000)) "moves [] appends [] takes []";
+  (* Joins cost what changed: N owned variables and N `if`s, each joining
+     its two ways, once rebuilt the whole path at every join (N^2). *)
+  let owned_and_ifs n =
+    let text = Buffer.create (n * 64) in
+    for i = 0 to n - 1 do
+      Buffer.add_string text (Printf.sprintf "own const a%d = [%d];\n" i i)
+    done;
+    Buffer.add_string text "let c = 0;\n";
+    for i = 0 to n - 1 do
+      Buffer.add_string text (Printf.sprintf "if (c > %d) {\n  c = 1;\n} else {\n  c = 2;\n}\n" i)
+    done;
+    Buffer.add_string text "console.log(c);\n";
+    Buffer.contents text
+  in
+  same_text "owned variables and `if`s walk whole" (ownership_outcome (owned_and_ifs 3)) "moves [] appends [] takes []";
+  let ratio = found_words (owned_and_ifs 8000) /. found_words (owned_and_ifs 2000) in
+  check (Printf.sprintf "joins of N owned variables at N `if`s grow linearly: words ratio %.2f at 2000 against 8000 (bound %.1f)" ratio words_ratio_bound)
+    (ratio <= words_ratio_bound);
   let changes = linked ~start:"function f(inout q) {\n  q" ~link:".sort()" ~finish:";\n}\nlet q = [1];\nf(inout q);\n" in
   same_text "a 100,000-link chain of changes of an `inout` parameter walks whole" (ownership_outcome (changes 100_000)) "moves [] appends [] takes []";
   let lent = linked ~start:"function f(lent q) {\n  q" ~link:".toReversed()" ~finish:".sort();\n}\nlet q = [[1]];\nf(lent q);\n" in

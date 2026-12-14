@@ -2,7 +2,6 @@
    ownership_paths.mli says what each part is. Roc oracle:
    KavaOwnershipPaths and KavaOwnershipTypes. *)
 
-module Int_map = Map.Make (Int)
 module Int_set = Set.Make (Int)
 
 type status = Live | Spent of int | Maybe_spent of int
@@ -11,10 +10,60 @@ type mode = Plain | Owned | Owned_const | In_out | Lent_parameter | Part of cont
 type owner = Top_level | In_function of Ast.function_number
 type tracked = { binding : Binding.t; name : string; mode : mode; status : status; owner : owner; shape : Kava_types.shape option }
 
-(* By binding id: a path holds each variable once. *)
-type path = tracked Int_map.t
+(* By binding id: a path holds each variable once. A little-endian
+   Patricia tree (Okasaki and Gill, "Fast Mergeable Integer Maps"): its
+   shape is its ids' alone, and a change copies only the way down to its
+   leaf, so two paths grown from one share, physically, every subtree
+   neither changed, and a join or a comparison passes such a subtree at
+   once: a join costs what changed since the ways parted, not the whole
+   path. A branch splits on [bit], the lowest bit its two sides differ in,
+   above the [prefix] bits they share; neither side is ever Empty. *)
+type path = Empty | Leaf of int * tracked | Branch of { prefix : int; bit : int; zero : path; one : path }
 
-let empty_path = Int_map.empty
+let empty_path = Empty
+let is_zero_bit id bit : bool = id land bit = 0
+let prefix_below id bit = id land (bit - 1)
+let has_prefix id prefix bit : bool = prefix_below id bit = prefix
+
+(* Two non-empty trees whose prefixes differ, under one new branch. *)
+let branch_of_two prefix_a a prefix_b b =
+  let differing = prefix_a lxor prefix_b in
+  let bit = differing land -differing in
+  let prefix = prefix_below prefix_a bit in
+  if is_zero_bit prefix_a bit then Branch { prefix; bit; zero = a; one = b } else Branch { prefix; bit; zero = b; one = a }
+
+(* A branch with its sides, [kept] itself when they are its own. *)
+let branch_rebuilt kept prefix bit zero one =
+  match (kept, zero, one) with
+  | Branch k, _, _ when k.zero == zero && k.one == one -> kept
+  | _, Empty, side | _, side, Empty -> side
+  | _ -> Branch { prefix; bit; zero; one }
+
+let tree_prefix tree = match tree with Leaf (id, _) -> id | Branch { prefix; _ } -> prefix | Empty -> invalid_arg "Ownership_paths.tree_prefix: an empty tree"
+
+let rec found_tracked id tree =
+  match tree with
+  | Empty -> None
+  | Leaf (held, tracked) -> if held = id then Some tracked else None
+  | Branch { bit; zero; one; _ } -> found_tracked id (if is_zero_bit id bit then zero else one)
+
+let rec with_id id (tracked : tracked) tree =
+  match tree with
+  | Empty -> Leaf (id, tracked)
+  | Leaf (held, _) -> if held = id then Leaf (id, tracked) else branch_of_two id (Leaf (id, tracked)) held tree
+  | Branch { prefix; bit; zero; one } ->
+    if not (has_prefix id prefix bit) then branch_of_two id (Leaf (id, tracked)) prefix tree
+    else if is_zero_bit id bit then branch_rebuilt tree prefix bit (with_id id tracked zero) one
+    else branch_rebuilt tree prefix bit zero (with_id id tracked one)
+
+let rec without_id id tree =
+  match tree with
+  | Empty -> Empty
+  | Leaf (held, _) -> if held = id then Empty else tree
+  | Branch { prefix; bit; zero; one } ->
+    if not (has_prefix id prefix bit) then tree
+    else if is_zero_bit id bit then branch_rebuilt tree prefix bit (without_id id zero) one
+    else branch_rebuilt tree prefix bit zero (without_id id one)
 
 type scope = { base : Binding.t; count : int }
 type callee = { name : string; holds : Ownership_facts.parameter_hold list }
@@ -93,8 +142,8 @@ let scope_entered walk scope =
 
 let in_function walk number = { walk with function_scope = In_function number }
 
-let tracked path binding = Int_map.find_opt (Binding.to_int binding) path
-let with_tracked path (tracked : tracked) = Int_map.add (Binding.to_int tracked.binding) tracked path
+let tracked path binding = found_tracked (Binding.to_int binding) path
+let with_tracked path (tracked : tracked) = with_id (Binding.to_int tracked.binding) tracked path
 
 (* KavaOwnershipPaths.status_join, case for case. *)
 let status_join one other =
@@ -106,25 +155,66 @@ let status_join one other =
   | Spent line, Live -> Maybe_spent line
   | Live, Spent line -> Maybe_spent line
 
-let join (one : path) (other : path) : path =
-  Int_map.merge
-    (fun _ mine theirs ->
-      match (mine, theirs) with
-      | Some (mine : tracked), Some (theirs : tracked) -> Some { mine with status = status_join mine.status theirs.status }
-      | Some mine, None -> Some { mine with status = status_join mine.status Live }
-      | None, Some theirs -> Some { theirs with status = status_join Live theirs.status }
-      | None, None -> None)
-    one other
+(* A variable on both ways: the left's record, its status joined; the
+   record itself when the status stays. *)
+let both_joined (mine : tracked) (theirs : tracked) =
+  let status = status_join mine.status theirs.status in
+  if status = mine.status then mine else { mine with status }
+
+(* A variable on one way only: spent there is maybe spent. *)
+let alone_joined (tracked : tracked) = match tracked.status with Spent line -> { tracked with status = Maybe_spent line } | Live | Maybe_spent _ -> tracked
+
+(* A subtree whose ids only one way holds, each joined alone. *)
+let rec alone_tree tree =
+  match tree with
+  | Empty -> Empty
+  | Leaf (id, tracked) -> let joined = alone_joined tracked in if joined == tracked then tree else Leaf (id, joined)
+  | Branch { prefix; bit; zero; one } -> branch_rebuilt tree prefix bit (alone_tree zero) (alone_tree one)
+
+(* KavaOwnershipPaths.join_paths: every id of either way, joined. A subtree
+   both share physically is its own join (status_join of a status with
+   itself is that status), so it is passed at once; the walk goes down only
+   where the ways differ, at most a word's bits deep. *)
+let rec join (one : path) (other : path) : path =
+  if one == other then one
+  else
+    match (one, other) with
+    | Empty, _ -> alone_tree other
+    | _, Empty -> alone_tree one
+    | Leaf (id, mine), _ -> (
+      let rest = alone_tree other in
+      match found_tracked id other with Some theirs -> with_id id (both_joined mine theirs) rest | None -> with_id id (alone_joined mine) rest)
+    | _, Leaf (id, theirs) -> (
+      let rest = alone_tree one in
+      match found_tracked id one with Some mine -> with_id id (both_joined mine theirs) rest | None -> with_id id (alone_joined theirs) rest)
+    | Branch a, Branch b ->
+      if a.bit = b.bit && a.prefix = b.prefix then branch_rebuilt one a.prefix a.bit (join a.zero b.zero) (join a.one b.one)
+      else if a.bit < b.bit && has_prefix b.prefix a.prefix a.bit then
+        if is_zero_bit b.prefix a.bit then branch_rebuilt one a.prefix a.bit (join a.zero other) (alone_tree a.one)
+        else branch_rebuilt one a.prefix a.bit (alone_tree a.zero) (join a.one other)
+      else if b.bit < a.bit && has_prefix a.prefix b.prefix b.bit then
+        if is_zero_bit a.prefix b.bit then branch_rebuilt other b.prefix b.bit (join one b.zero) (alone_tree b.one)
+        else branch_rebuilt other b.prefix b.bit (alone_tree b.zero) (join one b.one)
+      else branch_of_two (tree_prefix one) (alone_tree one) (tree_prefix other) (alone_tree other)
 
 let join_all first others = List.fold_left join first others
 
 let join_falls paths = match paths with [] -> None | first :: others -> Some (join_all first others)
 
-let is_same one other : bool = Int_map.equal (fun (mine : tracked) (theirs : tracked) -> mine.status = theirs.status) one other
+(* The same ids with the same statuses; a subtree both share physically
+   is the same at once, and the shapes are the ids'. *)
+let rec is_same one other : bool =
+  one == other
+  ||
+  match (one, other) with
+  | Empty, Empty -> true
+  | Leaf (id, mine), Leaf (other_id, theirs) -> id = other_id && mine.status = theirs.status
+  | Branch a, Branch b -> a.prefix = b.prefix && a.bit = b.bit && is_same a.zero b.zero && is_same a.one b.one
+  | _ -> false
 
 let prune path scope =
   let base = Binding.to_int scope.base in
-  let rec drop path id = if id >= base + scope.count then path else drop (Int_map.remove id path) (id + 1) in
+  let rec drop path id = if id >= base + scope.count then path else drop (without_id id path) (id + 1) in
   drop path base
 
 let prune_out out scope =
