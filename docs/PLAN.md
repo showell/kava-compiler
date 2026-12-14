@@ -243,12 +243,12 @@ so the .ml is byte-identical, and main writes `<module>.names` beside it.
 A Roc read's binding comes from `name_resolution`'s Roc side
 (`roc_reads`, keyed by node and name; `loop_scopes` for the reads the
 emitter adds to a loop); a binding's identity is its Binding node, a var's
-statement, or `M.x` for a top-level value. driver/check_names.exe reads the
+statement, or `M.x` for a top-level value. transpiler/checks/check_names.exe reads the
 .cmt files (compiler-libs) and checks every `Texp_ident` by its
 identifier's own location (a parenthesized read's `exp_loc` takes in the
 parentheses), and fails any local binder or read with no provenance.
 transpiled_trees.shale prints `names checked: N reads, M mismatches`.
-**Fixtures.** driver/name_fixtures.ml builds the captures the round 5 to
+**Fixtures.** transpiler/checks/name_fixtures.ml builds the captures the round 5 to
 7 reviews found (P1 to P8 and the mutants of round 7's item 6) as Roc
 trees, each beside its near miss; scripts/name_fixtures.shale (gate 2, and
 transpiled_trees.shale) builds them and fails unless every capture has a
@@ -298,7 +298,7 @@ scoping differs from the walk, and why each is safe or fixed:
   any name it doesn't find locally to the module.
 **Deleting the model (step 5, the delete-model branch).** Each piece of
 `name_resolution` and its neighbours that only modelled the emitter's OCaml
-scoping, with the fixtures (driver/name_fixtures.ml) that show the checker
+scoping, with the fixtures (transpiler/checks/name_fixtures.ml) that show the checker
 catches what it refused. A piece goes only once its fixtures are caught with
 it gone, one commit each; the corpus's .ml and .names stay byte-identical.
 **Done** (the delete-model branch, its last row on pass-options): every
@@ -335,7 +335,7 @@ transpiler/can_bindings.ml reads format 2 and holds a walk's answer to it
 or 2. Check 1 is in `Translate.definition` (refusal Walk_binding_differs),
 fed by `name_resolution`'s `walk_answers` and the environment's
 `roc_can_scopes`, which main.ml builds per module. Check 2 is in
-driver/check_names.ml, given app.types and run.flat by transpile.shale.
+transpiler/checks/check_names.ml, given app.types and run.flat by transpile.shale.
 Until format 2 is installed, each check prints
 `can check: skipped: no format-2 file (...)` (main.exe, check_names, and
 gates.shale's gate 2 line for the fixtures), never silently.
@@ -410,7 +410,7 @@ needs the tools mount writable. Output: app.types grows about 1.2 MB on its
 7.0 MB (28 382 local lookups). kava-compiler: `checked_types.ml` reads
 format 2, a new `can_bindings.ml` (the join), the two checks, provenance's
 two changed constructors, transpile.shale's header check, and a fixture.
-driver/name_fixtures.ml's trees are built by hand with no spans, so Can
+transpiler/checks/name_fixtures.ml's trees are built by hand with no spans, so Can
 never sees them; the new fixture is a small Roc app (review finding 3's
 local recursion beside a module value of the same name) run through
 roc-ast and roc-types, with the walk planted wrong, which must fail.
@@ -474,7 +474,7 @@ translation validation.
   - No Roc-sourced read may reach a generated binder.
   - `not`, `ref` and `raise` must reach `Stdlib`.
 - **Cost.** About 40 template sites move to `emit_name`, plus 150 to 200
-  lines for the sentinel table and a `driver/check_names.exe` on
+  lines for the sentinel table and a `transpiler/checks/check_names.exe` on
   compiler-libs. Gate time: a second small exe in the harness's dune build,
   and under 1 s to read eight .cmt files, so about 2 s on its 12 s.
 - **What it deletes.** In `name_resolution`: the continuing-branch layout,
@@ -616,7 +616,7 @@ packages by path (`js/roc/main.roc`, `kava/roc/main.roc`) and prints.
 7. **A timing,** recorded but not raced: the whole corpus parsed by the Roc
    dev build and by the OCaml native build. Done (2026-12-10,
    `scripts/time_parse.shale`): the 1264 inputs parsed, resolved and
-   printed (kava's `tree` mode; the port's `driver/tree.exe`), one process
+   printed (kava's `tree` mode; the port's `commands/tree.exe`), one process
    per input, wall time summed, three runs on a box whose load rose from
    0.4 to 1.2 during them (another lane was working):
 
@@ -929,7 +929,7 @@ regenerate the parser layer and Resolve into scratch:
   **The order proof.** Unit tests (test/test_transpiler.ml): two operands
   `f(a)?` and `f(b)?`, f raising and total by Totality, are bound left
   first; one beside a plain operand binds nothing. The output check
-  (after the review; driver/fault_order.ml, run with the names check on
+  (after the review; transpiler/checks/fault_order.ml, run with the names check on
   every transpile and on the fixtures): no OCaml construct of unspecified
   order holds two parts that may raise Fault, read from the typed trees
   alone (the harness: 2655 constructs, 57 functions raising Fault, 0
@@ -1466,7 +1466,7 @@ Property_refusal as history.
 **The transpiler:** port/names.txt gains one line,
 `AstLines.resolved_lines_of resolved_lines`, so the generated ast_lines.ml
 that scripts/transpiled_trees.shale builds names its entry as the hand one
-does, and driver/compare_resolved_trees.ml, which the harness copies,
+does, and checks/compare_resolved_trees.ml, which the harness copies,
 builds against it. That binding's name is the one change to the
 generated output; the harness gives 1365 of 1365.
 

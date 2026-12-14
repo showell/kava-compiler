@@ -2,8 +2,8 @@
    and js-canvas (roc-js-interpreter's js/roc/JsVm.roc and JsCanvas.roc),
    over the transpiled VM (generated/vm.ml): what each prints, line by
    line, handed to [out] as the Roc's `echo!` prints it, and the exit code
-   it ends with. driver/js_vm.ml and driver/js_canvas.ml are the commands;
-   driver/compare_vm.ml runs these against oracles/vm (docs/VM.md, lane 5).
+   it ends with. commands/js_vm.ml and commands/js_canvas.ml are the commands;
+   checks/compare_vm.ml runs these against oracles/vm (docs/VM.md, lane 5).
 
    Both are ported whole: every option, argument and host function the Roc
    apps have. What the Roc crashes on (a canvas builtin under js-vm, which
@@ -168,7 +168,7 @@ let js_canvas ~out ~frames ~keys ~clicks src =
 
 (* js-vm's command line (JsVm.roc's main!): [arguments] are the program's
    text, then its options; the exit code, 2 with the usage message for
-   anything else. driver/js_vm.ml passes its argv; the compare passes the
+   anything else. commands/js_vm.ml passes its argv; the compare passes the
    refresh's. *)
 let js_vm_main ~out arguments =
   match arguments with

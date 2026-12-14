@@ -5,7 +5,7 @@
 
      js_canvas.exe <frames> "<program>" [<keys>] [<clicks>]
 
-   Its body is driver/vm_commands.ml's js_canvas_main. *)
+   Its body is commands/vm_commands.ml's js_canvas_main. *)
 
 let () =
   let out text =

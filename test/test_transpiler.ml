@@ -2463,7 +2463,7 @@ let () =
      in
      text = None && refusals = [ Refusal.Var_shadows_var "$a" ]);
   (* A name spelled as a derived equality is no refusal: the names check
-     holds it (driver/name_fixtures.ml, names_local_is_eq and
+     holds it (transpiler/checks/name_fixtures.ml, names_local_is_eq and
      names_definition_is_eq). *)
   let binds name = resolved [] (node (Block [ bind name (variable "x"); value (variable name) ])) in
   check "a binding spelled token_is_eq: translated" (translated_with "let token_is_eq = x in" (binds "token_is_eq"));
@@ -2475,7 +2475,7 @@ let () =
     (translated_with "(advance (x))"
        (resolved [ ("M.advance", "next_state") ] (node (Block [ bind "advance" (variable "g"); value (named_call "advance" [ variable "x" ]) ]))));
   (* Each binder and read the walk knows: its near miss translated (the
-     captures are the names check's fixtures, driver/name_fixtures.ml). *)
+     captures are the names check's fixtures, transpiler/checks/name_fixtures.ml). *)
   let calls_where_is_eq local =
     resolved [ ("M.Where.is_eq", "where_equal") ]
       (node (Block [ bind local (variable "x"); value (node (Call { callee = node (Variable { qualifier = Some "M.Where"; base = "is_eq" }); arguments = [ variable "a"; variable "b" ] })) ]))

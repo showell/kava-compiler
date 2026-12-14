@@ -2882,7 +2882,7 @@ type name_resolution = {
    declaration to its block's end). It gives each read the Roc binding it
    reaches (`roc_reads`), each var read its version in Roc's order
    (`var_versions`), and the vars at each loop (`vars_at_loops`): the
-   labels the emitter writes and driver/check_names.ml holds OCaml's own
+   labels the emitter writes and transpiler/checks/check_names.ml holds OCaml's own
    resolution to. It is the checker's oracle, not a model of OCaml's
    scoping, which the check reads from the build itself. It also collects
    every OCaml spelling the definition binds or reads, which generated

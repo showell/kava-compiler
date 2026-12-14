@@ -41,7 +41,7 @@ No formatter gate: generated code gets its layout from the transpiler.
 **2. Tests.** `dune test`: the support library's (test/test_roc.ml), the
 hand-owned compiler's (test/test_compiler.ml) and the transpiler's
 (test/test_transpiler.ml). Then the name lint (scripts/name_lint.shale),
-over every .ml under front_end/ and driver/, comments blanked first (the
+over every .ml under front_end/, commands/, checks/ and transpiler/checks/, comments blanked first (the
 stripper scripts/ocaml_comments.shale, which the fault-text inventory
 shares, so a comment line starting with `and` is no binding): a binding at a line's start
 (`let`, `let rec`, `and`) named is_/has_/can_ declares `: bool` as its
@@ -63,7 +63,7 @@ gate 3's fault-text inventory holds that: all but three of 113. Two are
 takes its text as arguments, which can hold neither; their hand-written
 expectations are the only check. The third is never raised (below).
 
-**3. Oracle compare.** First the digest: `driver/oracle_digest.exe` hashes
+**3. Oracle compare.** First the digest: `checks/oracle_digest.exe` hashes
 every file under `oracles/inputs` and `oracles/extra` (its path and bytes;
 so an extra input edited and not refreshed fails too), and the gate fails
 unless that is the `digest` line `scripts/refresh_oracles.shale` wrote into
@@ -72,8 +72,8 @@ hand is caught before anything is compared; the files counted must be the
 manifest's `files` too. Then, for each input under `oracles/inputs`, the
 OCaml port prints its resolved tree (or the first fault, the lexer's or the
 parser's, with its position), and it is compared byte for byte with the
-`.tree` oracle beside the input (`driver/compare_resolved_trees.exe`,
-through `driver/oracle_compare.ml`, which also names an input with no
+`.tree` oracle beside the input (`checks/compare_resolved_trees.exe`,
+through `checks/oracle_compare.ml`, which also names an input with no
 oracle). On a mismatch it names the oracle file, the line number where
 they first differ, and that line from each side. It stops at
 the first file that fails and says how many passed before it. It refuses
@@ -82,7 +82,7 @@ a folder holding any file that is neither an input nor an input's oracle
 `oracles/MANIFEST`'s `inputs` line says, that is above 0, and every one
 matched.
 
-Then **the Roc-shaped trees** (`driver/compare_roc_shaped_trees.exe`, the
+Then **the Roc-shaped trees** (`checks/compare_roc_shaped_trees.exe`, the
 same compare, about 6 s, its own bound 30 s), the gate of the converter
 to the Roc-shaped tree kava's middle reads (roc_shaped/, docs/MIDDLE.md,
 "The Roc-shaped tree"): Roc's AstLines, transpiled over that tree
@@ -96,7 +96,7 @@ reads neither, and the found compare passed both); each failed it,
 naming the first differing line.
 
 Then **the token invariants**, which need no oracle
-(`driver/check_token_invariants.exe`, its header states each rule): every
+(`checks/check_token_invariants.exe`, its header states each rule): every
 input under `oracles/inputs` (which holds the refreshed copies of
 `oracles/extra`, so each input is read once) is lexed, and each token
 must agree with its source. Its line and column name one byte of the text;
@@ -123,7 +123,7 @@ its spelling as the source shows it, found from the text, not the lexer
 (docs/READ.md, F6; planted: a `(`'s
 `end_offset` one byte too far, failed naming the token and both bytes).
 Then **the tree invariants**, which need no oracle either
-(`driver/check_tree_invariants.exe`, its header states each rule): every
+(`checks/check_tree_invariants.exe`, its header states each rule): every
 input under `oracles/inputs` the parser accepts must hold the facts the
 front end adds for the middle (docs/READ.md, "The front-end changes").
 F2: its functions' numbers are distinct and run 0 to n-1 (planted: a
@@ -136,7 +136,7 @@ and Update's operator position is its operator, spelled by the check's own
 table (planted: a postfix Update's operator position set to its target's
 failed it at benchmark_kava_programs/city.kava.ExpectsAsCode.js).
 
-Then **the cut fuzz** (`driver/fuzz_cuts.exe`): each input is cut short
+Then **the cut fuzz** (`checks/fuzz_cuts.exe`): each input is cut short
 at the start of every 101st token (gates.shale's `CUT_EVERY`), or of its
 middle token when it has fewer, so every input the lexer reads is cut at
 least once (about 2000 cuts, about 2 s), and each cut text must give a
@@ -211,7 +211,7 @@ about 0.5 s, most of it two walks of `oracles/middle/programs`)
 the `kava-found 1` oracle, for each `.kava` program of the corpus, written
 by `scripts/refresh_middle_oracles.shale` into `oracles/middle/`
 (oracles/README.md). Six checks, each planted by hand when written:
-- *The digest*: `driver/oracle_digest.exe` over `oracles/middle/programs`
+- *The digest*: `checks/oracle_digest.exe` over `oracles/middle/programs`
   must give the MANIFEST's `files` and `digest` (planted: a line appended
   to one `.checked.js`; failed, naming the refresh).
 - *The stated refusals*: each `kava/tests/refused` program's oracle, in
@@ -241,7 +241,7 @@ by `scripts/refresh_middle_oracles.shale` into `oracles/middle/`
   `KavaProgram.Step`'s tags at the MANIFEST's commit, the order of
   `found_of`'s `at_step` calls, and the printer's `step_word` to
   `FOUND_STEPS`, in order (scripts/found_format.shale's
-  `step_words_drift`; driver/compare_found.ml ranks steps by that order;
+  `step_words_drift`; checks/compare_found.ml ranks steps by that order;
   planted: two tags swapped, two `at_step` calls swapped with the union
   unmoved, a word misspelled, and KavaProgram.roc before `found_of`, with
   no `Step`; each failed, naming both lists). With no roc-js-interpreter checkout, that part is skipped
@@ -327,7 +327,7 @@ agrees with js-dump on the whole corpus (docs/VM.md, section 3, "Its own
 agreement check"). Planted when written: none beyond its first run, which
 had no line to find and failed until the refresh wrote them.
 
-Then **the bytecode compare** (`driver/compare_bytecode.exe`, about 0.2 s),
+Then **the bytecode compare** (`checks/compare_bytecode.exe`, about 0.2 s),
 the VM's V2 (docs/VM.md, lane 2): every console input under
 `oracles/vm/programs` (each file with a `.dump` beside it) compiled by the
 transpiled Compile over the Roc-shaped tree, printed by the transpiled
@@ -356,16 +356,16 @@ comments left out, `BuiltinRules.` and `Canvas.` taken off), so a change to
 the Roc the printer repeats fails the gate (skipped, saying so, with no
 roc-js-interpreter checkout). Planted when written: `floored + 1.0` made
 `floored + 2.0` in the round piece failed it, naming the piece. Then **the numbers compare**
-(`driver/compare_numbers.exe`, about 0.4 s), the VM's V1 (docs/VM.md,
+(`checks/compare_numbers.exe`, about 0.4 s), the VM's V1 (docs/VM.md,
 lane 3): each line's call made again from the line's own inputs, by the
 transpiled ValueRules and the library's F64, and the line written again,
 byte for byte; every one must match, as many as the MANIFEST's lines.
 
-Then **the VM end to end** (`driver/compare_vm.exe`, about 10 to 18 s,
+Then **the VM end to end** (`checks/compare_vm.exe`, about 10 to 18 s,
 bound 60 s, lane 5's minute), the VM's V5 and everything under it
 (docs/VM.md, lane 5): the transpiled VM run by the hand drivers' bodies
-(driver/vm_commands.ml: JsVm.roc's and JsCanvas.roc's hosts, options,
-frames, keys and clicks; driver/js_vm.ml and driver/js_canvas.ml are the
+(commands/vm_commands.ml: JsVm.roc's and JsCanvas.roc's hosts, options,
+frames, keys and clicks; commands/js_vm.ml and commands/js_canvas.ml are the
 commands; the compare calls their argument handling, js_vm_main and
 js_canvas_main, with the arguments the refresh passed). Each console input
 (an `.out` beside it) runs as js-vm three times, as the refresh ran it:
@@ -387,7 +387,7 @@ at once in a scratch copy of the oracles: `[exit 0]` made `[exit 1]` in an
 a frame's number changed in a sample's `.log`; each kind failed, naming the
 file and line.
 
-Then **the reader strips** (`driver/compare_reader_strips.exe`, about 1 s),
+Then **the reader strips** (`checks/compare_reader_strips.exe`, about 1 s),
 the middle's end-to-end compare for its one written unit, U1+U2
 (docs/MIDDLE.md): every program under `oracles/middle/programs`, read by
 the transpiled reader (`generated/`, on `front_end/kava_tokens.ml`'s
@@ -417,7 +417,7 @@ and one with later edits, failed it, both named as broken; and one line
 without a call changed in city.kava's oracle (a later-edits program)
 failed it, that line named.
 
-Then **the found compare** (`driver/compare_found.exe`, about 1.5 s), U3's
+Then **the found compare** (`checks/compare_found.exe`, about 1.5 s), U3's
 (docs/MIDDLE.md): every program under `oracles/middle/programs` read by
 the transpiled steps of KavaProgram.read up to `found_in` that the port
 has (tokens, the reader, the tree through the Roc-shaped bridge, the
@@ -499,7 +499,7 @@ roc-js-interpreter checkout, for a Roc lift waiting for its merge.
 Every run of `scripts/transpile.shale` (the cutover path, and the one
 `scripts/transpiled_trees.shale` makes) builds what it wrote, with the
 support library and its context, in its scratch folder's `check/`, and runs
-driver/check_names.exe on the build's .cmt files: every identifier must
+transpiler/checks/check_names.exe on the build's .cmt files: every identifier must
 reach the binder its provenance names (docs/PLAN.md, "Checking the emitted
 OCaml"). It prints `names checked: N reads, M mismatches` and fails on any
 mismatch, on output that doesn't build, and on a generated .ml with no
@@ -514,7 +514,7 @@ qualified path must start at `Roc` or `Stdlib`; a later top-level binder
 hiding an earlier module value (a hidden export) fails.
 
 **Gate 2's names fixtures.** `scripts/name_fixtures.shale` (gates.shale runs
-it; so does transpiled_trees.shale) writes driver/name_fixtures.ml's
+it; so does transpiled_trees.shale) writes transpiler/checks/name_fixtures.ml's
 fixtures, builds them with the support library, runs check_names on them,
 and holds them to the pinned list in its header: each capture caught by a
 read reaching the wrong binder (or a binder hiding an export), each near
@@ -735,10 +735,10 @@ takes about 40 s.
 - **build:** OCaml building the compiler, `dune build @install @check`
   into a fresh build folder under build:scratch (never `_build`), wall
   and CPU, since dune builds on both cores.
-- **front end:** driver/resolve_corpus.exe parsing and resolving every
+- **front end:** commands/resolve_corpus.exe parsing and resolving every
   input under oracles/inputs in one process, with no compare.
 - **vm:** each program of roc-js-interpreter's js/bench (fib.js is
-  fib(22)), driver/js_vm.exe against Roc's js-vm, and Roc's CPU over
+  fib(22)), commands/js_vm.exe against Roc's js-vm, and Roc's CPU over
   ours. Roc's side is js-vm's release build when roc-js-interpreter's build
   cache holds one for js/roc as it stands; the script never builds one
   (about 31 minutes), and falls back to the dev build, which its line

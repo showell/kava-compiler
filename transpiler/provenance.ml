@@ -1,6 +1,6 @@
 (* What each name the emitted OCaml writes stands for (docs/PLAN.md,
    "Checking the emitted OCaml"). Every value name a template writes goes
-   through [emit], with its provenance; driver/check_names.ml then reads the
+   through [emit], with its provenance; transpiler/checks/check_names.ml then reads the
    build's .cmt files and holds OCaml's own resolution of every identifier
    to it.
 

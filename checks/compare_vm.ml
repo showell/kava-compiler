@@ -1,6 +1,6 @@
 (* Hand-written, not generated. The VM's end-to-end compare (docs/VM.md,
    lane 5): the transpiled VM, run by the hand drivers' bodies
-   (driver/vm_commands.ml), against every oracle the refresh wrote under
+   (commands/vm_commands.ml), against every oracle the refresh wrote under
    oracles/vm/programs, byte for byte:
 
    - each console input (a file with an `.out` beside it), run as js-vm

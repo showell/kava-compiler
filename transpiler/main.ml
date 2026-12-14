@@ -18,7 +18,7 @@
    Its output is unchecked: main.exe refuses no name capture (docs/PLAN.md,
    "Checking the emitted OCaml"). Only scripts/transpile.shale's names check
    holds the .ml it writes to its .names table, so any other caller must
-   run that check (driver/check_names.exe on the build's .cmt files) before
+   run that check (transpiler/checks/check_names.exe on the build's .cmt files) before
    trusting the text. *)
 
 let usage = "main.exe <run.flat> <app.types> <port folder> <hand folder> <roc-version> <out folder> <cut-over modules> <targets>"

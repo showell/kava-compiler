@@ -1,7 +1,7 @@
 (* The names check's fixtures (docs/PLAN.md, "Checking the emitted OCaml"):
    each name capture a review found, as a Roc tree built by hand the way
    the reader would give it. The transpiler refuses no capture, so the
-   emitter writes the capturing OCaml and driver/check_names.exe must catch
+   emitter writes the capturing OCaml and transpiler/checks/check_names.exe must catch
    it; and beside each, its near miss, which must check clean.
 
      name_fixtures.exe <out folder>
@@ -390,7 +390,7 @@ let fixtures =
             [ var "$a" (variable "x"); var "$b" (variable "x");
               set_in_if [ set "$a" (call "g" [ variable "$a" ]); set "$b" (call "g" [ variable "$b" ]) ];
               value (call "h2" [ variable "$a"; variable "$b" ]) ]);
-      (* The fault order check (driver/fault_order.ml): two operands that
+      (* The fault order check (transpiler/checks/fault_order.ml): two operands that
          each raise Fault, bound in source order by totality.ml's rule, so
          the output checks clean. With that rule broken (a `?` counted as
          never raising) both sit unbound in one application, and the check

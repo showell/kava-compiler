@@ -5,7 +5,7 @@
 --
 --   shale scripts/vm_oracles_gate.shale
 --
--- It needs `dune build` first (driver/oracle_digest.exe), and no
+-- It needs `dune build` first (checks/oracle_digest.exe), and no
 -- roc-js-interpreter checkout but for the freshness line. Each check that
 -- fails stops the run; it prints one `ok   3 vm ...` line a check:
 --
@@ -87,7 +87,7 @@ function manifest_values(name)
 end
 
 function check_digest()
-  local r = run({"dune", "exec", "--root", ".", "--no-build", "driver/oracle_digest.exe", "--", PROGRAMS}, {timeout_ms = 120000, tail = 5})
+  local r = run({"dune", "exec", "--root", ".", "--no-build", "checks/oracle_digest.exe", "--", PROGRAMS}, {timeout_ms = 120000, tail = 5})
   local m = re_find(r.out, "files (\\d+) under " .. PROGRAMS .. "; digest ([0-9a-f]+)")
   if r.code ~= 0 or m == nil then
     print(r.out)

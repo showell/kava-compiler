@@ -50,7 +50,7 @@
 -- And MANIFEST, beside PROGRAMS: the commit, the three builds' keys, the
 -- counts (inputs; outputs by exit code; dumps and their refusals; counts
 -- lines and nones; logs; extras), the digest of PROGRAMS
--- (driver/oracle_digest.exe, which the gate checks), the playground's list
+-- (checks/oracle_digest.exe, which the gate checks), the playground's list
 -- (`playground <kind> <file>` a program, and its counts by kind), the
 -- middle's commit and digest the strips were copied at, the strips' writer
 -- (`strips-watched`, kava/roc), the watched files and the source folders.
@@ -181,8 +181,8 @@ function main()
   if middle_commit ~= commit then fail(WHO .. ": " .. MIDDLE .. " was written at " .. tostring(middle_commit) .. ", roc-js-interpreter is at " .. commit .. ": refresh the middle's oracles first, whose strips of the playground's kava programs this reads") end
   -- The middle's programs as its refresh left them, before its strips are
   -- copied: a hand edit there would come in here.
-  must(run({"dune", "build", "--root", ".", "driver/oracle_digest.exe"}, {timeout_ms = 300000, tail = 20}))
-  local md = must(run({"dune", "exec", "--root", ".", "--no-build", "driver/oracle_digest.exe", "--", MIDDLE .. "/programs"}, {timeout_ms = 120000, tail = 3}))
+  must(run({"dune", "build", "--root", ".", "checks/oracle_digest.exe"}, {timeout_ms = 300000, tail = 20}))
+  local md = must(run({"dune", "exec", "--root", ".", "--no-build", "checks/oracle_digest.exe", "--", MIDDLE .. "/programs"}, {timeout_ms = 120000, tail = 3}))
   local mdm = re_find(md.out, "; digest ([0-9a-f]+)")
   if mdm == nil or mdm.group ~= middle_digest then fail(WHO .. ": " .. MIDDLE .. "/programs is not its MANIFEST's digest; run scripts/middle_oracles_gate.shale: " .. md.out) end
 
@@ -304,7 +304,7 @@ function main()
   c.files = c.files + c.inputs
 
   -- The digest the gate checks: every file under PROGRAMS, path and bytes.
-  local d = must(run({"dune", "exec", "--root", ".", "--no-build", "driver/oracle_digest.exe", "--", PROGRAMS}, {timeout_ms = 120000, tail = 3}))
+  local d = must(run({"dune", "exec", "--root", ".", "--no-build", "checks/oracle_digest.exe", "--", PROGRAMS}, {timeout_ms = 120000, tail = 3}))
   local dm = re_find(d.out, "files (\\d+) under " .. PROGRAMS .. "; digest ([0-9a-f]+)")
   if dm == nil or parse_int(dm.groups[1]) ~= c.files then fail(WHO .. ": the digest of " .. PROGRAMS .. " did not count " .. c.files .. " files: " .. d.out) end
   push(printer_lines, "canvas-dump-exit-0\t" .. c.canvas_dumps)

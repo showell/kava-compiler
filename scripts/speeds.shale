@@ -11,7 +11,7 @@
 -- - build: OCaml building the compiler, `dune build @install @check` into a
 --   fresh build folder of its own under build:scratch (never _build), wall
 --   and CPU, since dune builds on both cores;
--- - front end: driver/resolve_corpus.exe parsing and resolving every input
+-- - front end: commands/resolve_corpus.exe parsing and resolving every input
 --   under oracles/inputs in one process, no compare;
 -- - vm: each program of roc-js-interpreter's js/bench (fib.js is fib(22)),
 --   this repository's js_vm against Roc's js-vm, each one's CPU time and
@@ -75,9 +75,9 @@ function main()
   end
   print("build: dune build @install @check, clean, wall " .. median(walls) .. " ms, CPU " .. median(cpus) .. " ms (median of " .. RUNS .. ")")
 
-  timed({"dune", "build", "--root", ".", "--build-dir", build, "./driver/resolve_corpus.exe", "./driver/js_vm.exe"}, "dune build of the drivers")
-  local resolve = build .. "/default/driver/resolve_corpus.exe"
-  local js_vm = build .. "/default/driver/js_vm.exe"
+  timed({"dune", "build", "--root", ".", "--build-dir", build, "./commands/resolve_corpus.exe", "./commands/js_vm.exe"}, "dune build of the drivers")
+  local resolve = build .. "/default/commands/resolve_corpus.exe"
+  local js_vm = build .. "/default/commands/js_vm.exe"
   walls = {}
   cpus = {}
   local said = nil

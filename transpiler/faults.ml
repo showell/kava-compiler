@@ -42,14 +42,14 @@
    or in a result position, never bare in an operand.
 
    The guards, each covering what it says:
-   - the output check, driver/fault_order.ml, run with the names check on
+   - the output check, transpiler/checks/fault_order.ml, run with the names check on
      every transpile: in the emitted OCaml's typed trees, no construct of
      unspecified order (an application, a tuple, a record and its base, a
      constructor of several arguments, an array) holds two parts that may
      raise Fault, read from the output alone (a `Fault`, a call of a
      function whose body may raise one, a passed function that may). It
      holds every operand shape, interpolation and `return` included, and
-     doesn't ask totality.ml. Its fixtures (driver/name_fixtures.ml,
+     doesn't ask totality.ml. Its fixtures (transpiler/checks/name_fixtures.ml,
      faults_two_operands_clean and _caught): a near miss that must check clean, which a
      broken Totality `?` rule unbinds and fails, and a planted capture.
    - the unit tests (test/test_transpiler.ml): two faulting operands bound

@@ -4,7 +4,7 @@
 
      js_vm.exe "<program>" [--collect-at-every-allocation] [--counts]
 
-   Its body is driver/vm_commands.ml's js_vm_main. *)
+   Its body is commands/vm_commands.ml's js_vm_main. *)
 
 let () =
   let out text =

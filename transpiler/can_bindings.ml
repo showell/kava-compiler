@@ -2,7 +2,7 @@
    format 2 binding records (roc-types' FORMAT.md, "Bindings"), and the one
    rule that holds a walk's answer to them (docs/PLAN.md, "Roc's own
    scoping as the Roc side"). Two checks use it: the walk's in main.exe
-   (Translate.definition) and the emitted OCaml's in driver/check_names.ml.
+   (Translate.definition) and the emitted OCaml's in transpiler/checks/check_names.ml.
 
    An `l` record is a local read: its span, and the tag and span of the
    pattern Can binds it to. An `r` record is a var reassignment: the
@@ -126,7 +126,7 @@ let read_text a =
    value the walk names, which Can has no local lookup for, agrees only if
    the module has no top-level value of that name (an import's, say). A read
    with no span (roc-ast gives a punned record field, `{ under }`, none) can't
-   be joined and is passed over here; driver/check_names.ml counts them in
+   be joined and is passed over here; transpiler/checks/check_names.ml counts them in
    its `can check:` line. *)
 let disagreements m ~top_level answers =
   List.filter_map

@@ -2,7 +2,7 @@
 # line. A layer translates only what these reach (docs/PLAN.md).
 # kava's middle, U1+U2 (docs/MIDDLE.md): the reader, and what strip mode
 # applies its edits with (KavaOutput.output_of), for the end-to-end gate
-# (driver/compare_reader_strips.ml).
+# (checks/compare_reader_strips.ml).
 KavaReader.program
 Edits.text_with
 KavaState.expect_statements
@@ -11,17 +11,17 @@ KavaState.expect_statements
 # builds every tag of the tree it gives.
 Parser.program_of
 # kava's middle, U3 (docs/MIDDLE.md): the ownership rules, the tree they
-# judge, and the expects' check; the found driver's (driver/compare_found.ml).
+# judge, and the expects' check; the found driver's (checks/compare_found.ml).
 KavaOwnership.tree_of
 KavaOwnership.found_in
 KavaOwnershipExpects.expects_read_only
 # The tree printer over the Roc-shaped tree (port/module_names.txt): the
 # converter's gate prints Parser.program_of's tree for every `.tree` oracle
-# (driver/compare_roc_shaped_trees.ml).
+# (checks/compare_roc_shaped_trees.ml).
 AstLines.resolved_lines_of
 # The VM's V1 (values) and V2 (the compiler), docs/VM.md lane 2: the bytecode
 # printer (oracles/roc/BytecodeLines.roc), which calls Parser.program_of and
-# Compile.program, for the bytecode compare (driver/compare_bytecode.ml);
+# Compile.program, for the bytecode compare (checks/compare_bytecode.ml);
 # and every V1 function the VM's other modules and apps call (V3 to V6's
 # reads of V1, as scripts/probe_kava.shale's unit=v12 has them), so the
 # whole of V1 they will need is written and built now.
@@ -100,7 +100,7 @@ ValueRules.with_stored
 # The VM's V3 (value rules) and V4 (machine), docs/VM.md lane 4: every V3
 # and V4 function V5 (Instructions, Vm) and the apps (JsVm, JsCanvas, JsApp)
 # call, as scripts/probe_kava.shale's unit=v34 has them; and Canvas's
-# heading and direction, which driver/compare_numbers.ml holds to
+# heading and direction, which checks/compare_numbers.ml holds to
 # vm-numbers 1.
 ArrayRules.array_method
 BuiltinRules.array_from_values

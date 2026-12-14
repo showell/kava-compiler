@@ -93,7 +93,7 @@ unit U1+U2 now (docs/MIDDLE.md). The front end's layers are cut over;
 - **OCaml names**: `name_resolution`, asked once by `definition`, walks
   Roc's scopes and gives each read its Roc binding (`roc_reads`,
   `var_versions`, `vars_at_loops`), which the emitted names are labelled
-  with (provenance.ml); driver/check_names.exe, run by
+  with (provenance.ml); transpiler/checks/check_names.exe, run by
   scripts/transpile.shale on every transpile and by
   scripts/name_fixtures.shale on the fixtures (gate 2), holds OCaml's
   resolution to them (docs/PLAN.md, "Checking the emitted OCaml"). The

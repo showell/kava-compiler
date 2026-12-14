@@ -1,6 +1,6 @@
 -- budget: steps=400000000 programs=20000 reads=50000 read_bytes=1073741824 arena_bytes=1073741824
 -- scripts/time_large_inputs.shale: per input, the Roc dev build (kava's
--- `tree` mode) against the OCaml native build (driver/tree.exe) on the
+-- `tree` mode) against the OCaml native build (commands/tree.exe) on the
 -- corpus's largest inputs, best of a few runs, the two interleaved; and the
 -- smallest input, whose time is what starting a process costs. Recorded, not
 -- raced (docs/PLAN.md, milestone 7). scripts/time_parse.shale's sums over
@@ -41,8 +41,8 @@ function main()
   local exe = nil
   for l in lines(b.out) do if starts_with(l, "exe\t") then exe = sub(l, 5) end end
   if b.code ~= 0 or exe == nil then fail("scripts/time_large_inputs.shale: roc-js-interpreter's tools/roc_build.shale could not build kava") end
-  must(run({"dune", "build", "--root", ".", "./driver/tree.exe"}, {timeout_ms = 300000, tail = 20, nice = 19}))
-  local tree = real("_build/default/driver/tree.exe")
+  must(run({"dune", "build", "--root", ".", "./commands/tree.exe"}, {timeout_ms = 300000, tail = 20, nice = 19}))
+  local tree = real("_build/default/commands/tree.exe")
   local sized = {}
   for p in glob("oracles/inputs/**/*.js") do push(sized, {size = #read(p), path = p}) end
   local order = {}

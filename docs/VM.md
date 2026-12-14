@@ -281,7 +281,7 @@ errors and the names check are still to come, as they were for U1+U2.
 | V3 value rules | transpile | 32 refusals, the same kinds; rules and messages that must match node to the byte |
 | V4 machine | transpile | 10 refusals; Collector is clean |
 | V5 execution | transpile | 76 refusals, but 37 are one record (`ArrayCall`) and 11 one equality (`Walk`, `[After, Before, Same]`); a dispatcher and handlers, the shape the transpiler did well on Parser |
-| V6 drivers | by hand | apps (argument parsing, `echo!`, exit codes), not modules; 538 lines of Roc, perhaps 200 of OCaml, under driver/ |
+| V6 drivers | by hand | apps (argument parsing, `echo!`, exit codes), not modules; 538 lines of Roc, perhaps 200 of OCaml, under commands/ |
 | JsApp, JsMachineSize | not ported | the page stays on the Roc wasm (choice 6); the machine-size check is about Roc's 256-byte copy |
 
 ## 6. Risks
@@ -508,7 +508,7 @@ change; port against one pinned commit per unit, as the middle does.
    *Done (the vm-numbers branch):* oracles/roc/NumberDump.roc and
    scripts/refresh_vm_numbers.shale write oracles/vm/numbers/ (20,334
    lines; two refreshes gave the same bytes), and
-   driver/compare_numbers.ml holds the port to them: 20334 of 20334 (gate
+   checks/compare_numbers.ml holds the port to them: 20334 of 20334 (gate
    3's `vm numbers` line), with the copied lines checked by the VM gate.
    **What it found.** (1) The C library's sin, cos, tan, atan and pow are
    not Roc's: Roc carries its own binary64 algorithms
@@ -543,13 +543,13 @@ change; port against one pinned commit per unit, as the middle does.
    items' is_eq) and F32's methods; port/names.txt spells Canvas.Host's
    `emit!` and the rest without `!`; the library took count_if,
    with_capacity, ends_with, with_ascii_*case, Try.is_ok and F64.to_u8_try.
-   **What holds V3 and V4 now:** driver/compare_numbers.ml calls the
+   **What holds V3 and V4 now:** checks/compare_numbers.ml calls the
    transpiled BuiltinRules.native_called for Math's twelve functions and
    Canvas.normal_heading and direction (20334 of 20334); the rest of V3
    and V4 first runs end to end in lane 5.
 5. **V5 and the drivers, end to end.** Vm and Instructions transpiled
    (`ArrayCall` declared, `Walk`'s equality), js-vm and js-canvas by hand
-   under driver/. The Buffer-backed builder for `local_appended`'s string
+   under commands/. The Buffer-backed builder for `local_appended`'s string
    is lane 6's, by decision (12-12): the transpile marks it instead.
    *Accepted when:* every `.out`, `.counts` (both
    schedules) and `.log` matches: 189 console inputs (the corpus's 73 and
@@ -571,9 +571,9 @@ change; port against one pinned commit per unit, as the middle does.
    `quadratic-string-build` marker sits on each Str.concat growing a value
    List.replace took out, `local_appended`'s and `template_joined`'s
    (port/suspicion.txt). The drivers are hand
-   OCaml: driver/vm_commands.ml holds JsVm.roc's and JsCanvas.roc's bodies
-   (their hosts, options, frames, keys and clicks), driver/js_vm.ml and
-   driver/js_canvas.ml are the commands, and driver/compare_vm.ml runs
+   OCaml: commands/vm_commands.ml holds JsVm.roc's and JsCanvas.roc's bodies
+   (their hosts, options, frames, keys and clicks), commands/js_vm.ml and
+   commands/js_canvas.ml are the commands, and checks/compare_vm.ml runs
    every oracle: gate 3's `vm end to end` line, vm out 189 of 189, vm counts
    189 of 189, vm every counts 189 of 189, vm logs 15 of 15, in 10 to 18 s
    against a 60 s bound. The compare runs each command's own argument

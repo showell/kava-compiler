@@ -529,7 +529,7 @@ header says so:
   below calls, given as the hand printer's own (`TokenLines
   Roc_shaped_token_lines`).
 - What holds the converter: gate 3's **Roc-shaped tree compare**
-  (driver/compare_roc_shaped_trees.ml). Roc's AstLines, transpiled with Ast
+  (checks/compare_roc_shaped_trees.ml). Roc's AstLines, transpiled with Ast
   read as `Roc_shaped_ast` and Parser as `Roc_shaped_parser`
   (`generated/roc_shaped_ast_lines.ml`, `AstLines Roc_shaped_ast_lines`;
   entry `AstLines.resolved_lines_of`), prints `Parser.program_of`'s tree

@@ -73,7 +73,7 @@ function main()
   mkdir(context)
   replace(context .. "/lexer.ml", git_show("", ROC_SHAPED_LEXER_REVISION .. ":compiler/lexer.ml"))
   copy(TOKEN_LINES, context .. "/token_lines.ml")
-  -- transpile.shale checks the names of what it writes (driver/check_names.ml).
+  -- transpile.shale checks the names of what it writes (transpiler/checks/check_names.ml).
   -- kava/roc/Kava.roc's types, as this harness has always read them (the
   -- cut-over layers' every Roc module joins the run as context); generated/'s
   -- own app, oracles/roc/PortTypes.roc, takes only the context its modules import.
@@ -86,17 +86,17 @@ function main()
   end
   mkdir(build .. "/roc")
   mkdir(build .. "/port")
-  mkdir(build .. "/driver")
+  mkdir(build .. "/checks")
   replace(build .. "/dune-project", "(lang dune 3.14)\n")
   for p in glob("roc_builtins/*") do copy(p, build .. "/roc/" .. basename(p)) end
   for p in glob(generated .. "/*.ml") do copy(p, build .. "/port/" .. basename(p)) end
   for p in glob(context .. "/*.ml") do copy(p, build .. "/port/" .. basename(p)) end
   replace(build .. "/port/dune", "; Scratch: the transpiler's output (" .. WHO .. ").\n(library\n (name port)\n (wrapped false)\n (libraries roc)\n " .. STRICT_FLAGS .. ")\n")
-  copy("driver/oracle_compare.ml", build .. "/driver/oracle_compare.ml")
-  copy("driver/compare_resolved_trees.ml", build .. "/driver/compare_resolved_trees.ml")
-  replace(build .. "/driver/dune", "(executable\n (name compare_resolved_trees)\n (modules oracle_compare compare_resolved_trees)\n (libraries port roc)\n " .. STRICT_FLAGS .. ")\n")
-  step("build", run({"dune", "build", "--root", real(build), "./driver/compare_resolved_trees.exe", "@port/check"}, {timeout_ms = 300000, tail = 40, nice = 19}))
-  local compared = step("compare", run({"dune", "exec", "--root", real(build), "--no-build", "./driver/compare_resolved_trees.exe", "--",
+  copy("checks/oracle_compare.ml", build .. "/checks/oracle_compare.ml")
+  copy("checks/compare_resolved_trees.ml", build .. "/checks/compare_resolved_trees.ml")
+  replace(build .. "/checks/dune", "(executable\n (name compare_resolved_trees)\n (modules oracle_compare compare_resolved_trees)\n (libraries port roc)\n " .. STRICT_FLAGS .. ")\n")
+  step("build", run({"dune", "build", "--root", real(build), "./checks/compare_resolved_trees.exe", "@port/check"}, {timeout_ms = 300000, tail = 40, nice = 19}))
+  local compared = step("compare", run({"dune", "exec", "--root", real(build), "--no-build", "./checks/compare_resolved_trees.exe", "--",
     real("oracles/inputs")}, {timeout_ms = 300000, tail = 10}))
   local oracles_compared = 0
   for l in lines(compared.out) do

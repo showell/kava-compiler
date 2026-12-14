@@ -35,11 +35,11 @@ end
 -- Where the step lists part from FOUND_STEPS: "" when KavaProgram.roc's
 -- `Step` union (its text `program_text`; the union is indented inside
 -- `KavaProgram :: [].{`), in order, is FOUND_STEPS' words capitalized,
--- found_of calls its steps in that order (driver/compare_found.ml ranks
+-- found_of calls its steps in that order (checks/compare_found.ml ranks
 -- steps by it, so a reordered call must fail with the union unmoved), and
 -- the printer's `step_word` (FoundLines.roc, its text `printer_text`) gives
 -- each its word. FOUND_STEPS is the steps' one home here; the union is
--- kava's, the words the format's, and driver/compare_found.ml is given
+-- kava's, the words the format's, and checks/compare_found.ml is given
 -- FOUND_STEPS (gates.shale), so a step added or moved in one place shows
 -- in the gates, never as a silent change of kind.
 function step_words_drift(printer_text, program_text)

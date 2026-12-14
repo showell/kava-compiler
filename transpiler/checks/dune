@@ -1,0 +1,16 @@
+; The transpiler's output checked against its names tables (docs/PLAN.md,
+; "Checking the emitted OCaml"), with the fault order check;
+; scripts/transpile.shale and scripts/name_fixtures.shale run it.
+(executable
+ (name check_names)
+ (modules fault_order check_names)
+ (libraries transpiler compiler-libs.common)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
+
+; The names check's fixtures: the reviews' name captures, written with the
+; collision refusals off, each beside its near miss (scripts/name_fixtures.shale).
+(executable
+ (name name_fixtures)
+ (modules name_fixtures)
+ (libraries transpiler)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))

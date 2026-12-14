@@ -110,7 +110,7 @@ type function_number = int
    byte offset. Construction sites: lexer.ml:57, :269-270; patterns:
    ast_lines.ml:42, :84. TEMPORARY DEBT: Kava_tokens.spanned keeps `start`,
    which holds the same number, until the units reading it (about 40
-   sites in generated/, plus driver/compare_reader_strips.ml and
+   sites in generated/, plus checks/compare_reader_strips.ml and
    test/test_transpiler.ml) are written by hand; then it is dropped. The
    same debt holds for the ends: Kava_tokens.spanned's `end_` and the int
    ends Lexer.spanned_tokens gives hold what Lexer.token's `end_offset`
@@ -139,7 +139,7 @@ Roc-shaped converter drops F1, F2, F3 and F6's fields.
   position sits at the offset of a Written token's position in the tree.
 - **F2:** on the uncut parse, the numbers are distinct and run 0 to n-1,
   and every function inside another has a lower number (gate 3's tree
-  invariants, driver/check_tree_invariants.ml).
+  invariants, checks/check_tree_invariants.ml).
 - **F3:** the token at each `operator_position` is the operator (gate 3's
   tree invariants).
 - **F4 (with U7):** the token at each clause node's position is the one
@@ -148,7 +148,7 @@ Roc-shaped converter drops F1, F2, F3 and F6's fields.
 - **F6:** each token's `end_offset` is the byte past its spelling as the
   source shows it, found from the text alone, not from the lexer; and it
   equals its span's end from `Lexer.spanned_tokens` (both in gate 3's token
-  invariants, driver/check_token_invariants.ml). On every trap in the corpus, a node's
+  invariants, checks/check_token_invariants.ml). On every trap in the corpus, a node's
   `start_offset` equals what the Roc's `left_start`, `object_start` or
   `store_parts` finds, and its `end_offset` equals `right_end`'s.
 

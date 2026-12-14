@@ -7,7 +7,7 @@
 --
 --   shale scripts/middle_oracles_gate.shale
 --
--- It needs `dune build` first (driver/oracle_digest.exe), and no
+-- It needs `dune build` first (checks/oracle_digest.exe), and no
 -- roc-js-interpreter checkout but for the freshness line. Each check that
 -- fails stops the run; it prints one `ok   3 middle ...` line a check:
 --
@@ -29,7 +29,7 @@
 --   output, not an older printer's; and KavaProgram.roc's Step union at the
 --   MANIFEST's commit, and the printer's step_word, are
 --   scripts/found_format.shale's FOUND_STEPS, in order (their one home,
---   which gates.shale gives driver/compare_found.ml); with no
+--   which gates.shale gives checks/compare_found.ml); with no
 --   roc-js-interpreter checkout, the steps are skipped with a line. The
 --   printer's steps are KavaProgram.found_of, the prefix KavaProgram.read
 --   goes on from, so every Found is read's own;
@@ -103,7 +103,7 @@ function manifest_refused_at(step)
 end
 
 function check_digest()
-  local r = run({"dune", "exec", "--root", ".", "--no-build", "driver/oracle_digest.exe", "--", PROGRAMS}, {timeout_ms = 120000, tail = 5})
+  local r = run({"dune", "exec", "--root", ".", "--no-build", "checks/oracle_digest.exe", "--", PROGRAMS}, {timeout_ms = 120000, tail = 5})
   local m = re_find(r.out, "files (\\d+) under " .. PROGRAMS .. "; digest ([0-9a-f]+)")
   if r.code ~= 0 or m == nil then
     print(r.out)

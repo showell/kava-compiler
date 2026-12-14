@@ -1,0 +1,16 @@
+; The checks gates.shale runs (hand-written, not generated): the oracle
+; compares, the invariant checks, the cut fuzz and the oracles' digest.
+; They run the compiler's OCaml as roc-js-interpreter's kava binary runs the
+; Roc, for the oracles. oracle_compare is their shared reading and
+; comparing, a library since commands/resolve_corpus.ml reads inputs with it.
+(library
+ (name oracle_compare)
+ (modules oracle_compare)
+ (libraries roc)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
+
+(executables
+ (names compare_resolved_trees compare_roc_shaped_trees check_token_invariants check_tree_invariants oracle_digest fuzz_cuts compare_reader_strips compare_found compare_bytecode compare_numbers compare_vm)
+ (modules compare_resolved_trees compare_roc_shaped_trees check_token_invariants check_tree_invariants oracle_digest fuzz_cuts compare_reader_strips compare_found compare_bytecode compare_numbers compare_vm)
+ (libraries compiler port roc oracle_compare vm_commands)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))

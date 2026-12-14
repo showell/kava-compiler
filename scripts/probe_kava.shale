@@ -17,7 +17,7 @@
 -- scripts/transpile.shale on the unit's modules into that folder's
 -- generated/. The transpile writes nothing while any module is refused; with
 -- none refused, it builds the output and runs the names check and the fault
--- order check (driver/check_names.ml) on it, as every transpile does. The
+-- order check (transpiler/checks/check_names.ml) on it, as every transpile does. The
 -- table it prints is docs/MIDDLE.md's probe table: a module's refusals, or
 -- `written` once the whole unit passed. The transpile's own report is kept
 -- in the scratch folder's transpile.out.
@@ -31,7 +31,7 @@ const CHECKOUT = "probe" .. re_replace(real("."), "[^A-Za-z0-9]+", "-")
 -- Ast is the Roc-shaped tree beside the hand Ast (port/module_names.txt).
 const U12_MODULES = "Ast,Edits,KavaTypes,KavaChecks,KavaCostSize,KavaCoercions,KavaTypingSyntax,KavaState,KavaReaderSyntax,KavaTypingAliases,KavaReaderAnnotations,KavaReaderClaims,KavaReaderExpects,KavaReaderFunctions,KavaReaderHolds,KavaReaderUses,KavaReaderGrammar,KavaReader"
 -- The reader, and what kava's strip mode applies its edits with
--- (KavaOutput.output_of): the end-to-end gate's (driver/compare_reader_strips.ml).
+-- (KavaOutput.output_of): the end-to-end gate's (checks/compare_reader_strips.ml).
 const U12_ENTRIES = "KavaReader.program\nEdits.text_with\nKavaState.expect_statements\n"
 const U3_MODULES = U12_MODULES .. ",KavaOwnershipTypes,KavaOwnershipPaths,KavaOwnershipNames,KavaOwnershipHolds,KavaOwnershipHandlings,KavaOwnershipScopes,KavaOwnershipWalk,KavaOwnership,KavaOwnershipExpects"
 const U3_ENTRIES = U12_ENTRIES .. "KavaOwnership.tree_of\nKavaOwnership.found_in\nKavaOwnershipExpects.expects_read_only\n"

@@ -2,8 +2,8 @@
 -- scripts/time_parse.shale: milestone 7's timing, recorded, not raced: the
 -- corpus's inputs (oracles/inputs) parsed and resolved, one process per
 -- input, by roc-js-interpreter's kava dev build (its `tree` mode) and by the
--- OCaml native build (driver/tree.exe), wall time summed over the inputs, a
--- few runs; then the OCaml once in one process (driver/compare_resolved_trees,
+-- OCaml native build (commands/tree.exe), wall time summed over the inputs, a
+-- few runs; then the OCaml once in one process (checks/compare_resolved_trees,
 -- which also compares). From the repository's root:
 --
 --   shale scripts/time_parse.shale            3 runs
@@ -53,8 +53,8 @@ function main()
   local exe = nil
   for l in lines(b.out) do if starts_with(l, "exe\t") then exe = sub(l, 5) end end
   if b.code ~= 0 or exe == nil then fail(WHO .. ": roc-js-interpreter's tools/roc_build.shale could not build kava") end
-  must(run({"dune", "build", "--root", ".", "./driver/tree.exe", "./driver/compare_resolved_trees.exe"}, {timeout_ms = 300000, tail = 20, nice = 19}))
-  local tree = real("_build/default/driver/tree.exe")
+  must(run({"dune", "build", "--root", ".", "./commands/tree.exe", "./checks/compare_resolved_trees.exe"}, {timeout_ms = 300000, tail = 20, nice = 19}))
+  local tree = real("_build/default/commands/tree.exe")
   local files = inputs()
   local texts = {}
   for p in files do push(texts, read(p)) end
@@ -73,7 +73,7 @@ function main()
     end
     print("run " .. k .. ": Roc dev " .. roc_ms .. " ms, OCaml native " .. ocaml_ms .. " ms (one process per input)")
   end
-  local whole = run({real("_build/default/driver/compare_resolved_trees.exe"), "oracles/inputs"}, {timeout_ms = 120000, tail = 2, want = WANT})
+  local whole = run({real("_build/default/checks/compare_resolved_trees.exe"), "oracles/inputs"}, {timeout_ms = 120000, tail = 2, want = WANT})
   print("OCaml native, one process, all inputs (with the compare): " .. whole.ms .. " ms: " .. trim(whole.out))
   print("load after: " .. box_load())
   return nil

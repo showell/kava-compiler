@@ -32,7 +32,7 @@
 -- against a name capture, docs/GATES.md): OUT_ML's .ml files with the
 -- staged ones over them (a full run, with no `modules`: the staged ones
 -- alone) are built in RUN_DIR/check with the support library and their
--- context, and driver/check_names.exe holds every identifier in them to
+-- context, and transpiler/checks/check_names.exe holds every identifier in them to
 -- the .names table main.exe wrote beside each. Only when the check passes
 -- are the staged files copied into OUT_ML (a full run replaces its .ml and
 -- .names); a refusal, a build
@@ -233,7 +233,7 @@ function build_and_check_names()
   if exists(build) then remove_tree(build) end
   mkdir(build .. "/roc")
   mkdir(build .. "/port")
-  mkdir(build .. "/driver")
+  mkdir(build .. "/checks")
   replace(build .. "/dune-project", "(lang dune 3.14)\n")
   for p in glob("roc_builtins/*") do copy(p, build .. "/roc/" .. basename(p)) end
   if CONTEXT ~= "" then
@@ -274,15 +274,15 @@ function build_and_check_names()
   end
   for p in glob(CANDIDATE .. "/*.ml") do copy(p, build .. "/port/" .. basename(p)) end
   replace(build .. "/port/dune", "; Scratch: the transpiler's output, for the names check (" .. WHO .. ").\n(library\n (name port)\n (wrapped false)\n (libraries roc)\n " .. STRICT_FLAGS .. ")\n")
-  copy("driver/check_names.ml", build .. "/driver/check_names.ml")
-  copy("driver/fault_order.ml", build .. "/driver/fault_order.ml")
-  copy("transpiler/provenance.ml", build .. "/driver/provenance.ml")
+  copy("transpiler/checks/check_names.ml", build .. "/checks/check_names.ml")
+  copy("transpiler/checks/fault_order.ml", build .. "/checks/fault_order.ml")
+  copy("transpiler/provenance.ml", build .. "/checks/provenance.ml")
   -- The Can check's reader and its dependencies (transpiler/can_bindings.ml).
-  for m in {"span", "tool_output", "flat_tree", "can_bindings"} do copy("transpiler/" .. m .. ".ml", build .. "/driver/" .. m .. ".ml") end
-  replace(build .. "/driver/dune", "(executable\n (name check_names)\n (modules span tool_output flat_tree can_bindings provenance fault_order check_names)\n (libraries compiler-libs.common)\n " .. STRICT_FLAGS .. ")\n")
-  local built = run({"dune", "build", "--root", real(build), "./driver/check_names.exe", "@port/check"}, {timeout_ms = 300000, tail = 40, nice = 19})
+  for m in {"span", "tool_output", "flat_tree", "can_bindings"} do copy("transpiler/" .. m .. ".ml", build .. "/checks/" .. m .. ".ml") end
+  replace(build .. "/checks/dune", "(executable\n (name check_names)\n (modules span tool_output flat_tree can_bindings provenance fault_order check_names)\n (libraries compiler-libs.common)\n " .. STRICT_FLAGS .. ")\n")
+  local built = run({"dune", "build", "--root", real(build), "./checks/check_names.exe", "@port/check"}, {timeout_ms = 300000, tail = 40, nice = 19})
   if built.code ~= 0 then print(built.out) fail(WHO .. ": the generated .ml files don't build, so their names can't be checked (above)") end
-  local checked = run({"dune", "exec", "--root", real(build), "--no-build", "./driver/check_names.exe", "--",
+  local checked = run({"dune", "exec", "--root", real(build), "--no-build", "./checks/check_names.exe", "--",
     real(build .. "/_build/default/port/.port.objs/byte"), real(CANDIDATE), real(RUN_DIR .. "/app.types"), real(RUN_DIR .. "/run.flat")}, {timeout_ms = 120000, tail = 60})
   print(checked.out)
   if checked.code ~= 0 then fail(WHO .. ": the names check failed (above): a name in the output reaches the wrong binder, or has no table, or two parts that may raise Fault sit in a construct of unspecified order; " .. OUT_ML .. " is unchanged, the output is in " .. STAGED) end
