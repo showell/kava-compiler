@@ -393,6 +393,17 @@ function main()
     fail(WHO .. ": 2 stack-safe lint failed")
   end
   print("ok   2 " .. sub(stack_line.text, 6))
+  -- The stale-read lint (scripts/stale_read_lint.shale): a machine or store
+  -- read after an operation consumed it, each reviewed hit named with its
+  -- reason; the machine mutates in place since P3, so such a read sees the
+  -- new state. Its header says what it can't see. About 0.2 s.
+  local stale = run({"shale", "scripts/stale_read_lint.shale"}, {timeout_ms = 60000, tail = 40})
+  local stale_line = re_find(stale.out, "\\d+ hit\\(s\\), 0 not reviewed; [^\n]*")
+  if stale.ended ~= "exit" or stale.code ~= 0 or stale_line == nil then
+    print(stale.out)
+    fail(WHO .. ": 2 stale-read lint failed")
+  end
+  print("ok   2 stale-read lint: " .. stale_line.text)
   oracle_gate()
   -- The fault-text inventory (scripts/fault_texts.shale): every fault text
   -- front_end/ declares has an oracle, or an excuse it names; a stop fails.

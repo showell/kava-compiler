@@ -72,19 +72,20 @@ const CLIFF_GROWTH_BOUND = 32
 -- so the noise in a CPU time stays small beside it.
 const PROBES = {
   {file = "array_walk.js", n = 5000, timed = false},
-  {file = "length_walk.js", n = 20000, timed = true},
-  {file = "index_walk.js", n = 10000, timed = true},
-  {file = "char_code_walk.js", n = 20000, timed = true},
+  {file = "length_walk.js", n = 60000, timed = true},
+  {file = "index_walk.js", n = 30000, timed = true},
+  {file = "char_code_walk.js", n = 50000, timed = true},
   {file = "append_local.js", n = 15000, timed = false},
   {file = "append_assign.js", n = 15000, timed = false},
   {file = "append_captured.js", n = 7500, timed = false},
   {file = "append_field.js", n = 10000, timed = false},
   {file = "append_template.js", n = 7500, timed = false},
-  {file = "index_of_scan.js", n = 40000, timed = true},
+  {file = "index_of_scan.js", n = 100000, timed = true},
   {file = "built_text_method_walk.js", n = 3750, timed = false},
-  {file = "array_early_hit.js", n = 5000, timed = true},
+  {file = "array_early_hit.js", n = 12000, timed = true},
   -- 4N is exactly the 1000-level limit of nesting an array may have to
-  -- become text; the old ancestor scan showed in words (7.6).
+  -- become text; the old ancestor scan showed in words (7.6). The probe
+  -- converts 40 times so the build's first collection is noise.
   {file = "array_text_nesting.js", n = 250, timed = false},
 }
 
