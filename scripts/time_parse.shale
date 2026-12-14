@@ -1,6 +1,6 @@
 -- budget: steps=400000000 arena_bytes=1073741824 programs=20000 reads=50000 read_bytes=1073741824
 -- scripts/time_parse.shale: milestone 7's timing, recorded, not raced: the
--- corpus's inputs (oracles/inputs) parsed and resolved, one process per
+-- corpus's inputs (oracles/front_end/inputs) parsed and resolved, one process per
 -- input, by roc-js-interpreter's kava dev build (its `tree` mode) and by the
 -- OCaml native build (commands/tree.exe), wall time summed over the inputs, a
 -- few runs; then the OCaml once in one process (checks/compare_resolved_trees,
@@ -39,7 +39,7 @@ end
 
 function inputs()
   local found = {}
-  for p in sort(glob("oracles/inputs/**/*.js")) do push(found, p) end
+  for p in sort(glob("oracles/front_end/inputs/**/*.js")) do push(found, p) end
   return found
 end
 
@@ -73,7 +73,7 @@ function main()
     end
     print("run " .. k .. ": Roc dev " .. roc_ms .. " ms, OCaml native " .. ocaml_ms .. " ms (one process per input)")
   end
-  local whole = run({real("_build/default/checks/compare_resolved_trees.exe"), "oracles/inputs"}, {timeout_ms = 120000, tail = 2, want = WANT})
+  local whole = run({real("_build/default/checks/compare_resolved_trees.exe"), "oracles/front_end/inputs"}, {timeout_ms = 120000, tail = 2, want = WANT})
   print("OCaml native, one process, all inputs (with the compare): " .. whole.ms .. " ms: " .. trim(whole.out))
   print("load after: " .. box_load())
   return nil

@@ -9,7 +9,7 @@
 --
 -- It finds every fault text front_end/ declares (declared_faults, below,
 -- says how it recognizes one) and gives each oracle fault line (the
--- `fault` lines of the resolved `.tree` files under oracles/inputs) to
+-- `fault` lines of the resolved `.tree` files under oracles/front_end/inputs) to
 -- the one declared text that matches it whole most specifically
 -- (attributed, below; a tie fails), so a text's `.*` can't claim another
 -- site's line. Then it asks of each declared text whether it owns an
@@ -32,7 +32,7 @@
 -- fails. The counts move as the code does, so none is held.
 
 const WHO = "scripts/fault_texts.shale"
-const INPUTS = "oracles/inputs"
+const INPUTS = "oracles/front_end/inputs"
 -- The compiler's functions whose arms' literals are fault texts, each by
 -- its file; one no longer defined there fails the run.
 const FAULT_TEXTS = {"class_desugaring.ml class_refusal", "shared_refusal.ml refusal_text", "parser_basics.ml unsupported_word", "parser_basics.ml class_redeclared"}
@@ -462,7 +462,7 @@ function main()
       if e.kind == "test only" and not tested then push(findings, d.place .. " " .. d.pattern .. ": allowed() says test only, but test/test_compiler.ml doesn't hold it") end
       counts[e.kind] = counts[e.kind] + 1
     elseif tested then
-      push(findings, d.place .. " " .. d.pattern .. ": only test/test_compiler.ml holds it; give it an oracle (oracles/extra), or an allowed() entry with its reason")
+      push(findings, d.place .. " " .. d.pattern .. ": only test/test_compiler.ml holds it; give it an oracle (oracles/front_end/extra), or an allowed() entry with its reason")
     else
       push(findings, d.place .. " " .. d.pattern .. ": no oracle and no test holds it")
     end

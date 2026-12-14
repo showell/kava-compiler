@@ -45,7 +45,7 @@ use("./scripts/found_format.shale")
 
 const WHO = "gates.shale"
 const SOURCE = "repos:roc-js-interpreter"
-const MANIFEST = "oracles/MANIFEST"
+const MANIFEST = "oracles/front_end/MANIFEST"
 const COVERAGE = arg("coverage", false)
 const ROC_TYPES = arg("roc_types", "")
 const ROC_SOURCE = arg("source", "")
@@ -150,22 +150,22 @@ function manifest_value(name)
   return nil
 end
 
--- Gate 3's first check: oracles/inputs and oracles/extra are what the
+-- Gate 3's first check: oracles/front_end/inputs and oracles/front_end/extra are what the
 -- refresh wrote and read, their digest (checks/oracle_digest.exe) the
 -- manifest's, so no input or oracle was edited, added or taken away by
 -- hand, and no extra input was changed without a refresh.
 function check_digest()
-  local r = run({"dune", "exec", "--root", ".", "--no-build", "checks/oracle_digest.exe", "--", "oracles/inputs", "oracles/extra"}, {timeout_ms = 120000, tail = 5})
-  local m = re_find(r.out, "files (\\d+) under oracles/inputs, (\\d+) under oracles/extra; digest ([0-9a-f]+)")
+  local r = run({"dune", "exec", "--root", ".", "--no-build", "checks/oracle_digest.exe", "--", "oracles/front_end/inputs", "oracles/front_end/extra"}, {timeout_ms = 120000, tail = 5})
+  local m = re_find(r.out, "files (\\d+) under oracles/front_end/inputs, (\\d+) under oracles/front_end/extra; digest ([0-9a-f]+)")
   if r.code ~= 0 or m == nil then
     print(r.out)
     fail(WHO .. ": 3 oracle digest failed")
   end
   if m.groups[1] ~= manifest_value("files") then
-    fail(WHO .. ": 3 oracle digest: " .. m.groups[1] .. " files under oracles/inputs, but " .. MANIFEST .. " says " .. manifest_value("files"))
+    fail(WHO .. ": 3 oracle digest: " .. m.groups[1] .. " files under oracles/front_end/inputs, but " .. MANIFEST .. " says " .. manifest_value("files"))
   end
   if m.groups[3] ~= manifest_value("digest") then
-    fail(WHO .. ": 3 oracle digest: oracles/inputs or oracles/extra differs from the refresh's (" .. MANIFEST .. "'s digest); an oracle was edited by hand, or an extra input changed without a refresh: run scripts/refresh_oracles.shale")
+    fail(WHO .. ": 3 oracle digest: oracles/front_end/inputs or oracles/front_end/extra differs from the refresh's (" .. MANIFEST .. "'s digest); an oracle was edited by hand, or an extra input changed without a refresh: run scripts/refresh_oracles.shale")
   end
   print("ok   3 oracle digest: " .. m.groups[1] .. " oracle files and " .. m.groups[2] .. " extra inputs as the refresh left them (" .. r.ms .. " ms)")
   return nil
@@ -175,7 +175,7 @@ end
 -- and the inputs compared are as many as the manifest's `inputs` line says.
 function compare_oracle(what, driver, bound_ms)
   local expected = parse_int(manifest_value("inputs"))
-  local r = run({"dune", "exec", "--root", ".", "--no-build", driver, "--", "oracles/inputs"}, {timeout_ms = 120000, tail = 10})
+  local r = run({"dune", "exec", "--root", ".", "--no-build", driver, "--", "oracles/front_end/inputs"}, {timeout_ms = 120000, tail = 10})
   local m = re_find(r.out, what .. ": (\\d+) of (\\d+) match")
   if r.code ~= 0 or m == nil then
     print(r.out)
@@ -207,7 +207,7 @@ function oracle_gate()
   -- its every field and tag, printed by the generated AstLines, against
   -- the same oracles (checks/compare_roc_shaped_trees.ml).
   compare_oracle("Roc-shaped trees", "checks/compare_roc_shaped_trees.exe", ROC_SHAPED_COMPARE_BOUND_MS)
-  local r = run({"dune", "exec", "--root", ".", "--no-build", "checks/check_token_invariants.exe", "--", "oracles/inputs"}, {timeout_ms = 120000, tail = 10})
+  local r = run({"dune", "exec", "--root", ".", "--no-build", "checks/check_token_invariants.exe", "--", "oracles/front_end/inputs"}, {timeout_ms = 120000, tail = 10})
   local m = re_find(r.out, "token invariants: [^\n]*")
   if r.code ~= 0 or m == nil then
     print(r.out)
@@ -216,14 +216,14 @@ function oracle_gate()
   print("ok   3 " .. m.text .. " (" .. r.ms .. " ms)")
   -- The facts the front end adds for the middle (docs/READ.md), held on
   -- every input's tree (checks/check_tree_invariants.ml).
-  local t = run({"dune", "exec", "--root", ".", "--no-build", "checks/check_tree_invariants.exe", "--", "oracles/inputs"}, {timeout_ms = 120000, tail = 10})
+  local t = run({"dune", "exec", "--root", ".", "--no-build", "checks/check_tree_invariants.exe", "--", "oracles/front_end/inputs"}, {timeout_ms = 120000, tail = 10})
   local tm = re_find(t.out, "tree invariants: [^\n]*")
   if t.code ~= 0 or tm == nil then
     print(t.out)
     fail(WHO .. ": 3 tree invariants failed")
   end
   print("ok   3 " .. tm.text .. " (" .. t.ms .. " ms)")
-  local f = run({"dune", "exec", "--root", ".", "--no-build", "checks/fuzz_cuts.exe", "--", tostring(CUT_EVERY), "oracles/inputs"}, {timeout_ms = 120000, tail = 10})
+  local f = run({"dune", "exec", "--root", ".", "--no-build", "checks/fuzz_cuts.exe", "--", tostring(CUT_EVERY), "oracles/front_end/inputs"}, {timeout_ms = 120000, tail = 10})
   local fm = re_find(f.out, "cut fuzz: [^\n]*")
   if f.code ~= 0 or fm == nil then
     print(f.out)

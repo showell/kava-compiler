@@ -57,19 +57,19 @@ values come from Roc's repl or Roc's source, never from the library's own
 output. test/test_compiler.ml's fault texts and positions are written by
 hand, read from the Roc's source but never run by Roc. Every fault text
 the compiler declares that kava can be given has an oracle too
-(`oracles/extra` holds an input for each the corpus never raises), and
+(`oracles/front_end/extra` holds an input for each the corpus never raises), and
 gate 3's fault-text inventory holds that: all but three of 113. Two are
 "test only", the NUL byte and a source that is not UTF-8, since kava
 takes its text as arguments, which can hold neither; their hand-written
 expectations are the only check. The third is never raised (below).
 
 **3. Oracle compare.** First the digest: `checks/oracle_digest.exe` hashes
-every file under `oracles/inputs` and `oracles/extra` (its path and bytes;
+every file under `oracles/front_end/inputs` and `oracles/front_end/extra` (its path and bytes;
 so an extra input edited and not refreshed fails too), and the gate fails
 unless that is the `digest` line `scripts/refresh_oracles.shale` wrote into
-`oracles/MANIFEST`, so an input or oracle edited, added or taken away by
+`oracles/front_end/MANIFEST`, so an input or oracle edited, added or taken away by
 hand is caught before anything is compared; the files counted must be the
-manifest's `files` too. Then, for each input under `oracles/inputs`, the
+manifest's `files` too. Then, for each input under `oracles/front_end/inputs`, the
 OCaml port prints its resolved tree (or the first fault, the lexer's or the
 parser's, with its position), and it is compared byte for byte with the
 `.tree` oracle beside the input (`checks/compare_resolved_trees.exe`,
@@ -79,7 +79,7 @@ they first differ, and that line from each side. It stops at
 the first file that fails and says how many passed before it. It refuses
 a folder holding any file that is neither an input nor an input's oracle
 (an orphan). The gate fails unless the inputs compared are as many as
-`oracles/MANIFEST`'s `inputs` line says, that is above 0, and every one
+`oracles/front_end/MANIFEST`'s `inputs` line says, that is above 0, and every one
 matched.
 
 Then **the Roc-shaped trees** (`checks/compare_roc_shaped_trees.exe`, the
@@ -97,8 +97,8 @@ naming the first differing line.
 
 Then **the token invariants**, which need no oracle
 (`checks/check_token_invariants.exe`, its header states each rule): every
-input under `oracles/inputs` (which holds the refreshed copies of
-`oracles/extra`, so each input is read once) is lexed, and each token
+input under `oracles/front_end/inputs` (which holds the refreshed copies of
+`oracles/front_end/extra`, so each input is read once) is lexed, and each token
 must agree with its source. Its line and column name one byte of the text;
 the source there is the token (a name's spelling; a punctuator's, which
 must be on the check's own list of punctuators and the longest of them the
@@ -124,7 +124,7 @@ its spelling as the source shows it, found from the text, not the lexer
 `end_offset` one byte too far, failed naming the token and both bytes).
 Then **the tree invariants**, which need no oracle either
 (`checks/check_tree_invariants.exe`, its header states each rule): every
-input under `oracles/inputs` the parser accepts must hold the facts the
+input under `oracles/front_end/inputs` the parser accepts must hold the facts the
 front end adds for the middle (docs/READ.md, "The front-end changes").
 F2: its functions' numbers are distinct and run 0 to n-1 (planted: a
 class's maker given the default constructor's number failed it at
@@ -183,7 +183,7 @@ added where it is raised, by its start); a tie fails. So a text with
 `^`-joined parts (`expected .*, found .*`) can't count another site's line
 as its own; until cleanup-3's review it could, and name_here's "expected
 a name to declare" counted as held while no oracle held it (it has
-`oracles/extra/parser-name-to-declare-missing.js` now). The tests'
+`oracles/front_end/extra/parser-name-to-declare-missing.js` now). The tests'
 literals are given out the same way. The script's allowed() excuses
 three, exactly, each with its reason: two
 "test only", which test/test_compiler.ml must hold, and "a program that
@@ -456,7 +456,7 @@ piece's opening place, columns in bytes) beside its near miss. The
 unresolved trees held nothing more than which of Parser and Resolve a
 wrong slot came from. Faults lost nothing: a resolved tree
 prints the lexer's or the parser's fault with its position, and the
-lexer-fault inputs in `oracles/extra` keep their `.tree` oracles.
+lexer-fault inputs in `oracles/front_end/extra` keep their `.tree` oracles.
 The resolved oracles are written with the `Core` library only
 (`Parser.program_of(text, Core)` in the Roc; in the port too, through
 `Ast_lines.resolved_lines` and `Front_end.resolved_program`), so
@@ -547,7 +547,7 @@ runs only when asked. `gates.shale` checks cheaply whether it should be:
 it compares the files the oracles depend on (the parser's eight, the two
 printers, KavaPortOracles, KavaOwnership and Edits for the blanking,
 kava's app Kava.roc, and roc-version, the pinned Roc) and the corpus's
-folders, at the commit `oracles/MANIFEST` names, with the local
+folders, at the commit `oracles/front_end/MANIFEST` names, with the local
 roc-js-interpreter checkout's local `master` branch, as it stands. The
 gates never fetch or merge, and a fetch alone moves `origin/master`, not
 `master`, so the line names the commit it compared. If
@@ -706,7 +706,7 @@ in speed too.
 - each tree node kind (from the resolved `.tree` oracles), with its count,
   and the attribute values that are tags (operators, slots, spellings and
   the like), each under its node kind and field;
-- the kinds `oracles/DECLARED` lists that never appear. `DECLARED` is read
+- the kinds `oracles/front_end/DECLARED` lists that never appear. `DECLARED` is read
   from the tree printer's source when the oracles are written.
 
 (The fault texts declared against those seen were its section until
@@ -736,7 +736,7 @@ takes about 40 s.
   into a fresh build folder under build:scratch (never `_build`), wall
   and CPU, since dune builds on both cores.
 - **front end:** commands/resolve_corpus.exe parsing and resolving every
-  input under oracles/inputs in one process, with no compare.
+  input under oracles/front_end/inputs in one process, with no compare.
 - **vm:** each program of roc-js-interpreter's js/bench (fib.js is
   fib(22)), commands/js_vm.exe against Roc's js-vm, and Roc's CPU over
   ours. Roc's side is js-vm's release build when roc-js-interpreter's build

@@ -65,7 +65,7 @@ layer above them matched its own; then they retired, by the policy "a
 layer's oracle retires once the next layer matches its own; the final
 layer's oracle stays as the end-to-end proof" (docs/GATES.md, gate 3).
 kava's modes for them stay in roc-js-interpreter. `oracles/README.md` says
-the layout; `oracles/MANIFEST` names the roc-js-interpreter commit and the
+the layout; `oracles/front_end/MANIFEST` names the roc-js-interpreter commit and the
 kava build that wrote them.
 
 The inputs are every `.js` file in `js/tests` and `js/tests/refused`, and
@@ -1244,12 +1244,12 @@ keep the old prefixed names as locals; Ast's `Rstr.t`, which is `string`.
 
 ## Handoff: the gates hardened (the gates-harden branch)
 
-**Done.** Gate 3 gained an oracle digest over oracles/inputs and
-oracles/extra, the token invariants (an oracle-free check of every
+**Done.** Gate 3 gained an oracle digest over oracles/front_end/inputs and
+oracles/front_end/extra, the token invariants (an oracle-free check of every
 input's tokens, punctuator splitting included), the cut fuzz, a time
 bound on the compare, and stricter counts (matched == total == MANIFEST's
 inputs > 0, files, no orphans). Every fault text kava can be given has an
-oracle beside a near miss (oracles/extra). Freshness watches Kava.roc,
+oracle beside a near miss (oracles/front_end/extra). Freshness watches Kava.roc,
 roc-version and the corpus. docs/GATES.md has each check and its plant.
 
 **Held counts:** markers 0; number report 42 (other raise 6 new);
@@ -1384,7 +1384,7 @@ each oracle line to the one most specific declared text that matches it
 whole (a tie fails), so its counts are true: the "110 in an oracle"
 above had counted name_here's "expected .*, found .*" by other sites'
 lines. name_here's reachable "expected" text has an oracle now
-(oracles/extra/parser-name-to-declare-missing.js, beside its near miss),
+(oracles/front_end/extra/parser-name-to-declare-missing.js, beside its near miss),
 so the counts are again 113 declared, 110 in an oracle, 2 test only, 1
 never, each now owned.
 

@@ -1,10 +1,21 @@
 # The oracles
 
-What roc-js-interpreter's `kava` binary prints for the parser's corpus,
-which the OCaml port is held to byte for byte. Written by
-`scripts/refresh_oracles.shale`; never edited by hand.
+What roc-js-interpreter's programs print, which the OCaml port is held to
+byte for byte, one folder for each part of the compiler:
 
-- `inputs/` mirrors roc-js-interpreter's folders. Each input is a file
+- `front_end/`: the front end's (the lexer, parser and resolver);
+- `middle/`, with `found-extra/`: the middle layers';
+- `vm/`, with `vm-extra/`: the bytecode compiler's and the VM's;
+- `roc/`: the Roc printers that wrote some of them.
+
+None is edited by hand; each part's refresh script writes it.
+
+## The front end's oracles (`front_end/`)
+
+What roc-js-interpreter's `kava` binary prints for the parser's corpus.
+Written by `scripts/refresh_oracles.shale`; never edited by hand.
+
+- `front_end/inputs/` mirrors roc-js-interpreter's folders. Each input is a file
   whose name ends in `.js`, and beside it is its oracle, `<input>.tree`:
   kava's `tree` mode on the input's text, the resolved tree or the first
   fault (format `kava-tree 1`, in the header of roc-js-interpreter's
@@ -15,8 +26,8 @@ which the OCaml port is held to byte for byte. Written by
 - A `.kava` program gives the texts its parser reads (kava's `blanked`
   mode, format `kava-blanked 1`): `<program>.kava.ExpectsAsCode.js`, and
   `<program>.kava.ExpectsCut.js` when that text differs. A program with
-  one text (no `expect` in it) is listed in `MANIFEST` as `one-text`.
-- `extra/` holds this repository's own inputs, written by hand for paths
+  one text (no `expect` in it) is listed in `front_end/MANIFEST` as `one-text`.
+- `front_end/extra/` holds this repository's own inputs, written by hand for paths
   the corpus never takes: one small `.js` per fault path of Lexer.roc
   (`lexer-*`; all the corpus's faults come from the parser), a few lexer
   rules no corpus input holds (a `\r\n` line break, a tab's column, an
@@ -24,19 +35,19 @@ which the OCaml port is held to byte for byte. Written by
   cuts off beside one a newline does), and one per
   parser or class refusal the corpus never raises (`parser-*`, `class-*`),
   each beside its accepted near miss (`<name>-near-miss.js`). The refresh
-  copies each to `inputs/extra/` and writes its oracle beside it, as for
+  copies each to `front_end/inputs/extra/` and writes its oracle beside it, as for
   any input; each holds its fault, with its position. Two
   paths share the why "a string that never ends" (a newline or the end in
   a string, and the end straight after a backslash), so both have an input.
   The NUL-byte fault has none: kava takes the text as arguments, which
   cannot hold a NUL byte.
-- `MANIFEST` names the roc-js-interpreter commit and the kava build (its
+- `front_end/MANIFEST` names the roc-js-interpreter commit and the kava build (its
   build-cache key) that wrote them, the modules they depend on
   (`watched`, which gates.shale's freshness line reads), the source
-  folders, the counts, the digest of `inputs/` and `extra/` (gate 3 checks it, so a
+  folders, the counts, the digest of `front_end/inputs/` and `front_end/extra/` (gate 3 checks it, so a
   hand edit here fails the gates), and each `.kava` program the reader refuses with
   its refusal (not an input, since it never reaches the parser).
-- `DECLARED` lists the node kinds and tags the tree printer can print, read from their source, for `scripts/oracle_coverage.shale`.
+- `front_end/DECLARED` lists the node kinds and tags the tree printer can print, read from their source, for `scripts/oracle_coverage.shale`.
 
 ## The middle layers' oracles (`middle/`)
 
@@ -53,7 +64,7 @@ section 3): what kava writes for each KavaScript program. Written by
   this repository's `found-extra/*.kava`, programs written to exercise the
   ownership rules on purpose (a refusal at each of U3's steps, named
   `<refusal>.kava`, beside its accepted `<refusal>-near-miss.kava`, as
-  `extra/` names them), with the same files beside each.
+  `front_end/extra/` names them), with the same files beside each.
 - Beside each, for each mode, `strip` and `checked`: `<path>.<mode>.js`,
   kava's JavaScript when it exits 0, or `<path>.<mode>.refusal`, its line
   `kava: <why> (line <n>, column <n>)` when it exits 1. kava is given the

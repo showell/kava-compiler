@@ -12,7 +12,7 @@
 --   fresh build folder of its own under build:scratch (never _build), wall
 --   and CPU, since dune builds on both cores;
 -- - front end: commands/resolve_corpus.exe parsing and resolving every input
---   under oracles/inputs in one process, no compare;
+--   under oracles/front_end/inputs in one process, no compare;
 -- - vm: each program of roc-js-interpreter's js/bench (fib.js is fib(22)),
 --   this repository's js_vm against Roc's js-vm, each one's CPU time and
 --   Roc's over ours. Roc's side is js-vm's release build when
@@ -82,7 +82,7 @@ function main()
   cpus = {}
   local said = nil
   for k = 1, RUNS do
-    local r = timed({resolve, "oracles/inputs"}, "resolve_corpus.exe")
+    local r = timed({resolve, "oracles/front_end/inputs"}, "resolve_corpus.exe")
     said = trim(r.out)
     push(walls, r.ms)
     push(cpus, r.cpu_ms)

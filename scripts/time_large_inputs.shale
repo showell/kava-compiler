@@ -44,12 +44,12 @@ function main()
   must(run({"dune", "build", "--root", ".", "./commands/tree.exe"}, {timeout_ms = 300000, tail = 20, nice = 19}))
   local tree = real("_build/default/commands/tree.exe")
   local sized = {}
-  for p in glob("oracles/inputs/**/*.js") do push(sized, {size = #read(p), path = p}) end
+  for p in glob("oracles/front_end/inputs/**/*.js") do push(sized, {size = #read(p), path = p}) end
   local order = {}
   for x in sized do push(order, string_pad(x.size) .. "\t" .. x.path) end
   order = sort(order)
   local picks = last(order, LARGEST)
-  push(picks, "0\toracles/inputs/js/tests/01-hello.js")
+  push(picks, "0\toracles/front_end/inputs/js/tests/01-hello.js")
   for line in picks do
     local p = split(line, "\t")[2]
     local text = read(p)

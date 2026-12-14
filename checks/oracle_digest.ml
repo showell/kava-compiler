@@ -1,7 +1,7 @@
 (* Hand-written, not generated. The digest of the oracle folders, which
-   scripts/refresh_oracles.shale writes into oracles/MANIFEST and gate 3
+   scripts/refresh_oracles.shale writes into oracles/front_end/MANIFEST and gate 3
    checks, so a hand edit to any input or oracle (or a file added or taken
-   away) fails the gate. Given oracles/extra too, it covers the hand-written
+   away) fails the gate. Given oracles/front_end/extra too, it covers the hand-written
    inputs the refresh copies: one edited and not refreshed fails it.
 
      oracle_digest.exe <folder>...
@@ -17,8 +17,8 @@ let rec files folder =
          let path = Filename.concat folder name in
          if Sys.is_directory path then files path else [ path ])
 
-(* [folder] without its trailing slashes, so `oracles/inputs/` and
-   `oracles/inputs` name the same paths. *)
+(* [folder] without its trailing slashes, so `oracles/front_end/inputs/` and
+   `oracles/front_end/inputs` name the same paths. *)
 let rec plain folder =
   if String.length folder > 1 && folder.[String.length folder - 1] = '/' then plain (String.sub folder 0 (String.length folder - 1)) else folder
 

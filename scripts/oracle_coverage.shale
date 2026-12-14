@@ -4,10 +4,10 @@
 --
 --   shale scripts/oracle_coverage.shale
 --
--- It reads the oracle files under oracles/inputs and prints each tree node
+-- It reads the oracle files under oracles/front_end/inputs and prints each tree node
 -- kind and each tag an attribute holds (operators, slots, spellings and the
 -- like; from the resolved `.tree` files), with its count, then the kinds
--- oracles/DECLARED lists that no oracle holds. A kind no oracle holds is a
+-- oracles/front_end/DECLARED lists that no oracle holds. A kind no oracle holds is a
 -- place the oracles are blind: the fix is an input that uses it. Nothing is
 -- held and no finding fails (docs/GATES.md); gates.shale coverage=1 fails
 -- only when the script itself stops. The fault texts the compiler declares,
@@ -21,8 +21,8 @@
 -- is a slot before Resolve, and the resolved trees are what is read.
 
 const WHO = "scripts/oracle_coverage.shale"
-const INPUTS = "oracles/inputs"
-const DECLARED = "oracles/DECLARED"
+const INPUTS = "oracles/front_end/inputs"
+const DECLARED = "oracles/front_end/DECLARED"
 const WIDTH = 100
 
 function bump(m, k)

@@ -29,18 +29,18 @@
 -- - beside each input, `<input>.tree`: kava's `tree` mode on the input's
 --   text. kava's `tokens` and `tree-unresolved` modes stay in
 --   roc-js-interpreter, but their oracles retired here (docs/GATES.md);
--- - oracles/MANIFEST: the commit, the kava build's key, the watched files,
---   the counts, the digest of oracles/inputs and oracles/extra
+-- - oracles/front_end/MANIFEST: the commit, the kava build's key, the watched files,
+--   the counts, the digest of oracles/front_end/inputs and oracles/front_end/extra
 --   (checks/oracle_digest.exe, which gate 3 checks) and the refusals;
--- - oracles/DECLARED: the node kinds and tags the tree printer can print
+-- - oracles/front_end/DECLARED: the node kinds and tags the tree printer can print
 --   (declared_lines),
 --   which scripts/oracle_coverage.shale reads.
 
 const WHO = "scripts/refresh_oracles.shale"
 const SOURCE = "repos:roc-js-interpreter"
-const OUT = "oracles/inputs"
-const MANIFEST = "oracles/MANIFEST"
-const DECLARED = "oracles/DECLARED"
+const OUT = "oracles/front_end/inputs"
+const MANIFEST = "oracles/front_end/MANIFEST"
+const DECLARED = "oracles/front_end/DECLARED"
 const WANT = "kava: roc-js-interpreter's KavaScript front end, built by its own script"
 -- The files the oracles are written by: the parser's eight, the two
 -- printers, the oracle modes, the blanking, kava's own app (its modes'
@@ -68,7 +68,7 @@ const SOURCES = {
 -- This repository's own inputs, written by hand for paths the corpus never
 -- takes: one per lexer fault, and one per parser refusal beside its near
 -- miss (oracles/README.md).
-const EXTRA = "oracles/extra"
+const EXTRA = "oracles/front_end/extra"
 const MODES = {"tree"}
 -- A piece of a program passed as one argument: under the 131,072 bytes
 -- Linux allows one (kava joins the pieces back).
@@ -138,7 +138,7 @@ function literals(text, pattern, into)
   return into
 end
 
--- oracles/DECLARED's lines: the kinds the tree printer can print, read
+-- oracles/front_end/DECLARED's lines: the kinds the tree printer can print, read
 -- from its source, so the coverage report can name the ones no oracle
 -- holds. A node kind is a literal AstLines passes as a node's `printed` or
 -- `kind`; a tag is a literal one of AstLines' matches gives (`=> "Add"`,

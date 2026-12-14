@@ -201,7 +201,7 @@ them. The refresh writes their oracles under
 `oracles/middle/programs/found-extra/`, and the gate holds the copies to
 the programs, every Found there to at least one item, and the pairs.
 
-**The corpus**: every `.kava` of the folders `oracles/MANIFEST` already
+**The corpus**: every `.kava` of the folders `oracles/front_end/MANIFEST` already
 names (kava/tests, benchmark_kava_programs, canvas, kava/lib,
 benchmark_races/squares), plus `playground_kava_programs` (20),
 `x86/tests` (244 `.kava`, 91 of them refused) and `wasm/tests` (158 `.kava`,
@@ -584,7 +584,7 @@ superseded: each unit is written by hand, after docs/READ.md's types.
 
 1. **The end-to-end oracle** (no transpiler work): `scripts/refresh_middle_oracles.shale`
    writes kava's `strip` and `checked` outputs, or the refusal, for the
-   corpus, with a MANIFEST like `oracles/MANIFEST`. It is cheap, needs no
+   corpus, with a MANIFEST like `oracles/front_end/MANIFEST`. It is cheap, needs no
    new Roc, and is the proof every later unit is held to.
 2. **The transpiler learns the middle's shapes:** blockers 1 and 2, then
    the common kinds (declared records for anonymous and open ones, shared
