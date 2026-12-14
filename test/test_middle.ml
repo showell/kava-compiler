@@ -1338,16 +1338,18 @@ let () =
   in
   check "a claim over 30 parameters is measured" (found_of_outcome (claimed 30) = "found");
   (* The hazard is a scan that allocates nothing, so it is held by CPU
-     time, the tripwires' bound for such a probe (8). Each size is the
-     least of three rounds, each started on a settled heap, so a collection
-     or a busy core (dune test runs the suites in parallel) can't inflate
-     one side alone. *)
-  let claim_seconds n =
+     time. Each size does the same total work, 500 roots 16 times as often
+     as 8000, so both sides run long enough to time; the ratio is the time
+     a root takes at 8000 over at 500: linear 1 (up to about 3 on a busy
+     box, from caches), quadratic 16, and a regression fails in seconds
+     rather than hanging. Each side is the least of three rounds, each on
+     a settled heap, since dune test runs the suites in parallel. *)
+  let claim_seconds n repetitions =
     let reader = facts_of (claimed n) in
     let round () =
       Gc.full_major ();
       let before = Sys.time () in
-      for _ = 1 to 20 do
+      for _ = 1 to repetitions do
         let _ : (unit, Refusal.t) result = Rules_on_reader.claims_measured reader in
         ()
       done;
@@ -1357,10 +1359,10 @@ let () =
     let second = round () in
     Float.min first (Float.min second (round ()))
   in
-  (* N against 16N: linear grows 16 times, quadratic 256, so a bound of 48
-     leaves three times linear for a busy box and still catches a scan. *)
-  let ratio = claim_seconds 32000 /. Float.max 1e-6 (claim_seconds 2000) in
-  check (Printf.sprintf "a claim's roots are found by a table: CPU ratio %.2f at 2000 against 32000 roots (bound 48, linear 16, quadratic 256)" ratio) (ratio <= 48.0)
+  let small = claim_seconds 500 320 in
+  let large = claim_seconds 8000 20 in
+  let ratio = large /. Float.max 1e-6 small in
+  check (Printf.sprintf "a claim's roots are found by a table: a root's time at 8000 roots over at 500, %.2f (bound 6, linear 1, quadratic 16)" ratio) (ratio <= 6.0)
 
 let () =
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
