@@ -15,8 +15,8 @@ app [main!] {
 # The program may come in several arguments, joined in order with nothing
 # between, as kava's command takes it. It prints the oracle and exits 0, a
 # refusal included; a refusal whose text holds a tab or a line break, which
-# the format can't hold, crashes, and so does an integer trap whose type is
-# no integer type.
+# the format can't hold, crashes, and so does a trap whose type is none of
+# the format's.
 #
 # **WHAT IT RUNS.** `read` with `additions: EnforcedOnly`, as every mode of
 # kava's command, and `claims: Measured`, which skips the static cost check
@@ -31,7 +31,7 @@ app [main!] {
 # (KavaTyping.is_judged: whether the type rules ran), then these sections,
 # each `<heading> <TAB> <count>`, then one line per item, numbered from 0:
 #
-#   traps            trap <TAB> i <TAB> line <TAB> column <TAB> <kind> <TAB> i32|i64|-
+#   traps            trap <TAB> i <TAB> line <TAB> column <TAB> <kind> <TAB> i32|i64|number|-
 #   declared-fields  declared-field <TAB> i <TAB> line <TAB> column
 #   bindings         binding <TAB> i <TAB> line <TAB> column <TAB> <shape>
 #   expressions      expression <TAB> i <TAB> line <TAB> column <TAB> <node> <TAB> <shape>
@@ -39,7 +39,9 @@ app [main!] {
 #
 # Traps print in Proved's order, before `read` drops the traps an `expect`
 # states; a trap's last field is its integer type, `-` for the item traps
-# (`Indexed`, `Stored`, `Missing`), whose shape no reader reads as a type.
+# (`Indexed`, `Stored`, `Missing`), whose shape no reader reads as a type,
+# and `number` for a `Kept` conversion to a number (`toNumber`), whose
+# type is the conversion's target.
 # Declared fields print in list order. Bindings, expressions and signatures
 # are Dicts, so they print sorted by line, column and node word, and no
 # Dict's order shows. Values take ReaderLines.roc's grammar: a shape
@@ -245,7 +247,8 @@ kind_value = |kind| match kind {
 }
 
 ## A trap's integer type: `-` for an item trap, whose `scalar` holds the
-## item's shape, and an integer operation's `i32` or `i64`.
+## item's shape, and an integer operation's `i32` or `i64`, or a `Kept`
+## conversion's target, `number` for `toNumber`.
 trap_type : KavaTypingProved.Trap -> Str
 trap_type = |trap| match trap.kind {
 	Indexed | Stored | Missing => "-"
@@ -253,7 +256,8 @@ trap_type = |trap| match trap.kind {
 		match trap.scalar {
 			Whole32 => "i32"
 			Whole64 => "i64"
-			other => crash "ProvedLines: an integer trap at ${place(trap.at)} whose type is no integer type: ${shape_value(other)}"
+			Number if trap.kind == Kept => "number"
+			other => crash "ProvedLines: a trap at ${place(trap.at)} whose type is none of the format's: ${shape_value(other)}"
 		}
 }
 
