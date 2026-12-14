@@ -40,11 +40,6 @@ type missing_property_argument =
 (* port-suspect 2 anonymous-record-type: named for the record missing_property takes as argument (Roc line 895) *)
 { key : Rstr.t; site : Lexer.source_position }
 
-exception Fault of Inspect.line_of_error
-
-(* A result's value, or its Err raised as Fault. *)
-let or_fault = function Ok value -> value | Error error -> raise (Fault error)
-
 let max_depth : int = 10000
 
 let line_note (site : Lexer.source_position) : Rstr.t =
@@ -106,7 +101,7 @@ end)))
 | Heap.Reference (id) -> ((match (Heap.cell_at (cells) (id)) with
 | Heap.Array (items) -> (begin
 (if (Rlist.contains ~eq:U64.is_eq (seen) (id)) then (begin
-(raise (Fault (Inspect.Unsupported ("unsupported: turning a circular array into text"))))
+(raise (Run_status.Refused (Run_status.Unsupported ("unsupported: turning a circular array into text"))))
 end)
 else (begin
 let parts = ref (Rlist.empty) in
@@ -130,21 +125,21 @@ end)
 let shown = (conversion_kind (cells) ~subject:(subject) ~key:("toString")) in
 let valued = (conversion_kind (cells) ~subject:(subject) ~key:("valueOf")) in
 let called = (fun key ->
-Error (Inspect.Unsupported ((conversion_unsupported (key))))) in
+Error (Run_status.Unsupported ((conversion_unsupported (key))))) in
 (match (shown, valued) with
 | (Absent, _) -> ("[object Object]")
-| (Callable, _) -> ((or_fault ((called ("toString")))))
-| (Not_callable, Callable) -> ((or_fault ((called ("valueOf")))))
-| (Not_callable, _) -> ((raise (Fault (Inspect.Unsupported (primitive_unsupported))))))
+| (Callable, _) -> ((Run_status.or_refused ((called ("toString")))))
+| (Not_callable, Callable) -> ((Run_status.or_refused ((called ("valueOf")))))
+| (Not_callable, _) -> ((raise (Run_status.Refused (Run_status.Unsupported (primitive_unsupported))))))
 end)
 | Heap.Map_of (_) -> ("[object Map]")
 | Heap.Set_of (_) -> ("[object Set]")
 | Heap.Failure (name, "") -> ((Heap.error_name_text (name)))
 | Heap.Failure (name, message) -> ((((Heap.error_name_text (name))) ^ ": " ^ (message)))
-| _ -> ((raise (Fault (Inspect.Unsupported ("unsupported: turning a function or a builtin object into text"))))))))
+| _ -> ((raise (Run_status.Refused (Run_status.Unsupported ("unsupported: turning a function or a builtin object into text"))))))))
 
-let text_of (cells : Heap.cell Rlist.t) (subject : Heap.value) : (Rstr.t, Inspect.line_of_error) result =
-(match ((text_of_seen (cells) (subject) (Rlist.empty))) with value -> Ok value | exception Fault error -> Error error)
+let text_of (cells : Heap.cell Rlist.t) (subject : Heap.value) : (Rstr.t, Run_status.refusal) result =
+(match ((text_of_seen (cells) (subject) (Rlist.empty))) with value -> Ok value | exception Run_status.Refused error -> Error error)
 
 let uncaught_ending (cells : Heap.cell Rlist.t) (value : Heap.value) (site : Lexer.source_position) : uncaught_ending_result =
 begin
@@ -160,7 +155,7 @@ let first =
 (match (Rlist.first ((Rstr.split_on (text) ("\n")))) with Ok value -> value | Error _ -> (Crash.crash "ValueRules.uncaught_ending: a split has a first piece")) in
 Uncaught (("Uncaught " ^ (first) ^ ((line_note (site)))))
 end)
-| Error (Inspect.Unsupported (why)) -> ((Faulted (((why) ^ ", thrown and not caught" ^ ((line_note (site))))) : uncaught_ending_result)))
+| Error (Run_status.Unsupported (why)) -> ((Faulted (((why) ^ ", thrown and not caught" ^ ((line_note (site))))) : uncaught_ending_result)))
 end
 
 let alloc (machine : machine) (cell : Heap.cell) : got =
@@ -279,9 +274,9 @@ let is_same_value_zero (left : Heap.value) (right : Heap.value) : bool =
 | (Heap.Number (x), Heap.Number (y)) -> ((((F64.is_eq (x) (y))) || ((((F64.is_nan (x))) && ((F64.is_nan (y)))))))
 | _ -> ((is_strictly_equal (left) (right))))
 
-let added_text (cells : Heap.cell Rlist.t) (subject : Heap.value) : (Rstr.t, Inspect.line_of_error) result =
+let added_text (cells : Heap.cell Rlist.t) (subject : Heap.value) : (Rstr.t, Run_status.refusal) result =
 (if (((conversion_kind (cells) ~subject:(subject) ~key:("valueOf"))) = (Callable)) then (begin
-Error (Inspect.Unsupported ((conversion_unsupported ("valueOf"))))
+Error (Run_status.Unsupported ((conversion_unsupported ("valueOf"))))
 end)
 else (begin
 (text_of (cells) (subject))
@@ -290,7 +285,7 @@ end))
 (* An operand of `+` as a text value: a text is itself, so appending to it
    can write in place (Text_value.appended); anything else is
    [added_text]'s string, with its faults. *)
-let added_text_value (cells : Heap.cell Rlist.t) (subject : Heap.value) : (Text_value.t, Inspect.line_of_error) result =
+let added_text_value (cells : Heap.cell Rlist.t) (subject : Heap.value) : (Text_value.t, Run_status.refusal) result =
   match subject with
   | Heap.Text text -> Ok text
   | _ -> Result.map Text_value.of_string (added_text cells subject)
@@ -303,7 +298,7 @@ let builtin_constructor (cells : Heap.cell Rlist.t) (subject : Heap.value) : Rst
 | _ -> (None)))
 | _ -> (None))
 
-let key_of (subject : Heap.value) : (Rstr.t, Inspect.line_of_error) result =
+let key_of (subject : Heap.value) : (Rstr.t, Run_status.refusal) result =
 (match subject with
 | Heap.Number (number) -> (Ok ((Number_text.number_text (number))))
 | Heap.Text (text) -> (Ok ((Text_value.to_string (text))))
@@ -315,7 +310,7 @@ else (begin
 end))))
 | Heap.Null -> (Ok ("null"))
 | Heap.Undefined -> (Ok ("undefined"))
-| Heap.Reference (_) -> (Error (Inspect.Unsupported ("unsupported: an object or array as a property key"))))
+| Heap.Reference (_) -> (Error (Run_status.Unsupported ("unsupported: an object or array as a property key"))))
 
 let index_of (subject : Heap.value) : (int, Inspect.index_of_key_error) result =
 (match subject with
@@ -349,12 +344,12 @@ let indexed_properties (items : Heap.value Rlist.t) : Heap.property Rlist.t =
 (Rlist.map_with_index (items) ((fun item position ->
 ({ key = (U64.to_str (position)); value = item } : Heap.property))))
 
-let spread_properties (cells : Heap.cell Rlist.t) (subject : Heap.value) : (Heap.property Rlist.t, Inspect.line_of_error) result =
+let spread_properties (cells : Heap.cell Rlist.t) (subject : Heap.value) : (Heap.property Rlist.t, Run_status.refusal) result =
 (match subject with
 | Heap.Reference (id) -> ((match (Heap.cell_at (cells) (id)) with
 | Heap.Object (properties) -> (Ok ((Inspect.properties_in_key_order (properties))))
 | Heap.Array (items) -> (Ok ((indexed_properties (items))))
-| Heap.Instance (_, _) -> (Error (Inspect.Unsupported (Inspect.instance_listed)))
+| Heap.Instance (_, _) -> (Error (Run_status.Unsupported (Inspect.instance_listed)))
 | _ -> (Ok (Rlist.empty))))
 | Heap.Text (text) -> (begin
 (if (Text_value.is_ascii (text)) then (begin
@@ -362,7 +357,7 @@ Ok ((indexed_properties ((Rlist.map ((Text_value.characters (text))) ((fun chara
 Heap.Text (character)))))))
 end)
 else (begin
-Error (Inspect.Unsupported ("unsupported: spreading a string with non-ASCII text into an object"))
+Error (Run_status.Unsupported ("unsupported: spreading a string with non-ASCII text into an object"))
 end))
 end)
 | _ -> (Ok (Rlist.empty)))
@@ -543,8 +538,8 @@ let is_texty = (fun subject ->
 let evaluated_2 = (added_text_value ((machine).cells) (right)) in
 (evaluated_1, evaluated_2)) with
 | (Ok (x), Ok (y)) -> (({ machine = machine; value = Heap.Text ((Text_value.appended (x) (y))) } : got))
-| (Error (Inspect.Unsupported (why)), _) -> ((fault_got (machine) (((why) ^ ((line_note (site)))))))
-| (_, Error (Inspect.Unsupported (why))) -> ((fault_got (machine) (((why) ^ ((line_note (site))))))))
+| (Error (Run_status.Unsupported (why)), _) -> ((fault_got (machine) (((why) ^ ((line_note (site)))))))
+| (_, Error (Run_status.Unsupported (why))) -> ((fault_got (machine) (((why) ^ ((line_note (site))))))))
 end)
 else (begin
 (fault_got (machine) ((let evaluated_1 = ((type_of ((machine).cells) (left))) in
@@ -651,14 +646,14 @@ let is_array_cell (cells : Heap.cell Rlist.t) (id : int) : bool =
 | Array_kind (_) -> (true)
 | _ -> (false))
 
-let properties_left (cells : Heap.cell Rlist.t) (subject : Heap.value) (taken : Rstr.t Rlist.t) : (Heap.property Rlist.t, Inspect.line_of_error) result =
+let properties_left (cells : Heap.cell Rlist.t) (subject : Heap.value) (taken : Rstr.t Rlist.t) : (Heap.property Rlist.t, Run_status.refusal) result =
 begin
-let refused = Error (Inspect.Unsupported ("unsupported: `...rest` of anything but a plain object")) in
+let refused = Error (Run_status.Unsupported ("unsupported: `...rest` of anything but a plain object")) in
 (match subject with
 | Heap.Reference (id) -> ((match (Heap.cell_at (cells) (id)) with
 | Heap.Object (properties) -> (Ok ((Rlist.keep_if ((Inspect.properties_in_key_order (properties))) ((fun p ->
 (not ((Rlist.contains ~eq:Rstr.is_eq (taken) ((p : Heap.property).key)))))))))
-| Heap.Instance (_, _) -> (Error (Inspect.Unsupported (Inspect.instance_listed)))
+| Heap.Instance (_, _) -> (Error (Run_status.Unsupported (Inspect.instance_listed)))
 | _ -> (refused)))
 | _ -> (refused))
 end
@@ -815,7 +810,7 @@ let property_by_value (machine : machine) (
 object_ : Heap.value) (key : Heap.value) (site : Lexer.source_position) : got =
 (match (key_of (key)) with
 | Ok (key_value) -> ((property (machine) (object_) (key_value) (site)))
-| Error (Inspect.Unsupported (why)) -> ((fault_got (machine) (((why) ^ ((line_note (site))))))))
+| Error (Run_status.Unsupported (why)) -> ((fault_got (machine) (((why) ^ ((line_note (site))))))))
 
 let indexed_value (machine : machine) (
 (* port-suspect 1 keyword-rename: object is an OCaml keyword (Roc line 1072) *)
@@ -841,7 +836,7 @@ else (begin
 | Heap.Reference (id) -> ((match (kind_of ((machine).cells) (id)) with
 | Object_kind -> ((match (key_of (key)) with
 | Ok (key_value) -> (({ machine = ({ (machine) with cells = (Heap.with_property ((machine).cells) (id) (key_value) (value)) } : machine); value = value } : got))
-| Error (Inspect.Unsupported (why)) -> ((fault_got (machine) (((why) ^ ((line_note (site)))))))))
+| Error (Run_status.Unsupported (why)) -> ((fault_got (machine) (((why) ^ ((line_note (site)))))))))
 | Array_kind (length) -> (begin
 (match (index_of (key)) with
 | Ok (position) when (U64.is_lte (position) (length)) -> (({ machine = ({ (machine) with cells = (Heap.with_item ((machine).cells) (id) (position) (value)) } : machine); value = value } : got))

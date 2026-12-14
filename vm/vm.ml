@@ -245,12 +245,12 @@ let at = (calling : Instructions.calling).at in
 (match native with
 | Heap.Log -> ((match (Inspect.line_of ((machine : Machine.machine).cells) (arguments)) with
 | Ok (line) -> ((emitted_effect (host) (machine) ~effect_:(Canvas.Log (line)) ~result_at:((calling : Instructions.calling).result_at)))
-| Error (Inspect.Unsupported (why)) -> ((Machine.with_fault (machine) (((why) ^ ((Value_rules.line_note (at)))))))))
+| Error (Run_status.Unsupported (why)) -> ((Machine.with_fault (machine) (((why) ^ ((Value_rules.line_note (at)))))))))
 | Heap.Paint (paint) -> ((match (Canvas.effect_of (paint) (({ arguments = arguments; cells = (machine : Machine.machine).cells } : Canvas.given))) with
 | Ok (
 (* port-suspect 1 keyword-rename: effect is an OCaml keyword (Roc line 560) *)
 effect_) -> ((emitted_effect (host) (machine) ~effect_:(effect_) ~result_at:((calling : Instructions.calling).result_at)))
-| Error (Canvas.Unsupported (why)) -> ((Machine.with_fault (machine) (((why) ^ ((Value_rules.line_note (at)))))))))
+| Error (Run_status.Unsupported (why)) -> ((Machine.with_fault (machine) (((why) ^ ((Value_rules.line_note (at)))))))))
 | Heap.Move (move) -> ((match (Canvas.moved ((machine : Machine.machine).turtle) (({ move = move; arguments = arguments } : Canvas.moved_argument))) with
 | Ok (({ turtle = turtle; drawn = drawn; _ } : Canvas.moved)) -> (begin
 let moved = ({ (machine) with turtle = turtle } : Machine.machine) in
@@ -260,7 +260,7 @@ let moved = ({ (machine) with turtle = turtle } : Machine.machine) in
 effect_) -> ((emitted_effect (host) (moved) ~effect_:(effect_) ~result_at:((calling : Instructions.calling).result_at)))
 | None -> ((Machine.with_result (moved) ((calling : Instructions.calling).result_at) (Heap.Undefined))))
 end)
-| Error (Canvas.Unsupported (why)) -> ((Machine.with_fault (machine) (((why) ^ ((Value_rules.line_note (at)))))))))
+| Error (Run_status.Unsupported (why)) -> ((Machine.with_fault (machine) (((why) ^ ((Value_rules.line_note (at)))))))))
 | Heap.Sense (Heap.Mouse_x) -> (begin
 let pointer_effect = (host : Canvas.host).pointer in
 (Machine.with_result (machine) ((calling : Instructions.calling).result_at) (Heap.Number ((pointer_effect (Canvas.X)))))
@@ -316,7 +316,7 @@ let ({ machine = rules; listed = listed; _ } : Builtin_rules.array_from_values_r
 (match (Rlist.first (arguments)) with Ok value -> value | Error _ -> Heap.Undefined))) in
 let back = (Machine.with_rules (rest) (rules)) in
 (match listed with
-| Error (Inspect.Unsupported (why)) -> ((Machine.with_fault (back) (((why) ^ ((Value_rules.line_note ((calling : Instructions.calling).at)))))))
+| Error (Run_status.Unsupported (why)) -> ((Machine.with_fault (back) (((why) ^ ((Value_rules.line_note ((calling : Instructions.calling).at)))))))
 | Ok (values) -> (begin
 let pinned = (Machine.allocated (back) (Heap.Array (values))) in
 let ({ machine = building; id = out; _ } : Machine.placed) = (Machine.placed (pinned) (Heap.Array (Rlist.empty))) in
@@ -899,8 +899,8 @@ let texts = (match (left, right) with
 let evaluated_2 = (Value_rules.text_of ((machine : Machine.machine).cells) (right)) in
 (evaluated_1, evaluated_2)) with
 | (Ok (x), Ok (y)) -> (Ok ((Value_rules.ordering_of_sign ((Text_value.compare_bytes ((Text_value.of_string (x))) ((Text_value.of_string (y))))))))
-| (Error (Inspect.Unsupported (why)), _) -> (Error (why))
-| (_, Error (Inspect.Unsupported (why))) -> (Error (why))))) in
+| (Error (Run_status.Unsupported (why)), _) -> (Error (why))
+| (_, Error (Run_status.Unsupported (why))) -> (Error (why))))) in
 (match texts with
 | Ok (order) -> (({ machine = machine; order = order } : ordering_of_result))
 | Error (why) -> (({ machine = (if (Machine.is_running (machine)) then (begin

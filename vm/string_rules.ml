@@ -239,7 +239,7 @@ let text_method_of (machine : Value_rules.machine) (text : Text_value.t) (name :
     Rlist.iter arguments (fun argument ->
         match Value_rules.text_of (machine : Value_rules.machine).cells argument with
         | Ok phrase -> out := Text_value.appended !out (Text_value.of_string phrase)
-        | Error (Inspect.Unsupported why) -> why' := why);
+        | Error (Run_status.Unsupported why) -> why' := why);
     if Rstr.is_eq !why' "" then got (Heap.Text !out) else Value_rules.fault_got machine (!why' ^ Value_rules.line_note site)
   | _ -> refused ("unsupported: the string method `" ^ name ^ "`")
 

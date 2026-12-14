@@ -8,11 +8,7 @@ type context = { cells : Heap.cell Rlist.t; indent : int; depth_now : int; seen 
 
 type formatted = { text : Rstr.t; depth_now : int }
 
-type line_of_error = 
-(* port-suspect 2 anonymous-union-type: named for the union line_of takes as error (Roc line 35) *)
-Unsupported of Rstr.t
-
-type shown = (formatted, line_of_error) result
+type shown = (formatted, Run_status.refusal) result
 
 type collection = { id : int; name : Rstr.t; table : Heap.table; pairs : bool }
 
@@ -31,11 +27,6 @@ type properties_in_key_order_index_prop =
 type properties_in_key_order_after_before_same = 
 (* port-suspect 2 anonymous-union-type: named for the union properties_in_key_order builds (Roc line 373) *)
 After | Before | Same
-
-exception Fault of line_of_error
-
-(* A result's value, or its Err raised as Fault. *)
-let or_fault = function Ok value -> value | Error error -> raise (Fault error)
 
 let break_length : int = 80
 
@@ -527,7 +518,7 @@ and format_cell (context : context) (id : int) (recurse : int) : formatted =
 | Heap.Fun (closure) -> (begin
 let ({ name; form; _ } : Ast.function_definition) = (closure : Heap.closure).fun_ in
 (if ((form) = (Ast.Makes_instances)) then (begin
-(raise (Fault (Unsupported ("unsupported: printing a class"))))
+(raise (Run_status.Refused (Run_status.Unsupported ("unsupported: printing a class"))))
 end)
 else ((match name with
 (* An empty name is anonymous, as node prints it: a `"": function () {}`
@@ -536,17 +527,17 @@ else ((match name with
 | Some (name) -> (plain (context) (("[Function: " ^ (name) ^ "]"))))))
 end)
 | Heap.Builtin (native, _) -> ((plain (context) (("[Function: " ^ ((Heap.native_name (native))) ^ "]"))))
-| Heap.Namespace (name, _) -> ((raise (Fault (Unsupported (("unsupported: printing the builtin object " ^ (name)))))))
-| Heap.Timer_handle (_) -> ((raise (Fault (Unsupported ("unsupported: printing a timer, what setTimeout and setInterval answer")))))
-| Heap.Failure (_, _) -> ((raise (Fault (Unsupported ("unsupported: printing an error (node prints its stack)")))))
-| Heap.Iteration (_) -> ((raise (Fault (Unsupported ("unsupported: printing an iterator")))))
-| Heap.Instance (_, _) -> ((raise (Fault (Unsupported (instance_listed)))))
+| Heap.Namespace (name, _) -> ((raise (Run_status.Refused (Run_status.Unsupported (("unsupported: printing the builtin object " ^ (name)))))))
+| Heap.Timer_handle (_) -> ((raise (Run_status.Refused (Run_status.Unsupported ("unsupported: printing a timer, what setTimeout and setInterval answer")))))
+| Heap.Failure (_, _) -> ((raise (Run_status.Refused (Run_status.Unsupported ("unsupported: printing an error (node prints its stack)")))))
+| Heap.Iteration (_) -> ((raise (Run_status.Refused (Run_status.Unsupported ("unsupported: printing an iterator")))))
+| Heap.Instance (_, _) -> ((raise (Run_status.Refused (Run_status.Unsupported (instance_listed)))))
 | (Heap.Unready_variable | Heap.Variable (_) | Heap.Environment (_) | Heap.Freed (_)) -> ((Crash.crash "Inspect.format_cell: no JavaScript value refers to a VM box, an environment or a freed cell"))
 | Heap.Map_of (tables) -> ((format_table (context) ~id:(id) ~name:("Map") ~table:((first_table (tables))) ~pairs:(true) (recurse)))
 | Heap.Set_of (tables) -> ((format_table (context) ~id:(id) ~name:("Set") ~table:((first_table (tables))) ~pairs:(false) (recurse)))
 | Heap.Array (items) -> (begin
 (if (Rlist.contains ~eq:U64.is_eq ((context).seen) (id)) then (begin
-(raise (Fault (Unsupported ("unsupported: printing a circular structure"))))
+(raise (Run_status.Refused (Run_status.Unsupported ("unsupported: printing a circular structure"))))
 end)
 else ((if (Rlist.is_empty (items)) then (begin
 (plain (context) ("[]"))
@@ -562,7 +553,7 @@ end))))))
 end)
 | Heap.Object (properties) -> (begin
 (if (Rlist.contains ~eq:U64.is_eq ((context).seen) (id)) then (begin
-(raise (Fault (Unsupported ("unsupported: printing a circular structure"))))
+(raise (Run_status.Refused (Run_status.Unsupported ("unsupported: printing a circular structure"))))
 end)
 else ((if (Rlist.is_empty (properties)) then (begin
 (plain (context) ("{}"))
@@ -629,7 +620,7 @@ end
 (* port-suspect 4 long-function: 57 lines (Roc line 297) *)
 and format_table (context : context) ~id:(id) ~name:(name) ~table:(table) ~pairs:(pairs) (recurse : int) : formatted =
 (if (Rlist.contains ~eq:U64.is_eq ((context).seen) (id)) then (begin
-(raise (Fault (Unsupported ("unsupported: printing a circular structure"))))
+(raise (Run_status.Refused (Run_status.Unsupported ("unsupported: printing a circular structure"))))
 end)
 else ((if (U64.is_eq ((table : Heap.table).size) (0)) then (begin
 (plain (context) (((name) ^ "(0) {}")))
@@ -686,21 +677,21 @@ let evaluated_3 = (U64.plus (recurse) (1)) in
 (reduce_to_single_string (({ (context) with depth_now = !depth_now } : context)) (evaluated_2) (evaluated_3))); depth_now = !depth_now } : formatted)
 end))))))
 
-let inspect (cells : Heap.cell Rlist.t) (subject : Heap.value) : (Rstr.t, line_of_error) result =
+let inspect (cells : Heap.cell Rlist.t) (subject : Heap.value) : (Rstr.t, Run_status.refusal) result =
 (match (begin
 let formatted = (format_value (({ cells = cells; indent = 0; depth_now = 0; seen = Rlist.empty } : context)) (subject) (0)) in
 (formatted).text
-end) with value -> Ok value | exception Fault error -> Error error)
+end) with value -> Ok value | exception Run_status.Refused error -> Error error)
 
-let line_of (cells : Heap.cell Rlist.t) (values : Heap.value Rlist.t) : (Rstr.t, line_of_error) result =
+let line_of (cells : Heap.cell Rlist.t) (values : Heap.value Rlist.t) : (Rstr.t, Run_status.refusal) result =
 
 (* port-suspect 1 return-exception: early returns raise the function's Early_return (Roc line 36) *)
-let exception Early_return of (Rstr.t, line_of_error) result in
+let exception Early_return of (Rstr.t, Run_status.refusal) result in
 try
 begin
 (match (Rlist.first (values)) with
 | Ok (Heap.Text (text)) when (((U64.is_gt ((Rlist.len (values))) (1))) && ((has_format_directive ((Text_value.to_string (text)))))) -> (begin
-raise (Early_return (Error (Unsupported ("unsupported: console.log format directives (`%`)"))))
+raise (Early_return (Error (Run_status.Unsupported ("unsupported: console.log format directives (`%`)"))))
 end)
 | _ -> (()));
 let parts = ref (Rlist.empty) in

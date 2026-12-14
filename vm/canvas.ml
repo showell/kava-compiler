@@ -30,10 +30,6 @@ type run_limits_argument =
 (* port-suspect 2 anonymous-record-type: named for the record run_limits takes as argument (Roc line 103) *)
 { steps : int; effects : int }
 
-type effect_of_error = 
-(* port-suspect 2 anonymous-union-type: named for the union effect_of takes as error (Roc line 132) *)
-Unsupported of Rstr.t
-
 type numbers_given_argument = 
 (* port-suspect 2 anonymous-record-type: named for the record numbers_given takes as argument (Roc line 228) *)
 { count : int; call : Rstr.t }
@@ -57,11 +53,6 @@ type went_argument =
 type direction_result = 
 (* port-suspect 2 anonymous-record-type: named for the record direction takes as result (Roc line 395) *)
 { sin : float; cos : float }
-
-exception Fault of effect_of_error
-
-(* A result's value, or its Err raised as Fault. *)
-let or_fault = function Ok value -> value | Error error -> raise (Fault error)
 
 let run_limits : run_limits_argument = ({ steps = 3000000; effects = 20000 } : run_limits_argument)
 
@@ -89,18 +80,18 @@ end
 let color_at (arguments : Heap.value Rlist.t) ~position:(position) ~name:(name) : Rstr.t =
 (match (Rlist.get (arguments) (position)) with
 | Ok (Heap.Text (color)) when (is_color_text ((Text_value.to_string (color)))) -> ((Text_value.to_string (color)))
-| _ -> ((raise (Fault (Unsupported (("unsupported: " ^ (name) ^ " of anything but a CSS color string")))))))
+| _ -> ((raise (Run_status.Refused (Run_status.Unsupported (("unsupported: " ^ (name) ^ " of anything but a CSS color string")))))))
 
 let corners (cells : Heap.cell Rlist.t) (arguments : Heap.value Rlist.t) : float Rlist.t =
 begin
-let refused = Unsupported ("unsupported: polygon(points) of anything but an array of three or more [x, y] arrays") in
+let refused = Run_status.Unsupported ("unsupported: polygon(points) of anything but an array of three or more [x, y] arrays") in
 let points = (match (Rlist.first (arguments)) with
 | Ok (Heap.Reference (id)) -> ((match (Heap.cell_at (cells) (id)) with
 | Heap.Array (items) -> (items)
-| _ -> (((raise (Fault (refused)))))))
-| _ -> (((raise (Fault (refused)))))) in
+| _ -> (((raise (Run_status.Refused (refused)))))))
+| _ -> (((raise (Run_status.Refused (refused)))))) in
 (if (U64.is_lt ((Rlist.len (points))) (3)) then (begin
-(raise (Fault (refused)))
+(raise (Run_status.Refused (refused)))
 end)
 else (let coordinates = ref (Rlist.empty) in
 Rlist.iter (points) (fun point ->
@@ -116,9 +107,9 @@ coordinates :=
 (Rlist.append (!coordinates) (x))) (y));
 ()
 end)
-| _ -> (((raise (Fault (refused)))))))
-| _ -> (((raise (Fault (refused)))))))
-| _ -> (((raise (Fault (refused))))))
+| _ -> (((raise (Run_status.Refused (refused)))))))
+| _ -> (((raise (Run_status.Refused (refused)))))))
+| _ -> (((raise (Run_status.Refused (refused))))))
 end);
 !coordinates))
 end
@@ -146,7 +137,7 @@ else ((if !ok then (begin
 !got
 end)
 else (begin
-(raise (Fault (Unsupported (("unsupported: " ^ (call) ^ " of anything but numbers")))))
+(raise (Run_status.Refused (Run_status.Unsupported (("unsupported: " ^ (call) ^ " of anything but numbers")))))
 end))))
 in
 loop_1 i
@@ -156,12 +147,12 @@ let optional_number (arguments : Heap.value Rlist.t) ~position:(position) ~defau
 (match (Rlist.get (arguments) (position)) with
 | Ok (Heap.Number (number)) -> (number)
 | (Ok (Heap.Undefined) | Error (Out_of_bounds)) -> (default)
-| Ok (_) -> ((raise (Fault (Unsupported (("unsupported: " ^ (name) ^ " of anything but a number there")))))))
+| Ok (_) -> ((raise (Run_status.Refused (Run_status.Unsupported (("unsupported: " ^ (name) ^ " of anything but a number there")))))))
 
 (* port-suspect 4 long-function: 92 lines (Roc line 133) *)
 
 (* port-suspect 2 record-as-named-arguments: 1 callers, every one a literal; reads every field; suggested: effect_of paint ~arguments ~cells (Roc line 133) *)
-let effect_of (paint : Heap.paint) (({ arguments = arguments; cells = cells; _ } : given) : given) : (effect_, effect_of_error) result =
+let effect_of (paint : Heap.paint) (({ arguments = arguments; cells = cells; _ } : given) : given) : (effect_, Run_status.refusal) result =
 (match ((match paint with
 | Heap.Background -> (Background ((color_at (arguments) ~position:(0) ~name:("background"))))
 | Heap.Fill -> (Fill ((color_at (arguments) ~position:(0) ~name:("fill"))))
@@ -206,13 +197,13 @@ end)
 let words = (match (Rlist.first (arguments)) with
 | Ok (Heap.Text (text)) -> ((Text_value.to_string (text)))
 | Ok (Heap.Number (number)) -> ((Number_text.number_text (number)))
-| _ -> (((raise (Fault (Unsupported ("unsupported: text(words, x, y, size) of words that are not a string or a number"))))))) in
+| _ -> (((raise (Run_status.Refused (Run_status.Unsupported ("unsupported: text(words, x, y, size) of words that are not a string or a number"))))))) in
 let n = (numbers_given ((Rlist.drop_first (arguments) (1))) ~count:(2) ~call:("text(words, x, y, size)")) in
 (let evaluated_2 = (at (n) (0)) in
 let evaluated_3 = (at (n) (1)) in
 let evaluated_4 = (optional_number (arguments) ~position:(3) ~default:(16.0) ~name:("text")) in
 (Words { text = words; x = evaluated_2; y = evaluated_3; size = evaluated_4 }))
-end))) with value -> Ok value | exception Fault error -> Error error)
+end))) with value -> Ok value | exception Run_status.Refused error -> Error error)
 
 let normal_heading (degrees : float) : float =
 (F64.minus (degrees) ((F64.times (360.0) ((F64.div_floor_by (degrees) (360.0))))))
@@ -258,7 +249,7 @@ let evaluated_2 = (F64.minus ((turtle : turtle).y) ((F64.times (distance) (cos))
 end
 
 (* port-suspect 2 record-as-named-arguments: 1 callers, every one a literal; reads every field; suggested: moved turtle ~move ~arguments (Roc line 344) *)
-let moved (turtle : turtle) (({ move = move; arguments = arguments; _ } : moved_argument) : moved_argument) : (moved, effect_of_error) result =
+let moved (turtle : turtle) (({ move = move; arguments = arguments; _ } : moved_argument) : moved_argument) : (moved, Run_status.refusal) result =
 (match ((match move with
 | Heap.Forward -> (begin
 let n = (numbers_given (arguments) ~count:(1) ~call:("forward(distance)")) in
@@ -280,7 +271,7 @@ let n = (numbers_given (arguments) ~count:(2) ~call:("goto(x, y)")) in
 (went (turtle) ((let evaluated_1 = (at (n) (0)) in
 let evaluated_2 = (at (n) (1)) in
 ({ x = evaluated_1; y = evaluated_2 } : went_argument))))
-end))) with value -> Ok value | exception Fault error -> Error error)
+end))) with value -> Ok value | exception Run_status.Refused error -> Error error)
 
 let escaped (text : Rstr.t) : Rstr.t =
 begin

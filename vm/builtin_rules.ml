@@ -14,7 +14,7 @@ Min | Max
 
 type array_from_values_result = 
 (* port-suspect 2 anonymous-record-type: named for the record array_from_values takes as result (Roc line 433) *)
-{ machine : Value_rules.machine; listed : (Heap.value Rlist.t, Inspect.line_of_error) result }
+{ machine : Value_rules.machine; listed : (Heap.value Rlist.t, Run_status.refusal) result }
 
 type globals_result = 
 (* port-suspect 2 anonymous-record-type: named for the record globals takes as result (Roc line 449) *)
@@ -39,7 +39,7 @@ let message = (match (Rlist.first (arguments)) with
 | Ok (given) -> ((Value_rules.text_of ((machine : Value_rules.machine).cells) (given)))) in
 (match message with
 | Ok (text) -> ((Value_rules.alloc (machine) (Heap.Failure (name, text))))
-| Error (Inspect.Unsupported (why)) -> ((Value_rules.fault_got (machine) (((why) ^ ((Value_rules.line_note (site))))))))
+| Error (Run_status.Unsupported (why)) -> ((Value_rules.fault_got (machine) (((why) ^ ((Value_rules.line_note (site))))))))
 end
 
 let constructed (machine : Value_rules.machine) (maker : Heap.value) (callee : Ast.expression) (arguments : Heap.value Rlist.t) (site : Lexer.source_position) : Value_rules.got =
@@ -84,7 +84,7 @@ else (begin
 (F64.div_floor_by (number) (1.0))
 end))
 
-let array_like (cells : Heap.cell Rlist.t) (source : Heap.value) : (Heap.value Rlist.t, Inspect.line_of_error) result =
+let array_like (cells : Heap.cell Rlist.t) (source : Heap.value) : (Heap.value Rlist.t, Run_status.refusal) result =
 (match source with
 | Heap.Reference (id) -> (begin
 let properties = (match (Heap.cell_at (cells) (id)) with
@@ -108,10 +108,10 @@ in
 loop_1 i values
 end)
 | Heap.Undefined -> (Ok (Rlist.empty))
-| _ -> (Error (Inspect.Unsupported ("unsupported: `Array.from` of an object whose `length` is not a whole number up to 10,000,000"))))
+| _ -> (Error (Run_status.Unsupported ("unsupported: `Array.from` of an object whose `length` is not a whole number up to 10,000,000"))))
 end)
 | (Heap.Number (_) | Heap.Boolean (_)) -> (Ok (Rlist.empty))
-| _ -> (Error (Inspect.Unsupported ("unsupported: `Array.from` of null or undefined"))))
+| _ -> (Error (Run_status.Unsupported ("unsupported: `Array.from` of null or undefined"))))
 
 let min_max (machine : Value_rules.machine) (arguments : Heap.value Rlist.t) (which : min_max_argument) (site : Lexer.source_position) : Value_rules.got =
 begin
@@ -291,7 +291,7 @@ let evaluated_2 = (number_argument (arguments) (1)) in
 | Heap.String_of -> ((match (Rlist.first (arguments)) with
 | Ok (subject) -> ((match (Value_rules.text_of ((machine : Value_rules.machine).cells) (subject)) with
 | Ok (phrase) -> (({ machine = machine; value = Heap.Text ((Text_value.of_string (phrase))) } : Value_rules.got))
-| Error (Inspect.Unsupported (why)) -> ((Value_rules.fault_got (machine) (((why) ^ ((Value_rules.line_note (site)))))))))
+| Error (Run_status.Unsupported (why)) -> ((Value_rules.fault_got (machine) (((why) ^ ((Value_rules.line_note (site)))))))))
 | Error (List_was_empty) -> (({ machine = machine; value = Heap.Text (Text_value.empty) } : Value_rules.got))))
 | Heap.From_char_code -> (begin
 let bytes = ref (Rlist.empty) in
@@ -336,7 +336,7 @@ let ({ machine = walked; listed = listed; _ } : array_from_values_result) = (arr
 (match (Rlist.first (arguments)) with Ok value -> value | Error _ -> Heap.Undefined))) in
 (match listed with
 | Ok (values) -> ((Value_rules.alloc (walked) (Heap.Array (values))))
-| Error (Inspect.Unsupported (why)) -> ((Value_rules.fault_got (walked) (((why) ^ ((Value_rules.line_note (site))))))))
+| Error (Run_status.Unsupported (why)) -> ((Value_rules.fault_got (walked) (((why) ^ ((Value_rules.line_note (site))))))))
 end)
 | Heap.Array_of -> ((Value_rules.alloc (machine) (Heap.Array (arguments))))
 | (Heap.Make_map | Heap.Make_set) -> ((Value_rules.error_got (machine) (Heap.Type_error) (("Constructor " ^ ((Heap.native_name (native))) ^ " requires 'new'")) (site)))

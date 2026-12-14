@@ -206,7 +206,7 @@ at) : Machine.machine =
       | _ -> Crash.crash "Instructions.template_joined: a template's text so far is text"
     in
     Machine.replaced machine 2 (Heap.Text (Text_value.appended (Text_value.appended so_far phrase) (Text_value.of_string piece)))
-  | Error (Inspect.Unsupported why) -> Machine.with_fault machine (why ^ Value_rules.line_note at)
+  | Error (Run_status.Unsupported why) -> Machine.with_fault machine (why ^ Value_rules.line_note at)
 
 let jumped_if_false (machine : Machine.machine) (count : int) : Machine.machine =
 begin
@@ -382,7 +382,7 @@ at : Lexer.source_position) : Machine.machine =
 let ({ machine = made; id = id; _ } : Machine.placed) = (Machine.placed (machine) (Heap.Object (left))) in
 (Machine.replaced (made) (1) (Heap.Reference (id)))
 end)
-| Error (Inspect.Unsupported (why)) -> ((Machine.with_fault (machine) (((why) ^ ((Value_rules.line_note (at))))))))
+| Error (Run_status.Unsupported (why)) -> ((Machine.with_fault (machine) (((why) ^ ((Value_rules.line_note (at))))))))
 
 (* `s += piece` on a local slot holding text: the slot's text with the
    piece appended (in place when the slot's text is the newest on its
@@ -398,7 +398,7 @@ at : Lexer.source_position) : Machine.machine =
     | Ok tail ->
       let grown = Heap.Text (Text_value.appended text tail) in
       Machine.replaced (Machine.with_slot machine slot grown) 1 grown
-    | Error (Inspect.Unsupported why) -> Machine.with_fault machine (why ^ Value_rules.line_note at))
+    | Error (Run_status.Unsupported why) -> Machine.with_fault machine (why ^ Value_rules.line_note at))
   | old ->
     let added = binary (Machine.pushed (Machine.replaced machine 1 old) piece) Ast.Add at in
     if Machine.is_running added then Machine.with_slot added slot (Machine.value_at added 1) else added
@@ -651,7 +651,7 @@ cells
 end) cells (properties) in
 (Machine.dropped (({ (machine) with cells = cells } : Machine.machine)) (1))
 end)
-| Error (Inspect.Unsupported (why)) -> ((Machine.with_fault (machine) (((why) ^ ((Value_rules.line_note (at))))))))
+| Error (Run_status.Unsupported (why)) -> ((Machine.with_fault (machine) (((why) ^ ((Value_rules.line_note (at))))))))
 end
 
 let property_written (machine : Machine.machine) (key : Rstr.t) (

@@ -106,7 +106,7 @@ let answer name args =
   | "text_of" -> (
     match Value_rules.text_of empty_heap (Heap.Number (f 0)) with
     | Ok said -> "t:" ^ escaped said
-    | Error (Inspect.Unsupported why) -> "err:Unsupported " ^ escaped why)
+    | Error (Run_status.Unsupported why) -> "err:Unsupported " ^ escaped why)
   | "shown_value" -> "t:" ^ escaped (Value_rules.shown_value empty_heap (Heap.Number (f 0)))
   | "bit_not" -> number_text (Value_rules.bit_not (f 0))
   | "is_truthy" -> bool_text (Value_rules.is_truthy (Heap.Number (f 0)))

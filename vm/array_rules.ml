@@ -133,7 +133,7 @@ parts :=
 (Rlist.append (!parts) (phrase));
 ()
 end)
-| Error (Inspect.Unsupported (why)) -> (begin
+| Error (Run_status.Unsupported (why)) -> (begin
 why' := why;
 ()
 end))
