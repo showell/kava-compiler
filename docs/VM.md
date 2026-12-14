@@ -591,6 +591,17 @@ change; port against one pinned commit per unit, as the middle does.
    among them); and the string append's Buffer-backed builder rule, the
    transpiler's, deferred here from lane 5 (the `quadratic-string-build`
    marker on `Instructions.local_appended`).
+   *The baseline (the vm-speed branch, at d453bbb):* `scripts/speeds.shale`
+   (docs/GATES.md, "Speeds") gives, median of 3 in CPU time: OCaml builds
+   the compiler clean in 9.4 s of CPU (5.1 s wall on 2 cores); the front
+   end parses and resolves the 1366 corpus inputs in 220 ms in one process;
+   on js/bench the OCaml VM takes 172 ms on fib.js (fib(22)) and 469 ms on
+   loops.js, against js-vm's dev build at 1004 ms and 3924 ms (5.8x and
+   8.3x). No release build of js-vm exists for js/roc at fe3f57b8, and
+   building one (about 31 minutes) waits on a yes; an older release build
+   (12-08, before the V3 to V5 lifts) took 109 ms and 486 ms, so against
+   the release build the OCaml VM is likely about 1.6x behind on calls and
+   even on loops.
 7. **The cutover** of V1 to V6, as the front end's layers were cut over,
    and the bytecode oracle retires once the end-to-end compare holds
    everything it held. The VM now comes before the middle, so the cutover

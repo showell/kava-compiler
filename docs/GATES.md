@@ -705,6 +705,41 @@ means the oracles are blind there, and the fix is a program that uses it.
 That replaces the plants roc-js-interpreter keeps. When the transpiler
 exists, the report adds its refusals and its suspicion markers by kind.
 
+## Speeds, not a gate
+
+`scripts/speeds.shale` reports the compiler's three speeds, one line a
+measure, each the median of 3 runs in CPU time (a process and the children
+it waited for). It fails only if a program fails (a build, the front end,
+a VM run exiting other than 0, or the two VMs printing differently). It
+takes about 40 s.
+
+- **build:** OCaml building the compiler, `dune build @install @check`
+  into a fresh build folder under build:scratch (never `_build`), wall
+  and CPU, since dune builds on both cores.
+- **front end:** driver/resolve_corpus.exe parsing and resolving every
+  input under oracles/inputs in one process, with no compare.
+- **vm:** each program of roc-js-interpreter's js/bench (fib.js is
+  fib(22)), driver/js_vm.exe against Roc's js-vm, and Roc's CPU over
+  ours. Roc's side is js-vm's release build when roc-js-interpreter's build
+  cache holds one for js/roc as it stands; the script never builds one
+  (about 31 minutes), and falls back to the dev build, which its line
+  names.
+
+At d453bbb (2026-12-14, the box's 2 cores, js-vm's dev build, since the
+cache held no release build for js/roc at fe3f57b8):
+
+| measure | CPU | wall |
+|---|---|---|
+| build, clean | 9425 ms | 5128 ms |
+| front end, 1366 inputs (130 refused) | 220 ms | 223 ms |
+| vm fib.js: OCaml / Roc dev | 172 ms / 1004 ms (5.8x) | |
+| vm loops.js: OCaml / Roc dev | 469 ms / 3924 ms (8.3x) | |
+
+The dev build is not the opponent: an older js-vm release build in the
+cache (2026-12-08, js/roc before the V3 to V5 lifts, so not this js/roc)
+took 109 ms on fib.js and 486 ms on loops.js, Roc ahead by 1.6x on calls
+and even on loops. Lane 6's report (docs/VM.md) holds the comparison.
+
 ## What we leave behind
 
 - **Lint recipes and their held counts.** Their checks were written for
