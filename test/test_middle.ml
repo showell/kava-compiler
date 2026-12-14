@@ -842,6 +842,59 @@ let () =
   same_text "a 200,000-link member chain of an owned record walks whole, to the refusal at its root"
     (ownership_outcome (chain ".k" "o")) "found 3:9 `o.k` is lent by `o`, and this use would keep it: use it in place, or hand `o` over whole"
 
+let () =
+  (* Ownership_walk: a spread of a held container's items. *)
+  same_text "a spread of an owned container of arrays is refused"
+    (ownership_outcome "own const xs = [[1]];\nconst ys = [...xs];\nconsole.log(ys.length);\n")
+    "found 2:16 `...xs` copies `xs`'s items into another value, which would share them: hand `xs` over whole, or take each item out (`xs.take(...)`)";
+  same_text "near miss: of an owned container typed as numbers, it copies values"
+    (ownership_outcome "own const xs: number[] = [1, 2];\nconst ys = [...xs];\nconsole.log(ys.length);\n") "moves [] appends [] takes []";
+  (* A callback over a held container's items, written elsewhere. *)
+  same_text "a callback over an owned container's items not written in place is refused"
+    (ownership_outcome "own const xs = [[1]];\nfunction f(x) { return x.length; }\nconsole.log(xs.map(f).length);\n")
+    "found 3:20 `xs.map`'s callback must be written in place, so its use of each item can be held: write `xs.map((item) => ...)`";
+  same_text "near miss: written in place"
+    (ownership_outcome "own const xs = [[1]];\nconsole.log(xs.map((x) => x.length).length);\n") "moves [] appends [] takes []";
+  (* Ownership_names: a closure over a loan. *)
+  same_text "a closure taking a `lent` parameter is refused"
+    (ownership_outcome "function g(lent q) {\n  const h = () => q.length;\n  return h();\n}\nconst q = [1];\nconsole.log(g(lent q));\n")
+    "found 2:19 `q` is lent, and a closure can't take a loan";
+  same_text "near miss: the function reads it itself"
+    (ownership_outcome "function g(lent q) {\n  return q.length;\n}\nconst q = [1];\nconsole.log(g(lent q));\n") "moves [] appends [] takes []";
+  (* Ownership_walk.call: an `inout` argument named again in its call. *)
+  same_text "a variable lent for change and used again in the call is refused"
+    (ownership_outcome "function g(inout a, b) {\n  a.push(b.length);\n}\nlet s = [1];\ng(inout s, s);\nconsole.log(s);\n")
+    "found 5:9 `s` is lent for change in this call, and used in it again";
+  same_text "near miss: another value beside it"
+    (ownership_outcome "function g(inout a, b) {\n  a.push(b.length);\n}\nlet s = [1];\ng(inout s, [2]);\nconsole.log(s);\n") "moves [] appends [] takes []";
+  (* `take` is kava's. *)
+  same_text "a method named `take` is refused"
+    (ownership_outcome "const o = { take: function () { return 1; } };\nconsole.log(o.take());\n")
+    "found 1:19 `take` is kava's: it moves an item out of a Map or an Array, so a method can't be named `take`: name it otherwise";
+  same_text "near miss: a method named otherwise"
+    (ownership_outcome "const o = { took: function () { return 1; } };\nconsole.log(o.took());\n") "moves [] appends [] takes []";
+  same_text "a `take` called by `?.()` is refused"
+    (ownership_outcome "own const m = new Map([[\"a\", [1]]]);\nconsole.log(m.take?.(\"a\"));\n") "found 2:14 a `take` is called with its arguments at once: write `m.take(k)`";
+  same_text "near miss: called with its arguments at once"
+    (ownership_outcome "own const m = new Map([[\"a\", [1]]]);\nconsole.log(m.take(\"a\"));\n") "moves [] appends [] takes [2:14/2:19]";
+  (* Paths: a catch, a switch's fall-through, a labelled break. *)
+  same_text "a variable handed over in a `try` is maybe spent in its `catch`"
+    (ownership_outcome "own let s = \"a\";\nlet t = \"\";\ntry {\n  t = s;\n  throw new Error(\"x\");\n} catch (e) {\n  console.log(s);\n}\n")
+    "found 7:15 `s` may be spent here: it was handed over at line 4 on a way that reaches here";
+  same_text "near miss: given a new value in the `catch` first"
+    (ownership_outcome "own let s = \"a\";\nlet t = \"\";\ntry {\n  t = s;\n  throw new Error(\"x\");\n} catch (e) {\n  s = \"b\";\n  console.log(s);\n}\n") "moves [4:7] appends [] takes []";
+  same_text "a hand-over falling through to the next case is maybe spent there"
+    (ownership_outcome "own let s = \"a\";\nlet t = \"\";\nconst k = 1;\nswitch (k) {\n  case 1:\n    t = s;\n  case 2:\n    console.log(s);\n    break;\n}\n")
+    "found 8:17 `s` may be spent here: it was handed over at line 6 on a way that reaches here";
+  same_text "near miss: a `break` ends the case"
+    (ownership_outcome "own let s = \"a\";\nlet t = \"\";\nconst k = 1;\nswitch (k) {\n  case 1:\n    t = s;\n    break;\n  case 2:\n    console.log(s);\n    break;\n}\n") "moves [6:9] appends [] takes []";
+  same_text "a labelled `break` carries its path out of the outer loop"
+    (ownership_outcome "own let s = \"a\";\nlet t = \"\";\nouter: for (let i = 0; i < 2; i++) {\n  for (let j = 0; j < 2; j++) {\n    t = s;\n    break outer;\n  }\n}\nconsole.log(s);\n")
+    "found 9:13 `s` may be spent here: it was handed over at line 5 on a way that reaches here";
+  same_text "near miss: a plain `break` carries it to the outer loop's next pass"
+    (ownership_outcome "own let s = \"a\";\nlet t = \"\";\nouter: for (let i = 0; i < 2; i++) {\n  for (let j = 0; j < 2; j++) {\n    t = s;\n    break;\n  }\n}\nconsole.log(s);\n")
+    "found 5:9 `s` may be spent here: it was handed over at line 5 on a way that reaches here"
+
 (* A program of [links] links after [start], each [link], ending [finish]. *)
 let linked ~start ~link ~finish links =
   let text = Buffer.create (links * String.length link + 200) in
