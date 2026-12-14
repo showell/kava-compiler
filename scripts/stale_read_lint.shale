@@ -68,6 +68,41 @@ const VM = "vm"
 -- Each judged under mutation: what the read sees is the state after the
 -- consume.
 const REVIEWED = {
+ -- Found when the first half's function spans stopped splitting at a
+  -- body's column-0 `let` (each re-read as mutation):
+  ["vm/array_rules.ml:array_method:machine"] = "each consume (push's, unshift's store write) is in its method's arm; the reads are other arms (pop, splice), another path",
+  ["vm/events.ml:timer_requested:machine"] = "the alloc is in the Some arm; the read is the None arm, another path",
+  ["vm/instructions.ml:boxed_set:machine"] = "box_of and value_at are read inside dropped's argument, so both run before dropped writes",
+  ["vm/instructions.ml:unary:machine"] = "rules_view lends the store to the rule, which writes only the store and its own status; top reads the stack, which the rule never touches",
+  ["vm/instructions.ml:combined:machine"] = "rules_view lends the store to the rule, which writes only the store and its own status; top reads the stack, which the rule never touches",
+  ["vm/instructions.ml:shorted_if_nullish:machine"] = "the consume is the then branch; the read is the else branch, another path",
+  ["vm/instructions.ml:items_destructured:machine"] = "rules_view then with_rules: the rules' store taken back into the machine it was lent from, as meant",
+  ["vm/instructions.ml:items_destructured:back"] = "placed is the Some arm and the reads the None arm (another path); there rules_view then with_rule_answer is the lend and take back, and top is with_rule_answer's argument, read before it runs",
+  ["vm/instructions.ml:items_from:machine"] = "line 313 only reads (items_of copies the items); placed is the first write",
+  ["vm/instructions.ml:local_updated:machine"] = "the consume is the Number arm; the read is the next arm, another path",
+  ["vm/instructions.ml:boxed_updated:machine"] = "the consume is the Some Number arm; the read is the next arm, another path",
+  ["vm/instructions.ml:property_read:machine"] = "rules_view lends the store to the rule (missing_property, property), which writes only the store and its own status; top reads the stack, untouched",
+  ["vm/instructions.ml:stored:machine"] = "rules_view lends the store to with_stored, which writes only the store and its own status; top reads the stack, untouched",
+  ["vm/instructions.ml:property_updated:read"] = "the consume is the Number arm; the read is the next arm, another path",
+  ["vm/instructions.ml:index_read:machine"] = "rules_view lends the store to indexed_value, which writes only the store and its own status; top reads the stack, untouched",
+  ["vm/instructions.ml:index_updated:read"] = "the consume is the Number arm; the read is the next arm, another path",
+  ["vm/instructions.ml:spread_appended:machine"] = "iterated runs on the lent store, which with_store hands back (the same store); in the None arm top is with_rule_answer's argument, read before it runs",
+  ["vm/instructions.ml:fields_spread:machine"] = "the store is the machine's own, written in place and given back by with_store; the properties were copied first (Properties.listed)",
+  ["vm/instructions.ml:closure_entered:machine"] = "the consume line only reads the environment's cell; place_receiver is the first write",
+  ["vm/instructions.ml:constructed:machine"] = "rules_view lends the store to Builtin_rules.constructed, which runs no callback and writes only the store and its status; top reads the stack, untouched",
+  ["vm/instructions.ml:iteration_started:machine"] = "the consume is the text arm; the read is the next arm, another path",
+  ["vm/instructions.ml:iterated:machine"] = "the consume is the then branch; the read is the else branch, another path",
+  ["vm/value_rules.ml:alloc:machine"] = "placed writes the shell's store in place; the record built next carries that same store",
+  ["vm/value_rules.ml:add:machine"] = "type_of only reads, inside fault_got's argument, so before fault_got",
+  ["vm/value_rules.ml:binary:machine"] = "type_of only reads, inside fault_got's argument, so before fault_got",
+  ["vm/vm.ml:called_effect:machine"] = "shown_value only reads the store; with_error is the first write",
+  ["vm/vm.ml:native_called_effect:machine"] = "the turtle write is the Ok arm and the fault the Error arm (another path); is_callable and timer_named only read the store, before the events write",
+  ["vm/vm.ml:array_from_effect:machine"] = "rules_view then with_rules: the rules' store taken back into the machine it was lent from, as meant",
+  ["vm/vm.ml:array_sort_effect:machine"] = "the consume line only reads the array (a copy, Items.listed); callback_of reads the stack before any write",
+  ["vm/vm.ml:array_sort_effect:items"] = "items is a copy (Heap.Items.listed), a persistent list, so allocating the pinned cell can't change it",
+  ["vm/vm.ml:ordering_of_effect:machine"] = "text_of only reads the store, both sides before any write",
+  ["vm/vm.ml:event_run_effect:taken"] = "each consume is in its event's arm (Timed, Framed, a handler's call); each read is a later arm (another event kind, or No_handler), another path",
+  ["vm/vm.ml:start_effect:finished"] = "the consume is the running arm; the read is the next arm, another path",
   ["vm/instructions.ml:properties_left:machine"] = "the consume is inside the Ok arm's let; the read is the Error arm, another path, where nothing was written",
   ["vm/machine.ml:placed:machine"] = "Heap_store.placed consumes the machine's store field, not the machine; the next line writes the new store into that field",
   ["vm/machine.ml:with_error:machine"] = "the rules consume the machine's store and status fields; the next lines write both back",
@@ -117,12 +152,15 @@ function interface_consumers(path, module, results, out)
   return out
 end
 
--- Each top-level function of [file]: {name, first, last, header_end}.
+-- Each top-level function of [file]: {name, first, last, header_end}. A
+-- function starts at a column-0 `let` or `and` with a parameter or a type
+-- after its name: the generated modules write a body's own `let x =` at
+-- column 0 too, and splitting there would end a function's reach early.
 function functions_of(text)
   local ls = lines(text)
   local starts = {}
   for i = 1, #ls do
-    if re_find(ls[i], "^(let|and) (rec )?[a-z_][A-Za-z0-9_']*") ~= nil then push(starts, i) end
+    if re_find(ls[i], "^(let|and) (rec )?[a-z_][A-Za-z0-9_']* *[(~?:]") ~= nil or re_find(ls[i], "^(let|and) (rec )?[a-z_][A-Za-z0-9_']* [a-z_][A-Za-z0-9_']* .*=") ~= nil then push(starts, i) end
   end
   local fs = {}
   for k = 1, #starts do
@@ -279,26 +317,6 @@ const CONTENT_PATTERNS = {
   "Heap\\.(Instance|Builtin|Namespace) \\([^,()]*, ([a-z][A-Za-z0-9_']*)\\)",
 }
 
--- Each top-level function of [text] as {name, first, last}: a function
--- starts at a column-0 `let` or `and` with a parameter or a type after
--- its name, since the generated modules write a body's own `let x =`
--- at column 0 too (functions_of above splits there as well, which cuts
--- its first half's reach short: one of its limits).
-function function_spans(text)
-  local ls = lines(text)
-  local starts = {}
-  for i = 1, #ls do
-    if re_find(ls[i], "^(let|and) (rec )?[a-z_][A-Za-z0-9_']* *[(~?:]") ~= nil or re_find(ls[i], "^(let|and) (rec )?[a-z_][A-Za-z0-9_']* [a-z_][A-Za-z0-9_']* .*=") ~= nil then push(starts, i) end
-  end
-  local fs = {}
-  for k = 1, #starts do
-    local last = #ls
-    if k < #starts then last = starts[k + 1] - 1 end
-    push(fs, {name = re_find(ls[starts[k]], "^(let|and) (rec )?([a-z_][A-Za-z0-9_']*)").groups[3], first = starts[k], last = last})
-  end
-  return fs
-end
-
 -- Each name [line] binds to a cell's contents, by a pattern above.
 function content_names(line)
   local out = {}
@@ -333,7 +351,7 @@ function lint_contents(file, consumers, hits)
   for f in functions_of(text) do
     if is_in(results, header_result(ls, f)) then push(locals, f.name) end
   end
-  for f in function_spans(text) do
+  for f in functions_of(text) do
     local bound = {}
     for i = f.first, f.last do
       for x in content_names(ls[i]) do
