@@ -1,7 +1,7 @@
 (* Hand-written, not generated. The middle's end-to-end gate for its first
    written unit, U1+U2 (docs/MIDDLE.md): for every program under
-   oracles/middle/programs, the transpiled reader (Kava_reader.program, on
-   front_end/kava_tokens.ml's tokens) and its strip edits applied as kava's
+   oracles/middle/programs, the hand-written reader (Middle.Kava_reader.read,
+   middle/kava_reader.ml) and its strip edits applied as kava's
    strip mode applies them (KavaOutput.output_of: the edits inside each
    `expect` dropped, each `expect` deleted whole, Edits.text_with), compared
    byte for byte with kava's own `strip` output, `<program>.strip.js`, or
@@ -52,37 +52,36 @@ type output =
   | Broke of string (* a crash, a failed invariant or overlapping edits *)
 
 (* kava's refusal line (Kava.roc). *)
-let refusal_line (fault : Lexer.fault) = Printf.sprintf "kava: %s (line %d, column %d)\n" fault.why fault.position.line fault.position.column
+let refusal_line (refusal : Middle.Refusal.t) = Printf.sprintf "kava: %s (line %d, column %d)\n" refusal.why refusal.position.line refusal.position.column
 
-(* KavaOutput.output_of's `erased`: the edits inside an `expect` (its bytes
-   within the span; an insertion at either edge belongs to the code beside
-   it) dropped, and each `expect` statement deleted whole. *)
-let erased (reader : Kava_state.state) (edits : Edits.edit Roc.Rlist.t) =
-  let is_inside (edit : Edits.edit) : bool =
-    Roc.Rlist.any reader.expects (fun (expected : Kava_state.expected) ->
-        let span = expected.span in
-        let is_within : bool = edit.start >= span.start && edit.end_ <= span.end_ in
-        let is_edge : bool = edit.end_ = edit.start && (edit.start = span.start || edit.start = span.end_) in
+(* KavaOutput.output_of's `erased`: the strip cuts inside an `expect` (its
+   bytes within the span; an empty cut at either edge belongs to the code
+   beside it) dropped, and each `expect` statement deleted whole (KavaState's
+   expect_statements). *)
+let erased (facts : Middle.Reader_facts.t) =
+  let spans = List.map (Middle.Reader_facts.expect_span facts) facts.expects in
+  let is_inside (cut : Middle.Edits.span) : bool =
+    List.exists
+      (fun (span : Middle.Edits.span) ->
+        let is_within : bool = cut.start >= span.start && cut.stop <= span.stop in
+        let is_edge : bool = cut.stop = cut.start && (cut.start = span.start || cut.start = span.stop) in
         is_within && not is_edge)
+      spans
   in
-  Roc.Rlist.concat (Roc.Rlist.drop_if edits is_inside) (Kava_state.expect_statements reader)
+  let kept = List.filter (fun cut -> not (is_inside cut)) facts.strip_cuts in
+  let expects = List.map (fun span -> Middle.Edits.deletion facts.text span Middle.Edits.Spaces_after) spans in
+  List.map Middle.Edits.cut (kept @ expects)
 
 (* The reader's strip text of [text], its refusal line, or how it broke. *)
 let reader_strip ~file text =
   try
-    match Kava_tokens.spanned_tokens text with
-    | Error fault -> Refusal (refusal_line fault)
-    | Ok tokens -> (
-      let src = Roc.Rlist.of_list (List.init (String.length text) (fun i -> Char.code text.[i])) in
-      match Kava_reader.program { src; tokens; file; contracts = Proved } with
-      | Error fault -> Refusal (refusal_line fault)
-      | Ok reader -> (
-        match Edits.text_with src (erased reader reader.strip_edits) with
-        | Ok stripped -> Strip stripped
-        | Error (Overlapping at) -> Broke (Printf.sprintf "two of the reader's edits overlap at byte %d" at)))
-  with
-  | Roc.Crash.Crash why -> Broke ("crash: " ^ why)
-  | Invalid_argument why -> Broke ("invalid_arg: " ^ why)
+    match Middle.Kava_reader.read ~file text with
+    | Error refusal -> Refusal (refusal_line refusal)
+    | Ok facts -> (
+      match Middle.Edits.text_with text (erased facts) with
+      | Ok stripped -> Strip stripped
+      | Error (`Overlapping at) -> Broke (Printf.sprintf "two of the reader's edits overlap at byte %d" at))
+  with Invalid_argument why -> Broke ("invalid_arg: " ^ why)
 
 (* What only a later layer writes in strip mode (the header's list). *)
 let later_edit_calls =
