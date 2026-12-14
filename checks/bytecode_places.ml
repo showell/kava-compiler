@@ -93,8 +93,8 @@ let program_text (program : Bytecode.program) : string =
 
 (* The program's places, or, as Error, the refusal's line, as
    Bytecode_lines.dump_of words it. *)
-let program_places (text : string) (library : Roc_shaped_ast.library) : (string, string) result =
-  match Front_end.resolved_program text (Roc_shaped.hand_library library) with
+let program_places (text : string) (library : Ast.library) : (string, string) result =
+  match Front_end.resolved_program text library with
   | Error (fault : Lexer.fault) ->
     Error (Printf.sprintf "js: %s (line %d, column %d)\n" fault.why fault.position.line fault.position.column)
   | Ok resolved -> (

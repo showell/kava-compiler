@@ -10,7 +10,7 @@ type settings_collecting =
 (* port-suspect 2 anonymous-union-type: named for the union in Settings's field collecting (Roc line 99) *)
 Doubling | Every_allocation
 
-type settings = { library : Roc_shaped_ast.library; steps : int; effects : int; collecting : settings_collecting }
+type settings = { library : Ast.library; steps : int; effects : int; collecting : settings_collecting }
 
 type limits = { steps : int; effects : int }
 
@@ -1318,8 +1318,8 @@ let machine = (match (finished : Machine.machine).status with
 | Machine.Finished -> (begin
 let going = ({ (finished) with status = Machine.Running } : Machine.machine) in
 (match (settings).library with
-| Roc_shaped_ast.Canvas -> ((first_frame_queued (going) (program)))
-| Roc_shaped_ast.Core -> (going))
+| Ast.Canvas -> ((first_frame_queued (going) (program)))
+| Ast.Core -> (going))
 end)
 | _ -> (finished)) in
 ({ machine = machine; program = program } : session)

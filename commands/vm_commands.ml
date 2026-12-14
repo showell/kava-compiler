@@ -39,7 +39,7 @@ let fault_line (fault : Lexer.fault) =
 (* The program [src] compiled on [library], or the line its refusal ends a
    run with. *)
 let compiled src library =
-  match Front_end.resolved_program src (Roc_shaped.hand_library library) with
+  match Front_end.resolved_program src library with
   | Ok resolved -> (
     match Compile.program resolved.tree with
     | Ok program -> Ok program
@@ -59,14 +59,14 @@ let command_host out : Canvas.host =
 
 (* js-vm on [src] (JsVm.roc's run_program!): its exit code. *)
 let js_vm ~out src options =
-  match compiled src Roc_shaped_ast.Core with
+  match compiled src Ast.Core with
   | Error line ->
     out line;
     1
   | Ok program -> (
     let outcome =
       Vm.run_effect (command_host out) program
-        { library = Roc_shaped_ast.Core; steps = 200000000; effects = 1000000000000; collecting = options.collecting }
+        { library = Ast.Core; steps = 200000000; effects = 1000000000000; collecting = options.collecting }
     in
     (match options.counts_line with
      | Printed ->
@@ -132,14 +132,14 @@ let text_or_none texts position = Option.value (List.nth_opt texts position) ~de
    and record_frames!): its exit code. [keys] is the `<keys>` argument
    split at its commas, a frame's set; [clicks] the clicks. *)
 let js_canvas ~out ~frames ~keys ~clicks src =
-  match compiled src Roc_shaped_ast.Canvas with
+  match compiled src Ast.Canvas with
   | Error line ->
     out line;
     1
   | Ok program -> (
     let limits (l : Canvas.run_limits_argument) : Vm.limits = { steps = l.steps; effects = l.effects } in
     let settings : Vm.settings =
-      { library = Roc_shaped_ast.Canvas; steps = Canvas.run_limits.steps; effects = Canvas.run_limits.effects; collecting = Vm.Doubling }
+      { library = Ast.Canvas; steps = Canvas.run_limits.steps; effects = Canvas.run_limits.effects; collecting = Vm.Doubling }
     in
     let session = ref (Vm.start_effect (recording_host out []) program settings) in
     let n = ref 0 in

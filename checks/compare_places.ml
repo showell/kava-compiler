@@ -35,8 +35,8 @@ let port_places library text =
 let () =
   match Sys.argv with
   | [| _; folder |] ->
-    let corpus = List.map (fun path -> (path, path ^ ".places", Roc_shaped_ast.Core)) (inputs ~suffix:".places" folder) in
-    let canvas = List.map (fun path -> (path, path ^ ".canvas-places", Roc_shaped_ast.Canvas)) (inputs ~suffix:".canvas-places" folder) in
+    let corpus = List.map (fun path -> (path, path ^ ".places", Ast.Core)) (inputs ~suffix:".places" folder) in
+    let canvas = List.map (fun path -> (path, path ^ ".canvas-places", Ast.Canvas)) (inputs ~suffix:".canvas-places" folder) in
     let all = corpus @ canvas in
     let differing =
       List.filter_map

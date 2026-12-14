@@ -345,7 +345,7 @@ end)
 let canvas_natives : Heap.native Rlist.t = (Rlist.of_list [ Heap.Paint (Heap.Background); Heap.Paint (Heap.Fill); Heap.Paint (Heap.No_fill); Heap.Paint (Heap.Stroke); Heap.Paint (Heap.No_stroke); Heap.Paint (Heap.Line); Heap.Paint (Heap.Rect); Heap.Paint (Heap.Circle); Heap.Paint (Heap.Ellipse); Heap.Paint (Heap.Polygon); Heap.Paint (Heap.Words); Heap.Move (Heap.Forward); Heap.Move (Heap.Back); Heap.Move (Heap.Turn); Heap.Move (Heap.Pen_up); Heap.Move (Heap.Pen_down); Heap.Move (Heap.Goto); Heap.Sense (Heap.Mouse_x); Heap.Sense (Heap.Mouse_y); Heap.Sense (Heap.Key_is_down); Heap.On_click; Heap.On_collect ])
 
 (* port-suspect 4 long-function: 127 lines (Roc line 450) *)
-let globals (cells : Heap.cell Rlist.t) (library : Roc_shaped_ast.library) : globals_result =
+let globals (cells : Heap.cell Rlist.t) (library : Ast.library) : globals_result =
 begin
 let s = ref (({ cells = cells; free = Heap.None_free; status = Value_rules.Running } : Value_rules.machine)) in
 let log = (Value_rules.alloc (!s) (Heap.Builtin (Heap.Log, Rlist.empty))) in
@@ -429,8 +429,8 @@ made' :=
 ()
 end);
 (match library with
-| Roc_shaped_ast.Core -> (())
-| Roc_shaped_ast.Canvas -> (begin
+| Ast.Core -> (())
+| Ast.Canvas -> (begin
 Rlist.iter (canvas_natives) (fun native ->
 begin
 let canvas_builtin = (Value_rules.alloc (!s) (Heap.Builtin (native, Rlist.empty))) in
@@ -443,10 +443,10 @@ end);
 ()
 end));
 let made = !made' in
-let values = (Rlist.map ((Roc_shaped_ast.global_names_of (library))) ((fun name ->
+let values = (Rlist.map ((Rlist.of_list (Ast.global_names (library)))) ((fun name ->
 (
 (* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 573) *)
 (match (Rlist.find_first (made) ((fun g ->
-(Rstr.is_eq ((g).name) (name))))) with Ok value -> value | Error _ -> (Crash.crash "BuiltinRules.globals: a builtin Ast.global_names_of names"))).value))) in
+(Rstr.is_eq ((g).name) (name))))) with Ok value -> value | Error _ -> (Crash.crash "BuiltinRules.globals: a builtin Ast.global_names names"))).value))) in
 ({ cells = (!s : Value_rules.machine).cells; values = values } : globals_result)
 end

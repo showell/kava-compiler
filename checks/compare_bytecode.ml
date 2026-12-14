@@ -43,15 +43,15 @@ let () =
   match Sys.argv with
   | [| _; folder |] | [| _; folder; _; _ |] ->
     (* Each input with its oracle's path and what that oracle holds of a run. *)
-    let corpus = List.map (fun path -> (path, path ^ ".dump", port_dump Roc_shaped_ast.Core)) (inputs ~suffix:".dump" folder) in
+    let corpus = List.map (fun path -> (path, path ^ ".dump", port_dump Ast.Core)) (inputs ~suffix:".dump" folder) in
     (* The canvas inputs' `.canvas-dump`s, the Roc printer's on the canvas library. *)
     let canvas =
-      List.map (fun path -> (path, path ^ ".canvas-dump", port_dump Roc_shaped_ast.Canvas)) (inputs ~suffix:".canvas-dump" folder)
+      List.map (fun path -> (path, path ^ ".canvas-dump", port_dump Ast.Canvas)) (inputs ~suffix:".canvas-dump" folder)
     in
     let golden =
       match Sys.argv with
       | [| _; _; loop_js; loop_txt |] ->
-        [ (loop_js, loop_txt, fun text -> match Bytecode_lines.dump_of text Roc_shaped_ast.Core with Ok printed -> printed | Error refusal -> refusal) ]
+        [ (loop_js, loop_txt, fun text -> match Bytecode_lines.dump_of text Ast.Core with Ok printed -> printed | Error refusal -> refusal) ]
       | _ -> []
     in
     let all = corpus @ canvas @ golden in
