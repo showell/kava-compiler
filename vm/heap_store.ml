@@ -60,8 +60,7 @@ let updated (store : t) (id : int) (write : Heap.cell -> Heap.cell) : t =
 let with_property (store : t) (id : int) (key : Rstr.t) (value : Heap.value) : t =
   updated store id (fun written ->
     match written with
-    | Heap.Object properties -> Heap.Object (Heap.properties_with properties key value)
-    | Heap.Instance (class_, properties) -> Heap.Instance (class_, Heap.properties_with properties key value)
+    | Heap.Object properties | Heap.Instance (_, properties) -> Heap.Properties.written properties key value; written
     | _ -> Crash.crash "Heap_store.with_property: the interpreter writes properties only to objects")
 
 let with_item (store : t) (id : int) (position : int) (value : Heap.value) : t =

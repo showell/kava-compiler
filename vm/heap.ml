@@ -16,6 +16,101 @@ type held_standing =
 
 type property = { key : Rstr.t; value : value }
 
+(* An object's own properties, in the order each key was first written
+   (Inspect.properties_in_key_order puts the integer keys first at
+   enumeration), with an index from key to slot once there are more than
+   [scan_limit], so a read, a write or a key test is O(1) at any size.
+   Mutable and owned by one cell: written in place, and never shared
+   between cells, since every maker below builds a new one. *)
+module Properties : sig
+  type t
+  val created : unit -> t
+  val of_list : property Rlist.t -> t
+  (* Each property written in order, so a later key's value wins and keeps
+     the first one's place. *)
+  val found : t -> Rstr.t -> value option
+  val written : t -> Rstr.t -> value -> unit
+  (* The key's value replaced in its place, or the key added last. *)
+  val is_empty : t -> bool
+  val listed : t -> property Rlist.t
+  (* In the order the keys were first written: a copy, O(the count). *)
+  val fold_values : t -> 'a -> ('a -> value -> 'a) -> 'a
+end = struct
+  module Slots = Hashtbl.Make (struct
+    type t = string
+    let equal = String.equal
+    let hash = Hashtbl.hash
+  end)
+
+  type t = { mutable keys : string array; mutable values : value array; mutable count : int; mutable index : int Slots.t option }
+
+  (* A scan of this many keys costs about what a hash costs, so a small
+     object keeps no index. *)
+  let scan_limit = 8
+
+  let created () : t = { keys = [||]; values = [||]; count = 0; index = None }
+
+  (* The key's slot, or -1. *)
+  let slot_of (properties : t) (key : string) : int =
+    match properties.index with
+    | Some index -> (match Slots.find_opt index key with Some slot -> slot | None -> -1)
+    | None ->
+      let rec scan (at : int) : int =
+        if at = properties.count then -1 else if String.equal properties.keys.(at) key then at else scan (at + 1)
+      in
+      scan 0
+
+  let found (properties : t) (key : string) : value option =
+    let slot = slot_of properties key in
+    if slot < 0 then None else Some properties.values.(slot)
+
+  let grown (properties : t) : unit =
+    let capacity = max 4 (2 * properties.count) in
+    let keys = Array.make capacity "" in
+    let values = Array.make capacity Undefined in
+    Array.blit properties.keys 0 keys 0 properties.count;
+    Array.blit properties.values 0 values 0 properties.count;
+    properties.keys <- keys;
+    properties.values <- values
+
+  let indexed (properties : t) : unit =
+    let index = Slots.create (2 * properties.count) in
+    for at = 0 to properties.count - 1 do Slots.replace index properties.keys.(at) at done;
+    properties.index <- Some index
+
+  let written (properties : t) (key : string) (value : value) : unit =
+    let slot = slot_of properties key in
+    if slot >= 0 then properties.values.(slot) <- value
+    else begin
+      let at = properties.count in
+      if at = Array.length properties.keys then grown properties;
+      properties.keys.(at) <- key;
+      properties.values.(at) <- value;
+      properties.count <- at + 1;
+      match properties.index with
+      | Some index -> Slots.replace index key at
+      | None -> if properties.count > scan_limit then indexed properties
+    end
+
+  let of_list (listed : property Rlist.t) : t =
+    let properties = created () in
+    Rlist.iter listed (fun (p : property) -> written properties p.key p.value);
+    properties
+
+  let is_empty (properties : t) : bool = properties.count = 0
+
+  let listed (properties : t) : property Rlist.t =
+    let rec from (at : int) (out : property Rlist.t) : property Rlist.t =
+      if at = properties.count then out
+      else from (at + 1) (Rlist.append out { key = properties.keys.(at); value = properties.values.(at) })
+    in
+    from 0 Rlist.empty
+
+  let fold_values (properties : t) (init : 'a) (f : 'a -> value -> 'a) : 'a =
+    let rec from (at : int) (acc : 'a) : 'a = if at = properties.count then acc else from (at + 1) (f acc properties.values.(at)) in
+    from 0 init
+end
+
 type error_name = Plain_error | Type_error | Range_error | Reference_error | Syntax_error
 
 type move = Forward | Back | Turn | Pen_up | Pen_down | Goto
@@ -42,9 +137,9 @@ type entry = { ordinal : int; held : held }
 
 type table = { entries : entry Rlist.t; places : (Rstr.t, int) Rdict.t; size : int; next_ordinal : int }
 
-type cell = Object of property Rlist.t | Instance of class_ * property Rlist.t | Array of value Rlist.t | Fun of closure | Builtin of native * property Rlist.t | Namespace of Rstr.t * property Rlist.t | Timer_handle of int | Failure of error_name * Rstr.t | Map_of of table | Set_of of table | Iteration of iterator_place | Unready_variable | Variable of value | Environment of cell_environment
+type cell = Object of Properties.t | Instance of class_ * Properties.t | Array of value Rlist.t | Fun of closure | Builtin of native * Properties.t | Namespace of Rstr.t * Properties.t | Timer_handle of int | Failure of error_name * Rstr.t | Map_of of table | Set_of of table | Iteration of iterator_place | Unready_variable | Variable of value | Environment of cell_environment
 
-type instance_read = { class_ : class_; properties : property Rlist.t; key : Rstr.t }
+type instance_read = { class_ : class_; properties : Properties.t; key : Rstr.t }
 
 type entry_value_error = 
 (* port-suspect 2 anonymous-union-type: named for the union entry_value takes as error (Roc line 288) *)
@@ -271,25 +366,12 @@ let native_name (native : native) : Rstr.t =
 | Make_map -> ("Map")
 | Make_set -> ("Set"))
 
-(* The value under [key], or None when no property has it: the one scan
-   every property read makes, so a read scans the properties once, whether
-   it finds the key or not. *)
-let found_property (properties : property Rlist.t) (key : Rstr.t) : value option =
-(match (Rlist.find_first (properties) ((fun found ->
-(Rstr.is_eq ((found : property).key) (key))))) with
-| Ok (found) -> (Some ((found : property).value))
-| Error (No_match) -> None)
+(* The value under [key], or None when no property has it: one lookup in
+   the properties' index (Properties.found). *)
+let found_property (properties : Properties.t) (key : Rstr.t) : value option = Properties.found properties key
 
-let property_value (properties : property Rlist.t) (key : Rstr.t) : value =
+let property_value (properties : Properties.t) (key : Rstr.t) : value =
 (match (found_property (properties) (key)) with Some value -> value | None -> Undefined)
-
-let properties_with (properties : property Rlist.t) (key : Rstr.t) (value : value) : property Rlist.t =
-(match (Rlist.find_first_index (properties) ((fun found ->
-(Rstr.is_eq ((found : property).key) (key))))) with
-| Ok (position) -> (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 559) *)
-(match (Rlist.set (properties) (position) (({ key = key; value = value } : property))) with Ok value -> value | Error _ -> (Crash.crash "Heap.properties_with: the index was just found")))
-| Error (No_match) -> ((Rlist.append (properties) (({ key = key; value = value } : property)))))
 
 let items_with (items : value Rlist.t) (position : int) (value : value) : value Rlist.t =
 (if (U64.is_eq (position) ((Rlist.len (items)))) then (begin

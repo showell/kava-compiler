@@ -71,3 +71,12 @@
  (modules test_big_indices)
  (libraries vm_commands)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
+
+; An object's own properties (vm/heap.ml's Heap.Properties): order, a
+; rewrite's place, and a random walk past the index's threshold held to a
+; model.
+(test
+ (name test_properties)
+ (modules test_properties)
+ (libraries roc vm)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))

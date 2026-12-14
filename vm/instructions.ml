@@ -333,7 +333,7 @@ let properties_left (machine : Machine.machine) (keys : Rstr.t Rlist.t) (
 at : Lexer.source_position) : Machine.machine =
 (match (Value_rules.properties_left ((Machine.store machine)) ((Machine.value_at (machine) (1))) (keys)) with
 | Ok (left) -> (begin
-let ({ machine = made; id = id; _ } : Machine.placed) = (Machine.placed (machine) (Heap.Object (left))) in
+let ({ machine = made; id = id; _ } : Machine.placed) = (Machine.placed (machine) (Heap.Object (Heap.Properties.of_list left))) in
 (Machine.replaced (made) (1) (Heap.Reference (id)))
 end)
 | Error (Run_status.Unsupported (why)) -> ((Machine.with_fault (machine) (((why) ^ ((Value_rules.line_note (at))))))))

@@ -51,16 +51,8 @@ end) waiting' (ids) in
 waiting'
 end
 
-let with_properties (waiting : waiting) (properties : Heap.property Rlist.t) : waiting =
-begin
-let waiting' = (waiting) in
-let waiting' = Rlist.fold_left (fun waiting' property ->
-begin
-let waiting' = (with_value (waiting') ((property : Heap.property).value)) in
-waiting'
-end) waiting' (properties) in
-waiting'
-end
+let with_properties (waiting : waiting) (properties : Heap.Properties.t) : waiting =
+Heap.Properties.fold_values properties waiting with_value
 
 let with_values (waiting : waiting) (values : Heap.value Rlist.t) : waiting =
 begin

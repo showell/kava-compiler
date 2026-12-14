@@ -420,11 +420,11 @@ end
 (* The position in a list of the index a key spells (position_of_index). *)
 let index_of_key (key : Rstr.t) : (int, index_of_key_error) result = Result.map position_of_index (index_number_of_key key)
 
-let properties_in_key_order (properties : Heap.property Rlist.t) : Heap.property Rlist.t =
+let properties_in_key_order (properties : Heap.Properties.t) : Heap.property Rlist.t =
 begin
 let indexed = ref (Rlist.empty) in
 let named = ref (Rlist.empty) in
-Rlist.iter (properties) (fun p ->
+Rlist.iter (Heap.Properties.listed properties) (fun p ->
 begin
 (match (index_number_of_key ((p : Heap.property).key)) with
 | Ok (index) -> (begin
@@ -566,7 +566,7 @@ end)
 (if (Rlist.contains ~eq:U64.is_eq ((context).seen) (id)) then (begin
 (raise (Run_status.Refused (Run_status.Unsupported ("unsupported: printing a circular structure"))))
 end)
-else ((if (Rlist.is_empty (properties)) then (begin
+else ((if (Heap.Properties.is_empty (properties)) then (begin
 (plain (context) ("{}"))
 end)
 else ((if (U64.is_gt (recurse) (2)) then (begin
@@ -612,7 +612,7 @@ end)) in
 ({ text = (reduce_to_single_string (({ (context) with depth_now = !depth_now } : context)) (({ pieces = pieces; open_ = "["; close = "]"; kind = Array_kind (items) } : entries)) (recurse)); depth_now = !depth_now } : formatted)
 end
 
-and format_object (context : context) (properties : Heap.property Rlist.t) (recurse : int) : formatted =
+and format_object (context : context) (properties : Heap.Properties.t) (recurse : int) : formatted =
 begin
 let depth_now = ref ((context : context).depth_now) in
 let out = ref (Rlist.empty) in

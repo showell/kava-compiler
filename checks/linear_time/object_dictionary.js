@@ -1,8 +1,9 @@
 // The audit's objdict shape: an object used as a dictionary, counts[key]
-// read and written for __N__ distinct keys. Each read and write scans the
-// properties, so the loop is quadratic: a known cliff until objects get a
-// key index (the speed work). Reads scan once (Heap.found_property). The
-// keys are made first, so the loop's linear work doesn't hide the cliff.
+// read and written for __N__ distinct keys. Each read and write finds its
+// key through the object's key index (vm/heap.ml's Heap.Properties), so the
+// loop is linear; a scan of the keys, as before the index, makes it
+// quadratic. The keys are made first, so the loop's linear work doesn't
+// hide a cliff.
 const keys = [];
 for (let i = 0; i < __N__; i++) { keys.push("k" + i); }
 const counts = {};

@@ -446,13 +446,13 @@ at) -> ((Instructions.template_joined (machine) ~piece:(piece) ~at:(at)))
 | Bytecode.Append_spread { source = source; at = 
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 386) *)
 at; _ } -> ((Instructions.spread_appended (machine) (source) (at)))
-| Bytecode.New_object -> ((Machine.allocated (machine) (Heap.Object (Rlist.empty))))
+| Bytecode.New_object -> ((Machine.allocated (machine) (Heap.Object (Heap.Properties.created ()))))
 | Bytecode.New_instance (classes) -> ((match (Machine.value_at (machine) (1)) with
 | Heap.Reference (methods) -> (begin
 
 (* port-suspect 1 keyword-rename: class is an OCaml keyword (Roc line 390) *)
 let class_ = ({ names = classes; methods = methods } : Heap.class_) in
-(Machine.allocated ((Machine.dropped (machine) (1))) (Heap.Instance (class_, Rlist.empty)))
+(Machine.allocated ((Machine.dropped (machine) (1))) (Heap.Instance (class_, Heap.Properties.created ())))
 end)
 | _ -> ((Crash.crash "Vm.step: a class's table is an object (ClassDesugaring's `#methods`)"))))
 | Bytecode.Instance_of (name) -> ((Instructions.instance_tested (machine) (name)))
@@ -1213,7 +1213,7 @@ let counts = (let evaluated_1 = ({ key = "cells"; value = Heap.Number ((U64.to_f
 let evaluated_2 = ({ key = "live"; value = Heap.Number ((U64.to_f64 (live))) } : Heap.property) in
 let evaluated_3 = ({ key = "before"; value = Heap.Number ((U64.to_f64 (before))) } : Heap.property) in
 (Rlist.of_list [ evaluated_1; evaluated_2; evaluated_3 ])) in
-let ({ machine = made; id = id; _ } : Machine.placed) = (Machine.placed ((Machine.budgeted_for (taken) (Machine.Collect_handler))) (Heap.Object (counts))) in
+let ({ machine = made; id = id; _ } : Machine.placed) = (Machine.placed ((Machine.budgeted_for (taken) (Machine.Collect_handler))) (Heap.Object (Heap.Properties.of_list counts))) in
 (answer_dropped ((call_function_effect (host) (program) (made) ~callee:(handler) ~arguments:((Rlist.of_list [ Heap.Reference (id) ])) ~at:(site))))
 end)
 | Events.No_handler -> (taken))))

@@ -84,7 +84,7 @@ let array_like (store : Heap_store.t) (source : Heap.value) : (Heap.value Rlist.
 | Heap.Reference (id) -> (begin
 let properties = (match (Heap_store.cell (store) (id)) with
 | (Heap.Object (held) | Heap.Instance (_, held)) -> (held)
-| _ -> (Rlist.empty)) in
+| _ -> (Heap.Properties.created ())) in
 (match (Heap.property_value (properties) ("length")) with
 | Heap.Number (length) when (((F64.is_gte (length) (0.0))) && ((((F64.is_eq ((F64.div_trunc_by (length) (1.0))) (length))) && ((F64.is_lte (length) (10000000.0)))))) -> (begin
 let count = 
@@ -340,26 +340,26 @@ let canvas_natives : Heap.native Rlist.t = (Rlist.of_list [ Heap.Paint (Heap.Bac
 let globals (store : Heap_store.t) (library : Ast.library) : globals_result =
 begin
 let s = ref (({ store = store; status = Run_status.running } : Value_rules.machine)) in
-let log = (Value_rules.alloc (!s) (Heap.Builtin (Heap.Log, Rlist.empty))) in
+let log = (Value_rules.alloc (!s) (Heap.Builtin (Heap.Log, Heap.Properties.created ()))) in
 s := (log : Value_rules.got).machine;
-let console = (Value_rules.alloc (!s) (Heap.Namespace ("console", (Rlist.of_list [ ({ key = "log"; value = (log : Value_rules.got).value } : Heap.property) ])))) in
+let console = (Value_rules.alloc (!s) (Heap.Namespace ("console", Heap.Properties.of_list (Rlist.of_list [ ({ key = "log"; value = (log : Value_rules.got).value } : Heap.property) ])))) in
 s := (console : Value_rules.got).machine;
 let math_properties = ref ((Rlist.of_list [ ({ key = "PI"; value = Heap.Number (3.141592653589793) } : Heap.property); ({ key = "E"; value = Heap.Number (2.718281828459045) } : Heap.property) ])) in
 Rlist.iter ((Rlist.of_list [ Heap.Floor; Heap.Ceil; Heap.Round; Heap.Trunc; Heap.Abs; Heap.Sign; Heap.Sqrt; Heap.Pow; Heap.Min; Heap.Max; Heap.Sin; Heap.Cos; Heap.Tan; Heap.Atan; Heap.Fround ])) (fun native ->
 begin
-let made = (Value_rules.alloc (!s) (Heap.Builtin (native, Rlist.empty))) in
+let made = (Value_rules.alloc (!s) (Heap.Builtin (native, Heap.Properties.created ()))) in
 s := (made : Value_rules.got).machine;
 math_properties := 
 (* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 479) *)
 (Rlist.append (!math_properties) (({ key = (Heap.native_name (native)); value = (made : Value_rules.got).value } : Heap.property)));
 ()
 end);
-let math_object = (Value_rules.alloc (!s) (Heap.Namespace ("Math", !math_properties))) in
+let math_object = (Value_rules.alloc (!s) (Heap.Namespace ("Math", Heap.Properties.of_list !math_properties))) in
 s := (math_object : Value_rules.got).machine;
 let object_properties = ref (Rlist.empty) in
 Rlist.iter ((Rlist.of_list [ (Heap.Keys : Heap.native); (Heap.Values : Heap.native); (Heap.Entries : Heap.native) ])) (fun native ->
 begin
-let made = (Value_rules.alloc (!s) (Heap.Builtin (native, Rlist.empty))) in
+let made = (Value_rules.alloc (!s) (Heap.Builtin (native, Heap.Properties.created ()))) in
 s := (made : Value_rules.got).machine;
 object_properties := 
 (* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 490) *)
@@ -368,34 +368,34 @@ object_properties :=
 end);
 
 (* port-suspect 1 keyword-rename: object is an OCaml keyword (Roc line 495) *)
-let object_ = (Value_rules.alloc (!s) (Heap.Namespace ("Object", !object_properties))) in
+let object_ = (Value_rules.alloc (!s) (Heap.Namespace ("Object", Heap.Properties.of_list !object_properties))) in
 s := (object_ : Value_rules.got).machine;
-let from_char_code = (Value_rules.alloc (!s) (Heap.Builtin (Heap.From_char_code, Rlist.empty))) in
+let from_char_code = (Value_rules.alloc (!s) (Heap.Builtin (Heap.From_char_code, Heap.Properties.created ()))) in
 s := (from_char_code : Value_rules.got).machine;
-let string = (Value_rules.alloc (!s) (Heap.Builtin (Heap.String_of, (Rlist.of_list [ ({ key = "fromCharCode"; value = (from_char_code : Value_rules.got).value } : Heap.property) ])))) in
+let string = (Value_rules.alloc (!s) (Heap.Builtin (Heap.String_of, Heap.Properties.of_list (Rlist.of_list [ ({ key = "fromCharCode"; value = (from_char_code : Value_rules.got).value } : Heap.property) ])))) in
 s := (string : Value_rules.got).machine;
 let array_properties = ref (Rlist.empty) in
 Rlist.iter ((Rlist.of_list [ Heap.Is_array; Heap.Array_from; Heap.Array_of ])) (fun native ->
 begin
-let made = (Value_rules.alloc (!s) (Heap.Builtin (native, Rlist.empty))) in
+let made = (Value_rules.alloc (!s) (Heap.Builtin (native, Heap.Properties.created ()))) in
 s := (made : Value_rules.got).machine;
 array_properties := 
 (* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 508) *)
 (Rlist.append (!array_properties) (({ key = (Heap.native_name (native)); value = (made : Value_rules.got).value } : Heap.property)));
 ()
 end);
-let array = (Value_rules.alloc (!s) (Heap.Namespace ("Array", !array_properties))) in
+let array = (Value_rules.alloc (!s) (Heap.Namespace ("Array", Heap.Properties.of_list !array_properties))) in
 s := (array : Value_rules.got).machine;
-let is_integer = (Value_rules.alloc (!s) (Heap.Builtin (Heap.Is_integer, Rlist.empty))) in
+let is_integer = (Value_rules.alloc (!s) (Heap.Builtin (Heap.Is_integer, Heap.Properties.created ()))) in
 s := (is_integer : Value_rules.got).machine;
-let number = (Value_rules.alloc (!s) (Heap.Namespace ("Number", (Rlist.of_list [ ({ key = "isInteger"; value = (is_integer : Value_rules.got).value } : Heap.property); ({ key = "MAX_SAFE_INTEGER"; value = Heap.Number (9007199254740991.0) } : Heap.property) ])))) in
+let number = (Value_rules.alloc (!s) (Heap.Namespace ("Number", Heap.Properties.of_list (Rlist.of_list [ ({ key = "isInteger"; value = (is_integer : Value_rules.got).value } : Heap.property); ({ key = "MAX_SAFE_INTEGER"; value = Heap.Number (9007199254740991.0) } : Heap.property) ])))) in
 s := (number : Value_rules.got).machine;
 let made' = ref ((let evaluated_7 = ({ name = "NaN"; value = Heap.Number ((F64.div_by (0.0) (0.0))) } : globals_name_value) in
 let evaluated_8 = ({ name = "Infinity"; value = Heap.Number ((F64.div_by (1.0) (0.0))) } : globals_name_value) in
 (Rlist.of_list [ ({ name = "console"; value = (console : Value_rules.got).value } : globals_name_value); ({ name = "Math"; value = (math_object : Value_rules.got).value } : globals_name_value); ({ name = "Object"; value = (object_ : Value_rules.got).value } : globals_name_value); ({ name = "String"; value = (string : Value_rules.got).value } : globals_name_value); ({ name = "Array"; value = (array : Value_rules.got).value } : globals_name_value); ({ name = "Number"; value = (number : Value_rules.got).value } : globals_name_value); evaluated_7; evaluated_8 ]))) in
 Rlist.iter ((Rlist.of_list [ Heap.Timing (Heap.Set_timeout); Heap.Timing (Heap.Set_interval); Heap.Timing (Heap.Clear_timeout); Heap.Timing (Heap.Clear_interval) ])) (fun native ->
 begin
-let timer_builtin = (Value_rules.alloc (!s) (Heap.Builtin (native, Rlist.empty))) in
+let timer_builtin = (Value_rules.alloc (!s) (Heap.Builtin (native, Heap.Properties.created ()))) in
 s := (timer_builtin : Value_rules.got).machine;
 made' := 
 (* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 546) *)
@@ -404,7 +404,7 @@ made' :=
 end);
 Rlist.iter ((Rlist.of_list [ Heap.Plain_error; Heap.Type_error; Heap.Range_error; Heap.Reference_error; Heap.Syntax_error ])) (fun name ->
 begin
-let maker = (Value_rules.alloc (!s) (Heap.Builtin (Heap.Make_error (name), Rlist.empty))) in
+let maker = (Value_rules.alloc (!s) (Heap.Builtin (Heap.Make_error (name), Heap.Properties.created ()))) in
 s := (maker : Value_rules.got).machine;
 made' := 
 (* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 551) *)
@@ -413,7 +413,7 @@ made' :=
 end);
 Rlist.iter ((Rlist.of_list [ Heap.Make_map; Heap.Make_set ])) (fun native ->
 begin
-let maker = (Value_rules.alloc (!s) (Heap.Builtin (native, Rlist.empty))) in
+let maker = (Value_rules.alloc (!s) (Heap.Builtin (native, Heap.Properties.created ()))) in
 s := (maker : Value_rules.got).machine;
 made' := 
 (* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 556) *)
@@ -425,7 +425,7 @@ end);
 | Ast.Canvas -> (begin
 Rlist.iter (canvas_natives) (fun native ->
 begin
-let canvas_builtin = (Value_rules.alloc (!s) (Heap.Builtin (native, Rlist.empty))) in
+let canvas_builtin = (Value_rules.alloc (!s) (Heap.Builtin (native, Heap.Properties.created ()))) in
 s := (canvas_builtin : Value_rules.got).machine;
 made' := 
 (* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 564) *)
