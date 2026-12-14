@@ -1,7 +1,7 @@
 ; The middle, written by hand (docs/MIDDLE.md; the design's module list):
 ; the reader's base modules first, each named for what it gives, its Roc
-; oracle in its header. Wrapped, so its names (Edits, Tokens) never meet
-; the generated middle's beside it. Its only dependency is the front end.
+; oracle in its header. Wrapped, so its short names (Edits, Tokens) stay
+; inside it. Its only dependency is the front end.
 (library
  (name middle)
  (libraries compiler)

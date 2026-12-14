@@ -1,6 +1,6 @@
 (* Hand-written, not generated. The bodies of the two VM commands, js-vm
    and js-canvas (roc-js-interpreter's js/roc/JsVm.roc and JsCanvas.roc),
-   over the transpiled VM (generated/vm.ml): what each prints, line by
+   over the VM (vm/vm.ml): what each prints, line by
    line, handed to [out] as the Roc's `echo!` prints it, and the exit code
    it ends with. commands/js_vm.ml and commands/js_canvas.ml are the commands;
    checks/compare_vm.ml runs these against oracles/vm (docs/VM.md, lane 5).

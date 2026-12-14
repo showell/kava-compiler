@@ -1,2 +1,0 @@
-# Hand-written OCaml for Roc the transpiler should not translate: one
-# `Module.function = fragments/<name>.ml` a line. None yet.

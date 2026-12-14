@@ -13,28 +13,12 @@ type spelling = Integer | Decimal
 type break = Same_line | New_line
 
 (* Where something starts in the source: its line and its column, each
-   counted from 1. Ast's Where is this type: port/cut_over_shapes.txt. *)
+   counted from 1. *)
 type source_position = { line : int; column : int }
 
 (* A template's head or middle holds its text and where its `${` is (the
    place of the substitution it opens); a whole or a tail, its text. *)
 type token_kind = Number of float * spelling | Text of string | Name of string | Punct of string | Template_whole of string | Template_head of string * source_position | Template_middle of string * source_position | Template_tail of string | End
-
-(* Roc's `==` on Lexer.TokenKind, for the transpiled middle layers
-   (port/names.txt names it): two kinds are equal when they are the same
-   constructor and its payloads are equal. A string payload is compared
-   byte for byte; a number by IEEE equality of its value (so NaN equals
-   nothing) and by its spelling. Roc's TemplateHead and TemplateMiddle hold
-   a text and nothing else, so of the hand lexer's Template_head and
-   Template_middle only the text is compared: the substitution place, the
-   hand lexer's addition, is not. *)
-let token_kind_is_eq (a : token_kind) (b : token_kind) : bool =
-  match (a, b) with
-  | Number (x, s), Number (y, t) -> x = y && s = t
-  | Text x, Text y | Name x, Name y | Punct x, Punct y | Template_whole x, Template_whole y | Template_tail x, Template_tail y -> String.equal x y
-  | Template_head (x, _), Template_head (y, _) | Template_middle (x, _), Template_middle (y, _) -> String.equal x y
-  | End, End -> true
-  | (Number _ | Text _ | Name _ | Punct _ | Template_whole _ | Template_head _ | Template_middle _ | Template_tail _ | End), _ -> false
 
 (* [end_offset] is the byte offset just past the token's last byte, where
    the scan went on from: for a template head or middle, past its `${`. *)
@@ -290,7 +274,7 @@ let tokens (text : string) : (token list, fault) result =
 (* The text's tokens as [tokens] gives them, each with the byte its step
    began at and the byte after the step ended: a step is one token, or a run
    of space or a comment (which makes none), so a token's start is where its
-   step began (KavaTokens.roc's spans, front_end/kava_tokens.ml). End's span
+   step began (KavaTokens.roc's spans). End's span
    is the text's length, twice. *)
 let spanned_tokens (text : string) : ((token * int * int) list, fault) result =
   let rec scan (s : scan) spans =

@@ -1,29 +1,12 @@
 (tests
- (names test_roc test_transpiler test_compiler)
- (modules test_roc test_transpiler test_compiler)
- (deps (glob_files %{project_root}/roc_builtins/*.ml) %{project_root}/docs/builtins.md %{project_root}/transpiler/translate.ml %{project_root}/transpiler/loops.ml %{project_root}/transpiler/equality.ml)
- (libraries roc transpiler compiler)
+ (names test_roc test_compiler)
+ (modules test_roc test_compiler)
+ (deps (glob_files %{project_root}/roc_builtins/*.ml) %{project_root}/docs/builtins.md)
+ (libraries roc compiler)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
 
-; The one-function rule for emitted names, by OCaml's own parser. Its own
-; stanza: compiler-libs' Lexer and Parser would clash with front_end/'s.
-(test
- (name test_emitted_names)
- (modules test_emitted_names)
- (libraries transpiler compiler-libs.common)
- (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
-
-; The hand bridge to the Roc-shaped tree (roc_shaped/), which lives in the
-; port library beside the generated middle: its own stanza, since port's
-; Equality would clash with the transpiler's.
-(test
- (name test_roc_shaped)
- (modules test_roc_shaped)
- (libraries roc compiler port)
- (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
-
-; The hand-written middle's unit tests (middle/): its own stanza, since the
-; generated middle's modules (port) share its names. The corpus programs are
+; The hand-written middle's unit tests (middle/): its own stanza, for its
+; corpus dependencies. The corpus programs are
 ; the oracle of Tokens.past_closing at every token; two checked builds hold
 ; Check_texts.helpers and a record's check.
 (test

@@ -7,9 +7,7 @@
 ; the free list), builtin_arguments (a builtin's arguments) and
 ; machine.mli over Machine. The bytecode
 ; printer, a sixteenth, retired with the bytecode oracle at the cutover's
-; S8. They read the hand Ast alone, so the library does not depend on
-; `port`, and gate 1 (gates.shale) fails if any file here names the
-; Roc-shaped tree. The name lint (scripts/name_lint.shale) does not read
+; S8. They read the hand Ast alone. The name lint (scripts/name_lint.shale) does not read
 ; this folder yet: its renames are the improvement pass's.
 (library
  (name vm)
