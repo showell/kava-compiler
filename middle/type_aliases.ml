@@ -39,7 +39,7 @@ let depth_after (kind : Lexer.token_kind) depth =
    [open_newest_first] holds the open aliases, [owner] last. *)
 let names_itself owner open_newest_first =
   let through = match List.rev open_newest_first with _ :: rest -> rest | [] -> [] in
-  let how = match through with [] -> "" | _ -> ", through " ^ String.concat " and " (List.map (fun step -> "`" ^ step ^ "`") through) in
+  let how = match through with [] -> "" | _ -> ", through " ^ String.concat " and " (Long_lists.map (fun step -> "`" ^ step ^ "`") through) in
   String.concat " "
     [ "type: the alias `" ^ owner ^ "` names itself" ^ how ^ ":"; "an alias is exactly its definition, so it can't hold itself:";
       "write the inner type out, or declare a class for it" ]
@@ -142,6 +142,6 @@ let rec resolved t shape =
   match shape with
   | Instance name -> ( match Hashtbl.find_opt t.resolved_by_name name with Some found -> found | None -> shape)
   | Array_of inner -> Array_of (resolved t inner)
-  | Record fields -> Record (List.map (fun (field_name, field) -> (field_name, resolved t field)) fields)
+  | Record fields -> Record (Long_lists.map (fun (field_name, field) -> (field_name, resolved t field)) fields)
   | Map_of (key, value) -> Map_of (key, resolved t value)
   | Number | Whole _ | Text | Boolean | Big | Set_of _ -> shape

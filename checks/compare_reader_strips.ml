@@ -81,7 +81,9 @@ let reader_strip ~file text =
       match Middle.Edits.text_with text (erased facts) with
       | Ok stripped -> Strip stripped
       | Error (`Overlapping at) -> Broke (Printf.sprintf "two of the reader's edits overlap at byte %d" at))
-  with Invalid_argument why -> Broke ("invalid_arg: " ^ why)
+  with
+  | Invalid_argument why -> Broke ("invalid_arg: " ^ why)
+  | Middle.Kava_reader.Crashed why -> Broke ("crash: " ^ why)
 
 (* What only a later layer writes in strip mode (the header's list). *)
 let later_edit_calls =

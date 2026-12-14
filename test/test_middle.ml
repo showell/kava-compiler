@@ -636,5 +636,34 @@ let () =
   same_text "a generator inside a function" (reader_refusal "function g() {\n  size f(n) { return [n]; }\n}") "2:3 a `size` generator stands at the top level"
 
 let () =
+  (* A declared field with no `=` and no `;` gives a backwards tree cut, as
+     the Roc's; it is kept for the oracle, and the spans skip it. *)
+  let facts = facts_of "class P {\n  x: i32\n  y: string;\n}" in
+  check "the tree cuts as the Roc records them, one backwards"
+    (List.map (fun (cut : Reader_facts.tree_cut) -> (cut.start, cut.stop)) facts.tree_cuts = [ (12, 13); (21, 18); (21, 22); (30, 31) ]);
+  check "the spans skip the backwards cut" (Reader_facts.tree_cut_spans facts = [ span 12 13; span 21 22; span 30 31 ]);
+  check "near miss: with a `;`, no cut is backwards"
+    (let facts = facts_of "class P {\n  x: i32;\n  y: string;\n}" in
+     List.length (Reader_facts.tree_cut_spans facts) = List.length facts.tree_cuts);
+  (* A class that never closes is refused (the Roc's class_invariants scans for ever). *)
+  same_text "an unclosed class" (reader_refusal "class C {\n m() {\n return 1;\n") "4:1 expected `}`, found the end of the program";
+  same_text "near miss: closed, it reads" (reader_refusal "class C {\n m() {\n return 1;\n }\n}\n") "<read>"
+
+let () =
+  (* A program as long as a big one: 60,000 typed declarations, 420,000
+     tokens. Every list as long as the program is walked without the stack. *)
+  let count = 60_000 in
+  let text = Buffer.create (count * 24) in
+  for n = 1 to count do
+    Buffer.add_string text (Printf.sprintf "let a%d: i32 = %d;\n" n n)
+  done;
+  match Kava_reader.read ~file:"long.kava" (Buffer.contents text) with
+  | Ok facts ->
+    check "a program of 420,000 tokens is read whole"
+      (Tokens.count facts.tokens = (7 * count) + 1 && List.length facts.typed_names = count && List.length facts.checked_edits = 2 * count)
+  | Error refusal -> check ("a program of 420,000 tokens is read whole, not refused: " ^ refusal.why) false
+  | exception Kava_reader.Crashed why -> check ("a program of 420,000 tokens is read whole, not crashed: " ^ why) false
+
+let () =
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

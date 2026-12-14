@@ -42,7 +42,12 @@ let spread_met st =
   (match S.code st with Ordinary -> add_charged st Spread | Ghostly | Clausal -> ());
   S.advance st
 
-let drop_pattern_spreads st ~sites_mark =
+let drop_pattern_spreads st ~opener ~sites_mark =
+  (* The sites are newest first, and their indices fall: the place never
+     moves back while a site is recorded (the class invariants' rewind
+     reads clauses, which record none). So the newest site before the mark
+     is the only one that could lie inside the bracket. *)
+  (match sites_mark with (latest : Reader_facts.charged_site) :: _ -> assert (latest.index < opener) | [] -> ());
   match (S.token st).kind with
   | Punct "=" | Name ("of" | "in") ->
     let sites = (S.building st).sites in

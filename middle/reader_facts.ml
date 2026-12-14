@@ -137,6 +137,8 @@ type typed_field = { class_name : string option; name_index : Tokens.index; shap
 type expected = { keyword : Tokens.index; semicolon : Tokens.index }
 
 (* An arrow's expression body wrapped in a block for its checks. *)
+type tree_cut = { start : int; stop : int }
+
 type body_wrap = { opened : Edits.edit; ended : Edits.edit }
 
 type t = {
@@ -169,7 +171,7 @@ type t = {
   signatures : signature list;
   typed_parameters : typed_parameter list;
   typed_fields : typed_field list;
-  tree_cuts : Edits.span list;
+  tree_cuts : tree_cut list;
   expects : expected list;
 }
 
@@ -179,3 +181,5 @@ let drafted_text = function
   | Invariant_clause -> "`invariant`"
   | Cubic_claim -> "a `cost cubic(...)` claim"
   | Loop_cost -> "a loop's `cost`"
+let tree_cut_spans t =
+  List.filter_map (fun (cut : tree_cut) -> if cut.stop < cut.start then None else Some { Edits.start = cut.start; stop = cut.stop }) t.tree_cuts

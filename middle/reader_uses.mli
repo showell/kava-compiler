@@ -12,8 +12,10 @@ val spread_met : Reader_state.t -> unit
 
 (* After a bracket read from its opener: when it was a pattern (an `=`,
    `of` or `in` follows), the spreads recorded inside it dropped, since its
-   `...` is a rest. [sites_mark] is the sites as they were at the opener. *)
-val drop_pattern_spreads : Reader_state.t -> sites_mark:Reader_facts.charged_site list -> unit
+   `...` is a rest. [sites_mark] is the sites as they were at the opener,
+   the token [opener]; no site before the mark lies inside the bracket
+   (asserted), so the ones after it are all the Roc's filter drops. *)
+val drop_pattern_spreads : Reader_state.t -> opener:Tokens.index -> sites_mark:Reader_facts.charged_site list -> unit
 
 (* The name [word] here met, its role read from the tokens on either side. *)
 val name_met : Reader_state.t -> string -> unit

@@ -25,7 +25,7 @@ let rec spelling = function
   | Big -> "bigint"
   | Array_of inner -> spelling inner ^ "[]"
   | Record fields ->
-    let spelled = List.map (fun (name, field) -> name ^ ": " ^ spelling field) fields in
+    let spelled = Long_lists.map (fun (name, field) -> name ^ ": " ^ spelling field) fields in
     "{ " ^ String.concat ", " (List.sort String.compare spelled) ^ " }"
   | Instance class_name -> class_name
   | Map_of (key, value) -> "Map<" ^ spelling key ^ ", " ^ spelling value ^ ">"
@@ -49,8 +49,8 @@ let rec check_at_depth shape subject depth =
     let each = check_at_depth inner item (depth + 1) in
     "(Array.isArray(" ^ subject ^ ") && " ^ subject ^ ".every((" ^ item ^ ") => " ^ each ^ "))"
   | Record fields ->
-    let names = List.map (fun (name, _) -> "\"" ^ name ^ "\"") fields in
-    let checks = List.map (fun (name, field) -> check_at_depth field (subject ^ "." ^ name) depth) fields in
+    let names = Long_lists.map (fun (name, _) -> "\"" ^ name ^ "\"") fields in
+    let checks = Long_lists.map (fun (name, field) -> check_at_depth field (subject ^ "." ^ name) depth) fields in
     let whole = "$kava_is_record(" ^ subject ^ ", [" ^ String.concat ", " names ^ "])" in
     "(" ^ String.concat " && " (whole :: checks) ^ ")"
   | Instance class_name -> subject ^ " instanceof " ^ class_name

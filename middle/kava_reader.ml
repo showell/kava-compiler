@@ -33,7 +33,9 @@ let statements st () =
   done;
   Reader_expects.check_kept_apart st
 
-let read ~file text =
+exception Crashed of string
+
+let read_unguarded ~file text =
   match Tokens.of_text text with
   | Error (fault : Lexer.fault) -> Error { Refusal.rule = Tokens; why = fault.why; position = fault.position }
   | Ok tokens -> (
@@ -42,3 +44,7 @@ let read ~file text =
     | Ok aliases ->
       let st = S.create ~file ~text tokens aliases in
       S.read_whole st (statements st))
+let read ~file text =
+  try read_unguarded ~file text with
+  | Stack_overflow -> raise (Crashed "the reader ran out of stack")
+  | Out_of_memory -> raise (Crashed "the reader ran out of memory")

@@ -26,7 +26,7 @@ let quoted text =
   Buffer.add_char out '"';
   Buffer.contents out
 
-let record fields = "{" ^ String.concat ", " (List.map (fun (name, value) -> name ^ "=" ^ value) fields) ^ "}"
+let record fields = "{" ^ String.concat ", " (Long_lists.map (fun (name, value) -> name ^ "=" ^ value) fields) ^ "}"
 let listed items = "[" ^ String.concat ", " items ^ "]"
 let tagged name payloads = name ^ "(" ^ String.concat ", " payloads ^ ")"
 let bool_text (value : bool) = if value then "true" else "false"
@@ -49,7 +49,7 @@ let rec shape_text (shape : Kava_types.shape) =
   | Boolean -> "boolean"
   | Big -> "bigint"
   | Array_of item -> tagged "Items" [ shape_text item ]
-  | Record fields -> tagged "Record" [ listed (List.map (fun (name, field) -> "(" ^ quoted name ^ ", " ^ shape_text field ^ ")") fields) ]
+  | Record fields -> tagged "Record" [ listed (Long_lists.map (fun (name, field) -> "(" ^ quoted name ^ ", " ^ shape_text field ^ ")") fields) ]
   | Instance name -> tagged "Instance" [ quoted name ]
   | Map_of (key, value) -> tagged "Keyed" [ shape_text key; shape_text value ]
   | Set_of item -> tagged "Members" [ shape_text item ]
@@ -97,7 +97,7 @@ let claim_size_text (size : Claim_sizes.claim_size) =
     | Plain atom -> tagged "Plain" [ atom_text atom ]
     | Difference { larger; smaller } -> tagged "Difference" [ record [ ("larger", atom_text larger); ("smaller", quoted smaller) ] ]
   in
-  record [ ("text", quoted size.text); ("terms", listed (List.map term_text size.terms)) ]
+  record [ ("text", quoted size.text); ("terms", listed (Long_lists.map term_text size.terms)) ]
 
 let sized_class_text (sized_class : Reader_facts.sized_class) =
   match sized_class with
@@ -119,30 +119,30 @@ let facts_lines (facts : Reader_facts.t) =
     List.iteri (fun i item -> Buffer.add_string out (Printf.sprintf "%s\t%d\t%s\n" field i item)) items
   in
   Buffer.add_string out ("file\t" ^ quoted facts.file ^ "\n");
-  section "strip_edits" (List.map span_text facts.strip_cuts);
-  section "checked_edits" (List.map edit_text facts.checked_edits);
+  section "strip_edits" (Long_lists.map span_text facts.strip_cuts);
+  section "checked_edits" (Long_lists.map edit_text facts.checked_edits);
   section "body_wraps"
-    (List.map (fun (wrap : Reader_facts.body_wrap) -> record [ ("opened", edit_text wrap.opened); ("ended", edit_text wrap.ended) ]) facts.body_wraps);
+    (Long_lists.map (fun (wrap : Reader_facts.body_wrap) -> record [ ("opened", edit_text wrap.opened); ("ended", edit_text wrap.ended) ]) facts.body_wraps);
   section "uses"
-    (List.map
+    (Long_lists.map
        (fun (met : Reader_facts.use) ->
          let at = position met.index in
          record
            [ ("name", quoted met.name); ("index", index_text met.index); ("line", int_text at.line); ("column", int_text at.column);
              ("role", role_text met.role); ("code", code_text met.code) ])
        facts.uses);
-  section "constants" (List.map index_text facts.constants);
-  section "ghost_names" (List.map quoted facts.ghost_names);
-  section "ghost_fields" (List.map quoted facts.ghost_fields);
-  section "loops" (List.map stretch_text facts.loops);
-  section "bodies" (List.map stretch_text facts.bodies);
+  section "constants" (Long_lists.map index_text facts.constants);
+  section "ghost_names" (Long_lists.map quoted facts.ghost_names);
+  section "ghost_fields" (Long_lists.map quoted facts.ghost_fields);
+  section "loops" (Long_lists.map stretch_text facts.loops);
+  section "bodies" (Long_lists.map stretch_text facts.bodies);
   section "loop_bodies"
-    (List.map
+    (Long_lists.map
        (fun (body : Reader_facts.loop_body) ->
          record [ ("line", int_text (position body.keyword).line); ("first", index_text body.body.first); ("past", index_text body.body.past) ])
        facts.loop_bodies);
   section "sites"
-    (List.map
+    (Long_lists.map
        (fun (site : Reader_facts.charged_site) ->
          let kind =
            match site.charge with
@@ -154,7 +154,7 @@ let facts_lines (facts : Reader_facts.t) =
          record [ ("index", index_text site.index); ("kind", kind) ])
        facts.sites);
   section "cost_claims"
-    (List.map
+    (Long_lists.map
        (fun (costed : Reader_facts.costed) ->
          let claim = costed.claim in
          let over =
@@ -171,51 +171,51 @@ let facts_lines (facts : Reader_facts.t) =
          record
            [ ("name", name_text costed.function_name);
              ("claim", record [ ("over", over); ("token", index_text claim.cost_word); ("line", int_text at.line); ("column", int_text at.column) ]);
-             ("body", body); ("kind", function_kind_text costed.kind); ("parameters", listed (List.map checks_parameter_text costed.parameters));
+             ("body", body); ("kind", function_kind_text costed.kind); ("parameters", listed (Long_lists.map checks_parameter_text costed.parameters));
              ("result_said", bool_text costed.is_result_said); ("bound_to", name_text costed.binding_name) ])
        facts.cost_claims);
-  section "loop_claims" (List.map (fun word -> int_text (position word).line) facts.loop_claim_words);
-  section "sizes" (List.map quoted facts.sized_functions);
+  section "loop_claims" (Long_lists.map (fun word -> int_text (position word).line) facts.loop_claim_words);
+  section "sizes" (Long_lists.map quoted facts.sized_functions);
   section "functions"
-    (List.map
+    (Long_lists.map
        (fun (declared : Reader_facts.declared_function) ->
          record [ ("name", quoted declared.name); ("first", index_text declared.body.first); ("past", index_text declared.body.past) ])
        facts.declared_functions);
   section "bodies_typed"
-    (List.map
+    (Long_lists.map
        (fun (body : Reader_facts.typed_body) ->
          record [ ("first", index_text body.body.first); ("past", index_text body.body.past); ("typed", bool_text body.is_typed) ])
        facts.bodies_typed);
   section "edge_guards"
-    (List.map
+    (Long_lists.map
        (fun (guarded : Reader_facts.edge_guarded) ->
          let guard (each : Check_texts.edge_guard) =
            record [ ("position", int_text each.argument_index); ("test", quoted each.test); ("what", quoted each.what); ("line", int_text each.line) ]
          in
-         record [ ("name", quoted guarded.function_name); ("guards", listed (List.map guard guarded.guards)) ])
+         record [ ("name", quoted guarded.function_name); ("guards", listed (Long_lists.map guard guarded.guards)) ])
        facts.edge_guards);
   section "owned_declared"
-    (List.map
+    (Long_lists.map
        (fun (owned : Reader_facts.owned_declaration) ->
          record [ ("index", offset_index_text tokens owned.name_offset); ("fixed", bool_text owned.is_fixed) ])
        facts.owned_declared);
   section "parameter_holds"
-    (List.map
+    (Long_lists.map
        (fun (holds : Reader_facts.parameter_holds) ->
          let each (held : Reader_facts.parameter_hold) = record [ ("name", parameter_name_text held.parameter); ("hold", hold_text held.hold) ] in
-         record [ ("site", offset_index_text tokens holds.function_offset); ("holds", listed (List.map each holds.holds)) ])
+         record [ ("site", offset_index_text tokens holds.function_offset); ("holds", listed (Long_lists.map each holds.holds)) ])
        facts.parameter_holds);
   section "argument_holds"
-    (List.map
+    (Long_lists.map
        (fun (held : Reader_facts.argument_hold) -> record [ ("index", offset_index_text tokens held.argument_offset); ("hold", hold_text held.hold) ])
        facts.argument_holds);
   section "drafted"
-    (List.map
+    (Long_lists.map
        (fun (draft : Reader_facts.draft) -> record [ ("what", quoted (Reader_facts.drafted_text draft.addition)); ("index", index_text draft.index) ])
        facts.drafted);
   Buffer.add_string out "contracts\tProved\n";
   section "contracted_functions"
-    (List.map
+    (Long_lists.map
        (fun (contracted : Reader_facts.contracted) ->
          let parameter (each : Reader_facts.contracted_parameter) = record [ ("name", parameter_name_text each.name); ("shape", typed_text each.shape) ] in
          let clause (each : Reader_facts.proved_clause) =
@@ -223,15 +223,15 @@ let facts_lines (facts : Reader_facts.t) =
          in
          record
            [ ("site", offset_index_text tokens contracted.function_offset); ("name", name_text contracted.function_name);
-             ("parameters", listed (List.map parameter contracted.parameters)); ("clauses", listed (List.map clause contracted.clauses)) ])
+             ("parameters", listed (Long_lists.map parameter contracted.parameters)); ("clauses", listed (Long_lists.map clause contracted.clauses)) ])
        facts.contracted_functions);
   section "typed_names"
-    (List.map
+    (Long_lists.map
        (fun (named : Reader_facts.typed_name) ->
          record [ ("index", offset_index_text tokens named.name_offset); ("shape", shape_text named.shape); ("text", quoted named.written) ])
        facts.typed_names);
   section "signatures"
-    (List.map
+    (Long_lists.map
        (fun (signature : Reader_facts.signature) ->
          let parameter (each : Reader_facts.signed_parameter) =
            record [ ("name", parameter_name_text each.name); ("shape", typed_text each.shape); ("rest", bool_text each.is_rest) ]
@@ -243,15 +243,15 @@ let facts_lines (facts : Reader_facts.t) =
            | Untyped_result -> "Untyped"
          in
          record
-           [ ("site", offset_index_text tokens signature.function_offset); ("parameters", listed (List.map parameter signature.parameters));
+           [ ("site", offset_index_text tokens signature.function_offset); ("parameters", listed (Long_lists.map parameter signature.parameters));
              ("result", result) ])
        facts.signatures);
   section "typed_parameters"
-    (List.map
+    (Long_lists.map
        (fun (typed : Reader_facts.typed_parameter) -> record [ ("index", offset_index_text tokens typed.name_offset); ("shape", shape_text typed.shape) ])
        facts.typed_parameters);
   section "typed_fields"
-    (List.map
+    (Long_lists.map
        (fun (field : Reader_facts.typed_field) ->
          let value =
            match field.value with
@@ -262,9 +262,12 @@ let facts_lines (facts : Reader_facts.t) =
            [ ("class_name", name_text field.class_name); ("index", index_text field.name_index); ("shape", shape_text field.shape);
              ("initializer", value) ])
        facts.typed_fields);
-  section "tree_cuts" (List.map span_text facts.tree_cuts);
+  section "tree_cuts"
+    (Long_lists.map
+       (fun (cut : Reader_facts.tree_cut) -> record [ ("start", int_text cut.start); ("end", int_text cut.stop); ("text", quoted "") ])
+       facts.tree_cuts);
   section "expects"
-    (List.map
+    (Long_lists.map
        (fun (expected : Reader_facts.expected) ->
          let span = Reader_facts.expect_span facts expected in
          let first = position expected.keyword and semicolon = position expected.semicolon in

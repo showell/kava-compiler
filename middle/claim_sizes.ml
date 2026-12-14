@@ -42,7 +42,7 @@ let unread_text text =
   Printf.sprintf "the claim's size `%s` isn't %s, or %s: write the size as one" text sum difference
 
 let roots size =
-  List.concat_map (function Plain atom -> [ atom.root ] | Difference { larger; smaller } -> [ larger.root; smaller ]) size.terms
+  Long_lists.concat_map (function Plain atom -> [ atom.root ] | Difference { larger; smaller } -> [ larger.root; smaller ]) size.terms
 
 let is_length size root : bool =
   let is_its_length atom : bool = String.equal atom.root root && atom.measure = Length in

@@ -52,7 +52,7 @@ type building = {
   signatures : Reader_facts.signature list;
   typed_parameters : Reader_facts.typed_parameter list;
   typed_fields : Reader_facts.typed_field list;
-  tree_cuts : Edits.span list;
+  tree_cuts : Reader_facts.tree_cut list;
   expects : Reader_facts.expected list;
 }
 

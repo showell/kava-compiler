@@ -85,7 +85,9 @@ type typed_body = { body : stretch; is_typed : bool }
 (* A declared function's guards at a call from untyped code. *)
 type edge_guarded = { function_name : string; guards : Check_texts.edge_guard list }
 
-(* A name `own let` or `own const` declares, by its token's offset. *)
+(* A name `own let` or `own const` declares, by its token's offset.
+   [is_fixed] is the one sure sign that the declaration is a `const`:
+   `constants` misses `own const`, as the Roc's does. *)
 type owned_declaration = { name_offset : int; is_fixed : bool }
 
 type parameter_hold = { parameter : Check_texts.parameter_name; hold : Kava_types.hold }
@@ -151,6 +153,14 @@ type typed_field = { class_name : string option; name_index : Tokens.index; shap
    (the token after the `;` is the Roc's `past`). *)
 type expected = { keyword : Tokens.index; semicolon : Tokens.index }
 
+(* A cut the compilers' tree takes alone (a declared field's name, and its
+   type's end to its value's end), as the Roc records it: the bytes [start]
+   up to [stop]. A field with no `=` and no `;` gives one whose stop comes
+   before its start, which the `kava-reader 1` oracle prints and which cuts
+   nothing. Edits takes no such span, so it is a type of its own, and a cut
+   reaches Edits only through [tree_cut_spans]. *)
+type tree_cut = { start : int; stop : int }
+
 (* An arrow's expression body wrapped in a block for its checks. *)
 type body_wrap = { opened : Edits.edit; ended : Edits.edit }
 
@@ -184,7 +194,7 @@ type t = {
   signatures : signature list;
   typed_parameters : typed_parameter list;
   typed_fields : typed_field list;
-  tree_cuts : Edits.span list;
+  tree_cuts : tree_cut list;
   expects : expected list;
 }
 
@@ -193,5 +203,9 @@ type t = {
 (* What KavaRules.enforced_only's refusal names an addition: `a type
    (`: T`)`, `` `invariant` ``, `a `cost cubic(...)` claim`, `a loop's `cost``. *)
 val drafted_text : drafted_addition -> string
+
+(* The tree cuts as spans, in order, a backwards one skipped: it cuts
+   nothing, as Edits.blanked blanks nothing for it. *)
+val tree_cut_spans : t -> Edits.span list
 
 val expect_span : t -> expected -> Edits.span

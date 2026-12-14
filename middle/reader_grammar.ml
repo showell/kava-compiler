@@ -174,7 +174,7 @@ and declaration_statement st kind =
   match declared with
   | [] -> ()
   | _ ->
-    let line = String.concat " " (List.map check declared) in
+    let line = String.concat " " (Long_lists.map check declared) in
     let inserted =
       match Reader_syntax.ended_at st with
       | Written_semicolon { end_offset } -> Edits.insertion end_offset (" " ^ line)
@@ -378,6 +378,7 @@ and lending st =
 (* An array literal, or a computed key (`[k]`), from its `[`: each item,
    its spreads recorded unless it was a pattern. *)
 and array_literal st =
+  let opener = S.at st in
   let sites_mark = (S.building st).sites in
   S.advance st;
   while not (S.is_punct st "]" || is_end st) do
@@ -392,7 +393,7 @@ and array_literal st =
     end
   done;
   S.expect_punct st "]";
-  Reader_uses.drop_pattern_spreads st ~sites_mark
+  Reader_uses.drop_pattern_spreads st ~opener ~sites_mark
 
 and template st =
   S.advance st;
@@ -410,6 +411,7 @@ and template st =
 (* An object literal, from its `{`: its keys are no names read, a shorthand
    `{ a }` reads `a`, and a method is a function. *)
 and object_literal st =
+  let opener = S.at st in
   let sites_mark = (S.building st).sites in
   S.advance st;
   while not (S.is_punct st "}" || is_end st) do
@@ -449,7 +451,7 @@ and object_literal st =
     Reader_syntax.skip_comma st "}"
   done;
   S.expect_punct st "}";
-  Reader_uses.drop_pattern_spreads st ~sites_mark
+  Reader_uses.drop_pattern_spreads st ~opener ~sites_mark
 
 (* ---- functions ---- *)
 
@@ -758,7 +760,7 @@ and loop_rest st keyword =
   if invariants <> [] then begin
     if not (S.is_punct st "{") then S.refuse st "a loop with an invariant takes a block as its body";
     let guard (each : Check_texts.clause) = Check_texts.guard each.code { file = S.file st; what = "invariant " ^ each.text; line = each.line } in
-    let checked = Edits.insertion (end_offset st (S.at st)) (" " ^ String.concat " " (List.map guard invariants)) in
+    let checked = Edits.insertion (end_offset st (S.at st)) (" " ^ String.concat " " (Long_lists.map guard invariants)) in
     S.add_edits st ~strip_cuts:[] ~checked_edits:[ checked ]
   end;
   let code = S.code st in
@@ -797,7 +799,7 @@ and class_rest st =
   (* The invariants are read before the members, then the place rewound:
      their uses and edits come first in the lists, which is the Roc's order. *)
   let invariants = class_invariants st in
-  let clauses = List.map (fun (each : class_invariant) -> each.clause) invariants in
+  let clauses = Long_lists.map (fun (each : class_invariant) -> each.clause) invariants in
   let rec members (remaining : class_invariant list) =
     if not (S.is_punct st "}" || is_end st) then begin
       let at = S.at st in
@@ -816,7 +818,8 @@ and class_rest st =
 
 (* A class's invariants, read ahead of its members from the token after its
    `{`: a member that starts with `invariant` and, on its line, no `(`,
-   `=`, `;` or `}`. The place is left where it was. *)
+   `=`, `;` or `}`. The place is left where it was. The Roc's algorithm:
+   each nested class scans its body again, quadratic only in nesting depth. *)
 and class_invariants st =
   let start = S.at st in
   let rec scan at depth starts_member found_newest_first =
@@ -902,7 +905,7 @@ and declared_field st ~class_name ~name_index =
   (* The rest's span runs from the token after the type to the last token
      read; with no `=` and no `;` it stops before it starts, as the Roc's. *)
   let cuts =
-    [ { Edits.start = start_offset st name_index; stop = end_offset st name_index };
+    [ { Reader_facts.start = start_offset st name_index; stop = end_offset st name_index };
       { start = start_offset st type_past; stop = end_offset st (Tokens.previous (S.at st)) } ]
   in
   let field = { Reader_facts.class_name; name_index; shape = typed.shape; value } in

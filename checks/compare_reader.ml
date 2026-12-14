@@ -15,7 +15,7 @@ let read path = In_channel.with_open_bin path In_channel.input_all
 
 let rec programs folder =
   Sys.readdir folder |> Array.to_list |> List.sort compare
-  |> List.concat_map (fun name ->
+  |> Middle.Long_lists.concat_map (fun name ->
          let path = Filename.concat folder name in
          if Sys.is_directory path then programs path else if Filename.check_suffix name ".kava" then [ path ] else [])
 
@@ -33,7 +33,7 @@ let () =
           try Ok (Reader_lines.lines ~file:(Filename.basename path) (read path)) with
           | Invalid_argument why | Failure why -> Error ("the reader broke: " ^ why)
           | Assert_failure (file, line, _) -> Error (Printf.sprintf "the reader broke: an assertion at %s:%d" file line)
-          | Stack_overflow -> Error "the reader broke: Stack_overflow"
+          | Middle.Kava_reader.Crashed why -> Error ("the reader crashed: " ^ why)
         in
         match got with
         | Ok got when got = oracle -> if is_refusal oracle then incr refused_count else incr read_count

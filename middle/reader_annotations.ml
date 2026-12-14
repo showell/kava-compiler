@@ -24,7 +24,7 @@ let add_signature st ~site ~(parameters : Check_texts.parameter list) ~(result :
     let signature =
       {
         Reader_facts.function_offset = Tokens.start_offset tokens site;
-        parameters = List.map signed parameters;
+        parameters = Long_lists.map signed parameters;
         result = (match result with Typed_result { typed; _ } -> Typed_result typed | Void -> Void_result | Untyped_result -> Untyped_result);
       }
     in

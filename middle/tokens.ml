@@ -37,8 +37,14 @@ let of_text text =
   match Lexer.spanned_tokens text with
   | Error fault -> Error fault
   | Ok spanned ->
-    let tokens = Array.of_list (List.map (fun (token, _, _) -> token) spanned) in
-    let starts = Array.of_list (List.map (fun (_, start, _) -> start) spanned) in
+    let count = List.length spanned in
+    let tokens = Array.make count (match spanned with (token, _, _) :: _ -> token | [] -> invalid_arg "Tokens.of_text: the lexer gives End at least") in
+    let starts = Array.make count 0 in
+    List.iteri
+      (fun i (token, start, _) ->
+        tokens.(i) <- token;
+        starts.(i) <- start)
+      spanned;
     Ok { tokens; starts; past_closing_table = built_past_closing_table tokens }
 
 let count t = Array.length t.tokens

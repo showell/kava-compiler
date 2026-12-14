@@ -23,7 +23,7 @@ let binding_name st (placing : placing) =
 
 let add_holds st ~site (parameters : Check_texts.parameter list) =
   if not (List.for_all (fun (parameter : Check_texts.parameter) -> parameter.hold = Kava_types.Shared) parameters) then begin
-    let holds = List.map (fun (parameter : Check_texts.parameter) -> { Reader_facts.parameter = parameter.name; hold = parameter.hold }) parameters in
+    let holds = Long_lists.map (fun (parameter : Check_texts.parameter) -> { Reader_facts.parameter = parameter.name; hold = parameter.hold }) parameters in
     let held = { Reader_facts.function_offset = Tokens.start_offset (S.tokens st) site; holds } in
     S.record st (fun b -> { b with parameter_holds = held :: b.parameter_holds })
   end
@@ -64,7 +64,7 @@ let add_contracted st ~site ~name (parameters : Check_texts.parameter list) clau
       {
         Reader_facts.function_offset = Tokens.start_offset (S.tokens st) site;
         function_name = name;
-        parameters = List.map (fun (parameter : Check_texts.parameter) -> { Reader_facts.name = parameter.name; shape = parameter.shape }) parameters;
+        parameters = Long_lists.map (fun (parameter : Check_texts.parameter) -> { Reader_facts.name = parameter.name; shape = parameter.shape }) parameters;
         clauses;
       }
     in
@@ -84,7 +84,7 @@ let check_result_kept_apart st ~results_mark (stretch : Reader_facts.stretch) =
 let costed_claims (costing : costing) body =
   let contract = costing.contract in
   let is_result_said : bool = match contract.result with Untyped_result -> false | Typed_result _ | Void -> true in
-  List.map
+  Long_lists.map
     (fun claim ->
       { Reader_facts.function_name = costing.name; claim; body; kind = costing.kind; parameters = contract.parameters; is_result_said; binding_name = costing.binding_name })
     costing.claims
@@ -117,8 +117,8 @@ let exit_edits st (returns : S.return_site list) ~exits ~close_offset ~past =
     [ held; checked ]
   in
   let ends_in_return : bool = match List.rev returns with site :: _ -> site.next_token = past | [] -> false in
-  let at_returns = List.concat_map each returns in
-  if ends_in_return then at_returns else at_returns @ [ Edits.insertion close_offset ("{ const result = undefined; " ^ exits ^ " } ") ]
+  let at_returns = Long_lists.concat_map each returns in
+  if ends_in_return then at_returns else Long_lists.append at_returns [ Edits.insertion close_offset ("{ const result = undefined; " ^ exits ^ " } ") ]
 
 let close_block_body st (costing : costing) ~open_offset ~close_offset ~(stretch : Reader_facts.stretch) ~results_mark =
   let contract = costing.contract in
@@ -134,7 +134,7 @@ let close_block_body st (costing : costing) ~open_offset ~close_offset ~(stretch
       (match Check_texts.edge_guards contract with
        | [] -> ()
        | guards -> S.record st (fun b -> { b with edge_guards = { function_name = name; guards } :: b.edge_guards }));
-      { contract with parameters = List.map (fun (parameter : Check_texts.parameter) -> { parameter with shape = Untyped }) contract.parameters }
+      { contract with parameters = Long_lists.map (fun (parameter : Check_texts.parameter) -> { parameter with shape = Untyped }) contract.parameters }
   in
   let entry = Check_texts.entry_checks (S.file st) entered_contract in
   let exits = Check_texts.exit_checks (S.file st) contract in
@@ -146,5 +146,5 @@ let close_block_body st (costing : costing) ~open_offset ~close_offset ~(stretch
   end
   else begin
     check_result_kept_apart st ~results_mark stretch;
-    S.add_edits st ~strip_cuts:[] ~checked_edits:(entered @ exit_edits st returns ~exits ~close_offset ~past:stretch.past)
+    S.add_edits st ~strip_cuts:[] ~checked_edits:(Long_lists.append entered (exit_edits st returns ~exits ~close_offset ~past:stretch.past))
   end

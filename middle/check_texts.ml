@@ -35,7 +35,7 @@ let handed_over ~file ~name ~line =
   Printf.sprintf "((v) => (%s = $kava_poison(%s), v))($kava_live(%s))" name said name
 
 let clause_guards file word clauses =
-  List.map (fun (clause : clause) -> guard clause.code { file; what = word ^ " " ^ clause.text; line = clause.line }) clauses
+  Long_lists.map (fun (clause : clause) -> guard clause.code { file; what = word ^ " " ^ clause.text; line = clause.line }) clauses
 
 let entry_checks file contract =
   let typed =
@@ -47,7 +47,7 @@ let entry_checks file contract =
         | _ -> None)
       contract.parameters
   in
-  let saved = List.map (fun (old : old) -> Printf.sprintf "const %s = (%s);" old.local old.code) contract.olds in
+  let saved = Long_lists.map (fun (old : old) -> Printf.sprintf "const %s = (%s);" old.local old.code) contract.olds in
   let lent =
     List.filter_map
       (fun (parameter : parameter) ->
@@ -58,11 +58,11 @@ let entry_checks file contract =
         | _ -> None)
       contract.parameters
   in
-  String.concat " " (typed @ clause_guards file "requires" contract.required @ saved @ lent)
+  String.concat " " (Long_lists.append typed (Long_lists.append (clause_guards file "requires" contract.required) (Long_lists.append saved lent)))
 
 let edge_guards contract =
-  List.concat
-    (List.mapi
+  Long_lists.concat_map Fun.id
+    (Long_lists.mapi
        (fun argument_index (parameter : parameter) ->
          match (parameter.name, parameter.shape) with
          | Named name, Typed { shape; written } ->
@@ -80,7 +80,7 @@ let exit_checks file contract =
       [ guard (Kava_types.check_text shape "result") { file; what = "type result: " ^ written; line } ]
     | Void | Untyped_result -> []
   in
-  String.concat " " (result @ clause_guards file "ensures" contract.ensured @ clause_guards file "invariant" contract.invariants)
+  String.concat " " (Long_lists.append result (Long_lists.append (clause_guards file "ensures" contract.ensured) (clause_guards file "invariant" contract.invariants)))
 
 (* `$kava_is_i32`'s test of an i32's range, from Kava_integers. *)
 let i32_range_test =
