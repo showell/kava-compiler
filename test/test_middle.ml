@@ -952,6 +952,72 @@ let () =
   check "a 100,000-link argument that can't be lent for change is spelled whole in its refusal"
     (String.length refused > 600_000 && String.sub refused 0 (String.length says) = says)
 
+(* ---- U4: Builtin_table and Coercions (KavaCost's table, KavaCoercions) ---- *)
+
+let fault_text outcome = match outcome with Ok () -> "<held>" | Error why -> why
+
+let () =
+  same_text "`Math`'s members, in the cost table's order" (String.concat " " Builtin_table.math_members)
+    "floor ceil round trunc abs sign sqrt min max random fround imul PI E";
+  check "near miss: `pow` has a signature but is no member of `Math`'s allow-list"
+    (Builtin_table.signature (Of_math "pow") = Some [ Number; Number ] && not (List.mem "pow" Builtin_table.math_members));
+  check "the cost table names `includes`" (Builtin_table.is_costed_method "includes");
+  check "near miss: `flatMap` has a signature and no cost" (not (Builtin_table.is_costed_method "flatMap") && Builtin_table.signature (Of_array "flatMap") = Some [ Passed ]);
+  check "a Map's `get` costs one" (Builtin_table.cost_measure Map "get" = Some One);
+  check "near miss: an array's `get` is no builtin" (Builtin_table.cost_measure Array "get" = None && Builtin_table.signature (Of_array "get") = None);
+  check "a string's `at` takes an index" (Builtin_table.signature (Of_text "at") = Some [ Index ]);
+  check "near miss: an array's `at` is costed but has no signature" (Builtin_table.signature (Of_array "at") = None && Builtin_table.cost_measure Array "at" = Some One);
+  check "every other member of `Math` takes one number" (Builtin_table.signature (Of_math "cos") = Some [ Number ]);
+  check "near miss: a global of that name is unlisted" (Builtin_table.signature (Of_global "cos") = None);
+  check "kava's search takes two texts and an index" (Builtin_table.signature (Of_global "indexOfFrom") = Some [ Text; Text; Index ])
+
+let () =
+  let given ?(spread = false) count receiver : Coercions.call_given = { argument_count = count; has_spread = spread; receiver } in
+  same_text "a string's `slice` given one argument is refused, its fix naming the receiver"
+    (fault_text (Coercions.arity_fault (Of_text "slice") (given 1 (Spelled "s"))))
+    "arity: `a string's slice` takes exactly 2 arguments, and is given 1: pass both ends, `slice(start, s.length)`";
+  same_text "near miss: given two" (fault_text (Coercions.arity_fault (Of_text "slice") (given 2 (Spelled "s")))) "<held>";
+  same_text "a spread is refused whatever it passes" (fault_text (Coercions.arity_fault (Of_math "max") (given ~spread:true 2 Unspelled)))
+    "arity: `Math.max` takes exactly 2 arguments, and a spread passes any number: compare two at a time, `Math.max(a, Math.max(b, c))`";
+  same_text "an array's `pop` given one: no arguments, call it with none" (fault_text (Coercions.arity_fault (Of_array "pop") (given 1 Unspelled)))
+    "arity: `an array's pop` takes no arguments, and is given 1: call it with none";
+  same_text "an unspelled array's `slice` names it `xs`" (fault_text (Coercions.arity_fault (Of_array "slice") (given 3 Unspelled)))
+    "arity: `an array's slice` takes exactly 2 arguments, and is given 3: pass both ends, `slice(start, xs.length)`, or copy with `[...xs]`";
+  same_text "near miss: a builtin the table doesn't name is never held" (fault_text (Coercions.arity_fault (Of_array "flat") (given 5 Unspelled))) "<held>";
+  same_text "a name an array and a string share, held by the shared arity"
+    (fault_text (Coercions.method_arity_fault "slice" (given 1 (Spelled "v"))))
+    "arity: `an array's or a string's slice` takes exactly 2 arguments, and is given 1: pass both ends, `slice(start, v.length)`, or copy an array with `[...v]`";
+  same_text "a name only a string has, held by the string's" (fault_text (Coercions.method_arity_fault "padStart" (given 1 Unspelled)))
+    "arity: `a string's padStart` takes exactly 2 arguments, and is given 1: pass the width and the fill, `padStart(n, \" \")`";
+  same_text "a shared name with no fix of its own gives both fixes when they differ"
+    (fault_text (Coercions.method_arity_fault "lastIndexOf" (given 2 (Spelled "w"))))
+    "arity: `an array's or a string's lastIndexOf` takes exactly 1 argument, and is given 2: for an array, search back from a position with a loop; for a string, search back with `w.slice(0, from + t.length).lastIndexOf(t)`";
+  same_text "near miss: a name neither has is never held" (fault_text (Coercions.method_arity_fault "flat" (given 9 Unspelled))) "<held>"
+
+let () =
+  let parameters_text outcome = match outcome with Ok rules -> string_of_int (List.length rules) | Error why -> why in
+  same_text "a timer is refused in typed code" (parameters_text (Coercions.parameters (Of_global "setTimeout") 2))
+    "`setTimeout`: timers run only in the playground, not in typed Kava: run the work in order (a loop) instead";
+  same_text "`localeCompare` is refused for its collation" (parameters_text (Coercions.parameters (Of_text "localeCompare") 1))
+    "`localeCompare` orders by the locale's collation, which the compiled backends don't have: compare the strings' code units, `a < b ? -1 : a > b ? 1 : 0`";
+  same_text "an unlisted builtin is refused" (parameters_text (Coercions.parameters (Of_array "flat") 0))
+    "kava doesn't know `an array's flat`'s types yet: write what it does with the built-ins it knows, or out of typed code";
+  same_text "near miss: a listed one gives its first parameters" (parameters_text (Coercions.parameters (Of_text "padEnd") 1)) "1";
+  let spelled (s : Coercions.spelling) = match s with Spelled text -> text | Unspelled -> "<unspelled>" in
+  same_text "a short plain string literal is spelled" (spelled (Coercions.receiver_spelled (Text "abcdefghijkl"))) "\"abcdefghijkl\"";
+  same_text "near miss: thirteen bytes are not" (spelled (Coercions.receiver_spelled (Text "abcdefghijklm"))) "<unspelled>";
+  same_text "near miss: a quote is not" (spelled (Coercions.receiver_spelled (Text "a\"b"))) "<unspelled>";
+  let operand evidence text : Coercions.operand = { evidence; text = (fun () -> text) } in
+  same_text "an array joined to a string is refused" (fault_text (Coercions.check_operands Concatenated [ operand (Shaped (Array_of Number)) "xs" ]))
+    "`xs` is joined to a string by `+`, which converts it to text, but it is an array: write `.join(\",\")` of it, or the one item you mean";
+  same_text "near miss: a string is taken" (fault_text (Coercions.check_operands Concatenated [ operand (Shaped Text) "s" ])) "<held>";
+  same_text "a comparison with a side of no proved type names it" (fault_text (Coercions.check_operands Compared [ operand Literal "1"; operand Unproved "x" ]))
+    "`1` and `x` are compared, but `x` has no proved type: annotate where it comes from with its type";
+  same_text "near miss: two numbers are compared" (fault_text (Coercions.check_operands Compared [ operand Literal "1"; operand (Shaped (Whole I32)) "x" ])) "<held>";
+  same_text "a number as an index is refused" (fault_text (Coercions.check_operands (Argument Index) [ operand (Shaped Number) "n" ]))
+    "`n` is a built-in's index or count, an i32 or an i64, but it is a number, which may hold a fraction: convert it, `toI64(...)`";
+  same_text "near miss: an i64 index is taken" (fault_text (Coercions.check_operands (Argument Index) [ operand (Shaped (Whole I64)) "n" ])) "<held>"
+
 let () =
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1
