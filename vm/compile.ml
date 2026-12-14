@@ -976,7 +976,6 @@ and call_compiled (state : state) (({ callee = callee; arguments = arguments; at
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 1629) *)
 at; _ } : call_compiled_argument) : call_compiled_argument) : compiled =
 begin
-let written = (Value_rules.source_text (callee)) in
 let spreads = (List.exists is_spread arguments) in
 (match callee with
 | Ast.Member (
@@ -990,10 +989,10 @@ else (begin
 (singles ((holder : compiled).state) (arguments))
 end)) in
 let call = (if spreads then (begin
-(Bytecode.Call_method_spread { name = name; written = written; at = at })
+(Bytecode.Call_method_spread { name = name; callee = callee; at = at })
 end)
 else (begin
-(Bytecode.Call_method { name = name; site = ({ count = (List.length (arguments)); written = written; at = at } : Bytecode.call_site) })
+(Bytecode.Call_method { name = name; site = ({ count = (List.length (arguments)); callee = callee; at = at } : Bytecode.call_site) })
 end)) in
 (compiled ((given : compiled).state) ((Rlist.append ((Rlist.concat ((Rlist.append ((holder : compiled).ops) (Do (Bytecode.Method_lookup (name, at))))) ((given : compiled).ops))) (Do (call)))))
 end)
@@ -1004,7 +1003,7 @@ let holder = (expression_compiled (state) (object_)) in
 let keyed = (expression_compiled ((holder : compiled).state) (key)) in
 let given = (singles ((keyed : compiled).state) (arguments)) in
 let read = (Rlist.append ((Rlist.concat ((Rlist.append ((holder : compiled).ops) (Do (Bytecode.Duplicate)))) ((keyed : compiled).ops))) (Do (Bytecode.Get_index (key_at)))) in
-let site = ({ count = (List.length (arguments)); written = written; at = at } : Bytecode.call_site) in
+let site = ({ count = (List.length (arguments)); callee = callee; at = at } : Bytecode.call_site) in
 (compiled ((given : compiled).state) ((Rlist.append ((Rlist.concat (read) ((given : compiled).ops))) (Do (Bytecode.Call_indexed (site))))))
 end)
 | Ast.Name ("indexOfFrom", slot, name_at) when (((not (spreads))) && ((is_undeclared (state) (slot)))) -> ((match arguments with
@@ -1033,10 +1032,10 @@ else (begin
 (singles ((function_ : compiled).state) (arguments))
 end)) in
 let call = (if spreads then (begin
-(Bytecode.Call_spread { written = written; at = at })
+(Bytecode.Call_spread { callee = callee; at = at })
 end)
 else (begin
-(Bytecode.Call { count = (List.length (arguments)); written = written; at = at })
+(Bytecode.Call { count = (List.length (arguments)); callee = callee; at = at })
 end)) in
 (compiled ((given : compiled).state) ((Rlist.append ((Rlist.concat ((function_ : compiled).ops) ((given : compiled).ops))) (Do (call)))))
 end))
@@ -1126,13 +1125,12 @@ and chain_call (state : state) ~callee:(callee) ~arguments:(arguments) ~optional
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 1745) *)
 at) : compiled =
 begin
-let written = (Value_rules.source_text (callee)) in
 let spreads = (List.exists is_spread arguments) in
 let plain_call = (if spreads then (begin
-(Bytecode.Call_spread { written = written; at = at })
+(Bytecode.Call_spread { callee = callee; at = at })
 end)
 else (begin
-(Bytecode.Call { count = (List.length (arguments)); written = written; at = at })
+(Bytecode.Call { count = (List.length (arguments)); callee = callee; at = at })
 end)) in
 (match callee with
 | (Ast.Member (
@@ -1156,10 +1154,10 @@ let function_ = (Rlist.append ((Rlist.append (reached) (Do (Bytecode.Get_propert
 end)
 else (begin
 let call = (if spreads then (begin
-(Bytecode.Call_method_spread { name = name; written = written; at = at })
+(Bytecode.Call_method_spread { name = name; callee = callee; at = at })
 end)
 else (begin
-(Bytecode.Call_method { name = name; site = ({ count = (List.length (arguments)); written = written; at = at } : Bytecode.call_site) })
+(Bytecode.Call_method { name = name; site = ({ count = (List.length (arguments)); callee = callee; at = at } : Bytecode.call_site) })
 end)) in
 (compiled ((given : compiled).state) ((Rlist.append ((Rlist.concat ((Rlist.append (reached) (Do (Bytecode.Method_lookup (name, at))))) ((given : compiled).ops))) (Do (call)))))
 end))

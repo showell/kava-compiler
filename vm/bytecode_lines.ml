@@ -160,15 +160,15 @@ let evaluated_2 = ("[" ^ ((Rstr.join_with ((Rlist.map (captures) ((fun capture -
 (U64.to_str (capture)))))) (", "))) ^ "]") in
 (Rlist.of_list [ evaluated_1; evaluated_2 ])))))
 | Bytecode.Call (site) -> ((let evaluated_1 = ((U64.to_str ((site : Bytecode.call_site).count))) in
-let evaluated_2 = ((quoted ((site : Bytecode.call_site).written))) in
+let evaluated_2 = ((quoted ((Value_rules.source_text (site : Bytecode.call_site).callee)))) in
 ("Call(" ^ evaluated_1 ^ ", " ^ evaluated_2 ^ ")")))
-| Bytecode.Call_spread { written = written; at = _; _ } -> (("CallSpread(" ^ ((quoted (written))) ^ ")"))
+| Bytecode.Call_spread { callee = callee; at = _; _ } -> (("CallSpread(" ^ ((quoted ((Value_rules.source_text (callee))))) ^ ")"))
 | Bytecode.Method_lookup (name, _) -> (("MethodLookup(" ^ ((quoted (name))) ^ ")"))
 | Bytecode.Call_method { name = name; site = site; _ } -> ((let evaluated_1 = ((quoted (name))) in
 let evaluated_2 = ((U64.to_str ((site : Bytecode.call_site).count))) in
 ("CallMethod(" ^ evaluated_1 ^ ", " ^ evaluated_2 ^ ")")))
 | Bytecode.Call_indexed (site) -> (("CallIndexed(" ^ ((U64.to_str ((site : Bytecode.call_site).count))) ^ ")"))
-| Bytecode.Call_method_spread { name = name; written = _; at = _; _ } -> (("CallMethodSpread(" ^ ((quoted (name))) ^ ")"))
+| Bytecode.Call_method_spread { name = name; callee = _; at = _; _ } -> (("CallMethodSpread(" ^ ((quoted (name))) ^ ")"))
 | Bytecode.Construct { count = count; callee = _; at = _; _ } -> (("Construct(" ^ ((U64.to_str (count))) ^ ")"))
 | Bytecode.Iter_start (_) -> ("IterStart")
 | Bytecode.Iter_next { slot = slot; exit = exit; _ } -> ((let evaluated_1 = ((U64.to_str (slot))) in

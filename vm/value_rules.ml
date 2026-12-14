@@ -207,49 +207,63 @@ let error_got (machine : machine) (name : Heap.error_name) (message : Rstr.t) (s
 
 (* The callee or value as node's messages write it: the spine of names,
    members, indexes and calls, a literal, or `(intermediate value)`; a
-   call's arguments and a function's body are never walked. *)
-let rec source_text (expression : Ast.expression) : Rstr.t =
-(match expression with
-| Ast.Name (name, _, _) -> (name)
-| Ast.Member (
-(* port-suspect 1 keyword-rename: object is an OCaml keyword (Roc line 149) *)
-object_, key, _) -> ((((source_text (object_))) ^ "." ^ (key)))
-| Ast.Index (
-(* port-suspect 1 keyword-rename: object is an OCaml keyword (Roc line 150) *)
-object_, key, _) -> ((let evaluated_1 = ((source_text (object_))) in
-let evaluated_2 = ((source_text (key))) in
-(evaluated_1 ^ "[" ^ evaluated_2 ^ "]")))
-| Ast.Call (callee, _, _) -> ((((source_text (callee))) ^ "(...)"))
-| Ast.Optional_member (
-(* port-suspect 1 keyword-rename: object is an OCaml keyword (Roc line 152) *)
-object_, key, _) -> ((((source_text (object_))) ^ "?." ^ (key)))
-| Ast.Optional_index (
-(* port-suspect 1 keyword-rename: object is an OCaml keyword (Roc line 153) *)
-object_, key, _) -> ((let evaluated_1 = ((source_text (object_))) in
-let evaluated_2 = ((source_text (key))) in
-(evaluated_1 ^ "?.[" ^ evaluated_2 ^ "]")))
-| Ast.Optional_call (callee, _, _) -> ((((source_text (callee))) ^ "?.(...)"))
-| Ast.Chain (chain) -> ((source_text (chain)))
-| Ast.Number (number, _) -> ((Number_text.number_text (number)))
-| Ast.Text (text) -> (("\"" ^ (text) ^ "\""))
-| Ast.Boolean (truth) -> ((if truth then (begin
-"true"
-end)
-else (begin
-"false"
-end)))
-| Ast.Null -> ("null")
-| Ast.Undefined -> ("undefined")
-| Ast.Object_lit ([]) -> ("{}")
-| Ast.Object_lit (_) -> ("{(intermediate value)}")
-| Ast.Array_lit (items, _) -> (begin
-let shown = (List.map (fun item ->
-(match item with
-| Ast.Single (single) -> ((source_text (single)))
-| Ast.Spread (_, _) -> ("(intermediate value)"))) items) in
-("[" ^ ((String.concat "," shown)) ^ "]")
-end)
-| _ -> ("(intermediate value)"))
+   call's arguments and a function's body are never walked. Built in one
+   buffer, so a spine of k links costs O(k), not O(k^2). *)
+let rec add_source_text (buffer : Buffer.t) (expression : Ast.expression) : unit =
+  let add = Buffer.add_string buffer in
+  match expression with
+  | Ast.Name (name, _, _) -> add name
+  | Ast.Member (object_, key, _) ->
+    add_source_text buffer object_;
+    add ".";
+    add key
+  | Ast.Index (object_, key, _) ->
+    add_source_text buffer object_;
+    add "[";
+    add_source_text buffer key;
+    add "]"
+  | Ast.Call (callee, _, _) ->
+    add_source_text buffer callee;
+    add "(...)"
+  | Ast.Optional_member (object_, key, _) ->
+    add_source_text buffer object_;
+    add "?.";
+    add key
+  | Ast.Optional_index (object_, key, _) ->
+    add_source_text buffer object_;
+    add "?.[";
+    add_source_text buffer key;
+    add "]"
+  | Ast.Optional_call (callee, _, _) ->
+    add_source_text buffer callee;
+    add "?.(...)"
+  | Ast.Chain chain -> add_source_text buffer chain
+  | Ast.Number (number, _) -> add (Number_text.number_text number)
+  | Ast.Text text ->
+    add "\"";
+    add text;
+    add "\""
+  | Ast.Boolean truth -> add (if truth then "true" else "false")
+  | Ast.Null -> add "null"
+  | Ast.Undefined -> add "undefined"
+  | Ast.Object_lit [] -> add "{}"
+  | Ast.Object_lit _ -> add "{(intermediate value)}"
+  | Ast.Array_lit (items, _) ->
+    add "[";
+    List.iteri
+      (fun i item ->
+        if i > 0 then add ",";
+        match item with
+        | Ast.Single single -> add_source_text buffer single
+        | Ast.Spread (_, _) -> add "(intermediate value)")
+      items;
+    add "]"
+  | _ -> add "(intermediate value)"
+
+let source_text (expression : Ast.expression) : Rstr.t =
+  let buffer = Buffer.create 64 in
+  add_source_text buffer expression;
+  Buffer.contents buffer
 
 let characters (text : Rstr.t) : Rstr.t Rlist.t =
 begin

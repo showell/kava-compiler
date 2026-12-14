@@ -4,7 +4,7 @@
 
 open Roc
 
-type naming = Written of Rstr.t | Shown
+type naming = Written of Ast.expression | Shown
 
 type receiving = Given of Heap.value | Not_given
 
@@ -681,7 +681,7 @@ let indexed_calling (machine : Machine.machine) (site : Bytecode.call_site) : ca
 (* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 696) *)
 (U64.minus ((machine : Machine.machine).top) ((site : Bytecode.call_site).count))) (2)) in
 let evaluated_5 = Given ((Machine.value_at (machine) ((U64.plus ((site : Bytecode.call_site).count) (2))))) in
-({ count = (site : Bytecode.call_site).count; result_at = evaluated_2; naming = Written ((site : Bytecode.call_site).written); at = (site : Bytecode.call_site).at; receiving = evaluated_5 } : calling))
+({ count = (site : Bytecode.call_site).count; result_at = evaluated_2; naming = Written ((site : Bytecode.call_site).callee); at = (site : Bytecode.call_site).at; receiving = evaluated_5 } : calling))
 
 let stack_exceeded (machine : Machine.machine) (
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 704) *)

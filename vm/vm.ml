@@ -34,13 +34,13 @@ at : Lexer.source_position }
 
 type spread_called_argument = 
 (* port-suspect 2 anonymous-record-type: named for the record spread_called! takes as argument (Roc line 484) *)
-{ written : Rstr.t; 
+{ callee : Ast.expression; 
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 484) *)
 at : Lexer.source_position }
 
 type spread_method_called_argument = 
 (* port-suspect 2 anonymous-record-type: named for the record spread_method_called! takes as argument (Roc line 497) *)
-{ name : Rstr.t; written : Rstr.t; 
+{ name : Rstr.t; callee : Ast.expression; 
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 497) *)
 at : Lexer.source_position }
 
@@ -229,7 +229,7 @@ let note = (Value_rules.line_note ((calling : Instructions.calling).at)) in
 end)
 | None -> (begin
 let shown = (match (calling : Instructions.calling).naming with
-| Instructions.Written (written) -> (written)
+| Instructions.Written (written_callee) -> ((Value_rules.source_text (written_callee)))
 | Instructions.Shown -> ((Value_rules.shown_value ((machine : Machine.machine).cells) (callee)))) in
 (Machine.with_error (machine) (Heap.Type_error) (((shown) ^ " is not a function")) ((calling : Instructions.calling).at))
 end))))
@@ -492,9 +492,9 @@ at) -> ((Instructions.property_written (machine) (key) (at)))
 at) -> ((Instructions.index_written (machine) (at)))
 | Bytecode.Make_closure (made) -> ((Instructions.closure_made (machine) (made)))
 | Bytecode.Call (site) -> ((plain_called_effect (host) (program) (machine) (site)))
-| Bytecode.Call_spread { written = written; at = 
+| Bytecode.Call_spread { callee = callee; at = 
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 404) *)
-at; _ } -> ((spread_called_effect (host) (program) (machine) ~written:(written) ~at:(at)))
+at; _ } -> ((spread_called_effect (host) (program) (machine) ~callee:(callee) ~at:(at)))
 | Bytecode.Method_lookup (name, 
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 405) *)
 at) -> ((Instructions.method_looked_up (machine) (name) (at)))
@@ -503,9 +503,9 @@ at) -> ((Instructions.method_looked_up (machine) (name) (at)))
 let calling = (Instructions.indexed_calling (machine) (site)) in
 (called_effect (host) (program) (machine) (calling))
 end)
-| Bytecode.Call_method_spread { name = name; written = written; at = 
+| Bytecode.Call_method_spread { name = name; callee = callee; at = 
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 411) *)
-at; _ } -> ((spread_method_called_effect (host) (program) (machine) ~name:(name) ~written:(written) ~at:(at)))
+at; _ } -> ((spread_method_called_effect (host) (program) (machine) ~name:(name) ~callee:(callee) ~at:(at)))
 | Bytecode.Construct { count = count; callee = callee; at = 
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 412) *)
 at; _ } -> ((Instructions.constructed (machine) ~count:(count) ~callee:(callee) ~at:(at)))
@@ -566,7 +566,7 @@ let ({ cells = cells; machine = rest; _ } : Machine.lent) = (Machine.lent (machi
 (Machine.with_got (rest) ((Collection_rules.collection_method ((Machine.shell (cells) (rest))) (place) (name) (arguments) ((site : Bytecode.call_site).at))) (result_at))
 end)
 | Held -> (begin
-let calling = ({ count = count; result_at = result_at; naming = Instructions.Written ((site : Bytecode.call_site).written); at = (site : Bytecode.call_site).at; receiving = Instructions.Given (receiver) } : Instructions.calling) in
+let calling = ({ count = count; result_at = result_at; naming = Instructions.Written ((site : Bytecode.call_site).callee); at = (site : Bytecode.call_site).at; receiving = Instructions.Given (receiver) } : Instructions.calling) in
 (called_effect (host) (program) (machine) (calling))
 end))
 end
@@ -1144,11 +1144,11 @@ let result_at =
 (U64.minus (
 (* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 473) *)
 (U64.minus ((machine : Machine.machine).top) ((site : Bytecode.call_site).count))) (1)) in
-let calling = ({ count = (site : Bytecode.call_site).count; result_at = result_at; naming = Instructions.Written ((site : Bytecode.call_site).written); at = (site : Bytecode.call_site).at; receiving = Instructions.Not_given } : Instructions.calling) in
+let calling = ({ count = (site : Bytecode.call_site).count; result_at = result_at; naming = Instructions.Written ((site : Bytecode.call_site).callee); at = (site : Bytecode.call_site).at; receiving = Instructions.Not_given } : Instructions.calling) in
 (called_effect (host) (program) (machine) (calling))
 end
 
-and spread_called_effect (host : Canvas.host) (program : Bytecode.program) (machine : Machine.machine) ~written:(written) ~at:(
+and spread_called_effect (host : Canvas.host) (program : Bytecode.program) (machine : Machine.machine) ~callee:(callee) ~at:(
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 485) *)
 at) : Machine.machine =
 begin
@@ -1157,16 +1157,16 @@ let calling = ({ count = count; result_at =
 (* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 489) *)
 (U64.minus (
 (* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 489) *)
-(U64.minus ((unpacked : Machine.machine).top) (count))) (1)); naming = Instructions.Written (written); at = at; receiving = Instructions.Not_given } : Instructions.calling) in
+(U64.minus ((unpacked : Machine.machine).top) (count))) (1)); naming = Instructions.Written (callee); at = at; receiving = Instructions.Not_given } : Instructions.calling) in
 (called_effect (host) (program) (unpacked) (calling))
 end
 
-and spread_method_called_effect (host : Canvas.host) (program : Bytecode.program) (machine : Machine.machine) ~name:(name) ~written:(written) ~at:(
+and spread_method_called_effect (host : Canvas.host) (program : Bytecode.program) (machine : Machine.machine) ~name:(name) ~callee:(callee) ~at:(
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 498) *)
 at) : Machine.machine =
 begin
 let ({ machine = unpacked; count = count; _ } : Instructions.received) = (Instructions.spread_unpacked (machine)) in
-(method_called_effect (host) (program) (unpacked) ~name:(name) ~site:(({ count = count; written = written; at = at } : Bytecode.call_site)))
+(method_called_effect (host) (program) (unpacked) ~name:(name) ~site:(({ count = count; callee = callee; at = at } : Bytecode.call_site)))
 end
 
 let closure_called_effect (host : Canvas.host) (program : Bytecode.program) (machine : Machine.machine) ~environment:(environment) ~arguments:(arguments) ~at:(
