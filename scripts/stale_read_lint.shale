@@ -52,9 +52,13 @@
 -- which P6 writes in place: an array's items (Heap.Items) and an object's
 -- properties (Heap.Properties). A name bound to them by a `Heap.Array x`
 -- or `Heap.Object x` pattern (or the last field of an Instance, Builtin or
--- Namespace pattern), or a `let` whose match arm gives one back as it is,
--- read on a line after one that calls any consuming operation (a callback
--- runner included) is a hit: the read sees that operation's writes. A
+-- Namespace pattern), a `let` whose match arm gives one back as it is, a
+-- `let` bound by a call to items_in (Array_rules' or Heap_store's), or a
+-- parameter typed Heap.Items.t or Heap.Properties.t, read on a line after
+-- one that calls any consuming operation (a callback runner included) is
+-- a hit: the read sees that operation's writes. A consume and a read on
+-- one line, or a consume past the `in` of an items_in binding's line, is
+-- a hit too, since the order within a line is not the lint's to judge. A
 -- reader that keeps items across a write or a callback takes a copy
 -- (Heap.Items.listed), as sort, the walks' flatMap and Array.from do.
 --
@@ -353,7 +357,27 @@ function lint_contents(file, consumers, hits)
   end
   for f in functions_of(text) do
     local bound = {}
+    -- parameters typed as contents, held from the header's end
+    for i = f.first, f.header_end do
+      local at = 1
+      while true do
+        local m = re_find(sub(ls[i], at), "\\(([a-z_][A-Za-z0-9_']*) : Heap\\.(Items|Properties)\\.t\\)")
+        if m == nil then break end
+        push(bound, {name = m.groups[1], at = f.header_end})
+        at = at + m.at + #m.text - 1
+      end
+    end
     for i = f.first, f.last do
+      -- a name bound by a call that gives an array's own items
+      local given = re_find(ls[i], "let \\(?([a-z_][A-Za-z0-9_']*)( : [^=]*)?\\)? = .*(^|[^A-Za-z0-9_'])items_in[^A-Za-z0-9_']")
+      if given ~= nil then
+        push(bound, {name = given.groups[1], at = i})
+        -- a consume later on the binding line itself, past its `in`
+        local after = find(ls[i], " in ", find(ls[i], "items_in"))
+        if after ~= nil and consumer_at(sub(ls[i], after), consumers, locals) ~= nil then
+          push(hits, {file = file, fn = f.name, name = given.groups[1], at = i, read = i, text = trim(ls[i])})
+        end
+      end
       for x in content_names(ls[i]) do
         push(bound, {name = x, at = i})
         if re_find(ls[i], "-> \\(" .. x .. "\\)") ~= nil then
@@ -382,6 +406,12 @@ function lint_contents(file, consumers, hits)
           j = f.last
         elseif consumed == nil and consumer_at(l, consumers, locals) ~= nil then
           consumed = j
+          -- a consume and a read on one line: the order inside the line
+          -- is not the lint's to judge, so it is a hit to read
+          if names(l, b.name) then
+            push(hits, {file = file, fn = f.name, name = b.name, at = j, read = j, text = trim(l)})
+            j = f.last
+          end
         end
         j = j + 1
       end
