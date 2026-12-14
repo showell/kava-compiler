@@ -7,10 +7,9 @@
 </head>
 <body>
 <!-- A subset of JavaScript run by kava-compiler's VM, OCaml compiled to
-     wasm by wasm_of_ocaml. playground.bc.wasm.js loads the wasm (a classic
-     script: it finds its wasm beside itself); js_page.js builds the page,
-     its styles included, and drives the VM through ocaml_runner.js. -->
-<script src="playground.bc.wasm.js"></script>
+     wasm by wasm_of_ocaml. js_page.js builds the page, its styles included;
+     ocaml_runner.js loads the VM (playground.bc.wasm.js, which finds its
+     wasm beside itself) and drives it. -->
 <script type="module" src="js_page.js"></script>
 </body>
 </html>

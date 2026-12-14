@@ -12,12 +12,10 @@
 --
 -- - playground.bc.wasm.js, wasm_of_ocaml's loader, and its
 --   playground.bc.wasm.assets/ folder, the wasm;
--- - browser/playground/web/'s index.html and ocaml_runner.js, this page's
---   own, and js_page.js, js_painter.js and js_memory.js, copies of
---   roc-js-interpreter's js/web/ files, unchanged in the repository; on
---   the way to the site their imports of `./js_runner.js` become
---   `./ocaml_runner.js`, and js_page.js's `fetch("js.wasm")` fetches the
---   loader (the bytes are unused: the loader starts the wasm itself);
+-- - browser/playground/web/'s files as they are: index.html, js_page.js,
+--   js_painter.js, js_memory.js (begun as roc-js-interpreter's js/web/
+--   files, this repository's own since) and ocaml_runner.js, which loads
+--   the wasm;
 -- - js_samples.js, written here: the playground's JavaScript samples, in
 --   the page's order (oracles/vm/MANIFEST's `playground` lines, the order
 --   roc-js-interpreter's js/playground.shale sets), each from
@@ -25,8 +23,9 @@
 --   line's comment. The 2 Kava samples are left out: they wait for the
 --   middle's strip (U9).
 --
--- Then it runs browser/playground/check.mjs on the site under node, and
--- fails when the check does. The site is served by any static server from
+-- Then it runs browser/playground/check.mjs on the site under node, then
+-- browser/playground/check_boot.mjs (the page's own boot, and its loud
+-- failure on a broken wasm), and fails when either does. The site is served by any static server from
 -- its folder (`file://` won't do: the page is modules and fetches its
 -- wasm), in a browser with Wasm-GC and the JS string builtins.
 
@@ -36,14 +35,7 @@ const SITE = "build:scratch/playground-site"
 const BUILT = "build:scratch/playground-dune"
 const PROGRAMS = "oracles/vm/programs/playground_kava_programs"
 const WEB = "browser/playground/web"
-
--- `text` with its one `old` made `new`: a reference that isn't there, or
--- is there twice, stops the build rather than leave it unrewritten.
-function swapped(text, old, new, who)
-  local n = #find_all(text, old)
-  if n ~= 1 then fail("build_playground: " .. who .. " names " .. old .. " " .. n .. " times, not once") end
-  return substitute(text, old, new)
-end
+const WEB_FILES = {"index.html", "js_page.js", "js_painter.js", "js_memory.js", "ocaml_runner.js"}
 
 -- The page's samples as a module it imports, in the page's order; a sample
 -- that isn't a canvas one runs in the console.
@@ -88,12 +80,7 @@ function main()
     local parts = split(w, "/")
     copy(w, SITE .. "/playground.bc.wasm.assets/" .. parts[#parts])
   end
-  for f in {"index.html", "ocaml_runner.js", "js_memory.js"} do copy(WEB .. "/" .. f, SITE .. "/" .. f) end
-  create(SITE .. "/js_painter.js", swapped(read(WEB .. "/js_painter.js"), "\"./js_runner.js\"", "\"./ocaml_runner.js\"", "js_painter.js"))
-  local page = read(WEB .. "/js_page.js")
-  page = swapped(page, "\"./js_runner.js\"", "\"./ocaml_runner.js\"", "js_page.js")
-  page = swapped(page, "fetch(\"js.wasm\")", "fetch(\"playground.bc.wasm.js\")", "js_page.js")
-  create(SITE .. "/js_page.js", page)
+  for f in WEB_FILES do copy(WEB .. "/" .. f, SITE .. "/" .. f) end
   create(SITE .. "/js_samples.js", samples_module())
   local sizes = {}
   for w in wasm_files do
@@ -105,6 +92,9 @@ function main()
   local c = run({"node", "browser/playground/check.mjs", real(SITE), "oracles/vm"}, {timeout_ms = 300000, tail = 60, want = NODE_WANT})
   print(trim(c.out))
   if c.code ~= 0 then fail("build_playground: the check failed (above)") end
+  local b = run({"node", "browser/playground/check_boot.mjs", real(SITE)}, {timeout_ms = 120000, tail = 20, want = NODE_WANT})
+  print(trim(b.out))
+  if b.code ~= 0 then fail("build_playground: the boot check failed (above)") end
 end
 
 main()

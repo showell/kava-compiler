@@ -1,6 +1,6 @@
 // js_painter -- paints the canvas playground's effects on a 2D canvas, one
-// line at a time, as js_runner.js hands them over. A line is an effect's
-// written form (Canvas.line_of in js/roc/Canvas.roc): its name, its numbers,
+// line at a time, as ocaml_runner.js hands them over. A line is an effect's
+// written form (Canvas.line_of in vm/canvas.ml): its name, its numbers,
 // and a color or words last.
 //
 // The fill and the stroke are the painter's state, as in p5.js: a shape is
@@ -9,7 +9,7 @@
 // A color the canvas doesn't know leaves its color as it was, as a browser's
 // canvas does.
 
-import { unescaped } from "./js_runner.js";
+import { unescaped } from "./ocaml_runner.js";
 
 export const SIZE = 400;
 

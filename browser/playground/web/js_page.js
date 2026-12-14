@@ -1,19 +1,25 @@
-// js_page -- the JavaScript playground: an editor, a canvas the program draws
+// js_page -- the JavaScript playground on the VM written in OCaml and
+// compiled to wasm (ocaml_runner.js): an editor, a canvas the program draws
 // on, and what it logs. Everything the page shows, its styles included, is
-// made here, so the HTML is only a door.
+// made here, so the HTML is only a door. It began as roc-js-interpreter's
+// js/web/js_page.js, the Roc VM's page, and is this repository's own now.
 //
 // **THE PROGRAM DRAWS AS IT RUNS.** Each effect reaches `show` while the
-// program is still running (js_runner.js) and is painted at once; the
+// program is still running (ocaml_runner.js) and is painted at once; the
 // browser shows the canvas when the frame's call returns.
+//
+// **A VM THAT DOESN'T LOAD SAYS SO.** When ocaml_runner.js can't start the
+// VM (no Wasm-GC in the browser, the wasm not found, a timeout), the page
+// says so in one paragraph, naming the browsers it needs and the error.
 //
 // The frame loop calls `frame(t)` about 30 times a second, `t` being the
 // frame's number over 30, so a frame's `t` is the same on the page and in
-// the recording host's logs (playground_canvas_goldens/*.log). Each call is a tick of the
+// the recording host's logs (oracles/vm's `.kava.log`). Each call is a tick of the
 // program's clock, on which its timers run, and its clicks: a click on the
 // canvas is queued at once and runs in the next frame. Pause works between
 // frames.
 
-import { loadRunner, unescaped } from "./js_runner.js";
+import { loadRunner, unescaped, BROWSERS_NEEDED } from "./ocaml_runner.js";
 import { makePainter, SIZE } from "./js_painter.js";
 import { SAMPLES } from "./js_samples.js";
 import { memoryView, MEMORY_CSS, STRATEGY } from "./js_memory.js";
@@ -21,12 +27,12 @@ import { memoryView, MEMORY_CSS, STRATEGY } from "./js_memory.js";
 const FRAMES_PER_SECOND = 30;
 const OUTPUT_KEPT = 20000;
 
-// The samples, in the order js/playground.shale presents them (js/build.shale
-// writes js_samples.js from it). A console sample (`console: true`) draws
-// nothing, so the page hides the canvas for it and its output sits at the
-// top of the column. A Kava sample's first line, `// Kava:`, has the wasm
-// check the program with kava and strip it before it runs (JsApp.roc's
-// `start!`).
+// The samples, in the order oracles/vm/MANIFEST lists them
+// (scripts/build_playground.shale writes js_samples.js from it). A console
+// sample (`console: true`) draws nothing, so the page hides the canvas for
+// it and its output sits at the top of the column. The Kava samples wait
+// for the middle's strip (U9); until then a program whose first line is
+// `// Kava:` is refused with one line.
 export { SAMPLES };
 
 const BUILTINS = [
@@ -48,10 +54,11 @@ const BUILTINS = [
   ["function frame(t) { ... }", "if the program declares it, called 30 times a second, t in seconds"],
 ];
 
-// What KavaScript adds to the JavaScript below, for a reader of the sample;
-// kava/LANGUAGE.md has it whole.
+// What KavaScript adds to JavaScript, for a reader curious about what is
+// coming: this build doesn't check or run it yet (KAVA_COMING).
+// roc-js-interpreter's kava/LANGUAGE.md has it whole.
+const KAVA_COMING = "Coming: this build doesn't run KavaScript yet. Its checker and strip are being ported to OCaml, and land with the middle's last step (U9); until then a program whose first line starts \"// Kava:\" is refused. What the language adds:";
 const KAVASCRIPT = [
-  ["// Kava:", "a program whose first line starts so is checked by kava before it runs; any other program runs as it is"],
   ["i32, i64, number, string, boolean", "the scalar types; i32 and i64 are whole numbers that trap on overflow, an exact widening happens by itself, and any other conversion is written by name: toI32, toI64, toNumber"],
   ["string[], { x: i64, y: i64 }, Map<string, i64>, Set<i64>", "arrays, records, Maps and Sets of a type; a Map's keys and a Set's items are strings or integers"],
   ["function f(xs: string[], n: i64): i64, let count: i64 = 0", "a type goes after a parameter, after the parameters for the result (void when there is none), and after a let's or a const's name; each value that reaches a typed place is proved to fit"],
@@ -59,7 +66,6 @@ const KAVASCRIPT = [
   ["cost constant, logarithmic(e), linear(e), linearithmic(e), quadratic(e)", "a cost claim in the size e, and an exact one: kava refuses a body that costs more, and a claim looser than the cheapest class that holds"],
   ["size f(n) { ... return [args]; }", "builds f's arguments at size n, to measure its claim by; every cost claim needs one"],
   ["own let, f(own a), lent, inout", "ownership: a value handed over with own is spent, and a later use is refused; lent and inout lend a value to a call, to read or to change in place"],
-  ["what runs", "once kava has proved all of this it strips the additions, keeping each line where it was, and the VM runs the JavaScript left; a refusal is kava's own line, naming the fix"],
 ];
 
 // What of JavaScript the interpreter runs; js/README.md, "The subset", has
@@ -133,6 +139,7 @@ const CSS = `
   dt { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
   dd { margin: 0; color: var(--dim); }
   .note { color: var(--dim); font-size: 13px; margin: 10px 0 0; }
+  .load-failed { color: var(--bad); max-width: 46em; }
   @media (max-width: 560px) { dl { grid-template-columns: 1fr; } dd { margin-bottom: 6px; } }
 `;
 
@@ -158,15 +165,16 @@ export function buildPage(runner, env = window) {
   const waiting = element("p", { className: "waiting", textContent: "This program hasn't run yet. Press Run to start it." });
   const wrap = element("div", { className: "wrap" }, [
     element("div", { className: "top" }, [
-      element("h1", { textContent: "JavaScript, in Roc" }),
-      element("p", { className: "sub", textContent: "A subset of JavaScript, and KavaScript, its typed dialect, run by a bytecode VM written in Roc. Its console.log prints what node prints; the canvas builtins below are this page's own, named after p5.js's but not p5.js." }),
+      element("h1", { textContent: "JavaScript, in OCaml" }),
+      element("p", { className: "sub", textContent: "A subset of JavaScript run by a bytecode VM written in OCaml and compiled to WebAssembly by wasm_of_ocaml. Its console.log prints what node prints; the canvas builtins below are this page's own, named after p5.js's but not p5.js." }),
       element("div", { className: "bar" }, [picker, runButton, stopButton, pauseButton, memoryLink, status]),
       element("div", { className: "cols" }, [
         element("div", { className: "col" }, [element("label", { textContent: "Program" }), editor]),
         element("div", { className: "col" }, [waiting, canvasLabel, canvas, output]),
       ]),
     ]),
-    element("h2", { textContent: "The KavaScript it checks" }),
+    element("h2", { textContent: "KavaScript, coming" }),
+    element("p", { className: "note", textContent: KAVA_COMING }),
     element("dl", {}, KAVASCRIPT.flatMap(([what, more]) => [element("dt", { textContent: what }), element("dd", { textContent: more })])),
     element("h2", { textContent: "The JavaScript it runs" }),
     element("dl", {}, LANGUAGE.flatMap(([what, more]) => [element("dt", { textContent: what }), element("dd", { textContent: more })])),
@@ -177,7 +185,7 @@ export function buildPage(runner, env = window) {
   document.body.appendChild(wrap);
 
   // **THE MEMORY VIEW** is a popup over the page, opened by the "memory"
-  // link: the last run's timeline (js_runner.js's `memory`), drawn again at
+  // link: the last run's timeline (ocaml_runner.js's `memory`), drawn again at
   // the end of each call while it is open, and the strategy in a few
   // sentences. Escape, its Close button or a click outside it closes it.
   const memorySaid = element("p", { className: "said" });
@@ -192,7 +200,7 @@ export function buildPage(runner, env = window) {
     element("label", { textContent: "The heap, in cells" }),
     cellsChart,
     element("p", { className: "key" }, [swatch("cells", "cells in use"), swatch("length", "the heap's length"), swatch("live", "live after a collection"), swatch("gc", "a collection")]),
-    element("label", { textContent: "The wasm memory, in bytes" }),
+    element("label", { textContent: "The JS heap, in bytes" }),
     bytesChart,
     element("h2", { textContent: "How the VM keeps its memory" }),
     element("div", { className: "how" }, STRATEGY.map((s) => element("p", { textContent: s }))),
@@ -279,7 +287,8 @@ export function buildPage(runner, env = window) {
   canvas.addEventListener("pointerdown", (e) => {
     if (!current || current.over) return;
     const box = canvas.getBoundingClientRect();
-    runner.click(((e.clientX - box.left) * SIZE) / box.width, ((e.clientY - box.top) * SIZE) / box.height);
+    const crashed = runner.click(((e.clientX - box.left) * SIZE) / box.width, ((e.clientY - box.top) * SIZE) / box.height);
+    if (crashed) settle(current, crashed);
   });
   canvas.addEventListener("keydown", (e) => { keys.add(e.key); if (e.key.startsWith("Arrow") || e.key === " ") e.preventDefault(); });
   canvas.addEventListener("keyup", (e) => keys.delete(e.key));
@@ -398,7 +407,21 @@ export function buildPage(runner, env = window) {
   return { picker, runButton, stopButton, pauseButton, status, editor, canvas, output, waiting, canvasLabel, runNow, memoryLink, veil, closeButton, memorySaid, cellsChart, bytesChart };
 }
 
-if (typeof window !== "undefined" && !window.JS_PAGE_CHECK) {
-  const bytes = await (await fetch("js.wasm")).arrayBuffer();
-  buildPage(await loadRunner(bytes));
+// The VM loaded and the page built, or one paragraph saying why not.
+export async function boot(env = window) {
+  let runner;
+  try {
+    runner = await loadRunner();
+  } catch (e) {
+    const said = element("p", {
+      className: "load-failed",
+      textContent: `This page couldn't start its VM, which is OCaml compiled to WebAssembly with garbage collection: it needs ${BROWSERS_NEEDED}. The error: ${e.message || e}`,
+    });
+    document.head.appendChild(element("style", { textContent: CSS }));
+    document.body.appendChild(element("div", { className: "wrap" }, [element("div", { className: "top" }, [element("h1", { textContent: "JavaScript, in OCaml" }), said])]));
+    return null;
+  }
+  return buildPage(runner, env);
 }
+
+if (typeof window !== "undefined" && !window.JS_PAGE_CHECK) await boot();

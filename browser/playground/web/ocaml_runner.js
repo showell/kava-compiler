@@ -1,9 +1,9 @@
 // ocaml_runner -- the page's door onto the VM compiled from OCaml
-// (browser/playground/playground.ml, by wasm_of_ocaml), with the surface
-// roc-js-interpreter's js/web/js_runner.js gives the page over the Roc wasm:
-// `loadRunner`, and a runner with `input`, `memory`, `start(src, onLine)`,
-// `frame(t, onLine)` and `click(x, y)`; `unescaped` and `transcriptOf` too.
-// js_page.js, js_painter.js and js_memory.js run on it unchanged.
+// (browser/playground/playground.ml, by wasm_of_ocaml): `loadRunner()`
+// loads the wasm and answers a runner with `input`, `memory`,
+// `start(src, onLine)`, `frame(t, onLine)` and `click(x, y)`, the surface
+// roc-js-interpreter's js/web/js_runner.js gives its page over the Roc
+// wasm; `unescaped` and `transcriptOf` too.
 //
 // The OCaml hands each line to the host this connects (`emit`), and asks it
 // for the pointer and the keys (`pointer(axis)`, 0 for x and 1 for y, and
@@ -12,22 +12,33 @@
 // goes to `onLine`; `memory collected ...` and `memory cells ...`, which
 // become points of the memory timeline; and `end <how> [<why>]`, which the
 // call answers as { ending, why }. A call the VM crashed in answers the
-// crash's message, and the runner answers { ending: "crashed" }.
+// crash's message, and the runner answers { ending: "crashed" }; `click`
+// answers that too when the VM crashed in it, and null when it queued the
+// click.
 //
-// **THE OCAML ARRIVES ON ITS OWN.** wasm_of_ocaml's loader is a classic
-// script (index.html's, or check.mjs's require) that instantiates the wasm
-// asynchronously, and the OCaml exports its operations as
-// `globalThis.kavaPlayground` once it has started (Js.export). `loadRunner`
-// waits for that, so it can be called before or after the loader finishes;
-// the bytes js_page.js hands it are not used.
+// **LOADING FAILS LOUD.** wasm_of_ocaml's loader, playground.bc.wasm.js
+// beside this file, is a classic script that instantiates the wasm
+// asynchronously; the OCaml exports its operations as
+// `globalThis.kavaPlayground` once it has started (Js.export).
+// `loadRunner()` adds the loader (a script element in a browser, a require
+// under node) and waits for the export. It rejects when the script can't
+// be fetched, when instantiating the wasm throws (a browser without
+// Wasm-GC, say: BROWSERS_NEEDED), and when LOAD_TIMEOUT_MS pass with no
+// export. A server that sends the wasm without the type application/wasm
+// breaks the browser's instantiateStreaming; while the loader runs, a
+// failed instantiateStreaming is tried again with WebAssembly.instantiate
+// on the bytes.
 //
 // **THE MEMORY TIMELINE'S BYTES ARE THE JS HEAP'S.** wasm_of_ocaml's values
 // live in the engine's garbage-collected heap (Wasm-GC), not in a linear
 // memory, so a point's `bytes` is the JS heap in use where the engine says
-// (`performance.memory` in Chrome, `process.memoryUsage()` under node), or
-// 0 where it doesn't.
+// (`performance.memory` in Chrome, `process.memoryUsage()` under node), and
+// null where it doesn't (Firefox, Safari).
 
 const MOST_POINTS = 1200;
+const LOADER = "playground.bc.wasm.js";
+const LOAD_TIMEOUT_MS = 8000;
+export const BROWSERS_NEEDED = "Chrome 119+, Firefox 120+ or Safari 18.2+";
 
 function merged(a, b) {
   const peaks = [a.peak, b.peak].filter((p) => p !== null);
@@ -44,7 +55,64 @@ function heapBytes() {
   const browser = globalThis.performance?.memory?.usedJSHeapSize;
   if (browser !== undefined) return browser;
   if (globalThis.process?.memoryUsage) return globalThis.process.memoryUsage().heapUsed;
-  return 0;
+  return null;
+}
+
+const isNode = Boolean(globalThis.process?.versions?.node) && !globalThis.document?.createElement;
+
+// WebAssembly.instantiateStreaming, falling back to instantiate on the
+// response's bytes when streaming refuses it (a wrong content type).
+function streamingOrBytes(streaming) {
+  return async (source, imports, options) => {
+    const response = await source;
+    const copy = response.clone();
+    try {
+      return await streaming(response, imports, options);
+    } catch (e) {
+      if (!(e instanceof TypeError)) throw e;
+      return WebAssembly.instantiate(await copy.arrayBuffer(), imports, options);
+    }
+  };
+}
+
+// The loader added and run; settles when the OCaml has exported itself,
+// or with the first error.
+function loaded() {
+  return new Promise((ready, failed) => {
+    const streaming = WebAssembly.instantiateStreaming;
+    const restore = [];
+    const settle = (go, value) => {
+      for (const undo of restore) undo();
+      restore.length = 0;
+      go(value);
+    };
+    const timer = setTimeout(() => settle(failed, new Error(`the VM didn't start within ${LOAD_TIMEOUT_MS / 1000} seconds`)), LOAD_TIMEOUT_MS);
+    restore.push(() => clearTimeout(timer));
+    exported().then((api) => settle(ready, api));
+    const loadFailed = (reason) => settle(failed, reason instanceof Error ? reason : new Error(String(reason)));
+    if (isNode) {
+      const onRejection = (reason) => loadFailed(reason);
+      globalThis.process.on("unhandledRejection", onRejection);
+      restore.push(() => globalThis.process.off("unhandledRejection", onRejection));
+      import("node:module")
+        .then(({ createRequire }) => import("node:url").then(({ fileURLToPath }) => createRequire(import.meta.url)(fileURLToPath(new URL(LOADER, import.meta.url)))))
+        .catch(loadFailed);
+    } else {
+      if (streaming) {
+        WebAssembly.instantiateStreaming = streamingOrBytes(streaming);
+        restore.push(() => { WebAssembly.instantiateStreaming = streaming; });
+      }
+      const onRejection = (event) => loadFailed(event.reason);
+      const onError = (event) => loadFailed(event.error ?? event.message);
+      globalThis.addEventListener("unhandledrejection", onRejection);
+      globalThis.addEventListener("error", onError);
+      restore.push(() => { globalThis.removeEventListener("unhandledrejection", onRejection); globalThis.removeEventListener("error", onError); });
+      const script = document.createElement("script");
+      script.src = new URL(LOADER, import.meta.url).href;
+      script.onerror = () => loadFailed(new Error(`couldn't fetch ${LOADER}`));
+      document.head.appendChild(script);
+    }
+  });
 }
 
 // The OCaml's exports, once its loader has started it.
@@ -63,8 +131,8 @@ function exported() {
   });
 }
 
-export async function loadRunner(_bytes) {
-  const vm = await exported();
+export async function loadRunner() {
+  const vm = await loaded();
   const input = { pointer: () => 200, key: () => false };
   let onLine = () => {};
   let ended = null;
@@ -119,7 +187,8 @@ export async function loadRunner(_bytes) {
       return call(sink, () => vm.frame(t));
     },
     click(px, py) {
-      vm.click(px, py);
+      const crash = vm.click(px, py);
+      return crash === "" ? null : { ending: "crashed", why: `the interpreter crashed: ${crash}` };
     },
   };
 }

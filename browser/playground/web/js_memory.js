@@ -1,6 +1,6 @@
 // js_memory -- the playground's memory view: what the last run's heap held
 // over time, drawn as two small SVG charts, and the memory strategy in a few
-// sentences. The points are js_runner.js's `memory.points`; js_page.js opens
+// sentences. The points are ocaml_runner.js's `memory.points`; js_page.js opens
 // the view in a popup from its "memory" link.
 //
 // The top chart is the heap's cells in use, those not on the free list,
@@ -8,18 +8,19 @@
 // sawtooth, each tooth's top the cells in use just before a collection and
 // its foot, a dot, what the collection found live, under a mark. A fainter
 // line is the heap's length, the VM's list of cells, the freed ones
-// included, which never falls. The bottom chart is the wasm memory's real
-// size, which only grows.
+// included, which never falls. The bottom chart is the JS heap in use, where
+// the browser measures it (ocaml_runner.js), the OCaml's values included;
+// where it doesn't, the view says so in place of the chart.
 
-// The strategy, each sentence true of js/roc/Collector.roc, Heap.roc and
-// Vm.roc, and of js/wasm/platform/host.c.
+// The strategy, each sentence true of vm/collector.ml, vm/heap_store.ml and
+// vm/vm.ml, and of wasm_of_ocaml.
 export const STRATEGY = [
-  "Every value a program shares by reference, an object, an array, a closure, a Map or a Set, a captured variable, lives in one Roc list of cells, the heap, and a JavaScript reference is a cell's index.",
+  "Every value a program shares by reference, an object, an array, a closure, a Map or a Set, a captured variable, lives in one list of cells, the heap, and a JavaScript reference is a cell's index.",
   "A collection is a mark and sweep that moves nothing: it runs between two instructions, where every value the program holds is in the machine, and marks each cell its roots reach (the operand stack, the builtins, a throw in flight and the event queue's callbacks).",
   "The sweep turns each cell left unmarked into a link of a free list, and the next allocations take their cells from that list before the heap grows.",
   "A collection is due once no cell is free and the heap holds twice the cells the last collection kept, and never fewer than 1,024, so a cell costs amortized constant time.",
   "A freed cell keeps its place, so no reference ever moves, and the heap's length, the faint line in the top chart, never falls; the cells in use, the heap less its free list, climb as the program allocates and drop at each collection to the dot, what it found live.",
-  "Roc's own lists and strings come from the wasm host's allocator, which reuses what Roc frees, and the wasm memory under it, the bottom chart, only grows: WebAssembly can't give memory back.",
+  "The VM is OCaml compiled to WebAssembly with garbage collection, so the cells, and the OCaml's own lists and strings, are values in the browser's JS heap, which the browser collects; the bottom chart is that heap in use, where the browser says how big it is.",
   "The page takes a point at each collection, the cells in use just before it and just after, and at the end of each call into the program: its run, then each frame.",
 ];
 
@@ -109,6 +110,11 @@ export function memoryView(points) {
     ...dots,
   ]);
 
+  const measured = points.every((p) => p.bytes !== null);
+  if (!measured) {
+    const bytes = `<p class="unmeasured">This browser doesn't say how big its JS heap is, so there is no chart of it.</p>`;
+    return { summary: summaryOf(points, sampled, peak, collections, lastLive, "JS heap not measured by this browser"), cells, bytes, collections, drops };
+  }
   const mostBytes = Math.max(...points.map((p) => p.bytes));
   const low = frameOf({ height: 150, xMax, yMax: niceAbove(mostBytes / (1024 * 1024)) * 1024 * 1024, yLabel: bytesText });
   const steps = [];
@@ -116,8 +122,13 @@ export function memoryView(points) {
     if (i > 0) steps.push(`${low.x(p.ms).toFixed(1)},${low.y(points[i - 1].bytes).toFixed(1)}`);
     steps.push(`${low.x(p.ms).toFixed(1)},${low.y(p.bytes).toFixed(1)}`);
   });
-  const bytes = svg(150, "the wasm memory's size over the run", [...low.parts, `<polyline class="bytes" points="${steps.join(" ")}"/>`]);
+  const bytes = svg(150, "the JS heap in use over the run", [...low.parts, `<polyline class="bytes" points="${steps.join(" ")}"/>`]);
+  return { summary: summaryOf(points, sampled, peak, collections, lastLive, `JS heap ${bytesText(points[points.length - 1].bytes)}`), cells, bytes, collections, drops };
+}
 
+// The view's summary line, the JS heap's words last.
+function summaryOf(points, sampled, peak, collections, lastLive, heapWords) {
+  const xMax = Math.max(1, ...points.map((p) => p.ms));
   const mostInUse = Math.max(...sampled.map((p) => p.peak ?? p.inUse));
   const said = [
     `${timeText(xMax)}, ${number(points.length)} points`,
@@ -125,8 +136,8 @@ export function memoryView(points) {
     `at most ${number(mostInUse)} cells in use, in a heap of ${number(peak)}`,
   ];
   if (lastLive) said.push(`${number(lastLive.live)} live after the last collection`);
-  said.push(`wasm memory ${bytesText(points[points.length - 1].bytes)}`);
-  return { summary: said.join("; ") + ".", cells, bytes, collections, drops };
+  said.push(heapWords);
+  return said.join("; ") + ".";
 }
 
 export const MEMORY_CSS = `
@@ -143,6 +154,7 @@ export const MEMORY_CSS = `
   .memory .close { position: absolute; top: 20px; right: 24px; }
   .memory .said { color: var(--dim); font-size: 14px; margin: 0 0 22px; max-width: 46em; }
   .memory .chart { margin: 0 0 8px; }
+  .memory .unmeasured { color: var(--dim); font-size: 13px; margin: 0; }
   .memory .chart svg { display: block; width: 100%; height: auto; overflow: visible; }
   .memory .key { color: var(--dim); font-size: 13px; margin: 0 0 26px; }
   .memory .key > span { margin-right: 18px; white-space: nowrap; }

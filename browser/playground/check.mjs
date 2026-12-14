@@ -12,10 +12,11 @@
 // playground_canvas_goldens/<name>.log, which its page check holds the Roc
 // page to.
 //
-// <site-dir> is the page scripts/build_playground.shale assembled: its
-// wasm_of_ocaml loader, playground.bc.wasm.js, is required as a browser
-// runs it from index.html, and every sample runs through the page's own
-// ocaml_runner.js, so the check drives the very code the page runs. It
+// <site-dir> is the page scripts/build_playground.shale assembled: the
+// page's own ocaml_runner.js loads the VM (its loadRunner(), which
+// requires wasm_of_ocaml's loader under node) and every sample runs through
+// it, so the check drives the very code the page runs. check_boot.mjs
+// checks the page's boot itself. It
 //
 // - runs each console sample (js_samples.js, `console: true`) as the page
 //   does, a frame at a time until it ends or MOST_TICKS have run, and holds
@@ -31,7 +32,6 @@
 // - times the heaviest canvas sample, starfield: TIMED_FRAMES frames after
 //   its start, the mean per frame.
 import { readFileSync, readdirSync } from "node:fs";
-import { createRequire } from "node:module";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -52,12 +52,8 @@ for (const f of ["index.html", "playground.bc.wasm.js", "ocaml_runner.js", "js_p
 }
 if (failures > 0) process.exit(1);
 
-// The runner first, so it waits for the OCaml; then the loader, which
-// starts it.
 const { loadRunner, transcriptOf } = await import(pathToFileURL(join(site, "ocaml_runner.js")).href);
-const loading = loadRunner();
-createRequire(import.meta.url)(join(site, "playground.bc.wasm.js"));
-const runner = await loading;
+const runner = await loadRunner();
 const { SAMPLES } = await import(pathToFileURL(join(site, "js_samples.js")).href);
 
 // ── the console samples, held to js-vm's output ─────────────────────────
@@ -108,7 +104,8 @@ function recorded(src, frames, keyFrames, clicks) {
     for (const [at, x, y] of clicks) {
       if (at !== n) continue;
       log.push(`click ${x} ${y}`);
-      runner.click(x, y);
+      const crashed = runner.click(x, y);
+      if (crashed) log.push(`crashed: ${crashed.why}`);
     }
     const t = n / 30;
     log.push(`frame ${n} ${String(t)}`);
