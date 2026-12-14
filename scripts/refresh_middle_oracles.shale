@@ -73,7 +73,7 @@ const WHO = "scripts/refresh_middle_oracles.shale"
 const SOURCE = "repos:roc-js-interpreter"
 const PROGRAMS = "oracles/middle/programs"
 const MANIFEST = "oracles/middle/MANIFEST"
-const WANT = "kava: roc-js-interpreter's KavaScript front end, built by its own script"
+const WANT = "kava: roc-js-interpreter's Kava front end, built by its own script"
 const WANT_FOUND = "found-lines: the kava-found 1 printer, built by roc-js-interpreter's script"
 -- The files the oracles are written by: all of kava's Roc, the front end
 -- it reads through, the platform kava and the printer run on, and the

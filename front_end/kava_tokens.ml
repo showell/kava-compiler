@@ -3,7 +3,7 @@
    lexer): never transpiled, and context to every run as a cut-over module
    is (scripts/transpile.shale). *)
 
-(* A KavaScript program's tokens: the subset's own lexer's
+(* A Kava program's tokens: the subset's own lexer's
    (front_end/lexer.ml), each with the byte where it starts and the byte
    after it ends, so the program's text can be cut and patched at its
    tokens, every other byte left as it was written. Its fields are the

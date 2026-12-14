@@ -31,7 +31,7 @@ Two more modules print what the oracles hold, and are ported with the rest:
 the tree). The printer is written once, in Roc, and translated: writing it
 twice by hand would let a field both versions forget pass unseen.
 
-**What it covers for KavaScript:** a `.kava` program's main parse. The
+**What it covers for Kava:** a `.kava` program's main parse. The
 reader (KavaReader) reads the additions first (types, contracts, claims,
 holds); then `KavaOwnership.tree_of` blanks them out of the text in place,
 so positions don't move, and hands the rest to `Parser.program_of`. It does

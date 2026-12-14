@@ -52,7 +52,7 @@ Written by `scripts/refresh_oracles.shale`; never edited by hand.
 ## The middle layers' oracles (`middle/`)
 
 The end-to-end proof for the port of kava's middle layers (docs/MIDDLE.md,
-section 3): what kava writes for each KavaScript program. Written by
+section 3): what kava writes for each Kava program. Written by
 `scripts/refresh_middle_oracles.shale`; never edited by hand; checked by
 `scripts/middle_oracles_gate.shale` (gate 3).
 

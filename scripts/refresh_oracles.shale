@@ -41,7 +41,7 @@ const SOURCE = "repos:roc-js-interpreter"
 const OUT = "oracles/front_end/inputs"
 const MANIFEST = "oracles/front_end/MANIFEST"
 const DECLARED = "oracles/front_end/DECLARED"
-const WANT = "kava: roc-js-interpreter's KavaScript front end, built by its own script"
+const WANT = "kava: roc-js-interpreter's Kava front end, built by its own script"
 -- The files the oracles are written by: the parser's eight, the two
 -- printers, the oracle modes, the blanking, kava's own app (its modes'
 -- dispatch) and the pinned Roc. gates.shale reads this list back from the

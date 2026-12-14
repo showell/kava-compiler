@@ -1,7 +1,7 @@
 # kava-compiler
 
 The kava compiler, being ported from Roc to OCaml. The Roc original is a
-compiler for KavaScript, a typed sibling of a JavaScript subset. The port
+compiler for Kava, a typed sibling of a JavaScript subset. The port
 starts with the parser (its lexer, parser, class desugaring, scope layout and
 name resolution). Each layer was first translated to OCaml mechanically, by a
 transpiler (`transpiler/`), held to the Roc's oracles, then cut over to
