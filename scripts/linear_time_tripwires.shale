@@ -63,6 +63,7 @@ const PROBES = {
 -- Each known cliff: its file under PROBES_DIR, its N, and why it stays.
 const KNOWN_CLIFFS = {
   {file = "append_with_temporary.js", n = 2000, why = "a temporary off the accumulator takes its bytes: decided, ropes are the later option"},
+  {file = "object_dictionary.js", n = 2000, why = "every property read and write scans the object's keys: decided, the key index waits for the speed work"},
 }
 
 function median(values)

@@ -72,10 +72,9 @@ let conversion_kind (cells : Heap.cell Rlist.t) ~subject:(subject) ~key:(key) : 
 begin
 let held = (match subject with
 | Heap.Reference (id) -> ((match (Heap.cell_at (cells) (id)) with
-| Heap.Object (properties) -> ((match (Rlist.find_first (properties) ((fun found ->
-(Rstr.is_eq ((found : Heap.property).key) (key))))) with
-| Ok (found) -> (Ok ((found : Heap.property).value))
-| Error (No_match) -> (Error (Heap.Missing))))
+| Heap.Object (properties) -> ((match (Heap.found_property (properties) (key)) with
+| Some (found) -> (Ok (found))
+| None -> (Error (Heap.Missing))))
 | Heap.Instance (
 (* port-suspect 1 keyword-rename: class is an OCaml keyword (Roc line 328) *)
 class_, properties) -> (begin
@@ -752,12 +751,9 @@ let property (machine : machine) (
 object_ : Heap.value) (key : Rstr.t) (site : Lexer.source_position) : got =
 (match object_ with
 | Heap.Reference (id) -> ((match (Heap.cell_at ((machine).cells) (id)) with
-| Heap.Object (properties) -> ((if (Heap.has_property (properties) (key)) then (begin
-({ machine = machine; value = (Heap.property_value (properties) (key)) } : got)
-end)
-else (begin
-(missing_property (machine) ~key:(key) ~site:(site))
-end)))
+| Heap.Object (properties) -> ((match (Heap.found_property (properties) (key)) with
+| Some (found) -> ({ machine = machine; value = found } : got)
+| None -> (missing_property (machine) ~key:(key) ~site:(site))))
 | Heap.Instance (
 (* port-suspect 1 keyword-rename: class is an OCaml keyword (Roc line 916) *)
 class_, properties) -> ((match (Heap.instance_property ((machine).cells) (({ class_ = class_; properties = properties; key = key } : Heap.instance_read))) with
@@ -776,20 +772,14 @@ else (begin
 end))
 end)
 | Heap.Namespace (name, properties) -> (begin
-(if (Heap.has_property (properties) (key)) then (begin
-({ machine = machine; value = (Heap.property_value (properties) (key)) } : got)
-end)
-else (begin
-(fault_got (machine) (("unsupported: `" ^ (name) ^ "." ^ (key) ^ "`" ^ ((line_note (site))))))
-end))
+(match (Heap.found_property (properties) (key)) with
+| Some (found) -> ({ machine = machine; value = found } : got)
+| None -> (fault_got (machine) (("unsupported: `" ^ (name) ^ "." ^ (key) ^ "`" ^ ((line_note (site)))))))
 end)
 | Heap.Builtin (number, properties) -> (begin
-(if (Heap.has_property (properties) (key)) then (begin
-({ machine = machine; value = (Heap.property_value (properties) (key)) } : got)
-end)
-else (begin
-(fault_got (machine) (("unsupported: `" ^ ((Heap.native_name (number))) ^ "." ^ (key) ^ "`" ^ ((line_note (site))))))
-end))
+(match (Heap.found_property (properties) (key)) with
+| Some (found) -> ({ machine = machine; value = found } : got)
+| None -> (fault_got (machine) (("unsupported: `" ^ ((Heap.native_name (number))) ^ "." ^ (key) ^ "`" ^ ((line_note (site)))))))
 end)
 | Heap.Fun (_) -> ((fault_got (machine) (("unsupported: a function's properties (`" ^ (key) ^ "`)" ^ ((line_note (site)))))))
 | Heap.Timer_handle (_) -> ((fault_got (machine) (("unsupported: a timer's properties (`" ^ (key) ^ "`)" ^ ((line_note (site)))))))

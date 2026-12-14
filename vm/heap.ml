@@ -359,28 +359,28 @@ let native_name (native : native) : Rstr.t =
 | Make_map -> ("Map")
 | Make_set -> ("Set"))
 
-let property_value (properties : property Rlist.t) (key : Rstr.t) : value =
+(* The value under [key], or None when no property has it: the one scan
+   every property read makes, so a read scans the properties once, whether
+   it finds the key or not. *)
+let found_property (properties : property Rlist.t) (key : Rstr.t) : value option =
 (match (Rlist.find_first (properties) ((fun found ->
 (Rstr.is_eq ((found : property).key) (key))))) with
-| Ok (found) -> ((found : property).value)
-| Error (No_match) -> (Undefined))
+| Ok (found) -> (Some ((found : property).value))
+| Error (No_match) -> None)
 
-let has_property (properties : property Rlist.t) (key : Rstr.t) : bool =
-(Rlist.any (properties) ((fun found ->
-(Rstr.is_eq ((found : property).key) (key)))))
+let property_value (properties : property Rlist.t) (key : Rstr.t) : value =
+(match (found_property (properties) (key)) with Some value -> value | None -> Undefined)
 
 (* port-suspect 2 record-as-named-arguments: 3 callers, not all literals; reads every field; suggested: instance_property cells ~class ~properties ~key (Roc line 543) *)
 let instance_property (cells : cell Rlist.t) (({ class_ = 
 (* port-suspect 1 keyword-rename: class is an OCaml keyword (Roc line 543) *)
 class_; properties = properties; key = key; _ } : instance_read) : instance_read) : (value, entry_value_error) result =
-(match (Rlist.find_first (properties) ((fun found ->
-(Rstr.is_eq ((found : property).key) (key))))) with
-| Ok (found) -> (Ok ((found : property).value))
-| Error (No_match) -> ((match (cell_at (cells) ((class_).methods)) with
-| Object (methods) -> ((match (Rlist.find_first (methods) ((fun found ->
-(Rstr.is_eq ((found : property).key) (key))))) with
-| Ok (found) -> (Ok ((found : property).value))
-| Error (No_match) -> (Error (Missing))))
+(match (found_property (properties) (key)) with
+| Some (found) -> (Ok (found))
+| None -> ((match (cell_at (cells) ((class_).methods)) with
+| Object (methods) -> ((match (found_property (methods) (key)) with
+| Some (found) -> (Ok (found))
+| None -> (Error (Missing))))
 | _ -> ((Crash.crash "Heap.instance_property: a class's table is an object")))))
 
 let properties_with (properties : property Rlist.t) (key : Rstr.t) (value : value) : property Rlist.t =

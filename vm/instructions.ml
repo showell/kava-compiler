@@ -443,11 +443,11 @@ at : Lexer.source_position) : Machine.machine =
 | Heap.Number (_) -> ((Machine.with_error (machine) (Heap.Type_error) ("Assignment to constant variable.") (at)))
 | current -> ((not_a_number_update (machine) (current) (at))))
 
-let own_property (properties : Heap.property Rlist.t) (key : Rstr.t) : own_property_result =
-(match (Rlist.find_first (properties) ((fun property ->
-(Rstr.is_eq ((property : Heap.property).key) (key))))) with
-| Ok (property) -> (Some ((property : Heap.property).value))
-| Error (No_match) -> ((None : own_property_result)))
+(* What a dot read finds in its holder's own cell, scanned once: the value,
+   a miss on an object or an instance (whose answer is
+   Value_rules.missing_property's, with no second scan), or a holder the
+   general read must answer. *)
+type own_read = Found_own of Heap.value | Missing_own | Other_holder
 
 let property_read (machine : Machine.machine) (key : Rstr.t) (
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 562) *)
@@ -456,21 +456,28 @@ begin
 let holder = (Machine.value_at (machine) (1)) in
 let found = (match holder with
 | Heap.Reference (id) -> ((match (Heap.cell_at ((machine : Machine.machine).cells) (id)) with
-| (Heap.Object (properties) | Heap.Namespace (_, properties)) -> ((own_property (properties) (key)))
+| Heap.Object (properties) -> ((match (Heap.found_property (properties) (key)) with Some (value) -> Found_own (value) | None -> Missing_own))
+| Heap.Namespace (_, properties) -> ((match (Heap.found_property (properties) (key)) with Some (value) -> Found_own (value) | None -> Other_holder))
 | Heap.Instance (
 (* port-suspect 1 keyword-rename: class is an OCaml keyword (Roc line 570) *)
 class_, properties) -> (begin
 let read = ({ class_ = class_; properties = properties; key = key } : Heap.instance_read) in
 (match (Heap.instance_property ((machine : Machine.machine).cells) (read)) with
-| Ok (value) -> (Some (value))
-| Error (Heap.Missing) -> ((None : own_property_result)))
+| Ok (value) -> (Found_own (value))
+| Error (Heap.Missing) -> (Missing_own))
 end)
-| Heap.Array (items) when (Rstr.is_eq (key) ("length")) -> (Some (Heap.Number ((U64.to_f64 ((Rlist.len (items)))))))
-| _ -> ((None : own_property_result))))
-| _ -> ((None : own_property_result))) in
+| Heap.Array (items) when (Rstr.is_eq (key) ("length")) -> (Found_own (Heap.Number ((U64.to_f64 ((Rlist.len (items)))))))
+| _ -> (Other_holder)))
+| _ -> (Other_holder)) in
 (match found with
-| Some (value) -> ((Machine.replaced (machine) (1) (value)))
-| None -> (begin
+| Found_own (value) -> ((Machine.replaced (machine) (1) (value)))
+| Missing_own -> (begin
+let ({ cells = cells; machine = rest; _ } : Machine.lent) = (Machine.lent (machine)) in
+(let evaluated_2 = (Value_rules.missing_property ((Machine.shell (cells) (rest))) ~key:(key) ~site:(at)) in
+let evaluated_3 = (U64.minus ((rest : Machine.machine).top) (1)) in
+(Machine.with_got (rest) (evaluated_2) (evaluated_3)))
+end)
+| Other_holder -> (begin
 let ({ cells = cells; machine = rest; _ } : Machine.lent) = (Machine.lent (machine)) in
 (let evaluated_2 = (Value_rules.property ((Machine.shell (cells) (rest))) (holder) (key) (at)) in
 let evaluated_3 = 
