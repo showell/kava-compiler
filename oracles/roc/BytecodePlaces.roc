@@ -1,5 +1,4 @@
-# The places the compiler's bytecode carries, which the `.dump` format leaves
-# out (BytecodeLines.roc prints no `at`): each code's form, its
+# The places the compiler's bytecode carries: each code's form, its
 # declarations' places, and the place of every instruction that carries one,
 # then the program's frame. The backends join their facts to the bytecode by
 # these places, so the VM's cutover holds them (docs/VM.md):
@@ -14,7 +13,7 @@
 # an instruction's payload are NOT printed: Construct's callee, IterStart's
 # and AppendSpread's source, the `Written(expression)` origins
 # (DestructureItems, CheckDestructurable) and CheckDestructurable's property
-# patterns; those trees' places are unheld here. Run by BytecodeDump.roc's `places` mode; the port's own
+# patterns; those trees' places are unheld here. Run by PlacesDump.roc; the port's own
 # printer (checks/bytecode_places.ml) is written by hand, and
 # checks/compare_places.ml holds it to the `.places` and `.canvas-places`
 # oracles this writes (scripts/refresh_vm_oracles.shale).
@@ -25,7 +24,7 @@ import js.Parser
 
 BytecodePlaces :: [].{
 	## The program's places, or, as `Err`, the line `js: <why>` that the
-	## parser's or the compiler's refusal prints, as BytecodeLines.dump_of.
+	## parser's or the compiler's refusal prints, as js-vm prints it.
 	places_of : Str, Ast.Library -> Try(Str, Str)
 	places_of = |src, library|
 		match Parser.program_of(src, library) {

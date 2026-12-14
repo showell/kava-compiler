@@ -12,8 +12,8 @@
      <pc>  <Tag> <line>:<column>
      frame Slot <n> | frame Boxed <n> | frame none
 
-   The `.dump` format prints no place, so this is what holds them through the
-   VM's cutover (docs/VM.md). *)
+   This is what holds the bytecode's places (docs/VM.md), the bytecode
+   oracle (`.dump`) having retired at the cutover's S8. *)
 
 open Roc
 
@@ -91,8 +91,8 @@ let program_text (program : Bytecode.program) : string =
    | None -> Buffer.add_string out "frame none\n");
   Buffer.contents out
 
-(* The program's places, or, as Error, the refusal's line, as
-   Bytecode_lines.dump_of words it. *)
+(* The program's places, or, as Error, the refusal's line, as js-vm
+   prints it. *)
 let program_places (text : string) (library : Ast.library) : (string, string) result =
   match Front_end.resolved_program text library with
   | Error (fault : Lexer.fault) ->

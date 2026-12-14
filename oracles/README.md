@@ -83,8 +83,10 @@ section 3): what kava writes for each Kava program. Written by
 ## The VM's oracles (`vm/`)
 
 The proof for the port of the bytecode compiler and VM (docs/VM.md,
-section 3): what roc-js-interpreter's js-vm, js-canvas and js-dump print.
-Written by `scripts/refresh_vm_oracles.shale`; never edited by hand;
+section 3): what roc-js-interpreter's js-vm and js-canvas print, and the
+bytecode's places. Written by `scripts/refresh_vm_oracles.shale`; never
+edited by hand (but once: the VM cutover's S8 took the `.dump` and
+`.canvas-dump` files and their MANIFEST lines away, docs/GATES.md);
 checked by `scripts/vm_oracles_gate.shale` (gate 3). Each output is what
 the command printed, then a line `[exit <code>]`.
 
@@ -94,32 +96,29 @@ the command printed, then a line `[exit <code>]`.
   (`<name>.kava.strip.js`, from `middle/`); beside each, `.out` (js-vm),
   `.counts` and `.every.counts` (js-vm's `--counts` line, on the doubling
   schedule and collecting at every allocation; `none` for a program that
-  never runs), `.dump` (js-dump's bytecode, or the refusal) and, for a
-  program that compiles, `.places` (the bytecode's places, which `.dump`
-  leaves out: `roc/BytecodePlaces.roc`, run by the bytecode printer's
-  `places` mode; docs/GATES.md, "The places oracle and its compare").
+  never runs) and, for a program that compiles, `.places` (the bytecode's
+  places: `roc/BytecodePlaces.roc`, run by the places printer,
+  `roc/PlacesDump.roc`; docs/GATES.md, "The places oracle and its
+  compare").
 - The canvas inputs are the playground's canvas programs, each with
-  `.canvas-dump` (its bytecode on the canvas library, or the refusal, from
-  this repository's bytecode printer, `roc/BytecodeDump.roc`, since
-  js-dump reads the core library only), `.canvas-places` (its places on
-  the canvas library, when it compiles) and `.log`, js-canvas's log at `vm/goldens.txt`'s frames, keys and clicks
+  `.canvas-places` (its places on the canvas library, when it compiles)
+  and `.log`, js-canvas's log at `vm/goldens.txt`'s frames, keys and clicks
   (equal to roc-js-interpreter's golden, which the refresh checks), and
   js/tests/canvas_rails, each with its `.log` at 3 frames (and its
-  `.canvas-dump` and `.canvas-places` likewise).
+  `.canvas-places` likewise).
 - `vm/programs/vm-extra/` holds copies of `vm-extra/*.js`, this
   repository's own console inputs for limits the corpus never reaches
-  (docs/VM.md, section 3), with the four console outputs each.
+  (docs/VM.md, section 3), with the console outputs each.
 - `vm/MANIFEST` names the commit, the three builds, the counts, the digest
   of `vm/programs/`, the playground list it read (`playground <kind>
   <file>` and the counts by kind), the middle's commit and digest the
   strips were copied at, the strips' writer (`strips-watched`), the
   watched files and the sources.
 
-- The bytecode printer: `roc/BytecodeLines.roc`, js-dump's printing as a
-  module, which the transpiler writes the port's printer from, and
-  `roc/BytecodeDump.roc`, the app that runs it; the refresh builds it and
-  stops unless it prints every console input's `.dump`, and the MANIFEST's
-  `bytecode-printer` lines name the files by their git hashes.
+- The places printer: `roc/BytecodePlaces.roc`, the module, and
+  `roc/PlacesDump.roc`, the app that runs it; the refresh builds it, and
+  the MANIFEST's `places-printer` lines name the files by their git
+  hashes.
   `roc/PortTypes.roc` is no oracle: the app roc-types reads for a transpile
   of generated/ (scripts/transpile.shale).
 

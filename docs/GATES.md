@@ -29,7 +29,7 @@ name its risk doesn't run.
 |---|---|---|---|
 | 1. Build | type errors, and warnings left in (warnings are errors, but for the ones the dune flags turn off, which the gate's line lists) | seconds | always |
 | 2. Tests | a builtin drifting from Roc's meaning; a compiler rule no oracle holds; a transpiler rule | under a second | always |
-| 3. Oracle compare | the port disagreeing with Roc on any corpus input; a hand-edited oracle; a token that disagrees with its source; an exception on a cut text; a fault text no oracle holds; the transpiled reader's strip text or refusal disagreeing with kava's; the transpiled ownership rules' Found or refusal disagreeing with `kava-found 1`; the transpiled bytecode compiler's output disagreeing with js-dump's; the transpiled VM's output, counts or canvas log disagreeing with js-vm's or js-canvas's | about 25 s | always, from the lexer lane on |
+| 3. Oracle compare | the port disagreeing with Roc on any corpus input; a hand-edited oracle; a token that disagrees with its source; an exception on a cut text; a fault text no oracle holds; the transpiled reader's strip text or refusal disagreeing with kava's; the transpiled ownership rules' Found or refusal disagreeing with `kava-found 1`; the bytecode's places disagreeing with BytecodePlaces.roc's; the transpiled VM's output, counts or canvas log disagreeing with js-vm's or js-canvas's | about 25 s | always, from the lexer lane on |
 | 4. Generated code is fresh | a hand edit to generated OCaml, or OCaml left stale after a transpiler change | about 25 s | while a module is generated: kava's middle, U1 to U3, and the VM's V1 to V5, now |
 
 **1. Build.** `dune build`, with warnings as errors in the dune flags. The
@@ -274,31 +274,34 @@ the MANIFEST's commit and roc-js-interpreter's local master. Its read
 budget (50,000) holds about 2,500 programs; past that it needs raising.
 
 Then **the VM's oracles** (`scripts/vm_oracles_gate.shale`, about 1 s)
-(docs/VM.md, section 3): js-vm's output, its `--counts` line on both
-collection schedules and js-dump's bytecode for each console input (the
-corpus, the refused programs, the playground's console programs and its
-two kava programs as kava strips them), and js-canvas's log for each
-canvas sample and rails program, and for this repository's own inputs
-(`oracles/vm-extra/`, limits the corpus never reaches), written by `scripts/refresh_vm_oracles.shale`
-into `oracles/vm/` (oracles/README.md). Four checks read them: checks/compare_bytecode.ml,
-checks/compare_places.ml, checks/compare_numbers.ml and checks/compare_vm.ml (below). The
-refresh takes about a minute (203 inputs, 767 runs of the dev builds),
-and itself checks that each run collecting at every allocation prints what
-the doubling run prints, that each sample's log is its golden, that no
-output holds Roc's crash banner, that each line of the playground list is
-`<kind> <file>`, and that oracles/middle's programs are its MANIFEST's
-digest before it copies two strips from them; two refreshes gave the same
-bytes. Six checks, each planted by hand when written:
+(docs/VM.md, section 3): js-vm's output and its `--counts` line on both
+collection schedules for each console input (the corpus, the refused
+programs, the playground's console programs and its two kava programs as
+kava strips them), and js-canvas's log for each canvas sample and rails
+program, and for this repository's own inputs (`oracles/vm-extra/`,
+limits the corpus never reaches), with the bytecode's places for each
+input that compiles, written by `scripts/refresh_vm_oracles.shale`
+into `oracles/vm/` (oracles/README.md). Three checks read them:
+checks/compare_places.ml, checks/compare_numbers.ml and
+checks/compare_vm.ml (below). The refresh itself checks that each run
+collecting at every allocation prints what the doubling run prints, that
+each sample's log is its golden, that the places printer refuses exactly
+the inputs js-vm refuses (no counts line), that no output holds Roc's
+crash banner, that each line of the playground list is `<kind> <file>`,
+and that oracles/middle's programs are its MANIFEST's digest before it
+copies two strips from them. Six checks, each planted by hand when
+written:
 - *The digest*: as the middle's, over `oracles/vm/programs` (planted: a
   line appended to one `.out`; failed, naming the refresh).
-- *The counts*: every console input has its `.out`, `.counts`,
-  `.every.counts` and `.dump`, every canvas input its `.log` and
-  `.canvas-dump`, and every input that compiles its `.places` or
-  `.canvas-places` (a refused one has none; see the places compare below),
-  nothing else is there, each output ends `[exit 0]` or `[exit 1]`, a counts file is a
-  counts line or `none` on both schedules alike, and the counts are the
-  MANIFEST's (planted: `logs` misstated in the MANIFEST; failed, naming
-  both counts).
+- *The counts*: every console input has its `.out`, `.counts` and
+  `.every.counts`, every canvas input its `.log`, every console input that
+  compiles (its counts line is not `none`) its `.places` and a refused one
+  none, and a canvas input's `.canvas-places`, where there, ends
+  `[exit 0]` (a canvas log's `js: ` line is a refusal or a rails stop
+  alike, so the count holds the canvas places); nothing else is there,
+  each output ends `[exit 0]` or `[exit 1]`, a counts file is a counts line
+  or `none` on both schedules alike, and the counts are the MANIFEST's
+  (planted: `logs` misstated in the MANIFEST; failed, naming both counts).
 - *The stated refusals and stops*: each js/tests/refused program's `.out`
   ends `js: ` and what its first line states, exit 1, and each
   canvas_rails program's `.log` ends `js: ` and its `// stops:` text, exit 1
@@ -321,41 +324,48 @@ Its freshness lines warn, never fail, when js/roc, roc-version or a source
 differs between the MANIFEST's commit and roc-js-interpreter's local
 master, and when kava/roc (`strips-watched`, the strips' writer) does.
 
-Its seventh check, **the bytecode printer**: oracles/roc/BytecodeDump.roc,
-BytecodeLines.roc (the Roc the port's printer was transpiled from) and
-BytecodePlaces.roc (the places oracle's printer, run by the same app's
-`places` mode) are the files the MANIFEST's three
-`bytecode-printer <file> <git hash>` lines name.
-The refresh writes those lines only after the built bytecode-dump printed
-every console input's js-dump output byte for byte, and refuses
-uncommitted printer files, so the printer the port's is transpiled from
-agrees with js-dump on the whole corpus (docs/VM.md, section 3, "Its own
-agreement check"). Planted when written: none beyond its first run, which
-had no line to find and failed until the refresh wrote them.
+Its seventh check, **the places printer**: oracles/roc/PlacesDump.roc
+(the app) and BytecodePlaces.roc (the module) are the files the
+MANIFEST's two `places-printer <file> <git hash>` lines name; the refresh
+refuses uncommitted printer files.
 
-Then **the bytecode compare** (`checks/compare_bytecode.exe`, about 0.2 s),
-the VM's V2 (docs/VM.md, lane 2): every console input under
-`oracles/vm/programs` (each file with a `.dump` beside it) compiled by the
-VM's Compile (vm/, cut over from the transpiler's output) over the
-Roc-shaped tree, printed by vm/bytecode_lines.ml on the core library, `[exit <code>]` added as the refresh
-adds it, against its `.dump` byte for byte; a run that raises differs.
-Each canvas input's `.canvas-dump` is compared the same way, compiled on
-the canvas library: the Roc printer app wrote it at the refresh, js-dump
-reading the core library only. With a roc-js-interpreter checkout beside
-this one, js/dump/loop.js's bytecode is held to js/dump/loop.txt too
-(js/dump.shale's own golden). Every input must match, and they must be
-as many as the VM MANIFEST's `dump-exit-0`, `dump-exit-1`,
-`canvas-dump-exit-0` and `canvas-dump-exit-1` (plus the golden). A byte compare naming the first
-differing line needs no plant (above).
+**The bytecode oracle retired at the VM cutover's S8.** Until then every
+console input had a `.dump`, js-dump's bytecode (and every canvas input a
+`.canvas-dump`, this repository's Roc printer's), and gate 3 held the
+port's Compile, printed by vm/bytecode_lines.ml, to it byte for byte, with
+js/dump/loop.txt too. It was the cutover's guard: S2 to S7 reshaped
+Compile's input and the bytecode's types, exactly what a byte-level
+instruction compare protects. Once the VM read the hand Ast alone (S7),
+the owner retired it, and bytecode_lines.ml, BytecodeDump.roc and
+BytecodeLines.roc went with it. What only `.dump` held, and nothing holds
+now:
+- a choice among the instructions that carry no place (pushes, local
+  loads and stores, boxes, jumps) that changes no output, no step count
+  and no cell count on either collection schedule: two equivalent
+  instructions, another slot or box layout, a jump to an equivalent
+  target, a capture list in another order (the places' `<pc>`s still pin
+  where each placed instruction stands, so a reordering that moves one
+  fails the places compare);
+- a dead instruction on a path no corpus program takes (`.counts`' steps
+  catch an instruction added or missing on any path a program takes);
+- the callee text a call carries (`Call(1, "a.b")`), which only the
+  `is not a function` message prints, and only on that error's path;
+- a canvas program's bytecode beyond what its log shows at the recorded
+  frames, keys and clicks.
+What holds the compiler now: the end-to-end compare (each console
+input's output and its steps and cells on both schedules, each canvas
+log), the places compare (every place an instruction or declaration
+carries), and the refusals' stated texts. The bytecode's form is free to
+change (the speed work's P5 owns it) as long as those hold.
 
 **The places oracle and its compare** (`checks/compare_places.exe`, about
-0.2 s; gate 3's `vm places N of N` line). The `.dump` format prints no
-place, yet the bytecode carries source places the backends join their
-facts by (a declaration's `at`, MakeArray's, GetIndex's), and the VM's
-cutover reshapes Compile; so the refresh also writes, for every console
-input whose dump compiles, `<input>.places`, and for every canvas input
-that compiles, `<input>.canvas-places`: oracles/roc/BytecodePlaces.roc's
-text, run by the printer app's `places` mode. Its format, per code:
+0.2 s; gate 3's `vm places N of N` line). The bytecode carries source
+places the backends join their facts by (a declaration's `at`,
+MakeArray's, GetIndex's), which no output prints; so the refresh writes,
+for every console input that compiles, `<input>.places`, and for every
+canvas input that compiles, `<input>.canvas-places`:
+oracles/roc/BytecodePlaces.roc's text, run by the places printer app,
+oracles/roc/PlacesDump.roc. Its format, per code:
 `code <n>[ (main)]: form <Form>`, then `declaration <slot> <line>:<column>`
 for each declaration, then `<pc>  <Tag> <line>:<column>` for every
 instruction that carries a place (MakeClosure's is its function's), and
@@ -364,13 +374,13 @@ The trees some instructions carry (Construct's callee, IterStart's and
 AppendSpread's source, a destructure's origin) are not printed. The port's
 places are printed by a hand printer, `checks/bytecode_places.ml`, and
 held byte for byte; their count must be the VM MANIFEST's `places` plus
-`canvas-places`. The VM gate checks that every compiled input has its
-places oracle and a refused one none, each ending `[exit 0]`, and that
-BytecodePlaces.roc is the file the MANIFEST's third `bytecode-printer`
-line names. Planted when written: a column + 1 in one `.places` file
-failed the compare, naming the file and line. This oracle outlives the
-bytecode compare: it retires only when the backends' own oracles hold
-their joins.
+`canvas-places`. The VM gate checks that every compiled console input has
+its places oracle and a refused one none, each ending `[exit 0]`, and that
+the printer is the one the MANIFEST's `places-printer` lines name.
+Planted when written: a column + 1 in one `.places` file failed the
+compare, naming the file and line. This oracle outlived the bytecode
+compare (S8): it retires only when the backends' own oracles hold their
+joins.
 
 The VM gate's last two checks, **the numbers oracle** and **its copies**:
 oracles/vm/numbers/ (`vm-numbers 1`, scripts/refresh_vm_numbers.shale's)
@@ -516,7 +526,7 @@ oracles/roc/PortTypes.roc, an app that imports them all, from the run's
 scratch copy of oracles/roc/ whose package paths reach the
 roc-js-interpreter checkout (Roc takes only relative ones). The gate
 regenerates it on every run (about 15 s). The VM (V1 to V5 and the
-bytecode printer, 16 modules) was transpiled here too, and is cut over to
+bytecode printer, 16 modules; the printer retired at the cutover's S8) was transpiled here too, and is cut over to
 `vm/` (its own dune library, `vm`, hand-owned; docs/VM.md): it left the
 run's entry points and PortTypes.roc, and the middle's generated
 Roc_shaped_ast changed with it (the owner accepted it): its type order,

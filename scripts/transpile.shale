@@ -51,8 +51,7 @@ const WHO = "scripts/transpile.shale"
 const SOURCE = arg("source", "repos:roc-js-interpreter")
 -- The app roc-types reads, which must reach every module of the run: by
 -- default this repository's oracles/roc/PortTypes.roc, which imports
--- kava's middle, the tree printer and the VM's V1 and V2 with the bytecode
--- printer (oracles/roc/BytecodeLines.roc); a path under oracles/roc/ is
+-- kava's middle and the tree printer; a path under oracles/roc/ is
 -- this repository's, any other roc-js-interpreter's (the whole VM's needs
 -- js/roc/JsCanvas.roc: scripts/probe_kava.shale's unit=vm passes it).
 const APP = arg("app", "oracles/roc/PortTypes.roc")
@@ -103,13 +102,13 @@ function escaped_parts(s)
   return join(parts, "/")
 end
 const RUN_DIR = OUT .. "/out/" .. escaped_parts(OUT_ML)
--- This repository's Roc (oracles/roc/: the bytecode printer, PortTypes),
+-- This repository's Roc (oracles/roc/: PortTypes and the oracles' printers),
 -- copied with its headers' package paths made to reach SOURCE: Roc takes
 -- only relative paths there, and the checkout sits elsewhere in each lane.
 -- roc-ast and roc-types read the copy, so their paths agree. Its folder
 -- ends `oracles/roc`, as the original's does, since main.exe names a
 -- module's source in its output's first line by the folder's last two
--- parts (`Generated from oracles/roc/BytecodeLines.roc`).
+-- parts (`Generated from oracles/roc/<Module>.roc`).
 const OWN_ROC = RUN_DIR .. "/oracles/roc"
 
 -- [to] as a path relative to the folder [from_dir], both absolute.

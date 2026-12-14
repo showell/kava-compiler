@@ -1,2 +1,0 @@
-js: unsupported: `__proto__:` in an object literal, which sets the object's prototype (line 4, column 13)
-[exit 1]

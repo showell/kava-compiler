@@ -12,18 +12,18 @@
 -- - digest: oracles/vm/programs is what the refresh wrote, its file count
 --   and digest the MANIFEST's, so nothing was edited, added or taken away
 --   by hand;
--- - counts: every console input has exactly its `.out`, `.counts`,
---   `.every.counts` and `.dump`, every canvas input its `.log` and
---   `.canvas-dump` (the bytecode printer's, on the canvas library), and nothing
---   else is there; each output ends `[exit <code>]`, each counts file is a
---   counts line or `none`, `none` on both schedules or on neither; and the
---   counts (inputs, outputs by exit code, dumps, counts lines, logs, rails)
---   are the MANIFEST's;
--- - places: every console input whose `.dump` exits 0 has its `.places`,
---   every canvas input whose `.canvas-dump` exits 0 its `.canvas-places`,
---   each ending `[exit 0]`, a refused one has none, and the two counts are
---   the MANIFEST's `places` and `canvas-places` (checks/compare_places.ml
---   holds the port to them);
+-- - counts: every console input has exactly its `.out`, `.counts` and
+--   `.every.counts`, every canvas input its `.log`, and nothing else is
+--   there but the places oracles; each output ends `[exit <code>]`, each
+--   counts file is a counts line or `none`, `none` on both schedules or on
+--   neither; and the counts (inputs, outputs by exit code, counts lines,
+--   logs, rails) are the MANIFEST's;
+-- - places: every console input that compiles (its counts line is not
+--   `none`) has its `.places` and a refused one none; a canvas input's
+--   `.canvas-places`, where there, is one that compiled (the refresh writes
+--   it when the places printer exits 0); each ends `[exit 0]`, and the two
+--   counts are the MANIFEST's `places` and `canvas-places`
+--   (checks/compare_places.ml holds the port to them);
 -- - refusals: each js/tests/refused program's `.out` is `js: ` and what its
 --   first line states (`// refused: <text>`) as its last line, exit 1, as
 --   js/oracle.shale holds js-vm to it; each canvas_rails program's `.log`
@@ -39,10 +39,9 @@
 --   `middle-digest`; once the middle has been refreshed alone (the staggered
 --   policy allows it), a strip that differs is a WARN naming the stale copy.
 --
--- - bytecode printer: oracles/roc/BytecodeDump.roc, BytecodeLines.roc and
---   BytecodePlaces.roc are the files the MANIFEST's `bytecode-printer <file> <git hash>` lines
---   name, which the refresh held to js-dump on every console input, so the
---   printer the port's is transpiled from agrees with the `.dump` oracles.
+-- - places printer: oracles/roc/PlacesDump.roc and BytecodePlaces.roc are
+--   the files the MANIFEST's `places-printer <file> <git hash>` lines name,
+--   the committed printer that wrote the places oracles.
 --
 -- - numbers: oracles/vm/numbers/ (scripts/refresh_vm_numbers.shale's,
 --   `vm-numbers 1`) has each group's file with its MANIFEST's line count,
@@ -69,7 +68,7 @@ const MANIFEST = "oracles/vm/MANIFEST"
 const MIDDLE = "oracles/middle"
 const EXTRA = "oracles/vm-extra"
 const KINDS = {"kava", "console", "canvas"}
-const CONSOLE_OUTPUTS = {".out", ".counts", ".every.counts", ".dump"}
+const CONSOLE_OUTPUTS = {".out", ".counts", ".every.counts"}
 const COUNTS = "^js-vm: steps [0-9]+ cells [0-9]+ live [0-9]+ collections [0-9]+$"
 
 -- The MANIFEST's one-value line [name].
@@ -123,12 +122,13 @@ function last_said(path)
 end
 
 -- Input [i]'s places oracle (`<i><suffix>`): there, ending `[exit 0]`, when
--- its dump exits 0 ([dump_exit]), and not there when it exits 1; owned when
+-- it compiles ([compiled] "yes"), not there when it is refused ("no"), and
+-- either when the oracles can't say ("unknown", a canvas input); owned when
 -- there. 1 when there, else 0.
-function owned_places(files, owned, i, dump_exit, suffix)
+function owned_places(files, owned, i, compiled, suffix)
   local there = has_key(files, i .. suffix)
-  if dump_exit == "0" and not there then fail(WHO .. ": 3 vm places: " .. i .. " compiles, but has no " .. suffix) end
-  if dump_exit ~= "0" and there then fail(WHO .. ": 3 vm places: " .. i .. " is refused, but has a " .. suffix) end
+  if compiled == "yes" and not there then fail(WHO .. ": 3 vm places: " .. i .. " compiles, but has no " .. suffix) end
+  if compiled == "no" and there then fail(WHO .. ": 3 vm places: " .. i .. " is refused, but has a " .. suffix) end
   if not there then return 0 end
   if exit_of(i .. suffix) ~= "0" then fail(WHO .. ": 3 vm places: " .. i .. suffix .. " does not end `[exit 0]`") end
   owned[i .. suffix] = true
@@ -143,21 +143,19 @@ function check_counts()
   local console = {}
   local canvas = {}
   for p in keys(files) do
-    if ends_with(p, ".dump") then push(console, sub(p, 1, #p - #".dump")) end
+    if ends_with(p, ".out") then push(console, sub(p, 1, #p - #".out")) end
     if ends_with(p, ".log") then push(canvas, sub(p, 1, #p - #".log")) end
   end
   local owned = {}
-  local c = {exit0 = 0, exit1 = 0, dumps = 0, dump_refused = 0, counted = 0, uncounted = 0, logs = 0, rails = 0, canvas_dumps = 0, canvas_dump_refused = 0, places = 0, canvas_places = 0}
+  local c = {exit0 = 0, exit1 = 0, counted = 0, uncounted = 0, logs = 0, rails = 0, places = 0, canvas_places = 0}
   for i in console do
-    if not has_key(files, i) then fail(WHO .. ": 3 vm counts: " .. i .. ".dump is no input's") end
+    if not has_key(files, i) then fail(WHO .. ": 3 vm counts: " .. i .. ".out is no input's") end
     owned[i] = true
     for o in CONSOLE_OUTPUTS do
       if not has_key(files, i .. o) then fail(WHO .. ": 3 vm counts: " .. i .. " has no " .. o) end
       owned[i .. o] = true
     end
     if exit_of(i .. ".out") == "0" then c.exit0 = c.exit0 + 1 else c.exit1 = c.exit1 + 1 end
-    if exit_of(i .. ".dump") == "0" then c.dumps = c.dumps + 1 else c.dump_refused = c.dump_refused + 1 end
-    c.places = c.places + owned_places(files, owned, i, exit_of(i .. ".dump"), ".places")
     local a = trim(read(i .. ".counts"))
     local b = trim(read(i .. ".every.counts"))
     for line in {a, b} do
@@ -165,31 +163,34 @@ function check_counts()
     end
     if (a == "none") ~= (b == "none") then fail(WHO .. ": 3 vm counts: " .. i .. " has a counts line on one schedule alone") end
     if a == "none" then c.uncounted = c.uncounted + 1 else c.counted = c.counted + 1 end
+    -- A program the parser or the compiler refuses runs nothing, so has no
+    -- counts line: `none` is the console input's refusal.
+    local compiled = "yes"
+    if a == "none" then compiled = "no" end
+    c.places = c.places + owned_places(files, owned, i, compiled, ".places")
   end
   for i in canvas do
     if not has_key(files, i) then fail(WHO .. ": 3 vm counts: " .. i .. ".log is no input's") end
     owned[i] = true
     owned[i .. ".log"] = true
     exit_of(i .. ".log")
-    if not has_key(files, i .. ".canvas-dump") then fail(WHO .. ": 3 vm counts: " .. i .. " has no .canvas-dump") end
-    owned[i .. ".canvas-dump"] = true
-    if exit_of(i .. ".canvas-dump") == "0" then c.canvas_dumps = c.canvas_dumps + 1 else c.canvas_dump_refused = c.canvas_dump_refused + 1 end
-    c.canvas_places = c.canvas_places + owned_places(files, owned, i, exit_of(i .. ".canvas-dump"), ".canvas-places")
+    -- A canvas log's `js: ` line is a refusal or a rails stop alike, so the
+    -- oracles can't say whether the input compiles; the count holds it.
+    c.canvas_places = c.canvas_places + owned_places(files, owned, i, "unknown", ".canvas-places")
     if contains(i, "/canvas_rails/") then c.rails = c.rails + 1 else c.logs = c.logs + 1 end
   end
   local orphans = {}
   for p in keys(files) do if not has_key(owned, p) then push(orphans, p) end end
   if #orphans > 0 then fail(WHO .. ": 3 vm counts: files that are no input's or no input's oracle: " .. join(take(sort(orphans), 5), ", ")) end
   local inputs = #console + #canvas
-  local want = {{"inputs", inputs}, {"out-exit-0", c.exit0}, {"out-exit-1", c.exit1}, {"dump-exit-0", c.dumps}, {"dump-exit-1", c.dump_refused},
+  local want = {{"inputs", inputs}, {"out-exit-0", c.exit0}, {"out-exit-1", c.exit1},
     {"counts", c.counted}, {"counts-none", c.uncounted}, {"logs", c.logs}, {"rails", c.rails},
-    {"canvas-dump-exit-0", c.canvas_dumps}, {"canvas-dump-exit-1", c.canvas_dump_refused},
     {"places", c.places}, {"canvas-places", c.canvas_places}}
   for w in want do
     if tostring(w[2]) ~= manifest_value(w[1]) then fail(WHO .. ": 3 vm counts: " .. w[2] .. " " .. w[1] .. ", but " .. MANIFEST .. " says " .. manifest_value(w[1])) end
   end
-  print("ok   3 vm counts: " .. inputs .. " inputs; " .. #console .. " console (" .. c.exit0 .. " exit 0, " .. c.exit1 .. " exit 1; " .. c.dumps .. " dumps, " .. c.dump_refused .. " refused; " .. c.counted .. " counted on both schedules), " .. c.logs .. " canvas logs, " .. c.rails .. " rails, each with its canvas dump (" .. c.canvas_dumps .. " dumps, " .. c.canvas_dump_refused .. " refused), as " .. MANIFEST .. " says")
-  print("ok   3 vm places: " .. c.places .. " .places and " .. c.canvas_places .. " .canvas-places, one for each input its dump compiles, as " .. MANIFEST .. " says")
+  print("ok   3 vm counts: " .. inputs .. " inputs; " .. #console .. " console (" .. c.exit0 .. " exit 0, " .. c.exit1 .. " exit 1; " .. c.counted .. " counted on both schedules, " .. c.uncounted .. " refused), " .. c.logs .. " canvas logs, " .. c.rails .. " rails, as " .. MANIFEST .. " says")
+  print("ok   3 vm places: " .. c.places .. " .places, one for each console input that compiles, and " .. c.canvas_places .. " .canvas-places, as " .. MANIFEST .. " says")
   return nil
 end
 
@@ -341,23 +342,25 @@ function freshness()
   return nil
 end
 
--- The bytecode printer (oracles/roc) is the one the refresh held to js-dump.
-function check_bytecode_printer()
+-- The places printer (oracles/roc) is the committed one that wrote the
+-- places oracles at the refresh.
+const PLACES_PRINTER = {"oracles/roc/PlacesDump.roc", "oracles/roc/BytecodePlaces.roc"}
+
+function check_places_printer()
   local named = {}
   for l in lines(read(MANIFEST)) do
     local parts = split(l, "\t")
-    if parts[1] == "bytecode-printer" and #parts == 3 then named[parts[2]] = parts[3] end
+    if parts[1] == "places-printer" and #parts == 3 then named[parts[2]] = parts[3] end
   end
-  for f in {"oracles/roc/BytecodeDump.roc", "oracles/roc/BytecodeLines.roc", "oracles/roc/BytecodePlaces.roc"} do
-    if not has_key(named, f) then fail(WHO .. ": " .. MANIFEST .. " has no bytecode-printer line for " .. f .. ": run scripts/refresh_vm_oracles.shale") end
+  for f in PLACES_PRINTER do
+    if not has_key(named, f) then fail(WHO .. ": " .. MANIFEST .. " has no places-printer line for " .. f .. ": run scripts/refresh_vm_oracles.shale") end
     local r = must(run({"git", "hash-object", "--no-filters", f}, {timeout_ms = 10000, tail = 2}))
     if trim(r.out) ~= named[f] then
-      fail(WHO .. ": 3 vm bytecode printer: " .. f .. " differs from the one the refresh held to js-dump (" .. MANIFEST .. "'s bytecode-printer line): run scripts/refresh_vm_oracles.shale")
+      fail(WHO .. ": 3 vm places printer: " .. f .. " differs from the one that wrote the places oracles (" .. MANIFEST .. "'s places-printer line): run scripts/refresh_vm_oracles.shale")
     end
   end
-  if #keys(named) ~= 3 then fail(WHO .. ": " .. MANIFEST .. " names " .. #keys(named) .. " bytecode-printer files, not 3") end
-  print("ok   3 vm bytecode printer: oracles/roc/BytecodeDump.roc and BytecodeLines.roc printed every console input's .dump at the refresh")
-  print("ok   3 vm places printer: oracles/roc/BytecodePlaces.roc is the one that wrote the .places and .canvas-places oracles at the refresh")
+  if #keys(named) ~= #PLACES_PRINTER then fail(WHO .. ": " .. MANIFEST .. " names " .. #keys(named) .. " places-printer files, not " .. #PLACES_PRINTER) end
+  print("ok   3 vm places printer: oracles/roc/PlacesDump.roc and BytecodePlaces.roc are the ones that wrote the .places and .canvas-places oracles at the refresh")
   return nil
 end
 
@@ -493,7 +496,7 @@ check_refusals()
 check_playground()
 check_extras()
 check_strips()
-check_bytecode_printer()
+check_places_printer()
 check_numbers()
 check_number_copies()
 freshness()
