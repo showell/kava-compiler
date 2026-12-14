@@ -357,5 +357,23 @@ let () =
   check_end_offsets "a comment after a token is not its" "a /* c */ b // d" [ 1; 11; 16 ];
   check_end_offsets "a template's head and middle end past their ${" "`a${b}c${d}e`" [ 4; 5; 9; 10; 13; 13 ];
   check_end_offsets "End's is the text's length, after trailing spaces" "a  " [ 1; 3 ];
+  (* The parser's nesting limit (Parser_basics.nesting_limit), held at the
+     limit and one past it: a block is one level, so N blocks parse and
+     N + 1 are refused at the last `{`; `let v = ...` is two levels (the
+     statement and its value), and each parenthesis one more. *)
+  let limit = Parser_basics.nesting_limit in
+  let too_deep = "unsupported: statements and expressions nested more than 1000 deep" in
+  let fault_place text =
+    match Parser.unresolved_program text with Ok _ -> "parsed" | Error { why; position = { line; column } } -> Printf.sprintf "%d:%d %s" line column why
+  in
+  let blocks depth = String.make depth '{' ^ String.make depth '}' in
+  let parens depth = "let v = " ^ String.make depth '(' ^ "1" ^ String.make depth ')' ^ ";" in
+  check "blocks nested as deep as the limit parse" (fault_place (blocks limit) = "parsed");
+  check "blocks nested one past the limit are refused at the last `{`"
+    (fault_place (blocks (limit + 1)) = Printf.sprintf "1:%d %s" (limit + 1) too_deep);
+  check "parentheses nested to the limit parse" (fault_place (parens (limit - 2)) = "parsed");
+  check "parentheses nested one past the limit are refused at the token inside the last `(`"
+    (fault_place (parens (limit - 1)) = Printf.sprintf "1:%d %s" (9 + limit - 1) too_deep);
+  check "the limit is 1000, the refusal's text" (limit = 1000);
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

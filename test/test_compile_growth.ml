@@ -11,10 +11,11 @@
    passes [ratio_bound]. Linear work gives about 4 and quadratic about 16,
    so a bound of 8 sits between them; timing the pair inside one round
    means a burst of load slows both sides of a ratio, not one whole side.
-   N is 1600 for the chain and 3200 for the nesting, whose 4N runs take
-   about 0.1 and 0.25 s; the nesting starts at 3200 since below that depth
-   OCaml's scan of a deep stack at each minor collection still bends its
-   curve. A run past a second ends the rounds early, so a regression fails
+   N is 1600 for the chain and 240 for the nesting: the parser refuses a
+   program nested past Parser_basics.nesting_limit (1000), so the nesting's
+   4N program is 960 deep, where its ratio is about 5.2 (it was 3200,
+   whose ratio OCaml's scan of a deep stack at each minor collection bent
+   less, before the limit). A run past a second ends the rounds early, so a regression fails
    in about a minute at worst, never hangs. *)
 
 let ratio_bound = 8.0
@@ -71,5 +72,5 @@ let held what (make : int -> string) n =
 
 let () =
   held "a chain of .map(function ...) links" chain 1600;
-  held "functions nested deep" nested 3200;
+  held "functions nested deep" nested 240;
   if !failures > 0 then exit 1

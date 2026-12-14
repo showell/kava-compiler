@@ -31,6 +31,18 @@ let or_fault = function Ok value -> value | Error fault -> raise (Fault fault)
 (* A fault at the current token. *)
 let refuse_here parser why = raise (Fault (fault_here parser why))
 
+(* [step] parsed one level deeper, and the state after it at [parser]'s
+   depth again; past Parser_basics.nesting_limit, refused. The parser's
+   every cycle (a statement inside a statement, an expression inside an
+   expression, a prefix operator's operand, `**`'s right side, `new`'s
+   callee, a bracketed pattern inside a pattern) passes through it, so no
+   program nests the parse, or a pass after it, deeper than the limit. *)
+let nested parser step =
+  if parser.depth >= nesting_limit then
+    refuse_here parser ("unsupported: statements and expressions nested more than " ^ string_of_int nesting_limit ^ " deep");
+  let value, after = step { parser with depth = parser.depth + 1 } in
+  (value, { after with depth = parser.depth })
+
 type jump = Breaking | Continuing
 
 type pattern_mode = Declaring | Assigning
@@ -221,7 +233,9 @@ let jump parser jumping : Ast.statement * state =
 (* One statement, chosen by its first token. A dispatcher, long because the
    statement forms are many; each form with more than a few steps has its
    own function. *)
-let rec statement parser : Ast.statement * state =
+let rec statement parser : Ast.statement * state = nested parser statement_form
+
+and statement_form parser : Ast.statement * state =
   if is_word parser "class" then class_declaration parser
   else begin
     or_fault (refuse_unsupported_word parser);
@@ -410,7 +424,9 @@ and default_after parser bound : Ast.expression option * state =
 
 (* An arrow function; a pattern assigned (`[a, b] = c`); or a conditional,
    with an assignment operator and its value after it or not. *)
-and assignment parser : Ast.expression * state =
+and assignment parser : Ast.expression * state = nested parser assignment_form
+
+and assignment_form parser : Ast.expression * state =
   if is_arrow_start parser then arrow parser
   else if is_pattern_assignment parser then begin
     let site = current_position parser in
@@ -527,7 +543,7 @@ and exponent parser : Ast.expression * state =
   if is_punct after_base "**" then begin
     let site = current_position after_base in
     let raised = next_state after_base in
-    let power, after = exponent raised in
+    let power, after = nested raised exponent in
     check_power_operand ~start:parser ~operand:base;
     check_power_operand ~start:raised ~operand:power;
     (Ast.Binary (Power, base, power, site), after)
@@ -549,10 +565,10 @@ and unary parser : Ast.expression * state =
   in
   match prefix with
   | Some (Operator operator) ->
-    let operand, after = unary (next_state parser) in
+    let operand, after = nested (next_state parser) unary in
     (Ast.Unary (operator, operand, site), after)
   | Some (Prefixed step) ->
-    let operand, after = unary (next_state parser) in
+    let operand, after = nested (next_state parser) unary in
     let target = target_here after ~tree:operand ~position:site in
     (Ast.Update { target; step; fixity = Prefix; position = site; operator_position = site }, after)
   | None -> postfix parser
@@ -652,7 +668,7 @@ and primary parser : Ast.expression * state =
   | Name "undefined" -> (Ast.Undefined, after)
   | Name "new" -> (
     if is_punct after "." then refuse_here after "unsupported: `new.target`";
-    let callee, after_callee = new_callee after in
+    let callee, after_callee = nested after new_callee in
     let given, after_given = if is_punct after_callee "(" then arguments after_callee else ([], after_callee) in
     match callee with
     | Ast.Name (name, _, _) when is_class_name after_callee name -> (Ast.Call (callee, given, site), after_given)
@@ -836,8 +852,8 @@ and template_rest parser ~head ~substitution_place : Ast.expression * state =
 (* A binding pattern: an array or object pattern, or a name to declare or
    a target to assign. *)
 and pattern parser mode : Ast.pattern * state =
-  if is_punct parser "[" then array_pattern (next_state parser) mode
-  else if is_punct parser "{" then object_pattern (next_state parser) mode
+  if is_punct parser "[" then nested (next_state parser) (fun inside -> array_pattern inside mode)
+  else if is_punct parser "{" then nested (next_state parser) (fun inside -> object_pattern inside mode)
   else
     let site = current_position parser in
     match mode with
