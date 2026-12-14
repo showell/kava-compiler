@@ -102,8 +102,24 @@ let primitive_unsupported : Rstr.t = (Rstr.concat ("unsupported: an object whose
 let text_nesting_limit : int = 1000
 
 (* The arrays text_of_seen is inside of, outermost to innermost: their ids,
-   for a cycle check in O(1), and how many there are. *)
-type arrays_open = { ids : (int, unit) Hashtbl.t; mutable depth : int }
+   for a cycle check in O(1), and how many there are. The table is made
+   when the first array is met, so turning a number or a text into text
+   allocates none. *)
+type arrays_open = { mutable ids : (int, unit) Hashtbl.t option; mutable depth : int }
+
+let is_open (seen : arrays_open) (id : int) : bool =
+  match seen.ids with Some ids -> Hashtbl.mem ids id | None -> false
+
+let opened (seen : arrays_open) (id : int) : unit =
+  match seen.ids with
+  | Some ids -> Hashtbl.add ids id ()
+  | None ->
+    let ids = Hashtbl.create 8 in
+    Hashtbl.add ids id ();
+    seen.ids <- Some ids
+
+let closed (seen : arrays_open) (id : int) : unit =
+  match seen.ids with Some ids -> Hashtbl.remove ids id | None -> ()
 
 (* port-suspect 4 long-function: 49 lines (Roc line 259) *)
 let rec text_of_seen (store : Heap_store.t) (subject : Heap.value) (seen : arrays_open) : Rstr.t =
@@ -120,14 +136,14 @@ end)))
 | Heap.Undefined -> ("undefined")
 | Heap.Reference (id) -> ((match (Heap_store.cell (store) (id)) with
 | Heap.Array (items) -> (begin
-(if (Hashtbl.mem seen.ids id) then (begin
+(if (is_open seen id) then (begin
 (raise (Run_status.Refused (Run_status.Unsupported ("unsupported: turning a circular array into text"))))
 end)
 else if seen.depth >= text_nesting_limit then (begin
 (raise (Run_status.Refused (Run_status.Unsupported ("unsupported: turning an array nested deeper than " ^ string_of_int text_nesting_limit ^ " levels into text"))))
 end)
 else (begin
-Hashtbl.add seen.ids id ();
+opened seen id;
 seen.depth <- seen.depth + 1;
 let parts = ref (Rlist.empty) in
 Heap.Items.iter (items) (fun item ->
@@ -141,7 +157,7 @@ parts :=
 (Rlist.append (!parts) (part));
 ()
 end);
-Hashtbl.remove seen.ids id;
+closed seen id;
 seen.depth <- seen.depth - 1;
 (Rstr.join_with (!parts) (","))
 end))
@@ -164,7 +180,7 @@ end)
 | _ -> ((raise (Run_status.Refused (Run_status.Unsupported ("unsupported: turning a function or a builtin object into text"))))))))
 
 let text_of (store : Heap_store.t) (subject : Heap.value) : (Rstr.t, Run_status.refusal) result =
-(match ((text_of_seen (store) (subject) ({ ids = Hashtbl.create 8; depth = 0 }))) with value -> Ok value | exception Run_status.Refused error -> Error error)
+(match ((text_of_seen (store) (subject) ({ ids = None; depth = 0 }))) with value -> Ok value | exception Run_status.Refused error -> Error error)
 
 let uncaught_ending (store : Heap_store.t) (value : Heap.value) (place : Run_status.throw_place) : uncaught_ending_result =
 begin
