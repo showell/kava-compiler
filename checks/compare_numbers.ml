@@ -46,7 +46,7 @@ let value_text = function
   | _ -> failwith "arithmetic answered neither a number nor a boolean"
 
 let operator = function
-  | "Add" -> Roc_shaped_ast.Add
+  | "Add" -> Ast.Add
   | "Subtract" -> Subtract
   | "Multiply" -> Multiply
   | "Divide" -> Divide

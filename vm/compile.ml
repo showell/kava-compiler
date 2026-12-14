@@ -56,7 +56,7 @@ Unsupported of Rstr.t
 
 type finished_code_argument = 
 (* port-suspect 2 anonymous-record-type: named for the record finished_code takes as argument (Roc line 201) *)
-{ ops : emitted Rlist.t; arguments : Bytecode.arguments; form : Roc_shaped_ast.form }
+{ ops : emitted Rlist.t; arguments : Bytecode.arguments; form : Ast.form }
 
 type with_hidden_slots_result = 
 (* port-suspect 2 anonymous-record-type: named for the record with_hidden_slots takes as result (Roc line 306) *)
@@ -691,7 +691,7 @@ let body = (block_body ((taken : function_made_arguments_ops_state).state) (defi
 
 (* port-suspect 1 keyword-rename: done is an OCaml keyword (Roc line 1131) *)
 let done_ = (body : compiled).state in
-let code = (finished_code (done_) ~ops:((Rlist.append ((Rlist.append ((Rlist.concat ((taken : function_made_arguments_ops_state).ops) ((body : compiled).ops))) (Do (Bytecode.Push_undefined)))) (Do (Bytecode.Return)))) ~arguments:((taken : function_made_arguments_ops_state).arguments) ~form:((Roc_shaped.form definition.form))) in
+let code = (finished_code (done_) ~ops:((Rlist.append ((Rlist.append ((Rlist.concat ((taken : function_made_arguments_ops_state).ops) ((body : compiled).ops))) (Do (Bytecode.Push_undefined)))) (Do (Bytecode.Return)))) ~arguments:((taken : function_made_arguments_ops_state).arguments) ~form:(definition.form)) in
 
 (* port-suspect 1 keyword-rename: function is an OCaml keyword (Roc line 1140) *)
 let function_ = 
@@ -814,17 +814,17 @@ end))
 end) parts;
 (compiled (!state') (!ops'))
 end)
-| Ast.Unary (Ast.Type_of, operand, site) when (is_undeclared_outside_node (state) (operand)) -> ((compiled (state) ((ops_of ((Rlist.of_list [ Bytecode.Push_undefined; Bytecode.Unary (Roc_shaped_ast.Type_of, site) ]))))))
+| Ast.Unary (Ast.Type_of, operand, site) when (is_undeclared_outside_node (state) (operand)) -> ((compiled (state) ((ops_of ((Rlist.of_list [ Bytecode.Push_undefined; Bytecode.Unary (Ast.Type_of, site) ]))))))
 | Ast.Unary (operator, operand, site) -> (begin
 
 (* port-suspect 1 keyword-rename: done is an OCaml keyword (Roc line 1239) *)
 let done_ = (expression_compiled (state) (operand)) in
-(compiled ((done_ : compiled).state) ((Rlist.append ((done_ : compiled).ops) (Do (Bytecode.Unary ((Roc_shaped.unary_operator operator), site))))))
+(compiled ((done_ : compiled).state) ((Rlist.append ((done_ : compiled).ops) (Do (Bytecode.Unary (operator, site))))))
 end)
 | Ast.Binary (operator, left, right, site) -> (begin
 let first = (expression_compiled (state) (left)) in
 let second = (expression_compiled ((first : compiled).state) (right)) in
-(compiled ((second : compiled).state) ((Rlist.append ((Rlist.concat ((first : compiled).ops) ((second : compiled).ops))) (Do (Bytecode.Binary ((Roc_shaped.binary_operator operator), site))))))
+(compiled ((second : compiled).state) ((Rlist.append ((Rlist.concat ((first : compiled).ops) ((second : compiled).ops))) (Do (Bytecode.Binary (operator, site))))))
 end)
 | Ast.Logical (operator, left, right) -> (begin
 let first = (expression_compiled (state) (left)) in
@@ -843,7 +843,7 @@ end)
 | Ast.Update { target; step; fixity; position = site; operator_position = _ } -> (begin
 let update = ({ delta = (match step with
 | Ast.Increment -> (1.0)
-| Ast.Decrement -> (-1.0)); fixity = (Roc_shaped.fixity fixity); at = site } : Bytecode.update) in
+| Ast.Decrement -> (-1.0)); fixity = fixity; at = site } : Bytecode.update) in
 (update_compiled (state) ~target:(target) ~update:(update))
 end)
 | Ast.Member (
@@ -926,7 +926,7 @@ let write = (name_write (reached) ~name:(name) ~at:(at)) in
 let ops = (match operator with
 | Ast.Set -> ((Rlist.append ((made : compiled).ops) (Do (write))))
 | Ast.Combine (Ast.Add) when (((is_pure (value))) && ((is_plain_local (reached)))) -> ((Rlist.append ((made : compiled).ops) (Do ((Bytecode.Append_local { slot = (plain_slot (reached)); at = site })))))
-| Ast.Combine (binary) -> ((Rlist.append ((Rlist.append ((Rlist.concat ((Rlist.of_list [ Do ((name_peek (reached))) ])) ((made : compiled).ops))) (Do (Bytecode.Binary ((Roc_shaped.binary_operator binary), site))))) (Do (write))))
+| Ast.Combine (binary) -> ((Rlist.append ((Rlist.append ((Rlist.concat ((Rlist.of_list [ Do ((name_peek (reached))) ])) ((made : compiled).ops))) (Do (Bytecode.Binary (binary, site))))) (Do (write))))
 | Ast.Logically (logical) -> (begin
 let read = (name_read (placed) ~name:(name) ~slot:(slot) ~at:(at)) in
 let rest = (Rlist.append ((made : compiled).ops) (Do (write))) in
@@ -942,7 +942,7 @@ let holder = (expression_compiled (state) (object_)) in
 let made = (expression_compiled ((holder : compiled).state) (value)) in
 let ops = (match operator with
 | Ast.Set -> ((Rlist.append ((Rlist.concat ((holder : compiled).ops) ((made : compiled).ops))) (Do (Bytecode.Set_property (key, site)))))
-| Ast.Combine (binary) -> ((Rlist.append ((Rlist.append ((Rlist.concat ((Rlist.append ((Rlist.append ((holder : compiled).ops) (Do (Bytecode.Duplicate)))) (Do (Bytecode.Get_property (key, site))))) ((made : compiled).ops))) (Do (Bytecode.Binary ((Roc_shaped.binary_operator binary), site))))) (Do (Bytecode.Set_property (key, site)))))
+| Ast.Combine (binary) -> ((Rlist.append ((Rlist.append ((Rlist.concat ((Rlist.append ((Rlist.append ((holder : compiled).ops) (Do (Bytecode.Duplicate)))) (Do (Bytecode.Get_property (key, site))))) ((made : compiled).ops))) (Do (Bytecode.Binary (binary, site))))) (Do (Bytecode.Set_property (key, site)))))
 | Ast.Logically (logical) -> (begin
 let rest = (Rlist.append ((Rlist.append ((made : compiled).ops) (Do (Bytecode.Set_property (key, site))))) (Do (Bytecode.Jump (1)))) in
 (Rlist.append ((Rlist.concat ((Rlist.append ((Rlist.append ((Rlist.append ((holder : compiled).ops) (Do (Bytecode.Duplicate)))) (Do (Bytecode.Get_property (key, site))))) (Do ((skip_for (logical) ((Rlist.len (rest)))))))) (rest))) (Do (Bytecode.Nip)))
@@ -958,7 +958,7 @@ let made = (expression_compiled ((keyed : compiled).state) (value)) in
 let both = (Rlist.concat ((holder : compiled).ops) ((keyed : compiled).ops)) in
 let ops = (match operator with
 | Ast.Set -> ((Rlist.append ((Rlist.concat (both) ((made : compiled).ops))) (Do (Bytecode.Set_index (site)))))
-| Ast.Combine (binary) -> ((Rlist.append ((Rlist.append ((Rlist.concat ((Rlist.append ((Rlist.append (both) (Do (Bytecode.Duplicate_pair)))) (Do (Bytecode.Get_index (site))))) ((made : compiled).ops))) (Do (Bytecode.Binary ((Roc_shaped.binary_operator binary), site))))) (Do (Bytecode.Set_index (site)))))
+| Ast.Combine (binary) -> ((Rlist.append ((Rlist.append ((Rlist.concat ((Rlist.append ((Rlist.append (both) (Do (Bytecode.Duplicate_pair)))) (Do (Bytecode.Get_index (site))))) ((made : compiled).ops))) (Do (Bytecode.Binary (binary, site))))) (Do (Bytecode.Set_index (site)))))
 | Ast.Logically (logical) -> (begin
 let rest = (Rlist.append ((Rlist.append ((made : compiled).ops) (Do (Bytecode.Set_index (site))))) (Do (Bytecode.Jump (2)))) in
 (Rlist.append ((Rlist.append ((Rlist.concat ((Rlist.append ((Rlist.append ((Rlist.append (both) (Do (Bytecode.Duplicate_pair)))) (Do (Bytecode.Get_index (site))))) (Do ((skip_for (logical) ((Rlist.len (rest)))))))) (rest))) (Do (Bytecode.Nip)))) (Do (Bytecode.Nip)))
@@ -1796,6 +1796,6 @@ Some (
 end)
 | Error (No_match) -> (None)) in
 let body = (block_body ((entered : compiled).state) (tree.statements)) in
-let code = (finished_code ((body : compiled).state) ~ops:((Rlist.append ((body : compiled).ops) (Do (Bytecode.Finish)))) ~arguments:(Bytecode.Each (0)) ~form:(Roc_shaped_ast.Ordinary)) in
+let code = (finished_code ((body : compiled).state) ~ops:((Rlist.append ((body : compiled).ops) (Do (Bytecode.Finish)))) ~arguments:(Bytecode.Each (0)) ~form:(Ast.Ordinary)) in
 ({ codes = (Rlist.append (((body : compiled).state).codes) (code)); main = (Rlist.len (((body : compiled).state).codes)); frame = frame } : Bytecode.program)
 end) with value -> Ok value | exception Fault error -> Error error)

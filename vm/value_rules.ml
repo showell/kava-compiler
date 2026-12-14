@@ -572,21 +572,21 @@ end))
 let bit_not (number : float) : float =
 (I32.to_f64 ((U32.to_i32_wrap ((U32.bitwise_not ((word_of (number))))))))
 
-let unary (machine : machine) (operator : Roc_shaped_ast.unary_operator) (subject : Heap.value) (site : Lexer.source_position) : got =
+let unary (machine : machine) (operator : Ast.unary_operator) (subject : Heap.value) (site : Lexer.source_position) : got =
 (match operator with
-| Roc_shaped_ast.Not -> (({ machine = machine; value = Heap.Boolean ((not ((is_truthy (subject))))) } : got))
-| Roc_shaped_ast.Type_of -> (({ machine = machine; value = Heap.Text ((type_of ((machine).cells) (subject))) } : got))
-| Roc_shaped_ast.Negate -> ((match subject with
+| Ast.Not -> (({ machine = machine; value = Heap.Boolean ((not ((is_truthy (subject))))) } : got))
+| Ast.Type_of -> (({ machine = machine; value = Heap.Text ((type_of ((machine).cells) (subject))) } : got))
+| Ast.Negate -> ((match subject with
 | Heap.Number (number) -> (({ machine = machine; value = Heap.Number ((F64.negate (number))) } : got))
 | _ -> ((fault_got (machine) ((let evaluated_1 = ((type_of ((machine).cells) (subject))) in
 let evaluated_2 = ((line_note (site))) in
 ("unsupported: `-` on a " ^ evaluated_1 ^ " (a coercion)" ^ evaluated_2)))))))
-| Roc_shaped_ast.Plus -> ((match subject with
+| Ast.Plus -> ((match subject with
 | Heap.Number (number) -> (({ machine = machine; value = Heap.Number (number) } : got))
 | _ -> ((fault_got (machine) ((let evaluated_1 = ((type_of ((machine).cells) (subject))) in
 let evaluated_2 = ((line_note (site))) in
 ("unsupported: `+` on a " ^ evaluated_1 ^ " (a coercion)" ^ evaluated_2)))))))
-| Roc_shaped_ast.Bit_not -> ((match subject with
+| Ast.Bit_not -> ((match subject with
 | Heap.Number (number) -> (({ machine = machine; value = Heap.Number ((bit_not (number))) } : got))
 | _ -> (begin
 let kind = (type_of ((machine).cells) (subject)) in
@@ -644,52 +644,52 @@ let shift_count (number : float) : int =
 let signed_word (bits : int) : Heap.value =
 Heap.Number ((I32.to_f64 ((U32.to_i32_wrap (bits)))))
 
-let arithmetic (operator : Roc_shaped_ast.binary_operator) (x : float) (y : float) : Heap.value =
+let arithmetic (operator : Ast.binary_operator) (x : float) (y : float) : Heap.value =
 (match operator with
-| Roc_shaped_ast.Subtract -> (Heap.Number ((F64.minus (x) (y))))
-| Roc_shaped_ast.Multiply -> (Heap.Number ((F64.times (x) (y))))
-| Roc_shaped_ast.Divide -> (Heap.Number ((F64.div_by (x) (y))))
-| Roc_shaped_ast.Remainder -> (Heap.Number ((remainder (x) (y))))
-| Roc_shaped_ast.Power -> (Heap.Number ((power (x) (y))))
-| Roc_shaped_ast.Less -> (Heap.Boolean ((F64.is_lt (x) (y))))
-| Roc_shaped_ast.Less_or_equal -> (Heap.Boolean ((F64.is_lte (x) (y))))
-| Roc_shaped_ast.Greater -> (Heap.Boolean ((F64.is_gt (x) (y))))
-| Roc_shaped_ast.Greater_or_equal -> (Heap.Boolean ((F64.is_gte (x) (y))))
-| Roc_shaped_ast.Add -> (Heap.Number ((F64.plus (x) (y))))
-| Roc_shaped_ast.Strict_equal -> (Heap.Boolean ((F64.is_eq (x) (y))))
-| Roc_shaped_ast.Strict_not_equal -> (Heap.Boolean (not (F64.is_eq (x) (y))))
-| Roc_shaped_ast.Bit_and -> ((signed_word ((let evaluated_1 = (word_of (x)) in
+| Ast.Subtract -> (Heap.Number ((F64.minus (x) (y))))
+| Ast.Multiply -> (Heap.Number ((F64.times (x) (y))))
+| Ast.Divide -> (Heap.Number ((F64.div_by (x) (y))))
+| Ast.Remainder -> (Heap.Number ((remainder (x) (y))))
+| Ast.Power -> (Heap.Number ((power (x) (y))))
+| Ast.Less -> (Heap.Boolean ((F64.is_lt (x) (y))))
+| Ast.Less_or_equal -> (Heap.Boolean ((F64.is_lte (x) (y))))
+| Ast.Greater -> (Heap.Boolean ((F64.is_gt (x) (y))))
+| Ast.Greater_or_equal -> (Heap.Boolean ((F64.is_gte (x) (y))))
+| Ast.Add -> (Heap.Number ((F64.plus (x) (y))))
+| Ast.Strict_equal -> (Heap.Boolean ((F64.is_eq (x) (y))))
+| Ast.Strict_not_equal -> (Heap.Boolean (not (F64.is_eq (x) (y))))
+| Ast.Bit_and -> ((signed_word ((let evaluated_1 = (word_of (x)) in
 let evaluated_2 = (word_of (y)) in
 (U32.bitwise_and (evaluated_1) (evaluated_2))))))
-| Roc_shaped_ast.Bit_or -> ((signed_word ((let evaluated_1 = (word_of (x)) in
+| Ast.Bit_or -> ((signed_word ((let evaluated_1 = (word_of (x)) in
 let evaluated_2 = (word_of (y)) in
 (U32.bitwise_or (evaluated_1) (evaluated_2))))))
-| Roc_shaped_ast.Bit_exclusive_or -> ((signed_word ((let evaluated_1 = (word_of (x)) in
+| Ast.Bit_exclusive_or -> ((signed_word ((let evaluated_1 = (word_of (x)) in
 let evaluated_2 = (word_of (y)) in
 (U32.bitwise_xor (evaluated_1) (evaluated_2))))))
-| Roc_shaped_ast.Shift_left -> ((signed_word ((let evaluated_1 = (word_of (x)) in
+| Ast.Shift_left -> ((signed_word ((let evaluated_1 = (word_of (x)) in
 let evaluated_2 = (shift_count (y)) in
 (U32.shl_wrap (evaluated_1) (evaluated_2))))))
-| Roc_shaped_ast.Shift_right -> (Heap.Number ((I32.to_f64 ((let evaluated_1 = (U32.to_i32_wrap ((word_of (x)))) in
+| Ast.Shift_right -> (Heap.Number ((I32.to_f64 ((let evaluated_1 = (U32.to_i32_wrap ((word_of (x)))) in
 let evaluated_2 = (shift_count (y)) in
 (I32.shr_wrap (evaluated_1) (evaluated_2)))))))
-| Roc_shaped_ast.Shift_right_unsigned -> (Heap.Number ((U32.to_f64 ((let evaluated_1 = (word_of (x)) in
+| Ast.Shift_right_unsigned -> (Heap.Number ((U32.to_f64 ((let evaluated_1 = (word_of (x)) in
 let evaluated_2 = (shift_count (y)) in
 (U32.shr_zf_wrap (evaluated_1) (evaluated_2))))))))
 
 (* port-suspect 4 long-function: 44 lines (Roc line 646) *)
-let binary (machine : machine) (operator : Roc_shaped_ast.binary_operator) (left : Heap.value) (right : Heap.value) (site : Lexer.source_position) : got =
+let binary (machine : machine) (operator : Ast.binary_operator) (left : Heap.value) (right : Heap.value) (site : Lexer.source_position) : got =
 (match operator with
-| Roc_shaped_ast.Strict_equal -> (({ machine = machine; value = Heap.Boolean ((is_strictly_equal (left) (right))) } : got))
-| Roc_shaped_ast.Strict_not_equal -> (({ machine = machine; value = Heap.Boolean ((not ((is_strictly_equal (left) (right))))) } : got))
-| Roc_shaped_ast.Add -> ((add (machine) (left) (right) (site)))
+| Ast.Strict_equal -> (({ machine = machine; value = Heap.Boolean ((is_strictly_equal (left) (right))) } : got))
+| Ast.Strict_not_equal -> (({ machine = machine; value = Heap.Boolean ((not ((is_strictly_equal (left) (right))))) } : got))
+| Ast.Add -> ((add (machine) (left) (right) (site)))
 | _ -> ((match (left, right) with
 | (Heap.Number (x), Heap.Number (y)) -> (({ machine = machine; value = (arithmetic (operator) (x) (y)) } : got))
 | (Heap.Text (x), Heap.Text (y)) -> ((match operator with
-| Roc_shaped_ast.Less -> (({ machine = machine; value = Heap.Boolean ((((ordering_of_text (x) (y))) = (Inspect.Before))) } : got))
-| Roc_shaped_ast.Less_or_equal -> (({ machine = machine; value = Heap.Boolean ((((ordering_of_text (x) (y))) <> (Inspect.After))) } : got))
-| Roc_shaped_ast.Greater -> (({ machine = machine; value = Heap.Boolean ((((ordering_of_text (x) (y))) = (Inspect.After))) } : got))
-| Roc_shaped_ast.Greater_or_equal -> (({ machine = machine; value = Heap.Boolean ((((ordering_of_text (x) (y))) <> (Inspect.Before))) } : got))
+| Ast.Less -> (({ machine = machine; value = Heap.Boolean ((((ordering_of_text (x) (y))) = (Inspect.Before))) } : got))
+| Ast.Less_or_equal -> (({ machine = machine; value = Heap.Boolean ((((ordering_of_text (x) (y))) <> (Inspect.After))) } : got))
+| Ast.Greater -> (({ machine = machine; value = Heap.Boolean ((((ordering_of_text (x) (y))) = (Inspect.After))) } : got))
+| Ast.Greater_or_equal -> (({ machine = machine; value = Heap.Boolean ((((ordering_of_text (x) (y))) <> (Inspect.Before))) } : got))
 | _ -> ((fault_got (machine) (("unsupported: arithmetic on strings (a coercion)" ^ ((line_note (site)))))))))
 | _ -> ((fault_got (machine) ((let evaluated_1 = ((type_of ((machine).cells) (left))) in
 let evaluated_2 = ((type_of ((machine).cells) (right))) in

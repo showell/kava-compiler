@@ -17,7 +17,7 @@
 
 open Roc
 
-let form_text : Roc_shaped_ast.form -> string = function
+let form_text : Ast.form -> string = function
   | Ordinary -> "Ordinary"
   | Makes_instances -> "MakesInstances"
   | Method -> "Method"

@@ -17,26 +17,26 @@ let entry_step_text (step : Bytecode.entry) : Rstr.t =
 let evaluated_2 = ((U64.to_str (capture))) in
 ("CapturedBox(" ^ evaluated_1 ^ ", " ^ evaluated_2 ^ ")"))))
 
-let binary_text (operator : Roc_shaped_ast.binary_operator) : Rstr.t =
+let binary_text (operator : Ast.binary_operator) : Rstr.t =
 (match operator with
-| Roc_shaped_ast.Add -> ("Add")
-| Roc_shaped_ast.Subtract -> ("Subtract")
-| Roc_shaped_ast.Multiply -> ("Multiply")
-| Roc_shaped_ast.Divide -> ("Divide")
-| Roc_shaped_ast.Remainder -> ("Remainder")
-| Roc_shaped_ast.Power -> ("Power")
-| Roc_shaped_ast.Strict_equal -> ("StrictEqual")
-| Roc_shaped_ast.Strict_not_equal -> ("StrictNotEqual")
-| Roc_shaped_ast.Less -> ("Less")
-| Roc_shaped_ast.Less_or_equal -> ("LessOrEqual")
-| Roc_shaped_ast.Greater -> ("Greater")
-| Roc_shaped_ast.Greater_or_equal -> ("GreaterOrEqual")
-| Roc_shaped_ast.Bit_and -> ("BitAnd")
-| Roc_shaped_ast.Bit_or -> ("BitOr")
-| Roc_shaped_ast.Bit_exclusive_or -> ("BitExclusiveOr")
-| Roc_shaped_ast.Shift_left -> ("ShiftLeft")
-| Roc_shaped_ast.Shift_right -> ("ShiftRight")
-| Roc_shaped_ast.Shift_right_unsigned -> ("ShiftRightUnsigned"))
+| Ast.Add -> ("Add")
+| Ast.Subtract -> ("Subtract")
+| Ast.Multiply -> ("Multiply")
+| Ast.Divide -> ("Divide")
+| Ast.Remainder -> ("Remainder")
+| Ast.Power -> ("Power")
+| Ast.Strict_equal -> ("StrictEqual")
+| Ast.Strict_not_equal -> ("StrictNotEqual")
+| Ast.Less -> ("Less")
+| Ast.Less_or_equal -> ("LessOrEqual")
+| Ast.Greater -> ("Greater")
+| Ast.Greater_or_equal -> ("GreaterOrEqual")
+| Ast.Bit_and -> ("BitAnd")
+| Ast.Bit_or -> ("BitOr")
+| Ast.Bit_exclusive_or -> ("BitExclusiveOr")
+| Ast.Shift_left -> ("ShiftLeft")
+| Ast.Shift_right -> ("ShiftRight")
+| Ast.Shift_right_unsigned -> ("ShiftRightUnsigned"))
 
 let boolean_text (value : bool) : Rstr.t =
 (if value then (begin
@@ -69,19 +69,19 @@ let quoted_list (texts : Rstr.t Rlist.t) : Rstr.t =
 let tag_text (name : Rstr.t) (parts : Rstr.t Rlist.t) : Rstr.t =
 ((name) ^ "(" ^ ((Rstr.join_with (parts) (", "))) ^ ")")
 
-let unary_text (operator : Roc_shaped_ast.unary_operator) : Rstr.t =
+let unary_text (operator : Ast.unary_operator) : Rstr.t =
 (match operator with
-| Roc_shaped_ast.Not -> ("Not")
-| Roc_shaped_ast.Negate -> ("Negate")
-| Roc_shaped_ast.Plus -> ("Plus")
-| Roc_shaped_ast.Type_of -> ("TypeOf")
-| Roc_shaped_ast.Bit_not -> ("BitNot"))
+| Ast.Not -> ("Not")
+| Ast.Negate -> ("Negate")
+| Ast.Plus -> ("Plus")
+| Ast.Type_of -> ("TypeOf")
+| Ast.Bit_not -> ("BitNot"))
 
 let update_text (({ delta = delta; fixity = fixity; at = _; _ } : Bytecode.update) : Bytecode.update) : Rstr.t =
 begin
 let fixity_text = (match fixity with
-| Roc_shaped_ast.Prefix -> ("Prefix")
-| Roc_shaped_ast.Postfix -> ("Postfix")) in
+| Ast.Prefix -> ("Prefix")
+| Ast.Postfix -> ("Postfix")) in
 (((F64.to_str (delta))) ^ ", " ^ (fixity_text))
 end
 

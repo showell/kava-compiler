@@ -16,7 +16,7 @@ type received = { machine : Machine.machine; count : int }
 
 type combined_argument = 
 (* port-suspect 2 anonymous-record-type: named for the record combined takes as argument (Roc line 144) *)
-{ operator : Roc_shaped_ast.binary_operator; left : Heap.value; right : Heap.value; 
+{ operator : Ast.binary_operator; left : Heap.value; right : Heap.value; 
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 144) *)
 at : Lexer.source_position }
 
@@ -138,17 +138,17 @@ let ({ machine = made; id = id; _ } : Machine.placed) = (Machine.placed (machine
 (Machine.with_slot (made) (slot) (Heap.Reference (id)))
 end
 
-let unary (machine : Machine.machine) (operator : Roc_shaped_ast.unary_operator) (
+let unary (machine : Machine.machine) (operator : Ast.unary_operator) (
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 116) *)
 at : Lexer.source_position) : Machine.machine =
 begin
 let operand = (Machine.value_at (machine) (1)) in
 (match (operator, operand) with
-| (Roc_shaped_ast.Not, _) -> ((Machine.replaced (machine) (1) (Heap.Boolean ((not ((Value_rules.is_truthy (operand))))))))
-| (Roc_shaped_ast.Type_of, _) -> ((Machine.replaced (machine) (1) (Heap.Text ((Value_rules.type_of ((machine : Machine.machine).cells) (operand))))))
-| (Roc_shaped_ast.Negate, Heap.Number (number)) -> ((Machine.replaced (machine) (1) (Heap.Number ((F64.negate (number))))))
-| (Roc_shaped_ast.Plus, Heap.Number (number)) -> ((Machine.replaced (machine) (1) (Heap.Number (number))))
-| (Roc_shaped_ast.Bit_not, Heap.Number (number)) -> ((Machine.replaced (machine) (1) (Heap.Number ((Value_rules.bit_not (number))))))
+| (Ast.Not, _) -> ((Machine.replaced (machine) (1) (Heap.Boolean ((not ((Value_rules.is_truthy (operand))))))))
+| (Ast.Type_of, _) -> ((Machine.replaced (machine) (1) (Heap.Text ((Value_rules.type_of ((machine : Machine.machine).cells) (operand))))))
+| (Ast.Negate, Heap.Number (number)) -> ((Machine.replaced (machine) (1) (Heap.Number ((F64.negate (number))))))
+| (Ast.Plus, Heap.Number (number)) -> ((Machine.replaced (machine) (1) (Heap.Number (number))))
+| (Ast.Bit_not, Heap.Number (number)) -> ((Machine.replaced (machine) (1) (Heap.Number ((Value_rules.bit_not (number))))))
 | _ -> (begin
 let ({ cells = cells; machine = rest; _ } : Machine.lent) = (Machine.lent (machine)) in
 (let evaluated_2 = (Value_rules.unary ((Machine.shell (cells) (rest))) (operator) (operand) (at)) in
@@ -163,8 +163,8 @@ let combined (machine : Machine.machine) ~operator:(operator) ~left:(left) ~righ
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 145) *)
 at) : Machine.machine =
 (match operator with
-| Roc_shaped_ast.Strict_equal -> ((Machine.replaced (machine) (2) (Heap.Boolean ((Value_rules.is_strictly_equal (left) (right))))))
-| Roc_shaped_ast.Strict_not_equal -> ((Machine.replaced (machine) (2) (Heap.Boolean ((not ((Value_rules.is_strictly_equal (left) (right))))))))
+| Ast.Strict_equal -> ((Machine.replaced (machine) (2) (Heap.Boolean ((Value_rules.is_strictly_equal (left) (right))))))
+| Ast.Strict_not_equal -> ((Machine.replaced (machine) (2) (Heap.Boolean ((not ((Value_rules.is_strictly_equal (left) (right))))))))
 | _ -> (begin
 let ({ cells = cells; machine = rest; _ } : Machine.lent) = (Machine.lent (machine)) in
 (let evaluated_2 = (Value_rules.binary ((Machine.shell (cells) (rest))) (operator) (left) (right) (at)) in
@@ -174,7 +174,7 @@ let evaluated_3 =
 (Machine.with_got (rest) (evaluated_2) (evaluated_3)))
 end))
 
-let binary (machine : Machine.machine) (operator : Roc_shaped_ast.binary_operator) (
+let binary (machine : Machine.machine) (operator : Ast.binary_operator) (
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 133) *)
 at : Lexer.source_position) : Machine.machine =
 begin
@@ -407,7 +407,7 @@ let written = ({ (machine) with stack =
 end)
 | Error (Inspect.Unsupported (why)) -> ((Machine.with_fault (machine) (((why) ^ ((Value_rules.line_note (at)))))))))
 | old -> (begin
-let added = (binary ((Machine.pushed ((Machine.replaced (machine) (1) (old))) (piece))) (Roc_shaped_ast.Add) (at)) in
+let added = (binary ((Machine.pushed ((Machine.replaced (machine) (1) (old))) (piece))) (Ast.Add) (at)) in
 (if (Machine.is_running (added)) then (begin
 (Machine.with_slot (added) (slot) ((Machine.value_at (added) (1))))
 end)
@@ -419,8 +419,8 @@ end
 
 let update_answer (({ delta = delta; fixity = fixity; at = _; _ } : Bytecode.update) : Bytecode.update) (old : float) : Heap.value =
 (match fixity with
-| Roc_shaped_ast.Prefix -> (Heap.Number ((F64.plus (old) (delta))))
-| Roc_shaped_ast.Postfix -> (Heap.Number (old)))
+| Ast.Prefix -> (Heap.Number ((F64.plus (old) (delta))))
+| Ast.Postfix -> (Heap.Number (old)))
 
 let not_a_number_update (machine : Machine.machine) (current : Heap.value) (
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 401) *)
@@ -783,7 +783,7 @@ let ({ code = code; boxes = boxes; _ } : Heap.cell_environment) = (match (Heap.c
 | Heap.Environment (held) -> (held)
 | _ -> ((Crash.crash "Instructions.closure_entered: a VM closure's scope names its environment"))) in
 let entered_code = (Machine.code_of (program) (code)) in
-let ({ machine = given; count = count; _ } : received) = (if (((entered_code : Bytecode.code).form) = (Roc_shaped_ast.Method)) then (begin
+let ({ machine = given; count = count; _ } : received) = (if (((entered_code : Bytecode.code).form) = (Ast.Method)) then (begin
 (place_receiver (machine) (calling))
 end)
 else (begin
