@@ -1,0 +1,120 @@
+(* What a scope or a function declares before the ownership rules walk it:
+   ownership_scopes.mli says what each part is. Roc oracle:
+   KavaOwnershipScopes. *)
+
+open Ownership_paths
+
+let scope base names : scope = { base; count = List.length names }
+
+let shared_hold name : Ownership_facts.parameter_hold = { name; hold = Shared }
+
+(* The flow with a declared name tracked as owned when `own let` or `own
+   const` declared it, of [count] declarators: its type the declared one, or
+   a string's or a number's when a literal starts it. *)
+let owned_declared ~name ~slot ~(at : Lexer.source_position) ~count ~(init : Ast.expression option) (flow : flow) =
+  match Ownership_facts.owned_at (facts flow.walk) at.offset with
+  | None -> flow
+  | Some fact ->
+    if count > 1 then Ownership_names.refuse at "`own let` and `own const` declare one name";
+    let mode = if fact.is_fixed then Owned_const else Owned in
+    let shape : Kava_types.shape option =
+      match (fact.shape, init) with
+      | Some declared, _ -> Some declared
+      | None, Some (Text _ | Template _) -> Some Text
+      | None, Some (Number _) -> Some Number
+      | None, _ -> None
+    in
+    Ownership_names.declared ~name ~slot ~mode ~shape flow
+
+(* The flow knowing a function's parameters' holds, by its binding: the
+   reader's, or shared for each. *)
+let callee_known ~name ~slot ~(definition : 'name Ast.function_shape) (flow : flow) =
+  let holds =
+    match Ownership_facts.parameters_at (facts flow.walk) definition.position.offset with
+    | Some fact -> fact.holds
+    | None -> Long_lists.map shared_hold (Ast.parameter_names definition.parameters)
+  in
+  (match Ownership_names.variable slot with Some binding -> add_callee flow.walk binding { name; holds } | None -> ());
+  flow
+
+let hoisted_flow statements flow =
+  List.fold_left
+    (fun flow (statement : Ast.statement) ->
+      match statement with
+      | Declare (_, declarators) ->
+        let count = List.length declarators in
+        List.fold_left
+          (fun flow (declarator : Ast.declarator) ->
+            match declarator.pattern with
+            | Leaf (To_name (name, slot, at)) -> (
+              let flow = owned_declared ~name ~slot ~at ~count ~init:declarator.init flow in
+              match declarator.init with Some (Function definition) -> callee_known ~name ~slot ~definition flow | _ -> flow)
+            | _ -> flow)
+          flow declarators
+      | Function_declaration { definition; slot } -> callee_known ~name:definition.name ~slot ~definition flow
+      | _ -> flow)
+    flow statements
+
+(* The binding of a function's parameter numbered [number], when that
+   parameter is a name. *)
+let parameter_binding (definition : 'name Ast.function_shape) number =
+  match definition.parameters.binding with
+  | Plain -> if number < List.length definition.parameters.names then Some (Binding.nth definition.base number) else None
+  | Patterned { items; rest } -> (
+    let leaf =
+      match List.nth_opt items number with
+      | Some (item : Ast.defaulted_pattern) -> Some item.pattern
+      | None -> if number = List.length items then rest else None
+    in
+    match leaf with Some (Leaf (To_name (_, Local { hops = 0; binding; _ }, _))) -> Some binding | _ -> None)
+
+let parameters_tracked (definition : 'name Ast.function_shape) (fact : Ownership_facts.parameters option) lent_items (flow : flow) : flow =
+  let holds, shapes = match fact with Some fact -> (fact.holds, fact.shapes) | None -> ([], []) in
+  let holds = if holds = [] then Long_lists.map shared_hold (Ast.parameter_names definition.parameters) else holds in
+  let owner = Binding.to_int definition.base in
+  let _, path =
+    List.fold_left
+      (fun (number, path) (held : Ownership_facts.parameter_hold) ->
+        let declared =
+          match List.find_opt (fun (typed : Ownership_facts.parameter_typing) -> typed.name = held.name) shapes with Some typed -> typed.shape | None -> None
+        in
+        let mode, shape =
+          match (held.hold, (lent_items : Ownership_holds.visiting option)) with
+          | Shared, Some visited when List.mem number visited.numbers -> (Part visited.container, visited.shape)
+          | Shared, _ -> (Plain, declared)
+          | Owned, _ -> (Owned, declared)
+          | Lent, _ -> (Lent_parameter, declared)
+          | In_out, _ -> (In_out, declared)
+        in
+        let path =
+          match (mode, parameter_binding definition number) with
+          | Plain, _ | _, None -> path
+          | _, Some binding -> with_tracked path { binding; name = held.name; mode; status = Live; owner; shape }
+        in
+        (number + 1, path))
+      (0, flow.path) holds
+  in
+  { flow with path }
+
+let rec items_declared (code : Ast.pattern) ~container ~shape (flow : flow) : flow =
+  match code with
+  | Leaf (To_name (name, slot, _)) ->
+    if Ownership_holds.is_value shape then flow else Ownership_names.declared ~name ~slot ~mode:(Part container) ~shape flow
+  | Leaf _ -> flow
+  | Array_pattern (items, rest) ->
+    let inner_shape = Ownership_holds.reached_shape shape Item in
+    let flow =
+      List.fold_left
+        (fun flow (item : Ast.array_item) ->
+          match item with Item { pattern; _ } -> items_declared pattern ~container ~shape:inner_shape flow | Hole -> flow)
+        flow items
+    in
+    (match rest with Some inner -> items_declared inner ~container ~shape:None flow | None -> flow)
+  | Object_pattern (properties, rest) ->
+    let flow =
+      List.fold_left
+        (fun flow (property : Ast.property_pattern) ->
+          items_declared property.value.pattern ~container ~shape:(Ownership_holds.reached_shape shape (Field property.key)) flow)
+        flow properties
+    in
+    (match rest with Some inner -> items_declared inner ~container ~shape:None flow | None -> flow)
