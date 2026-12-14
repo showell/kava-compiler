@@ -1,5 +1,5 @@
 -- name_lint.shale: the mechanical parts of the naming doctrine, over the
--- hand-owned OCaml in front_end/, commands/, checks/ and middle/ (every .ml, subfolders
+-- hand-owned OCaml in front_end/, commands/, checks/, middle/ and wasm/ (every .ml, subfolders
 -- included). From the repository's root:
 --
 --   shale scripts/name_lint.shale
@@ -38,7 +38,7 @@
 const WHO = "scripts/name_lint.shale"
 -- without_comments, shared with fault_texts.shale.
 use("./ocaml_comments.shale")
-const FOLDERS = {"front_end", "commands", "checks", "middle"}
+const FOLDERS = {"front_end", "commands", "checks", "middle", "wasm"}
 
 -- "<file> <name>" -> why it is allowed. Exact, never patterns.
 function allowed()

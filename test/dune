@@ -91,3 +91,12 @@
  (modules test_items)
  (libraries roc vm)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
+
+; The wasm backend's encoder (wasm/): Wasm.roc's and Names.roc's expects
+; ported, the same input and the same bytes, and the encoder's and Code's
+; own rules. It prints `ENCODE: N of N cases`.
+(test
+ (name test_wasm_encode)
+ (modules test_wasm_encode)
+ (libraries wasm_backend)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))

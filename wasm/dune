@@ -1,0 +1,14 @@
+; The wasm backend (the design's W1 and on). Its first layer writes a valid
+; wasm binary from a typed module description: Leb (LEB128), the number
+; kinds (Wasm_i32, Wasm_i64, Wasm_f64), the index spaces (Func_index and its
+; kin, each made by Index_space), Value_type, Block_type, Memory_argument,
+; Numeric_op, Wasm_instr (the binary's instructions), Code (the lowering's
+; builder, its branches by label), Wasm_module (a module's description) and
+; Encode (the binary). Held by test/test_wasm_encode.ml (roc-js-interpreter
+; wasm/roc/Wasm.roc's and Names.roc's expects) and by
+; scripts/wasm_validate.shale (node's WebAssembly.validate and runs).
+; Wrapped, so its short names (Code, Encode, Leb) stay inside it. It
+; depends on no library: the standard library alone.
+(library
+ (name wasm_backend)
+ (flags (:standard -w +a-4-9-30-40-41-42-44-45-70 -warn-error +a)))
