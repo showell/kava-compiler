@@ -171,6 +171,29 @@ let rlist_tests () =
   check "drop_last" (items (Rlist.drop_last small 2) = [ 1; 2; 3 ]);
   check "drop_last, all" (items (Rlist.drop_last small 5) = []);
   check "drop_last, past" (items (Rlist.drop_last small 10) = []);
+  (* drop_last pops a stack's last items in place of copying the rest: the
+     list it gives is the one appends to that length build, shape and all
+     (structural `=` reads the trie), across the tail, the first level and
+     the root's growth at 1056 and 32800; then it is appended to again. *)
+  List.iter
+    (fun (n, dropped) ->
+      let kept = n - dropped in
+      let popped = Rlist.drop_last (Rlist.of_list (ints n)) dropped in
+      check (Printf.sprintf "drop_last %d of %d is the list built to %d" dropped n kept) (popped = Rlist.of_list (ints kept));
+      check (Printf.sprintf "drop_last %d of %d, then an append" dropped n) (Rlist.append popped kept = Rlist.of_list (ints (kept + 1))))
+    [ (1, 1); (2, 1); (32, 1); (33, 1); (34, 2); (64, 1); (65, 1); (65, 33); (1056, 1); (1057, 1); (1057, 2); (1089, 33); (1100, 100);
+      (32800, 1); (32801, 1); (32801, 2); (33000, 300) ];
+  (* Pop one at a time from 1100 down to 0, each step the list built to its length. *)
+  let shrinking = ref (Rlist.of_list (ints 1100)) in
+  let every_pop_canonical = ref true in
+  for kept = 1099 downto 0 do
+    shrinking := Rlist.drop_last !shrinking 1;
+    if !shrinking <> Rlist.of_list (ints kept) then every_pop_canonical := false
+  done;
+  check "drop_last 1, from 1100 down to 0, is the list built to each length" !every_pop_canonical;
+  let shared = Rlist.of_list (ints 1057) in
+  let _ = Rlist.drop_last shared 2 in
+  check "drop_last leaves the list it was given as it was" (shared = Rlist.of_list (ints 1057));
   check "drop_if" (items (Rlist.drop_if small (fun x -> x mod 2 = 0)) = [ 1; 3; 5 ]);
   check "repeat" (items (Rlist.repeat 7 3) = [ 7; 7; 7 ]);
   check "repeat 0" (items (Rlist.repeat 7 0) = []);

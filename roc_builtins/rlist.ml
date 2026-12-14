@@ -223,7 +223,61 @@ let drop_first t n = sublist t ~start:n ~len:t.count
 (* Roc's List.take_first: the first [n] items, or all of them when fewer. *)
 let take_first t n = sublist t ~start:0 ~len:n
 
-let drop_last t n = sublist t ~start:0 ~len:(if t.count <= n then 0 else t.count - n)
+(* The trie below [node] (at [level]) without its last leaf, or None when
+   that leaf was all it held; [count] is the list's length before the pop,
+   whose item [count - 2] is the last the trie keeps. Arrays are as long as
+   their children, as append leaves them, so the shape stays canonical. *)
+let rec pop_tail count level node =
+  match node with
+  | Leaf _ -> invalid_arg "Rlist.pop_tail: a leaf above level 0"
+  | Branch kids ->
+    let index = ((count - 2) lsr level) land 31 in
+    if level > 5 then
+      match pop_tail count (level - 5) kids.(index) with
+      | Some child ->
+        let copy = Array.sub kids 0 (index + 1) in
+        copy.(index) <- child;
+        Some (Branch copy)
+      | None -> if index = 0 then None else Some (Branch (Array.sub kids 0 index))
+    else if index = 0 then None
+    else Some (Branch (Array.sub kids 0 index))
+
+(* The leaf holding item [i], which lies in the trie (below the tail). *)
+let leaf_at t i =
+  let rec walk node level =
+    match node with
+    | Branch kids -> walk kids.((i lsr level) land 31) (level - 5)
+    | Leaf items -> items
+  in
+  walk t.root t.shift
+
+(* The list without its last item, O(log n) (a persistent vector's pop):
+   the tail shrinks, or, at its last item, the trie's last leaf becomes the
+   tail; the shape is the one appends to that length give. Not empty. *)
+let pop t =
+  if t.count = 1 then empty
+  else if t.count - tail_offset t.count > 1 then { t with count = t.count - 1; tail = Array.sub t.tail 0 (Array.length t.tail - 1) }
+  else
+    let tail = leaf_at t (t.count - 2) in
+    let root = match pop_tail t.count t.shift t.root with Some root -> root | None -> Branch [||] in
+    match root with
+    | Branch [| only |] when t.shift > 5 -> { count = t.count - 1; shift = t.shift - 5; root = only; tail }
+    | _ -> { t with count = t.count - 1; root; tail }
+
+(* The list without its last [n] items: [n] pops when they are fewer than
+   the items kept, so a stack's pop costs O(log n), not a copy of the stack;
+   otherwise the kept items appended again. *)
+let drop_last t n =
+  if n <= 0 then t
+  else if t.count <= n then empty
+  else if n <= t.count - n then begin
+    let out = ref t in
+    for _ = 1 to n do
+      out := pop !out
+    done;
+    !out
+  end
+  else sublist t ~start:0 ~len:(t.count - n)
 
 let drop_if t predicate =
   let out = ref empty in
