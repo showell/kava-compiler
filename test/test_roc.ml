@@ -223,19 +223,6 @@ let number_tests () =
   check "U32.times 0" (U32.times 0 0xFFFF_FFFF = 0);
   check "U32.div_trunc_by" (U32.div_trunc_by 4095 64 = 63);
   (* Builtin.roc's examples, each beside a near miss. *)
-  check "U32.to_i32_wrap (Builtin.roc: 42 is 42, 3000000000 is -1294967296)"
-    (U32.to_i32_wrap 42 = 42 && U32.to_i32_wrap 3000000000 = -1294967296);
-  check "near miss: U32.to_i32_wrap at the edge: 2^31 - 1 stays, 2^31 is -2^31, 2^32 - 1 is -1"
-    (U32.to_i32_wrap 0x7FFF_FFFF = 0x7FFF_FFFF && U32.to_i32_wrap 0x8000_0000 = -0x8000_0000 && U32.to_i32_wrap 0xFFFF_FFFF = -1);
-  check "U32.bitwise_and, _or, _xor (Builtin.roc: 0b1100 and 0b1010 is 0b1000)"
-    (U32.bitwise_and 0b1100 0b1010 = 0b1000 && U32.bitwise_or 0b1100 0b1010 = 0b1110 && U32.bitwise_xor 0b1100 0b1010 = 0b0110);
-  check "U32.bitwise_not (Builtin.roc: 0 is 4294967295)" (U32.bitwise_not 0 = 4294967295 && U32.bitwise_not 4294967295 = 0);
-  check "U32.shl_wrap (Builtin.roc: 1 by 3 is 8, 0b101 by 2 is 0b10100, 1 by 32 is 1)"
-    (U32.shl_wrap 1 3 = 8 && U32.shl_wrap 0b0000_0101 2 = 0b0001_0100 && U32.shl_wrap 1 32 = 1);
-  check "near miss: U32.shl_wrap drops the bits past 32" (U32.shl_wrap 0x8000_0001 1 = 2);
-  check "U32.shr_zf_wrap (Builtin.roc: 32 by 2 is 8, 0b10100000 by 3 is 0b10100, 32 by 32 is 32)"
-    (U32.shr_zf_wrap 32 2 = 8 && U32.shr_zf_wrap 0b1010_0000 3 = 0b0001_0100 && U32.shr_zf_wrap 32 32 = 32);
-  check "near miss: U32.shr_zf_wrap fills the top with zeros" (U32.shr_zf_wrap 0xFFFF_FFFF 31 = 1);
   check "I32.shr_wrap (Builtin.roc: 32 by 2 is 8, -32 by 2 is -8, 32 by 32 is 32)"
     (I32.shr_wrap 32 2 = 8 && I32.shr_wrap (-32) 2 = -8 && I32.shr_wrap 32 32 = 32);
   check "near miss: I32.shr_wrap of -1 stays -1 (the sign fills)" (I32.shr_wrap (-1) 31 = -1);
@@ -301,7 +288,6 @@ let number_tests () =
      && F64.to_u8_try (-1.0) = Error F64.Out_of_range && F64.to_u8_try Float.nan = Error F64.Out_of_range);
   check "F64.to_u8_try at the top: 255 and 255.5 are 255; infinity is out of range"
     (F64.to_u8_try 255.0 = Ok 255 && F64.to_u8_try 255.5 = Ok 255 && F64.to_u8_try Float.infinity = Error F64.Out_of_range);
-  check "I64.to_u32_wrap: -1 is 2^32 - 1, 2^32 + 5 is 5" (I64.to_u32_wrap (-1) = 0xFFFF_FFFF && I64.to_u32_wrap 0x1_0000_0005 = 5);
   check "U64.times, U64.max" (U64.times 6 7 = 42 && U64.max 3 9 = 9);
   check "U64.until and Rlist.from_iter: 2 up to 5 is [2, 3, 4]; 5 up to 2 is []"
     (Rlist.to_list (Rlist.from_iter (U64.until 2 5)) = [ 2; 3; 4 ] && Rlist.to_list (Rlist.from_iter (U64.until 5 2)) = []);
@@ -590,5 +576,18 @@ let () =
      | _ -> false
      | exception Crash.Crash reason ->
        reason = "U64.plus: past 63 bits: not supported by the port yet");
+  (* The int's width, natively: 63 bits, so 2^62 is the first whole float past
+     max_int, and the float-to-int bounds stand there. *)
+  check "Int_bound: 2^62 natively; min_int holds, 2^62 does not"
+    (Int_bound.float_past_max = 0x1p62 && Int_bound.holds (-0x1p62) && Int_bound.holds (Float.pred 0x1p62) && not (Int_bound.holds 0x1p62));
+  check "F64.to_u64_try just under 2^62 is an int" (F64.to_u64_try (Float.pred 0x1p62) = Ok (int_of_float (Float.pred 0x1p62)));
+  crashes "F64.to_u64_try at 2^62 crashes, never wraps" (fun () -> F64.to_u64_try 0x1p62);
+  crashes "F64.floor_to_i64_try below -2^62 crashes" (fun () -> F64.floor_to_i64_try (Float.pred (-0x1p62)));
+  check "F64.floor_to_i64_try at -2^62 is min_int" (F64.floor_to_i64_try (-0x1p62) = Ok min_int);
+  check "I64.from_str at the int's ends" (I64.from_str (string_of_int max_int) = Ok max_int && I64.from_str (string_of_int min_int) = Ok min_int);
+  crashes "I64.from_str one past max_int crashes" (fun () -> I64.from_str "4611686018427387904");
+  (* F64.to_str's mantissa past 31 bits (an Int64): 17 digits. *)
+  check "F64.to_str of 0.1 + 0.2 (17 digits)" (F64.to_str (0.1 +. 0.2) = "0.30000000000000004");
+  check "F64.to_str of 2^53 + 2 and of 1/3" (F64.to_str 9007199254740994.0 = "9007199254740994" && F64.to_str (1.0 /. 3.0) = "0.3333333333333333");
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1

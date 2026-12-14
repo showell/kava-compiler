@@ -61,14 +61,15 @@ type to_u64_try_error = Out_of_range
 (* Roc's F64.to_u64_try: truncated toward zero, `Err(OutOfRange)` for NaN,
    the infinities, and a truncated value below 0 or at or past 2^64
    (Builtin.roc's `to_u64_try`, numeric_conversions.zig's floatToIntTry: so
-   -0.5 is Ok(0)). The port's U64 is below 2^62 (docs/builtins.md), so a
-   value from 2^62 up to 2^64 is refused, Crash.past_63_bits, not wrapped. *)
+   -0.5 is Ok(0)). The port's U64 is an int (docs/builtins.md), so a value
+   from the int's top (Int_bound: 2^62 natively) up to 2^64 is refused,
+   Crash.past_63_bits, not wrapped. *)
 let to_u64_try (a : t) : (int, to_u64_try_error) result =
   if not (Float.is_finite a) then Error Out_of_range
   else
     let truncated = Float.trunc a in
     if truncated < 0.0 || truncated >= 0x1p64 then Error Out_of_range
-    else if truncated >= 0x1p62 then Crash.past_63_bits "F64.to_u64_try"
+    else if not (Int_bound.holds truncated) then Crash.past_63_bits "F64.to_u64_try"
     else Ok (int_of_float truncated)
 
 (* Builtin.roc's to_u8_try: truncated toward zero, `Err(OutOfRange)` for
@@ -88,13 +89,14 @@ type floor_to_i64_try_error = Out_of_range
 
 (* Builtin.roc's floor_to_i64_try: F64.to_i64_try of the floor,
    `Err(OutOfRange)` for NaN, the infinities and a floor outside -2^63 to
-   2^63 - 1; from 2^62 out the port crashes past 63 bits. *)
+   2^63 - 1; past the int's range (Int_bound: ±2^62 natively) the port
+   crashes past 63 bits. *)
 let floor_to_i64_try (a : t) : (int, floor_to_i64_try_error) result =
   if not (Float.is_finite a) then Error Out_of_range
   else
     let floored = Float.floor a in
     if floored < -0x1p63 || floored >= 0x1p63 then Error Out_of_range
-    else if floored < -0x1p62 || floored >= 0x1p62 then Crash.past_63_bits "F64.floor_to_i64_try"
+    else if not (Int_bound.holds floored) then Crash.past_63_bits "F64.floor_to_i64_try"
     else Ok (int_of_float floored)
 
 (* The shortest digits that read back as [x] (positive, finite, not 0), with
@@ -104,22 +106,23 @@ let shortest x =
      the closest, then its neighbours a unit apart in the last digit. Beside a
      power of two the gap below is half the gap above, so the closest can
      miss while a neighbour reads back (2^-24 is 5.960464477539063e-8). Each
-     is an integer mantissa times 10 to a scale. *)
+     is an integer mantissa times 10 to a scale. The mantissa is an Int64:
+     17 digits pass a 31- or 32-bit int (wasm_of_ocaml, js_of_ocaml). *)
   let reads_back (mantissa, scale) =
-    mantissa > 0 && float_of_string (Printf.sprintf "%de%d" mantissa scale) = x
+    mantissa > 0L && float_of_string (Printf.sprintf "%Lde%d" mantissa scale) = x
   in
   let rec try_precision p =
     let text = Printf.sprintf "%.*e" (p - 1) x in
     let at_e = String.index text 'e' in
-    let mantissa = int_of_string (String.concat "" (String.split_on_char '.' (String.sub text 0 at_e))) in
+    let mantissa = Int64.of_string (String.concat "" (String.split_on_char '.' (String.sub text 0 at_e))) in
     let scale = int_of_string (String.sub text (at_e + 1) (String.length text - at_e - 1)) - (p - 1) in
-    let candidates = [ (mantissa, scale); (mantissa - 1, scale); (mantissa + 1, scale) ] in
+    let candidates = [ (mantissa, scale); (Int64.pred mantissa, scale); (Int64.succ mantissa, scale) ] in
     match List.find_opt reads_back candidates with
     | Some found -> found
     | None -> if p < 17 then try_precision (p + 1) else (mantissa, scale)
   in
   let mantissa, scale = try_precision 1 in
-  let digits = string_of_int mantissa in
+  let digits = Int64.to_string mantissa in
   let rec trimmed n = if n > 1 && digits.[n - 1] = '0' then trimmed (n - 1) else n in
   let count = String.length digits in
   (String.sub digits 0 (trimmed count), scale + count - 1)

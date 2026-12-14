@@ -48,6 +48,12 @@ let above digits limit =
    gives Err(Bad_num_str) for any other text, as Roc does. *)
 type from_str_error = Bad_num_str
 
+(* min_int's digits without its sign: the int's width is the target's
+   (2^62 natively, 2^31 under js_of_ocaml, 2^30 under wasm_of_ocaml). *)
+let min_int_magnitude =
+  let text = string_of_int min_int in
+  String.sub text 1 (String.length text - 1)
+
 let from_str s : (int, from_str_error) result =
   let n = String.length s in
   let start = if n > 0 && (s.[0] = '-' || s.[0] = '+') then 1 else 0 in
@@ -101,11 +107,9 @@ let from_str s : (int, from_str_error) result =
       let from = first_nonzero 0 in
       let magnitude = String.sub all from (String.length all - from) in
       if above magnitude (if negative then "9223372036854775808" else "9223372036854775807") then Error Bad_num_str
-      else if above magnitude (if negative then "4611686018427387904" else "4611686018427387903") then
+      else if above magnitude (if negative then min_int_magnitude else string_of_int max_int) then
         Crash.past_63_bits ("I64.from_str of " ^ s)
-      else if negative && magnitude = "4611686018427387904" then Ok min_int
+      else if negative && magnitude = min_int_magnitude then Ok min_int
       else if negative then Ok (- int_of_string magnitude)
       else Ok (int_of_string magnitude)
 
-(* The low 32 bits, as a U32 (two's complement for a negative, as Roc's). *)
-let to_u32_wrap (a : t) = a land 0xFFFF_FFFF
