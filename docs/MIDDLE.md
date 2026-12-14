@@ -473,8 +473,11 @@ strip and checked outputs (at roc-js-interpreter 9dd69e88: 1335 Found, 199
 refused, of which 67 by U3's steps: tree 20, expects 7, found 40). The compare above grows as U3 lands: `.take(` and the
 ownership refusals move from "later layer" to compared.
 
-**U3 after the u3-compare lane: transpiled, built, compared.** U3's nine
-modules are in `generated/` with U1+U2 and the Roc-shaped Ast (below),
+**U3 after the u3-compare lane: transpiled, built, compared.** (History:
+the middle-5-6 lane replaced this generated U3 with the hand one,
+middle/ownership*.ml and middle/expects_read_only.ml, which the found
+compare now reads, and deleted generated/ at f490236.) U3's nine
+modules were in `generated/` with U1+U2 and the Roc-shaped Ast (below),
 written in one run; the names check holds 8694 reads, 0 mismatches. The
 found compare (gates.shale's `FOUND`, docs/GATES.md): 1459 of 1534 match
 (1335 Founds, 124 refusals: tokens 3, reader 54, tree 20, expects 7, found
@@ -544,7 +547,7 @@ header says so:
   it); test/test_roc_shaped.ml holds that, and each reshaping beside its
   near miss. Planted: a while's Test_first and Test_after swapped, and a
   block's capture inverted; each failed it, the first line named. The
-  found compare holds much less of the converter: only what U3 reads and
+  found compare held much less of the converter, until the hand U3 read the tree itself: only what U3 reads and
   a Found shows (scopes, slots, catch bindings).
 - Its cost, about 6 s where the hand printer takes 0.5 s: the generated
   printer's `out` is a Str appended a line at a time, quadratic in a

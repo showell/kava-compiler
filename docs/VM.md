@@ -19,6 +19,11 @@ oracle byte for byte, cut over, improve by hand.
 Everything below was read at roc-js-interpreter 4ed59954 (the oracles'
 commit then; they are at f7166ccb now, oracles/vm/MANIFEST) and
 kava-compiler a396c5a, but where a section says otherwise.
+**History.** The transpiler (transpiler/), port/ and generated/ that this
+doc names were deleted with the scaffolding at f490236, as were the
+probes (scripts/probe_kava.shale) and scripts/transpile.shale; they stay
+in git history. Where this doc speaks of them in the present, it records
+the lane that used them.
 
 **Where the VM lives now.** The modules the transpiler wrote (Heap,
 Inspect, ValueRules, Bytecode, Compile, ArrayRules, CollectionRules,
@@ -253,7 +258,7 @@ and 103 refusals to `.out`, 6 rails to their stops, and every program's
 checks that every program of the playground list the refresh read has its
 oracle.
 
-## 4. The probe
+## 4. The probe (history: deleted at f490236)
 
 `shale scripts/probe_kava.shale unit=vm` (committed with this doc, but as
 committed it stops at the `=>` blocker below; the 176 refusals need the

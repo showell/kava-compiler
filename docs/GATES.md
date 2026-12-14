@@ -108,10 +108,9 @@ a template piece's column one past its `}`, and New_line on every `)`;
 each failed it, naming the token and the rule. Later, the punctuator rule:
 `==` taken out of the lexer's list (so `x == y` lexed `=` `=`) failed it
 at js/tests/refused/loose-equality.js. And for every input, its faults
-included: `Lexer.spanned_tokens`, the tokens the middle reads, gives what
-`Lexer.tokens` gives, field for field, each span starting at its token's
-byte (planted: one span started a byte late, failed naming the token) and
-ending at its `end_offset`; and each token's `end_offset` is the byte past
+included: each token's `offset` is its first byte (until F5 dropped it in
+the middle-5-6 lane, `Lexer.spanned_tokens` was held to `Lexer.tokens`
+here, its spans planted a byte late once); and each token's `end_offset` is the byte past
 its spelling as the source shows it, found from the text, not the lexer
 (docs/MIDDLE_TYPES.md, F6; planted: a `(`'s
 `end_offset` one byte too far, failed naming the token and both bytes).
@@ -500,7 +499,7 @@ The steps' order is
 scripts/found_format.shale's `FOUND_STEPS`, their one home: gates.shale
 passes it to the driver, and the middle oracles gate holds FoundLines.roc's
 `Step` to it. gates.shale's `FOUND` holds the summary line exactly.
-Planted once each, on the generated U3: the bridge turning every local
+Planted once each, on the generated U3, before the hand U3 (middle/ownership*.ml) replaced it: the bridge turning every local
 slot Undeclared (failed, programs named with their moves and appends
 lost); the printer
 writing take-calls for takes (failed, the take programs named); every

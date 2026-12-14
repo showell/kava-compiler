@@ -50,7 +50,7 @@ proved and a later layer reads, and both are named.
 | F6's whole-node offsets on the ten trap-wrapping nodes only? | Yes | No other node's end is read |
 | Keep Arity's deferred report? | Yes | So the refusal texts match the oracle |
 | `output` keeps the whole reader state until U9? | Yes | U9 is where its readers are written, so U9 narrows it |
-| When do F5, F1 and F6's node offsets land? | Together with hand-written U1 to U3 | Generated U1 to U3 (and generated/roc_shaped_ast_lines.ml) build Lexer.source_position from a bare line and column, through port/cut_over_shapes.txt's `TokenPlace`; a field filled there would be invented. Once U1 to U3 are hand-written, the middle's generated code constructs no position; the VM's generated runtime still builds one (generated/instructions.ml, `rethrown`'s throw site) until the VM's cutover |
+| When do F5, F1 and F6's node offsets land? | Together with hand-written U1 to U3 (landed: the middle-5-6 lane) | The generated U1 to U3 built Lexer.source_position from a bare line and column, so a field filled there would have been invented. The hand U1 to U3 replaced them, and the transpiler, port/ and generated/ were deleted (f490236); no code builds a position but the front end's, and the VM's throw place is its own type (Run_status.throw_place) |
 | What span does a node the class desugaring builds take (a `Call` or `Member` with no written text)? | The class keyword token's span | As F1 keeps the class keyword's line and column for its messages |
 
 ---
@@ -149,11 +149,11 @@ Roc-shaped converter drops F1, F2, F3 and F6's fields.
   tree invariants).
 - **F4 (with U7):** the token at each clause node's position is the one
   expected.
-- **F5:** `offset = spanned.start` for every token.
+- **F5:** every token's `offset` is its first byte (gate 3's token
+  invariants).
 - **F6:** each token's `end_offset` is the byte past its spelling as the
-  source shows it, found from the text alone, not from the lexer; and it
-  equals its span's end from `Lexer.spanned_tokens` (both in gate 3's token
-  invariants, checks/check_token_invariants.ml). On every trap in the corpus, a node's
+  source shows it, found from the text alone, not from the lexer (gate 3's
+  token invariants, checks/check_token_invariants.ml). On every trap in the corpus, a node's
   `start_offset` equals what the Roc's `left_start`, `object_start` or
   `store_parts` finds, and its `end_offset` equals `right_end`'s: that
   compare needs the traps, so it lands with U5 and U8. Until then gate 3's

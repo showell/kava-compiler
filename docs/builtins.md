@@ -12,6 +12,11 @@ calls it fails to compile.
 the pinned Roc, 0.1.0_RC1 (commit `15177e91`), in
 `src/build/roc/Builtin.roc` unless another file is named. A declaration
 with no body there is implemented in Zig, under `src/builtins/`.
+**History.** The transpiler (transpiler/), port/ and generated/ that this
+doc names were deleted with the scaffolding at f490236, as were the
+probes (scripts/probe_kava.shale) and scripts/transpile.shale; they stay
+in git history. Where this doc speaks of them in the present, it records
+the lane that used them.
 
 **Error tags.** Each builtin that can fail has its own error type in
 OCaml, an ordinary variant named for the builtin, whose constructor is
