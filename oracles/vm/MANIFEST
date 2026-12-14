@@ -1,11 +1,11 @@
 kava-vm-oracles 1
-commit	f7166ccb669c8d15b150bb6e95c07771e0ee704b
+commit	b7b17a314cf8e21f215e7d33129f548c9e3a7b80
 branch	master
 js-vm	757eb71c8a39eec4
 js-canvas	d855892ad688c040
 inputs	211
 files	981
-digest	11374dfa9b5b84c29cdf28462cace6f4
+digest	1ab9b95153565d5db1d84b6b2abffc28
 out-exit-0	87
 out-exit-1	109
 counts	152
@@ -16,8 +16,8 @@ extras	9
 playground-kava	2
 playground-console	9
 playground-canvas	9
-middle-commit	f7166ccb669c8d15b150bb6e95c07771e0ee704b
-middle-digest	c85c946a1f776679d2a1c40d72c2a21a
+middle-commit	b7b17a314cf8e21f215e7d33129f548c9e3a7b80
+middle-digest	a1a4a863a529d25c736d64955dfedb21
 strips-watched	kava/roc
 places-dump	2fffcc41cf3e71c3
 places-printer	oracles/roc/PlacesDump.roc	3b6bae520c83090b22f43cf24b157ec9f6cc6dc8
