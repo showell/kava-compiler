@@ -1,0 +1,151 @@
+(* What a way through the program knows for the ownership rules: each
+   variable's state on a path, two ways joined where they meet, a loop's
+   head settled and a `catch`'s start; and what the walk gathers whatever
+   way it takes. Roc oracle: KavaOwnershipPaths and KavaOwnershipTypes
+   (kava/roc/KavaOwnershipPaths.roc, KavaOwnershipTypes.roc).
+
+   A variable is its binding (docs/MIDDLE_TYPES.md, F7): Resolve gives it,
+   so no walk keeps a scope stack to place a name. A scope is its node's
+   base and its names' count: its bindings are the [count] from [base]. *)
+
+(* Spent at a line, or maybe spent (on some way here) at a line; the line is
+   for messages. *)
+type status = Live | Spent of int | Maybe_spent of int
+
+(* The container an item is lent by: its name, for messages, and its
+   binding, which says which container it is. *)
+type container = { name : string; binding : Binding.t }
+
+(* How a variable is held; [Part] is an item lent by a container, a loop's
+   item or a callback's parameter over its items. *)
+type mode = Plain | Owned | Owned_const | In_out | Lent_parameter | Part of container
+
+(* A variable the path tracks: its binding, name, hold, status, the function
+   it belongs to (by [function_scope]) and its declared type. *)
+type tracked = { binding : Binding.t; name : string; mode : mode; status : status; owner : int; shape : Kava_types.shape option }
+
+type path
+
+val empty_path : path
+
+(* A scope a node opens: its base and how many names it declares. *)
+type scope = { base : Binding.t; count : int }
+
+(* A function the program declares, by its binding: its name and its
+   parameters' holds. *)
+type callee = { name : string; holds : Ownership_facts.parameter_hold list }
+
+(* What the walk gathers whatever way it takes: one record for the whole
+   walk, never forked, since every branch hands it on to the next. *)
+type gathered
+
+(* Where the walk stands: what it gathers, the function it is in (its
+   scope's base as an int; [top_level] outside every function), and the
+   bases of the scopes open around it. *)
+type walk = private { gathered : gathered; function_scope : int; open_scopes : Set.Make(Int).t }
+
+(* The walk at a place: its path, and where it stands. *)
+type flow = { path : path; walk : walk }
+
+type jump_kind = Breaks | Continues
+type jump = { kind : jump_kind; label : Ast.label option; path : path }
+
+(* Where a statement leaves: the path that falls out of it, if any, and its
+   jumps, in order. *)
+type out = { falls : path option; jumps : jump list }
+
+(* One pass of a loop from its head: the paths that leave the loop, those
+   that come back to its head, and how the pass ended. *)
+type pass = { leaving_paths : path list; back_paths : path list; out : out }
+
+val top_level : int
+
+(* The walk at a program's start: nothing gathered, at the top level, no
+   scope open. [binding_count] is the program's (Resolve's). *)
+val started : Ownership_facts.facts -> binding_count:int -> walk
+
+val facts : walk -> Ownership_facts.facts
+
+(* The walk inside a scope: the scope open, its bindings known as its. *)
+val scope_entered : walk -> scope -> walk
+
+(* The walk inside a function whose scope has this base. *)
+val in_function : walk -> Binding.t -> walk
+
+val tracked : path -> Binding.t -> tracked option
+val with_tracked : path -> tracked -> path
+
+(* Whether some variable on the path satisfies [test]. *)
+val exists : path -> (tracked -> bool) -> bool
+
+val status_join : status -> status -> status
+
+(* Two ways met: each variable spent on both is spent, one spent on one of
+   them only maybe spent; a variable on both keeps the left's record. *)
+val join : path -> path -> path
+val join_all : path -> path list -> path
+
+(* The paths joined, or None when there are none. *)
+val join_falls : path list -> path option
+
+(* Whether two paths track the same variables with the same statuses. *)
+val is_same : path -> path -> bool
+
+(* The out without the variables of [scope], which it has left. *)
+val prune_out : out -> scope -> out
+
+val falling : flow -> out
+
+(* The flow a statement after [out] starts from, when one falls there. *)
+val next_flow : out -> walk -> flow option
+
+(* The flow with the variable spent at [line], on its path and among those
+   spent anywhere. *)
+val spend : flow -> tracked -> line:int -> flow
+
+(* The path with the variable live again: given a new value. *)
+val renew : path -> Binding.t -> path
+
+(* Two ways an expression may take, joined: [other]'s, its path joined. *)
+val either : flow -> flow -> flow
+
+val falls_paths : out -> path list
+
+val continue_paths : int list -> jump list -> path list
+val jumps_kept : int list -> jump list -> jump list
+
+(* A loop, its head's path settled: [pass] walks one pass from the head to
+   the head again. Each pass starts from the moves and takes gathered at
+   entry, since it meets the same ones again. *)
+val loop_out : entry:flow -> labels:int list -> pass:(flow -> pass) -> out
+
+(* How many variables have been spent anywhere so far: a `try` notes it
+   before its block. *)
+val spent_count : walk -> int
+
+(* Where a `catch` starts: any way out of its block, and each variable
+   spent in it since [spent_before] (of a scope still open at the `try`)
+   maybe spent, since a throw may come from anywhere in it. *)
+val caught_path : tried:out -> flow:flow -> spent_before:int -> path
+
+(* The gathered moves, appends and takes, each once. *)
+val add_move : walk -> Lexer.source_position -> unit
+val add_append : walk -> Ownership_facts.append -> unit
+val add_take : walk -> Ownership_facts.take -> unit
+val found : walk -> Ownership_facts.found
+
+(* The functions the program declares, by binding. *)
+val add_callee : walk -> Binding.t -> callee -> unit
+val callee : walk -> Binding.t -> callee option
+
+(* The functions' parameters' holds matched to a function, by offset. *)
+val add_matched : walk -> int -> unit
+val is_matched : walk -> int -> bool
+
+(* The variables of outer functions a function's body uses, in the order
+   first used: [capture] notes one in the innermost function's frame;
+   [captures_entered] opens a frame for a function's body and
+   [captures_left] closes it, giving its variables in order. *)
+val capture : walk -> Binding.t -> unit
+val captures_entered : walk -> unit
+val captures_left : walk -> Binding.t list

@@ -1,0 +1,64 @@
+(* The ownership rules' input and output: ownership_facts.mli says what
+   each is. Roc oracle: KavaOwnership.Found and KavaOwnershipTypes.Facts. *)
+
+type append = { name : Lexer.source_position; operator : Lexer.source_position }
+type take = { dot : Lexer.source_position; call : Lexer.source_position }
+type found = { moves : Lexer.source_position list; appends : append list; takes : take list }
+type parameter_hold = { name : string; hold : Kava_types.hold }
+type parameter_typing = { name : string; shape : Kava_types.shape option }
+type owned = { is_fixed : bool; shape : Kava_types.shape option }
+type parameters = { holds : parameter_hold list; shapes : parameter_typing list }
+
+type facts = {
+  owned : (int, owned) Hashtbl.t;
+  parameters : (int, parameters) Hashtbl.t;
+  arguments : (int, Kava_types.hold) Hashtbl.t;
+  parameter_offsets : int list;
+}
+
+let parameter_name_text (name : Check_texts.parameter_name) = match name with Named text -> text | Patterned -> ""
+
+(* A table of [items] by [key], the first item at a key kept. *)
+let first_by_key key items =
+  let table = Hashtbl.create 64 in
+  List.iter (fun item -> let k = key item in if not (Hashtbl.mem table k) then Hashtbl.add table k item) items;
+  table
+
+let facts (reader : Reader_facts.t) : facts =
+  let typed_names = first_by_key (fun (typed : Reader_facts.typed_name) -> typed.name_offset) reader.typed_names in
+  let signatures = first_by_key (fun (signed : Reader_facts.signature) -> signed.function_offset) reader.signatures in
+  let owned = Hashtbl.create 64 in
+  List.iter
+    (fun (declared : Reader_facts.owned_declaration) ->
+      if not (Hashtbl.mem owned declared.name_offset) then
+        let shape = Option.map (fun (typed : Reader_facts.typed_name) -> typed.shape) (Hashtbl.find_opt typed_names declared.name_offset) in
+        Hashtbl.add owned declared.name_offset { is_fixed = declared.is_fixed; shape })
+    reader.owned_declared;
+  let parameters = Hashtbl.create 64 in
+  List.iter
+    (fun (held : Reader_facts.parameter_holds) ->
+      if not (Hashtbl.mem parameters held.function_offset) then begin
+        let typed = match Hashtbl.find_opt signatures held.function_offset with Some signed -> signed.parameters | None -> [] in
+        let shapes =
+          Long_lists.map
+            (fun (parameter : Reader_facts.signed_parameter) : parameter_typing ->
+              { name = parameter_name_text parameter.name; shape = (match parameter.shape with Typed typed -> Some typed.shape | Untyped -> None) })
+            typed
+        in
+        let holds =
+          Long_lists.map (fun (each : Reader_facts.parameter_hold) : parameter_hold -> { name = parameter_name_text each.parameter; hold = each.hold }) held.holds
+        in
+        Hashtbl.add parameters held.function_offset { holds; shapes }
+      end)
+    reader.parameter_holds;
+  let arguments = Hashtbl.create 64 in
+  List.iter
+    (fun (held : Reader_facts.argument_hold) -> if not (Hashtbl.mem arguments held.argument_offset) then Hashtbl.add arguments held.argument_offset held.hold)
+    reader.argument_holds;
+  { owned; parameters; arguments;
+    parameter_offsets = Long_lists.map (fun (held : Reader_facts.parameter_holds) -> held.function_offset) reader.parameter_holds }
+
+let owned_at facts offset = Hashtbl.find_opt facts.owned offset
+let parameters_at facts offset = Hashtbl.find_opt facts.parameters offset
+let argument_hold_at facts offset : Kava_types.hold = match Hashtbl.find_opt facts.arguments offset with Some hold -> hold | None -> Shared
+let parameter_offsets facts = facts.parameter_offsets

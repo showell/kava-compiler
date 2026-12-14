@@ -663,6 +663,64 @@ let () =
   | Error refusal -> check ("a program of 420,000 tokens is read whole, not refused: " ^ refusal.why) false
   | exception Kava_reader.Crashed why -> check ("a program of 420,000 tokens is read whole, not crashed: " ^ why) false
 
+(* ---- Ownership_facts ---- *)
+
+let () =
+  let facts = Ownership_facts.facts (facts_of "own let s = \"a\";\nown const t: string = \"b\";\nlet u = 1;\n") in
+  check "an `own let` name is owned, not fixed, untyped" (Ownership_facts.owned_at facts 8 = Some { is_fixed = false; shape = None });
+  check "an `own const` name is fixed, its type the declared one" (Ownership_facts.owned_at facts 27 = Some { is_fixed = true; shape = Some Kava_types.Text });
+  check "near miss: a plain `let` is no owned declaration" (Ownership_facts.owned_at facts 52 = None);
+  check "a bare argument is shared" (Ownership_facts.argument_hold_at facts 0 = Shared);
+  let held = Ownership_facts.facts (facts_of "function f(own a, lent b) { return a; }\nf(own x, lent y);\n") in
+  check "a function's holds, by its offset"
+    (match Ownership_facts.parameters_at held 0 with
+     | Some { holds = [ { name = "a"; hold = Owned }; { name = "b"; hold = Lent } ]; _ } -> true
+     | _ -> false);
+  check "near miss: no function starts at another offset" (Ownership_facts.parameters_at held 9 = None);
+  check "an `own` argument's hold, by its first token after the word" (Ownership_facts.argument_hold_at held 46 = Owned);
+  check "a `lent` argument's" (Ownership_facts.argument_hold_at held 54 = Lent);
+  check "the functions' offsets, in order" (Ownership_facts.parameter_offsets held = [ 0 ]);
+  check "a pattern's parameter name is empty" (Ownership_facts.parameter_name_text Patterned = "" && Ownership_facts.parameter_name_text (Named "a") = "a")
+
+(* ---- Ownership_paths ---- *)
+
+let () =
+  let binding n = Binding.nth Binding.first n in
+  let tracked n status : Ownership_paths.tracked = { binding = binding n; name = Printf.sprintf "v%d" n; mode = Owned; status; owner = 0; shape = None } in
+  let path_of items = List.fold_left Ownership_paths.with_tracked Ownership_paths.empty_path items in
+  let status_of path n = Option.map (fun (t : Ownership_paths.tracked) -> t.status) (Ownership_paths.tracked path (binding n)) in
+  check "status_join: Spent and Spent keep the left's line" (Ownership_paths.status_join (Spent 1) (Spent 2) = Spent 1);
+  check "status_join: Live and Spent take the right's line, maybe" (Ownership_paths.status_join Live (Spent 2) = Maybe_spent 2);
+  check "status_join: Maybe_spent on the right beats Spent on the left" (Ownership_paths.status_join (Spent 1) (Maybe_spent 3) = Maybe_spent 3);
+  check "near miss: Live and Live stay Live" (Ownership_paths.status_join Live Live = Live);
+  let left = path_of [ tracked 0 (Spent 4); tracked 1 Live ] and right = path_of [ tracked 0 (Spent 9); tracked 2 (Spent 7) ] in
+  let joined = Ownership_paths.join left right in
+  check "join: spent on both is spent, the left's line" (status_of joined 0 = Some (Spent 4));
+  check "join: spent on one side only is maybe spent" (status_of joined 2 = Some (Maybe_spent 7));
+  check "join: live on one side, missing on the other, stays live" (status_of joined 1 = Some Live);
+  check "is_same compares statuses" (Ownership_paths.is_same joined joined && not (Ownership_paths.is_same left right));
+  check "near miss: is_same of one variable less is false" (not (Ownership_paths.is_same left (path_of [ tracked 0 (Spent 4) ])));
+  let out = Ownership_paths.prune_out { falls = Some joined; jumps = [] } { base = binding 1; count = 2 } in
+  check "prune_out drops the scope's bindings alone"
+    (match out.falls with Some path -> status_of path 0 = Some (Spent 4) && status_of path 1 = None && status_of path 2 = None | None -> false);
+  check "renew makes a variable live again" (status_of (Ownership_paths.renew left (binding 0)) 0 = Some Live);
+  check "near miss: renew of a variable not tracked changes nothing" (Ownership_paths.is_same (Ownership_paths.renew left (binding 5)) left);
+  (* A loop whose pass spends v0: its head settles with v0 maybe spent. *)
+  let walk = Ownership_paths.started (Ownership_facts.facts (facts_of "")) ~binding_count:4 in
+  let entry : Ownership_paths.flow = { path = path_of [ tracked 0 Live ]; walk } in
+  let passes = ref 0 in
+  let out =
+    Ownership_paths.loop_out ~entry ~labels:[]
+      ~pass:(fun head ->
+        incr passes;
+        let spent = Ownership_paths.spend head (tracked 0 Live) ~line:3 in
+        { leaving_paths = [ head.path ]; back_paths = [ spent.path ]; out = { falls = Some spent.path; jumps = [] } })
+  in
+  check "loop_out: the head settles with the variable maybe spent"
+    (match out.falls with Some path -> status_of path 0 = Some (Maybe_spent 3) | None -> false);
+  check "loop_out: two passes settle it" (!passes = 2);
+  check "the spends are gathered" (Ownership_paths.spent_count walk = 2)
+
 let () =
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
   if !failures > 0 then exit 1
