@@ -66,7 +66,11 @@ let js_vm ~out src options =
   | Ok program -> (
     let outcome =
       Vm.run_effect (command_host out) program
-        { library = Ast.Core; steps = 200000000; effects = 1000000000000; collecting = options.collecting }
+        (* No program reaches the effects budget: every effect takes a step, so
+           any budget past the steps' is never spent. JsVm.roc's is 10^12;
+           this one is under 2^30, so it is an int under wasm_of_ocaml's 31
+           bits and js_of_ocaml's 32 too. *)
+        { library = Ast.Core; steps = 200000000; effects = 1000000000; collecting = options.collecting }
     in
     (match options.counts_line with
      | Printed ->

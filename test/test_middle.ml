@@ -167,9 +167,9 @@ let () =
 
 let () =
   let i32 = Kava_integers.range Kava_integers.I32 and i64 = Kava_integers.range Kava_integers.I64 in
-  check "an i32's range is -2^31 to 2^31 - 1" (i32.low = -2147483648 && i32.high = 2147483647);
-  check "an i64's range is ±(2^53 - 1)" (i64.low = -9007199254740991 && i64.high = 9007199254740991);
-  check "near miss: 2^53 is past an i64's high" (i64.high + 1 = 9007199254740992 && i64.high < 9007199254740992)
+  check "an i32's range is -2^31 to 2^31 - 1" (i32.low = -2147483648.0 && i32.high = 2147483647.0);
+  check "an i64's range is ±(2^53 - 1)" (i64.low = -9007199254740991.0 && i64.high = 9007199254740991.0);
+  check "near miss: 2^53 is past an i64's high" (i64.high +. 1.0 = 9007199254740992.0 && i64.high < 9007199254740992.0)
 
 (* ---- Kava_types: KavaTypes.roc's test blocks, then the spelling's order ---- *)
 

@@ -1,12 +1,14 @@
 (* Kava's integer types and their ranges: the one home of every integer
    limit the middle knows. Roc oracle: KavaTypes' safe_integer_range,
    i32_range and integer_range (kava/roc/KavaTypes.roc). Every range here
-   lies inside ±(2^53 - 1), so an OCaml int holds it on every target. *)
+   lies inside ±(2^53 - 1), so a double holds its bounds exactly on every
+   target; they are floats, since an int under wasm_of_ocaml (31 bits) or
+   js_of_ocaml (32) would not hold them. *)
 
 type integer_type = I32 | I64
 
 (* The least and the greatest value of a range, both included. *)
-type bounds = private { low : int; high : int }
+type bounds = private { low : float; high : float }
 
 (* An i32's range, -2^31 to 2^31 - 1. *)
 val i32_range : bounds

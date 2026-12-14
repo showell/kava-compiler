@@ -85,7 +85,7 @@ let exit_checks file contract =
 (* `$kava_is_i32`'s test of an i32's range, from Kava_integers. *)
 let i32_range_test =
   let i32 = Kava_integers.i32_range in
-  Printf.sprintf "  return Number.isInteger(v) && v >= %d && v <= %d" i32.low i32.high
+  Printf.sprintf "  return Number.isInteger(v) && v >= %.0f && v <= %.0f" i32.low i32.high
 
 let take_method =
   String.concat "\n"

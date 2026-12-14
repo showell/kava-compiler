@@ -388,12 +388,15 @@ Error (Not_index)
 end)
 else ((if (Rlist.all (bytes) ((fun byte ->
 (((U8.is_gte (byte) (48 (* '0' *)))) && ((U8.is_lte (byte) (57 (* '9' *)))))))) then (begin
-let parsed = (Rlist.fold (bytes) (0) ((fun accumulated byte ->
-(let evaluated_1 = (U64.times (accumulated) (10)) in
-let evaluated_2 = (U8.to_u64 ((U8.minus (byte) (48 (* '0' *))))) in
-(U64.plus (evaluated_1) (evaluated_2)))))) in
-(if (U64.is_lt (parsed) (4294967295)) then (begin
-Ok (parsed)
+(* Read as a float, exact to ten digits: 2^32 - 1 passes a 31- or 32-bit
+   int (wasm_of_ocaml, js_of_ocaml). An index past the target's int crashes
+   in F64.to_u64_try, never wraps. *)
+let parsed = (Rlist.fold (bytes) (0.0) ((fun accumulated byte ->
+(let evaluated_1 = (F64.times (accumulated) (10.0)) in
+let evaluated_2 = (U8.to_f64 ((U8.minus (byte) (48 (* '0' *))))) in
+(F64.plus (evaluated_1) (evaluated_2)))))) in
+(if (F64.is_lt (parsed) (4294967295.0)) then (begin
+(Rtry.map_err ((F64.to_u64_try (parsed))) ((fun _ -> Not_index)))
 end)
 else (begin
 Error (Not_index)
