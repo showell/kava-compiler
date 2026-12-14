@@ -10,4 +10,6 @@ let concat_map f items = List.rev (List.fold_left (fun newest_first item -> List
 
 let append first second = List.rev_append (List.rev first) second
 
-let combine firsts seconds = List.rev (List.rev_map2 (fun first second -> (first, second)) firsts seconds)
+let combine firsts seconds =
+  if List.compare_lengths firsts seconds <> 0 then invalid_arg "Long_lists.combine";
+  List.rev (List.rev_map2 (fun first second -> (first, second)) firsts seconds)

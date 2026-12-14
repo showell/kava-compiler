@@ -39,7 +39,7 @@ let refuse_here parser why = raise (Fault (fault_here parser why))
    program nests the parse, or a pass after it, deeper than the limit. *)
 let nested parser step =
   if parser.depth >= nesting_limit then
-    refuse_here parser ("unsupported: statements and expressions nested more than " ^ string_of_int nesting_limit ^ " deep");
+    refuse_here parser ("unsupported: nesting deeper than " ^ string_of_int nesting_limit ^ " levels (each statement or expression inside another is a level; `function () { return x; }` is two)");
   let value, after = step { parser with depth = parser.depth + 1 } in
   (value, { after with depth = parser.depth })
 

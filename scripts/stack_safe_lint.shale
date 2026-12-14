@@ -9,7 +9,7 @@
 -- grows.)
 --
 -- OCaml 4.14's List.map, mapi, map2, concat (flatten), append (@),
--- fold_right, split and combine recurse once per item, so a list as long as
+-- fold_right, split, combine, merge and remove_assoc recurse once per item, so a list as long as
 -- the program (its statements, an array literal's items, its tokens)
 -- overflows the stack under them: the stack audit's findings 1 and 2.
 -- front_end/long_lists.ml is their one home, walked without the stack;
@@ -21,10 +21,11 @@
 -- character literals blanked first (comments by scripts/ocaml_comments.shale,
 -- as the name lint and the fault-text inventory read them; then strings,
 -- quoted strings and character literals here, newlines kept, so each line
--- keeps its number). A hit is `List.` followed by one of the names above,
--- or an `@` that is not part of `@@` or an attribute's `[@`. It does not
--- read a local open (`List.(map f l)`, `open List`); none is in these
--- folders.
+-- keeps its number). A hit is `List.` followed by one of the names above;
+-- `List` as a module not followed by `.name` (`open List`, `let open List
+-- in`, `List.(`, `module L = List`, `include List`), and `ListLabels`
+-- anywhere, since each would hide a form from this reading; or an `@` that
+-- is not part of `@@` or an attribute's `[@`.
 --
 -- allowed() lists the sites held, each by its file and the top-level
 -- binding (a line starting `let` or `and`) the hit is in, with its reason:
@@ -40,7 +41,7 @@ use("./ocaml_comments.shale")
 const FOLDERS = {"front_end", "middle", "vm", "checks", "commands"}
 -- The names after `List.` that are refused, as a pattern for the text
 -- after the dot.
-const REFUSED_NAME = "^(map|mapi|map2|concat|flatten|append|fold_right|fold_right2|split|combine)([^A-Za-z0-9_']|$)"
+const REFUSED_NAME = "^(map|mapi|map2|concat|flatten|append|fold_right|fold_right2|split|combine|merge|remove_assoc)([^A-Za-z0-9_']|$)"
 
 -- "<file> <binding>" -> why the site's list is short. Exact, never patterns.
 function allowed()
@@ -108,17 +109,27 @@ function without_strings(text)
 end
 
 -- The refused sites in [text] (comments and strings blanked), each
--- {line, text}: each `List.` (not inside a longer name) before a refused
--- name, and each `@` alone (not `@@`, and not after `[`). Found by jumping
--- from one `List.` or `@` to the next, not by a regex over every line.
+-- {line, text}: each `List` (not inside a longer name) before `.` and a
+-- refused name, or not before `.` and a name at all (an open, a local
+-- open, an alias, an include); each `ListLabels`; and each `@` alone (not
+-- `@@`, and not after `[`). Found by jumping from one `List` or `@` to the
+-- next, not by a regex over every line.
 function refused_sites(text)
   local sites = {}
   local places = {}
-  local at = find(text, "List.", 1)
+  local at = find(text, "List", 1)
   while at ~= nil do
     local before = sub(text, at - 1, at - 1)
-    if (at == 1 or re_find(before, "[A-Za-z0-9_']") == nil) and re_find(sub(text, at + 5, at + 20), REFUSED_NAME) ~= nil then push(places, at) end
-    at = find(text, "List.", at + 5)
+    if at == 1 or re_find(before, "[A-Za-z0-9_']") == nil then
+      local rest = sub(text, at + 4, at + 24)
+      if starts_with(rest, "Labels") and re_find(rest, "^Labels[A-Za-z0-9_']") == nil then push(places, at)
+      elseif re_find(rest, "^[A-Za-z0-9_']") ~= nil then
+        -- a longer name (Lists, List_x): no module of these
+      elseif re_find(rest, "^\\.[a-z_]") ~= nil then
+        if re_find(sub(rest, 2), REFUSED_NAME) ~= nil then push(places, at) end
+      else push(places, at) end
+    end
+    at = find(text, "List", at + 4)
   end
   at = find(text, "@", 1)
   while at ~= nil do
@@ -197,7 +208,7 @@ function main()
   end
   local held = "none allowed"
   if #keys(allow) > 0 then held = #keys(allow) .. " allowed (" .. join(sort(keys(allow)), ", ") .. ")" end
-  print("ok   stack-safe lint: no List.map, mapi, map2, concat, flatten, append, fold_right, split, combine or @ in " .. files .. " files of " .. join(FOLDERS, "/ and ") .. "/; " .. held)
+  print("ok   stack-safe lint: no List.map, mapi, map2, concat, flatten, append, fold_right, split, combine, merge, remove_assoc, @, open of List or ListLabels in " .. files .. " files of " .. join(FOLDERS, "/ and ") .. "/; " .. held)
   return nil
 end
 

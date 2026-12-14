@@ -64,7 +64,7 @@ function allowed()
     ["a NUL byte in the source"] = {kind = "test only", why = "kava takes its text as arguments, which can't hold a NUL"},
     ["a source that is not UTF-8"] = {kind = "test only", why = "kava takes its text as arguments, which are UTF-8 (Roc's Str)"},
     ["a program that never ends"] = {kind = "never", why = "the end closes the program, so statements_until never makes this refusal"},
-    ["unsupported: statements and expressions nested more than .* deep"] = {kind = "test only", why = "the port's own limit (Parser_basics.nesting_limit), which the Roc lacks, so a refresh would write a tree for the program; test_compiler.ml holds it at the limit and one past it"},
+    ["unsupported: nesting deeper than .* levels \\(each statement or expression inside another is a level; `function \\(\\) \\{ return x; \\}` is two\\)"] = {kind = "test only", why = "the port's own limit (Parser_basics.nesting_limit), which the Roc lacks, so a refresh would write a tree for the program; test_compiler.ml holds it at the limit and one past it"},
   }
 end
 

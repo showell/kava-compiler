@@ -362,7 +362,7 @@ let () =
      N + 1 are refused at the last `{`; `let v = ...` is two levels (the
      statement and its value), and each parenthesis one more. *)
   let limit = Parser_basics.nesting_limit in
-  let too_deep = "unsupported: statements and expressions nested more than 1000 deep" in
+  let too_deep = "unsupported: nesting deeper than 1000 levels (each statement or expression inside another is a level; `function () { return x; }` is two)" in
   let fault_place text =
     match Parser.unresolved_program text with Ok _ -> "parsed" | Error { why; position = { line; column } } -> Printf.sprintf "%d:%d %s" line column why
   in

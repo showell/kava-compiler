@@ -195,13 +195,19 @@ let refuse_unsupported_word parser =
 (* Whether a function was made since [before], the function count then. *)
 let capture_since (parser : state) before : bool = parser.functions > before
 
-(* A loop's start: `for`, `while` or `do`, after any labels. *)
-let rec is_loop_start parser : bool =
-  match (current_token parser).kind with
-  | Name ("for" | "while" | "do") -> true
-  | Name text when (next_token parser).kind = Punct ":" && not (is_reserved text) ->
-    is_loop_start (next_state (next_state parser))
-  | _ -> false
+(* A loop's start: `for`, `while` or `do`, after any labels. Each label
+   is a statement level, so past nesting_limit labels the parse is refused
+   before it needs this answer: the scan stops there (false), and a chain
+   of 20,000 labels costs nesting_limit levels of it, not 20,000. *)
+let is_loop_start parser : bool =
+  let rec past_labels parser labels =
+    match (current_token parser).kind with
+    | Name ("for" | "while" | "do") -> true
+    | Name text when labels < nesting_limit && (next_token parser).kind = Punct ":" && not (is_reserved text) ->
+      past_labels (next_state (next_state parser)) (labels + 1)
+    | _ -> false
+  in
+  past_labels parser 0
 
 (* After a list's part: a `,` (taken) or the closing [close] (left). *)
 let after_part parser close what =
