@@ -185,6 +185,11 @@ position: for `new C()` that is `new` (parser.ml:652-657), for
 `super(...)` it is `super` (:811-818), and for a named function
 expression's wrapper it is `function` (:702).
 
+C1 governs the facts the middle gives a backend. Inside the middle, the
+reader runs on tokens before any function has a number, so its facts reach
+U3 keyed by the function's written offset, and U5 converts to the number at
+the function node, where both are at hand (owner, 2026-12-14).
+
 **Why these keys.** The Roc names one node five ways (a token index, a line
 and column, a `"line:column"` string, a name, a binding `Variable`) and
 converts between them at run time (KavaOwnership.roc:155-157,
