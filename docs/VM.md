@@ -28,7 +28,12 @@ from generated/ to `vm/`, their own dune library `vm`, at
 roc-js-interpreter f7166ccb, their bodies unchanged but for what the
 middle's regenerated tree types required (Compile matches
 `Patterned { items; rest }` by field; Node's global names moved to
-vm/node_globals.ml). They are hand-owned now and read the hand Ast alone
+vm/node_globals.ml). Beside them, written by hand since, each behind an .mli:
+vm/text_value.ml (a string's value), vm/run_status.ml (how a run stands,
+its transitions, and the one refusal exception), vm/heap_store.ml (the
+cells and the free list, the allocator and the sweep),
+vm/builtin_arguments.ml (a builtin's arguments), and vm/machine.mli, which
+makes the machine abstract. They are hand-owned now and read the hand Ast alone
 (lane 7, done: Compile reads `Ast.program`, and the VM's data holds the
 hand Ast's operators, forms, function definitions, expressions, property
 patterns and library). vm/dune's library depends on `roc` and `compiler`

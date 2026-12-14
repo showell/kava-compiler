@@ -138,9 +138,6 @@ else (begin
 machine
 end))
 
-let budgeted_for (machine : Machine.machine) (budgeted : Machine.budgeted) : Machine.machine =
-({ (machine) with budget = ({ ((machine : Machine.machine).budget) with budgeted = budgeted } : Machine.budget) } : Machine.machine)
-
 let answered (machine : Machine.machine) : answered =
 begin
 let value = (Machine.value_at (machine) (1)) in
@@ -151,14 +148,13 @@ let emitted_effect (host : Canvas.host) (machine : Machine.machine) ~effect_:(
 (* port-suspect 1 keyword-rename: effect is an OCaml keyword (Roc line 632) *)
 effect_) ~result_at:(result_at) : Machine.machine =
 begin
-let budget = (machine : Machine.machine).budget in
-(if (U64.is_gte ((machine : Machine.machine).effects) ((budget : Machine.budget).effect_limit)) then (begin
-(Machine.with_fault (machine) ((((Machine.budgeted_text ((budget : Machine.budget).budgeted))) ^ " ran past its budget of " ^ ((U64.to_str ((budget : Machine.budget).effect_limit))) ^ " effects")))
+(if (Machine.is_effect_budget_spent machine) then (begin
+(Machine.with_effects_fault machine)
 end)
 else (begin
 let emit_effect = (host : Canvas.host).emit in
 (emit_effect (effect_));
-(Machine.with_result (({ (machine) with effects = (U64.plus ((machine : Machine.machine).effects) (1)) } : Machine.machine)) (result_at) (Heap.Undefined))
+(Machine.with_result ((Machine.effect_counted machine)) (result_at) (Heap.Undefined))
 end))
 end
 
@@ -187,16 +183,16 @@ let rec call_function_effect (host : Canvas.host) (program : Bytecode.program) (
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 797) *)
 at) : Machine.machine =
 begin
-let result_at = (machine : Machine.machine).top in
+let result_at = (Machine.top machine) in
 let machine' = (Machine.pushed_values (Machine.pushed (machine) (callee)) arguments) in
-let floor = (U64.plus ((machine' : Machine.machine).depth) (1)) in
-(if (U64.is_gte ((machine' : Machine.machine).depth) (max_callback_depth)) then (begin
+let floor = (U64.plus ((Machine.depth machine')) (1)) in
+(if (U64.is_gte ((Machine.depth machine')) (max_callback_depth)) then (begin
 (Instructions.stack_exceeded (machine') (at))
 end)
 else (begin
 let calling = ({ count = (Rlist.len (arguments)); result_at = result_at; naming = Instructions.Shown; at = at; receiving = Instructions.Not_given } : Instructions.calling) in
 let entered = (called_effect (host) (program) (machine') (calling)) in
-(if (U64.is_gte ((entered : Machine.machine).depth) (floor)) then (begin
+(if (U64.is_gte ((Machine.depth entered)) (floor)) then (begin
 (loop_effect (host) (program) (entered) (floor))
 end)
 else (begin
@@ -246,9 +242,9 @@ let at = (calling : Instructions.calling).at in
 (* port-suspect 1 keyword-rename: effect is an OCaml keyword (Roc line 560) *)
 effect_) -> ((emitted_effect (host) (machine) ~effect_:(effect_) ~result_at:((calling : Instructions.calling).result_at)))
 | Error (Run_status.Unsupported (why)) -> ((Machine.with_fault (machine) (((why) ^ ((Value_rules.line_note (at)))))))))
-| Heap.Move (move) -> ((match (Canvas.moved ((machine : Machine.machine).turtle) (({ move = move; arguments = arguments } : Canvas.moved_argument))) with
+| Heap.Move (move) -> ((match (Canvas.moved ((Machine.turtle machine)) (({ move = move; arguments = arguments } : Canvas.moved_argument))) with
 | Ok (({ turtle = turtle; drawn = drawn; _ } : Canvas.moved)) -> (begin
-let moved = ({ (machine) with turtle = turtle } : Machine.machine) in
+let moved = (Machine.with_turtle (machine) (turtle)) in
 (match drawn with
 | Some (
 (* port-suspect 1 keyword-rename: effect is an OCaml keyword (Roc line 570) *)
@@ -275,14 +271,14 @@ end)
 | _ -> ((Machine.with_fault (machine) (("unsupported: keyIsDown of anything but a key's name" ^ ((Value_rules.line_note (at)))))))))
 | Heap.On_click -> ((match (Builtin_arguments.at arguments 0) with
 | handler when (Value_rules.is_callable ((Machine.store machine)) (handler)) -> (begin
-let handled = (Events.with_click_handler ((machine : Machine.machine).events) (({ handler = handler; site = at } : Events.with_click_handler_argument))) in
-(Machine.with_result (({ (machine) with events = handled } : Machine.machine)) ((calling : Instructions.calling).result_at) (Heap.Undefined))
+let handled = (Events.with_click_handler ((Machine.events machine)) (({ handler = handler; site = at } : Events.with_click_handler_argument))) in
+(Machine.with_result ((Machine.with_events (machine) (handled))) ((calling : Instructions.calling).result_at) (Heap.Undefined))
 end)
 | _ -> ((Machine.with_fault (machine) (("unsupported: onClick of anything but a function" ^ ((Value_rules.line_note (at)))))))))
 | Heap.On_collect -> ((match (Builtin_arguments.at arguments 0) with
 | handler when (Value_rules.is_callable ((Machine.store machine)) (handler)) -> (begin
-let handled = (Events.with_collect_handler ((machine : Machine.machine).events) (({ handler = handler; site = at } : Events.with_click_handler_argument))) in
-(Machine.with_result (({ (machine) with events = handled } : Machine.machine)) ((calling : Instructions.calling).result_at) (Heap.Undefined))
+let handled = (Events.with_collect_handler ((Machine.events machine)) (({ handler = handler; site = at } : Events.with_click_handler_argument))) in
+(Machine.with_result ((Machine.with_events (machine) (handled))) ((calling : Instructions.calling).result_at) (Heap.Undefined))
 end)
 | _ -> ((Machine.with_fault (machine) (("unsupported: onCollect of anything but a function" ^ ((Value_rules.line_note (at)))))))))
 | Heap.Array_from when (Builtin_rules.is_mapped (arguments)) -> ((array_from_effect (host) (program) (machine) ~arguments:(arguments) ~calling:(calling)))
@@ -290,7 +286,7 @@ end)
 | Heap.Timing (Heap.Set_interval) -> ((Instructions.timer_set (machine) ~repeats:(Events.Repeating) ~arguments:(arguments) ~calling:(calling)))
 | (Heap.Timing (Heap.Clear_timeout) | Heap.Timing (Heap.Clear_interval)) -> (begin
 let cleared = (match (Events.timer_named ((Machine.store machine)) (arguments)) with
-| Some (number) -> (({ (machine) with events = (Events.without_timer ((machine : Machine.machine).events) (number)) } : Machine.machine))
+| Some (number) -> ((Machine.with_events (machine) ((Events.without_timer ((Machine.events machine)) (number)))))
 | None -> (machine)) in
 (Machine.with_result (cleared) ((calling : Instructions.calling).result_at) (Heap.Undefined))
 end)
@@ -348,31 +344,29 @@ end
 and loop_effect (host : Canvas.host) (program : Bytecode.program) (machine : Machine.machine) (floor : int) : Machine.machine =
 begin
 let machine' = ref (machine) in
-let code = ref ((machine : Machine.machine).code) in
+let code = ref ((Machine.code machine)) in
 let ops = ref (((Machine.code_of (program) (!code)) : Bytecode.code).ops) in
-while (((Machine.is_running (!machine'))) && ((U64.is_gte ((!machine' : Machine.machine).depth) (floor)))) do
+while (((Machine.is_running (!machine'))) && ((U64.is_gte ((Machine.depth !machine')) (floor)))) do
 begin
 (if (Machine.is_collection_due (!machine')) then (begin
 
 (* port-suspect 1 bare-preposition-name: before is a preposition alone (Roc line 306) *)
-let before = (Heap_store.cells_in_use ((Machine.store !machine'))) in
-let ({ machine = swept; live = live; _ } : Machine.collected_result) = (Machine.collected (!machine')) in
-let heard = ({ cells = (Heap_store.cells_issued ((Machine.store swept))); before = before; live = live } : Canvas.sweep) in
+let ({ machine = swept; heard; _ } : Machine.collected) = (Machine.collected (!machine')) in
 let told_effect = (host : Canvas.host).collected in
 (told_effect (heard));
 machine' := (Machine.with_collection_heard (swept) (heard));
 ()
 end));
-(if not (U64.is_eq ((!machine' : Machine.machine).code) (!code)) then (begin
-code := (!machine' : Machine.machine).code;
+(if not (U64.is_eq ((Machine.code !machine')) (!code)) then (begin
+code := (Machine.code !machine');
 ops := ((Machine.code_of (program) (!code)) : Bytecode.code).ops;
 ()
 end));
 let op = 
 (* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 317) *)
-(match (Rlist.get (!ops) ((!machine' : Machine.machine).pc)) with Ok value -> value | Error _ -> (Crash.crash "Vm.loop!: every code ends in a return or a finish")) in
-machine' := (dispatch_effect (host) (program) (({ (!machine') with pc = (U64.plus ((!machine' : Machine.machine).pc) (1)) } : Machine.machine)) (op));
-(match (!machine' : Machine.machine).status with
+(match (Rlist.get (!ops) ((Machine.pc !machine'))) with Ok value -> value | Error _ -> (Crash.crash "Vm.loop!: every code ends in a return or a finish")) in
+machine' := (dispatch_effect (host) (program) ((Machine.advanced !machine')) (op));
+(match (Machine.status !machine') with
 | Run_status.Thrown (_) -> (begin
 machine' := (Machine.caught (!machine') ~floor);
 ()
@@ -406,9 +400,7 @@ and dispatch_effect (host : Canvas.host) (program : Bytecode.program) (machine :
 | Bytecode.Set_boxed (slot) -> ((Instructions.boxed_set (machine) (slot)))
 | Bytecode.New_box (slot) -> ((Instructions.box_made (machine) (slot)))
 | Bytecode.Copy_box (slot) -> ((Instructions.box_copied (machine) (slot)))
-| Bytecode.Load_builtin (index) -> ((Machine.pushed (machine) (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 354) *)
-(match (Rlist.get ((machine : Machine.machine).builtins) (index)) with Ok value -> value | Error _ -> (Crash.crash "Vm.dispatch!: Resolve places a builtin the library has")))))
+| Bytecode.Load_builtin (index) -> ((Machine.pushed (machine) ((Machine.builtin_at machine index))))
 | Bytecode.Missing_name { name = name; at = 
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 356) *)
 at; _ } -> ((Instructions.missing_name (machine) (name) (at)))
@@ -438,10 +430,8 @@ at) -> ((Instructions.binary (machine) (operator) (at)))
 | Bytecode.Template_part (piece, 
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 373) *)
 at) -> ((Instructions.template_joined (machine) ~piece:(piece) ~at:(at)))
-| Bytecode.Jump (count) -> (({ (machine) with pc = (U64.plus ((machine : Machine.machine).pc) (count)) } : Machine.machine))
-| Bytecode.Loop (count) -> ((Machine.stepped (({ (machine) with pc = 
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 375) *)
-(U64.minus ((machine : Machine.machine).pc) (count)) } : Machine.machine))))
+| Bytecode.Jump (count) -> ((Machine.with_pc (machine) ((U64.plus ((Machine.pc machine)) (count)))))
+| Bytecode.Loop (count) -> ((Machine.stepped ((Machine.with_pc (machine) (U64.minus (Machine.pc machine) (count))))))
 | Bytecode.Jump_if_false (count) -> ((Instructions.jumped_if_false (machine) (count)))
 | Bytecode.Skip_if_falsy (count) -> ((Instructions.skipped_if (machine) (count) (Instructions.Falsy)))
 | Bytecode.Skip_if_truthy (count) -> ((Instructions.skipped_if (machine) (count) (Instructions.Truthy)))
@@ -514,15 +504,13 @@ at; _ } -> ((Instructions.items_destructured (machine) (origin) (at)))
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 419) *)
 at; _ } -> ((Instructions.properties_left (machine) (keys) (at)))
 | Bytecode.Enter_try { handler = handler; kind = kind; _ } -> ((Instructions.try_entered (machine) (handler) (kind)))
-| Bytecode.Leave_try -> (({ (machine) with handler_count = 
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 421) *)
-(U64.minus ((machine : Machine.machine).handler_count) (1)) } : Machine.machine))
+| Bytecode.Leave_try -> ((Machine.handler_left machine))
 | Bytecode.Rethrow -> ((Instructions.rethrown (machine)))
 | Bytecode.Return -> ((Instructions.returned (machine)))
 | Bytecode.Throw (
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 424) *)
 at) -> ((Instructions.thrown (machine) (at)))
-| Bytecode.Finish -> (({ (machine) with status = Run_status.finished (machine : Machine.machine).status } : Machine.machine)))
+| Bytecode.Finish -> ((Machine.finished machine)))
 
 and method_called_effect (host : Canvas.host) (program : Bytecode.program) (machine : Machine.machine) ~name:(name) ~site:(site) : Machine.machine =
 begin
@@ -531,7 +519,7 @@ let result_at =
 (* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 506) *)
 (U64.minus (
 (* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 506) *)
-(U64.minus ((machine : Machine.machine).top) (count))) (2)) in
+(U64.minus ((Machine.top machine)) (count))) (2)) in
 let receiver = (Machine.value_at (machine) ((U64.plus (count) (2)))) in
 
 (* port-suspect 1 keyword-rename: method is an OCaml keyword (Roc line 508) *)
@@ -1133,7 +1121,7 @@ let result_at =
 (* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 473) *)
 (U64.minus (
 (* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 473) *)
-(U64.minus ((machine : Machine.machine).top) ((site : Bytecode.call_site).count))) (1)) in
+(U64.minus ((Machine.top machine)) ((site : Bytecode.call_site).count))) (1)) in
 let calling = ({ count = (site : Bytecode.call_site).count; result_at = result_at; naming = Instructions.Written ((site : Bytecode.call_site).callee); at = (site : Bytecode.call_site).at; receiving = Instructions.Not_given } : Instructions.calling) in
 (called_effect (host) (program) (machine) (calling))
 end
@@ -1147,7 +1135,7 @@ let calling = ({ count = count; result_at =
 (* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 489) *)
 (U64.minus (
 (* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 489) *)
-(U64.minus ((unpacked : Machine.machine).top) (count))) (1)); naming = Instructions.Written (callee); at = at; receiving = Instructions.Not_given } : Instructions.calling) in
+(U64.minus ((Machine.top unpacked)) (count))) (1)); naming = Instructions.Written (callee); at = at; receiving = Instructions.Not_given } : Instructions.calling) in
 (called_effect (host) (program) (unpacked) (calling))
 end
 
@@ -1163,16 +1151,16 @@ let closure_called_effect (host : Canvas.host) (program : Bytecode.program) (mac
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 768) *)
 at) : Machine.machine =
 begin
-let result_at = (machine : Machine.machine).top in
+let result_at = (Machine.top machine) in
 let machine' = (Machine.pushed_values (Machine.pushed (machine) (Heap.Reference (environment))) arguments) in
-let floor = (U64.plus ((machine' : Machine.machine).depth) (1)) in
+let floor = (U64.plus ((Machine.depth machine')) (1)) in
 let calling = ({ count = (Rlist.len (arguments)); result_at = result_at; naming = Instructions.Shown; at = at; receiving = Instructions.Not_given } : Instructions.calling) in
-(if (U64.is_gte ((machine' : Machine.machine).depth) (max_callback_depth)) then (begin
+(if (U64.is_gte ((Machine.depth machine')) (max_callback_depth)) then (begin
 (Instructions.stack_exceeded (machine') (at))
 end)
 else (begin
 let entered = (Instructions.closure_entered (program) (machine') ~environment:(environment) ~calling:(calling)) in
-(if (U64.is_gte ((entered : Machine.machine).depth) (floor)) then (begin
+(if (U64.is_gte ((Machine.depth entered)) (floor)) then (begin
 (loop_effect (host) (program) (entered) (floor))
 end)
 else (begin
@@ -1186,45 +1174,45 @@ let event_run_effect (host : Canvas.host) (program : Bytecode.program) (machine 
 begin
 let event = 
 (* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 682) *)
-(match (Rlist.get (((machine : Machine.machine).events : Events.queue).pending_events) (index)) with Ok value -> value | Error _ -> (Crash.crash "Vm.event_run!: Events.earliest names an event the queue has")) in
-let taken = ({ (machine) with events = (Events.with_event_taken ((machine : Machine.machine).events) (index) ((event : Events.event).due)) } : Machine.machine) in
+(match (Rlist.get (((Machine.events machine) : Events.queue).pending_events) (index)) with Ok value -> value | Error _ -> (Crash.crash "Vm.event_run!: Events.earliest names an event the queue has")) in
+let taken = (Machine.with_events (machine) ((Events.with_event_taken ((Machine.events machine)) (index) ((event : Events.event).due)))) in
 (match (event : Events.event).happening with
 | Events.Timed { timer = timer; callback = callback; every = every; _ } -> (begin
-let firing = ({ ((budgeted_for (taken) (Machine.Timer_callback))) with events = (Events.with_firing ((taken : Machine.machine).events) (Events.Firing (timer))) } : Machine.machine) in
+let firing = (Machine.with_events (Machine.budgeted_for (taken) (Machine.Timer_callback)) (Events.with_firing ((Machine.events taken)) (Events.Firing (timer)))) in
 
 (* port-suspect 1 bare-preposition-name: after is a preposition alone (Roc line 690) *)
 let after = (answer_dropped ((call_function_effect (host) (program) (firing) ~callee:(callback) ~arguments:(Rlist.empty) ~at:((event : Events.event).site)))) in
-let again = ((((after : Machine.machine).events : Events.queue).firing) = (Events.Firing (timer))) in
-let idle = ({ (after) with events = (Events.with_firing ((after : Machine.machine).events) (Events.Idle)) } : Machine.machine) in
+let again = ((((Machine.events after) : Events.queue).firing) = (Events.Firing (timer))) in
+let idle = (Machine.with_events (after) ((Events.with_firing ((Machine.events after)) (Events.Idle)))) in
 (match every with
-| Events.Every (period) when again -> (({ (idle) with events = (Events.with_event ((idle : Machine.machine).events) (({ due = (F64.plus ((event : Events.event).due) (period)); site = (event : Events.event).site; happening = (Events.Timed { timer = timer; callback = callback; every = every }) } : Events.with_event_argument))) } : Machine.machine))
+| Events.Every (period) when again -> ((Machine.with_events (idle) ((Events.with_event ((Machine.events idle)) (({ due = (F64.plus ((event : Events.event).due) (period)); site = (event : Events.event).site; happening = (Events.Timed { timer = timer; callback = callback; every = every }) } : Events.with_event_argument))))))
 | _ -> (idle))
 end)
 | Events.Framed (closure, number) -> (begin
-let framing = (budgeted_for (taken) (Machine.Frame_call)) in
+let framing = (Machine.budgeted_for (taken) (Machine.Frame_call)) in
 
 (* port-suspect 1 bare-preposition-name: after is a preposition alone (Roc line 712) *)
 let after = (answer_dropped ((closure_called_effect (host) (program) (framing) ~environment:((closure : Heap.closure).scope) ~arguments:((Rlist.of_list [ Heap.Number ((Events.frame_time (number))) ])) ~at:((event : Events.event).site)))) in
 let next = (let evaluated_1 = (Events.frame_due ((U64.plus (number) (1)))) in
 let evaluated_3 = Events.Framed (closure, (U64.plus (number) (1))) in
 ({ due = evaluated_1; site = (event : Events.event).site; happening = evaluated_3 } : Events.with_event_argument)) in
-({ (after) with events = (Events.with_event ((after : Machine.machine).events) (next)) } : Machine.machine)
+(Machine.with_events (after) ((Events.with_event ((Machine.events after)) (next))))
 end)
-| Events.Clicked (x, y) -> ((match ((taken : Machine.machine).events : Events.queue).on_click with
+| Events.Clicked (x, y) -> ((match ((Machine.events taken) : Events.queue).on_click with
 | Events.Handler { handler = handler; site = site; _ } -> (begin
-let clicking = (budgeted_for (taken) (Machine.Click_handler)) in
+let clicking = (Machine.budgeted_for (taken) (Machine.Click_handler)) in
 (answer_dropped ((call_function_effect (host) (program) (clicking) ~callee:(handler) ~arguments:((Rlist.of_list [ Heap.Number (x); Heap.Number (y) ])) ~at:(site))))
 end)
 | Events.No_handler -> (taken)))
 | Events.Collected { cells = cells; before = 
 (* port-suspect 1 bare-preposition-name: before is a preposition alone (Roc line 730) *)
-before; live = live; _ } -> ((match ((taken : Machine.machine).events : Events.queue).on_collect with
+before; live = live; _ } -> ((match ((Machine.events taken) : Events.queue).on_collect with
 | Events.Handler { handler = handler; site = site; _ } -> (begin
 let counts = (let evaluated_1 = ({ key = "cells"; value = Heap.Number ((U64.to_f64 (cells))) } : Heap.property) in
 let evaluated_2 = ({ key = "live"; value = Heap.Number ((U64.to_f64 (live))) } : Heap.property) in
 let evaluated_3 = ({ key = "before"; value = Heap.Number ((U64.to_f64 (before))) } : Heap.property) in
 (Rlist.of_list [ evaluated_1; evaluated_2; evaluated_3 ])) in
-let ({ machine = made; id = id; _ } : Machine.placed) = (Machine.placed ((budgeted_for (taken) (Machine.Collect_handler))) (Heap.Object (counts))) in
+let ({ machine = made; id = id; _ } : Machine.placed) = (Machine.placed ((Machine.budgeted_for (taken) (Machine.Collect_handler))) (Heap.Object (counts))) in
 (answer_dropped ((call_function_effect (host) (program) (made) ~callee:(handler) ~arguments:((Rlist.of_list [ Heap.Reference (id) ])) ~at:(site))))
 end)
 | Events.No_handler -> (taken))))
@@ -1237,10 +1225,10 @@ let ran = ref (0) in
 let going = ref (true) in
 while !going do
 begin
-(match (Events.earliest (((!machine' : Machine.machine).events : Events.queue).pending_events) ((F64.div_by (1.0) (0.0)))) with
+(match (Events.earliest (((Machine.events !machine') : Events.queue).pending_events) ((F64.div_by (1.0) (0.0)))) with
 | Some (index) when (Machine.is_running (!machine')) -> (begin
 (if (U64.is_gte (!ran) (Events.callback_limit)) then (begin
-machine' := (Machine.with_fault (!machine') (("the program ran past its budget of " ^ ((U64.to_str (Events.callback_limit))) ^ " timer callbacks")));
+machine' := (Machine.with_callbacks_fault (!machine') ~limit:Events.callback_limit);
 going := false;
 ()
 end)
@@ -1260,7 +1248,7 @@ done;
 end
 
 let standing_of (machine : Machine.machine) : standing =
-(match (machine : Machine.machine).status with
+(match (Machine.status machine) with
 | (Run_status.Running | Run_status.Finished) -> (Running)
 | Run_status.Faulted (why) -> ((Faulted (why) : standing))
 | Run_status.Thrown (boxed) -> (begin
@@ -1284,7 +1272,7 @@ let closure = (match held with
 (match closure with
 | Some (found) -> (begin
 let event = ({ due = (Events.frame_due (0)); site = ((found : Heap.closure).fun_ : Ast.function_definition).position; happening = Events.Framed (found, 0) } : Events.with_event_argument) in
-({ (machine) with events = (Events.with_event ((machine : Machine.machine).events) (event)) } : Machine.machine)
+(Machine.with_events (machine) ((Events.with_event ((Machine.events machine)) (event))))
 end)
 | None -> (machine))
 end
@@ -1293,15 +1281,16 @@ end
 let start_effect (host : Canvas.host) (program : Bytecode.program) (settings : settings) : session =
 begin
 let ({ store = store; values = builtins; _ } : Builtin_rules.globals_result) = (Builtin_rules.globals ((Heap_store.created ())) ((settings).library)) in
-let begun = ({ store = store; stack = Rlist.empty; top = 0; frames = Rlist.empty; depth = 0; handlers = Rlist.empty; handler_count = 0; events = Events.at_start; code = (program : Bytecode.program).main; pc = 0; base = 0; builtins = builtins; collecting = ({ schedule = (match (settings).collecting with
-| Doubling -> (Machine.Doubling (Collector.least_threshold))
-| Every_allocation -> ((Machine.Every_allocation (Heap_store.allocation_mark store)))); collections = 0 } : Machine.collecting); status = Run_status.running; steps = 0; effects = 0; budget = ({ step_limit = (settings : settings).steps; effect_limit = (settings : settings).effects; budgeted = Machine.The_program } : Machine.budget); turtle = Canvas.turtle_start } : Machine.machine) in
+let schedule = (match (settings).collecting with
+| Doubling -> (Machine.Doubling : Machine.schedule)
+| Every_allocation -> Machine.Every_allocation) in
+let begun = (Machine.started ~store ~builtins ~main:(program : Bytecode.program).main ~schedule ~step_limit:(settings : settings).steps ~effect_limit:(settings : settings).effects) in
 let main = (Machine.code_of (program) ((program : Bytecode.program).main)) in
 let entered = (Instructions.frame_filled (begun) (({ code = main; given = 0; boxes = Rlist.empty } : Instructions.frame_filled_argument))) in
 let finished = (loop_effect (host) (program) (entered) (0)) in
-let machine = (match (finished : Machine.machine).status with
+let machine = (match (Machine.status finished) with
 | Run_status.Finished -> (begin
-let going = ({ (finished) with status = Run_status.resumed_for_events (finished : Machine.machine).status } : Machine.machine) in
+let going = (Machine.resumed_for_events finished) in
 (match (settings).library with
 | Ast.Canvas -> ((first_frame_queued (going) (program)))
 | Ast.Core -> (going))
@@ -1318,9 +1307,9 @@ let ending = (match (standing_of (ended)) with
 | Running -> (Finished)
 | Faulted (why) -> ((Faulted (why) : ending))
 | Uncaught (line) -> ((Uncaught (line) : ending))) in
-let live = (Collector.reached_count ((Collector.marked ((Machine.store ended)) ((Machine.roots (ended)))))) in
-let collections = ((ended : Machine.machine).collecting : Machine.collecting).collections in
-({ ending = ending; steps = (ended : Machine.machine).steps; cells = (Heap_store.cells_issued ((Machine.store ended))); live = live; collections = collections } : outcome)
+let live = (Machine.live_count ended) in
+let collections = (Machine.collections ended) in
+({ ending = ending; steps = (Machine.steps ended); cells = (Heap_store.cells_issued ((Machine.store ended))); live = live; collections = collections } : outcome)
 end
 
 let tick_effect (host : Canvas.host) (session : session) (seconds : float) (limits : limits) : session =
@@ -1333,11 +1322,11 @@ before; program = program; _ } : session) = session in
 end)
 else (begin
 let until = (F64.times (seconds) (1000.0)) in
-let machine = ref (({ (before) with steps = 0; effects = 0; budget = ({ ((before : Machine.machine).budget) with step_limit = (limits : limits).steps; effect_limit = (limits : limits).effects } : Machine.budget) } : Machine.machine)) in
+let machine = ref ((Machine.with_limits before ~steps:(limits : limits).steps ~effects:(limits : limits).effects)) in
 let going = ref (true) in
 while !going do
 begin
-(match (Events.earliest (((!machine : Machine.machine).events : Events.queue).pending_events) (until)) with
+(match (Events.earliest (((Machine.events !machine) : Events.queue).pending_events) (until)) with
 | Some (index) when (Machine.is_running (!machine)) -> (begin
 machine := (event_run_effect (host) (program) (!machine) (index));
 ()
@@ -1348,7 +1337,7 @@ going := false;
 end))
 end
 done;
-let clocked = ({ (!machine) with events = (Events.with_clock_at ((!machine : Machine.machine).events) (until)) } : Machine.machine) in
+let clocked = (Machine.with_events (!machine) ((Events.with_clock_at ((Machine.events !machine)) (until)))) in
 ({ machine = clocked; program = program } : session)
 end))
 end
@@ -1356,18 +1345,18 @@ end
 let with_click (session : session) (x : float) (y : float) : session =
 begin
 let ({ machine = machine; program = program; _ } : session) = session in
-let queue = (machine : Machine.machine).events in
+let queue = (Machine.events machine) in
 (match (queue : Events.queue).on_click with
 | Events.Handler { handler = _; site = site; _ } when (Machine.is_running (machine)) -> (begin
 let clicked = (Events.with_event (queue) (({ due = (queue : Events.queue).clock; site = site; happening = Events.Clicked (x, y) } : Events.with_event_argument))) in
-({ machine = ({ (machine) with events = clicked } : Machine.machine); program = program } : session)
+({ machine = (Machine.with_events (machine) (clicked)); program = program } : session)
 end)
 | _ -> (({ machine = machine; program = program } : session)))
 end
 
 let waits (session : session) : bool =
 begin
-let queue = ((session : session).machine : Machine.machine).events in
+let queue = (Machine.events (session : session).machine) in
 (((Machine.is_running ((session : session).machine))) && ((((not ((Rlist.is_empty ((queue : Events.queue).pending_events))))) || (not (Events.queue_on_click_is_eq ((queue : Events.queue).on_click) (Events.No_handler))))))
 end
 

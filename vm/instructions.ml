@@ -90,7 +90,7 @@ let missing_name (machine : Machine.machine) (name : Rstr.t) (
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 52) *)
 at : Lexer.source_position) : Machine.machine =
 begin
-(Machine.with_rule_answer (machine) ((Value_rules.missing_name_got ((Machine.rules_view machine)) (name) (at))) ((machine : Machine.machine).top))
+(Machine.with_rule_answer (machine) ((Value_rules.missing_name_got ((Machine.rules_view machine)) (name) (at))) ((Machine.top machine)))
 end
 
 let boxed_loaded (machine : Machine.machine) (({ slot = slot; name = name; at = 
@@ -152,7 +152,7 @@ let operand = (Machine.value_at (machine) (1)) in
 (let evaluated_2 = (Value_rules.unary ((Machine.rules_view machine)) (operator) (operand) (at)) in
 let evaluated_3 = 
 (* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 127) *)
-(U64.minus ((machine : Machine.machine).top) (1)) in
+(U64.minus ((Machine.top machine)) (1)) in
 (Machine.with_rule_answer (machine) (evaluated_2) (evaluated_3)))
 end))
 end
@@ -167,7 +167,7 @@ at) : Machine.machine =
 (let evaluated_2 = (Value_rules.binary ((Machine.rules_view machine)) (operator) (left) (right) (at)) in
 let evaluated_3 = 
 (* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 151) *)
-(U64.minus ((machine : Machine.machine).top) (2)) in
+(U64.minus ((Machine.top machine)) (2)) in
 (Machine.with_rule_answer (machine) (evaluated_2) (evaluated_3)))
 end))
 
@@ -213,7 +213,7 @@ let popped = (Machine.dropped (machine) (1)) in
 popped
 end)
 else (begin
-({ (popped) with pc = (U64.plus ((popped : Machine.machine).pc) (count)) } : Machine.machine)
+(Machine.with_pc (popped) ((U64.plus ((Machine.pc popped)) (count))))
 end))
 end
 
@@ -226,7 +226,7 @@ let settled = (match settles with
 | Defined -> ((not ((Value_rules.is_nullish (subject)))))
 | Not_undefined -> (((subject) <> (Heap.Undefined)))) in
 (if settled then (begin
-({ (machine) with pc = (U64.plus ((machine : Machine.machine).pc) (count)) } : Machine.machine)
+(Machine.with_pc (machine) ((U64.plus ((Machine.pc machine)) (count))))
 end)
 else (begin
 (Machine.dropped (machine) (1))
@@ -240,7 +240,7 @@ let evaluated_2 = (Machine.value_at (machine) (1)) in
 (Value_rules.is_strictly_equal (evaluated_1) (evaluated_2))) in
 let popped = (Machine.dropped (machine) (2)) in
 (if same then (begin
-({ (popped) with pc = (U64.plus ((popped : Machine.machine).pc) (count)) } : Machine.machine)
+(Machine.with_pc (popped) ((U64.plus ((Machine.pc popped)) (count))))
 end)
 else (begin
 popped
@@ -250,14 +250,14 @@ end
 let shorted_if_nullish (machine : Machine.machine) (count : int) : Machine.machine =
 (if (Value_rules.is_nullish ((Machine.value_at (machine) (1)))) then (begin
 let shorted = (Machine.replaced (machine) (1) (Heap.Undefined)) in
-({ (shorted) with pc = (U64.plus ((shorted : Machine.machine).pc) (count)) } : Machine.machine)
+(Machine.with_pc (shorted) ((U64.plus ((Machine.pc shorted)) (count))))
 end)
 else (begin
 machine
 end))
 
 let try_entered (machine : Machine.machine) (handler : int) (kind : Bytecode.handling) : Machine.machine =
-(Machine.handler_entered machine ~handler_pc:(U64.plus ((machine : Machine.machine).pc) (handler)) kind)
+(Machine.handler_entered machine ~handler_pc:(U64.plus ((Machine.pc machine)) (handler)) kind)
 
 let held_place (held : Heap.value) : int =
 (match held with
@@ -273,7 +273,7 @@ let site = (let evaluated_1 = (held_place ((Machine.value_at (machine) (3)))) in
 let evaluated_2 = (held_place ((Machine.value_at (machine) (2)))) in
 ({ line = evaluated_1; column = evaluated_2 } : Lexer.source_position)) in
 let dropped = (Machine.dropped (machine) (3)) in
-({ (dropped) with status = Run_status.thrown (dropped : Machine.machine).status (({ value = value; site = site } : Run_status.throw)) } : Machine.machine)
+(Machine.with_thrown dropped (({ value = value; site = site } : Run_status.throw)))
 end
 
 let items_destructured (machine : Machine.machine) (origin : Value_rules.origin) (
@@ -299,7 +299,7 @@ end)
 let failed = (Value_rules.with_not_iterable ((Machine.rules_view back)) (given) (origin) (at)) in
 (Machine.with_rule_answer (back) (({ machine = failed; value = Heap.Undefined } : Value_rules.got)) (
 (* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 322) *)
-(U64.minus ((back : Machine.machine).top) (1))))
+(U64.minus ((Machine.top back)) (1))))
 end))
 end))
 end
@@ -429,14 +429,14 @@ end)
 | Found_own (value) -> ((Machine.replaced (machine) (1) (value)))
 | Missing_own -> (begin
 (let evaluated_2 = (Value_rules.missing_property ((Machine.rules_view machine)) ~key:(key) ~site:(at)) in
-let evaluated_3 = (U64.minus ((machine : Machine.machine).top) (1)) in
+let evaluated_3 = (U64.minus ((Machine.top machine)) (1)) in
 (Machine.with_rule_answer (machine) (evaluated_2) (evaluated_3)))
 end)
 | Other_holder -> (begin
 (let evaluated_2 = (Value_rules.property ((Machine.rules_view machine)) (holder) (key) (at)) in
 let evaluated_3 = 
 (* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 586) *)
-(U64.minus ((machine : Machine.machine).top) (1)) in
+(U64.minus ((Machine.top machine)) (1)) in
 (Machine.with_rule_answer (machine) (evaluated_2) (evaluated_3)))
 end))
 end
@@ -464,7 +464,7 @@ let place = (match holder with
 (let evaluated_2 = (Value_rules.with_stored ((Machine.rules_view machine)) (holder) (key) (value) (at)) in
 let evaluated_3 = 
 (* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 645) *)
-(U64.minus ((machine : Machine.machine).top) (2)) in
+(U64.minus ((Machine.top machine)) (2)) in
 (Machine.with_rule_answer (machine) (evaluated_2) (evaluated_3)))
 end))
 end
@@ -511,7 +511,7 @@ let found = (match (holder, (Value_rules.index_of (key))) with
 (let evaluated_2 = (Value_rules.indexed_value ((Machine.rules_view machine)) (holder) (key) (at)) in
 let evaluated_3 = 
 (* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 614) *)
-(U64.minus ((machine : Machine.machine).top) (2)) in
+(U64.minus ((Machine.top machine)) (2)) in
 (Machine.with_rule_answer (machine) (evaluated_2) (evaluated_3)))
 end))
 end
@@ -575,7 +575,7 @@ let ({ machine = ruled; values = values; _ } : Collection_rules.iterated) = (Col
 let failed = (Value_rules.with_not_iterable (ruled) (given) (Value_rules.Written (source)) (at)) in
 (Machine.with_rule_answer (machine) (({ machine = failed; value = Heap.Undefined } : Value_rules.got)) (
 (* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 528) *)
-(U64.minus ((machine : Machine.machine).top) (1))))
+(U64.minus ((Machine.top machine)) (1))))
 end))
 end
 
@@ -623,7 +623,7 @@ let indexed_calling (machine : Machine.machine) (site : Bytecode.call_site) : ca
 (* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 696) *)
 (U64.minus (
 (* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 696) *)
-(U64.minus ((machine : Machine.machine).top) ((site : Bytecode.call_site).count))) (2)) in
+(U64.minus ((Machine.top machine)) ((site : Bytecode.call_site).count))) (2)) in
 let evaluated_5 = Given ((Machine.value_at (machine) ((U64.plus ((site : Bytecode.call_site).count) (2))))) in
 ({ count = (site : Bytecode.call_site).count; result_at = evaluated_2; naming = Written ((site : Bytecode.call_site).callee); at = (site : Bytecode.call_site).at; receiving = evaluated_5 } : calling))
 
@@ -696,14 +696,14 @@ end)
 else (begin
 ({ machine = machine; count = (calling : calling).count } : received)
 end)) in
-(if (U64.is_gte ((given : Machine.machine).depth) (Value_rules.max_depth)) then (begin
+(if (U64.is_gte ((Machine.depth given)) (Value_rules.max_depth)) then (begin
 (stack_exceeded (given) ((calling : calling).at))
 end)
 else (begin
 let counted = (Machine.stepped (given)) in
 let base = 
 (* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 750) *)
-(U64.minus ((counted : Machine.machine).top) (count)) in
+(U64.minus ((Machine.top counted)) (count)) in
 let inside = (Machine.frame_entered counted ~code ~base ~result_at:(calling).result_at) in
 let filling = ({ code = entered_code; given = count; boxes = boxes } : frame_filled_argument) in
 (frame_filled (inside) (filling))
@@ -717,7 +717,7 @@ let thrown (machine : Machine.machine) (
 at : Lexer.source_position) : Machine.machine =
 begin
 let value = (Machine.value_at (machine) (1)) in
-({ (machine) with status = Run_status.thrown (machine : Machine.machine).status (({ value = value; site = at } : Run_status.throw)) } : Machine.machine)
+(Machine.with_thrown machine (({ value = value; site = at } : Run_status.throw)))
 end
 
 let spread_unpacked (machine : Machine.machine) : received =
@@ -766,18 +766,18 @@ let evaluated_3 =
 (* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 894) *)
 (U64.minus (
 (* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 894) *)
-(U64.minus ((machine : Machine.machine).top) (count))) (1)) in
+(U64.minus ((Machine.top machine)) (count))) (1)) in
 (Machine.with_rule_answer (machine) (evaluated_2) (evaluated_3)))
 end
 
 let timer_set (machine : Machine.machine) ~repeats:(repeats) ~arguments:(arguments) ~calling:(calling) : Machine.machine =
 begin
-let asked = ({ repeats = repeats; arguments = arguments; at = (calling : calling).at; timer = ((machine : Machine.machine).events : Events.queue).made; clock = ((machine : Machine.machine).events : Events.queue).clock } : Events.timer_requested_argument) in
+let asked = ({ repeats = repeats; arguments = arguments; at = (calling : calling).at; timer = ((Machine.events machine) : Events.queue).made; clock = ((Machine.events machine) : Events.queue).clock } : Events.timer_requested_argument) in
 let ({ machine = 
 (* port-suspect 1 bare-preposition-name: after is a preposition alone (Roc line 905) *)
 after; value = value; queued = queued; _ } : Events.timer_requested_result) = (Events.timer_requested ((Machine.rules_view machine)) (asked)) in
 let back = (match queued with
-| Some (event) -> (({ (machine) with events = (Events.with_event ((machine : Machine.machine).events) (event)) } : Machine.machine))
+| Some (event) -> ((Machine.with_events (machine) ((Events.with_event ((Machine.events machine)) (event)))))
 | None -> (machine)) in
 (Machine.with_rule_answer (back) (({ machine = after; value = value } : Value_rules.got)) ((calling).result_at))
 end
@@ -837,7 +837,7 @@ else (let moved = ((Machine.with_store machine (Heap_store.with_iterator_at ((Ma
 (match step' with
 | Collection_rules.Yield (value) -> ((Machine.pushed (moved) (value)))
 | Collection_rules.Yield_pair (key, value) -> ((Machine.allocated (moved) (Heap.Array ((Rlist.of_list [ key; value ])))))
-| (Collection_rules.Skip | Collection_rules.Ended) -> (({ (moved) with pc = (U64.plus ((moved : Machine.machine).pc) (exit)) } : Machine.machine)))))
+| (Collection_rules.Skip | Collection_rules.Ended) -> ((Machine.with_pc (moved) ((U64.plus ((Machine.pc moved)) (exit))))))))
 in
 loop_1 place step'
 end
@@ -863,7 +863,7 @@ let evaluated_2 = (item_at (machine) (id) (position)) in
 (Machine.pushed (evaluated_1) (evaluated_2)))
 end)
 else (begin
-({ (machine) with pc = (U64.plus ((machine : Machine.machine).pc) (exit)) } : Machine.machine)
+(Machine.with_pc (machine) ((U64.plus ((Machine.pc machine)) (exit))))
 end))
 end))
 end

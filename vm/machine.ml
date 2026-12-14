@@ -8,9 +8,13 @@ type budgeted = The_program | Frame_call | Timer_callback | Click_handler | Coll
 
 type budget = { step_limit : int; effect_limit : int; budgeted : budgeted }
 
-type schedule = Doubling of int | Every_allocation of Heap_store.allocation_mark
+type schedule = Doubling | Every_allocation
 
-type collecting = { schedule : schedule; collections : int }
+(* When the next collection is due: the doubling schedule's threshold, or
+   collecting at every allocation since the mark. *)
+type due = Doubling_at of int | Every_allocation_since of Heap_store.allocation_mark
+
+type collecting = { due : due; collections : int }
 
 type frame = { code : int; pc : int; base : int; result_at : int }
 
@@ -21,9 +25,7 @@ type machine = { store : Heap_store.t; stack : Heap.value Rlist.t; top : int; fr
 type placed = { machine : machine; id : int }
 
 
-type collected_result = 
-(* port-suspect 2 anonymous-record-type: named for the record collected takes as result (Roc line 294) *)
-{ machine : machine; live : int }
+type collected = { machine : machine; heard : Canvas.sweep }
 
 type box_content_result = 
 (* port-suspect 2 anonymous-union-type: named for the union box_content takes as result (Roc line 400) *)
@@ -63,11 +65,15 @@ let with_error (machine : machine) (name : Heap.error_name) (message : Rstr.t) (
   let ruled = Value_rules.with_error { store = machine.store; status = machine.status } name message site in
   { machine with store = ruled.store; status = ruled.status }
 
+(* The one text of a budget run past: "<who> ran past its budget of <n> <what>". *)
+let past_budget_text (who : Rstr.t) (limit : int) (what : Rstr.t) : Rstr.t =
+  who ^ " ran past its budget of " ^ U64.to_str limit ^ " " ^ what
+
 let stepped (machine : machine) : machine =
 begin
 let budget = (machine).budget in
 (if (U64.is_gte ((machine).steps) ((budget).step_limit)) then (begin
-(with_fault (machine) ((((budgeted_text ((budget).budgeted))) ^ " ran past its budget of " ^ ((U64.to_str ((budget).step_limit))) ^ " steps")))
+(with_fault (machine) ((past_budget_text (budgeted_text budget.budgeted) budget.step_limit "steps")))
 end)
 else (begin
 ({ (machine) with steps = (U64.plus ((machine).steps) (1)) } : machine)
@@ -200,11 +206,11 @@ let ({ machine = made; id = id; _ } : placed) = (placed (machine) (cell)) in
 end
 
 let is_collection_due (machine : machine) : bool =
-(match ((machine).collecting).schedule with
-| Doubling (
+(match ((machine).collecting).due with
+| Doubling_at (
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 273) *)
 at) -> ((Heap_store.is_free_list_empty machine.store && U64.is_gte (Heap_store.cells_issued machine.store) at))
-| Every_allocation (mark) -> (Heap_store.is_allocated_since machine.store mark))
+| Every_allocation_since (mark) -> (Heap_store.is_allocated_since machine.store mark))
 
 let with_collection_heard (machine : machine) (heard : Canvas.sweep) : machine =
 begin
@@ -269,19 +275,24 @@ in
 loop_1 at
 end
 
-let collected (machine : machine) : collected_result =
+(* A collection: the cells in use before it (taken first), the sweep, and
+   the next collection's schedule. heard is what the collect event says. *)
+let collected (machine : machine) : collected =
 begin
+let in_use_before = Heap_store.cells_in_use machine.store in
 let marks = (Collector.marked ((store machine)) ((roots (machine)))) in
 let ({ store = swept; live = live; _ } : Heap_store.swept) = (Heap_store.swept machine.store ~is_reached:(Collector.is_reached marks)) in
-
-(* port-suspect 1 bare-preposition-name: before is a preposition alone (Roc line 299) *)
-let before = (machine).collecting in
-let schedule = (match (before).schedule with
-| Doubling (_) -> (Doubling ((U64.max (Collector.least_threshold) ((U64.times (2) (live))))))
-| Every_allocation (_) -> ((Every_allocation (Heap_store.allocation_mark swept)))) in
-let collecting = ({ schedule = schedule; collections = (U64.plus ((before).collections) (1)) } : collecting) in
-({ machine = ({ (machine) with store = swept; collecting = collecting } : machine); live = live } : collected_result)
+let due = (match machine.collecting.due with
+| Doubling_at (_) -> (Doubling_at ((U64.max (Collector.least_threshold) ((U64.times (2) (live))))))
+| Every_allocation_since (_) -> ((Every_allocation_since (Heap_store.allocation_mark swept)))) in
+let collecting = ({ due; collections = (U64.plus (machine.collecting.collections) (1)) } : collecting) in
+let heard = ({ cells = Heap_store.cells_issued swept; before = in_use_before; live } : Canvas.sweep) in
+({ machine = ({ (machine) with store = swept; collecting = collecting } : machine); heard } : collected)
 end
+
+(* The cells a collection now would keep. *)
+let live_count (machine : machine) : int =
+  Collector.reached_count (Collector.marked machine.store (roots machine))
 
 (* The rules' door. The value rules see the machine's heap and a running
    status; with_rules takes their heap back, and with_rule_answer their
@@ -404,3 +415,67 @@ let caught (machine : machine) ~(floor : int) : machine =
   | Run_status.Thrown _ -> machine
   | Run_status.Running | Run_status.Finished | Run_status.Faulted _ ->
     Crash.crash "Machine.caught: a handler catches only a throw in flight"
+
+(* Starting *)
+
+let started ~(store : Heap_store.t) ~(builtins : Heap.value Rlist.t) ~(main : int) ~(schedule : schedule)
+    ~(step_limit : int) ~(effect_limit : int) : machine =
+  let due = match schedule with
+    | Doubling -> Doubling_at Collector.least_threshold
+    | Every_allocation -> Every_allocation_since (Heap_store.allocation_mark store)
+  in
+  { store; stack = Rlist.empty; top = 0; frames = Rlist.empty; depth = 0; handlers = Rlist.empty; handler_count = 0;
+    events = Events.at_start; code = main; pc = 0; base = 0; builtins; collecting = { due; collections = 0 };
+    status = Run_status.running; steps = 0; effects = 0; budget = { step_limit; effect_limit; budgeted = The_program };
+    turtle = Canvas.turtle_start }
+
+(* Registers *)
+
+let code (machine : machine) : int = machine.code
+let pc (machine : machine) : int = machine.pc
+let depth (machine : machine) : int = machine.depth
+let top (machine : machine) : int = machine.top
+let with_pc (machine : machine) (pc : int) : machine = { machine with pc }
+let advanced (machine : machine) : machine = { machine with pc = U64.plus machine.pc 1 }
+
+let builtin_at (machine : machine) (index : int) : Heap.value =
+  match Rlist.get machine.builtins index with
+  | Ok value -> value
+  | Error _ -> Crash.crash "Machine.builtin_at: Resolve places a builtin the library has"
+
+(* A try left without a throw: its handler goes. *)
+let handler_left (machine : machine) : machine = { machine with handler_count = U64.minus machine.handler_count 1 }
+
+(* Status *)
+
+let status (machine : machine) : Run_status.t = machine.status
+let with_thrown (machine : machine) (throw : Run_status.throw) : machine = { machine with status = Run_status.thrown machine.status throw }
+let finished (machine : machine) : machine = { machine with status = Run_status.finished machine.status }
+let resumed_for_events (machine : machine) : machine = { machine with status = Run_status.resumed_for_events machine.status }
+
+(* Budgets *)
+
+let steps (machine : machine) : int = machine.steps
+let collections (machine : machine) : int = machine.collecting.collections
+let budgeted_for (machine : machine) (budgeted : budgeted) : machine = { machine with budget = { machine.budget with budgeted } }
+
+let is_effect_budget_spent (machine : machine) : bool = U64.is_gte machine.effects machine.budget.effect_limit
+
+let with_effects_fault (machine : machine) : machine =
+  with_fault machine (past_budget_text (budgeted_text machine.budget.budgeted) machine.budget.effect_limit "effects")
+
+let effect_counted (machine : machine) : machine = { machine with effects = U64.plus machine.effects 1 }
+
+(* A tick's fresh budget: no steps or effects counted, and these limits. *)
+let with_limits (machine : machine) ~(steps : int) ~(effects : int) : machine =
+  { machine with steps = 0; effects = 0; budget = { machine.budget with step_limit = steps; effect_limit = effects } }
+
+let with_callbacks_fault (machine : machine) ~(limit : int) : machine =
+  with_fault machine (past_budget_text "the program" limit "timer callbacks")
+
+(* Events and the turtle *)
+
+let events (machine : machine) : Events.queue = machine.events
+let with_events (machine : machine) (events : Events.queue) : machine = { machine with events }
+let turtle (machine : machine) : Canvas.turtle = machine.turtle
+let with_turtle (machine : machine) (turtle : Canvas.turtle) : machine = { machine with turtle }
