@@ -166,7 +166,7 @@ let () =
 (* ---- Kava_integers ---- *)
 
 let () =
-  let i32 = Kava_integers.range_of Kava_integers.I32 and i64 = Kava_integers.range_of Kava_integers.I64 in
+  let i32 = Kava_integers.range Kava_integers.I32 and i64 = Kava_integers.range Kava_integers.I64 in
   check "an i32's range is -2^31 to 2^31 - 1" (i32.low = -2147483648 && i32.high = 2147483647);
   check "an i64's range is ±(2^53 - 1)" (i64.low = -9007199254740991 && i64.high = 9007199254740991);
   check "near miss: 2^53 is past an i64's high" (i64.high + 1 = 9007199254740992 && i64.high < 9007199254740992)
@@ -316,13 +316,13 @@ let () =
 (* The text of the expression statement [source] parses to. *)
 let expression_text source =
   match Parser.unresolved_program source with
-  | Ok { statements = [ Expression code ]; _ } -> Expression_text.text_of code
+  | Ok { statements = [ Expression code ]; _ } -> Expression_text.spelling code
   | Ok _ -> "<not one expression statement>"
   | Error fault -> "<fault: " ^ fault.why ^ ">"
 
 let () =
   List.iter
-    (fun (source, expected) -> same_text ("text_of " ^ source) (expression_text source) expected)
+    (fun (source, expected) -> same_text ("spelling " ^ source) (expression_text source) expected)
     [ ("a + b * c;", "a + (b * c)");
       ("(a + b) * c;", "(a + b) * c");
       ("!(a && b);", "!(a && b)");

@@ -26,7 +26,7 @@ let roc_float_text value =
 let whole_limit = 18446744073709551616.0
 
 let rec number_text value =
-  let is_whole = Float.trunc value = value && value > -.whole_limit && value < whole_limit in
+  let is_whole : bool = Float.trunc value = value && value > -.whole_limit && value < whole_limit in
   if not is_whole then roc_float_text value
   else if value < 0.0 then "-" ^ number_text (-.value)
   else (* every digit of a whole double; -0 prints as 0, as the Roc's U64 does *)
@@ -159,7 +159,7 @@ and add_target out (target : Ast.target) =
     add out key;
     Buffer.add_char out ']'
 
-let text_of code =
+let spelling code =
   let out = Buffer.create 64 in
   add out code;
   Buffer.contents out

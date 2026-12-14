@@ -16,4 +16,4 @@ val i32_range : bounds
 val safe_integer_range : bounds
 
 (* An integer type's range. *)
-val range_of : integer_type -> bounds
+val range : integer_type -> bounds

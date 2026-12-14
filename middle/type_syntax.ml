@@ -11,7 +11,7 @@ let ( let* ) = Result.bind
 
 let kind_at tokens at = (Tokens.get tokens at).kind
 
-let is_punct tokens at text = match kind_at tokens at with Lexer.Punct p -> String.equal p text | _ -> false
+let is_punct tokens at text : bool = match kind_at tokens at with Lexer.Punct p -> String.equal p text | _ -> false
 
 let refused at why = Error { at; why }
 

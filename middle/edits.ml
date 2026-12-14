@@ -14,7 +14,7 @@ let cut span = replacement span ""
 
 type side = Spaces_before | Spaces_after
 
-let is_space_at text at = at < String.length text && (match text.[at] with ' ' | '\t' | '\r' -> true | _ -> false)
+let is_space_at text at : bool = at < String.length text && (match text.[at] with ' ' | '\t' | '\r' -> true | _ -> false)
 
 let deletion text span side =
   let rec back at = if at > 0 && is_space_at text (at - 1) then back (at - 1) else at in
@@ -25,12 +25,12 @@ let deletion text span side =
   if starts_line && ends_line then { start = before; stop = after }
   else match side with Spaces_before -> { span with start = before } | Spaces_after -> { span with stop = after }
 
-let start_of = function Insert { at; _ } -> at | Replace { span; _ } -> span.start
+let edit_start = function Insert { at; _ } -> at | Replace { span; _ } -> span.start
 
 (* Edits.roc's order_of, less its numbering: List.stable_sort keeps the
    given order where this says neither comes first. *)
-let order_of left right =
-  match compare (start_of left) (start_of right) with
+let edit_order left right =
+  match compare (edit_start left) (edit_start right) with
   | 0 -> (
     match (left, right) with
     | Insert _, Replace _ -> -1
@@ -45,7 +45,7 @@ let text_with text edits =
       Buffer.add_substring out text at (String.length text - at);
       Ok (Buffer.contents out)
     | edit :: rest ->
-      let start = start_of edit in
+      let start = edit_start edit in
       if start < at then Error (`Overlapping start)
       else begin
         Buffer.add_substring out text at (start - at);
@@ -61,7 +61,7 @@ let text_with text edits =
           go span.stop rest
       end
   in
-  go 0 (List.stable_sort order_of edits)
+  go 0 (List.stable_sort edit_order edits)
 
 let blanked text spans =
   let out = Bytes.of_string text in
