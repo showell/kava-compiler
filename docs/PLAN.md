@@ -707,6 +707,26 @@ also gets a shape census: every record and union shape side by side, with
 markers where a shape is declared twice, matches another's field types
 under different names, or is a known record's fields laid out loose, and
 where a function only repacks one into another.
+## The transpiler's scaffolding, parked as a unit
+
+When the transpiler is parked, every one of these goes with it, so
+nothing it alone uses is left behind:
+
+- `transpiler/` (the tool, its README, `fixtures/`, and `checks/`:
+  check_names, fault_order and name_fixtures);
+- `port/` (its tables), `roc_shaped/` (the bridge copied into the `port`
+  library) and `generated/` (its output, the `port` library);
+- the tests: test/test_transpiler.ml and test/test_emitted_names.ml,
+  and their stanzas in test/dune (test/test_roc_shaped.ml tests the
+  bridge, and goes with roc_shaped/);
+- the scripts: transpile.shale, transpiled_trees.shale,
+  name_fixtures.shale, probe_kava.shale, similarity.shale, suspects.shale,
+  and the libraries module_order.shale (with test_module_order.shale),
+  module_files.shale and scratch_flags.shale;
+- oracles/roc/PortTypes.roc, the app gate 4 types the transpiled modules
+  through (the other printers there write oracles);
+- in gates.shale: gate 2's names fixtures, module order and can check
+  lines, and gate 4.
 
 ## Improving the code after the cutover
 
