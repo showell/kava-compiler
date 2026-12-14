@@ -527,7 +527,7 @@ end)
 | Heap.Failure (_, _) -> ((raise (Run_status.Refused (Run_status.Unsupported ("unsupported: printing an error (node prints its stack)")))))
 | Heap.Iteration (_) -> ((raise (Run_status.Refused (Run_status.Unsupported ("unsupported: printing an iterator")))))
 | Heap.Instance (_, _) -> ((raise (Run_status.Refused (Run_status.Unsupported (instance_listed)))))
-| (Heap.Unready_variable | Heap.Variable (_) | Heap.Environment (_) | Heap.Freed (_)) -> ((Crash.crash "Inspect.format_cell: no JavaScript value refers to a VM box, an environment or a freed cell"))
+| (Heap.Unready_variable | Heap.Variable (_) | Heap.Environment (_)) -> ((Crash.crash "Inspect.format_cell: no JavaScript value refers to a VM box or an environment"))
 | Heap.Map_of (table) -> ((format_table (context) ~id:(id) ~name:("Map") ~table:(table) ~pairs:(true) (recurse)))
 | Heap.Set_of (table) -> ((format_table (context) ~id:(id) ~name:("Set") ~table:(table) ~pairs:(false) (recurse)))
 | Heap.Array (items) -> (begin

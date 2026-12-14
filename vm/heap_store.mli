@@ -6,7 +6,8 @@
 open Roc
 
 type t
-(* Abstract: today the cells as an Rlist and the free list's head. *)
+(* Abstract: today each id's slot (a live cell, or a freed one holding the
+   free list's next id) in an Rlist, and the free list's head. *)
 
 val created : unit -> t
 (* A heap that has issued no id. *)
@@ -14,7 +15,8 @@ val created : unit -> t
 (* Reading *)
 
 val cell : t -> int -> Heap.cell
-(* The cell at an issued id; crashes on an id never issued. *)
+(* The cell at an issued, live id; crashes on a freed id or one never
+   issued. *)
 
 val cells_issued : t -> int
 (* Ids ever issued: --counts' cells, the collect event's cells, the

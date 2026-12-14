@@ -2,26 +2,33 @@
 
 open Roc
 
-type t = { cells : Heap.cell Rlist.t; free : Heap.free }
+(* An id's slot: a live cell, or a freed one holding the free list's next
+   id (the next lowest freed id, None at the list's end). *)
+type slot = Live of Heap.cell | Freed of int option
 
-let created () : t = { cells = Rlist.empty; free = Heap.None_free }
+(* free is the free list's head: the lowest freed id, None when no id is
+   free. *)
+type t = { slots : slot Rlist.t; free : int option }
+
+let created () : t = { slots = Rlist.empty; free = None }
 
 let cell (store : t) (id : int) : Heap.cell =
-  match Rlist.get store.cells id with
-  | Ok found -> found
+  match Rlist.get store.slots id with
+  | Ok (Live found) -> found
+  | Ok (Freed _) -> Crash.crash "Heap_store.cell: a live value names a freed cell, so a root was missed"
   | Error _ -> Crash.crash "Heap_store.cell: a Ref names a cell the heap has"
 
-let cells_issued (store : t) : int = Rlist.len store.cells
+let cells_issued (store : t) : int = Rlist.len store.slots
 
 (* The free list's next id after a freed cell's. *)
-let freed_next (store : t) (id : int) (crash_text : Rstr.t) : Heap.free =
-  match cell store id with Heap.Freed next -> next | _ -> Crash.crash crash_text
+let freed_next (store : t) (id : int) (crash_text : Rstr.t) : int option =
+  match Rlist.get store.slots id with Ok (Freed next) -> next | Ok (Live _) | Error _ -> Crash.crash crash_text
 
 let cells_in_use (store : t) : int =
-  let rec free_count (at : Heap.free) (count : int) : int =
+  let rec free_count (at : int option) (count : int) : int =
     match at with
-    | Heap.None_free -> count
-    | Heap.Free_at id ->
+    | None -> count
+    | Some id ->
       free_count (freed_next store id "Heap_store.cells_in_use: the free list names only freed cells") (count + 1)
   in
   U64.minus (cells_issued store) (free_count store.free 0)
@@ -30,19 +37,24 @@ type placed = { store : t; id : int }
 
 let placed (store : t) (made : Heap.cell) : placed =
   match store.free with
-  | Heap.None_free ->
-    { store = { cells = Rlist.append store.cells made; free = Heap.None_free }; id = Rlist.len store.cells }
-  | Heap.Free_at id ->
+  | None ->
+    { store = { slots = Rlist.append store.slots (Live made); free = None }; id = Rlist.len store.slots }
+  | Some id ->
     let next = freed_next store id "Heap_store.placed: the free list names only freed cells" in
-    (match Rlist.set store.cells id made with
-     | Ok cells -> { store = { cells; free = next }; id }
+    (match Rlist.set store.slots id (Live made) with
+     | Ok slots -> { store = { slots; free = next }; id }
      | Error _ -> Crash.crash "Heap_store.placed: a free cell the heap has")
 
 (* The one write of a cell's contents: every writer below goes through it,
-   so a Ref naming no cell crashes here and nowhere else. *)
+   so a Ref naming no live cell crashes here and nowhere else. *)
 let updated (store : t) (id : int) (write : Heap.cell -> Heap.cell) : t =
-  match Rlist.update store.cells id write with
-  | Ok cells -> { store with cells }
+  let written (slot : slot) : slot =
+    match slot with
+    | Live found -> Live (write found)
+    | Freed _ -> Crash.crash "Heap_store.updated: a Ref names a live cell, never a freed one"
+  in
+  match Rlist.update store.slots id written with
+  | Ok slots -> { store with slots }
   | Error _ -> Crash.crash "Heap_store.updated: a Ref names a cell the heap has"
 
 let with_property (store : t) (id : int) (key : Rstr.t) (value : Heap.value) : t =
@@ -92,7 +104,7 @@ let with_iterator_at (store : t) (id : int) (next : int) : t =
 let with_variable (store : t) (id : int) (value : Heap.value) : t =
   updated store id (fun _ -> Heap.Variable value)
 
-type allocation_mark = { issued : int; free_head : Heap.free }
+type allocation_mark = { issued : int; free_head : int option }
 
 let allocation_mark (store : t) : allocation_mark = { issued = cells_issued store; free_head = store.free }
 
@@ -100,7 +112,7 @@ let is_allocated_since (store : t) (mark : allocation_mark) : bool =
   cells_issued store <> mark.issued || store.free <> mark.free_head
 
 let is_free_list_empty (store : t) : bool =
-  match store.free with Heap.None_free -> true | Heap.Free_at _ -> false
+  match store.free with None -> true | Some _ -> false
 
 type swept = { store : t; live : int }
 
@@ -108,15 +120,15 @@ type swept = { store : t; live : int }
    too, since nothing reaches it), so the free list's head ends as the
    lowest freed id. *)
 let swept (store : t) ~(is_reached : int -> bool) : swept =
-  let rec walk (at : int) (cells : Heap.cell Rlist.t) (free : Heap.free) (live : int) : swept =
-    if at = 0 then { store = { cells; free }; live }
+  let rec walk (at : int) (slots : slot Rlist.t) (free : int option) (live : int) : swept =
+    if at = 0 then { store = { slots; free }; live }
     else begin
       let at = at - 1 in
-      if is_reached at then walk at cells free (live + 1)
+      if is_reached at then walk at slots free (live + 1)
       else
-        match Rlist.set cells at (Heap.Freed free) with
-        | Ok cells -> walk at cells (Heap.Free_at at) live
+        match Rlist.set slots at (Freed free) with
+        | Ok slots -> walk at slots (Some at) live
         | Error _ -> Crash.crash "Heap_store.swept: inside the cells"
     end
   in
-  walk (cells_issued store) store.cells Heap.None_free 0
+  walk (cells_issued store) store.slots None 0

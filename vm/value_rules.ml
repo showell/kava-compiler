@@ -648,7 +648,7 @@ let kind_of (store : Heap_store.t) (id : int) : kind =
 | Heap.Map_of (_) -> (Map_kind)
 | Heap.Set_of (_) -> (Set_kind)
 | Heap.Iteration (_) -> (Iterator_kind)
-| (Heap.Unready_variable | Heap.Variable (_) | Heap.Environment (_) | Heap.Freed (_)) -> ((Crash.crash "ValueRules.kind_of: no JavaScript value refers to a VM box, an environment or a freed cell")))
+| (Heap.Unready_variable | Heap.Variable (_) | Heap.Environment (_)) -> ((Crash.crash "ValueRules.kind_of: no JavaScript value refers to a VM box or an environment")))
 
 let is_array_cell (store : Heap_store.t) (id : int) : bool =
 (match (kind_of (store) (id)) with
@@ -781,7 +781,7 @@ end)
 | (Heap.Map_of (_) as cell) -> ((collection_property (machine) (Is_map) ((Heap.table_of (cell))) (key) (site)))
 | (Heap.Set_of (_) as cell) -> ((collection_property (machine) (Is_set) ((Heap.table_of (cell))) (key) (site)))
 | Heap.Iteration (_) -> ((fault_got (machine) (("unsupported: an iterator's properties and methods (`" ^ (key) ^ "`)" ^ ((line_note (site)))))))
-| (Heap.Unready_variable | Heap.Variable (_) | Heap.Environment (_) | Heap.Freed (_)) -> ((Crash.crash "ValueRules.property: no JavaScript value refers to a VM box, an environment or a freed cell"))
+| (Heap.Unready_variable | Heap.Variable (_) | Heap.Environment (_)) -> ((Crash.crash "ValueRules.property: no JavaScript value refers to a VM box or an environment"))
 | Heap.Failure (name, message) -> ((match key with
 | "name" -> (({ machine = machine; value = Heap.Text ((Text_value.of_string ((Heap.error_name_text (name))))) } : got))
 | "message" -> (({ machine = machine; value = Heap.Text ((Text_value.of_string (message))) } : got))

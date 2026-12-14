@@ -32,8 +32,6 @@ type closure = { fun_ : Ast.function_definition; scope : int }
 
 type class_ = { names : Rstr.t Rlist.t; methods : int }
 
-type free = Free_at of int | None_free
-
 type view = Keys | Values | Entries
 
 type iterator_place = { source : int; view : view; next : int }
@@ -44,7 +42,7 @@ type entry = { ordinal : int; held : held }
 
 type table = { entries : entry Rlist.t; places : (Rstr.t, int) Rdict.t; size : int; next_ordinal : int }
 
-type cell = Object of property Rlist.t | Instance of class_ * property Rlist.t | Array of value Rlist.t | Fun of closure | Builtin of native * property Rlist.t | Namespace of Rstr.t * property Rlist.t | Timer_handle of int | Failure of error_name * Rstr.t | Map_of of table | Set_of of table | Iteration of iterator_place | Unready_variable | Variable of value | Environment of cell_environment | Freed of free
+type cell = Object of property Rlist.t | Instance of class_ * property Rlist.t | Array of value Rlist.t | Fun of closure | Builtin of native * property Rlist.t | Namespace of Rstr.t * property Rlist.t | Timer_handle of int | Failure of error_name * Rstr.t | Map_of of table | Set_of of table | Iteration of iterator_place | Unready_variable | Variable of value | Environment of cell_environment
 
 type instance_read = { class_ : class_; properties : property Rlist.t; key : Rstr.t }
 

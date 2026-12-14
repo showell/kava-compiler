@@ -90,8 +90,7 @@ end)
 | Heap.Variable (value) -> ((with_value (waiting) (value)))
 | (Heap.Map_of (_) | Heap.Set_of (_)) -> ((with_entries (waiting) (((Heap.table_of (cell)) : Heap.table).entries)))
 | Heap.Iteration { source = source; view = _; next = _; _ } -> ((waiting_with (waiting) (source)))
-| (Heap.Unready_variable | Heap.Timer_handle (_) | Heap.Failure (_, _)) -> (waiting)
-| Heap.Freed (_) -> ((Crash.crash "Collector.marked: a live value names a freed cell, so a root was missed")))
+| (Heap.Unready_variable | Heap.Timer_handle (_) | Heap.Failure (_, _)) -> (waiting))
 
 let marked (store : Heap_store.t) (roots : int Rlist.t) : mark Rlist.t =
 begin
