@@ -20,7 +20,7 @@ type frame = { code : int; pc : int; base : int; result_at : int }
 
 type handler = { depth : int; code : int; pc : int; base : int; top : int; kind : Bytecode.handling }
 
-type machine = { store : Heap_store.t; stack : Heap.value Rlist.t; top : int; frames : frame Rlist.t; depth : int; handlers : handler Rlist.t; handler_count : int; events : Events.queue; code : int; pc : int; base : int; builtins : Heap.value Rlist.t; collecting : collecting; status : Run_status.t; steps : int; effects : int; budget : budget; turtle : Canvas.turtle }
+type machine = { store : Heap_store.t; stack : Heap.value Rlist.t; top : int; frames : frame Rlist.t; depth : int; handlers : handler Rlist.t; handler_count : int; events : Events.queue; code : int; pc : int; base : int; builtins : Heap.value Rlist.t; collecting : collecting; status : Run_status.t; steps : int; effects : int; budget : budget; turtle : Canvas.turtle; generation : int }
 
 type placed = { machine : machine; id : int }
 
@@ -427,7 +427,7 @@ let started ~(store : Heap_store.t) ~(builtins : Heap.value Rlist.t) ~(main : in
   { store; stack = Rlist.empty; top = 0; frames = Rlist.empty; depth = 0; handlers = Rlist.empty; handler_count = 0;
     events = Events.at_start; code = main; pc = 0; base = 0; builtins; collecting = { due; collections = 0 };
     status = Run_status.running; steps = 0; effects = 0; budget = { step_limit; effect_limit; budgeted = The_program };
-    turtle = Canvas.turtle_start }
+    turtle = Canvas.turtle_start; generation = 0 }
 
 (* Registers *)
 
@@ -479,3 +479,108 @@ let events (machine : machine) : Events.queue = machine.events
 let with_events (machine : machine) (events : Events.queue) : machine = { machine with events }
 let turtle (machine : machine) : Canvas.turtle = machine.turtle
 let with_turtle (machine : machine) (turtle : Canvas.turtle) : machine = { machine with turtle }
+
+(* The linearity guard (until the machine is mutable, P3, which removes
+   it). Each machine an operation gives carries a new generation from
+   Linearity's one counter; an operation given a machine whose generation
+   is not the newest machine's crashes, naming itself: a machine some
+   operation already consumed was read or written again. Every exported
+   operation below goes through it; the ones above are the unguarded
+   bodies. *)
+
+let newest = ref 0
+
+let current (name : string) (machine : machine) : machine =
+  if machine.generation <> !newest then
+    Crash.crash
+      (Printf.sprintf "Machine.%s: a consumed machine was used (its generation %d, the newest %d)" name
+         machine.generation !newest);
+  machine
+
+let stamped (machine : machine) : machine =
+  let generation = Linearity.next_generation () in
+  newest := generation;
+  { machine with generation }
+
+let started ~store ~builtins ~main ~schedule ~step_limit ~effect_limit : machine =
+  stamped (started ~store ~builtins ~main ~schedule ~step_limit ~effect_limit)
+
+let code m = code (current "code" m)
+let pc m = pc (current "pc" m)
+let depth m = depth (current "depth" m)
+let top m = top (current "top" m)
+let with_pc m given = stamped (with_pc (current "with_pc" m) given)
+let advanced m = stamped (advanced (current "advanced" m))
+let builtin_at m index = builtin_at (current "builtin_at" m) index
+
+let pushed m value = stamped (pushed (current "pushed" m) value)
+let pushed_values m values = stamped (pushed_values (current "pushed_values" m) values)
+let pushed_undefined m count = stamped (pushed_undefined (current "pushed_undefined" m) count)
+let value_at m depth = value_at (current "value_at" m) depth
+let with_value_at m depth value = stamped (with_value_at (current "with_value_at" m) depth value)
+let dropped m count = stamped (dropped (current "dropped" m) count)
+let with_result m place value = stamped (with_result (current "with_result" m) place value)
+let replaced m count value = stamped (replaced (current "replaced" m) count value)
+let duplicated_pair m = stamped (duplicated_pair (current "duplicated_pair" m))
+let nipped m = stamped (nipped (current "nipped" m))
+let swapped m = stamped (swapped (current "swapped" m))
+let rotated m = stamped (rotated (current "rotated" m))
+let slot_value m slot = slot_value (current "slot_value" m) slot
+let with_slot m slot value = stamped (with_slot (current "with_slot" m) slot value)
+let local_set m slot = stamped (local_set (current "local_set" m) slot)
+let top_values m count = top_values (current "top_values" m) count
+let builtin_arguments m count = builtin_arguments (current "builtin_arguments" m) count
+
+let frame_entered m ~code ~base ~result_at = stamped (frame_entered (current "frame_entered" m) ~code ~base ~result_at)
+let frame_returned m = stamped (frame_returned (current "frame_returned" m))
+let handler_entered m ~handler_pc kind = stamped (handler_entered (current "handler_entered" m) ~handler_pc kind)
+let handler_left m = stamped (handler_left (current "handler_left" m))
+let caught m ~floor = stamped (caught (current "caught" m) ~floor)
+
+let status m = status (current "status" m)
+let is_running m = is_running (current "is_running" m)
+let with_fault m why = stamped (with_fault (current "with_fault" m) why)
+let with_thrown m throw = stamped (with_thrown (current "with_thrown" m) throw)
+let with_error m name message site = stamped (with_error (current "with_error" m) name message site)
+let finished m = stamped (finished (current "finished" m))
+let resumed_for_events m = stamped (resumed_for_events (current "resumed_for_events" m))
+
+let stepped m = stamped (stepped (current "stepped" m))
+let steps m = steps (current "steps" m)
+let budgeted_for m budgeted = stamped (budgeted_for (current "budgeted_for" m) budgeted)
+let is_effect_budget_spent m = is_effect_budget_spent (current "is_effect_budget_spent" m)
+let with_effects_fault m = stamped (with_effects_fault (current "with_effects_fault" m))
+let effect_counted m = stamped (effect_counted (current "effect_counted" m))
+let with_limits m ~steps ~effects = stamped (with_limits (current "with_limits" m) ~steps ~effects)
+let with_callbacks_fault m ~limit = stamped (with_callbacks_fault (current "with_callbacks_fault" m) ~limit)
+
+let store m = store (current "store" m)
+let with_store m given = stamped (with_store (current "with_store" m) given)
+
+let placed m cell : placed =
+  let given = placed (current "placed" m) cell in
+  { given with machine = stamped given.machine }
+
+let allocated m cell = stamped (allocated (current "allocated" m) cell)
+let box_of m slot = box_of (current "box_of" m) slot
+let box_content m box = box_content (current "box_content" m) box
+let with_box m box value = stamped (with_box (current "with_box" m) box value)
+
+let rules_view m = rules_view (current "rules_view" m)
+let with_rules m rules = stamped (with_rules (current "with_rules" m) rules)
+let with_rule_answer m got place = stamped (with_rule_answer (current "with_rule_answer" m) got place)
+
+let is_collection_due m = is_collection_due (current "is_collection_due" m)
+
+let collected m : collected =
+  let given = collected (current "collected" m) in
+  { given with machine = stamped given.machine }
+
+let with_collection_heard m heard = stamped (with_collection_heard (current "with_collection_heard" m) heard)
+let live_count m = live_count (current "live_count" m)
+let collections m = collections (current "collections" m)
+
+let events m = events (current "events" m)
+let with_events m given = stamped (with_events (current "with_events" m) given)
+let turtle m = turtle (current "turtle" m)
+let with_turtle m given = stamped (with_turtle (current "with_turtle" m) given)

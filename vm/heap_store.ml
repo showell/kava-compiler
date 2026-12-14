@@ -8,9 +8,9 @@ type slot = Live of Heap.cell | Freed of int option
 
 (* free is the free list's head: the lowest freed id, None when no id is
    free. *)
-type t = { slots : slot Rlist.t; free : int option }
+type t = { slots : slot Rlist.t; free : int option; generation : int }
 
-let created () : t = { slots = Rlist.empty; free = None }
+let created () : t = { slots = Rlist.empty; free = None; generation = 0 }
 
 let cell (store : t) (id : int) : Heap.cell =
   match Rlist.get store.slots id with
@@ -38,11 +38,11 @@ type placed = { store : t; id : int }
 let placed (store : t) (made : Heap.cell) : placed =
   match store.free with
   | None ->
-    { store = { slots = Rlist.append store.slots (Live made); free = None }; id = Rlist.len store.slots }
+    { store = { store with slots = Rlist.append store.slots (Live made); free = None }; id = Rlist.len store.slots }
   | Some id ->
     let next = freed_next store id "Heap_store.placed: the free list names only freed cells" in
     (match Rlist.set store.slots id (Live made) with
-     | Ok slots -> { store = { slots; free = next }; id }
+     | Ok slots -> { store = { store with slots; free = next }; id }
      | Error _ -> Crash.crash "Heap_store.placed: a free cell the heap has")
 
 (* The one write of a cell's contents: every writer below goes through it,
@@ -121,7 +121,7 @@ type swept = { store : t; live : int }
    lowest freed id. *)
 let swept (store : t) ~(is_reached : int -> bool) : swept =
   let rec walk (at : int) (slots : slot Rlist.t) (free : int option) (live : int) : swept =
-    if at = 0 then { store = { slots; free }; live }
+    if at = 0 then { store = { store with slots; free }; live }
     else begin
       let at = at - 1 in
       if is_reached at then walk at slots free (live + 1)
@@ -132,3 +132,62 @@ let swept (store : t) ~(is_reached : int -> bool) : swept =
     end
   in
   walk (cells_issued store) store.slots None 0
+
+(* The linearity guard (until the machine and the store are mutable, P3
+   and P6, which remove it). Each store an operation gives carries a new
+   generation from Linearity's one counter; an operation given a store
+   whose generation is not the newest store's crashes, naming itself: a
+   store some operation already consumed was read or written again. Every
+   exported operation below goes through it; the ones above are the
+   unguarded bodies. *)
+
+let newest = ref 0
+
+let current (name : string) (store : t) : unit =
+  if store.generation <> !newest then
+    Crash.crash
+      (Printf.sprintf "Heap_store.%s: a consumed store was used (its generation %d, the newest %d)" name
+         store.generation !newest)
+
+let stamped (store : t) : t =
+  let generation = Linearity.next_generation () in
+  newest := generation;
+  { store with generation }
+
+let read_guarded (name : string) (store : t) : t = current name store; store
+
+let created () : t = stamped (created ())
+let cell (store : t) (id : int) : Heap.cell = cell (read_guarded "cell" store) id
+let cells_issued (store : t) : int = cells_issued (read_guarded "cells_issued" store)
+let cells_in_use (store : t) : int = cells_in_use (read_guarded "cells_in_use" store)
+
+let placed (store : t) (made : Heap.cell) : placed =
+  let given = placed (read_guarded "placed" store) made in
+  { given with store = stamped given.store }
+
+let with_property (store : t) (id : int) (key : Rstr.t) (value : Heap.value) : t =
+  stamped (with_property (read_guarded "with_property" store) id key value)
+let with_item (store : t) (id : int) (position : int) (value : Heap.value) : t =
+  stamped (with_item (read_guarded "with_item" store) id position value)
+let with_items_pushed (store : t) (id : int) (values : Heap.value Rlist.t) : t =
+  stamped (with_items_pushed (read_guarded "with_items_pushed" store) id values)
+let with_last_dropped (store : t) (id : int) : t = stamped (with_last_dropped (read_guarded "with_last_dropped" store) id)
+let with_items (store : t) (id : int) (values : Heap.value Rlist.t) : t =
+  stamped (with_items (read_guarded "with_items" store) id values)
+let with_entry (store : t) (id : int) (key : Heap.value) (value : Heap.value) : t =
+  stamped (with_entry (read_guarded "with_entry" store) id key value)
+let without_entry (store : t) (id : int) (key : Heap.value) : t = stamped (without_entry (read_guarded "without_entry" store) id key)
+let cleared (store : t) (id : int) : t = stamped (cleared (read_guarded "cleared" store) id)
+let with_iterator_at (store : t) (id : int) (next : int) : t =
+  stamped (with_iterator_at (read_guarded "with_iterator_at" store) id next)
+let with_variable (store : t) (id : int) (value : Heap.value) : t =
+  stamped (with_variable (read_guarded "with_variable" store) id value)
+
+let allocation_mark (store : t) : allocation_mark = allocation_mark (read_guarded "allocation_mark" store)
+let is_allocated_since (store : t) (mark : allocation_mark) : bool =
+  is_allocated_since (read_guarded "is_allocated_since" store) mark
+let is_free_list_empty (store : t) : bool = is_free_list_empty (read_guarded "is_free_list_empty" store)
+
+let swept (store : t) ~(is_reached : int -> bool) : swept =
+  let given = swept (read_guarded "swept" store) ~is_reached in
+  { given with store = stamped given.store }
