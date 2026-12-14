@@ -488,10 +488,24 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
     | _ -> ()
   in
   (* A target's tokens, its own parentheses left out, found from its
-     receiver's (its operands' first); None when the receiver has no extent
-     of its own. *)
-  let target_run what (t : Ast.target) (operands : Ast.expression array) (extents : extent array) =
-    let receiver_run () = match extents.(0) with Placed bare -> Some (wrapped ~own_paren:(-1) bare) | Unplaced | Unwritten -> None in
+     receiver's (its operands' first). The target's written text starts at
+     [target_first] (its wrapping parentheses included) and, when known,
+     ends at [target_last]: a receiver no position places (`({}).x`) is
+     scanned from there, the pairs wrapping the whole target left out.
+     None for an Unwritten receiver. *)
+  let target_run what (t : Ast.target) (operands : Ast.expression array) (extents : extent array) ~target_first ~target_last =
+    let receiver_run () =
+      match extents.(0) with
+      | Placed bare -> Some (wrapped ~own_paren:(-1) bare)
+      | Unplaced ->
+        let rec unwrapped first last =
+          match last with
+          | Some last when is_at first (Punct "(") && partner.(first) = last -> unwrapped (first + 1) (Some (last - 1))
+          | _ -> first
+        in
+        Some (unplaced_run what operands.(0) ~from:(unwrapped target_first target_last) ~forward:true)
+      | Unwritten -> None
+    in
     match t with
     | To_name (_, _, position) -> if position.origin = Desugared then None else let i = token_index what position in Some { first = i; last = i }
     | To_member (_, key) ->
@@ -652,7 +666,7 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
       let o = token_index what operator_position in
       let value = Array.length operands - 1 in
       let extent =
-        match (target_run what target operands extents, starting value what ~own_paren:(-1) (o + 1)) with
+        match (target_run what target operands extents ~target_first:(token_index what position) ~target_last:(Some (o - 1)), starting value what ~own_paren:(-1) (o + 1)) with
         | Some bare, Some value ->
           let run = wrapped ~own_paren:(-1) bare in
           if run.first <> token_index what position || run.last <> o - 1 then broken "F6: %s: its target is bytes %d to %d, not its position to its operator" what (byte run.first) (byte run.last);
@@ -665,7 +679,8 @@ let check_operand_extents (tokens : Lexer.token array) index_starting (tree : As
       let what = where "an Update" position in
       let o = token_index what operator_position in
       let extent =
-        match target_run what target operands extents with
+        let target_first, target_last = match fixity with Prefix -> (o + 1, None) | Postfix -> (token_index what position, Some (o - 1)) in
+        match target_run what target operands extents ~target_first ~target_last with
         | None -> Unwritten
         | Some bare -> (
           let run = wrapped ~own_paren:(-1) bare in

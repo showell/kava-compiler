@@ -1245,6 +1245,11 @@ let () =
     (spans_outcome
        "let o = {};\nf(1, 'a',);\nf({ a: 1 });\nx[0] = -1;\ny = true ? null : `t`;\nz = (1 || 2) * f(x => ({}));\nnew C(1);\nw = [1][0];\nv = !(undefined ?? 0);\n")
     "holds";
+  (* A target whose receiver no position places is scanned from the
+     target's first token. *)
+  List.iter
+    (fun text -> same_text ("a target's receiver no position places holds: " ^ text) (spans_outcome text) "holds")
+    [ "({}).x = 1;\n"; "({})[k] = 1;\n"; "`a`.x = 1;\n"; "(true ? {} : {}).x = 1;\n"; "({}).x++;\n"; "++({}).x;\n"; "(({}).x) = 1;\n" ];
   (* Stack-safe: 100,000-long chains each way, of literals no position places. *)
   let chain n piece ~between = String.concat between (List.init n (fun _ -> piece)) in
   same_text "a 100,000-long `&&` chain of literals inside a Binary holds" (spans_outcome ("x = 0 + (" ^ chain 100_000 "1" ~between:" && " ^ ");\n")) "holds";
