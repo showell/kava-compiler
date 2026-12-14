@@ -52,6 +52,13 @@ let is_running (machine : machine) : bool = Run_status.is_running machine.status
 let with_fault (machine : machine) (why : Rstr.t) : machine =
   { machine with status = Run_status.faulted machine.status why }
 
+(* The heap as a store. Until the machine holds a store itself, these two
+   doors build one from its cells and free list and take one apart. *)
+let store (machine : machine) : Heap_store.t = Heap_store.of_parts ~cells:machine.cells ~free:machine.free
+
+let with_store (machine : machine) (store : Heap_store.t) : machine =
+  { machine with cells = Heap_store.cells_part store; free = Heap_store.free_part store }
+
 let lent (machine : machine) : lent =
 begin
 let cells = (machine : machine).cells in
@@ -59,11 +66,8 @@ let cells = (machine : machine).cells in
 end
 
 let placed (machine : machine) (cell : Heap.cell) : placed =
-begin
-let ({ cells = cells; machine = rest; _ } : lent) = (lent (machine)) in
-let made = (Heap.allocated (cells) ((rest : machine).free) (cell)) in
-({ machine = ({ (rest) with cells = (made : Heap.allocated).cells; free = (made : Heap.allocated).free } : machine); id = (made : Heap.allocated).id } : placed)
-end
+  let made = Heap_store.placed (store machine) cell in
+  { machine = with_store machine made.store; id = made.id }
 
 let with_error (machine : machine) (name : Heap.error_name) (message : Rstr.t) (
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 131) *)
@@ -276,7 +280,7 @@ end
 
 let collected (machine : machine) : collected_result =
 begin
-let marks = (Collector.marked ((machine : machine).cells) ((roots (machine)))) in
+let marks = (Collector.marked ((store machine)) ((roots (machine)))) in
 let ({ cells = cells; machine = rest; _ } : lent) = (lent (machine)) in
 let ({ cells = swept; free = free; live = live; _ } : Collector.swept) = (Collector.swept (cells) (marks)) in
 
@@ -290,10 +294,10 @@ let collecting = ({ schedule = schedule; collections = (U64.plus ((before).colle
 end
 
 let shell (cells : Heap.cell Rlist.t) (rest : machine) : Value_rules.machine =
-({ cells = cells; free = (rest : machine).free; status = Run_status.running } : Value_rules.machine)
+({ store = Heap_store.of_parts ~cells ~free:(rest : machine).free; status = Run_status.running } : Value_rules.machine)
 
 let with_rules (machine : machine) (rules : Value_rules.machine) : machine =
-({ (machine) with cells = (rules : Value_rules.machine).cells; free = (rules : Value_rules.machine).free } : machine)
+(with_store machine (rules : Value_rules.machine).store)
 
 let with_got (machine : machine) (got : Value_rules.got) (place : int) : machine =
 begin
@@ -309,7 +313,7 @@ let box_of (machine : machine) (slot : int) : int =
 | _ -> ((Crash.crash "Machine.box_of: the compiler names a boxed variable's slot, which holds its box")))
 
 let box_content (machine : machine) (box : int) : box_content_result =
-(match (Heap.cell_at ((machine : machine).cells) (box)) with
+(match (Heap_store.cell ((store machine)) (box)) with
 | Heap.Variable (value) -> (Some (value))
 | Heap.Unready_variable -> (None)
 | _ -> ((Crash.crash "Machine.box_content: a boxed slot holds a box")))

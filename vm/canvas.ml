@@ -18,7 +18,7 @@ type host = { emit : (effect_ -> unit); pointer : (axis -> float); key : (Rstr.t
 
 type turtle = { x : float; y : float; heading : float; pen : key_state }
 
-type given = { arguments : Heap.value Rlist.t; cells : Heap.cell Rlist.t }
+type given = { arguments : Heap.value Rlist.t; store : Heap_store.t }
 
 type moved_drawn = 
 (* port-suspect 2 anonymous-union-type: named for the union in Moved's field drawn (Roc line 337) *)
@@ -82,11 +82,11 @@ let color_at (arguments : Heap.value Rlist.t) ~position:(position) ~name:(name) 
 | Ok (Heap.Text (color)) when (is_color_text ((Text_value.to_string (color)))) -> ((Text_value.to_string (color)))
 | _ -> ((raise (Run_status.Refused (Run_status.Unsupported (("unsupported: " ^ (name) ^ " of anything but a CSS color string")))))))
 
-let corners (cells : Heap.cell Rlist.t) (arguments : Heap.value Rlist.t) : float Rlist.t =
+let corners (store : Heap_store.t) (arguments : Heap.value Rlist.t) : float Rlist.t =
 begin
 let refused = Run_status.Unsupported ("unsupported: polygon(points) of anything but an array of three or more [x, y] arrays") in
 let points = (match (Rlist.first (arguments)) with
-| Ok (Heap.Reference (id)) -> ((match (Heap.cell_at (cells) (id)) with
+| Ok (Heap.Reference (id)) -> ((match (Heap_store.cell (store) (id)) with
 | Heap.Array (items) -> (items)
 | _ -> (((raise (Run_status.Refused (refused)))))))
 | _ -> (((raise (Run_status.Refused (refused)))))) in
@@ -97,7 +97,7 @@ else (let coordinates = ref (Rlist.empty) in
 Rlist.iter (points) (fun point ->
 begin
 (match point with
-| Heap.Reference (id) -> ((match (Heap.cell_at (cells) (id)) with
+| Heap.Reference (id) -> ((match (Heap_store.cell (store) (id)) with
 | Heap.Array (items) -> ((match (Rlist.first_items items 3) with
 | [Heap.Number (x); Heap.Number (y)] -> (begin
 coordinates := 
@@ -151,8 +151,8 @@ let optional_number (arguments : Heap.value Rlist.t) ~position:(position) ~defau
 
 (* port-suspect 4 long-function: 92 lines (Roc line 133) *)
 
-(* port-suspect 2 record-as-named-arguments: 1 callers, every one a literal; reads every field; suggested: effect_of paint ~arguments ~cells (Roc line 133) *)
-let effect_of (paint : Heap.paint) (({ arguments = arguments; cells = cells; _ } : given) : given) : (effect_, Run_status.refusal) result =
+(* port-suspect 2 record-as-named-arguments: 1 callers, every one a literal; reads every field; suggested: effect_of paint ~arguments ~store (Roc line 133) *)
+let effect_of (paint : Heap.paint) (({ arguments = arguments; store = store; _ } : given) : given) : (effect_, Run_status.refusal) result =
 (match ((match paint with
 | Heap.Background -> (Background ((color_at (arguments) ~position:(0) ~name:("background"))))
 | Heap.Fill -> (Fill ((color_at (arguments) ~position:(0) ~name:("fill"))))
@@ -192,7 +192,7 @@ let evaluated_3 = (at (n) (2)) in
 let evaluated_4 = (at (n) (3)) in
 (Ellipse { x = evaluated_1; y = evaluated_2; rx = evaluated_3; ry = evaluated_4 }))
 end)
-| Heap.Polygon -> (Polygon ((corners (cells) (arguments))))
+| Heap.Polygon -> (Polygon ((corners (store) (arguments))))
 | Heap.Words -> (begin
 let words = (match (Rlist.first (arguments)) with
 | Ok (Heap.Text (text)) -> ((Text_value.to_string (text)))

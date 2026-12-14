@@ -198,7 +198,7 @@ else (begin
 end))))
 | (Ok (Heap.Undefined) | Error (Out_of_bounds)) -> (Some (1.0))
 | Ok (_) -> (None)) in
-(if (not ((Value_rules.is_callable ((machine : Value_rules.machine).cells) (callback)))) then (begin
+(if (not ((Value_rules.is_callable ((machine : Value_rules.machine).store) (callback)))) then (begin
 (timer_refused (machine) (((name) ^ "(callback, ms) of a callback that is not a function")) (at))
 end)
 else ((if (U64.is_gt ((Rlist.len (arguments))) (2)) then (begin
@@ -218,9 +218,9 @@ end)
 end))))
 end
 
-let timer_named (cells : Heap.cell Rlist.t) (arguments : Heap.value Rlist.t) : timer_named_result =
+let timer_named (store : Heap_store.t) (arguments : Heap.value Rlist.t) : timer_named_result =
 (match (Rlist.first (arguments)) with
-| Ok (Heap.Reference (id)) -> ((match (Heap.cell_at (cells) (id)) with
+| Ok (Heap.Reference (id)) -> ((match (Heap_store.cell (store) (id)) with
 | Heap.Timer_handle (number) -> (Some (number))
 | _ -> (None)))
 | _ -> (None))

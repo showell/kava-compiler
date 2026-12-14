@@ -18,7 +18,7 @@ type array_from_values_result =
 
 type globals_result = 
 (* port-suspect 2 anonymous-record-type: named for the record globals takes as result (Roc line 449) *)
-{ cells : Heap.cell Rlist.t; values : Heap.value Rlist.t }
+{ store : Heap_store.t; values : Heap.value Rlist.t }
 
 type constructed_collected_errors_nothing_program = 
 (* port-suspect 2 anonymous-union-type: named for the union constructed builds (Roc line 28) *)
@@ -36,7 +36,7 @@ let error_made (machine : Value_rules.machine) (name : Heap.error_name) (argumen
 begin
 let message = (match (Rlist.first (arguments)) with
 | (Ok (Heap.Undefined) | Error (List_was_empty)) -> (Ok (""))
-| Ok (given) -> ((Value_rules.text_of ((machine : Value_rules.machine).cells) (given)))) in
+| Ok (given) -> ((Value_rules.text_of ((machine : Value_rules.machine).store) (given)))) in
 (match message with
 | Ok (text) -> ((Value_rules.alloc (machine) (Heap.Failure (name, text))))
 | Error (Run_status.Unsupported (why)) -> ((Value_rules.fault_got (machine) (((why) ^ ((Value_rules.line_note (site))))))))
@@ -48,7 +48,7 @@ let constructed (machine : Value_rules.machine) (maker : Heap.value) (callee : A
 end)
 else (begin
 let made = (match maker with
-| Heap.Reference (id) -> ((match (Heap.cell_at ((machine : Value_rules.machine).cells) (id)) with
+| Heap.Reference (id) -> ((match (Heap_store.cell ((machine : Value_rules.machine).store) (id)) with
 | Heap.Builtin (Heap.Make_error (name), _) -> (Errors (name))
 | Heap.Builtin (Heap.Make_map, _) -> (Collected (Value_rules.Is_map))
 | Heap.Builtin (Heap.Make_set, _) -> (Collected (Value_rules.Is_set))
@@ -59,7 +59,7 @@ let made = (match maker with
 | Errors (name) -> ((error_made (machine) (name) (arguments) (site)))
 | Collected (collection) -> ((Collection_rules.collection_made (machine) (collection) (arguments) (site)))
 | Program -> ((Value_rules.fault_got (machine) (("unsupported: `new` on a function of the program (constructors and prototypes)" ^ ((Value_rules.line_note (site)))))))
-| Nothing -> ((match (Value_rules.builtin_constructor ((machine : Value_rules.machine).cells) (maker)) with
+| Nothing -> ((match (Value_rules.builtin_constructor ((machine : Value_rules.machine).store) (maker)) with
 | Some (name) -> ((Value_rules.fault_got (machine) (("unsupported: `new` of the builtin `" ^ (name) ^ "`" ^ ((Value_rules.line_note (site)))))))
 | None -> ((Value_rules.error_got (machine) (Heap.Type_error) ((((Value_rules.source_text (callee))) ^ " is not a constructor")) (site))))))
 end))
@@ -84,10 +84,10 @@ else (begin
 (F64.div_floor_by (number) (1.0))
 end))
 
-let array_like (cells : Heap.cell Rlist.t) (source : Heap.value) : (Heap.value Rlist.t, Run_status.refusal) result =
+let array_like (store : Heap_store.t) (source : Heap.value) : (Heap.value Rlist.t, Run_status.refusal) result =
 (match source with
 | Heap.Reference (id) -> (begin
-let properties = (match (Heap.cell_at (cells) (id)) with
+let properties = (match (Heap_store.cell (store) (id)) with
 | (Heap.Object (held) | Heap.Instance (_, held)) -> (held)
 | _ -> (Rlist.empty)) in
 (match (Heap.property_value (properties) ("length")) with
@@ -160,7 +160,7 @@ end
 let object_listing (machine : Value_rules.machine) (arguments : Heap.value Rlist.t) (which : Heap.view) (site : Lexer.source_position) : Value_rules.got =
 begin
 let properties = (match (Rlist.first (arguments)) with
-| Ok (Heap.Reference (id)) -> ((match (Heap.cell_at ((machine : Value_rules.machine).cells) (id)) with
+| Ok (Heap.Reference (id)) -> ((match (Heap_store.cell ((machine : Value_rules.machine).store) (id)) with
 | Heap.Object (listed) -> (Ok ((Inspect.properties_in_key_order (listed))))
 | Heap.Instance (_, _) -> (Error (Some (Inspect.instance_listed)))
 | Heap.Array (items) -> (begin
@@ -212,7 +212,7 @@ let iterated = (Collection_rules.iterated (machine) (source)) in
 let walked = (iterated : Collection_rules.iterated).machine in
 let listed = (match (iterated : Collection_rules.iterated).values with
 | Some (values) -> (Ok (values))
-| None -> ((array_like ((walked : Value_rules.machine).cells) (source)))) in
+| None -> ((array_like ((walked : Value_rules.machine).store) (source)))) in
 ({ machine = walked; listed = listed } : array_from_values_result)
 end
 
@@ -289,7 +289,7 @@ let evaluated_2 = (number_argument (arguments) (1)) in
 | Heap.Values -> ((object_listing (machine) (arguments) ((Heap.Values : Heap.view)) (site)))
 | Heap.Entries -> ((object_listing (machine) (arguments) ((Heap.Entries : Heap.view)) (site)))
 | Heap.String_of -> ((match (Rlist.first (arguments)) with
-| Ok (subject) -> ((match (Value_rules.text_of ((machine : Value_rules.machine).cells) (subject)) with
+| Ok (subject) -> ((match (Value_rules.text_of ((machine : Value_rules.machine).store) (subject)) with
 | Ok (phrase) -> (({ machine = machine; value = Heap.Text ((Text_value.of_string (phrase))) } : Value_rules.got))
 | Error (Run_status.Unsupported (why)) -> ((Value_rules.fault_got (machine) (((why) ^ ((Value_rules.line_note (site)))))))))
 | Error (List_was_empty) -> (({ machine = machine; value = Heap.Text (Text_value.empty) } : Value_rules.got))))
@@ -322,7 +322,7 @@ else (begin
 end))
 end)
 | Heap.Is_array -> ((match (Rlist.first (arguments)) with
-| Ok (Heap.Reference (id)) -> ((match (Heap.cell_at ((machine : Value_rules.machine).cells) (id)) with
+| Ok (Heap.Reference (id)) -> ((match (Heap_store.cell ((machine : Value_rules.machine).store) (id)) with
 | Heap.Array (_) -> (({ machine = machine; value = Heap.Boolean (true) } : Value_rules.got))
 | _ -> (({ machine = machine; value = Heap.Boolean (false) } : Value_rules.got))))
 | _ -> (({ machine = machine; value = Heap.Boolean (false) } : Value_rules.got))))
@@ -345,9 +345,9 @@ end)
 let canvas_natives : Heap.native Rlist.t = (Rlist.of_list [ Heap.Paint (Heap.Background); Heap.Paint (Heap.Fill); Heap.Paint (Heap.No_fill); Heap.Paint (Heap.Stroke); Heap.Paint (Heap.No_stroke); Heap.Paint (Heap.Line); Heap.Paint (Heap.Rect); Heap.Paint (Heap.Circle); Heap.Paint (Heap.Ellipse); Heap.Paint (Heap.Polygon); Heap.Paint (Heap.Words); Heap.Move (Heap.Forward); Heap.Move (Heap.Back); Heap.Move (Heap.Turn); Heap.Move (Heap.Pen_up); Heap.Move (Heap.Pen_down); Heap.Move (Heap.Goto); Heap.Sense (Heap.Mouse_x); Heap.Sense (Heap.Mouse_y); Heap.Sense (Heap.Key_is_down); Heap.On_click; Heap.On_collect ])
 
 (* port-suspect 4 long-function: 127 lines (Roc line 450) *)
-let globals (cells : Heap.cell Rlist.t) (library : Ast.library) : globals_result =
+let globals (store : Heap_store.t) (library : Ast.library) : globals_result =
 begin
-let s = ref (({ cells = cells; free = Heap.None_free; status = Run_status.running } : Value_rules.machine)) in
+let s = ref (({ store = store; status = Run_status.running } : Value_rules.machine)) in
 let log = (Value_rules.alloc (!s) (Heap.Builtin (Heap.Log, Rlist.empty))) in
 s := (log : Value_rules.got).machine;
 let console = (Value_rules.alloc (!s) (Heap.Namespace ("console", (Rlist.of_list [ ({ key = "log"; value = (log : Value_rules.got).value } : Heap.property) ])))) in
@@ -448,5 +448,5 @@ let values = (Rlist.map ((Rlist.of_list (Ast.global_names (library)))) ((fun nam
 (* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 573) *)
 (match (Rlist.find_first (made) ((fun g ->
 (Rstr.is_eq ((g).name) (name))))) with Ok value -> value | Error _ -> (Crash.crash "BuiltinRules.globals: a builtin Ast.global_names names"))).value))) in
-({ cells = (!s : Value_rules.machine).cells; values = values } : globals_result)
+({ store = (!s : Value_rules.machine).store; values = values } : globals_result)
 end

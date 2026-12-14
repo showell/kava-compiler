@@ -44,9 +44,7 @@ type entry = { ordinal : int; held : held }
 
 type table = { entries : entry Rlist.t; places : (Rstr.t, int) Rdict.t; size : int; next_ordinal : int }
 
-type cell = Object of property Rlist.t | Instance of class_ * property Rlist.t | Array of value Rlist.t | Fun of closure | Builtin of native * property Rlist.t | Namespace of Rstr.t * property Rlist.t | Timer_handle of int | Failure of error_name * Rstr.t | Map_of of table Rlist.t | Set_of of table Rlist.t | Iteration of iterator_place | Unready_variable | Variable of value | Environment of cell_environment | Freed of free
-
-type allocated = { cells : cell Rlist.t; free : free; id : int }
+type cell = Object of property Rlist.t | Instance of class_ * property Rlist.t | Array of value Rlist.t | Fun of closure | Builtin of native * property Rlist.t | Namespace of Rstr.t * property Rlist.t | Timer_handle of int | Failure of error_name * Rstr.t | Map_of of table | Set_of of table | Iteration of iterator_place | Unready_variable | Variable of value | Environment of cell_environment | Freed of free
 
 type instance_read = { class_ : class_; properties : property Rlist.t; key : Rstr.t }
 
@@ -65,51 +63,6 @@ let error_name_text (name : error_name) : Rstr.t =
 | Range_error -> ("RangeError")
 | Reference_error -> ("ReferenceError")
 | Syntax_error -> ("SyntaxError"))
-
-let cell_at (cells : cell Rlist.t) (id : int) : cell =
-
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 524) *)
-(match (Rlist.get (cells) (id)) with Ok value -> value | Error _ -> (Crash.crash "Heap.cell_at: a Ref names a cell the heap has"))
-
-let allocated (cells : cell Rlist.t) (free : free) (cell : cell) : allocated =
-(match free with
-| None_free -> (begin
-let id = (Rlist.len (cells)) in
-({ cells = (Rlist.append (cells) (cell)); free = None_free; id = id } : allocated)
-end)
-| Free_at (id) -> (begin
-let next = (match (cell_at (cells) (id)) with
-| Freed (
-(* port-suspect 1 bare-preposition-name: after is a preposition alone (Roc line 192) *)
-after) -> (after)
-| _ -> ((Crash.crash "Heap.allocated: the free list names only freed cells"))) in
-({ cells = 
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 195) *)
-(match (Rlist.set (cells) (id) (cell)) with Ok value -> value | Error _ -> (Crash.crash "Heap.allocated: a free cell the heap has")); free = next; id = id } : allocated)
-end))
-
-let in_use_count (cells : cell Rlist.t) (free : free) : int =
-begin
-let free_cells = (0) in
-let at = (free) in
-let rec loop_1 at free_cells =
-(if ((at) <> (None_free)) then (begin
-let at = (match at with
-| Free_at (id) -> ((match (cell_at (cells) (id)) with
-| Freed (
-(* port-suspect 1 bare-preposition-name: after is a preposition alone (Roc line 210) *)
-after) -> (after)
-| _ -> ((Crash.crash "Heap.in_use_count: the free list names only freed cells"))))
-| None_free -> (None_free)) in
-let free_cells = ((free_cells) + (1)) in
-(loop_1 (at) (free_cells))
-end)
-else (
-(* port-suspect 2 checked-u64-sub: crashes below 0, as Roc does (Roc line 217) *)
-(U64.minus ((Rlist.len (cells))) (free_cells))))
-in
-loop_1 at free_cells
-end
 
 let empty_table : table = ({ entries = Rlist.empty; places = (Rdict.empty); size = 0; next_ordinal = 0 } : table)
 
@@ -139,12 +92,7 @@ end)))
 
 let table_of (cell : cell) : table =
 (match cell with
-| Map_of (tables) -> (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 282) *)
-(match (Rlist.first (tables)) with Ok value -> value | Error _ -> (Crash.crash "Heap.table_of: a Map holds its table")))
-| Set_of (tables) -> (
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 283) *)
-(match (Rlist.first (tables)) with Ok value -> value | Error _ -> (Crash.crash "Heap.table_of: a Set holds its table")))
+| Map_of table | Set_of table -> table
 | _ -> ((Crash.crash "Heap.table_of: the interpreter asks only a Map or a Set for its table")))
 
 let entry_value (table : table) (key : value) : (value, entry_value_error) result =
@@ -257,45 +205,11 @@ done;
 end))
 end
 
-let tables_with (tables : table Rlist.t) (write : (table -> table)) : table Rlist.t =
-
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 444) *)
-(match (Rlist.update (tables) (0) (write)) with Ok value -> value | Error _ -> (Crash.crash "Heap.tables_with: a Map or a Set holds its table"))
-
 let cell_with_table (cell : cell) (write : (table -> table)) : cell =
 (match cell with
-| Map_of (tables) -> (Map_of ((tables_with (tables) (write))))
-| Set_of (tables) -> (Set_of ((tables_with (tables) (write))))
+| Map_of table -> Map_of (write table)
+| Set_of table -> Set_of (write table)
 | _ -> ((Crash.crash "Heap.cell_with_table: the interpreter writes entries only to a Map or a Set")))
-
-let with_entry (cells : cell Rlist.t) (id : int) (key : value) (value : value) : cell Rlist.t =
-
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 415) *)
-(match (Rlist.update (cells) (id) ((fun cell ->
-(cell_with_table (cell) ((fun table ->
-(table_with (table) (key) (value)))))))) with Ok value -> value | Error _ -> (Crash.crash "Heap.with_entry: a Ref names a cell the heap has"))
-
-let without_entry (cells : cell Rlist.t) (id : int) (key : value) : cell Rlist.t =
-
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 422) *)
-(match (Rlist.update (cells) (id) ((fun cell ->
-(cell_with_table (cell) ((fun table ->
-(table_without (table) (key)))))))) with Ok value -> value | Error _ -> (Crash.crash "Heap.without_entry: a Ref names a cell the heap has"))
-
-let cleared (cells : cell Rlist.t) (id : int) : cell Rlist.t =
-
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 429) *)
-(match (Rlist.update (cells) (id) ((fun cell ->
-(cell_with_table (cell) ((fun table ->
-({ (empty_table) with next_ordinal = (table).next_ordinal } : table))))))) with Ok value -> value | Error _ -> (Crash.crash "Heap.cleared: a Ref names a cell the heap has"))
-
-let with_iterator_at (cells : cell Rlist.t) (id : int) (next : int) : cell Rlist.t =
-
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 449) *)
-(match (Rlist.update (cells) (id) ((fun cell ->
-(match cell with
-| Iteration (walk) -> ((Iteration { walk with next = next }))
-| _ -> ((Crash.crash "Heap.with_iterator_at: the interpreter moves only an iterator on")))))) with Ok value -> value | Error _ -> (Crash.crash "Heap.with_iterator_at: a Ref names a cell the heap has"))
 
 (* port-suspect 4 long-function: 64 lines (Roc line 458) *)
 let native_name (native : native) : Rstr.t =
@@ -371,18 +285,6 @@ let found_property (properties : property Rlist.t) (key : Rstr.t) : value option
 let property_value (properties : property Rlist.t) (key : Rstr.t) : value =
 (match (found_property (properties) (key)) with Some value -> value | None -> Undefined)
 
-(* port-suspect 2 record-as-named-arguments: 3 callers, not all literals; reads every field; suggested: instance_property cells ~class ~properties ~key (Roc line 543) *)
-let instance_property (cells : cell Rlist.t) (({ class_ = 
-(* port-suspect 1 keyword-rename: class is an OCaml keyword (Roc line 543) *)
-class_; properties = properties; key = key; _ } : instance_read) : instance_read) : (value, entry_value_error) result =
-(match (found_property (properties) (key)) with
-| Some (found) -> (Ok (found))
-| None -> ((match (cell_at (cells) ((class_).methods)) with
-| Object (methods) -> ((match (found_property (methods) (key)) with
-| Some (found) -> (Ok (found))
-| None -> (Error (Missing))))
-| _ -> ((Crash.crash "Heap.instance_property: a class's table is an object")))))
-
 let properties_with (properties : property Rlist.t) (key : Rstr.t) (value : value) : property Rlist.t =
 (match (Rlist.find_first_index (properties) ((fun found ->
 (Rstr.is_eq ((found : property).key) (key))))) with
@@ -390,20 +292,6 @@ let properties_with (properties : property Rlist.t) (key : Rstr.t) (value : valu
 (* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 559) *)
 (match (Rlist.set (properties) (position) (({ key = key; value = value } : property))) with Ok value -> value | Error _ -> (Crash.crash "Heap.properties_with: the index was just found")))
 | Error (No_match) -> ((Rlist.append (properties) (({ key = key; value = value } : property)))))
-
-let with_property (cells : cell Rlist.t) (id : int) (key : Rstr.t) (value : value) : cell Rlist.t =
-
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 568) *)
-(match (Rlist.update (cells) (id) ((fun cell ->
-(match cell with
-| Object (properties) -> (Object ((properties_with (properties) (key) (value))))
-| Instance (
-(* port-suspect 1 keyword-rename: class is an OCaml keyword (Roc line 572) *)
-class_, properties) -> (begin
-let written = (properties_with (properties) (key) (value)) in
-Instance (class_, written)
-end)
-| _ -> ((Crash.crash "Heap.with_property: the interpreter writes properties only to objects")))))) with Ok value -> value | Error _ -> (Crash.crash "Heap.with_property: a Ref names a cell the heap has"))
 
 let items_with (items : value Rlist.t) (position : int) (value : value) : value Rlist.t =
 (if (U64.is_eq (position) ((Rlist.len (items)))) then (begin
@@ -415,31 +303,3 @@ else (begin
 (match (Rlist.set (items) (position) (value)) with Ok value -> value | Error _ -> (Crash.crash "Heap.items_with: the interpreter writes inside an array or at its end"))
 end))
 
-let with_item (cells : cell Rlist.t) (id : int) (position : int) (value : value) : cell Rlist.t =
-
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 583) *)
-(match (Rlist.update (cells) (id) ((fun cell ->
-(match cell with
-| Array (items) -> (Array ((items_with (items) (position) (value))))
-| _ -> ((Crash.crash "Heap.with_item: the interpreter writes items only to arrays")))))) with Ok value -> value | Error _ -> (Crash.crash "Heap.with_item: a Ref names a cell the heap has"))
-
-let with_items_pushed (cells : cell Rlist.t) (id : int) (values : value Rlist.t) : cell Rlist.t =
-
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 607) *)
-(match (Rlist.update (cells) (id) ((fun cell ->
-(match cell with
-| Array (items) -> (Array ((Rlist.concat (items) (values))))
-| _ -> ((Crash.crash "Heap.with_items_pushed: the interpreter pushes only onto arrays")))))) with Ok value -> value | Error _ -> (Crash.crash "Heap.with_items_pushed: a Ref names a cell the heap has"))
-
-let with_last_dropped (cells : cell Rlist.t) (id : int) : cell Rlist.t =
-
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 617) *)
-(match (Rlist.update (cells) (id) ((fun cell ->
-(match cell with
-| Array (items) -> (Array ((Rlist.drop_last (items) (1))))
-| _ -> ((Crash.crash "Heap.with_last_dropped: the interpreter pops only arrays")))))) with Ok value -> value | Error _ -> (Crash.crash "Heap.with_last_dropped: a Ref names a cell the heap has"))
-
-let with_items (cells : cell Rlist.t) (id : int) (values : value Rlist.t) : cell Rlist.t =
-
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 628) *)
-(match (Rlist.set (cells) (id) (Array (values))) with Ok value -> value | Error _ -> (Crash.crash "Heap.with_items: a Ref names a cell the heap has"))

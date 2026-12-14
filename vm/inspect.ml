@@ -4,7 +4,7 @@
 
 open Roc
 
-type context = { cells : Heap.cell Rlist.t; indent : int; depth_now : int; seen : int Rlist.t }
+type context = { store : Heap_store.t; indent : int; depth_now : int; seen : int Rlist.t }
 
 type formatted = { text : Rstr.t; depth_now : int }
 
@@ -52,11 +52,6 @@ else (!found))
 in
 loop_1 i
 end
-
-let first_table (tables : Heap.table Rlist.t) : Heap.table =
-
-(* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 283) *)
-(match (Rlist.first (tables)) with Ok value -> value | Error _ -> (Crash.crash "Inspect.first_table: a Map or a Set holds its table"))
 
 let width (text : Rstr.t) : int =
 (Rlist.fold ((Rstr.to_utf8 (text))) (0) ((fun counted byte ->
@@ -514,7 +509,7 @@ end)))))
 
 (* port-suspect 4 long-function: 73 lines (Roc line 132) *)
 and format_cell (context : context) (id : int) (recurse : int) : formatted =
-(match (Heap.cell_at ((context).cells) (id)) with
+(match (Heap_store.cell ((context).store) (id)) with
 | Heap.Fun (closure) -> (begin
 let ({ name; form; _ } : Ast.function_definition) = (closure : Heap.closure).fun_ in
 (if ((form) = (Ast.Makes_instances)) then (begin
@@ -533,8 +528,8 @@ end)
 | Heap.Iteration (_) -> ((raise (Run_status.Refused (Run_status.Unsupported ("unsupported: printing an iterator")))))
 | Heap.Instance (_, _) -> ((raise (Run_status.Refused (Run_status.Unsupported (instance_listed)))))
 | (Heap.Unready_variable | Heap.Variable (_) | Heap.Environment (_) | Heap.Freed (_)) -> ((Crash.crash "Inspect.format_cell: no JavaScript value refers to a VM box, an environment or a freed cell"))
-| Heap.Map_of (tables) -> ((format_table (context) ~id:(id) ~name:("Map") ~table:((first_table (tables))) ~pairs:(true) (recurse)))
-| Heap.Set_of (tables) -> ((format_table (context) ~id:(id) ~name:("Set") ~table:((first_table (tables))) ~pairs:(false) (recurse)))
+| Heap.Map_of (table) -> ((format_table (context) ~id:(id) ~name:("Map") ~table:(table) ~pairs:(true) (recurse)))
+| Heap.Set_of (table) -> ((format_table (context) ~id:(id) ~name:("Set") ~table:(table) ~pairs:(false) (recurse)))
 | Heap.Array (items) -> (begin
 (if (Rlist.contains ~eq:U64.is_eq ((context).seen) (id)) then (begin
 (raise (Run_status.Refused (Run_status.Unsupported ("unsupported: printing a circular structure"))))
@@ -677,13 +672,13 @@ let evaluated_3 = (U64.plus (recurse) (1)) in
 (reduce_to_single_string (({ (context) with depth_now = !depth_now } : context)) (evaluated_2) (evaluated_3))); depth_now = !depth_now } : formatted)
 end))))))
 
-let inspect (cells : Heap.cell Rlist.t) (subject : Heap.value) : (Rstr.t, Run_status.refusal) result =
+let inspect (store : Heap_store.t) (subject : Heap.value) : (Rstr.t, Run_status.refusal) result =
 (match (begin
-let formatted = (format_value (({ cells = cells; indent = 0; depth_now = 0; seen = Rlist.empty } : context)) (subject) (0)) in
+let formatted = (format_value (({ store = store; indent = 0; depth_now = 0; seen = Rlist.empty } : context)) (subject) (0)) in
 (formatted).text
 end) with value -> Ok value | exception Run_status.Refused error -> Error error)
 
-let line_of (cells : Heap.cell Rlist.t) (values : Heap.value Rlist.t) : (Rstr.t, Run_status.refusal) result =
+let line_of (store : Heap_store.t) (values : Heap.value Rlist.t) : (Rstr.t, Run_status.refusal) result =
 
 (* port-suspect 1 return-exception: early returns raise the function's Early_return (Roc line 36) *)
 let exception Early_return of (Rstr.t, Run_status.refusal) result in
@@ -699,7 +694,7 @@ Rlist.iter (values) (fun subject ->
 begin
 let shown = (match subject with
 | Heap.Text (text) -> ((Text_value.to_string (text)))
-| _ -> ((match (inspect (cells) (subject)) with Ok value -> value | Error error -> raise (Early_return (Error error))))) in
+| _ -> ((match (inspect (store) (subject)) with Ok value -> value | Error error -> raise (Early_return (Error error))))) in
 parts := 
 (* port-suspect 2 append-in-loop: a list grown inside a loop (Roc line 49) *)
 (Rlist.append (!parts) (shown));

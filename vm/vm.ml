@@ -178,7 +178,7 @@ let map_shortened_unsupported : Rstr.t = (Rstr.concat ("unsupported: `map` over 
 
 let with_built (machine : Machine.machine) (building : with_built_argument) (values : Heap.value Rlist.t) : Machine.machine =
 (match building with
-| Some (out) -> (({ (machine) with cells = (Heap.with_items_pushed ((machine : Machine.machine).cells) (out) (values)) } : Machine.machine))
+| Some (out) -> (((Machine.with_store machine (Heap_store.with_items_pushed ((Machine.store machine)) (out) (values)))))
 | None -> ((Crash.crash "Vm.with_built: only map, filter and flatMap build an array")))
 
 let max_callback_depth : int = 400
@@ -214,7 +214,7 @@ and called_effect (host : Canvas.host) (program : Bytecode.program) (machine : M
 begin
 let callee = (Machine.value_at (machine) ((U64.plus ((calling : Instructions.calling).count) (1)))) in
 let target = (match callee with
-| Heap.Reference (id) -> ((match (Heap.cell_at ((machine : Machine.machine).cells) (id)) with
+| Heap.Reference (id) -> ((match (Heap_store.cell ((Machine.store machine)) (id)) with
 | Heap.Fun (closure) -> (Closure ((closure : Heap.closure).scope))
 | Heap.Builtin (native, _) -> (Native (native))
 | _ -> (No_function)))
@@ -222,7 +222,7 @@ let target = (match callee with
 (match target with
 | Closure (environment) -> ((Instructions.closure_entered (program) (machine) ~environment:(environment) ~calling:(calling)))
 | Native (native) -> ((native_called_effect (host) (program) (machine) ~native:(native) ~calling:(calling)))
-| No_function -> ((match (Value_rules.builtin_constructor ((machine : Machine.machine).cells) (callee)) with
+| No_function -> ((match (Value_rules.builtin_constructor ((Machine.store machine)) (callee)) with
 | Some (name) -> (begin
 let note = (Value_rules.line_note ((calling : Instructions.calling).at)) in
 (Machine.with_fault (machine) (("unsupported: calling the builtin `" ^ (name) ^ "`" ^ (note))))
@@ -230,7 +230,7 @@ end)
 | None -> (begin
 let shown = (match (calling : Instructions.calling).naming with
 | Instructions.Written (written_callee) -> ((Value_rules.source_text (written_callee)))
-| Instructions.Shown -> ((Value_rules.shown_value ((machine : Machine.machine).cells) (callee)))) in
+| Instructions.Shown -> ((Value_rules.shown_value ((Machine.store machine)) (callee)))) in
 (Machine.with_error (machine) (Heap.Type_error) (((shown) ^ " is not a function")) ((calling : Instructions.calling).at))
 end))))
 end
@@ -243,10 +243,10 @@ let arguments = (Machine.arguments_of (machine) ((calling : Instructions.calling
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 550) *)
 let at = (calling : Instructions.calling).at in
 (match native with
-| Heap.Log -> ((match (Inspect.line_of ((machine : Machine.machine).cells) (arguments)) with
+| Heap.Log -> ((match (Inspect.line_of ((Machine.store machine)) (arguments)) with
 | Ok (line) -> ((emitted_effect (host) (machine) ~effect_:(Canvas.Log (line)) ~result_at:((calling : Instructions.calling).result_at)))
 | Error (Run_status.Unsupported (why)) -> ((Machine.with_fault (machine) (((why) ^ ((Value_rules.line_note (at)))))))))
-| Heap.Paint (paint) -> ((match (Canvas.effect_of (paint) (({ arguments = arguments; cells = (machine : Machine.machine).cells } : Canvas.given))) with
+| Heap.Paint (paint) -> ((match (Canvas.effect_of (paint) (({ arguments = arguments; store = (Machine.store machine) } : Canvas.given))) with
 | Ok (
 (* port-suspect 1 keyword-rename: effect is an OCaml keyword (Roc line 560) *)
 effect_) -> ((emitted_effect (host) (machine) ~effect_:(effect_) ~result_at:((calling : Instructions.calling).result_at)))
@@ -279,13 +279,13 @@ let down = (match (key_effect ((Text_value.to_string (key)))) with
 end)
 | _ -> ((Machine.with_fault (machine) (("unsupported: keyIsDown of anything but a key's name" ^ ((Value_rules.line_note (at)))))))))
 | Heap.On_click -> ((match (Rlist.first (arguments)) with
-| Ok (handler) when (Value_rules.is_callable ((machine : Machine.machine).cells) (handler)) -> (begin
+| Ok (handler) when (Value_rules.is_callable ((Machine.store machine)) (handler)) -> (begin
 let handled = (Events.with_click_handler ((machine : Machine.machine).events) (({ handler = handler; site = at } : Events.with_click_handler_argument))) in
 (Machine.with_result (({ (machine) with events = handled } : Machine.machine)) ((calling : Instructions.calling).result_at) (Heap.Undefined))
 end)
 | _ -> ((Machine.with_fault (machine) (("unsupported: onClick of anything but a function" ^ ((Value_rules.line_note (at)))))))))
 | Heap.On_collect -> ((match (Rlist.first (arguments)) with
-| Ok (handler) when (Value_rules.is_callable ((machine : Machine.machine).cells) (handler)) -> (begin
+| Ok (handler) when (Value_rules.is_callable ((Machine.store machine)) (handler)) -> (begin
 let handled = (Events.with_collect_handler ((machine : Machine.machine).events) (({ handler = handler; site = at } : Events.with_click_handler_argument))) in
 (Machine.with_result (({ (machine) with events = handled } : Machine.machine)) ((calling : Instructions.calling).result_at) (Heap.Undefined))
 end)
@@ -294,7 +294,7 @@ end)
 | Heap.Timing (Heap.Set_timeout) -> ((Instructions.timer_set (machine) ~repeats:((Events.Once : Events.timer_requested_repeats)) ~arguments:(arguments) ~calling:(calling)))
 | Heap.Timing (Heap.Set_interval) -> ((Instructions.timer_set (machine) ~repeats:(Events.Repeating) ~arguments:(arguments) ~calling:(calling)))
 | (Heap.Timing (Heap.Clear_timeout) | Heap.Timing (Heap.Clear_interval)) -> (begin
-let cleared = (match (Events.timer_named ((machine : Machine.machine).cells) (arguments)) with
+let cleared = (match (Events.timer_named ((Machine.store machine)) (arguments)) with
 | Some (number) -> (({ (machine) with events = (Events.without_timer ((machine : Machine.machine).events) (number)) } : Machine.machine))
 | None -> (machine)) in
 (Machine.with_result (cleared) ((calling : Instructions.calling).result_at) (Heap.Undefined))
@@ -333,7 +333,7 @@ after; value = mapped; _ } : answered) = (answered ((call_function_effect (host)
 (* port-suspect 2 dec-as-int: Roc's Dec default, used only as a whole number; Roc saturates where this crashes past 63 bits (Roc line 853) *)
 (I64.to_f64 (!i))) ])) ~at:((calling : Instructions.calling).at)))) in
 machine' := (if (Machine.is_running (after)) then (begin
-({ (after) with cells = (Heap.with_items_pushed ((after : Machine.machine).cells) (out) ((Rlist.of_list [ mapped ]))) } : Machine.machine)
+((Machine.with_store after (Heap_store.with_items_pushed ((Machine.store after)) (out) ((Rlist.of_list [ mapped ])))))
 end)
 else (begin
 after
@@ -364,9 +364,9 @@ begin
 (if (Machine.is_collection_due (!machine')) then (begin
 
 (* port-suspect 1 bare-preposition-name: before is a preposition alone (Roc line 306) *)
-let before = (Heap.in_use_count ((!machine' : Machine.machine).cells) ((!machine' : Machine.machine).free)) in
+let before = (Heap_store.cells_in_use ((Machine.store !machine'))) in
 let ({ machine = swept; live = live; _ } : Machine.collected_result) = (Machine.collected (!machine')) in
-let heard = ({ cells = (Rlist.len ((swept : Machine.machine).cells)); before = before; live = live } : Canvas.sweep) in
+let heard = ({ cells = (Heap_store.cells_issued ((Machine.store swept))); before = before; live = live } : Canvas.sweep) in
 let told_effect = (host : Canvas.host).collected in
 (told_effect (heard));
 machine' := (Machine.with_collection_heard (swept) (heard));
@@ -545,7 +545,7 @@ let receiver = (Machine.value_at (machine) ((U64.plus (count) (2)))) in
 
 (* port-suspect 1 keyword-rename: method is an OCaml keyword (Roc line 508) *)
 let method_ = (match receiver with
-| Heap.Reference (id) -> ((match (Value_rules.kind_of ((machine : Machine.machine).cells) (id)) with
+| Heap.Reference (id) -> ((match (Value_rules.kind_of ((Machine.store machine)) (id)) with
 | Value_rules.Array_kind (_) -> (Array_method (id))
 | Value_rules.Map_kind -> ((Collection_method { id = id; collection = Value_rules.Is_map }))
 | Value_rules.Set_kind -> ((Collection_method { id = id; collection = Value_rules.Is_set }))
@@ -654,7 +654,7 @@ end
 (* port-suspect 4 long-function: 43 lines (Roc line 1111) *)
 and array_sort_effect (host : Canvas.host) (program : Bytecode.program) (machine : Machine.machine) (call : array_call) : Machine.machine =
 begin
-let items = (match (Heap.cell_at ((machine : Machine.machine).cells) ((call : array_call).id)) with
+let items = (match (Heap_store.cell ((Machine.store machine)) ((call : array_call).id)) with
 | Heap.Array (values) -> (values)
 | _ -> ((Crash.crash "Vm.array_sort!: asked only of an array"))) in
 let compare = (callback_of (machine) (call)) in
@@ -677,11 +677,11 @@ let all =
 all
 end) all ((Rlist.keep_if (items) (is_undefined))) in
 (if (Machine.is_running (after)) then (begin
-let now = (match (Heap.cell_at ((after : Machine.machine).cells) ((call : array_call).id)) with
+let now = (match (Heap_store.cell ((Machine.store after)) ((call : array_call).id)) with
 | Heap.Array (left) -> (left)
 | _ -> ((Crash.crash "Vm.array_sort!: an array stays an array"))) in
 let written = (Rlist.concat (all) ((Rlist.drop_first (now) ((Rlist.len (all)))))) in
-(Machine.with_result (({ (after) with cells = (Heap.with_items ((after : Machine.machine).cells) ((call : array_call).id) (written)) } : Machine.machine)) ((call : array_call).result_at) (Heap.Reference ((call : array_call).id)))
+(Machine.with_result (((Machine.with_store after (Heap_store.with_items ((Machine.store after)) ((call : array_call).id) (written))))) ((call : array_call).result_at) (Heap.Reference ((call : array_call).id)))
 end)
 else (begin
 after
@@ -895,8 +895,8 @@ let texts = (match (left, right) with
 | (_, Heap.Undefined) -> (Ok (Inspect.Before))
 (* Two texts compare in place: no flattening of either. *)
 | (Heap.Text (x), Heap.Text (y)) -> (Ok ((Value_rules.ordering_of_sign ((Text_value.compare_bytes (x) (y))))))
-| _ -> ((match (let evaluated_1 = (Value_rules.text_of ((machine : Machine.machine).cells) (left)) in
-let evaluated_2 = (Value_rules.text_of ((machine : Machine.machine).cells) (right)) in
+| _ -> ((match (let evaluated_1 = (Value_rules.text_of ((Machine.store machine)) (left)) in
+let evaluated_2 = (Value_rules.text_of ((Machine.store machine)) (right)) in
 (evaluated_1, evaluated_2)) with
 | (Ok (x), Ok (y)) -> (Ok ((Value_rules.ordering_of_sign ((Text_value.compare_bytes ((Text_value.of_string (x))) ((Text_value.of_string (y))))))))
 | (Error (Run_status.Unsupported (why)), _) -> (Error (why))
@@ -1023,7 +1023,7 @@ end))
 end)
 | Flat_map -> (begin
 let more = (match value with
-| Heap.Reference (made) -> ((match (Heap.cell_at ((!machine' : Machine.machine).cells) (made)) with
+| Heap.Reference (made) -> ((match (Heap_store.cell ((Machine.store !machine')) (made)) with
 | Heap.Array (items) -> (items)
 | _ -> ((Rlist.of_list [ value ]))))
 | _ -> ((Rlist.of_list [ value ]))) in
@@ -1112,7 +1112,7 @@ let i = (0) in
 let going = ref (true) in
 let rec loop_1 i =
 (if ((!going) && ((Machine.is_running (!machine')))) then (begin
-let ({ step = step; after = place; _ } : Collection_rules.stepped) = (Collection_rules.step_at ((!machine' : Machine.machine).cells) (id) ((Heap.Entries : Heap.view)) (i)) in
+let ({ step = step; after = place; _ } : Collection_rules.stepped) = (Collection_rules.step_at ((Machine.store !machine')) (id) ((Heap.Entries : Heap.view)) (i)) in
 let i = place in
 (match step with
 | Collection_rules.Yield_pair (key, value) -> (begin
@@ -1282,7 +1282,7 @@ let standing_of (machine : Machine.machine) : standing =
 | Run_status.Faulted (why) -> ((Faulted (why) : standing))
 | Run_status.Thrown (boxed) -> (begin
 let ({ value = value; site = site; _ } : Run_status.throw) = boxed in
-(match (Value_rules.uncaught_ending ((machine : Machine.machine).cells) (value) (site)) with
+(match (Value_rules.uncaught_ending ((Machine.store machine)) (value) (site)) with
 | Value_rules.Uncaught (line) -> ((Uncaught (line) : standing))
 | Value_rules.Faulted (why) -> ((Faulted (why) : standing)))
 end))
@@ -1294,7 +1294,7 @@ let held = (match (program : Bytecode.program).frame with
 | Some (Bytecode.Boxed (slot)) -> ((Machine.box_content (machine) ((Machine.box_of (machine) (slot)))))
 | None -> (None)) in
 let closure = (match held with
-| Some (Heap.Reference (id)) -> ((match (Heap.cell_at ((machine : Machine.machine).cells) (id)) with
+| Some (Heap.Reference (id)) -> ((match (Heap_store.cell ((Machine.store machine)) (id)) with
 | Heap.Fun (found) -> (Some (found))
 | _ -> (None)))
 | _ -> (None)) in
@@ -1309,10 +1309,10 @@ end
 (* port-suspect 4 long-function: 44 lines (Roc line 142) *)
 let start_effect (host : Canvas.host) (program : Bytecode.program) (settings : settings) : session =
 begin
-let ({ cells = cells; values = builtins; _ } : Builtin_rules.globals_result) = (Builtin_rules.globals (Rlist.empty) ((settings).library)) in
-let begun = ({ cells = cells; stack = Rlist.empty; top = 0; frames = Rlist.empty; depth = 0; handlers = Rlist.empty; handler_count = 0; events = Events.at_start; code = (program : Bytecode.program).main; pc = 0; base = 0; builtins = builtins; free = Heap.None_free; collecting = ({ schedule = (match (settings).collecting with
+let ({ store = store; values = builtins; _ } : Builtin_rules.globals_result) = (Builtin_rules.globals ((Heap_store.created ())) ((settings).library)) in
+let begun = ({ cells = Heap_store.cells_part store; stack = Rlist.empty; top = 0; frames = Rlist.empty; depth = 0; handlers = Rlist.empty; handler_count = 0; events = Events.at_start; code = (program : Bytecode.program).main; pc = 0; base = 0; builtins = builtins; free = Heap_store.free_part store; collecting = ({ schedule = (match (settings).collecting with
 | Doubling -> (Machine.Doubling (Collector.least_threshold))
-| Every_allocation -> ((Machine.Every_allocation { length = (Rlist.len (cells)); free = Heap.None_free }))); collections = 0 } : Machine.collecting); status = Run_status.running; steps = 0; effects = 0; budget = ({ step_limit = (settings : settings).steps; effect_limit = (settings : settings).effects; budgeted = Machine.The_program } : Machine.budget); turtle = Canvas.turtle_start } : Machine.machine) in
+| Every_allocation -> ((Machine.Every_allocation { length = (Heap_store.cells_issued store); free = Heap.None_free }))); collections = 0 } : Machine.collecting); status = Run_status.running; steps = 0; effects = 0; budget = ({ step_limit = (settings : settings).steps; effect_limit = (settings : settings).effects; budgeted = Machine.The_program } : Machine.budget); turtle = Canvas.turtle_start } : Machine.machine) in
 let main = (Machine.code_of (program) ((program : Bytecode.program).main)) in
 let entered = (Instructions.frame_filled (begun) (({ code = main; given = 0; boxes = Rlist.empty } : Instructions.frame_filled_argument))) in
 let finished = (loop_effect (host) (program) (entered) (0)) in
@@ -1335,9 +1335,9 @@ let ending = (match (standing_of (ended)) with
 | Running -> (Finished)
 | Faulted (why) -> ((Faulted (why) : ending))
 | Uncaught (line) -> ((Uncaught (line) : ending))) in
-let live = (Collector.reached_count ((Collector.marked ((ended : Machine.machine).cells) ((Machine.roots (ended)))))) in
+let live = (Collector.reached_count ((Collector.marked ((Machine.store ended)) ((Machine.roots (ended)))))) in
 let collections = ((ended : Machine.machine).collecting : Machine.collecting).collections in
-({ ending = ending; steps = (ended : Machine.machine).steps; cells = (Rlist.len ((ended : Machine.machine).cells)); live = live; collections = collections } : outcome)
+({ ending = ending; steps = (ended : Machine.machine).steps; cells = (Heap_store.cells_issued ((Machine.store ended))); live = live; collections = collections } : outcome)
 end
 
 let tick_effect (host : Canvas.host) (session : session) (seconds : float) (limits : limits) : session =
@@ -1392,7 +1392,7 @@ let standing (session : session) : standing =
 (standing_of ((session : session).machine))
 
 let cell_count (session : session) : int =
-(Rlist.len (((session : session).machine : Machine.machine).cells))
+(Heap_store.cells_issued ((Machine.store (session : session).machine)))
 
 let in_use_count (session : session) : int =
-(Heap.in_use_count (((session : session).machine : Machine.machine).cells) (((session : session).machine : Machine.machine).free))
+(Heap_store.cells_in_use ((Machine.store (session : session).machine)))

@@ -237,7 +237,7 @@ let text_method_of (machine : Value_rules.machine) (text : Text_value.t) (name :
     let out = ref text in
     let why' = ref "" in
     Rlist.iter arguments (fun argument ->
-        match Value_rules.text_of (machine : Value_rules.machine).cells argument with
+        match Value_rules.text_of (machine : Value_rules.machine).store argument with
         | Ok phrase -> out := Text_value.appended !out (Text_value.of_string phrase)
         | Error (Run_status.Unsupported why) -> why' := why);
     if Rstr.is_eq !why' "" then got (Heap.Text !out) else Value_rules.fault_got machine (!why' ^ Value_rules.line_note site)

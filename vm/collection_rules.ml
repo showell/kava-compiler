@@ -31,8 +31,8 @@ Not_iterable
 let iterated_ok (({ machine = machine; values = values; _ } : Value_rules.evaluations) : Value_rules.evaluations) : iterated =
 ({ machine = machine; values = Some (values) } : iterated)
 
-let iteration_of (cells : Heap.cell Rlist.t) (id : int) : Heap.iterator_place =
-(match (Heap.cell_at (cells) (id)) with
+let iteration_of (store : Heap_store.t) (id : int) : Heap.iterator_place =
+(match (Heap_store.cell (store) (id)) with
 | Heap.Iteration (walk) -> (walk)
 | _ -> ((Crash.crash "CollectionRules.iteration_of: the interpreter asks only an iterator where it walks")))
 
@@ -46,9 +46,9 @@ let entry_step (cell : Heap.cell) (view : Heap.view) (key : Heap.value) (value :
 | Heap.Values -> (Yield (value))
 | Heap.Entries -> (Yield_pair (key, value)))))
 
-let step_at (cells : Heap.cell Rlist.t) (source : int) (view : Heap.view) (position : int) : stepped =
+let step_at (store : Heap_store.t) (source : int) (view : Heap.view) (position : int) : stepped =
 begin
-let cell = (Heap.cell_at (cells) (source)) in
+let cell = (Heap_store.cell (store) (source)) in
 (match cell with
 | Heap.Array (items) -> (begin
 let step = (match (Rlist.get (items) (position)) with
@@ -81,7 +81,7 @@ let rec loop_1 place =
 (if !going then (begin
 let ({ step = step; after = 
 (* port-suspect 1 bare-preposition-name: after is a preposition alone (Roc line 145) *)
-after; _ } : stepped) = (step_at ((!machine' : Value_rules.machine).cells) (source) (view) (place)) in
+after; _ } : stepped) = (step_at ((!machine' : Value_rules.machine).store) (source) (view) (place)) in
 let place = after in
 (match step with
 | Yield (value) -> (begin
@@ -106,9 +106,9 @@ in
 loop_1 place
 end
 
-let walk_length (cells : Heap.cell Rlist.t) (source : int) : int =
+let walk_length (store : Heap_store.t) (source : int) : int =
 begin
-let cell = (Heap.cell_at (cells) (source)) in
+let cell = (Heap_store.cell (store) (source)) in
 (match cell with
 | Heap.Array (items) -> ((Rlist.len (items)))
 | _ -> (((Heap.table_of (cell)) : Heap.table).next_ordinal))
@@ -116,31 +116,31 @@ end
 
 let iterated (machine : Value_rules.machine) (subject : Heap.value) : iterated =
 (match subject with
-| Heap.Reference (id) -> ((match (Value_rules.kind_of ((machine : Value_rules.machine).cells) (id)) with
+| Heap.Reference (id) -> ((match (Value_rules.kind_of ((machine : Value_rules.machine).store) (id)) with
 | Value_rules.Array_kind (_) -> (begin
-let items = (Value_rules.items_of ((machine : Value_rules.machine).cells) (id)) in
+let items = (Value_rules.items_of ((machine : Value_rules.machine).store) (id)) in
 ({ machine = machine; values = Some (items) } : iterated)
 end)
 | Value_rules.Map_kind -> ((iterated_ok ((stepped (machine) (({ source = id; view = (Heap.Entries : Heap.view); next = 0 } : Heap.iterator_place))))))
 | Value_rules.Set_kind -> ((iterated_ok ((stepped (machine) (({ source = id; view = (Heap.Values : Heap.view); next = 0 } : Heap.iterator_place))))))
 | Value_rules.Iterator_kind -> (begin
-let walk = (iteration_of ((machine : Value_rules.machine).cells) (id)) in
+let walk = (iteration_of ((machine : Value_rules.machine).store) (id)) in
 let ({ machine = 
 (* port-suspect 1 bare-preposition-name: after is a preposition alone (Roc line 37) *)
 after; values = values; _ } : Value_rules.evaluations) = (stepped (machine) (walk)) in
 
 (* port-suspect 1 keyword-rename: end is an OCaml keyword (Roc line 38) *)
-let end_ = (walk_length ((after : Value_rules.machine).cells) ((walk : Heap.iterator_place).source)) in
-({ machine = ({ (after) with cells = (Heap.with_iterator_at ((after : Value_rules.machine).cells) (id) (end_)) } : Value_rules.machine); values = Some (values) } : iterated)
+let end_ = (walk_length ((after : Value_rules.machine).store) ((walk : Heap.iterator_place).source)) in
+({ machine = ({ (after) with store = (Heap_store.with_iterator_at ((after : Value_rules.machine).store) (id) (end_)) } : Value_rules.machine); values = Some (values) } : iterated)
 end)
 | _ -> (({ machine = machine; values = None } : iterated))))
 | Heap.Text (text) -> (({ machine = machine; values = Some ((Rlist.map ((Text_value.characters (text))) ((fun character ->
 Heap.Text (character))))) } : iterated))
 | _ -> (({ machine = machine; values = None } : iterated)))
 
-let entry_of (cells : Heap.cell Rlist.t) (subject : Heap.value) : entry_of_result option =
+let entry_of (store : Heap_store.t) (subject : Heap.value) : entry_of_result option =
 (match subject with
-| Heap.Reference (id) -> ((match (Heap.cell_at (cells) (id)) with
+| Heap.Reference (id) -> ((match (Heap_store.cell (store) (id)) with
 | Heap.Array (items) -> (Some ((let evaluated_1 = 
 (* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 226) *)
 (match (Rlist.get (items) (0)) with Ok value -> value | Error _ -> Heap.Undefined) in
@@ -158,8 +158,8 @@ let evaluated_2 =
 let collection_made (machine : Value_rules.machine) (collection : Value_rules.collection) (arguments : Heap.value Rlist.t) (site : Lexer.source_position) : Value_rules.got =
 begin
 let ({ machine = made; value = collection_value; _ } : Value_rules.got) = (Value_rules.alloc (machine) ((match collection with
-| Value_rules.Is_map -> (Heap.Map_of ((Rlist.of_list [ Heap.empty_table ])))
-| Value_rules.Is_set -> (Heap.Set_of ((Rlist.of_list [ Heap.empty_table ])))))) in
+| Value_rules.Is_map -> (Heap.Map_of (Heap.empty_table))
+| Value_rules.Is_set -> (Heap.Set_of (Heap.empty_table))))) in
 let id = (match collection_value with
 | Heap.Reference (placed) -> (placed)
 | _ -> ((Crash.crash "CollectionRules.collection_made: an allocation answers a reference"))) in
@@ -179,13 +179,13 @@ Rlist.iter (values) (fun each ->
 begin
 (if (Value_rules.is_running (!machine')) then (begin
 machine' := (match collection with
-| Value_rules.Is_set -> (({ (!machine') with cells = (Heap.with_entry ((!machine' : Value_rules.machine).cells) (id) (each) (each)) } : Value_rules.machine))
-| Value_rules.Is_map -> ((match (entry_of ((!machine' : Value_rules.machine).cells) (each)) with
-| Some (({ key = key; value = value; _ } : Heap.held_standing)) -> (({ (!machine') with cells = (Heap.with_entry ((!machine' : Value_rules.machine).cells) (id) (key) (value)) } : Value_rules.machine))
+| Value_rules.Is_set -> (({ (!machine') with store = (Heap_store.with_entry ((!machine' : Value_rules.machine).store) (id) (each) (each)) } : Value_rules.machine))
+| Value_rules.Is_map -> ((match (entry_of ((!machine' : Value_rules.machine).store) (each)) with
+| Some (({ key = key; value = value; _ } : Heap.held_standing)) -> (({ (!machine') with store = (Heap_store.with_entry ((!machine' : Value_rules.machine).store) (id) (key) (value)) } : Value_rules.machine))
 | None -> (begin
 let shown = 
 (* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 202) *)
-(match (Value_rules.text_of ((!machine' : Value_rules.machine).cells) (each)) with Ok value -> value | Error _ -> (Value_rules.type_of ((!machine' : Value_rules.machine).cells) (each))) in
+(match (Value_rules.text_of ((!machine' : Value_rules.machine).store) (each)) with Ok value -> value | Error _ -> (Value_rules.type_of ((!machine' : Value_rules.machine).store) (each))) in
 (Value_rules.with_error (!machine') (Heap.Type_error) (("Iterator value " ^ (shown) ^ " is not an entry object")) (site))
 end))));
 ()
@@ -204,7 +204,7 @@ let key =
 (match (Rlist.first (arguments)) with Ok value -> value | Error _ -> Heap.Undefined) in
 (match (collection, name) with
 | (Value_rules.Is_map, "get") -> (begin
-let table = (Heap.table_of ((Heap.cell_at ((machine : Value_rules.machine).cells) (id)))) in
+let table = (Heap.table_of ((Heap_store.cell ((machine : Value_rules.machine).store) (id)))) in
 let found = (match (Heap.entry_value (table) (key)) with
 | Ok (value) -> (value)
 | Error (Heap.Missing) -> (Heap.Undefined)) in
@@ -214,24 +214,24 @@ end)
 let value = 
 (* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 252) *)
 (match (Rlist.get (arguments) (1)) with Ok value -> value | Error _ -> Heap.Undefined) in
-({ machine = ({ (machine) with cells = (Heap.with_entry ((machine : Value_rules.machine).cells) (id) (key) (value)) } : Value_rules.machine); value = Heap.Reference (id) } : Value_rules.got)
+({ machine = ({ (machine) with store = (Heap_store.with_entry ((machine : Value_rules.machine).store) (id) (key) (value)) } : Value_rules.machine); value = Heap.Reference (id) } : Value_rules.got)
 end)
-| (Value_rules.Is_set, "add") -> (({ machine = ({ (machine) with cells = (Heap.with_entry ((machine : Value_rules.machine).cells) (id) (key) (key)) } : Value_rules.machine); value = Heap.Reference (id) } : Value_rules.got))
+| (Value_rules.Is_set, "add") -> (({ machine = ({ (machine) with store = (Heap_store.with_entry ((machine : Value_rules.machine).store) (id) (key) (key)) } : Value_rules.machine); value = Heap.Reference (id) } : Value_rules.got))
 | (_, "has") -> (begin
-let table = (Heap.table_of ((Heap.cell_at ((machine : Value_rules.machine).cells) (id)))) in
+let table = (Heap.table_of ((Heap_store.cell ((machine : Value_rules.machine).store) (id)))) in
 ({ machine = machine; value = Heap.Boolean ((Rtry.is_ok ((Heap.entry_value (table) (key))))) } : Value_rules.got)
 end)
 | (_, "delete") -> (begin
-let table = (Heap.table_of ((Heap.cell_at ((machine : Value_rules.machine).cells) (id)))) in
+let table = (Heap.table_of ((Heap_store.cell ((machine : Value_rules.machine).store) (id)))) in
 let stood = (Rtry.is_ok ((Heap.entry_value (table) (key)))) in
 (if stood then (begin
-({ machine = ({ (machine) with cells = (Heap.without_entry ((machine : Value_rules.machine).cells) (id) (key)) } : Value_rules.machine); value = Heap.Boolean (true) } : Value_rules.got)
+({ machine = ({ (machine) with store = (Heap_store.without_entry ((machine : Value_rules.machine).store) (id) (key)) } : Value_rules.machine); value = Heap.Boolean (true) } : Value_rules.got)
 end)
 else (begin
 ({ machine = machine; value = Heap.Boolean (false) } : Value_rules.got)
 end))
 end)
-| (_, "clear") -> (({ machine = ({ (machine) with cells = (Heap.cleared ((machine : Value_rules.machine).cells) (id)) } : Value_rules.machine); value = Heap.Undefined } : Value_rules.got))
+| (_, "clear") -> (({ machine = ({ (machine) with store = (Heap_store.cleared ((machine : Value_rules.machine).store) (id)) } : Value_rules.machine); value = Heap.Undefined } : Value_rules.got))
 | (_, "forEach") -> ((Crash.crash "CollectionRules.collection_method: the VM runs `forEach`"))
 | (_, "keys") -> ((Value_rules.alloc (machine) ((Heap.Iteration { source = id; view = (Heap.Keys : Heap.view); next = 0 }))))
 | (_, "values") -> ((Value_rules.alloc (machine) ((Heap.Iteration { source = id; view = (Heap.Values : Heap.view); next = 0 }))))

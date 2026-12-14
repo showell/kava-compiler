@@ -77,7 +77,7 @@ Elsewhere | Item of int * int | Property of int * Rstr.t
 let instance_tested (machine : Machine.machine) (name : Rstr.t) : Machine.machine =
 begin
 let is_instance = (match (Machine.value_at (machine) (2)) with
-| Heap.Reference (id) -> ((match (Heap.cell_at ((machine : Machine.machine).cells) (id)) with
+| Heap.Reference (id) -> ((match (Heap_store.cell ((Machine.store machine)) (id)) with
 | Heap.Instance (
 (* port-suspect 1 keyword-rename: class is an OCaml keyword (Roc line 43) *)
 class_, _) -> ((Rlist.contains ~eq:Rstr.is_eq ((class_ : Heap.class_).names) (name)))
@@ -145,7 +145,7 @@ begin
 let operand = (Machine.value_at (machine) (1)) in
 (match (operator, operand) with
 | (Ast.Not, _) -> ((Machine.replaced (machine) (1) (Heap.Boolean ((not ((Value_rules.is_truthy (operand))))))))
-| (Ast.Type_of, _) -> ((Machine.replaced (machine) (1) (Heap.Text ((Text_value.of_string ((Value_rules.type_of ((machine : Machine.machine).cells) (operand))))))))
+| (Ast.Type_of, _) -> ((Machine.replaced (machine) (1) (Heap.Text ((Text_value.of_string ((Value_rules.type_of ((Machine.store machine)) (operand))))))))
 | (Ast.Negate, Heap.Number (number)) -> ((Machine.replaced (machine) (1) (Heap.Number ((F64.negate (number))))))
 | (Ast.Plus, Heap.Number (number)) -> ((Machine.replaced (machine) (1) (Heap.Number (number))))
 | (Ast.Bit_not, Heap.Number (number)) -> ((Machine.replaced (machine) (1) (Heap.Number ((Value_rules.bit_not (number))))))
@@ -196,7 +196,7 @@ at) : Machine.machine =
   let part_text =
     match part with
     | Heap.Text text -> Ok text
-    | _ -> Result.map Text_value.of_string (Value_rules.text_of (machine : Machine.machine).cells part)
+    | _ -> Result.map Text_value.of_string (Value_rules.text_of (Machine.store machine) part)
   in
   match part_text with
   | Ok phrase ->
@@ -324,7 +324,7 @@ at : Lexer.source_position) : Machine.machine =
 begin
 let given = (Machine.value_at (machine) (1)) in
 let is_array = (match given with
-| Heap.Reference (id) -> ((Value_rules.is_array_cell ((machine : Machine.machine).cells) (id)))
+| Heap.Reference (id) -> ((Value_rules.is_array_cell ((Machine.store machine)) (id)))
 | _ -> (false)) in
 (if is_array then (begin
 machine
@@ -356,7 +356,7 @@ let reference_id (value : Heap.value) : int =
 let items_from (machine : Machine.machine) (position : int) : Machine.machine =
 begin
 let id = (reference_id ((Machine.value_at (machine) (1)))) in
-let left = (Rlist.drop_first ((Value_rules.items_of ((machine : Machine.machine).cells) (id))) (position)) in
+let left = (Rlist.drop_first ((Value_rules.items_of ((Machine.store machine)) (id))) (position)) in
 let ({ machine = made; id = rest_id; _ } : Machine.placed) = (Machine.placed (machine) (Heap.Array (left))) in
 (Machine.replaced (made) (1) (Heap.Reference (rest_id)))
 end
@@ -377,7 +377,7 @@ end
 let properties_left (machine : Machine.machine) (keys : Rstr.t Rlist.t) (
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 347) *)
 at : Lexer.source_position) : Machine.machine =
-(match (Value_rules.properties_left ((machine : Machine.machine).cells) ((Machine.value_at (machine) (1))) (keys)) with
+(match (Value_rules.properties_left ((Machine.store machine)) ((Machine.value_at (machine) (1))) (keys)) with
 | Ok (left) -> (begin
 let ({ machine = made; id = id; _ } : Machine.placed) = (Machine.placed (machine) (Heap.Object (left))) in
 (Machine.replaced (made) (1) (Heap.Reference (id)))
@@ -394,7 +394,7 @@ at : Lexer.source_position) : Machine.machine =
   let piece = Machine.value_at machine 1 in
   match Machine.slot_value machine slot with
   | Heap.Text text -> (
-    match Value_rules.added_text_value (machine : Machine.machine).cells piece with
+    match Value_rules.added_text_value (Machine.store machine) piece with
     | Ok tail ->
       let grown = Heap.Text (Text_value.appended text tail) in
       Machine.replaced (Machine.with_slot machine slot grown) 1 grown
@@ -411,7 +411,7 @@ let update_answer (({ delta = delta; fixity = fixity; at = _; _ } : Bytecode.upd
 let not_a_number_update (machine : Machine.machine) (current : Heap.value) (
 (* port-suspect 1 bare-preposition-name: at is a preposition alone (Roc line 401) *)
 at : Lexer.source_position) : Machine.machine =
-(Machine.with_fault (machine) ((let evaluated_1 = ((Value_rules.type_of ((machine : Machine.machine).cells) (current))) in
+(Machine.with_fault (machine) ((let evaluated_1 = ((Value_rules.type_of ((Machine.store machine)) (current))) in
 let evaluated_2 = ((Value_rules.line_note (at))) in
 ("unsupported: `++` or `--` on a " ^ evaluated_1 ^ evaluated_2))))
 
@@ -455,14 +455,14 @@ at : Lexer.source_position) : Machine.machine =
 begin
 let holder = (Machine.value_at (machine) (1)) in
 let found = (match holder with
-| Heap.Reference (id) -> ((match (Heap.cell_at ((machine : Machine.machine).cells) (id)) with
+| Heap.Reference (id) -> ((match (Heap_store.cell ((Machine.store machine)) (id)) with
 | Heap.Object (properties) -> ((match (Heap.found_property (properties) (key)) with Some (value) -> Found_own (value) | None -> Missing_own))
 | Heap.Namespace (_, properties) -> ((match (Heap.found_property (properties) (key)) with Some (value) -> Found_own (value) | None -> Other_holder))
 | Heap.Instance (
 (* port-suspect 1 keyword-rename: class is an OCaml keyword (Roc line 570) *)
 class_, properties) -> (begin
 let read = ({ class_ = class_; properties = properties; key = key } : Heap.instance_read) in
-(match (Heap.instance_property ((machine : Machine.machine).cells) (read)) with
+(match (Value_rules.instance_property ((Machine.store machine)) (read)) with
 | Ok (value) -> (Found_own (value))
 | Error (Heap.Missing) -> (Missing_own))
 end)
@@ -494,7 +494,7 @@ begin
 let holder = (Machine.value_at (machine) (2)) in
 let value = (Machine.value_at (machine) (1)) in
 let place = (match holder with
-| Heap.Reference (id) -> ((match (Value_rules.kind_of ((machine : Machine.machine).cells) (id)) with
+| Heap.Reference (id) -> ((match (Value_rules.kind_of ((Machine.store machine)) (id)) with
 | Value_rules.Object_kind -> ((match key with
 | Heap.Text (text) -> (Property (id, (Text_value.to_string (text))))
 | _ -> ((Elsewhere : stored_elsewhere_item_property))))
@@ -504,8 +504,8 @@ let place = (match holder with
 | _ -> ((Elsewhere : stored_elsewhere_item_property))))
 | _ -> ((Elsewhere : stored_elsewhere_item_property))) in
 (match place with
-| Property (id, text) -> ((Machine.replaced (({ (machine) with cells = (Heap.with_property ((machine : Machine.machine).cells) (id) (text) (value)) } : Machine.machine)) (2) (value)))
-| Item (id, position) -> ((Machine.replaced (({ (machine) with cells = (Heap.with_item ((machine : Machine.machine).cells) (id) (position) (value)) } : Machine.machine)) (2) (value)))
+| Property (id, text) -> ((Machine.replaced (((Machine.with_store machine (Heap_store.with_property ((Machine.store machine)) (id) (text) (value))))) (2) (value)))
+| Item (id, position) -> ((Machine.replaced (((Machine.with_store machine (Heap_store.with_item ((Machine.store machine)) (id) (position) (value))))) (2) (value)))
 | Elsewhere -> (begin
 let ({ cells = cells; machine = rest; _ } : Machine.lent) = (Machine.lent (machine)) in
 (let evaluated_2 = (Value_rules.with_stored ((Machine.shell (cells) (rest))) (holder) (key) (value) (at)) in
@@ -546,7 +546,7 @@ begin
 let holder = (Machine.value_at (machine) (2)) in
 let key = (Machine.value_at (machine) (1)) in
 let found = (match (holder, (Value_rules.index_of (key))) with
-| (Heap.Reference (id), Ok (position)) -> ((match (Heap.cell_at ((machine : Machine.machine).cells) (id)) with
+| (Heap.Reference (id), Ok (position)) -> ((match (Heap_store.cell ((Machine.store machine)) (id)) with
 | Heap.Array (items) -> (Some (
 (* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 605) *)
 (match (Rlist.get (items) (position)) with Ok value -> value | Error _ -> Heap.Undefined)))
@@ -607,7 +607,7 @@ let item_appended (machine : Machine.machine) : Machine.machine =
 begin
 let id = (reference_id ((Machine.value_at (machine) (2)))) in
 let item = (Machine.value_at (machine) (1)) in
-(Machine.dropped (({ (machine) with cells = (Heap.with_items_pushed ((machine : Machine.machine).cells) (id) ((Rlist.of_list [ item ]))) } : Machine.machine)) (1))
+(Machine.dropped (((Machine.with_store machine (Heap_store.with_items_pushed ((Machine.store machine)) (id) ((Rlist.of_list [ item ])))))) (1))
 end
 
 let spread_appended (machine : Machine.machine) (source : Ast.expression) (
@@ -619,7 +619,7 @@ let given = (Machine.value_at (machine) (1)) in
 let ({ cells = cells; machine = rest; _ } : Machine.lent) = (Machine.lent (machine)) in
 let ({ machine = ruled; values = values; _ } : Collection_rules.iterated) = (Collection_rules.iterated ((Machine.shell (cells) (rest))) (given)) in
 (match values with
-| Some (items) -> ((Machine.dropped (({ (rest) with cells = (Heap.with_items_pushed ((ruled : Value_rules.machine).cells) (id) (items)); free = (ruled : Value_rules.machine).free } : Machine.machine)) (1)))
+| Some (items) -> ((Machine.dropped (((Machine.with_store rest (Heap_store.with_items_pushed ((ruled : Value_rules.machine).store) (id) (items))))) (1)))
 | None -> (begin
 let failed = (Value_rules.with_not_iterable (ruled) (given) (Value_rules.Written (source)) (at)) in
 (Machine.with_got (rest) (({ machine = failed; value = Heap.Undefined } : Value_rules.got)) (
@@ -632,7 +632,7 @@ let field_set (machine : Machine.machine) (key : Rstr.t) : Machine.machine =
 begin
 let id = (reference_id ((Machine.value_at (machine) (2)))) in
 let value = (Machine.value_at (machine) (1)) in
-(Machine.dropped (({ (machine) with cells = (Heap.with_property ((machine : Machine.machine).cells) (id) (key) (value)) } : Machine.machine)) (1))
+(Machine.dropped (((Machine.with_store machine (Heap_store.with_property ((Machine.store machine)) (id) (key) (value))))) (1))
 end
 
 let fields_spread (machine : Machine.machine) (
@@ -641,15 +641,15 @@ at : Lexer.source_position) : Machine.machine =
 begin
 let id = (reference_id ((Machine.value_at (machine) (2)))) in
 let given = (Machine.value_at (machine) (1)) in
-(match (Value_rules.spread_properties ((machine : Machine.machine).cells) (given)) with
+(match (Value_rules.spread_properties ((Machine.store machine)) (given)) with
 | Ok (properties) -> (begin
-let cells = ((machine : Machine.machine).cells) in
-let cells = Rlist.fold_left (fun cells property ->
+let store = ((Machine.store machine)) in
+let store = Rlist.fold_left (fun store property ->
 begin
-let cells = (Heap.with_property (cells) (id) ((property : Heap.property).key) ((property : Heap.property).value)) in
-cells
-end) cells (properties) in
-(Machine.dropped (({ (machine) with cells = cells } : Machine.machine)) (1))
+let store = (Heap_store.with_property (store) (id) ((property : Heap.property).key) ((property : Heap.property).value)) in
+store
+end) store (properties) in
+(Machine.dropped ((Machine.with_store machine store)) (1))
 end)
 | Error (Run_status.Unsupported (why)) -> ((Machine.with_fault (machine) (((why) ^ ((Value_rules.line_note (at))))))))
 end
@@ -772,7 +772,7 @@ end))
 
 let closure_entered (program : Bytecode.program) (machine : Machine.machine) ~environment:(environment) ~calling:(calling) : Machine.machine =
 begin
-let ({ code = code; boxes = boxes; _ } : Heap.cell_environment) = (match (Heap.cell_at ((machine : Machine.machine).cells) (environment)) with
+let ({ code = code; boxes = boxes; _ } : Heap.cell_environment) = (match (Heap_store.cell ((Machine.store machine)) (environment)) with
 | Heap.Environment (held) -> (held)
 | _ -> ((Crash.crash "Instructions.closure_entered: a VM closure's scope names its environment"))) in
 let entered_code = (Machine.code_of (program) (code)) in
@@ -828,7 +828,7 @@ end
 let spread_unpacked (machine : Machine.machine) : received =
 begin
 let items = (match (Machine.value_at (machine) (1)) with
-| Heap.Reference (id) -> ((match (Heap.cell_at ((machine : Machine.machine).cells) (id)) with
+| Heap.Reference (id) -> ((match (Heap_store.cell ((Machine.store machine)) (id)) with
 | Heap.Array (values) -> (values)
 | _ -> ((Crash.crash "Instructions.spread_unpacked: the compiler builds spread arguments as an array"))))
 | _ -> ((Crash.crash "Instructions.spread_unpacked: the compiler builds spread arguments as an array"))) in
@@ -847,7 +847,7 @@ at : Lexer.source_position) : Machine.machine =
 begin
 let receiver = (Machine.value_at (machine) (1)) in
 let by_name = (match receiver with
-| Heap.Reference (id) -> ((match (Value_rules.kind_of ((machine : Machine.machine).cells) (id)) with
+| Heap.Reference (id) -> ((match (Value_rules.kind_of ((Machine.store machine)) (id)) with
 | (Value_rules.Array_kind (_) | Value_rules.Map_kind | Value_rules.Set_kind) -> (true)
 | _ -> (false)))
 | Heap.Text (_) -> (true)
@@ -890,12 +890,12 @@ let back = (match queued with
 end
 
 let item_count (machine : Machine.machine) (id : int) : int =
-(match (Value_rules.kind_of ((machine : Machine.machine).cells) (id)) with
+(match (Value_rules.kind_of ((Machine.store machine)) (id)) with
 | Value_rules.Array_kind (length) -> (length)
 | _ -> ((Crash.crash "Instructions.item_count: asked only of an array")))
 
 let item_at (machine : Machine.machine) (id : int) (position : int) : Heap.value =
-(match (Heap.cell_at ((machine : Machine.machine).cells) (id)) with
+(match (Heap_store.cell ((Machine.store machine)) (id)) with
 | Heap.Array (items) -> (
 (* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 926) *)
 (match (Rlist.get (items) (position)) with Ok value -> value | Error _ -> Heap.Undefined))
@@ -912,7 +912,7 @@ at : Lexer.source_position) : Machine.machine =
 begin
 let given = (Machine.value_at (machine) (1)) in
 (match given with
-| Heap.Reference (id) -> ((match (Value_rules.kind_of ((machine : Machine.machine).cells) (id)) with
+| Heap.Reference (id) -> ((match (Value_rules.kind_of ((Machine.store machine)) (id)) with
 | (Value_rules.Array_kind (_) | Value_rules.Iterator_kind) -> (machine)
 | Value_rules.Map_kind -> ((Machine.allocated ((Machine.dropped (machine) (1))) ((Heap.Iteration { source = id; view = (Heap.Entries : Heap.view); next = 0 }))))
 | Value_rules.Set_kind -> ((Machine.allocated ((Machine.dropped (machine) (1))) ((Heap.Iteration { source = id; view = (Heap.Values : Heap.view); next = 0 }))))
@@ -928,19 +928,19 @@ end
 
 let walk_stepped (machine : Machine.machine) (id : int) (exit : int) : Machine.machine =
 begin
-let ({ source = source; view = view; next = next; _ } : Heap.iterator_place) = (Collection_rules.iteration_of ((machine : Machine.machine).cells) (id)) in
+let ({ source = source; view = view; next = next; _ } : Heap.iterator_place) = (Collection_rules.iteration_of ((Machine.store machine)) (id)) in
 let place = (next) in
 let step' = (Collection_rules.Skip) in
 let rec loop_1 place step' =
 (if ((step') = (Collection_rules.Skip)) then (begin
 let ({ step = step; after = 
 (* port-suspect 1 bare-preposition-name: after is a preposition alone (Roc line 984) *)
-after; _ } : Collection_rules.stepped) = (Collection_rules.step_at ((machine : Machine.machine).cells) (source) (view) (place)) in
+after; _ } : Collection_rules.stepped) = (Collection_rules.step_at ((Machine.store machine)) (source) (view) (place)) in
 let step' = step in
 let place = after in
 (loop_1 (place) (step'))
 end)
-else (let moved = ({ (machine) with cells = (Heap.with_iterator_at ((machine : Machine.machine).cells) (id) (place)) } : Machine.machine) in
+else (let moved = ((Machine.with_store machine (Heap_store.with_iterator_at ((Machine.store machine)) (id) (place)))) in
 (match step' with
 | Collection_rules.Yield (value) -> ((Machine.pushed (moved) (value)))
 | Collection_rules.Yield_pair (key, value) -> ((Machine.allocated (moved) (Heap.Array ((Rlist.of_list [ key; value ])))))
@@ -952,7 +952,7 @@ end
 let iterated (machine : Machine.machine) (slot : int) (exit : int) : Machine.machine =
 begin
 let id = (reference_id ((Machine.slot_value (machine) (slot)))) in
-(match (Value_rules.kind_of ((machine : Machine.machine).cells) (id)) with
+(match (Value_rules.kind_of ((Machine.store machine)) (id)) with
 | Value_rules.Iterator_kind -> ((walk_stepped (machine) (id) (exit)))
 | _ -> (begin
 let position = (match (Machine.slot_value (machine) ((U64.plus (slot) (1)))) with

@@ -68,8 +68,8 @@ let operator = function
 
 (* ---- BuiltinRules' Math natives and Canvas's heading, transpiled (V3, V4) *)
 
-let empty_heap : Heap.cell Roc.Rlist.t = Roc.Rlist.empty
-let machine : Value_rules.machine = { cells = empty_heap; free = Heap.None_free; status = Run_status.running }
+let empty_heap : Heap_store.t = Heap_store.created ()
+let machine : Value_rules.machine = { store = empty_heap; status = Run_status.running }
 let site : Lexer.source_position = { line = 1; column = 1 }
 
 let native = function
@@ -123,7 +123,8 @@ let answer name args =
   | "to_u64_try" -> ( match Roc.F64.to_u64_try (f 0) with Ok i -> Printf.sprintf "u:%d" i | Error _ -> "err:OutOfRange")
   | "shown_array" ->
     let items = Roc.Rlist.of_list (List.map (fun a -> Heap.Number (float_of_arg a)) args) in
-    "t:" ^ escaped (Value_rules.shown_value (Roc.Rlist.of_list [ Heap.Array items ]) (Heap.Reference 0))
+    let placed = Heap_store.placed (Heap_store.created ()) (Heap.Array items) in
+    "t:" ^ escaped (Value_rules.shown_value placed.store (Heap.Reference placed.id))
   | "power" -> number_text (Value_rules.power (f 0) (f 1))
   | "normal_heading" -> number_text (Canvas.normal_heading (f 0))
   | "direction" ->

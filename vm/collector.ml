@@ -95,9 +95,9 @@ end)
 | (Heap.Unready_variable | Heap.Timer_handle (_) | Heap.Failure (_, _)) -> (waiting)
 | Heap.Freed (_) -> ((Crash.crash "Collector.marked: a live value names a freed cell, so a root was missed")))
 
-let marked (cells : Heap.cell Rlist.t) (roots : int Rlist.t) : mark Rlist.t =
+let marked (store : Heap_store.t) (roots : int Rlist.t) : mark Rlist.t =
 begin
-let marks = ref ((Rlist.repeat (Unreached) ((Rlist.len (cells))))) in
+let marks = ref ((Rlist.repeat (Unreached) ((Heap_store.cells_issued store)))) in
 let waiting = ref (({ ids = roots; count = (Rlist.len (roots)) } : waiting)) in
 while (U64.is_gt ((!waiting).count) (0)) do
 begin
@@ -114,7 +114,7 @@ waiting := ({ (!waiting) with count =
 marks := 
 (* port-suspect 3 default-on-missing: an Err replaced by a default (Roc line 45) *)
 (match (Rlist.set (!marks) (id) (Reached)) with Ok value -> value | Error _ -> (Crash.crash "Collector.marked: a mark for every cell"));
-waiting := (with_references_of (!waiting) ((Heap.cell_at (cells) (id))));
+waiting := (with_references_of (!waiting) ((Heap_store.cell (store) (id))));
 ()
 end)
 | Ok (Reached) -> (())
