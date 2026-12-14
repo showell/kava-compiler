@@ -110,7 +110,10 @@ KavaFacts and KavaOutput, and for the printers KavaTokens, KavaReader and
 KavaOwnershipExpects, but not KavaState, KavaRules or KavaBindings (at
 roc-js-interpreter's found-of). Each printer imports what it names:
 FoundLines.roc, KavaOwnership and KavaProgram (it calls
-`KavaProgram.found_of`); PortTypes.roc, KavaOutput, KavaOwnership,
+`KavaProgram.found_of`); ProvedLines.roc, KavaProgram, KavaTyping,
+KavaTypingProved and KavaTypes (it calls `KavaProgram.read_steps`, read's
+steps named: the `ReadStep` union after found_of's `Step`, whose format
+and drift check are scripts/proved_format.shale's); PortTypes.roc, KavaOutput, KavaOwnership,
 KavaOwnershipExpects, KavaReader and KavaTokens. The reader's
 state is reached as `KavaProgram.read(...).reader`, a structural record, so
 its printer needs no change to roc-js-interpreter. Each printer is written

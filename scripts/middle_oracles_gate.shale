@@ -49,7 +49,17 @@
 --   `reader-read` and `reader-refused`; oracles/roc/ReaderLines.roc is the
 --   printer its `printer` line names by its git hash; and each `.reader`
 --   refusal is its `.found`'s `tokens` or `reader` refusal, line for line,
---   and each such `.found` has its `.reader` refused.
+--   and each such `.found` has its `.reader` refused;
+-- - proved: every program has one `.proved` holding the `kava-proved 1`
+--   format (scripts/proved_format.shale), counted as the MANIFEST's
+--   `proved-read`, `proved-judged` and `proved-refused`;
+--   oracles/roc/ProvedLines.roc is the printer its `printer` line names by
+--   its git hash, and KavaProgram.roc's Step and ReadStep unions at the
+--   MANIFEST's commit, and the printer's step_word and read_step_word, are
+--   FOUND_STEPS and READ_STEPS, in order (skipped with a line with no
+--   roc-js-interpreter checkout); and each `.proved` refusal at a step of
+--   found_of is its `.found`'s refusal, line for line, and each `.found`
+--   refusal has its `.proved` refused so.
 --
 -- Then the freshness line, which never fails: whether a watched folder
 -- (the MANIFEST's: kava/roc, js/roc, native/platform, roc-version) or a
@@ -58,6 +68,7 @@
 
 use("./found_format.shale")
 use("./reader_format.shale")
+use("./proved_format.shale")
 
 const WHO = "scripts/middle_oracles_gate.shale"
 const SOURCE = "repos:roc-js-interpreter"
@@ -68,6 +79,7 @@ const MODES = {"strip", "checked"}
 const MARK = "// refused: "
 const PRINTER = "oracles/roc/FoundLines.roc"
 const READER_PRINTER = "oracles/roc/ReaderLines.roc"
+const PROVED_PRINTER = "oracles/roc/ProvedLines.roc"
 -- The steps of a `kava-found 1` refusal that are U3's (the format's steps
 -- are scripts/found_format.shale's FOUND_STEPS).
 const U3_STEPS = {tree = true, expects = true, found = true}
@@ -107,6 +119,16 @@ function manifest_refused_at(step)
     if parts[1] == "found-refused" and #parts == 3 and parts[2] == step then return parts[3] end
   end
   fail(WHO .. ": " .. MANIFEST .. " has no found-refused line for " .. step)
+  return nil
+end
+
+-- The MANIFEST's count of `.proved` oracles refused at [step].
+function manifest_proved_refused_at(step)
+  for l in lines(read(MANIFEST)) do
+    local parts = split(l, "\t")
+    if parts[1] == "proved-refused" and #parts == 3 and parts[2] == step then return parts[3] end
+  end
+  fail(WHO .. ": " .. MANIFEST .. " has no proved-refused line for " .. step)
   return nil
 end
 
@@ -166,13 +188,15 @@ function check_refusals()
 end
 
 -- The counts; it gives each `.found` oracle's step ("" for a Found), by
--- its path (`found`), and each `.reader` oracle's ("" for a program read,
--- `reader`), for the checks after it.
+-- its path (`found`), each `.reader` oracle's ("" for a program read,
+-- `reader`), and each `.proved` oracle's ("" for a program read,
+-- `proved`), for the checks after it.
 function check_counts()
   local programs = {}
   local outputs = {}
   local founds = {}
   local readers = {}
+  local proveds = {}
   for p in glob(PROGRAMS .. "/**/*") do
     if is_dir(p) then continue end
     if ends_with(p, ".kava") then
@@ -181,6 +205,8 @@ function check_counts()
       push(founds, p)
     elseif ends_with(p, ".kava.reader") then
       push(readers, p)
+    elseif ends_with(p, ".kava.proved") then
+      push(proveds, p)
     else
       push(outputs, p)
     end
@@ -211,6 +237,26 @@ function check_counts()
     reader_steps[f] = step
     if step == "" then reader_read = reader_read + 1 else reader_refused_at[step] = reader_refused_at[step] + 1 end
   end
+  local proved_read = 0
+  local proved_judged = 0
+  local proved_refused_at = {}
+  for s in FOUND_STEPS do proved_refused_at[s] = 0 end
+  for s in READ_STEPS do proved_refused_at[s] = 0 end
+  local proved_seen = {}
+  local proved_steps = {}
+  for f in proveds do
+    local program = sub(f, 1, #f - #".proved")
+    if not has_key(programs, program) then fail(WHO .. ": 3 middle counts: " .. f .. " is no program's oracle") end
+    proved_seen[program] = true
+    local proved = proved_oracle_read(read(f), FOUND_STEPS, WHO .. ": 3 middle counts: " .. f)
+    proved_steps[f] = proved.step
+    if proved.step == "" then
+      proved_read = proved_read + 1
+      if proved.judged then proved_judged = proved_judged + 1 end
+    else
+      proved_refused_at[proved.step] = proved_refused_at[proved.step] + 1
+    end
+  end
   local counts = {}
   for mode in MODES do
     counts[mode .. "-js"] = 0
@@ -236,6 +282,7 @@ function check_counts()
     end
     if not has_key(found_seen, p) then push(missing, p .. " (no .found)") end
     if not has_key(reader_seen, p) then push(missing, p .. " (no .reader)") end
+    if not has_key(proved_seen, p) then push(missing, p .. " (no .proved)") end
   end
   if #missing > 0 then fail(WHO .. ": 3 middle counts: programs without exactly one output a mode: " .. join(take(sort(missing), 5), ", ")) end
   local n = #keys(programs)
@@ -258,10 +305,19 @@ function check_counts()
   for s in READER_STEPS do
     if tostring(reader_refused_at[s]) ~= manifest_reader_refused_at(s) then fail(WHO .. ": 3 middle counts: " .. reader_refused_at[s] .. " .reader oracles refused at " .. s .. ", but " .. MANIFEST .. " says " .. manifest_reader_refused_at(s)) end
   end
+  if tostring(proved_read) ~= manifest_value("proved-read") then fail(WHO .. ": 3 middle counts: " .. proved_read .. " .proved oracles read, but " .. MANIFEST .. " says " .. manifest_value("proved-read")) end
+  if tostring(proved_judged) ~= manifest_value("proved-judged") then fail(WHO .. ": 3 middle counts: " .. proved_judged .. " .proved oracles judged, but " .. MANIFEST .. " says " .. manifest_value("proved-judged")) end
+  for s in FOUND_STEPS do
+    if tostring(proved_refused_at[s]) ~= manifest_proved_refused_at(s) then fail(WHO .. ": 3 middle counts: " .. proved_refused_at[s] .. " .proved oracles refused at " .. s .. ", but " .. MANIFEST .. " says " .. manifest_proved_refused_at(s)) end
+  end
+  for s in READ_STEPS do
+    if tostring(proved_refused_at[s]) ~= manifest_proved_refused_at(s) then fail(WHO .. ": 3 middle counts: " .. proved_refused_at[s] .. " .proved oracles refused at " .. s .. ", but " .. MANIFEST .. " says " .. manifest_proved_refused_at(s)) end
+  end
   push(said, "found " .. found .. ", " .. (#founds - found) .. " refused")
   push(said, "reader " .. reader_read .. ", " .. (#readers - reader_read) .. " refused")
-  print("ok   3 middle counts: " .. n .. " programs; " .. join(said, "; ") .. ", as " .. MANIFEST .. " says; each .found and .reader holds its format")
-  return {found = steps, reader = reader_steps}
+  push(said, "proved " .. proved_read .. " (" .. proved_judged .. " judged), " .. (#proveds - proved_read) .. " refused")
+  print("ok   3 middle counts: " .. n .. " programs; " .. join(said, "; ") .. ", as " .. MANIFEST .. " says; each .found, .reader and .proved holds its format")
+  return {found = steps, reader = reader_steps, proved = proved_steps}
 end
 
 -- The committed reader printer is the one that wrote the `.reader` oracles.
@@ -303,6 +359,62 @@ function check_reader_agrees(steps, reader_steps)
     fail(WHO .. ": 3 middle reader agrees with found: " .. #wrong .. " .reader oracles disagree with their .found")
   end
   print("ok   3 middle reader agrees with found: " .. refused .. " .reader refusals, each its .found's tokens or reader refusal, byte for byte; every other .found reads")
+  return nil
+end
+
+-- The committed proved printer is the one that wrote the `.proved`
+-- oracles, and its steps are the unions' at the MANIFEST's commit.
+function check_proved_printer()
+  local line = nil
+  for l in lines(read(MANIFEST)) do
+    local parts = split(l, "\t")
+    if parts[1] == "printer" and #parts == 3 and parts[2] == PROVED_PRINTER then line = parts end
+  end
+  if line == nil then fail(WHO .. ": " .. MANIFEST .. " has no printer line for " .. PROVED_PRINTER) end
+  local r = must(run({"git", "hash-object", "--no-filters", PROVED_PRINTER}, {timeout_ms = 10000, tail = 2}))
+  if trim(r.out) ~= line[3] then
+    fail(WHO .. ": 3 middle proved printer: " .. PROVED_PRINTER .. " differs from the printer that wrote the .proved oracles (" .. MANIFEST .. "'s printer line): run scripts/refresh_middle_oracles.shale")
+  end
+  if not exists(SOURCE .. "/roc-version") then
+    print("ok   3 middle proved printer: " .. PROVED_PRINTER .. " wrote the .proved oracles")
+    print("skip 3 middle proved steps: no roc-js-interpreter checkout at " .. SOURCE)
+    return nil
+  end
+  local commit = manifest_value("commit")
+  local program_text = git_show(SOURCE, commit .. ":kava/roc/KavaProgram.roc")
+  local drift = step_words_drift(read(PROVED_PRINTER), program_text)
+  if drift ~= "" then drift = "ProvedLines.roc's step_word: " .. drift else drift = read_step_words_drift(read(PROVED_PRINTER), program_text) end
+  if drift ~= "" then fail(WHO .. ": 3 middle proved printer: " .. drift) end
+  print("ok   3 middle proved printer: " .. PROVED_PRINTER .. " wrote the .proved oracles; KavaProgram's Step and ReadStep at " .. sub(commit, 1, 8) .. ", and its step_word and read_step_word, are FOUND_STEPS and READ_STEPS, in order")
+  return nil
+end
+
+-- Each `.proved` refusal at a step of found_of is its `.found`'s refusal,
+-- line for line, and each `.found` refusal has its `.proved` refused so;
+-- `steps` and `proved_steps` are check_counts' answers.
+function check_proved_agrees(steps, proved_steps)
+  local wrong = {}
+  local agreed = 0
+  local later = 0
+  for f in sort(keys(proved_steps)) do
+    local found = sub(f, 1, #f - #".proved") .. ".found"
+    local want = ""
+    if steps[found] ~= "" then want = lines(read(found))[2] end
+    local got = ""
+    local step = proved_steps[f]
+    if step ~= "" and has_item(FOUND_STEPS, step) then got = lines(read(f))[2] end
+    if step ~= "" and not has_item(FOUND_STEPS, step) then later = later + 1 end
+    if got ~= want then
+      push(wrong, f .. ": `" .. got .. "`, but its .found says `" .. want .. "`")
+    elseif got ~= "" then
+      agreed = agreed + 1
+    end
+  end
+  if #wrong > 0 then
+    for w in take(wrong, 10) do print(w) end
+    fail(WHO .. ": 3 middle proved agrees with found: " .. #wrong .. " .proved oracles disagree with their .found")
+  end
+  print("ok   3 middle proved agrees with found: " .. agreed .. " .proved refusals at found_of's steps, each its .found's, byte for byte; " .. later .. " refused after them")
   return nil
 end
 
@@ -475,7 +587,9 @@ check_refusals()
 local counted = check_counts()
 check_found_printer()
 check_reader_printer()
+check_proved_printer()
 check_found_agrees(counted.found)
 check_reader_agrees(counted.found, counted.reader)
+check_proved_agrees(counted.found, counted.proved)
 check_found_extras(counted.found)
 freshness()

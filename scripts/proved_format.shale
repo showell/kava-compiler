@@ -1,0 +1,154 @@
+-- scripts/proved_format.shale: the `kava-proved 1` format (its grammar is
+-- in oracles/roc/ProvedLines.roc's header) read back, the one home of it
+-- for the refresh (scripts/refresh_middle_oracles.shale, before it writes
+-- an oracle) and the gate (scripts/middle_oracles_gate.shale, on every
+-- oracle written). A library: `use("./proved_format.shale")`, beside
+-- found_format.shale, whose FOUND_STEPS (the steps up to the ownership
+-- rules) and step_words_drift its users hand to these functions, since a
+-- library uses no other.
+
+-- The steps after the ownership rules a refusal names, in KavaProgram.read's
+-- order (KavaProgram.read_steps'). `cost` is never printed, since the
+-- printer leaves the claims to be measured; the step is the union's still.
+const READ_STEPS = {"handovers", "block-functions", "early-calls", "cost", "enforced-only", "typing", "contracts", "arity", "expects-cut"}
+
+-- A step word's tag: each `-`-joined part capitalized, `block-functions`
+-- `BlockFunctions`.
+function step_tag(word)
+  local tag = ""
+  for part in split(word, "-") do tag = tag .. upper(sub(part, 1, 1)) .. sub(part, 2) end
+  return tag
+end
+
+-- The ReadStep tags KavaProgram.read_steps' body (in `program_text`) names
+-- in its `KavaProgram.read_step_answer(<call>, <Tag>)` calls, in the order
+-- it makes them (`tags`), and `why` they can't be read, "" when they can:
+-- a call whose tag the pattern misses, or no read_steps.
+function read_steps_called(program_text)
+  local body = {}
+  local indent = nil
+  for l in lines(program_text) do
+    if indent == nil then
+      local m = re_find(l, "^(\\s*)read_steps = \\|")
+      if m ~= nil then indent = m.groups[1] end
+      continue
+    end
+    if l == indent .. "}" then break end
+    push(body, l)
+  end
+  if indent == nil then return {tags = {}, why = "KavaProgram.roc has no `read_steps = |`"} end
+  local text = join(body, "\n")
+  local calls = #re_find_all(text, "KavaProgram\\.read_step_answer\\(")
+  local tags = {}
+  for m in re_find_all(text, ",\\s*([A-Z][A-Za-z]*),?\\s*\\)\\?") do push(tags, m.groups[1]) end
+  if #tags ~= calls then return {tags = tags, why = "KavaProgram.read_steps makes " .. calls .. " read_step_answer calls, but " .. #tags .. " end `, <Tag>)?`"} end
+  return {tags = tags, why = ""}
+end
+
+-- Where the read steps part from READ_STEPS: "" when KavaProgram.roc's
+-- `ReadStep` union (its text `program_text`), in order, is READ_STEPS'
+-- tags, read_steps calls its steps in that order, and the printer's
+-- `read_step_word` (ProvedLines.roc, its text `printer_text`) gives each
+-- its word. READ_STEPS is the steps' one home here, as FOUND_STEPS is for
+-- `Step` (found_format.shale's step_words_drift, which the refresh and the
+-- gate run on this printer too, for its `step_word`), so a step added or
+-- moved in one place shows in the refresh and the gate, never as a silent
+-- change of kind.
+function read_step_words_drift(printer_text, program_text)
+  local tags = {}
+  local in_union = false
+  local unions = 0
+  for l in lines(program_text) do
+    if trim(l) == "ReadStep : [" then
+      in_union = true
+      unions = unions + 1
+      continue
+    end
+    if in_union then
+      if trim(l) == "]" then in_union = false continue end
+      push(tags, re_replace(trim(l), ",$", ""))
+    end
+  end
+  if unions ~= 1 then return "KavaProgram.roc has " .. unions .. " `ReadStep : [` unions, not one" end
+  local called = read_steps_called(program_text)
+  if called.why ~= "" then return called.why end
+  if join(called.tags, " ") ~= join(tags, " ") then
+    return "KavaProgram.read_steps calls its steps in the order " .. join(called.tags, ", ") .. "; its ReadStep union is " .. join(tags, ", ")
+  end
+  local words_given = {}
+  local in_word = false
+  for l in lines(printer_text) do
+    if starts_with(l, "read_step_word = ") then in_word = true continue end
+    if in_word then
+      if trim(l) == "}" then in_word = false continue end
+      local m = re_find(trim(l), "^([A-Za-z]+) => \"([a-z-]+)\"$")
+      if m == nil then return "ProvedLines.roc's read_step_word has a line that is no `Tag => \"word\"`: " .. trim(l) end
+      push(words_given, m.groups[1] .. "=" .. m.groups[2])
+    end
+  end
+  local want_tags = {}
+  local want_words = {}
+  for s in READ_STEPS do
+    push(want_tags, step_tag(s))
+    push(want_words, step_tag(s) .. "=" .. s)
+  end
+  if join(tags, " ") ~= join(want_tags, " ") then
+    return "KavaProgram.roc's ReadStep is " .. join(tags, ", ") .. "; READ_STEPS (scripts/proved_format.shale) is " .. join(READ_STEPS, ", ")
+  end
+  if join(words_given, " ") ~= join(want_words, " ") then
+    return "ProvedLines.roc's read_step_word gives " .. join(words_given, ", ") .. "; READ_STEPS wants " .. join(want_words, ", ")
+  end
+  return ""
+end
+
+-- A read program's sections in order: heading, item word, an item line's
+-- fields.
+const PROVED_SECTIONS = {
+  {"traps", "trap", 6}, {"declared-fields", "declared-field", 4}, {"bindings", "binding", 5},
+  {"expressions", "expression", 6}, {"signatures", "signature", 7},
+}
+const TRAP_TYPES = {i32 = true, i64 = true, ["-"] = true}
+
+-- The oracle `text` (of `where`) read back, `found_steps` FOUND_STEPS: `{step, judged}`, its step a
+-- refusal's ("" for a program read) and whether a program read is judged
+-- (false for a refusal). Text that doesn't hold the format stops the run,
+-- naming its first wrong line: a refusal is one line of five fields, a
+-- step of `found_steps` or READ_STEPS; a program read is its `judged` line,
+-- then the five sections in order, each count its items' lines, numbered 0
+-- to n-1, each item's fields as many as the format's, its line and column
+-- integers, and a trap's last field `i32`, `i64` or `-`.
+function proved_oracle_read(text, found_steps, where)
+  local bad = where .. ": not a `kava-proved 1` oracle: "
+  if not ends_with(text, "\n") then fail(bad .. "it doesn't end a line") end
+  local ls = lines(text)
+  if ls[1] ~= "kava-proved 1" or #ls < 2 then fail(bad .. "no header") end
+  if starts_with(ls[2], "refused\t") then
+    local parts = split(ls[2], "\t")
+    if #ls ~= 2 or #parts ~= 5 then fail(bad .. "a refusal is one line of five fields") end
+    for s in found_steps do
+      if s == parts[2] then return {step = s, judged = false} end
+    end
+    for s in READ_STEPS do
+      if s == parts[2] then return {step = s, judged = false} end
+    end
+    fail(bad .. "no step of the format: " .. parts[2])
+  end
+  local judged = nil
+  if ls[2] == "judged\ttrue" then judged = true elseif ls[2] == "judged\tfalse" then judged = false end
+  if judged == nil then fail(bad .. "line 2 is no `judged` line") end
+  local at = 3
+  for section in PROVED_SECTIONS do
+    local head = split(get(ls, at, ""), "\t")
+    if head[1] ~= section[1] or #head ~= 2 or parse_int(head[2]) == nil then fail(bad .. "line " .. at .. " is no `" .. section[1] .. "` heading") end
+    at = at + 1
+    for i = 0, parse_int(head[2]) - 1 do
+      local item = split(get(ls, at, ""), "\t")
+      if item[1] ~= section[2] or #item ~= section[3] or item[2] ~= tostring(i) then fail(bad .. "line " .. at .. " is not `" .. section[2] .. "` " .. i .. " of " .. section[3] .. " fields") end
+      if parse_int(item[3]) == nil or parse_int(item[4]) == nil then fail(bad .. "line " .. at .. ": its line and column are no integers") end
+      if section[2] == "trap" and not has_key(TRAP_TYPES, item[6]) then fail(bad .. "line " .. at .. ": a trap's type is no `i32`, `i64` or `-`") end
+      at = at + 1
+    end
+  end
+  if at ~= #ls + 1 then fail(bad .. "lines past its signatures section") end
+  return {step = "", judged = judged}
+end

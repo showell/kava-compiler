@@ -1,9 +1,10 @@
 -- budget: steps=4000000000 arena_bytes=1073741824 reads=50000 read_bytes=1073741824 changes=50000 change_bytes=1073741824 programs=20000 kept_bytes=16777216
 -- scripts/refresh_middle_oracles.shale: writes the middle layers' oracles
 -- (docs/MIDDLE.md, section 3) under oracles/middle/ again: the end-to-end
--- ones from roc-js-interpreter's `kava` binary, and `kava-found 1` and
--- `kava-reader 1` from this repository's printers, oracles/roc/FoundLines.roc
--- and oracles/roc/ReaderLines.roc. From the repository's root:
+-- ones from roc-js-interpreter's `kava` binary, and `kava-found 1`,
+-- `kava-reader 1` and `kava-proved 1` from this repository's printers,
+-- oracles/roc/FoundLines.roc, oracles/roc/ReaderLines.roc and
+-- oracles/roc/ProvedLines.roc. From the repository's root:
 --
 --   shale scripts/refresh_middle_oracles.shale
 --
@@ -56,9 +57,22 @@
 --   the format). The printer exits 0 for both; any other end, an oracle that
 --   doesn't hold the format (scripts/reader_format.shale), or a refusal that
 --   is not the `.found` oracle's own `tokens` or `reader` refusal, line for
---   line, stops the refresh.
+--   line, stops the refresh;
+-- - `<path>.proved`, the `kava-proved 1` oracle from PROVED_PRINTER on the
+--   same text and file name: every step of KavaProgram.read
+--   (KavaProgram.read_steps), with the claims left to be measured, printed
+--   as its first refusal and its step, or as what the type rules proved
+--   (ProvedLines.roc's header says the format). The printer exits 0 for
+--   both; any other end, an oracle that doesn't hold the format
+--   (scripts/proved_format.shale), or a refusal at a step of found_of that
+--   is not the `.found` oracle's own refusal, line for line (or a `.found`
+--   refusal the `.proved` oracle doesn't make), stops the refresh. Before
+--   any of it, KavaProgram.roc's `Step` and `ReadStep` unions and the
+--   printer's `step_word` and `read_step_word` must be FOUND_STEPS and
+--   READ_STEPS, in order (found_format.shale's step_words_drift and
+--   proved_format.shale's read_step_words_drift).
 --
--- The same three files, `.found` and `.reader` for each program of this repository's
+-- The same files, `.found` and `.reader` for each program of this repository's
 -- EXTRAS folder (`oracles/found-extra/*.kava`, programs written to exercise
 -- the ownership rules on purpose, docs/MIDDLE.md, section 3), under
 -- PROGRAMS/found-extra/<name>.kava, so the digest and the counts hold them
@@ -67,17 +81,20 @@
 -- no `.kava` file, a subfolder among them.
 --
 -- And MANIFEST, beside PROGRAMS: the commit, the kava build's key, each
--- printer's build key (`found-lines`, `reader-lines`) and its git hash (a
+-- printer's build key (`found-lines`, `reader-lines`, `proved-lines`) and its git hash (a
 -- `printer` line each, which the gate holds the committed printer to), the
 -- counts (programs; per mode the JavaScript outputs and the refusals; the
 -- Found oracles, and the refused ones per step; the `.reader` oracles read,
--- `reader-read`, and refused per step, `reader-refused`), the
+-- `reader-read`, and refused per step, `reader-refused`; the `.proved`
+-- oracles read, `proved-read`, those of them judged, `proved-judged`, and
+-- refused per step, `proved-refused`), the
 -- digest of PROGRAMS (checks/oracle_digest.exe, which the gate checks), the
 -- watched files and the source folders, and EXTRAS (`source-extra`) and
 -- its count of programs (`found-extras`), which the gate holds the copies to.
 
 use("./found_format.shale")
 use("./reader_format.shale")
+use("./proved_format.shale")
 
 const WHO = "scripts/refresh_middle_oracles.shale"
 const SOURCE = "repos:roc-js-interpreter"
@@ -86,6 +103,7 @@ const MANIFEST = "oracles/middle/MANIFEST"
 const WANT = "kava: roc-js-interpreter's Kava front end, built by its own script"
 const WANT_FOUND = "found-lines: the kava-found 1 printer, built by roc-js-interpreter's script"
 const WANT_READER = "reader-lines: the kava-reader 1 printer, built by roc-js-interpreter's script"
+const WANT_PROVED = "proved-lines: the kava-proved 1 printer, built by roc-js-interpreter's script"
 -- The files the oracles are written by: all of kava's Roc, the front end
 -- it reads through, the platform kava and the printer run on, and the
 -- pinned Roc. A change to any of them may move an
@@ -103,10 +121,11 @@ const MODES = {"strip", "checked"}
 -- PROGRAMS their copies and oracles go in.
 const EXTRAS = "oracles/found-extra"
 const EXTRAS_COPIED = "found-extra"
--- The `kava-found 1` and `kava-reader 1` printers, and the folder of
--- roc-js-interpreter each is staged in to be built.
+-- The `kava-found 1`, `kava-reader 1` and `kava-proved 1` printers, and
+-- the folder of roc-js-interpreter each is staged in to be built.
 const PRINTER = "oracles/roc/FoundLines.roc"
 const READER_PRINTER = "oracles/roc/ReaderLines.roc"
+const PROVED_PRINTER = "oracles/roc/ProvedLines.roc"
 const STAGE = "kava-compiler-oracles"
 -- A piece of a program passed as one argument: under the 131,072 bytes
 -- Linux allows one (kava joins the pieces back).
@@ -209,6 +228,26 @@ function oracles_written(tally, p, text, at)
   if reader_step == "" then tally.reader_read = tally.reader_read + 1 else tally.reader_refused_at[reader_step] = tally.reader_refused_at[reader_step] + 1 end
   replace(at .. ".reader", r.out)
   tally.files = tally.files + 1
+  local v = run(program_argv({tally.proved_printer, basename(p)}, p, text), {timeout_ms = 60000, whole = 200000000, want = WANT_PROVED})
+  if v.ended ~= "exit" or v.code ~= 0 then
+    fail(WHO .. ": proved-lines " .. p .. " ended " .. v.ended .. " " .. get(v, "code", "") .. ": " .. sub(v.out, 1, 2000))
+  end
+  local proved = proved_oracle_read(v.out, FOUND_STEPS, WHO .. ": proved-lines " .. p)
+  local found_line = ""
+  if step ~= "" then found_line = lines(f.out)[2] end
+  local proved_line = ""
+  if proved.step ~= "" and has_item(FOUND_STEPS, proved.step) then proved_line = lines(v.out)[2] end
+  if proved_line ~= found_line then
+    fail(WHO .. ": " .. p .. ": the .proved refusal at found_of's steps `" .. proved_line .. "` is not the .found oracle's refusal `" .. found_line .. "`")
+  end
+  if proved.step == "" then
+    tally.proved_read = tally.proved_read + 1
+    if proved.judged then tally.proved_judged = tally.proved_judged + 1 end
+  else
+    tally.proved_refused_at[proved.step] = tally.proved_refused_at[proved.step] + 1
+  end
+  replace(at .. ".proved", v.out)
+  tally.files = tally.files + 1
   yield()
   return nil
 end
@@ -222,6 +261,8 @@ function main()
   local reader_printer_dirty = trim(must(run({"git", "status", "--porcelain", "--", READER_PRINTER}, {timeout_ms = 10000, tail = 5})).out)
   if reader_printer_dirty ~= "" then fail(WHO .. ": " .. READER_PRINTER .. " has uncommitted changes; the MANIFEST names the committed printer, so commit it first") end
   if dirty ~= "" then fail(WHO .. ": roc-js-interpreter has uncommitted changes the oracles would read:\n" .. dirty) end
+  local proved_printer_dirty = trim(must(run({"git", "status", "--porcelain", "--", PROVED_PRINTER}, {timeout_ms = 10000, tail = 5})).out)
+  if proved_printer_dirty ~= "" then fail(WHO .. ": " .. PROVED_PRINTER .. " has uncommitted changes; the MANIFEST names the committed printer, so commit it first") end
   local printer_dirty = trim(must(run({"git", "status", "--porcelain", "--", PRINTER}, {timeout_ms = 10000, tail = 5})).out)
   if printer_dirty ~= "" then fail(WHO .. ": " .. PRINTER .. " has uncommitted changes; the MANIFEST names the committed printer, so commit it first") end
   local extras_dirty = trim(must(run({"git", "status", "--porcelain", "--untracked-files=all", "--", EXTRAS}, {timeout_ms = 10000, tail = 5})).out)
@@ -229,6 +270,10 @@ function main()
   found_extras_listed(EXTRAS, WHO)
   local drift = step_words_drift(read(PRINTER), read(SOURCE .. "/kava/roc/KavaProgram.roc"))
   if drift ~= "" then fail(WHO .. ": the steps are not FOUND_STEPS: " .. drift) end
+  local program_text = read(SOURCE .. "/kava/roc/KavaProgram.roc")
+  local proved_drift = step_words_drift(read(PROVED_PRINTER), program_text)
+  if proved_drift ~= "" then proved_drift = "ProvedLines.roc's step_word: " .. proved_drift else proved_drift = read_step_words_drift(read(PROVED_PRINTER), program_text) end
+  if proved_drift ~= "" then fail(WHO .. ": the proved printer's steps are not FOUND_STEPS and READ_STEPS: " .. proved_drift) end
 
   local commit = git_out({"rev-parse", "HEAD"})
   local branch = git_out({"rev-parse", "--abbrev-ref", "HEAD"})
@@ -238,11 +283,15 @@ function main()
   local printer_hash = trim(must(run({"git", "hash-object", "--no-filters", PRINTER}, {timeout_ms = 10000, tail = 2})).out)
   local reader_printer = built_printer(READER_PRINTER, "reader-lines")
   local reader_printer_hash = trim(must(run({"git", "hash-object", "--no-filters", READER_PRINTER}, {timeout_ms = 10000, tail = 2})).out)
+  local proved_printer = built_printer(PROVED_PRINTER, "proved-lines")
+  local proved_printer_hash = trim(must(run({"git", "hash-object", "--no-filters", PROVED_PRINTER}, {timeout_ms = 10000, tail = 2})).out)
 
   if is_dir(PROGRAMS) then remove_tree(PROGRAMS) end
   mkdir(PROGRAMS)
-  local tally = {kava = kava.exe, printer = printer.exe, reader_printer = reader_printer.exe, programs = 0, files = 0, outputs = {}, refusals = {}, found = 0, refused_at = {}, reader_read = 0, reader_refused_at = {}}
+  local tally = {kava = kava.exe, printer = printer.exe, reader_printer = reader_printer.exe, programs = 0, files = 0, outputs = {}, refusals = {}, found = 0, refused_at = {}, reader_read = 0, reader_refused_at = {}, proved_printer = proved_printer.exe, proved_read = 0, proved_judged = 0, proved_refused_at = {}}
   for s in READER_STEPS do tally.reader_refused_at[s] = 0 end
+  for s in FOUND_STEPS do tally.proved_refused_at[s] = 0 end
+  for s in READ_STEPS do tally.proved_refused_at[s] = 0 end
   for mode in MODES do
     tally.outputs[mode] = 0
     tally.refusals[mode] = 0
@@ -274,8 +323,9 @@ function main()
   local dm = re_find(d.out, "files (\\d+) under " .. PROGRAMS .. "; digest ([0-9a-f]+)")
   if dm == nil or parse_int(dm.groups[1]) ~= files then fail(WHO .. ": the digest of " .. PROGRAMS .. " did not count " .. files .. " files: " .. d.out) end
   local m = {"kava-middle-oracles 1", "commit\t" .. commit, "branch\t" .. branch, "kava\t" .. kava.key,
-    "found-lines\t" .. printer.key, "reader-lines\t" .. reader_printer.key,
+    "found-lines\t" .. printer.key, "reader-lines\t" .. reader_printer.key, "proved-lines\t" .. proved_printer.key,
     "printer\t" .. PRINTER .. "\t" .. printer_hash, "printer\t" .. READER_PRINTER .. "\t" .. reader_printer_hash,
+    "printer\t" .. PROVED_PRINTER .. "\t" .. proved_printer_hash,
     "programs\t" .. programs, "files\t" .. files, "digest\t" .. dm.groups[2]}
   for mode in MODES do
     push(m, mode .. "-js\t" .. outputs[mode])
@@ -285,6 +335,10 @@ function main()
   for s in FOUND_STEPS do push(m, "found-refused\t" .. s .. "\t" .. refused_at[s]) end
   push(m, "reader-read\t" .. tally.reader_read)
   for s in READER_STEPS do push(m, "reader-refused\t" .. s .. "\t" .. tally.reader_refused_at[s]) end
+  push(m, "proved-read\t" .. tally.proved_read)
+  push(m, "proved-judged\t" .. tally.proved_judged)
+  for s in FOUND_STEPS do push(m, "proved-refused\t" .. s .. "\t" .. tally.proved_refused_at[s]) end
+  for s in READ_STEPS do push(m, "proved-refused\t" .. s .. "\t" .. tally.proved_refused_at[s]) end
   for w in WATCHED do push(m, "watched\t" .. w) end
   for s in SOURCES do push(m, "source\t" .. s) end
   push(m, "source-extra\t" .. EXTRAS)
@@ -294,7 +348,8 @@ function main()
   for mode in MODES do push(said, mode .. " " .. outputs[mode] .. " js, " .. refusals[mode] .. " refused") end
   push(said, "found " .. found .. ", " .. (programs - found) .. " refused")
   push(said, "reader " .. tally.reader_read .. ", " .. (programs - tally.reader_read) .. " refused")
-  print("refresh_middle_oracles: " .. programs .. " programs, " .. extras .. " of them " .. EXTRAS .. "'s (" .. join(said, "; ") .. "), " .. files .. " files under " .. PROGRAMS .. ", from roc-js-interpreter " .. sub(commit, 1, 8) .. ", kava " .. kava.key .. ", found-lines " .. printer.key .. ", reader-lines " .. reader_printer.key)
+  push(said, "proved " .. tally.proved_read .. " (" .. tally.proved_judged .. " judged), " .. (programs - tally.proved_read) .. " refused")
+  print("refresh_middle_oracles: " .. programs .. " programs, " .. extras .. " of them " .. EXTRAS .. "'s (" .. join(said, "; ") .. "), " .. files .. " files under " .. PROGRAMS .. ", from roc-js-interpreter " .. sub(commit, 1, 8) .. ", kava " .. kava.key .. ", found-lines " .. printer.key .. ", reader-lines " .. reader_printer.key .. ", proved-lines " .. proved_printer.key)
   return nil
 end
 

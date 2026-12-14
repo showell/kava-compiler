@@ -79,11 +79,19 @@ section 3): what kava writes for each Kava program. Written by
   `reader` refusal before it (the `.found` oracle's own), printed by
   `roc/ReaderLines.roc`, whose header says the format; it holds the
   hand-written reader.
+- Beside each too, `<path>.proved`: the `kava-proved 1` oracle, every step
+  of KavaProgram.read with the claims left to be measured, printed as what
+  the type rules proved (whether the program is judged, its traps, declared
+  fields, bindings, expressions and signatures) or as its first refusal and
+  its step (one at found_of's steps is the `.found` oracle's own), printed
+  by `roc/ProvedLines.roc`, whose header says the format; it holds the
+  hand-written typing (U5) and the rules after found_of (U4).
 - `middle/MANIFEST` names the roc-js-interpreter commit, the kava build and
-  the printers' builds (`found-lines`, `reader-lines`) that wrote them, each
-  printer's git hash (a `printer` line each), the counts (`programs`,
-  `files`, per mode `-js` and `-refusal`, `found-found` and `found-refused`
-  per step, `reader-read` and `reader-refused` per step), the digest of
+  the printers' builds (`found-lines`, `reader-lines`, `proved-lines`) that
+  wrote them, each printer's git hash (a `printer` line each), the counts
+  (`programs`, `files`, per mode `-js` and `-refusal`, `found-found` and
+  `found-refused` per step, `reader-read` and `reader-refused` per step,
+  `proved-read`, `proved-judged` and `proved-refused` per step), the digest of
   `middle/programs/`, the watched folders and the sources, and
   `found-extra/` (`source-extra`) with its count (`found-extras`).
 
