@@ -16,7 +16,7 @@ let check name ok =
   end
 
 (* [actual] beside [expected], both shown when they differ. *)
-let check_text name actual expected =
+let same_text name actual expected =
   incr checks;
   if actual <> expected then begin
     incr failures;
@@ -31,7 +31,7 @@ let applied text edits = match Edits.text_with text edits with Ok made -> made |
 
 let () =
   let words = Refusal.[ Tokens; Reader; Claims; Ghosts; Parse; Expects; Defaults; Math; Searches; Builtins; Ownership ] in
-  check_text "the eleven found steps' words, in order" (String.concat " " (List.map Refusal.step_word words))
+  same_text "the eleven found steps' words, in order" (String.concat " " (List.map Refusal.step_word words))
     "tokens reader claims ghosts tree expects defaults math searches builtins found";
   check "near miss: a rule past the ownership rules has no found word"
     (match Refusal.step_word Refusal.Handovers with _ -> false | exception Invalid_argument _ -> true)
@@ -42,53 +42,53 @@ let () =
   (* An insertion at a replacement's start goes before it, whichever was given first. *)
   let swapped = Edits.replacement (span 1 4) "(n = n + 1)" in
   let opened = Edits.insertion 1 "{ " in
-  check_text "an insertion before a replacement at one start, given after it" (applied "xn++;" [ swapped; opened ]) "x{ (n = n + 1);";
-  check_text "near miss: given before it, the same" (applied "xn++;" [ opened; swapped ]) "x{ (n = n + 1);";
+  same_text "an insertion before a replacement at one start, given after it" (applied "xn++;" [ swapped; opened ]) "x{ (n = n + 1);";
+  same_text "near miss: given before it, the same" (applied "xn++;" [ opened; swapped ]) "x{ (n = n + 1);";
   (* Insertions at one place are written in the order given. *)
-  check_text "insertions at one place in the order given"
+  same_text "insertions at one place in the order given"
     (applied "ab" [ Edits.insertion 1 "y"; Edits.insertion 1 "z"; Edits.insertion 0 "x" ])
     "xayzb";
-  check_text "near miss: the other order given, the other order written" (applied "ab" [ Edits.insertion 1 "z"; Edits.insertion 1 "y" ]) "azyb";
+  same_text "near miss: the other order given, the other order written" (applied "ab" [ Edits.insertion 1 "z"; Edits.insertion 1 "y" ]) "azyb";
   (* Two replacements at one start keep the order given; the second overlaps. *)
-  check_text "two replacements at one start overlap" (applied "abcd" [ Edits.replacement (span 1 2) "X"; Edits.replacement (span 1 3) "Y" ]) "<overlapping at 1>";
-  check_text "near miss: a replacement starting where the last ends" (applied "abcd" [ Edits.replacement (span 2 3) "Y"; Edits.replacement (span 1 2) "X" ]) "aXYd";
-  check_text "an insertion inside a replacement overlaps" (applied "abcd" [ Edits.cut (span 1 3); Edits.insertion 2 "!" ]) "<overlapping at 2>";
-  check_text "near miss: an insertion at a replacement's end" (applied "abcd" [ Edits.cut (span 1 3); Edits.insertion 3 "!" ]) "a!d";
+  same_text "two replacements at one start overlap" (applied "abcd" [ Edits.replacement (span 1 2) "X"; Edits.replacement (span 1 3) "Y" ]) "<overlapping at 1>";
+  same_text "near miss: a replacement starting where the last ends" (applied "abcd" [ Edits.replacement (span 2 3) "Y"; Edits.replacement (span 1 2) "X" ]) "aXYd";
+  same_text "an insertion inside a replacement overlaps" (applied "abcd" [ Edits.cut (span 1 3); Edits.insertion 2 "!" ]) "<overlapping at 2>";
+  same_text "near miss: an insertion at a replacement's end" (applied "abcd" [ Edits.cut (span 1 3); Edits.insertion 3 "!" ]) "a!d";
   (* The one maker of Replace sends an empty span to Insert, as the Roc's order tests the span. *)
   check "an empty replacement is an insertion" (match Edits.replacement (span 2 2) "t" with Edits.Insert { at = 2; text = "t" } -> true | _ -> false);
   check "near miss: a one-byte span is a replacement" (match Edits.replacement (span 2 3) "t" with Edits.Replace _ -> true | Edits.Insert _ -> false);
-  check_text "an empty replacement goes before a replacement at its start"
+  same_text "an empty replacement goes before a replacement at its start"
     (applied "abc" [ Edits.replacement (span 1 2) "X"; Edits.replacement (span 1 1) "i" ])
     "aiXc";
   (* A replacement across lines keeps each line break, after its text. *)
-  check_text "a replaced span's line breaks follow its text" (applied "a\nb\nc" [ Edits.replacement (span 0 4) "Z" ]) "Z\n\nc";
-  check_text "no edits: the text as it is" (applied "a b\n" []) "a b\n"
+  same_text "a replaced span's line breaks follow its text" (applied "a\nb\nc" [ Edits.replacement (span 0 4) "Z" ]) "Z\n\nc";
+  same_text "no edits: the text as it is" (applied "a b\n" []) "a b\n"
 
 let () =
   let cut_with text start stop side = applied text [ Edits.cut (Edits.deletion text (span start stop) side) ] in
   (* A clause's deletion takes the spaces before it. *)
-  check_text "a clause's deletion takes the spaces before it" (cut_with "function f(a) requires a > 0 {\n" 14 28 Edits.Spaces_before) "function f(a) {\n";
-  check_text "near miss: taking the spaces after it instead" (cut_with "function f(a) requires a > 0 {\n" 14 28 Edits.Spaces_after) "function f(a) {\n";
+  same_text "a clause's deletion takes the spaces before it" (cut_with "function f(a) requires a > 0 {\n" 14 28 Edits.Spaces_before) "function f(a) {\n";
+  same_text "near miss: taking the spaces after it instead" (cut_with "function f(a) requires a > 0 {\n" 14 28 Edits.Spaces_after) "function f(a) {\n";
   check "near miss: the spans differ though the texts agree"
     (Edits.deletion "function f(a) requires a > 0 {\n" (span 14 28) Edits.Spaces_before = span 13 28
     && Edits.deletion "function f(a) requires a > 0 {\n" (span 14 28) Edits.Spaces_after = span 14 29);
   (* A ghost statement's deletion takes the spaces after it, keeping its line. *)
-  check_text "a statement alone on its line takes the line's spaces" (cut_with "  ghost total += 1;\nx\n" 2 19 Edits.Spaces_after) "\nx\n";
-  check_text "near miss: with a word before it on the line, only its side" (cut_with "a ghost total += 1;\nx\n" 2 19 Edits.Spaces_after) "a \nx\n";
+  same_text "a statement alone on its line takes the line's spaces" (cut_with "  ghost total += 1;\nx\n" 2 19 Edits.Spaces_after) "\nx\n";
+  same_text "near miss: with a word before it on the line, only its side" (cut_with "a ghost total += 1;\nx\n" 2 19 Edits.Spaces_after) "a \nx\n";
   (* An argument's `own` is deleted with the space after it. *)
-  check_text "`own` with the space after it" (cut_with "f(own a)" 2 5 Edits.Spaces_after) "f(a)";
-  check_text "near miss: `own` with the spaces before it (none)" (cut_with "f(own a)" 2 5 Edits.Spaces_before) "f( a)";
+  same_text "`own` with the space after it" (cut_with "f(own a)" 2 5 Edits.Spaces_after) "f(a)";
+  same_text "near miss: `own` with the spaces before it (none)" (cut_with "f(own a)" 2 5 Edits.Spaces_before) "f( a)";
   (* A deletion across lines keeps each line break. *)
-  check_text "a deletion across lines keeps each line break" (cut_with "ghost {\n    a\n}\nb" 0 15 Edits.Spaces_after) "\n\n\nb";
+  same_text "a deletion across lines keeps each line break" (cut_with "ghost {\n    a\n}\nb" 0 15 Edits.Spaces_after) "\n\n\nb";
   check "a tab and a carriage return are spaces" (Edits.deletion "a\t\r b c" (span 4 5) Edits.Spaces_before = span 1 5);
   check "near miss: a line break is no space" (Edits.deletion "a\n b c" (span 3 4) Edits.Spaces_before = span 2 4);
   check "at the text's end, the line ends" (Edits.deletion "x  " (span 0 1) Edits.Spaces_after = span 0 3)
 
 let () =
   (* A blanked addition keeps its bytes' places as spaces, and the line break. *)
-  check_text "blanking keeps each byte's place" (Edits.blanked "f(own a,\n b)" [ span 2 6 ]) "f(    a,\n b)";
-  check_text "blanking across a line keeps the line break" (Edits.blanked "ab\ncd" [ span 1 4 ]) "a \n d";
-  check_text "near miss: no spans, the text as it is" (Edits.blanked "ab\ncd" []) "ab\ncd"
+  same_text "blanking keeps each byte's place" (Edits.blanked "f(own a,\n b)" [ span 2 6 ]) "f(    a,\n b)";
+  same_text "blanking across a line keeps the line break" (Edits.blanked "ab\ncd" [ span 1 4 ]) "a \n d";
+  same_text "near miss: no spans, the text as it is" (Edits.blanked "ab\ncd" []) "ab\ncd"
 
 (* ---- Tokens ---- *)
 
@@ -162,6 +162,83 @@ let () =
     (Printf.sprintf "past_closing is the Roc's loop at every corpus token (%d programs, %d tokens; first wrong: %s)" (List.length programs) !tokens_seen
        (match List.rev !wrong with w :: _ -> w | [] -> "none"))
     (List.length programs > 1500 && !wrong = [])
+
+(* ---- Kava_integers ---- *)
+
+let () =
+  let i32 = Kava_integers.range_of Kava_integers.I32 and i64 = Kava_integers.range_of Kava_integers.I64 in
+  check "an i32's range is -2^31 to 2^31 - 1" (i32.low = -2147483648 && i32.high = 2147483647);
+  check "an i64's range is ±(2^53 - 1)" (i64.low = -9007199254740991 && i64.high = 9007199254740991);
+  check "near miss: 2^53 is past an i64's high" (i64.high + 1 = 9007199254740992 && i64.high < 9007199254740992)
+
+(* ---- Kava_types: KavaTypes.roc's test blocks, then the spelling's order ---- *)
+
+let () =
+  let open Kava_types in
+  (* An i32's check is the checked build's own test of its range. *)
+  same_text "an i32's check" (Kava_types.check_text (Whole Kava_integers.I32) "x") "$kava_is_i32(x)";
+  (* An array's check tests every item. *)
+  same_text "an array's check tests every item" (Kava_types.check_text (Array_of Number) "xs")
+    "(Array.isArray(xs) && xs.every(($kava_item_1) => typeof $kava_item_1 === \"number\"))";
+  (* A record's check tests its keys exactly, then each field. *)
+  same_text "a record's check" (Kava_types.check_text (Record [ ("a", Text) ]) "r") "($kava_is_record(r, [\"a\"]) && typeof r.a === \"string\")";
+  same_text "a record's check names its fields as written, unsorted"
+    (Kava_types.check_text (Record [ ("b", Boolean); ("a", Big) ]) "r")
+    "($kava_is_record(r, [\"b\", \"a\"]) && typeof r.b === \"boolean\" && typeof r.a === \"bigint\")";
+  same_text "nested arrays name their items apart"
+    (Kava_types.check_text (Array_of (Array_of (Whole Kava_integers.I64))) "m")
+    "(Array.isArray(m) && m.every(($kava_item_1) => (Array.isArray($kava_item_1) && $kava_item_1.every(($kava_item_2) => $kava_is_i64($kava_item_2)))))";
+  same_text "a Map's check" (Kava_types.check_text (Map_of (Text, Number)) "m")
+    "(m instanceof Map && Array.from(m).every(([$kava_key_1, $kava_value_1]) => typeof $kava_key_1 === \"string\" && typeof $kava_value_1 === \"number\"))";
+  same_text "a Set's check" (Kava_types.check_text (Set_of (Whole Kava_integers.I32)) "s")
+    "(s instanceof Set && Array.from(s).every(($kava_member_1) => $kava_is_i32($kava_member_1)))";
+  same_text "an instance's check" (Kava_types.check_text (Instance "Point") "p") "p instanceof Point";
+  (* The spelling sorts a record's `name: type` texts by their bytes. *)
+  same_text "a record whose fields arrive unsorted spells them sorted"
+    (spelling (Record [ ("name", Text); ("age", Whole Kava_integers.I32); ("id", Number) ]))
+    "{ age: i32, id: number, name: string }";
+  same_text "the texts sort, not the names: `a1: ` before `a: `" (spelling (Record [ ("a", Number); ("a1", Number) ])) "{ a1: number, a: number }";
+  same_text "the empty record" (spelling (Record [])) "{  }";
+  same_text "the other spellings"
+    (String.concat " " (List.map spelling [ Array_of (Whole Kava_integers.I64); Map_of (Text, Set_of Text); Instance "C"; Big; Boolean ]))
+    "i64[] Map<string, Set<string>> C bigint boolean";
+  check "two records of the same fields in two orders are one type"
+    (equal (Record [ ("x", Number); ("y", Text) ]) (Record [ ("y", Text); ("x", Number) ]));
+  check "near miss: a field of another type is another type" (not (equal (Record [ ("x", Number); ("y", Text) ]) (Record [ ("y", Number); ("x", Number) ])));
+  check "near miss: i32 is no i64" (not (equal (Whole Kava_integers.I32) (Whole Kava_integers.I64)))
+
+(* ---- Type_syntax ---- *)
+
+let read_type text n =
+  match Type_syntax.shape_at (tokens_of text) (at n) with
+  | Ok { shape; next } -> Printf.sprintf "%s, next %d" (Kava_types.spelling shape) (next :> int)
+  | Error { at; why } -> Printf.sprintf "fault at %d: %s" (at :> int) why
+
+let () =
+  same_text "a word, then an array of it" (read_type "x: own Map<string, i64[]>[] = y" 2) "Map<string, i64[]>[], next 13";
+  same_text "`lent` is carried, never a type" (read_type "lent number" 0) "number, next 2";
+  same_text "near miss: `[` without `]` ends the type" (read_type "number[0]" 0) "number, next 1";
+  same_text "a record, a trailing comma" (read_type "{ b: i32, a: string, } x" 0) "{ a: string, b: i32 }, next 10";
+  check "the record keeps its written order"
+    (match Type_syntax.shape_at (tokens_of "{ b: i32, a: string }") Tokens.first with
+     | Ok { shape = Kava_types.Record [ ("b", _); ("a", _) ]; _ } -> true
+     | _ -> false);
+  same_text "a parenthesized type" (read_type "(i32)[]" 0) "i32[], next 5";
+  same_text "a class's instance; `Map` without `<` is one" (read_type "Map x" 0) "Map, next 1";
+  same_text "a Set of i32" (read_type "Set<i32> x" 0) "Set<i32>, next 4";
+  same_text "a Map's key is no number" (read_type "Map<number, i64>" 0)
+    "fault at 2: a Map's key or a Set's item is a string, an i32 or an i64, not number: a number may be NaN or -0, and an object is keyed by its identity: key by a string or an integer id";
+  same_text "a `>>` closes two at once" (read_type "Map<string, Set<i32>>" 0) "fault at 7: a `>>` closes two types at once: write `> >`";
+  same_text "near miss: `> >` closes both" (read_type "Map<string, Set<i32> >" 0) "Map<string, Set<i32>>, next 9";
+  same_text "a Map without its comma" (read_type "Map<string i64>" 0) "fault at 3: expected `,` after a Map's key type: `Map<string, i64>`";
+  same_text "a Set without its `>`" (read_type "Set<string" 0) "fault at 3: expected `>` to close a Map's or a Set's type";
+  same_text "an unclosed parenthesis faults at End" (read_type "(number" 0) "fault at 2: expected `)` to close a type";
+  same_text "a field without its colon" (read_type "{ a number }" 0) "fault at 2: expected `:` after a field's name in a record type";
+  same_text "two fields without a comma" (read_type "{ a: number b: i32 }" 0) "fault at 4: expected `,` or `}` in a record type";
+  same_text "a field's name is a name" (read_type "{ 1: number }" 0) "fault at 1: expected a field's name in a record type";
+  same_text "an unclosed record faults at End" (read_type "{ a: i32," 0) "fault at 5: expected a field's name in a record type";
+  same_text "no type at a punctuator" (read_type "= x" 0) "fault at 0: expected a type";
+  same_text "no type past the end" (read_type "x" 5) "fault at 5: expected a type"
 
 let () =
   Printf.printf "%d of %d checks passed\n" (!checks - !failures) !checks;
