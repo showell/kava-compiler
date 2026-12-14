@@ -147,7 +147,7 @@ let operand = (Machine.value_at (machine) (1)) in
 | (Ast.Type_of, _) -> ((Machine.replaced (machine) (1) (Heap.Text ((Text_value.of_string ((Value_rules.type_of ((Machine.store machine)) (operand))))))))
 | (Ast.Negate, Heap.Number (number)) -> ((Machine.replaced (machine) (1) (Heap.Number ((F64.negate (number))))))
 | (Ast.Plus, Heap.Number (number)) -> ((Machine.replaced (machine) (1) (Heap.Number (number))))
-| (Ast.Bit_not, Heap.Number (number)) -> ((Machine.replaced (machine) (1) (Heap.Number ((Value_rules.bit_not (number))))))
+| (Ast.Bit_not, Heap.Number (number)) -> ((Machine.replaced (machine) (1) (Heap.Number ((Js_word.bit_not (number))))))
 | _ -> (begin
 (let evaluated_2 = (Value_rules.unary ((Machine.rules_view machine)) (operator) (operand) (at)) in
 let evaluated_3 = 

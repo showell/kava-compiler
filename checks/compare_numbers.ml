@@ -107,7 +107,7 @@ let answer name args =
     | Ok said -> "t:" ^ escaped said
     | Error (Run_status.Unsupported why) -> "err:Unsupported " ^ escaped why)
   | "shown_value" -> "t:" ^ escaped (Value_rules.shown_value empty_heap (Heap.Number (f 0)))
-  | "bit_not" -> number_text (Value_rules.bit_not (f 0))
+  | "bit_not" -> number_text (Js_word.bit_not (f 0))
   | "is_truthy" -> bool_text (Value_rules.is_truthy (Heap.Number (f 0)))
   | "index_of" -> (
     match Value_rules.index_of (Heap.Number (f 0)) with Ok i -> Printf.sprintf "u:%d" i | Error _ -> "err:NotIndex")

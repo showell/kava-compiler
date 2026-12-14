@@ -504,26 +504,6 @@ else (begin
 (error_got (machine) (Heap.Reference_error) (((name) ^ " is not defined")) (site))
 end))
 
-let word_of (number : float) : int =
-(if (((F64.is_nan (number))) || ((F64.is_infinite (number)))) then (begin
-0
-end)
-else (begin
-let whole = (F64.div_trunc_by ((F64.rem_by (number) (4294967296.0))) (1.0)) in
-let wrapped = (if (F64.is_lt (whole) (0.0)) then (begin
-(F64.plus (whole) (4294967296.0))
-end)
-else (begin
-whole
-end)) in
-(match (F64.floor_to_i64_try (wrapped)) with
-| Ok (bits) -> ((I64.to_u32_wrap (bits)))
-| Error (_) -> ((Crash.crash "ValueRules.word_of: a whole number below 2^32")))
-end))
-
-let bit_not (number : float) : float =
-(I32.to_f64 ((U32.to_i32_wrap ((U32.bitwise_not ((word_of (number))))))))
-
 let unary (machine : machine) (operator : Ast.unary_operator) (subject : Heap.value) (site : Lexer.source_position) : got =
 (match operator with
 | Ast.Not -> (({ machine = machine; value = Heap.Boolean ((not ((is_truthy (subject))))) } : got))
@@ -539,7 +519,7 @@ let evaluated_2 = ((line_note (site))) in
 let evaluated_2 = ((line_note (site))) in
 ("unsupported: `+` on a " ^ evaluated_1 ^ " (a coercion)" ^ evaluated_2)))))))
 | Ast.Bit_not -> ((match subject with
-| Heap.Number (number) -> (({ machine = machine; value = Heap.Number ((bit_not (number))) } : got))
+| Heap.Number (number) -> (({ machine = machine; value = Heap.Number ((Js_word.bit_not (number))) } : got))
 | _ -> (begin
 let kind = (type_of ((machine).store) (subject)) in
 let note = (line_note (site)) in
@@ -590,12 +570,6 @@ else (begin
 (F64.rem_by (x) (y))
 end))))
 
-let shift_count (number : float) : int =
-(U32.to_u8_wrap ((U32.bitwise_and ((word_of (number))) (31))))
-
-let signed_word (bits : int) : Heap.value =
-Heap.Number ((I32.to_f64 ((U32.to_i32_wrap (bits)))))
-
 let arithmetic (operator : Ast.binary_operator) (x : float) (y : float) : Heap.value =
 (match operator with
 | Ast.Subtract -> (Heap.Number ((F64.minus (x) (y))))
@@ -610,24 +584,13 @@ let arithmetic (operator : Ast.binary_operator) (x : float) (y : float) : Heap.v
 | Ast.Add -> (Heap.Number ((F64.plus (x) (y))))
 | Ast.Strict_equal -> (Heap.Boolean ((F64.is_eq (x) (y))))
 | Ast.Strict_not_equal -> (Heap.Boolean (not (F64.is_eq (x) (y))))
-| Ast.Bit_and -> ((signed_word ((let evaluated_1 = (word_of (x)) in
-let evaluated_2 = (word_of (y)) in
-(U32.bitwise_and (evaluated_1) (evaluated_2))))))
-| Ast.Bit_or -> ((signed_word ((let evaluated_1 = (word_of (x)) in
-let evaluated_2 = (word_of (y)) in
-(U32.bitwise_or (evaluated_1) (evaluated_2))))))
-| Ast.Bit_exclusive_or -> ((signed_word ((let evaluated_1 = (word_of (x)) in
-let evaluated_2 = (word_of (y)) in
-(U32.bitwise_xor (evaluated_1) (evaluated_2))))))
-| Ast.Shift_left -> ((signed_word ((let evaluated_1 = (word_of (x)) in
-let evaluated_2 = (shift_count (y)) in
-(U32.shl_wrap (evaluated_1) (evaluated_2))))))
-| Ast.Shift_right -> (Heap.Number ((I32.to_f64 ((let evaluated_1 = (U32.to_i32_wrap ((word_of (x)))) in
-let evaluated_2 = (shift_count (y)) in
-(I32.shr_wrap (evaluated_1) (evaluated_2)))))))
-| Ast.Shift_right_unsigned -> (Heap.Number ((U32.to_f64 ((let evaluated_1 = (word_of (x)) in
-let evaluated_2 = (shift_count (y)) in
-(U32.shr_zf_wrap (evaluated_1) (evaluated_2))))))))
+(* The bitwise operators: JavaScript's 32-bit word (vm/js_word.ml). *)
+| Ast.Bit_and -> (Heap.Number ((Js_word.bit_and (x) (y))))
+| Ast.Bit_or -> (Heap.Number ((Js_word.bit_or (x) (y))))
+| Ast.Bit_exclusive_or -> (Heap.Number ((Js_word.bit_xor (x) (y))))
+| Ast.Shift_left -> (Heap.Number ((Js_word.shift_left (x) (y))))
+| Ast.Shift_right -> (Heap.Number ((Js_word.shift_right (x) (y))))
+| Ast.Shift_right_unsigned -> (Heap.Number ((Js_word.shift_right_unsigned (x) (y)))))
 
 (* port-suspect 4 long-function: 44 lines (Roc line 646) *)
 let binary (machine : machine) (operator : Ast.binary_operator) (left : Heap.value) (right : Heap.value) (site : Lexer.source_position) : got =

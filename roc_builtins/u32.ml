@@ -1,9 +1,12 @@
 (* Roc's U32, 0 to 2^32 - 1, as an OCaml int. Plus and times crash outside
-   it; division and remainder crash on 0. *)
+   it; division and remainder crash on 0. An int of 32 bits or fewer
+   (js_of_ocaml, wasm_of_ocaml) tops out first, at max_int, and an answer
+   past it crashes too, never wraps. The VM's 32-bit words are JavaScript's,
+   not Roc's: vm/js_word.ml. *)
 
 type t = int
 
-let highest = 0xFFFF_FFFF
+let highest = if Sys.int_size > 32 then (1 lsl 32) - 1 else max_int
 
 let in_range what r = if r < 0 || r > highest then Crash.crash (what ^ ": the answer does not fit in a U32") else r
 
@@ -16,24 +19,9 @@ let div_trunc_by a b = if b = 0 then Crash.crash "U32.div_trunc_by: division by 
 let rem_by a b = if b = 0 then Crash.crash "U32.rem_by: remainder by 0" else a mod b
 let to_u8_wrap (a : t) = a land 0xFF
 
-(* The same 32 bits read as an I32 (roc_builtins/i32.ml): 2^31 and up count down
-   from -2^31 (Builtin.roc: 3000000000 is -1294967296). *)
-let to_i32_wrap (a : t) = if a > 0x7FFF_FFFF then a - 0x1_0000_0000 else a
-
-let bitwise_and (a : t) b = a land b
-let bitwise_or (a : t) b = a lor b
-let bitwise_xor (a : t) b = a lxor b
-let bitwise_not (a : t) = a lxor highest
-
-(* Shifts take their count modulo 32, as Roc's `_wrap` shifts do
-   (Builtin.roc: shl_wrap(1, 32) is 1); bits shifted past 32 are lost, and
-   a right shift fills with zeros. *)
-let shl_wrap (a : t) (count : int) = (a lsl (count land 31)) land highest
-let shr_zf_wrap (a : t) (count : int) = a lsr (count land 31)
 let is_eq (a : t) b = a = b
 let is_lt (a : t) b = a < b
 let is_lte (a : t) b = a <= b
 let is_gt (a : t) b = a > b
 let is_gte (a : t) b = a >= b
 
-let to_f64 (a : t) = float_of_int a

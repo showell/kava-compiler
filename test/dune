@@ -55,3 +55,11 @@
  (modules test_emitted_ops)
  (libraries roc vm)
  (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
+
+; JavaScript's 32-bit word (vm/js_word.ml): ToInt32 and the bitwise
+; operators, each beside a near miss.
+(test
+ (name test_js_word)
+ (modules test_js_word)
+ (libraries vm)
+ (flags (:standard -w +a-4-9-40-41-42-44-45-70 -warn-error +a)))
