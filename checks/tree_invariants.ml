@@ -1103,12 +1103,17 @@ let check_bindings (resolved : Resolve.resolved_program) =
    has exactly one entry there, and every entry belongs to a class. The
    entry's name is the maker's; its maker number is the maker's; its
    declarator positions are the declaration's, in order, each Desugared
-   at the key; its constructor number names a declarator's Ordinary
-   function taking `this` first; each own instance method names a Method
-   function taking `this` first, at its name's key in a methods table the
-   declaration holds; each static names a declarator's Ordinary function
-   not taking `this`; and its parent is the second class of the lineage
-   the maker's instance is made with, an entry keyed before it. Gives the
+   at the key (the desugaring gives every declarator the keyword's
+   position, so this proves their count and origin, not which is which);
+   its constructor number names a declarator's Ordinary function taking
+   `this` first; its own methods and the class's own functions match one
+   to one: each Method function taking `this` first under a key of a
+   methods table the declaration holds is exactly one instance entry of
+   that name and number, each declarator's Ordinary function not taking
+   `this` (a static) is exactly one static entry whose desugared name is
+   the declarator's and whose number is the function's, and no entry is
+   left over; and its parent is the second class of the lineage the
+   maker's instance is made with, an entry keyed before it. Gives the
    classes held. *)
 let check_classes (tree : Ast.program) (classes : Class_desugaring.class_table) =
   let met = Hashtbl.create 16 in
@@ -1133,32 +1138,46 @@ let check_classes (tree : Ast.program) (classes : Class_desugaring.class_table) 
       (fun (position : Lexer.source_position) ->
         if position.origin <> Desugared || position.offset <> key then broken "F8: %s has a declarator position at %d:%d that is not Desugared at its keyword" where position.line position.column)
       entry.declarator_positions;
-    (* The declarators' functions by number, and the methods tables'
-       functions by (key, number). *)
-    let declared_functions = Hashtbl.create 8 and table_methods = Hashtbl.create 8 in
+    (* The declarators' functions by number; and the class's own methods
+       as the tree has them, each by (static, name, number), a static by
+       its declarator's name: true once an entry has matched it. *)
+    let declared_functions = Hashtbl.create 8 and own_in_tree = Hashtbl.create 8 in
+    let own_met (static : bool) name (f : Ast.function_definition) = Hashtbl.replace own_in_tree (static, name, f.number) (ref false) in
     List.iter
       (fun (declarator : Ast.declarator) ->
-        match declarator.init with
-        | Some (Function f) -> Hashtbl.replace declared_functions f.number f
-        | Some (Object_lit parts) ->
-          List.iter (fun (part : Ast.object_part) -> match part with Field { key; value = Function f } -> Hashtbl.replace table_methods (key, f.number) f | _ -> ()) parts
+        match (declarator.pattern, declarator.init) with
+        | Leaf (To_name (name, _, _)), Some (Function f) ->
+          Hashtbl.replace declared_functions f.number f;
+          if f.form = Ordinary && not (takes_this f) then own_met true name f
+        | _, Some (Function f) -> Hashtbl.replace declared_functions f.number f
+        | _, Some (Object_lit parts) ->
+          List.iter
+            (fun (part : Ast.object_part) -> match part with Field { key; value = Function f } when f.form = Method && takes_this f -> own_met false key f | _ -> ())
+            parts
         | _ -> ())
       declarators;
-    let declared_numbered number = Hashtbl.find_opt declared_functions number in
-    (match declared_numbered entry.constructor_number with
+    (match Hashtbl.find_opt declared_functions entry.constructor_number with
      | Some f when f.form = Ordinary && takes_this f -> ()
      | _ -> broken "F8: %s's constructor number %d names no Ordinary function of its declarators taking `this`" where entry.constructor_number);
     List.iter
       (fun (own : Class_desugaring.class_method) ->
-        if own.is_static then
-          match declared_numbered own.method_number with
-          | Some f when f.form = Ordinary && not (takes_this f) -> ()
-          | _ -> broken "F8: %s's static `%s` (function %d) names no Ordinary function of its declarators" where own.method_name own.method_number
-        else
-          match Hashtbl.find_opt table_methods (own.method_name, own.method_number) with
-          | Some f when f.form = Method && takes_this f -> ()
-          | _ -> broken "F8: %s's method `%s` (function %d) names no Method of its methods table" where own.method_name own.method_number)
+        let name_in_tree = if own.is_static then Class_desugaring.static_name entry.class_name own.method_name else own.method_name in
+        let what = if own.is_static then "static" else "method" in
+        match Hashtbl.find_opt own_in_tree (own.is_static, name_in_tree, own.method_number) with
+        | Some matched when not !matched -> matched := true
+        | Some _ -> broken "F8: %s's %s `%s` (function %d) has two entries" where what own.method_name own.method_number
+        | None -> broken "F8: %s's %s `%s` (function %d) is none of the class's own %ss in the tree" where what own.method_name own.method_number what)
       entry.own_methods;
+    (* The unmatched one of least number, so the report is the same on every run. *)
+    let unmatched =
+      Hashtbl.fold
+        (fun ((_, _, number) as own) matched least ->
+          match least with Some (_, _, least_number) when least_number < number -> least | _ -> if !matched then least else Some own)
+        own_in_tree None
+    in
+    (match unmatched with
+     | Some (static, name, number) -> broken "F8: %s's own %s `%s` (function %d) has no entry" where (if static then "static" else "method") name number
+     | None -> ());
     let lineage =
       match maker.statements with
       | Declare (_, [ { init = Some (Instance (lineage, _)); _ } ]) :: _ -> lineage

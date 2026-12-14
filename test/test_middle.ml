@@ -1457,7 +1457,27 @@ let () =
       (fun (entry : Class_desugaring.class_entry) -> { entry with own_methods = List.map (fun (own : Class_desugaring.class_method) -> { own with is_static = not own.is_static }) entry.own_methods })
       table
   in
-  same_text "a method marked static that is not breaks F8" (class_table_outcome ~plant:static_flipped "class A {\n  f() {\n    return 1;\n  }\n}\n") "F8: the class at 1:1 (byte 0)'s static `f` (function 0) names no Ordinary function of its declarators";
+  same_text "a method marked static that is not breaks F8" (class_table_outcome ~plant:static_flipped "class A {\n  f() {\n    return 1;\n  }\n}\n") "F8: the class at 1:1 (byte 0)'s static `f` (function 0) is none of the class's own statics in the tree";
+  (* Own methods match the tree one to one, both ways. *)
+  let four = "class A {\n  a() {\n    return 1;\n  }\n  b() {\n    return 2;\n  }\n  static s() {\n    return 3;\n  }\n  static t() {\n    return 4;\n  }\n}\n" in
+  let methods_planted change table =
+    Class_desugaring.Offset_map.map (fun (entry : Class_desugaring.class_entry) -> { entry with own_methods = change entry.own_methods }) table
+  in
+  same_text "near miss: two methods and two statics, as parsed, hold" (class_table_outcome four) "0 A<- constructor 4 maker 5 [a 0, b 1, static s 2, static t 3] 5 declarators";
+  let without_b = List.filter (fun (own : Class_desugaring.class_method) -> own.method_name <> "b") in
+  same_text "a dropped method breaks F8" (class_table_outcome ~plant:(methods_planted without_b) four) "F8: the class at 1:1 (byte 0)'s own method `b` (function 1) has no entry";
+  same_text "an emptied method list breaks F8" (class_table_outcome ~plant:(methods_planted (fun _ -> [])) four) "F8: the class at 1:1 (byte 0)'s own method `a` (function 0) has no entry";
+  same_text "a duplicated method breaks F8" (class_table_outcome ~plant:(methods_planted (fun owns -> Long_lists.append owns [ List.hd owns ])) four) "F8: the class at 1:1 (byte 0)'s method `a` (function 0) has two entries";
+  let numbers_swapped (owns : Class_desugaring.class_method list) =
+    let number_of name = (List.find (fun (own : Class_desugaring.class_method) -> own.method_name = name) owns).method_number in
+    List.map
+      (fun (own : Class_desugaring.class_method) ->
+        match own.method_name with "s" -> { own with method_number = number_of "t" } | "t" -> { own with method_number = number_of "s" } | _ -> own)
+      owns
+  in
+  same_text "statics with their numbers swapped break F8" (class_table_outcome ~plant:(methods_planted numbers_swapped) four) "F8: the class at 1:1 (byte 0)'s static `s` (function 3) is none of the class's own statics in the tree";
+  let static_renamed = List.map (fun (own : Class_desugaring.class_method) -> if own.method_name = "s" then { own with method_name = "u" } else own) in
+  same_text "a renamed static breaks F8" (class_table_outcome ~plant:(methods_planted static_renamed) four) "F8: the class at 1:1 (byte 0)'s static `u` (function 2) is none of the class's own statics in the tree";
   let orphaned table = Class_desugaring.Offset_map.map (fun (entry : Class_desugaring.class_entry) -> { entry with parent_name = None }) table in
   same_text "a child planted with no parent breaks F8" (class_table_outcome ~plant:orphaned "class A {}\nclass B extends A {}\n") "F8: the class at 2:1 (byte 11)'s entry names a parent its instances' lineage does not";
   (* The middle reads the table, not `#construct C`: a derived class's
