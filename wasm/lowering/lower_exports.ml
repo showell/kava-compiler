@@ -189,7 +189,18 @@ let section ~start_index (boundary : boundary) : Wasm_module.export list =
          (Long_lists.map (fun (name, index) -> { Wasm_module.export_name = name; target = Function (Func_index.of_int index) }) boundary.named)
          [ { export_name = heap_name; target = Global (Global_index.of_int 0) } ])
 
-(* The page's contract, checked (the header's last rule): in a module with
+(* Not called yet (the header says why). When it is: Escapes is
+   context-insensitive, so a function `_start` calls to build a global
+   (campfire's vec3, queens' beat_event) has its return class joined with
+   that global, and every frame's call of it reads as "into a global":
+   on today's facts this check refuses campfire_page and queens_page
+   too, not only corner_page's real font path. The fix, when it lands:
+   two contexts, `_start` and the frames, by analysing the functions an
+   export reaches as a separate copy (their own parameter, return and
+   binding classes), joined to `_start`'s only through the top-level
+   bindings. At most double the analysis's work, still one unification.
+
+   The page's contract, checked (the header's last rule): in a module with
    exports, no site in a function an export reaches (its own or any it
    calls, `_start` aside) may be kept where `_start`'s values live, since
    the page's next heap reset hands its bytes out again. The first such
