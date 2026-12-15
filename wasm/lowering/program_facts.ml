@@ -20,6 +20,7 @@ type t = {
   top_level : unit Binding_table.t;  (* the program scope's bindings that are values *)
   functions : (int * top_function) Binding_table.t;  (* a top-level function: its order and itself *)
   function_order : top_function list;
+  records : Record_layout.t;  (* each record's entry order *)
 }
 
 let add_pattern table (pattern : pattern) =
@@ -68,7 +69,8 @@ let of_read (read : Kava_program.read) : t =
           order := f :: !order
       | _ -> ())
     program.statements;
-  { typing; is_judged = read.typed.ruled.is_judged; declarations; top_level; functions; function_order = List.rev !order }
+  { typing; is_judged = read.typed.ruled.is_judged; declarations; top_level; functions; function_order = List.rev !order;
+    records = Record_layout.of_typing typing }
 
 (* A binding's kind: its declaring name's shape. A binding with no shape
    in a judged program has none (Lower_refusals names it). *)

@@ -3,10 +3,13 @@
    i32, a string its NaN-boxed i64 (String_layout: the tag 0xFFFA over its
    address), an array its NaN-boxed i64 (Arrays_runtime: the tag 0xFFFB over
    its record's address), carrying its items' shape, which says how its
-   items are laid out (Item_layout). The one home of that rule; every other
+   items are laid out (Item_layout), and an object its NaN-boxed i64
+   (Objects_runtime: the tag 0xFFFC over its record's address), carrying
+   its record's fields, whose entries Record_layout orders. The one home of
+   that rule; every other
    shape has no kind yet and is refused by Lower_refusals before lowering. *)
 
-type t = F64 | I64 | Boolean_i32 | Text_boxed | Array_boxed of Kava_types.shape
+type t = F64 | I64 | Boolean_i32 | Text_boxed | Array_boxed of Kava_types.shape | Object_boxed of (string * Kava_types.shape) list
 
 let rec of_shape (shape : Kava_types.shape) : t option =
   match shape with
@@ -15,16 +18,19 @@ let rec of_shape (shape : Kava_types.shape) : t option =
   | Boolean -> Some Boolean_i32
   | Text -> Some Text_boxed
   | Array_of item -> Option.map (fun _ -> Array_boxed item) (of_shape item)
-  | Big | Record _ | Instance _ | Map_of _ | Set_of _ -> None
+  | Record fields ->
+      if List.for_all (fun (_, field) -> of_shape field <> None) fields then Some (Object_boxed fields) else None
+  | Big | Instance _ | Map_of _ | Set_of _ -> None
 
 let value_type = function
   | F64 -> Value_type.F64
-  | I64 | Text_boxed | Array_boxed _ -> Value_type.I64
+  | I64 | Text_boxed | Array_boxed _ | Object_boxed _ -> Value_type.I64
   | Boolean_i32 -> Value_type.I32
 
-(* Whether two kinds are one: an array's by kava's equality of its items'
-   shapes. *)
+(* Whether two kinds are one: an array's or an object's by kava's equality
+   of its shape, which takes a record's fields in any order. *)
 let equal a b =
   match a, b with
   | Array_boxed x, Array_boxed y -> Kava_types.equal x y
-  | (F64 | I64 | Boolean_i32 | Text_boxed | Array_boxed _), _ -> a = b
+  | Object_boxed x, Object_boxed y -> Kava_types.equal (Record x) (Record y)
+  | (F64 | I64 | Boolean_i32 | Text_boxed | Array_boxed _ | Object_boxed _), _ -> a = b

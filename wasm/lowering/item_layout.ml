@@ -8,7 +8,7 @@
    | i32        | Integer_doubles | NumbersArray 14  | item/store/push   | f64, an i64 at each read and store |
    | i64        | Words           | I64Words 18      | word_*            | i64 |
    | boolean    | Bytes           | BooleanBytes 16  | byte_*            | an i32 byte |
-   | string, array | Values       | Array 2          | value_*           | its boxed i64 |
+   | string, array, object | Values | Array 2       | value_*           | its boxed i64 |
 
    An i32[] keeps the Roc's layout, its items doubles (the orchestrator's
    call on the plan's Q6); its integers are inside ±(2^31), each exact as a
@@ -35,8 +35,8 @@ let of_item (shape : Kava_types.shape) : t option =
   | Whole I32 -> Some Integer_doubles
   | Whole I64 -> Some Words
   | Boolean -> Some Bytes
-  | Text | Array_of _ -> Some Values
-  | Big | Record _ | Instance _ | Map_of _ | Set_of _ -> None
+  | Text | Array_of _ | Record _ -> Some Values
+  | Big | Instance _ | Map_of _ | Set_of _ -> None
 
 (* The kind code in its block's header (Arrays_runtime's codes). *)
 let code = function

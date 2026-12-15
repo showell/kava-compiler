@@ -9,6 +9,8 @@ literal-answer-arithmetic.kava
 literal-fold.kava
 math-round-edges.kava
 math-round-sweep.kava
+object-field-order.kava
+object-grown.kava
 out-of-memory-string-loop.kava
 print-i64-edges.kava
 print-order.kava
@@ -18,6 +20,8 @@ string-order-equal.kava
 string-slices.kava
 string-utf16-lengths.kava
 to-number.kava
+trap-field-compound.kava
+trap-field-step.kava
 trap-i32-add.kava
 trap-i32-compound-remainder.kava
 trap-i32-compound.kava

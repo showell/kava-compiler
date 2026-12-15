@@ -34,18 +34,20 @@ let binary_name = function
 
 (* Whether a kind's values are lowered: an array's only where its items
    have a layout (Item_layout). *)
-let is_lowered_kind (kind : Value_kind.t) : bool =
+let rec is_lowered_kind (kind : Value_kind.t) : bool =
+  let is_lowered_shape shape : bool = match Value_kind.of_shape shape with Some k -> is_lowered_kind k | None -> false in
   match kind with
-  | Array_boxed item -> Item_layout.of_item item <> None
+  | Array_boxed item -> Item_layout.of_item item <> None && is_lowered_shape item
+  | Object_boxed fields -> List.for_all (fun (_, field) -> is_lowered_shape field) fields
   | F64 | I64 | Boolean_i32 | Text_boxed -> true
 
 let array_kind_refused position =
-  refuse "an array of objects (W6 lowers arrays of numbers, integers, booleans, strings and arrays)" position
+  refuse "an array or an object holding a value of no kind the lowering knows" position
 
 let kind_named facts binding position =
   match Program_facts.binding_kind facts binding with
   | Some kind -> if not (is_lowered_kind kind) then array_kind_refused position
-  | None -> refuse "a value that is not a number, an integer, a boolean, a string or an array (objects come at W6)" position
+  | None -> refuse "a value that is not a number, an integer, a boolean, a string, an array or an object" position
 
 (* The items' shape of the array [e], whose items have a layout, or the
    refusal [what]. *)
@@ -77,9 +79,9 @@ let rec expression facts own ~at (e : expression) =
       | None ->
           expression facts own ~at left;
           expression facts own ~at right;
-          let is_array side : bool = match Node_kinds.natural facts side with Some (Array_boxed _) -> true | _ -> false in
-          if (is_array left || is_array right) && operator <> Strict_equal && operator <> Strict_not_equal then
-            refuse "an array as an operand of anything but `===` or `!==`" (Some position))
+          let is_boxed side : bool = match Node_kinds.natural facts side with Some (Array_boxed _ | Object_boxed _) -> true | _ -> false in
+          if (is_boxed left || is_boxed right) && operator <> Strict_equal && operator <> Strict_not_equal then
+            refuse "an array or an object as an operand of anything but `===` or `!==`" (Some position))
   | Logical (Nullish, _, _) -> refuse "the operator `??`" at
   | Logical ((And | Or), left, right) ->
       expression facts own ~at left;
@@ -148,6 +150,7 @@ let rec expression facts own ~at (e : expression) =
       | Some (Value_kind.Array_boxed _) ->
           ignore (lowered_items facts receiver ~what:"" (Some position));
           expression facts own ~at receiver
+      | Some (Value_kind.Object_boxed _) -> object_read facts own ~at receiver (Some position)
       | _ -> refuse "a property read" (Some position))
   | Array_lit (items, position) ->
       (match Node_kinds.natural facts e with
@@ -166,7 +169,18 @@ let rec expression facts own ~at (e : expression) =
   | Assign { target = To_index { receiver; key; position = bracket_at; _ }; operator = Set; value; _ } ->
       item_stored facts own ~at ~receiver ~key ~value ~bracket_at
   | Null | Undefined -> refuse "null or undefined" at
-  | Object_lit _ -> refuse "an object (objects come at W6)" at
+  | Object_lit parts ->
+      List.iter
+        (function
+          | Field { value; _ } -> expression facts own ~at value
+          | Object_spread (_, p) -> refuse "a spread in an object" (Some p))
+        parts
+  | Member { receiver; position; _ } when (match Node_kinds.natural facts receiver with Some (Object_boxed _) -> true | _ -> false) ->
+      object_read facts own ~at receiver (Some position)
+  | Assign { target = To_member (receiver, _); operator = Set; value; position; _ } ->
+      object_read facts own ~at receiver (Some position);
+      expression facts own ~at value
+  | Update { target = To_member (receiver, _); position; _ } -> object_read facts own ~at receiver (Some position)
   | Assign { position; _ } | Update { position; _ } -> refuse "an assignment used as a value" (Some position)
   | Member { position; _ } | Optional_member { position; _ } -> refuse "a property read" (Some position)
   | Optional_index { position; _ } -> refuse "an optional index read" (Some position)
@@ -177,6 +191,13 @@ let rec expression facts own ~at (e : expression) =
   | New (_, _, position) -> refuse "`new` (classes come at W9)" (Some position)
   | Instance _ -> refuse "a class instance (classes come at W9)" at
   | Instance_of (_, _, _, position) -> refuse "`instanceof`" (Some position)
+
+(* `o.k`'s object: one whose kind the lowering knows. *)
+and object_read facts own ~at receiver position =
+  expression facts own ~at receiver;
+  match Node_kinds.natural facts receiver with
+  | Some (Object_boxed _ as kind) -> if not (is_lowered_kind kind) then array_kind_refused position
+  | _ -> refuse "a property read" position
 
 (* `a[i] = v`: the array, its index and the value, each walked. *)
 and item_stored facts own ~at ~receiver ~key ~value ~bracket_at =
@@ -207,9 +228,16 @@ let statement_expression facts own ~at (e : expression) =
       | Combine _ | Logically _ -> refuse "this compound assignment" (Some position))
   | Assign { target = To_index { receiver; key; position = bracket_at; _ }; operator = Set; value; _ } ->
       item_stored facts own ~at ~receiver ~key ~value ~bracket_at
-  | Assign { position; _ } -> refuse "an assignment to a property, or a compound one to an item" (Some position)
+  | Assign { target = To_member (receiver, _); operator; value; position; _ } -> (
+      object_read facts own ~at receiver (Some position);
+      match operator with
+      | Set -> expression facts own ~at value
+      | Combine op when binary_name op = None && not (Node_kinds.is_comparison op) -> expression facts own ~at value
+      | Combine _ | Logically _ -> refuse "this compound assignment" (Some position))
+  | Assign { position; _ } -> refuse "a compound assignment to an item" (Some position)
   | Update { target = To_name (name, slot, p); _ } -> expression facts own ~at (Name (name, slot, p))
-  | Update { position; _ } -> refuse "a step of a property or an item" (Some position)
+  | Update { target = To_member (receiver, _); position; _ } -> object_read facts own ~at receiver (Some position)
+  | Update { position; _ } -> refuse "a step of an item" (Some position)
   | Call { callee = Member { receiver = Name ("console", Global _, _); key = "log"; _ }; arguments; position; _ } ->
       List.iter
         (function
@@ -218,6 +246,7 @@ let statement_expression facts own ~at (e : expression) =
               expression facts own ~at:(Some position) e;
               (match Node_kinds.natural facts e with
                | Some (Array_boxed _) -> refuse "printing an array" (Some position)
+               | Some (Object_boxed _) -> refuse "printing an object" (Some position)
                | _ -> ())
           | Spread (_, p) -> refuse "a spread argument" (Some p))
         arguments

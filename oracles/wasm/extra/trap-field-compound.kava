@@ -1,0 +1,5 @@
+// A field's `+=` past i32's range traps; at the edge it fits.
+const c: { n: i32 } = { n: 2147483646 };
+c.n += 1;
+console.log(c.n);
+c.n += 1;

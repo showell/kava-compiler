@@ -69,7 +69,9 @@ let () =
   refused "outer: for (let i: number = 0; i < 2; i++) { console.log(i); }" "a labelled loop";
   compiled "for (let i: number = 0; i < 2; i++) { console.log(i); }";
   refused "let i: number = 0;\nwhile (i < 3) { i++; switch (i) { case 1: break; } }" "switch";
-  refused "const o = { a: 1 };\nconsole.log(o.a);" "an object (objects come at W6)";
+  compiled "const o: { a: number } = { a: 1 };\nconsole.log(o.a);";
+  refused "const o: { a: number } = { a: 1 };\nconsole.log(o);" "printing an object";
+  compiled "const o: { a: number, b: string } = { b: \"x\", a: 1 };\no.a += 2;\no.b += \"y\";\nconsole.log(o.a, o.b);";
   refused "const xs: number[] = [1];\nconsole.log(xs);" "printing an array";
   compiled "const xs: number[] = [1];\nconsole.log(xs.length);";
   refused "const xs: number[] = [1];\nconsole.log(xs.pop());" "the method `pop` of an array (W6 lowers push, length and a string[]'s join)";

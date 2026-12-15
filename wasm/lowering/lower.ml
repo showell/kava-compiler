@@ -202,7 +202,7 @@ let truth ctx kind =
       add ctx (Wasm_instr.F64_const 0.0);
       numeric ctx Numeric_op.F64_gt
   | I64 -> add ctx (Wasm_instr.I64_const 0L); numeric ctx Numeric_op.I64_ne
-  | Array_boxed _ -> add ctx Wasm_instr.Drop; i32_const ctx 1  (* an array is always true *)
+  | Array_boxed _ | Object_boxed _ -> add ctx Wasm_instr.Drop; i32_const ctx 1  (* an array or an object is always true *)
   | F64 ->
       let x = new_local ctx Value_kind.F64 in
       add ctx (Wasm_instr.Local_tee (Local_index.of_int x));
@@ -231,7 +231,7 @@ let comparison (kind : Value_kind.t) operator : Numeric_op.t =
   | Boolean_i32, Less -> I32_lt_u | Boolean_i32, Less_or_equal -> I32_le_u
   | Boolean_i32, Greater -> I32_gt_u | Boolean_i32, Greater_or_equal -> I32_ge_u
   (* An array's `===` is its identity: its boxed value. *)
-  | Array_boxed _, Strict_equal -> I64_eq | Array_boxed _, Strict_not_equal -> I64_ne
+  | (Array_boxed _ | Object_boxed _), Strict_equal -> I64_eq | (Array_boxed _ | Object_boxed _), Strict_not_equal -> I64_ne
   | _ -> invalid_arg "Lower: not a comparison"
 
 (* [left op right] of [kind] on the stack, the right just pushed; an
@@ -274,7 +274,7 @@ let piece_made ctx (kind : Value_kind.t) =
       local_get ctx b;
       add ctx Wasm_instr.Select;
       let l = new_local ctx Value_kind.Text_boxed in local_set ctx l; Piece_text l
-  | Array_boxed _ -> invalid_arg "Lower: an array joined to a string"
+  | Array_boxed _ | Object_boxed _ -> invalid_arg "Lower: an array or an object joined to a string"
 
 (* [left] ++ [right] ++ [after] (a constant), a string on the stack. *)
 let pieces_joined ctx left right ~after =
@@ -355,6 +355,50 @@ let item_loaded ctx layout ~offset =
   add ctx (Wasm_instr.Load (Item_layout.load layout ~offset));
   if layout = Item_layout.Integer_doubles then numeric ctx Numeric_op.I64_trunc_sat_f64_s
 
+(* Objects (W6): an object is the runtime's (Objects_runtime), a NaN-boxed
+   i64 whose low 32 bits are its record's address; its entries, 16 bytes
+   each (a key's address, then the value), sit in its record's field set's
+   order (Record_layout). A field's value takes 8 bytes as its kind stores
+   it: a double, an i64 (an integer or a boxed value) or an i32 boolean.
+   The entries' address is read from the record at each access: nothing
+   grows an object after its literal, but one rule is kept for both. *)
+
+let object_fields (kind : Value_kind.t) =
+  match kind with Object_boxed fields -> fields | _ -> invalid_arg "Lower: the fields of no object"
+
+let field_kind kind key =
+  match Option.bind (List.assoc_opt key (object_fields kind)) Value_kind.of_shape with
+  | Some k -> k
+  | None -> invalid_arg ("Lower: no field " ^ key)
+
+(* The value's offset from the entries' address, for [key] of [kind]. *)
+let field_offset ctx kind key =
+  (Record_layout.index ctx.shared.facts.records (object_fields kind) key * Memory_layout.entry_bytes) + 8
+
+(* The entries' address of the object in local [o], as an i32. *)
+let entries_address ctx o =
+  local_get ctx o;
+  numeric ctx Numeric_op.I32_wrap_i64;
+  record_load ctx Memory_access.I32_load ~align:2 ~offset:Memory_layout.record_items_offset
+
+let field_loaded ctx (kind : Value_kind.t) ~offset =
+  let op, align =
+    match kind with
+    | F64 -> (Memory_access.F64_load, 3)
+    | Boolean_i32 -> (Memory_access.I32_load, 2)
+    | I64 | Text_boxed | Array_boxed _ | Object_boxed _ -> (Memory_access.I64_load, 3)
+  in
+  record_load ctx op ~align ~offset
+
+let field_stored ctx (kind : Value_kind.t) ~offset =
+  let op, align =
+    match kind with
+    | F64 -> (Memory_access.F64_store, 3)
+    | Boolean_i32 -> (Memory_access.I32_store, 2)
+    | I64 | Text_boxed | Array_boxed _ | Object_boxed _ -> (Memory_access.I64_store, 3)
+  in
+  add ctx (Wasm_instr.Store (Memory_access.store op ~align ~offset))
+
 (* Lowers [e], leaving its value; its kind, or None for a void call. A
    bare literal takes [hint]. *)
 let rec value ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option =
@@ -369,7 +413,7 @@ let rec value ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option 
           if Float.of_int (Float.to_int f) <> f || Float.abs f > 9007199254740991.0 then
             failwith (Printf.sprintf "kava bug: the literal %h in an integer's place" f);
           add ctx (Wasm_instr.I64_const (Int64.of_float f)); Some Value_kind.I64
-      | Boolean_i32 | Text_boxed | Array_boxed _ -> add ctx (Wasm_instr.F64_const f); Some Value_kind.F64)
+      | Boolean_i32 | Text_boxed | Array_boxed _ | Object_boxed _ -> add ctx (Wasm_instr.F64_const f); Some Value_kind.F64)
   | Text s -> string_constant ctx s; Some Value_kind.Text_boxed
   | Template (parts, expressions, _) -> templated ctx parts expressions; Some Value_kind.Text_boxed
   | Boolean b -> i32_const ctx (if b then 1 else 0); Some Value_kind.Boolean_i32
@@ -416,6 +460,45 @@ let rec value ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option 
       let b = piece ctx right in
       pieces_joined ctx a b ~after:"";
       Some Value_kind.Text_boxed
+  | Member { receiver; key; _ }
+    when (match Node_kinds.natural facts receiver with Some (Value_kind.Object_boxed _) -> true | _ -> false) ->
+      let kind = Option.get (Node_kinds.natural facts receiver) in
+      known ctx ~kind receiver;
+      numeric ctx Numeric_op.I32_wrap_i64;
+      record_load ctx Memory_access.I32_load ~align:2 ~offset:Memory_layout.record_items_offset;
+      let field = field_kind kind key in
+      field_loaded ctx field ~offset:(field_offset ctx kind key);
+      Some field
+  | Object_lit parts ->
+      let kind = match hint with Object_boxed _ -> hint | _ -> invalid_arg "Lower: an object with no typed place" in
+      object_made ctx kind parts;
+      Some kind
+  | Assign { target = To_member (receiver, key); operator = Set; value = stored; _ } ->
+      let kind = Option.get (Node_kinds.natural facts receiver) in
+      known ctx ~kind receiver;
+      let o = new_local ctx kind in
+      local_set ctx o;
+      let field = field_kind kind key in
+      known ctx ~kind:field stored;
+      let x = new_local ctx field in
+      local_set ctx x;
+      entries_address ctx o;
+      local_get ctx x;
+      field_stored ctx field ~offset:(field_offset ctx kind key);
+      local_get ctx x;
+      Some field
+  | Update { target = To_member (receiver, key); step; fixity; position; _ } ->
+      let is_wanted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Stepped _, _) -> true | _ -> false in
+      let operator = match step with Increment -> Add | Decrement -> Subtract in
+      let before, after = field_combined ctx ~receiver ~key operator (Number (1.0, Lexer.Integer)) ~position ~is_wanted in
+      let field = field_kind (Option.get (Node_kinds.natural facts receiver)) key in
+      local_get ctx (match fixity with Postfix -> before | Prefix -> after);
+      Some field
+  | Assign { target = To_member (receiver, key); operator = Combine operator; value = right; position; _ } ->
+      let is_wanted (operation : Trap.operation) : bool = match operation with Trap.Integer_trap (Compound _, _) -> true | _ -> false in
+      let _, after = field_combined ctx ~receiver ~key operator right ~position ~is_wanted in
+      local_get ctx after;
+      Some (field_kind (Option.get (Node_kinds.natural facts receiver)) key)
   | Member { receiver; key = "length"; _ } -> (
       match Node_kinds.natural facts receiver with
       | Some (Array_boxed _ as kind) ->
@@ -530,7 +613,7 @@ let rec value ctx ~(hint : Value_kind.t) (e : expression) : Value_kind.t option 
       (match kind_or ~hint:Value_kind.F64 (Node_kinds.natural facts e) with
        | I64 -> numeric ctx Numeric_op.I64_trunc_sat_f64_s; Some Value_kind.I64
        | F64 -> Some Value_kind.F64
-       | Boolean_i32 | Text_boxed | Array_boxed _ -> failwith "kava bug: a Math method's answer is no number")
+       | Boolean_i32 | Text_boxed | Array_boxed _ | Object_boxed _ -> failwith "kava bug: a Math method's answer is no number")
   (* kava's conversions, their traps at the name. toNumber keeps its value
      (exact: kava's integers are inside ±(2^53 - 1)); so do toI32 and toI64
      of an integer that fits, the same i64. A narrowing one (Converted) is
@@ -638,6 +721,88 @@ and array_made ctx kind items =
     items;
   local_get ctx a
 
+(* An object literal of [kind]: its values evaluated in written order
+   (the design's 3.9), each into a local; then the runtime's new object,
+   grown (each growth doubles its 4 entries) until its entries hold the
+   field set, its count of keys, and each entry's key and value at its
+   field's place (Record_layout): a key written twice keeps its place and
+   takes its last value. Left on the stack. *)
+and object_made ctx kind parts =
+  let values =
+    Long_lists.map
+      (fun part ->
+        match part with
+        | Field { key; value = v } ->
+            let field = field_kind kind key in
+            known ctx ~kind:field v;
+            let l = new_local ctx field in
+            local_set ctx l;
+            (key, field, l)
+        | Object_spread _ -> invalid_arg "Lower: a spread in an object")
+      parts
+  in
+  let order = Record_layout.order ctx.shared.facts.records (object_fields kind) in
+  runtime_call ctx (Runtime.objects_offset + Runtime.new_object_routine);
+  let o = new_local ctx kind in
+  local_set ctx o;
+  let count = List.length order in
+  let room = ref Memory_layout.object_first_entries in
+  while !room < count do
+    local_get ctx o;
+    numeric ctx Numeric_op.I32_wrap_i64;
+    runtime_call ctx (Runtime.objects_offset + Runtime.grow_routine);
+    room := !room * 2
+  done;
+  local_get ctx o;
+  numeric ctx Numeric_op.I32_wrap_i64;
+  add ctx (Wasm_instr.I64_const (Int64.of_int count));
+  add ctx (Wasm_instr.Store (Memory_access.store Memory_access.I64_store ~align:3 ~offset:0));
+  List.iteri
+    (fun i name ->
+      entries_address ctx o;
+      add ctx (Wasm_instr.I64_const (string_constant_bits ctx.shared name));
+      add ctx (Wasm_instr.Store (Memory_access.store Memory_access.I64_store ~align:3 ~offset:(i * Memory_layout.entry_bytes))))
+    order;
+  List.iter
+    (fun (key, field, l) ->
+      entries_address ctx o;
+      local_get ctx l;
+      field_stored ctx field ~offset:(field_offset ctx kind key))
+    values;
+  local_get ctx o
+
+(* `o.k op= v` or a step of `o.k`: the object, then the field read, then
+   the right side (the design's 3.9), the operation (an integer's checked
+   by the trap kava proved at [position] that [is_wanted] picks; a
+   string's `+=` joined), then the store. Leaves nothing; answers the
+   locals holding the value before and after. *)
+and field_combined ctx ~receiver ~key operator right ~position ~is_wanted =
+  let kind = Option.get (Node_kinds.natural ctx.shared.facts receiver) in
+  known ctx ~kind receiver;
+  let o = new_local ctx kind in
+  local_set ctx o;
+  let field = field_kind kind key in
+  let offset = field_offset ctx kind key in
+  entries_address ctx o;
+  field_loaded ctx field ~offset;
+  let before = new_local ctx field in
+  local_set ctx before;
+  (if field = Value_kind.Text_boxed then begin
+     let b = piece ctx right in
+     pieces_joined ctx (Piece_text before) b ~after:""
+   end
+   else begin
+     local_get ctx before;
+     known ctx ~kind:field right;
+     binary_applied ctx field operator ~position ~is_wanted
+   end);
+  let after = new_local ctx field in
+  local_set ctx after;
+  entries_address ctx o;
+  local_get ctx after;
+  field_stored ctx field ~offset;
+  (before, after)
+
 (* An item's value, as its array's layout holds it: an i32[]'s integer as
    its double. *)
 and item_value ctx kind v =
@@ -721,7 +886,7 @@ and templated ctx parts expressions =
    first. *)
 let print_routine (kind : Value_kind.t) ~is_last =
   match kind, is_last with
-  | Array_boxed _, _ -> invalid_arg "Lower: an array printed"
+  | (Array_boxed _ | Object_boxed _), _ -> invalid_arg "Lower: an array or an object printed"
   | (F64 | I64), true -> own_routine Runtime.print_number_routine
   | (F64 | I64), false -> own_routine Runtime.write_number_routine
   | Boolean_i32, true -> own_routine Runtime.print_boolean_routine

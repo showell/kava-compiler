@@ -58,6 +58,8 @@ let rec natural (facts : Program_facts.t) (e : expression) : Value_kind.t option
   | Binary { operator = Add; left; right; position; _ }
     when natural facts left = Some Value_kind.Text_boxed || natural facts right = Some Value_kind.Text_boxed ->
       site_kind facts Typing_facts.Binary_operation position ~what:"a string's `+`" ~expected:(Some Value_kind.Text_boxed)
+  | Member { receiver; position; _ } when (match natural facts receiver with Some (Value_kind.Object_boxed _) -> true | _ -> false) ->
+      site_kind facts Typing_facts.Member_read position ~what:"a field read" ~expected:None
   | Member { key = "length"; position; _ } ->
       site_kind facts Typing_facts.Member_read position ~what:"a length" ~expected:(Some Value_kind.I64)
   (* An array literal's kind is its typed place's, which typing keeps at its
@@ -76,6 +78,11 @@ let rec natural (facts : Program_facts.t) (e : expression) : Value_kind.t option
   | Assign { target = To_index { receiver; _ }; operator = Set; _ } -> (
       match natural facts receiver with
       | Some (Value_kind.Array_boxed item) -> Value_kind.of_shape item
+      | _ -> None)
+  (* A field written, as a value: the field's kind. *)
+  | Assign { target = To_member (receiver, key); operator = Set; _ } -> (
+      match natural facts receiver with
+      | Some (Value_kind.Object_boxed fields) -> Option.bind (List.assoc_opt key fields) Value_kind.of_shape
       | _ -> None)
   | Binary { left; right; position; _ } -> (
       match natural facts left, natural facts right with
